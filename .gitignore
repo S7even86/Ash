@@ -1,7 +1,20 @@
+# Unreal: generierte Ordner
+Ash/Saved/
+Ash/Intermediate/
+Ash/DerivedDataCache/
+Ash/Binaries/
+Ash/.vs/
+Ash/*.sln
+Ash/*.VC.db
+Ash/*.opensdf
+Ash/*.sdf
+Ash/.idea/
+
 # Spike-Projekte (Kopien fremder Vorlagen, ohne LFS nicht versionieren)
 Spike/
 
-# Unlazy-Ledger und Hook-Zustand (lokal, nicht versionieren)
+# SDD-Arbeitsbereich, Unlazy-Ledger und Hook-Zustand (lokal, nicht versionieren)
+.superpowers/
 .unlazy/
 .unlazy-hook-state.json
 .claude/settings.local.json
