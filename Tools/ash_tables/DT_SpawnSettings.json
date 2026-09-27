@@ -1,0 +1,562 @@
+[
+	{
+		"Name": "Undead_Default",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Undead_Default"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Undead.BP_Character_Undead_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Undead_Melee",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Undead_Melee"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Presets/BP_Character_Undead_Melee.BP_Character_Undead_Melee_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Undead_Archer",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Undead_Archer"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Presets/BP_Character_Undead_Archer.BP_Character_Undead_Archer_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Human_Default",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Human_Default"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Human.BP_Character_Human_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Human_Archer",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Human_Archer"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Presets/BP_Character_Human_Archer.BP_Character_Human_Archer_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Human_Ranged",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Human_Ranged"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Presets/BP_Character_Human_Ranged.BP_Character_Human_Ranged_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Animal_Rat",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Animal_Rat"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Rat.BP_Character_Rat_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Animal_Crab",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Animal_Crab"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Crab.BP_Character_Crab_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Animal_Hen",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Animal_Hen"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Hen.BP_Character_Hen_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Animal_Rooster",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Animal_Rooster"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Rooster.BP_Character_Rooster_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Animal_Chick",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Animal_Chick"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Chick.BP_Character_Chick_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Animal_Pig",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Animal_Pig"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Pig.BP_Character_Pig_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Animal_Swine",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Animal_Swine"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Swine.BP_Character_Swine_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	},
+	{
+		"Name": "Animal_Piglet",
+		"SettingsHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_SpawnSettings.DT_SpawnSettings'",
+			"RowName": "Animal_Piglet"
+		},
+		"CharacterClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Piglet.BP_Character_Piglet_C'",
+		"RandomClasses": [],
+		"SpawnRadius": 300,
+		"MaxSpawnCount": 1,
+		"InitialSpawnCount": 1,
+		"InitialSpawnMax": true,
+		"RespawnTime": 60,
+		"RespawnCount": 1,
+		"RespawnToMax": false,
+		"StartRespawnOnCount": 0,
+		"StartRespawnOnAnyDeath": true,
+		"OverrideCharacterLevel": false,
+		"MinCharacterLevel": 1,
+		"MaxCharacterLevel": 1,
+		"OverriddenLootList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"OverriddenBehavior": "None",
+		"OverrideRelationships": false,
+		"SpawnFaction": "Player",
+		"SpawnRelationships":
+		{
+			"FriendlyFactions": [],
+			"EnemyFactions": []
+		},
+		"RelationshipsHandle":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		}
+	}
+]

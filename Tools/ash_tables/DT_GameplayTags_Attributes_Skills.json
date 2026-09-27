@@ -1,0 +1,77 @@
+[
+	{
+		"Name": "Woodcutting",
+		"Tag": "EasyRPG.Attributes.Skills.Woodcutting",
+		"DevComment": ""
+	},
+	{
+		"Name": "Mining",
+		"Tag": "EasyRPG.Attributes.Skills.Mining",
+		"DevComment": ""
+	},
+	{
+		"Name": "Magic",
+		"Tag": "EasyRPG.Attributes.Skills.Magic",
+		"DevComment": ""
+	},
+	{
+		"Name": "Destroyer",
+		"Tag": "EasyRPG.Attributes.Skills.Destroyer",
+		"DevComment": ""
+	},
+	{
+		"Name": "Melee",
+		"Tag": "EasyRPG.Attributes.Skills.Melee",
+		"DevComment": ""
+	},
+	{
+		"Name": "Crit",
+		"Tag": "EasyRPG.Attributes.Skills.Crit",
+		"DevComment": ""
+	},
+	{
+		"Name": "Executioner",
+		"Tag": "EasyRPG.Attributes.Skills.Executioner",
+		"DevComment": ""
+	},
+	{
+		"Name": "Ranged",
+		"Tag": "EasyRPG.Attributes.Skills.Ranged",
+		"DevComment": ""
+	},
+	{
+		"Name": "Firearms",
+		"Tag": "EasyRPG.Attributes.Skills.Firearms",
+		"DevComment": ""
+	},
+	{
+		"Name": "Blunderbuss",
+		"Tag": "EasyRPG.Attributes.Skills.Blunderbuss",
+		"DevComment": ""
+	},
+	{
+		"Name": "Carrying",
+		"Tag": "EasyRPG.Attributes.Skills.Carrying",
+		"DevComment": ""
+	},
+	{
+		"Name": "Mule",
+		"Tag": "EasyRPG.Attributes.Skills.Mule",
+		"DevComment": ""
+	},
+	{
+		"Name": "Strongman",
+		"Tag": "EasyRPG.Attributes.Skills.Strongman",
+		"DevComment": ""
+	},
+	{
+		"Name": "Pyromancer",
+		"Tag": "EasyRPG.Attributes.Skills.Pyromancer",
+		"DevComment": ""
+	},
+	{
+		"Name": "Wizard",
+		"Tag": "EasyRPG.Attributes.Skills.Wizard",
+		"DevComment": ""
+	}
+]

@@ -1,0 +1,842 @@
+[
+	{
+		"Name": "Spell_Fireball",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_Fireball"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"8678279F46B48D4528DF3792092605D4\", \"Fireball is one of the simplest and most common spells used by Voodoo Pirates. At the same time, the spell can be very effective - not every enemy can resist the power of fire.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fireball.T_Icon_Fireball'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_Fireball"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Fireball"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": []
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_CreateFood",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_CreateFood"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"0A8710EB435B069EFC408F91746652C1\", \"A strange and ancient voodoo spell that summons from another world some juicy and delicious bananas. Warning. Frequent usage causes diarrhea.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spawn_Banana.T_Icon_Spawn_Banana'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_CreateFood"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Food"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_CreateWater",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_CreateWater"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"D23C06D44152DA07E6C00E9934D5F7E9\", \"A strange and ancient voodoo spell that summons from another world some water bottles. \")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spawn_Water.T_Icon_Spawn_Water'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_CreateWater"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Water"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_Firebomb",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_Firebomb"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"737E73A54FA528AE4ABFC18F33968CB0\", \"Fire Bombs are not the most common spell used by Voodoo Pirates, as it damage too much area.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_FireBombs.T_Icon_FireBombs'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_Firebomb"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Fireball"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_UnderwaterBreathing",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_UnderwaterBreathing"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"C6E3176B4311B5A6D4F866B894D56D71\", \"An ancient voodoo spell that will allow you to breathe underwater. Duration: 60 sec.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_UnderwaterBreathing.T_Icon_UnderwaterBreathing'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_UnderwaterBreathing"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Water"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_Healing",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_Healing"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"057D412F46834743AD5F37A7315EA038\", \"The simplest voodoo spell that heals. Restores 25% health over time. Duration: 5 sec.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Healing.T_Icon_Healing'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_Healing"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Healing"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_Meteor",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_Meteor"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"F46034554086829740B998A32CBCBDBC\", \"The most dangerous Pirate Voodoo. Summons many fiery pieces of stars from the \\\"Sky\\\", inflicting unthinkable damage on the area.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Meteor.T_Icon_Meteor'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_Meteor"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Fireball"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_Teleportation",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_Teleportation"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"BE4441D04C8070FDA71F64BB20296130\", \"A strange voodoo spell. Takes the sorcerer a short distance forward. But why would you want to do that?\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Teleportation.T_Icon_Teleportation'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_Teleportation"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Teleportation"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_MagicShield",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_MagicShield"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"1D76F0544C05BA14C3BC83A46568C254\", \"A tricky and rare voodoo spell that increases a character\\'s damage resistance by 50%. Duration: 30 sec. \")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_MagicShield.T_Icon_MagicShield'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+		},
+		"Handles":
+		{
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_MagicShield"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Water"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable.Abstract"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Spell_Armageddon",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities'",
+			"RowName": "Spell_Armageddon"
+		},
+		"Description": "NSLOCTEXT(\"[73548CF84B3A499987B07CAFDAA1A71F]\", \"7900D5B14D723F20A2D270A387DFCAD6\", \"Think carefully about how you will spend your last seconds on this island.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CritMaster.T_Icon_CritMaster'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Book_001.SM_Book_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Magic_Fireball"
+			},
+			"Ability":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+				"RowName": "Ability_Armageddon"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance.Magic"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0,
+		"UseAbilityClass": "None"
+	}
+]

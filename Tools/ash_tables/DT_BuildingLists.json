@@ -1,0 +1,423 @@
+[
+	{
+		"Name": "Items_BuildingPlan",
+		"BuildingListHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingLists.DT_BuildingLists'",
+			"RowName": "Items_BuildingPlan"
+		},
+		"ListName": "NSLOCTEXT(\"[53E68A3E40F51E63FC5D3C8DB58614EA]\", \"F218055C4C9CA5906D8896B74125FD10\", \"Default\")",
+		"BuildingObjects": [
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_Foundation"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_TriangleFoundation"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_Ramp"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_Wall"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_DoorFrame"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_WindowFrame"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_Fence"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_Ceiling"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_TriangleCeiling"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_TriangleWall_Left"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_TriangleWall_Right"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_Stairs"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_Roof"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_RoofWall"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Modular_TopRoof"
+			}
+		]
+	},
+	{
+		"Name": "Debug_Pictures",
+		"BuildingListHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingLists.DT_BuildingLists'",
+			"RowName": "Debug_Pictures"
+		},
+		"ListName": "NSLOCTEXT(\"[53E68A3E40F51E63FC5D3C8DB58614EA]\", \"FA287FCD41F3839519590F9934CFF870\", \"Decorations\")",
+		"BuildingObjects": [
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_003"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_004"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_005"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_006"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_007"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_008"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_009"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_010"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_011"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Picture_012"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Carpet_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Carpet_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Carpet_003"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Carpet_004"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Carpet_005"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Carpet_006"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Carpet_007"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Stool_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Stool_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Stool_003"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_ShovelStand"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Pot_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Pot_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Pot_003"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Shelf_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Shelf_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Table_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Table_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Table_003"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Table_004"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Aqua_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Standing_Torch"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Decoration_Wall_Torch"
+			}
+		]
+	},
+	{
+		"Name": "Debug_Props",
+		"BuildingListHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingLists.DT_BuildingLists'",
+			"RowName": "Debug_Props"
+		},
+		"ListName": "NSLOCTEXT(\"[53E68A3E40F51E63FC5D3C8DB58614EA]\", \"A5A5B7D24971A65AC86789A0B4816F75\", \"Props\")",
+		"BuildingObjects": [
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Door"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Reinforced_Door"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Window"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Metaldoorlock"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Simpledoorlock"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_AlchemicalCauldron"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Bed"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Campfire"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Chest"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_CompostBin"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Dummy"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Fridge"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Furnace"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Mannequin"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_MillStone"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Mortar"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_PressBarrel"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_ResearchTable"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_StorageChest"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Totem"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Workbench"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_CropPlot_Small"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_CropPlot_Medium"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_CropPlot_Large"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Plant_Beet"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Plant_Cabbage"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Plant_Corn"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Plant_Pepper"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Plant_Pumpkin"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Debug_CraftingChest"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Debug_ItemsChest"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_ChickenCoop"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Fence_Large_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Fence_Large_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Fence_Large_003"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Fence_Short_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Fence_Short_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Fence_Gate_001"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_Fence_Gate_002"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_ChickenFeeder"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_SpikedWall"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_SpikedWall_Fortified"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_SpikedWall_Gate"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_PigFeeder"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_WaterStorage"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_PigCoop"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Farming_MudPile"
+			}
+		]
+	}
+]

@@ -1,0 +1,192 @@
+[
+	{
+		"Name": "EasyRPG.Npc.Greg.Met",
+		"Tag": "EasyRPG.Npc.Greg.Met",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.MisteriousIsland.Started",
+		"Tag": "EasyRPG.Quests.MisteriousIsland.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.MisteriousIsland.Completed",
+		"Tag": "EasyRPG.Quests.MisteriousIsland.Completed",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.MisteriousIsland.Stage1",
+		"Tag": "EasyRPG.Quests.MisteriousIsland.Stage1",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.MisteriousIsland.Stage2",
+		"Tag": "EasyRPG.Quests.MisteriousIsland.Stage2",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.MisteriousIsland.Stage3",
+		"Tag": "EasyRPG.Quests.MisteriousIsland.Stage3",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.Training.Started",
+		"Tag": "EasyRPG.Quests.Training.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.Training.Completed",
+		"Tag": "EasyRPG.Quests.Training.Completed",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.FishHoliday.Started",
+		"Tag": "EasyRPG.Quests.FishHoliday.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.FishHoliday.Completed",
+		"Tag": "EasyRPG.Quests.FishHoliday.Completed",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.FishHoliday.Stage1",
+		"Tag": "EasyRPG.Quests.FishHoliday.Stage1",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.FishHoliday.Stage2",
+		"Tag": "EasyRPG.Quests.FishHoliday.Stage2",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.FishHoliday.Stage3",
+		"Tag": "EasyRPG.Quests.FishHoliday.Stage3",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.StrangerThings.Started",
+		"Tag": "EasyRPG.Quests.StrangerThings.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.StrangerThings.Completed",
+		"Tag": "EasyRPG.Quests.StrangerThings.Completed",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.RatRace.Started",
+		"Tag": "EasyRPG.Quests.RatRace.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.RatRace.ChestOpened",
+		"Tag": "EasyRPG.Quests.RatRace.ChestOpened",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.RatRace.Completed",
+		"Tag": "EasyRPG.Quests.RatRace.Completed",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.WhereBananas.Started",
+		"Tag": "EasyRPG.Quests.WhereBananas.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.WhereBananas.Requested",
+		"Tag": "EasyRPG.Quests.WhereBananas.Requested",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.WhereBananas.Completed",
+		"Tag": "EasyRPG.Quests.WhereBananas.Completed",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Started",
+		"Tag": "EasyRPG.Quests.GameOfDice.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Completed",
+		"Tag": "EasyRPG.Quests.GameOfDice.Completed",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage1",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage1",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage2",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage2",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage3",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage3",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage4",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage4",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage5",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage5",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage6",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage6",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage7",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage7",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage8",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage8",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.GameOfDice.Stage9",
+		"Tag": "EasyRPG.Quests.GameOfDice.Stage9",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.BeachThreat.Started",
+		"Tag": "EasyRPG.Quests.BeachThreat.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.BeachThreat.Completed",
+		"Tag": "EasyRPG.Quests.BeachThreat.Completed",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.BeachThreat.Stage1",
+		"Tag": "EasyRPG.Quests.BeachThreat.Stage1",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.BeachThreat.Stage2",
+		"Tag": "EasyRPG.Quests.BeachThreat.Stage2",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.TheEnd.Started",
+		"Tag": "EasyRPG.Quests.TheEnd.Started",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Quests.TheEnd.Completed",
+		"Tag": "EasyRPG.Quests.TheEnd.Completed",
+		"DevComment": ""
+	}
+]

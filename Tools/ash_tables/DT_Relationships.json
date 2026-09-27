@@ -1,0 +1,80 @@
+[
+	{
+		"Name": "Player",
+		"FriendlyFactions": [
+			"SmallAnimals"
+		],
+		"EnemyFactions": [
+			"Undead"
+		]
+	},
+	{
+		"Name": "SmallAnimals",
+		"FriendlyFactions": [
+			"SmallAnimals"
+		],
+		"EnemyFactions": [
+			"Player",
+			"Undead"
+		]
+	},
+	{
+		"Name": "Undead",
+		"FriendlyFactions": [
+			"Undead",
+			"SmallAnimals"
+		],
+		"EnemyFactions": [
+			"Player",
+			"Human"
+		]
+	},
+	{
+		"Name": "Undead_Trader",
+		"FriendlyFactions": [
+			"Undead",
+			"SmallAnimals"
+		],
+		"EnemyFactions": []
+	},
+	{
+		"Name": "Undead_Npc",
+		"FriendlyFactions": [
+			"Undead",
+			"SmallAnimals"
+		],
+		"EnemyFactions": []
+	},
+	{
+		"Name": "Human",
+		"FriendlyFactions": [
+			"SmallAnimals",
+			"Human"
+		],
+		"EnemyFactions": [
+			"Undead"
+		]
+	},
+	{
+		"Name": "Chickens",
+		"FriendlyFactions": [
+			"SmallAnimals",
+			"Chickens",
+			"Pigs"
+		],
+		"EnemyFactions": [
+			"Undead"
+		]
+	},
+	{
+		"Name": "Pigs",
+		"FriendlyFactions": [
+			"SmallAnimals",
+			"Chickens",
+			"Pigs"
+		],
+		"EnemyFactions": [
+			"Undead"
+		]
+	}
+]

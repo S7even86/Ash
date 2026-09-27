@@ -1,0 +1,2 @@
+---,PresetName,Interactions,InteractionsMapped
+Test_1,"Test Preset","","((""MainPressed"", (DataTable=""/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_PlayerStanceInteractions.DT_PlayerStanceInteractions'"",RowName=""Test_Attack"")))"

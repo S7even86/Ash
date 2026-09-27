@@ -1,0 +1,22 @@
+[
+	{
+		"Name": "EasyRPG.BehaviorTree.Combat",
+		"Tag": "EasyRPG.BehaviorTree.Combat",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.BehaviorTree.Orders",
+		"Tag": "EasyRPG.BehaviorTree.Orders",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.BehaviorTree.Scared",
+		"Tag": "EasyRPG.BehaviorTree.Scared",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.BehaviorTree.NoThreat",
+		"Tag": "EasyRPG.BehaviorTree.NoThreat",
+		"DevComment": ""
+	}
+]

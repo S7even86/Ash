@@ -1,0 +1,152 @@
+[
+	{
+		"Name": "Duration",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Duration",
+		"DevComment": ""
+	},
+	{
+		"Name": "TickInterval",
+		"Tag": "EasyRPG.Attributes.StatusEffect.TickInterval",
+		"DevComment": ""
+	},
+	{
+		"Name": "Health.Value",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Health.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Health.Max%",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Health.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Health.ValuePerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Health.ValuePerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Health.Max%PerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Health.Max%PerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Energy.Value",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Energy.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Energy.Max%",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Energy.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Energy.ValuePerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Energy.ValuePerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Energy.Max%PerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Energy.Max%PerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Oxygen.Value",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Oxygen.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Oxygen.Max%",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Oxygen.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Oxygen.ValuePerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Oxygen.ValuePerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Oxygen.Max%PerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Oxygen.Max%PerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Hunger.Value",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Hunger.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Hunger.Max%",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Hunger.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "HungerPerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Hunger.ValuePerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Hunger%PerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Hunger.Max%PerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Thirst.Value",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Thirst.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Thirst.Max%",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Thirst.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Thirst.ValuePerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Thirst.ValuePerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Thirst.Max%PerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Thirst.Max%PerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Damage.Value",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Damage.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Damage.Max%",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Damage.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Damage.ValuePerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Damage.ValuePerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Damage.Max%PerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Damage.Max%PerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Mana.Value",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Mana.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Mana.Max%",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Mana.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Mana.ValuePerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Mana.ValuePerSecond",
+		"DevComment": ""
+	},
+	{
+		"Name": "Mana.Max%PerSecond",
+		"Tag": "EasyRPG.Attributes.StatusEffect.Mana.Max%PerSecond",
+		"DevComment": ""
+	}
+]

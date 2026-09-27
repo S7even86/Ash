@@ -1,0 +1,980 @@
+[
+	{
+		"Name": "Magic",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Magic"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"7A16F451421666A2BED82F8482CF7840\", \"Grants basic magical power and the ability to use magical abilities.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_MagicPower.T_Icon_MagicPower'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Magic"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 3,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"5B9776FF43FB02E0297A63AC0CB83D5B\", \"Allows to cast level 1 spells.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"398EFFAD4C16EAFA292B6BAC62D12517\", \"Required 1 intelligence\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 0,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Characteristics.Intelligence"
+						},
+						"Value": 1
+					}
+				],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"E25E47F24E4735A1C0851290630D87EF\", \"Allows to cast level 2 spells.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"9C9580084E8D0D1FFCFF28A11E6FAAC7\", \"Required 3 intelligence\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Characteristics.Intelligence"
+						},
+						"Value": 3
+					}
+				],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"D861E4F445CFC34B79972D9F0E3AE9B5\", \"Allows to cast level 3 spells.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"0F59CA3643AD442B234C7CAB0CFB47B8\", \"Required 6 intelligence\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Characteristics.Intelligence"
+						},
+						"Value": 6
+					}
+				],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Wizard",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Wizard"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"92FE96F44B873697978B0E8A9165CA42\", \"Grants additional magic powers.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wizard.T_Icon_Wizard'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Wizard"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"7C9177FD48744680E01C2DBD0AEB92ED\", \"Add 5 mana points and 0.5 mana regeneration per second.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"E590BAF446A2C3B589F449A7919187F2\", \"Required Magic 1\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 0,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Skills.Magic"
+						},
+						"Value": 1
+					}
+				],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MaxMana"
+						},
+						"Value": 5
+					},
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.ManaRegeneration"
+						},
+						"Value": 0.5
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"74590F524189F3AA7E9BC58D1A8D3F2B\", \"Add 25 mana points and 1 mana regeneration per second.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MaxMana"
+						},
+						"Value": 25
+					},
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.ManaRegeneration"
+						},
+						"Value": 1
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"3497B0164D1D2F5B657F61801EC82383\", \"Add 50 mana points and 3 mana regeneration per second.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MaxMana"
+						},
+						"Value": 50
+					},
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.ManaRegeneration"
+						},
+						"Value": 3
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Pyromancer",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Pyromancer"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"F06D7B7747422FEB2DFFBA9902F04473\", \"Increases the damage of fire spells.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pyromancer.T_Icon_Pyromancer'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Pyromancer"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"64B9B1D84192117054F451981A1B66B4\", \"Increase fire damage by 50%.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"7B9ECC474959A93E4A452CADCA8EF361\", \"Required Magic 2\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Skills.Magic"
+						},
+						"Value": 2
+					}
+				],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Fire%"
+						},
+						"Value": 0.5
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Mining",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Mining"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"E45B44404B2D443E230F38B43435B75C\", \"You do extra damage when destroying mines.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_2.T_Icon_Pickaxe_2'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Mining"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 3,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"00C51B06497B4B1913C9D2922B4B9328\", \"Increase damage to mines by 50%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 0,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"C8C0F626490ACFEC77D422AD837890EE\", \"Increase damage to mines by 100%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 2,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"D258BAD748407D74965E56B897490B4E\", \"Increase damage to mines by 150%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Woodcutting",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Woodcutting"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"79012BF242C75AD7079B5AB4D4FBD73E\", \"You do extra damage when you cut down trees.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_2.T_Icon_Hatchet_2'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Woodcutting"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"E7623B944057F19FC1E44C8A3581DE97\", \"Increase damage to trees by 50%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 0,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"DE2251724F350D9CBB985D95365BE016\", \"Increase damage to trees by 100%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 2,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"6EC1D30F49619CF2C4908EAA705D6740\", \"Increase damage to trees by 150%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Destroyer",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Destroyer"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"0896AE444C910A3EFE346090D2D7D848\", \"Allows you to break trees and mines with your bare hands.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_FistMaster.T_Icon_FistMaster'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Destroyer"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"2F30E69C428C2722AC58109122D8013B\", \"Increase damage to trees and mines by 5 points.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"1AF50D6D4FCE3E4E1028C4BF10211C68\", \"Required Lumberjack 3 and Miner 3\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Skills.Woodcutting"
+						},
+						"Value": 3
+					},
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Skills.Mining"
+						},
+						"Value": 3
+					}
+				],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 5
+					},
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 5
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Melee",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Melee"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"B387D9A4466A67A19672FD98CA1A554B\", \"Grants additional damage when you using melee weapon.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_003.T_Icon_Sword_003'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Melee"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"B0ED81D04A5ABB4FB73E5DAB3C382BB2\", \"Increase melee damage by 20%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 0,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Melee%"
+						},
+						"Value": 0.2
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"7849B5CF4EB7DEF12D1695BFD6ECFC9C\", \"Increase melee damage by 40%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 2,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Melee%"
+						},
+						"Value": 0.4
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"428A2E2745873905D3FF1F91BB4FA39E\", \"Increase melee damage by 60%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Melee%"
+						},
+						"Value": 0.6
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Crit",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Crit"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"3FBB3FE94F41940A736CE59C0A447AED\", \"You do more critical damage.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CritMaster.T_Icon_CritMaster'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Crit"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"30CB547E44FEE353C22B0A98BD28F499\", \"Increase critical chance by 2.5%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 0,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.CriticalChance"
+						},
+						"Value": 0.025
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"F9A64FE74BAF407885E6C38284EC22FE\", \"Increase critical chance by 5%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.CriticalChance"
+						},
+						"Value": 0.05
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"2A32F7F640BFE48C72D251B09324DBE3\", \"Increase critical chance by 10%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.CriticalChance"
+						},
+						"Value": 0.1
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Executioner",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Executioner"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"5FB95A9D48B60A575A81DD8A77270013\", \"You\\'re good with a melee weapon!\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Executioner.T_Icon_Executioner'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Executioner"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"B9C328C546D05AB43F6559901E7C463E\", \"Increase critical damage by 100%.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"723B06D84B5B88ED6A4831B48D129312\", \"Required Heavy Hand 2\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Skills.Crit"
+						},
+						"Value": 2
+					}
+				],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.CriticalDamage"
+						},
+						"Value": 1
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Ranged",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Ranged"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"9CB3F20F44EEE2AC9A1FDE861D17C107\", \"The bow is an extension of your hands!\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Ranged"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"6E03F1374AF3017792D1CCBE5E0AC2C1\", \"Increase ranged damage by 10%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 0,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Ranged%"
+						},
+						"Value": 0.1
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"B7C7C8464BF30508AD99969260EB6F9C\", \"Increase ranged damage by 20%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Ranged%"
+						},
+						"Value": 0.2
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"BA947A4E4D91B494EC961E95C401DA83\", \"Increase ranged damage by 30%.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Ranged%"
+						},
+						"Value": 0.3
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Firearms",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Firearms"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"C2CF6D94485683185F8AF2997541A096\", \"They say you can hit a seagull\\'s eye at a great distance. Is this true?\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pistol_Bullets.T_Icon_Pistol_Bullets'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Firearms"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"14B7CE674A9065C1A9C17FB0AF3B8C22\", \"Increase shooting range by 500.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 1,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Weapon.ShootingRange"
+						},
+						"Value": 500
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"7820B99B4A759B2D05A8F3AEF4195D6E\", \"Increase shooting range by 1000.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Weapon.ShootingRange"
+						},
+						"Value": 1000
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"C65D98B04D1DEF2E7532638218DD9F12\", \"Increase shooting range by 1500.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Weapon.ShootingRange"
+						},
+						"Value": 1500
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Blunderbuss",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Blunderbuss"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"B2DD0E27436C9E2C075780A9F3BAF319\", \"Increase blunderbuss split count and reduse dispersion.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Blunderbuss_Gold.T_Icon_Blunderbuss_Gold'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Blunderbuss"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"F4D480054D16B8B3E4A441AEEAD366A3\", \"Increase split count by 4 and reduse dispersion by 0.5.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"458E46B44A476998C1F579A07D632FED\", \"Required Good Shooter\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Skills.Firearms"
+						},
+						"Value": 1
+					}
+				],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Weapon.SplitCount"
+						},
+						"Value": 4
+					},
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Weapon.SplitDispersion"
+						},
+						"Value": -0.5
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Carrying",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Carrying"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"F934DFBC445949D36B3254B02FDC145A\", \"Years of training with heavy weights have done you good.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carrying.T_Icon_Carrying'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Carrying"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"3F6318D945D584607E74C4AAC0E15BED\", \"Increase max weight by 100.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+						},
+						"Value": 100
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Mule",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Mule"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"B3DAE97A4EA313F13BBC21ADF4DE6AA8\", \"You have learned to pack your goods more compactly.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Backpack_2.T_Icon_Backpack_2'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Mule"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"ED7642224464D4AB7968A5B875BF5670\", \"Increase inventory slots by 6.\")",
+				"RequiredDescription": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"94CECA384E0339CE9752778D01749A85\", \"Required Carrying\")",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Skills.Carrying"
+						},
+						"Value": 1
+					}
+				],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.InventorySlots"
+						},
+						"Value": 6
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	},
+	{
+		"Name": "Strongman",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills'",
+			"RowName": "Strongman"
+		},
+		"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"A92CD3134FD9A71A39252AA2D6707790\", \"Experience is an opportunity to become a legendary pirate (who is hard to kill).\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StrongMan.T_Icon_StrongMan'",
+		"Attribute":
+		{
+			"GameplayTag":
+			{
+				"TagName": "EasyRPG.Attributes.Skills.Strongman"
+			},
+			"Value": 1
+		},
+		"MaxLevel": 1,
+		"RequiredDescription": "",
+		"RequiredSkillPoints": 1,
+		"RequiredCharacterLevel": 0,
+		"RequiredCharacterAttributes": [],
+		"SkillLevels": [
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"26AB12184B6327F056D5F996C394AA14\", \"Increase max health by 25.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 1,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+						},
+						"Value": 25
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"F10C428449B30CB49CFB18A4ECE7DF27\", \"Increase max health by 50.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 3,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+						},
+						"Value": 50
+					}
+				],
+				"BonusBlueprints": []
+			},
+			{
+				"Description": "NSLOCTEXT(\"[EB9B5B914706795695DB099DEA8986E7]\", \"48E25B45431C764FC4C3EB88E3B6B3E9\", \"Increase max health by 100.\")",
+				"RequiredDescription": "",
+				"RequiredSkillPoints": 1,
+				"RequiredCharacterLevel": 5,
+				"RequiredCharacterAttributes": [],
+				"BonusAttributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+						},
+						"Value": 100
+					}
+				],
+				"BonusBlueprints": []
+			}
+		]
+	}
+]

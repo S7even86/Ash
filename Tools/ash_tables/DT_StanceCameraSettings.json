@@ -1,0 +1,466 @@
+[
+	{
+		"Name": "Player_Default",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 100,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_Pistol",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 30,
+				"Z": 0
+			},
+			"CameraLength": 100,
+			"CameraLag": 20,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_Blunderbuss",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 100,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_Rifle",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 50,
+				"Z": 0
+			},
+			"CameraLength": 50,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_AssaultRifle",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 75,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_GrenadeLauncher",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 100,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_Crossbow",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 75,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_Bow",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 75,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_Magic",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 100,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_Bomb",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 50,
+				"Z": 0
+			},
+			"CameraLength": 150,
+			"CameraLag": 30,
+			"MinPitch": -65,
+			"MaxPitch": 65
+		}
+	},
+	{
+		"Name": "Player_Stone",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 50,
+				"Z": 0
+			},
+			"CameraLength": 150,
+			"CameraLag": 30,
+			"MinPitch": -65,
+			"MaxPitch": 65
+		}
+	},
+	{
+		"Name": "Player_Tool",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 50,
+				"Z": 0
+			},
+			"CameraLength": 150,
+			"CameraLag": 30,
+			"MinPitch": -50,
+			"MaxPitch": 50
+		}
+	},
+	{
+		"Name": "Player_Shovel",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 200,
+			"CameraLag": 30,
+			"MinPitch": -30,
+			"MaxPitch": 50
+		}
+	},
+	{
+		"Name": "Player_Torch",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 200,
+			"CameraLag": 30,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	},
+	{
+		"Name": "Player_ThrowingBlade",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 40,
+				"Z": 0
+			},
+			"CameraLength": 100,
+			"CameraLag": 30,
+			"MinPitch": -65,
+			"MaxPitch": 65
+		}
+	},
+	{
+		"Name": "Player_Remote",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 45
+			},
+			"CameraLength": 300,
+			"CameraLag": 10,
+			"MinPitch": -89.9,
+			"MaxPitch": 89.9
+		}
+	}
+]

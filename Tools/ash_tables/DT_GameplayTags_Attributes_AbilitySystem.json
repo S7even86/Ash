@@ -1,0 +1,102 @@
+[
+	{
+		"Name": "Cost.Health.Value",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Health.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Health.Max%",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Health.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Energy.Value",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Energy.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Energy.Max%",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Energy.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Hunger.Value",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Hunger.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Hunger.Max%",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Hunger.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Thirst.Value",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Thirst.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Thirst.Max%",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Thirst.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Oxygen.Value",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Oxygen.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Oxygen.Max%",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Oxygen.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Mana.Value",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value",
+		"DevComment": ""
+	},
+	{
+		"Name": "Cost.Mana.Max%",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Max%",
+		"DevComment": ""
+	},
+	{
+		"Name": "Trace.Distance",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Trace.Distance",
+		"DevComment": ""
+	},
+	{
+		"Name": "Projectile.Speed",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Projectile.Speed",
+		"DevComment": ""
+	},
+	{
+		"Name": "Projectile.Damage.Melee",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Melee",
+		"DevComment": ""
+	},
+	{
+		"Name": "Projectile.Damage.Ranged",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Ranged",
+		"DevComment": ""
+	},
+	{
+		"Name": "Projectile.Damage.Explosive",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive",
+		"DevComment": ""
+	},
+	{
+		"Name": "Projectile.Damage.Fire",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Fire",
+		"DevComment": ""
+	},
+	{
+		"Name": "Projectile.Radius.Inner",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Projectile.Radius.Inner",
+		"DevComment": ""
+	},
+	{
+		"Name": "Projectile.Radius.Falloff",
+		"Tag": "EasyRPG.Attributes.AbilitySystem.Projectile.Radius.Falloff",
+		"DevComment": ""
+	}
+]

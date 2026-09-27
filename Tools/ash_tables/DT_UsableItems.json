@@ -1,0 +1,2102 @@
+[
+	{
+		"Name": "Tool_StoneHatchet",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_001.SM_Hatchet_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_StonePickaxe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_001.SM_Pickaxe_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_MetalHatchet",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_002.SM_Hatchet_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_MetalPickaxe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_002.SM_Pickaxe_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_Mallet",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Mallet_001.SM_Mallet_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_Shovel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_001.SM_Shovel_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_SharpStone",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Stone",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Sword",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Sword_003.SM_Sword_003'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Sword_003",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Sword_001.SM_Sword_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Sword_002",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Sword_002.SM_Sword_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Club_001",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Club_001.SM_Club_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_BoneWeapon_001",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_BoneWeapon_001.SM_BoneWeapon_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_BoneWeapon_002",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_BoneWeapon_002.SM_BoneWeapon_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Simpledoorlock",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Lock_001.SM_Blueprint_Lock_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Metaldoorlock",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Lock_002.SM_Blueprint_Lock_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Totem",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Totem_001.SM_Blueprint_Totem_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Campfire",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Workbench",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_WorkBench_001.SM_Blueprint_WorkBench_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_AlchemicalCauldron",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_AlchemicalCauldron_001.SM_Blueprint_AlchemicalCauldron_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_CompostBin",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_CompostBin_001.SM_Blueprint_CompostBin_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Bed",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Bed_001.SM_Blueprint_Bed_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Dummy",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Dummy_001.SM_Blueprint_Dummy_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_PressBarrel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_PressBarrel_001.SM_Blueprint_PressBarrel_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Fridge",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Fridge_001.SM_Blueprint_Fridge_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Furnace",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Furnace_001.SM_Blueprint_Furnace_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_ResearchTable",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_ResearchTable_001.SM_Blueprint_ResearchTable_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_MillStone",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Millstone_001.SM_Blueprint_Millstone_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Mortar",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Mortar_001.SM_Blueprint_Mortar_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Chest",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Chest_001.SM_Blueprint_Chest_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_StorageChest",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Chest_002.SM_Blueprint_Chest_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Door",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Door_002.SM_Blueprint_Door_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Reinforced_Door",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Door_001.SM_Blueprint_Door_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_Window",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Window_001.SM_Blueprint_Window_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Building_BuildingPlan",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Scroll",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001.SM_Blueprint_BP_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_BrokenShovel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_BrokenShovel_001.SM_Weapon_BrokenShovel_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_WoodenSpear",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Spear",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_001.SM_Spear_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_MetalSpear",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Spear",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_002.SM_Spear_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Equipment_BigClub",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "TwoHanded",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Club_001.SM_TH_Club_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Equipment_RoughIronSword",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "TwoHanded",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Sword_002.SM_TH_Sword_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Equipment_ElegantCutlass",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "TwoHanded",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Sword_001.SM_TH_Sword_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_StoneShovel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_003.SM_Shovel_003'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Pistol",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_FireArm.BP_UsableItem_FireArm_C'",
+		"EquipmentStance": "Pistol",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Pistol_001.SM_Pistol_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Pistol_Gold",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_FireArm.BP_UsableItem_FireArm_C'",
+		"EquipmentStance": "Pistol",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Pistol_002.SM_Pistol_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Blunderbuss",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_FireArm.BP_UsableItem_FireArm_C'",
+		"EquipmentStance": "Blunderbuss",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Blunderbuss_001.SM_Blunderbuss_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_GoldBlunderbuss",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_FireArm.BP_UsableItem_FireArm_C'",
+		"EquipmentStance": "Blunderbuss",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Blunderbuss_002.SM_Blunderbuss_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Rifle",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_FireArm.BP_UsableItem_FireArm_C'",
+		"EquipmentStance": "Rifle",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Rifle_001.SM_Rifle_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Axe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Polearm",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Axe_001.SM_Axe_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Hammer",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Polearm",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hammer_001.SM_Hammer_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Polearm",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Polearm",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Polearm_001.SM_Polearm_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Starfish_Axe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Polearm",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Axe_002.SM_Axe_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Bone_Hammer",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Polearm",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hammer_002.SM_Hammer_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Bone_Polearm",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Polearm",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Polearm_002.SM_Polearm_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_GrenadeLauncher",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/GrenadeLauncher/BP_UsableItem_GrenadeLauncher.BP_UsableItem_GrenadeLauncher_C'",
+		"EquipmentStance": "GrenadeLauncher",
+		"SocketName": "hand_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SK_Weapon_GrenadeLauncher.SK_Weapon_GrenadeLauncher'",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_AssaultRifle",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/AssaultRifle/BP_UsableItem_AssaultRifle.BP_UsableItem_AssaultRifle_C'",
+		"EquipmentStance": "AssaultRifle",
+		"SocketName": "hand_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SK_Assault_Rifle.SK_Assault_Rifle'",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Torch",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Torch/BP_UsableItem_Torch.BP_UsableItem_Torch_C'",
+		"EquipmentStance": "Torch",
+		"SocketName": "hand_r_torch",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Torch/SM_Torch_001.SM_Torch_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Crossbow",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Crossbow/BP_UsableItem_Crossbow.BP_UsableItem_Crossbow_C'",
+		"EquipmentStance": "Crossbow",
+		"SocketName": "hand_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SK_Weapon_Crossbow.SK_Weapon_Crossbow'",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Crossbow_002",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Crossbow/BP_UsableItem_LightCrossbow.BP_UsableItem_LightCrossbow_C'",
+		"EquipmentStance": "LightCrossbow",
+		"SocketName": "hand_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SK_Weapon_Crossbow_Light.SK_Weapon_Crossbow_Light'",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Bow",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Bow/BP_UsableItem_Bow.BP_UsableItem_Bow_C'",
+		"EquipmentStance": "Bow",
+		"SocketName": "hand_l",
+		"StaticMesh": "None",
+		"SkeletalMesh": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SK_Bow.SK_Bow'",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_WateringCan",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/WateringCan/BP_UsableItem_WateringCan.BP_UsableItem_WateringCan_C'",
+		"EquipmentStance": "WateringCan",
+		"SocketName": "hand_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SK_WateringCan.SK_WateringCan'",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": -0,
+				"Y": 0,
+				"Z": -0.99999994039535522,
+				"W": 1.7881393432617188e-07
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Magic_Fireball",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Magic/BP_UsableItem_Fire.BP_UsableItem_Fire_C'",
+		"EquipmentStance": "Magic",
+		"SocketName": "hand_r_magic",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Magic_Food",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Magic/BP_UsableItem_CreateFood.BP_UsableItem_CreateFood_C'",
+		"EquipmentStance": "Magic",
+		"SocketName": "hand_r_magic",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Magic_Water",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Magic/BP_UsableItem_CreateWater.BP_UsableItem_CreateWater_C'",
+		"EquipmentStance": "Magic",
+		"SocketName": "hand_r_magic",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Magic_Healing",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Magic/BP_UsableItem_Healing.BP_UsableItem_Healing_C'",
+		"EquipmentStance": "Magic",
+		"SocketName": "hand_r_magic",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Magic_Teleportation",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Magic/BP_UsableItem_Teleportation.BP_UsableItem_Teleportation_C'",
+		"EquipmentStance": "Magic",
+		"SocketName": "hand_r_magic",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_FishingRod",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/FishingRod/BP_UsableItem_FishingRod.BP_UsableItem_FishingRod_C'",
+		"EquipmentStance": "FishingRod",
+		"SocketName": "hand_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SK_FishingRod.SK_FishingRod'",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Bomb",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Bomb/BP_UsableItem_Bomb.BP_UsableItem_Bomb_C'",
+		"EquipmentStance": "Bomb",
+		"SocketName": "hand_r_bomb",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Bomb_001.SM_Bomb_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Bomb_Contact",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Bomb/BP_UsableItem_Bomb.BP_UsableItem_Bomb_C'",
+		"EquipmentStance": "Bomb",
+		"SocketName": "hand_r_bomb",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Bomb_002.SM_Bomb_002'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_Bomb_Remote",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Remote",
+		"SocketName": "hand_r_remote",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_C5_Base_Dropped_001.SM_C5_Base_Dropped_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Weapon_ThrowingBlade",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "ThrowingBlade",
+		"SocketName": "hand_r_throwingblade",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Throwing_Blade_001.SM_Throwing_Blade_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Tool_Detonator",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Detonator",
+		"SocketName": "hand_r_detonator",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_C5_Detonator_001.SM_C5_Detonator_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	}
+]

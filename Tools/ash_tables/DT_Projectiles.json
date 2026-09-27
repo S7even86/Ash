@@ -1,0 +1,1151 @@
+[
+	{
+		"Name": "Ammo_Bow_Arrow",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Ammo_Bow_Arrow"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Arrow.BP_Projectile_Arrow_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Arrow_Projectile.SM_Arrow_Projectile'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Arrow_Projectile.SM_Arrow_Projectile'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 12000,
+		"SpeedImpulseMultiplier": 0.15,
+		"BaseDamage": 0,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Value": 2
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Value": 1
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Ammo_Crossbow_Bolt",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Ammo_Crossbow_Bolt"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Bolt.BP_Projectile_Bolt_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SM_Bolt_Projectile.SM_Bolt_Projectile'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SM_Bolt_Projectile.SM_Bolt_Projectile'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 20000,
+		"SpeedImpulseMultiplier": 0.1,
+		"BaseDamage": 0,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Value": 2
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Value": 1
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Ammo_GrenadeLauncher_Grenade",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Ammo_GrenadeLauncher_Grenade"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_GrenadeLauncher.BP_Projectile_GrenadeLauncher_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SM_Weapon_GrenadeLauncher_Projectile.SM_Weapon_GrenadeLauncher_Projectile'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SM_Weapon_GrenadeLauncher_Projectile.SM_Weapon_GrenadeLauncher_Projectile'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 3500,
+		"SpeedImpulseMultiplier": 0,
+		"BaseDamage": 0,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"BaseDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Ranged"
+				},
+				"Value": 5
+			},
+			"ExplosiveDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 0
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_Tool_Stone",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_Tool_Stone"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Item_Stone.BP_Projectile_Item_Stone_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Pickaxe_Projectile_001.SM_Pickaxe_Projectile_001'",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 180,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": false,
+		"RotatingMovementRate":
+		{
+			"Pitch": -300,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 3000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 15,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.5
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.5
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_Tool_Metal",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_Tool_Metal"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Item_Metal.BP_Projectile_Item_Metal_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Pickaxe_Projectile_002.SM_Pickaxe_Projectile_002'",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 180,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": false,
+		"RotatingMovementRate":
+		{
+			"Pitch": -300,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 3000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 35,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.5
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.5
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_SharpStone",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_SharpStone"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Item_Stone.BP_Projectile_Item_Stone_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": false,
+		"RotationFollowsVelocity": false,
+		"RotatingMovementRate":
+		{
+			"Pitch": 360,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 1800,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 5,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.5
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.5
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_Bomb",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_Bomb"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Bomb.BP_Projectile_Bomb_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Bomb_001.SM_Bomb_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Bomb_001.SM_Bomb_001'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": false,
+		"RotatingMovementRate":
+		{
+			"Pitch": 90,
+			"Yaw": 180,
+			"Roll": 360
+		},
+		"InitialSpeed": 1500,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 0,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"ExplosiveDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 100
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_Bomb_Contact",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_Bomb_Contact"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Bomb_Contact.BP_Projectile_Bomb_Contact_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Bomb_002.SM_Bomb_002'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Bomb_002.SM_Bomb_002'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": false,
+		"RotatingMovementRate":
+		{
+			"Pitch": 90,
+			"Yaw": 180,
+			"Roll": 360
+		},
+		"InitialSpeed": 1500,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 0,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": false,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"ExplosiveDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 80
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_Bomb_Remote",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_Bomb_Remote"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Bomb_Remote.BP_Projectile_Bomb_Remote_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_C5_Base_Dropped_001.SM_C5_Base_Dropped_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_C5_Base_Dropped_001.SM_C5_Base_Dropped_001'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 1000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 0,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": false,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"ExplosiveDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 80
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Building_Trap_Remote"
+			}
+		}
+	},
+	{
+		"Name": "Item_Torch",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_Torch"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Item_Torch.BP_Projectile_Item_Torch_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Torch/SM_Torch_001.SM_Torch_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Torch/SM_Torch_001.SM_Torch_001'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": false,
+		"RotatingMovementRate":
+		{
+			"Pitch": -360,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 2000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 10,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.5
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.5
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_Shovel_Stone",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_Shovel_Stone"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Item_Stone.BP_Projectile_Item_Stone_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Shovel_Projectile_003.SM_Shovel_Projectile_003'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_003.SM_Shovel_003'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": -90,
+			"Yaw": 180,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 2000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 15,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_Shovel_Metal",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_Shovel_Metal"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Item_Metal.BP_Projectile_Item_Metal_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Shovel_Projectile_001.SM_Shovel_Projectile_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_001.SM_Shovel_001'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": -90,
+			"Yaw": 180,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 2000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 30,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Item_ThrowingBlade",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Item_ThrowingBlade"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Item_Metal.BP_Projectile_Item_Metal_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Throwing_Blade_Projectile_001.SM_Throwing_Blade_Projectile_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Throwing_Blade_001.SM_Throwing_Blade_001'",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": -90,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 5000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 10,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Ranged.BP_DamageType_Ranged_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Value": 2
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Value": 1
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Spell_Fireball",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Spell_Fireball"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Fireball.BP_Projectile_Fireball_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SM_Weapon_GrenadeLauncher_Projectile.SM_Weapon_GrenadeLauncher_Projectile'",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 5000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 100,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Fire.BP_DamageType_Fire_C'",
+		"ApplyHitDamage": true,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Value": 25
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Value": 5
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+			"TreeDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			},
+			"MineDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+						},
+						"Value": 0.25
+					}
+				]
+			}
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Spell_Firebomb",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Spell_Firebomb"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Firebomb.BP_Projectile_Firebomb_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SM_Weapon_GrenadeLauncher_Projectile.SM_Weapon_GrenadeLauncher_Projectile'",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 3000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 0,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Fire.BP_DamageType_Fire_C'",
+		"ApplyHitDamage": false,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"ExplosiveDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 100
+			},
+			"ExplosiveRadiusInner":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Radius.Inner"
+				},
+				"Value": 100
+			},
+			"ExplosiveRadiusFalloff":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Radius.Falloff"
+				},
+				"Value": 300
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Spell_Meteor",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+			"RowName": "Spell_Meteor"
+		},
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Meteor.BP_Projectile_Meteor_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Characters/Jess/Weapons/SM_Weapon_GrenadeLauncher_Projectile.SM_Weapon_GrenadeLauncher_Projectile'",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"ParticleSystem": "None",
+		"RelativeRotation":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialRotationToVelocity": true,
+		"RotationFollowsVelocity": true,
+		"RotatingMovementRate":
+		{
+			"Pitch": 0,
+			"Yaw": 0,
+			"Roll": 0
+		},
+		"InitialSpeed": 8000,
+		"SpeedImpulseMultiplier": 0.2,
+		"BaseDamage": 0,
+		"DamageType": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Fire.BP_DamageType_Fire_C'",
+		"ApplyHitDamage": false,
+		"ModifyDamage": true,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"ExplosiveDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 100
+			},
+			"ExplosiveRadiusInner":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Radius.Inner"
+				},
+				"Value": 200
+			},
+			"ExplosiveRadiusFalloff":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Radius.Falloff"
+				},
+				"Value": 400
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	}
+]

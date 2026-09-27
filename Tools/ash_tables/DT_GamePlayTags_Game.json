@@ -1,0 +1,12 @@
+[
+	{
+		"Name": "EasyRPG.Game.SingleplayerLevel.PortalActivated",
+		"Tag": "EasyRPG.Game.SingleplayerLevel.PortalActivated",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Game.SingleplayerLevel.PortalCleared",
+		"Tag": "EasyRPG.Game.SingleplayerLevel.PortalCleared",
+		"DevComment": ""
+	}
+]

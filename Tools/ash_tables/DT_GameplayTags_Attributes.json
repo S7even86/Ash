@@ -1,0 +1,157 @@
+[
+	{
+		"Name": "EasyRPG.Attributes.Base.MaxHealth",
+		"Tag": "EasyRPG.Attributes.Base.MaxHealth",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.HealthRegeneration",
+		"Tag": "EasyRPG.Attributes.Base.HealthRegeneration",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.MaxEnergy",
+		"Tag": "EasyRPG.Attributes.Base.MaxEnergy",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.EnergyRegeneration",
+		"Tag": "EasyRPG.Attributes.Base.EnergyRegeneration",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Strength",
+		"Tag": "EasyRPG.Attributes.Characteristics.Strength",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Agility",
+		"Tag": "EasyRPG.Attributes.Characteristics.Agility",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Stamina",
+		"Tag": "EasyRPG.Attributes.Characteristics.Stamina",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Intelligence",
+		"Tag": "EasyRPG.Attributes.Characteristics.Intelligence",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Luck",
+		"Tag": "EasyRPG.Attributes.Characteristics.Luck",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.Damage",
+		"Tag": "EasyRPG.Attributes.Base.Damage",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.CriticalDamage",
+		"Tag": "EasyRPG.Attributes.Base.CriticalDamage",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.CriticalChance",
+		"Tag": "EasyRPG.Attributes.Base.CriticalChance",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.MaxWeight",
+		"Tag": "EasyRPG.Attributes.Base.MaxWeight",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.Armor",
+		"Tag": "EasyRPG.Attributes.Base.Armor",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.WoodcuttingDamage",
+		"Tag": "EasyRPG.Attributes.Base.WoodcuttingDamage",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.MiningDamage",
+		"Tag": "EasyRPG.Attributes.Base.MiningDamage",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.AttackRange",
+		"Tag": "EasyRPG.Attributes.Base.AttackRange",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ShootingRate",
+		"Tag": "EasyRPG.Attributes.Weapon.ShootingRate",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ShootingRange",
+		"Tag": "EasyRPG.Attributes.Weapon.ShootingRange",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ShootingRecoilScale",
+		"Tag": "EasyRPG.Attributes.Weapon.ShootingRecoilScale",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ShootingRecoilOffset",
+		"Tag": "EasyRPG.Attributes.Weapon.ShootingRecoilOffset",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ExplosiveDamage",
+		"Tag": "EasyRPG.Attributes.Weapon.ExplosiveDamage",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ExplosiveInnerRadius",
+		"Tag": "EasyRPG.Attributes.Weapon.ExplosiveInnerRadius",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ExplosiveFalloffRadius",
+		"Tag": "EasyRPG.Attributes.Weapon.ExplosiveFalloffRadius",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.SplitCount",
+		"Tag": "EasyRPG.Attributes.Weapon.SplitCount",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.SplitDispersion",
+		"Tag": "EasyRPG.Attributes.Weapon.SplitDispersion",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.InventorySlots",
+		"Tag": "EasyRPG.Attributes.Base.InventorySlots",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.MaxMana",
+		"Tag": "EasyRPG.Attributes.Base.MaxMana",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.ManaRegeneration",
+		"Tag": "EasyRPG.Attributes.Base.ManaRegeneration",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.Level",
+		"Tag": "EasyRPG.Attributes.Base.Level",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.ExtraLevel",
+		"Tag": "EasyRPG.Attributes.Base.ExtraLevel",
+		"DevComment": ""
+	}
+]

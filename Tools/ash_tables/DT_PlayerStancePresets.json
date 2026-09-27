@@ -1,0 +1,15 @@
+[
+	{
+		"Name": "Test_1",
+		"PresetName": "Test Preset",
+		"Interactions": [],
+		"InteractionsMapped":
+		{
+			"MainPressed":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_PlayerStanceInteractions.DT_PlayerStanceInteractions'",
+				"RowName": "Test_Attack"
+			}
+		}
+	}
+]

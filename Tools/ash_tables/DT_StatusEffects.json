@@ -1,0 +1,468 @@
+[
+	{
+		"Name": "Effect_Corn",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_Corn"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_ChangeState.BP_StatusEffect_ChangeState_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"388DBC714AA0CAB72F491198168C34E1\", \"Restores 5% health and 15% hunger. Can stack 3 times. Duration: 10 seconds.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Farming_Corn.T_Icon_Farming_Corn'",
+		"IsPositiveEffect": true,
+		"Duration": 10,
+		"MaxStack": 3,
+		"EffectAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.TickInterval"
+				},
+				"Value": 0.25
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Health.Max%PerSecond"
+				},
+				"Value": 0.005
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Hunger.Max%PerSecond"
+				},
+				"Value": 0.015
+			}
+		],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Effect_Beet",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_Beet"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_ChangeState.BP_StatusEffect_ChangeState_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"E44C16CA467C4C5ECB5C76AEF122D0AB\", \"Restores 10% health and hunger and increase melee damage by 15. Duration: 30 seconds.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Farming_Beet.T_Icon_Farming_Beet'",
+		"IsPositiveEffect": true,
+		"Duration": 30,
+		"MaxStack": 1,
+		"EffectAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.TickInterval"
+				},
+				"Value": 0.25
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Health.Max%PerSecond"
+				},
+				"Value": 0.0033
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Hunger.Max%PerSecond"
+				},
+				"Value": 0.0033
+			}
+		],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Melee"
+				},
+				"Value": 15
+			}
+		],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Effect_Pumpkin",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_Pumpkin"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_ChangeState.BP_StatusEffect_ChangeState_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"65FD84024826980AFAAD93BF898BB374\", \"Restores 30% health and hunger and add 30% melee resistance. Duration: 60 seconds.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Farming_Pumpkin.T_Icon_Farming_Pumpkin'",
+		"IsPositiveEffect": true,
+		"Duration": 60,
+		"MaxStack": 1,
+		"EffectAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.TickInterval"
+				},
+				"Value": 0.25
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Hunger.Max%PerSecond"
+				},
+				"Value": 0.005
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Health.Max%PerSecond"
+				},
+				"Value": 0.005
+			}
+		],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Melee%"
+				},
+				"Value": 0.3
+			}
+		],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Effect_Cabbage",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_Cabbage"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_ChangeState.BP_StatusEffect_ChangeState_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"84E9F5EC4FE624F5F2B5719E27A63A69\", \"Restores 10% health and hunger and increase max health by 25. Duration: 60 seconds.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Farming_Cabbage.T_Icon_Farming_Cabbage'",
+		"IsPositiveEffect": true,
+		"Duration": 60,
+		"MaxStack": 1,
+		"EffectAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.TickInterval"
+				},
+				"Value": 0.25
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Health.Max%PerSecond"
+				},
+				"Value": 0.0015
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Hunger.Max%PerSecond"
+				},
+				"Value": 0.0015
+			}
+		],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 25
+			}
+		],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Effect_UnderwaterBreathing",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_UnderwaterBreathing"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Presets/BP_StatusEffect_UnderwaterBreathing.BP_StatusEffect_UnderwaterBreathing_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"D9E923254565DFA7F40CE9A0BED66491\", \"Allows to breath under water.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hotbar_Oxygen.T_Icon_Hotbar_Oxygen'",
+		"IsPositiveEffect": true,
+		"Duration": 60,
+		"MaxStack": 1,
+		"EffectAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Oxygen.ValuePerSecond"
+				},
+				"Value": 2.5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.TickInterval"
+				},
+				"Value": 0
+			}
+		],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Effect_Healing",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_Healing"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_ChangeState.BP_StatusEffect_ChangeState_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"F383ACB540C967E769C31C890E220A13\", \"Restores 25% health over time. Duration: 5 sec.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hotbar_Health.T_Icon_Hotbar_Health'",
+		"IsPositiveEffect": true,
+		"Duration": 5,
+		"MaxStack": 1,
+		"EffectAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Health.Max%PerSecond"
+				},
+				"Value": 0.05
+			}
+		],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Effect_MagicShield",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_MagicShield"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Presets/BP_StatusEffect_MagicShield.BP_StatusEffect_MagicShield_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"4BD62DC14B339DE95B0C4689C520F231\", \"Increases character damage resistance by 50%. Duration: 30 sec.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hotbar_Durability.T_Icon_Hotbar_Durability'",
+		"IsPositiveEffect": true,
+		"Duration": 30,
+		"MaxStack": 1,
+		"EffectAttributes": [],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Overall%"
+				},
+				"Value": 0.5
+			}
+		],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Effect_Bleeding",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_Bleeding"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_TickDamage.BP_StatusEffect_TickDamage_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"D80749F6445A636F2A7E298DF7BDEE6B\", \"Loses 5 health per second. Duration: 10 seconds.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hotbar_Bleeding.T_Icon_Hotbar_Bleeding'",
+		"IsPositiveEffect": false,
+		"Duration": 10,
+		"MaxStack": 1,
+		"EffectAttributes": [],
+		"EffectAttributesMapped":
+		{
+			"DamagePerSecond":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Damage.ValuePerSecond"
+				},
+				"Value": 5
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Effect_Trapped",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_Trapped"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_OverrideSpeed.BP_StatusEffect_OverrideSpeed_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"[0A9DE747486ADF718CEE118A06F80352]\", \"3610830446E61A457982FC82884711E3\", \"Character can\\'t move.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Trap.T_Icon_Trap'",
+		"IsPositiveEffect": false,
+		"Duration": 1.5,
+		"MaxStack": 1,
+		"EffectAttributes": [],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	}
+]

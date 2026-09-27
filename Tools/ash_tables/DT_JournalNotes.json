@@ -1,0 +1,634 @@
+[
+	{
+		"Name": "Other_EasySurvivalRPG",
+		"NoteID": "Other_EasySurvivalRPG",
+		"NoteType": "Other",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes\", \"Other_EasySurvivalRPG\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Other_BasicControls",
+		"NoteID": "Other_BasicControls",
+		"NoteType": "Other",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes\", \"Other_BasicControls\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Other_WeaponControls",
+		"NoteID": "Other_WeaponControls",
+		"NoteType": "Other",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes\", \"Other_WeaponControls\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Other_InventoryControls",
+		"NoteID": "Other_InventoryControls",
+		"NoteType": "Other",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes\", \"Other_InventoryControls\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Other_BuildingControls",
+		"NoteID": "Other_BuildingControls",
+		"NoteType": "Other",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes\", \"Other_BuildingControls\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_MI_1",
+		"NoteID": "Quest_MI",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Singleplayer_MisteriousIsland_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_MI_2",
+		"NoteID": "Quest_MI",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Singleplayer_MisteriousIsland_2\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_MI_3",
+		"NoteID": "Quest_MI",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_MI_3\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_MI_4",
+		"NoteID": "Quest_MI",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_MI_4\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_1",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_2",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_2\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_3",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_3\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_4",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_4\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_5",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_5\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_6",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_6\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_7",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_7\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_8",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_8\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_9",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_9\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_10",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_10\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_11",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_11\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_12",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_12\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_13",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_13\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_14",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_14\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_15",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_15\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_16",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_16\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_17",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_17\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_18",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_18\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_19",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_19\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_20",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_20\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_21",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_21\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_22",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_22\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_23",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_23\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_24",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_24\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_25",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_25\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_26",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_26\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_27",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_27\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_28",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_28\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_29",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_29\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_30",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_30\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_31",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_31\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_32",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_32\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_33",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_33\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_34",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_34\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_35",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_35\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_36",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_36\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_37",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_37\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_38",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_38\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_39",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_39\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_40",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_40\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_41",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_41\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_Training_42",
+		"NoteID": "Quest_Training",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training\", \"Training_42\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_BT_3",
+		"NoteID": "Quest_BT",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_BT_3\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_BT_2",
+		"NoteID": "Quest_BT",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_BT_2\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_BT_1",
+		"NoteID": "Quest_BT",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_BT_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_ST_1",
+		"NoteID": "Quest_ST",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_StrangerThings_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_ST_2",
+		"NoteID": "Quest_ST",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_StrangerThings_2\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_ST_3",
+		"NoteID": "Quest_ST",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_StrangerThings_3\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_ST_4",
+		"NoteID": "Quest_ST",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_StrangerThings_4\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_RR_1",
+		"NoteID": "Quest_RR",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_RatRace_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_RR_2",
+		"NoteID": "Quest_RR",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_RatRace_2\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_RR_3",
+		"NoteID": "Quest_RR",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_RatRace_3\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_RR_4",
+		"NoteID": "Quest_RR",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_RatRace_4\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_WB_1",
+		"NoteID": "Quest_WB",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_WB_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_WB_2",
+		"NoteID": "Quest_WB",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_WB_2\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_1",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_2",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_2\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_3",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_3\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_4",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_4\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_5",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_5\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_6",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_6\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_7",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_7\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_8",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_8\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_9",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_9\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_GD_10",
+		"NoteID": "Quest_GD",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_GD_10\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_FH_1",
+		"NoteID": "Quest_FH",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_FH_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_FH_2",
+		"NoteID": "Quest_FH",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_FH_2\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_FH_3",
+		"NoteID": "Quest_FH",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_FH_3\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_FH_4",
+		"NoteID": "Quest_FH",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_FH_4\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	},
+	{
+		"Name": "Quest_TE_1",
+		"NoteID": "Quest_TE",
+		"NoteType": "ActiveQuest",
+		"Text": "LOCTABLE(\"/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests\", \"Quest_TE_1\")",
+		"QuestProgressText": "",
+		"QuestIsTracked": true
+	}
+]

@@ -1,0 +1,930 @@
+[
+	{
+		"Name": "Ability_Corn",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Corn"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.BP_Ability_Base_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"D6852813460D43A967A9309BFE982F15\", \"Restores 5% health and 15% hunger. Can stack 3 times. Duration: 10 seconds.\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"StatusEffect":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+				"RowName": "Effect_Corn"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Beet",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Beet"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.BP_Ability_Base_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"861149DB4B4C8F834EC40B998CC924E4\", \"Restores 10% health and hunger and increase melee damage by 15. Duration: 30 seconds.\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"StatusEffect":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+				"RowName": "Effect_Beet"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Pumpkin",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Pumpkin"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.BP_Ability_Base_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"B63429744AEB081DFD295FBB7C0D47B6\", \"Restores 30% health and hunger and add 30% melee resistance. Duration: 60 seconds.\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"StatusEffect":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+				"RowName": "Effect_Pumpkin"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Cabbage",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Cabbage"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.BP_Ability_Base_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"62DEFF5F4267FE288B0870A624E87BBD\", \"Restores 10% health and hunger and increase max health by 25. Duration: 60 seconds.\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"StatusEffect":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+				"RowName": "Effect_Cabbage"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Fireball",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Fireball"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"697090AD4921E50FB5F4C3964AC22706\", \"Manacost: 5\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Speed"
+				},
+				"Value": 5000
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Fire"
+				},
+				"Value": 100
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=Fireball",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Spell_Fireball"
+			}
+		}
+	},
+	{
+		"Name": "Ability_CreateFood",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_CreateFood"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/SkillAbilities/BP_Ability_CreateItems_CreateFood.BP_Ability_CreateItems_CreateFood_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"3C5FF31D4E73FF3F10F91091B4965E1E\", \"Manacost: 15\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 15
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=CreateFood",
+		"Handles":
+		{
+			"LootList":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+				"RowName": "Ability_CreateFood"
+			}
+		}
+	},
+	{
+		"Name": "Ability_CreateWater",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_CreateWater"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/SkillAbilities/BP_Ability_CreateItems_CreateWater.BP_Ability_CreateItems_CreateWater_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"B27FBFE54B6DFBEECD57848F052907DF\", \"Manacost: 15\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 15
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=CreateWater",
+		"Handles":
+		{
+			"LootList":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+				"RowName": "Ability_CreateWater"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Firebomb",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Firebomb"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/SkillAbilities/BP_Ability_Launch_Firebomb.BP_Ability_Launch_Firebomb_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"C0C86009457D51EEB8E0C1B51112A0D6\", \"Manacost: 25\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 25
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Speed"
+				},
+				"Value": 3000
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 100
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Radius.Inner"
+				},
+				"Value": 100
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Radius.Falloff"
+				},
+				"Value": 300
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=Firebomb",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Spell_Firebomb"
+			}
+		}
+	},
+	{
+		"Name": "Ability_UnderwaterBreathing",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_UnderwaterBreathing"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.BP_Ability_Base_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"7D0F3CFC421D89EB32EF3DAD4D21B73A\", \"Manacost: 10\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 10
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=UnderwaterBreathing",
+		"Handles":
+		{
+			"StatusEffect":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+				"RowName": "Effect_UnderwaterBreathing"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Healing",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Healing"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.BP_Ability_Base_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"4CFC3FB74EB170FA666322BDF5C5A551\", \"Manacost: 10\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 10
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=Healing",
+		"Handles":
+		{
+			"StatusEffect":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+				"RowName": "Effect_Healing"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Meteor",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Meteor"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/SkillAbilities/BP_Ability_Trace_Meteor.BP_Ability_Trace_Meteor_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"EC9EEBDE4C4C7B916DF14C96710CEF8C\", \"Manacost: 50\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 50
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Trace.Distance"
+				},
+				"Value": 5000
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Speed"
+				},
+				"Value": 8000
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 100
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=Meteor",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Spell_Meteor"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Teleportation",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Teleportation"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/SkillAbilities/BP_Ability_Trace_Teleportation.BP_Ability_Trace_Teleportation_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"132A9E5E451949CCDE2CEF9417B59A16\", \"Manacost: 15.\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 15
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=Teleportation",
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Ability_MagicShield",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_MagicShield"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.BP_Ability_Base_C'",
+		"Description": "NSLOCTEXT(\"[2375E09D4A5C73944FB37BBA32993A5A]\", \"FE0368524B81CDBD01A161A02BD0E2A5\", \"Manacost: 30\")",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Cost.Mana.Value"
+				},
+				"Value": 30
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=MagicShield",
+		"Handles":
+		{
+			"StatusEffect":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+				"RowName": "Effect_MagicShield"
+			}
+		}
+	},
+	{
+		"Name": "Ability_Armageddon",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Ability_Armageddon"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/SkillAbilities/BP_Ability_Armageddon.BP_Ability_Armageddon_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Speed"
+				},
+				"Value": 8000
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.AbilitySystem.Projectile.Damage.Explosive"
+				},
+				"Value": 300
+			}
+		],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "?Animation=Meteor",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Spell_Meteor"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Ammo_Arrow",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Ammo_Arrow"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Ammo_Bow_Arrow"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Ammo_Bolt",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Ammo_Bolt"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Ammo_Crossbow_Bolt"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Ammo_Grenade",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Ammo_Grenade"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Ammo_GrenadeLauncher_Grenade"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Tool_Stone",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Tool_Stone"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_Tool_Stone"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Tool_Metal",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Tool_Metal"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_Tool_Metal"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_SharpStone",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_SharpStone"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_SharpStone"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Bomb",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Bomb"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_Bomb"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Bomb_Contact",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Bomb_Contact"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_Bomb_Contact"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Bomb_Remote",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Bomb_Remote"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_Bomb_Remote"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Torch",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Torch"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_Torch"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Shovel_Stone",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Shovel_Stone"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_Shovel_Stone"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_Shovel_Metal",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_Shovel_Metal"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_Shovel_Metal"
+			}
+		}
+	},
+	{
+		"Name": "Item_Launch_ThrowingBlade",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
+			"RowName": "Item_Launch_ThrowingBlade"
+		},
+		"AbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Launch.BP_Ability_Launch_C'",
+		"Description": "",
+		"CooldownID": "None",
+		"CooldownTime": 0,
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"Handles":
+		{
+			"Projectile":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
+				"RowName": "Item_ThrowingBlade"
+			}
+		}
+	}
+]

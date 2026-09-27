@@ -1,0 +1,2774 @@
+[
+	{
+		"Name": "Attack_Common_A1",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Hands_A1.A_Jess_Combat_Hands_A1'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Common_A2",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Hands_A2.A_Jess_Combat_Hands_A2'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Common_A3",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Hands_A3.A_Jess_Combat_Hands_A3'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Sword_A1",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_OH_A1.A_Jess_Combat_OH_A1'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Sword_A2",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_OH_A2.A_Jess_Combat_OH_A2'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Sword_A3",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_OH_A3.A_Jess_Combat_OH_A3'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Spear_A1",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Spear_A1.A_Jess_Combat_Spear_A1'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Spear_A2",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Spear_A2.A_Jess_Combat_Spear_A2'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Spear_A3",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Spear_A3.A_Jess_Combat_Spear_A3'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_TwoHanded_A1",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_TH_A1.A_Jess_Combat_TH_A1'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_TwoHanded_A2",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_TH_A2.A_Jess_Combat_TH_A2'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_TwoHanded_A3",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_TH_A3.A_Jess_Combat_TH_A3'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Polearm_A1",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Polearm_A1.A_Jess_Combat_Polearm_A1'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Polearm_A2",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Polearm_A2.A_Jess_Combat_Polearm_A2'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Polearm_A3",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Polearm_A3.A_Jess_Combat_Polearm_A3'",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_Torch_A1",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Torch_A1.A_Jess_Combat_Torch_A1'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1.1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_ThrowingBlade_A1",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Throwing_Blade_A1.A_Jess_Throwing_Blade_A1'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1.6,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_ThrowingBlade_A2",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Throwing_Blade_A2.A_Jess_Throwing_Blade_A2'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1.6,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Attack_ThrowingBlade_A3",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Throwing_Blade_A3.A_Jess_Throwing_Blade_A3'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1.6,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Pistol",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Pistol_Idle_Shoot_2.A_Jess_Combat_Pistol_Idle_Shoot_2'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Blunderbuss",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Blunderbuss_Idle_Shoot.A_Jess_Combat_Blunderbuss_Idle_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Rifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Rifle_Idle_Shoot.A_Jess_Combat_Rifle_Idle_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_AssaultRifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Assault_Rifle_Idle_Shoot.A_Jess_Combat_Assault_Rifle_Idle_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_GrenadeLauncher",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_GrenadeLauncher_Idle_Shoot.A_Jess_Combat_GrenadeLauncher_Idle_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Crossbow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Crossbow_Load_Idle_Shoot.A_Jess_Combat_Crossbow_Load_Idle_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Aiming_Pistol",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Pistol_Aim_Shoot.A_Jess_Combat_Pistol_Aim_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Aiming_Blunderbuss",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Blunderbuss_Aim_Shoot.A_Jess_Combat_Blunderbuss_Aim_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Aiming_Rifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Rifle_Aim_Shoot.A_Jess_Combat_Rifle_Aim_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Aiming_AssaultRifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Assault_Rifle_Aim_Shoot.A_Jess_Combat_Assault_Rifle_Aim_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Aiming_GrenadeLauncher",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_GrenadeLauncher_Aim_Shoot.A_Jess_Combat_GrenadeLauncher_Aim_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Shoot_Aiming_Crossbow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Crossbow_Aim_Shoot.A_Jess_Combat_Crossbow_Aim_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Pistol",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Pistol_Idle_Reload.A_Jess_Combat_Pistol_Idle_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Blunderbuss",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Blunderbuss_Idle_Reload.A_Jess_Combat_Blunderbuss_Idle_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Rifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Rifle_Idle_Reload.A_Jess_Combat_Rifle_Idle_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_AssaultRifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Assault_Rifle_Idle_Reload.A_Jess_Combat_Assault_Rifle_Idle_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_GrenadeLauncher",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_GrenadeLauncher_Idle_Reload.A_Jess_Combat_GrenadeLauncher_Idle_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Crossbow",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Crossbow_Idle_Reload.AM_Jess_Combat_Crossbow_Idle_Reload'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_LightCrossbow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Crossbow_Idle_Reload_Light.A_Jess_Combat_Crossbow_Idle_Reload_Light'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Aiming_Pistol",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Pistol_Aim_Reload.A_Jess_Combat_Pistol_Aim_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Aiming_Blunderbuss",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Blunderbuss_Aim_Reload.A_Jess_Combat_Blunderbuss_Aim_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Aiming_Rifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Rifle_Aim_Reload.A_Jess_Combat_Rifle_Aim_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Aiming_AssaultRifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Assault_Rifle_Aim_Reload.A_Jess_Combat_Assault_Rifle_Aim_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Aiming_GrenadeLauncher",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_GrenadeLauncher_Idle_Reload.A_Jess_Combat_GrenadeLauncher_Idle_Reload'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Aiming_Crossbow",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Crossbow_Aim_Reload.AM_Jess_Combat_Crossbow_Aim_Reload'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Reload_Aiming_LightCrossbow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Crossbow_Aim_Reload_Light.A_Jess_Combat_Crossbow_Aim_Reload_Light'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Throw_Bomb",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Bomb_Throw_InFront.A_Jess_Combat_Bomb_Throw_InFront'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.15,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Throw_Aiming_Bomb",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Bomb_Throw_End.A_Jess_Combat_Bomb_Throw_End'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Throw_Aiming_Tool",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Tools_ThrowEnd.A_Jess_Tools_ThrowEnd'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1.5,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Throw_Aiming_Torch",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Torch_ThrowEnd.A_Jess_Torch_ThrowEnd'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Throw_Aiming_Stone",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Stone_ThrowEnd.A_Jess_Stone_ThrowEnd'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Throw_Aiming_Shovel",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Showel_ThrowEnd.A_Jess_Showel_ThrowEnd'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Throw_Aiming_ThrowingBlade",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Throwing_Blade_End.A_Jess_Throwing_Blade_End'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Throw_Aiming_Remote",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_RB_ThrowEnd.A_Jess_Combat_RB_ThrowEnd'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.5,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_Hatchet",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Hatchet_Miss.A_Jess_Hatchet_Miss'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_Hatchet_Hit",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Hatchet_Hit.A_Jess_Hatchet_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0.367
+		}
+	},
+	{
+		"Name": "Tool_Pickaxe",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Pickaxe_Miss.A_Jess_Pickaxe_Miss'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_Pickaxe_Hit",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Pickaxe_Hit.A_Jess_Pickaxe_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0.46
+		}
+	},
+	{
+		"Name": "Tool_Stone",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Stone_Miss.A_Jess_Stone_Miss'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_Stone_Hit",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Stone_Hit.A_Jess_Stone_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0.4
+		}
+	},
+	{
+		"Name": "Tool_Mallet",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Mallet_Hit.A_Jess_Mallet_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_WateringCan",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_WaterCan_Watering.A_Jess_WaterCan_Watering'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.75,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_Shovel",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Shovel_Mining.AM_Jess_Shovel_Mining'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_Shovel_Miss",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Shovel_Mining_Miss.AM_Jess_Shovel_Mining_Miss'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_FishingRod_Start",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_FishingRod_StartFishing.AM_Jess_FishingRod_StartFishing'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_FishingRod_Catch",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_FishingRod_EndFishing.AM_Jess_FishingRod_EndFishing'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Tool_Detonator",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Detonator_Use.A_Jess_Combat_Detonator_Use'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Charge_Start_Bow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Bow_Shoot_Start.A_Jess_Combat_Bow_Shoot_Start'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Charge_Release_Bow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Bow_Shoot.A_Jess_Combat_Bow_Shoot'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.05,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Food",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Eat.A_Jess_Eat'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Drink",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Drink.A_Jess_Drink'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Scroll",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Reading.A_Jess_Reading'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_Fireball",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Magic_Fireball.A_Jess_Combat_Magic_Fireball'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_Firebomb",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Magic_Firebomb.A_Jess_Combat_Magic_Firebomb'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_Meteor",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Magic_Ultimate.AM_Jess_Combat_Magic_Ultimate'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_CreateFood",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Magic_CreateFood.AM_Jess_Combat_Magic_CreateFood'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_CreateWater",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Magic_CreateWater.AM_Jess_Combat_Magic_CreateWater'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_Breath",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Magic_Breathing.AM_Jess_Combat_Magic_Breathing'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_Healing",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Magic_Healing.AM_Jess_Combat_Magic_Healing'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_Shield",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Magic_MagicShield.AM_Jess_Combat_Magic_MagicShield'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Use_Magic_Teleport",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_Magic_Teleportation.AM_Jess_Combat_Magic_Teleportation'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Default",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Jump_Start.A_Jess_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Sword",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_OH_Jump_Start.A_Jess_Combat_OH_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Shovel",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Shovel_Jump_Start.A_Jess_Shovel_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Scroll",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Blueprint_Jump_Start.A_Jess_Blueprint_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Stone",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Stone_Jump_Start.A_Jess_Stone_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Spear",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Spear_Jump_Start.A_Jess_Combat_Spear_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_TwoHanded",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_TH_Jump_Start.A_Jess_Combat_TH_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Polearm",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Polearm_Jump_Start.A_Jess_Combat_Polearm_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Pistol",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Pistol_Jump_Start.A_Jess_Combat_Pistol_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Blunderbuss",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Blunderbuss_Jump_Start.A_Jess_Combat_Blunderbuss_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Rifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Rifle_Jump_Start.A_Jess_Combat_Rifle_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_AssaultRifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Assault_Rifle_Jump_Start.A_Jess_Combat_Assault_Rifle_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_GrenadeLauncher",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_GrenadeLauncher_Jump_Start.A_Jess_Combat_GrenadeLauncher_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Torch",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Torch_Jump_Start.A_Jess_Torch_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Crossbow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Crossbow_Jump_Start.A_Jess_Combat_Crossbow_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Bow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Bow_Jump_Start.A_Jess_Combat_Bow_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_WateringCan",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_WaterCan_Jump_Start.A_Jess_WaterCan_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Magic",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Magic_Jump_Start.A_Jess_Combat_Magic_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_FishingRod",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_FishingRod_JumpStart.A_Jess_FishingRod_JumpStart'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Bomb",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Bomb_Jump_Start.A_Jess_Combat_Bomb_Jump_Start'",
+			"SlotName": "StateSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Jump_Landing",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Landing.AM_Jess_Landing'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Default",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_OH_Hit_01.A_Jess_Combat_OH_Hit_01'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Spear",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Spear_Hit.A_Jess_Combat_Spear_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_TwoHanded",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_TH_Hit.A_Jess_Combat_TH_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Polearm",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Polearm_Hit.A_Jess_Combat_Polearm_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Pistol",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Pistol_Hit.A_Jess_Combat_Pistol_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Blunderbuss",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Blunderbuss_Hit.A_Jess_Combat_Blunderbuss_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Rifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Rifle_Hit.A_Jess_Combat_Rifle_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_AssaultRifle",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Assault_Rifle_Idle_Hit.A_Jess_Combat_Assault_Rifle_Idle_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_GrenadeLauncher",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_GrenadeLauncher_Idle_Hit.A_Jess_Combat_GrenadeLauncher_Idle_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Torch",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Torch_Hit.A_Jess_Torch_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Crossbow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Crossbow_Idle_Hit.A_Jess_Combat_Crossbow_Idle_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Bow",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Bow_Idle_Hit.A_Jess_Combat_Bow_Idle_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_WateringCan",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_WaterCan_Hit.A_Jess_WaterCan_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Magic",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Magic_Idle_Hit.A_Jess_Combat_Magic_Idle_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "HitReaction_Bomb",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Bomb_Idle_Hit.A_Jess_Combat_Bomb_Idle_Hit'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Block_HitReaction_Sword",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_OH_Block_Hit.A_Jess_Combat_OH_Block_Hit'",
+			"SlotName": "Blocking",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Block_HitReaction_Spear",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Spear_Block_Hit.A_Jess_Combat_Spear_Block_Hit'",
+			"SlotName": "Blocking",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Block_HitReaction_TwoHanded",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_TH_Block_Hit.A_Jess_Combat_TH_Block_Hit'",
+			"SlotName": "Blocking",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Block_HitReaction_Polearm",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Combat_Polearm_Block_Hit.A_Jess_Combat_Polearm_Block_Hit'",
+			"SlotName": "Blocking",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.1,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": 0,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Death_Default",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Combat_OH_Death.AM_Jess_Combat_OH_Death'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.1,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Death_Swimming",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Swim_Death.AM_Jess_Swim_Death'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Logout_Default",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Sleep_Start.AM_Jess_Sleep_Start'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Login_Default",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Sleep_End.AM_Jess_Sleep_End'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Dialogue_Default",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Talk.A_Jess_Talk'",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Dialogue_Greetings",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Emotion_Hello.A_Jess_Emotion_Hello'",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Emote_Talk",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Talk.A_Jess_Talk'",
+			"SlotName": "UpperBody",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Emote_Greetings",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Emotion_Hello.A_Jess_Emotion_Hello'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Emote_PointTo",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Emotion_FingerPoint.A_Jess_Emotion_FingerPoint'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Emote_Clap",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Emotion_Clap.A_Jess_Emotion_Clap'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Emote_Dance",
+		"MontageToPlay":
+		{
+			"Montage": "/Script/Engine.AnimMontage'/Game/EasySurvivalRPG/Characters/Jess/Animations/AM_Jess_Emotion_Dance_01.AM_Jess_Emotion_Dance_01'",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "None",
+			"SlotName": "DefaultSlot",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	},
+	{
+		"Name": "Emote_Joke",
+		"MontageToPlay":
+		{
+			"Montage": "None",
+			"InPlayRate": 1,
+			"InTimeToStartMontageAt": 0,
+			"StopAllMontages": true
+		},
+		"AnimationToPlay":
+		{
+			"Anim": "/Script/Engine.AnimSequence'/Game/EasySurvivalRPG/Characters/Jess/Animations/A_Jess_Emotion_BB.A_Jess_Emotion_BB'",
+			"SlotName": "Shooting",
+			"BlendInTime": 0.25,
+			"BlendOutTime": 0.25,
+			"InPlayRate": 1,
+			"LoopCount": 1,
+			"BlendOutTriggerTime": -1,
+			"InTimeToStartMontageAt": 0
+		}
+	}
+]

@@ -1,0 +1,457 @@
+[
+	{
+		"Name": "EasyRPG.Items.Component",
+		"Tag": "EasyRPG.Items.Component",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Equipment",
+		"Tag": "EasyRPG.Items.Equipment",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Equipment.Head",
+		"Tag": "EasyRPG.Items.Equipment.Head",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Equipment.Body",
+		"Tag": "EasyRPG.Items.Equipment.Body",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Equipment.Pants",
+		"Tag": "EasyRPG.Items.Equipment.Pants",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Equipment.Hands",
+		"Tag": "EasyRPG.Items.Equipment.Hands",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Equipment.Feet",
+		"Tag": "EasyRPG.Items.Equipment.Feet",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Equipment.Feet.BootDecal",
+		"Tag": "EasyRPG.Items.Equipment.Feet.BootDecal",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Quest",
+		"Tag": "EasyRPG.Items.Quest",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Resource",
+		"Tag": "EasyRPG.Items.Resource",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Resource.Coins",
+		"Tag": "EasyRPG.Items.Resource.Coins",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Fuel",
+		"Tag": "EasyRPG.Items.Fuel",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Fuel.Foliage",
+		"Tag": "EasyRPG.Items.Fuel.Foliage",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Fuel.Wood",
+		"Tag": "EasyRPG.Items.Fuel.Wood",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Fuel.Coal",
+		"Tag": "EasyRPG.Items.Fuel.Coal",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Fuel.LiquidFuel",
+		"Tag": "EasyRPG.Items.Fuel.LiquidFuel",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Usable",
+		"Tag": "EasyRPG.Items.Usable",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Usable.Continuable",
+		"Tag": "EasyRPG.Items.Usable.Continuable",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Usable.Charging",
+		"Tag": "EasyRPG.Items.Usable.Charging",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Usable.UsedAtStart",
+		"Tag": "EasyRPG.Items.Usable.UsedAtStart",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Consumable",
+		"Tag": "EasyRPG.Items.Consumable",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Consumable.Rechargeable",
+		"Tag": "EasyRPG.Items.Consumable.Rechargeable",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Building",
+		"Tag": "EasyRPG.Items.Building",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Building.BuildingPlan",
+		"Tag": "EasyRPG.Items.Building.BuildingPlan",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool",
+		"Tag": "EasyRPG.Items.Tool",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool.Hatchet",
+		"Tag": "EasyRPG.Items.Tool.Hatchet",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool.Pickaxe",
+		"Tag": "EasyRPG.Items.Tool.Pickaxe",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool.Shovel",
+		"Tag": "EasyRPG.Items.Tool.Shovel",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool.Mallet",
+		"Tag": "EasyRPG.Items.Tool.Mallet",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool.Stone",
+		"Tag": "EasyRPG.Items.Tool.Stone",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Common",
+		"Tag": "EasyRPG.Items.Stance.Common",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Sword",
+		"Tag": "EasyRPG.Items.Stance.Sword",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Tool",
+		"Tag": "EasyRPG.Items.Stance.Tool",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Food",
+		"Tag": "EasyRPG.Items.Stance.Food",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Drink",
+		"Tag": "EasyRPG.Items.Stance.Drink",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Shovel",
+		"Tag": "EasyRPG.Items.Stance.Shovel",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Scroll",
+		"Tag": "EasyRPG.Items.Stance.Scroll",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Spear",
+		"Tag": "EasyRPG.Items.Stance.Spear",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Stone",
+		"Tag": "EasyRPG.Items.Stance.Stone",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.TwoHanded",
+		"Tag": "EasyRPG.Items.Stance.TwoHanded",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Polearm",
+		"Tag": "EasyRPG.Items.Stance.Polearm",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Pistol",
+		"Tag": "EasyRPG.Items.Stance.Pistol",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Blunderbuss",
+		"Tag": "EasyRPG.Items.Stance.Blunderbuss",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Rifle",
+		"Tag": "EasyRPG.Items.Stance.Rifle",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.AssaultRifle",
+		"Tag": "EasyRPG.Items.Stance.AssaultRifle",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Torch",
+		"Tag": "EasyRPG.Items.Stance.Torch",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.GrenadeLauncher",
+		"Tag": "EasyRPG.Items.Stance.GrenadeLauncher",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Crossbow",
+		"Tag": "EasyRPG.Items.Stance.Crossbow",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.LightCrossbow",
+		"Tag": "EasyRPG.Items.Stance.LightCrossbow",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Bow",
+		"Tag": "EasyRPG.Items.Stance.Bow",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Sword",
+		"Tag": "EasyRPG.Items.Weapon.Sword",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Spear",
+		"Tag": "EasyRPG.Items.Weapon.Spear",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.TwoHanded",
+		"Tag": "EasyRPG.Items.Weapon.TwoHanded",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Polearm",
+		"Tag": "EasyRPG.Items.Weapon.Polearm",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Pistol",
+		"Tag": "EasyRPG.Items.Weapon.Pistol",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Blunderbuss",
+		"Tag": "EasyRPG.Items.Weapon.Blunderbuss",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Rifle",
+		"Tag": "EasyRPG.Items.Weapon.Rifle",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.AssaultRifle",
+		"Tag": "EasyRPG.Items.Weapon.AssaultRifle",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Torch",
+		"Tag": "EasyRPG.Items.Weapon.Torch",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.GrenadeLauncher",
+		"Tag": "EasyRPG.Items.Weapon.GrenadeLauncher",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Crossbow",
+		"Tag": "EasyRPG.Items.Weapon.Crossbow",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.LightCrossbow",
+		"Tag": "EasyRPG.Items.Weapon.LightCrossbow",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Bow",
+		"Tag": "EasyRPG.Items.Weapon.Bow",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Ammo.Pistol",
+		"Tag": "EasyRPG.Items.Ammo.Pistol",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Ammo.Blunderbuss",
+		"Tag": "EasyRPG.Items.Ammo.Blunderbuss",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Ammo.Rifle",
+		"Tag": "EasyRPG.Items.Ammo.Rifle",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Ammo.AssaultRifle",
+		"Tag": "EasyRPG.Items.Ammo.AssaultRifle",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Ammo.GrenadeLauncher",
+		"Tag": "EasyRPG.Items.Ammo.GrenadeLauncher",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Ammo.Arrow",
+		"Tag": "EasyRPG.Items.Ammo.Arrow",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Ammo.Bolt",
+		"Tag": "EasyRPG.Items.Ammo.Bolt",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Repairable",
+		"Tag": "EasyRPG.Items.Repairable",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.RepairKit",
+		"Tag": "EasyRPG.Items.RepairKit",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.RepairKit.Ratio",
+		"Tag": "EasyRPG.Items.RepairKit.Ratio",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Fertilizer",
+		"Tag": "EasyRPG.Items.Fertilizer",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Equipment.Backpack",
+		"Tag": "EasyRPG.Items.Equipment.Backpack",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool.WateringCan",
+		"Tag": "EasyRPG.Items.Tool.WateringCan",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.WateringCan",
+		"Tag": "EasyRPG.Items.Stance.WateringCan",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Usable.Abstract",
+		"Tag": "EasyRPG.Items.Usable.Abstract",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Magic",
+		"Tag": "EasyRPG.Items.Stance.Magic",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool.FishingRod",
+		"Tag": "EasyRPG.Items.Tool.FishingRod",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Ammo.FishingRod",
+		"Tag": "EasyRPG.Items.Ammo.FishingRod",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.FishingRod",
+		"Tag": "EasyRPG.Items.Stance.FishingRod",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.AmmoRequired",
+		"Tag": "EasyRPG.Items.AmmoRequired",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Bomb",
+		"Tag": "EasyRPG.Items.Stance.Bomb",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Bomb",
+		"Tag": "EasyRPG.Items.Weapon.Bomb",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.ThrowingBlade",
+		"Tag": "EasyRPG.Items.Weapon.ThrowingBlade",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.ThrowingBlade",
+		"Tag": "EasyRPG.Items.Stance.ThrowingBlade",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Weapon.Remote",
+		"Tag": "EasyRPG.Items.Weapon.Remote",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Remote",
+		"Tag": "EasyRPG.Items.Stance.Remote",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Tool.Detonator",
+		"Tag": "EasyRPG.Items.Tool.Detonator",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Items.Stance.Detonator",
+		"Tag": "EasyRPG.Items.Stance.Detonator",
+		"DevComment": ""
+	}
+]

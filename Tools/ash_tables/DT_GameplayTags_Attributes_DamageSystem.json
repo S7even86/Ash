@@ -1,0 +1,102 @@
+[
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Overall",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Overall",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Overall%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Overall%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Melee",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Melee",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Melee%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Melee%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Ranged",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Ranged",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Ranged%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Ranged%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Explosion",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Explosion",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Explosion%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Explosion%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Fire",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Fire",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Fire%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Damage.Fire%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Overall",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Overall",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Overall%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Overall%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Melee",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Melee",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Melee%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Melee%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Ranged",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Ranged",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Ranged%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Ranged%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Explosion",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Explosion",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Explosion%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Explosion%",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Fire",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Fire",
+		"DevComment": ""
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Fire%",
+		"Tag": "EasyRPG.Attributes.DamageSystem.Resistance.Fire%",
+		"DevComment": ""
+	}
+]

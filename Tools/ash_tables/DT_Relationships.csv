@@ -1,0 +1,9 @@
+---,FriendlyFactions,EnemyFactions
+Player,"(SmallAnimals)","(Undead)"
+SmallAnimals,"(SmallAnimals)","(Player,Undead)"
+Undead,"(Undead,SmallAnimals)","(Player,Human)"
+Undead_Trader,"(Undead,SmallAnimals)",""
+Undead_Npc,"(Undead,SmallAnimals)",""
+Human,"(SmallAnimals,Human)","(Undead)"
+Chickens,"(SmallAnimals,Chickens,Pigs)","(Undead)"
+Pigs,"(SmallAnimals,Chickens,Pigs)","(Undead)"

@@ -1,0 +1,625 @@
+[
+	{
+		"Name": "EasyRPG.Attributes.Base.MaxHealth",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"A6E750C043734C41F1711FA64894EE46\", \"The amount of maximum health of the character.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.HealthRegeneration",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"A1D5EE984B7B8311D4450CB20E202CA4\", \"Regenerating the character\\'s health points.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.MaxEnergy",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"DA4AEB35478249B3F8381AAE173B0052\", \"The amount of maximum energy of the character.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.EnergyRegeneration",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.EnergyRegeneration"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"C4FF4FF94644334356965EA9295D4623\", \"Regenerating the character\\'s energy points.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Strength",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Characteristics.Strength"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"30C7E25A492DB73A0AF05F9C0D7435E2\", \"Affects the base damage and carried weight of the character.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Damage"
+				},
+				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 10
+			}
+		]
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Agility",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Characteristics.Agility"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"B5A46B4145895C6690074D8B453BA6BC\", \"Affects critical damage and base armor.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.CriticalDamage"
+				},
+				"Value": 0.03
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 1
+			}
+		]
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Stamina",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Characteristics.Stamina"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"29860CE14CB18359792D3091A1A069DB\", \"Affects the stock of maximum health and health regeneration.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 0.05
+			}
+		]
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Intelligence",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Characteristics.Intelligence"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"2863B38B442FD4EC942D97AFB96821BC\", \"Affects the base damage to ore veins and trees when gathering resources.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxMana"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.ManaRegeneration"
+				},
+				"Value": 0.25
+			}
+		]
+	},
+	{
+		"Name": "EasyRPG.Attributes.Characteristics.Luck",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Characteristics.Luck"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"DEDD0F0F4DB35A8D5559748128ABC8C1\", \"Affects the chance of critical damage.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.CriticalChance"
+				},
+				"Value": 0.01
+			}
+		]
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.Damage",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.Damage"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"ACA9990644D91386D75E6B8461351526\", \"The base damage that the character deals.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Overall"
+				},
+				"Value": 1
+			}
+		]
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.CriticalDamage",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.CriticalDamage"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"1EE1134B4C1E21F85454238939982C5C\", \"The critical damage that the character deals.\")",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.CriticalChance",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.CriticalChance"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"782F9D8A4DC98946CE6B60BA3CB68FF1\", \"Shows the chance of dealing critical damage.\")",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.MaxWeight",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"52ADE653448FF7171A770894C23F9A06\", \"The maximum weight the character can carry.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.Armor",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.Armor"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"801974FC425CA46A033D13A0C6CF5EE2\", \"The character\\'s base armor.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Overall"
+				},
+				"Value": 1
+			}
+		]
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.WoodcuttingDamage",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"67F75A414AD1C67F6CFB5DB62B8AB0E9\", \"The base damage that a character deals when chopping trees.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.MiningDamage",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"D4AD618C426642E47858159F4636A4F9\", \"The base damage that a character deals when mining.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.AttackRange",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.AttackRange"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"51E9C34A4AED8F415F0FDB8EAA7C9A10\", \"Weapon attack range.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ShootingRate",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Weapon.ShootingRate"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"1BB959574FE0EA38FE6121A497DD80B0\", \"Shooting rate for any kind of ranged weapon.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ShootingRange",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Weapon.ShootingRange"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"A47B2BA94A2BC8601D0E4784ED9E7EF9\", \"Ranged weapons range.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.InventorySlots",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.InventorySlots"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"BB9CADA849BBC92F8E3EE88DEEC9C0AC\", \"Max amount slots in the inventory.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ExplosiveDamage",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Weapon.ExplosiveDamage"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"D0D216D14ECDF692340F65883401BCE3\", \"Explosion damage.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Explosion"
+				},
+				"Value": 1
+			}
+		]
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ExplosiveFalloffRadius",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Weapon.ExplosiveFalloffRadius"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"55C134E3480BB70218DF0DBA560D3367\", \"The radius in which the explosion damage is dealt\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Weapon.ExplosiveInnerRadius",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Weapon.ExplosiveInnerRadius"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"026BC1824CD8B930990348B97AD7626F\", \"The radius in which the full explosion damage is dealt\")",
+		"ValueType": "Float",
+		"Visible": false,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.MaxMana",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.MaxMana"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"771B6E614339CF6254574AAB0EE7E7BE\", \"The amount of maximum mana of the character.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.ManaRegeneration",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.ManaRegeneration"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"CB1CC02044359B42DEEE3BB347E1F77F\", \"Regenerating the character\\'s mana points.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.Level",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.Level"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"A16AFFCE4CB67AEDFED2F9BD38EE15E8\", \"Initial character level.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.Base.ExtraLevel",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.Base.ExtraLevel"
+		},
+		"Description": "NSLOCTEXT(\"[19C3D25947F037D7549C329D128524D5]\", \"DA3D8A584A1966E25FA574ADC545C57C\", \"Difference between initial and current level of the character.\")",
+		"ValueType": "Integer",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Overall",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Overall"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Overall%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Overall%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Melee",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Melee"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Melee%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Melee%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Ranged",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Ranged"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Ranged%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Ranged%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Fire",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Fire"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Fire%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Fire%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Explosion",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Explosion"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Damage.Explosion%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Explosion%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Overall",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Overall"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Overall%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Overall%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Melee",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Melee"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Melee%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Melee%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Ranged",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Ranged"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Ranged%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Ranged%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Fire",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Fire"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Fire%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Fire%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Explosion",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Explosion"
+		},
+		"Description": "",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "EasyRPG.Attributes.DamageSystem.Resistance.Explosion%",
+		"Tag":
+		{
+			"TagName": "EasyRPG.Attributes.DamageSystem.Resistance.Explosion%"
+		},
+		"Description": "",
+		"ValueType": "Percent",
+		"Visible": true,
+		"Dependencies": []
+	}
+]

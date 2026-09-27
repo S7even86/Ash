@@ -1,0 +1,536 @@
+[
+	{
+		"Name": "Character_Base",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Base"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 100
+			},
+			"HealthRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 1
+			},
+			"MaxEnergy":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 100
+			},
+			"EnergyRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.EnergyRegeneration"
+				},
+				"Value": 1
+			},
+			"Damage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Damage"
+				},
+				"Value": 10
+			},
+			"AttackRange":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.AttackRange"
+				},
+				"Value": 150
+			},
+			"CriticalChance":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.CriticalChance"
+				},
+				"Value": 0.05
+			},
+			"CriticalDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.CriticalDamage"
+				},
+				"Value": 1.5
+			},
+			"Armor":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 0
+			}
+		},
+		"InitialDependencies": [],
+		"UseConfigDependencies": true
+	},
+	{
+		"Name": "Character_Animal_Small",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Animal_Small"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 10
+			}
+		},
+		"InitialDependencies": [],
+		"UseConfigDependencies": true
+	},
+	{
+		"Name": "Character_Animal_Hen",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Animal_Hen"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 60
+			},
+			"HealthRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 1
+			}
+		},
+		"InitialDependencies": [],
+		"UseConfigDependencies": true
+	},
+	{
+		"Name": "Character_Animal_Pig",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Animal_Pig"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 80
+			},
+			"HealthRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 1
+			}
+		},
+		"InitialDependencies": [],
+		"UseConfigDependencies": true
+	},
+	{
+		"Name": "Character_Animal_Piglet",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Animal_Piglet"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 40
+			},
+			"HealthRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 1
+			}
+		},
+		"InitialDependencies": [],
+		"UseConfigDependencies": true
+	},
+	{
+		"Name": "Character_Animal_Rooster",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Animal_Rooster"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 60
+			},
+			"HealthRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 1
+			},
+			"Damage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Damage"
+				},
+				"Value": 5
+			},
+			"Armor":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 0
+			}
+		},
+		"InitialDependencies": [],
+		"UseConfigDependencies": true
+	},
+	{
+		"Name": "Character_Animal_Swine",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Animal_Swine"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 80
+			},
+			"HealthRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 1
+			}
+		},
+		"InitialDependencies": [],
+		"UseConfigDependencies": true
+	},
+	{
+		"Name": "Character_Undead_Base",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Undead_Base"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 100
+			},
+			"HealthRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 1
+			},
+			"MaxEnergy":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 100
+			},
+			"EnergyRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.EnergyRegeneration"
+				},
+				"Value": 1
+			},
+			"Damage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Damage"
+				},
+				"Value": 10
+			},
+			"AttackRange":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.AttackRange"
+				},
+				"Value": 150
+			},
+			"CriticalChance":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.CriticalChance"
+				},
+				"Value": 0.05
+			},
+			"CriticalDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.CriticalDamage"
+				},
+				"Value": 1.5
+			},
+			"Armor":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 2
+			}
+		},
+		"InitialDependencies": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.ExtraLevel"
+				},
+				"Attributes": [
+					{
+						"GameplayTag":
+						{
+							"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+						},
+						"Value": 50
+					}
+				]
+			}
+		],
+		"UseConfigDependencies": true
+	},
+	{
+		"Name": "Character_Player_Base",
+		"PresetHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets.DT_AttributesPresets'",
+			"RowName": "Character_Player_Base"
+		},
+		"InitialAttributes": [],
+		"InitialAttributesMapped":
+		{
+			"MaxHealth":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 100
+			},
+			"HealthRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.HealthRegeneration"
+				},
+				"Value": 0
+			},
+			"MaxEnergy":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 100
+			},
+			"EnergyRegeneration":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.EnergyRegeneration"
+				},
+				"Value": 1
+			},
+			"Damage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Damage"
+				},
+				"Value": 5
+			},
+			"AttackRange":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.AttackRange"
+				},
+				"Value": 0
+			},
+			"CriticalChance":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.CriticalChance"
+				},
+				"Value": 0.05
+			},
+			"CriticalDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.CriticalDamage"
+				},
+				"Value": 1.5
+			},
+			"Armor":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 0
+			},
+			"WoodcuttingDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.WoodcuttingDamage"
+				},
+				"Value": 1
+			},
+			"MiningDamage":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MiningDamage"
+				},
+				"Value": 1
+			},
+			"MaxWeight":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 300
+			},
+			"InventorySlots":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.InventorySlots"
+				},
+				"Value": 18
+			},
+			"Characteristics.Strength":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Characteristics.Strength"
+				},
+				"Value": 0
+			},
+			"Characteristics.Agility":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Characteristics.Agility"
+				},
+				"Value": 0
+			},
+			"Characteristics.Stamina":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Characteristics.Stamina"
+				},
+				"Value": 0
+			},
+			"Characteristics.Intelligence":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Characteristics.Intelligence"
+				},
+				"Value": 0
+			},
+			"Characteristics.Luck":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Characteristics.Luck"
+				},
+				"Value": 0
+			}
+		},
+		"InitialDependencies": [],
+		"UseConfigDependencies": true
+	}
+]
