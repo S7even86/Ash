@@ -1,9 +1,9 @@
 // Prüft, dass keine deaktivierten (modernen) Items mehr über Crafting, Loot oder Startausrüstung erreichbar sind.
-// Liest die CSV-Liste Content/Ash/Data/disabled_items.csv und die JSON-Exporte in Tools/ash_tables.
+// Liest die CSV-Liste Tools/disabled_items.csv und die JSON-Exporte in Tools/ash_tables.
 // Exit 0 + "DISABLED CHECK PASSED" nur, wenn keine Referenz gefunden wurde.
 import fs from "node:fs";
 const tables = "G:/Game/Tools/ash_tables";
-const disabled = fs.readFileSync("G:/Game/Ash/Content/Ash/Data/disabled_items.csv", "utf8")
+const disabled = fs.readFileSync("G:/Game/Tools/disabled_items.csv", "utf8")
   .split(/\r?\n/).slice(1).filter(Boolean).map((l) => l.split(",")[0]);
 // Rezeptnamen in DT_Blueprints, die auf deaktivierte Items zeigen (Feuerwaffen-Rezepte heißen "Ranged_*")
 const recipes = JSON.parse(fs.readFileSync(`${tables}/DT_Blueprints.json`, "utf8"))

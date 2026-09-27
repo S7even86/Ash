@@ -20,7 +20,7 @@
 | Basis | Easy Survival RPG V5 (besessen, Fab), frische Kopie → `G:\Game\Ash` |
 | Zugriff für Claude | Epics Unreal MCP + All Toolsets (Blueprint-DSL), Python Remote Execution; Editor-Sprache **Englisch** |
 | Programmiersprache | Blueprints. C++ nur, wenn ein System in Blueprints nachweislich zu langsam oder zu fehleranfällig ist (Kandidaten: Statik-Solver, Speichern mit World Partition). Visual Studio Build Tools werden erst dann installiert |
-| Versionierung | Azure DevOps, privates Git-Repo, Git LFS für `.uasset`, `.umap`, Medien. Wochenstände als Tags `week-NN` |
+| Versionierung | GitHub, privates Repo `S7even86/Ash`, Git LFS für `.uasset`, `.umap`, Medien. Fremdinhalte, die aus der eigenen Fab-Bibliothek wiederherstellbar sind (Medieval Game Environment, ca. 17 GB), werden nicht versioniert (siehe `README.md`). Wochenstände als Tags `week-NN` |
 | Assets | Nur Inhalte aus der eigenen Epic/Fab-Bibliothek (575 Titel, `docs/fab-library/`) gehen ins Spiel. Alles andere ist 🟡 Platzhalter und wird vor Release ersetzt oder gekauft. Liste: `docs/asset-inventory.md` |
 | Sprache im Spiel | Deutsch zuerst, Englisch als Quellsprache in den StringTables |
 | Code-Konventionen | Englische Bezeichner, Präfix `Ash` für neue Blueprints und Komponenten (`AC_AshTemperature`), Log-Präfix `Ash:` |
@@ -29,14 +29,14 @@
 ## 3. Fundament und Arbeitsweise
 
 ### 3.1 Projekt
-- `G:\Game\Ash\Ash.uproject`: Kopie von `E:\Unreal Projekte Clean\EasySurvivalRPGV5`, umbenannt (Projektdatei, `ProjectName` in `DefaultGame.ini`), Ordner `Content/Ash/` für alles Neue, `Content/EasySurvivalRPG/` bleibt unangetastet, wo möglich.
+- `G:\Game\Ash\Ash.uproject`: Kopie von `E:\Unreal Projekte Clean\EasySurvivalRPGV5`, umbenannt (Projektdatei, `ProjectName` in `DefaultGame.ini`), Ordner `Content/Ash/` für alles Neue, `Content/EasySurvivalRPG/` bleibt unangetastet, wo möglich. Die genaue Ordnerstruktur unter `Content/` legt S7even fest (Vorschlag: `docs/proposals/2026-09-28-content-struktur.md`); bis dahin werden keine neuen Content-Ordner angelegt. Nicht-Asset-Dateien (CSV, JSON, Notizen, Skripte) liegen nie unter `Content/`, sondern in `Tools/` oder `docs/`.
 - Plugins: ModelContextProtocol, AllToolsets, PythonScriptPlugin, OnlineSubsystemSteam, Water, PCG, Landmass, MetaHuman (Plugin + SDK). Deaktiviert: FMOD.
 - Config: MCP Auto-Start (Port 8000), Python Remote Execution, `[Internationalization] Language=en`.
 - Die Spike-Kopie `G:\Game\Spike\ESRPG` bleibt als Spielwiese und wird nicht versioniert.
 
 ### 3.2 Aufgabenteilung
-- **Claude:** Blueprint-Logik lesen, schreiben, kompilieren; DataTables und StringTables pflegen (CSV im Repo → Import per Python); Python-Skripte für Massenarbeit; Level-Skripte; Automation-Tests; Doku; Git-Commits.
-- **S7even:** Assets aus Fab laden; Landschaft, Siedlung und Arena im Editor gestalten; Meshes und Materialien Items zuweisen; MetaHuman erstellen; wöchentlich spielen und Feedback geben; Azure-Konto anlegen.
+- **Claude:** Blueprint-Logik lesen, schreiben, kompilieren; DataTables und StringTables pflegen (CSV/JSON im Repo unter `Tools/` → Import per Python); Python-Skripte für Massenarbeit; Level-Skripte; Automation-Tests; Doku; Git-Commits.
+- **S7even:** Assets aus Fab laden; Landschaft, Siedlung und Arena im Editor gestalten; Meshes und Materialien Items zuweisen; MetaHuman erstellen; wöchentlich spielen und Feedback geben; Ordnerstruktur unter `Content/` festlegen.
 - **Ablauf pro Sitzung:** Claude nennt vorab die Assets, die er anfasst. S7even speichert und committet vorher. Nach der Sitzung: Kompilieren ohne Warnungen, Commit.
 
 ### 3.3 Aufräumen von ESRPG (Woche 1)
@@ -85,7 +85,7 @@ Inventar/Hotbar/Ausrüstung · Crafting mit Werkbank, Warteschlange, Haltbarkeit
 
 ### 4.5 Datenfluss
 - Alle Inhalte in DataTables/StringTables: `DT_Items`, `DT_CraftingLists`, `DT_Skills`, `DT_Abilities`, `DT_Dialogues`, `DT_Quests` (ESRPG-Schemata), neu `DT_AshTemperature`, `DT_AshBuildingMaterials`.
-- Quelle im Repo: `Content/Ash/Data/*.csv`, Import per Python-Skript `Tools/import_tables.py` (Claude). Änderungen im Editor werden zurück nach CSV exportiert, bevor committet wird.
+- Quelle im Repo: `Tools/ash_tables/*.csv` und `*.json` (Export per `Tools/export_tables.py`), Änderungen per Python bzw. MCP `DataTableTools.set_rows` (Claude). Änderungen im Editor werden zurück exportiert, bevor committet wird. Diese Dateien liegen bewusst nicht unter `Content/`, weil der Editor dort jede CSV zum Import als DataTable anbietet.
 - Texte: StringTables `ST_Ash_*` mit Spalten `de` (führend) und `en`.
 
 ### 4.6 Fehlerbehandlung und Logging
@@ -99,7 +99,7 @@ Jede Woche endet mit einem Commit, Tag `week-NN`, einer Test-Checkliste für S7e
 ### Phase 0: Fundament
 | Woche | Arbeitspakete | Spielbar am Ende |
 |---|---|---|
-| 1 | Projekt „Ash“ anlegen und umbenennen · Azure DevOps + LFS · ESRPG aufräumen (3.3) · Steam-Koop mit zwei Fenstern lokal | ESRPG-Demo läuft als „Ash“, Koop lokal bestätigt |
+| 1 | Projekt „Ash“ anlegen und umbenennen · GitHub + LFS · ESRPG aufräumen (3.3) · Steam-Koop mit zwei Fenstern lokal | ESRPG-Demo läuft als „Ash“, Koop lokal bestätigt |
 | 2 | **Spike (b):** WP-Umstellung an Map-Kopie, Speichern/Laden prüfen, Entscheidung WP vs. Level Streaming · Medieval Game Environment ins Projekt · `L_AshValley` angelegt | Lauf durch das Quixel-Dorf mit ESRPG-Charakter |
 
 ### Phase 1: Erster spielbarer Kern
@@ -149,3 +149,14 @@ Reittiere · Boote · Klettern/Gleiten · Jahreszeiten · Basen-Überfälle · F
 - Weitere spielbare Völker
 - Lore und Mythologie, Ursache der Verderbnis
 - Endgültiger Spieltitel für Steam (Arbeitstitel „Ash“)
+- Ordnerstruktur unter `Content/` (Vorschlag: `docs/proposals/2026-09-28-content-struktur.md`)
+
+Vorschläge zu den ersten drei Punkten: `docs/brainstorming/2026-09-28-vorschlaege.md`.
+
+## 10. Änderungen nach der Abnahme
+| Datum | Änderung | Grund |
+|---|---|---|
+| 2026-09-27 | Versionierung GitHub statt Azure DevOps | Azure DevOps verlangt für neue Organisationen ein Azure-Abonnement mit Kreditkarte |
+| 2026-09-27 | World Partition bestätigt, Regel „Speicher-Actors nicht räumlich laden“ | Spike Task 5, `docs/decisions/0001-world-partition.md` |
+| 2026-09-28 | Quixel-Inhalte direkt nach `Ash/Content` kopiert und nicht versioniert | 17 GB, aus Fab/`I:` wiederherstellbar, GitHub-LFS-Kontingent |
+| 2026-09-28 | Tabellen-Quelle `Tools/ash_tables/` statt `Content/Ash/Data/`; keine Nicht-Asset-Dateien unter `Content/` | Editor bot die CSV zum Import an; S7even will die Content-Struktur selbst festlegen |

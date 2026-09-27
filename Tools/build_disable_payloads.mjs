@@ -34,6 +34,6 @@ report.push(`DT_StartingEquipment/Captain_StartingItems: inventory ${se.Inventor
 fs.writeFileSync(`${out}/DT_StartingEquipment.values.json`, JSON.stringify({ Captain_StartingItems: { inventoryItems, hotbarItems } }));
 
 // Liste der deaktivierten Items fürs Repo
-fs.mkdirSync("G:/Game/Ash/Content/Ash/Data", { recursive: true });
-fs.writeFileSync("G:/Game/Ash/Content/Ash/Data/disabled_items.csv", "RowName,Reason\n" + [...DISABLED].map((n) => `${n},${/Bomb|Detonator|Mine|Grenade/.test(n) ? "Sprengstoff/Falle (modern)" : "Schusswaffe/Munition (modern)"}`).join("\n") + "\n");
+// Nicht-Asset-Dateien gehören nie nach Content/ (siehe docs/proposals/2026-09-28-content-struktur.md)
+fs.writeFileSync("G:/Game/Tools/disabled_items.csv", "RowName,Reason\n" + [...DISABLED].map((n) => `${n},${/Bomb|Detonator|Mine|Grenade/.test(n) ? "Sprengstoff/Falle (modern)" : "Schusswaffe/Munition (modern)"}`).join("\n") + "\n");
 console.log(report.join("\n"));

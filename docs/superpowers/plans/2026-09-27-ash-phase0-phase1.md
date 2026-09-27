@@ -6,7 +6,7 @@
 
 **Architecture:** Ash ist ein reines Blueprint-Projekt auf ESRPG-Basis. Claude arbeitet über Epics Unreal MCP (Blueprint-DSL, DataTable-, Asset- und Editor-Werkzeuge) und über Python Remote Execution für alles, was die MCP-Werkzeuge nicht abdecken. Neue Logik liegt unter `Content/Ash/` mit Präfix `Ash`; ESRPG-Inhalte werden erweitert, nicht umgebaut. S7even übernimmt Editor-Arbeit, die Klicks oder Augen braucht (Migration aus Fab, Level-Gestaltung, MetaHuman, Spielen).
 
-**Tech Stack:** Unreal Engine 5.8.3 (Blueprints, World Partition, Enhanced Input, OnlineSubsystemSteam), Epic Unreal MCP + All Toolsets, Python 3.11 (Engine-Python, `remote_execution.py`), Git + Git LFS, Azure DevOps.
+**Tech Stack:** Unreal Engine 5.8.3 (Blueprints, World Partition, Enhanced Input, OnlineSubsystemSteam), Epic Unreal MCP + All Toolsets, Python 3.11 (Engine-Python, `remote_execution.py`), Git + Git LFS, GitHub (privates Repo `S7even86/Ash`).
 
 **Spec:** `docs/superpowers/specs/2026-09-27-ash-vertical-slice-design.md`
 
@@ -14,6 +14,7 @@
 
 - Engine: Unreal Engine **5.8.3** unter `G:\Unreal Engine\UE_5.8`; Editor-Sprache **Englisch** (`[Internationalization] Language=en`), sonst liefert die Blueprint-DSL leeren Text.
 - Projekt: `G:\Game\Ash\Ash.uproject`, Kopie von `E:\Unreal Projekte Clean\EasySurvivalRPGV5`. Neue Inhalte nur unter `Content/Ash/`; `Content/EasySurvivalRPG/` bleibt unverändert, wo möglich.
+- Content-Ordner: Die Struktur unter `Content/` legt S7even fest (Vorschlag `docs/proposals/2026-09-28-content-struktur.md`). Bis dahin keine neuen Content-Ordner ohne Rückfrage. Nicht-Asset-Dateien (CSV, JSON, Notizen, Skripte) liegen nie unter `Content/`, sondern in `Tools/` oder `docs/`.
 - Blueprints, kein C++ (Visual Studio ist nicht installiert). C++ nur nach dokumentierter Entscheidung in `docs/decisions/`.
 - Präfixe: neue Blueprints `BP_Ash*`, Komponenten `AC_Ash*`, Interfaces `BPI_Ash*`, Funktionsbibliotheken `BFL_Ash*`, DataTables `DT_Ash*`, StringTables `ST_Ash_*`, Karten `L_Ash*`. Log-Präfix `Ash:`.
 - Assets: nur Inhalte aus der eigenen Epic/Fab-Bibliothek (`docs/fab-library/owned-titles_2026-09-27.csv`) gehen ins Projekt; alles andere ist 🟡 Platzhalter und wird in `docs/asset-inventory.md` als solcher geführt.
@@ -235,7 +236,9 @@ cd /g/Game && git add .gitignore Tools Ash/Ash.uproject Ash/Config && git commit
 
 (Der `Content`-Ordner kommt erst nach Task 2 mit LFS ins Repo.)
 
-### Task 2: Git LFS und Azure DevOps
+### Task 2: Git LFS und Remote-Repo
+
+> *Ausgeführt 2026-09-27 mit GitHub statt Azure DevOps* (Azure verlangt für neue Organisationen ein Abonnement mit Kreditkarte): privates Repo `https://github.com/S7even86/Ash`, Remote per `gh repo create`. Die Azure-Schritte unten sind nur noch Referenz.
 
 **Files:**
 - Create: `G:\Game\.gitattributes`
@@ -326,7 +329,7 @@ cd /g/Game && git tag -a week-01-start -m "Ash: Projekt und LFS stehen" && git p
 ### Task 3: ESRPG aufräumen (moderne Inhalte deaktivieren)
 
 **Files:**
-- Create: `G:\Game\Ash\Content\Ash\Data\disabled_items.csv` (Liste der deaktivierten Zeilen), `G:\Game\Tools\export_tables.py`, `G:\Game\Tools\ash_tables\` (CSV-Exporte)
+- Create: `G:\Game\Tools\disabled_items.csv` (Liste der deaktivierten Zeilen; ursprünglich unter `Content/Ash/Data`, am 2026-09-28 verschoben, weil der Editor CSVs in Content zum Import anbietet), `G:\Game\Tools\export_tables.py`, `G:\Game\Tools\ash_tables\` (CSV-Exporte)
 - Modify (im Editor): `DT_CraftingLists`, `DT_LootLists`, `DT_TradeLists`, `DT_StartingEquipment`, `DT_SpawnSettings` (Zeilen, die moderne Items referenzieren)
 
 **Interfaces:**
@@ -361,7 +364,7 @@ Ausführen: `python.exe G:\Game\Tools\ue_remote.py G:\Game\Tools\export_tables.p
 
 - [ ] **Schritt 2: Moderne Items finden** (Claude)
 
-In `Tools/ash_tables/DT_Items.csv` alle Zeilen suchen, deren Name oder Anzeigetext auf dieses Muster passt (Groß-/Kleinschreibung egal): `pistol|revolver|rifle|shotgun|smg|assault|grenade|launcher|c5|c4|dynamite|molotov|ammo|bullet|magazine|flashlight|kevlar|gasmask|soda|canned|pizza|walkie`. Liste nach `Content/Ash/Data/disabled_items.csv` mit Spalten `RowName,Reason` schreiben.
+In `Tools/ash_tables/DT_Items.csv` alle Zeilen suchen, deren Name oder Anzeigetext auf dieses Muster passt (Groß-/Kleinschreibung egal): `pistol|revolver|rifle|shotgun|smg|assault|grenade|launcher|c5|c4|dynamite|molotov|ammo|bullet|magazine|flashlight|kevlar|gasmask|soda|canned|pizza|walkie`. Liste nach `Tools/disabled_items.csv` mit Spalten `RowName,Reason` schreiben.
 
 - [ ] **Schritt 3: Referenzen finden** (Claude)
 
@@ -382,7 +385,7 @@ Pro betroffener Zeile: `DataTableTools.get_rows` holen, das Item aus der jeweili
 - [ ] **Schritt 7: Commit** (Claude)
 
 ```bash
-cd /g/Game && git add Tools Ash/Content/Ash/Data Ash/Content/EasySurvivalRPG/Blueprints/DataTables && git commit -m "Ash: moderne ESRPG-Inhalte deaktiviert, Tabellen als CSV exportiert"
+cd /g/Game && git add Tools Ash/Content/EasySurvivalRPG/Blueprints/DataTables && git commit -m "Ash: moderne ESRPG-Inhalte deaktiviert, Tabellen als CSV exportiert"
 ```
 
 ### Task 4: Lokaler Koop-Test (Woche-1-Abschluss)
@@ -493,7 +496,7 @@ Auf `Demo_WP`: PIE (1 Spieler). S7even baut 2 Fundamente direkt am Spawn und lä
 - [ ] **Schritt 8: Commit** (Claude)
 
 ```bash
-cd /g/Game && git add Tools/count_actors.py docs/decisions Ash/Content/Ash/Spike && git commit -m "Ash: Spike World Partition mit Entscheidung"
+cd /g/Game && git add Tools/count_actors.py docs/decisions && git commit -m "Ash: Spike World Partition mit Entscheidung"
 ```
 
 ### Task 6: Medieval Game Environment migrieren und `L_AshValley` anlegen
@@ -506,18 +509,11 @@ cd /g/Game && git add Tools/count_actors.py docs/decisions Ash/Content/Ash/Spike
 - Consumes: Entscheidung aus Task 5.
 - Produces: Karte `/Game/Ash/Maps/L_AshValley` mit ESRPG-GameMode und zwei PlayerStarts; Standard-Karte des Projekts.
 
-- [ ] **Schritt 1: MGE-Projekt auf 5.8 heben** (S7even)
+- [x] **Schritt 1: MGE-Inhalte ins Projekt** (Claude) — *ausgeführt 2026-09-28 abweichend:* `I:\MedievalGameEnvironment\Content` per `robocopy` direkt nach `G:\Game\Ash\Content` kopiert (Pfade `/Game/Maps`, `/Game/Megascans` … bleiben wie im Sample), kein Zwischenprojekt, kein Klick für S7even. Die Ordner sind per `.gitignore` vom Repo ausgeschlossen (Wiederherstellung: `README.md`). Die spätere Ordnerstruktur (`docs/proposals/2026-09-28-content-struktur.md`) kann sie per Editor-„Move“ unter einen Vendor-Ordner verschieben.
 
-1. `I:\MedievalGameEnvironment` nach `G:\Game\Spike\MGE` kopieren (Claude macht das per `robocopy`, S7even sagt Bescheid).
-2. Rechtsklick auf die `.uproject` in `G:\Game\Spike\MGE` → **Switch Unreal Engine version** → 5.8 → öffnen. Dialog „Convert project“ → **More Options → Convert in-place**. Warten (Nanite/Shader).
-3. Content Browser: Ordner `MedievalGameEnvironment` (oder wie der Inhaltsordner heißt; Claude nennt ihn nach `AssetTools.list_folders` im MGE-Editor) rechtsklicken → **Migrate…** → alles bestätigen → Zielordner `G:\Game\Ash\Content` wählen.
-4. MGE-Editor schließen, Ash-Editor öffnen.
+- [x] **Schritt 2: Karte anlegen** (Claude) — *ausgeführt:* `/Game/Maps/MedievalVillage_P_WP` geladen und per `EditorLoadingAndSavingUtils.save_map` als `/Game/Ash/Maps/L_AshValley` gespeichert (`Tools/copy_valley.py`); 6.061 Actor-Deskriptoren wie in der Quelle (`Tools/wp_count.py`).
 
-- [ ] **Schritt 2: Karte anlegen** (Claude)
-
-Bei Entscheidung WP: `AssetTools.duplicate` von der WP-Dorfkarte (Pfad per `find_assets` `{"folder_path": "/Game", "name": "MedievalVillage_P"}` ermitteln, die Variante mit `_WP`) nach `/Game/Ash/Maps/L_AshValley`. Bei Level Streaming: die Nicht-WP-Variante duplizieren.
-
-- [ ] **Schritt 3: GameMode, PlayerStarts, Standardkarte setzen** (Claude)
+- [ ] **Schritt 3: GameMode, PlayerStarts, Standardkarte setzen** (Claude) — *teilweise:* Standardkarten und DX12/SM6 in `DefaultEngine.ini` gesetzt, zwei PlayerStarts bei (0,0,220)/(0,400,220) gespawnt. **Offen:** GameMode-Override der Karte prüfen (`world.get_world_settings()`), PlayerStarts auf den Dorfplatz verschieben (S7even bestätigt anhand eines Viewport-Bildes).
 
 `G:\Game\Tools\setup_valley.py`:
 
@@ -546,7 +542,7 @@ Ausführen mit `ue_remote.py`. Erwartet: `ASH-VALLEY gamemode= <Class '/Game/...
 
 - [ ] **Schritt 4: ESRPG-Ressourcen platzieren** (S7even, 30 Minuten)
 
-Aus `/Game/EasySurvivalRPG/Blueprints/...` je 5 Bäume (`BP_...Tree`), 5 Felsen und 3 Beerenbüsche (Namen nennt Claude nach `find_assets` `{"folder_path": "/Game/EasySurvivalRPG/Blueprints", "name": "Harvest"}`) am Waldrand des Dorfes ablegen.
+Aus `/Game/EasySurvivalRPG/Blueprints/...` je 5 Bäume (`BP_...Tree`), 5 Felsen und 3 Beerenbüsche (Namen nennt Claude nach `find_assets` `{"folder_path": "/Game/EasySurvivalRPG/Blueprints", "name": "Harvest"}`) am Waldrand des Dorfes ablegen. Danach setzt Claude bei allen platzierten ESRPG-Actors mit Speicher-Interface `Is Spatially Loaded = false` (Regel 1 aus `docs/decisions/0001-world-partition.md`), sonst fehlen sie beim Speichern, wenn ihre Zelle entladen ist.
 
 - [ ] **Schritt 5: Koop-Test auf der neuen Karte** (Review-Focus 4; S7even spielt, Claude prüft)
 
@@ -566,7 +562,7 @@ Checkliste `docs/tests/week-02-checkliste.md`:
 - [ ] **Schritt 6: Commit und Tag** (Claude)
 
 ```bash
-cd /g/Game && git add Tools/setup_valley.py docs/tests Ash/Content/Ash/Maps Ash/Content/MedievalGameEnvironment Ash/Config && git commit -q -m "Ash: Medieval Game Environment migriert, L_AshValley mit ESRPG-GameMode" && git tag -a week-02 -m "Woche 2: Tal-Karte, WP-Entscheidung" && git push origin main week-02
+cd /g/Game && git add Tools docs/tests Ash/Content/Ash/Maps Ash/Content/__ExternalActors__/Ash Ash/Config && git commit -q -m "Ash: L_AshValley spielbereit (GameMode, PlayerStarts, Ressourcen)" && git tag -a week-02 -m "Woche 2: Tal-Karte, WP-Entscheidung" && git push origin phase0-fundament week-02
 ```
 
 ---
@@ -598,7 +594,7 @@ Die folgenden Aufgaben stehen fest in Umfang, Schnittstellen und Abnahme. Ihre S
 
 ### Task 9: Überleben, Sammeln, Crafting im Tal (Woche 4)
 
-**Files:** `Content/Ash/Data/{DT_Items,DT_CraftingLists,DT_StartingEquipment}`-Änderungen über CSV + `set_rows`, `/Game/Ash/Items/{BP_AshItem_StoneAxe, BP_AshItem_StonePickaxe, BP_AshItem_WoodenSpear, BP_AshItem_Torch, BP_AshItem_Campfire}` (Kinder der ESRPG-Item-Klassen), Ressourcen-Spawner im Tal
+**Files:** Änderungen an `DT_Items`, `DT_CraftingLists`, `DT_StartingEquipment` über `DataTableTools.set_rows`, Quelle und Export in `Tools/ash_tables/`, `/Game/Ash/Items/{BP_AshItem_StoneAxe, BP_AshItem_StonePickaxe, BP_AshItem_WoodenSpear, BP_AshItem_Torch, BP_AshItem_Campfire}` (Kinder der ESRPG-Item-Klassen), Ressourcen-Spawner im Tal
 
 **Interfaces:**
 - Produces: Rezepte `StoneAxe, StonePickaxe, WoodenSpear, Torch, Campfire` in `DT_CraftingLists` (Werkbank bzw. Hand); `BP_AshItem_Campfire` implementiert `BPI_AshHeatSource` (Task 10) mit `GetHeatRadius() → 600` und `GetHeatStrength() → 25`.
