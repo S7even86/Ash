@@ -13,6 +13,24 @@ Ash/.idea/
 # Spike-Projekte (Kopien fremder Vorlagen, ohne LFS nicht versionieren)
 Spike/
 
+# Fremdinhalte, die aus der eigenen Fab-Bibliothek wiederherstellbar sind (Medieval Game Environment, ~17 GB):
+# nicht versionieren, Quelle: I:\MedievalGameEnvironment\Content bzw. Fab. Eigene Karten liegen unter Content/Ash/.
+Ash/Content/Audio/
+Ash/Content/Blueprints/
+Ash/Content/Cinematics/
+Ash/Content/Effects/
+Ash/Content/Environment/
+Ash/Content/Maps/
+Ash/Content/Materials/
+Ash/Content/Megascans/
+Ash/Content/Meshes/
+Ash/Content/MSPresets/
+Ash/Content/PhysMat/
+Ash/Content/Textures/
+Ash/Content/ThirdParty/
+Ash/Content/__ExternalActors__/Maps/
+Ash/Content/__ExternalObjects__/Maps/
+
 # SDD-Arbeitsbereich, Unlazy-Ledger und Hook-Zustand (lokal, nicht versionieren)
 .superpowers/
 .unlazy/
