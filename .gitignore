@@ -1,0 +1,7 @@
+# Spike-Projekte (Kopien fremder Vorlagen, ohne LFS nicht versionieren)
+Spike/
+
+# Unlazy-Ledger und Hook-Zustand (lokal, nicht versionieren)
+.unlazy/
+.unlazy-hook-state.json
+.claude/settings.local.json
