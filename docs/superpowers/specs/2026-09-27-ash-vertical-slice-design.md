@@ -1,6 +1,7 @@
 # Ash – Vertical Slice: Design-Spezifikation
 
-> Stand: 2026-09-27 · Status: zur Abnahme · Autor: Claude mit S7even
+> **Abgelöst am 2026-09-28 durch `2026-09-28-ash-slice-v2-design.md`** (Konzept V1). Tasks 1–5 des zugehörigen Plans sind erledigt; Tasks 6–8 bleiben gültig, der Rest wird durch Plan v2 ersetzt.
+> Stand: 2026-09-27 · Status: abgelöst · Autor: Claude mit S7even
 > Grundlage: Fragerunde und Brainstorming vom 2026-09-27, Recherche in `docs/unreal-direct-access-research.md`, Asset-Inventar in `docs/asset-inventory.md`, Spike-Test (a) bestanden (Blueprint lesen/schreiben/kompilieren über Unreal MCP).
 
 ## 1. Ziel
