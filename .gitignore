@@ -24,3 +24,6 @@ Ash/Content/__ExternalObjects__/Vendor/MedievalGameEnvironment/
 .unlazy/
 .unlazy-hook-state.json
 .claude/settings.local.json
+
+# Hersteller-Dokumentationen (PDF) bleiben lokal, nicht weiterverbreiten
+docs/*.pdf
