@@ -207,3 +207,50 @@ git sparse-checkout set <pfad>
 Oft ist es aber **sauberer, die Marketplace-Pakete direkt aus der eigenen Fab-Bibliothek neu in das UE-5.8-Projekt zu laden**. Dann ist auch die Lizenz eindeutig belegt.
 
 **Spiel-Logik aus diesen Repos wird nicht übernommen.** Sie besteht aus Blueprints, die fest an UMSP, EasySurvivalRPG bzw. SurvivalGameKitV2 gebunden sind.
+
+---
+
+## 9. Nachtrag 2026-09-28 (Zweit-Scan: Fab, Laufwerke, Repos, alte Projekte)
+
+Quelle: drei Read-only-Scans am 28.09., Details in `docs/analysis/2026-09-28-fragerunde-konzept-v1.md` (4.14, 4.17a–c). Neue Fab-CSVs: `docs/fab-library/*_2026-09-28.csv`.
+
+**Lizenz-Regel (Nutzer, 28.09.):** Pakete mit unsicherer Lizenz (❓/⚠️) dürfen in der Entwicklung als Platzhalter dienen, **müssen aber vor dem Release ersetzt sein**. Die Release-Checkliste prüft diese Liste.
+
+### Korrekturen an diesem Dokument
+- „575 Titel“ → **532** (Legacy- und Fab-Einträge desselben Produkts zusammengeführt; entspricht `vaultItems=532`).
+- `Weather System` (Frey) ist nur bis UE 4.27 → **nicht verwenden**.
+- `Game Animation Sample` (GASP) ist **nicht** in der Bibliothek → kostenlos auf Fab beziehen.
+- `I:\RPG_Tutorial_Series` existiert nicht; richtig: `I:\Templates\RPG_Tutorial_Series_Git\RPG_Tutorial_Series_Git` (Zips auf I: und F:).
+- §1/§2: `0_Alpha/Effects/NS_Rain`, `NS_Snow` sind **Kopien aus ProceduralBiomes**, keine eigene Arbeit. Die „umgezielten Animationen“ in ESRPG v4 stammen aus den Hersteller-Patches (`7. v4.0 - Jess`, `8. v4.0 - Undead`). Scar001 enthält **keine** selbst gebauten Niagara-Systeme.
+- §2 Nr. 4 (AAlpha-Pferd): bleibt ❓; Reittiere kommen aus dem Horse Starter Kit (Fab ✅, 5.8).
+
+### Eigene Arbeit (belegt, übernehmbar)
+- Karten: `E:\Projekte Clean Saves\EasySurvivalRPG\RPG_Survival\Content\0_Alpha\Maps\NewWorld.umap` (braucht Brushify ❌), `G:\UE_Share\AS_Studios_Survival\…\AAlpha\Maps\TheIsland.umap` und `NewMap.umap` (WP, an UMSP/AAlpha gebunden).
+- Item-Icons (~43, selbst gerendert): `…\AS_Studios_Survival_5_2\Content\AAlpha\Meshes\Icons\`, Repo ASS_Survival `AS_Survival/Content/Alpha/Meshes/Icons/`.
+- AS-Studios-Branding: `Splash\*`, `SM_ASStudio_Logo`, `Movies\AS_Unreal_Intro.mp4`.
+- MetaSounds: Repo ASS_Survival `Content/Audio/Bow/MS_Bow_Shoot`, `Audio/Sword_Hits/MS_SwordHit` (Waves ❓).
+- Kleinkram: `BP_AS_WaterPlane`, `BP_DrinkingVolume` (Fantasy), RenderTarget-Charakteransicht (Alive_Survive).
+- Nur Referenz (an Vorlagen gebunden): ESRPG `BP_Weapon_BasicBow`/`ABP_Bow1`, geänderte `UI_MainMenu`/`UI_SessionsMenu`; UMSP `BP_As_*` Bauteile; SGK `BP_ASPSaveSystem`, `AS_ItemList`.
+
+### Herkunft geklärt
+- **Fantasy `0_Import/Ship` (901 Meshes):** kein einzelnes Pack, sondern ~15 kleine Prop-Packs eines nicht namentlich belegbaren Anbieters (Importpfade `Baskic`, `milos`, `Filip`, `pc`, `Agnieszka`, 2022–2023; Serien `SM_Pirate_*`, `SM_Medieval_Weapons_*`, `SM_Medieval_Cart_*`, „Paket_Boats_01_LA“, „PACKS/33- wooden beams“). Keiner der Pack-Namen in der Fab-Bibliothek → **❓ ohne Kaufnachweis nicht verwenden.**
+- **ASS_Survival `Content/Armor` (Bronze-Rüstung):** aus „UE5 RPG Tutorial Series – Resources“ (`armor.fbx`, 2023-09) → Tutorial-Ressource, **❓ nicht verwenden**.
+
+### Fab-Bibliothek (Stand 28.09.)
+- Keine neuen Käufe seit 27.09. **134 Titel zeigen jetzt UE 5.8**, darunter ESRPG V5, Easy Building System V10, Replicated Building System, Easy Quests, Ultimate Farming, Dynamic Volumetric Sky, Horse Starter Kit, World Director NPC PRO, Mega Magic VFX, Medieval Houses Vol 2, Procedural Biomes, Stone Pine Forest, Third Person Archery, Fantasy Characters Pack, Lyra, Electronic Nodes.
+- Nicht 5.8 (sequenziell migrieren): Close Combat Animset 5.6, MAE Oak Forest 5.7, Skeleton Knight Modular 5.7, Quadruped Fantasy Creatures 5.5, Animal Variety Pack 5.5, Dialogue Tree 5.4, MoveIt 5.3, MGE 5.3.
+- **Übersehen, sofort 5.8-tauglich:** Modular Lost Ruins Kit, Modular Medieval Town with Interior, Modular Old Town, Ithris Cemetery, UCreate Gothic Cathedral, Watermills, Countryside Windmills & Barns, [VP] Temples of Cambodia, Fantasy Interior Environment, Soul: Cave, Mediterranean Coast, Water Materials, Clouds & Skies, Clouds Lighting System, Good SKY, Slay Animation Sample, Electric Dreams Env (PCG), Crowd Simulation System Pro, Defender Animated Dialogue System, Moore's RPG Template, Stats & Achievements Integration, Did it hit (Trace), Replicated Grab System, Procedural Spline Walls, Free Fantasy Weapon Sample Pack, ROG Modular Medieval Accessories and Robes, Adventure Character/Female, Primitive Characters, VFX Bundle 2, Luos's Eight elements, Blink and Dash VFX, Character Body FX, Basic Pickups VFX, Line Of Sight (Schleichen), Advanced Flock System (Fische), MAUT, Environments Bundle 6 Maps, Workshop Tools And Props.
+- **Übersehen, ≤ 5.4 (neu speichern):** Project-Nature-Serie (20 Pakete: Spruce Forest, Fern, Foliage, Ground Foliage, Meadow Flowers, Grass Library, Conifer Bushes, Wild Berries, Forest Landscape Materials, interactive Open World Foliage, Dynamic Ivy, Tree Bark …), Harrington-Lab-Sumpf-Brushes (11), Quixel Forest Floors/Path/Undergrowth/Meadow/Lush Plants, Craft Resources Icons, Cloudscape Seasons (5.1), Ancient Golem, Dungeon Lamps, Sunset Medieval Brick Buildings (5.2), VaultIt.
+- **Ohne Engine-Angabe (im Launcher öffnen):** Medieval Castle, Medieval Village, Dragon Cave, Werewolf, Combat Magic Animations, Dodge It Component, [SCANS] Ruined Crypt, Atlantis Ruins, Sewer Dungeon, Dark Ruins, Old Mine, Dwarven City, White castle, Dark Knight, Paladin RPG Set, Pack of tree ents, Laketown, Abandoned Lighthouse Island, Melee Weapon Aura VFX, RPG Crafting & Environment VFX, Ultimate Difficulty Scaling, LXR Light Detection.
+- **Lücken in der Bibliothek:** kein Fantasy-HUD/Icon-Kit, keine Mittelalter-SFX (Waffen, Ambiente), keine MetaHuman-Kleidung/Grooms, kein Sessions-/Steam-Plugin (AdvancedSessions bleibt GitHub), kein Schwert-&-Schild-/Parier-Animset, kein Bootsfahr-System, kein Speicher-/Lokalisierungs-Plugin.
+- Lizenztyp steht nicht im Cache → `fab_library.json` per Browser-Konsole (Research §4.2) bleibt nötig.
+
+### Laufwerke (Stand 28.09.)
+- **Keine neuen Asset-Pakete seit 27.09.**
+- Im Inventar fehlten (Relevanz hoch/mittel): `F:\UnrealAssets\Templates\The_Island\Content\{SoulCave, AnimalVarietyPack (Krähe, Hirsch, Fuchs, Schwein, Wolf), GoodSky, InfinityBladeIceLands/GrassLands/Weapons/Effects}`; `I:\MedievalGameEnvironment\Content\ThirdParty\PN_interactiveSpruceForest` (722 MB); `F:\UnrealAssets\Templates\Hyper\{Mineable Rocks v2, Equipment Manager v2, Attribute Manager, Interactive Foliage, Scalable Interaction}`; `E:\Projekte Clean Saves\EasySurvivalRPG\8. v4.0 - Undead`; `F:\UnrealAssets\Animations\{Mobility Basic MoCap v27B2, Fight Animations Pack (5.0), 105 Zombie Animations Mocap 4.27}`; `I:\UnrealAssets\Animations\{Character Interaction 4.18, MovementAnimsetPro}`; `F:\UnrealAssets\world partition maps` (Heightmap-Kacheln); `F:\UnrealAssets\Templates\Moore's RPG Template 5.1.7z`. Alle bis auf die Epic-Gratispakete ❓ (Fab-Abgleich).
+- **Saubere Lizenz belegt:** `F:\UnrealAssets\base_bow.zip` und `stone_cutting_tool.zip` (CC-BY 4.0, Namensnennung), `I:\Templates\clean\UE5Landscape_v2.zip` (Unreal Sensei, kommerziell in UE ok), Fab-Downloads UMSP V6 / ESRPG V5 (`VaultCache\FabLibrary\listings_v1.db`).
+- Weitere ⚠️-Funde (game-asset.info-`.url`): Village Houses Modular Pack, Modular medieval asset pack, Leaf Tree Forest Biome, Advanced Fishing Template, Character Wound System, Creature Devourer.
+- Launcher-Format (`data\` + `manifest`) ist **kein** Besitznachweis.
+
+### Repos (Stand 28.09.)
+- Keine Commits seit 27.09. außer `S7even86/Ash`. Nicht in §8: `S7even86/ATLAS` (Python-KI-Assistent, kein Spielprojekt) und `fischkopf1290/ue5` (leer, **öffentlich** → privat stellen oder löschen).
