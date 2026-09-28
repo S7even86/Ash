@@ -10,7 +10,8 @@ Aktuelles Ziel ist der **Vertical Slice**: ein Tal, eine Stunde Koop mit Freunde
 |---|---|
 | `Ash/` | Unreal-Projekt (`Ash.uproject`), Basis: Easy Survival RPG V5 |
 | `Ash/Content/EasySurvivalRPG/` | Vorlage Easy Survival RPG V5 (Fab-Lizenz), wird erweitert, nicht umgebaut |
-| `Ash/Content/Ash/` | Eigene Inhalte (Karten, später Blueprints, Daten) |
+| `Ash/Content/Ash/` | Eigene Inhalte nach Spec v2 §3.1 (`Core/`, `Systems/`, `Characters/`, `Items/`, `World/Maps/L_AshValley`, `UI/`, `Shared/`, `Dev/`) |
+| `Ash/Content/Vendor/` | Fremde Pakete; `MedievalGameEnvironment/` (Quixel-Dorf) ist nicht im Repo |
 | `Tools/` | Python- und Node-Skripte für den Editor, Tabellen-Exporte (`ash_tables/`), Listen |
 | `docs/` | Spezifikation, Plan, Entscheidungen, Tests, Recherchen, Asset-Inventar, Fab-Bibliothek |
 
@@ -27,10 +28,13 @@ Nicht im Repo (per `.gitignore`): `Saved/`, `Intermediate/`, `DerivedDataCache/`
 4. **Medieval Game Environment wiederherstellen** (etwa 17 GB, bewusst nicht im Repo, weil aus der eigenen Fab-Bibliothek jederzeit neu ladbar):
    - Quelle A: vorhandene Kopie `I:\MedievalGameEnvironment\Content`
    - Quelle B: Fab-Bibliothek → „Medieval Game Environment“ (Quixel) → als Projekt herunterladen, dessen `Content`-Ordner nehmen
-   - Den **Inhalt** dieses `Content`-Ordners nach `G:\Game\Ash\Content` kopieren (Ordner `Audio`, `Blueprints`, `Cinematics`, `Effects`, `Environment`, `Maps`, `Materials`, `Megascans`, `Meshes`, `MSPresets`, `PhysMat`, `Textures`, `ThirdParty`, `__ExternalActors__`, `__ExternalObjects__`). Vorhandene Dateien nicht überschreiben:
+   - Seit dem 28.09. liegt das Paket unter `Content/Vendor/MedievalGameEnvironment/`. Die 13 Ordner aus dem Quixel-`Content`-Ordner dorthin kopieren, die ausgelagerten Actors der Demokarte in den passenden `__ExternalActors__`-Ordner:
      ```powershell
-     robocopy "I:\MedievalGameEnvironment\Content" "G:\Game\Ash\Content" /E /XO
+     robocopy "I:\MedievalGameEnvironment\Content" "G:\Game\Ash\Content\Vendor\MedievalGameEnvironment" /E /XO /XD __ExternalActors__ __ExternalObjects__
+     robocopy "I:\MedievalGameEnvironment\Content\__ExternalActors__\Maps" "G:\Game\Ash\Content\__ExternalActors__\Vendor\MedievalGameEnvironment\Maps" /E /XO
      ```
+   - Die Quixel-Dateien enthalten intern noch die alten Pfade (`/Game/Megascans/…`). Die `[CoreRedirects]` in `Ash/Config/DefaultEngine.ini` leiten sie beim Laden auf `Vendor/` um, ein Umzugs-Skript ist nicht nötig. (Auf einem zweiten Rechner noch nicht ausprobiert.)
+   - Das Paket braucht die Plugins **AudioModulation** und **Soundscape** (in `Ash.uproject` aktiv).
 5. `G:\Game\Ash\Ash.uproject` öffnen (Engine 5.8), erster Start kompiliert Shader (10 bis 30 Minuten).
 
 Ohne Schritt 4 öffnet sich das Projekt, aber `L_AshValley` zeigt fehlende Meshes und Materialien.
@@ -45,6 +49,7 @@ Ohne Schritt 4 öffnet sich das Projekt, aber `L_AshValley` zeigt fehlende Meshe
 ## Regeln
 
 - Nur Assets aus der eigenen Epic/Fab-Bibliothek gehen ins fertige Spiel; alles andere ist 🟡 Platzhalter ([Asset-Inventar](docs/asset-inventory.md), [Bibliothek](docs/fab-library/owned-titles_2026-09-27.csv)).
-- Keine CSV-, JSON- oder Notiz-Dateien unter `Ash/Content/` (der Editor bietet sie sonst zum Import an). Die Ordnerstruktur unter `Content/` wird noch festgelegt: [Vorschlag](docs/proposals/2026-09-28-content-struktur.md).
+- Keine CSV-, JSON- oder Notiz-Dateien unter `Ash/Content/` (der Editor bietet sie sonst zum Import an). Ordnerstruktur: Spec v2 §3.1 (eigene Inhalte unter `Ash/`, Fremdes unter `Vendor/`, ESRPG bleibt unter `EasySurvivalRPG/`).
+- Änderungen an ESRPG-Assets immer in [docs/esrpg-changes.md](docs/esrpg-changes.md) eintragen.
 - Karten sind World-Partition-Karten; Actors mit Spielzustand (Speicher-Interface) werden nicht räumlich geladen ([Entscheidung 0001](docs/decisions/0001-world-partition.md)).
 - Ein Commit pro Arbeitspaket, Wochenstände als Tag `week-NN`.

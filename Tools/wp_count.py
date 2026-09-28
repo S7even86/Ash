@@ -14,6 +14,4 @@ def count(path):
     print("ASH-WPCOUNT", world.get_name(), "descs=", len(descs))
     for k, v in sorted(by_class.items(), key=lambda kv: -kv[1])[:6]:
         print("ASH-WPCOUNT  ", k.split(".")[-1].strip("'>"), v)
-count("/Game/Ash/Maps/L_AshValley")
-count("/Game/Maps/MedievalVillage_P_WP")
-count("/Game/Ash/Maps/L_AshValley")
+count("/Game/Ash/World/Maps/L_AshValley")
