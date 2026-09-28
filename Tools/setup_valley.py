@@ -19,8 +19,14 @@ ws.set_editor_property("default_game_mode", unreal.load_class(None, GAMEMODE))
 print("ASH-VALLEY gamemode=", ws.get_editor_property("default_game_mode"))
 
 if START is not None:
+    # World Partition: auch ungeladene PlayerStarts laden, damit keiner übrig bleibt
+    wpl = unreal.WorldPartitionBlueprintLibrary
+    guids = [d.get_editor_property("guid") for d in wpl.get_actor_descs()
+             if "PlayerStart" in str(d.get_editor_property("native_class"))]
+    print("ASH-VALLEY PlayerStart descs:", len(guids), "load:", wpl.load_actors(guids) if guids else "-")
     for a in eas.get_all_level_actors():
-        if isinstance(a, unreal.PlayerStart) and a.get_actor_label().startswith("PlayerStart_Ash_"):
+        if isinstance(a, unreal.PlayerStart):  # auch den PlayerStart der Quixel-Demo (weit außerhalb)
+            print("ASH-VALLEY remove", a.get_actor_label(), a.get_actor_location())
             eas.destroy_actor(a)
     for i, dx in enumerate((0.0, 400.0)):
         x, y = START[0] + dx, START[1]
