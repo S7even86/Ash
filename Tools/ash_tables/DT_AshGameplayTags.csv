@@ -1,2 +1,4 @@
 ---,Tag,DevComment
 Ash.Tool.Knife,Ash.Tool.Knife,"Messer: nötig zum Zerlegen (BP_AshCarcass.RequiredToolTag)"
+Ash.Attributes.Insulation,Ash.Attributes.Insulation,"Isolation der getragenen Kleidung (Summe über Ausrüstung, ESRPG-Attributsystem); Verbrauch: Temperatur (Paket 6)"
+Ash.Attributes.HeatResist,Ash.Attributes.HeatResist,"Hitzeschutz der getragenen Kleidung (Paket 6)"

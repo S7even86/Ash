@@ -1,0 +1,3 @@
+row,name_de,desc_de,value_type,visible
+Ash.Attributes.Insulation,Isolation,Schutz vor Kälte durch die getragene Kleidung.,Float,True
+Ash.Attributes.HeatResist,Hitzeschutz,Schutz vor Hitze durch die getragene Kleidung.,Float,True

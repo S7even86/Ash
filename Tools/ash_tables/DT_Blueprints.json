@@ -15354,7 +15354,7 @@
 	{
 		"Name": "Ash_Recipe_Knife",
 		"ID": "Ash_Recipe_Knife",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Knife.Desc\", \"Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Knife.Desc\", \"Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade.T_Icon_Throwing_Blade'",
 		"ResultItems": [
 			{
@@ -15453,7 +15453,7 @@
 	{
 		"Name": "Ash_Recipe_Bandage",
 		"ID": "Ash_Recipe_Bandage",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Bandage.Desc\", \"Leinenstreifen mit Schafgarbe. Stillt Blutungen.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Bandage.Desc\", \"Leinenstreifen mit Schafgarbe. Stillt Blutungen.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Healing.T_Icon_Healing'",
 		"ResultItems": [
 			{
@@ -15523,7 +15523,7 @@
 	{
 		"Name": "Ash_Recipe_Bedroll",
 		"ID": "Ash_Recipe_Bedroll",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Bedroll.Desc\", \"Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Bedroll.Desc\", \"Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
 		"ResultItems": [
 			{
@@ -15596,7 +15596,7 @@
 	{
 		"Name": "Ash_Recipe_Linen",
 		"ID": "Ash_Recipe_Linen",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Linen.Desc\", \"Grob gewebtes Leinen aus Pflanzenfasern.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen.Desc\", \"Grob gewebtes Leinen aus Pflanzenfasern.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Cloth.T_Icon_Cloth'",
 		"ResultItems": [
 			{
@@ -15646,7 +15646,7 @@
 	{
 		"Name": "Ash_Recipe_Linen_Body",
 		"ID": "Ash_Recipe_Linen_Body",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Linen_Body.Desc\", \"Einfaches Hemd aus Leinen. Luftig und kaum wärmend.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen_Body.Desc\", \"Einfaches Hemd aus Leinen. Luftig und kaum wärmend.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_TShirt.T_Icon_Equip_TShirt'",
 		"ResultItems": [
 			{
@@ -15702,7 +15702,7 @@
 	{
 		"Name": "Ash_Recipe_Linen_Legs",
 		"ID": "Ash_Recipe_Linen_Legs",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Linen_Legs.Desc\", \"Einfache Hose aus Leinen. Luftig und kaum wärmend.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen_Legs.Desc\", \"Einfache Hose aus Leinen. Luftig und kaum wärmend.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Pants.T_Icon_Equip_Pants'",
 		"ResultItems": [
 			{
@@ -15758,7 +15758,7 @@
 	{
 		"Name": "Ash_Recipe_Wool_Body",
 		"ID": "Ash_Recipe_Wool_Body",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Wool_Body.Desc\", \"Dickes Wams aus Wolle. Hält auch in kalten Nächten warm.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Wool_Body.Desc\", \"Dickes Wams aus Wolle. Hält auch in kalten Nächten warm.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Jacket.T_Icon_Equip_Jacket'",
 		"ResultItems": [
 			{
@@ -15825,7 +15825,7 @@
 	{
 		"Name": "Ash_Recipe_Wool_Legs",
 		"ID": "Ash_Recipe_Wool_Legs",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Wool_Legs.Desc\", \"Hose aus Wolle. Hält warm.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Wool_Legs.Desc\", \"Hose aus Wolle. Hält warm.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_OldPants.T_Icon_Equip_OldPants'",
 		"ResultItems": [
 			{
@@ -15892,7 +15892,7 @@
 	{
 		"Name": "Ash_Recipe_Leather_Body",
 		"ID": "Ash_Recipe_Leather_Body",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Leather_Body.Desc\", \"Wams aus gegerbtem Leder. Wärmt, schützt und hält Regen ab.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Leather_Body.Desc\", \"Wams aus gegerbtem Leder. Wärmt, schützt und hält Regen ab.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Jacket.T_Icon_Equip_Jacket'",
 		"ResultItems": [
 			{
@@ -15959,7 +15959,7 @@
 	{
 		"Name": "Ash_Recipe_Leather_Legs",
 		"ID": "Ash_Recipe_Leather_Legs",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Leather_Legs.Desc\", \"Hose aus gegerbtem Leder. Robust und wetterfest.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Leather_Legs.Desc\", \"Hose aus gegerbtem Leder. Robust und wetterfest.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_LightLeatherPants.T_Icon_Equip_LightLeatherPants'",
 		"ResultItems": [
 			{
@@ -16026,7 +16026,7 @@
 	{
 		"Name": "Ash_Recipe_Leather",
 		"ID": "Ash_Recipe_Leather",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Leather.Desc\", \"Gegerbtes Fell. Zäh und wetterfest.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Leather.Desc\", \"Gegerbtes Fell. Zäh und wetterfest.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_005.T_Icon_Carpet_005'",
 		"ResultItems": [
 			{
@@ -16087,7 +16087,7 @@
 	{
 		"Name": "Ash_Recipe_HerbalDrink",
 		"ID": "Ash_Recipe_HerbalDrink",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"48E1F60947F9AA2089A3D8A7C95922D6\", \"A warming drink made from forest herbs. Restores health and quenches thirst.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HerbalDrink.Desc\", \"A warming drink made from forest herbs. Restores health and quenches thirst.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_HerbalDrink.T_Icon_HerbalDrink'",
 		"ResultItems": [
 			{
@@ -16157,7 +16157,7 @@
 	{
 		"Name": "Ash_Recipe_NettleDrink",
 		"ID": "Ash_Recipe_NettleDrink",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"4A7E3D76491B7242D7B2B2BA2A4650E9\", \"A warming drink made from forest herbs. Restores health and quenches thirst.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_NettleDrink.Desc\", \"A warming drink made from forest herbs. Restores health and quenches thirst.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_HerbalDrink.T_Icon_HerbalDrink'",
 		"ResultItems": [
 			{
@@ -16227,7 +16227,7 @@
 	{
 		"Name": "Ash_Recipe_MossBandage",
 		"ID": "Ash_Recipe_MossBandage",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Bandage.Desc\", \"Leinenstreifen mit Schafgarbe. Stillt Blutungen.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_MossBandage.Desc\", \"Leinenstreifen mit Schafgarbe. Stillt Blutungen.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Healing.T_Icon_Healing'",
 		"ResultItems": [
 			{

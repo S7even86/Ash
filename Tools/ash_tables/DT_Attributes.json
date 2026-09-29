@@ -621,5 +621,27 @@
 		"ValueType": "Percent",
 		"Visible": true,
 		"Dependencies": []
+	},
+	{
+		"Name": "Ash.Attributes.Insulation",
+		"Tag":
+		{
+			"TagName": "Ash.Attributes.Insulation"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash.Attributes.Insulation.Desc\", \"Schutz vor Kälte durch die getragene Kleidung.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
+	},
+	{
+		"Name": "Ash.Attributes.HeatResist",
+		"Tag":
+		{
+			"TagName": "Ash.Attributes.HeatResist"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash.Attributes.HeatResist.Desc\", \"Schutz vor Hitze durch die getragene Kleidung.\")",
+		"ValueType": "Float",
+		"Visible": true,
+		"Dependencies": []
 	}
 ]

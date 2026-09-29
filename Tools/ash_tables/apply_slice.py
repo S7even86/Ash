@@ -9,6 +9,7 @@
 import csv
 import io
 import os
+import re
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +19,7 @@ ITEMS_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTable
 BPS_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'"
 START_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StartingEquipment.DT_StartingEquipment'"
 NO_LIST = '(DataTable=None,RowName="")'
+BUILD_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'"
 
 
 def read_source(name):
@@ -28,6 +30,12 @@ def read_source(name):
 def text(key, value):
     value = value.replace("\\", "\\\\").replace('"', '\\"')
     return f'NSLOCTEXT("AshItems", "{key}", "{value}")'
+
+
+def source_text(nsloctext):
+    """Quelltext aus NSLOCTEXT("ns", "key", "Text") (Escapes bleiben erhalten)."""
+    m = re.search(r'"((?:[^"\\]|\\.)*)"\)\s*$', nsloctext)
+    return m.group(1).replace('\\"', '"').replace("\\'", "'").replace("\\\\", "\\") if m else nsloctext
 
 
 def handle(ref, row):
@@ -125,6 +133,15 @@ for i in items_src:
         row["DecayItem"] = handle(ITEMS_REF, i["decay_item"])
     if i["extra_tags"]:
         row["ItemTags"] = add_tags(row["ItemTags"], i["extra_tags"].split(";"))
+    # Ausrüstungswerte (z. B. Ash.Attributes.Insulation:5): ESRPG summiert sie über alle angelegten Teile
+    for pair in i["equip_attrs"].split(";") if i["equip_attrs"] else []:
+        tag, value = pair.split(":")
+        if f'"{tag}"' in row["EquipmentAttributes"]:
+            raise RuntimeError(f"ASH {i['row']}: {tag} steht schon in der Vorlage")
+        row["EquipmentAttributes"] = append_to_list(
+            row["EquipmentAttributes"], [f'(GameplayTag=(TagName="{tag}"),Value={float(value):.6f})'])
+    if i["building"]:  # Bau-Gegenstand: platziert die DT_BuildingObjects-Zeile
+        row["Handles"] = f'(("Building", {handle(BUILD_REF, i["building"])}))'
     items.upsert(i["row"], row)
 items_after = items.commit()
 
@@ -139,7 +156,9 @@ for r in recipes_src:
         if p.split(":")[0] not in items_after:
             raise RuntimeError(f"ASH Zutat {p} in {r['row']} fehlt in DT_Items")
     bps.upsert(r["row"], {
-        "ID": r["row"], "Name": res["Name"], "Description": res["Description"], "Icon": res["Icon"],
+        # eigene, feste Textschlüssel: ESRPG-Texte bekämen beim Import in diese Tabelle sonst jedes Mal neue Schlüssel
+        "ID": r["row"], "Name": text(f"{r['row']}.Name", source_text(res["Name"])),
+        "Description": text(f"{r['row']}.Desc", source_text(res["Description"])), "Icon": res["Icon"],
         "ResultItems": "(" + stack(r["result"], r["amount"]) + ")",
         "RequiredItems": "(" + ",".join(required) + ")",
         "RequiredTime": r["time"], "Experience": r["xp"], "Tags": res["ItemTags"],
@@ -165,4 +184,39 @@ start.upsert("Ash_Start", {
     "HotbarList": NO_LIST, "HotbarItems": "(" + stack("Weapon_Torch", 1) + ")",
 })
 start.commit()
+
+# 5) Beute-Listen (Ernte, Zerlegen, Test-Kiste): "Gegenstand:Chance:Min-Max;..."
+LOOT_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'"
+loot = Table("DT_LootLists")
+for r in read_source("ash_loot_slice.csv"):
+    entries = []
+    for part in r["items"].split(";"):
+        row, chance, amounts = part.split(":")
+        lo, hi = amounts.split("-")
+        if row not in items_after:
+            raise RuntimeError(f"ASH Beute {row} in {r['row']} fehlt in DT_Items")
+        entries.append(f"(ItemHandle={handle(ITEMS_REF, row)},LootChance={float(chance):.6f},MinAmount={lo},MaxAmount={hi},"
+                       "MinCharges=-1,MaxCharges=-1,MinDurability=-1.000000,MaxDurability=-1.000000,MinDecay=-1.000000,MaxDecay=-1.000000)")
+    loot.upsert(r["row"], {"LootHandle": handle(LOOT_REF, r["row"]), "LootItems": "(" + ",".join(entries) + ")"})
+loot.commit()
+
+# 6) Attribut-Beschreibungen (Anzeige im Charakter-Fenster/Tooltip), Tags aus DT_AshGameplayTags
+attrs = Table("DT_Attributes")
+for a in read_source("ash_attributes_slice.csv"):
+    attrs.upsert(a["row"], {"Tag": f'(TagName="{a["row"]}")', "Name": text(f"{a['row']}.Name", a["name_de"]),
+                            "Description": text(f"{a['row']}.Desc", a["desc_de"]), "ValueType": a["value_type"],
+                            "Visible": a["visible"], "Dependencies": ""})
+attrs.commit()
+
+# 7) Bau-Objekte (z. B. Schlafrolle): Kopie der Vorlagezeile mit eigener Klasse, Mesh und Aufnehmen-Gegenstand
+build = Table("DT_BuildingObjects")
+for b in read_source("ash_building_slice.csv"):
+    row = dict(build.before[b["template"]])
+    row.update({"Handle": handle(BUILD_REF, b["row"]), "Name": text(f"{b['row']}.Name", b["name_de"]),
+                "Class": f"/Script/Engine.BlueprintGeneratedClass'{b['class']}'",
+                "StaticMesh": f"/Script/Engine.StaticMesh'{b['static_mesh']}'", "Icon": icon(b["icon"]),
+                "DestructibleClass": "None", "MaxDurability": b["max_durability"],
+                "Handles": f'(("Pickup", {handle(ITEMS_REF, b["pickup_item"])}))'})
+    build.upsert(b["row"], row)
+build.commit()
 print("ASH fertig")

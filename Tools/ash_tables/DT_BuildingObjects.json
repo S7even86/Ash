@@ -7810,5 +7810,73 @@
 				"RowName": "Weapon_Bomb_Remote"
 			}
 		}
+	},
+	{
+		"Name": "Ash_Bedroll",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+			"RowName": "Ash_Bedroll"
+		},
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshBedroll.BP_AshBedroll_C'",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
+		"Description": "",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Carpet_003.SM_Carpet_003'",
+		"DestructibleClass": "None",
+		"MaxDurability": 100,
+		"CanBeDamaged": true,
+		"UseMeshSockets": false,
+		"CorrectMeshTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		},
+		"BuildingBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"UpgradeObject":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"UpgradeBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairFactor": 1,
+		"RotateByNormal": false,
+		"Handles":
+		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Bedroll"
+			}
+		}
 	}
 ]

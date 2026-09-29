@@ -31011,7 +31011,7 @@
 			"Building":
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-				"RowName": "Building_Bed"
+				"RowName": "Ash_Bedroll"
 			}
 		},
 		"ItemTags":
@@ -31186,6 +31186,13 @@
 					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
 				},
 				"Value": 4
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 5
 			}
 		],
 		"CanDecay": false,
@@ -31320,6 +31327,13 @@
 					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
 				},
 				"Value": 3
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 5
 			}
 		],
 		"CanDecay": false,
@@ -31461,6 +31475,13 @@
 					"TagName": "EasyRPG.Attributes.Base.InventorySlots"
 				},
 				"Value": 6
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 15
 			}
 		],
 		"CanDecay": false,
@@ -31595,6 +31616,13 @@
 					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
 				},
 				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 15
 			}
 		],
 		"CanDecay": false,
@@ -31736,6 +31764,13 @@
 					"TagName": "EasyRPG.Attributes.Base.InventorySlots"
 				},
 				"Value": 6
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 10
 			}
 		],
 		"CanDecay": false,
@@ -31870,6 +31905,13 @@
 					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
 				},
 				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 10
 			}
 		],
 		"CanDecay": false,

@@ -14,3 +14,7 @@ Jede Änderung an einem Asset unter `Ash/Content/EasySurvivalRPG/` wird hier ein
 | 2026-09-29 | BP_Character_Player_{Survivor,Corsair,Captain,Archer,Guard} | Klassen-Standardwert `StartingEquipmentHandle` → `Ash_Start` (vorher `<Figur>_StartingItems`, Survivor leer); `Tools/set_start_equipment.py` | Paket 5: alle wählbaren Figuren starten nur mit Fackel |
 
 Einspielen: `Tools/ash_tables/apply_slice.py` (im Editor, über CSV – **nicht** über die MCP-DataTableTools, die bei Tabellen mit Spalte `Name` alle Anzeigenamen überschreiben).
+| 2026-09-29 | DT_LootLists | +15 Zeilen `Ash_*` (Bäume, Kupfer, Kräuter, Beeren, Kadaver-Test, Test-Kiste Paket 5); Quelle `ash_loot_slice.csv` | Paket 5 Ernte/Zerlegen |
+| 2026-09-29 | DT_Attributes | +2 Zeilen `Ash.Attributes.Insulation` („Isolation“), `Ash.Attributes.HeatResist` („Hitzeschutz“); Quelle `ash_attributes_slice.csv` | Paket 5 Kleidung (Anzeige im Charakterfenster) |
+| 2026-09-29 | DT_BuildingObjects | +1 Zeile `Ash_Bedroll` (Klasse `BP_AshBedroll`, Mesh `SM_Carpet_003`, Haltbarkeit 100, Aufheben → Item `Ash_Bedroll`); Quelle `ash_building_slice.csv` | Paket 5 Schlafrolle |
+| 2026-09-29 | BP_GameInstance | Klassen-Standardwerte `SingleplayerStartLevel`/`MultiplayerStartLevel` → `L_AshValley` (vorher `Demo_Singleplayer`/`Demo_Multiplayer`); `Tools/set_start_level.py` | Neues Spiel startet im Tal (offener Punkt Paket 1) |
