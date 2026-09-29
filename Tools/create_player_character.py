@@ -66,11 +66,44 @@ for key in ("Hair", "Eyebrows", "Eyelashes", "Beard", "Mustache", "Fuzz"):
     g.set_editor_property("binding_asset", src.get_editor_property("binding_asset"))
     grooms.append(key)
 
+# LOD-Synchronisierung (wie im MetaHuman-Blueprint, mit unseren Bauteil-Namen): ohne sie wählen die Haare ihre
+# Detailstufe selbst und verschwinden auf Entfernung (Befund Test Woche 3)
+RENAME = {"Body": "CharacterMesh0", "Face": "MH_Face", "SkeletalMesh": "MH_Outfit", "Hair": "MH_Hair", "Eyebrows": "MH_Eyebrows",
+          "Eyelashes": "MH_Eyelashes", "Mustache": "MH_Mustache", "Beard": "MH_Beard"}
+actor_handle = sds.k2_gather_subobject_data_for_blueprint(bp)[0]
+src_lod = mh["LODSync"][1]
+lod = add(actor_handle, unreal.LODSyncComponent, "MH_LODSync")
+for prop in ("num_lods", "forced_lod", "min_lod"):
+    lod.set_editor_property(prop, src_lod.get_editor_property(prop))
+syncs = lod.get_editor_property("components_to_sync")
+syncs.clear()
+for entry in src_lod.get_editor_property("components_to_sync"):
+    name = str(entry.get_editor_property("name"))
+    if name in RENAME:
+        entry.set_editor_property("name", unreal.Name(RENAME[name]))
+        syncs.append(entry)
+lod.set_editor_property("components_to_sync", syncs)
+mapping = lod.get_editor_property("custom_lod_mapping")
+for k, v in src_lod.get_editor_property("custom_lod_mapping").items():
+    if str(k) in RENAME:
+        mapping[unreal.Name(RENAME[str(k)])] = v
+lod.set_editor_property("custom_lod_mapping", mapping)
+
+# MetaHuman-Bauteil: schaltet die Körper-Korrekturen (Korrekturknochen für Kleidung) ein; sucht Körper/Gesicht per Name
+src_mhc = mh["MetaHuman"][1]
+mhc = add(actor_handle, src_mhc.get_class(), "MH_MetaHuman")
+for prop in ("enable_body_correctives", "rig_logic_lod_threshold"):
+    mhc.set_editor_property(prop, src_mhc.get_editor_property(prop))
+mhc.set_editor_property("body_component_name", unreal.Name("CharacterMesh0"))
+mhc.set_editor_property("face_component_name", unreal.Name("MH_Face"))
+
 # Klassen-Standardwerte
 cdo = unreal.get_default_object(bp.generated_class())
 body = cdo.get_editor_property("mesh")
 body.set_skeletal_mesh_asset(mh["Body"][1].get_skeletal_mesh_asset())
 body.set_editor_property("anim_class", unreal.load_asset("/Game/Ash/Characters/Animations/Retargeted/ABP_Jess_MH").generated_class())
+# 3 cm höher als bei Jess (-97): die umgerechneten Animationen setzen die Füße etwas zu tief (Test Woche 3: Füße im Boden)
+body.set_editor_property("relative_location", unreal.Vector(0.0, 0.0, -94.0))
 for prop in ("DefaultHeadMesh", "DefaultBodyMesh", "DefaultPantsMesh", "DefaultHandsMesh", "DefaultFeetMesh"):
     cdo.set_editor_property(prop, None)
 cdo.set_editor_property("CustomizedHeadMeshes", [None])
@@ -119,5 +152,6 @@ unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False)
 cdo = unreal.get_default_object(bp.generated_class())
 left = [p for p in ANIM_VARS if OLD_DT in (lambda v: v.export_text() if hasattr(v, "export_text") else str(v))(cdo.get_editor_property(p))]
 print("ASH-PLAYER Bauteile:", sorted(k for k in components(bp) if k.startswith("MH_")), "| Haare:", grooms)
+print("ASH-PLAYER LODSync:", [str(e.get_editor_property("name")) for e in lod.get_editor_property("components_to_sync")], "| MetaHuman:", mhc.get_editor_property("body_component_name"), mhc.get_editor_property("face_component_name"), mhc.get_editor_property("enable_body_correctives"))
 print("ASH-PLAYER Körper:", cdo.get_editor_property("mesh").get_skeletal_mesh_asset().get_name(), cdo.get_editor_property("mesh").get_editor_property("anim_class").get_name())
 print("ASH-PLAYER Animationsverweise umgestellt:", total, "| noch alt:", left, "| Ausrüstungs-ID:", cdo.get_editor_property("EquipmentCharacterID"))
