@@ -171,7 +171,7 @@ Inventar/Hotbar/Ausrüstung (Gewicht + Slots, kein Volumen) · Crafting mit Stat
 | Wald, Landschaft | MGE Fichten + Megascans, Megascans Trees, MAE Oak (5.7); Project-Nature-Serie (≤ 5.4) bei Bedarf; kein Brushify |
 | Dorf, Lager, Siedlung | MGE, Modular Medieval Town with Interior (5.8), Medieval Village/Castle (Version prüfen) |
 | Ruine | Modular Lost Ruins Kit (5.8) oder Medieval Dungeon (5.4) |
-| Bauteile | ESRPG-Set mit Megascans-Materialien; P1: Modular Building Set / Medieval Houses Vol 2 |
+| Bauteile | ESRPG-Set mit Megascans-Materialien; P1: Medieval Houses Vol 2 (Wood Wall/Floor/Beam-Module) oder Kauf „Hivemind Modular Wooden Buildings“ (korrigiert 29.09.: „Modular Building Set“ ist ein modernes Ladenfront-Set) |
 | Charaktere | MetaHuman Creator 5.8; Fantasy Characters Pack (Banditen-Rüstungen), ROG Medieval Robes (prüfen) |
 | Tiere, Kreaturen, General | Animal Variety Pack (5.5), Quadruped Fantasy Creatures (5.5), Skeleton Knight Modular (5.7) |
 | Animationen | Close Combat Animset (5.6), Third Person Archery, Combat Magic Animations, Slay Animation Sample, GASP (beziehen); Did it hit (Trace-Plugin) optional |
