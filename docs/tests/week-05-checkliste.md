@@ -11,30 +11,39 @@ Beim Schließen des Editors immer **„Don't Save“** wählen (einige ESRPG-Blu
 ## Teil A – Neues Spiel startet nur mit Fackel (1 Spieler, über das Hauptmenü)
 
 1. Im **Content Browser** den Ordner `EasySurvivalRPG › Maps` öffnen und **`Demo_Menu`** doppelklicken. Fragt der Editor nach Speichern: **Don't Save**.
-2. Oben im Play-Menü (drei Punkte neben ▶): **Number of Players = 1**, Net Mode **Play Offline** → ▶ **Play**.
+2. Oben im Play-Menü (drei Punkte neben ▶): **Number of Players = 1**, Net Mode **Play Standalone**, Modes **Selected Viewport** → ▶ **Play**.
 3. Im Hauptmenü **Neues Spiel** (New Game) → beliebige Figur → Start.
    - [ ] Das **Tal** (L_AshValley) lädt – nicht die ESRPG-Demoinsel.
-   - [ ] Schnellleiste: **nur eine Fackel**. Inventar (**I**) sonst leer, keine Kleidung.
+   - [x] Schnellleiste: **nur eine Fackel** (S7even, 29.09.). Inventar (**I**) sonst leer, keine Kleidung.
 4. Play beenden (Esc/Stop). Danach `Ash › World › Maps › L_AshValley` wieder öffnen.
 
-## Teil B – Koop im Tal (2 Spieler, wie Woche 2)
+## Teil B – Koop auf der Testkarte `L_AshTests` (2 Spieler)
 
-Play-Menü: **Number of Players = 2**, **Play As Listen Server** → ▶. Beim direkten Start ist das Inventar leer; Material holst du aus den **Test-Kisten** hinter dem Startpunkt: „Material“, „Werkzeug“ und neu **„Paket 5“** (Fell, Sehne, Knochen, Wolle, Leinen, Leder, Eichenholz, Kräuter, Beeren, Fleisch, Messer, Mörser).
+1. Im **Content Browser** `Ash › Dev › Maps › L_AshTests` doppelklicken (Speichern-Fenster: **Don't Save**).
+2. Play-Menü (⋮): **Number of Players = 2**, **Net Mode → Play As Listen Server** → ▶.
+3. Ihr steht am Anfang einer Gitter-Wiese und schaut auf die Reihen; über jedem Objekt steht ein Schild:
+   - **Reihe 1:** Kisten „Material“ (Holz, Faser, Stein …, Werkbank/Lagerfeuer/Mörser als Bauplan), „Werkzeug“, „Paket 5“ (Fell, Sehne, Knochen, Wolle, Leinen, Leder, Eichenholz, Kräuter, Beeren, Fleisch, Messer, Mörser).
+   - **Reihe 2:** Werkbank, Lagerfeuer, Mörser (schon aufgestellt), Brunnen (Wasser).
+   - **Reihe 3:** Kadaver.
+   - **Reihe 4:** Fichte, Eiche (Palmen-Platzhalter), Kupfer.
+   - **Reihe 5:** Schafgarbe, Brennnessel, Moos, Beeren.
 
-### Zerlegen (Kadaver neben den Test-Kisten)
+Im Tal (`L_AshValley`) stehen dieselben Objekte zusätzlich verteilt im Dorf – dort teste ich später nur noch, ob alles an seinem Platz ist.
+
+### Zerlegen (Reihe 3)
 - [ ] Ohne Messer in der Hand: Hinweis **„[E] Messer nötig“**, E öffnet nichts.
 - [ ] Messer in die Schnellleiste und auswählen → Hinweis **„[E] Zerlegen“**, E öffnet: Fleisch, Fell, Sehne, Knochen.
 - [ ] Messer selbst herstellen (Herstellen per Hand): **Scharfer Stein + 2 Holz + 3 Faser**.
 
-### Ernten (Objekte stehen dort, wo in Woche 2 Palmen/Eisen/Blumen standen, plus neue rund um den Brunnen)
-- [ ] **Fichte** (3×) fällen → **Holz** (+ Faser, manchmal Moos); Stumpf bleibt, Stumpf nochmal schlagen → Holz.
-- [ ] **Eiche** (2×, *noch mit Palmen-Modell als Platzhalter*) fällen → **Eichenholz**.
-- [ ] **Kupfer** (2 grünlich getönte Felsen) mit Spitzhacke abbauen → **Kupfererz** + Stein.
+### Ernten (Reihen 4 und 5)
+- [ ] **Fichte** fällen → **Holz** (+ Faser, manchmal Moos); Stumpf bleibt, Stumpf nochmal schlagen → Holz.
+- [ ] **Eiche** (*noch mit Palmen-Modell als Platzhalter*) fällen → **Eichenholz**.
+- [ ] **Kupfer** (grünlich getönter Fels) mit Spitzhacke abbauen → **Kupfererz** + Stein.
 - [ ] **Schafgarbe** (weiße Blüten), **Brennnessel** (grüne Blattpflanze), **Moos** (flach am Boden) mit E sammeln.
 - [ ] **Beeren** (Strauch mit roten Früchten) sammeln → Strauch sieht danach abgeerntet aus.
-- [ ] Holz fällt nicht mehr durch Steinböden (z. B. `JapaneseShrineStoneFloor`) – Befund aus Woche 2.
+- [ ] *Im Tal (später):* Holz fällt nicht mehr durch Steinböden (z. B. `JapaneseShrineStoneFloor`) – Befund aus Woche 2.
 
-### Herstellen (Werkbank, Lagerfeuer und Mörser aus der Kiste „Material“ bzw. „Paket 5“ aufstellen)
+### Herstellen (Reihe 2)
 - [ ] **Werkbank** – 3 probieren, z. B. **Leinen** (4 Faser), **Leinenhemd** (6 Leinen), **Lederwams** (6 Leder + 2 Sehne).
 - [ ] **Lagerfeuer** – **Leder** (Fell + Eichenholz), **gebratenes Fleisch**, **verbranntes Fleisch**.
 - [ ] **Mörser** – **Kräutertrank** (2 Schafgarbe + Brennnessel), **Brennnessel-Trank** (3 Brennnessel + Beeren), **Moosverband** (3 Moos + Leinen).
