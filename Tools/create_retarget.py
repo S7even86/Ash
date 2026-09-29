@@ -28,6 +28,12 @@ ikc = unreal.IKRigController.get_controller(ik)
 ikc.set_skeletal_mesh(jess_mesh)
 ikc.apply_auto_generated_retarget_definition()
 ikc.apply_auto_fbik()
+# Beine wie beim MetaHuman-Rig bis zum Ballen führen (MH: thigh→ball, 4 Knochen). Automatisch endet Jess' Kette am
+# Fuß (3 Knochen) plus eigene Ballen-Kette – das verteilt die Knöchel-Drehung falsch, der MetaHuman stand auf den Zehen.
+for side in ("Left", "Right"):
+    s = side[0].lower()
+    ikc.set_retarget_chain_end_bone(f"{side}Leg", f"ball_{s}")
+    ikc.remove_retarget_chain(f"{side}Foot")
 chains = [str(c.get_editor_property("chain_name")) if hasattr(c, "get_editor_property") else str(c) for c in ikc.get_retarget_chains()]
 print("ASH-RTG IK_Jess Ketten:", len(chains), chains)
 print("ASH-RTG IK_Jess Wurzel:", ikc.get_retarget_root())
