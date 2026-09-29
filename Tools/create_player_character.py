@@ -13,6 +13,9 @@ OLD_DT = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Animations_Player"
 NEW_DT = unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player")
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 lib = unreal.SubobjectDataBlueprintFunctionLibrary
+# Kompilieren während einer Play-Sitzung ersetzt die lebenden Figuren → Editor-Absturz (29.09.)
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError("ASH-PLAYER: Play-Sitzung läuft – erst beenden")
 
 bp = unreal.load_asset(f"{PATH}/{NAME}")
 if not bp:
@@ -84,8 +87,11 @@ for entry in src_lod.get_editor_property("components_to_sync"):
         syncs.append(entry)
 lod.set_editor_property("components_to_sync", syncs)
 mapping = lod.get_editor_property("custom_lod_mapping")
+# Haar-Stufen 1/1/1/3 statt Epics 1/3/5/7: Stufe 3 (Haar-Karten) sah wie eine Perücke aus, 5/7 setzen auf gemalte
+# Haar-Texturen, die beim Zusammenbau nicht gespeichert wurden (Glatze auf Entfernung). Test Woche 3.
 for k, v in src_lod.get_editor_property("custom_lod_mapping").items():
     if str(k) in RENAME:
+        v.set_editor_property("mapping", [1, 1, 1, 3])
         mapping[unreal.Name(RENAME[str(k)])] = v
 lod.set_editor_property("custom_lod_mapping", mapping)
 
@@ -102,8 +108,9 @@ cdo = unreal.get_default_object(bp.generated_class())
 body = cdo.get_editor_property("mesh")
 body.set_skeletal_mesh_asset(mh["Body"][1].get_skeletal_mesh_asset())
 body.set_editor_property("anim_class", unreal.load_asset("/Game/Ash/Characters/Animations/Retargeted/ABP_Jess_MH").generated_class())
-# 3 cm höher als bei Jess (-97): die umgerechneten Animationen setzen die Füße etwas zu tief (Test Woche 3: Füße im Boden)
-body.set_editor_property("relative_location", unreal.Vector(0.0, 0.0, -94.0))
+# Höhe wie bei Jess (-97). Ein Versuch mit -94 ließ die Figur schweben; Ursache der „Füße im Boden“ war der Fußwinkel
+# im Retargeter (Beine jetzt aus dem Abgleich genommen, Tools/create_retarget.py).
+body.set_editor_property("relative_location", unreal.Vector(0.0, 0.0, -97.0))
 for prop in ("DefaultHeadMesh", "DefaultBodyMesh", "DefaultPantsMesh", "DefaultHandsMesh", "DefaultFeetMesh"):
     cdo.set_editor_property(prop, None)
 cdo.set_editor_property("CustomizedHeadMeshes", [None])

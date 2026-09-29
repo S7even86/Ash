@@ -43,7 +43,40 @@ for a in anims:
     kinds[k] = kinds.get(k, 0) + 1
 print("ASH-RETA Quellen:", len(anims), kinds)
 
-if not DRY:
+# Neuberechnung (Ausgaben existieren schon): nur Einzel-Animationen überschreiben. Montagen/Blendspaces/Aim-Offsets/ABP
+# nicht erneut umrechnen – beim Überschreiben legt der Umrechner Kopien <Name>_MH1 an, auf die die neuen Montagen und
+# Blendspaces dann zeigen (fehlende Pakete, Figur fiel in sich zusammen, 29.09.). Die vorhandenen Behälter zeigen per
+# Pfad auf <Name>_MH und nehmen die neuen Daten automatisch. Danach Editor OHNE Speichern neu starten: das Überschreiben
+# leert die Verweise in geladenen Behältern nur im Speicher.
+RERUN = bool(unreal.load_asset(f"{OUT}/ABP_Jess_MH"))
+if not DRY and RERUN:
+    src_mesh = unreal.load_asset("/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess")
+    tgt_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    rtg = unreal.load_asset("/Game/Ash/Characters/Animations/RTG_Jess_To_MH")
+    seqs = [a for a in anims if str(a.asset_class_path.asset_name) == "AnimSequence"]
+    result = unreal.IKRetargetBatchOperation.duplicate_and_retarget(
+        seqs, src_mesh, tgt_mesh, rtg, "", "", "", "_MH", OUT, False, False, True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in result], True)
+    # Verweise der neuen Animationen auf Jess (z. B. Basis-Pose additiver Animationen) auf die _MH-Fassung umbiegen
+    repointed = []
+    for r in result:
+        seq = unreal.load_asset(str(r.package_name))
+        try:
+            ref = seq.get_editor_property("ref_pose_seq")
+        except Exception:
+            ref = None
+        if ref and "/Characters/Jess/" in ref.get_path_name():
+            mh = unreal.load_asset(f"{OUT}/{ref.get_name()}_MH")
+            if mh:
+                seq.modify()
+                seq.set_editor_property("ref_pose_seq", mh)
+                unreal.EditorAssetLibrary.save_loaded_asset(seq, only_if_is_dirty=False)
+                repointed.append(seq.get_name())
+    stray = [str(r.asset_name) for r in result if not str(r.asset_name).endswith("_MH")]
+    print("ASH-RETA Neuberechnung: Animationen", len(result), "von", len(seqs), "| Basis-Pose umgebogen:", len(repointed),
+          "| unerwartete Namen:", stray, "| danach: Editor ohne Speichern neu starten, fix_mh_anim_refs.py ausführen")
+
+if not DRY and not RERUN:
     src_mesh = unreal.load_asset("/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess")
     tgt_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
     rtg = unreal.load_asset("/Game/Ash/Characters/Animations/RTG_Jess_To_MH")
@@ -57,6 +90,13 @@ if not DRY:
         mapping[name[:-3] if name.endswith("_MH") else name] = str(r.package_name) + "." + name
     unreal.EditorLoadingAndSavingUtils.save_packages(
         [unreal.load_package(str(r.package_name)) for r in result], True)
+
+    # Montagen, die noch Jess-Sequenzen abspielen (passiert, wenn Montage und Sequenz beide in der Eingabeliste stehen),
+    # NICHT einzeln neu umrechnen (erzeugt Verweise auf <Name>_MH1) – Tools/fix_montage_refs.py setzt die Verweise.
+    def jess_deps(pkg):
+        return [str(d) for d in (reg.get_dependencies(pkg, opts) or []) if "/Characters/Jess/" in str(d)]
+    still = [str(ad.asset_name) for ad in reg.get_assets_by_path(OUT, recursive=True) if jess_deps(ad.package_name)]
+    print("ASH-RETA mit Jess-Abhängigkeit (→ fix_montage_refs.py):", len(still), still[:10])
 
     # DT_AshAnimations_Player: Kopie mit umgebogenen Verweisen
     src_dt = unreal.load_asset(ROOTS[1])
