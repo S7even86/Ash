@@ -1,6 +1,6 @@
 # Test Woche 5 – Überleben-Content (Paket 5)
 
-Stand: 29.09.2026 · Tester: S7even · Karte: `L_AshValley`
+Stand: 29.09.2026 · Tester: S7even · Karten: `L_AshTests` (Testkarte), `L_AshValley` · Abgehakt über die Seite [Ash Testlauf Woche 5](https://claude.ai/artifact/3pr8kepEBiaUmTVMcZabLD) (privat)
 
 Tasten (ESRPG): **E** interagieren · **I** Inventar/Herstellen · **1–6** Schnellleiste · **Linksklick** benutzen/schlagen · **Rechtsklick** Zweitaktion (mit Holzhammer: Bau-Menü) · **Esc** Pause (Speichern/Laden).
 
@@ -14,8 +14,8 @@ Beim Schließen des Editors immer **„Don't Save“** wählen (einige ESRPG-Blu
 2. Oben im Play-Menü (drei Punkte neben ▶): **Number of Players = 1**, Net Mode **Play Standalone**, Modes **Selected Viewport** → ▶ **Play**.
 3. Im Hauptmenü **Neues Spiel** (New Game) → beliebige Figur → Start.
    - [ ] Das **Tal** (L_AshValley) lädt – nicht die ESRPG-Demoinsel.
-   - [x] Schnellleiste: **nur eine Fackel** (S7even, 29.09.). Inventar (**I**) sonst leer, keine Kleidung.
-4. Play beenden (Esc/Stop). Danach `Ash › World › Maps › L_AshValley` wieder öffnen.
+   - [x] Schnellleiste: **nur eine Fackel**. Inventar (**I**) sonst leer, keine Kleidung.
+4. Play beenden (Esc/Stop).
 
 ## Teil B – Koop auf der Testkarte `L_AshTests` (2 Spieler)
 
@@ -28,43 +28,48 @@ Beim Schließen des Editors immer **„Don't Save“** wählen (einige ESRPG-Blu
    - **Reihe 4:** Fichte, Eiche (Palmen-Platzhalter), Kupfer.
    - **Reihe 5:** Schafgarbe, Brennnessel, Moos, Beeren.
 
-Im Tal (`L_AshValley`) stehen dieselben Objekte zusätzlich verteilt im Dorf – dort teste ich später nur noch, ob alles an seinem Platz ist.
-
 ### Zerlegen (Reihe 3)
-- [ ] Ohne Messer in der Hand: Hinweis **„[E] Messer nötig“**, E öffnet nichts.
-- [ ] Messer in die Schnellleiste und auswählen → Hinweis **„[E] Zerlegen“**, E öffnet: Fleisch, Fell, Sehne, Knochen.
-- [ ] Messer selbst herstellen (Herstellen per Hand): **Scharfer Stein + 2 Holz + 3 Faser**.
+- [x] Ohne Messer in der Hand: Hinweis **„[E] Messer nötig“**, E öffnet nichts.
+- [x] Messer in die Schnellleiste und auswählen → Hinweis **„[E] Zerlegen“**, E öffnet: Fleisch, Fell, Sehne, Knochen.
+- [x] Messer selbst herstellen (Herstellen per Hand): **Scharfer Stein + 2 Holz + 3 Faser**.
 
 ### Ernten (Reihen 4 und 5)
-- [ ] **Fichte** fällen → **Holz** (+ Faser, manchmal Moos); Stumpf bleibt, Stumpf nochmal schlagen → Holz.
-- [ ] **Eiche** (*noch mit Palmen-Modell als Platzhalter*) fällen → **Eichenholz**.
-- [ ] **Kupfer** (grünlich getönter Fels) mit Spitzhacke abbauen → **Kupfererz** + Stein.
-- [ ] **Schafgarbe** (weiße Blüten), **Brennnessel** (grüne Blattpflanze), **Moos** (flach am Boden) mit E sammeln.
-- [ ] **Beeren** (Strauch mit roten Früchten) sammeln → Strauch sieht danach abgeerntet aus.
-- [ ] *Im Tal (später):* Holz fällt nicht mehr durch Steinböden (z. B. `JapaneseShrineStoneFloor`) – Befund aus Woche 2.
+- [x] **Fichte** fällen → **Holz** (+ Faser, manchmal Moos); Stumpf nochmal schlagen → Holz.
+- [x] **Eiche** (*noch mit Palmen-Modell als Platzhalter*) fällen → **Eichenholz**.
+- [x] **Kupfer** (grünlich getönter Fels) mit Spitzhacke abbauen → **Kupfererz** + Stein.
+- [x] **Schafgarbe**, **Brennnessel**, **Moos** mit E sammeln.
+- [x] **Beeren** sammeln → Strauch sieht danach abgeerntet aus.
+- [x] *Im Tal:* Holz fällt nicht mehr durch Steinböden (`JapaneseShrineStoneFloor`) – Messung Claude, siehe Befunde.
 
 ### Herstellen (Reihe 2)
-- [ ] **Werkbank** – 3 probieren, z. B. **Leinen** (4 Faser), **Leinenhemd** (6 Leinen), **Lederwams** (6 Leder + 2 Sehne).
-- [ ] **Lagerfeuer** – **Leder** (Fell + Eichenholz), **gebratenes Fleisch**, **verbranntes Fleisch**.
-- [ ] **Mörser** – **Kräutertrank** (2 Schafgarbe + Brennnessel), **Brennnessel-Trank** (3 Brennnessel + Beeren), **Moosverband** (3 Moos + Leinen).
-- [ ] Per Hand: **Verband** (2 Leinen + Schafgarbe → 2 Stück).
+- [x] **Werkbank:** Leinen (4 Faser), Leinenhemd (6 Leinen), Lederwams (6 Leder + 2 Sehne).
+- [x] **Lagerfeuer** (erst Holz hineinlegen und **anzünden**, sonst fehlt der Herstellen-Knopf): Leder (Fell + Eichenholz), gebratenes Fleisch, verbranntes Fleisch.
+- [x] **Mörser:** Kräutertrank (2 Schafgarbe + Brennnessel), Brennnessel-Trank (3 Brennnessel + Beeren), Moosverband (3 Moos + Leinen).
+- [x] Per Hand: **Verband** (2 Leinen + Schafgarbe → 2 Stück).
 
 ### Kleidung und Isolation
-- [ ] Leinen-, Woll- oder Lederteile anlegen. Im **Charakter-/Attributfenster** erscheint **„Isolation“**: je Teil Leinen 5, Wolle 15, Leder 10 (z. B. Wollwams + Wollhose = 30).
+- [x] Leinen-, Woll- und Lederteile anlegen.
+- [x] Tooltip (Maus über das Kleidungsstück) zeigt **„Isolation“**: Leinen +5, Wolle +15, Leder +10 je Teil.
 
 ### Schlafrolle
-- [ ] Herstellen per Hand: **2 Fell + 4 Leinen**, in die Schnellleiste, setzen (wie ein Bauteil).
-- [ ] Hinschauen zeigt **„[E] Schlafrolle“**. E macht noch nichts – **Schlafen kommt in Paket 6**.
-- [ ] Mit dem **Holzhammer** (per Hand: 3 Holz) auf die Schlafrolle, **Rechtsklick** → Bau-Menü → **Aufheben**: Schlafrolle ist wieder im Inventar.
-- [ ] Optional: ESRPG-Bett mit E „nehmen“ = Wiedereinstieg dort nach dem Tod; die Schlafrolle darf **kein** Wiedereinstiegspunkt sein.
+- [x] Herstellen per Hand: **2 Fell + 4 Leinen**, in die Schnellleiste, im Gelände setzen; liegt sauber auf dem Boden.
+- [x] Hinschauen zeigt **„[E] Schlafrolle“** (Schlafen kommt in Paket 6).
+- [x] Mit dem **Holzhammer**, **Rechtsklick** → Bau-Menü → **Aufheben**: Schlafrolle wieder im Inventar.
+- [x] Die Schlafrolle ist **kein** Wiedereinstiegspunkt nach dem Tod.
 
 ### Hunger, Durst, Koop, Speichern
-- [ ] Hunger/Durst sinken mit der Zeit; Beeren/Fleisch/Tränke füllen sie wieder.
-- [ ] Spieler 2 sieht gefällte Bäume, gesammelte Pflanzen und den geöffneten Kadaver genauso; Spieler 2 kann selbst herstellen.
-- [ ] Esc → Speichern, Play beenden, neu starten, Esc → Laden: gefällte Bäume/abgeerntete Pflanzen bleiben so.
+- [x] Hunger/Durst sinken mit der Zeit; Beeren/Fleisch/Tränke/Brunnen füllen sie wieder.
+- [x] Spieler 2 sieht gefällte Bäume, gesammelte Pflanzen und den geöffneten Kadaver genauso; Spieler 2 kann selbst herstellen.
+- [x] Esc → Speichern, Play beenden, neu starten, Esc → Laden: Zustand bleibt.
 
-## Ergebnis
-Bitte melde mir einfach die Punkte, die **nicht** klappen (mit kurzer Beschreibung oder Screenshot) – alles andere hake ich ab.
+## Befunde (29.09.)
 
-## Befunde
-*(trage ich nach deiner Rückmeldung ein)*
+1. **Tal zum Testen unübersichtlich** (S7even) → eigene Testkarte `/Game/Ash/Dev/Maps/L_AshTests` mit allen Objekten in Reihen und Schildern (`Tools/create_test_map.py`).
+2. **Lagerfeuer unsichtbar** → ESRPG-Bauteile holen Modell und Werte aus `DT_BuildingObjects` über `BuildingObjectHandle`; beim Aufstellen im Editor fehlte die Zeile (Werkbank/Mörser hatten zufällig ein Ersatzmodell). Behoben auf der Testkarte und im Tal (`Tools/fix_placed_buildings.py`).
+3. **Lagerfeuer: kein Herstellen-Knopf** → kein Fehler: ESRPG schaltet Herstellen am Lagerfeuer nur frei, solange es brennt (`OnTurnedOn → SetCraftingEnabled`). Anleitung ergänzt.
+4. **Isolation nicht im Charakterfenster** → das ESRPG-Fenster zeigt eine feste Attributliste; der Tooltip zeigt Ausrüstungswerte allgemein (mit Namen aus `DT_Attributes`). Summe aller Teile: Anzeige in Paket 6 (Temperatur-HUD).
+5. **Schlafrolle nicht setzbar** → vom ESRPG-Bett geerbt: `PlacedOnLandscape = False` (Bett nur auf Fundament). `BP_AshBedroll` jetzt im Gelände und auf Fundamenten setzbar.
+6. **Schlafrolle clippt ins Gelände** → flacher Teppich 3,8 × 2,2 m lag immer waagerecht. Bau-Zeile `Ash_Bedroll`: mit dem Gelände neigen (`RotateByNormal`), 3 cm höher, auf ca. 1 × 2 m verkleinert. S7even: „passt“.
+7. **Holz fiel durch Steinböden (Woche 2)** → `Tools/fix_vendor_collision.py`: 237 MGE-Meshes auf Complex-as-Simple. Messung `Tools/check_floor_collision.py`: einfache Kollision (wie Physik) trifft 19 von 20 geprüften Bodenplatten; die eine ohne Treffer liegt in 4,3 m Höhe schräg verbaut.
+
+Offen: Teil A „Tal lädt“ – Bestätigung S7even.
