@@ -55,6 +55,10 @@
 		{
 			"Name": "MetaHumanGenerator",
 			"Enabled": true
+		},
+		{
+			"Name": "StaticMeshEditorModeling",
+			"Enabled": true
 		}
 	]
 }
