@@ -7839,13 +7839,13 @@
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 0
+				"Z": 3
 			},
 			"Scale3D":
 			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
+				"X": 0.45000000000000001,
+				"Y": 0.55000000000000004,
+				"Z": 1.5
 			}
 		},
 		"BuildingBlueprint":
@@ -7869,7 +7869,7 @@
 			"RowName": "None"
 		},
 		"RepairFactor": 1,
-		"RotateByNormal": false,
+		"RotateByNormal": true,
 		"Handles":
 		{
 			"Pickup":

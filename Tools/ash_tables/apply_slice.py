@@ -217,6 +217,12 @@ for b in read_source("ash_building_slice.csv"):
                 "StaticMesh": f"/Script/Engine.StaticMesh'{b['static_mesh']}'", "Icon": icon(b["icon"]),
                 "DestructibleClass": "None", "MaxDurability": b["max_durability"],
                 "Handles": f'(("Pickup", {handle(ITEMS_REF, b["pickup_item"])}))'})
+    # Modell-Korrektur: Versatz nach oben (cm) und Maßstab X;Y;Z; Neigen mit dem Gelände (flache Teile clippen sonst)
+    sx, sy, sz = (float(v) for v in b["mesh_scale"].split(";"))
+    row["CorrectMeshTransform"] = (f"(Rotation=(X=0.000000,Y=-0.000000,Z=0.000000,W=1.000000),"
+                                   f"Translation=(X=0.000000,Y=0.000000,Z={float(b['mesh_offset_z']):.6f}),"
+                                   f"Scale3D=(X={sx:.6f},Y={sy:.6f},Z={sz:.6f}))")
+    row["RotateByNormal"] = b["rotate_by_normal"]
     build.upsert(b["row"], row)
 build.commit()
 print("ASH fertig")
