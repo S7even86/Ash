@@ -13,7 +13,7 @@ Beim Schließen des Editors immer **„Don't Save“** wählen (einige ESRPG-Blu
 1. Im **Content Browser** den Ordner `EasySurvivalRPG › Maps` öffnen und **`Demo_Menu`** doppelklicken. Fragt der Editor nach Speichern: **Don't Save**.
 2. Oben im Play-Menü (drei Punkte neben ▶): **Number of Players = 1**, Net Mode **Play Standalone**, Modes **Selected Viewport** → ▶ **Play**.
 3. Im Hauptmenü **Neues Spiel** (New Game) → beliebige Figur → Start.
-   - [ ] Das **Tal** (L_AshValley) lädt – nicht die ESRPG-Demoinsel.
+   - [x] Das **Tal** (L_AshValley) lädt – nicht die ESRPG-Demoinsel (Editor-Log: `LoadMap /Game/Ash/World/Maps/L_AshValley` nach „Neues Spiel“).
    - [x] Schnellleiste: **nur eine Fackel**. Inventar (**I**) sonst leer, keine Kleidung.
 4. Play beenden (Esc/Stop).
 
@@ -72,4 +72,4 @@ Beim Schließen des Editors immer **„Don't Save“** wählen (einige ESRPG-Blu
 6. **Schlafrolle clippt ins Gelände** → flacher Teppich 3,8 × 2,2 m lag immer waagerecht. Bau-Zeile `Ash_Bedroll`: mit dem Gelände neigen (`RotateByNormal`), 3 cm höher, auf ca. 1 × 2 m verkleinert. S7even: „passt“.
 7. **Holz fiel durch Steinböden (Woche 2)** → `Tools/fix_vendor_collision.py`: 237 MGE-Meshes auf Complex-as-Simple. Messung `Tools/check_floor_collision.py`: einfache Kollision (wie Physik) trifft 19 von 20 geprüften Bodenplatten; die eine ohne Treffer liegt in 4,3 m Höhe schräg verbaut.
 
-Offen: Teil A „Tal lädt“ – Bestätigung S7even.
+Alle 30 Punkte bestanden. Beim direkten Play bekommen jetzt beide Spieler die Fackel (Startausrüstung `Ash_Start` an allen Figuren).
