@@ -35,4 +35,6 @@ Play-Menü: **2 Spieler**, **Play As Listen Server**. Die Figur ist für beide S
 - Die Frau (MH_Ash_F) ist noch nicht zusammengebaut.
 
 ## Befunde
-*(trage ich nach deiner Rückmeldung ein)*
+1. **Erster Testlauf (29.09.):** 13 Punkte ok (Bewegung, Kombo, Werkzeuge, Bauen, Fackel, Essen, Zerlegen, Koop, ca. 70 FPS). Werkzeug sitzt nicht exakt in der Hand → später mit eigenen Meshes.
+2. **Haare mal da, mal nicht:** LOD-Synchronisierung fehlte (ergänzt). Nachtest: Haare wechseln beim Bewegen/auf Entfernung → Haar-Stufen auf 1/1/1/3 gesetzt (nah und mittel gleich). Nachtest offen.
+3. **Hemd wie Gewand, Füße im Boden / auf Zehenspitzen:** Ursache war ein Fehler im Umrechner (Schritt „Root Motion“ mit Ziel-Wurzel `pelvis`): Das Becken lag in allen Animationen auf Bodenhöhe, Hemd und Hose (am Becken befestigt) wurden bis zum Boden gezogen. Umrechner korrigiert, 383 Animationen neu berechnet, 19 Montagen neu verknüpft (Commit `ec5aded3`). Messung im Spiel: Becken auf Hüfthöhe, Ballen ca. 1 cm über dem Boden. Nachtest offen.
