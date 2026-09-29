@@ -35,8 +35,13 @@ Kann das ESRPG-Dialogsystem Antworten an Bedingungen knüpfen (Fertigkeit, Ruf, 
 ## Warum nicht Defender Dialogue System
 ESRPG bringt die nötigen Haken schon mit (Bedingung/Ereignis je Antwort, Tag-Abfragen je Dialog) und ist mit Quests, Journal, Händlern und Replikation verbunden. Ein zweites Dialogsystem würde diese Anbindung verdoppeln. Defender bleibt Rückfall, falls in Paket 12 etwas fehlt (z. B. verzweigte Mehrspieler-Gespräche).
 
+## Nachgeprüft per DSL (29.09. nachts)
+- `BP_Dialogue_Base.CheckConditions` gibt in der Basis `true` zurück (reiner Haken zum Überschreiben); `DoDialogueEvent` ist leer.
+- `FindPlayerReplies` nimmt eine Antwort nur auf, wenn `CheckConditions(ConditionsID)` `true` liefert.
+- `BP_Dialogue_Fred.CheckConditions`: `switch` auf die ID (`M_1`, `ST_1` …) → je Fall eine eigene Funktion. Unsere allgemeine Regel-Auswertung ersetzt genau diesen `switch`.
+- `BP_Dialogue_Base` ist ein **Actor**; der Ablauf läuft über `BP_PlayerManagerComponent`: `TryToStartDialogue_Server` → `SelectDialogueReply_Server` → `UpdateDialogue_Client`. Bedingungen und Ereignisse laufen damit **auf dem Server** – passend zum Weltzustand (Story-Flags) für Koop.
+
 ## Noch zu prüfen (Paket 12)
-- Ablauf von `CheckConditions` im Detail (per DSL lesen): wird die Bedingung auf dem Server oder beim Client geprüft? Wichtig für Koop, weil Story-Flags im Weltzustand auf dem Server liegen.
 - Wie die Abstimmung (`VOTE.*`) den Dialog anhält, bis alle zugestimmt haben.
 
 ## Kosten bei Irrtum
