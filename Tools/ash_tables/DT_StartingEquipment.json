@@ -566,5 +566,43 @@
 				"Decay": -1
 			}
 		]
+	},
+	{
+		"Name": "Ash_Start",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StartingEquipment.DT_StartingEquipment'",
+			"RowName": "Ash_Start"
+		},
+		"InventoryList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"InventoryItems": [],
+		"EquipmentList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"EquipmentItems": [],
+		"HotbarList":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"HotbarItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Torch"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		]
 	}
 ]

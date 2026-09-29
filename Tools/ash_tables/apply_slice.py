@@ -1,0 +1,168 @@
+# Spielt die Ash-Zeilen aus ash_items_slice.csv / ash_recipes_slice.csv in die ESRPG-Tabellen ein (Paket 5).
+# Aufruf im laufenden Editor: <Engine-Python> Tools/ue_remote.py G:/Game/Tools/ash_tables/apply_slice.py
+#
+# Warum CSV: Die MCP-DataTableTools schreiben die ganze Tabelle per JSON neu; dabei überschreibt der Zeilenname
+# die Spalte "Name" (Anzeigename) aller Zeilen in DT_Items/DT_Blueprints. Hier wird die Tabelle als CSV gelesen,
+# geändert und zurückgeschrieben. Vor dem Speichern wird geprüft, dass jede bestehende Zeile unverändert ist;
+# sonst wird die Tabelle von der Platte neu geladen (Änderung verworfen) und abgebrochen.
+# Wiederholbar: vorhandene Ash-Zeilen werden ersetzt, nicht verdoppelt. Änderungen -> docs/esrpg-changes.md.
+import csv
+import io
+import os
+import unreal
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+P = "/Game/EasySurvivalRPG/Blueprints/DataTables/"
+LIB = unreal.DataTableFunctionLibrary
+ITEMS_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'"
+BPS_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'"
+START_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StartingEquipment.DT_StartingEquipment'"
+NO_LIST = '(DataTable=None,RowName="")'
+
+
+def read_source(name):
+    with open(os.path.join(HERE, name), encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def text(key, value):
+    value = value.replace("\\", "\\\\").replace('"', '\\"')
+    return f'NSLOCTEXT("AshItems", "{key}", "{value}")'
+
+
+def handle(ref, row):
+    return f'(DataTable="{ref}",RowName="{row}")'
+
+
+def stack(row, amount):
+    return f"(ItemHandle={handle(ITEMS_REF, row)},Amount={amount},Charges=-1,Durability=-1.000000,Decay=-1.000000)"
+
+
+def icon(name):
+    return f"/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/{name}.{name}'"
+
+
+def append_to_list(value, entries):
+    """Hängt Einträge an eine exportierte Array-Liste "(a,b)" an."""
+    if not entries:
+        return value
+    if not value:
+        return "(" + ",".join(entries) + ")"
+    return value[:-1] + "," + ",".join(entries) + ")"
+
+
+def add_tags(value, tags):
+    """(GameplayTags=((TagName="A"),(TagName="B"))) + Tags; vorhandene werden nicht verdoppelt."""
+    new = [f'(TagName="{t}")' for t in tags if f'"{t}"' not in value]
+    if not new:
+        return value
+    inner = value[len("(GameplayTags="):-1]  # "((...),(...))" oder ""
+    return "(GameplayTags=" + append_to_list(inner, new) + ")"
+
+
+class Table:
+    def __init__(self, name):
+        self.name = name
+        self.dt = unreal.load_asset(P + name)
+        src = LIB.export_data_table_to_csv_string(self.dt)
+        self.header = next(csv.reader(io.StringIO(src)))
+        self.before = {r["---"]: r for r in csv.DictReader(io.StringIO(src))}
+        self.rows = {k: dict(v) for k, v in self.before.items()}
+        self.touched = set()
+
+    def upsert(self, row_name, values):
+        base = self.rows.get(row_name) or {h: "" for h in self.header}
+        base.update(values)
+        base["---"] = row_name
+        self.rows[row_name] = base
+        self.touched.add(row_name)
+
+    def commit(self):
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=self.header, lineterminator="\n")
+        w.writeheader()
+        w.writerows(self.rows.values())
+        if not LIB.fill_data_table_from_csv_string(self.dt, buf.getvalue()):
+            self.revert("Import fehlgeschlagen")
+        after_src = LIB.export_data_table_to_csv_string(self.dt)
+        after = {r["---"]: r for r in csv.DictReader(io.StringIO(after_src))}
+        changed = [k for k, v in self.before.items() if k not in self.touched and after.get(k) != v]
+        missing = [k for k in self.touched if k not in after]
+        if changed or missing or len(after) != len(self.rows):
+            self.revert(f"Prüfung fehlgeschlagen: veränderte Altzeilen {changed[:5]}, fehlend {missing}")
+        unreal.EditorAssetLibrary.save_loaded_asset(self.dt, only_if_is_dirty=False)
+        new = len([k for k in self.touched if k not in self.before])
+        print(f"ASH {self.name}: {len(self.before)} -> {len(after)} Zeilen ({new} neu, {len(self.touched) - new} ersetzt), "
+              f"alle {len(self.before) - len(self.touched & set(self.before))} übrigen Zeilen unverändert, gespeichert")
+        return after
+
+    def revert(self, why):
+        unreal.EditorLoadingAndSavingUtils.reload_packages([self.dt.get_outermost()], unreal.ReloadPackagesInteractionMode.ASSUME_POSITIVE)
+        raise RuntimeError(f"ASH {self.name}: {why} – Tabelle von der Platte neu geladen, nichts gespeichert")
+
+
+items_src = read_source("ash_items_slice.csv")
+recipes_src = read_source("ash_recipes_slice.csv")
+
+# 1) Gegenstände: Kopie der Vorlagezeile mit eigenen Werten
+items = Table("DT_Items")
+for i in items_src:
+    tpl = items.before.get(i["template"])
+    if not tpl:
+        raise RuntimeError(f"ASH Vorlage {i['template']} fehlt")
+    row = dict(tpl)
+    row["ItemHandle"] = handle(ITEMS_REF, i["row"])
+    row["Name"] = text(f"{i['row']}.Name", i["name_de"])
+    row["Description"] = text(f"{i['row']}.Desc", i["desc_de"])
+    row["Icon"] = icon(i["icon"])
+    row["MaxStack"] = i["max_stack"]
+    row["Weight"] = i["weight"]
+    if i["max_durability"]:
+        row["MaxDurability"] = i["max_durability"]
+    if i["can_decay"]:
+        row["CanDecay"] = "True" if i["can_decay"] == "true" else "False"
+        row["DecayTime"] = i["decay_time"]
+        row["DecayItem"] = handle(ITEMS_REF, i["decay_item"])
+    if i["extra_tags"]:
+        row["ItemTags"] = add_tags(row["ItemTags"], i["extra_tags"].split(";"))
+    items.upsert(i["row"], row)
+items_after = items.commit()
+
+# 2) Rezepte: Name, Text, Symbol und Kategorie-Tags vom Ergebnis-Gegenstand
+bps = Table("DT_Blueprints")
+for r in recipes_src:
+    res = items_after.get(r["result"])
+    if not res:
+        raise RuntimeError(f"ASH Ergebnis {r['result']} fehlt in DT_Items")
+    required = [stack(*p.split(":")) for p in r["required"].split(";")]
+    for p in r["required"].split(";"):
+        if p.split(":")[0] not in items_after:
+            raise RuntimeError(f"ASH Zutat {p} in {r['row']} fehlt in DT_Items")
+    bps.upsert(r["row"], {
+        "ID": r["row"], "Name": res["Name"], "Description": res["Description"], "Icon": res["Icon"],
+        "ResultItems": "(" + stack(r["result"], r["amount"]) + ")",
+        "RequiredItems": "(" + ",".join(required) + ")",
+        "RequiredTime": r["time"], "Experience": r["xp"], "Tags": res["ItemTags"],
+    })
+bps.commit()
+
+# 3) Stationen: fehlende Rezepte hinten an die Liste der Station anhängen
+lists = Table("DT_CraftingLists")
+for station in dict.fromkeys(r["station"] for r in recipes_src):
+    row = lists.rows[station]
+    add = [handle(BPS_REF, r["row"]) for r in recipes_src
+           if r["station"] == station and f'RowName="{r["row"]}"' not in row["Blueprints"]]
+    lists.upsert(station, {"Blueprints": append_to_list(row["Blueprints"], add)})
+    print(f"ASH   Station {station}: +{len(add)}")
+lists.commit()
+
+# 4) Startausrüstung Ash_Start: nur die Fackel in der Schnellleiste
+start = Table("DT_StartingEquipment")
+start.upsert("Ash_Start", {
+    "Handle": handle(START_REF, "Ash_Start"),
+    "InventoryList": NO_LIST, "InventoryItems": "",
+    "EquipmentList": NO_LIST, "EquipmentItems": "",
+    "HotbarList": NO_LIST, "HotbarItems": "(" + stack("Weapon_Torch", 1) + ")",
+})
+start.commit()
+print("ASH fertig")
