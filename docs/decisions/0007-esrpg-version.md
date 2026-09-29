@@ -1,6 +1,6 @@
 # Entscheidung 0007: ESRPG-Fassung (Easy Survival RPG V5)
 
-Datum: 2026-09-29 · Status: **offen, Vergleich mit frischer 5.8-Fassung nötig (Aufgabe für S7even, ca. 20 min)** · Bezug: Spec v2 §2 (Basis) und §7 (Risiko ESRPG-5.8-Brüche), Plan v2 Task 4 Spike D
+Datum: 2026-09-29 · Status: **entschieden: bei unserer Fassung bleiben, KI-Controller in Paket 7 selbst reparieren** · Bezug: Spec v2 §2 (Basis) und §7 (Risiko ESRPG-5.8-Brüche), Plan v2 Task 4 Spike D
 
 ## Frage
 Gibt es eine neuere ESRPG-Fassung für Unreal 5.8, die die bekannten 5.8-Brüche behebt? Wenn ja: migrieren wir vor Paket 7 (Kampf/KI)?
@@ -21,13 +21,17 @@ Gibt es eine neuere ESRPG-Fassung für Unreal 5.8, die die bekannten 5.8-Brüche
 ## Einschätzung
 Epic/Fab liefert pro Engine-Version eine eigens gespeicherte Fassung. Die 5.8-Fassung wurde mit hoher Wahrscheinlichkeit in 5.8 geöffnet und gespeichert; ob der Hersteller dabei die beiden Brüche behoben hat, lässt sich nur durch Herunterladen feststellen. Die Inhalte (Tabellen, Blueprints) sind laut Angebot seit Februar 2025 unverändert, größere Unterschiede sind daher unwahrscheinlich.
 
-## Nächster Schritt (S7even, ca. 20 min)
-1. Epic Games Launcher → **Unreal Engine → Bibliothek → Tresor (Fab)** → „Easy Survival RPG V5“ → **Projekt erstellen**, Engine-Version **5.8**, Ordner z. B. `I:\Vergleich\ESRPG58` (**nicht** in `G:\Game`).
-2. Claude vergleicht dann per Skript: Engine-Kennung der Pakete, Dateiliste, Zeilenzahlen der 37 Tabellen, ob `PawnActionsComponent`/`Humanoid` noch referenziert werden.
+## Vergleich mit dem frischen 5.8-Download (29.09.)
+S7even hatte die Fab-Fassung für 5.8 am 27.09. sauber geladen: `E:\Unreal Projekte Clean\EasySurvivalRPGV5` (`EngineAssociation 5.8`).
+- **Engine-Kennung dort:** 9.140 × UE 5.0, 4 × UE 5.3, 2 × UE 5.6 (`Demo_Menu`) – der Hersteller hat für 5.8 **nichts neu gespeichert**.
+- **Datei-Vergleich** (MD5 aller 4.576 Dateien unter `Content/EasySurvivalRPG`): keine Datei fehlt, keine ist zusätzlich; **nur 5 Dateien unterscheiden sich** – genau unsere Änderungen `DT_CraftingLists`, `DT_LootLists`, `DT_StartingEquipment`, `DT_Skills`, `UI_SkillTree` (alle in `docs/esrpg-changes.md`; das Protokoll ist vollständig).
+- **Bekannte Brüche auch im 5.8-Download:** `PawnActionsComponent` in `BP_AIController_Base`, `BP_AIController_Detour`, `BP_AIController_SmallAnimal`; `/Engine/EngineMeshes/Humanoid` in `SK_Jess_Skeleton`, `SK_Undead_Skeleton` (vermutlich nur Vorschau-Mesh).
 
-## Entscheidungsregel (nach dem Vergleich)
-- **Brüche in der 5.8-Fassung behoben →** Migration vor Paket 7: frische 5.8-Kopie von `Content/EasySurvivalRPG` übernehmen, danach alle Zeilen aus `docs/esrpg-changes.md` erneut anwenden (derzeit 3 Einträge, per Skript/MCP in < 1 h).
-- **Nicht behoben →** Wir bleiben bei der 5.0-Fassung und ersetzen die betroffenen AI-Controller in Paket 7 durch eigene Kind-Klassen (Spec §7, Plan B).
+## Entscheidung
+1. **Keine Migration** – es gibt keine neuere oder reparierte Fassung.
+2. **Paket 7 (Kampf/KI):** die drei AI-Controller prüfen und den toten `PawnActionsComponent`-Verweis entfernen bzw. Ash-Kindklassen der Controller anlegen (Spec §7, Plan B); Eintrag in `docs/esrpg-changes.md`.
+3. Den `Humanoid`-Verweis der Skelette nur beheben, falls er stört (Vorschau im Skelett-Editor); im Spiel ohne Wirkung.
+4. `E:\Unreal Projekte Clean\EasySurvivalRPGV5` bleibt als unveränderte Referenz liegen (Vergleichsbasis für `docs/esrpg-changes.md`).
 
 ## Kosten bei Irrtum
 Gering: Paket 7 kann in beiden Fällen weitergehen; eine spätere Migration bleibt möglich, solange `docs/esrpg-changes.md` vollständig geführt wird.
