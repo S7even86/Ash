@@ -35,6 +35,7 @@ Nicht im Repo (per `.gitignore`): `Saved/`, `Intermediate/`, `DerivedDataCache/`
      ```
    - Die Quixel-Dateien enthalten intern noch die alten Pfade (`/Game/Megascans/…`). Die `[CoreRedirects]` in `Ash/Config/DefaultEngine.ini` leiten sie beim Laden auf `Vendor/` um, ein Umzugs-Skript ist nicht nötig. (Auf einem zweiten Rechner noch nicht ausprobiert.)
    - Das Paket braucht die Plugins **AudioModulation** und **Soundscape** (in `Ash.uproject` aktiv).
+   - Nach dem Kopieren einmal im laufenden Editor `Tools/fix_vendor_collision.py` ausführen (Kollision für Böden, Wege, Mauern und die Ernte-Kräuter; sonst fallen Gegenstände durch). Der Editor speichert danach viele Foliage-Actors von `L_AshValley` neu – diese Änderungen **nicht** committen (`git checkout` bei geschlossenem Editor), sie sind inhaltlich gleich.
 5. `G:\Game\Ash\Ash.uproject` öffnen (Engine 5.8), erster Start kompiliert Shader (10 bis 30 Minuten).
 
 Ohne Schritt 4 öffnet sich das Projekt, aber `L_AshValley` zeigt fehlende Meshes und Materialien.
