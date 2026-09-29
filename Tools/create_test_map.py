@@ -31,6 +31,8 @@ LAYOUT = [
     ("Beeren", RES + "BP_AshCollectable_Berry", 3050, 900, 1.0, None, "Beeren", 220),
 ]
 STARTS = [(0.0, -250.0), (0.0, 250.0)]
+BUILD = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
+BUILDING_ROWS = {"Werkbank": "Building_Workbench", "Lagerfeuer": "Building_Campfire", "Moerser": "Building_Mortar"}
 
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -92,6 +94,8 @@ for label, bp, x, y, scale, loot, text, sign_z in LAYOUT:
     if loot:
         a.set_editor_property("InitialLootHandle" if label == "Kadaver" else "LootHandle",
                               unreal.DataTableRowHandle(data_table=LOOT, row_name=loot))
+    if label in BUILDING_ROWS:  # ESRPG-Bauteile holen Modell/Werte aus DT_BuildingObjects (sonst z. B. Lagerfeuer unsichtbar)
+        a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=BUILD, row_name=BUILDING_ROWS[label]))
     s = sign(text, x - {"Fichte": 450.0, "Eiche": 350.0, "Kupfer": 220.0}.get(label, 120.0), y, sign_z)  # vor Baumkronen/Fels
     s.set_actor_label(f"Ash_Test_Schild_{label}")
     s.set_folder_path("Ash/Test/Schilder")
