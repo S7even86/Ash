@@ -103,4 +103,12 @@ Nicht automatisch geprüft: Aufstehen im Fenster des Mitspielers, Kleidung (Isol
 
 ## Befunde
 
-*(werden nach dem Test eingetragen)*
+Erster Testlauf S7even 30.09. abends (13 von 33 Punkten): Geht – u3, u4, w3, t1–t6. Probleme und Wünsche:
+
+1. **Konsolenbefehle „gehen nicht“:** eingegeben ohne `ke *` („Command not recognized“); `ke * SetTimeOfDay 22` und `ke * SetWeatherIndex 2` wirkten (Log). **Behoben:** Testseite mit Kopier-Knöpfen und deutlicher Regel; im Fenster des Mitspielers erscheint jetzt „Nur im Fenster des Hosts …“ (vorher geschah dort still nichts). Prüfung `check_weather.py` (Konsole beim Mitspieler: Uhr unverändert, Hinweis im Log).
+2. **u1 „Temperatur in Celsius – was soll 46 bedeuten?“:** **Behoben:** Anzeige „Luft 12 °C · gefühlt 14 °C – kalt“. Luft = Jahreszeit + Wetter + Nacht; gefühlt = Körperwert zurückgerechnet (15 + (Wert − 50) / 1,5), enthält Feuer, Kleidung, Dach. „Kalt“ ab gefühlt unter ca. 2 °C, „frierend“ unter ca. −8 °C.
+3. **Anzeige nach dem Tod doppelt (Bild):** ESRPG lässt den toten Körper liegen; sein Bauteil hielt die alte Anzeige fest, die neue Figur legte eine zweite an. **Behoben:** Eine Figur, die nicht mehr gesteuert wird, nimmt ihre Anzeige vom Bildschirm; beim Anlegen werden Reste entfernt. Prüfung `check_survival.py` (Steuerung abgeben → 0 Anzeigen, übernehmen → 1).
+4. **t5 „Fackel soll auch wärmen, jede Art von Feuer“:** **Umgesetzt:** Lagerfeuer und Ofen (25 Punkte, 6 m), Stand-, Wand- und geworfene Fackel (8, 2,5 m), Fackel in der Hand (4, 2 m – wärmt den Träger um ca. 2,4 = 1,6 °C, rettet allein nicht vor dem Erfrieren). Regen löscht jetzt auch Ofen und Fackeln ohne Dach. Testkarte: Standfackel links vom Start.
+5. **u2 „Mond sieht aus wie die Sonne“:** Mondlicht jetzt kühl und ohne helle Scheibe. **Offen:** Die Nacht auf der Testkarte bleibt zu hell (die Belichtung gleicht aus) – Teil der Frage „bessere Wettereffekte“.
+6. **w1/w2 „kein Unterschied bei Nebel und Regen“:** bestätigt (Vergleichsbild `Ash/Saved/Screenshots/Ash_Vergleich/wetter_jetzt.png`): Nebel +0,1 Dichte und Bewölkung sind kaum sichtbar, die automatische Belichtung gleicht die Abdunklung aus, Regen-Partikel fehlen. **Offen:** Entscheidung, wie die Wettereffekte besser werden.
+7. Nebenbei: Editor-Meldung „432 changes to source content files“ = die PNG-Quelldateien des Fab-Pakets Craft Resources Icons (`Content/Vendor/CraftResourcesIcons/Textures`, alle schon als Textur importiert) → „Don't Import“.

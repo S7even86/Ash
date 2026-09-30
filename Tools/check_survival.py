@@ -8,8 +8,10 @@
 #   - Lagerfeuer: brennend wärmt es in der Nähe (25 Punkte direkt am Feuer, 0 ab 6 m), aus wärmt es nicht.
 #   - Dach über dem Kopf zählt als geschützt.
 #   - Regen löscht ein brennendes Lagerfeuer im Freien, das Lagerfeuer unter dem Testdach brennt weiter.
-#   - Anzeige (WBP_AshSurvivalInfo, oben rechts): in jedem Fenster genau eine, mit Tag/Uhrzeit/Wetter, Temperatur und
-#     Müdigkeit der eigenen Figur.
+#   - Anzeige (WBP_AshSurvivalInfo, oben rechts): in jedem Fenster genau eine, mit Tag/Uhrzeit/Wetter, Luft- und gefühlter
+#     Temperatur in °C (gefühlt = 15 + (Körperwert − 50) / 1,5) und Müdigkeit der eigenen Figur. Verliert die Figur die
+#     Steuerung (Tod, neue Figur), verschwindet ihre Anzeige; die neue Figur hat wieder genau eine (Befund S7even 30.09.).
+#   - Wärme: auch Standfackel (und Wand-, Hand- und geworfene Fackel, Ofen) wärmen, schwächer als das Lagerfeuer.
 #   - Müdigkeit (Bauteil AshFatigue): +4 je Spielstunde; über 80 Effekt Ash_Exhausted (Ausdauer-Maximum −30).
 #   - Schlafen: ein Spieler allein überspringt die Nacht nicht; schlafen alle, ist es 6 Uhr am nächsten Tag, alle sind
 #     wach, Bett erholt voll, Schlafrolle 30 %. Am Tag wird keine Zeit übersprungen. E an der Schlafrolle legt schlafen,
@@ -18,9 +20,11 @@
 #     alle Figuren.
 #   - Ohne Wettermanager: keine Fehler, Basis 15 °C, Warnung "Ash: no weather manager" genau einmal.
 # Der Test speichert nichts. Nicht geprüft: Kleidung (Isolation) – dafür braucht die Figur Ausrüstung aus dem Inventar.
+import re
 import unreal
 
 MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+TORCH = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Decorations/Torches/BP_Building_StandingTorch"
 CHAR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 COMP = "/Game/Ash/Systems/Survival/AC_AshTemperature"
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
@@ -45,6 +49,7 @@ char_cls = unreal.load_asset(CHAR).generated_class()
 mgr_cls = unreal.load_asset(MANAGER).generated_class()
 fire_cls = unreal.load_asset(FIRE).generated_class()
 hud_cls = unreal.load_asset(HUD).generated_class()
+torch_cls = unreal.load_asset(TORCH).generated_class()
 st = {"t": 0.0, "step": 0, "errs": [], "m": {}}
 
 
@@ -124,14 +129,17 @@ def start(_):
     ch.set_actor_location(unreal.Vector(300.0, -900.0, 100.0), False, True)   # freie Fläche, weit weg vom Lagerfeuer
     manager().call_method("SetTimeOfDay", (12.0,))
     manager().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
-    print(f"ASH-SURVIVALCHECK Welten: {len(ws)} | Start: {read(ch)}")
+    # Wärme, die die Figur selbst mitbringt (Fackel in der Hand); alle Erwartungen rechnen sie mit ein
+    st["m"]["own_heat"] = temp(ch).call_method("GetHeatFromSources")
+    print(f"ASH-SURVIVALCHECK Welten: {len(ws)} | Start: {read(ch)} | eigene Wärme (Fackel in der Hand) {st['m']['own_heat']:.1f}")
 
 
 def day_check(_):
     v = read(host_char())
     print(f"ASH-SURVIVALCHECK Herbsttag: {v}")
-    if abs(v["target"] - 45.5) > 0.1 or abs(v["body"] - 45.5) > 1.5 or v["state"] != "Ash.Temperature.Normal":
-        err(f"Herbsttag ohne Kleidung: {v}, erwartet Ziel 45.5, Körper ca. 45.5, Normal")
+    want = 45.5 + st["m"]["own_heat"]
+    if abs(v["target"] - want) > 0.3 or abs(v["body"] - want) > 1.5 or v["state"] != "Ash.Temperature.Normal":
+        err(f"Herbsttag ohne Kleidung: {v}, erwartet Ziel {want:.1f}, Körper ca. {want:.1f}, Normal")
     if effects(host_char()):
         err(f"Herbsttag: Effekte {effects(host_char())}, erwartet keine")
     st["m"]["speed"] = host_char().character_movement.max_walk_speed
@@ -145,12 +153,40 @@ def hud_check(_):
             continue
         texts = {n: str(widgets[0].get_editor_property(n).get_text()) for n in ("ClockText", "TempText", "FatigueText")}
         own = unreal.GameplayStatics.get_player_controller(w, 0).get_controlled_pawn()
-        body, tired = round(temp(own).get_editor_property("BodyTemperature")), round(part(own, "AshFatigue").get_editor_property("Fatigue"))
-        print(f"ASH-SURVIVALCHECK Anzeige Welt {i + 1}: {texts} (Körper {body}, Müdigkeit {tired})")
+        body, tired = temp(own).get_editor_property("BodyTemperature"), round(part(own, "AshFatigue").get_editor_property("Fatigue"))
+        felt = 15.0 + (body - 50.0) / 1.5
+        nums = [int(n) for n in re.findall(r"-?\d+", texts["TempText"])]
+        print(f"ASH-SURVIVALCHECK Anzeige Welt {i + 1}: {texts} (Körperwert {body:.1f} = gefühlt {felt:.1f} °C, Müdigkeit {tired})")
         if not texts["ClockText"].startswith("Tag ") or "12:" not in texts["ClockText"] or "klar" not in texts["ClockText"]:
             err(f"Welt {i + 1}: Uhr-Zeile '{texts['ClockText']}', erwartet 'Tag N, 12:MM – klar'")
-        if str(body) not in texts["TempText"] or str(tired) not in texts["FatigueText"]:
-            err(f"Welt {i + 1}: Anzeige {texts}, erwartet Temperatur {body} und Müdigkeit {tired}")
+        if "°C" not in texts["TempText"] or len(nums) < 2 or abs(nums[0] - 12) > 1 or abs(nums[1] - felt) > 1 or str(tired) not in texts["FatigueText"]:
+            err(f"Welt {i + 1}: Anzeige {texts}, erwartet 'Luft 12 °C · gefühlt {felt:.0f} °C' und Müdigkeit {tired}")
+
+
+def hud_count(w=None):
+    return len(list(unreal.WidgetLibrary.get_all_widgets_of_class(w or worlds()[0], hud_cls, True)))
+
+
+def hud_unpossess(_):
+    """Wie beim Tod: die Figur verliert die Steuerung (ESRPG lässt den Körper liegen)."""
+    pc = unreal.GameplayStatics.get_player_controller(worlds()[0], 0)
+    st["m"]["pawn"] = pc.get_controlled_pawn()
+    pc.un_possess()
+
+
+def hud_unpossess_check(_):
+    n = hud_count()
+    print(f"ASH-SURVIVALCHECK Anzeige ohne gesteuerte Figur: {n}")
+    if n != 0:
+        err(f"Anzeige bleibt stehen, wenn die Figur die Steuerung verliert ({n} Stück) – so überlagern sich nach dem Tod zwei Anzeigen")
+    unreal.GameplayStatics.get_player_controller(worlds()[0], 0).possess(st["m"]["pawn"])
+
+
+def hud_repossess_check(_):
+    n = hud_count()
+    print(f"ASH-SURVIVALCHECK Anzeige nach neuer Steuerung: {n}")
+    if n != 1:
+        err(f"nach dem erneuten Übernehmen {n} Anzeigen, erwartet genau 1")
 
 
 def night_rain(body):
@@ -248,12 +284,38 @@ def fire_check(_):
     dist = (fire().get_actor_location() - ch.get_actor_location()).length()
     want = 25.0 * (1.0 - dist / 600.0)
     print(f"ASH-SURVIVALCHECK Lagerfeuer: aus {st['m']['heat_off']}, an {heat:.1f} (Abstand {dist:.0f} cm, erwartet {want:.1f}), {v}")
-    if abs(st["m"]["heat_off"]) > 0.01:
-        err(f"Lagerfeuer aus wärmt mit {st['m']['heat_off']}, erwartet 0")
+    if abs(st["m"]["heat_off"] - st["m"]["own_heat"]) > 0.3:
+        err(f"Lagerfeuer aus wärmt mit {st['m']['heat_off'] - st['m']['own_heat']:.1f}, erwartet 0")
     if not fire().get_editor_property("TurnedOn"):
         err("Lagerfeuer ließ sich im Test nicht anzünden")
-    elif abs(heat - want) > 1.5 or abs(v["target"] - (45.5 + heat)) > 0.2 or v["body"] < 60.2:
+    elif abs(heat - st["m"]["own_heat"] - want) > 1.5 or abs(v["target"] - (45.5 + heat)) > 0.3 or v["body"] < 60.2:
         err(f"Lagerfeuer an: Wärme {heat:.1f} (erwartet {want:.1f}), {v} – erwartet Ziel {45.5 + want:.1f} und steigende Temperatur")
+
+
+def torch_heat(_):
+    torches = list(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], torch_cls))
+    if not torches:
+        err("keine Standfackel auf der Testkarte (Tools/setup_paket6.py)")
+        return
+    t, ch = torches[0], host_char()
+    loc = t.get_actor_location()
+    ch.set_actor_location(unreal.Vector(loc.x - 100.0, loc.y, 100.0), False, True)
+    st["m"]["torch_off"] = temp(ch).call_method("GetHeatFromSources")
+    if not t.call_method("IsTurnedOn_BPI"):
+        t.call_method("TryTurnOn_BPI")
+
+
+def torch_check(_):
+    t, ch = list(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], torch_cls))[0], host_char()
+    on, heat = t.call_method("IsTurnedOn_BPI"), temp(ch).call_method("GetHeatFromSources")
+    dist = (t.get_actor_location() - ch.get_actor_location()).length()
+    want = 8.0 * (1.0 - dist / 250.0)
+    print(f"ASH-SURVIVALCHECK Standfackel: an {on}, Wärme aus {st['m']['torch_off']:.1f} / an {heat:.1f} (Abstand {dist:.0f} cm, erwartet {want:.1f})")
+    if not on:
+        err("Standfackel ließ sich im Test nicht anzünden")
+    elif abs(heat - st["m"]["torch_off"] - want) > 1.0:
+        err(f"Standfackel wärmt mit {heat - st['m']['torch_off']:.1f}, erwartet {want:.1f} (8 am Feuer, 0 ab 2,5 m)")
+    t.call_method("TryTurnOff_BPI")
 
 
 def shelter_check(_):
@@ -298,8 +360,9 @@ def no_manager_check(_):
     c = temp(host_char())
     v, warned = read(host_char()), c.get_editor_property("bWarnedNoManager")
     print(f"ASH-SURVIVALCHECK ohne Wettermanager: {v}, gewarnt {warned}")
-    if manager() is not None or abs(v["target"] - 50.0) > 0.1 or abs(v["body"] - 50.0) > 0.1 or not warned:
-        err(f"ohne Wettermanager: {v}, gewarnt {warned}; erwartet Ziel 50, Körper 50, gewarnt True")
+    want = 50.0 + st["m"]["own_heat"]
+    if manager() is not None or abs(v["target"] - want) > 0.3 or abs(v["body"] - want) > 3.0 or not warned:
+        err(f"ohne Wettermanager: {v}, gewarnt {warned}; erwartet Ziel {want:.1f}, Körper ca. {want:.1f}, gewarnt True")
 
 
 # ---------- Müdigkeit und Schlafen (Bauteil AshFatigue) ----------
@@ -447,12 +510,12 @@ def moved_check(_):
         err(f"Bewegen weckt nicht auf: {v}")
 
 
-STEPS = [(12, start), (19, day_check), (19.2, hud_check),
+STEPS = [(12, start), (19, day_check), (19.2, hud_check), (19.3, hud_unpossess), (19.8, hud_unpossess_check), (20.4, hud_repossess_check),
          (19.5, night_rain(31.0)), (23.5, state_check("kalt", "Ash.Temperature.Cold", ["Ash_Cold"], slower=True)),
          (24, night_rain(16.0)), (30, state_check("frierend", "Ash.Temperature.Freezing", ["Ash_Cold", "Ash_Freezing"], slower=True, hurt=True)),
          (30.5, warm), (35, state_check("wieder warm", "Ash.Temperature.Normal", [], slower=False)),
          (35.5, to_fire), (40, fire_check),
-         (40.5, shelter_check), (40.8, rain_on_fires),
+         (40.2, torch_heat), (40.4, torch_check), (40.5, shelter_check), (40.8, rain_on_fires),
          (41, fatigue_start), (43.5, fatigue_hour), (47, fatigue_hour_check), (50, exhausted_check), (53, rested_check),
          (53.5, night_one_sleeps), (56.5, one_sleeps_check), (60, all_sleep_check),
          (60.5, day_sleep), (63.5, day_sleep_check), (65, bed_interact), (67, bed_check), (69, moved_check),

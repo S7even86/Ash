@@ -170,7 +170,13 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
         :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch (- 0.0 angle) :Yaw (Variables|Ash|Tuning|GetSunYaw)))
       (Rendering|Components|Light|SetIntensity :self ${SUNC}
         :NewIntensity (* (select day (Variables|Ash|Tuning|GetDayIntensity) (Variables|Ash|Tuning|GetMoonIntensity))
-                         (Math|Float|Clamp(Float) (* (Math|Trig|Sin(Degrees) angle) 4.0) 0.0 1.0))))
+                         (Math|Float|Clamp(Float) (* (Math|Trig|Sin(Degrees) angle) 4.0) 0.0 1.0)))
+      ; Mond (S7even 30.09.: „sieht aus wie die Sonne“): kuehles Licht und fast keine Scheibe am Himmel
+      (Rendering|Components|Light|SetLightColor :self ${SUNC}
+        :NewLightColor (select day (Utilities|Struct|MakeLinearColor :R 1.0 :G 1.0 :B 1.0 :A 1.0) (Utilities|Struct|MakeLinearColor :R 0.55 :G 0.65 :B 1.0 :A 1.0)))
+      (Rendering|Lighting|SetAtmosphereSunDiskColorScale
+        :self (Actor|GetComponentbyClass :self (Variables|Default|GetSunLight) :ComponentClass "/Script/Engine.DirectionalLightComponent")
+        :NewValue (select day (Utilities|Struct|MakeLinearColor :R 1.0 :G 1.0 :B 1.0 :A 1.0) (Utilities|Struct|MakeLinearColor :R 0.02 :G 0.02 :B 0.03 :A 1.0))))
     (:"Is Not Valid")))`);
 
   await writeFn(DRIVER, "AddFog", [["FogAdd", "float"]], `(fn AddFog (FogAdd)
@@ -293,10 +299,13 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
   (CallFunction|RollWeatherDuration))`);
 
   await writeFn(MANAGER, "SetWeather", [["NewState", TAG]], `(fn SetWeather (NewState)
-  ; Server: Wetter festlegen (Ereignisse, Laden, Test); es haelt so lange wie ein gezogenes Wetter dieser Art
+  ; Server: Wetter festlegen (Ereignisse, Laden, Test); es haelt so lange wie ein gezogenes Wetter dieser Art.
+  ; Beim Mitspieler (Konsole im falschen Fenster): Hinweis statt stiller Wirkungslosigkeit
   (if (Networking|HasAuthority)
     (Variables|Default|SetWeatherState NewState)
-    (CallFunction|RollWeatherDuration)))`);
+    (CallFunction|RollWeatherDuration)
+    (else
+      (Development|PrintString :InString "Nur im Fenster des Hosts (das Fenster im Editor) - hier aendert der Befehl nichts." :bPrintToScreen true :bPrintToLog true :Duration 6.0))))`);
 
   await writeFn(MANAGER, "SetWeatherIndex", [["Index", "int"]], `(fn SetWeatherIndex (Index)
   ; Server: Wetter nach Platz in der Liste (0 klar, 1 Nebel, 2 Regen) - fuer die Konsole: ke * SetWeatherIndex 2
@@ -307,7 +316,9 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
   ; Server: Uhr stellen (Laden, Test); die volle Stunde gilt als schon gemeldet
   (if (Networking|HasAuthority)
     (Variables|Default|SetTimeOfDay (Math|Float|%(Float) NewTime 24.0))
-    (Variables|Default|SetLastHour (Math|Float|Floor (Variables|Default|GetTimeOfDay)))))`);
+    (Variables|Default|SetLastHour (Math|Float|Floor (Variables|Default|GetTimeOfDay)))
+    (else
+      (Development|PrintString :InString "Nur im Fenster des Hosts (das Fenster im Editor) - hier aendert der Befehl nichts." :bPrintToScreen true :bPrintToLog true :Duration 6.0))))`);
 
   await writeFn(MANAGER, "SkipToMorning", [["Hours", "float", "out"]], `(fn SkipToMorning ()
   ; Server: Zeit bis MorningHour (6 Uhr) ueberspringen, liefert die uebersprungenen Stunden. Der Tag zaehlt weiter, wenn
@@ -462,6 +473,7 @@ const TEMP = `${SURVIVAL}/AC_AshTemperature.AC_AshTemperature`;
 const HANDLE = { refPath: "/Script/Engine.DataTableRowHandle" };
 const CAMPFIRE_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Campfire.BP_Building_Campfire_C";
 const ATTRIBUTES_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesComponent.BP_AttributesComponent_C";
+const IO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/";
 {
   const have = await ensureVars(TEMP, [
     ["BodyTemperature", "float", { rep: "RepNotify" }], ["TemperatureState", TAG, { rep: "Replicated" }],
@@ -471,23 +483,40 @@ const ATTRIBUTES_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesC
     ["ChangePerSecond", "float", { category: "Ash|Tuning" }], ["NoManagerBaseTemp", "float", { category: "Ash|Tuning" }],
     ["HeatRadius", "float", { category: "Ash|Tuning" }], ["HeatStrength", "float", { category: "Ash|Tuning" }],
     ["ShelterHeight", "float", { category: "Ash|Tuning" }],
+    ["TorchHeat", "float", { category: "Ash|Tuning" }], ["TorchRadius", "float", { category: "Ash|Tuning" }],
+    ["HandTorchHeat", "float", { category: "Ash|Tuning" }], ["HandTorchRadius", "float", { category: "Ash|Tuning" }],
     ["ColdEffect", HANDLE, { category: "Ash|Tuning" }], ["FreezingEffect", HANDLE, { category: "Ash|Tuning" }]]);
   await ensureDispatcher(TEMP, have, "OnTemperatureStateChanged", [["State", TAG]]);
   await call("compile_blueprint", { blueprint: { refPath: TEMP }, warnings_as_errors: false });
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const OWNER = "(Components|GetOwner)";
 
+  // Wärmequellen (S7even 30.09.: „jede Art von Feuer“): Lagerfeuer und Ofen (HeatStrength/HeatRadius), Stand-,
+  // Wand- und geworfene Fackel (TorchHeat/TorchRadius), Fackel in der Hand (HandTorchHeat/HandTorchRadius; gibt es nur,
+  // solange sie ausgewählt ist, und brennt dann immer). Gebäude brennen, wenn ESRPG IsTurnedOn_BPI meldet.
+  const HEAT_SOURCES = [
+    [`${IO}BuildingObjects/Placeable/BP_Building_Campfire.BP_Building_Campfire_C`, "HeatStrength", "HeatRadius", true],
+    [`${IO}BuildingObjects/Placeable/BP_Building_Furnace.BP_Building_Furnace_C`, "HeatStrength", "HeatRadius", true],
+    [`${IO}BuildingObjects/Decorations/Torches/BP_Building_StandingTorch.BP_Building_StandingTorch_C`, "TorchHeat", "TorchRadius", true],
+    [`${IO}BuildingObjects/Decorations/Torches/BP_Building_WallTorch.BP_Building_WallTorch_C`, "TorchHeat", "TorchRadius", true],
+    [`${IO}Projectiles/Presets/BP_Projectile_Item_Torch.BP_Projectile_Item_Torch_C`, "TorchHeat", "TorchRadius", false],
+    [`${IO}UsableItems/Presets/Torch/BP_UsableItem_Torch.BP_UsableItem_Torch_C`, "HandTorchHeat", "HandTorchRadius", false]];
+  await writeFn(TEMP, "AddHeat", [["Source", { class: "/Script/Engine.Actor" }], ["bBurning", "bool"], ["Strength", "float"], ["Radius", "float"]], `(fn AddHeat (Source bBurning Strength Radius)
+  ; brennend: Strength direkt an der Quelle, linear auf 0 bis Radius
+  (Variables|Default|SetHeatAcc (+ (Variables|Default|GetHeatAcc)
+    (select bBurning
+      (* Strength (Math|Float|Max(Float) 0.0 (- 1.0 (/
+        (Math|Vector|Distance(Vector) :V1 (Transformation|GetActorLocation :self Source) :V2 (Transformation|GetActorLocation :self ${OWNER}))
+        (Math|Float|Max(Float) Radius 1.0)))))
+      0.0))))`);
   await writeFn(TEMP, "GetHeatFromSources", [["Heat", "float", "out"]], `(fn GetHeatFromSources ()
-  ; Summe ueber alle brennenden Lagerfeuer: HeatStrength direkt am Feuer, linear auf 0 bis HeatRadius
+  ; Summe ueber alle Feuer in der Welt (Liste im Skript Tools/add_paket6.mjs)
   (Variables|Default|SetHeatAcc 0.0)
-  (bind fires (Actor|GetAllActorsOfClass :ActorClass "${CAMPFIRE_C}"))
-  (for fire fires
-    (Variables|Default|SetHeatAcc (+ (Variables|Default|GetHeatAcc)
-      (select (Class|BPBuildingCampfire|GetTurnedOn :self fire)
-        (* ${T("HeatStrength")} (Math|Float|Max(Float) 0.0 (- 1.0 (/
-          (Math|Vector|Distance(Vector) :V1 (Transformation|GetActorLocation :self fire) :V2 (Transformation|GetActorLocation :self ${OWNER}))
-          (Math|Float|Max(Float) ${T("HeatRadius")} 1.0)))))
-        0.0))))
+${HEAT_SOURCES.map(([cls, strength, radius, iface], i) => `  (bind src${i} (Actor|GetAllActorsOfClass :ActorClass "${cls}"))
+  (for x${i} src${i}
+${iface ? `    (bind on${i} (Interfaces|BPIInteractionObject|IsTurnedonBPI(Message) :self x${i}))
+    (CallFunction|AddHeat :Source x${i} :bBurning on${i} :Strength ${T(strength)} :Radius ${T(radius)}))` :
+`    (CallFunction|AddHeat :Source x${i} :bBurning true :Strength ${T(strength)} :Radius ${T(radius)}))`}`).join("\n")}
   (return (Variables|Default|GetHeatAcc)))`);
 
   await writeFn(TEMP, "GetInsulation", [["Insulation", "float", "out"]], `(fn GetInsulation ()
@@ -555,7 +584,9 @@ const ATTRIBUTES_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesC
   await writeFn(TEMP, "ForceBodyTemperature", [["NewValue", "float"]], `(fn ForceBodyTemperature (NewValue)
   ; Server: Wert setzen (Laden, Test, spaeter Traenke)
   (if (Networking|HasAuthority :self ${OWNER})
-    (Variables|Default|SetBodyTemperature (Math|Float|Clamp(Float) NewValue 0.0 100.0))))`);
+    (Variables|Default|SetBodyTemperature (Math|Float|Clamp(Float) NewValue 0.0 100.0))
+    (else
+      (Development|PrintString :InString "Nur im Fenster des Hosts (das Fenster im Editor) - hier aendert der Befehl nichts." :bPrintToScreen true :bPrintToLog true :Duration 6.0))))`);
 
   {
     const graph = { refPath: `${TEMP}:EventGraph` };
@@ -611,7 +642,9 @@ const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
   await writeFn(FATIGUE, "ForceFatigue", [["NewValue", "float"]], `(fn ForceFatigue (NewValue)
   ; Server: Wert setzen (Laden, Test)
   (if (Networking|HasAuthority :self ${OWNER})
-    (Variables|Default|SetFatigue (Math|Float|Clamp(Float) NewValue 0.0 100.0))))`);
+    (Variables|Default|SetFatigue (Math|Float|Clamp(Float) NewValue 0.0 100.0))
+    (else
+      (Development|PrintString :InString "Nur im Fenster des Hosts (das Fenster im Editor) - hier aendert der Befehl nichts." :bPrintToScreen true :bPrintToLog true :Duration 6.0))))`);
 
   await writeFn(FATIGUE, "OnSlept", [["Hours", "float"]], `(fn OnSlept (Hours)
   ; Server: so viele Stunden wurden beim gemeinsamen Schlafen uebersprungen. Die naechste volle Stunde zaehlt nicht mit.
@@ -836,9 +869,18 @@ const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
   await ensureVars(MANAGER, [["FireShelterHeight", "float", { category: "Ash|Tuning" }]]);
   await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: false });
 
-  await writeFn(MANAGER, "ExtinguishIfOpen", [["Fire", { class: CAMPFIRE_C }]], `(fn ExtinguishIfOpen (Fire)
+  // Lagerfeuer, Ofen, Stand- und Wandfackel; brennt es (IsTurnedOn_BPI) und ist kein Dach darüber, geht es aus
+  const RAIN_FIRES = [
+    "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Campfire.BP_Building_Campfire_C",
+    "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Furnace.BP_Building_Furnace_C",
+    "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Decorations/Torches/BP_Building_StandingTorch.BP_Building_StandingTorch_C",
+    "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Decorations/Torches/BP_Building_WallTorch.BP_Building_WallTorch_C"];
+  // (die erste Fassung ExtinguishIfOpen nahm nur Lagerfeuer an; ein vorhandener Eingang ändert seinen Typ nicht -> neue Funktion)
+  if ((await graphNames(MANAGER)).includes("ExtinguishIfOpen")) await call("remove_function_graph", { blueprint: { refPath: MANAGER }, graph_name: "ExtinguishIfOpen" });
+  await writeFn(MANAGER, "ExtinguishFireIfOpen", [["Fire", { class: "/Script/Engine.Actor" }]], `(fn ExtinguishFireIfOpen (Fire)
   ; Strahl von knapp ueber dem Feuer nach oben; das Feuer selbst zaehlt nicht als Dach
-  (if (Class|BPBuildingCampfire|GetTurnedOn :self Fire)
+  (bind burning (Interfaces|BPIInteractionObject|IsTurnedonBPI(Message) :self Fire))
+  (if burning
     (bind loc (Transformation|GetActorLocation :self Fire))
     (bind (hit blocked) (Collision|LineTraceByChannel
       :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 60.0))
@@ -849,9 +891,9 @@ const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
 
   await writeFn(MANAGER, "ExtinguishFiresInRain", [], `(fn ExtinguishFiresInRain ()
   (if (GameplayTags|MatchesTag :TagOne (Variables|Default|GetWeatherState) :TagTwo (Variables|Ash|Tuning|GetRainState) :bExactMatch true)
-    (bind fires (Actor|GetAllActorsOfClass :ActorClass "${CAMPFIRE_C}"))
-    (for fire fires
-      (CallFunction|ExtinguishIfOpen :Fire fire))))`);
+${RAIN_FIRES.map((cls, i) => `    (bind fires${i} (Actor|GetAllActorsOfClass :ActorClass "${cls}"))
+    (for fire${i} fires${i}
+      (CallFunction|ExtinguishFireIfOpen :Fire fire${i}))`).join("\n")}))`);
 
   {
     const graph = { refPath: `${MANAGER}:EventGraph` };
@@ -921,12 +963,17 @@ const OT = "editor_toolset.toolsets.object.ObjectTools";
   await call("compile_blueprint", { blueprint: { refPath: TEMP }, warnings_as_errors: false });
   const OWNER = "(Components|GetOwner)";
   const ROUND = x => `(Utilities|String|ToString(Integer) (Math|Float|Round ${x}))`;
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
 
   await writeFn(TEMP, "CreateHud", [["Pawn", { class: "/Script/Engine.Pawn" }]], `(fn CreateHud (Pawn)
   ; bildschirmfuellend im Hintergrund; die Zeilen stehen rechtsbuendig oben (Abstaende in den Zeilen der Anzeige).
   ; Verankern auf einen Punkt (SetAnchorsInViewport) ging nicht: die Anzeige bekam dann die Groesse 0.
   (bind pc (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController :self Pawn))
     (:then
+      ; Reste anderer Figuren dieses Spielers entfernen (je Fenster genau eine Anzeige)
+      (bind old (Widget|GetAllWidgetsOfClass :WidgetClass "${HUD_C}" :TopLevelOnly true))
+      (for w old
+        (Widget|RemovefromParent :self w))
       (bind widget (UserInterface|CreateWidget :Class "${HUD_C}" :OwningPlayer pc))
       (Variables|Default|SetHudWidget widget)
       (UserInterface|Viewport|AddtoViewport :self widget :ZOrder -10))
@@ -948,30 +995,55 @@ const OT = "editor_toolset.toolsets.object.ObjectTools";
     (:"Is Not Valid"
       (return ""))))`);
 
+  // Temperatur in °C (S7even 30.09.: „was soll 46 bedeuten?“): Luft = Jahreszeit + Wetter + Nacht; gefühlt = der
+  // Körperwert zurückgerechnet (Umkehrung der Formel: 15 + (Wert − 50) / 1,5) – enthält Feuer, Kleidung und Dach.
+  await writeFn(TEMP, "GetAirTemperature", [["Celsius", "float", "out"]], `(fn GetAirTemperature ()
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (bind base (Class|BPAshWeatherManager|GetBaseTemperature :self manager))
+      (bind mod (Class|BPAshWeatherManager|GetTemperatureModifier :self manager))
+      (return (+ base mod)))
+    (:"Is Not Valid"
+      (return ${T("NoManagerBaseTemp")}))))`);
+
   await writeFn(TEMP, "PushHud", [], `(fn PushHud ()
   ; Stufe aus dem replizierten Zustand (der Mitspieler kennt TemperatureLevel nicht)
   (bind clock (CallFunction|GetClockText))
   (bind tired (CallFunction|GetFatigueText))
+  (bind air (CallFunction|GetAirTemperature))
   (Class|WBPAshSurvivalInfo|UpdateInfo :self (Variables|Default|GetHudWidget) :Clock clock
-    :Temperature ${S(S('"Temperatur "', ROUND("(Variables|Default|GetBodyTemperature)")),
+    :Temperature ${S(S(S(S(S('"Luft "', ROUND("air")), '" °C · gefühlt "'),
+      ROUND("(+ 15.0 (/ (- (Variables|Default|GetBodyTemperature) 50.0) 1.5))")), '" °C"'),
       `(Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetStateNames) (Math|Integer|Max(Integer) (Utilities|Array|FindItem (Variables|Ash|Tuning|GetStateTags) (Variables|Default|GetTemperatureState)) 0))`)}
     :Fatigue tired))`);
 
+  await writeFn(TEMP, "EnsureHudShown", [], `(fn EnsureHudShown ()
+  ; dieselbe Figur wird wieder gesteuert: Anzeige zurueck auf den Bildschirm
+  (if (not (Appearance|IsinViewport :self (Variables|Default|GetHudWidget)))
+    (UserInterface|Viewport|AddtoViewport :self (Variables|Default|GetHudWidget) :ZOrder -10)))`);
+
   await writeFn(TEMP, "UpdateHud", [], `(fn UpdateHud ()
+  ; Nur die gesteuerte Figur zeigt ihre Anzeige. Verliert sie die Steuerung (Tod: ESRPG laesst den Koerper liegen,
+  ; der Spieler bekommt eine neue Figur), nimmt sie ihre Anzeige vom Bildschirm – sonst lagen zwei uebereinander.
   (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
     (:then
       (if (Pawn|IsLocallyControlled :self pawn)
         (Utilities|IsValid (Variables|Default|GetHudWidget)
           (:"Is Valid"
+            (CallFunction|EnsureHudShown)
             (CallFunction|PushHud))
           (:"Is Not Valid"
-            (CallFunction|CreateHud :Pawn pawn)))))
+            (CallFunction|CreateHud :Pawn pawn)))
+        (else
+          (CallFunction|RemoveHud))))
     (:CastFailed)))`);
 
   await writeFn(TEMP, "RemoveHud", [], `(fn RemoveHud ()
   (Utilities|IsValid (Variables|Default|GetHudWidget)
     (:"Is Valid"
-      (Widget|RemovefromParent :self (Variables|Default|GetHudWidget)))
+      (if (Appearance|IsinViewport :self (Variables|Default|GetHudWidget))
+        (Widget|RemovefromParent :self (Variables|Default|GetHudWidget))))
     (:"Is Not Valid")))`);
 
   {

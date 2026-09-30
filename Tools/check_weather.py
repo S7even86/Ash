@@ -9,7 +9,8 @@
 #   - Wetter: SetWeather (Host) kommt beim Mitspieler an; GetTemperatureModifier = Wetter (Regen −6) + Nacht (22–6 Uhr, −8).
 #   - SkipToMorning: abends -> 6 Uhr am nächsten Tag (Tag +1), nach Mitternacht -> 6 Uhr am selben Tag; Rückgabe = Stunden.
 #   - Konsole (für Tests von Hand, im Fenster des Hosts): "ke * SetTimeOfDay 22" stellt die Uhr, "ke * SetWeatherIndex 2"
-#     das Wetter (0 klar, 1 Nebel, 2 Regen).
+#     das Wetter (0 klar, 1 Nebel, 2 Regen). Im Fenster des Mitspielers ändert sich nichts, dort erscheint der Hinweis
+#     "Nur im Fenster des Hosts" (steht auch im Log).
 #   - Sichtbares (BP_AshSkyDriver in der Karte): Sonne steht mittags hoch und hell, morgens flach, um Mitternacht steht
 #     der Mond (schwach); bei Nebel steigt die Nebeldichte – in jeder Welt (Host und Mitspieler).
 #   - Speichern/Laden: SaveData_BPI in einen ESRPG-Spielstand, Uhr/Tag/Wetter verstellen, LoadData_BPI -> alte Werte.
@@ -240,6 +241,33 @@ def console(_):
     unreal.SystemLibrary.execute_console_command(w, "ke * SetWeatherIndex 2")
 
 
+def log_lines():
+    try:
+        with open(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_log_dir()) + "Ash.log", encoding="utf-8", errors="replace") as f:
+            return f.read().splitlines()
+    except OSError:
+        return []
+
+
+def console_client(_):
+    ws = worlds()
+    if len(ws) < 2:
+        return
+    st["m"]["log_before"] = len(log_lines())
+    st["m"]["time_before"] = host().get_editor_property("TimeOfDay")
+    unreal.SystemLibrary.execute_console_command(ws[1], "ke * SetTimeOfDay 3")
+
+
+def console_client_check(_):
+    if "log_before" not in st["m"]:
+        return
+    now = host().get_editor_property("TimeOfDay")
+    hint = [l for l in log_lines()[st["m"]["log_before"]:] if "Nur im Fenster des Hosts" in l]
+    print(f"ASH-WEATHERCHECK Konsole beim Mitspieler: Uhr {st['m']['time_before']:.2f} -> {now:.2f}, Hinweis {len(hint)}x")
+    if abs(now - st["m"]["time_before"]) > 0.05 or not hint:
+        err(f"Konsole im Fenster des Mitspielers: Uhr {st['m']['time_before']:.2f} -> {now:.2f}, Hinweis {len(hint)}x; erwartet unveränderte Uhr und den Hinweis")
+
+
 def console_check(_):
     v = read(worlds()[0])
     print(f"ASH-WEATHERCHECK Konsole: {v}")
@@ -266,7 +294,7 @@ STEPS = [(12, classes), (12.5, set_time(10.0)), (15, snap("clock0")), (21, snap(
          (21.5, set_time(23.995)), (21.6, snap("mid0")), (25, snap("mid1")), (25.1, midnight),
          (25.5, rain), (28, rain_check), (28.5, clear_check),
          (29, skip(23.0, 7.0, 1)), (29.5, skip(2.0, 4.0, 0)),
-         (30, save_load), (30.2, save_level), (30.3, console), (30.45, console_check),
+         (30, save_load), (30.2, save_level), (30.3, console), (30.45, console_check), (30.5, console_client), (31.5, console_client_check),
          (30.5, set_time(12.0)), (33, sky_check("Mittag", 12.0, -90.0, True)),
          (33.5, set_time(7.0)), (36, sky_check("Morgen", 7.0, -15.0, True)),
          (36.5, set_time(0.0)), (39, sky_check("Mitternacht", 0.0, -90.0, False)),

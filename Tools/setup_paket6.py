@@ -104,7 +104,10 @@ DEFAULTS = {
         "ColdBelow": 30.0, "FreezingBelow": 15.0,
         "ChangePerSecond": 1.0,        # so schnell nähert sich die Körpertemperatur ihrem Zielwert (Punkte je Sekunde)
         "NoManagerBaseTemp": 15.0,     # Luft-Temperatur auf Karten ohne Wettermanager
-        "HeatRadius": 600.0, "HeatStrength": 25.0,   # brennendes Lagerfeuer: volle Wärme am Feuer, 0 ab Radius (cm)
+        "HeatRadius": 600.0, "HeatStrength": 25.0,   # brennendes Lagerfeuer/Ofen: volle Wärme am Feuer, 0 ab Radius (cm)
+        "TorchRadius": 250.0, "TorchHeat": 8.0,      # Stand-, Wand- und geworfene Fackel
+        # Fackel in der Hand: wärmt den Träger mit ca. 2,4 (= +1,6 °C gefühlt) – allein rettet sie nicht vor dem Erfrieren
+        "HandTorchRadius": 200.0, "HandTorchHeat": 4.0,
         "ShelterHeight": 400.0,        # so hoch über dem Kopf zählt etwas als Dach (cm)
         "ColdEffect": effect("Ash_Cold"), "FreezingEffect": effect("Ash_Freezing"),
         "StateNames": ["", " – kalt", " – frierend"],   # Zusatz in der Anzeige je Stufe
@@ -253,7 +256,9 @@ if world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests"):
             ("Ash_Test_P6_Schlafrolle", "/Game/Ash/Items/BP_AshBedroll", "Ash_Bedroll", 250.0, -350.0),
             ("Ash_Test_P6_Bett", "/Game/Ash/Items/BP_AshBed", "Building_Bed", 250.0, -650.0),
             # Lagerfeuer unter dem Testdach: Regen löscht es nicht
-            ("Ash_Test_P6_Feuer_Dach", ESRPG + "InteractionObjects/BuildingObjects/Placeable/BP_Building_Campfire", "Building_Campfire", 300.0, 900.0)):
+            ("Ash_Test_P6_Feuer_Dach", ESRPG + "InteractionObjects/BuildingObjects/Placeable/BP_Building_Campfire", "Building_Campfire", 300.0, 900.0),
+            # Standfackel: wärmt schwächer als ein Lagerfeuer (E schaltet sie an und aus)
+            ("Ash_Test_P6_Standfackel", ESRPG + "InteractionObjects/BuildingObjects/Decorations/Torches/BP_Building_StandingTorch", "Building_StandingTorch", 250.0, -950.0)):
         if label not in labels:
             a = eas.spawn_actor_from_class(unreal.load_asset(asset).generated_class(), unreal.Vector(x, y, 0.0))
             a.set_actor_label(label)
