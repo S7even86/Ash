@@ -298,6 +298,11 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
     (Variables|Default|SetWeatherState NewState)
     (CallFunction|RollWeatherDuration)))`);
 
+  await writeFn(MANAGER, "SetWeatherIndex", [["Index", "int"]], `(fn SetWeatherIndex (Index)
+  ; Server: Wetter nach Platz in der Liste (0 klar, 1 Nebel, 2 Regen) - fuer die Konsole: ke * SetWeatherIndex 2
+  (CallFunction|SetWeather :NewState (Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetWeatherStates)
+    (Math|Integer|Clamp(Integer) Index 0 (- (Utilities|Array|Length (Variables|Ash|Tuning|GetWeatherStates)) 1)))))`);
+
   await writeFn(MANAGER, "SetTimeOfDay", [["NewTime", "float"]], `(fn SetTimeOfDay (NewTime)
   ; Server: Uhr stellen (Laden, Test); die volle Stunde gilt als schon gemeldet
   (if (Networking|HasAuthority)

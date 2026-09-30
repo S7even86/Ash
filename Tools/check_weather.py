@@ -8,11 +8,15 @@
 #   - Mitternacht: TimeOfDay springt auf 0 und DayCount zählt einen Tag weiter.
 #   - Wetter: SetWeather (Host) kommt beim Mitspieler an; GetTemperatureModifier = Wetter (Regen −6) + Nacht (22–6 Uhr, −8).
 #   - SkipToMorning: abends -> 6 Uhr am nächsten Tag (Tag +1), nach Mitternacht -> 6 Uhr am selben Tag; Rückgabe = Stunden.
+#   - Konsole (für Tests von Hand, im Fenster des Hosts): "ke * SetTimeOfDay 22" stellt die Uhr, "ke * SetWeatherIndex 2"
+#     das Wetter (0 klar, 1 Nebel, 2 Regen).
 #   - Sichtbares (BP_AshSkyDriver in der Karte): Sonne steht mittags hoch und hell, morgens flach, um Mitternacht steht
 #     der Mond (schwach); bei Nebel steigt die Nebeldichte – in jeder Welt (Host und Mitspieler).
 #   - Speichern/Laden: SaveData_BPI in einen ESRPG-Spielstand, Uhr/Tag/Wetter verstellen, LoadData_BPI -> alte Werte.
 #     Der Manager hat eine feste negative SaveID (ESRPG zerstört Laufzeit-Actors mit SaveID >= 0 beim Laden und erzeugt
 #     sie neu). Play direkt in der Karte lädt und speichert nie – deshalb hier mit einem eigenen Spielstand-Objekt.
+#   - ESRPG-Speicherlauf (BP_GameInstance.SaveLevelData, speichert alle Actors der Karte): nimmt den Manager mit, sein
+#     Eintrag steht danach im Spielstand, keine rote ESRPG-Fehlermeldung. (Laden über das Hauptmenü: Test von Hand.)
 # Der Test speichert nichts; die Werte gelten nur für die Play-Sitzung.
 import unreal
 
@@ -230,11 +234,39 @@ def save_load(_):
     m.call_method("SetWeather", (tag("Ash.Weather.Clear"),))
 
 
+def console(_):
+    w = worlds()[0]
+    unreal.SystemLibrary.execute_console_command(w, "ke * SetTimeOfDay 21.5")
+    unreal.SystemLibrary.execute_console_command(w, "ke * SetWeatherIndex 2")
+
+
+def console_check(_):
+    v = read(worlds()[0])
+    print(f"ASH-WEATHERCHECK Konsole: {v}")
+    if abs(v["time"] - 21.5) > 0.05 or v["weather"] != "Ash.Weather.Rain":
+        err(f"Konsole 'ke * SetTimeOfDay 21.5' / 'ke * SetWeatherIndex 2': {v}, erwartet 21.5 Uhr und Regen")
+    host().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+
+
+def save_level(_):
+    w = worlds()[0]
+    m = host()
+    m.call_method("SetTimeOfDay", (9.0,))
+    session = unreal.GameplayStatics.create_save_game_object(unreal.load_asset(SESSION).generated_class())
+    unreal.GameplayStatics.get_game_instance(w).call_method("SaveLevelData", (session,))
+    ok, data = session.call_method("GetActorSaveData_BPI", (m.call_method("GetSaveID_BPI")[1],))
+    text = data.export_text() if ok else ""
+    count = len(managers(w))
+    print(f"ASH-WEATHERCHECK ESRPG-Speicherlauf: Eintrag {ok}, Manager danach {count}, Daten {text[-230:]}")
+    if not ok or "TimeOfDay_/_9" not in text or "BP_AshWeatherManager" not in text or count != 1:
+        err(f"ESRPG-Speicherlauf: Eintrag {ok}, Manager {count}, Daten '{text[-200:]}'; erwartet Eintrag mit TimeOfDay 9 und genau 1 Manager")
+
+
 STEPS = [(12, classes), (12.5, set_time(10.0)), (15, snap("clock0")), (21, snap("clock1")), (21.1, clock),
          (21.5, set_time(23.995)), (21.6, snap("mid0")), (25, snap("mid1")), (25.1, midnight),
          (25.5, rain), (28, rain_check), (28.5, clear_check),
          (29, skip(23.0, 7.0, 1)), (29.5, skip(2.0, 4.0, 0)),
-         (30, save_load),
+         (30, save_load), (30.2, save_level), (30.3, console), (30.45, console_check),
          (30.5, set_time(12.0)), (33, sky_check("Mittag", 12.0, -90.0, True)),
          (33.5, set_time(7.0)), (36, sky_check("Morgen", 7.0, -15.0, True)),
          (36.5, set_time(0.0)), (39, sky_check("Mitternacht", 0.0, -90.0, False)),
