@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Startet eine Play-Prüfung im laufenden Editor und wartet auf ihr Urteil im Log.
+# Aufruf (Git Bash, im Repo-Wurzelordner):  Tools/run_check.sh Tools/check_weather.py ASH-WEATHERCHECK [Filter]
+#   Filter (optional, regulärer Ausdruck): nur diese Zeilen der Prüfung zeigen; das Urteil kommt immer.
+# Holt den Editor vorher in den Vordergrund (im Hintergrund drosselt er auf wenige Bilder je Sekunde).
+# Ende: Urteil gefunden (Exit 0 bei PASSED, 1 bei FAILED), Absturz des Editors (2) oder 5 Minuten ohne Urteil (3).
+script="$1"; tag="$2"; filter="${3:-.}"
+log="G:/Game/Ash/Saved/Logs/Ash.log"
+py="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
+powershell -NoProfile -File G:/Game/Tools/editor_foreground.ps1 >/dev/null
+before=$(grep -a -c "$tag" "$log")
+"$py" G:/Game/Tools/ue_remote.py "G:/Game/$script" 2>&1 | grep -a -v "^$" | grep -a "rror\|Traceback" | head -5
+for _ in $(seq 1 150); do
+  new=$(grep -a "$tag" "$log" | tail -n +$((before + 1)))
+  if echo "$new" | grep -q "$tag \(PASSED\|FAILED\)"; then break; fi
+  if ! tasklist 2>/dev/null | grep -qi "UnrealEditor.exe"; then echo "EDITOR ABGESTÜRZT"; exit 2; fi
+  sleep 2
+done
+new=$(grep -a "$tag" "$log" | tail -n +$((before + 1)) | sed 's/^\[[^]]*\]\[[^]]*\]LogPython: //')
+echo "$new" | grep -a -v "$tag \(PASSED\|FAILED\|gestartet\)" | grep -a -E "$filter" | cut -c1-420
+verdict=$(echo "$new" | grep -a "$tag \(PASSED\|FAILED\)" | tail -1)
+[ -z "$verdict" ] && { echo "KEIN URTEIL nach 5 Minuten"; exit 3; }
+echo "$verdict" | cut -c1-1500
+echo "$verdict" | grep -q PASSED

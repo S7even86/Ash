@@ -49,6 +49,18 @@ async function writeFn(bp, name, params, code) {
 }
 const compile = async bp => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: true }); console.log(`ASH-P6 ${short(bp)} kompiliert`); };
 
+// Gemeinsame Funktion der Bauteile: Status-Effekt an- oder abschalten (owner = DSL-Ausdruck für die Figur).
+// Nie doppelt anwenden: ESRPG schaltet einen Tempo-Effekt sonst wieder aus (docs/reference/esrpg-intern.md §2).
+const SET_EFFECT_FN = owner => `(fn SetEffect (Handle bWanted)
+  (bind has (AbylitySystemLibrary|StatusEffects|DoesActorHasStatusEffectwithHandle :TargetActor ${owner} :StatusEffectHandle Handle))
+  (if (and bWanted (not has))
+    (bind pawn (Utilities|Casting|CastToPawn :Object ${owner})
+      (:then
+        (AbylitySystemLibrary|StatusEffects|ApplyStatusEffecttoActor :TargetActor pawn :StatusEffectHandle Handle :InstigatorPawn pawn))
+      (:CastFailed))
+    (elif (and has (not bWanted))
+      (AbylitySystemLibrary|StatusEffects|RemoveStatusEffectfromActorbyHandle :TargetActor ${owner} :StatusEffectHandle Handle))))`;
+
 // Variablen anlegen, falls sie fehlen. Eintrag: [Name, Typ, {container, rep, category}]; Typ = Grundtyp als Text
 // ('float', 'int', 'bool' …), {refPath: Struct} oder {class: Klassenpfad} für Objekt-Verweise.
 async function ensureVars(bp, vars) {
@@ -491,16 +503,7 @@ const ATTRIBUTES_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesC
     :End (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z ${T("ShelterHeight")}))))
   (return blocked))`);
 
-  await writeFn(TEMP, "SetEffect", [["Handle", HANDLE], ["bWanted", "bool"]], `(fn SetEffect (Handle bWanted)
-  ; Status-Effekt an- oder abschalten. Nie doppelt anwenden: ESRPG schaltet einen Tempo-Effekt sonst wieder aus.
-  (bind has (AbylitySystemLibrary|StatusEffects|DoesActorHasStatusEffectwithHandle :TargetActor ${OWNER} :StatusEffectHandle Handle))
-  (if (and bWanted (not has))
-    (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
-      (:then
-        (AbylitySystemLibrary|StatusEffects|ApplyStatusEffecttoActor :TargetActor pawn :StatusEffectHandle Handle :InstigatorPawn pawn))
-      (:CastFailed))
-    (elif (and has (not bWanted))
-      (AbylitySystemLibrary|StatusEffects|RemoveStatusEffectfromActorbyHandle :TargetActor ${OWNER} :StatusEffectHandle Handle))))`);
+  await writeFn(TEMP, "SetEffect", [["Handle", HANDLE], ["bWanted", "bool"]], SET_EFFECT_FN(OWNER));
 
   await writeFn(TEMP, "ReconcileEffects", [], `(fn ReconcileEffects ()
   ; jede Sekunde abgleichen (nach dem Laden bringt ESRPG gespeicherte Effekte von selbst zurueck)
@@ -557,6 +560,267 @@ const ATTRIBUTES_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesC
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))` });
   }
   await compile(TEMP);
+}
+
+// ---------- 5) Müdigkeit und Schlafen ----------
+// AC_AshFatigue (Bauteil „AshFatigue“ an der Spielfigur): Müdigkeit 0–100, +PerHour je wacher Spielstunde; über
+// ExhaustedAbove der Effekt Ash_Exhausted. Schlafen: ToggleSleep (vom Bett/der Schlafrolle auf dem Server) legt die Figur
+// schlafen (ESRPG FallAsleep: Schlaf-Animation, Kapsel aus; zusätzlich Bewegung aus) und meldet es dem BP_AshGameState.
+// Schlafen alle verbundenen Spieler und ist es Abend/Nacht, springt die Uhr auf den Morgen und alle wachen erholt auf
+// (Erholung = Stunden × SleepRecoveryPerHour × Güte des Schlafplatzes). Wer allein schläft, erholt sich je Stunde.
+// Aufstehen: Bewegen. Der eigene Rechner schickt dafür die ESRPG-Interaktion mit dem Schlafplatz an den Server
+// (TryInteract(Server) am BP_InteractionComponent) – eigene Server-Ereignisse lassen sich per MCP nicht anlegen.
+const FATIGUE = `${SURVIVAL}/AC_AshFatigue.AC_AshFatigue`;
+const FATIGUE_C = `${FATIGUE}_C`;
+const BEDROLL = "/Game/Ash/Items/BP_AshBedroll.BP_AshBedroll";
+const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
+{
+  // --- Wettermanager: darf die Nacht übersprungen werden? ---
+  await ensureVars(MANAGER, [["SleepFromHour", "float", { category: "Ash|Tuning" }], ["RainState", TAG, { category: "Ash|Tuning" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: false });
+  await writeFn(MANAGER, "CanSleepThroughNight", [["bCan", "bool", "out"]], `(fn CanSleepThroughNight ()
+  ; von SleepFromHour (20 Uhr) bis MorningHour (6 Uhr)
+  (return (or (>= (Variables|Default|GetTimeOfDay) (Variables|Ash|Tuning|GetSleepFromHour))
+              (< (Variables|Default|GetTimeOfDay) (Variables|Ash|Tuning|GetMorningHour)))))`);
+  await compile(MANAGER);
+
+  // --- Bauteil ---
+  const have = await ensureVars(FATIGUE, [
+    ["Fatigue", "float", { rep: "RepNotify" }], ["bSleeping", "bool", { rep: "RepNotify" }],
+    ["SleepBed", { class: "/Script/Engine.Actor" }, { rep: "Replicated" }], ["SleepQuality", "float"],
+    ["LastHourSeen", "int"], ["bWakeRequested", "bool"],
+    ["PerHour", "float", { category: "Ash|Tuning" }], ["SleepRecoveryPerHour", "float", { category: "Ash|Tuning" }],
+    ["ExhaustedAbove", "float", { category: "Ash|Tuning" }], ["ExhaustedEffect", HANDLE, { category: "Ash|Tuning" }]]);
+  await ensureDispatcher(FATIGUE, have, "OnSleepingChanged", [["bNowSleeping", "bool"]]);
+  await call("compile_blueprint", { blueprint: { refPath: FATIGUE }, warnings_as_errors: false });
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const OWNER = "(Components|GetOwner)";
+
+  // Bauteil und GameState rufen sich gegenseitig: die Funktion des GameState zuerst leer anlegen, damit ihr Knoten existiert
+  await ensureFn(GAMESTATE, "RegisterSleeping", [["PlayerState", { class: "/Script/Engine.PlayerState" }], ["bNowSleeping", "bool"]]);
+  await call("compile_blueprint", { blueprint: { refPath: GAMESTATE }, warnings_as_errors: false });
+
+  await writeFn(FATIGUE, "AddFatigue", [["Delta", "float"]], `(fn AddFatigue (Delta)
+  (Variables|Default|SetFatigue (Math|Float|Clamp(Float) (+ (Variables|Default|GetFatigue) Delta) 0.0 100.0)))`);
+
+  await writeFn(FATIGUE, "ForceFatigue", [["NewValue", "float"]], `(fn ForceFatigue (NewValue)
+  ; Server: Wert setzen (Laden, Test)
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Variables|Default|SetFatigue (Math|Float|Clamp(Float) NewValue 0.0 100.0))))`);
+
+  await writeFn(FATIGUE, "OnSlept", [["Hours", "float"]], `(fn OnSlept (Hours)
+  ; Server: so viele Stunden wurden beim gemeinsamen Schlafen uebersprungen. Die naechste volle Stunde zaehlt nicht mit.
+  (if (Networking|HasAuthority :self ${OWNER})
+    (CallFunction|AddFatigue :Delta (- 0.0 (* Hours (* ${T("SleepRecoveryPerHour")} (Variables|Default|GetSleepQuality)))))
+    (Variables|Default|SetLastHourSeen -1)))`);
+
+  await writeFn(FATIGUE, "SetEffect", [["Handle", HANDLE], ["bWanted", "bool"]], SET_EFFECT_FN(OWNER));
+
+  await writeFn(FATIGUE, "HourPassed", [["bCount", "bool"]], `(fn HourPassed (bCount)
+  ; eine volle Spielstunde: wach +PerHour, schlafend (ohne Zeitsprung) Erholung nach Guete des Schlafplatzes
+  (if bCount
+    (CallFunction|AddFatigue :Delta (select (Variables|Default|GetSleeping)
+      (- 0.0 (* ${T("SleepRecoveryPerHour")} (Variables|Default|GetSleepQuality)))
+      ${T("PerHour")}))))`);
+
+  await writeFn(FATIGUE, "CheckHour", [["Hour", "int"]], `(fn CheckHour (Hour)
+  ; LastHourSeen -1 = noch keine Stunde gesehen (Spielstart, nach dem Schlafen): merken, nicht zaehlen
+  (if (!= Hour (Variables|Default|GetLastHourSeen))
+    (CallFunction|HourPassed :bCount (>= (Variables|Default|GetLastHourSeen) 0))
+    (Variables|Default|SetLastHourSeen Hour)))`);
+
+  await writeFn(FATIGUE, "ServerTick", [], `(fn ServerTick ()
+  ; einmal je Sekunde auf dem Server: Effekt abgleichen, volle Stunden der Spieluhr zaehlen
+  (CallFunction|SetEffect :Handle ${T("ExhaustedEffect")} :bWanted (> (Variables|Default|GetFatigue) ${T("ExhaustedAbove")}))
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (CallFunction|CheckHour :Hour (Math|Float|Floor (Class|BPAshWeatherManager|GetTimeOfDay :self manager))))
+    (:"Is Not Valid")))`);
+
+  await writeFn(FATIGUE, "NotifyGameState", [["bNowSleeping", "bool"]], `(fn NotifyGameState (bNowSleeping)
+  (bind gs (Utilities|Casting|CastToBP_AshGameState :Object (Game|GetGameState))
+    (:then
+      (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+        (:then
+          (Class|BPAshGameState|RegisterSleeping :self gs :PlayerState (Class|Pawn|GetPlayerState :self pawn) :bNowSleeping bNowSleeping))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
+  await writeFn(FATIGUE, "StartSleep", [["Bed", { class: "/Script/Engine.Actor" }], ["Quality", "float"]], `(fn StartSleep (Bed Quality)
+  (Variables|Default|SetSleepQuality Quality)
+  (Variables|Default|SetSleepBed Bed)
+  (Variables|Default|SetSleeping true)
+  (Interfaces|BPIPlayerCharacter|Interactions|FallAsleepBPI(Message) :self ${OWNER})
+  (CallFunction|NotifyGameState :bNowSleeping true))`);
+
+  await writeFn(FATIGUE, "StopSleep", [], `(fn StopSleep ()
+  (if (Variables|Default|GetSleeping)
+    (Variables|Default|SetSleeping false)
+    (Interfaces|BPIPlayerCharacter|Interactions|WakeUpBPI(Message) :self ${OWNER})
+    (CallFunction|NotifyGameState :bNowSleeping false)))`);
+
+  await writeFn(FATIGUE, "ToggleSleep", [["Bed", { class: "/Script/Engine.Actor" }], ["Quality", "float"]], `(fn ToggleSleep (Bed Quality)
+  ; Server: hinlegen oder aufstehen (Aufruf vom Bett / von der Schlafrolle)
+  (if (Networking|HasAuthority :self ${OWNER})
+    (if (Variables|Default|GetSleeping)
+      (CallFunction|StopSleep)
+      (else
+        (CallFunction|StartSleep :Bed Bed :Quality Quality)))))`);
+
+  await writeFn(FATIGUE, "OnRep_bSleeping", [], `(fn OnRep_bSleeping ()
+  ; jeder Rechner: Bewegung aus/an (ESRPG sperrt beim Schlafen keine Eingaben), Aufsteh-Wunsch zuruecksetzen
+  (Variables|Default|SetWakeRequested false)
+  (Default|CallOnSleepingChanged :bNowSleeping (Variables|Default|GetSleeping))
+  (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
+    (:then
+      (if (Variables|Default|GetSleeping)
+        (Pawn|Components|CharacterMovement|DisableMovement :self (Class|Character|GetCharacterMovement :self ch))
+        (else
+          (Pawn|Components|CharacterMovement|SetMovementMode :self (Class|Character|GetCharacterMovement :self ch) :NewMovementMode "MOVE_Walking"))))
+    (:CastFailed)))`);
+
+  await writeFn(FATIGUE, "RequestWake", [["Pawn", { class: "/Script/Engine.Pawn" }]], `(fn RequestWake (Pawn)
+  ; eigener Rechner: einmal je Schlaf die Interaktion mit dem Schlafplatz an den Server schicken (= aufstehen)
+  (Variables|Default|SetWakeRequested true)
+  (bind pc (Utilities|Casting|CastToBP_PlayerController :Object (Pawn|GetController :self Pawn))
+    (:then
+      (Utilities|IsValid (Variables|Default|GetSleepBed)
+        (:"Is Valid"
+          (Class|BPInteractionComponent|TryInteract(Server) :self (Class|BPPlayerController|GetInteractionComponent :self pc)
+            :Release true :TargetActor (Variables|Default|GetSleepBed)))
+        (:"Is Not Valid")))
+    (:CastFailed)))`);
+
+  await writeFn(FATIGUE, "CheckWakeInput", [], `(fn CheckWakeInput ()
+  (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (if (and (Pawn|IsLocallyControlled :self pawn)
+               (and (not (Variables|Default|GetWakeRequested))
+                    (> (Math|Vector|VectorLength (Pawn|Input|GetLastMovementInputVector :self pawn)) 0.1)))
+        (CallFunction|RequestWake :Pawn pawn)))
+    (:CastFailed)))`);
+
+  {
+    const graph = { refPath: `${FATIGUE}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))
+
+(event EventTick (DeltaSeconds)
+  (if (Variables|Default|GetSleeping)
+    (CallFunction|CheckWakeInput)))` });
+  }
+  await compile(FATIGUE);
+
+  // --- GameState: wer schläft, und springt die Nacht? ---
+  await ensureVars(GAMESTATE, [["SleepingPlayers", { class: "/Script/Engine.PlayerState" }, { container: "ARRAY" }], ["SleepCount", "int"]]);
+  await call("compile_blueprint", { blueprint: { refPath: GAMESTATE }, warnings_as_errors: false });
+
+  await writeFn(GAMESTATE, "WakePlayer", [["PlayerState", { class: "/Script/Engine.PlayerState" }], ["Hours", "float"]], `(fn WakePlayer (PlayerState Hours)
+  (bind pawn (PlayerState|GetPawn :self PlayerState))
+  (Utilities|IsValid pawn
+    (:"Is Valid"
+      (bind fatigue (Utilities|Casting|CastToAC_AshFatigue :Object (Actor|GetComponentbyClass :self pawn :ComponentClass "${FATIGUE_C}"))
+        (:then
+          (Class|ACAshFatigue|OnSlept :self fatigue :Hours Hours)
+          (Class|ACAshFatigue|StopSleep :self fatigue))
+        (:CastFailed)))
+    (:"Is Not Valid")))`);
+
+  await writeFn(GAMESTATE, "SkipNight", [], `(fn SkipNight ()
+  ; alle schlafen: wenn es Abend/Nacht ist, Uhr auf den Morgen und alle erholt wecken
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (bind can (Class|BPAshWeatherManager|CanSleepThroughNight :self manager))
+      (if can
+        (bind hours (Class|BPAshWeatherManager|SkipToMorning :self manager))
+        (for ps (Variables|GameState|GetPlayerArray)
+          (CallFunction|WakePlayer :PlayerState ps :Hours hours))))
+    (:"Is Not Valid")))`);
+
+  await writeFn(GAMESTATE, "CheckAllAsleep", [], `(fn CheckAllAsleep ()
+  ; zaehlt nur verbundene Spieler (PlayerArray): wer die Sitzung verlaesst, haelt die anderen nicht wach.
+  ; Laeuft auch alle 2 s per Timer.
+  (Variables|Default|SetSleepCount 0)
+  (for ps (Variables|GameState|GetPlayerArray)
+    (Variables|Default|SetSleepCount (+ (Variables|Default|GetSleepCount)
+      (select (Utilities|Array|ContainsItem (Variables|Default|GetSleepingPlayers) ps) 1 0))))
+  (if (and (> (Variables|Default|GetSleepCount) 0)
+           (>= (Variables|Default|GetSleepCount) (Utilities|Array|Length (Variables|GameState|GetPlayerArray))))
+    (CallFunction|SkipNight)))`);
+
+  await writeFn(GAMESTATE, "SetSleepingEntry", [["PlayerState", { class: "/Script/Engine.PlayerState" }], ["bNowSleeping", "bool"]], `(fn SetSleepingEntry (PlayerState bNowSleeping)
+  (if bNowSleeping
+    (Utilities|Array|AddUnique (Variables|Default|GetSleepingPlayers) PlayerState)
+    (else
+      (Utilities|Array|RemoveItem (Variables|Default|GetSleepingPlayers) PlayerState))))`);
+
+  await writeFn(GAMESTATE, "RegisterSleeping", [["PlayerState", { class: "/Script/Engine.PlayerState" }], ["bNowSleeping", "bool"]], `(fn RegisterSleeping (PlayerState bNowSleeping)
+  ; Server: Spieler legt sich hin / steht auf
+  (if (Networking|HasAuthority)
+    (CallFunction|SetSleepingEntry :PlayerState PlayerState :bNowSleeping bNowSleeping)
+    (CallFunction|CheckAllAsleep)))`);
+
+  await writeFn(GAMESTATE, "SpawnWeatherManager", [], `(fn SpawnWeatherManager ()
+  ; Server: genau ein Wettermanager je Welt; dazu der Timer, der prueft, ob alle schlafen
+  (if (Networking|HasAuthority)
+    (Game|SpawnActorfromClass :Class "${MANAGER_C}" :SpawnTransform (Math|Transform|MakeTransform) :CollisionHandlingOverride "AlwaysSpawn")
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "CheckAllAsleep" :Time 2.0 :bLooping true)))`);
+  await compile(GAMESTATE);
+  await compile(FATIGUE);
+
+  // --- Schlafplätze: E = hinlegen/aufstehen ---
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt`); return i; };
+  async function wireInteract(bp, fnName) {
+    // Ereignis TryInteract_BPI (läuft auf dem Server) -> Funktion; Ereignis-Graphen nie per DSL neu schreiben
+    const graph = { refPath: `${bp}:EventGraph` };
+    if ((await call("find_nodes", { graph, title: fnName })).length) return;
+    const ev = await call("add_event", { blueprint: { refPath: bp }, event_name: "TryInteract_BPI", position: { x: 0, y: 600 } });
+    const fn = await call("create_node", { graph, type_id: `CallFunction|${fnName}`, pos: { x: 450, y: 600 } });
+    const ei = await info(ev), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+    await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "PlayerController")), input_pin: pin(fn, "in", idx(fi.input_pins, "PlayerController")) });
+    console.log(`ASH-P6 ${short(bp)}: TryInteract_BPI -> ${fnName} verdrahtet`);
+  }
+  const SLEEP_FN = `(fn AshSleepInteract (PlayerController)
+  ; Server: die Figur dieses Spielers hinlegen bzw. aufstehen lassen
+  (bind pawn (Pawn|GetControlledPawn :self PlayerController))
+  (Utilities|IsValid pawn
+    (:"Is Valid"
+      (bind fatigue (Utilities|Casting|CastToAC_AshFatigue :Object (Actor|GetComponentbyClass :self pawn :ComponentClass "${FATIGUE_C}"))
+        (:then
+          (Class|ACAshFatigue|ToggleSleep :self fatigue :Bed self :Quality (Variables|Ash|GetBedQuality)))
+        (:CastFailed)))
+    (:"Is Not Valid")))`;
+  const PC = { class: "/Script/Engine.PlayerController" };
+
+  // Schlafrolle: E = schlafen
+  await writeFn(BEDROLL, "AshSleepInteract", [["PlayerController", PC]], SLEEP_FN);
+  await writeFn(BEDROLL, "GetInteractionText_BPI", [], `(fn GetInteractionText_BPI (PlayerController)
+  (return "NSLOCTEXT(\\"Ash\\", \\"Bed.Sleep\\", \\"Schlafen\\")"))`);
+  await wireInteract(BEDROLL, "AshSleepInteract");
+  await compile(BEDROLL);
+
+  // Bett: wer es noch nicht besitzt, nimmt es (wie ESRPG); der Besitzer schläft darin. Freigeben nur noch per Abbau.
+  await ensureVars(BED, [["BedQuality", "float", { category: "Ash" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: BED }, warnings_as_errors: false });
+  await writeFn(BED, "AshSleepInteract", [["PlayerController", PC]], SLEEP_FN);
+  await writeFn(BED, "AshBedInteract", [["PlayerController", PC]], `(fn AshBedInteract (PlayerController)
+  (bind owner (Interfaces|BPIOwnership|CheckPlayerIsOwnerBPI :PlayerController PlayerController))
+  (if owner
+    (CallFunction|AshSleepInteract :PlayerController PlayerController)
+    (else
+      (Interfaces|BPIOwnership|AddOwnerBPI :PlayerController PlayerController))))`);
+  await writeFn(BED, "GetInteractionText_BPI", [], `(fn GetInteractionText_BPI (PlayerController)
+  (bind owner (Interfaces|BPIOwnership|CheckPlayerIsOwnerBPI :PlayerController PlayerController))
+  (return (select owner "NSLOCTEXT(\\"Ash\\", \\"Bed.Sleep\\", \\"Schlafen\\")" "NSLOCTEXT(\\"Ash\\", \\"Bed.Take\\", \\"Bett nehmen\\")")))`);
+  await wireInteract(BED, "AshBedInteract");
+  await compile(BED);
 }
 
 console.log("ASH-P6 fertig – jetzt Tools/setup_paket6.py (Standardwerte, Speichern), dann die Prüfungen");

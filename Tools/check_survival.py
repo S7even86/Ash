@@ -7,6 +7,10 @@
 #     Ash_Freezing, kostet Leben). Der Zustand kommt beim Mitspieler an. Wird es wärmer, enden die Effekte.
 #   - Lagerfeuer: brennend wärmt es in der Nähe (25 Punkte direkt am Feuer, 0 ab 6 m), aus wärmt es nicht.
 #   - Dach über dem Kopf zählt als geschützt.
+#   - Müdigkeit (Bauteil AshFatigue): +4 je Spielstunde; über 80 Effekt Ash_Exhausted (Ausdauer-Maximum −30).
+#   - Schlafen: ein Spieler allein überspringt die Nacht nicht; schlafen alle, ist es 6 Uhr am nächsten Tag, alle sind
+#     wach, Bett erholt voll, Schlafrolle 30 %. Am Tag wird keine Zeit übersprungen. E an der Schlafrolle legt schlafen,
+#     Bewegen weckt auf.
 #   - Ohne Wettermanager: keine Fehler, Basis 15 °C, Warnung "Ash: no weather manager" genau einmal.
 # Der Test speichert nichts. Nicht geprüft: Kleidung (Isolation) – dafür braucht die Figur Ausrüstung aus dem Inventar.
 import unreal
@@ -220,14 +224,164 @@ def no_manager_check(_):
         err(f"ohne Wettermanager: {v}, gewarnt {warned}; erwartet Ziel 50, Körper 50, gewarnt True")
 
 
+# ---------- Müdigkeit und Schlafen (Bauteil AshFatigue) ----------
+def fat(ch):
+    return part(ch, "AshFatigue")
+
+
+def all_chars():
+    return chars(worlds()[0])
+
+
+def fatigue_start(_):
+    for c in all_chars():
+        if not fat(c):
+            err(f"{c.get_name()} hat kein Bauteil AshFatigue")
+    if st["errs"]:
+        raise RuntimeError("Bauteil AshFatigue fehlt")
+    host_char().set_actor_location(unreal.Vector(300.0, -900.0, 100.0), False, True)
+    manager().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+    manager().call_method("SetTimeOfDay", (9.5,))
+
+
+def fatigue_hour(_):
+    for c in all_chars():
+        fat(c).call_method("ForceFatigue", (10.0,))
+    manager().call_method("SetTimeOfDay", (9.995,))   # in ca. 0,5 s ist es 10 Uhr
+
+
+def fatigue_hour_check(_):
+    values = [fat(c).get_editor_property("Fatigue") for c in all_chars()]
+    print(f"ASH-SURVIVALCHECK Müdigkeit nach einer vollen Stunde: {values}")
+    if any(abs(v - 14.0) > 0.01 for v in values):
+        err(f"Müdigkeit nach einer Stunde {values}, erwartet überall 14 (10 + 4)")
+    st["m"]["energy"] = host_char().get_editor_property("MaxEnergy")
+    fat(host_char()).call_method("ForceFatigue", (81.0,))
+
+
+def exhausted_check(_):
+    ch = host_char()
+    eff, energy = effects(ch), ch.get_editor_property("MaxEnergy")
+    print(f"ASH-SURVIVALCHECK erschöpft: Effekte {eff}, Ausdauer-Maximum {st['m']['energy']} -> {energy}")
+    if "Ash_Exhausted" not in eff or abs(energy - (st["m"]["energy"] - 30.0)) > 0.5:
+        err(f"Müdigkeit 81: Effekte {eff}, Ausdauer-Maximum {energy}; erwartet Ash_Exhausted und {st['m']['energy'] - 30.0}")
+    fat(ch).call_method("ForceFatigue", (50.0,))
+
+
+def rested_check(_):
+    ch = host_char()
+    eff, energy = effects(ch), ch.get_editor_property("MaxEnergy")
+    if "Ash_Exhausted" in eff or abs(energy - st["m"]["energy"]) > 0.5:
+        err(f"Müdigkeit 50: Effekte {eff}, Ausdauer-Maximum {energy}; erwartet kein Ash_Exhausted und {st['m']['energy']}")
+
+
+def sleep_state(ch):
+    f = fat(ch)
+    return {"sleeping": f.get_editor_property("bSleeping"), "anim": ch.get_editor_property("IsSleep"),
+            "fatigue": round(f.get_editor_property("Fatigue"), 1), "mode": str(ch.character_movement.movement_mode).split(".")[-1].split(":")[0]}
+
+
+def others():
+    return [c for c in all_chars() if c != host_char()]
+
+
+def night_one_sleeps(_):
+    manager().call_method("SetTimeOfDay", (22.0,))
+    for c in all_chars():
+        fat(c).call_method("ForceFatigue", (100.0,))
+    st["m"]["day"] = manager().get_editor_property("DayCount")
+    fat(host_char()).call_method("ToggleSleep", (None, 1.0))
+
+
+def one_sleeps_check(_):
+    v, now = sleep_state(host_char()), manager().get_editor_property("TimeOfDay")
+    print(f"ASH-SURVIVALCHECK einer schläft: {v}, Uhr {now:.2f}")
+    if not v["sleeping"] or not v["anim"] or v["mode"] != "MOVE_NONE":
+        err(f"Host schläft nicht richtig: {v} (erwartet sleeping/anim True, Bewegung aus)")
+    for w in worlds()[1:]:
+        remote = fat(host_char(w)).get_editor_property("bSleeping")
+        if not remote:
+            err("Mitspieler sieht den Host nicht schlafen")
+    if others():
+        if not 21.9 < now < 23.0:
+            err(f"Uhr {now:.2f}: Zeit wurde übersprungen, obwohl ein Spieler wach ist")
+        st["m"]["asleep_at"] = manager().get_editor_property("TimeOfDay")
+        for c in others():
+            fat(c).call_method("ToggleSleep", (None, 0.3))   # Schlafrolle
+
+
+def all_sleep_check(_):
+    now, day = manager().get_editor_property("TimeOfDay"), manager().get_editor_property("DayCount")
+    states = [sleep_state(c) for c in [host_char()] + others()]
+    print(f"ASH-SURVIVALCHECK alle schlafen: Uhr {now:.2f}, Tag {st['m']['day']} -> {day}, {states}")
+    if not 6.0 <= now < 6.2 or day != st["m"]["day"] + 1:
+        err(f"alle schlafen: Uhr {now:.2f}, Tag {day}; erwartet 6 Uhr am Tag {st['m']['day'] + 1}")
+    if any(s["sleeping"] or s["anim"] or s["mode"] == "MOVE_NONE" for s in states):
+        err(f"nach dem Überspringen nicht alle wach/beweglich: {states}")
+    # knapp 8 Stunden: Bett (1,0) erholt 30 je Stunde -> 0; Schlafrolle (0,3) 9 je Stunde -> 100 − 72 = ca. 28
+    hours = (6.0 - st["m"].get("asleep_at", 22.0)) % 24.0
+    want = [0.0] + [100.0 - 9.0 * hours] * len(others())
+    if any(abs(s["fatigue"] - w) > 0.5 for s, w in zip(states, want)):
+        err(f"Müdigkeit nach der Nacht {[s['fatigue'] for s in states]}, erwartet {want}")
+
+
+def day_sleep(_):
+    manager().call_method("SetTimeOfDay", (12.0,))
+    for c in all_chars():
+        fat(c).call_method("ToggleSleep", (None, 1.0))
+
+
+def day_sleep_check(_):
+    now = manager().get_editor_property("TimeOfDay")
+    states = [sleep_state(c) for c in all_chars()]
+    print(f"ASH-SURVIVALCHECK Schlafen am Mittag: Uhr {now:.2f}, {states}")
+    if not 11.9 < now < 12.5 or not all(s["sleeping"] for s in states):
+        err(f"Schlafen am Mittag: Uhr {now:.2f}, {states}; erwartet keine übersprungene Zeit und alle schlafend")
+    for c in all_chars():
+        fat(c).call_method("ToggleSleep", (None, 1.0))   # wieder aufstehen
+
+
+def bed_interact(_):
+    """Die Schlafrolle der Testkarte wie mit der E-Taste benutzen; aufstehen durch Bewegen."""
+    states = [sleep_state(c) for c in all_chars()]
+    if any(s["sleeping"] for s in states):
+        err(f"Aufstehen per ToggleSleep ging nicht: {states}")
+    w, ch = worlds()[0], host_char()
+    beds = list(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.load_asset("/Game/Ash/Items/BP_AshBedroll").generated_class()))
+    if not beds:
+        raise RuntimeError("keine Schlafrolle auf der Testkarte (Tools/setup_paket6.py)")
+    loc = beds[0].get_actor_location()
+    ch.set_actor_location(unreal.Vector(loc.x - 120.0, loc.y, 100.0), False, True)
+    pc = unreal.GameplayStatics.get_player_controller(w, 0)
+    beds[0].call_method("TryInteract_BPI", (True, pc))
+
+
+def bed_check(_):
+    v = sleep_state(host_char())
+    print(f"ASH-SURVIVALCHECK Schlafrolle benutzt: {v}")
+    if not v["sleeping"]:
+        err(f"E an der Schlafrolle: {v}, erwartet schlafend")
+    st["m"]["move"] = 25   # so viele Bilder lang Bewegungs-Eingabe geben (siehe tick)
+
+
+def moved_check(_):
+    v = sleep_state(host_char())
+    print(f"ASH-SURVIVALCHECK nach Bewegungs-Eingabe: {v}")
+    if v["sleeping"] or v["anim"] or v["mode"] == "MOVE_NONE":
+        err(f"Bewegen weckt nicht auf: {v}")
+
+
 STEPS = [(12, start), (19, day_check),
          (19.5, night_rain(31.0)), (23.5, state_check("kalt", "Ash.Temperature.Cold", ["Ash_Cold"], slower=True)),
          (24, night_rain(16.0)), (30, state_check("frierend", "Ash.Temperature.Freezing", ["Ash_Cold", "Ash_Freezing"], slower=True, hurt=True)),
          (30.5, warm), (35, state_check("wieder warm", "Ash.Temperature.Normal", [], slower=False)),
          (35.5, to_fire), (40, fire_check),
          (40.5, shelter_check),
-         (41, no_manager), (45, no_manager_check),
-         (45.5, None)]
+         (41, fatigue_start), (43.5, fatigue_hour), (47, fatigue_hour_check), (50, exhausted_check), (53, rested_check),
+         (53.5, night_one_sleeps), (56.5, one_sleeps_check), (60, all_sleep_check),
+         (60.5, day_sleep), (63.5, day_sleep_check), (65, bed_interact), (67, bed_check), (69, moved_check),
+         (69.5, no_manager), (73.5, no_manager_check),
+         (74, None)]
 
 
 def verdict():
@@ -241,6 +395,9 @@ def tick(dt):
             unreal.unregister_slate_post_tick_callback(h)
         return
     try:
+        if st["m"].get("move", 0) > 0:   # Bewegungs-Eingabe wie eine gedrückte Taste
+            st["m"]["move"] -= 1
+            host_char().add_movement_input(unreal.Vector(1.0, 0.0, 0.0), 1.0, False)
         t, fn = STEPS[st["step"]]
         if st["t"] < t:
             return

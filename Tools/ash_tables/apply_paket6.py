@@ -1,4 +1,5 @@
-# Spielt die Ash-Zeilen für Paket 6 in ESRPG-Tabellen ein: Status-Effekte "Unterkühlt", "Frierend", "Erschöpft".
+# Spielt die Ash-Zeilen für Paket 6 in ESRPG-Tabellen ein: Status-Effekte "Unterkühlt", "Frierend", "Erschöpft";
+# das Bett (DT_BuildingObjects, Zeile Building_Bed) bekommt die Klasse BP_AshBed (Schlafen überspringt die Nacht).
 # Aufruf im laufenden Editor: <Engine-Python> Tools/ue_remote.py G:/Game/Tools/ash_tables/apply_paket6.py
 # Vorher Tools/setup_paket6.py (legt die Effekt-Klasse BP_AshStatusEffect_Cold an).
 #
@@ -19,8 +20,10 @@ EFFECTS_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTab
 COLD_CLASS = "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Survival/BP_AshStatusEffect_Cold.BP_AshStatusEffect_Cold_C'"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH-P6: Play-Sitzung läuft – erst beenden")
-if not unreal.EditorAssetLibrary.does_asset_exist("/Game/Ash/Systems/Survival/BP_AshStatusEffect_Cold"):
-    raise RuntimeError("ASH-P6: BP_AshStatusEffect_Cold fehlt – erst Tools/setup_paket6.py")
+BED_CLASS = "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshBed.BP_AshBed_C'"
+for needed in ("/Game/Ash/Systems/Survival/BP_AshStatusEffect_Cold", "/Game/Ash/Items/BP_AshBed"):
+    if not unreal.EditorAssetLibrary.does_asset_exist(needed):
+        raise RuntimeError(f"ASH-P6: {needed} fehlt – erst Tools/setup_paket6.py")
 
 
 def text(key, value):
@@ -103,3 +106,11 @@ after = effects.commit()
 for row in ("Ash_Cold", "Ash_Freezing", "Ash_Exhausted"):
     r = after[row]
     print(f"ASH   {row}: Klasse {r['EffectClass'].split('.')[-1]} Dauer {r['Duration']} Effekt {r['EffectAttributesMapped'][:70]} Figur {r['CharacterAttributes'][:70]}")
+
+# Bett: nur die Klasse tauschen (BP_AshBed ist ein Kind von BP_Building_Bed; alles andere bleibt)
+buildings = Table("DT_BuildingObjects")
+bed = dict(buildings.before["Building_Bed"])
+print("ASH   Building_Bed Klasse vorher:", bed["Class"].split(".")[-1])
+bed["Class"] = BED_CLASS
+buildings.upsert("Building_Bed", bed)
+print("ASH   Building_Bed Klasse jetzt:", buildings.commit()["Building_Bed"]["Class"].split(".")[-1])

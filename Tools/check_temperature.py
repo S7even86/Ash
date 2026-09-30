@@ -24,8 +24,10 @@ else:
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     for args, want in CASES:
         try:
-            # Funktionen einer Blueprint-Bibliothek haben als ersten (versteckten) Eingang den Welt-Kontext
-            got = cdo.call_method("CalcBodyTemperature", (world,) + args)
+            # Funktionen einer Blueprint-Bibliothek haben einen versteckten Eingang für den Welt-Kontext; seine Stelle
+            # wechselt (erster oder letzter Eingang) -> mit Namen aufrufen
+            names = ("base_temp", "weather_mod", "heat_from_sources", "insulation", "sheltered")
+            got = cdo.call_method("CalcBodyTemperature", kwargs=dict(zip(names, args), world_context=world))
         except Exception as e:
             errs.append(f"CalcBodyTemperature{args}: {e}")
             break

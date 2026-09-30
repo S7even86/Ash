@@ -26,11 +26,14 @@ ASSETS = [
     ("/Game/Ash/Core", "BP_AshGameMode", ESRPG + "Game/GameModes/BP_GameMode_Game"),
     ("/Game/Ash/Systems/Survival", "AC_AshTemperature", "/Script/Engine.ActorComponent"),
     ("/Game/Ash/Systems/Survival", "BP_AshStatusEffect_Cold", ESRPG + "Abilities/StatusEffects/Base/BP_StatusEffect_OverrideSpeed"),
+    ("/Game/Ash/Systems/Survival", "AC_AshFatigue", "/Script/Engine.ActorComponent"),
+    ("/Game/Ash/Items", "BP_AshBed", ESRPG + "InteractionObjects/BuildingObjects/Placeable/BP_Building_Bed"),
 ]
 # Bauteile an der Spielfigur: (Blueprint der Figur, Blueprint des Bauteils, Name des Bauteils)
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 ATTACH = [
     (PLAYER, "/Game/Ash/Systems/Survival/AC_AshTemperature", "AshTemperature"),
+    (PLAYER, "/Game/Ash/Systems/Survival/AC_AshFatigue", "AshFatigue"),
 ]
 EFFECTS = ESRPG + "DataTables/DT_StatusEffects"
 
@@ -57,6 +60,8 @@ DEFAULTS = {
         "DayLengthMinutes": 40.0,      # ein Spieltag in Minuten Echtzeit
         "MorningHour": 6.0,            # Schlafen überspringt bis hierher
         "NightStartHour": 22.0, "NightEndHour": 6.0, "NightTempMod": -8.0,
+        "SleepFromHour": 20.0,         # ab dieser Uhrzeit (bis MorningHour) überspringt gemeinsames Schlafen die Nacht
+        "RainState": tag("Ash.Weather.Rain"),   # dieses Wetter löscht Lagerfeuer ohne Dach
         # Wetter: gleich lange Listen. Gewicht = Häufigkeit (Herbst), TempMod in °C, Dauer in Minuten Echtzeit
         "WeatherStates": tags("Ash.Weather.", ["Clear", "Fog", "Rain"]),
         "WeatherWeights": [0.6, 0.2, 0.2],
@@ -99,6 +104,18 @@ DEFAULTS = {
         "ColdEffect": effect("Ash_Cold"), "FreezingEffect": effect("Ash_Freezing"),
         "replicates": True,
     },
+    "AC_AshFatigue": {
+        "Fatigue": 0.0,                # 0 = ausgeruht, 100 = völlig übermüdet
+        "PerHour": 4.0,                # Zuwachs je wacher Spielstunde (16 Stunden wach = 64)
+        "SleepRecoveryPerHour": 30.0,  # Erholung je geschlafener Stunde × Güte des Schlafplatzes (Bett 1,0, Schlafrolle 0,3)
+        "ExhaustedAbove": 80.0, "ExhaustedEffect": effect("Ash_Exhausted"),
+        "LastHourSeen": -1,
+        "replicates": True,
+    },
+    "BP_AshBed": {
+        "BedQuality": 1.0,
+    },
+    "BP_AshGameState": {},
     "BP_AshStatusEffect_Cold": {
         # ESRPG ersetzt damit Gehen (250), Laufen (450) und Sprinten (600) – unterkühlt geht nur noch langsames Laufen
         "OverridedWalkSpeed": 300.0, "OverriddedWalkInterpSpeed": 5.0,
@@ -160,6 +177,11 @@ for folder, name, parent in ASSETS:
             print(f"ASH-P6 {name}: Standardwerte noch nicht gesetzt (erst add_paket6.mjs):", e)
     bp.modify()
     saved.append((name, eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+# schon vorhandene Blueprints, die add_paket6.mjs ändert (Schlafrolle: E = schlafen)
+for path in ("/Game/Ash/Items/BP_AshBedroll",):
+    bp = unreal.load_asset(path)
+    bp.modify()
+    saved.append((path.split("/")[-1], eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 print("ASH-P6 gespeichert:", saved)
 
 # Bauteile an die Spielfigur hängen (einmal; danach Figur kompilieren und speichern)
@@ -214,6 +236,16 @@ if world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests"):
         roof.set_actor_scale3d(unreal.Vector(4.0, 4.0, 0.2))
         roof.tags = [unreal.Name("AshTestRoof")]
         added.append("Ash_Test_P6_Dach")
+    # Schlafplätze zum Testen (sonst müsste man sie erst herstellen und bauen). Beim Platzieren im Editor fehlt die
+    # Zeile aus DT_BuildingObjects (das Bausystem übergibt sie nur im Spiel) -> von Hand setzen, sonst ohne Modell.
+    table = unreal.load_asset(ESRPG + "DataTables/DT_BuildingObjects")
+    for label, asset, row, y in (("Ash_Test_P6_Schlafrolle", "/Game/Ash/Items/BP_AshBedroll", "Ash_Bedroll", -350.0),
+                                 ("Ash_Test_P6_Bett", "/Game/Ash/Items/BP_AshBed", "Building_Bed", -650.0)):
+        if label not in labels:
+            a = eas.spawn_actor_from_class(unreal.load_asset(asset).generated_class(), unreal.Vector(250.0, y, 0.0))
+            a.set_actor_label(label)
+            a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=table, row_name=row))
+            added.append(label)
     if added:
         unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
     print("ASH-P6 L_AshTests: neu", added)
