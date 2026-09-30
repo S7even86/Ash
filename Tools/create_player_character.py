@@ -108,6 +108,19 @@ for prop in ("enable_body_correctives", "rig_logic_lod_threshold"):
 mhc.set_editor_property("body_component_name", unreal.Name("CharacterMesh0"))
 mhc.set_editor_property("face_component_name", unreal.Name("MH_Face"))
 
+# First Person (Paket 3): Bauteil AC_AshCameraMode (Tools/add_first_person.mjs). Kopf und Haare tragen den Tag, den das
+# Bauteil in der Ich-Sicht nur für den eigenen Blick ausblendet (andere Spieler sehen die ganze Figur).
+cam_bp = unreal.load_asset("/Game/Ash/Systems/Camera/AC_AshCameraMode")
+fp_tagged = []
+if cam_bp:
+    add(actor_handle, cam_bp.generated_class(), "AshCameraMode")
+    for name in ["MH_Face"] + [f"MH_{k}" for k in grooms]:
+        comp = components(bp)[name][1]
+        tags = [str(t) for t in comp.get_editor_property("component_tags")]
+        if "AshHideInFirstPerson" not in tags:
+            comp.set_editor_property("component_tags", tags + ["AshHideInFirstPerson"])
+        fp_tagged.append(name)
+
 # Klassen-Standardwerte
 cdo = unreal.get_default_object(bp.generated_class())
 body = cdo.get_editor_property("mesh")
@@ -165,5 +178,6 @@ cdo = unreal.get_default_object(bp.generated_class())
 left = [p for p in ANIM_VARS if OLD_DT in (lambda v: v.export_text() if hasattr(v, "export_text") else str(v))(cdo.get_editor_property(p))]
 print("ASH-PLAYER Bauteile:", sorted(k for k in components(bp) if k.startswith("MH_")), "| Haare:", grooms)
 print("ASH-PLAYER LODSync:", [str(e.get_editor_property("name")) for e in lod.get_editor_property("components_to_sync")], "| MetaHuman:", mhc.get_editor_property("body_component_name"), mhc.get_editor_property("face_component_name"), mhc.get_editor_property("enable_body_correctives"))
+print("ASH-PLAYER First Person:", "AshCameraMode" in components(bp), "| ausgeblendet in Ich-Sicht:", fp_tagged)
 print("ASH-PLAYER Körper:", cdo.get_editor_property("mesh").get_skeletal_mesh_asset().get_name(), cdo.get_editor_property("mesh").get_editor_property("anim_class").get_name())
 print("ASH-PLAYER Animationsverweise umgestellt:", total, "| noch alt:", left, "| Ausrüstungs-ID:", cdo.get_editor_property("EquipmentCharacterID"))

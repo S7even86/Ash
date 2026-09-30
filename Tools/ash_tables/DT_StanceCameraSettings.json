@@ -462,5 +462,34 @@
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		}
+	},
+	{
+		"Name": "Player_FirstPerson",
+		"CameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 2,
+				"Y": 0,
+				"Z": 0
+			},
+			"CameraLength": 0,
+			"CameraLag": 100,
+			"MinPitch": -80,
+			"MaxPitch": 80
+		},
+		"AimingCameraSettings":
+		{
+			"CameraOffset":
+			{
+				"X": 2,
+				"Y": 0,
+				"Z": 0
+			},
+			"CameraLength": 0,
+			"CameraLag": 100,
+			"MinPitch": -80,
+			"MaxPitch": 80
+		}
 	}
 ]
