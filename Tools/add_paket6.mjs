@@ -995,15 +995,15 @@ const OT = "editor_toolset.toolsets.object.ObjectTools";
     (:"Is Not Valid"
       (return ""))))`);
 
-  // Temperatur in °C (S7even 30.09.: „was soll 46 bedeuten?“): Luft = Jahreszeit + Wetter + Nacht; gefühlt = der
-  // Körperwert zurückgerechnet (Umkehrung der Formel: 15 + (Wert − 50) / 1,5) – enthält Feuer, Kleidung und Dach.
+  // Temperatur in °C (S7even 30.09.: „was soll 46 bedeuten?“): Luft = Temperatur der Jahreszeit tags/nachts (Herbst
+  // 12 / 4 °C); gefühlt = der Körperwert zurückgerechnet (Umkehrung der Formel: 15 + (Wert − 50) / 1,5) – enthält
+  // Wetter (Nässe, Nebel), Nachtkälte, Feuer, Kleidung und Dach.
   await writeFn(TEMP, "GetAirTemperature", [["Celsius", "float", "out"]], `(fn GetAirTemperature ()
   (bind manager (Class|BFLAshWorld|GetWeatherManager))
   (Utilities|IsValid manager
     (:"Is Valid"
       (bind base (Class|BPAshWeatherManager|GetBaseTemperature :self manager))
-      (bind mod (Class|BPAshWeatherManager|GetTemperatureModifier :self manager))
-      (return (+ base mod)))
+      (return base))
     (:"Is Not Valid"
       (return ${T("NoManagerBaseTemp")}))))`);
 
