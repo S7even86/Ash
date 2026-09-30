@@ -67,6 +67,8 @@ for key in ("Hair", "Eyebrows", "Eyelashes", "Beard", "Mustache", "Fuzz"):
     g = add(face_handle, unreal.GroomComponent, f"MH_{key}")
     g.set_editor_property("groom_asset", src.get_editor_property("groom_asset"))
     g.set_editor_property("binding_asset", src.get_editor_property("binding_asset"))
+    # Creator-Haarfarben (MI_WI_* für Strähnen/Karten/Helm); ohne sie zeigt das Groom das Standard-MI_Hair (Befund 30.09.)
+    g.set_editor_property("override_materials", src.get_editor_property("override_materials"))
     grooms.append(key)
 
 # LOD-Synchronisierung (wie im MetaHuman-Blueprint, mit unseren Bauteil-Namen): ohne sie wählen die Haare ihre
@@ -87,11 +89,14 @@ for entry in src_lod.get_editor_property("components_to_sync"):
         syncs.append(entry)
 lod.set_editor_property("components_to_sync", syncs)
 mapping = lod.get_editor_property("custom_lod_mapping")
-# Haar-Stufen 1/1/1/3 statt Epics 1/3/5/7: Stufe 3 (Haar-Karten) sah wie eine Perücke aus, 5/7 setzen auf gemalte
-# Haar-Texturen, die beim Zusammenbau nicht gespeichert wurden (Glatze auf Entfernung). Test Woche 3.
+# Haar-Stufen 1/1/1/1 statt Epics 1/3/5/7 (Entscheidung S7even „Weg A“, 30.09.): echte Haare auf allen Stufen statt
+# Haar-Karten (3) und Helm (5/7) – beide sahen auch auf 13 m sichtbar anders aus (Karten heller/gemustert, Helm dunkler);
+# auf Entfernung dünnt die Engine die Strähnen ohnehin selbst aus. Epic malt ab Original-LOD2 die Frisur in die Kopfhaut
+# (für Karten/Helm) – damit echte Haare nicht über aufgemalten liegen, nimmt UseUnbakedScalpSkin
+# (Tools/add_unbaked_scalp_skin.mjs) die Haut der Stufe 0. Später mit weiteren Figuren nochmal prüfen (S7even).
 for k, v in src_lod.get_editor_property("custom_lod_mapping").items():
     if str(k) in RENAME:
-        v.set_editor_property("mapping", [1, 1, 1, 3])
+        v.set_editor_property("mapping", [1, 1, 1, 1])
         mapping[unreal.Name(RENAME[str(k)])] = v
 lod.set_editor_property("custom_lod_mapping", mapping)
 
