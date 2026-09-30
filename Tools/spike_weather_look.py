@@ -1,6 +1,7 @@
 # Bilder-Spike Wetter-Look (30.09.2026): Vergleichsfotos "heute" gegen "mit Dynamic Volumetric Sky" im Tal.
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/spike_weather_look.py   (Editor offen, kein Play; lädt L_AshValley, startet Play)
-# Die Szenen stehen in Tools/spike_weather_scenes.json: [{"name", "time", "weather", "yaw", "pitch", "extras": {...}}].
+# Die Szenen stehen in Tools/spike_weather_scenes.json: [{"name", "time", "weather", "season", "yaw", "pitch", "wait",
+#   "extras": {...}}]. Wetter/Uhr/Jahreszeit stellt der Wettermanager; Regen, Nässe, Schnee zeigt dann der Himmels-Treiber.
 # extras (nur für die Dauer der Szene, nur im Fenster des Hosts, nichts wird gespeichert):
 #   rain: Regen-Partikel (DVS RainNiagaraSystem, Stärke = Spawnrate) an der Kamera + Bildschirmtropfen (MI_RainEffect)
 #   snow: Schnee-Partikel (DVS SnowNiagaraSystem, Stärke = Spawnrate)
@@ -144,8 +145,12 @@ def step():
             return None
         sc = SCENES[st["i"]]
         clear_extras(w, pc)
+        mgr.call_method("SetSeasonIndex", (int(sc.get("season", 2)),))  # 0 Frühling, 1 Sommer, 2 Herbst, 3 Winter
         mgr.call_method("SetWeather", (tag("Ash.Weather." + sc.get("weather", "Clear")),))
         mgr.call_method("SetTimeOfDay", (float(sc.get("time", 12.0)),))
+        # fester Standpunkt (die Startplätze der beiden Spieler wechseln zufällig; der eine steht an einer Wand)
+        x, y, z = sc.get("pos", [273.0, 2250.0, 175.0])
+        pc.get_controlled_pawn().set_actor_location(unreal.Vector(x, y, z), False, True)
         pc.set_control_rotation(unreal.Rotator(roll=0, pitch=float(sc.get("pitch", -5.0)), yaw=float(sc.get("yaw", 0.0))))
         apply_extras(w, pc, sc.get("extras", {}))
         st["phase"] = "shot"
@@ -153,6 +158,21 @@ def step():
     sc = SCENES[st["i"]]
     loc = pc.get_controlled_pawn().get_actor_location()
     print(f"ASH-LOOK shot {st['i']:02d} {sc['name']} @ {loc.x:.0f},{loc.y:.0f},{loc.z:.0f}")
+    if sc.get("probe"):  # Himmelswerte zum Vergleich (Sonne, Himmelslicht, Nebel, MGE-Wolken)
+        sun = unreal.GameplayStatics.get_actor_of_class(w, unreal.DirectionalLight)
+        sky = unreal.GameplayStatics.get_actor_of_class(w, unreal.SkyLight)
+        fog = unreal.GameplayStatics.get_actor_of_class(w, unreal.ExponentialHeightFog)
+        atm = unreal.GameplayStatics.get_actor_of_class(w, unreal.SkyAtmosphere)
+        clouds = unreal.load_asset("/Game/Vendor/MedievalGameEnvironment/Materials/Masters/ParameterCollection/GPC_VolClouds")
+        vals = {"sun": round(sun.light_component.intensity, 2) if sun else None,
+                "sky": round(sky.light_component.intensity, 2) if sky else None,
+                "fog": round(fog.component.fog_density, 4) if fog else None,
+                "rayleigh": round(atm.get_component_by_class(unreal.SkyAtmosphereComponent).get_editor_property("rayleigh_scattering_scale"), 4) if atm else None,
+                "mie": round(atm.get_component_by_class(unreal.SkyAtmosphereComponent).get_editor_property("mie_scattering_scale"), 4) if atm else None}
+        if clouds:
+            for n in ("Density", "Bias", "Cloud 2 Density"):
+                vals[n] = round(unreal.MaterialLibrary.get_scalar_parameter_value(w, clouds, n), 3)
+        print("ASH-LOOK probe", vals)
     if sc.get("debug"):
         cams = pc.get_controlled_pawn().get_components_by_class(unreal.CameraComponent)
         print("ASH-LOOK debug cams", [(c.get_name(), c.is_active(), round(c.post_process_blend_weight, 2)) for c in cams],

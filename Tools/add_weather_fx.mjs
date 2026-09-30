@@ -10,7 +10,8 @@
 //   BP_AshSkyDriver (Karte): Regen/Schnee-Partikel (NS_AshRain/NS_AshSnow) an der Kamera des eigenen Spielers, aus, wenn
 //     ein Dach darüber ist; Nässe baut sich auf und trocknet, Schnee bleibt liegen und schmilzt über der Schmelz-
 //     Temperatur (DVS MPC_SnowandRain → Boden-Materialien, siehe Tools/setup_weather_ground.py); Bildschirmtropfen
-//     (Bauteil ScreenRain, DVS MI_RainEffect) nur bei Regen ohne Dach; Wolken-Parameter der Karte bei Bewölkung.
+//     (Bauteil ScreenRain, DVS MI_RainEffect) nur bei Regen ohne Dach; bei Bewölkung Wolken-Parameter der Karte und
+//     grauer, dunstiger Himmel (Atmosphäre: weniger Rayleigh, mehr Mie).
 // DSL-Regeln wie in Tools/add_paket6.mjs (Verzweigung immer zuletzt, eigene Funktionen mit Rückgabe erst binden).
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
@@ -86,7 +87,10 @@ const VEC = (x, y, z) => `(Math|Vector|MakeVector :X ${x} :Y ${y} :Z ${z})`;
     ["CloudClearValue", "float", tune], ["CloudOvercastValue", "float", tune],
     ["RainFX", { class: "/Script/Niagara.NiagaraComponent" }], ["SnowFX", { class: "/Script/Niagara.NiagaraComponent" }],
     ["Wetness", "float"], ["SnowCover", "float"], ["Covered", "bool"],
-    ["RainRate", "float"], ["SnowRate", "float"], ["ScreenWeight", "float"]]);
+    ["RainRate", "float"], ["SnowRate", "float"], ["ScreenWeight", "float"],
+    ["OvercastRayleighLoss", "float", tune], ["OvercastMieGain", "float", tune],
+    ["SkyAtmo", { class: "/Script/Engine.SkyAtmosphere" }],
+    ["BaseRayleigh", "float"], ["LastRayleigh", "float"], ["BaseMie", "float"], ["LastMie", "float"]]);
   await call("compile_blueprint", { blueprint: { refPath: DRIVER }, warnings_as_errors: false });
 
   await writeFn(DRIVER, "EnsureFX", [], `(fn EnsureFX ()
@@ -150,11 +154,27 @@ const VEC = (x, y, z) => `(Math|Vector|MakeVector :X ${x} :Y ${y} :Z ${z})`;
           (Math|Float|Lerp :A ${T("CloudClearValue")} :B ${T("CloudOvercastValue")} :Alpha Overcast))))
     (:"Is Not Valid")))`);
 
+  // Bewoelkter Himmel ueber die Atmosphaere: weniger Blau (Rayleigh), mehr Dunst (Mie). Grundwert = was die Karte in
+  // diesem Bild eingestellt hat (MGE-Tageszeit schreibt Mie je Uhrzeit neu); steht dort noch unser letzter Wert, hat sie
+  // nichts neu geschrieben und der gemerkte Grundwert gilt weiter (sonst wuerde sich die Wirkung von Bild zu Bild aufaddieren).
+  const ATMO = (name, getter, setter, factor) => `
+      (Variables|Default|SetBase${name} (select (Math|Float|NearlyEqual(Float) :A (Class|SkyAtmosphereComponent|${getter} :self comp) :B ${V("Last" + name)} :ErrorTolerance 0.000001)
+        ${V("Base" + name)} (Class|SkyAtmosphereComponent|${getter} :self comp)))
+      (Variables|Default|SetLast${name} (* ${V("Base" + name)} ${factor}))
+      (Rendering|${setter} :self comp :NewValue ${V("Last" + name)})`;
+  await writeFn(DRIVER, "ApplyAtmosphere", [["Overcast", "float"]], `(fn ApplyAtmosphere (Overcast)
+  (Utilities|IsValid ${V("SkyAtmo")}
+    (:"Is Valid"
+      (bind comp (Actor|GetComponentbyClass :self ${V("SkyAtmo")} :ComponentClass "/Script/Engine.SkyAtmosphereComponent"))${ATMO("Rayleigh", "GetRayleighScatteringScale", "SetRayleighScatteringScale", `(- 1.0 (* Overcast ${T("OvercastRayleighLoss")}))`)}${ATMO("Mie", "GetMieScatteringScale", "SetMieScatteringScale", `(+ 1.0 (* Overcast ${T("OvercastMieGain")}))`)})
+    (:"Is Not Valid"
+      (Variables|Default|SetSkyAtmo (Actor|GetActorOfClass :ActorClass "/Script/Engine.SkyAtmosphere")))))`);
+
   const SUNC = `(Class|Light|GetLightComponent :self (Variables|Default|GetSunLight))`;
   await writeFn(DRIVER, "ApplyWeatherOnTop", [["FogAdd", "float"], ["Overcast", "float"]], `(fn ApplyWeatherOnTop (FogAdd Overcast)
   ; Wetter auf die Grundwerte: mehr Nebel, dichtere Wolken, Bewoelkung daempft das Licht
   (CallFunction|AddFog :FogAdd FogAdd)
   (CallFunction|ApplyClouds :Overcast Overcast)
+  (CallFunction|ApplyAtmosphere :Overcast Overcast)
   (Utilities|IsValid (Variables|Default|GetSunLight)
     (:"Is Valid"
       (Rendering|Components|Light|SetIntensity :self ${SUNC}

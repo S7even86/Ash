@@ -1,3 +1,8 @@
 [
- {"name": "r4 AshRain eigenes Material", "time": 14, "weather": "Rain", "yaw": 90, "pitch": -5, "wait": 4, "extras": {"sys_at": "/Game/Ash/Systems/Weather/FX/NS_AshRain", "floats": {"RainSpawnRate": 15000}, "vecs": {"Velocity": [0, 0, -1500]}, "mpc": {"RainAmount": 1.0}}}
+ {"name": "A1 Herbst klar 14 Uhr", "time": 14, "weather": "Clear", "season": 2, "yaw": 90, "pitch": -8, "wait": 8},
+ {"name": "A2 Herbst Regen 14 Uhr nach 60 s", "time": 14, "weather": "Rain", "season": 2, "yaw": 90, "pitch": -8, "wait": 60},
+ {"name": "A3 Herbst Nebel 9 Uhr", "time": 9, "weather": "Fog", "season": 2, "yaw": 90, "pitch": -8, "wait": 12},
+ {"name": "A4 Winter Schneefall 12 Uhr nach 160 s", "time": 12, "weather": "Rain", "season": 3, "yaw": 90, "pitch": -8, "wait": 160},
+ {"name": "A5 Winter klar danach", "time": 12, "weather": "Clear", "season": 3, "yaw": 90, "pitch": -8, "wait": 15},
+ {"name": "A6 Herbst Regen Nacht 23 Uhr", "time": 23, "weather": "Rain", "season": 2, "yaw": 90, "pitch": -8, "wait": 20}
 ]

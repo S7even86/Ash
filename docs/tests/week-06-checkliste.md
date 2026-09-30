@@ -69,9 +69,24 @@ Stand: 30.09.2026 · Tester: S7even · Karten: `L_AshTests` (Testkarte), `L_AshV
 - [ ] **v3** Nebel im Tal (`SetWeatherIndex 1`).
 - [ ] **v4** Speichern behält Uhr und Tag: 1 Spieler über `Demo_Menu` (EasySurvivalRPG › Maps), Play Standalone, Neues Spiel; im Tal `ke * SetTimeOfDay 15`, Esc → Speichern, Play beenden, neu starten, Laden: wieder ca. 15 Uhr, derselbe Tag.
 
+## Wetter sichtbar (Nacharbeit 01.10., im Tal `L_AshValley`)
+
+Regen/Schnee/Nässe baut sich langsam auf: Boden ganz nass nach ca. 45 s Regen, ganz weiß nach ca. 2½ min Schnee.
+
+- [ ] **x1** Regen (`ke * SetWeatherIndex 2`): Regenstriche um dich herum, Himmel wird grau und dunstig, weiches Licht ohne harte Schatten, Tropfen auf dem Bildschirm.
+- [ ] **x2** Nach ca. 45 s Regen: Boden, Wege, Dächer, Felsen glänzen nass, Pfützen mit Regenringen.
+- [ ] **x3** Unter ein Dach gehen (Kamera unter dem Dach): keine Regenstriche und keine Tropfen mehr im Bild; wieder hinaus: Regen wieder da.
+- [ ] **x4** Winter (`ke * SetSeasonIndex 3`, dann `ke * SetWeatherIndex 2`): Schneeflocken statt Regen, Anzeige „– Schnee“; nach 1–2 Minuten liegt Schnee auf Boden, Dächern und Brettern.
+- [ ] **x5** Wieder klar (`ke * SetWeatherIndex 0`): Schnee bleibt im Winter liegen; Herbst (`ke * SetSeasonIndex 2`): Schnee schmilzt in ca. 5 Minuten, nasser Boden trocknet in ca. 4 Minuten.
+- [ ] **x6** Beide Fenster zeigen dasselbe Wetter; jedes Fenster hat seinen eigenen Regen an der eigenen Kamera.
+- [ ] **x7** Nacht im Regen (`ke * SetTimeOfDay 23`): Regen ist zu sehen, aber nicht hell leuchtend.
+- [ ] **x8** Bildrate im Regen noch flüssig (Gefühl reicht).
+
 ## Bekannt, kein Fehler
 
-- **Regen ohne Tropfen:** Im Projekt gibt es keinen Regen-Effekt (das im Plan genannte `NS_Rain` aus „ProceduralBiomes“ ist nicht geladen). Regen wirkt (Temperatur −6, löscht Feuer) und zeigt sich über Anzeige, Bewölkung und Dunst.
+- **Regen/Schnee am Boden nur auf den umgebauten Materialien:** Landschaft, Wege, Gelände-Felsen, Dächer, Balken/Wände (MGE) und ESRPG-Bauteile/-Felsen. Bäume, Pflanzen und Figuren bleiben trocken und schneefrei.
+- **Keine Aufprall-Spritzer** am Boden (die hingen am Regen-Emitter des Pakets, der im 2-Fenster-Play nichts zeigt).
+- **Später beitretender Spieler** sieht zuerst trockenen Boden, der dann nass wird (Nässe/Schnee rechnet jeder Rechner selbst).
 - **Hinlegen an Ort und Stelle:** Die Figur legt sich dort hin, wo sie steht (ESRPG-Schlaf-Animation), nicht auf das Bett.
 - **Bett freigeben:** E am eigenen Bett heißt jetzt „Schlafen“; freigeben geht nur noch durch Abbauen (Holzhammer).
 - **Körpertemperatur und Müdigkeit werden nicht gespeichert** (nach dem Laden 50 und 0) → Paket 8. Uhrzeit, Tag und Wetter werden gespeichert.
@@ -89,6 +104,7 @@ Aufruf: `Tools/run_check.sh <Skript> <Kennung>` (Editor offen, 2 Fenster).
 | `Tools/check_survival.py` | Temperatur-Zustände und Effekte, Lagerfeuer, Dach, Regen aufs Feuer, Anzeige, Müdigkeit, Erschöpft, Schlafen (einer/alle/Tag), Schlafrolle + Aufstehen (Host), Konsole, Karte ohne Wettermanager | PASSED |
 | `Tools/check_valley_sky.py` | Tal: MGE-Tageszeit folgt der Spieluhr, Nacht, Nebel | PASSED |
 | `Tools/check_first_person.py` | Ich-Sicht (Rückfall-Prüfung nach den neuen Bauteilen an der Figur) | PASSED |
+| `Tools/check_weather_fx.py` (01.10.) | Regen/Schnee-Stärke, Spawnraten an der Kamera, Nässe = MPC, Bildschirmtropfen, Dach schaltet ab (nur für den Spieler darunter), Winter → Schnee + Schneedecke + „Schnee“, Sommer → Schmelzen, Konsole `SetSeasonIndex` | PASSED |
 
 Nicht automatisch geprüft: Aufstehen im Fenster des Mitspielers, Kleidung (Isolation), Laden über das Hauptmenü, abgemeldeter Mitspieler (s8), Optik.
 
@@ -109,6 +125,7 @@ Erster Testlauf S7even 30.09. abends (13 von 33 Punkten): Geht – u3, u4, w3, t
 2. **u1 „Temperatur in Celsius – was soll 46 bedeuten?“:** **Behoben:** Anzeige „Luft 12 °C · gefühlt 14 °C – kalt“. Luft = Temperatur der Jahreszeit (Herbst tags 12 °C, nachts 4 °C); gefühlt = Körperwert zurückgerechnet (15 + (Wert − 50) / 1,5), enthält Nässe, Nachtkälte, Feuer, Kleidung, Dach. „Kalt“ ab gefühlt unter ca. 2 °C, „frierend“ unter ca. −8 °C.
 3. **Anzeige nach dem Tod doppelt (Bild):** ESRPG lässt den toten Körper liegen; sein Bauteil hielt die alte Anzeige fest, die neue Figur legte eine zweite an. **Behoben:** Eine Figur, die nicht mehr gesteuert wird, nimmt ihre Anzeige vom Bildschirm; beim Anlegen werden Reste entfernt. Prüfung `check_survival.py` (Steuerung abgeben → 0 Anzeigen, übernehmen → 1).
 4. **t5 „Fackel soll auch wärmen, jede Art von Feuer“:** **Umgesetzt:** Lagerfeuer und Ofen (25 Punkte, 6 m), Stand-, Wand- und geworfene Fackel (8, 2,5 m), Fackel in der Hand (4, 2 m – wärmt den Träger um ca. 2,4 = 1,6 °C, rettet allein nicht vor dem Erfrieren). Regen löscht jetzt auch Ofen und Fackeln ohne Dach. Testkarte: Standfackel links vom Start.
-5. **u2 „Mond sieht aus wie die Sonne“:** Mondlicht jetzt kühl und ohne helle Scheibe. **Offen:** Die Nacht auf der Testkarte bleibt zu hell (die Belichtung gleicht aus) – Teil der Frage „bessere Wettereffekte“.
-6. **w1/w2 „kein Unterschied bei Nebel und Regen“:** bestätigt (Vergleichsbild `Ash/Saved/Screenshots/Ash_Vergleich/wetter_jetzt.png`): Nebel +0,1 Dichte und Bewölkung sind kaum sichtbar, die automatische Belichtung gleicht die Abdunklung aus, Regen-Partikel fehlen. **Offen:** Entscheidung, wie die Wettereffekte besser werden.
+5. **u2 „Mond sieht aus wie die Sonne“:** Mondlicht jetzt kühl und ohne helle Scheibe. Die Nacht auf der Testkarte bleibt heller als im Tal (Testkarte mit automatischer Belichtung; das Tal hat die MGE-Belichtung, dort ist die Nacht dunkel – Bilder 01.10.). Kein Handlungsbedarf fürs Spiel.
+6. **w1/w2 „kein Unterschied bei Nebel und Regen“:** bestätigt (Vergleichsbild `Ash/Saved/Screenshots/Ash_Vergleich/wetter_jetzt.png`): Nebel +0,1 Dichte und Bewölkung sind kaum sichtbar, die automatische Belichtung gleicht die Abdunklung aus, Regen-Partikel fehlen. **Umgesetzt 01.10. (Nacht, Auftrag S7even):** Dynamic Volumetric Sky (Fab) nach `Content/Vendor/`; eigener Regen (`NS_AshRain`, GPU, Material `M_AshRain`) und Schnee (`NS_AshSnow`) an der Kamera, aus unter Dächern; Nässe mit Pfützen/Regenringen und liegender, schmelzender Schnee auf Boden, Wegen, Felsen, Dächern, Balken und ESRPG-Bauteilen; Bildschirmtropfen; bei Bewölkung grauer, dunstiger Himmel (Atmosphäre) und weiches Licht; Schnee statt Regen bei ≤ 3 °C (Winter). Neue Punkte x1–x8. Prüfung `check_weather_fx.py` PASSED, alle anderen Paket-6-Prüfungen erneut PASSED.
 7. Nebenbei: Editor-Meldung „432 changes to source content files“ = die PNG-Quelldateien des Fab-Pakets Craft Resources Icons (`Content/Vendor/CraftResourcesIcons/Textures`, alle schon als Textur importiert) → „Don't Import“.
+8. **Offen – bitte entscheiden (01.10.):** Beim Einbau der Nässe-Funktion ist das MGE-Grundmaterial `M_StandardMaster` kaputtgegangen (Glanz hing dort an einer leeren Umleitung; meine davor gesetzte Kanal-Maske hat keinen Eingang → Material kompiliert nicht). Folge im Tal: Zäune, Kisten, Moos, Äste, Stadtschild u. a. zeigen das graue Standard-Material. Die Reparatur (die eine Kanal-Maske löschen) hat die Rechteprüfung von Claude Code gestoppt, weil Hersteller-Dateien nicht in git liegen und es keine Sicherung gab. Wege: (a) Reparatur freigeben – Claude löscht die eine Kanal-Maske und ergänzt das Skript um diesen Fall (leere Umleitung überspringen), oder (b) Original `M_StandardMaster.uasset` aus `I:\MedievalGameEnvironment\Content\Materials\Masters\` (bzw. Fab) zurückkopieren, dann das Skript erneut laufen lassen.

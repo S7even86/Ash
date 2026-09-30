@@ -84,9 +84,11 @@ DEFAULTS = {
         "DrySeconds": 240.0,         # so lange trocknet er danach
         "SnowUpSeconds": 150.0,      # so lange, bis bei Schneefall alles weiß ist
         "SnowMeltSeconds": 300.0,    # so lange schmilzt liegender Schnee über MeltAboveCelsius
-        "MeltAboveCelsius": 1.0,
+        "MeltAboveCelsius": 4.0,     # darüber schmilzt liegender Schnee (Winter-Tag 2 °C: Schnee bleibt liegen)
         "RoofTraceHeight": 2000.0,   # Dach bis 20 m über der Kamera schaltet Partikel und Tropfen ab
         "ScreenRainWeight": 1.0,     # Stärke der Bildschirmtropfen bei vollem Regen
+        "OvercastRayleighLoss": 0.75,  # volle Bewölkung nimmt dem Himmel so viel Blau (0–1)
+        "OvercastMieGain": 6.0,        # … und gibt so viel Dunst dazu (Mie × (1 + Bewölkung × Wert))
     },
     MANAGER: {
         "WeatherPrecip": [0.0, 0.0, 1.0],  # Niederschlag je Wetter (klar, Nebel, Regen)
