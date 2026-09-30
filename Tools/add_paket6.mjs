@@ -14,6 +14,8 @@ const BFL_TEMP = `${SURVIVAL}/BFL_AshTemperature.BFL_AshTemperature`;
 const MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager.BP_AshWeatherManager";
 const MANAGER_C = `${MANAGER}_C`;
 const BFL_WORLD = "/Game/Ash/Core/BFL_AshWorld.BFL_AshWorld";
+const DRIVER = "/Game/Ash/Systems/Weather/BP_AshSkyDriver.BP_AshSkyDriver";
+const DRIVER_C = `${DRIVER}_C`;
 const GAMESTATE = "/Game/Ash/Core/BP_AshGameState.BP_AshGameState";
 const TAG = { refPath: "/Script/GameplayTags.GameplayTag" };
 
@@ -95,6 +97,99 @@ await writeFn(BFL_TEMP, "CalcBodyTemperature",
     0.0 100.0)))`);
 await compile(BFL_TEMP);
 
+// ---------- 1b) BP_AshSaveActor: Kopie von ESRPG BP_PatrolPoint ohne dessen Wegpunkt-Variablen ----------
+// Bleibt: SaveID, GetSaveID_BPI/SetSaveID_BPI, SaveData_BPI (Klasse + Transform + GetFormattedVariables_BPI in den
+// Spielstand), LoadData_BPI (reicht den Spielstand an Bauteile weiter). Kinder überschreiben GetFormattedVariables_BPI
+// und LoadData_BPI.
+const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
+{
+  const have = await call("list_variables", { blueprint: { refPath: SAVE_ACTOR } });
+  const drop = ["NextPatrolPoints", "Guard", "MinMoves", "MaxMoves", "MovesRange", "MinWaitTime", "MaxWaitTime"].filter(v => have.includes(v));
+  for (const name of drop) await call("remove_variable", { blueprint: { refPath: SAVE_ACTOR }, name });
+  if (drop.length) { await compile(SAVE_ACTOR); console.log("ASH-P6 BP_AshSaveActor: Variablen entfernt:", drop.join(", ")); }
+}
+
+// ---------- 1c) Himmels-Treiber ----------
+// Ein Actor je Karte, der das Sichtbare stellt; der Wettermanager ruft auf jedem Rechner je Bild ApplySky.
+// Grundfassung (Testkarte, jede Karte mit Engine-Himmel): dreht das Richtungslicht als Sonne (6–18 Uhr) bzw. Mond,
+// stellt die Helligkeit und den Höhennebel. Im Tal übernimmt BP_AshSkyDriver_MGE die Grundwerte aus der MGE-Tageszeit.
+// Der Manager kennt nur diese Klasse – kein Verweis auf Hersteller-Inhalte.
+{
+  await ensureVars(DRIVER, [
+    ["SunLight", { class: "/Script/Engine.DirectionalLight" }], ["FogActor", { class: "/Script/Engine.ExponentialHeightFog" }],
+    ["SunYaw", "float", { category: "Ash|Tuning" }], ["DayIntensity", "float", { category: "Ash|Tuning" }],
+    ["MoonIntensity", "float", { category: "Ash|Tuning" }], ["OvercastSunLoss", "float", { category: "Ash|Tuning" }],
+    ["BaseFogDensity", "float"]]);
+  await call("compile_blueprint", { blueprint: { refPath: DRIVER }, warnings_as_errors: false });
+  const FOGC = `(Actor|GetComponentbyClass :self (Variables|Default|GetFogActor) :ComponentClass "/Script/Engine.ExponentialHeightFogComponent")`;
+  const SUNC = `(Class|Light|GetLightComponent :self (Variables|Default|GetSunLight))`;
+
+  await writeFn(DRIVER, "RememberFog", [], `(fn RememberFog ()
+  ; Nebeldichte der Karte = Grundwert bei klarem Wetter
+  (Utilities|IsValid (Variables|Default|GetFogActor)
+    (:"Is Valid"
+      (Variables|Default|SetBaseFogDensity (Class|ExponentialHeightFogComponent|GetFogDensity :self ${FOGC})))
+    (:"Is Not Valid")))`);
+
+  await writeFn(DRIVER, "FindSkyActors", [], `(fn FindSkyActors ()
+  ; Sonne und Nebel der Karte merken (fehlt eines, bleibt der Verweis leer und der Teil wird uebersprungen)
+  (bind sun (Actor|GetActorOfClass :ActorClass "/Script/Engine.DirectionalLight"))
+  (Variables|Default|SetSunLight sun)
+  (bind fog (Actor|GetActorOfClass :ActorClass "/Script/Engine.ExponentialHeightFog"))
+  (Variables|Default|SetFogActor fog)
+  (CallFunction|RememberFog))`);
+
+  await writeFn(DRIVER, "ResetFog", [], `(fn ResetFog ()
+  (Utilities|IsValid (Variables|Default|GetFogActor)
+    (:"Is Valid"
+      (Rendering|Components|ExponentialHeightFog|SetFogDensity :self ${FOGC} :Value (Variables|Default|GetBaseFogDensity)))
+    (:"Is Not Valid")))`);
+
+  await writeFn(DRIVER, "UpdateBase", [["TimeOfDay", "float"]], `(fn UpdateBase (TimeOfDay)
+  ; Grundwerte zur Uhrzeit, ohne Wetter. Sonne: geht um 6 auf, steht um 12 senkrecht, geht um 18 unter; danach derselbe
+  ; Bogen als Mond (Mitternacht senkrecht). angle = Hoehe auf dem Bogen (0 Aufgang, 90 oben, 180 Untergang).
+  ; Nahe am Horizont wird das Licht ausgeblendet. Kinder (MGE) ueberschreiben diese Funktion.
+  (bind day (and (>= TimeOfDay 6.0) (< TimeOfDay 18.0)))
+  (bind angle (- (* (/ (- TimeOfDay 6.0) 24.0) 360.0) (select day 0.0 180.0)))
+  (CallFunction|ResetFog)
+  (Utilities|IsValid (Variables|Default|GetSunLight)
+    (:"Is Valid"
+      (Transformation|SetActorRotation :self (Variables|Default|GetSunLight)
+        :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch (- 0.0 angle) :Yaw (Variables|Ash|Tuning|GetSunYaw)))
+      (Rendering|Components|Light|SetIntensity :self ${SUNC}
+        :NewIntensity (* (select day (Variables|Ash|Tuning|GetDayIntensity) (Variables|Ash|Tuning|GetMoonIntensity))
+                         (Math|Float|Clamp(Float) (* (Math|Trig|Sin(Degrees) angle) 4.0) 0.0 1.0))))
+    (:"Is Not Valid")))`);
+
+  await writeFn(DRIVER, "AddFog", [["FogAdd", "float"]], `(fn AddFog (FogAdd)
+  (Utilities|IsValid (Variables|Default|GetFogActor)
+    (:"Is Valid"
+      (Rendering|Components|ExponentialHeightFog|SetFogDensity :self ${FOGC}
+        :Value (+ (Class|ExponentialHeightFogComponent|GetFogDensity :self ${FOGC}) FogAdd)))
+    (:"Is Not Valid")))`);
+
+  await writeFn(DRIVER, "ApplyWeatherOnTop", [["FogAdd", "float"], ["Overcast", "float"]], `(fn ApplyWeatherOnTop (FogAdd Overcast)
+  ; Wetter auf die Grundwerte: mehr Nebel, Bewoelkung daempft das Licht
+  (CallFunction|AddFog :FogAdd FogAdd)
+  (Utilities|IsValid (Variables|Default|GetSunLight)
+    (:"Is Valid"
+      (Rendering|Components|Light|SetIntensity :self ${SUNC}
+        :NewIntensity (* (Class|LightComponentBase|GetIntensity :self ${SUNC}) (- 1.0 (* Overcast (Variables|Ash|Tuning|GetOvercastSunLoss))))))
+    (:"Is Not Valid")))`);
+
+  await writeFn(DRIVER, "ApplySky", [["TimeOfDay", "float"], ["FogAdd", "float"], ["Overcast", "float"]], `(fn ApplySky (TimeOfDay FogAdd Overcast)
+  (CallFunction|UpdateBase :TimeOfDay TimeOfDay)
+  (CallFunction|ApplyWeatherOnTop :FogAdd FogAdd :Overcast Overcast))`);
+
+  {
+    const graph = { refPath: `${DRIVER}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (CallFunction|FindSkyActors))` });
+  }
+  await compile(DRIVER);
+}
+
 // ---------- 2) Wettermanager ----------
 // Ein Actor je Welt, vom BP_AshGameState auf dem Server erzeugt und an alle repliziert. Er hält die Spielzeit
 // (TimeOfDay 0–24, DayCount), die Jahreszeit und das Wetter. Die Uhr läuft auf jedem Rechner mit (flüssige Sonne), der
@@ -118,7 +213,12 @@ await compile(BFL_TEMP);
     ["SeasonNightTemps", "float", { container: "ARRAY", category: "Ash|Tuning" }],
     ["SeasonGrowth", "float", { container: "ARRAY", category: "Ash|Tuning" }],
     ["WeatherSecondsLeft", "float"], ["LastHour", "int"], ["SkipHours", "float"],
-    ["PickRoll", "float"], ["PickAcc", "float"], ["PickIndex", "int"]]);
+    ["PickRoll", "float"], ["PickAcc", "float"], ["PickIndex", "int"],
+    ["SaveVars", "string", { container: "ARRAY" }],
+    ["WeatherFogAdd", "float", { container: "ARRAY", category: "Ash|Tuning" }],
+    ["WeatherOvercast", "float", { container: "ARRAY", category: "Ash|Tuning" }],
+    ["VisualBlendSpeed", "float", { category: "Ash|Tuning" }],
+    ["SkyDriver", { class: DRIVER_C }], ["FogBlend", "float"], ["OvercastBlend", "float"]]);
   await ensureDispatcher(MANAGER, have, "OnHourPassed", [["Hour", "int"]]);
   await ensureDispatcher(MANAGER, have, "OnWeatherChanged", [["NewState", TAG]]);
   await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: false });
@@ -216,6 +316,24 @@ await compile(BFL_TEMP);
   (if (<= (Variables|Default|GetWeatherSecondsLeft) 0.0)
     (CallFunction|PickNextWeather)))`);
 
+  await writeFn(MANAGER, "FindSkyDriver", [], `(fn FindSkyDriver ()
+  (bind driver (Actor|GetActorOfClass :ActorClass "${DRIVER_C}"))
+  (Variables|Default|SetSkyDriver driver))`);
+
+  await writeFn(MANAGER, "UpdateVisuals", [["DeltaSeconds", "float"]], `(fn UpdateVisuals (DeltaSeconds)
+  ; Jeder Rechner, jedes Bild: Nebel und Bewoelkung weich zum Wert des aktuellen Wetters ueberblenden und dem
+  ; Himmels-Treiber der Karte geben. Ohne Treiber in der Karte passiert nichts (naechstes Bild erneut suchen).
+  (Variables|Default|SetFogBlend (Math|Interpolation|FInterpTo :Current (Variables|Default|GetFogBlend)
+    :Target ${lookup("WeatherStates", "WeatherState", "WeatherFogAdd")} :DeltaTime DeltaSeconds :InterpSpeed (Variables|Ash|Tuning|GetVisualBlendSpeed)))
+  (Variables|Default|SetOvercastBlend (Math|Interpolation|FInterpTo :Current (Variables|Default|GetOvercastBlend)
+    :Target ${lookup("WeatherStates", "WeatherState", "WeatherOvercast")} :DeltaTime DeltaSeconds :InterpSpeed (Variables|Ash|Tuning|GetVisualBlendSpeed)))
+  (Utilities|IsValid (Variables|Default|GetSkyDriver)
+    (:"Is Valid"
+      (Class|BPAshSkyDriver|ApplySky :self (Variables|Default|GetSkyDriver) :TimeOfDay (Variables|Default|GetTimeOfDay)
+        :FogAdd (Variables|Default|GetFogBlend) :Overcast (Variables|Default|GetOvercastBlend)))
+    (:"Is Not Valid"
+      (CallFunction|FindSkyDriver))))`);
+
   await writeFn(MANAGER, "ServerClockStep", [["DeltaSeconds", "float"]], `(fn ServerClockStep (DeltaSeconds)
   ; 24 Stunden in DayLengthMinutes Minuten Echtzeit. Erst den Tag zaehlen, dann die Uhr stellen (beides rechnet mit der
   ; alten Uhrzeit), dann Stunde und Wetter pruefen.
@@ -224,13 +342,48 @@ await compile(BFL_TEMP);
   (Variables|Default|SetTimeOfDay (Math|Float|%(Float) newTime 24.0))
   (Variables|Default|SetWeatherSecondsLeft (- (Variables|Default|GetWeatherSecondsLeft) DeltaSeconds))
   (CallFunction|CheckHour)
-  (CallFunction|CheckWeather))`);
+  (CallFunction|CheckWeather)
+  (CallFunction|UpdateVisuals :DeltaSeconds DeltaSeconds))`);
 
   await writeFn(MANAGER, "ClientClockStep", [["DeltaSeconds", "float"]], `(fn ClientClockStep (DeltaSeconds)
   ; Mitspieler: Uhr zwischen zwei Server-Meldungen weiterlaufen lassen (die Meldung ueberschreibt den Wert)
   (Variables|Default|SetTimeOfDay (Math|Float|%(Float)
     (+ (Variables|Default|GetTimeOfDay) (* DeltaSeconds (/ 24.0 (* (Math|Float|Max(Float) (Variables|Ash|Tuning|GetDayLengthMinutes) 0.1) 60.0))))
-    24.0)))`);
+    24.0))
+  (CallFunction|UpdateVisuals :DeltaSeconds DeltaSeconds))`);
+
+  // Speichern/Laden über ESRPG (Elternklasse BP_AshSaveActor, feste negative SaveID): Uhr, Tag, Wetter als Texte
+  // "Name_/_Wert". Das Wetter als Platz in der Liste WeatherStates (Blueprints können aus einem Namen keinen Tag machen).
+  await writeFn(MANAGER, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
+  (Utilities|Array|Clear (Variables|Default|GetSaveVars))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Float|FormatFloatVariabletoString "TimeOfDay" (Variables|Default|GetTimeOfDay)))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "DayCount" (Variables|Default|GetDayCount)))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "WeatherIndex"
+    (Utilities|Array|FindItem (Variables|Ash|Tuning|GetWeatherStates) (Variables|Default|GetWeatherState))))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Float|FormatFloatVariabletoString "WeatherSecondsLeft" (Variables|Default|GetWeatherSecondsLeft)))
+  (return (Variables|Default|GetSaveVars)))`);
+
+  await writeFn(MANAGER, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
+  ; Fehlt der Eintrag (alter Spielstand, neues Spiel), bleibt alles wie es ist. Immer "true": ein "false" meldet ESRPG
+  ; als Fehler in roter Schrift.
+  (bind (found data) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) SaveData (Variables|SaveSystem|GetSaveID)))
+  (if found
+    (bind (cls transform vars) (Utilities|Struct|BreakSTRSaveDataActor data))
+    (bind (okTime time) (SaveLibrary|Conversions|Float|GetFormattedVariableFloatValue vars "TimeOfDay"))
+    (bind (okDay day) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "DayCount"))
+    (bind (okWeather weather) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "WeatherIndex"))
+    (bind (okLeft left) (SaveLibrary|Conversions|Float|GetFormattedVariableFloatValue vars "WeatherSecondsLeft"))
+    (Variables|Default|SetTimeOfDay (select okTime time (Variables|Default|GetTimeOfDay)))
+    (Variables|Default|SetLastHour (Math|Float|Floor (Variables|Default|GetTimeOfDay)))
+    (Variables|Default|SetDayCount (select okDay day (Variables|Default|GetDayCount)))
+    (Variables|Default|SetWeatherState
+      (select (and okWeather (and (>= weather 0) (< weather (Utilities|Array|Length (Variables|Ash|Tuning|GetWeatherStates)))))
+        (Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetWeatherStates) (Math|Integer|Max(Integer) weather 0))
+        (Variables|Default|GetWeatherState)))
+    (Variables|Default|SetWeatherSecondsLeft (select okLeft left (Variables|Default|GetWeatherSecondsLeft)))
+    (return true)
+    (else
+      (return true))))`);
 
   await writeFn(MANAGER, "OnRep_WeatherState", [], `(fn OnRep_WeatherState ()
   ; laeuft auf jedem Rechner, wenn sich das Wetter aendert

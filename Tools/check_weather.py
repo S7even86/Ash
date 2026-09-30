@@ -8,6 +8,11 @@
 #   - Mitternacht: TimeOfDay springt auf 0 und DayCount zählt einen Tag weiter.
 #   - Wetter: SetWeather (Host) kommt beim Mitspieler an; GetTemperatureModifier = Wetter (Regen −6) + Nacht (22–6 Uhr, −8).
 #   - SkipToMorning: abends -> 6 Uhr am nächsten Tag (Tag +1), nach Mitternacht -> 6 Uhr am selben Tag; Rückgabe = Stunden.
+#   - Sichtbares (BP_AshSkyDriver in der Karte): Sonne steht mittags hoch und hell, morgens flach, um Mitternacht steht
+#     der Mond (schwach); bei Nebel steigt die Nebeldichte – in jeder Welt (Host und Mitspieler).
+#   - Speichern/Laden: SaveData_BPI in einen ESRPG-Spielstand, Uhr/Tag/Wetter verstellen, LoadData_BPI -> alte Werte.
+#     Der Manager hat eine feste negative SaveID (ESRPG zerstört Laufzeit-Actors mit SaveID >= 0 beim Laden und erzeugt
+#     sie neu). Play direkt in der Karte lädt und speichert nie – deshalb hier mit einem eigenen Spielstand-Objekt.
 # Der Test speichert nichts; die Werte gelten nur für die Play-Sitzung.
 import unreal
 
@@ -15,6 +20,7 @@ MAP = "/Game/Ash/Dev/Maps/L_AshTests"
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 GAMEMODE = "/Game/Ash/Core/BP_AshGameMode"
 GAMESTATE = "/Game/Ash/Core/BP_AshGameState"
+SESSION = "/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eal = unreal.EditorAssetLibrary
@@ -165,11 +171,75 @@ def skip(start, want_hours, day_plus):
 
 
 # Nach jedem Stellen der Uhr/des Wetters auf dem Host 2,5 s warten: der Manager meldet einmal je Sekunde an die Mitspieler
+def sky(w):
+    sun = unreal.GameplayStatics.get_actor_of_class(w, unreal.DirectionalLight)
+    fog = unreal.GameplayStatics.get_actor_of_class(w, unreal.ExponentialHeightFog)
+    return {"pitch": sun.get_actor_rotation().pitch if sun else None, "light": sun.light_component.intensity if sun else None,
+            "fog": fog.component.fog_density if fog else None}
+
+
+def sky_check(name, hour, pitch, bright):
+    """Sonne/Mond-Stand zur Uhrzeit: pitch = Neigung des Lichts (−90 = senkrecht von oben), bright = Tageslicht?"""
+    def f(_):
+        for i, w in enumerate(worlds()):
+            v = sky(w)
+            print(f"ASH-WEATHERCHECK Himmel {name} Welt {i + 1}: {v}")
+            if v["pitch"] is None or abs(v["pitch"] - pitch) > 3.0:
+                err(f"Welt {i + 1} {name}: Licht-Neigung {v['pitch']}, erwartet {pitch}")
+            elif bright and v["light"] < 2.0:
+                err(f"Welt {i + 1} {name}: Licht {v['light']}, erwartet Tageslicht (über 2)")
+            elif not bright and not (0.0 < v["light"] < 1.0):
+                err(f"Welt {i + 1} {name}: Licht {v['light']}, erwartet Mondlicht (zwischen 0 und 1)")
+        st["m"]["fog_" + name] = [sky(w)["fog"] for w in worlds()]
+    return f
+
+
+def fog_on(_):
+    host().call_method("SetWeather", (tag("Ash.Weather.Fog"),))
+
+
+def fog_check(_):
+    base = st["m"]["fog_Mittag"]
+    for i, w in enumerate(worlds()):
+        now = sky(w)["fog"]
+        print(f"ASH-WEATHERCHECK Nebel Welt {i + 1}: Dichte {base[i]} -> {now}")
+        if base[i] is None or now is None or now < base[i] + 0.02:
+            err(f"Welt {i + 1}: Nebeldichte {now} nach 8 s Nebel, vorher {base[i]} (erwartet mindestens +0.02)")
+    host().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+
+
+def save_load(_):
+    m = host()
+    save = unreal.GameplayStatics.create_save_game_object(unreal.load_asset(SESSION).generated_class())
+    ok_id, save_id = m.call_method("GetSaveID_BPI")
+    m.call_method("SetTimeOfDay", (17.25,))
+    m.call_method("SetWeather", (tag("Ash.Weather.Fog"),))
+    day = m.get_editor_property("DayCount")
+    saved = m.call_method("SaveData_BPI", (save,))
+    m.call_method("SkipToMorning")
+    m.call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+    loaded = m.call_method("LoadData_BPI", (save,))
+    now = read(worlds()[0])
+    print(f"ASH-WEATHERCHECK Speichern/Laden: SaveID {save_id}, gespeichert {saved}, geladen {loaded}, danach {now}")
+    if not ok_id or save_id >= 0:
+        err(f"SaveID {save_id} (ok={ok_id}), erwartet eine feste negative Nummer")
+    if not saved or not loaded:
+        err(f"SaveData_BPI={saved}, LoadData_BPI={loaded}, erwartet beide True")
+    if abs(now["time"] - 17.25) > 0.05 or now["day"] != day or now["weather"] != "Ash.Weather.Fog":
+        err(f"nach dem Laden {now}, erwartet 17.25 Uhr, Tag {day}, Ash.Weather.Fog")
+    m.call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+
+
 STEPS = [(12, classes), (12.5, set_time(10.0)), (15, snap("clock0")), (21, snap("clock1")), (21.1, clock),
          (21.5, set_time(23.995)), (21.6, snap("mid0")), (25, snap("mid1")), (25.1, midnight),
          (25.5, rain), (28, rain_check), (28.5, clear_check),
          (29, skip(23.0, 7.0, 1)), (29.5, skip(2.0, 4.0, 0)),
-         (30, None)]
+         (30, save_load),
+         (30.5, set_time(12.0)), (33, sky_check("Mittag", 12.0, -90.0, True)),
+         (33.5, set_time(7.0)), (36, sky_check("Morgen", 7.0, -15.0, True)),
+         (36.5, set_time(0.0)), (39, sky_check("Mitternacht", 0.0, -90.0, False)),
+         (39.5, set_time(12.0)), (39.6, fog_on), (48, fog_check),
+         (48.5, None)]
 
 
 def verdict():
