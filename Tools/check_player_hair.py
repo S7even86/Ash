@@ -3,7 +3,8 @@
 #   1. Gesicht: Die groben Stufen (head_LOD3, head_LOD57) tragen die Haut der Stufe 0 (head_LOD1). Epic malt ab Original-LOD2
 #      die Frisur in die Haut (für Haar-Karten/Helm); wir zeigen auf allen Stufen echte Haare -> sonst doppelte Haare.
 #   2. Haare tragen die Creator-Materialien aus Epics BP_MH_Ash_M (MI_WI_*).
-#   3. LOD-Synchronisierung: Haar-Zuordnung (1,1,1,1) – echte Haare auf allen Stufen (Karten/Helm wirkten anders).
+#   3. LOD-Synchronisierung: Haar-Zuordnung (1,1,1,1) – echte Haare auf allen Stufen (Karten/Helm wirkten anders);
+#      keine Figur auf eine Stufe festgehalten (ForcedLOD -1 = Automatik).
 # Ergebnis im Log: "ASH-HAIRCHECK PASSED" oder "ASH-HAIRCHECK FAILED: ..." (Befund Test Woche 3, 30.09.)
 import unreal
 
@@ -43,6 +44,8 @@ def check(ch):
         bad = [str(k) for k, v in sync.custom_lod_mapping.items() if tuple(v.mapping) != (1, 1, 1, 1)]
         if bad:
             errs.append(f"Zuordnung falsch: {bad}")
+        if sync.forced_lod != -1:  # keine festgehaltene Stufe mehr (verdeckte die Ursache, entfernt 30.09.)
+            errs.append(f"ForcedLOD={sync.forced_lod} (lokal: {ch.is_locally_controlled()})")
     return errs
 
 
