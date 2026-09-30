@@ -740,9 +740,10 @@ Ob Bewohner dauerhaft sterben können, ist noch offen.
 
 # 18. Bauen außerhalb der Siedlung
 
-- grundsätzlich frei möglich
+- Bauen geht nur im Bereich einer eigenen **Flagge/Fahne** (Landanspruch; ersetzt das Claim-Totem aus ESRPG; Entscheidung 30.09.2026)
 - Gelände und Besitzrechte setzen Grenzen
-- Wildnis ist frei bebaubar
+- in der Wildnis darf die Flagge frei gesetzt werden
+- Ausnahme: **Schlafrolle und Lagerfeuer** gehen überall, auch ohne Flagge
 - bewohnte/kontrollierte Gebiete benötigen Erlaubnis oder Besitzrecht
 
 In Städten/Dörfern können Häuser und Grundstücke gekauft werden.

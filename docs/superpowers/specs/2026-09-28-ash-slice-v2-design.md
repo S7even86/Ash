@@ -153,7 +153,7 @@ Inventar/Hotbar/Ausrüstung (Gewicht + Slots, kein Volumen) · Crafting mit Stat
 - Tiere: Wolf, Hirsch/Wildschwein (Animal Variety Pack, 5.5 → migrieren); Hühner aus ESRPG für das Dorf.
 - Gegner: Bandit Nahkampf, Bandit Bogen, Banditenführer (ESRPG `BT_Human`, Meshes aus Fantasy Characters Pack/MetaHuman); Skelett-Wache (Skeleton Knight Modular, klein), Jagdtier (Quadruped Fantasy Creatures); **General** = großer Skeleton Knight, 2 Phasen (50 % HP: Rüstung bricht, Waffe wechselt), spricht einen Satz vor dem Kampf. Spawn-Bedingungen nach Tageszeit (Wölfe nachts in Rudeln zu 2).
 - NPCs: Händler, Wirt (Gerüchte), Heiler (Verbände), Auftraggeber (verschwindet nach Schritt 1). Feste Plätze, kein Tagesablauf.
-- Bauen: ESRPG-Holzset (Fundament, Wand, Tür, Dach, Treppe, Zaun) mit realistischen Materialien, Kiste, Bett, Lagerfeuer; frei in der Wildnis, Sperrzone im Dorf. Keine Statik, kein Terraforming (P2 prüfen).
+- Bauen: ESRPG-Holzset (Fundament, Wand, Tür, Dach, Treppe, Zaun) mit realistischen Materialien, Kiste, Bett, Lagerfeuer; Bauen nur im Bereich einer **Flagge** (umgebautes ESRPG-Totem `BP_Building_Totem`/`BPI_Ownership`, Entscheidung 30.09.), die in der Wildnis frei gesetzt werden darf; Schlafrolle und Lagerfeuer gehen überall ohne Flagge; Sperrzone im Dorf (dort keine Flagge). Keine Statik, kein Terraforming (P2 prüfen).
 
 ### 4.5 Datenfluss
 - ESRPG-Tabellen (`DT_Items`, `DT_Blueprints`, `DT_CraftingLists`, `DT_Skills`, `DT_Abilities`, `DT_Dialogues`, `DT_DialogueReplies`, `DT_Quests`, `DT_SpawnSettings`, `DT_StanceCameraSettings`, `DT_Attributes`) + neue `DT_Ash*` (`Temperature`, `Weather`, `CombatTuning`, `Skills`, `ItemExt`, `GameplayTags`). Primary Data Assets für wenige, reiche Objekte: `DA_AshRegion`, `DA_AshSeal`, `DA_AshRace`, `DA_AshGeneral`.
@@ -209,7 +209,7 @@ Alle Namen sind Platzhalter (V1 §48).
 | 5 | Überleben-Content: Ressourcen, Zerlegen, Rezepte, Stationen, Kleidung mit Isolation, Schlafrolle | 1 | 2 | Sammeln, Herstellen |
 | 6 | Wettermanager (Tag/Nacht, klar/Regen/Nebel, Jahreszeit-Variable), Temperatur, Müdigkeit, Schlafen überspringt Zeit, Lagerfeuer | 5 | 2 | Nachts kalt, Regen |
 | 7 | Kampf: Dodge, Parry, Ausdauer, Tuning; 4 Waffen; Banditen (3 Typen) + Wolf mit KI; Grab-Regel | 3 | 3 | Kämpfen, sterben, Grab holen |
-| 8 | Bauen (ESRPG-Set, Dorf-Sperrzone), Speicher-Sperre, Koop-Laden-Fix | 1 | 1 | **Zwischenstand „Spielschleife“** (20 min Koop) |
+| 8 | Bauen (ESRPG-Set, Flagge statt Totem, Dorf-Sperrzone), Speicher-Sperre, Koop-Laden-Fix | 1 | 1 | **Zwischenstand „Spielschleife“** (20 min Koop) |
 | 9 | Fertigkeiten durch Nutzung (4 Fertigkeiten, Vorteile, UI) | 4, 7 | 2 | Besser werden durch Tun |
 | 10 | Weltzustand, Siegel, Mana-Sicht, Heilung mit Welt-Mana, Aufmerksamkeit | 4, 6 | 3 | Siegel erwacht |
 | 11 | Ruine (Level Instance, Data Layers), Skelett-Wache, Jagdtier, General mit 2 Phasen | 7, 10 | 3 | Boss besiegbar |
