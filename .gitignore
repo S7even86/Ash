@@ -28,15 +28,10 @@ Ash/Content/__ExternalObjects__/Vendor/MedievalGameEnvironment/
 # Hersteller-Dokumentationen (PDF) bleiben lokal, nicht weiterverbreiten
 docs/*.pdf
 
-# Fab-Pakete (Ladeliste Paket 5, 30.09.): nicht versionieren. Liegen vorerst im Content-Wurzelordner,
-# ziehen in Task 5 nach Content/Vendor/<Paket>/ um (dann greift die Vendor-Regel darunter).
-Ash/Content/BasicPickaxe/
-Ash/Content/CraftResourcesIcons/
-Ash/Content/FantasyInterior01/
-Ash/Content/Food_Pack_01/
-Ash/Content/MAEOakForest/
-Ash/Content/ModularLostRuinKit/
-Ash/Content/PN_WildBerries/
-Ash/Content/Weapon_Pack/
-Ash/MAEOakForest.png/
+# Fab-Pakete (Ladeliste Paket 5, 30.09.): nicht versionieren. Liegen seit 30.09. unter Content/Vendor/<Paket>/
+# (BasicPickaxe, CraftResourcesIcons, FantasyInterior01, Food_Pack_01, MAEOakForest, ModularLostRuinKit,
+# PN_WildBerries, Weapon_Pack); alles unter Vendor/ ist aus der Fab-Bibliothek wiederherstellbar.
 Ash/Content/Vendor/
+Ash/Content/__ExternalActors__/Vendor/
+Ash/Content/__ExternalObjects__/Vendor/
+Ash/MAEOakForest.png

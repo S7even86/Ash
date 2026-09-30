@@ -63,3 +63,9 @@ Offen für die ausführende Sitzung (Task 5, Schritt 0):
 4. Launcher-Befund: „Zum Projekt hinzufügen“ listet Ash nur, wenn `CreatedProjectPaths=G:/Game` in `%LOCALAPPDATA%\EpicGamesLauncher\Saved\Config\WindowsEditor\GameUserSettings.ini` steht (oder über das Fab-Fenster im Editor).
 5. `Ash/MAEOakForest.png` (Paket-Vorschaubild im Projektordner) kann gelöscht werden.
 6. Eintrag in `docs/asset-inventory.md` §9 (Paket, Version, Ordner).
+
+## 6. Stand 2026-09-30, später: Umzug nach `Vendor/` erledigt
+
+- Alle 8 Ordner liegen unter `Ash/Content/Vendor/<Ordner>/` (Datei-Umzug bei geschlossenem Editor, 8 `[CoreRedirects]`-Zeilen in `DefaultEngine.ini`, wie beim MGE-Umzug; kein Editor-Rename nötig, weil noch nichts im Projekt auf die Pakete verwies). Prüfung `Tools/check_vendor_packs.py`: **VENDOR CHECK PASSED** (Asset-Zahlen je Paket, nichts mehr unter den alten Pfaden, Stichprobe Blueprints + Meshes lädt mit Materialien). Food Pack hat 347 Assets (die 348. Datei ist ein leerer Hersteller-Redirector).
+- Erledigt aus §5: Punkt 1 (Umzug), Punkt 6 (Inventar, Abschnitt „Fab-Pakete im Projekt“). `Ash/MAEOakForest.png` ist per `.gitignore` ausgeblendet (Löschen: S7even).
+- Weiter offen: Punkt 2/3 (Textur-Obergrenzen, Nanite/LODs, Kollision – jeweils beim ersten Einsatz eines Meshes), Mesh-Tausch in den Ernte-Blueprints (Eiche, Beeren), Icons, Schlafrolle, Spitzhacke.

@@ -264,3 +264,21 @@ Lizenztypen laut Fab: **Personal / Professional / UE Marketplace License** = kom
 **❌ Nicht in der Bibliothek → nicht verwenden, vor Release ersetzen (falls als Platzhalter genutzt):** alle WeTransfer-Sets (Essential Sword & Shield, Bow Mocap, Traversal, Demon, Zombie, FPP Melee, Brutal Axe Shield, Resource Gathering Anims), AdventureAnimset, OpenWorldAnimset/Locomotion, MocapCMU, MovementAnimsetPro, SwordAnimsetPro, Two Sword AnimSet, Brushify, Hairstyles Pack Female, sA Megapack, Scavengers Loot Pack, Modular medieval asset pack, Village Houses Modular Pack, Leaf Tree Forest Biome, Advanced Fishing Template, Character Wound System, Creature Devourer / 56 Creature Anims / Ripper Dog, Animal_pack_ultra, Synty-Pakete, Hyper-Pakete (Mineable Rocks, Equipment Manager …), die ~15 Prop-Packs aus `0_Import/Ship` (Tavern, Torture, Wooden Beams, Carts, Buckets, Ropes, Lanterns, Boats, Medieval Weapons), `Content/Armor` (Tutorial), RPG System AIO, SGK V2, Hyper Combat, Modern RPG Bundle.
 
 **Neu seit dem Launcher-Cache (heute bezogen, „Personal“):** ca. 100 Gratis-Titel vom 28.09., darunter Game Animation Sample, MetaHuman Crowd Sample, Zombie Animation Pack: Standard, Viking Village, ElderBoom Hollow Medieval Village, Megaplants (European Beech/Aspen/Spindle/Hornbeam, English Oak, Huckleberry Oak), MHC Groom „Nomad Wave Undercut“, Deadly Creatures SFX, Dark Fantasy Bundle 01 (CC-BY), Gothic props (CC-BY), Fantasy Music Collection FREE (CC-BY). Vor Nutzung Engine-Version im Launcher prüfen.
+
+### Fab-Pakete im Projekt (Stand 30.09., `Ash/Content/Vendor/`, nicht versioniert)
+
+Wiederherstellung: im Epic Launcher bzw. Fab-Fenster „Add to Project“ → Ordner aus dem Content-Wurzelordner nach `Content/Vendor/<Ordner>/` schieben (Editor zu); die `[CoreRedirects]` in `Ash/Config/DefaultEngine.ini` biegen die alten Pfade um. Prüfung: `Tools/check_vendor_packs.py` („VENDOR CHECK PASSED“). Danach `Tools/fix_vendor_collision.py` (MGE) erneut ausführen.
+
+| Paket (Fab) | Ordner unter `Vendor/` | Fab-Version | Assets | Größe | Lizenz |
+|---|---|---|---|---|---|
+| Medieval Game Environment | `MedievalGameEnvironment/` | 5.3 | – | 17 GB | ✅ |
+| Free Fantasy Weapon Sample Pack | `Weapon_Pack/` | 5.8 | 155 | 1,2 GB | ✅ |
+| MAE Oak Forest | `MAEOakForest/` | 5.7 | 482 | 4,5 GB | ✅ |
+| Temperate Vegetation: Wild Berries | `PN_WildBerries/` | 5.4 | 153 | 635 MB | ✅ |
+| Modular Lost Ruins Kit | `ModularLostRuinKit/` | 5.8 | 356 | 1,4 GB | ✅ |
+| Food Pack 01 | `Food_Pack_01/` | 5.3 | 347 | 885 MB | ✅ |
+| Craft Resources Icons | `CraftResourcesIcons/` | 5.4 | 432 | 83 MB | ✅ |
+| Fantasy Interior Environment | `FantasyInterior01/` | 5.8 | 852 | 3,4 GB | ✅ |
+| Basic Pickaxe | `BasicPickaxe/` | ? | 7 | 11 MB | „Personal“ → Release-Liste |
+
+Hersteller-Eigenheiten (kein Fehler des Umzugs): MAE-Wind-Symbole (`BP/Wind/Geometry/Icon_*`) ohne Material (Verweis auf nicht mitgelieferten Pfad); Food Pack enthält einen leeren Redirector `Materials/T_Food_Veg_Corn_01`; einzelne Materialien nennen Fremdpfade (`Ranger_Weapon_Pack`, `MAEPineForest`, `FoodItems`).
