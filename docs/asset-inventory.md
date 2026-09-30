@@ -11,7 +11,7 @@ Für den Steam-Verkauf muss **jedes** Asset über das eigene Konto lizenziert se
 |---|---|---|
 | Datei `UNITYUNREAL.COM - get more!.url` im Archiv → typisches Zeichen einer Raubkopie-Quelle | `E:\wetransfer_animations-zip_2024-01-09_2209.zip` (Sword & Shield, Bow Mocap, Traversal, Demon, Zombie, FPP Melee, Brutal Axe Shield, Resource Gathering) | ❓ Besitz über Fab-Bibliothek bestätigen |
 | Keine Lizenz-/Readme-Dateien | Brushify, ProceduralBiomes, Animal_pack_ultra, AdventureAnimset, OpenWorldAnimset/Locomotion, MocapCMU, Food_Pack_01, VFX-Packs (M5VFX, Realistic Starter VFX, sA_Megapack), AS-Studios-Importe | ❓ mit Fab-Bibliothek abgleichen |
-| UMSP enthält Synty-Studios-Assets (Credits) | UMSP V5/V6 | ❓ Dreamrise- + Synty-Lizenz prüfen |
+| UMSP enthält Synty-Studios-Assets (Credits) | UMSP V5/V6 | ✅ UMSP von S7even gekauft (bestätigt 30.09.2026); Synty-Meshes vor Nutzung einzeln prüfen (das Wettersystem enthält keine Meshes) |
 | MetaHumans nur innerhalb Unreal Engine nutzbar | `G:\Fresh\...\MetaHumans` | ✅ ok für UE-Spiel |
 | AdvancedSessions: MIT-Lizenz | diverse Kopien | ✅ ok |
 
