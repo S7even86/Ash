@@ -14,6 +14,8 @@
 #   - Schlafen: ein Spieler allein überspringt die Nacht nicht; schlafen alle, ist es 6 Uhr am nächsten Tag, alle sind
 #     wach, Bett erholt voll, Schlafrolle 30 %. Am Tag wird keine Zeit übersprungen. E an der Schlafrolle legt schlafen,
 #     Bewegen weckt auf.
+#   - Konsole (Tests von Hand, Fenster des Hosts): "ke * ForceFatigue 85" und "ke * ForceBodyTemperature 20" wirken auf
+#     alle Figuren.
 #   - Ohne Wettermanager: keine Fehler, Basis 15 °C, Warnung "Ash: no weather manager" genau einmal.
 # Der Test speichert nichts. Nicht geprüft: Kleidung (Isolation) – dafür braucht die Figur Ausrüstung aus dem Inventar.
 import unreal
@@ -271,6 +273,22 @@ def shelter_check(_):
     ch.set_actor_location(unreal.Vector(300.0, -900.0, 100.0), False, True)
 
 
+def console(_):
+    w = worlds()[0]
+    unreal.SystemLibrary.execute_console_command(w, "ke * ForceFatigue 85")
+    unreal.SystemLibrary.execute_console_command(w, "ke * ForceBodyTemperature 20")
+
+
+def console_check(_):
+    tired = [fat(c).get_editor_property("Fatigue") for c in all_chars()]
+    body = [temp(c).get_editor_property("BodyTemperature") for c in all_chars()]
+    print(f"ASH-SURVIVALCHECK Konsole: Müdigkeit {tired}, Körper {body}")
+    if any(abs(v - 85.0) > 0.01 for v in tired) or any(abs(v - 20.0) > 1.5 for v in body):
+        err(f"Konsole: Müdigkeit {tired}, Körper {body}; erwartet überall 85 und ca. 20 (die Temperatur läuft sofort weiter)")
+    for c in all_chars():
+        fat(c).call_method("ForceFatigue", (10.0,))
+
+
 def no_manager(_):
     manager().destroy_actor()
     temp(host_char()).call_method("ForceBodyTemperature", (50.0,))
@@ -438,6 +456,7 @@ STEPS = [(12, start), (19, day_check), (19.2, hud_check),
          (41, fatigue_start), (43.5, fatigue_hour), (47, fatigue_hour_check), (50, exhausted_check), (53, rested_check),
          (53.5, night_one_sleeps), (56.5, one_sleeps_check), (60, all_sleep_check),
          (60.5, day_sleep), (63.5, day_sleep_check), (65, bed_interact), (67, bed_check), (69, moved_check),
+         (69.3, console), (69.45, console_check),
          (69.5, no_manager), (73.5, no_manager_check),
          (74, None)]
 

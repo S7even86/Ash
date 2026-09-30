@@ -1,0 +1,106 @@
+# Test Woche 6 – Wetter, Temperatur, Müdigkeit, Schlafen (Paket 6)
+
+Stand: 30.09.2026 · Tester: S7even · Karten: `L_AshTests` (Testkarte), `L_AshValley` · Abhaken auf der Seite [Ash Testlauf Woche 6](https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf) (privat)
+
+## Vorbereitung
+
+- Karte **`L_AshTests`** (Content Browser: `Ash › Dev › Maps`) doppelklicken. Play-Menü (drei Punkte neben ▶): **Number of Players = 2**, **Net Mode → Play As Listen Server**, dann ▶. Beim Schließen des Editors **„Don't Save“**.
+- **Anzeige oben rechts:** „Tag 1, 8:05 – klar“, „Temperatur 46“, „Müdigkeit 0“. Eine Spielstunde dauert 100 Sekunden (ein Tag 40 Minuten).
+- **Neu auf der Karte** (links vom Start): Schlafrolle (Teppich) und Bett. Rechts vom Start: dunkle Platte = Testdach, darunter ein Lagerfeuer. Das zweite Lagerfeuer steht frei in Reihe 2. Holz liegt in der Kiste „Material“.
+- **Konsole:** im Fenster des Hosts (das Fenster im Editor) die Taste **^** drücken, Befehl eintippen, Enter. Tut sich nichts, war es das Fenster des Mitspielers.
+
+| Befehl | Wirkung |
+|---|---|
+| `ke * SetTimeOfDay 22` | Uhr stellen (0 bis 24, z. B. 5.5 = 5:30) |
+| `ke * SetWeatherIndex 2` | Wetter: 0 klar, 1 Nebel, 2 Regen |
+| `ke * ForceBodyTemperature 20` | Körpertemperatur aller Figuren setzen |
+| `ke * ForceFatigue 85` | Müdigkeit aller Figuren setzen |
+
+## Uhr und Himmel (Testkarte, beide Fenster)
+
+- [ ] **u1** Anzeige oben rechts in beiden Fenstern; die Minuten laufen.
+- [ ] **u2** Sonnenuntergang: `ke * SetTimeOfDay 17.5` – nach ca. 50 Sekunden (18 Uhr) geht die Sonne unter, danach Mondlicht.
+- [ ] **u3** Sonnenaufgang: `ke * SetTimeOfDay 5.5` – nach ca. 50 Sekunden (6 Uhr) wird es hell.
+- [ ] **u4** Mitternacht zählt den Tag weiter: `ke * SetTimeOfDay 23.95` – kurz darauf „Tag 2, 0:00“.
+
+## Wetter (Wechsel dauert ca. 10 Sekunden)
+
+- [ ] **w1** Nebel: `ke * SetWeatherIndex 1` – Anzeige „Nebel“, Sicht deutlich diesiger, in beiden Fenstern.
+- [ ] **w2** Regen: `ke * SetWeatherIndex 2` – Anzeige „Regen“, Licht trüber, leichter Dunst (Tropfen gibt es noch nicht, siehe „Bekannt“).
+- [ ] **w3** Klar: `ke * SetWeatherIndex 0` – Dunst verschwindet.
+
+## Temperatur (50 = neutral, unter 30 kalt, unter 15 frierend, 1 Punkt je Sekunde)
+
+- [ ] **t1** Herbsttag ohne Kleidung (12 Uhr, klar): pendelt sich bei 46 ein.
+- [ ] **t2** Kalt in der Regennacht (`SetTimeOfDay 23`, `SetWeatherIndex 2`): unter 30 „– kalt“, Symbol „Unterkühlt“ oben links, Figur langsamer (kein Sprinten).
+- [ ] **t3** Frierend (warten oder `ForceBodyTemperature 17`): unter 15 „– frierend“, Symbol „Frierend“, Leben −1 je Sekunde.
+- [ ] **t4** Wieder warm (12 Uhr, klar): über 15 endet „Frierend“, über 30 endet „Unterkühlt“, Tempo normal.
+- [ ] **t5** Lagerfeuer wärmt: Holz hinein, anzünden, daneben stellen: bis +25 Punkte; 6 Meter weg keine Wirkung.
+- [ ] **t6** Dach schützt: unter der dunklen Platte +10 Punkte.
+- [ ] **t7** Kleidung wärmt (optional): je Teil die halbe Isolation (Leinen +2,5, Leder +5, Wolle +7,5). *Nicht automatisch geprüft.*
+- [ ] **t8** Spieler 2 sieht an seiner Figur denselben Ablauf (Zustand, Symbole).
+
+## Lagerfeuer im Regen (Prüfung alle 10 Sekunden)
+
+- [ ] **f1** Regen löscht das freie Feuer spätestens nach 10 Sekunden.
+- [ ] **f2** Das Feuer unter dem Testdach brennt im Regen weiter.
+
+## Müdigkeit (+4 je Spielstunde)
+
+- [ ] **m1** Steigt nach jeder vollen Spielstunde um 4 (schneller: `SetTimeOfDay 9.98`).
+- [ ] **m2** Erschöpft (`ForceFatigue 85`): Symbol „Erschöpft“, Ausdauer-Balken nur noch bis 70.
+- [ ] **m3** Wieder erholt (`ForceFatigue 50`): Symbol weg, Ausdauer bis 100.
+
+## Schlafen (Schlafrolle und Bett links vom Start)
+
+- [ ] **s1** Schlafrolle: „[E] Schlafen“, E: Figur legt sich hin und bleibt liegen.
+- [ ] **s2** Aufstehen durch Bewegen (W, A, S, D) – **in beiden Fenstern** testen.
+- [ ] **s3** Bett: erst „[E] Bett nehmen“, danach „[E] Schlafen“.
+- [ ] **s4** Einer schläft (22 Uhr): die Uhr läuft normal weiter.
+- [ ] **s5** Alle schlafen: sofort „Tag +1, 6:00“, beide stehen auf.
+- [ ] **s6** Schlaf erholt (vorher `ForceFatigue 100`): im Bett 0, auf der Schlafrolle ca. 28.
+- [ ] **s7** Am Tag (12 Uhr) kein Zeitsprung.
+- [ ] **s8** Spieler 2 ist weg (Fenster 2 schließen), Host schläft nachts allein: nach höchstens 2 Sekunden 6:00.
+
+## Im Tal (`L_AshValley`)
+
+- [ ] **v1** Anzeige und Uhr im Tal (2 Spieler).
+- [ ] **v2** Tag und Nacht mit dem Himmel des Dorfes (`SetTimeOfDay 19`, `23`, `6`), in beiden Fenstern gleich.
+- [ ] **v3** Nebel im Tal (`SetWeatherIndex 1`).
+- [ ] **v4** Speichern behält Uhr und Tag: 1 Spieler über `Demo_Menu` (EasySurvivalRPG › Maps), Play Standalone, Neues Spiel; im Tal `ke * SetTimeOfDay 15`, Esc → Speichern, Play beenden, neu starten, Laden: wieder ca. 15 Uhr, derselbe Tag.
+
+## Bekannt, kein Fehler
+
+- **Regen ohne Tropfen:** Im Projekt gibt es keinen Regen-Effekt (das im Plan genannte `NS_Rain` aus „ProceduralBiomes“ ist nicht geladen). Regen wirkt (Temperatur −6, löscht Feuer) und zeigt sich über Anzeige, Bewölkung und Dunst.
+- **Hinlegen an Ort und Stelle:** Die Figur legt sich dort hin, wo sie steht (ESRPG-Schlaf-Animation), nicht auf das Bett.
+- **Bett freigeben:** E am eigenen Bett heißt jetzt „Schlafen“; freigeben geht nur noch durch Abbauen (Holzhammer).
+- **Körpertemperatur und Müdigkeit werden nicht gespeichert** (nach dem Laden 50 und 0) → Paket 8. Uhrzeit, Tag und Wetter werden gespeichert.
+- **Symbole** für „Unterkühlt“, „Frierend“, „Erschöpft“ sind ESRPG-Platzhalter.
+- **Anzeige** bleibt sichtbar, wenn ESRPG-Menüs offen sind.
+
+## Automatische Prüfungen (Claude, 30.09.)
+
+Aufruf: `Tools/run_check.sh <Skript> <Kennung>` (Editor offen, 2 Fenster).
+
+| Prüfung | Inhalt | Ergebnis |
+|---|---|---|
+| `Tools/check_temperature.py` | Formel der Körpertemperatur, 7 Fälle inkl. Grenzen | PASSED |
+| `Tools/check_weather.py` | Spielklassen, Uhr auf Host und Mitspieler, Mitternacht, Wetter, SkipToMorning, Speichern/Laden-Rundlauf, ESRPG-Speicherlauf, Konsole, Sonne/Mond/Nebel | PASSED |
+| `Tools/check_survival.py` | Temperatur-Zustände und Effekte, Lagerfeuer, Dach, Regen aufs Feuer, Anzeige, Müdigkeit, Erschöpft, Schlafen (einer/alle/Tag), Schlafrolle + Aufstehen (Host), Konsole, Karte ohne Wettermanager | PASSED |
+| `Tools/check_valley_sky.py` | Tal: MGE-Tageszeit folgt der Spieluhr, Nacht, Nebel | PASSED |
+| `Tools/check_first_person.py` | Ich-Sicht (Rückfall-Prüfung nach den neuen Bauteilen an der Figur) | PASSED |
+
+Nicht automatisch geprüft: Aufstehen im Fenster des Mitspielers, Kleidung (Isolation), Laden über das Hauptmenü, abgemeldeter Mitspieler (s8), Optik.
+
+## Abweichungen vom Plan (Begründung im Ledger)
+
+- Zustände als GameplayTags (`Ash.Weather.*`, `Ash.Season.*`, `Ash.Temperature.*`) statt Enums; Stellwerte als Variablen (Quelle `Tools/setup_paket6.py`) statt eigener Tabellen – Enums/Structs lassen sich per Skript nicht füllen.
+- Sichtbares über einen eigenen Actor je Karte (`BP_AshSkyDriver`, im Tal `BP_AshSkyDriver_MGE`) statt direkt im Wettermanager – kein Verweis auf Hersteller-Inhalte im Kern.
+- Speichern über `BP_AshSaveActor` (Kopie des kleinsten ESRPG-Actors mit `BPI_SaveData`) mit fester SaveID.
+- Wärmequelle = jedes brennende ESRPG-Lagerfeuer; keine Kindklasse `BP_AshCampfire`, keine Schnittstelle `BPI_AshHeatSource`.
+- ESRPG hat kein Schlafen im Bett → eigenes Schlafen (`AC_AshFatigue`, `BP_AshBed`, Schlafrolle), Aufstehen durch Bewegen.
+- Prüfungen als Python-Skripte statt Functional-Test-Blueprints.
+
+## Befunde
+
+*(werden nach dem Test eingetragen)*
