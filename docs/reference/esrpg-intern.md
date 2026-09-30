@@ -1,0 +1,101 @@
+# ESRPG von innen – Befunde aus den Blueprints (nur gelesen)
+
+Stand: 30.09.2026 (Paket 6). Quelle: Blueprint-Graphen und Tabellen von Easy Survival RPG V5 im Projekt, gelesen über die Blueprint-DSL. Nichts davon wurde geändert. „Abgeleitet“ = aus den Graphen gefolgert, nicht im Spiel geprüft.
+
+## 1. Speichern und Laden
+
+### Schnittstelle `BPI_SaveData` (7 Funktionen)
+
+```
+GetSaveID_BPI()                      -> (Success: bool, SaveID: int)
+SetSaveID_BPI(SaveID: int)           -> (Success: bool)
+SaveData_BPI(SaveData: SaveGame)     -> (Success: bool)
+LoadData_BPI(SaveData: SaveGame)     -> (Success: bool)
+GetFormattedVariables_BPI()          -> (FormattedVariables: Array<String>)
+DoesIgnoreSaveLoad_BPI()             -> (Result: bool)
+GetComponentSaveID_BPI()             -> (Success: bool, ComponentSaveID: int)
+```
+
+Liefert `GetSaveID_BPI`, `SetSaveID_BPI`, `SaveData_BPI` oder `LoadData_BPI` `Success = false`, druckt ESRPG eine rote Fehlermeldung; ein Actor ohne `GetSaveID_BPI` wird übersprungen.
+
+### Actors in der Welt
+
+- **Speichern** (`BP_GameInstance.SaveLevelData`): alle Actors mit `BPI_SaveData` (`BP_SaveLibrary.FindAllSaveActors`), außer `DoesIgnoreSaveLoad_BPI = true`. SaveID ≥ 0 bekommt bei jedem Speichern eine neue Nummer, SaveID < 0 behält seine. Danach `SaveData_BPI` an jedem Actor.
+- **SaveIDs:** In der Karte platzierte Actors haben feste negative Nummern (−1, −2, … von `BP_LevelUpdater.TryToSetUniqueSaveID`). Zur Laufzeit erzeugte Actors behalten 0 = „Laufzeit-Actor“.
+- **Laden** (`BP_GameInstance.LoadLevelData`): Jeder vorhandene Actor mit SaveID ≥ 0 wird **zerstört** und aus `STR_SaveData_Actor.Class`/`.Transform` **neu erzeugt**. Actors mit SaveID < 0 bleiben und bekommen nur Daten. Zuletzt `LoadData_BPI` an allen.
+- **Folge:** Ein Einzel-Actor mit SaveID 0 (z. B. ein vom GameState erzeugter Manager) würde beim Laden zerstört und neu erzeugt. Mit fester negativer SaveID bekommt er nur Daten.
+- **Zeitpunkt:** `BP_PlayerController.BeginPlay` wartet 1,0 s, dann `InitGameForPlayer_Client` → (Host/Einzelspieler) `InitGameForHost_Server` → `TryToLoadCurrentGameSave_BPI` → `LoadLevelFromGameSave`. Geladen wird also ca. 1 s nach dem BeginPlay des GameState. Dedizierter Server: nicht geprüft.
+- **Play direkt in der Karte** (ohne Hauptmenü → Neues Spiel/Laden): `IsGameStarted_BPI` ist falsch, es wird **nie geladen und nie gespeichert** (`CurrentGameSave` ungültig).
+- **Freie Daten je Actor:** `STR_SaveData_Actor { Class, Transform, FormattedVariables: Array<String> }` über `BPI_GameSave.SetActorSaveData_BPI(SaveID, SaveData)` / `GetActorSaveData_BPI(SaveID) -> (Success, SaveData)`. Einträge sind Texte `"Name_/_Wert"`. Helfer in `BP_SaveLibrary`: `FormatFloatVariableToString(VariableName, Value)`, `FormatIntegerVariableToString`, `FormatNameVariableToString`, `GetFormattedVariableFloatValue(FormattedVariables, VariableName) -> (Success, Value)` und die Integer-/Name-Fassungen. Vorbild: `BP_SpawnPoint`; kleinstes Gerüst: `BP_DiggingActor_Base`.
+- **Fallen:** Actor-Daten liegen je Karte (`LevelsData[LevelName]`) – ein Kartenwechsel nimmt sie nicht mit. Gespeichert wird nur auf dem Server bzw. im Einzelspiel. Ein Actor, der beim Speichern fehlt, verliert seinen Eintrag.
+
+### Spieler
+
+- Hunger/Durst stehen in `STR_SaveData_PlayerCharacter` (`BP_Character_Player.GetCharacterSaveData_BPI`), gehen über `BP_PlayerManagerComponent.GetPlayerSaveData` nach `STR_SaveData_Player` und liegen in der Sitzung unter `HostPlayerData` / `ClientPlayersData[]`, Schlüssel `PlayerID` (= Spielername). Zurück: `LoadPlayerData_Server` → `LoadCharacterData_BPI` → `BP_Character_Player.LoadCharacterData`.
+- Die Figur ist zusätzlich ein Speicher-Actor der Karte (Laufzeit-SaveID), ihre `FormattedVariables` enthalten nur `PlayerID`.
+- **Bauteile (Components) werden nicht von selbst gespeichert.** Es gibt nur typisierte Speicherplätze (z. B. `SetFuelGeneratorComponentSaveData_BPI`). Bauteil-Daten nicht in `SetActorSaveData_BPI` legen – der Lader würde für den Schlüssel einen Actor erzeugen.
+- **Erweiterbar ohne Struct-Änderung:** (a) `FormattedVariables` der Figur über Overrides von `GetFormattedVariables_BPI`/`LoadData_BPI` in `BP_AshPlayerCharacter` – gilt nur für Speichern/Laden in derselben Karte, geht bei Tod, Abmelden und Kartenwechsel verloren. (b) `STR_SaveData_Player.Attributes` (Liste `STR_Attribute {GameplayTag, Value}`), geschrieben mit `ChangePlayerAttribute_Server(AttributeTag, Value, Operation)`; die Werte fließen in die Bonus-Kennwerte der Figur (Wirkung auf die Anzeige nicht geprüft).
+
+## 2. Status-Effekte und Ausdauer
+
+### Anwenden und Entfernen (nur auf dem Server)
+
+An `BP_AbilitySystemComponent` (Variable `AbilitySystemComponent` an `BP_Character_Base`):
+
+- `ApplyStatusEffect(EffectHandle: DataTableRowHandle, InstigatorPawn: Pawn) -> Success`
+- `CheckStatusEffectByHandle(StatusEffectHandle) -> Result`
+- `RemoveStatusEffectByHandle(EffectHandle) -> Success`
+- außerdem `CheckStatusEffectByID(Name)`, `RemoveStatusEffectByID(Name)`, `ClearStatusEffects()`; in `BP_AbilitySystemLibrary` Fassungen mit einem Actor als Ziel (`ApplyStatusEffectToActor`, `DoesActorHasStatusEffectWithHandle`, `RemoveStatusEffectFromActorByHandle`).
+
+Verhalten:
+
+- Der Griff ist eine Zeile in `DT_StatusEffects`; die Spalte `Handle` der Zeile muss auf sich selbst zeigen. Anwenden erzeugt einen Actor der Klasse `EffectClass` mit der Figur als Besitzer. Effekt-Actors replizieren nicht.
+- **Zweimal derselbe Griff:** der vorhandene Effekt bekommt `AddToStack(1, RefreshDuration)`, begrenzt durch `MaxStack`.
+- **Gleiche `EffectID`, andere Zeile:** der alte Effekt wird ersetzt. `EffectID = None` = Zeilenname.
+- **Falle bei `BP_StatusEffect_OverrideSpeed` (abgeleitet):** Wird ein aktiver Tempo-Effekt nochmal angewendet, schaltet der verworfene Zweit-Actor beim Zerstören das Tempo-Limit **aus**. Immer erst `CheckStatusEffectByHandle`, dann anwenden. Es gibt nur einen Tempo-Platz je Figur (endet „Trapped“, endet auch ein anderer Tempo-Effekt).
+- **`Duration = 0` = unbegrenzt**, bis der Effekt entfernt wird; die Anzeige blendet dann die Uhr aus.
+- Die Zeit läuft in Schritten von `TickInterval` (Standard 1 s).
+
+### Spalten von `DT_StatusEffects` (Struct `STR_StatusEffectInstance`)
+
+`Handle, EffectClass, EffectID, Name, Description, Icon, IsPositiveEffect, Duration, MaxStack, EffectAttributes, EffectAttributesMapped, InstigatorDependencies, InstigatorDependenciesMapped, Options, CharacterAttributes, CharacterAttributesMapped, EffectDependencies, EffectDependenciesMapped, Handles`
+
+- `EffectAttributes(Mapped)`: Stellwerte des Effekts selbst (Takt, Schaden). Ist die Mapped-Spalte gefüllt, gewinnt sie.
+- `CharacterAttributes`: werden der Figur zugerechnet, solange der Effekt läuft. **Nur absolute Werte, keine Prozent.**
+- Tempo (`BP_StatusEffect_OverrideSpeed`): kommt nur aus den Klassen-Standardwerten `OverridedWalkSpeed` / `OverriddedWalkInterpSpeed` – also eigene Kindklasse. Der Wert ersetzt Gehen, Laufen und Sprinten (Ducken nicht).
+- Schaden (`BP_StatusEffect_TickDamage`): Spalte `EffectAttributesMapped`, Kennwert `EasyRPG.Attributes.StatusEffect.Damage.ValuePerSecond`. Nicht geprüft: Rüstung könnte 1 Schaden auf 0 senken.
+- Kennwerte der Figur: `BP_StatusEffect_ChangeState` mit `CharacterAttributes`, z. B. `EasyRPG.Attributes.Base.MaxEnergy` −30. Kette: `UpdateEffectAttributes` → `CalculateAttributes` → `UpdateStateSettings` → `SetEnergyValues`.
+- Anzeige (Symbol, Name, Beschreibung, rot/grün) und Speichern/Laden laufen für Spieler von selbst. Nach dem Laden kommen gespeicherte Effekte von allein zurück → vor dem Anwenden prüfen.
+
+### Tempo der Spielfigur
+
+Gehen 250, Laufen 450 (Standard), Sprinten 600, Ducken 150. „Trapped“ setzt 0.
+
+## 3. Tageszeit, Schlafen
+
+- ESRPG hat **keine Tageszeit**. Die Tageszeit im Tal kommt von MGE `BP_TimeOfDay` (`/Game/Vendor/MedievalGameEnvironment/Blueprints/`): lokal, nicht repliziert; Ereignisse `SetTimeOfDayTime(Time)`, `SetTimeOfDayMode("Free"|"Frozen"|"Checkpointed")`; im Modus Free läuft `Time += TimeScale × dt` (0,016667 h/s = 24-Minuten-Tag). In `L_AshValley` steht einer, in `L_AshTests` keiner.
+- ESRPG hat **kein Schlafen im Bett.** `BP_Building_Bed` ist nur Wiedereinstiegspunkt (`TryInteract_BPI` schaltet den Besitz um). `IsSleep` / `FallAsleep` an `BP_Character_Player` ist der Körper eines abgemeldeten Spielers (`LogoutAnim`, Kapsel-Kollision aus).
+- Laufende Werte (Hunger, Durst, Energie) sind Variablen an der Figur; `DT_Attributes` beschreibt Kennwerte (MaxHealth, MaxEnergy …), keine Füllstände.
+
+## 4. Lagerfeuer
+
+- **Brennt es?** `BP_Building_Campfire.TurnedOn` (bool, RepNotify) gilt auf Server und Mitspielern; `OnRep_TurnedOn` → `UpdateTurnedOn` schaltet Ton, Licht und `FireParticles`. `IsTurnedOn_BPI()` liefert denselben Wert. `BP_FuelGeneratorComponent.IsTurnedOn` repliziert nicht (nur Server).
+- **Löschen (Server):** Schnittstellen-Nachricht `TryTurnOff_BPI()` an das Lagerfeuer → `FuelGeneratorComponent.TryTurnOff()` → `StopBurnCycle()`. Der Brennstoff des laufenden Zyklus ist dann schon verbraucht (Holz 20 s, Laub 5 s je Zyklus).
+- **Wieder anzünden:** E → `UI_Container_Campfire` → Knopf „Ignite“ → `BPI_Player.TryTurnOn_BPI` → `TryTurnOnObject(Server)` → `TryTurnOn_BPI()` → `TryStartBurnCycle()`; braucht Brennstoff im Behälter. Zwei Wege umgehen `TryTurnOn_BPI`: der Brenn-Timer ruft `TryStartBurnCycle` direkt, und `LoadData_BPI` des Bauteils startet die Timer nach dem Laden neu.
+- **Tabelle:** `DT_BuildingObjects`, Zeile `Building_Campfire`, Spalte `Class` = `BP_Building_Campfire_C` (zerstörbare Fassung in `DestructibleClass`). `DT_Items.Building_Campfire` zeigt auf die Zeile, nicht auf die Klasse. Die Klasse wird sonst nur von Karten mit gesetzten Lagerfeuern benutzt (drei ESRPG-Demokarten, `L_AshTests`).
+- **Kindklasse:** nichts Besonderes nötig (`PlacedOnLandscape` ist schon an). Gesetzte Lagerfeuer in Karten müssen getauscht werden.
+
+## 5. Interaktion, Schlaf-Funktionen
+
+- **Ablauf E-Taste:** `BP_PlayerController` `InputActionInteract` (nur Drücken) → `BP_InteractionComponent.TryInteract(Client)(Release = true)` → Ziel aus der Kamera-Abfrage → `TryInteract(Server)(Release, TargetActor)` → `TryInteract_BPI(Release, PlayerController)` am Objekt. `Release` ist bei der E-Taste immer wahr; es gibt kein Halten und keine zweite Interaktions-Taste.
+- **Zwei Aktionen an einem Objekt:** kein allgemeiner Weg. `UI_InteractionSwitcher` (`BPI_Player.OpenInteractionSwitcher_BPI(InteractionObject)`, z. B. Standfackel) hat Knöpfe An/Aus → `TryTurnOn_BPI()` / `TryTurnOff_BPI()` am Objekt, ohne Spieler-Parameter. Das Holzhammer-Menü braucht den Holzhammer in der Hand.
+- **Schlaf an der Figur (Server):** `FallAsleep()` setzt `IsSleep = true` und spielt `LogoutAnim` (`AM_Jess_Sleep_Start`); `WakeUp()` setzt `IsSleep = false`, stellt das Tempo wieder her und spielt `LoginAnim` (`AM_Jess_Sleep_End`). Nachrichten: `FallAsleep_BPI`, `WakeUp_BPI`, `GetSleepState_BPI` (`BPI_PlayerCharacter`). `OnRep_IsSleep` schaltet die Kapsel auf „keine Kollision“ und die Schwerkraft aus. Der Animations-Blueprint (`ABP_Jess`, `ABP_Jess_MH`) liest `GetSleepState_BPI`.
+- **Wer benutzt `IsSleep`:** Abmelden (`SpawnSleepPlayerCharacter_Server` → `FallAsleep_BPI`), Anmelden (`WakeUp_BPI`), `LoadCharacterData` (`IsSleep = nicht gesteuert`), `UpdateCharacterRotation` (dreht nicht), `Death`. KI-Wahrnehmung, Schaden, Hunger/Durst lesen es in den gelesenen Graphen nicht.
+- **Eingaben sperren:** ESRPG hat dafür nichts. `InputAxisMoveForward/Right` rufen immer `AddMovementInput`. Abgeleitet: Eine gesteuerte Figur mit abgeschalteter Kapsel fällt durch den Boden, wenn die Bewegung nicht abgeschaltet wird.
+
+## 6. HUD
+
+- **Balken:** `UI_CharacterState` (Instanz `CharacterStateBar` in `UI_HUD`), läuft über Tick: `UpdateHealth/Energy/Oxygen/Hunger/Thirst/Mana` holen die Werte über `BPI_Player.GetCharacterHunger_BPI(OwningPlayer)` usw. Aufbau: `SizeBox_0 > Border_0 > VerticalBox_0 > {BreathingBox, ManaBox, HealthBox, EnergyBox, HungerBox, ThirstBox}`; nur die Balken und Texte sind Variablen.
+- **Widget holen (eigener Rechner):** `GetController → GetHUD → Cast BP_HUD_Game → Variable HUD` (= `UI_HUD`). Keine Schnittstellen-Funktion dafür.
+- **`UI_HUD`:** Wurzel `CanvasPanel_0` (keine Variable, über `GetRootWidget`). Variablen-Behälter: `ActiveStatusEffectsBox` (oben links 15/60), `EventMessagesBox` (oben links 100/100, wird bei jeder neuen Meldung geleert), `PickedItemsBox` (unten rechts), `CharacterStateBar` (Anker Mitte, Position −897/332).
+- **Kurze Meldung an den Spieler:** `BP_PlayerManagerComponent.AddEventMessage(Client)(Text, TextColor)` → `UI_HUD.AddEventMessage`; erreichbar über die Variable `ManagerComponent` des Controllers. Alternativen: `BPI_Player.CreateFloatingTextAtLocation_BPI(Location, Text, TextColor, TextType)`, `AddChatMessage_BPI(Message)`.

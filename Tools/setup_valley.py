@@ -1,9 +1,9 @@
-"""Richtet L_AshValley ein (Plan v2, Task 1 Schritt 7): ESRPG-GameMode als Override in den World Settings,
+"""Richtet L_AshValley ein (Plan v2, Task 1 Schritt 7): Ash-GameMode (BP_AshGameMode) als Override in den World Settings,
 zwei PlayerStarts am Dorfplatz. START = None lässt die PlayerStarts unverändert."""
 import unreal
 
 MAP = "/Game/Ash/World/Maps/L_AshValley"
-GAMEMODE = "/Game/EasySurvivalRPG/Blueprints/Game/GameModes/BP_GameMode_Game.BP_GameMode_Game_C"
+GAMEMODE = "/Game/Ash/Core/BP_AshGameMode.BP_AshGameMode_C"  # Kind von ESRPG BP_GameMode_Game mit BP_AshGameState (Paket 6)
 START = (300.0, 2250.0)  # (x, y) südlich vom Brunnen (SM_MainWell_0 bei ~460/2850); Spieler 2 steht 400 cm daneben (+X)
 
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)

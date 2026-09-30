@@ -6,7 +6,7 @@ import unreal
 
 MAP = "/Game/Ash/Dev/Maps/L_AshTests"
 TEMPLATE = "/Engine/Maps/Templates/Template_Default"
-GAMEMODE = "/Game/EasySurvivalRPG/Blueprints/Game/GameModes/BP_GameMode_Game.BP_GameMode_Game_C"
+GAMEMODE = "/Game/Ash/Core/BP_AshGameMode.BP_AshGameMode_C"  # Kind von ESRPG BP_GameMode_Game mit BP_AshGameState (Paket 6)
 ESRPG = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/"
 RES = "/Game/Ash/Items/Resources/"
 LOOT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists")
