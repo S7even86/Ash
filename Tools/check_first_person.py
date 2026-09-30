@@ -8,7 +8,7 @@
 #     ausgeblendet und werfen weiter Schatten, der Körper folgt dem Blick sofort.
 #   - Umschalten (Befund f1, Test Woche 3): in keinem Bild ist der Kopf ausgeblendet, während die Kamera noch weiter als
 #     60 cm weg ist (Körper ohne Kopf), und in keinem Bild sichtbar, während die Kamera näher als 30 cm ist (Blick ins
-#     Kopfinnere).
+#     Kopfinnere). Die Kamerafahrt dauert in beide Richtungen höchstens 0,35 s (S7even 30.09.: Umschalten war zu langsam).
 #   - Zurück in der Schulter-Sicht ist alles wie vorher (Abstand, Kopf, Kamera-Nachziehen, Federarm-Versatz).
 #   - Bei 2 Spielern: der Mitspieler sieht immer die ganze Figur; die Ich-Sicht geht auch im Fenster des Mitspielers.
 #   - Die Taste (Aktion AshToggleCamera) ist in den Projekt-Eingaben eingetragen.
@@ -32,6 +32,7 @@ st = {"t": 0.0, "step": 0, "errs": [], "notes": [], "m": {}, "orig": {}, "win": 
 MAX_EYE_DIST = 12.0     # cm: Abstand Kamera – Augen (Mitte zwischen den Augen) in der Ich-Sicht
 HEADLESS_DIST = 60.0    # cm: weiter weg darf der Kopf nie ausgeblendet sein
 INSIDE_DIST = 30.0      # cm: näher darf der Kopf nie sichtbar sein
+MAX_SWITCH_TIME = 0.35  # s: so lange darf die Kamerafahrt beim Umschalten höchstens dauern (SwitchTime 0,2 s + Auslauf)
 
 
 def worlds():
@@ -178,9 +179,23 @@ def verdict():
         fps = len(rows) / sum(r[0] for r in rows)
         headless = [r for r in rows if r[2] and r[1] > HEADLESS_DIST]
         inside = [r for r in rows if not r[2] and r[1] < INSIDE_DIST]
+        to_fp = name.endswith("Ich-Sicht")
         flip = next((r[1] for a, r in zip(rows, rows[1:]) if a[2] != r[2]), None)
-        print(f"ASH-FPCHECK {name}: {len(rows)} Bilder ({fps:.0f} FPS), Kopf wechselt bei {flip if flip is None else round(flip)} cm Kamera-Abstand, "
+        if flip is None:   # kein Wechsel zwischen zwei Bildern: schon im ersten Bild passiert (schnelle Fahrt) oder gar nicht
+            flip = rows[0][1] if rows[0][2] == to_fp else None
+        print(f"ASH-FPCHECK {name}: {len(rows)} Bilder ({fps:.0f} FPS), Kopf wechselt {'nicht' if flip is None else f'bei {round(flip)} cm Kamera-Abstand'}, "
               f"ohne Kopf von außen {len(headless)} Bilder, Blick ins Kopfinnere {len(inside)} Bilder")
+        # Dauer der Kamerafahrt: bis die Kamera an den Augen ist bzw. 95 % des Schulter-Abstands wieder erreicht hat
+        goal = MAX_EYE_DIST if to_fp else 0.95 * rows[-1][1]
+        t, took = 0.0, None
+        for dt, d, _hidden in rows:
+            t += dt
+            if (d <= goal) if to_fp else (d >= goal):
+                took = t
+                break
+        print(f"ASH-FPCHECK {name}: Kamerafahrt {'nicht beendet' if took is None else f'{took:.2f} s'} (erlaubt {MAX_SWITCH_TIME} s)")
+        if took is None or took > MAX_SWITCH_TIME:
+            errs.append(f"{name}: Kamerafahrt dauert {'länger als die Messung' if took is None else f'{took:.2f} s'} (erlaubt {MAX_SWITCH_TIME} s)")
         if headless:
             errs.append(f"{name}: {len(headless)} Bilder Körper ohne Kopf (Kamera bis {max(r[1] for r in headless):.0f} cm entfernt)")
         if inside:

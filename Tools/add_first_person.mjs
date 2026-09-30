@@ -8,14 +8,16 @@
 // Aufbau:
 //   AC_AshCameraMode (Bauteil an BP_AshPlayerCharacter, nur lokal, nicht repliziert)
 //     bFirstPerson, ToggleCameraMode(), SetFirstPerson(bNew, bSave), Dispatcher OnCameraModeChanged(bFirstPerson)
-//     ApplyCameraMode: ESRPG das Kamera-Ziel neu wählen lassen (Federarm blendet dann weich auf 0 bzw. zurück).
+//     ApplyCameraMode: ESRPG das Kamera-Ziel neu wählen lassen und die Kamerafahrt starten (bSwitching).
+//     UpdateSwitch: Kamerafahrt beim Umschalten – Federarm-Länge und Schulter-Versatz fahren mit festem Tempo in SwitchTime
+//       Sekunden zum Ziel (S7even 30.09.: die ESRPG-Überblendung, FInterpTo 5 = ca. 0,5–0,9 s, war zu langsam). Gilt nur
+//       nach V; Zielen und Haltungswechsel behalten das ESRPG-Tempo.
 //     UpdateHeadVisibility: Bauteile mit Tag "AshHideInFirstPerson" (Kopf, Haare) für den eigenen Blick ausblenden (Schatten
 //       bleibt) – abhängig vom ABSTAND der Kamera zu den Augen, nicht vom Umschalt-Zeitpunkt: der Kopf verschwindet erst,
 //       wenn die Kamera am Kopf ankommt, und erscheint wieder, wenn sie sich entfernt (Befund f1, Test Woche 3: vorher sah
 //       man beim Umschalten ca. 0,35 s lang den Körper ohne Kopf). Kamera-Nachziehen ist genau so lange aus.
 //     TickLocal (nur lokal gesteuerte Figur): gespeicherte Wahl einmal laden; Körper folgt dem Blick sofort; Federarm-Drehpunkt
-//       an die Augen (Socket "AshEyes" am Kopf des Körper-Meshes); letzte Strecke der Kamera durch den (ausgeblendeten) Kopf
-//       zügig zu Ende fahren.
+//       an die Augen (UpdateEyeOffset, Socket "AshEyes" am Kopf des Körper-Meshes); Kamerafahrt; zuletzt Kopf ein/aus.
 //   BP_AshPlayerCharacter: überschreibt ESRPG SetAimingCamera (Ereignis -> AshSetAimingCamera): in der Ich-Sicht gilt die
 //     Kamera-Zeile Player_FirstPerson aus DT_StanceCameraSettings; Taste AshToggleCamera -> AshToggleCameraMode.
 //   ESRPG BP_GameSave_Settings: Variable AshFirstPerson (gemerkte Wahl je Rechner) – Eintrag in docs/esrpg-changes.md.
@@ -73,7 +75,8 @@ if (!(await call("list_variables", { blueprint: { refPath: SETTINGS } })).includ
 // ---------- 2) Bauteil: Variablen, Dispatcher ----------
 const acVars = await call("list_variables", { blueprint: { refPath: AC } });   // Fehler = Bauteil fehlt -> erst setup_first_person.py
 for (const [name, type] of [["bFirstPerson", "bool"], ["bSettingLoaded", "bool"], ["EyeHeightOffset", "float"], ["BlendSpeed", "float"], ["EyeOffset", "Vector"],
-  ["bHeadHidden", "bool"], ["HeadHideDistance", "float"], ["HeadShowDistance", "float"], ["FinishSpeed", "float"]]) {
+  ["bHeadHidden", "bool"], ["HeadHideDistance", "float"], ["HeadShowDistance", "float"],
+  ["SwitchTime", "float"], ["bSwitching", "bool"], ["SwitchArmSpeed", "float"], ["SwitchOffsetSpeed", "float"]]) {
   if (!acVars.includes(name)) await call("add_variable", { blueprint: { refPath: AC }, name, type_name: type });
 }
 if (!acVars.includes("OnCameraModeChanged")) {
@@ -88,7 +91,10 @@ await writeFn(AC, "ApplyCameraMode", [], `(fn ApplyCameraMode ()
   ; lokal und ruft SetAimingCamera (BP_AshPlayerCharacter nimmt in First Person die Zeile Player_FirstPerson). Direkter
   ; Aufruf geht per DSL nicht (Typ-ID doppelt: BP_Character_Human und BP_Character_Player).
   ; Kopf/Haare blendet UpdateHeadVisibility aus, sobald die Kamera am Kopf ankommt (nicht hier).
+  ; Kamerafahrt starten; ihr Tempo rechnet UpdateSwitch im naechsten Tick aus (SwitchArmSpeed 0 = noch nicht gerechnet).
   (Default|CallOnCameraModeChanged :bFirstPerson (Variables|Default|GetFirstPerson))
+  (Variables|Default|SetSwitchArmSpeed 0.0)
+  (Variables|Default|SetSwitching true)
   (bind player (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
     (:then
       (Class|BPCharacterPlayer|SetAimingCamera(Client) :self player :NewAiming (Class|BPCharacterPlayer|GetIsAimingCamera :self player)))
@@ -100,7 +106,7 @@ await writeFn(AC, "UpdateHeadVisibility", [["bLocal", "bool"]], `(fn UpdateHeadV
   ;   Federarm kuerzer als 40 cm; danach bleibt es dabei (schnelle Animationen sollen den Kopf nicht aufblitzen lassen).
   ; Schulter-Sicht: wieder einblenden, sobald die Kamera weiter als HeadShowDistance weg ist. Das Arm-Ende ist hier der
   ;   Stand des letzten Bildes (der Federarm rechnet nach diesem Bauteil); die Federarm-Laenge ist schon die dieses Bildes
-  ;   -> beide pruefen, sonst kaeme der Kopf ein Bild zu spaet zurueck.
+  ;   (TickLocal ruft UpdateSwitch vorher auf) -> beide pruefen, sonst kaeme der Kopf ein Bild zu spaet zurueck.
   ; Nicht (mehr) lokal gesteuert: immer einblenden.
   (bind player (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
     (:then
@@ -184,11 +190,7 @@ await writeFn(AC, "SnapBodyToView", [], `(fn SnapBodyToView ()
         (Transformation|SetActorRotation :self player :NewRotation rot :bTeleportPhysics true)))
     (:CastFailed)))`);
 
-await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (DeltaSeconds)
-  ; Nur fuer die lokal gesteuerte Figur (Aufruf aus Tick).
-  (CallFunction|LoadSavedModeOnce)
-  (CallFunction|SnapBodyToView)
-  (CallFunction|UpdateHeadVisibility :bLocal true)
+await writeFn(AC, "UpdateEyeOffset", [["DeltaSeconds", "float"]], `(fn UpdateEyeOffset (DeltaSeconds)
   (bind fp (Variables|Default|GetFirstPerson))
   (bind player (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
     (:then
@@ -207,14 +209,43 @@ await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (Delt
       (Variables|Default|SetEyeOffset
         (Math|Interpolation|VInterpTo :Current (Variables|Default|GetEyeOffset) :Target target :DeltaTime DeltaSeconds :InterpSpeed (Variables|Default|GetBlendSpeed)))
       (Class|SpringArmComponent|SetTargetOffset :self boom :TargetOffset
-        (Math|Transform|TransformDirection :T (Transformation|GetActorTransform :self player) :Direction (Variables|Default|GetEyeOffset)))
-      ; Ist der Kopf ausgeblendet, die restliche Strecke zuegig zu Ende fahren (ESRPG blendet exponentiell aus und
-      ; braeuchte fuer die letzten 40 cm noch ca. 0,5 s, in denen man beim Hinunterschauen den offenen Hals saehe).
-      ; ESRPG rechnet im naechsten Tick vom aktuellen Wert des Federarms weiter.
-      (if (and fp (Variables|Default|GetHeadHidden))
-        (Class|SpringArmComponent|SetTargetArmLength :self boom :TargetArmLength
-          (Math|Interpolation|FInterptoConstant :Current (Class|SpringArmComponent|GetTargetArmLength :self boom) :Target 0.0 :DeltaTime DeltaSeconds :InterpSpeed (Variables|Default|GetFinishSpeed)))))
+        (Math|Transform|TransformDirection :T (Transformation|GetActorTransform :self player) :Direction (Variables|Default|GetEyeOffset))))
     (:CastFailed)))`);
+
+await writeFn(AC, "UpdateSwitch", [["DeltaSeconds", "float"]], `(fn UpdateSwitch (DeltaSeconds)
+  ; Kamerafahrt nach dem Umschalten (ApplyCameraMode setzt bSwitching): Federarm-Laenge und Schulter-Versatz fahren mit
+  ; festem Tempo zum Ziel der aktuellen Kamera-Zeile und kommen nach SwitchTime Sekunden an. ESRPG (UpdateCamera,
+  ; FInterpTo 5) rechnet jeden Tick vom aktuellen Wert weiter in dieselbe Richtung; allein braeuchte es ca. 0,5-0,9 s
+  ; und liesse beim Hinunterschauen den offenen Hals sehen. Das Tempo wird im ersten Tick aus der Strecke gerechnet
+  ; (SwitchArmSpeed 0 = noch nicht gerechnet; erst Versatz, dann Arm setzen), fertig = beide naeher als 1 cm am Ziel.
+  (if (Variables|Default|GetSwitching)
+    (bind player (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
+      (:then
+        (bind boom (Class|BPCharacterPlayer|GetCameraBoom :self player))
+        (bind (off len lag minp maxp) (Utilities|Struct|BreakSTRCameraSettings (Class|BPCharacterPlayer|GetTargetCameraSettings :self player)))
+        (bind arm (Class|SpringArmComponent|GetTargetArmLength :self boom))
+        (bind soff (Class|SpringArmComponent|GetSocketOffset :self boom))
+        (bind time (Math|Float|Max(Float) (Variables|Default|GetSwitchTime) 0.01))
+        (bind fresh (< (Variables|Default|GetSwitchArmSpeed) 1.0))
+        (Variables|Default|SetSwitchOffsetSpeed
+          (select fresh (/ (Math|Float|Max(Float) (Math|Vector|Distance(Vector) :V1 soff :V2 off) 10.0) time) (Variables|Default|GetSwitchOffsetSpeed)))
+        (Variables|Default|SetSwitchArmSpeed
+          (select fresh (/ (Math|Float|Max(Float) (Math|Float|Absolute(Float) (- arm len)) 30.0) time) (Variables|Default|GetSwitchArmSpeed)))
+        (Class|SpringArmComponent|SetTargetArmLength :self boom :TargetArmLength
+          (Math|Interpolation|FInterptoConstant :Current arm :Target len :DeltaTime DeltaSeconds :InterpSpeed (Variables|Default|GetSwitchArmSpeed)))
+        (Class|SpringArmComponent|SetSocketOffset :self boom :SocketOffset
+          (Math|Interpolation|VInterptoConstant :Current soff :Target off :DeltaTime DeltaSeconds :InterpSpeed (Variables|Default|GetSwitchOffsetSpeed)))
+        (Variables|Default|SetSwitching
+          (not (and (< (Math|Float|Absolute(Float) (- arm len)) 1.0) (< (Math|Vector|Distance(Vector) :V1 soff :V2 off) 1.0)))))
+      (:CastFailed))))`);
+
+await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (DeltaSeconds)
+  ; Nur fuer die lokal gesteuerte Figur (Aufruf aus Tick). Kopf ein/aus zuletzt: es zaehlt die Federarm-Laenge dieses Bildes.
+  (CallFunction|LoadSavedModeOnce)
+  (CallFunction|SnapBodyToView)
+  (CallFunction|UpdateEyeOffset :DeltaSeconds DeltaSeconds)
+  (CallFunction|UpdateSwitch :DeltaSeconds DeltaSeconds)
+  (CallFunction|UpdateHeadVisibility :bLocal true))`);
 
 // ---------- 4) Bauteil: Ereignisse ----------
 {
@@ -233,6 +264,8 @@ await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (Delt
           ; nicht (mehr) lokal gesteuert: ein ausgeblendeter Kopf kommt zurueck
           (CallFunction|UpdateHeadVisibility :bLocal false))))
     (:CastFailed)))` });
+  // abgelöst durch UpdateSwitch (30.09.): festes Tempo nur für die letzte Strecke durch den Kopf
+  if (acVars.includes("FinishSpeed")) await call("remove_variable", { blueprint: { refPath: AC }, name: "FinishSpeed" });
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: true });
   console.log("ASH-FP AC_AshCameraMode kompiliert");
 }

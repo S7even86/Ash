@@ -60,7 +60,7 @@ DEFAULTS = {"EyeHeightOffset": 12.0,   # Ersatz-Augenhöhe (cm über dem Federar
             # erhöhen. Einblenden muss klar unter ca. 60 cm bleiben (engste Schulter-Kamera: Zielen mit dem Gewehr).
             "HeadHideDistance": 45.0,
             "HeadShowDistance": 45.0,
-            "FinishSpeed": 400.0}      # cm/s für die letzte Strecke der Kamera durch den ausgeblendeten Kopf
+            "SwitchTime": 0.2}         # Sekunden für die Kamerafahrt beim Umschalten mit V (hin und zurück)
 eal = unreal.EditorAssetLibrary
 ac = unreal.load_asset(f"{AC_PATH}/{AC_NAME}")
 if not ac:
