@@ -21,6 +21,8 @@ ASSETS = [
     ("/Game/Ash/Systems/Survival", "BFL_AshTemperature", None),
     ("/Game/Ash/Core", "BFL_AshWorld", None),
     ("/Game/Ash/Systems/Weather", "BP_AshSkyDriver", "/Script/Engine.Actor"),
+    # Tal: Grundwerte kommen aus der MGE-Tageszeit (Verweis auf Hersteller-Inhalt nur in dieser Klasse)
+    ("/Game/Ash/Systems/Weather", "BP_AshSkyDriver_MGE", "/Game/Ash/Systems/Weather/BP_AshSkyDriver"),
     ("/Game/Ash/Systems/Weather", "BP_AshWeatherManager", SAVE_ACTOR),
     ("/Game/Ash/Core", "BP_AshGameState", ESRPG + "Game/GameStates/BP_GameState_Base"),
     ("/Game/Ash/Core", "BP_AshGameMode", ESRPG + "Game/GameModes/BP_GameMode_Game"),

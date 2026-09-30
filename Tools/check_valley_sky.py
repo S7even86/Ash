@@ -1,0 +1,140 @@
+# Prüfung Paket 6 im Tal (L_AshValley): die Spieluhr des Wettermanagers steuert die MGE-Tageszeit.
+# Aufruf: Tools/run_check.sh Tools/check_valley_sky.py ASH-VALLEYCHECK   (Editor offen; lädt das Tal, startet Play)
+# Geprüft wird in jeder Welt (Host und Mitspieler):
+#   - Wettermanager, Himmels-Treiber BP_AshSkyDriver_MGE und MGE BP_TimeOfDay sind da.
+#   - Die MGE-Uhr folgt der Spieluhr (mittags 12, nachts 0) und läuft nicht mehr selbst.
+#   - Die Sonne steht mittags anders als um Mitternacht, nachts ist das Richtungslicht dunkler.
+#   - Nebel-Wetter erhöht die Nebeldichte gegenüber klarem Wetter zur selben Uhrzeit.
+# Der Test speichert nichts.
+import unreal
+
+MAP = "/Game/Ash/World/Maps/L_AshValley"
+MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
+DRIVER = "/Game/Ash/Systems/Weather/BP_AshSkyDriver_MGE"
+TOD = "/Game/Vendor/MedievalGameEnvironment/Blueprints/BP_TimeOfDay"
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError("ASH-VALLEYCHECK: Play läuft schon")
+if not ues.get_editor_world().get_path_name().startswith(MAP):
+    dirty = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+    if dirty:
+        raise RuntimeError(f"ASH-VALLEYCHECK: ungespeicherte Karten-Änderungen ({dirty}) – erst speichern oder verwerfen")
+    les.load_level(MAP)
+mgr_cls = unreal.load_asset(MANAGER).generated_class()
+drv_cls = unreal.load_asset(DRIVER).generated_class()
+tod_cls = unreal.load_asset(TOD).generated_class()
+st = {"t": 0.0, "step": 0, "errs": [], "m": {}}
+
+
+def err(text):
+    st["errs"].append(text)
+
+
+def tag(name):
+    t = unreal.GameplayTag()
+    t.import_text(f'(TagName="{name}")')
+    return t
+
+
+def worlds():
+    ws = list(unreal.EditorLevelLibrary.get_pie_worlds(False))
+    return sorted(ws, key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
+
+
+def one(w, cls):
+    found = list(unreal.GameplayStatics.get_all_actors_of_class(w, cls))
+    return found[0] if found else None
+
+
+def host():
+    return one(worlds()[0], mgr_cls)
+
+
+def read(w):
+    tod = one(w, tod_cls)
+    sun = unreal.GameplayStatics.get_actor_of_class(w, unreal.DirectionalLight)
+    fog = unreal.GameplayStatics.get_actor_of_class(w, unreal.ExponentialHeightFog)
+    rot = sun.get_actor_rotation()
+    return {"mge": tod.get_editor_property("Time"), "pitch": round(rot.pitch, 1), "yaw": round(rot.yaw, 1),
+            "light": round(sun.light_component.intensity, 2), "fog": round(fog.component.fog_density, 4)}
+
+
+def start(_):
+    for i, w in enumerate(worlds()):
+        missing = [n for n, c in (("Wettermanager", mgr_cls), ("BP_AshSkyDriver_MGE", drv_cls), ("BP_TimeOfDay", tod_cls)) if not one(w, c)]
+        if missing:
+            err(f"Welt {i + 1}: es fehlt {missing}")
+    if st["errs"]:
+        raise RuntimeError("Grundaufbau fehlt")
+    host().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+    host().call_method("SetTimeOfDay", (12.0,))
+
+
+def snap(name):
+    def f(_):
+        st["m"][name] = [read(w) for w in worlds()]
+        print(f"ASH-VALLEYCHECK {name}: {st['m'][name]}")
+    return f
+
+
+def midnight(_):
+    host().call_method("SetTimeOfDay", (0.0,))
+
+
+def fog_noon(_):
+    host().call_method("SetTimeOfDay", (12.0,))
+    host().call_method("SetWeather", (tag("Ash.Weather.Fog"),))
+
+
+def verdict_data(_):
+    noon, late, night, foggy = (st["m"][k] for k in ("Mittag", "Mittag +6 s", "Mitternacht", "Mittag im Nebel"))
+    for i in range(len(noon)):
+        if abs(noon[i]["mge"] - 12.0) > 0.1 or abs(night[i]["mge"] - 0.0) > 0.1:
+            err(f"Welt {i + 1}: MGE-Uhr mittags {noon[i]['mge']:.2f}, nachts {night[i]['mge']:.2f}; erwartet 12 und 0")
+        # 6 s Spieluhr = +0,06 h (40-Minuten-Tag); liefe MGE zusätzlich selbst (0,0167 h/s), wären es +0,16 h
+        if abs((late[i]["mge"] - noon[i]["mge"]) - 0.06) > 0.02:
+            err(f"Welt {i + 1}: MGE-Uhr lief in 6 s von {noon[i]['mge']:.3f} auf {late[i]['mge']:.3f} – erwartet +0,06 h (nur die Spieluhr)")
+        if abs(noon[i]["pitch"] - night[i]["pitch"]) < 5.0 and abs(noon[i]["yaw"] - night[i]["yaw"]) < 5.0:
+            err(f"Welt {i + 1}: Sonne steht mittags und um Mitternacht gleich ({noon[i]['pitch']}/{noon[i]['yaw']})")
+        if not night[i]["light"] < noon[i]["light"]:
+            err(f"Welt {i + 1}: Licht nachts {night[i]['light']}, mittags {noon[i]['light']}; erwartet nachts dunkler")
+        if not foggy[i]["fog"] > noon[i]["fog"] + 0.02:
+            err(f"Welt {i + 1}: Nebeldichte im Nebel {foggy[i]['fog']}, klar {noon[i]['fog']}; erwartet mindestens +0.02")
+    host().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+
+
+STEPS = [(25, start), (28, snap("Mittag")), (34, snap("Mittag +6 s")), (34.5, midnight), (38, snap("Mitternacht")),
+         (38.5, fog_noon), (48, snap("Mittag im Nebel")), (48.2, verdict_data), (48.5, None)]
+
+
+def verdict():
+    print("ASH-VALLEYCHECK " + ("PASSED" if not st["errs"] else "FAILED: " + " | ".join(st["errs"])))
+
+
+def tick(dt):
+    st["t"] += dt
+    if st["step"] >= len(STEPS):
+        if not les.is_in_play_in_editor():
+            unreal.unregister_slate_post_tick_callback(h)
+        return
+    try:
+        t, fn = STEPS[st["step"]]
+        if st["t"] < t:
+            return
+        st["step"] += 1
+        if fn:
+            fn(None)
+        else:
+            verdict()
+            les.editor_request_end_play()
+    except Exception as e:
+        err(f"Ausnahme in Schritt {st['step']}: {e}")
+        verdict()
+        st["step"] = len(STEPS)
+        les.editor_request_end_play()
+
+
+les.editor_request_begin_play()
+h = unreal.register_slate_post_tick_callback(tick)
+print("ASH-VALLEYCHECK gestartet")

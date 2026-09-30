@@ -985,4 +985,46 @@ const OT = "editor_toolset.toolsets.object.ObjectTools";
   await compile(TEMP);
 }
 
+// ---------- 8) Himmels-Treiber fürs Tal (MGE-Tageszeit) ----------
+// Kind von BP_AshSkyDriver: die Grundwerte zur Uhrzeit (Sonne, Himmel, Nebel, Wolken) stellt MGE BP_TimeOfDay, das
+// dafür angehalten wird ("Frozen") und die Uhrzeit vom Wettermanager bekommt. Wetter (Nebel, Bewölkung) legt die
+// Elternklasse danach obendrauf. Nur diese Klasse verweist auf Hersteller-Inhalt; sie steht nur im Tal.
+const DRIVER_MGE = "/Game/Ash/Systems/Weather/BP_AshSkyDriver_MGE.BP_AshSkyDriver_MGE";
+const TOD_C = "/Game/Vendor/MedievalGameEnvironment/Blueprints/BP_TimeOfDay.BP_TimeOfDay_C";
+{
+  await ensureVars(DRIVER_MGE, [["TimeOfDayActor", { class: TOD_C }]]);
+  await call("compile_blueprint", { blueprint: { refPath: DRIVER_MGE }, warnings_as_errors: false });
+
+  await writeFn(DRIVER_MGE, "FindTimeOfDay", [], `(fn FindTimeOfDay ()
+  (bind tod (Actor|GetActorOfClass :ActorClass "${TOD_C}"))
+  (Variables|Default|SetTimeOfDayActor tod)
+  (Utilities|IsValid tod
+    (:"Is Valid"
+      (Class|BPTimeOfDay|SetTimeOfDayMode :self tod :Selection "Frozen"))
+    (:"Is Not Valid")))`);
+
+  // UpdateBase hat keine Rückgabe -> lässt sich nur als Ereignis überschreiben (wie SetAimingCamera in Paket 3)
+  await writeFn(DRIVER_MGE, "UpdateBaseFromMGE", [["TimeOfDay", "float"]], `(fn UpdateBaseFromMGE (TimeOfDay)
+  (Utilities|IsValid (Variables|Default|GetTimeOfDayActor)
+    (:"Is Valid"
+      (Class|BPTimeOfDay|SetTimeOfDayTime :self (Variables|Default|GetTimeOfDayActor) :Time TimeOfDay))
+    (:"Is Not Valid"
+      (CallFunction|FindTimeOfDay))))`);
+  {
+    const graph = { refPath: `${DRIVER_MGE}:EventGraph` };
+    if (!(await call("find_nodes", { graph, title: "UpdateBaseFromMGE" })).length) {
+      const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+      const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+      const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt`); return i; };
+      const ev = await call("add_event", { blueprint: { refPath: DRIVER_MGE }, event_name: "UpdateBase", position: { x: 0, y: 600 } });
+      const fn = await call("create_node", { graph, type_id: "CallFunction|UpdateBaseFromMGE", pos: { x: 450, y: 600 } });
+      const ei = await info(ev), fi = await info(fn);
+      await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+      await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "TimeOfDay")), input_pin: pin(fn, "in", idx(fi.input_pins, "TimeOfDay")) });
+      console.log("ASH-P6 BP_AshSkyDriver_MGE: Ereignis UpdateBase -> UpdateBaseFromMGE verdrahtet");
+    }
+  }
+  await compile(DRIVER_MGE);
+}
+
 console.log("ASH-P6 fertig – jetzt Tools/setup_paket6.py (Standardwerte, Speichern), dann die Prüfungen");
