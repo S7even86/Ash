@@ -40,3 +40,26 @@ Stand 2026-09-29. Für Plan v2 Teil 1, Task 5 (Ressourcen, Zerlegen, Rezepte, Kl
 - Schlafrolle: Decke aus Fantasy Interior + MGE-Seil kombiniert, oder MGE `SK_ClothStripA` als Hülle.
 - Icons, die im Icons-Paket fehlen (Schlafrolle, Kleidung): mit `IconMakerV2`-Ansatz aus dem alten Repo (eigene Icons ✅) oder Render-Target im Editor.
 - Kleidung im Slice: Tabellenzeilen mit Isolation + Icon; sichtbare Meshes erst später.
+
+## 5. Stand 2026-09-30: alle 8 Pflichtpakete geladen (S7even)
+
+Liegen im Content-Wurzelordner, **noch nicht nach `Vendor/` verschoben**, per `.gitignore` ausgeschlossen (zusammen ≈ 12 GB):
+
+| Paket | Ordner unter `Ash/Content/` | Assets | Größe |
+|---|---|---|---|
+| Free Fantasy Weapon Sample Pack | `Weapon_Pack/` | 155 | 1,2 GB |
+| MAE Oak Forest | `MAEOakForest/` | 482 | 4,5 GB |
+| Temperate Vegetation: Wild Berries | `PN_WildBerries/` | 153 | 635 MB |
+| Modular Lost Ruins Kit | `ModularLostRuinKit/` | 356 | 1,4 GB |
+| Food Pack 01 | `Food_Pack_01/` | 348 | 885 MB |
+| Craft Resources Icons | `CraftResourcesIcons/` | 432 | 83 MB |
+| Fantasy Interior Environment | `FantasyInterior01/` | 852 | 3,4 GB |
+| Basic Pickaxe | `BasicPickaxe/` | 7 | 11 MB |
+
+Offen für die ausführende Sitzung (Task 5, Schritt 0):
+1. Editor-Rename je Ordner nach `/Game/Vendor/<Ordner>/` (keine WP-Karten enthalten → `rename_directory` reicht), `[CoreRedirects]`-Zeile je Ordner in `DefaultEngine.ini`, Redirectors fixen, Log auf „Failed to load“ prüfen.
+2. MAE Oak: nur 3–5 Eichen behalten? (4,5 GB; ungenutzte Varianten können im Vendor-Ordner bleiben, kosten nur Platte) – Texturen der genutzten Bäume auf 2K.
+3. 4K-Cap, Nanite auf Lost-Ruins-Felsen und Interior-Props, LODs der Beeren/Eichen prüfen; Kollision prüfen.
+4. Launcher-Befund: „Zum Projekt hinzufügen“ listet Ash nur, wenn `CreatedProjectPaths=G:/Game` in `%LOCALAPPDATA%\EpicGamesLauncher\Saved\Config\WindowsEditor\GameUserSettings.ini` steht (oder über das Fab-Fenster im Editor).
+5. `Ash/MAEOakForest.png` (Paket-Vorschaubild im Projektordner) kann gelöscht werden.
+6. Eintrag in `docs/asset-inventory.md` §9 (Paket, Version, Ordner).
