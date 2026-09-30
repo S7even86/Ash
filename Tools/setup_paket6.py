@@ -24,7 +24,15 @@ ASSETS = [
     ("/Game/Ash/Systems/Weather", "BP_AshWeatherManager", SAVE_ACTOR),
     ("/Game/Ash/Core", "BP_AshGameState", ESRPG + "Game/GameStates/BP_GameState_Base"),
     ("/Game/Ash/Core", "BP_AshGameMode", ESRPG + "Game/GameModes/BP_GameMode_Game"),
+    ("/Game/Ash/Systems/Survival", "AC_AshTemperature", "/Script/Engine.ActorComponent"),
+    ("/Game/Ash/Systems/Survival", "BP_AshStatusEffect_Cold", ESRPG + "Abilities/StatusEffects/Base/BP_StatusEffect_OverrideSpeed"),
 ]
+# Bauteile an der Spielfigur: (Blueprint der Figur, Blueprint des Bauteils, Name des Bauteils)
+PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
+ATTACH = [
+    (PLAYER, "/Game/Ash/Systems/Survival/AC_AshTemperature", "AshTemperature"),
+]
+EFFECTS = ESRPG + "DataTables/DT_StatusEffects"
 
 
 def tag(name):
@@ -35,6 +43,11 @@ def tag(name):
 
 def tags(prefix, names):
     return [tag(prefix + n) for n in names]
+
+
+def effect(row):
+    """Griff auf eine Zeile in DT_StatusEffects (Zeilen: Tools/ash_tables/apply_paket6.py)."""
+    return unreal.DataTableRowHandle(data_table=unreal.load_asset(EFFECTS), row_name=row)
 
 
 # Standardwerte je Blueprint (Klassen-Standardobjekt); greifen erst, wenn add_paket6.mjs die Variablen angelegt hat
@@ -73,6 +86,22 @@ DEFAULTS = {
     },
     "BP_AshGameMode": {
         "game_state_class": "/Game/Ash/Core/BP_AshGameState",
+    },
+    "AC_AshTemperature": {
+        "BodyTemperature": 50.0, "TargetTemperature": 50.0,   # 50 = neutral
+        "TemperatureState": tag("Ash.Temperature.Normal"),
+        "StateTags": tags("Ash.Temperature.", ["Normal", "Cold", "Freezing"]),   # Platz = Stufe 0/1/2
+        "ColdBelow": 30.0, "FreezingBelow": 15.0,
+        "ChangePerSecond": 1.0,        # so schnell nähert sich die Körpertemperatur ihrem Zielwert (Punkte je Sekunde)
+        "NoManagerBaseTemp": 15.0,     # Luft-Temperatur auf Karten ohne Wettermanager
+        "HeatRadius": 600.0, "HeatStrength": 25.0,   # brennendes Lagerfeuer: volle Wärme am Feuer, 0 ab Radius (cm)
+        "ShelterHeight": 400.0,        # so hoch über dem Kopf zählt etwas als Dach (cm)
+        "ColdEffect": effect("Ash_Cold"), "FreezingEffect": effect("Ash_Freezing"),
+        "replicates": True,
+    },
+    "BP_AshStatusEffect_Cold": {
+        # ESRPG ersetzt damit Gehen (250), Laufen (450) und Sprinten (600) – unterkühlt geht nur noch langsames Laufen
+        "OverridedWalkSpeed": 300.0, "OverriddedWalkInterpSpeed": 5.0,
     },
 }
 
@@ -133,6 +162,26 @@ for folder, name, parent in ASSETS:
     saved.append((name, eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 print("ASH-P6 gespeichert:", saved)
 
+# Bauteile an die Spielfigur hängen (einmal; danach Figur kompilieren und speichern)
+for bp_path, comp_path, comp_name in ATTACH:
+    bp = unreal.load_asset(bp_path)
+    handles = sds.k2_gather_subobject_data_for_blueprint(bp)
+    names = []
+    for h in handles:
+        obj = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+        if obj:
+            names.append(obj.get_name().replace("_GEN_VARIABLE", ""))
+    if comp_name in names:
+        continue
+    params = unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=unreal.load_asset(comp_path).generated_class(), blueprint_context=bp)
+    handle, fail = sds.add_new_subobject(params)
+    if not sdl.is_handle_valid(handle):
+        raise RuntimeError(f"ASH-P6: {comp_name} nicht angelegt: {fail}")
+    sds.rename_subobject(handle, unreal.Text(comp_name))
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(f"ASH-P6 {bp.get_name()}: Bauteil {comp_name} angehängt, gespeichert:", eal.save_loaded_asset(bp, only_if_is_dirty=False))
+
 # Testkarte: Spielmodus BP_AshGameMode (sonst gäbe es dort keinen Wettermanager). Nur wenn sie gerade offen ist;
 # das Tal stellt Tools/setup_valley.py um.
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
@@ -157,6 +206,14 @@ if world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests"):
         drv = eas.spawn_actor_from_class(unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshSkyDriver").generated_class(), unreal.Vector(0.0, 0.0, 300.0))
         drv.set_actor_label("Ash_SkyDriver")
         added.append("Ash_SkyDriver")
+    # Testdach (Tag AshTestRoof): Platte 4 × 4 m in 3,2 m Höhe zum Prüfen von "überdacht" (Temperatur, Regen aufs Feuer)
+    if "Ash_Test_P6_Dach" not in labels:
+        roof = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(300.0, 900.0, 320.0))
+        roof.set_actor_label("Ash_Test_P6_Dach")
+        roof.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Cube"))
+        roof.set_actor_scale3d(unreal.Vector(4.0, 4.0, 0.2))
+        roof.tags = [unreal.Name("AshTestRoof")]
+        added.append("Ash_Test_P6_Dach")
     if added:
         unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
-    print("ASH-P6 L_AshTests Himmel: neu", added)
+    print("ASH-P6 L_AshTests: neu", added)

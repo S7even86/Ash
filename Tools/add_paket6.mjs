@@ -435,4 +435,128 @@ await writeFn(GAMESTATE, "SpawnWeatherManager", [], `(fn SpawnWeatherManager ()
 await compile(GAMESTATE);
 console.log(await call("read_graph_dsl", { graph: { refPath: `${GAMESTATE}:EventGraph` } }));
 
+// ---------- 4) Temperatur der Spielfigur ----------
+// Bauteil an BP_AshPlayerCharacter. Der Server rechnet einmal je Sekunde den Zielwert (Formel in BFL_AshTemperature)
+// aus Jahreszeit + Wetter + Nacht (Wettermanager), Lagerfeuern in der Nähe, Kleidung (Isolation) und Dach; die
+// Körpertemperatur nähert sich dem Ziel mit ChangePerSecond. Unter ColdBelow "kalt" (Effekt Ash_Cold: langsamer), unter
+// FreezingBelow "frierend" (zusätzlich Ash_Freezing: Schaden). BodyTemperature und TemperatureState replizieren.
+// Wärmequelle ist vorerst jedes brennende ESRPG-Lagerfeuer (BP_Building_Campfire.TurnedOn) – keine ESRPG-Änderung.
+const TEMP = `${SURVIVAL}/AC_AshTemperature.AC_AshTemperature`;
+const HANDLE = { refPath: "/Script/Engine.DataTableRowHandle" };
+const CAMPFIRE_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Campfire.BP_Building_Campfire_C";
+const ATTRIBUTES_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesComponent.BP_AttributesComponent_C";
+{
+  const have = await ensureVars(TEMP, [
+    ["BodyTemperature", "float", { rep: "RepNotify" }], ["TemperatureState", TAG, { rep: "Replicated" }],
+    ["TargetTemperature", "float"], ["TemperatureLevel", "int"], ["HeatAcc", "float"], ["bWarnedNoManager", "bool"],
+    ["StateTags", TAG, { container: "ARRAY", category: "Ash|Tuning" }],
+    ["ColdBelow", "float", { category: "Ash|Tuning" }], ["FreezingBelow", "float", { category: "Ash|Tuning" }],
+    ["ChangePerSecond", "float", { category: "Ash|Tuning" }], ["NoManagerBaseTemp", "float", { category: "Ash|Tuning" }],
+    ["HeatRadius", "float", { category: "Ash|Tuning" }], ["HeatStrength", "float", { category: "Ash|Tuning" }],
+    ["ShelterHeight", "float", { category: "Ash|Tuning" }],
+    ["ColdEffect", HANDLE, { category: "Ash|Tuning" }], ["FreezingEffect", HANDLE, { category: "Ash|Tuning" }]]);
+  await ensureDispatcher(TEMP, have, "OnTemperatureStateChanged", [["State", TAG]]);
+  await call("compile_blueprint", { blueprint: { refPath: TEMP }, warnings_as_errors: false });
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const OWNER = "(Components|GetOwner)";
+
+  await writeFn(TEMP, "GetHeatFromSources", [["Heat", "float", "out"]], `(fn GetHeatFromSources ()
+  ; Summe ueber alle brennenden Lagerfeuer: HeatStrength direkt am Feuer, linear auf 0 bis HeatRadius
+  (Variables|Default|SetHeatAcc 0.0)
+  (bind fires (Actor|GetAllActorsOfClass :ActorClass "${CAMPFIRE_C}"))
+  (for fire fires
+    (Variables|Default|SetHeatAcc (+ (Variables|Default|GetHeatAcc)
+      (select (Class|BPBuildingCampfire|GetTurnedOn :self fire)
+        (* ${T("HeatStrength")} (Math|Float|Max(Float) 0.0 (- 1.0 (/
+          (Math|Vector|Distance(Vector) :V1 (Transformation|GetActorLocation :self fire) :V2 (Transformation|GetActorLocation :self ${OWNER}))
+          (Math|Float|Max(Float) ${T("HeatRadius")} 1.0)))))
+        0.0))))
+  (return (Variables|Default|GetHeatAcc)))`);
+
+  await writeFn(TEMP, "GetInsulation", [["Insulation", "float", "out"]], `(fn GetInsulation ()
+  ; Isolation der angelegten Kleidung: ESRPG summiert den Kennwert Ash.Attributes.Insulation ueber die Ausruestung
+  (bind attributes (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "${ATTRIBUTES_C}"))
+  (Utilities|IsValid attributes
+    (:"Is Valid"
+      (return (Class|BPAttributesComponent|GetAttributeValue :self attributes
+        :Attribute (GameplayTags|MakeLiteralGameplayTag "(TagName=\\"Ash.Attributes.Insulation\\")"))))
+    (:"Is Not Valid"
+      (return 0.0))))`);
+
+  await writeFn(TEMP, "IsSheltered", [["bSheltered", "bool", "out"]], `(fn IsSheltered ()
+  ; Dach ueber dem Kopf: Strahl von 1 m ueber der Figurenmitte nach oben bis ShelterHeight (die eigene Figur zaehlt nicht)
+  (bind loc (Transformation|GetActorLocation :self ${OWNER}))
+  (bind (hit blocked) (Collision|LineTraceByChannel
+    :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 100.0))
+    :End (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z ${T("ShelterHeight")}))))
+  (return blocked))`);
+
+  await writeFn(TEMP, "SetEffect", [["Handle", HANDLE], ["bWanted", "bool"]], `(fn SetEffect (Handle bWanted)
+  ; Status-Effekt an- oder abschalten. Nie doppelt anwenden: ESRPG schaltet einen Tempo-Effekt sonst wieder aus.
+  (bind has (AbylitySystemLibrary|StatusEffects|DoesActorHasStatusEffectwithHandle :TargetActor ${OWNER} :StatusEffectHandle Handle))
+  (if (and bWanted (not has))
+    (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+      (:then
+        (AbylitySystemLibrary|StatusEffects|ApplyStatusEffecttoActor :TargetActor pawn :StatusEffectHandle Handle :InstigatorPawn pawn))
+      (:CastFailed))
+    (elif (and has (not bWanted))
+      (AbylitySystemLibrary|StatusEffects|RemoveStatusEffectfromActorbyHandle :TargetActor ${OWNER} :StatusEffectHandle Handle))))`);
+
+  await writeFn(TEMP, "ReconcileEffects", [], `(fn ReconcileEffects ()
+  ; jede Sekunde abgleichen (nach dem Laden bringt ESRPG gespeicherte Effekte von selbst zurueck)
+  (CallFunction|SetEffect :Handle ${T("ColdEffect")} :bWanted (>= (Variables|Default|GetTemperatureLevel) 1))
+  (CallFunction|SetEffect :Handle ${T("FreezingEffect")} :bWanted (>= (Variables|Default|GetTemperatureLevel) 2)))`);
+
+  await writeFn(TEMP, "UpdateState", [], `(fn UpdateState ()
+  ; Stufe 0 normal, 1 kalt, 2 frierend
+  (bind level (select (< (Variables|Default|GetBodyTemperature) ${T("FreezingBelow")}) 2
+                (select (< (Variables|Default|GetBodyTemperature) ${T("ColdBelow")}) 1 0)))
+  (if (!= level (Variables|Default|GetTemperatureLevel))
+    (Variables|Default|SetTemperatureLevel level)
+    (Variables|Default|SetTemperatureState (Utilities|Array|Get(acopy) ${T("StateTags")} (Variables|Default|GetTemperatureLevel)))
+    (Default|CallOnTemperatureStateChanged :State (Variables|Default|GetTemperatureState))))`);
+
+  await writeFn(TEMP, "StepTemperature", [["BaseTemp", "float"], ["WeatherMod", "float"]], `(fn StepTemperature (BaseTemp WeatherMod)
+  (bind heat (CallFunction|GetHeatFromSources))
+  (bind insulation (CallFunction|GetInsulation))
+  (bind sheltered (CallFunction|IsSheltered))
+  (bind target (Class|BFLAshTemperature|CalcBodyTemperature :BaseTemp BaseTemp :WeatherMod WeatherMod :HeatFromSources heat :Insulation insulation :bSheltered sheltered))
+  (Variables|Default|SetTargetTemperature target)
+  (Variables|Default|SetBodyTemperature (Math|Interpolation|FInterptoConstant :Current (Variables|Default|GetBodyTemperature)
+    :Target (Variables|Default|GetTargetTemperature) :DeltaTime 1.0 :InterpSpeed ${T("ChangePerSecond")}))
+  (CallFunction|UpdateState)
+  (CallFunction|ReconcileEffects))`);
+
+  await writeFn(TEMP, "WarnNoManager", [], `(fn WarnNoManager ()
+  (if (not (Variables|Default|GetWarnedNoManager))
+    (Variables|Default|SetWarnedNoManager true)
+    (Development|PrintString :InString "Ash: no weather manager - Temperatur rechnet mit fester Luft-Temperatur und ohne Wetter" :bPrintToScreen false :bPrintToLog true)))`);
+
+  await writeFn(TEMP, "ServerTick", [], `(fn ServerTick ()
+  ; einmal je Sekunde auf dem Server (Timer aus BeginPlay). Karte ohne Wettermanager: feste Luft-Temperatur, kein Wetter.
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (bind base (Class|BPAshWeatherManager|GetBaseTemperature :self manager))
+      (bind mod (Class|BPAshWeatherManager|GetTemperatureModifier :self manager))
+      (CallFunction|StepTemperature :BaseTemp base :WeatherMod mod))
+    (:"Is Not Valid"
+      (CallFunction|WarnNoManager)
+      (CallFunction|StepTemperature :BaseTemp ${T("NoManagerBaseTemp")} :WeatherMod 0.0))))`);
+
+  await writeFn(TEMP, "ForceBodyTemperature", [["NewValue", "float"]], `(fn ForceBodyTemperature (NewValue)
+  ; Server: Wert setzen (Laden, Test, spaeter Traenke)
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Variables|Default|SetBodyTemperature (Math|Float|Clamp(Float) NewValue 0.0 100.0))))`);
+
+  {
+    const graph = { refPath: `${TEMP}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))` });
+  }
+  await compile(TEMP);
+}
+
 console.log("ASH-P6 fertig – jetzt Tools/setup_paket6.py (Standardwerte, Speichern), dann die Prüfungen");

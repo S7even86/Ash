@@ -464,5 +464,126 @@
 		"Handles":
 		{
 		}
+	},
+	{
+		"Name": "Ash_Cold",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Ash_Cold"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Survival/BP_AshStatusEffect_Cold.BP_AshStatusEffect_Cold_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"AshEffects\", \"Ash_Cold.Desc\", \"Dir ist kalt: Du kommst nur noch langsam voran. Wärme dich am Feuer, zieh dich wärmer an oder geh unter ein Dach.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Water.T_Icon_Water'",
+		"IsPositiveEffect": false,
+		"Duration": 0,
+		"MaxStack": 1,
+		"EffectAttributes": [],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Ash_Freezing",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Ash_Freezing"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_TickDamage.BP_StatusEffect_TickDamage_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"AshEffects\", \"Ash_Freezing.Desc\", \"Du erfrierst: Du verlierst 1 Leben pro Sekunde, bis dir wieder wärmer ist.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hotbar_Health.T_Icon_Hotbar_Health'",
+		"IsPositiveEffect": false,
+		"Duration": 0,
+		"MaxStack": 1,
+		"EffectAttributes": [],
+		"EffectAttributesMapped":
+		{
+			"DamagePerSecond":
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.StatusEffect.Damage.ValuePerSecond"
+				},
+				"Value": 1
+			}
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
+	},
+	{
+		"Name": "Ash_Exhausted",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Ash_Exhausted"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_ChangeState.BP_StatusEffect_ChangeState_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"AshEffects\", \"Ash_Exhausted.Desc\", \"Du bist übermüdet: 30 Ausdauer weniger, bis du geschlafen hast.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
+		"IsPositiveEffect": false,
+		"Duration": 0,
+		"MaxStack": 1,
+		"EffectAttributes": [],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": -30
+			}
+		],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
 	}
 ]
