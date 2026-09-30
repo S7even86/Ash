@@ -8,10 +8,14 @@
 // Aufbau:
 //   AC_AshCameraMode (Bauteil an BP_AshPlayerCharacter, nur lokal, nicht repliziert)
 //     bFirstPerson, ToggleCameraMode(), SetFirstPerson(bNew, bSave), Dispatcher OnCameraModeChanged(bFirstPerson)
-//     ApplyCameraMode: Bauteile mit Tag "AshHideInFirstPerson" (Kopf, Haare) für den eigenen Blick ausblenden (Schatten bleibt),
-//       Kamera-Nachziehen aus, ESRPG das Kamera-Ziel neu wählen lassen.
+//     ApplyCameraMode: ESRPG das Kamera-Ziel neu wählen lassen (Federarm blendet dann weich auf 0 bzw. zurück).
+//     UpdateHeadVisibility: Bauteile mit Tag "AshHideInFirstPerson" (Kopf, Haare) für den eigenen Blick ausblenden (Schatten
+//       bleibt) – abhängig vom ABSTAND der Kamera zu den Augen, nicht vom Umschalt-Zeitpunkt: der Kopf verschwindet erst,
+//       wenn die Kamera am Kopf ankommt, und erscheint wieder, wenn sie sich entfernt (Befund f1, Test Woche 3: vorher sah
+//       man beim Umschalten ca. 0,35 s lang den Körper ohne Kopf). Kamera-Nachziehen ist genau so lange aus.
 //     TickLocal (nur lokal gesteuerte Figur): gespeicherte Wahl einmal laden; Körper folgt dem Blick sofort; Federarm-Drehpunkt
-//       an die Augen (Socket "AshEyes" am Kopf des Körper-Meshes).
+//       an die Augen (Socket "AshEyes" am Kopf des Körper-Meshes); letzte Strecke der Kamera durch den (ausgeblendeten) Kopf
+//       zügig zu Ende fahren.
 //   BP_AshPlayerCharacter: überschreibt ESRPG SetAimingCamera (Ereignis -> AshSetAimingCamera): in der Ich-Sicht gilt die
 //     Kamera-Zeile Player_FirstPerson aus DT_StanceCameraSettings; Taste AshToggleCamera -> AshToggleCameraMode.
 //   ESRPG BP_GameSave_Settings: Variable AshFirstPerson (gemerkte Wahl je Rechner) – Eintrag in docs/esrpg-changes.md.
@@ -68,7 +72,8 @@ if (!(await call("list_variables", { blueprint: { refPath: SETTINGS } })).includ
 
 // ---------- 2) Bauteil: Variablen, Dispatcher ----------
 const acVars = await call("list_variables", { blueprint: { refPath: AC } });   // Fehler = Bauteil fehlt -> erst setup_first_person.py
-for (const [name, type] of [["bFirstPerson", "bool"], ["bSettingLoaded", "bool"], ["EyeHeightOffset", "float"], ["BlendSpeed", "float"], ["EyeOffset", "Vector"]]) {
+for (const [name, type] of [["bFirstPerson", "bool"], ["bSettingLoaded", "bool"], ["EyeHeightOffset", "float"], ["BlendSpeed", "float"], ["EyeOffset", "Vector"],
+  ["bHeadHidden", "bool"], ["HeadHideDistance", "float"], ["HeadShowDistance", "float"], ["FinishSpeed", "float"]]) {
   if (!acVars.includes(name)) await call("add_variable", { blueprint: { refPath: AC }, name, type_name: type });
 }
 if (!acVars.includes("OnCameraModeChanged")) {
@@ -79,23 +84,47 @@ await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors
 
 // ---------- 3) Bauteil: Funktionen (Reihenfolge: Aufgerufene zuerst) ----------
 await writeFn(AC, "ApplyCameraMode", [], `(fn ApplyCameraMode ()
-  ; Kopf und Haare (Bauteile mit Tag AshHideInFirstPerson) fuer den eigenen Blick aus-/einblenden, Schatten bleibt.
-  (bind fp (Variables|Default|GetFirstPerson))
-  (bind owner (Components|GetOwner))
-  (for comp (Actor|GetComponentsbyTag :self owner :ComponentClass "/Script/Engine.PrimitiveComponent" :Tag "AshHideInFirstPerson")
-    (bind prim (Utilities|Casting|CastToPrimitiveComponent :Object comp)
-      (:then
-        (Rendering|SetOwnerNoSee :self prim :bNewOwnerNoSee fp)
-        (Rendering|SetCastHiddenShadow :self prim :NewCastHiddenShadow fp))
-      (:CastFailed)))
-  (Default|CallOnCameraModeChanged :bFirstPerson fp)
-  ; Kamera-Ziel neu waehlen lassen: SetAimingCamera(Client) laeuft lokal und ruft SetAimingCamera
-  ; (BP_AshPlayerCharacter nimmt in First Person die Zeile Player_FirstPerson). Direkter Aufruf geht per DSL nicht
-  ; (Typ-ID doppelt: BP_Character_Human und BP_Character_Player).
-  (bind player (Utilities|Casting|CastToBP_Character_Player :Object owner)
+  ; Sicht wurde gewechselt: Bescheid geben und ESRPG das Kamera-Ziel neu waehlen lassen. SetAimingCamera(Client) laeuft
+  ; lokal und ruft SetAimingCamera (BP_AshPlayerCharacter nimmt in First Person die Zeile Player_FirstPerson). Direkter
+  ; Aufruf geht per DSL nicht (Typ-ID doppelt: BP_Character_Human und BP_Character_Player).
+  ; Kopf/Haare blendet UpdateHeadVisibility aus, sobald die Kamera am Kopf ankommt (nicht hier).
+  (Default|CallOnCameraModeChanged :bFirstPerson (Variables|Default|GetFirstPerson))
+  (bind player (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
     (:then
-      (Class|SpringArmComponent|SetEnableCameraLag :self (Class|BPCharacterPlayer|GetCameraBoom :self player) :bEnableCameraLag (not fp))
       (Class|BPCharacterPlayer|SetAimingCamera(Client) :self player :NewAiming (Class|BPCharacterPlayer|GetIsAimingCamera :self player)))
+    (:CastFailed)))`);
+
+await writeFn(AC, "UpdateHeadVisibility", [["bLocal", "bool"]], `(fn UpdateHeadVisibility (bLocal)
+  ; Kopf und Haare (Tag AshHideInFirstPerson) nur fuer den eigenen Blick ausblenden, Schatten bleibt.
+  ; Ich-Sicht: ausblenden, sobald die Kamera (Ende des Federarms) naeher als HeadHideDistance an den Augen ist oder der
+  ;   Federarm kuerzer als 40 cm; danach bleibt es dabei (schnelle Animationen sollen den Kopf nicht aufblitzen lassen).
+  ; Schulter-Sicht: wieder einblenden, sobald die Kamera weiter als HeadShowDistance weg ist. Das Arm-Ende ist hier der
+  ;   Stand des letzten Bildes (der Federarm rechnet nach diesem Bauteil); die Federarm-Laenge ist schon die dieses Bildes
+  ;   -> beide pruefen, sonst kaeme der Kopf ein Bild zu spaet zurueck.
+  ; Nicht (mehr) lokal gesteuert: immer einblenden.
+  (bind player (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
+    (:then
+      (bind boom (Class|BPCharacterPlayer|GetCameraBoom :self player))
+      (bind mesh (Class|Character|GetMesh :self player))
+      (bind campos (.location (Transformation|GetSocketTransform :self boom :InSocketName "SpringEndpoint" :TransformSpace "RTS_World")))
+      (bind eyepos (select (Transformation|DoesSocketExist :self mesh :InSocketName "AshEyes")
+                     (Transformation|GetSocketLocation :self mesh :InSocketName "AshEyes")
+                     (+ (Transformation|GetWorldLocation :self boom) (Class|SpringArmComponent|GetTargetOffset :self boom))))
+      (bind dist (Math|Vector|Distance(Vector) :V1 campos :V2 eyepos))
+      (bind hidden (Variables|Default|GetHeadHidden))
+      (bind want (and bLocal
+                   (select (Variables|Default|GetFirstPerson)
+                     (or hidden (or (< dist (Variables|Default|GetHeadHideDistance)) (< (Class|SpringArmComponent|GetTargetArmLength :self boom) 40.0)))
+                     (and hidden (and (< dist (Variables|Default|GetHeadShowDistance)) (< (Class|SpringArmComponent|GetTargetArmLength :self boom) (Variables|Default|GetHeadShowDistance)))))))
+      (if (!= want hidden)
+        (Variables|Default|SetHeadHidden want)
+        (Class|SpringArmComponent|SetEnableCameraLag :self boom :bEnableCameraLag (not want))
+        (for comp (Actor|GetComponentsbyTag :self player :ComponentClass "/Script/Engine.PrimitiveComponent" :Tag "AshHideInFirstPerson")
+          (bind prim (Utilities|Casting|CastToPrimitiveComponent :Object comp)
+            (:then
+              (Rendering|SetOwnerNoSee :self prim :bNewOwnerNoSee want)
+              (Rendering|SetCastHiddenShadow :self prim :NewCastHiddenShadow want))
+            (:CastFailed)))))
     (:CastFailed)))`);
 
 await writeFn(AC, "SetFirstPerson", [["bNew", "bool"], ["bSave", "bool"]], `(fn SetFirstPerson (bNew bSave)
@@ -117,16 +146,27 @@ await writeFn(AC, "ToggleCameraMode", [], `(fn ToggleCameraMode ()
   ; Taste V (Aktion AshToggleCamera): zwischen Schulter-Sicht und First Person wechseln und die Wahl merken.
   (CallFunction|SetFirstPerson :bNew (not (Variables|Default|GetFirstPerson)) :bSave true))`);
 
+await writeFn(AC, "SnapCameraToMode", [], `(fn SnapCameraToMode ()
+  ; Beim Laden einer gespeicherten Ich-Sicht (Spielstart, Wiedereinstieg): Federarm sofort auf 0 statt einer Kamerafahrt
+  ; von hinten in den Kopf. ESRPG blendet vom aktuellen Wert aus weiter, das Ziel ist ohnehin 0.
+  (bind player (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
+    (:then
+      (if (Variables|Default|GetFirstPerson)
+        (Class|SpringArmComponent|SetTargetArmLength :self (Class|BPCharacterPlayer|GetCameraBoom :self player) :TargetArmLength 0.0)))
+    (:CastFailed)))`);
+
 await writeFn(AC, "LoadSavedModeOnce", [], `(fn LoadSavedModeOnce ()
   ; Einmal pro Figur, sobald sie lokal gesteuert wird: gespeicherte Sicht aus den Einstellungen uebernehmen.
+  ; Als geladen gilt es erst, wenn die Einstellungen da sind (sonst naechster Tick erneut).
   (if (not (Variables|Default|GetSettingLoaded))
-    (Variables|Default|SetSettingLoaded true)
     (bind gi (Utilities|Casting|CastToBP_GameInstance :Object (Game|GetGameInstance))
       (:then
         (bind settings (Class|BPGameInstance|GetSettingsGameSave :self gi))
         (Utilities|IsValid settings
           (:"Is Valid"
-            (CallFunction|SetFirstPerson :bNew (Class|BPGameSaveSettings|GetAshFirstPerson :self settings) :bSave false))
+            (Variables|Default|SetSettingLoaded true)
+            (CallFunction|SetFirstPerson :bNew (Class|BPGameSaveSettings|GetAshFirstPerson :self settings) :bSave false)
+            (CallFunction|SnapCameraToMode))
           (:"Is Not Valid")))
       (:CastFailed))))`);
 
@@ -148,6 +188,7 @@ await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (Delt
   ; Nur fuer die lokal gesteuerte Figur (Aufruf aus Tick).
   (CallFunction|LoadSavedModeOnce)
   (CallFunction|SnapBodyToView)
+  (CallFunction|UpdateHeadVisibility :bLocal true)
   (bind fp (Variables|Default|GetFirstPerson))
   (bind player (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
     (:then
@@ -166,7 +207,13 @@ await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (Delt
       (Variables|Default|SetEyeOffset
         (Math|Interpolation|VInterpTo :Current (Variables|Default|GetEyeOffset) :Target target :DeltaTime DeltaSeconds :InterpSpeed (Variables|Default|GetBlendSpeed)))
       (Class|SpringArmComponent|SetTargetOffset :self boom :TargetOffset
-        (Math|Transform|TransformDirection :T (Transformation|GetActorTransform :self player) :Direction (Variables|Default|GetEyeOffset))))
+        (Math|Transform|TransformDirection :T (Transformation|GetActorTransform :self player) :Direction (Variables|Default|GetEyeOffset)))
+      ; Ist der Kopf ausgeblendet, die restliche Strecke zuegig zu Ende fahren (ESRPG blendet exponentiell aus und
+      ; braeuchte fuer die letzten 40 cm noch ca. 0,5 s, in denen man beim Hinunterschauen den offenen Hals saehe).
+      ; ESRPG rechnet im naechsten Tick vom aktuellen Wert des Federarms weiter.
+      (if (and fp (Variables|Default|GetHeadHidden))
+        (Class|SpringArmComponent|SetTargetArmLength :self boom :TargetArmLength
+          (Math|Interpolation|FInterptoConstant :Current (Class|SpringArmComponent|GetTargetArmLength :self boom) :Target 0.0 :DeltaTime DeltaSeconds :InterpSpeed (Variables|Default|GetFinishSpeed)))))
     (:CastFailed)))`);
 
 // ---------- 4) Bauteil: Ereignisse ----------
@@ -181,7 +228,10 @@ await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (Delt
   (bind pawn (Utilities|Casting|CastToPawn :Object (Components|GetOwner))
     (:then
       (if (Pawn|IsLocallyControlled :self pawn)
-        (CallFunction|TickLocal :DeltaSeconds DeltaSeconds)))
+        (CallFunction|TickLocal :DeltaSeconds DeltaSeconds)
+        (else
+          ; nicht (mehr) lokal gesteuert: ein ausgeblendeter Kopf kommt zurueck
+          (CallFunction|UpdateHeadVisibility :bLocal false))))
     (:CastFailed)))` });
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: true });
   console.log("ASH-FP AC_AshCameraMode kompiliert");
@@ -211,7 +261,10 @@ if (!hasComp) {
       (:then
         (bind (fpcam fpaim) (Utilities|Struct|BreakSTRStanceCameraSettings row))
         (Variables|State|Camera|SetTargetCameraSettings fpcam))
-      (:RowNotFound))
+      (:RowNotFound
+        ; Zeile fehlt (z. B. nach einem ESRPG-Update der Tabelle): wie Schulter-Sicht, statt gar kein Ziel zu setzen
+        (bind (cam0 aim0) (Utilities|Struct|BreakSTRStanceCameraSettings (Variables|State|Camera|GetCurrentCameraSettings)))
+        (Variables|State|Camera|SetTargetCameraSettings (select NewAiming aim0 cam0))))
     (else
       (bind (cam aim) (Utilities|Struct|BreakSTRStanceCameraSettings (Variables|State|Camera|GetCurrentCameraSettings)))
       (Variables|State|Camera|SetTargetCameraSettings (select NewAiming aim cam)))))`);

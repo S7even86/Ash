@@ -53,8 +53,14 @@ print("ASH-FP Zeilen:", len(lib.get_data_table_row_names(dt)))
 #    und alles speichern, was Paket 3 anfasst. Reihenfolge insgesamt: dieses Skript -> add_first_person.mjs ->
 #    create_player_character.py (hängt das Bauteil an die Figur) -> add_first_person.mjs -> dieses Skript.
 AC_PATH, AC_NAME = "/Game/Ash/Systems/Camera", "AC_AshCameraMode"
-DEFAULTS = {"EyeHeightOffset": 12.0,  # Ersatz-Augenhöhe (cm über dem Federarm-Drehpunkt), falls dem Körper der Socket AshEyes fehlt
-            "BlendSpeed": 12.0}       # Tempo, mit dem die Kamera den Augen folgt (dämpft das Wackeln der Animation)
+DEFAULTS = {"EyeHeightOffset": 12.0,   # Ersatz-Augenhöhe (cm über dem Federarm-Drehpunkt), falls dem Körper der Socket AshEyes fehlt
+            "BlendSpeed": 12.0,        # Tempo, mit dem die Kamera den Augen folgt (dämpft das Wackeln der Animation)
+            # Kopf/Haare ausblenden, wenn die Kamera näher als … cm an den Augen ist (der Hinterkopf liegt ca. 20–25 cm
+            # hinter den Augen, die Kamera schneidet ab 10 cm davor) bzw. wieder einblenden ab … cm. Bei langen Frisuren
+            # erhöhen. Einblenden muss klar unter ca. 60 cm bleiben (engste Schulter-Kamera: Zielen mit dem Gewehr).
+            "HeadHideDistance": 45.0,
+            "HeadShowDistance": 45.0,
+            "FinishSpeed": 400.0}      # cm/s für die letzte Strecke der Kamera durch den ausgeblendeten Kopf
 eal = unreal.EditorAssetLibrary
 ac = unreal.load_asset(f"{AC_PATH}/{AC_NAME}")
 if not ac:
@@ -72,9 +78,11 @@ try:
 except Exception as e:  # Variablen fehlen noch -> erst add_first_person.mjs ausführen
     print("ASH-FP Standardwerte noch nicht gesetzt (erst add_first_person.mjs):", e)
 saved = []
-for path in (f"{AC_PATH}/{AC_NAME}", "/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Settings",
-             "/Game/Ash/Characters/Player/BP_AshPlayerCharacter",
-             "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"):  # Socket AshEyes (add_first_person.mjs)
+# alle Körper-Meshes mit dem Socket AshEyes (add_first_person.mjs legt ihn an jedem vorhandenen MetaHuman-Körper an)
+bodies = [str(d.package_name) for d in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path("/Game/MetaHumans", recursive=True)
+          if str(d.asset_class_path.asset_name) == "SkeletalMesh" and str(d.asset_name).endswith("_BodyMesh")]
+for path in [f"{AC_PATH}/{AC_NAME}", "/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Settings",
+             "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"] + bodies:
     asset = unreal.load_asset(path)
     asset.modify()
     saved.append((path.split("/")[-1], eal.save_loaded_asset(asset, only_if_is_dirty=False)))
