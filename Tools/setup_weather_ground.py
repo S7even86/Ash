@@ -1,0 +1,136 @@
+# Wetter auf dem Boden (01.10.2026): fügt die Nässe-/Schnee-Funktion von Dynamic Volumetric Sky (MF_SnowandRain:
+# Nässe mit Pfützen, Regenringen und Rinnspuren über MPC_SnowandRain.RainAmount, Schnee auf allem, was nach oben zeigt,
+# über SnowAmount) in die Grund-Materialien von Boden, Wegen, Dächern und Bauteilen ein. Die Stärke stellt
+# BP_AshSkyDriver zur Laufzeit (Nässe baut sich auf und trocknet, Schnee bleibt liegen und schmilzt).
+# Zwei Arten Material:
+#   - mit Material-Attributen (Landschaft, Felsen): Funktion zwischen den Attribut-Ausgang und das Material.
+#   - mit Einzel-Ausgängen: Grundfarbe/Metall/Glanz/Rauheit/Normale/Umgebungsverdeckung → Attribute bündeln →
+#     Funktion → wieder aufteilen → zurück an dieselben Ausgänge.
+# Hersteller-Materialien unter Content/Vendor/ sind nicht in git – nach einer Neuinstallation dieses Skript erneut
+# ausführen. ESRPG-Materialien sind in git (Eintrag in docs/esrpg-changes.md). Mehrfach ausführbar: ist die Funktion
+# schon eingesetzt, passiert nichts.
+# Aufruf: Tools/ue_remote.py G:/Game/Tools/setup_weather_ground.py --timeout 30   (Editor offen, kein Play)
+# Ausgabe: "ASH-GROUND <Material>: eingesetzt | schon drin | FEHLT ..." und am Ende "ASH-GROUND fertig".
+import unreal
+
+MF = "/Game/Vendor/DynamicVolumetricSky/Materials/MaterialFunctions/MF_SnowandRain"
+MGE = "/Game/Vendor/MedievalGameEnvironment/Materials/"
+MATERIALS = [
+    MGE + "Landscape/M_Landscape_Master",   # Tal-Landschaft
+    MGE + "Masters/M_BlendMaster",          # Gelände-Felsen (Megascans)
+    MGE + "Masters/M_BlendMaster_Paint",    # Wege (Spline-Straßen)
+    MGE + "Masters/M_RoofMaster",           # Dächer
+    MGE + "Masters/M_StandardMaster",       # Zäune, Kisten, Kleinkram
+    MGE + "Masters/M_GlobalRGB_Blend",      # Balken, Hauswände
+    "/Game/EasySurvivalRPG/Materials/Masters/MM_Base",   # ESRPG-Bauteile und Gegenstände
+    "/Game/EasySurvivalRPG/Materials/Masters/MM_Rocks",  # ESRPG-Felsen
+]
+# Einzel-Ausgang → Name des Attributs (MakeMaterialAttributes-Eingang = BreakMaterialAttributes-Ausgang)
+PINS = [("MP_BASE_COLOR", "BaseColor"), ("MP_METALLIC", "Metallic"), ("MP_SPECULAR", "Specular"),
+        ("MP_ROUGHNESS", "Roughness"), ("MP_NORMAL", "Normal"), ("MP_AMBIENT_OCCLUSION", "AmbientOcclusion")]
+mel = unreal.MaterialEditingLibrary
+P = unreal.MaterialProperty
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError("ASH-GROUND: Play läuft – erst beenden")
+mf = unreal.load_asset(MF)
+if not mf:
+    raise RuntimeError(f"ASH-GROUND: {MF} fehlt (Dynamic Volumetric Sky nicht unter Vendor/)")
+
+
+def is_ours(node):
+    return isinstance(node, unreal.MaterialExpressionMaterialFunctionCall) and node.get_editor_property("material_function") == mf
+
+
+def xy(node):
+    return node.get_editor_property("material_expression_editor_x"), node.get_editor_property("material_expression_editor_y")
+
+
+def insert_attributes(mat):
+    prop = P.MP_MATERIAL_ATTRIBUTES
+    src = mel.get_material_property_input_node(mat, prop)
+    if is_ours(src):
+        return "schon drin"
+    if src is None:
+        return "FEHLT – Ausgang Material Attributes ist leer"
+    out = mel.get_material_property_input_node_output_name(mat, prop)
+    x, y = xy(src)
+    call = mel.create_material_expression(mat, unreal.MaterialExpressionMaterialFunctionCall, x + 300, y)
+    call.set_editor_property("material_function", mf)
+    if not (mel.connect_material_expressions(src, out, call, "MaterialAttribute") and mel.connect_material_property(call, "Result", prop)):
+        raise RuntimeError(f"ASH-GROUND {mat.get_path_name()}: Verbinden fehlgeschlagen")
+    return f"eingesetzt (Attribute hinter {type(src).__name__})"
+
+
+SCALARS = ("Metallic", "Specular", "Roughness", "AmbientOcclusion")
+
+
+def mask_scalars(mat, make):
+    # Einzelwert-Attribute nehmen nur einen Kanal – manche Materialien führen einen Vektor an Glanz/Metall (am
+    # Material-Ausgang still gekürzt, im Bündel ein Fehler "Error on property Specular") → R-Kanal davor
+    names = list(mel.get_material_expression_input_names(make))
+    ins = mel.get_inputs_for_material_expression(mat, make)
+    fixed = []
+    for attr in SCALARS:
+        node = ins[names.index(attr)]
+        if node is None or isinstance(node, unreal.MaterialExpressionComponentMask):
+            continue
+        out = mel.get_input_node_output_name_for_material_expression(make, node) or ""
+        x, y = xy(make)
+        mask = mel.create_material_expression(mat, unreal.MaterialExpressionComponentMask, x - 200, y + 60 * len(fixed) + 80)
+        mask.set_editor_property("r", True)
+        for c in ("g", "b", "a"):
+            mask.set_editor_property(c, False)
+        if not (mel.connect_material_expressions(node, out, mask, "") and mel.connect_material_expressions(mask, "", make, attr)):
+            raise RuntimeError(f"ASH-GROUND {mat.get_path_name()}: Kanal-Maske für {attr} fehlgeschlagen")
+        fixed.append(attr)
+    return fixed
+
+
+def insert_split(mat):
+    base = mel.get_material_property_input_node(mat, P.MP_BASE_COLOR)
+    if isinstance(base, unreal.MaterialExpressionBreakMaterialAttributes):
+        feeding = mel.get_inputs_for_material_expression(mat, base)
+        if any(is_ours(n) for n in feeding):
+            make = mel.get_inputs_for_material_expression(mat, feeding[0])[0]
+            fixed = mask_scalars(mat, make)
+            return ("eingesetzt (nachgebessert: Kanal-Maske " + ", ".join(fixed) + ")") if fixed else "schon drin"
+    sources = []
+    for prop_name, attr in PINS:
+        prop = getattr(P, prop_name)
+        node = mel.get_material_property_input_node(mat, prop)
+        if node:
+            sources.append((prop, attr, node, mel.get_material_property_input_node_output_name(mat, prop)))
+    if not sources:
+        return "FEHLT – keine Ausgänge verbunden"
+    x = max(xy(n)[0] for _, _, n, _ in sources) + 350
+    y = min(xy(n)[1] for _, _, n, _ in sources)
+    make = mel.create_material_expression(mat, unreal.MaterialExpressionMakeMaterialAttributes, x, y)
+    call = mel.create_material_expression(mat, unreal.MaterialExpressionMaterialFunctionCall, x + 300, y)
+    call.set_editor_property("material_function", mf)
+    brk = mel.create_material_expression(mat, unreal.MaterialExpressionBreakMaterialAttributes, x + 600, y)
+    for prop, attr, node, out in sources:
+        if not mel.connect_material_expressions(node, out, make, attr):
+            raise RuntimeError(f"ASH-GROUND {mat.get_path_name()}: {attr} nicht ins Bündel")
+    mask_scalars(mat, make)
+    if not mel.connect_material_expressions(make, "", call, "MaterialAttribute"):
+        raise RuntimeError(f"ASH-GROUND {mat.get_path_name()}: Bündel nicht in die Funktion")
+    if not any(mel.connect_material_expressions(call, "Result", brk, n) for n in ("Attr", "MaterialAttributes", "")):
+        raise RuntimeError(f"ASH-GROUND {mat.get_path_name()}: Funktion nicht ins Aufteilen")
+    for prop, attr, node, out in sources:
+        if not mel.connect_material_property(brk, attr, prop):
+            raise RuntimeError(f"ASH-GROUND {mat.get_path_name()}: {attr} nicht zurück an den Ausgang")
+    return "eingesetzt (" + ", ".join(a for _, a, _, _ in sources) + ")"
+
+
+for path in MATERIALS:
+    mat = unreal.load_asset(path)
+    if not mat:
+        print(f"ASH-GROUND {path}: FEHLT")
+        continue
+    result = insert_attributes(mat) if mat.get_editor_property("use_material_attributes") else insert_split(mat)
+    if result.startswith("eingesetzt"):
+        mel.recompile_material(mat)
+        unreal.EditorAssetLibrary.save_loaded_asset(mat, only_if_is_dirty=False)
+    print(f"ASH-GROUND {path}: {result}")
+print("ASH-GROUND fertig")
