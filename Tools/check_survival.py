@@ -8,6 +8,8 @@
 #   - Lagerfeuer: brennend wärmt es in der Nähe (25 Punkte direkt am Feuer, 0 ab 6 m), aus wärmt es nicht.
 #   - Dach über dem Kopf zählt als geschützt.
 #   - Regen löscht ein brennendes Lagerfeuer im Freien, das Lagerfeuer unter dem Testdach brennt weiter.
+#   - Anzeige (WBP_AshSurvivalInfo, oben rechts): in jedem Fenster genau eine, mit Tag/Uhrzeit/Wetter, Temperatur und
+#     Müdigkeit der eigenen Figur.
 #   - Müdigkeit (Bauteil AshFatigue): +4 je Spielstunde; über 80 Effekt Ash_Exhausted (Ausdauer-Maximum −30).
 #   - Schlafen: ein Spieler allein überspringt die Nacht nicht; schlafen alle, ist es 6 Uhr am nächsten Tag, alle sind
 #     wach, Bett erholt voll, Schlafrolle 30 %. Am Tag wird keine Zeit übersprungen. E an der Schlafrolle legt schlafen,
@@ -26,7 +28,8 @@ ITEMS = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eal = unreal.EditorAssetLibrary
-missing = [p for p in (COMP, MANAGER) if not eal.does_asset_exist(p)]
+HUD = "/Game/Ash/UI/WBP_AshSurvivalInfo"
+missing = [p for p in (COMP, MANAGER, HUD) if not eal.does_asset_exist(p)]   # (im Play antwortet EditorAssetLibrary nicht)
 if missing:
     raise RuntimeError("ASH-SURVIVALCHECK FAILED: Assets fehlen: " + ", ".join(missing))
 if les.is_in_play_in_editor():
@@ -39,6 +42,7 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
 char_cls = unreal.load_asset(CHAR).generated_class()
 mgr_cls = unreal.load_asset(MANAGER).generated_class()
 fire_cls = unreal.load_asset(FIRE).generated_class()
+hud_cls = unreal.load_asset(HUD).generated_class()
 st = {"t": 0.0, "step": 0, "errs": [], "m": {}}
 
 
@@ -129,6 +133,22 @@ def day_check(_):
     if effects(host_char()):
         err(f"Herbsttag: Effekte {effects(host_char())}, erwartet keine")
     st["m"]["speed"] = host_char().character_movement.max_walk_speed
+
+
+def hud_check(_):
+    for i, w in enumerate(worlds()):
+        widgets = list(unreal.WidgetLibrary.get_all_widgets_of_class(w, hud_cls, True))
+        if len(widgets) != 1:
+            err(f"Welt {i + 1}: {len(widgets)} Anzeigen WBP_AshSurvivalInfo, erwartet genau 1")
+            continue
+        texts = {n: str(widgets[0].get_editor_property(n).get_text()) for n in ("ClockText", "TempText", "FatigueText")}
+        own = unreal.GameplayStatics.get_player_controller(w, 0).get_controlled_pawn()
+        body, tired = round(temp(own).get_editor_property("BodyTemperature")), round(part(own, "AshFatigue").get_editor_property("Fatigue"))
+        print(f"ASH-SURVIVALCHECK Anzeige Welt {i + 1}: {texts} (Körper {body}, Müdigkeit {tired})")
+        if not texts["ClockText"].startswith("Tag ") or "12:" not in texts["ClockText"] or "klar" not in texts["ClockText"]:
+            err(f"Welt {i + 1}: Uhr-Zeile '{texts['ClockText']}', erwartet 'Tag N, 12:MM – klar'")
+        if str(body) not in texts["TempText"] or str(tired) not in texts["FatigueText"]:
+            err(f"Welt {i + 1}: Anzeige {texts}, erwartet Temperatur {body} und Müdigkeit {tired}")
 
 
 def night_rain(body):
@@ -409,7 +429,7 @@ def moved_check(_):
         err(f"Bewegen weckt nicht auf: {v}")
 
 
-STEPS = [(12, start), (19, day_check),
+STEPS = [(12, start), (19, day_check), (19.2, hud_check),
          (19.5, night_rain(31.0)), (23.5, state_check("kalt", "Ash.Temperature.Cold", ["Ash_Cold"], slower=True)),
          (24, night_rain(16.0)), (30, state_check("frierend", "Ash.Temperature.Freezing", ["Ash_Cold", "Ash_Freezing"], slower=True, hurt=True)),
          (30.5, warm), (35, state_check("wieder warm", "Ash.Temperature.Normal", [], slower=False)),

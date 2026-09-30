@@ -866,4 +866,123 @@ const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
   await compile(MANAGER);
 }
 
+// ---------- 7) Anzeige oben rechts ----------
+// WBP_AshSurvivalInfo: drei Zeilen (Tag/Uhrzeit/Wetter, Temperatur, Müdigkeit). Das Temperatur-Bauteil der eigenen Figur
+// legt die Anzeige an (erst wenn die Figur lokal gesteuert wird) und füllt sie in jedem Bild; endet die Figur (Tod,
+// Abmelden), verschwindet die Anzeige mit ihr. Kein Eingriff in das ESRPG-HUD.
+const HUD = "/Game/Ash/UI/WBP_AshSurvivalInfo.WBP_AshSurvivalInfo";
+const HUD_C = `${HUD}_C`;
+const UMG = "UMGToolSet.UMGToolSet";
+const OT = "editor_toolset.toolsets.object.ObjectTools";
+{
+  // --- Aufbau der Anzeige ---
+  const tree = await call("GetWidgets", { widgetBlueprint: { refPath: HUD } }, UMG);
+  const names = tree.widgets.map(w => w.widgetName);
+  let box = tree.widgets.find(w => w.widgetName === "InfoBox")?.widget;
+  if (!box) box = (await call("AddWidget", { widgetBlueprint: { refPath: HUD }, widgetClass: { refPath: "/Script/UMG.VerticalBox" }, widgetDisplayName: "InfoBox", parentWidget: null }, UMG)).widget;
+  for (const name of ["ClockText", "TempText", "FatigueText"]) {
+    let w = tree.widgets.find(x => x.widgetName === name);
+    if (!w) w = await call("AddWidget", { widgetBlueprint: { refPath: HUD }, widgetClass: { refPath: "/Script/UMG.TextBlock" }, widgetDisplayName: name, parentWidget: box }, UMG);
+    await call("ToggleWidgetAsVariable", { widgetBlueprint: { refPath: HUD }, widget: w.widget, bIsVariable: true }, UMG);
+    // rechtsbündig, mit Schatten (lesbar vor hellem Himmel)
+    await call("set_properties", { instance: w.widget, values: JSON.stringify({
+      text: "", justification: "Right", shadowOffset: { x: 1.5, y: 1.5 }, shadowColorAndOpacity: { r: 0, g: 0, b: 0, a: 0.85 } }) }, OT);
+    await call("set_properties", { instance: w.slot, values: JSON.stringify({ horizontalAlignment: "HAlign_Right",
+      padding: { left: 0, top: name === "ClockText" ? 125 : 2, right: 28, bottom: 0 } }) }, OT);
+  }
+  await call("CompileWidgetBlueprint", { widgetBlueprint: { refPath: HUD } }, UMG);
+
+  await writeFn(HUD, "UpdateInfo", [["Clock", "string"], ["Temperature", "string"], ["Fatigue", "string"]], `(fn UpdateInfo (Clock Temperature Fatigue)
+  (Widget|SetText(Text) :self (Variables|WBP_AshSurvivalInfo|GetClockText) :InText (Utilities|Text|ToText(String) Clock))
+  (Widget|SetText(Text) :self (Variables|WBP_AshSurvivalInfo|GetTempText) :InText (Utilities|Text|ToText(String) Temperature))
+  (Widget|SetText(Text) :self (Variables|WBP_AshSurvivalInfo|GetFatigueText) :InText (Utilities|Text|ToText(String) Fatigue)))`);
+  await compile(HUD);
+
+  // --- Wettermanager: Uhr-Zeile "Tag 3, 22:05 – Regen" ---
+  await ensureVars(MANAGER, [["WeatherNames", "string", { container: "ARRAY", category: "Ash|Tuning" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: false });
+  const S = (a, b) => `(Utilities|String|Append ${a} ${b})`;
+  const HOUR = "(Math|Float|Floor (Variables|Default|GetTimeOfDay))";
+  const MIN = `(Math|Float|Floor (* (- (Variables|Default|GetTimeOfDay) (Math|Conversions|ToFloat(Integer) ${HOUR})) 60.0))`;
+  const WNAME = `(Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetWeatherNames) (Math|Integer|Max(Integer) (Utilities|Array|FindItem (Variables|Ash|Tuning|GetWeatherStates) (Variables|Default|GetWeatherState)) 0))`;
+  await writeFn(MANAGER, "GetClockText", [["ClockText", "string", "out"]], `(fn GetClockText ()
+  (return ${S(S(S(S(S(S(S('"Tag "', "(Utilities|String|ToString(Integer) (Variables|Default|GetDayCount))"), '", "'),
+    `(Utilities|String|ToString(Integer) ${HOUR})`), `(select (< ${MIN} 10) ":0" ":")`),
+    `(Utilities|String|ToString(Integer) ${MIN})`), '" – "'), WNAME)}))`);
+  await compile(MANAGER);
+
+  // --- Temperatur-Bauteil: Anzeige anlegen und füllen ---
+  await ensureVars(TEMP, [["HudWidget", { class: HUD_C }], ["StateNames", "string", { container: "ARRAY", category: "Ash|Tuning" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: TEMP }, warnings_as_errors: false });
+  const OWNER = "(Components|GetOwner)";
+  const ROUND = x => `(Utilities|String|ToString(Integer) (Math|Float|Round ${x}))`;
+
+  await writeFn(TEMP, "CreateHud", [["Pawn", { class: "/Script/Engine.Pawn" }]], `(fn CreateHud (Pawn)
+  ; bildschirmfuellend im Hintergrund; die Zeilen stehen rechtsbuendig oben (Abstaende in den Zeilen der Anzeige).
+  ; Verankern auf einen Punkt (SetAnchorsInViewport) ging nicht: die Anzeige bekam dann die Groesse 0.
+  (bind pc (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController :self Pawn))
+    (:then
+      (bind widget (UserInterface|CreateWidget :Class "${HUD_C}" :OwningPlayer pc))
+      (Variables|Default|SetHudWidget widget)
+      (UserInterface|Viewport|AddtoViewport :self widget :ZOrder -10))
+    (:CastFailed)))`);
+
+  await writeFn(TEMP, "GetFatigueText", [["Text", "string", "out"]], `(fn GetFatigueText ()
+  (bind fatigue (Utilities|Casting|CastToAC_AshFatigue :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "${FATIGUE_C}"))
+    (:then
+      (return ${S('"Müdigkeit "', ROUND("(Class|ACAshFatigue|GetFatigue :self fatigue)"))}))
+    (:CastFailed
+      (return ""))))`);
+
+  await writeFn(TEMP, "GetClockText", [["Text", "string", "out"]], `(fn GetClockText ()
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (bind clock (Class|BPAshWeatherManager|GetClockText :self manager))
+      (return clock))
+    (:"Is Not Valid"
+      (return ""))))`);
+
+  await writeFn(TEMP, "PushHud", [], `(fn PushHud ()
+  ; Stufe aus dem replizierten Zustand (der Mitspieler kennt TemperatureLevel nicht)
+  (bind clock (CallFunction|GetClockText))
+  (bind tired (CallFunction|GetFatigueText))
+  (Class|WBPAshSurvivalInfo|UpdateInfo :self (Variables|Default|GetHudWidget) :Clock clock
+    :Temperature ${S(S('"Temperatur "', ROUND("(Variables|Default|GetBodyTemperature)")),
+      `(Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetStateNames) (Math|Integer|Max(Integer) (Utilities|Array|FindItem (Variables|Ash|Tuning|GetStateTags) (Variables|Default|GetTemperatureState)) 0))`)}
+    :Fatigue tired))`);
+
+  await writeFn(TEMP, "UpdateHud", [], `(fn UpdateHud ()
+  (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (if (Pawn|IsLocallyControlled :self pawn)
+        (Utilities|IsValid (Variables|Default|GetHudWidget)
+          (:"Is Valid"
+            (CallFunction|PushHud))
+          (:"Is Not Valid"
+            (CallFunction|CreateHud :Pawn pawn)))))
+    (:CastFailed)))`);
+
+  await writeFn(TEMP, "RemoveHud", [], `(fn RemoveHud ()
+  (Utilities|IsValid (Variables|Default|GetHudWidget)
+    (:"Is Valid"
+      (Widget|RemovefromParent :self (Variables|Default|GetHudWidget)))
+    (:"Is Not Valid")))`);
+
+  {
+    const graph = { refPath: `${TEMP}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))
+
+(event EventTick (DeltaSeconds)
+  (CallFunction|UpdateHud))
+
+(event EventEndPlay (EndPlayReason)
+  (CallFunction|RemoveHud))` });
+  }
+  await compile(TEMP);
+}
+
 console.log("ASH-P6 fertig – jetzt Tools/setup_paket6.py (Standardwerte, Speichern), dann die Prüfungen");

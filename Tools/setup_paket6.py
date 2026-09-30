@@ -28,6 +28,7 @@ ASSETS = [
     ("/Game/Ash/Systems/Survival", "BP_AshStatusEffect_Cold", ESRPG + "Abilities/StatusEffects/Base/BP_StatusEffect_OverrideSpeed"),
     ("/Game/Ash/Systems/Survival", "AC_AshFatigue", "/Script/Engine.ActorComponent"),
     ("/Game/Ash/Items", "BP_AshBed", ESRPG + "InteractionObjects/BuildingObjects/Placeable/BP_Building_Bed"),
+    ("/Game/Ash/UI", "WBP_AshSurvivalInfo", "WIDGET"),   # Anzeige oben rechts: Uhr/Wetter, Temperatur, Müdigkeit
 ]
 # Bauteile an der Spielfigur: (Blueprint der Figur, Blueprint des Bauteils, Name des Bauteils)
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
@@ -72,6 +73,7 @@ DEFAULTS = {
         "FireShelterHeight": 500.0,    # so hoch über einem Lagerfeuer zählt etwas als Dach (cm)
         "WeatherFogAdd": [0.0, 0.10, 0.03],
         "WeatherOvercast": [0.0, 0.5, 0.8],
+        "WeatherNames": ["klar", "Nebel", "Regen"],   # für die Anzeige
         "VisualBlendSpeed": 0.5,       # Tempo, mit dem Nebel/Bewölkung beim Wetterwechsel überblenden
         # Jahreszeiten: Luft-Temperatur tags/nachts in °C, Wachstum. Der Slice spielt im Herbst.
         "SeasonStates": tags("Ash.Season.", ["Spring", "Summer", "Autumn", "Winter"]),
@@ -103,6 +105,7 @@ DEFAULTS = {
         "HeatRadius": 600.0, "HeatStrength": 25.0,   # brennendes Lagerfeuer: volle Wärme am Feuer, 0 ab Radius (cm)
         "ShelterHeight": 400.0,        # so hoch über dem Kopf zählt etwas als Dach (cm)
         "ColdEffect": effect("Ash_Cold"), "FreezingEffect": effect("Ash_Freezing"),
+        "StateNames": ["", " – kalt", " – frierend"],   # Zusatz in der Anzeige je Stufe
         "replicates": True,
     },
     "AC_AshFatigue": {
@@ -149,6 +152,10 @@ for folder, name, parent in ASSETS:
                 sds.delete_subobject(handles[0], h, bp)
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)
         print("ASH-P6 angelegt (Kopie von BP_PatrolPoint):", bp.get_path_name(), "| Bauteile entfernt:", sorted(set(gone)))
+        continue
+    if parent == "WIDGET":
+        bp = tools.create_asset(name, folder, unreal.WidgetBlueprint, unreal.WidgetBlueprintFactory())
+        print("ASH-P6 angelegt:", bp.get_path_name())
         continue
     if parent is None:
         factory = unreal.BlueprintFunctionLibraryFactory()
