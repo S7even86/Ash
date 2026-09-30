@@ -823,4 +823,47 @@ const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
   await compile(BED);
 }
 
+// ---------- 6) Regen löscht Lagerfeuer ----------
+// Server, alle 10 s: bei Regen geht jedes brennende ESRPG-Lagerfeuer ohne Dach aus (TryTurnOff_BPI wie der Aus-Knopf).
+// Der Brennstoff des laufenden Durchgangs ist dann verbraucht; zündet man es im Regen neu an, brennt es bis zur
+// nächsten Prüfung.
+{
+  await ensureVars(MANAGER, [["FireShelterHeight", "float", { category: "Ash|Tuning" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: false });
+
+  await writeFn(MANAGER, "ExtinguishIfOpen", [["Fire", { class: CAMPFIRE_C }]], `(fn ExtinguishIfOpen (Fire)
+  ; Strahl von knapp ueber dem Feuer nach oben; das Feuer selbst zaehlt nicht als Dach
+  (if (Class|BPBuildingCampfire|GetTurnedOn :self Fire)
+    (bind loc (Transformation|GetActorLocation :self Fire))
+    (bind (hit blocked) (Collision|LineTraceByChannel
+      :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 60.0))
+      :End (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (Variables|Ash|Tuning|GetFireShelterHeight)))
+      :ActorsToIgnore (Utilities|Array|MakeArray Fire)))
+    (if (not blocked)
+      (Interfaces|BPIInteractionObject|TryTurnOffBPI(Message) :self Fire))))`);
+
+  await writeFn(MANAGER, "ExtinguishFiresInRain", [], `(fn ExtinguishFiresInRain ()
+  (if (GameplayTags|MatchesTag :TagOne (Variables|Default|GetWeatherState) :TagTwo (Variables|Ash|Tuning|GetRainState) :bExactMatch true)
+    (bind fires (Actor|GetAllActorsOfClass :ActorClass "${CAMPFIRE_C}"))
+    (for fire fires
+      (CallFunction|ExtinguishIfOpen :Fire fire))))`);
+
+  {
+    const graph = { refPath: `${MANAGER}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (if (Networking|HasAuthority)
+    (Variables|Default|SetLastHour (Math|Float|Floor (Variables|Default|GetTimeOfDay)))
+    (CallFunction|RollWeatherDuration)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ExtinguishFiresInRain" :Time 10.0 :bLooping true)))
+
+(event EventTick (DeltaSeconds)
+  (if (Networking|HasAuthority)
+    (CallFunction|ServerClockStep :DeltaSeconds DeltaSeconds)
+    (else
+      (CallFunction|ClientClockStep :DeltaSeconds DeltaSeconds))))` });
+  }
+  await compile(MANAGER);
+}
+
 console.log("ASH-P6 fertig – jetzt Tools/setup_paket6.py (Standardwerte, Speichern), dann die Prüfungen");

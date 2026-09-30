@@ -69,6 +69,7 @@ DEFAULTS = {
         "WeatherMinMinutes": [20.0, 10.0, 10.0],
         "WeatherMaxMinutes": [60.0, 25.0, 30.0],
         # Sichtbares je Wetter (an BP_AshSkyDriver): zusätzliche Nebeldichte, Anteil Bewölkung (dämpft die Sonne)
+        "FireShelterHeight": 500.0,    # so hoch über einem Lagerfeuer zählt etwas als Dach (cm)
         "WeatherFogAdd": [0.0, 0.10, 0.03],
         "WeatherOvercast": [0.0, 0.5, 0.8],
         "VisualBlendSpeed": 0.5,       # Tempo, mit dem Nebel/Bewölkung beim Wetterwechsel überblenden
@@ -239,10 +240,13 @@ if world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests"):
     # Schlafplätze zum Testen (sonst müsste man sie erst herstellen und bauen). Beim Platzieren im Editor fehlt die
     # Zeile aus DT_BuildingObjects (das Bausystem übergibt sie nur im Spiel) -> von Hand setzen, sonst ohne Modell.
     table = unreal.load_asset(ESRPG + "DataTables/DT_BuildingObjects")
-    for label, asset, row, y in (("Ash_Test_P6_Schlafrolle", "/Game/Ash/Items/BP_AshBedroll", "Ash_Bedroll", -350.0),
-                                 ("Ash_Test_P6_Bett", "/Game/Ash/Items/BP_AshBed", "Building_Bed", -650.0)):
+    for label, asset, row, x, y in (
+            ("Ash_Test_P6_Schlafrolle", "/Game/Ash/Items/BP_AshBedroll", "Ash_Bedroll", 250.0, -350.0),
+            ("Ash_Test_P6_Bett", "/Game/Ash/Items/BP_AshBed", "Building_Bed", 250.0, -650.0),
+            # Lagerfeuer unter dem Testdach: Regen löscht es nicht
+            ("Ash_Test_P6_Feuer_Dach", ESRPG + "InteractionObjects/BuildingObjects/Placeable/BP_Building_Campfire", "Building_Campfire", 300.0, 900.0)):
         if label not in labels:
-            a = eas.spawn_actor_from_class(unreal.load_asset(asset).generated_class(), unreal.Vector(250.0, y, 0.0))
+            a = eas.spawn_actor_from_class(unreal.load_asset(asset).generated_class(), unreal.Vector(x, y, 0.0))
             a.set_actor_label(label)
             a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=table, row_name=row))
             added.append(label)

@@ -7,6 +7,7 @@
 #     Ash_Freezing, kostet Leben). Der Zustand kommt beim Mitspieler an. Wird es wärmer, enden die Effekte.
 #   - Lagerfeuer: brennend wärmt es in der Nähe (25 Punkte direkt am Feuer, 0 ab 6 m), aus wärmt es nicht.
 #   - Dach über dem Kopf zählt als geschützt.
+#   - Regen löscht ein brennendes Lagerfeuer im Freien, das Lagerfeuer unter dem Testdach brennt weiter.
 #   - Müdigkeit (Bauteil AshFatigue): +4 je Spielstunde; über 80 Effekt Ash_Exhausted (Ausdauer-Maximum −30).
 #   - Schlafen: ein Spieler allein überspringt die Nacht nicht; schlafen alle, ist es 6 Uhr am nächsten Tag, alle sind
 #     wach, Bett erholt voll, Schlafrolle 30 %. Am Tag wird keine Zeit übersprungen. E an der Schlafrolle legt schlafen,
@@ -20,9 +21,8 @@ CHAR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 COMP = "/Game/Ash/Systems/Survival/AC_AshTemperature"
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 FIRE = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Campfire"
-# vom Lagerfeuer gebundenes Ereignis des Brennstoff-Bauteils (setzt TurnedOn, ohne dass Brennstoff im Behälter liegt)
-# (Name aus der Asset-Datei gelesen: grep -a -o "BndEvt__[A-Za-z0-9_]*" BP_Building_Campfire.uasset)
-FIRE_ON = "BndEvt__FuelGeneratorComponent_K2Node_ComponentBoundEvent_2_OnTurnedOn__DelegateSignature"
+ITEMS_LIB = "/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_ItemsLibrary"
+ITEMS = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eal = unreal.EditorAssetLibrary
@@ -167,8 +167,48 @@ def warm(_):
     temp(host_char()).call_method("ForceBodyTemperature", (29.0,))
 
 
+def light(f):
+    """Lagerfeuer wie ein Spieler anzünden: Holz in den Behälter legen, dann der An-Knopf (TryTurnOn_BPI)."""
+    if f.get_editor_property("TurnedOn"):
+        return
+    lib = unreal.get_default_object(unreal.load_asset(ITEMS_LIB).generated_class())
+    wood = lib.call_method("MakeItemByHandle", kwargs=dict(
+        item_handle=unreal.DataTableRowHandle(data_table=unreal.load_asset(ITEMS), row_name="Component_Wood"),
+        amount=5, charges=-1, durability=-1.0, decay=-1.0, world_context=worlds()[0]))
+    part(f, "ContainerComponent").call_method("TryAddItem", (wood,))
+    f.call_method("TryTurnOn_BPI")
+
+
+def fires(w=None):
+    """(Lagerfeuer im Freien, Lagerfeuer unter dem Testdach) – das überdachte ist das nächste am Dach."""
+    w = w or worlds()[0]
+    roof = [a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.StaticMeshActor) if a.actor_has_tag("AshTestRoof")][0]
+    found = sorted(unreal.GameplayStatics.get_all_actors_of_class(w, fire_cls),
+                   key=lambda f: (f.get_actor_location() - roof.get_actor_location()).length())
+    return found[-1], found[0]
+
+
 def fire(w=None):
-    return list(unreal.GameplayStatics.get_all_actors_of_class(w or worlds()[0], fire_cls))[0]
+    return fires(w)[0]
+
+
+def rain_on_fires(_):
+    open_fire, roofed = fires()
+    if len({open_fire, roofed}) < 2:
+        err("für den Regen-Test braucht die Testkarte zwei Lagerfeuer (eins unter dem Testdach)")
+        return
+    for f in (open_fire, roofed):
+        light(f)
+    manager().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+    manager().call_method("ExtinguishFiresInRain")
+    dry = (open_fire.get_editor_property("TurnedOn"), roofed.get_editor_property("TurnedOn"))
+    manager().call_method("SetWeather", (tag("Ash.Weather.Rain"),))
+    manager().call_method("ExtinguishFiresInRain")
+    wet = (open_fire.get_editor_property("TurnedOn"), roofed.get_editor_property("TurnedOn"))
+    print(f"ASH-SURVIVALCHECK Regen aufs Feuer (im Freien, unter Dach): klar {dry}, Regen {wet}")
+    if dry != (True, True) or wet != (False, True):
+        err(f"Lagerfeuer (im Freien, unter Dach) brennt: bei klarem Wetter {dry}, bei Regen {wet}; erwartet (True, True) / (False, True)")
+    manager().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
 
 
 def to_fire(_):
@@ -176,7 +216,7 @@ def to_fire(_):
     loc = f.get_actor_location()
     ch.set_actor_location(unreal.Vector(loc.x - 200.0, loc.y, 100.0), False, True)   # 2 m neben dem Feuer
     st["m"]["heat_off"] = temp(ch).call_method("GetHeatFromSources")
-    f.call_method(FIRE_ON)
+    light(f)
     temp(ch).call_method("ForceBodyTemperature", (60.0,))
 
 
@@ -234,11 +274,9 @@ def all_chars():
 
 
 def fatigue_start(_):
-    for c in all_chars():
-        if not fat(c):
-            err(f"{c.get_name()} hat kein Bauteil AshFatigue")
-    if st["errs"]:
-        raise RuntimeError("Bauteil AshFatigue fehlt")
+    lacking = [c.get_name() for c in all_chars() if not fat(c)]
+    if lacking:
+        raise RuntimeError(f"Bauteil AshFatigue fehlt an {lacking}")
     host_char().set_actor_location(unreal.Vector(300.0, -900.0, 100.0), False, True)
     manager().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
     manager().call_method("SetTimeOfDay", (9.5,))
@@ -376,7 +414,7 @@ STEPS = [(12, start), (19, day_check),
          (24, night_rain(16.0)), (30, state_check("frierend", "Ash.Temperature.Freezing", ["Ash_Cold", "Ash_Freezing"], slower=True, hurt=True)),
          (30.5, warm), (35, state_check("wieder warm", "Ash.Temperature.Normal", [], slower=False)),
          (35.5, to_fire), (40, fire_check),
-         (40.5, shelter_check),
+         (40.5, shelter_check), (40.8, rain_on_fires),
          (41, fatigue_start), (43.5, fatigue_hour), (47, fatigue_hour_check), (50, exhausted_check), (53, rested_check),
          (53.5, night_one_sleeps), (56.5, one_sleeps_check), (60, all_sleep_check),
          (60.5, day_sleep), (63.5, day_sleep_check), (65, bed_interact), (67, bed_check), (69, moved_check),
