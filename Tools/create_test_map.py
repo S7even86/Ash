@@ -23,7 +23,7 @@ LAYOUT = [
     ("Brunnen", ESRPG + "Containers/Base/BP_Well", 1150, 1250, 1.0, None, "Brunnen (Wasser)", 380),
     ("Kadaver", "/Game/Ash/Items/BP_AshCarcass", 1650, 0, 1.0, "Ash_Carcass_Test", "Kadaver (Messer in die Hand)", 180),
     ("Fichte", RES + "BP_AshTree_Spruce", 2350, -900, 1.0, None, "Fichte: Holz", 250),
-    ("Eiche", RES + "BP_AshTree_Oak", 2350, 0, 1.0, None, "Eiche: Eichenholz (Platzhalter-Modell)", 250),
+    ("Eiche", RES + "BP_AshTree_Oak", 2350, 0, 1.0, None, "Eiche: Eichenholz", 250),
     ("Kupfer", RES + "BP_AshMine_Copper", 2350, 900, 1.0, None, "Kupfer (Spitzhacke)", 350),
     ("Schafgarbe", RES + "BP_AshCollectable_Herb_Yarrow", 3050, -900, 3.0, None, "Schafgarbe", 150),
     ("Brennnessel", RES + "BP_AshCollectable_Herb_Nettle", 3050, -300, 3.0, None, "Brennnessel", 150),

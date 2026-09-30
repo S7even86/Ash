@@ -39,11 +39,12 @@ def herb(default_mesh, loot_row, collected=None, respawn=600.0):
 SPRUCE = V + "ThirdParty/PN_interactiveSpruceForest/Meshes/full/high/spruce_full_01"
 STUMP = V + "Megascans/3D_Assets/BrokenTreeStump/SM_BrokenTreeStump"
 PLANTS = V + "Megascans/3D_Plants/"
+OAK = "/Game/Vendor/MAEOakForest/Meshes/Environments/"
 SPECS = [
     ("BP_AshTree_Spruce", IO + "Trees/BP_Tree_Base", tree("Ash_Tree_Spruce", SPRUCE, STUMP, 100.0)),
-    # Eiche: Platzhalter-Modell (ESRPG-Palme), bis "MAE Oak Forest" (Fab, gekauft) im Projekt ist
+    # Eiche: MAE Oak Forest (Fab), kleinste Variante (ca. 21 m); Stumpf = Wurzelstock aus demselben Paket
     ("BP_AshTree_Oak", IO + "Trees/BP_Tree_Base",
-     tree("Ash_Tree_Oak", "/Game/EasySurvivalRPG/Meshes/Foliage/SM_Palm_002", "/Game/EasySurvivalRPG/Meshes/Interactable/SM_Palm_Cut_001", 150.0)),
+     tree("Ash_Tree_Oak", OAK + "Trees/SM_Oak_Tree_a", OAK + "Logs/SM_Oak_Log_b", 150.0)),
     ("BP_AshMine_Copper", IO + "Mine/BP_Mine_Iron",
      {"DestructStageLootHandle": loot("Ash_Mine_Copper_Stage"), "MaxDurability": 120.0, "Durability": 120.0, "RespawnTime": 900.0}),
     ("BP_AshCollectable_Herb_Yarrow", IO + "Collectable/BP_Collectable_Base",
