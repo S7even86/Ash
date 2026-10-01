@@ -37,10 +37,23 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - Weiter offen aus Paket 3: Körper-Ausrichtung für Mitspieler in der Ich-Sicht auf dem Server, Blickgrenzen ±80°.
 - Ideen aus dem Hyper-Bericht (`docs/reference/hyper-pakete.md`): Lock-on, Trefferreaktion nach Richtung, Block nur von vorn.
 
-## E. Andere Session („Fragen“ / Lager)
+## E. Session „Fragen“ (Lager, Konzept, Käufe) – zugeliefert 01.10. abends
 
-- AshLager: erster Durchlauf mit dem Wolf (Animal Variety Pack) – Plan `docs/superpowers/plans/2026-09-30-ash-lager.md`, noch nicht umgesetzt.
-- Ungespeicherte Dateien der anderen Session liegen auf der Platte (Lager-Plan/-Spec, `mesh-quellen.md`, Slice-Plan/-Spec, `Tools/lager_probe.py`, `Tools/check_vendor_migration.py`).
+**Angefangen / läuft:**
+- **AshLager, erster Durchlauf mit dem Wolf:** Plan `docs/superpowers/plans/2026-09-30-ash-lager.md`, Task 1–4. Das Lager ist eingestellt (Python, Fernsteuerung, englische Oberfläche). Die Skripte `Tools/lager_probe.py` und `Tools/check_vendor_migration.py` sind geschrieben, aber noch nicht gelaufen. Claude erledigt Task 1–3 nach dem Neustart allein (Ash muss dafür kurz zu sein). Am Ende schaust du dir den Wolf an (`ANIM_Wolf_Walk`/`Bite`).
+- **Heute Abend gemeinsam:** Banditenlager in `L_AshValley` bauen (TargetPoints `Bandit_Nah_1..3`, `Bandit_Bogen_1..2`, `Bandit_Anfuehrer`) und dafür im Lager Assets aussuchen. Kandidaten stehen in `docs/reference/lager-lizenzen.md`, Abschnitt „Banditenlager“.
+
+**Du musst entscheiden:**
+- **Flagge statt Claim-Totem (Paket 8):** In welchen Content-Ordner kommt das Flaggen-Blueprint? Die Struktur hat bisher kein `Systems/Building/` (Spec v2 §3.1, Konzept §18).
+- **Käufe für den Slice:** Köcher/Bogen 15–30 $ und Medieval War Camp Kit ca. 30 $ (Zelte und Palisade fehlen im Lager). Später Forest Animals 30–60 $ (`docs/reference/mesh-quellen.md` §3). Humble-Bundles: Empfehlung nein.
+- **`Burlap_Sacks` im Lager:** Lizenz unklar → Fab-Bibliothek neu exportieren (`docs/reference/lager-lizenzen.md`).
+- **4 Lager-Pakete ohne Lizenz** (`Animal_pack_ultra`, `DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`): löschen oder liegen lassen? Migriert werden sie nie.
+- **Konzept v1** (`docs/konzept/2026-09-28-ash-konzept-v1.md`): etwa 190 nicht committete Lore-Zeilen aus einem anderen Tab (Siegel, Magie, Story) – committen oder nicht?
+- **Unversionierte Ordner `.codex/` und `LORE/`** im Repo: ins Git aufnehmen oder ignorieren?
+
+**Entschieden, kommt später (zur Info):**
+- Schild und Beidhändigkeit erst in P1, auf einem Offhand-Slot. Animationsquelle zuerst Mixamo „Sword And Shield Pack“, dann Remocapp, sonst ein Kauf (Spec v2 §4.2/§8). Für Paket 7 heißt die Waffe jetzt `BP_AshWeapon_Sword` (Plan Task 7 Schritt 5 ist schon angepasst).
+- Hyper-Pakete (z. B. „Hyper Choppable Trees V2 5.1“ auf F:) sind nicht lizenziert und dienen nur zum Anschauen.
 
 ## F. Editor-Hinweis
 
