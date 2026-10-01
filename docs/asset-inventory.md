@@ -233,7 +233,7 @@ Quelle: drei Read-only-Scans am 28.09., Details in `docs/analysis/2026-09-28-fra
 - Nur Referenz (an Vorlagen gebunden): ESRPG `BP_Weapon_BasicBow`/`ABP_Bow1`, geänderte `UI_MainMenu`/`UI_SessionsMenu`; UMSP `BP_As_*` Bauteile; SGK `BP_ASPSaveSystem`, `AS_ItemList`.
 
 ### Herkunft geklärt
-- **Fantasy `0_Import/Ship` (901 Meshes):** kein einzelnes Pack, sondern ~15 kleine Prop-Packs eines nicht namentlich belegbaren Anbieters (Importpfade `Baskic`, `milos`, `Filip`, `pc`, `Agnieszka`, 2022–2023; Serien `SM_Pirate_*`, `SM_Medieval_Weapons_*`, `SM_Medieval_Cart_*`, „Paket_Boats_01_LA“, „PACKS/33- wooden beams“). Keiner der Pack-Namen in der Fab-Bibliothek → **❓ ohne Kaufnachweis nicht verwenden.**
+- **Fantasy `0_Import/Ship` (901 Meshes):** kein einzelnes Pack, sondern ~15 kleine Prop-Packs eines nicht namentlich belegbaren Anbieters (Importpfade `Baskic`, `milos`, `Filip`, `pc`, `Agnieszka`, 2022–2023; Serien `SM_Pirate_*`, `SM_Medieval_Weapons_*`, `SM_Medieval_Cart_*`, „Paket_Boats_01_LA“, „PACKS/33- wooden beams“). Keiner der Pack-Namen in der Fab-Bibliothek → **❓ ohne Kaufnachweis nicht verwenden.** *Nachtrag 01.10.:* Der Anbieter ist PackDev. Dieselben Importpfade stecken in den besessenen PackDev-Packs „Ultimate Ship Package / 110+ Assets“ (im Lager als `Ship`, `Barrels`, `Wood_Beam`, `Rocks`, ✅) und „Dungeon Environment“. Teile der Altkopie sind damit über diese Käufe belegt; die übrigen der 901 Meshes bleiben ❓ (Details `docs/reference/lager-lizenzen.md`). Neue Nutzung nur aus dem Lager-Download, nicht aus der Altkopie.
 - **ASS_Survival `Content/Armor` (Bronze-Rüstung):** aus „UE5 RPG Tutorial Series – Resources“ (`armor.fbx`, 2023-09) → Tutorial-Ressource, **❓ nicht verwenden**.
 
 ### Fab-Bibliothek (Stand 28.09.)

@@ -1,0 +1,110 @@
+# Lizenzprüfung AshLager (alle Ordner in `G:\AshLager\AshLager\Content`)
+
+Stand: 2026-10-01 · nur gelesen, kein Editor geöffnet, nichts im Lager oder in Ash verändert · Bezug: Lager-Spec `docs/superpowers/specs/2026-09-30-ash-lager-design.md` §5 Schritt 2
+
+## Methode (kurz)
+
+1. **Ordner und Asset-Namen** aller 52 Wurzelordner und der 2 Packs in `Content\Content\` gelistet (18 239 `.uasset`).
+2. **`.uasset`-Bytes** durchsucht nach `/Game/…`-Pfaden (welcher Ordner hängt von welchem ab), nach der Engine-Kennung (`++UE4+Release-x.y`) und nach Quell-Importpfaden der Hersteller (FBX/Texturen).
+3. **Zeitstempel:** „Zum Projekt hinzufügen“ im Launcher schreibt alle Dateien eines Packs in derselben Minute (hier 30.09. 23:05–23:46 und 01.10. 08:25–08:27). Ordner, die im selben Lauf entstanden sind, gehören zum selben Fab-Pack. Von Hand kopierte Altbestände haben dagegen alte Zeitstempel (2017–2023).
+4. **Abgleich** mit `docs/fab-library/fab_library.json` (Export 28.09., 632 Einträge): Titel, Hersteller, Lizenz und Herstellerangaben (Zahl der Meshes, Texturen und Materialien). Dazu kommen `docs/asset-inventory.md` §7/§9 und `docs/reference/mesh-quellen*.md` (Stilregel §4).
+
+**Lizenz:** ✅ = passender Titel in der eigenen Fab-Bibliothek. P = Personal (kommerziell bis 100 k $ Jahresumsatz), Pro = Professional, UEM = UE Marketplace License, UEFN-Ref = nur Referenz in UEFN (für Unreal ohne Bedeutung). ✅ Epic = von Epic veröffentlicht oder Engine-Vorlageninhalt (StarterContent, Third Person). ❓ = Besitz nicht belegt. ❌ = kein passender Titel in der Bibliothek.
+
+## Tabelle
+
+| Ordner im Lager | Produkt (Fab-Titel / Hersteller) | Lizenz | Stil passt zu Ash? | Beleg |
+|---|---|---|---|---|
+| `AnimalVarietyPack` | ANIMAL VARIETY PACK / PROTOFACTOR | ✅ P, Pro, UEM | ja – realistische Wildtiere, ältere Optik | JSON-Titel; Ordner Crow/Deer/Fox/Pig/Wolf; Inventar §9 ✅ |
+| `AnimatedWoodenCrateV1` | Animated Wooden Crate / DavidDecoy | ✅ P | ja – Holzkiste mit Öffnen-Animation | JSON: 3 SM, 1 SK, 8 Texturen, genau wie im Ordner |
+| `Barrels` | Ultimate Ship Package / 110+ Assets / PackDev (Teilordner) | ✅ UEFN-Ref, P, Pro, UEM | ja – 13 Fässer (ein Ölfass prüfen) | gleicher Launcher-Lauf wie `Ship` (23:41:56); Ship-Karten verweisen 228× darauf |
+| `Bitpart-Medieval` | Bitpart \| Medieval Archetypes / Bitpart.AI | ✅ P | teils – NPC-Abläufe gut, Props nur Platzhalter | JSON: 17 Aktionen, 33 Platzhalter-Props; braucht Bitpart-Plugin (`/Game/Bitpart…` fehlt) |
+| `Burlap_Sacks` | kein passender Fab-Titel im Export (Hersteller unbekannt) | ❓ unklar | ja – realistische Jutesäcke | nicht im JSON vom 28.09.; Launcher-Lauf 30.09. 23:09:49, UE 5.3, Herstellerpfad `X:/40_Burlap_Sacks_Master/` → siehe Offene Fälle |
+| `CavesAndDungeons` | Caves and Dungeons / Sonus Novum (Musik) | ✅ P | ja – düstere Höhlen-Musik | JSON: 42 WAV + 42 Cues = 84 Dateien im Ordner |
+| `CombatMagicAnims` | Combat Magic Animations / SoerGame | ✅ Pro | ja – Zauber-Anims, Epic-Skelett | JSON; Inventar §9 ✅ |
+| `Content` (verschachtelt) | kein Pack, nur ein falsch verschachtelter Behälter für die zwei Zeilen darunter | – | – | Ordnerstruktur |
+| `Content/Animal_pack_ultra` | Animal Pack Ultra (Hersteller unbekannt), Altkopie aus `F:\UnrealAssets\Mesh\Animal Pack Ultra` | ❌ nicht in Bibliothek | teils – UE 4.18, ältere Qualität | Inventar §9 ❌; Zeitstempel 2020-06-06 (kopiert, kein Launcher) |
+| `Content/DG_medieval_VK` | „Modular medieval asset pack“, Altkopie aus `F:\UnrealAssets\Modular medieval asset pack` (dort Link „Game-asset.info“) | ❌ nicht in Bibliothek | teils – Mittelalter-Baukasten, ungeprüft | F:-Kopie enthält denselben Ordner `DG_medieval_VK`; Inventar §7/§9 ❌; Zeitstempel 2023-12-30 |
+| `DragonCave` | Dragon Cave / Denys Rutkovskyi | ✅ Pro | ja – realistische Höhle, 4K, LODs | JSON: 115 Meshes = 115 SM im Ordner |
+| `Dungeon` | Dungeon Environment / 135+ Assets / PackDev | ✅ P | ja – Kerker, Folter, Taverne; keine LODs | JSON: 135 Meshes, 217 Materialien, 446 Texturen; Ordner: 135 SM, 217 M/MI, 445 T |
+| `DynamicVolumetricSky` | Dynamic Volumetric Sky / Natural Level | ✅ P, Pro, UEM | ja – Himmel/Wetter | JSON; Inventar §9 ✅ |
+| `EuropeanBeech` | European Beech / Quixel Megascans (nicht die Megaplants-Fassung) | ✅ P, Pro, UEM | ja – Fotoscan-Buche; 8K, sehr schwer | JSON; Impostor/PivotPainter-Ordner = Megascans-Fassung |
+| `FantasyBundle` | Fantasy Bundle Environment Kit 3 in 1 / Denys Rutkovskyi | ✅ P, Pro, UEM | ja – PBR-Burg, Höhle, Architektur | JSON: 291 Meshes (Ordner 288 SM); MQ: erste Wahl Kreaturenlager |
+| `FreeAnimsMixPack` | Free Anims Mix Pack / Jane Gintsar | ✅ P | teils – Schwert/Fechten, aber Disco/Pistole | JSON: 10 Anims = 10 `AS_*` im Ordner |
+| `Geometry` | Epic Third-Person-Vorlage (UE4), kam mit Dragon Cave | ✅ Epic | nein – Grau-Blockout | gleicher Lauf wie DragonCave (23:18:35) |
+| `GoodSky` | Good SKY / Uneasy Game Dev | ✅ P, Pro, UEM | ja – leichter Himmel | JSON; Inventar §9 ✅ |
+| `Gothic_Environment` | Free Sample Dark Fantasy Gothic Environment Kitbash / Oleg Ushenok | ✅ P | ja – düstere Gotik; 1 Mesh 1,2 Mio Polys (nur Nanite) | JSON: 1 Mesh, 6 M, 6 MI, 13 T = Ordner exakt |
+| `InfinityBladeFireLands` | Infinity Blade: Fire Lands / Epic | ✅ Epic (P, Pro, UEM) | teils – 2014-Look, nur Platzhalter | JSON; MQ §4 |
+| `InfinityBladeGrassLands` | Infinity Blade: Grass Lands / Epic | ✅ Epic (P, Pro, UEM) | teils – 2014-Look, nur Platzhalter | JSON; MQ §4 |
+| `InfinityBladeIceLands` | Infinity Blade: Ice Lands / Epic | ✅ Epic (P, Pro, UEM) | teils – 2014-Look, nur Platzhalter | JSON; MQ §4 |
+| `KiteDemo` | Kite-Demo-Inhalte von Epic (wie „Open World Demo Collection“), hier als Abhängigkeit von „Paragon: Agora and Monolith“ mitgekommen | ✅ Epic | ja – fotoreale Felsen/Bäume; 8K, schwer | ParagonProps verweist 548× darauf; gleicher Lauf 23:13 |
+| `LakeTown` | Laketown / Erhan Yilmaz | ✅ Pro | ja – Holz-Pfahlbausiedlung, 4K (Optik prüfen) | JSON: 45 Meshes = 45 im Ordner |
+| `Lighting` | Teil von Paragon: Agora and Monolith (Beispielkarte) | ✅ Epic | – (Licht-Hilfsdaten) | `SampleMap` verweist darauf; Lauf 23:13:07 |
+| `MAEOakForest` | MAE Oak Forest / Maelstrom Library | ✅ P, Pro, UEM | ja – realistischer Eichenwald | JSON; liegt schon in `Ash/Content/Vendor/` |
+| `MSPresets` | Megascans-Materialvorlagen, gehören zu European Beech | ✅ (wie European Beech) | – (Materialbasis) | EuropeanBeech verweist 44× darauf; Lauf 23:44:50 |
+| `Mannequin` | Epic UE4-Mannequin (Third-Person-Vorlage), kam mit Dragon Cave | ✅ Epic | nein – Platzhalter-Figur | Lauf 23:18:35 |
+| `Medieval_Campfire` | Medieval Campfire / Zombified Asset Studios | ✅ P | ja – realistisches Lagerfeuer, 2K | JSON: 1 Mesh, 1 Material, 4 Texturen = Ordner exakt |
+| `Mediterranean_Coast` | Mediterranean Coast / MYTHRA TECH | ✅ P, Pro, UEM | teils – mediterran, höchstens Felsen | JSON; MQ („mediterran“) |
+| `ModularGothicFantasyEnvironment` | Modular Gothic/Fantasy Environment / Stormcrow Studios | ✅ P, Pro, UEM | ja – Gotik-Mauern, Trim-Sheets, Schnee | JSON; MQ |
+| `Nanite_Env_Bundle_1` | 2 in 1 Nanite Environment Bundle 1 / Dazzling Divine | ✅ Pro | teils – Naturkulisse + Vulkan; 8K, 1 Mio+ Verts | JSON; Unterordner StunningNaturalPlace + VolcanicEnvironment |
+| `OldWest` | Old West VOL.3 - Travel Supplies and Goods / Dekogon | ✅ UEFN-Ref, P, Pro, UEM | nein – Wilder Westen, 19. Jh. | JSON; Ordner `VOL3` + `Shared`; MQ §4 |
+| `ParagonProps` | Paragon: Agora and Monolith Environment / Epic | ✅ Epic (Fab: P) | teils – MOBA-Kulisse; Felsen evtl. | JSON; Ordner Agora/Monolith/Turrets |
+| `Project` | Ultimate Ship Package (Demo-Karte `Ex`, 2 Materialien) | ✅ wie `Ship` | – (Demo) | Ship verweist 79× darauf; Lauf 23:41:56 |
+| `QuadrapedCreatures` | Quadruped Fantasy Creatures / PROTOFACTOR | ✅ P, Pro, UEM | ja – Barghest, Greif, Bergdrache | JSON; Inventar §9 ✅ |
+| `RIGIPOFreeAnims` | RIGIPO AI Text to Animation - FREE Animations / RIGIPO | ✅ P | teils – Gehen/Tanz/Zombie, kaum Kampf | JSON: Female/Neutral/Zombie/Other = Ordner |
+| `ROG_Modular_Armor` | ROG Modular Medieval Accessories and Robes / Atlant Games | ✅ P, Pro, UEM | ja – Roben, Umhänge, 4 LODs | JSON; `Armor_Cloth` enthält nur die Demo-Teile (Stiefel, Brust, Helm, Hose) laut Beschreibung |
+| `Rocks` | Ultimate Ship Package (Teilordner) | ✅ wie `Ship` | ja – Felsen + Äste | Lauf 23:41; Ship verweist 753× darauf |
+| `RuinedCrypt` | [SCANS] Ruined Crypt / Scans Factory | ✅ Pro | ja – Fotoscan-Krypta, Fackeln, Zäune | JSON; MQ |
+| `SampleMap` | Paragon: Agora and Monolith (Beispielkarte) | ✅ Epic | – (Demo) | verweist auf ParagonProps, KiteDemo, Lighting |
+| `ScavengersLootPack_CompletePack` | Scavengers Loot Pack – Complete Pack / Michał Orzełek, Altkopie aus `F:\UnrealAssets` | ❌ nicht in Bibliothek | nein – Low-Poly, modernes Gerümpel | Inventar §9 ❌; `Details.txt` auf F:; Zeitstempel 2017–2023; enthält Quelldateien und ein UE4-Projekt |
+| `Screenshots` | Teil von [SCANS] Ruined Crypt | ✅ wie RuinedCrypt | – | verweist auf `/Game/RuinedCrypt`; Lauf 23:09:28 |
+| `Ship` | **Ultimate Ship Package / 110+ Assets / PackDev** | ✅ UEFN-Ref, P, Pro, UEM | teils – Mittelalter-Props ja; Schiff, Kanone, Pistole nein | siehe Befund `Ship` unten |
+| `SoulCave` | Soul: Cave / Epic | ✅ Epic (P, Pro, UEM) | teils – Mobile-Look, Platzhalter | JSON; MQ |
+| `StarterContent` | Epic Starter Content, kam mit Ultimate Ship Package | ✅ Epic | nein – Engine-Beispielinhalte | Ship-Karten verweisen 36× darauf; Lauf 23:41 |
+| `Survival_Items_Pack` | „Survival Items Pack“ (Hersteller unbekannt), Altkopie aus `F:\UnrealAssets\Mesh\Survival Items Pack` | ❌ nicht in Bibliothek | nein – modern (Batterie, Radio, Zigaretten) | kein Fab-Titel; Zeitstempel 2020-09-19; Launcher-Format ist kein Besitznachweis (Inventar §9) |
+| `TemplesOfCambodia` | [VP] Temples of Cambodia / Scans Factory (nicht Epic) | ✅ P, Pro, UEM | nein – Khmer-Tempel | JSON; MQ §4 |
+| `ThirdPerson` | Epic Third-Person-Vorlage (UE4), kam mit Dragon Cave | ✅ Epic | nein – Vorlage | Lauf 23:18:35 |
+| `ThirdPersonBP` | Epic Third-Person-Vorlage (UE4), kam mit Dragon Cave | ✅ Epic | nein – Vorlage | Lauf 23:18:35; verweist auf Mannequin/ThirdPerson/Geometry |
+| `UltimateFarming` | Ultimate Farming / CropCraft Studios | ✅ P, Pro, UEM | teils – Zäune, Körbe, Getreide ja; Kakao/Glashaus nein | JSON; MQ |
+| `Wood_Beam` | Ultimate Ship Package (Teilordner) | ✅ wie `Ship` | ja – Holzbalken, Zaun, Schmiedewerkzeug | Lauf 23:41; Importpfad `PACKS/33- wooden beams` |
+| `__ExternalActors__` | Demo-Level-Akteure von Animated Wooden Crate (mit Resten „AnimatedStorageBox“ desselben Herstellers) | ✅ wie Crate | – (Demo) | Lauf 23:10:07; verweist auf `/Game/AnimatedWoodenCrateV1` |
+| `__ExternalObjects__` | Demo-Level-Daten von Animated Wooden Crate | ✅ wie Crate | – (Demo) | Lauf 23:10:07 |
+
+**Lose Dateien im Wurzelordner:** `MI_rope_00.uasset` und `Rocks_Demo_00.umap` gehören zum Ultimate Ship Package (Lauf 23:41:56, das Material verweist auf `/Game/Ship/Ship/…`). `Main.umap` mit `Main_BuiltData.uasset` (268 MB) enthält keine Pack-Assets, nur eine Engine-Standardkarte aus UE 4.24 (Sky Sphere, Vorlagenboden). Sie wurde zeitgleich mit Temples of Cambodia geschrieben (23:05:35) und wird nicht migriert.
+
+**Zählung (53 Ordner ohne den Behälter `Content`):** 48 ✅ (35 mit Fab-Lizenz + 13 Epic) · 1 ❓ · 4 ❌. Nach Produkten: 32 belegte Fab-Titel plus Epic-Vorlageninhalte (Third Person, Starter Content), 1 unklares Produkt, 4 Produkte nicht in der Bibliothek.
+
+### Befund `Ship`: Fab-Pack, nicht die ❌-Altkopie
+
+Der Lager-Ordner `Ship` ist das Fab-Pack **Ultimate Ship Package / 110+ Assets (PackDev)**, das in der Bibliothek liegt. Er ist **nicht** die Altkopie `0_Import/Ship` aus dem Repo „Fantasy“, die in Inventar §9 mit ❌ geführt wird.
+1. **Mengen stimmen:** Ship 114 + Barrels 13 + Wood_Beam 15 + Rocks 37 = **179 Static Meshes**, genau die Herstellerangabe „179 meshes total“. Dazu kommen ≈ 560 Texturen (Fab: 564) und zwei Demo-Karten `Ship_Demo_Day`/`Ship_Demo_Night`, die den Demo-Szenen „Day“ und „Night“ der Beschreibung entsprechen.
+2. **Ein Launcher-Lauf:** `Ship`, `Barrels`, `Wood_Beam`, `Rocks`, `Project`, `StarterContent` und die zwei losen Dateien wurden am 30.09. zwischen 23:41:56 und 23:42:07 geschrieben. Es gibt keine alten Zeitstempel wie bei den kopierten Altbeständen.
+3. **Herkunft der Altkopie geklärt:** Dieselben Importpfade (`Baskic`, `Agnieszka/…/Milos/Filip`, `D:/3D/Medieval_Weapons`, `PACKS/33- wooden beams`) stehen auch im Fab-Pack `Dungeon Environment` (PackDev, ✅). Laut Fab-Beschreibung bündelt PackDev eigene Einzelpacks (Tavern Props, Swords, Torture Devices, Candles …). Der in Inventar §9 „nicht namentlich belegbare Anbieter“ ist also **PackDev**. Die Fantasy-Altkopie (901 Meshes) bleibt trotzdem ❓, weil sie mehr enthält als die zwei gekauften Bündel (179 + 135). Der Lager-Ordner enthält dagegen nur das gekaufte Bündel.
+4. **Folge:** Die Lager-Spec §5 Schritt 2 nennt `Ship` als ❌-Beispiel. Das ist zu korrigieren (in diesem Durchgang nicht geändert). Hinweis: `Ship/Torture_Devices` enthält nur Schlüssel und einen Knochenhaufen; die Folterinstrumente selbst liegen in `Dungeon`.
+
+## Für das Banditenlager interessant (nur ✅ und Stil passt)
+
+1. **Fantasy Bundle Environment Kit 3 in 1** (`FantasyBundle`, P/Pro/UEM): Wagen `SM_Wagon01–03` + `SM_WagonWheel01/02`, Fässer `SM_Barrel01–04`, Holzzäune `SM_WoodFence01/02`, Fackeln `SM_Torch01–03`, Fahnen `SM_Flag01/02` + `SM_FlagPole01/02`, Käfige `SM_MetalCage01/02`, Holzdächer `SM_Canopy01–05`, Bretter `SM_WoodPlank01–08`, `SM_Planks`, `SM_WoodBeam3m`. (`SM_FenceWall01–06` sind Steinmauern, keine Palisade.)
+2. **Ultimate Ship Package** (`Barrels`, `Ship`, `Wood_Beam`, `Rocks`; P/Pro/UEM): Fässer `SM_Barrel_00–12`, Karren `SM_Medieval_Cart_02/03`, Waffenständer `SM_Medieval_Weapons_Rack_01` mit `…_Backsword/_Falchion/_Langsax/_Sabre/_Claybeg`, Kisten/Truhen `SM_Pirate_Crate_00`, `SM_Pirate_Chest_00/01` (Piraten-Optik prüfen), Eimer `SM_Bucket_00/01/10`, Laternen `SM_Lantern_04/12`, Seile `SM_Rope_*` inkl. Galgenstrick `SM_Rope_Gallow_00`, `SM_Bench`, `SM_Table`, Balken `SM_WoodBeam_00–09`, Zaun `SM_Fence_07`, Äste/Feuerholz `SM_Sticks_Large_00–05`, Felsen `SM_Rocks_*`. Nicht nehmen: `SM_Pirate_Flag_*`, `SM_Cannon_00`, `SM_Pirate_Pistol_*`, Schiffsteile.
+3. **Dungeon Environment** (`Dungeon`, nur Personal): Fackel `SM_Torch`, Feuer `BP_Fire`/`SM_Fire`, Kohlegrube `SM_Charcoal_Pit`, Käfig `SM_Torture_Devices_Cage`/`_Cage_Open`, Ketten `SM_Torture_Devices_Chains`, Fesseln `SM_Dungeon_shackles_00/01/03`, Waffenständer `SM_Medieval_Weapons_Rack_01` mit rund 20 Schwertern (`…_Messer`, `…_Zweihander`, `…_Falchion` …), `SM_Spear`, Truhe `SM_Dungeon_chest`, Essen/Krüge (`SM_Beef`, `SM_Bread`, `SM_Mug_Full`, `SM_Jug`), Deko `SM_Skull_00–02`, `SM_Skeleton_Pile_00–05`.
+4. **Laketown** (`LakeTown`, Professional): Holztürme `SM_TowerA–C` (Planken/Balken, Kandidat für einen Wachturm), Holzstapel `SM_WoodPileA–C`, `SM_BarrelA/B`, Kisten `SM_BoxA–D`, `SM_BucketA–C`, `SM_Torch`/`BP_Torch`, `SM_Lamp`. Die Optik vorher im Lager ansehen.
+5. **Medieval Campfire** (`Medieval_Campfire`, nur Personal): `Campfire` (1 Mesh, 5,4 k Verts, 2K) als Lagerfeuer.
+6. **Animated Wooden Crate** (`AnimatedWoodenCrateV1`, nur Personal): `BP_AnimatedWoodenCrate`/`SK_WoodenCrate` als aufklappbare Beutekiste, dazu `SM_WoodenCrateGoldIngots` und `SM_WoodenCrateCloth`.
+7. **[SCANS] Ruined Crypt** (`RuinedCrypt`, Professional): Zäune `sm_Fence_01_01`, `sm_Fence_02_01–03`, Fackel `sm_Torch_01_01` + `BP_Torch_01_01_player`, `sm_Lantern_01_01`, Bretter `sm_WoodPlank_*`, Baumstümpfe `sm_TreeStump_*` (Fotoscan).
+8. **MAE Oak Forest** (`MAEOakForest`): Baumstämme `SM_Oak_Log_b/c/d`, `SM_Mossy_Log_a`.
+9. Ergänzend **Ultimate Farming** (teils): `SM_Fence`, `SM_WoodenCrate`, `SM_GreenHouse_Barrel`, `SM_GreenHouse_Basket`, `SM_Load_of_Wheat` (als Heu- oder Garbenhaufen prüfen). **ROG Robes** liefert Kleidung für die Banditen, keine Props.
+
+Nur als Platzhalter (Infinity Blade, 2014-Look): Pfahlsperren `SM_Log_Spikes_1–5`, Türmchen `SM_Env_Ice_Weetower001/002`, Heu `SM_Exo_Hay`, Karren `SM_Exo_Cart_Intact`, Käfig `SM_Plains_Castle_Cage_01`, Säcke `SM_Env_Ice_Deco2_LargeSack*`.
+
+**Lücken bleiben:** keine Zelte, keine hölzerne Palisade und kein Heu in Slice-Qualität. Der Kauf `[Nanite] Medieval War Camp Kit` aus `mesh-quellen.md` §3 bleibt also sinnvoll. Säcke kommen erst dazu, wenn `Burlap_Sacks` geklärt ist.
+
+## Offene Fälle
+
+| Ordner | Was fehlt | Was es klärt |
+|---|---|---|
+| `Burlap_Sacks` (❓) | Im Fab-Export vom 28.09. gibt es keinen passenden Titel. Für Besitz spricht: Download über den Launcher (eigener Lauf am 30.09. um 23:09:49, gespeichert mit UE 5.3, Herstellerpfad `X:/40_Burlap_Sacks_Master/…`). Das Pack wurde also vermutlich nach dem 28.09. erworben. | Die Fab-Bibliothek neu exportieren (`fab_library.json` wie am 28.09.) oder in der Fab-Bibliothek nach „Burlap“/„Sacks“ suchen und Titel, Hersteller und Lizenz hier eintragen. Bis dahin nichts daraus migrieren. |
+
+**Weitere Hinweise (kein ❓, aber vor der Migration beachten):**
+- **Nur „Personal“-Lizenz** (gilt bis 100 k $ Umsatz und gehört in die Release-Checkliste): Dungeon Environment, Medieval Campfire, Animated Wooden Crate, Gothic Kitbash, Bitpart, Caves and Dungeons, Free Anims Mix Pack, RIGIPO, Paragon: Agora and Monolith.
+- **❌-Ordner nie migrieren:** `Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`. Alle vier sind Altkopien von F: und kamen nicht über den Launcher.
+- **Korrekturen in anderen Dokumenten (nicht geändert):** In der Lager-Spec §5 Schritt 2 ist `Ship` kein ❌-Beispiel. In Inventar §9 („Herkunft geklärt“) ist der Anbieter der Fantasy-Prop-Packs PackDev; zwei seiner Bündel sind in der Bibliothek.
