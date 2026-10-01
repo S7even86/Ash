@@ -122,7 +122,7 @@ Umfang: `F:\UnrealAssets` enthält etwa 324 GB in Ordnern und etwa 16 GB Archive
 
 | Vorlage | Pfad | Passende Systeme | Multiplayer | Referenzwert |
 |---|---|---|---|---|
-| **Hyper Combat Framework v2** | `F:\UnrealAssets\Templates\Hyper` | Kombos, Zielerfassung, **Ausweichen**, Blocken. Schwert, Schwert mit Schild, Doppelschwert, Bogen, **Stab (Magie)**. Attribute inkl. Temperatur, Ausrüstung, Crafting, Loot, Level, Schwimmen, KI | ✅ | **Hoch.** Beste Vorlage für das **Kampfsystem**. Weitere Hyper-Module als Archive: Building, Choppable Trees, Skills, Swimming |
+| **Hyper Combat Framework v2** | `F:\UnrealAssets\Templates\Hyper` | Kombos, Zielerfassung, **Ausweichen**, Blocken. Schwert, Schwert mit Schild, Doppelschwert, Bogen, **Stab (Magie)**. Attribute inkl. Temperatur, Ausrüstung, Crafting, Loot, Level, Schwimmen, KI | ✅ | **Hoch.** Beste Vorlage für das **Kampfsystem**. Weitere Hyper-Module als Archive: Building, Choppable Trees, Skills, Swimming | ⚠️ *Korrektur 01.10.: Stab ist reiner Nahkampf, Bewertung höchstens „nur Ideen“ – siehe `docs/reference/hyper-pakete.md`.*
 | **RPG System All-In-One** | `F:\UnrealAssets\Templates\RPG System - All-In-One (5.0)` | Quests (Log, Tracker, Belohnungen), **Magie** (Blitz, Meteor, Tornado), Skilltree, Crafting, Händler, Begleiter, Party | ✅ | **Hoch.** Quests, Skills, Magie |
 | **Survival Game Kit V2** | `F:\UnrealAssets\Templates\Survival Game Kit V2\…5.1` (SmartAI auf I:) | Bauen, Crafting mit Warteschlange, Kochen, Ressourcen, Hunger und Durst, Speichern, Server-Browser | ✅ | **Hoch.** Survival und Bauen |
 | Modern RPG Bundle | `F:\…\Modern RPG BUNDLE v6.1 (5.2)` | Dialoge, Quests, Skilltree, Klettern, Schleichen | ✅ | Mittel. Dialog-Referenz |
