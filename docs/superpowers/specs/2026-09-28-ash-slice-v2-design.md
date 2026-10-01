@@ -113,8 +113,8 @@ Inventar/Hotbar/Ausrüstung (Gewicht + Slots, kein Volumen) · Crafting mit Stat
 - `AC_AshDodge`: Taste, 20 Ausdauer, 4 Richtungen, 0,3 s unverwundbar, 0,8 s Abklingzeit; Server-RPC + repliziertes `bInvulnerable`; Schaden im `BP_DamageSystemComponent` ignoriert. Montagen aus Close Combat Animset.
 - Parry: AnimNotifyState `ANS_AshParryWindow` in der Block-Montage (erste 0,2 s). Treffer im Fenster → Angreifer taumelt 1,5 s (Status-Effekt), kein Schaden.
 - Ausdauerkosten pro Angriff/Block/Dodge über die ESRPG-Ability-Cost-Pipeline; Regeneration pausiert 1 s nach Aktion.
-- Tuning (`DT_AshCombatTuning`): Spieler 100 HP; Bandit 25–35 Schaden → **5–6 Treffer** bis zum Tod, beidseitig. Schild im Slice als kombiniertes Item „Schwert & Schild“ (Block-Montagen mit Schild); echter Offhand-Slot P1.
-- Waffen im Slice: Schwert & Schild, Axt, Speer, Bogen (Meshes: Free Fantasy Weapon Sample Pack 5.8 ✅, MGE; Bogen: Third Person Archery). Kein Dolch (P1 mit Schleichen).
+- Tuning (`DT_AshCombatTuning`): Spieler 100 HP; Bandit 25–35 Schaden → **5–6 Treffer** bis zum Tod, beidseitig. **Kein Schild im Slice** (Entscheidung 01.10.: ESRPG hat weder Schild noch Schild-Animationen, die Sets auf den Platten sind ohne Lizenz). Schild + Offhand-Slot P1, darauf auch Beidhändigkeit (zwei Waffen, ESRPG kann das nicht); Animationen für beides dann aus Mixamo „Sword And Shield Pack“ (kostenlos, kommerziell erlaubt), eigener Remocapp-Aufnahme oder Kauf (GameDevHero ~18 $).
+- Waffen im Slice: Schwert, Axt, Speer, Bogen (Meshes: Free Fantasy Weapon Sample Pack 5.8 ✅, MGE; Bogen: Third Person Archery). Kein Dolch (P1 mit Schleichen).
 
 **Fertigkeiten (`AC_AshSkills`, am Charakter, repliziert, gespeichert)**
 - Map `Ash.Skill.*` → {XP, Stufe 1–10}. Slice: Nahkampf, Fernkampf, Überleben, Handwerk (V1 dazu Schmieden, Heilkunde, Schleichen). Kein Charakterlevel: ESRPG-`Level` bleibt intern 1 und unsichtbar; Charakterwerte (Strength …) ausgeblendet.
@@ -182,7 +182,7 @@ Inventar/Hotbar/Ausrüstung (Gewicht + Slots, kein Volumen) · Crafting mit Stat
 | Nicht verwenden | Weather System (4.27), Brushify, Animal_pack_ultra, WeTransfer-Sets (bis Lizenz), `0_Import/Ship`, `Content/Armor`, alles mit game-asset.info-`.url` |
 
 ### 4.8 Fertigkeiten, Rezepte, Stationen (Slice-Inhalt)
-- Stationen: Werkbank, Lagerfeuer, Mörser. ~25 Rezepte: Steinaxt, Steinspitzhacke, Messer, Speer, Holzbogen, Pfeile, Schwert & Schild (Eisen), Axt (Eisen), Fackel, Verband, Kräutertrank, Schlafrolle, Kleidung (Leinen, Wolle, Leder – mit Isolation), Lagerfeuer, Bauteile.
+- Stationen: Werkbank, Lagerfeuer, Mörser. ~25 Rezepte: Steinaxt, Steinspitzhacke, Messer, Speer, Holzbogen, Pfeile, Schwert (Eisen), Axt (Eisen), Fackel, Verband, Kräutertrank, Schlafrolle, Kleidung (Leinen, Wolle, Leder – mit Isolation), Lagerfeuer, Bauteile.
 - Loot glaubwürdig: Banditen tragen Waffen/Münzen/Essen; Kreaturen liefern Knochen/Sehnen/Essenz (Zutaten); General droppt das Artefakt (Quest-Item) und ein Unikat.
 
 ### 4.9 Questkette (Slice)
@@ -242,7 +242,7 @@ Summe 26,5 Wochen; Ziel 20–26 durch Überschneidungen (S7even-Weltbau parallel
 | Lizenz-Platzhalter bleiben im Release | 13 | Release-Checkliste blockiert; Ersatz kaufen (Budget < 500 €) |
 
 ## 8. Nicht im Slice (P1/P2 laut Analyse G)
-Jahreszeiten-Optik und -Wechsel · Ordensruine als Sitz · Siedlungsverwaltung, Bewohner, Bauhilfe, Wachen · Ruf/Sympathie, Dialog-Bedingungen voll · Schmieden/Heilkunde/Schleichen als Fertigkeiten · Qualitätsstufen, Offhand-Slot, zweite Kleidungsschicht, Krankheit, Wunde/Bruch · Reittiere (Horse Starter Kit) · Gebäudevorlagen, Häuser kaufen, Möbel · zweite Region, Weltreaktion (Bedrohungsstufe) · Schnellreise (Kutsche), Karten-Aufdecken · Schwierigkeitsgrade, Hardcore · Koop-Skalierung · Boote, Karren, Klettern (Mantling P1) · Schleichen/Diebstahl/Recht · weitere Völker · Dedicated Server, Enhanced Input, Gamepad-UI, Konsolen · Midpoint/Verräter/Finale/Enden · Statik/Terraforming (P2 prüfen) · Sprachausgabe · Steam-Shopseite.
+Jahreszeiten-Optik und -Wechsel · Ordensruine als Sitz · Siedlungsverwaltung, Bewohner, Bauhilfe, Wachen · Ruf/Sympathie, Dialog-Bedingungen voll · Schmieden/Heilkunde/Schleichen als Fertigkeiten · Qualitätsstufen, Offhand-Slot mit Schild und Beidhändigkeit (zwei Waffen; Entscheidung 01.10.), zweite Kleidungsschicht, Krankheit, Wunde/Bruch · Reittiere (Horse Starter Kit) · Gebäudevorlagen, Häuser kaufen, Möbel · zweite Region, Weltreaktion (Bedrohungsstufe) · Schnellreise (Kutsche), Karten-Aufdecken · Schwierigkeitsgrade, Hardcore · Koop-Skalierung · Boote, Karren, Klettern (Mantling P1) · Schleichen/Diebstahl/Recht · weitere Völker · Dedicated Server, Enhanced Input, Gamepad-UI, Konsolen · Midpoint/Verräter/Finale/Enden · Statik/Terraforming (P2 prüfen) · Sprachausgabe · Steam-Shopseite.
 
 ## 9. Offene Punkte
 - Aus V1 §48 unverändert (Namen, Hauptfigur, Erstkontakt, Banditenauftrag-Hintergrund, Vertonung, Endgame, Magiebegabte in der Gesellschaft, Siedlung vs. Fraktion, Berufe-Liste, Lore-Begriffe).

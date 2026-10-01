@@ -46,8 +46,8 @@ Zusammenführung aus drei Recherchen (nur gelesen, kein Editor):
 ## 3. Bestätigte Lücken und Kaufplan (Preise aus Suchtreffern, vor dem Kauf auf Fab prüfen)
 | Priorität | Lücke | Kauf | ca. Preis |
 |---|---|---|---|
-| Slice | Schilde, Köcher, realistischer Bogen | Realistic Medieval Weapons and Shields Kit *oder* RPG Weapons & Shields + Quiver | 15–30 $ |
-| Slice | Schwert-&-Schild-/Parier-Animationen | GameDevHero Sword & Shield V1–V3 (287 Anims, UE5 Manny) | ~18 $ Bundle |
+| Slice | Köcher, realistischer Bogen (Schilde erst P1) | Realistic Medieval Weapons and Shields Kit *oder* RPG Weapons & Shields + Quiver | 15–30 $ |
+| P1 (01.10.: kein Schild im Slice) | Schwert-&-Schild-Animationen | zuerst kostenlos: Mixamo „Sword And Shield Pack“ (Adobe-Konto, kommerziell erlaubt) oder eigene Aufnahme mit Remocapp (✅); sonst GameDevHero Sword & Shield V1–V3 (287 Anims, UE5 Manny) | 0 $ / ~18 $ |
 | Slice | Banditenlager (Zelte, Palisade) | [Nanite] Medieval War Camp Kit | ~30 $ |
 | Slice/P1 | Wildschwein, Bär, Hase (und besserer Wolf) | FOREST ANIMALS PACK (Protofactor) | 30–60 $ |
 | P1 | Kräuter/Pilze mit Wachstum und Icons | NV3D Wild Harvest: Herbs / Mushrooms | 10–20 $ je |
