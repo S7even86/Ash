@@ -65,6 +65,12 @@ def insert_attributes(mat):
 SCALARS = ("Metallic", "Specular", "Roughness", "AmbientOcclusion")
 
 
+def empty_reroute(mat, node):
+    # Umleitungs-Knoten ohne Eingang (MGE M_StandardMaster: Glanz): am Material-Ausgang galt das als "nicht verbunden",
+    # im Bündel ist es ein Fehler → solche Ausgänge gar nicht ins Bündel nehmen (Attribut bleibt Standard)
+    return isinstance(node, unreal.MaterialExpressionReroute) and not any(mel.get_inputs_for_material_expression(mat, node))
+
+
 def mask_scalars(mat, make):
     # Einzelwert-Attribute nehmen nur einen Kanal – manche Materialien führen einen Vektor an Glanz/Metall (am
     # Material-Ausgang still gekürzt, im Bündel ein Fehler "Error on property Specular") → R-Kanal davor
@@ -73,7 +79,7 @@ def mask_scalars(mat, make):
     fixed = []
     for attr in SCALARS:
         node = ins[names.index(attr)]
-        if node is None or isinstance(node, unreal.MaterialExpressionComponentMask):
+        if node is None or isinstance(node, unreal.MaterialExpressionComponentMask) or empty_reroute(mat, node):
             continue
         out = mel.get_input_node_output_name_for_material_expression(make, node) or ""
         x, y = xy(make)
@@ -99,7 +105,7 @@ def insert_split(mat):
     for prop_name, attr in PINS:
         prop = getattr(P, prop_name)
         node = mel.get_material_property_input_node(mat, prop)
-        if node:
+        if node and not empty_reroute(mat, node):
             sources.append((prop, attr, node, mel.get_material_property_input_node_output_name(mat, prop)))
     if not sources:
         return "FEHLT – keine Ausgänge verbunden"
