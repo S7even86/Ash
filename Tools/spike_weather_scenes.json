@@ -1,4 +1,4 @@
 [
- {"name": "C1 Winter Schnee 160 s - Gras, Stroh, Fichten", "time": 12, "weather": "Rain", "season": 3, "yaw": 90, "pitch": -2, "wait": 160},
- {"name": "C2 Winter Blick in den Wald", "time": 12, "weather": "Rain", "season": 3, "yaw": 20, "pitch": 0, "wait": 4}
+ {"name": "K1 klar - kein Regen?", "time": 12, "weather": "Clear", "season": 2, "yaw": 90, "pitch": -5, "wait": 10},
+ {"name": "K2 Regen - Regen da?", "time": 12, "weather": "Rain", "season": 2, "yaw": 90, "pitch": -5, "wait": 12}
 ]
