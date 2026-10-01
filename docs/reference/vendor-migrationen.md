@@ -1,0 +1,14 @@
+# Vendor-Migrationen (Lager → Ash)
+
+Ablauf und Regeln: `docs/superpowers/specs/2026-09-30-ash-lager-design.md`. Lager: `G:\AshLager\AshLager`. Lizenzstand der Lager-Ordner: `docs/reference/lager-lizenzen.md`. Nicht im Git: `Ash/Content/Vendor/`.
+
+Werkzeuge: `Tools/lager_sort_pack.py <Pack>` → `Tools/lager_deps.py <Pack> <Unterordner>` → (Ash zu) `Tools/lager_migrate.py <Pack> <Unterordner>` → (Ash offen) `Tools/check_vendor_migration.py <Pack>`. Aufruf jeweils über `Tools/ue_remote.py "<skript> <args>" --project AshLager|Ash`.
+
+| Datum | Pack (Fab, Hersteller, Engine) | Ordner in Ash | Übernommen | Größe | Plugins | Prüfung |
+|---|---|---|---|---|---|---|
+| 2026-10-01 | Animal Variety Pack (Protofactor, 5.5) | `Vendor/AnimalVarietyPack/Wolf/` | SK_Wolf + Skelett + Physics Asset, 29 Animationen, 6 Materialien, 7 Texturen (45) | 116 MB | – (nur Engine + ACLPlugin, beide Standard) | `check_vendor_migration.py` PASSED; Ansicht durch S7even offen |
+
+## Befunde
+
+- **Prüfskript-Kontrollen (01.10.):** Gegenprobe `GibtEsNicht` → FAILED (richtig). Vergleich mit dem älteren Pack `BasicPickaxe` → FAILED, weil dessen Vorführkarte `_Showcase/BasicPickaxe_Showcase` auf `/Engine/EngineSky/M_SkyTimeOfDay` zeigt, das es in UE 5.8 nicht mehr gibt. Das ist ein echter, harmloser Fehler in einer Demo-Karte des Herstellers, kein Fehler der Prüfung.
+- **Einsortieren im Lager:** `rename_directory` ließ beim Animal Variety Pack 57 von 220 Assets als unbenutzte Duplikate am alten Ort stehen; `lager_sort_pack.py` räumt das inzwischen selbst auf.

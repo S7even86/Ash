@@ -64,7 +64,7 @@ Content/
 └─ __ExternalActors__/ …         nie anfassen
 ```
 
-Regeln: keine Nicht-Asset-Dateien unter `Content/` (CSV/JSON/Notizen → `Tools/` oder `docs/`); englische Ordnernamen; neue Ordner nur nach dieser Struktur, Grenzfälle fragt Claude vorher; `Dev/` wird beim Packen ausgeschlossen.
+Regeln: keine Nicht-Asset-Dateien unter `Content/` (CSV/JSON/Notizen → `Tools/` oder `docs/`); englische Ordnernamen; neue Ordner nur nach dieser Struktur, Grenzfälle fragt Claude vorher; `Dev/` wird beim Packen ausgeschlossen. **Neue Fab-Pakete kommen nur über das Lagerprojekt `G:\AshLager\AshLager` nach Ash**, einsortiert nach `Vendor/<Pack>/` und nur mit den gebrauchten Assets (Ablauf: `2026-09-30-ash-lager-design.md`, Liste: `docs/reference/vendor-migrationen.md`, seit 01.10.).
 
 Umzug (Paket 1): `Ash/Maps/L_AshValley` → `Ash/World/Maps/` per Editor-Move; die 13 Quixel-Ordner → `Vendor/MedievalGameEnvironment/` per Editor-Move (Redirectors anschließend fixen), `.gitignore` und `README.md` anpassen. Vorher Commit. Falls der Quixel-Umzug Fehler produziert: Quixel bleibt im Wurzel, nur neue Pakete gehen nach `Vendor/`, Entscheidung in `docs/decisions/0003-vendor-ordner.md`.
 
