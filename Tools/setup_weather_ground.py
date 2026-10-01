@@ -7,7 +7,7 @@
 #   - mit Einzel-Ausgängen: Grundfarbe/Metall/Glanz/Rauheit/Normale/Umgebungsverdeckung → Attribute bündeln →
 #     Funktion → wieder aufteilen → zurück an dieselben Ausgänge.
 # Hersteller-Materialien unter Content/Vendor/ sind nicht in git – nach einer Neuinstallation dieses Skript erneut
-# ausführen. ESRPG-Materialien sind in git (Eintrag in docs/esrpg-changes.md). Mehrfach ausführbar: ist die Funktion
+# ausführen. Sicherung vor Änderungen an Hersteller-Dateien: Ash/Saved/VendorBackup/<Datum>/. ESRPG-Materialien sind in git (Eintrag in docs/esrpg-changes.md). Mehrfach ausführbar: ist die Funktion
 # schon eingesetzt, passiert nichts.
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/setup_weather_ground.py --timeout 30   (Editor offen, kein Play)
 # Ausgabe: "ASH-GROUND <Material>: eingesetzt | schon drin | FEHLT ..." und am Ende "ASH-GROUND fertig".
@@ -22,6 +22,10 @@ MATERIALS = [
     MGE + "Masters/M_RoofMaster",           # Dächer
     MGE + "Masters/M_StandardMaster",       # Zäune, Kisten, Kleinkram
     MGE + "Masters/M_GlobalRGB_Blend",      # Balken, Hauswände
+    MGE + "Masters/M_FoliageCustomWind",    # Gras und Pflanzen (01.10.)
+    MGE + "Masters/M_StrawMaster",          # Stroh-Dächer
+    "/Game/Vendor/MedievalGameEnvironment/ThirdParty/PN_interactiveSpruceForest/Materials/MasterMaterials/MA_Summer",  # Fichten
+    # nicht: MA_Imposter (Fichten-Fernansicht) – Normalen in Weltkoordinaten, die Funktion erwartet Tangenten-Normalen
     "/Game/EasySurvivalRPG/Materials/Masters/MM_Base",   # ESRPG-Bauteile und Gegenstände
     "/Game/EasySurvivalRPG/Materials/Masters/MM_Rocks",  # ESRPG-Felsen
 ]

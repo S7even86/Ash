@@ -157,7 +157,9 @@ def step():
         return float(sc.get("wait", WAIT))
     sc = SCENES[st["i"]]
     loc = pc.get_controlled_pawn().get_actor_location()
-    print(f"ASH-LOOK shot {st['i']:02d} {sc['name']} @ {loc.x:.0f},{loc.y:.0f},{loc.z:.0f}")
+    fps = st.get("frames", 0) / st["ftime"] if st.get("ftime") else 0.0
+    st["frames"], st["ftime"] = 0, 0.0
+    print(f"ASH-LOOK shot {st['i']:02d} {sc['name']} @ {loc.x:.0f},{loc.y:.0f},{loc.z:.0f} | {fps:.1f} Bilder/s")
     if sc.get("probe"):  # Himmelswerte zum Vergleich (Sonne, Himmelslicht, Nebel, MGE-Wolken)
         sun = unreal.GameplayStatics.get_actor_of_class(w, unreal.DirectionalLight)
         sky = unreal.GameplayStatics.get_actor_of_class(w, unreal.SkyLight)
@@ -187,6 +189,9 @@ def step():
 
 def tick(dt):
     st["t"] += dt
+    if st["phase"] == "shot" and st["t"] > st["next"] - 5.0:  # Bildrate der letzten 5 s vor dem Foto (Editor, beide Fenster)
+        st["frames"] = st.get("frames", 0) + 1
+        st["ftime"] = st.get("ftime", 0.0) + dt
     if st["i"] >= len(SCENES):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)

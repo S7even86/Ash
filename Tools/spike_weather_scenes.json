@@ -1,4 +1,4 @@
 [
- {"name": "B1 Herbst klar 14 Uhr (Material wieder da?)", "time": 14, "weather": "Clear", "season": 2, "yaw": 90, "pitch": -8, "wait": 10},
- {"name": "B2 Winter Schneefall nach 160 s", "time": 12, "weather": "Rain", "season": 3, "yaw": 90, "pitch": -8, "wait": 160}
+ {"name": "C1 Winter Schnee 160 s - Gras, Stroh, Fichten", "time": 12, "weather": "Rain", "season": 3, "yaw": 90, "pitch": -2, "wait": 160},
+ {"name": "C2 Winter Blick in den Wald", "time": 12, "weather": "Rain", "season": 3, "yaw": 20, "pitch": 0, "wait": 4}
 ]
