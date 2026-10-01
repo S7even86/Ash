@@ -48,13 +48,14 @@ def setup(w, pc):
     pawn.set_actor_location(unreal.Vector(273.0, 2250.0, 175.0), False, True)
     mode, mesh, _ = parts(pawn)
     mode.call_method("SetFirstPerson", (True, False))
-    mesh.set_anim_instance_class(spike_cls)
+    if not all(sc.get("real") for sc in SCENES):  # "real": echte Spiel-Logik (AC_AshCameraMode.UpdateHoldPose) zeigen
+        mesh.set_anim_instance_class(spike_cls)
 
 
 def drive(w, pc):
     # jedes Bild: Hand an den Punkt relativ zur Kamera der aktuellen Szene führen, Blickfeld setzen
     sc = st["scene"]
-    if not sc:
+    if not sc or sc.get("real"):
         return
     pawn = pc.get_controlled_pawn()
     _, mesh, cam = parts(pawn)

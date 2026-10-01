@@ -4,6 +4,7 @@
 //   -> Tools/create_player_character.py (Bauteil an die Figur) -> dieses Skript (Figur) -> setup_first_person.py (Standardwerte,
 //   Speichern) -> Prüfung Tools/check_first_person.py ("ASH-FPCHECK PASSED").
 // Mehrfach ausführbar: Funktionen werden jedes Mal neu geschrieben, Knoten im Ereignis-Graphen der Figur nur einmal angelegt.
+// Danach immer Tools/add_fp_holdpose.mjs (Paket 7, Halte-Pose): es schreibt TickLocal mit dem Aufruf UpdateHoldPose neu.
 //
 // Aufbau:
 //   AC_AshCameraMode (Bauteil an BP_AshPlayerCharacter, nur lokal, nicht repliziert)

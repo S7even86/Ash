@@ -7,7 +7,7 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 1. **Handtest Woche 6 (Paket 6)** auf der Seite „Ash Testlauf Woche 6“: Bisher sind 13 von 33 Punkten erledigt. Neu sind **x1–x8** (Wetter sichtbar). Danach exportiere ich die Tabellen, committe und setze den Tag `week-06`.
    Seite: https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf
    Wichtig: Play neu starten. Der Regen-Fix (Befund 9: „klar, aber es regnet“) wirkt erst in einem neuen Play.
-2. **Ich-Sicht: Haltung und Blickfeld wählen** (Paket 7). Antwort z. B. „3 und 100“.
+2. **Ich-Sicht: Haltung und Blickfeld wählen** (Paket 7). Antwort z. B. „3 und 100“. **Schon eingebaut** (01.10. Nachmittag): Hand und Werkzeug stehen in der Ich-Sicht jetzt unten rechts (vorbelegt Haltung 3, Blickfeld 100); beim Schwung (Montage) wird die Hand losgelassen. Deine Wahl ist nur noch ein Wert in `Tools/setup_fp_holdpose.py`. Prüfung `check_fp_holdpose.py` PASSED.
    Seite: https://claude.ai/artifact/FSMcvYL2PKecxkfsVZE2Cm
 3. **Wetter-Optik beurteilen** (Seite „Ash Wetter-Vergleich“): Nebel morgens ist eher kräftig – soll er schwächer werden?
    Seite: https://claude.ai/artifact/VgnqKZVp83PkrdhLEBP659
@@ -26,14 +26,14 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **Keine Aufprall-Spritzer** als Partikel (Pfützen haben Regenringe). Machbar, aber ein eigenes, größeres System.
 - **Gewitter/Blitz** aus UMSP (gekauft) – „später“ vereinbart.
 - **Weit entfernte Fichten** bleiben im Winter grün (Fernansicht `MA_Imposter` passt technisch nicht zur Schnee-Funktion).
-- **Holzkisten** (mit Gurten) bekommen keinen Schnee – Material noch nicht zugeordnet.
+- **Kisten, Fässer, Schubkarre** (Megascans-Modelle an `M_StandardMaster`) bekommen keinen Schnee, Zäune am selben Material schon. Ursache sehr wahrscheinlich: kräftige Normal-Maps (`NORMAL_Strength` 2–4); die Schnee-Funktion des Pakets erkennt „oben“ über diese Normalen. Lösung später: eigene Schnee-Maske über die Modell-Normale (Umbau der Funktion) – lohnt erst, wenn es stört.
 - **Später beitretende Spieler** sehen zuerst trockenen Boden, der dann nass wird (Nässe rechnet jeder Rechner selbst).
 - **Testkarte nachts** heller als das Tal (dort Auto-Belichtung, im Tal MGE-Belichtung) – nur Testkarte.
 - **Hersteller-Materialien** (MGE-Grundmaterialien, Gras, Stroh, Fichten) sind per Skript verändert und nicht in git. Nach einer Neuinstallation eines Pakets: `Tools/setup_weather_ground.py` erneut ausführen. Sicherungen: `Ash/Saved/VendorBackup/2026-10-01/`, Originale auf `I:\MedievalGameEnvironment\Content`.
 
 ## D. Paket 7 (Kampf) – vorbereitet, nicht begonnen
 
-- Ich-Sicht-Halte-Pose nach deiner Wahl ins echte Spiel einbauen. Beim Zuschlagen die Hand loslassen, damit der Schwung durchs Bild geht. Die Hand-Position an das Blickfeld anpassen.
+- Ich-Sicht-Halte-Pose: eingebaut (`Tools/add_fp_holdpose.mjs`, `setup_fp_holdpose.py`, Prüfung `check_fp_holdpose.py`). Offen: deine Wahl eintragen, Hand-Position je Blickfeld feinstellen, im Kampf (Paket 7) prüfen, ob das Loslassen bei jeder Schlag-Montage greift.
 - Weiter offen aus Paket 3: Körper-Ausrichtung für Mitspieler in der Ich-Sicht auf dem Server, Blickgrenzen ±80°.
 - Ideen aus dem Hyper-Bericht (`docs/reference/hyper-pakete.md`): Lock-on, Trefferreaktion nach Richtung, Block nur von vorn.
 
