@@ -151,3 +151,4 @@ Zweiter Testlauf S7even 02.10. mittags (46 von 47 Punkten markiert, x7 offen): 3
 14. **t7 „bitte Kiste mit Kleidung“** – noch offen.
 15. **s5 „Alle schlafen: Morgen – bitte etwas ändern, das geht so schnell ohne Animation oder Benachrichtigung“** – noch offen.
 16. **v4 „was muss ich genau tun?“** – Erklärung folgt (Speichern/Laden über das Hauptmenü).
+17. **Rote Meldung „Accessed None … GetInstancedFoliageActor“ (BP_FoliageManagerComponent) beim Start auf der Testkarte** (Claude 02.10. abends, seit 30.09. im Log, ca. 50 je Start): ESRPG-Sammelobjekte und Bäume nehmen beim Start die gemalte Pflanze an ihrer Stelle weg; die Testkarte hat keine gemalten Pflanzen und damit keinen Foliage-Actor. Im Tal kein Fehler. **Behoben:** leerer Foliage-Actor auf der Testkarte (`Tools/place_test_foliage_actor.py`), ESRPG unverändert. Nach `check_survival.py` auf der Testkarte: 0 neue Meldungen. Alle Prüfungen mit DVS und Lumen (2 Spieler) erneut PASSED.

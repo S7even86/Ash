@@ -10,7 +10,8 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
    - **Später, vor dem Release:** Grafik-Einstellung „Lumen aus“ für schwächere PCs (Notiz in `Tools/setup_dvs.py`).
    - **Schlafen bis zum Morgen** mit Übergang: Bild wird schwarz, „Die Nacht vergeht …“, nach ca. 5 Sekunden ist Morgen (Bild `schlaf_uebergang.png`).
    - **Kiste mit Kleidung** auf der Testkarte.
-   - Hinweis: Play steht gerade auf **1 Spieler** (für den Speicher-Test umgestellt). Für die Koop-Tests wieder auf 2 stellen.
+   - Hinweis: Play stand auf 1 Spieler (Speicher-Test); für die Prüfungen wieder auf **2 Spieler** gestellt.
+   - **Alle Prüfungen** mit DVS + Lumen erneut PASSED. Die rote ESRPG-Meldung „Accessed None … GetInstancedFoliageActor“ beim Start auf der Testkarte ist weg (leerer Foliage-Actor dort, Befund 17).
 1. **Handtest Woche 6 (Paket 6)** auf der Seite „Ash Testlauf Woche 6“: Bisher sind 13 von 33 Punkten erledigt. Neu sind **x1–x8** (Wetter sichtbar). Danach exportiere ich die Tabellen, committe und setze den Tag `week-06`.
    Seite: https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf
    Wichtig: Play neu starten. Der Regen-Fix (Befund 9: „klar, aber es regnet“) wirkt erst in einem neuen Play.
