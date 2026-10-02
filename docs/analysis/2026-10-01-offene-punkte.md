@@ -29,7 +29,7 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 
 ## C. Wetter – bekannte Lücken / Optionen
 
-- **Keine Aufprall-Spritzer** als Partikel (Pfützen haben Regenringe). Machbar, aber ein eigenes, größeres System.
+- **Keine Aufprall-Spritzer** als Partikel (Pfützen haben Regenringe). **Versuch 02.10. abends ohne Ergebnis, zurückgebaut:** Die zwei abgeschalteten CPU-Emitter des DVS-Regens (Tropfen mit Strahl-Kollision → Ereignis → Spritzer) eingeschaltet und repariert (Tempo war ×100 = 1 500 m/s, dadurch flogen die Tropfen durch den Boden; Spritzer-Material reine Brechung → eigenes), aber auf keinem Bild waren Spritzer am Boden zu sehen. Den Ereignis-Teil des Spritzer-Emitters erreichen meine Werkzeuge nicht – das müsste man einmal im Niagara-Editor ansehen (mit dir oder später). Regen sieht aus wie vorher (Prüfungen PASSED). Nebenbei gelernt: Renderer per Werkzeug an/aus schalten bringt das System durcheinander (Regen verschwand bis zum nächsten Kompilieren).
 - **Gewitter/Blitz** aus UMSP (gekauft) – „später“ vereinbart.
 - **Weit entfernte Fichten** bleiben im Winter grün (Fernansicht `MA_Imposter` passt technisch nicht zur Schnee-Funktion).
 - **Kisten, Fässer, Schubkarre** (Megascans-Modelle an `M_StandardMaster`) bekommen keinen Schnee, Zäune am selben Material schon. Ursache sehr wahrscheinlich: kräftige Normal-Maps (`NORMAL_Strength` 2–4); die Schnee-Funktion des Pakets erkennt „oben“ über diese Normalen. Lösung später: eigene Schnee-Maske über die Modell-Normale (Umbau der Funktion) – lohnt erst, wenn es stört.
