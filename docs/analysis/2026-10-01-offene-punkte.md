@@ -57,6 +57,11 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - Schild und Beidhändigkeit erst in P1, auf einem Offhand-Slot. Animationsquelle zuerst Mixamo „Sword And Shield Pack“, dann Remocapp, sonst ein Kauf (Spec v2 §4.2/§8). Für Paket 7 heißt die Waffe jetzt `BP_AshWeapon_Sword` (Plan Task 7 Schritt 5 ist schon angepasst).
 - Hyper-Pakete (z. B. „Hyper Choppable Trees V2 5.1“ auf F:) sind nicht lizenziert und dienen nur zum Anschauen.
 
+## G. Banditenlager (02.10.)
+
+- **Stand:** Grundgerüst auf Platz 3 (Anhöhe, x 136 / y 256 m) per `Tools/build_bandit_camp.py`, danach von S7even angepasst (Lager und Gelände). Commits `fc29dbe2`, `9d91faae`. 6 Banditen-Markierungen (`Bandit_Nah_1–3`, `Bandit_Bogen_1–2`, `Bandit_Anfuehrer`) → Paket 7 Task 7 macht daraus `BP_AshSpawnPoint`.
+- **Lagerfeuer hat keine Funktion** (S7even 02.10.): Im Lager stehen nur ein Modell (`SM_Campfire_001`) und ein Flammen-Effekt (`NS_Fire`). Es macht keinen Schaden, wärmt nicht (die Wärme aus Paket 6 zählt nur brennende ESRPG-Lagerfeuer) und man kann daran nicht craften. **Ziel:** ein echtes ESRPG-Lagerfeuer (`BP_Building_Campfire`), das dauerhaft brennt, an dem man craften/kochen kann, das wärmt und das Schaden macht, wenn man hineinläuft. Später (Paket 7/8), „muss jetzt noch nicht sein“.
+
 ## F. Editor-Hinweis
 
 - `ABP_Jess_MH` erscheint im Editor manchmal als ungespeichert, das kommt nur von Lese-Zugriffen. Immer **„Don't Save“** wählen.
