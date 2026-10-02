@@ -28,6 +28,7 @@ DEFAULTS = {
         "VolumetricFogOn": True,       # Volumennebel immer an (Licht im Nebel); die Testkarte hatte ihn aus
         "VolFogClear": 0.05,           # Volumennebel-Dichte bei klarem Wetter (02.10. DVS: sonst milchiger Schleier)
         "VolFogFull": 1.0,             # … bei Nebel/Morgennebel
+        "RainNightGlow": 8.0,          # Eigenschimmer der Regenstriche nachts (M_AshRain; Befund 03.10. Regennacht; Bilder 0,3 / 3 / 8: Ash_Vergleich/regen_nacht_vergleich.png)
         "VolFogNight": 0.15,           # nachts × 0,15 (Fackel leuchtet den Nebel sonst orange aus, Befund n4)
         # Nebelschwaden: Engine-Local-Fog-Volumes um die Kamera
         "WispCount": 10,

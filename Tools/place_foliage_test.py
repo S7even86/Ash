@@ -41,7 +41,7 @@ for ft_name, ic_name, spots in PLAN:
             print("ASH-FOLTEST kein Boden bei", x, y)
             continue
         p = hit.to_tuple()[4]   # Location
-        if any((p - h).length() < 100.0 for h in have):
+        if any(abs(p.x - h.x) < 100.0 and abs(p.y - h.y) < 100.0 for h in have):   # nur waagerecht: der Strahl trifft sonst den vorhandenen Baum
             continue
         transforms.append(unreal.Transform(location=p, rotation=unreal.Rotator(0, 0, 0), scale=unreal.Vector(1, 1, 1)))
     if transforms:
@@ -49,6 +49,21 @@ for ft_name, ic_name, spots in PLAN:
         print("ASH-FOLTEST", ft_name, "gesetzt", [(round(t.translation.x), round(t.translation.y), round(t.translation.z)) for t in transforms])
     else:
         print("ASH-FOLTEST", ft_name, "schon da", len(have))
+# Schild über den Test-Pflanzen (S7even 03.10.: „Wo?“)
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+if not any(a.get_actor_label() == "Ash_Test_Schild_Foliage" for a in eas.get_all_level_actors()):
+    x, y = WELL.x + 2400.0, WELL.y
+    hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 20000.0), unreal.Vector(x, y, -20000.0),
+                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [], unreal.DrawDebugTrace.NONE, True)
+    z = hit.to_tuple()[4].z if hit else 600.0
+    sign = eas.spawn_actor_from_class(unreal.TextRenderActor, unreal.Vector(x, y, z + 450.0), unreal.Rotator(0, 180, 0))
+    sign.set_actor_label("Ash_Test_Schild_Foliage")
+    sign.set_folder_path("Ash/Test")
+    t = sign.text_render
+    t.set_editor_property("text", "Test: gemalte Ressourcen (Fichte, Eiche, Beeren, Moos)")
+    t.set_editor_property("world_size", 45.0)
+    t.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+    print("ASH-FOLTEST Schild gesetzt")
 dirty = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
 ok = unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)
 print(f"ASH-FOLTEST gespeichert ({len(dirty)} Pakete): {ok}")

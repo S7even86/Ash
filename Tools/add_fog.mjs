@@ -84,7 +84,7 @@ const LFV = { class: "/Script/Engine.LocalFogVolumeComponent" };
     ["MorningChance", "float", tune], ["MorningSeason", "float", { container: "ARRAY", category: "Ash|Tuning" }],
     ["FogScatter", "float", tune], ["MorningScatter", "float", tune],
     ["FogFollowSpeed", "float", tune], ["FogEyeHeight", "float", tune], ["VolumetricFogOn", "bool", tune],
-    ["VolFogClear", "float", tune], ["VolFogFull", "float", tune], ["VolFogNight", "float", tune],
+    ["VolFogClear", "float", tune], ["VolFogFull", "float", tune], ["VolFogNight", "float", tune], ["RainNightGlow", "float", tune],
     ["WispCount", "int", tune], ["WispDistance", "float", tune], ["WispScale", "float", tune], ["WispFlat", "float", tune],
     ["WispDensity", "float", tune], ["WispRecycle", "float", tune], ["WispDrift", { refPath: "/Script/CoreUObject.Vector" }, tune],
     ["GroundFogZ", "float"], ["GroundFogAmount", "float"], ["MorningAmount", "float"], ["WispAmount", "float"], ["FogInit", "bool"],
@@ -138,6 +138,9 @@ const LFV = { class: "/Script/Engine.LocalFogVolumeComponent" };
   (Variables|Default|SetMorningAmount morning)
   (Variables|Default|SetGroundFogAmount (Math|Float|Max(Float) (* wf ${T("GroundFogDensity")}) (* morning ${T("MorningFogDensity")})))
   (Variables|Default|SetWispAmount (Math|Float|Max(Float) wf (* morning 0.6)))
+  ; Regen nachts mit leichtem Eigenschimmer (M_AshRain, MPC_AshWeather; S7even 03.10.: "Regennacht: Regen kaum zu sehen")
+  (bind nightGlow (Math|Float|Max(Float) ${CLAMP01("(/ (- TimeOfDay 19.0) 2.0)")} ${CLAMP01("(/ (- 6.0 TimeOfDay) 1.5)")}))
+  (Rendering|Material|SetScalarParameterValue "/Game/Ash/Systems/Weather/FX/MPC_AshWeather.MPC_AshWeather" "RainNightGlow" (* nightGlow ${T("RainNightGlow")}))
   (bind pcm (Game|GetPlayerCameraManager :PlayerIndex 0))
   (Utilities|IsValid ${V("FogActor")}
     (:"Is Valid"
