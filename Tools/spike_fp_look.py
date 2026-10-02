@@ -4,7 +4,7 @@
 # Tools/spike_fp_pose.mjs) – das Spiel selbst bleibt unverändert, nichts wird gespeichert.
 # Szenen in Tools/spike_fp_scenes.json: [{"name", "fov", "hand": [vor, rechts, hoch] in cm relativ zur Kamera,
 #   "elbow": [vor, rechts, hoch] relativ zur Hand, "rot": [roll, pitch, yaw] Handgelenk, "alpha" (0 = heutige Pose),
-#   "pitch", "yaw", "wait"}].
+#   "pitch", "yaw", "wait", "fpfov": Blickfeld nur für den eigenen Körper (True First Person), "real": echte Spiel-Logik}].
 # Fotos: Ash/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png, Reihenfolge im Log (ASH-FPLOOK shot …).
 import json
 import unreal
@@ -55,7 +55,7 @@ def setup(w, pc):
 def drive(w, pc):
     # jedes Bild: Hand an den Punkt relativ zur Kamera der aktuellen Szene führen, Blickfeld setzen
     sc = st["scene"]
-    if not sc or sc.get("real"):
+    if not sc or (sc.get("real") and "fpfov" not in sc):
         return
     pawn = pc.get_controlled_pawn()
     _, mesh, cam = parts(pawn)
@@ -67,11 +67,20 @@ def drive(w, pc):
     target = loc + f * h[0] + r * h[1] + u * h[2]
     elbow = target + f * e[0] + r * e[1] + u * e[2]
     anim = mesh.get_anim_instance()
-    if anim:
+    if anim and not sc.get("real"):
         anim.call_method("SetFPHand", (target, elbow, float(sc.get("alpha", 1.0))))
         r3 = sc.get("rot", [0, 0, 0])  # Handgelenk zusätzlich drehen (roll, pitch, yaw im Knochenraum)
         anim.call_method("SetFPHandRot", (unreal.Rotator(roll=float(r3[0]), pitch=float(r3[1]), yaw=float(r3[2])),))
     cam.set_field_of_view(float(sc.get("fov", 90.0)))
+    # True First Person: eigenes Blickfeld für den eigenen Körper ("fpfov"), Figur-Teile als First-Person-Primitive
+    fpfov = sc.get("fpfov")
+    cam.set_enable_first_person_field_of_view(fpfov is not None)
+    if fpfov is not None:
+        cam.set_first_person_field_of_view(float(fpfov))
+    kind = unreal.FirstPersonPrimitiveType.FIRST_PERSON if fpfov is not None else unreal.FirstPersonPrimitiveType.NONE
+    for comp in pawn.get_components_by_class(unreal.SkeletalMeshComponent):
+        if comp.get_name() != "MH_Face" and comp.first_person_primitive_type != kind:
+            comp.set_first_person_primitive_type(kind)
 
 
 def step(w, pc):

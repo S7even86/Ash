@@ -1,4 +1,3 @@
 [
- {"name": "K1 klar - kein Regen?", "time": 12, "weather": "Clear", "season": 2, "yaw": 90, "pitch": -5, "wait": 10},
- {"name": "K2 Regen - Regen da?", "time": 12, "weather": "Rain", "season": 2, "yaw": 90, "pitch": -5, "wait": 12}
+ {"name": "W1 Winter Kisten nach 160 s", "time": 12, "weather": "Rain", "season": 3, "yaw": 20, "pitch": -25, "wait": 160}
 ]

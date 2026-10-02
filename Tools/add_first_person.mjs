@@ -77,7 +77,7 @@ if (!(await call("list_variables", { blueprint: { refPath: SETTINGS } })).includ
 const acVars = await call("list_variables", { blueprint: { refPath: AC } });   // Fehler = Bauteil fehlt -> erst setup_first_person.py
 for (const [name, type] of [["bFirstPerson", "bool"], ["bSettingLoaded", "bool"], ["EyeHeightOffset", "float"], ["BlendSpeed", "float"], ["EyeOffset", "Vector"],
   ["bHeadHidden", "bool"], ["HeadHideDistance", "float"], ["HeadShowDistance", "float"],
-  ["SwitchTime", "float"], ["bSwitching", "bool"], ["SwitchArmSpeed", "float"], ["SwitchOffsetSpeed", "float"]]) {
+  ["SwitchTime", "float"], ["bSwitching", "bool"], ["SwitchArmSpeed", "float"], ["SwitchOffsetSpeed", "float"], ["EyeMaxForward", "float"]]) {
   if (!acVars.includes(name)) await call("add_variable", { blueprint: { refPath: AC }, name, type_name: type });
 }
 if (!acVars.includes("OnCameraModeChanged")) {
@@ -204,8 +204,13 @@ await writeFn(AC, "UpdateEyeOffset", [["DeltaSeconds", "float"]], `(fn UpdateEye
                    :T (Transformation|GetRelativeTransform :self mesh)
                    :Location (.location (Transformation|GetSocketTransform :self mesh :InSocketName "AshEyes" :TransformSpace "RTS_Component"))))
       (bind fixed (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (select fp (Variables|Default|GetEyeHeightOffset) 0.0)))
+      ; Nach vorn hoechstens EyeMaxForward cm (S7even 02.10., True First Person): beim Hinunterschauen beugt die Animation
+      ; Kopf und Oberkoerper weit vor (Augen bis 35 cm vor der Koerpermitte) - die Kamera bleibt ueber dem Koerper, damit
+      ; man Brust, Beine und Fuesse sieht. Hoehe und Seite folgen weiter den Augen.
+      (bind rel (- eyes (Class|SceneComponent|GetRelativeLocation :self boom)))
+      (bind clamped (Math|Vector|MakeVector :X (Math|Float|Min(Float) (.x rel) (Variables|Default|GetEyeMaxForward)) :Y (.y rel) :Z (.z rel)))
       (bind target (select (and fp (Transformation|DoesSocketExist :self mesh :InSocketName "AshEyes"))
-                     (- eyes (Class|SceneComponent|GetRelativeLocation :self boom))
+                     clamped
                      fixed))
       (Variables|Default|SetEyeOffset
         (Math|Interpolation|VInterpTo :Current (Variables|Default|GetEyeOffset) :Target target :DeltaTime DeltaSeconds :InterpSpeed (Variables|Default|GetBlendSpeed)))

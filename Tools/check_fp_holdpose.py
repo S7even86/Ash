@@ -1,8 +1,12 @@
 # Prüfung Halte-Pose der Ich-Sicht (Paket 7 vorbereitet, 01.10.2026), läuft im Editor über Tools/ue_remote.py auf
 # L_AshTests. Aufruf: Tools/run_check.sh Tools/check_fp_holdpose.py ASH-HOLDCHECK   (Editor offen, kein Play; 2 Fenster)
-# Geprüft wird:
-#   - Ich-Sicht (Host): Pose-Stärke FPAlpha ≈ 1, Blickfeld = FirstPersonFOV, die rechte Hand ist im Bild unten rechts
-#     (Bildschirm-Projektion von hand_r: rechte Hälfte, untere Hälfte).
+# Geprüft wird (02.10.: Halte-Pose ist aus – S7even will schlichtes True First Person; die Prüfung richtet sich nach
+# bHoldPose am Bauteil):
+#   - Ich-Sicht (Host): Blickfeld = FirstPersonFOV. Halte-Pose an: FPAlpha ≈ 1 und die rechte Hand unten rechts im Bild.
+#     Halte-Pose aus: FPAlpha ≈ 0 (echte Animation).
+#   - Blick steil nach unten (−80°, Blickgrenze): beide Füße sind im Bild (Kamera höchstens EyeMaxForward vor der Körpermitte, nicht
+#     im vorgebeugten Oberkörper).
+#   - Konsole "ke * AshSetFOV 95" stellt das Blickfeld der Ich-Sicht auf 95.
 #   - Beim Mitspieler zeigt dieselbe Figur keine Halte-Pose (FPAlpha 0 – die Pose gilt nur im eigenen Bild).
 #   - Läuft eine Montage (Schwung, hier AM_Jess_Shovel_Mining_MH), lässt die Pose die Hand los (FPAlpha < 0,3).
 #   - Zurück in der Schulter-Sicht: FPAlpha ≈ 0, Blickfeld = ThirdPersonFOV.
@@ -53,6 +57,7 @@ def start(_):
     st["orig"] = mode.get_editor_property("bFirstPerson")
     st["fp_fov"] = mode.get_editor_property("FirstPersonFOV")
     st["tp_fov"] = mode.get_editor_property("ThirdPersonFOV")
+    st["hold"] = mode.get_editor_property("bHoldPose")
     pawn.set_actor_location(unreal.Vector(300.0, -900.0, 100.0), False, True)
     pc.set_control_rotation(unreal.Rotator(roll=0, pitch=-5, yaw=0))
     mode.call_method("SetFirstPerson", (True, False))
@@ -68,11 +73,13 @@ def check_fp(_):
     ok, screen = (res[0], res[1]) if isinstance(res, tuple) else (res is not None, res)
     vx, vy = pc.get_viewport_size()
     print(f"ASH-HOLDCHECK Ich-Sicht: FPAlpha {alpha:.2f}, FOV {fov:.0f}, Hand auf dem Bild {ok} bei {screen.x:.0f},{screen.y:.0f} von {vx}x{vy}")
-    if alpha < 0.95:
+    if st["hold"] and alpha < 0.95:
         err(f"Ich-Sicht: FPAlpha {alpha:.2f}, erwartet ≥ 0,95")
+    if not st["hold"] and alpha > 0.05:
+        err(f"Ich-Sicht ohne Halte-Pose: FPAlpha {alpha:.2f}, erwartet ~0")
     if abs(fov - st["fp_fov"]) > 0.5:
         err(f"Ich-Sicht: Blickfeld {fov:.1f}, erwartet {st['fp_fov']}")
-    if not ok or not (vx * 0.5 < screen.x < vx and vy * 0.5 < screen.y < vy):
+    if st["hold"] and (not ok or not (vx * 0.5 < screen.x < vx and vy * 0.5 < screen.y < vy)):
         err(f"Ich-Sicht: rechte Hand nicht unten rechts im Bild ({ok}, {screen.x:.0f},{screen.y:.0f} von {vx}x{vy})")
     # Mitspieler-Fenster: dieselbe Figur (vom Host gesteuert) ohne Halte-Pose
     for other in unreal.GameplayStatics.get_all_actors_of_class(worlds()[1], cls):
@@ -80,6 +87,35 @@ def check_fp(_):
             a = parts(other)[1].get_anim_instance().get_editor_property("FPAlpha")
             if a > 0.01:
                 err(f"Mitspieler sieht bei einer fremden Figur FPAlpha {a:.2f}, erwartet 0")
+
+
+def look_down(_):
+    host()[1].set_control_rotation(unreal.Rotator(roll=0, pitch=-80, yaw=0))   # Blickgrenze der Ich-Sicht
+
+
+def check_feet(_):
+    w, pc, pawn = host()
+    mesh = parts(pawn)[1]
+    vx, vy = pc.get_viewport_size()
+    for bone in ("foot_l", "foot_r"):
+        res = unreal.GameplayStatics.project_world_to_screen(pc, mesh.get_socket_location(bone), False)
+        ok, sc = (res[0], res[1]) if isinstance(res, tuple) else (res is not None, res)
+        print(f"ASH-HOLDCHECK Blick nach unten: {bone} bei {sc.x:.0f},{sc.y:.0f} von {vx}x{vy}")
+        if not ok or not (0 <= sc.x <= vx and 0 <= sc.y <= vy):
+            err(f"Blick nach unten: {bone} nicht im Bild ({sc.x:.0f},{sc.y:.0f})")
+    pc.set_control_rotation(unreal.Rotator(roll=0, pitch=-5, yaw=0))
+
+
+def console_fov(_):
+    unreal.SystemLibrary.execute_console_command(host()[0], "ke * AshSetFOV 95")
+
+
+def check_console_fov(_):
+    fov = parts(host()[2])[2].field_of_view
+    print(f"ASH-HOLDCHECK nach ke * AshSetFOV 95: FOV {fov:.0f}")
+    if abs(fov - 95.0) > 0.5:
+        err(f"Konsole AshSetFOV 95: Blickfeld {fov:.1f}")
+    unreal.SystemLibrary.execute_console_command(host()[0], f"ke * AshSetFOV {st['fp_fov']}")
 
 
 def swing(_):
@@ -115,7 +151,8 @@ def check_tp(_):
     parts(pawn)[0].call_method("SetFirstPerson", (bool(st["orig"]), False))
 
 
-STEPS = [(14, start), (17, check_fp), (17.5, swing), (18.2, check_swing), (19, third), (22, check_tp), (22.5, None)]
+STEPS = [(14, start), (17, check_fp), (17.2, look_down), (18.5, check_feet), (18.7, console_fov), (19.2, check_console_fov),
+         (19.5, swing), (20.2, check_swing), (21, third), (24, check_tp), (24.5, None)]
 
 
 def verdict():

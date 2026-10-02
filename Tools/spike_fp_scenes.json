@@ -1,12 +1,17 @@
 [
  {
-  "name": "echt Ich-Sicht",
+  "name": "M30 nach unten 45",
   "real": true,
-  "pitch": -5
+  "pitch": -45
  },
  {
-  "name": "echt Blick nach unten",
+  "name": "M30 nach unten 60",
   "real": true,
-  "pitch": -35
+  "pitch": -60
+ },
+ {
+  "name": "M30 steil 70",
+  "real": true,
+  "pitch": -70
  }
 ]

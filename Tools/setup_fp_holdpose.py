@@ -11,11 +11,12 @@ ABP = "/Game/Ash/Characters/Animations/Retargeted/ABP_Jess_MH"
 AC = "/Game/Ash/Systems/Camera/AC_AshCameraMode"
 CHAR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 HOLD = {
-    "bHoldPose": True,
+    "bHoldPose": False,                                    # 02.10.: aus – S7even will True First Person ohne harte Hand-IK
     "HoldHandOffset": unreal.Vector(45.0, 20.0, -14.0),    # Hand: vor, rechts, hoch (cm) relativ zur Kamera
     "HoldElbowOffset": unreal.Vector(-15.0, 25.0, -35.0),  # Ellbogen-Richtung relativ zur Hand
     "HoldHandRot": unreal.Rotator(roll=0.0, pitch=35.0, yaw=0.0),  # Handgelenk: Werkzeug nach vorn kippen
-    "FirstPersonFOV": 100.0,
+    "FirstPersonFOV": 90.0,                                # 02.10.: ruhiges Blickfeld, per Konsole ke * AshSetFOV <Wert>
+    "EyeMaxForward": 22.0,                                 # Kamera höchstens 22 cm vor der Körpermitte: beim Blick nach unten Füße und Hand im Bild, nicht im Hemd (Bilder 02.10.)
     "HoldBlendSpeed": 12.0,                                # Ein-/Ausblenden der Pose (z. B. beim Schlag)
 }
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

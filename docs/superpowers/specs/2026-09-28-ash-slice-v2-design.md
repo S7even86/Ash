@@ -51,6 +51,7 @@ Content/
 │  │  ├─ Magic/                  Mana-Sicht (Post-Process, Niagara), Welt-Mana-Hook, Zauber-Kinder
 │  │  ├─ Quests/                 Quest-Kinder, Quest-Task-Komponenten, AC_AshVote, Dialog-Tabellen
 │  │  ├─ Settlement/             (P1) Bewohner, Siedlungs-Logik
+│  │  ├─ Building/               (Paket 8, entschieden 02.10.) Flagge statt Claim-Totem, Bau-Regeln
 │  │  └─ Camera/                 AC_AshCameraMode
 │  ├─ Characters/                Player/, MetaHumans/, Enemies/, NPCs/, Animations/ (IK Rigs, Retargeter, retargetete Animationen)
 │  ├─ Items/                     Item-Blueprints, Icons, Erweiterungstabelle DT_AshItemExt

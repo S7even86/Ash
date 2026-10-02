@@ -4,7 +4,8 @@
 # Bild und fotografiert (Ash/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png). Ergebnis im Log:
 #   "ASH-FPCHECK PASSED" oder "ASH-FPCHECK FAILED: ..."
 # Geprüft wird:
-#   - Ich-Sicht: Kamera sitzt an den Augen (auch beim Hinunterschauen), Kopf/Haare sind für den eigenen Blick
+#   - Ich-Sicht: Kamera sitzt an den Augen (beim Hinunterschauen höchstens EyeMaxForward cm vor dem Federarm, siehe
+#     view_point), Kopf/Haare sind für den eigenen Blick
 #     ausgeblendet und werfen weiter Schatten, der Körper folgt dem Blick sofort.
 #   - Umschalten (Befund f1, Test Woche 3): in keinem Bild ist der Kopf ausgeblendet, während die Kamera noch weiter als
 #     60 cm weg ist (Körper ohne Kopf), und in keinem Bild sichtbar, während die Kamera näher als 30 cm ist (Blick ins
@@ -54,6 +55,15 @@ def eyes(face):
     return (face.get_socket_location("FACIAL_L_Eye") + face.get_socket_location("FACIAL_R_Eye")) * 0.5
 
 
+def view_point(ch, ac, boom, e):
+    """Augen, aber wie in UpdateEyeOffset höchstens EyeMaxForward cm vor dem Federarm (02.10.: beim Blick nach unten
+    beugt sich der Kopf vor; die Kamera bleibt zurück, damit Füße und Hand im Bild sind und sie nicht im Hemd steckt)."""
+    t = ch.get_actor_transform()
+    local, base = t.inverse_transform_location(e), boom.get_editor_property("relative_location")
+    local.x = min(local.x, base.x + ac.get_editor_property("EyeMaxForward"))
+    return t.transform_location(local)
+
+
 def set_fp(on, i=0):
     parts(local_player(i)[2])[0].call_method("SetFirstPerson", (on, False))
 
@@ -68,7 +78,7 @@ def measure(tag, i=0):
         ac, face, hidden = parts(ch)
         boom = ch.get_components_by_class(unreal.SpringArmComponent)[0]
         c, e = pc.player_camera_manager.get_camera_location(), eyes(face)
-        m = {"fp": ac.get_editor_property("bFirstPerson"), "dist": (c - e).length(), "n": len(hidden),
+        m = {"fp": ac.get_editor_property("bFirstPerson"), "dist": (c - view_point(ch, ac, boom, e)).length(), "n": len(hidden),
              "no_see": [h.get_editor_property("owner_no_see") for h in hidden],
              "shadow": [h.get_editor_property("cast_hidden_shadow") for h in hidden],
              "yaw_err": abs(unreal.MathLibrary.normalized_delta_rotator(ch.get_actor_rotation(), pc.get_control_rotation()).yaw),

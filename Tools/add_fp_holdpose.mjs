@@ -161,4 +161,13 @@ async function writeFn(bp, name, params, code) {
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log("ASH-HOLD AC_AshCameraMode kompiliert");
 }
+// ---------- 3) Figur: Blickfeld der Ich-Sicht per Konsole (02.10.: S7even „mit dem FOV spielen“) ----------
+{
+  const CH = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  await writeFn(CH, "AshSetFOV", [["Value", "float"]], `(fn AshSetFOV (Value)
+  ; Konsole (im eigenen Fenster): ke * AshSetFOV 95 - Blickfeld der Ich-Sicht (gilt sofort, bis zum Neustart)
+  (Class|ACAshCameraMode|SetFirstPersonFOV :self (Variables|Default|GetAshCameraMode) :FirstPersonFOV (Math|Float|Clamp(Float) Value 60.0 130.0)))`);
+  await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: true });
+  console.log("ASH-HOLD BP_AshPlayerCharacter kompiliert");
+}
 console.log("ASH-HOLD fertig – jetzt Tools/setup_fp_holdpose.py");
