@@ -39,10 +39,12 @@ VALUES = {
     "StarsBrightness": 600.0,
     "SunBloomStrength": 1.0,
     "EnableVolumetricFog": True,     # Licht im Nebel (Tools/add_fog.mjs stellt den Nebel selbst)
-    # wie das Projekt (r.DynamicGlobalIlluminationMethod 0, r.ReflectionMethod 2, keine Distance Fields): DVS stellt sonst
-    # Lumen ein → rote Meldung "Lumen is enabled, but has no ray tracing data" (S7even 02.10.)
-    "GlobalIlluminationMethod": unreal.DynamicGlobalIlluminationMethod.NONE,
-    "ReflectionMethod": unreal.ReflectionMethod.SCREEN_SPACE,
+    # Lumen (S7even 02.10.: "mache den Vergleich und wenn es gut aussieht lass es so") – braucht r.GenerateMeshDistanceFields=True
+    # in Config/DefaultEngine.ini (sonst rote Meldung "Lumen is enabled, but has no ray tracing data"). Vergleich
+    # Ash_Vergleich/lumen_vergleich.jpg: mehr Tiefe am Tag, Nacht mit Mondlicht; ca. 10–15 % weniger Bilder/s.
+    # SPÄTER: Grafik-Einstellung "Lumen aus" für schwächere PCs (hier NONE / SCREEN_SPACE setzen).
+    "GlobalIlluminationMethod": unreal.DynamicGlobalIlluminationMethod.LUMEN,
+    "ReflectionMethod": unreal.ReflectionMethod.LUMEN,
 }
 for k, v in VALUES.items():
     cdo.set_editor_property(k, v)
@@ -53,7 +55,7 @@ STRUCTS = {
         "Sunrise": {"MinEV100": 9.0, "MaxEV100": 17.0, "HistogramMinEV100": 2.0, "HistogramMaxEV100": 20.0, "ExposureCompensation": -1.0},
         "Noon": {"MinEV100": 10.0, "MaxEV100": 17.0, "HistogramMinEV100": 2.0, "HistogramMaxEV100": 20.0, "ExposureCompensation": -1.5},
         "Sunset": {"MinEV100": 8.0, "MaxEV100": 17.0, "HistogramMinEV100": 0.0, "HistogramMaxEV100": 20.0, "ExposureCompensation": -0.5},
-        "Night": {"MinEV100": 6.0, "MaxEV100": 12.0, "HistogramMinEV100": -2.0, "HistogramMaxEV100": 16.0},   # mit Mond ×15: dunkel, Umrisse sichtbar (Bild nacht_varianten)
+        "Night": {"MinEV100": 5.0, "MaxEV100": 12.0, "HistogramMinEV100": -2.0, "HistogramMaxEV100": 16.0},   # Mond ×15 + Lumen: dunkel, Landschaft im Mondlicht sichtbar (Bild lumen_nacht_ev5; ohne Lumen war 6,0 richtig)
     },
     "BloomPerPeriod": {"*": {"BloomIntensity": 0.5, "BloomSizeScale": 4.0}},
 }

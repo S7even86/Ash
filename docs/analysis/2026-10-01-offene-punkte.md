@@ -5,6 +5,12 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 ## A. Wartet auf dich
 
 0. **Neu 02.10. nachmittags – Himmel aus DVS:** Nach deinem Testlauf (Nacht zu hell/„wie Tag“, Mond wie Sonne, bei Regen zu wenig Wolken) kommt der Himmel im Tal und auf der Testkarte jetzt aus Dynamic Volumetric Sky: Sterne, Mond, Wolken im Mondlicht, nachts dunkel, aber Umrisse sichtbar; bei Regen/Nebel dichtere Wolken, grauer Himmel, dunkleres Licht. **Bitte ansehen** (Play neu starten): u2, w1, w2, n1–n5 und x1–x8. Werkzeuge: `Tools/setup_dvs.py`, `setup_dvs_driver.py`, `add_dvs_driver.mjs`, `setup_maps_dvs.py`. **Noch offen aus deinem Testlauf:** t7 Kiste mit Kleidung, s5 Schlafen bis zum Morgen mit Übergang/Hinweis, v4 Anleitung Speichern/Laden, x7 (Regennacht) nicht getestet.
+0b. **Neu 02.10. abends (während du weg warst):**
+   - **Lumen ist an** (dein Auftrag: „wenn es gut aussieht, lass es so“). Vergleich `Ash/Saved/Screenshots/Ash_Vergleich/lumen_vergleich.jpg`: am Tag mehr Tiefe und weichere Schatten, nachts Sternenhimmel und Landschaft im Mondlicht (`lumen_nacht_ev5.jpg`); im Editor ca. 10–15 % weniger Bilder pro Sekunde (Dorf 46 → 41). Dafür in den Projekteinstellungen „Generate Mesh Distancefields“ an (Editor einmal neu gestartet).
+   - **Später, vor dem Release:** Grafik-Einstellung „Lumen aus“ für schwächere PCs (Notiz in `Tools/setup_dvs.py`).
+   - **Schlafen bis zum Morgen** mit Übergang: Bild wird schwarz, „Die Nacht vergeht …“, nach ca. 5 Sekunden ist Morgen (Bild `schlaf_uebergang.png`).
+   - **Kiste mit Kleidung** auf der Testkarte.
+   - Hinweis: Play steht gerade auf **1 Spieler** (für den Speicher-Test umgestellt). Für die Koop-Tests wieder auf 2 stellen.
 1. **Handtest Woche 6 (Paket 6)** auf der Seite „Ash Testlauf Woche 6“: Bisher sind 13 von 33 Punkten erledigt. Neu sind **x1–x8** (Wetter sichtbar). Danach exportiere ich die Tabellen, committe und setze den Tag `week-06`.
    Seite: https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf
    Wichtig: Play neu starten. Der Regen-Fix (Befund 9: „klar, aber es regnet“) wirkt erst in einem neuen Play.
