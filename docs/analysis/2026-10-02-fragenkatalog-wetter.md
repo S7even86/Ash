@@ -23,30 +23,30 @@ die Spalte „Antwort“ eintragen. Danach: Spezifikation (Spec v2 §Wetter) und
 | A2 | Soll es Abstufungen geben (Nieselregen / Regen / Starkregen)? | ⭐ ja, Stärke 0–1 innerhalb eines Wetters · nein, ein Regen | **ja, Stärke 0–1** (wirkt auf Kälte, Nässe, Sicht) |
 | A3 | Gewitter: nur Optik und Ton oder auch Gefahr (Blitzeinschlag in Bäume/Spieler im Freien, Brand)? | ⭐ Optik + Ton, Gefahr später · mit Gefahr | **Optik + Ton** (Blitz, Himmel hell, Donner verzögert), Gefahr evtl. später |
 | A4 | Sturm: was soll er bewirken? (mehrfach) | ⭐ Bäume/Gras biegen sich stärker, schräger Regen, Feuer gehen schneller aus, lauter · Pfeile werden abgelenkt · Bauteile nehmen Schaden · langsameres Gehen gegen den Wind | **nur Optik + Feuer:** Bäume/Gras biegen sich stark, schräger Regen, lauter Wind, Feuer im Freien gehen schneller aus |
-| A5 | Wind allgemein: feste Windrichtung pro Wetter oder wechselnd? Soll man sie sehen (Fahnen, Rauch)? | ⭐ wechselnd, sichtbar an Gras/Bäumen/Rauch/Fahne · fest | **feste Richtung**, nur die Stärke wechselt |
+| A5 | Wind allgemein: feste Windrichtung pro Wetter oder wechselnd? Soll man sie sehen (Fahnen, Rauch)? | ⭐ wechselnd, sichtbar an Gras/Bäumen/Rauch/Fahne · fest | **wechselnd + sichtbar** (Richtung und Stärke wechseln mit dem Wetter; Gras, Bäume, Rauch, Fahnen, Regen) – korrigiert von „feste Richtung“ |
 
 ## Block B – Wann kommt welches Wetter?
 
 | Nr. | Frage | Auswahl | Antwort |
 |---|---|---|---|
-| B1 | Häufigkeit je Jahreszeit (z. B. Herbst mehr Regen und Nebel, Sommer mehr Sonne, Winter Schnee)? | ⭐ ja, eigene Tabelle je Jahreszeit · eine Liste für alle | |
-| B2 | Wie lange soll ein Wetter halten? | ⭐ wie heute (10–60 Min.) · länger (halber bis ganzer Spieltag) · kürzer | |
-| B3 | Sinnvolle Abfolgen (klar → bewölkt → Regen → Sturm → abklingen) statt freiem Würfeln? | ⭐ ja, Übergänge mit Wahrscheinlichkeiten · freies Würfeln reicht | |
-| B4 | Tageszeit-Einfluss: Nebel eher morgens/abends, Gewitter eher nachmittags? | ⭐ ja · nein | |
-| B5 | Wie lange dauert eine Jahreszeit (Spieltage)? Wechselt sie im Slice? | ⭐ Slice bleibt Herbst, Wert vorbereiten · Wechsel schon im Slice | |
-| B6 | Gleiches Wetter überall oder pro Gebiet (Gebirge Schnee, Tal Regen)? | ⭐ überall gleich im Slice, Gebiete mit den Temperatur-Zonen später · pro Gebiet sofort | |
+| B1 | Häufigkeit je Jahreszeit (z. B. Herbst mehr Regen und Nebel, Sommer mehr Sonne, Winter Schnee)? | ⭐ ja, eigene Tabelle je Jahreszeit · eine Liste für alle | **ja, je Jahreszeit** (Werte schlägt Claude vor) |
+| B2 | Wie lange soll ein Wetter halten? | ⭐ wie heute (10–60 Min.) · länger (halber bis ganzer Spieltag) · kürzer | **wie heute (10–60 Min.)**; zusätzlich: **ein Spieltag = 60 Minuten** echte Zeit (statt 40; `DayLengthMinutes`) |
+| B3 | Sinnvolle Abfolgen (klar → bewölkt → Regen → Sturm → abklingen) statt freiem Würfeln? | ⭐ ja, Übergänge mit Wahrscheinlichkeiten · freies Würfeln reicht | **ja, Abfolgen** (Regen nach Bewölkung, Sturm nur aus Regen, dann abklingen) |
+| B4 | Tageszeit-Einfluss: Nebel eher morgens/abends, Gewitter eher nachmittags? | ⭐ ja · nein | **ja** |
+| B5 | Wie lange dauert eine Jahreszeit (Spieltage)? Wechselt sie im Slice? | ⭐ Slice bleibt Herbst, Wert vorbereiten · Wechsel schon im Slice | **Slice bleibt Herbst**, Länge einstellbar vorbereiten |
+| B6 | Gleiches Wetter überall oder pro Gebiet (Gebirge Schnee, Tal Regen)? | ⭐ überall gleich im Slice, Gebiete mit den Temperatur-Zonen später · pro Gebiet sofort | **überall gleich**, Gebiete später mit Temperatur-Zonen |
 
 ## Block C – Was bewirkt das Wetter im Spiel?
 
 | Nr. | Frage | Auswahl | Antwort |
 |---|---|---|---|
-| C1 | Nässe am Körper: Kleidung wird nass, trocknet am Feuer/unter Dach, nass = kälter? | ⭐ ja · nur Temperatur-Abzug wie heute | |
-| C2 | Sicht: Nebel/Starkregen verkürzen die Sicht von Gegnern und Tieren (Schleichen leichter)? | ⭐ ja, in Paket 7 mit der KI · nein | |
-| C3 | Geräusche: Regen/Sturm übertönen Schritte (Schleichen)? | ⭐ ja, später mit Schleichen · nein | |
-| C4 | Tiere: verstecken sich bei Regen/Sturm, andere bei Nacht? | ⭐ P1 · im Slice | |
-| C5 | Landwirtschaft/Pflanzen: Regen gießt Felder, Dürre ohne Regen? | ⭐ P1 · im Slice | |
-| C6 | Wasser: Regen füllt Fässer/Eimer (Trinkwasser)? | ⭐ ja, einfaches Regenfass · nein | |
-| C7 | Feuer: soll Regen auch Fackeln in der Hand löschen? Unterstand schützt? | ⭐ wie heute (Hand-Fackel bleibt an, sonst aus ohne Dach) · Hand-Fackel geht auch aus | |
+| C1 | Nässe am Körper: Kleidung wird nass, trocknet am Feuer/unter Dach, nass = kälter? | ⭐ ja · nur Temperatur-Abzug wie heute | **ja**: Nässe-Wert am Spieler, nass = kälter + schlechtere Isolation, Symbol |
+| C2 | Sicht: Nebel/Starkregen verkürzen die Sicht von Gegnern und Tieren (Schleichen leichter)? | ⭐ ja, in Paket 7 mit der KI · nein | **ja, mit Paket 7** |
+| C3 | Geräusche: Regen/Sturm übertönen Schritte (Schleichen)? | ⭐ ja, später mit Schleichen · nein | **ja, später mit Schleichen** |
+| C4 | Tiere: verstecken sich bei Regen/Sturm, andere bei Nacht? | ⭐ P1 · im Slice | **P1** |
+| C5 | Landwirtschaft/Pflanzen: Regen gießt Felder, Dürre ohne Regen? | ⭐ P1 · im Slice | **P1** |
+| C6 | Wasser: Regen füllt Fässer/Eimer (Trinkwasser)? | ⭐ ja, einfaches Regenfass · nein | **ja, Regenfass** (baubar, füllt sich im Freien bei Regen) |
+| C7 | Feuer: soll Regen auch Fackeln in der Hand löschen? Unterstand schützt? | ⭐ wie heute (Hand-Fackel bleibt an, sonst aus ohne Dach) · Hand-Fackel geht auch aus | **wie heute** (Hand-Fackel bleibt an) |
 
 ## Block D – Sehen und Hören
 
