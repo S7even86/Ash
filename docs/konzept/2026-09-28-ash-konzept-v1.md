@@ -1005,6 +1005,30 @@ Wird es geschwächt/versiegelt:
 - verlieren viele Kreaturen ihre Verbindung
 - werden unkontrollierbar
 
+## Der machtbesessene Zauberer
+
+Ein weiterer Gegenspieler ist ein Zauberer, der große Macht, Unsterblichkeit und die Kontrolle über alles anstrebt. Er ist eine eigene Figur und nicht der später verräterische Archivar des Ordens.
+
+Er hat bereits sehr viel Magie gewirkt. Der dadurch verursachte hohe Manaentzug beschleunigt den bestehenden Verfall der Siegel und erklärt mit, warum sich die Lage gerade jetzt verschärft.
+
+Er weiß, dass sein hoher Magieverbrauch die Siegel schwächt, und nimmt diese Folgen bewusst in Kauf. Er glaubt, so mächtig werden zu können, dass er sogar das uralte Wesen unterwerfen kann. Seine angestrebte Rolle gegenüber dem Wesen ist die des Beherrschers.
+
+Er hat Teile des ursprünglichen Wissens über die Erschaffung der Siegel entdeckt. Dass die alten Hüter das Wesen binden konnten, ist für ihn der Ausgangspunkt: Er will ihre Technik so verändern, dass sie dessen Macht auf ihn überträgt. Seine Experimente untersuchen die dauerhafte Speicherung von Mana, die Erhaltung eines alternden Körpers und die Bindung fremder Kräfte.
+
+Er versteht die Technik zunehmend, unterschätzt aber den eigenen Willen des Wesens. Er behandelt es wie eine gewaltige Energiequelle, die er mit ausreichend Wissen kontrollieren kann. Sein Können, sein Ehrgeiz und bewusst überschrittene Grenzen machen ihn gefährlich. Für seine angestrebte Unsterblichkeit nimmt er den Raub fremder Lebenskraft in Kauf (siehe Abschnitt 32).
+
+Er arbeitet mit dem späteren Archivar des neuen Ordens zusammen: Der Zauberer übernimmt die praktische Magie und Experimente, der Archivar erschließt Aufzeichnungen und rekonstruiert Rituale (siehe Abschnitt 40).
+
+## Öffentliche Rolle des Zauberers
+
+Nach außen ist er ein wohlhabender Gutsherr und Förderer der Region. Er finanziert Werkstätten, unterstützt Handelswege und beschäftigt viele Menschen. Seltene Materialien für seine Experimente lässt er über gewöhnliche Aufträge beschaffen. Sein Ansehen schützt ihn vor Nachfragen.
+
+Seine Hilfe ist nicht ausschließlich Tarnung: Er will eine wohlhabende, geordnete Region, allerdings unter seiner Kontrolle. Menschen haben nachvollziehbare Gründe, ihn zu schätzen und später zu verteidigen, weil sie ihm tatsächlich etwas verdanken. Nicht jede seiner guten Taten gehört zu einem geheimen Plan.
+
+Dass er ein mächtiger Zauberer ist und besondere Experimente durchführt, bleibt zunächst geheim. Die konkreten Experimente sowie Zeitpunkt und Art ihrer Entdeckung sind noch offen. Ebenfalls offen bleiben Zeitpunkt und Umfang des persönlichen Kontakts zwischen ihm und dem Spieler.
+
+Noch offen sind die genauen Schritte seines Plans, mögliche Kontakte zum uralten Wesen und seine Rolle im Handlungsverlauf. Eine Zusammenarbeit mit dem Wesen ist nicht festgelegt. Sein Glaube an die eigene künftige Überlegenheit ist keine Bestätigung, dass sein Plan tatsächlich funktionieren kann.
+
 ---
 
 # 25. Kreaturenhierarchie
@@ -1063,6 +1087,22 @@ Heute ist diese Zivilisation:
 
 Die genaue Zahl der großen Siegel ist noch offen.
 
+## Bekannte Überreste und verborgene Siegelanlagen
+
+Viele Überreste wurden längst entdeckt, untersucht, geplündert oder als Baumaterial genutzt. Manche heutigen Siedlungen stehen auf alten Fundamenten. Verloren ging vor allem das Wissen über ihre ursprüngliche Funktion und ihren Zusammenhang mit den Siegeln. Gelehrte kennen Teile der Geschichte, sind sich aber über die Grenze zwischen Überlieferung und historischen Ereignissen uneinig.
+
+Die eigentlichen Siegelanlagen wurden von den Hütern bewusst verborgen und ihre Zugänge gesichert, um versehentliche Beschädigung und gezielte Angriffe zu verhindern. Unter einer bekannten Ruine können deshalb unbekannte Kammern liegen. Der alte Orden bewahrte Karten und Zugangswissen; mit seinem Zerfall gingen diese verloren oder wurden verstreut.
+
+Weitere Orte sind durch verschüttete Täler, eingestürzte Bergpässe, Überflutung oder gefährliche Wildnis schwer erreichbar. Es gab frühere Besucher und Expeditionen, aber keine vollständige, verlässliche Erfassung aller Anlagen. Einzelne verborgene Regionen sind möglich; eine allgemeine unsichtbare Weltgrenze ist nicht vorgesehen.
+
+## Warum jetzt neue Entdeckungen möglich werden
+
+Die Siegel werden durch schleichenden Verfall schwächer. Über Generationen ging ihre Pflege verloren: Quellen versandeten, schützende Haine wurden gerodet und einzelne Anlagen beschädigt. Lange konnten die übrigen Siegel Schwächen im Verbund ausgleichen. Der hohe Magieverbrauch des machtbesessenen Zauberers entzieht der Welt zusätzlich Mana und beschleunigt diesen Verfall gerade jetzt. Inzwischen sind erste Schwachstellen groß genug, dass Kreaturen hindurchgelangen und weiteren Schaden anrichten. Vernachlässigung und zusätzlicher Manaentzug wirken zusammen; ein einzelnes auslösendes Ereignis ist dafür nicht nötig.
+
+Die nachlassende Wirkung der Siegel verändert manche Orte und macht bisher verborgene Zusammenhänge erkennbar. Mögliche Erscheinungen sind erwachende alte Mechanismen, durch Kreaturen freigelegte Zugänge oder ungewöhnliche Phänomene an bisher unscheinbaren Orten. Welche davon konkret auftreten, wird pro Ort festgelegt.
+
+Der Auftraggeber hat bereits über Jahre verstreute Hinweise zusammengetragen. Der Spieler setzt diese Suche fort und ist nicht der erste Mensch, der die Ruinen entdeckt. Seine Nachfahrenbegabung hilft beim Wahrnehmen von Mana und beim Verstehen der Zusammenhänge. Wichtige Orte bleiben auch über Wissen, Werkzeuge oder alternative Wege ohne aktive Zaubernutzung zugänglich.
+
 ---
 
 # 27. Mana und Magie – zentrale Lore
@@ -1082,6 +1122,8 @@ Magie wird nicht aus einer persönlichen Manareserve erzeugt.
 Magier **weben Magie aus dem Mana der Welt**.
 
 Dieser Entzug schwächt indirekt die uralten Siegel, weil auch die Siegel Mana benötigen.
+
+Eine gesunde Region verkraftet normale Magienutzung durch Regeneration. Gefährlich werden dauerhafte Überlastung, beschädigte Landschaften und besonders große Entnahmen. Der machtbesessene Zauberer überschreitet diese Grenzen wissentlich.
 
 Das ist ein zentraler Konflikt der Welt.
 
@@ -1150,9 +1192,7 @@ Nachfahren können grundsätzlich:
 - die uralte Macht erneut einschließen
 - Siegel bewusst zerstören
 
-Außerdem können Kreaturen Nachfahren wahrnehmen.
-
-Besonders deutlich wird dies, wenn ein Nachfahre Magie nutzt.
+Kreaturen können vor allem erwachte Begabung und aktive Magienutzung wahrnehmen. Sie erkennen nicht automatisch jeden unerkannten Nachfahren in ihrer Umgebung.
 
 Wiederholte Magienutzung kann dazu führen, dass intelligente Kreaturen gezielt nach dem Spieler suchen.
 
@@ -1219,19 +1259,33 @@ Sie können:
 - versteckt worden sein
 - verloren gelten
 
+## Schutz und Zerstörung der Artefakte
+
+Normale Gewalt kann ein Siegel-Artefakt beschädigen, seinen magischen Kern aber nicht zerstören. Dazu ist ein Ritual nötig, das den Schutz mithilfe des Blutes eines erwachten Nachfahren aufhebt. Bloße Abstammung ohne Erwachen reicht nicht.
+
+Das Blut allein ist kein Universalschlüssel: Die Angreifer müssen das passende Artefakt, den erforderlichen Zugang zur Anlage und das Ritualwissen zusammenbringen. Deshalb bewachen Generäle erbeutete Artefakte, während sie die weiteren Voraussetzungen beschaffen.
+
+Die Zerstörung eines Reparaturartefakts verhindert zunächst die Reparatur des zugehörigen Siegels. Sie öffnet nicht automatisch sofort das Siegel; dessen bestehender Verfall kann weitergehen.
+
 ---
 
 # 32. Magiesystem
 
 Die Spielfigur startet ohne nutzbare Magie.
 
+Anfangs stehen ihr auch kein nutzbares Mana und keine Mana-Wahrnehmung zur Verfügung. Die Einführung von Mana und seinen Regeln folgt erst im späteren Handlungsverlauf (siehe Abschnitt 39).
+
 Sie ist aber **immer ein Nachfahre der alten Zivilisation**, unabhängig von Volk oder Beruf.
+
+Die Abstammung ermöglicht bestimmte Interaktionen, macht sie aber nicht automatisch zu einem einzigartigen Auserwählten. Ihre Bedeutung entsteht durch Entdeckungen, Verbündete und Entscheidungen. Andere Nachfahren können grundsätzlich ebenfalls helfen; dies gilt auch für die Spieler im Koop.
 
 Magie ist optional.
 
 Ein kompletter Durchlauf ohne aktive Zaubernutzung soll möglich bleiben.
 
 ## Erwachen
+
+Das Erwachen geschieht nach einer ersten Erholungsphase des geretteten Auftraggebers bei der gemeinsamen Untersuchung des beschädigten Siegels. Dieses liegt in einem zugänglichen Teil der alten Anlage. Dessen Mechanismus reagiert auf den Spieler, der erstmals Mana-Ströme wahrnimmt. Der Auftraggeber erkennt die Zeichen aus seinem eigenen Erwachen und versteht erst dadurch, dass auch der Spieler ein Nachfahre ist. Die Erkenntnis entsteht aus diesem Erlebnis, nicht aus einer Prophezeiung oder einer einzigartigen Auserwähltenrolle.
 
 Beim Kontakt mit einem Siegel:
 
@@ -1285,9 +1339,16 @@ Starke Magie:
 - kann Kreaturen/Generäle aufmerksam machen
 - verursacht starke Erschöpfung oder Verletzungen
 
-Keine Gut/Böse-Anzeige für Magie.
+## Gute und böse Magie
 
-Folgen entstehen systemisch.
+Die Unterscheidung beruht auf der Wirkungsweise, nicht allein auf dem sichtbaren Ergebnis oder der Zauberschule.
+
+- Gute Magie nutzt frei verfügbares Mana innerhalb des natürlichen Kreislaufs. Die Umgebung kann sich davon erholen. Dazu können Heilung, Schutz, Pflanzenwachstum und gewöhnliche Elementarmagie gehören.
+- Böse Magie erzwingt Macht, indem sie Lebenskraft raubt, Seelen bindet oder den Kreislauf dauerhaft beschädigt. Beispiele sind Lebensentzug, erzwungene Beherrschung, Seelenbindung und bestimmte Formen von Nekromantie.
+
+Ein Feuerzauber ist nicht automatisch böse. Umgekehrt ist eine Heilung, die einem Unbeteiligten Lebensjahre raubt, böse Magie. Auch gute Magie kann durch übermäßige Nutzung eine Region erschöpfen; böse Magie überschreitet zusätzlich die genannten Grenzen.
+
+Die genauen Zauber, Kosten und Folgen bleiben auszuarbeiten. Eine Gut/Böse-Anzeige ist nicht festgelegt. Die Folgen der Magienutzung bleiben Teil des Weltzustands.
 
 ---
 
@@ -1313,17 +1374,27 @@ Nichtmagische Alternativen:
 - Handwerk
 - alternative Wege
 
+Siegelreparaturen können über die Bedienung eines Artefakts oder Mechanismus erfolgen und verlangen keine aktive Zaubernutzung oder Ausbildung zum Magier.
+
 ---
 
 # 34. Story – Prolog und erster Handlungsbogen
 
 ## Ausgangspunkt
 
-Die Spielfigur hat von einem Händler/Auftraggeber einen normalen Auftrag erhalten:
+Das Spiel beginnt mit unterschiedlichen, alltäglichen RPG-Quests. Zunächst soll der Eindruck entstehen, dass in der Welt alles normal ist. Der Banditenauftrag ist nicht die Einstiegsquest, sondern folgt erst später.
 
-**Banditen oder Diebe vertreiben.**
+Diese frühen Quests führen nebenbei in Crafting und weitere grundlegende Spielsysteme ein. Der Spieler lernt sie schrittweise durch die Aufgaben kennen. Welche Quests welche Systeme erklären und in welcher Reihenfolge, ist noch offen.
 
-Der Auftrag ist real, hatte aber zusätzlich einen unbekannten zweiten Zweck.
+Der spätere Auftraggeber begegnet dem Spieler bereits mehrfach in diesem Alltag: Er vermittelt Arbeit, hält Zusagen und hilft ihm auch einmal persönlich. Dadurch entsteht vor seinem Verschwinden eine Beziehung.
+
+## Späterer Banditenauftrag
+
+Im weiteren Verlauf erhält die Spielfigur von einem Händler/Auftraggeber einen scheinbar normalen Auftrag:
+
+**Eine von Banditen geraubte Lieferung zurückholen.**
+
+Zwischen gewöhnlichen Handelswaren befinden sich alte Aufzeichnungen, die der Auftraggeber für seine Suche nach den Siegeln benötigt. Der Auftrag ist real. Der Auftraggeber verschweigt dem Spieler zunächst die Bedeutung der Schriften, weil er seine Nachforschungen geheim hält. Der Spieler soll zunächst nur die gestohlenen Waren zurückbringen.
 
 Nachdem der Spieler den Auftrag erledigt hat, kehrt er zurück, um die Belohnung einzulösen.
 
@@ -1331,16 +1402,16 @@ Der Auftraggeber ist verschwunden.
 
 ## Erster Hinweis
 
-Der Spieler findet:
+Die aus der geraubten Lieferung zurückgeholten Aufzeichnungen liefern nach dem Verschwinden des Auftraggebers einen Hinweis, wo der Spieler nach ihm suchen sollte. Damit entsteht die Spur aus dem zuvor erledigten Auftrag.
 
-- ein zurückgelassenes Pergament / eine Notiz
-- darauf ein unbekanntes Symbol
-- plus einen kurzen Hinweis
+Die genaue Form und Auswertung dieses Hinweises sind noch offen. Eine Karte kann Teil der Unterlagen sein, ist aber nicht festgelegt. Die frühere Idee einer eigens zurückgelassenen Symbolnotiz ist nicht mehr die verbindliche Grundlage.
 
-Der Hinweis führt zu:
+Der Spieler sucht zunächst einen vertrauten Menschen und die noch ausstehende Belohnung. Die persönliche Beziehung trägt die Suche; eine Karte wäre ein Hilfsmittel, nicht die alleinige Motivation. Sie könnte über einen aus einer früheren Aufgabe bekannten Ort verständlich werden, muss aber nicht absichtlich als Rätsel hinterlassen worden sein. Die konkrete Spur bleibt offen.
 
-- einer verlassenen Siedlung
-- die auf keiner normalen Karte verzeichnet ist
+Als bisheriges Ziel der Spur bleibt vorgesehen:
+
+- eine verlassene Siedlung
+- ihre ursprüngliche Bedeutung und verborgenen Bereiche sind unbekannt; die oberirdischen Ruinen müssen nicht völlig unentdeckt oder auf allen Karten fehlend sein
 
 ## Die Siedlung
 
@@ -1350,11 +1421,13 @@ Die Zivilisation hatte den alten Kampf gegen die böse Macht verloren bzw. musst
 
 Der Auftraggeber hat dort Spuren hinterlassen.
 
+Einheimische können die Ruinen etwa als „alte Mauern im Wald“ kennen, ohne ihre Verbindung zu einer verborgenen Siegelanlage zu verstehen. Der genaue Zugang und die Spur dorthin bleiben auszuarbeiten.
+
 ---
 
 # 35. Der Auftraggeber
 
-Der Auftraggeber ist selbst ein Nachfahre der alten Zivilisation.
+Der Auftraggeber ist selbst ein bereits erwachter Nachfahre der alten Zivilisation.
 
 Er weiß sehr viel über:
 
@@ -1381,11 +1454,15 @@ Ziel:
 
 Er wurde von intelligenten Kreaturen der alten Bedrohung verschleppt.
 
+Auf einer seiner Reisen musste er in der Nähe einer geschwächten Siegelanlage Magie einsetzen. Ein möglicher konkreter Anlass ist die Rettung eines verletzten Begleiters; die genaue Szene bleibt auszuarbeiten. Die Kreaturen konnten dabei seine erwachte Begabung wahrnehmen, verfolgten ihn und entführten ihn später gezielt für ihr Ritual.
+
+Die Entführung ist ein eigenständiger Plan der Kreaturen. Der Gutsherr hat sie nicht veranlasst.
+
 Grund:
 
-- sein Blut als Nachfahre kann benutzt werden, um ein Siegel zu brechen
+- sein Blut als erwachter Nachfahre wird für das Ritual zur Zerstörung eines Siegel-Artefakts benötigt
 
-Grundsätzlich reicht das Blut jedes echten Nachfahren.
+Seine Rettung unterbricht diese Vorbereitung. Das Blut eines beliebigen, nicht erwachten Nachfahren genügt nicht; auch das Blut eines Erwachten allein öffnet kein Siegel (siehe Abschnitt 31).
 
 ## Rettung
 
@@ -1398,9 +1475,10 @@ Zustand:
 
 Nach der Rettung verrät er zunächst:
 
-1. Kreaturen wollten sein Blut für ein Siegel
+1. Kreaturen wollten sein Blut für ein Ritual gegen ein Siegel-Artefakt
 2. es gibt mehrere Siegel
-3. die Spielfigur ist ebenfalls ein Nachfahre
+
+Die Abstammung des Spielers kennt er bei der Rettung noch nicht. Erst die Reaktion des beschädigten Siegels und das gemeinsame Erleben des Erwachens liefern ihm dafür einen Beweis (siehe Abschnitt 32).
 
 Den Zusammenhang zwischen Magienutzung und Siegeln kennt/erklärt er zu diesem Zeitpunkt noch nicht vollständig.
 
@@ -1408,13 +1486,17 @@ Den Zusammenhang zwischen Magienutzung und Siegeln kennt/erklärt er zu diesem Z
 
 # 36. Erstes Siegel-Artefakt
 
-Nach seiner Rettung bittet der Auftraggeber den Spieler, ein Artefakt zu finden, mit dem ein beschädigtes Siegel repariert werden kann.
+Nach seiner Rettung erholt sich der Auftraggeber zunächst. Sobald sein Zustand es zulässt, begleitet er den Spieler zu einem zugänglichen Teil der alten Anlage. Dort untersuchen sie das beschädigte Siegel und erleben das Erwachen des Spielers.
+
+Anschließend bittet der Auftraggeber den Spieler, das Artefakt zu bergen, mit dem das Siegel repariert werden kann. Es befindet sich tiefer im gefährlichen Teil derselben Ruine beim General.
 
 Der Auftraggeber kann nicht selbst gehen, weil:
 
 - schwer verletzt
 - von Kreaturen gejagt
 - muss Wissen zusammentragen
+
+Seine Verletzungen erlauben nach der ersten Erholung den Weg zum zugänglichen Siegel, aber noch nicht die gefährliche Suche nach dem Artefakt. Er bleibt im zugänglichen Teil zurück und untersucht die Anlage, während der Spieler in den tieferen Bereich vordringt.
 
 Artefakt befindet sich in:
 
@@ -1426,7 +1508,7 @@ Die Ruine ist:
 - von Natur zurückerobert
 - schwer zugänglich
 
-Zugang erschwert durch:
+Der Weg in den tieferen Teil und zum Artefakt wird erschwert durch:
 
 - dichten gefährlichen Wald
 - eingenistete Kreaturen
@@ -1474,7 +1556,7 @@ Vision:
 - reine Beobachtung
 - nicht spielbar
 
-Danach erkennt der Auftraggeber, dass der Spieler eine besondere Verbindung zu den Siegeln besitzt.
+Die Vision gibt dem Spieler und dem Auftraggeber einen weiteren Hinweis auf die alte Geschichte. Sie beweist keine einzigartige Auserwähltenrolle des Spielers; seine Verbindung zu den Siegeln beruht auf seiner erwachten Nachfahrenbegabung.
 
 Er erzählt mehr, kennt aber selbst nur Teile der Wahrheit.
 
@@ -1569,11 +1651,13 @@ Ordensfortschritt über:
 - anfangs einzelne merkwürdige Vorfälle
 - erst nach der Quest um den verschwundenen Auftraggeber wird klar, dass dieselbe uralte Macht dahintersteht
 
-## Midpoint-Wendepunkt
+## Schrittweise Einführung und Enthüllung
 
-In der Mitte der Story erfährt der Spieler über eine Vision an einem beschädigten Siegel:
+1. Zu Beginn: normale RPG-Quests, keine nutzbare Magie, kein zugängliches Mana und keine Mana-Wahrnehmung.
+2. Nach dem Erwachen: Der Spieler lernt, dass Magie Mana kostet und die Umgebung sich davon erholen kann.
+3. Später, ungefähr zur Storymitte: Er erkennt, dass auch die Siegel von diesem Kreislauf abhängen und übermäßiger Entzug ihren Verfall beschleunigt. Die Zusammenhänge der regionalen Schäden und ihre bewusste Beschleunigung werden aufgedeckt; die genaue Reihenfolge der Enthüllung des Zauberers bleibt offen.
 
-**Magienutzung entzieht der Welt Mana und schwächt dadurch die Siegel.**
+Visionen liefern Hinweise. Beobachtungen, Aufzeichnungen und Untersuchungen bestätigen die Zusammenhänge, damit eine einzelne Vision nicht alle Antworten liefern muss.
 
 Danach kann der Spieler:
 
@@ -1607,25 +1691,24 @@ Sie ist:
 - Archivar/Historiker des neu aufgebauten Ordens
 - respektiert, weil sie wertvolles Wissen besitzt
 
-Später:
+## Zusammenarbeit mit dem Zauberer
 
-- wird sie von der uralten Macht manipuliert
-- glaubt, dass die Siegel falsch/überholt sind
-- möchte Macht eines Schlüsselartefakts für sich nutzen
+Der Archivar ist ein freiwilliger Mitverschwörer des machtbesessenen Zauberers. Er will an dessen Entdeckungen teilhaben; der Zauberer verspricht ihm Zugang zu verbotenem Wissen und später auch zur Lebensverlängerung. Mit jeder Beteiligung wächst seine Abhängigkeit.
+
+Während der Zauberer die praktische Magie und die Experimente übernimmt, erschließt der Archivar alte Aufzeichnungen, rekonstruiert Rituale und beschafft Informationen. Der neu gegründete Orden eröffnet ihm Zugang zu Wissen und Artefakten, die zuvor verstreut oder unerreichbar waren.
+
+Die Zusammenarbeit kann bereits vor seinem Eintritt in den Orden bestehen; ihr genauer Beginn ist noch offen. Sobald der Orden wichtige Funde zusammenträgt, hält er Informationen zurück und gibt sie an den Zauberer weiter. Seine Rolle wird für den Spieler nicht sofort als die eines Spions erkennbar.
 
 Sie zerstört oder missbraucht ein zentrales Schlüsselartefakt.
 
-Dadurch beginnt das uralte Wesen direkt in die Welt überzutreten.
+Dadurch öffnet sich ein begrenzter Zugang, durch den das uralte Wesen in die Welt überzutreten beginnt. Wie weit es hindurchkommt und wie mächtig es hier wird, hängt vom übrigen Siegelverbund ab. Reparierte Siegel schützen Regionen, begrenzen den Übertritt und ermöglichen bessere Lösungen. Der Verrat setzt die bisherigen Erfolge des Spielers nicht außer Kraft.
 
-Der Verrat wird:
-
-- zuerst durch Unstimmigkeiten in Aufzeichnungen angedeutet
-- vollständig erst erkannt, nachdem der Schaden bereits entstanden ist
+Der Verrat wird zunächst durch konkrete Unstimmigkeiten angedeutet: abgeschriebene Pläne, fehlende Fundstücke und veränderte Übersetzungen. Sein ganzer Umfang wird erst erkannt, nachdem der Schaden bereits entstanden ist.
 
 Im Finale:
 
-- erkennt die Figur, was sie angerichtet hat
 - Spieler kann sie töten oder verschonen
+- ob die Figur ihre Taten bereut, bleibt offen
 
 Verschonen kann:
 
@@ -1644,26 +1727,30 @@ Finale Vorbereitung über:
 - Orden wieder aufbauen
 - mehrere Generäle ausschalten
 
-Endphase startet:
+## Verkörperung und Verbindung
 
-- uraltes Wesen beginnt direkt in die Welt überzutreten
+Das uralte Wesen kann in seiner Herkunftsebene nicht einfach mit einer Waffe getötet werden. Um in der Spielwelt unmittelbar zu herrschen, benötigt es eine Verkörperung und eine Verbindung zu seiner Herkunftsebene.
+
+Die Endphase beginnt, wenn dieser Übertritt einsetzt. Im Finale kämpft der Spieler gegen die Verkörperung. Die vorher reparierten Siegel begrenzen, wie viel Macht durch die Verbindung strömen kann.
 
 Finaler Kampf:
 
 - klassischer großer Bosskampf
 - mehrere Phasen
 
+Der Sieg über die Verkörperung allein beendet die Gefahr nicht. Anschließend muss die Verbindung geschlossen oder dauerhaft durchtrennt werden. Wissen, gesicherte Artefakte und gerettete Siegel entscheiden darüber, ob nur Zeit gewonnen oder die Rückkehr tatsächlich verhindert wird.
+
 ## Enden
 
 Mehrere deutlich unterschiedliche Enden.
 
-Mögliche Lösungen:
+Bestätigte Grundrichtungen:
 
-- Wesen erneut vollständig versiegeln
-- endgültig vernichten
-- nur zurückdrängen
-- durch Opfer stoppen
-- binden/kontrollieren
+- Verbindung schließen bzw. erneut versiegeln; die Rückkehr wird aufgehalten
+- Verbindung dauerhaft durchtrennen; die Rückkehr wird tatsächlich verhindert
+- nur die Verkörperung zurückdrängen und Zeit gewinnen
+
+Die konkreten Bedingungen und Epiloge sind noch auszuarbeiten. Eine vollständige Vernichtung des Wesens selbst ist nicht mehr als gesicherte Lösung festgelegt und müsste gesondert begründet werden. Die früher erwogenen Opfer- und Kontrollenden bleiben zu prüfen; insbesondere darf eine Kontrolle nicht ohne Erklärung denselben Plan des Zauberers beim Spieler problemlos gelingen lassen.
 
 Welche Enden möglich sind, hängt unter anderem ab von:
 
@@ -1673,9 +1760,7 @@ Welche Enden möglich sind, hängt unter anderem ab von:
 - getöteten/verschonten Generälen
 - wichtigen Entscheidungen aus Haupt- und Nebenquests
 
-Magienutzung erhält keine simple moralische Bewertung.
-
-Sie verändert Weltzustand und Konsequenzen.
+Bei Magie zählen Wirkungsweise und tatsächliche Folgen, nicht allein die Anzahl gewirkter Zauber. Die Unterscheidung zwischen guter und böser Magie aus Abschnitt 32 gilt auch für die Konsequenzen im Finale.
 
 ---
 
@@ -1693,11 +1778,21 @@ Sichtbar durch:
 - Flüchtlinge
 - sichtbare NPC-Reaktionen
 
-Der Spieler kann Bedrohung zurückdrängen, aber **nie vollständig aus der Welt entfernen**.
+Während der Handlung kann der Spieler die Bedrohung regional zurückdrängen. Im Finale kann er je nach Ausgang Zeit gewinnen, die Verbindung schließen oder die Rückkehr durch dauerhaftes Durchtrennen verhindern (siehe Abschnitt 41). Die frühere pauschale Vorgabe, dass diese Bedrohung niemals enden könne, gilt damit nicht mehr. Der genaue Zustand und die Spielmöglichkeiten der Welt nach dem jeweiligen Ende bleiben auszuarbeiten.
 
 ---
 
 # 43. Wissen und Lore
+
+## Bräuche als überliefertes Wissen
+
+Kleine Alltagstraditionen können Wissen der alten Zivilisation oder des Schutzordens bewahren, obwohl ihre ursprüngliche Bedeutung vergessen wurde. Diese Richtung ist bestätigt; konkrete Quests und örtliche Ausprägungen bleiben auszuarbeiten.
+
+Passende Ansätze sind ein gemeinsamer Quelltag zur Reinigung einer Quelle und ein geschützter Hain, in dem keine Bäume gefällt werden dürfen. Beide können zunächst als normale Dorfaufgaben begegnen und später einen Zusammenhang mit dem Mana der Region erhalten. Weitere mögliche Bräuche sind die Pflege alter Wegsteine oder das Gedenken an Menschen, die nicht heimkehrten.
+
+Nicht jeder Brauch hat einen magischen Hintergrund. Manche dienen einfach der Gemeinschaft, Erinnerung oder beruhen auf Aberglauben.
+
+## Wissen finden
 
 Schwächen großer Gegner werden vor allem über:
 
@@ -1819,7 +1914,7 @@ Nicht eigenmächtig festlegen:
   - Orden
   - Artefakten
 - genaue Ursache/Mechanik des ursprünglichen Kontakts der alten Zivilisation mit dem Wesen
-- genauer ursprünglicher Zweck des Banditenauftrags im Hintergrund
+- konkreter Inhalt und Auswertung der alten Aufzeichnungen aus der geraubten Lieferung (der verborgene Zweck des Banditenauftrags ist festgelegt: Unterlagen für die Siegelsuche zurückholen)
 - exakte maximale Koop-Spielerzahl
 - Bewohner-Permadeath
 - Camping-System
