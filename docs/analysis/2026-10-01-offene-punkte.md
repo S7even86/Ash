@@ -39,9 +39,11 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 
 ## E. Session „Fragen“ (Lager, Konzept, Käufe) – zugeliefert 01.10. abends
 
-**Angefangen / läuft:**
-- **AshLager, erster Durchlauf mit dem Wolf:** Plan `docs/superpowers/plans/2026-09-30-ash-lager.md`, Task 1–4. Das Lager ist eingestellt (Python, Fernsteuerung, englische Oberfläche). Die Skripte `Tools/lager_probe.py` und `Tools/check_vendor_migration.py` sind geschrieben, aber noch nicht gelaufen. Claude erledigt Task 1–3 nach dem Neustart allein (Ash muss dafür kurz zu sein). Am Ende schaust du dir den Wolf an (`ANIM_Wolf_Walk`/`Bite`).
-- **Heute Abend gemeinsam:** Banditenlager in `L_AshValley` bauen (TargetPoints `Bandit_Nah_1..3`, `Bandit_Bogen_1..2`, `Bandit_Anfuehrer`) und dafür im Lager Assets aussuchen. Kandidaten stehen in `docs/reference/lager-lizenzen.md`, Abschnitt „Banditenlager“.
+**Erledigt (02.10.):**
+- **AshLager, erster Durchlauf mit dem Wolf:** Plan `docs/superpowers/plans/2026-09-30-ash-lager.md` komplett. Wolf in Ash (`Vendor/AnimalVarietyPack/Wolf/`, 45 Assets, Prüfung PASSED, S7even: „Wolf ok“). Regel in Spec v2 §3.1: neue Fab-Pakete nur über das Lager. Liste: `docs/reference/vendor-migrationen.md`.
+
+**Als Nächstes gemeinsam:**
+- **Banditenlager** in `L_AshValley` bauen (TargetPoints `Bandit_Nah_1..3`, `Bandit_Bogen_1..2`, `Bandit_Anfuehrer`) und dafür im Lager Assets aussuchen (Kandidaten: `docs/reference/lager-lizenzen.md`, Abschnitt „Banditenlager“). Platzvorschläge aus `Tools/find_camp_spots.py`: ⭐ x 356 / y 76 m (flach, Waldrand, verdeckt) und ⭐ x 136 / y 256 m (Anhöhe, gut für Bogenschützen). Die Karte ist nur etwa 1 × 1 km groß, nicht 1,5 km wie in Spec v2 §4.4.
 
 **Du musst entscheiden:**
 - **Flagge statt Claim-Totem (Paket 8):** In welchen Content-Ordner kommt das Flaggen-Blueprint? Die Struktur hat bisher kein `Systems/Building/` (Spec v2 §3.1, Konzept §18).

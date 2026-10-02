@@ -6,7 +6,7 @@ Werkzeuge: `Tools/lager_sort_pack.py <Pack>` → `Tools/lager_deps.py <Pack> <Un
 
 | Datum | Pack (Fab, Hersteller, Engine) | Ordner in Ash | Übernommen | Größe | Plugins | Prüfung |
 |---|---|---|---|---|---|---|
-| 2026-10-01 | Animal Variety Pack (Protofactor, 5.5) | `Vendor/AnimalVarietyPack/Wolf/` | SK_Wolf + Skelett + Physics Asset, 29 Animationen, 6 Materialien, 7 Texturen (45) | 116 MB | – (nur Engine + ACLPlugin, beide Standard) | `check_vendor_migration.py` PASSED; Ansicht durch S7even offen |
+| 2026-10-01 | Animal Variety Pack (Protofactor, 5.5) | `Vendor/AnimalVarietyPack/Wolf/` | SK_Wolf + Skelett + Physics Asset, 29 Animationen, 6 Materialien, 7 Texturen (45) | 116 MB | – (nur Engine + ACLPlugin, beide Standard) | `check_vendor_migration.py` PASSED; S7even 02.10.: „Wolf ok“ |
 
 ## Befunde
 
