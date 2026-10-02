@@ -19,7 +19,7 @@ Stand: 2026-10-01 · nur gelesen, kein Editor geöffnet, nichts im Lager oder in
 | `AnimatedWoodenCrateV1` | Animated Wooden Crate / DavidDecoy | ✅ P | ja – Holzkiste mit Öffnen-Animation | JSON: 3 SM, 1 SK, 8 Texturen, genau wie im Ordner |
 | `Barrels` | Ultimate Ship Package / 110+ Assets / PackDev (Teilordner) | ✅ UEFN-Ref, P, Pro, UEM | ja – 13 Fässer (ein Ölfass prüfen) | gleicher Launcher-Lauf wie `Ship` (23:41:56); Ship-Karten verweisen 228× darauf |
 | `Bitpart-Medieval` | Bitpart \| Medieval Archetypes / Bitpart.AI | ✅ P | teils – NPC-Abläufe gut, Props nur Platzhalter | JSON: 17 Aktionen, 33 Platzhalter-Props; braucht Bitpart-Plugin (`/Game/Bitpart…` fehlt) |
-| `Burlap_Sacks` | kein passender Fab-Titel im Export (Hersteller unbekannt) | ❓ unklar | ja – realistische Jutesäcke | nicht im JSON vom 28.09.; Launcher-Lauf 30.09. 23:09:49, UE 5.3, Herstellerpfad `X:/40_Burlap_Sacks_Master/` → siehe Offene Fälle |
+| `Burlap_Sacks` | Medieval Burlap Sack Pack / Animaster Studio (erworben 29.09.2026) | ✅ CC-BY 4.0 – Namensnennung im Abspann | ja – realistische Jutesäcke | Fab-Export 02.10.2026 (`docs/fab-library/fab_library_2026-10-02.csv`) |
 | `CavesAndDungeons` | Caves and Dungeons / Sonus Novum (Musik) | ✅ P | ja – düstere Höhlen-Musik | JSON: 42 WAV + 42 Cues = 84 Dateien im Ordner |
 | `CombatMagicAnims` | Combat Magic Animations / SoerGame | ✅ Pro | ja – Zauber-Anims, Epic-Skelett | JSON; Inventar §9 ✅ |
 | `Content` (verschachtelt) | kein Pack, nur ein falsch verschachtelter Behälter für die zwei Zeilen darunter | – | – | Ordnerstruktur |
@@ -96,15 +96,22 @@ Der Lager-Ordner `Ship` ist das Fab-Pack **Ultimate Ship Package / 110+ Assets (
 
 Nur als Platzhalter (Infinity Blade, 2014-Look): Pfahlsperren `SM_Log_Spikes_1–5`, Türmchen `SM_Env_Ice_Weetower001/002`, Heu `SM_Exo_Hay`, Karren `SM_Exo_Cart_Intact`, Käfig `SM_Plains_Castle_Cage_01`, Säcke `SM_Env_Ice_Deco2_LargeSack*`.
 
-**Lücken bleiben:** keine Zelte, keine hölzerne Palisade und kein Heu in Slice-Qualität. Der Kauf `[Nanite] Medieval War Camp Kit` aus `mesh-quellen.md` §3 bleibt also sinnvoll. Säcke kommen erst dazu, wenn `Burlap_Sacks` geklärt ist.
+**Lücken bleiben:** keine Zelte, keine hölzerne Palisade und kein Heu in Slice-Qualität. Der Kauf `[Nanite] Medieval War Camp Kit` aus `mesh-quellen.md` §3 bleibt also sinnvoll. Säcke: `Burlap_Sacks` ist seit 02.10. geklärt (CC-BY 4.0).
 
 ## Offene Fälle
 
 | Ordner | Was fehlt | Was es klärt |
 |---|---|---|
-| `Burlap_Sacks` (❓) | Im Fab-Export vom 28.09. gibt es keinen passenden Titel. Für Besitz spricht: Download über den Launcher (eigener Lauf am 30.09. um 23:09:49, gespeichert mit UE 5.3, Herstellerpfad `X:/40_Burlap_Sacks_Master/…`). Das Pack wurde also vermutlich nach dem 28.09. erworben. | Die Fab-Bibliothek neu exportieren (`fab_library.json` wie am 28.09.) oder in der Fab-Bibliothek nach „Burlap“/„Sacks“ suchen und Titel, Hersteller und Lizenz hier eintragen. Bis dahin nichts daraus migrieren. |
+| `Burlap_Sacks` | **Geklärt 02.10.2026:** Fab-Export enthält *Medieval Burlap Sack Pack* (Animaster Studio), CC-BY 4.0, erworben 29.09. | migrierbar; im Abspann nennen |
 
 **Weitere Hinweise (kein ❓, aber vor der Migration beachten):**
 - **Nur „Personal“-Lizenz** (gilt bis 100 k $ Umsatz und gehört in die Release-Checkliste): Dungeon Environment, Medieval Campfire, Animated Wooden Crate, Gothic Kitbash, Bitpart, Caves and Dungeons, Free Anims Mix Pack, RIGIPO, Paragon: Agora and Monolith.
 - **❌-Ordner nie migrieren:** `Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`. Alle vier sind Altkopien von F: und kamen nicht über den Launcher.
 - **Korrekturen in anderen Dokumenten (nicht geändert):** In der Lager-Spec §5 Schritt 2 ist `Ship` kein ❌-Beispiel. In Inventar §9 („Herkunft geklärt“) ist der Anbieter der Fantasy-Prop-Packs PackDev; zwei seiner Bündel sind in der Bibliothek.
+
+
+## Nachtrag 02.10.2026 (Fab-Export, 685 Einträge)
+
+- Die vier ❌-Ordner (`Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`) stehen auch im neuen Export **nicht** in der Bibliothek → bleibt ❌.
+- Alle übrigen Lager-Ordner sind in dieser Liste erfasst (neu seit 01.10.: nur `Vendor/AnimalVarietyPack` aus dem Wolf-Durchlauf und die Verwaltungsordner `Collections`, `Developers`).
+- Die **53 Neuzugänge der Bibliothek** vom 29.09.–01.10. (u. a. Medieval Village Props, Dungeon Kit, Megaplants, Free Torch Fire, Sit/Squat/Kneel) liegen **noch nicht im Lager**. Übersicht: `docs/fab-library/neu_2026-10-02.md`. Bei Bedarf über den Launcher ins Lager laden.
