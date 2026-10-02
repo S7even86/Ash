@@ -4,8 +4,8 @@
 # bHoldPose am Bauteil):
 #   - Ich-Sicht (Host): Blickfeld = FirstPersonFOV. Halte-Pose an: FPAlpha ≈ 1 und die rechte Hand unten rechts im Bild.
 #     Halte-Pose aus: FPAlpha ≈ 0 (echte Animation).
-#   - Blick steil nach unten (−80°, Blickgrenze): beide Füße sind im Bild (Kamera höchstens EyeMaxForward vor der Körpermitte, nicht
-#     im vorgebeugten Oberkörper).
+#   - Blick nach unten (−70° und −80° = Blickgrenze): Kamera mindestens 10 cm vor den Schlüsselbeinen (kein Blick ins
+#     Hemd, S7even 02.10.), bei −80° beide Füße im Bild (Kamera höchstens EyeMaxForward vor dem Federarm).
 #   - Konsole "ke * AshSetFOV 95" stellt das Blickfeld der Ich-Sicht auf 95.
 #   - Beim Mitspieler zeigt dieselbe Figur keine Halte-Pose (FPAlpha 0 – die Pose gilt nur im eigenen Bild).
 #   - Läuft eine Montage (Schwung, hier AM_Jess_Shovel_Mining_MH), lässt die Pose die Hand los (FPAlpha < 0,3).
@@ -27,6 +27,7 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
 cls = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
 montage = unreal.load_asset(MONTAGE)
 st = {"t": 0.0, "step": 0, "errs": [], "orig": None}
+CHEST_CLEAR = 10.0   # cm, siehe check_chest
 
 
 def err(text):
@@ -89,8 +90,23 @@ def check_fp(_):
                 err(f"Mitspieler sieht bei einer fremden Figur FPAlpha {a:.2f}, erwartet 0")
 
 
-def look_down(_):
-    host()[1].set_control_rotation(unreal.Rotator(roll=0, pitch=-80, yaw=0))   # Blickgrenze der Ich-Sicht
+def look(pitch):
+    return lambda _: host()[1].set_control_rotation(unreal.Rotator(roll=0, pitch=pitch, yaw=0))
+
+
+def check_chest(pitch):
+    """02.10. (S7even: "bei FOV 90 stecke ich im Hemd"): beim Blick nach unten beugt sich der Oberkörper vor; die Kamera
+    muss klar vor der Brust bleiben (Figur-Koordinaten: Kamera mindestens CHEST_CLEAR cm vor den Schlüsselbeinen)."""
+    def f(_):
+        w, pc, pawn = host()
+        mesh = parts(pawn)[1]
+        t = pawn.get_actor_transform()
+        cam = t.inverse_transform_location(pc.player_camera_manager.get_camera_location())
+        clav = max(t.inverse_transform_location(mesh.get_socket_location(b)).x for b in ("clavicle_l", "clavicle_r"))
+        print(f"ASH-HOLDCHECK Blick {pitch}°: Kamera {cam.x - clav:.1f} cm vor den Schlüsselbeinen (mindestens {CHEST_CLEAR})")
+        if cam.x - clav < CHEST_CLEAR:
+            err(f"Blick {pitch}°: Kamera nur {cam.x - clav:.1f} cm vor den Schlüsselbeinen – Blick ins Hemd")
+    return f
 
 
 def check_feet(_):
@@ -151,8 +167,9 @@ def check_tp(_):
     parts(pawn)[0].call_method("SetFirstPerson", (bool(st["orig"]), False))
 
 
-STEPS = [(14, start), (17, check_fp), (17.2, look_down), (18.5, check_feet), (18.7, console_fov), (19.2, check_console_fov),
-         (19.5, swing), (20.2, check_swing), (21, third), (24, check_tp), (24.5, None)]
+STEPS = [(14, start), (17, check_fp), (17.2, look(-70)), (18.2, check_chest(-70)),
+         (18.3, look(-80)), (19.3, check_chest(-80)), (19.4, check_feet), (19.6, console_fov), (20.1, check_console_fov),
+         (20.4, swing), (21.1, check_swing), (22, third), (25, check_tp), (25.5, None)]
 
 
 def verdict():

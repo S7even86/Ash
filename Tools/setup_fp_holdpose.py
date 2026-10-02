@@ -16,7 +16,7 @@ HOLD = {
     "HoldElbowOffset": unreal.Vector(-15.0, 25.0, -35.0),  # Ellbogen-Richtung relativ zur Hand
     "HoldHandRot": unreal.Rotator(roll=0.0, pitch=35.0, yaw=0.0),  # Handgelenk: Werkzeug nach vorn kippen
     "FirstPersonFOV": 90.0,                                # 02.10.: ruhiges Blickfeld, per Konsole ke * AshSetFOV <Wert>
-    "EyeMaxForward": 22.0,                                 # Kamera höchstens 22 cm vor der Körpermitte: beim Blick nach unten Füße und Hand im Bild, nicht im Hemd (Bilder 02.10.)
+    "EyeMaxForward": 30.0,                                 # Kamera höchstens 30 cm vor dem Federarm: beim Blick nach unten Füße und Hand im Bild; 22 war zu weit hinten (Blick ins Hemd ab −70°, S7even 02.10., Bogen Ash_Vergleich/fp_lookdown_forward.jpg)
     "HoldBlendSpeed": 12.0,                                # Ein-/Ausblenden der Pose (z. B. beim Schlag)
 }
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
