@@ -72,5 +72,5 @@ die Spalte „Antwort“ eintragen. Danach: Spezifikation (Spec v2 §Wetter) und
 
 | Nr. | Frage | Auswahl | Antwort |
 |---|---|---|---|
-| F1 | Was zuerst? | ⭐ 1. Häufigkeit je Jahreszeit + Abfolgen, 2. Sturm + Wind, 3. Spritzer gemeinsam, 4. Gewitter · andere Reihenfolge | |
-| F2 | Gehört Wetter-Ausbau in den Slice oder nach Paket 7 (Kampf)? | ⭐ Häufigkeit/Abfolgen jetzt (klein), Sturm/Gewitter nach Paket 7 · alles jetzt | |
+| F1 | Was zuerst? | ⭐ 1. Häufigkeit je Jahreszeit + Abfolgen, 2. Sturm + Wind, 3. Spritzer gemeinsam, 4. Gewitter · andere Reihenfolge | **Claudes Vorschlag:** 1. Jahreszeit-Tabellen, Abfolgen, Tageszeit, bewölkt, Regenstärke, 60-Min-Tag · 2. Wind + Sturm · 3. Spritzer gemeinsam · 4. Nässe, Regenfass, Geräusche, Einstellungen · 5. Gewitter (P1) |
+| F2 | Gehört Wetter-Ausbau in den Slice oder nach Paket 7 (Kampf)? | ⭐ Häufigkeit/Abfolgen jetzt (klein), Sturm/Gewitter nach Paket 7 · alles jetzt | **teilen:** Schritt 1 (Steuerung) jetzt, Sturm/Nässe/Regenfass usw. nach Paket 7 |
