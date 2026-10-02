@@ -82,6 +82,14 @@ Regen/Schnee/Nässe baut sich langsam auf: Boden ganz nass nach ca. 45 s Regen, 
 - [ ] **x7** Nacht im Regen (`ke * SetTimeOfDay 23`): Regen ist zu sehen, aber nicht hell leuchtend.
 - [ ] **x8** Bildrate im Regen noch flüssig (Gefühl reicht).
 
+## Nebel (neu 02.10., Seite „Ash Nebel-Vergleich“)
+
+- [ ] **n1** Nebel (`ke * SetWeatherIndex 1`, 14 Uhr): Nach 10–20 s ist es dicht, man sieht etwa 40–60 m weit. Am besten auf der Testkarte und im Tal ansehen.
+- [ ] **n2** Laufen im Nebel: Die Nebelbänke ziehen langsam, die Dichte wechselt; auf einem Hügel ist es nicht plötzlich klar.
+- [ ] **n3** Morgennebel (`ke * SetWeatherIndex 0`, `ke * SetSeasonIndex 2`, `ke * SetTimeOfDay 8`): leichter Dunst, gegen die Sonne ein Lichtschein; um 12 Uhr ist er weg.
+- [ ] **n4** Nachts im Nebel (`ke * SetTimeOfDay 22`): Laternen und Fackeln haben einen Schein.
+- [ ] **n5** Beide Fenster zeigen den Nebel; Bildrate noch flüssig.
+
 ## Bekannt, kein Fehler
 
 - **Regen/Schnee am Boden nur auf den umgebauten Materialien:** Landschaft, Wege, Gelände-Felsen, Dächer, Balken/Wände (MGE) und ESRPG-Bauteile/-Felsen. Bäume, Pflanzen und Figuren bleiben trocken und schneefrei.
@@ -105,6 +113,7 @@ Aufruf: `Tools/run_check.sh <Skript> <Kennung>` (Editor offen, 2 Fenster).
 | `Tools/check_valley_sky.py` | Tal: MGE-Tageszeit folgt der Spieluhr, Nacht, Nebel | PASSED |
 | `Tools/check_first_person.py` | Ich-Sicht (Rückfall-Prüfung nach den neuen Bauteilen an der Figur) | PASSED |
 | `Tools/check_weather_assets.mjs` (01.10.) | aktive Regen-/Schnee-Emitter lesen Spawnrate und Fallgeschwindigkeit aus den Reglern des Himmels-Treibers (Befund 9) | PASSED |
+| `Tools/check_fog.py` (02.10.) | Volumennebel an; klar = kein Bodennebel; Nebel = Bodennebel am Boden unter der Kamera + 10 Schwaden; Morgennebel nach Tag/Uhr/Jahreszeit; kein Morgennebel bei Regen – Host und Mitspieler | PASSED |
 | `Tools/check_weather_fx.py` (01.10.) | Regen/Schnee-Stärke, Spawnraten an der Kamera, Nässe = MPC, Bildschirmtropfen, Dach schaltet ab (nur für den Spieler darunter), Winter → Schnee + Schneedecke + „Schnee“, Sommer → Schmelzen, Konsole `SetSeasonIndex` | PASSED |
 
 Nicht automatisch geprüft: Aufstehen im Fenster des Mitspielers, Kleidung (Isolation), Laden über das Hauptmenü, abgemeldeter Mitspieler (s8), Optik.
@@ -131,3 +140,4 @@ Erster Testlauf S7even 30.09. abends (13 von 33 Punkten): Geht – u3, u4, w3, t
 7. Nebenbei: Editor-Meldung „432 changes to source content files“ = die PNG-Quelldateien des Fab-Pakets Craft Resources Icons (`Content/Vendor/CraftResourcesIcons/Textures`, alle schon als Textur importiert) → „Don't Import“.
 8. **`M_StandardMaster` kaputt (01.10., behoben):** Beim Einbau der Nässe-Funktion hing der Glanz dort an einer leeren Umleitung; meine Kanal-Maske davor hatte keinen Eingang → Material kompilierte nicht, Zäune/Kisten/Moos/Äste im Tal grau. Die Reparatur im Editor hatte die Rechteprüfung gestoppt (Hersteller-Dateien nicht in git, keine Sicherung). **Behoben auf Wunsch von S7even („Kannst du sie nicht ziehen?“):** Original aus `I:\MedievalGameEnvironment\Content\Materials\Masters\` zurückkopiert (kaputte Fassung gesichert), Editor ohne Speichern neu gestartet, `Tools/setup_weather_ground.py` überspringt jetzt leere Umleitungen und hat die Funktion sauber eingesetzt; alle 8 Grund-Materialien übersetzen ohne Fehler, Bilder: Material wieder da, Schnee auch auf Zäunen und Mauern.
 9. **„Oben steht Wetter klar, aber es regnet“ (S7even 01.10. abends):** bestätigt – Wettermanager und Himmels-Treiber meldeten klar/Spawnrate 0, der Regen fiel trotzdem: Beim Umstellen von `NS_AshRain` auf den GPU-Emitter war dessen Spawnrate fest (20 000/s) und die Fallgeschwindigkeit fest (500 cm/s), nicht an die Regler `User.RainSpawnRate`/`User.Velocity` gebunden (der Schnee-Emitter war gebunden). Die Prüfung `check_weather_fx.py` sah nur die Werte im Treiber. **Behoben:** beide Eingänge an die Regler gebunden; neue Prüfung `Tools/check_weather_assets.mjs` (RED → GREEN) kontrolliert die Bindung der aktiven Emitter. Fotos: klar ohne Regen, Regen mit Regen.
+10. **„Ich sehe keinen Nebel“ (S7even 02.10., Testkarte, `SetWeatherIndex 1`):** bestätigt (`Tools/diag_fog.py`, Bild klar/Nebel gleich): Das Nebel-Wetter erhöhte nur die Dichte des Höhennebels um 0,10; auf der Testkarte liegt der Nebel-Actor 68 m unter dem Boden (am Spieler kommt nur ein Drittel an), der Volumennebel war aus, und so dünner Dunst wirkt erst über Hunderte Meter. **Umgesetzt (Auftrag „durchsuche unsere Quellen … zauber was gutes“):** Bodennebel (zweite Nebelschicht am Boden unter der Kamera), 10 ziehende Nebelschwaden (Engine-Local-Fog-Volumes), Morgennebel an manchen Tagen auch bei klarem Wetter, Volumennebel überall an, Bewölkung bei Nebel 0,8. Geprüft und verworfen: MGE-Nebelwürfel (26 im Tal) und `NS_LocalFog` (Ruinen-Kit) – im Bild ohne Wirkung. Punkte n1–n5, Prüfung `check_fog.py` PASSED, `check_weather.py`, `check_weather_fx.py`, `check_valley_sky.py` erneut PASSED.

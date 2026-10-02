@@ -74,7 +74,7 @@ DEFAULTS = {
         # Sichtbares je Wetter (an BP_AshSkyDriver): zusätzliche Nebeldichte, Anteil Bewölkung (dämpft die Sonne)
         "FireShelterHeight": 500.0,    # so hoch über einem Lagerfeuer zählt etwas als Dach (cm)
         "WeatherFogAdd": [0.0, 0.10, 0.03],
-        "WeatherOvercast": [0.0, 0.5, 0.8],
+        "WeatherOvercast": [0.0, 0.8, 0.8],   # 02.10.: Nebel 0,5 → 0,8 (weicheres, graueres Licht; Tools/setup_fog.py)
         "WeatherNames": ["klar", "Nebel", "Regen"],   # für die Anzeige
         "VisualBlendSpeed": 0.5,       # Tempo, mit dem Nebel/Bewölkung beim Wetterwechsel überblenden
         # Jahreszeiten: Luft-Temperatur tags/nachts in °C, Wachstum. Der Slice spielt im Herbst.

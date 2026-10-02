@@ -8,6 +8,11 @@
 #   vfog: Volumennebel am Höhennebel an (Wert = Extinktion)
 #   falloff: Höhen-Abfall des Nebels (kleiner = Nebel reicht höher)
 #   min_ev / max_ev: Grenzen der automatischen Belichtung (EV100) – gegen die zu helle Nacht
+#   (02.10., Nebel) fp: Ich-Sicht an/aus; fog2 {density, falloff, above|abs}: zweite Nebelschicht (nur sinnvoll, wenn
+#   Tools/add_fog.mjs sie nicht selbst stellt, z. B. GroundFogDensity 0); vscatter, sunvol, valbedo, vemissive, fogcolor:
+#   Licht/Farbe des Nebels; cubes: MGE-Nebelwürfel (MI_VolumeFogNoisy) Parameter; ns_fog: Niagara-Nebel im Ring.
+#   Jede Szene schreibt die Bodennebel-Werte des Himmels-Treibers ins Log (ASH-LOOK nebel: …).
+#   Bogen mit Szenen-Namen: Tools/look_sheet.sh <ausgabe.jpg>
 # Fotos: Ash/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png, die Reihenfolge steht im Log (ASH-LOOK shot <name>).
 import json
 import unreal
@@ -66,6 +71,18 @@ def clear_extras(w, pc):
         c.set_volumetric_fog(st["fog"][0])
         c.set_volumetric_fog_extinction_scale(st["fog"][1])
         c.set_fog_height_falloff(st["fog"][2])
+        c.set_volumetric_fog_scattering_distribution(st["fog"][3])
+        c.set_fog_inscattering_color(st["fog"][4])
+        c.set_volumetric_fog_emissive(st["fog"][5])
+        c.set_volumetric_fog_albedo(st["fog"][6])
+        c.set_second_fog_density(0.0)
+    if st.get("sunvol"):
+        st["sunvol"][0].set_volumetric_scattering_intensity(st["sunvol"][1])
+        st.pop("sunvol")
+    for comp, mats in st.get("cubes", []):  # Nebel-Würfel (MGE) zurück auf ihr Material
+        for i, m in enumerate(mats):
+            comp.set_material(i, m)
+    st["cubes"] = []
 
 
 def change_pp(pc, fill):
@@ -112,16 +129,68 @@ def apply_extras(w, pc, ex):
             s.weighted_blendables = unreal.WeightedBlendables(array=[unreal.WeightedBlendable(weight=1.0, object=rain_pp)])
         change_pp(pc, fill)
     fog = unreal.GameplayStatics.get_actor_of_class(w, unreal.ExponentialHeightFog)
-    if fog and ("vfog" in ex or "falloff" in ex):
+    if fog and st["fog"] is None:
+        st["fog"] = tuple(fog.component.get_editor_property(n) for n in
+                          ("enable_volumetric_fog", "volumetric_fog_extinction_scale", "fog_height_falloff",
+                           "volumetric_fog_scattering_distribution", "fog_inscattering_luminance", "volumetric_fog_emissive",
+                           "volumetric_fog_albedo"))
+    if ex.get("fp") is not None:  # Ich-Sicht an/aus (Fotos aus Spieler-Sicht ohne eigene Figur im Bild)
+        comps = {k.get_name(): k for k in pc.get_controlled_pawn().get_components_by_class(unreal.ActorComponent)}
+        comps["AshCameraMode"].call_method("SetFirstPerson", (bool(ex["fp"]), False))
+        print("ASH-LOOK Ich-Sicht", comps["AshCameraMode"].get_editor_property("bFirstPerson"))
+    if fog:
         c = fog.component
-        if st["fog"] is None:
-            st["fog"] = tuple(c.get_editor_property(n) for n in
-                              ("enable_volumetric_fog", "volumetric_fog_extinction_scale", "fog_height_falloff"))
         if "vfog" in ex:
             c.set_volumetric_fog(True)
             c.set_volumetric_fog_extinction_scale(float(ex["vfog"]))
         if "falloff" in ex:
             c.set_fog_height_falloff(float(ex["falloff"]))
+        if "fogcolor" in ex:  # Farbe des Fern-Nebels (über VolumetricFogDistance hinaus)
+            c.set_fog_inscattering_color(unreal.LinearColor(*ex["fogcolor"], 1.0))
+        if "valbedo" in ex:  # Farbe/Helligkeit, mit der der Volumennebel Licht zurückwirft (0–255)
+            c.set_volumetric_fog_albedo(unreal.Color(r=int(ex["valbedo"][0]), g=int(ex["valbedo"][1]), b=int(ex["valbedo"][2]), a=255))
+        if "vemissive" in ex:  # Eigenleuchten des Volumennebels: hellt ihn gleichmäßig auf (grau-weiß statt Sonnenfarbe)
+            c.set_volumetric_fog_emissive(unreal.LinearColor(*ex["vemissive"], 1.0))
+        if "sunvol" in ex:  # wie stark die Sonne den Volumennebel beleuchtet (weniger = Nebel grauer, vom Himmelslicht)
+            sun = unreal.GameplayStatics.get_actor_of_class(w, unreal.DirectionalLight)
+            if sun:
+                lc = sun.light_component
+                st.setdefault("sunvol", (lc, lc.get_editor_property("volumetric_scattering_intensity")))
+                lc.set_volumetric_scattering_intensity(float(ex["sunvol"]))
+        if "vscatter" in ex:  # Streuung nach vorn: Lichtschein um Sonne und Fackeln (0 gleichmäßig … 0,9 stark)
+            c.set_volumetric_fog_scattering_distribution(float(ex["vscatter"]))
+        if "fog2" in ex:  # zweite Nebelschicht: Bodennebel. above = Höhe über den Füßen (oder abs = feste Höhe) in cm
+            f2 = ex["fog2"]
+            feet = pc.get_controlled_pawn().get_actor_location().z - 90.0
+            z = float(f2["abs"]) if "abs" in f2 else feet + float(f2.get("above", 0.0))
+            c.set_second_fog_density(float(f2["density"]))
+            c.set_second_fog_height_falloff(float(f2["falloff"]))
+            c.set_second_fog_height_offset(z - fog.get_actor_location().z)
+    if "cubes" in ex:  # MGE-Nebelwürfel (MI_VolumeFogNoisy) im Tal: Dichte × Faktor
+        mi = unreal.load_asset("/Game/Vendor/MedievalGameEnvironment/Effects/VolumeFog/Materials/MI_VolumeFogNoisy")
+        n = 0
+        for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.StaticMeshActor):
+            comp = a.static_mesh_component
+            mats = comp.get_materials()
+            if mi in mats:
+                st.setdefault("cubes", []).append((comp, list(mats)))
+                mid = comp.create_dynamic_material_instance(mats.index(mi), mi)
+                for k, v in ex["cubes"].items():
+                    mid.set_scalar_parameter_value(k, float(v))
+                n += 1
+        print("ASH-LOOK Nebelwürfel geändert:", n)
+    if "ns_fog" in ex:  # Niagara-Nebel (z. B. ModularLostRuinKit NS_LocalFog) im Ring um die Figur
+        nf = ex["ns_fog"]
+        sysa = unreal.load_asset(nf.get("sys", "/Game/Vendor/ModularLostRuinKit/Effects/NS_LocalFog"))
+        base = pc.get_controlled_pawn().get_actor_location()
+        import math
+        for k in range(int(nf.get("count", 6))):
+            a = 2 * math.pi * k / int(nf.get("count", 6))
+            r = float(nf.get("radius", 1500.0))
+            loc = base + unreal.Vector(math.cos(a) * r, math.sin(a) * r, float(nf.get("z", -90.0)))
+            comp = unreal.NiagaraFunctionLibrary.spawn_system_at_location(
+                w, sysa, loc, unreal.Rotator(), unreal.Vector(*([float(nf.get("scale", 1.0))] * 3)), False)
+            st["added"].append(comp)
     if "min_ev" in ex or "max_ev" in ex:
         def fill(s):
             if "min_ev" in ex:
@@ -175,6 +244,14 @@ def step():
             for n in ("Density", "Bias", "Cloud 2 Density"):
                 vals[n] = round(unreal.MaterialLibrary.get_scalar_parameter_value(w, clouds, n), 3)
         print("ASH-LOOK probe", vals)
+    if sc.get("fogprobe", True):  # Bodennebel des Himmels-Treibers (Tools/add_fog.mjs)
+        drv = unreal.GameplayStatics.get_actor_of_class(w, unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshSkyDriver").generated_class())
+        fog = unreal.GameplayStatics.get_actor_of_class(w, unreal.ExponentialHeightFog)
+        if drv and fog:
+            sfd = fog.component.get_editor_property("second_fog_data")
+            print(f"ASH-LOOK nebel: Boden {drv.get_editor_property('GroundFogAmount'):.3f} Morgen {drv.get_editor_property('MorningAmount'):.2f} "
+                  f"Schwaden {drv.get_editor_property('WispAmount'):.2f}×{len(drv.get_editor_property('Wisps'))} | 2. Schicht {sfd.fog_density:.3f} "
+                  f"Abfall {sfd.fog_height_falloff:.2f} Höhe {fog.get_actor_location().z + sfd.fog_height_offset:.0f} | Tag {mgr.get_editor_property('DayCount')}")
     if sc.get("debug"):
         cams = pc.get_controlled_pawn().get_components_by_class(unreal.CameraComponent)
         print("ASH-LOOK debug cams", [(c.get_name(), c.is_active(), round(c.post_process_blend_weight, 2)) for c in cams],

@@ -1,3 +1,12 @@
 [
- {"name": "W1 Winter Kisten nach 160 s", "time": 12, "weather": "Rain", "season": 3, "yaw": 20, "pitch": -25, "wait": 160}
+ {"name": "Nebel 14 Uhr Westen", "time": 14, "weather": "Fog", "yaw": 180, "wait": 25, "extras": {"fp": true}},
+ {"name": "Nebel 14 Uhr Osten", "time": 14, "weather": "Fog", "yaw": 0, "wait": 6, "extras": {"fp": true}},
+ {"name": "Nebel 10 Uhr Westen", "time": 10, "weather": "Fog", "yaw": 180, "wait": 8, "extras": {"fp": true}},
+ {"name": "Nebel 18 Uhr Westen", "time": 18, "weather": "Fog", "yaw": 180, "wait": 8, "extras": {"fp": true}},
+ {"name": "Nebel Nacht 22 Uhr", "time": 22, "weather": "Fog", "yaw": 180, "wait": 8, "extras": {"fp": true}},
+ {"name": "Nebel Huegel beim Lager", "time": 14, "weather": "Fog", "pos": [13600, 25600, 2000], "yaw": 225, "pitch": -12, "wait": 10, "extras": {"fp": true}},
+ {"name": "klar Morgen 9:30 Westen", "time": 9.5, "weather": "Clear", "yaw": 180, "wait": 25, "extras": {"fp": true}},
+ {"name": "klar Morgen 9:30 Osten (Sonne)", "time": 9.5, "weather": "Clear", "yaw": 0, "wait": 6, "extras": {"fp": true}},
+ {"name": "klar Mittag 13 Uhr", "time": 13, "weather": "Clear", "yaw": 180, "wait": 8, "extras": {"fp": true}},
+ {"name": "Regen 14 Uhr", "time": 14, "weather": "Rain", "yaw": 180, "wait": 25, "extras": {"fp": true}}
 ]
