@@ -1,0 +1,70 @@
+{
+ "map": "/Game/Ash/World/Maps/L_AshValley",
+ "valley": true,
+ "ppv": {
+  "lx_high": 0.5,
+  "lx_shadow": 0.9
+ },
+ "pos": [
+  273,
+  2250,
+  175
+ ],
+ "yaw": 180,
+ "dvs": {
+  "SunIntensityMultiplier": 1200.0,
+  "MoonIntensityMultiplier": 60.0,
+  "StarsBrightness": 600.0,
+  "SunBloomStrength": 1.0
+ },
+ "exposure": {
+  "*": {
+   "ExposureCompensation": 0.0,
+   "LowPercent": 60.0,
+   "HighPercent": 97.0
+  },
+  "Sunrise": {
+   "MinEV100": 9.0,
+   "MaxEV100": 17.0,
+   "HistogramMinEV100": 2.0,
+   "HistogramMaxEV100": 20.0
+  },
+  "Noon": {
+   "MinEV100": 10.0,
+   "MaxEV100": 17.0,
+   "HistogramMinEV100": 2.0,
+   "HistogramMaxEV100": 20.0
+  },
+  "Sunset": {
+   "MinEV100": 8.0,
+   "MaxEV100": 17.0,
+   "HistogramMinEV100": 0.0,
+   "HistogramMaxEV100": 20.0
+  },
+  "Night": {
+   "MinEV100": 6.5,
+   "MaxEV100": 12.0,
+   "HistogramMinEV100": -2.0,
+   "HistogramMaxEV100": 16.0
+  }
+ },
+ "bloom": {
+  "*": {
+   "BloomIntensity": 0.5,
+   "BloomSizeScale": 4.0
+  }
+ },
+ "scenes": [
+  [
+   14,
+   0,
+   "14 MGE-Uhr bleibt"
+  ],
+  [
+   23,
+   30,
+   "2330 MGE-Uhr bleibt"
+  ]
+ ],
+ "keep_tod": true
+}

@@ -84,6 +84,7 @@ const LFV = { class: "/Script/Engine.LocalFogVolumeComponent" };
     ["MorningChance", "float", tune], ["MorningSeason", "float", { container: "ARRAY", category: "Ash|Tuning" }],
     ["FogScatter", "float", tune], ["MorningScatter", "float", tune],
     ["FogFollowSpeed", "float", tune], ["FogEyeHeight", "float", tune], ["VolumetricFogOn", "bool", tune],
+    ["VolFogClear", "float", tune], ["VolFogFull", "float", tune], ["VolFogNight", "float", tune],
     ["WispCount", "int", tune], ["WispDistance", "float", tune], ["WispScale", "float", tune], ["WispFlat", "float", tune],
     ["WispDensity", "float", tune], ["WispRecycle", "float", tune], ["WispDrift", { refPath: "/Script/CoreUObject.Vector" }, tune],
     ["GroundFogZ", "float"], ["GroundFogAmount", "float"], ["MorningAmount", "float"], ["WispAmount", "float"], ["FogInit", "bool"],
@@ -144,6 +145,14 @@ const LFV = { class: "/Script/Engine.LocalFogVolumeComponent" };
       (Rendering|VolumetricFog|SetVolumetricFog :self comp :bNewValue (or ${T("VolumetricFogOn")} (Class|ExponentialHeightFogComponent|GetVolumetricFog :self comp)))
       (Rendering|Components|ExponentialHeightFog|SetSecondFogDensity :self comp :Value ${V("GroundFogAmount")})
       (Rendering|Components|ExponentialHeightFog|SetSecondFogHeightFalloff :self comp :Value (Math|Float|Lerp :A ${T("MorningFogFalloff")} :B ${T("GroundFogFalloff")} :Alpha wf))
+      ; Volumennebel nur so dicht wie der Nebel gerade ist: bei klarem Wetter fast aus (sonst legt das helle DVS-Licht
+      ; einen milchigen Schleier ueber alles, Bilder dvs_echt_tal3), bei Nebel/Morgennebel voll
+      ; nachts schwaecher (S7even 02.10., n4: "Nachtnebel zu extrem, verwaschen" - die Fackel in der Hand leuchtet ihn sonst
+      ; orange aus): 19-21 Uhr abnehmend, bis 6 Uhr wieder zunehmend
+      (bind night (Math|Float|Max(Float) ${CLAMP01("(/ (- TimeOfDay 19.0) 2.0)")} ${CLAMP01("(/ (- 6.0 TimeOfDay) 1.5)")}))
+      (Rendering|VolumetricFog|SetVolumetricFogExtinctionScale :self comp
+        :NewValue (* (Math|Float|Lerp :A ${T("VolFogClear")} :B ${T("VolFogFull")} :Alpha (Math|Float|Max(Float) wf morning))
+                     (Math|Float|Lerp :A 1.0 :B ${T("VolFogNight")} :Alpha night)))
       (Rendering|VolumetricFog|SetVolumetricFogScatteringDistribution :self comp
         :NewValue (Math|Float|Lerp :A ${T("FogScatter")} :B ${T("MorningScatter")} :Alpha (* morning (- 1.0 wf))))
       (Utilities|IsValid pcm

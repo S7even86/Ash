@@ -11,8 +11,9 @@
 #   - Konsole (für Tests von Hand, im Fenster des Hosts): "ke * SetTimeOfDay 22" stellt die Uhr, "ke * SetWeatherIndex 2"
 #     das Wetter (0 klar, 1 Nebel, 2 Regen). Im Fenster des Mitspielers ändert sich nichts, dort erscheint der Hinweis
 #     "Nur im Fenster des Hosts" (steht auch im Log).
-#   - Sichtbares (BP_AshSkyDriver in der Karte): Sonne steht mittags hoch und hell, morgens flach, um Mitternacht steht
-#     der Mond (schwach); bei Nebel steigt die Nebeldichte – in jeder Welt (Host und Mitspieler).
+#   - Sichtbares (seit 02.10. DVS-Himmel BP_AshDVS, gesteuert von BP_AshSkyDriver_DVS): DVS folgt der Spieluhr, die Sonne
+#     steht mittags hoch und hell, morgens flach, um Mitternacht unter dem Horizont und der Mond scheint; bei Nebel steigt die Nebeldichte – in jeder
+#     Welt (Host und Mitspieler).
 #   - Speichern/Laden: SaveData_BPI in einen ESRPG-Spielstand, Uhr/Tag/Wetter verstellen, LoadData_BPI -> alte Werte.
 #     Der Manager hat eine feste negative SaveID (ESRPG zerstört Laufzeit-Actors mit SaveID >= 0 beim Laden und erzeugt
 #     sie neu). Play direkt in der Karte lädt und speichert nie – deshalb hier mit einem eigenen Spielstand-Objekt.
@@ -26,6 +27,7 @@ MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 GAMEMODE = "/Game/Ash/Core/BP_AshGameMode"
 GAMESTATE = "/Game/Ash/Core/BP_AshGameState"
 SESSION = "/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session"
+DVS = unreal.load_asset("/Game/Vendor/DynamicVolumetricSky/Blueprints/BP_DynamicVolumetricSky").generated_class()
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eal = unreal.EditorAssetLibrary
@@ -177,24 +179,33 @@ def skip(start, want_hours, day_plus):
 
 # Nach jedem Stellen der Uhr/des Wetters auf dem Host 2,5 s warten: der Manager meldet einmal je Sekunde an die Mitspieler
 def sky(w):
-    sun = unreal.GameplayStatics.get_actor_of_class(w, unreal.DirectionalLight)
+    """Himmel seit 02.10.: DVS (BP_AshDVS) – Uhr, Sonnenhöhe (0 = unter dem Horizont), Sonnen- und Mondlicht."""
+    d = unreal.GameplayStatics.get_actor_of_class(w, DVS)
     fog = unreal.GameplayStatics.get_actor_of_class(w, unreal.ExponentialHeightFog)
-    return {"pitch": sun.get_actor_rotation().pitch if sun else None, "light": sun.light_component.intensity if sun else None,
-            "fog": fog.component.fog_density if fog else None}
+    lights = {c.get_name(): c.intensity for c in d.get_components_by_class(unreal.DirectionalLightComponent)} if d else {}
+    return {"time": d.get_editor_property("CurrentTime") if d else None, "sun_h": d.get_editor_property("SunHeight") if d else None,
+            "sun": lights.get("Sun"), "moon": lights.get("Moon"), "fog": fog.component.fog_density if fog else None}
 
 
-def sky_check(name, hour, pitch, bright):
-    """Sonne/Mond-Stand zur Uhrzeit: pitch = Neigung des Lichts (−90 = senkrecht von oben), bright = Tageslicht?"""
+def sky_check(name, hour, sun_min, sun_max, bright):
+    """DVS folgt der Spieluhr; Sonnenhöhe zwischen sun_min und sun_max; bright = Sonne leuchtet (sonst Mondlicht)."""
     def f(_):
         for i, w in enumerate(worlds()):
             v = sky(w)
             print(f"ASH-WEATHERCHECK Himmel {name} Welt {i + 1}: {v}")
-            if v["pitch"] is None or abs(v["pitch"] - pitch) > 3.0:
-                err(f"Welt {i + 1} {name}: Licht-Neigung {v['pitch']}, erwartet {pitch}")
-            elif bright and v["light"] < 2.0:
-                err(f"Welt {i + 1} {name}: Licht {v['light']}, erwartet Tageslicht (über 2)")
-            elif not bright and not (0.0 < v["light"] < 1.0):
-                err(f"Welt {i + 1} {name}: Licht {v['light']}, erwartet Mondlicht (zwischen 0 und 1)")
+            if v["time"] is None:
+                err(f"Welt {i + 1} {name}: kein DVS-Himmel in der Karte")
+                continue
+            if abs(v["time"] - hour) > 0.1:
+                err(f"Welt {i + 1} {name}: DVS-Uhr {v['time']:.2f}, erwartet {hour}")
+            if not (sun_min <= v["sun_h"] <= sun_max):
+                err(f"Welt {i + 1} {name}: Sonnenhöhe {v['sun_h']:.2f}, erwartet {sun_min}–{sun_max}")
+            if bright and (v["sun"] or 0) < 1000:
+                err(f"Welt {i + 1} {name}: Sonne {v['sun']}, erwartet Tageslicht (über 1000 lx)")
+            # nachts: Sonne unter dem Horizont (Höhe 0; ihre Stärke blendet DVS weich aus – nach einem Zeitsprung dauert das)
+            # und Mondlicht vorhanden
+            if not bright and not (v["moon"] or 0) > 0.0:
+                err(f"Welt {i + 1} {name}: Mondlicht {v['moon']}, erwartet über 0")
         st["m"]["fog_" + name] = [sky(w)["fog"] for w in worlds()]
     return f
 
@@ -295,9 +306,9 @@ STEPS = [(12, classes), (12.5, set_time(10.0)), (15, snap("clock0")), (21, snap(
          (25.5, rain), (28, rain_check), (28.5, clear_check),
          (29, skip(23.0, 7.0, 1)), (29.5, skip(2.0, 4.0, 0)),
          (30, save_load), (30.2, save_level), (30.3, console), (30.45, console_check), (30.5, console_client), (31.5, console_client_check),
-         (30.5, set_time(12.0)), (33, sky_check("Mittag", 12.0, -90.0, True)),
-         (33.5, set_time(7.0)), (36, sky_check("Morgen", 7.0, -15.0, True)),
-         (36.5, set_time(0.0)), (39, sky_check("Mitternacht", 0.0, -90.0, False)),
+         (30.5, set_time(12.0)), (33, sky_check("Mittag", 12.0, 0.5, 1.0, True)),
+         (33.5, set_time(7.0)), (36, sky_check("Morgen", 7.0, 0.01, 0.4, True)),
+         (36.5, set_time(0.0)), (39, sky_check("Mitternacht", 0.0, 0.0, 0.0, False)),
          (39.5, set_time(12.0)), (39.6, fog_on), (48, fog_check),
          (48.5, None)]
 

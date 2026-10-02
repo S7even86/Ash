@@ -26,6 +26,9 @@ DEFAULTS = {
         "FogFollowSpeed": 0.5,         # wie schnell die Nebelschicht der Bodenhöhe unter der Kamera folgt
         "FogEyeHeight": 160.0,         # Kamera über dem Boden (cm)
         "VolumetricFogOn": True,       # Volumennebel immer an (Licht im Nebel); die Testkarte hatte ihn aus
+        "VolFogClear": 0.05,           # Volumennebel-Dichte bei klarem Wetter (02.10. DVS: sonst milchiger Schleier)
+        "VolFogFull": 1.0,             # … bei Nebel/Morgennebel
+        "VolFogNight": 0.15,           # nachts × 0,15 (Fackel leuchtet den Nebel sonst orange aus, Befund n4)
         # Nebelschwaden: Engine-Local-Fog-Volumes um die Kamera
         "WispCount": 10,
         "WispDistance": 2500.0,        # cm: Abstand der Bänke zur Kamera (40–100 %)

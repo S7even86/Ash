@@ -1,7 +1,7 @@
 // Wetter sichtbar machen (01.10.2026, Nacharbeit Paket 6): Niederschlag, Nässe und Schnee am Boden, Bildschirmtropfen,
 // dichtere Wolken bei Regen, Schnee statt Regen bei Kälte. Blueprint-Logik über Epics Unreal MCP (Blueprint-DSL).
 // Editor offen, kein Play. Aufruf (Git Bash): MSYS_NO_PATHCONV=1 node Tools/add_weather_fx.mjs
-// Reihenfolge: Tools/setup_weather_fx.py (Effekt-Assets) -> dieses Skript -> Tools/setup_weather_fx.py erneut
+// Reihenfolge: Tools/setup_weather_fx.py (Effekt-Assets) -> dieses Skript -> Tools/add_fog.mjs -> Tools/setup_weather_fx.py erneut
 //   (Standardwerte, Bildschirm-Tropfen-Bauteil, Speichern) -> Prüfung Tools/check_weather_fx.py.
 // Mehrfach ausführbar: Funktionen werden jedes Mal neu geschrieben.
 // Aufbau:
@@ -140,7 +140,9 @@ const VEC = (x, y, z) => `(Math|Vector|MakeVector :X ${x} :Y ${y} :Z ${z})`;
       (Niagara|SetNiagaraVariable(Vector3) :self ${V("RainFX")} :InVariableName "Velocity"
         :InValue (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (- 0.0 ${T("RainFallSpeed")})))
       (Niagara|SetNiagaraVariable(Float) :self ${V("SnowFX")} :InVariableName "SnowSpawnRate" :InValue ${V("SnowRate")})
-      (Class|PostProcessComponent|SetBlendWeight :self (Actor|GetComponentbyClass :ComponentClass "/Script/Engine.PostProcessComponent")
+      ; Bildschirmtropfen-Bauteil ueber seinen Tag (die DVS-Kindklasse hat weitere Nachbearbeitungs-Bauteile, 02.10.)
+      (Class|PostProcessComponent|SetBlendWeight
+        :self (Utilities|Array|Get(acopy) (Actor|GetComponentsbyTag :ComponentClass "/Script/Engine.PostProcessComponent" :Tag "AshScreenRain") 0)
         :BlendWeight ${V("ScreenWeight")}))
     (:"Is Not Valid")))`);
 
@@ -201,28 +203,7 @@ const VEC = (x, y, z) => `(Math|Vector|MakeVector :X ${x} :Y ${y} :Z ${z})`;
   (bind air (CallFunction|GetBaseTemperature))
   (return (and (> ${PRECIP} 0.0) (<= air ${T("SnowBelowCelsius")}))))`);
 
-  await writeFn(MANAGER, "UpdateVisuals", [["DeltaSeconds", "float"]], `(fn UpdateVisuals (DeltaSeconds)
-  ; Jeder Rechner, jedes Bild: Nebel, Bewoelkung, Regen und Schnee weich zum Wert des aktuellen Wetters ueberblenden und
-  ; dem Himmels-Treiber der Karte geben. Ohne Treiber in der Karte passiert nichts (naechstes Bild erneut suchen).
-  (bind air (CallFunction|GetBaseTemperature))
-  (bind snowing (CallFunction|IsSnowing))
-  (Variables|Default|SetFogBlend (Math|Interpolation|FInterpTo :Current (Variables|Default|GetFogBlend)
-    :Target ${lookup("WeatherStates", "WeatherState", "WeatherFogAdd")} :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
-  (Variables|Default|SetOvercastBlend (Math|Interpolation|FInterpTo :Current (Variables|Default|GetOvercastBlend)
-    :Target ${lookup("WeatherStates", "WeatherState", "WeatherOvercast")} :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
-  (Variables|Default|SetRainBlend (Math|Interpolation|FInterpTo :Current ${V("RainBlend")}
-    :Target (select snowing 0.0 ${PRECIP}) :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
-  (Variables|Default|SetSnowBlend (Math|Interpolation|FInterpTo :Current ${V("SnowBlend")}
-    :Target (select snowing ${PRECIP} 0.0) :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
-  (Utilities|IsValid (Variables|Default|GetSkyDriver)
-    (:"Is Valid"
-      (Class|BPAshSkyDriver|ApplySky :self (Variables|Default|GetSkyDriver) :TimeOfDay (Variables|Default|GetTimeOfDay)
-        :FogAdd (Variables|Default|GetFogBlend) :Overcast (Variables|Default|GetOvercastBlend))
-      (Class|BPAshSkyDriver|ApplyPrecipitation :self (Variables|Default|GetSkyDriver) :Rain ${V("RainBlend")} :Snow ${V("SnowBlend")}
-        :AirTemp air :DeltaSeconds DeltaSeconds))
-    (:"Is Not Valid"
-      (CallFunction|FindSkyDriver))))`);
-
+  // UpdateVisuals schreibt seit 02.10. Tools/add_fog.mjs (mit Bodennebel) – nach diesem Skript add_fog.mjs ausführen.
   await writeFn(MANAGER, "SetSeasonIndex", [["Index", "int"]], `(fn SetSeasonIndex (Index)
   ; Server: Jahreszeit nach Platz in der Liste (0 Fruehling, 1 Sommer, 2 Herbst, 3 Winter) - Test/Konsole: ke * SetSeasonIndex 3
   (if (Networking|HasAuthority)

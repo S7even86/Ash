@@ -130,6 +130,7 @@ s.weighted_blendables = unreal.WeightedBlendables(array=[unreal.WeightedBlendabl
 pp.set_editor_property("settings", s)
 pp.set_editor_property("unbound", True)
 pp.set_editor_property("blend_weight", 0.0)
+pp.set_editor_property("component_tags", ["AshScreenRain"])   # ApplyPrecipitation findet es über diesen Tag
 pp.set_editor_property("priority", 50.0)
 
 saved = []

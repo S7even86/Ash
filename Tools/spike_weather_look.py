@@ -17,10 +17,11 @@
 import json
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/World/Maps/L_AshValley"   # oder "map" in der ersten Szene (z. B. /Game/Ash/Dev/Maps/L_AshTests)
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 DVS = "/Game/Vendor/DynamicVolumetricSky/"
 SCENES = json.load(open("G:/Game/Tools/spike_weather_scenes.json", encoding="utf-8"))
+MAP = SCENES[0].get("map", MAP) if SCENES else MAP
 WAIT = 7.0  # s je Szene: Regen fällt, Belichtung passt sich an
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -76,6 +77,18 @@ def clear_extras(w, pc):
         c.set_volumetric_fog_emissive(st["fog"][5])
         c.set_volumetric_fog_albedo(st["fog"][6])
         c.set_second_fog_density(0.0)
+    for lc, v in st.pop("torch", []):
+        lc.set_volumetric_scattering_intensity(v)
+    if fog and st["fog"] and len(st["fog"]) > 7:
+        fog.component.set_volumetric_fog_start_distance(st["fog"][7])
+    if st.get("skylum"):
+        st["skylum"][0].set_sky_luminance_factor(st["skylum"][1])
+        st.pop("skylum")
+    if st.get("lx"):
+        s2 = st["lx"][0].settings
+        s2.local_exposure_highlight_contrast_scale = st["lx"][1]
+        st["lx"][0].settings = s2
+        st.pop("lx")
     if st.get("sunvol"):
         st["sunvol"][0].set_volumetric_scattering_intensity(st["sunvol"][1])
         st.pop("sunvol")
@@ -133,7 +146,7 @@ def apply_extras(w, pc, ex):
         st["fog"] = tuple(fog.component.get_editor_property(n) for n in
                           ("enable_volumetric_fog", "volumetric_fog_extinction_scale", "fog_height_falloff",
                            "volumetric_fog_scattering_distribution", "fog_inscattering_luminance", "volumetric_fog_emissive",
-                           "volumetric_fog_albedo"))
+                           "volumetric_fog_albedo", "volumetric_fog_start_distance"))
     if ex.get("fp") is not None:  # Ich-Sicht an/aus (Fotos aus Spieler-Sicht ohne eigene Figur im Bild)
         comps = {k.get_name(): k for k in pc.get_controlled_pawn().get_components_by_class(unreal.ActorComponent)}
         comps["AshCameraMode"].call_method("SetFirstPerson", (bool(ex["fp"]), False))
@@ -157,6 +170,14 @@ def apply_extras(w, pc, ex):
                 lc = sun.light_component
                 st.setdefault("sunvol", (lc, lc.get_editor_property("volumetric_scattering_intensity")))
                 lc.set_volumetric_scattering_intensity(float(ex["sunvol"]))
+        if "vstart" in ex:  # Volumennebel erst ab dieser Entfernung (cm) – gegen den Schein der Fackel direkt vor der Kamera
+            c.set_volumetric_fog_start_distance(float(ex["vstart"]))
+        if "torchvol" in ex:  # Lichter an Gegenständen der Figur (Fackel in der Hand): Stärke im Volumennebel
+            for a in pc.get_controlled_pawn().get_attached_actors():
+                for lc in a.get_components_by_class(unreal.LightComponent):
+                    st.setdefault("torch", []).append((lc, lc.get_editor_property("volumetric_scattering_intensity")))
+                    lc.set_volumetric_scattering_intensity(float(ex["torchvol"]))
+            print("ASH-LOOK Fackel-Lichter:", len(st.get("torch", [])))
         if "vscatter" in ex:  # Streuung nach vorn: Lichtschein um Sonne und Fackeln (0 gleichmäßig … 0,9 stark)
             c.set_volumetric_fog_scattering_distribution(float(ex["vscatter"]))
         if "fog2" in ex:  # zweite Nebelschicht: Bodennebel. above = Höhe über den Füßen (oder abs = feste Höhe) in cm
@@ -166,6 +187,19 @@ def apply_extras(w, pc, ex):
             c.set_second_fog_density(float(f2["density"]))
             c.set_second_fog_height_falloff(float(f2["falloff"]))
             c.set_second_fog_height_offset(z - fog.get_actor_location().z)
+    if "skylum" in ex:  # DVS: Helligkeit des Himmels (SkyAtmosphere) relativ zur Sonne
+        dvs = unreal.GameplayStatics.get_actor_of_class(w, unreal.load_asset("/Game/Vendor/DynamicVolumetricSky/Blueprints/BP_DynamicVolumetricSky").generated_class())
+        sa = dvs.get_component_by_class(unreal.SkyAtmosphereComponent)
+        st.setdefault("skylum", (sa, sa.get_editor_property("sky_luminance_factor")))
+        sa.set_sky_luminance_factor(unreal.LinearColor(*([float(ex["skylum"])] * 3), 1.0))
+    if "lx" in ex:  # Local Exposure (helle Bereiche) am Bauteil LocalExposure des Himmels-Treibers
+        drv = unreal.GameplayStatics.get_actor_of_class(w, unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshSkyDriver").generated_class())
+        for pp in drv.get_components_by_class(unreal.PostProcessComponent):
+            if pp.get_name().startswith("LocalExposure"):
+                s2 = pp.settings
+                st.setdefault("lx", (pp, s2.local_exposure_highlight_contrast_scale))
+                s2.local_exposure_highlight_contrast_scale = float(ex["lx"])
+                pp.settings = s2
     if "cubes" in ex:  # MGE-Nebelwürfel (MI_VolumeFogNoisy) im Tal: Dichte × Faktor
         mi = unreal.load_asset("/Game/Vendor/MedievalGameEnvironment/Effects/VolumeFog/Materials/MI_VolumeFogNoisy")
         n = 0
@@ -252,6 +286,11 @@ def step():
             print(f"ASH-LOOK nebel: Boden {drv.get_editor_property('GroundFogAmount'):.3f} Morgen {drv.get_editor_property('MorningAmount'):.2f} "
                   f"Schwaden {drv.get_editor_property('WispAmount'):.2f}×{len(drv.get_editor_property('Wisps'))} | 2. Schicht {sfd.fog_density:.3f} "
                   f"Abfall {sfd.fog_height_falloff:.2f} Höhe {fog.get_actor_location().z + sfd.fog_height_offset:.0f} | Tag {mgr.get_editor_property('DayCount')}")
+            c = fog.component
+            g = lambda n: c.get_editor_property(n)
+            print(f"ASH-LOOK nebel2: Dichte {g('fog_density'):.4f} Abfall {g('fog_height_falloff'):.3f} Vol {g('enable_volumetric_fog')} Ext {g('volumetric_fog_extinction_scale'):.2f} "
+                  f"Albedo {g('volumetric_fog_albedo').export_text()} Farbe {g('fog_inscattering_luminance').export_text()} Dir {g('directional_inscattering_luminance').export_text()} "
+                  f"MaxDeck {g('fog_max_opacity'):.2f} Start {g('start_distance'):.0f} Streu {g('volumetric_fog_scattering_distribution'):.2f}")
     if sc.get("debug"):
         cams = pc.get_controlled_pawn().get_components_by_class(unreal.CameraComponent)
         print("ASH-LOOK debug cams", [(c.get_name(), c.is_active(), round(c.post_process_blend_weight, 2)) for c in cams],

@@ -1,16 +1,18 @@
-# Prüfung Paket 6 im Tal (L_AshValley): die Spieluhr des Wettermanagers steuert die MGE-Tageszeit.
+# Prüfung Paket 6 im Tal (L_AshValley): die Spieluhr des Wettermanagers steuert den Himmel (seit 02.10. DVS, BP_AshDVS) und
+# weiter die MGE-Tageszeit (nur noch für die Tag-/Nacht-Geräusche des Tals; ihr Licht ist ausgeblendet).
 # Aufruf: Tools/run_check.sh Tools/check_valley_sky.py ASH-VALLEYCHECK   (Editor offen; lädt das Tal, startet Play)
 # Geprüft wird in jeder Welt (Host und Mitspieler):
-#   - Wettermanager, Himmels-Treiber BP_AshSkyDriver_MGE und MGE BP_TimeOfDay sind da.
-#   - Die MGE-Uhr folgt der Spieluhr (mittags 12, nachts 0) und läuft nicht mehr selbst.
-#   - Die Sonne steht mittags anders als um Mitternacht, nachts ist das Richtungslicht dunkler.
-#   - Nebel-Wetter erhöht die Nebeldichte gegenüber klarem Wetter zur selben Uhrzeit.
+#   - Wettermanager, Himmels-Treiber BP_AshSkyDriver_DVS, DVS-Himmel und MGE BP_TimeOfDay sind da.
+#   - DVS-Uhr und MGE-Uhr folgen der Spieluhr (mittags 12, nachts 0) und laufen nicht selbst.
+#   - DVS: Sonne mittags über dem Horizont, um Mitternacht darunter; Mondlicht nachts.
+#   - Nebel-Wetter erhöht die Nebeldichte (des Nebels, den DVS benutzt) gegenüber klarem Wetter zur selben Uhrzeit.
 # Der Test speichert nichts.
 import unreal
 
 MAP = "/Game/Ash/World/Maps/L_AshValley"
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
-DRIVER = "/Game/Ash/Systems/Weather/BP_AshSkyDriver_MGE"
+DRIVER = "/Game/Ash/Systems/Weather/BP_AshSkyDriver_DVS"
+DVS = "/Game/Vendor/DynamicVolumetricSky/Blueprints/BP_DynamicVolumetricSky"
 TOD = "/Game/Vendor/MedievalGameEnvironment/Blueprints/BP_TimeOfDay"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -24,6 +26,7 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
 mgr_cls = unreal.load_asset(MANAGER).generated_class()
 drv_cls = unreal.load_asset(DRIVER).generated_class()
 tod_cls = unreal.load_asset(TOD).generated_class()
+dvs_cls = unreal.load_asset(DVS).generated_class()
 st = {"t": 0.0, "step": 0, "errs": [], "m": {}}
 
 
@@ -53,16 +56,17 @@ def host():
 
 def read(w):
     tod = one(w, tod_cls)
-    sun = unreal.GameplayStatics.get_actor_of_class(w, unreal.DirectionalLight)
-    fog = unreal.GameplayStatics.get_actor_of_class(w, unreal.ExponentialHeightFog)
-    rot = sun.get_actor_rotation()
-    return {"mge": tod.get_editor_property("Time"), "pitch": round(rot.pitch, 1), "yaw": round(rot.yaw, 1),
-            "light": round(sun.light_component.intensity, 2), "fog": round(fog.component.fog_density, 4)}
+    d = one(w, dvs_cls)
+    fog = d.get_editor_property("CustomHeightFog")
+    lights = {c.get_name(): c.intensity for c in d.get_components_by_class(unreal.DirectionalLightComponent)}
+    return {"mge": tod.get_editor_property("Time"), "dvs": d.get_editor_property("CurrentTime"),
+            "sun_h": round(d.get_editor_property("SunHeight"), 3), "moon": round(lights.get("Moon", 0.0), 2),
+            "fog": round(fog.component.fog_density, 4)}
 
 
 def start(_):
     for i, w in enumerate(worlds()):
-        missing = [n for n, c in (("Wettermanager", mgr_cls), ("BP_AshSkyDriver_MGE", drv_cls), ("BP_TimeOfDay", tod_cls)) if not one(w, c)]
+        missing = [n for n, c in (("Wettermanager", mgr_cls), ("BP_AshSkyDriver_DVS", drv_cls), ("DVS-Himmel", dvs_cls), ("BP_TimeOfDay", tod_cls)) if not one(w, c)]
         if missing:
             err(f"Welt {i + 1}: es fehlt {missing}")
     if st["errs"]:
@@ -95,10 +99,12 @@ def verdict_data(_):
         # 6 s Spieluhr = +0,06 h (40-Minuten-Tag); liefe MGE zusätzlich selbst (0,0167 h/s), wären es +0,16 h
         if abs((late[i]["mge"] - noon[i]["mge"]) - 0.06) > 0.02:
             err(f"Welt {i + 1}: MGE-Uhr lief in 6 s von {noon[i]['mge']:.3f} auf {late[i]['mge']:.3f} – erwartet +0,06 h (nur die Spieluhr)")
-        if abs(noon[i]["pitch"] - night[i]["pitch"]) < 5.0 and abs(noon[i]["yaw"] - night[i]["yaw"]) < 5.0:
-            err(f"Welt {i + 1}: Sonne steht mittags und um Mitternacht gleich ({noon[i]['pitch']}/{noon[i]['yaw']})")
-        if not night[i]["light"] < noon[i]["light"]:
-            err(f"Welt {i + 1}: Licht nachts {night[i]['light']}, mittags {noon[i]['light']}; erwartet nachts dunkler")
+        if abs(noon[i]["dvs"] - 12.0) > 0.1 or abs(night[i]["dvs"] - 0.0) > 0.1:
+            err(f"Welt {i + 1}: DVS-Uhr mittags {noon[i]['dvs']:.2f}, nachts {night[i]['dvs']:.2f}; erwartet 12 und 0")
+        if not noon[i]["sun_h"] > 0.5 or night[i]["sun_h"] > 0.0:
+            err(f"Welt {i + 1}: Sonnenhöhe mittags {noon[i]['sun_h']}, nachts {night[i]['sun_h']}; erwartet über 0,5 und 0")
+        if not night[i]["moon"] > 0.0:
+            err(f"Welt {i + 1}: kein Mondlicht um Mitternacht ({night[i]['moon']})")
         if not foggy[i]["fog"] > noon[i]["fog"] + 0.02:
             err(f"Welt {i + 1}: Nebeldichte im Nebel {foggy[i]['fog']}, klar {noon[i]['fog']}; erwartet mindestens +0.02")
     host().call_method("SetWeather", (tag("Ash.Weather.Clear"),))
