@@ -52,21 +52,21 @@ die Spalte „Antwort“ eintragen. Danach: Spezifikation (Spec v2 §Wetter) und
 
 | Nr. | Frage | Auswahl | Antwort |
 |---|---|---|---|
-| D1 | Regen-Spritzer am Boden: wie wichtig? | ⭐ gemeinsam im Niagara-Editor fertig machen (ca. 20 Min., du schaust zu) · später · weglassen | |
-| D2 | Pfützen: nur glänzender nasser Boden wie heute oder echte Pfützen in Mulden? | ⭐ wie heute · echte Pfützen (mehr Aufwand) | |
-| D3 | Schnee: liegt er mit Höhe (Fußspuren) oder nur als weiße Schicht wie heute? | ⭐ Schicht wie heute im Slice · Höhe + Spuren P1 | |
-| D4 | Wetter-Geräusche: Regen auf Dach anders als im Freien, Wind, Donner mit Verzögerung? | ⭐ ja · nur ein Regen-Geräusch | |
-| D5 | Regen auf der Kamera (Bildschirmtropfen): behalten, schwächer, abschaltbar? | ⭐ behalten + Grafik-Einstellung „aus“ · weg | |
+| D1 | Regen-Spritzer am Boden: wie wichtig? | ⭐ gemeinsam im Niagara-Editor fertig machen (ca. 20 Min., du schaust zu) · später · weglassen | **gemeinsam im Niagara-Editor fertig machen** |
+| D2 | Pfützen: nur glänzender nasser Boden wie heute oder echte Pfützen in Mulden? | ⭐ wie heute · echte Pfützen (mehr Aufwand) | **wie heute** |
+| D3 | Schnee: liegt er mit Höhe (Fußspuren) oder nur als weiße Schicht wie heute? | ⭐ Schicht wie heute im Slice · Höhe + Spuren P1 | **Schicht wie heute**, Höhe + Spuren P1 |
+| D4 | Wetter-Geräusche: Regen auf Dach anders als im Freien, Wind, Donner mit Verzögerung? | ⭐ ja · nur ein Regen-Geräusch | **ausführlich** (Regen unter Dach anders, Wind nach Stärke, Donner verzögert) |
+| D5 | Regen auf der Kamera (Bildschirmtropfen): behalten, schwächer, abschaltbar? | ⭐ behalten + Grafik-Einstellung „aus“ · weg | **behalten + Grafik-Einstellung „Bildschirmtropfen: Aus/An“** |
 
 ## Block E – Steuerung, Anzeige, Einstellungen
 
 | Nr. | Frage | Auswahl | Antwort |
 |---|---|---|---|
-| E1 | Wettervorhersage im Spiel? | ⭐ indirekt (Himmel zieht zu, Wind frischt auf, Wirt erzählt) · Anzeige im Menü · keine | |
-| E2 | Anzeige oben rechts („Tag 1, 12:07 – Regen“): so lassen, nur Symbol, oder ganz weg (nur sehen)? | ⭐ Symbol + Temperatur, Text weg · so lassen · ganz weg | |
-| E3 | Darf Schlafen das Wetter beeinflussen (am Morgen neues Wetter)? | ⭐ ja, neuer Wurf beim Aufwachen · nein | |
-| E4 | Grafik-Einstellungen fürs Wetter (Regen-Dichte, Volumen-Nebel, Wolken-Qualität)? | ⭐ eine Stufe „Wetter-Effekte: niedrig/hoch“ · einzeln | |
-| E5 | Admin/Host-Befehle für Wetter auch im fertigen Spiel (Server-Einstellung „kein Regen“, „immer Tag“)? | ⭐ ja, Host-Optionen · nein | |
+| E1 | Wettervorhersage im Spiel? | ⭐ indirekt (Himmel zieht zu, Wind frischt auf, Wirt erzählt) · Anzeige im Menü · keine | **indirekt** (Himmel, Wind, Wirt, Tiere) |
+| E2 | Anzeige oben rechts („Tag 1, 12:07 – Regen“): so lassen, nur Symbol, oder ganz weg (nur sehen)? | ⭐ Symbol + Temperatur, Text weg · so lassen · ganz weg | **Ziel: Symbol + gefühlte Temperatur**; bis zum Slice-Ende zusätzlich die volle Anzeige wie heute (zum Testen) |
+| E3 | Darf Schlafen das Wetter beeinflussen (am Morgen neues Wetter)? | ⭐ ja, neuer Wurf beim Aufwachen · nein | **ja, beim Aufwachen neu bestimmen** (Abfolge + Tageszeit) |
+| E4 | Grafik-Einstellungen fürs Wetter (Regen-Dichte, Volumen-Nebel, Wolken-Qualität)? | ⭐ eine Stufe „Wetter-Effekte: niedrig/hoch“ · einzeln | **eine Stufe „Wetter-Effekte: niedrig/hoch“** + Einzelschalter Lumen, Bildschirmtropfen |
+| E5 | Admin/Host-Befehle für Wetter auch im fertigen Spiel (Server-Einstellung „kein Regen“, „immer Tag“)? | ⭐ ja, Host-Optionen · nein | **ja, Host-Optionen** beim Erstellen der Welt (Wetter-Häufigkeit, Sturm an/aus, Tageslänge) |
 
 ## Block F – Reihenfolge
 
