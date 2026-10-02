@@ -116,6 +116,7 @@ Aufruf: `Tools/run_check.sh <Skript> <Kennung>` (Editor offen, 2 Fenster).
 | `Tools/check_weather.py` / `check_valley_sky.py` (02.10. auf DVS umgestellt) | DVS-Uhr = Spieluhr (Host und Mitspieler), Sonne mittags hoch / morgens flach / nachts unter dem Horizont, Mondlicht nachts | PASSED |
 | `Tools/check_fog.py` (02.10.) | Volumennebel an; klar = kein Bodennebel; Nebel = Bodennebel am Boden unter der Kamera + 10 Schwaden; Morgennebel nach Tag/Uhr/Jahreszeit; kein Morgennebel bei Regen – Host und Mitspieler | PASSED |
 | `Tools/check_lumen_option.py` (02.10.) | Grafikmenü-Zeile „Lumen-Beleuchtung“ im Pausenmenü; Aus/An schaltet Lumen-Beleuchtung und -Spiegelungen, wird gemerkt und beim nächsten Start wieder angewendet | PASSED |
+| `Tools/check_camp_fire.py` (02.10.) | Banditenlager: ein Dauerfeuer statt Modell + Effekt; brennt (Host und Mitspieler), Craften an, kein Holzverbrauch in 30 s, Regen löscht es nicht, wärmt (18 statt 2), hineinlaufen 10 Leben/s | PASSED |
 | `Tools/check_weather_fx.py` (01.10.) | Regen/Schnee-Stärke, Spawnraten an der Kamera, Nässe = MPC, Bildschirmtropfen, Dach schaltet ab (nur für den Spieler darunter), Winter → Schnee + Schneedecke + „Schnee“, Sommer → Schmelzen, Konsole `SetSeasonIndex` | PASSED |
 
 Nicht automatisch geprüft: Aufstehen im Fenster des Mitspielers, Kleidung (Isolation), Laden über das Hauptmenü, abgemeldeter Mitspieler (s8), Optik.

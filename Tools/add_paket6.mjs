@@ -864,6 +864,8 @@ const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
 }
 
 // ---------- 6) Regen löscht Lagerfeuer ----------
+// ACHTUNG: Tools/add_camp_fire.mjs schreibt ExtinguishFireIfOpen mit Ausnahme für Dauerfeuer (Tag AshDauerfeuer) neu –
+// nach einem erneuten Lauf dieses Skripts add_camp_fire.mjs wieder ausführen.
 // Server, alle 10 s: bei Regen geht jedes brennende ESRPG-Lagerfeuer ohne Dach aus (TryTurnOff_BPI wie der Aus-Knopf).
 // Der Brennstoff des laufenden Durchgangs ist dann verbraucht; zündet man es im Regen neu an, brennt es bis zur
 // nächsten Prüfung.
