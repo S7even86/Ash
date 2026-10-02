@@ -767,6 +767,8 @@ const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
         (:CastFailed)))
     (:"Is Not Valid")))`);
 
+  // SkipNight wird seit 02.10. von Tools/add_sleep_fade.mjs mit Übergang (Abblende, Text) geschrieben – nach diesem Skript
+  // add_sleep_fade.mjs erneut ausführen.
   await writeFn(GAMESTATE, "SkipNight", [], `(fn SkipNight ()
   ; alle schlafen: wenn es Abend/Nacht ist, Uhr auf den Morgen und alle erholt wecken
   (bind manager (Class|BFLAshWorld|GetWeatherManager))
