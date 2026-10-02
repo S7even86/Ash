@@ -1,8 +1,5 @@
 [
- {"map": "/Game/Ash/Dev/Maps/L_AshTests", "name": "Testkarte 14 Uhr klar", "time": 14, "weather": "Clear", "pos": [900, -250, 100], "yaw": 8, "pitch": 5, "wait": 25, "extras": {"fp": true}},
- {"name": "Testkarte 14 Uhr Regen", "time": 14, "weather": "Rain", "pos": [900, -250, 100], "yaw": 8, "pitch": 10, "wait": 30, "extras": {"fp": true}},
- {"name": "Testkarte 19 Uhr", "time": 19, "weather": "Clear", "pos": [900, -250, 100], "yaw": 8, "pitch": 10, "wait": 25, "extras": {"fp": true}},
- {"name": "Testkarte 23 Uhr Mond", "time": 23, "weather": "Clear", "pos": [900, -250, 100], "yaw": 8, "pitch": 20, "wait": 12, "extras": {"fp": true}},
- {"name": "Testkarte 23 Uhr Nebel", "time": 23, "weather": "Fog", "pos": [900, -250, 100], "yaw": 190, "pitch": -5, "wait": 25, "extras": {"fp": true}},
- {"name": "Testkarte 8 Uhr Morgen", "time": 8, "weather": "Clear", "pos": [900, -250, 100], "yaw": 8, "pitch": 5, "wait": 20, "extras": {"fp": true}}
+ {"map": "/Game/Ash/Dev/Maps/L_AshTests", "name": "Testkarte 23 Uhr neu", "time": 23, "weather": "Clear", "pos": [900, -250, 100], "yaw": 8, "pitch": 15, "wait": 25, "extras": {"fp": true}},
+ {"name": "Testkarte 14 Uhr neu", "time": 14, "weather": "Clear", "pos": [900, -250, 100], "yaw": 8, "pitch": 5, "wait": 25, "extras": {"fp": true}},
+ {"name": "Testkarte 20 Uhr neu", "time": 20, "weather": "Clear", "pos": [900, -250, 100], "yaw": 8, "pitch": 10, "wait": 25, "extras": {"fp": true}}
 ]

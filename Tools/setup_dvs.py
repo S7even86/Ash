@@ -35,10 +35,14 @@ VALUES = {
     "DynamicWeather": False,         # Wetter kommt vom Wettermanager
     "AutoAddOcclusion": False,       # DVS-Innenraum-Erkennung: wirft mit unserer Figur Fehler (GetPlayerCharacter)
     "SunIntensityMultiplier": 1200.0,
-    "MoonIntensityMultiplier": 60.0,
+    "MoonIntensityMultiplier": 15.0,   # 60 sah nachts wie Tag aus (S7even 02.10.)
     "StarsBrightness": 600.0,
     "SunBloomStrength": 1.0,
     "EnableVolumetricFog": True,     # Licht im Nebel (Tools/add_fog.mjs stellt den Nebel selbst)
+    # wie das Projekt (r.DynamicGlobalIlluminationMethod 0, r.ReflectionMethod 2, keine Distance Fields): DVS stellt sonst
+    # Lumen ein → rote Meldung "Lumen is enabled, but has no ray tracing data" (S7even 02.10.)
+    "GlobalIlluminationMethod": unreal.DynamicGlobalIlluminationMethod.NONE,
+    "ReflectionMethod": unreal.ReflectionMethod.SCREEN_SPACE,
 }
 for k, v in VALUES.items():
     cdo.set_editor_property(k, v)
@@ -49,7 +53,7 @@ STRUCTS = {
         "Sunrise": {"MinEV100": 9.0, "MaxEV100": 17.0, "HistogramMinEV100": 2.0, "HistogramMaxEV100": 20.0, "ExposureCompensation": -1.0},
         "Noon": {"MinEV100": 10.0, "MaxEV100": 17.0, "HistogramMinEV100": 2.0, "HistogramMaxEV100": 20.0, "ExposureCompensation": -1.5},
         "Sunset": {"MinEV100": 8.0, "MaxEV100": 17.0, "HistogramMinEV100": 0.0, "HistogramMaxEV100": 20.0, "ExposureCompensation": -0.5},
-        "Night": {"MinEV100": 6.5, "MaxEV100": 12.0, "HistogramMinEV100": -2.0, "HistogramMaxEV100": 16.0},
+        "Night": {"MinEV100": 6.0, "MaxEV100": 12.0, "HistogramMinEV100": -2.0, "HistogramMaxEV100": 16.0},   # mit Mond ×15: dunkel, Umrisse sichtbar (Bild nacht_varianten)
     },
     "BloomPerPeriod": {"*": {"BloomIntensity": 0.5, "BloomSizeScale": 4.0}},
 }

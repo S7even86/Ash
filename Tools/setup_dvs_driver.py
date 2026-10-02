@@ -24,7 +24,7 @@ cdo = unreal.get_default_object(bp.generated_class())
 
 DEFAULTS = {
     "SunMultiplier": 1200.0,          # DVS-Sonne × (Tal-Lichter sind für ~12 000 lx gebaut), siehe Tools/setup_dvs.py
-    "MoonMultiplier": 60.0,
+    "MoonMultiplier": 15.0,           # 60 sah nachts wie Tag aus (S7even 02.10., Bild nacht_varianten)
     "SkyLightMultiplier": 1.0,
     "OvercastDVSSunLoss": 0.85,       # volle Bewölkung: Sonne/Mond × 0,15 (Regen 0,8: × 0,32)
     "OvercastDVSSkyLoss": 0.5,        # … Himmelslicht × 0,5
