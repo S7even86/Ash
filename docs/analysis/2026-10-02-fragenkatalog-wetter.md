@@ -19,11 +19,11 @@ die Spalte „Antwort“ eintragen. Danach: Spezifikation (Spec v2 §Wetter) und
 
 | Nr. | Frage | Auswahl (⭐ = meine Empfehlung) | Antwort |
 |---|---|---|---|
-| A1 | Welche Wetterarten soll der Slice haben? | ⭐ klar, bewölkt, Nebel, Regen, Sturm (Gewitter erst P1) · nur die heutigen drei · alles inkl. Gewitter, Hagel, Schneesturm | |
-| A2 | Soll es Abstufungen geben (Nieselregen / Regen / Starkregen)? | ⭐ ja, Stärke 0–1 innerhalb eines Wetters · nein, ein Regen | |
-| A3 | Gewitter: nur Optik und Ton oder auch Gefahr (Blitzeinschlag in Bäume/Spieler im Freien, Brand)? | ⭐ Optik + Ton, Gefahr später · mit Gefahr | |
-| A4 | Sturm: was soll er bewirken? (mehrfach) | ⭐ Bäume/Gras biegen sich stärker, schräger Regen, Feuer gehen schneller aus, lauter · Pfeile werden abgelenkt · Bauteile nehmen Schaden · langsameres Gehen gegen den Wind | |
-| A5 | Wind allgemein: feste Windrichtung pro Wetter oder wechselnd? Soll man sie sehen (Fahnen, Rauch)? | ⭐ wechselnd, sichtbar an Gras/Bäumen/Rauch/Fahne · fest | |
+| A1 | Welche Wetterarten soll der Slice haben? | ⭐ klar, bewölkt, Nebel, Regen, Sturm (Gewitter erst P1) · nur die heutigen drei · alles inkl. Gewitter, Hagel, Schneesturm | **klar, bewölkt, Nebel, Regen, Sturm; Gewitter P1** (03.10.) |
+| A2 | Soll es Abstufungen geben (Nieselregen / Regen / Starkregen)? | ⭐ ja, Stärke 0–1 innerhalb eines Wetters · nein, ein Regen | **ja, Stärke 0–1** (wirkt auf Kälte, Nässe, Sicht) |
+| A3 | Gewitter: nur Optik und Ton oder auch Gefahr (Blitzeinschlag in Bäume/Spieler im Freien, Brand)? | ⭐ Optik + Ton, Gefahr später · mit Gefahr | **Optik + Ton** (Blitz, Himmel hell, Donner verzögert), Gefahr evtl. später |
+| A4 | Sturm: was soll er bewirken? (mehrfach) | ⭐ Bäume/Gras biegen sich stärker, schräger Regen, Feuer gehen schneller aus, lauter · Pfeile werden abgelenkt · Bauteile nehmen Schaden · langsameres Gehen gegen den Wind | **nur Optik + Feuer:** Bäume/Gras biegen sich stark, schräger Regen, lauter Wind, Feuer im Freien gehen schneller aus |
+| A5 | Wind allgemein: feste Windrichtung pro Wetter oder wechselnd? Soll man sie sehen (Fahnen, Rauch)? | ⭐ wechselnd, sichtbar an Gras/Bäumen/Rauch/Fahne · fest | **feste Richtung**, nur die Stärke wechselt |
 
 ## Block B – Wann kommt welches Wetter?
 
