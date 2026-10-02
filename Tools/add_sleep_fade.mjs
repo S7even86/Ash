@@ -100,7 +100,8 @@ await writeFn(FADE, "UpdateFade", [], `(fn UpdateFade ()
           (bind total (+ (+ ${MGR("GetSleepFadeIn")} ${MGR("GetSleepFadeHold")}) ${MGR("GetSleepFadeOut")}))
           (bind up ${C01(`(/ t (Math|Float|Max(Float) ${MGR("GetSleepFadeIn")} 0.01))`)})
           (bind down ${C01(`(/ (- total t) (Math|Float|Max(Float) ${MGR("GetSleepFadeOut")} 0.01))`)})
-          (Widget|SetRenderOpacity :self self :InOpacity (Math|Float|Min(Float) up down)))
+          ; SleepFadeStart 0 = noch nie geschlafen (sonst zeigte jedes Einloggen die Abblende, Befund 03.10.)
+          (Widget|SetRenderOpacity :self self :InOpacity (* (Math|Float|Min(Float) up down) (select (> ${MGR("GetSleepFadeStart")} 0.0) 1.0 0.0))))
         (:"Is Not Valid")))
     (:"Is Not Valid"
       (Widget|SetRenderOpacity :self self :InOpacity 0.0))))`);
