@@ -9,7 +9,7 @@
 #                         Regen löscht es nicht (Tag, Tools/add_camp_fire.mjs).
 #   Lager_Feuer_Schaden   BP_AshFireDamageZone (/Game/Ash/Systems/Survival, Kind von ESRPG BP_DamageZone_Sphere – dessen
 #                         Werte sind am platzierten Actor nicht änderbar) am Feuer: 10 Leben/s Feuerschaden, nur Spieler
-#                         (Banditen-KI soll sich nicht selbst verbrennen – Paket 7), Radius 70 cm.
+#                         (Banditen-KI soll sich nicht selbst verbrennen – Paket 7), Radius 65 cm (Variable SphereRadius).
 # Ablauf: MSYS_NO_PATHCONV=1 node Tools/add_camp_fire.mjs (Regen-Ausnahme), dann
 #         Tools/ue_remote.py G:/Game/Tools/place_camp_fire.py --timeout 300   (Editor offen, kein Play)
 import unreal
@@ -41,7 +41,11 @@ zone_bp = unreal.load_asset(ZONE)
 zone_cls = zone_bp.generated_class()
 zcdo = unreal.get_default_object(zone_cls)
 for k, v in {"InitiallyActivated": True, "UpdateStatesByTick": True, "TickDamagePerSecond": 10.0, "TickDamageType": fire_dmg,
-             "OnlyPlayerCharacters": True, "TickInterruptAnimation": False}.items():
+             "OnlyPlayerCharacters": True, "TickInterruptAnimation": False,
+             # Radius über die Variable des ESRPG-Kugel-Blueprints (sein Konstruktions-Skript setzt die Kugel daraus; ein
+             # direkt gesetzter Kugel-Radius wird beim nächsten Laden überschrieben – so war er 03.10. 3 m statt 70 cm).
+             # 65 cm: wer an den Steinen steht (Feuer blockiert, ca. 85 cm von der Mitte), verbrennt sich; ab ca. 1 m nicht.
+             "SphereRadius": 65.0}.items():
     zcdo.set_editor_property(k, v)
 unreal.BlueprintEditorLibrary.compile_blueprint(zone_bp)
 unreal.EditorAssetLibrary.save_loaded_asset(zone_bp, only_if_is_dirty=False)
@@ -85,10 +89,7 @@ if zone is None:
 zone.modify()
 zone.set_actor_location(fire.get_actor_location() + unreal.Vector(0, 0, 40), False, False)
 sphere = zone.get_components_by_class(unreal.SphereComponent)
-for s in sphere:
-    s.modify()
-    s.set_sphere_radius(70.0)
-print("ASH-CAMPFIRE Schadenszone", zone.get_actor_label(), "Kugeln", len(sphere))
+print("ASH-CAMPFIRE Schadenszone", zone.get_actor_label(), "Radius", [c.get_unscaled_sphere_radius() for c in sphere])
 
 dirty = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
 ok = unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)

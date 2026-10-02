@@ -7,7 +7,7 @@
 #   - Es verbraucht kein Holz: nach 30 s gleiches Gewicht im Feuer-Behälter (normal: 1 Stück Holz je 20 s).
 #   - Regen löscht es nicht (ExtinguishFiresInRain bei Regen) – ein normales Lagerfeuer im Freien schon (check_survival.py).
 #   - Es wärmt: 2 m daneben GetHeatFromSources > 0 mehr als weit weg.
-#   - Hineinlaufen tut weh: Figur ins Feuer gestellt → nach 3 s weniger Leben.
+#   - 1,3 m daneben (Kochen/Wärmen) kein Schaden; wer hineinläuft (bis an die Steine), verbrennt sich.
 # Speichert nichts; am Ende Wetter klar.
 import unreal
 
@@ -144,6 +144,23 @@ def heat():
         err(f"Dauerfeuer wärmt nicht: weit {st['m']['far']:.1f}, nah {near:.1f}")
 
 
+def near_fire():
+    # Kochen/Wärmen: 1,3 m vom Feuer (E reicht dorthin) – hier darf es nicht wehtun (Befund S7even 03.10.)
+    ch, f = host(), camp_fires(worlds()[0])[0]
+    loc = f.get_actor_location()
+    st["m"]["hp_near"] = ch.get_editor_property("Health")
+    ch.set_actor_location(unreal.Vector(loc.x - 130.0, loc.y, loc.z + 100.0), False, True)
+
+
+def near_check():
+    ch, f = host(), camp_fires(worlds()[0])[0]
+    hp = ch.get_editor_property("Health")
+    d = (ch.get_actor_location() - f.get_actor_location())
+    print(f"{TAG} 1,3 m daneben (waagerecht {(d.x ** 2 + d.y ** 2) ** 0.5:.0f} cm): Leben {st['m']['hp_near']:.1f} → {hp:.1f}")
+    if hp < st["m"]["hp_near"] - 0.5:
+        err(f"1,3 m neben dem Feuer Schaden: Leben {st['m']['hp_near']:.1f} → {hp:.1f}, erwartet keiner")
+
+
 def into_fire():
     ch, f = host(), camp_fires(worlds()[0])[0]
     loc = f.get_actor_location()
@@ -154,15 +171,18 @@ def into_fire():
 def hurt():
     ch, f = host(), camp_fires(worlds()[0])[0]
     hp = ch.get_editor_property("Health")
-    d = (ch.get_actor_location() - f.get_actor_location()).length()
-    print(f"{TAG} Im Feuer (Abstand {d:.0f} cm): Leben {st['m']['hp']:.1f} → {hp:.1f}")
+    v = ch.get_actor_location() - f.get_actor_location()
+    d = (v.x ** 2 + v.y ** 2) ** 0.5
+    print(f"{TAG} Im Feuer (waagerecht {d:.0f} cm): Leben {st['m']['hp']:.1f} → {hp:.1f}")
     if not hp < st["m"]["hp"] - 1.0:
         err(f"Hineinlaufen macht keinen Schaden: Leben {st['m']['hp']:.1f} → {hp:.1f}")
+    # das Feuer blockiert (Steine) – wer hineinläuft, steht am Rand (ca. 85 cm) und verbrennt sich dort
     loc = f.get_actor_location()
     ch.set_actor_location(unreal.Vector(loc.x - 300.0, loc.y, loc.z + 100.0), False, True)
 
 
-STEPS = [(12.0, start), (20.0, client_view), (42.0, after_30s), (43.0, rain), (45.0, heat), (47.0, into_fire), (51.0, hurt), (53.0, None)]
+STEPS = [(12.0, start), (20.0, client_view), (42.0, after_30s), (43.0, rain), (45.0, heat), (46.0, near_fire), (50.0, near_check),
+         (51.0, into_fire), (55.0, hurt), (57.0, None)]
 
 
 def finish():
