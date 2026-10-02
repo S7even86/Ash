@@ -21,6 +21,11 @@ FT = "/Game/EasySurvivalRPG/FoliageType"
 # Name, Ernte-Blueprint, Art (tree/collect), ESRPG-Vorlage für den Foliage-Typ
 PLAN = [
     ("Spruce", "BP_AshTree_Spruce", "tree", "FT_Palm_001"),
+    ("Oak", "BP_AshTree_Oak", "tree", "FT_Palm_001"),
+    ("Berry", "BP_AshCollectable_Berry", "collect", "FT_Flowers_001"),
+    ("Moss", "BP_AshCollectable_Herb_Moss", "collect", "FT_Flowers_001"),
+    ("Nettle", "BP_AshCollectable_Herb_Nettle", "collect", "FT_Flowers_001"),
+    ("Yarrow", "BP_AshCollectable_Herb_Yarrow", "collect", "FT_Flowers_001"),
 ]
 
 

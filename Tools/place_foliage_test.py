@@ -1,5 +1,6 @@
-# Test-Fichten als Foliage im Tal (02.10.2026, Tools/setup_foliage_resources.py): drei Instanzen von FT_AshTree_Spruce
-# östlich vom Dorfbrunnen, auf den Boden gesetzt. Grundlage für Tools/check_foliage_resources.py.
+# Test-Ressourcen als Foliage im Tal (02.10.2026, Tools/setup_foliage_resources.py): östlich vom Dorfbrunnen drei Fichten,
+# eine Eiche, ein Beerenstrauch und ein Moos (je ein Foliage-Typ FT_Ash*), auf den Boden gesetzt.
+# Grundlage für Tools/check_foliage_resources.py.
 # Mehrfach ausführbar (vorhandene Test-Instanzen bleiben, es kommen keine doppelt dazu).
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/place_foliage_test.py --timeout 300   (Editor offen, kein Play)
 import unreal
@@ -15,33 +16,39 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
         raise RuntimeError(f"ASH-FOLTEST: ungespeicherte Karten-Änderungen {d}")
     les.load_level(MAP)
 w = ues.get_editor_world()
-ft = unreal.load_asset("/Game/Ash/Items/Resources/FT_AshTree_Spruce")
-ic_cls = unreal.load_asset("/Game/Ash/Items/Resources/BP_AshInstanced_Spruce").generated_class()
+R = "/Game/Ash/Items/Resources/"
 WELL = unreal.Vector(460.0, 2850.0, 0.0)
-SPOTS = [(1800.0, -600.0), (1800.0, 0.0), (1800.0, 600.0)]
-
-have = []
-for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFoliageActor):
-    for c in a.get_components_by_class(ic_cls):
-        for i in range(c.get_instance_count()):
-            have.append(c.get_instance_transform(i, True).translation)
-print("ASH-FOLTEST vorhanden", len(have))
-
-transforms = []
-for dx, dy in SPOTS:
-    x, y = WELL.x + dx, WELL.y + dy
-    hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 20000.0), unreal.Vector(x, y, -20000.0),
-                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [], unreal.DrawDebugTrace.NONE, True)
-    if not hit:
-        print("ASH-FOLTEST kein Boden bei", x, y)
-        continue
-    p = hit.to_tuple()[4]   # Location
-    if any((p - h).length() < 200.0 for h in have):
-        continue
-    transforms.append(unreal.Transform(location=p, rotation=unreal.Rotator(0, 0, 0), scale=unreal.Vector(1, 1, 1)))
-if transforms:
-    unreal.InstancedFoliageActor.add_instances(w, ft, transforms)
-    print("ASH-FOLTEST gesetzt", [(round(t.translation.x), round(t.translation.y), round(t.translation.z)) for t in transforms])
+# Foliage-Typ, Tausch-Teil, Stellen (dx, dy) ab Brunnen
+PLAN = [("FT_AshTree_Spruce", "BP_AshInstanced_Spruce", [(1800.0, -600.0), (1800.0, 0.0), (1800.0, 600.0)]),
+        ("FT_AshTree_Oak", "BP_AshInstanced_Oak", [(3200.0, 0.0)]),
+        ("FT_AshCollectable_Berry", "BP_AshInstanced_Berry", [(1800.0, 300.0)]),
+        ("FT_AshCollectable_Moss", "BP_AshInstanced_Moss", [(1800.0, -300.0)])]
+ifas = unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFoliageActor)
+for ft_name, ic_name, spots in PLAN:
+    ft = unreal.load_asset(R + ft_name)
+    ic_cls = unreal.load_asset(R + ic_name).generated_class()
+    have = []
+    for a in ifas:
+        for c in a.get_components_by_class(ic_cls):
+            for i in range(c.get_instance_count()):
+                have.append(c.get_instance_transform(i, True).translation)
+    transforms = []
+    for dx, dy in spots:
+        x, y = WELL.x + dx, WELL.y + dy
+        hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 20000.0), unreal.Vector(x, y, -20000.0),
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [], unreal.DrawDebugTrace.NONE, True)
+        if not hit:
+            print("ASH-FOLTEST kein Boden bei", x, y)
+            continue
+        p = hit.to_tuple()[4]   # Location
+        if any((p - h).length() < 100.0 for h in have):
+            continue
+        transforms.append(unreal.Transform(location=p, rotation=unreal.Rotator(0, 0, 0), scale=unreal.Vector(1, 1, 1)))
+    if transforms:
+        unreal.InstancedFoliageActor.add_instances(w, ft, transforms)
+        print("ASH-FOLTEST", ft_name, "gesetzt", [(round(t.translation.x), round(t.translation.y), round(t.translation.z)) for t in transforms])
+    else:
+        print("ASH-FOLTEST", ft_name, "schon da", len(have))
 dirty = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
 ok = unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)
 print(f"ASH-FOLTEST gespeichert ({len(dirty)} Pakete): {ok}")

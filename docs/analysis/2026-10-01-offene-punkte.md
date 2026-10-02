@@ -71,6 +71,23 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **Stand:** Grundgerüst auf Platz 3 (Anhöhe, x 136 / y 256 m) per `Tools/build_bandit_camp.py`, danach von S7even angepasst (Lager und Gelände). Commits `fc29dbe2`, `9d91faae`. 6 Banditen-Markierungen (`Bandit_Nah_1–3`, `Bandit_Bogen_1–2`, `Bandit_Anfuehrer`) → Paket 7 Task 7 macht daraus `BP_AshSpawnPoint`.
 - ~~**Lagerfeuer hat keine Funktion**~~ **Erledigt 02.10. abends:** Im Lager steht jetzt ein echtes ESRPG-Lagerfeuer (`Lager_Lagerfeuer`, gleiches Modell): brennt von selbst und dauerhaft (verbraucht kein Holz, Regen löscht es nicht), wärmt wie jedes Lagerfeuer, E öffnet Kochen/Craften, Hineinlaufen kostet 10 Leben pro Sekunde (`Lager_Feuer_Schaden`, nur Spieler). Im Feuer liegen 3 Holz (ESRPG-Startfüllung) – die kann man herausnehmen. Wer es per Knopf ausmacht, muss es selbst wieder anzünden; der Schaden bleibt dann trotzdem an (Kleinigkeit, Paket 7). Werkzeuge `Tools/place_camp_fire.py`, `Tools/add_camp_fire.mjs`, Prüfung `check_camp_fire.py` PASSED. Altes Modell + Flammen-Effekt entfernt.
 
+## H. Ressourcen als Foliage (02.10. abends)
+
+- **Erledigt:** Jede Ressource gibt es jetzt auf zwei Wegen, im Spiel gleich: **einzeln** den Blueprint aus
+  `Content/Ash/Items/Resources/` in die Karte ziehen, **viele** mit dem Foliage-Pinsel den passenden Foliage-Typ malen:
+  `FT_AshTree_Spruce` (Fichte), `FT_AshTree_Oak` (Eiche), `FT_AshCollectable_Berry` (Beeren), `_Moss` (Moos), `_Nettle`
+  (Brennnessel), `_Yarrow` (Schafgarbe). Kupfer bleibt Einzel-Blueprint (ESRPG-Minen haben keinen Foliage-Weg).
+  Ablauf im Spiel: Axthieb auf eine gemalte Fichte/Eiche bzw. Annäherung an Kräuter/Beeren tauscht genau diese eine Pflanze
+  gegen den Ernte-Blueprint; nicht geerntet → nach 60 s wieder gemalt; gefällt → Stumpf, wächst nach (15 Min.).
+- **ESRPG-Fehler behoben:** Der Foliage-Manager kannte nur einen von 924 Foliage-Speichern des Tals → beim Mitspieler stand
+  der Baum doppelt, nicht gefällte Bäume verschwanden für immer. Prüfung `Tools/check_foliage_resources.py` PASSED.
+- **Test-Pflanzen** östlich vom Brunnen (3 Fichten, 1 Eiche, Beeren, Moos) – zum Ausprobieren; löschen, wenn nicht mehr nötig.
+- **Offen – deine Entscheidung:** Im Tal sind schon ca. 4 600 große Fichten (`spruce_full_01–03`) und 658 Moospflanzen
+  als MGE-Foliage gemalt (nur Deko). Man kann sie auf unsere Foliage-Typen umstellen, dann ist jede davon erntbar.
+  Kosten: alle 924 Foliage-Speicher des Tals werden neu gespeichert (große Dateien), Kollision jeder Fichte prüfen.
+- **Noch nicht geprüft:** Speichern/Laden mit gefällten Foliage-Bäumen (ESRPG speichert den Stumpf-Actor; beim Laden muss die
+  Zelle schon geladen sein), Handtest mit Axt und echter Annäherung.
+
 ## F. Editor-Hinweis
 
 - `ABP_Jess_MH` erscheint im Editor manchmal als ungespeichert, das kommt nur von Lese-Zugriffen. Immer **„Don't Save“** wählen.
