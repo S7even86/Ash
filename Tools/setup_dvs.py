@@ -42,7 +42,7 @@ VALUES = {
     # Lumen (S7even 02.10.: "mache den Vergleich und wenn es gut aussieht lass es so") – braucht r.GenerateMeshDistanceFields=True
     # in Config/DefaultEngine.ini (sonst rote Meldung "Lumen is enabled, but has no ray tracing data"). Vergleich
     # Ash_Vergleich/lumen_vergleich.jpg: mehr Tiefe am Tag, Nacht mit Mondlicht; ca. 10–15 % weniger Bilder/s.
-    # SPÄTER: Grafik-Einstellung "Lumen aus" für schwächere PCs (hier NONE / SCREEN_SPACE setzen).
+    # Grafik-Einstellung "Lumen aus" (02.10.): sperrt Lumen per r.Lumen.*.Allow, siehe Tools/add_lumen_option.mjs – hier nichts ändern.
     "GlobalIlluminationMethod": unreal.DynamicGlobalIlluminationMethod.LUMEN,
     "ReflectionMethod": unreal.ReflectionMethod.LUMEN,
 }
