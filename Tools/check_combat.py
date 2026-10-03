@@ -6,6 +6,8 @@
 # Teil „Block“ (Play, Task 3): Treffer über die ESRPG-Schadens-Bibliothek, Angreifer = Testpuppe A. Ohne Block voller Treffer;
 #   Block von vorn hält und kostet 10 Ausdauer, von hinten nicht; Parieren im ersten Moment (Puppe zuckt); zu wenig
 #   Ausdauer bricht den Block; Treffer ohne Angreifer stürzt nicht ab; Mitspieler pariert auf dem Server.
+# Teil „Lock-on“ (Play, Task 4): Ziel = Puppe A; Kamera dreht zum Ziel zurück; Lebensbalken nur am Ziel; lösen;
+#   Ziel stirbt → nächstes (B); zu weit weg → frei; getroffener Gegner zeigt den Balken 5 s.
 import unreal
 
 TAG = "ASH-COMBATCHECK"
@@ -37,6 +39,7 @@ cdo = unreal.get_default_object(PC)
 DMG_LIB = load_cls("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSystemLibrary")
 MELEE_TYPE = load_cls("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee")
 TEST_SPOT = unreal.Vector(600.0, -1300.0, 100.0)
+LOCKON = load_cls("/Game/Ash/Systems/Combat/AC_AshLockOn")
 
 
 def prop(obj, name):
@@ -248,9 +251,94 @@ def b_client():
     m.call_method("SetBlockingMode", (False,))
 
 
+def lockon():
+    return host().get_component_by_class(LOCKON)
+
+
+def bar(a):
+    w = a.get_editor_property("StateWidget")
+    return bool(w and w.is_visible())
+
+
+def yaw_err(p, target):
+    want = unreal.MathLibrary.make_rot_from_x(target.get_actor_location() - p.get_actor_location()).yaw
+    have = p.get_controller().get_control_rotation().yaw
+    return abs((have - want + 180.0) % 360.0 - 180.0)
+
+
+def l_start():
+    w, hst = worlds()[0], host()
+    if LOCKON is None or lockon() is None:
+        err("AC_AshLockOn fehlt am Spieler")
+        st["i"] = len(STEPS) - 1
+        return
+    hst.set_actor_location(TEST_SPOT, False, False)
+    face(hst, dummy(w, "Kampf_Puppe_A"))
+    lockon().call_method("ToggleLockOn")
+    t = lockon().get_editor_property("LockedTarget")
+    print(f"{TAG} Lock-on: Ziel {t.get_actor_label() if t else None}")
+    if t != dummy(w, "Kampf_Puppe_A"):
+        err(f"Lock-on-Ziel {t.get_actor_label() if t else None}, erwartet Kampf_Puppe_A")
+    r = hst.get_controller().get_control_rotation()
+    hst.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=r.pitch, yaw=r.yaw + 90.0))
+
+
+def l_follow():
+    w, hst = worlds()[0], host()
+    e = yaw_err(hst, dummy(w, "Kampf_Puppe_A"))
+    print(f"{TAG} Lock-on: Kamera 1 s nach 90°-Wegdrehen {e:.1f}° neben dem Ziel")
+    if e > 10.0:
+        err(f"Kamera folgt dem Ziel nicht ({e:.1f}° daneben)")
+    a, b = dummy(w, "Kampf_Puppe_A"), dummy(w, "Kampf_Puppe_B")
+    print(f"{TAG} Lock-on: Balken A {bar(a)}, B {bar(b)}")
+    if not bar(a) or bar(b):
+        err(f"Lebensbalken: A {bar(a)} (erwartet an), B {bar(b)} (erwartet aus)")
+    lockon().call_method("ToggleLockOn")
+    if lockon().get_editor_property("LockedTarget") is not None:
+        err("Lock-on löst sich nicht per Taste")
+    lockon().call_method("ToggleLockOn")
+    dummy(w, "Kampf_Puppe_A").call_method("ChangeHealth", (-10000.0, False, None))   # A stirbt
+
+
+def l_next():
+    w = worlds()[0]
+    t = lockon().get_editor_property("LockedTarget")
+    print(f"{TAG} Lock-on: nach Tod von A Ziel {t.get_actor_label() if t else None}")
+    if t != dummy(w, "Kampf_Puppe_B"):
+        err(f"nach Tod des Ziels: {t.get_actor_label() if t else None}, erwartet Kampf_Puppe_B")
+    host().set_actor_location(unreal.Vector(-2400.0, -1300.0, 150.0), False, False)   # > 30 m von B
+
+
+def l_far():
+    t = lockon().get_editor_property("LockedTarget")
+    print(f"{TAG} Lock-on: weit weg Ziel {t.get_actor_label() if t else None}")
+    if t is not None:
+        err("Lock-on hält über 30 m Abstand")
+    host().set_actor_location(TEST_SPOT, False, False)
+    b = dummy(worlds()[0], "Kampf_Puppe_B")
+    h0 = b.get_editor_property("Health")
+    hit(b, host(), 30.0)
+    print(f"{TAG} Lock-on: Treffer auf B, Leben {h0:.0f} → {b.get_editor_property('Health'):.0f}")
+
+
+def l_hitbar():
+    b = dummy(worlds()[0], "Kampf_Puppe_B")
+    print(f"{TAG} Lock-on: B getroffen, Balken {bar(b)}")
+    if not bar(b):
+        err("getroffener Gegner zeigt keinen Lebensbalken")
+
+
+def l_hitbar_gone():
+    b = dummy(worlds()[0], "Kampf_Puppe_B")
+    print(f"{TAG} Lock-on: 6 s nach dem Treffer Balken B {bar(b)}")
+    if bar(b):
+        err("Lebensbalken nach 6 s noch sichtbar (erwartet 5 s)")
+
+
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
-         (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.8, b_client), (19.5, None)]
+         (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.8, b_client),
+         (19.5, l_start), (20.5, l_follow), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone), (29.5, None)]
 
 
 def tick(dt):
