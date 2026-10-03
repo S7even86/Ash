@@ -93,7 +93,7 @@ await writeFn(CH, "AshAngleTo", [["Other", { class: "/Script/Engine.Actor" }], [
       (return 0.0))))`);
 await writeFn(CH, "AshStagger", [["Target", { class: "/Script/Engine.Actor" }]], `(fn AshStagger (Target)
   ; parierter Angreifer (ESRPG-Mensch): Angriff abbrechen, Treffer-Reaktion (dessen DefaultHitReactionAnim).
-  ; 1,5 s Handlungssperre der KI und Tiere folgen in 7b/7d.
+  ; Banditen zusätzlich StaggerSeconds ohne KI (7b); Tiere folgen in 7d.
   (Utilities|Casting|CastToBP_Character_Human :Object Target
     (:then
       (bind human (Utilities|Casting|CastToBP_Character_Human :Object Target))
@@ -102,7 +102,12 @@ await writeFn(CH, "AshStagger", [["Target", { class: "/Script/Engine.Actor" }]],
         :InteractionHandle (Class|BPCharacterHuman|GetDefaultHitReactionAnim :self human)))
       (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
       (if found
-        (Interactions|Base|TryPlayMontageorAnimation :self human :MontagePlayData montage :AnimationPlayData anim)))
+        (Interactions|Base|TryPlayMontageorAnimation :self human :MontagePlayData montage :AnimationPlayData anim))
+      ; Bandit (Paket 7b Task 4d): StaggerSeconds ohne KI – greift in der Zeit nicht an
+      (Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentByClass :self human :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C")
+        (:then
+          (Class|ACAshBandit|Stagger :self (Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentByClass :self human :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C")) :Seconds ${C("StaggerSeconds")}))
+        (:CastFailed)))
     (:CastFailed)))`);
 // SetBlockingMode hat keine Rückgabe -> nur als Ereignis überschreibbar: Ereignis SetBlockingMode -> AshSetBlockingMode
 await writeFn(CH, "AshSetBlockingMode", [["NewBlocking", "bool"]], `(fn AshSetBlockingMode (NewBlocking)

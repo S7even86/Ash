@@ -5,6 +5,8 @@
 //   ApplyLook (BeginPlay, jeder Rechner): Fantasy-Modell = AshBanditMeshAsset der Figur (je Rolle anders, Kind-Klassen).
 //   ApplyStats (Server, 0,1 s nach BeginPlay – nach dem Start des ESRPG-Attribut-Bauteils): Attribut-Vorlage = AshAttributesRow
 //     der Figur (Leben/Schaden, Tabelle DT_AshEnemyAttributes), neu einlesen, Leben auffüllen.
+//   AllowHitReaction (Server): Treffer-Reaktion höchstens alle HitReactCooldown s (Tutorial-Abgleich: kein Dauer-Taumeln).
+//   Stagger(Seconds) / EndStagger (Server): parierter Bandit ohne KI für Seconds s (Aufruf aus AshStagger des Spielers).
 // BP_AshEnemy_Bandit_Base.CheckBlocking (Override, ESRPG-Original + Freund): Treffer von Fraktionsfreunden gelten als geblockt
 //   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit.mjs   (Editor offen, kein Play)
@@ -107,6 +109,31 @@ await writeFn(AB, "ApplyStats", [], `(fn ApplyStats ()
             (State|ChangeHealth :self bandit :Value 100000.0 :Percent false))
           (:CastFailed))))
     (:CastFailed)))`);
+await ensureVars(AB, [["HitReactCooldown", "float", combat], ["LastHitReact", "float"]]);
+await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
+await writeFn(AB, "AllowHitReaction", [["Allowed", "bool", "out"]], `(fn AllowHitReaction ()
+  ; Server, bei jedem Treffer: Reaktion erlaubt, wenn die letzte mindestens HitReactCooldown s her ist (merkt sich dann die Zeit)
+  (bind now (Utilities|Time|GetGameTimeinSeconds))
+  (if (>= (- now (Variables|Default|GetLastHitReact)) (Variables|Ash|Combat|GetHitReactCooldown))
+    (Variables|Default|SetLastHitReact now)
+    (return true)
+    (else
+      (return false))))`);
+await writeFn(AB, "Stagger", [["Seconds", "float"]], `(fn Stagger (Seconds)
+  ; Server: pariert -> KI aus (keine Angriffe), nach Seconds wieder an
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (AI|DisableAI :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndStagger" :Time Seconds :bLooping false))
+    (:CastFailed)))`);
+await writeFn(AB, "EndStagger", [], `(fn EndStagger ()
+  ; Server: KI wieder an – nur wenn der Bandit noch lebt (Tod schaltet die KI selbst ab)
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (if (Class|BPCharacterBase|GetIsAlive :self ch)
+        (AI|EnableAI :self ch)))
+    (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
   const graph = { refPath: `${AB}:EventGraph` };
@@ -120,9 +147,23 @@ await compile(AB);
 
 // Freundestreffer: ESRPG-Original (IsBlocking und Treffer bricht den Block nicht) oder Angreifer ist Fraktionsfreund
 if (!(await graphNames(BB)).includes("CheckBlocking")) await call("add_function_graph", { blueprint: { refPath: BB }, graph_name: "CheckBlocking" });
+await ensureVars(BB, [["AshHitReactNone", { refPath: "/Script/Engine.DataTableRowHandle" }, combat]]);
+await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors: false });
 await writeFn(BB, "CheckBlocking", [], `(fn CheckBlocking (DamageData InstigatedBy DamageCauser HitInfo)
-  ; Banditen schlagen nicht auf Freunde durch (TargetIsFriendly ist bei leerem Angreifer false)
-  (return (or (AI|TargetIsFriendly DamageCauser)
-              (and (Variables|State|Interactions|GetIsBlocking) (not (DamageSystemLibrary|DamageProperties|DoesDamageBreakBlock DamageData))))))`);
+  ; Banditen schlagen nicht auf Freunde durch (TargetIsFriendly ist bei leerem Angreifer false); sonst ESRPG-Block.
+  ; Nicht geblockt: Treffer-Reaktion nur, wenn AshBandit sie erlaubt (Abklingzeit) – sonst zeigt der Haltungs-Eintrag auf
+  ; eine leere Zeile und ESRPG spielt nichts (wie beim Spieler, 7a).
+  (bind friendly (AI|TargetIsFriendly DamageCauser))
+  (bind blocked (and (Variables|State|Interactions|GetIsBlocking) (not (DamageSystemLibrary|DamageProperties|DoesDamageBreakBlock DamageData))))
+  (if (or friendly blocked)
+    (return true)
+    (else
+      (bind allowed (Class|ACAshBandit|AllowHitReaction :self (Variables|Default|GetAshBandit)))
+      (if (and allowed (DamageSystemLibrary|DamageProperties|DoesDamageInterruptAnimations DamageData))
+        (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (Variables|Settings|Anims|GetDefaultHitReactionAnim))
+        (return false)
+        (else
+          (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (Variables|Ash|Combat|GetAshHitReactNone))
+          (return false))))))`);
 await compile(BB);
 console.log("ASH-BANDIT fertig");

@@ -6,6 +6,8 @@
 #   Fantasy-Modells höchstens 20 cm von den Jess-Händen (Pose kommt an) im Stand und beim Laufen; im Mitspieler-Fenster ebenso.
 # Teil „Werte und Fraktion“ (Task 4): Bandit 120 Leben, keine Zufalls-Rüstung; greift den Spieler auf Sicht an (ohne Treffer);
 #   ein Treffer von Bandit A macht Bandit B nicht feindlich und kostet B kein Leben.
+# Teil „Taumeln“ (Task 4d): Treffer-Reaktion eines Banditen höchstens alle 2,5 s (kein Dauer-Taumeln); pariert der Spieler,
+#   steht der Bandit 1,5 s ohne KI (greift nicht an) und kämpft danach weiter.
 # Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
 #   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
 import unreal
@@ -318,6 +320,82 @@ def bow_check():
         err(f"Bogenschütze bleibt zu nah ({d:.0f} cm, erwartet ≥ 900)")
 
 
+# ---------- Taumeln (Task 4d) ----------
+def montage_name(p):
+    ai = p.get_editor_property("Mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    return m.get_name() if m else None
+
+
+def s_hit1():
+    calm_all()
+    b = placed("Kampf_Bandit_B")
+    spot = unreal.Vector(2000.0, -600.0, 100.0)
+    b.set_actor_location(spot, False, False)
+    host().set_actor_location(spot + unreal.Vector(0.0, -200.0, 0.0), False, False)
+    hit(b, host(), 5.0)
+    st["m1"] = montage_name(b)
+
+
+def s_hit2():
+    b = placed("Kampf_Bandit_B")
+    hit(b, host(), 5.0)
+    st["m2"] = montage_name(b)
+    print(f"{TAG} Taumeln: Reaktion nach Treffer 1 {st['m1']}, nach Treffer 2 (0,5 s später) {st['m2']}")
+    if not st["m1"]:
+        err("Bandit zeigt keine Treffer-Reaktion")
+    elif st["m2"] != st["m1"]:
+        err("zweiter Treffer kurz danach startete eine neue Reaktion (Dauer-Taumeln)")
+
+
+def s_hit3():
+    b = placed("Kampf_Bandit_B")
+    hit(b, host(), 5.0)
+    m3 = montage_name(b)
+    print(f"{TAG} Taumeln: Treffer nach 3 s – Reaktion {m3}")
+    if not m3 or m3 == st["m1"]:
+        err("nach der Abklingzeit keine neue Treffer-Reaktion")
+
+
+def p_start():
+    calm_all()
+    b = placed("Kampf_Bandit_B")
+    b.spawn_default_controller()
+    hst = host()
+    refill_host(hst)
+
+
+def p_parry():
+    b, hst = placed("Kampf_Bandit_B"), host()
+    # wie check_combat: zum Angreifer schauen, frisch blocken (Parier-Fenster 0,2 s), dann trifft der Bandit
+    rot = unreal.MathLibrary.make_rot_from_x(b.get_actor_location() - hst.get_actor_location())
+    rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=rot.yaw)
+    hst.get_controller().set_control_rotation(rot)
+    hst.set_actor_rotation(rot, False)
+    hst.call_method("SetBlockingMode", (True,))
+    data = bpl("MakeCommonDamageData", 30.0, MELEE_TYPE, False)
+    data = data[-1] if isinstance(data, tuple) else data
+    h0 = hst.get_editor_property("Health")
+    bpl("ApplyAdvancedPointDamage", hst, data, b.get_actor_location(), unreal.HitResult(), b.get_controller(), b)
+    print(f"{TAG} Taumeln: Parieren – Spieler-Leben {h0:.0f} -> {hst.get_editor_property('Health'):.0f}")
+
+
+def p_during():
+    b = placed("Kampf_Bandit_B")
+    print(f"{TAG} Taumeln: 0,7 s nach dem Parieren – KI an {b.get_editor_property('IsEnabledAI')}")
+    if b.get_editor_property("IsEnabledAI"):
+        err("parierter Bandit handelt weiter (erwartet 1,5 s ohne KI)")
+    host().call_method("SetBlockingMode", (False,))
+
+
+def p_after():
+    b = placed("Kampf_Bandit_B")
+    print(f"{TAG} Taumeln: 2,2 s nach dem Parieren – KI an {b.get_editor_property('IsEnabledAI')}")
+    if not b.get_editor_property("IsEnabledAI"):
+        err("parierter Bandit bleibt nach 1,5 s stehen (KI kommt nicht zurück)")
+    calm_all()
+
+
 STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, v_idle), (8.5, v_walk_start), (9.6, v_walk),
          (10.0, w_values), (10.2, w_sight_start), (11.8, w_sight_check), (13.3, w_friend_hit), (14.5, w_friend_check),
          (15.0, r_roles), (15.2, dmg_start("Kampf_Bandit_A", unreal.Vector(2000.0, 1000.0, 100.0))),
@@ -325,7 +403,9 @@ STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, v_idle), (8.5, v_wa
          (21.5, dmg_start("Kampf_Bandit_Chef", unreal.Vector(1000.0, 1000.0, 100.0))),
          (27.5, dmg_check("Kampf_Bandit_Chef", 32.0, 48.0, 250.0)),
          (27.8, bow_start), (40.0, bow_check),
-         (40.5, None)]
+         (40.5, s_hit1), (41.0, s_hit2), (44.0, s_hit3),
+         (44.5, p_start), (45.6, p_parry), (46.3, p_during), (47.8, p_after),
+         (48.3, None)]
 
 
 def tick(dt):

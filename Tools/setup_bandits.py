@@ -79,7 +79,14 @@ for role, v in ROLES.items():
     print(TAG, role, rc.get_editor_property("AshBanditMeshAsset").get_name(), rc.get_editor_property("AshAttributesRow").row_name,
           "Waffe", rc.get_editor_property("WeaponItem").export_text().split("RowName=")[1].split(")")[0],
           "Abstände", rc.get_editor_property("RangeDistance"), rc.get_editor_property("ThreatDistance"))
-for p in ["/Game/Ash/Systems/Combat/AC_AshBandit"]:
+# Bauteil-Standardwerte (Task 4d): Treffer-Reaktion höchstens alle 2,5 s wie beim Spieler (Tutorial-Abgleich, Stunlock)
+ab = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBandit")
+acdo = unreal.get_default_object(ab.generated_class())
+acdo.set_editor_property("HitReactCooldown", 2.5)
+acdo.set_editor_property("LastHitReact", -100.0)
+unreal.BlueprintEditorLibrary.compile_blueprint(ab)
+print(TAG, "AC_AshBandit Abklingzeit", unreal.get_default_object(ab.generated_class()).get_editor_property("HitReactCooldown"))
+for p in ["/Game/Ash/Systems/Combat/AC_AshBandit", "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base", "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"]:
     a = unreal.load_asset(p)
     a.modify()
     print(TAG, "gespeichert", p.split("/")[-1], eal.save_loaded_asset(a, only_if_is_dirty=False))
