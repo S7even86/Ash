@@ -11,6 +11,7 @@
 # Teil „Ausweichen“ (Play, Task 6): Rolle kostet 20 Ausdauer, 0,3 s unverwundbar (Treffer ohne Wirkung), Abklingzeit 0,8 s,
 #   ohne Ausdauer keine Rolle (während eines Angriffs: Handtest); Mitspieler rollt über den Server-Befehl; Tod während der Rolle
 #   lässt die Figur unverwundbar-tot (bCanBeDamaged bleibt aus).
+# Teil „Richtung“ (Play, Task 7): Treffer von vorn/hinten/links/rechts spielen die passende Treffer-Animation (Host).
 import unreal
 
 TAG = "ASH-COMBATCHECK"
@@ -436,12 +437,58 @@ def d_death_check():
         err("Tod während der Rolle: danach wieder verwundbar (bCanBeDamaged an)")
 
 
+def played_anim(p):
+    ai = p.get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    if not m:
+        return None
+    try:
+        return m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name()
+    except Exception as e:
+        return f"? {e}"
+
+
+DIRS = [("vorn", 0.0, "NinjaTorsoHit_01_MH"), ("hinten", 180.0, "NinjaTorsoBackHit_01_MH"),
+        ("links", 90.0, "NinjaLArmHit_01_MH"), ("rechts", -90.0, "NinjaRArmHit_01_MH")]
+
+
+def r_hit(k):
+    def f():
+        w, hst = worlds()[0], host()
+        name, turn, want = DIRS[k]
+        a = dummy(w, "Kampf_Puppe_B")
+        hst.set_actor_location(TEST_SPOT, False, False)
+        d = a.get_actor_location() - hst.get_actor_location()
+        yaw = unreal.MathLibrary.make_rot_from_x(d).yaw + turn     # Angreifer vorn/hinten/links (+90: Puppe rechts von vorn ... )
+        rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)
+        hst.get_controller().set_control_rotation(rot)
+        hst.set_actor_rotation(rot, False)
+        refill(hst)
+        hit(hst, a)
+        st[f"r{k}"] = want
+    return f
+
+
+def r_check(k):
+    def f():
+        name, turn, want = DIRS[k]
+        got = played_anim(host())
+        # Mitspieler-Fenster nicht prüfbar: ein aus Python ausgelöster Treffer verteilt ESRPGs Animations-Multicast nicht
+        print(f"{TAG} Richtung {name}: Host spielt {got}")
+        if got != want:
+            err(f"Treffer von {name}: Animation {got}, erwartet {want}")
+    return f
+
+
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.8, b_client),
          (19.5, l_start), (20.5, l_follow), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
          (29.5, d_start), (29.65, d_during), (30.1, d_after), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
-         (32.4, d_client_check), (34.0, d_death), (34.1, d_death_kill), (34.7, d_death_check), (35.2, None)]
+         (32.4, d_client_check),
+         (33.5, r_hit(0)), (33.8, r_check(0)), (35.5, r_hit(1)), (35.8, r_check(1)), (37.5, r_hit(2)), (37.8, r_check(2)),
+         (39.5, r_hit(3)), (39.8, r_check(3)),
+         (41.5, d_death), (41.6, d_death_kill), (42.2, d_death_check), (42.7, None)]   # Tod zuletzt: danach bleibt die Figur tot
 
 
 def tick(dt):

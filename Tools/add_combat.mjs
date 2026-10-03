@@ -123,6 +123,23 @@ await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors
     console.log("ASH-COMBAT Ereignis SetBlockingMode -> AshSetBlockingMode verdrahtet");
   }
 }
+// ---------- Task 7: Treffer-Reaktion nach Richtung ----------
+// Vor einem nicht geblockten Treffer: ESRPG-Eintrag HitReactionAnims[aktuelle Haltung] auf die Zeile der Richtung setzen –
+// ESRPG DamageTaken spielt danach genau diese Zeile (kein Override von DamageTaken nötig).
+await ensureVars(CH, [["HitReactF", { refPath: "/Script/Engine.DataTableRowHandle" }, combat], ["HitReactB", { refPath: "/Script/Engine.DataTableRowHandle" }, combat],
+  ["HitReactL", { refPath: "/Script/Engine.DataTableRowHandle" }, combat], ["HitReactR", { refPath: "/Script/Engine.DataTableRowHandle" }, combat]]);
+await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
+await writeFn(CH, "AshSetHitReaction", [["Causer", { class: "/Script/Engine.Actor" }]], `(fn AshSetHitReaction (Causer)
+  ; vorn < 45 Grad, hinten > 135 Grad, sonst links/rechts nach der Seite des Angreifers; ohne Angreifer: vorn
+  (bind angle (CallFunction|AshAngleTo :Other Causer))
+  (Utilities|IsValid Causer
+    (:"Is Valid"
+      (bind side (Math|Vector|DotProduct (Transformation|GetActorRightVector) (- (Transformation|GetActorLocation :self Causer) (Transformation|GetActorLocation))))
+      (bind row (select (< angle 45.0) ${C("HitReactF")} (select (> angle 135.0) ${C("HitReactB")} (select (> side 0.0) ${C("HitReactR")} ${C("HitReactL")}))))
+      (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) row))
+    (:"Is Not Valid"
+      (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) ${C("HitReactF")}))))`);
+await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
 await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "CheckBlocking" });
 await writeFn(CH, "CheckBlocking", [], `(fn CheckBlocking (DamageData InstigatedBy DamageCauser HitInfo)
   ; Server, jeder Treffer: Parieren (Block ganz frisch, von vorn) -> Angreifer taumelt, kein Schaden, keine Kosten;
@@ -141,6 +158,7 @@ await writeFn(CH, "CheckBlocking", [], `(fn CheckBlocking (DamageData Instigated
         (State|ChangeEnergy :Value (* -1.0 ${C("BlockStaminaCost")}) :Percent false)
         (return true)
         (else
+          (CallFunction|AshSetHitReaction :Causer DamageCauser)
           (return false))))))`);
 await compile(CH);
 console.log("ASH-COMBAT Block/Parieren geschrieben");

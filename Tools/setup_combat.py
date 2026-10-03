@@ -34,6 +34,10 @@ for path, values in VALUES.items():
     cdo = unreal.get_default_object(bp.generated_class())
     for k, v in values.items():
         cdo.set_editor_property(k, v)
+    ANIMS = unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player")
+    if path.endswith("BP_AshPlayerCharacter"):   # Treffer-Reaktion nach Richtung (Task 7, Zeilen aus apply_combat_anims.py)
+        for d in "FBLR":
+            cdo.set_editor_property(f"HitReact{d}", unreal.DataTableRowHandle(data_table=ANIMS, row_name=f"Ash_HitReact_{d}"))
     if path.endswith("AC_AshDodge"):   # Zeile der Rollen-Animation (Tools/ash_tables/apply_combat_anims.py)
         cdo.set_editor_property("DodgeAnim", unreal.DataTableRowHandle(
             data_table=unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player"), row_name="Ash_Dodge_Roll"))
