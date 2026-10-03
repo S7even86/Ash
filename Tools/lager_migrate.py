@@ -23,7 +23,7 @@ tasks = subprocess.run(["powershell", "-NoProfile", "-Command",
 if "Ash.uproject" in tasks:
     fail("Ash läuft noch – erst schließen")
 pack, sub = sys.argv[1], sys.argv[2]
-liste = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()) + f"lager_{pack}_{sub}.txt"
+liste = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()) + f"lager_{pack}_{sub.replace(chr(47), chr(95))}.txt"
 with open(liste, encoding="utf-8") as f:
     pkgs = [line.strip() for line in f if line.strip()]
 opts = unreal.MigrationOptions()

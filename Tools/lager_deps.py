@@ -37,7 +37,7 @@ for p in outside:
     print(f"{TAG} OUTSIDE {p}")
 mounts = sorted({"/" + p.split("/")[1] + "/" for p in engine})
 print(f"{TAG} ENGINE/PLUGIN {mounts}")
-out = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()) + f"lager_{pack}_{sub}.txt"
+out = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()) + f"lager_{pack}_{sub.replace(chr(47), chr(95))}.txt"
 with open(out, "w", encoding="utf-8") as f:
     f.write("\n".join(seeds) + "\n")
 print(f"{TAG} DEPS seeds={len(seeds)} gesamt={len(seen)} engine={len(engine)} outside={len(outside)} liste={out}")

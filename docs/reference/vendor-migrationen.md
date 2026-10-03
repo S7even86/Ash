@@ -7,6 +7,8 @@ Werkzeuge: `Tools/lager_sort_pack.py <Pack>` → `Tools/lager_deps.py <Pack> <Un
 | Datum | Pack (Fab, Hersteller, Engine) | Ordner in Ash | Übernommen | Größe | Plugins | Prüfung |
 |---|---|---|---|---|---|---|
 | 2026-10-01 | Animal Variety Pack (Protofactor, 5.5) | `Vendor/AnimalVarietyPack/Wolf/` | SK_Wolf + Skelett + Physics Asset, 29 Animationen, 6 Materialien, 7 Texturen (45) | 116 MB | – (nur Engine + ACLPlugin, beide Standard) | `check_vendor_migration.py` PASSED; S7even 02.10.: „Wolf ok“ |
+| 2026-10-04 | Close Combat Animset (5.6) | `Vendor/CloseCombatAnimSet/` | 9 Treffer-Reaktionen (Root Motion) + UE4-Mannequin (Skelett, Mesh, Material) (26) | 17 MB | – (Engine + ACLPlugin) | `check_vendor_migration.py` PASSED; umgerechnet auf MetaHuman `Tools/retarget_combat_anims.py` (Paket 7a) |
+| 2026-10-04 | Flexible Combat System – Basic (Jon Beardsell, 5.6; Animationen laut Hersteller aus Epics Paragon-Figuren) | `Vendor/FlexibleCombatSystem/` | nur `Roll` + UE4-Mannequin des Pakets mit Materialien (76) – Quelle `G:\FlexibleCombatSystem`, ins Lager kopiert | 281 MB | – (Engine) | `check_vendor_migration.py` PASSED; S7even 04.10.: Ausweichen = Rolle |
 
 ## Befunde
 
