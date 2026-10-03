@@ -1,0 +1,39 @@
+# Fragenkatalog Kampf (Paket 7)
+
+Stand: 2026-10-03. Fragerunde mit S7even, eine Frage pro Nachricht, Antworten hier in der Spalte „Antwort“.
+Danach: Spec v2 §Kampf und Plan Task 7 anpassen, erst dann bauen.
+
+## Ausgangslage (schon entschieden)
+
+- Spec v2 §Kampf: Dodge (Taste, 20 Ausdauer, 4 Richtungen, 0,3 s unverwundbar, 0,8 s Abklingzeit), Parry (erste 0,2 s
+  des Blocks → Angreifer taumelt 1,5 s), Ausdauerkosten je Angriff/Block/Dodge, Regeneration 1 s Pause.
+- Tuning: Spieler 100 Leben, **5–6 Treffer** bis zum Tod – Spieler wie normale Gegner (Fragerunde Konzept 1.9).
+- Waffen im Slice: Schwert, Axt, Speer, Bogen. **Kein Schild** im Slice (01.10.), Schild/Beidhändigkeit P1.
+- Gegner: Bandit Nahkampf, Bandit Bogen, Banditenführer (ESRPG-KI `BT_Human`), Wolf (nachts, Rudel zu 2).
+- Tod: Grab/Loot-Bag mit Inventar, angelegte Ausrüstung bleibt am Spieler; Respawn Bett/Dorf ohne Lore.
+- Ich-Sicht: schlichtes True First Person (02.10.); in Paket 7 prüfen, ob Schlag-Animationen in der Ich-Sicht gut wirken.
+- Ideen aus dem Hyper-Bericht: Lock-on, Trefferreaktion nach Richtung, Block nur von vorn.
+
+## Fragen
+
+| Nr. | Frage | Auswahl (⭐ = Empfehlung) | Antwort |
+|---|---|---|---|
+| A1 | Wie soll sich Kampf anfühlen? | ⭐ fordernd-fair (ESRPG + Dodge/Parry/Ausdauer, wie Spec) · eher actionlastig · eher hart (Soulslike) | **fordernd, aber fair** (wie Spec) |
+| A2 | Zielerfassung (Lock-on) auf einen Gegner? | ⭐ ja, Taste schaltet um · nein | **ja, per Taste** (z. B. mittlere Maustaste) |
+| A3 | Treffer-Reaktion nach Richtung (zuckt zur Seite, taumelt nach hinten)? | ⭐ ja · nur ESRPG-Standard | |
+| A4 | Block nur nach vorn (von hinten trifft immer)? | ⭐ ja · rundum | |
+| A5 | Kampf in der Ich-Sicht? | ⭐ erlaubt, bei Problemen automatisch Schulter-Sicht im Kampf · immer Schulter-Sicht im Kampf · frei | |
+| B1 | Aussehen der Banditen? | ⭐ Fantasy Characters Pack (Rüstungen) · MetaHuman-NPCs · gemischt | |
+| B2 | Wie klug sollen Banditen kämpfen? | ⭐ Gruppe: umzingeln, Bogenschützen halten Abstand, fliehen bei wenig Leben · ESRPG-Standard | |
+| B3 | Banditenführer besonders? | ⭐ mehr Leben + ein Spezialangriff (z. B. Ansturm) · nur stärkere Werte | |
+| B4 | Wölfe? | ⭐ Rudel zu 2–3, nachts, fliehen bei wenig Leben · wie Spec (2, nachts) | |
+| B5 | Banditenlager nach dem Säubern? | ⭐ nach einigen Spieltagen wieder besetzt · bleibt leer (Quest) | |
+| C1 | Grab-Regel so lassen (Inventar im Grab, Ausrüstung bleibt)? | ⭐ ja · alles im Grab · nichts verlieren | |
+| C2 | Wo wacht man nach dem Tod auf? | ⭐ eigenes Bett/Schlafrolle, sonst Dorf · immer Dorf | |
+| C3 | Koop: Mitspieler wiederbeleben (am Boden liegend)? | ⭐ ja, kurzes Zeitfenster · nein, direkt tot | |
+| C4 | Koop: Eigenbeschuss (Mitspieler treffen)? | ⭐ aus · an · nur Pfeile | |
+| D1 | Waffen nutzen sich ab und werden repariert? | ⭐ ja, ESRPG-Haltbarkeit + Reparatur an der Werkbank · nein | |
+| D2 | Fertigkeit durch Nutzung (Schwertkampf usw.) schon in Paket 7? | ⭐ nein, Teil 2 (Fertigkeiten-Paket) · ja | |
+| E1 | Schadenszahlen über Gegnern? | ⭐ aus (Atmosphäre), Einstellung zum Einschalten · an | |
+| E2 | Lebensbalken über Gegnern? | ⭐ nur beim anvisierten Gegner · immer · nie | |
+| F1 | Was zuerst bauen? | ⭐ 1. Dodge/Parry/Ausdauer, 2. Banditen, 3. Waffen, 4. Wolf, 5. Tod/Grab · andere Reihenfolge | |
