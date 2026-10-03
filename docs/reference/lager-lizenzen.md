@@ -117,3 +117,15 @@ Nur als Platzhalter (Infinity Blade, 2014-Look): Pfahlsperren `SM_Log_Spikes_1�
 - Die vier ❌-Ordner (`Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`) stehen auch im neuen Export **nicht** in der Bibliothek → bleibt ❌.
 - Alle übrigen Lager-Ordner sind in dieser Liste erfasst (neu seit 01.10.: nur `Vendor/AnimalVarietyPack` aus dem Wolf-Durchlauf und die Verwaltungsordner `Collections`, `Developers`).
 - Die **53 Neuzugänge der Bibliothek** vom 29.09.–01.10. (u. a. Medieval Village Props, Dungeon Kit, Megaplants, Free Torch Fire, Sit/Squat/Kneel) liegen **noch nicht im Lager**. Übersicht: `docs/fab-library/neu_2026-10-02.md`. Bei Bedarf über den Launcher ins Lager laden.
+
+## Nachtrag 04.10.2026 (Brushify)
+
+| Ordner im Lager | Produkt (Fab-Titel / Hersteller) | Lizenz | Stil passt zu Ash? | Beleg |
+|---|---|---|---|---|
+| `Brushify` | Brushify – Fantasy Pack / Joe Garth (gekauft 03.10.2026, 84,54 €) | ✅ laut Kauf; im Fab-Export vom 02.10. noch nicht enthalten → beim nächsten Export bestätigen | ja – Demo-Karte `Brushify/Maps/Fantasy` lädt in 5.8 ohne Fehler, Optik von S7even als gut bewertet (04.10.) | Launcher-Lauf 03.10. 22:05 (alle Unterordner in derselben Minute); `DesignPacks/Medieval` liegt mit im Pack (geteilte Brushify-Dateien), Inhalt noch prüfen |
+| `Medieval_Environment/Medieval_Houses_Vol2` | Medieval Houses Modular Vol 2 / GameAssetFactory | ✅ P, Pro, UEM | ja – ärmliche Dorfhäuser, **Wahl fürs Tal** (04.10.) | Fab-Export 02.10.; Demo lädt in 5.8 |
+| `Modular_MedievalTown_WI` | Modular Medieval Town with Interior / Wily Pumpkin | ✅ P, Pro, UEM | ja – Innenräume (Taverne, Laden, Heiler) | Fab-Export 02.10.; Demo lädt in 5.8 ohne Fehler (04.10.) |
+| `Windmills` | Countryside: Windmills & Barns / GeorgeShachnev | ✅ P, Pro, UEM | ja – Höfe, Scheunen, Mühle, Zäune | Fab-Export 02.10.; Demo lädt in 5.8 ohne Fehler (04.10.) |
+| `Watermills` | Watermills / Nature Environment / Leartes Studios | ✅ P, Pro, UEM | ja – Wassermühle am Fluss, Rad dreht sich | Fab-Export 02.10.; SampleScene lädt in 5.8 ohne Fehler (04.10.) |
+| `Megaplant_Library` | Megaplants (English Oak, Beech, Hazel, Hornbeam, Elder, Goat Willow, Black Poplar, Aspen, Silver Birch u. a.) / Quixel | ✅ P (nur Personal, Release-Checkliste) | ja – Laubbäume, Wind geht | **braucht Engine-Plugin „Procedural Vegetation Editor“** (experimentell), sonst kein Material |
+| `MedievalVillage` | Medieval Village (Rossi) | Besitz laut Kaufempfehlung 03.10., im Fab-Export 02.10. nicht eindeutig gefunden → beim nächsten Export prüfen | ja – für später (P1), nicht im Slice; `BP_Village_00x` = Fernkulisse | Häuser in 5.8 sauber (04.10.) |

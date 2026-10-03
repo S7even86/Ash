@@ -1,9 +1,9 @@
 """Verschiebt /Game/<Pack> im Lager nach /Game/Vendor/<Pack> (Editor-Move), räumt den alten Ort auf, speichert.
-Aufruf: ue_remote.py "lager_sort_pack.py <Pack>" --project AshLager
+Aufruf: ue_remote.py "lager_sort_pack.py <Pack> [Unterordner1,Unterordner2,...]" --project AshLager
 Darf erneut laufen: Ist das Pack schon verschoben, wird nur noch der alte Ort aufgeräumt.
-Aufräumen: Redirectors → Verweise umbiegen und löschen; liegengebliebene Duplikate (rename_directory lässt
-bei manchen Paketen die alten Dateien stehen, 01.10. beim Animal Variety Pack: 57 von 220) → löschen, aber nur,
-wenn von außerhalb des alten Ordners nichts mehr darauf verweist."""
+Aufräumen: Redirectors am alten Ort bleiben stehen, solange Lager-Karten (Demo, Showroom) darauf verweisen,
+sonst werden sie gelöscht; liegengebliebene Duplikate (01.10. Animal Variety Pack: 57 von 220 – vermutlich
+ebenfalls Redirectors) → löschen, aber nur, wenn von außerhalb des alten Ordners nichts mehr darauf verweist."""
 import sys
 import unreal
 
@@ -30,41 +30,62 @@ refs_opts = unreal.AssetRegistryDependencyOptions(
 
 
 def assets_in(path):
-    return eal.list_assets(path, recursive=True, include_folder=False) if eal.does_directory_exist(path) else []
+    # Paketnamen statt Objektpfade: list_assets liefert bei Redirectors mehrere Objekte je Paket (BP, _C, Default__)
+    if not eal.does_directory_exist(path):
+        return []
+    return sorted({p.split(".")[0] for p in eal.list_assets(path, recursive=True, include_folder=False)})
 
 
-n_src, n_dst = len(assets_in(src)), len(assets_in(dst))
-if n_src == 0 and n_dst == 0:
-    fail(f"weder {src} noch {dst} enthalten Assets")
-if n_dst == 0:
-    if not eal.rename_directory(src, dst):
-        fail(f"rename_directory {src} -> {dst} fehlgeschlagen")
-    print(f"{TAG} verschoben: {n_src} Assets")
-else:
-    print(f"{TAG} {dst} schon belegt ({n_dst}) – nur Aufräumen")
+def sort_one(src, dst):
+    n_src, n_dst = len(assets_in(src)), len(assets_in(dst))
+    if n_src == 0 and n_dst == 0:
+        fail(f"weder {src} noch {dst} enthalten Assets")
+    if n_dst == 0:
+        if not eal.rename_directory(src, dst):
+            fail(f"rename_directory {src} -> {dst} fehlgeschlagen")
+        print(f"{TAG} verschoben: {n_src} Assets")
+    else:
+        print(f"{TAG} {dst} schon belegt ({n_dst}) – nur Aufräumen")
+    return n_src, n_dst
 
-redirectors, orphans = [], []
-for p in assets_in(src):
-    obj = unreal.find_object(None, p) or unreal.load_object(None, p)
-    if obj is not None and obj.get_class().get_name() == "ObjectRedirector":
-        redirectors.append(obj)
-        continue
-    pkg = p.split(".")[0]
-    outside = [str(r) for r in (ar.get_referencers(pkg, refs_opts) or []) if not str(r).startswith(src + "/")]
-    if outside:
-        fail(f"{pkg} liegt noch am alten Ort und wird verwendet von {outside[:3]}")
-    orphans.append(p)
-if redirectors:
-    unreal.AssetToolsHelpers.get_asset_tools().fixup_referencers(redirectors)
-for p in orphans:
-    if not eal.delete_asset(p):
-        fail(f"Duplikat {p} ließ sich nicht löschen")
-eal.save_directory(dst, only_if_is_dirty=False, recursive=True)
-if eal.does_directory_exist(src) and not assets_in(src):
-    eal.delete_directory(src)
-left = assets_in(src)
-n_after = len(assets_in(dst))
-print(f"{TAG} vorher={max(n_src, n_dst)} nachher={n_after} redirectors={len(redirectors)} duplikate_geloescht={len(orphans)} rest_alt={len(left)}")
-if left or n_after < max(n_src, n_dst):
-    fail("Anzahl stimmt nicht oder alter Ordner nicht leer")
-print(f"{TAG} SORTED {pack}")
+
+def is_redirector(pkg):
+    # Python folgt Redirectors beim Laden (load_object/find_object liefern das Ziel), daher Klasse aus der Registry lesen.
+    ad = eal.find_asset_data(pkg)
+    return ad is not None and str(ad.asset_class_path.asset_name) == "ObjectRedirector"
+
+
+def cleanup(src, dst, n_src, n_dst):
+    kept, orphans = [], []
+    for pkg in assets_in(src):
+        outside = [str(r) for r in (ar.get_referencers(pkg, refs_opts) or []) if not str(r).startswith(src + "/")]
+        if is_redirector(pkg):
+            if outside:
+                kept.append(pkg)  # Demo-Karten/Showroom im Lager verweisen noch darauf; für die Migration egal
+            else:
+                orphans.append(pkg)
+            continue
+        if outside:
+            fail(f"{pkg} liegt noch am alten Ort und wird verwendet von {outside[:3]}")
+        orphans.append(pkg)
+    for pkg in orphans:
+        if not eal.delete_asset(pkg):
+            fail(f"Duplikat/Redirector {pkg} ließ sich nicht löschen")
+    eal.save_directory(dst, only_if_is_dirty=False, recursive=True)
+    if eal.does_directory_exist(src) and not assets_in(src):
+        eal.delete_directory(src)
+    left = [p for p in assets_in(src) if not is_redirector(p)]
+    n_after = len(assets_in(dst))
+    print(f"{TAG} vorher={max(n_src, n_dst)} nachher={n_after} redirectors_behalten={len(kept)} geloescht={len(orphans)} rest_alt={len(left)}")
+    if left or n_after < max(n_src, n_dst):
+        fail("Anzahl stimmt nicht oder am alten Ort liegen noch echte Assets")
+
+
+# Optional: nur bestimmte Unterordner verschieben (Komma-Liste). Demo-Karten (Maps/Levels) bleiben so im Lager;
+# rename_directory über das ganze Pack bricht ab, wenn eine Demo-Karte in der MRU-Liste der Editor-ini steht
+# (Dialog "Source code, config INI ... may need Find/Replace", unbeaufsichtigt = Cancel, 04.10.).
+subs = [s.strip("/") for s in sys.argv[2].split(",")] if len(sys.argv) > 2 else [""]
+for sub in subs:
+    s_src, s_dst = (f"{src}/{sub}", f"{dst}/{sub}") if sub else (src, dst)
+    cleanup(s_src, s_dst, *sort_one(s_src, s_dst))
+print(f"{TAG} SORTED {pack} {','.join(subs) if subs != [''] else ''}")
