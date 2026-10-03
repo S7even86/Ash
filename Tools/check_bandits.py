@@ -4,6 +4,8 @@
 #   ihn zu (braucht ein Navigationsnetz auf der Testkarte).
 # Teil „Aussehen“ (Task 3): Test-Bandit Kampf_Bandit_A – Jess-Teile unsichtbar, Fantasy-Modell sichtbar, beide Hände des
 #   Fantasy-Modells höchstens 20 cm von den Jess-Händen (Pose kommt an) im Stand und beim Laufen; im Mitspieler-Fenster ebenso.
+# Teil „Werte und Fraktion“ (Task 4): Bandit 120 Leben, keine Zufalls-Rüstung; greift den Spieler auf Sicht an (ohne Treffer);
+#   ein Treffer von Bandit A macht Bandit B nicht feindlich und kostet B kein Leben.
 import unreal
 
 TAG = "ASH-BANDITCHECK"
@@ -78,9 +80,12 @@ def k_check():
 
 
 # ---------- Aussehen (Task 3) ----------
-def bandit(wi=0):
-    return [a for a in unreal.GameplayStatics.get_all_actors_with_tag(worlds()[wi], "AshKampfBandit") if a.get_actor_label() == "Kampf_Bandit_A"
-            or wi > 0][0]
+def bandit(wi=0, label="Kampf_Bandit_A"):
+    found = unreal.GameplayStatics.get_all_actors_with_tag(worlds()[wi], "AshKampfBandit")
+    if wi > 0:   # Mitspieler-Fenster: Beschriftungen gibt es dort nicht -> nächster am Ort von A
+        a = [x for x in unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshKampfBandit") if x.get_actor_label() == label][0]
+        return min(found, key=lambda x: (x.get_actor_location() - a.get_actor_location()).length())
+    return [x for x in found if x.get_actor_label() == label][0]
 
 
 def look(label, wi=0):
@@ -130,8 +135,59 @@ def v_walk():
     look("Laufen (Host)")
 
 
+# ---------- Werte und Fraktion (Task 4) ----------
+def w_values():
+    b = bandit()
+    mh = b.get_editor_property("MaxHealth")
+    print(f"{TAG} Werte: Leben {b.get_editor_property('Health'):.0f}/{mh:.0f}, Ausrüstung im Behälter "
+          f"{len(b.get_editor_property('EquipmentContainer').call_method('GetItems')) if b.get_editor_property('EquipmentContainer') else '?'}")
+    if abs(mh - 120.0) > 0.5:
+        err(f"Bandit hat {mh:.0f} Leben, erwartet 120")
+    if b.get_editor_property("RandomizeEquipment") or b.get_editor_property("DropEquipmentItemsOnDeath"):
+        err("Bandit würfelt Rüstung aus bzw. lässt sie fallen (unsichtbare Jess-Rüstung)")
+
+
+def w_sight_start():
+    hst = host()
+    b = bandit(0, "Kampf_Bandit_B")
+    # freie Stelle ohne Übungspuppen (die sind Menschen und damit ebenfalls Feinde der Banditen): B schaut nach −Y, Spieler 4 m davor
+    b.set_actor_location(unreal.Vector(2500.0, 1000.0, 100.0), False, False)
+    b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=-90.0), False)
+    hst.set_actor_location(unreal.Vector(2500.0, 600.0, 100.0), False, False)
+    b.spawn_default_controller()
+
+
+def w_sight_check():
+    b = bandit(0, "Kampf_Bandit_B")
+    t = b.get_editor_property("TargetActor")
+    print(f"{TAG} Fraktion: Bandit B sieht den Spieler (ohne Treffer) – Ziel {t.get_name() if t else None}")
+    if t != host():
+        err("Bandit greift den Spieler auf Sicht nicht an")
+
+
+def w_friend_hit():
+    a, b = bandit(0, "Kampf_Bandit_A"), bandit(0, "Kampf_Bandit_B")
+    st["hpB"] = b.get_editor_property("Health")
+    host().set_actor_location(b.get_actor_location() + unreal.Vector(3000.0, 0.0, 0.0), False, False)   # Spieler weg
+    a.spawn_default_controller()
+    data = bpl("MakeCommonDamageData", 20.0, MELEE_TYPE, False)
+    data = data[-1] if isinstance(data, tuple) else data
+    bpl("ApplyAdvancedPointDamage", b, data, a.get_actor_location(), unreal.HitResult(), a.get_controller(), a)
+
+
+def w_friend_check():
+    a, b = bandit(0, "Kampf_Bandit_A"), bandit(0, "Kampf_Bandit_B")
+    t = b.get_editor_property("TargetActor")
+    print(f"{TAG} Fraktion: B nach Treffer von A – Ziel {t.get_name() if t else None}, Leben {st['hpB']:.0f} -> {b.get_editor_property('Health'):.0f}")
+    if t == a:
+        err("Bandit B greift Bandit A nach einem versehentlichen Treffer an")
+    if b.get_editor_property("Health") < st["hpB"] - 0.5:
+        err("Bandit A macht Bandit B Schaden (kein Schaden unter Banditen erwartet)")
+
+
 STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, v_idle), (8.5, v_walk_start), (9.6, v_walk),
-         (10.5, None)]
+         (10.0, w_values), (10.2, w_sight_start), (13.0, w_sight_check), (13.3, w_friend_hit), (14.5, w_friend_check),
+         (15.0, None)]
 
 
 def tick(dt):

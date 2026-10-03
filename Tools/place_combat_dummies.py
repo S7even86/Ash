@@ -34,7 +34,7 @@ def ground(x, y):
 existing = {a.get_actor_label(): a for a in eas.get_all_level_actors() if str(a.get_folder_path()) == FOLDER}
 PLAN = [("Kampf_Testpunkt", unreal.TargetPoint, 600.0, -1300.0, 0.0),
         ("Kampf_Puppe_A", MELEE, 800.0, -1300.0, 180.0),
-        ("Kampf_Puppe_B", MELEE, 1300.0, -1500.0, 180.0)] + ([("Kampf_Bandit_A", BANDIT, 600.0, -900.0, -90.0)] if BANDIT else [])
+        ("Kampf_Puppe_B", MELEE, 1300.0, -1500.0, 180.0)] + ([("Kampf_Bandit_A", BANDIT, 600.0, -900.0, -90.0), ("Kampf_Bandit_B", BANDIT, 900.0, -900.0, -90.0)] if BANDIT else [])
 for label, cls, x, y, yaw in PLAN:
     if label in existing:
         print("ASH-DUMMY vorhanden", label)

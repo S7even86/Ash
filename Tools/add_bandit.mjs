@@ -2,6 +2,11 @@
 // AC_AshBandit (Bauteil an BP_AshEnemy_Bandit_Base, Tools/create_bandits.py):
 //   HideJess (BeginPlay, jeder Rechner): ESRPG-Jess-Teile unsichtbar (bHiddenInGame), das Hauptmesh rechnet die Pose trotzdem
 //     jedes Bild (AlwaysTickPoseAndRefreshBones) – das Fantasy-Modell (Tag AshBanditMesh) übernimmt sie (ABP_AshBandit_Retarget).
+//   ApplyLook (BeginPlay, jeder Rechner): Fantasy-Modell = AshBanditMeshAsset der Figur (je Rolle anders, Kind-Klassen).
+//   ApplyStats (Server, 0,1 s nach BeginPlay – nach dem Start des ESRPG-Attribut-Bauteils): Attribut-Vorlage = AshAttributesRow
+//     der Figur (Leben/Schaden, Tabelle DT_AshEnemyAttributes), neu einlesen, Leben auffüllen.
+// BP_AshEnemy_Bandit_Base.CheckBlocking (Override, ESRPG-Original + Freund): Treffer von Fraktionsfreunden gelten als geblockt
+//   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit.mjs   (Editor offen, kein Play)
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
@@ -67,23 +72,57 @@ async function ensureFn(bp, name, params) {
 }
 
 const AB = "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit";
+const BB = "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base";
+const combat = { category: "Ash|Combat" };
+await ensureVars(BB, [["AshAttributesRow", { refPath: "/Script/Engine.DataTableRowHandle" }, combat],
+  ["AshBanditMeshAsset", { class: "/Script/Engine.SkeletalMesh" }, combat]]);
+await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors: false });
+const BV = n => `(Class|BPAshEnemyBanditBase|Get${n} :self bandit)`;
 
-await writeFn(AB, "HideJess", [], `(fn HideJess ()
-  ; Jess-Teile ausblenden, Pose weiter rechnen (sonst steht das Fantasy-Modell in der Grundpose)
-  (Utilities|Casting|CastToCharacter :Object (Components|GetOwner)
+await writeFn(AB, "ApplyLook", [], `(fn ApplyLook ()
+  ; Fantasy-Modell je Rolle (Variable der Figur); leer = Modell aus der Grundfigur behalten.
+  ; IsValid als Verzweigung (der DSL baut Utilities|IsValid in Ausdrücken als Makro mit Ausführungs-Pins)
+  (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)
     (:then
-      (bind ch (Utilities|Casting|CastToCharacter :Object (Components|GetOwner)))
-      (Class|SkinnedMeshComponent|SetVisibilityBasedAnimTickOption :self (Class|Character|GetMesh :self ch) :VisibilityBasedAnimTickOption "AlwaysTickPoseAndRefreshBones")
-      (for c (Actor|GetComponentsByClass :self ch :ComponentClass "/Script/Engine.SkeletalMeshComponent")
-        (if (not (Components|ComponentHasTag :self c :Tag "AshBanditMesh"))
-          (Development|SetHiddeninGame :self c :NewHidden true :bPropagateToChildren false))))
+      (bind bandit (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)))
+      (Utilities|IsValid ${BV("AshBanditMeshAsset")}
+        (:"Is Valid"
+          (for c (Actor|GetComponentsByClass :self bandit :ComponentClass "/Script/Engine.SkeletalMeshComponent")
+            (if (Components|ComponentHasTag :self c :Tag "AshBanditMesh")
+              (Components|SkeletalMesh|SetSkeletalMeshAsset :self c :NewMesh ${BV("AshBanditMeshAsset")}))))))
+    (:CastFailed)))`);
+await writeFn(AB, "ApplyStats", [], `(fn ApplyStats ()
+  ; Server: ESRPG-Attribut-Vorlage der Rolle setzen, neu einlesen, Leben auf das neue Maximum.
+  ; Bauteil über die Klasse holen – der Getter GetAttributesComponent ist mehrdeutig (gleichnamige Variable am
+  ; ESRPG-Schadens-Bauteil, der DSL nahm die falsche Klasse; Lehre wie LastHitBy 03.10.)
+  (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)
+    (:then
+      (bind bandit (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)))
+      (if (Networking|HasAuthority :self bandit)
+        (Utilities|Casting|CastToBP_AttributesComponent :Object (Actor|GetComponentByClass :self bandit :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesComponent.BP_AttributesComponent_C")
+          (:then
+            (bind attrs (Utilities|Casting|CastToBP_AttributesComponent :Object (Actor|GetComponentByClass :self bandit :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesComponent.BP_AttributesComponent_C")))
+            (Class|BPAttributesComponent|SetAttributesPreset :self attrs :AttributesPreset ${BV("AshAttributesRow")})
+            (Class|BPAttributesComponent|InitComponent :self attrs)
+            (State|ChangeHealth :self bandit :Value 100000.0 :Percent false))
+          (:CastFailed))))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
   const graph = { refPath: `${AB}:EventGraph` };
   for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
-  (CallFunction|HideJess))` });
+  (CallFunction|HideJess)
+  (CallFunction|ApplyLook)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ApplyStats" :Time 0.1 :bLooping false))` });
 }
 await compile(AB);
+
+// Freundestreffer: ESRPG-Original (IsBlocking und Treffer bricht den Block nicht) oder Angreifer ist Fraktionsfreund
+if (!(await graphNames(BB)).includes("CheckBlocking")) await call("add_function_graph", { blueprint: { refPath: BB }, graph_name: "CheckBlocking" });
+await writeFn(BB, "CheckBlocking", [], `(fn CheckBlocking (DamageData InstigatedBy DamageCauser HitInfo)
+  ; Banditen schlagen nicht auf Freunde durch (TargetIsFriendly ist bei leerem Angreifer false)
+  (return (or (AI|TargetIsFriendly DamageCauser)
+              (and (Variables|State|Interactions|GetIsBlocking) (not (DamageSystemLibrary|DamageProperties|DoesDamageBreakBlock DamageData))))))`);
+await compile(BB);
 console.log("ASH-BANDIT fertig");
