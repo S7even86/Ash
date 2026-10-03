@@ -10,6 +10,10 @@
 //   FleeTick (Server, alle 0,25 s): unter FleeBelowHealth des Lebens -> Flucht: KI aus (keine Angriffe mehr), rennt weg vom
 //     Gegner (TargetActor, sonst Spieler 0) bis FleeDistance; kommt der Gegner wieder näher, erneut weg. Kein Zurück in den
 //     Kampf (Review-Fokus 7b: keine Schleife). ESRPG kennt keine Lebens-Schwelle zum Fliehen (esrpg-intern §8).
+//   ChargeTick (Server, alle 0,1 s, nur AshCanCharge der Figur = Anführer): Ansturm (Plan 7b Task 6, Fragerunde B3). Ziel in ChargeMinDist–
+//     ChargeMaxDist, in Sicht, Abklingzeit vorbei -> 1 Ausholen (KI aus, steht ChargeWindup s zum Ziel gedreht = Ausweich-
+//     Fenster) -> 2 Sturm (Tempo ChargeSpeed, läuft durch das Ziel) -> Treffer ChargeDamage über den ESRPG-Schadensweg
+//     (Rolle/Block wirken wie immer) einmal unter 180 cm -> Ende nach Treffer oder 1,2 s, KI wieder an.
 // BP_AshEnemy_Bandit_Base.CheckBlocking (Override, ESRPG-Original + Freund): Treffer von Fraktionsfreunden gelten als geblockt
 //   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit.mjs   (Editor offen, kein Play)
@@ -150,6 +154,9 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
                  (< (Class|BPCharacterBase|GetHealth :self ch) (* (Class|BPCharacterBase|GetMaxHealth :self ch) (Variables|Ash|Combat|GetFleeBelowHealth))))
           (Variables|Default|SetFleeing true)
           (AI|DisableAI :self ch)
+          ; laufenden Schlag abbrechen – sonst trifft der Schwung noch nach Fluchtbeginn (Test 03.10.: 23 Schaden)
+          (Interactions|Base|ResetInteractionStates :self (Utilities|Casting|CastToBP_Character_Human :Object ch))
+          (Animation|StopAnimMontage :self ch)
           (Class|BPCharacterBase|SetShouldRun :self ch :ShouldRun true)
           (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
             (:"Is Valid"
@@ -158,6 +165,9 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
               (Variables|Default|SetFleeFrom (Game|GetPlayerPawn :PlayerIndex 0))))
           (else
             (if (Variables|Default|GetFleeing)
+              ; ESRPG schaltet die KI bei Alarm/neuem Controller wieder ein -> während der Flucht immer aus (Test 03.10.)
+              (if (Class|BPCharacterBase|GetIsEnabledAI :self ch)
+                (AI|DisableAI :self ch))
               (Utilities|IsValid (Variables|Default|GetFleeFrom)
                 (:"Is Valid"
                   (bind away (- (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self (Variables|Default|GetFleeFrom))))
@@ -169,6 +179,75 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
                   (if (and onnav (< (Math|Vector|VectorLength away) (Variables|Ash|Combat|GetFleeDistance)))
                     (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal navpoint)))))))))
     (:CastFailed)))`);
+await ensureVars(BB, [["AshCanCharge", "bool", combat]]);   // je Rolle (Anführer an) – an der Figur, nicht am geerbten Bauteil
+await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors: false });
+await ensureVars(AB, [["ChargeMinDist", "float", combat], ["ChargeMaxDist", "float", combat],
+  ["ChargeCooldown", "float", combat], ["ChargeWindup", "float", combat], ["ChargeSpeed", "float", combat],
+  ["ChargeDamage", "float", combat], ["LastCharge", "float"], ["ChargeState", "int"], ["ChargeStart", "float"], ["ChargeHit", "bool"],
+  ["ChargeTarget", { class: "/Script/Engine.Actor" }]]);
+await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
+const CV = n => `(Variables|Ash|Combat|Get${n})`;
+const DV = n => `(Variables|Default|Get${n})`;
+await writeFn(AB, "EndCharge", [], `(fn EndCharge ()
+  ; Ansturm beenden: Tempo zurück, stehen, KI an (wenn lebendig)
+  (Variables|Default|SetChargeState 0)
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (State|OverrideWalkSpeed :self ch :ShouldOverrideWalkSpeed false :OverridedWalkSpeed 0.0 :OverridedWalkInterpSpeed 10.0)
+      (AI|Navigation|StopMovement :self (Pawn|GetController :self ch))
+      (if (Class|BPCharacterBase|GetIsAlive :self ch)
+        (AI|EnableAI :self ch)))
+    (:CastFailed)))`);
+await writeFn(AB, "ChargeTick", [], `(fn ChargeTick ()
+  (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)))
+      (bind now (Utilities|Time|GetGameTimeinSeconds))
+      (if (and (and (Networking|HasAuthority :self ch) (Class|BPAshEnemyBanditBase|GetAshCanCharge :self ch)) (and (Class|BPCharacterBase|GetIsAlive :self ch) (not ${DV("Fleeing")})))
+        (if (== ${DV("ChargeState")} 0)
+          ; bereit? Ziel gültig, Abstand passt, Abklingzeit vorbei, in Sicht
+          ; nur mit Steuerung (ohne Controller – Tod, Test ohne KI – keine Sichtprüfung; sonst Laufzeitfehler 03.10.)
+          (Utilities|IsValid (Pawn|GetController :self ch)
+            (:"Is Valid"
+          (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
+            (:"Is Valid"
+              (bind tgt (Class|BPCharacterBase|GetTargetActor :self ch))
+              (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self tgt)))
+              (if (and (and (>= d ${CV("ChargeMinDist")}) (<= d ${CV("ChargeMaxDist")}))
+                       (and (>= (- now ${DV("LastCharge")}) ${CV("ChargeCooldown")})
+                            (Controller|LineOfSightTo :self (Pawn|GetController :self ch) :Other tgt)))
+                (Variables|Default|SetChargeTarget tgt)
+                (Variables|Default|SetLastCharge now)
+                (Variables|Default|SetChargeStart now)
+                (Variables|Default|SetChargeState 1)
+                (AI|DisableAI :self ch)
+                (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0
+                  :Yaw (.yaw (Math|Rotator|FindLookatRotation :Start (Transformation|GetActorLocation :self ch) :Target (Transformation|GetActorLocation :self tgt)))) :bTeleportPhysics false))))))
+          (else
+            (if (== ${DV("ChargeState")} 1)
+              ; Ausholen vorbei -> stürmen: Tempo hoch, durch das Ziel hindurch (2 m dahinter)
+              (if (>= (- now ${DV("ChargeStart")}) ${CV("ChargeWindup")})
+                (Variables|Default|SetChargeState 2)
+                (Variables|Default|SetChargeStart now)
+                (Variables|Default|SetChargeHit false)
+                (State|OverrideWalkSpeed :self ch :ShouldOverrideWalkSpeed true :OverridedWalkSpeed ${CV("ChargeSpeed")} :OverridedWalkInterpSpeed 100.0)
+                (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch)
+                  :Goal (+ (Transformation|GetActorLocation :self ${DV("ChargeTarget")})
+                           (* (Math|Vector|Normalize (- (Transformation|GetActorLocation :self ${DV("ChargeTarget")}) (Transformation|GetActorLocation :self ch))) 200.0))))
+              (else
+                ; Sturm: einmal treffen, wenn nah genug; Ende nach Treffer oder 1,2 s
+                (if (and (not ${DV("ChargeHit")})
+                         (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self ${DV("ChargeTarget")})) 180.0))
+                  (Variables|Default|SetChargeHit true)
+                  (DamageSystemLibrary|ApplyDamage|ApplyAdvancedPointDamage :DamagedActor ${DV("ChargeTarget")}
+                    :DamageData (DamageSystemLibrary|MakeDamageData|MakeCommonDamageData :Damage ${CV("ChargeDamage")} :DamageTypeClass "/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee.BP_DamageType_Melee_C")
+                    :HitFromDirection (Transformation|GetActorLocation :self ch) :EventInstigator (Pawn|GetController :self ch) :DamageCauser ch)
+                  (CallFunction|EndCharge)
+                  (else
+                    (if (>= (- now ${DV("ChargeStart")}) 1.2)
+                      (CallFunction|EndCharge))))))))))
+    (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
   const graph = { refPath: `${AB}:EventGraph` };
@@ -177,7 +256,8 @@ await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors
   (CallFunction|HideJess)
   (CallFunction|ApplyLook)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ApplyStats" :Time 0.1 :bLooping false)
-  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FleeTick" :Time 0.25 :bLooping true))` });
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FleeTick" :Time 0.25 :bLooping true)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ChargeTick" :Time 0.1 :bLooping true))` });
 }
 await compile(AB);
 

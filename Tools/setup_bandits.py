@@ -43,6 +43,8 @@ eal.save_loaded_asset(dt, only_if_is_dirty=False)
 bp = unreal.load_asset(f"{EN}/BP_AshEnemy_Bandit_Base")
 cdo = unreal.get_default_object(bp.generated_class())
 cdo.set_editor_property("AshAttributesRow", unreal.DataTableRowHandle(data_table=dt, row_name="Ash_Bandit"))
+cdo.set_editor_property("AlarmRadius", 3000.0)   # Task 6: Lager-Alarm 30 m (ESRPG 5 m)
+cdo.set_editor_property("AshCanCharge", False)
 for k in ("RandomizeEquipment", "DropEquipmentItemsOnDeath", "RandomizeMeshes", "UseEquipmentAttributes"):
     cdo.set_editor_property(k, False)
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)
@@ -58,7 +60,7 @@ ROLES = {
     "Melee": {"mesh": f"{FP}/Warrior/Mesh/SK_Warrior", "weapon": "Weapon_Sword", "row": "Ash_Bandit"},
     "Archer": {"mesh": f"{FP}/Fantasy_Barbarian/Mesh/SK_Fantasy_Barbarian_Full", "weapon": "Weapon_Bow", "row": "Ash_BanditArcher",
                "RangeDistance": 2000.0, "ThreatDistance": 900.0},
-    "Leader": {"mesh": f"{FP}/RPG_Knight/Mesh/SK_Knight_Full", "weapon": "Weapon_Sword", "row": "Ash_BanditLeader"},   # Axt: ca. 65 je Treffer (03.10.) – Schwert + Grundschaden 20 = ca. 40
+    "Leader": {"mesh": f"{FP}/RPG_Knight/Mesh/SK_Knight_Full", "weapon": "Weapon_Sword", "row": "Ash_BanditLeader", "AshCanCharge": True},   # Axt: ca. 65 je Treffer (03.10.) – Schwert + Grundschaden 20 = ca. 40
 }
 for role, v in ROLES.items():
     rbp = unreal.load_asset(f"{EN}/BP_AshEnemy_Bandit_{role}")
@@ -69,7 +71,7 @@ for role, v in ROLES.items():
     w = rc.get_editor_property("WeaponItem")
     w.import_text(re.sub(r'RowName="[^"]*"', f'RowName="{v["weapon"]}"', w.export_text(), count=1))
     rc.set_editor_property("WeaponItem", w)
-    for k in ("RangeDistance", "ThreatDistance"):
+    for k in ("RangeDistance", "ThreatDistance", "AshCanCharge"):
         if k in v:
             rc.set_editor_property(k, v[k])
     unreal.BlueprintEditorLibrary.compile_blueprint(rbp)
@@ -86,6 +88,10 @@ acdo.set_editor_property("HitReactCooldown", 2.5)
 acdo.set_editor_property("LastHitReact", -100.0)
 acdo.set_editor_property("FleeBelowHealth", 0.25)   # Plan Task 7: FleeBelowHealth 0.25
 acdo.set_editor_property("FleeDistance", 2500.0)    # Plan 7b Task 5: Fluchtweite 25 m
+# Ansturm (Task 6, Anführer): 6–12 m, alle 8 s, 0,6 s Ausholen (Ausweich-Fenster), Tempo 1100, Schaden 40 (Plan Task 7 LeaderDamage)
+for k, v in {"ChargeMinDist": 600.0, "ChargeMaxDist": 1200.0, "ChargeCooldown": 8.0, "ChargeWindup": 0.6, "ChargeSpeed": 1100.0,
+             "ChargeDamage": 40.0, "LastCharge": -100.0}.items():
+    acdo.set_editor_property(k, v)
 unreal.BlueprintEditorLibrary.compile_blueprint(ab)
 print(TAG, "AC_AshBandit Abklingzeit", unreal.get_default_object(ab.generated_class()).get_editor_property("HitReactCooldown"))
 for p in ["/Game/Ash/Systems/Combat/AC_AshBandit", "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base", "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"]:

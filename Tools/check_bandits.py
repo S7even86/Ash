@@ -10,8 +10,11 @@
 #   steht der Bandit 1,5 s ohne KI (greift nicht an) und kämpft danach weiter.
 # Teil „Flucht“ (Task 5): Bandit unter 25 % Leben läuft weg (Abstand wächst um ≥ 3 m in 3 s), greift nicht mehr an
 #   (Spieler-Leben bleibt), stirbt bei 0.
+# Teil „Lager“ (Task 6): Spieler trifft Bandit A → Bandit B 10 m weiter greift ebenfalls an (Alarm 30 m statt ESRPG 5 m).
+#   Anführer aus 9 m: holt aus (steht ca. 0,6 s) und stürmt dann los (schneller als 600 cm/s), trifft mit 32–48.
 # Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
 #   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
+import sys
 import unreal
 
 TAG = "ASH-BANDITCHECK"
@@ -242,10 +245,18 @@ def dmg_start(label, spot):
 
 def calm_all():
     # Testteile sauber trennen: alle KI-Figuren (Puppen, Banditen) verlieren ihren Controller und stehen still
+    # ESRPG behält Ziel, Bedrohung und Feindliste in der Figur – ohne Löschen greifen Figuren im nächsten Teil alte Ziele an
     for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Pawn):
+        if p.is_player_controlled():
+            continue
         c = p.get_controller()
-        if c and not p.is_player_controlled():
+        if c:
             c.destroy_actor()
+        for fn in ("ClearTargetActor", "ClearThreatActor"):
+            try:
+                p.call_method(fn)
+            except Exception:
+                pass
 
 
 def refill_host(hst):
@@ -274,6 +285,10 @@ def dmg_check(label, lo, hi, hp_want):
         b = placed(label)
         drops = st.get("drops", [])
         t = b.get_editor_property("TargetActor")
+        cm = [x for x in b.get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")]
+        if cm:
+            print(f"{TAG} Rollen: {label} Zustand – Phase {cm[0].get_editor_property('ChargeState')}, flieht {cm[0].get_editor_property('Fleeing')}, "
+                  f"KI an {b.get_editor_property('IsEnabledAI')}, Leben {b.get_editor_property('Health'):.0f}")
         print(f"{TAG} Rollen: {label} Treffer auf den Spieler {drops}, Leben {b.get_editor_property('MaxHealth'):.0f}, "
               f"Ziel {t.get_name() if t else None}, Abstand {(b.get_actor_location() - host().get_actor_location()).length():.0f}")
         if not drops:
@@ -441,17 +456,92 @@ def f_dead():
         err("fliehender Bandit stirbt nicht")
 
 
-STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, v_idle), (8.5, v_walk_start), (9.6, v_walk),
-         (10.0, w_values), (10.2, w_sight_start), (11.8, w_sight_check), (13.3, w_friend_hit), (14.5, w_friend_check),
-         (15.0, r_roles), (15.2, dmg_start("Kampf_Bandit_A", unreal.Vector(2000.0, 1000.0, 100.0))),
-         (21.2, dmg_check("Kampf_Bandit_A", 24.0, 36.0, 120.0)),
-         (21.5, dmg_start("Kampf_Bandit_Chef", unreal.Vector(1000.0, 1000.0, 100.0))),
-         (27.5, dmg_check("Kampf_Bandit_Chef", 32.0, 48.0, 250.0)),
-         (27.8, bow_start), (40.0, bow_check),
-         (40.5, s_hit1), (41.0, s_hit2), (44.0, s_hit3),
-         (44.5, p_start), (45.6, p_parry), (46.3, p_during), (47.8, p_after),
-         (48.3, f_start), (49.5, f_wound), (52.5, f_check), (53.0, f_dead),
-         (53.5, None)]
+# ---------- Lager (Task 6) ----------
+def a_start():
+    calm_all()
+    a, b, hst = placed("Kampf_Bandit_A"), placed("Kampf_Bandit_Bogen"), host()   # B ist nach dem Flucht-Teil tot
+    a.set_actor_location(unreal.Vector(1000.0, 1000.0, 100.0), False, False)
+    b.set_actor_location(unreal.Vector(2000.0, 1000.0, 100.0), False, False)
+    b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0), False)   # schaut vom Geschehen weg (sieht nichts)
+    hst.set_actor_location(unreal.Vector(1000.0, 800.0, 100.0), False, False)
+    a.spawn_default_controller()
+    b.spawn_default_controller()
+
+
+def a_hit():
+    hit(placed("Kampf_Bandit_A"), host(), 5.0)
+
+
+def a_check():
+    b = placed("Kampf_Bandit_Bogen")
+    t = b.get_editor_property("TargetActor")
+    print(f"{TAG} Lager: Bogenschütze (10 m weiter, schaut weg) nach Treffer auf A – Ziel {t.get_name() if t else None}")
+    if t != host():
+        err("Lager-Alarm erreicht den Bogenschützen in 10 m nicht")
+    calm_all()
+
+
+def c_start():
+    calm_all()
+    c, hst = placed("Kampf_Bandit_Chef"), host()
+    spot = unreal.Vector(500.0, 0.0, 100.0)
+    c.set_actor_location(spot, False, False)
+    c.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0), False)
+    hst.set_actor_location(spot + unreal.Vector(900.0, 0.0, 0.0), False, False)
+    refill_host(hst)
+    c.spawn_default_controller()
+    hit(c, hst, 1.0)
+    st["c_vmax"], st["c_watch"] = 0.0, True
+    st["drops"], st["hp_last"], st["watch"] = [], hst.get_editor_property("Health"), True
+
+
+def c_watch():
+    if st.get("c_watch"):
+        st["c_vmax"] = max(st["c_vmax"], placed("Kampf_Bandit_Chef").get_velocity().length())
+
+
+def c_check():
+    st["c_watch"], st["watch"] = False, False
+    drops = st.get("drops", [])
+    c = placed("Kampf_Bandit_Chef")
+    comp = [x for x in c.get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")][0]
+    t = c.get_editor_property("TargetActor")
+    print(f"{TAG} Lager: Anführer-Zustand – Phase {comp.get_editor_property('ChargeState')}, KI an {c.get_editor_property('IsEnabledAI')}, "
+          f"Ziel {t.get_name() if t else None}, Controller {c.get_controller().get_class().get_name() if c.get_controller() else None}, "
+          f"darf stürmen {c.get_editor_property('AshCanCharge')}, flieht {comp.get_editor_property('Fleeing')}, "
+          f"Leben {c.get_editor_property('Health'):.0f}/{c.get_editor_property('MaxHealth'):.0f}, Abstand {(c.get_actor_location() - host().get_actor_location()).length():.0f}")
+    print(f"{TAG} Lager: Anführer-Ansturm aus 9 m – höchstes Tempo {st['c_vmax']:.0f} cm/s, Treffer {drops}")
+    if st["c_vmax"] < 600.0:
+        err(f"Anführer stürmt nicht (höchstes Tempo {st['c_vmax']:.0f} cm/s, erwartet > 600)")
+    if not drops:
+        err("Anführer-Ansturm trifft nicht")
+    calm_all()
+
+
+# Teile laufen je in einer eigenen frischen Play-Sitzung (Banditen alarmieren sich im 30-m-Umkreis gegenseitig und ESRPG
+# behält Ziele/Feindlisten – in einer gemeinsamen Sitzung verfälschten sich die Teile, 03.10.). Zeiten relativ zum Start (4 s).
+# Aufruf eines Teils: Tools/run_check.sh "Tools/check_bandits.py rollen_nah" ASH-BANDITCHECK; alle: Tools/check_bandits_all.sh
+PARTS = {
+    "ki": [(0.0, k_start), (0.5, k_hit), (3.5, k_check)],
+    "aussehen": [(0.0, v_idle), (0.5, v_walk_start), (1.6, v_walk)],
+    "werte": [(0.0, w_values), (0.2, w_sight_start), (1.8, w_sight_check), (2.1, w_friend_hit), (3.3, w_friend_check)],
+    "rollen_nah": [(0.0, r_roles), (0.2, dmg_start("Kampf_Bandit_A", unreal.Vector(2000.0, 1000.0, 100.0))),
+                   (6.2, dmg_check("Kampf_Bandit_A", 24.0, 36.0, 120.0))],
+    "rollen_chef": [(0.0, dmg_start("Kampf_Bandit_Chef", unreal.Vector(1000.0, 1000.0, 100.0))),
+                    (6.0, dmg_check("Kampf_Bandit_Chef", 32.0, 48.0, 250.0))],
+    "bogen": [(0.0, bow_start), (12.2, bow_check)],
+    "taumeln": [(0.0, s_hit1), (0.5, s_hit2), (3.5, s_hit3), (4.0, p_start), (5.1, p_parry), (5.8, p_during), (7.3, p_after)],
+    "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
+    "alarm": [(0.0, a_start), (1.0, a_hit), (2.5, a_check)],
+    "ansturm": [(0.0, c_start), (6.0, c_check)],
+}
+WANT = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
+STEPS, t0 = [], 4.0
+for name in WANT:
+    STEPS += [(t0 + dt, fn) for dt, fn in PARTS[name]]
+    t0 = STEPS[-1][0] + 0.5
+STEPS.append((t0, None))
+print(f"{TAG} Teile {WANT}")
 
 
 def tick(dt):
@@ -459,6 +549,7 @@ def tick(dt):
     if les.is_in_play_in_editor() and st["t"] > 3.0:
         try:
             dmg_watch()
+            c_watch()
         except Exception as e:
             err(f"Schaden-Messung: {e}")
             st["watch"] = False
