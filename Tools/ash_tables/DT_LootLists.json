@@ -4944,5 +4944,111 @@
 				"MaxDecay": -1
 			}
 		]
+	},
+	{
+		"Name": "Ash_Debug_Kleidung",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Debug_Kleidung"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Linen_Body"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Linen_Legs"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Wool_Body"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Wool_Legs"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Leather_Body"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Leather_Legs"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
 	}
 ]

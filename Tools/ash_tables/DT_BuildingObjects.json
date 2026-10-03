@@ -336,7 +336,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Campfire"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Campfire.BP_Building_Campfire_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshCampfire.BP_AshCampfire_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Campfire.T_Icon_Campfire'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Campfire_001.SM_Campfire_001'",
