@@ -250,3 +250,19 @@ await writeFn(MANAGER, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
       (return true))))`);
 await compile(MANAGER);
 console.log("ASH-WCTRL Abfolgen und Regenstaerke geschrieben");
+
+// ---------- Neues Wetter nach dem Durchschlafen (Aufgabe 4) ----------
+// ACHTUNG: überschreibt FinishSkipNight aus Tools/add_sleep_fade.mjs (gleicher Ablauf, dazu der Wetter-Wurf).
+await writeFn(GAMESTATE, "FinishSkipNight", [], `(fn FinishSkipNight ()
+  ; alle schlafen: Uhr auf den Morgen, alle wecken, Wetter fuer den Morgen neu bestimmen (Fragerunde Wetter E3)
+  (Variables|Default|SetSkipPending false)
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (bind hours (Class|BPAshWeatherManager|SkipToMorning :self manager))
+      (for ps (Variables|GameState|GetPlayerArray)
+        (CallFunction|WakePlayer :PlayerState ps :Hours hours))
+      (Class|BPAshWeatherManager|PickNextWeather :self manager))
+    (:"Is Not Valid")))`);
+await compile(GAMESTATE);
+console.log("ASH-WCTRL Neuwurf nach dem Schlafen geschrieben");

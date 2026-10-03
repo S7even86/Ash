@@ -134,6 +134,7 @@ await writeFn(GAMESTATE, "SkipNight", [], `(fn SkipNight ()
         (Class|BPAshWeatherManager|SetSleepFadeStart :self manager :SleepFadeStart (GameState|GetServerWorldTimeSeconds :self self))
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FinishSkipNight" :Time ${MGR("GetSleepSkipDelay")} :bLooping false)))
     (:"Is Not Valid")))`);
+// ACHTUNG: Tools/add_weather_control.mjs schreibt FinishSkipNight neu (Wetter-Wurf nach dem Schlafen) – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.
 await writeFn(GAMESTATE, "FinishSkipNight", [], `(fn FinishSkipNight ()
   (Variables|Default|SetSkipPending false)
   (bind manager (Class|BFLAshWorld|GetWeatherManager))

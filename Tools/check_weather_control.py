@@ -155,7 +155,33 @@ def strength_visible():
         err(f"Temperatur bei Nieselregen {st['mod_light']:.2f}, erwartet −3,9")
 
 
-STEPS = [(12.0, sequences), (13.5, strength), (25.0, strength_visible), (26.0, None)]
+def sleep_prep():
+    # 20× hintereinander (ohne Zeit dazwischen): 23 Uhr, Regen, Durchschlafen. Ohne Neuwurf altert das Wetter nur um die
+    # übersprungenen 7 Stunden (SkipToMorning: Rest − 7 × DayLengthMinutes × 2,5 s) und läuft weiter, solange Rest bleibt.
+    m = manager()
+    gs = unreal.GameplayStatics.get_game_state(m.get_world())
+    aged = 7.0 * cdo.get_editor_property("DayLengthMinutes") * 2.5
+    st["kept"], st["times"] = 0, []
+    for _ in range(20):
+        m.call_method("SetTimeOfDay", (23.0,))
+        m.call_method("SetWeather", (tagv("Ash.Weather.Rain"),))
+        before = m.get_editor_property("WeatherSecondsLeft")   # lesen ist erlaubt, setzen nicht
+        gs.call_method("FinishSkipNight")
+        after = m.get_editor_property("WeatherSecondsLeft")
+        st["times"].append(m.get_editor_property("TimeOfDay"))
+        if before - aged > 0 and abs(after - (before - aged)) < 0.5:
+            st["kept"] += 1
+
+
+def sleep_check():
+    m = manager()
+    print(f"{TAG} nach dem Schlafen: Uhrzeiten {min(st['times']):.2f}–{max(st['times']):.2f}, Wetter nur gealtert {st['kept']}× von 20")
+    if not all(5.9 < t < 6.5 for t in st["times"]):
+        err(f"nach dem Schlafen {st['times']} Uhr, erwartet ca. 6")
+    if st["kept"] > 0:
+        err(f"Wetter nach dem Schlafen {st['kept']}× nicht neu bestimmt (nur gealtert)")
+
+STEPS = [(12.0, sequences), (13.5, strength), (25.0, strength_visible), (27.0, sleep_prep), (29.0, sleep_check), (30.0, None)]
 
 
 def tick(dt):
