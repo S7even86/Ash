@@ -74,7 +74,8 @@ const combat = { category: "Ash|Combat" };
 // ---------- Task 2: Kampfwerte ----------
 await ensureVars(CH, [
   ["ParryWindow", "float", combat], ["BlockConeDegrees", "float", combat], ["BlockStaminaCost", "float", combat],
-  ["StaggerSeconds", "float", combat], ["AshBlockStart", "float", combat]]);
+  ["StaggerSeconds", "float", combat], ["AshBlockStart", "float", combat],
+  ["ParryLockout", "float", combat], ["AshBlockEnd", "float", combat]]);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
 console.log("ASH-COMBAT Kampfwerte angelegt");
 
@@ -105,9 +106,13 @@ await writeFn(CH, "AshStagger", [["Target", { class: "/Script/Engine.Actor" }]],
     (:CastFailed)))`);
 // SetBlockingMode hat keine Rückgabe -> nur als Ereignis überschreibbar: Ereignis SetBlockingMode -> AshSetBlockingMode
 await writeFn(CH, "AshSetBlockingMode", [["NewBlocking", "bool"]], `(fn AshSetBlockingMode (NewBlocking)
-  ; wie ESRPG (Server), dazu den Beginn des Blocks merken: Parier-Fenster = die ersten ParryWindow s
-  (Variables|State|Interactions|SetShouldBlocking NewBlocking)
-  (Variables|Ash|Combat|SetAshBlockStart (select NewBlocking (Utilities|Time|GetGameTimeinSeconds) -100.0)))`);
+  ; wie ESRPG (Server), dazu Beginn und Ende des Blocks merken (Parier-Fenster nur beim Wechsel aus -> an, Sperre nach
+  ; dem Loslassen: Review 04.10.). Erst die Zeiten setzen, dann ShouldBlocking (der Getter "war" ist ein reiner Knoten).
+  (bind now (Utilities|Time|GetGameTimeinSeconds))
+  (Variables|Ash|Combat|SetAshBlockEnd (select (and (Variables|State|Interactions|GetShouldBlocking) (not NewBlocking)) now ${C("AshBlockEnd")}))
+  (Variables|Ash|Combat|SetAshBlockStart (select (and NewBlocking (not (Variables|State|Interactions|GetShouldBlocking))) now
+    (select NewBlocking ${C("AshBlockStart")} -100.0)))
+  (Variables|State|Interactions|SetShouldBlocking NewBlocking))`);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
 {
   const graph = { refPath: `${CH}:EventGraph` };
@@ -146,9 +151,12 @@ await writeFn(CH, "CheckBlocking", [], `(fn CheckBlocking (DamageData Instigated
   ; Block (von vorn, genug Ausdauer, Treffer bricht den Block nicht) -> abgefangen, kostet BlockStaminaCost; sonst Treffer.
   (bind angle (CallFunction|AshAngleTo :Other DamageCauser))
   (bind front (<= angle (* 0.5 ${C("BlockConeDegrees")})))
-  (bind guard (Variables|State|Interactions|GetShouldBlocking))
+  ; blockbar sind nur Treffer von Figuren (Review 04.10.): Feuer, Fallen, Treffer ohne Angreifer treffen immer
+  (bind byPawn (Utilities|ClassIsChildOf (Utilities|GetClass DamageCauser) "/Script/Engine.Pawn"))
+  (bind guard (and byPawn (Variables|State|Interactions|GetShouldBlocking)))
   (bind breaks (DamageSystemLibrary|DamageProperties|DoesDamageBreakBlock DamageData))
-  (bind fresh (<= (- (Utilities|Time|GetGameTimeinSeconds) ${C("AshBlockStart")}) ${C("ParryWindow")}))
+  (bind fresh (and (<= (- (Utilities|Time|GetGameTimeinSeconds) ${C("AshBlockStart")}) ${C("ParryWindow")})
+                   (>= (- ${C("AshBlockStart")} ${C("AshBlockEnd")}) ${C("ParryLockout")})))
   (bind enough (>= (Variables|State|Energy|GetEnergy) ${C("BlockStaminaCost")}))
   (if (and (and guard front) (and fresh (not breaks)))
     (CallFunction|AshStagger :Target DamageCauser)

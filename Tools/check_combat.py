@@ -236,10 +236,47 @@ def b_break():
 
 
 def b_nocauser():
-    hst = host()
+    # Review 04.10. (Fund 1): nur Treffer von Figuren sind blockbar – Umgebung (Feuer, Fallen, ohne Angreifer) trifft immer
+    w, hst = worlds()[0], host()
     h0 = hp(hst)
     hit(hst, None)
-    expect_hit("blockend, Treffer ohne Angreifer", h0, hp(hst), True)
+    expect_hit("blockend, Treffer ohne Angreifer", h0, hp(hst), False)
+    refill(hst)
+    tp = [a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.TargetPoint) if a.get_actor_label() == "Kampf_Testpunkt"][0]
+    face(hst, tp)
+    hst.call_method("SetBlockingMode", (True,))
+    st["envblock"] = True
+
+
+def b_env():
+    w, hst = worlds()[0], host()
+    tp = [a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.TargetPoint) if a.get_actor_label() == "Kampf_Testpunkt"][0]
+    h0, e0 = hp(hst), en(hst)
+    hit(hst, tp)
+    expect_hit("blockend gegen Umgebung (kein Angreifer-Figur)", h0, hp(hst), False)
+    refill(hst)
+    face(hst, dummy(w, "Kampf_Puppe_A"))
+    hst.call_method("SetBlockingMode", (False,))
+
+
+def b_spam_on():
+    host().call_method("SetBlockingMode", (True,))
+
+
+def b_spam_off():
+    host().call_method("SetBlockingMode", (False,))
+
+
+def b_spam_hit():
+    # Review 04.10. (Fund 2): erneutes Drücken kurz nach dem Loslassen öffnet kein Parier-Fenster (Sperre) – normaler Block
+    w, hst = worlds()[0], host()
+    hst.call_method("SetBlockingMode", (True,))
+    h0, e0 = hp(hst), en(hst)
+    hit(hst, dummy(w, "Kampf_Puppe_A"))
+    expect_hit("Block-Tippen (0,3 s nach Loslassen)", h0, hp(hst), True)
+    print(f"{TAG} Block – Tippen: Ausdauer {e0:.0f} → {en(hst):.0f} (Parieren kostet nichts, Block 10)")
+    if abs((e0 - en(hst)) - 10.0) > 0.6:
+        err("schnelles Tippen gab wieder ein Parier-Fenster (keine Block-Kosten)")
     hst.call_method("SetBlockingMode", (False,))
 
 
@@ -415,6 +452,11 @@ def d_attack_check():
 
 def d_client_check():
     m = [p for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], PC) if not p.is_locally_controlled()][0]
+    mc = [p for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[1], PC) if p.is_locally_controlled()][0]
+    dy = abs((mc.get_actor_rotation().yaw - m.get_actor_rotation().yaw + 180.0) % 360.0 - 180.0)
+    print(f"{TAG} Ausweichen: Mitspieler-Drehung Server {m.get_actor_rotation().yaw:.0f}°, eigenes Fenster {mc.get_actor_rotation().yaw:.0f}° (Abstand {dy:.0f}°)")
+    if dy > 20.0:
+        err(f"Mitspieler-Rolle: eigenes Fenster dreht anders als der Server ({dy:.0f}°) – Zurückschnappen")
     print(f"{TAG} Ausweichen: Mitspieler auf dem Server – kann Schaden nehmen {m.get_editor_property('bCanBeDamaged')}, Montage {montage_on(m)}")
     if m.get_editor_property("bCanBeDamaged"):
         err("Mitspieler-Rolle kam nicht beim Server an (verwundbar)")
@@ -482,8 +524,8 @@ def r_check(k):
 
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
-         (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.8, b_client),
-         (19.5, l_start), (20.5, l_follow), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
+         (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.6, b_env), (18.8, b_client), (19.0, b_spam_on), (19.1, b_spam_off), (19.4, b_spam_hit),
+         (19.8, l_start), (20.5, l_follow), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
          (29.5, d_start), (29.65, d_during), (30.1, d_after), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
          (32.4, d_client_check),
          (33.5, r_hit(0)), (33.8, r_check(0)), (35.5, r_hit(1)), (35.8, r_check(1)), (37.5, r_hit(2)), (37.8, r_check(2)),

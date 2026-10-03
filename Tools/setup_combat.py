@@ -16,6 +16,8 @@ VALUES = {
         "BlockConeDegrees": 120.0,       # Block wirkt nur in diesem Kegel nach vorn (Fragerunde Kampf A4)
         "BlockStaminaCost": 10.0,        # Ausdauer je abgefangenem Treffer (Spec)
         "StaggerSeconds": 1.5,           # parierter Angreifer taumelt (Spec; Handlungssperre der KI in 7b)
+        "ParryLockout": 0.5,             # nach dem Loslassen so lange kein neues Parier-Fenster (Review 04.10.: kein Dauer-Parieren)
+        "AshBlockEnd": -100.0, "AshBlockStart": -100.0,
         "AttackEnergyConsumption": -15.0,     # ESRPG: negativ = Verbrauch; Spec 15 je Angriff (ESRPG-Standard −1)
         "BlockEnergyRestorationTime": 1.0,    # Regenerations-Pause nach Verbrauch (Spec 1 s; ESRPG-Standard 5)
         "BaseEnergyRestoration": 15.0,        # Erholung je Sekunde (ESRPG 5; Spec offen – Ruling, im Handtest prüfen)

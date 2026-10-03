@@ -9,10 +9,11 @@ Angreifers (Banditen folgen in 7b). Tasten: linke Alt = Ausweichen, Mausrad-Klic
 ## Ausweichen (Rolle)
 - [ ] **k1** Rolle in Bewegungsrichtung (vorn/hinten/links/rechts) · **k2** ohne Bewegung nach hinten
 - [ ] **k3** kostet 20 Ausdauer, zweite Rolle innerhalb 0,8 s geht nicht · **k4** Treffer während der Rolle ohne Wirkung
-- [ ] **k5** keine Rolle mitten im Angriff (nicht automatisch prüfbar) · **k6** Mitspieler-Rolle in beiden Fenstern · **k7** Aussehen
+- [ ] **k5** keine Rolle mitten im Angriff (nicht automatisch prüfbar) · **k6** Mitspieler-Rolle in beiden Fenstern gleich, ohne Zurückspringen · **k7** Aussehen
 
 ## Block und Parieren
-- [ ] **b1** Block von vorn hält (−10 Ausdauer) · **b2** von hinten/Seite trifft · **b3** Parieren im ersten Moment · **b4** ohne Ausdauer bricht der Block
+- [ ] **b1** Block von vorn hält (−10 Ausdauer) · **b2** von hinten/Seite trifft · **b3** Parieren im ersten Moment (ohne Kosten; Zucken des Angreifers erst mit Banditen) · **b4** ohne Ausdauer bricht der Block
+- [ ] **b5** Mitspieler blockt/pariert selbst · **b6** kein Dauer-Parieren durch Antippen (Sperre 0,5 s) · **b7** Lagerfeuer-Schaden lässt sich nicht blocken
 
 ## Ausdauer
 - [ ] **a1** ca. 6 Schläge, dann leer · **a2** 1 s Pause, dann Erholung (15/s – Gefühl?)
@@ -33,7 +34,7 @@ Angreifers (Banditen folgen in 7b). Tasten: linke Alt = Ausweichen, Mausrad-Klic
 
 | Prüfung | Inhalt | Ergebnis |
 |---|---|---|
-| `Tools/check_combat.py` | Kampfwerte, Testpuppen, Schadenszahlen-Standard; Ausdauer-Pause 1 s; Block vorn/hinten, Block-Kosten, Parieren (Puppe zuckt), Block bricht ohne Ausdauer, Treffer ohne Angreifer, Mitspieler pariert auf dem Server; Lock-on (Ziel, Kamera folgt, Balken nur am Ziel, Ziel stirbt → nächstes, > 30 m frei, Balken 5 s nach Treffer); Rolle (−20, 0,3 s unverwundbar, Abklingzeit, ohne Ausdauer keine, Mitspieler über Server-Befehl, Tod während der Rolle bleibt unverwundbar-tot); Treffer-Animation nach Richtung (4) | PASSED |
+| `Tools/check_combat.py` | Kampfwerte, Testpuppen, Schadenszahlen-Standard; Ausdauer-Pause 1 s; Block vorn/hinten, Block-Kosten, Parieren (Puppe zuckt), Block bricht ohne Ausdauer, Treffer ohne Angreifer bzw. von Nicht-Figuren nicht blockbar, Mitspieler pariert auf dem Server, kein Parieren durch Antippen (Sperre); Lock-on (Ziel, Kamera folgt, Balken nur am Ziel, Ziel stirbt → nächstes, > 30 m frei, Balken 5 s nach Treffer); Rolle (−20, 0,3 s unverwundbar, Abklingzeit, ohne Ausdauer keine, Mitspieler über Server-Befehl, Tod während der Rolle bleibt unverwundbar-tot); Treffer-Animation nach Richtung (4) | PASSED |
 | `Tools/check_combat_anims.py` | Rolle und Treffer-Animationen auf dem MetaHuman-Skelett mit Root Motion, Tabellenzeilen | PASSED |
 | `Tools/check_server_rpc.py` | Werkzeug-Prüfung für Server-Befehle (nur mit Probe, siehe Ledger Task 1) | PASSED (04.10., mit Probe) |
 
