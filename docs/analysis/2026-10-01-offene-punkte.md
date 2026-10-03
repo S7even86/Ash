@@ -37,7 +37,11 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **Testkarte nachts** heller als das Tal (dort Auto-Belichtung, im Tal MGE-Belichtung) – nur Testkarte.
 - **Hersteller-Materialien** (MGE-Grundmaterialien, Gras, Stroh, Fichten) sind per Skript verändert und nicht in git. Nach einer Neuinstallation eines Pakets: `Tools/setup_weather_ground.py` erneut ausführen. Sicherungen: `Ash/Saved/VendorBackup/2026-10-01/`, Originale auf `I:\MedievalGameEnvironment\Content`.
 
+- **Wetter Schritt 1 gebaut (Nacht 03.10.):** Zustand „bewölkt“ (Platz 3), Abfolgen je Jahreszeit + Tageszeit (`WeatherTransitions`, `WeatherTimeFactors`, Werte in `Tools/setup_weather_control.py`), Regenstärke 0,2–1,0 mit „Nieselregen/Starkregen“, Temperatur nach Stärke, gespeichert; Spieltag 60 Minuten; nach dem Durchschlafen neues Wetter. Bau `Tools/add_weather_control.mjs`, Prüfung `Tools/check_weather_control.py`. Handtest: Seite „Ash Testlauf Nachtrag“, Gruppe „Wetter Schritt 1“ (ws1–ws7). Rest des Wetters (Sturm, Wind, Nässe, Geräusche …) nach Paket 7.
+
 ## D. Paket 7 (Kampf) – vorbereitet, nicht begonnen
+
+- **Fragerunde Kampf 03.10. abends** (`docs/analysis/2026-10-03-fragenkatalog-kampf.md`): fordernd-fair, Lock-on per Taste, Treffer-Reaktion nach Richtung, Block nur nach vorn, Ich-Sicht erlaubt (sonst automatisch Schulter-Sicht), Banditen aus dem Fantasy Characters Pack, kämpfen als Gruppe, Anführer mit Spezialangriff, Wölfe 2–3 nachts und fliehen verletzt, Lager nach einigen Tagen neu besetzt, Grab-Regel bleibt, Respawn am Bett/Schlafrolle, Wiederbeleben im Koop (~30 s), kein Eigenbeschuss, Haltbarkeit + Reparatur, Fertigkeiten erst Teil 2, Schadenszahlen aus (einschaltbar), Lebensbalken nur beim anvisierten Gegner. **Offen: F1 Reihenfolge.**
 
 - Ich-Sicht: True First Person ohne Halte-Pose (02.10. entschieden). Offen: im Kampf (Paket 7) prüfen, ob Schlag-Animationen in der Ich-Sicht gut aussehen; Blickfeld nach deinem Ausprobieren festlegen (`FirstPersonFOV` in `Tools/setup_fp_holdpose.py`).
 - Weiter offen aus Paket 3: Körper-Ausrichtung für Mitspieler in der Ich-Sicht auf dem Server, Blickgrenzen ±80°.

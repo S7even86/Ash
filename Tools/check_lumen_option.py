@@ -52,7 +52,13 @@ def cvars():
 
 
 def set_lumen(on):
-    unreal.get_default_object(bfl_cls).call_method("SetLumenOn", (world(), on))
+    # Der versteckte Welt-Parameter der Blueprint-Bibliothek steht je nach Kompilier-Stand vorn oder hinten
+    # (03.10.: nach Neu-Kompilieren hinten) – beide Reihenfolgen versuchen.
+    cdo = unreal.get_default_object(bfl_cls)
+    try:
+        cdo.call_method("SetLumenOn", (world(), on))
+    except TypeError:
+        cdo.call_method("SetLumenOn", (on, world()))
 
 
 def saved_off():

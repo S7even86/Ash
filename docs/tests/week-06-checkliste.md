@@ -90,10 +90,19 @@ Regen/Schnee/Nässe baut sich langsam auf: Boden ganz nass nach ca. 45 s Regen, 
 - [ ] **n4** Nachts im Nebel (`ke * SetTimeOfDay 22`): Laternen und Fackeln haben einen Schein.
 - [ ] **n5** Beide Fenster zeigen den Nebel; Bildrate noch flüssig.
 
+## Wetter Schritt 1 (neu, Nacht 03.10.; Seite „Ash Testlauf Nachtrag“, Gruppe „Wetter Schritt 1“)
+
+- [ ] **ws1** Bewölkt (`ke * SetWeatherIndex 3`): grauer Himmel, gedämpfte Sonne, kein Regen, Anzeige „bewölkt“.
+- [ ] **ws2** Nieselregen (`ke * SetWeatherIndex 2`, dann `ke * SetRainStrength 0.3`): dünner Regen, Anzeige „Nieselregen“, im zweiten Fenster genauso.
+- [ ] **ws3** Starkregen (`ke * SetRainStrength 1`): dichter Regen, Anzeige „Starkregen“.
+- [ ] **ws4** Wetter folgt aufeinander: Regen kommt nie direkt aus klarem Himmel (nur nach „bewölkt“ oder Nebel).
+- [ ] **ws5** Spieltag 60 Minuten: eine Spielstunde ≈ 2,5 Minuten.
+- [ ] **ws6** Nach dem Schlafen neues Wetter (Regen, 22 Uhr, beide schlafen → am Morgen neu bestimmt).
+- [ ] **ws7** Regen-Spritzer: kleine Wasserkronen am Boden (abends mit S7even eingestellt).
+
 ## Bekannt, kein Fehler
 
 - **Regen/Schnee am Boden nur auf den umgebauten Materialien:** Landschaft, Wege, Gelände-Felsen, Dächer, Balken/Wände (MGE) und ESRPG-Bauteile/-Felsen. Bäume, Pflanzen und Figuren bleiben trocken und schneefrei.
-- **Keine Aufprall-Spritzer** am Boden (die hingen am Regen-Emitter des Pakets, der im 2-Fenster-Play nichts zeigt).
 - **Später beitretender Spieler** sieht zuerst trockenen Boden, der dann nass wird (Nässe/Schnee rechnet jeder Rechner selbst).
 - **Hinlegen an Ort und Stelle:** Die Figur legt sich dort hin, wo sie steht (ESRPG-Schlaf-Animation), nicht auf das Bett.
 - **Bett freigeben:** E am eigenen Bett heißt jetzt „Schlafen“; freigeben geht nur noch durch Abbauen (Holzhammer).
@@ -120,6 +129,7 @@ Aufruf: `Tools/run_check.sh <Skript> <Kennung>` (Editor offen, 2 Fenster).
 | `Tools/check_campfire_damage.py` (03.10.) | jedes Lagerfeuer (`BP_AshCampfire`, Bautabelle): aus = kein Schaden, an = 1,3 m daneben keiner, mittendrin Schaden | PASSED |
 | `Tools/check_sleep_fade.py` (03.10.) | „Die Nacht vergeht“ nicht beim Einloggen, beim Schlafen schwarz in beiden Fenstern | PASSED |
 | `Tools/check_rain_night.py` (03.10.) | Regen nachts mit Eigenschimmer (13 Uhr 0, 23 Uhr Stellwert) in beiden Fenstern | PASSED |
+| `Tools/check_weather_control.py` (03.10. nachts) | Wetter Schritt 1: 4 Zustände (bewölkt), gleich lange Listen, Tabellen; Abfolgen (klar → nie direkt Regen, bewölkt → oft Regen, Nebel morgens häufiger), Tabelle außerhalb = 0; Regenstärke 0,2–1,0, Konsole `SetWeatherIndex 2` = voll, `SetRainStrength 0.3` → „Nieselregen“, Regendichte 0,3 und Temperatur −3,9 in beiden Fenstern; Durchschlafen würfelt das Wetter neu (20/20) | PASSED |
 | `Tools/check_weather_fx.py` (01.10.) | Regen/Schnee-Stärke, Spawnraten an der Kamera, Nässe = MPC, Bildschirmtropfen, Dach schaltet ab (nur für den Spieler darunter), Winter → Schnee + Schneedecke + „Schnee“, Sommer → Schmelzen, Konsole `SetSeasonIndex` | PASSED |
 
 Nicht automatisch geprüft: Aufstehen im Fenster des Mitspielers, Kleidung (Isolation), Laden über das Hauptmenü, abgemeldeter Mitspieler (s8), Optik.
