@@ -28,10 +28,10 @@ Danach: Spec v2 §Kampf und Plan Task 7 anpassen, erst dann bauen.
 | B3 | Banditenführer besonders? | ⭐ mehr Leben + ein Spezialangriff (z. B. Ansturm) · nur stärkere Werte | **stärkere Werte + ein Spezialangriff** (z. B. Ansturm) |
 | B4 | Wölfe? | ⭐ Rudel zu 2–3, nachts, fliehen bei wenig Leben · wie Spec (2, nachts) | **Rudel 2–3, nachts, kreisen ein, fliehen verletzt** |
 | B5 | Banditenlager nach dem Säubern? | ⭐ nach einigen Spieltagen wieder besetzt · bleibt leer (Quest) | **nach einigen Spieltagen neu besetzt** (z. B. 5) |
-| C1 | Grab-Regel so lassen (Inventar im Grab, Ausrüstung bleibt)? | ⭐ ja · alles im Grab · nichts verlieren | |
-| C2 | Wo wacht man nach dem Tod auf? | ⭐ eigenes Bett/Schlafrolle, sonst Dorf · immer Dorf | |
-| C3 | Koop: Mitspieler wiederbeleben (am Boden liegend)? | ⭐ ja, kurzes Zeitfenster · nein, direkt tot | |
-| C4 | Koop: Eigenbeschuss (Mitspieler treffen)? | ⭐ aus · an · nur Pfeile | |
+| C1 | Grab-Regel so lassen (Inventar im Grab, Ausrüstung bleibt)? | ⭐ ja · alles im Grab · nichts verlieren | **so lassen** (Inventar + Schnellleiste ins Grab, Ausrüstung bleibt) |
+| C2 | Wo wacht man nach dem Tod auf? | ⭐ eigenes Bett/Schlafrolle, sonst Dorf · immer Dorf | **zuletzt benutztes Bett/Schlafrolle, sonst Dorf** |
+| C3 | Koop: Mitspieler wiederbeleben (am Boden liegend)? | ⭐ ja, kurzes Zeitfenster · nein, direkt tot | **ja, etwa 30 s am Boden**, Mitspieler belebt per Halten einer Taste |
+| C4 | Koop: Eigenbeschuss (Mitspieler treffen)? | ⭐ aus · an · nur Pfeile | **aus** |
 | D1 | Waffen nutzen sich ab und werden repariert? | ⭐ ja, ESRPG-Haltbarkeit + Reparatur an der Werkbank · nein | |
 | D2 | Fertigkeit durch Nutzung (Schwertkampf usw.) schon in Paket 7? | ⭐ nein, Teil 2 (Fertigkeiten-Paket) · ja | |
 | E1 | Schadenszahlen über Gegnern? | ⭐ aus (Atmosphäre), Einstellung zum Einschalten · an | |
