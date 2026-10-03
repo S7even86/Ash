@@ -54,4 +54,84 @@ if prop("DayLengthMinutes") != 60.0:
 for name, want in (("RainStrengthMin", 0.2), ("RainStrengthMax", 1.0), ("DrizzleBelow", 0.4), ("HeavyAbove", 0.75)):
     if prop(name) is not None and abs(prop(name) - want) > 1e-6:
         err(f"{name} {prop(name)}, erwartet {want}")
-print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
+
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+mgr_cls = mgr_bp.generated_class()
+st = {"t": 0.0, "i": 0}
+
+
+def tagv(name):
+    t = unreal.GameplayTag()
+    t.import_text(f'(TagName="{name}")')
+    return t
+
+
+def manager():
+    ws = sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
+    return unreal.GameplayStatics.get_actor_of_class(ws[0], mgr_cls)
+
+
+def counts(start, hour, n=300):
+    m = manager()
+    m.call_method("SetTimeOfDay", (hour,))
+    c = {}
+    for _ in range(n):
+        m.call_method("SetWeather", (tagv(start),))   # nie set_editor_property an Play-Actors (Global Constraints)
+        m.call_method("PickNextWeather")
+        k = tag_name(m.get_editor_property("WeatherState")).split(".")[-1]
+        c[k] = c.get(k, 0) + 1
+    return c
+
+
+def sequences():
+    c = counts("Ash.Weather.Clear", 13.0)
+    print(f"{TAG} Herbst 13 Uhr, von klar: {c}")
+    if c.get("Rain", 0) != 0:
+        err(f"klar → Regen direkt {c.get('Rain')}×, erwartet 0")
+    if c.get("Overcast", 0) < 60:
+        err(f"klar → bewölkt nur {c.get('Overcast', 0)}× von 300, erwartet um 120")
+    c = counts("Ash.Weather.Overcast", 13.0)
+    print(f"{TAG} Herbst 13 Uhr, von bewölkt: {c}")
+    if c.get("Rain", 0) < 80:
+        err(f"bewölkt → Regen nur {c.get('Rain', 0)}× von 300, erwartet um 135")
+    morning = counts("Ash.Weather.Clear", 7.0).get("Fog", 0)
+    noon = counts("Ash.Weather.Clear", 13.0).get("Fog", 0)
+    print(f"{TAG} Nebel aus klar: 7 Uhr {morning}×, 13 Uhr {noon}×")
+    if not morning > noon * 2:
+        err(f"Nebel morgens ({morning}) nicht deutlich häufiger als mittags ({noon})")
+    # außerhalb der Tabelle: Gewicht 0 statt Absturz/Index −1
+    m = manager()
+    w1, w2 = m.call_method("TransitionWeight", (99, 0)), m.call_method("TransitionWeight", (0, 99))
+    print(f"{TAG} außerhalb der Tabelle: {w1}, {w2}")
+    if w1 != 0.0 or w2 != 0.0:
+        err(f"TransitionWeight außerhalb der Tabelle {w1}/{w2}, erwartet 0")
+
+
+STEPS = [(12.0, sequences), (13.0, None)]
+
+
+def tick(dt):
+    st["t"] += dt
+    if st["i"] >= len(STEPS):
+        if not les.is_in_play_in_editor():
+            unreal.unregister_slate_post_tick_callback(h)
+            print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
+        return
+    t, fn = STEPS[st["i"]]
+    if st["t"] < t:
+        return
+    st["i"] += 1
+    try:
+        fn() if fn else les.editor_request_end_play()
+    except Exception as e:
+        err(f"Ausnahme: {e}")
+        st["i"] = len(STEPS)
+        les.editor_request_end_play()
+
+
+if errs:
+    print(f"{TAG} FAILED ({len(errs)} Fehler)")
+else:
+    les.editor_request_begin_play()
+    h = unreal.register_slate_post_tick_callback(tick)
+    print(f"{TAG} gestartet")

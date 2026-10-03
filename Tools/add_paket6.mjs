@@ -282,6 +282,7 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
       ${lookup("WeatherStates", "WeatherState", "WeatherMinMinutes")}
       ${lookup("WeatherStates", "WeatherState", "WeatherMaxMinutes")}))))`);
 
+  // ACHTUNG: Tools/add_weather_control.mjs schreibt PickNextWeather (Abfolgen je Jahreszeit/Tageszeit) neu – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.
   await writeFn(MANAGER, "PickNextWeather", [], `(fn PickNextWeather ()
   ; Server: naechstes Wetter nach Gewicht ziehen. Der Wurf wird gemerkt (der Zufalls-Knoten wuerfelt sonst bei jeder
   ; Benutzung neu); gewaehlt ist der erste Eintrag, dessen aufgelaufenes Gewicht ueber dem Wurf liegt.
