@@ -107,7 +107,55 @@ def sequences():
         err(f"TransitionWeight außerhalb der Tabelle {w1}/{w2}, erwartet 0")
 
 
-STEPS = [(12.0, sequences), (13.0, None)]
+def both():
+    ws = sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
+    return [unreal.GameplayStatics.get_actor_of_class(w, mgr_cls) for w in ws]
+
+
+def strength():
+    m = manager()
+    m.call_method("SetTimeOfDay", (13.0,))
+    vals = []
+    for _ in range(100):
+        m.call_method("SetWeather", (tagv("Ash.Weather.Overcast"),))
+        m.call_method("PickNextWeather")
+        if tag_name(m.get_editor_property("WeatherState")) == "Ash.Weather.Rain":
+            vals.append(m.get_editor_property("PrecipStrength"))
+    print(f"{TAG} Regenstärken: {len(vals)} Würfe" + (f", min {min(vals):.2f} max {max(vals):.2f}" if vals else ""))
+    if not vals or min(vals) < 0.2 or max(vals) > 1.0 or max(vals) - min(vals) < 0.4:
+        err("Regenstärke nicht zufällig zwischen 0,2 und 1,0")
+    # Konsole: voller Regen bleibt voll (Handtests)
+    unreal.SystemLibrary.execute_console_command(m.get_world(), "ke * SetWeatherIndex 2")
+    if m.get_editor_property("PrecipStrength") != 1.0:
+        err(f"SetWeatherIndex 2: Stärke {m.get_editor_property('PrecipStrength')}, erwartet 1,0")
+    unreal.SystemLibrary.execute_console_command(m.get_world(), "ke * SetRainStrength 0.3")
+    st["mod_light"] = m.call_method("GetTemperatureModifier")
+    st["text_light"] = m.call_method("GetClockText")
+    # Spielstand: Stärke wird gespeichert (alter Stand ohne Eintrag lädt mit 1,0, siehe LoadData_BPI)
+    vars_ = [str(v) for v in m.call_method("GetFormattedVariables_BPI")]
+    if not any("PrecipStrength" in v for v in vars_):
+        err(f"PrecipStrength fehlt in GetFormattedVariables_BPI {vars_}")
+
+
+def strength_visible():
+    ms = both()
+    for m, who in zip(ms, ("Host", "Mitspieler")):
+        ps = m.get_editor_property("PrecipStrength")
+        rain = m.get_editor_property("RainBlend")
+        txt = m.call_method("GetClockText")
+        print(f"{TAG} {who}: Stärke {ps:.2f}, RainBlend {rain:.2f}, Anzeige „{txt}“")
+        if abs(ps - 0.3) > 0.01:
+            err(f"{who}: Stärke {ps}, erwartet 0,3 (repliziert)")
+        if abs(rain - 0.3) > 0.05:
+            err(f"{who}: RainBlend {rain:.2f}, erwartet ca. 0,3")
+        if "Nieselregen" not in txt:
+            err(f"{who}: Anzeige „{txt}“, erwartet „Nieselregen“")
+    # 13 Uhr: kein Nacht-Abzug, also nur Wetter: −6 × (0,5 + 0,5 · 0,3) = −3,9
+    if abs(st["mod_light"] - (-3.9)) > 0.05:
+        err(f"Temperatur bei Nieselregen {st['mod_light']:.2f}, erwartet −3,9")
+
+
+STEPS = [(12.0, sequences), (13.5, strength), (25.0, strength_visible), (26.0, None)]
 
 
 def tick(dt):

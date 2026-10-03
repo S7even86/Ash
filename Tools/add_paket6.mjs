@@ -252,6 +252,7 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
   (return (or (>= (Variables|Default|GetTimeOfDay) (Variables|Ash|Tuning|GetNightStartHour))
               (< (Variables|Default|GetTimeOfDay) (Variables|Ash|Tuning|GetNightEndHour)))))`);
 
+  // ACHTUNG: Tools/add_weather_control.mjs schreibt diese Funktion neu (Regenstärke, Wetter Schritt 1) – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.
   await writeFn(MANAGER, "GetTemperatureModifier", [["Modifier", "float", "out"]], `(fn GetTemperatureModifier ()
   ; Wetter (klar 0, Nebel -3, Regen -6) plus Nacht (-8); AC_AshTemperature zaehlt das zur Basis-Temperatur
   (bind night (CallFunction|IsNight))
@@ -299,6 +300,7 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
   (Variables|Default|SetWeatherState (Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetWeatherStates) (Variables|Default|GetPickIndex)))
   (CallFunction|RollWeatherDuration))`);
 
+  // ACHTUNG: Tools/add_weather_control.mjs schreibt diese Funktion neu (Regenstärke, Wetter Schritt 1) – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.
   await writeFn(MANAGER, "SetWeather", [["NewState", TAG]], `(fn SetWeather (NewState)
   ; Server: Wetter festlegen (Ereignisse, Laden, Test); es haelt so lange wie ein gezogenes Wetter dieser Art.
   ; Beim Mitspieler (Konsole im falschen Fenster): Hinweis statt stiller Wirkungslosigkeit
@@ -383,6 +385,7 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
 
   // Speichern/Laden über ESRPG (Elternklasse BP_AshSaveActor, feste negative SaveID): Uhr, Tag, Wetter als Texte
   // "Name_/_Wert". Das Wetter als Platz in der Liste WeatherStates (Blueprints können aus einem Namen keinen Tag machen).
+  // ACHTUNG: Tools/add_weather_control.mjs schreibt diese Funktion neu (Regenstärke, Wetter Schritt 1) – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.
   await writeFn(MANAGER, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
   (Utilities|Array|Clear (Variables|Default|GetSaveVars))
   (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Float|FormatFloatVariabletoString "TimeOfDay" (Variables|Default|GetTimeOfDay)))
@@ -392,6 +395,7 @@ const SAVE_ACTOR = "/Game/Ash/Core/BP_AshSaveActor.BP_AshSaveActor";
   (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Float|FormatFloatVariabletoString "WeatherSecondsLeft" (Variables|Default|GetWeatherSecondsLeft)))
   (return (Variables|Default|GetSaveVars)))`);
 
+  // ACHTUNG: Tools/add_weather_control.mjs schreibt diese Funktion neu (Regenstärke, Wetter Schritt 1) – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.
   await writeFn(MANAGER, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
   ; Fehlt der Eintrag (alter Spielstand, neues Spiel), bleibt alles wie es ist. Immer "true": ein "false" meldet ESRPG
   ; als Fehler in roter Schrift.

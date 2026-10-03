@@ -217,6 +217,7 @@ const VEC = (x, y, z) => `(Math|Vector|MakeVector :X ${x} :Y ${y} :Z ${z})`;
   const HOUR = "(Math|Float|Floor (Variables|Default|GetTimeOfDay))";
   const MIN = `(Math|Float|Floor (* (- (Variables|Default|GetTimeOfDay) (Math|Conversions|ToFloat(Integer) ${HOUR})) 60.0))`;
   const WNAME = `(select snowing ${T("SnowName")} (Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetWeatherNames) (Math|Integer|Max(Integer) (Utilities|Array|FindItem (Variables|Ash|Tuning|GetWeatherStates) (Variables|Default|GetWeatherState)) 0)))`;
+  // ACHTUNG: Tools/add_weather_control.mjs schreibt diese Funktion neu (Regenstärke, Wetter Schritt 1) – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.
   await writeFn(MANAGER, "GetClockText", [["ClockText", "string", "out"]], `(fn GetClockText ()
   (bind snowing (CallFunction|IsSnowing))
   (return ${S(S(S(S(S(S(S('"Tag "', "(Utilities|String|ToString(Integer) (Variables|Default|GetDayCount))"), '", "'),

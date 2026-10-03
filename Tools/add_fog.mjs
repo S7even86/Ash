@@ -184,6 +184,7 @@ const LFV = { class: "/Script/Engine.LocalFogVolumeComponent" };
         (select (>= (Utilities|Array|FindItem (Variables|Ash|Tuning|Get${states}) (Variables|Default|Get${state})) 0) 1.0 0.0))`;
   const PRECIP = lookup("WeatherStates", "WeatherState", "WeatherPrecip");
 
+  // ACHTUNG: Tools/add_weather_control.mjs schreibt diese Funktion neu (Regenstärke, Wetter Schritt 1) – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.
   await writeFn(MANAGER, "UpdateVisuals", [["DeltaSeconds", "float"]], `(fn UpdateVisuals (DeltaSeconds)
   ; Jeder Rechner, jedes Bild: Nebel, Bodennebel, Bewoelkung, Regen und Schnee weich zum Wert des aktuellen Wetters
   ; ueberblenden und dem Himmels-Treiber der Karte geben. Ohne Treiber in der Karte passiert nichts (naechstes Bild erneut).

@@ -110,7 +110,6 @@ await writeFn(MANAGER, "TransitionWeight", [["From", "int"], ["To", "int"], ["We
        (Utilities|Array|Get(acopy) ${T("WeatherTimeFactors")} (Math|Integer|Clamp(Integer) tidx 0 (- ${LEN("WeatherTimeFactors")} 1))))
     0.0)))`);
 
-const PICK_TAIL = "(CallFunction|RollWeatherDuration)";
 const writePick = tail => writeFn(MANAGER, "PickNextWeather", [], `(fn PickNextWeather ()
   ; Server: naechstes Wetter aus der Abfolge-Tabelle (Jahreszeit, aktuelles Wetter, Tageszeit). Summe 0 (Tabelle
   ; leer/zu kurz): Wetter bleibt, nur neue Dauer.
@@ -129,6 +128,125 @@ const writePick = tail => writeFn(MANAGER, "PickNextWeather", [], `(fn PickNextW
     (Variables|Default|SetPickIndex (+ ${V("PickIndex")} (select (and (>= ${V("PickAcc")} 0.0) (and (<= ${V("PickAcc")} ${V("PickRoll")}) (< to2 (- n 1)))) 1 0))))
   (Variables|Default|SetWeatherState (Utilities|Array|Get(acopy) ${T("WeatherStates")} ${V("PickIndex")}))
   ${tail})`);
-await writePick(PICK_TAIL);
+
+// ---------- Regenstärke (Aufgabe 3) ----------
+// Listen-Zugriff wie add_paket6.mjs: Wert zum aktuellen Zustand, fehlt er in der Liste, gilt 0
+const LOOK = (states, state, values) =>
+  `(* (Utilities|Array|Get(acopy) ${T(values)} (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${T(states)} ${V(state)}) 0))
+      (select (>= (Utilities|Array|FindItem ${T(states)} ${V(state)}) 0) 1.0 0.0))`;
+const PRECIP = LOOK("WeatherStates", "WeatherState", "WeatherPrecip");
+
+await writeFn(MANAGER, "RollPrecipStrength", [], `(fn RollPrecipStrength ()
+  ; Server: Staerke des Niederschlags fuer das neue Wetter (Niesel- bis Starkregen); ohne Niederschlag 1,0
+  (bind roll (Math|Random|RandomFloatinRange ${T("RainStrengthMin")} ${T("RainStrengthMax")}))
+  (Variables|Default|SetPrecipStrength (select (> ${PRECIP} 0.0) roll 1.0)))`);
+
+await writeFn(MANAGER, "GetPrecipFactor", [["Factor", "float", "out"]], `(fn GetPrecipFactor ()
+  ; Niederschlag des Wetters (0/1) mal Staerke - fuer Regen-/Schneedichte
+  (return (* ${PRECIP} ${V("PrecipStrength")})))`);
+
+await writeFn(MANAGER, "SetRainStrength", [["Strength", "float"]], `(fn SetRainStrength (Strength)
+  ; Konsole (Host): ke * SetRainStrength 0.3
+  (if (Networking|HasAuthority)
+    (Variables|Default|SetPrecipStrength (Math|Float|Clamp(Float) Strength 0.0 1.0))
+    (else
+      (Development|PrintString :InString "Nur im Fenster des Hosts (das Fenster im Editor) - hier aendert der Befehl nichts." :bPrintToScreen true :bPrintToLog true :Duration 6.0))))`);
+
+await writePick("(CallFunction|RollPrecipStrength)\n  (CallFunction|RollWeatherDuration)");
+
+await writeFn(MANAGER, "SetWeather", [["NewState", TAG]], `(fn SetWeather (NewState)
+  ; Server: Wetter festlegen (Laden, Test, Konsole) - volle Staerke, damit Handtests sichtbaren Regen zeigen
+  (if (Networking|HasAuthority)
+    (Variables|Default|SetWeatherState NewState)
+    (Variables|Default|SetPrecipStrength 1.0)
+    (CallFunction|RollWeatherDuration)
+    (else
+      (Development|PrintString :InString "Nur im Fenster des Hosts (das Fenster im Editor) - hier aendert der Befehl nichts." :bPrintToScreen true :bPrintToLog true :Duration 6.0))))`);
+
+await writeFn(MANAGER, "GetTemperatureModifier", [["Modifier", "float", "out"]], `(fn GetTemperatureModifier ()
+  ; Wetter (Niederschlag nach Staerke: halb bis voll) plus Nacht; AC_AshTemperature zaehlt das zur Basis-Temperatur
+  (bind night (CallFunction|IsNight))
+  (bind scale (select (> ${PRECIP} 0.0) (+ 0.5 (* 0.5 ${V("PrecipStrength")})) 1.0))
+  (return (+ (* ${LOOK("WeatherStates", "WeatherState", "WeatherTempMods")} scale)
+             (select night ${T("NightTempMod")} 0.0))))`);
+
+// UpdateVisuals wie Tools/add_fog.mjs, Regen-/Schnee-Ziel = GetPrecipFactor (Wetter × Stärke)
+await writeFn(MANAGER, "UpdateVisuals", [["DeltaSeconds", "float"]], `(fn UpdateVisuals (DeltaSeconds)
+  ; Jeder Rechner, jedes Bild: Nebel, Bodennebel, Bewoelkung, Regen und Schnee weich zum Wert des aktuellen Wetters
+  ; ueberblenden und dem Himmels-Treiber der Karte geben. Ohne Treiber in der Karte passiert nichts (naechstes Bild erneut).
+  (bind air (CallFunction|GetBaseTemperature))
+  (bind snowing (CallFunction|IsSnowing))
+  (bind precip (CallFunction|GetPrecipFactor))
+  (Variables|Default|SetFogBlend (Math|Interpolation|FInterpTo :Current (Variables|Default|GetFogBlend)
+    :Target ${LOOK("WeatherStates", "WeatherState", "WeatherFogAdd")} :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
+  (Variables|Default|SetGroundFogBlend (Math|Interpolation|FInterpTo :Current ${V("GroundFogBlend")}
+    :Target ${LOOK("WeatherStates", "WeatherState", "WeatherGroundFog")} :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
+  (Variables|Default|SetOvercastBlend (Math|Interpolation|FInterpTo :Current (Variables|Default|GetOvercastBlend)
+    :Target ${LOOK("WeatherStates", "WeatherState", "WeatherOvercast")} :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
+  (Variables|Default|SetRainBlend (Math|Interpolation|FInterpTo :Current ${V("RainBlend")}
+    :Target (select snowing 0.0 precip) :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
+  (Variables|Default|SetSnowBlend (Math|Interpolation|FInterpTo :Current ${V("SnowBlend")}
+    :Target (select snowing precip 0.0) :DeltaTime DeltaSeconds :InterpSpeed ${T("VisualBlendSpeed")}))
+  (bind seasonIndex (Utilities|Array|FindItem ${T("SeasonStates")} ${V("Season")}))
+  (Utilities|IsValid (Variables|Default|GetSkyDriver)
+    (:"Is Valid"
+      (Class|BPAshSkyDriver|ApplySky :self (Variables|Default|GetSkyDriver) :TimeOfDay (Variables|Default|GetTimeOfDay)
+        :FogAdd (Variables|Default|GetFogBlend) :Overcast (Variables|Default|GetOvercastBlend))
+      (Class|BPAshSkyDriver|ApplyPrecipitation :self (Variables|Default|GetSkyDriver) :Rain ${V("RainBlend")} :Snow ${V("SnowBlend")}
+        :AirTemp air :DeltaSeconds DeltaSeconds)
+      (Class|BPAshSkyDriver|ApplyGroundFog :self (Variables|Default|GetSkyDriver) :TimeOfDay (Variables|Default|GetTimeOfDay)
+        :WeatherFog ${V("GroundFogBlend")} :Rain (+ ${V("RainBlend")} ${V("SnowBlend")}) :SeasonIndex seasonIndex
+        :Day ${V("DayCount")} :DeltaSeconds DeltaSeconds))
+    (:"Is Not Valid"
+      (CallFunction|FindSkyDriver))))`);
+
+// Uhr-Zeile wie Tools/add_weather_fx.mjs; Regen je nach Stärke "Nieselregen" / "Regen" / "Starkregen"
+const S = (a, b) => `(Utilities|String|Append ${a} ${b})`;
+const HOUR = "(Math|Float|Floor (Variables|Default|GetTimeOfDay))";
+const MIN = `(Math|Float|Floor (* (- (Variables|Default|GetTimeOfDay) (Math|Conversions|ToFloat(Integer) ${HOUR})) 60.0))`;
+const BASENAME = `(Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetWeatherNames) (Math|Integer|Max(Integer) (Utilities|Array|FindItem (Variables|Ash|Tuning|GetWeatherStates) (Variables|Default|GetWeatherState)) 0))`;
+const RAINNAME = `(select (< ${V("PrecipStrength")} ${T("DrizzleBelow")}) ${T("DrizzleName")}
+  (select (> ${V("PrecipStrength")} ${T("HeavyAbove")}) ${T("HeavyName")} ${BASENAME}))`;
+const WNAME = `(select snowing ${T("SnowName")} (select (> ${PRECIP} 0.0) ${RAINNAME} ${BASENAME}))`;
+await writeFn(MANAGER, "GetClockText", [["ClockText", "string", "out"]], `(fn GetClockText ()
+  (bind snowing (CallFunction|IsSnowing))
+  (return ${S(S(S(S(S(S(S('"Tag "', "(Utilities|String|ToString(Integer) (Variables|Default|GetDayCount))"), '", "'),
+    `(Utilities|String|ToString(Integer) ${HOUR})`), `(select (< ${MIN} 10) ":0" ":")`),
+    `(Utilities|String|ToString(Integer) ${MIN})`), '" – "'), WNAME)}))`);
+
+// Speichern/Laden wie Tools/add_paket6.mjs, dazu die Regenstärke (alter Spielstand ohne Eintrag: 1,0)
+await writeFn(MANAGER, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
+  (Utilities|Array|Clear (Variables|Default|GetSaveVars))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Float|FormatFloatVariabletoString "TimeOfDay" (Variables|Default|GetTimeOfDay)))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "DayCount" (Variables|Default|GetDayCount)))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "WeatherIndex"
+    (Utilities|Array|FindItem (Variables|Ash|Tuning|GetWeatherStates) (Variables|Default|GetWeatherState))))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Float|FormatFloatVariabletoString "WeatherSecondsLeft" (Variables|Default|GetWeatherSecondsLeft)))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Float|FormatFloatVariabletoString "PrecipStrength" ${V("PrecipStrength")}))
+  (return (Variables|Default|GetSaveVars)))`);
+
+await writeFn(MANAGER, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
+  ; Fehlt der Eintrag (alter Spielstand, neues Spiel), bleibt alles wie es ist; Regenstaerke dann 1,0. Immer "true":
+  ; ein "false" meldet ESRPG als Fehler in roter Schrift.
+  (bind (found data) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) SaveData (Variables|SaveSystem|GetSaveID)))
+  (if found
+    (bind (cls transform vars) (Utilities|Struct|BreakSTRSaveDataActor data))
+    (bind (okTime time) (SaveLibrary|Conversions|Float|GetFormattedVariableFloatValue vars "TimeOfDay"))
+    (bind (okDay day) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "DayCount"))
+    (bind (okWeather weather) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "WeatherIndex"))
+    (bind (okLeft left) (SaveLibrary|Conversions|Float|GetFormattedVariableFloatValue vars "WeatherSecondsLeft"))
+    (bind (okStrength strength) (SaveLibrary|Conversions|Float|GetFormattedVariableFloatValue vars "PrecipStrength"))
+    (Variables|Default|SetTimeOfDay (select okTime time (Variables|Default|GetTimeOfDay)))
+    (Variables|Default|SetLastHour (Math|Float|Floor (Variables|Default|GetTimeOfDay)))
+    (Variables|Default|SetDayCount (select okDay day (Variables|Default|GetDayCount)))
+    (Variables|Default|SetWeatherState
+      (select (and okWeather (and (>= weather 0) (< weather (Utilities|Array|Length (Variables|Ash|Tuning|GetWeatherStates)))))
+        (Utilities|Array|Get(acopy) (Variables|Ash|Tuning|GetWeatherStates) (Math|Integer|Max(Integer) weather 0))
+        (Variables|Default|GetWeatherState)))
+    (Variables|Default|SetWeatherSecondsLeft (select okLeft left (Variables|Default|GetWeatherSecondsLeft)))
+    (Variables|Default|SetPrecipStrength (select okStrength strength 1.0))
+    (return true)
+    (else
+      (return true))))`);
 await compile(MANAGER);
-console.log("ASH-WCTRL Abfolgen geschrieben");
+console.log("ASH-WCTRL Abfolgen und Regenstaerke geschrieben");

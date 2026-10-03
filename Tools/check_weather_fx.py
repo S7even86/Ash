@@ -117,7 +117,7 @@ def check_rain(_):
             err(f"Welt {i + 1} Regen: Nässe {r['wet']}, MPC RainAmount {r['mpc_rain']}; erwartet steigend und gleich")
         if not r["covered"] and (r["pp"] or 0) < 0.5:
             err(f"Welt {i + 1} Regen: Bildschirmtropfen-Gewicht {r['pp']}; erwartet ≥ 0,5")
-        if "Regen" not in r["clock"]:
+        if "regen" not in r["clock"].lower():   # Regen, Nieselregen, Starkregen (Regenstärke, Wetter Schritt 1)
             err(f"Welt {i + 1} Regen: Uhr-Zeile '{r['clock']}' ohne 'Regen'")
 
 
