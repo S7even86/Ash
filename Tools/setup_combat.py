@@ -1,0 +1,57 @@
+# Kampfwerte Paket 7a (Plan docs/superpowers/plans/2026-10-04-paket7a-bewegung.md). Variablen legt Tools/add_combat.mjs an.
+# Setzt die Klassen-Standardwerte am Spieler (BP_AshPlayerCharacter) und – sobald es sie gibt – an AC_AshLockOn/AC_AshDodge,
+# dazu den ESRPG-Standard „Schadenszahlen aus“ (BP_GameSave_Settings.ShowFloatingText, Haken im Spiel-Einstellungsmenü;
+# ESRPG-Eingriff → docs/esrpg-changes.md, Sicherung Ash/Saved/VendorBackup/2026-10-04). Mehrfach ausführbar.
+# Aufruf: Tools/ue_remote.py G:/Game/Tools/setup_combat.py --timeout 120   (Editor offen, kein Play)
+import os
+import shutil
+import unreal
+
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError("ASH-COMBATSETUP: Play läuft – erst beenden")
+eal = unreal.EditorAssetLibrary
+VALUES = {
+    "/Game/Ash/Characters/Player/BP_AshPlayerCharacter": {
+        "ParryWindow": 0.2,              # Parieren: erste 0,2 s des Blocks (Spec)
+        "BlockConeDegrees": 120.0,       # Block wirkt nur in diesem Kegel nach vorn (Fragerunde Kampf A4)
+        "BlockStaminaCost": 10.0,        # Ausdauer je abgefangenem Treffer (Spec)
+        "StaggerSeconds": 1.5,           # parierter Angreifer taumelt (Spec; Handlungssperre der KI in 7b)
+        "AttackEnergyConsumption": -15.0,     # ESRPG: negativ = Verbrauch; Spec 15 je Angriff (ESRPG-Standard −1)
+        "BlockEnergyRestorationTime": 1.0,    # Regenerations-Pause nach Verbrauch (Spec 1 s; ESRPG-Standard 5)
+        "BaseEnergyRestoration": 15.0,        # Erholung je Sekunde (ESRPG 5; Spec offen – Ruling, im Handtest prüfen)
+    },
+    "/Game/Ash/Systems/Combat/AC_AshLockOn": {"LockOnRange": 2500.0, "LockOnConeDegrees": 60.0, "TargetBarSeconds": 5.0},
+    "/Game/Ash/Systems/Combat/AC_AshDodge": {"DodgeStaminaCost": 20.0, "DodgeCooldown": 0.8, "DodgeIFrames": 0.3},
+}
+saved = []
+for path, values in VALUES.items():
+    if not eal.does_asset_exist(path):
+        print("ASH-COMBATSETUP noch nicht da:", path)
+        continue
+    bp = unreal.load_asset(path)
+    cdo = unreal.get_default_object(bp.generated_class())
+    for k, v in values.items():
+        cdo.set_editor_property(k, v)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    saved.append((path.split("/")[-1], eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+    cdo = unreal.get_default_object(bp.generated_class())   # nach dem Kompilieren neu holen (CDO-Lehre 02.10.)
+    print("ASH-COMBATSETUP", path.split("/")[-1], {k: round(cdo.get_editor_property(k), 3) for k in values})
+
+# ESRPG: Schadenszahlen standardmäßig aus
+GS = "/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Settings"
+backup = "G:/Game/Ash/Saved/VendorBackup/2026-10-04"
+src = "G:/Game/Ash/Content/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Settings.uasset"
+if not os.path.exists(f"{backup}/BP_GameSave_Settings.uasset"):
+    os.makedirs(backup, exist_ok=True)
+    shutil.copy2(src, backup)
+    print("ASH-COMBATSETUP Sicherung", backup)
+gs = unreal.load_asset(GS)
+gcdo = unreal.get_default_object(gs.generated_class())
+if gcdo.get_editor_property("ShowFloatingText"):
+    gcdo.set_editor_property("ShowFloatingText", False)
+    unreal.BlueprintEditorLibrary.compile_blueprint(gs)
+    gs.modify()
+    saved.append(("BP_GameSave_Settings", eal.save_loaded_asset(gs, only_if_is_dirty=False)))
+print("ASH-COMBATSETUP ShowFloatingText Standard:", unreal.get_default_object(gs.generated_class()).get_editor_property("ShowFloatingText"))
+print("ASH-COMBATSETUP gespeichert", saved)
