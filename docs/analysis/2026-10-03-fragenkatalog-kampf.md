@@ -32,8 +32,8 @@ Danach: Spec v2 §Kampf und Plan Task 7 anpassen, erst dann bauen.
 | C2 | Wo wacht man nach dem Tod auf? | ⭐ eigenes Bett/Schlafrolle, sonst Dorf · immer Dorf | **zuletzt benutztes Bett/Schlafrolle, sonst Dorf** |
 | C3 | Koop: Mitspieler wiederbeleben (am Boden liegend)? | ⭐ ja, kurzes Zeitfenster · nein, direkt tot | **ja, etwa 30 s am Boden**, Mitspieler belebt per Halten einer Taste |
 | C4 | Koop: Eigenbeschuss (Mitspieler treffen)? | ⭐ aus · an · nur Pfeile | **aus** |
-| D1 | Waffen nutzen sich ab und werden repariert? | ⭐ ja, ESRPG-Haltbarkeit + Reparatur an der Werkbank · nein | |
-| D2 | Fertigkeit durch Nutzung (Schwertkampf usw.) schon in Paket 7? | ⭐ nein, Teil 2 (Fertigkeiten-Paket) · ja | |
-| E1 | Schadenszahlen über Gegnern? | ⭐ aus (Atmosphäre), Einstellung zum Einschalten · an | |
-| E2 | Lebensbalken über Gegnern? | ⭐ nur beim anvisierten Gegner · immer · nie | |
-| F1 | Was zuerst bauen? | ⭐ 1. Dodge/Parry/Ausdauer, 2. Banditen, 3. Waffen, 4. Wolf, 5. Tod/Grab · andere Reihenfolge | |
+| D1 | Waffen nutzen sich ab und werden repariert? | ⭐ ja, ESRPG-Haltbarkeit + Reparatur an der Werkbank · nein | **ja, Reparatur an der Werkbank** (kostet Material) |
+| D2 | Fertigkeit durch Nutzung (Schwertkampf usw.) schon in Paket 7? | ⭐ nein, Teil 2 (Fertigkeiten-Paket) · ja | **nein, später** (Teil 2) |
+| E1 | Schadenszahlen über Gegnern? | ⭐ aus (Atmosphäre), Einstellung zum Einschalten · an | **aus, in den Einstellungen einschaltbar** |
+| E2 | Lebensbalken über Gegnern? | ⭐ nur beim anvisierten Gegner · immer · nie | **nur beim anvisierten oder gerade getroffenen Gegner** |
+| F1 | Was zuerst bauen? | ⭐ 1. Dodge/Parry/Ausdauer, 2. Banditen, 3. Waffen, 4. Wolf, 5. Tod/Grab · andere Reihenfolge | *offen (03.10. abends, S7even schlafen gegangen)* |
