@@ -103,6 +103,15 @@ await writeFn(AB, "ApplyLook", [], `(fn ApplyLook ()
             (if (Components|ComponentHasTag :self c :Tag "AshBanditMesh")
               (Components|SkeletalMesh|SetSkeletalMeshAsset :self c :NewMesh ${BV("AshBanditMeshAsset")}))))))
     (:CastFailed)))`);
+await writeFn(AB, "SetupMovement", [], `(fn SetupMovement ()
+  ; S7even 03.10. „bewegen sich wie Bots“: ESRPG-Menschen fahren mit 2048 cm/s² an und bremsen ebenso (gemessen bis
+  ; 16 000 cm/s² über 0,1 s) -> weicher, wie ein Mensch mit Gewicht
+  (Utilities|Casting|CastToCharacter :Object (Components|GetOwner)
+    (:then
+      (bind cm (Class|Character|GetCharacterMovement :self (Utilities|Casting|CastToCharacter :Object (Components|GetOwner))))
+      (Class|CharacterMovementComponent|SetMaxAcceleration :self cm :MaxAcceleration 1000.0)
+      (Class|CharacterMovementComponent|SetBrakingDecelerationWalking :self cm :BrakingDecelerationWalking 1000.0))
+    (:CastFailed)))`);
 await writeFn(AB, "ApplyStats", [], `(fn ApplyStats ()
   ; Server: ESRPG-Attribut-Vorlage der Rolle setzen, neu einlesen, Leben auf das neue Maximum.
   ; Bauteil über die Klasse holen – der Getter GetAttributesComponent ist mehrdeutig (gleichnamige Variable am
@@ -201,6 +210,8 @@ await writeFn(AB, "EndCharge", [], `(fn EndCharge ()
     (:then
       (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
       (State|OverrideWalkSpeed :self ch :ShouldOverrideWalkSpeed false :OverridedWalkSpeed 0.0 :OverridedWalkInterpSpeed 10.0)
+      (Class|CharacterMovementComponent|SetMaxAcceleration :self (Class|Character|GetCharacterMovement :self ch) :MaxAcceleration 1000.0)
+      (AI|ClearFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)))
       (AI|Navigation|StopMovement :self (Pawn|GetController :self ch))
       (if (Class|BPCharacterBase|GetIsAlive :self ch)
         (AI|EnableAI :self ch)))
@@ -229,8 +240,8 @@ await writeFn(AB, "ChargeTick", [], `(fn ChargeTick ()
                 (Variables|Default|SetChargeStart now)
                 (Variables|Default|SetChargeState 1)
                 (AI|DisableAI :self ch)
-                (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0
-                  :Yaw (.yaw (Math|Rotator|FindLookatRotation :Start (Transformation|GetActorLocation :self ch) :Target (Transformation|GetActorLocation :self tgt)))) :bTeleportPhysics false))))))
+                ; zum Ziel drehen über den Blickfokus (ESRPG dreht weich) statt SetActorRotation (Messung: 6500 °/s Ruck)
+                (AI|SetFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)) :NewFocus tgt))))))
           (else
             (if (== ${DV("ChargeState")} 1)
               ; Ausholen vorbei -> stürmen: Tempo hoch, durch das Ziel hindurch (2 m dahinter)
@@ -239,6 +250,8 @@ await writeFn(AB, "ChargeTick", [], `(fn ChargeTick ()
                 (Variables|Default|SetChargeStart now)
                 (Variables|Default|SetChargeHit false)
                 (State|OverrideWalkSpeed :self ch :ShouldOverrideWalkSpeed true :OverridedWalkSpeed ${CV("ChargeSpeed")} :OverridedWalkInterpSpeed 100.0)
+                ; Sturm explosiv: volle Beschleunigung (sonst 1000 – SetupMovement – und der Anführer käme in 1,2 s nicht an)
+                (Class|CharacterMovementComponent|SetMaxAcceleration :self (Class|Character|GetCharacterMovement :self ch) :MaxAcceleration 4000.0)
                 (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch)
                   :Goal (+ (Transformation|GetActorLocation :self ${DV("ChargeTarget")})
                            (* (Math|Vector|Normalize (- (Transformation|GetActorLocation :self ${DV("ChargeTarget")}) (Transformation|GetActorLocation :self ch))) 200.0))))
@@ -273,6 +286,7 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
                     (or (Variables|Default|GetFleeing) (not (Class|BPCharacterBase|GetIsAlive :self ch)))))
           (Variables|Default|SetRepositioning false)
           (Variables|Default|SetRepoEnd (Utilities|Time|GetGameTimeinSeconds))
+          (AI|ClearFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)))
           (if (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Variables|Default|GetFleeing)))
                    (>= (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetStaggerUntil)))   ; Taumeln nicht verkürzen
             (AI|EnableAI :self ch)))
@@ -287,8 +301,11 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
             (Variables|Default|SetSlotIndex -1)
             (Variables|Default|SetSlotCount 0)
             (for b (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base_C")
+              ; nur wer wirklich kämpft (KI an; beim Umsetzen bleibt der Schalter an, nur der Baum pausiert) – alarmierte
+              ; Banditen ohne KI zählten sonst mit (Test 03.10.)
               (if (and (and (Class|BPCharacterBase|GetIsAlive :self b) (Class|BPAshEnemyBanditBase|GetAshSpread :self b))
-                       (== (Class|BPCharacterBase|GetTargetActor :self b) tgt))
+                       (and (== (Class|BPCharacterBase|GetTargetActor :self b) tgt)
+                            (or (Class|BPCharacterBase|GetIsEnabledAI :self b) (== b ch))))
                 (if (== (Variables|Default|GetSlotCount) 0)
                   (Variables|Default|SetSlotFirst b))
                 (if (== b ch)
@@ -297,7 +314,9 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
             ; angekommen (≤ 3 m, innerhalb MeleeDistance 260 wartet der ESRPG-Baum) oder wartend vor dem Ziel (≤ 10 m, steht – ESRPG-Dienst CheckTargetIsBlocked lässt hinter
             ; Verbündeten warten, Test 03.10.): dann zum Ring-Platz, also um den Verbündeten herum
             (bind dist (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self tgt)))
-            (bind arrived (or (<= dist 300.0) (and (<= dist 1000.0) (< (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) 20.0))))
+            ; wer stürmen kann, setzt in Ansturm-Reichweite nicht um (der Ansturm hat dort Vorrang)
+            (bind chargezone (and (Class|BPAshEnemyBanditBase|GetAshCanCharge :self ch) (>= dist ${CV("ChargeMinDist")})))
+            (bind arrived (or (<= dist 300.0) (and (and (<= dist 1000.0) (not chargezone)) (< (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) 20.0))))
             ; feste Plätze in Weltrichtung (0°, 360/n, …): ein Bezug auf einen kämpfenden Banditen wanderte mit (Test 03.10.)
             (if (and arrived (and (>= (Variables|Default|GetSlotCount) 2) (>= (Variables|Default|GetSlotIndex) 0)))
               (bind yaw (/ (* 360.0 (Variables|Default|GetSlotIndex)) (Variables|Default|GetSlotCount)))
@@ -309,7 +328,11 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
                 (Variables|Default|SetRepoGoal slot)
                 (Variables|Default|SetRepoStart (Utilities|Time|GetGameTimeinSeconds))
                 (Variables|Default|SetRepositioning true)
-                (AI|DisableAI :self ch)
+                ; Baum pausieren (nur Merkzettel IsEnabledAI, der Schalter der Figur bleibt an – sonst zählt sie für die Ring-
+                ; Plätze der anderen nicht mit), ohne ESRPGs StopMovement (harter Stopp); Blick bleibt aufs Ziel
+                ; gerichtet -> seitlich gehen statt wegdrehen (Messung 03.10.: Drehungen bis 1050 °/s beim Umsetzen)
+                (AI|Components|Blackboard|SetValueasBool :self (AI|GetBlackboard :Target ch) :KeyName (Utilities|Name|MakeLiteralName "IsEnabledAI") :BoolValue false)
+                (AI|SetFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)) :NewFocus tgt)
                 (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal slot)))))))))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
@@ -319,6 +342,7 @@ await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (CallFunction|HideJess)
   (CallFunction|ApplyLook)
+  (CallFunction|SetupMovement)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ApplyStats" :Time 0.1 :bLooping false)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FleeTick" :Time 0.25 :bLooping true)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ChargeTick" :Time 0.1 :bLooping true)

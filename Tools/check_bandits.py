@@ -14,6 +14,9 @@
 #   Anführer aus 9 m: holt aus (steht ca. 0,6 s) und stürmt dann los (schneller als 600 cm/s), trifft mit 32–48.
 # Teil „Verteilen“ (Task 4c): drei Nahkämpfer, die von derselben Seite kommen, stehen nach 9 s um den Spieler verteilt
 #   (kleinster Winkelabstand zwischen zwei Banditen ≥ 45°, alle näher als 3 m) und schlagen zu (≥ 3 Treffer in 9 s).
+# Teil „Fluss“ (S7even 03.10.: „bewegen sich wie Bots, bissl flüssiger“ – Anlaufen und Umstellen im Kampf): drei Banditen
+#   verfolgen den Spieler, der seitlich wegläuft, und stellen sich um ihn; je Bild Drehtempo (°/s) und Beschleunigung
+#   (cm/s², über 0,1 s gemittelt): keine Rucke über 800 °/s, höchstens 8000 cm/s².
 # Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
 #   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
 import sys
@@ -432,6 +435,7 @@ def f_wound():
     hit(b, hst, b.get_editor_property("Health") - 20.0)   # auf 20 von 120 (< 25 %)
     refill_host(hst)
     st["f_hp"] = hst.get_editor_property("Health")
+    st["drops"], st["hp_last"], st["watch"] = [], st["f_hp"], True
     st["f_d0"] = (b.get_actor_location() - hst.get_actor_location()).length()
     print(f"{TAG} Flucht: Bandit verwundet – Leben {b.get_editor_property('Health'):.0f}/{b.get_editor_property('MaxHealth'):.0f}, Abstand {st['f_d0']:.0f}")
 
@@ -444,6 +448,7 @@ def f_check():
         ff = comp[0].get_editor_property("FleeFrom")
         print(f"{TAG} Flucht: Zustand – Fleeing {comp[0].get_editor_property('Fleeing')}, FleeFrom {ff.get_name() if ff else None}, "
               f"KI an {b.get_editor_property('IsEnabledAI')}, Tempo {b.get_velocity().length():.0f}")
+    print(f"{TAG} Flucht: Abzüge beim Spieler seit der Verwundung {st.get('drops')}")
     print(f"{TAG} Flucht: 3 s später Abstand {d:.0f} cm, Angriff {b.get_editor_property('IsAttacking')}, "
           f"Spieler-Leben {st['f_hp']:.0f} -> {hst.get_editor_property('Health'):.0f}")
     if d - st["f_d0"] < 300.0:
@@ -501,7 +506,15 @@ def c_start():
 
 def c_watch():
     if st.get("c_watch"):
-        st["c_vmax"] = max(st["c_vmax"], placed("Kampf_Bandit_Chef").get_velocity().length())
+        c = placed("Kampf_Bandit_Chef")
+        st["c_vmax"] = max(st["c_vmax"], c.get_velocity().length())
+        # Abstand und Ziel je Sekunde mitschreiben (Diagnose, falls kein Ansturm)
+        sec = int(st["t"])
+        if st.get("c_sec") != sec:
+            st["c_sec"] = sec
+            t = c.get_editor_property("TargetActor")
+            st.setdefault("c_path", []).append((sec, round((c.get_actor_location() - host().get_actor_location()).length()), bool(t),
+                                                c.get_editor_property("IsEnabledAI")))
 
 
 def c_check():
@@ -517,13 +530,15 @@ def c_check():
     print(f"{TAG} Lager: Anführer-Ansturm aus 9 m – höchstes Tempo {st['c_vmax']:.0f} cm/s, Treffer {drops}")
     if st["c_vmax"] < 600.0:
         err(f"Anführer stürmt nicht (höchstes Tempo {st['c_vmax']:.0f} cm/s, erwartet > 600)")
+        print(f"{TAG} Lager: Diagnose – LastCharge {comp.get_editor_property('LastCharge'):.1f}, Umsetzen {comp.get_editor_property('Repositioning')}, "
+              f"Zeit {st['t']:.1f}, Weg {st.get('c_path')}")
     if not drops:
         err("Anführer-Ansturm trifft nicht")
     calm_all()
 
 
 # ---------- Verteilen (Task 4c) ----------
-SPREAD = ("Kampf_Bandit_A", "Kampf_Bandit_B", "Kampf_Bandit_Chef")
+SPREAD = ("Kampf_Bandit_A", "Kampf_Bandit_B", "Kampf_Bandit_C")   # drei einfache Nahkämpfer (der Anführer stürmt aus 6–12 m statt sich einzureihen)
 
 
 def sp_start():
@@ -568,6 +583,59 @@ def sp_check():
     calm_all()
 
 
+# ---------- Fluss (Bewegung) ----------
+def fl_start():
+    sp_start()
+    st["fl"] = {l: [] for l in SPREAD}
+    st["fl_t0"] = st["t"] + 1.0   # erste Sekunde nach dem Versetzen nicht werten
+
+
+def fl_watch():
+    if "fl_t0" not in st or st.get("fl_done") or st["t"] < st["fl_t0"]:
+        return
+    for l in SPREAD:
+        b = placed(l)
+        cm = [x for x in b.get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")][0]
+        st["fl"][l].append((st["t"], b.get_actor_rotation().yaw, b.get_velocity().length(),
+                            cm.get_editor_property("Repositioning"), b.get_editor_property("IsAttacking"),
+                            b.get_editor_property("IsEnabledAI")))
+
+
+def fl_move():
+    # Spieler weicht seitlich aus -> Banditen müssen nachsetzen (Verfolgen mit Richtungswechsel)
+    host().set_actor_location(host().get_actor_location() + unreal.Vector(0.0, 500.0, 0.0), False, False)
+    st["fl_skip"] = (st["t"], st["t"] + 0.5)   # Versetzen des Spielers: halbe Sekunde nicht werten
+
+
+def fl_check():
+    st["fl_done"] = True
+    skip = st.get("fl_skip", (0.0, 0.0))
+    snaps, worst_turn, worst_acc = [], 0.0, 0.0
+    for l, rows in st["fl"].items():
+        rows = [r for r in rows if not skip[0] <= r[0] <= skip[1]]
+        for a, b in zip(rows, rows[1:]):
+            dt = max(b[0] - a[0], 1e-3)
+            rate = abs((b[1] - a[1] + 180.0) % 360.0 - 180.0) / dt
+            worst_turn = max(worst_turn, rate)
+            if rate > 800.0:
+                snaps.append((l[-4:], round(b[0], 2), round(rate), f"umsetzen {int(b[3])} angriff {int(b[4])} KI {int(b[5])}"))
+        k = 3   # Beschleunigung über ~0,1 s gemittelt
+        for a, b in zip(rows, rows[k:]):
+            worst_acc = max(worst_acc, abs(b[2] - a[2]) / max(b[0] - a[0], 1e-3))
+    st["fl_result"] = (worst_turn, worst_acc, len(snaps))
+    print(f"{TAG} Fluss: höchstes Drehtempo {worst_turn:.0f} °/s, ruckartige Drehungen (> 800 °/s) {len(snaps)}, "
+          f"höchste Beschleunigung/Bremsung {worst_acc:.0f} cm/s²")
+    for x in snaps[:8]:
+        print(f"{TAG} Fluss: Ruck {x}")
+    # vorher (03.10.): bis 7611 °/s, 4–9 Rucke, 16 000 cm/s²; nachher ca. 280 °/s, 0 Rucke, ca. 5 000 cm/s² (Rest: Anrempeln)
+    # weiche ESRPG-Drehung (RInterpTo 5) erreicht kurz knapp 700 °/s; die Rucke vorher lagen bei 735–7611 °/s
+    if snaps:
+        err(f"Banditen drehen ruckartig ({worst_turn:.0f} °/s, {len(snaps)} Rucke über 800 °/s)")
+    if worst_acc > 8000.0:
+        err(f"Banditen fahren/bremsen ruckartig ({worst_acc:.0f} cm/s², erwartet ≤ 8000)")
+    calm_all()
+
+
 # Teile laufen je in einer eigenen frischen Play-Sitzung (Banditen alarmieren sich im 30-m-Umkreis gegenseitig und ESRPG
 # behält Ziele/Feindlisten – in einer gemeinsamen Sitzung verfälschten sich die Teile, 03.10.). Zeiten relativ zum Start (4 s).
 # Aufruf eines Teils: Tools/run_check.sh "Tools/check_bandits.py rollen_nah" ASH-BANDITCHECK; alle: Tools/check_bandits_all.sh
@@ -585,6 +653,7 @@ PARTS = {
     "alarm": [(0.0, a_start), (1.0, a_hit), (2.5, a_check)],
     "ansturm": [(0.0, c_start), (6.0, c_check)],
     "verteilen": [(0.0, sp_start), (9.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s
+    "fluss": [(0.0, fl_start), (5.0, fl_move), (11.0, fl_check)],
 }
 WANT = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
 STEPS, t0 = [], 4.0
@@ -601,6 +670,7 @@ def tick(dt):
         try:
             dmg_watch()
             c_watch()
+            fl_watch()
         except Exception as e:
             err(f"Schaden-Messung: {e}")
             st["watch"] = False

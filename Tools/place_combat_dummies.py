@@ -43,7 +43,7 @@ for label, cls in (("Kampf_Bandit_A", BANDIT), ("Kampf_Bandit_B", BANDIT)):
         print("ASH-DUMMY ersetzt (Klasse)", label)
 PLAN = [("Kampf_Testpunkt", unreal.TargetPoint, 600.0, -1300.0, 0.0),
         ("Kampf_Puppe_A", MELEE, 800.0, -1300.0, 180.0),
-        ("Kampf_Puppe_B", MELEE, 1300.0, -1500.0, 180.0)] + ([("Kampf_Bandit_A", BANDIT, 600.0, -900.0, -90.0), ("Kampf_Bandit_B", BANDIT, 900.0, -900.0, -90.0),
+        ("Kampf_Puppe_B", MELEE, 1300.0, -1500.0, 180.0)] + ([("Kampf_Bandit_A", BANDIT, 600.0, -900.0, -90.0), ("Kampf_Bandit_B", BANDIT, 900.0, -900.0, -90.0), ("Kampf_Bandit_C", BANDIT, 1800.0, -900.0, -90.0),
            ("Kampf_Bandit_Bogen", ARCHER, 1200.0, -900.0, -90.0), ("Kampf_Bandit_Chef", LEADER, 1500.0, -900.0, -90.0)] if BANDIT else [])
 for label, cls, x, y, yaw in PLAN:
     if label in existing:
