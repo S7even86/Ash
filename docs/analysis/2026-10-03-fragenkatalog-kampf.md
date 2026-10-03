@@ -23,11 +23,11 @@ Danach: Spec v2 §Kampf und Plan Task 7 anpassen, erst dann bauen.
 | A3 | Treffer-Reaktion nach Richtung (zuckt zur Seite, taumelt nach hinten)? | ⭐ ja · nur ESRPG-Standard | **ja, nach Richtung** |
 | A4 | Block nur nach vorn (von hinten trifft immer)? | ⭐ ja · rundum | **nur nach vorn** (etwa 120°) |
 | A5 | Kampf in der Ich-Sicht? | ⭐ erlaubt, bei Problemen automatisch Schulter-Sicht im Kampf · immer Schulter-Sicht im Kampf · frei | **erlaubt, sonst automatisch Schulter-Sicht** (Entscheidung nach Test) |
-| B1 | Aussehen der Banditen? | ⭐ Fantasy Characters Pack (Rüstungen) · MetaHuman-NPCs · gemischt | |
-| B2 | Wie klug sollen Banditen kämpfen? | ⭐ Gruppe: umzingeln, Bogenschützen halten Abstand, fliehen bei wenig Leben · ESRPG-Standard | |
-| B3 | Banditenführer besonders? | ⭐ mehr Leben + ein Spezialangriff (z. B. Ansturm) · nur stärkere Werte | |
-| B4 | Wölfe? | ⭐ Rudel zu 2–3, nachts, fliehen bei wenig Leben · wie Spec (2, nachts) | |
-| B5 | Banditenlager nach dem Säubern? | ⭐ nach einigen Spieltagen wieder besetzt · bleibt leer (Quest) | |
+| B1 | Aussehen der Banditen? | ⭐ Fantasy Characters Pack (Rüstungen) · MetaHuman-NPCs · gemischt | **Fantasy Characters Pack** (vorhanden) |
+| B2 | Wie klug sollen Banditen kämpfen? | ⭐ Gruppe: umzingeln, Bogenschützen halten Abstand, fliehen bei wenig Leben · ESRPG-Standard | **als Gruppe** |
+| B3 | Banditenführer besonders? | ⭐ mehr Leben + ein Spezialangriff (z. B. Ansturm) · nur stärkere Werte | **stärkere Werte + ein Spezialangriff** (z. B. Ansturm) |
+| B4 | Wölfe? | ⭐ Rudel zu 2–3, nachts, fliehen bei wenig Leben · wie Spec (2, nachts) | **Rudel 2–3, nachts, kreisen ein, fliehen verletzt** |
+| B5 | Banditenlager nach dem Säubern? | ⭐ nach einigen Spieltagen wieder besetzt · bleibt leer (Quest) | **nach einigen Spieltagen neu besetzt** (z. B. 5) |
 | C1 | Grab-Regel so lassen (Inventar im Grab, Ausrüstung bleibt)? | ⭐ ja · alles im Grab · nichts verlieren | |
 | C2 | Wo wacht man nach dem Tod auf? | ⭐ eigenes Bett/Schlafrolle, sonst Dorf · immer Dorf | |
 | C3 | Koop: Mitspieler wiederbeleben (am Boden liegend)? | ⭐ ja, kurzes Zeitfenster · nein, direkt tot | |
