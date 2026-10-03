@@ -8,6 +8,9 @@
 #   Ausdauer bricht den Block; Treffer ohne Angreifer stürzt nicht ab; Mitspieler pariert auf dem Server.
 # Teil „Lock-on“ (Play, Task 4): Ziel = Puppe A; Kamera dreht zum Ziel zurück; Lebensbalken nur am Ziel; lösen;
 #   Ziel stirbt → nächstes (B); zu weit weg → frei; getroffener Gegner zeigt den Balken 5 s.
+# Teil „Ausweichen“ (Play, Task 6): Rolle kostet 20 Ausdauer, 0,3 s unverwundbar (Treffer ohne Wirkung), Abklingzeit 0,8 s,
+#   ohne Ausdauer keine Rolle (während eines Angriffs: Handtest); Mitspieler rollt über den Server-Befehl; Tod während der Rolle
+#   lässt die Figur unverwundbar-tot (bCanBeDamaged bleibt aus).
 import unreal
 
 TAG = "ASH-COMBATCHECK"
@@ -40,6 +43,7 @@ DMG_LIB = load_cls("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSys
 MELEE_TYPE = load_cls("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee")
 TEST_SPOT = unreal.Vector(600.0, -1300.0, 100.0)
 LOCKON = load_cls("/Game/Ash/Systems/Combat/AC_AshLockOn")
+DODGE = load_cls("/Game/Ash/Systems/Combat/AC_AshDodge")
 
 
 def prop(obj, name):
@@ -94,6 +98,7 @@ def stamina_spend():
           f"EnergyRegeneration {h.get_editor_property('EnergyRegeneration'):.2f}, BaseEnergyRestoration {h.get_editor_property('BaseEnergyRestoration'):.1f}")
     h.call_method("ChangeEnergy", (-40.0, False))
     st["e0"] = h.get_editor_property("Energy")
+    print(f"{TAG} Laufzeit nach Verbrauch: BlockEnergyRestoration {h.get_editor_property('BlockEnergyRestoration')}, BlockEnergyRestorationTime {h.get_editor_property('BlockEnergyRestorationTime')}")
 
 
 def stamina_paused():
@@ -335,10 +340,108 @@ def l_hitbar_gone():
         err("Lebensbalken nach 6 s noch sichtbar (erwartet 5 s)")
 
 
+def dodge_of(p):
+    return p.get_component_by_class(DODGE) if DODGE else None
+
+
+def montage_on(p):
+    ai = p.get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    return m.get_name() if m else None
+
+
+def d_start():
+    hst = host()
+    if dodge_of(hst) is None:
+        err("AC_AshDodge fehlt am Spieler")
+        st["i"] = len(STEPS) - 1
+        return
+    hst.set_actor_location(TEST_SPOT, False, False)
+    face(hst, dummy(worlds()[0], "Kampf_Puppe_B"))
+    refill(hst)
+    st["e0"] = en(hst)
+    dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(0.0, -1.0),))
+
+
+def d_during():
+    hst = host()
+    print(f"{TAG} Ausweichen: kann Schaden nehmen {hst.get_editor_property('bCanBeDamaged')}, Ausdauer {st['e0']:.0f} → {en(hst):.0f}, Montage {montage_on(hst)}")
+    if hst.get_editor_property("bCanBeDamaged"):
+        err("während der Rolle verwundbar")
+    if abs((st["e0"] - en(hst)) - 20.0) > 0.6:
+        err(f"Rolle kostete {st['e0'] - en(hst):.1f} Ausdauer, erwartet 20")
+    if not montage_on(hst):
+        err("Rolle spielt keine Animation")
+    h0 = hp(hst)
+    hit(hst, dummy(worlds()[0], "Kampf_Puppe_B"))
+    if hp(hst) < h0 - 0.5:
+        err(f"Treffer während der Rolle wirkte (Leben {h0:.0f} → {hp(hst):.0f})")
+    st["e1"] = en(hst)
+    dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(0.0, -1.0),))   # zu früh (Abklingzeit 0,8 s)
+
+
+def d_after():
+    hst = host()
+    print(f"{TAG} Ausweichen: nach 0,5 s kann Schaden nehmen {hst.get_editor_property('bCanBeDamaged')}, zweite Rolle zu früh: Ausdauer {st['e1']:.0f} → {en(hst):.0f}")
+    if not hst.get_editor_property("bCanBeDamaged"):
+        err("nach der Rolle weiter unverwundbar")
+    if en(hst) < st["e1"] - 0.5:
+        err("zweite Rolle innerhalb der Abklingzeit wurde ausgeführt")
+
+
+def d_noenergy():
+    hst = host()
+    hst.call_method("ChangeEnergy", (-1000.0, False))
+    hst.call_method("ChangeEnergy", (10.0, False))
+    st["e2"] = en(hst)
+    dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(1.0, 0.0),))
+
+
+def d_noenergy_check():
+    hst = host()
+    print(f"{TAG} Ausweichen: mit {st['e2']:.0f} Ausdauer – kann Schaden nehmen {hst.get_editor_property('bCanBeDamaged')}, Ausdauer {en(hst):.0f}")
+    if not hst.get_editor_property("bCanBeDamaged") or en(hst) < st["e2"] - 0.5:
+        err("Rolle trotz zu wenig Ausdauer")
+    refill(hst)
+    # „keine Rolle während eines Angriffs“ (IsAttacking/UpperBody) lässt sich aus Python nicht herstellen: der ESRPG-Typ
+    # E_InteractionState ist in Python nicht erreichbar, ein echter Angriff braucht eine Waffe in der Hand → Handtest
+
+
+def d_attack_check():
+    m = [p for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[1], PC) if p.is_locally_controlled()][0]
+    dodge_of(m).call_method("QueueDodge", (unreal.Vector2D(-1.0, 0.0),))   # Mitspieler, im Client-Fenster
+
+
+def d_client_check():
+    m = [p for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], PC) if not p.is_locally_controlled()][0]
+    print(f"{TAG} Ausweichen: Mitspieler auf dem Server – kann Schaden nehmen {m.get_editor_property('bCanBeDamaged')}, Montage {montage_on(m)}")
+    if m.get_editor_property("bCanBeDamaged"):
+        err("Mitspieler-Rolle kam nicht beim Server an (verwundbar)")
+
+
+def d_death():
+    hst = host()
+    refill(hst)
+    dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(0.0, -1.0),))
+
+
+def d_death_kill():
+    host().call_method("ChangeHealth", (-10000.0, False, None))
+
+
+def d_death_check():
+    hst = host()
+    print(f"{TAG} Ausweichen: tot während der Rolle – lebt {hst.get_editor_property('IsAlive')}, kann Schaden nehmen {hst.get_editor_property('bCanBeDamaged')}")
+    if hst.get_editor_property("bCanBeDamaged"):
+        err("Tod während der Rolle: danach wieder verwundbar (bCanBeDamaged an)")
+
+
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.8, b_client),
-         (19.5, l_start), (20.5, l_follow), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone), (29.5, None)]
+         (19.5, l_start), (20.5, l_follow), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
+         (29.5, d_start), (29.65, d_during), (30.1, d_after), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
+         (32.4, d_client_check), (34.0, d_death), (34.1, d_death_kill), (34.7, d_death_check), (35.2, None)]
 
 
 def tick(dt):

@@ -21,7 +21,9 @@ VALUES = {
         "BaseEnergyRestoration": 15.0,        # Erholung je Sekunde (ESRPG 5; Spec offen – Ruling, im Handtest prüfen)
     },
     "/Game/Ash/Systems/Combat/AC_AshLockOn": {"LockOnRange": 2500.0, "LockOnConeDegrees": 60.0, "TargetBarSeconds": 5.0},
-    "/Game/Ash/Systems/Combat/AC_AshDodge": {"DodgeStaminaCost": 20.0, "DodgeCooldown": 0.8, "DodgeIFrames": 0.3},
+    "/Game/Ash/Systems/Combat/AC_AshDodge": {"DodgeStaminaCost": 20.0, "DodgeCooldown": 0.8, "DodgeIFrames": 0.3,
+                                             "DodgeRollSeconds": 0.85,   # Rolle (Roll_MH 0,91 s) – danach wieder Kamera-Drehung
+                                             "LastDodge": -100.0},
 }
 saved = []
 for path, values in VALUES.items():
@@ -32,11 +34,16 @@ for path, values in VALUES.items():
     cdo = unreal.get_default_object(bp.generated_class())
     for k, v in values.items():
         cdo.set_editor_property(k, v)
+    if path.endswith("AC_AshDodge"):   # Zeile der Rollen-Animation (Tools/ash_tables/apply_combat_anims.py)
+        cdo.set_editor_property("DodgeAnim", unreal.DataTableRowHandle(
+            data_table=unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player"), row_name="Ash_Dodge_Roll"))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     saved.append((path.split("/")[-1], eal.save_loaded_asset(bp, only_if_is_dirty=False)))
     cdo = unreal.get_default_object(bp.generated_class())   # nach dem Kompilieren neu holen (CDO-Lehre 02.10.)
     print("ASH-COMBATSETUP", path.split("/")[-1], {k: round(cdo.get_editor_property(k), 3) for k in values})
+    if path.endswith("AC_AshDodge"):
+        print("ASH-COMBATSETUP DodgeAnim", cdo.get_editor_property("DodgeAnim").row_name)
 
 # ESRPG: Schadenszahlen standardmäßig aus
 GS = "/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Settings"

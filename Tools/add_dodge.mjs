@@ -1,0 +1,206 @@
+// Paket 7a Task 6 (Plan docs/superpowers/plans/2026-10-04-paket7a-bewegung.md): Ausweichen = Rolle (S7even 04.10.).
+// AC_AshDodge (Bauteil „AshDodge“ an BP_AshPlayerCharacter): linke Alt-Taste → QueueDodge(Richtung relativ zur Figur) →
+// einen Takt später TryDodge → Server-Befehl ServerDodgeF/B/L/R → DoDodge (Server): lebt, Ausdauer ≥ DodgeStaminaCost,
+// Abklingzeit DodgeCooldown vorbei, kein Angriff → Ausdauer abziehen, Figur in die Richtung drehen (ESRPG-Drehung zur Kamera
+// währenddessen gesperrt), DodgeIFrames s unverwundbar (bCanBeDamaged; ESRPG prüft es vor jedem Treffer), Rolle über ESRPG
+// TryPlayMontageOrAnimation (Zeile Ash_Dodge_Roll, an alle Rechner). Nach der Rolle wieder Kamera-Drehung.
+// Ablauf: Tools/setup_combat_components.py AC_AshDodge → dieses Skript → node Tools/ash_rpc.mjs (ServerDodge: Run on Server)
+//   → Tools/setup_combat.py (Werte, Speichern). Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_dodge.mjs (Editor offen, kein Play)
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+const TAG = { refPath: "/Script/GameplayTags.GameplayTag" };
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const short = bp => bp.split(".").pop();
+
+// Funktion (neu) schreiben. params: [Name, Typ] = Eingang, [Name, Typ, "out"] = Rückgabe.
+// Vorhandene Funktion: Knoten bis auf Eingang/Rückgabe-Definition löschen – Entfernen und neu Anlegen in einer Sitzung
+// vergibt sonst den Namen <Name>_0.
+async function writeFn(bp, name, params, code) {
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else await ensureFn(bp, name, params);
+  await call("write_graph_dsl", { graph, code });
+  console.log(`ASH-DODGE Funktion ${short(bp)}.${name} geschrieben`);
+}
+const compile = async bp => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: true }); console.log(`ASH-DODGE ${short(bp)} kompiliert`); };
+
+// Variablen anlegen, falls sie fehlen. Eintrag: [Name, Typ, {container, rep, category}]; Typ = Grundtyp als Text
+// ('float', 'int', 'bool' …), {refPath: Struct} oder {class: Klassenpfad} für Objekt-Verweise.
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
+    if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
+  }
+  return have;
+}
+
+// Rückgabe/Eingang mit Struct- oder Objekt-Typ an einer schon angelegten Funktion ergänzen (writeFn kann nur Grundtypen)
+async function ensureFn(bp, name, params) {
+  if ((await graphNames(bp)).includes(name)) return;
+  const graph = await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+  for (const [pn, pt, dir] of params) {
+    const input_param = dir !== "out";
+    if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param });
+    else if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param });
+    else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param });
+  }
+}
+
+const DG = "/Game/Ash/Systems/Combat/AC_AshDodge.AC_AshDodge";
+const CH = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+const T = n => `(Variables|Ash|Combat|Get${n})`;
+const V = n => `(Variables|Default|Get${n})`;
+const combat = { category: "Ash|Combat" };
+await ensureVars(DG, [
+  ["DodgeStaminaCost", "float", combat], ["DodgeCooldown", "float", combat], ["DodgeIFrames", "float", combat],
+  ["DodgeRollSeconds", "float", combat], ["DodgeAnim", { refPath: "/Script/Engine.DataTableRowHandle" }, combat],
+  ["LastDodge", "float"], ["PendingDir", { refPath: "/Script/CoreUObject.Vector2D" }]]);
+await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
+
+// Server: eigentliche Rolle. Prüfungen, Ausdauer, Blickrichtung, Unverwundbarkeit, Animation, Timer.
+await writeFn(DG, "DoDodge", [["WorldDir", { refPath: "/Script/CoreUObject.Vector" }]], `(fn DoDodge (WorldDir)
+  ; Server: lebt, genug Ausdauer, Abklingzeit vorbei, kein Angriff -> Rolle in WorldDir (Figur dreht sich dorthin)
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (bind now (Utilities|Time|GetGameTimeinSeconds))
+      (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")}))
+                    (and (>= (- now ${V("LastDodge")}) ${T("DodgeCooldown")})
+                         (not (or (Class|BPCharacterBase|GetIsAttacking :self ch) (Class|BPCharacterBase|GetUpperBody :self ch))))))
+      (if ok
+        (Variables|Default|SetLastDodge now)
+        (State|ChangeEnergy :self ch :Value (* -1.0 ${T("DodgeStaminaCost")}) :Percent false)
+        (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation true)
+        (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotfromX WorldDir) :bTeleportPhysics false)
+        (Class|Actor|SetCanbeDamaged :self ch :bCanBeDamaged false)
+        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle ${T("DodgeAnim")}))
+        (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+        (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndIFrames" :Time ${T("DodgeIFrames")} :bLooping false)
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndRoll" :Time ${T("DodgeRollSeconds")} :bLooping false)))
+    (:CastFailed)))`);
+
+await writeFn(DG, "EndIFrames", [], `(fn EndIFrames ()
+  ; Server: wieder verwundbar - aber nur, wenn die Figur noch lebt (Tod setzt bCanBeDamaged selbst auf aus)
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (Class|Actor|SetCanbeDamaged :self ch :bCanBeDamaged (Class|BPCharacterBase|GetIsAlive :self ch)))
+    (:CastFailed)))`);
+
+await writeFn(DG, "EndRoll", [], `(fn EndRoll ()
+  ; Server: Figur folgt wieder der Kamera
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (Class|BPCharacterBase|SetIsBlockRotation :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :IsBlockRotation false))
+    (:CastFailed)))`);
+
+// Server-Ereignisse je Richtung (der DSL legt keine Ereignis-Parameter an): ServerDodgeF/B/L/R rechnen die Weltrichtung
+// auf dem Server aus der (replizierten) Blickrichtung der Figur. Kennzeichen „Run on Server“: Tools/ash_rpc.mjs.
+await writeFn(DG, "DodgeDir", [["Dir", "int"]], `(fn DodgeDir (Dir)
+  ; 0 vorn, 1 hinten, 2 links, 3 rechts
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (bind fwd (Transformation|GetActorForwardVector :self ch))
+      (bind right (Transformation|GetActorRightVector :self ch))
+      (bind world (select (== Dir 0) fwd (select (== Dir 1) (* fwd -1.0) (select (== Dir 2) (* right -1.0) right))))
+      (CallFunction|DoDodge :WorldDir world))
+    (:CastFailed)))`);
+await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
+{
+  const graph = { refPath: `${DG}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  let y = 0;
+  for (const ev of ["ServerDodgeF", "ServerDodgeB", "ServerDodgeL", "ServerDodgeR"]) {
+    await call("add_event", { blueprint: { refPath: DG }, event_name: ev, position: { x: 0, y } });
+    y += 300;
+  }
+  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  ; Bauteil muss replizieren, sonst kommen die Server-Befehle nicht an
+  (Components|SetIsReplicated :ShouldReplicate true))
+
+(event Custom|ServerDodgeF
+  (CallFunction|DodgeDir :Dir 0))
+
+(event Custom|ServerDodgeB
+  (CallFunction|DodgeDir :Dir 1))
+
+(event Custom|ServerDodgeL
+  (CallFunction|DodgeDir :Dir 2))
+
+(event Custom|ServerDodgeR
+  (CallFunction|DodgeDir :Dir 3))` });
+}
+await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
+
+// Eigener Rechner: Taste -> QueueDodge (ein Takt später TryDodge; so kommt der Server-Befehl auch aus Prüfungen an)
+await writeFn(DG, "TryDodge", [], `(fn TryDodge ()
+  ; Richtung aus PendingDir (X rechts, Y vorn, relativ zur Figur): stärkere Achse gewinnt; ohne Eingabe nach hinten
+  (bind (dx dy) (Math|Vector2D|BreakVector2D ${V("PendingDir")}))
+  (bind none (and (< (Math|Float|Absolute(Float) dx) 0.1) (< (Math|Float|Absolute(Float) dy) 0.1)))
+  (bind vertical (>= (Math|Float|Absolute(Float) dy) (Math|Float|Absolute(Float) dx)))
+  (if none
+    (CallFunction|ServerDodgeB)
+    (else
+      (if vertical
+        (if (> dy 0.0)
+          (CallFunction|ServerDodgeF)
+          (else
+            (CallFunction|ServerDodgeB)))
+        (else
+          (if (> dx 0.0)
+            (CallFunction|ServerDodgeR)
+            (else
+              (CallFunction|ServerDodgeL))))))))`);
+await writeFn(DG, "QueueDodge", [["Direction", { refPath: "/Script/CoreUObject.Vector2D" }]], `(fn QueueDodge (Direction)
+  (Variables|Default|SetPendingDir Direction)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TryDodge" :Time 0.01 :bLooping false))`);
+await compile(DG);
+
+// Spielfigur: linke Alt-Taste -> Bewegungsrichtung relativ zur Figur -> AshDodge.QueueDodge
+await writeFn(CH, "AshDodgePressed", [], `(fn AshDodgePressed ()
+  ; linke Alt-Taste (Paket 7a): Ausweichen in Bewegungsrichtung, ohne Bewegung nach hinten
+  (bind input (Pawn|Input|GetLastMovementInputVector))
+  (bind x (Math|Vector|DotProduct input (Transformation|GetActorRightVector)))
+  (bind y (Math|Vector|DotProduct input (Transformation|GetActorForwardVector)))
+  (Class|ACAshDodge|QueueDodge :self (Variables|Default|GetAshDodge) :Direction (Math|Vector2D|MakeVector2D :X x :Y y)))`);
+await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
+{
+  const graph = { refPath: `${CH}:EventGraph` };
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+  if (!(await call("find_nodes", { graph, title: "AshDodgePressed" })).length) {
+    const key = await call("create_node", { graph, type_id: "Input|KeyboardEvents|LeftAlt", pos: { x: 0, y: 3000 } });
+    const fn = await call("create_node", { graph, type_id: "CallFunction|AshDodgePressed", pos: { x: 400, y: 3000 } });
+    const ki = await info(key), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(key, "out", idx(ki.output_pins, "Pressed")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+    console.log("ASH-DODGE Taste linke Alt-Taste -> AshDodgePressed verdrahtet");
+  }
+}
+await compile(CH);
+console.log("ASH-DODGE fertig - jetzt node Tools/ash_rpc.mjs .../AC_AshDodge ServerDodge, dann Tools/setup_combat.py");
