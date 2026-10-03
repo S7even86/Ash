@@ -86,7 +86,8 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **ESRPG-Fehler behoben:** Der Foliage-Manager kannte nur einen von 924 Foliage-Speichern des Tals → beim Mitspieler stand
   der Baum doppelt, nicht gefällte Bäume verschwanden für immer. Prüfung `Tools/check_foliage_resources.py` PASSED.
 - **Test-Pflanzen** östlich vom Brunnen (3 Fichten, 1 Eiche, Beeren, Moos) – zum Ausprobieren; löschen, wenn nicht mehr nötig.
-- **Offen – deine Entscheidung:** Im Tal sind schon ca. 4 600 große Fichten (`spruce_full_01–03`) und 658 Moospflanzen
+- **Erledigt (Nacht 03.10., dein Ja):** alle 4 625 großen Fichten (`spruce_full_01–03`) und 658 „Moos“-Pflanzen (MattedPratia) im Tal sind jetzt erntbar, an denselben Stellen, mit derselben Sichtweite. Je Fichtenmodell eine eigene Ernte-Fichte (`BP_AshTree_Spruce_02/_03`), damit eine angeschlagene Fichte nicht ihr Aussehen wechselt. **Neu: Die Fichten haben jetzt Kollision** (vorher lief man durch sie hindurch). Halbhohe und kleine Fichten (ca. 31 000) und die über 100 000 Moos-Büschel am Boden bleiben Deko. Skripte `Tools/setup_valley_foliage.py`, `Tools/convert_valley_foliage.py`, Prüfung `Tools/check_valley_foliage.py` PASSED. Bildrate im Tal bitte beim Handtest beachten.
+- **Vorher offen:** Im Tal sind schon ca. 4 600 große Fichten (`spruce_full_01–03`) und 658 Moospflanzen
   als MGE-Foliage gemalt (nur Deko). Man kann sie auf unsere Foliage-Typen umstellen, dann ist jede davon erntbar.
   Kosten: alle 924 Foliage-Speicher des Tals werden neu gespeichert (große Dateien), Kollision jeder Fichte prüfen.
 - **Noch nicht geprüft:** Speichern/Laden mit gefällten Foliage-Bäumen (ESRPG speichert den Stumpf-Actor; beim Laden muss die

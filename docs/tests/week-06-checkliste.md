@@ -101,6 +101,12 @@ Regen/Schnee/Nässe baut sich langsam auf: Boden ganz nass nach ca. 45 s Regen, 
 - [ ] **ws6** Nach dem Schlafen neues Wetter (Regen, 22 Uhr, beide schlafen → am Morgen neu bestimmt).
 - [ ] **ws7** Regen-Spritzer: kleine Wasserkronen am Boden (abends mit S7even eingestellt).
 
+## Tal-Fichten und Moos erntbar (neu, Nacht 03.10.; Seite „Ash Testlauf Nachtrag“ r9–r11)
+
+- [ ] **r9** Irgendeine große Tal-Fichte anschlagen: reagiert wie die Test-Fichten, sieht danach gleich aus; man läuft nicht mehr hindurch.
+- [ ] **r10** Flache grüne Bodenpflanze (MattedPratia) im Tal, E: Moos im Inventar.
+- [ ] **r11** Bildrate im Tal (Wald) so flüssig wie vorher.
+
 ## Bekannt, kein Fehler
 
 - **Regen/Schnee am Boden nur auf den umgebauten Materialien:** Landschaft, Wege, Gelände-Felsen, Dächer, Balken/Wände (MGE) und ESRPG-Bauteile/-Felsen. Bäume, Pflanzen und Figuren bleiben trocken und schneefrei.
@@ -131,6 +137,7 @@ Aufruf: `Tools/run_check.sh <Skript> <Kennung>` (Editor offen, 2 Fenster).
 | `Tools/check_sleep_fade.py` (03.10.) | „Die Nacht vergeht“ nicht beim Einloggen, beim Schlafen schwarz in beiden Fenstern | PASSED |
 | `Tools/check_rain_night.py` (03.10.) | Regen nachts mit Eigenschimmer (13 Uhr 0, 23 Uhr Stellwert) in beiden Fenstern | PASSED |
 | `Tools/check_weather_control.py` (03.10. nachts) | Wetter Schritt 1: 4 Zustände (bewölkt), gleich lange Listen, Tabellen; Abfolgen (klar → nie direkt Regen, bewölkt → oft Regen, Nebel morgens häufiger), Tabelle außerhalb = 0; Regenstärke 0,2–1,0, Konsole `SetWeatherIndex 2` = voll, `SetRainStrength 0.3` → „Nieselregen“, Regendichte 0,3 und Temperatur −3,9 in beiden Fenstern; Durchschlafen würfelt das Wetter neu (20/20) | PASSED |
+| `Tools/check_valley_foliage.py` (03.10. nachts) | Tal: keine großen Fichten/MattedPratia mehr als Deko, 1787/1506/1335 Fichten und 659 Moos erntbar; im Play je Fichtenart Axthieb → Ernte-Fichte mit demselben Modell, Moos → Sammel-Actor | PASSED |
 | `Tools/check_weather_fx.py` (01.10.) | Regen/Schnee-Stärke, Spawnraten an der Kamera, Nässe = MPC, Bildschirmtropfen, Dach schaltet ab (nur für den Spieler darunter), Winter → Schnee + Schneedecke + „Schnee“, Sommer → Schmelzen, Konsole `SetSeasonIndex` | PASSED |
 
 Nicht automatisch geprüft: Aufstehen im Fenster des Mitspielers, Kleidung (Isolation), Laden über das Hauptmenü, abgemeldeter Mitspieler (s8), Optik.
