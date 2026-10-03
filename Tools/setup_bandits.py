@@ -84,6 +84,8 @@ ab = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBandit")
 acdo = unreal.get_default_object(ab.generated_class())
 acdo.set_editor_property("HitReactCooldown", 2.5)
 acdo.set_editor_property("LastHitReact", -100.0)
+acdo.set_editor_property("FleeBelowHealth", 0.25)   # Plan Task 7: FleeBelowHealth 0.25
+acdo.set_editor_property("FleeDistance", 2500.0)    # Plan 7b Task 5: Fluchtweite 25 m
 unreal.BlueprintEditorLibrary.compile_blueprint(ab)
 print(TAG, "AC_AshBandit Abklingzeit", unreal.get_default_object(ab.generated_class()).get_editor_property("HitReactCooldown"))
 for p in ["/Game/Ash/Systems/Combat/AC_AshBandit", "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base", "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"]:

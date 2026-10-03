@@ -7,6 +7,9 @@
 //     der Figur (Leben/Schaden, Tabelle DT_AshEnemyAttributes), neu einlesen, Leben auffüllen.
 //   AllowHitReaction (Server): Treffer-Reaktion höchstens alle HitReactCooldown s (Tutorial-Abgleich: kein Dauer-Taumeln).
 //   Stagger(Seconds) / EndStagger (Server): parierter Bandit ohne KI für Seconds s (Aufruf aus AshStagger des Spielers).
+//   FleeTick (Server, alle 0,25 s): unter FleeBelowHealth des Lebens -> Flucht: KI aus (keine Angriffe mehr), rennt weg vom
+//     Gegner (TargetActor, sonst Spieler 0) bis FleeDistance; kommt der Gegner wieder näher, erneut weg. Kein Zurück in den
+//     Kampf (Review-Fokus 7b: keine Schleife). ESRPG kennt keine Lebens-Schwelle zum Fliehen (esrpg-intern §8).
 // BP_AshEnemy_Bandit_Base.CheckBlocking (Override, ESRPG-Original + Freund): Treffer von Fraktionsfreunden gelten als geblockt
 //   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit.mjs   (Editor offen, kein Play)
@@ -134,6 +137,38 @@ await writeFn(AB, "EndStagger", [], `(fn EndStagger ()
       (if (Class|BPCharacterBase|GetIsAlive :self ch)
         (AI|EnableAI :self ch)))
     (:CastFailed)))`);
+await ensureVars(AB, [["FleeBelowHealth", "float", combat], ["FleeDistance", "float", combat], ["Fleeing", "bool"],
+  ["FleeFrom", { class: "/Script/Engine.Actor" }]]);
+await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
+await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
+  ; Server, lebend: Flucht beginnen (unter FleeBelowHealth) bzw. weiter weglaufen, solange der Gegner näher als FleeDistance ist
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (if (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch))
+        (if (and (not (Variables|Default|GetFleeing))
+                 (< (Class|BPCharacterBase|GetHealth :self ch) (* (Class|BPCharacterBase|GetMaxHealth :self ch) (Variables|Ash|Combat|GetFleeBelowHealth))))
+          (Variables|Default|SetFleeing true)
+          (AI|DisableAI :self ch)
+          (Class|BPCharacterBase|SetShouldRun :self ch :ShouldRun true)
+          (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
+            (:"Is Valid"
+              (Variables|Default|SetFleeFrom (Class|BPCharacterBase|GetTargetActor :self ch)))
+            (:"Is Not Valid"
+              (Variables|Default|SetFleeFrom (Game|GetPlayerPawn :PlayerIndex 0))))
+          (else
+            (if (Variables|Default|GetFleeing)
+              (Utilities|IsValid (Variables|Default|GetFleeFrom)
+                (:"Is Valid"
+                  (bind away (- (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self (Variables|Default|GetFleeFrom))))
+                  ; in Etappen von 8 m weg (ein Ziel 25 m weit läge oft außerhalb des Navigationsnetzes -> kein Weg);
+                  ; Etappenziel aufs Netz legen (Test 03.10.: ohne das stand der Bandit am Rand des Testbodens still)
+                  (bind (navpoint onnav) (AI|Navigation|ProjectPointtoNavigation
+                    :Point (+ (Transformation|GetActorLocation :self ch) (* (Math|Vector|Normalize away) 800.0))
+                    :QueryExtent (Math|Vector|MakeVector :X 600.0 :Y 600.0 :Z 300.0)))
+                  (if (and onnav (< (Math|Vector|VectorLength away) (Variables|Ash|Combat|GetFleeDistance)))
+                    (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal navpoint)))))))))
+    (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
   const graph = { refPath: `${AB}:EventGraph` };
@@ -141,7 +176,8 @@ await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (CallFunction|HideJess)
   (CallFunction|ApplyLook)
-  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ApplyStats" :Time 0.1 :bLooping false))` });
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ApplyStats" :Time 0.1 :bLooping false)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FleeTick" :Time 0.25 :bLooping true))` });
 }
 await compile(AB);
 

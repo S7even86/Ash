@@ -8,6 +8,8 @@
 #   ein Treffer von Bandit A macht Bandit B nicht feindlich und kostet B kein Leben.
 # Teil „Taumeln“ (Task 4d): Treffer-Reaktion eines Banditen höchstens alle 2,5 s (kein Dauer-Taumeln); pariert der Spieler,
 #   steht der Bandit 1,5 s ohne KI (greift nicht an) und kämpft danach weiter.
+# Teil „Flucht“ (Task 5): Bandit unter 25 % Leben läuft weg (Abstand wächst um ≥ 3 m in 3 s), greift nicht mehr an
+#   (Spieler-Leben bleibt), stirbt bei 0.
 # Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
 #   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
 import unreal
@@ -251,22 +253,19 @@ def refill_host(hst):
 
 
 def dmg_watch():
-    if not st.get("dead_logged"):
-        try:
-            if not host().get_editor_property("IsAlive"):
-                st["dead_logged"] = True
-                print(f"{TAG} Spieler gestorben bei t={st['t']:.1f} s")
-        except Exception:
-            pass
-    if not st.get("watch"):
-        return
-    hp = host().get_editor_property("Health")
-    if hp < st["hp_last"] - 0.5:
+    # jedes Bild: Spieler nie sterben lassen (alle Teile brauchen ihn; Banditen treffen mit 30–40, Kombos in kurzer Folge);
+    # in den Schaden-Teilen (st["watch"]) jeden Abzug vorher aufzeichnen
+    hst = host()
+    hp = hst.get_editor_property("Health")
+    if st.get("watch") and hp < st["hp_last"] - 0.5:
         st["drops"].append(round(st["hp_last"] - hp, 1))
-        if hp < 75.0:   # Anführer trifft bis ca. 50 – nie in den Tod laufen lassen (die späteren Teile brauchen den Spieler)
-            refill_host(host())
-            hp = host().get_editor_property("Health")
+    if hp < 75.0 and hst.get_editor_property("IsAlive"):
+        refill_host(hst)
+        hp = hst.get_editor_property("Health")
     st["hp_last"] = hp
+    if not st.get("dead_logged") and not hst.get_editor_property("IsAlive"):
+        st["dead_logged"] = True
+        print(f"{TAG} Spieler gestorben bei t={st['t']:.1f} s")
 
 
 def dmg_check(label, lo, hi, hp_want):
@@ -396,6 +395,52 @@ def p_after():
     calm_all()
 
 
+# ---------- Flucht (Task 5) ----------
+def f_start():
+    calm_all()
+    b, hst = placed("Kampf_Bandit_B"), host()
+    spot = unreal.Vector(1500.0, 300.0, 100.0)
+    b.set_actor_location(spot, False, False)
+    hst.set_actor_location(spot + unreal.Vector(0.0, -200.0, 0.0), False, False)
+    refill_host(hst)
+    b.call_method("ChangeHealth", (1000.0, False, None))
+    b.spawn_default_controller()
+    hit(b, hst, 1.0)
+
+
+def f_wound():
+    b, hst = placed("Kampf_Bandit_B"), host()
+    hit(b, hst, b.get_editor_property("Health") - 20.0)   # auf 20 von 120 (< 25 %)
+    refill_host(hst)
+    st["f_hp"] = hst.get_editor_property("Health")
+    st["f_d0"] = (b.get_actor_location() - hst.get_actor_location()).length()
+    print(f"{TAG} Flucht: Bandit verwundet – Leben {b.get_editor_property('Health'):.0f}/{b.get_editor_property('MaxHealth'):.0f}, Abstand {st['f_d0']:.0f}")
+
+
+def f_check():
+    b, hst = placed("Kampf_Bandit_B"), host()
+    d = (b.get_actor_location() - hst.get_actor_location()).length()
+    comp = [c for c in b.get_components_by_class(unreal.ActorComponent) if c.get_name().startswith("AshBandit")]
+    if comp:
+        ff = comp[0].get_editor_property("FleeFrom")
+        print(f"{TAG} Flucht: Zustand – Fleeing {comp[0].get_editor_property('Fleeing')}, FleeFrom {ff.get_name() if ff else None}, "
+              f"KI an {b.get_editor_property('IsEnabledAI')}, Tempo {b.get_velocity().length():.0f}")
+    print(f"{TAG} Flucht: 3 s später Abstand {d:.0f} cm, Angriff {b.get_editor_property('IsAttacking')}, "
+          f"Spieler-Leben {st['f_hp']:.0f} -> {hst.get_editor_property('Health'):.0f}")
+    if d - st["f_d0"] < 300.0:
+        err(f"verwundeter Bandit flieht nicht (Abstand {st['f_d0']:.0f} -> {d:.0f})")
+    if hst.get_editor_property("Health") < st["f_hp"] - 0.5:
+        err("fliehender Bandit greift weiter an")
+    hit(b, hst, 500.0)
+
+
+def f_dead():
+    b = placed("Kampf_Bandit_B")
+    print(f"{TAG} Flucht: nach tödlichem Treffer lebt {b.get_editor_property('IsAlive')}")
+    if b.get_editor_property("IsAlive"):
+        err("fliehender Bandit stirbt nicht")
+
+
 STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, v_idle), (8.5, v_walk_start), (9.6, v_walk),
          (10.0, w_values), (10.2, w_sight_start), (11.8, w_sight_check), (13.3, w_friend_hit), (14.5, w_friend_check),
          (15.0, r_roles), (15.2, dmg_start("Kampf_Bandit_A", unreal.Vector(2000.0, 1000.0, 100.0))),
@@ -405,7 +450,8 @@ STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, v_idle), (8.5, v_wa
          (27.8, bow_start), (40.0, bow_check),
          (40.5, s_hit1), (41.0, s_hit2), (44.0, s_hit3),
          (44.5, p_start), (45.6, p_parry), (46.3, p_during), (47.8, p_after),
-         (48.3, None)]
+         (48.3, f_start), (49.5, f_wound), (52.5, f_check), (53.0, f_dead),
+         (53.5, None)]
 
 
 def tick(dt):
