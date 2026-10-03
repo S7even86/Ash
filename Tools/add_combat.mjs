@@ -77,3 +77,70 @@ await ensureVars(CH, [
   ["StaggerSeconds", "float", combat], ["AshBlockStart", "float", combat]]);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
 console.log("ASH-COMBAT Kampfwerte angelegt");
+
+// ---------- Task 3: Block nur nach vorn, Block-Ausdauer, Parieren ----------
+// ESRPG ruft bei jedem Treffer (Server) CheckBlocking → true = HitBlocked (kein Schaden), false = DamageTaken.
+// Neuschrieb ohne Parent-Aufruf (ESRPG: IsBlocking AND NOT BreakBlock). Block-Zustand = ShouldBlocking (Taste gedrückt;
+// ESRPG setzt ihn nur mit blockfähigem Gegenstand, auf dem Server); IsBlocking käme erst mit der Block_Cycle-Animation.
+await writeFn(CH, "AshAngleTo", [["Other", { class: "/Script/Engine.Actor" }], ["Degrees", "float", "out"]], `(fn AshAngleTo (Other)
+  ; Winkel (0-180) zwischen Blickrichtung der Figur und Richtung zum Actor, nur waagerecht; ohne Actor 0 = wie von vorn
+  (Utilities|IsValid Other
+    (:"Is Valid"
+      (bind dot (Transformation|GetHorizontalDotProductTo :OtherActor Other))
+      (return (Math|Trig|Acos(Degrees) (Math|Float|Clamp(Float) dot -1.0 1.0))))
+    (:"Is Not Valid"
+      (return 0.0))))`);
+await writeFn(CH, "AshStagger", [["Target", { class: "/Script/Engine.Actor" }]], `(fn AshStagger (Target)
+  ; parierter Angreifer (ESRPG-Mensch): Angriff abbrechen, Treffer-Reaktion (dessen DefaultHitReactionAnim).
+  ; 1,5 s Handlungssperre der KI und Tiere folgen in 7b/7d.
+  (Utilities|Casting|CastToBP_Character_Human :Object Target
+    (:then
+      (bind human (Utilities|Casting|CastToBP_Character_Human :Object Target))
+      (Interactions|Base|ResetInteractionStates :self human)
+      (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self human
+        :InteractionHandle (Class|BPCharacterHuman|GetDefaultHitReactionAnim :self human)))
+      (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+      (if found
+        (Interactions|Base|TryPlayMontageorAnimation :self human :MontagePlayData montage :AnimationPlayData anim)))
+    (:CastFailed)))`);
+// SetBlockingMode hat keine Rückgabe -> nur als Ereignis überschreibbar: Ereignis SetBlockingMode -> AshSetBlockingMode
+await writeFn(CH, "AshSetBlockingMode", [["NewBlocking", "bool"]], `(fn AshSetBlockingMode (NewBlocking)
+  ; wie ESRPG (Server), dazu den Beginn des Blocks merken: Parier-Fenster = die ersten ParryWindow s
+  (Variables|State|Interactions|SetShouldBlocking NewBlocking)
+  (Variables|Ash|Combat|SetAshBlockStart (select NewBlocking (Utilities|Time|GetGameTimeinSeconds) -100.0)))`);
+await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
+{
+  const graph = { refPath: `${CH}:EventGraph` };
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+  if (!(await call("find_nodes", { graph, title: "AshSetBlockingMode" })).length) {
+    const ev = await call("add_event", { blueprint: { refPath: CH }, event_name: "SetBlockingMode", position: { x: 0, y: 2600 } });
+    const fn = await call("create_node", { graph, type_id: "CallFunction|AshSetBlockingMode", pos: { x: 400, y: 2600 } });
+    const ei = await info(ev), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+    await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "NewBlocking")), input_pin: pin(fn, "in", idx(fi.input_pins, "NewBlocking")) });
+    console.log("ASH-COMBAT Ereignis SetBlockingMode -> AshSetBlockingMode verdrahtet");
+  }
+}
+await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "CheckBlocking" });
+await writeFn(CH, "CheckBlocking", [], `(fn CheckBlocking (DamageData InstigatedBy DamageCauser HitInfo)
+  ; Server, jeder Treffer: Parieren (Block ganz frisch, von vorn) -> Angreifer taumelt, kein Schaden, keine Kosten;
+  ; Block (von vorn, genug Ausdauer, Treffer bricht den Block nicht) -> abgefangen, kostet BlockStaminaCost; sonst Treffer.
+  (bind angle (CallFunction|AshAngleTo :Other DamageCauser))
+  (bind front (<= angle (* 0.5 ${C("BlockConeDegrees")})))
+  (bind guard (Variables|State|Interactions|GetShouldBlocking))
+  (bind breaks (DamageSystemLibrary|DamageProperties|DoesDamageBreakBlock DamageData))
+  (bind fresh (<= (- (Utilities|Time|GetGameTimeinSeconds) ${C("AshBlockStart")}) ${C("ParryWindow")}))
+  (bind enough (>= (Variables|State|Energy|GetEnergy) ${C("BlockStaminaCost")}))
+  (if (and (and guard front) (and fresh (not breaks)))
+    (CallFunction|AshStagger :Target DamageCauser)
+    (return true)
+    (else
+      (if (and (and guard front) (and enough (not breaks)))
+        (State|ChangeEnergy :Value (* -1.0 ${C("BlockStaminaCost")}) :Percent false)
+        (return true)
+        (else
+          (return false))))))`);
+await compile(CH);
+console.log("ASH-COMBAT Block/Parieren geschrieben");

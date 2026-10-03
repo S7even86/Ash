@@ -3,6 +3,9 @@
 # Teil „Daten“ (ohne Play): Kampfwerte am Spieler, ESRPG-Ausdauerwerte am Kind, Testpuppen auf L_AshTests,
 #   Schadenszahlen standardmäßig aus (ESRPG-Einstellung ShowFloatingText) und Haken im Spiel-Einstellungsmenü vorhanden.
 # Teil „Ausdauer“ (Play, Host): nach einem Verbrauch steigt die Ausdauer 1 s lang nicht, danach wieder.
+# Teil „Block“ (Play, Task 3): Treffer über die ESRPG-Schadens-Bibliothek, Angreifer = Testpuppe A. Ohne Block voller Treffer;
+#   Block von vorn hält und kostet 10 Ausdauer, von hinten nicht; Parieren im ersten Moment (Puppe zuckt); zu wenig
+#   Ausdauer bricht den Block; Treffer ohne Angreifer stürzt nicht ab; Mitspieler pariert auf dem Server.
 import unreal
 
 TAG = "ASH-COMBATCHECK"
@@ -31,6 +34,9 @@ def load_cls(path):
 
 PC = load_cls("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
 cdo = unreal.get_default_object(PC)
+DMG_LIB = load_cls("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSystemLibrary")
+MELEE_TYPE = load_cls("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee")
+TEST_SPOT = unreal.Vector(600.0, -1300.0, 100.0)
 
 
 def prop(obj, name):
@@ -101,7 +107,150 @@ def stamina_back():
         err(f"Ausdauer stieg nach 2,5 s nicht ({st['e0']:.1f} → {e:.1f})")
 
 
-STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back), (13.0, None)]
+def dummy(w, label):
+    return [a for a in unreal.GameplayStatics.get_all_actors_with_tag(w, "AshKampfPuppe") if a.get_actor_label() == label][0]
+
+
+def bpl(name, *args):
+    """BP-Bibliotheksfunktion: versteckter Welt-Parameter steht vorn oder hinten (wie check_lumen_option.py)."""
+    lib = unreal.get_default_object(DMG_LIB)
+    w = worlds()[0]
+    try:
+        return lib.call_method(name, args + (w,))
+    except TypeError:
+        return lib.call_method(name, (w,) + args)
+
+
+def hit(victim, causer, dmg=30.0):
+    data = bpl("MakeCommonDamageData", dmg, MELEE_TYPE, False)
+    data = data[-1] if isinstance(data, tuple) else data
+    loc = causer.get_actor_location() if causer else victim.get_actor_location()
+    bpl("ApplyAdvancedPointDamage", victim, data, loc, unreal.HitResult(), None, causer)
+
+
+def face(pawn, target, back=False):
+    d = target.get_actor_location() - pawn.get_actor_location()
+    yaw = unreal.MathLibrary.make_rot_from_x(d).yaw + (180.0 if back else 0.0)
+    rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)
+    pawn.get_controller().set_control_rotation(rot)
+    pawn.set_actor_rotation(rot, False)
+
+
+def refill(p):
+    p.call_method("ChangeHealth", (1000.0, False, None))
+    p.call_method("ChangeEnergy", (1000.0, False))
+
+
+def hp(p):
+    return p.get_editor_property("Health")
+
+
+def en(p):
+    return p.get_editor_property("Energy")
+
+
+def expect_hit(label, before, after, blocked):
+    lost = before - after
+    print(f"{TAG} Block – {label}: Leben {before:.0f} → {after:.0f}")
+    if blocked and lost > 0.5:
+        err(f"{label}: Leben −{lost:.0f}, erwartet abgefangen")
+    if not blocked and lost < 10.0:
+        err(f"{label}: Leben −{lost:.0f}, erwartet voller Treffer")
+
+
+def b_setup():
+    w = worlds()[0]
+    hst = host()
+    hst.set_actor_location(TEST_SPOT, False, False)
+    face(hst, dummy(w, "Kampf_Puppe_A"))
+    refill(hst)
+    st["hp"] = hp(hst)
+    hit(hst, dummy(w, "Kampf_Puppe_A"))
+    expect_hit("ohne Block, von vorn", st["hp"], hp(hst), False)
+    refill(hst)
+    hst.call_method("SetBlockingMode", (True,))
+
+
+def b_front():
+    w, hst = worlds()[0], host()
+    print(f"{TAG} Block – IsBlocking {hst.get_editor_property('IsBlocking')}, ShouldBlocking {hst.get_editor_property('ShouldBlocking')}")
+    h0, e0 = hp(hst), en(hst)
+    hit(hst, dummy(w, "Kampf_Puppe_A"))
+    expect_hit("blockend von vorn", h0, hp(hst), True)
+    print(f"{TAG} Block – Ausdauer {e0:.0f} → {en(hst):.0f}")
+    if abs((e0 - en(hst)) - 10.0) > 0.6:
+        err(f"Block von vorn kostete {e0 - en(hst):.1f} Ausdauer, erwartet 10")
+
+
+def b_back():
+    w, hst = worlds()[0], host()
+    face(hst, dummy(w, "Kampf_Puppe_A"), back=True)
+    h0 = hp(hst)
+    hit(hst, dummy(w, "Kampf_Puppe_A"))
+    expect_hit("blockend von hinten", h0, hp(hst), False)
+    face(hst, dummy(w, "Kampf_Puppe_A"))
+    refill(hst)
+    hst.call_method("SetBlockingMode", (False,))
+
+
+def b_parry():
+    w, hst = worlds()[0], host()
+    a = dummy(w, "Kampf_Puppe_A")
+    h0 = hp(hst)
+    hst.call_method("SetBlockingMode", (True,))
+    hit(hst, a)                                        # gleicher Schritt: innerhalb der 0,2 s
+    expect_hit("Parieren (sofort nach Block-Beginn)", h0, hp(hst), True)
+
+
+def b_parry_check():
+    a = dummy(worlds()[0], "Kampf_Puppe_A")
+    ai = a.get_editor_property("mesh").get_anim_instance()
+    playing = ai.is_any_montage_playing() if ai else False
+    print(f"{TAG} Block – Puppe nach Parieren: Montage läuft {playing}")
+    if not playing:
+        err("Parieren: Puppe zeigt keine Reaktion (keine Montage)")
+    host().call_method("SetBlockingMode", (False,))
+
+
+def b_break_prep():
+    host().call_method("SetBlockingMode", (True,))
+
+
+def b_break():
+    w, hst = worlds()[0], host()
+    hst.call_method("ChangeEnergy", (-1000.0, False))
+    h0 = hp(hst)
+    hit(hst, dummy(w, "Kampf_Puppe_A"))
+    expect_hit(f"blockend mit {en(hst):.0f} Ausdauer", h0, hp(hst), False)
+    refill(hst)
+    hst.call_method("SetBlockingMode", (True,))
+
+
+def b_nocauser():
+    hst = host()
+    h0 = hp(hst)
+    hit(hst, None)
+    expect_hit("blockend, Treffer ohne Angreifer", h0, hp(hst), True)
+    hst.call_method("SetBlockingMode", (False,))
+
+
+def b_client():
+    w = worlds()[0]
+    m = [p for p in unreal.GameplayStatics.get_all_actors_of_class(w, PC) if not p.is_locally_controlled()][0]
+    a = dummy(w, "Kampf_Puppe_A")
+    fwd = m.get_actor_forward_vector()
+    m.set_actor_location(a.get_actor_location() - fwd * 150.0, False, False)   # Puppe genau vor dem Mitspieler
+    refill(m)
+    h0 = hp(m)
+    m.call_method("SetBlockingMode", (True,))
+    hit(m, a)
+    expect_hit("Mitspieler pariert (Server)", h0, hp(m), True)
+    m.call_method("SetBlockingMode", (False,))
+
+
+STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
+         (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
+         (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.8, b_client), (19.5, None)]
 
 
 def tick(dt):
