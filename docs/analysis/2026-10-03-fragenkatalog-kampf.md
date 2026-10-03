@@ -20,9 +20,9 @@ Danach: Spec v2 §Kampf und Plan Task 7 anpassen, erst dann bauen.
 |---|---|---|---|
 | A1 | Wie soll sich Kampf anfühlen? | ⭐ fordernd-fair (ESRPG + Dodge/Parry/Ausdauer, wie Spec) · eher actionlastig · eher hart (Soulslike) | **fordernd, aber fair** (wie Spec) |
 | A2 | Zielerfassung (Lock-on) auf einen Gegner? | ⭐ ja, Taste schaltet um · nein | **ja, per Taste** (z. B. mittlere Maustaste) |
-| A3 | Treffer-Reaktion nach Richtung (zuckt zur Seite, taumelt nach hinten)? | ⭐ ja · nur ESRPG-Standard | |
-| A4 | Block nur nach vorn (von hinten trifft immer)? | ⭐ ja · rundum | |
-| A5 | Kampf in der Ich-Sicht? | ⭐ erlaubt, bei Problemen automatisch Schulter-Sicht im Kampf · immer Schulter-Sicht im Kampf · frei | |
+| A3 | Treffer-Reaktion nach Richtung (zuckt zur Seite, taumelt nach hinten)? | ⭐ ja · nur ESRPG-Standard | **ja, nach Richtung** |
+| A4 | Block nur nach vorn (von hinten trifft immer)? | ⭐ ja · rundum | **nur nach vorn** (etwa 120°) |
+| A5 | Kampf in der Ich-Sicht? | ⭐ erlaubt, bei Problemen automatisch Schulter-Sicht im Kampf · immer Schulter-Sicht im Kampf · frei | **erlaubt, sonst automatisch Schulter-Sicht** (Entscheidung nach Test) |
 | B1 | Aussehen der Banditen? | ⭐ Fantasy Characters Pack (Rüstungen) · MetaHuman-NPCs · gemischt | |
 | B2 | Wie klug sollen Banditen kämpfen? | ⭐ Gruppe: umzingeln, Bogenschützen halten Abstand, fliehen bei wenig Leben · ESRPG-Standard | |
 | B3 | Banditenführer besonders? | ⭐ mehr Leben + ein Spezialangriff (z. B. Ansturm) · nur stärkere Werte | |
