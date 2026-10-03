@@ -122,12 +122,15 @@ await writeFn(LO, "TickLockOn", [["DeltaSeconds", "float"]], `(fn TickLockOn (De
               (if (> dist (* 1.2 ${T("LockOnRange")}))
                 (Variables|Default|SetLockedTarget)
                 (else
-                  (bind cur (Pawn|GetControlRotation :self pawn))
+                  ; Drehung vom Controller lesen: „Pawn|GetControlRotation :self pawn“ übersetzt die DSL in
+                  ; GetControlRotation(LastHitBy) – leer -> (0,0,0), Kamera springt jedes Bild (Handtest 03.10.)
+                  (bind pc (Pawn|GetController :self pawn))
+                  (bind cur (Pawn|GetControlRotation :self pc))
                   (bind look (Math|Rotator|FindLookatRotation :Start (Transformation|GetActorLocation :self pawn) :Target (Transformation|GetActorLocation :self tgt)))
                   (bind (cr cp cy) (Math|Rotator|BreakRotator cur))
                   (bind (lr lp ly) (Math|Rotator|BreakRotator look))
                   (bind want (Math|Rotator|MakeRotator :Roll 0.0 :Pitch cp :Yaw ly))
-                  (Pawn|SetControlRotation :self (Pawn|GetController :self pawn)
+                  (Pawn|SetControlRotation :self pc
                     :NewRotation (Math|Interpolation|RInterpTo :Current cur :Target want :DeltaTime DeltaSeconds :InterpSpeed 8.0)))))))
         (:CastFailed)))
     (:"Is Not Valid")))`);

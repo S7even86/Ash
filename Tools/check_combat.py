@@ -315,8 +315,12 @@ def l_start():
         err("AC_AshLockOn fehlt am Spieler")
         st["i"] = len(STEPS) - 1
         return
-    hst.set_actor_location(TEST_SPOT, False, False)
+    # Handtest 03.10. „Fixieren ruckelt“: Ziel bewusst NICHT bei Gier 0° (A liegt von hier aus bei 90°) und Neigung −20° –
+    # eine Lock-on-Drehung, die von einer leeren Drehung (0, 0, 0) aus rechnet, fällt so auf
+    hst.set_actor_location(unreal.Vector(800.0, -1700.0, 100.0), False, False)
     face(hst, dummy(w, "Kampf_Puppe_A"))
+    r = hst.get_controller().get_control_rotation()
+    hst.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=-20.0, yaw=r.yaw))
     lockon().call_method("ToggleLockOn")
     t = lockon().get_editor_property("LockedTarget")
     print(f"{TAG} Lock-on: Ziel {t.get_actor_label() if t else None}")
@@ -332,6 +336,11 @@ def l_follow():
     print(f"{TAG} Lock-on: Kamera 1 s nach 90°-Wegdrehen {e:.1f}° neben dem Ziel")
     if e > 10.0:
         err(f"Kamera folgt dem Ziel nicht ({e:.1f}° daneben)")
+    pitch = hst.get_controller().get_control_rotation().pitch
+    pitch = pitch - 360.0 if pitch > 180.0 else pitch
+    print(f"{TAG} Lock-on: Neigung nach 1 s {pitch:.1f}° (vorher −20°, bleibt frei)")
+    if abs(pitch + 20.0) > 3.0:
+        err(f"Lock-on verstellt die Neigung ({pitch:.1f}°, erwartet −20°)")
     a, b = dummy(w, "Kampf_Puppe_A"), dummy(w, "Kampf_Puppe_B")
     print(f"{TAG} Lock-on: Balken A {bar(a)}, B {bar(b)}")
     if not bar(a) or bar(b):
@@ -339,8 +348,15 @@ def l_follow():
     lockon().call_method("ToggleLockOn")
     if lockon().get_editor_property("LockedTarget") is not None:
         err("Lock-on löst sich nicht per Taste")
+    hst.set_actor_location(TEST_SPOT, False, False)   # zurück: von hier liegt B im Blickkegel neben A (für „nächstes Ziel“)
+    face(hst, a)
     lockon().call_method("ToggleLockOn")
-    dummy(w, "Kampf_Puppe_A").call_method("ChangeHealth", (-10000.0, False, None))   # A stirbt
+
+
+def l_kill():
+    # erst ein Bild später: die Kamera (PlayerCameraManager) muss schon am neuen Platz stehen, sonst sucht das nächste Ziel
+    # noch vom alten Blickpunkt aus
+    dummy(worlds()[0], "Kampf_Puppe_A").call_method("ChangeHealth", (-10000.0, False, None))   # A stirbt
 
 
 def l_next():
@@ -398,7 +414,18 @@ def d_start():
     face(hst, dummy(worlds()[0], "Kampf_Puppe_B"))
     refill(hst)
     st["e0"] = en(hst)
+    st["camdev"] = 0.0   # Handtest 03.10. „Kamera bugt beim Rollen“: größter Abstand Kamera-Gier ↔ Maus-Gier je Bild
     dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(0.0, -1.0),))
+
+
+def cam_watch():
+    # jedes Bild während der ersten Rolle: die Kamera folgt nur der Maus (Steuer-Drehung), nie der Figur
+    if "camdev" not in st or st.get("camdone"):
+        return
+    hst = host()
+    pcm = unreal.GameplayStatics.get_player_camera_manager(worlds()[0], 0)
+    d = abs((pcm.get_camera_rotation().yaw - hst.get_controller().get_control_rotation().yaw + 180.0) % 360.0 - 180.0)
+    st["camdev"] = max(st["camdev"], d)
 
 
 def d_during():
@@ -420,6 +447,10 @@ def d_during():
 
 def d_after():
     hst = host()
+    st["camdone"] = True
+    print(f"{TAG} Ausweichen: Kamera während der Rolle höchstens {st['camdev']:.1f}° neben der Maus-Richtung")
+    if st["camdev"] > 5.0:
+        err(f"Kamera springt beim Rollen ({st['camdev']:.0f}° für ein Bild – dreht mit der Figur statt mit der Maus)")
     print(f"{TAG} Ausweichen: nach 0,5 s kann Schaden nehmen {hst.get_editor_property('bCanBeDamaged')}, zweite Rolle zu früh: Ausdauer {st['e1']:.0f} → {en(hst):.0f}")
     if not hst.get_editor_property("bCanBeDamaged"):
         err("nach der Rolle weiter unverwundbar")
@@ -525,7 +556,7 @@ def r_check(k):
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.6, b_env), (18.8, b_client), (19.0, b_spam_on), (19.1, b_spam_off), (19.4, b_spam_hit),
-         (19.8, l_start), (20.5, l_follow), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
+         (19.8, l_start), (20.5, l_follow), (20.9, l_kill), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
          (29.5, d_start), (29.65, d_during), (30.1, d_after), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
          (32.4, d_client_check),
          (33.5, r_hit(0)), (33.8, r_check(0)), (35.5, r_hit(1)), (35.8, r_check(1)), (37.5, r_hit(2)), (37.8, r_check(2)),
@@ -535,6 +566,12 @@ STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
 
 def tick(dt):
     st["t"] += dt
+    if les.is_in_play_in_editor():
+        try:
+            cam_watch()
+        except Exception as e:
+            err(f"Kamera-Messung: {e}")
+            st["camdone"] = True
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)

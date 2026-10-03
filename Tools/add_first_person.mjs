@@ -259,7 +259,15 @@ await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (Delt
   for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   ; nach der Figur ticken (ESRPG dreht die Figur in ihrem Tick; TickLocal setzt danach den Blick-Gleichlauf)
-  (Components|Tick|AddTickPrerequisiteActor :PrerequisiteActor (Components|GetOwner)))
+  (Components|Tick|AddTickPrerequisiteActor :PrerequisiteActor (Components|GetOwner))
+  ; Federarm mit eigener (absoluter) Drehung (Handtest 03.10. „Kamera bugt beim Rollen“): er folgt ohnehin nur der Maus
+  ; (UsePawnControlRotation). Erbt er die Drehung der Figur, zeigt die Kamera ein Bild lang in die neue Figur-Richtung,
+  ; wenn die Figur sich nach seiner Berechnung dreht (Rolle zur Seite/nach hinten: 90°/180° Aufblitzen)
+  (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)
+    (:then
+      (Transformation|SetAbsolute :self (Class|BPCharacterPlayer|GetCameraBoom :self (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)))
+        :bNewAbsoluteLocation false :bNewAbsoluteRotation true :bNewAbsoluteScale false))
+    (:CastFailed)))
 
 (event EventTick (DeltaSeconds)
   (bind pawn (Utilities|Casting|CastToPawn :Object (Components|GetOwner))

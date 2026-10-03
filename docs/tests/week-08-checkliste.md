@@ -34,8 +34,20 @@ Angreifers (Banditen folgen in 7b). Tasten: linke Alt = Ausweichen, Mausrad-Klic
 
 | Prüfung | Inhalt | Ergebnis |
 |---|---|---|
-| `Tools/check_combat.py` | Kampfwerte, Testpuppen, Schadenszahlen-Standard; Ausdauer-Pause 1 s; Block vorn/hinten, Block-Kosten, Parieren (Puppe zuckt), Block bricht ohne Ausdauer, Treffer ohne Angreifer bzw. von Nicht-Figuren nicht blockbar, Mitspieler pariert auf dem Server, kein Parieren durch Antippen (Sperre); Lock-on (Ziel, Kamera folgt, Balken nur am Ziel, Ziel stirbt → nächstes, > 30 m frei, Balken 5 s nach Treffer); Rolle (−20, 0,3 s unverwundbar, Abklingzeit, ohne Ausdauer keine, Mitspieler über Server-Befehl, Tod während der Rolle bleibt unverwundbar-tot); Treffer-Animation nach Richtung (4) | PASSED |
+| `Tools/check_combat.py` | Kampfwerte, Testpuppen, Schadenszahlen-Standard; Ausdauer-Pause 1 s; Block vorn/hinten, Block-Kosten, Parieren (Puppe zuckt), Block bricht ohne Ausdauer, Treffer ohne Angreifer bzw. von Nicht-Figuren nicht blockbar, Mitspieler pariert auf dem Server, kein Parieren durch Antippen (Sperre); Lock-on (Ziel, Kamera folgt – Ziel nicht bei 0° und Neigung bleibt frei (Fund 03.10.), Balken nur am Ziel, Ziel stirbt → nächstes, > 30 m frei, Balken 5 s nach Treffer); Rolle (−20, Kamera springt nicht mit der Figur (Fund 03.10.), 0,3 s unverwundbar, Abklingzeit, ohne Ausdauer keine, Mitspieler über Server-Befehl, Tod während der Rolle bleibt unverwundbar-tot); Treffer-Animation nach Richtung (4) | PASSED |
 | `Tools/check_combat_anims.py` | Rolle und Treffer-Animationen auf dem MetaHuman-Skelett mit Root Motion, Tabellenzeilen | PASSED |
 | `Tools/check_server_rpc.py` | Werkzeug-Prüfung für Server-Befehle (nur mit Probe, siehe Ledger Task 1) | PASSED (04.10., mit Probe) |
 
 ## Befunde
+
+## Funde Handtest 03.10.
+- **„Fixieren klappt nicht, Kamera ruckelt“** – Ursache: die Blueprint-DSL hat `Pawn|GetControlRotation :self <Figur>` als
+  `GetControlRotation(Figur.LastHitBy)` gebaut (Umwandlung Figur → Controller über die Variable „letzter Angreifer“). Ohne
+  Angreifer leer → Drehung (0,0,0), die Kamera wurde jedes Bild Richtung 0° und Neigung 0 gezogen. Behoben in
+  `Tools/add_lockon.mjs` (Drehung vom Controller lesen). Die alte Prüfung sah es nicht, weil Puppe A genau bei 0° stand.
+- **„Beim Rollen bugt manchmal die Kamera“** – Ursache: die Rolle dreht die Figur über einen Zeitgeber, also nachdem der
+  Kamera-Arm im Bild schon gerechnet hat; der Arm erbte die Figur-Drehung → ein Bild lang 90° (Seite) bzw. 180° (hinten)
+  verdreht, nur im Host-Fenster („manchmal“ = nur Rollen zur Seite/nach hinten). Behoben: Kamera-Arm mit absoluter Drehung
+  (`AC_AshCameraMode` BeginPlay, `Tools/add_first_person.mjs`); er folgt nur der Maus.
+- **Offen (Entscheidung i1):** In der Ich-Sicht folgt die Kamera bei der Rolle dem Kopf bis fast zum Boden (gemessen ca. 1,5 m
+  Absenkung in 0,4 s).
