@@ -39,7 +39,9 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 
 - **Wetter Schritt 1 gebaut (Nacht 03.10.):** Zustand „bewölkt“ (Platz 3), Abfolgen je Jahreszeit + Tageszeit (`WeatherTransitions`, `WeatherTimeFactors`, Werte in `Tools/setup_weather_control.py`), Regenstärke 0,2–1,0 mit „Nieselregen/Starkregen“, Temperatur nach Stärke, gespeichert; Spieltag 60 Minuten; nach dem Durchschlafen neues Wetter. Bau `Tools/add_weather_control.mjs`, Prüfung `Tools/check_weather_control.py`. Handtest: Seite „Ash Testlauf Nachtrag“, Gruppe „Wetter Schritt 1“ (ws1–ws7). Rest des Wetters (Sturm, Wind, Nässe, Geräusche …) nach Paket 7.
 
-## D. Paket 7 (Kampf) – vorbereitet, nicht begonnen
+## D. Paket 7 (Kampf) – 7a gebaut (04.10.), 7b–7e offen
+
+- **7a Bewegung gebaut (04.10.):** Rolle (Alt), Block nur vorn + Ausdauer, Parieren, Ausdauer (Angriff 15, 1 s Pause, Erholung 15/s), Lock-on (Mausrad-Klick) + Lebensbalken nur am Ziel, Treffer-Reaktion nach Richtung, Schadenszahlen standardmäßig aus. Animationen über das Lager: Rolle aus dem Flexible Combat System, Treffer aus dem Close Combat Animset. Handtest: Seite „Ash Testlauf Kampf 7a“, `docs/tests/week-08-checkliste.md`. Offen danach: Entscheidung Ich-Sicht im Kampf (A5), dann 7b Banditen.
 
 - **Fragerunde Kampf 03.10. abends** (`docs/analysis/2026-10-03-fragenkatalog-kampf.md`): fordernd-fair, Lock-on per Taste, Treffer-Reaktion nach Richtung, Block nur nach vorn, Ich-Sicht erlaubt (sonst automatisch Schulter-Sicht), Banditen aus dem Fantasy Characters Pack, kämpfen als Gruppe, Anführer mit Spezialangriff, Wölfe 2–3 nachts und fliehen verletzt, Lager nach einigen Tagen neu besetzt, Grab-Regel bleibt, Respawn am Bett/Schlafrolle, Wiederbeleben im Koop (~30 s), kein Eigenbeschuss, Haltbarkeit + Reparatur, Fertigkeiten erst Teil 2, Schadenszahlen aus (einschaltbar), Lebensbalken nur beim anvisierten Gegner. Reihenfolge (F1, 04.10.): Bewegung zuerst (Ausweichen/Parieren/Ausdauer/Block/Lock-on), dann Banditen, Waffen, Wolf, Tod/Grab/Wiederbeleben. **Nächster Schritt:** Spec v2 §Kampf und Plan Task 7 an die Antworten anpassen.
 

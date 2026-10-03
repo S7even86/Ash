@@ -415,7 +415,7 @@
 				{
 					"TagName": "EasyRPG.Attributes.Base.EnergyRegeneration"
 				},
-				"Value": 1
+				"Value": 0
 			},
 			"Damage":
 			{

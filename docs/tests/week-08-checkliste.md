@@ -1,0 +1,40 @@
+# Testlauf Woche 8 – Paket 7a Kampf-Bewegung
+
+Stand: 04.10.2026 · Tester: S7even · Karte: `L_AshTests` (Kampf-Ecke am Südrand: Übungspuppen A und B) · Abhaken auf der Seite
+[Ash Testlauf Kampf 7a](https://claude.ai/artifact/7t3Auwk3TViQSWaQzDyQBr) (privat). Plan: `docs/superpowers/plans/2026-10-04-paket7a-bewegung.md`.
+
+Play: 2 Spieler, Listen Server. Beide brauchen eine Waffe (z. B. Axt, Kiste „Werkzeug“); der zweite Spieler übernimmt die Rolle des
+Angreifers (Banditen folgen in 7b). Tasten: linke Alt = Ausweichen, Mausrad-Klick = Lock-on, rechte Maustaste = Block.
+
+## Ausweichen (Rolle)
+- [ ] **k1** Rolle in Bewegungsrichtung (vorn/hinten/links/rechts) · **k2** ohne Bewegung nach hinten
+- [ ] **k3** kostet 20 Ausdauer, zweite Rolle innerhalb 0,8 s geht nicht · **k4** Treffer während der Rolle ohne Wirkung
+- [ ] **k5** keine Rolle mitten im Angriff (nicht automatisch prüfbar) · **k6** Mitspieler-Rolle in beiden Fenstern · **k7** Aussehen
+
+## Block und Parieren
+- [ ] **b1** Block von vorn hält (−10 Ausdauer) · **b2** von hinten/Seite trifft · **b3** Parieren im ersten Moment · **b4** ohne Ausdauer bricht der Block
+
+## Ausdauer
+- [ ] **a1** ca. 6 Schläge, dann leer · **a2** 1 s Pause, dann Erholung (15/s – Gefühl?)
+
+## Lock-on und Lebensbalken
+- [ ] **l1** Ziel fassen · **l2** Rolle um das Ziel · **l3** lösen (Taste, > 30 m) · **l4** Balken nur am Ziel · **l5** Balken 5 s nach Treffer
+
+## Treffer-Reaktion nach Richtung
+- [ ] **t1** vier Richtungen verschieden · **t2** Dauer passend? (1,5-fach) · **t3** beim Mitspieler sichtbar
+
+## Schadenszahlen
+- [ ] **s1** standardmäßig aus · **s2** einschaltbar (Esc → Settings → Game → „Show floating text“)
+
+## Ich-Sicht (Entscheidung A5)
+- [ ] **i1** Kampf in der Ich-Sicht gut? Sonst: automatisch Schulter-Sicht im Kampf
+
+## Automatische Prüfungen (Claude, 04.10.)
+
+| Prüfung | Inhalt | Ergebnis |
+|---|---|---|
+| `Tools/check_combat.py` | Kampfwerte, Testpuppen, Schadenszahlen-Standard; Ausdauer-Pause 1 s; Block vorn/hinten, Block-Kosten, Parieren (Puppe zuckt), Block bricht ohne Ausdauer, Treffer ohne Angreifer, Mitspieler pariert auf dem Server; Lock-on (Ziel, Kamera folgt, Balken nur am Ziel, Ziel stirbt → nächstes, > 30 m frei, Balken 5 s nach Treffer); Rolle (−20, 0,3 s unverwundbar, Abklingzeit, ohne Ausdauer keine, Mitspieler über Server-Befehl, Tod während der Rolle bleibt unverwundbar-tot); Treffer-Animation nach Richtung (4) | PASSED |
+| `Tools/check_combat_anims.py` | Rolle und Treffer-Animationen auf dem MetaHuman-Skelett mit Root Motion, Tabellenzeilen | PASSED |
+| `Tools/check_server_rpc.py` | Werkzeug-Prüfung für Server-Befehle (nur mit Probe, siehe Ledger Task 1) | PASSED (04.10., mit Probe) |
+
+## Befunde
