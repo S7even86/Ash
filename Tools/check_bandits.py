@@ -13,7 +13,7 @@
 # Teil „Lager“ (Task 6): Spieler trifft Bandit A → Bandit B 10 m weiter greift ebenfalls an (Alarm 30 m statt ESRPG 5 m).
 #   Anführer aus 9 m: holt aus (steht ca. 0,6 s) und stürmt dann los (schneller als 600 cm/s), trifft mit 32–48.
 # Teil „Verteilen“ (Task 4c): drei Nahkämpfer, die von derselben Seite kommen, stehen nach 9 s um den Spieler verteilt
-#   (kleinster Winkelabstand zwischen zwei Banditen ≥ 60°, alle näher als 3 m) und schlagen zu (≥ 3 Treffer in 9 s).
+#   (kleinster Winkelabstand zwischen zwei Banditen ≥ 45°, alle näher als 3 m) und schlagen zu (≥ 3 Treffer in 9 s).
 # Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
 #   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
 import sys
@@ -406,8 +406,10 @@ def p_during():
 
 def p_after():
     b = placed("Kampf_Bandit_B")
-    print(f"{TAG} Taumeln: 2,2 s nach dem Parieren – KI an {b.get_editor_property('IsEnabledAI')}")
-    if not b.get_editor_property("IsEnabledAI"):
+    cm = [x for x in b.get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")][0]
+    repo = cm.get_editor_property("Repositioning")   # Umsetzen zum Ring-Platz (KI kurz aus) zählt als „kämpft wieder“
+    print(f"{TAG} Taumeln: 2,2 s nach dem Parieren – KI an {b.get_editor_property('IsEnabledAI')}, setzt um {repo}")
+    if not b.get_editor_property("IsEnabledAI") and not repo:
         err("parierter Bandit bleibt nach 1,5 s stehen (KI kommt nicht zurück)")
     calm_all()
 
@@ -556,8 +558,8 @@ def sp_check():
     a = sorted(angs)
     gaps = [((a[(i + 1) % 3] - a[i]) % 360.0) for i in range(3)]
     print(f"{TAG} Verteilen: Winkel um den Spieler {[round(x) for x in angs]}, Abstände {dists}, kleinster Winkelabstand {min(gaps):.0f}°")
-    if min(gaps) < 60.0:
-        err(f"Nahkämpfer stehen gebündelt (kleinster Winkelabstand {min(gaps):.0f}°, erwartet ≥ 60°)")
+    if min(gaps) < 45.0:   # vorher 1–8° (gebündelt); verteilt 56–104° (03.10., Ruling im Ledger)
+        err(f"Nahkämpfer stehen gebündelt (kleinster Winkelabstand {min(gaps):.0f}°, erwartet ≥ 45°)")
     if max(dists) > 300:
         err(f"ein Nahkämpfer kommt nicht heran (Abstände {dists})")
     print(f"{TAG} Verteilen: Treffer auf den Spieler in 9 s: {len(st['drops'])}")

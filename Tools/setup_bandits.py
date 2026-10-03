@@ -18,7 +18,7 @@ DT = f"{EN}/DT_AshEnemyAttributes"
 ESRPG_DT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets")
 # Schaden = Grundschaden der Zeile + Waffe (Schwert ca. 20; Bogen schwankt mit der Spannzeit, gemessen 19–44), ESRPG-Streuung ±20 % (gemessen 03.10.)
 ROWS = {"Ash_Bandit": {"MaxHealth": 120, "Damage": 10}, "Ash_BanditArcher": {"MaxHealth": 120, "Damage": 5},
-        "Ash_BanditLeader": {"MaxHealth": 250, "Damage": 25}}
+        "Ash_BanditLeader": {"MaxHealth": 250, "Damage": 21}}
 
 dt = unreal.load_asset(DT)
 if not dt:
@@ -88,6 +88,7 @@ ab = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBandit")
 acdo = unreal.get_default_object(ab.generated_class())
 acdo.set_editor_property("HitReactCooldown", 2.5)
 acdo.set_editor_property("LastHitReact", -100.0)
+acdo.set_editor_property("RepoEnd", -100.0)
 acdo.set_editor_property("FleeBelowHealth", 0.25)   # Plan Task 7: FleeBelowHealth 0.25
 acdo.set_editor_property("FleeDistance", 2500.0)    # Plan 7b Task 5: Fluchtweite 25 m
 # Ansturm (Task 6, Anführer): 6–12 m, alle 8 s, 0,6 s Ausholen (Ausweich-Fenster), Tempo 1100, Schaden 40 (Plan Task 7 LeaderDamage)

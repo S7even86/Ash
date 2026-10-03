@@ -15,7 +15,7 @@
 //     Fenster) -> 2 Sturm (Tempo ChargeSpeed, läuft durch das Ziel) -> Treffer ChargeDamage über den ESRPG-Schadensweg
 //     (Rolle/Block wirken wie immer) einmal unter 180 cm -> Ende nach Treffer oder 1,2 s, KI wieder an.
 //   SpreadTick (Server, alle 0,25 s, nur AshSpread der Figur = Nahkämpfer/Anführer): angekommen am Ziel (≤ 3 m) oder davor
-//     wartend (≤ 10 m, steht) -> Platz im
+//     wartend (≤ 10 m, steht) -> läuft mit KI aus (max. 2,5 s, sonst zieht der ESRPG-Baum dagegen) zum Platz im
 //     Ring um das Ziel (Radius 1,3 m, feste Weltrichtungen 0°/360°÷n/…, Reihenfolge aller Banditen mit demselben Ziel). ESRPG-Nahkampf wartet innerhalb MeleeDistance (Banditen 260) – dort stört das Umsetzen den Baum nicht.
 // BP_AshEnemy_Bandit_Base.CheckBlocking (Override, ESRPG-Original + Freund): Treffer von Fraktionsfreunden gelten als geblockt
 //   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
@@ -119,7 +119,8 @@ await writeFn(AB, "ApplyStats", [], `(fn ApplyStats ()
             (State|ChangeHealth :self bandit :Value 100000.0 :Percent false))
           (:CastFailed))))
     (:CastFailed)))`);
-await ensureVars(AB, [["HitReactCooldown", "float", combat], ["LastHitReact", "float"]]);
+await ensureVars(AB, [["HitReactCooldown", "float", combat], ["LastHitReact", "float"], ["StaggerUntil", "float"],
+  ["Repositioning", "bool"], ["Fleeing", "bool"]]);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 await writeFn(AB, "AllowHitReaction", [["Allowed", "bool", "out"]], `(fn AllowHitReaction ()
   ; Server, bei jedem Treffer: Reaktion erlaubt, wenn die letzte mindestens HitReactCooldown s her ist (merkt sich dann die Zeit)
@@ -134,14 +135,16 @@ await writeFn(AB, "Stagger", [["Seconds", "float"]], `(fn Stagger (Seconds)
   (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
     (:then
       (AI|DisableAI :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (Variables|Default|SetStaggerUntil (+ (Utilities|Time|GetGameTimeinSeconds) Seconds))
       (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndStagger" :Time Seconds :bLooping false))
     (:CastFailed)))`);
 await writeFn(AB, "EndStagger", [], `(fn EndStagger ()
-  ; Server: KI wieder an – nur wenn der Bandit noch lebt (Tod schaltet die KI selbst ab)
+  ; Server: KI wieder an – nur wenn der Bandit noch lebt (Tod schaltet die KI selbst ab) und nicht gerade umsetzt oder flieht
+  ; (das Ende des Umsetzens schaltet sie dann ein)
   (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
     (:then
       (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
-      (if (Class|BPCharacterBase|GetIsAlive :self ch)
+      (if (and (Class|BPCharacterBase|GetIsAlive :self ch) (and (not (Variables|Default|GetRepositioning)) (not (Variables|Default|GetFleeing))))
         (AI|EnableAI :self ch)))
     (:CastFailed)))`);
 await ensureVars(AB, [["FleeBelowHealth", "float", combat], ["FleeDistance", "float", combat], ["Fleeing", "bool"],
@@ -187,7 +190,7 @@ await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors
 await ensureVars(AB, [["ChargeMinDist", "float", combat], ["ChargeMaxDist", "float", combat],
   ["ChargeCooldown", "float", combat], ["ChargeWindup", "float", combat], ["ChargeSpeed", "float", combat],
   ["ChargeDamage", "float", combat], ["LastCharge", "float"], ["ChargeState", "int"], ["ChargeStart", "float"], ["ChargeHit", "bool"],
-  ["ChargeTarget", { class: "/Script/Engine.Actor" }]]);
+  ["ChargeTarget", { class: "/Script/Engine.Actor" }], ["Repositioning", "bool"]]);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 const CV = n => `(Variables|Ash|Combat|Get${n})`;
 const DV = n => `(Variables|Default|Get${n})`;
@@ -207,7 +210,8 @@ await writeFn(AB, "ChargeTick", [], `(fn ChargeTick ()
     (:then
       (bind ch (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)))
       (bind now (Utilities|Time|GetGameTimeinSeconds))
-      (if (and (and (Networking|HasAuthority :self ch) (Class|BPAshEnemyBanditBase|GetAshCanCharge :self ch)) (and (Class|BPCharacterBase|GetIsAlive :self ch) (not ${DV("Fleeing")})))
+      (if (and (and (Networking|HasAuthority :self ch) (Class|BPAshEnemyBanditBase|GetAshCanCharge :self ch))
+               (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not ${DV("Fleeing")})) (not ${DV("Repositioning")})))
         (if (== ${DV("ChargeState")} 0)
           ; bereit? Ziel gültig, Abstand passt, Abklingzeit vorbei, in Sicht
           ; nur mit Steuerung (ohne Controller – Tod, Test ohne KI – keine Sichtprüfung; sonst Laufzeitfehler 03.10.)
@@ -253,12 +257,26 @@ await writeFn(AB, "ChargeTick", [], `(fn ChargeTick ()
     (:CastFailed)))`);
 await ensureVars(BB, [["AshSpread", "bool", combat]]);
 await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors: false });
-await ensureVars(AB, [["SlotIndex", "int"], ["SlotCount", "int"], ["SlotFirst", { class: "/Script/Engine.Actor" }]]);
+await ensureVars(AB, [["SlotIndex", "int"], ["SlotCount", "int"], ["SlotFirst", { class: "/Script/Engine.Actor" }],
+  ["Repositioning", "bool"], ["RepoStart", "float"], ["RepoGoal", { refPath: "/Script/CoreUObject.Vector" }], ["RepoEnd", "float"]]);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
   (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)
     (:then
       (bind ch (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)))
+      (if (Variables|Default|GetRepositioning)
+        ; unterwegs zum Ring-Platz (KI aus, damit der ESRPG-Baum nicht dagegen zieht): angekommen (< 0,8 m) oder 2,5 s -> KI an;
+        ; neu gesetzt erst ab 1,1 m Abweichung und frühestens 3 s nach dem letzten Umsetzen (sonst setzten sich Banditen,
+        ; vom Spieler weggeschoben, dauernd neu und schlugen nie zu)
+        (if (or (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) (Variables|Default|GetRepoGoal)) 80.0)
+                (or (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetRepoStart)) 2.5)
+                    (or (Variables|Default|GetFleeing) (not (Class|BPCharacterBase|GetIsAlive :self ch)))))
+          (Variables|Default|SetRepositioning false)
+          (Variables|Default|SetRepoEnd (Utilities|Time|GetGameTimeinSeconds))
+          (if (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Variables|Default|GetFleeing)))
+                   (>= (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetStaggerUntil)))   ; Taumeln nicht verkürzen
+            (AI|EnableAI :self ch)))
+        (else
       (if (and (and (Networking|HasAuthority :self ch) (Class|BPAshEnemyBanditBase|GetAshSpread :self ch))
                (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (Class|BPCharacterBase|GetIsEnabledAI :self ch))
                     (and (not (Variables|Default|GetFleeing)) (== (Variables|Default|GetChargeState) 0))))
@@ -286,8 +304,13 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
               (bind (slot onnav) (AI|Navigation|ProjectPointtoNavigation
                 :Point (+ (Transformation|GetActorLocation :self tgt) (Math|Vector|RotateVectorAroundAxis :InVect (Math|Vector|MakeVector :X 130.0 :Y 0.0 :Z 0.0) :AngleDeg yaw :Axis (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 1.0)))
                 :QueryExtent (Math|Vector|MakeVector :X 100.0 :Y 100.0 :Z 200.0)))
-              (if (and onnav (> (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) slot) 60.0))
-                (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal slot)))))))
+              (if (and (and onnav (> (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) slot) 110.0))
+                       (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetRepoEnd)) 3.0))
+                (Variables|Default|SetRepoGoal slot)
+                (Variables|Default|SetRepoStart (Utilities|Time|GetGameTimeinSeconds))
+                (Variables|Default|SetRepositioning true)
+                (AI|DisableAI :self ch)
+                (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal slot)))))))))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
