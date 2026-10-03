@@ -553,15 +553,51 @@ def r_check(k):
     return f
 
 
+def d_air():
+    # Abgleich Tutorials 03.10. (pmJIRqKzI_U): keine Rolle in der Luft
+    hst = host()
+    hst.set_actor_location(TEST_SPOT + unreal.Vector(0.0, 0.0, 400.0), False, False)
+    refill(hst)
+    st["e_air"] = en(hst)
+    dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(1.0, 0.0),))
+
+
+def d_air_check():
+    hst = host()
+    print(f"{TAG} Ausweichen: in der Luft – Ausdauer {st['e_air']:.0f} → {en(hst):.0f}, Montage {montage_on(hst)}")
+    if st["e_air"] - en(hst) > 0.5 or montage_on(hst):
+        err("Rolle in der Luft möglich (erwartet: gesperrt)")
+
+
+def s_again():
+    # Abgleich Tutorials 03.10. (Stunlock): zweiter Treffer innerhalb HitReactCooldown startet keine neue Reaktion
+    r_hit(0)()
+
+
+def s_again_check():
+    got = played_anim(host())
+    print(f"{TAG} Treffer-Abklingzeit: zweiter Treffer nach 0,5 s – Host spielt {got}")
+    if got != DIRS[3][2]:
+        err(f"zweiter Treffer kurz danach startete eine neue Reaktion ({got}, erwartet weiter {DIRS[3][2]})")
+
+
+def s_after_check():
+    got = played_anim(host())
+    print(f"{TAG} Treffer-Abklingzeit: Treffer nach 3 s – Host spielt {got}")
+    if got != DIRS[0][2]:
+        err(f"nach der Abklingzeit keine neue Reaktion ({got}, erwartet {DIRS[0][2]})")
+
+
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.6, b_env), (18.8, b_client), (19.0, b_spam_on), (19.1, b_spam_off), (19.4, b_spam_hit),
          (19.8, l_start), (20.5, l_follow), (20.9, l_kill), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
          (29.5, d_start), (29.65, d_during), (30.1, d_after), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
-         (32.4, d_client_check),
-         (33.5, r_hit(0)), (33.8, r_check(0)), (35.5, r_hit(1)), (35.8, r_check(1)), (37.5, r_hit(2)), (37.8, r_check(2)),
-         (39.5, r_hit(3)), (39.8, r_check(3)),
-         (41.5, d_death), (41.6, d_death_kill), (42.2, d_death_check), (42.7, None)]   # Tod zuletzt: danach bleibt die Figur tot
+         (32.4, d_client_check), (32.8, d_air), (33.1, d_air_check),
+         # Treffer nach Richtung im Abstand > HitReactCooldown (2,5 s), danach die Abklingzeit selbst
+         (34.5, r_hit(0)), (34.8, r_check(0)), (38.0, r_hit(1)), (38.3, r_check(1)), (41.5, r_hit(2)), (41.8, r_check(2)),
+         (45.0, r_hit(3)), (45.3, r_check(3)), (45.5, s_again), (45.7, s_again_check), (48.0, r_hit(0)), (48.3, s_after_check),
+         (49.5, d_death), (49.6, d_death_kill), (50.2, d_death_check), (50.7, None)]   # Tod zuletzt: danach bleibt die Figur tot
 
 
 def tick(dt):

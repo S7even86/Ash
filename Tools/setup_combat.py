@@ -21,6 +21,8 @@ VALUES = {
         "AttackEnergyConsumption": -15.0,     # ESRPG: negativ = Verbrauch; Spec 15 je Angriff (ESRPG-Standard −1)
         "BlockEnergyRestorationTime": 1.0,    # Regenerations-Pause nach Verbrauch (Spec 1 s; ESRPG-Standard 5)
         "BaseEnergyRestoration": 15.0,        # Erholung je Sekunde (ESRPG 5; Spec offen – Ruling, im Handtest prüfen)
+        "HitReactCooldown": 2.5,              # Abgleich Tutorials 03.10.: nach einer Treffer-Reaktion 2,5 s keine neue (gegen Stunlock)
+        "LastHitReact": -100.0,
     },
     "/Game/Ash/Systems/Combat/AC_AshLockOn": {"LockOnRange": 2500.0, "LockOnConeDegrees": 60.0, "TargetBarSeconds": 5.0},
     "/Game/Ash/Systems/Combat/AC_AshDodge": {"DodgeStaminaCost": 20.0, "DodgeCooldown": 0.8, "DodgeIFrames": 0.3,

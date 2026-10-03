@@ -113,3 +113,66 @@ Gehen 250, Laufen 450 (Standard), Sprinten 600, Ducken 150. „Trapped“ setzt 
 - **Kein Lock-on** in ESRPG. Nutzbar: `SetAimingMode`/`ShouldAiming`, `UpdateCharacterRotation` (Figur folgt der Kamera), `IsBlockRotation`.
 - **Tod:** `BP_Character_Player.Death` → Eltern-Tod (IsAlive false, bCanBeDamaged false), bei `ClearItemsOnRespawn` `MakeDeathLoot` (Inventar + Ausrüstung + Schnellleiste in `BP_LootContainer`). Respawn: erster eigener Actor mit `BPI_RespawnPoint` (nur `BP_Building_Bed`), sonst PlayerStart.
 - **Server-Befehle (RPC):** ESRPG-Ereignisse heißen „Name (Server)“ (Leerzeichen!). Eigene Server-Ereignisse: per MCP `add_event` anlegen, Kennzeichen „Run on Server“ + „Reliable“ über die Editor-Oberfläche setzen (`Tools/ash_rpc.mjs`; DSL und Python können das nicht). **Aus Python aufgerufene Server-/Multicast-Befehle kommen nie an** (Python läuft außerhalb des Netz-Zusammenhangs des Fensters) – in Prüfungen über einen Blueprint-Timer auslösen.
+
+## 8. KI (gelesen 03.10.2026, für Paket 7b)
+
+Quelle: DSL der KI-Blueprints, Baumstruktur der Behavior Trees und Klassen-Standardwerte (Python, nur gelesen). „Abgeleitet“ = aus den Graphen gefolgert, nicht im Spiel geprüft.
+
+### Gerüst
+- **Klassen:** `BP_Character_Human_Melee/_Archer/_Ranged` sind leere Kinder von `BP_Character_Human`, sie unterscheiden sich nur in den Waffen-Standardwerten. Die KI-Logik liegt in `BP_Character_Base` (Gruppe „AI“), die Combat-Wahl in `BP_Character_Human.UpdateBehaviorTree`.
+- **Controller:** Human = `BP_AIController_Detour` (DetourCrowd = Ausweichen untereinander), `AutoPossessAI` = platziert oder gespawnt. `BeginPlay` (Server): `UseBlackboard BB_Base`, 0,1 s warten, `RunAI_BPI` → `RunAI` schreibt GuardLocation (= Startpunkt), ChasingDistance, ThreatDistance, Reach-/Melee-/RangeDistance ins Blackboard und startet über `EnableAI` → `UpdateBehaviorTree` den Baum (`OverriddenBehaviorTree`, sonst `DefaultBehaviorTree` = `BT_Base`; `BT_Human` ist gleich gebaut, aber unbenutzt).
+- **Wahrnehmung** (Bauteil am Controller-Asset, gilt für alle): Sicht 1000 (verlieren 1100), 70°, MaxAge 15 s; Gehör 300, MaxAge 3 s; alle Zugehörigkeiten. `OnTargetPerceptionUpdated` → `UpdatePerceptionTarget_BPI`. Ein Sichtverlust löscht das Ziel nicht.
+- **`ActionsComp` (PawnActions, in 5.8 entfernt):** in keinem Graphen der Controller, Tasks, Services, Decorators oder Figuren benutzt → ungefährlich.
+- **Baum `BT_Base`:** `IsEnabledAI` → Selector: `CurrentOrder` gesetzt → Orders | `ThreatActor` gesetzt → { `TargetActor` gesetzt → **Combat** | `IsScared` → **Scared** | sonst `UpdateThreat` (300) } | kein ThreatActor → **NoThreat**. Die vier Zweige sind `RunBehaviorDynamic`. Sie werden per `InjectSubBehaviorTree(Tag)` aus der Map `SubBehaviorTrees` gefüllt (`EasyRPG.BehaviorTree.Combat/Scared/Orders/NoThreat` → `BT_Sub_Combat_Melee_Base`, `BT_Sub_IsScared_Base`, `BT_Sub_Orders_Base`, `BT_Sub_NoThreat_Base`). Human überschreibt beim Start den Combat-Eintrag je nach `Stance` der Waffe mit `MeleeBehavior` / `RangedBehavior` / `BowBehavior`. Das sind **Behavior-Tree-Verweise, keine Structs**. Eigenes Verhalten heißt: BT duplizieren und im Kind eintragen.
+- **NoThreat:** Mit PatrolPoint (= Spawnpunkt) gibt es Patrouille und AFK-Animation. Ohne PatrolPoint läuft die Figur alle paar Sekunden 3–5 m zufällig um GuardLocation und rennt zurück, wenn sie mehr als 10 m entfernt ist.
+
+### Feind erkennen (Frage 1)
+- `UpdatePerceptionTarget(Actor, Override)` (Server, nur bei `IsEnabledPerception`): Das Ziel muss leben und `TargetIsThreat` sein. Gilt `CanAttack` und (`IsAggressive` oder `TargetIsEnemy`) und Abstand ≤ `AggressionDistance` → `UpdateTargetActor`. Sonst bei Abstand ≤ `ThreatDistance` nur `UpdateThreatActor`.
+- `TargetIsEnemy` = Fraktion in `Relationships.EnemyFactions` oder in `AggressiveActors`, nicht in `GroupActors`. `TargetIsThreat` = Fraktion **nicht** in `FriendlyFactions` oder in `AggressiveActors`. `TargetIsFriendly` = in `FriendlyFactions` oder in der Gruppe. `Relationships` kommt aus `RelationshipsHandle` (Zeile in `DT_Relationships`, Struct `STR_Relationships {FriendlyFactions, EnemyFactions: Array<E_Faction>}`).
+- `E_Faction`: Player 0, Undead 1, SmallAnimals 2, Human 3, Chickens 4, Pigs 5. `DT_Relationships` (F = freundlich, E = Feind): Player F(SmallAnimals) E(Undead); Human F(SmallAnimals, Human) E(Undead); Undead F(Undead, SmallAnimals) E(Player, Human); Undead_Trader und Undead_Npc nur F; Chickens/Pigs E(Undead).
+- Human-Standard: `IsAggressive` false, `CanAttack` false, `CanDefend` true (`InitCharacter` setzt CanAttack = CanDefend OR CanAttack), `AggressionDistance` 5000, `ThreatDistance` 300, `ChasingDistance` 5000 ab GuardLocation (`CheckChasingDistance` an). Der Spieler ist für Humans also nur eine „Bedrohung“. Erst ein Treffer (`ApplyPointDamage_BPI`/`AnyDamage` → `AddAggressiveActor`) macht ihn zum Ziel.
+- **Für Banditen:** einen neuen Eintrag in `E_Faction` anlegen (z. B. `Bandit`), dazu eine Zeile in `DT_Relationships` mit F(Bandit) E(Player, Human …). Im Kind `Faction` und `RelationshipsHandle` setzen und `IsAggressive` auf false lassen (true würde alles Nicht-Freundliche angreifen, auch Tiere). Ohne neue Klasse geht es auch am Spawnpunkt über `OverrideRelationships` + `SpawnFaction` + `RelationshipsHandle`. Sicht 1000 ist für Bogenschützen zu kurz → eigenes Controller-Kind mit größerem Sichtradius.
+
+### Kampf (Frage 2)
+- Distanzen an der Figur (gehen ins Blackboard): `ReachDistance` 50, `MeleeDistance` 100 (Undead 200), `RangeDistance` 1000, `ThreatDistance` 300. Tempo: Gehen 250, Laufen 450.
+- **`BT_Sub_Combat_Melee_Base`:** Services sind CheckTarget (alle 0,1 s: Ziel tot oder weiter als ChasingDistance → Ziel löschen) sowie Abstand und Drehung (alle 0,25 s). Die Zweige in Reihenfolge:
+  1. Abklingzeit + InRange 500 → `TryTaunt` (Humans haben keinen Taunt, `TryTaunt` liefert false).
+  2. Befehl HoldPosition → stehen bleiben, angreifen und blocken.
+  3. Abstand ≤ 500 → gehen. Bei ≤ MeleeDistance warten, sonst `MoveToTarget` (Radius MeleeDistance − 50). Dazu zwei Services: `Action_Attack` (≤ MeleeDistance, ±15°, Abklingzeit „Attack“ 0 s → `TryAttack_BPI` alle 0,1 s, Kombo über `TryContinueAttack`) und `Action_Block` (Ziel im Zustand Attacking, ≤ MeleeDistance + 200, ±30°, Abklingzeit 5 s, `TryBlock(0,8 s)` = `ShouldBlocking`).
+  4. Sonst zum Ziel rennen.
+- **Nahkämpfer umkreisen das Ziel nicht und verteilen sich nicht darum.** `BP_AI_Task_MoveStrafe` steckt nur im Hahn-Baum; `MoveBack` und der `TryBlock`-Task werden nirgends benutzt.
+- **`BT_Sub_Combat_Bow_Base`** (Archer-Waffe `Weapon_Bow`):
+  - Innerhalb RangeDistance bleibt der Schütze stehen. `Action_BowCharge` (Abklingzeit 1 s) spannt den Bogen, `Action_BowRelease` schießt bei ±10° und Abklingzeit „Shoot“ 3 s.
+  - Näher als ThreatDistance + 100 → `UpdateTargetLocation` (100–300 weiter weg, 0–5°), er weicht zurück und schießt dabei.
+  - `TargetIsBlocked` (Kugel-Trace) → seitlich um 10–15° versetzen. Sonst alle paar Sekunden um ±100 und 15–30° umsetzen.
+  - Außerhalb der Reichweite → zum Ziel rennen.
+  - Der Abstand hängt also nur an `RangeDistance` und `ThreatDistance`.
+- `BT_Sub_Combat_Ranged_Base` = Schusswaffen (Aiming/Shoot/Reload), für uns unwichtig.
+
+### Fliehen (Frage 3)
+- `UpdateThreatActor` setzt `IsScared` nur, wenn `CanAttack` false und `CanBeScared` true ist. Humans haben wegen `CanDefend` immer CanAttack → sie **fliehen nie**. Eine **Lebens-Schwelle gibt es nirgends**. `BT_Sub_IsScared_Base`: rennen, `RunAway` 4–5 m vom Ziel weg, `UpdateThreat`(300), dann von vorn.
+- Combat steht im Baum **vor** Scared, also muss zum Fliehen das Ziel weg. Abgeleitet: Im Kind bei Leben < 25 % `CanAttack` auf false setzen, `ClearTargetActor`, `SetScared(true)` und den Threat setzen; den RunAway-Abstand im eigenen Baum vergrößern.
+
+### Gruppen und Alarm (Frage 4)
+- `FriendlyAlarm(Ziel)` läuft bei einem neuen Ziel und bei Schaden: eine Kugel mit `AlarmRadius` (500) auf Pawns. Jeder, der `TargetIsFriendly` ist, bekommt `AddAggressiveActors_BPI` + `SetAlarmTarget_BPI` und greift dasselbe Ziel an. Das läuft über die Fraktion → ein Lager-Alarm geht mit gleicher Fraktion und größerem `AlarmRadius`.
+- `GroupLeader`/`GroupActors`/`GroupFaction`/`CurrentOrder` gehören zum **Gefährten-System** (`AddCompanionToGroup_BPI`, `SetOrder…_BPI`; der Zweig Orders hat Vorrang). `E_Order`: None, MoveToLocation, AttackLocation, FollowTarget, AttackTarget, GuardTarget, HoldPosition. Gruppenmitglieder übernehmen Fraktion und Beziehungen des Anführers. Es gibt keinen Anführer-Angriff und keine Formation.
+
+### Spawnen (Frage 5)
+- `BP_SpawnPoint` (`/Game/EasySurvivalRPG/Blueprints/Misc/NpcSystem/`, Kind von `BP_PatrolPoint`, mit NavigationInvoker). Variablen:
+  - `SettingsHandle` = Zeile in `DT_SpawnSettings`; **überschreibt beim Init alle Einzelwerte**.
+  - `CharacterClass`/`RandomClasses`, `SpawnRadius` 300, `MaxSpawnCount` 1, `InitialSpawnCount` 1, `InitialSpawnMax`.
+  - `RespawnTime` 5 s (DT-Zeilen: 60 s), `RespawnCount`, `RespawnToMax`, `StartRespawnOnCount`, `StartRespawnOnAnyDeath`.
+  - Level-Bereich, `OverriddenLootList`, `OverriddenBehavior`, Fraktions-Override.
+  - `ActivateOnBeginPlay`; `ActivateByPlayerCollision` + `DeactivationDistance` (zerstört die Gespawnten, wenn kein Spieler mehr da ist); Spieler- und Spiel-Tag-Abfragen.
+  - Eine Tageszeit-Bedingung gibt es nicht.
+- Ablauf: `Spawn` an `GetRandomReachablePointInRadius` (**braucht Navmesh**) → `InitSpawnedCharacter` (`SetSpawnSettingsAI`: PatrolPoint = Spawnpunkt, Behavior, Fraktion; `OverrideLootHandle`; bindet `OnDeath`/`OnDestroyed`). Tod → `RemoveSpawnedCharacter` → `CheckRespawn` → Timer `RespawnTime` (in Sekunden) → `TryRespawn`.
+- Speichern: Der Spawnpunkt hält `SpawnedCharacters` (Save-IDs), den Rest-`RespawnTimer`, `IsActivated` und `SpawnCount`. Figuren speichern IsAlive, Leben, GuardLocation, Level, Gruppe, Befehl, PatrolPoint und AggressiveActors. Tote Laufzeit-Figuren werden nicht gespeichert.
+
+### Tod, Beute, Erfahrung (Frage 6)
+- `Death`: IsAlive false, `OnDeath`, `PlayerKillCharacter_BPI(Killer)`, `SpawnDeathLoot`, `DisableAI`, Zerstören nach `DestroyCharacterTimer` (60 s). Humans spielen zusätzlich die Todes-Animation `Death_Default` oder fallen in den Ragdoll.
+- Human-Beute: Die Waffe fällt als Gegenstand (`DropWeaponItemOnDeath`). Dazu kommen die `LootHandle`-Zeile (bei Humans leer; die Zeile `Human_Loot` gibt es) und die Ausrüstung (`DropEquipmentItemsOnDeath`), alles in einem `BP_LootContainer` an der Leiche.
+- Erfahrung: `GetExperienceForKilling` = `ExperienceForKillingInitial` (Human 100, Undead 50) + PerLevel × Level.
+
+### Ausrüstung und Mesh (Frage 8)
+- Waffe: `RandomizeWeapon` wählt eine zufällige Zeile aus `RandomWeaponSets` (DT_LootLists: Melee `Human_Weapons_Melee`, Ranged `Human_Weapons_Ranged`, Basis alle drei) und legt `WeaponItem` in die Schnellleiste. Archer hat eine leere Liste und fest `Weapon_Bow`. Rüstung: `RandomizeEquipment` wählt aus `RandomEquipmentSets` (`Mannequin_GoldedSet/MetalSet/RopeSet`). Beides läuft im Construction Script (Server).
+- Mesh: modulares „Jess“ (`SK_Jess_Skeleton`). Das Haupt-Mesh ist `SK_Jess_Accessory_001` mit `ABP_Jess`; Head/Body/Pants/Hands/Feet folgen per Leader Pose. Das Construction Script baut Material-Instanzen und würfelt `Random*Meshes` und Farben. Ausrüstungs-Meshes hängen an `EquipmentCharacterID` = „Jess“. Für ein fremdes Mesh: Construction Script im Kind ohne Parent-Aufruf, `RandomizeMeshes`/`RandomizeEquipment` aus, eigenes ABP. `UpdateCharacterMeshes` lässt sich per DSL nicht lesen (Zyklus-Fehler).

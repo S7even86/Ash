@@ -30,7 +30,11 @@ const short = bp => bp.split(".").pop();
 // Funktion (neu) schreiben. params: [Name, Typ] = Eingang, [Name, Typ, "out"] = Rückgabe.
 // Vorhandene Funktion: Knoten bis auf Eingang/Rückgabe-Definition löschen – Entfernen und neu Anlegen in einer Sitzung
 // vergibt sonst den Namen <Name>_0.
+// --only Name1,Name2: nur diese Funktionen neu schreiben; der Ereignis-Graph (Server-Ereignisse mit den per UI gesetzten
+// Kennzeichen „Run on Server“) bleibt dann unberührt – sonst müsste Tools/ash_rpc.mjs erneut laufen.
+const ONLY = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",") : null;
 async function writeFn(bp, name, params, code) {
+  if (ONLY && !ONLY.includes(name)) return;
   const graph = { refPath: `${bp}:${name}` };
   if ((await graphNames(bp)).includes(name)) {
     for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
@@ -82,12 +86,16 @@ await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors
 
 // Server: eigentliche Rolle. Prüfungen, Ausdauer, Blickrichtung, Unverwundbarkeit, Animation, Timer.
 await writeFn(DG, "DoDodge", [["WorldDir", { refPath: "/Script/CoreUObject.Vector" }]], `(fn DoDodge (WorldDir)
-  ; Server: lebt, genug Ausdauer, Abklingzeit vorbei, kein Angriff -> Rolle in WorldDir (Figur dreht sich dorthin)
-  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+  ; Server: lebt, genug Ausdauer, Abklingzeit vorbei, kein Angriff, steht (nicht in der Luft, nicht im Wasser), kein
+  ; Übergewicht (Abgleich Tutorials 03.10., pmJIRqKzI_U) -> Rolle in WorldDir (Figur dreht sich dorthin)
+  (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)
     (:then
-      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)))
+      (bind cm (Class|Character|GetCharacterMovement :self ch))
       (bind now (Utilities|Time|GetGameTimeinSeconds))
-      (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")}))
+      (bind grounded (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))))
+      (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")}))
+                         (and grounded (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
                     (and (>= (- now ${V("LastDodge")}) ${T("DodgeCooldown")})
                          (not (or (Class|BPCharacterBase|GetIsAttacking :self ch) (Class|BPCharacterBase|GetUpperBody :self ch))))))
       (if ok
@@ -131,7 +139,7 @@ await writeFn(DG, "DodgeDir", [["Dir", "int"]], `(fn DodgeDir (Dir)
       (CallFunction|DoDodge :WorldDir world))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
-{
+if (!ONLY) {
   const graph = { refPath: `${DG}:EventGraph` };
   for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
   let y = 0;

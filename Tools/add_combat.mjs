@@ -132,7 +132,9 @@ await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors
 // Vor einem nicht geblockten Treffer: ESRPG-Eintrag HitReactionAnims[aktuelle Haltung] auf die Zeile der Richtung setzen –
 // ESRPG DamageTaken spielt danach genau diese Zeile (kein Override von DamageTaken nötig).
 await ensureVars(CH, [["HitReactF", { refPath: "/Script/Engine.DataTableRowHandle" }, combat], ["HitReactB", { refPath: "/Script/Engine.DataTableRowHandle" }, combat],
-  ["HitReactL", { refPath: "/Script/Engine.DataTableRowHandle" }, combat], ["HitReactR", { refPath: "/Script/Engine.DataTableRowHandle" }, combat]]);
+  ["HitReactL", { refPath: "/Script/Engine.DataTableRowHandle" }, combat], ["HitReactR", { refPath: "/Script/Engine.DataTableRowHandle" }, combat],
+  // Abgleich Tutorials 03.10. (Stunlock): innerhalb HitReactCooldown nach einer Reaktion keine neue; HitReactNone bleibt leer
+  ["HitReactCooldown", "float", combat], ["LastHitReact", "float", combat], ["HitReactNone", { refPath: "/Script/Engine.DataTableRowHandle" }, combat]]);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
 await writeFn(CH, "AshSetHitReaction", [["Causer", { class: "/Script/Engine.Actor" }]], `(fn AshSetHitReaction (Causer)
   ; vorn < 45 Grad, hinten > 135 Grad, sonst links/rechts nach der Seite des Angreifers; ohne Angreifer: vorn
@@ -145,7 +147,7 @@ await writeFn(CH, "AshSetHitReaction", [["Causer", { class: "/Script/Engine.Acto
     (:"Is Not Valid"
       (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) ${C("HitReactF")}))))`);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
-await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "CheckBlocking" });
+if (!(await graphNames(CH)).includes("CheckBlocking")) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "CheckBlocking" });
 await writeFn(CH, "CheckBlocking", [], `(fn CheckBlocking (DamageData InstigatedBy DamageCauser HitInfo)
   ; Server, jeder Treffer: Parieren (Block ganz frisch, von vorn) -> Angreifer taumelt, kein Schaden, keine Kosten;
   ; Block (von vorn, genug Ausdauer, Treffer bricht den Block nicht) -> abgefangen, kostet BlockStaminaCost; sonst Treffer.
@@ -166,7 +168,16 @@ await writeFn(CH, "CheckBlocking", [], `(fn CheckBlocking (DamageData Instigated
         (State|ChangeEnergy :Value (* -1.0 ${C("BlockStaminaCost")}) :Percent false)
         (return true)
         (else
-          (CallFunction|AshSetHitReaction :Causer DamageCauser)
-          (return false))))))`);
+          ; Treffer: Reaktion nach Richtung – aber nicht öfter als alle HitReactCooldown s (sonst hält eine Gruppe den
+          ; Spieler dauerhaft fest). In der Abklingzeit zeigt der Haltungs-Eintrag auf eine leere Zeile -> ESRPG spielt nichts.
+          (bind now (Utilities|Time|GetGameTimeinSeconds))
+          (if (and (DamageSystemLibrary|DamageProperties|DoesDamageInterruptAnimations DamageData)
+                   (>= (- now ${C("LastHitReact")}) ${C("HitReactCooldown")}))
+            (Variables|Ash|Combat|SetLastHitReact now)
+            (CallFunction|AshSetHitReaction :Causer DamageCauser)
+            (return false)
+            (else
+              (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) ${C("HitReactNone")})
+              (return false))))))))`);
 await compile(CH);
 console.log("ASH-COMBAT Block/Parieren geschrieben");

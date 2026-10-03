@@ -29,7 +29,9 @@ Stand: 2026-10-01 · nur gelesen, kein Editor geöffnet, nichts im Lager oder in
 | `Dungeon` | Dungeon Environment / 135+ Assets / PackDev | ✅ P | ja – Kerker, Folter, Taverne; keine LODs | JSON: 135 Meshes, 217 Materialien, 446 Texturen; Ordner: 135 SM, 217 M/MI, 445 T |
 | `DynamicVolumetricSky` | Dynamic Volumetric Sky / Natural Level | ✅ P, Pro, UEM | ja – Himmel/Wetter | JSON; Inventar §9 ✅ |
 | `EuropeanBeech` | European Beech / Quixel Megascans (nicht die Megaplants-Fassung) | ✅ P, Pro, UEM | ja – Fotoscan-Buche; 8K, sehr schwer | JSON; Impostor/PivotPainter-Ordner = Megascans-Fassung |
+| `DarkFantasyPack_01` | unbekannt (im Lager seit 03.10.2026, 13:06) | ❓ Herkunft prüfen | – | noch nicht zugeordnet |
 | `FantasyBundle` | Fantasy Bundle Environment Kit 3 in 1 / Denys Rutkovskyi | ✅ P, Pro, UEM | ja – PBR-Burg, Höhle, Architektur | JSON: 291 Meshes (Ordner 288 SM); MQ: erste Wahl Kreaturenlager |
+| `Fantasy_Pack` | Fantasy Characters (Pack) / Bugrimov Maksim (heruntergeladen 03.10.2026) | ✅ P, Pro, UEM | ja – Banditen (Barbar, Wikinger Ulf, Krieger, Ritter), UE4-Mannequin-Skelett, 92 Anims | mesh-quellen-fab.md; 03.10. nach Ash übernommen (vendor-migrationen.md) |
 | `FreeAnimsMixPack` | Free Anims Mix Pack / Jane Gintsar | ✅ P | teils – Schwert/Fechten, aber Disco/Pistole | JSON: 10 Anims = 10 `AS_*` im Ordner |
 | `Geometry` | Epic Third-Person-Vorlage (UE4), kam mit Dragon Cave | ✅ Epic | nein – Grau-Blockout | gleicher Lauf wie DragonCave (23:18:35) |
 | `GoodSky` | Good SKY / Uneasy Game Dev | ✅ P, Pro, UEM | ja – leichter Himmel | JSON; Inventar §9 ✅ |
