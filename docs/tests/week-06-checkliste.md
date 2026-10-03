@@ -5,14 +5,15 @@ Stand: 30.09.2026 · Tester: S7even · Karten: `L_AshTests` (Testkarte), `L_AshV
 ## Vorbereitung
 
 - Karte **`L_AshTests`** (Content Browser: `Ash › Dev › Maps`) doppelklicken. Play-Menü (drei Punkte neben ▶): **Number of Players = 2**, **Net Mode → Play As Listen Server**, dann ▶. Beim Schließen des Editors **„Don't Save“**.
-- **Anzeige oben rechts:** „Tag 1, 8:05 – klar“, „Temperatur 46“, „Müdigkeit 0“. Eine Spielstunde dauert 100 Sekunden (ein Tag 40 Minuten).
+- **Anzeige oben rechts:** „Tag 1, 8:05 – klar“, „Temperatur 46“, „Müdigkeit 0“. Eine Spielstunde dauert 150 Sekunden (ein Tag 60 Minuten, seit Wetter Schritt 1 am 03.10.; vorher 100 s / 40 Min.).
 - **Neu auf der Karte** (links vom Start): Schlafrolle (Teppich) und Bett. Rechts vom Start: dunkle Platte = Testdach, darunter ein Lagerfeuer. Das zweite Lagerfeuer steht frei in Reihe 2. Holz liegt in der Kiste „Material“.
 - **Konsole:** im Fenster des Hosts (das Fenster im Editor) die Taste **^** drücken, Befehl eintippen, Enter. Tut sich nichts, war es das Fenster des Mitspielers.
 
 | Befehl | Wirkung |
 |---|---|
 | `ke * SetTimeOfDay 22` | Uhr stellen (0 bis 24, z. B. 5.5 = 5:30) |
-| `ke * SetWeatherIndex 2` | Wetter: 0 klar, 1 Nebel, 2 Regen |
+| `ke * SetWeatherIndex 2` | Wetter: 0 klar, 1 Nebel, 2 Regen (volle Stärke), 3 bewölkt |
+| `ke * SetRainStrength 0.3` | Regenstärke 0–1 (unter 0,4 „Nieselregen“, über 0,75 „Starkregen“) |
 | `ke * ForceBodyTemperature 20` | Körpertemperatur aller Figuren setzen |
 | `ke * ForceFatigue 85` | Müdigkeit aller Figuren setzen |
 
@@ -26,7 +27,7 @@ Stand: 30.09.2026 · Tester: S7even · Karten: `L_AshTests` (Testkarte), `L_AshV
 ## Wetter (Wechsel dauert ca. 10 Sekunden)
 
 - [ ] **w1** Nebel: `ke * SetWeatherIndex 1` – Anzeige „Nebel“, Sicht deutlich diesiger, in beiden Fenstern.
-- [ ] **w2** Regen: `ke * SetWeatherIndex 2` – Anzeige „Regen“, Licht trüber, leichter Dunst (Tropfen gibt es noch nicht, siehe „Bekannt“).
+- [ ] **w2** Regen: `ke * SetWeatherIndex 2` – Anzeige „Starkregen“ (seit 03.10.: Konsole setzt volle Stärke), Licht trüber, leichter Dunst (Tropfen gibt es noch nicht, siehe „Bekannt“).
 - [ ] **w3** Klar: `ke * SetWeatherIndex 0` – Dunst verschwindet.
 
 ## Temperatur (50 = neutral, unter 30 kalt, unter 15 frierend, 1 Punkt je Sekunde)

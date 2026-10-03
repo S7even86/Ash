@@ -55,6 +55,28 @@ for name, want in (("RainStrengthMin", 0.2), ("RainStrengthMax", 1.0), ("Drizzle
     if prop(name) is not None and abs(prop(name) - want) > 1e-6:
         err(f"{name} {prop(name)}, erwartet {want}")
 
+
+# Review-Fokus 1: alter Spielstand ohne „PrecipStrength“ – ESRPG meldet „nicht gefunden“, LoadData_BPI nimmt dann 1,0
+# (select okStrength strength 1.0). Gegenprobe mit Eintrag. Versteckter Welt-Parameter steht je nach Kompilier-Stand
+# vorn oder hinten (wie check_lumen_option.py).
+def save_float(entries, name):
+    lib = unreal.get_default_object(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_SaveLibrary").generated_class())
+    w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    try:
+        return lib.call_method("GetFormattedVariableFloatValue", (entries, name, w))
+    except TypeError:
+        return lib.call_method("GetFormattedVariableFloatValue", (w, entries, name))
+
+
+old_save = save_float(["TimeOfDay_/_12.0", "DayCount_/_3", "WeatherIndex_/_2", "WeatherSecondsLeft_/_300.0"], "PrecipStrength")
+new_save = save_float(["WeatherIndex_/_2", "PrecipStrength_/_0.3"], "PrecipStrength")
+old_save, new_save = tuple(old_save)[-2:], tuple(new_save)[-2:]   # Rückgabe: (Liste, Success, Value)
+print(f"{TAG} Spielstand ohne Stärke: gefunden={old_save[0]}, mit Stärke 0,3: gefunden={new_save[0]} Wert {new_save[1]:.2f}")
+if old_save[0]:
+    err(f"alter Spielstand ohne PrecipStrength meldet gefunden ({old_save}) – LoadData_BPI würde nicht 1,0 nehmen")
+if not new_save[0] or abs(new_save[1] - 0.3) > 1e-4:
+    err(f"Spielstand mit PrecipStrength 0,3 liefert {new_save}")
+
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 mgr_cls = mgr_bp.generated_class()
 st = {"t": 0.0, "i": 0}
@@ -124,17 +146,28 @@ def strength():
     print(f"{TAG} Regenstärken: {len(vals)} Würfe" + (f", min {min(vals):.2f} max {max(vals):.2f}" if vals else ""))
     if not vals or min(vals) < 0.2 or max(vals) > 1.0 or max(vals) - min(vals) < 0.4:
         err("Regenstärke nicht zufällig zwischen 0,2 und 1,0")
-    # Konsole: voller Regen bleibt voll (Handtests)
+    # Konsole: SetWeatherIndex 2 gibt vollen Regen – auch direkt nach einer schwachen Stärke (Handtests, Review-Fokus 4)
+    unreal.SystemLibrary.execute_console_command(m.get_world(), "ke * SetRainStrength 0.3")
     unreal.SystemLibrary.execute_console_command(m.get_world(), "ke * SetWeatherIndex 2")
     if m.get_editor_property("PrecipStrength") != 1.0:
-        err(f"SetWeatherIndex 2: Stärke {m.get_editor_property('PrecipStrength')}, erwartet 1,0")
-    unreal.SystemLibrary.execute_console_command(m.get_world(), "ke * SetRainStrength 0.3")
-    st["mod_light"] = m.call_method("GetTemperatureModifier")
-    st["text_light"] = m.call_method("GetClockText")
-    # Spielstand: Stärke wird gespeichert (alter Stand ohne Eintrag lädt mit 1,0, siehe LoadData_BPI)
+        err(f"SetWeatherIndex 2 nach Stärke 0,3: Stärke {m.get_editor_property('PrecipStrength')}, erwartet 1,0")
+    # Spielstand: Stärke wird gespeichert (alter Stand ohne Eintrag lädt mit 1,0 – Prüfung oben ohne Play)
     vars_ = [str(v) for v in m.call_method("GetFormattedVariables_BPI")]
     if not any("PrecipStrength" in v for v in vars_):
         err(f"PrecipStrength fehlt in GetFormattedVariables_BPI {vars_}")
+
+
+def full_visible():
+    # nach ca. 6 s Überblenden: voller, sichtbarer Regen in beiden Fenstern; danach Nieselregen für den nächsten Schritt
+    for m, who in zip(both(), ("Host", "Mitspieler")):
+        rain = m.get_editor_property("RainBlend")
+        print(f"{TAG} {who}: SetWeatherIndex 2 → RainBlend {rain:.2f}")
+        if rain < 0.95:
+            err(f"{who}: SetWeatherIndex 2 → RainBlend {rain:.2f}, erwartet ≥ 0,95 (voller Regen)")
+    m = manager()
+    unreal.SystemLibrary.execute_console_command(m.get_world(), "ke * SetRainStrength 0.3")
+    st["mod_light"] = m.call_method("GetTemperatureModifier")
+    st["text_light"] = m.call_method("GetClockText")
 
 
 def strength_visible():
@@ -181,7 +214,8 @@ def sleep_check():
     if st["kept"] > 0:
         err(f"Wetter nach dem Schlafen {st['kept']}× nicht neu bestimmt (nur gealtert)")
 
-STEPS = [(12.0, sequences), (13.5, strength), (25.0, strength_visible), (27.0, sleep_prep), (29.0, sleep_check), (30.0, None)]
+STEPS = [(12.0, sequences), (13.5, strength), (22.0, full_visible), (34.0, strength_visible), (36.0, sleep_prep),
+         (38.0, sleep_check), (39.0, None)]
 
 
 def tick(dt):
