@@ -12,6 +12,8 @@
 #   (Spieler-Leben bleibt), stirbt bei 0.
 # Teil „Lager“ (Task 6): Spieler trifft Bandit A → Bandit B 10 m weiter greift ebenfalls an (Alarm 30 m statt ESRPG 5 m).
 #   Anführer aus 9 m: holt aus (steht ca. 0,6 s) und stürmt dann los (schneller als 600 cm/s), trifft mit 32–48.
+# Teil „Verteilen“ (Task 4c): drei Nahkämpfer, die von derselben Seite kommen, stehen nach 9 s um den Spieler verteilt
+#   (kleinster Winkelabstand zwischen zwei Banditen ≥ 60°, alle näher als 3 m) und schlagen zu (≥ 3 Treffer in 9 s).
 # Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
 #   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
 import sys
@@ -518,6 +520,52 @@ def c_check():
     calm_all()
 
 
+# ---------- Verteilen (Task 4c) ----------
+SPREAD = ("Kampf_Bandit_A", "Kampf_Bandit_B", "Kampf_Bandit_Chef")
+
+
+def sp_start():
+    calm_all()
+    hst = host()
+    center = unreal.Vector(1500.0, 0.0, 100.0)
+    hst.set_actor_location(center, False, False)
+    for i, lbl in enumerate(SPREAD):
+        b = placed(lbl)
+        b.set_actor_location(center + unreal.Vector(500.0, -150.0 + 150.0 * i, 0.0), False, False)   # alle von +X
+        b.spawn_default_controller()
+        hit(b, hst, 1.0)
+    st["drops"], st["hp_last"], st["watch"] = [], hst.get_editor_property("Health"), True
+
+
+def sp_check():
+    st["watch"] = False
+    hst = host()
+    c = hst.get_actor_location()
+    angs, dists = [], []
+    for lbl in SPREAD:
+        d = placed(lbl).get_actor_location() - c
+        angs.append(unreal.MathLibrary.make_rot_from_x(d).yaw % 360.0)
+        dists.append(round(d.length()))
+    for lbl in SPREAD:
+        b = placed(lbl)
+        cm = [x for x in b.get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")][0]
+        t = b.get_editor_property("TargetActor")
+        print(f"{TAG} Verteilen: {lbl} Ziel {t.get_name() if t else None}, KI {b.get_editor_property('IsEnabledAI')}, "
+              f"Platz {cm.get_editor_property('SlotIndex')}/{cm.get_editor_property('SlotCount')}, Ring {b.get_editor_property('AshSpread')}, "
+              f"MeleeDistance {b.get_editor_property('MeleeDistance')}, Tempo {b.get_velocity().length():.0f}")
+    a = sorted(angs)
+    gaps = [((a[(i + 1) % 3] - a[i]) % 360.0) for i in range(3)]
+    print(f"{TAG} Verteilen: Winkel um den Spieler {[round(x) for x in angs]}, Abstände {dists}, kleinster Winkelabstand {min(gaps):.0f}°")
+    if min(gaps) < 60.0:
+        err(f"Nahkämpfer stehen gebündelt (kleinster Winkelabstand {min(gaps):.0f}°, erwartet ≥ 60°)")
+    if max(dists) > 300:
+        err(f"ein Nahkämpfer kommt nicht heran (Abstände {dists})")
+    print(f"{TAG} Verteilen: Treffer auf den Spieler in 9 s: {len(st['drops'])}")
+    if len(st["drops"]) < 3:
+        err(f"verteilte Banditen schlagen kaum zu ({len(st['drops'])} Treffer in 9 s)")
+    calm_all()
+
+
 # Teile laufen je in einer eigenen frischen Play-Sitzung (Banditen alarmieren sich im 30-m-Umkreis gegenseitig und ESRPG
 # behält Ziele/Feindlisten – in einer gemeinsamen Sitzung verfälschten sich die Teile, 03.10.). Zeiten relativ zum Start (4 s).
 # Aufruf eines Teils: Tools/run_check.sh "Tools/check_bandits.py rollen_nah" ASH-BANDITCHECK; alle: Tools/check_bandits_all.sh
@@ -534,6 +582,7 @@ PARTS = {
     "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
     "alarm": [(0.0, a_start), (1.0, a_hit), (2.5, a_check)],
     "ansturm": [(0.0, c_start), (6.0, c_check)],
+    "verteilen": [(0.0, sp_start), (9.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s
 }
 WANT = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
 STEPS, t0 = [], 4.0

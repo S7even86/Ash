@@ -45,6 +45,8 @@ cdo = unreal.get_default_object(bp.generated_class())
 cdo.set_editor_property("AshAttributesRow", unreal.DataTableRowHandle(data_table=dt, row_name="Ash_Bandit"))
 cdo.set_editor_property("AlarmRadius", 3000.0)   # Task 6: Lager-Alarm 30 m (ESRPG 5 m)
 cdo.set_editor_property("AshCanCharge", False)
+cdo.set_editor_property("AshSpread", True)        # Task 4c: Nahkämpfer verteilen sich ums Ziel (Bogenschütze: aus)
+cdo.set_editor_property("MeleeDistance", 260.0)   # Task 4c: ESRPG-Baum wartet innerhalb 2,6 m, Ring-Plätze (1,3 m) übernehmen dort allein (160 pendelte)
 for k in ("RandomizeEquipment", "DropEquipmentItemsOnDeath", "RandomizeMeshes", "UseEquipmentAttributes"):
     cdo.set_editor_property(k, False)
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)
@@ -59,7 +61,7 @@ ITEMS = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items"
 ROLES = {
     "Melee": {"mesh": f"{FP}/Warrior/Mesh/SK_Warrior", "weapon": "Weapon_Sword", "row": "Ash_Bandit"},
     "Archer": {"mesh": f"{FP}/Fantasy_Barbarian/Mesh/SK_Fantasy_Barbarian_Full", "weapon": "Weapon_Bow", "row": "Ash_BanditArcher",
-               "RangeDistance": 2000.0, "ThreatDistance": 900.0},
+               "RangeDistance": 2000.0, "ThreatDistance": 900.0, "AshSpread": False},
     "Leader": {"mesh": f"{FP}/RPG_Knight/Mesh/SK_Knight_Full", "weapon": "Weapon_Sword", "row": "Ash_BanditLeader", "AshCanCharge": True},   # Axt: ca. 65 je Treffer (03.10.) – Schwert + Grundschaden 20 = ca. 40
 }
 for role, v in ROLES.items():
@@ -71,7 +73,7 @@ for role, v in ROLES.items():
     w = rc.get_editor_property("WeaponItem")
     w.import_text(re.sub(r'RowName="[^"]*"', f'RowName="{v["weapon"]}"', w.export_text(), count=1))
     rc.set_editor_property("WeaponItem", w)
-    for k in ("RangeDistance", "ThreatDistance", "AshCanCharge"):
+    for k in ("RangeDistance", "ThreatDistance", "AshCanCharge", "AshSpread"):
         if k in v:
             rc.set_editor_property(k, v[k])
     unreal.BlueprintEditorLibrary.compile_blueprint(rbp)

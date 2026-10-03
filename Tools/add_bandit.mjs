@@ -14,6 +14,9 @@
 //     ChargeMaxDist, in Sicht, Abklingzeit vorbei -> 1 Ausholen (KI aus, steht ChargeWindup s zum Ziel gedreht = Ausweich-
 //     Fenster) -> 2 Sturm (Tempo ChargeSpeed, läuft durch das Ziel) -> Treffer ChargeDamage über den ESRPG-Schadensweg
 //     (Rolle/Block wirken wie immer) einmal unter 180 cm -> Ende nach Treffer oder 1,2 s, KI wieder an.
+//   SpreadTick (Server, alle 0,25 s, nur AshSpread der Figur = Nahkämpfer/Anführer): angekommen am Ziel (≤ 3 m) oder davor
+//     wartend (≤ 10 m, steht) -> Platz im
+//     Ring um das Ziel (Radius 1,3 m, feste Weltrichtungen 0°/360°÷n/…, Reihenfolge aller Banditen mit demselben Ziel). ESRPG-Nahkampf wartet innerhalb MeleeDistance (Banditen 260) – dort stört das Umsetzen den Baum nicht.
 // BP_AshEnemy_Bandit_Base.CheckBlocking (Override, ESRPG-Original + Freund): Treffer von Fraktionsfreunden gelten als geblockt
 //   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit.mjs   (Editor offen, kein Play)
@@ -248,6 +251,44 @@ await writeFn(AB, "ChargeTick", [], `(fn ChargeTick ()
                     (if (>= (- now ${DV("ChargeStart")}) 1.2)
                       (CallFunction|EndCharge))))))))))
     (:CastFailed)))`);
+await ensureVars(BB, [["AshSpread", "bool", combat]]);
+await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors: false });
+await ensureVars(AB, [["SlotIndex", "int"], ["SlotCount", "int"], ["SlotFirst", { class: "/Script/Engine.Actor" }]]);
+await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
+await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
+  (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)))
+      (if (and (and (Networking|HasAuthority :self ch) (Class|BPAshEnemyBanditBase|GetAshSpread :self ch))
+               (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (Class|BPCharacterBase|GetIsEnabledAI :self ch))
+                    (and (not (Variables|Default|GetFleeing)) (== (Variables|Default|GetChargeState) 0))))
+        (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
+          (:"Is Valid"
+            (bind tgt (Class|BPCharacterBase|GetTargetActor :self ch))
+            ; Plätze: alle lebenden Ring-Banditen mit demselben Ziel, in Reihenfolge der Welt; der erste bestimmt die Ausrichtung
+            (Variables|Default|SetSlotIndex -1)
+            (Variables|Default|SetSlotCount 0)
+            (for b (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base_C")
+              (if (and (and (Class|BPCharacterBase|GetIsAlive :self b) (Class|BPAshEnemyBanditBase|GetAshSpread :self b))
+                       (== (Class|BPCharacterBase|GetTargetActor :self b) tgt))
+                (if (== (Variables|Default|GetSlotCount) 0)
+                  (Variables|Default|SetSlotFirst b))
+                (if (== b ch)
+                  (Variables|Default|SetSlotIndex (Variables|Default|GetSlotCount)))
+                (Variables|Default|SetSlotCount (+ (Variables|Default|GetSlotCount) 1))))
+            ; angekommen (≤ 3 m, innerhalb MeleeDistance 260 wartet der ESRPG-Baum) oder wartend vor dem Ziel (≤ 10 m, steht – ESRPG-Dienst CheckTargetIsBlocked lässt hinter
+            ; Verbündeten warten, Test 03.10.): dann zum Ring-Platz, also um den Verbündeten herum
+            (bind dist (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self tgt)))
+            (bind arrived (or (<= dist 300.0) (and (<= dist 1000.0) (< (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) 20.0))))
+            ; feste Plätze in Weltrichtung (0°, 360/n, …): ein Bezug auf einen kämpfenden Banditen wanderte mit (Test 03.10.)
+            (if (and arrived (and (>= (Variables|Default|GetSlotCount) 2) (>= (Variables|Default|GetSlotIndex) 0)))
+              (bind yaw (/ (* 360.0 (Variables|Default|GetSlotIndex)) (Variables|Default|GetSlotCount)))
+              (bind (slot onnav) (AI|Navigation|ProjectPointtoNavigation
+                :Point (+ (Transformation|GetActorLocation :self tgt) (Math|Vector|RotateVectorAroundAxis :InVect (Math|Vector|MakeVector :X 130.0 :Y 0.0 :Z 0.0) :AngleDeg yaw :Axis (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 1.0)))
+                :QueryExtent (Math|Vector|MakeVector :X 100.0 :Y 100.0 :Z 200.0)))
+              (if (and onnav (> (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) slot) 60.0))
+                (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal slot)))))))
+    (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
   const graph = { refPath: `${AB}:EventGraph` };
@@ -257,7 +298,8 @@ await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors
   (CallFunction|ApplyLook)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ApplyStats" :Time 0.1 :bLooping false)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FleeTick" :Time 0.25 :bLooping true)
-  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ChargeTick" :Time 0.1 :bLooping true))` });
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ChargeTick" :Time 0.1 :bLooping true)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "SpreadTick" :Time 0.25 :bLooping true))` });
 }
 await compile(AB);
 
