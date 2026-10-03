@@ -56,3 +56,17 @@ Angreifers (Banditen folgen in 7b). Tasten: linke Alt = Ausweichen, Mausrad-Klic
   Reaktion, danach kann man sich wieder wehren
 - **Offen (Entscheidung i1):** In der Ich-Sicht folgt die Kamera bei der Rolle dem Kopf bis fast zum Boden (gemessen ca. 1,5 m
   Absenkung in 0,4 s).
+
+## Banditen (Paket 7b, Testkarte L_AshTests, Stand 03.10. abends)
+Auf dem Testboden stehen Kampf_Bandit_A/B/C (Nahkämpfer, Krieger), Kampf_Bandit_Bogen (Fantasy-Barbar) und Kampf_Bandit_Chef
+(Anführer, Ritter) – ohne KI, damit die Prüfungen sauber laufen. Für den Handtest im Editor bei den gewünschten Banditen
+„Auto Possess AI“ auf „Placed in World“ stellen (Details-Feld) oder Bescheid sagen, dann richtet Claude eine Kampfecke mit KI ein.
+- [ ] **g1** Aussehen: Fantasy-Figur bewegt sich passend zur Animation (Füße am Boden, Waffe in der Hand), auch im zweiten Fenster
+- [ ] **g2** Banditen greifen auf Sicht an, aber nicht einander; Treffer eines Kameraden lässt kurz zucken, kostet kein Leben
+- [ ] **g3** Bewegung: Anlaufen und Umstellen im Kampf wirken menschlich (S7even 03.10.: „wie Bots“ – jetzt weicher, bitte prüfen)
+- [ ] **g4** Drei Nahkämpfer verteilen sich um dich statt von einer Seite zu kommen
+- [ ] **g5** Anführer: holt aus 6–12 m kurz aus (0,6 s), stürmt los; Rolle im richtigen Moment = kein Treffer
+- [ ] **g6** Parieren: Bandit steht 1,5 s still; schnelle Treffer: Bandit taumelt nicht dauerhaft
+- [ ] **g7** Unter 25 % Leben flieht der Bandit und greift nicht mehr an
+- [ ] **g8** Bogenschütze hält Abstand und trifft (allein beobachtet traf er selten – Zielen prüfen)
+- [ ] **g9** Härte: Nahkämpfer (ca. 30 je Treffer) und Anführer (ca. 40) töten einen Spieler in 2–3 s Dauerkombo – fordernd-fair?
