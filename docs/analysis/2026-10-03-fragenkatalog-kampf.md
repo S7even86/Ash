@@ -36,4 +36,4 @@ Danach: Spec v2 §Kampf und Plan Task 7 anpassen, erst dann bauen.
 | D2 | Fertigkeit durch Nutzung (Schwertkampf usw.) schon in Paket 7? | ⭐ nein, Teil 2 (Fertigkeiten-Paket) · ja | **nein, später** (Teil 2) |
 | E1 | Schadenszahlen über Gegnern? | ⭐ aus (Atmosphäre), Einstellung zum Einschalten · an | **aus, in den Einstellungen einschaltbar** |
 | E2 | Lebensbalken über Gegnern? | ⭐ nur beim anvisierten Gegner · immer · nie | **nur beim anvisierten oder gerade getroffenen Gegner** |
-| F1 | Was zuerst bauen? | ⭐ 1. Dodge/Parry/Ausdauer, 2. Banditen, 3. Waffen, 4. Wolf, 5. Tod/Grab · andere Reihenfolge | *offen (03.10. abends, S7even schlafen gegangen)* |
+| F1 | Was zuerst bauen? | ⭐ 1. Dodge/Parry/Ausdauer, 2. Banditen, 3. Waffen, 4. Wolf, 5. Tod/Grab · andere Reihenfolge | **Bewegung zuerst** (1. Ausweichen/Parieren/Ausdauer/Block/Lock-on, 2. Banditen, 3. Waffen, 4. Wolf, 5. Tod/Grab/Wiederbeleben) |
