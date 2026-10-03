@@ -5,6 +5,7 @@ Ash.Attributes.HeatResist,Ash.Attributes.HeatResist,"Hitzeschutz der getragenen 
 Ash.Weather.Clear,Ash.Weather.Clear,"Wetter: klar (BP_AshWeatherManager.WeatherState, Paket 6)"
 Ash.Weather.Fog,Ash.Weather.Fog,"Wetter: Nebel (Temperatur −3)"
 Ash.Weather.Rain,Ash.Weather.Rain,"Wetter: Regen (Temperatur −6, löscht Lagerfeuer im Freien)"
+Ash.Weather.Overcast,Ash.Weather.Overcast,"Wetter: bewölkt (Temperatur −2, Wetter Schritt 1)"
 Ash.Season.Spring,Ash.Season.Spring,"Jahreszeit (BP_AshWeatherManager.Season); der Slice spielt im Herbst"
 Ash.Season.Summer,Ash.Season.Summer,"Jahreszeit"
 Ash.Season.Autumn,Ash.Season.Autumn,"Jahreszeit: Herbst (Wachstum × 0,7)"

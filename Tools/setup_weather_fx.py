@@ -91,7 +91,7 @@ DEFAULTS = {
         "OvercastMieGain": 6.0,        # … und gibt so viel Dunst dazu (Mie × (1 + Bewölkung × Wert))
     },
     MANAGER: {
-        "WeatherPrecip": [0.0, 0.0, 1.0],  # Niederschlag je Wetter (klar, Nebel, Regen)
+        "WeatherPrecip": [0.0, 0.0, 1.0, 0.0],  # Niederschlag je Wetter (klar, Nebel, Regen, bewölkt)
         "SnowBelowCelsius": 3.0,           # Luft der Jahreszeit ≤ 3 °C: Schnee statt Regen (Winter: Tag 2 / Nacht −6)
         "SnowName": "Schnee",
     },

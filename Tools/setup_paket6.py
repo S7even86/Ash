@@ -60,22 +60,22 @@ def effect(row):
 DEFAULTS = {
     "BP_AshWeatherManager": {
         "TimeOfDay": 8.0, "DayCount": 1, "Season": tag("Ash.Season.Autumn"), "WeatherState": tag("Ash.Weather.Clear"),
-        "DayLengthMinutes": 40.0,      # ein Spieltag in Minuten Echtzeit
+        "DayLengthMinutes": 60.0,      # ein Spieltag in Minuten Echtzeit (03.10.: 40 → 60, Fragerunde Wetter B2)
         "MorningHour": 6.0,            # Schlafen überspringt bis hierher
         "NightStartHour": 22.0, "NightEndHour": 6.0, "NightTempMod": -8.0,
         "SleepFromHour": 20.0,         # ab dieser Uhrzeit (bis MorningHour) überspringt gemeinsames Schlafen die Nacht
         "RainState": tag("Ash.Weather.Rain"),   # dieses Wetter löscht Lagerfeuer ohne Dach
         # Wetter: gleich lange Listen. Gewicht = Häufigkeit (Herbst), TempMod in °C, Dauer in Minuten Echtzeit
-        "WeatherStates": tags("Ash.Weather.", ["Clear", "Fog", "Rain"]),
-        "WeatherWeights": [0.6, 0.2, 0.2],
-        "WeatherTempMods": [0.0, -3.0, -6.0],
-        "WeatherMinMinutes": [20.0, 10.0, 10.0],
-        "WeatherMaxMinutes": [60.0, 25.0, 30.0],
+        "WeatherStates": tags("Ash.Weather.", ["Clear", "Fog", "Rain", "Overcast"]),   # Plätze = Spielstand/Konsole, nur anhängen
+        "WeatherWeights": [0.6, 0.2, 0.2, 0.0],   # nur noch Rückfall, wenn WeatherTransitions fehlt (Wetter Schritt 1)
+        "WeatherTempMods": [0.0, -3.0, -6.0, -2.0],
+        "WeatherMinMinutes": [20.0, 10.0, 10.0, 15.0],
+        "WeatherMaxMinutes": [60.0, 25.0, 30.0, 40.0],
         # Sichtbares je Wetter (an BP_AshSkyDriver): zusätzliche Nebeldichte, Anteil Bewölkung (dämpft die Sonne)
         "FireShelterHeight": 500.0,    # so hoch über einem Lagerfeuer zählt etwas als Dach (cm)
-        "WeatherFogAdd": [0.0, 0.10, 0.03],
-        "WeatherOvercast": [0.0, 0.8, 0.8],   # 02.10.: Nebel 0,5 → 0,8 (weicheres, graueres Licht; Tools/setup_fog.py)
-        "WeatherNames": ["klar", "Nebel", "Regen"],   # für die Anzeige
+        "WeatherFogAdd": [0.0, 0.10, 0.03, 0.02],
+        "WeatherOvercast": [0.0, 0.8, 0.8, 0.6],   # 02.10.: Nebel 0,5 → 0,8 (weicheres, graueres Licht; Tools/setup_fog.py)
+        "WeatherNames": ["klar", "Nebel", "Regen", "bewölkt"],   # für die Anzeige
         "VisualBlendSpeed": 0.5,       # Tempo, mit dem Nebel/Bewölkung beim Wetterwechsel überblenden
         # Jahreszeiten: Luft-Temperatur tags/nachts in °C, Wachstum. Der Slice spielt im Herbst.
         "SeasonStates": tags("Ash.Season.", ["Spring", "Summer", "Autumn", "Winter"]),

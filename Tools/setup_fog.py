@@ -40,8 +40,8 @@ DEFAULTS = {
         "WispDrift": unreal.Vector(40.0, 15.0, 0.0),  # cm/s: langsames Ziehen
     },
     MANAGER: {
-        "WeatherGroundFog": [0.0, 1.0, 0.1],  # Bodennebel je Wetter (klar, Nebel, Regen: leichter Dunst)
-        "WeatherOvercast": [0.0, 0.8, 0.8],   # Nebel 0,5 → 0,8: weicheres, graueres Licht (auch in setup_paket6.py)
+        "WeatherGroundFog": [0.0, 1.0, 0.1, 0.0],  # Bodennebel je Wetter (klar, Nebel, Regen: leichter Dunst, bewölkt)
+        "WeatherOvercast": [0.0, 0.8, 0.8, 0.6],   # Nebel 0,5 → 0,8: weicheres, graueres Licht; bewölkt 0,6 (auch in setup_paket6.py)
     },
 }
 for path, values in DEFAULTS.items():
