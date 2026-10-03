@@ -6,6 +6,7 @@
 # AC_AshBandit.ApplyStats setzt die Vorlage im Spiel (Tools/add_bandit.mjs). Mehrfach ausführbar.
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/setup_bandits.py --timeout 300   (kein Play)
 import json
+import re
 import unreal
 
 TAG = "ASH-BANDITSETUP"
@@ -15,7 +16,9 @@ eal = unreal.EditorAssetLibrary
 EN = "/Game/Ash/Characters/Enemies"
 DT = f"{EN}/DT_AshEnemyAttributes"
 ESRPG_DT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets")
-ROWS = {"Ash_Bandit": {"MaxHealth": 120, "Damage": 10}, "Ash_BanditLeader": {"MaxHealth": 250, "Damage": 20}}
+# Schaden = Grundschaden der Zeile + Waffe (Schwert ca. 20; Bogen schwankt mit der Spannzeit, gemessen 19–44), ESRPG-Streuung ±20 % (gemessen 03.10.)
+ROWS = {"Ash_Bandit": {"MaxHealth": 120, "Damage": 10}, "Ash_BanditArcher": {"MaxHealth": 120, "Damage": 5},
+        "Ash_BanditLeader": {"MaxHealth": 250, "Damage": 25}}
 
 dt = unreal.load_asset(DT)
 if not dt:
@@ -47,6 +50,35 @@ bp.modify()
 print(TAG, "Grundfigur gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False))
 cdo = unreal.get_default_object(bp.generated_class())
 print(TAG, "Werte", cdo.get_editor_property("AshAttributesRow").row_name, {k: cdo.get_editor_property(k) for k in ("RandomizeEquipment", "DropEquipmentItemsOnDeath", "RandomizeMeshes", "UseEquipmentAttributes")})
+# Rollen (Task 4b): Modell (Bildvergleich an S7even, Vorgabe bis zur Antwort), feste Waffe statt Zufall, Werte-Zeile.
+# Bogenschütze: hält 10–20 m (ESRPG-Bogenbaum: weicht unter ThreatDistance + 100 zurück, rennt über RangeDistance heran).
+FP = "/Game/Vendor/Fantasy_Pack/Characters"
+ITEMS = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items")
+ROLES = {
+    "Melee": {"mesh": f"{FP}/Warrior/Mesh/SK_Warrior", "weapon": "Weapon_Sword", "row": "Ash_Bandit"},
+    "Archer": {"mesh": f"{FP}/Fantasy_Barbarian/Mesh/SK_Fantasy_Barbarian_Full", "weapon": "Weapon_Bow", "row": "Ash_BanditArcher",
+               "RangeDistance": 2000.0, "ThreatDistance": 900.0},
+    "Leader": {"mesh": f"{FP}/RPG_Knight/Mesh/SK_Knight_Full", "weapon": "Weapon_Sword", "row": "Ash_BanditLeader"},   # Axt: ca. 65 je Treffer (03.10.) – Schwert + Grundschaden 20 = ca. 40
+}
+for role, v in ROLES.items():
+    rbp = unreal.load_asset(f"{EN}/BP_AshEnemy_Bandit_{role}")
+    rc = unreal.get_default_object(rbp.generated_class())
+    rc.set_editor_property("AshBanditMeshAsset", unreal.load_asset(v["mesh"]))
+    rc.set_editor_property("AshAttributesRow", unreal.DataTableRowHandle(data_table=dt, row_name=v["row"]))
+    rc.set_editor_property("RandomizeWeapon", False)
+    w = rc.get_editor_property("WeaponItem")
+    w.import_text(re.sub(r'RowName="[^"]*"', f'RowName="{v["weapon"]}"', w.export_text(), count=1))
+    rc.set_editor_property("WeaponItem", w)
+    for k in ("RangeDistance", "ThreatDistance"):
+        if k in v:
+            rc.set_editor_property(k, v[k])
+    unreal.BlueprintEditorLibrary.compile_blueprint(rbp)
+    rbp.modify()
+    eal.save_loaded_asset(rbp, only_if_is_dirty=False)
+    rc = unreal.get_default_object(rbp.generated_class())
+    print(TAG, role, rc.get_editor_property("AshBanditMeshAsset").get_name(), rc.get_editor_property("AshAttributesRow").row_name,
+          "Waffe", rc.get_editor_property("WeaponItem").export_text().split("RowName=")[1].split(")")[0],
+          "Abstände", rc.get_editor_property("RangeDistance"), rc.get_editor_property("ThreatDistance"))
 for p in ["/Game/Ash/Systems/Combat/AC_AshBandit"]:
     a = unreal.load_asset(p)
     a.modify()

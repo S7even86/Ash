@@ -2,7 +2,8 @@
 #   /Game/Ash/Systems/Combat/AC_AshBandit           Bauteil (Logik: Tools/add_bandit.mjs) – blendet beim Start das Jess-Modell aus
 #   /Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base  Kind von ESRPG BP_Character_Human_Melee:
 #     BanditMesh (SkeletalMesh am Jess-Hauptmesh, Fantasy-Modell + ABP_AshBandit_Retarget), Bauteil AshBandit,
-#     Fraktion Bandit + Beziehungszeile Bandit (Task 2), Treffer-Abklingzeit wie Spieler.
+#     Fraktion Bandit + Beziehungszeile Bandit (Task 2).
+#   BP_AshEnemy_Bandit_Melee/_Archer/_Leader  Rollen (Kinder der Grundfigur, Werte: Tools/setup_bandits.py)
 # Mehrfach ausführbar. Aufruf: Tools/ue_remote.py G:/Game/Tools/create_bandits.py --timeout 300   (kein Play)
 import unreal
 
@@ -78,3 +79,10 @@ print(TAG, "Grundfigur gespeichert", eal.save_loaded_asset(base, only_if_is_dirt
 cdo = unreal.get_default_object(base.generated_class())
 print(TAG, "Fraktion", cdo.get_editor_property("Faction"), "Beziehungen", cdo.get_editor_property("RelationshipsHandle").row_name,
       "Bauteile", sorted(components(base)))
+
+# Rollen (Task 4b): Kinder der Grundfigur, Werte setzt Tools/setup_bandits.py
+for role in ("Melee", "Archer", "Leader"):
+    child = bp_asset(f"{EN}/BP_AshEnemy_Bandit_{role}", base.generated_class())
+    unreal.BlueprintEditorLibrary.compile_blueprint(child)
+    child.modify()
+    print(TAG, "Rolle gespeichert", role, eal.save_loaded_asset(child, only_if_is_dirty=False))

@@ -6,6 +6,8 @@
 #   Fantasy-Modells höchstens 20 cm von den Jess-Händen (Pose kommt an) im Stand und beim Laufen; im Mitspieler-Fenster ebenso.
 # Teil „Werte und Fraktion“ (Task 4): Bandit 120 Leben, keine Zufalls-Rüstung; greift den Spieler auf Sicht an (ohne Treffer);
 #   ein Treffer von Bandit A macht Bandit B nicht feindlich und kostet B kein Leben.
+# Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
+#   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
 import unreal
 
 TAG = "ASH-BANDITCHECK"
@@ -77,6 +79,10 @@ def k_check():
     print(f"{TAG} KI läuft: Abstand Puppe–Spieler {st['d0']:.0f} → {d:.0f} cm (3 s nach dem Treffer)")
     if st["d0"] - d < 100.0:
         err(f"KI bewegt sich nicht auf den Spieler zu (Abstand {st['d0']:.0f} → {d:.0f}; Navigationsnetz?)")
+    calm_all()   # die Puppe würde den Spieler sonst weiter angreifen
+    # Übungspuppen sind Menschen = Feinde der Banditen -> für die Banditen-Teile in die ferne Ecke des Testbodens
+    for i, lbl in enumerate(("Kampf_Puppe_A", "Kampf_Puppe_B")):
+        dummy(lbl).set_actor_location(unreal.Vector(-400.0 + 150.0 * i, 1450.0, 100.0), False, False)
 
 
 # ---------- Aussehen (Task 3) ----------
@@ -122,6 +128,7 @@ def v_idle():
 
 
 def v_walk_start():
+    calm_all()
     hst = host()
     b = bandit()
     hst.set_actor_location(b.get_actor_location() + unreal.Vector(600.0, 0.0, 0.0), False, False)
@@ -148,6 +155,7 @@ def w_values():
 
 
 def w_sight_start():
+    calm_all()
     hst = host()
     b = bandit(0, "Kampf_Bandit_B")
     # freie Stelle ohne Übungspuppen (die sind Menschen und damit ebenfalls Feinde der Banditen): B schaut nach −Y, Spieler 4 m davor
@@ -163,6 +171,8 @@ def w_sight_check():
     print(f"{TAG} Fraktion: Bandit B sieht den Spieler (ohne Treffer) – Ziel {t.get_name() if t else None}")
     if t != host():
         err("Bandit greift den Spieler auf Sicht nicht an")
+    calm_all()                 # sonst erschlägt B den Spieler (4 Treffer à 30), bevor die nächsten Teile laufen
+    refill_host(host())
 
 
 def w_friend_hit():
@@ -185,13 +195,147 @@ def w_friend_check():
         err("Bandit A macht Bandit B Schaden (kein Schaden unter Banditen erwartet)")
 
 
+# ---------- Rollen (Task 4b) ----------
+ROLE_CLS = {r: unreal.load_asset(f"/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_{r}") for r in ("Melee", "Archer", "Leader")}
+
+
+def placed(label):
+    found = [x for x in unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshKampfBandit") if x.get_actor_label() == label]
+    if not found:
+        err(f"Testfigur {label} fehlt auf der Karte")
+        st["i"] = len(STEPS) - 1
+        return None
+    return found[0]
+
+
+def r_roles():
+    for r, bp in ROLE_CLS.items():
+        if not bp:
+            err(f"Klasse BP_AshEnemy_Bandit_{r} fehlt")
+    for label, want in (("Kampf_Bandit_A", "Melee"), ("Kampf_Bandit_Bogen", "Archer"), ("Kampf_Bandit_Chef", "Leader")):
+        a = placed(label)
+        if a and ROLE_CLS[want] and a.get_class() != ROLE_CLS[want].generated_class():
+            err(f"{label} ist {a.get_class().get_name()}, erwartet BP_AshEnemy_Bandit_{want}")
+
+
+def dmg_start(label, spot):
+    def f():
+        calm_all()
+        b = placed(label)
+        if not b:
+            return
+        hst = host()
+        refill_host(hst)
+        b.set_actor_location(spot, False, False)
+        b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=-90.0), False)
+        hst.set_actor_location(spot + unreal.Vector(0.0, -250.0, 0.0), False, False)
+        b.spawn_default_controller()
+        hit(b, hst, 1.0)   # sicher als Ziel (Sicht hängt von der Blickrichtung ab)
+        st["drops"], st["hp_last"], st["watch"] = [], hst.get_editor_property("Health"), True
+        print(f"{TAG} Rollen: {label} startet – Spieler lebt {hst.get_editor_property('IsAlive')}, Leben {hst.get_editor_property('Health'):.0f}")
+    return f
+
+
+def calm_all():
+    # Testteile sauber trennen: alle KI-Figuren (Puppen, Banditen) verlieren ihren Controller und stehen still
+    for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Pawn):
+        c = p.get_controller()
+        if c and not p.is_player_controlled():
+            c.destroy_actor()
+
+
+def refill_host(hst):
+    hst.call_method("ChangeHealth", (1000.0, False, None))
+
+
+def dmg_watch():
+    if not st.get("dead_logged"):
+        try:
+            if not host().get_editor_property("IsAlive"):
+                st["dead_logged"] = True
+                print(f"{TAG} Spieler gestorben bei t={st['t']:.1f} s")
+        except Exception:
+            pass
+    if not st.get("watch"):
+        return
+    hp = host().get_editor_property("Health")
+    if hp < st["hp_last"] - 0.5:
+        st["drops"].append(round(st["hp_last"] - hp, 1))
+        if hp < 75.0:   # Anführer trifft bis ca. 50 – nie in den Tod laufen lassen (die späteren Teile brauchen den Spieler)
+            refill_host(host())
+            hp = host().get_editor_property("Health")
+    st["hp_last"] = hp
+
+
+def dmg_check(label, lo, hi, hp_want):
+    def f():
+        st["watch"] = False
+        b = placed(label)
+        drops = st.get("drops", [])
+        t = b.get_editor_property("TargetActor")
+        print(f"{TAG} Rollen: {label} Treffer auf den Spieler {drops}, Leben {b.get_editor_property('MaxHealth'):.0f}, "
+              f"Ziel {t.get_name() if t else None}, Abstand {(b.get_actor_location() - host().get_actor_location()).length():.0f}")
+        if not drops:
+            err(f"{label} trifft den Spieler nicht (6 s)")
+        # zwei Treffer im selben Bild (Kombo) erscheinen als ein doppelter Abzug -> nur Einzeltreffer (< 1,5 × Obergrenze) mitteln
+        single = [d for d in drops if d < 1.5 * hi]
+        mean = sum(single) / len(single) if single else 0.0
+        print(f"{TAG} Rollen: {label} mittlerer Einzeltreffer {mean:.1f}")
+        if single and not lo <= mean <= hi:
+            err(f"{label} mittlerer Schaden {mean:.1f} außerhalb {lo}–{hi}")
+        if abs(b.get_editor_property("MaxHealth") - hp_want) > 0.5:
+            err(f"{label} hat {b.get_editor_property('MaxHealth'):.0f} Leben, erwartet {hp_want}")
+        calm_all()
+        refill_host(host())
+    return f
+
+
+def bow_start():
+    calm_all()
+    b = placed("Kampf_Bandit_Bogen")
+    if not b:
+        return
+    spot = unreal.Vector(1500.0, -200.0, 100.0)   # Bodenmitte: Platz zum Zurückweichen (am Rand fiel er vom Testboden)
+    b.set_actor_location(spot, False, False)
+    host().set_actor_location(spot + unreal.Vector(0.0, 600.0, 0.0), False, False)
+    b.spawn_default_controller()
+    hit(b, host(), 1.0)
+    refill_host(host())
+    st["drops"], st["hp_last"], st["watch"] = [], host().get_editor_property("Health"), True   # Pfeile: Spieler am Leben halten
+
+
+def bow_check():
+    st["watch"] = False
+    print(f"{TAG} Rollen: Bogenschütze trifft den Spieler {st.get('drops')}, Spieler lebt {host().get_editor_property('IsAlive')}")
+    if not host().get_editor_property("IsAlive"):
+        err("Spieler im Bogenschützen-Teil gestorben – Abstandsmessung ungültig")
+    # Pfeilschaden nur ausgeben: allein beobachtet traf der ESRPG-Bogenschütze in 10 s nicht (Zielen unsicher, Tutorial-Hinweis
+    # „KI zielt auf die Füße“) und andere Figuren können mitschaden -> Handtest (Ledger 7b Task 4b)
+    b = placed("Kampf_Bandit_Bogen")
+    d = (b.get_actor_location() - host().get_actor_location()).length()
+    print(f"{TAG} Rollen: Bogenschütze 12 s nach Kontakt aus 6 m – Abstand {d:.0f} cm")
+    if d < 900.0:
+        err(f"Bogenschütze bleibt zu nah ({d:.0f} cm, erwartet ≥ 900)")
+
+
 STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, v_idle), (8.5, v_walk_start), (9.6, v_walk),
-         (10.0, w_values), (10.2, w_sight_start), (13.0, w_sight_check), (13.3, w_friend_hit), (14.5, w_friend_check),
-         (15.0, None)]
+         (10.0, w_values), (10.2, w_sight_start), (11.8, w_sight_check), (13.3, w_friend_hit), (14.5, w_friend_check),
+         (15.0, r_roles), (15.2, dmg_start("Kampf_Bandit_A", unreal.Vector(2000.0, 1000.0, 100.0))),
+         (21.2, dmg_check("Kampf_Bandit_A", 24.0, 36.0, 120.0)),
+         (21.5, dmg_start("Kampf_Bandit_Chef", unreal.Vector(1000.0, 1000.0, 100.0))),
+         (27.5, dmg_check("Kampf_Bandit_Chef", 32.0, 48.0, 250.0)),
+         (27.8, bow_start), (40.0, bow_check),
+         (40.5, None)]
 
 
 def tick(dt):
     st["t"] += dt
+    if les.is_in_play_in_editor() and st["t"] > 3.0:
+        try:
+            dmg_watch()
+        except Exception as e:
+            err(f"Schaden-Messung: {e}")
+            st["watch"] = False
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
