@@ -20,6 +20,9 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
     les.load_level(MAP)
 w = ues.get_editor_world()
 MELEE = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Characters/Presets/BP_Character_Human_Melee").generated_class()
+# Paket 7b: Test-Bandit (ohne KI wie die Puppen; Prüfungen geben ihm bei Bedarf den Controller), Tag AshKampfBandit
+BANDIT_BP = unreal.load_asset("/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base")
+BANDIT = BANDIT_BP.generated_class() if BANDIT_BP else None
 
 
 def ground(x, y):
@@ -31,18 +34,18 @@ def ground(x, y):
 existing = {a.get_actor_label(): a for a in eas.get_all_level_actors() if str(a.get_folder_path()) == FOLDER}
 PLAN = [("Kampf_Testpunkt", unreal.TargetPoint, 600.0, -1300.0, 0.0),
         ("Kampf_Puppe_A", MELEE, 800.0, -1300.0, 180.0),
-        ("Kampf_Puppe_B", MELEE, 1300.0, -1500.0, 180.0)]
+        ("Kampf_Puppe_B", MELEE, 1300.0, -1500.0, 180.0)] + ([("Kampf_Bandit_A", BANDIT, 600.0, -900.0, -90.0)] if BANDIT else [])
 for label, cls, x, y, yaw in PLAN:
     if label in existing:
         print("ASH-DUMMY vorhanden", label)
         continue
-    z = ground(x, y) + (100.0 if cls is MELEE else 0.0)   # Kapsel-Mitte über dem Boden
+    z = ground(x, y) + (100.0 if cls in (MELEE, BANDIT) else 0.0)   # Kapsel-Mitte über dem Boden
     a = eas.spawn_actor_from_class(cls, unreal.Vector(x, y, z), unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw))
     a.set_actor_label(label)
     a.set_folder_path(FOLDER)
-    if cls is MELEE:
+    if cls in (MELEE, BANDIT):
         a.set_editor_property("auto_possess_ai", unreal.AutoPossessAI.DISABLED)
-        a.set_editor_property("tags", ["AshKampfPuppe"])
+        a.set_editor_property("tags", ["AshKampfPuppe" if cls is MELEE else "AshKampfBandit"])
     print("ASH-DUMMY gesetzt", label, round(x), round(y), round(z))
 dirty = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
 print(f"ASH-DUMMY gespeichert ({len(dirty)} Pakete):", unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False))

@@ -2,6 +2,8 @@
 # Aufruf: Tools/run_check.sh Tools/check_bandits.py ASH-BANDITCHECK   (Editor offen, kein Play)
 # Teil „KI läuft“ (Task 1): Testpuppe A bekommt ihren ESRPG-KI-Controller, der Spieler trifft sie aus 4 m → sie läuft auf
 #   ihn zu (braucht ein Navigationsnetz auf der Testkarte).
+# Teil „Aussehen“ (Task 3): Test-Bandit Kampf_Bandit_A – Jess-Teile unsichtbar, Fantasy-Modell sichtbar, beide Hände des
+#   Fantasy-Modells höchstens 20 cm von den Jess-Händen (Pose kommt an) im Stand und beim Laufen; im Mitspieler-Fenster ebenso.
 import unreal
 
 TAG = "ASH-BANDITCHECK"
@@ -75,7 +77,61 @@ def k_check():
         err(f"KI bewegt sich nicht auf den Spieler zu (Abstand {st['d0']:.0f} → {d:.0f}; Navigationsnetz?)")
 
 
-STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, None)]
+# ---------- Aussehen (Task 3) ----------
+def bandit(wi=0):
+    return [a for a in unreal.GameplayStatics.get_all_actors_with_tag(worlds()[wi], "AshKampfBandit") if a.get_actor_label() == "Kampf_Bandit_A"
+            or wi > 0][0]
+
+
+def look(label, wi=0):
+    b = bandit(wi)
+    meshes = b.get_components_by_class(unreal.SkeletalMeshComponent)
+    fp = [m for m in meshes if m.component_has_tag("AshBanditMesh")]
+    jess = b.get_editor_property("Mesh")
+    if not fp:
+        err(f"{label}: kein Fantasy-Modell (Tag AshBanditMesh)")
+        return
+    fp = fp[0]
+    shown = [m.get_name() for m in meshes if m is not fp and m.get_skeletal_mesh_asset() and not m.get_editor_property("hidden_in_game")]
+    # Hände: Fantasy- und Jess-Hand liegen nah beieinander (Waffe sitzt an der Jess-Hand). Füße/Becken/Kopf weichen wegen
+    # der anderen Körpermaße ab (gemessen 03.10.: Becken 10, Fuß 20 cm – im Bild stehen die Füße am Boden), daher nur Hände.
+    dist = {s: round((fp.get_socket_location(s) - jess.get_socket_location(s)).length(), 1) for s in ("hand_r", "hand_l", "foot_r", "head", "pelvis")}
+    worst = max(dist["hand_r"], dist["hand_l"])
+    # Haltung: Hand relativ zur Brust (spine_03) wie bei der Jess-Figur – das Becken sitzt im breiten Stand 25 cm tiefer (Grundpose des Modells ist eine A-Pose mit Händen 33 cm vom
+    # Becken – ein reiner Abstandstest erkennt sie nicht; Gegenprobe 03.10. ohne Animations-Blueprint)
+    spread = max(((fp.get_socket_location(h) - fp.get_socket_location("spine_03")) - (jess.get_socket_location(h) - jess.get_socket_location("spine_03"))).length()
+                 for h in ("hand_r", "hand_l"))
+    print(f"{TAG} Aussehen {label}: Fantasy {fp.get_skeletal_mesh_asset().get_name()} sichtbar {not fp.get_editor_property('hidden_in_game')}, "
+          f"Jess-Teile sichtbar {shown}, Abstände {dist}, Hand-Haltung weicht {spread:.0f} cm ab")
+    if fp.get_editor_property("hidden_in_game"):
+        err(f"{label}: Fantasy-Modell unsichtbar")
+    if shown:
+        err(f"{label}: Jess-Teile sichtbar {shown}")
+    if worst > 20.0 or spread > 25.0:
+        err(f"{label}: Pose kommt nicht an (Hände {worst:.1f} cm neben den Jess-Händen, Haltung {spread:.0f} cm anders)")
+
+
+def v_idle():
+    look("Stand (Host)")
+    look("Stand (Mitspieler-Fenster)", 1)
+
+
+def v_walk_start():
+    hst = host()
+    b = bandit()
+    hst.set_actor_location(b.get_actor_location() + unreal.Vector(600.0, 0.0, 0.0), False, False)
+    b.spawn_default_controller()
+    hit(b, hst)
+
+
+def v_walk():
+    b = bandit()
+    print(f"{TAG} Aussehen: Bandit läuft mit {b.get_velocity().length():.0f} cm/s")
+    look("Laufen (Host)")
+
+
+STEPS = [(4.0, k_start), (4.5, k_hit), (7.5, k_check), (8.0, v_idle), (8.5, v_walk_start), (9.6, v_walk),
+         (10.5, None)]
 
 
 def tick(dt):
