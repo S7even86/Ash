@@ -359,8 +359,11 @@ def no_manager(_):
 def no_manager_check(_):
     c = temp(host_char())
     v, warned = read(host_char()), c.get_editor_property("bWarnedNoManager")
-    print(f"ASH-SURVIVALCHECK ohne Wettermanager: {v}, gewarnt {warned}")
-    want = 50.0 + st["m"]["own_heat"]
+    print(f"ASH-SURVIVALCHECK ohne Wettermanager: {v}, gewarnt {warned}, Wärme {c.call_method('GetHeatFromSources'):.2f} "
+          f"(Start {st['m']['own_heat']:.2f}) bei {host_char().get_actor_location()}")
+    # Wärme hier messen statt den Startwert zu nehmen: die Figur steht nach den Teleports nicht immer am selben Fleck und
+    # kann in den Radius der vorher angezündeten Standfackel geraten (+0,6; Befund 03.10., zweimal „52,97 statt 52,4“)
+    want = 50.0 + c.call_method("GetHeatFromSources")
     if manager() is not None or abs(v["target"] - want) > 0.3 or abs(v["body"] - want) > 3.0 or not warned:
         err(f"ohne Wettermanager: {v}, gewarnt {warned}; erwartet Ziel {want:.1f}, Körper ca. {want:.1f}, gewarnt True")
 

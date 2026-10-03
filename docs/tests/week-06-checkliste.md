@@ -117,6 +117,9 @@ Aufruf: `Tools/run_check.sh <Skript> <Kennung>` (Editor offen, 2 Fenster).
 | `Tools/check_fog.py` (02.10.) | Volumennebel an; klar = kein Bodennebel; Nebel = Bodennebel am Boden unter der Kamera + 10 Schwaden; Morgennebel nach Tag/Uhr/Jahreszeit; kein Morgennebel bei Regen – Host und Mitspieler | PASSED |
 | `Tools/check_lumen_option.py` (02.10.) | Grafikmenü-Zeile „Lumen-Beleuchtung“ im Pausenmenü; Aus/An schaltet Lumen-Beleuchtung und -Spiegelungen, wird gemerkt und beim nächsten Start wieder angewendet | PASSED |
 | `Tools/check_camp_fire.py` (02.10.) | Banditenlager: ein Dauerfeuer statt Modell + Effekt; brennt (Host und Mitspieler), Craften an, kein Holzverbrauch in 30 s, Regen löscht es nicht, wärmt (18 statt 2), hineinlaufen 10 Leben/s | PASSED |
+| `Tools/check_campfire_damage.py` (03.10.) | jedes Lagerfeuer (`BP_AshCampfire`, Bautabelle): aus = kein Schaden, an = 1,3 m daneben keiner, mittendrin Schaden | PASSED |
+| `Tools/check_sleep_fade.py` (03.10.) | „Die Nacht vergeht“ nicht beim Einloggen, beim Schlafen schwarz in beiden Fenstern | PASSED |
+| `Tools/check_rain_night.py` (03.10.) | Regen nachts mit Eigenschimmer (13 Uhr 0, 23 Uhr Stellwert) in beiden Fenstern | PASSED |
 | `Tools/check_weather_fx.py` (01.10.) | Regen/Schnee-Stärke, Spawnraten an der Kamera, Nässe = MPC, Bildschirmtropfen, Dach schaltet ab (nur für den Spieler darunter), Winter → Schnee + Schneedecke + „Schnee“, Sommer → Schmelzen, Konsole `SetSeasonIndex` | PASSED |
 
 Nicht automatisch geprüft: Aufstehen im Fenster des Mitspielers, Kleidung (Isolation), Laden über das Hauptmenü, abgemeldeter Mitspieler (s8), Optik.

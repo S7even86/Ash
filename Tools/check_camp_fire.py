@@ -2,7 +2,7 @@
 # Aufruf: Tools/run_check.sh Tools/check_camp_fire.py ASH-CAMPFIRECHECK   (Editor offen, kein Play, 2 Fenster)
 # Geprüft:
 #   - Im Ordner Banditenlager steht genau ein ESRPG-Lagerfeuer mit Tag AshDauerfeuer; das alte Modell + Flammen-Effekt
-#     (Lager_Feuerstelle / Lager_Feuer) sind weg; daneben eine Schadenszone BP_AshFireDamageZone (Lager_Feuer_Schaden).
+#     (Lager_Feuerstelle / Lager_Feuer) sind weg. Es ist ein BP_AshCampfire (Feuerschaden eingebaut, seit 03.10. jedes Lagerfeuer).
 #   - Nach dem Start brennt es (Host; Mitspieler, sobald er im Lager steht) und man kann daran craften/kochen.
 #   - Es verbraucht kein Holz: nach 30 s gleiches Gewicht im Feuer-Behälter (normal: 1 Stück Holz je 20 s).
 #   - Regen löscht es nicht (ExtinguishFiresInRain bei Regen) – ein normales Lagerfeuer im Freien schon (check_survival.py).
@@ -24,7 +24,7 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
     les.load_level(MAP)
 E = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/"
 fire_cls = unreal.load_asset(E + "BuildingObjects/Placeable/BP_Building_Campfire").generated_class()
-zone_cls = unreal.load_asset("/Game/Ash/Systems/Survival/BP_AshFireDamageZone").generated_class()
+ash_fire_cls = unreal.load_asset("/Game/Ash/Items/BP_AshCampfire").generated_class()
 mgr_cls = unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshWeatherManager").generated_class()
 st = {"t": 0.0, "step": 0, "errs": [], "m": {}}
 
@@ -59,18 +59,15 @@ def editor_side():
     acts = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
     camp = [a for a in acts if str(a.get_folder_path()) == "Banditenlager"]
     labels = [a.get_actor_label() for a in camp]
-    fires = [a for a in camp if a.get_class() == fire_cls and a.actor_has_tag("AshDauerfeuer")]
-    zones = [a for a in camp if a.get_class() == zone_cls]
-    print(f"{TAG} Editor: {len(camp)} Actors im Lager, Dauerfeuer {len(fires)}, Schadenszonen {len(zones)}")
+    fires = [a for a in camp if a.get_class() in (fire_cls, ash_fire_cls) and a.actor_has_tag("AshDauerfeuer")]
+    print(f"{TAG} Editor: {len(camp)} Actors im Lager, Dauerfeuer {len(fires)}, Klasse {[f.get_class().get_name() for f in fires]}")
     if len(fires) != 1:
         err(f"Banditenlager: {len(fires)} Lagerfeuer mit Tag AshDauerfeuer, erwartet 1")
-    if len(zones) != 1:
-        err(f"Banditenlager: {len(zones)} Schadenszonen, erwartet 1")
+    if fires and fires[0].get_class() != ash_fire_cls:
+        err(f"Dauerfeuer ist {fires[0].get_class().get_name()}, erwartet BP_AshCampfire (Feuerschaden)")
     for old in ("Lager_Feuerstelle", "Lager_Feuer"):
         if old in labels:
             err(f"altes {old} steht noch im Lager")
-    if fires and zones and (fires[0].get_actor_location() - zones[0].get_actor_location()).length() > 50:
-        err("Schadenszone nicht am Feuer")
 
 
 def start():
@@ -111,8 +108,8 @@ def after_30s():
     f = camp_fires(worlds()[0])[0]
     n = wood(f)
     print(f"{TAG} Holz-Gewicht nach 30 s: {n} (Start {st['m']['wood']}), brennt {f.get_editor_property('TurnedOn')}")
-    if n < st["m"]["wood"] or not f.get_editor_property("TurnedOn"):
-        err(f"Dauerfeuer verbraucht Holz oder ist aus: {st['m']['wood']} → {n}")
+    if abs(n - st["m"]["wood"]) > 0.001 or not f.get_editor_property("TurnedOn"):   # weder Holz verbraucht noch Asche erzeugt
+        err(f"Dauerfeuer verbraucht Holz, erzeugt Asche oder ist aus: {st['m']['wood']} → {n}")
 
 
 def rain():
