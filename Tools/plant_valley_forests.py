@@ -21,7 +21,7 @@ SPECIES = {"Eiche": (["Oak", "Oak_b", "Oak_c", "Oak_d", "Oak_e", "Oak_f"], (0.75
            "Fichte": (["Spruce"], (0.85, 1.2)),
            "Kiefer": (["Pine_01", "Pine_02", "Pine_03"], (1.6, 2.2)),
            "Tanne": (["Fir_01", "Fir_02", "Fir_03"], (1.7, 2.4)),
-           "Buche": (["Beech_01", "Beech_02", "Beech_03"], (0.9, 1.2))}
+           "Buche": (["Beech_01", "Beech_02", "Beech_03", "Beech_04"], (0.85, 1.15))}
 FTS = {}
 for art, (names, sc) in list(SPECIES.items()):
     have = [unreal.load_asset(RES + n) for n in names if unreal.EditorAssetLibrary.does_asset_exist(RES + n)]
@@ -100,6 +100,8 @@ out = {}
 def put(art, x, y, z):
     fts, (s0, s1) = FTS[art]
     ft = rnd.choice(fts)
+    k = 0.6 if ft.get_name().endswith("Beech_01") else 1.0      # Buche Forest_01 ist 48 m hoch
+    s0, s1 = s0 * k, s1 * k
     out.setdefault(ft.get_path_name(), (ft, []))[1].append(
         unreal.Transform(unreal.Vector(x * M, y * M, (z - 0.3) * M), unreal.Rotator(0, 0, rnd.uniform(0, 360)), unreal.Vector(1, 1, 1) * rnd.uniform(s0, s1)))
 

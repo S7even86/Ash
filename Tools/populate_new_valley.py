@@ -261,10 +261,19 @@ def sec_dorf():
 
 
 def river_dir(x, y):
-    pts = json.load(open("G:/Game/Ash/Saved/Valley/river_points.json"))
-    i = min(range(len(pts) - 1), key=lambda k: math.hypot(pts[k][0] - x, pts[k][1] - y))
-    a, b = pts[i], pts[i + 1]
-    return math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), a, b
+    """Fließrichtung (Grad) und nächster Punkt der SICHTBAREN Wasser-Spline (WaterBodyRiver; die Punkte in river_points.json
+    weichen nach dem Glätten bis ca. 6 m ab – Brücke stand 04.10. halb im Wasser)."""
+    rivers = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.WaterBodyRiver)]
+    if not rivers:
+        pts = json.load(open("G:/Game/Ash/Saved/Valley/river_points.json"))
+        i = min(range(len(pts) - 1), key=lambda k: math.hypot(pts[k][0] - x, pts[k][1] - y))
+        a, b = pts[i], pts[i + 1]
+        return math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), a, b
+    sp = rivers[0].get_water_spline()
+    loc = sp.find_location_closest_to_world_location(unreal.Vector(x * M, y * M, 0), unreal.SplineCoordinateSpace.WORLD)
+    dv = sp.find_direction_closest_to_world_location(loc, unreal.SplineCoordinateSpace.WORLD)
+    a = [loc.x / M, loc.y / M, loc.z / M]
+    return math.degrees(math.atan2(dv.y, dv.x)), a, [a[0] + dv.x, a[1] + dv.y, a[2]]
 
 
 def across(folder, label, path, x, y, scale=1.0):
@@ -287,7 +296,9 @@ def sec_steg():
 def sec_wassermuehle():
     f = "Ash/Orte/Wassermuehle"
     d, a, _ = river_dir(321, 426)
-    wx, wy = a[0] + 9.5 * math.cos(math.radians(d + 90)), a[1] + 9.5 * math.sin(math.radians(d + 90))   # Ostufer im Wasser
+    if math.sin(math.radians(d + 90)) < 0:     # +90° soll nach Osten (+Y, Dorfseite) zeigen
+        d += 180
+    wx, wy = a[0] + 7.5 * math.cos(math.radians(d + 90)), a[1] + 7.5 * math.sin(math.radians(d + 90))   # Ostufer, Rad im Wasser
     place(f, "Muehle_Rad", V + "Watermills/Meshes/SM_Mill", wx, wy, yaw=d, z=a[2] - 0.4, centered=True, sink=0)
     hx, hy = a[0] + 17 * math.cos(math.radians(d + 90)), a[1] + 17 * math.sin(math.radians(d + 90))
     place(f, "Muehle_Haus", MH + "SM_MH_02_House_02", hx, hy, yaw=d)
@@ -383,12 +394,23 @@ def sec_ruine():
         marker(f + "/Marker", f"Ruine_Wache_Spawn_{i + 1}", *ring(cx, cy, 9, a))
 
 
+def sec_wegweiser():
+    """Wegweiser an den Abzweigen der Wege (Tools/place_valley_roads.py), 4 m neben dem Weg, Schild zum Weg gedreht."""
+    f = "Ash/Orte/Wegweiser"
+    for label, (x, y), (tx, ty) in (("Wegweiser_Abzweig_Hof", (-150, 760), (-280, 520)), ("Wegweiser_Start", (186, 612), (330, 520)),
+                                    ("Wegweiser_Abzweig_Muehle", (450, 420), (380, 432)), ("Wegweiser_Bruecke_West", (540, 140), (480, 40)),
+                                    ("Wegweiser_Hof_Steg", (-400, 100), (-470, -60)), ("Wegweiser_Steg_West", (-610, -395), (-578, -470))):
+        yaw = face(x, y, tx, ty)
+        sx, sy = x + 4 * math.cos(math.radians(yaw + 90)), y + 4 * math.sin(math.radians(yaw + 90))
+        place(f, label, BP + "SignPost/S_SignPost_01", sx, sy, yaw=yaw)
+
+
 SECTIONS = {"start": sec_start, "system": sec_system, "banditenlager": sec_banditenlager, "dorf": sec_dorf, "bruecke": sec_bruecke,
             "steg": sec_steg, "wassermuehle": sec_wassermuehle, "windmuehle": sec_windmuehle, "hof": sec_hof, "siedlung": sec_siedlung,
-            "kreaturen": sec_kreaturen, "woelfe": sec_woelfe, "ruine": sec_ruine}
+            "kreaturen": sec_kreaturen, "woelfe": sec_woelfe, "ruine": sec_ruine, "wegweiser": sec_wegweiser}
 FOLDERS = {"start": "Ash/Start", "system": None, "banditenlager": "Ash/Banditenlager", "dorf": "Ash/Orte/Dorf", "bruecke": "Ash/Orte/Bruecke",
            "steg": "Ash/Orte/Steg", "wassermuehle": "Ash/Orte/Wassermuehle", "windmuehle": "Ash/Orte/Windmuehle_FelderWest", "hof": "Ash/Orte/Hof",
-           "siedlung": "Ash/Orte/Siedlung", "kreaturen": "Ash/Orte/Kreaturenlager", "woelfe": "Ash/Orte/Woelfe_Suedost", "ruine": "Ash/Orte/Ruine"}
+           "siedlung": "Ash/Orte/Siedlung", "kreaturen": "Ash/Orte/Kreaturenlager", "woelfe": "Ash/Orte/Woelfe_Suedost", "ruine": "Ash/Orte/Ruine", "wegweiser": "Ash/Orte/Wegweiser"}
 
 for name in sys.argv[1].split(","):
     if name == "system":

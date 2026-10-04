@@ -25,6 +25,8 @@ TREES = [("Pine_01", B + "Pine/S_Pine_01", STUMP, "Ash_Tree_Spruce", 100.0), ("P
          ("Pine_03", B + "Pine/S_Pine_03", STUMP, "Ash_Tree_Spruce", 100.0), ("Fir_01", B + "Spruce/S_Spruce_01", STUMP, "Ash_Tree_Spruce", 100.0),
          ("Fir_02", B + "Spruce/S_Spruce_02", STUMP, "Ash_Tree_Spruce", 100.0), ("Fir_03", B + "Spruce/S_Spruce_03", STUMP, "Ash_Tree_Spruce", 100.0)]
 TREES += [(f"Oak_{v}", MAE + f"Trees/SM_Oak_Tree_{v}", OAK_STUMP, "Ash_Tree_Oak", 150.0) for v in "bcdef"]
+EB = "/Game/Vendor/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_"    # Quixel European Beech (Lager, 04.10. migriert)
+TREES += [(f"Beech_0{i}", EB + m, OAK_STUMP, "Ash_Tree_Oak", 150.0) for i, m in ((1, "Forest_01"), (2, "Forest_04"), (3, "Forest_07"), (4, "Field_01"))]
 
 
 def loot(row):
@@ -67,7 +69,10 @@ for name, mesh_path, stump, lp, dur in TREES:
     for a in (ic, ft, harvest):
         a.modify()
         eal.save_loaded_asset(a, False)
+    if not mesh.get_editor_property("nanite_settings").enabled and mesh.get_num_vertices(0) > 200000:
+        unreal.log_warning(f"{TAG} {name}: {mesh.get_num_vertices(0)} Punkte ohne Nanite")
     b = mesh.get_bounds()
     coll = mesh.get_editor_property("body_setup") is not None
     print(f"{TAG} {name}: {mesh.get_name()} Höhe {b.box_extent.z * 2 / 100:.0f} m, Kollision {coll}, "
-          f"Tausch-Teil {ft.get_editor_property('component_class').get_name()}")
+          f"Tausch-Teil {ft.get_editor_property('component_class').get_name()}, Punkte LOD0 {mesh.get_num_vertices(0)}, "
+          f"Nanite {mesh.get_editor_property('nanite_settings').enabled}, LODs {mesh.get_num_lods()}")

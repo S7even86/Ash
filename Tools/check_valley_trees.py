@@ -13,8 +13,11 @@ if les.is_in_play_in_editor():
 if not ues.get_editor_world().get_path_name().startswith(MAP):
     raise RuntimeError(f"{TAG}: Tal nicht offen")
 R = "/Game/Ash/Items/Resources/"
-KINDS = [("Eiche", R + "BP_AshInstanced_Oak", R + "BP_AshTree_Oak", "SM_Oak_Tree_a"),
-         ("Fichte", R + "BP_AshInstanced_Spruce", R + "BP_AshTree_Spruce", "SM_AshTree_Spruce_Gruen")]
+# alle Baumarten im Tal: je Tausch-Bauteil BP_AshInstanced_<X> muss der Axthieb einen BP_AshTree_<X> mit dem Modell der Instanz liefern
+NAMES = ["Oak", "Oak_b", "Oak_c", "Oak_d", "Oak_e", "Oak_f", "Spruce", "Pine_01", "Pine_02", "Pine_03", "Fir_01", "Fir_02", "Fir_03",
+         "Beech_01", "Beech_02", "Beech_03", "Beech_04"]
+KINDS = [(n, R + f"BP_AshInstanced_{n}", R + f"BP_AshTree_{n}", None) for n in NAMES
+         if unreal.EditorAssetLibrary.does_asset_exist(R + f"BP_AshInstanced_{n}")]
 cls = {p: unreal.load_asset(p).generated_class() for _, a, b, _ in KINDS for p in (a, b)}
 st = {"t": 0.0, "i": 0, "errs": []}
 
@@ -49,9 +52,10 @@ def touch():
                     if best is None or d < best[0]:
                         best = (d, c, i)
         if best is None:
-            err(f"{name}: keine geladene Instanz")
+            print(f"{TAG} {name}: nicht im Tal gepflanzt")
             continue
         d, c, i = best
+        mesh = c.get_editor_property("static_mesh").get_name()
         tree = c.call_method("SpawnTree", (i,))
         names = [m.get_editor_property("static_mesh").get_name() for m in tree.get_components_by_class(unreal.StaticMeshComponent)
                  if m.get_editor_property("static_mesh")]

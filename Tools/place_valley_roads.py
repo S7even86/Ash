@@ -31,10 +31,11 @@ river = json.load(open("G:/Game/Ash/Saved/Valley/river_points.json"))
 
 
 def river_near(x, y):
-    i = min(range(len(river)), key=lambda k: math.hypot(river[k][0] - x, river[k][1] - y))
-    a, b = river[max(i - 1, 0)], river[min(i + 1, len(river) - 1)]
-    d = math.atan2(b[1] - a[1], b[0] - a[0])
-    return river[i], d
+    """nächster Punkt + Richtung der sichtbaren Wasser-Spline (wie populate_new_valley.river_dir)"""
+    sp = list(unreal.GameplayStatics.get_all_actors_of_class(world, unreal.WaterBodyRiver))[0].get_water_spline()
+    loc = sp.find_location_closest_to_world_location(unreal.Vector(x * M, y * M, 0), unreal.SplineCoordinateSpace.WORLD)
+    dv = sp.find_direction_closest_to_world_location(loc, unreal.SplineCoordinateSpace.WORLD)
+    return (loc.x / M, loc.y / M, loc.z / M), math.atan2(dv.y, dv.x)
 
 
 def river_dist(x, y):
@@ -62,10 +63,10 @@ def ground(x, y):
 
 
 # Brücke (Dorf) und Steg: Enden je Ufer
-BE, BW = bridge_end(564, 157, +1), bridge_end(564, 157, -1)
+BE, BW = bridge_end(564, 157, +1, 12.5), bridge_end(564, 157, -1, 12.5)   # Brücke ca. 24 m lang
 if BE[1] < BW[1]:
     BE, BW = BW, BE                 # Ostende = größeres Y (Dorf liegt östlich)
-SE, SW = bridge_end(-593, -371, +1, 13), bridge_end(-593, -371, -1, 13)
+SE, SW = bridge_end(-593, -371, +1, 12.5), bridge_end(-593, -371, -1, 12.5)
 if SE[1] < SW[1]:
     SE, SW = SW, SE
 # Wege: (Name, Breite in m, Material, Punkte X/Y in m)
@@ -73,7 +74,7 @@ ROADS = [
     ("Strasse_Sued_Dorf", 5.0, MAT_ROAD, [(-300, 828), (-150, 760), (30, 680), (186, 612), (330, 520), (450, 420), (530, 352)]),
     ("Strasse_Dorf_Bruecke", 4.5, MAT_ROAD, [(571, 321), (568, 260), BE]),
     ("Pfad_Bruecke_FelderWest", 3.0, MAT_PATH, [BW, (480, 40), (400, -40), (358, -70)]),
-    ("Pfad_Wassermuehle", 3.0, MAT_PATH, [(450, 420), (380, 432), (338, 438)]),
+    ("Pfad_Wassermuehle", 3.0, MAT_PATH, [(450, 420), (380, 432), (345, 436), (328, 434)]),
     ("Strasse_Hof", 4.0, MAT_ROAD, [(-150, 760), (-280, 520), (-360, 300), (-392, 150)]),
     ("Pfad_Hof_Steg", 2.6, MAT_PATH, [(-400, 100), (-470, -60), (-540, -230), SE]),
     ("Pfad_Steg_Banditenlager", 2.4, MAT_PATH, [SW, (-578, -470), (-548, -548)]),
