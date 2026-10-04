@@ -1,0 +1,129 @@
+"""Prüfung Ressourcen im neuen Tal (04.10., Tools/place_valley_resources.py). Play:
+1. Bestand: je Art genug Abbau-Objekte bzw. Sammel-Instanzen in der Welt.
+2. Stein-Fels nahe dem Spieler: 3 Treffer à 40 (HitMine wie ein Spitzhacken-Schlag, Haltbarkeit 120) -> Beute erscheint
+   (neue Actors im Umkreis 4 m) und der Fels ist abgebaut (DestructedStage4).
+3. Je Sammel-Art die nächste Instanz anfassen (Interact wie die Annäherung) -> Sammel-Actor erscheint.
+Aufruf: Tools/run_check.sh Tools/check_valley_resources.py ASH-RESCHECK   (L_AshValley offen, kein Play)"""
+import unreal
+
+TAG = "ASH-RESCHECK"
+MAP = "/Game/Ash/World/Maps/L_AshValley"
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft schon")
+if not ues.get_editor_world().get_path_name().startswith(MAP):
+    raise RuntimeError(f"{TAG}: Tal nicht offen")
+R = "/Game/Ash/Items/Resources/"
+C = {n: unreal.load_asset(p).generated_class() for n, p in {
+    "Stein1": R + "BP_AshMine_Stone_01", "Stein2": R + "BP_AshMine_Stone_02", "Kupfer": R + "BP_AshMine_Copper",
+    "Eisen": "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Mine/BP_Mine_Iron",
+    "Lehm": "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Collectable/BP_Collectable_Clay",
+    "PC": "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"}.items()}
+KINDS = [("Beeren", "BP_AshInstanced_Berry", "BP_AshCollectable_Berry"), ("Moos", "BP_AshInstanced_Moss", "BP_AshCollectable_Herb_Moss"),
+         ("Brennnessel", "BP_AshInstanced_Nettle", "BP_AshCollectable_Herb_Nettle"), ("Schafgarbe", "BP_AshInstanced_Yarrow", "BP_AshCollectable_Herb_Yarrow")]
+IC = {k: (unreal.load_asset(R + ic).generated_class(), unreal.load_asset(R + h).generated_class()) for k, ic, h in KINDS}
+MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 70, "Lehm": 15, "Beeren": 200, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200}
+st = {"t": 0.0, "i": 0, "errs": [], "rock": None, "before": set()}
+
+
+def world():
+    return sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)[0]
+
+
+def err(t):
+    st["errs"].append(t)
+    print(f"{TAG} FEHLER {t}")
+
+
+def player():
+    return [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), C["PC"]) if a.is_locally_controlled()][0]
+
+
+def near(actor, r):
+    return {a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if a.get_distance_to(actor) < r * 100}
+
+
+def census():
+    w = world()
+    n = {k: len(unreal.GameplayStatics.get_all_actors_of_class(w, C[k])) for k in ("Kupfer", "Eisen", "Lehm")}
+    n["Stein"] = len(unreal.GameplayStatics.get_all_actors_of_class(w, C["Stein1"])) + len(unreal.GameplayStatics.get_all_actors_of_class(w, C["Stein2"]))
+    for k, (ic, _) in IC.items():
+        n[k] = sum(c.get_instance_count() for ifa in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFoliageActor)
+                   for c in ifa.get_components_by_class(ic))
+    print(f"{TAG} Bestand {n}")
+    for k, v in MIN.items():
+        if n.get(k, 0) < v:
+            err(f"{k}: nur {n.get(k, 0)} (erwartet mindestens {v}) – Teile der Welt nicht geladen?")
+
+
+def hit_rock():
+    p = player()
+    rocks = list(unreal.GameplayStatics.get_all_actors_of_class(world(), C["Stein1"])) + list(unreal.GameplayStatics.get_all_actors_of_class(world(), C["Stein2"]))
+    rock = min(rocks, key=lambda r: r.get_distance_to(p))
+    st["rock"] = rock
+    st["before"] = near(rock, 4)
+    for _ in range(3):
+        rock.call_method("HitMine", (rock.get_actor_location(), 40.0, p.get_controller()))
+    print(f"{TAG} Stein-Fels {rock.get_actor_label() if hasattr(rock, 'get_actor_label') else rock.get_name()} "
+          f"({rock.get_distance_to(p) / 100:.0f} m) 3x getroffen")
+
+
+def check_rock():
+    rock = st["rock"]
+    new = [a.get_class().get_name() for a in near(rock, 4) - st["before"]]
+    done = rock.get_editor_property("DestructedStage4")
+    print(f"{TAG} Stein-Fels: abgebaut {done}, neue Actors {new[:10]}")
+    if not done:
+        err("Stein-Fels nach 120 Schaden nicht abgebaut")
+    if not new:
+        err("Stein-Fels: keine Beute erschienen")
+
+
+def touch_plants():
+    w = world()
+    here = player().get_actor_location()
+    for k, (ic, harvest) in IC.items():
+        best = None
+        for ifa in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFoliageActor):
+            for c in ifa.get_components_by_class(ic):
+                for i in range(c.get_instance_count()):
+                    d = (c.get_instance_transform(i, True).translation - here).length()
+                    if best is None or d < best[0]:
+                        best = (d, c, i)
+        if not best:
+            err(f"{k}: keine Instanz geladen")
+            continue
+        before = len(unreal.GameplayStatics.get_all_actors_of_class(w, harvest))
+        best[1].call_method("Interact", (best[2],))
+        after = len(unreal.GameplayStatics.get_all_actors_of_class(w, harvest))
+        print(f"{TAG} {k} angefasst ({best[0] / 100:.0f} m): Sammel-Actors {before} -> {after}")
+        if after != before + 1:
+            err(f"{k}: Anfassen ergab keinen Sammel-Actor")
+
+
+STEPS = [(8.0, census), (9.0, hit_rock), (12.0, check_rock), (13.0, touch_plants), (14.0, None)]
+
+
+def tick(dt):
+    st["t"] += dt
+    if st["i"] >= len(STEPS):
+        if not les.is_in_play_in_editor():
+            unreal.unregister_slate_post_tick_callback(h)
+            print(f"{TAG} {'PASSED' if not st['errs'] else 'FAILED'} ({len(st['errs'])} Fehler)")
+        return
+    t, fn = STEPS[st["i"]]
+    if st["t"] < t:
+        return
+    st["i"] += 1
+    try:
+        fn() if fn else les.editor_request_end_play()
+    except Exception as e:
+        err(f"Ausnahme: {e} in {fn.__name__ if fn else 'Ende'}")
+        st["i"] = len(STEPS)
+        les.editor_request_end_play()
+
+
+les.editor_request_begin_play()
+h = unreal.register_slate_post_tick_callback(tick)
+print(f"{TAG} gestartet")
