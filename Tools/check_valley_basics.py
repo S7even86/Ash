@@ -2,10 +2,11 @@
 Nur lesend: zählt die Actors der Karte über die Asset-Registry (World Partition, ausgelagerte Actors) – lädt keine Karte,
 ändert nichts. Aufruf: ue_remote.py "G:/Game/Tools/check_valley_basics.py" --project Ash
 Urteil: ASH-VALLEYBASICS PASSED/FAILED (FAILED = Pflichtteil fehlt; HINWEIS-Zeilen sind nur zur Info)."""
+import sys
 import unreal
 
 TAG = "ASH-VALLEYBASICS"
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/World/Maps/L_AshValley"   # optional andere Karte (neues Tal)
 EXT = "/Game/__ExternalActors__" + MAP[len("/Game"):]
 
 reg = unreal.AssetRegistryHelpers.get_asset_registry()

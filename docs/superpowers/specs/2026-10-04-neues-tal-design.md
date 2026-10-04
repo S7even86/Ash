@@ -24,7 +24,7 @@ Koordinaten in UE-Metern, Landschaft zentriert auf (0, 0): **+X = Norden, +Y = O
 |---|---|---|---|---|
 | 1 | Dorf (Ostufer, Radius ca. 100 m) | 571 | 321 | flaches Plateau, leicht über Flussniveau |
 | 2 | Holzbrücke am Dorf | 564 | 157 | Ufer beidseitig fest |
-| 3 | Wassermühle (Ostufer) | 350 | 486 | Ufer |
+| 3 | Wassermühle (Ostufer, direkt am Wasser) | 321 | 426 | Ufer, ca. 15 m vom Flusslauf |
 | 4 | Felder West + Windmühle | 339 | −89 | flach (< 8°) |
 | 5 | Felder Süd + Hof | −400 | 107 | flach (< 8°) |
 | 6 | Banditenlager | −521 | −600 | Anhöhe ca. +20 m, Waldrand, vom Dorf verdeckt |
