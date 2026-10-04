@@ -20,7 +20,9 @@ ESRPG_DT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Att
 # Handtest 04.10. („Stufe 1 ohne Rüstung zu hart“, „bekomme sie nicht tot“): Nahkämpfer 30 -> ca. 18 je Treffer (Spieler 100
 # Leben = 6 Treffer), Anführer 40 -> ca. 25; Leben 120 -> 90 (4 Schwerthiebe des Spielers à ca. 23), Bogen 70, Anführer 250 -> 180
 ROWS = {"Ash_Bandit": {"MaxHealth": 90, "Damage": 0}, "Ash_BanditArcher": {"MaxHealth": 70, "Damage": 5},
-        "Ash_BanditLeader": {"MaxHealth": 180, "Damage": 7}}
+        "Ash_BanditLeader": {"MaxHealth": 180, "Damage": 7},
+        # Übungs-Angreifer auf L_AshTests (Handtest 04.10.: b5/t1–t4 allein nicht testbar): Schwert 18 + Grundschaden -14 = ca. 4
+        "Ash_BanditTraining": {"MaxHealth": 5000, "Damage": -14}}
 
 dt = unreal.load_asset(DT)
 if not dt:
