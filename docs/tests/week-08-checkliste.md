@@ -70,3 +70,19 @@ Auf dem Testboden stehen Kampf_Bandit_A/B/C (Nahkämpfer, Krieger), Kampf_Bandit
 - [ ] **g7** Unter 25 % Leben flieht der Bandit und greift nicht mehr an
 - [ ] **g8** Bogenschütze hält Abstand und trifft (allein beobachtet traf er selten – Zielen prüfen)
 - [ ] **g9** Härte: Nahkämpfer (ca. 30 je Treffer) und Anführer (ca. 40) töten einen Spieler in 2–3 s Dauerkombo – fordernd-fair?
+
+## Handtest 04.10. (Seite „Ash Testlauf Offen“ https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih)
+Geht: k1, k3, k4, k6, a1, a2, b6, b7, l1, l3, l4, l5, s1, s2, g2, g4, ws1, ws3–ws6, o4, lf2–lf4. Nicht getestet: k2, k8, b2–b4, g8.
+- **k7/k1** Rolle etwas länger auslaufen lassen (Figur steht zu ruckartig wieder), „etwas, aber nicht viel“.
+- **k5** „Delay kürzer, damit man besser ausweichen kann“ – zusammen mit g5: Rolle soll früher aus dem eigenen Angriff heraus gehen.
+- **l2** Mit Lock-on rollt man seitlich geradeaus statt im Bogen um das Ziel.
+- **l4** Lebensbalken am Ziel ist schwarz.
+- **i1** Ich-Sicht im Kampf: man sieht ab und an in Oberkörper/Hände, Zielen im Nahkampf schwer → laut Testpunkt: im Kampf automatisch Schulter-Sicht.
+- **b1** gegen Banditen geblockt, trotzdem gestorben (vermutlich Treffer von der Seite/hinten durch das Verteilen + Ausdauer leer – prüfen).
+- **b5, t1–t4** allein nicht testbar → Übungs-Angreifer nötig.
+- **g1/g3** Banditen stecken etwas im Boden (sollen sich dem Untergrund anpassen); Schrittweite passt nicht zur Laufgeschwindigkeit (Rutschen).
+- **g5/g6** Ausweichen kaum möglich: Angriffs-Animation kommt zu schnell, Schaden sofort (alle Banditen).
+- **g7/g9** Banditen kaum zu töten, Stufe 1 ohne Rüstung zu hart → Flucht nicht testbar.
+- **ws2** Nieselregen nicht erkennbar, weil die Tropfen auf dem Bildschirm gleich bleiben.
+- **ws7** Statt Wasserkronen nur Ringe wie bei einem Steinwurf ins Wasser; es regnet unter dem Dach.
+
