@@ -30,11 +30,12 @@ MAE = "/Game/Vendor/MAEOakForest/Meshes/Environments/"
 MGE = "/Game/Vendor/MedievalGameEnvironment/"
 
 # Name: (Mesh, Kollision, Ausblenden ab m, Skalierung von/bis, an Hang ausrichten)
+# Skalierung auf echte Größe (04.10.): Nieswurz_b-Mesh ist 2,3 m breit (sah tropisch aus), Farn 2,7 m breit/1,65 m hoch
 KINDS = {
-    "Farn_a": (MAE + "GroundPlants/Male_Fern/SM_Male_Fern_a", False, 60, (0.8, 1.3), True),
-    "Farn_b": (MAE + "GroundPlants/Male_Fern/SM_Male_Fern_b", False, 60, (0.8, 1.3), True),
-    "Nieswurz_a": (MAE + "GroundPlants/Green_Hellebore/SM_Green_Hellebore_a", False, 45, (0.8, 1.2), True),
-    "Nieswurz_b": (MAE + "GroundPlants/Green_Hellebore/SM_Green_Hellebore_b", False, 45, (0.8, 1.2), True),
+    "Farn_a": (MAE + "GroundPlants/Male_Fern/SM_Male_Fern_a", False, 60, (0.45, 0.75), True),
+    "Farn_b": (MAE + "GroundPlants/Male_Fern/SM_Male_Fern_b", False, 60, (0.45, 0.75), True),
+    "Nieswurz_a": (MAE + "GroundPlants/Green_Hellebore/SM_Green_Hellebore_a", False, 45, (0.55, 0.85), True),
+    "Nieswurz_b": (MAE + "GroundPlants/Green_Hellebore/SM_Green_Hellebore_b", False, 45, (0.22, 0.32), True),
     "Wegerich_a": (MAE + "GroundPlants/Common_Plantago/SM_Common_Plantago_a", False, 35, (0.8, 1.3), True),
     "Wegerich_b": (MAE + "GroundPlants/Common_Plantago/SM_Common_Plantago_b", False, 35, (0.8, 1.3), True),
     "Wegerich_c": (MAE + "GroundPlants/Common_Plantago/SM_Common_Plantago_c", False, 35, (0.8, 1.3), True),

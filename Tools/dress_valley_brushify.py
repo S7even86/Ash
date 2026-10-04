@@ -265,6 +265,24 @@ while groups < int(700 * k) and tries < 200000:
     groups += 1
     for _ in range(rnd.randint(2, 6)):
         put(rnd.choice(SIZE), x + rnd.uniform(-4, 4), y + rnd.uniform(-4, 4), rnd.uniform(0.7, 1.3), 30, 0.3, 0.1)
+# Waldrand-Saum (wie in der Demo: dichte Büsche am Übergang Wald -> Wiese) und Büsche am Fuß der Findlinge
+done, tries = 0, 0
+while done < int(3500 * k) and tries < 300000:
+    tries += 1
+    x, y = rnd.uniform(*PLAY[:2]), rnd.uniform(*PLAY[2:])
+    if not (0.92 < forest_q(x, y) < 1.12) or not free(x, y, 15, 1.5):
+        continue
+    for _ in range(rnd.randint(1, 3)):
+        if put(rnd.choice(SIZE), x + rnd.uniform(-2.5, 2.5), y + rnd.uniform(-2.5, 2.5), rnd.uniform(0.8, 1.5), 35, 0.3, 0.1):
+            done += 1
+for a in eas.get_all_level_actors():
+    if str(a.get_folder_path()) == "Ash/Natur/Findlinge":
+        l = a.get_actor_location()
+        o, e = a.get_actor_bounds(False)
+        rad = max(e.x, e.y) / M
+        for _ in range(rnd.randint(2, 5) if not PROBE else 1):
+            ang = rnd.uniform(0, 2 * math.pi)
+            put(rnd.choice(SIZE), l.x / M + (rad + 0.5) * math.cos(ang), l.y / M + (rad + 0.5) * math.sin(ang), rnd.uniform(0.8, 1.4), 35, 0.3, 0.1)
 for n, ts in out.items():
     if ts:
         unreal.InstancedFoliageActor.add_instances(world, fts[n], ts)

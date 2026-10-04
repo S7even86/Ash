@@ -3,6 +3,7 @@
 2. Stein-Fels nahe dem Spieler: 3 Treffer à 40 (HitMine wie ein Spitzhacken-Schlag, Haltbarkeit 120) -> Beute erscheint
    (neue Actors im Umkreis 4 m) und der Fels ist abgebaut (DestructedStage4).
 3. Je Sammel-Art die nächste Instanz anfassen (Interact wie die Annäherung) -> Sammel-Actor erscheint.
+4. Großen Busch einsammeln (ESRPG Collect wie der E-Druck): Stöcke (Ash_Stick) im Inventar, Busch wird zum mittleren Busch.
 Aufruf: Tools/run_check.sh Tools/check_valley_resources.py ASH-RESCHECK   (L_AshValley offen, kein Play)"""
 import unreal
 
@@ -125,13 +126,38 @@ def touch_plants():
         print(f"{TAG} {k} angefasst ({best[0] / 100:.0f} m): Sammel-Actors {before} -> {after}")
         if after != before + 1:
             err(f"{k}: Anfassen ergab keinen Sammel-Actor")
+        if k == "Busch groß":
+            st["bush"] = min(unreal.GameplayStatics.get_all_actors_of_class(w, harvest), key=lambda a: a.get_distance_to(player()))
         if k.startswith("Busch"):
             row = unreal.get_default_object(harvest).get_editor_property("LootHandle").row_name
             if str(row) != "Ash_Bush":
                 err(f"{k}: Beute {row}, erwartet Ash_Bush (Stöcke)")
 
 
-STEPS = [(8.0, census), (9.0, hit_rock), (9.5, hit_ores), (12.0, check_rock), (12.5, check_ores), (13.0, touch_plants), (14.0, None)]
+def items_text():
+    inv = player().get_controller().call_method("GetInventoryContainer_BPI")
+    return " ".join(str(i) for i in inv.call_method("GetItemList"))
+
+
+def collect_bush():
+    st["inv_before"] = items_text().count("Ash_Stick")
+    st["bush"].call_method("Collect", (player().get_controller(),))
+
+
+def check_bush():
+    b = st["bush"]
+    after = items_text()
+    meshes = [c.get_editor_property("static_mesh").get_name() for c in b.get_components_by_class(unreal.StaticMeshComponent)
+              if c.get_editor_property("static_mesh")]
+    print(f"{TAG} Busch gesammelt: Stöcke-Einträge im Inventar {st['inv_before']} -> {after.count('Ash_Stick')}, "
+          f"Fasern {'ja' if 'Component_Fiber' in after else 'nein'}, Busch-Mesh jetzt {meshes}")
+    if after.count("Ash_Stick") <= st["inv_before"]:
+        err(f"Busch: keine Stöcke im Inventar ({after[:300]})")
+    if not any("Medium" in m for m in meshes):
+        err(f"Busch: nach dem Sammeln nicht zum mittleren Busch geschrumpft ({meshes})")
+
+
+STEPS = [(8.0, census), (9.0, hit_rock), (9.5, hit_ores), (12.0, check_rock), (12.5, check_ores), (13.0, touch_plants), (14.0, collect_bush), (15.5, check_bush), (16.0, None)]
 
 
 def tick(dt):
