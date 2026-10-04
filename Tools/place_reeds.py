@@ -27,7 +27,9 @@ KEEP_OUT = [(564, 157, 22), (-593, -371, 18), (321, 426, 28)]       # Brücke, S
 ROAD_PTS = [(r["width"], p[0], p[1]) for r in json.load(open("G:/Game/Ash/Saved/Valley/roads.json")).values() for p in r["points"]]
 actors = eas.get_all_level_actors()
 # Spur nur gegen das Gelände: Wasser (Fluss, Teich) und Foliage werden ignoriert
-IGNORE = [a for a in actors if a.get_class().get_name() in ("WaterBodyRiver", "InstancedFoliageActor") or a.get_actor_label() == "Ash_Teich"]
+# BP_AshWaterVolume (Wasser-Session, 04.10.): Box "WaterSurface" auf Spiegelhöhe, blockt Visibility im Spiel -> ebenfalls ignorieren
+IGNORE = [a for a in actors if a.get_class().get_name() in ("WaterBodyRiver", "InstancedFoliageActor", "BP_AshWaterVolume_C")
+          or a.get_actor_label() == "Ash_Teich"]
 
 
 def height(x, y):
