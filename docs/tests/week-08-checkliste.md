@@ -86,3 +86,12 @@ Geht: k1, k3, k4, k6, a1, a2, b6, b7, l1, l3, l4, l5, s1, s2, g2, g4, ws1, ws3�
 - **ws2** Nieselregen nicht erkennbar, weil die Tropfen auf dem Bildschirm gleich bleiben.
 - **ws7** Statt Wasserkronen nur Ringe wie bei einem Steinwurf ins Wasser; es regnet unter dem Dach.
 
+
+### Behoben 04.10. abends (Nachtest auf derselben Seite)
+- g5/g6/g7/g9 Banditen fairer (`2b8afda4d`): Ausholen 0,25 → 0,5 s, je Bandit ein Schlag alle ca. 3,5 s (keine Kombos), Schaden 30/40 → ca. 17/25, Leben 120/250 → 90/180, Ansturm 30.
+- g1/g3 Banditen-Füße (`7137b714e`): Ganzkörper-IK der Fantasy-Figur aus, Fuß-Ausrichtung korrigiert – Füße auf dem Boden, Rutschen 50 → 22 cm/s.
+- k7 Rolle etwas länger / weicher aufstehen, i1 automatische Schulter-Sicht im Kampf (`c033637bc`).
+- k5 Rolle aus dem eigenen Schlag ab 0,35 s (`6ba9d6f0f`), l4 Lebensbalken rot als Bildschirm-Element (`bef5f6b6b`), l2 Seitrolle im Bogen um den Gegner (`b96d8de12`).
+- b1–b4, t1/t2/t4: Übungsplatz mit Übungs-Angreifer auf L_AshTests (`ac52dd9b7`).
+- ws2 Bildschirmtropfen je Regenstufe (`a4fa1fd2e`).
+- Offen: ws7 (Regen unter dem Dach, Kreise) – gemeinsam ansehen; Prüfteil „Sicht“ der Banditen-Prüfung unzuverlässig (Handtest g2 ok).
