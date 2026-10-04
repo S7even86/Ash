@@ -60,10 +60,10 @@ def cleanup(src, dst, n_src, n_dst):
     for pkg in assets_in(src):
         outside = [str(r) for r in (ar.get_referencers(pkg, refs_opts) or []) if not str(r).startswith(src + "/")]
         if is_redirector(pkg):
-            if outside:
-                kept.append(pkg)  # Demo-Karten/Showroom im Lager verweisen noch darauf; für die Migration egal
-            else:
-                orphans.append(pkg)
+            # Redirectors NIE hier löschen (04.10.): Ohne Editor-Fenster kennt die Registry die gerade verschobenen Pakete
+            # noch nicht und meldet "keine Verweise" -> gelöschte Redirectors hinterließen tote Pfade (Texturen fehlten).
+            # Erst ResavePackages auf Vendor/<Pack>, dann Alt-Ordner statisch prüfen und Redirectors von Hand entfernen.
+            kept.append(pkg)
             continue
         if outside:
             fail(f"{pkg} liegt noch am alten Ort und wird verwendet von {outside[:3]}")

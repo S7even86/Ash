@@ -1,15 +1,17 @@
 # Prüfung Paket 6 im Tal (L_AshValley): die Spieluhr des Wettermanagers steuert den Himmel (seit 02.10. DVS, BP_AshDVS) und
 # weiter die MGE-Tageszeit (nur noch für die Tag-/Nacht-Geräusche des Tals; ihr Licht ist ausgeblendet).
-# Aufruf: Tools/run_check.sh Tools/check_valley_sky.py ASH-VALLEYCHECK   (Editor offen; lädt das Tal, startet Play)
+# Aufruf: Tools/run_check.sh "Tools/check_valley_sky.py [Karte]" ASH-VALLEYCHECK   (Editor offen; lädt das Tal, startet Play)
+# Karte: Standard das neue Tal; die MGE-Tageszeit wird nur geprüft, wenn die Karte eine hat (alte Karte L_AshValley_MGE).
 # Geprüft wird in jeder Welt (Host und Mitspieler):
 #   - Wettermanager, Himmels-Treiber BP_AshSkyDriver_DVS, DVS-Himmel und MGE BP_TimeOfDay sind da.
 #   - DVS-Uhr und MGE-Uhr folgen der Spieluhr (mittags 12, nachts 0) und laufen nicht selbst.
 #   - DVS: Sonne mittags über dem Horizont, um Mitternacht darunter; Mondlicht nachts.
 #   - Nebel-Wetter erhöht die Nebeldichte (des Nebels, den DVS benutzt) gegenüber klarem Wetter zur selben Uhrzeit.
 # Der Test speichert nichts.
+import sys
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/World/Maps/L_AshValley"
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 DRIVER = "/Game/Ash/Systems/Weather/BP_AshSkyDriver_DVS"
 DVS = "/Game/Vendor/DynamicVolumetricSky/Blueprints/BP_DynamicVolumetricSky"
@@ -59,14 +61,15 @@ def read(w):
     d = one(w, dvs_cls)
     fog = d.get_editor_property("CustomHeightFog")
     lights = {c.get_name(): c.intensity for c in d.get_components_by_class(unreal.DirectionalLightComponent)}
-    return {"mge": tod.get_editor_property("Time"), "dvs": d.get_editor_property("CurrentTime"),
+    return {"mge": tod.get_editor_property("Time") if tod else None, "dvs": d.get_editor_property("CurrentTime"),
             "sun_h": round(d.get_editor_property("SunHeight"), 3), "moon": round(lights.get("Moon", 0.0), 2),
             "fog": round(fog.component.fog_density, 4)}
 
 
 def start(_):
     for i, w in enumerate(worlds()):
-        missing = [n for n, c in (("Wettermanager", mgr_cls), ("BP_AshSkyDriver_DVS", drv_cls), ("DVS-Himmel", dvs_cls), ("BP_TimeOfDay", tod_cls)) if not one(w, c)]
+        missing = [n for n, c in (("Wettermanager", mgr_cls), ("BP_AshSkyDriver_DVS", drv_cls), ("DVS-Himmel", dvs_cls)) if not one(w, c)]
+        print(f"ASH-VALLEYCHECK Welt {i + 1}: MGE-Tageszeit {'da' if one(w, tod_cls) else 'nicht in der Karte (wird nicht geprüft)'}")
         if missing:
             err(f"Welt {i + 1}: es fehlt {missing}")
     if st["errs"]:
@@ -94,10 +97,12 @@ def fog_noon(_):
 def verdict_data(_):
     noon, late, night, foggy = (st["m"][k] for k in ("Mittag", "Mittag +6 s", "Mitternacht", "Mittag im Nebel"))
     for i in range(len(noon)):
-        if abs(noon[i]["mge"] - 12.0) > 0.1 or abs(night[i]["mge"] - 0.0) > 0.1:
+        if noon[i]["mge"] is None:
+            pass
+        elif abs(noon[i]["mge"] - 12.0) > 0.1 or abs(night[i]["mge"] - 0.0) > 0.1:
             err(f"Welt {i + 1}: MGE-Uhr mittags {noon[i]['mge']:.2f}, nachts {night[i]['mge']:.2f}; erwartet 12 und 0")
         # 6 s Spieluhr = +0,06 h (40-Minuten-Tag); liefe MGE zusätzlich selbst (0,0167 h/s), wären es +0,16 h
-        if abs((late[i]["mge"] - noon[i]["mge"]) - 0.06) > 0.02:
+        if noon[i]["mge"] is not None and abs((late[i]["mge"] - noon[i]["mge"]) - 0.06) > 0.02:
             err(f"Welt {i + 1}: MGE-Uhr lief in 6 s von {noon[i]['mge']:.3f} auf {late[i]['mge']:.3f} – erwartet +0,06 h (nur die Spieluhr)")
         if abs(noon[i]["dvs"] - 12.0) > 0.1 or abs(night[i]["dvs"] - 0.0) > 0.1:
             err(f"Welt {i + 1}: DVS-Uhr mittags {noon[i]['dvs']:.2f}, nachts {night[i]['dvs']:.2f}; erwartet 12 und 0")

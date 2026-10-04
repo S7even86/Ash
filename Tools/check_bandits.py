@@ -20,6 +20,7 @@
 # Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
 #   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
 import sys
+import traceback
 import unreal
 
 TAG = "ASH-BANDITCHECK"
@@ -686,7 +687,7 @@ def tick(dt):
     try:
         fn() if fn else les.editor_request_end_play()
     except Exception as e:
-        err(f"Ausnahme: {e}")
+        err(f"Ausnahme: {e} in {fn.__name__ if fn else 'Ende'} – " + " / ".join(l.strip() for l in traceback.format_exc().splitlines()[-4:-1]))
         st["i"] = len(STEPS)
         les.editor_request_end_play()
 

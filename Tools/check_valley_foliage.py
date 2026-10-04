@@ -8,7 +8,7 @@
 #    (prüft check_foliage_resources.py). Speichert nichts.
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_MGE"   # prüft die Foliage der alten MGE-Karte (seit 04.10. Archiv; neues Tal: FT_AshTree_* aus plant_valley_forests.py)
 TAG = "ASH-VFOLCHECK"
 R = "/Game/Ash/Items/Resources/"
 SP = "/Game/Vendor/MedievalGameEnvironment/ThirdParty/PN_interactiveSpruceForest/Meshes/full/high/"

@@ -1,13 +1,13 @@
 """Grundausstattung des neuen Tals (Spec docs/superpowers/specs/2026-10-04-neues-tal-design.md §2/§3):
 Startpunkte am Start (11) mit Blick zum Dorf, Navigation über den Spielbereich, Grenze aus Blocking Volumes, Ash-Spielmodus.
 Mehrfach ausführbar (vorhandene Actors mit gleichem Namen werden ersetzt). Editor offen, neue Karte geladen, kein Play.
-Aufruf: ue_remote.py "G:/Game/Tools/setup_new_valley_basics.py [/Game/Ash/World/Maps/L_AshValley_Neu2]" --project Ash"""
+Aufruf: ue_remote.py "G:/Game/Tools/setup_new_valley_basics.py [/Game/Ash/World/Maps/L_AshValley]" --project Ash"""
 import math
 import sys
 import unreal
 
 TAG = "ASH-NEWVALLEY"
-MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/World/Maps/L_AshValley_Neu2"
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/World/Maps/L_AshValley"
 M = 100.0                                   # Meter -> cm
 START, DORF = (186, 607), (571, 321)        # (X, Y) in m, +X = Norden, +Y = Osten
 PLAY = (-950, 836, -821, 829)               # Spielbereich X min/max, Y min/max in m
@@ -55,7 +55,8 @@ yaw = math.degrees(math.atan2(DORF[1] - START[1], DORF[0] - START[0]))
 for i, side in enumerate((-3, 3), 1):
     x = START[0] + side * math.sin(math.radians(yaw))
     y = START[1] - side * math.cos(math.radians(yaw))
-    replace(f"PlayerStart_Ash_{i}", unreal.PlayerStart, unreal.Vector(x * M, y * M, ground(x, y) + 100), unreal.Rotator(0, 0, yaw), "Ash/Start")
+    ps = replace(f"PlayerStart_Ash_{i}", unreal.PlayerStart, unreal.Vector(x * M, y * M, ground(x, y) + 100), unreal.Rotator(0, 0, yaw), "Ash/Start")
+    ps.set_editor_property("is_spatially_loaded", False)    # beim Spielstart sicher geladen, egal welche Zelle
 print(f"{TAG} Startpunkte gesetzt, Blick {yaw:.0f} Grad zum Dorf")
 
 # Navigation über den Spielbereich (Höhe -30 .. +100 m deckt Talboden, Banditen-Anhöhe und Ruine)

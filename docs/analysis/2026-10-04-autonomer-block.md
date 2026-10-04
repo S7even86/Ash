@@ -1,0 +1,61 @@
+# Autonomer Block 04.10.2026 nachts (S7even nicht am PC)
+
+Auftrag: (1) neues Tal mit allem Offenen bestücken, gruppiert im Outliner, (2) Rest-Import aus dem Lager, (3) Kampfecke auf der Testkarte, (4) offene Liste abarbeiten, was ohne S7even sinnvoll geht. Eigenständig entscheiden, vor allem bei umkehrbaren Änderungen.
+
+## Ergebnis kurz
+- **Neues Tal heißt jetzt `L_AshValley`** (alte MGE-Karte: `Ash/Dev/Maps/L_AshValley_MGE`).
+- **Bestückt** (Outliner-Ordner unter `Ash/…`, je Ort auf-/zuklappbar): siehe Abschnitt „Tal“.
+- **Kampfecke** auf `L_AshTests`, Prüfung `Tools/check_kampfecke.py` PASSED.
+- **Rest-Import**: DarkFantasyPack_01, Dungeon, FantasyBundle, LakeTown, ROG (nur UE5-Mannequin), Barghest.
+- **Wichtiger Befund:** Sechs am 04.10. migrierte Packs haben kaputte Material-Werte (grüne Häuser, graue Feldfrüchte) – Ursache und Lösung unten; **braucht dich (Fab neu hinzufügen)**.
+
+## Tal (Ordner im Outliner)
+| Ordner | Inhalt |
+|---|---|
+| `Ash/Start/{Lager,Ernte,Baeume,Abbau}` | Lagerfeuer + 3 Sitzstämme, Werkbank, Beeren 6, Moos 4, Brennnessel 5, Schafgarbe 5, Eiche 2, Fichte 3, Kupfer 2, Eisen 1, Felsen, Ton |
+| `Ash/System` | DVS-Himmel, SkyDriver, Höhennebel, Nachbearbeitung, Wind, Navigation, Karte/Minikarte (`Ash_Karte_Tal`), Quest-Steuerung (`Ash_LevelUpdater`), Bau-Sperrzone Dorf 220 × 220 m |
+| `Ash/Grenze`, `Ash/Wasser` | 4 Blocking Volumes; WaterZone, Fluss, Teich |
+| `Ash/Banditenlager/{Palisade,Tuerme,Feuer,Zelte,Anfuehrer,Kram,Banditen}` | Brushify-Fort-Wände im Achteck, Tor Richtung Dorf, kaputte Wand als Schleichweg, 2 Türme, 4 Zelte + Anführerzelt mit Truhe/Waffen, Lagerfeuer, Kram, TargetPoints `Bandit_Nah_1..3`, `Bandit_Bogen_1..2`, `Bandit_Anfuehrer` |
+| `Ash/Orte/Dorf/{Platz,Haeuser,Schmiede,Haendler,Licht}` | 10 Häuser (Medieval Houses Vol 2) um den Brunnenplatz, Taverne, Händler, Heiler, Schmiede mit Ofen/Schleifstein, Laternen, Wegweiser, Karren |
+| `Ash/Orte/Bruecke`, `…/Steg` | Holzbrücke am Dorf, Steg am Wildpfad |
+| `Ash/Orte/Wassermuehle` | Mühlrad im Ostufer + Mühlenhaus |
+| `Ash/Orte/Windmuehle_FelderWest` | Windmühle, Weizenfeld mit Zaun |
+| `Ash/Orte/Hof` | Bauernhaus, Heuschober, Heuballen, Karren, Kartoffel- und Kohlfeld mit Zaun |
+| `Ash/Orte/Siedlung` | 4 zerstörte Häuser, Schutt, Mauerreste, Fundort-Marker |
+| `Ash/Orte/Kreaturenlager`, `…/Woelfe_Suedost` | Felsen + Spawn-Marker; Wolf-Spawn-Marker im Südostwald + Ziel Hof |
+| `Ash/Orte/Ruine` | Ruinen-Teile (Modular Lost Ruins Kit), Siegelplatz, Marker Siegel + Wachen |
+
+Werkzeug: `Tools/populate_new_valley.py <abschnitt>` (setzt jeden Ordner neu, ohne den Rest anzufassen).
+
+## Rest-Import (Lager → `Ash/Content/Vendor`)
+| Pack | übernommen | weggelassen |
+|---|---|---|
+| `DarkFantasyPack_01` | Schwerter, Helm, Schilde | Demo-Karte – **Lizenz bitte bestätigen** (vermutlich „Dark Fantasy Equipment Pack“, siehe `docs/reference/lager-lizenzen.md`) |
+| `Dungeon` | Kerker/Krypta-Bauteile, Requisiten | `Levels`, `Character` |
+| `FantasyBundle` | Waffen, Essen, Behälter, Schlüssel, Licht | `Maps`, `Sequences` |
+| `LakeTown` | Bauteile | `Maps` |
+| `ROG_Modular_Armor` | `UE5_Mannequins`, `Common`, `Armor_Cloth` (4,1 GB) | Rest; zwei ROG-Assets (`BP_Character_ROG_Accessories`, `DT_Characters`) melden sich nach dem Laden als geändert – **nicht gespeichert**, verweisen vermutlich auf weggelassene Teile |
+| `QuadrapedCreatures/Barghest` | Barghest | – |
+
+Scan: 0 kaputte Material-Instanzen in den neuen Packs, statische Verweisprüfung sauber. Ganze Packs wurden am Stück verschoben (das Sortieren nach Unterordnern hat bei den sechs früheren Packs die Material-Werte zerstört, siehe `docs/reference/vendor-migrationen.md`).
+
+## Kampfecke (`L_AshTests`, Ordner „Kampfecke“)
+120 m östlich vom Testboden: Weg, 30-m-Plattform, eigene Navigation, 2 Nahkämpfer, 1 Bogenschütze, 1 Anführer **mit KI**, Kisten/Fässer als Deckung, Wegweiser. Startpunkt `Kampfecke_Start` am Weg-Ende. Werkzeug `Tools/place_kampfecke.py`, Prüfung `Tools/check_kampfecke.py`: **PASSED** (Nahkämpfer kommen von 9,4 m auf 1,7 m bzw. 4,3 m heran, Prüf-Banditen bleiben still).
+
+## Offene Liste – erledigt
+- **Spieler erschien im neuen Tal nicht:** `populate_new_valley.py start` hatte beim Neuaufbau von `Ash/Start` auch die beiden Startpunkte gelöscht („NO PLAYERSTART with positive rating“). Behoben: Startpunkte sind beim Aufräumen ausgenommen, neu gesetzt und nicht mehr räumlich geladen. `check_valley_basics` auf `L_AshValley`: **PASSED**.
+- **Fluss im Spiel sichtbar:** Play-Bild an der Dorfbrücke (`Tools/check_river_pie.py`): Fluss da, waldgrün.
+- **Banditen-Prüfung (alle 12 Teile): PASSED.** Im ersten Lauf scheiterten 3 Teile, weil Play auf **1 Spieler** stand (Mitspieler-Fenster fehlte, Zeitwerte wackeln). Mit 2 Spielern alles grün; danach habe ich die Einstellung wieder auf 1 Spieler gestellt. `check_bandits_all.sh` bricht jetzt mit klarer Meldung ab, wenn nicht 2 Spieler eingestellt sind. Die Kampfecke stört die Prüfung nicht.
+- **Alte Prüfungen angepasst:** `check_valley_foliage.py` und `check_foliage_resources.py` prüfen die alte Karte `L_AshValley_MGE` (dort liegen die alten Fichten). `check_valley_sky.py` nimmt eine Karte als Argument; die MGE-Tageszeit wird nur geprüft, wenn die Karte eine hat. Im neuen Tal: **PASSED** (DVS-Uhr folgt der Spieluhr, Sonne/Mond, Nebel-Wetter).
+- **Brushify-Landschaft kann Wetter** (Schnee/Regen-Funktion in `M_Landscape`). `M_Grass_Master` bewusst nicht: Danach ließ sich das Gras nicht mehr kompilieren → aus der Sicherung zurückgespielt.
+- **Bildrate:** im Westwald 31 fps mit 2 Play-Fenstern im Editor (langsamstes Bild 38 ms) – unkritisch für den Slice; im echten Spiel mit einem Fenster mehr.
+
+## Braucht dich
+1. **Sechs Packs mit kaputten Material-Werten** (Brushify, Medieval Houses Vol 2, UltimateFarming, Watermills, Windmills, Modular_MedievalTown_WI): im Lager per Fab neu hinzufügen, dann migriere ich jedes Pack am Stück.
+2. **Fichten wirken orange-braun** (auch im Spiel, Eichen sind grün). Texturen und Wetterwerte sind in Ordnung; verdächtig ist der Hersteller-Farbton `Leaf Tint` (0,82 / 0,59 / 1,0) der MGE-Fichten. Möglichkeiten: Farbton in einer eigenen Material-Kopie anpassen, oder andere Nadelbäume. Ich ändere keine Hersteller-Materialien ohne dich.
+3. **Teichrand Nordost** anheben (wolltest du selbst machen).
+4. **DarkFantasy-Lizenz** bestätigen.
+5. **Acker/Feldweg-Schichten** für die Landschaft: noch offen (Brushify `Mud` dient vorerst als Feldweg).
+6. **Ansehen und anpassen:** die Platzierungen im Tal sind eine erste Anordnung; die Ordner lassen sich einzeln neu setzen (`Tools/populate_new_valley.py <abschnitt>`).
+7. **Tag-/Nacht-Geräusche:** Das neue Tal hat keine MGE-Tageszeit mehr, dadurch fehlen die Tag-/Nacht-Geräusche der alten Karte – gehört zu „Funktionen später“.
+8. **Push:** alles ist nur lokal committet.
