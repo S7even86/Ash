@@ -5,6 +5,8 @@
 #   becken   – im Becken schwimmt die Figur, unter Wasser sinkt die Luft, außerhalb schwimmt sie nicht mehr
 #   trinken  – watend am Becken: E (kurz) -> Durst +25; schwimmend -> nichts; zweites Trinken erst nach 2 s
 #   krug     – E halten füllt genau einen leeren Krug; Trinken aus dem Wasserkrug gibt den leeren Krug zurück
+#   benutzen – Gegenstand benutzen läuft weiter über die Überschreibung ItemUsed_Server (Host und Mitspieler): Wasserkrug ->
+#              Durst steigt, Krug verbraucht, leerer Krug zurück; Fleisch -> Hunger steigt, verbraucht, kein Krug
 #   trinken_koop – Mitspieler trinkt: sein Durst steigt auf dem Server und in seinem Fenster, der des Hosts nicht
 #   tal_naht – Tal, Teststrecke am Fluss: längs durch alle Abschnitte bleibt die Figur im Schwimm-Modus (oben und getaucht)
 #   tal_ufer – Tal: vom Ufer ins Wasser laufen, Wassertiefe beim Umschalten auf Schwimmen 0,6–1,2 m
@@ -574,7 +576,60 @@ def koop_check():
         err(f"Koop: Fenster des Mitspielers zeigt {ct}, Server {k1[1]:.1f}")
 
 
+def use_item(ch, item):
+    found = wcomp(ch).call_method("DebugPrepareUse", (item,))
+    if not found:
+        raise RuntimeError(f"{item} nicht im Inventar")
+    return ch.call_method("ItemUsed_Server")
+
+
+def benutzen_start():
+    w = worlds()[0]
+    own = host()
+    others = [p for p in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Character)
+              if p != own and isinstance(p.get_controller(), unreal.PlayerController)]
+    if not others:
+        raise RuntimeError("kein Mitspieler")
+    st["m"]["mate"] = others[0]
+    for ch in (own, others[0]):
+        set_thirst(ch, 20.0)
+        ch.call_method("ChangeHunger", (20.0 - ch.get_editor_property("Hunger"), False))
+        wcomp(ch).call_method("DebugGiveItem", ("Usable_WaterJar", 1))
+        wcomp(ch).call_method("DebugGiveItem", ("Usable_CookedMeat", 1))
+
+
+def benutzen_use():
+    for name, ch in (("Host", host()), ("Mitspieler", st["m"]["mate"])):
+        before = (ch.get_editor_property("Thirst"), ch.get_editor_property("Hunger"), count(ch, "Usable_WaterJar"), count(ch, "Component_Jar"), count(ch, "Usable_CookedMeat"))
+        r1 = use_item(ch, "Usable_WaterJar")
+        r2 = use_item(ch, "Usable_CookedMeat")
+        st["m"]["use_" + name] = (before, r1, r2)
+
+
+def benutzen_check():
+    for name, ch in (("Host", host()), ("Mitspieler", st["m"]["mate"])):
+        before, r1, r2 = st["m"]["use_" + name]
+        after = (ch.get_editor_property("Thirst"), ch.get_editor_property("Hunger"), count(ch, "Usable_WaterJar"), count(ch, "Component_Jar"), count(ch, "Usable_CookedMeat"))
+        print(f"{TAG} Benutzen {name}: Rückgabe {r1}/{r2}; Durst {before[0]:.1f} -> {after[0]:.1f}, Hunger {before[1]:.1f} -> {after[1]:.1f}, "
+              f"Wasserkrug {before[2]} -> {after[2]}, leerer Krug {before[3]} -> {after[3]}, Fleisch {before[4]} -> {after[4]}")
+        if not (r1 and r2):
+            err(f"{name}: ItemUsed_Server meldet Fehlschlag ({r1}/{r2})")
+        if not after[0] > before[0] + 5.0:
+            err(f"{name}: Durst steigt nach dem Wasserkrug nicht")
+        if not after[1] > before[1] + 5.0:
+            err(f"{name}: Hunger steigt nach dem Fleisch nicht")
+        if after[2] != before[2] - 1 or after[4] != before[4] - 1:
+            err(f"{name}: Gegenstand nicht verbraucht")
+        if after[3] != before[3] + 1:
+            err(f"{name}: leerer Krug {before[3]} -> {after[3]}, erwartet genau +1 (nur vom Wasserkrug)")
+    ws = worlds()
+    cl = unreal.GameplayStatics.get_player_controller(ws[1], 0).get_controlled_pawn() if len(ws) > 1 else None
+    if cl is None or abs(cl.get_editor_property("Thirst") - st["m"]["mate"].get_editor_property("Thirst")) > 1.5:
+        err("Fenster des Mitspielers zeigt seinen Durst nicht wie der Server")
+
+
 PARTS = {
+    "benutzen": [(12.0, benutzen_start), (14.0, benutzen_use), (24.0, benutzen_check), (25.0, None)],
     "trinken": [(12.0, trinken_start), (15.0, trinken_tap), (15.5, trinken_check), (16.0, trinken_cooldown), (16.5, trinken_deep),
                 (19.5, trinken_swim_tap), (20.5, trinken_swim_check), (21.0, None)],
     "krug": [(12.0, krug_start), (15.0, krug_press), (15.8, krug_release), (16.5, krug_check), (17.5, krug_back), (18.0, None)],

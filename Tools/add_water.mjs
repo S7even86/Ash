@@ -198,6 +198,21 @@ async function ensureFn(bp, name, params) {
         (bind jar ${MAKE('"Component_Jar"')})
         (Container|Items|TryAddItemsorDrop :self (Class|BPCharacterPlayer|GetInventoryContainer :self ch) :Items (Utilities|Array|MakeArray jar)))
       (:CastFailed))))`);
+  await writeFn(ACWATER, "DebugPrepareUse", [["ItemID", "name"], ["bFound", "bool", "out"]], `(fn DebugPrepareUse (ItemID)
+  ; nur für Prüfungen (Server): ersten passenden Gegenstand im Inventar als „wird benutzt“ merken (Behälter + Platz), so wie
+  ; ESRPG es vor ItemUsed_Server tut. Die Prüfung ruft danach ItemUsed_Server an der Figur.
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
+      (for i (range 80)
+        (bind item (Container|Items|GetItem inv i))
+        (if (and (ItemsLibrary|State|ItemIsValid item) (== (ItemsLibrary|Property|GetItemID item) ItemID))
+          (Class|BPCharacterPlayer|SetInteractionItemContainer :self ch :InteractionItemContainer inv)
+          (Class|BPCharacterPlayer|SetInteractionItemSlot :self ch :InteractionItemSlot i)
+          (return true)))
+      (return false))
+    (:CastFailed
+      (return false))))`);
   await compile(ACWATER);
 }
 
