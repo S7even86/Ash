@@ -21,9 +21,8 @@ LOOT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLis
 MAE = "/Game/Vendor/MAEOakForest/Meshes/Environments/"
 OAK_STUMP = MAE + "Logs/SM_Oak_Log_b"
 # Name, Modell, Stumpf, Beute (Zeilen-Präfix in DT_LootLists), Haltbarkeit. S7even 04.10.: "unterschiedliche Bäume als Ressourcen-BP"
-TREES = [("Pine_01", B + "Pine/S_Pine_01", STUMP, "Ash_Tree_Spruce", 100.0), ("Pine_02", B + "Pine/S_Pine_02", STUMP, "Ash_Tree_Spruce", 100.0),
-         ("Pine_03", B + "Pine/S_Pine_03", STUMP, "Ash_Tree_Spruce", 100.0), ("Fir_01", B + "Spruce/S_Spruce_01", STUMP, "Ash_Tree_Spruce", 100.0),
-         ("Fir_02", B + "Spruce/S_Spruce_02", STUMP, "Ash_Tree_Spruce", 100.0), ("Fir_03", B + "Spruce/S_Spruce_03", STUMP, "Ash_Tree_Spruce", 100.0)]
+# Brushify-Kiefer/-Fichte am 04.10. ausgemustert (aus der Nähe flache, eckige Nadelplatten) – Assets gelöscht
+TREES = []
 TREES += [(f"Oak_{v}", MAE + f"Trees/SM_Oak_Tree_{v}", OAK_STUMP, "Ash_Tree_Oak", 150.0) for v in "bcdef"]
 EB = "/Game/Vendor/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_"    # Quixel European Beech (Lager, 04.10. migriert)
 TREES += [(f"Beech_0{i}", EB + m, OAK_STUMP, "Ash_Tree_Oak", 150.0) for i, m in ((1, "Forest_01"), (2, "Forest_04"), (3, "Forest_07"), (4, "Field_01"))]

@@ -14,7 +14,7 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
     raise RuntimeError(f"{TAG}: Tal nicht offen")
 R = "/Game/Ash/Items/Resources/"
 # alle Baumarten im Tal: je Tausch-Bauteil BP_AshInstanced_<X> muss der Axthieb einen BP_AshTree_<X> mit dem Modell der Instanz liefern
-NAMES = ["Oak", "Oak_b", "Oak_c", "Oak_d", "Oak_e", "Oak_f", "Spruce", "Pine_01", "Pine_02", "Pine_03", "Fir_01", "Fir_02", "Fir_03",
+NAMES = ["Oak", "Oak_b", "Oak_c", "Oak_d", "Oak_e", "Oak_f", "Spruce", "Spruce_02", "Spruce_03",
          "Beech_01", "Beech_02", "Beech_03", "Beech_04"]
 KINDS = [(n, R + f"BP_AshInstanced_{n}", R + f"BP_AshTree_{n}", None) for n in NAMES
          if unreal.EditorAssetLibrary.does_asset_exist(R + f"BP_AshInstanced_{n}")]

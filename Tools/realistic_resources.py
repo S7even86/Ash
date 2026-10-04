@@ -81,7 +81,7 @@ for n in ("BP_AshMine_Stone_01", "BP_AshMine_Stone_02"):
     set_cdo(unreal.load_asset(f"{RES}/{n}"), NO_STAGES)
 clay_bp = child_bp("BP_AshCollectable_Clay", ESRPG + "Collectable/BP_Collectable_Clay")
 set_cdo(clay_bp, {"DefaultMesh": clay})
-berry = unreal.load_asset("/Game/Vendor/PN_WildBerries/Meshes/Blackberry/Blackberry_04")
+berry = unreal.load_asset("/Game/Vendor/PN_WildBerries/Meshes/Blackberry/Blackberry_08")   # voller Busch (04 war ein 1-m-Trieb)
 set_cdo(unreal.load_asset(f"{RES}/BP_AshCollectable_Berry"), {"DefaultMesh": berry, "CollectedMesh": None})
 ft = unreal.load_asset(f"{RES}/FT_AshCollectable_Berry")
 ft.modify()

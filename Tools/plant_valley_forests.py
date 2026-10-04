@@ -1,6 +1,6 @@
 """Wälder im neuen Tal (Spec 2026-10-04-neues-tal-design.md, Lageplan v2): Westwald (Wildnis), Südostwald (Wölfe), Nordostwald.
 Malt nur fällbare Ernte-Bäume (S7even 04.10.: "alle Bäume fällen", "unterschiedliche Bäume als Ressourcen-BP"): MAE-Eichen a–f,
-MGE-Fichte (grün), Brushify-Kiefern/-Fichten (Tools/add_brushify_trees.py), Buchen falls angelegt – je Wald eine eigene Mischung.
+MGE-Fichte (grün), MGE-Fichten 01–03 (grün), Buchen (Tools/add_brushify_trees.py) – je Wald eine eigene Mischung.
 InstancedFoliageActor.add_instances (landet in den Foliage-Speichern der WP-Zellen). Spart Orte, Wege (roads.json), Fluss und
 steile Hänge aus. Mehrfach ausführbar: entfernt vorher die Instanzen der schon gepflanzten Typen (Start-Bäume sind Blueprints).
 Aufruf: ue_remote.py "G:/Game/Tools/plant_valley_forests.py" --project Ash --timeout 60   (L_AshValley offen, kein Play)"""
@@ -18,10 +18,10 @@ if not world.get_path_name().startswith(MAP + "."):
 RES = "/Game/Ash/Items/Resources/FT_AshTree_"
 # Art: (Foliage-Typen, Skalierung von/bis) – Brushify-Nadelbäume sind klein (6–13 m) und werden größer gesetzt
 SPECIES = {"Eiche": (["Oak", "Oak_b", "Oak_c", "Oak_d", "Oak_e", "Oak_f"], (0.75, 1.1)),
-           "Fichte": (["Spruce"], (0.85, 1.2)),
-           "Kiefer": (["Pine_01", "Pine_02", "Pine_03"], (1.6, 2.2)),
-           "Tanne": (["Fir_01", "Fir_02", "Fir_03"], (1.7, 2.4)),
+           "Fichte": (["Spruce", "SpruceValley_02", "SpruceValley_03"], (0.85, 1.25)),
            "Buche": (["Beech_01", "Beech_02", "Beech_03", "Beech_04"], (0.85, 1.15))}
+# Ausgemustert 04.10. (S7even: "wie schlecht die Models aussehen" – flache, eckige Nadelplatten aus der Nähe): Brushify-Kiefer/-Fichte
+RETIRED = ["Pine_01", "Pine_02", "Pine_03", "Fir_01", "Fir_02", "Fir_03"]
 FTS = {}
 for art, (names, sc) in list(SPECIES.items()):
     have = [unreal.load_asset(RES + n) for n in names if unreal.EditorAssetLibrary.does_asset_exist(RES + n)]
@@ -72,10 +72,10 @@ def ok_spot(x, y):
 
 
 # Mischungen (Anteile) je Wald / Wiese
-MIX = {"Westwald": {"Eiche": 3, "Fichte": 2, "Kiefer": 3, "Tanne": 2, "Buche": 2},
-       "Suedostwald": {"Eiche": 5, "Buche": 3, "Fichte": 1, "Tanne": 1},
-       "Nordostwald": {"Kiefer": 3, "Tanne": 3, "Fichte": 2, "Eiche": 1},
-       "Wiese": {"Eiche": 6, "Buche": 2, "Kiefer": 2}}
+MIX = {"Westwald": {"Eiche": 4, "Fichte": 4, "Buche": 3},
+       "Suedostwald": {"Eiche": 5, "Buche": 4, "Fichte": 1},
+       "Nordostwald": {"Fichte": 7, "Eiche": 1, "Buche": 1},
+       "Wiese": {"Eiche": 7, "Buche": 3}}
 def pick(mix):
     mix = {k: v for k, v in mix.items() if k in FTS}
     r = rnd.uniform(0, sum(mix.values()))
@@ -90,6 +90,9 @@ try:
     placed_before = set(json.load(open(DONE)))
 except Exception:
     placed_before = {"Oak", "Spruce"}
+for n in RETIRED:                     # Instanzen ausgemusterter Arten entfernen (nur wenn sie gepflanzt waren)
+    if n in placed_before and unreal.EditorAssetLibrary.does_asset_exist(RES + n):
+        unreal.InstancedFoliageActor.remove_all_instances(world, unreal.load_asset(RES + n))
 for art, (fts, _) in FTS.items():
     for ft in fts:
         if ft.get_name().replace("FT_AshTree_", "") in placed_before:   # nie auf Typen ohne Instanzen (Absturz 04.10.)
