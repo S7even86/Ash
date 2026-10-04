@@ -147,6 +147,9 @@ await writeFn(LO, "UpdateBarsLocal", [], `(fn UpdateBarsLocal ()
       (bind recent (and known (< (- now (Utilities|Array|Get(acopy) ${V("HitTimes")} safe)) ${T("TargetBarSeconds")})))
       (bind vis (and (Class|BPCharacterBase|GetIsAlive :self c) (or (== c ${V("LockedTarget")}) (or dropped recent))))
       (Rendering|SetVisibility :self (Class|BPCharacterBase|GetStateWidget :self c) :bNewVisibility vis :bPropagateToChildren true)
+      ; Handtest 04.10. (l4: Balken schwarz): ESRPG zeichnet ihn als unbeleuchtete Fläche in der Welt – die Belichtung
+      ; (heller DVS-Tag) macht sie fast schwarz. Als Bildschirm-Element gilt keine Belichtung, Größe bleibt lesbar.
+      (UserInterface|SetWidgetSpace :self (Class|BPCharacterBase|GetStateWidget :self c) :NewSpace "Screen")
       (if known
         ; erst die Trefferzeit, dann das Leben merken: "dropped" ist ein reiner Knoten und wird je Verwendung neu berechnet
         (Utilities|Array|SetArrayElem ${V("HitTimes")} safe (select dropped now (Utilities|Array|Get(acopy) ${V("HitTimes")} safe)))

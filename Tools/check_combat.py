@@ -382,7 +382,10 @@ def l_far():
 
 def l_hitbar():
     b = dummy(worlds()[0], "Kampf_Puppe_B")
-    print(f"{TAG} Lock-on: B getroffen, Balken {bar(b)}")
+    sp = b.get_editor_property("StateWidget").get_editor_property("space")
+    print(f"{TAG} Lock-on: B getroffen, Balken {bar(b)}, Darstellung {sp}")
+    if sp != unreal.WidgetSpace.SCREEN:   # Handtest 04.10. l4: als Welt-Fläche macht die Belichtung den Balken schwarz
+        err(f"Lebensbalken wird in der Welt gezeichnet ({sp}) – erwartet Bildschirm")
     if not bar(b):
         err("getroffener Gegner zeigt keinen Lebensbalken")
 
