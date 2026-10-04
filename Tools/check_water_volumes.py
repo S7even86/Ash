@@ -44,6 +44,25 @@ for b in bps:
         err(f"{label}: Fläche {b.get_actor_location().z - top:+.0f} cm zur Oberkante des Volumes")
 for rest in sorted(pvs):
     err(f"{rest}: Physics Volume ohne Blueprint")
+# Teich: das Wasser-Blueprint liegt auf der Höhe der sichtbaren Teichfläche (Ash_Teich, Actor-Höhe = Fläche)
+pond_vis = next((a for a in acts if a.get_actor_label() == "Ash_Teich"), None)
+pond_bp = next((b for b in bps if b.get_actor_label() == "AshWater_Teich"), None)
+if pond_vis is not None:
+    if pond_bp is None:
+        err("Ash_Teich ohne AshWater_Teich")
+    elif abs(pond_bp.get_actor_location().z - pond_vis.get_actor_location().z) > 2.0:
+        err(f"AshWater_Teich liegt {pond_bp.get_actor_location().z - pond_vis.get_actor_location().z:+.0f} cm zur sichtbaren Teichfläche")
+# Unterwasser-Optik: im Tal hat jedes Paar ein PostProcessVolume <Label>_PP an derselben Stelle (Testbecken: ohne)
+pps = {a.get_actor_label(): a for a in acts if isinstance(a, unreal.PostProcessVolume) and a.get_actor_label().startswith("AshWater_")}
+if pps or "L_AshValley" in MAP:
+    for pv in all_pvs:
+        pp = pps.pop(pv.get_actor_label()[:-3] + "_PP", None)
+        if pp is None:
+            err(f"{pv.get_actor_label()[:-3]}: kein PostProcessVolume _PP")
+        elif (pp.get_actor_location() - pv.get_actor_location()).length() > 5.0 or (pp.get_actor_scale3d() - pv.get_actor_scale3d()).length() > 0.01:
+            err(f"{pp.get_actor_label()}: liegt nicht deckungsgleich auf dem Physics Volume")
+    for rest in sorted(pps):
+        err(f"{rest}: PostProcessVolume ohne Physics Volume")
 for pv in all_pvs:
     if not pv.get_editor_property("water_volume"):
         err(f"{pv.get_actor_label()}: Water Volume aus")

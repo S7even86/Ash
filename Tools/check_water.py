@@ -6,6 +6,8 @@
 #   tal_naht – Tal, Teststrecke am Fluss: längs durch alle Abschnitte bleibt die Figur im Schwimm-Modus (oben und getaucht)
 #   tal_ufer – Tal: vom Ufer ins Wasser laufen, Wassertiefe beim Umschalten auf Schwimmen 0,6–1,2 m
 #   tal_koop – Tal: Mitspieler schwimmt, Server und sein Fenster sehen denselben Modus
+#   tal_fluss – Tal: an fünf Stellen über die ganze Flusslänge schwimmt die Figur
+#   tal_teich – Tal: Teich hat Wasser (Fläche vom Typ Water); Schwimmen nur, wo er tiefer als 1,3 m ist (04.10.: 0,5 m = Waten)
 # Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), alle anderen auf L_AshTests.
 # Speichert nichts.
 import sys
@@ -274,7 +276,99 @@ def koop_eval():
         err("Koop: Host schwimmt nicht")
 
 
+def fluss_goto(frac):
+    def f():
+        sp = river_spline()
+        p = sp.get_location_at_distance_along_spline(sp.get_spline_length() * frac, W)
+        host().set_actor_location(unreal.Vector(p.x, p.y, p.z + 150.0), False, True)
+    return f
+
+
+def fluss_check(frac):
+    def f():
+        m = mode(host())
+        st["m"].setdefault("fluss", []).append((frac, "SWIMMING" in m))
+        if "SWIMMING" not in m:
+            err(f"Fluss bei {frac * 100:.0f} % der Länge: Figur schwimmt nicht (Modus {m})")
+    return f
+
+
+def fluss_eval():
+    print(f"{TAG} Fluss, Stellen (Anteil der Länge, schwimmt): {st['m'].get('fluss')}")
+
+
+def pond_actor():
+    cls = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume").generated_class()
+    ponds = [a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls) if str(a.get_editor_property("WaterType")) == "Teich"]
+    if not ponds:
+        raise RuntimeError("kein BP_AshWaterVolume mit WaterType Teich")
+    return ponds[0]
+
+
+def water_above(x, y, z_from, z_to):
+    """Wasserfläche (Objekttyp Water, wie ESRPG CheckSwimming) senkrecht zwischen z_from und z_to? -> (Höhe, Actor) oder None"""
+    hit = unreal.SystemLibrary.line_trace_single_for_objects(worlds()[0], unreal.Vector(x, y, z_from), unreal.Vector(x, y, z_to),
+                                                             [unreal.ObjectTypeQuery.ECC_WATER], False, [], unreal.DrawDebugTrace.NONE, True)
+    if not hit:
+        return None
+    t = hit.to_tuple()
+    return t[4].z, t[9]
+
+
+def teich_goto():
+    a = pond_actor()
+    o, e = a.get_actor_bounds(False)
+    surface = a.get_actor_location().z
+    host().set_actor_location(unreal.Vector(o.x, o.y, surface + 300.0), False, True)
+    st["m"]["pond"] = (o, e, surface)
+
+
+def teich_deep():
+    # tiefste Stelle im 3-m-Raster suchen (Umgebung ist jetzt geladen), Figur dort hinstellen
+    o, e, surface = st["m"]["pond"]
+    best = None
+    x = o.x - e.x + 300.0
+    while x < o.x + e.x:
+        y = o.y - e.y + 300.0
+        while y < o.y + e.y:
+            g = ground_z(x, y, surface)
+            if g is not None and (best is None or g < best[2]):
+                best = (x, y, g)
+            y += 300.0
+        x += 300.0
+    if best is None:
+        raise RuntimeError("kein Boden unter dem Teich gefunden")
+    st["m"]["pond_spot"] = best
+    st["m"]["pond_depth"] = (surface - best[2]) / 100.0
+    print(f"{TAG} Teich: Spiegel z {surface / 100:.2f} m, tiefste Stelle {st['m']['pond_depth']:.2f} m bei ({best[0] / 100:.0f}, {best[1] / 100:.0f}) m")
+    host().set_actor_location(unreal.Vector(best[0], best[1], best[2] + 110.0), False, True)
+
+
+def teich_eval():
+    ch = host()
+    m = mode(ch)
+    depth = st["m"]["pond_depth"]
+    x, y, g = st["m"]["pond_spot"]
+    o, e, surface = st["m"]["pond"]
+    w = water_above(x, y, surface + 200.0, g - 10.0)
+    names = None if w is None else (round(w[0] - surface), w[1].get_class().get_name() if w[1] else None)
+    print(f"{TAG} Teich: Modus {m[-12:]}, Wasserfläche über dem Grund: {names} (Abweichung cm, Klasse)")
+    if depth < 0.2:
+        err(f"Teich: an der tiefsten Stelle nur {depth:.2f} m Wasser")
+    if w is None:
+        err("Teich: keine Wasserfläche vom Typ Water über der tiefsten Stelle")
+    swims = "SWIMMING" in m
+    if depth >= 1.3 and not swims:
+        err(f"Teich: {depth:.2f} m tief, aber die Figur schwimmt nicht")
+    if depth <= 0.9 and swims:
+        err(f"Teich: nur {depth:.2f} m tief, aber die Figur schwimmt (Volume-Oberkante zu hoch?)")
+
+
+FRACS = (0.03, 0.25, 0.5, 0.75, 0.97)
 PARTS = {
+    "tal_fluss": [(14.0, tal_goto)] + [st_ for i, fr in enumerate(FRACS) for st_ in ((20.0 + i * 8.0, fluss_goto(fr)), (26.0 + i * 8.0, fluss_check(fr)))]
+                 + [(20.0 + len(FRACS) * 8.0, fluss_eval), (21.0 + len(FRACS) * 8.0, None)],
+    "tal_teich": [(14.0, teich_goto), (22.0, teich_deep), (26.0, teich_eval), (27.0, None)],
     "tal_naht": [(14.0, tal_goto), (22.0, naht_begin(-30.0)), (34.0, naht_eval("an der Oberfläche")),
                  (35.0, naht_begin(-150.0)), (47.0, naht_eval("getaucht")), (48.0, None)],
     "tal_ufer": [(14.0, tal_goto), (22.0, ufer_begin(0)), (38.0, ufer_begin(1)), (54.0, ufer_begin(2)), (70.0, ufer_eval), (71.0, None)],
@@ -303,6 +397,15 @@ def tick(dt):
                 pass
         else:
             st["hold"] = None
+    ha = st.get("hold_abs")
+    if ha and les.is_in_play_in_editor():
+        if st["t"] < ha[0]:
+            try:
+                host().set_actor_location(ha[1], False, True)
+            except Exception:
+                pass
+        else:
+            st["hold_abs"] = None
     if les.is_in_play_in_editor() and st["step"] < len(STEPS):
         try:
             naht_run()

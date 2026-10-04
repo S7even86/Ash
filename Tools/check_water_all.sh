@@ -6,7 +6,7 @@ if ! grep -q "^PlayNumberOfClients=2" "$ini"; then
   echo "ASH-WATERCHECK ABBRUCH: Play steht nicht auf 2 Spieler ($(grep "^PlayNumberOfClients" "$ini")) – Editor > Play > Number of Players = 2"; exit 2
 fi
 fail=0
-for part in becken tal_naht tal_ufer tal_koop; do
+for part in becken tal_naht tal_ufer tal_koop tal_fluss tal_teich; do
   out=$(Tools/run_check.sh "Tools/check_water.py $part" ASH-WATERCHECK "FEHLER" 2>&1 | tail -4)
   verdict=$(echo "$out" | grep -a "ASH-WATERCHECK \(PASSED\|FAILED\)" | tail -1)
   echo "== $part: ${verdict:-KEIN URTEIL}"
