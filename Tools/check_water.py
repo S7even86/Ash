@@ -7,6 +7,9 @@
 #   krug     – E halten füllt genau einen leeren Krug; Trinken aus dem Wasserkrug gibt den leeren Krug zurück
 #   naesse   – Waten macht bis 50 % nass, Schwimmen 100 %, danach trocknet es (100 % in 6 min; am Feuer in 1 min)
 #   kaelte   – im 3-Grad-Wasser fällt die Körpertemperatur schneller und tiefer als an der Luft; nass = Kleidung wärmt halb
+#   tod – tote Figur verliert die Nässe (Tod über ESRPG ChangeHealth; Wiedereinstieg ist Handtest)
+#   ausdauer – Schwimmen kostet 2 Ausdauer je Sekunde ohne Erholung; bei leerer Ausdauer geht auch an der Oberfläche Luft
+#              verloren; an Land erholen sich Ausdauer und Luft wieder
 #   benutzen – Gegenstand benutzen läuft weiter über die Überschreibung ItemUsed_Server (Host und Mitspieler): Wasserkrug ->
 #              Durst steigt, Krug verbraucht, leerer Krug zurück; Fleisch -> Hunger steigt, verbraucht, kein Krug
 #   trinken_koop – Mitspieler trinkt: sein Durst steigt auf dem Server und in seinem Fenster, der des Hosts nicht
@@ -770,7 +773,87 @@ def kaelte_water1():
     water_actor().set_editor_property("WaterTemperatureOverride", -999.0)
 
 
+# ---------------------------------------------------------------- Schwimm-Ausdauer (Testbecken)
+def gtime():
+    return unreal.GameplayStatics.get_time_seconds(worlds()[0])
+
+
+def ausdauer_start():
+    ch = host()
+    ch.call_method("ChangeEnergy", (1000.0, False))
+    put(ch, 0.0, 100.0)
+
+
+def ausdauer_a():
+    ch = host()
+    st["m"]["e0"] = (ch.get_editor_property("Energy"), gtime(), mode(ch))
+
+
+def ausdauer_b():
+    ch = host()
+    e0, t0, m0 = st["m"]["e0"]
+    e1, dt = ch.get_editor_property("Energy"), gtime() - t0
+    print(f"{TAG} Ausdauer beim Schwimmen ({m0[-11:]}): {e0:.1f} -> {e1:.1f} in {dt:.1f} s Spielzeit (erwartet -{2.0 * dt:.1f})")
+    if "SWIMMING" not in m0:
+        err("Figur schwimmt nicht")
+    if abs((e0 - e1) - 2.0 * dt) > 3.0:
+        err(f"Schwimmen: Ausdauer {e0 - e1:.1f} in {dt:.1f} s, erwartet {2.0 * dt:.1f} (2 je Sekunde, keine Erholung)")
+    ch.call_method("ChangeEnergy", (-1000.0, False))
+    st["m"]["o0"] = (ch.get_editor_property("Oxygen"), gtime())
+
+
+def ausdauer_c():
+    ch = host()
+    o0, t0 = st["m"]["o0"]
+    o1, dt = ch.get_editor_property("Oxygen"), gtime() - t0
+    c = basin_center()
+    head = part(ch, "BreathPoint").get_world_location().z - c.z
+    print(f"{TAG} Ausdauer leer, {dt:.1f} s an der Oberfläche (Kopf {head:+.0f} cm): Luft {o0:.1f} -> {o1:.1f} (erwartet -{2.5 * dt:.1f}), Ausdauer {ch.get_editor_property('Energy'):.1f}")
+    if abs((o0 - o1) - 2.5 * dt) > 4.0:
+        err(f"erschöpft: Luft {o0 - o1:.1f} in {dt:.1f} s, erwartet {2.5 * dt:.1f}")
+    to_slab(ch)
+
+
+def ausdauer_d():
+    ch = host()
+    e, o, regen = ch.get_editor_property("Energy"), ch.get_editor_property("Oxygen"), ch.get_editor_property("OxygenRegeneration")
+    print(f"{TAG} 6 s an Land: Ausdauer {e:.1f}, Luft {o:.1f}, Luft-Erholung {regen:.1f}")
+    if e < 20.0:
+        err(f"an Land erholt sich die Ausdauer nicht ({e:.1f})")
+    if o < 99.0 or regen < 49.0:
+        err(f"an Land erholt sich die Luft nicht (Luft {o:.1f}, Erholung {regen:.1f}, erwartet 100 / 50)")
+
+
+# ---------------------------------------------------------------- Tod: Nässe weg (Testbecken; der echte Tod ist Handtest)
+def tod_start():
+    ch = host()
+    to_slab(ch)
+    wcomp(ch).call_method("ForceWetness", (100.0,))
+
+
+def tod_a():
+    ch = host()
+    st["m"]["w_alive"] = wcomp(ch).get_editor_property("Wetness")
+    st["m"]["dead"] = ch
+    ch.call_method("ChangeHealth", (-100000.0, False, None))
+
+
+def tod_b():
+    ch = st["m"]["dead"]
+    alive = ch.get_editor_property("IsAlive")
+    w = wcomp(ch).get_editor_property("Wetness")
+    print(f"{TAG} Nässe lebend nach 2 s {st['m']['w_alive']:.1f}, 2,5 s nach dem Tod {w:.1f} (erwartet 0), IsAlive {alive}")
+    if alive:
+        err("Figur lebt noch (Schaden kam nicht an)")
+    if st["m"]["w_alive"] < 90.0:
+        err(f"Nässe vor dem Tod {st['m']['w_alive']:.1f}, erwartet nahe 100")
+    if w > 0.01:
+        err(f"Nässe nach dem Tod {w:.1f}, erwartet 0")
+
+
 PARTS = {
+    "tod": [(12.0, tod_start), (14.0, tod_a), (16.5, tod_b), (17.0, None)],
+    "ausdauer": [(12.0, ausdauer_start), (16.0, ausdauer_a), (26.0, ausdauer_b), (32.0, ausdauer_c), (38.0, ausdauer_d), (39.0, None)],
     "naesse": [(12.0, naesse_start), (19.0, naesse_wade), (22.0, naesse_swim), (24.0, naesse_out), (42.0, naesse_dry), (43.0, None)],
     "kaelte": [(12.0, kaelte_start), (15.0, kaelte_land0), (20.0, kaelte_land1), (22.0, kaelte_wet), (26.0, kaelte_water0),
                (31.0, kaelte_water1), (32.0, None)],

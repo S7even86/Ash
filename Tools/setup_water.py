@@ -34,7 +34,9 @@ DEFAULTS = {
                     "SurfaceTopOffset": 32.0,       # halbe Dicke der Box WaterSurface (Treffer von oben liegt so weit über dem Spiegel)
                     "DrySeconds": 360.0, "DrySecondsAtFire": 60.0, "DryFullHeat": 12.5, "WetHudFrom": 10.0,   # volle Feuerwärme = halbe Lagerfeuer-Stärke (ca. 3 m)
                     # Kälte: nass wärmt Kleidung bis zur Hälfte; Wasser Frühling/Sommer/Herbst/Winter °C; Angleichen 3-fach
-                    "WetInsulationLoss": 0.5, "WaterTemps": [9.0, 16.0, 9.0, 3.0], "WaterExchangeFactor": 3.0},
+                    "WetInsulationLoss": 0.5, "WaterTemps": [9.0, 16.0, 9.0, 3.0], "WaterExchangeFactor": 3.0,
+                    # Schwimmen: 2 Ausdauer je Sekunde, schnell 6 (davon 5 der ESRPG-Sprintverbrauch); leer (<= 0,5) -> Luft -2,5 je Sekunde
+                    "SwimStaminaPerSecond": 2.0, "FastSwimStaminaPerSecond": 6.0, "ExhaustedBelow": 0.5, "ExhaustedOxygenLoss": 2.5},
     "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0},
 }
 

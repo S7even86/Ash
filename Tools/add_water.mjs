@@ -289,7 +289,10 @@ async function ensureFn(bp, name, params) {
     ["SurfaceTopOffset", "float", { category: "Ash|Tuning" }],
     ["DrySeconds", "float", { category: "Ash|Tuning" }], ["DrySecondsAtFire", "float", { category: "Ash|Tuning" }], ["DryFullHeat", "float", { category: "Ash|Tuning" }],
     ["WetInsulationLoss", "float", { category: "Ash|Tuning" }], ["WaterExchangeFactor", "float", { category: "Ash|Tuning" }],
-    ["WaterTemps", "float", { container: "ARRAY", category: "Ash|Tuning" }], ["WetHudFrom", "float", { category: "Ash|Tuning" }]]);
+    ["WaterTemps", "float", { container: "ARRAY", category: "Ash|Tuning" }], ["WetHudFrom", "float", { category: "Ash|Tuning" }],
+    ["bExhaustedSwim", "bool"], ["bWasSwimming", "bool"], ["SavedOxygenRegeneration", "float"], ["SavedEnergyRestoration", "float"],
+    ["SwimStaminaPerSecond", "float", { category: "Ash|Tuning" }], ["FastSwimStaminaPerSecond", "float", { category: "Ash|Tuning" }],
+    ["ExhaustedBelow", "float", { category: "Ash|Tuning" }], ["ExhaustedOxygenLoss", "float", { category: "Ash|Tuning" }]]);
   await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 120)));
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const V = n => `(Variables|Default|Get${n})`;
@@ -328,26 +331,64 @@ async function ensureFn(bp, name, params) {
   (if (Networking|HasAuthority :self ${OWNER})
     (Variables|Default|SetWetness (Math|Float|Clamp(Float) NewValue 0.0 100.0))))`);
 
+  await writeFn(ACWATER, "SwimStamina", [["bSwimming", "bool"]], `(fn SwimStamina (bSwimming)
+  ; Server, je Sekunde: Schwimmen kostet SwimStaminaPerSecond; schnelles Schwimmen zusammen mit dem ESRPG-Sprintverbrauch
+  ; (CheckEnergy zieht beim Sprinten schon SprintEnergyConsumption je Sekunde ab) FastSwimStaminaPerSecond.
+  ; Im Wasser erholt sich die Ausdauer nicht.
+  ; Ausdauer leer und im Wasser: die Luft erholt sich nicht mehr, sondern geht mit ExhaustedOxygenLoss je Sekunde verloren
+  ; (ESRPG CheckOxygen rechnet nur auf dem Server mit OxygenRegeneration; der Wert wird gemerkt und zurückgesetzt).
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (bind fast (Class|BPCharacterPlayer|GetIsSprinting :self ch))
+      (bind own (select fast
+        (Math|Float|Max(Float) (- ${T("FastSwimStaminaPerSecond")} (Math|Float|Absolute(Float) (Class|BPCharacterPlayer|GetSprintEnergyConsumption :self ch))) 0.0)
+        ${T("SwimStaminaPerSecond")}))
+      (State|ChangeEnergy :self ch :Value (select bSwimming (* -1.0 own) 0.0) :Percent false)
+      ; Erholung im Wasser aus: ESRPG CheckEnergy (nur Server) erholt mit BaseEnergyRestoration je Sekunde – im Wasser 0,
+      ; beim Verlassen der gemerkte Wert zurück. (Die ESRPG-Sperre nach einem Abzug reicht nicht: bei Ausdauer 0 gibt es
+      ; keinen Abzug mehr, und ihr 1-s-Timer läuft gegen den 1-s-Takt dieses Ticks.)
+      (Variables|Default|SetSavedEnergyRestoration (select (and bSwimming (not ${V("WasSwimming")}))
+        (Class|BPCharacterPlayer|GetBaseEnergyRestoration :self ch) ${V("SavedEnergyRestoration")}))
+      (Class|BPCharacterPlayer|SetBaseEnergyRestoration :self ch :BaseEnergyRestoration
+        (select bSwimming 0.0 (select ${V("WasSwimming")} ${V("SavedEnergyRestoration")} (Class|BPCharacterPlayer|GetBaseEnergyRestoration :self ch))))
+      (Variables|Default|SetWasSwimming bSwimming)
+      (bind exhausted (and bSwimming (<= (Class|BPCharacterBase|GetEnergy :self ch) ${T("ExhaustedBelow")})))
+      (if (and exhausted (not ${V("ExhaustedSwim")}))
+        (Variables|Default|SetExhaustedSwim true)
+        (Variables|Default|SetSavedOxygenRegeneration (Class|BPCharacterPlayer|GetOxygenRegeneration :self ch))
+        (Class|BPCharacterPlayer|SetOxygenRegeneration :self ch :OxygenRegeneration (* -1.0 ${T("ExhaustedOxygenLoss")}))
+        (elif (and (not exhausted) ${V("ExhaustedSwim")})
+          (Variables|Default|SetExhaustedSwim false)
+          (Class|BPCharacterPlayer|SetOxygenRegeneration :self ch :OxygenRegeneration ${V("SavedOxygenRegeneration")}))))
+    (:CastFailed)))`);
+
   await writeFn(ACWATER, "ServerTick", [], `(fn ServerTick ()
   ; einmal je Sekunde auf dem Server (Timer aus BeginPlay)
   (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
     (:then
-      (CallFunction|FindWater)
-      (bind cm (Class|Character|GetCharacterMovement :self ch))
-      (bind swim (Movement|IsSwimming :self cm))
-      (bind wade (and (not swim) (> ${V("WaterDepth")} ${T("WadeMinDepth")})))
-      (Variables|Default|SetInWater (or swim wade))
-      (bind temp (Utilities|Casting|CastToAC_AshTemperature :Object (Actor|GetComponentbyClass :self ch :ComponentClass "${TEMP_C}"))
-        (:then
-          (bind heat (Class|ACAshTemperature|GetHeatFromSources :self temp))
-          (bind dry (CallFunction|GetDryRate :Heat heat))
-          (bind w0 ${V("Wetness")})
-          (bind w1 (select swim 100.0
-                     (select wade (Math|Float|Max(Float) w0 (Math|Float|Min(Float) (+ w0 ${T("WadeWetnessPerSecond")}) ${T("WadeWetnessMax")}))
-                             (Math|Float|Max(Float) (- w0 dry) 0.0))))
-          (if (!= w1 w0)
-            (Variables|Default|SetWetness w1)))
-        (:CastFailed)))
+      ; tote Figur: Nässe weg, Schwimm-Zustand (Erholung, Luft) zurücksetzen
+      (if (not (Class|BPCharacterBase|GetIsAlive :self ch))
+        (CallFunction|SwimStamina :bSwimming false)
+        (Variables|Default|SetInWater false)
+        (CallFunction|ForceWetness :NewValue 0.0)
+        (else
+          (CallFunction|FindWater)
+          (bind cm (Class|Character|GetCharacterMovement :self ch))
+          (bind swim (Movement|IsSwimming :self cm))
+          (bind wade (and (not swim) (> ${V("WaterDepth")} ${T("WadeMinDepth")})))
+          (Variables|Default|SetInWater (or swim wade))
+          (CallFunction|SwimStamina :bSwimming swim)
+          (bind temp (Utilities|Casting|CastToAC_AshTemperature :Object (Actor|GetComponentbyClass :self ch :ComponentClass "${TEMP_C}"))
+            (:then
+              (bind heat (Class|ACAshTemperature|GetHeatFromSources :self temp))
+              (bind dry (CallFunction|GetDryRate :Heat heat))
+              (bind w0 ${V("Wetness")})
+              (bind w1 (select swim 100.0
+                         (select wade (Math|Float|Max(Float) w0 (Math|Float|Min(Float) (+ w0 ${T("WadeWetnessPerSecond")}) ${T("WadeWetnessMax")}))
+                                 (Math|Float|Max(Float) (- w0 dry) 0.0))))
+              (if (!= w1 w0)
+                (Variables|Default|SetWetness w1)))
+            (:CastFailed)))))
     (:CastFailed)))`);
 
   await writeFn(ACWATER, "GetSeasonWaterTemperature", [["Celsius", "float", "out"]], `(fn GetSeasonWaterTemperature ()
