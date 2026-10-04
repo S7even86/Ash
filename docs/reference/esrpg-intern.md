@@ -187,3 +187,11 @@ Quelle: DSL der KI-Blueprints, Baumstruktur der Behavior Trees und Klassen-Stand
 - **Gegenstand benutzt:** `ItemUsed` (lokal) -> RPC `ItemUsed(Server)` -> Funktion `ItemUsed_Server`: Fähigkeit auslösen (`TryToUseAbility`), Verbrauchbares über `TryToConsumeItem_BPI` am Controller verbrauchen. **Ash überschreibt `ItemUsed_Server` in `BP_AshPlayerCharacter` – Kopie des ESRPG-Originals (Stand ESRPG V5, 04.10.2026) plus `AC_AshWater.OnItemUsed`; bei einem ESRPG-Update abgleichen** (`Tools/add_water.mjs` §4, Prüfung `check_water.py benutzen`).
 - **Inventar:** `BP_ContainerComponent`: `TryAddItemsorDrop(Items)`, `CheckRequiredItems`, `RemoveRequiredItems` nehmen `STR_Item` (Zeile in `DT_Items` + Anzahl; `ItemsLibrary.ItemIDToHandle`), `GetItemList` = Map ID -> Anzahl, `GetItem(Slot)`.
 - **Per Skript nicht möglich:** ein Interface an ein Blueprint hängen; ein Blueprint von `PhysicsVolume` ableiten.
+
+### Angeln (gelesen 04.10., noch nicht ausprobiert – Spike zurückgestellt)
+
+- Angel `Usable_FishingRod` (`BP_UsableItem_FishingRod`), Köder `Ammo_Worms`. Auswerfen = Fähigkeit `BP_Ability_Launch_Floater`: der Schwimmer `BP_Projectile_Floater` ist ein **Projektil**.
+- Der Schwimmer hat eine Komponente `CheckWaterCollision`; ihr Überlappen (Server) startet `StartFishing` + `WaterHit`. Ein gewöhnlicher Treffer (`EventHit`) zerstört den Schwimmer. **Offen für den Spike:** worauf `CheckWaterCollision` anspricht (Objekttyp Water? Physics Volume?) – unsere Fläche `WaterSurface` überlappt nur WorldDynamic und blockt WaterTrace/Visibility.
+- `StartFishing`: Kugel-Suche (1 cm, Objekttyp `ObjectTypeQuery2` = WorldDynamic) am Schwimmer nach `BP_FishingPlace_Base` → Zeit bis zum Biss aus dem Platz (`GetRandomCatchFishTime`, Min/Max), Beute aus `CatchFishLootHandles` des Platzes. Ohne Platz: nur wenn `UseOnlyFishingPlaces` aus ist, dann mit den Werten des Schwimmers (überall angeln möglich).
+- Biss: `FishOnTheHook` (Schwimmer-Animation `A_Floater_Take`), nach `FishOffTime` wieder weg. Einholen = `TryCatchFish` (über AnimNotify `BP_Notify_CatchFish`): Beute per `TryAddItems` ins Inventar, Schwimmer weg. Schnur reißt ab `FishingLineMaxDistance`.
+- `BP_FishingPlace_Sphere` = Basis + Kugel `FishingSphereCollision` (Radius `SphereRadius`), sonst leer.

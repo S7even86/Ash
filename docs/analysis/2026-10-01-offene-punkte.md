@@ -95,6 +95,15 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **Noch nicht geprüft:** Speichern/Laden mit gefällten Foliage-Bäumen (ESRPG speichert den Stumpf-Actor; beim Laden muss die
   Zelle schon geladen sein), Handtest mit Axt und echter Annäherung.
 
+## G. Wasser (Stand 04.10.)
+
+- **Gebaut und automatisch geprüft:** schwimmen, tauchen, trinken, Krug füllen, Nässe, Kälte im Wasser, Schwimm-Ausdauer, Tod. Handtest: `docs/tests/week-07-wasser-checkliste.md`.
+- **Angeln zurückgestellt** (Vorgabe S7even 04.10.): erst ein Spike auf dem Testbecken (Schwimmer ist ein Projektil mit eigener Wasser-Erkennung, siehe `docs/reference/esrpg-intern.md` „Angeln“), dann 2 Plätze am Fluss + 2 am Teich.
+- **Nässe speichern** → Paket 8 (Speichern). **Regen macht nass** → Wetter Schritt 4.
+- **Teich ist nur 0,5 m tief** (Waten). Soll man dort schwimmen, muss Mapbau die Mulde tiefer graben, danach `Tools/build_water_volumes.py` neu.
+- **Fehlt noch:** Trink-Animation am Wasser, eigenes Nässe-Symbol, Regenfass, eigenes Angel-Modell, Sinken bei leerer Ausdauer (jetzt nur Luftverlust).
+- **Ändert Mapbau Fluss oder Teich:** `Tools/build_water_volumes.py` + `Tools/check_water_volumes.py` neu ausführen. Nach `Tools/add_paket6.mjs` immer `Tools/add_water.mjs`.
+
 ## F. Editor-Hinweis
 
 - `ABP_Jess_MH` erscheint im Editor manchmal als ungespeichert, das kommt nur von Lese-Zugriffen. Immer **„Don't Save“** wählen.

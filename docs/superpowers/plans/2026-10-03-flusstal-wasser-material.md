@@ -1,5 +1,7 @@
 # Flusstal: Auto-Landschaftsmaterial, funktionales Wasser, Brücken und Ressourcen – Plan
 
+> **Wasser-Teil ersetzt durch** `docs/superpowers/plans/2026-10-04-wasser.md` (gebaut 04.10., Angeln zurückgestellt). Material: Brushify Fantasy Pack gekauft statt Eigenbau.
+
 > **Für agentische Arbeiter:** Pflicht-Skill: superpowers:subagent-driven-development (empfohlen) oder superpowers:executing-plans. Schritte mit Checkbox (`- [ ]`).
 
 **Ziel:** Das Tal bekommt ein Brushify-artiges Auto-Landschaftsmaterial (Gras, Acker, Weg, Kies/Fels automatisch nach Neigung und Höhe), einen Fluss, in dem man trinken, Flaschen füllen, schwimmen und tauchen kann, dazu Brücke, Steg, Trittsteine, Ufer-Pflanzen und Kulturland-Props.

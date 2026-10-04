@@ -165,8 +165,16 @@ def river_point(s):
 
 def ground_z(x, y, top):
     hit = unreal.SystemLibrary.line_trace_single(worlds()[0], unreal.Vector(x, y, top + 300.0), unreal.Vector(x, y, top - 3000.0),
-                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [host()], unreal.DrawDebugTrace.NONE, True)
+                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [host()] + water_actors(), unreal.DrawDebugTrace.NONE, True)
     return hit.to_tuple()[4].z if hit else None
+
+
+def water_actors():
+    # die Wasserflächen blocken Visibility (zum Anschauen fürs Trinken) – der Boden-Strahl muss sie überspringen
+    if "water_actors" not in st["m"]:
+        cls = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume").generated_class()
+        st["m"]["water_actors"] = list(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls))
+    return st["m"]["water_actors"]
 
 
 def tal_goto():

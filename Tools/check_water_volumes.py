@@ -52,15 +52,35 @@ if pond_vis is not None:
         err("Ash_Teich ohne AshWater_Teich")
     elif abs(pond_bp.get_actor_location().z - pond_vis.get_actor_location().z) > 2.0:
         err(f"AshWater_Teich liegt {pond_bp.get_actor_location().z - pond_vis.get_actor_location().z:+.0f} cm zur sichtbaren Teichfläche")
+not_loaded = []
+_descs = {}
+
+
+def unloaded_pp():
+    if "l" not in _descs:
+        try:
+            _descs["l"] = {str(d.get_editor_property("label")) for d in unreal.WorldPartitionBlueprintLibrary.get_actor_descs()}
+        except Exception as e:
+            print(f"{TAG} World-Partition-Einträge nicht lesbar: {e}")
+            _descs["l"] = set()
+    return _descs["l"]
+
+
 # Unterwasser-Optik: im Tal hat jedes Paar ein PostProcessVolume <Label>_PP an derselben Stelle (Testbecken: ohne)
 pps = {a.get_actor_label(): a for a in acts if isinstance(a, unreal.PostProcessVolume) and a.get_actor_label().startswith("AshWater_")}
 if pps or "L_AshValley" in MAP:
     for pv in all_pvs:
         pp = pps.pop(pv.get_actor_label()[:-3] + "_PP", None)
         if pp is None:
-            err(f"{pv.get_actor_label()[:-3]}: kein PostProcessVolume _PP")
+            # die _PP-Volumes sind räumlich geladen: liegt die Zelle im Editor nicht geladen vor, zählt der Eintrag der World Partition
+            if pv.get_actor_label()[:-3] + "_PP" in unloaded_pp():
+                not_loaded.append(pv.get_actor_label()[:-3])
+            else:
+                err(f"{pv.get_actor_label()[:-3]}: kein PostProcessVolume _PP")
         elif (pp.get_actor_location() - pv.get_actor_location()).length() > 5.0 or (pp.get_actor_scale3d() - pv.get_actor_scale3d()).length() > 0.01:
             err(f"{pp.get_actor_label()}: liegt nicht deckungsgleich auf dem Physics Volume")
+    if not_loaded:
+        print(f"{TAG} {len(not_loaded)} PostProcessVolumes nicht geladen (Zelle im Editor entladen), aber in der Karte vorhanden – Lage ungeprüft: {sorted(not_loaded)[0]} … {sorted(not_loaded)[-1]}")
     for rest in sorted(pps):
         err(f"{rest}: PostProcessVolume ohne Physics Volume")
 for pv in all_pvs:

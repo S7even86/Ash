@@ -1,0 +1,73 @@
+# Testlauf Wasser – schwimmen, tauchen, trinken, Krug, Nässe, Kälte, Ausdauer
+
+Stand: 04.10.2026 · Tester: S7even · Karten: `L_AshTests` (Testbecken westlich der Testfläche, 21 m vom Rand) und `L_AshValley`
+(Fluss `Ash_Fluss`, Teich `Ash_Teich`). Plan: `docs/superpowers/plans/2026-10-04-wasser.md`, Spec:
+`docs/superpowers/specs/2026-10-04-wasser-design.md`. **Angeln ist zurückgestellt** (Vorgabe 04.10.) und fehlt hier. Abhaken auf der Seite
+[Ash Testlauf Wasser](https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco) (privat; Quelle `docs/tests/seiten/ash-testlauf-wasser.html`).
+
+Play: 2 Spieler, Listen Server. Bedienung: **kurz E** auf die Wasserfläche = trinken, **E halten (ab 0,5 s)** = einen leeren
+Krug füllen. Die Nässe steht hinter der Müdigkeit („Müdigkeit 12 · nass 40 %“, ab 10 %).
+
+## Schwimmen und Tauchen
+- [ ] **wa1** ins Becken laufen: ab ca. 1,1 m Tiefe schwimmt die Figur · **wa2** am Rand wieder herauskommen (Rampe / Ufer)
+- [ ] **wa3** tauchen: Luft-Balken sinkt (2,5 je Sekunde), an der Oberfläche schnell wieder voll · **wa4** Luft leer = Schaden
+- [ ] **wa5** Bild unter Wasser (Unterwasser-Nebel) – sieht das gut aus? · **wa6** Platscher beim Hineinspringen
+- [ ] **wa7** Fluss: an mehreren Stellen hinein, entlang schwimmen, keine „trockenen Lücken“ zwischen den Abschnitten
+- [ ] **wa8** Teich: nur 0,5 m tief → man watet, schwimmt nicht (so gewollt? sonst Mulde tiefer graben – Mapbau)
+
+## Trinken und Krug
+- [ ] **wa9** kurz E am Wasser: Durst +25, danach 2 s Sperre (keine Animation – fehlt sie dir?)
+- [ ] **wa10** E halten mit leerem Krug: 1 leerer Krug weg, 1 Wasserkrug da · **wa11** ohne leeren Krug passiert nichts
+- [ ] **wa12** Wasserkrug über die Schnellleiste trinken: Durst steigt, **leerer Krug kommt zurück**
+- [ ] **wa13** voller Rucksack beim Füllen: der volle Krug fällt vor die Füße (nichts geht verloren)
+- [ ] **wa14** beim Schwimmen kann man nicht trinken/füllen (nur stehend oder watend)
+- [ ] **wa15** anderes Essen (Fleisch, Beeren) funktioniert wie vorher – das Benutzen läuft jetzt über unsere Figur
+
+## Nässe und Kälte
+- [ ] **wa16** waten: Nässe steigt bis 50 % · **wa17** schwimmen: sofort 100 %
+- [ ] **wa18** an Land trocknet man in ca. 6 min, direkt am Lagerfeuer in ca. 1 min; die Fackel in der Hand hilft nur wenig
+- [ ] **wa19** Winterbad (Jahreszeit Winter, Wasser 3 °C): Körpertemperatur fällt deutlich schneller als an Land – spürbar, aber fair?
+- [ ] **wa20** nasse Kleidung wärmt nur halb: nach dem Bad an Land friert man eher als trocken
+
+## Ausdauer im Wasser
+- [ ] **wa21** schwimmen kostet Ausdauer (2 je Sekunde), keine Erholung im Wasser · **wa22** schnell schwimmen (Sprint-Taste) kostet 6 je Sekunde
+- [ ] **wa23** Ausdauer leer: schnelles Schwimmen geht nicht mehr, die Luft sinkt auch an der Oberfläche (2,5 je Sekunde) → raus aus dem Wasser!
+- [ ] **wa24** an Land: Ausdauer und Luft erholen sich normal
+- [ ] **wa25** Gefühl: 50 s Schwimmen bei voller Ausdauer – zu kurz, zu lang?
+
+## Tod, Speichern, Mitspieler
+- [ ] **wa26** im Wasser sterben (ertrinken): nach dem Wiedereinstieg trocken, Ausdauer und Luft normal
+- [ ] **wa27** im Wasser speichern und laden: Figur schwimmt weiter (Nässe wird noch **nicht** gespeichert – Paket 8)
+- [ ] **wa28** zu zweit: Mitspieler schwimmt, taucht, trinkt und füllt den Krug wie der Host; Nässe-Anzeige stimmt bei beiden
+
+## Welt
+- [ ] **wa29** Bauen am Ufer: Bauteile lassen sich am und im flachen Wasser setzen (die Wasserfläche darf nicht stören)
+- [ ] **wa30** Bandit am Fluss: verfolgt er dich ins Wasser, sieht er dich unter der Oberfläche?
+- [ ] **wa31** Gegenstand unter Wasser aufheben (z. B. Stein am Grund) – die Wasserfläche fängt das E nicht ab?
+- [ ] **wa32** Schilf und Seerosen stehen noch richtig (Mapbau)
+
+## Automatische Prüfungen (Claude, 04.10.)
+
+Aufruf aller Teile: `Tools/check_water_all.sh` · einzeln: `Tools/run_check.sh "Tools/check_water.py <Teil>" ASH-WATERCHECK`
+
+| Teil | Inhalt | Ergebnis |
+|---|---|---|
+| `becken` | Testbecken: schwimmen, tauchen, Luft sinkt/erholt sich, wieder an Land | PASSED |
+| `trinken` | kurz E: Durst +25, Sperre 2 s, schwimmend nichts | PASSED |
+| `krug` | Krug füllen (leer −1, voll +1), leerer Krug kommt beim Trinken zurück | PASSED |
+| `benutzen` | echtes Benutzen (Wasserkrug, Fleisch) bei Host und Mitspieler über die überschriebene Funktion | PASSED |
+| `trinken_koop` | Host und Mitspieler trinken, beide +25 | PASSED |
+| `naesse` | Waten 50 %, Schwimmen 100 %, Trocknen nach Wärmestärke | PASSED |
+| `kaelte` | 3-Grad-Wasser kühlt 3-fach schneller, nasse Kleidung wärmt halb, Anzeige | PASSED |
+| `ausdauer` | −2 je Sekunde ohne Erholung; leer: Luft −2,5 je Sekunde an der Oberfläche; an Land Erholung | PASSED |
+| `tod` | echter Tod: Nässe 0, Schwimm-Zustand zurück | PASSED |
+| `tal_naht`, `tal_ufer`, `tal_koop`, `tal_fluss`, `tal_luft`, `tal_teich` | Fluss: Nähte zwischen den 147 Abschnitten, Ufer, Mitspieler, ganzer Fluss, Luft, Teich (Waten) | PASSED |
+| `Tools/check_water_volumes.py` | jedes Paar (Volume + Fläche) liegt deckungsgleich am Wasserspiegel | PASSED |
+| Regression | `check_temperature.py`, `check_survival.py`, `check_combat.py` | PASSED |
+
+## Bewusst offen
+
+- **Angeln** (Angelplätze, Spike auf dem Testbecken) – zurückgestellt.
+- **Nässe speichern** – mit Paket 8 (Speichern). **Regen macht nass** – Wetter Schritt 4.
+- **Sinken bei leerer Ausdauer** gibt es nicht, nur Luftverlust (ESRPG hält Schwimmer von selbst oben).
+- **Trink-Animation am Wasser**, eigenes Nässe-Symbol, Regenfass, eigenes Angel-Modell.
