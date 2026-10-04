@@ -71,7 +71,7 @@ if SE[1] < SW[1]:
     SE, SW = SW, SE
 # Wege: (Name, Breite in m, Material, Punkte X/Y in m)
 ROADS = [
-    ("Strasse_Sued_Dorf", 5.0, MAT_ROAD, [(-300, 828), (-150, 760), (30, 680), (186, 612), (330, 520), (450, 420), (530, 352)]),
+    ("Strasse_Sued_Dorf", 5.0, MAT_ROAD, [(-300, 828), (-150, 760), (30, 680), (186, 612), (330, 520), (450, 420), (530, 352), (562, 328)]),
     ("Strasse_Dorf_Bruecke", 4.5, MAT_ROAD, [(571, 321), (568, 260), BE]),
     ("Pfad_Bruecke_FelderWest", 3.0, MAT_PATH, [BW, (480, 40), (400, -40), (358, -70)]),
     ("Pfad_Wassermuehle", 3.0, MAT_PATH, [(450, 420), (380, 432), (345, 436), (328, 434)]),

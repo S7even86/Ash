@@ -74,3 +74,11 @@ Scan: 0 kaputte Material-Instanzen in den neuen Packs, statische Verweisprüfung
 - Wiese zwischen Start und Dorf: Weg (Feldweg malen) fehlt noch.
 - Ruine im Sandstein-Look (Modular Lost Ruins Kit) – passt evtl. nicht zum Mittelalter-Stil, Entscheidung bei dir.
 - Push nur nach deinem Ja.
+
+## Nachtrag 04.10. mittags („Tal komplett fertig, alle Bäume fällen, unterschiedliche Bäume als Ressourcen-BP“)
+- **17 fällbare Baumarten** als Ernte-Blueprints (`Tools/add_brushify_trees.py`): MAE-Eiche a–f, MGE-Fichte (grün), Brushify-Kiefer 1–3, Brushify-Fichte 1–3 („Fir“), European Beech 1–4 (Quixel, aus dem Lager mit `MSPresets` migriert, Nanite). Wälder neu gemischt (4502 Bäume): Westwald gemischt, Südostwald Buchen/Eichen, Nordostwald Nadelwald, Wiesen Eiche/Buche/Kiefer. `check_valley_trees.py` PASSED (jede Art wird beim Axthieb zum richtigen Ernte-Baum).
+- **Straße und Pfade** nach Spec §3 (`Tools/place_valley_roads.py`): Brushify-Wegstücke als SplineMeshActor, folgen dem Gelände; Straße Südost → Start → Dorfplatz, Dorf → Brücke, Brücke → Felder West, Wassermühle, Hof, Hof → Steg → Banditenlager. 6 Wegweiser an den Abzweigen.
+- **Brücke, Steg, Wassermühle** standen versetzt: die gespeicherten Flusspunkte weichen bis ca. 6 m von der sichtbaren Wasser-Spline ab → jetzt an der Spline ausgerichtet (Draufsichten mit `Tools/capture_topdown.py` geprüft). Mühle am Ostufer, Rad im Wasser.
+- **Handtest-Seite:** https://claude.ai/artifact/Q4meesYQYoRyN9FRFen9VA (Start, Bäume, Wege/Wasser, Dorf/Orte, Banditenlager, Allgemein; Ergebnisse liest Claude aus).
+- Prüfungen grün: check_valley_basics, check_valley_trees, check_bandit_camp. Bildrate Editor-Play 51–72 fps.
+- **Nicht Teil der Karte, eigener Plan nötig:** Wölfe nachts aus dem Südostwald und Kreaturen im Kreaturenlager (Paket 7 Rest: Wolf-KI mit eigener Animation; Wolf-Modell liegt in `Vendor/AnimalVarietyPack`, Barghest in `Vendor/QuadrapedCreatures`). Spawn-Marker stehen im Tal.
