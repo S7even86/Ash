@@ -17,6 +17,8 @@
 //   SpreadTick (Server, alle 0,25 s, nur AshSpread der Figur = Nahkämpfer/Anführer): angekommen am Ziel (≤ 3 m) oder davor
 //     wartend (≤ 10 m, steht) -> läuft mit KI aus (max. 2,5 s, sonst zieht der ESRPG-Baum dagegen) zum Platz im
 //     Ring um das Ziel (Radius 1,3 m, feste Weltrichtungen 0°/360°÷n/…, Reihenfolge aller Banditen mit demselben Ziel). ESRPG-Nahkampf wartet innerhalb MeleeDistance (Banditen 260) – dort stört das Umsetzen den Baum nicht.
+//   AttackTick (Server, alle 0,05 s): bei jedem Schlagbeginn die ESRPG-Abklingzeit „Attack“ für AttackPause s (Handtest 04.10.:
+//     keine Kombos ohne Pause; das langsamere Ausholen kommt aus der Zeile DT_AshAnimations_Bandit, Tools/setup_bandits.py).
 // BP_AshEnemy_Bandit_Base.CheckBlocking (Override, ESRPG-Original + Freund): Treffer von Fraktionsfreunden gelten als geblockt
 //   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit.mjs   (Editor offen, kein Play)
@@ -336,6 +338,28 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
                 (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal slot)))))))))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
+// Handtest 04.10. („Ausweichen kaum möglich“): ESRPG-Nahkampfbaum ruft TryAttack alle 0,1 s (Dienst Action_Attack, Abklingzeit
+// „Attack“ 0 s) -> Kombos ohne Pause. Bei jedem Schlagbeginn die ESRPG-Abklingzeit „Attack“ selbst für AttackPause s starten:
+// der Dienst prüft sie (CheckCooldown) und schlägt erst danach wieder -> keine Kombo, Pause zum Gegenangriff.
+await ensureVars(AB, [["AttackPause", "float", combat], ["WasAttacking", "bool"], ["AttackEdge", "bool"]]);
+await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
+await writeFn(AB, "AttackTick", [], `(fn AttackTick ()
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (if (Networking|HasAuthority :self ch)
+        (bind att (Class|BPCharacterBase|GetIsAttacking :self ch))
+        ; Flanke erst in eine Variable (ein reiner Getter würde nach dem Setzen neu gelesen)
+        (Variables|Default|SetAttackEdge (and att (not (Variables|Default|GetWasAttacking))))
+        (Variables|Default|SetWasAttacking att)
+        (if (Variables|Default|GetAttackEdge)
+          (Utilities|Casting|CastToBP_AbilitySystemComponent :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_AbilitySystemComponent.BP_AbilitySystemComponent_C")
+            (:then
+              (bind asc (Utilities|Casting|CastToBP_AbilitySystemComponent :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_AbilitySystemComponent.BP_AbilitySystemComponent_C")))
+              (bind ok (Abilities|StartAbilityCooldown asc (Utilities|Name|MakeLiteralName "Attack") (Variables|Ash|Combat|GetAttackPause))))
+            (:CastFailed)))))
+    (:CastFailed)))`);
+await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
   const graph = { refPath: `${AB}:EventGraph` };
   for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
@@ -346,7 +370,8 @@ await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ApplyStats" :Time 0.1 :bLooping false)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FleeTick" :Time 0.25 :bLooping true)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ChargeTick" :Time 0.1 :bLooping true)
-  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "SpreadTick" :Time 0.25 :bLooping true))` });
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "SpreadTick" :Time 0.25 :bLooping true)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AttackTick" :Time 0.05 :bLooping true))` });
 }
 await compile(AB);
 

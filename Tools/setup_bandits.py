@@ -16,9 +16,11 @@ eal = unreal.EditorAssetLibrary
 EN = "/Game/Ash/Characters/Enemies"
 DT = f"{EN}/DT_AshEnemyAttributes"
 ESRPG_DT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_AttributesPresets")
-# Schaden = Grundschaden der Zeile + Waffe (Schwert ca. 20; Bogen schwankt mit der Spannzeit, gemessen 19–44), ESRPG-Streuung ±20 % (gemessen 03.10.)
-ROWS = {"Ash_Bandit": {"MaxHealth": 120, "Damage": 10}, "Ash_BanditArcher": {"MaxHealth": 120, "Damage": 5},
-        "Ash_BanditLeader": {"MaxHealth": 250, "Damage": 21}}
+# Schaden = Grundschaden der Zeile + Waffe (Schwert 18; Bogen schwankt mit der Spannzeit, gemessen 19–44), ESRPG-Streuung ±20 % (gemessen 03.10.)
+# Handtest 04.10. („Stufe 1 ohne Rüstung zu hart“, „bekomme sie nicht tot“): Nahkämpfer 30 -> ca. 18 je Treffer (Spieler 100
+# Leben = 6 Treffer), Anführer 40 -> ca. 25; Leben 120 -> 90 (4 Schwerthiebe des Spielers à ca. 23), Bogen 70, Anführer 250 -> 180
+ROWS = {"Ash_Bandit": {"MaxHealth": 90, "Damage": 0}, "Ash_BanditArcher": {"MaxHealth": 70, "Damage": 5},
+        "Ash_BanditLeader": {"MaxHealth": 180, "Damage": 7}}
 
 dt = unreal.load_asset(DT)
 if not dt:
@@ -49,6 +51,34 @@ cdo.set_editor_property("AshSpread", True)        # Task 4c: Nahkämpfer verteil
 cdo.set_editor_property("MeleeDistance", 260.0)   # Task 4c: ESRPG-Baum wartet innerhalb 2,6 m, Ring-Plätze (1,3 m) übernehmen dort allein (160 pendelte)
 for k in ("RandomizeEquipment", "DropEquipmentItemsOnDeath", "RandomizeMeshes", "UseEquipmentAttributes"):
     cdo.set_editor_property(k, False)
+# Handtest 04.10. („Ausweichen kaum möglich, Animation kommt zu schnell“): ESRPG-Schwertschlag trifft 0,28 s nach Beginn
+# (A_Jess_Combat_OH_A1, Notify TraceDamage) -> eigene Zeile mit Tempo 0,55 (Treffer nach ca. 0,5 s, längeres Ausholen) und
+# weicherem Einblenden. Tempo steht in der Zeile, die ESRPG per Multicast abspielt -> in allen Fenstern gleich.
+ADT = f"{EN}/DT_AshAnimations_Bandit"
+src_anims = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Animations_Player")
+adt = unreal.load_asset(ADT)
+if not adt:
+    f = unreal.DataTableFactory()
+    f.set_editor_property("struct", src_anims.get_editor_property("row_struct"))
+    adt = unreal.AssetToolsHelpers.get_asset_tools().create_asset("DT_AshAnimations_Bandit", EN, unreal.DataTable, f)
+arow = [r for r in json.loads(unreal.DataTableFunctionLibrary.export_data_table_to_json_string(src_anims)) if r["Name"] == "Attack_Sword_A1"][0]
+arow["Name"] = "Ash_Bandit_Attack_Sword"
+arow["AnimationToPlay"]["InPlayRate"] = 0.55
+arow["AnimationToPlay"]["BlendInTime"] = 0.3
+print(TAG, "Schlag-Tabelle", unreal.DataTableFunctionLibrary.fill_data_table_from_json_string(adt, json.dumps([arow])))
+adt.modify()
+eal.save_loaded_asset(adt, only_if_is_dirty=False)
+def slow_attack(o):
+    # Schwert-Eintrag (E_Stance SWORD) der Map auf die eigene Zeile; die Rollen-Kinder haben die Map als eigenen Wert
+    # gespeichert und erben eine Änderung der Grundfigur nicht (04.10. gemessen) -> an jeder Klasse setzen
+    fa = o.get_editor_property("FirstAttackAnims")
+    for k in list(fa.keys()):
+        if str(fa[k].row_name) in ("Attack_Sword_A1", "Ash_Bandit_Attack_Sword"):
+            fa[k] = unreal.DataTableRowHandle(data_table=adt, row_name="Ash_Bandit_Attack_Sword")
+    o.set_editor_property("FirstAttackAnims", fa)
+
+
+slow_attack(cdo)
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 bp.modify()
 print(TAG, "Grundfigur gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False))
@@ -70,6 +100,7 @@ for role, v in ROLES.items():
     rc.set_editor_property("AshBanditMeshAsset", unreal.load_asset(v["mesh"]))
     rc.set_editor_property("AshAttributesRow", unreal.DataTableRowHandle(data_table=dt, row_name=v["row"]))
     rc.set_editor_property("RandomizeWeapon", False)
+    slow_attack(rc)
     w = rc.get_editor_property("WeaponItem")
     w.import_text(re.sub(r'RowName="[^"]*"', f'RowName="{v["weapon"]}"', w.export_text(), count=1))
     rc.set_editor_property("WeaponItem", w)
@@ -82,6 +113,7 @@ for role, v in ROLES.items():
     rc = unreal.get_default_object(rbp.generated_class())
     print(TAG, role, rc.get_editor_property("AshBanditMeshAsset").get_name(), rc.get_editor_property("AshAttributesRow").row_name,
           "Waffe", rc.get_editor_property("WeaponItem").export_text().split("RowName=")[1].split(")")[0],
+          "Schlag", [str(v.row_name) for v in rc.get_editor_property("FirstAttackAnims").values() if "Sword" in str(v.row_name)],
           "Abstände", rc.get_editor_property("RangeDistance"), rc.get_editor_property("ThreatDistance"))
 # Bauteil-Standardwerte (Task 4d): Treffer-Reaktion höchstens alle 2,5 s wie beim Spieler (Tutorial-Abgleich, Stunlock)
 ab = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBandit")
@@ -91,9 +123,10 @@ acdo.set_editor_property("LastHitReact", -100.0)
 acdo.set_editor_property("RepoEnd", -100.0)
 acdo.set_editor_property("FleeBelowHealth", 0.25)   # Plan Task 7: FleeBelowHealth 0.25
 acdo.set_editor_property("FleeDistance", 2500.0)    # Plan 7b Task 5: Fluchtweite 25 m
+acdo.set_editor_property("AttackPause", 3.0)        # Handtest 04.10.: nach jedem Schlagbeginn 3 s kein neuer Schlag (Schlag dauert ca. 2,9 s, keine Kombo)
 # Ansturm (Task 6, Anführer): 6–12 m, alle 8 s, 0,6 s Ausholen (Ausweich-Fenster), Tempo 1100, Schaden 40 (Plan Task 7 LeaderDamage)
 for k, v in {"ChargeMinDist": 600.0, "ChargeMaxDist": 1200.0, "ChargeCooldown": 8.0, "ChargeWindup": 0.6, "ChargeSpeed": 1100.0,
-             "ChargeDamage": 40.0, "LastCharge": -100.0}.items():
+             "ChargeDamage": 30.0, "LastCharge": -100.0}.items():   # Handtest 04.10.: Ansturm 40 -> 30
     acdo.set_editor_property(k, v)
 unreal.BlueprintEditorLibrary.compile_blueprint(ab)
 print(TAG, "AC_AshBandit Abklingzeit", unreal.get_default_object(ab.generated_class()).get_editor_property("HitReactCooldown"))

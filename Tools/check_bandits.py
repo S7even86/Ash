@@ -4,21 +4,21 @@
 #   ihn zu (braucht ein Navigationsnetz auf der Testkarte).
 # Teil „Aussehen“ (Task 3): Test-Bandit Kampf_Bandit_A – Jess-Teile unsichtbar, Fantasy-Modell sichtbar, beide Hände des
 #   Fantasy-Modells höchstens 20 cm von den Jess-Händen (Pose kommt an) im Stand und beim Laufen; im Mitspieler-Fenster ebenso.
-# Teil „Werte und Fraktion“ (Task 4): Bandit 120 Leben, keine Zufalls-Rüstung; greift den Spieler auf Sicht an (ohne Treffer);
+# Teil „Werte und Fraktion“ (Task 4): Bandit 90 Leben (Handtest 04.10., vorher 120), keine Zufalls-Rüstung; greift den Spieler auf Sicht an (ohne Treffer);
 #   ein Treffer von Bandit A macht Bandit B nicht feindlich und kostet B kein Leben.
 # Teil „Taumeln“ (Task 4d): Treffer-Reaktion eines Banditen höchstens alle 2,5 s (kein Dauer-Taumeln); pariert der Spieler,
 #   steht der Bandit 1,5 s ohne KI (greift nicht an) und kämpft danach weiter.
 # Teil „Flucht“ (Task 5): Bandit unter 25 % Leben läuft weg (Abstand wächst um ≥ 3 m in 3 s), greift nicht mehr an
 #   (Spieler-Leben bleibt), stirbt bei 0.
 # Teil „Lager“ (Task 6): Spieler trifft Bandit A → Bandit B 10 m weiter greift ebenfalls an (Alarm 30 m statt ESRPG 5 m).
-#   Anführer aus 9 m: holt aus (steht ca. 0,6 s) und stürmt dann los (schneller als 600 cm/s), trifft mit 32–48.
+#   Anführer aus 9 m: holt aus (steht ca. 0,6 s) und stürmt dann los (schneller als 600 cm/s), trifft (Ansturm-Schaden 30).
 # Teil „Verteilen“ (Task 4c): drei Nahkämpfer, die von derselben Seite kommen, stehen nach 9 s um den Spieler verteilt
-#   (kleinster Winkelabstand zwischen zwei Banditen ≥ 45°, alle näher als 3 m) und schlagen zu (≥ 3 Treffer in 9 s).
+#   (kleinster Winkelabstand zwischen zwei Banditen ≥ 45°, alle näher als 3 m) und schlagen zu (≥ 2 Treffer in 12 s; je Bandit ein Schlag alle 3 s).
 # Teil „Fluss“ (S7even 03.10.: „bewegen sich wie Bots, bissl flüssiger“ – Anlaufen und Umstellen im Kampf): drei Banditen
 #   verfolgen den Spieler, der seitlich wegläuft, und stellen sich um ihn; je Bild Drehtempo (°/s) und Beschleunigung
 #   (cm/s², über 0,1 s gemittelt): keine Rucke über 800 °/s, höchstens 8000 cm/s².
-# Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 24–36 (30 ± ESRPG-Streuung 20 %), Anführer
-#   (Kampf_Bandit_Chef) mit 32–48 (Mittel der Einzeltreffer) und hat 250 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
+# Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 14–22 (18 ± ESRPG-Streuung 20 %, Handtest 04.10.: vorher 30), Anführer
+#   (Kampf_Bandit_Chef) mit 20–30 (Mittel der Einzeltreffer) und hat 180 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
 import sys
 import traceback
 import unreal
@@ -161,8 +161,8 @@ def w_values():
     mh = b.get_editor_property("MaxHealth")
     print(f"{TAG} Werte: Leben {b.get_editor_property('Health'):.0f}/{mh:.0f}, Ausrüstung im Behälter "
           f"{len(b.get_editor_property('EquipmentContainer').call_method('GetItems')) if b.get_editor_property('EquipmentContainer') else '?'}")
-    if abs(mh - 120.0) > 0.5:
-        err(f"Bandit hat {mh:.0f} Leben, erwartet 120")
+    if abs(mh - 90.0) > 0.5:
+        err(f"Bandit hat {mh:.0f} Leben, erwartet 90")
     if b.get_editor_property("RandomizeEquipment") or b.get_editor_property("DropEquipmentItemsOnDeath"):
         err("Bandit würfelt Rüstung aus bzw. lässt sie fallen (unsichtbare Jess-Rüstung)")
 
@@ -176,12 +176,19 @@ def w_sight_start():
     b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=-90.0), False)
     hst.set_actor_location(unreal.Vector(2500.0, 600.0, 100.0), False, False)
     b.spawn_default_controller()
+    st["ws_t0"] = st["t"]
+
+
+def w_sight_watch():
+    # Sicht-Wahrnehmung meldet den Spieler nach dem Start der KI unterschiedlich schnell (04.10.: mal < 1,6 s, mal später)
+    if "ws_t0" in st and "ws_seen" not in st and bandit(0, "Kampf_Bandit_B").get_editor_property("TargetActor") == host():
+        st["ws_seen"] = st["t"] - st["ws_t0"]
 
 
 def w_sight_check():
     b = bandit(0, "Kampf_Bandit_B")
     t = b.get_editor_property("TargetActor")
-    print(f"{TAG} Fraktion: Bandit B sieht den Spieler (ohne Treffer) – Ziel {t.get_name() if t else None}")
+    print(f"{TAG} Fraktion: Bandit B sieht den Spieler (ohne Treffer) – Ziel {t.get_name() if t else None}, erkannt nach {st.get('ws_seen', -1):.1f} s")
     if t != host():
         err("Bandit greift den Spieler auf Sicht nicht an")
     calm_all()                 # sonst erschlägt B den Spieler (4 Treffer à 30), bevor die nächsten Teile laufen
@@ -276,6 +283,7 @@ def dmg_watch():
     hp = hst.get_editor_property("Health")
     if st.get("watch") and hp < st["hp_last"] - 0.5:
         st["drops"].append(round(st["hp_last"] - hp, 1))
+        st.setdefault("drop_times", []).append(st["t"])
     if hp < 75.0 and hst.get_editor_property("IsAlive"):
         refill_host(hst)
         hp = hst.get_editor_property("Health")
@@ -433,7 +441,7 @@ def f_start():
 
 def f_wound():
     b, hst = placed("Kampf_Bandit_B"), host()
-    hit(b, hst, b.get_editor_property("Health") - 20.0)   # auf 20 von 120 (< 25 %)
+    hit(b, hst, b.get_editor_property("Health") - 20.0)   # auf 20 von 90 (< 25 %)
     refill_host(hst)
     st["f_hp"] = hst.get_editor_property("Health")
     st["drops"], st["hp_last"], st["watch"] = [], st["f_hp"], True
@@ -578,9 +586,9 @@ def sp_check():
         err(f"Nahkämpfer stehen gebündelt (kleinster Winkelabstand {min(gaps):.0f}°, erwartet ≥ 45°)")
     if max(dists) > 300:
         err(f"ein Nahkämpfer kommt nicht heran (Abstände {dists})")
-    print(f"{TAG} Verteilen: Treffer auf den Spieler in 9 s: {len(st['drops'])}")
-    if len(st["drops"]) < 3:
-        err(f"verteilte Banditen schlagen kaum zu ({len(st['drops'])} Treffer in 9 s)")
+    print(f"{TAG} Verteilen: Treffer auf den Spieler in 12 s: {len(st['drops'])}")
+    if len(st["drops"]) < 2:   # Handtest 04.10.: je Bandit ein Schlag alle 3 s (vorher Kombos, ≥ 3 in 9 s)
+        err(f"verteilte Banditen schlagen kaum zu ({len(st['drops'])} Treffer in 12 s)")
     calm_all()
 
 
@@ -637,23 +645,58 @@ def fl_check():
     calm_all()
 
 
+# ---------- Ausholen (Handtest 04.10.: „Ausweichen kaum möglich, Animation kommt zu schnell“) ----------
+# Vorher: ESRPG-Schwertschlag in voller Geschwindigkeit, Treffer 0,28 s nach Schlagbeginn, Kombos ohne Pause.
+def at_start():
+    dmg_start("Kampf_Bandit_A", unreal.Vector(2000.0, 1000.0, 100.0))()
+    st["at_edges"], st["at_was"], st["drop_times"] = [], False, []
+
+
+def at_watch():
+    if "at_edges" not in st or st.get("at_done"):
+        return
+    now = bool(placed("Kampf_Bandit_A").get_editor_property("IsAttacking"))
+    if now and not st["at_was"]:
+        st["at_edges"].append(st["t"])
+    st["at_was"] = now
+
+
+def at_check():
+    st["at_done"], st["watch"] = True, False
+    edges, hits = st["at_edges"], st.get("drop_times", [])
+    winds = [round(h - max(e for e in edges if e <= h), 2) for h in hits if any(e <= h for e in edges)]
+    gaps = [round(b - a, 2) for a, b in zip(hits, hits[1:])]
+    # vorher (04.10.): Ausholzeit 0,25 s, Kombo-Treffer im Abstand 0,5 s (IsAttacking bleibt über die ganze Kombo an)
+    print(f"{TAG} Ausholen: Schlagbeginne {[round(e, 2) for e in edges]}, Treffer {[round(h, 2) for h in hits]}, "
+          f"Zeit Schlagbeginn -> Treffer {winds}, Abstand der Treffer {gaps}")
+    if len(hits) < 2:
+        err(f"Ausholen: zu wenig Treffer gemessen ({len(edges)} Schläge, {len(hits)} Treffer in 10 s)")
+    if winds and min(winds) < 0.45:
+        err(f"Ausholen: Treffer schon {min(winds):.2f} s nach Schlagbeginn (erwartet ≥ 0,45 s zum Ausweichen)")
+    if gaps and min(gaps) < 2.0:
+        err(f"Ausholen: Treffer folgen im Abstand {min(gaps):.2f} s (erwartet ≥ 2 s, keine Dauer-Kombo)")
+    calm_all()
+    refill_host(host())
+
+
 # Teile laufen je in einer eigenen frischen Play-Sitzung (Banditen alarmieren sich im 30-m-Umkreis gegenseitig und ESRPG
 # behält Ziele/Feindlisten – in einer gemeinsamen Sitzung verfälschten sich die Teile, 03.10.). Zeiten relativ zum Start (4 s).
 # Aufruf eines Teils: Tools/run_check.sh "Tools/check_bandits.py rollen_nah" ASH-BANDITCHECK; alle: Tools/check_bandits_all.sh
 PARTS = {
     "ki": [(0.0, k_start), (0.5, k_hit), (3.5, k_check)],
     "aussehen": [(0.0, v_idle), (0.5, v_walk_start), (1.6, v_walk)],
-    "werte": [(0.0, w_values), (0.2, w_sight_start), (1.8, w_sight_check), (2.1, w_friend_hit), (3.3, w_friend_check)],
+    "werte": [(0.0, w_values), (0.2, w_sight_start), (4.2, w_sight_check), (4.5, w_friend_hit), (5.7, w_friend_check)],
     "rollen_nah": [(0.0, r_roles), (0.2, dmg_start("Kampf_Bandit_A", unreal.Vector(2000.0, 1000.0, 100.0))),
-                   (6.2, dmg_check("Kampf_Bandit_A", 24.0, 36.0, 120.0))],
+                   (6.2, dmg_check("Kampf_Bandit_A", 14.0, 22.0, 90.0))],
     "rollen_chef": [(0.0, dmg_start("Kampf_Bandit_Chef", unreal.Vector(1000.0, 1000.0, 100.0))),
-                    (6.0, dmg_check("Kampf_Bandit_Chef", 32.0, 48.0, 250.0))],
+                    (6.0, dmg_check("Kampf_Bandit_Chef", 20.0, 30.0, 180.0))],
+    "ausholen": [(0.0, at_start), (10.0, at_check)],
     "bogen": [(0.0, bow_start), (12.2, bow_check)],
     "taumeln": [(0.0, s_hit1), (0.5, s_hit2), (3.5, s_hit3), (4.0, p_start), (5.1, p_parry), (5.8, p_during), (7.3, p_after)],
     "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
     "alarm": [(0.0, a_start), (1.0, a_hit), (2.5, a_check)],
     "ansturm": [(0.0, c_start), (6.0, c_check)],
-    "verteilen": [(0.0, sp_start), (9.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s
+    "verteilen": [(0.0, sp_start), (12.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s, danach je Bandit ein Schlag alle 3 s
     "fluss": [(0.0, fl_start), (5.0, fl_move), (11.0, fl_check)],
 }
 WANT = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
@@ -672,6 +715,8 @@ def tick(dt):
             dmg_watch()
             c_watch()
             fl_watch()
+            at_watch()
+            w_sight_watch()
         except Exception as e:
             err(f"Schaden-Messung: {e}")
             st["watch"] = False
