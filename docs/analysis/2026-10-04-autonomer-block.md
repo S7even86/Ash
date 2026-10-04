@@ -88,3 +88,35 @@ Scan: 0 kaputte Material-Instanzen in den neuen Packs, statische Verweisprüfung
 - **Ressourcen:** vorher nur am Start (2 Kupfer, 1 Eisen, 1 Lehm, 20 Kräuter/Beeren); Stein gab es nur aus diesen Erz-Felsen. Jetzt (`Tools/place_valley_resources.py`, Ordner `Ash/Ressourcen/<Art>`): 50 neue **Stein-Felsen** `BP_AshMine_Stone_01/02` (`Tools/add_stone_mines.py`: realistisches Modell MAE-Großfels/Brushify FantasyRock_02, Beute `Ash_Mine_Stone_Stage` Stein 4–7 + Feuerstein 40 %, eingespielt mit `Tools/ash_tables/apply_loot.py` – nur DT_LootLists, übrige Zeilen geprüft unverändert), 12 Kupfer (Westen), 9 Eisen (Berghänge, Ruine, Banditenlager), 18 Lehm (Ufer, Teich), 264 Beeren (Waldränder), 361 Moos (Wald), 220 Brennnessel (Dorf, Hof, Ufer), 262 Schafgarbe (Wiesen). `Tools/check_valley_resources.py` PASSED (Stein-Fels liefert Gegenstände und ist nach 120 Schaden abgebaut; jede Pflanzenart sammelbar).
 - Kupfer und Eisen nutzen weiter den ESRPG-Erzfelsen (Low-Poly, zur Unterscheidung). Eigene zerbrechliche Felsen mit sichtbarem Abbau-Fortschritt bleiben ein späteres Vorhaben (Analyse 01.10., ca. 9–12 Tage).
 - Handtest-Seite um Ressourcen und Wetter ergänzt (Version 2).
+
+## Nachtrag 04.10. abends (Brushify-Look: Klippen, Felsen, Büsche mit Stöcken, Fasern per Hand)
+- **Grafik wie im Lager:** Lumen mit Hardware-Raytracing, Virtual Shadow Maps, TSR, Nanite-Foliage, Distanzfeld für Laub, Editor auf „Episch“ 100 %. Die Brushify-Modelle sahen vorher schlecht aus wegen der Einstellungen, nicht wegen der Modelle. Brushify-Kiefern und -Fichten sind wieder drin.
+- **Klippen und Felsen wie in der Demo** (`Tools/dress_valley_brushify.py`, Ordner `Ash/Natur/Klippen` und `Ash/Natur/Findlinge`):
+  - 362 Klippen an steilen Hängen, Größe und Eingrabtiefe aus der Demo gemessen;
+  - 45 Felsmassive außerhalb des Spielbereichs;
+  - 140 Findlinge;
+  - Foliage: ca. 4.200 Felsen, 1.900 Geröll, 1.000 Kiesel.
+  - Orte, Wege, Fluss und Teich bleiben frei. Nanite auf allen Brushify-Felsen.
+- **Sammelbare Büsche mit Stöcken:**
+  - Neuer Gegenstand **Stock** (`Ash_Stick`), Beute `Ash_Bush` = Stock 2–4 + Fasern zu 60 %.
+  - Brushify-Busch klein/mittel/groß, insgesamt ca. 13.300: Unterholz, Waldrand-Gürtel, Wiesengruppen, am Fuß der Findlinge.
+  - Beim Sammeln schrumpft der Busch (groß → mittel → klein → weg) und wächst nach 15 Minuten nach.
+- **Fasern per Hand:**
+  - Neue sammelbare Grasbüschel aus Megascans-Reetgras (`Tools/add_grass_collectables.py`, `Tools/place_grass_tufts.py`), Beute `Ash_GrassTuft` = Fasern 2–3, wächst nach 10 Minuten nach.
+  - 3.378 Büschel in Grüppchen auf Wiesen, am Waldrand und am Wegrand, 47 davon im Umkreis von 35 m um den Start.
+  - Brennnessel, Schafgarbe und Büsche geben weiter nebenbei Fasern.
+  - Schilf am Ufer (Megascans Aquatic, gehört dir in Fab) als späterer Schritt.
+- **Sichtweiten:** Büsche und Felsen verschwanden ab 48 m (Wert aus der ESRPG-Vorlage). Jetzt: Büsche 250 m, Felsen 400 m, Geröll 150 m (`Tools/fix_foliage_cull.py`). Höhennebel etwas dichter.
+- **Nieswurz und Farn in echter Größe:** Das Nieswurz-Mesh ist 2,3 m breit und sah tropisch aus, jetzt 0,5–0,75 m. Farn jetzt 1,2–2 m statt bis 3,5 m.
+- **Prüfung `Tools/check_valley_resources.py` PASSED:**
+  - Busch sammeln legt Stöcke und Fasern ins Inventar, der große Busch wird zum mittleren.
+  - Grasbüschel sammeln legt Fasern ins Inventar, das Büschel verschwindet.
+  - Bestand aller Arten geprüft.
+- **Rundgang** in klarem Wetter, 13 Uhr: Start, Dorf, Wiese, alle drei Wälder, Banditenhügel, Hänge. Bildrate im Editor-Play 39–48 fps.
+- **Kaufempfehlung Abbau-Steine:** `docs/analysis/2026-10-04-kaufempfehlung-abbau-steine.md`. Zuerst eigenes Erzadern-Material ohne Kauf; wenn Kauf, dann Everflame Mineable Rocks (nur das Material); Hyper Mineable Rocks nicht kaufen.
+
+### Aufgefallen, noch offen
+- Werkbank am Start und Kiste im Anführerzelt sind noch ESRPG-Low-Poly (Paket 8).
+- Wegweiser am Start zeigt ein englisches Schild „The Inn“ (Vendor-Mesh), später durch ein deutsches oder neutrales Schild ersetzen.
+- Ferne Berghänge wirken im Dunst körnig-hell (Brushify-Fels-Schicht der Landschaft auf Distanz). Prüfen wir zusammen mit dem Landschaftsmaterial.
+- Push nur nach deinem Ja.
