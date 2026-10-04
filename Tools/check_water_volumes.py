@@ -1,0 +1,101 @@
+"""Prüfung der Wasser-Paare ohne Play (Plan docs/superpowers/plans/2026-10-04-wasser.md, Spec §8.1).
+Zu jedem BP_AshWaterVolume `AshWater_<X>` gehört genau ein Physics Volume `AshWater_<X>_PV` (Tag AshWater, Water Volume an,
+nicht räumlich geladen, gleiche Priority, gleiche Lage und Grundfläche). Am Fluss zusätzlich: keine Lücke entlang der
+sichtbaren Spline, Oberkante = Wasserspiegel, nicht breiter als das sichtbare Wasser.
+Aufruf: ue_remote.py "G:/Game/Tools/check_water_volumes.py [Karte] [von_m bis_m]" --project Ash   (Karte muss offen sein)"""
+import sys
+import unreal
+
+TAG = "ASH-WATERVOL"
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshTests"
+RANGE = (float(sys.argv[2]) * 100.0, float(sys.argv[3]) * 100.0) if len(sys.argv) > 3 else None
+MAX_WIDTH = 2000.0
+world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+if not world.get_path_name().startswith(MAP + "."):
+    raise RuntimeError(f"{TAG}: falsche Karte offen: {world.get_path_name()}")
+acts = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+errs = []
+
+
+def err(text):
+    errs.append(text)
+    print(f"{TAG} FEHLER {text}")
+
+
+bps = [a for a in acts if a.get_class().get_name() == "BP_AshWaterVolume_C"]
+all_pvs = [a for a in acts if isinstance(a, unreal.PhysicsVolume) and a.actor_has_tag("AshWater")]
+pvs = {a.get_actor_label(): a for a in all_pvs}
+print(f"{TAG} {MAP.split('/')[-1]}: {len(bps)} BP_AshWaterVolume, {len(all_pvs)} Physics Volumes mit Tag AshWater")
+if not bps and not all_pvs:
+    err("kein Wasser auf der Karte")
+for b in bps:
+    label = b.get_actor_label()
+    pv = pvs.pop(label + "_PV", None)
+    if pv is None:
+        err(f"{label}: kein Physics Volume {label}_PV")
+        continue
+    bo, be = b.get_actor_bounds(False)
+    po, pe = pv.get_actor_bounds(False)
+    top = po.z + pe.z
+    if abs(bo.x - po.x) > 30.0 or abs(bo.y - po.y) > 30.0 or abs(be.x - pe.x) > 30.0 or abs(be.y - pe.y) > 30.0:
+        err(f"{label}: Blueprint und Volume liegen auseinander (Mitte {abs(bo.x - po.x):.0f}/{abs(bo.y - po.y):.0f} cm, "
+            f"Größe {abs(be.x - pe.x) * 2:.0f}/{abs(be.y - pe.y) * 2:.0f} cm)")
+    if b.get_actor_rotation().pitch == 0.0 and abs(b.get_actor_location().z - top) > 5.0:
+        err(f"{label}: Fläche {b.get_actor_location().z - top:+.0f} cm zur Oberkante des Volumes")
+for rest in sorted(pvs):
+    err(f"{rest}: Physics Volume ohne Blueprint")
+for pv in all_pvs:
+    if not pv.get_editor_property("water_volume"):
+        err(f"{pv.get_actor_label()}: Water Volume aus")
+    if pv.get_editor_property("is_spatially_loaded"):
+        err(f"{pv.get_actor_label()}: räumlich geladen (muss immer geladen sein)")
+prios = sorted({pv.get_editor_property("priority") for pv in all_pvs})
+if len(prios) > 1:
+    err(f"unterschiedliche Priority {prios}")
+
+
+# ---------------------------------------------------------------- Fluss: Lücken, Oberkante, Breite
+def top_z_at(pv, p):
+    """Höhe der Oberseite des (evtl. geneigten) Quaders senkrecht über/unter dem Punkt p."""
+    t = pv.get_actor_transform()
+    up = unreal.MathLibrary.get_up_vector(pv.get_actor_rotation())
+    half_h = 100.0 * pv.get_actor_scale3d().z                    # Pinsel 200 cm hoch
+    c = pv.get_actor_location() + up * half_h                    # Mittelpunkt der Oberseite
+    if abs(up.z) < 1e-4:
+        return c.z
+    return c.z - (up.x * (p.x - c.x) + up.y * (p.y - c.y)) / up.z
+
+
+river_pvs = [pv for pv in all_pvs if pv.get_actor_label().startswith("AshWater_Fluss_")]
+river = next((a for a in acts if a.get_actor_label() == "Ash_Fluss"), None)
+if river_pvs and river is None:
+    err("Fluss-Volumes vorhanden, aber kein Ash_Fluss")
+if river_pvs and river is not None:
+    sp = river.get_water_spline()
+    length = sp.get_spline_length()
+    s0, s1 = RANGE if RANGE else (0.0, length)
+    s, gaps, tops = s0, 0, 0
+    while s <= min(s1, length):
+        p = sp.get_location_at_distance_along_spline(s, unreal.SplineCoordinateSpace.WORLD)
+        probe = unreal.Vector(p.x, p.y, p.z - 50.0)
+        hits = [pv for pv in river_pvs if pv.encompasses_point(probe, 0.0)[0]]
+        if not hits:
+            gaps += 1
+            if gaps <= 8:
+                err(f"Lücke bei {s / 100:.0f} m der Flusslinie")
+        else:
+            top = max(top_z_at(pv, p) for pv in hits)
+            if abs(top - p.z) > 2.0:
+                tops += 1
+                if tops <= 8:
+                    err(f"Oberkante {top - p.z:+.1f} cm zum Wasserspiegel bei {s / 100:.0f} m")
+        s += 200.0
+    if gaps > 8 or tops > 8:
+        err(f"insgesamt {gaps} Lücken, {tops} Abweichungen der Oberkante")
+    for pv in river_pvs:
+        w = 200.0 * pv.get_actor_scale3d().y
+        if w > MAX_WIDTH + 1.0:
+            err(f"{pv.get_actor_label()}: {w / 100:.1f} m breit (höchstens {MAX_WIDTH / 100:.0f} m)")
+    print(f"{TAG} Fluss: {len(river_pvs)} Volumes, geprüft {s0 / 100:.0f}..{min(s1, length) / 100:.0f} m von {length / 100:.0f} m")
+
+print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
