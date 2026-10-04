@@ -1,0 +1,45 @@
+"""Banditenlager-Verwalter ins neue Tal (Paket 7b Task 7, Tools/add_bandit_camp.mjs): Standardwerte am Blueprint, ein
+BP_AshBanditCamp in der Lagermitte (Ordner Ash/Banditenlager/Verwalter), Plätze aus den TargetPoints Bandit_Nah_1..3,
+Bandit_Bogen_1..2, Bandit_Anfuehrer (populate_new_valley.py banditenlager). Feste negative SaveID (gehört zur Karte),
+nicht räumlich geladen (Server braucht ihn ab Spielstart). Mehrfach ausführbar.
+Aufruf: ue_remote.py "G:/Game/Tools/place_bandit_camp.py" --project Ash   (L_AshValley offen, kein Play)"""
+import unreal
+
+TAG = "ASH-CAMP"
+MAP = "/Game/Ash/World/Maps/L_AshValley"
+LABEL = "Ash_Banditenlager_Verwalter"
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft")
+if not world.get_path_name().startswith(MAP + "."):
+    raise RuntimeError(f"{TAG}: falsche Karte offen")
+bp = unreal.load_asset("/Game/Ash/Systems/Combat/BP_AshBanditCamp")
+cdo = unreal.get_default_object(bp.generated_class())
+for k, v in {"RespawnDays": 5, "CampRadius": 12000.0, "SpawnDelay": 4.0, "CheckInterval": 5.0, "EmptySinceDay": -1}.items():
+    cdo.set_editor_property(k, v)
+unreal.EditorAssetLibrary.save_loaded_asset(bp, False)
+
+points = {a.get_actor_label(): a for a in eas.get_all_level_actors() if isinstance(a, unreal.TargetPoint) and a.get_actor_label().startswith("Bandit_")}
+spots = {"MeleeSpots": [f"Bandit_Nah_{i}" for i in (1, 2, 3)], "ArcherSpots": ["Bandit_Bogen_1", "Bandit_Bogen_2"], "LeaderSpots": ["Bandit_Anfuehrer"]}
+missing = [n for ns in spots.values() for n in ns if n not in points]
+if missing:
+    raise RuntimeError(f"{TAG}: TargetPoints fehlen {missing}")
+for a in eas.get_all_level_actors():
+    if a.get_actor_label() == LABEL:
+        eas.destroy_actor(a)
+locs = [points[n].get_actor_location() for ns in spots.values() for n in ns]
+center = unreal.Vector(sum(l.x for l in locs) / len(locs), sum(l.y for l in locs) / len(locs), sum(l.z for l in locs) / len(locs))
+camp = eas.spawn_actor_from_class(bp.generated_class(), center)
+camp.set_actor_label(LABEL)
+camp.set_folder_path("Ash/Banditenlager/Verwalter")
+camp.set_editor_property("is_spatially_loaded", False)
+for var, names in spots.items():
+    ts = []
+    for n in names:
+        p = points[n]
+        ts.append(unreal.Transform(p.get_actor_location() + unreal.Vector(0, 0, 100), p.get_actor_rotation(), unreal.Vector(1, 1, 1)))
+    camp.set_editor_property(var, ts)
+camp.set_editor_property("SaveID", -910001)
+print(f"{TAG} Verwalter bei {center}, Plätze {[len(v) for v in spots.values()]}, gespeichert "
+      f"{unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")

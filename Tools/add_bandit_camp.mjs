@@ -1,0 +1,159 @@
+// Paket 7b Task 7 (Plan docs/superpowers/plans/2026-10-03-paket7b-banditen.md): Banditenlager-Verwalter BP_AshBanditCamp.
+// Kind von BP_AshSaveActor (feste negative SaveID am platzierten Actor, Tools/place_bandit_camp.py). Server:
+//   StartCamp (BeginPlay): nach SpawnDelay s besetzen, falls nicht leer gespeichert und keine Banditen am Platz (Laden kam zuvor);
+//     danach alle CheckInterval s CampTick.
+//   CampTick: zählt lebende Banditen (BP_AshEnemy_Bandit_Base) im Umkreis CampRadius. Keiner mehr -> EmptySinceDay = DayCount
+//     des Wettermanagers. Leer und RespawnDays Spieltage vergangen -> neu besetzen (MeleeSpots/ArcherSpots/LeaderSpots).
+//   Zählen über den Umkreis statt über Verweise: ESRPG speichert die Banditen selbst und erzeugt sie beim Laden neu.
+//   Speichern/Laden: EmptySinceDay (GetFormattedVariables_BPI/LoadData_BPI wie beim Wettermanager).
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit_camp.mjs   (Editor offen, kein Play)
+//   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit.mjs   (Editor offen, kein Play)
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+const TAG = { refPath: "/Script/GameplayTags.GameplayTag" };
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const short = bp => bp.split(".").pop();
+
+// Funktion (neu) schreiben. params: [Name, Typ] = Eingang, [Name, Typ, "out"] = Rückgabe.
+// Vorhandene Funktion: Knoten bis auf Eingang/Rückgabe-Definition löschen – Entfernen und neu Anlegen in einer Sitzung
+// vergibt sonst den Namen <Name>_0.
+async function writeFn(bp, name, params, code) {
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else await ensureFn(bp, name, params);
+  await call("write_graph_dsl", { graph, code });
+  console.log(`ASH-CAMP Funktion ${short(bp)}.${name} geschrieben`);
+}
+const compile = async bp => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: true }); console.log(`ASH-CAMP ${short(bp)} kompiliert`); };
+
+// Variablen anlegen, falls sie fehlen. Eintrag: [Name, Typ, {container, rep, category}]; Typ = Grundtyp als Text
+// ('float', 'int', 'bool' …), {refPath: Struct} oder {class: Klassenpfad} für Objekt-Verweise.
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
+    if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
+  }
+  return have;
+}
+
+// Rückgabe/Eingang mit Struct- oder Objekt-Typ an einer schon angelegten Funktion ergänzen (writeFn kann nur Grundtypen)
+async function ensureFn(bp, name, params) {
+  if ((await graphNames(bp)).includes(name)) return;
+  const graph = await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+  for (const [pn, pt, dir] of params) {
+    const input_param = dir !== "out";
+    if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param });
+    else if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param });
+    else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param });
+  }
+}
+
+const CAMP = "/Game/Ash/Systems/Combat/BP_AshBanditCamp.BP_AshBanditCamp";
+const BANDIT_BASE = "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base_C";
+const ROLE = r => `/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_${r}.BP_AshEnemy_Bandit_${r}_C`;
+const camp = { category: "Ash|Camp" };
+const T = { refPath: "/Script/CoreUObject.Transform" };
+await ensureVars(CAMP, [["MeleeSpots", T, { ...camp, container: "ARRAY" }], ["ArcherSpots", T, { ...camp, container: "ARRAY" }],
+  ["LeaderSpots", T, { ...camp, container: "ARRAY" }], ["RespawnDays", "int", camp], ["CampRadius", "float", camp],
+  ["SpawnDelay", "float", camp], ["CheckInterval", "float", camp], ["EmptySinceDay", "int", camp], ["SaveVars", "string", { container: "ARRAY" }], ["AliveCount", "int"]]);
+for (const v of ["MeleeSpots", "ArcherSpots", "LeaderSpots", "RespawnDays", "CampRadius", "EmptySinceDay"])
+  await call("set_variable_instance_editable", { blueprint: { refPath: CAMP }, variable_name: v, instance_editable: true });
+await call("compile_blueprint", { blueprint: { refPath: CAMP }, warnings_as_errors: false });
+const V = n => `(Variables|Ash|Camp|Get${n})`;
+
+await writeFn(CAMP, "SpawnRole", [], `(fn SpawnRole ()
+  ; Server: alle Plätze der drei Rollen besetzen, jeder Bandit bekommt seinen KI-Controller
+  (for t ${V("MeleeSpots")}
+    (bind b (Game|SpawnActorfromClass :Class "${ROLE("Melee")}" :SpawnTransform t :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+    (Pawn|SpawnDefaultController :self b))
+  (for t ${V("ArcherSpots")}
+    (bind b (Game|SpawnActorfromClass :Class "${ROLE("Archer")}" :SpawnTransform t :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+    (Pawn|SpawnDefaultController :self b))
+  (for t ${V("LeaderSpots")}
+    (bind b (Game|SpawnActorfromClass :Class "${ROLE("Leader")}" :SpawnTransform t :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+    (Pawn|SpawnDefaultController :self b)))`);
+
+await writeFn(CAMP, "CountAlive", [["Alive", "int", "out"]], `(fn CountAlive ()
+  ; lebende Banditen im Umkreis CampRadius um das Lager (auch die von ESRPG beim Laden neu erzeugten)
+  (Variables|Default|SetAliveCount 0)
+  (for a (Actor|GetAllActorsOfClass :ActorClass "${BANDIT_BASE}")
+    (if (and (Class|BPCharacterBase|GetIsAlive :self a)
+             (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) (Transformation|GetActorLocation)) ${V("CampRadius")}))
+      (Variables|Default|SetAliveCount (+ (Variables|Default|GetAliveCount) 1))))
+  (return (Variables|Default|GetAliveCount)))`);
+
+await writeFn(CAMP, "TrySpawn", [], `(fn TrySpawn ()
+  ; Server, SpawnDelay s nach BeginPlay (nach dem Laden): besetzen, wenn das Lager nicht leer gespeichert ist und niemand da ist
+  (bind alive (CallFunction|CountAlive))
+  (if (and (< ${V("EmptySinceDay")} 0) (== alive 0))
+    (CallFunction|SpawnRole)))`);
+
+await writeFn(CAMP, "CampTick", [], `(fn CampTick ()
+  ; Server: leer geworden -> Tag merken; leer seit RespawnDays Spieltagen -> neu besetzen
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (bind day (Class|BPAshWeatherManager|GetDayCount :self manager))
+      (if (< ${V("EmptySinceDay")} 0)
+        (bind alive (CallFunction|CountAlive))
+        (if (== alive 0)
+          (Variables|Ash|Camp|SetEmptySinceDay day))
+        (else
+          (if (>= (- day ${V("EmptySinceDay")}) ${V("RespawnDays")})
+            (Variables|Ash|Camp|SetEmptySinceDay -1)
+            (CallFunction|SpawnRole)))))
+    (:"Is Not Valid")))`);
+
+await writeFn(CAMP, "StartCamp", [], `(fn StartCamp ()
+  (if (Networking|HasAuthority)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TrySpawn" :Time ${V("SpawnDelay")} :bLooping false)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "CampTick" :Time ${V("CheckInterval")} :bLooping true)))`);
+
+await writeFn(CAMP, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
+  (Utilities|Array|Clear (Variables|Default|GetSaveVars))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "EmptySinceDay" ${V("EmptySinceDay")}))
+  (return (Variables|Default|GetSaveVars)))`);
+
+await writeFn(CAMP, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
+  ; Fehlt der Eintrag (neues Spiel), bleibt alles wie es ist. Immer "true" (ESRPG meldet "false" als Fehler).
+  (bind (found data) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) SaveData (Variables|SaveSystem|GetSaveID)))
+  (if found
+    (bind (cls transform vars) (Utilities|Struct|BreakSTRSaveDataActor data))
+    (bind (okEmpty empty) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "EmptySinceDay"))
+    (Variables|Ash|Camp|SetEmptySinceDay (select okEmpty empty ${V("EmptySinceDay")}))
+    (return true)
+    (else
+      (return true))))`);
+
+{
+  const graph = { refPath: `${CAMP}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (CallFunction|StartCamp))` });
+}
+await compile(CAMP);
+console.log("ASH-CAMP fertig");

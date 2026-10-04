@@ -17,6 +17,9 @@ if not world.get_path_name().startswith(MAP + "."):
 OAK = unreal.load_asset("/Game/Ash/Items/Resources/FT_AshTree_Oak")
 SPRUCE = unreal.load_asset("/Game/Ash/Items/Resources/FT_AshTree_Spruce")
 rnd = random.Random(4102026)
+wpl = unreal.WorldPartitionBlueprintLibrary      # alle Gelände-/Foliage-Teile laden (sonst Absturz in add_instances, 04.10.)
+wpl.load_actors([d.get_editor_property("guid") for d in wpl.get_actor_descs()
+                 if any(k in str(d.get_editor_property("native_class")) for k in ("Landscape", "InstancedFoliageActor"))])
 
 # Wälder: (Name, Mitte X/Y m, Halbachsen m, Drehung°, Anzahl, Eichen-Anteil)
 FORESTS = [("Westwald", (-36, -625), (600, 245), 0, 3000, 0.45),
@@ -83,4 +86,33 @@ for name, (cx, cy), (ax, ay), rot, n, oak_share in FORESTS:
         unreal.InstancedFoliageActor.add_instances(world, SPRUCE, spruces)
     total += len(oaks) + len(spruces)
     print(f"{TAG} {name}: {len(oaks)} Eichen, {len(spruces)} Fichten (zu steil ausgelassen {steep}, Versuche {tries})")
+# Wiesen (04.10. mittags, "Tal sieht leer aus"): Baumgruppen (5-12 Bäume, Radius 8-18 m) und einzelne Bäume außerhalb der Wälder
+oaks, spruces = [], []
+def meadow_tree(x, y, share):
+    if not ok_spot(x, y) or any(((x - cx) / ax) ** 2 + ((y - cy) / ay) ** 2 <= 1.1 for _, (cx, cy), (ax, ay), *_ in FORESTS):
+        return
+    g = ground(x, y)
+    if g is None or g[1].z < math.cos(math.radians(28)):
+        return
+    t = unreal.Transform(unreal.Vector(x * M, y * M, (g[0] - 0.3) * M), unreal.Rotator(0, 0, rnd.uniform(0, 360)),
+                         unreal.Vector(1, 1, 1) * rnd.uniform(0.8, 1.3))
+    (oaks if rnd.random() < share else spruces).append(t)
+groves = 0
+while groves < 70:
+    gx, gy = rnd.uniform(PLAY[0] + 30, PLAY[1] - 30), rnd.uniform(PLAY[2] + 30, PLAY[3] - 30)
+    if not ok_spot(gx, gy):
+        continue
+    groves += 1
+    r = rnd.uniform(8, 18)
+    for _ in range(rnd.randint(5, 12)):
+        a, d = rnd.uniform(0, 2 * math.pi), r * math.sqrt(rnd.random())
+        meadow_tree(gx + d * math.cos(a), gy + d * math.sin(a), 0.75)
+for _ in range(450):
+    meadow_tree(rnd.uniform(*PLAY[:2]), rnd.uniform(*PLAY[2:]), 0.85)
+if oaks:
+    unreal.InstancedFoliageActor.add_instances(world, OAK, oaks)
+if spruces:
+    unreal.InstancedFoliageActor.add_instances(world, SPRUCE, spruces)
+total += len(oaks) + len(spruces)
+print(f"{TAG} Wiesen: {len(oaks)} Eichen, {len(spruces)} Fichten in {groves} Gruppen und einzeln")
 print(f"{TAG} gesamt {total} Bäume; gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
