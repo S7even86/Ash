@@ -59,3 +59,18 @@ Scan: 0 kaputte Material-Instanzen in den neuen Packs, statische Verweisprüfung
 6. **Ansehen und anpassen:** die Platzierungen im Tal sind eine erste Anordnung; die Ordner lassen sich einzeln neu setzen (`Tools/populate_new_valley.py <abschnitt>`).
 7. **Tag-/Nacht-Geräusche:** Das neue Tal hat keine MGE-Tageszeit mehr, dadurch fehlen die Tag-/Nacht-Geräusche der alten Karte – gehört zu „Funktionen später“.
 8. **Push:** alles ist nur lokal committet.
+
+## Nachtrag 04.10. vormittags (S7even: „Tal sieht leer aus, defekte Meshes“, „Punkte von gestern abarbeiten“, „alle Bäume fällbar“)
+- **Sechs kaputte Packs repariert:** Brushify, Medieval Houses Vol 2, UltimateFarming, Watermills, Windmills, Modular Medieval Town frisch über den Epic Launcher (Fab-Bibliothek → AshLager) geholt, im Lager am Stück nach `Vendor` (headless `lager_sort_pack.py`), `ResavePackages`, dann `Tools/replace_vendor_packs.sh` in Ash (alte Fassung in `Ash/Saved/VendorBackup/2026-10-04/kaputt`, Lager-Reste in `AshLager/Saved/Alt_Originale_2026-10-04` und `Alt_Vendor_kaputt_2026-10-04`). `Tools/scan_broken_mis.py`: 0 kaputte Material-Instanzen; Brushify 17 leere **optionale** Overlay-Texturen = Herstellerstand. Dorfhäuser zeigen wieder Stein und Stroh. Wetter-Funktion in Brushify `M_Landscape` neu eingesetzt.
+- **Tal gefüllt:** ~40.000 Bodendecker (`Tools/scatter_valley_ground.py`, Typen `FT_Tal_*`), 70 Baumgruppen + Einzelbäume auf den Wiesen (`plant_valley_forests.py`), insgesamt 4485 Bäume.
+- **Alle Bäume fällbar:** Prüfung `Tools/check_valley_trees.py` PASSED (kein Foliage-Baum ohne Tausch-Bauteil; Eiche/Fichte werden beim Axthieb zum Ernte-Baum).
+- **Fichten grün:** Hersteller-Look war schon am 29.09. gelbbraun (altes Testbild). Eigenes Modell `SM_AshTree_Spruce_Gruen` mit `MI_Ash_Fichte_Blatt` für Foliage-Typ und Ernte-Blueprint.
+- **Banditenlager-Spawner (7b Task 7):** `BP_AshBanditCamp` (`Tools/add_bandit_camp.mjs`, `place_bandit_camp.py`), besetzt 3 Nah/2 Bogen/1 Anführer, nach dem Leerwerden 5 Spieltage bis zur Neubesetzung, speichert „leer seit Tag X“. `Tools/check_bandit_camp.py` PASSED. Speichern/Laden über das Hauptmenü noch nicht von Hand geprüft.
+- **Abstürze unterwegs (3×, Ursache gefunden):** Foliage per Python in nicht geladenen World-Partition-Zellen → vorher alle Gelände-/Foliage-Teile laden; per Factory angelegte Foliage-Typen → Kopie einer ESRPG-Vorlage. Eine ungespeicherte Gelände-Änderung (Autosicherung 09:51) habe ich übernommen (altes Stück in der Notiz-Ablage gesichert).
+- **Bildrate:** Wald 43 fps, Wiese/Dorf 52–57 fps (Editor-Play, 1 Fenster).
+
+### Weiter offen
+- Acker/Feldweg-Schicht und Glätten am Start-Plateau: Python kann keine Landschafts-Schicht benennen bzw. du formst das Gelände selbst → bei dir.
+- Wiese zwischen Start und Dorf: Weg (Feldweg malen) fehlt noch.
+- Ruine im Sandstein-Look (Modular Lost Ruins Kit) – passt evtl. nicht zum Mittelalter-Stil, Entscheidung bei dir.
+- Push nur nach deinem Ja.
