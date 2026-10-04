@@ -1,0 +1,33 @@
+<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<rect width="720" height="340" fill="#ffffff"/>
+<text x="20" y="22" font-weight="bold" font-size="14" fill="#333">C1  zwei lose Teile</text>
+<g transform="translate(20,40)">
+<path fill="#8a7a5a" opacity=".45" d="M0 60 L70 60 L110 150 L210 150 L250 60 L320 60 L320 200 L0 200 Z"/>
+<path fill="#3a8fd0" opacity=".22" d="M78 78 L242 78 L210 150 L110 150 Z"/>
+<rect fill="#e0a020" fill-opacity=".25" stroke="#e0a020" stroke-width="2" x="72" y="78" width="176" height="76"/>
+<line stroke="#2f7fd0" stroke-width="4" x1="72" y1="78" x2="248" y2="78"/>
+<text fill="#a06c00" x="118" y="122">Physics Volume</text>
+<text fill="#a06c00" x="112" y="140">= hier schwimmt man</text>
+<text fill="#2f7fd0" x="100" y="70">Wasserfläche (eigenes Objekt)</text>
+<text fill="#555" x="0" y="225">Volume und Fläche sind getrennt.</text>
+<text fill="#555" x="0" y="243">Daten (Fluss/Teich, Qualität) als Tags</text>
+<text fill="#555" x="0" y="261">am Volume. Verschiebst du eines,</text>
+<text fill="#555" x="0" y="279">musst du das andere nachziehen.</text>
+</g>
+<text x="390" y="22" font-weight="bold" font-size="14" fill="#333">C2  ein Blueprint hält alles zusammen</text>
+<g transform="translate(390,40)">
+<path fill="#8a7a5a" opacity=".45" d="M0 60 L70 60 L110 150 L210 150 L250 60 L320 60 L320 200 L0 200 Z"/>
+<path fill="#3a8fd0" opacity=".22" d="M78 78 L242 78 L210 150 L110 150 Z"/>
+<rect fill="#e0a020" fill-opacity=".25" stroke="#e0a020" stroke-width="2" x="72" y="78" width="176" height="76"/>
+<line stroke="#2f7fd0" stroke-width="4" x1="72" y1="78" x2="248" y2="78"/>
+<rect fill="none" stroke="#2e9a58" stroke-width="2.5" stroke-dasharray="7 5" x="60" y="40" width="200" height="124"/>
+<text fill="#2e9a58" x="64" y="34">BP_AshWaterVolume</text>
+<text fill="#a06c00" x="118" y="122">Physics Volume</text>
+<text fill="#a06c00" x="112" y="140">(gehört dazu)</text>
+<text fill="#2f7fd0" x="96" y="70">Fläche + Daten + Trinken</text>
+<text fill="#555" x="0" y="225">Das Blueprint ist das, was du siehst</text>
+<text fill="#555" x="0" y="243">und anfasst. Es enthält Fläche, Daten</text>
+<text fill="#555" x="0" y="261">und Trinken. Das Schwimm-Volume wird</text>
+<text fill="#555" x="0" y="279">vom Werkzeug passend dazugesetzt.</text>
+</g>
+</svg>
