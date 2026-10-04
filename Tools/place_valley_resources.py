@@ -2,8 +2,8 @@
 Abbau als Blueprints (ESRPG-Minen haben keinen Foliage-Weg), Ordner Ash/Ressourcen/<Art>:
   Stein   BP_AshMine_Stone_01/02 (Tools/add_stone_mines.py) – Waldränder, Hänge, Wiesen
   Kupfer  BP_AshMine_Copper – Wildnis im Westen (Y < 0)
-  Eisen   BP_Mine_Iron (ESRPG) – Hänge zu den Bergen, Umgebung Ruine/Banditenlager
-  Lehm    BP_Collectable_Clay (ESRPG) – Flussufer und Teich
+  Eisen   BP_AshMine_Iron (realistisch, Tools/realistic_resources.py) – Hänge zu den Bergen, Umgebung Ruine/Banditenlager
+  Lehm    BP_AshCollectable_Clay (realistisch) – Flussufer und Teich
 Sammeln als ESRPG-Foliage (FT_AshCollectable_*): Beeren an Waldrändern, Moos im Wald, Brennnessel an Dorf/Hof/Ufer, Schafgarbe
 auf Wiesen. Spart Orte, Wege, Fluss und steile Hänge aus. Mehrfach ausführbar (ersetzt Ordner und Foliage-Instanzen dieser Typen).
 Aufruf: ue_remote.py "G:/Game/Tools/place_valley_resources.py" --project Ash --timeout 900   (L_AshValley offen, kein Play)"""
@@ -166,8 +166,8 @@ while done < 20 and tries < 8000:                   # weitere Stein-Felsen auf W
         done += 1
 counts["Stein"] = n_before + done
 scatter_bp("Kupfer", 12, west_wild, [RES + "BP_AshMine_Copper"], (1.0, 1.4), spacing=40)
-scatter_bp("Eisen", 9, near_edge, ["/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Mine/BP_Mine_Iron"], (1.0, 1.4), spacing=40, max_slope=30)
-scatter_bp("Lehm", 18, bank, ["/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Collectable/BP_Collectable_Clay"], spacing=20,
+scatter_bp("Eisen", 9, near_edge, [RES + "BP_AshMine_Iron"], (1.0, 1.4), spacing=40, max_slope=30)
+scatter_bp("Lehm", 18, bank, [RES + "BP_AshCollectable_Clay"], spacing=20,
            river_min=12, max_slope=30)
 
 # ---------- Sammeln (Foliage) ----------

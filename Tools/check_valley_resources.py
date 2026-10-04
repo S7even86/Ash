@@ -17,13 +17,13 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
 R = "/Game/Ash/Items/Resources/"
 C = {n: unreal.load_asset(p).generated_class() for n, p in {
     "Stein1": R + "BP_AshMine_Stone_01", "Stein2": R + "BP_AshMine_Stone_02", "Kupfer": R + "BP_AshMine_Copper",
-    "Eisen": "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Mine/BP_Mine_Iron",
-    "Lehm": "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Collectable/BP_Collectable_Clay",
+    "Eisen": R + "BP_AshMine_Iron",
+    "Lehm": R + "BP_AshCollectable_Clay",
     "PC": "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"}.items()}
 KINDS = [("Beeren", "BP_AshInstanced_Berry", "BP_AshCollectable_Berry"), ("Moos", "BP_AshInstanced_Moss", "BP_AshCollectable_Herb_Moss"),
          ("Brennnessel", "BP_AshInstanced_Nettle", "BP_AshCollectable_Herb_Nettle"), ("Schafgarbe", "BP_AshInstanced_Yarrow", "BP_AshCollectable_Herb_Yarrow")]
 IC = {k: (unreal.load_asset(R + ic).generated_class(), unreal.load_asset(R + h).generated_class()) for k, ic, h in KINDS}
-MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 70, "Lehm": 15, "Beeren": 200, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200}
+MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 8, "Lehm": 15, "Beeren": 200, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200}
 st = {"t": 0.0, "i": 0, "errs": [], "rock": None, "before": set()}
 
 
@@ -69,11 +69,34 @@ def hit_rock():
           f"({rock.get_distance_to(p) / 100:.0f} m) 3x getroffen")
 
 
+def hit_ores():
+    p = player()
+    st["ores"] = []
+    for k in ("Kupfer", "Eisen"):
+        ore = min(unreal.GameplayStatics.get_all_actors_of_class(world(), C[k]), key=lambda r: r.get_distance_to(p))
+        st["ores"].append((k, ore, near(ore, 4)))
+        for _ in range(3):
+            ore.call_method("HitMine", (ore.get_actor_location(), 40.0, p.get_controller()))
+
+
+def check_ores():
+    for k, ore, before in st["ores"]:
+        new = [a.get_class().get_name() for a in near(ore, 4) - before]
+        chaos = [n for n in new if "Chaos" in n]
+        print(f"{TAG} {k}: abgebaut {ore.get_editor_property('DestructedStage4')}, neue Actors {new[:8]}")
+        if not ore.get_editor_property("DestructedStage4") or not any(n == "BP_Item_C" for n in new):
+            err(f"{k}: nicht abgebaut oder keine Beute")
+        if chaos:
+            err(f"{k}: Low-Poly-Splitter erschienen {chaos}")
+
+
 def check_rock():
     rock = st["rock"]
     new = [a.get_class().get_name() for a in near(rock, 4) - st["before"]]
     done = rock.get_editor_property("DestructedStage4")
     print(f"{TAG} Stein-Fels: abgebaut {done}, neue Actors {new[:10]}")
+    if any("Chaos" in n for n in new):
+        err("Stein-Fels: Low-Poly-Splitter erschienen")
     if not done:
         err("Stein-Fels nach 120 Schaden nicht abgebaut")
     if not new:
@@ -102,7 +125,7 @@ def touch_plants():
             err(f"{k}: Anfassen ergab keinen Sammel-Actor")
 
 
-STEPS = [(8.0, census), (9.0, hit_rock), (12.0, check_rock), (13.0, touch_plants), (14.0, None)]
+STEPS = [(8.0, census), (9.0, hit_rock), (9.5, hit_ores), (12.0, check_rock), (12.5, check_ores), (13.0, touch_plants), (14.0, None)]
 
 
 def tick(dt):
