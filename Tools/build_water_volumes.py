@@ -1,5 +1,5 @@
 """Spielwasser am Fluss (Plan docs/superpowers/plans/2026-10-04-wasser.md, Spec §6): setzt entlang der sichtbaren Fluss-Spline
-(Ash_Fluss, Water-Plugin) Paare aus Physics Volume (Water Volume) und BP_AshWaterVolume (unsichtbare ESRPG-Wasserfläche).
+(Ash_Fluss, Water-Plugin) Paare aus Physics Volume (Water Volume) und BP_AshWaterVolume (Fläche vom Objekttyp Water für Luft/Platscher/Trinken; sichtbar ist das Wasser von Mapbau).
 Abschnitt 20 m, Überlappung 3 m, Breite = sichtbare Wasserbreite (höchstens 20 m), Oberkante = Wasserspiegel (Spline-Z),
 Quader ums Gefälle geneigt. Liest die Spline nur – Fluss, Schilf und Teich bleiben unberührt.
 Je Paar zusätzlich ein PostProcessVolume <Label>_PP (Unterwasser-Optik nach ESRPG-Demo: PI_LocalFog_UnderWater).
@@ -40,7 +40,7 @@ water_cls = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume")
 UNDERWATER = unreal.load_asset("/Game/EasySurvivalRPG/Materials/PostProcess/PI_LocalFog_UnderWater")
 
 
-def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder, show_surface=False):
+def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder):
     """Physics Volume + Wasser-Blueprint + Unterwasser-PostProcess; mid = Mitte der Oberseite (Wasserspiegel)."""
     up = unreal.MathLibrary.get_up_vector(rot)
     scale = unreal.Vector(size_x / 200, size_y / 200, depth / 200)
@@ -59,9 +59,6 @@ def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder, sh
     bp.set_editor_property("WaterType", water_type)
     bp.set_editor_property("WaterQuality", quality)
     bp.set_editor_property("is_spatially_loaded", False)
-    if not show_surface:
-        for c in bp.get_components_by_class(unreal.PrimitiveComponent):
-            c.set_editor_property("visible", False)              # sichtbar ist das Wasser von Mapbau; Kollision bleibt
     bp.set_actor_label(label)
     bp.set_folder_path(folder)
 

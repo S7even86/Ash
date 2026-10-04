@@ -6,19 +6,28 @@ import unreal
 
 TAG = "ASH-WATER"
 FOLDER = "/Game/Ash/Systems/Water"
-WATER_PLANE = "/Game/EasySurvivalRPG/Blueprints/Misc/WaterSurfaceSystem/BP_WaterPlane"
+# Elternklasse: leichtes ESRPG-Objekt (Actor) mit BPI_InteractionObject – ein Interface lässt sich per Skript nicht nachrüsten,
+# und die ESRPG-Interaktion (E) ruft TryInteract_BPI am getroffenen Actor auf dem Server (BP_InteractionComponent).
+SWITCHER = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Switchers/BP_InteractionSwitcher_Base"
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 # (Ordner, Name, Elternklasse)
 ASSETS = [
-    (FOLDER, "BP_AshWaterVolume", WATER_PLANE),          # Wasserfläche (ESRPG) + Daten + Trinken; Schwimmen macht das Physics Volume
+    (FOLDER, "BP_AshWaterVolume", SWITCHER),             # Wasserfläche (Objekttyp Water) + Daten + Trinken; Schwimmen macht das Physics Volume
+    (FOLDER, "AC_AshWater", "/Script/Engine.ActorComponent"),   # Spieler: Trinken/Füllen, Nässe, Schwimm-Ausdauer
 ]
 # Bauteile in Blueprints: (Blueprint, Klasse, Name)
-COMPONENTS = []
+COMPONENTS = [
+    # Fläche auf Spiegelhöhe, 15 x 15 m bei Maßstab 1, 60 cm dick wie die Kollision der ESRPG-Wasserfläche (Treffer von oben bei +30 cm).
+    # Kollision (Objekttyp Water, WaterTrace + Visibility = Block) setzt das Blueprint beim Spielstart (add_water.mjs).
+    (f"{FOLDER}/BP_AshWaterVolume", unreal.BoxComponent, "WaterSurface"),
+    (PLAYER, f"{FOLDER}/AC_AshWater", "AshWater"),
+]
 # Bauteile, die es nicht mehr geben soll: (Blueprint, Name). WaterBox (04.10.): unnötig – „im Wasser“ erkennt AC_AshWater
 # über einen Strahl auf die Wasserfläche (Kanal WaterTrace), die Fläche allein trägt Luft/Platscher (ESRPG CheckSwimming).
 REMOVE_COMPONENTS = [(f"{FOLDER}/BP_AshWaterVolume", "WaterBox")]
 # Standardwerte je Blueprint (greifen erst nach add_water.mjs)
 DEFAULTS = {
+    "AC_AshWater": {"DrinkThirst": 25.0, "DrinkSeconds": 2.0, "FillSeconds": 2.0, "DrinkReach": 250.0, "HoldToFill": 0.5},
     "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0},
 }
 
@@ -31,6 +40,13 @@ sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 
 for folder, name, parent in ASSETS:
     if eal.does_asset_exist(f"{folder}/{name}"):
+        bp = unreal.load_asset(f"{folder}/{name}")
+        if not parent.startswith("/Script/"):                   # Elternklasse geändert (04.10.: BP_WaterPlane -> Switcher-Basis)
+            want = unreal.load_asset(parent).generated_class()
+            if unreal.BlueprintEditorLibrary.get_blueprint_parent_class(bp) != want:
+                unreal.BlueprintEditorLibrary.reparent_blueprint(bp, want)
+                unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+                print(f"{TAG} {name}: Elternklasse -> {want.get_name()}")
         continue
     factory = unreal.BlueprintFactory()
     cls = unreal.load_class(None, parent) if parent.startswith("/Script/") else unreal.load_asset(parent).generated_class()
@@ -55,7 +71,16 @@ for bp_path, comp_cls, comp_name in COMPONENTS:
         raise RuntimeError(f"{TAG}: {comp_name} nicht angelegt: {fail}")
     sds.rename_subobject(handle, unreal.Text(comp_name))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
-    print(f"{TAG} {bp.get_name()}: Bauteil {comp_name} angehängt")
+    bp.modify()
+    print(f"{TAG} {bp.get_name()}: Bauteil {comp_name} angehängt, gespeichert:", eal.save_loaded_asset(bp, only_if_is_dirty=False))
+
+# Maße der Wasserfläche (Vorlage im Blueprint)
+bp = unreal.load_asset(f"{FOLDER}/BP_AshWaterVolume")
+for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+    obj = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+    if obj and obj.get_name().replace("_GEN_VARIABLE", "") == "WaterSurface":
+        obj.set_editor_property("box_extent", unreal.Vector(750.0, 750.0, 30.0))
+        print(f"{TAG} WaterSurface: Ausdehnung {obj.get_editor_property('box_extent')}")
 
 # Variablen, die je Instanz im Level einstellbar sein müssen (Details-Fenster, Werkzeuge)
 INSTANCE_EDITABLE = {"BP_AshWaterVolume": ["WaterType", "WaterQuality", "bDrinkable", "WaterTemperatureOverride"]}
@@ -93,4 +118,8 @@ for folder, name, parent in ASSETS:
             print(f"{TAG} {name}: Standardwerte noch nicht gesetzt (erst add_water.mjs):", e)
     bp.modify()
     saved.append((name, eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+# Spielfigur: add_water.mjs schreibt dort die Überschreibung ItemUsed_Server (leerer Krug zurück)
+bp = unreal.load_asset(PLAYER)
+bp.modify()
+saved.append(("BP_AshPlayerCharacter", eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 print(f"{TAG} gespeichert: {saved}")

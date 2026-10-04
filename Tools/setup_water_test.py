@@ -107,7 +107,7 @@ vol.set_editor_property("water_volume", True)
 vol.set_editor_property("is_spatially_loaded", False)
 vol.tags = ["AshWater"]
 
-# Wasser-Blueprint (Kind der ESRPG-Wasserfläche) auf Spiegelhöhe
+# Wasser-Blueprint auf Spiegelhöhe (eigene Fläche vom Objekttyp Water + Trinken); dazu die ESRPG-Fläche nur fürs Auge
 water_bp = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume")
 plane = spawn("AshWater_Test", water_bp, unreal.Vector(cx, cy, surface))
 po, pe = plane.get_actor_bounds(False)
@@ -115,6 +115,9 @@ if pe.x > 1.0 and pe.y > 1.0:
     plane.set_actor_scale3d(unreal.Vector(SIZE * M / 2 / pe.x, SIZE * M / 2 / pe.y, 1.0))
 plane.set_editor_property("WaterType", "Teich")
 plane.set_editor_property("WaterQuality", "Sauber")
+look = spawn("AshWater_Test_Optik", unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Misc/WaterSurfaceSystem/BP_WaterPlane"), unreal.Vector(cx, cy, surface))
+lo, le = look.get_actor_bounds(False)
+look.set_actor_scale3d(unreal.Vector(SIZE * M / 2 / le.x, SIZE * M / 2 / le.y, 1.0))
 
 # Flachzone: Quader an der -X-Kante, Oberseite 0,5 m unter dem Spiegel
 cube = unreal.load_asset("/Engine/BasicShapes/Cube")

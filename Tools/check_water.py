@@ -3,10 +3,14 @@
 # Alle Teile nacheinander, je eigene Play-Sitzung: Tools/check_water_all.sh
 # Teile:
 #   becken   – im Becken schwimmt die Figur, unter Wasser sinkt die Luft, außerhalb schwimmt sie nicht mehr
+#   trinken  – watend am Becken: E (kurz) -> Durst +25; schwimmend -> nichts; zweites Trinken erst nach 2 s
+#   krug     – E halten füllt genau einen leeren Krug; Trinken aus dem Wasserkrug gibt den leeren Krug zurück
+#   trinken_koop – Mitspieler trinkt: sein Durst steigt auf dem Server und in seinem Fenster, der des Hosts nicht
 #   tal_naht – Tal, Teststrecke am Fluss: längs durch alle Abschnitte bleibt die Figur im Schwimm-Modus (oben und getaucht)
 #   tal_ufer – Tal: vom Ufer ins Wasser laufen, Wassertiefe beim Umschalten auf Schwimmen 0,6–1,2 m
 #   tal_koop – Tal: Mitspieler schwimmt, Server und sein Fenster sehen denselben Modus
 #   tal_fluss – Tal: an fünf Stellen über die ganze Flusslänge schwimmt die Figur
+#   tal_luft – Tal, Fluss: an der Oberfläche bleibt die Luft voll (eigene Wasserfläche wird erkannt), beim Tauchen sinkt sie
 #   tal_teich – Tal: Teich hat Wasser (Fläche vom Typ Water); Schwimmen nur, wo er tiefer als 1,3 m ist (04.10.: 0,5 m = Waten)
 # Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), alle anderen auf L_AshTests.
 # Speichert nichts.
@@ -364,10 +368,220 @@ def teich_eval():
         err(f"Teich: nur {depth:.2f} m tief, aber die Figur schwimmt (Volume-Oberkante zu hoch?)")
 
 
+def luft_goto():
+    p = river_point(STRETCH[0] + 5000.0)
+    host().set_actor_location(unreal.Vector(p.x, p.y, p.z + 150.0), False, True)
+
+
+def luft_surface():
+    ch = host()
+    o2 = ch.get_editor_property("Oxygen")
+    p = river_point(STRETCH[0] + 5000.0)
+    head = part(ch, "BreathPoint").get_world_location().z - p.z
+    print(f"{TAG} Fluss, 5 s an der Oberfläche: Luft {o2:.1f}, Kopf {head:+.0f} cm zum Spiegel, {mode(ch)[-12:]}")
+    if "SWIMMING" not in mode(ch):
+        err("Fluss: Figur schwimmt nicht")
+    if o2 < 99.0:
+        err(f"Fluss: an der Oberfläche geht Luft verloren ({o2:.1f}) – Wasserfläche wird nicht erkannt")
+    st["m"]["o2"] = o2
+    st["hold_abs"] = (st["t"] + 5.0, unreal.Vector(p.x, p.y, p.z - 170.0))
+
+
+def luft_dive():
+    o2 = host().get_editor_property("Oxygen")
+    print(f"{TAG} Fluss, 5 s getaucht: Luft {st['m']['o2']:.1f} -> {o2:.1f}")
+    if not o2 < st["m"]["o2"] - 6.0:
+        err(f"Fluss: Luft sinkt beim Tauchen nicht ({st['m']['o2']:.1f} -> {o2:.1f})")
+
+
 FRACS = (0.03, 0.25, 0.5, 0.75, 0.97)
+# ---------------------------------------------------------------- Trinken und Krug (Testbecken)
+def water_actor():
+    cls = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume").generated_class()
+    found = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls)
+    if not found:
+        raise RuntimeError("kein BP_AshWaterVolume in der Spielwelt")
+    return found[0]
+
+
+def shallow():
+    found = unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshWaterTestShallow")
+    if not found:
+        raise RuntimeError("Marker AshWaterTestShallow fehlt")
+    return found[0].get_actor_location()
+
+
+def to_shallow(ch, dy=0.0):
+    p = shallow()                                  # Marker liegt auf Spiegelhöhe, Flachzone 0,5 m darunter
+    ch.set_actor_location(unreal.Vector(p.x, p.y + dy, p.z + 60.0), False, True)
+
+
+def pc_of(ch):
+    return ch.get_controller()
+
+
+def set_thirst(ch, value):
+    ch.call_method("ChangeThirst", (value - ch.get_editor_property("Thirst"), False))
+
+
+def interact(ch, release):
+    water_actor().call_method("TryInteract_BPI", (release, pc_of(ch)))
+
+
+def wcomp(ch):
+    c = part(ch, "AshWater")
+    if c is None:
+        raise RuntimeError("Figur hat kein Bauteil AshWater")
+    return c
+
+
+def count(ch, item):
+    return wcomp(ch).call_method("DebugCountItem", (item,))
+
+
+def trinken_start():
+    ch = host()
+    to_shallow(ch)
+    set_thirst(ch, 20.0)
+
+
+def trinken_tap():
+    ch = host()
+    st["m"]["mode"] = mode(ch)
+    st["m"]["t0"] = ch.get_editor_property("Thirst")
+    interact(ch, False)
+    interact(ch, True)
+
+
+def trinken_check():
+    ch = host()
+    t = ch.get_editor_property("Thirst")
+    print(f"{TAG} Trinken watend ({st['m']['mode'][-11:]}): Durst {st['m']['t0']:.1f} -> {t:.1f}")
+    if "SWIMMING" in st["m"]["mode"]:
+        err("Figur schwimmt in der Flachzone (sollte waten)")
+    if abs(t - (st["m"]["t0"] + 25.0)) > 1.0:
+        err(f"Trinken: Durst {st['m']['t0']:.1f} -> {t:.1f}, erwartet +25")
+    st["m"]["t1"] = t
+    interact(ch, False)                              # sofort noch einmal: Sperre 2 s
+    interact(ch, True)
+
+
+def trinken_cooldown():
+    ch = host()
+    t = ch.get_editor_property("Thirst")
+    print(f"{TAG} zweites Trinken nach 0,5 s: Durst {st['m']['t1']:.1f} -> {t:.1f} (erwartet unverändert)")
+    if t > st["m"]["t1"] + 1.0:
+        err(f"Trinken ohne Pause möglich ({st['m']['t1']:.1f} -> {t:.1f})")
+
+
+def trinken_deep():
+    ch = host()
+    put(ch, 0.0, 100.0)
+
+
+def trinken_swim_tap():
+    ch = host()
+    st["m"]["mode2"] = mode(ch)
+    st["m"]["t2"] = ch.get_editor_property("Thirst")
+    interact(ch, False)
+    interact(ch, True)
+
+
+def trinken_swim_check():
+    ch = host()
+    t = ch.get_editor_property("Thirst")
+    print(f"{TAG} Trinken schwimmend ({st['m']['mode2'][-11:]}): Durst {st['m']['t2']:.1f} -> {t:.1f} (erwartet unverändert)")
+    if "SWIMMING" not in st["m"]["mode2"]:
+        err("Figur schwimmt in der Beckenmitte nicht")
+    if t > st["m"]["t2"] + 1.0:
+        err(f"Trinken im Schwimmen möglich ({st['m']['t2']:.1f} -> {t:.1f})")
+
+
+def krug_start():
+    ch = host()
+    to_shallow(ch)
+    set_thirst(ch, 20.0)
+    wcomp(ch).call_method("DebugGiveItem", ("Component_Jar", 2))
+
+
+def krug_press():
+    ch = host()
+    st["m"]["jars"] = (count(ch, "Component_Jar"), count(ch, "Usable_WaterJar"))
+    st["m"]["t0"] = ch.get_editor_property("Thirst")
+    interact(ch, False)
+
+
+def krug_release():
+    interact(host(), True)
+
+
+def krug_check():
+    ch = host()
+    now = (count(ch, "Component_Jar"), count(ch, "Usable_WaterJar"))
+    t = ch.get_editor_property("Thirst")
+    print(f"{TAG} Krug füllen (E 0,8 s gehalten): leer/voll {st['m']['jars']} -> {now}, Durst {st['m']['t0']:.1f} -> {t:.1f}")
+    if st["m"]["jars"][0] != 2:
+        err(f"Vorbereitung: {st['m']['jars'][0]} leere Krüge statt 2")
+    if now != (st["m"]["jars"][0] - 1, st["m"]["jars"][1] + 1):
+        err(f"Füllen: leer/voll {st['m']['jars']} -> {now}, erwartet genau ein Krug gefüllt")
+    if abs(t - st["m"]["t0"]) > 1.0:
+        err("Füllen hat auch getrunken")
+    wcomp(ch).call_method("OnItemUsed", ("Usable_WaterJar",))
+
+
+def krug_back():
+    ch = host()
+    n = count(ch, "Component_Jar")
+    print(f"{TAG} leerer Krug nach dem Trinken aus dem Wasserkrug: {st['m']['jars'][0] - 1} -> {n}")
+    if n != st["m"]["jars"][0]:
+        err(f"leerer Krug kommt nicht zurück ({n} statt {st['m']['jars'][0]})")
+
+
+def koop_start():
+    w = worlds()[0]
+    own = host()
+    others = [p for p in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Character)
+              if p != own and isinstance(p.get_controller(), unreal.PlayerController)]
+    if not others:
+        raise RuntimeError("kein Mitspieler")
+    mate = others[0]
+    st["m"]["mate"] = mate
+    to_shallow(own, -200.0)
+    to_shallow(mate, 200.0)
+    set_thirst(own, 20.0)
+    set_thirst(mate, 30.0)
+
+
+def koop_tap():
+    own, mate = host(), st["m"]["mate"]
+    st["m"]["k0"] = (own.get_editor_property("Thirst"), mate.get_editor_property("Thirst"))
+    interact(mate, False)
+    interact(mate, True)
+    interact(own, False)                             # beide im selben Bild
+    interact(own, True)
+
+
+def koop_check():
+    own, mate = host(), st["m"]["mate"]
+    k1 = (own.get_editor_property("Thirst"), mate.get_editor_property("Thirst"))
+    ws = worlds()
+    cl = unreal.GameplayStatics.get_player_controller(ws[1], 0).get_controlled_pawn() if len(ws) > 1 else None
+    ct = cl.get_editor_property("Thirst") if cl else None
+    print(f"{TAG} Koop-Trinken: Host {st['m']['k0'][0]:.1f} -> {k1[0]:.1f}, Mitspieler {st['m']['k0'][1]:.1f} -> {k1[1]:.1f}, im Fenster des Mitspielers {ct}")
+    if abs(k1[0] - (st["m"]["k0"][0] + 25.0)) > 1.0 or abs(k1[1] - (st["m"]["k0"][1] + 25.0)) > 1.0:
+        err("Koop: nicht beide haben +25 Durst bekommen")
+    if ct is None or abs(ct - k1[1]) > 1.5:
+        err(f"Koop: Fenster des Mitspielers zeigt {ct}, Server {k1[1]:.1f}")
+
+
 PARTS = {
+    "trinken": [(12.0, trinken_start), (15.0, trinken_tap), (15.5, trinken_check), (16.0, trinken_cooldown), (16.5, trinken_deep),
+                (19.5, trinken_swim_tap), (20.5, trinken_swim_check), (21.0, None)],
+    "krug": [(12.0, krug_start), (15.0, krug_press), (15.8, krug_release), (16.5, krug_check), (17.5, krug_back), (18.0, None)],
+    "trinken_koop": [(12.0, koop_start), (15.0, koop_tap), (17.0, koop_check), (18.0, None)],
     "tal_fluss": [(14.0, tal_goto)] + [st_ for i, fr in enumerate(FRACS) for st_ in ((20.0 + i * 8.0, fluss_goto(fr)), (26.0 + i * 8.0, fluss_check(fr)))]
                  + [(20.0 + len(FRACS) * 8.0, fluss_eval), (21.0 + len(FRACS) * 8.0, None)],
+    "tal_luft": [(14.0, tal_goto), (20.0, luft_goto), (26.0, luft_surface), (30.8, luft_dive), (32.0, None)],
     "tal_teich": [(14.0, teich_goto), (22.0, teich_deep), (26.0, teich_eval), (27.0, None)],
     "tal_naht": [(14.0, tal_goto), (22.0, naht_begin(-30.0)), (34.0, naht_eval("an der Oberfläche")),
                  (35.0, naht_begin(-150.0)), (47.0, naht_eval("getaucht")), (48.0, None)],
