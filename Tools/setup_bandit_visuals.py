@@ -70,6 +70,19 @@ try:
     rc.auto_align_all_bones(TGT)
 except Exception as e:
     print(f"{TAG} Ausrichtung übersprungen: {e}")
+# Handtest 04.10. („stehen etwas im Boden“, „Schritte passen nicht zum Tempo“), gemessen mit check_bandits.py fuesse/masse:
+#  - die automatische Ganzkörper-IK des Fantasy-Rigs (Baustein „Run IK Rig“) zog das Becken 20 cm herunter (Figur in der
+#    Hocke, Knöchel 6 cm unter dem Boden) und überschrieb jede Becken-Einstellung -> aus; Beine laufen per FK wie bei Jess
+#    (Fußtempo weicht danach 22 statt 50 cm/s ab, Hände weiter 8–11 cm an den Jess-Händen)
+#  - auto_align_all_bones kippt die Fantasy-Füße fast senkrecht nach unten (Ballen 19 cm unter dem Knöchel, Jess 5 cm) ->
+#    Fuß-Versatz in der Grundpose: Spitze 12° angehoben (0°: im Stand gleich hoch wie Jess, aber der 20 cm lange Fantasy-Fuß
+#    taucht beim Abdrücken bis 13 cm ein; 12°: höchstens 5,6 cm, im Stand 1,4 cm über Jess)
+for b in ("foot_l", "foot_r"):
+    rc.set_rotation_offset_for_retarget_pose_bone(b, unreal.Rotator(roll=0.0, pitch=12.0, yaw=0.0).quaternion(), TGT)
+for i in range(rc.get_num_retarget_ops()):
+    if str(rc.get_op_name(i)) == "Run IK Rig":
+        rc.set_retarget_op_enabled(i, False)
+print(f"{TAG} Füße +12°, Run IK Rig aus: {[(str(rc.get_op_name(i)), rc.get_retarget_op_enabled(i)) for i in range(rc.get_num_retarget_ops())]}")
 rtg.modify()
 eal.save_loaded_asset(rtg, only_if_is_dirty=False)
 print(f"{TAG} Rig + Retargeter: Quelle {jess_mesh.get_name() if jess_mesh else None} -> {warrior.get_name()}")

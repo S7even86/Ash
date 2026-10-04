@@ -563,6 +563,13 @@ def sp_start():
     st["drops"], st["hp_last"], st["watch"] = [], hst.get_editor_property("Health"), True
 
 
+def sp_peek():
+    c = host().get_actor_location()
+    angs = sorted(unreal.MathLibrary.make_rot_from_x(placed(l).get_actor_location() - c).yaw % 360.0 for l in SPREAD)
+    gaps = [((angs[(i + 1) % 3] - angs[i]) % 360.0) for i in range(3)]
+    print(f"{TAG} Verteilen: bei t={st['t']:.1f} kleinster Winkelabstand {min(gaps):.0f}°, Treffer bisher {len(st['drops'])}")
+
+
 def sp_check():
     st["watch"] = False
     hst = host()
@@ -679,6 +686,104 @@ def at_check():
     refill_host(host())
 
 
+# ---------- Füße (Handtest 04.10.: „stehen etwas im Boden“, „Bewegung passt nicht zur Schrittweite“) ----------
+# Die Jess-Figur (unsichtbar) läuft mit passenden Schritten auf dem Boden; das Fantasy-Modell übernimmt ihre Pose. Gemessen
+# beim Laufen: Ballen (ball_l/_r) des Fantasy-Modells gegen die Jess-Ballen – Höhe (im Boden = tiefer) und waagrechter Abstand
+# (andere Schrittweite = Rutschen, weil die Figur mit dem Jess-Tempo läuft).
+FEET = ("ball_l", "ball_r")
+ANKLES = ("foot_l", "foot_r")
+
+
+def ft_start():
+    # Spieler 18 m vor Bandit A, Bandit läuft ca. 3 s heran
+    calm_all()
+    hst, b = host(), bandit()
+    # freie Strecke mitten auf dem Testboden (Navigationsnetz; vom Platz des Banditen aus lag das Ziel außerhalb)
+    b.set_actor_location(unreal.Vector(500.0, 1000.0, 100.0), False, False)
+    b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0), False)
+    hst.set_actor_location(unreal.Vector(2300.0, 1000.0, 100.0), False, False)
+    b.spawn_default_controller()
+    hit(b, hst)
+    st["ft"] = []
+
+
+def ft_watch():
+    if "ft" not in st or st.get("ft_done"):
+        return
+    b = bandit()
+    fp = [m for m in b.get_components_by_class(unreal.SkeletalMeshComponent) if m.component_has_tag("AshBanditMesh")][0]
+    jess = b.get_editor_property("Mesh")
+    ground = b.get_actor_location().z - b.get_editor_property("CapsuleComponent").get_scaled_capsule_half_height()
+    st["ft"].append((st["t"], b.get_velocity().length(), [(fp.get_socket_location(s), jess.get_socket_location(s)) for s in FEET], ground,
+                     [(fp.get_socket_location(s), jess.get_socket_location(s)) for s in ANKLES]))
+
+
+def ft_check():
+    # Höhe: Fantasy-Ballen gegen Jess-Ballen (Jess steht auf dem Boden). Rutschen: in Bildern, in denen ein Jess-Fuß fest
+    # steht (Ballen bewegt sich < 20 cm/s), wie schnell bewegt sich der Fantasy-Ballen waagrecht? Ein fester seitlicher
+    # Abstand (breiterer Stand) ist kein Rutschen.
+    st["ft_done"] = True
+    rows = [r for r in st["ft"] if r[1] > 150.0]   # nur beim Laufen
+    print(f"{TAG} Füße: Tempo-Verlauf {[(round(r[0], 1), round(r[1])) for r in st['ft'][::6]]}")
+    walk = st["ft"]
+    if len(rows) < 10:
+        err(f"Füße: zu wenig Bilder beim Laufen gemessen ({len(rows)} von {len(walk)})")
+        calm_all()
+        return
+    dz = [a.z - j.z for _, _, feet, _g, _a in rows for a, j in feet]
+    hfp = [a.z - g for _, _, feet, g, _a in rows for a, j in feet]
+    hj = [j.z - g for _, _, feet, g, _a in rows for a, j in feet]
+    print(f"{TAG} Füße: Ballen über dem Boden – Fantasy tiefster {min(hfp):+.1f} / mittel {sum(hfp) / len(hfp):+.1f} cm, Jess tiefster {min(hj):+.1f} / mittel {sum(hj) / len(hj):+.1f} cm")
+    slide_fp, slide_j = [], []
+    for (t0, v0, _b0, _g0, f0), (t1, v1, _b1, _g1, f1) in zip(walk, walk[1:]):   # Fußgelenke
+        if v1 < 150.0 or t1 - t0 <= 1e-3:
+            continue
+        for (a0, j0), (a1, j1) in zip(f0, f1):
+            vj = ((j1.x - j0.x) ** 2 + (j1.y - j0.y) ** 2) ** 0.5 / (t1 - t0)
+            # Fußtempo Fantasy gegen Jess in jedem Bild: Jess-Schritte passen zum Lauftempo (keine rutschenden Füße), eine andere
+            # Schrittweite des Fantasy-Modells zeigt sich als Tempo-Unterschied der Füße
+            slide_j.append(vj)
+            slide_fp.append(abs(((a1.x - a0.x) ** 2 + (a1.y - a0.y) ** 2) ** 0.5 / (t1 - t0) - vj))
+    mean_slide = sum(slide_fp) / len(slide_fp) if slide_fp else -1.0
+    ad = [((a.x - j.x) ** 2 + (a.y - j.y) ** 2) ** 0.5 for _, _, _b, _g, ank in rows for a, j in ank]
+    az = [a.z - j.z for _, _, _b, _g, ank in rows for a, j in ank]
+    print(f"{TAG} Füße: Fußgelenk Fantasy gegen Jess – waagrecht mittel {sum(ad) / len(ad):.1f} cm (min {min(ad):.1f}, max {max(ad):.1f}), Höhe mittel {sum(az) / len(az):+.1f} cm")
+    print(f"{TAG} Füße: {len(rows)} Bilder beim Laufen (von {len(walk)}) – Ballen Fantasy gegen Jess: Höhe mittel {sum(dz) / len(dz):+.1f} cm, "
+          f"tiefster {min(dz):+.1f} cm; Fußtempo weicht vom Jess-Fuß ab: im Mittel {mean_slide:.0f} cm/s ({len(slide_fp)} Messungen)")
+    # Stand (Bandit steht vor dem Loslaufen): Fantasy-Ballen so hoch wie die Jess-Ballen (vorher 04.10.: Becken 20 cm zu tief,
+    # Knöchel -6 cm, Ballen -12 cm). Laufen: die längere Fußspitze des Fantasy-Modells (20 statt 13 cm) taucht beim Abdrücken
+    # kurz ein – höchstens 10 cm (vorher 14).
+    idle = [r for r in st["ft"] if r[1] < 10.0]
+    if len(idle) < 5:
+        err(f"Füße: zu wenig Bilder im Stand ({len(idle)})")
+    else:
+        fi = sum(a.z - g for _, _, feet, g, _a in idle for a, j in feet) / (2 * len(idle))
+        ji = sum(j.z - g for _, _, feet, g, _a in idle for a, j in feet) / (2 * len(idle))
+        print(f"{TAG} Füße: im Stand Ballen Fantasy {fi:+.1f} cm, Jess {ji:+.1f} cm über dem Boden")
+        if abs(fi - ji) > 3.0:
+            err(f"Füße im Stand {fi - ji:+.1f} cm gegen die Jess-Füße (Boden: Fantasy {fi:+.1f}, Jess {ji:+.1f} cm)")
+    if min(hfp) < -10.0:
+        err(f"Füße tauchen beim Laufen in den Boden (Fantasy-Ballen bis {min(hfp):+.1f} cm, Jess {min(hj):+.1f} cm)")
+    if not slide_fp:
+        err("Füße: kein Fußtempo gemessen")
+    elif mean_slide > 30.0:
+        err(f"Schritte passen nicht zum Lauftempo (Fantasy-Fuß im Mittel {mean_slide:.0f} cm/s schneller/langsamer als der Jess-Fuß)")
+    calm_all()
+
+
+def ms_check():
+    # Diagnose: Körpermaße Fantasy gegen Jess im Stand (Beinlänge, Beckenhöhe über dem Boden)
+    b = bandit()
+    fp = [m for m in b.get_components_by_class(unreal.SkeletalMeshComponent) if m.component_has_tag("AshBanditMesh")][0]
+    jess = b.get_editor_property("Mesh")
+    g = b.get_actor_location().z - b.get_editor_property("CapsuleComponent").get_scaled_capsule_half_height()
+    for name, m in (("Fantasy", fp), ("Jess", jess)):
+        L = lambda a, c: (m.get_socket_location(a) - m.get_socket_location(c)).length()
+        print(f"{TAG} Maße {name}: Becken {m.get_socket_location('pelvis').z - g:.1f} cm über Boden, Oberschenkel {L('thigh_l', 'calf_l'):.1f}, "
+              f"Unterschenkel {L('calf_l', 'foot_l'):.1f}, Fuß {L('foot_l', 'ball_l'):.1f}, Knöchel {m.get_socket_location('foot_l').z - g:.1f} cm über Boden, "
+              f"Ballen {m.get_socket_location('ball_l').z - g:.1f} / Zehe {m.get_socket_location('ball_l').z - m.get_socket_location('foot_l').z:+.1f} zum Knöchel, Kopf {m.get_socket_location('head').z - g:.1f}")
+
+
 # Teile laufen je in einer eigenen frischen Play-Sitzung (Banditen alarmieren sich im 30-m-Umkreis gegenseitig und ESRPG
 # behält Ziele/Feindlisten – in einer gemeinsamen Sitzung verfälschten sich die Teile, 03.10.). Zeiten relativ zum Start (4 s).
 # Aufruf eines Teils: Tools/run_check.sh "Tools/check_bandits.py rollen_nah" ASH-BANDITCHECK; alle: Tools/check_bandits_all.sh
@@ -691,12 +796,14 @@ PARTS = {
     "rollen_chef": [(0.0, dmg_start("Kampf_Bandit_Chef", unreal.Vector(1000.0, 1000.0, 100.0))),
                     (6.0, dmg_check("Kampf_Bandit_Chef", 20.0, 30.0, 180.0))],
     "ausholen": [(0.0, at_start), (10.0, at_check)],
+    "fuesse": [(0.0, ft_start), (4.0, ft_check)],
+    "masse": [(0.5, ms_check)],
     "bogen": [(0.0, bow_start), (12.2, bow_check)],
     "taumeln": [(0.0, s_hit1), (0.5, s_hit2), (3.5, s_hit3), (4.0, p_start), (5.1, p_parry), (5.8, p_during), (7.3, p_after)],
     "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
     "alarm": [(0.0, a_start), (1.0, a_hit), (2.5, a_check)],
     "ansturm": [(0.0, c_start), (6.0, c_check)],
-    "verteilen": [(0.0, sp_start), (12.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s, danach je Bandit ein Schlag alle 3 s
+    "verteilen": [(0.0, sp_start), (6.0, sp_peek), (9.0, sp_peek), (12.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s, danach je Bandit ein Schlag alle 3 s
     "fluss": [(0.0, fl_start), (5.0, fl_move), (11.0, fl_check)],
 }
 WANT = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
@@ -717,6 +824,7 @@ def tick(dt):
             fl_watch()
             at_watch()
             w_sight_watch()
+            ft_watch()
         except Exception as e:
             err(f"Schaden-Messung: {e}")
             st["watch"] = False
