@@ -81,7 +81,7 @@ const combat = { category: "Ash|Combat" };
 await ensureVars(DG, [
   ["DodgeStaminaCost", "float", combat], ["DodgeCooldown", "float", combat], ["DodgeIFrames", "float", combat],
   ["DodgeRollSeconds", "float", combat], ["DodgeAnim", { refPath: "/Script/Engine.DataTableRowHandle" }, combat],
-  ["LastDodge", "float"], ["PendingDir", { refPath: "/Script/CoreUObject.Vector2D" }]]);
+  ["LastDodge", "float"], ["PendingDir", { refPath: "/Script/CoreUObject.Vector2D" }], ["DodgeAttackCancel", "float", combat]]);
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 
 // Server: eigentliche Rolle. Prüfungen, Ausdauer, Blickrichtung, Unverwundbarkeit, Animation, Timer.
@@ -94,12 +94,20 @@ await writeFn(DG, "DoDodge", [["WorldDir", { refPath: "/Script/CoreUObject.Vecto
       (bind cm (Class|Character|GetCharacterMovement :self ch))
       (bind now (Utilities|Time|GetGameTimeinSeconds))
       (bind grounded (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))))
+      ; Handtest 04.10. (k5): aus dem eigenen Schlag heraus rollen, sobald dessen Treffer-Moment vorbei ist (Schlag-Animation
+      ; weiter als DodgeAttackCancel s) – davor gesperrt (kein Schlagen und Ausweichen zugleich)
+      (bind animi (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
+      (bind attacking (Class|BPCharacterBase|GetIsAttacking :self ch))
+      (bind cancel (and attacking (>= (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) ${T("DodgeAttackCancel")})))
       (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")}))
                          (and grounded (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
                     (and (>= (- now ${V("LastDodge")}) ${T("DodgeCooldown")})
-                         (not (or (Class|BPCharacterBase|GetIsAttacking :self ch) (Class|BPCharacterBase|GetUpperBody :self ch))))))
+                         (or cancel (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))))
       (if ok
         (Variables|Default|SetLastDodge now)
+        ; Schlag abbrechen: mit der Schlag-Animation enden auch ihre Zustands-Notifies (IsAttacking, Slot-Sperre)
+        (if cancel
+          (Animation|StopAnimMontage :self ch))
         (State|ChangeEnergy :self ch :Value (* -1.0 ${T("DodgeStaminaCost")}) :Percent false)
         (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation true)
         (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotfromX WorldDir) :bTeleportPhysics false)

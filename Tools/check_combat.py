@@ -588,6 +588,50 @@ def s_after_check():
         err(f"nach der Abklingzeit keine neue Reaktion ({got}, erwartet {DIRS[0][2]})")
 
 
+# ---------- Rolle aus dem eigenen Schlag (Handtest 04.10. k5: „Delay kürzer, damit man besser ausweichen kann“) ----------
+# Schlag über die Spieler-Zeile Attack_Sword_A1 (ESRPG spielt sie mit den Notifies, IsAttacking an). Rolle im Ausholen
+# (0,15 s, vor dem Treffer bei ca. 0,28 s) bleibt gesperrt; nach DodgeAttackCancel (0,35 s) rollt die Figur und bricht
+# den Schlag ab (vorher: ganze Schlag-Animation, ca. 1,6 s, keine Rolle).
+def play_attack(p):
+    h = unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player"),
+                                  row_name="Attack_Sword_A1")
+    res = p.call_method("FindInteractionPlayData", (h,))
+    data = res[-1] if isinstance(res, tuple) else res
+    # ESRPG-Struct STR_InteractionPlayData: Feldnamen tragen GUIDs (MontageToPlay_4_…, AnimationToPlay_5_…)
+    import re
+    names = re.findall(r"(?:^\(|,)((?:MontageToPlay|AnimationToPlay)_[0-9A-Za-z_]+)=", data.export_text())
+    vals = [data.get_editor_property(n) for n in names]
+    p.call_method("TryPlayMontageOrAnimation", tuple(vals[:2]))
+
+
+def kc_attack():
+    hst = host()
+    refill(hst)
+    play_attack(hst)
+    st["kc_t0"] = st["t"]
+
+
+def kc_dodge():
+    hst = host()
+    st["kc_e"] = en(hst)
+    dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(-1.0, 0.0),))
+
+
+def kc_check(want_roll):
+    def f():
+        hst = host()
+        rolled = (not hst.get_editor_property("bCanBeDamaged")) or en(hst) < st["kc_e"] - 0.5
+        print(f"{TAG} Rolle aus dem Schlag: {st['t'] - st['kc_t0']:.2f} s nach Schlagbeginn – greift an {hst.get_editor_property('IsAttacking')}, "
+              f"gerollt {rolled}, Montage {montage_on(hst)}")
+        if want_roll and not rolled:
+            err("nach dem Treffer-Moment des eigenen Schlags keine Rolle möglich (k5)")
+        if not want_roll and rolled:
+            err("Rolle mitten im Ausholen des eigenen Schlags (vor dem Treffer) – sollte gesperrt sein")
+        if want_roll and rolled and hst.get_editor_property("IsAttacking"):
+            err("Rolle aus dem Schlag: Schlag läuft weiter (IsAttacking bleibt an)")
+    return f
+
+
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.6, b_env), (18.8, b_client), (19.0, b_spam_on), (19.1, b_spam_off), (19.4, b_spam_hit),
@@ -597,7 +641,8 @@ STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          # Treffer nach Richtung im Abstand > HitReactCooldown (2,5 s), danach die Abklingzeit selbst
          (34.5, r_hit(0)), (34.8, r_check(0)), (38.0, r_hit(1)), (38.3, r_check(1)), (41.5, r_hit(2)), (41.8, r_check(2)),
          (45.0, r_hit(3)), (45.3, r_check(3)), (45.5, s_again), (45.7, s_again_check), (48.0, r_hit(0)), (48.3, s_after_check),
-         (49.5, d_death), (49.6, d_death_kill), (50.2, d_death_check), (50.7, None)]   # Tod zuletzt: danach bleibt die Figur tot
+         (48.6, kc_attack), (48.75, kc_dodge), (48.9, kc_check(False)), (50.4, kc_attack), (50.8, kc_dodge), (50.95, kc_check(True)),
+         (52.5, d_death), (52.6, d_death_kill), (53.2, d_death_check), (53.7, None)]   # Tod zuletzt: danach bleibt die Figur tot
 
 
 def tick(dt):
