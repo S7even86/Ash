@@ -66,6 +66,12 @@ def top_z_at(pv, p):
     return c.z - (up.x * (p.x - c.x) + up.y * (p.y - c.y)) / up.z
 
 
+def inside(pv, p):
+    """Punkt im (gedrehten, skalierten) Quader? Pinsel = Würfel 200 cm um den Ursprung."""
+    l = unreal.MathLibrary.inverse_transform_location(pv.get_actor_transform(), p)
+    return abs(l.x) <= 100.0 and abs(l.y) <= 100.0 and abs(l.z) <= 100.0
+
+
 river_pvs = [pv for pv in all_pvs if pv.get_actor_label().startswith("AshWater_Fluss_")]
 river = next((a for a in acts if a.get_actor_label() == "Ash_Fluss"), None)
 if river_pvs and river is None:
@@ -78,7 +84,7 @@ if river_pvs and river is not None:
     while s <= min(s1, length):
         p = sp.get_location_at_distance_along_spline(s, unreal.SplineCoordinateSpace.WORLD)
         probe = unreal.Vector(p.x, p.y, p.z - 50.0)
-        hits = [pv for pv in river_pvs if pv.encompasses_point(probe, 0.0)[0]]
+        hits = [pv for pv in river_pvs if inside(pv, probe)]
         if not hits:
             gaps += 1
             if gaps <= 8:
