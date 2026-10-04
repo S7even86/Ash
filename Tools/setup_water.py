@@ -27,7 +27,14 @@ COMPONENTS = [
 REMOVE_COMPONENTS = [(f"{FOLDER}/BP_AshWaterVolume", "WaterBox")]
 # Standardwerte je Blueprint (greifen erst nach add_water.mjs)
 DEFAULTS = {
-    "AC_AshWater": {"DrinkThirst": 25.0, "DrinkSeconds": 2.0, "FillSeconds": 2.0, "DrinkReach": 250.0, "HoldToFill": 0.5},
+    "AC_AshWater": {"DrinkThirst": 25.0, "DrinkSeconds": 2.0, "FillSeconds": 2.0, "DrinkReach": 250.0, "HoldToFill": 0.5,
+                    "replicates": True,
+                    # Nässe: Waten +10 je Sekunde bis 50, Schwimmen 100; trocken nach 6 min, am Feuer nach 1 min; Anzeige ab 10
+                    "WadeWetnessPerSecond": 10.0, "WadeWetnessMax": 50.0, "WadeMinDepth": 10.0, "FeetOffset": 90.0,
+                    "SurfaceTopOffset": 32.0,       # halbe Dicke der Box WaterSurface (Treffer von oben liegt so weit über dem Spiegel)
+                    "DrySeconds": 360.0, "DrySecondsAtFire": 60.0, "DryFullHeat": 12.5, "WetHudFrom": 10.0,   # volle Feuerwärme = halbe Lagerfeuer-Stärke (ca. 3 m)
+                    # Kälte: nass wärmt Kleidung bis zur Hälfte; Wasser Frühling/Sommer/Herbst/Winter °C; Angleichen 3-fach
+                    "WetInsulationLoss": 0.5, "WaterTemps": [9.0, 16.0, 9.0, 3.0], "WaterExchangeFactor": 3.0},
     "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0},
 }
 
@@ -79,7 +86,7 @@ bp = unreal.load_asset(f"{FOLDER}/BP_AshWaterVolume")
 for h in sds.k2_gather_subobject_data_for_blueprint(bp):
     obj = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
     if obj and obj.get_name().replace("_GEN_VARIABLE", "") == "WaterSurface":
-        obj.set_editor_property("box_extent", unreal.Vector(750.0, 750.0, 30.0))
+        obj.set_editor_property("box_extent", unreal.Vector(750.0, 750.0, 32.0))   # 2 cm dicker als ESRPG-Flächen: wird von oben zuerst getroffen
         print(f"{TAG} WaterSurface: Ausdehnung {obj.get_editor_property('box_extent')}")
 
 # Variablen, die je Instanz im Level einstellbar sein müssen (Details-Fenster, Werkzeuge)
@@ -122,4 +129,8 @@ for folder, name, parent in ASSETS:
 bp = unreal.load_asset(PLAYER)
 bp.modify()
 saved.append(("BP_AshPlayerCharacter", eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+# Temperatur-Bauteil: add_water.mjs schreibt dort StepTemperature/GetFatigueText neu und legt GetWaterInfo/GetWetText an
+bp = unreal.load_asset("/Game/Ash/Systems/Survival/AC_AshTemperature")
+bp.modify()
+saved.append(("AC_AshTemperature", eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 print(f"{TAG} gespeichert: {saved}")

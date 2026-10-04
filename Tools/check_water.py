@@ -5,6 +5,8 @@
 #   becken   – im Becken schwimmt die Figur, unter Wasser sinkt die Luft, außerhalb schwimmt sie nicht mehr
 #   trinken  – watend am Becken: E (kurz) -> Durst +25; schwimmend -> nichts; zweites Trinken erst nach 2 s
 #   krug     – E halten füllt genau einen leeren Krug; Trinken aus dem Wasserkrug gibt den leeren Krug zurück
+#   naesse   – Waten macht bis 50 % nass, Schwimmen 100 %, danach trocknet es (100 % in 6 min; am Feuer in 1 min)
+#   kaelte   – im 3-Grad-Wasser fällt die Körpertemperatur schneller und tiefer als an der Luft; nass = Kleidung wärmt halb
 #   benutzen – Gegenstand benutzen läuft weiter über die Überschreibung ItemUsed_Server (Host und Mitspieler): Wasserkrug ->
 #              Durst steigt, Krug verbraucht, leerer Krug zurück; Fleisch -> Hunger steigt, verbraucht, kein Krug
 #   trinken_koop – Mitspieler trinkt: sein Durst steigt auf dem Server und in seinem Fenster, der des Hosts nicht
@@ -628,7 +630,150 @@ def benutzen_check():
         err("Fenster des Mitspielers zeigt seinen Durst nicht wie der Server")
 
 
+# ---------------------------------------------------------------- Nässe und Kälte (Testbecken)
+def tcomp(ch):
+    c = part(ch, "AshTemperature")
+    if c is None:
+        raise RuntimeError("Figur hat kein Bauteil AshTemperature")
+    return c
+
+
+def wet(ch):
+    return wcomp(ch).get_editor_property("Wetness")
+
+
+def to_slab(ch):
+    # trockene Stelle auf der Bodenplatte des Beckens, 11 m seitlich der Mitte (fern vom Lagerfeuer der Testkarte)
+    c = basin_center()
+    ch.set_actor_location(unreal.Vector(c.x, c.y + 1100.0, c.z - 300.0 + 110.0), False, True)
+
+
+def naesse_start():
+    ch = host()
+    wcomp(ch).call_method("ForceWetness", (0.0,))
+    to_shallow(ch)
+
+
+def naesse_wade():
+    ch = host()
+    w = wet(ch)
+    inw = wcomp(ch).get_editor_property("bInWater")
+    print(f"{TAG} Nässe nach 7 s Waten: {w:.1f} (im Wasser {inw}, {mode(ch)[-11:]})")
+    if "SWIMMING" in mode(ch):
+        err("Figur schwimmt in der Flachzone")
+    if not 45.0 <= w <= 55.0:
+        err(f"Waten: Nässe {w:.1f}, erwartet 50")
+    if not inw:
+        err("Waten: bInWater ist falsch")
+    put(ch, 0.0, 100.0)
+
+
+def naesse_swim():
+    ch = host()
+    w = wet(ch)
+    print(f"{TAG} Nässe nach 3 s Schwimmen: {w:.1f}")
+    if w < 99.0:
+        err(f"Schwimmen: Nässe {w:.1f}, erwartet 100")
+    to_slab(ch)
+
+
+def naesse_out():
+    ch = host()
+    st["m"]["w0"] = wet(ch)
+    st["m"]["inw"] = wcomp(ch).get_editor_property("bInWater")
+    st["m"]["heat"] = tcomp(ch).call_method("GetHeatFromSources")
+    st["m"]["heats"] = []
+    st["m"]["gt0"] = unreal.GameplayStatics.get_time_seconds(worlds()[0])
+    st["sample"] = {"next": st["t"] + 0.5, "until": st["t"] + 18.0}
+
+
+def naesse_dry():
+    ch = host()
+    w = wet(ch)
+    d = st["m"]["w0"] - w
+    hs = st["m"]["heats"]
+    # Spielzeit statt Echtzeit: läuft der Editor nicht im Vordergrund, weichen beide ab (04.10.: bis Faktor 2,7)
+    game = unreal.GameplayStatics.get_time_seconds(worlds()[0]) - st["m"]["gt0"]
+    air, fire = 100.0 / 360.0, 100.0 / 60.0
+    mean = sum(hs) / max(len(hs), 1)
+    want = game * (air + (fire - air) * min(max(mean / 12.5, 0.0), 1.0))
+    print(f"{TAG} Trocknen in {game:.1f} s Spielzeit: {st['m']['w0']:.1f} -> {w:.1f} = -{d:.1f}; erwartet -{want:.1f} (Wärme {min(hs):.1f}..{max(hs):.1f}; ohne Wärme -{game * air:.1f})")
+    ws = st["m"].get("wets", [])
+    print(f"{TAG} Nässe je Sekunde: {ws}")
+    print(f"{TAG} Schritte: {[round(a - b, 2) for a, b in zip(ws, ws[1:])]}")
+    if len(hs) < 10 or abs(d - want) > max(2.0, 0.12 * want):
+        err(f"Trocknen: {d:.1f} in 18 s, erwartet {want:.1f}")
+    if st["m"]["inw"]:
+        err("an Land meldet bInWater weiter wahr")
+    r0 = wcomp(ch).call_method("GetDryRate", (0.0,))
+    r1 = wcomp(ch).call_method("GetDryRate", (25.0,))
+    r2 = wcomp(ch).call_method("GetDryRate", (6.25,))
+    print(f"{TAG} Trocken-Tempo je Sekunde: ohne Wärme {r0:.3f}, am Lagerfeuer {r1:.3f}, halbe Wärme {r2:.3f}")
+    if abs(r0 - air) > 0.01 or abs(r1 - fire) > 0.01 or abs(r2 - (air + fire) / 2) > 0.01:
+        err(f"Trocken-Tempo {r0:.3f} / {r1:.3f} / {r2:.3f}, erwartet 0,278 / 1,667 / 0,972")
+
+
+def kaelte_start():
+    ch = host()
+    water_actor().set_editor_property("WaterTemperatureOverride", 3.0)
+    wcomp(ch).call_method("ForceWetness", (0.0,))
+    to_slab(ch)
+
+
+def kaelte_land0():
+    tcomp(host()).call_method("ForceBodyTemperature", (50.0,))
+
+
+def kaelte_land1():
+    ch = host()
+    t = tcomp(ch)
+    st["m"]["land"] = (50.0 - t.get_editor_property("BodyTemperature"), t.get_editor_property("TargetTemperature"))
+    infl = wcomp(ch).call_method("GetTemperatureInfluence")
+    st["m"]["infl_dry"] = infl
+    wcomp(ch).call_method("ForceWetness", (100.0,))
+
+
+def kaelte_wet():
+    ch = host()
+    infl = wcomp(ch).call_method("GetTemperatureInfluence")
+    print(f"{TAG} Einfluss (im Wasser, Wassertemperatur, Faktor Kleidung, Faktor Tempo): trocken {st['m']['infl_dry']}, nass an Land {infl}")
+    if abs(st["m"]["infl_dry"][2] - 1.0) > 0.01 or abs(infl[2] - 0.5) > 0.03:
+        err(f"Kleidung: Faktor trocken {st['m']['infl_dry'][2]}, nass {infl[2]}, erwartet 1,0 / 0,5")
+    if infl[0]:
+        err("nass an Land gilt als im Wasser")
+    text = wcomp(ch).call_method("GetWetnessText")
+    line = tcomp(ch).call_method("GetFatigueText")
+    print(f"{TAG} Anzeige bei 100 % Nässe: Zusatz '{text}', Zeile '{line}'")
+    if not ("nass 9" in text or "nass 100" in text) or text.strip() not in line or "digkeit" not in line:
+        err(f"Anzeige: Nässe fehlt in der Zeile ('{line}')")
+    put(ch, 0.0, 100.0)
+
+
+def kaelte_water0():
+    tcomp(host()).call_method("ForceBodyTemperature", (50.0,))
+
+
+def kaelte_water1():
+    ch = host()
+    t = tcomp(ch)
+    drop = 50.0 - t.get_editor_property("BodyTemperature")
+    target = t.get_editor_property("TargetTemperature")
+    infl = wcomp(ch).call_method("GetTemperatureInfluence")
+    land_drop, land_target = st["m"]["land"]
+    print(f"{TAG} Kälte in 5 s: an Land -{land_drop:.1f} (Ziel {land_target:.1f}), im 3-Grad-Wasser -{drop:.1f} (Ziel {target:.1f}), Einfluss {infl}")
+    if not infl[0] or abs(infl[1] - 3.0) > 0.1 or abs(infl[3] - 3.0) > 0.1:
+        err(f"im Wasser: Einfluss {infl}, erwartet (True, 3.0, …, 3.0)")
+    if not target <= 36.0:
+        err(f"Zielwert im 3-Grad-Wasser {target:.1f}, erwartet höchstens 36 (50 + (3 - 15) x 1,5 = 32)")
+    if not drop >= max(2.0 * land_drop, 10.0):
+        err(f"im Wasser fällt die Temperatur nicht deutlich schneller ({drop:.1f} gegen {land_drop:.1f} an Land)")
+    water_actor().set_editor_property("WaterTemperatureOverride", -999.0)
+
+
 PARTS = {
+    "naesse": [(12.0, naesse_start), (19.0, naesse_wade), (22.0, naesse_swim), (24.0, naesse_out), (42.0, naesse_dry), (43.0, None)],
+    "kaelte": [(12.0, kaelte_start), (15.0, kaelte_land0), (20.0, kaelte_land1), (22.0, kaelte_wet), (26.0, kaelte_water0),
+               (31.0, kaelte_water1), (32.0, None)],
     "benutzen": [(12.0, benutzen_start), (14.0, benutzen_use), (24.0, benutzen_check), (25.0, None)],
     "trinken": [(12.0, trinken_start), (15.0, trinken_tap), (15.5, trinken_check), (16.0, trinken_cooldown), (16.5, trinken_deep),
                 (19.5, trinken_swim_tap), (20.5, trinken_swim_check), (21.0, None)],
@@ -666,6 +811,17 @@ def tick(dt):
                 pass
         else:
             st["hold"] = None
+    smp = st.get("sample")
+    if smp and les.is_in_play_in_editor():
+        if st["t"] >= smp["until"]:
+            st["sample"] = None
+        elif st["t"] >= smp["next"]:
+            smp["next"] += 1.0
+            try:
+                st["m"]["heats"].append(tcomp(host()).call_method("GetHeatFromSources"))
+                st["m"].setdefault("wets", []).append(round(wet(host()), 2))
+            except Exception:
+                pass
     ha = st.get("hold_abs")
     if ha and les.is_in_play_in_editor():
         if st["t"] < ha[0]:

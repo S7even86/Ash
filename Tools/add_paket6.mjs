@@ -3,6 +3,8 @@
 // Reihenfolge: Tools/setup_paket6.py (leere Assets) -> dieses Skript (Variablen, Funktionen) -> setup_paket6.py
 //   (Standardwerte, Speichern) -> Prüfungen Tools/check_temperature.py, Tools/check_weather.py.
 // Mehrfach ausführbar: Funktionen werden jedes Mal neu geschrieben.
+// ACHTUNG (04.10.): Tools/add_water.mjs schreibt AC_AshTemperature.StepTemperature und GetFatigueText mit Wasser/Nässe neu –
+//   nach einem Lauf dieses Skripts immer `MSYS_NO_PATHCONV=1 node Tools/add_water.mjs` ausführen.
 // DSL-Regeln (Ledger Task 3/5/6): eine Verzweigung (if, Cast, IsValid) ist immer die letzte Anweisung ihres Blocks –
 //   danach läuft nichts weiter; Graphen mit Eltern-Aufruf nie per DSL neu schreiben; Aufrufe eigener Funktionen mit
 //   Rückgabe erst per (bind x (CallFunction|…)) als Anweisung ausführen, dann x benutzen (verschachtelt in einem

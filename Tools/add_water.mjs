@@ -118,7 +118,7 @@ async function ensureFn(bp, name, params) {
     ["DrinkThirst", "float", { category: "Ash|Tuning" }], ["DrinkSeconds", "float", { category: "Ash|Tuning" }],
     ["FillSeconds", "float", { category: "Ash|Tuning" }], ["DrinkReach", "float", { category: "Ash|Tuning" }],
     ["HoldToFill", "float", { category: "Ash|Tuning" }]]);
-  await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false });
+  await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 120)));
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const OWNER = "(Components|GetOwner)";
   const WATERPARAM = ["Water", { class: WATERVOL_C }];
@@ -213,7 +213,8 @@ async function ensureFn(bp, name, params) {
       (return false))
     (:CastFailed
       (return false))))`);
-  await compile(ACWATER);
+  // noch nicht streng kompilieren: ServerTick ruft GetDryRate, das erst Abschnitt 5 anlegt (strenger Lauf dort am Ende)
+  await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 160)));
 }
 
 // ---------- 3) BP_AshWaterVolume: Kollision der Fläche + Interaktion ----------
@@ -272,5 +273,181 @@ async function ensureFn(bp, name, params) {
       (return false))))` });
   await compile(PLAYER);
   console.log("ASH-WATER ItemUsed_Server:", await call("read_graph_dsl", { graph }));
+}
+
+// ---------- 5) AC_AshWater: Nässe, Wasser erkennen, Einfluss auf die Temperatur ----------
+// Der Server prüft einmal je Sekunde: schwimmt die Figur -> 100 % nass; watet sie (Wasser über den Füßen, Strahl auf die
+// Wasserfläche wie ESRPG CheckSwimming) -> +WadeWetnessPerSecond bis WadeWetnessMax; sonst trocknet sie (100 % in
+// DrySeconds, in der Wärme eines Feuers in DrySecondsAtFire). Wetness und bInWater replizieren (Anzeige beim Mitspieler).
+// Regen ändert die Nässe hier noch nicht (kommt mit Wetter Schritt 4 an denselben Wert).
+{
+  await ensureVars(ACWATER, [
+    ["Wetness", "float", { rep: "Replicated" }], ["bInWater", "bool", { rep: "Replicated" }],
+    ["CurrentWater", { class: WATERVOL_C }], ["WaterDepth", "float"],
+    ["WadeWetnessPerSecond", "float", { category: "Ash|Tuning" }], ["WadeWetnessMax", "float", { category: "Ash|Tuning" }],
+    ["WadeMinDepth", "float", { category: "Ash|Tuning" }], ["FeetOffset", "float", { category: "Ash|Tuning" }],
+    ["SurfaceTopOffset", "float", { category: "Ash|Tuning" }],
+    ["DrySeconds", "float", { category: "Ash|Tuning" }], ["DrySecondsAtFire", "float", { category: "Ash|Tuning" }], ["DryFullHeat", "float", { category: "Ash|Tuning" }],
+    ["WetInsulationLoss", "float", { category: "Ash|Tuning" }], ["WaterExchangeFactor", "float", { category: "Ash|Tuning" }],
+    ["WaterTemps", "float", { container: "ARRAY", category: "Ash|Tuning" }], ["WetHudFrom", "float", { category: "Ash|Tuning" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 120)));
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const V = n => `(Variables|Default|Get${n})`;
+  const OWNER = "(Components|GetOwner)";
+  const TEMP_C = "/Game/Ash/Systems/Survival/AC_AshTemperature.AC_AshTemperature_C";
+
+  await writeFn(ACWATER, "FindWater", [], `(fn FindWater ()
+  ; Strahl von 4 m über der Figur bis 1 m unter ihre Mitte auf dem Kanal WaterTrace (TraceTypeQuery3 = ECC_GameTraceChannel5,
+  ; der erste eigene Strahl-Kanal in DefaultEngine.ini; Wasserflächen blocken ihn, sonst nichts). Trifft er ein
+  ; BP_AshWaterVolume: CurrentWater + WaterDepth (cm Wasser über den Füßen; die Fläche ist SurfaceTopOffset cm dick nach oben).
+  (bind loc (Transformation|GetActorLocation :self ${OWNER}))
+  (bind (hit found) (Collision|LineTraceByChannel
+    :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 400.0))
+    :End (- loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 100.0))
+    :TraceChannel "TraceTypeQuery3"))
+  (if found
+    (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+    (bind w (Utilities|Casting|CastToBP_AshWaterVolume :Object actor)
+      (:then
+        (Variables|Default|SetCurrentWater w)
+        (Variables|Default|SetWaterDepth (- (- (.z hloc) ${T("SurfaceTopOffset")}) (- (.z loc) ${T("FeetOffset")}))))
+      (:CastFailed
+        (Variables|Default|SetWaterDepth 0.0)))
+    (else
+      (Variables|Default|SetWaterDepth 0.0))))`);
+
+  await writeFn(ACWATER, "GetDryRate", [["Heat", "float"], ["PerSecond", "float", "out"]], `(fn GetDryRate (Heat)
+  ; Trocknen je Sekunde: an der Luft 100/DrySeconds, in voller Feuerwärme (ab DryFullHeat, ca. 3 m am Lagerfeuer)
+  ; 100/DrySecondsAtFire, dazwischen anteilig (eine Fackel in der Hand trocknet nur wenig schneller)
+  (bind air (/ 100.0 (Math|Float|Max(Float) ${T("DrySeconds")} 1.0)))
+  (bind fire (/ 100.0 (Math|Float|Max(Float) ${T("DrySecondsAtFire")} 1.0)))
+  (return (+ air (* (- fire air) (Math|Float|Clamp(Float) (/ Heat (Math|Float|Max(Float) ${T("DryFullHeat")} 0.1)) 0.0 1.0)))))`);
+
+  await writeFn(ACWATER, "ForceWetness", [["NewValue", "float"]], `(fn ForceWetness (NewValue)
+  ; Server: Wert setzen (Test, Laden, Tod)
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Variables|Default|SetWetness (Math|Float|Clamp(Float) NewValue 0.0 100.0))))`);
+
+  await writeFn(ACWATER, "ServerTick", [], `(fn ServerTick ()
+  ; einmal je Sekunde auf dem Server (Timer aus BeginPlay)
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (CallFunction|FindWater)
+      (bind cm (Class|Character|GetCharacterMovement :self ch))
+      (bind swim (Movement|IsSwimming :self cm))
+      (bind wade (and (not swim) (> ${V("WaterDepth")} ${T("WadeMinDepth")})))
+      (Variables|Default|SetInWater (or swim wade))
+      (bind temp (Utilities|Casting|CastToAC_AshTemperature :Object (Actor|GetComponentbyClass :self ch :ComponentClass "${TEMP_C}"))
+        (:then
+          (bind heat (Class|ACAshTemperature|GetHeatFromSources :self temp))
+          (bind dry (CallFunction|GetDryRate :Heat heat))
+          (bind w0 ${V("Wetness")})
+          (bind w1 (select swim 100.0
+                     (select wade (Math|Float|Max(Float) w0 (Math|Float|Min(Float) (+ w0 ${T("WadeWetnessPerSecond")}) ${T("WadeWetnessMax")}))
+                             (Math|Float|Max(Float) (- w0 dry) 0.0))))
+          (if (!= w1 w0)
+            (Variables|Default|SetWetness w1)))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
+  await writeFn(ACWATER, "GetSeasonWaterTemperature", [["Celsius", "float", "out"]], `(fn GetSeasonWaterTemperature ()
+  ; WaterTemps in der Reihenfolge der Jahreszeiten des Wettermanagers (Frühling, Sommer, Herbst, Winter)
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (bind idx (Math|Integer|Max(Integer) (Utilities|Array|FindItem (Class|BPAshWeatherManager|GetSeasonStates :self manager) (Class|BPAshWeatherManager|GetSeason :self manager)) 0))
+      (return (Utilities|Array|Get(acopy) ${T("WaterTemps")} idx)))
+    (:"Is Not Valid"
+      (return (Utilities|Array|Get(acopy) ${T("WaterTemps")} 2)))))`);
+
+  await writeFn(ACWATER, "GetTemperatureInfluence",
+    [["bWater", "bool", "out"], ["WaterTemp", "float", "out"], ["InsulationFactor", "float", "out"], ["SpeedFactor", "float", "out"]],
+    `(fn GetTemperatureInfluence ()
+  ; für AC_AshTemperature.StepTemperature: im Wasser zählt die Wassertemperatur und der Körper gleicht schneller an;
+  ; nasse Kleidung wärmt schlechter (Faktor 1 – WetInsulationLoss × Nässe)
+  (bind season (CallFunction|GetSeasonWaterTemperature))
+  (bind factor (- 1.0 (* ${T("WetInsulationLoss")} (/ ${V("Wetness")} 100.0))))
+  (if ${V("InWater")}
+    (Utilities|IsValid ${V("CurrentWater")}
+      (:"Is Valid"
+        (bind o (Class|BPAshWaterVolume|GetWaterTemperatureOverride :self ${V("CurrentWater")}))
+        (return true (select (> o -900.0) o season) factor ${T("WaterExchangeFactor")}))
+      (:"Is Not Valid"
+        (return true season factor ${T("WaterExchangeFactor")})))
+    (else
+      (return false season factor 1.0))))`);
+
+  await writeFn(ACWATER, "GetWetnessText", [["Text", "string", "out"]], `(fn GetWetnessText ()
+  ; Anzeige-Zusatz (auch beim Mitspieler: Wetness repliziert); leer unter WetHudFrom
+  (if (>= ${V("Wetness")} ${T("WetHudFrom")})
+    (return (Utilities|String|Append (Utilities|String|Append "  ·  nass " (Utilities|String|ToString(Integer) (Math|Float|Round ${V("Wetness")}))) " %"))
+    (else
+      (return ""))))`);
+
+  {
+    const graph = { refPath: `${ACWATER}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))` });
+  }
+  await compile(ACWATER);
+}
+
+// ---------- 6) AC_AshTemperature: Wasser und Nässe einrechnen ----------
+// Schreibt StepTemperature und GetFatigueText aus Tools/add_paket6.mjs neu (sonst gleich) und legt GetWaterInfo/GetWetText an.
+// ACHTUNG: Tools/add_paket6.mjs schreibt beide Funktionen ohne Wasser – nach einem erneuten Lauf dieses Skript wieder ausführen.
+{
+  const SURVIVAL = "/Game/Ash/Systems/Survival";
+  const TEMP = `${SURVIVAL}/AC_AshTemperature.AC_AshTemperature`;
+  const FATIGUE_C = `${SURVIVAL}/AC_AshFatigue.AC_AshFatigue_C`;
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const OWNER = "(Components|GetOwner)";
+  const S = (a, b) => `(Utilities|String|Append ${a} ${b})`;
+  const ROUND = x => `(Utilities|String|ToString(Integer) (Math|Float|Round ${x}))`;
+
+  await writeFn(TEMP, "GetWaterInfo",
+    [["bWater", "bool", "out"], ["WaterTemp", "float", "out"], ["InsulationFactor", "float", "out"], ["SpeedFactor", "float", "out"]],
+    `(fn GetWaterInfo ()
+  ; Werte des Wasser-Bauteils der Figur (ohne Bauteil: kein Einfluss)
+  (bind water (Utilities|Casting|CastToAC_AshWater :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "${ACWATER_C}"))
+    (:then
+      (bind (inwater wtemp ifactor sfactor) (Class|ACAshWater|GetTemperatureInfluence :self water))
+      (return inwater wtemp ifactor sfactor))
+    (:CastFailed
+      (return false 0.0 1.0 1.0))))`);
+
+  await writeFn(TEMP, "GetWetText", [["Text", "string", "out"]], `(fn GetWetText ()
+  (bind water (Utilities|Casting|CastToAC_AshWater :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "${ACWATER_C}"))
+    (:then
+      (bind text (Class|ACAshWater|GetWetnessText :self water))
+      (return text))
+    (:CastFailed
+      (return ""))))`);
+
+  await writeFn(TEMP, "StepTemperature", [["BaseTemp", "float"], ["WeatherMod", "float"]], `(fn StepTemperature (BaseTemp WeatherMod)
+  ; wie Tools/add_paket6.mjs, dazu Wasser: im Wasser zählt die Wassertemperatur ohne Wetter und ohne Dach (die Wasserfläche
+  ; ist kein Dach), der Körper gleicht SpeedFactor-mal so schnell an; nasse Kleidung wärmt nur mit InsulationFactor
+  (bind heat (CallFunction|GetHeatFromSources))
+  (bind insulation (CallFunction|GetInsulation))
+  (bind sheltered (CallFunction|IsSheltered))
+  (bind (inwater wtemp ifactor sfactor) (CallFunction|GetWaterInfo))
+  (bind target (Class|BFLAshTemperature|CalcBodyTemperature :BaseTemp (select inwater wtemp BaseTemp) :WeatherMod (select inwater 0.0 WeatherMod)
+    :HeatFromSources heat :Insulation (* insulation ifactor) :bSheltered (and sheltered (not inwater))))
+  (Variables|Default|SetTargetTemperature target)
+  (Variables|Default|SetBodyTemperature (Math|Interpolation|FInterptoConstant :Current (Variables|Default|GetBodyTemperature)
+    :Target (Variables|Default|GetTargetTemperature) :DeltaTime 1.0 :InterpSpeed (* ${T("ChangePerSecond")} sfactor)))
+  (CallFunction|UpdateState)
+  (CallFunction|ReconcileEffects))`);
+
+  await writeFn(TEMP, "GetFatigueText", [["Text", "string", "out"]], `(fn GetFatigueText ()
+  ; wie Tools/add_paket6.mjs, dahinter der Nässe-Zusatz
+  (bind wet (CallFunction|GetWetText))
+  (bind fatigue (Utilities|Casting|CastToAC_AshFatigue :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "${FATIGUE_C}"))
+    (:then
+      (return ${S(S('"Müdigkeit "', ROUND("(Class|ACAshFatigue|GetFatigue :self fatigue)")), "wet")}))
+    (:CastFailed
+      (return wet))))`);
+  await compile(TEMP);
 }
 console.log("ASH-WATER fertig");
