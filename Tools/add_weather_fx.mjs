@@ -48,7 +48,11 @@ async function ensureFn(bp, name, params) {
     else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param });
   }
 }
+// --only Name1,Name2: nur diese Funktionen neu schreiben (andere Skripte überschreiben später Funktionen dieses Skripts,
+// z. B. add_weather_control.mjs GetClockText – ein voller Lauf würde deren Stand zurücksetzen)
+const ONLY = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",") : null;
 async function writeFn(bp, name, params, code) {
+  if (ONLY && !ONLY.includes(name)) return;
   const graph = { refPath: `${bp}:${name}` };
   if ((await graphNames(bp)).includes(name)) {
     for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
@@ -82,7 +86,7 @@ const VEC = (x, y, z) => `(Math|Vector|MakeVector :X ${x} :Y ${y} :Z ${z})`;
     ["RainSpawnMax", "float", tune], ["SnowSpawnMax", "float", tune], ["RainFallSpeed", "float", tune],
     ["WetUpSeconds", "float", tune], ["DrySeconds", "float", tune], ["SnowUpSeconds", "float", tune],
     ["SnowMeltSeconds", "float", tune], ["MeltAboveCelsius", "float", tune], ["RoofTraceHeight", "float", tune],
-    ["ScreenRainWeight", "float", tune],
+    ["ScreenRainWeight", "float", tune], ["ScreenDrizzleBelow", "float", tune], ["ScreenHeavyAbove", "float", tune],
     ["CloudMPC", { class: "/Script/Engine.MaterialParameterCollection" }, tune], ["CloudParam", "name", tune],
     ["CloudClearValue", "float", tune], ["CloudOvercastValue", "float", tune],
     ["RainFX", { class: "/Script/Niagara.NiagaraComponent" }], ["SnowFX", { class: "/Script/Niagara.NiagaraComponent" }],
@@ -143,7 +147,21 @@ const VEC = (x, y, z) => `(Math|Vector|MakeVector :X ${x} :Y ${y} :Z ${z})`;
       ; Bildschirmtropfen-Bauteil ueber seinen Tag (die DVS-Kindklasse hat weitere Nachbearbeitungs-Bauteile, 02.10.)
       (Class|PostProcessComponent|SetBlendWeight
         :self (Utilities|Array|Get(acopy) (Actor|GetComponentsbyTag :ComponentClass "/Script/Engine.PostProcessComponent" :Tag "AshScreenRain") 0)
-        :BlendWeight ${V("ScreenWeight")}))
+        :BlendWeight ${V("ScreenWeight")})
+      ; Handtest 04.10. (ws2: bei Nieselregen gleich viele Bildschirmtropfen): das Bauteil-Gewicht ändert die Tropfenmenge
+      ; nicht -> je Regenstufe (wie die Anzeige) eine Kopie von MI_RainEffect mit eigenem RainPower (klein = viele Tropfen,
+      ; Fotovergleich 04.10.), nur die passende mit Gewicht 1
+      ; je Stufe ein eigenes Bauteil (Tags AshScreenRainLight/Medium/Heavy, Tools/setup_weather_fx.py) – Gewicht = Tropfen-
+      ; Gewicht dieses Bildes, wenn die Stufe passt, sonst 0
+      (Class|PostProcessComponent|SetBlendWeight
+        :self (Utilities|Array|Get(acopy) (Actor|GetComponentsbyTag :ComponentClass "/Script/Engine.PostProcessComponent" :Tag "AshScreenRainLight") 0)
+        :BlendWeight (select (< Rain ${T("ScreenDrizzleBelow")}) ${V("ScreenWeight")} 0.0))
+      (Class|PostProcessComponent|SetBlendWeight
+        :self (Utilities|Array|Get(acopy) (Actor|GetComponentsbyTag :ComponentClass "/Script/Engine.PostProcessComponent" :Tag "AshScreenRainMedium") 0)
+        :BlendWeight (select (and (>= Rain ${T("ScreenDrizzleBelow")}) (<= Rain ${T("ScreenHeavyAbove")})) ${V("ScreenWeight")} 0.0))
+      (Class|PostProcessComponent|SetBlendWeight
+        :self (Utilities|Array|Get(acopy) (Actor|GetComponentsbyTag :ComponentClass "/Script/Engine.PostProcessComponent" :Tag "AshScreenRainHeavy") 0)
+        :BlendWeight (select (> Rain ${T("ScreenHeavyAbove")}) ${V("ScreenWeight")} 0.0)))
     (:"Is Not Valid")))`);
 
   await writeFn(DRIVER, "ApplyClouds", [["Overcast", "float"]], `(fn ApplyClouds (Overcast)

@@ -97,6 +97,22 @@ DEFAULTS = {
     },
 }
 cloud_mpc = unreal.load_asset("/Game/Vendor/MedievalGameEnvironment/Materials/Masters/ParameterCollection/GPC_VolClouds")
+# Bildschirmtropfen je Regenstufe (Handtest 04.10. ws2: bei Nieselregen gleich viele Tropfen – das Bauteil-Gewicht ändert die
+# Menge nicht). Kopien von DVS MI_RainEffect mit eigenem RainPower (klein = viele Tropfen; Fotovergleich 04.10.: 0,5 viele,
+# 1 etliche, 2 kaum, 8 keine). Je Stufe ein Nachbearbeitungs-Bauteil am Himmels-Treiber (unten); ApplyPrecipitation
+# blendet nur das zur Stufe passende ein (Grenzen wie die Anzeige).
+FXDIR = "/Game/Ash/Systems/Weather/FX"
+screen_mis = {}
+for name, power in (("MI_AshScreenRain_Light", 3.0), ("MI_AshScreenRain_Medium", 1.6), ("MI_AshScreenRain_Heavy", 0.8)):
+    mi = unreal.load_asset(f"{FXDIR}/{name}")
+    if not mi:
+        mi = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, FXDIR, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    unreal.MaterialEditingLibrary.set_material_instance_parent(mi, unreal.load_asset("/Game/Vendor/DynamicVolumetricSky/Materials/PP/MI_RainEffect"))
+    unreal.MaterialEditingLibrary.set_material_instance_scalar_parameter_value(mi, "RainPower", power)
+    mi.modify()
+    eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    screen_mis[name] = mi
+DEFAULTS[DRIVER].update({"ScreenDrizzleBelow": 0.4, "ScreenHeavyAbove": 0.75})   # Grenzen wie die Anzeige (Niesel-/Starkregen)
 if cloud_mpc:
     DEFAULTS[DRIVER_MGE] = {"CloudMPC": cloud_mpc, "CloudParam": "Density", "CloudClearValue": 2.2, "CloudOvercastValue": 6.0}
 for path, values in DEFAULTS.items():
@@ -125,13 +141,33 @@ if pp is None:
     sds.rename_subobject(handle, unreal.Text("ScreenRain"))
     pp = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(handle))
     print("ASH-FX BP_AshSkyDriver: Bauteil ScreenRain angelegt")
-s = pp.get_editor_property("settings")
-s.weighted_blendables = unreal.WeightedBlendables(array=[unreal.WeightedBlendable(weight=1.0, object=unreal.load_asset("/Game/Vendor/DynamicVolumetricSky/Materials/PP/MI_RainEffect"))])
-pp.set_editor_property("settings", s)
-pp.set_editor_property("unbound", True)
-pp.set_editor_property("blend_weight", 0.0)
-pp.set_editor_property("component_tags", ["AshScreenRain"])   # ApplyPrecipitation findet es über diesen Tag
-pp.set_editor_property("priority", 50.0)
+def setup_pp(comp, tag, mi):
+    s = comp.get_editor_property("settings")
+    s.weighted_blendables = unreal.WeightedBlendables(array=[unreal.WeightedBlendable(weight=1.0, object=mi)] if mi else [])
+    comp.set_editor_property("settings", s)
+    comp.set_editor_property("unbound", True)
+    comp.set_editor_property("blend_weight", 0.0)
+    comp.set_editor_property("component_tags", [tag])   # ApplyPrecipitation findet es über diesen Tag
+    comp.set_editor_property("priority", 50.0)
+
+
+# ScreenRain selbst bleibt leer (Gewicht wird weiter gesetzt); die Tropfen kommen je Regenstufe aus eigenen Bauteilen
+# (Handtest 04.10. ws2 – ein Bauteil mit mehreren Materialien lässt sich per Blueprint-DSL nicht umschalten)
+setup_pp(pp, "AshScreenRain", None)
+for comp_name, tag, mi_name in (("ScreenRainLight", "AshScreenRainLight", "MI_AshScreenRain_Light"),
+                                ("ScreenRainMedium", "AshScreenRainMedium", "MI_AshScreenRain_Medium"),
+                                ("ScreenRainHeavy", "AshScreenRainHeavy", "MI_AshScreenRain_Heavy")):
+    handles = sds.k2_gather_subobject_data_for_blueprint(bp)
+    objs = [sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h)) for h in handles]
+    c = next((o for o in objs if isinstance(o, unreal.PostProcessComponent) and o.get_name().startswith(comp_name)), None)
+    if c is None:
+        handle, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=unreal.PostProcessComponent, blueprint_context=bp))
+        if not sdl.is_handle_valid(handle):
+            raise RuntimeError(f"ASH-FX: {comp_name} nicht angelegt: {fail}")
+        sds.rename_subobject(handle, unreal.Text(comp_name))
+        c = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(handle))
+        print(f"ASH-FX BP_AshSkyDriver: Bauteil {comp_name} angelegt")
+    setup_pp(c, tag, screen_mis[mi_name])
 
 saved = []
 for path in (DRIVER, DRIVER_MGE, MANAGER):

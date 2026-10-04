@@ -157,6 +157,19 @@ def strength():
         err(f"PrecipStrength fehlt in GetFormattedVariables_BPI {vars_}")
 
 
+def screen_power(m):
+    # Bildschirmtropfen (Handtest 04.10. ws2: bei Nieselregen gleich viele Tropfen): RainPower der Laufzeit-Kopie von
+    # MI_RainEffect am Himmels-Treiber – kleiner = mehr Tropfen (Fotovergleich 04.10.: 0,5 viele, 2 kaum, 8 keine)
+    # (je Regenstufe ein Bauteil AshScreenRainLight/Medium/Heavy mit eigener Kopie von MI_RainEffect; das eingeblendete zählt)
+    drv = m.get_editor_property("SkyDriver")
+    for tag in ("AshScreenRainLight", "AshScreenRainMedium", "AshScreenRainHeavy"):
+        for c in drv.get_components_by_tag(unreal.PostProcessComponent, tag):
+            if c.get_editor_property("blend_weight") > 0.01:
+                mi = c.get_editor_property("settings").weighted_blendables.array[0].object
+                return unreal.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(mi, "RainPower")
+    return None
+
+
 def full_visible():
     # nach ca. 6 s Überblenden: voller, sichtbarer Regen in beiden Fenstern; danach Nieselregen für den nächsten Schritt
     for m, who in zip(both(), ("Host", "Mitspieler")):
@@ -165,6 +178,7 @@ def full_visible():
         if rain < 0.95:
             err(f"{who}: SetWeatherIndex 2 → RainBlend {rain:.2f}, erwartet ≥ 0,95 (voller Regen)")
     m = manager()
+    st["power_full"] = screen_power(m)
     unreal.SystemLibrary.execute_console_command(m.get_world(), "ke * SetRainStrength 0.3")
     st["mod_light"] = m.call_method("GetTemperatureModifier")
     st["text_light"] = m.call_method("GetClockText")
@@ -183,6 +197,10 @@ def strength_visible():
             err(f"{who}: RainBlend {rain:.2f}, erwartet ca. 0,3")
         if "Nieselregen" not in txt:
             err(f"{who}: Anzeige „{txt}“, erwartet „Nieselregen“")
+    pl = screen_power(manager())
+    print(f"{TAG} Bildschirmtropfen RainPower: Starkregen {st.get('power_full')}, Nieselregen {pl}")
+    if st.get("power_full") is None or pl is None or pl < st["power_full"] + 1.0:
+        err(f"Bildschirmtropfen: Nieselregen nicht deutlich schwächer (RainPower {pl} gegen {st.get('power_full')}, erwartet ≥ +1)")
     # 13 Uhr: kein Nacht-Abzug, also nur Wetter: −6 × (0,5 + 0,5 · 0,3) = −3,9
     if abs(st["mod_light"] - (-3.9)) > 0.05:
         err(f"Temperatur bei Nieselregen {st['mod_light']:.2f}, erwartet −3,9")
