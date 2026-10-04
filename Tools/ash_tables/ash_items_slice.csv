@@ -20,3 +20,4 @@ Ash_Cloth_Wool_Body,Equipment_Body,Wollwams,Dickes Wams aus Wolle. Hält auch in
 Ash_Cloth_Wool_Legs,Equipment_BluePants,Wollhose,Hose aus Wolle. Hält warm.,T_Icon_Equip_OldPants,1,1.0,120,,,,,Ash.Attributes.Insulation:15,
 Ash_Cloth_Leather_Body,Equipment_Body,Lederwams,"Wams aus gegerbtem Leder. Wärmt, schützt und hält Regen ab.",T_Icon_Equip_Jacket,1,2.0,200,,,,,Ash.Attributes.Insulation:10,
 Ash_Cloth_Leather_Legs,Equipment_LightLeatherPants,Lederhose,Hose aus gegerbtem Leder. Robust und wetterfest.,T_Icon_Equip_LightLeatherPants,1,1.6,200,,,,,Ash.Attributes.Insulation:10,
+Ash_Stick,Component_Wood,Stock,"Gerader, trockener Ast aus dem Gebüsch. Für Werkzeugstiele, Fackeln und zum Feuermachen.",T_Icon_Wood,100,0.2,,,,,,,

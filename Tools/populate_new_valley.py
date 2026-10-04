@@ -58,6 +58,8 @@ def ground_only(x, y):
 
 
 def clear(folder):
+    wp = unreal.WorldPartitionBlueprintLibrary      # alle Teile laden (sonst bleiben Objekte in ungeladenen Zellen doppelt liegen, 04.10.)
+    wp.load_actors([d.get_editor_property("guid") for d in wp.get_actor_descs()])
     n = 0
     for a in eas.get_all_level_actors():
         f = str(a.get_folder_path())

@@ -22,8 +22,7 @@ if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor
 if not world.get_path_name().startswith(MAP + "."):
     raise RuntimeError(f"{TAG}: falsche Karte offen")
 wpl = unreal.WorldPartitionBlueprintLibrary
-wpl.load_actors([d.get_editor_property("guid") for d in wpl.get_actor_descs()
-                 if any(k in str(d.get_editor_property("native_class")) for k in ("Landscape", "InstancedFoliageActor"))])
+wpl.load_actors([d.get_editor_property("guid") for d in wpl.get_actor_descs()])   # ALLE Teile laden, sonst bleiben beim Aufräumen Objekte in ungeladenen Zellen liegen (doppelt, 04.10.)
 rnd = random.Random(4102028)
 RES = "/Game/Ash/Items/Resources/"
 PLAY = (-950, 836, -821, 829)

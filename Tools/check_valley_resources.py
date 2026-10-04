@@ -21,9 +21,11 @@ C = {n: unreal.load_asset(p).generated_class() for n, p in {
     "Lehm": R + "BP_AshCollectable_Clay",
     "PC": "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"}.items()}
 KINDS = [("Beeren", "BP_AshInstanced_Berry", "BP_AshCollectable_Berry"), ("Moos", "BP_AshInstanced_Moss", "BP_AshCollectable_Herb_Moss"),
-         ("Brennnessel", "BP_AshInstanced_Nettle", "BP_AshCollectable_Herb_Nettle"), ("Schafgarbe", "BP_AshInstanced_Yarrow", "BP_AshCollectable_Herb_Yarrow")]
+         ("Brennnessel", "BP_AshInstanced_Nettle", "BP_AshCollectable_Herb_Nettle"), ("Schafgarbe", "BP_AshInstanced_Yarrow", "BP_AshCollectable_Herb_Yarrow"),
+         ("Busch klein", "BP_AshInstanced_Bush_S", "BP_AshCollectable_Bush_S"), ("Busch mittel", "BP_AshInstanced_Bush_M", "BP_AshCollectable_Bush_M"),
+         ("Busch groß", "BP_AshInstanced_Bush_L", "BP_AshCollectable_Bush_L")]
 IC = {k: (unreal.load_asset(R + ic).generated_class(), unreal.load_asset(R + h).generated_class()) for k, ic, h in KINDS}
-MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 8, "Lehm": 15, "Beeren": 800, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200}
+MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 8, "Lehm": 15, "Beeren": 800, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200, "Busch klein": 3000, "Busch mittel": 2500, "Busch groß": 1200}
 st = {"t": 0.0, "i": 0, "errs": [], "rock": None, "before": set()}
 
 
@@ -123,6 +125,10 @@ def touch_plants():
         print(f"{TAG} {k} angefasst ({best[0] / 100:.0f} m): Sammel-Actors {before} -> {after}")
         if after != before + 1:
             err(f"{k}: Anfassen ergab keinen Sammel-Actor")
+        if k.startswith("Busch"):
+            row = unreal.get_default_object(harvest).get_editor_property("LootHandle").row_name
+            if str(row) != "Ash_Bush":
+                err(f"{k}: Beute {row}, erwartet Ash_Bush (Stöcke)")
 
 
 STEPS = [(8.0, census), (9.0, hit_rock), (9.5, hit_ores), (12.0, check_rock), (12.5, check_ores), (13.0, touch_plants), (14.0, None)]
