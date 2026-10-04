@@ -69,6 +69,10 @@ KEEP_OUT = [(571, 321, 125), (339, -89, 60), (-400, 107, 75), (186, 607, 25), (-
             (36, -614, 22), (357, -757, 14), (-71, -482, 36), (321, 426, 30), (564, 157, 25), (-593, -371, 20)]
 PLAY = (-950, 836, -821, 829)
 river = json.load(open("G:/Game/Ash/Saved/Valley/river_points.json"))
+try:      # Wege aus place_valley_roads.py freihalten
+    ROAD_PTS = [(r["width"], p[0], p[1]) for r in json.load(open("G:/Game/Ash/Saved/Valley/roads.json")).values() for p in r["points"]]
+except Exception:
+    ROAD_PTS = []
 
 
 def river_dist(x, y):
@@ -83,6 +87,8 @@ def free(x, y, river_min=14):
     if not (PLAY[0] + 5 < x < PLAY[1] - 5 and PLAY[2] + 5 < y < PLAY[3] - 5):
         return False
     if any(math.hypot(x - kx, y - ky) < r for kx, ky, r in KEEP_OUT):
+        return False
+    if any(abs(x - rx) < 12 and math.hypot(x - rx, y - ry) < w / 2 + 1 for w, rx, ry in ROAD_PTS):
         return False
     return river_dist(x, y) > river_min
 

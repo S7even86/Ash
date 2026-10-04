@@ -1,7 +1,8 @@
 """Wälder im neuen Tal (Spec 2026-10-04-neues-tal-design.md, Lageplan v2): Westwald (Wildnis), Südostwald (Wölfe), Nordostwald.
-Malt die erntbaren Foliage-Typen von Ash (FT_AshTree_Oak = MAE-Eiche, FT_AshTree_Spruce = MGE-Fichte) per
-InstancedFoliageActor.add_instances (landet in den Foliage-Speichern der WP-Zellen). Spart Orte, Wege, Fluss und steile Hänge aus.
-Mehrfach ausführbar: entfernt vorher alle Instanzen dieser zwei Typen in der Karte (Start-Bäume sind Blueprints, bleiben).
+Malt nur fällbare Ernte-Bäume (S7even 04.10.: "alle Bäume fällen", "unterschiedliche Bäume als Ressourcen-BP"): MAE-Eichen a–f,
+MGE-Fichte (grün), Brushify-Kiefern/-Fichten (Tools/add_brushify_trees.py), Buchen falls angelegt – je Wald eine eigene Mischung.
+InstancedFoliageActor.add_instances (landet in den Foliage-Speichern der WP-Zellen). Spart Orte, Wege (roads.json), Fluss und
+steile Hänge aus. Mehrfach ausführbar: entfernt vorher die Instanzen der schon gepflanzten Typen (Start-Bäume sind Blueprints).
 Aufruf: ue_remote.py "G:/Game/Tools/plant_valley_forests.py" --project Ash --timeout 60   (L_AshValley offen, kein Play)"""
 import json
 import math
@@ -14,8 +15,19 @@ M = 100.0
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 if not world.get_path_name().startswith(MAP + "."):
     raise RuntimeError(f"{TAG}: falsche Karte offen: {world.get_path_name()}")
-OAK = unreal.load_asset("/Game/Ash/Items/Resources/FT_AshTree_Oak")
-SPRUCE = unreal.load_asset("/Game/Ash/Items/Resources/FT_AshTree_Spruce")
+RES = "/Game/Ash/Items/Resources/FT_AshTree_"
+# Art: (Foliage-Typen, Skalierung von/bis) – Brushify-Nadelbäume sind klein (6–13 m) und werden größer gesetzt
+SPECIES = {"Eiche": (["Oak", "Oak_b", "Oak_c", "Oak_d", "Oak_e", "Oak_f"], (0.75, 1.1)),
+           "Fichte": (["Spruce"], (0.85, 1.2)),
+           "Kiefer": (["Pine_01", "Pine_02", "Pine_03"], (1.6, 2.2)),
+           "Tanne": (["Fir_01", "Fir_02", "Fir_03"], (1.7, 2.4)),
+           "Buche": (["Beech_01", "Beech_02", "Beech_03"], (0.9, 1.2))}
+FTS = {}
+for art, (names, sc) in list(SPECIES.items()):
+    have = [unreal.load_asset(RES + n) for n in names if unreal.EditorAssetLibrary.does_asset_exist(RES + n)]
+    if have:
+        FTS[art] = (have, sc)
+DONE = "G:/Game/Ash/Saved/Valley/plant_tree_types.json"
 rnd = random.Random(4102026)
 wpl = unreal.WorldPartitionBlueprintLibrary      # alle Gelände-/Foliage-Teile laden (sonst Absturz in add_instances, 04.10.)
 wpl.load_actors([d.get_editor_property("guid") for d in wpl.get_actor_descs()
@@ -30,6 +42,10 @@ KEEP_OUT = [(571, 321, 125), (339, -89, 60), (-400, 107, 75), (186, 607, 60), (-
             (36, -614, 22), (357, -757, 14), (-71, -482, 34), (321, 426, 30), (564, 157, 25), (-593, -371, 20)]
 PLAY = (-950, 836, -821, 829)
 river = json.load(open("G:/Game/Ash/Saved/Valley/river_points.json"))
+try:      # Wege aus place_valley_roads.py
+    ROAD_PTS = [(r["width"], p[0], p[1]) for r in json.load(open("G:/Game/Ash/Saved/Valley/roads.json")).values() for p in r["points"]]
+except Exception:
+    ROAD_PTS = []
 
 
 def river_dist(x, y):
@@ -50,14 +66,46 @@ def ok_spot(x, y):
         return False
     if any(math.hypot(x - kx, y - ky) < r for kx, ky, r in KEEP_OUT):
         return False
+    if any(math.hypot(x - rx, y - ry) < w / 2 + 3 for w, rx, ry in ROAD_PTS):
+        return False
     return river_dist(x, y) > 18
 
 
-removed = 0
-for ft in (OAK, SPRUCE):
-    unreal.InstancedFoliageActor.remove_all_instances(world, ft)
-total = 0
-for name, (cx, cy), (ax, ay), rot, n, oak_share in FORESTS:
+# Mischungen (Anteile) je Wald / Wiese
+MIX = {"Westwald": {"Eiche": 3, "Fichte": 2, "Kiefer": 3, "Tanne": 2, "Buche": 2},
+       "Suedostwald": {"Eiche": 5, "Buche": 3, "Fichte": 1, "Tanne": 1},
+       "Nordostwald": {"Kiefer": 3, "Tanne": 3, "Fichte": 2, "Eiche": 1},
+       "Wiese": {"Eiche": 6, "Buche": 2, "Kiefer": 2}}
+def pick(mix):
+    mix = {k: v for k, v in mix.items() if k in FTS}
+    r = rnd.uniform(0, sum(mix.values()))
+    for k, v in mix.items():
+        r -= v
+        if r <= 0:
+            return k
+    return k
+
+
+try:
+    placed_before = set(json.load(open(DONE)))
+except Exception:
+    placed_before = {"Oak", "Spruce"}
+for art, (fts, _) in FTS.items():
+    for ft in fts:
+        if ft.get_name().replace("FT_AshTree_", "") in placed_before:   # nie auf Typen ohne Instanzen (Absturz 04.10.)
+            unreal.InstancedFoliageActor.remove_all_instances(world, ft)
+out = {}
+
+
+def put(art, x, y, z):
+    fts, (s0, s1) = FTS[art]
+    ft = rnd.choice(fts)
+    out.setdefault(ft.get_path_name(), (ft, []))[1].append(
+        unreal.Transform(unreal.Vector(x * M, y * M, (z - 0.3) * M), unreal.Rotator(0, 0, rnd.uniform(0, 360)), unreal.Vector(1, 1, 1) * rnd.uniform(s0, s1)))
+
+
+count = {}
+for name, (cx, cy), (ax, ay), rot, n, _ in FORESTS:
     pts, tries = [], 0
     while len(pts) < n and tries < n * 30:
         tries += 1
@@ -68,35 +116,31 @@ for name, (cx, cy), (ax, ay), rot, n, oak_share in FORESTS:
         if not ok_spot(x, y) or any((x - px) ** 2 + (y - py) ** 2 < 36 for px, py in pts[-400:]):
             continue
         pts.append((x, y))
-    oaks, spruces, steep = [], [], 0
+    steep = 0
     for x, y in pts:
         g = ground(x, y)
         if g is None:
             continue
-        z, nrm = g
-        if nrm.z < math.cos(math.radians(32)):
+        if g[1].z < math.cos(math.radians(32)):
             steep += 1
             continue
-        t = unreal.Transform(unreal.Vector(x * M, y * M, (z - 0.3) * M), unreal.Rotator(0, 0, rnd.uniform(0, 360)),
-                             unreal.Vector(1, 1, 1) * rnd.uniform(0.85, 1.2))
-        (oaks if rnd.random() < oak_share else spruces).append(t)
-    if oaks:
-        unreal.InstancedFoliageActor.add_instances(world, OAK, oaks)
-    if spruces:
-        unreal.InstancedFoliageActor.add_instances(world, SPRUCE, spruces)
-    total += len(oaks) + len(spruces)
-    print(f"{TAG} {name}: {len(oaks)} Eichen, {len(spruces)} Fichten (zu steil ausgelassen {steep}, Versuche {tries})")
-# Wiesen (04.10. mittags, "Tal sieht leer aus"): Baumgruppen (5-12 Bäume, Radius 8-18 m) und einzelne Bäume außerhalb der Wälder
-oaks, spruces = [], []
-def meadow_tree(x, y, share):
+        art = pick(MIX[name])
+        put(art, x, y, g[0])
+        count[art] = count.get(art, 0) + 1
+    print(f"{TAG} {name}: {len(pts) - steep} Bäume (zu steil {steep})")
+
+
+def meadow_tree(x, y):
     if not ok_spot(x, y) or any(((x - cx) / ax) ** 2 + ((y - cy) / ay) ** 2 <= 1.1 for _, (cx, cy), (ax, ay), *_ in FORESTS):
         return
     g = ground(x, y)
     if g is None or g[1].z < math.cos(math.radians(28)):
         return
-    t = unreal.Transform(unreal.Vector(x * M, y * M, (g[0] - 0.3) * M), unreal.Rotator(0, 0, rnd.uniform(0, 360)),
-                         unreal.Vector(1, 1, 1) * rnd.uniform(0.8, 1.3))
-    (oaks if rnd.random() < share else spruces).append(t)
+    art = pick(MIX["Wiese"])
+    put(art, x, y, g[0])
+    count[art] = count.get(art, 0) + 1
+
+
 groves = 0
 while groves < 70:
     gx, gy = rnd.uniform(PLAY[0] + 30, PLAY[1] - 30), rnd.uniform(PLAY[2] + 30, PLAY[3] - 30)
@@ -106,13 +150,10 @@ while groves < 70:
     r = rnd.uniform(8, 18)
     for _ in range(rnd.randint(5, 12)):
         a, d = rnd.uniform(0, 2 * math.pi), r * math.sqrt(rnd.random())
-        meadow_tree(gx + d * math.cos(a), gy + d * math.sin(a), 0.75)
+        meadow_tree(gx + d * math.cos(a), gy + d * math.sin(a))
 for _ in range(450):
-    meadow_tree(rnd.uniform(*PLAY[:2]), rnd.uniform(*PLAY[2:]), 0.85)
-if oaks:
-    unreal.InstancedFoliageActor.add_instances(world, OAK, oaks)
-if spruces:
-    unreal.InstancedFoliageActor.add_instances(world, SPRUCE, spruces)
-total += len(oaks) + len(spruces)
-print(f"{TAG} Wiesen: {len(oaks)} Eichen, {len(spruces)} Fichten in {groves} Gruppen und einzeln")
-print(f"{TAG} gesamt {total} Bäume; gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
+    meadow_tree(rnd.uniform(*PLAY[:2]), rnd.uniform(*PLAY[2:]))
+for path, (ft, ts) in out.items():
+    unreal.InstancedFoliageActor.add_instances(world, ft, ts)
+json.dump(sorted(ft.get_name().replace("FT_AshTree_", "") for ft, ts in out.values() if ts), open(DONE, "w"))
+print(f"{TAG} gesamt {sum(count.values())} Bäume: {count}; gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
