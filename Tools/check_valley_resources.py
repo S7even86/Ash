@@ -201,7 +201,7 @@ def check_bush():
           f"Fasern {'ja' if 'Component_Fiber' in after else 'nein'}, Busch-Mesh jetzt {meshes}")
     if after.count("Ash_Stick") <= st["inv_before"]:
         err(f"Busch: keine Stöcke im Inventar ({after[:300]})")
-    if not any("Medium" in m for m in meshes):
+    if not any("SM_AshBush_M" in m for m in meshes):
         err(f"Busch: nach dem Sammeln nicht zum mittleren Busch geschrumpft ({meshes})")
 
 
