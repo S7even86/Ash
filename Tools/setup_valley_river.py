@@ -58,5 +58,25 @@ depths = [comp.get_river_depth_at_spline_input_key(k) / M for k in range(n)]
 print(f"{TAG} Breite {min(widths):.1f}..{max(widths):.1f} m, Tiefe {min(depths):.1f}..{max(depths):.1f} m")
 if abs(min(widths) - WIDTH_M) > 0.1 or abs(max(depths) - DEPTH_M) > 0.1:
     raise RuntimeError(f"{TAG} FAILED Breite/Tiefe nicht übernommen")
-print(f"{TAG} gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
+
+# Auffrischen (04.10., per Test-Flüssen eingegrenzt): Beim Anlegen baut die Engine das WaterInfoMesh des Flusses im Hintergrund.
+# Die WaterZone überspringt Wasser mit unfertigem Netz und wird danach nicht erneut angestoßen -> Fluss unsichtbar.
+# Ein späteres, einzelnes Setzen der Punkte (update_spline am letzten) + Synchronisieren baut ihn sichtbar. Deshalb ~3 s nach
+# dem Skript per Tick-Callback auffrischen und speichern (Ausgabe dann nur im Editor-Log: "ASH-RIVER aufgefrischt").
+state = {"t": 0.0, "handle": None}
+
+
+def _refresh(delta):
+    state["t"] += delta
+    if state["t"] < 3.0:
+        return
+    unreal.unregister_slate_post_tick_callback(state["handle"])
+    for i, (x, y, z) in enumerate(pts):
+        spline.set_location_at_spline_point(i, unreal.Vector(x * M, y * M, z * M), unreal.SplineCoordinateSpace.WORLD, i == n - 1)
+    spline.k2_synchronize_and_broadcast_data_change()
+    unreal.log_warning(f"{TAG} aufgefrischt, gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
+
+
+state["handle"] = unreal.register_slate_post_tick_callback(_refresh)
+print(f"{TAG} gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)} (Auffrischen folgt in ~3 s)")
 print(f"{TAG} PASSED")
