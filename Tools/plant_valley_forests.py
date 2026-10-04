@@ -19,9 +19,10 @@ RES = "/Game/Ash/Items/Resources/FT_AshTree_"
 # Art: (Foliage-Typen, Skalierung von/bis) – Brushify-Nadelbäume sind klein (6–13 m) und werden größer gesetzt
 SPECIES = {"Eiche": (["Oak", "Oak_b", "Oak_c", "Oak_d", "Oak_e", "Oak_f"], (0.75, 1.1)),
            "Fichte": (["Spruce", "SpruceValley_02", "SpruceValley_03"], (0.85, 1.25)),
-           "Buche": (["Beech_01", "Beech_02", "Beech_03", "Beech_04"], (0.85, 1.15))}
-# Ausgemustert 04.10. (S7even: "wie schlecht die Models aussehen" – flache, eckige Nadelplatten aus der Nähe): Brushify-Kiefer/-Fichte
-RETIRED = ["Pine_01", "Pine_02", "Pine_03", "Fir_01", "Fir_02", "Fir_03"]
+           "Buche": (["Beech_01", "Beech_02", "Beech_03", "Beech_04"], (0.85, 1.15)),
+           "Kiefer": (["Pine_01", "Pine_02", "Pine_03"], (1.6, 2.2)),
+           "Tanne": (["Fir_01", "Fir_02", "Fir_03"], (1.7, 2.4))}
+RETIRED = []      # Brushify-Nadelbäume waren kurz ausgemustert, sind seit der Render-Umstellung (Lumen/HW-RT) wieder drin
 FTS = {}
 for art, (names, sc) in list(SPECIES.items()):
     have = [unreal.load_asset(RES + n) for n in names if unreal.EditorAssetLibrary.does_asset_exist(RES + n)]
@@ -72,10 +73,10 @@ def ok_spot(x, y):
 
 
 # Mischungen (Anteile) je Wald / Wiese
-MIX = {"Westwald": {"Eiche": 4, "Fichte": 4, "Buche": 3},
+MIX = {"Westwald": {"Eiche": 4, "Fichte": 3, "Buche": 3, "Kiefer": 2, "Tanne": 1},
        "Suedostwald": {"Eiche": 5, "Buche": 4, "Fichte": 1},
-       "Nordostwald": {"Fichte": 7, "Eiche": 1, "Buche": 1},
-       "Wiese": {"Eiche": 7, "Buche": 3}}
+       "Nordostwald": {"Fichte": 4, "Kiefer": 3, "Tanne": 2, "Eiche": 1},
+       "Wiese": {"Eiche": 6, "Buche": 2, "Kiefer": 2}}
 def pick(mix):
     mix = {k: v for k, v in mix.items() if k in FTS}
     r = rnd.uniform(0, sum(mix.values()))
