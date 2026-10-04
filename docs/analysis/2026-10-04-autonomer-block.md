@@ -120,3 +120,27 @@ Scan: 0 kaputte Material-Instanzen in den neuen Packs, statische Verweisprüfung
 - Wegweiser am Start zeigt ein englisches Schild „The Inn“ (Vendor-Mesh), später durch ein deutsches oder neutrales Schild ersetzen.
 - Ferne Berghänge wirken im Dunst körnig-hell (Brushify-Fels-Schicht der Landschaft auf Distanz). Prüfen wir zusammen mit dem Landschaftsmaterial.
 - Push nur nach deinem Ja.
+
+## Nachtrag 04.10. später Abend (S7even: „Prüfe nochmal alle Ressourcen nach Optik … sieht kacke aus“)
+- **Befund:** Nahaufnahmen aller 14 Ressourcen aus Spielersicht (`Tools/capture_resources.py`).
+  - Kupfer und Eisen waren flach eingefärbt (blassgelber bzw. knallroter Klumpen).
+  - Brennnessel war ein 17 cm flaches Kraut, Moos 7 cm, Schafgarbe 28 cm, also im Spiel unsichtbar.
+  - Lehm war ein 20 cm großes Steinchen.
+  - Die Büsche wirkten wie dünne Bäumchen.
+- **Erze:** eigenes Material `M_Ash_Erzfels` (`Tools/make_ore_material.py`). Der Fels behält seine Textur, darüber liegen Adern aus Rauschen in Objekt-Koordinaten.
+  - Kupfer: grauer Fels mit grün-türkisen Malachit-Adern.
+  - Eisen: Rostflecken und -streifen.
+  - Das alte Paket-5-Kupfermaterial im Konstruktions-Skript von `BP_AshMine_Copper` ist ersetzt.
+- **Kräuter:**
+  - Brennnessel: Minze aus Ultimate Farming, 0,9 m (`Tools/fix_herb_looks.py`).
+  - Schafgarbe: weiße Brushify-Blütenbüschel.
+  - Moos: bemooster MAE-Stein, ca. 0,6 m (`Tools/set_herb_mesh.py`). Die Pflanzen stehen an denselben Stellen, nur in neuer Größe.
+- **Lehm:** flache Lehmstelle (`SM_AshClay_Mound`, ca. 1,7 m) mit nassem Brushify-Schlamm.
+- **Büsche:** dichte MAE-Büsche (`Tools/fix_bush_looks.py`): groß Liguster 1,75 m, mittel Winterbeere 1,5 m, klein Liguster 0,9 m. Sie schrumpfen beim Sammeln weiter groß → mittel → klein.
+- **Testkarte:** Die Moos-Station ist auf 3,5-fache Größe gesetzt.
+- **Prüfung `check_valley_resources.py` PASSED.**
+- **Lehre:** Die Bau-Skalierung eines Meshes greift nur ohne LODs und nur beim ersten Setzen. Erneutes Setzen baut es wieder in Originalgröße. Deshalb setzen die Skripte sie nur noch beim Anlegen.
+- **Offen:**
+  - Beeren sind auf der Testkarte ein einzelner Trieb (im Tal Büsche aus 6–12 Trieben).
+  - Schilf bleibt schwach, bis Giant Reed importiert ist.
+  - `BP_Collectable_Base` (ESRPG) wurde beim Speichern ohne inhaltliche Änderung mitgeschrieben. Die Datei ist im offenen Editor gesperrt und nicht committet. Bitte beim nächsten Schließen mit „Nicht speichern“ verwerfen oder `git restore`.
