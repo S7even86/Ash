@@ -30,6 +30,11 @@ for row, name in WANT.items():
         errs.append(f"Tabellenzeile {row} fehlt")
     elif f"{R}/{name}.{name}" not in rows[row]["AnimationToPlay"] or 'SlotName="DefaultSlot"' not in rows[row]["AnimationToPlay"]:
         errs.append(f"Tabellenzeile {row} zeigt nicht auf {name} (Slot DefaultSlot)")
+# Handtest 04.10. (k7: „Rolle etwas länger, Figur steht zu ruckartig wieder“): Tempo 0,9 und 0,4 s Ausblenden (vorher 1,0 / 0,15)
+roll = rows.get("Ash_Dodge_Roll", {}).get("AnimationToPlay", "")
+print(f"{TAG} Rolle: {roll[roll.find('BlendOutTime'):roll.find(',LoopCount')]}")
+if "InPlayRate=0.900000" not in roll or "BlendOutTime=0.400000" not in roll:
+    errs.append("Rolle: erwartet Tempo 0,9 und Ausblenden 0,4 s (k7)")
 for e in errs:
     print(f"{TAG} FEHLER {e}")
 print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")

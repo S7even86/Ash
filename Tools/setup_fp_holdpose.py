@@ -18,6 +18,7 @@ HOLD = {
     "FirstPersonFOV": 90.0,                                # 02.10.: ruhiges Blickfeld, per Konsole ke * AshSetFOV <Wert>
     "EyeMaxForward": 30.0,                                 # Kamera höchstens 30 cm vor dem Federarm: beim Blick nach unten Füße und Hand im Bild; 22 war zu weit hinten (Blick ins Hemd ab −70°, S7even 02.10., Bogen Ash_Vergleich/fp_lookdown_forward.jpg)
     "HoldBlendSpeed": 12.0,                                # Ein-/Ausblenden der Pose (z. B. beim Schlag)
+    "CombatHoldSeconds": 2.0,                              # Handtest 04.10. (i1): so lange nach dem Kampf bleibt die automatische Schulter-Sicht
 }
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():

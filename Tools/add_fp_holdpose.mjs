@@ -49,12 +49,12 @@ async function ensureVar(bp, have, name, type) {
 async function writeFn(bp, name, params, code) {
   const graph = { refPath: `${bp}:${name}` };
   if ((await graphNames(bp)).includes(name)) {
-    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry/.test(n.refPath)) await call("delete_node", { node: n });
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   } else {
     await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
-    for (const [pn, pt] of params) {
-      if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param: true });
-      else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param: true });
+    for (const [pn, pt, dir] of params) {   // [Name, Typ] = Eingang, [Name, Typ, "out"] = Rückgabe
+      if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param: dir !== "out" });
+      else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param: dir !== "out" });
     }
   }
   await call("write_graph_dsl", { graph, code });
@@ -118,7 +118,8 @@ async function writeFn(bp, name, params, code) {
   const blueprint = { refPath: AC };
   const have = await call("list_variables", { blueprint });
   for (const [n, t] of [["bHoldPose", "bool"], ["HoldHandOffset", VEC], ["HoldElbowOffset", VEC], ["HoldHandRot", ROT],
-    ["FirstPersonFOV", "float"], ["ThirdPersonFOV", "float"], ["HoldBlendSpeed", "float"], ["HoldAlpha", "float"]]) await ensureVar(AC, have, n, t);
+    ["FirstPersonFOV", "float"], ["ThirdPersonFOV", "float"], ["HoldBlendSpeed", "float"], ["HoldAlpha", "float"],
+    ["CombatAuto", "bool"], ["CombatLocked", "bool"], ["CombatLastTime", "float"], ["CombatHoldSeconds", "float"]]) await ensureVar(AC, have, n, t);
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   const V = n => `(Variables|Default|Get${n})`;
   const DIR = (vec, f, r, u) => `(+ (+ (* ${f} (.x ${vec})) (* ${r} (.y ${vec}))) (* ${u} (.z ${vec})))`;
@@ -149,6 +150,34 @@ async function writeFn(bp, name, params, code) {
           (Class|ABPJessMH|SetFPHandRot :self abp :Rot ${V("HoldHandRot")}))
         (:CastFailed)))
     (:CastFailed)))`);
+  await writeFn(AC, "IsLockedOn", [["Locked", "bool", "out"]], `(fn IsLockedOn ()
+  ; Lock-on (AC_AshLockOn) hat ein Ziel (eigene Funktion: hinter einer IsValid-Verzweigung erlaubt der DSL keine weiteren Schritte)
+  (bind player (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Components|GetOwner))
+    (:then
+      (Utilities|IsValid (Class|ACAshLockOn|GetLockedTarget :self (Class|BPAshPlayerCharacter|GetAshLockOn :self player))
+        (:"Is Valid" (return true))
+        (:"Is Not Valid" (return false))))
+    (:CastFailed (return false))))`);
+  await writeFn(AC, "UpdateCombatView", [], `(fn UpdateCombatView ()
+  ; Handtest 04.10. (i1: in der Ich-Sicht sieht man in Oberkörper/Hände, Zielen im Nahkampf schwer): im Kampf (Angriff –
+  ; ESRPG InCombatStance bis 5 s danach –, Block oder Lock-on) automatisch Schulter-Sicht, CombatHoldSeconds nach dem
+  ; Kampf zurück in die Ich-Sicht. Die gemerkte Wahl bleibt (kein Speichern); V während des Kampfes hat Vorrang (CombatAuto
+  ; bleibt an -> kein erneuter Wechsel bis zum Kampfende).
+  (bind player (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Components|GetOwner))
+    (:then
+      (bind now (Utilities|Time|GetGameTimeinSeconds))
+      (bind locked (CallFunction|IsLockedOn))
+      (Variables|Default|SetCombatLocked locked)
+      (bind fight (or (Variables|Default|GetCombatLocked) (or (Class|BPCharacterPlayer|GetInCombatStance :self player) (Class|BPCharacterBase|GetShouldBlocking :self player))))
+      (if fight
+        (Variables|Default|SetCombatLastTime now))
+      (if (and fight (and (Variables|Default|GetFirstPerson) (not (Variables|Default|GetCombatAuto))))
+        (Variables|Default|SetCombatAuto true)
+        (CallFunction|SetFirstPerson :bNew false :bSave false))
+      (if (and (Variables|Default|GetCombatAuto) (> (- now (Variables|Default|GetCombatLastTime)) (Variables|Default|GetCombatHoldSeconds)))
+        (Variables|Default|SetCombatAuto false)
+        (CallFunction|SetFirstPerson :bNew true :bSave false)))
+    (:CastFailed)))`);
   await writeFn(AC, "TickLocal", [["DeltaSeconds", "float"]], `(fn TickLocal (DeltaSeconds)
   ; Nur fuer die lokal gesteuerte Figur (Aufruf aus Tick). Kopf ein/aus nach der Kamerafahrt: es zaehlt die Federarm-Laenge
   ; dieses Bildes. Zuletzt die Halte-Pose (braucht den Kopf-Zustand dieses Bildes).
@@ -156,6 +185,7 @@ async function writeFn(bp, name, params, code) {
   (CallFunction|SnapBodyToView)
   (CallFunction|UpdateEyeOffset :DeltaSeconds DeltaSeconds)
   (CallFunction|UpdateSwitch :DeltaSeconds DeltaSeconds)
+  (CallFunction|UpdateCombatView)
   (CallFunction|UpdateHeadVisibility :bLocal true)
   (CallFunction|UpdateHoldPose :DeltaSeconds DeltaSeconds))`);
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });

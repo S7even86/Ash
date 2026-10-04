@@ -26,7 +26,7 @@ VALUES = {
     },
     "/Game/Ash/Systems/Combat/AC_AshLockOn": {"LockOnRange": 2500.0, "LockOnConeDegrees": 60.0, "TargetBarSeconds": 5.0},
     "/Game/Ash/Systems/Combat/AC_AshDodge": {"DodgeStaminaCost": 20.0, "DodgeCooldown": 0.8, "DodgeIFrames": 0.3,
-                                             "DodgeRollSeconds": 0.85,   # Rolle (Roll_MH 0,91 s) – danach wieder Kamera-Drehung
+                                             "DodgeRollSeconds": 0.95,   # Rolle (Roll_MH 0,91 s bei Tempo 0,9 = 1,0 s, Handtest 04.10.) – danach wieder Kamera-Drehung
                                              "LastDodge": -100.0},
 }
 saved = []
