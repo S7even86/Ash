@@ -5,15 +5,18 @@ Quader ums Gefälle geneigt. Liest die Spline nur – Fluss, Schilf und Teich bl
 Je Paar zusätzlich ein PostProcessVolume <Label>_PP (Unterwasser-Optik nach ESRPG-Demo: PI_LocalFog_UnderWater).
 Ohne Strecke (ganzer Fluss) wird auch der Teich gesetzt: Paar AshWater_Teich über der Fläche Ash_Teich (bleibt unberührt).
 Mehrfach ausführbar: entfernt vorher alle Actors mit Label AshWater_Fluss_* (und AshWater_Teich*). Speichert die Karte.
-Aufruf: ue_remote.py "G:/Game/Tools/build_water_volumes.py [Karte] [von_m bis_m]" --project Ash   (Editor offen, kein Play)
+Mit Strecke werden nur deren Abschnitte ersetzt. Liegen alte Wasser-Actors in entladenen Zellen, bricht der Lauf ab (erst alles laden).
+Aufruf: ue_remote.py "G:/Game/Tools/build_water_volumes.py [Karte] [von_m bis_m] [--dry]" --project Ash   (Editor offen, kein Play; --dry = nur melden)
 Ändert Mapbau den Fluss: neu ausführen, danach Tools/check_water_volumes.py."""
 import math
 import sys
 import unreal
 
 TAG = "ASH-WATERBUILD"
-MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/World/Maps/L_AshValley"
-RANGE = (float(sys.argv[2]) * 100.0, float(sys.argv[3]) * 100.0) if len(sys.argv) > 3 else None
+DRY = "--dry" in sys.argv                                           # nur melden, was entfernt und gesetzt würde
+ARGS = [a for a in sys.argv[1:] if a != "--dry"]
+MAP = ARGS[0] if ARGS else "/Game/Ash/World/Maps/L_AshValley"
+RANGE = (float(ARGS[1]) * 100.0, float(ARGS[2]) * 100.0) if len(ARGS) > 2 else None
 SEG, OVER, MAX_WIDTH, EXTRA_DEPTH = 2000.0, 300.0, 2000.0, 50.0     # cm
 W = unreal.SplineCoordinateSpace.WORLD
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -28,14 +31,43 @@ acts = eas.get_all_level_actors()
 river = next((a for a in acts if a.get_actor_label() == "Ash_Fluss"), None)
 if river is None:
     raise RuntimeError(f"{TAG}: Ash_Fluss nicht gefunden")
-old = [a for a in acts if a.get_actor_label().startswith("AshWater_Fluss_") or (RANGE is None and a.get_actor_label().startswith("AshWater_Teich"))]
-for a in old:
-    eas.destroy_actor(a)
 sp = river.get_water_spline()
 comp = river.get_water_body_component()
 length = sp.get_spline_length()
 s0, s1 = RANGE if RANGE else (0.0, length)
 s1 = min(s1, length)
+
+
+def mine(label):
+    """Gehört der Actor zu dem, was dieser Lauf neu setzt? Mit Strecke nur deren Abschnitte, sonst ganzer Fluss + Teich."""
+    if label.startswith("AshWater_Teich"):
+        return RANGE is None
+    if not label.startswith("AshWater_Fluss_"):
+        return False
+    if RANGE is None:
+        return True
+    num = label[len("AshWater_Fluss_"):][:3]
+    return num.isdigit() and int(s0 // SEG) <= int(num) < int(s0 // SEG) + math.ceil((s1 - s0) / SEG)
+
+
+old = [a for a in acts if mine(a.get_actor_label())]
+# Actors in entladenen Zellen sieht der Editor nicht: sie blieben stehen und bekämen Doppelgänger -> vorher alles laden
+loaded = {a.get_actor_label() for a in acts}
+try:
+    hidden = sorted(l for l in (str(d.get_editor_property("label")) for d in unreal.WorldPartitionBlueprintLibrary.get_actor_descs()) if mine(l) and l not in loaded)
+except Exception as e:
+    print(f"{TAG} World-Partition-Einträge nicht lesbar: {e}")
+    hidden = []
+if hidden:
+    msg = f"{len(hidden)} alte Wasser-Actors liegen in entladenen Zellen ({hidden[0]} … {hidden[-1]}) – erst die ganze Karte laden (World Partition: alles markieren, Load Region)"
+    if not DRY:
+        raise RuntimeError(f"{TAG}: {msg}")
+    print(f"{TAG} würde abbrechen: {msg}")
+if DRY:
+    print(f"{TAG} Probelauf: würde {len(old)} alte Actors entfernen und {math.ceil((s1 - s0) / SEG)} Paare setzen ({s0 / 100:.0f}..{s1 / 100:.0f} m), auf der Karte sind {sum(1 for l in loaded if l.startswith('AshWater_'))} Wasser-Actors geladen")
+    raise SystemExit(0)
+for a in old:
+    eas.destroy_actor(a)
 water_cls = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume")
 UNDERWATER = unreal.load_asset("/Game/EasySurvivalRPG/Materials/PostProcess/PI_LocalFog_UnderWater")
 
@@ -67,6 +99,7 @@ def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder):
     st = pp.get_editor_property("settings")
     st.set_editor_property("weighted_blendables", unreal.WeightedBlendables(array=[unreal.WeightedBlendable(weight=1.0, object=UNDERWATER)]))
     pp.set_editor_property("settings", st)
+    pp.set_editor_property("is_spatially_loaded", False)          # immer geladen: ein neuer Lauf findet und entfernt es sicher
     pp.set_actor_label(label + "_PP")
     pp.set_folder_path(folder)
     return pv, bp, pp

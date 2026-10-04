@@ -19,7 +19,7 @@ Krug füllen. Die Nässe steht hinter der Müdigkeit („Müdigkeit 12 · nass 4
 - [ ] **wa9** kurz E am Wasser: Durst +25, danach 2 s Sperre (keine Animation – fehlt sie dir?)
 - [ ] **wa10** E halten mit leerem Krug: 1 leerer Krug weg, 1 Wasserkrug da · **wa11** ohne leeren Krug passiert nichts
 - [ ] **wa12** Wasserkrug über die Schnellleiste trinken: Durst steigt, **leerer Krug kommt zurück**
-- [ ] **wa13** voller Rucksack beim Füllen: der volle Krug fällt vor die Füße (nichts geht verloren)
+- [ ] **wa13** voller Rucksack beim Füllen (am Ufer und watend): der volle Krug fällt vor die Füße – im Wasser wieder erreichbar?
 - [ ] **wa14** beim Schwimmen kann man nicht trinken/füllen (nur stehend oder watend)
 - [ ] **wa15** anderes Essen (Fleisch, Beeren) funktioniert wie vorher – das Benutzen läuft jetzt über unsere Figur
 
@@ -37,13 +37,13 @@ Krug füllen. Die Nässe steht hinter der Müdigkeit („Müdigkeit 12 · nass 4
 
 ## Tod, Speichern, Mitspieler
 - [ ] **wa26** im Wasser sterben (ertrinken): nach dem Wiedereinstieg trocken, Ausdauer und Luft normal
-- [ ] **wa27** im Wasser speichern und laden: Figur schwimmt weiter (Nässe wird noch **nicht** gespeichert – Paket 8)
+- [ ] **wa27** im Wasser speichern und laden (auch mit leerer Ausdauer): Figur schwimmt weiter, Erholung an Land normal (Nässe wird noch **nicht** gespeichert – Paket 8)
 - [ ] **wa28** zu zweit: Mitspieler schwimmt, taucht, trinkt und füllt den Krug wie der Host; Nässe-Anzeige stimmt bei beiden
 
 ## Welt
 - [ ] **wa29** Bauen am Ufer: Bauteile lassen sich am und im flachen Wasser setzen (die Wasserfläche darf nicht stören)
-- [ ] **wa30** Bandit am Fluss: verfolgt er dich ins Wasser, sieht er dich unter der Oberfläche?
-- [ ] **wa31** Gegenstand unter Wasser aufheben (z. B. Stein am Grund) – die Wasserfläche fängt das E nicht ab?
+- [ ] **wa30** Bandit am Fluss: verfolgt er dich ins Wasser, sieht er dich watend, schwimmend, tauchend?
+- [ ] **wa31** Gegenstand im flachen Wasser (Flussrand, Teich) von oben aufheben – **vermutlich fängt die Wasserfläche das E ab** (Befund der Durchsicht, siehe „Bewusst offen“)
 - [ ] **wa32** Schilf und Seerosen stehen noch richtig (Mapbau)
 
 ## Automatische Prüfungen (Claude, 04.10.)
@@ -57,7 +57,7 @@ Aufruf aller Teile: `Tools/check_water_all.sh` · einzeln: `Tools/run_check.sh "
 | `krug` | Krug füllen (leer −1, voll +1), leerer Krug kommt beim Trinken zurück | PASSED |
 | `benutzen` | echtes Benutzen (Wasserkrug, Fleisch) bei Host und Mitspieler über die überschriebene Funktion | PASSED |
 | `trinken_koop` | Host und Mitspieler trinken, beide +25 | PASSED |
-| `naesse` | Waten 50 %, Schwimmen 100 %, Trocknen nach Wärmestärke | PASSED |
+| `naesse` | Waten 50 %, Schwimmen 100 %, Nässe kommt beim Mitspieler an, Trocknen nach Wärmestärke | PASSED |
 | `kaelte` | 3-Grad-Wasser kühlt 3-fach schneller, nasse Kleidung wärmt halb, Anzeige | PASSED |
 | `ausdauer` | −2 je Sekunde ohne Erholung; leer: Luft −2,5 je Sekunde an der Oberfläche; an Land Erholung | PASSED |
 | `tod` | echter Tod: Nässe 0, Schwimm-Zustand zurück | PASSED |
@@ -66,6 +66,8 @@ Aufruf aller Teile: `Tools/check_water_all.sh` · einzeln: `Tools/run_check.sh "
 | Regression | `check_temperature.py`, `check_survival.py`, `check_combat.py` | PASSED |
 
 ## Bewusst offen
+
+- **Wasserfläche fängt den Blick ab** (Durchsicht 04.10.): Zum Trinken blockt die Fläche (64 cm dick) den Interaktions-Strahl. Folge: Dinge am Grund im flachen Wasser lassen sich von oben nicht aufheben, und Banditen sehen eine Figur im tieferen Wasser womöglich nicht. Lösung braucht eine Entscheidung nach dem Handtest (wa13, wa30, wa31): eigener Blick-Strahl fürs Trinken statt blockender Fläche.
 
 - **Angeln** (Angelplätze, Spike auf dem Testbecken) – zurückgestellt.
 - **Nässe speichern** – mit Paket 8 (Speichern). **Regen macht nass** – Wetter Schritt 4.

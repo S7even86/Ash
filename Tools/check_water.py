@@ -685,6 +685,11 @@ def naesse_swim():
     print(f"{TAG} Nässe nach 3 s Schwimmen: {w:.1f}")
     if w < 99.0:
         err(f"Schwimmen: Nässe {w:.1f}, erwartet 100")
+    # dieselbe Figur im Fenster des Mitspielers: Nässe muss dort ankommen (Replikation des Bauteils)
+    seen = [wet(a) for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[1], ch.get_class()) if part(a, "AshWater")]
+    print(f"{TAG} Nässe der Figuren im Fenster des Mitspielers: {[round(x, 1) for x in seen]}")
+    if not seen or max(seen) < 99.0:
+        err(f"Nässe kommt beim Mitspieler nicht an ({seen}, erwartet eine Figur mit 100)")
     to_slab(ch)
 
 
