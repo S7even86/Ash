@@ -89,7 +89,7 @@ replace_driver()
 save("L_AshTests")
 
 # ---- Tal ----
-open_map("/Game/Ash/World/Maps/L_AshValley")
+open_map("/Game/Ash/Dev/Maps/L_AshValley_Alt")
 tod = of("BP_TimeOfDay_C")[0]
 for name in ("DirectionalLight_V2", "SkyLight_V2", "SkyAtmosphere2", "VolumetricCloud2"):
     a = next((x for x in actors() if x.get_actor_label() == name), None)

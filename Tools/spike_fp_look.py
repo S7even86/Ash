@@ -9,7 +9,7 @@
 import json
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 ABP = "/Game/Ash/Dev/Spike/ABP_Jess_MH_FPSpike"
 SCENES = json.load(open("G:/Game/Tools/spike_fp_scenes.json", encoding="utf-8"))
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

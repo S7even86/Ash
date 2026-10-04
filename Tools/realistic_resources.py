@@ -91,7 +91,7 @@ eal.save_loaded_asset(ft, False)
 # platzierte ESRPG-Eisenfelsen und -Lehmstellen im Tal ersetzen
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 replaced = 0
-if world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshValley."):
+if world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshValley_Alt."):
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     swap = {"BP_Mine_Iron_C": iron.generated_class(), "BP_Collectable_Clay_C": clay_bp.generated_class()}
     for a in list(eas.get_all_level_actors()):

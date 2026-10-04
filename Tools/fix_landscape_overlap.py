@@ -3,7 +3,7 @@
 # Überlappungen mit der Landschaft; die Quixel-Landschaft hat das aus, die ESRPG-Demokarten an.
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ELS = unreal.EditorLoadingAndSavingUtils
@@ -35,5 +35,5 @@ print("ASH-LANDFIX proxies:", len(proxies), "changes:", changed,
       "tag all set:", all("IsLandscape" in [str(t) for t in p.get_editor_property("tags")] for p in proxies))
 
 dirty = [p for p in list(ELS.get_dirty_content_packages()) + list(ELS.get_dirty_map_packages())
-         if p.get_name().startswith(("/Game/Ash/World/Maps/L_AshValley", "/Game/__ExternalActors__/Ash/World/Maps/L_AshValley"))]
+         if p.get_name().startswith(("/Game/Ash/Dev/Maps/L_AshValley_Alt", "/Game/__ExternalActors__/Ash/Dev/Maps/L_AshValley_Alt"))]
 print("ASH-LANDFIX saving", len(dirty), ELS.save_packages(dirty, True) if dirty else "-")

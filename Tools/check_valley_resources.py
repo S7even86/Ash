@@ -9,7 +9,7 @@ Aufruf: Tools/run_check.sh Tools/check_valley_resources.py ASH-RESCHECK   (L_Ash
 import unreal
 
 TAG = "ASH-RESCHECK"
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

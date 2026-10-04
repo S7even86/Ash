@@ -7,7 +7,7 @@ import sys
 import unreal
 
 TAG = "ASH-RIVER"
-MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/World/Maps/L_AshValley"
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 POINTS = "G:/Game/Ash/Saved/Valley/river_points.json"
 WIDTH_M, DEPTH_M = 20.0, 2.4      # Rinne ist auf Wasserhöhe 15–18 m breit; Überstand liegt unter den Ufern
 M = 100.0

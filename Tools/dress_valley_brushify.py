@@ -13,7 +13,7 @@ import sys
 import unreal
 
 TAG = "ASH-NATUR"
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 M = 100.0
 PROBE = len(sys.argv) > 1 and sys.argv[1] == "probe"
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

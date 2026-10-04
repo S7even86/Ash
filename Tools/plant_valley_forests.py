@@ -10,7 +10,7 @@ import random
 import unreal
 
 TAG = "ASH-WALD"
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 M = 100.0
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 if not world.get_path_name().startswith(MAP + "."):

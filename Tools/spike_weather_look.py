@@ -17,7 +17,7 @@
 import json
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"   # oder "map" in der ersten Szene (z. B. /Game/Ash/Dev/Maps/L_AshTests)
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"   # oder "map" in der ersten Szene (z. B. /Game/Ash/Dev/Maps/L_AshTests)
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 DVS = "/Game/Vendor/DynamicVolumetricSky/"
 SCENES = json.load(open("G:/Game/Tools/spike_weather_scenes.json", encoding="utf-8"))

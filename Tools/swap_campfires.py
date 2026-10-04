@@ -20,7 +20,7 @@ def fuel(a):
     return next((c for c in a.get_components_by_class(unreal.ActorComponent) if c.get_name() == "FuelGeneratorComponent"), None)
 
 
-for MAP in ("/Game/Ash/Dev/Maps/L_AshTests", "/Game/Ash/World/Maps/L_AshValley"):
+for MAP in ("/Game/Ash/Dev/Maps/L_AshTests", "/Game/Ash/Dev/Maps/L_AshValley_Alt"):
     if not ues.get_editor_world().get_path_name().startswith(MAP):
         d = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
         if d:

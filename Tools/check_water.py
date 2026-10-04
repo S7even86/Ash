@@ -26,7 +26,7 @@ import unreal
 
 TAG = "ASH-WATERCHECK"
 PART = sys.argv[1] if len(sys.argv) > 1 else "becken"
-MAP = "/Game/Ash/World/Maps/L_AshValley" if PART.startswith("tal_") else "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt" if PART.startswith("tal_") else "/Game/Ash/Dev/Maps/L_AshTests"
 STRETCH = (105000.0, 115000.0)      # cm entlang der Flusslinie (Teststrecke; ganzer Fluss: siehe check_water_volumes.py)
 W = unreal.SplineCoordinateSpace.WORLD
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

@@ -2,7 +2,7 @@
 zwei PlayerStarts am Dorfplatz. START = None lässt die PlayerStarts unverändert."""
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 GAMEMODE = "/Game/Ash/Core/BP_AshGameMode.BP_AshGameMode_C"  # Kind von ESRPG BP_GameMode_Game mit BP_AshGameState (Paket 6)
 START = (300.0, 2250.0)  # (x, y) südlich vom Brunnen (SM_MainWell_0 bei ~460/2850); Spieler 2 steht 400 cm daneben (+X)
 

@@ -11,7 +11,7 @@ import sys
 import unreal
 
 TAG = "ASH-POP"
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 M = 100.0
 V = "/Game/Vendor/"
 BF = V + "Brushify/DesignPacks/Fantasy/Buildings/Geometry/"

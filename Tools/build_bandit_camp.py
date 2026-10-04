@@ -23,7 +23,7 @@ eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 if les.is_in_play_in_editor():
     raise RuntimeError("ASH-CAMP: Play läuft")
-if not world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshValley"):
+if not world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshValley_Alt"):
     raise RuntimeError("ASH-CAMP: L_AshValley ist nicht geladen")
 actors = unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor)
 if any(str(a.get_folder_path()) == FOLDER for a in actors):

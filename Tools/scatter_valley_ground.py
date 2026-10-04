@@ -11,7 +11,7 @@ import random
 import unreal
 
 TAG = "ASH-BODEN"
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 FT_DIR = "/Game/Ash/World/Regions/Valley"
 TEMPLATE = "/Game/EasySurvivalRPG/FoliageType/FT_Grass_001"
 M = 100.0

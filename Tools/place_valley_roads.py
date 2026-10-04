@@ -10,7 +10,7 @@ import math
 import unreal
 
 TAG = "ASH-WEGE"
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 M = 100.0
 STEP = 5.0
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

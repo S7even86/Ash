@@ -8,8 +8,8 @@ ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if ues.get_game_world():
     raise RuntimeError("ASH-FLOOR: Spiel (PIE) läuft – erst beenden")
-if ues.get_editor_world().get_path_name() != "/Game/Ash/World/Maps/L_AshValley.L_AshValley":
-    les.load_level("/Game/Ash/World/Maps/L_AshValley")
+if ues.get_editor_world().get_path_name() != "/Game/Ash/Dev/Maps/L_AshValley_Alt.L_AshValley":
+    les.load_level("/Game/Ash/Dev/Maps/L_AshValley_Alt")
 world = ues.get_editor_world()
 
 # Böden können als StaticMeshActor oder als Foliage-Instanz stehen

@@ -15,7 +15,7 @@ import unreal
 TAG = "ASH-WATERBUILD"
 DRY = "--dry" in sys.argv                                           # nur melden, was entfernt und gesetzt würde
 ARGS = [a for a in sys.argv[1:] if a != "--dry"]
-MAP = ARGS[0] if ARGS else "/Game/Ash/World/Maps/L_AshValley"
+MAP = ARGS[0] if ARGS else "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 RANGE = (float(ARGS[1]) * 100.0, float(ARGS[2]) * 100.0) if len(ARGS) > 2 else None
 SEG, OVER, MAX_WIDTH, EXTRA_DEPTH = 2000.0, 300.0, 2000.0, 50.0     # cm
 W = unreal.SplineCoordinateSpace.WORLD

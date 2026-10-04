@@ -9,8 +9,8 @@ ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if ues.get_game_world():
     raise RuntimeError("ASH-FIX: Spiel (PIE) läuft – erst beenden")
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-if ues.get_editor_world().get_path_name() != "/Game/Ash/World/Maps/L_AshValley.L_AshValley":
-    les.load_level("/Game/Ash/World/Maps/L_AshValley")
+if ues.get_editor_world().get_path_name() != "/Game/Ash/Dev/Maps/L_AshValley_Alt.L_AshValley":
+    les.load_level("/Game/Ash/Dev/Maps/L_AshValley_Alt")
 table = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
 fixed = []
 for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors():

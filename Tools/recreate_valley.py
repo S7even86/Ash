@@ -5,7 +5,7 @@ import os
 import unreal
 
 SRC = "/Game/Vendor/MedievalGameEnvironment/Maps/MedievalVillage_P_WP"
-DST = "/Game/Ash/World/Maps/L_AshValley"
+DST = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 EAL = unreal.EditorAssetLibrary
 ELS = unreal.EditorLoadingAndSavingUtils
 LES = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

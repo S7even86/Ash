@@ -8,7 +8,7 @@
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/convert_valley_foliage.py --timeout 1800   (Editor offen, kein Play)
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 R = "/Game/Ash/Items/Resources/"
 SP = "/Game/Vendor/MedievalGameEnvironment/ThirdParty/PN_interactiveSpruceForest/Meshes/full/"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

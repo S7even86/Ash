@@ -3,7 +3,7 @@
 # Label "Ash_Dev_*", Ordner "Ash/Dev". VOR DEM RELEASE ENTFERNEN (Release-Checkliste, Paket 13).
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 CRATE = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Presets/BP_Container_Crate1"
 LOOT = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists"
 CHESTS = [("Ash_Dev_TestKiste_Material", "Debug_CraftingLoot", 300.0), ("Ash_Dev_TestKiste_Werkzeug", "Debug_CommonItems", 700.0)]

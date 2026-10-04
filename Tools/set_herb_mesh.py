@@ -18,7 +18,7 @@ ic_name, bp_name, ft_names = ART[art]
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft")
-if not world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshValley."):
+if not world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshValley_Alt."):
     raise RuntimeError(f"{TAG}: Tal nicht offen")
 wpl = unreal.WorldPartitionBlueprintLibrary
 wpl.load_actors([d.get_editor_property("guid") for d in wpl.get_actor_descs()

@@ -7,7 +7,7 @@
 import math
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 WELL = unreal.Vector(460.0, 2850.0, 0.0)
 R = "/Game/Ash/Items/Resources/"
 SWAPS = [("Tree_1", "Spruce_1", "BP_AshTree_Spruce"), ("Tree_2", "Spruce_2", "BP_AshTree_Spruce"),

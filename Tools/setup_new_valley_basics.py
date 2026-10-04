@@ -1,13 +1,13 @@
 """Grundausstattung des neuen Tals (Spec docs/superpowers/specs/2026-10-04-neues-tal-design.md §2/§3):
 Startpunkte am Start (11) mit Blick zum Dorf, Navigation über den Spielbereich, Grenze aus Blocking Volumes, Ash-Spielmodus.
 Mehrfach ausführbar (vorhandene Actors mit gleichem Namen werden ersetzt). Editor offen, neue Karte geladen, kein Play.
-Aufruf: ue_remote.py "G:/Game/Tools/setup_new_valley_basics.py [/Game/Ash/World/Maps/L_AshValley]" --project Ash"""
+Aufruf: ue_remote.py "G:/Game/Tools/setup_new_valley_basics.py [/Game/Ash/Dev/Maps/L_AshValley_Alt]" --project Ash"""
 import math
 import sys
 import unreal
 
 TAG = "ASH-NEWVALLEY"
-MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/World/Maps/L_AshValley"
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 M = 100.0                                   # Meter -> cm
 START, DORF = (186, 607), (571, 321)        # (X, Y) in m, +X = Norden, +Y = Osten
 PLAY = (-950, 836, -821, 829)               # Spielbereich X min/max, Y min/max in m

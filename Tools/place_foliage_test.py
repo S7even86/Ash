@@ -5,7 +5,7 @@
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/place_foliage_test.py --timeout 300   (Editor offen, kein Play)
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

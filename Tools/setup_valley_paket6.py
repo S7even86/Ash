@@ -3,7 +3,7 @@
 # ist – bricht ab, wenn dort ungespeicherte Änderungen liegen. Die PlayerStarts bleiben unberührt.
 import unreal
 
-MAP = "/Game/Ash/World/Maps/L_AshValley"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 GAMEMODE = "/Game/Ash/Core/BP_AshGameMode"
 DRIVER = "/Game/Ash/Systems/Weather/BP_AshSkyDriver_MGE"
 LABEL = "Ash_SkyDriver"
