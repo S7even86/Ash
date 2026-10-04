@@ -29,6 +29,10 @@ MATERIALS = [
     "/Game/EasySurvivalRPG/Materials/Masters/MM_Base",   # ESRPG-Bauteile und Gegenstände
     "/Game/EasySurvivalRPG/Materials/Masters/MM_Rocks",  # ESRPG-Felsen
     "/Game/Vendor/Brushify/Materials/Landscape/M_Landscape",   # neues Tal (04.10.): Brushify-Landschaft
+    # Bäume im neuen Tal (04.10. mittags): MAE-Eichen, Brushify-Kiefern/-Fichten, Quixel-Buchen (Impostor-Masters nicht, s. o.)
+    "/Game/Vendor/MAEOakForest/Materials/Environments/MA_MAEFoliage",
+    "/Game/Vendor/Brushify/Materials/M_Foliage_Master",
+    "/Game/Vendor/MSPresets/MS_Foliage_Material/MasterMaterials/MA_Foliage",
     # nicht: Brushify M_Grass_Master – nach dem Einsetzen kompilierten MI_Grass/MI_ShortGrass/MI_GrassDry nicht mehr (04.10., zurückgespielt)
 ]
 # Einzel-Ausgang → Name des Attributs (MakeMaterialAttributes-Eingang = BreakMaterialAttributes-Ausgang)
