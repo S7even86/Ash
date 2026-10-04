@@ -136,15 +136,46 @@ await writeFn(DG, "EndRoll", [], `(fn EndRoll ()
 
 // Server-Ereignisse je Richtung (der DSL legt keine Ereignis-Parameter an): ServerDodgeF/B/L/R rechnen die Weltrichtung
 // auf dem Server aus der (replizierten) Blickrichtung der Figur. Kennzeichen „Run on Server“: Tools/ash_rpc.mjs.
+// Handtest 04.10. (l2: mit Lock-on „rolle einfach seitlich, nicht um das Ziel“): Seitrolle, während ein lebender Gegner vor
+// der Figur steht (≤ DodgeOrbitRange, ±35° – mit Lock-on schaut die Figur aufs Ziel; der Server kennt das Lock-on-Ziel
+// nicht, es läuft nur lokal) -> Richtung um den Winkel der Kreissehne nach innen drehen (sin = Rollweite / 2·Abstand,
+// höchstens 45°): der Abstand zum Gegner bleibt gleich, die Figur rollt um ihn herum statt von ihm weg.
+await ensureVars(DG, [["DodgeOrbitRange", "float", combat], ["DodgeRollDistance", "float", combat], ["OrbitDist", "float"],
+  ["OrbitPos", { refPath: "/Script/CoreUObject.Vector" }]]);
+await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
+await writeFn(DG, "OrbitDir", [["WorldDir", { refPath: "/Script/CoreUObject.Vector" }], ["Out", { refPath: "/Script/CoreUObject.Vector" }, "out"]], `(fn OrbitDir (WorldDir)
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (bind me (Transformation|GetActorLocation :self ch))
+      (Variables|Default|SetOrbitDist 1000000.0)
+      (for c (Actor|GetAllActorsOfClass :ActorClass "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Base.BP_Character_Base_C")
+        (if (and (not (Pawn|IsPlayerControlled :self c)) (Class|BPCharacterBase|GetIsAlive :self c))
+          (bind to (- (Transformation|GetActorLocation :self c) me))
+          (bind flat (Math|Vector|MakeVector (.x to) (.y to) 0.0))
+          (bind d (Math|Vector|VectorLength flat))
+          (if (and (< d (Variables|Default|GetOrbitDist))
+                   (and (< d ${T("DodgeOrbitRange")}) (> (Math|Vector|DotProduct (Math|Vector|Normalize flat) (Transformation|GetActorForwardVector :self ch)) 0.82)))
+            (Variables|Default|SetOrbitDist d)
+            (Variables|Default|SetOrbitPos (Transformation|GetActorLocation :self c)))))
+      (if (< (Variables|Default|GetOrbitDist) ${T("DodgeOrbitRange")})
+        (bind to2 (- (Variables|Default|GetOrbitPos) me))
+        (bind inward (Math|Vector|Normalize (Math|Vector|MakeVector (.x to2) (.y to2) 0.0)))
+        (bind s (Math|Float|Clamp(Float) (/ ${T("DodgeRollDistance")} (* 2.0 (Variables|Default|GetOrbitDist))) 0.0 0.7))
+        (return (Math|Vector|Normalize (+ (* WorldDir (Math|Float|Sqrt (- 1.0 (* s s)))) (* inward s))))
+        (else
+          (return WorldDir))))
+    (:CastFailed (return WorldDir))))`);
 await writeFn(DG, "DodgeDir", [["Dir", "int"]], `(fn DodgeDir (Dir)
-  ; 0 vorn, 1 hinten, 2 links, 3 rechts
+  ; 0 vorn, 1 hinten, 2 links, 3 rechts; Seitrollen vor einem Gegner im Bogen um ihn (OrbitDir)
   (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
     (:then
       (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
       (bind fwd (Transformation|GetActorForwardVector :self ch))
       (bind right (Transformation|GetActorRightVector :self ch))
       (bind world (select (== Dir 0) fwd (select (== Dir 1) (* fwd -1.0) (select (== Dir 2) (* right -1.0) right))))
-      (CallFunction|DoDodge :WorldDir world))
+      (bind orbit (CallFunction|OrbitDir :WorldDir world))
+      (CallFunction|DoDodge :WorldDir (select (>= Dir 2) orbit world)))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 if (!ONLY) {

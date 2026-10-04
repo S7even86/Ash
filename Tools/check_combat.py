@@ -635,6 +635,59 @@ def kc_check(want_roll):
     return f
 
 
+# ---------- Rolle um das Ziel (Handtest 04.10. l2: „rolle einfach seitlich, nicht um das Ziel“) ----------
+# Spieler 3 m vor Übungspuppe B (A ist im Lock-on-Teil gestorben), Blick auf sie, Rolle nach rechts: danach soll der Abstand ungefähr gleich bleiben (Bogen
+# bzw. Sehne um das Ziel) statt wie bei der geraden Seitrolle deutlich zu wachsen.
+def or_start():
+    hst, a = host(), dummy(worlds()[0], "Kampf_Puppe_B")
+    refill(hst)
+    # auf die Seite zur Bodenmitte (die Puppen stehen am Südrand – sonst rollt/fällt die Figur über die Kante)
+    floor = [x for x in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.StaticMeshActor) if x.get_actor_label() == "Ash_Test_Boden"]
+    to_mid = (floor[0].get_actor_location() - a.get_actor_location()) if floor else unreal.Vector(0.0, -1.0, 0.0)
+    to_mid = unreal.Vector(to_mid.x, to_mid.y, 0.0)
+    to_mid = to_mid * (300.0 / max(to_mid.length(), 1.0))
+    hst.set_actor_location(a.get_actor_location() + to_mid, False, False)
+    if lockon().get_editor_property("LockedTarget") is not None:   # Lock-on eines früheren Schritts lösen
+        lockon().call_method("ToggleLockOn")
+    face(hst, a)
+    lockon().call_method("ToggleLockOn")   # wie im Handtest: Ziel fassen, dann seitlich rollen
+    t = lockon().get_editor_property("LockedTarget")
+    print(f"{TAG} Rolle ums Ziel: Lock-on auf {t.get_actor_label() if t else None}")
+    st["or_d0"] = (hst.get_actor_location() - a.get_actor_location()).length()
+    st["or_p0"] = hst.get_actor_location()
+
+
+def or_roll():
+    hst, a = host(), dummy(worlds()[0], "Kampf_Puppe_B")
+    to = a.get_actor_location() - hst.get_actor_location()
+    st["or_d0"], st["or_p0"], st["or_tr"] = to.length(), hst.get_actor_location(), st["t"]
+    print(f"{TAG} Rolle ums Ziel: Figur blickt {hst.get_actor_rotation().yaw:.0f}°, Puppe liegt bei {unreal.MathLibrary.make_rot_from_x(to).yaw:.0f}°, Abstand {to.length():.0f}")
+    dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(1.0, 0.0),))
+
+
+def or_watch():
+    if "or_p0" in st and "or_done" not in st and st["t"] - st.get("or_tl", 0.0) >= 0.1 and st["t"] > st.get("or_tr", 1e9):
+        st["or_tl"] = st["t"]
+        h = host()
+        st.setdefault("or_trace", []).append((round(st["t"] - st["or_tr"], 1), round((h.get_actor_location() - st["or_p0"]).length()), round(h.get_velocity().length()), montage_on(h)))
+
+
+def or_check():
+    st["or_done"] = True
+    print(f"{TAG} Rolle ums Ziel: Verlauf {st.get('or_trace')}")
+    hst, a = host(), dummy(worlds()[0], "Kampf_Puppe_B")
+    d1 = (hst.get_actor_location() - a.get_actor_location()).length()
+    moved = (hst.get_actor_location() - st["or_p0"]).length()
+    rd = unreal.MathLibrary.make_rot_from_x(hst.get_actor_location() - st["or_p0"]).yaw
+    print(f"{TAG} Rolle ums Ziel: Abstand {st['or_d0']:.0f} -> {d1:.0f} cm, gerollt {moved:.0f} cm Richtung {rd:.0f}°")
+    if moved < 100.0:
+        err("Rolle ums Ziel: Figur hat nicht gerollt")
+    elif abs(d1 - st["or_d0"]) > 60.0:
+        err(f"Seitrolle vor einem Gegner führt weg statt um ihn herum (Abstand {st['or_d0']:.0f} -> {d1:.0f} cm)")
+    if lockon().get_editor_property("LockedTarget") is not None:
+        lockon().call_method("ToggleLockOn")
+
+
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.6, b_env), (18.8, b_client), (19.0, b_spam_on), (19.1, b_spam_off), (19.4, b_spam_hit),
@@ -645,7 +698,8 @@ STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (34.5, r_hit(0)), (34.8, r_check(0)), (38.0, r_hit(1)), (38.3, r_check(1)), (41.5, r_hit(2)), (41.8, r_check(2)),
          (45.0, r_hit(3)), (45.3, r_check(3)), (45.5, s_again), (45.7, s_again_check), (48.0, r_hit(0)), (48.3, s_after_check),
          (48.6, kc_attack), (48.75, kc_dodge), (48.9, kc_check(False)), (50.4, kc_attack), (50.8, kc_dodge), (50.95, kc_check(True)),
-         (52.5, d_death), (52.6, d_death_kill), (53.2, d_death_check), (53.7, None)]   # Tod zuletzt: danach bleibt die Figur tot
+         (51.6, or_start), (53.1, or_roll), (54.4, or_check),
+         (55.0, d_death), (55.1, d_death_kill), (55.7, d_death_check), (56.2, None)]   # Tod zuletzt: danach bleibt die Figur tot
 
 
 def tick(dt):
@@ -653,6 +707,7 @@ def tick(dt):
     if les.is_in_play_in_editor():
         try:
             cam_watch()
+            or_watch()
         except Exception as e:
             err(f"Kamera-Messung: {e}")
             st["camdone"] = True
