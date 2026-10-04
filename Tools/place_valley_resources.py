@@ -224,7 +224,7 @@ def meadow():
             return x, y
 
 
-plant("Berry", 260, forest_edge, (3, 6), 3.0)
+plant("Berry", 900, forest_edge, (6, 12), 0.9)   # dichte Büsche aus einzelnen PN-Brombeertrieben
 plant("Moss", 360, in_forest, (3, 8), 5.0)
 plant("Nettle", 220, settled, (4, 9), 3.5, river_min=13)
 plant("Yarrow", 260, meadow, (3, 7), 4.0)

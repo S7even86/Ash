@@ -23,7 +23,7 @@ C = {n: unreal.load_asset(p).generated_class() for n, p in {
 KINDS = [("Beeren", "BP_AshInstanced_Berry", "BP_AshCollectable_Berry"), ("Moos", "BP_AshInstanced_Moss", "BP_AshCollectable_Herb_Moss"),
          ("Brennnessel", "BP_AshInstanced_Nettle", "BP_AshCollectable_Herb_Nettle"), ("Schafgarbe", "BP_AshInstanced_Yarrow", "BP_AshCollectable_Herb_Yarrow")]
 IC = {k: (unreal.load_asset(R + ic).generated_class(), unreal.load_asset(R + h).generated_class()) for k, ic, h in KINDS}
-MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 8, "Lehm": 15, "Beeren": 200, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200}
+MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 8, "Lehm": 15, "Beeren": 800, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200}
 st = {"t": 0.0, "i": 0, "errs": [], "rock": None, "before": set()}
 
 
