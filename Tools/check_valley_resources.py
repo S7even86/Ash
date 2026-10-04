@@ -3,7 +3,7 @@
 2. Stein-Fels nahe dem Spieler: 3 Treffer à 40 (HitMine wie ein Spitzhacken-Schlag, Haltbarkeit 120) -> Beute erscheint
    (neue Actors im Umkreis 4 m) und der Fels ist abgebaut (DestructedStage4).
 3. Je Sammel-Art die nächste Instanz anfassen (Interact wie die Annäherung) -> Sammel-Actor erscheint.
-4. Grasbüschel einsammeln: Fasern im Inventar, Büschel verschwindet.
+4. Grasbüschel und Schilf einsammeln: Fasern im Inventar, Büschel/Schilf verschwindet.
 5. Großen Busch einsammeln (ESRPG Collect wie der E-Druck): Stöcke (Ash_Stick) im Inventar, Busch wird zum mittleren Busch.
 Aufruf: Tools/run_check.sh Tools/check_valley_resources.py ASH-RESCHECK   (L_AshValley offen, kein Play)"""
 import unreal
@@ -26,9 +26,11 @@ KINDS = [("Beeren", "BP_AshInstanced_Berry", "BP_AshCollectable_Berry"), ("Moos"
          ("Brennnessel", "BP_AshInstanced_Nettle", "BP_AshCollectable_Herb_Nettle"), ("Schafgarbe", "BP_AshInstanced_Yarrow", "BP_AshCollectable_Herb_Yarrow"),
          ("Busch klein", "BP_AshInstanced_Bush_S", "BP_AshCollectable_Bush_S"), ("Busch mittel", "BP_AshInstanced_Bush_M", "BP_AshCollectable_Bush_M"),
          ("Busch groß", "BP_AshInstanced_Bush_L", "BP_AshCollectable_Bush_L"),
-         ("Gras A", "BP_AshInstanced_Grass_A", "BP_AshCollectable_Grass_A"), ("Gras B", "BP_AshInstanced_Grass_B", "BP_AshCollectable_Grass_B")]
+         ("Gras A", "BP_AshInstanced_Grass_A", "BP_AshCollectable_Grass_A"), ("Gras B", "BP_AshInstanced_Grass_B", "BP_AshCollectable_Grass_B"),
+         ("Schilf A", "BP_AshInstanced_Reed_A", "BP_AshCollectable_Reed_A"), ("Schilf B", "BP_AshInstanced_Reed_B", "BP_AshCollectable_Reed_B"),
+         ("Schilf C", "BP_AshInstanced_Reed_C", "BP_AshCollectable_Reed_C")]
 IC = {k: (unreal.load_asset(R + ic).generated_class(), unreal.load_asset(R + h).generated_class()) for k, ic, h in KINDS}
-MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 8, "Lehm": 15, "Beeren": 800, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200, "Busch klein": 3000, "Busch mittel": 2500, "Busch groß": 1200, "Gras A": 1200, "Gras B": 1200}
+MIN = {"Stein": 40, "Kupfer": 10, "Eisen": 8, "Lehm": 15, "Beeren": 800, "Moos": 300, "Brennnessel": 150, "Schafgarbe": 200, "Busch klein": 3000, "Busch mittel": 2500, "Busch groß": 1200, "Gras A": 1200, "Gras B": 1200, "Schilf A": 800, "Schilf B": 400, "Schilf C": 400}
 st = {"t": 0.0, "i": 0, "errs": [], "rock": None, "before": set()}
 
 
@@ -128,6 +130,8 @@ def touch_plants():
         print(f"{TAG} {k} angefasst ({best[0] / 100:.0f} m): Sammel-Actors {before} -> {after}")
         if after != before + 1:
             err(f"{k}: Anfassen ergab keinen Sammel-Actor")
+        if k == "Schilf A":
+            st["reed"] = min(unreal.GameplayStatics.get_all_actors_of_class(w, harvest), key=lambda a: a.get_distance_to(player()))
         if k == "Gras A":
             st["grass"] = min(unreal.GameplayStatics.get_all_actors_of_class(w, harvest), key=lambda a: a.get_distance_to(player()))
         if k == "Busch groß":
@@ -166,6 +170,23 @@ def check_grass():
         err(f"Grasbüschel nach dem Sammeln noch sichtbar ({shown})")
 
 
+def collect_reed():
+    st["fiber_before2"] = len(" ".join(fiber()))
+    st["reed"].call_method("Collect", (player().get_controller(),))
+
+
+def check_reed():
+    r = st["reed"]
+    shown = [c.get_editor_property("static_mesh").get_name() if c.get_editor_property("static_mesh") else None
+             for c in r.get_components_by_class(unreal.StaticMeshComponent) if c.is_visible()]
+    loot = str(unreal.get_default_object(r.get_class()).get_editor_property("LootHandle").row_name)
+    print(f"{TAG} Schilf gesammelt: Beute {loot}, Fasern im Inventar {bool(fiber())}, sichtbare Meshes jetzt {shown}")
+    if loot != "Ash_Reed" or not fiber():
+        err("Schilf: keine Fasern bzw. falsche Beute")
+    if any(shown):
+        err(f"Schilf nach dem Sammeln noch sichtbar ({shown})")
+
+
 def collect_bush():
     st["inv_before"] = items_text().count("Ash_Stick")
     st["bush"].call_method("Collect", (player().get_controller(),))
@@ -184,7 +205,7 @@ def check_bush():
         err(f"Busch: nach dem Sammeln nicht zum mittleren Busch geschrumpft ({meshes})")
 
 
-STEPS = [(8.0, census), (9.0, hit_rock), (9.5, hit_ores), (12.0, check_rock), (12.5, check_ores), (13.0, touch_plants), (14.0, collect_grass), (15.0, check_grass), (15.5, collect_bush), (17.0, check_bush), (17.5, None)]
+STEPS = [(8.0, census), (9.0, hit_rock), (9.5, hit_ores), (12.0, check_rock), (12.5, check_ores), (13.0, touch_plants), (14.0, collect_grass), (15.0, check_grass), (15.3, collect_reed), (16.0, check_reed), (16.3, collect_bush), (17.5, check_bush), (18.0, None)]
 
 
 def tick(dt):

@@ -18,3 +18,4 @@ Ash_Debug_Kleidung,Ash_Cloth_Linen_Body:1:1-1;Ash_Cloth_Linen_Legs:1:1-1;Ash_Clo
 Ash_Mine_Stone_Stage,Component_Stone:1:4-7;Component_Flint:0.4:1-2
 Ash_Bush,Ash_Stick:1:2-4;Component_Fiber:0.6:1-2
 Ash_GrassTuft,Component_Fiber:1:2-3
+Ash_Reed,Component_Fiber:1:2-4

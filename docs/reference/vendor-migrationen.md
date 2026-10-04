@@ -16,6 +16,7 @@ Werkzeuge: `Tools/lager_sort_pack.py <Pack>` → `Tools/lager_deps.py <Pack> <Un
 | 2026-10-04 | Countryside: Windmills & Barns (GeorgeShachnev) | `Vendor/Windmills/` | Windmühle (drehende Flügel), Scheune, Zäune, Heu, Props; ohne Demo-Karten (271) | 1,8 GB | – | 1 Hinweis: `SM_OverviewPlatform` (Vorführ-Plattform) ohne Material – harmlos |
 | 2026-10-04 | Watermills / Nature Environment (Leartes) | `Vendor/Watermills/` | Mühle, Ufer, Stromschnellen, Wasserfall, Steinbau, Niagara-Spritzer; ohne Demo-Karten/Sequenzen (436) | 1,2 GB | – (Niagara) | PASSED. Hersteller-Lücken: Vorschau-Mesh `Mesh_Teapot`, 2 Meshes aus nicht mitgeliefertem `WaterFX` |
 | 2026-10-04 | Ultimate Farming (CropCraft) | `Vendor/UltimateFarming/` | Feldfrüchte mit Wachstumsstufen, Einzelfrüchte, Kisten/Körbe, Imkerei, Feld-Spline; ohne Demo-Karten (730) | 3,3 GB | – (Niagara) | PASSED |
+| 2026-10-04 | Megascans: Aquatic (Quixel, Fab) | `Vendor/MS_Aquatic/` + `Vendor/MSPresets/{Foliage_Material,Decal_MasterMaterial,MSTextures}` | Seerosen (3 Arten), Sumpfgras (12), Krebsschere, Pfennigkraut-Atlanten; ohne Demo-Karte. Im Lager headless verschoben (`Tools/lager_move_aquatic.py`, 333 Verweise geprüft, 12 MIs ok), per robocopy nach Ash; Nanite an + Texturen 4K (`Tools/prep_aquatic.py`). Kein echtes hohes Schilf im Paket | 2,8 GB | ✅ |
 
 ## Befunde
 
