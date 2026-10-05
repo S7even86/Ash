@@ -1,0 +1,143 @@
+<title>Ash Crafting-Leiter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  /* Aufbau: eine Spalte – oben die Stufen-Leiter als Treppe, darunter die drei Wege zu Rezepten, dann der Stand heute */
+  :root {
+    --bg: #eef0ec;
+    --panel: #f8f9f6;
+    --ink: #1f2420;
+    --muted: #5d665e;
+    --line: #d3d8d0;
+    --moss: #3f6b34;
+    --moss-soft: #dfe9d8;
+    --ember: #b4481f;
+    --ember-soft: #f4ddd2;
+    --font-head: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #161a17;
+      --panel: #1f2420;
+      --ink: #e7ebe4;
+      --muted: #9aa597;
+      --line: #333b34;
+      --moss: #8cc27a;
+      --moss-soft: #263a22;
+      --ember: #f08a5d;
+      --ember-soft: #3d2419;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161a17;
+    --panel: #1f2420;
+    --ink: #e7ebe4;
+    --muted: #9aa597;
+    --line: #333b34;
+    --moss: #8cc27a;
+    --moss-soft: #263a22;
+    --ember: #f08a5d;
+    --ember-soft: #3d2419;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+  .wrap { max-width: 900px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; display: grid; gap: 26px; }
+  .eyebrow { font-family: var(--font-head); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); }
+  h1 { font-family: var(--font-head); font-weight: 700; font-size: 32px; line-height: 1.05; margin: 4px 0 8px; text-wrap: balance; }
+  h2 { font-family: var(--font-head); font-weight: 700; font-size: 22px; margin: 0 0 10px; }
+  p { margin: 0; max-width: 66ch; }
+  .lede { color: var(--muted); }
+  .tag { display: inline-block; font-family: var(--font-head); font-weight: 600; font-size: 13px; letter-spacing: .04em; background: var(--ember-soft); color: var(--ember); border-radius: 5px; padding: 1px 8px; vertical-align: middle; }
+  .ladder { display: grid; gap: 8px; }
+  .step { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .step .n { font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 1; color: var(--moss); font-variant-numeric: tabular-nums; }
+  .step h3 { font-family: var(--font-head); font-weight: 700; font-size: 19px; margin: 0 0 4px; }
+  .step dl { display: grid; grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 2px 10px; margin: 0; font-size: 15px; }
+  .step dt { color: var(--muted); }
+  .step dd { margin: 0; min-width: 0; }
+  .step.s2 { margin-left: 4%; }
+  .step.s3 { margin-left: 8%; }
+  .step.s4 { margin-left: 12%; }
+  .step.s5 { margin-left: 16%; border-color: var(--ember); }
+  .step.s5 .n { color: var(--ember); }
+  .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .src { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+  .src b { font-family: var(--font-head); font-size: 18px; }
+  .src span { font-size: 14px; color: var(--muted); }
+  .arrow { text-align: center; font-family: var(--font-head); font-size: 22px; color: var(--muted); }
+  .book { background: var(--moss-soft); border: 1px solid var(--moss); border-radius: 10px; padding: 12px 14px; }
+  .book b { font-family: var(--font-head); font-size: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--font-head); font-weight: 600; color: var(--muted); border-top: 0; }
+  .scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  @media (max-width: 620px) {
+    .flow { grid-template-columns: 1fr; }
+    .step.s2, .step.s3, .step.s4, .step.s5 { margin-left: 0; }
+    .step { grid-template-columns: 38px minmax(0, 1fr); }
+    .step dl { grid-template-columns: 1fr; }
+    .step dt { margin-top: 4px; }
+    h1 { font-size: 27px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Ash · Crafting · Skizze zum Abstimmen</div>
+    <h1>Crafting-Leiter und Wege zu Rezepten</h1>
+    <p class="lede">Ein Vorschlag als Bild. Nichts davon ist gebaut oder entschieden. Fest stehen bisher nur deine Antworten: Stationen mit eigenem Inventar, Rezepte freischalten, Baupläne mit Qualität, klare Stufen und eine besondere Endstufe.</p>
+  </header>
+
+  <section>
+    <h2>Die Stufen-Leiter <span class="tag">Vorschlag</span></h2>
+    <div class="ladder">
+      <div class="step s1"><div class="n">1</div><div><h3>Stein und Holz</h3><dl>
+        <dt>Stationen</dt><dd>Hand, Lagerfeuer, Werkbank</dd>
+        <dt>Material</dt><dd>Stein, Feuerstein, Holz, Faser, Stöcke</dd>
+        <dt>Man baut</dt><dd>Steinwerkzeug, Keule, Speer, Fackel, Leinen, erste Hütte</dd></dl></div></div>
+      <div class="step s2"><div class="n">2</div><div><h3>Kupfer und Bronze</h3><dl>
+        <dt>Stationen</dt><dd>Schmelzofen, Mörser, Gerbgestell</dd>
+        <dt>Material</dt><dd>Kupfererz (liegt schon im Tal, wird heute nicht gebraucht), Lehm, Leder</dd>
+        <dt>Man baut</dt><dd>Bronzewerkzeug und -waffen, Lederkleidung, Krüge, bessere Bauteile</dd></dl></div></div>
+      <div class="step s3"><div class="n">3</div><div><h3>Eisen</h3><dl>
+        <dt>Stationen</dt><dd>Schmiede, Kessel, Mühlstein</dd>
+        <dt>Material</dt><dd>Eisenerz, Kohle, Wolle</dd>
+        <dt>Man baut</dt><dd>Eisenwerkzeug, Schwert, Kettenrüstung, Schlösser, Tränke</dd></dl></div></div>
+      <div class="step s4"><div class="n">4</div><div><h3>Stahl</h3><dl>
+        <dt>Stationen</dt><dd>Esse mit Blasebalg, Rüstungsbank</dd>
+        <dt>Material</dt><dd>Stahl (Eisen und Kohle), gehärtetes Leder</dd>
+        <dt>Man baut</dt><dd>Stahlwaffen, Plattenteile, Steinbau mit Mörtel</dd></dl></div></div>
+      <div class="step s5"><div class="n">5</div><div><h3>Besondere Endstufe <span class="tag">Name offen</span></h3><dl>
+        <dt>Stationen</dt><dd>eine einzige besondere Station</dd>
+        <dt>Material</dt><dd>seltenes Material aus gefährlichen Gebieten, passend zur Welt von Ash</dd>
+        <dt>Man baut</dt><dd>wenige, starke Einzelstücke – Rezepte nur über Funde und Quests</dd></dl></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Woher Rezepte kommen <span class="tag">Vorschlag</span></h2>
+    <div class="flow">
+      <div class="src"><b>Von Anfang an</b><span>Alles aus Stufe 1. Jeder kann sofort loslegen.</span></div>
+      <div class="src"><b>Beruf steigt durch Tun</b><span>Wer schmiedet, wird besserer Schmied. Jede Berufsstufe gibt die normalen Rezepte der nächsten Leiter-Stufe frei und hebt die Qualität.</span></div>
+      <div class="src"><b>Funde, Bücher, Quests</b><span>Besondere Rezepte und Baupläne mit Qualität. Sie machen Beute und Erkunden wertvoll.</span></div>
+    </div>
+    <div class="arrow" aria-hidden="true">▼</div>
+    <div class="book"><b>Rezeptbuch der Figur</b><br>Eine Station zeigt nur, was die Figur kann <em>und</em> was zu dieser Station gehört. Im Koop hat jeder sein eigenes Buch – man teilt sich die Berufe auf.</div>
+  </section>
+
+  <section>
+    <h2>Stand heute</h2>
+    <div class="scroll"><table>
+      <tr><th>Was</th><th>Heute im Projekt</th></tr>
+      <tr><td>Rezepte</td><td>250 in der Tabelle, 198 davon angeboten: Figur 39, Werkbank 139, Mörser 10, Kessel 10, Lagerfeuer 9, Mühlstein 7, Schmelzofen 3</td></tr>
+      <tr><td>Freischalten</td><td>Gibt es praktisch nicht: Jede Station zeigt sofort alles. Nur 3 Quest-Rezepte sind lernbar. Der Forschungstisch gibt Erfahrung, keine Rezepte.</td></tr>
+      <tr><td>Stufen</td><td>Hand → Werkbank ohne Metall → Eisen. Dazwischen liegt nur der Ofen. Kupfer liegt im Tal, wird aber von keinem Rezept gebraucht.</td></tr>
+      <tr><td>Qualität und Berufe</td><td>Fehlen. Ein Rezept kennt nur Ergebnis, Zutaten, Zeit und Erfahrung.</td></tr>
+      <tr><td>Sackgassen</td><td>Wolle hat keine Quelle; Fell und Sehnen gibt es im Tal nicht; ohne Sand kein Glas und kein Krug; das Holzdach braucht Palmblätter.</td></tr>
+      <tr><td>Passt nicht zur Welt</td><td>Kühlschrank, Flüssigbrennstoff, Aquarium, T-Shirt, Piraten-Sachen, Gold-Rüstung, Zauberhüte.</td></tr>
+    </table></div>
+  </section>
+</div>
