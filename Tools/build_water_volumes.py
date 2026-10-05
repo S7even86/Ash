@@ -43,15 +43,15 @@ s0, s1 = RANGE if RANGE else (0.0, length)
 s1 = min(s1, length)
 
 
-# Nur speichern, wenn die Karte vorher keine ungespeicherten Änderungen hatte (sonst würden S7evens offene Änderungen
-# mitgespeichert; Review 05.10.)
-DIRTY_BEFORE = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+# Nur speichern, was dieser Lauf geändert hat (auch gelöschte Actors): Pakete, die schon vorher ungespeichert waren (S7evens
+# offene Änderungen), bleiben offen (Review 05.10.)
+DIRTY_BEFORE = set(p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())
 
 
 def save_if_clean():
-    if DIRTY_BEFORE:
-        return f"NICHT gespeichert: vorher ungespeicherte Änderungen {DIRTY_BEFORE[:5]} - bitte selbst speichern (Strg+Umschalt+S)"
-    return f"gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}"
+    mine = [p for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages() if p.get_name() not in DIRTY_BEFORE]
+    ok = unreal.EditorLoadingAndSavingUtils.save_packages(mine, True) if mine else True
+    return f"gespeichert {ok}: {len(mine)} eigene Pakete, offen gelassen {len(DIRTY_BEFORE)}"
 
 def mine(label):
     """Gehört der Actor zu dem, was dieser Lauf neu setzt? Mit Strecke nur deren Abschnitte, sonst ganzer Fluss + Teich."""
@@ -110,17 +110,17 @@ def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder):
 
     return pv, bp
 
-MAX_DEV = 2.0        # cm (= Toleranz von check_water_volumes.py): so weit darf die gerade Oberkante eines Abschnitts vom Wasserspiegel abweichen (sonst kürzer)
+MAX_DEV = 1.5        # cm (Toleranz von check_water_volumes.py ist 2,0; 0,5 Reserve, 05.10.: 2,0 ergab knappe 2,1-cm-Fehler): so weit darf die gerade Oberkante eines Abschnitts vom Wasserspiegel abweichen (sonst kürzer)
 
 
 def seg_end(s):
-    """Ganzer Fluss: Abschnitt so lang wie möglich (höchstens SEG, mind. 4 m), solange die gerade Oberkante dem Spiegel auf
+    """Ganzer Fluss: Abschnitt so lang wie möglich (höchstens SEG, mind. 1 m), solange die gerade Oberkante dem Spiegel auf
     MAX_DEV folgt – an Kurven und Stromschnellen kürzer (05.10. Brushify-Tal: 20-m-Quader ließen an der Stromschnelle Lücken
     und lagen in Kurven bis 40 cm neben dem Spiegel). Mit Strecke bleiben feste 20-m-Abschnitte (Nummern = Lage)."""
     if RANGE is not None:
         return min(s + SEG, s1)
     L = SEG
-    while L > 300.0:
+    while L > 100.0:     # bis 1 m (05.10. nachts: am Einlauf in See 2 wich selbst ein 3-m-Abschnitt 10 cm ab)
         e = min(s + L, s1)
         # gleiche Endpunkte wie der spätere Quader (um OVER/2 verlängert), sonst weicht die Oberkante doch ab
         sa, sb = max(s - OVER / 2, 0.0), min(e + OVER / 2, length)
@@ -136,7 +136,7 @@ def seg_end(s):
         if dev <= MAX_DEV:
             return e
         L -= 100.0
-    return min(s + 300.0, s1)
+    return min(s + 100.0, s1)
 
 
 n = 0

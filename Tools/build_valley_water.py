@@ -40,15 +40,15 @@ if river is None or main_lake is None:
 IGNORE = [a for a in eas.get_all_level_actors() if not isinstance(a, unreal.LandscapeProxy)]
 
 
-# Nur speichern, wenn die Karte vorher keine ungespeicherten Änderungen hatte (sonst würden S7evens offene Änderungen
-# mitgespeichert; Review 05.10.)
-DIRTY_BEFORE = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+# Nur speichern, was dieser Lauf geändert hat (auch gelöschte Actors): Pakete, die schon vorher ungespeichert waren (S7evens
+# offene Änderungen), bleiben offen (Review 05.10.)
+DIRTY_BEFORE = set(p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())
 
 
 def save_if_clean():
-    if DIRTY_BEFORE:
-        return f"NICHT gespeichert: vorher ungespeicherte Änderungen {DIRTY_BEFORE[:5]} - bitte selbst speichern (Strg+Umschalt+S)"
-    return f"gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}"
+    mine = [p for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages() if p.get_name() not in DIRTY_BEFORE]
+    ok = unreal.EditorLoadingAndSavingUtils.save_packages(mine, True) if mine else True
+    return f"gespeichert {ok}: {len(mine)} eigene Pakete, offen gelassen {len(DIRTY_BEFORE)}"
 
 def log(msg):
     unreal.log_warning(f"{TAG} {msg}")
