@@ -258,3 +258,7 @@ Werkzeug: `Tools/prepare_valley_streaming.py`.
 - Bildrate anzeigen: im Spiel `~` drücken, `stat fps` eingeben (`stat unit` zeigt Spiellogik, Zeichnen und Grafikkarte getrennt).
 - Den Lager-Editor (AshLager) nicht gleichzeitig offen lassen; den Editor nach langem Testen ab und zu neu starten.
 - KI-Gegner und NPCs kosten am meisten Rechenzeit – deshalb erscheinen sie nur in Spielernähe (Abschnitt 10).
+- **Mit 2 Spielern nur ~8 fps (gemessen 05.10.):** Der Grafikspeicher läuft über. Der Editor allein belegt 11,4 von 16 GB
+  (ganze Karte geladen), jede Spielwelt kommt dazu; dann lagert die Grafikkarte über 5 GB in den normalen Arbeitsspeicher aus.
+  Abhilfe: vor dem Test mit 2 Spielern den Ladebereich entladen (Abschnitt 5, spart ~2,5 GB), Browser und andere Programme
+  schließen, Streaming einschalten (Abschnitt 13). Mit 1 Spieler passt es (47 fps).
