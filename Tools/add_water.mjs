@@ -303,7 +303,7 @@ async function ensureFn(bp, name, params) {
     ["bWasSwimmingLocal", "bool"], ["bEnterWater", "bool"], ["EntryMaxSinkSpeed", "float", { category: "Ash|Tuning" }],
     ["bCameraUnderwater", "bool"],
     ["UnderwaterDistort", "float", { category: "Ash|Tuning" }], ["UnderwaterBlur", "float", { category: "Ash|Tuning" }],
-    ["UnderwaterMaxDark", "float", { category: "Ash|Tuning" }]]);
+    ["UnderwaterMaxDark", "float", { category: "Ash|Tuning" }], ["UnderwaterSurfaceMargin", "float", { category: "Ash|Tuning" }]]);
   // Wasserfläche: Unterwasser-Aussehen je Instanz (Vorgaben je Wassertyp: Tools/water_presets.py)
   await ensureVars(WATERVOL, [
     ["UnderwaterTint", { refPath: "/Script/CoreUObject.LinearColor" }, { category: "Ash|Wasser" }],
@@ -508,7 +508,9 @@ async function ensureFn(bp, name, params) {
           (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
           (bind w (Utilities|Casting|CastToBP_AshWaterVolume :Object actor)
             (:then
-              (CallFunction|UnderwaterOn :Water w :Depth (- (- (.z hloc) ${T("SurfaceTopOffset")}) (.z cam))))
+              ; UnderwaterSurfaceMargin: der Effekt beginnt schon so viele cm über dem glatten Spiegel – die sichtbare Fläche
+              ; schlägt Wellen, sonst sieht man unter einem Wellenberg kurz ungefärbt unter Wasser (Handtest wa35)
+              (CallFunction|UnderwaterOn :Water w :Depth (- (+ (- (.z hloc) ${T("SurfaceTopOffset")}) ${T("UnderwaterSurfaceMargin")}) (.z cam))))
             (:CastFailed
               (CallFunction|UnderwaterOff)))
           (else

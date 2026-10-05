@@ -55,6 +55,7 @@ Details-Fenster die Kategorie **„Ash|Tuning“**.
 | `UnderwaterDistort` | Stärke der Wellen-Verzerrung. 0 = ruhiges Bild, 0,01 = deutlich wabernd. | 0,004 |
 | `UnderwaterBlur` | Unschärfe. 0 = scharf, 2–3 = stark verschwommen. | 1,0 |
 | `UnderwaterMaxDark` | Obergrenze fürs Abdunkeln in großer Tiefe. 0,8 = nie dunkler als 20 % Helligkeit. | 0,8 |
+| `UnderwaterSurfaceMargin` | Ab wie vielen cm **über** dem glatten Wasserspiegel der Effekt schon einsetzt. Gleicht die Wellen der sichtbaren Fläche aus: Siehst du knapp unter der Oberfläche kurz ungefärbt ins Wasser, Wert erhöhen; setzt der Effekt schon über Wasser ein, Wert senken. Alternativ die Wellen kleiner stellen (`Wave_Height` im Oberflächen-Material, Abschnitt 2). | 12 |
 
 **Vorgabe im Werkzeug:** `Tools/setup_water.py` (Abschnitt `DEFAULTS`) setzt diese drei Werte bei jedem Lauf zurück.
 
