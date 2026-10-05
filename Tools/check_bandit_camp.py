@@ -6,7 +6,8 @@ Aufruf: Tools/run_check.sh Tools/check_bandit_camp.py ASH-CAMPCHECK   (L_AshVall
 import unreal
 
 TAG = "ASH-CAMPCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
+import sys
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshValley_Alt"   # neues Tal: /Game/Ash/World/Maps/L_AshValley (05.10.)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

@@ -6,7 +6,8 @@ Aufruf: ue_remote.py "G:/Game/Tools/place_bandit_camp.py" --project Ash   (L_Ash
 import unreal
 
 TAG = "ASH-CAMP"
-MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"
+import sys
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshValley_Alt"   # neues Tal: /Game/Ash/World/Maps/L_AshValley (05.10.)
 LABEL = "Ash_Banditenlager_Verwalter"
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
