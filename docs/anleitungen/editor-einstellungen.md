@@ -47,8 +47,9 @@ Wasserfläche im Level anklicken (im Testbecken: `AshWater_Test`), im Details-Fe
 
 ### Für alle Gewässer
 
-`BP_AshPlayerCharacter` öffnen (Content › Ash › Characters › Player), links das Bauteil **AshWater** anklicken, im
-Details-Fenster die Kategorie **„Ash|Tuning“**.
+Blueprint **`AC_AshWater`** öffnen (Content › Ash › Systems › Water), oben in der Leiste auf **Class Defaults** klicken. Im
+Details-Fenster rechts steht die Kategorie **Ash › Tuning** (im Suchfeld des Details-Fensters z. B. „Underwater“ tippen).
+Nach dem Ändern **Compile** und **Save**. (Am Bauteil „AshWater“ in der Spielfigur sind diese Werte nicht sichtbar.)
 
 | Regler | Wirkung | Wert |
 |---|---|---|
@@ -59,7 +60,7 @@ Details-Fenster die Kategorie **„Ash|Tuning“**.
 
 **Vorgabe im Werkzeug:** `Tools/setup_water.py` (Abschnitt `DEFAULTS`) setzt diese drei Werte bei jedem Lauf zurück.
 
-Der dumpfe Ton unter Wasser ist das Bauteil **AshUnderwaterSound** an derselben Figur (Lautstärke: `Volume Multiplier`).
+Der dumpfe Ton unter Wasser ist das Bauteil **AshUnderwaterSound** in `BP_AshPlayerCharacter` (Content › Ash › Characters › Player; links in der Bauteil-Liste anklicken, Lautstärke: `Volume Multiplier`).
 
 ## 2. Wasser: Farbe der Wasseroberfläche
 
@@ -89,14 +90,14 @@ Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 
 | Was | Wo | Regler | Wert |
 |---|---|---|---|
-| Eintauchtiefe beim Sprung | `BP_AshPlayerCharacter` › Bauteil **AshWater** › „Ash\|Tuning“ | `EntryMaxSinkSpeed` – höchste Sinkgeschwindigkeit beim Eintauchen in cm/s. Größer = tieferes Eintauchen. | 150 |
+| Eintauchtiefe beim Sprung | `AC_AshWater` › Class Defaults › Ash › Tuning | `EntryMaxSinkSpeed` – höchste Sinkgeschwindigkeit beim Eintauchen in cm/s. Größer = tieferes Eintauchen. | 150 |
 | Schwimmlage (Höhe der Figur im Wasser) | Wert `SWIM_SINK` in `Tools/adjust_water_test.py` (Testbecken, ohne Neuaufbau) und `Tools/build_water_volumes.py` (Fluss/Teich, Neuaufbau) | cm, die das unsichtbare Schwimm-Volume unter dem Wasserspiegel endet. Größer = Figur liegt tiefer. Von Hand: `AshWater_Test_PV` in der Höhe verschieben (Oberkante = Spiegel minus Wert). | 12 |
 | Luft beim Tauchen | nur über Claude: `DIVE_AIR_SECONDS` in `Tools/setup_water.py` | Sekunden bis die Luft leer ist | 45 |
-| Ausdauer beim Schwimmen | `BP_AshPlayerCharacter` › **AshWater** › „Ash\|Tuning“ | `SwimStaminaPerSecond` (normal; 1,25 = rund 80 s Schwimmen), `FastSwimStaminaPerSecond` (schnell, mit Shift) | 1,25 / 6 |
+| Ausdauer beim Schwimmen | `AC_AshWater` › Class Defaults › Ash › Tuning | `SwimStaminaPerSecond` (normal; 1,25 = rund 80 s Schwimmen), `FastSwimStaminaPerSecond` (schnell, mit Shift) | 1,25 / 6 |
 | Trinken | ebenda | `DrinkThirst` (Durst je Schluck), `DrinkSeconds` (Sperre danach), `HoldToFill` (E halten bis Krug füllen) | 25 / 2 s / 0,5 s |
 | Nässe und Trocknen | ebenda | `WadeWetnessMax` (Nässe beim Waten), `DrySeconds` (trocken an der Luft), `DrySecondsAtFire` (am Feuer) | 50 / 360 s / 60 s |
 
-**Vorgabe im Werkzeug:** Alle Werte am Bauteil AshWater setzt `Tools/setup_water.py` bei jedem Lauf zurück – Wunschwerte bitte Claude nennen.
+**Vorgabe im Werkzeug:** Alle Werte in `AC_AshWater` setzt `Tools/setup_water.py` bei jedem Lauf zurück – Wunschwerte bitte Claude nennen.
 
 ## 4. Testbecken und Test-Kisten (Karte L_AshTests)
 
