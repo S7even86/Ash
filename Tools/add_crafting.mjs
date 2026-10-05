@@ -1,0 +1,243 @@
+// Crafting (Plan docs/superpowers/plans/2026-10-05-crafting-stufe1.md): Blueprint-Logik über Epics Unreal MCP (Blueprint-DSL).
+// Editor offen, kein Play, Oberfläche Englisch. Aufruf (Git Bash): MSYS_NO_PATHCONV=1 node Tools/add_crafting.mjs
+// Reihenfolge: Tools/setup_crafting.py (leeres Bauteil) -> dieses Skript -> setup_crafting.py (Standardwerte, Speichern)
+//   -> Prüfungen Tools/check_crafting.py. Mehrfach ausführbar. DSL-Regeln wie in Tools/add_water.mjs (Kopf).
+// Nach Tools/add_paket6.mjs und Tools/add_water.mjs erneut ausführen, falls die dort die Spielfigur neu schreiben.
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+const PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const short = bp => bp.split(".").pop();
+
+// Funktion (neu) schreiben. params: [Name, Typ] = Eingang, [Name, Typ, "out"] = Rückgabe.
+// Vorhandene Funktion: Knoten bis auf Eingang/Rückgabe-Definition löschen – Entfernen und neu Anlegen in einer Sitzung
+// vergibt sonst den Namen <Name>_0.
+async function writeFn(bp, name, params, code) {
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else await ensureFn(bp, name, params);
+  await call("write_graph_dsl", { graph, code });
+  console.log(`ASH-CRAFT Funktion ${short(bp)}.${name} geschrieben`);
+}
+const compile = async bp => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: true }); console.log(`ASH-CRAFT ${short(bp)} kompiliert`); };
+
+// Gemeinsame Funktion der Bauteile: Status-Effekt an- oder abschalten (owner = DSL-Ausdruck für die Figur).
+// Nie doppelt anwenden: ESRPG schaltet einen Tempo-Effekt sonst wieder aus (docs/reference/esrpg-intern.md §2).
+const SET_EFFECT_FN = owner => `(fn SetEffect (Handle bWanted)
+  (bind has (AbylitySystemLibrary|StatusEffects|DoesActorHasStatusEffectwithHandle :TargetActor ${owner} :StatusEffectHandle Handle))
+  (if (and bWanted (not has))
+    (bind pawn (Utilities|Casting|CastToPawn :Object ${owner})
+      (:then
+        (AbylitySystemLibrary|StatusEffects|ApplyStatusEffecttoActor :TargetActor pawn :StatusEffectHandle Handle :InstigatorPawn pawn))
+      (:CastFailed))
+    (elif (and has (not bWanted))
+      (AbylitySystemLibrary|StatusEffects|RemoveStatusEffectfromActorbyHandle :TargetActor ${owner} :StatusEffectHandle Handle))))`;
+
+// Variablen anlegen, falls sie fehlen. Eintrag: [Name, Typ, {container, rep, category}]; Typ = Grundtyp als Text
+// ('float', 'int', 'bool' …), {refPath: Struct} oder {class: Klassenpfad} für Objekt-Verweise.
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
+    if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
+  }
+  return have;
+}
+// Dispatcher anlegen, falls er fehlt. params: [Name, Typ] wie bei ensureVars.
+async function ensureDispatcher(bp, have, name, params) {
+  if (have.includes(name)) return;
+  const g = await call("add_event_dispatcher", { blueprint: { refPath: bp }, name });
+  for (const [pn, pt] of params) {
+    if (typeof pt === "string") await call("add_function_param", { graph: g, param_name: pn, param_type: pt, input_param: true });
+    else await call("add_struct_function_param", { graph: g, param_name: pn, struct_type: pt, input_param: true });
+  }
+}
+// Rückgabe/Eingang mit Struct- oder Objekt-Typ an einer schon angelegten Funktion ergänzen (writeFn kann nur Grundtypen)
+async function ensureFn(bp, name, params) {
+  if ((await graphNames(bp)).includes(name)) return;
+  const graph = await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+  for (const [pn, pt, dir] of params) {
+    const input_param = dir !== "out";
+    if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param });
+    else if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param });
+    else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param });
+  }
+}
+
+const CRAFT = "/Game/Ash/Systems/Crafting";
+const PROF = `${CRAFT}/AC_AshProfessions.AC_AshProfessions`;
+const MGR_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent.BP_PlayerManagerComponent_C";
+const LISTS = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_CraftingLists.DT_CraftingLists";
+const RECIPES = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints";
+const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
+
+// ---------- 1) AC_AshProfessions: Berufe, Erfahrung, Rezepte lernen ----------
+// Bauteil an BP_AshPlayerCharacter, selbst ohne Zustand: Die Erfahrung je Beruf liegt als ESRPG-Spielerwert (PlayerAttributes,
+// Kennzeichen Ash.Profession.*) am Controller – dort wird sie an den Spieler übertragen und gespeichert und übersteht den Tod
+// (beim Tod entsteht eine neue Figur). Die Stufe ergibt sich aus der Erfahrung und LevelThresholds.
+// Rezept-Angaben (gleich lange Listen, gesetzt von Tools/setup_crafting.py aus ash_recipe_info.csv): RecipeNames,
+// RecipeProfession, RecipeLevel, RecipeXP, RecipeUnlock, RecipeList1/2 (Listen, in denen das Rezept angeboten wird).
+// Lernen = ESRPG AddBlueprintToList_BPI am Controller (je Spieler, übertragen, gespeichert; Versuch Task 1).
+{
+  const A = { container: "ARRAY", category: "Ash|Tuning" };
+  await ensureVars(PROF, [
+    ["RecipeNames", "name", A], ["RecipeProfession", "name", A], ["RecipeLevel", "int", A], ["RecipeXP", "float", A],
+    ["RecipeUnlock", "name", A], ["RecipeList1", "name", A], ["RecipeList2", "name", A],
+    ["ProfessionNames", "name", A], ["ProfessionTags", TAGTYPE, A], ["LevelThresholds", "float", A],
+    ["TempLevel", "int"]]);
+  await call("compile_blueprint", { blueprint: { refPath: PROF }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const V = n => `(Variables|Default|Get${n})`;
+  const GET = (arr, i) => `(Utilities|Array|Get(acopy) ${T(arr)} ${i})`;
+  const OWNER = "(Components|GetOwner)";
+  const CTRL = "(Pawn|GetController :self pawn)";
+  const MGR = `(Utilities|Casting|CastToBP_PlayerManagerComponent :Object (Actor|GetComponentbyClass :self ${CTRL} :ComponentClass "${MGR_C}"))`;
+  const HANDLE = (table, row) => `(Utilities|Struct|MakeDataTableRowHandle :DataTable "${table}" :RowName ${row})`;
+
+  await writeFn(PROF, "GetProfessionXP", [["Index", "int"], ["XP", "float", "out"]], `(fn GetProfessionXP (Index)
+  ; Erfahrung des Berufs Nr. Index aus den ESRPG-Spielerwerten (0, wenn es noch keinen Wert gibt oder kein Controller da ist)
+  (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (bind (ok v) (GameLibrary|Attributes|GetAttributeValue :Attributes (Class|BPPlayerManagerComponent|GetPlayerAttributes :self mgr) :Attribute ${GET("ProfessionTags", "Index")}))
+          (return v))
+        (:CastFailed
+          (return 0.0))))
+    (:CastFailed
+      (return 0.0))))`);
+
+  await writeFn(PROF, "GetLevelForXP", [["XP", "float"], ["Level", "int", "out"]], `(fn GetLevelForXP (XP)
+  ; Stufe = Zahl der Schwellen, die erreicht sind (Schwellen 0 / 100 / 300 / 700 / 1500 -> Stufe 1..5)
+  (Variables|Default|SetTempLevel 0)
+  (for t ${T("LevelThresholds")}
+    (if (>= XP t)
+      (Variables|Default|SetTempLevel (+ ${V("TempLevel")} 1))))
+  (return ${V("TempLevel")}))`);
+
+  await writeFn(PROF, "GetLevel", [["Profession", "name"], ["Level", "int", "out"]], `(fn GetLevel (Profession)
+  (bind idx (Utilities|Array|FindItem ${T("ProfessionNames")} Profession))
+  (if (>= idx 0)
+    (bind xp (CallFunction|GetProfessionXP :Index idx))
+    (bind lvl (CallFunction|GetLevelForXP :XP xp))
+    (return lvl)
+    (else
+      (return 0))))`);
+
+  await writeFn(PROF, "GetXP", [["Profession", "name"], ["XP", "float", "out"]], `(fn GetXP (Profession)
+  (bind idx (Utilities|Array|FindItem ${T("ProfessionNames")} Profession))
+  (if (>= idx 0)
+    (bind xp (CallFunction|GetProfessionXP :Index idx))
+    (return xp)
+    (else
+      (return 0.0))))`);
+
+  await writeFn(PROF, "LearnRecipe", [["RecipeName", "name"], ["bOk", "bool", "out"]], `(fn LearnRecipe (RecipeName)
+  ; Server: bringt dem Spieler das Rezept für alle Listen bei, in denen es angeboten wird (Figur und/oder Station)
+  (bind idx (Utilities|Array|FindItem ${T("RecipeNames")} RecipeName))
+  (if (>= idx 0)
+    (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+      (:then
+        (bind bp ${HANDLE(RECIPES, "RecipeName")})
+        (bind l2 ${GET("RecipeList2", "idx")})
+        (Interfaces|BPIPlayer|ItemsAndResources|AddBlueprinttoListBPI(Message) :self ${CTRL} :TargetBlueprintList ${HANDLE(LISTS, GET("RecipeList1", "idx"))} :Blueprint bp)
+        (if (!= l2 "None")
+          (Interfaces|BPIPlayer|ItemsAndResources|AddBlueprinttoListBPI(Message) :self ${CTRL} :TargetBlueprintList ${HANDLE(LISTS, "l2")} :Blueprint bp)
+          (return true)
+          (else
+            (return true))))
+      (:CastFailed
+        (return false)))
+    (else
+      (return false))))`);
+
+  await writeFn(PROF, "LearnLevel", [["Profession", "name"], ["Level", "int"]], `(fn LearnLevel (Profession Level)
+  ; Server: alle Beruf-Rezepte dieses Berufs mit genau dieser Stufe lernen
+  (for n ${T("RecipeNames")}
+    (bind i (Utilities|Array|FindItem ${T("RecipeNames")} n))
+    (if (and (== ${GET("RecipeProfession", "i")} Profession) (and (== ${GET("RecipeUnlock", "i")} "Beruf") (== ${GET("RecipeLevel", "i")} Level)))
+      (bind ok (CallFunction|LearnRecipe :RecipeName n)))))`);
+
+  await writeFn(PROF, "SetProfessionXP", [["Profession", "name"], ["NewXP", "float"]], `(fn SetProfessionXP (Profession NewXP)
+  ; Server: Erfahrung setzen; bei einem Stufenaufstieg die Rezepte der neuen Stufe lernen und melden
+  (bind idx (Utilities|Array|FindItem ${T("ProfessionNames")} Profession))
+  (if (>= idx 0)
+    (bind old (CallFunction|GetProfessionXP :Index idx))
+    (bind l0 (CallFunction|GetLevelForXP :XP old))
+    (bind l1 (CallFunction|GetLevelForXP :XP NewXP))
+    (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+      (:then
+        (Interfaces|BPIPlayer|CharacterandAttributes|ChangePlayerAttributeBPI(Message) :self ${CTRL} :AttributeTag ${GET("ProfessionTags", "idx")} :Value NewXP :Operation "NewEnumerator0")
+        (if (> l1 l0)
+          (bind mgr ${MGR}
+            (:then
+              (Class|BPPlayerManagerComponent|AddEventMessage(Client) :self mgr
+                :Text (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|String|ToString(Name) Profession) ": Stufe ") (Utilities|String|ToString(Integer) l1)))
+                :TextColor "(R=1.000000,G=0.800000,B=0.200000,A=1.000000)")
+              (CallFunction|LearnLevel :Profession Profession :Level l1))
+            (:CastFailed))))
+      (:CastFailed))))`);
+
+  await writeFn(PROF, "AddProfessionXP", [["Profession", "name"], ["Amount", "float"]], `(fn AddProfessionXP (Profession Amount)
+  (bind idx (Utilities|Array|FindItem ${T("ProfessionNames")} Profession))
+  (if (and (>= idx 0) (Networking|HasAuthority :self ${OWNER}))
+    (bind old (CallFunction|GetProfessionXP :Index idx))
+    (CallFunction|SetProfessionXP :Profession Profession :NewXP (+ old Amount))))`);
+
+  await writeFn(PROF, "OnCraftDone", [["RecipeID", "name"], ["Amount", "int"]], `(fn OnCraftDone (RecipeID Amount)
+  ; Server: ein Auftrag dieses Spielers ist fertig -> Berufs-Erfahrung laut Rezept-Angaben
+  (bind idx (Utilities|Array|FindItem ${T("RecipeNames")} RecipeID))
+  (if (>= idx 0)
+    (CallFunction|AddProfessionXP :Profession ${GET("RecipeProfession", "idx")} :Amount (* ${GET("RecipeXP", "idx")} (Math|Conversions|ToFloat(Integer) Amount)))))`);
+  await compile(PROF);
+}
+
+// ---------- 2) BP_AshPlayerCharacter: Herstellen an der Figur meldet sich beim Beruf ----------
+// ESRPG BP_Character_Player.CraftingCompleted ist ein Ereignis (läuft auf dem Server, wenn das Herstell-Bauteil der Figur einen
+// Auftrag fertig hat). Die Spielfigur überschreibt es: Ereignis -> eigene Funktion AshCraftingCompleted. Inhalt wie das
+// Original (06.10.2026 abgelesen: CompleteCrafting_BPI am Controller), dazu AC_AshProfessions.OnCraftDone.
+// Eintrag in docs/esrpg-changes.md. Ändert ESRPG das Original, hier nachziehen. Ereignis-Graphen nie per DSL neu schreiben.
+{
+  const STR_BLUEPRINT = { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_Blueprint.STR_Blueprint" };
+  await writeFn(PLAYER, "AshCraftingCompleted", [["Blueprint", STR_BLUEPRINT], ["Amount", "int"]], `(fn AshCraftingCompleted (Blueprint Amount)
+  (Interfaces|BPIPlayer|ItemsAndResources|CompleteCraftingBPI(Message) :self (Pawn|GetController) :Blueprint Blueprint :Amount Amount)
+  (bind (id nm d ic res req t xp tags) (Utilities|Struct|BreakSTRBlueprint Blueprint))
+  (Class|ACAshProfessions|OnCraftDone :self (Variables|Default|GetAshProfessions) :RecipeID id :Amount Amount))`);
+  await call("compile_blueprint", { blueprint: { refPath: PLAYER }, warnings_as_errors: false });
+  const graph = { refPath: `${PLAYER}:EventGraph` };
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+  if (!(await call("find_nodes", { graph, title: "AshCraftingCompleted" })).length) {
+    const ev = await call("add_event", { blueprint: { refPath: PLAYER }, event_name: "CraftingCompleted", position: { x: 0, y: 3400 } });
+    const fn = await call("create_node", { graph, type_id: "CallFunction|AshCraftingCompleted", pos: { x: 450, y: 3400 } });
+    const ei = await info(ev), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+    for (const n of ["Blueprint", "Amount"]) await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, n)), input_pin: pin(fn, "in", idx(fi.input_pins, n)) });
+    console.log("ASH-CRAFT Ereignis CraftingCompleted -> AshCraftingCompleted verdrahtet");
+  }
+  await compile(PLAYER);
+}
+console.log("ASH-CRAFT fertig");

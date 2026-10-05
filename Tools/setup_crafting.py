@@ -1,0 +1,85 @@
+"""Crafting (Plan docs/superpowers/plans/2026-10-05-crafting-stufe1.md): legt das Bauteil AC_AshProfessions unter
+/Game/Ash/Systems/Crafting an, hängt es an die Spielfigur und setzt die Standardwerte – darunter die Rezept-Angaben aus
+Tools/ash_tables/ash_recipe_info.csv (Quelle; erzeugt von Tools/build_recipe_info.py).
+Reihenfolge: dieses Skript (leeres Bauteil) -> MSYS_NO_PATHCONV=1 node Tools/add_crafting.mjs (Variablen, Funktionen)
+-> dieses Skript noch einmal (Standardwerte, Speichern). Mehrfach ausführbar.
+Die Berufs-Kennzeichen Ash.Profession.* (Tools/ash_tables/DT_AshGameplayTags.csv, create_ash_tags.py) greifen erst nach einem
+Editor-Neustart; vorher meldet das Skript „Kennzeichen fehlen“.
+Aufruf: ue_remote.py G:/Game/Tools/setup_crafting.py --project Ash   (Editor offen, kein Play)"""
+import csv
+import unreal
+
+TAG = "ASH-CRAFT"
+FOLDER = "/Game/Ash/Systems/Crafting"
+PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
+PROFESSIONS = ["Holz", "Leder", "Schmieden"]                     # Reihenfolge = Reihenfolge der Kennzeichen und der Anzeige
+THRESHOLDS = [0.0, 100.0, 300.0, 700.0, 1500.0]                  # Erfahrung für Stufe 1..5 (Stufe 2 nach rund 20 einfachen Aufträgen)
+
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft")
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+eal = unreal.EditorAssetLibrary
+sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+
+path = f"{FOLDER}/AC_AshProfessions"
+if not eal.does_asset_exist(path):
+    factory = unreal.BlueprintFactory()
+    factory.set_editor_property("parent_class", unreal.ActorComponent)
+    tools.create_asset("AC_AshProfessions", FOLDER, unreal.Blueprint, factory)
+    print(f"{TAG} angelegt: {path}")
+comp_bp = unreal.load_asset(path)
+
+player = unreal.load_asset(PLAYER)
+handles = sds.k2_gather_subobject_data_for_blueprint(player)
+names = []
+for h in handles:
+    obj = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+    if obj:
+        names.append(obj.get_name().replace("_GEN_VARIABLE", ""))
+if "AshProfessions" not in names:
+    params = unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=comp_bp.generated_class(), blueprint_context=player)
+    handle, fail = sds.add_new_subobject(params)
+    if not sdl.is_handle_valid(handle):
+        raise RuntimeError(f"{TAG}: Bauteil AshProfessions nicht angelegt: {fail}")
+    sds.rename_subobject(handle, unreal.Text("AshProfessions"))
+    unreal.BlueprintEditorLibrary.compile_blueprint(player)
+    print(f"{TAG} BP_AshPlayerCharacter: Bauteil AshProfessions angehängt")
+
+# Rezept-Angaben: nur Rezepte, die es im Spiel gibt (Start, Beruf, Fund)
+rows = [r for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_recipe_info.csv", encoding="utf-8")) if r["Unlock"] in ("Start", "Beruf", "Fund")]
+lists = [r["List"].split("/") for r in rows]
+values = {
+    "RecipeNames": [r["Row"] for r in rows],
+    "RecipeProfession": [r["Profession"] or "None" for r in rows],
+    "RecipeLevel": [int(r["ProfessionLevel"]) for r in rows],
+    "RecipeXP": [float(r["ProfessionXP"]) for r in rows],
+    "RecipeUnlock": [r["Unlock"] for r in rows],
+    "RecipeList1": [l[0] for l in lists],
+    "RecipeList2": [l[1] if len(l) > 1 else "None" for l in lists],
+    "ProfessionNames": PROFESSIONS,
+    "LevelThresholds": THRESHOLDS,
+}
+cdo = unreal.get_default_object(comp_bp.generated_class())
+try:
+    for k, v in values.items():
+        cdo.set_editor_property(k, v)
+    tags = []
+    for p in PROFESSIONS:
+        t = unreal.GameplayTag()
+        t.import_text(f'(TagName="Ash.Profession.{p}")')
+        if str(t.get_editor_property("tag_name")) != f"Ash.Profession.{p}":
+            raise RuntimeError(f"Kennzeichen Ash.Profession.{p} fehlt (Editor neu starten)")
+        tags.append(t)
+    cdo.set_editor_property("ProfessionTags", tags)
+    unreal.BlueprintEditorLibrary.compile_blueprint(comp_bp)
+    cdo = unreal.get_default_object(comp_bp.generated_class())
+    print(f"{TAG} AC_AshProfessions: {len(cdo.get_editor_property('RecipeNames'))} Rezepte, Berufe {[str(x) for x in cdo.get_editor_property('ProfessionNames')]}, "
+          f"Kennzeichen {[str(t.get_editor_property('tag_name')) for t in cdo.get_editor_property('ProfessionTags')]}, Schwellen {list(cdo.get_editor_property('LevelThresholds'))}")
+except Exception as e:
+    print(f"{TAG} AC_AshProfessions: Standardwerte noch nicht (vollständig) gesetzt:", e)
+saved = []
+for bp in (comp_bp, player):
+    bp.modify()
+    saved.append((bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+print(f"{TAG} gespeichert: {saved}")
