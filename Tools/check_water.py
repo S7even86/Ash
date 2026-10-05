@@ -7,6 +7,7 @@
 #   krug     – E halten füllt genau einen leeren Krug; Trinken aus dem Wasserkrug gibt den leeren Krug zurück
 #   naesse   – Waten macht bis 50 % nass, Schwimmen 100 %, danach trocknet es (100 % in 6 min; am Feuer in 1 min)
 #   kaelte   – im 3-Grad-Wasser fällt die Körpertemperatur schneller und tiefer als an der Luft; nass = Kleidung wärmt halb
+#   sprung – Sprung aus 4 m: Kopf taucht höchstens 80 cm ein
 #   tod – tote Figur verliert die Nässe (Tod über ESRPG ChangeHealth; Wiedereinstieg ist Handtest)
 #   ausdauer – Schwimmen kostet 2 Ausdauer je Sekunde ohne Erholung; bei leerer Ausdauer geht auch an der Oberfläche Luft
 #              verloren; an Land erholen sich Ausdauer und Luft wieder
@@ -99,14 +100,19 @@ def becken_dive():
     # ShouldDive ist von außen nicht setzbar). Darum hält die Prüfung sie 6 s lang in jedem Bild 1,8 m unter dem Spiegel.
     st["hold"] = (st["t"] + 6.0, -180.0)
     put(host(), 0.0, -180.0)
+    st["m"]["dive_t"] = unreal.GameplayStatics.get_time_seconds(worlds()[0])
 
 
 def becken_o2():
     ch = host()
     o2 = ch.get_editor_property("Oxygen")
     print(f"{TAG} Luft nach 6 s Tauchen: {st['m']['o2']:.1f} -> {o2:.1f} (Modus {mode(ch)[-12:]})")
-    if not o2 < st["m"]["o2"] - 8.0:      # ESRPG: 2,5 je Sekunde -> rund 15 in 6 s
-        err(f"Luft sinkt beim Tauchen nicht ({st['m']['o2']:.1f} -> {o2:.1f})")
+    lost = st["m"]["o2"] - o2             # 45 s Luft (Entscheidung 04.10.) = 2,22 je Sekunde, in Spielzeit gemessen
+    dt = unreal.GameplayStatics.get_time_seconds(worlds()[0]) - st["m"]["dive_t"]
+    rate = ch.get_editor_property("OxygenConsumption")
+    print(f"{TAG} Tauchzeit {dt:.1f} s Spielzeit, Verbrauch laut Figur {rate:.3f} je Sekunde, gemessen {lost / max(dt, 0.1):.3f}")
+    if abs(rate - 100.0 / 45.0) > 0.01 or abs(lost - dt * 100.0 / 45.0) > 1.5:
+        err(f"Luft beim Tauchen: -{lost:.1f} in {dt:.1f} s (Verbrauch {rate:.2f}), erwartet -{dt * 100.0 / 45.0:.1f} (45 s Luft = 2,22 je Sekunde)")
 
 
 def becken_up():
@@ -117,8 +123,63 @@ def becken_up():
     print(f"{TAG} 3 s nach dem Auftauchen: Luft {o2:.1f}, Kopf {head:+.0f} cm zum Spiegel")
     if o2 < 99.0:
         err(f"Luft füllt sich an der Oberfläche nicht auf ({o2:.1f})")
-    if head < 0.0:
-        err(f"Figur bleibt mit dem Kopf unter Wasser ({head:+.0f} cm)")
+    hs = st["m"].get("heads", [])
+    st["m"]["heads_on"] = False
+    mean = sum(hs) / max(len(hs), 1)
+    print(f"{TAG} Schwimmlage über 2 s ({len(hs)} Messungen): Kopf im Mittel {mean:+.0f} cm, {min(hs, default=0):+.0f} bis {max(hs, default=0):+.0f} cm")
+    # 05.10.: 20 cm tiefer als ESRPG (vorher im Mittel +32 cm); die Figur wippt um etwa 10 cm
+    if len(hs) < 20 or not 2.0 <= mean <= 22.0:
+        err(f"Schwimmlage: Kopf im Mittel {mean:+.0f} cm zum Spiegel, erwartet +2 bis +22 cm")
+
+
+# ---------------------------------------------------------------- Sprung ins Wasser (Testbecken)
+def sprung_start():
+    put(host(), 0.0, 150.0)
+
+
+def sprung_drop():
+    # aus 4 m Höhe fallen lassen (rund 9 m/s beim Auftreffen), dann je Bild die tiefste Lage des Kopfes merken
+    put(host(), 0.0, 400.0)
+    st["m"]["sprung"] = {"until": st["t"] + 4.0, "min": 9999.0, "vz": 0.0}
+
+
+def sprung_run():
+    sp = st["m"].get("sprung")
+    if not sp or st["t"] > sp["until"]:
+        return
+    ch = host()
+    head = part(ch, "BreathPoint").get_world_location().z - basin_center().z
+    sp["min"] = min(sp["min"], head)
+    sp["vz"] = min(sp["vz"], ch.get_velocity().z)
+    sp.setdefault("log", []).append((round(st["t"] - sp["until"] + 4.0, 2), round(head), round(ch.get_velocity().z), mode(ch)[-4:-1]))
+
+
+def sprung_eval():
+    sp = st["m"]["sprung"]
+    ch = host()
+    head = part(ch, "BreathPoint").get_world_location().z - basin_center().z
+    print(f"{TAG} Sprung aus 4 m: schnellstes Fallen {sp['vz']:.0f} cm/s, Kopf am tiefsten {sp['min']:+.0f} cm zum Spiegel, 4 s später {head:+.0f} cm ({mode(ch)[-12:]})")
+    wc = wcomp(ch)
+    print(f"{TAG} Sprung, Bauteil: Tick an {wc.is_component_tick_enabled()}, bWasSwimmingLocal {wc.get_editor_property('bWasSwimmingLocal')}, EntryMaxSinkSpeed {wc.get_editor_property('EntryMaxSinkSpeed')}")
+    log = sp.get("log", [])
+    first = next((i for i, x in enumerate(log) if "4" in x[3]), len(log))
+    print(f"{TAG} Sprung, Verlauf um das Eintauchen (Zeit s, Kopf cm, Tempo cm/s, Modus): {log[max(first - 3, 0):first + 14]}")
+    if sp["vz"] > -600.0:
+        err(f"Sprung: Figur fiel nur mit {sp['vz']:.0f} cm/s (Versuch ungültig)")
+    if sp["min"] < -80.0:
+        err(f"Sprung: Kopf taucht {-sp['min']:.0f} cm tief ein, erwartet höchstens 80 cm")
+    if sp["min"] > -5.0:
+        err(f"Sprung: Kopf taucht gar nicht unter ({sp['min']:+.0f} cm) – zu hart gebremst")
+
+
+def becken_heads():
+    st["m"]["heads"] = []
+    st["m"]["heads_on"] = True
+
+
+def heads_run():
+    if st["m"].get("heads_on"):
+        st["m"]["heads"].append(part(host(), "BreathPoint").get_world_location().z - basin_center().z)
 
 
 def becken_out():
@@ -884,7 +945,8 @@ PARTS = {
     "tal_ufer": [(14.0, tal_goto), (22.0, ufer_begin(0)), (38.0, ufer_begin(1)), (54.0, ufer_begin(2)), (70.0, ufer_eval), (71.0, None)],
     "tal_koop": [(14.0, tal_goto), (22.0, koop_put), (28.0, koop_eval), (29.0, None)],
     "diag": [(12.0, becken_start), (15.0, diag), (16.0, diag_down), (17.0, diag), (18.0, diag), (19.0, diag_down), (20.0, diag), (21.0, diag), (22.0, None)],
-    "becken": [(12.0, becken_start), (15.0, becken_swim), (16.0, becken_dive), (22.0, becken_o2), (25.0, becken_up), (26.0, becken_out), (29.0, becken_land), (30.0, None)],
+    "sprung": [(12.0, sprung_start), (15.0, sprung_drop), (19.5, sprung_eval), (20.0, None)],
+    "becken": [(12.0, becken_start), (15.0, becken_swim), (16.0, becken_dive), (22.0, becken_o2), (23.0, becken_heads), (25.0, becken_up), (26.0, becken_out), (29.0, becken_land), (30.0, None)],
 }
 if PART not in PARTS:
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART} (bekannt: {sorted(PARTS)})")
@@ -931,6 +993,8 @@ def tick(dt):
         try:
             naht_run()
             ufer_run()
+            sprung_run()
+            heads_run()
         except Exception as e:
             err(f"Ausnahme im Lauf: {e}")
             st["m"]["naht"] = st["m"]["ufer"] = None

@@ -10,6 +10,7 @@ MAP = "/Game/Ash/Dev/Maps/L_AshTests"
 M = 100.0
 SIZE, DEPTH_ABOVE, DEPTH_BELOW = 12.0, 3.0, 1.0     # m: Kantenlänge, Wasserspiegel über Boden, Volume unter Boden
 SHALLOW_W, SHALLOW_DEPTH = 4.0, 0.5                 # m: Breite der Flachzone (an der -X-Kante), Wassertiefe dort
+SWIM_SINK = 20.0                                    # cm: Schwimm-Volume endet so weit unter dem Spiegel (Figur liegt tiefer im Wasser)
 MARGIN = 8.0                                        # m Abstand zu anderen Objekten (Übungspuppen, P6)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -99,7 +100,7 @@ def spawn(label, cls_or_obj, loc, rot=unreal.Rotator()):
 
 # Schwimm-Volume (Standard-Pinsel 200 cm)
 height = (DEPTH_ABOVE + DEPTH_BELOW) * M
-vol = spawn("AshWater_Test_PV", unreal.PhysicsVolume, unreal.Vector(cx, cy, surface - height / 2))
+vol = spawn("AshWater_Test_PV", unreal.PhysicsVolume, unreal.Vector(cx, cy, surface - SWIM_SINK - height / 2))
 vol.set_actor_scale3d(unreal.Vector(SIZE * M / 200, SIZE * M / 200, height / 200))
 names = [n for n in dir(vol) if "water" in n.lower()]
 print(f"{TAG} PhysicsVolume-Eigenschaften mit 'water': {names}")
@@ -140,6 +141,6 @@ po, pe = plane.get_actor_bounds(False)
 print(f"{TAG} Volume: {ve.x * 2 / M:.1f} x {ve.y * 2 / M:.1f} x {ve.z * 2 / M:.1f} m, Oberkante {(vo.z + ve.z):.0f} cm (Spiegel {surface:.0f}), "
       f"water_volume={vol.get_editor_property('water_volume')}, spatially_loaded={vol.get_editor_property('is_spatially_loaded')}")
 print(f"{TAG} Fläche: {pe.x * 2 / M:.1f} x {pe.y * 2 / M:.1f} m auf z {po.z:.0f} cm, Klasse {plane.get_class().get_name()}")
-ok = abs(ve.x * 2 - SIZE * M) < 5 and abs(ve.z * 2 - height) < 5 and abs(vo.z + ve.z - surface) < 2 and vol.get_editor_property("water_volume")
+ok = abs(ve.x * 2 - SIZE * M) < 5 and abs(ve.z * 2 - height) < 5 and abs(vo.z + ve.z - (surface - SWIM_SINK)) < 2 and vol.get_editor_property("water_volume")
 les.save_current_level()
 print(f"{TAG} {'PASSED' if ok else 'FAILED'} Becken gesetzt und gespeichert")

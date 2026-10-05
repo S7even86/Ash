@@ -6,6 +6,9 @@ Aufruf: ue_remote.py "G:/Game/Tools/check_water_volumes.py [Karte] [von_m bis_m]
 import sys
 import unreal
 
+# Das Physics Volume endet 20 cm unter dem Spiegel (Schwimmlage, 05.10.); vorher gebaute Gewässer enden am Spiegel.
+SINKS = (0.0, 20.0)
+
 TAG = "ASH-WATERVOL"
 MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshTests"
 RANGE = (float(sys.argv[2]) * 100.0, float(sys.argv[3]) * 100.0) if len(sys.argv) > 3 else None
@@ -40,8 +43,8 @@ for b in bps:
     if abs(bo.x - po.x) > 30.0 or abs(bo.y - po.y) > 30.0 or abs(be.x - pe.x) > 30.0 or abs(be.y - pe.y) > 30.0:
         err(f"{label}: Blueprint und Volume liegen auseinander (Mitte {abs(bo.x - po.x):.0f}/{abs(bo.y - po.y):.0f} cm, "
             f"Größe {abs(be.x - pe.x) * 2:.0f}/{abs(be.y - pe.y) * 2:.0f} cm)")
-    if b.get_actor_rotation().pitch == 0.0 and abs(b.get_actor_location().z - top) > 5.0:
-        err(f"{label}: Fläche {b.get_actor_location().z - top:+.0f} cm zur Oberkante des Volumes")
+    if b.get_actor_rotation().pitch == 0.0 and min(abs(b.get_actor_location().z - top - k) for k in SINKS) > 5.0:
+        err(f"{label}: Fläche {b.get_actor_location().z - top:+.0f} cm zur Oberkante des Volumes (erlaubt {SINKS})")
 for rest in sorted(pvs):
     err(f"{rest}: Physics Volume ohne Blueprint")
 # Teich: das Wasser-Blueprint liegt auf der Höhe der sichtbaren Teichfläche (Ash_Teich, Actor-Höhe = Fläche)
@@ -130,7 +133,7 @@ if river_pvs and river is not None:
                 err(f"Lücke bei {s / 100:.0f} m der Flusslinie")
         else:
             top = max(top_z_at(pv, p) for pv in hits)
-            if abs(top - p.z) > 2.0:
+            if min(abs(top + k - p.z) for k in SINKS) > 2.0:
                 tops += 1
                 if tops <= 8:
                     err(f"Oberkante {top - p.z:+.1f} cm zum Wasserspiegel bei {s / 100:.0f} m")

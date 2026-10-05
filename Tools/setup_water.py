@@ -25,6 +25,7 @@ COMPONENTS = [
 # Bauteile, die es nicht mehr geben soll: (Blueprint, Name). WaterBox (04.10.): unnötig – „im Wasser“ erkennt AC_AshWater
 # über einen Strahl auf die Wasserfläche (Kanal WaterTrace), die Fläche allein trägt Luft/Platscher (ESRPG CheckSwimming).
 REMOVE_COMPONENTS = [(f"{FOLDER}/BP_AshWaterVolume", "WaterBox")]
+DIVE_AIR_SECONDS = 45.0        # Luft beim Tauchen (Entscheidung 04.10.); ESRPG-Standard wären 40 s (2,5 je Sekunde von 100)
 # Standardwerte je Blueprint (greifen erst nach add_water.mjs)
 DEFAULTS = {
     "AC_AshWater": {"DrinkThirst": 25.0, "DrinkSeconds": 2.0, "FillSeconds": 2.0, "DrinkReach": 250.0, "HoldToFill": 0.5,
@@ -35,8 +36,10 @@ DEFAULTS = {
                     "DrySeconds": 360.0, "DrySecondsAtFire": 60.0, "DryFullHeat": 12.5, "WetHudFrom": 10.0,   # volle Feuerwärme = halbe Lagerfeuer-Stärke (ca. 3 m)
                     # Kälte: nass wärmt Kleidung bis zur Hälfte; Wasser Frühling/Sommer/Herbst/Winter °C; Angleichen 3-fach
                     "WetInsulationLoss": 0.5, "WaterTemps": [9.0, 16.0, 9.0, 3.0], "WaterExchangeFactor": 3.0,
-                    # Schwimmen: 2 Ausdauer je Sekunde, schnell 6 (davon 5 der ESRPG-Sprintverbrauch); leer (<= 0,5) -> Luft -2,5 je Sekunde
-                    "SwimStaminaPerSecond": 2.0, "FastSwimStaminaPerSecond": 6.0, "ExhaustedBelow": 0.5, "ExhaustedOxygenLoss": 2.5},
+                    # Schwimmen: 2 Ausdauer je Sekunde, schnell 6 (davon 5 der ESRPG-Sprintverbrauch); leer (<= 0,5) -> Luft sinkt wie beim Tauchen
+                    "SwimStaminaPerSecond": 2.0, "FastSwimStaminaPerSecond": 6.0, "ExhaustedBelow": 0.5, "ExhaustedOxygenLoss": 100.0 / DIVE_AIR_SECONDS,
+                    # Sprung ins Wasser: beim Eintauchen höchstens so schnell sinken (cm/s)
+                    "EntryMaxSinkSpeed": 150.0},
     "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0},
 }
 
@@ -129,6 +132,10 @@ for folder, name, parent in ASSETS:
     saved.append((name, eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 # Spielfigur: add_water.mjs schreibt dort die Überschreibung ItemUsed_Server (leerer Krug zurück)
 bp = unreal.load_asset(PLAYER)
+cdo = unreal.get_default_object(bp.generated_class())
+cdo.set_editor_property("OxygenConsumption", 100.0 / DIVE_AIR_SECONDS)      # Luft reicht DIVE_AIR_SECONDS
+unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+print(f"{TAG} Spielfigur: Luftverbrauch {unreal.get_default_object(bp.generated_class()).get_editor_property('OxygenConsumption'):.3f} je Sekunde")
 bp.modify()
 saved.append(("BP_AshPlayerCharacter", eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 # Temperatur-Bauteil: add_water.mjs schreibt dort StepTemperature/GetFatigueText neu und legt GetWaterInfo/GetWetText an

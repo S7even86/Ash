@@ -292,7 +292,8 @@ async function ensureFn(bp, name, params) {
     ["WaterTemps", "float", { container: "ARRAY", category: "Ash|Tuning" }], ["WetHudFrom", "float", { category: "Ash|Tuning" }],
     ["bExhaustedSwim", "bool"], ["bWasSwimming", "bool"], ["SavedOxygenRegeneration", "float"], ["SavedEnergyRestoration", "float"],
     ["SwimStaminaPerSecond", "float", { category: "Ash|Tuning" }], ["FastSwimStaminaPerSecond", "float", { category: "Ash|Tuning" }],
-    ["ExhaustedBelow", "float", { category: "Ash|Tuning" }], ["ExhaustedOxygenLoss", "float", { category: "Ash|Tuning" }]]);
+    ["ExhaustedBelow", "float", { category: "Ash|Tuning" }], ["ExhaustedOxygenLoss", "float", { category: "Ash|Tuning" }],
+    ["bWasSwimmingLocal", "bool"], ["bEnterWater", "bool"], ["EntryMaxSinkSpeed", "float", { category: "Ash|Tuning" }]]);
   await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 120)));
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const V = n => `(Variables|Default|Get${n})`;
@@ -425,12 +426,30 @@ async function ensureFn(bp, name, params) {
     (else
       (return ""))))`);
 
+  await writeFn(ACWATER, "EntryBrake", [], `(fn EntryBrake ()
+  ; jedes Bild, auf dem Server und beim steuernden Spieler (beide rechnen die Bewegung): im Moment des Wechsels ins Schwimmen
+  ; die Fallgeschwindigkeit auf EntryMaxSinkSpeed kappen – sonst taucht die Figur nach einem Sprung über einen Meter ein.
+  (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
+    (:then
+      (bind cm (Class|Character|GetCharacterMovement :self ch))
+      (bind swim (Movement|IsSwimming :self cm))
+      ; erst merken, dann den Zustand fortschreiben (reine Knoten rechnen bei jeder Abfrage neu)
+      (Variables|Default|SetEnterWater (and swim (not ${V("WasSwimmingLocal")})))
+      (Variables|Default|SetWasSwimmingLocal swim)
+      (bind v (Class|MovementComponent|GetVelocity :self cm))
+      (if (and ${V("EnterWater")} (< (.z v) (* -1.0 ${T("EntryMaxSinkSpeed")})))
+        (Class|MovementComponent|SetVelocity :self cm :Velocity (Math|Vector|MakeVector :X (.x v) :Y (.y v) :Z (* -1.0 ${T("EntryMaxSinkSpeed")})))))
+    (:CastFailed)))`);
+
   {
     const graph = { refPath: `${ACWATER}:EventGraph` };
     for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
     await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (if (Networking|HasAuthority :self ${OWNER})
-    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))` });
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))
+
+(event EventTick (DeltaSeconds)
+  (CallFunction|EntryBrake))` });
   }
   await compile(ACWATER);
 }

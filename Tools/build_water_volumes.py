@@ -18,6 +18,7 @@ ARGS = [a for a in sys.argv[1:] if a != "--dry"]
 MAP = ARGS[0] if ARGS else "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 RANGE = (float(ARGS[1]) * 100.0, float(ARGS[2]) * 100.0) if len(ARGS) > 2 else None
 SEG, OVER, MAX_WIDTH, EXTRA_DEPTH = 2000.0, 300.0, 2000.0, 50.0     # cm
+SWIM_SINK = 20.0     # cm: Physics Volume endet so weit unter dem Spiegel -> Figur liegt beim Schwimmen tiefer im Wasser (05.10.)
 W = unreal.SplineCoordinateSpace.WORLD
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -76,7 +77,7 @@ def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder):
     """Physics Volume + Wasser-Blueprint + Unterwasser-PostProcess; mid = Mitte der Oberseite (Wasserspiegel)."""
     up = unreal.MathLibrary.get_up_vector(rot)
     scale = unreal.Vector(size_x / 200, size_y / 200, depth / 200)
-    pv = eas.spawn_actor_from_class(unreal.PhysicsVolume, mid - up * (depth / 2), rot)
+    pv = eas.spawn_actor_from_class(unreal.PhysicsVolume, mid - up * (SWIM_SINK + depth / 2), rot)
     pv.set_actor_scale3d(scale)
     pv.set_editor_property("water_volume", True)
     pv.set_editor_property("is_spatially_loaded", False)
