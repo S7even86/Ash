@@ -108,8 +108,8 @@ Die Gegenstände bleiben in den Tabellen. Schusswaffen und Sprengstoff (g29) ble
 - **Wasserbehälter mit Fassungsvermögen:** Leder-Trinkschlauch, Tonkrug, Glasflasche (der heutige Krug). Jeder Behälter hat
   Schlucke (ESRPG-„Ladungen“, wie die Gießkanne). Vorschlag: Trinkschlauch 3, Tonkrug 5, Glasflasche 8. Ein Schluck = heutige
   Wirkung eines Wasserkrugs. Füllen am Wasser, Brunnen und Wasserspeicher füllt ganz auf. Leer bleibt der Behälter im Inventar.
-- **Der Trinkschlauch verliert langsam Wasser:** Vorschlag 1 Schluck je 20 Minuten Spielzeit, solange er nicht voll in einer Truhe
-  liegt … (einfachste Regel: immer, egal wo). Eigene kleine Server-Uhr; ESRPG-Verfall kann nur ganze Gegenstände umwandeln.
+- **Der Trinkschlauch verliert langsam Wasser:** Vorschlag 1 Schluck je 20 Minuten Spielzeit. Einfachste Regel: immer, egal ob er
+  im Inventar oder in einer Truhe liegt (offene Frage 2). Eigene kleine Server-Uhr; ESRPG-Verfall kann nur ganze Gegenstände umwandeln.
 - **Tonkrug:** Lehm formen (Hand) und am Lagerfeuer brennen. **Glasflasche:** Stufe 3, sobald es Sand gibt.
 - **Strohdach:** Stroh aus Faser (Werkbank); Dach-Bauteile kosten Holz und Stroh statt Palmblätter.
 - **Knochenwaffen:** Zutaten auf `Ash_Bone` umgestellt.
