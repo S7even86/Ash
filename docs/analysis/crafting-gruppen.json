@@ -165,7 +165,7 @@
   "id": "g04",
   "titel": "Holzbau",
   "zeile": "Stufe 1 · Bauen · Beruf Holz und Bauhandwerk",
-  "vorschlag": "Alle Holz-Bauteile bleiben. Fundament, Wand, Decke, Tür- und Fensterrahmen, Zaun sind Start-Bauteile; Treppen, Schrägen und Dach kommen mit Berufsstufe 2. Das Dach braucht heute Palmblätter (gibt es nicht) – Vorschlag: Stroh aus Faser oder Schilf. Ob sich Bauteile sperren lassen, muss ich noch prüfen.",
+  "vorschlag": "Alle Holz-Bauteile bleiben. Fundament, Wand, Decke, Tür- und Fensterrahmen, Zaun sind Start-Bauteile; Treppen, Schrägen und Dach kommen mit Berufsstufe 2. Entschieden 05.10.: Das Dach wird ein Strohdach (Stroh aus Faser oder Schilf statt Palmblättern). Ob sich Bauteile sperren lassen, muss ich noch prüfen.",
   "rezepte": [
    {
     "name": "Modular_Foundation",
@@ -1012,8 +1012,8 @@
  {
   "id": "g20",
   "titel": "Teppiche und Bilder",
-  "zeile": "Werkbank · Vorschlag: nur als Funde",
-  "vorschlag": "7 Teppiche und 12 Bilder. Vorschlag: aus der normalen Liste nehmen und als Schmuck-Baupläne zum Finden verteilen – gibt Beute einen Reiz, ohne die Werkbank zu verstopfen. Ob die Motive der Bilder zur Welt passen, musst du dir ansehen.",
+  "zeile": "Werkbank · entschieden: nur als Funde",
+  "vorschlag": "7 Teppiche und 12 Bilder. Entschieden 05.10.: aus der normalen Liste nehmen und als Schmuck-Baupläne zum Finden verteilen – gibt Beute einen Reiz, ohne die Werkbank zu verstopfen. Ob die Motive der Bilder zur Welt passen, musst du dir ansehen.",
   "rezepte": [
    {
     "name": "Building_Decoration_Carpet_001",
@@ -1307,9 +1307,9 @@
  },
  {
   "id": "g24",
-  "titel": "Wasser, Glas und Krüge",
-  "zeile": "Stufe 1 bis 3 · Brunnen, Wasserspeicher, Ofen",
-  "vorschlag": "Krug am Brunnen und Wasserspeicher füllen bleibt (dazu jetzt Füllen am Fluss). Der Krug braucht Glas aus Sand – Sand gibt es nicht. Vorschlag: Tonkrug aus Lehm am Lagerfeuer als Stufe 1; Glas später. Wasserspeicher bleibt als Stufe 3.",
+  "titel": "Wasserbehälter: Trinkschlauch, Tonkrug, Glas",
+  "zeile": "Stufe 1 bis 3 · entschieden: drei Behälter nacheinander",
+  "vorschlag": "Entschieden 05.10.: erst der Leder-Trinkschlauch (Stufe 1, Beruf Leder und Schneidern), dann der Tonkrug aus Lehm (gebrannt am Lagerfeuer oder Ofen), dann Glas (braucht Sand und den Schmelzofen, Stufe 3). Alle drei lassen sich am Brunnen, Wasserspeicher und am Fluss füllen. Trinkschlauch und Tonkrug sind neue Gegenstände; der heutige Glaskrug wird zur dritten Stufe. Offen: ob die Behälter verschieden viel fassen (z. B. 2, 3, 5 Schlucke). Wasserspeicher bleibt als Stufe 3.",
   "rezepte": [
    {
     "name": "Well_WaterJar",
@@ -1440,8 +1440,8 @@
  {
   "id": "g27",
   "titel": "Knochenwaffen",
-  "zeile": "Hand · Vorschlag: auf unsere Knochen umstellen",
-  "vorschlag": "Knochenhammer und Knochen-Stangenwaffe brauchen Quest-Knochen. Vorschlag: auf unsere Knochen (liegen im Tal, haben heute keinen Zweck) umstellen und als Stufe-1-Waffen behalten.",
+  "zeile": "Stufe 1 · Hand · entschieden: auf unsere Knochen umstellen",
+  "vorschlag": "Knochenhammer und Knochen-Stangenwaffe brauchen heute Quest-Knochen. Entschieden 05.10.: auf unsere Knochen (liegen im Tal, hatten bisher keinen Zweck) umstellen und als Stufe-1-Waffen behalten.",
   "rezepte": [
    {
     "name": "Weapon_Bone_Hammer",

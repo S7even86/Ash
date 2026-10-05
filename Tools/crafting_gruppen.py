@@ -25,7 +25,7 @@ G = [
   ["Workbench_Cloth", "Ash_Recipe_Linen", "Workbench_Planks"]),
  ("g04", "Holzbau", "Stufe 1 · Bauen · Beruf Holz und Bauhandwerk",
   "Alle Holz-Bauteile bleiben. Fundament, Wand, Decke, Tür- und Fensterrahmen, Zaun sind Start-Bauteile; Treppen, Schrägen und Dach kommen mit Berufsstufe 2. "
-  "Das Dach braucht heute Palmblätter (gibt es nicht) – Vorschlag: Stroh aus Faser oder Schilf. Ob sich Bauteile sperren lassen, muss ich noch prüfen.",
+  "Entschieden 05.10.: Das Dach wird ein Strohdach (Stroh aus Faser oder Schilf statt Palmblättern). Ob sich Bauteile sperren lassen, muss ich noch prüfen.",
   ["Modular_Foundation", "Modular_Triangle_Foundation", "Modular_Ramp", "Modular_Ceiling", "Modular_Triangle_Ceiling", "Modular_Wall",
    "Modular_Doorframe", "Modular_Windowframe", "Modular_Fence", "Modular_Stairs", "Modular_Sloped_Wall_Left", "Modular_Sloped_Wall_Right",
    "Modular_Top_Triangle_Wall", "Modular_Roof", "Modular_Half_Roof"]),
@@ -87,8 +87,8 @@ G = [
   "Regal 001 braucht Glas, Übungspuppe braucht Palmblätter – Zutaten werden angepasst.",
   ["Building_Decoration_Table_*", "Building_Decoration_Stool_*", "Building_Decoration_Shelf_*", "Building_Decoration_Wall_Torch",
    "Building_Decoration_Standing_Torch", "Building_Decoration_Pot_*", "Building_Mannequin", "Workbench_Dummy"]),
- ("g20", "Teppiche und Bilder", "Werkbank · Vorschlag: nur als Funde",
-  "7 Teppiche und 12 Bilder. Vorschlag: aus der normalen Liste nehmen und als Schmuck-Baupläne zum Finden verteilen – gibt Beute einen Reiz, ohne die Werkbank zu verstopfen. "
+ ("g20", "Teppiche und Bilder", "Werkbank · entschieden: nur als Funde",
+  "7 Teppiche und 12 Bilder. Entschieden 05.10.: aus der normalen Liste nehmen und als Schmuck-Baupläne zum Finden verteilen – gibt Beute einen Reiz, ohne die Werkbank zu verstopfen. "
   "Ob die Motive der Bilder zur Welt passen, musst du dir ansehen.",
   ["Building_Decoration_Carpet_*", "Building_Decoration_Picture_*"]),
  ("g21", "Kochen am Feuer", "Stufe 1 · Lagerfeuer · von Anfang an",
@@ -103,9 +103,10 @@ G = [
   ["Mortar_ShreddedRedFlowers", "Millstone_ShreddedRedFlowers", "Mortar_ShreddedBlueFlowers", "Millstone_ShreddedBlueFlowers",
    "AlchemicalCauldron_RedDrink", "AlchemicalCauldron_BlueDrink", "AlchemicalCauldron_HerbalDrink", "AlchemicalCauldron_FHerbalDrink",
    "AlchemicalCauldron_DistilledEssence", "PressBarrel_HerbalBase", "Workbench_AlchemicalCauldron", "Workbench_Millstone", "Workbench_PressBarrel"]),
- ("g24", "Wasser, Glas und Krüge", "Stufe 1 bis 3 · Brunnen, Wasserspeicher, Ofen",
-  "Krug am Brunnen und Wasserspeicher füllen bleibt (dazu jetzt Füllen am Fluss). Der Krug braucht Glas aus Sand – Sand gibt es nicht. "
-  "Vorschlag: Tonkrug aus Lehm am Lagerfeuer als Stufe 1; Glas später. Wasserspeicher bleibt als Stufe 3.",
+ ("g24", "Wasserbehälter: Trinkschlauch, Tonkrug, Glas", "Stufe 1 bis 3 · entschieden: drei Behälter nacheinander",
+  "Entschieden 05.10.: erst der Leder-Trinkschlauch (Stufe 1, Beruf Leder und Schneidern), dann der Tonkrug aus Lehm (gebrannt am Lagerfeuer oder Ofen), dann Glas (braucht Sand und den Schmelzofen, Stufe 3). "
+  "Alle drei lassen sich am Brunnen, Wasserspeicher und am Fluss füllen. Trinkschlauch und Tonkrug sind neue Gegenstände; der heutige Glaskrug wird zur dritten Stufe. "
+  "Offen: ob die Behälter verschieden viel fassen (z. B. 2, 3, 5 Schlucke). Wasserspeicher bleibt als Stufe 3.",
   ["Well_WaterJar", "WaterStorage_WaterJar", "Building_WaterStorage", "Workbench_Jar", "Furnace_Glass"]),
  ("g25", "Landwirtschaft und Tiere", "Werkbank · eigener Beruf, später",
   "Beete, Hühner- und Schweinestall, Futtertröge, Schlammpfuhl, Kompost, Dünger, Maisschrot. "
@@ -115,8 +116,8 @@ G = [
  ("g26", "Reparatur-Kits", "Hand und Werkbank · offen",
   "Leichtes und großes Reparatur-Kit. Da die Werkbank künftig gegen Material repariert: Vorschlag, nur das leichte Kit als Notlösung für unterwegs zu behalten (Stufe 3, Schmieden) und das große zu streichen.",
   ["RepairKit_Light", "RepairKitAdvanced"]),
- ("g27", "Knochenwaffen", "Hand · Vorschlag: auf unsere Knochen umstellen",
-  "Knochenhammer und Knochen-Stangenwaffe brauchen Quest-Knochen. Vorschlag: auf unsere Knochen (liegen im Tal, haben heute keinen Zweck) umstellen und als Stufe-1-Waffen behalten.",
+ ("g27", "Knochenwaffen", "Stufe 1 · Hand · entschieden: auf unsere Knochen umstellen",
+  "Knochenhammer und Knochen-Stangenwaffe brauchen heute Quest-Knochen. Entschieden 05.10.: auf unsere Knochen (liegen im Tal, hatten bisher keinen Zweck) umstellen und als Stufe-1-Waffen behalten.",
   ["Weapon_Bone_Hammer", "Weapon_Bone_Polearm"]),
  ("g28", "Passt nicht zur Welt", "Vorschlag: raus",
   "Kühlschrank, Flüssigbrennstoff (3), Aquarium, Schwefel und Pulver (4), Pökelsalz (2), Seestern-Sachen (Splitter, Axt, Zauntor, Meertrank), kaputte Schaufel, Schaufelständer. Aus den Listen nehmen.",

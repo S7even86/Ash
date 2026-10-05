@@ -24,6 +24,10 @@ Grundlagen (alle unter `docs/analysis/`):
 | 9 | Reparatur | An der Werkbank gegen einen Teil der Herstell-Materialien, gleich in der ersten Ausbaustufe | mittel |
 | 10 | Berufs-Erfahrung an Stationen | Bekommt, wer den Auftrag gestartet hat – auch wenn er weg ist | mittel |
 | 11 | ESRPG-Erfahrung fürs Herstellen | Herstellen gibt nur noch Berufs-Erfahrung; das Charakter-Level bleibt vorerst für anderes bestehen | klein |
+| 12 | Schmuck (Teppiche, Bilder) | Nicht mehr in der Werkbank-Liste, nur als Schmuck-Baupläne zum Finden | klein |
+| 13 | Knochenwaffen | Auf unsere Knochen (`Ash_Bone`) umstellen, Stufe 1 | klein |
+| 14 | Dach | Strohdach (Stroh aus Faser oder Schilf) statt Palmblättern | klein; Modell des Dachs prüfen |
+| 15 | Wasserbehälter | Drei nacheinander: Leder-Trinkschlauch (Stufe 1) → Tonkrug aus Lehm → Glas (Stufe 3). Trinkschlauch und Tonkrug sind neue Gegenstände | mittel: zwei neue Gegenstände mit Modell, Füllen/Trinken auf alle drei erweitern (`AC_AshWater` kennt heute nur `Component_Jar` → `Usable_WaterJar`) |
 
 ## Belegte Fakten zu ESRPG, auf denen das aufbaut
 
