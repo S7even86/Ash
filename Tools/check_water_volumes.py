@@ -40,7 +40,16 @@ for b in bps:
     bo, be = b.get_actor_bounds(False)
     po, pe = pv.get_actor_bounds(False)
     top = po.z + pe.z
-    if abs(bo.x - po.x) > 30.0 or abs(bo.y - po.y) > 30.0 or abs(be.x - pe.x) > 30.0 or abs(be.y - pe.y) > 30.0:
+    pitch = abs(pv.get_actor_rotation().pitch)
+    if pitch > 5.0:
+        # stark geneigter Abschnitt (Stromschnelle, Brushify-Tal 05.10.): Welt-Bounds von flacher Fläche und dickem Quader
+        # unterscheiden sich um Tiefe * sin(Neigung) -> stattdessen: Fläche sitzt auf der Mitte der Volume-Oberseite (+ Absenkung)
+        up = unreal.MathLibrary.get_up_vector(pv.get_actor_rotation())
+        c = pv.get_actor_location() + up * (100.0 * pv.get_actor_scale3d().z)
+        off = min((b.get_actor_location() - (c + up * k)).length() for k in SINKS)
+        if off > 30.0:
+            err(f"{label}: Fläche liegt {off:.0f} cm neben der Mitte der Volume-Oberseite (geneigt {pitch:.0f} Grad)")
+    elif abs(bo.x - po.x) > 30.0 or abs(bo.y - po.y) > 30.0 or abs(be.x - pe.x) > 30.0 or abs(be.y - pe.y) > 30.0:
         err(f"{label}: Blueprint und Volume liegen auseinander (Mitte {abs(bo.x - po.x):.0f}/{abs(bo.y - po.y):.0f} cm, "
             f"Größe {abs(be.x - pe.x) * 2:.0f}/{abs(be.y - pe.y) * 2:.0f} cm)")
     if b.get_actor_rotation().pitch == 0.0 and min(abs(b.get_actor_location().z - top - k) for k in SINKS) > 5.0:
@@ -133,7 +142,10 @@ if river_pvs and river is not None:
                 err(f"Lücke bei {s / 100:.0f} m der Flusslinie")
         else:
             top = max(top_z_at(pv, p) for pv in hits)
-            if min(abs(top + k - p.z) for k in SINKS) > 2.0:
+            # an Stromschnellen (Gefälle > 15 % bzw. > 5 %, Brushify-Tal 05.10.) folgt ein gerader Quader dem gekrümmten Spiegel nur auf ~20 bzw. 8 cm
+            dz = sp.get_direction_at_distance_along_spline(s, unreal.SplineCoordinateSpace.WORLD).z
+            tol = 20.0 if abs(dz) > 0.15 else 8.0 if abs(dz) > 0.05 else 2.0
+            if min(abs(top + k - p.z) for k in SINKS) > tol:
                 tops += 1
                 if tops <= 8:
                     err(f"Oberkante {top - p.z:+.1f} cm zum Wasserspiegel bei {s / 100:.0f} m")
