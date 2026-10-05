@@ -180,6 +180,16 @@ Die Uferlinie sind die weißen Punkte (geschlossener Ring).
 **Wenn Wasser im Spiel als Wand neben dem Ufer steht:** Das Gelände hat eine Änderung nicht übernommen. Claude rechnet dann die
 Landschaft neu und speichert sie (Teil von `Tools/build_valley_water.py`).
 
+**Bett gräbt sich nach Punkt-Änderung nicht neu?** Das Water-Plugin rechnet nur neu, wenn sich am Fluss eine Eigenschaft ändert.
+Abhilfe: Details › Terrain › `Affects Landscape` einmal aus- und wieder einschalten.
+
+**Nur einen Abschnitt tiefer legen** (ohne Neubau, Seen bleiben wie sie sind): `Tools/lower_river_section.py <von_m> <bis_m> <Meter>`
+senkt die Fluss-Punkte in diesem Abschnitt (Meter entlang des Flusses), gräbt das Bett neu und speichert nur, was es geändert hat.
+Mit `0` Metern gräbt es nur neu. 05.10. nachts: 520–660 m um 1,2 m, 639 m um weitere 1,0 m (Damm-Hinweise).
+**Damm-Hinweis** der Prüfung `check_valley_river.py` = Land 6–15 m neben dem Ufer liegt tiefer als der Spiegel, der Fluss läuft
+dort wie auf einem Wall. Kein Fehler (keine Wasserwand), nur Optik; heute noch 4 Stellen mit 0,4–1,0 m bei 490–680 m und am
+Ostufer von See 1.
+
 **Vorgabe im Werkzeug:** `Tools/build_valley_water.py` baut Fluss und Seen komplett neu (Verlauf aus deinen Notes, Gefälle,
 Breite 12 → 20 m, Tiefe 1,4 → 2,4 m, Seen aus den Mulden im Gelände). Von Hand gezogene Punkte gehen dabei verloren –
 Änderungen am Verlauf besser per Notes beschreiben. Danach immer Schwimmbereiche (Abschnitt 9) und Kartenbild (Abschnitt 11)
@@ -187,12 +197,14 @@ neu bauen lassen.
 
 ## 9. Schwimmen und Trinken im Tal
 
-Unsichtbare Bereiche `AshWater_Fluss_###` (248 Stück, an Kurven und Stromschnellen kürzer) und `AshWater_See_<See>_##`
+Unsichtbare Bereiche `AshWater_Fluss_###` (382 Stück, an Kurven und Stromschnellen kürzer, bis 1 m) und `AshWater_See_<See>_##`
 (10-m-Streifen) im Outliner › Ash/Wasser. Je Bereich: Fläche (Trinken, Unterwasser-Bild, Wassertyp) und `…_PV` (Schwimmen).
 
 - Unterwasser-Aussehen je Bereich wie in Abschnitt 1 (`UnderwaterTint` …). Flüsse haben Typ „Fluss“, Seen Typ „See“.
 - **Vorgabe im Werkzeug:** `Tools/build_water_volumes.py /Game/Ash/World/Maps/L_AshValley` setzt alle neu, sobald sich Fluss
   oder Seen ändern (sonst passen sie nicht mehr). Prüfungen: `check_water_volumes.py`, `check_valley_swim.py`.
+- **Speichern der Werkzeuge:** Claudes Werkzeuge speichern nur, was sie selbst geändert haben. Deine ungespeicherten Änderungen
+  bleiben offen – die speicherst du selbst (Strg+Umschalt+S).
 
 ## 10. Banditenlager
 
@@ -208,6 +220,17 @@ Der **Verwalter** `Ash_Banditenlager_Verwalter` (Ash/Banditenlager/Verwalter) st
 | `RespawnDays` | So viele Spieltage nach „alle tot“ ist das Lager wieder voll. | 5 |
 | `CampRadius` | Umkreis, in dem Banditen zum Lager zählen. | 12000 (passt sich beim Setzen an) |
 | `CheckInterval` | So oft (s) prüft das Lager. | 3 |
+
+**So verhält sich das Lager (Stand 05.10. nachts):**
+
+- Es zählen nur **lebende, gesteuerte** Spielfiguren. Stirbt ein Spieler im Lager, hält seine Leiche das Lager nicht wach.
+- Zum Lager gehören alle Banditen, die es selbst gesetzt hat – auch **Nachzügler**, die einem Spieler weit hinterherlaufen – und
+  alle im Umkreis `CampRadius`. Beim Schlafenlegen verschwinden alle, ihre Zahl wird gemerkt (`DormantAlive`).
+- **Nach dem Laden** eines Spielstands ist das Lager immer erst schlafend; gespeicherte Banditen werden mitgezählt. Kommt ein
+  Spieler, sind genau die Überlebenden da (keine doppelten).
+- Grenze: Zwei Lager müssen weiter als `CampRadius` auseinanderliegen, sonst zählt eines die Banditen des anderen mit.
+- Bekannt, noch offen: `ActivateRadius` wird von der Lagermitte gemessen; die Plätze im unteren Dorf liegen ~110 m davon weg.
+  Von dieser Seite erscheinen Banditen erst ~40 m vor dem Spieler. Größer stellen kostet Bildrate am Start (273 m entfernt).
 
 **Wo die Banditen stehen:** Ziel-Punkte (Target Point) `Bandit_Nah_1..7`, `Bandit_Bogen_1..4`, `Bandit_Anfuehrer` in den
 Unterordnern „Banditen“. Verschieben oder neue mit diesen Namensanfängen anlegen, dann Claude `Tools/place_bandit_camp.py`
@@ -263,3 +286,25 @@ Werkzeug: `Tools/prepare_valley_streaming.py`.
   (ganze Karte geladen), jede Spielwelt kommt dazu; dann lagert die Grafikkarte über 5 GB in den normalen Arbeitsspeicher aus.
   Abhilfe: vor dem Test mit 2 Spielern den Ladebereich entladen (Abschnitt 5, spart ~2,5 GB), Browser und andere Programme
   schließen, Streaming einschalten (Abschnitt 13). Mit 1 Spieler passt es (47 fps).
+- **Automatische Prüfungen des Tals** (Claude startet sie mit `Tools/run_check.sh`, Spielerzahl 1):
+
+  | Prüfung | Was |
+  |---|---|
+  | `check_valley_river.py` | Fluss/Seen: Wasser überall, Gefälle, keine Wasserwände (ohne Play) |
+  | `check_water_volumes.py`, `check_valley_swim.py` | Schwimm-/Trinkbereiche lückenlos, Schwimmen an 9 Stellen |
+  | `check_bandit_camp.py`, `check_valley_bandits_move.py` | Lager: Nähe, Schlafen, Nachzügler, Überlebende, 5-Tage-Regel; Banditen laufen zum Spieler |
+  | `check_valley_save.py` | Speichern/Laden: richtige Banditen-Zahl, Uhrzeit, nichts doppelt |
+  | `check_valley_respawn.py` | Tod im Fluss und im Lager: Wiedereinstieg am Start, Lager schläft danach |
+  | `check_valley_minimap.py`, `check_sun_path.py` | Kartenbild, Sonne geht im Osten auf |
+- **Wohin die Bildzeit geht (gemessen 05.10. nachts, 1 Spieler, Start, 13 Uhr, `Tools/profile_valley_frame.py` = Unreals
+  CSV-Profiler, Datei `Ash/Saved/Profiling/CSV/`):** Bild 18,5 ms (52 fps); Zeichen-Thread 18,5 ms (davon 9 ms Sichtbarkeit von
+  130.000 Objekt-Instanzen), Grafikkarte 15,9 ms, Spiellogik 12 ms (davon 5,4 ms Oberfläche – im Editor zählt dessen eigene
+  Oberfläche mit). Gegenproben (`brush_bench.py <Name> 13 <Befehl>`): halbe Auflösung 64 fps, ohne Hardware-Raytracing 53,
+  ohne virtuelle Schatten ~57, ohne Volumennebel 51 – keine einzelne Grafik-Einstellung ist der Bremsklotz.
+- **Größter Einzelposten war die ESRPG-Kartenkamera** (`BP_MapRenderActor` › `MapSceneCapture`, rendert jedes Bild für die
+  Minikarte). Seit 05.10. nachts zeichnet sie ohne Schatten/Lumen/Spiegelungen/Nachbearbeitung: 52 → 59 fps. Wieder einschalten:
+  Blueprint öffnen › Komponente `MapSceneCapture` › Details › Show Flags. Messen: `Tools/check_capture_cost.py`.
+- **Nächste Hebel:** Streaming (Abschnitt 13) und Fernmodelle (HLOD) senken die 130.000 Instanzen; im fertigen Spiel fällt die
+  Editor-Oberfläche weg.
+- **Absturz beim Play-Start (05.10. 22:44):** Der Editor hing 17 s beim Einrichten des Tons (Audiogerät „SteelSeries Sonar“) und
+  stürzte dann ab. Nach einem Absturz beim Neustart **Wiederherstellen** wählen, dann Strg+Umschalt+S.
