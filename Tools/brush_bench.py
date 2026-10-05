@@ -55,6 +55,19 @@ def place(i):
 
 
 def tick(dt):
+    # Fehler im Takt nie stehen lassen: ein hängender Callback beendet sonst jedes spätere Play (05.10.)
+    try:
+        _tick(dt)
+    except Exception as e:
+        unreal.unregister_slate_post_tick_callback(h)
+        for name, val in st.get("restore", []):
+            unreal.SystemLibrary.execute_console_command(None, f"{name} {val}")
+        print(f"{TAG} {NAME} FAILED Fehler {e!r}")
+        if les.is_in_play_in_editor():
+            les.editor_request_end_play()
+
+
+def _tick(dt):
     st["t"] += dt
     ph = st["phase"]
     if ph == "warm" and st["t"] > 6:
