@@ -650,12 +650,8 @@ def trinken_check():
     if abs(t - (st["m"]["t0"] + 25.0)) > 1.0:
         err(f"Trinken: Durst {st['m']['t0']:.1f} -> {t:.1f}, erwartet +25")
     st["m"]["t1"] = t
-    anim = ch.mesh.get_anim_instance()
-    playing = anim.is_any_montage_playing() if anim else False
     can = water_actor().call_method("CheckCanInteract_BPI", (pc_of(ch),))
-    print(f"{TAG} beim Trinken: Animation läuft {playing}, Hinweis watend sichtbar {can}")
-    if not playing:
-        err("Trinken: keine Trink-Animation (ESRPG-Zeile Use_Drink)")
+    print(f"{TAG} beim Trinken: Hinweis watend sichtbar {can}")
     if not can:
         err("watend fehlt der Trinken-Hinweis (CheckCanInteract_BPI falsch)")
     interact(ch, False)                              # sofort noch einmal: Sperre 2 s

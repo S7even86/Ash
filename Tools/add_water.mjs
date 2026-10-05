@@ -159,12 +159,9 @@ async function ensureFn(bp, name, params) {
     (Variables|Default|SetLastUseTime (Utilities|Time|GetGameTimeinSeconds))
     (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
       (:then
-        (State|ChangeThirst :self ch :Value ${T("DrinkThirst")} :Percent false)
-        ; Trink-Animation wie beim Benutzen eines Getränks (ESRPG-Zeile Use_Drink, für alle Mitspieler sichtbar)
-        (bind (found pd) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Animations_Player.DT_Animations_Player" :RowName "Use_Drink")))
-        (if found
-          (bind (m a) (Utilities|Struct|BreakSTRInteractionPlayData pd))
-          (Interactions|Base|TryPlayMontageOrAnimation :self ch :MontagePlayData m :AnimationPlayData a)))
+        (State|ChangeThirst :self ch :Value ${T("DrinkThirst")} :Percent false))
+      ; keine Animation: kommt mit dem Animations-Kapitel (05.10. kurz eingebaut und auf Wunsch wieder entfernt – die ESRPG-Zeile
+      ; Use_Drink aus DT_Animations_Player ist für das Jess-Skelett; für die MetaHuman-Figur gilt DT_AshAnimations_Player)
       (:CastFailed))))`);
 
   await writeFn(ACWATER, "FillJar", [WATERPARAM], `(fn FillJar (Water)
