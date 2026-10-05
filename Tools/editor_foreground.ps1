@@ -15,7 +15,7 @@ public class AshWin {
     [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
 }
 '@
-$p = Get-Process UnrealEditor -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+$p = Get-Process UnrealEditor -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -notlike "*AshLager*" } | Select-Object -First 1   # nie den Lager-Editor (05.10.)
 if (-not $p) { Write-Output "KEIN EDITOR-FENSTER"; exit 1 }
 $h = $p.MainWindowHandle
 if ([AshWin]::IsIconic($h)) { [AshWin]::ShowWindow($h, 3) | Out-Null }   # 3 = maximiert (9 würde das Fenster verkleinern)

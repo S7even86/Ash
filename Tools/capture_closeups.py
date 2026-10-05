@@ -8,7 +8,8 @@ import unreal
 names = sys.argv[1].split(",")
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-start = unreal.Vector(18600, 60700, 0)
+import os
+start = unreal.Vector(*[float(v) for v in os.environ.get("ASH_CLOSE_START", "18600,60700,0").split(",")])
 found = {}
 for ifa in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.InstancedFoliageActor):
     for c in ifa.get_components_by_class(unreal.InstancedStaticMeshComponent):
