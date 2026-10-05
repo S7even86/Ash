@@ -1,0 +1,1742 @@
+[
+ {
+  "id": "g01",
+  "titel": "Grundwerkzeug und erste Waffen",
+  "zeile": "Stufe 1 · Hand · Beruf Holz · von Anfang an",
+  "vorschlag": "Bleibt alles. Das sind die Start-Rezepte, die jeder sofort kann. Die Fackel und das Messer gehören dazu.",
+  "rezepte": [
+   {
+    "name": "Character_SharpStone",
+    "wo": "Character",
+    "ergebnis": "SharpStone",
+    "zutaten": "3 Stone"
+   },
+   {
+    "name": "Character_StoneHatchet",
+    "wo": "Character/Workbench",
+    "ergebnis": "StoneHatchet",
+    "zutaten": "5 Wood, 1 SharpStone, 1 Cloth"
+   },
+   {
+    "name": "Character_StonePickaxe",
+    "wo": "Character/Workbench",
+    "ergebnis": "StonePickaxe",
+    "zutaten": "5 Wood, 1 SharpStone, 1 Cloth"
+   },
+   {
+    "name": "Character_StoneShovel",
+    "wo": "Character/Workbench",
+    "ergebnis": "StoneShovel",
+    "zutaten": "5 Wood, 1 SharpStone, 1 Cloth"
+   },
+   {
+    "name": "Character_Mallet",
+    "wo": "Character/Workbench",
+    "ergebnis": "Mallet",
+    "zutaten": "3 Wood"
+   },
+   {
+    "name": "Weapon_Torch",
+    "wo": "Character/Workbench",
+    "ergebnis": "Torch",
+    "zutaten": "3 Wood, 1 Cloth"
+   },
+   {
+    "name": "Ash_Recipe_Knife",
+    "wo": "Character",
+    "ergebnis": "Ash_Knife",
+    "zutaten": "1 SharpStone, 2 Wood, 3 Fiber"
+   },
+   {
+    "name": "Character_WoodenClub",
+    "wo": "Character/Workbench",
+    "ergebnis": "Club_001",
+    "zutaten": "8 Wood"
+   },
+   {
+    "name": "Character_WoodenSpear",
+    "wo": "Character/Workbench",
+    "ergebnis": "WoodenSpear",
+    "zutaten": "8 Wood"
+   },
+   {
+    "name": "Equipment_BigClub",
+    "wo": "Character",
+    "ergebnis": "BigClub",
+    "zutaten": "16 Wood"
+   }
+  ]
+ },
+ {
+  "id": "g02",
+  "titel": "Erste Stationen und Lager",
+  "zeile": "Stufe 1 · Hand · von Anfang an",
+  "vorschlag": "Lagerfeuer, Werkbank, Mörser, Truhe, Bett, Tür, einfaches Schloss, Bauplan bleiben Start-Rezepte. Der Totem wird zur Flagge (schon beschlossen). Fenster braucht Bretter und wandert an die Werkbank.",
+  "rezepte": [
+   {
+    "name": "Character_Campfire",
+    "wo": "Character",
+    "ergebnis": "Campfire",
+    "zutaten": "4 Wood, 9 Stone"
+   },
+   {
+    "name": "Character_Workbench",
+    "wo": "Character",
+    "ergebnis": "Workbench",
+    "zutaten": "30 Wood"
+   },
+   {
+    "name": "Character_Mortar",
+    "wo": "Character",
+    "ergebnis": "Mortar",
+    "zutaten": "7 Stone, 5 Fiber, 10 Wood"
+   },
+   {
+    "name": "Character_Chest",
+    "wo": "Character/Workbench",
+    "ergebnis": "Chest",
+    "zutaten": "15 Wood"
+   },
+   {
+    "name": "Workbench_Bed",
+    "wo": "Character/Workbench",
+    "ergebnis": "Bed",
+    "zutaten": "12 Wood, 5 Cloth"
+   },
+   {
+    "name": "Character_Door",
+    "wo": "Character/Workbench",
+    "ergebnis": "Door",
+    "zutaten": "10 Wood"
+   },
+   {
+    "name": "Character_SimpleDoorLock",
+    "wo": "Character/Workbench",
+    "ergebnis": "Simpledoorlock",
+    "zutaten": "5 Wood, 10 Fiber"
+   },
+   {
+    "name": "Character_BuildingPlan",
+    "wo": "Character/Workbench",
+    "ergebnis": "BuildingPlan",
+    "zutaten": "15 Fiber"
+   },
+   {
+    "name": "Character_Totem",
+    "wo": "Character/Workbench",
+    "ergebnis": "Totem",
+    "zutaten": "10 Wood"
+   },
+   {
+    "name": "Character_Window",
+    "wo": "Character",
+    "ergebnis": "Window",
+    "zutaten": "4 Plank"
+   }
+  ]
+ },
+ {
+  "id": "g03",
+  "titel": "Faser, Stoff, Bretter",
+  "zeile": "Stufe 1 · Hand und Werkbank · von Anfang an",
+  "vorschlag": "Grundmaterial bleibt frei. Vorschlag: ESRPG-„Cloth“ (3 Faser) und unser Leinen (4 Faser) zu einem Stoff zusammenlegen – heute gibt es zwei fast gleiche.",
+  "rezepte": [
+   {
+    "name": "Workbench_Cloth",
+    "wo": "Character/Workbench",
+    "ergebnis": "Cloth",
+    "zutaten": "3 Fiber"
+   },
+   {
+    "name": "Ash_Recipe_Linen",
+    "wo": "Workbench",
+    "ergebnis": "Ash_Linen",
+    "zutaten": "4 Fiber"
+   },
+   {
+    "name": "Workbench_Planks",
+    "wo": "Workbench",
+    "ergebnis": "Plank",
+    "zutaten": "2 Wood"
+   }
+  ]
+ },
+ {
+  "id": "g04",
+  "titel": "Holzbau",
+  "zeile": "Stufe 1 · Bauen · Beruf Holz und Bauhandwerk",
+  "vorschlag": "Alle Holz-Bauteile bleiben. Fundament, Wand, Decke, Tür- und Fensterrahmen, Zaun sind Start-Bauteile; Treppen, Schrägen und Dach kommen mit Berufsstufe 2. Das Dach braucht heute Palmblätter (gibt es nicht) – Vorschlag: Stroh aus Faser oder Schilf. Ob sich Bauteile sperren lassen, muss ich noch prüfen.",
+  "rezepte": [
+   {
+    "name": "Modular_Foundation",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "8 Wood"
+   },
+   {
+    "name": "Modular_Triangle_Foundation",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Wood"
+   },
+   {
+    "name": "Modular_Ramp",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Wood"
+   },
+   {
+    "name": "Modular_Ceiling",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Wood"
+   },
+   {
+    "name": "Modular_Triangle_Ceiling",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "3 Wood"
+   },
+   {
+    "name": "Modular_Wall",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Wood"
+   },
+   {
+    "name": "Modular_Doorframe",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Wood"
+   },
+   {
+    "name": "Modular_Windowframe",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Wood"
+   },
+   {
+    "name": "Modular_Fence",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "2 Wood"
+   },
+   {
+    "name": "Modular_Stairs",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "6 Wood"
+   },
+   {
+    "name": "Modular_Sloped_Wall_Left",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Wood"
+   },
+   {
+    "name": "Modular_Sloped_Wall_Right",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Wood"
+   },
+   {
+    "name": "Modular_Top_Triangle_Wall",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "3 Wood"
+   },
+   {
+    "name": "Modular_Roof",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "5 Wood, 6 PalmLeaf"
+   },
+   {
+    "name": "Modular_Half_Roof",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "3 Wood, 4 PalmLeaf"
+   }
+  ]
+ },
+ {
+  "id": "g05",
+  "titel": "Palisaden und Zäune",
+  "zeile": "Stufe 1 · Werkbank · Beruf Holz und Bauhandwerk",
+  "vorschlag": "Bleiben. Einfacher Zaun von Anfang an, Palisade und Tor mit Berufsstufe 2. Das Tor mit Seesternen fällt weg.",
+  "rezepte": [
+   {
+    "name": "Building_SpikedWall",
+    "wo": "Workbench",
+    "ergebnis": "SpikedWall",
+    "zutaten": "6 Wood"
+   },
+   {
+    "name": "Building_SpikedWall_Fortified",
+    "wo": "Workbench",
+    "ergebnis": "SpikedWall_Fortified",
+    "zutaten": "10 Wood"
+   },
+   {
+    "name": "Building_SpikedWall_Gate",
+    "wo": "Workbench",
+    "ergebnis": "SpikedWall_Gate",
+    "zutaten": "12 Wood, 18 Cloth"
+   },
+   {
+    "name": "Building_Farming_Fence_Large_001",
+    "wo": "Workbench",
+    "ergebnis": "Farming_Fence_Large_001",
+    "zutaten": "2 Wood, 2 Plank"
+   },
+   {
+    "name": "Building_Farming_Fence_Large_002",
+    "wo": "Workbench",
+    "ergebnis": "Farming_Fence_Large_002",
+    "zutaten": "2 Wood, 2 Plank"
+   },
+   {
+    "name": "Building_Farming_Fence_Large_003",
+    "wo": "Workbench",
+    "ergebnis": "Farming_Fence_Large_003",
+    "zutaten": "2 Wood, 1 Plank"
+   },
+   {
+    "name": "Building_Farming_Fence_Short_001",
+    "wo": "Workbench",
+    "ergebnis": "Farming_Fence_Short_001",
+    "zutaten": "2 Wood, 2 Plank"
+   },
+   {
+    "name": "Building_Farming_Fence_Short_002",
+    "wo": "Workbench",
+    "ergebnis": "Farming_Fence_Short_002",
+    "zutaten": "2 Wood, 1 Plank"
+   },
+   {
+    "name": "Building_Farming_Fence_Gate_001",
+    "wo": "Workbench",
+    "ergebnis": "Farming_Fence_Gate_001",
+    "zutaten": "2 Plank, 1 IronIngot"
+   }
+  ]
+ },
+ {
+  "id": "g06",
+  "titel": "Steinbau",
+  "zeile": "Stufe 2 bis 3 · Bauen · Beruf Holz und Bauhandwerk",
+  "vorschlag": "Bleibt, wird aber eine höhere Stufe: Steinbau erst mit Berufsstufe 3 oder über ein gefundenes Baubuch. Später mit Mörtel (Stufe 4 der Leiter).",
+  "rezepte": [
+   {
+    "name": "Modular_Stone_Foundation",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "8 Stone"
+   },
+   {
+    "name": "Modular_Stone_Triangle_Foundation",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Stone"
+   },
+   {
+    "name": "Modular_Stone_Ramp",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Stone, 8 Plank"
+   },
+   {
+    "name": "Modular_Stone_Ceiling",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "3 Stone"
+   },
+   {
+    "name": "Modular_Stone_Triangle_Ceiling",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "3 Stone"
+   },
+   {
+    "name": "Modular_Stone_Wall",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Stone, 4 Plank"
+   },
+   {
+    "name": "Modular_Stone_Doorframe",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Stone, 4 Plank"
+   },
+   {
+    "name": "Modular_Stone_Windowframe",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Stone, 4 Plank"
+   },
+   {
+    "name": "Modular_Stone_Fence",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "2 Stone, 2 Plank"
+   },
+   {
+    "name": "Modular_Stone_Stairs",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "6 Stone, 9 Plank"
+   },
+   {
+    "name": "Modular_Stone_Sloped_Wall_Left",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Stone, 2 Plank"
+   },
+   {
+    "name": "Modular_Stone_Sloped_Wall_Right",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "4 Stone, 2 Plank"
+   },
+   {
+    "name": "Modular_Stone_Top_Triangle_Wall",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "3 Stone, 2 Plank"
+   },
+   {
+    "name": "Modular_Stone_Roof",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "8 Plank"
+   },
+   {
+    "name": "Modular_Stone_Half_Roof",
+    "wo": "–",
+    "ergebnis": "Baukosten",
+    "zutaten": "6 Plank"
+   }
+  ]
+ },
+ {
+  "id": "g07",
+  "titel": "Bogen, Armbrust, Munition",
+  "zeile": "Stufe 1 und 3 · Werkbank · Beruf Holz",
+  "vorschlag": "Bogen und Pfeile: Stufe 1, der Bogen als erstes Rezept zum Finden oder mit Berufsstufe 2. Armbrust und Bolzen brauchen Eisen: Stufe 3. Die Knochen-Armbrust fällt weg.",
+  "rezepte": [
+   {
+    "name": "Weapon_Bow",
+    "wo": "Character/Workbench",
+    "ergebnis": "Bow",
+    "zutaten": "6 Wood, 12 Cloth"
+   },
+   {
+    "name": "Ammo_Arrow",
+    "wo": "Character/Workbench",
+    "ergebnis": "5x Ammo_Arrow",
+    "zutaten": "1 Wood, 5 Flint"
+   },
+   {
+    "name": "Weapon_Crossbow",
+    "wo": "Workbench",
+    "ergebnis": "Crossbow",
+    "zutaten": "6 Plank, 3 IronIngot, 12 Cloth"
+   },
+   {
+    "name": "Ammo_Bolt",
+    "wo": "Workbench",
+    "ergebnis": "5x Ammo_Bolt",
+    "zutaten": "3 Wood, 1 IronIngot"
+   },
+   {
+    "name": "Weapon_Crossbow_002",
+    "wo": "Character/Workbench",
+    "ergebnis": "Crossbow_002",
+    "zutaten": "8 Quest_Bones, 3 Wood, 4 Cloth"
+   }
+  ]
+ },
+ {
+  "id": "g08",
+  "titel": "Kleidung aus Faser und Leinen",
+  "zeile": "Stufe 1 · Hand und Werkbank · Beruf Leder und Schneidern",
+  "vorschlag": "Seil-Schuhe, -Handschuhe, -Hose und unser Leinen-Satz bleiben, dazu der Holzhut. Seil-Sachen von Anfang an, Leinen mit Berufsstufe 2.",
+  "rezepte": [
+   {
+    "name": "Equipment_RopeShoes",
+    "wo": "Character",
+    "ergebnis": "RopeShoes",
+    "zutaten": "10 Fiber"
+   },
+   {
+    "name": "Equipment_RopeGloves",
+    "wo": "Character",
+    "ergebnis": "RopeGloves",
+    "zutaten": "8 Fiber"
+   },
+   {
+    "name": "Equipment_RopePants",
+    "wo": "Character",
+    "ergebnis": "RopePants",
+    "zutaten": "12 Fiber, 3 Cloth"
+   },
+   {
+    "name": "Equipment_WoodenHat",
+    "wo": "Character/Workbench",
+    "ergebnis": "WoodenHat",
+    "zutaten": "5 Wood"
+   },
+   {
+    "name": "Ash_Recipe_Linen_Body",
+    "wo": "Workbench",
+    "ergebnis": "Ash_Cloth_Linen_Body",
+    "zutaten": "6 Ash_Linen"
+   },
+   {
+    "name": "Ash_Recipe_Linen_Legs",
+    "wo": "Workbench",
+    "ergebnis": "Ash_Cloth_Linen_Legs",
+    "zutaten": "5 Ash_Linen"
+   }
+  ]
+ },
+ {
+  "id": "g09",
+  "titel": "ESRPG-Stoffkleidung",
+  "zeile": "Werkbank · Vorschlag: raus",
+  "vorschlag": "Hose, Kopf, Hände, Körper, Schuhe, Pantoffeln, blauer Hut aus ESRPG doppeln unsere Leinen-Kleidung und haben die Low-Poly-Optik. Vorschlag: aus den Listen nehmen. Falls du einzelne Teile behalten willst, schreib es dazu.",
+  "rezepte": [
+   {
+    "name": "Equipment_Pants",
+    "wo": "Workbench",
+    "ergebnis": "Pants",
+    "zutaten": "8 Cloth"
+   },
+   {
+    "name": "Equipment_Head",
+    "wo": "Workbench",
+    "ergebnis": "Head",
+    "zutaten": "6 Cloth"
+   },
+   {
+    "name": "Equipment_Hands",
+    "wo": "Workbench",
+    "ergebnis": "Hands",
+    "zutaten": "5 Cloth"
+   },
+   {
+    "name": "Equipment_Body",
+    "wo": "Workbench",
+    "ergebnis": "Body",
+    "zutaten": "25 Cloth"
+   },
+   {
+    "name": "Equipment_Feet",
+    "wo": "Workbench",
+    "ergebnis": "Feet",
+    "zutaten": "10 Cloth, 2 IronIngot"
+   },
+   {
+    "name": "Equipment_LeatherShoes",
+    "wo": "Workbench",
+    "ergebnis": "LeatherShoes",
+    "zutaten": "5 Cloth"
+   },
+   {
+    "name": "Equipment_Slippers",
+    "wo": "Workbench",
+    "ergebnis": "Slippers",
+    "zutaten": "3 Cloth"
+   },
+   {
+    "name": "Equipment_BlueHat",
+    "wo": "Workbench",
+    "ergebnis": "BlueHat",
+    "zutaten": "6 Cloth"
+   }
+  ]
+ },
+ {
+  "id": "g10",
+  "titel": "Wolle, Fell und Leder",
+  "zeile": "Stufe 2 · Werkbank und Lagerfeuer · Beruf Leder und Schneidern",
+  "vorschlag": "Unser Woll- und Leder-Satz, Gerben und die Schlafrolle bleiben und werden die zweite Stufe des Schneiderns. Voraussetzung: Wolle, Fell und Sehnen brauchen Quellen im Tal (Schafe oder Fund, Kadaver). Gerben am Lagerfeuer bekommt später ein Gerbgestell.",
+  "rezepte": [
+   {
+    "name": "Ash_Recipe_Wool_Body",
+    "wo": "Workbench",
+    "ergebnis": "Ash_Cloth_Wool_Body",
+    "zutaten": "6 Ash_Wool, 2 Ash_Linen"
+   },
+   {
+    "name": "Ash_Recipe_Wool_Legs",
+    "wo": "Workbench",
+    "ergebnis": "Ash_Cloth_Wool_Legs",
+    "zutaten": "5 Ash_Wool, 2 Ash_Linen"
+   },
+   {
+    "name": "Ash_Recipe_Leather_Body",
+    "wo": "Workbench",
+    "ergebnis": "Ash_Cloth_Leather_Body",
+    "zutaten": "6 Ash_Leather, 2 Ash_Sinew"
+   },
+   {
+    "name": "Ash_Recipe_Leather_Legs",
+    "wo": "Workbench",
+    "ergebnis": "Ash_Cloth_Leather_Legs",
+    "zutaten": "5 Ash_Leather, 2 Ash_Sinew"
+   },
+   {
+    "name": "Ash_Recipe_Leather",
+    "wo": "Campfire",
+    "ergebnis": "Ash_Leather",
+    "zutaten": "1 Ash_Fur, 1 Ash_Wood_Oak"
+   },
+   {
+    "name": "Ash_Recipe_Bedroll",
+    "wo": "Character",
+    "ergebnis": "Ash_Bedroll",
+    "zutaten": "2 Ash_Fur, 4 Ash_Linen"
+   }
+  ]
+ },
+ {
+  "id": "g11",
+  "titel": "ESRPG-Lederteile mit Eisen und Gold",
+  "zeile": "Werkbank · Vorschlag: raus",
+  "vorschlag": "Helle und dunkle Lederstiefel, -handschuhe, -hosen bestehen in ESRPG aus Stoff plus Eisen oder Gold. Vorschlag: raus; später als echte Lederrüstung der Stufe 2 bis 3 neu anlegen.",
+  "rezepte": [
+   {
+    "name": "Equipment_LightLeatherBoots",
+    "wo": "Workbench",
+    "ergebnis": "LightLeatherBoots",
+    "zutaten": "15 Cloth, 5 IronIngot"
+   },
+   {
+    "name": "Equipment_DarkLeatherBoots",
+    "wo": "Workbench",
+    "ergebnis": "DarkLeatherBoots",
+    "zutaten": "15 Cloth, 5 IronIngot, 1 GoldIngot"
+   },
+   {
+    "name": "Equipment_LightLeatherGloves",
+    "wo": "Workbench",
+    "ergebnis": "LightLeatherGloves",
+    "zutaten": "7 Cloth, 3 IronIngot"
+   },
+   {
+    "name": "Equipment_DarkLeatherGloves",
+    "wo": "Workbench",
+    "ergebnis": "DarkLeatherGloves",
+    "zutaten": "7 Cloth, 3 IronIngot, 1 GoldIngot"
+   },
+   {
+    "name": "Equipment_LightLeatherPants",
+    "wo": "Workbench",
+    "ergebnis": "LightLeatherPants",
+    "zutaten": "10 Cloth, 3 IronIngot"
+   },
+   {
+    "name": "Equipment_DarkLeatherPants",
+    "wo": "Workbench",
+    "ergebnis": "DarkLeatherPants",
+    "zutaten": "10 Cloth, 3 IronIngot, 1 GoldIngot"
+   }
+  ]
+ },
+ {
+  "id": "g12",
+  "titel": "Taschen und Rucksack",
+  "zeile": "Stufe 1 und 3 · Beruf Leder und Schneidern",
+  "vorschlag": "Die Tasche bleibt als Stufe 1 (Berufsstufe 2). Der große Rucksack braucht Eisen: Stufe 3, als Rezept zum Finden.",
+  "rezepte": [
+   {
+    "name": "Equipment_Backpack_Bag",
+    "wo": "Character/Workbench",
+    "ergebnis": "Backpack_Bag",
+    "zutaten": "30 Cloth, 8 Fiber"
+   },
+   {
+    "name": "Equipment_Backpack_Backpack",
+    "wo": "Character/Workbench",
+    "ergebnis": "Backpack_Backpack",
+    "zutaten": "36 Plank, 42 Cloth, 14 IronIngot"
+   }
+  ]
+ },
+ {
+  "id": "g13",
+  "titel": "Schmelzen und Metallteile",
+  "zeile": "Stufe 3 · Schmelzofen und Werkbank · Beruf Schmieden",
+  "vorschlag": "Schmelzofen, Eisenbarren, Schlüssel, Dietrich und Metallschloss werden die Grundstufe des Schmiedens. Der Ofen ist das erste Rezept, das man finden oder sich erarbeiten muss. Der Kolben (Piston) fällt weg, das Pressfass bekommt ein anderes Rezept.",
+  "rezepte": [
+   {
+    "name": "Character_Furnace",
+    "wo": "Character/Workbench",
+    "ergebnis": "Furnace",
+    "zutaten": "10 Stone, 5 Flint, 20 Wood, 30 Clay"
+   },
+   {
+    "name": "Furnace_IronIngot",
+    "wo": "Furnace",
+    "ergebnis": "IronIngot",
+    "zutaten": "2 IronOre"
+   },
+   {
+    "name": "Character_Key",
+    "wo": "Character/Workbench",
+    "ergebnis": "Key",
+    "zutaten": "1 IronIngot"
+   },
+   {
+    "name": "Workbench_LockPick",
+    "wo": "Workbench",
+    "ergebnis": "LockPick",
+    "zutaten": "1 IronIngot"
+   },
+   {
+    "name": "Workbench_MetalLock",
+    "wo": "Workbench",
+    "ergebnis": "Metallock",
+    "zutaten": "5 IronIngot"
+   },
+   {
+    "name": "Workbench_Piston",
+    "wo": "Workbench",
+    "ergebnis": "Piston",
+    "zutaten": "5 IronIngot"
+   }
+  ]
+ },
+ {
+  "id": "g14",
+  "titel": "Eisenwerkzeug",
+  "zeile": "Stufe 3 · Werkbank, später Schmiede · Beruf Schmieden",
+  "vorschlag": "Eisenbeil, Eisenhacke, Schaufel, Angel, Gießkanne bleiben: Schmieden Stufe 1 bis 2. Die beiden Reparatur-Kits: siehe eigene Gruppe.",
+  "rezepte": [
+   {
+    "name": "Workbench_MetalHatchet",
+    "wo": "Workbench",
+    "ergebnis": "MetalHatchet",
+    "zutaten": "5 Wood, 3 IronIngot"
+   },
+   {
+    "name": "Workbench_MetalPickaxe",
+    "wo": "Workbench",
+    "ergebnis": "MetalPickaxe",
+    "zutaten": "5 Wood, 3 IronIngot"
+   },
+   {
+    "name": "Workbench_Shovel",
+    "wo": "Workbench",
+    "ergebnis": "Shovel",
+    "zutaten": "5 Wood, 5 IronIngot"
+   },
+   {
+    "name": "Usable_FishingRod",
+    "wo": "Workbench",
+    "ergebnis": "FishingRod",
+    "zutaten": "1 Wood, 6 Cloth, 1 IronIngot"
+   },
+   {
+    "name": "Usable_WateringCan",
+    "wo": "Workbench",
+    "ergebnis": "WateringCan",
+    "zutaten": "4 IronIngot, 12 Cloth, 6 WaterJar"
+   }
+  ]
+ },
+ {
+  "id": "g15",
+  "titel": "Eisenwaffen",
+  "zeile": "Stufe 3 · Werkbank, später Schmiede · Beruf Schmieden",
+  "vorschlag": "Schwert, Eisenspeer, Axt, Hammer, Stangenwaffe, grobes Eisenschwert, Wurfklinge und Falle bleiben: Schmieden Stufe 2 bis 3, die besten nur mit Bauplan. Das „elegante Entermesser“ wird umbenannt (Säbel) oder fällt weg; der goldene Degen fällt weg.",
+  "rezepte": [
+   {
+    "name": "Workbench_Sword",
+    "wo": "Workbench",
+    "ergebnis": "Sword",
+    "zutaten": "3 Wood, 5 IronIngot"
+   },
+   {
+    "name": "Workbench_MetalSpear",
+    "wo": "Workbench",
+    "ergebnis": "MetalSpear",
+    "zutaten": "7 Wood, 10 IronIngot, 3 Cloth"
+   },
+   {
+    "name": "Weapon_Metal_Axe",
+    "wo": "Workbench",
+    "ergebnis": "Metal_Axe",
+    "zutaten": "5 Wood, 12 IronIngot, 4 Cloth"
+   },
+   {
+    "name": "Weapon_Metal_Hammer",
+    "wo": "Workbench",
+    "ergebnis": "Metal_Hammer",
+    "zutaten": "6 Wood, 14 IronIngot, 3 Cloth"
+   },
+   {
+    "name": "Weapon_Metal_Polearm",
+    "wo": "Workbench",
+    "ergebnis": "Metal_Polearm",
+    "zutaten": "5 Wood, 15 IronIngot, 4 Cloth"
+   },
+   {
+    "name": "Equipment_RoughIronSword",
+    "wo": "Workbench",
+    "ergebnis": "RoughIronSword",
+    "zutaten": "8 Cloth, 1 Wood, 15 IronIngot"
+   },
+   {
+    "name": "Equipment_ElegantCutlass",
+    "wo": "Workbench",
+    "ergebnis": "ElegantCutlass",
+    "zutaten": "12 Cloth, 1 Wood, 20 IronIngot"
+   },
+   {
+    "name": "Equipment_Rapier",
+    "wo": "Workbench",
+    "ergebnis": "Sword_002",
+    "zutaten": "1 Wood, 4 IronIngot, 3 GoldIngot"
+   },
+   {
+    "name": "Weapon_ThrowingBlade",
+    "wo": "Workbench",
+    "ergebnis": "ThrowingBlade",
+    "zutaten": "1 IronIngot, 2 Cloth"
+   },
+   {
+    "name": "Building_Trap",
+    "wo": "Workbench",
+    "ergebnis": "Trap",
+    "zutaten": "6 IronIngot"
+   }
+  ]
+ },
+ {
+  "id": "g16",
+  "titel": "Eisenrüstung",
+  "zeile": "Stufe 3 · Werkbank, später Schmiede · Beruf Schmieden",
+  "vorschlag": "Eisenjacke und Eisenhelm bleiben als erste Metallrüstung (Schmieden Stufe 3). Für eine ganze Rüstung fehlen Hose, Handschuhe, Stiefel – kommt in die Lückenliste.",
+  "rezepte": [
+   {
+    "name": "Equipment_MetalJacket",
+    "wo": "Workbench",
+    "ergebnis": "MetalJacket",
+    "zutaten": "25 Cloth, 10 IronIngot"
+   },
+   {
+    "name": "Equipment_MetalHat",
+    "wo": "Workbench",
+    "ergebnis": "MetalHat",
+    "zutaten": "1 Cloth, 6 IronIngot"
+   }
+  ]
+ },
+ {
+  "id": "g17",
+  "titel": "Gold-Sachen und Zauberhüte",
+  "zeile": "Vorschlag: raus",
+  "vorschlag": "Goldjacke, Goldhut, seltener Hut, zwei Zauberhüte, Goldbarren aus Goldplatten: passen nicht zur Welt. Aus den Listen nehmen.",
+  "rezepte": [
+   {
+    "name": "Equipment_GoldJacket",
+    "wo": "Workbench",
+    "ergebnis": "GoldJacket",
+    "zutaten": "35 Cloth, 5 IronIngot, 15 GoldIngot"
+   },
+   {
+    "name": "Equipment_GoldHat",
+    "wo": "Workbench",
+    "ergebnis": "GoldHat",
+    "zutaten": "1 Cloth, 6 GoldIngot"
+   },
+   {
+    "name": "Equipment_RareHat",
+    "wo": "Workbench",
+    "ergebnis": "RareHat",
+    "zutaten": "15 Cloth, 5 GoldIngot"
+   },
+   {
+    "name": "Equipment_MagicHat_1",
+    "wo": "Workbench",
+    "ergebnis": "MagicHat_1",
+    "zutaten": "12 Cloth"
+   },
+   {
+    "name": "Equipment_MagicHat_2",
+    "wo": "Workbench",
+    "ergebnis": "MagicHat_2",
+    "zutaten": "12 Cloth"
+   },
+   {
+    "name": "Furnace_GoldPlateIngot",
+    "wo": "Furnace",
+    "ergebnis": "GoldIngot",
+    "zutaten": "1 GoldPlate"
+   }
+  ]
+ },
+ {
+  "id": "g18",
+  "titel": "Truhen, Türen, Schlösser aus Eisen",
+  "zeile": "Stufe 3 · Werkbank · Beruf Holz und Bauhandwerk",
+  "vorschlag": "Große Lagertruhe, verstärkte Tür, Metall-Türschloss bleiben als Stufe 3 (brauchen Eisenteile vom Schmied – gut fürs Zusammenspiel im Koop).",
+  "rezepte": [
+   {
+    "name": "Workbench_StorageChest",
+    "wo": "Workbench",
+    "ergebnis": "StorageChest",
+    "zutaten": "15 Plank, 5 IronIngot, 1 Metallock"
+   },
+   {
+    "name": "Workbench_Reinforced_Door",
+    "wo": "Workbench",
+    "ergebnis": "Reinforced_Door",
+    "zutaten": "5 Plank, 4 IronIngot"
+   },
+   {
+    "name": "Workbench_MetalDoorLock",
+    "wo": "Workbench",
+    "ergebnis": "Metaldoorlock",
+    "zutaten": "5 Wood, 3 IronIngot"
+   }
+  ]
+ },
+ {
+  "id": "g19",
+  "titel": "Möbel und Einrichtung",
+  "zeile": "Stufe 1 bis 2 · Werkbank · Beruf Holz und Bauhandwerk",
+  "vorschlag": "Tische, Hocker, Regale, Wand- und Standfackel, Töpfe, Puppe und Übungspuppe bleiben. Einfache Stücke mit Berufsstufe 1 bis 2. Regal 001 braucht Glas, Übungspuppe braucht Palmblätter – Zutaten werden angepasst.",
+  "rezepte": [
+   {
+    "name": "Building_Decoration_Table_001",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Table_001",
+    "zutaten": "8 Plank"
+   },
+   {
+    "name": "Building_Decoration_Table_002",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Table_002",
+    "zutaten": "6 Plank"
+   },
+   {
+    "name": "Building_Decoration_Table_003",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Table_003",
+    "zutaten": "8 Plank, 6 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Table_004",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Table_004",
+    "zutaten": "12 Plank, 8 Cloth, 2 Ammo_Bolt"
+   },
+   {
+    "name": "Building_Decoration_Stool_001",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Stool_001",
+    "zutaten": "4 Plank"
+   },
+   {
+    "name": "Building_Decoration_Stool_002",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Stool_002",
+    "zutaten": "4 Plank, 5 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Stool_003",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Stool_003",
+    "zutaten": "4 Plank"
+   },
+   {
+    "name": "Building_Decoration_Shelf_001",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Shelf_001",
+    "zutaten": "2 Plank, 6 Glass"
+   },
+   {
+    "name": "Building_Decoration_Shelf_002",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Shelf_002",
+    "zutaten": "2 Plank, 16 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Wall_Torch",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Wall_Torch",
+    "zutaten": "6 Wood, 1 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Standing_Torch",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Standing_Torch",
+    "zutaten": "8 Wood, 1 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Pot_001",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Pot_001",
+    "zutaten": "4 Clay, 18 Fiber"
+   },
+   {
+    "name": "Building_Decoration_Pot_002",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Pot_002",
+    "zutaten": "4 Clay, 8 RedFlowers, 2 Plank"
+   },
+   {
+    "name": "Building_Decoration_Pot_003",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Pot_003",
+    "zutaten": "4 Clay, 8 BlueFlowers, 2 Plank"
+   },
+   {
+    "name": "Building_Mannequin",
+    "wo": "Workbench",
+    "ergebnis": "Mannequin",
+    "zutaten": "18 Wood, 4 IronIngot"
+   },
+   {
+    "name": "Workbench_Dummy",
+    "wo": "Workbench",
+    "ergebnis": "Dummy",
+    "zutaten": "10 Wood, 1 IronIngot, 10 Cloth, 8 PalmLeaf"
+   }
+  ]
+ },
+ {
+  "id": "g20",
+  "titel": "Teppiche und Bilder",
+  "zeile": "Werkbank · Vorschlag: nur als Funde",
+  "vorschlag": "7 Teppiche und 12 Bilder. Vorschlag: aus der normalen Liste nehmen und als Schmuck-Baupläne zum Finden verteilen – gibt Beute einen Reiz, ohne die Werkbank zu verstopfen. Ob die Motive der Bilder zur Welt passen, musst du dir ansehen.",
+  "rezepte": [
+   {
+    "name": "Building_Decoration_Carpet_001",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Carpet_001",
+    "zutaten": "12 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Carpet_002",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Carpet_002",
+    "zutaten": "12 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Carpet_003",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Carpet_003",
+    "zutaten": "12 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Carpet_004",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Carpet_004",
+    "zutaten": "12 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Carpet_005",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Carpet_005",
+    "zutaten": "10 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Carpet_006",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Carpet_006",
+    "zutaten": "10 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Carpet_007",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Carpet_007",
+    "zutaten": "5 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_001",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_001",
+    "zutaten": "4 Plank, 12 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_002",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_002",
+    "zutaten": "4 Plank, 12 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_003",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_003",
+    "zutaten": "4 Plank, 16 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_004",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_004",
+    "zutaten": "4 Plank, 16 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_005",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_005",
+    "zutaten": "4 Plank, 16 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_006",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_006",
+    "zutaten": "4 Plank, 16 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_007",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_007",
+    "zutaten": "4 Plank, 8 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_008",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_008",
+    "zutaten": "4 Plank, 8 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_009",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_009",
+    "zutaten": "4 Plank, 8 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_010",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_010",
+    "zutaten": "4 Plank, 18 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_011",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_011",
+    "zutaten": "4 Plank, 18 Cloth"
+   },
+   {
+    "name": "Building_Decoration_Picture_012",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Picture_012",
+    "zutaten": "4 Plank, 18 Cloth"
+   }
+  ]
+ },
+ {
+  "id": "g21",
+  "titel": "Kochen am Feuer",
+  "zeile": "Stufe 1 · Lagerfeuer · von Anfang an",
+  "vorschlag": "Fleisch und die vier Fische braten bleibt frei. Verbranntes Fleisch bleibt als Strafe fürs Vergessen. Krabbenfleisch fällt weg (es gibt keine Krabben).",
+  "rezepte": [
+   {
+    "name": "Campfire_CookedMeat",
+    "wo": "Campfire",
+    "ergebnis": "CookedMeat",
+    "zutaten": "1 RawMeat"
+   },
+   {
+    "name": "Campfire_BurnedMeat",
+    "wo": "Campfire",
+    "ergebnis": "BurnedMeat",
+    "zutaten": "1 CookedMeat"
+   },
+   {
+    "name": "Usable_CookedFish_1",
+    "wo": "Campfire",
+    "ergebnis": "CookedFish_1",
+    "zutaten": "1 Fish_1"
+   },
+   {
+    "name": "Usable_CookedFish_2",
+    "wo": "Campfire",
+    "ergebnis": "CookedFish_2",
+    "zutaten": "1 Fish_2"
+   },
+   {
+    "name": "Usable_CookedFish_3",
+    "wo": "Campfire",
+    "ergebnis": "CookedFish_3",
+    "zutaten": "1 Fish_3"
+   },
+   {
+    "name": "Usable_CookedFish_4",
+    "wo": "Campfire",
+    "ergebnis": "CookedFish_4",
+    "zutaten": "1 Fish_4"
+   },
+   {
+    "name": "Campfire_CookedCrabMeat",
+    "wo": "Campfire",
+    "ergebnis": "CookedCrabMeat",
+    "zutaten": "1 RawCrabMeat"
+   },
+   {
+    "name": "Campfire_BurnedCrabMeat",
+    "wo": "Campfire",
+    "ergebnis": "BurnedCrabMeat",
+    "zutaten": "1 CookedCrabMeat"
+   }
+  ]
+ },
+ {
+  "id": "g22",
+  "titel": "Heilung und Kräuter",
+  "zeile": "Stufe 1 · Hand und Mörser · von Anfang an",
+  "vorschlag": "Unsere Verbände und Kräutertränke bleiben Start-Rezepte. Sie werden später die Grundstufe der Heilkunde.",
+  "rezepte": [
+   {
+    "name": "Ash_Recipe_Bandage",
+    "wo": "Character",
+    "ergebnis": "2x Ash_Bandage",
+    "zutaten": "2 Ash_Linen, 1 Ash_Herb_Yarrow"
+   },
+   {
+    "name": "Ash_Recipe_MossBandage",
+    "wo": "Mortar",
+    "ergebnis": "Ash_Bandage",
+    "zutaten": "3 Ash_Herb_Moss, 1 Ash_Linen"
+   },
+   {
+    "name": "Ash_Recipe_HerbalDrink",
+    "wo": "Mortar",
+    "ergebnis": "HerbalDrink",
+    "zutaten": "2 Ash_Herb_Yarrow, 1 Ash_Herb_Nettle"
+   },
+   {
+    "name": "Ash_Recipe_NettleDrink",
+    "wo": "Mortar",
+    "ergebnis": "HerbalDrink",
+    "zutaten": "3 Ash_Herb_Nettle, 1 Ash_Berries"
+   }
+  ]
+ },
+ {
+  "id": "g23",
+  "titel": "ESRPG-Alchemie",
+  "zeile": "Mörser, Mühlstein, Kessel, Pressfass · Vorschlag: vorerst raus",
+  "vorschlag": "Rote und blaue Blumen zerreiben, rote/blaue Tränke, Essenzen, Kräuterbasis (braucht Palmblätter), Kessel, Mühlstein, Pressfass. Vorschlag: aus den Listen nehmen, bis der Beruf Alchemie gebaut wird – dann mit eigenen Zutaten neu ordnen.",
+  "rezepte": [
+   {
+    "name": "Mortar_ShreddedRedFlowers",
+    "wo": "Mortar",
+    "ergebnis": "ShreddedRedFlowers",
+    "zutaten": "2 RedFlowers"
+   },
+   {
+    "name": "Millstone_ShreddedRedFlowers",
+    "wo": "MillStone",
+    "ergebnis": "ShreddedRedFlowers",
+    "zutaten": "2 RedFlowers"
+   },
+   {
+    "name": "Mortar_ShreddedBlueFlowers",
+    "wo": "Mortar",
+    "ergebnis": "ShreddedBlueFlowers",
+    "zutaten": "2 BlueFlowers"
+   },
+   {
+    "name": "Millstone_ShreddedBlueFlowers",
+    "wo": "MillStone",
+    "ergebnis": "ShreddedBlueFlowers",
+    "zutaten": "2 BlueFlowers"
+   },
+   {
+    "name": "AlchemicalCauldron_RedDrink",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "RedDrink",
+    "zutaten": "10 ShreddedRedFlowers, 1 WaterJar"
+   },
+   {
+    "name": "AlchemicalCauldron_BlueDrink",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "BlueDrink",
+    "zutaten": "10 ShreddedBlueFlowers, 1 WaterJar"
+   },
+   {
+    "name": "AlchemicalCauldron_HerbalDrink",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "HerbalDrink",
+    "zutaten": "2 DistilledEssence"
+   },
+   {
+    "name": "AlchemicalCauldron_FHerbalDrink",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "FortifiedHerbalDrink",
+    "zutaten": "5 DistilledEssence"
+   },
+   {
+    "name": "AlchemicalCauldron_DistilledEssence",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "DistilledEssence",
+    "zutaten": "4 ShreddedBlueFlowers, 4 ShreddedRedFlowers, 1 HerbalBase"
+   },
+   {
+    "name": "PressBarrel_HerbalBase",
+    "wo": "PressBarrel",
+    "ergebnis": "HerbalBase",
+    "zutaten": "2 PalmLeaf, 4 Fiber"
+   },
+   {
+    "name": "Workbench_AlchemicalCauldron",
+    "wo": "Workbench",
+    "ergebnis": "AlchemicalCauldron",
+    "zutaten": "1 Campfire, 7 IronIngot, 10 WaterJar"
+   },
+   {
+    "name": "Workbench_Millstone",
+    "wo": "Workbench",
+    "ergebnis": "MillStone",
+    "zutaten": "25 Stone, 25 Fiber, 30 Wood"
+   },
+   {
+    "name": "Workbench_PressBarrel",
+    "wo": "Workbench",
+    "ergebnis": "PressBarrel",
+    "zutaten": "10 Plank, 5 IronIngot, 1 Piston"
+   }
+  ]
+ },
+ {
+  "id": "g24",
+  "titel": "Wasser, Glas und Krüge",
+  "zeile": "Stufe 1 bis 3 · Brunnen, Wasserspeicher, Ofen",
+  "vorschlag": "Krug am Brunnen und Wasserspeicher füllen bleibt (dazu jetzt Füllen am Fluss). Der Krug braucht Glas aus Sand – Sand gibt es nicht. Vorschlag: Tonkrug aus Lehm am Lagerfeuer als Stufe 1; Glas später. Wasserspeicher bleibt als Stufe 3.",
+  "rezepte": [
+   {
+    "name": "Well_WaterJar",
+    "wo": "Well",
+    "ergebnis": "WaterJar",
+    "zutaten": "1 Jar"
+   },
+   {
+    "name": "WaterStorage_WaterJar",
+    "wo": "WaterStorage",
+    "ergebnis": "WaterJar",
+    "zutaten": "1 Jar"
+   },
+   {
+    "name": "Building_WaterStorage",
+    "wo": "Workbench",
+    "ergebnis": "WaterStorage",
+    "zutaten": "8 Wood, 12 Stone, 4 IronIngot, 18 Cloth"
+   },
+   {
+    "name": "Workbench_Jar",
+    "wo": "Workbench",
+    "ergebnis": "Jar",
+    "zutaten": "2 Glass"
+   },
+   {
+    "name": "Furnace_Glass",
+    "wo": "Furnace",
+    "ergebnis": "Glass",
+    "zutaten": "3 Sand"
+   }
+  ]
+ },
+ {
+  "id": "g25",
+  "titel": "Landwirtschaft und Tiere",
+  "zeile": "Werkbank · eigener Beruf, später",
+  "vorschlag": "Beete, Hühner- und Schweinestall, Futtertröge, Schlammpfuhl, Kompost, Dünger, Maisschrot. Vorschlag: vorerst unverändert an der Werkbank lassen und nicht sortieren; wird mit dem Beruf Landwirtschaft geordnet. Zutaten mit Palmblättern und Glas werden dann ersetzt.",
+  "rezepte": [
+   {
+    "name": "Building_Farming_CropPlot_Small",
+    "wo": "Workbench",
+    "ergebnis": "Farming_CropPlot_Small",
+    "zutaten": "4 Plank, 12 Cloth, 24 Clay"
+   },
+   {
+    "name": "Building_Farming_CropPlot_Medium",
+    "wo": "Workbench",
+    "ergebnis": "Farming_CropPlot_Medium",
+    "zutaten": "8 Plank, 24 Cloth, 48 Clay"
+   },
+   {
+    "name": "Building_Farming_CropPlot_Large",
+    "wo": "Workbench",
+    "ergebnis": "Farming_CropPlot_Large",
+    "zutaten": "12 Plank, 32 Cloth, 60 Clay"
+   },
+   {
+    "name": "Building_Farming_ChickenCoop",
+    "wo": "Workbench",
+    "ergebnis": "Farming_ChickenCoop",
+    "zutaten": "14 Plank, 18 PalmLeaf"
+   },
+   {
+    "name": "Building_Farming_ChickenFeeder",
+    "wo": "Workbench",
+    "ergebnis": "Farming_ChickenFeeder",
+    "zutaten": "1 Shovel, 8 Glass, 100 ShreddedCorn"
+   },
+   {
+    "name": "Building_Farming_PigCoop",
+    "wo": "Workbench",
+    "ergebnis": "Farming_PigCoop",
+    "zutaten": "6 Wood, 16 Plank, 9 Cloth, 18 PalmLeaf"
+   },
+   {
+    "name": "Building_Farming_PigFeeder",
+    "wo": "Workbench",
+    "ergebnis": "Farming_PigFeeder",
+    "zutaten": "4 Wood, 8 Cloth, 3 Beet"
+   },
+   {
+    "name": "Building_Farming_MudPile",
+    "wo": "Workbench",
+    "ergebnis": "Farming_MudPile",
+    "zutaten": "8 Clay"
+   },
+   {
+    "name": "Workbench_CompostBin",
+    "wo": "Workbench",
+    "ergebnis": "CompostBin",
+    "zutaten": "10 Plank, 15 Fiber, 5 PalmLeaf"
+   },
+   {
+    "name": "AlchemicalCauldron_Fertilizer",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "Fertilizer",
+    "zutaten": "3 Spoiledcoconut, 5 Fiber"
+   },
+   {
+    "name": "Component_ShreddedCorn",
+    "wo": "Mortar/MillStone",
+    "ergebnis": "10x ShreddedCorn",
+    "zutaten": "1 Corn"
+   }
+  ]
+ },
+ {
+  "id": "g26",
+  "titel": "Reparatur-Kits",
+  "zeile": "Hand und Werkbank · offen",
+  "vorschlag": "Leichtes und großes Reparatur-Kit. Da die Werkbank künftig gegen Material repariert: Vorschlag, nur das leichte Kit als Notlösung für unterwegs zu behalten (Stufe 3, Schmieden) und das große zu streichen.",
+  "rezepte": [
+   {
+    "name": "RepairKit_Light",
+    "wo": "Character",
+    "ergebnis": "RepairKit_Light",
+    "zutaten": "6 Wood, 4 Cloth, 5 IronOre"
+   },
+   {
+    "name": "RepairKitAdvanced",
+    "wo": "Workbench",
+    "ergebnis": "RepairKitAdvanced",
+    "zutaten": "18 IronIngot, 12 Cloth"
+   }
+  ]
+ },
+ {
+  "id": "g27",
+  "titel": "Knochenwaffen",
+  "zeile": "Hand · Vorschlag: auf unsere Knochen umstellen",
+  "vorschlag": "Knochenhammer und Knochen-Stangenwaffe brauchen Quest-Knochen. Vorschlag: auf unsere Knochen (liegen im Tal, haben heute keinen Zweck) umstellen und als Stufe-1-Waffen behalten.",
+  "rezepte": [
+   {
+    "name": "Weapon_Bone_Hammer",
+    "wo": "Character",
+    "ergebnis": "Bone_Hammer",
+    "zutaten": "6 Wood, 4 Quest_Bones, 1 Cloth"
+   },
+   {
+    "name": "Weapon_Bone_Polearm",
+    "wo": "Character",
+    "ergebnis": "Bone_Polearm",
+    "zutaten": "7 Wood, 5 Quest_Bones"
+   }
+  ]
+ },
+ {
+  "id": "g28",
+  "titel": "Passt nicht zur Welt",
+  "zeile": "Vorschlag: raus",
+  "vorschlag": "Kühlschrank, Flüssigbrennstoff (3), Aquarium, Schwefel und Pulver (4), Pökelsalz (2), Seestern-Sachen (Splitter, Axt, Zauntor, Meertrank), kaputte Schaufel, Schaufelständer. Aus den Listen nehmen.",
+  "rezepte": [
+   {
+    "name": "Workbench_Fridge",
+    "wo": "Workbench",
+    "ergebnis": "Fridge",
+    "zutaten": "10 Plank, 10 Cloth, 3 IronIngot, 1 Stone"
+   },
+   {
+    "name": "AlchemicalCauldron_Fuel_1",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "Fuel",
+    "zutaten": "2 Spoiledbanana, 5 Coal, 1 Jar"
+   },
+   {
+    "name": "AlchemicalCauldron_Fuel_2",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "Fuel",
+    "zutaten": "2 SpoiledMeat, 5 Coal, 1 Jar"
+   },
+   {
+    "name": "AlchemicalCauldron_Fuel_3",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "Fuel",
+    "zutaten": "2 Spoiledcoconut, 5 Coal, 1 Jar"
+   },
+   {
+    "name": "Building_Decoration_Aqua_001",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_Aqua_001",
+    "zutaten": "12 Plank, 8 WaterJar, 24 Glass, 2 Stone"
+   },
+   {
+    "name": "Mortar_Sulfur",
+    "wo": "Mortar",
+    "ergebnis": "Sulfur",
+    "zutaten": "2 Flint, 1 Stone"
+   },
+   {
+    "name": "Millstone_Sulfur",
+    "wo": "MillStone",
+    "ergebnis": "Sulfur",
+    "zutaten": "2 Flint, 1 Stone"
+   },
+   {
+    "name": "Mortal_Powder",
+    "wo": "Mortar",
+    "ergebnis": "Powder",
+    "zutaten": "1 Sulfur, 1 Coal"
+   },
+   {
+    "name": "Millstone_Powder",
+    "wo": "MillStone",
+    "ergebnis": "Powder",
+    "zutaten": "1 Sulfur, 1 Coal"
+   },
+   {
+    "name": "Mortar_CanningSalt",
+    "wo": "Mortar",
+    "ergebnis": "CanningSalt",
+    "zutaten": "2 CrudeSalt, 1 Sulfur"
+   },
+   {
+    "name": "Millstone_CanningSalt",
+    "wo": "MillStone",
+    "ergebnis": "CanningSalt",
+    "zutaten": "2 CrudeSalt, 1 Sulfur"
+   },
+   {
+    "name": "Mortar_StarfishFractions",
+    "wo": "Mortar",
+    "ergebnis": "Starfishfractions",
+    "zutaten": "1 Starfish"
+   },
+   {
+    "name": "Millstone_StarfishFractions",
+    "wo": "MillStone",
+    "ergebnis": "Starfishfractions",
+    "zutaten": "1 Starfish"
+   },
+   {
+    "name": "Weapon_Starfish_Axe",
+    "wo": "Character",
+    "ergebnis": "Starfish_Axe",
+    "zutaten": "6 Plank, 1 Starfish"
+   },
+   {
+    "name": "Building_Farming_Fence_Gate_002",
+    "wo": "Workbench",
+    "ergebnis": "Farming_Fence_Gate_002",
+    "zutaten": "5 Plank, 9 Cloth, 4 Starfish"
+   },
+   {
+    "name": "AlchemicalCauldron_SeaDrink",
+    "wo": "AlchemicalCauldron",
+    "ergebnis": "Seadrink",
+    "zutaten": "1 Starfishfractions, 5 DistilledEssence"
+   },
+   {
+    "name": "Character_BrokenShovel",
+    "wo": "Character/Workbench",
+    "ergebnis": "BrokenShovel",
+    "zutaten": "1 Shovel"
+   },
+   {
+    "name": "Building_Decoration_ShovelStand",
+    "wo": "Workbench",
+    "ergebnis": "Decoration_ShovelStand",
+    "zutaten": "1 Shovel, 8 Quest_Bones, 4 Cloth"
+   }
+  ]
+ },
+ {
+  "id": "g29",
+  "titel": "Schusswaffen und Sprengstoff",
+  "zeile": "schon heute in keiner Liste · bleibt draußen",
+  "vorschlag": "Pistolen, Gewehre, Granatwerfer, Munition, Bomben, Zünder, Mine. Stehen schon in keiner Liste. Vorschlag: so lassen, nie anbieten.",
+  "rezepte": [
+   {
+    "name": "Ranged_Pistol",
+    "wo": "–",
+    "ergebnis": "Pistol",
+    "zutaten": "5 Plank, 8 IronIngot"
+   },
+   {
+    "name": "Ranged_Pistol_Gold",
+    "wo": "–",
+    "ergebnis": "Pistol_Gold",
+    "zutaten": "5 Plank, 3 IronIngot, 6 GoldIngot"
+   },
+   {
+    "name": "Ranged_Blunderbuss",
+    "wo": "–",
+    "ergebnis": "Blunderbuss",
+    "zutaten": "8 Plank, 16 IronIngot, 8 Cloth"
+   },
+   {
+    "name": "Ranged_Rifle",
+    "wo": "–",
+    "ergebnis": "Rifle",
+    "zutaten": "14 Plank, 18 IronIngot, 8 Cloth, 12 Glass"
+   },
+   {
+    "name": "Ammo_Pistol",
+    "wo": "–",
+    "ergebnis": "5x Ammo_Pistol",
+    "zutaten": "2 IronIngot"
+   },
+   {
+    "name": "Ammo_Blunderbuss",
+    "wo": "–",
+    "ergebnis": "6x Ammo_Blunderbuss",
+    "zutaten": "3 IronIngot"
+   },
+   {
+    "name": "Ammo_Rifle",
+    "wo": "–",
+    "ergebnis": "Ammo_Rifle",
+    "zutaten": "1 IronIngot"
+   },
+   {
+    "name": "Ammo_AssaultRifle",
+    "wo": "–",
+    "ergebnis": "50x Ammo_AssaultRifle",
+    "zutaten": "24 Powder, 50 Ammo_Rifle, 1 GoldIngot"
+   },
+   {
+    "name": "Weapon_AssaultRifle",
+    "wo": "–",
+    "ergebnis": "AssaultRifle",
+    "zutaten": "1 Sword_002, 6 GoldIngot, 28 IronIngot, 12 Plank"
+   },
+   {
+    "name": "Weapon_GoldBlunderbuss",
+    "wo": "–",
+    "ergebnis": "GoldBlunderbuss",
+    "zutaten": "8 Plank, 12 GoldIngot, 8 Cloth"
+   },
+   {
+    "name": "Weapon_GrenadeLauncher",
+    "wo": "–",
+    "ergebnis": "GrenadeLauncher",
+    "zutaten": "16 Plank, 38 IronIngot, 14 Cloth"
+   },
+   {
+    "name": "Ammo_GrenadeLauncher",
+    "wo": "–",
+    "ergebnis": "Ammo_GrenadeLauncher",
+    "zutaten": "12 Powder, 1 GoldIngot, 3 IronIngot"
+   },
+   {
+    "name": "Weapon_Bomb",
+    "wo": "–",
+    "ergebnis": "Bomb",
+    "zutaten": "4 IronIngot, 12 Powder"
+   },
+   {
+    "name": "Weapon_Bomb_Contact",
+    "wo": "–",
+    "ergebnis": "Bomb_Contact",
+    "zutaten": "4 IronIngot, 24 Powder, 4 Cloth"
+   },
+   {
+    "name": "Weapon_Bomb_Remote",
+    "wo": "–",
+    "ergebnis": "Bomb_Remote",
+    "zutaten": "2 WaterJar, 4 Cloth, 24 Powder"
+   },
+   {
+    "name": "Tool_Detonator",
+    "wo": "–",
+    "ergebnis": "Detonator",
+    "zutaten": "1 Banana, 4 Cloth, 2 IronIngot"
+   },
+   {
+    "name": "Building_Trap_Mine",
+    "wo": "–",
+    "ergebnis": "Trap_Mine",
+    "zutaten": "6 IronIngot, 24 Powder"
+   }
+  ]
+ },
+ {
+  "id": "g30",
+  "titel": "Forschung und ESRPG-Quests",
+  "zeile": "Forschungstisch · unverändert, später",
+  "vorschlag": "Forschungstisch, Schriftrolle und Buch des Wissens (geben nur Erfahrung) und die fünf ESRPG-Quest-Rezepte. Vorschlag: Forschungstisch vorerst aus der Werkbank nehmen; er könnte später die Station werden, an der man gefundene Baupläne lernt. Quest-Rezepte bleiben unangetastet.",
+  "rezepte": [
+   {
+    "name": "Workbench_ResearchTable",
+    "wo": "Workbench",
+    "ergebnis": "ResearchTable",
+    "zutaten": "10 Plank, 5 IronIngot, 15 Glass, 5 Fiber"
+   },
+   {
+    "name": "ResearchTable_Scrollofknowledge",
+    "wo": "ResearchTable",
+    "ergebnis": "Scrollofknowledge",
+    "zutaten": "1 Ancientknowledge"
+   },
+   {
+    "name": "ResearchTable_Bookofknowledge",
+    "wo": "ResearchTable",
+    "ergebnis": "Bookofknowledge",
+    "zutaten": "3 Ancientknowledge"
+   },
+   {
+    "name": "Quest_BoneDust",
+    "wo": "–",
+    "ergebnis": "Quest_BoneDust",
+    "zutaten": "3 Quest_Bones"
+   },
+   {
+    "name": "Quest_BoneMechanism",
+    "wo": "–",
+    "ergebnis": "Quest_BoneMechanism",
+    "zutaten": "10 Quest_BoneDust, 4 GoldIngot, 6 IronIngot"
+   },
+   {
+    "name": "Quest_StarfishNecklace",
+    "wo": "–",
+    "ergebnis": "Quest_StarfishNecklace",
+    "zutaten": "12 Starfish, 2 Cloth"
+   },
+   {
+    "name": "Quest_BoneMechanism_Blueprint",
+    "wo": "–",
+    "ergebnis": "Quest_BoneMechanism_Blueprint",
+    "zutaten": "1 Quest_StonePlate"
+   },
+   {
+    "name": "Quest_StarfishNecklace_Blueprint",
+    "wo": "–",
+    "ergebnis": "Quest_StarfishNecklace_Blueprint",
+    "zutaten": "1 Quest_WoodenPlate"
+   }
+  ]
+ }
+]

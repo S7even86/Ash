@@ -1,0 +1,1137 @@
+<title>Ash Crafting-Rezepte</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+
+<style>
+
+  /* Aufbau: eine Spalte, oben der feste Zählerstand, darunter Tasten/Konsole zum Aufklappen, dann die Prüfpunkte in Gruppen */
+
+  :root {
+
+    --bg: #eef0ec;
+
+    --panel: #f8f9f6;
+
+    --ink: #1f2420;
+
+    --muted: #5d665e;
+
+    --line: #d3d8d0;
+
+    --moss: #3f6b34;
+
+    --moss-soft: #dfe9d8;
+
+    --ember: #b4481f;
+
+    --ember-soft: #f4ddd2;
+
+    --chip: #e4e8e1;
+
+    --focus: #2f6fb3;
+
+    --font-head: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+    --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  }
+
+  @media (prefers-color-scheme: dark) {
+
+    :root:not([data-theme="light"]) {
+
+      color-scheme: dark;
+
+      --bg: #161a17;
+
+      --panel: #1f2420;
+
+      --ink: #e7ebe4;
+
+      --muted: #9aa597;
+
+      --line: #333b34;
+
+      --moss: #8cc27a;
+
+      --moss-soft: #263a22;
+
+      --ember: #f08a5d;
+
+      --ember-soft: #3d2419;
+
+      --chip: #2a302b;
+
+      --focus: #7fb2ea;
+
+    }
+
+  }
+
+  :root[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --bg: #161a17;
+
+    --panel: #1f2420;
+
+    --ink: #e7ebe4;
+
+    --muted: #9aa597;
+
+    --line: #333b34;
+
+    --moss: #8cc27a;
+
+    --moss-soft: #263a22;
+
+    --ember: #f08a5d;
+
+    --ember-soft: #3d2419;
+
+    --chip: #2a302b;
+
+    --focus: #7fb2ea;
+
+  }
+
+
+
+  body {
+
+    background: var(--bg);
+
+    color: var(--ink);
+
+    font-family: var(--font-body);
+
+    font-size: 16px;
+
+    line-height: 1.45;
+
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; }
+
+
+
+  header.top { display: grid; gap: 10px; margin-bottom: 18px; }
+
+  .eyebrow { font-family: var(--font-head); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); }
+
+  h1 { font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 1.05; margin: 0; text-wrap: balance; }
+
+  .lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+
+
+  .summary {
+
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+
+    padding: 12px 14px; margin-bottom: 18px;
+
+  }
+
+  .bar { flex: 1 1 220px; height: 10px; border-radius: 99px; background: var(--chip); overflow: hidden; display: flex; }
+
+  .bar i { display: block; height: 100%; }
+
+  .bar .ok { background: var(--moss); }
+
+  .bar .bad { background: var(--ember); }
+
+  .counts { display: flex; gap: 14px; font-family: var(--font-head); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+  .counts .c-ok { color: var(--moss); }
+
+  .counts .c-bad { color: var(--ember); }
+
+  .toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+
+  .sync { font-size: 13px; color: var(--muted); width: 100%; }
+
+
+
+  details.keys { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+
+  details.keys summary { cursor: pointer; padding: 10px 14px; font-family: var(--font-head); font-weight: 600; font-size: 17px; }
+
+  .keys-body { padding: 0 14px 14px; display: grid; gap: 12px; }
+
+  .keys-body p { margin: 0; font-size: 15px; }
+
+  .keys-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  kbd { font-family: var(--font-head); font-weight: 600; font-size: 14px; background: var(--chip); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; }
+
+  .keys-grid span { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+
+  .cmds { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+  .cmds li { display: grid; grid-template-columns: minmax(0, 250px) 1fr; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+
+  code { font-family: var(--font-mono); font-size: 13px; background: var(--chip); border-radius: 5px; padding: 2px 6px; overflow-wrap: anywhere; }
+
+  button.cmd {
+
+    font-family: var(--font-mono); font-size: 13px; color: var(--ink); background: var(--chip);
+
+    border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; cursor: pointer;
+
+    display: inline-flex; align-items: baseline; gap: 6px; margin: 1px 0;
+
+  }
+
+  button.cmd::after { content: "kopieren"; font-family: var(--font-body); font-size: 11px; color: var(--muted); }
+
+  button.cmd.copied::after { content: "kopiert ✓"; color: var(--moss); }
+
+  button.cmd:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .rule { border-left: 4px solid var(--ember); padding-left: 10px; }
+
+  .known { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); display: grid; gap: 3px; }
+
+
+
+  section.group { margin-bottom: 22px; }
+
+  section.group h2 {
+
+    font-family: var(--font-head); font-weight: 700; font-size: 22px; margin: 0 0 8px;
+
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+
+  }
+
+  section.group h2 small { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--muted); }
+
+  ul.items { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+
+  li.item { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 12px 14px; border-top: 1px solid var(--line); border-left: 4px solid transparent; }
+
+  li.item:first-child { border-top: 0; }
+
+  li.item[data-status="ok"] { border-left-color: var(--moss); }
+
+  li.item[data-status="problem"] { border-left-color: var(--ember); background: var(--ember-soft); }
+
+  .text { min-width: 0; }
+
+  .text .t { font-weight: 600; }
+
+  .text .h { font-size: 14px; color: var(--muted); }
+
+  .state { display: flex; gap: 6px; align-items: flex-start; }
+
+  .state button {
+
+    font-family: var(--font-head); font-weight: 600; font-size: 15px; cursor: pointer;
+
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+
+    border-radius: 7px; padding: 6px 11px; min-width: 82px;
+
+  }
+
+  .state button:focus-visible, textarea:focus-visible, .toggle input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .state button.b-ok[aria-pressed="true"] { background: var(--moss); border-color: var(--moss); color: var(--panel); }
+
+  .state button.b-bad[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--panel); }
+
+  .note { grid-column: 1 / -1; }
+
+  .note textarea {
+
+    width: 100%; box-sizing: border-box; min-height: 58px; resize: vertical;
+
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--panel);
+
+    border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px;
+
+  }
+
+  .note .saved { font-size: 12px; color: var(--muted); min-height: 1em; }
+
+  .addnote { background: none; border: 0; padding: 0; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; justify-self: start; grid-column: 1 / -1; }
+
+  details.rows { margin-top: 6px; }
+  details.rows summary { cursor: pointer; font-size: 13px; color: var(--muted); text-decoration: underline; }
+  details.rows ul { margin: 6px 0 0; padding-left: 16px; display: grid; gap: 3px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  li.item.hide { display: none; }
+
+
+
+  @media (max-width: 560px) {
+
+    li.item { grid-template-columns: 1fr; }
+
+    .state button { flex: 1; }
+
+    h1 { font-size: 28px; }
+
+    .cmds li { grid-template-columns: 1fr; }
+
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .bar i { transition: width .25s ease; }
+
+  }
+
+</style>
+
+
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Ash · Crafting · roter Faden</div>
+    <h1>Rezepte durchgehen</h1>
+    <p class="lede">Alle 250 vorhandenen Rezepte in 30 Gruppen, jeweils mit meinem Vorschlag: Stufe, Station, Beruf, behalten oder raus. Markiere jede Gruppe mit <strong>Passt</strong> oder <strong>Ändern</strong> und schreib bei „Ändern“ kurz dazu, was anders soll. Die einzelnen Rezepte klappst du unter der Gruppe auf. Claude liest deine Markierungen direkt aus.</p>
+  </header>
+
+  <div class="summary" id="summary">
+
+    <div class="counts"><span class="c-ok" id="n-ok">0 passt</span><span class="c-bad" id="n-bad">0 ändern</span><span id="n-open">0 offen</span></div>
+
+    <div class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="bad" id="bar-bad"></i></div>
+
+    <label class="toggle"><input type="checkbox" id="only-open"> nur offene zeigen</label>
+
+    <div class="sync" id="sync">Verbinde …</div>
+
+  </div>
+
+
+
+  <details class="keys" id="keys">
+    <summary>Was schon entschieden ist</summary>
+    <div class="keys-body">
+      <p><strong>Leiter:</strong> Stein und Holz → Kupfer und Bronze → Eisen → Stahl → besondere Endstufe. Gebaut wird zuerst Stufe 1; die vorhandenen Eisen-Rezepte gehen an den Beruf Schmieden.</p>
+      <p><strong>Freischalten:</strong> Start-Rezepte kann jeder. Weitere kommen über Funde, Bücher und Quests, später zusätzlich über Berufsstufen (Holz und Bauhandwerk, Leder und Schneidern, Schmieden).</p>
+      <p><strong>Qualität:</strong> einfach, gut, meisterhaft als eigene Gegenstände. „Gut“ über die Berufsstufe, „meisterhaft“ nur mit gefundenem Bauplan.</p>
+      <p class="rule"><strong>„Raus“ heißt:</strong> Das Rezept verschwindet nur aus Figur und Stationen. Der Gegenstand bleibt in den Tabellen und lässt sich jederzeit zurückholen.</p>
+      <ul class="known">
+        <li>Die Namen der Rezepte sind die englischen Tabellen-Namen, die Zutaten ebenso.</li>
+        <li>Stufen und Berufsstufen sind Vorschläge. Genaue Zahlen kommen in der Beschreibung.</li>
+      </ul>
+    </div>
+  </details>
+
+  <main id="groups"></main>
+
+</div>
+
+
+
+<script>
+
+const GROUPS = [
+ {
+  "id": "r",
+  "title": "Rezept-Gruppen",
+  "hint": "30 Gruppen, 250 Rezepte",
+  "items": [
+   [
+    "g01",
+    "Grundwerkzeug und erste Waffen (10)",
+    "Stufe 1 · Hand · Beruf Holz · von Anfang an — Bleibt alles. Das sind die Start-Rezepte, die jeder sofort kann. Die Fackel und das Messer gehören dazu.",
+    [
+     "Character_SharpStone  ·  Character  ·  SharpStone  ←  3 Stone",
+     "Character_StoneHatchet  ·  Character/Workbench  ·  StoneHatchet  ←  5 Wood, 1 SharpStone, 1 Cloth",
+     "Character_StonePickaxe  ·  Character/Workbench  ·  StonePickaxe  ←  5 Wood, 1 SharpStone, 1 Cloth",
+     "Character_StoneShovel  ·  Character/Workbench  ·  StoneShovel  ←  5 Wood, 1 SharpStone, 1 Cloth",
+     "Character_Mallet  ·  Character/Workbench  ·  Mallet  ←  3 Wood",
+     "Weapon_Torch  ·  Character/Workbench  ·  Torch  ←  3 Wood, 1 Cloth",
+     "Ash_Recipe_Knife  ·  Character  ·  Ash_Knife  ←  1 SharpStone, 2 Wood, 3 Fiber",
+     "Character_WoodenClub  ·  Character/Workbench  ·  Club_001  ←  8 Wood",
+     "Character_WoodenSpear  ·  Character/Workbench  ·  WoodenSpear  ←  8 Wood",
+     "Equipment_BigClub  ·  Character  ·  BigClub  ←  16 Wood"
+    ]
+   ],
+   [
+    "g02",
+    "Erste Stationen und Lager (10)",
+    "Stufe 1 · Hand · von Anfang an — Lagerfeuer, Werkbank, Mörser, Truhe, Bett, Tür, einfaches Schloss, Bauplan bleiben Start-Rezepte. Der Totem wird zur Flagge (schon beschlossen). Fenster braucht Bretter und wandert an die Werkbank.",
+    [
+     "Character_Campfire  ·  Character  ·  Campfire  ←  4 Wood, 9 Stone",
+     "Character_Workbench  ·  Character  ·  Workbench  ←  30 Wood",
+     "Character_Mortar  ·  Character  ·  Mortar  ←  7 Stone, 5 Fiber, 10 Wood",
+     "Character_Chest  ·  Character/Workbench  ·  Chest  ←  15 Wood",
+     "Workbench_Bed  ·  Character/Workbench  ·  Bed  ←  12 Wood, 5 Cloth",
+     "Character_Door  ·  Character/Workbench  ·  Door  ←  10 Wood",
+     "Character_SimpleDoorLock  ·  Character/Workbench  ·  Simpledoorlock  ←  5 Wood, 10 Fiber",
+     "Character_BuildingPlan  ·  Character/Workbench  ·  BuildingPlan  ←  15 Fiber",
+     "Character_Totem  ·  Character/Workbench  ·  Totem  ←  10 Wood",
+     "Character_Window  ·  Character  ·  Window  ←  4 Plank"
+    ]
+   ],
+   [
+    "g03",
+    "Faser, Stoff, Bretter (3)",
+    "Stufe 1 · Hand und Werkbank · von Anfang an — Grundmaterial bleibt frei. Vorschlag: ESRPG-„Cloth“ (3 Faser) und unser Leinen (4 Faser) zu einem Stoff zusammenlegen – heute gibt es zwei fast gleiche.",
+    [
+     "Workbench_Cloth  ·  Character/Workbench  ·  Cloth  ←  3 Fiber",
+     "Ash_Recipe_Linen  ·  Workbench  ·  Ash_Linen  ←  4 Fiber",
+     "Workbench_Planks  ·  Workbench  ·  Plank  ←  2 Wood"
+    ]
+   ],
+   [
+    "g04",
+    "Holzbau (15)",
+    "Stufe 1 · Bauen · Beruf Holz und Bauhandwerk — Alle Holz-Bauteile bleiben. Fundament, Wand, Decke, Tür- und Fensterrahmen, Zaun sind Start-Bauteile; Treppen, Schrägen und Dach kommen mit Berufsstufe 2. Das Dach braucht heute Palmblätter (gibt es nicht) – Vorschlag: Stroh aus Faser oder Schilf. Ob sich Bauteile sperren lassen, muss ich noch prüfen.",
+    [
+     "Modular_Foundation  ·  –  ·  Baukosten  ←  8 Wood",
+     "Modular_Triangle_Foundation  ·  –  ·  Baukosten  ←  4 Wood",
+     "Modular_Ramp  ·  –  ·  Baukosten  ←  4 Wood",
+     "Modular_Ceiling  ·  –  ·  Baukosten  ←  4 Wood",
+     "Modular_Triangle_Ceiling  ·  –  ·  Baukosten  ←  3 Wood",
+     "Modular_Wall  ·  –  ·  Baukosten  ←  4 Wood",
+     "Modular_Doorframe  ·  –  ·  Baukosten  ←  4 Wood",
+     "Modular_Windowframe  ·  –  ·  Baukosten  ←  4 Wood",
+     "Modular_Fence  ·  –  ·  Baukosten  ←  2 Wood",
+     "Modular_Stairs  ·  –  ·  Baukosten  ←  6 Wood",
+     "Modular_Sloped_Wall_Left  ·  –  ·  Baukosten  ←  4 Wood",
+     "Modular_Sloped_Wall_Right  ·  –  ·  Baukosten  ←  4 Wood",
+     "Modular_Top_Triangle_Wall  ·  –  ·  Baukosten  ←  3 Wood",
+     "Modular_Roof  ·  –  ·  Baukosten  ←  5 Wood, 6 PalmLeaf",
+     "Modular_Half_Roof  ·  –  ·  Baukosten  ←  3 Wood, 4 PalmLeaf"
+    ]
+   ],
+   [
+    "g05",
+    "Palisaden und Zäune (9)",
+    "Stufe 1 · Werkbank · Beruf Holz und Bauhandwerk — Bleiben. Einfacher Zaun von Anfang an, Palisade und Tor mit Berufsstufe 2. Das Tor mit Seesternen fällt weg.",
+    [
+     "Building_SpikedWall  ·  Workbench  ·  SpikedWall  ←  6 Wood",
+     "Building_SpikedWall_Fortified  ·  Workbench  ·  SpikedWall_Fortified  ←  10 Wood",
+     "Building_SpikedWall_Gate  ·  Workbench  ·  SpikedWall_Gate  ←  12 Wood, 18 Cloth",
+     "Building_Farming_Fence_Large_001  ·  Workbench  ·  Farming_Fence_Large_001  ←  2 Wood, 2 Plank",
+     "Building_Farming_Fence_Large_002  ·  Workbench  ·  Farming_Fence_Large_002  ←  2 Wood, 2 Plank",
+     "Building_Farming_Fence_Large_003  ·  Workbench  ·  Farming_Fence_Large_003  ←  2 Wood, 1 Plank",
+     "Building_Farming_Fence_Short_001  ·  Workbench  ·  Farming_Fence_Short_001  ←  2 Wood, 2 Plank",
+     "Building_Farming_Fence_Short_002  ·  Workbench  ·  Farming_Fence_Short_002  ←  2 Wood, 1 Plank",
+     "Building_Farming_Fence_Gate_001  ·  Workbench  ·  Farming_Fence_Gate_001  ←  2 Plank, 1 IronIngot"
+    ]
+   ],
+   [
+    "g06",
+    "Steinbau (15)",
+    "Stufe 2 bis 3 · Bauen · Beruf Holz und Bauhandwerk — Bleibt, wird aber eine höhere Stufe: Steinbau erst mit Berufsstufe 3 oder über ein gefundenes Baubuch. Später mit Mörtel (Stufe 4 der Leiter).",
+    [
+     "Modular_Stone_Foundation  ·  –  ·  Baukosten  ←  8 Stone",
+     "Modular_Stone_Triangle_Foundation  ·  –  ·  Baukosten  ←  4 Stone",
+     "Modular_Stone_Ramp  ·  –  ·  Baukosten  ←  4 Stone, 8 Plank",
+     "Modular_Stone_Ceiling  ·  –  ·  Baukosten  ←  3 Stone",
+     "Modular_Stone_Triangle_Ceiling  ·  –  ·  Baukosten  ←  3 Stone",
+     "Modular_Stone_Wall  ·  –  ·  Baukosten  ←  4 Stone, 4 Plank",
+     "Modular_Stone_Doorframe  ·  –  ·  Baukosten  ←  4 Stone, 4 Plank",
+     "Modular_Stone_Windowframe  ·  –  ·  Baukosten  ←  4 Stone, 4 Plank",
+     "Modular_Stone_Fence  ·  –  ·  Baukosten  ←  2 Stone, 2 Plank",
+     "Modular_Stone_Stairs  ·  –  ·  Baukosten  ←  6 Stone, 9 Plank",
+     "Modular_Stone_Sloped_Wall_Left  ·  –  ·  Baukosten  ←  4 Stone, 2 Plank",
+     "Modular_Stone_Sloped_Wall_Right  ·  –  ·  Baukosten  ←  4 Stone, 2 Plank",
+     "Modular_Stone_Top_Triangle_Wall  ·  –  ·  Baukosten  ←  3 Stone, 2 Plank",
+     "Modular_Stone_Roof  ·  –  ·  Baukosten  ←  8 Plank",
+     "Modular_Stone_Half_Roof  ·  –  ·  Baukosten  ←  6 Plank"
+    ]
+   ],
+   [
+    "g07",
+    "Bogen, Armbrust, Munition (5)",
+    "Stufe 1 und 3 · Werkbank · Beruf Holz — Bogen und Pfeile: Stufe 1, der Bogen als erstes Rezept zum Finden oder mit Berufsstufe 2. Armbrust und Bolzen brauchen Eisen: Stufe 3. Die Knochen-Armbrust fällt weg.",
+    [
+     "Weapon_Bow  ·  Character/Workbench  ·  Bow  ←  6 Wood, 12 Cloth",
+     "Ammo_Arrow  ·  Character/Workbench  ·  5x Ammo_Arrow  ←  1 Wood, 5 Flint",
+     "Weapon_Crossbow  ·  Workbench  ·  Crossbow  ←  6 Plank, 3 IronIngot, 12 Cloth",
+     "Ammo_Bolt  ·  Workbench  ·  5x Ammo_Bolt  ←  3 Wood, 1 IronIngot",
+     "Weapon_Crossbow_002  ·  Character/Workbench  ·  Crossbow_002  ←  8 Quest_Bones, 3 Wood, 4 Cloth"
+    ]
+   ],
+   [
+    "g08",
+    "Kleidung aus Faser und Leinen (6)",
+    "Stufe 1 · Hand und Werkbank · Beruf Leder und Schneidern — Seil-Schuhe, -Handschuhe, -Hose und unser Leinen-Satz bleiben, dazu der Holzhut. Seil-Sachen von Anfang an, Leinen mit Berufsstufe 2.",
+    [
+     "Equipment_RopeShoes  ·  Character  ·  RopeShoes  ←  10 Fiber",
+     "Equipment_RopeGloves  ·  Character  ·  RopeGloves  ←  8 Fiber",
+     "Equipment_RopePants  ·  Character  ·  RopePants  ←  12 Fiber, 3 Cloth",
+     "Equipment_WoodenHat  ·  Character/Workbench  ·  WoodenHat  ←  5 Wood",
+     "Ash_Recipe_Linen_Body  ·  Workbench  ·  Ash_Cloth_Linen_Body  ←  6 Ash_Linen",
+     "Ash_Recipe_Linen_Legs  ·  Workbench  ·  Ash_Cloth_Linen_Legs  ←  5 Ash_Linen"
+    ]
+   ],
+   [
+    "g09",
+    "ESRPG-Stoffkleidung (8)",
+    "Werkbank · Vorschlag: raus — Hose, Kopf, Hände, Körper, Schuhe, Pantoffeln, blauer Hut aus ESRPG doppeln unsere Leinen-Kleidung und haben die Low-Poly-Optik. Vorschlag: aus den Listen nehmen. Falls du einzelne Teile behalten willst, schreib es dazu.",
+    [
+     "Equipment_Pants  ·  Workbench  ·  Pants  ←  8 Cloth",
+     "Equipment_Head  ·  Workbench  ·  Head  ←  6 Cloth",
+     "Equipment_Hands  ·  Workbench  ·  Hands  ←  5 Cloth",
+     "Equipment_Body  ·  Workbench  ·  Body  ←  25 Cloth",
+     "Equipment_Feet  ·  Workbench  ·  Feet  ←  10 Cloth, 2 IronIngot",
+     "Equipment_LeatherShoes  ·  Workbench  ·  LeatherShoes  ←  5 Cloth",
+     "Equipment_Slippers  ·  Workbench  ·  Slippers  ←  3 Cloth",
+     "Equipment_BlueHat  ·  Workbench  ·  BlueHat  ←  6 Cloth"
+    ]
+   ],
+   [
+    "g10",
+    "Wolle, Fell und Leder (6)",
+    "Stufe 2 · Werkbank und Lagerfeuer · Beruf Leder und Schneidern — Unser Woll- und Leder-Satz, Gerben und die Schlafrolle bleiben und werden die zweite Stufe des Schneiderns. Voraussetzung: Wolle, Fell und Sehnen brauchen Quellen im Tal (Schafe oder Fund, Kadaver). Gerben am Lagerfeuer bekommt später ein Gerbgestell.",
+    [
+     "Ash_Recipe_Wool_Body  ·  Workbench  ·  Ash_Cloth_Wool_Body  ←  6 Ash_Wool, 2 Ash_Linen",
+     "Ash_Recipe_Wool_Legs  ·  Workbench  ·  Ash_Cloth_Wool_Legs  ←  5 Ash_Wool, 2 Ash_Linen",
+     "Ash_Recipe_Leather_Body  ·  Workbench  ·  Ash_Cloth_Leather_Body  ←  6 Ash_Leather, 2 Ash_Sinew",
+     "Ash_Recipe_Leather_Legs  ·  Workbench  ·  Ash_Cloth_Leather_Legs  ←  5 Ash_Leather, 2 Ash_Sinew",
+     "Ash_Recipe_Leather  ·  Campfire  ·  Ash_Leather  ←  1 Ash_Fur, 1 Ash_Wood_Oak",
+     "Ash_Recipe_Bedroll  ·  Character  ·  Ash_Bedroll  ←  2 Ash_Fur, 4 Ash_Linen"
+    ]
+   ],
+   [
+    "g11",
+    "ESRPG-Lederteile mit Eisen und Gold (6)",
+    "Werkbank · Vorschlag: raus — Helle und dunkle Lederstiefel, -handschuhe, -hosen bestehen in ESRPG aus Stoff plus Eisen oder Gold. Vorschlag: raus; später als echte Lederrüstung der Stufe 2 bis 3 neu anlegen.",
+    [
+     "Equipment_LightLeatherBoots  ·  Workbench  ·  LightLeatherBoots  ←  15 Cloth, 5 IronIngot",
+     "Equipment_DarkLeatherBoots  ·  Workbench  ·  DarkLeatherBoots  ←  15 Cloth, 5 IronIngot, 1 GoldIngot",
+     "Equipment_LightLeatherGloves  ·  Workbench  ·  LightLeatherGloves  ←  7 Cloth, 3 IronIngot",
+     "Equipment_DarkLeatherGloves  ·  Workbench  ·  DarkLeatherGloves  ←  7 Cloth, 3 IronIngot, 1 GoldIngot",
+     "Equipment_LightLeatherPants  ·  Workbench  ·  LightLeatherPants  ←  10 Cloth, 3 IronIngot",
+     "Equipment_DarkLeatherPants  ·  Workbench  ·  DarkLeatherPants  ←  10 Cloth, 3 IronIngot, 1 GoldIngot"
+    ]
+   ],
+   [
+    "g12",
+    "Taschen und Rucksack (2)",
+    "Stufe 1 und 3 · Beruf Leder und Schneidern — Die Tasche bleibt als Stufe 1 (Berufsstufe 2). Der große Rucksack braucht Eisen: Stufe 3, als Rezept zum Finden.",
+    [
+     "Equipment_Backpack_Bag  ·  Character/Workbench  ·  Backpack_Bag  ←  30 Cloth, 8 Fiber",
+     "Equipment_Backpack_Backpack  ·  Character/Workbench  ·  Backpack_Backpack  ←  36 Plank, 42 Cloth, 14 IronIngot"
+    ]
+   ],
+   [
+    "g13",
+    "Schmelzen und Metallteile (6)",
+    "Stufe 3 · Schmelzofen und Werkbank · Beruf Schmieden — Schmelzofen, Eisenbarren, Schlüssel, Dietrich und Metallschloss werden die Grundstufe des Schmiedens. Der Ofen ist das erste Rezept, das man finden oder sich erarbeiten muss. Der Kolben (Piston) fällt weg, das Pressfass bekommt ein anderes Rezept.",
+    [
+     "Character_Furnace  ·  Character/Workbench  ·  Furnace  ←  10 Stone, 5 Flint, 20 Wood, 30 Clay",
+     "Furnace_IronIngot  ·  Furnace  ·  IronIngot  ←  2 IronOre",
+     "Character_Key  ·  Character/Workbench  ·  Key  ←  1 IronIngot",
+     "Workbench_LockPick  ·  Workbench  ·  LockPick  ←  1 IronIngot",
+     "Workbench_MetalLock  ·  Workbench  ·  Metallock  ←  5 IronIngot",
+     "Workbench_Piston  ·  Workbench  ·  Piston  ←  5 IronIngot"
+    ]
+   ],
+   [
+    "g14",
+    "Eisenwerkzeug (5)",
+    "Stufe 3 · Werkbank, später Schmiede · Beruf Schmieden — Eisenbeil, Eisenhacke, Schaufel, Angel, Gießkanne bleiben: Schmieden Stufe 1 bis 2. Die beiden Reparatur-Kits: siehe eigene Gruppe.",
+    [
+     "Workbench_MetalHatchet  ·  Workbench  ·  MetalHatchet  ←  5 Wood, 3 IronIngot",
+     "Workbench_MetalPickaxe  ·  Workbench  ·  MetalPickaxe  ←  5 Wood, 3 IronIngot",
+     "Workbench_Shovel  ·  Workbench  ·  Shovel  ←  5 Wood, 5 IronIngot",
+     "Usable_FishingRod  ·  Workbench  ·  FishingRod  ←  1 Wood, 6 Cloth, 1 IronIngot",
+     "Usable_WateringCan  ·  Workbench  ·  WateringCan  ←  4 IronIngot, 12 Cloth, 6 WaterJar"
+    ]
+   ],
+   [
+    "g15",
+    "Eisenwaffen (10)",
+    "Stufe 3 · Werkbank, später Schmiede · Beruf Schmieden — Schwert, Eisenspeer, Axt, Hammer, Stangenwaffe, grobes Eisenschwert, Wurfklinge und Falle bleiben: Schmieden Stufe 2 bis 3, die besten nur mit Bauplan. Das „elegante Entermesser“ wird umbenannt (Säbel) oder fällt weg; der goldene Degen fällt weg.",
+    [
+     "Workbench_Sword  ·  Workbench  ·  Sword  ←  3 Wood, 5 IronIngot",
+     "Workbench_MetalSpear  ·  Workbench  ·  MetalSpear  ←  7 Wood, 10 IronIngot, 3 Cloth",
+     "Weapon_Metal_Axe  ·  Workbench  ·  Metal_Axe  ←  5 Wood, 12 IronIngot, 4 Cloth",
+     "Weapon_Metal_Hammer  ·  Workbench  ·  Metal_Hammer  ←  6 Wood, 14 IronIngot, 3 Cloth",
+     "Weapon_Metal_Polearm  ·  Workbench  ·  Metal_Polearm  ←  5 Wood, 15 IronIngot, 4 Cloth",
+     "Equipment_RoughIronSword  ·  Workbench  ·  RoughIronSword  ←  8 Cloth, 1 Wood, 15 IronIngot",
+     "Equipment_ElegantCutlass  ·  Workbench  ·  ElegantCutlass  ←  12 Cloth, 1 Wood, 20 IronIngot",
+     "Equipment_Rapier  ·  Workbench  ·  Sword_002  ←  1 Wood, 4 IronIngot, 3 GoldIngot",
+     "Weapon_ThrowingBlade  ·  Workbench  ·  ThrowingBlade  ←  1 IronIngot, 2 Cloth",
+     "Building_Trap  ·  Workbench  ·  Trap  ←  6 IronIngot"
+    ]
+   ],
+   [
+    "g16",
+    "Eisenrüstung (2)",
+    "Stufe 3 · Werkbank, später Schmiede · Beruf Schmieden — Eisenjacke und Eisenhelm bleiben als erste Metallrüstung (Schmieden Stufe 3). Für eine ganze Rüstung fehlen Hose, Handschuhe, Stiefel – kommt in die Lückenliste.",
+    [
+     "Equipment_MetalJacket  ·  Workbench  ·  MetalJacket  ←  25 Cloth, 10 IronIngot",
+     "Equipment_MetalHat  ·  Workbench  ·  MetalHat  ←  1 Cloth, 6 IronIngot"
+    ]
+   ],
+   [
+    "g17",
+    "Gold-Sachen und Zauberhüte (6)",
+    "Vorschlag: raus — Goldjacke, Goldhut, seltener Hut, zwei Zauberhüte, Goldbarren aus Goldplatten: passen nicht zur Welt. Aus den Listen nehmen.",
+    [
+     "Equipment_GoldJacket  ·  Workbench  ·  GoldJacket  ←  35 Cloth, 5 IronIngot, 15 GoldIngot",
+     "Equipment_GoldHat  ·  Workbench  ·  GoldHat  ←  1 Cloth, 6 GoldIngot",
+     "Equipment_RareHat  ·  Workbench  ·  RareHat  ←  15 Cloth, 5 GoldIngot",
+     "Equipment_MagicHat_1  ·  Workbench  ·  MagicHat_1  ←  12 Cloth",
+     "Equipment_MagicHat_2  ·  Workbench  ·  MagicHat_2  ←  12 Cloth",
+     "Furnace_GoldPlateIngot  ·  Furnace  ·  GoldIngot  ←  1 GoldPlate"
+    ]
+   ],
+   [
+    "g18",
+    "Truhen, Türen, Schlösser aus Eisen (3)",
+    "Stufe 3 · Werkbank · Beruf Holz und Bauhandwerk — Große Lagertruhe, verstärkte Tür, Metall-Türschloss bleiben als Stufe 3 (brauchen Eisenteile vom Schmied – gut fürs Zusammenspiel im Koop).",
+    [
+     "Workbench_StorageChest  ·  Workbench  ·  StorageChest  ←  15 Plank, 5 IronIngot, 1 Metallock",
+     "Workbench_Reinforced_Door  ·  Workbench  ·  Reinforced_Door  ←  5 Plank, 4 IronIngot",
+     "Workbench_MetalDoorLock  ·  Workbench  ·  Metaldoorlock  ←  5 Wood, 3 IronIngot"
+    ]
+   ],
+   [
+    "g19",
+    "Möbel und Einrichtung (16)",
+    "Stufe 1 bis 2 · Werkbank · Beruf Holz und Bauhandwerk — Tische, Hocker, Regale, Wand- und Standfackel, Töpfe, Puppe und Übungspuppe bleiben. Einfache Stücke mit Berufsstufe 1 bis 2. Regal 001 braucht Glas, Übungspuppe braucht Palmblätter – Zutaten werden angepasst.",
+    [
+     "Building_Decoration_Table_001  ·  Workbench  ·  Decoration_Table_001  ←  8 Plank",
+     "Building_Decoration_Table_002  ·  Workbench  ·  Decoration_Table_002  ←  6 Plank",
+     "Building_Decoration_Table_003  ·  Workbench  ·  Decoration_Table_003  ←  8 Plank, 6 Cloth",
+     "Building_Decoration_Table_004  ·  Workbench  ·  Decoration_Table_004  ←  12 Plank, 8 Cloth, 2 Ammo_Bolt",
+     "Building_Decoration_Stool_001  ·  Workbench  ·  Decoration_Stool_001  ←  4 Plank",
+     "Building_Decoration_Stool_002  ·  Workbench  ·  Decoration_Stool_002  ←  4 Plank, 5 Cloth",
+     "Building_Decoration_Stool_003  ·  Workbench  ·  Decoration_Stool_003  ←  4 Plank",
+     "Building_Decoration_Shelf_001  ·  Workbench  ·  Decoration_Shelf_001  ←  2 Plank, 6 Glass",
+     "Building_Decoration_Shelf_002  ·  Workbench  ·  Decoration_Shelf_002  ←  2 Plank, 16 Cloth",
+     "Building_Decoration_Wall_Torch  ·  Workbench  ·  Decoration_Wall_Torch  ←  6 Wood, 1 Cloth",
+     "Building_Decoration_Standing_Torch  ·  Workbench  ·  Decoration_Standing_Torch  ←  8 Wood, 1 Cloth",
+     "Building_Decoration_Pot_001  ·  Workbench  ·  Decoration_Pot_001  ←  4 Clay, 18 Fiber",
+     "Building_Decoration_Pot_002  ·  Workbench  ·  Decoration_Pot_002  ←  4 Clay, 8 RedFlowers, 2 Plank",
+     "Building_Decoration_Pot_003  ·  Workbench  ·  Decoration_Pot_003  ←  4 Clay, 8 BlueFlowers, 2 Plank",
+     "Building_Mannequin  ·  Workbench  ·  Mannequin  ←  18 Wood, 4 IronIngot",
+     "Workbench_Dummy  ·  Workbench  ·  Dummy  ←  10 Wood, 1 IronIngot, 10 Cloth, 8 PalmLeaf"
+    ]
+   ],
+   [
+    "g20",
+    "Teppiche und Bilder (19)",
+    "Werkbank · Vorschlag: nur als Funde — 7 Teppiche und 12 Bilder. Vorschlag: aus der normalen Liste nehmen und als Schmuck-Baupläne zum Finden verteilen – gibt Beute einen Reiz, ohne die Werkbank zu verstopfen. Ob die Motive der Bilder zur Welt passen, musst du dir ansehen.",
+    [
+     "Building_Decoration_Carpet_001  ·  Workbench  ·  Decoration_Carpet_001  ←  12 Cloth",
+     "Building_Decoration_Carpet_002  ·  Workbench  ·  Decoration_Carpet_002  ←  12 Cloth",
+     "Building_Decoration_Carpet_003  ·  Workbench  ·  Decoration_Carpet_003  ←  12 Cloth",
+     "Building_Decoration_Carpet_004  ·  Workbench  ·  Decoration_Carpet_004  ←  12 Cloth",
+     "Building_Decoration_Carpet_005  ·  Workbench  ·  Decoration_Carpet_005  ←  10 Cloth",
+     "Building_Decoration_Carpet_006  ·  Workbench  ·  Decoration_Carpet_006  ←  10 Cloth",
+     "Building_Decoration_Carpet_007  ·  Workbench  ·  Decoration_Carpet_007  ←  5 Cloth",
+     "Building_Decoration_Picture_001  ·  Workbench  ·  Decoration_Picture_001  ←  4 Plank, 12 Cloth",
+     "Building_Decoration_Picture_002  ·  Workbench  ·  Decoration_Picture_002  ←  4 Plank, 12 Cloth",
+     "Building_Decoration_Picture_003  ·  Workbench  ·  Decoration_Picture_003  ←  4 Plank, 16 Cloth",
+     "Building_Decoration_Picture_004  ·  Workbench  ·  Decoration_Picture_004  ←  4 Plank, 16 Cloth",
+     "Building_Decoration_Picture_005  ·  Workbench  ·  Decoration_Picture_005  ←  4 Plank, 16 Cloth",
+     "Building_Decoration_Picture_006  ·  Workbench  ·  Decoration_Picture_006  ←  4 Plank, 16 Cloth",
+     "Building_Decoration_Picture_007  ·  Workbench  ·  Decoration_Picture_007  ←  4 Plank, 8 Cloth",
+     "Building_Decoration_Picture_008  ·  Workbench  ·  Decoration_Picture_008  ←  4 Plank, 8 Cloth",
+     "Building_Decoration_Picture_009  ·  Workbench  ·  Decoration_Picture_009  ←  4 Plank, 8 Cloth",
+     "Building_Decoration_Picture_010  ·  Workbench  ·  Decoration_Picture_010  ←  4 Plank, 18 Cloth",
+     "Building_Decoration_Picture_011  ·  Workbench  ·  Decoration_Picture_011  ←  4 Plank, 18 Cloth",
+     "Building_Decoration_Picture_012  ·  Workbench  ·  Decoration_Picture_012  ←  4 Plank, 18 Cloth"
+    ]
+   ],
+   [
+    "g21",
+    "Kochen am Feuer (8)",
+    "Stufe 1 · Lagerfeuer · von Anfang an — Fleisch und die vier Fische braten bleibt frei. Verbranntes Fleisch bleibt als Strafe fürs Vergessen. Krabbenfleisch fällt weg (es gibt keine Krabben).",
+    [
+     "Campfire_CookedMeat  ·  Campfire  ·  CookedMeat  ←  1 RawMeat",
+     "Campfire_BurnedMeat  ·  Campfire  ·  BurnedMeat  ←  1 CookedMeat",
+     "Usable_CookedFish_1  ·  Campfire  ·  CookedFish_1  ←  1 Fish_1",
+     "Usable_CookedFish_2  ·  Campfire  ·  CookedFish_2  ←  1 Fish_2",
+     "Usable_CookedFish_3  ·  Campfire  ·  CookedFish_3  ←  1 Fish_3",
+     "Usable_CookedFish_4  ·  Campfire  ·  CookedFish_4  ←  1 Fish_4",
+     "Campfire_CookedCrabMeat  ·  Campfire  ·  CookedCrabMeat  ←  1 RawCrabMeat",
+     "Campfire_BurnedCrabMeat  ·  Campfire  ·  BurnedCrabMeat  ←  1 CookedCrabMeat"
+    ]
+   ],
+   [
+    "g22",
+    "Heilung und Kräuter (4)",
+    "Stufe 1 · Hand und Mörser · von Anfang an — Unsere Verbände und Kräutertränke bleiben Start-Rezepte. Sie werden später die Grundstufe der Heilkunde.",
+    [
+     "Ash_Recipe_Bandage  ·  Character  ·  2x Ash_Bandage  ←  2 Ash_Linen, 1 Ash_Herb_Yarrow",
+     "Ash_Recipe_MossBandage  ·  Mortar  ·  Ash_Bandage  ←  3 Ash_Herb_Moss, 1 Ash_Linen",
+     "Ash_Recipe_HerbalDrink  ·  Mortar  ·  HerbalDrink  ←  2 Ash_Herb_Yarrow, 1 Ash_Herb_Nettle",
+     "Ash_Recipe_NettleDrink  ·  Mortar  ·  HerbalDrink  ←  3 Ash_Herb_Nettle, 1 Ash_Berries"
+    ]
+   ],
+   [
+    "g23",
+    "ESRPG-Alchemie (13)",
+    "Mörser, Mühlstein, Kessel, Pressfass · Vorschlag: vorerst raus — Rote und blaue Blumen zerreiben, rote/blaue Tränke, Essenzen, Kräuterbasis (braucht Palmblätter), Kessel, Mühlstein, Pressfass. Vorschlag: aus den Listen nehmen, bis der Beruf Alchemie gebaut wird – dann mit eigenen Zutaten neu ordnen.",
+    [
+     "Mortar_ShreddedRedFlowers  ·  Mortar  ·  ShreddedRedFlowers  ←  2 RedFlowers",
+     "Millstone_ShreddedRedFlowers  ·  MillStone  ·  ShreddedRedFlowers  ←  2 RedFlowers",
+     "Mortar_ShreddedBlueFlowers  ·  Mortar  ·  ShreddedBlueFlowers  ←  2 BlueFlowers",
+     "Millstone_ShreddedBlueFlowers  ·  MillStone  ·  ShreddedBlueFlowers  ←  2 BlueFlowers",
+     "AlchemicalCauldron_RedDrink  ·  AlchemicalCauldron  ·  RedDrink  ←  10 ShreddedRedFlowers, 1 WaterJar",
+     "AlchemicalCauldron_BlueDrink  ·  AlchemicalCauldron  ·  BlueDrink  ←  10 ShreddedBlueFlowers, 1 WaterJar",
+     "AlchemicalCauldron_HerbalDrink  ·  AlchemicalCauldron  ·  HerbalDrink  ←  2 DistilledEssence",
+     "AlchemicalCauldron_FHerbalDrink  ·  AlchemicalCauldron  ·  FortifiedHerbalDrink  ←  5 DistilledEssence",
+     "AlchemicalCauldron_DistilledEssence  ·  AlchemicalCauldron  ·  DistilledEssence  ←  4 ShreddedBlueFlowers, 4 ShreddedRedFlowers, 1 HerbalBase",
+     "PressBarrel_HerbalBase  ·  PressBarrel  ·  HerbalBase  ←  2 PalmLeaf, 4 Fiber",
+     "Workbench_AlchemicalCauldron  ·  Workbench  ·  AlchemicalCauldron  ←  1 Campfire, 7 IronIngot, 10 WaterJar",
+     "Workbench_Millstone  ·  Workbench  ·  MillStone  ←  25 Stone, 25 Fiber, 30 Wood",
+     "Workbench_PressBarrel  ·  Workbench  ·  PressBarrel  ←  10 Plank, 5 IronIngot, 1 Piston"
+    ]
+   ],
+   [
+    "g24",
+    "Wasser, Glas und Krüge (5)",
+    "Stufe 1 bis 3 · Brunnen, Wasserspeicher, Ofen — Krug am Brunnen und Wasserspeicher füllen bleibt (dazu jetzt Füllen am Fluss). Der Krug braucht Glas aus Sand – Sand gibt es nicht. Vorschlag: Tonkrug aus Lehm am Lagerfeuer als Stufe 1; Glas später. Wasserspeicher bleibt als Stufe 3.",
+    [
+     "Well_WaterJar  ·  Well  ·  WaterJar  ←  1 Jar",
+     "WaterStorage_WaterJar  ·  WaterStorage  ·  WaterJar  ←  1 Jar",
+     "Building_WaterStorage  ·  Workbench  ·  WaterStorage  ←  8 Wood, 12 Stone, 4 IronIngot, 18 Cloth",
+     "Workbench_Jar  ·  Workbench  ·  Jar  ←  2 Glass",
+     "Furnace_Glass  ·  Furnace  ·  Glass  ←  3 Sand"
+    ]
+   ],
+   [
+    "g25",
+    "Landwirtschaft und Tiere (11)",
+    "Werkbank · eigener Beruf, später — Beete, Hühner- und Schweinestall, Futtertröge, Schlammpfuhl, Kompost, Dünger, Maisschrot. Vorschlag: vorerst unverändert an der Werkbank lassen und nicht sortieren; wird mit dem Beruf Landwirtschaft geordnet. Zutaten mit Palmblättern und Glas werden dann ersetzt.",
+    [
+     "Building_Farming_CropPlot_Small  ·  Workbench  ·  Farming_CropPlot_Small  ←  4 Plank, 12 Cloth, 24 Clay",
+     "Building_Farming_CropPlot_Medium  ·  Workbench  ·  Farming_CropPlot_Medium  ←  8 Plank, 24 Cloth, 48 Clay",
+     "Building_Farming_CropPlot_Large  ·  Workbench  ·  Farming_CropPlot_Large  ←  12 Plank, 32 Cloth, 60 Clay",
+     "Building_Farming_ChickenCoop  ·  Workbench  ·  Farming_ChickenCoop  ←  14 Plank, 18 PalmLeaf",
+     "Building_Farming_ChickenFeeder  ·  Workbench  ·  Farming_ChickenFeeder  ←  1 Shovel, 8 Glass, 100 ShreddedCorn",
+     "Building_Farming_PigCoop  ·  Workbench  ·  Farming_PigCoop  ←  6 Wood, 16 Plank, 9 Cloth, 18 PalmLeaf",
+     "Building_Farming_PigFeeder  ·  Workbench  ·  Farming_PigFeeder  ←  4 Wood, 8 Cloth, 3 Beet",
+     "Building_Farming_MudPile  ·  Workbench  ·  Farming_MudPile  ←  8 Clay",
+     "Workbench_CompostBin  ·  Workbench  ·  CompostBin  ←  10 Plank, 15 Fiber, 5 PalmLeaf",
+     "AlchemicalCauldron_Fertilizer  ·  AlchemicalCauldron  ·  Fertilizer  ←  3 Spoiledcoconut, 5 Fiber",
+     "Component_ShreddedCorn  ·  Mortar/MillStone  ·  10x ShreddedCorn  ←  1 Corn"
+    ]
+   ],
+   [
+    "g26",
+    "Reparatur-Kits (2)",
+    "Hand und Werkbank · offen — Leichtes und großes Reparatur-Kit. Da die Werkbank künftig gegen Material repariert: Vorschlag, nur das leichte Kit als Notlösung für unterwegs zu behalten (Stufe 3, Schmieden) und das große zu streichen.",
+    [
+     "RepairKit_Light  ·  Character  ·  RepairKit_Light  ←  6 Wood, 4 Cloth, 5 IronOre",
+     "RepairKitAdvanced  ·  Workbench  ·  RepairKitAdvanced  ←  18 IronIngot, 12 Cloth"
+    ]
+   ],
+   [
+    "g27",
+    "Knochenwaffen (2)",
+    "Hand · Vorschlag: auf unsere Knochen umstellen — Knochenhammer und Knochen-Stangenwaffe brauchen Quest-Knochen. Vorschlag: auf unsere Knochen (liegen im Tal, haben heute keinen Zweck) umstellen und als Stufe-1-Waffen behalten.",
+    [
+     "Weapon_Bone_Hammer  ·  Character  ·  Bone_Hammer  ←  6 Wood, 4 Quest_Bones, 1 Cloth",
+     "Weapon_Bone_Polearm  ·  Character  ·  Bone_Polearm  ←  7 Wood, 5 Quest_Bones"
+    ]
+   ],
+   [
+    "g28",
+    "Passt nicht zur Welt (18)",
+    "Vorschlag: raus — Kühlschrank, Flüssigbrennstoff (3), Aquarium, Schwefel und Pulver (4), Pökelsalz (2), Seestern-Sachen (Splitter, Axt, Zauntor, Meertrank), kaputte Schaufel, Schaufelständer. Aus den Listen nehmen.",
+    [
+     "Workbench_Fridge  ·  Workbench  ·  Fridge  ←  10 Plank, 10 Cloth, 3 IronIngot, 1 Stone",
+     "AlchemicalCauldron_Fuel_1  ·  AlchemicalCauldron  ·  Fuel  ←  2 Spoiledbanana, 5 Coal, 1 Jar",
+     "AlchemicalCauldron_Fuel_2  ·  AlchemicalCauldron  ·  Fuel  ←  2 SpoiledMeat, 5 Coal, 1 Jar",
+     "AlchemicalCauldron_Fuel_3  ·  AlchemicalCauldron  ·  Fuel  ←  2 Spoiledcoconut, 5 Coal, 1 Jar",
+     "Building_Decoration_Aqua_001  ·  Workbench  ·  Decoration_Aqua_001  ←  12 Plank, 8 WaterJar, 24 Glass, 2 Stone",
+     "Mortar_Sulfur  ·  Mortar  ·  Sulfur  ←  2 Flint, 1 Stone",
+     "Millstone_Sulfur  ·  MillStone  ·  Sulfur  ←  2 Flint, 1 Stone",
+     "Mortal_Powder  ·  Mortar  ·  Powder  ←  1 Sulfur, 1 Coal",
+     "Millstone_Powder  ·  MillStone  ·  Powder  ←  1 Sulfur, 1 Coal",
+     "Mortar_CanningSalt  ·  Mortar  ·  CanningSalt  ←  2 CrudeSalt, 1 Sulfur",
+     "Millstone_CanningSalt  ·  MillStone  ·  CanningSalt  ←  2 CrudeSalt, 1 Sulfur",
+     "Mortar_StarfishFractions  ·  Mortar  ·  Starfishfractions  ←  1 Starfish",
+     "Millstone_StarfishFractions  ·  MillStone  ·  Starfishfractions  ←  1 Starfish",
+     "Weapon_Starfish_Axe  ·  Character  ·  Starfish_Axe  ←  6 Plank, 1 Starfish",
+     "Building_Farming_Fence_Gate_002  ·  Workbench  ·  Farming_Fence_Gate_002  ←  5 Plank, 9 Cloth, 4 Starfish",
+     "AlchemicalCauldron_SeaDrink  ·  AlchemicalCauldron  ·  Seadrink  ←  1 Starfishfractions, 5 DistilledEssence",
+     "Character_BrokenShovel  ·  Character/Workbench  ·  BrokenShovel  ←  1 Shovel",
+     "Building_Decoration_ShovelStand  ·  Workbench  ·  Decoration_ShovelStand  ←  1 Shovel, 8 Quest_Bones, 4 Cloth"
+    ]
+   ],
+   [
+    "g29",
+    "Schusswaffen und Sprengstoff (17)",
+    "schon heute in keiner Liste · bleibt draußen — Pistolen, Gewehre, Granatwerfer, Munition, Bomben, Zünder, Mine. Stehen schon in keiner Liste. Vorschlag: so lassen, nie anbieten.",
+    [
+     "Ranged_Pistol  ·  –  ·  Pistol  ←  5 Plank, 8 IronIngot",
+     "Ranged_Pistol_Gold  ·  –  ·  Pistol_Gold  ←  5 Plank, 3 IronIngot, 6 GoldIngot",
+     "Ranged_Blunderbuss  ·  –  ·  Blunderbuss  ←  8 Plank, 16 IronIngot, 8 Cloth",
+     "Ranged_Rifle  ·  –  ·  Rifle  ←  14 Plank, 18 IronIngot, 8 Cloth, 12 Glass",
+     "Ammo_Pistol  ·  –  ·  5x Ammo_Pistol  ←  2 IronIngot",
+     "Ammo_Blunderbuss  ·  –  ·  6x Ammo_Blunderbuss  ←  3 IronIngot",
+     "Ammo_Rifle  ·  –  ·  Ammo_Rifle  ←  1 IronIngot",
+     "Ammo_AssaultRifle  ·  –  ·  50x Ammo_AssaultRifle  ←  24 Powder, 50 Ammo_Rifle, 1 GoldIngot",
+     "Weapon_AssaultRifle  ·  –  ·  AssaultRifle  ←  1 Sword_002, 6 GoldIngot, 28 IronIngot, 12 Plank",
+     "Weapon_GoldBlunderbuss  ·  –  ·  GoldBlunderbuss  ←  8 Plank, 12 GoldIngot, 8 Cloth",
+     "Weapon_GrenadeLauncher  ·  –  ·  GrenadeLauncher  ←  16 Plank, 38 IronIngot, 14 Cloth",
+     "Ammo_GrenadeLauncher  ·  –  ·  Ammo_GrenadeLauncher  ←  12 Powder, 1 GoldIngot, 3 IronIngot",
+     "Weapon_Bomb  ·  –  ·  Bomb  ←  4 IronIngot, 12 Powder",
+     "Weapon_Bomb_Contact  ·  –  ·  Bomb_Contact  ←  4 IronIngot, 24 Powder, 4 Cloth",
+     "Weapon_Bomb_Remote  ·  –  ·  Bomb_Remote  ←  2 WaterJar, 4 Cloth, 24 Powder",
+     "Tool_Detonator  ·  –  ·  Detonator  ←  1 Banana, 4 Cloth, 2 IronIngot",
+     "Building_Trap_Mine  ·  –  ·  Trap_Mine  ←  6 IronIngot, 24 Powder"
+    ]
+   ],
+   [
+    "g30",
+    "Forschung und ESRPG-Quests (8)",
+    "Forschungstisch · unverändert, später — Forschungstisch, Schriftrolle und Buch des Wissens (geben nur Erfahrung) und die fünf ESRPG-Quest-Rezepte. Vorschlag: Forschungstisch vorerst aus der Werkbank nehmen; er könnte später die Station werden, an der man gefundene Baupläne lernt. Quest-Rezepte bleiben unangetastet.",
+    [
+     "Workbench_ResearchTable  ·  Workbench  ·  ResearchTable  ←  10 Plank, 5 IronIngot, 15 Glass, 5 Fiber",
+     "ResearchTable_Scrollofknowledge  ·  ResearchTable  ·  Scrollofknowledge  ←  1 Ancientknowledge",
+     "ResearchTable_Bookofknowledge  ·  ResearchTable  ·  Bookofknowledge  ←  3 Ancientknowledge",
+     "Quest_BoneDust  ·  –  ·  Quest_BoneDust  ←  3 Quest_Bones",
+     "Quest_BoneMechanism  ·  –  ·  Quest_BoneMechanism  ←  10 Quest_BoneDust, 4 GoldIngot, 6 IronIngot",
+     "Quest_StarfishNecklace  ·  –  ·  Quest_StarfishNecklace  ←  12 Starfish, 2 Cloth",
+     "Quest_BoneMechanism_Blueprint  ·  –  ·  Quest_BoneMechanism_Blueprint  ←  1 Quest_StonePlate",
+     "Quest_StarfishNecklace_Blueprint  ·  –  ·  Quest_StarfishNecklace_Blueprint  ←  1 Quest_WoodenPlate"
+    ]
+   ]
+  ]
+ }
+];
+const ALL = GROUPS.flatMap(g => g.items.map(([id]) => id));
+
+const state = {};           // id -> {status, note}
+
+let db = null, canWrite = true;
+
+const LOCAL_KEY = "ash-crafting-rezepte";
+
+
+
+function loadLocal() {
+
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}")); } catch (e) {}
+
+}
+
+function saveLocal() {
+
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+
+}
+
+
+
+function build() {
+
+  const root = document.getElementById("groups");
+
+  for (const g of GROUPS) {
+
+    const sec = document.createElement("section");
+
+    sec.className = "group";
+
+    const h2 = document.createElement("h2");
+
+    h2.textContent = g.title;
+
+    if (g.hint) { const s = document.createElement("small"); s.textContent = g.hint; h2.append(s); }
+
+    const ul = document.createElement("ul");
+
+    ul.className = "items";
+
+    for (const [id, title, hint, rows] of g.items) {
+
+      const li = document.createElement("li");
+
+      li.className = "item"; li.id = "item-" + id; li.dataset.status = "open";
+
+      li.innerHTML = `
+
+        <div class="text"><div class="t"></div><div class="h"></div></div>
+
+        <div class="state" role="group">
+
+          <button type="button" class="b-ok" id="ok-${id}" aria-pressed="false">Passt</button>
+
+          <button type="button" class="b-bad" id="bad-${id}" aria-pressed="false">Ändern</button>
+
+        </div>
+
+        <button type="button" class="addnote" id="addnote-${id}">Notiz hinzufügen</button>
+
+        <div class="note" hidden><textarea id="note-${id}" placeholder="Was soll anders sein?"></textarea><div class="saved"></div></div>`;
+
+      li.querySelector(".t").textContent = title;
+
+      fillHint(li.querySelector(".h"), hint);
+      if (rows && rows.length) {
+        const d = document.createElement("details");
+        d.className = "rows";
+        const sm = document.createElement("summary");
+        sm.textContent = rows.length + " Rezepte zeigen";
+        const ul2 = document.createElement("ul");
+        for (const r of rows) { const x = document.createElement("li"); x.textContent = r; ul2.append(x); }
+        d.append(sm, ul2);
+        li.querySelector(".text").append(d);
+      }
+
+      li.querySelector(".state").setAttribute("aria-label", title);
+
+      li.querySelector(".b-ok").addEventListener("click", () => setStatus(id, "ok"));
+
+      li.querySelector(".b-bad").addEventListener("click", () => setStatus(id, "problem"));
+
+      li.querySelector(".addnote").addEventListener("click", () => { showNote(li, true); li.querySelector("textarea").focus(); });
+
+      const ta = li.querySelector("textarea");
+
+      let timer = null;
+
+      ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => saveNote(id, ta.value), 800); });
+
+      ta.addEventListener("blur", () => { clearTimeout(timer); saveNote(id, ta.value); });
+
+      ul.append(li);
+
+    }
+
+    sec.append(h2, ul);
+
+    root.append(sec);
+
+  }
+
+}
+
+
+
+// Befehle "ke * Name Zahl" im Text werden zu Knöpfen, die den Befehl kopieren
+
+const CMD = /(ke \* [A-Za-z]+ [0-9.]+)/g;
+
+function cmdButton(cmd) {
+
+  const b = document.createElement("button");
+
+  b.type = "button"; b.className = "cmd"; b.textContent = cmd;
+
+  b.title = "Befehl kopieren";
+
+  b.addEventListener("click", async () => {
+
+    try { await navigator.clipboard.writeText(cmd); }
+
+    catch (e) {
+
+      const r = document.createRange(); r.selectNodeContents(b);
+
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+
+    }
+
+    b.classList.add("copied");
+
+    setTimeout(() => b.classList.remove("copied"), 1600);
+
+  });
+
+  return b;
+
+}
+
+function fillHint(el, text) {
+
+  el.textContent = "";
+
+  for (const part of text.split(CMD)) {
+
+    if (!part) continue;
+
+    el.append(CMD.test(part) ? cmdButton(part) : document.createTextNode(part));
+
+    CMD.lastIndex = 0;
+
+  }
+
+}
+
+document.querySelectorAll("[data-cmd]").forEach(el => el.replaceWith(cmdButton(el.dataset.cmd)));
+
+
+
+function showNote(li, on) {
+
+  li.querySelector(".note").hidden = !on;
+
+  li.querySelector(".addnote").hidden = on;
+
+}
+
+
+
+function render() {
+
+  let ok = 0, bad = 0;
+
+  const onlyOpen = document.getElementById("only-open").checked;
+
+  for (const id of ALL) {
+
+    const s = state[id] || {};
+
+    const status = s.status || "open";
+
+    if (status === "ok") ok++; else if (status === "problem") bad++;
+
+    const li = document.getElementById("item-" + id);
+
+    li.dataset.status = status;
+
+    li.querySelector(".b-ok").setAttribute("aria-pressed", String(status === "ok"));
+
+    li.querySelector(".b-bad").setAttribute("aria-pressed", String(status === "problem"));
+
+    const ta = li.querySelector("textarea");
+
+    if (document.activeElement !== ta) ta.value = s.note || "";
+
+    showNote(li, status === "problem" || !!s.note || document.activeElement === ta);
+
+    li.classList.toggle("hide", onlyOpen && status === "ok");
+
+  }
+
+  const n = ALL.length;
+
+  document.getElementById("n-ok").textContent = ok + " passt";
+
+  document.getElementById("n-bad").textContent = bad + " ändern";
+
+  document.getElementById("n-open").textContent = (n - ok - bad) + " offen";
+
+  document.getElementById("bar-ok").style.width = (ok / n * 100) + "%";
+
+  document.getElementById("bar-bad").style.width = (bad / n * 100) + "%";
+
+}
+
+
+
+function setSync(text) { document.getElementById("sync").textContent = text; }
+
+
+
+async function write(id) {
+
+  const s = state[id] || {};
+
+  saveLocal();
+
+  if (!db || !canWrite) return;
+
+  try {
+
+    await db.doc("gruppen/" + id).set({ status: s.status || "open", note: s.note || "", updatedAt: new Date().toISOString() });
+
+    setSync("Gespeichert – Claude sieht deine Markierungen.");
+
+  } catch (e) {
+
+    if (e && e.code === "invalid_argument") { canWrite = false; setSync("Nur lesen: Du kannst hier nichts ändern."); }
+
+    else setSync("Speichern gerade nicht möglich – die Markierung bleibt in diesem Browser erhalten.");
+
+  }
+
+}
+
+
+
+function setStatus(id, status) {
+
+  const cur = state[id] || {};
+
+  const next = cur.status === status ? "open" : status;   // nochmal klicken = zurück auf offen
+
+  state[id] = { ...cur, status: next };
+
+  render();
+
+  write(id);
+
+}
+
+
+
+function saveNote(id, value) {
+
+  const cur = state[id] || {};
+
+  if ((cur.note || "") === value) return;
+
+  state[id] = { ...cur, note: value };
+
+  const saved = document.querySelector("#item-" + id + " .saved");
+
+  if (saved) saved.textContent = "Notiz gespeichert";
+
+  render();
+
+  write(id);
+
+}
+
+
+
+document.getElementById("only-open").addEventListener("change", render);
+
+loadLocal();
+
+build();
+
+render();
+
+
+
+(async () => {
+
+  try { db = window.claude ? await window.claude.use("db") : null; } catch (e) { db = null; }
+
+  if (!db) { setSync("Ohne Verbindung: Markierungen bleiben nur in diesem Browser."); return; }
+
+  setSync("Verbunden – Claude sieht deine Markierungen.");
+
+  db.collection("gruppen").onSnapshot(snap => {
+
+    for (const d of snap.docs) {
+
+      const v = d.data();
+
+      if (v) state[d.id] = { status: v.status || "open", note: v.note || "" };
+
+    }
+
+    saveLocal();
+
+    render();
+
+  }, err => setSync(err && err.code === "revoked" ? "Zugriff beendet." : "Live-Abgleich unterbrochen – bitte Seite neu laden."));
+
+})();
+
+</script>
