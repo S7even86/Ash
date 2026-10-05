@@ -1,0 +1,819 @@
+<title>Ash Testlauf Tal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+
+<style>
+
+  /* Aufbau: eine Spalte, oben der feste Zählerstand, darunter Tasten/Konsole zum Aufklappen, dann die Prüfpunkte in Gruppen */
+
+  :root {
+
+    --bg: #eef0ec;
+
+    --panel: #f8f9f6;
+
+    --ink: #1f2420;
+
+    --muted: #5d665e;
+
+    --line: #d3d8d0;
+
+    --moss: #3f6b34;
+
+    --moss-soft: #dfe9d8;
+
+    --ember: #b4481f;
+
+    --ember-soft: #f4ddd2;
+
+    --chip: #e4e8e1;
+
+    --focus: #2f6fb3;
+
+    --font-head: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+    --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  }
+
+  @media (prefers-color-scheme: dark) {
+
+    :root:not([data-theme="light"]) {
+
+      color-scheme: dark;
+
+      --bg: #161a17;
+
+      --panel: #1f2420;
+
+      --ink: #e7ebe4;
+
+      --muted: #9aa597;
+
+      --line: #333b34;
+
+      --moss: #8cc27a;
+
+      --moss-soft: #263a22;
+
+      --ember: #f08a5d;
+
+      --ember-soft: #3d2419;
+
+      --chip: #2a302b;
+
+      --focus: #7fb2ea;
+
+    }
+
+  }
+
+  :root[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --bg: #161a17;
+
+    --panel: #1f2420;
+
+    --ink: #e7ebe4;
+
+    --muted: #9aa597;
+
+    --line: #333b34;
+
+    --moss: #8cc27a;
+
+    --moss-soft: #263a22;
+
+    --ember: #f08a5d;
+
+    --ember-soft: #3d2419;
+
+    --chip: #2a302b;
+
+    --focus: #7fb2ea;
+
+  }
+
+
+
+  body {
+
+    background: var(--bg);
+
+    color: var(--ink);
+
+    font-family: var(--font-body);
+
+    font-size: 16px;
+
+    line-height: 1.45;
+
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; }
+
+
+
+  header.top { display: grid; gap: 10px; margin-bottom: 18px; }
+
+  .eyebrow { font-family: var(--font-head); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); }
+
+  h1 { font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 1.05; margin: 0; text-wrap: balance; }
+
+  .lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+
+
+  .summary {
+
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+
+    padding: 12px 14px; margin-bottom: 18px;
+
+  }
+
+  .bar { flex: 1 1 220px; height: 10px; border-radius: 99px; background: var(--chip); overflow: hidden; display: flex; }
+
+  .bar i { display: block; height: 100%; }
+
+  .bar .ok { background: var(--moss); }
+
+  .bar .bad { background: var(--ember); }
+
+  .counts { display: flex; gap: 14px; font-family: var(--font-head); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+  .counts .c-ok { color: var(--moss); }
+
+  .counts .c-bad { color: var(--ember); }
+
+  .toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+
+  .sync { font-size: 13px; color: var(--muted); width: 100%; }
+
+
+
+  details.keys { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+
+  details.keys summary { cursor: pointer; padding: 10px 14px; font-family: var(--font-head); font-weight: 600; font-size: 17px; }
+
+  .keys-body { padding: 0 14px 14px; display: grid; gap: 12px; }
+
+  .keys-body p { margin: 0; font-size: 15px; }
+
+  .keys-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  kbd { font-family: var(--font-head); font-weight: 600; font-size: 14px; background: var(--chip); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; }
+
+  .keys-grid span { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+
+  .cmds { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+  .cmds li { display: grid; grid-template-columns: minmax(0, 250px) 1fr; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+
+  code { font-family: var(--font-mono); font-size: 13px; background: var(--chip); border-radius: 5px; padding: 2px 6px; overflow-wrap: anywhere; }
+
+  button.cmd {
+
+    font-family: var(--font-mono); font-size: 13px; color: var(--ink); background: var(--chip);
+
+    border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; cursor: pointer;
+
+    display: inline-flex; align-items: baseline; gap: 6px; margin: 1px 0;
+
+  }
+
+  button.cmd::after { content: "kopieren"; font-family: var(--font-body); font-size: 11px; color: var(--muted); }
+
+  button.cmd.copied::after { content: "kopiert ✓"; color: var(--moss); }
+
+  button.cmd:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .rule { border-left: 4px solid var(--ember); padding-left: 10px; }
+
+  .known { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); display: grid; gap: 3px; }
+
+
+
+  section.group { margin-bottom: 22px; }
+
+  section.group h2 {
+
+    font-family: var(--font-head); font-weight: 700; font-size: 22px; margin: 0 0 8px;
+
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+
+  }
+
+  section.group h2 small { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--muted); }
+
+  ul.items { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+
+  li.item { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 12px 14px; border-top: 1px solid var(--line); border-left: 4px solid transparent; }
+
+  li.item:first-child { border-top: 0; }
+
+  li.item[data-status="ok"] { border-left-color: var(--moss); }
+
+  li.item[data-status="problem"] { border-left-color: var(--ember); background: var(--ember-soft); }
+
+  .text { min-width: 0; }
+
+  .text .t { font-weight: 600; }
+
+  .text .h { font-size: 14px; color: var(--muted); }
+
+  .state { display: flex; gap: 6px; align-items: flex-start; }
+
+  .state button {
+
+    font-family: var(--font-head); font-weight: 600; font-size: 15px; cursor: pointer;
+
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+
+    border-radius: 7px; padding: 6px 11px; min-width: 82px;
+
+  }
+
+  .state button:focus-visible, textarea:focus-visible, .toggle input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .state button.b-ok[aria-pressed="true"] { background: var(--moss); border-color: var(--moss); color: var(--panel); }
+
+  .state button.b-bad[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--panel); }
+
+  .note { grid-column: 1 / -1; }
+
+  .note textarea {
+
+    width: 100%; box-sizing: border-box; min-height: 58px; resize: vertical;
+
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--panel);
+
+    border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px;
+
+  }
+
+  .note .saved { font-size: 12px; color: var(--muted); min-height: 1em; }
+
+  .addnote { background: none; border: 0; padding: 0; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; justify-self: start; grid-column: 1 / -1; }
+
+  li.item.hide { display: none; }
+
+
+
+  @media (max-width: 560px) {
+
+    li.item { grid-template-columns: 1fr; }
+
+    .state button { flex: 1; }
+
+    h1 { font-size: 28px; }
+
+    .cmds li { grid-template-columns: 1fr; }
+
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .bar i { transition: width .25s ease; }
+
+  }
+
+</style>
+
+
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Ash · Brushify-Tal · Stand 05.10. abends</div>
+    <h1>Testlauf Tal</h1>
+    <p class="lede">Alles, was am 05.10. im neuen Tal gebaut wurde: Fluss und Seen, Schwimmen, Banditenlager, Karte, Sonne, Nebel und Bildrate. Markiere jeden Punkt mit <strong>Geht</strong> oder <strong>Problem</strong> und schreib bei Problemen kurz dazu, was passiert ist. Claude liest deine Markierungen direkt aus.</p>
+  </header>
+
+  <div class="summary" id="summary">
+
+    <div class="counts"><span class="c-ok" id="n-ok">0 geht</span><span class="c-bad" id="n-bad">0 Probleme</span><span id="n-open">0 offen</span></div>
+
+    <div class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="bad" id="bar-bad"></i></div>
+
+    <label class="toggle"><input type="checkbox" id="only-open"> nur offene zeigen</label>
+
+    <div class="sync" id="sync">Verbinde …</div>
+
+  </div>
+
+
+
+  <details class="keys" id="keys" open>
+
+    <summary>Vorbereitung, Tasten und Konsole</summary>
+
+    <div class="keys-body">
+      <p><strong>Karte:</strong> <strong>L_AshValley</strong> (Ash › World › Maps). Die Karte lädt im Editor über <strong>Ash_Ladebereich_Tal</strong> ganz (Anleitung Abschnitt 5).</p>
+      <p><strong>Play:</strong> für die meisten Punkte <strong>1 Spieler</strong> (Pfeil neben ▶ › Number of Players). Für die Koop-Punkte 2 Spieler – vorher Browser und andere Programme schließen, sonst läuft der Grafikspeicher über (8 fps).</p>
+      <p><strong>Orte:</strong> Start an der Zugbrücke. Banditenlager = das Dorf nordwestlich vom Start (X 1.412 / Y 821). Großer See südwestlich (X 928 / Y 641), See 1 im Norden am Fluss (X 1.690 / Y 1.372), See 2 kurz vor dem großen See. Ruine im Norden (X 1.556 / Y 634).</p>
+      <div class="keys-grid">
+        <span><kbd>^</kbd> Konsole</span>
+        <span><code>ke * SetTimeOfDay 7</code> Uhrzeit</span>
+        <span><code>ke * SetWeatherIndex 0</code> klar</span>
+        <span><code>stat fps</code> Bildrate</span>
+      </div>
+      <p class="rule">Norden ist auf Karte und Minikarte oben (+X). In der Top-Ansicht des Editors steht die Karte auf dem Kopf.</p>
+      <ul class="known">
+        <li>Bäume, Büsche und Ressourcen fehlen noch (die Demo-Foliage hast du entfernt) – kommt als nächstes.</li>
+        <li>Streaming ist vorbereitet, aber erst an, wenn du den Haken in den World Settings setzt (Anleitung Abschnitt 13).</li>
+        <li>Fernmodelle (HLOD) kommen nach den Ressourcen.</li>
+        <li>Die Ruine ist eine erste, noch magere Anordnung.</li>
+      </ul>
+    </div>
+  </details>
+
+
+
+  <main id="groups"></main>
+
+</div>
+
+
+
+<script>
+
+const GROUPS = [
+ {
+  "id": "w",
+  "title": "Fluss und Seen",
+  "hint": "vom Start nach Norden zur Quelle, dann flussab bis zum Westrand",
+  "items": [
+   [
+    "ta1",
+    "Fluss durchgehend",
+    "Von der Quelle am Nordrand über See 1, See 2 und den großen See durch die Schlucht bis über den Westrand: überall Wasser, keine Lücken."
+   ],
+   [
+    "ta2",
+    "Keine Wasserwände",
+    "Nirgends steht Wasser als Wand über dem Ufer. Besonders prüfen: Mündung in den großen See (X 957 / Y 703) und die Stromschnelle nördlich vom Lager."
+   ],
+   [
+    "ta3",
+    "Ufer und Bett",
+    "Ufer laufen weich aus, das Flussbett sieht natürlich aus. Felsen am Ufer schweben nicht und stecken nicht zu tief im Boden."
+   ],
+   [
+    "ta4",
+    "Seen",
+    "Die drei Seen haben glattes Wasser und einen Uferrand; das Wasser sieht aus wie der Fluss."
+   ],
+   [
+    "ta5",
+    "Schlucht",
+    "In deiner Schlucht im Südwesten fließt der Fluss bis an den Kartenrand."
+   ]
+  ]
+ },
+ {
+  "id": "s",
+  "title": "Schwimmen und Trinken",
+  "hint": "an mehreren Stellen",
+  "items": [
+   [
+    "ta6",
+    "Schwimmen im Fluss",
+    "An mehreren Stellen ins Wasser: die Figur schwimmt, auch an der Stromschnelle und in der Schlucht."
+   ],
+   [
+    "ta7",
+    "Schwimmen in den Seen",
+    "In allen drei Seen schwimmt die Figur; in der Mitte kann man tauchen (bis 3–4 m tief)."
+   ],
+   [
+    "ta8",
+    "Trinken und Krug",
+    "Am Ufer auf die Wasserfläche schauen: E kurz trinkt, E halten füllt den Krug. Am Fluss und an einem See probieren."
+   ],
+   [
+    "ta9",
+    "Unterwasser-Bild",
+    "Im Fluss grünlich-klar, in den Seen blauer mit weiterer Sicht. Passt das?"
+   ]
+  ]
+ },
+ {
+  "id": "b",
+  "title": "Banditenlager",
+  "hint": "das ganze Demo-Dorf",
+  "items": [
+   [
+    "ta10",
+    "Leer aus der Ferne",
+    "Vom Start aus (über 250 m entfernt) sind keine Banditen zu sehen."
+   ],
+   [
+    "ta11",
+    "Banditen erscheinen",
+    "Näher als etwa 150 m herangehen: 12 Banditen sind da – Nahkämpfer im Dorf, Bogenschützen auf Türmen und Plattformen, der Anführer im Palisadenring."
+   ],
+   [
+    "ta12",
+    "Kampf",
+    "Die Banditen greifen an, Bogenschützen schießen, die Figur kann sich wehren."
+   ],
+   [
+    "ta13",
+    "Weggehen und zurück",
+    "Ein paar Banditen töten, über 250 m weggehen, zurückkommen: genau die Überlebenden sind wieder da, die Toten liegen noch."
+   ],
+   [
+    "ta14",
+    "Lagerfeuer",
+    "Die Feuer im Lager wärmen und verbrennen, wenn man hineinläuft."
+   ],
+   [
+    "ta15",
+    "Aussehen",
+    "Palisade, Türme, Zelte und Kram passen ins Dorf. Was soll anders stehen? (Alles darf von Hand verschoben werden.)"
+   ]
+  ]
+ },
+ {
+  "id": "k",
+  "title": "Karte, Sonne, Nebel",
+  "hint": "",
+  "items": [
+   [
+    "ta16",
+    "Minikarte",
+    "Die Minikarte zeigt die Landschaft (nicht mehr weiß), Fluss und Seen sind zu erkennen, sie dreht mit der Blickrichtung."
+   ],
+   [
+    "ta17",
+    "Große Karte",
+    "Die große Karte zeigt das ganze Tal, Norden oben, dein N-Zeichen am oberen Rand."
+   ],
+   [
+    "ta18",
+    "Sonnenbahn",
+    "ke * SetTimeOfDay 7, dann 12, dann 18: Sonne im Osten, mittags im Süden, abends im Westen."
+   ],
+   [
+    "ta19",
+    "Kein Dauer-Dunst",
+    "Klares Wetter um 13 Uhr: klare Sicht bis zu den Bergen, kein milchiger Schleier mehr. Morgens (vor 11:30) darf an manchen Tagen Morgennebel liegen."
+   ],
+   [
+    "ta20",
+    "Gesamt-Look",
+    "Belichtung ist jetzt etwas dunkler (−2,2). Düster genug, zu dunkel, oder noch zu hell?"
+   ]
+  ]
+ },
+ {
+  "id": "r",
+  "title": "Ruine und Bildrate",
+  "hint": "",
+  "items": [
+   [
+    "ta21",
+    "Ruine",
+    "Die Ruine im Norden: was soll dort hin (größer, dichter, andere Teile)?"
+   ],
+   [
+    "ta22",
+    "Bildrate 1 Spieler",
+    "stat fps am Start: etwa 47 erwartet. Wie viel hast du?"
+   ],
+   [
+    "ta23",
+    "Bildrate 2 Spieler",
+    "Mit geschlossenen anderen Programmen und entladenem Ladebereich: wie viel?"
+   ]
+  ]
+ }
+];
+const ALL = GROUPS.flatMap(g => g.items.map(([id]) => id));
+
+const state = {};           // id -> {status, note}
+
+let db = null, canWrite = true;
+
+const LOCAL_KEY = "ash-tal-checks";
+
+
+
+function loadLocal() {
+
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}")); } catch (e) {}
+
+}
+
+function saveLocal() {
+
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+
+}
+
+
+
+function build() {
+
+  const root = document.getElementById("groups");
+
+  for (const g of GROUPS) {
+
+    const sec = document.createElement("section");
+
+    sec.className = "group";
+
+    const h2 = document.createElement("h2");
+
+    h2.textContent = g.title;
+
+    if (g.hint) { const s = document.createElement("small"); s.textContent = g.hint; h2.append(s); }
+
+    const ul = document.createElement("ul");
+
+    ul.className = "items";
+
+    for (const [id, title, hint] of g.items) {
+
+      const li = document.createElement("li");
+
+      li.className = "item"; li.id = "item-" + id; li.dataset.status = "open";
+
+      li.innerHTML = `
+
+        <div class="text"><div class="t"></div><div class="h"></div></div>
+
+        <div class="state" role="group">
+
+          <button type="button" class="b-ok" id="ok-${id}" aria-pressed="false">Geht</button>
+
+          <button type="button" class="b-bad" id="bad-${id}" aria-pressed="false">Problem</button>
+
+        </div>
+
+        <button type="button" class="addnote" id="addnote-${id}">Notiz hinzufügen</button>
+
+        <div class="note" hidden><textarea id="note-${id}" placeholder="Was ist passiert?"></textarea><div class="saved"></div></div>`;
+
+      li.querySelector(".t").textContent = title;
+
+      fillHint(li.querySelector(".h"), hint);
+
+      li.querySelector(".state").setAttribute("aria-label", title);
+
+      li.querySelector(".b-ok").addEventListener("click", () => setStatus(id, "ok"));
+
+      li.querySelector(".b-bad").addEventListener("click", () => setStatus(id, "problem"));
+
+      li.querySelector(".addnote").addEventListener("click", () => { showNote(li, true); li.querySelector("textarea").focus(); });
+
+      const ta = li.querySelector("textarea");
+
+      let timer = null;
+
+      ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => saveNote(id, ta.value), 800); });
+
+      ta.addEventListener("blur", () => { clearTimeout(timer); saveNote(id, ta.value); });
+
+      ul.append(li);
+
+    }
+
+    sec.append(h2, ul);
+
+    root.append(sec);
+
+  }
+
+}
+
+
+
+// Befehle "ke * Name Zahl" im Text werden zu Knöpfen, die den Befehl kopieren
+
+const CMD = /(ke \* [A-Za-z]+ [0-9.]+)/g;
+
+function cmdButton(cmd) {
+
+  const b = document.createElement("button");
+
+  b.type = "button"; b.className = "cmd"; b.textContent = cmd;
+
+  b.title = "Befehl kopieren";
+
+  b.addEventListener("click", async () => {
+
+    try { await navigator.clipboard.writeText(cmd); }
+
+    catch (e) {
+
+      const r = document.createRange(); r.selectNodeContents(b);
+
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+
+    }
+
+    b.classList.add("copied");
+
+    setTimeout(() => b.classList.remove("copied"), 1600);
+
+  });
+
+  return b;
+
+}
+
+function fillHint(el, text) {
+
+  el.textContent = "";
+
+  for (const part of text.split(CMD)) {
+
+    if (!part) continue;
+
+    el.append(CMD.test(part) ? cmdButton(part) : document.createTextNode(part));
+
+    CMD.lastIndex = 0;
+
+  }
+
+}
+
+document.querySelectorAll("[data-cmd]").forEach(el => el.replaceWith(cmdButton(el.dataset.cmd)));
+
+
+
+function showNote(li, on) {
+
+  li.querySelector(".note").hidden = !on;
+
+  li.querySelector(".addnote").hidden = on;
+
+}
+
+
+
+function render() {
+
+  let ok = 0, bad = 0;
+
+  const onlyOpen = document.getElementById("only-open").checked;
+
+  for (const id of ALL) {
+
+    const s = state[id] || {};
+
+    const status = s.status || "open";
+
+    if (status === "ok") ok++; else if (status === "problem") bad++;
+
+    const li = document.getElementById("item-" + id);
+
+    li.dataset.status = status;
+
+    li.querySelector(".b-ok").setAttribute("aria-pressed", String(status === "ok"));
+
+    li.querySelector(".b-bad").setAttribute("aria-pressed", String(status === "problem"));
+
+    const ta = li.querySelector("textarea");
+
+    if (document.activeElement !== ta) ta.value = s.note || "";
+
+    showNote(li, status === "problem" || !!s.note || document.activeElement === ta);
+
+    li.classList.toggle("hide", onlyOpen && status === "ok");
+
+  }
+
+  const n = ALL.length;
+
+  document.getElementById("n-ok").textContent = ok + " geht";
+
+  document.getElementById("n-bad").textContent = bad + (bad === 1 ? " Problem" : " Probleme");
+
+  document.getElementById("n-open").textContent = (n - ok - bad) + " offen";
+
+  document.getElementById("bar-ok").style.width = (ok / n * 100) + "%";
+
+  document.getElementById("bar-bad").style.width = (bad / n * 100) + "%";
+
+}
+
+
+
+function setSync(text) { document.getElementById("sync").textContent = text; }
+
+
+
+async function write(id) {
+
+  const s = state[id] || {};
+
+  saveLocal();
+
+  if (!db || !canWrite) return;
+
+  try {
+
+    await db.doc("checks/" + id).set({ status: s.status || "open", note: s.note || "", updatedAt: new Date().toISOString() });
+
+    setSync("Gespeichert – Claude sieht deine Markierungen.");
+
+  } catch (e) {
+
+    if (e && e.code === "invalid_argument") { canWrite = false; setSync("Nur lesen: Du kannst hier nichts ändern."); }
+
+    else setSync("Speichern gerade nicht möglich – die Markierung bleibt in diesem Browser erhalten.");
+
+  }
+
+}
+
+
+
+function setStatus(id, status) {
+
+  const cur = state[id] || {};
+
+  const next = cur.status === status ? "open" : status;   // nochmal klicken = zurück auf offen
+
+  state[id] = { ...cur, status: next };
+
+  render();
+
+  write(id);
+
+}
+
+
+
+function saveNote(id, value) {
+
+  const cur = state[id] || {};
+
+  if ((cur.note || "") === value) return;
+
+  state[id] = { ...cur, note: value };
+
+  const saved = document.querySelector("#item-" + id + " .saved");
+
+  if (saved) saved.textContent = "Notiz gespeichert";
+
+  render();
+
+  write(id);
+
+}
+
+
+
+document.getElementById("only-open").addEventListener("change", render);
+
+loadLocal();
+
+build();
+
+render();
+
+
+
+(async () => {
+
+  try { db = window.claude ? await window.claude.use("db") : null; } catch (e) { db = null; }
+
+  if (!db) { setSync("Ohne Verbindung: Markierungen bleiben nur in diesem Browser."); return; }
+
+  setSync("Verbunden – Claude sieht deine Markierungen.");
+
+  db.collection("checks").onSnapshot(snap => {
+
+    for (const d of snap.docs) {
+
+      const v = d.data();
+
+      if (v) state[d.id] = { status: v.status || "open", note: v.note || "" };
+
+    }
+
+    saveLocal();
+
+    render();
+
+  }, err => setSync(err && err.code === "revoked" ? "Zugriff beendet." : "Live-Abgleich unterbrochen – bitte Seite neu laden."));
+
+})();
+
+</script>
