@@ -234,8 +234,9 @@ Die Karte zeigt nicht die echte Welt, sondern ein Foto des Tals von oben.
 | Grenzen der Auto-Belichtung | ebenda | `Min EV100` / `Max EV100` | 10 / 17 |
 | Kontrast, Bloom (Demo-Look) | `PostProcessVolume` der Demo (Outliner, nicht unter Ash) | `Contrast`, `Bloom Intensity` | 1,1 / 0,675 |
 | Nebelfarben | `Ash_Hoehennebel` › Details | `Fog Inscattering Color`, `Directional Inscattering Color`, `Albedo` | wie Brushify-Demo |
-| Nebeldichte | wird vom Himmel (DVS) laufend aus der Luftfeuchte berechnet (Dichte = Feuchte × 0,0006). Von Hand am Nebel gesetzte Dichte wird überschrieben; `DVSFogScale` am `Ash_SkyDriver` wirkt deshalb nicht. | – | 0,0375 |
-| Boden- und Morgennebel | `Ash_SkyDriver` › Ash › Tuning: `GroundFogDensity`, `MorningFogDensity` | wird noch untersucht | – |
+| Nebeldichte | wird vom Himmel (DVS) laufend aus der Luftfeuchte berechnet (Dichte = Feuchte × 0,0006). Von Hand am Nebel gesetzte Dichte wird überschrieben. `DVSFogScale` am `Ash_SkyDriver` wirkte nicht, solange die Verbindung Himmel ↔ Nebel (nächste Zeile) fehlte – seit sie steht (05.10. abends) noch nicht erneut geprüft. | – | 0,0375 |
+| Boden- und Morgennebel | `Ash_SkyDriver` › Ash › Tuning: `GroundFogDensity` (bei Nebel-Wetter), `MorningFogDensity` (morgens 5–11:30 Uhr, nicht jeden Tag), `MorningStart`/`MorningEnd` | Dichte der Nebelschicht am Boden | 0,8 / 0,25 / 5 / 11,5 |
+| Verbindung Himmel ↔ Nebel | `Ash_Sky_DVS` › `Custom Height Fog` muss auf `Ash_Hoehennebel` zeigen. Fehlt der Verweis, bleibt der Morgennebel vom Spielstart den ganzen Tag stehen (milchiges Bild). | – | Ash_Hoehennebel |
 
 **Vorgabe im Werkzeug:** `Tools/tune_brushify_atmosphere.py` setzt Nebelfarben und Belichtung.
 

@@ -59,6 +59,10 @@ for a in pasted:
 print(f"{TAG} Demo-Licht entfernt {removed}, Himmel eingefügt {sorted(a.get_class().get_name() for a in pasted)}")
 if sorted(a.get_class().get_name() for a in pasted) != sorted(SKY):   # Zwischenablage kann sich während des Ladens ändern (Review 05.10.)
     raise RuntimeError(f"{TAG}: Einfügen unvollständig {[a.get_class().get_name() for a in pasted]} – Karte NICHT gespeichert, neu laden ohne Speichern")
+# Verweis des Himmels auf den Nebel geht beim Einfügen verloren (05.10. abends gefunden): ohne ihn schreibt der Himmel-Treiber
+# Boden-/Morgennebel nicht mehr in den Nebel der Karte -> der Morgennebel vom Spielstart blieb den ganzen Tag stehen (milchig)
+dvs_ = next(a for a in pasted if a.get_class().get_name() == "BP_AshDVS_C")
+dvs_.set_editor_property("CustomHeightFog", next(a for a in pasted if a.get_class().get_name() == "ExponentialHeightFog"))
 # Demo-Nachbearbeitung behalten (Farben, Kontrast, Bloom), aber ihre Belichtung abschalten: die Demo erzwingt eine feste manuelle
 # Belichtung für ihr schwaches Licht und überstimmt damit die automatische Belichtung des DVS-Himmels -> weißes Bild (05.10.)
 for a in eas.get_all_level_actors():

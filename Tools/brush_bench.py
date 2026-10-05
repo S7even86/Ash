@@ -1,5 +1,5 @@
 """Messlauf Brushify-Tal (05.10., S7even: "mehr fps ohne auf Qualität zu verzichten"). Ein Play-Durchlauf:
-klares Wetter + Uhrzeit setzen, 25 s Überblendung abwarten, dann je Ort: Spieler hinsetzen, 5 s warten, 6 s Bildrate messen, Bild.
+klares Wetter + Uhrzeit setzen, Überblendung abwarten (mind. 25 s, bis der Bodennebel weg ist), dann je Ort: Spieler hinsetzen, 5 s warten, 6 s Bildrate messen, Bild.
 Optionale Konsolenbefehle gelten für den ganzen Lauf (zum A/B-Vergleich von Einstellungen).
 Aufruf: Tools/run_check.sh "Tools/brush_bench.py <Name> [Uhrzeit] [Befehl+mit+Plus ...]" ASH-BENCH
 Bilder: Ash/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png (Reihenfolge Start, Felsen, Dorf); Werte: Ash/Saved/Bench/<Name>.json"""
@@ -29,6 +29,11 @@ def world():
 def fog_density():
     f = unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.ExponentialHeightFog)
     return f[0].component.get_editor_property("fog_density") if f else -1
+
+
+def ground_fog():
+    f = unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.ExponentialHeightFog)
+    return f[0].component.get_editor_property("second_fog_data").fog_density if f else 0.0
 
 
 def setup():
@@ -75,7 +80,10 @@ def _tick(dt):
     if ph == "warm" and st["t"] > 6:
         setup()
         st["phase"], st["t0"] = "blend", st["t"]
-    elif ph == "blend" and st["t"] - st["t0"] > 25:
+    elif ph == "blend" and st["t"] - st["t0"] > 25 and (ground_fog() < 0.02 or st["t"] - st["t0"] > 150):
+        # 05.10.: Startwetter ist zufällig; der Bodennebel blendet nach "klar" nur langsam aus (nach 25 s noch ~20 %) ->
+        # warten, bis er wirklich weg ist (höchstens 150 s), sonst sind Bilder und Bildrate nicht vergleichbar
+        print(f"{TAG} {NAME}: Bodennebel {ground_fog():.3f} nach {st['t'] - st['t0']:.0f} s")
         place(0)
         st["phase"], st["t0"] = "settle", st["t"]
     elif ph == "settle" and st["t"] - st["t0"] > 5:
