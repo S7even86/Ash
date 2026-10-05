@@ -6,8 +6,8 @@ Aufruf: ue_remote.py "G:/Game/Tools/check_water_volumes.py [Karte] [von_m bis_m]
 import sys
 import unreal
 
-# Das Physics Volume endet 20 cm unter dem Spiegel (Schwimmlage, 05.10.); vorher gebaute Gewässer enden am Spiegel.
-SINKS = (0.0, 20.0)
+# Das Physics Volume endet 12 cm unter dem Spiegel (Schwimmlage, 05.10.; kurz auch 20 cm); vorher gebaute Gewässer enden am Spiegel.
+SINKS = (0.0, 12.0, 20.0)
 
 TAG = "ASH-WATERVOL"
 MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshTests"

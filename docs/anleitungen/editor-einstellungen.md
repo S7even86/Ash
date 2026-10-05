@@ -17,6 +17,7 @@ sobald etwas Neues einstellbar wird. Stand: 05.10.2026.
 1. [Wasser: Sicht unter Wasser](#1-wasser-sicht-unter-wasser)
 2. [Wasser: Farbe der Wasseroberfläche](#2-wasser-farbe-der-wasseroberfläche)
 3. [Wasser: Eintauchen, Schwimmlage, Luft](#3-wasser-eintauchen-schwimmlage-luft)
+4. [Testbecken und Test-Kisten](#4-testbecken-und-test-kisten-karte-l_ashtests)
 
 ---
 
@@ -31,7 +32,7 @@ Wasserfläche im Level anklicken (im Testbecken: `AshWater_Test`), im Details-Fe
 | Regler | Wirkung | Testbecken |
 |---|---|---|
 | `UnderwaterTint` | Farbe des Wassers. Färbt alles, was man sieht, und ist die Farbe, in der Entferntes verschwindet. Dunklere Farbe = insgesamt dunkleres Wasser. | grün (0,25 / 0,42 / 0,22) |
-| `UnderwaterVisibility` | Sichtweite in Metern. In dieser Entfernung ist fast nichts mehr zu erkennen, bei einem Drittel davon schon gut die Hälfte. Kleiner = trüber. | 5 |
+| `UnderwaterVisibility` | Sichtweite in Metern. In dieser Entfernung ist fast nichts mehr zu erkennen, bei einem Drittel davon schon gut die Hälfte. Kleiner = trüber. | 10 (von dir gesetzt) |
 | `UnderwaterDarkPerMeter` | Abdunkeln je Meter Tauchtiefe der Kamera. 0,1 = in 3 m Tiefe 30 % dunkler. 0 = kein Abdunkeln. | 0,12 |
 
 **Vorgabe im Werkzeug:** Startwerte je Wassertyp stehen in `Tools/water_presets.py`.
@@ -79,7 +80,7 @@ Gilt für einfache Wasserflächen nach ESRPG-Muster (Testbecken: Actor `AshWater
 Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 
 - Oberflächenfarbe und Unterwasser-Farbe (Abschnitt 1) sind getrennt – für ein stimmiges Bild beide ähnlich einstellen.
-- **Vorgabe im Werkzeug:** `Tools/setup_water_test.py` setzt die Oberfläche des Testbeckens beim Neuaufbau auf das Standard-Material zurück.
+- **Testbecken:** Seit du es am 05.10. von Hand umgebaut hast, baut Claude es nicht mehr neu auf (`Tools/setup_water_test.py` bricht ab). Kleine Nachstellungen macht `Tools/adjust_water_test.py`, ohne Material oder Lage anzufassen.
 - Seen auf der Brushify-Karte (Brushify-Wassermaterial) und der Fluss (Water-Plugin) haben andere Regler; der Abschnitt
   wird ergänzt, sobald dort Wasser steht.
 
@@ -88,10 +89,19 @@ Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 | Was | Wo | Regler | Wert |
 |---|---|---|---|
 | Eintauchtiefe beim Sprung | `BP_AshPlayerCharacter` › Bauteil **AshWater** › „Ash\|Tuning“ | `EntryMaxSinkSpeed` – höchste Sinkgeschwindigkeit beim Eintauchen in cm/s. Größer = tieferes Eintauchen. | 150 |
-| Schwimmlage (Höhe der Figur im Wasser) | nur über Claude: Wert `SWIM_SINK` in `Tools/setup_water_test.py` und `Tools/build_water_volumes.py`, danach Gewässer neu aufbauen | cm, die das unsichtbare Schwimm-Volume unter dem Wasserspiegel endet. Größer = Figur liegt tiefer. | 20 |
+| Schwimmlage (Höhe der Figur im Wasser) | Wert `SWIM_SINK` in `Tools/adjust_water_test.py` (Testbecken, ohne Neuaufbau) und `Tools/build_water_volumes.py` (Fluss/Teich, Neuaufbau) | cm, die das unsichtbare Schwimm-Volume unter dem Wasserspiegel endet. Größer = Figur liegt tiefer. Von Hand: `AshWater_Test_PV` in der Höhe verschieben (Oberkante = Spiegel minus Wert). | 12 |
 | Luft beim Tauchen | nur über Claude: `DIVE_AIR_SECONDS` in `Tools/setup_water.py` | Sekunden bis die Luft leer ist | 45 |
-| Ausdauer beim Schwimmen | `BP_AshPlayerCharacter` › **AshWater** › „Ash\|Tuning“ | `SwimStaminaPerSecond` (normal), `FastSwimStaminaPerSecond` (schnell, mit Shift) | 2 / 6 |
+| Ausdauer beim Schwimmen | `BP_AshPlayerCharacter` › **AshWater** › „Ash\|Tuning“ | `SwimStaminaPerSecond` (normal; 1,25 = rund 80 s Schwimmen), `FastSwimStaminaPerSecond` (schnell, mit Shift) | 1,25 / 6 |
 | Trinken | ebenda | `DrinkThirst` (Durst je Schluck), `DrinkSeconds` (Sperre danach), `HoldToFill` (E halten bis Krug füllen) | 25 / 2 s / 0,5 s |
 | Nässe und Trocknen | ebenda | `WadeWetnessMax` (Nässe beim Waten), `DrySeconds` (trocken an der Luft), `DrySecondsAtFire` (am Feuer) | 50 / 360 s / 60 s |
 
 **Vorgabe im Werkzeug:** Alle Werte am Bauteil AshWater setzt `Tools/setup_water.py` bei jedem Lauf zurück – Wunschwerte bitte Claude nennen.
+
+## 4. Testbecken und Test-Kisten (Karte L_AshTests)
+
+- **Becken verschieben oder umbauen:** alle Actors `AshWater_Test…` zusammen bewegen. Wichtig ist nur: `AshWater_Test` (Fläche,
+  Trinken, Unterwasser-Bild) und `AshWater_Test_Optik` (sichtbares Wasser) liegen auf Spiegelhöhe, `AshWater_Test_PV`
+  (Schwimmen) endet 12 cm darunter. Die Marker `AshWater_Test_Mitte` (tiefer Teil) und `AshWater_Test_Flach` (über der
+  Flachzone, 0,5 m Wasser) braucht Claude für die automatischen Prüfungen.
+- **Kiste „Krüge“** (leere Krüge und Wasserkrüge) steht neben der Kiste „Kleidung“. Inhalt: Zeile `Ash_Debug_Wasser` in
+  `Tools/ash_tables/ash_loot_slice.csv`.

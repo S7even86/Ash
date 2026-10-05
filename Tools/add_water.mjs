@@ -159,7 +159,12 @@ async function ensureFn(bp, name, params) {
     (Variables|Default|SetLastUseTime (Utilities|Time|GetGameTimeinSeconds))
     (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
       (:then
-        (State|ChangeThirst :self ch :Value ${T("DrinkThirst")} :Percent false))
+        (State|ChangeThirst :self ch :Value ${T("DrinkThirst")} :Percent false)
+        ; Trink-Animation wie beim Benutzen eines Getränks (ESRPG-Zeile Use_Drink, für alle Mitspieler sichtbar)
+        (bind (found pd) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Animations_Player.DT_Animations_Player" :RowName "Use_Drink")))
+        (if found
+          (bind (m a) (Utilities|Struct|BreakSTRInteractionPlayData pd))
+          (Interactions|Base|TryPlayMontageOrAnimation :self ch :MontagePlayData m :AnimationPlayData a)))
       (:CastFailed))))`);
 
   await writeFn(ACWATER, "FillJar", [WATERPARAM], `(fn FillJar (Water)
@@ -246,7 +251,12 @@ async function ensureFn(bp, name, params) {
   (return (Utilities|Text|ToText(String) "Trinken (halten: Krug füllen)")))` });
   if (!(await graphNames(WATERVOL)).includes("CheckCanInteract_BPI")) await call("add_function_graph", { blueprint: { refPath: WATERVOL }, graph_name: "CheckCanInteract_BPI" });
   await call("write_graph_dsl", { graph: { refPath: `${WATERVOL}:CheckCanInteract_BPI` }, code: `(fn CheckCanInteract_BPI (PlayerController)
-  (return (Variables|Ash|Wasser|GetDrinkable)))` });
+  ; kein Hinweis und kein Trinken beim Schwimmen (läuft auch beim Spieler selbst, für die Anzeige)
+  (bind ch (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self PlayerController))
+    (:then
+      (return (and (Variables|Ash|Wasser|GetDrinkable) (not (Movement|IsSwimming :self (Class|Character|GetCharacterMovement :self ch))))))
+    (:CastFailed
+      (return false))))` });
   await compile(WATERVOL);
 }
 // ---------- 4) BP_AshPlayerCharacter: leerer Krug zurück ----------
@@ -505,7 +515,10 @@ async function ensureFn(bp, name, params) {
             (:CastFailed
               (CallFunction|UnderwaterOff)))
           (else
-            (CallFunction|UnderwaterOff)))))
+            (CallFunction|UnderwaterOff)))
+        (else
+          ; nicht (mehr) gesteuert, z. B. die alte Figur nach dem Tod: Effekt und Ton sofort aus
+          (CallFunction|UnderwaterOff))))
     (:CastFailed)))`);
 
   {

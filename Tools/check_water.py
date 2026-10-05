@@ -128,9 +128,9 @@ def becken_up():
     st["m"]["heads_on"] = False
     mean = sum(hs) / max(len(hs), 1)
     print(f"{TAG} Schwimmlage über 2 s ({len(hs)} Messungen): Kopf im Mittel {mean:+.0f} cm, {min(hs, default=0):+.0f} bis {max(hs, default=0):+.0f} cm")
-    # 05.10.: 20 cm tiefer als ESRPG (vorher im Mittel +32 cm); die Figur wippt um etwa 10 cm
-    if len(hs) < 20 or not 2.0 <= mean <= 22.0:
-        err(f"Schwimmlage: Kopf im Mittel {mean:+.0f} cm zum Spiegel, erwartet +2 bis +22 cm")
+    # 05.10.: 12 cm tiefer als ESRPG (dort im Mittel +32 cm; zuerst 20 cm, nach dem Handtest etwas höher); die Figur wippt um etwa 12 cm
+    if len(hs) < 20 or not 12.0 <= mean <= 27.0:
+        err(f"Schwimmlage: Kopf im Mittel {mean:+.0f} cm zum Spiegel, erwartet +12 bis +27 cm (12 cm tiefer als ESRPG)")
 
 
 # ---------------------------------------------------------------- Sprung ins Wasser (Testbecken)
@@ -235,6 +235,33 @@ def uw_mate_run():
     if until and st["t"] < until:
         c = basin_center()
         mate_server().set_actor_location(unreal.Vector(c.x, c.y, c.z - 180.0), False, True)
+
+
+def uw_unpossess():
+    # wie nach dem Tod unter Wasser: die Figur bleibt im Wasser, wird aber nicht mehr gesteuert
+    ch = host()
+    st["m"]["uw_old"] = ch
+    st["m"]["uw_pc"] = pc_of(ch)
+    st["hold"] = (st["t"] + 2.0, -180.0)
+    put(ch, 0.0, -180.0)
+
+
+def uw_unpossess2():
+    ch = st["m"]["uw_old"]
+    before = uw_state(ch)
+    st["m"]["uw_pc"].un_possess()
+    st["m"]["uw_before"] = before
+
+
+def uw_unpossess3():
+    ch = st["m"]["uw_old"]
+    after = uw_state(ch)
+    print(f"{TAG} getauchte Figur: gesteuert {st['m']['uw_before'][:3]}, nach Abgabe der Steuerung {after[:3]}")
+    if not st["m"]["uw_before"][1]:
+        err("Versuch ungültig: Effekt war vor der Abgabe nicht an")
+    if after[0] or after[1] or after[2]:
+        err(f"nicht mehr gesteuerte Figur unter Wasser behält Bild/Ton: {after[:3]} (Tod unter Wasser, Befund wa26)")
+    st["m"]["uw_pc"].possess(ch)
 
 
 def uw_mate():
@@ -623,6 +650,14 @@ def trinken_check():
     if abs(t - (st["m"]["t0"] + 25.0)) > 1.0:
         err(f"Trinken: Durst {st['m']['t0']:.1f} -> {t:.1f}, erwartet +25")
     st["m"]["t1"] = t
+    anim = ch.mesh.get_anim_instance()
+    playing = anim.is_any_montage_playing() if anim else False
+    can = water_actor().call_method("CheckCanInteract_BPI", (pc_of(ch),))
+    print(f"{TAG} beim Trinken: Animation läuft {playing}, Hinweis watend sichtbar {can}")
+    if not playing:
+        err("Trinken: keine Trink-Animation (ESRPG-Zeile Use_Drink)")
+    if not can:
+        err("watend fehlt der Trinken-Hinweis (CheckCanInteract_BPI falsch)")
     interact(ch, False)                              # sofort noch einmal: Sperre 2 s
     interact(ch, True)
 
@@ -656,6 +691,8 @@ def trinken_swim_check():
         err("Figur schwimmt in der Beckenmitte nicht")
     if t > st["m"]["t2"] + 1.0:
         err(f"Trinken im Schwimmen möglich ({st['m']['t2']:.1f} -> {t:.1f})")
+    if water_actor().call_method("CheckCanInteract_BPI", (pc_of(ch),)):
+        err("schwimmend erscheint der Trinken-Hinweis noch (CheckCanInteract_BPI wahr)")
 
 
 def krug_start():
@@ -952,11 +989,14 @@ def ausdauer_b():
     ch = host()
     e0, t0, m0 = st["m"]["e0"]
     e1, dt = ch.get_editor_property("Energy"), gtime() - t0
-    print(f"{TAG} Ausdauer beim Schwimmen ({m0[-11:]}): {e0:.1f} -> {e1:.1f} in {dt:.1f} s Spielzeit (erwartet -{2.0 * dt:.1f})")
+    rate = wcomp(ch).get_editor_property("SwimStaminaPerSecond")
+    print(f"{TAG} Ausdauer beim Schwimmen ({m0[-11:]}): {e0:.1f} -> {e1:.1f} in {dt:.1f} s Spielzeit (erwartet -{rate * dt:.1f}, {rate} je Sekunde)")
     if "SWIMMING" not in m0:
         err("Figur schwimmt nicht")
-    if abs((e0 - e1) - 2.0 * dt) > 3.0:
-        err(f"Schwimmen: Ausdauer {e0 - e1:.1f} in {dt:.1f} s, erwartet {2.0 * dt:.1f} (2 je Sekunde, keine Erholung)")
+    if abs(rate - 1.25) > 0.01:
+        err(f"Schwimm-Verbrauch {rate} je Sekunde, erwartet 1,25 (05.10.: 80 s statt 50 s)")
+    if abs((e0 - e1) - rate * dt) > 2.5:
+        err(f"Schwimmen: Ausdauer {e0 - e1:.1f} in {dt:.1f} s, erwartet {rate * dt:.1f} (keine Erholung)")
     ch.call_method("ChangeEnergy", (-1000.0, False))
     st["m"]["o0"] = (ch.get_editor_property("Oxygen"), gtime())
 
@@ -967,9 +1007,9 @@ def ausdauer_c():
     o1, dt = ch.get_editor_property("Oxygen"), gtime() - t0
     c = basin_center()
     head = part(ch, "BreathPoint").get_world_location().z - c.z
-    print(f"{TAG} Ausdauer leer, {dt:.1f} s an der Oberfläche (Kopf {head:+.0f} cm): Luft {o0:.1f} -> {o1:.1f} (erwartet -{2.5 * dt:.1f}), Ausdauer {ch.get_editor_property('Energy'):.1f}")
-    if abs((o0 - o1) - 2.5 * dt) > 4.0:
-        err(f"erschöpft: Luft {o0 - o1:.1f} in {dt:.1f} s, erwartet {2.5 * dt:.1f}")
+    print(f"{TAG} Ausdauer leer, {dt:.1f} s an der Oberfläche (Kopf {head:+.0f} cm): Luft {o0:.1f} -> {o1:.1f} (erwartet -{100.0 / 45.0 * dt:.1f}), Ausdauer {ch.get_editor_property('Energy'):.1f}")
+    if abs((o0 - o1) - 100.0 / 45.0 * dt) > 4.0:
+        err(f"erschöpft: Luft {o0 - o1:.1f} in {dt:.1f} s, erwartet {100.0 / 45.0 * dt:.1f}")
     to_slab(ch)
 
 
@@ -1030,7 +1070,8 @@ PARTS = {
     "tal_ufer": [(14.0, tal_goto), (22.0, ufer_begin(0)), (38.0, ufer_begin(1)), (54.0, ufer_begin(2)), (70.0, ufer_eval), (71.0, None)],
     "tal_koop": [(14.0, tal_goto), (22.0, koop_put), (28.0, koop_eval), (29.0, None)],
     "diag": [(12.0, becken_start), (15.0, diag), (16.0, diag_down), (17.0, diag), (18.0, diag), (19.0, diag_down), (20.0, diag), (21.0, diag), (22.0, None)],
-    "unterwasser": [(12.0, uw_start), (14.0, uw_dry), (17.0, uw_wet), (20.0, uw_mate), (23.0, uw_end), (24.0, None)],
+    "unterwasser": [(12.0, uw_start), (14.0, uw_dry), (17.0, uw_wet), (20.0, uw_mate), (23.0, uw_end),
+                    (24.0, uw_unpossess), (25.5, uw_unpossess2), (26.5, uw_unpossess3), (27.5, None)],
     "sprung": [(12.0, sprung_start), (15.0, sprung_drop), (19.5, sprung_eval), (20.0, None)],
     "becken": [(12.0, becken_start), (15.0, becken_swim), (16.0, becken_dive), (22.0, becken_o2), (23.0, becken_heads), (25.0, becken_up), (26.0, becken_out), (29.0, becken_land), (30.0, None)],
 }

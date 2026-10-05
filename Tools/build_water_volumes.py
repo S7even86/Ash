@@ -20,7 +20,7 @@ ARGS = [a for a in sys.argv[1:] if a != "--dry"]
 MAP = ARGS[0] if ARGS else "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 RANGE = (float(ARGS[1]) * 100.0, float(ARGS[2]) * 100.0) if len(ARGS) > 2 else None
 SEG, OVER, MAX_WIDTH, EXTRA_DEPTH = 2000.0, 300.0, 2000.0, 50.0     # cm
-SWIM_SINK = 20.0     # cm: Physics Volume endet so weit unter dem Spiegel -> Figur liegt beim Schwimmen tiefer im Wasser (05.10.)
+SWIM_SINK = 12.0     # cm: Physics Volume endet so weit unter dem Spiegel -> Figur liegt beim Schwimmen tiefer im Wasser (05.10.)
 W = unreal.SplineCoordinateSpace.WORLD
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

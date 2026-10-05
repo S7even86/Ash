@@ -11,7 +11,7 @@ MAP = "/Game/Ash/Dev/Maps/L_AshTests"
 M = 100.0
 SIZE, DEPTH_ABOVE, DEPTH_BELOW = 12.0, 3.0, 1.0     # m: Kantenlänge, Wasserspiegel über Boden, Volume unter Boden
 SHALLOW_W, SHALLOW_DEPTH = 4.0, 0.5                 # m: Breite der Flachzone (an der -X-Kante), Wassertiefe dort
-SWIM_SINK = 20.0                                    # cm: Schwimm-Volume endet so weit unter dem Spiegel (Figur liegt tiefer im Wasser)
+SWIM_SINK = 12.0                                    # cm: Schwimm-Volume endet so weit unter dem Spiegel (Figur liegt tiefer im Wasser)
 MARGIN = 8.0                                        # m Abstand zu anderen Objekten (Übungspuppen, P6)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -23,6 +23,14 @@ if not world.get_path_name().startswith(MAP + "."):
 
 acts = eas.get_all_level_actors()
 old = [a for a in acts if a.get_actor_label().startswith("AshWater_Test")]
+# S7even hat das Becken am 05.10. von Hand umgebaut (im Boden versenkt, Flachzone und Rampe versetzt). Ein Neuaufbau würde das
+# zerstören: nur mit dem Zusatz "neu" ausführen (ue_remote.py "…/setup_water_test.py neu").
+_floor = next((a for a in acts if a.get_actor_label() == "Ash_Test_Boden"), None)
+_cur = next((a for a in old if a.get_actor_label() == "AshWater_Test"), None)
+if _cur is not None and _floor is not None and "neu" not in sys.argv[1:]:
+    _fo, _fe = _floor.get_actor_bounds(False)
+    if abs(_cur.get_actor_location().z - (_fo.z + _fe.z + DEPTH_ABOVE * M)) > 5.0:
+        raise RuntimeError(f"{TAG}: Becken wurde von Hand umgebaut (Spiegel z {_cur.get_actor_location().z:.0f}) – nicht neu aufgebaut. Mit Zusatz 'neu' erzwingen.")
 keep = next((a.get_actor_location() for a in old if a.get_actor_label() == "AshWater_Test_Mitte"), None)
 for a in old:
     eas.destroy_actor(a)
@@ -130,7 +138,9 @@ sh = spawn("AshWater_Test_Flachzone", cube, unreal.Vector(cx - SIZE / 2 * M + SH
 sh.set_actor_scale3d(unreal.Vector(SHALLOW_W, SIZE, (top - gz) / 100))
 # Rampe hinauf: Keil-Ersatz aus schrägem Quader vor der Flachzone (damit man hineinlaufen kann)
 ramp = spawn("AshWater_Test_Rampe", cube, unreal.Vector(cx - SIZE / 2 * M - 300, cy, gz + (top - gz) / 2 - 20), unreal.Rotator(roll=0.0, pitch=22.0, yaw=0.0))
-ramp.set_actor_scale3d(unreal.Vector(7.0, 4.0, 0.3))
+ramp.set_actor_scale3d(unreal.Vector(7.0, SIZE, 0.3))       # so breit wie das Becken: überall am Ufer kommt man heraus (05.10., vorher 4 m)
+
+# Die Kiste mit Krügen setzt Tools/adjust_water_test.py (neben die Kiste „Kleidung“).
 
 # Marker: Mitte des tiefen Teils, auf Spiegelhöhe
 mark = spawn("AshWater_Test_Mitte", unreal.TargetPoint, unreal.Vector(cx + SHALLOW_W / 2 * M, cy, surface))
