@@ -308,3 +308,22 @@ Werkzeug: `Tools/prepare_valley_streaming.py`.
   Editor-Oberfläche weg.
 - **Absturz beim Play-Start (05.10. 22:44):** Der Editor hing 17 s beim Einrichten des Tons (Audiogerät „SteelSeries Sonar“) und
   stürzte dann ab. Nach einem Absturz beim Neustart **Wiederherstellen** wählen, dann Strg+Umschalt+S.
+
+## 15. Wege (Landschafts-Splines)
+
+1. **Umschalt+2** (Landschafts-Modus) › Reiter **Manage** › **Splines**. Erst dann sind Punkte und Abschnitte wählbar.
+   World Partition: der Bereich muss geladen sein (Abschnitt 5).
+2. Punkt anklicken und mit dem Gizmo verschieben (Höhe des Punkts = Höhe des Wegs). **Strg+Klick** auf die Landschaft hängt einen
+   neuen Punkt an, **Strg+Klick** auf einen Abschnitt fügt einen ein, **Entf** löscht. Kurven über die Tangenten-Pfeile.
+3. Regler:
+
+| Wo | Regler | Wirkung |
+|---|---|---|
+| Punkt | `Width` | Breite des Wegs |
+| Punkt | `Side Falloff` / `End Falloff` | weicher Übergang seitlich / am Ende |
+| Punkt | `Raise Terrain` / `Lower Terrain` | Weg hebt bzw. senkt das Gelände |
+| Punkt / Abschnitt | `Layer Name` | Bodenfarbe (Paint-Layer) unter dem Weg |
+| Abschnitt | `Spline Meshes` | Modell entlang des Wegs (z. B. Weg-Mesh), Skalierung |
+
+4. Gelände übernimmt die Änderung über den Spline-Layer selbst; sonst im Splines-Werkzeug **Apply Splines to Landscape**.
+5. Kreuzt ein Weg den Fluss: danach Claude `check_valley_river.py` laufen lassen (ein angehobener Weg kann einen Damm bilden).
