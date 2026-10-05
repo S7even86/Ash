@@ -18,8 +18,8 @@ Grundlagen (alle unter `docs/analysis/`):
 | 3 | Rezepte freischalten | Funde zuerst (Start-Rezepte, Bücher, Quests, Funde), Berufe als zweite Schicht (steigen durch Herstellen, geben Rezepte frei) | klein, dann mittel |
 | 4 | Qualität | Feste Qualitätsstufen als eigene Gegenstände (z. B. einfach / gut / meisterhaft), kein Wert je Einzelstück | klein bis mittel, Datenarbeit |
 | 5 | Woher die Qualität | Einfach kann jeder, „gut“ schaltet die Berufsstufe frei, „meisterhaft“ nur mit gefundenem Bauplan | klein |
-| 6 | Berufe der ersten Ausbaustufe | Holz und Bauhandwerk; Leder und Schneidern. (Schmieden, Kochen/Alchemie später) | Technik einmal, Inhalt mittel |
-| 7 | Umfang erste Ausbaustufe | Ganze Leiter als Plan auf Papier (alle fünf Stufen: Stationen, Materialien, Gegenstände); gebaut wird zuerst nur Stufe 1 | Planung + mittel |
+| 6 | Berufe der ersten Ausbaustufe | Holz und Bauhandwerk; Leder und Schneidern; **Schmieden** (nachträglich dazu: mit den 44 vorhandenen Eisen-Rezepten, geordnet und ans Freischalten gehängt). Kochen/Alchemie später | Technik einmal, Inhalt mittel; Schmieden klein bis mittel |
+| 7 | Umfang erste Ausbaustufe | Ganze Leiter als Plan auf Papier (alle fünf Stufen: Stationen, Materialien, Gegenstände); gebaut wird zuerst Stufe 1, dazu werden die vorhandenen Eisen-Rezepte dem Schmieden zugeordnet. Kupfer/Bronze und Stahl sind spätere Stufen | Planung + mittel |
 | 8 | Unpassende ESRPG-Inhalte | Aus den Rezeptlisten nehmen, Gegenstände bleiben in den Tabellen | klein |
 | 9 | Reparatur | An der Werkbank gegen einen Teil der Herstell-Materialien, gleich in der ersten Ausbaustufe | mittel |
 | 10 | Berufs-Erfahrung an Stationen | Bekommt, wer den Auftrag gestartet hat – auch wenn er weg ist | mittel |
@@ -42,5 +42,5 @@ Grundlagen (alle unter `docs/analysis/`):
 - Reparatur-Kits: bleiben als Fundstücke oder fallen weg?
 - Berufsstufen: wie viele, wie schnell, Anzeige.
 - Rohstoff-Sackgassen im Tal (Wolle, Fell, Sehnen, Sand, Kupfer ohne Zweck) – gehören zur Stufe-1/2-Liste.
-- Schmieden, Kochen, Alchemie und die übrigen Berufe des Konzepts: spätere Ausbaustufen.
+- Kochen, Alchemie und die übrigen Berufe des Konzepts: spätere Ausbaustufen. Neue Metall-Stufen (Kupfer/Bronze, Stahl) ebenfalls.
 - Nicht im Spiel geprüft: Station in entladener Kartenzelle, Warteschlange der Figur beim Speichern, gelernte Rezepte nach dem Tod.
