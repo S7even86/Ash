@@ -24,8 +24,10 @@ CHEST = ("Ash_Dev_TestKiste_Paket5", "/Game/EasySurvivalRPG/Blueprints/Interacti
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-if ues.get_editor_world().get_path_name() != f"{MAP}.L_AshValley":
-    les.load_level(MAP)
+# Archiv-Tal (05.10.): Weltname ist L_AshValley_Alt, nicht L_AshValley; nie selbst laden (load_level verwirft
+# ungespeicherte Änderungen der offenen Karte ohne Nachfrage)
+if not ues.get_editor_world().get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshValley_Alt."):
+    raise RuntimeError(f"falsche Karte offen: {ues.get_editor_world().get_path_name()} – erst /Game/Ash/Dev/Maps/L_AshValley_Alt öffnen")
 world = ues.get_editor_world()
 actors = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
 

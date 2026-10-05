@@ -9,8 +9,10 @@ les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ELS = unreal.EditorLoadingAndSavingUtils
 if ues.get_game_world():
     raise RuntimeError("Ash: erst das Spiel (PIE) beenden")
-if ues.get_editor_world().get_path_name() != f"{MAP}.L_AshValley":
-    les.load_level(MAP)
+# Archiv-Tal (05.10.): Weltname ist L_AshValley_Alt, nicht L_AshValley; nie selbst laden (load_level verwirft
+# ungespeicherte Änderungen der offenen Karte ohne Nachfrage)
+if not ues.get_editor_world().get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshValley_Alt."):
+    raise RuntimeError(f"falsche Karte offen: {ues.get_editor_world().get_path_name()} – erst /Game/Ash/Dev/Maps/L_AshValley_Alt öffnen")
 world = ues.get_editor_world()
 
 wpl = unreal.WorldPartitionBlueprintLibrary

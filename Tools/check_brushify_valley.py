@@ -53,6 +53,28 @@ def check_ground():
         err("Spieler steht nicht auf festem Boden")
 
 
+def check_starts():
+    """Alle Startpunkte (05.10., Review): fester Boden höchstens 2 m darunter, kein Dach/Baum darüber (von oben getroffen wird
+    der Boden am Startpunkt, nicht etwas mehr als 3 m darüber)."""
+    w = world()
+    ign = [a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Pawn)]
+    for ps in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.PlayerStart):
+        l = ps.get_actor_location()
+        down = unreal.SystemLibrary.line_trace_single(w, l, l - unreal.Vector(0, 0, 1000), unreal.TraceTypeQuery.ECC_VISIBILITY, True, ign,
+                                                      unreal.DrawDebugTrace.NONE, True)
+        top = unreal.SystemLibrary.line_trace_single(w, l + unreal.Vector(0, 0, 30000), l - unreal.Vector(0, 0, 1000),
+                                                     unreal.TraceTypeQuery.ECC_VISIBILITY, True, ign, unreal.DrawDebugTrace.NONE, True)
+        gz = down.to_tuple()[4].z if down else None
+        tz = top.to_tuple()[4].z if top else None
+        what = top.to_tuple()[9].get_name() if top and top.to_tuple()[9] else None
+        print(f"{TAG} Startpunkt {ps.get_name()} bei {l.x / 100:.0f}/{l.y / 100:.0f}: Boden {((l.z - gz) / 100) if gz is not None else -1:.1f} m darunter, "
+              f"von oben zuerst {what} ({((tz - l.z) / 100) if tz is not None else 0:+.1f} m)")
+        if gz is None or l.z - gz > 200:
+            err(f"Startpunkt {ps.get_name()} ohne Boden")
+        if tz is not None and tz - l.z > 300:
+            err(f"Startpunkt {ps.get_name()} unter einem Dach/Baum ({what})")
+
+
 def check_systems():
     w = world()
     fogs = unreal.GameplayStatics.get_all_actors_of_class(w, unreal.ExponentialHeightFog)
@@ -101,10 +123,21 @@ def check_fps():
         err(f"Bildrate {fps:.0f} < 35")
 
 
-STEPS = [(8.0, check_ground), (8.5, check_systems), (9.0, noon), (10.0, check_noon), (11.0, check_night), (16.0, check_fps), (16.5, None)]
+STEPS = [(8.0, check_ground), (8.2, check_starts), (8.5, check_systems), (9.0, noon), (10.0, check_noon), (11.0, check_night), (16.0, check_fps), (16.5, None)]
 
 
 def tick(dt):
+    # Fehler im Takt nie stehen lassen: ein hängender Callback beendet sonst jedes spätere Play (05.10.)
+    try:
+        _tick(dt)
+    except Exception as e:
+        unreal.unregister_slate_post_tick_callback(h)
+        print(f"{TAG} FAILED Fehler {e!r}")
+        if les.is_in_play_in_editor():
+            les.editor_request_end_play()
+
+
+def _tick(dt):
     st["t"] += dt
     if st["measure"]:
         st["frames"] += 1

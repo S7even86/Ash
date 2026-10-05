@@ -8,8 +8,10 @@ ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if ues.get_game_world():
     raise RuntimeError("ASH-FLOOR: Spiel (PIE) läuft – erst beenden")
-if ues.get_editor_world().get_path_name() != "/Game/Ash/Dev/Maps/L_AshValley_Alt.L_AshValley":
-    les.load_level("/Game/Ash/Dev/Maps/L_AshValley_Alt")
+# Archiv-Tal (05.10.): Weltname ist L_AshValley_Alt, nicht L_AshValley; nie selbst laden (load_level verwirft
+# ungespeicherte Änderungen der offenen Karte ohne Nachfrage)
+if not ues.get_editor_world().get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshValley_Alt."):
+    raise RuntimeError(f"falsche Karte offen: {ues.get_editor_world().get_path_name()} – erst /Game/Ash/Dev/Maps/L_AshValley_Alt öffnen")
 world = ues.get_editor_world()
 
 # Böden können als StaticMeshActor oder als Foliage-Instanz stehen
