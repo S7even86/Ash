@@ -244,7 +244,9 @@ def step2():
         px, py = ax + f * (bx - ax), ay + f * (by - ay)
         ln = math.hypot(bx - ax, by - ay) or 1
         nx, ny = -(by - ay) / ln, (bx - ax) / ln
-        fl = [v for v in (ground(px + nx * o, py + ny * o) for o in (-5, 0, 5)) if v is not None]
+        # Talsohle über 15 m zu beiden Seiten: liegt Land neben dem Fluss tiefer als sein Spiegel, zeichnet das Water-Plugin
+        # eine senkrechte Wasserwand (05.10., S7even-Bild) -> Spiegel unter das tiefste Land im Umkreis
+        fl = [v for v in (ground(px + nx * o, py + ny * o) for o in (-15, -10, -5, 0, 5, 10, 15)) if v is not None]
         floors.append(min(fl) if fl else None)
         ss.append(d)
         d += 4.0
@@ -318,8 +320,9 @@ def step2():
     meta.set_editor_property("RiverWidth", curve(W0, W1))     # Python-Name ohne Unterstrich (05.10. gemessen)
     meta.set_editor_property("depth", curve(D0, D1))
     hs = comp.get_editor_property("water_heightmap_settings")
+    # Uferkamm 6 m breit auf Wasserhöhe (05.10.: mit 2,56 m lag Land an Stromschnellen bis 1 m unter dem Spiegel -> Wasserwand)
     hs.import_text("(BlendMode=AlphaBlend,FalloffSettings=(FalloffMode=Width,FalloffAngle=45.000000,FalloffWidth=2000.000000,"
-                   "EdgeOffset=256.000000,ZOffset=16.000000),Effects=(Blurring=(bBlurShape=True,Radius=2)))")
+                   "EdgeOffset=600.000000,ZOffset=16.000000),Effects=(Blurring=(bBlurShape=True,Radius=2)))")
     comp.modify()
     comp.set_editor_property("water_heightmap_settings", hs)
     cs = comp.get_editor_property("curve_settings")
@@ -409,6 +412,11 @@ def step4():
     log(f"Klippen im Bett gelöscht {len(deleted)}: {deleted}")
     log(f"schwebende Meshes gesenkt {len(lowered)}: {lowered}")
     log(f"mehr als 10 m über dem Boden, nicht angefasst {len(skipped)}: {skipped}")
+    # Landschafts-Teile ausdrücklich als geändert markieren: neu gerechnete Höhen aus dem Wasser-Layer werden sonst nicht immer
+    # mitgespeichert (05.10.: Editor zeigte das neue Bett, das Spiel noch das alte -> Wasserwand an der Mündung)
+    for lp in eas.get_all_level_actors():
+        if isinstance(lp, unreal.LandscapeProxy):
+            lp.modify()
     log(f"gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)} FERTIG")
 
 

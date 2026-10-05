@@ -110,4 +110,60 @@ for name, poly in sorted(lakes.items()):
           f"trocken {dryl} Proben (4 m), tiefste Stelle {deepest / M:.1f} m, Ufer zu niedrig {len(low_shore)} {low_shore} -> "
           f"{'ok' if good else 'FEHLER'}")
     ok = ok and good
+# Wasserwände (05.10., S7even "Wasser sieht an manchen Stellen schlecht aus"): liegt Land direkt NEBEN dem Wasser tiefer als der
+# Spiegel, zeichnet das Water-Plugin die Wasserfläche darüber hinaus und man sieht eine senkrechte Wasserwand. Prüft einen Streifen
+# 1–15 m außerhalb von Fluss und Seen (nicht dort, wo der Streifen in anderem Wasser liegt).
+river_pts = [sp.get_location_at_distance_along_spline(s, unreal.SplineCoordinateSpace.WORLD) for s in range(0, int(L), 300)]
+
+
+def in_river(x, y, extra=300):
+    for q in river_pts:
+        if abs(q.x - x) < 2500 and abs(q.y - y) < 2500:
+            k = sp.find_input_key_closest_to_world_location(unreal.Vector(x, y, q.z))
+            c = sp.get_location_at_spline_input_key(k, unreal.SplineCoordinateSpace.WORLD)
+            return math.hypot(c.x - x, c.y - y) < comp.get_river_width_at_spline_input_key(k) / 2 + extra
+    return False
+
+
+# Nur die ersten 4 m hinter dem Wasserrand zählen als Wand (so weit zeichnet das Water-Plugin die Fläche über den Rand hinaus);
+# tieferes Land weiter weg hinter dem Uferkamm ist ein Damm (Fluss am Hang) und wird nur gemeldet.
+walls, levees = [], []
+d = 0.0
+while d <= L:
+    p = sp.get_location_at_distance_along_spline(d, unreal.SplineCoordinateSpace.WORLD)
+    t = sp.get_direction_at_distance_along_spline(d, unreal.SplineCoordinateSpace.WORLD)
+    half = comp.get_river_width_at_spline_input_key(sp.get_input_key_value_at_distance_along_spline(d)) / 2
+    nx, ny = -t.y, t.x
+    ln = math.hypot(nx, ny) or 1
+    for side in (-1, 1):
+        for off in (100, 300, 400, 600, 1000, 1500):
+            bx, by = p.x + nx / ln * (half + off) * side, p.y + ny / ln * (half + off) * side
+            if in_any_lake(bx, by):
+                continue
+            gb = ground(bx, by)
+            if gb is not None and gb < p.z - 30:
+                (walls if off <= 400 else levees).append(f"Fluss {d / M:.0f} m X{bx / M:.0f} Y{by / M:.0f} Rand+{off / M:.0f} m "
+                                                          f"({(p.z - gb) / M:.1f} m)")
+                break
+    d += 1000
+for name, poly in sorted(lakes.items()):
+    lvl = poly[0].z
+    cx, cy = sum(p.x for p in poly) / len(poly), sum(p.y for p in poly) / len(poly)
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        for f in (0.0, 0.5):
+            px, py = a.x + f * (b.x - a.x), a.y + f * (b.y - a.y)
+            dx, dy = px - cx, py - cy
+            ln = math.hypot(dx, dy) or 1
+            for off in (100, 300, 400, 600, 1000, 1500):
+                bx, by = px + dx / ln * off, py + dy / ln * off
+                if in_river(bx, by) or any(inside(q, bx, by) for k, q in lakes.items() if k != name):
+                    continue
+                gb = ground(bx, by)
+                if gb is not None and gb < lvl - 30:
+                    (walls if off <= 400 else levees).append(f"{name} X{bx / M:.0f} Y{by / M:.0f} Rand+{off / M:.0f} m ({(lvl - gb) / M:.1f} m)")
+                    break
+print(f"{TAG} Wasserwaende (Land bis 4 m neben dem Wasser tiefer als der Spiegel) {len(walls)}: {walls[:40]}")
+print(f"{TAG} Hinweis Damm (Land 6-15 m neben dem Wasser tiefer, hinter dem Uferkamm) {len(levees)}: {levees[:40]}")
+ok = ok and not walls
 print(f"{TAG} {'PASSED' if ok else 'FAILED'}")
