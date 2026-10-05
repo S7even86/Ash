@@ -1,8 +1,9 @@
-"""Prüft den Fluss im Brushify-Tal nach finish_valley_river.py (05.10.). Nur lesend, Editor offen, kein Play.
-Alle 10 m entlang Ash_Fluss: Wasserspiegel (Spline-Höhe) gegen die neue Landschaft
-  - Mitte: Boden muss unter dem Wasser liegen (sonst kein Wasser sichtbar), Tiefe >= 1,1 m zum Schwimmen ab der Talsohle
-  - Ufer (halbe Breite + 2 m, beide Seiten): Boden muss mindestens auf Wasserhöhe liegen (sonst läuft das Wasser über/schwebt)
+"""Prüft Fluss und Seen im Brushify-Tal (05.10., nach build_valley_water.py). Nur lesend, Editor offen, kein Play.
+Fluss Ash_Fluss alle 10 m: Wasserspiegel (Spline-Höhe) gegen die Landschaft
+  - Mitte: Boden unter dem Wasser (sonst kein Wasser sichtbar); Tiefe < 1,1 m wird als "flach" gemeldet
+  - Ufer (halbe Breite + 2 m, beide Seiten): Boden mindestens auf Wasserhöhe (sonst läuft es über) – außer das Ufer liegt in einem See
   - Gefälle: Spiegel steigt nirgends an
+Jeder See Ash_See*: innen mind. 80 % Wasser, tiefste Stelle >= 2 m, Ufer 3 m außerhalb nicht tiefer als der Spiegel.
 Aufruf: ue_remote.py "G:/Game/Tools/check_valley_river.py" --project Ash"""
 import math
 import unreal
@@ -24,20 +25,24 @@ def ground(x, y):
     return h.to_tuple()[4].z if h else None
 
 
-# See am Ende (falls vorhanden, build_valley_lake.py): Ufer-Proben des Flusses, die im See liegen, sind Seegrund (kein Überlaufen)
-lake = next((a for a in eas.get_all_level_actors() if a.get_actor_label() == "Ash_See"), None)
-poly = []
-if lake is not None:
-    lsp = lake.get_water_spline()
-    poly = [lsp.get_location_at_spline_point(i, unreal.SplineCoordinateSpace.WORLD) for i in range(lsp.get_number_of_spline_points())]
+lakes = {}
+for a in eas.get_all_level_actors():
+    if a.get_actor_label().startswith("Ash_See") and isinstance(a, unreal.WaterBodyLake):
+        lsp = a.get_water_spline()
+        lakes[a.get_actor_label()] = [lsp.get_location_at_spline_point(i, unreal.SplineCoordinateSpace.WORLD)
+                                      for i in range(lsp.get_number_of_spline_points())]
 
 
-def inside(x, y):
+def inside(poly, x, y):
     c = False
     for a, b in zip(poly, poly[1:] + poly[:1]):
         if (a.y > y) != (b.y > y) and x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x:
             c = not c
     return c
+
+
+def in_any_lake(x, y):
+    return any(inside(p, x, y) for p in lakes.values())
 
 
 L = sp.get_spline_length()
@@ -61,28 +66,28 @@ while d <= L:
         for side in (-1, 1):
             bx, by = p.x + nx * (half + 200) * side, p.y + ny * (half + 200) * side
             gb = ground(bx, by)
-            if gb is not None and gb < p.z - 20 and not inside(bx, by):
+            if gb is not None and gb < p.z - 20 and not in_any_lake(bx, by):
                 spill.append(f"{d / M:.0f}{'L' if side < 0 else 'R'}({(p.z - gb) / M:.1f})")
     if prev is not None and p.z > prev + 5:
         rise.append(round(d / M))
     prev = p.z
     d += 1000
-print(f"{TAG} {n} Proben ueber {L / M:.0f} m")
+end = sp.get_location_at_spline_point(sp.get_number_of_spline_points() - 1, unreal.SplineCoordinateSpace.WORLD)
+print(f"{TAG} Fluss: {n} Proben ueber {L / M:.0f} m, Ende bei X {end.x / M:.0f} Y {end.y / M:.0f}")
 print(f"{TAG} trocken (Boden ueber Wasser) {len(dry)}: {dry[:30]}")
 print(f"{TAG} flach (<1,1 m) {len(shallow)}: {shallow[:30]}")
 print(f"{TAG} Ufer zu niedrig {len(spill)}: {spill[:30]}")
 print(f"{TAG} Anstieg {len(rise)}: {rise[:30]}")
 ok = not dry and not spill and not rise
-# See: innen Wasser (mind. 80 % der Proben), Mitte schwimmtief, Ufer ringsum nicht tiefer als der Spiegel
-if lake is not None:
+for name, poly in sorted(lakes.items()):
     lvl = poly[0].z
     cx, cy = sum(p.x for p in poly) / len(poly), sum(p.y for p in poly) / len(poly)
     wet = dryl = 0
     deepest = 0.0
     xs, ys = [p.x for p in poly], [p.y for p in poly]
-    for x in range(int(min(xs)), int(max(xs)), 500):
-        for y in range(int(min(ys)), int(max(ys)), 500):
-            if inside(x, y):
+    for x in range(int(min(xs)), int(max(xs)), 400):
+        for y in range(int(min(ys)), int(max(ys)), 400):
+            if inside(poly, x, y):
                 gz = ground(x, y)
                 if gz is not None:
                     if gz < lvl:
@@ -94,10 +99,15 @@ if lake is not None:
     for p in poly:
         dx, dy = p.x - cx, p.y - cy
         ln = math.hypot(dx, dy) or 1
-        gz = ground(p.x + dx / ln * 300, p.y + dy / ln * 300)
-        if gz is not None and gz < lvl - 20:
+        bx, by = p.x + dx / ln * 300, p.y + dy / ln * 300
+        gz = ground(bx, by)
+        on_river = min(math.hypot(bx - q.x, by - q.y) for q in
+                       (sp.get_location_at_distance_along_spline(s, unreal.SplineCoordinateSpace.WORLD) for s in range(0, int(L), 500))) < 1500
+        if gz is not None and gz < lvl - 20 and not on_river:
             low_shore.append(round((lvl - gz) / M, 1))
-    print(f"{TAG} See: Spiegel {lvl / M:.2f} m, Wasser {wet} / trocken {dryl} Proben (5 m), tiefste Stelle {deepest / M:.1f} m, "
-          f"Ufer zu niedrig {len(low_shore)} {low_shore}")
-    ok = ok and wet >= 4 * dryl and deepest >= 200 and not low_shore
+    good = wet >= 4 * dryl and deepest >= 200 and not low_shore
+    print(f"{TAG} {name}: Spiegel {lvl / M:.2f} m, {(max(xs) - min(xs)) / M:.0f} x {(max(ys) - min(ys)) / M:.0f} m, Wasser {wet} / "
+          f"trocken {dryl} Proben (4 m), tiefste Stelle {deepest / M:.1f} m, Ufer zu niedrig {len(low_shore)} {low_shore} -> "
+          f"{'ok' if good else 'FEHLER'}")
+    ok = ok and good
 print(f"{TAG} {'PASSED' if ok else 'FAILED'}")
