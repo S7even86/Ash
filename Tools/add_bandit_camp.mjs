@@ -79,8 +79,12 @@ const camp = { category: "Ash|Camp" };
 const T = { refPath: "/Script/CoreUObject.Transform" };
 await ensureVars(CAMP, [["MeleeSpots", T, { ...camp, container: "ARRAY" }], ["ArcherSpots", T, { ...camp, container: "ARRAY" }],
   ["LeaderSpots", T, { ...camp, container: "ARRAY" }], ["RespawnDays", "int", camp], ["CampRadius", "float", camp],
-  ["SpawnDelay", "float", camp], ["CheckInterval", "float", camp], ["EmptySinceDay", "int", camp], ["SaveVars", "string", { container: "ARRAY" }], ["AliveCount", "int"]]);
-for (const v of ["MeleeSpots", "ArcherSpots", "LeaderSpots", "RespawnDays", "CampRadius", "EmptySinceDay"])
+  ["SpawnDelay", "float", camp], ["CheckInterval", "float", camp], ["EmptySinceDay", "int", camp], ["SaveVars", "string", { container: "ARRAY" }], ["AliveCount", "int"],
+  // 05.10. (S7even: KI nur in Spielernähe, fps): erst besetzen, wenn ein Spieler näher als ActivateRadius kommt; sind alle weiter als
+  // DeactivateRadius weg, schlafen legen (lebende Banditen entfernen, Anzahl in DormantAlive merken, -1 = voll besetzt)
+  ["ActivateRadius", "float", camp], ["DeactivateRadius", "float", camp], ["DormantAlive", "int", camp], ["Active", "bool", camp],
+  ["SpawnLeft", "int"], ["MinPlayerDist", "float"]]);
+for (const v of ["MeleeSpots", "ArcherSpots", "LeaderSpots", "RespawnDays", "CampRadius", "EmptySinceDay", "ActivateRadius", "DeactivateRadius"])
   await call("set_variable_instance_editable", { blueprint: { refPath: CAMP }, variable_name: v, instance_editable: true });
 await call("compile_blueprint", { blueprint: { refPath: CAMP }, warnings_as_errors: false });
 const V = n => `(Variables|Ash|Camp|Get${n})`;
@@ -106,6 +110,39 @@ await writeFn(CAMP, "CountAlive", [["Alive", "int", "out"]], `(fn CountAlive ()
       (Variables|Default|SetAliveCount (+ (Variables|Default|GetAliveCount) 1))))
   (return (Variables|Default|GetAliveCount)))`);
 
+const PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter_C";
+await writeFn(CAMP, "PlayerDistance", [["Dist", "float", "out"]], `(fn PlayerDistance ()
+  ; Abstand des nächsten Spielers zum Lager (sehr groß, wenn keiner da ist)
+  (Variables|Default|SetMinPlayerDist 1000000000.0)
+  (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
+    (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) (Transformation|GetActorLocation)))
+    (if (< d (Variables|Default|GetMinPlayerDist))
+      (Variables|Default|SetMinPlayerDist d)))
+  (return (Variables|Default|GetMinPlayerDist)))`);
+
+const SPAWN_IF_LEFT = (arr, role) => `(for t ${V(arr)}
+    (if (> (Variables|Default|GetSpawnLeft) 0)
+      (bind b (Game|SpawnActorfromClass :Class "${ROLE(role)}" :SpawnTransform t :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+      (Pawn|SpawnDefaultController :self b)
+      (Variables|Default|SetSpawnLeft (- (Variables|Default|GetSpawnLeft) 1))))`;
+await writeFn(CAMP, "SpawnSome", [["Count", "int"]], `(fn SpawnSome (Count)
+  ; Server: nur Count Banditen setzen (die beim Schlafenlegen noch lebten): Anführer, dann Nahkämpfer, dann Bogenschützen
+  (Variables|Default|SetSpawnLeft Count)
+  ${SPAWN_IF_LEFT("LeaderSpots", "Leader")}
+  ${SPAWN_IF_LEFT("MeleeSpots", "Melee")}
+  ${SPAWN_IF_LEFT("ArcherSpots", "Archer")})`);
+
+await writeFn(CAMP, "SleepCamp", [], `(fn SleepCamp ()
+  ; Server: lebende Banditen im Lager samt KI-Controller entfernen (Tote bleiben als Beute liegen)
+  (for a (Actor|GetAllActorsOfClass :ActorClass "${BANDIT_BASE}")
+    (if (and (Class|BPCharacterBase|GetIsAlive :self a)
+             (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) (Transformation|GetActorLocation)) ${V("CampRadius")}))
+      (bind c (Pawn|GetController :self a))
+      ; nach IsValid ist kein Code mehr erreichbar -> den Banditen in beiden Zweigen entfernen
+      (Utilities|IsValid c
+        (:"Is Valid" (Actor|DestroyActor :self c) (Actor|DestroyActor :self a))
+        (:"Is Not Valid" (Actor|DestroyActor :self a))))))`);
+
 await writeFn(CAMP, "TrySpawn", [], `(fn TrySpawn ()
   ; Server, SpawnDelay s nach BeginPlay (nach dem Laden): besetzen, wenn das Lager nicht leer gespeichert ist und niemand da ist
   (bind alive (CallFunction|CountAlive))
@@ -113,29 +150,59 @@ await writeFn(CAMP, "TrySpawn", [], `(fn TrySpawn ()
     (CallFunction|SpawnRole)))`);
 
 await writeFn(CAMP, "CampTick", [], `(fn CampTick ()
-  ; Server: leer geworden -> Tag merken; leer seit RespawnDays Spieltagen -> neu besetzen
+  ; Server. Aktiv: alle weiter als DeactivateRadius -> schlafen legen (Lebende zählen, entfernen); sonst wie bisher:
+  ; leer geworden -> Tag merken, leer seit RespawnDays Spieltagen -> neu besetzen.
+  ; Ruhend: von ESRPG beim Laden neu erzeugte Banditen wieder schlafen legen; kommt ein Spieler näher als ActivateRadius ->
+  ; besetzen (voll, nur die Überlebenden oder nach RespawnDays wieder voll).
   (bind manager (Class|BFLAshWorld|GetWeatherManager))
   (Utilities|IsValid manager
     (:"Is Valid"
       (bind day (Class|BPAshWeatherManager|GetDayCount :self manager))
-      (if (< ${V("EmptySinceDay")} 0)
-        (bind alive (CallFunction|CountAlive))
-        (if (== alive 0)
-          (Variables|Ash|Camp|SetEmptySinceDay day))
+      (bind dist (CallFunction|PlayerDistance))
+      (bind alive (CallFunction|CountAlive))
+      (if ${V("Active")}
+        (if (> dist ${V("DeactivateRadius")})
+          (Variables|Ash|Camp|SetDormantAlive alive)
+          (if (and (== alive 0) (< ${V("EmptySinceDay")} 0))
+            (Variables|Ash|Camp|SetEmptySinceDay day))
+          (CallFunction|SleepCamp)
+          (Variables|Ash|Camp|SetActive false)
+          (else
+            (if (< ${V("EmptySinceDay")} 0)
+              (if (== alive 0)
+                (Variables|Ash|Camp|SetEmptySinceDay day))
+              (else
+                (if (>= (- day ${V("EmptySinceDay")}) ${V("RespawnDays")})
+                  (Variables|Ash|Camp|SetEmptySinceDay -1)
+                  (Variables|Ash|Camp|SetDormantAlive -1)
+                  (CallFunction|SpawnRole))))))
         (else
-          (if (>= (- day ${V("EmptySinceDay")}) ${V("RespawnDays")})
-            (Variables|Ash|Camp|SetEmptySinceDay -1)
-            (CallFunction|SpawnRole)))))
+          (if (> alive 0)
+            (Variables|Ash|Camp|SetDormantAlive alive)
+            (CallFunction|SleepCamp))
+          (if (< dist ${V("ActivateRadius")})
+            (Variables|Ash|Camp|SetActive true)
+            (if (< ${V("EmptySinceDay")} 0)
+              (if (< ${V("DormantAlive")} 0)
+                (CallFunction|SpawnRole)
+                (else
+                  (if (> ${V("DormantAlive")} 0)
+                    (CallFunction|SpawnSome :Count ${V("DormantAlive")}))))
+              (else
+                (if (>= (- day ${V("EmptySinceDay")}) ${V("RespawnDays")})
+                  (Variables|Ash|Camp|SetEmptySinceDay -1)
+                  (Variables|Ash|Camp|SetDormantAlive -1)
+                  (CallFunction|SpawnRole))))))))
     (:"Is Not Valid")))`);
 
 await writeFn(CAMP, "StartCamp", [], `(fn StartCamp ()
   (if (Networking|HasAuthority)
-    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TrySpawn" :Time ${V("SpawnDelay")} :bLooping false)
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "CampTick" :Time ${V("CheckInterval")} :bLooping true)))`);
 
 await writeFn(CAMP, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
   (Utilities|Array|Clear (Variables|Default|GetSaveVars))
   (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "EmptySinceDay" ${V("EmptySinceDay")}))
+  (Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "DormantAlive" ${V("DormantAlive")}))
   (return (Variables|Default|GetSaveVars)))`);
 
 await writeFn(CAMP, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
@@ -145,6 +212,8 @@ await writeFn(CAMP, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
     (bind (cls transform vars) (Utilities|Struct|BreakSTRSaveDataActor data))
     (bind (okEmpty empty) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "EmptySinceDay"))
     (Variables|Ash|Camp|SetEmptySinceDay (select okEmpty empty ${V("EmptySinceDay")}))
+    (bind (okDorm dorm) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "DormantAlive"))
+    (Variables|Ash|Camp|SetDormantAlive (select okDorm dorm ${V("DormantAlive")}))
     (return true)
     (else
       (return true))))`);

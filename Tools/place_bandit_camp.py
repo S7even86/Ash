@@ -18,7 +18,9 @@ if not world.get_path_name().startswith(MAP + "."):
     raise RuntimeError(f"{TAG}: falsche Karte offen")
 bp = unreal.load_asset("/Game/Ash/Systems/Combat/BP_AshBanditCamp")
 cdo = unreal.get_default_object(bp.generated_class())
-for k, v in {"RespawnDays": 5, "CampRadius": 12000.0, "SpawnDelay": 4.0, "CheckInterval": 5.0, "EmptySinceDay": -1}.items():
+# Nähe-Aktivierung (05.10., S7even: KI nur in Spielernähe): besetzen unter 150 m, schlafen über 250 m, Prüfung alle 3 s
+for k, v in {"RespawnDays": 5, "CampRadius": 12000.0, "SpawnDelay": 4.0, "CheckInterval": 3.0, "EmptySinceDay": -1,
+             "ActivateRadius": 15000.0, "DeactivateRadius": 25000.0, "DormantAlive": -1, "Active": False}.items():
     cdo.set_editor_property(k, v)
 unreal.EditorAssetLibrary.save_loaded_asset(bp, False)
 
@@ -31,8 +33,10 @@ if not all(spots.values()):
 missing = [n for ns in spots.values() for n in ns if n not in points]
 if missing:
     raise RuntimeError(f"{TAG}: TargetPoints fehlen {missing}")
+old_pk = []
 for a in eas.get_all_level_actors():
     if a.get_actor_label() == LABEL:
+        old_pk.append(a.get_package())                 # Löschung mitspeichern, sonst bleibt der alte Verwalter auf der Platte
         eas.destroy_actor(a)
 locs = [points[n].get_actor_location() for ns in spots.values() for n in ns]
 center = unreal.Vector(sum(l.x for l in locs) / len(locs), sum(l.y for l in locs) / len(locs), sum(l.z for l in locs) / len(locs))
@@ -50,5 +54,7 @@ camp.set_editor_property("SaveID", -910001)
 # Umkreis: alle Plätze plus 15 m (Banditendorf reicht ~110 m vom Lagerkern)
 reach = max(math.hypot(t.x - center.x, t.y - center.y) for t in locs) + 1500.0
 camp.set_editor_property("CampRadius", max(12000.0, reach))
-print(f"{TAG} Verwalter bei {center}, Plätze {[len(v) for v in spots.values()]}, Umkreis {camp.get_editor_property('CampRadius') / 100:.0f} m, gespeichert "
-      f"{unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
+# nur den eigenen Verwalter speichern (offene Änderungen von S7even bleiben unangetastet)
+print(f"{TAG} Verwalter bei {center}, Plätze {[len(v) for v in spots.values()]}, Umkreis {camp.get_editor_property('CampRadius') / 100:.0f} m, "
+      f"aktiv unter {camp.get_editor_property('ActivateRadius') / 100:.0f} m, schläft über {camp.get_editor_property('DeactivateRadius') / 100:.0f} m, gespeichert "
+      f"{unreal.EditorLoadingAndSavingUtils.save_packages([camp.get_package()] + old_pk, False)}")

@@ -1,13 +1,19 @@
-"""Prüfung Banditenlager (Paket 7b Task 7, BP_AshBanditCamp im neuen Tal): Play ohne Laden.
-1. 8 s nach Start: 6 lebende Banditen im Lager.  2. Alle getötet (ESRPG ChangeHealth) -> nach dem nächsten Lager-Takt
-EmptySinceDay = Spieltag, keine neuen Banditen.  3. 4 Tage vorgespult (SkipToMorning) -> weiterhin leer.
-4. 1 weiterer Tag (5 = RespawnDays) -> nach dem nächsten Takt wieder 6.
-Aufruf: Tools/run_check.sh Tools/check_bandit_camp.py ASH-CAMPCHECK   (L_AshValley offen, kein Play)"""
+"""Prüfung Banditenlager mit Nähe-Aktivierung (Paket 7b Task 7, BP_AshBanditCamp; 05.10. S7even: KI nur in Spielernähe).
+Play ohne Laden, Spieler 1 wird umhergesetzt:
+ 1. Start (Spieler weit weg): niemand im Lager, Lager ruht.
+ 2. Spieler 110 m vors Lager (< ActivateRadius) -> nach dem nächsten Takt voll besetzt (so viele wie Plätze).
+ 3. 5 Banditen getötet, Spieler zurück zum Start (> DeactivateRadius) -> Lager schläft: keine lebenden Banditen mehr,
+    DormantAlive = Überlebende; Bildrate dabei gemessen.
+ 4. Spieler wieder hin -> genau die Überlebenden sind zurück.
+ 5. Alle getötet -> EmptySinceDay = Spieltag.  6. 4 Tage vorgespult -> weiterhin leer.  7. 1 weiterer Tag (5 = RespawnDays)
+    -> wieder voll besetzt.
+Aufruf: Tools/run_check.sh "Tools/check_bandit_camp.py [Karte]" ASH-CAMPCHECK   (Karte offen, kein Play)"""
+import math
+import sys
 import unreal
 
 TAG = "ASH-CAMPCHECK"
-import sys
-MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshValley_Alt"   # neues Tal: /Game/Ash/World/Maps/L_AshValley (05.10.)
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/World/Maps/L_AshValley"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():
@@ -17,12 +23,12 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
 CAMP = unreal.load_asset("/Game/Ash/Systems/Combat/BP_AshBanditCamp").generated_class()
 BANDIT = unreal.load_asset("/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base").generated_class()
 MANAGER = unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshWeatherManager").generated_class()
-st = {"t": 0.0, "i": 0, "errs": []}
+st = {"t": 0.0, "i": 0, "errs": [], "frames": 0, "ft": 0.0, "measure": False}
+h = None
 
 
 def world():
-    ws = sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
-    return ws[0]
+    return sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)[0]
 
 
 def one(cls):
@@ -37,7 +43,6 @@ def alive():
 
 
 def expected():
-    """So viele Banditen, wie das Lager Plätze hat (05.10.: Banditendorf 12 statt 6)."""
     c = one(CAMP)
     return sum(len(c.get_editor_property(k)) for k in ("MeleeSpots", "ArcherSpots", "LeaderSpots"))
 
@@ -49,13 +54,68 @@ def err(t):
 
 def state(name):
     c, m = one(CAMP), one(MANAGER)
-    print(f"{TAG} {name}: lebend {len(alive())}, EmptySinceDay {c.get_editor_property('EmptySinceDay')}, Tag {m.get_editor_property('DayCount')}")
+    print(f"{TAG} {name}: lebend {len(alive())}, aktiv {c.get_editor_property('Active')}, ruhend {c.get_editor_property('DormantAlive')}, "
+          f"EmptySinceDay {c.get_editor_property('EmptySinceDay')}, Tag {m.get_editor_property('DayCount')}")
 
 
-def s_spawned():
-    state("Start")
+def put_player(dist_m):
+    """Spieler dist_m vor das Lager (Richtung Kartenmitte); None = zurück zum Startpunkt."""
+    w = world()
+    p = unreal.GameplayStatics.get_player_pawn(w, 0)
+    if dist_m is None:
+        l = st["start"]
+    else:
+        c = one(CAMP).get_actor_location()
+        dx, dy = 102000 - c.x, 102000 - c.y
+        ln = math.hypot(dx, dy) or 1
+        x, y = c.x + dx / ln * dist_m * 100, c.y + dy / ln * dist_m * 100
+        hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 60000), unreal.Vector(x, y, -60000),
+                                                     unreal.TraceTypeQuery.ECC_VISIBILITY, True, [p], unreal.DrawDebugTrace.NONE, True)
+        l = unreal.Vector(x, y, hit.to_tuple()[4].z + 120)
+    p.set_actor_location(l, False, True)
+
+
+def s_start():
+    st["start"] = unreal.GameplayStatics.get_player_pawn(world(), 0).get_actor_location()
+    state("Start, Spieler weit weg")
+    if alive() or one(CAMP).get_editor_property("Active"):
+        err("Lager schon besetzt, obwohl kein Spieler in der Nähe ist")
+    put_player(110)
+
+
+def s_full():
+    state("Spieler 110 m vor dem Lager")
     if len(alive()) != expected():
-        err(f"{len(alive())} statt {expected()} Banditen nach dem Start")
+        err(f"{len(alive())} statt {expected()} Banditen, wenn ein Spieler kommt")
+
+
+def s_kill5_leave():
+    for b in alive()[:5]:
+        b.call_method("ChangeHealth", (-100000.0, False, None))
+    st["after_kill"] = expected() - 5
+    put_player(None)
+
+
+def s_sleeping():
+    state("5 getötet, Spieler wieder am Start")
+    c = one(CAMP)
+    if alive():
+        err(f"{len(alive())} Banditen noch da, obwohl alle Spieler weit weg sind")
+    if c.get_editor_property("DormantAlive") != st["after_kill"]:
+        err(f"Lager merkt {c.get_editor_property('DormantAlive')} statt {st['after_kill']} Überlebende")
+    st["measure"], st["frames"], st["ft"] = True, 0, 0.0
+
+
+def s_fps_back():
+    st["measure"] = False
+    print(f"{TAG} Bildrate mit schlafendem Lager {st['frames'] / max(st['ft'], 0.001):.0f} fps")
+    put_player(110)
+
+
+def s_survivors():
+    state("Spieler wieder vor dem Lager")
+    if len(alive()) != st["after_kill"]:
+        err(f"{len(alive())} statt {st['after_kill']} Überlebende zurück")
 
 
 def s_kill():
@@ -64,7 +124,7 @@ def s_kill():
 
 
 def s_empty():
-    state("nach Töten")
+    state("alle getötet")
     c, m = one(CAMP), one(MANAGER)
     if alive():
         err(f"{len(alive())} Banditen leben noch")
@@ -92,12 +152,26 @@ def s_refilled():
         err(f"{len(alive())} statt {expected()} Banditen nach 5 Tagen")
 
 
-STEPS = [(8.0, s_spawned), (8.5, s_kill), (15.0, s_empty), (15.5, skip(4)), (22.0, s_still_empty), (22.5, skip(1)),
-         (30.0, s_refilled), (30.5, None)]
+STEPS = [(8.0, s_start), (16.0, s_full), (16.5, s_kill5_leave), (24.0, s_sleeping), (30.0, s_fps_back), (38.0, s_survivors),
+         (38.5, s_kill), (45.0, s_empty), (45.5, skip(4)), (52.0, s_still_empty), (52.5, skip(1)), (60.0, s_refilled), (60.5, None)]
 
 
 def tick(dt):
+    # Fehler im Takt nie stehen lassen: ein hängender Callback beendet sonst jedes spätere Play (05.10.)
+    try:
+        _tick(dt)
+    except Exception as e:
+        unreal.unregister_slate_post_tick_callback(h)
+        print(f"{TAG} FAILED Ausnahme {e!r}")
+        if les.is_in_play_in_editor():
+            les.editor_request_end_play()
+
+
+def _tick(dt):
     st["t"] += dt
+    if st["measure"]:
+        st["frames"] += 1
+        st["ft"] += dt
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
@@ -107,12 +181,7 @@ def tick(dt):
     if st["t"] < t:
         return
     st["i"] += 1
-    try:
-        fn() if fn else les.editor_request_end_play()
-    except Exception as e:
-        err(f"Ausnahme: {e} in {fn.__name__ if fn else 'Ende'}")
-        st["i"] = len(STEPS)
-        les.editor_request_end_play()
+    fn() if fn else les.editor_request_end_play()
 
 
 les.editor_request_begin_play()
