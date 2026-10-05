@@ -12,7 +12,9 @@ TAG = "ASH-BENCH"
 NAME = sys.argv[1] if len(sys.argv) > 1 else "lauf"
 HOUR = float(sys.argv[2]) if len(sys.argv) > 2 else 13.0
 CMDS = [c.replace("+", " ") for c in sys.argv[3:]]
-SPOTS = [("Start", 1322, 1147, 1288, 1196), ("Felsen", 1380, 880, 1425, 820), ("Dorf", 1330, 1170, 1451, 1480)]
+# 05.10.: "Felsen" (1380/880) lag im Banditenlager -> Banditen verfälschten Bild und Bildrate; jetzt Blick vom Flussufer über
+# See 2 zum großen See (alle Stellen > 250 m vom Lager, es schläft also)
+SPOTS = [("Start", 1322, 1147, 1288, 1196), ("Fluss", 1200, 1010, 1046, 875), ("Dorf", 1330, 1170, 1451, 1480)]
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")

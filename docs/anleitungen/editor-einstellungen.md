@@ -1,7 +1,7 @@
 # Ash – Einstellen im Editor
 
 Sammlung kurzer Anleitungen: Wo stelle ich was ein, und welcher Regler bewirkt was. Claude ergänzt diese Datei laufend,
-sobald etwas Neues einstellbar wird. Stand: 05.10.2026.
+sobald etwas Neues einstellbar wird. Stand: 05.10.2026 abends (Abschnitte 5–14 zum Tal ergänzt).
 
 **Grundregeln**
 
@@ -21,6 +21,16 @@ sobald etwas Neues einstellbar wird. Stand: 05.10.2026.
 2. [Wasser: Farbe der Wasseroberfläche](#2-wasser-farbe-der-wasseroberfläche)
 3. [Wasser: Eintauchen, Schwimmlage, Luft](#3-wasser-eintauchen-schwimmlage-luft)
 4. [Testbecken und Test-Kisten](#4-testbecken-und-test-kisten-karte-l_ashtests)
+5. [Tal: Karte im Editor laden](#5-tal-karte-im-editor-laden)
+6. [Himmelsrichtung, Sonnenbahn](#6-himmelsrichtung-sonnenbahn)
+7. [Markierungen für Claude (Notes)](#7-markierungen-für-claude-notes)
+8. [Fluss und Seen im Tal](#8-fluss-und-seen-im-tal)
+9. [Schwimmen und Trinken im Tal](#9-schwimmen-und-trinken-im-tal)
+10. [Banditenlager](#10-banditenlager)
+11. [Karte und Minikarte](#11-karte-und-minikarte)
+12. [Licht, Belichtung, Nebel im Tal](#12-licht-belichtung-nebel-im-tal)
+13. [Streaming (was um den Spieler geladen wird)](#13-streaming-was-um-den-spieler-geladen-wird)
+14. [Testen: Spielerzahl und Bildrate](#14-testen-spielerzahl-und-bildrate)
 
 ---
 
@@ -110,3 +120,141 @@ Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
   Flachzone, 0,5 m Wasser) braucht Claude für die automatischen Prüfungen.
 - **Kiste „Krüge“** (leere Krüge und Wasserkrüge) steht neben der Kiste „Kleidung“. Inhalt: Zeile `Ash_Debug_Wasser` in
   `Tools/ash_tables/ash_loot_slice.csv`.
+
+## 5. Tal: Karte im Editor laden
+
+Das Tal (`L_AshValley`) ist eine World-Partition-Karte. Beim Öffnen zeigt der Editor nur eine grobe Fernansicht; Felsen,
+Häuser und Lager erscheinen erst, wenn ein Bereich geladen ist.
+
+- **Ash_Ladebereich_Tal** (Outliner › Ash/System) deckt die ganze Karte ab. Der Editor merkt sich, dass er geladen war, und
+  lädt ihn beim nächsten Öffnen von selbst.
+- Falls die Karte doch leer aussieht: **Window › World Partition › World Partition Editor**, dort `Ash_Ladebereich_Tal`
+  doppelklicken – oder das Volumen im Outliner anklicken und in den Details **Load** drücken.
+- Wird der Editor zu träge: denselben Bereich mit **Unload** wieder entladen (betrifft nur das Bearbeiten, das Spiel lädt selbst).
+
+## 6. Himmelsrichtung, Sonnenbahn
+
+| Was | Wo / Regler | Wert |
+|---|---|---|
+| Norden | Richtung **+X** (roter Pfeil im Achsenkreuz unten links), Osten = **+Y** (grüner Pfeil). Location X größer = weiter nördlich. | – |
+| Top-Ansicht | Achtung: Unreal dreht die Top-Ansicht um 180°. Dort ist **Norden unten, Osten links**. Spielkarte und Minikarte zeigen Norden oben. | – |
+| Nordmarke | Deine Würfel `Cube2..4` (das „N“) stehen am Nordrand, 300 m hoch. | – |
+| Sonnenbahn | Blueprint `BP_AshDVS` (Content › Ash › Systems › Weather) › Class Defaults › `NorthOffset`. Dreht die ganze Sonnenbahn um so viele Grad. Gilt für alle Karten. | −49,02 (Aufgang Osten, mittags Süden, Untergang Westen) |
+
+Prüfung: `Tools/check_sun_path.py` (Claude).
+
+## 7. Markierungen für Claude (Notes)
+
+So zeigst du Claude, wo etwas hin soll:
+
+1. **Place Actors** › Suchfeld `Note` › an die Stelle ziehen.
+2. Umbenennen (F2), z. B. `POI_Banditenlager`, `POI_Fluss_Ende`, `POI_See1`.
+3. In den Details im Feld **Text** beschreiben, was dort hin soll (optional, hilft aber).
+4. Speichern (Strg+S) und Claude Bescheid sagen. Claude liest alle Notes mit `Tools/read_map_notes.py` aus.
+
+Flächen oder Wege: mehrere Notes (`POI_Feld_Ecke1` … oder `POI_Fluss_1`, `_2` …).
+
+## 8. Fluss und Seen im Tal
+
+Fluss `Ash_Fluss` und die Seen `Ash_See`, `Ash_See1`, `Ash_See2` (Outliner › Ash/Wasser) sind Water-Plugin-Gewässer. Sie
+graben ihr Bett selbst in die Landschaft (eigene Landschafts-Ebene „Water“).
+
+**Fluss von Hand ändern**
+
+- Punkte: Fluss anklicken, weiße Punkte der Linie verschieben; **Alt + Ziehen** verlängert; Rechtsklick auf die Linie ›
+  **Add Spline Point Here**. Das Wasser fließt vom ersten zum letzten Punkt.
+- Die **Höhe der Punkte ist der Wasserspiegel.** Punkte stetig abfallen lassen, nie ansteigen.
+- Breite und Tiefe je Punkt: Punkt anklicken › Details › **Water** › `River Width`, `Depth`, `Velocity`.
+
+| Regler an Fluss/See (Details › **Terrain**) | Wirkung | Wert |
+|---|---|---|
+| `Affects Landscape` | Bett graben an/aus | an |
+| `Blend Mode` | `Alpha Blend` = Gelände auf Wasserhöhe bringen (abtragen **und** auffüllen); `Min` = nur graben | Alpha Blend |
+| `Falloff Width` | so breit laufen die Ufer weich aus (cm) | 2000 (20 m) |
+| `Edge Offset` | so breit ist der flache Uferkamm auf Wasserhöhe neben dem Wasser (cm). Zu klein → an steilen Stellen „Wasserwände“ | 600 |
+| `Channel Depth` (Effect Curves) | Tiefe des Betts unter dem Spiegel (cm) | Fluss 240, Seen 300–400 |
+
+**See:** Der Wasserspiegel ist die **Höhe des See-Actors** (nicht die der Punkte). See höher oder tiefer = Actor in Z verschieben.
+Die Uferlinie sind die weißen Punkte (geschlossener Ring).
+
+**Wenn Wasser im Spiel als Wand neben dem Ufer steht:** Das Gelände hat eine Änderung nicht übernommen. Claude rechnet dann die
+Landschaft neu und speichert sie (Teil von `Tools/build_valley_water.py`).
+
+**Vorgabe im Werkzeug:** `Tools/build_valley_water.py` baut Fluss und Seen komplett neu (Verlauf aus deinen Notes, Gefälle,
+Breite 12 → 20 m, Tiefe 1,4 → 2,4 m, Seen aus den Mulden im Gelände). Von Hand gezogene Punkte gehen dabei verloren –
+Änderungen am Verlauf besser per Notes beschreiben. Danach immer Schwimmbereiche (Abschnitt 9) und Kartenbild (Abschnitt 11)
+neu bauen lassen.
+
+## 9. Schwimmen und Trinken im Tal
+
+Unsichtbare Bereiche `AshWater_Fluss_###` (248 Stück, an Kurven und Stromschnellen kürzer) und `AshWater_See_<See>_##`
+(10-m-Streifen) im Outliner › Ash/Wasser. Je Bereich: Fläche (Trinken, Unterwasser-Bild, Wassertyp) und `…_PV` (Schwimmen).
+
+- Unterwasser-Aussehen je Bereich wie in Abschnitt 1 (`UnderwaterTint` …). Flüsse haben Typ „Fluss“, Seen Typ „See“.
+- **Vorgabe im Werkzeug:** `Tools/build_water_volumes.py /Game/Ash/World/Maps/L_AshValley` setzt alle neu, sobald sich Fluss
+  oder Seen ändern (sonst passen sie nicht mehr). Prüfungen: `check_water_volumes.py`, `check_valley_swim.py`.
+
+## 10. Banditenlager
+
+Das ganze Demo-Dorf ist das Banditenlager. Teile im Outliner unter **Ash/Banditenlager** (Palisade, Türme, Zelte, Feuer, Kram;
+`Dorf/…` = unteres Dorf). Alles darf von Hand verschoben, gelöscht oder ergänzt werden.
+
+Der **Verwalter** `Ash_Banditenlager_Verwalter` (Ash/Banditenlager/Verwalter) steuert die Banditen:
+
+| Regler (Details › Ash › Camp) | Wirkung | Wert |
+|---|---|---|
+| `ActivateRadius` | Kommt ein Spieler näher als das (cm), werden die Banditen eingesetzt. | 15000 (150 m) |
+| `DeactivateRadius` | Sind alle Spieler weiter weg, werden sie herausgenommen (Überlebende gemerkt) – spart viel Bildrate. | 25000 (250 m) |
+| `RespawnDays` | So viele Spieltage nach „alle tot“ ist das Lager wieder voll. | 5 |
+| `CampRadius` | Umkreis, in dem Banditen zum Lager zählen. | 12000 (passt sich beim Setzen an) |
+| `CheckInterval` | So oft (s) prüft das Lager. | 3 |
+
+**Wo die Banditen stehen:** Ziel-Punkte (Target Point) `Bandit_Nah_1..7`, `Bandit_Bogen_1..4`, `Bandit_Anfuehrer` in den
+Unterordnern „Banditen“. Verschieben oder neue mit diesen Namensanfängen anlegen, dann Claude `Tools/place_bandit_camp.py`
+laufen lassen (übernimmt die Punkte in den Verwalter). Prüfung: `check_bandit_camp.py`.
+
+**Vorgabe im Werkzeug:** `Tools/build_valley_pois.py banditenlager,banditendorf,ruine` baut Lager und Ruine komplett neu (deine
+Handarbeit in diesen Ordnern ginge verloren) – nur auf ausdrücklichen Wunsch.
+
+## 11. Karte und Minikarte
+
+Die Karte zeigt nicht die echte Welt, sondern ein Foto des Tals von oben.
+
+- `Ash_Karte_Tal` (Ash/System, Kartenvolumen über das ganze Tal): `MapEnabledInVolume` / `MinimapEnabledInVolume` schalten Karte
+  bzw. Minikarte in diesem Bereich an oder aus. `MapSprite` zeigt auf das Kartenbild.
+- `Ash_Kartenbild_Tal` (Ash/System) ist das Kartenbild. Es liegt flach 60 m unter dem Gelände (für Spieler unsichtbar) – nicht verschieben.
+- **Nach Änderungen an Gelände, Wasser oder großen Bauten:** Claude `Tools/build_valley_minimap.py` laufen lassen (fotografiert
+  das Tal neu, 12:30 Uhr, ohne Nebel). Prüfung: `check_valley_minimap.py`.
+
+## 12. Licht, Belichtung, Nebel im Tal
+
+| Was | Wo | Regler | Wert |
+|---|---|---|---|
+| Helligkeit (Belichtung) | `Ash_Sky_DVS` › Bauteil **PostProcess** › Lens › Exposure | `Exposure Compensation`. Kleiner = dunkler; 1 Stufe = halb bzw. doppelt so hell. | −2,2 |
+| Grenzen der Auto-Belichtung | ebenda | `Min EV100` / `Max EV100` | 10 / 17 |
+| Kontrast, Bloom (Demo-Look) | `PostProcessVolume` der Demo (Outliner, nicht unter Ash) | `Contrast`, `Bloom Intensity` | 1,1 / 0,675 |
+| Nebelfarben | `Ash_Hoehennebel` › Details | `Fog Inscattering Color`, `Directional Inscattering Color`, `Albedo` | wie Brushify-Demo |
+| Nebeldichte | wird vom Himmel (DVS) laufend aus der Luftfeuchte berechnet (Dichte = Feuchte × 0,0006). Von Hand am Nebel gesetzte Dichte wird überschrieben; `DVSFogScale` am `Ash_SkyDriver` wirkt deshalb nicht. | – | 0,0375 |
+| Boden- und Morgennebel | `Ash_SkyDriver` › Ash › Tuning: `GroundFogDensity`, `MorningFogDensity` | wird noch untersucht | – |
+
+**Vorgabe im Werkzeug:** `Tools/tune_brushify_atmosphere.py` setzt Nebelfarben und Belichtung.
+
+## 13. Streaming (was um den Spieler geladen wird)
+
+Bisher lädt das Tal immer die ganze Karte. Einschalten geht nur von Hand:
+
+1. **Window › World Settings** › Bereich **World Partition Setup** › Haken **Enable Streaming**.
+2. **Runtime Settings › Grids › Index 0 › Loading Range** = `50000` (500 m um jeden Spieler).
+3. Speichern.
+
+Immer geladen bleiben (Details › **Is Spatially Loaded** = aus): Landschaft (4 Teile), Fluss und Seen, Hintergrundberge, Himmel,
+Nebel, Schwimmbereiche, Lager-Verwalter, Kartenvolumen und -bild, Startpunkte. Soll ein neues Objekt von weitem sichtbar
+bleiben: dort den Haken bei `Is Spatially Loaded` entfernen. Fernmodelle (HLOD) kommen, wenn die Ressourcen feststehen.
+Werkzeug: `Tools/prepare_valley_streaming.py`.
+
+## 14. Testen: Spielerzahl und Bildrate
+
+- Spielerzahl: Pfeil neben **Play** › **Number of Players**. Für normales Testen **1 Spieler** – 2 Spieler zeichnen alles zweimal.
+- Bildrate anzeigen: im Spiel `~` drücken, `stat fps` eingeben (`stat unit` zeigt Spiellogik, Zeichnen und Grafikkarte getrennt).
+- Den Lager-Editor (AshLager) nicht gleichzeitig offen lassen; den Editor nach langem Testen ab und zu neu starten.
+- KI-Gegner und NPCs kosten am meisten Rechenzeit – deshalb erscheinen sie nur in Spielernähe (Abschnitt 10).
