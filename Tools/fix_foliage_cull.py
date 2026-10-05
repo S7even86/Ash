@@ -7,6 +7,9 @@ import unreal
 R = "/Game/Ash/Items/Resources/"
 V = "/Game/Ash/World/Regions/Valley/"
 eal = unreal.EditorAssetLibrary
+_w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+if not _w.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshValley_Alt."):   # altes Tal (Archiv) – nie die Brushify-Karte (Review 05.10.)
+    raise RuntimeError(f"ASH-CULL: nur für L_AshValley_Alt, offen ist {_w.get_path_name()}")
 wpl = unreal.WorldPartitionBlueprintLibrary
 wpl.load_actors([d.get_editor_property("guid") for d in wpl.get_actor_descs()])
 # Typ-Muster: (Ausblenden von, bis in m, Schatten)

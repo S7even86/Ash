@@ -50,4 +50,4 @@ for g, nxt in (("L", "M"), ("M", "S"), ("S", None)):
 for old in ("SM_AshBush_L", "SM_AshBush_M", "SM_AshBush_L2", "SM_AshBush_M2", "SM_AshBush_S"):   # verunglückte Kopien (nicht mehr verwendet)
     if eal.does_asset_exist(R + old) and not unreal.AssetRegistryHelpers.get_asset_registry().get_referencers(R + old, unreal.AssetRegistryDependencyOptions()):
         eal.delete_asset(R + old)
-print(f"{TAG} gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)}")
+print(f"{TAG} gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(False, True)}")

@@ -57,6 +57,8 @@ for a in pasted:
     except Exception:
         pass
 print(f"{TAG} Demo-Licht entfernt {removed}, Himmel eingefügt {sorted(a.get_class().get_name() for a in pasted)}")
+if sorted(a.get_class().get_name() for a in pasted) != sorted(SKY):   # Zwischenablage kann sich während des Ladens ändern (Review 05.10.)
+    raise RuntimeError(f"{TAG}: Einfügen unvollständig {[a.get_class().get_name() for a in pasted]} – Karte NICHT gespeichert, neu laden ohne Speichern")
 # Demo-Nachbearbeitung behalten (Farben, Kontrast, Bloom), aber ihre Belichtung abschalten: die Demo erzwingt eine feste manuelle
 # Belichtung für ihr schwaches Licht und überstimmt damit die automatische Belichtung des DVS-Himmels -> weißes Bild (05.10.)
 for a in eas.get_all_level_actors():
@@ -117,5 +119,9 @@ if box:
     box.set_editor_property("box_extent", unreal.Vector(e.x, e.y, e.z + 1000))
 replace("Ash_LevelUpdater", unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Misc/QuestSystem/BP_LevelUpdater").generated_class(),
         dl + unreal.Vector(0, 0, 300))
+# Atmosphäre wie Demo neu anwenden (frisch eingefügter Himmel trägt sonst wieder die Archiv-Werte, Review 05.10.)
+import runpy, sys as _sys
+_sys.argv = ["tune_brushify_atmosphere.py"]
+runpy.run_path("G:/Game/Tools/tune_brushify_atmosphere.py", run_name="__main__")
 print(f"{TAG} Spielmodus {ws.get_editor_property('default_game_mode').get_name()}, Start bei {dl.x / M:.0f}/{dl.y / M:.0f} m, "
       f"Navigation {e.x * 2 / M:.0f} x {e.y * 2 / M:.0f} m; gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")

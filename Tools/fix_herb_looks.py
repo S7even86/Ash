@@ -53,4 +53,4 @@ for ifa in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFol
         m = c.get_editor_property("static_mesh")
         if m and m.get_name().startswith("SM_AshHerb_"):
             meshes[m.get_name()] = meshes.get(m.get_name(), 0) + c.get_instance_count()
-print(f"{TAG} Instanzen mit neuem Mesh im Tal: {meshes}; gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)}")
+print(f"{TAG} Instanzen mit neuem Mesh im Tal: {meshes}; gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(False, True)}")

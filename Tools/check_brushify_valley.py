@@ -8,6 +8,13 @@ import unreal
 
 TAG = "ASH-BRUSHCHECK"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft schon")
+if not unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().startswith("/Game/Ash/World/Maps/L_AshValley."):
+    raise RuntimeError(f"{TAG}: L_AshValley nicht offen")
+# Nanite der Brushify-Bäume: Änderung liegt im git-ignorierten Vendor-Ordner und geht beim Neu-Import verloren (Review 05.10.)
+_off = [n for n in ("Spruce/S_Spruce_01", "Spruce/S_Spruce_02", "Pine/S_Pine_01", "Pine/S_Pine_02", "Pine/S_Pine_03")
+        if not unreal.load_asset("/Game/Vendor/Brushify/Meshes/Foliage/Trees/" + n).get_editor_property("nanite_settings").enabled]
 st = {"t": 0.0, "i": 0, "errs": [], "frames": 0, "ft": 0.0, "measure": False, "mgr": None}
 MGR = unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshWeatherManager").generated_class()
 DRV = unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshSkyDriver_DVS").generated_class()
@@ -120,5 +127,7 @@ def tick(dt):
 
 
 les.editor_request_begin_play()
+if _off:
+    err(f"Nanite aus bei {_off} – Tools/enable_nanite_brushify.py laufen lassen")
 h = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet")
