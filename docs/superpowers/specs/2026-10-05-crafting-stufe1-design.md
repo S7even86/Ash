@@ -1,6 +1,6 @@
 # Crafting, erste Ausbaustufe – Beschreibung (Entwurf 05.10.2026)
 
-**Status:** Entwurf, wartet auf Freigabe durch S7even. Gebaut wird erst nach Freigabe und einem Plan.
+**Status:** Entwurf, alle Fragen bis auf die Endstufe (Lore) beantwortet (05.10.); wartet auf Freigabe durch S7even. Gebaut wird erst nach Freigabe und einem Plan.
 
 **Grundlagen:** Entscheidungen `docs/analysis/2026-10-05-brainstorm-crafting.md` (Nr. 1–15), Leiter
 `docs/analysis/2026-10-05-crafting-leiter.md`, Rezept-Gruppen `docs/analysis/crafting-gruppen.json` (von S7even am 05.10.
@@ -56,10 +56,12 @@ Daran ändert die erste Ausbaustufe nichts. (Aufwand: keiner.)
 
 ### 4.2 Berufe — Aufwand mittel
 
-- Neues Bauteil **`AC_AshProfessions`** am Spieler. Drei Berufe, je mit Erfahrung und Stufe 1 bis 5.
+- Neues Bauteil **`AC_AshProfessions`** am Spieler. Drei Berufe, je mit Erfahrung und Stufe 1 bis 5 (entschieden 05.10.: 5 Stufen,
+  mittleres Tempo – Stufe 2 nach etwa 20 hergestellten Dingen, Stufe 5 nach einigen Spielabenden; die Schwellen stehen in einer Tabelle).
 - Erfahrung gibt es für jeden fertigen Auftrag (Wert aus `DT_AshRecipeInfo`). Höhere Stufen und bessere Qualität geben mehr.
 - Beim Stufenaufstieg lernt der Spieler automatisch die Rezepte dieser Berufsstufe (über 4.1) und bekommt eine Meldung.
-- Anzeige: drei Zeilen im Charakter-Fenster oder als eigene kleine Übersicht („Schmieden 2 – 140/300“). Genaue Stelle im Plan.
+- Anzeige (entschieden 05.10.): Meldung beim Aufstieg („Schmieden Stufe 2 – neue Rezepte“) über die vorhandene ESRPG-Meldung, dazu ein
+  eigenes kleines Fenster mit den drei Berufen und Balken, per Taste zu öffnen (eigenes Widget, kein Eingriff in ESRPG-Fenster).
 - Die ESRPG-Erfahrung der Rezepte wird auf 0 gesetzt; Herstellen füttert nicht mehr das Charakter-Level.
 - Speichern: Stufen und Erfahrung werden mit dem Spieler gespeichert (ESRPG `PlayerAttributes` oder eigener Speicherteil – im Plan).
 
@@ -74,8 +76,8 @@ Daran ändert die erste Ausbaustufe nichts. (Aufwand: keiner.)
 ### 4.4 Qualität — Aufwand klein bis mittel (Datenarbeit)
 
 - Drei Stufen als eigene Gegenstände: **einfach** (heutige Werte), **gut**, **meisterhaft**.
-- Vorschlag für die Werte: gut = +20 % Haltbarkeit und +10 % Wirkung (Schaden, Schutz, Wärme, Abbau-Tempo); meisterhaft = +50 %
-  Haltbarkeit und +20 % Wirkung. Kosten: gut 1,5-fach, meisterhaft 2-fach.
+- Werte (entschieden 05.10., „deutlicher Unterschied“): gut = +50 % Haltbarkeit und +20 % Wirkung (Schaden, Schutz, Wärme, Abbau-Tempo);
+  meisterhaft = doppelte Haltbarkeit und +40 % Wirkung. Kosten: gut 1,5-fach, meisterhaft 2-fach.
 - „Gut“ ist ein eigenes Rezept, das die Berufsstufe freischaltet. „Meisterhaft“ gibt es nur über einen gefundenen Bauplan.
 - Nur für Werkzeuge, Waffen, Rüstung und Kleidung. Bauteile, Möbel, Nahrung und Material haben keine Qualität.
 - Anzeige: Name mit Zusatz („Gutes Steinbeil“) und farbiger Rand am Bild.
@@ -142,8 +144,8 @@ Dazu eine Handtest-Seite zum Anklicken und Abschnitte in `docs/anleitungen/edito
 
 1. ~~Fassungsvermögen~~ entschieden: 3 / 5 / 8 Schlucke.
 2. ~~Wasserverlust~~ entschieden: 2 Stunden bis leer.
-3. Berufsstufen 1 bis 5 – und wie lange soll es etwa dauern bis Stufe 2 und bis Stufe 5?
-4. Werte für gut und meisterhaft (+20 % / +50 % Haltbarkeit, +10 % / +20 % Wirkung) – passt die Richtung?
+3. ~~Berufsstufen~~ entschieden: 5 Stufen, mittleres Tempo.
+4. ~~Werte für gut und meisterhaft~~ entschieden: deutlicher Unterschied (+50 % / +100 % Haltbarkeit, +20 % / +40 % Wirkung).
 5. ~~Baupläne~~ entschieden: dauerhaft.
-6. Wo soll die Berufs-Anzeige stehen?
+6. ~~Berufs-Anzeige~~ entschieden: Meldung beim Aufstieg und eigene kleine Übersicht.
 7. Endstufe: Name und Material – bleibt offen (Lore).

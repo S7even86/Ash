@@ -30,6 +30,12 @@ Grundlagen (alle unter `docs/analysis/`):
 | 15 | Wasserbehälter | Drei nacheinander: Leder-Trinkschlauch (Stufe 1) → Tonkrug aus Lehm → Glas (Stufe 3). Trinkschlauch und Tonkrug sind neue Gegenstände | mittel: zwei neue Gegenstände mit Modell, Füllen/Trinken auf alle drei erweitern (`AC_AshWater` kennt heute nur `Component_Jar` → `Usable_WaterJar`) |
 | 16 | Wasserbehälter, Fassungsvermögen | Alle drei fassen unterschiedlich viel; der Leder-Trinkschlauch verliert ganz langsam Wasser | klein bis mittel: Schlucke = ESRPG-Ladungen (gibt es, Beispiel Gießkanne mit 300); der langsame Verlust braucht eine eigene Server-Uhr (ESRPG-Verfall wandelt nur ganze Gegenstände um) |
 | 17 | Rezeptliste durchgegangen (05.10.) | 28 von 30 Gruppen „passt“. Anmerkungen: Steinbau bekommt eine eigene Steinmetzbank (g06); großer Rucksack braucht besseres Leder statt Eisen (g12); bei der Eisenrüstung fehlt der Rest (g16: Hose, Handschuhe, Stiefel) | Steinmetzbank mittel (neue Station + Steinquader, Stufe 2); Rucksack klein; Rüstungsteile groß wegen Modellen für die MetaHuman-Figur |
+| 18 | Fassungsvermögen, Wasserverlust | Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke; Trinkschlauch nach 2 Stunden leer (Annahme: echte Spielzeit) | klein bis mittel |
+| 19 | Baupläne | Einmal gelernt, immer herstellbar | klein |
+| 20 | Berufsstufen | 5 Stufen, mittleres Tempo | klein |
+| 21 | Qualität, Werte | Deutlicher Unterschied: gut +50 % Haltbarkeit / +20 % Wirkung, meisterhaft doppelte Haltbarkeit / +40 % Wirkung | klein |
+| 22 | Berufs-Anzeige | Meldung beim Aufstieg + eigene kleine Übersicht per Taste | mittel |
+| 23 | Endstufe | Name und Material bleiben offen (Lore) | – |
 
 ## Belegte Fakten zu ESRPG, auf denen das aufbaut
 
