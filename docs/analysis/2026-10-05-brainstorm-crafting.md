@@ -28,6 +28,8 @@ Grundlagen (alle unter `docs/analysis/`):
 | 13 | Knochenwaffen | Auf unsere Knochen (`Ash_Bone`) umstellen, Stufe 1 | klein |
 | 14 | Dach | Strohdach (Stroh aus Faser oder Schilf) statt Palmblättern | klein; Modell des Dachs prüfen |
 | 15 | Wasserbehälter | Drei nacheinander: Leder-Trinkschlauch (Stufe 1) → Tonkrug aus Lehm → Glas (Stufe 3). Trinkschlauch und Tonkrug sind neue Gegenstände | mittel: zwei neue Gegenstände mit Modell, Füllen/Trinken auf alle drei erweitern (`AC_AshWater` kennt heute nur `Component_Jar` → `Usable_WaterJar`) |
+| 16 | Wasserbehälter, Fassungsvermögen | Alle drei fassen unterschiedlich viel; der Leder-Trinkschlauch verliert ganz langsam Wasser | klein bis mittel: Schlucke = ESRPG-Ladungen (gibt es, Beispiel Gießkanne mit 300); der langsame Verlust braucht eine eigene Server-Uhr (ESRPG-Verfall wandelt nur ganze Gegenstände um) |
+| 17 | Rezeptliste durchgegangen (05.10.) | 28 von 30 Gruppen „passt“. Anmerkungen: Steinbau bekommt eine eigene Steinmetzbank (g06); großer Rucksack braucht besseres Leder statt Eisen (g12); bei der Eisenrüstung fehlt der Rest (g16: Hose, Handschuhe, Stiefel) | Steinmetzbank mittel (neue Station + Steinquader, Stufe 2); Rucksack klein; Rüstungsteile groß wegen Modellen für die MetaHuman-Figur |
 
 ## Belegte Fakten zu ESRPG, auf denen das aufbaut
 
