@@ -9,6 +9,9 @@ sobald etwas Neues einstellbar wird. Stand: 05.10.2026.
   Ash-Ordner legen und dort ändern – sonst ändert sich das Original überall, wo es benutzt wird.
 - **Live ausprobieren:** Play starten, mit `Shift+F1` die Maus lösen, den Actor im Outliner anklicken und Werte ändern.
   Das gilt nur bis zum Ende von Play. Dauerhaft wird es erst, wenn du denselben Wert ohne Play einstellst und speicherst.
+- **Nie „Compile“ drücken, während Play läuft.** Erst Play beenden (Esc), dann Wert ändern, Compile, Save. Ein Blueprint der Spielfigur
+  (z. B. `AC_AshWater`, `BP_AshPlayerCharacter`) mitten im Spiel zu kompilieren hat am 05.10. den Editor abstürzen lassen
+  (2 Spieler, Listen Server). Werte an Actors im Level (Details-Fenster) darfst du während Play gefahrlos ändern.
 - **Werkzeuge überschreiben Handarbeit:** Manche Dinge baut Claude per Skript neu auf (z. B. das Testbecken). Dabei gehen
   von Hand gesetzte Werte verloren. Steht bei einem Abschnitt „Vorgabe im Werkzeug“, nenne Claude deinen Wunschwert.
 
