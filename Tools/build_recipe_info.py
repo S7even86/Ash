@@ -1,0 +1,82 @@
+"""Crafting Task 2: erzeugt Tools/ash_tables/ash_recipe_info.csv – je Rezept Stufe der Leiter, Beruf, Berufsstufe,
+Freischalt-Art, Berufs-Erfahrung, Qualität und Liste. Quelle: docs/analysis/crafting-gruppen.json (von S7even am 05.10.
+durchgegangen) + die Regeln hier. Ändert keine Spieltabellen (das macht Tools/ash_tables/apply_recipe_info.py).
+Aufruf: python Tools/build_recipe_info.py   danach: python Tools/check_recipe_info.py
+
+Freischalt-Arten: Start = steht in der Liste, kann jeder · Beruf = lernt man mit der Berufsstufe · Fund = nur über Bauplan ·
+Raus = wird nirgends angeboten · Fest = gehört zu keiner Liste und bleibt unberührt (Baukosten Modular_*, ESRPG-Quests)."""
+import csv
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+groups = json.load(open(os.path.join(ROOT, "docs/analysis/crafting-gruppen.json"), encoding="utf-8"))
+lists = {}
+for l in json.load(open(os.path.join(ROOT, "Tools/ash_tables/DT_CraftingLists.json"), encoding="utf-8")):
+    for h in l["Blueprints"]:
+        lists.setdefault(h["RowName"], []).append(l["Name"])
+
+# Vorgabe je Gruppe: (Stufe, Beruf, Freischalt-Art, Berufsstufe)
+GROUP = {
+    "g01": (1, "Holz", "Start", 1), "g02": (1, "Holz", "Start", 1), "g03": (1, "", "Start", 0), "g04": (1, "Holz", "Fest", 0),
+    "g05": (1, "Holz", "Start", 1), "g06": (2, "Holz", "Fest", 0), "g07": (1, "Holz", "Start", 1), "g08": (1, "Leder", "Start", 1),
+    "g09": (1, "", "Raus", 0), "g10": (2, "Leder", "Beruf", 3), "g11": (3, "", "Raus", 0), "g12": (1, "Leder", "Beruf", 2),
+    "g13": (3, "Schmieden", "Beruf", 2), "g14": (3, "Schmieden", "Beruf", 2), "g15": (3, "Schmieden", "Beruf", 3),
+    "g16": (3, "Schmieden", "Beruf", 4), "g17": (3, "", "Raus", 0), "g18": (3, "Holz", "Beruf", 4), "g19": (1, "Holz", "Beruf", 2),
+    "g20": (1, "Holz", "Fund", 1), "g21": (1, "", "Start", 0), "g22": (1, "", "Start", 0), "g23": (3, "", "Raus", 0),
+    "g24": (1, "", "Start", 0), "g25": (1, "", "Start", 0), "g26": (3, "Schmieden", "Beruf", 2), "g27": (1, "Holz", "Start", 1),
+    "g28": (1, "", "Raus", 0), "g29": (3, "", "Raus", 0), "g30": (1, "", "Start", 0),
+}
+# Ausnahmen je Rezept: Name -> (Stufe, Beruf, Freischalt-Art, Berufsstufe); None = Wert der Gruppe behalten
+ONE = {
+    # g05 Palisaden: einfache Zäune sind Start, Palisaden Holz 2, das Tor mit Eisenteil Holz 3
+    "Building_SpikedWall": (1, "Holz", "Beruf", 2), "Building_SpikedWall_Fortified": (1, "Holz", "Beruf", 2),
+    "Building_SpikedWall_Gate": (1, "Holz", "Beruf", 2), "Building_Farming_Fence_Gate_001": (3, "Holz", "Beruf", 3),
+    # g07 Bogen: Pfeile frei, Bogen Holz 2, Armbrust und Bolzen (Eisen) Holz 3, Knochen-Armbrust raus
+    "Weapon_Bow": (1, "Holz", "Beruf", 2), "Weapon_Crossbow": (3, "Holz", "Beruf", 3), "Ammo_Bolt": (3, "Holz", "Beruf", 3),
+    "Weapon_Crossbow_002": (1, "", "Raus", 0),
+    # g08 Kleidung: Seil-Sachen und Holzhut frei, Leinen-Satz Leder 2
+    "Ash_Recipe_Linen_Body": (1, "Leder", "Beruf", 2), "Ash_Recipe_Linen_Legs": (1, "Leder", "Beruf", 2),
+    # g10: Gerben und Schlafrolle bleiben frei (ohne Leder kein Aufstieg im Beruf und kein Trinkschlauch)
+    "Ash_Recipe_Leather": (2, "Leder", "Start", 1), "Ash_Recipe_Bedroll": (1, "Leder", "Start", 1),
+    # g12: großer Rucksack braucht künftig dickes Leder (Korrektur S7even 05.10.) – das gibt es erst mit Stufe 2 der Leiter
+    "Equipment_Backpack_Backpack": (2, "", "Raus", 0),
+    # g13: den Schmelzofen baut der Bauhandwerker (Holz 2) – sonst käme niemand ans erste Eisen; Barren schmelzen ist frei
+    "Character_Furnace": (3, "Holz", "Beruf", 2), "Furnace_IronIngot": (3, "Schmieden", "Start", 1), "Workbench_Piston": (3, "", "Raus", 0),
+    # g15: die schweren Waffen eine Stufe später, goldener Degen raus
+    "Weapon_Metal_Axe": (3, "Schmieden", "Beruf", 4), "Weapon_Metal_Hammer": (3, "Schmieden", "Beruf", 4),
+    "Weapon_Metal_Polearm": (3, "Schmieden", "Beruf", 4), "Equipment_ElegantCutlass": (3, "Schmieden", "Beruf", 4),
+    "Equipment_Rapier": (3, "", "Raus", 0),
+    # g19 Möbel: das Einfachste ist frei, Glas- und Eisenteile später
+    "Building_Decoration_Stool_001": (1, "Holz", "Start", 1), "Building_Decoration_Table_002": (1, "Holz", "Start", 1),
+    "Building_Decoration_Wall_Torch": (1, "Holz", "Start", 1), "Building_Decoration_Standing_Torch": (1, "Holz", "Start", 1),
+    "Building_Decoration_Shelf_001": (3, "Holz", "Beruf", 3), "Building_Mannequin": (3, "Holz", "Beruf", 3),
+    # g21: Krabbenfleisch gibt es nicht
+    "Campfire_CookedCrabMeat": (1, "", "Raus", 0), "Campfire_BurnedCrabMeat": (1, "", "Raus", 0),
+    # g24 Wasser: Wasserspeicher (Eisen) Holz 3, Glaskrug Schmieden 2
+    "Building_WaterStorage": (3, "Holz", "Beruf", 3), "Workbench_Jar": (3, "Schmieden", "Beruf", 2), "Furnace_Glass": (3, "Schmieden", "Start", 1),
+    # g26: nur das leichte Kit bleibt
+    "RepairKitAdvanced": (3, "", "Raus", 0),
+    # g30: Forschungstisch vorerst raus; Schriftrolle/Buch bleiben in ihrer Liste
+    "Workbench_ResearchTable": (3, "", "Raus", 0),
+}
+
+rows = []
+for g in groups:
+    for r in g["rezepte"]:
+        n = r["name"]
+        tier, prof, unlock, lvl = ONE.get(n, GROUP[g["id"]])
+        lst = "/".join(lists.get(n, []))
+        if not lst and unlock in ("Start", "Beruf", "Fund"):
+            unlock, lvl = "Fest", 0                  # steht in keiner Liste (Baukosten, Quest-Rezepte): bleibt unberührt
+        if unlock in ("Raus", "Fest"):
+            lvl = 0
+        xp = 0.0 if not prof or unlock in ("Raus", "Fest") else (5.0 if unlock == "Start" else 10.0 * tier)
+        rows.append({"Row": n, "Tier": tier, "Profession": prof if unlock != "Raus" else "", "ProfessionLevel": lvl, "Unlock": unlock,
+                     "ProfessionXP": xp, "Quality": "Einfach", "List": "" if unlock == "Raus" else lst, "Group": g["id"]})
+path = os.path.join(ROOT, "Tools/ash_tables/ash_recipe_info.csv")
+with open(path, "w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+    w.writeheader()
+    w.writerows(rows)
+print(f"{len(rows)} Zeilen -> {path}")
