@@ -36,6 +36,12 @@ def alive():
             if b.get_editor_property("IsAlive") and b.get_distance_to(c) < c.get_editor_property("CampRadius")]
 
 
+def expected():
+    """So viele Banditen, wie das Lager Plätze hat (05.10.: Banditendorf 12 statt 6)."""
+    c = one(CAMP)
+    return sum(len(c.get_editor_property(k)) for k in ("MeleeSpots", "ArcherSpots", "LeaderSpots"))
+
+
 def err(t):
     st["errs"].append(t)
     print(f"{TAG} FEHLER {t}")
@@ -48,8 +54,8 @@ def state(name):
 
 def s_spawned():
     state("Start")
-    if len(alive()) != 6:
-        err(f"{len(alive())} statt 6 Banditen nach dem Start")
+    if len(alive()) != expected():
+        err(f"{len(alive())} statt {expected()} Banditen nach dem Start")
 
 
 def s_kill():
@@ -82,8 +88,8 @@ def s_still_empty():
 
 def s_refilled():
     state("5 Tage später")
-    if len(alive()) != 6:
-        err(f"{len(alive())} statt 6 Banditen nach 5 Tagen")
+    if len(alive()) != expected():
+        err(f"{len(alive())} statt {expected()} Banditen nach 5 Tagen")
 
 
 STEPS = [(8.0, s_spawned), (8.5, s_kill), (15.0, s_empty), (15.5, skip(4)), (22.0, s_still_empty), (22.5, skip(1)),

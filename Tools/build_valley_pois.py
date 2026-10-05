@@ -10,7 +10,8 @@ Mitte = flachste Stelle bis 40 m um die Note (das Gelände am Lager steigt um 23
 unveränderte Demo-Meshes entfernt (Name + Lage wie in der Original-Demokarte, Ash/Saved/Valley/lager_demo_actors.json) –
 nie etwas, das S7even gesetzt oder bewegt hat. Mehrfach ausführbar (Ordner wird ersetzt). Speichert nur, wenn vorher nichts
 anderes ungespeichert war.
-Aufruf: ue_remote.py "G:/Game/Tools/build_valley_pois.py banditenlager,ruine" --project Ash   (L_AshValley offen, kein Play)"""
+  banditendorf   das Demo-Dorf um das Lager gehört dazu (05.10.): 2 Feuer, 2 Zelte, Kram, Bandit_Nah_4..7, Bandit_Bogen_3..4.
+Aufruf: ue_remote.py "G:/Game/Tools/build_valley_pois.py banditenlager,banditendorf,ruine" --project Ash   (L_AshValley offen, kein Play)"""
 import json
 import math
 import random
@@ -233,7 +234,71 @@ def sec_ruine():
           f"{len(gone)} Demo-Meshes entfernt")
 
 
-SECTIONS = {"banditenlager": (sec_banditenlager, "Ash/Banditenlager"), "ruine": (sec_ruine, "Ash/Orte/Ruine")}
+def free_spot(x, y, search=12.0):
+    """Nächste Stelle bis 'search' m um (x, y), an der von oben zuerst die Landschaft getroffen wird (kein Haus/Fels darüber)
+    und der Boden im 2-m-Umkreis höchstens 0,8 m ansteigt."""
+    for r in [0.0] + [k * 2.0 for k in range(1, int(search / 2) + 1)]:
+        for a in range(0, 360, 30 if r else 360):
+            px, py = x + r * math.cos(math.radians(a)), y + r * math.sin(math.radians(a))
+            hit = unreal.SystemLibrary.line_trace_single(world, unreal.Vector(px * M, py * M, 60000), unreal.Vector(px * M, py * M, -60000),
+                                                         unreal.TraceTypeQuery.ECC_VISIBILITY, True, [], unreal.DrawDebugTrace.NONE, True)
+            if not hit or not isinstance(hit.to_tuple()[9], unreal.LandscapeProxy):
+                continue
+            hs = [ground_only(px + 2 * math.cos(math.radians(b)), py + 2 * math.sin(math.radians(b))) for b in range(0, 360, 90)]
+            if max(hs) - min(hs) <= 0.8:
+                return px, py
+    raise RuntimeError(f"{TAG}: kein freier Platz um ({x:.0f}, {y:.0f})")
+
+
+def top_of(label):
+    """Oberkante (m) und Mitte eines Actors (für Bogenschützen auf Plattformen)."""
+    a = next((a for a in eas.get_all_level_actors() if a.get_actor_label() == label), None)
+    if a is None:
+        return None
+    c, e = a.get_actor_bounds(False)
+    return c.x / M, c.y / M, (c.z + e.z) / M
+
+
+def sec_banditendorf():
+    """05.10. S7even: "das soll alles das Banditenlager" – das Demo-Dorf rund um den Palisadenring gehört zum Lager.
+    Unterer Teil im Westen (zwei Terrassen, z ~27 m und ~16 m): je ein Lagerfeuer mit Zelt und Kram, 4 weitere Nahkämpfer
+    zwischen den Häusern, 2 Bogenschützen auf den Holzplattformen. Plätze werden vom Verwalter mitbesetzt (place_bandit_camp.py)."""
+    f = "Ash/Banditenlager/Dorf"
+    fires = []
+    for i, (x, y) in enumerate(((1355.0, 788.0), (1328.0, 842.0))):
+        fx, fy = free_spot(x, y)
+        fires.append((fx, fy))
+        place(f + "/Feuer", f"Lager_Dorf_Lagerfeuer_{i + 1}", "/Game/Ash/Items/BP_AshCampfire", fx, fy)
+        for k, a in enumerate((30, 160, 280)):
+            sx, sy = ring(fx, fy, 3.0, a)
+            place(f + "/Feuer", f"Lager_Dorf_Sitzstamm_{i + 1}_{k + 1}", BP + "WoodenLogs/S_WoodenLog_02", sx, sy, yaw=a + 90)
+        tx, ty = free_spot(*ring(fx, fy, 8.0, 200 + i * 90))
+        place(f + "/Zelte", f"Lager_Dorf_Zelt_{i + 1}", BF + "Tents/Tent_01/S_Tent_01", tx, ty, yaw=face(tx, ty, fx, fy) + 90)
+    props = [("Fass", BP + "Barrels/S_Barrel"), ("Kiste", BP + "Crate/S_Crate_01"), ("Sack", BP + "PotatoSack/S_PotatoSackLeaning_01"),
+             ("Holzstapel", BP + "WoodenLogs/S_WoodLogsPile_01")]
+    for i in range(8):
+        fx, fy = fires[i % 2]
+        name, path = props[i % len(props)]
+        try:
+            px, py = free_spot(*ring(fx, fy, rnd.uniform(5, 12), rnd.uniform(0, 360)), search=8.0)
+        except RuntimeError:
+            continue                                      # Kram ist verzichtbar, wenn dort alles verbaut ist
+        place(f + "/Kram", f"Lager_Dorf_{name}_{i + 1}", path, px, py, yaw=rnd.uniform(0, 360))
+    for i, (x, y) in enumerate(((1360.0, 772.0), (1345.0, 800.0), (1320.0, 845.0), (1338.0, 858.0))):
+        marker(f + "/Banditen", f"Bandit_Nah_{i + 4}", *free_spot(x, y))
+    k = 3
+    for lb in ("S_Platform", "S_PlatformStairs"):
+        t = top_of(lb)
+        if t:
+            tp = eas.spawn_actor_from_class(unreal.TargetPoint, unreal.Vector(t[0] * M, t[1] * M, (t[2] + 1.0) * M))
+            tp.set_actor_label(f"Bandit_Bogen_{k}")
+            tp.set_folder_path(f + "/Banditen")
+            k += 1
+    print(f"{TAG} Banditendorf: Feuer bei {[(round(a), round(b)) for a, b in fires]}, Nahkämpfer 4..7, Bogen 3..{k - 1}")
+
+
+SECTIONS = {"banditenlager": (sec_banditenlager, "Ash/Banditenlager"), "ruine": (sec_ruine, "Ash/Orte/Ruine"),
+            "banditendorf": (sec_banditendorf, "Ash/Banditenlager/Dorf")}
 for name in sys.argv[1].split(","):
     fn, folder = SECTIONS[name]
     # Verwalter (place_bandit_camp.py) gehört zum Lager-Ordner, wird beim Neubau mit ersetzt

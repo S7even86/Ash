@@ -3,6 +3,7 @@ BP_AshBanditCamp in der Lagermitte (Ordner Ash/Banditenlager/Verwalter), Plätze
 Bandit_Bogen_1..2, Bandit_Anfuehrer (populate_new_valley.py banditenlager). Feste negative SaveID (gehört zur Karte),
 nicht räumlich geladen (Server braucht ihn ab Spielstart). Mehrfach ausführbar.
 Aufruf: ue_remote.py "G:/Game/Tools/place_bandit_camp.py" --project Ash   (L_AshValley offen, kein Play)"""
+import math
 import unreal
 
 TAG = "ASH-CAMP"
@@ -22,7 +23,11 @@ for k, v in {"RespawnDays": 5, "CampRadius": 12000.0, "SpawnDelay": 4.0, "CheckI
 unreal.EditorAssetLibrary.save_loaded_asset(bp, False)
 
 points = {a.get_actor_label(): a for a in eas.get_all_level_actors() if isinstance(a, unreal.TargetPoint) and a.get_actor_label().startswith("Bandit_")}
-spots = {"MeleeSpots": [f"Bandit_Nah_{i}" for i in (1, 2, 3)], "ArcherSpots": ["Bandit_Bogen_1", "Bandit_Bogen_2"], "LeaderSpots": ["Bandit_Anfuehrer"]}
+# alle Plätze nach Namensanfang (05.10.: Banditendorf hat Bandit_Nah_4..7, Bandit_Bogen_3..4 dazu)
+spots = {"MeleeSpots": sorted(n for n in points if n.startswith("Bandit_Nah_")), "ArcherSpots": sorted(n for n in points if n.startswith("Bandit_Bogen_")),
+         "LeaderSpots": sorted(n for n in points if n.startswith("Bandit_Anfuehrer"))}
+if not all(spots.values()):
+    raise RuntimeError(f"{TAG}: TargetPoints fehlen {spots}")
 missing = [n for ns in spots.values() for n in ns if n not in points]
 if missing:
     raise RuntimeError(f"{TAG}: TargetPoints fehlen {missing}")
@@ -42,5 +47,8 @@ for var, names in spots.items():
         ts.append(unreal.Transform(p.get_actor_location() + unreal.Vector(0, 0, 100), p.get_actor_rotation(), unreal.Vector(1, 1, 1)))
     camp.set_editor_property(var, ts)
 camp.set_editor_property("SaveID", -910001)
-print(f"{TAG} Verwalter bei {center}, Plätze {[len(v) for v in spots.values()]}, gespeichert "
+# Umkreis: alle Plätze plus 15 m (Banditendorf reicht ~110 m vom Lagerkern)
+reach = max(math.hypot(t.x - center.x, t.y - center.y) for t in locs) + 1500.0
+camp.set_editor_property("CampRadius", max(12000.0, reach))
+print(f"{TAG} Verwalter bei {center}, Plätze {[len(v) for v in spots.values()]}, Umkreis {camp.get_editor_property('CampRadius') / 100:.0f} m, gespeichert "
       f"{unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
