@@ -33,6 +33,17 @@ def world():
 
 
 def tick(dt):
+    # Fehler im Takt nie stehen lassen: ein hängender Callback beendet sonst jedes spätere Play (Review 05.10.)
+    try:
+        _tick(dt)
+    except Exception as e:
+        unreal.unregister_slate_post_tick_callback(h)
+        unreal.log_warning(f"{TAG} FAILED Ausnahme {e!r}")
+        if les.is_in_play_in_editor():
+            les.editor_request_end_play()
+
+
+def _tick(dt):
     st["t"] += dt
     if st["i"] == -1:
         if st["t"] > 8:

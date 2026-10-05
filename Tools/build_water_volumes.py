@@ -19,6 +19,8 @@ DRY = "--dry" in sys.argv                                           # nur melden
 ARGS = [a for a in sys.argv[1:] if a != "--dry"]
 MAP = ARGS[0] if ARGS else "/Game/Ash/Dev/Maps/L_AshValley_Alt"
 RANGE = (float(ARGS[1]) * 100.0, float(ARGS[2]) * 100.0) if len(ARGS) > 2 else None
+if RANGE:   # Review 05.10.: Abschnitte sind verschieden lang (seg_end), Nummer != Meter/20 -> Teilbereich traefe falsche Actors
+    raise RuntimeError("Teilbereich [von bis] geht seit den angepassten Abschnittslaengen nicht mehr - ganzen Fluss neu setzen (ohne von/bis)")
 SEG, OVER, MAX_WIDTH, EXTRA_DEPTH = 2000.0, 300.0, 2000.0, 50.0     # cm
 SWIM_SINK = 12.0     # cm: Physics Volume endet so weit unter dem Spiegel -> Figur liegt beim Schwimmen tiefer im Wasser (05.10.)
 W = unreal.SplineCoordinateSpace.WORLD
@@ -40,6 +42,16 @@ length = sp.get_spline_length()
 s0, s1 = RANGE if RANGE else (0.0, length)
 s1 = min(s1, length)
 
+
+# Nur speichern, wenn die Karte vorher keine ungespeicherten Änderungen hatte (sonst würden S7evens offene Änderungen
+# mitgespeichert; Review 05.10.)
+DIRTY_BEFORE = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+
+
+def save_if_clean():
+    if DIRTY_BEFORE:
+        return f"NICHT gespeichert: vorher ungespeicherte Änderungen {DIRTY_BEFORE[:5]} - bitte selbst speichern (Strg+Umschalt+S)"
+    return f"gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}"
 
 def mine(label):
     """Gehört der Actor zu dem, was dieser Lauf neu setzt? Mit Strecke nur deren Abschnitte, sonst ganzer Fluss + Teich."""
@@ -216,5 +228,4 @@ if RANGE is None:
             x0 = x1
         print(f"{TAG} See {lake.get_actor_label()}: {k} Streifen, Spiegel z {level / 100:.2f} m, tiefste Stelle {(level - deepest) / 100:.2f} m")
 
-les.save_current_level()
-print(f"{TAG} {n} Paare gesetzt ({s0 / 100:.0f}..{s1 / 100:.0f} m von {length / 100:.0f} m), {len(old)} alte Actors entfernt, gespeichert")
+print(f"{TAG} {n} Paare gesetzt ({s0 / 100:.0f}..{s1 / 100:.0f} m von {length / 100:.0f} m), {len(old)} alte Actors entfernt, {save_if_clean()}")

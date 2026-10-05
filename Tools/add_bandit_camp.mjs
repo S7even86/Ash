@@ -4,7 +4,9 @@
 //     danach alle CheckInterval s CampTick.
 //   CampTick: zählt lebende Banditen (BP_AshEnemy_Bandit_Base) im Umkreis CampRadius. Keiner mehr -> EmptySinceDay = DayCount
 //     des Wettermanagers. Leer und RespawnDays Spieltage vergangen -> neu besetzen (MeleeSpots/ArcherSpots/LeaderSpots).
-//   Zählen über den Umkreis statt über Verweise: ESRPG speichert die Banditen selbst und erzeugt sie beim Laden neu.
+//   Zählen: selbst gesetzte Banditen (Spawned, auch Nachzügler weit weg) plus alle im Umkreis CampRadius (ESRPG speichert die
+//   Banditen selbst und erzeugt sie beim Laden neu, ohne Verweis). Wach: DormantAlive 0; ruhend: Anzahl der entfernten Banditen
+//   (geladene Banditen werden dazugezählt, nicht überschrieben). Review 05.10.
 //   Speichern/Laden: EmptySinceDay (GetFormattedVariables_BPI/LoadData_BPI wie beim Wettermanager).
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bandit_camp.mjs   (Editor offen, kein Play)
 //   (ESRPG-Gegner treffen beim Schlag jede Figur im Schlagbereich, auch Freunde) – kein Schaden, kurzes Zucken.
@@ -83,7 +85,9 @@ await ensureVars(CAMP, [["MeleeSpots", T, { ...camp, container: "ARRAY" }], ["Ar
   // 05.10. (S7even: KI nur in Spielernähe, fps): erst besetzen, wenn ein Spieler näher als ActivateRadius kommt; sind alle weiter als
   // DeactivateRadius weg, schlafen legen (lebende Banditen entfernen, Anzahl in DormantAlive merken, -1 = voll besetzt)
   ["ActivateRadius", "float", camp], ["DeactivateRadius", "float", camp], ["DormantAlive", "int", camp], ["Active", "bool", camp],
-  ["SpawnLeft", "int"], ["MinPlayerDist", "float"]]);
+  ["SpawnLeft", "int"], ["MinPlayerDist", "float"],
+  // 05.10. Review: vom Lager gesetzte Banditen merken -> auch Nachzügler, die einem Spieler hinterherlaufen, gehören zum Lager
+  ["Spawned", { class: BANDIT_BASE }, { container: "ARRAY" }]]);
 for (const v of ["MeleeSpots", "ArcherSpots", "LeaderSpots", "RespawnDays", "CampRadius", "EmptySinceDay", "ActivateRadius", "DeactivateRadius"])
   await call("set_variable_instance_editable", { blueprint: { refPath: CAMP }, variable_name: v, instance_editable: true });
 await call("compile_blueprint", { blueprint: { refPath: CAMP }, warnings_as_errors: false });
@@ -93,20 +97,25 @@ await writeFn(CAMP, "SpawnRole", [], `(fn SpawnRole ()
   ; Server: alle Plätze der drei Rollen besetzen, jeder Bandit bekommt seinen KI-Controller
   (for t ${V("MeleeSpots")}
     (bind b (Game|SpawnActorfromClass :Class "${ROLE("Melee")}" :SpawnTransform t :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
-    (Pawn|SpawnDefaultController :self b))
+    (Pawn|SpawnDefaultController :self b)
+    (Utilities|Array|AddUnique (Variables|Default|GetSpawned) b))
   (for t ${V("ArcherSpots")}
     (bind b (Game|SpawnActorfromClass :Class "${ROLE("Archer")}" :SpawnTransform t :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
-    (Pawn|SpawnDefaultController :self b))
+    (Pawn|SpawnDefaultController :self b)
+    (Utilities|Array|AddUnique (Variables|Default|GetSpawned) b))
   (for t ${V("LeaderSpots")}
     (bind b (Game|SpawnActorfromClass :Class "${ROLE("Leader")}" :SpawnTransform t :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
-    (Pawn|SpawnDefaultController :self b)))`);
+    (Pawn|SpawnDefaultController :self b)
+    (Utilities|Array|AddUnique (Variables|Default|GetSpawned) b)))`);
 
 await writeFn(CAMP, "CountAlive", [["Alive", "int", "out"]], `(fn CountAlive ()
-  ; lebende Banditen im Umkreis CampRadius um das Lager (auch die von ESRPG beim Laden neu erzeugten)
+  ; lebende Banditen des Lagers: selbst gesetzte (auch Nachzügler weit weg) und alle im Umkreis CampRadius (auch die von ESRPG
+  ; beim Laden neu erzeugten, die das Lager nicht kennt)
   (Variables|Default|SetAliveCount 0)
   (for a (Actor|GetAllActorsOfClass :ActorClass "${BANDIT_BASE}")
     (if (and (Class|BPCharacterBase|GetIsAlive :self a)
-             (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) (Transformation|GetActorLocation)) ${V("CampRadius")}))
+             (or (Utilities|Array|ContainsItem (Variables|Default|GetSpawned) a)
+                 (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) (Transformation|GetActorLocation)) ${V("CampRadius")})))
       (Variables|Default|SetAliveCount (+ (Variables|Default|GetAliveCount) 1))))
   (return (Variables|Default|GetAliveCount)))`);
 
@@ -124,6 +133,7 @@ const SPAWN_IF_LEFT = (arr, role) => `(for t ${V(arr)}
     (if (> (Variables|Default|GetSpawnLeft) 0)
       (bind b (Game|SpawnActorfromClass :Class "${ROLE(role)}" :SpawnTransform t :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
       (Pawn|SpawnDefaultController :self b)
+      (Utilities|Array|AddUnique (Variables|Default|GetSpawned) b)
       (Variables|Default|SetSpawnLeft (- (Variables|Default|GetSpawnLeft) 1))))`;
 await writeFn(CAMP, "SpawnSome", [["Count", "int"]], `(fn SpawnSome (Count)
   ; Server: nur Count Banditen setzen (die beim Schlafenlegen noch lebten): Anführer, dann Nahkämpfer, dann Bogenschützen
@@ -133,15 +143,17 @@ await writeFn(CAMP, "SpawnSome", [["Count", "int"]], `(fn SpawnSome (Count)
   ${SPAWN_IF_LEFT("ArcherSpots", "Archer")})`);
 
 await writeFn(CAMP, "SleepCamp", [], `(fn SleepCamp ()
-  ; Server: lebende Banditen im Lager samt KI-Controller entfernen (Tote bleiben als Beute liegen)
+  ; Server: lebende Banditen des Lagers (wie CountAlive) samt KI-Controller entfernen (Tote bleiben als Beute liegen)
   (for a (Actor|GetAllActorsOfClass :ActorClass "${BANDIT_BASE}")
     (if (and (Class|BPCharacterBase|GetIsAlive :self a)
-             (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) (Transformation|GetActorLocation)) ${V("CampRadius")}))
+             (or (Utilities|Array|ContainsItem (Variables|Default|GetSpawned) a)
+                 (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) (Transformation|GetActorLocation)) ${V("CampRadius")})))
       (bind c (Pawn|GetController :self a))
       ; nach IsValid ist kein Code mehr erreichbar -> den Banditen in beiden Zweigen entfernen
       (Utilities|IsValid c
         (:"Is Valid" (Actor|DestroyActor :self c) (Actor|DestroyActor :self a))
-        (:"Is Not Valid" (Actor|DestroyActor :self a))))))`);
+        (:"Is Not Valid" (Actor|DestroyActor :self a)))))
+  (Utilities|Array|Clear (Variables|Default|GetSpawned)))`);
 
 await writeFn(CAMP, "TrySpawn", [], `(fn TrySpawn ()
   ; Server, SpawnDelay s nach BeginPlay (nach dem Laden): besetzen, wenn das Lager nicht leer gespeichert ist und niemand da ist
@@ -174,11 +186,11 @@ await writeFn(CAMP, "CampTick", [], `(fn CampTick ()
               (else
                 (if (>= (- day ${V("EmptySinceDay")}) ${V("RespawnDays")})
                   (Variables|Ash|Camp|SetEmptySinceDay -1)
-                  (Variables|Ash|Camp|SetDormantAlive -1)
-                  (CallFunction|SpawnRole))))))
+                  (CallFunction|SpawnRole)
+                  (Variables|Ash|Camp|SetDormantAlive 0))))))
         (else
           (if (> alive 0)
-            (Variables|Ash|Camp|SetDormantAlive alive)
+            (Variables|Ash|Camp|SetDormantAlive (+ (Math|Integer|Max(Integer) ${V("DormantAlive")} 0) alive))
             (CallFunction|SleepCamp))
           (if (< dist ${V("ActivateRadius")})
             (Variables|Ash|Camp|SetActive true)
@@ -191,8 +203,9 @@ await writeFn(CAMP, "CampTick", [], `(fn CampTick ()
               (else
                 (if (>= (- day ${V("EmptySinceDay")}) ${V("RespawnDays")})
                   (Variables|Ash|Camp|SetEmptySinceDay -1)
-                  (Variables|Ash|Camp|SetDormantAlive -1)
-                  (CallFunction|SpawnRole))))))))
+                  (CallFunction|SpawnRole))))
+            ; wach: nichts mehr ruhend, die Lebenden stehen in der Welt (ESRPG speichert sie selbst)
+            (Variables|Ash|Camp|SetDormantAlive 0)))))
     (:"Is Not Valid")))`);
 
 await writeFn(CAMP, "StartCamp", [], `(fn StartCamp ()
@@ -214,6 +227,10 @@ await writeFn(CAMP, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
     (Variables|Ash|Camp|SetEmptySinceDay (select okEmpty empty ${V("EmptySinceDay")}))
     (bind (okDorm dorm) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "DormantAlive"))
     (Variables|Ash|Camp|SetDormantAlive (select okDorm dorm ${V("DormantAlive")}))
+    ; geladen = ruhend (Review 05.10.): sonst überschreibt ein noch waches Lager die geladene Zahl mit 0; die von ESRPG
+    ; neu erzeugten Banditen zählt der nächste Takt dazu und legt sie schlafen
+    (Variables|Ash|Camp|SetActive false)
+    (Utilities|Array|Clear (Variables|Default|GetSpawned))
     (return true)
     (else
       (return true))))`);

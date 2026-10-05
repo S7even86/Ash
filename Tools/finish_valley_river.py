@@ -10,6 +10,7 @@ Nimmt den von Hand gezogenen WaterBodyRiver (Verlauf X/Y bleibt) und
      gelöscht, schwebende Felsen/Klippen auf den neuen Boden gesenkt. Ergebnis im Editor-Log (ASH-FLUSS).
 Speichert am Ende alle geänderten Karten-Pakete (Fluss, Landschaft, Felsen).
 Aufruf: ue_remote.py "G:/Game/Tools/finish_valley_river.py" --project Ash"""
+raise RuntimeError("ersetzt durch build_valley_water.py (05.10.) - speichert alles Ungespeicherte, nicht mehr benutzen")
 import json
 import math
 import unreal

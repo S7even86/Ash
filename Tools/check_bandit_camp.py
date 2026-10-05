@@ -2,8 +2,9 @@
 Play ohne Laden, Spieler 1 wird umhergesetzt:
  1. Start (Spieler weit weg): niemand im Lager, Lager ruht.
  2. Spieler 110 m vors Lager (< ActivateRadius) -> nach dem nächsten Takt voll besetzt (so viele wie Plätze).
- 3. 5 Banditen getötet, Spieler zurück zum Start (> DeactivateRadius) -> Lager schläft: keine lebenden Banditen mehr,
-    DormantAlive = Überlebende; Bildrate dabei gemessen.
+ 3. 5 Banditen getötet, einer als Nachzügler 60 m außerhalb CampRadius gesetzt (läuft einem Spieler hinterher), Spieler zurück
+    zum Start (> DeactivateRadius) -> Lager schläft: keine lebenden Banditen mehr auf der ganzen Karte (auch der Nachzügler nicht),
+    DormantAlive = Überlebende samt Nachzügler; Bildrate dabei gemessen.
  4. Spieler wieder hin -> genau die Überlebenden sind zurück.
  5. Alle getötet -> EmptySinceDay = Spieltag.  6. 4 Tage vorgespult -> weiterhin leer.  7. 1 weiterer Tag (5 = RespawnDays)
     -> wieder voll besetzt.
@@ -93,14 +94,23 @@ def s_kill5_leave():
     for b in alive()[:5]:
         b.call_method("ChangeHealth", (-100000.0, False, None))
     st["after_kill"] = expected() - 5
+    # Nachzügler (Review 05.10.): ein Überlebender weit außerhalb des Lager-Umkreises
+    c = one(CAMP)
+    b, cl = alive()[0], c.get_actor_location()
+    r = c.get_editor_property("CampRadius") + 6000
+    b.set_actor_location(unreal.Vector(cl.x - r, cl.y, b.get_actor_location().z + 3000), False, True)
     put_player(None)
+
+
+def all_alive():
+    return [b for b in unreal.GameplayStatics.get_all_actors_of_class(world(), BANDIT) if b.get_editor_property("IsAlive")]
 
 
 def s_sleeping():
     state("5 getötet, Spieler wieder am Start")
     c = one(CAMP)
-    if alive():
-        err(f"{len(alive())} Banditen noch da, obwohl alle Spieler weit weg sind")
+    if all_alive():
+        err(f"{len(all_alive())} Banditen noch auf der Karte (Nachzügler?), obwohl alle Spieler weit weg sind")
     if c.get_editor_property("DormantAlive") != st["after_kill"]:
         err(f"Lager merkt {c.get_editor_property('DormantAlive')} statt {st['after_kill']} Überlebende")
     st["measure"], st["frames"], st["ft"] = True, 0, 0.0

@@ -40,6 +40,16 @@ if river is None or main_lake is None:
 IGNORE = [a for a in eas.get_all_level_actors() if not isinstance(a, unreal.LandscapeProxy)]
 
 
+# Nur speichern, wenn die Karte vorher keine ungespeicherten Änderungen hatte (sonst würden S7evens offene Änderungen
+# mitgespeichert; Review 05.10.)
+DIRTY_BEFORE = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+
+
+def save_if_clean():
+    if DIRTY_BEFORE:
+        return f"NICHT gespeichert: vorher ungespeicherte Änderungen {DIRTY_BEFORE[:5]} - bitte selbst speichern (Strg+Umschalt+S)"
+    return f"gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}"
+
 def log(msg):
     unreal.log_warning(f"{TAG} {msg}")
 
@@ -417,7 +427,7 @@ def step4():
     for lp in eas.get_all_level_actors():
         if isinstance(lp, unreal.LandscapeProxy):
             lp.modify()
-    log(f"gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)} FERTIG")
+    log(f"{save_if_clean()} FERTIG")
 
 
 def tick(dt):

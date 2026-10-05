@@ -6,6 +6,7 @@ Water-Plugin-See (WaterBodyLake), weil er sein Bett selbst gräbt: der Fluss kom
   - Bett: bis TIEFE_M unter dem Spiegel, sanft zum Ufer ansteigend; Ufer-Übergang 15 m
 Mehrfach ausführbar (ersetzt Ash_See). Speichert alle geänderten Karten-Pakete.
 Aufruf: ue_remote.py "G:/Game/Tools/build_valley_lake.py [Ufer-Höhe 6] [Tiefe 4]" --project Ash"""
+raise RuntimeError("ersetzt durch build_valley_water.py (05.10.) - speichert alles Ungespeicherte, nicht mehr benutzen")
 import json
 import math
 import sys

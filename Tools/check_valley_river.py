@@ -12,6 +12,9 @@ TAG = "ASH-FLUSSCHECK"
 M = 100.0
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+if not world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshValley."):
+    raise RuntimeError(f"{TAG} FAILED falsche Karte {world.get_path_name()}")
+LAKES_NEEDED = {"Ash_See", "Ash_See1", "Ash_See2"}   # Review 05.10.: ohne Pflichtliste ginge PASSED auch ohne gemessene Seen
 river = next((a for a in eas.get_all_level_actors() if a.get_actor_label() == "Ash_Fluss"), None)
 if river is None:
     raise RuntimeError(f"{TAG} FAILED kein Ash_Fluss")
@@ -78,7 +81,10 @@ print(f"{TAG} trocken (Boden ueber Wasser) {len(dry)}: {dry[:30]}")
 print(f"{TAG} flach (<1,1 m) {len(shallow)}: {shallow[:30]}")
 print(f"{TAG} Ufer zu niedrig {len(spill)}: {spill[:30]}")
 print(f"{TAG} Anstieg {len(rise)}: {rise[:30]}")
-ok = not dry and not spill and not rise
+ok = not dry and not spill and not rise and n > 0
+if LAKES_NEEDED - set(lakes):
+    print(f"{TAG} Seen fehlen: {sorted(LAKES_NEEDED - set(lakes))}")
+    ok = False
 for name, poly in sorted(lakes.items()):
     lvl = poly[0].z
     cx, cy = sum(p.x for p in poly) / len(poly), sum(p.y for p in poly) / len(poly)

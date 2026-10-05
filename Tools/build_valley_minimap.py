@@ -43,9 +43,12 @@ def log(msg):
 
 
 def capture_and_build():
-    # alten Sprite-Actor und alte Assets weg (Actor zuerst, sonst hält er das Sprite-Asset fest)
+    # alten Sprite-Actor und alte Assets weg (Actor zuerst, sonst hält er das Sprite-Asset fest). Nur eigene Actors (Review 05.10.:
+    # vorher jede SceneCapture2D der Karte); Löschung des alten Kartenbilds mitspeichern, sonst bleibt es auf der Platte
     for a in eas.get_all_level_actors():
-        if a.get_actor_label() == "Ash_Kartenbild_Tal" or isinstance(a, unreal.SceneCapture2D):
+        if a.get_actor_label() in ("Ash_Kartenbild_Tal", "Ash_Kartenkamera_Tal"):
+            if a.get_actor_label() == "Ash_Kartenbild_Tal":
+                st["old_pk"].append(a.get_package())
             eas.destroy_actor(a)
     for name in (SPR, TEX, TEX + "1"):
         if eal.does_asset_exist(f"{FOLDER}/{name}"):
@@ -53,6 +56,7 @@ def capture_and_build():
                 raise RuntimeError(f"altes Asset {name} lässt sich nicht löschen")
     rt = unreal.RenderingLibrary.create_render_target2d(world, RES, RES, unreal.TextureRenderTargetFormat.RTF_RGBA8)
     cap = eas.spawn_actor_from_class(unreal.SceneCapture2D, unreal.Vector(CENTER.x, CENTER.y, 80000), unreal.Rotator(roll=0, pitch=-90, yaw=0))
+    cap.set_actor_label("Ash_Kartenkamera_Tal")
     try:
         cc = cap.capture_component2d
         cc.set_editor_property("projection_type", unreal.CameraProjectionMode.ORTHOGRAPHIC)
@@ -122,7 +126,7 @@ def capture_and_build():
     return act
 
 
-st = {"t": 0.0, "h": None}
+st = {"t": 0.0, "h": None, "old_pk": []}
 
 
 def tick(dt):
@@ -137,7 +141,7 @@ def tick(dt):
         log(f"FEHLER {ex!r}")
     finally:
         dvs.set_editor_property("CurrentTime", old_hour)
-    pk = [vol.get_package()] + ([act.get_package()] if act else [])
+    pk = [vol.get_package()] + ([act.get_package()] if act else []) + st["old_pk"]
     if dvs.get_package().get_name() not in dirty_before:
         pk.append(dvs.get_package())                  # nur die zurückgestellte Uhrzeit, sonst unverändert
     log(f"gespeichert {unreal.EditorLoadingAndSavingUtils.save_packages(pk, True)} ({len(pk)} Pakete; andere offene Änderungen: "

@@ -1,5 +1,5 @@
 """Bewegen sich die Banditen im Brushify-Tal auf den Spieler zu? (05.10., Banditendorf; braucht das Navigationsnetz der Karte)
-Play: 10 s warten (Lager besetzt), Spieler 6 m vor einen Nahkämpfer im unteren Dorf setzen, 12 s warten. Erwartet: mindestens ein
+Play: Spieler 100 m vors Lager (besetzt erst in Spielernähe), 8 s warten, Spieler 6 m vor einen Nahkämpfer im unteren Dorf setzen, 12 s warten. Erwartet: mindestens ein
 Bandit ist > 3 m gelaufen und näher am Spieler als vorher. Ergebnis im Editor-Log (ASH-BMOVE ... PASSED/FAILED).
 Aufruf: Tools/run_check.sh "Tools/check_valley_bandits_move.py" ASH-BMOVE"""
 import math
@@ -10,6 +10,8 @@ les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
 BANDIT = unreal.load_asset("/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base").generated_class()
+CAMP = unreal.load_asset("/Game/Ash/Systems/Combat/BP_AshBanditCamp").generated_class()
+h = None
 st = {"t": 0.0, "phase": 0, "start": {}}
 
 
@@ -18,8 +20,29 @@ def world():
 
 
 def tick(dt):
+    # Fehler im Takt nie stehen lassen: ein hängender Callback beendet sonst jedes spätere Play (Review 05.10.)
+    try:
+        _tick(dt)
+    except Exception as e:
+        unreal.unregister_slate_post_tick_callback(h)
+        unreal.log_warning(f"{TAG} FAILED Ausnahme {e!r}")
+        if les.is_in_play_in_editor():
+            les.editor_request_end_play()
+
+
+def _tick(dt):
     st["t"] += dt
-    if st["phase"] == 0 and st["t"] > 10:
+    if st["phase"] == 0 and st["t"] > 4 and not st.get("near"):
+        # das Lager besetzt erst, wenn ein Spieler näher als ActivateRadius kommt (Review 05.10.: Prüfung fand sonst keine Banditen)
+        w = world()
+        c = unreal.GameplayStatics.get_all_actors_of_class(w, CAMP)[0].get_actor_location()
+        pawn = unreal.GameplayStatics.get_player_pawn(w, 0)
+        x, y = c.x - 10000, c.y
+        hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 60000), unreal.Vector(x, y, -60000),
+                                                     unreal.TraceTypeQuery.ECC_VISIBILITY, True, [pawn], unreal.DrawDebugTrace.NONE, True)
+        pawn.set_actor_location(unreal.Vector(x, y, hit.to_tuple()[4].z + 120), False, True)
+        st["near"] = True
+    elif st["phase"] == 0 and st["t"] > 12:
         w = world()
         bs = list(unreal.GameplayStatics.get_all_actors_of_class(w, BANDIT))
         pawn = unreal.GameplayStatics.get_player_pawn(w, 0)

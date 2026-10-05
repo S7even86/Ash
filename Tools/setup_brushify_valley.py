@@ -19,6 +19,9 @@ ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft")
 SKY = ("BP_AshDVS_C", "BP_AshSkyDriver_DVS_C", "ExponentialHeightFog", "WindDirectionalSource")
+_open = unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
+if _open:   # load_map verwirft ungespeicherte Änderungen ohne Frage (Review 05.10.)
+    raise RuntimeError(f"{TAG}: ungespeicherte Änderungen in der offenen Karte {[p.get_name() for p in _open][:5]} - erst speichern")
 
 
 def load_all():
@@ -125,7 +128,7 @@ replace("Ash_LevelUpdater", unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/
         dl + unreal.Vector(0, 0, 300))
 # Atmosphäre wie Demo neu anwenden (frisch eingefügter Himmel trägt sonst wieder die Archiv-Werte, Review 05.10.)
 import runpy, sys as _sys
-_sys.argv = ["tune_brushify_atmosphere.py"]
+_sys.argv = ["setup", "1.0", "-2.2"]
 runpy.run_path("G:/Game/Tools/tune_brushify_atmosphere.py", run_name="__main__")
 print(f"{TAG} Spielmodus {ws.get_editor_property('default_game_mode').get_name()}, Start bei {dl.x / M:.0f}/{dl.y / M:.0f} m, "
       f"Navigation {e.x * 2 / M:.0f} x {e.y * 2 / M:.0f} m; gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
