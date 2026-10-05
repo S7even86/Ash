@@ -82,7 +82,7 @@ Daran ändert die erste Ausbaustufe nichts. (Aufwand: keiner.)
 
 ### 4.5 Gefundene Baupläne — Aufwand klein
 
-- Ein Bauplan ist ein Gegenstand. Benutzen lehrt das Rezept dauerhaft und verbraucht den Bauplan (ESRPG kann das schon, es gibt drei Beispiele).
+- Entschieden 05.10.: einmal gelernt, immer herstellbar. Ein Bauplan ist ein Gegenstand. Benutzen lehrt das Rezept dauerhaft und verbraucht den Bauplan (ESRPG kann das schon, es gibt drei Beispiele).
 - Quellen: Truhen, Banditen-Lager, später Quests und Händler. Schmuck-Baupläne (Teppiche, Bilder) sind die häufigen Funde,
   meisterhafte Stücke die seltenen.
 - Im Koop: Wer den Bauplan benutzt, kann das Rezept. Baupläne lassen sich vorher weitergeben.
@@ -106,10 +106,10 @@ Die Gegenstände bleiben in den Tabellen. Schusswaffen und Sprengstoff (g29) ble
 ### 4.8 Inhalte der Stufe 1 — Aufwand mittel
 
 - **Wasserbehälter mit Fassungsvermögen:** Leder-Trinkschlauch, Tonkrug, Glasflasche (der heutige Krug). Jeder Behälter hat
-  Schlucke (ESRPG-„Ladungen“, wie die Gießkanne). Vorschlag: Trinkschlauch 3, Tonkrug 5, Glasflasche 8. Ein Schluck = heutige
+  Schlucke (ESRPG-„Ladungen“, wie die Gießkanne). Entschieden 05.10.: Trinkschlauch 3, Tonkrug 5, Glasflasche 8. Ein Schluck = heutige
   Wirkung eines Wasserkrugs. Füllen am Wasser, Brunnen und Wasserspeicher füllt ganz auf. Leer bleibt der Behälter im Inventar.
-- **Der Trinkschlauch verliert langsam Wasser:** Vorschlag 1 Schluck je 20 Minuten Spielzeit. Einfachste Regel: immer, egal ob er
-  im Inventar oder in einer Truhe liegt (offene Frage 2). Eigene kleine Server-Uhr; ESRPG-Verfall kann nur ganze Gegenstände umwandeln.
+- **Der Trinkschlauch verliert langsam Wasser:** Entschieden 05.10.: ein voller Schlauch ist nach 2 Stunden leer (1 Schluck je 40 Minuten;
+  Annahme: echte Spielzeit am Bildschirm, nicht Zeit der Spielwelt). Gilt immer, egal ob er im Inventar oder in einer Truhe liegt. Eigene kleine Server-Uhr; ESRPG-Verfall kann nur ganze Gegenstände umwandeln.
 - **Tonkrug:** Lehm formen (Hand) und am Lagerfeuer brennen. **Glasflasche:** Stufe 3, sobald es Sand gibt.
 - **Strohdach:** Stroh aus Faser (Werkbank); Dach-Bauteile kosten Holz und Stroh statt Palmblätter.
 - **Knochenwaffen:** Zutaten auf `Ash_Bone` umgestellt.
@@ -140,10 +140,10 @@ Dazu eine Handtest-Seite zum Anklicken und Abschnitte in `docs/anleitungen/edito
 
 ## 7. Offene Fragen an S7even
 
-1. Fassungsvermögen: 3 / 5 / 8 Schlucke – passt das?
-2. Wie schnell verliert der Trinkschlauch Wasser, und auch in der Truhe?
+1. ~~Fassungsvermögen~~ entschieden: 3 / 5 / 8 Schlucke.
+2. ~~Wasserverlust~~ entschieden: 2 Stunden bis leer.
 3. Berufsstufen 1 bis 5 – und wie lange soll es etwa dauern bis Stufe 2 und bis Stufe 5?
 4. Werte für gut und meisterhaft (+20 % / +50 % Haltbarkeit, +10 % / +20 % Wirkung) – passt die Richtung?
-5. Baupläne: dauerhaft lernen (Vorschlag) oder nur begrenzt oft nutzbar wie in ARK?
+5. ~~Baupläne~~ entschieden: dauerhaft.
 6. Wo soll die Berufs-Anzeige stehen?
-7. Endstufe: Name und Material (Lore).
+7. Endstufe: Name und Material – bleibt offen (Lore).

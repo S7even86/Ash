@@ -1,0 +1,137 @@
+<title>Ash Crafting-Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  /* Aufbau: eine Lesespalte, zwei Teile (Leiter, Beschreibung) mit Sprungmarken oben */
+  :root {
+    --bg: #eef0ec;
+    --panel: #f8f9f6;
+    --ink: #1f2420;
+    --muted: #5d665e;
+    --line: #d3d8d0;
+    --moss: #3f6b34;
+    --moss-soft: #dfe9d8;
+    --ember: #b4481f;
+    --ember-soft: #f4ddd2;
+    --font-head: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #161a17;
+      --panel: #1f2420;
+      --ink: #e7ebe4;
+      --muted: #9aa597;
+      --line: #333b34;
+      --moss: #8cc27a;
+      --moss-soft: #263a22;
+      --ember: #f08a5d;
+      --ember-soft: #3d2419;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161a17;
+    --panel: #1f2420;
+    --ink: #e7ebe4;
+    --muted: #9aa597;
+    --line: #333b34;
+    --moss: #8cc27a;
+    --moss-soft: #263a22;
+    --ember: #f08a5d;
+    --ember-soft: #3d2419;
+  }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 56px; }
+  .eyebrow { font-family: var(--font-head); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); }
+  h1 { font-family: var(--font-head); font-weight: 700; font-size: 32px; line-height: 1.05; margin: 4px 0 8px; text-wrap: balance; }
+  h2 { font-family: var(--font-head); font-weight: 700; font-size: 27px; margin: 40px 0 6px; padding-top: 14px; border-top: 2px solid var(--moss); text-wrap: balance; }
+  h3 { font-family: var(--font-head); font-weight: 700; font-size: 21px; margin: 26px 0 6px; text-wrap: balance; }
+  h4 { font-family: var(--font-head); font-weight: 600; font-size: 18px; margin: 18px 0 4px; }
+  p { margin: 8px 0; max-width: 68ch; }
+  ul, ol { margin: 8px 0; padding-left: 22px; max-width: 68ch; display: grid; gap: 4px; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; background: var(--moss-soft); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+  .lede { color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  nav a { font-family: var(--font-head); font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; text-decoration: none; }
+  nav a:focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+  .scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--font-head); font-weight: 600; color: var(--muted); border-top: 0; white-space: nowrap; }
+  s { color: var(--muted); }
+  @media (max-width: 560px) { h1 { font-size: 27px; } h2 { font-size: 23px; } th { white-space: normal; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Ash · Crafting · Entwurf zum Lesen</div>
+    <h1>Crafting-Plan</h1>
+    <p class="lede">Zwei Teile: die Leiter mit allem, was es je Stufe geben soll, und die Beschreibung der ersten Ausbaustufe. Beides ist ein Entwurf – gebaut wird erst nach deiner Freigabe.</p>
+    <nav><a href="#teil-leiter">Teil 1: Die Leiter</a><a href="#teil-beschreibung">Teil 2: Erste Ausbaustufe</a></nav>
+  </header>
+  <h2 id="teil-leiter">Teil 1: Die Leiter</h2>
+<p>Stand: Entwurf zum Abstimmen. Grundlage sind die Entscheidungen in <code>2026-10-05-brainstorm-crafting.md</code> und die von S7even durchgegangene Rezeptliste (Seite „Ash Crafting-Rezepte“, 30 Gruppen, Daten in <code>crafting-gruppen.json</code>). <strong>Gebaut wird zuerst nur Stufe 1</strong> und das Einordnen der vorhandenen Eisen-Rezepte; alles andere ist Plan.</p>
+<p>Zeichen: ✔ gibt es schon · ✚ muss neu angelegt werden · ✖ Rohstoff oder Quelle fehlt heute</p>
+<h3 id="l-berblick">Überblick</h3>
+<div class="scroll"><table><tr><th>Stufe</th><th>Name</th><th>Stationen</th><th>Schlüssel-Material</th><th>Berufe, die hier wachsen</th></tr><tr><td>1</td><td>Stein und Holz</td><td>Hand, Lagerfeuer, Werkbank, Mörser</td><td>Stein, Feuerstein, Holz, Faser, Stöcke, Knochen, Lehm</td><td>Holz und Bauhandwerk 1–2, Leder und Schneidern 1–2</td></tr><tr><td>2</td><td>Kupfer und Bronze</td><td>Schmelzofen, Gerbgestell ✚, Steinmetzbank ✚</td><td>Kupfererz, Zinn ✚, Leder, dickes Leder ✚, Steinquader ✚</td><td>Schmieden 1, Leder 3, Bau 3</td></tr><tr><td>3</td><td>Eisen</td><td>Schmiede ✚ (heute Werkbank), Kessel, Mühlstein</td><td>Eisenerz, Kohle, Wolle, Sand/Glas</td><td>Schmieden 2–3, Schneidern 4, Bau 4</td></tr><tr><td>4</td><td>Stahl</td><td>Esse mit Blasebalg ✚, Rüstungsbank ✚</td><td>Stahl ✚, gehärtetes Leder ✚, Mörtel ✚</td><td>Schmieden 4–5, Bau 5</td></tr><tr><td>5</td><td>Endstufe (Name offen)</td><td>eine besondere Station ✚</td><td>seltenes Material aus gefährlichen Gebieten ✚</td><td>nur Baupläne aus Funden und Quests</td></tr></table></div>
+<p>Bis Stufe 2 gebaut ist, springt man von Stein direkt zu Eisen. Das ist bekannt und so gewollt (erste Ausbaustufe).</p>
+<h3 id="l-stufe-1-stein-und-holz-wird-gebaut">Stufe 1 – Stein und Holz (wird gebaut)</h3>
+<p><strong>Rohstoffe und Quellen</strong></p>
+<div class="scroll"><table><tr><th>Material</th><th>Quelle im Tal</th><th>Stand</th></tr><tr><td>Stein, Feuerstein</td><td>Felsen, Stein-Vorkommen</td><td>✔</td></tr><tr><td>Holz, Eichenholz</td><td>Bäume (alle fällbar)</td><td>✔</td></tr><tr><td>Faser</td><td>Gras, Schilf, Büsche</td><td>✔</td></tr><tr><td>Stöcke</td><td>Büsche</td><td>✔, bekommt Zweck: Pfeile, Fackel, Strohdach-Gerüst</td></tr><tr><td>Knochen</td><td>Kadaver, Funde</td><td>✔ im Projekt, ✖ im Tal keine Kadaver – Quelle nötig</td></tr><tr><td>Lehm</td><td>Lehmstellen</td><td>✔ (Quelle im Tal prüfen)</td></tr><tr><td>Fell, Sehnen</td><td>Kadaver</td><td>✖ im Tal – Quelle nötig (Jagd oder Funde)</td></tr><tr><td>Kräuter, Beeren, Moos</td><td>Sammelpflanzen</td><td>✔</td></tr></table></div>
+<p><strong>Was man herstellt</strong></p>
+<div class="scroll"><table><tr><th>Bereich</th><th>Gegenstände</th><th>Wo</th><th>Freischalten</th></tr><tr><td>Grundwerkzeug</td><td>scharfer Stein, Steinbeil, Steinhacke, Steinschaufel, Holzhammer, Messer, Fackel</td><td>Hand</td><td>von Anfang an</td></tr><tr><td>Erste Waffen</td><td>Holzkeule, große Keule, Holzspeer, Knochenhammer, Knochen-Stangenwaffe (auf <code>Ash_Bone</code> umgestellt)</td><td>Hand</td><td>von Anfang an</td></tr><tr><td>Bogen</td><td>Bogen, Pfeile</td><td>Werkbank</td><td>Bogen: Holz 2 oder Fund; Pfeile frei</td></tr><tr><td>Stationen</td><td>Lagerfeuer, Werkbank, Mörser, Truhe, Bett, Tür, einfaches Schloss, Bauplan, Flagge (früher Totem)</td><td>Hand</td><td>von Anfang an</td></tr><tr><td>Grundmaterial</td><td>Stoff/Leinen (zusammengelegt), Bretter, Stroh ✚</td><td>Hand/Werkbank</td><td>von Anfang an</td></tr><tr><td>Holzbau</td><td>Fundament, Wand, Decke, Rahmen, Zaun · Treppe, Schrägen, <strong>Strohdach</strong></td><td>Bauen</td><td>Start · Bau 2</td></tr><tr><td>Palisaden</td><td>Zaun · Palisade, verstärkte Palisade, Tor</td><td>Werkbank</td><td>Start · Bau 2</td></tr><tr><td>Möbel</td><td>Tische, Hocker, Regal, Wand-/Standfackel, Töpfe, Puppen</td><td>Werkbank</td><td>Bau 1–2</td></tr><tr><td>Schmuck</td><td>7 Teppiche, 12 Bilder</td><td>Werkbank</td><td>nur als gefundene Schmuck-Baupläne</td></tr><tr><td>Kleidung</td><td>Seil-Schuhe/-Handschuhe/-Hose, Holzhut · Leinen-Hemd, Leinen-Hose</td><td>Hand/Werkbank</td><td>Start · Schneidern 2</td></tr><tr><td>Tasche</td><td>Umhängetasche</td><td>Werkbank</td><td>Schneidern 2</td></tr><tr><td>Wasser</td><td><strong>Leder-Trinkschlauch</strong> ✚ (verliert langsam Wasser) · <strong>Tonkrug</strong> ✚</td><td>Werkbank · Lagerfeuer</td><td>Schneidern 1 · von Anfang an</td></tr><tr><td>Kochen</td><td>gebratenes Fleisch, 4 Fische, verbranntes Fleisch</td><td>Lagerfeuer</td><td>von Anfang an</td></tr><tr><td>Heilung</td><td>Verband, Moos-Verband, Kräutertrank, Brennnesseltrank</td><td>Hand/Mörser</td><td>von Anfang an</td></tr></table></div>
+<p><strong>Qualität in Stufe 1:</strong> Werkzeuge, Waffen und Kleidung gibt es als einfach und gut. „Gut“ kommt mit der Berufsstufe 2. Meisterhafte Stücke gibt es in Stufe 1 nur wenige (z. B. Bogen, Messer, Leinen-Hemd) und nur über gefundene Baupläne.</p>
+<h3 id="l-stufe-2-kupfer-und-bronze-plan">Stufe 2 – Kupfer und Bronze (Plan)</h3>
+<ul><li><strong>Stationen:</strong> Schmelzofen ✔ (erstes Rezept, das man sich erarbeiten muss), Gerbgestell ✚ (löst das Gerben am Lagerfeuer ab), <strong>Steinmetzbank</strong> ✚ (Wunsch 05.10.: eigene Bank für Stein – sie macht aus Stein Steinquader ✚, die der Steinbau verbraucht; so braucht der Steinbau keine eigene Sperre).</li><li><strong>Material:</strong> Kupfererz ✔ (14 Vorkommen, heute ohne Zweck), Zinn ✚, Bronze ✚, Leder ✔ (Quelle Fell fehlt), dickes Leder ✚.</li><li><strong>Schmieden 1:</strong> Bronzebeil, Bronzehacke, Bronzemesser, Bronzespeer, Bronzeschwert, Nägel und Beschläge ✚ – alles neu.</li><li><strong>Leder und Schneidern 3:</strong> Woll-Hemd/-Hose ✔ (Quelle Wolle fehlt), Leder-Hemd/-Hose ✔, Schlafrolle ✔, Lederrüstung ✚ (ersetzt die gestrichenen ESRPG-Lederteile), <strong>großer Rucksack aus dickem Leder</strong> (Korrektur 05.10.: besseres Leder statt Eisen).</li><li><strong>Bau 3:</strong> Steinbau ✔ (15 Bauteile, künftig aus Steinquadern), große Lagertruhe (Beschläge vom Schmied).</li></ul>
+<h3 id="l-stufe-3-eisen-rezepte-vorhanden-werden-jetzt-dem-schmieden-zugeordnet">Stufe 3 – Eisen (Rezepte vorhanden, werden jetzt dem Schmieden zugeordnet)</h3>
+<ul><li><strong>Stationen:</strong> heute Werkbank; später eigene Schmiede ✚. Kessel, Mühlstein, Wasserspeicher ✔.</li><li><strong>Schmelzen:</strong> Eisenbarren, Schlüssel, Dietrich, Metallschloss ✔; Glas ✔ (✖ Sand fehlt) → <strong>Glasflasche</strong> als dritter Wasserbehälter.</li><li><strong>Schmieden 2:</strong> Eisenbeil, Eisenhacke, Schaufel, Angel, Gießkanne, leichtes Reparatur-Kit ✔.</li><li><strong>Schmieden 3:</strong> Schwert, Eisenspeer, Axt, Hammer, Stangenwaffe, grobes Eisenschwert, Säbel (umbenannt), Wurfklinge, Falle ✔; Eisenjacke, Eisenhelm ✔ – <strong>es fehlen Hose, Handschuhe, Stiefel</strong> ✚ (Anmerkung 05.10. „Rest fehlt“).</li><li><strong>Holz 3:</strong> Armbrust, Bolzen ✔. <strong>Bau 4:</strong> verstärkte Tür, Metall-Türschloss ✔.</li></ul>
+<h3 id="l-stufe-4-stahl-plan">Stufe 4 – Stahl (Plan)</h3>
+<p>Esse mit Blasebalg, Rüstungsbank; Stahl aus Eisen und Kohle; Stahlwaffen, Plattenteile, gehärtetes Leder, Steinbau mit Mörtel. Alles neu anzulegen.</p>
+<h3 id="l-stufe-5-endstufe-plan-name-offen">Stufe 5 – Endstufe (Plan, Name offen)</h3>
+<p>Eine einzige besondere Station, seltenes Material aus gefährlichen Gebieten, wenige starke Einzelstücke. Rezepte nur über Funde und Quests. Hängt an der Lore (Brainstorm-Rückstand).</p>
+<h3 id="l-vorerst-nicht-einsortiert">Vorerst nicht einsortiert</h3>
+<ul><li><strong>ESRPG-Alchemie</strong> (13 Rezepte, Kessel, Mühlstein, Pressfass) – aus den Listen, bis der Beruf Alchemie gebaut wird.</li><li><strong>Landwirtschaft</strong> (11 Rezepte) – bleibt unverändert an der Werkbank, wird mit dem Beruf Landwirtschaft geordnet.</li><li><strong>Forschungstisch und ESRPG-Quests</strong> (8) – Tisch aus der Werkbank; später evtl. die Station zum Lernen gefundener Baupläne.</li><li><strong>Raus aus den Listen</strong> (51): ESRPG-Stoffkleidung (8), ESRPG-Lederteile mit Eisen/Gold (6), Gold und Zauberhüte (6), „passt nicht zur Welt“ (18), großes Reparatur-Kit, Krabbenfleisch (2), Knochen-Armbrust, goldener Degen, Kolben, Seestern-Tor und weitere Einzelteile aus den Gruppen. <strong>Schusswaffen und Sprengstoff</strong> (17) bleiben wie heute draußen.</li></ul>
+<h3 id="l-l-cken-die-stufe-1-sichtbar-macht">Lücken, die Stufe 1 sichtbar macht</h3>
+<div class="scroll"><table><tr><th>Lücke</th><th>Folge</th><th>Vorschlag</th></tr><tr><td>Keine Kadaver im Tal</td><td>kein Fell, keine Sehnen, keine Knochen → Leder, Schlafrolle, Trinkschlauch, Knochenwaffen nicht herstellbar</td><td>Jagdbare Tiere oder Fundstellen ins Tal (eigenes Thema: Jagd, Konzept Kap. 15)</td></tr><tr><td>Wolle ohne Quelle</td><td>Woll-Kleidung nicht herstellbar</td><td>Schafe oder Händler; bis dahin als Fund</td></tr><tr><td>Sand fehlt</td><td>kein Glas</td><td>Sandstellen am Flussufer, sobald das Tal Wasser hat</td></tr><tr><td>Dach-Modell</td><td>Strohdach statt Palmblatt – Aussehen prüfen</td><td>Modell aus den Dorf-Packs</td></tr><tr><td>Trinkschlauch, Tonkrug</td><td>neue Gegenstände, brauchen Modell und Bild</td><td>Brushify-Krüge für den Tonkrug; Trinkschlauch suchen</td></tr></table></div>
+  <h2 id="teil-beschreibung">Teil 2: Erste Ausbaustufe</h2>
+<p><strong>Status:</strong> Entwurf, wartet auf Freigabe durch S7even. Gebaut wird erst nach Freigabe und einem Plan.</p>
+<p><strong>Grundlagen:</strong> Entscheidungen <code>docs/analysis/2026-10-05-brainstorm-crafting.md</code> (Nr. 1–15), Leiter <code>docs/analysis/2026-10-05-crafting-leiter.md</code>, Rezept-Gruppen <code>docs/analysis/crafting-gruppen.json</code> (von S7even am 05.10. durchgegangen), ESRPG-Befunde <code>docs/analysis/2026-10-05-esrpg-crafting-intern.md</code>, ARK-Regeln <code>docs/analysis/2026-10-05-ark-crafting-recherche.md</code>.</p>
+<h3 id="b-1-ziel">1. Ziel</h3>
+<p>Herstellen in Ash bekommt einen roten Faden: Man beginnt mit wenigen Rezepten, schaltet weitere durch Berufe und Funde frei, stellt bessere Qualität her, wenn man sein Handwerk beherrscht, und Stationen arbeiten selbstständig. Vorbild für das Gefühl ist ARK; nachgebaut werden nur Spielregeln, kein Code und keine Inhalte.</p>
+<p>Die erste Ausbaustufe liefert die Technik für alles Weitere und füllt <strong>Stufe 1 (Stein und Holz)</strong> der Leiter. Die vorhandenen Eisen-Rezepte werden dem Beruf Schmieden zugeordnet. Kupfer/Bronze, Stahl und die Endstufe sind spätere Ausbaustufen.</p>
+<h3 id="b-2-umfang">2. Umfang</h3>
+<p><strong>Dabei:</strong></p>
+<ol><li>Rezepte freischalten (Start-Rezepte, Berufsstufe, Funde)</li><li>Drei Berufe, die beim Herstellen steigen: Holz und Bauhandwerk, Leder und Schneidern, Schmieden</li><li>Qualität als eigene Gegenstände: einfach, gut, meisterhaft</li><li>Gefundene Baupläne (lehren ein Rezept)</li><li>Reparieren an der Werkbank gegen Material</li><li>Rezeptlisten aufräumen (rund 51 Rezepte raus, Schmuck nur als Fund)</li><li>Inhalte Stufe 1: drei Wasserbehälter, Strohdach, Knochenwaffen, zusammengelegter Stoff</li><li>Berufs-Erfahrung geht an den, der den Auftrag gestartet hat</li></ol>
+<p><strong>Nicht dabei:</strong> neue Metall-Stufen, Steinmetzbank und Steinquader, Gerbgestell, fehlende Eisenrüstungs-Teile, Alchemie, Kochen als Beruf, Landwirtschaft, Jagd und Tierquellen, Lernpunkte wie in ARK, Qualität als Wert je Einzelstück, Abschaffen des Charakter-Levels, Lernmenü, Handel.</p>
+<h3 id="b-3-was-esrpg-schon-kann-und-so-bleibt">3. Was ESRPG schon kann und so bleibt</h3>
+<ul><li>Jede Station hat ein eigenes Inventar und eine eigene Warteschlange. Zutaten kommen zuerst aus der Station, das Ergebnis landet dort.</li><li>Die Warteschlange läuft auf dem Server weiter, auch wenn niemand das Fenster offen hat, und wird mit Restzeit gespeichert.</li><li>Lagerfeuer und Schmelzofen arbeiten nur, solange sie brennen.</li></ul>
+<p>Daran ändert die erste Ausbaustufe nichts. (Aufwand: keiner.)</p>
+<h3 id="b-4-bausteine">4. Bausteine</h3>
+<h4 id="b-4-1-rezeptbuch-und-freischalten-aufwand-klein">4.1 Rezeptbuch und Freischalten — Aufwand klein</h4>
+<ul><li>Jede Station und die Figur zeigen ihre Liste aus <code>DT_CraftingLists</code> plus die Rezepte, die der Spieler gelernt hat.</li><li><strong>Start-Rezepte</strong> bleiben in den Listen: Jeder kann sie sofort.</li><li><strong>Alle anderen</strong> werden aus den Listen genommen und dem Spieler gezielt beigebracht (ESRPG <code>AddBlueprintToList_BPI</code>: je Spieler, wird an Mitspieler übertragen und gespeichert, gilt für Figur und Stationen).</li><li>Im Koop hat jeder sein eigenes Rezeptbuch. Wer ein Rezept nicht kann, sieht es an der Station nicht.</li><li>Eine eigene Tabelle <strong><code>DT_AshRecipeInfo</code></strong> sagt je Rezept: Stufe der Leiter, Beruf, nötige Berufsstufe, Art des Freischaltens (Start / Beruf / Fund), Berufs-Erfahrung, Qualitätsstufe. Quelle ist <code>crafting-gruppen.json</code>.</li><li>Bekannte Schwäche: Der ESRPG-Server prüft beim Start eines Auftrags nicht, ob der Spieler das Rezept kennt. Für ein Koop-Spiel unter Freunden ist das hinnehmbar; eine eigene Prüfung wird als Zusatz notiert.</li></ul>
+<h4 id="b-4-2-berufe-aufwand-mittel">4.2 Berufe — Aufwand mittel</h4>
+<ul><li>Neues Bauteil <strong><code>AC_AshProfessions</code></strong> am Spieler. Drei Berufe, je mit Erfahrung und Stufe 1 bis 5.</li><li>Erfahrung gibt es für jeden fertigen Auftrag (Wert aus <code>DT_AshRecipeInfo</code>). Höhere Stufen und bessere Qualität geben mehr.</li><li>Beim Stufenaufstieg lernt der Spieler automatisch die Rezepte dieser Berufsstufe (über 4.1) und bekommt eine Meldung.</li><li>Anzeige: drei Zeilen im Charakter-Fenster oder als eigene kleine Übersicht („Schmieden 2 – 140/300“). Genaue Stelle im Plan.</li><li>Die ESRPG-Erfahrung der Rezepte wird auf 0 gesetzt; Herstellen füttert nicht mehr das Charakter-Level.</li><li>Speichern: Stufen und Erfahrung werden mit dem Spieler gespeichert (ESRPG <code>PlayerAttributes</code> oder eigener Speicherteil – im Plan).</li></ul>
+<h4 id="b-4-3-wer-bekommt-die-erfahrung-an-stationen-aufwand-mittel">4.3 Wer bekommt die Erfahrung an Stationen — Aufwand mittel</h4>
+<ul><li>Der Auftrag merkt sich den Spieler, der ihn gestartet hat. Bei Fertigstellung bekommt dieser Spieler die Berufs-Erfahrung, auch wenn er das Fenster geschlossen hat oder weit weg ist.</li><li>ESRPG speichert in der Warteschlange keinen Besitzer. Lösung: eigene Merkliste je Station (Reihenfolge wie die Warteschlange), gefüttert beim Einreihen, abgearbeitet beim ESRPG-Ereignis „Auftrag fertig“. Abbrechen entfernt den Eintrag.</li><li>Ist der Spieler nicht im Spiel, wird die Erfahrung gutgeschrieben, sobald er wieder da ist (einfache Warteliste).</li></ul>
+<h4 id="b-4-4-qualit-t-aufwand-klein-bis-mittel-datenarbeit">4.4 Qualität — Aufwand klein bis mittel (Datenarbeit)</h4>
+<ul><li>Drei Stufen als eigene Gegenstände: <strong>einfach</strong> (heutige Werte), <strong>gut</strong>, <strong>meisterhaft</strong>.</li><li>Vorschlag für die Werte: gut = +20 % Haltbarkeit und +10 % Wirkung (Schaden, Schutz, Wärme, Abbau-Tempo); meisterhaft = +50 % Haltbarkeit und +20 % Wirkung. Kosten: gut 1,5-fach, meisterhaft 2-fach.</li><li>„Gut“ ist ein eigenes Rezept, das die Berufsstufe freischaltet. „Meisterhaft“ gibt es nur über einen gefundenen Bauplan.</li><li>Nur für Werkzeuge, Waffen, Rüstung und Kleidung. Bauteile, Möbel, Nahrung und Material haben keine Qualität.</li><li>Anzeige: Name mit Zusatz („Gutes Steinbeil“) und farbiger Rand am Bild.</li></ul>
+<h4 id="b-4-5-gefundene-baupl-ne-aufwand-klein">4.5 Gefundene Baupläne — Aufwand klein</h4>
+<ul><li>Entschieden 05.10.: einmal gelernt, immer herstellbar. Ein Bauplan ist ein Gegenstand. Benutzen lehrt das Rezept dauerhaft und verbraucht den Bauplan (ESRPG kann das schon, es gibt drei Beispiele).</li><li>Quellen: Truhen, Banditen-Lager, später Quests und Händler. Schmuck-Baupläne (Teppiche, Bilder) sind die häufigen Funde, meisterhafte Stücke die seltenen.</li><li>Im Koop: Wer den Bauplan benutzt, kann das Rezept. Baupläne lassen sich vorher weitergeben.</li></ul>
+<h4 id="b-4-6-reparieren-an-der-werkbank-aufwand-mittel">4.6 Reparieren an der Werkbank — Aufwand mittel</h4>
+<ul><li>An der Werkbank gibt es ein Reparatur-Feld. Gegenstand hineinlegen, Kosten werden angezeigt, „Reparieren“ stellt die Haltbarkeit voll wieder her.</li><li>Kostenregel (wie in ARK): Anteil der fehlenden Haltbarkeit × die halben Herstell-Materialien, aufgerundet, mindestens 1 von der ersten Zutat. Beispiel: Steinbeil (5 Holz, 1 scharfer Stein, 1 Stoff) bei halber Haltbarkeit → 2 Holz, 1 scharfer Stein, 1 Stoff.</li><li>Materialien kommen aus der Werkbank, sonst aus dem Inventar des Spielers.</li><li>Eisen-Gegenstände lassen sich nur an der Werkbank (später Schmiede) reparieren; das leichte Reparatur-Kit bleibt als Notlösung für unterwegs, das große Kit entfällt.</li></ul>
+<h4 id="b-4-7-rezeptlisten-aufr-umen-aufwand-klein">4.7 Rezeptlisten aufräumen — Aufwand klein</h4>
+<p>Nach <code>crafting-gruppen.json</code>: raus aus den Listen gehen die Gruppen g09, g11, g17, g23, g28, das große Reparatur-Kit, die Knochen-Armbrust, Krabbenfleisch, goldener Degen, Kolben und der Forschungstisch. Teppiche und Bilder (g20) nur noch über Baupläne. Die Gegenstände bleiben in den Tabellen. Schusswaffen und Sprengstoff (g29) bleiben wie heute draußen.</p>
+<h4 id="b-4-8-inhalte-der-stufe-1-aufwand-mittel">4.8 Inhalte der Stufe 1 — Aufwand mittel</h4>
+<ul><li><strong>Wasserbehälter mit Fassungsvermögen:</strong> Leder-Trinkschlauch, Tonkrug, Glasflasche (der heutige Krug). Jeder Behälter hat Schlucke (ESRPG-„Ladungen“, wie die Gießkanne). Entschieden 05.10.: Trinkschlauch 3, Tonkrug 5, Glasflasche 8. Ein Schluck = heutige Wirkung eines Wasserkrugs. Füllen am Wasser, Brunnen und Wasserspeicher füllt ganz auf. Leer bleibt der Behälter im Inventar.</li><li><strong>Der Trinkschlauch verliert langsam Wasser:</strong> Entschieden 05.10.: ein voller Schlauch ist nach 2 Stunden leer (1 Schluck je 40 Minuten; Annahme: echte Spielzeit am Bildschirm, nicht Zeit der Spielwelt). Gilt immer, egal ob er im Inventar oder in einer Truhe liegt. Eigene kleine Server-Uhr; ESRPG-Verfall kann nur ganze Gegenstände umwandeln.</li><li><strong>Tonkrug:</strong> Lehm formen (Hand) und am Lagerfeuer brennen. <strong>Glasflasche:</strong> Stufe 3, sobald es Sand gibt.</li><li><strong>Strohdach:</strong> Stroh aus Faser (Werkbank); Dach-Bauteile kosten Holz und Stroh statt Palmblätter.</li><li><strong>Knochenwaffen:</strong> Zutaten auf <code>Ash_Bone</code> umgestellt.</li><li><strong>Stoff:</strong> ESRPG-„Cloth“ und <code>Ash_Linen</code> werden ein Material (Leinen); alle Rezepte nutzen danach dasselbe.</li></ul>
+<h3 id="b-5-pr-fung">5. Prüfung</h3>
+<p>Automatische Prüfungen wie beim Wasser (<code>Tools/check_crafting.py</code>, Testkarte, 2 Spieler): Start-Rezepte sichtbar, gesperrte unsichtbar · Rezept lernen (Beruf, Bauplan) macht es sichtbar, nur bei diesem Spieler · Auftrag an der Station läuft ohne Fenster fertig · Berufs-Erfahrung beim Starter, auch mit geschlossenem Fenster · Stufenaufstieg lehrt Rezepte · gute und meisterhafte Gegenstände haben die höheren Werte · Reparatur kostet nach Regel und stellt Haltbarkeit her · Trinkschlauch: Schlucke, Füllen, Verlust über Zeit · aufgeräumte Listen enthalten nichts Gestrichenes · Speichern und Laden.</p>
+<p>Dazu eine Handtest-Seite zum Anklicken und Abschnitte in <code>docs/anleitungen/editor-einstellungen.md</code> für alle neuen Regler.</p>
+<h3 id="b-6-risiken-und-ungepr-ftes">6. Risiken und Ungeprüftes</h3>
+<ul><li>Alle ESRPG-Aussagen stammen aus gelesenen Graphen, nichts davon ist im Spiel getestet. Erste Aufgabe im Plan: ein kleiner Versuch, ob „aus der Liste nehmen und beibringen“ an einer Station bei Host und Mitspieler wirklich so wirkt.</li><li>Station in einem entladenen Kartenbereich: ob sie weiterarbeitet, ist ungeprüft.</li><li>Die Warteschlange der Figur (nicht der Stationen) wird vermutlich nicht gespeichert.</li><li>Ob gelernte Rezepte den Tod überstehen, ist ungeprüft.</li><li>Bauteile (Wände, Dach) sind keine Rezepte, sondern Baukosten. Ob sich einzelne Bauteile sperren lassen, muss gelesen werden; bis dahin gelten Berufsstufen nur für hergestellte Dinge, nicht fürs Bauen.</li><li>Qualität als eigene Gegenstände vervielfacht Tabellenzeilen (rund 40 Gegenstände × 2 zusätzliche Stufen). Das Werkzeug dafür erzeugt sie aus einer Liste, damit niemand sie von Hand pflegt.</li><li>Trinkschlauch, Tonkrug und Stroh brauchen Modelle und Bilder (Vorgabe: keine Low-Poly-ESRPG-Optik).</li></ul>
+<h3 id="b-7-offene-fragen-an-s7even">7. Offene Fragen an S7even</h3>
+<ol><li><s>Fassungsvermögen</s> entschieden: 3 / 5 / 8 Schlucke.</li><li><s>Wasserverlust</s> entschieden: 2 Stunden bis leer.</li><li>Berufsstufen 1 bis 5 – und wie lange soll es etwa dauern bis Stufe 2 und bis Stufe 5?</li><li>Werte für gut und meisterhaft (+20 % / +50 % Haltbarkeit, +10 % / +20 % Wirkung) – passt die Richtung?</li><li><s>Baupläne</s> entschieden: dauerhaft.</li><li>Wo soll die Berufs-Anzeige stehen?</li><li>Endstufe: Name und Material – bleibt offen (Lore).</li></ol>
+</div>
