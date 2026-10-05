@@ -3,7 +3,7 @@ bestimmt S7even). Offline (Engine-Python, kein Editor) aus:
   Ash/Saved/Valley/heightgrid.json (Original-Gelände 8 m), water_geo.json (Fluss/Seen), feste Orte (Start, Lager, Ruine).
 Regeln je 8-m-Zelle: Hangneigung, Höhe, Abstand zum Wasser, Abstand zu den Orten, Hangrichtung (Nordhang = Moos).
 Schreibt docs/tests/bilder/brushify_tal_wald_vorschlag.png, brushify_tal_ressourcen_vorschlag.png und
-Ash/Saved/Valley/nature_plan.json (Zonen und Zählungen).
+Ash/Saved/Valley/nature_plan.json (Zählungen, Waldzellen, Ressourcen-Stellen für place_valley_nature.py).
 Aufruf: "<UE>/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/plan_valley_nature.py"""
 import json
 import math
@@ -196,6 +196,10 @@ save(img, "G:/Game/docs/tests/bilder/brushify_tal_ressourcen_vorschlag.png")
 cells = sum(1 for i in range(N) for j in range(N) if forest[i][j])
 counts = {k: len(v) for k, v in res.items()}
 area = {n_: sum(1 for i in range(N) for j in range(N) if forest[i][j] == n_) * S * S / 10000 for n_ in (1, 2, 3)}
-json.dump({"wald_ha": area, "ressourcen": counts}, open(V + "nature_plan.json", "w"), indent=1)
+# Einzelheiten für Tools/place_valley_nature.py: Waldzellen [x_m, y_m, Art 1-3] (Zellmitte) und Ressourcen-Stellen [x_m, y_m]
+cells_out = [[round((i + .5) * S, 1), round((j + .5) * S, 1), forest[i][j]] for i in range(N) for j in range(N) if forest[i][j]]
+json.dump({"wald_ha": area, "ressourcen": counts, "zelle_m": S, "waldzellen": cells_out,
+           "stellen": {k: [[round(x, 1), round(y, 1)] for x, y in v] for k, v in res.items()}},
+          open(V + "nature_plan.json", "w"))
 print("Wald ha (Laub/Misch/Nadel):", {k: round(v) for k, v in area.items()}, "von", round(N * N * S * S / 10000), "ha")
 print("Ressourcen-Stellen:", counts)
