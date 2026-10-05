@@ -123,9 +123,10 @@ const PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCh
 await writeFn(CAMP, "PlayerDistance", [["Dist", "float", "out"]], `(fn PlayerDistance ()
   ; Abstand des nächsten Spielers zum Lager (sehr groß, wenn keiner da ist)
   (Variables|Default|SetMinPlayerDist 1000000000.0)
+  ; nur lebende, gesteuerte Figuren (05.10.: die Leiche eines im Lager Gestorbenen hielt das Lager sonst wach)
   (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
     (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) (Transformation|GetActorLocation)))
-    (if (< d (Variables|Default|GetMinPlayerDist))
+    (if (and (and (Class|BPCharacterBase|GetIsAlive :self p) (Pawn|IsPlayerControlled :self p)) (< d (Variables|Default|GetMinPlayerDist)))
       (Variables|Default|SetMinPlayerDist d)))
   (return (Variables|Default|GetMinPlayerDist)))`);
 

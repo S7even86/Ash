@@ -98,7 +98,11 @@ def s_kill5_leave():
     c = one(CAMP)
     b, cl = alive()[0], c.get_actor_location()
     r = c.get_editor_property("CampRadius") + 6000
-    b.set_actor_location(unreal.Vector(cl.x - r, cl.y, b.get_actor_location().z + 3000), False, True)
+    x, y = cl.x - r, cl.y
+    hit = unreal.SystemLibrary.line_trace_single(world(), unreal.Vector(x, y, 60000), unreal.Vector(x, y, -60000),
+                                                 unreal.TraceTypeQuery.ECC_VISIBILITY, True, [b], unreal.DrawDebugTrace.NONE, True)
+    b.set_actor_location(unreal.Vector(x, y, hit.to_tuple()[4].z + 120), False, True)   # auf den Boden (sonst fiel er durch)
+    print(f"{TAG} Nachzügler {b.get_name()} bei X {x / 100:.0f} Y {y / 100:.0f} ({r / 100:.0f} m vom Lager)")
     put_player(None)
 
 
