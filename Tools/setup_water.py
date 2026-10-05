@@ -48,7 +48,7 @@ DEFAULTS = {
                     # Unterwasser-Bild (Werte gehen in MPC_AshUnderwater): Wellen-Verzerrung, Weichzeichner, stärkstes Abdunkeln
                     "UnderwaterDistort": 0.004, "UnderwaterBlur": 1.0,
                     "UnderwaterMaxDark": 0.8,
-                    "UnderwaterSurfaceMargin": 12.0},   # cm über dem glatten Spiegel, ab denen der Effekt schon gilt (Wellen der sichtbaren Fläche)
+                    "UnderwaterSurfaceMargin": 25.0},   # cm über dem glatten Spiegel, ab denen der Effekt schon gilt (Wellen der sichtbaren Fläche)
     # Unterwasser-Aussehen: Farbe, Sichtweite (m), Abdunkeln je Meter Tauchtiefe – Vorgaben je Wassertyp in Tools/water_presets.py
     "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0,
                           "UnderwaterTint": unreal.LinearColor(0.30, 0.55, 0.45, 1.0), "UnderwaterVisibility": 12.0, "UnderwaterDarkPerMeter": 0.06},
