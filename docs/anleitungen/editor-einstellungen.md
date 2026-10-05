@@ -1,0 +1,97 @@
+# Ash – Einstellen im Editor
+
+Sammlung kurzer Anleitungen: Wo stelle ich was ein, und welcher Regler bewirkt was. Claude ergänzt diese Datei laufend,
+sobald etwas Neues einstellbar wird. Stand: 05.10.2026.
+
+**Grundregeln**
+
+- **ESRPG-Originale nicht direkt ändern** (alles unter `Content/EasySurvivalRPG`). Erst duplizieren, die Kopie in einen
+  Ash-Ordner legen und dort ändern – sonst ändert sich das Original überall, wo es benutzt wird.
+- **Live ausprobieren:** Play starten, mit `Shift+F1` die Maus lösen, den Actor im Outliner anklicken und Werte ändern.
+  Das gilt nur bis zum Ende von Play. Dauerhaft wird es erst, wenn du denselben Wert ohne Play einstellst und speicherst.
+- **Werkzeuge überschreiben Handarbeit:** Manche Dinge baut Claude per Skript neu auf (z. B. das Testbecken). Dabei gehen
+  von Hand gesetzte Werte verloren. Steht bei einem Abschnitt „Vorgabe im Werkzeug“, nenne Claude deinen Wunschwert.
+
+## Inhalt
+
+1. [Wasser: Sicht unter Wasser](#1-wasser-sicht-unter-wasser)
+2. [Wasser: Farbe der Wasseroberfläche](#2-wasser-farbe-der-wasseroberfläche)
+3. [Wasser: Eintauchen, Schwimmlage, Luft](#3-wasser-eintauchen-schwimmlage-luft)
+
+---
+
+## 1. Wasser: Sicht unter Wasser
+
+Es gibt zwei Stellen: drei Regler je Wasserfläche und drei Regler, die für alle Gewässer gelten.
+
+### Je Wasserfläche (verschieden für Teich, See, Meer, Sumpf …)
+
+Wasserfläche im Level anklicken (im Testbecken: `AshWater_Test`), im Details-Fenster die Kategorie **„Ash|Wasser“**.
+
+| Regler | Wirkung | Testbecken |
+|---|---|---|
+| `UnderwaterTint` | Farbe des Wassers. Färbt alles, was man sieht, und ist die Farbe, in der Entferntes verschwindet. Dunklere Farbe = insgesamt dunkleres Wasser. | grün (0,25 / 0,42 / 0,22) |
+| `UnderwaterVisibility` | Sichtweite in Metern. In dieser Entfernung ist fast nichts mehr zu erkennen, bei einem Drittel davon schon gut die Hälfte. Kleiner = trüber. | 5 |
+| `UnderwaterDarkPerMeter` | Abdunkeln je Meter Tauchtiefe der Kamera. 0,1 = in 3 m Tiefe 30 % dunkler. 0 = kein Abdunkeln. | 0,12 |
+
+**Vorgabe im Werkzeug:** Startwerte je Wassertyp stehen in `Tools/water_presets.py`.
+
+| Wassertyp | Farbe (R / G / B) | Sichtweite | Abdunkeln je m |
+|---|---|---|---|
+| Fluss | 0,30 / 0,55 / 0,45 (klar, grünlich) | 12 m | 0,06 |
+| Teich | 0,25 / 0,42 / 0,22 (trüb, grün) | 5 m | 0,12 |
+| See | 0,16 / 0,40 / 0,55 (blau) | 15 m | 0,05 |
+| Meer | 0,05 / 0,25 / 0,50 (tiefblau) | 25 m | 0,04 |
+| Sumpf | 0,30 / 0,24 / 0,10 (braun) | 2,5 m | 0,20 |
+
+### Für alle Gewässer
+
+`BP_AshPlayerCharacter` öffnen (Content › Ash › Characters › Player), links das Bauteil **AshWater** anklicken, im
+Details-Fenster die Kategorie **„Ash|Tuning“**.
+
+| Regler | Wirkung | Wert |
+|---|---|---|
+| `UnderwaterDistort` | Stärke der Wellen-Verzerrung. 0 = ruhiges Bild, 0,01 = deutlich wabernd. | 0,004 |
+| `UnderwaterBlur` | Unschärfe. 0 = scharf, 2–3 = stark verschwommen. | 1,0 |
+| `UnderwaterMaxDark` | Obergrenze fürs Abdunkeln in großer Tiefe. 0,8 = nie dunkler als 20 % Helligkeit. | 0,8 |
+
+**Vorgabe im Werkzeug:** `Tools/setup_water.py` (Abschnitt `DEFAULTS`) setzt diese drei Werte bei jedem Lauf zurück.
+
+Der dumpfe Ton unter Wasser ist das Bauteil **AshUnderwaterSound** an derselben Figur (Lautstärke: `Volume Multiplier`).
+
+## 2. Wasser: Farbe der Wasseroberfläche
+
+Gilt für einfache Wasserflächen nach ESRPG-Muster (Testbecken: Actor `AshWater_Test_Optik`). Die Farbe steckt im Material
+`MI_Water_Foam`, Parameter **`Water_Color`**.
+
+1. Im Content Browser `MI_Water_Foam` suchen (EasySurvivalRPG › Materials › Instances), Rechtsklick → **Duplicate**,
+   z. B. als `MI_AshWater_Teich`, und in einen Ash-Ordner legen.
+2. Die Kopie öffnen, Haken bei `Water_Color` setzen, Farbe wählen, speichern.
+3. Wasserfläche im Level anklicken, im Details-Fenster das Bauteil **WaterPlane** wählen und unter **Materials**
+   bei Element 0 die Kopie eintragen.
+
+| Weitere Regler im Material | Wirkung |
+|---|---|
+| `Max_Opacity` / `Min_Opacity` | wie durchsichtig das Wasser ist (tief / am Ufer) |
+| `Wave_Height`, `Wave_Speed` | Wellen |
+| `Foam_Strenght`, `Shoreline_Depth` | Schaum am Ufer |
+
+Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
+
+- Oberflächenfarbe und Unterwasser-Farbe (Abschnitt 1) sind getrennt – für ein stimmiges Bild beide ähnlich einstellen.
+- **Vorgabe im Werkzeug:** `Tools/setup_water_test.py` setzt die Oberfläche des Testbeckens beim Neuaufbau auf das Standard-Material zurück.
+- Seen auf der Brushify-Karte (Brushify-Wassermaterial) und der Fluss (Water-Plugin) haben andere Regler; der Abschnitt
+  wird ergänzt, sobald dort Wasser steht.
+
+## 3. Wasser: Eintauchen, Schwimmlage, Luft
+
+| Was | Wo | Regler | Wert |
+|---|---|---|---|
+| Eintauchtiefe beim Sprung | `BP_AshPlayerCharacter` › Bauteil **AshWater** › „Ash\|Tuning“ | `EntryMaxSinkSpeed` – höchste Sinkgeschwindigkeit beim Eintauchen in cm/s. Größer = tieferes Eintauchen. | 150 |
+| Schwimmlage (Höhe der Figur im Wasser) | nur über Claude: Wert `SWIM_SINK` in `Tools/setup_water_test.py` und `Tools/build_water_volumes.py`, danach Gewässer neu aufbauen | cm, die das unsichtbare Schwimm-Volume unter dem Wasserspiegel endet. Größer = Figur liegt tiefer. | 20 |
+| Luft beim Tauchen | nur über Claude: `DIVE_AIR_SECONDS` in `Tools/setup_water.py` | Sekunden bis die Luft leer ist | 45 |
+| Ausdauer beim Schwimmen | `BP_AshPlayerCharacter` › **AshWater** › „Ash\|Tuning“ | `SwimStaminaPerSecond` (normal), `FastSwimStaminaPerSecond` (schnell, mit Shift) | 2 / 6 |
+| Trinken | ebenda | `DrinkThirst` (Durst je Schluck), `DrinkSeconds` (Sperre danach), `HoldToFill` (E halten bis Krug füllen) | 25 / 2 s / 0,5 s |
+| Nässe und Trocknen | ebenda | `WadeWetnessMax` (Nässe beim Waten), `DrySeconds` (trocken an der Luft), `DrySecondsAtFire` (am Feuer) | 50 / 360 s / 60 s |
+
+**Vorgabe im Werkzeug:** Alle Werte am Bauteil AshWater setzt `Tools/setup_water.py` bei jedem Lauf zurück – Wunschwerte bitte Claude nennen.
