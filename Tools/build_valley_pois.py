@@ -217,21 +217,60 @@ def sec_banditenlager():
 
 
 def sec_ruine():
+    """Siegelruine (05.10. abends): verfallene Festung aus den grauen Brushify-Fort-Teilen (passen zum Fels im Tal; die
+    Lost-Ruin-Teile waren orangefarbener Sandstein). Etwa 26 x 26 m: zerstörte Mauern mit Lücken, Ecken, ein Turm als
+    Silhouette, Säulengang zur Mitte, Schuttfelder. In der Mitte das Siegel (Lost-Ruin-Kit, bewusst als Blickfang) mit
+    Reliktsteinen. Tor Richtung Dorf/Lager."""
     f = "Ash/Orte/Ruine"
     nx, ny = note("POI_Ruine")
-    cx, cy, rise = flattest(nx, ny, 20.0, search=30.0)
-    gone = clear_demo(cx, cy, 22)
-    place(f + "/Bau", "Ruine_Siegelplatz", RK + "Structure/SM_Symbolic_Structure_4X4", cx, cy, sink=0.3)
-    for i, (path, r, a) in enumerate(((RK + "Structure/Compositions/SM_Composition_4X5", 16, 20), (RK + "Structure/Compositions/SM_Composition_3X5", 15, 140),
-                                      (RK + "Structure/SM_Broken_Wall_6X6_C", 18, 250), (RK + "Structure/WFoliage/SM_Rock_Arc_1X6_Fol", 12, 320),
-                                      (RK + "Structure/WFoliage/SM_Rock_Wall_4X4_Cyl_Fol", 20, 90))):
-        x, y = ring(cx, cy, r, a)
-        place(f + "/Bau", f"Ruine_Teil_{i + 1}", path, x, y, yaw=face(x, y, cx, cy) + 90, sink=0.4)
+    cx, cy, rise = flattest(nx, ny, 15.0, search=30.0)
+    gone = clear_demo(cx, cy, 20)
+    W = BF + "Fort/Walls/"
+    R = BF + "Fort/Rubble/"
+    gate = face(cx, cy, 1412, 821)                      # Tor schaut zum Dorf (Banditenlager)
+
+    def at(dx, dy):
+        """Punkt im Hof-Raster: dx nach vorne (Tor), dy nach rechts, in m."""
+        r = math.radians(gate)
+        return cx + dx * math.cos(r) - dy * math.sin(r), cy + dx * math.sin(r) + dy * math.cos(r)
+
+    n = [0]
+
+    def put(sub, name, path, dx, dy, yaw=0.0, sink=0.3):
+        n[0] += 1
+        x, y = at(dx, dy)
+        return place(f + "/" + sub, f"Ruine_{name}_{n[0]}", path, x, y, yaw=gate + yaw, sink=sink)
+
+    # Mauern (Mesh-Längsachse = Y): Seiten und Rückseite, vorne Lücke als Tor zwischen zwei Mauerstücken
+    # Seitenmauern laufen von vorn nach hinten (Mesh-Y entlang der Torrichtung -> 90), Vorder-/Rückmauern quer (0)
+    put("Mauer", "Mauer", W + "Wall_02_Destroyed/S_Wall_02_Destroyed", 0, 13, yaw=90)
+    put("Mauer", "Mauer", W + "Wall_01_Destroyed/S_Wall_01_Destroyed", 0, -13, yaw=90)
+    put("Mauer", "Mauer", W + "Wall_03_Destroyed/S_Wall_03_Destroyed", -13, 4, yaw=0)
+    put("Mauer", "Mauer", W + "Wall_03_Destroyed/S_Wall_03_Destroyed", 13, 8.5, yaw=0)
+    put("Mauer", "Mauer", W + "Wall_03_Destroyed/S_Wall_03_Destroyed", 13, -8.5, yaw=0)
+    put("Mauer", "Ecke", W + "WallCorner_01_Destroyed/S_WallCorner_01_Destroyed", -12, -12, yaw=180)
+    put("Mauer", "Ecke", W + "WallCorner_01_Destroyed/S_WallCorner_01_Destroyed", 12, 12, yaw=0)
+    put("Mauer", "Ecke", W + "WallCorner_01/S_WallCorner_01", 12, -12, yaw=270)
+    put("Turm", "Turm", BF + "Fort/Tower/Tower_01/S_Tower_01", -12, 12, yaw=135)
+    # Säulengang vom Tor zur Mitte
+    for dx in (9, 5):
+        for dy in (-3.5, 3.5):
+            put("Saeulen", "Saeule", W + "Pillar/S_Pillar_01", dx, dy, yaw=rnd.uniform(-8, 8))
+    put("Saeulen", "Saeule", W + "Pillar/S_Pillar_01", -5, -4)
+    # Mitte: Siegel und Reliktsteine
+    put("Mitte", "Siegelplatz", RK + "Structure/SM_Symbolic_Structure_4X4", 0, 0, sink=0.15)
+    for i, (dx, dy) in enumerate(((2.8, 2.8), (2.8, -2.8), (-2.8, 2.8), (-2.8, -2.8))):
+        put("Mitte", "Reliktstein", RK + "Nature/Rocks/SM_Relic_Rock_%d" % (i + 1), dx, dy, yaw=rnd.uniform(0, 360))
+    # Schutt
+    for i, (path, dx, dy) in enumerate(((R + "S_Rubble_02", -6, 7), (R + "S_Rubble_03", 6, -8), (R + "S_Rubble_04", -8, -6),
+                                        (R + "S_Rubble_05", 8, 9), (R + "S_WallRubble_01", 0, 11), (R + "S_WallRubble_02", -11, -2),
+                                        (R + "S_WallRubble_03", 11, 2), (R + "S_Rubble_01", -18, 0))):
+        put("Schutt", "Schutt", path, dx, dy, yaw=rnd.uniform(0, 360), sink=0.1)
     marker(f + "/Marker", "Ruine_Siegel", cx, cy, dz=1.5)
-    for i, a in enumerate((60, 180, 300)):
-        marker(f + "/Marker", f"Ruine_Wache_Spawn_{i + 1}", *ring(cx, cy, 9, a))
+    for i, a_ in enumerate((60, 180, 300)):
+        marker(f + "/Marker", f"Ruine_Wache_Spawn_{i + 1}", *ring(cx, cy, 9, gate + a_))
     print(f"{TAG} Ruine Mitte X {cx:.0f} Y {cy:.0f} ({math.hypot(cx - nx, cy - ny):.0f} m von der Note, Höhenunterschied {rise:.1f} m), "
-          f"{len(gone)} Demo-Meshes entfernt")
+          f"{n[0]} Teile, Tor Richtung Dorf, {len(gone)} Demo-Meshes entfernt")
 
 
 def free_spot(x, y, search=12.0):
