@@ -156,6 +156,10 @@ def tick(dt):
         for i, (x, y, zz, s) in enumerate(pts):
             sp.set_location_at_spline_point(i, unreal.Vector(x, y, zz), unreal.SplineCoordinateSpace.WORLD, i == n - 1)
         sp.k2_synchronize_and_broadcast_data_change()
+        # Landschaft komplett neu rechnen: sonst übernehmen einzelne Landschafts-Teile das Flussbett nicht (05.10.: Teil 0_0_0 blieb alt)
+        for ls in eas.get_all_level_actors():
+            if type(ls) is unreal.Landscape:
+                ls.force_layers_full_update()
         state["refreshed"] = True
     if state["t"] < 10:
         return
