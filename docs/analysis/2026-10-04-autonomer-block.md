@@ -144,3 +144,27 @@ Scan: 0 kaputte Material-Instanzen in den neuen Packs, statische Verweisprüfung
   - Beeren sind auf der Testkarte ein einzelner Trieb (im Tal Büsche aus 6–12 Trieben).
   - Schilf bleibt schwach, bis Giant Reed importiert ist.
   - `BP_Collectable_Base` (ESRPG) wurde beim Speichern ohne inhaltliche Änderung mitgeschrieben. Die Datei ist im offenen Editor gesperrt und nicht committet. Bitte beim nächsten Schließen mit „Nicht speichern“ verwerfen oder `git restore`.
+
+## Nachtrag 05.10. nachts (Brushify-Demokarte wird das Tal)
+- **Entscheidung S7even:** Die Brushify-Fantasy-Karte wird unser Tal, erst einmal komplett so, wie sie ist. Spec `docs/superpowers/specs/2026-10-04-brushify-tal-design.md`, Plan `docs/superpowers/plans/2026-10-04-brushify-tal.md`.
+- **Umbau:**
+  - Altes Tal → `/Game/Ash/Dev/Maps/L_AshValley_Alt` (39 Tal-Skripte zeigen jetzt dorthin).
+  - Brushify-Karte in World Partition umgewandelt → `L_AshValley`. Zählung vorher/nachher: 3.387 → 3.487 Actors (Unterschied nur WP-Verwaltung), 87.383 Pflanzen gleich.
+  - `Tools/setup_brushify_valley.py`: DVS-Himmel, Himmelstreiber, Nebel und Wind aus dem Archiv übernommen; Demo-Sonne, -Himmelslicht und -Nebel entfernt; Ash-Spielmodus, 2 Startpunkte, Navigation, Karte, Quest-Steuerung.
+  - Die Demo-Nachbearbeitung bleibt (Farbe, Kontrast), aber ohne ihre feste, manuelle Belichtung. Die hatte mit der DVS-Sonne alles weiß gemacht.
+  - Grenzen setzt S7even.
+- **Prüfungen:** `check_brushify_valley.py` PASSED (Spieler auf Boden, nur DVS-Licht, Sonne mittags oben und nachts unten), `check_valley_basics.py` PASSED, `check_valley_resources.py` auf dem Archiv PASSED.
+- **Bildrate (Messwerkzeug `Tools/brush_bench.py`, 3 Orte, klares Wetter, 13 Uhr):**
+  - **1 Spieler: 73–109 fps (Mittel 85–91)** mit allen Effekten (Lumen mit Hardware-Raytracing, VSM, Volumenwolken, Volumen-Nebel).
+  - 2 Spieler (Koop-Play im Editor): 30–38 fps, weil die Welt zweimal gezeichnet wird.
+  - Ursachen der schlechten Werte vorher:
+    1. Play mit 2 Spielern.
+    2. Zwei Editoren gleichzeitig: 42 GB Speicherbedarf bei 31 GB RAM, Windows lagert aus. Der Ash-Editor wächst pro Play-Lauf um bis zu 7 GB.
+    3. Editor im Hintergrund wird gedrosselt.
+    4. 15.000 Brushify-Fichten und -Kiefern (90–109k Dreiecke) ohne Nanite. Jetzt mit Nanite (`Tools/enable_nanite_brushify.py`), am Aussehen ändert sich laut Nahbild nichts.
+  - **Mess-Fallen:** Konsolenwerte bleiben im Editor über Play-Läufe hinweg bestehen (eine Reihe war dadurch verfälscht, jetzt setzt `brush_bench.py` sie zurück). Wetter und Nebel brauchen nach dem Play-Start rund 25 s Überblendzeit.
+- **Atmosphäre:**
+  - Die Demo ist düster, weil sie keinen echten Himmel hat: nur eine Himmelskuppel mit HDR-Bild, Sonnenstärke 2 bei warmen 5.500 K, feste Belichtung, warmes Nebel-Gegenlicht.
+  - Übernommen: Nebelfarben, Streuung und Albedo der Demo (`Tools/tune_brushify_atmosphere.py`). Ferne Berge wirken dadurch klarer und bläulicher.
+  - Noch nicht wirksam: die Nebeldichte über `DVSFogScale` (Variable jetzt pro Karte einstellbar, Messwert bleibt aber 0,0375, Ursache offen) und eine dunklere Belichtung (−2,2 statt −1,5, kaum Wirkung; wird vermutlich vom Belichtungs-Ausgleich des Himmelstreibers überstimmt).
+- **Vorschläge Fluss, POIs, Tarnung:** `docs/analysis/2026-10-05-brushify-tal-vorschlaege.md`, Karte `docs/tests/bilder/brushify_tal_vorschlag.png`.

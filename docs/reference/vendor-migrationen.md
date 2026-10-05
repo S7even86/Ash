@@ -17,6 +17,7 @@ Werkzeuge: `Tools/lager_sort_pack.py <Pack>` → `Tools/lager_deps.py <Pack> <Un
 | 2026-10-04 | Watermills / Nature Environment (Leartes) | `Vendor/Watermills/` | Mühle, Ufer, Stromschnellen, Wasserfall, Steinbau, Niagara-Spritzer; ohne Demo-Karten/Sequenzen (436) | 1,2 GB | – (Niagara) | PASSED. Hersteller-Lücken: Vorschau-Mesh `Mesh_Teapot`, 2 Meshes aus nicht mitgeliefertem `WaterFX` |
 | 2026-10-04 | Ultimate Farming (CropCraft) | `Vendor/UltimateFarming/` | Feldfrüchte mit Wachstumsstufen, Einzelfrüchte, Kisten/Körbe, Imkerei, Feld-Spline; ohne Demo-Karten (730) | 3,3 GB | – (Niagara) | PASSED |
 | 2026-10-04 | Megascans: Aquatic (Quixel, Fab) | `Vendor/MS_Aquatic/` + `Vendor/MSPresets/{Foliage_Material,Decal_MasterMaterial,MSTextures}` | Seerosen (3 Arten), Sumpfgras (12), Krebsschere, Pfennigkraut-Atlanten; ohne Demo-Karte. Im Lager headless verschoben (`Tools/lager_move_aquatic.py`, 333 Verweise geprüft, 12 MIs ok), per robocopy nach Ash; Nanite an + Texturen 4K (`Tools/prep_aquatic.py`). Kein echtes hohes Schilf im Paket | 2,8 GB | ✅ |
+| 2026-10-05 | Brushify Fantasy-Demokarte als Tal-Quelle | `Vendor/Brushify/Maps/Fantasy/Fantasy.umap` (Dateikopie aus dem Lager; `MaterialOverrides/MI_Landscape` fehlt auch im Lager, Landschaft nutzt `MI_Landscape_2041`) → umgewandelt zu `/Game/Ash/World/Maps/L_AshValley` (World Partition), Foliage-Typen der Demo unter `Ash/World/Regions/Valley/*_FoliageType` | 76 MB | ✅ |
 
 ## Befunde
 
