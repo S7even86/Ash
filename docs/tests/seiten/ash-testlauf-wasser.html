@@ -323,7 +323,7 @@
     <div class="keys-body">
       <p><strong>Play:</strong> Play-Menü (drei Punkte neben ▶): <strong>Number of Players = 2</strong>, <strong>Net Mode → Play As Listen Server</strong>, dann ▶. Beim Schließen des Editors „Don't Save“.</p>
       <p><strong>Testbecken:</strong> Karte <strong>L_AshTests</strong> (Ash › Dev › Maps). Das Becken liegt westlich neben dem Testboden, mit Rampe und flacher Zone zum Waten. Lagerfeuer und Krüge findest du auf dem Testboden.</p>
-      <p><strong>Fluss und Teich:</strong> Karte <strong>L_AshValley</strong>. Der ganze Fluss ist schwimmbar. Der Teich ist nur 0,5 m tief, dort watet man.</p>
+      <p><strong>Fluss und Teich:</strong> nur noch auf der Archiv-Karte <strong>L_AshValley_Alt</strong> (Ash › Dev › Maps). Die neue Brushify-Karte hat noch kein Wasser. Der Teich ist nur 0,5 m tief, dort watet man.</p>
       <div class="keys-grid">
         <span><kbd>E</kbd> kurz: trinken</span>
         <span><kbd>E</kbd> halten (ab 0,5 s): Krug füllen</span>
@@ -337,6 +337,7 @@
         <li>Beim Trinken am Wasser gibt es noch keine Animation.</li>
         <li>Die Nässe wird noch nicht gespeichert (kommt mit dem Speicher-Paket), Regen macht noch nicht nass.</li>
         <li>Bei leerer Ausdauer sinkt man nicht, man verliert nur Luft.</li>
+        <li>Unter Wasser werden andere Geräusche noch nicht gedämpft. Der Fluss auf der Archiv-Karte hat noch die alte Schwimmlage.</li>
       </ul>
     </div>
   </details>
@@ -360,7 +361,7 @@ const GROUPS = [
    [
     "wa1",
     "Schwimmen beginnt",
-    "Ins Becken laufen: ab etwa 1,1 m Tiefe schwimmt die Figur."
+    "Ins Becken laufen: ab etwa 1,3 m Tiefe schwimmt die Figur."
    ],
    [
     "wa2",
@@ -370,7 +371,7 @@ const GROUPS = [
    [
     "wa3",
     "Tauchen kostet Luft",
-    "Untertauchen: der Luft-Balken sinkt (ca. 40 s bis leer). An der Oberfläche ist er schnell wieder voll."
+    "Untertauchen: der Luft-Balken sinkt (45 s bis leer). An der Oberfläche ist er schnell wieder voll."
    ],
    [
     "wa4",
@@ -379,8 +380,23 @@ const GROUPS = [
    ],
    [
     "wa5",
-    "Bild unter Wasser",
-    "Unter Wasser liegt ein Nebel über dem Bild. Sieht das gut aus?"
+    "Bild und Ton unter Wasser",
+    "Neu: Färbung, trübe Sicht, leichte Wellen, dunkler mit der Tiefe, dumpfer Ton. Passt es? Farbe und Sichtweite stellst du je Wasserfläche im Details-Fenster unter „Ash|Wasser“ ein."
+   ],
+   [
+    "wa35",
+    "Übergang an der Wasserlinie",
+    "Der Effekt schaltet hart um, sobald die Kamera unter den Spiegel kommt – in der Schulter-Sicht auch, wenn nur die Kamera eintaucht. Stört das?"
+   ],
+   [
+    "wa33",
+    "Sprung ins Wasser",
+    "Von der Kante oder Rampe hineinspringen: man taucht nur noch kurz ein (Kopf etwa 40 cm). Passt die Tiefe?"
+   ],
+   [
+    "wa34",
+    "Schwimmlage",
+    "Die Figur liegt 20 cm tiefer im Wasser als vorher. Passt die Höhe, oder noch tiefer oder höher?"
    ],
    [
     "wa6",

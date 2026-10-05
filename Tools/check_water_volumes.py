@@ -71,7 +71,7 @@ def unloaded_pp():
 
 # Unterwasser-Optik: im Tal hat jedes Paar ein PostProcessVolume <Label>_PP an derselben Stelle (Testbecken: ohne)
 pps = {a.get_actor_label(): a for a in acts if isinstance(a, unreal.PostProcessVolume) and a.get_actor_label().startswith("AshWater_")}
-if pps or "L_AshValley" in MAP:
+if pps:      # nur alte Gewässer haben noch _PP-Volumes (seit 05.10. hängt das Unterwasser-Bild an der Kamera)
     for pv in all_pvs:
         pp = pps.pop(pv.get_actor_label()[:-3] + "_PP", None)
         if pp is None:

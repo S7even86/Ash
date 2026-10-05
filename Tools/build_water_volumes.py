@@ -2,7 +2,7 @@
 (Ash_Fluss, Water-Plugin) Paare aus Physics Volume (Water Volume) und BP_AshWaterVolume (Fläche vom Objekttyp Water für Luft/Platscher/Trinken; sichtbar ist das Wasser von Mapbau).
 Abschnitt 20 m, Überlappung 3 m, Breite = sichtbare Wasserbreite (höchstens 20 m), Oberkante = Wasserspiegel (Spline-Z),
 Quader ums Gefälle geneigt. Liest die Spline nur – Fluss, Schilf und Teich bleiben unberührt.
-Je Paar zusätzlich ein PostProcessVolume <Label>_PP (Unterwasser-Optik nach ESRPG-Demo: PI_LocalFog_UnderWater).
+Das Unterwasser-Bild hängt seit 05.10. an der Kamera des Spielers (AC_AshWater); alte <Label>_PP-Volumes entfernt ein neuer Lauf.
 Ohne Strecke (ganzer Fluss) wird auch der Teich gesetzt: Paar AshWater_Teich über der Fläche Ash_Teich (bleibt unberührt).
 Mehrfach ausführbar: entfernt vorher alle Actors mit Label AshWater_Fluss_* (und AshWater_Teich*). Speichert die Karte.
 Mit Strecke werden nur deren Abschnitte ersetzt. Liegen alte Wasser-Actors in entladenen Zellen, bricht der Lauf ab (erst alles laden).
@@ -11,6 +11,8 @@ Aufruf: ue_remote.py "G:/Game/Tools/build_water_volumes.py [Karte] [von_m bis_m]
 import math
 import sys
 import unreal
+sys.path.insert(0, "G:/Game/Tools")
+import water_presets
 
 TAG = "ASH-WATERBUILD"
 DRY = "--dry" in sys.argv                                           # nur melden, was entfernt und gesetzt würde
@@ -70,11 +72,10 @@ if DRY:
 for a in old:
     eas.destroy_actor(a)
 water_cls = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume")
-UNDERWATER = unreal.load_asset("/Game/EasySurvivalRPG/Materials/PostProcess/PI_LocalFog_UnderWater")
 
 
 def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder):
-    """Physics Volume + Wasser-Blueprint + Unterwasser-PostProcess; mid = Mitte der Oberseite (Wasserspiegel)."""
+    """Physics Volume + Wasser-Blueprint; mid = Mitte der Oberseite (Wasserspiegel)."""
     up = unreal.MathLibrary.get_up_vector(rot)
     scale = unreal.Vector(size_x / 200, size_y / 200, depth / 200)
     pv = eas.spawn_actor_from_class(unreal.PhysicsVolume, mid - up * (SWIM_SINK + depth / 2), rot)
@@ -89,21 +90,13 @@ def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder):
     bo, be = bp.get_actor_bounds(False)                           # Größe der Fläche bei Maßstab 1, ohne Drehung
     bp.set_actor_scale3d(unreal.Vector(size_x / 2 / max(be.x, 1.0), size_y / 2 / max(be.y, 1.0), 1.0))
     bp.set_actor_rotation(rot, False)
-    bp.set_editor_property("WaterType", water_type)
+    water_presets.apply(bp, water_type)                         # Wassertyp + Unterwasser-Aussehen (Tools/water_presets.py)
     bp.set_editor_property("WaterQuality", quality)
     bp.set_editor_property("is_spatially_loaded", False)
     bp.set_actor_label(label)
     bp.set_folder_path(folder)
 
-    pp = eas.spawn_actor_from_class(unreal.PostProcessVolume, mid - up * (depth / 2), rot)
-    pp.set_actor_scale3d(scale)
-    st = pp.get_editor_property("settings")
-    st.set_editor_property("weighted_blendables", unreal.WeightedBlendables(array=[unreal.WeightedBlendable(weight=1.0, object=UNDERWATER)]))
-    pp.set_editor_property("settings", st)
-    pp.set_editor_property("is_spatially_loaded", False)          # immer geladen: ein neuer Lauf findet und entfernt es sicher
-    pp.set_actor_label(label + "_PP")
-    pp.set_folder_path(folder)
-    return pv, bp, pp
+    return pv, bp
 
 n = 0
 s = s0

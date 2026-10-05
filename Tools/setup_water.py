@@ -1,6 +1,7 @@
 """Wasser-Assets anlegen (Plan docs/superpowers/plans/2026-10-04-wasser.md): legt fehlende Blueprints unter /Game/Ash/Systems/Water an
 und hängt Bauteile an. Mehrfach ausführbar. Danach: MSYS_NO_PATHCONV=1 node Tools/add_water.mjs (Variablen, Funktionen),
 dann dieses Skript noch einmal (Standardwerte greifen erst, wenn die Variablen existieren).
+Vorher einmal Tools/setup_water_material.py (Unterwasser-Material).
 Aufruf: ue_remote.py G:/Game/Tools/setup_water.py --project Ash   (Editor offen, kein Play)"""
 import unreal
 
@@ -21,6 +22,10 @@ COMPONENTS = [
     # Kollision (Objekttyp Water, WaterTrace + Visibility = Block) setzt das Blueprint beim Spielstart (add_water.mjs).
     (f"{FOLDER}/BP_AshWaterVolume", unreal.BoxComponent, "WaterSurface"),
     (PLAYER, f"{FOLDER}/AC_AshWater", "AshWater"),
+    # Unterwasser (05.10.): Bild-Effekt und Ton hängen an der Figur; AC_AshWater schaltet sie beim steuernden Spieler,
+    # sobald dessen Kamera unter einer Wasserfläche ist
+    (PLAYER, unreal.PostProcessComponent, "AshUnderwaterPP"),
+    (PLAYER, unreal.AudioComponent, "AshUnderwaterSound"),
 ]
 # Bauteile, die es nicht mehr geben soll: (Blueprint, Name). WaterBox (04.10.): unnötig – „im Wasser“ erkennt AC_AshWater
 # über einen Strahl auf die Wasserfläche (Kanal WaterTrace), die Fläche allein trägt Luft/Platscher (ESRPG CheckSwimming).
@@ -39,8 +44,13 @@ DEFAULTS = {
                     # Schwimmen: 2 Ausdauer je Sekunde, schnell 6 (davon 5 der ESRPG-Sprintverbrauch); leer (<= 0,5) -> Luft sinkt wie beim Tauchen
                     "SwimStaminaPerSecond": 2.0, "FastSwimStaminaPerSecond": 6.0, "ExhaustedBelow": 0.5, "ExhaustedOxygenLoss": 100.0 / DIVE_AIR_SECONDS,
                     # Sprung ins Wasser: beim Eintauchen höchstens so schnell sinken (cm/s)
-                    "EntryMaxSinkSpeed": 150.0},
-    "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0},
+                    "EntryMaxSinkSpeed": 150.0,
+                    # Unterwasser-Bild (Werte gehen in MPC_AshUnderwater): Wellen-Verzerrung, Weichzeichner, stärkstes Abdunkeln
+                    "UnderwaterDistort": 0.004, "UnderwaterBlur": 1.0,
+                    "UnderwaterMaxDark": 0.8},
+    # Unterwasser-Aussehen: Farbe, Sichtweite (m), Abdunkeln je Meter Tauchtiefe – Vorgaben je Wassertyp in Tools/water_presets.py
+    "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0,
+                          "UnderwaterTint": unreal.LinearColor(0.30, 0.55, 0.45, 1.0), "UnderwaterVisibility": 12.0, "UnderwaterDarkPerMeter": 0.06},
 }
 
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
@@ -94,8 +104,27 @@ for h in sds.k2_gather_subobject_data_for_blueprint(bp):
         obj.set_editor_property("box_extent", unreal.Vector(750.0, 750.0, 32.0))   # 2 cm dicker als ESRPG-Flächen: wird von oben zuerst getroffen
         print(f"{TAG} WaterSurface: Ausdehnung {obj.get_editor_property('box_extent')}")
 
+# Vorlagen der Unterwasser-Bauteile an der Spielfigur: Effekt gilt überall (unbound), ist aber aus; Ton startet nicht von selbst
+bp = unreal.load_asset(PLAYER)
+for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+    obj = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+    nm = obj.get_name().replace("_GEN_VARIABLE", "") if obj else ""
+    if nm == "AshUnderwaterPP":
+        obj.set_editor_property("unbound", True)
+        obj.set_editor_property("enabled", False)
+        obj.set_editor_property("priority", 50.0)
+        stg = obj.get_editor_property("settings")
+        stg.set_editor_property("weighted_blendables", unreal.WeightedBlendables(array=[unreal.WeightedBlendable(weight=1.0, object=unreal.load_asset(f"{FOLDER}/M_AshUnderwater"))]))
+        obj.set_editor_property("settings", stg)
+    elif nm == "AshUnderwaterSound":
+        obj.set_editor_property("sound", unreal.load_asset("/Game/EasySurvivalRPG/Audio/Sounds/Ambience/Underwater/SC_Underwater_Loop"))
+        obj.set_editor_property("auto_activate", False)
+        obj.set_editor_property("component_tags", ["AshUnderwater"])   # AC_AshWater findet es darüber (die Figur hat mehrere Ton-Bauteile)
+        obj.set_editor_property("is_ui_sound", True)             # ohne Raumklang: immer gleich laut beim Spieler
+
 # Variablen, die je Instanz im Level einstellbar sein müssen (Details-Fenster, Werkzeuge)
-INSTANCE_EDITABLE = {"BP_AshWaterVolume": ["WaterType", "WaterQuality", "bDrinkable", "WaterTemperatureOverride"]}
+INSTANCE_EDITABLE = {"BP_AshWaterVolume": ["WaterType", "WaterQuality", "bDrinkable", "WaterTemperatureOverride",
+                                           "UnderwaterTint", "UnderwaterVisibility", "UnderwaterDarkPerMeter"]}
 for folder, name, parent in ASSETS:
     bp = unreal.load_asset(f"{folder}/{name}")
     for var in INSTANCE_EDITABLE.get(name, []):

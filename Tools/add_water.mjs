@@ -293,7 +293,15 @@ async function ensureFn(bp, name, params) {
     ["bExhaustedSwim", "bool"], ["bWasSwimming", "bool"], ["SavedOxygenRegeneration", "float"], ["SavedEnergyRestoration", "float"],
     ["SwimStaminaPerSecond", "float", { category: "Ash|Tuning" }], ["FastSwimStaminaPerSecond", "float", { category: "Ash|Tuning" }],
     ["ExhaustedBelow", "float", { category: "Ash|Tuning" }], ["ExhaustedOxygenLoss", "float", { category: "Ash|Tuning" }],
-    ["bWasSwimmingLocal", "bool"], ["bEnterWater", "bool"], ["EntryMaxSinkSpeed", "float", { category: "Ash|Tuning" }]]);
+    ["bWasSwimmingLocal", "bool"], ["bEnterWater", "bool"], ["EntryMaxSinkSpeed", "float", { category: "Ash|Tuning" }],
+    ["bCameraUnderwater", "bool"],
+    ["UnderwaterDistort", "float", { category: "Ash|Tuning" }], ["UnderwaterBlur", "float", { category: "Ash|Tuning" }],
+    ["UnderwaterMaxDark", "float", { category: "Ash|Tuning" }]]);
+  // Wasserfläche: Unterwasser-Aussehen je Instanz (Vorgaben je Wassertyp: Tools/water_presets.py)
+  await ensureVars(WATERVOL, [
+    ["UnderwaterTint", { refPath: "/Script/CoreUObject.LinearColor" }, { category: "Ash|Wasser" }],
+    ["UnderwaterVisibility", "float", { category: "Ash|Wasser" }], ["UnderwaterDarkPerMeter", "float", { category: "Ash|Wasser" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: WATERVOL }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER BP_AshWaterVolume Zwischenstand:", String(e).slice(0, 120)));
   await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 120)));
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const V = n => `(Variables|Default|Get${n})`;
@@ -441,6 +449,65 @@ async function ensureFn(bp, name, params) {
         (Class|MovementComponent|SetVelocity :self cm :Velocity (Math|Vector|MakeVector :X (.x v) :Y (.y v) :Z (* -1.0 ${T("EntryMaxSinkSpeed")})))))
     (:CastFailed)))`);
 
+  // ----- Unterwasser-Bild und Ton (05.10.): nur beim steuernden Spieler, nach der Kamera -----
+  const PP_C = "/Script/Engine.PostProcessComponent";
+  const AUDIO_C = "/Script/Engine.AudioComponent";
+  // die Figur hat mehrere Ton-Bauteile: das eigene trägt das Kennzeichen AshUnderwater (Tools/setup_water.py)
+  const UWSOUND = `(Utilities|Array|Get(acopy) (Actor|GetComponentsbyTag :self ${OWNER} :ComponentClass "${AUDIO_C}" :Tag "AshUnderwater") 0)`;
+  const WV = n => `(Class|BPAshWaterVolume|Get${n} :self Water)`;
+  const MPC = "/Game/Ash/Systems/Water/MPC_AshUnderwater.MPC_AshUnderwater";
+  const SETS = (n, x) => `(Rendering|Material|SetScalarParameterValue :Collection "${MPC}" :ParameterName "${n}" :ParameterValue ${x})`;
+  await writeFn(ACWATER, "UnderwaterOff", [], `(fn UnderwaterOff ()
+  (if ${V("CameraUnderwater")}
+    (Variables|Default|SetCameraUnderwater false)
+    (bind pp (Utilities|Casting|CastToPostProcessComponent :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "${PP_C}"))
+      (:then
+        (Class|PostProcessComponent|SetEnabled :self pp :bEnabled false)
+        ; Ton aus (An-/Ausschalten statt Blenden: die Blenden-Knoten sind für das Werkzeug nicht eindeutig)
+        (Components|Activation|SetActive :self ${UWSOUND} :bNewActive false :bReset false))
+      (:CastFailed))))`);
+
+  await writeFn(ACWATER, "UnderwaterOn", [["Water", { class: WATERVOL_C }], ["Depth", "float"]], `(fn UnderwaterOn (Water Depth)
+  ; Depth = cm, die die Kamera unter dem Spiegel von Water liegt. Werte der Wasserfläche in die Parameter-Sammlung
+  ; MPC_AshUnderwater (das Material M_AshUnderwater liest sie; jedes Spielfenster hat seine eigene Kopie), Effekt und Ton an.
+  (if (> Depth 0.0)
+    (Rendering|Material|SetVectorParameterValue :Collection "${MPC}" :ParameterName "Tint" :ParameterValue ${WV("UnderwaterTint")})
+    ${SETS("Visibility", `(* ${WV("UnderwaterVisibility")} 100.0)`)}
+    ${SETS("Dark", `(Math|Float|Clamp(Float) (* (/ Depth 100.0) ${WV("UnderwaterDarkPerMeter")}) 0.0 ${T("UnderwaterMaxDark")})`)}
+    ${SETS("Distort", T("UnderwaterDistort"))}
+    ${SETS("Blur", T("UnderwaterBlur"))}
+    (if (not ${V("CameraUnderwater")})
+      (Variables|Default|SetCameraUnderwater true)
+      (bind pp (Utilities|Casting|CastToPostProcessComponent :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "${PP_C}"))
+        (:then
+          (Class|PostProcessComponent|SetEnabled :self pp :bEnabled true)
+          (Components|Activation|SetActive :self ${UWSOUND} :bNewActive true :bReset true))
+        (:CastFailed)))
+    (else
+      (CallFunction|UnderwaterOff))))`);
+
+  await writeFn(ACWATER, "ClientLook", [], `(fn ClientLook ()
+  ; jedes Bild, nur beim steuernden Spieler: Strahl auf dem Kanal WaterTrace von 30 m über der Kamera bis zur Kamera.
+  ; Trifft er eine Wasserfläche, liegt die Kamera darunter (die Fläche ist SurfaceTopOffset cm dick nach oben).
+  (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (if (Pawn|IsLocallyControlled :self pawn)
+        (bind cam (Camera|GetCameraLocation :self (Game|GetPlayerCameraManager :PlayerIndex 0)))
+        (bind (hit found) (Collision|LineTraceByChannel
+          :Start (+ cam (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 3000.0))
+          :End cam
+          :TraceChannel "TraceTypeQuery3"))
+        (if found
+          (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+          (bind w (Utilities|Casting|CastToBP_AshWaterVolume :Object actor)
+            (:then
+              (CallFunction|UnderwaterOn :Water w :Depth (- (- (.z hloc) ${T("SurfaceTopOffset")}) (.z cam))))
+            (:CastFailed
+              (CallFunction|UnderwaterOff)))
+          (else
+            (CallFunction|UnderwaterOff)))))
+    (:CastFailed)))`);
+
   {
     const graph = { refPath: `${ACWATER}:EventGraph` };
     for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
@@ -449,7 +516,8 @@ async function ensureFn(bp, name, params) {
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))
 
 (event EventTick (DeltaSeconds)
-  (CallFunction|EntryBrake))` });
+  (CallFunction|EntryBrake)
+  (CallFunction|ClientLook))` });
   }
   await compile(ACWATER);
 }

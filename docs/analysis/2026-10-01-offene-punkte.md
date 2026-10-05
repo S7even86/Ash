@@ -101,6 +101,8 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **Angeln zurückgestellt** (Vorgabe S7even 04.10.): erst ein Spike auf dem Testbecken (Schwimmer ist ein Projektil mit eigener Wasser-Erkennung, siehe `docs/reference/esrpg-intern.md` „Angeln“), dann 2 Plätze am Fluss + 2 am Teich.
 - **Nässe speichern** → Paket 8 (Speichern). **Regen macht nass** → Wetter Schritt 4.
 - **Teich ist nur 0,5 m tief** (Waten). Soll man dort schwimmen, muss Mapbau die Mulde tiefer graben, danach `Tools/build_water_volumes.py` neu.
+- **Nachbesserung 05.10. (Wünsche S7even):** Unterwasser-Bild an der Kamera (Material `M_AshUnderwater` + Sammlung `MPC_AshUnderwater` unter `Ash/Systems/Water`, Ton `SC_Underwater_Loop`), Farbe/Sichtweite/Abdunkeln je Wasserfläche (`UnderwaterTint`, `UnderwaterVisibility`, `UnderwaterDarkPerMeter`; Vorgaben je Wassertyp in `Tools/water_presets.py`), Sprung ins Wasser bremst auf 1,5 m/s (`EntryMaxSinkSpeed`), Schwimmlage 20 cm tiefer (`SWIM_SINK` in den Bau-Werkzeugen), 45 s Luft. Das Unterwasser-Material des Water-Plugins wurde geprüft und verworfen (läuft ohne Plugin-Gewässer nicht brauchbar).
+- **Unterwasser offen:** weicher Übergang an der Wasserlinie, Dämpfen der übrigen Geräusche, Lichtmuster (Kaustik). `L_AshValley_Alt` hat noch alte Schwimmlage und alte Nebel-Volumes.
 - **Fehlt noch:** Trink-Animation am Wasser, eigenes Nässe-Symbol, Regenfass, eigenes Angel-Modell, Sinken bei leerer Ausdauer (jetzt nur Luftverlust).
 - **Ändert Mapbau Fluss oder Teich:** `Tools/build_water_volumes.py` + `Tools/check_water_volumes.py` neu ausführen. Nach `Tools/add_paket6.mjs` immer `Tools/add_water.mjs`.
 

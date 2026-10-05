@@ -7,6 +7,7 @@
 #   krug     – E halten füllt genau einen leeren Krug; Trinken aus dem Wasserkrug gibt den leeren Krug zurück
 #   naesse   – Waten macht bis 50 % nass, Schwimmen 100 %, danach trocknet es (100 % in 6 min; am Feuer in 1 min)
 #   kaelte   – im 3-Grad-Wasser fällt die Körpertemperatur schneller und tiefer als an der Luft; nass = Kleidung wärmt halb
+#   unterwasser – Kamera unter Wasser: Bild-Effekt und Ton an, Farbe/Sichtweite von der Wasserfläche, je Fenster getrennt
 #   sprung – Sprung aus 4 m: Kopf taucht höchstens 80 cm ein
 #   tod – tote Figur verliert die Nässe (Tod über ESRPG ChangeHealth; Wiedereinstieg ist Handtest)
 #   ausdauer – Schwimmen kostet 2 Ausdauer je Sekunde ohne Erholung; bei leerer Ausdauer geht auch an der Oberfläche Luft
@@ -170,6 +171,90 @@ def sprung_eval():
         err(f"Sprung: Kopf taucht {-sp['min']:.0f} cm tief ein, erwartet höchstens 80 cm")
     if sp["min"] > -5.0:
         err(f"Sprung: Kopf taucht gar nicht unter ({sp['min']:+.0f} cm) – zu hart gebremst")
+
+
+# ---------------------------------------------------------------- Unterwasser-Bild und Ton (Testbecken)
+def uw_state(ch):
+    """(Kamera unter Wasser?, Bild-Effekt an?, Ton läuft?, Farbe im Material, Sichtweite im Material)"""
+    wc = wcomp(ch)
+    pp, snd = part(ch, "AshUnderwaterPP"), part(ch, "AshUnderwaterSound")
+    mpc = unreal.load_asset("/Game/Ash/Systems/Water/MPC_AshUnderwater")
+    tint = unreal.MaterialLibrary.get_vector_parameter_value(ch.get_world(), mpc, "Tint")
+    vis = unreal.MaterialLibrary.get_scalar_parameter_value(ch.get_world(), mpc, "Visibility")
+    return (wc.get_editor_property("bCameraUnderwater"), bool(pp and pp.get_editor_property("enabled")), bool(snd and snd.is_playing()),
+            (round(tint.r, 2), round(tint.g, 2), round(tint.b, 2)), vis)
+
+
+def mate_server():
+    others = [p for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Character)
+              if p != host() and isinstance(p.get_controller(), unreal.PlayerController)]
+    if not others:
+        raise RuntimeError("kein Mitspieler")
+    return others[0]
+
+
+def mate_local():
+    return unreal.GameplayStatics.get_player_controller(worlds()[1], 0).get_controlled_pawn()
+
+
+def uw_start():
+    to_slab(host())
+
+
+def uw_dry():
+    s0 = uw_state(host())
+    print(f"{TAG} an Land (unter Wasser, Bild, Ton, Farbe, Sichtweite): {s0}")
+    if s0[0] or s0[1] or s0[2]:
+        err(f"an Land ist der Unterwasser-Effekt an: {s0}")
+    water_actor().set_editor_property("UnderwaterTint", unreal.LinearColor(0.9, 0.1, 0.1, 1.0))     # je Wasserfläche einstellbar
+    water_actor().set_editor_property("UnderwaterVisibility", 7.0)
+    st["hold"] = (st["t"] + 4.0, -180.0)
+    put(host(), 0.0, -180.0)
+
+
+def uw_wet():
+    s1 = uw_state(host())
+    m1 = uw_state(mate_local())
+    print(f"{TAG} Host 1,8 m getaucht: {s1}; Mitspieler an Land in seinem Fenster: {m1}")
+    if not (s1[0] and s1[1] and s1[2]):
+        err(f"getaucht fehlt der Unterwasser-Effekt (unter Wasser, Bild, Ton): {s1[:3]}")
+    if s1[3] != (0.9, 0.1, 0.1) or s1[4] is None or abs(s1[4] - 700.0) > 1.0:
+        err(f"Farbe/Sichtweite der Wasserfläche kommen nicht im Material an: {s1[3]}, {s1[4]} (erwartet (0.9, 0.1, 0.1), 700)")
+    if m1[0] or m1[1]:
+        err(f"Mitspieler an Land sieht den Effekt des Hosts: {m1}")
+    # jetzt taucht der Mitspieler, der Host steht an Land
+    st["hold"] = None
+    to_slab(host())
+    c = basin_center()
+    st["hold_abs"] = None
+    st["m"]["mate_hold"] = st["t"] + 4.0
+
+
+def uw_mate_run():
+    until = st["m"].get("mate_hold")
+    if until and st["t"] < until:
+        c = basin_center()
+        mate_server().set_actor_location(unreal.Vector(c.x, c.y, c.z - 180.0), False, True)
+
+
+def uw_mate():
+    s2 = uw_state(host())
+    m2 = uw_state(mate_local())
+    print(f"{TAG} Mitspieler getaucht (sein Fenster): {m2}; Host an Land: {s2}")
+    if not (m2[0] and m2[1] and m2[2]):
+        err(f"Mitspieler getaucht: Effekt fehlt in seinem Fenster {m2[:3]}")
+    if s2[0] or s2[1] or s2[2]:
+        err(f"Host an Land hat den Effekt noch: {s2[:3]}")
+    st["m"]["mate_hold"] = None
+    c = basin_center()
+    mate_server().set_actor_location(unreal.Vector(c.x + 2500.0, c.y + 300.0, c.z + 150.0), False, True)
+
+
+def uw_end():
+    m3 = uw_state(mate_local())
+    print(f"{TAG} Mitspieler wieder an Land: {m3}")
+    if m3[0] or m3[1] or m3[2]:
+        err(f"Mitspieler an Land hat den Effekt noch: {m3[:3]}")
 
 
 def becken_heads():
@@ -945,6 +1030,7 @@ PARTS = {
     "tal_ufer": [(14.0, tal_goto), (22.0, ufer_begin(0)), (38.0, ufer_begin(1)), (54.0, ufer_begin(2)), (70.0, ufer_eval), (71.0, None)],
     "tal_koop": [(14.0, tal_goto), (22.0, koop_put), (28.0, koop_eval), (29.0, None)],
     "diag": [(12.0, becken_start), (15.0, diag), (16.0, diag_down), (17.0, diag), (18.0, diag), (19.0, diag_down), (20.0, diag), (21.0, diag), (22.0, None)],
+    "unterwasser": [(12.0, uw_start), (14.0, uw_dry), (17.0, uw_wet), (20.0, uw_mate), (23.0, uw_end), (24.0, None)],
     "sprung": [(12.0, sprung_start), (15.0, sprung_drop), (19.5, sprung_eval), (20.0, None)],
     "becken": [(12.0, becken_start), (15.0, becken_swim), (16.0, becken_dive), (22.0, becken_o2), (23.0, becken_heads), (25.0, becken_up), (26.0, becken_out), (29.0, becken_land), (30.0, None)],
 }
@@ -995,6 +1081,7 @@ def tick(dt):
             ufer_run()
             sprung_run()
             heads_run()
+            uw_mate_run()
         except Exception as e:
             err(f"Ausnahme im Lauf: {e}")
             st["m"]["naht"] = st["m"]["ufer"] = None

@@ -3,6 +3,7 @@ Wasser-Volume 12 x 12 x 4 m (Oberkante 3 m über dem Boden) + ESRPG-Wasserfläch
 + Marker in der Mitte des tiefen Teils. Sucht selbst eine freie Stelle auf dem Testboden (mind. 8 m zu allen anderen Objekten).
 Mehrfach ausführbar (ersetzt alle AshWater_Test*-Actors, behält die einmal gewählte Stelle). Speichert die Karte.
 Aufruf: ue_remote.py G:/Game/Tools/setup_water_test.py --project Ash   (Editor offen, kein Play, L_AshTests geladen)"""
+import sys
 import unreal
 
 TAG = "ASH-WATERTEST"
@@ -114,7 +115,9 @@ plane = spawn("AshWater_Test", water_bp, unreal.Vector(cx, cy, surface))
 po, pe = plane.get_actor_bounds(False)
 if pe.x > 1.0 and pe.y > 1.0:
     plane.set_actor_scale3d(unreal.Vector(SIZE * M / 2 / pe.x, SIZE * M / 2 / pe.y, 1.0))
-plane.set_editor_property("WaterType", "Teich")
+sys.path.insert(0, "G:/Game/Tools")
+import water_presets
+water_presets.apply(plane, "Teich")                    # Wassertyp + Unterwasser-Aussehen
 plane.set_editor_property("WaterQuality", "Sauber")
 look = spawn("AshWater_Test_Optik", unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Misc/WaterSurfaceSystem/BP_WaterPlane"), unreal.Vector(cx, cy, surface))
 lo, le = look.get_actor_bounds(False)
