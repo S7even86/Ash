@@ -619,7 +619,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"LootChance": 1,
 				"MinAmount": 10,
@@ -757,7 +757,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"LootChance": 1,
 				"MinAmount": 4,
@@ -1773,7 +1773,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"LootChance": 1,
 				"MinAmount": 100,
@@ -5220,6 +5220,54 @@
 				"LootChance": 1,
 				"MinAmount": 2,
 				"MaxAmount": 2,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Waterskin"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_ClayJug"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_ClayJug_Raw"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
 				"MinCharges": -1,
 				"MaxCharges": -1,
 				"MinDurability": -1,

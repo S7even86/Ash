@@ -756,7 +756,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 10,
 				"Charges": -1,
@@ -862,7 +862,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_PalmLeaf"
+					"RowName": "Ash_Straw"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -946,7 +946,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 10,
 				"Charges": -1,
@@ -957,7 +957,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_PalmLeaf"
+					"RowName": "Ash_Straw"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -1176,7 +1176,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -1844,7 +1844,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_PalmLeaf"
+					"RowName": "Ash_Straw"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -1882,7 +1882,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_PalmLeaf"
+					"RowName": "Ash_Straw"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -3073,7 +3073,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -4256,7 +4256,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -4413,7 +4413,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -5103,7 +5103,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -5156,7 +5156,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -5209,7 +5209,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -5262,7 +5262,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 10,
 				"Charges": -1,
@@ -5326,7 +5326,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 25,
 				"Charges": -1,
@@ -5525,7 +5525,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 3,
 				"Charges": -1,
@@ -5637,7 +5637,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 25,
 				"Charges": -1,
@@ -5701,7 +5701,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 35,
 				"Charges": -1,
@@ -5776,7 +5776,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 15,
 				"Charges": -1,
@@ -5840,7 +5840,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 15,
 				"Charges": -1,
@@ -5915,7 +5915,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -5968,7 +5968,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 3,
 				"Charges": -1,
@@ -6074,7 +6074,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 7,
 				"Charges": -1,
@@ -6138,7 +6138,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 7,
 				"Charges": -1,
@@ -6266,7 +6266,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -6319,7 +6319,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -6383,7 +6383,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -6447,7 +6447,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 15,
 				"Charges": -1,
@@ -6564,7 +6564,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 10,
 				"Charges": -1,
@@ -6628,7 +6628,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 10,
 				"Charges": -1,
@@ -6714,7 +6714,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 3,
 				"Charges": -1,
@@ -6767,7 +6767,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -6851,7 +6851,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -7744,7 +7744,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -7843,7 +7843,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -8112,7 +8112,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -8196,7 +8196,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 3,
 				"Charges": -1,
@@ -8280,7 +8280,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -8426,7 +8426,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Quest_Bones"
+					"RowName": "Ash_Bone"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -8437,7 +8437,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -8510,7 +8510,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Quest_Bones"
+					"RowName": "Ash_Bone"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -8583,7 +8583,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -8661,7 +8661,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -8919,7 +8919,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -9003,7 +9003,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -9102,7 +9102,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 14,
 				"Charges": -1,
@@ -9346,7 +9346,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -9445,7 +9445,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -9533,7 +9533,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -9682,7 +9682,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -9755,7 +9755,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -9828,7 +9828,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 16,
 				"Charges": -1,
@@ -9901,7 +9901,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 16,
 				"Charges": -1,
@@ -9974,7 +9974,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 16,
 				"Charges": -1,
@@ -10047,7 +10047,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 16,
 				"Charges": -1,
@@ -10120,7 +10120,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -10193,7 +10193,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -10266,7 +10266,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -10339,7 +10339,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -10412,7 +10412,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -10485,7 +10485,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -10558,7 +10558,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -10631,7 +10631,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -10828,7 +10828,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -10901,7 +10901,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -11047,7 +11047,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -11171,7 +11171,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -11233,7 +11233,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -11295,7 +11295,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -11357,7 +11357,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -11419,7 +11419,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 10,
 				"Charges": -1,
@@ -11481,7 +11481,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 10,
 				"Charges": -1,
@@ -11543,7 +11543,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -11930,7 +11930,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 16,
 				"Charges": -1,
@@ -12109,7 +12109,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -12171,7 +12171,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 30,
 				"Charges": -1,
@@ -12246,7 +12246,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 42,
 				"Charges": -1,
@@ -12321,7 +12321,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -12402,7 +12402,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 24,
 				"Charges": -1,
@@ -12483,7 +12483,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 32,
 				"Charges": -1,
@@ -12637,7 +12637,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -12716,7 +12716,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -12772,7 +12772,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -13022,7 +13022,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -13117,7 +13117,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -13243,7 +13243,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_PalmLeaf"
+					"RowName": "Ash_Straw"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -13411,7 +13411,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 9,
 				"Charges": -1,
@@ -13422,7 +13422,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_PalmLeaf"
+					"RowName": "Ash_Straw"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -13495,7 +13495,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -14017,7 +14017,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 9,
 				"Charges": -1,
@@ -14163,7 +14163,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -14582,7 +14582,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -14661,7 +14661,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -14751,7 +14751,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -14830,7 +14830,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -15618,13 +15618,13 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_Fiber"
 				},
-				"Amount": 4,
+				"Amount": 3,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
 			}
 		],
-		"RequiredTime": 3,
+		"RequiredTime": 2,
 		"Experience": 0,
 		"Tags":
 		{
@@ -16339,7 +16339,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -16423,7 +16423,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -16507,7 +16507,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -16591,7 +16591,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -16675,7 +16675,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -16759,7 +16759,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -17526,7 +17526,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Quest_Bones"
+					"RowName": "Ash_Bone"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -17537,7 +17537,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -17610,7 +17610,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Quest_Bones"
+					"RowName": "Ash_Bone"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -17621,7 +17621,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -17694,7 +17694,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Quest_Bones"
+					"RowName": "Ash_Bone"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -17767,7 +17767,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Quest_Bones"
+					"RowName": "Ash_Bone"
 				},
 				"Amount": 10,
 				"Charges": -1,
@@ -17840,7 +17840,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -17922,7 +17922,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 24,
 				"Charges": -1,
@@ -18015,7 +18015,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -18114,7 +18114,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 24,
 				"Charges": -1,
@@ -18414,7 +18414,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -18478,7 +18478,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -19467,7 +19467,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -19551,7 +19551,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -19635,7 +19635,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -19719,7 +19719,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -19803,7 +19803,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 5,
 				"Charges": -1,
@@ -19887,7 +19887,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -19971,7 +19971,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 6,
 				"Charges": -1,
@@ -20055,7 +20055,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 8,
 				"Charges": -1,
@@ -20117,7 +20117,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 12,
 				"Charges": -1,
@@ -20201,7 +20201,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 16,
 				"Charges": -1,
@@ -20285,7 +20285,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 18,
 				"Charges": -1,
@@ -20369,7 +20369,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 24,
 				"Charges": -1,
@@ -20453,7 +20453,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 38,
 				"Charges": -1,
@@ -20517,7 +20517,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 50,
 				"Charges": -1,
@@ -20581,7 +20581,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -20645,7 +20645,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Cloth"
+					"RowName": "Ash_Linen"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -20682,6 +20682,253 @@
 				},
 				{
 					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Straw",
+		"ID": "Ash_Recipe_Straw",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Straw.Desc\", \"Gebündelte trockene Halme. Deckt Dächer und brennt gut.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PalmLeaf.T_Icon_PalmLeaf'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Straw"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 2,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel.Foliage"
+				},
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Waterskin",
+		"ID": "Ash_Recipe_Waterskin",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Waterskin.Desc\", \"Lederschlauch für Wasser. Fasst 3 Schlucke und verliert langsam Wasser.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hotbar_Water.T_Icon_Hotbar_Water'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Waterskin"
+				},
+				"Amount": 1,
+				"Charges": 0,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Leather"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Sinew"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable.Rechargeable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ClayJugRaw",
+		"ID": "Ash_Recipe_ClayJugRaw",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ClayJugRaw.Desc\", \"Aus Lehm geformt. Wird am Lagerfeuer oder im Ofen gebrannt.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Clay.T_Icon_Clay'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_ClayJug_Raw"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Clay"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ClayJug",
+		"ID": "Ash_Recipe_ClayJug",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ClayJug.Desc\", \"Gebrannter Krug aus Lehm. Fasst 5 Schlucke.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pot_001.T_Icon_Pot_001'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_ClayJug"
+				},
+				"Amount": 1,
+				"Charges": 0,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_ClayJug_Raw"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable.Rechargeable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
 				}
 			]
 		}
