@@ -1,0 +1,30 @@
+row,drop,usable,src_usable,rot,offset,scale,note
+Ash_Knife,/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh,Tool_SharpStone,0 0 0,0 0 0,1,Messer 46 cm Pivot Mitte – Griff im Handtest prüfen
+Ash_Knife_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh,Tool_SharpStone,0 0 0,0 0 0,1,wie Ash_Knife
+Ash_Knife_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh,Tool_SharpStone,0 0 0,0 0 0,1,wie Ash_Knife
+Tool_StoneHatchet,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,Tool_StoneHatchet,0 0 90,0 0 0,1,Blatt auf Y statt X – Drehung im Handtest prüfen
+Tool_StoneHatchet_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,Tool_StoneHatchet,0 0 90,0 0 0,1,wie Tool_StoneHatchet
+Tool_StoneHatchet_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,Tool_StoneHatchet,0 0 90,0 0 0,1,wie Tool_StoneHatchet
+Tool_StonePickaxe,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,Kopf auf Y statt X – Drehung im Handtest prüfen
+Tool_StonePickaxe_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,wie Tool_StonePickaxe
+Tool_StonePickaxe_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,wie Tool_StonePickaxe
+Tool_StoneShovel,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,136 cm Pivot Mitte (ESRPG 175 cm) – Griffpunkt im Handtest prüfen
+Tool_StoneShovel_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,wie Tool_StoneShovel
+Tool_StoneShovel_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,wie Tool_StoneShovel
+Tool_Mallet,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,57 cm wie ESRPG
+Tool_Mallet_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,wie Tool_Mallet
+Tool_Mallet_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,wie Tool_Mallet
+Tool_MetalHatchet,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,Stufe 3 vorbereitet – Drehung wie Steinbeil angenommen
+Tool_MetalHatchet_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,wie Tool_MetalHatchet
+Tool_MetalHatchet_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,wie Tool_MetalHatchet
+Tool_MetalPickaxe,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,Stufe 3 vorbereitet – Drehung wie Steinhacke angenommen
+Tool_MetalPickaxe_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,wie Tool_MetalPickaxe
+Tool_MetalPickaxe_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,wie Tool_MetalPickaxe
+Tool_Shovel,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,Stufe 3 vorbereitet
+Tool_Shovel_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,wie Tool_Shovel
+Tool_Shovel_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,wie Tool_Shovel
+Weapon_Torch,/Game/Vendor/FantasyBundle/Meshes/SM_Torch01,/Game/Vendor/FantasyBundle/Meshes/SM_Torch01,Weapon_Torch,0 0 0,0 0 0,1,Fackelkopf: Flamme/Licht sitzen im BP bei 0/0/0 – im Play prüfen (sonst Kindklasse BP_AshTorch)
+Component_IronOre,/Game/Vendor/ArtisanToolsPack/Meshes/IronOre_Mesh,,,,,,nur am Boden
+Ash_Ore_Copper,/Game/Vendor/ArtisanToolsPack/Meshes/CopperOre_Mesh,,,,,,nur am Boden
+Component_IronIngot,/Game/Vendor/ArtisanToolsPack/Meshes/IronIngot_Mesh,,,,,,nur am Boden
+Component_Stone,/Game/Vendor/ArtisanToolsPack/Meshes/StoneOre_Mesh,,,,,,nur am Boden (Steinbrocken)

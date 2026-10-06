@@ -1752,8 +1752,8 @@
 			{
 				"X": -0,
 				"Y": 0,
-				"Z": -0.99999994039535522,
-				"W": 1.7881393432617188e-07
+				"Z": -1,
+				"W": 0
 			},
 			"Translation":
 			{
@@ -2075,6 +2075,756 @@
 		"EquipmentStance": "Detonator",
 		"SocketName": "hand_r_detonator",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_C5_Detonator_001.SM_C5_Detonator_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Stone",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Stone",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Stone",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StoneHatchet",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StoneHatchet_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StoneHatchet_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StonePickaxe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StonePickaxe_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StonePickaxe_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StoneShovel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StoneShovel_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_StoneShovel_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_Mallet",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_Mallet_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_Mallet_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_MetalHatchet",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_MetalHatchet_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_MetalHatchet_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_MetalPickaxe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_MetalPickaxe_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_MetalPickaxe_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_Shovel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_Shovel_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_Shovel_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Weapon_Torch",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Torch/BP_UsableItem_Torch.BP_UsableItem_Torch_C'",
+		"EquipmentStance": "Torch",
+		"SocketName": "hand_r_torch",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch01.SM_Torch01'",
 		"SkeletalMesh": "None",
 		"RelativeTransform":
 		{

@@ -74,6 +74,8 @@ BLOCKS = [
          "cf7–cf11."),
         ("a4", "du", "Lauf A · Crafting Gruppe 4: Wasserbehälter am Testbecken, Brunnen, Lagerfeuer",
          "cf12–cf21 (cf21 Leck nach 40 Minuten ist freiwillig). Gruppe 4 ersetzt die alten Wasser-Punkte wa10 und wa12. Am besten zusammen mit Lauf B."),
+        ("a6", "du", "Handtest Modelle Block A (Asset-Leiter)",
+         "Seit 07.10. 00:11 zeigen Steinbeil, Steinhacke, Steinschaufel, Holzhammer, Messer, Eisenbeil, Eisenhacke, Eisenschaufel und die Fackel die neuen Modelle (Artisan Tools, Fantasy Bundle); Erz, Barren und Stein liegen als Artisan-Brocken am Boden. Prüfen: Griff und Drehung in der Hand (Beil und Hacke sind um 90° gedreht, Schaufel hat einen anderen Griffpunkt), Flamme und Licht an der Fackel, Baum fällen, Stein hauen, graben geht weiter. Korrekturen trägt Claude in Tools/ash_tables/ash_meshes.csv ein (Drehung/Versatz je Werkzeug)."),
         ("a5", "du", "Push freigeben",
          "Deine Entscheidung vom 06.10.: erst pushen, wenn der Crafting-Handtest durch ist. Dann sag „push“. Claude fetcht vorher, nimmt nur eigene Dateien mit (16 lokale Commits, ohne fremde nicht committete Dateien)."),
         ("w1", "du", "Lauf B · Wasser, erneut testen (wurde korrigiert)",

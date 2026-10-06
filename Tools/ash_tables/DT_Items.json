@@ -398,7 +398,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_StoneItem_001.SM_StoneItem_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneOre_Mesh.StoneOre_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -762,7 +762,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Ore_Iron_001.SM_Ore_Iron_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronOre_Mesh.IronOre_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -853,7 +853,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Ingot_Iron_001.SM_Ingot_Iron_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronIngot_Mesh.IronIngot_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -4485,11 +4485,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_001.SM_Hatchet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_001.SM_Hatchet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -4548,6 +4548,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StoneHatchet"
 			}
 		},
 		"ItemTags":
@@ -4655,11 +4660,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_001.SM_Pickaxe_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_001.SM_Pickaxe_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -4718,6 +4723,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StonePickaxe"
 			}
 		},
 		"ItemTags":
@@ -4825,11 +4835,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_002.SM_Hatchet_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_002.SM_Hatchet_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -4888,6 +4898,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_MetalHatchet"
 			}
 		},
 		"ItemTags":
@@ -4995,11 +5010,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_002.SM_Pickaxe_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_002.SM_Pickaxe_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -5058,6 +5073,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_MetalPickaxe"
 			}
 		},
 		"ItemTags":
@@ -5165,11 +5185,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Mallet_001.SM_Mallet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Mallet_001.SM_Mallet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -5224,6 +5244,11 @@
 		},
 		"Handles":
 		{
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_Mallet"
+			}
 		},
 		"ItemTags":
 		{
@@ -5324,11 +5349,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_001.SM_Shovel_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_001.SM_Shovel_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -5383,6 +5408,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Shovel_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_Shovel"
 			}
 		},
 		"ItemTags":
@@ -13730,11 +13760,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_003.SM_Shovel_003'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_003.SM_Shovel_003'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -13789,6 +13819,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Shovel_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StoneShovel"
 			}
 		},
 		"ItemTags":
@@ -18112,7 +18147,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Torch/SM_Torch_001.SM_Torch_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch01.SM_Torch01'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch01.SM_Torch01'"
 			}
 		},
 		"SkeletalMeshes":
@@ -18170,7 +18209,7 @@
 			"Usable":
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
-				"RowName": "Weapon_Torch"
+				"RowName": "Ash_U_Weapon_Torch"
 			},
 			"Ability":
 			{
@@ -29689,7 +29728,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Ore_Iron_001.SM_Ore_Iron_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/CopperOre_Mesh.CopperOre_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -30799,11 +30838,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -30862,6 +30901,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_SharpStone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Ash_Knife"
 			}
 		},
 		"ItemTags":
@@ -34001,11 +34045,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_001.SM_Hatchet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_001.SM_Hatchet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -34064,6 +34108,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StoneHatchet_Gut"
 			}
 		},
 		"ItemTags":
@@ -34171,11 +34220,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_001.SM_Hatchet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_001.SM_Hatchet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh.StoneAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -34234,6 +34283,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StoneHatchet_Meister"
 			}
 		},
 		"ItemTags":
@@ -34341,11 +34395,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_001.SM_Pickaxe_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_001.SM_Pickaxe_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -34404,6 +34458,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StonePickaxe_Gut"
 			}
 		},
 		"ItemTags":
@@ -34511,11 +34570,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_001.SM_Pickaxe_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_001.SM_Pickaxe_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh.StonePickaxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -34574,6 +34633,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StonePickaxe_Meister"
 			}
 		},
 		"ItemTags":
@@ -34681,11 +34745,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_003.SM_Shovel_003'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_003.SM_Shovel_003'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -34740,6 +34804,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Shovel_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StoneShovel_Gut"
 			}
 		},
 		"ItemTags":
@@ -34818,11 +34887,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_003.SM_Shovel_003'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_003.SM_Shovel_003'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh.StoneShovel_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -34877,6 +34946,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Shovel_Stone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_StoneShovel_Meister"
 			}
 		},
 		"ItemTags":
@@ -34955,11 +35029,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Mallet_001.SM_Mallet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Mallet_001.SM_Mallet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -35014,6 +35088,11 @@
 		},
 		"Handles":
 		{
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_Mallet_Gut"
+			}
 		},
 		"ItemTags":
 		{
@@ -35114,11 +35193,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Mallet_001.SM_Mallet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Mallet_001.SM_Mallet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh.WoodenMallet_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -35173,6 +35252,11 @@
 		},
 		"Handles":
 		{
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_Mallet_Meister"
+			}
 		},
 		"ItemTags":
 		{
@@ -35273,11 +35357,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -35336,6 +35420,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_SharpStone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Ash_Knife_Gut"
 			}
 		},
 		"ItemTags":
@@ -35449,11 +35538,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh.StoneCarvingKnife_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -35512,6 +35601,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_SharpStone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Ash_Knife_Meister"
 			}
 		},
 		"ItemTags":
@@ -39325,11 +39419,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_002.SM_Hatchet_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_002.SM_Hatchet_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -39388,6 +39482,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_MetalHatchet_Gut"
 			}
 		},
 		"ItemTags":
@@ -39495,11 +39594,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_002.SM_Hatchet_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hatchet_002.SM_Hatchet_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh.IronAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -39558,6 +39657,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_MetalHatchet_Meister"
 			}
 		},
 		"ItemTags":
@@ -39665,11 +39769,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_002.SM_Pickaxe_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_002.SM_Pickaxe_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -39728,6 +39832,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_MetalPickaxe_Gut"
 			}
 		},
 		"ItemTags":
@@ -39835,11 +39944,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_002.SM_Pickaxe_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Pickaxe_002.SM_Pickaxe_002'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh.IronPickAxe_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -39898,6 +40007,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Tool_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_MetalPickaxe_Meister"
 			}
 		},
 		"ItemTags":
@@ -40005,11 +40119,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_001.SM_Shovel_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_001.SM_Shovel_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -40064,6 +40178,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Shovel_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_Shovel_Gut"
 			}
 		},
 		"ItemTags":
@@ -40142,11 +40261,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_001.SM_Shovel_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Shovel_001.SM_Shovel_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh.IronShovel_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -40201,6 +40320,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_Shovel_Metal"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_Shovel_Meister"
 			}
 		},
 		"ItemTags":

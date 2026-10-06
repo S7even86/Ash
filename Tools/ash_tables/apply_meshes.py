@@ -1,0 +1,136 @@
+# Asset-Leiter Stufe 1, Block A (docs/analysis/2026-10-06-asset-leiter-stufe1.md §16): tauscht die Modelle von Gegenständen.
+# Quelle: Tools/ash_tables/ash_meshes.csv (row, drop, usable, src_usable, rot, offset, scale, note)
+#   drop   = Modell am Boden -> DT_Items.StaticMeshes Eintrag "Drop"
+#   usable = Modell in der Hand -> DT_Items.StaticMeshes Eintrag "Usable" UND eine eigene Zeile Ash_U_<row> in DT_UsableItems
+#            (Kopie der ESRPG-Zeile src_usable: Klasse, Haltung, Socket; neues StaticMesh, kein SkeletalMesh, RelativeTransform
+#            aus rot (Roll Pitch Yaw in Grad), offset (cm) und scale), dazu in DT_Items.Handles der Eintrag "Usable" -> Ash_U_<row>.
+#            ESRPG-Zeilen in DT_UsableItems bleiben unverändert (Rückweg = Handle entfernen).
+#   leeres usable = nur Drop.
+# Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_meshes.py [--dry] [--check]"
+#   --dry: zeigt je Zeile, was sich ändern würde, spielt nichts ein.
+#   --check: prüft nur, dass die Live-Tabellen dem CSV entsprechen (Modelle existieren, Drop/Usable/Handle gesetzt, Ash_U_-Zeilen da)
+#            und meldet ASH-MESHCHECK PASSED/FAILED.
+# Vorher Sicherung backup/DT_Items_Meshes_<Zeit>.csv und backup/DT_UsableItems_Meshes_<Zeit>.csv (alte Zeilen). Table.commit
+# prüft, dass alle unberührten Zeilen gleich bleiben (sonst neu laden, nichts speichern).
+import os
+import re
+import sys
+import time
+HERE = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(HERE, "apply_slice.py"), encoding="utf-8").read()
+exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.path.abspath(__file__))", f"HERE = {HERE!r}"))
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError("ASH apply_meshes: Play läuft")
+dry, check = "--dry" in sys.argv, "--check" in sys.argv
+USABLE_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'"
+
+
+def mesh_ref(path):
+    return "/Script/Engine.StaticMesh'" + path + "." + path.split("/")[-1] + "'"
+
+
+def _append(value, entries):
+    """wie append_to_list, aber auch für die leere Liste "()" (Handles ohne Eintrag)"""
+    return "(" + ",".join(entries) + ")" if value in ("", "()") else append_to_list(value, entries)
+
+
+def set_mesh(cell, key, path):
+    """Eintrag <key> der StaticMeshes-Liste setzen; andere Einträge bleiben"""
+    entry = f'("{key}", "{mesh_ref(path)}")'
+    pat = re.compile(r'\("' + key + r'", "[^"]*"\)')
+    return pat.sub(lambda m: entry, cell, count=1) if pat.search(cell) else _append(cell, [entry])
+
+
+def set_handle(cell, key, table_ref, row):
+    entry = f'("{key}", (DataTable="{table_ref}",RowName="{row}"))'
+    pat = re.compile(r'\("' + key + r'", \(DataTable="[^"]*",RowName="[^"]*"\)\)')
+    return pat.sub(lambda m: entry, cell, count=1) if pat.search(cell) else _append(cell, [entry])
+
+
+def transform(rot, offset, scale):
+    r, p, y = (float(v) for v in rot.split())
+    x, yy, z = (float(v) for v in offset.split())
+    s = float(scale or 1)
+    q = unreal.Rotator(roll=r, pitch=p, yaw=y).quaternion()
+    return (f"(Rotation=(X={q.x:.6f},Y={q.y:.6f},Z={q.z:.6f},W={q.w:.6f}),Translation=(X={x:.6f},Y={yy:.6f},Z={z:.6f}),"
+            f"Scale3D=(X={s:.6f},Y={s:.6f},Z={s:.6f}))")
+
+
+plan = read_source("ash_meshes.csv")
+items, usables = Table("DT_Items"), Table("DT_UsableItems")
+errors = []
+for m in plan:
+    for p in (m["drop"], m["usable"]):
+        if p and not unreal.EditorAssetLibrary.does_asset_exist(p):
+            errors.append(f"{m['row']}: Modell fehlt {p}")
+    if m["row"] not in items.before:
+        errors.append(f"{m['row']}: Zeile fehlt in DT_Items")
+    if m["usable"] and m["src_usable"] not in usables.before:
+        errors.append(f"{m['row']}: Vorlage {m['src_usable']} fehlt in DT_UsableItems")
+if errors:
+    raise RuntimeError("ASH apply_meshes: " + "; ".join(errors))
+
+if check:
+    for m in plan:
+        it = items.before[m["row"]]
+        if mesh_ref(m["drop"]) not in it["StaticMeshes"]:
+            errors.append(f"{m['row']}: Drop zeigt nicht {m['drop'].split('/')[-1]}")
+        if m["usable"]:
+            u = usables.before.get("Ash_U_" + m["row"])
+            if mesh_ref(m["usable"]) not in it["StaticMeshes"]:
+                errors.append(f"{m['row']}: Usable zeigt nicht {m['usable'].split('/')[-1]}")
+            if f'RowName="Ash_U_{m["row"]}"' not in it["Handles"]:
+                errors.append(f"{m['row']}: Handle Usable zeigt nicht auf Ash_U_{m['row']}")
+            if not u or mesh_ref(m["usable"]) not in u["StaticMesh"] or u["RelativeTransform"] != transform(m["rot"], m["offset"], m["scale"]):
+                errors.append(f"{m['row']}: Zeile Ash_U_{m['row']} fehlt oder hat anderes Modell/Transform")
+        if "/EasySurvivalRPG/" in it["StaticMeshes"]:
+            errors.append(f"{m['row']}: noch ein ESRPG-Modell in StaticMeshes")
+    for e in errors:
+        print("ASH-MESHCHECK FEHLER " + e)
+    print(f"ASH-MESHCHECK {'FAILED' if errors else 'PASSED'} ({len(errors)} Fehler, {len(plan)} Zeilen)")
+    raise SystemExit(0)
+
+changed_items, changed_usables = [], []
+for m in plan:
+    old = items.before[m["row"]]
+    row = dict(items.rows[m["row"]])
+    row["StaticMeshes"] = set_mesh(row["StaticMeshes"], "Drop", m["drop"])
+    if m["usable"]:
+        row["StaticMeshes"] = set_mesh(row["StaticMeshes"], "Usable", m["usable"])
+        uname = "Ash_U_" + m["row"]
+        row["Handles"] = set_handle(row["Handles"], "Usable", USABLE_REF, uname)
+        u = dict(usables.before[m["src_usable"]])
+        u.update({"StaticMesh": mesh_ref(m["usable"]), "SkeletalMesh": "None",
+                  "RelativeTransform": transform(m["rot"], m["offset"], m["scale"])})
+        if usables.before.get(uname) != {**u, "---": uname}:
+            changed_usables.append(uname)
+            if not dry:
+                usables.upsert(uname, u)
+    diff = [k for k in ("StaticMeshes", "Handles") if old[k] != row[k]]
+    print(f"ASH apply_meshes {m['row']}: {diff or 'unverändert'}  {m.get('note', '')}")
+    for k in diff:
+        print(f"ASH     {k}: {old[k][:150]}  ->  {row[k][:150]}")
+    if diff:
+        changed_items.append(m["row"])
+        if not dry:
+            items.upsert(m["row"], row)
+print(f"ASH apply_meshes: {len(changed_items)} Gegenstände, {len(changed_usables)} Hand-Zeilen zu ändern")
+if dry:
+    print("ASH apply_meshes --dry: nichts eingespielt")
+    raise SystemExit(0)
+os.makedirs(os.path.join(HERE, "backup"), exist_ok=True)
+stamp = time.strftime("%Y%m%d_%H%M%S")
+for t, keys in ((items, changed_items), (usables, [k for k in changed_usables if k in usables.before])):
+    rows = [t.before[k] for k in keys]
+    if rows:
+        path = os.path.join(HERE, "backup", f"{t.name}_Meshes_{stamp}.csv")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=t.header, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        print(f"ASH Sicherung {path}")
+if changed_usables:
+    usables.commit()
+if changed_items:
+    items.commit()
+print("ASH apply_meshes fertig – danach: Tools/export_tables.py, Handtest Griff/Drehung, Prüfung --check")
