@@ -39,5 +39,19 @@ for (const [sys, module, script, input, want] of EXPECT) {
     if (linked !== want) errs.push(`${sys}/${emitterName} ${module}.${input} = ${linked ?? "fester Wert"}, erwartet ${want}`);
   }
 }
+// Handtest 04.10. (ws7: „es regnet auch unter dem Dach“): Regenstriche dürfen nur hoch über der Kamera entstehen – sonst
+// entstehen sie direkt unter Dächern und treffen nie auf eine Fläche (die Tiefenpuffer-Kollision hält nur Tropfen an, die
+// durchs Dach fallen). Vorher: Kasten 85 × 85 × 15 m mittig um die Kamera (−7,5 … +7,5 m), Lebensdauer 0,8 s.
+{
+  const sref = input => ({ stackInputRef: { system: { refPath: `${FX}/NS_AshRain.NS_AshRain` }, emitterName: "GPU_Rain_Streak",
+    scriptName: "ParticleSpawnScript", moduleName: input[0], rendererIndex: -1, inputNameStack: [input[1]] } });
+  const size = (await call("GetStackInputData", sref(["ShapeLocation", "Box Size"]))).value;
+  const mid = (await call("GetStackInputData", sref(["ShapeLocation", "Box Midpoint"]))).value;
+  const life = (await call("GetStackInputData", sref(["InitializeParticle", "Lifetime"]))).value.value;
+  const low = (0 - mid.z) * size.z, high = (1 - mid.z) * size.z;   // Höhe über der Kamera (cm)
+  console.log(`ASH-WFXASSETS NS_AshRain Entstehungshöhe ${(low / 100).toFixed(1)} … ${(high / 100).toFixed(1)} m über der Kamera, Lebensdauer ${life.toFixed(2)} s`);
+  if (low < 750) errs.push(`Regen entsteht ab ${(low / 100).toFixed(1)} m über der Kamera – erwartet ≥ 7,5 m (sonst Regen unter Dächern)`);
+  if (life * 1500 < high + 800) errs.push(`Regen-Lebensdauer ${life.toFixed(2)} s reicht nicht vom Entstehen (${(high / 100).toFixed(1)} m) bis 8 m unter die Kamera (Fall 15 m/s)`);
+}
 console.log("ASH-WFXASSETS " + (errs.length ? "FAILED: " + errs.join(" | ") : "PASSED"));
 process.exit(errs.length ? 1 : 0);

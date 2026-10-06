@@ -69,6 +69,15 @@ if (topo.renderers.length < 2) {
   call("AddRenderer", { newRendererLocation: ref(), rendererClass: { refPath: "/Script/Niagara.NiagaraSpriteRendererProperties" } });
   console.log("Renderer 1 angelegt");
 }
+// Handtest 04.10. (ws7: „es regnet auch unter dem Dach“): Regen entstand im Kasten mittig um die Kamera (−7,5 … +7,5 m) –
+// also auch direkt unter Dächern, und solche Striche treffen nie eine Fläche. Jetzt 8 … 23 m über der Kamera: jeder Strich
+// fällt durchs Dach, die Tiefenpuffer-Kollision hält ihn dort an (Spritzer auf dem Dach). Lebensdauer 0,8 → 2,2 s, damit
+// er vom Entstehen bis 8 m unter die Kamera kommt (Fall 15 m/s); die Dichte um die Kamera bleibt gleich.
+call("SetStackInputData", { stackInputRef: ref("ParticleSpawnScript", "ShapeLocation", -1, ["Box Midpoint"]),
+  inputData: { struct: { refPath: "/Script/CoreUObject.Vector3f" }, value: { x: 0.5, y: 0.5, z: -0.5333 } } });
+call("SetStackInputData", { stackInputRef: ref("ParticleSpawnScript", "InitializeParticle", -1, ["Lifetime"]),
+  inputData: { struct: { refPath: "/Script/Niagara.NiagaraFloat" }, value: { value: 2.2 } } });
+console.log("Entstehungshöhe 8–23 m über der Kamera, Lebensdauer 2,2 s");
 const setR = (i, v) => call("SetRendererData", { renderer: ref("", "", i), rendererData: { propertyValues: JSON.stringify(v) } });
 setR(0, { RendererVisibility: 0 });
 setR(1, { Material: { refPath: "/Game/Ash/Systems/Weather/FX/M_AshRainSplash.M_AshRainSplash" }, Alignment: "VelocityAligned", FacingMode: "FaceCamera",
