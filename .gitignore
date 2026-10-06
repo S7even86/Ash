@@ -35,3 +35,5 @@ Ash/Content/Vendor/
 Ash/Content/__ExternalActors__/Vendor/
 Ash/Content/__ExternalObjects__/Vendor/
 Ash/MAEOakForest.png
+# graphify (Wissensgraph-Werkzeug): erzeugte Ausgabe nicht einchecken
+graphify-out/
