@@ -148,3 +148,19 @@ Nur als Platzhalter (Infinity Blade, 2014-Look): Pfahlsperren `SM_Log_Spikes_1�
 - **Ein** gemeinsames Skelett: `UAL1_RM/UAL1_Standard_RM_Skeleton`. Alles in 30 Bildern/s.
 
 **Für Ash:** Vor der Nutzung auf den MetaHuman retargeten (Animations-Kapitel). Das Flag „Enable Root Motion“ steht an den Sequenzen noch auf aus; bei den `_RM`-Varianten beim Einsatz anschalten.
+
+## Nachtrag 06.10.2026: Cosmos by Leartes – „Studio License“
+
+Gilt für die Cosmos-Pakete aus `docs/reference/cosmos-leartes-inventar.md` (u. a. Hyper v4, Modular Save, Project Optimization Tool).
+Quelle: Cosmos-Seite „Legal“ → „Digital Asset Licensing Contract“ (Stand des Vertrags 02.06.2024), gelesen am 06.10.2026. Zusammenfassung in
+eigenen Worten, kein Vertragstext:
+
+- **Wer:** Studios oder Einzelentwickler mit bis zu 2 Mio. US-$ Jahresumsatz oder 1 bis 11 Personen. Wächst das Team später darüber, muss
+  nicht nachgekauft werden (außer bei falschen Angaben beim Kauf).
+- **Erlaubt:** nicht-exklusive, nicht übertragbare Nutzung in kommerziellen und nicht-kommerziellen Projekten; ändern, anpassen und in
+  eigene Spiele einbauen.
+- **Verboten:** Assets einzeln weitergeben, verkaufen oder unterlizenzieren; das Spiel so ausliefern, dass Dritte die Assets als einzelne
+  Dateien herausziehen können; Assets als Trainings- oder Referenzmaterial für KI/ML verwenden; Leartes-Marken ohne Erlaubnis nutzen.
+- **Nennung:** nur wenn Leartes es verlangt (dann wie angegeben).
+- **Für Ash:** passt (Einzelentwickler, kommerziell erlaubt). Beim Release darauf achten, dass Pakete normal (cooked/pak) ausgeliefert werden,
+  nicht als lose Quelldateien. Recht: Türkei, Gerichtsstand Istanbul.

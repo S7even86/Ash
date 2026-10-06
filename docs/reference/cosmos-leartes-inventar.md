@@ -58,7 +58,7 @@ Folgende Pakete besitzt S7even jetzt mit Studio License:
 
 ## 4. Nächste Schritte (Vorschlag)
 
-1. Lizenz „Studio License“ von Cosmos in `lager-lizenzen.md` eintragen (Bedingungen auf der Cosmos-Seite „Legal“ nachlesen).
+1. ~~Lizenz „Studio License“ von Cosmos in `lager-lizenzen.md` eintragen~~ **Erledigt 06.10.** (Nachtrag am Ende von `lager-lizenzen.md`).
 2. Den **Project Optimization Tool** im Lager installieren und auf eine Kopie loslassen. Danach die Leistungs-Liste aus Abgleich Teil 2 (§7) damit abarbeiten.
 3. **Modular Save** in Paket 8 als Spike gegen ESRPG-Speichern testen, mit Schwerpunkt World Partition und gefällten Bäumen.
 4. Sunken Ship, Dwarven Citadel und Frozen Norse erst einlösen, wenn ihr P1-Thema dran ist (Plattenplatz).
