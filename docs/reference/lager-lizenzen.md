@@ -130,3 +130,16 @@ Nur als Platzhalter (Infinity Blade, 2014-Look): Pfahlsperren `SM_Log_Spikes_1�
 | `Megaplant_Library` | Megaplants (English Oak, Beech, Hazel, Hornbeam, Elder, Goat Willow, Black Poplar, Aspen, Silver Birch u. a.) / Quixel | ✅ P (nur Personal, Release-Checkliste) | ja – Laubbäume, Wind geht | **braucht Engine-Plugin „Procedural Vegetation Editor“** (experimentell), sonst kein Material |
 | `MedievalVillage` | Medieval Village (Rossi) | Besitz laut Kaufempfehlung 03.10., im Fab-Export 02.10. nicht eindeutig gefunden → beim nächsten Export prüfen | ja – für später (P1), nicht im Slice; `BP_Village_00x` = Fernkulisse | Häuser in 5.8 sauber (04.10.) |
 | `DarkFantasyPack_01` | sehr wahrscheinlich **Dark Fantasy Equipment Pack** / fantasycreations (Fab-Export 02.10., erworben 01.10.) – Zuordnung über Inhalt (Schwerter, Helm, Schilde), **bitte bestätigen** | ✅ P (wenn bestätigt) | ja – 4K-Schwerter, dunkel | 04.10. nach Ash übernommen (ohne Demo-Karte) |
+
+## Nachtrag 06.10.2026 (Quaternius Universal Animation Library 1 + 2)
+
+| Ordner im Lager | Produkt (Fab-Titel / Hersteller) | Lizenz | Stil passt zu Ash? | Beleg |
+|---|---|---|---|---|
+| `Vendor/QuaterniusUAL` | Universal Animation Library 1 + 2, Standard / Quaternius (itch.io, kostenlos) | ✅ **CC0 1.0** (gemeinfrei, kein Hinweis nötig) | teils – handanimiert für stilisierte Figuren; einzelne Animationen am MetaHuman ansehen | `License.txt` in `G:\UnrealAssets\Universal Animation Library[Standard]` und `…Library 2[Standard]` |
+
+**Inhalt nach Import (06.10., `Tools/lager_import_ual.py`, Prüfung `Tools/lager_check_ual.py` PASSED):**
+- 4 × 43 Animationen. UAL1 und UAL2 liegen je mit Root Motion (`_RM`) und ohne vor.
+- Dazu die Figur `UAL1_Standard_RM` und die Frauenfigur `Mannequin_F`.
+- **Ein** gemeinsames Skelett: `UAL1_RM/UAL1_Standard_RM_Skeleton`. Alles in 30 Bildern/s.
+
+**Für Ash:** Vor der Nutzung auf den MetaHuman retargeten (Animations-Kapitel). Das Flag „Enable Root Motion“ steht an den Sequenzen noch auf aus; bei den `_RM`-Varianten beim Einsatz anschalten.
