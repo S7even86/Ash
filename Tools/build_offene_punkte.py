@@ -54,6 +54,8 @@ BLOCKS = [
          "Betrifft auch frisch gebaute Karten in Ash. Vermutung: Editor-Fenster im Hintergrund zeichnet nicht neu. Lager im Vordergrund, nicht während du in Ash testest."),
         ("c12", "Claude", "Fackel wärmt? Stand prüfen",
          "Dein Wunsch aus Woche 6 (t5): „Fackel soll auch wärmen, jede Art von Feuer.“ Ob das gebaut ist, ist nirgends vermerkt."),
+        ("c17", "Claude", "Kampf-Nacharbeit aus dem Handtest 06.10. nachts",
+         "Sieben Probleme von der Seite „Ash Testlauf Offen“ (week-08-checkliste.md unten): k2 Rolle nach hinten, Gesicht buggt kurz (du hast ein Video, bitte schicken); k7 Seitrolle, A/D loslassen = kleiner Teleport zurück; l2 Seitrolle mit Lock-on hält den Abstand nicht; ng7b Flucht nur rückwärts, Gesicht zum Spieler (auch Anführer g7); nr1 Regen unter dem Dach besser, aber in der Ferne keine Tropfen mehr; ws3 Starkregen sieht nicht stark aus; ws7 Ringe statt Kronen (gemeinsam ansehen, k5). Dazu g5 Ausholen: Sound und Animation fehlen. Braucht den Ash-Editor."),
         ("c13", "Claude", "Woche 6 formal abschließen",
          "Nach deinen Nachtests (h1, h2): Tabellen exportieren, committen, Tag week-06 setzen. Der Tag fehlt noch, ebenso week-08 für Paket 7."),
         ("c14", "Claude", "Wald, Pflanzen und Erz im Tal setzen, dann HLOD",
