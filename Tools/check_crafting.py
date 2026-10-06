@@ -14,6 +14,8 @@ Teile:
 #           offen hatte (Mitspieler) -> +5 Holz für eine Truhe
 #   bauplan – Task 7: Bauplan „Teppich 1“ benutzen -> Rezept für die Werkbank gelernt, Bauplan verbraucht; ein zweiter Bauplan
 #           derselben Art bleibt liegen (kennst du schon)
+#   qualitaet – Task 8: gutes Steinbeil herstellen (Zutaten ×1,5) -> Gegenstand Tool_StoneHatchet_Gut im Inventar, mehr Erfahrung als
+#           das einfache (7,5 statt 5); meisterhafter Bauplan lehrt das meisterhafte Rezept
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 """
@@ -258,7 +260,7 @@ def aufstieg_b():
     print(f"{TAG} Aufstieg: Holz Stufe {l0} -> {l1}, neu gelernt {len(new)}: {sorted(r for _, r in new)[:8]}")
     if not (l0 == 1 and l1 == 2):
         err(f"Stufe {l0} -> {l1}, erwartet 1 -> 2")
-    for want in (("Workbench", "Weapon_Bow"), ("Workbench", "Building_SpikedWall")):
+    for want in (("Workbench", "Weapon_Bow"), ("Workbench", "Building_SpikedWall"), ("Character", "Character_StoneHatchet_Gut")):
         if want not in new:
             err(f"mit Holz 2 nicht gelernt: {want[1]}")
     if any(r.startswith("Workbench_Metal") or r == "Weapon_Crossbow" for _, r in new):
@@ -419,7 +421,35 @@ def bauplan_c():
         err(f"bekannter Bauplan wurde verbraucht ({st['m']['p1']} -> {n2})")
 
 
+# ---------------------------------------------------------------- Qualität (Task 8)
+def qualitaet_a():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    for it, n in (("Component_Wood", 8), ("Tool_SharpStone", 2), ("Component_Cloth", 2), ("Ash_Plan_Character_StoneHatchet_Meister", 1)):
+        give(pawn, it, n)
+    st["m"]["q0"] = (water(pawn).call_method("DebugCountItem", ("Tool_StoneHatchet_Gut",)), prof(pawn).call_method("GetXP", ("Holz",)))
+    prof(pawn).call_method("DebugCraft", ("Character_StoneHatchet_Gut", 1))
+    use(pawn, "Ash_Plan_Character_StoneHatchet_Meister")
+
+
+def qualitaet_b():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    n0, x0 = st["m"]["q0"]
+    n1, x1 = water(pawn).call_method("DebugCountItem", ("Tool_StoneHatchet_Gut",)), prof(pawn).call_method("GetXP", ("Holz",))
+    k = learned(host)
+    print(f"{TAG} gutes Steinbeil: {n0} -> {n1} im Inventar, Holz {x0:.1f} -> {x1:.1f} (erwartet +7,5); meisterhaftes Rezept gelernt "
+          f"{('Character', 'Character_StoneHatchet_Meister') in k}")
+    if n1 != n0 + 1:
+        err(f"gutes Steinbeil nicht hergestellt ({n0} -> {n1})")
+    if abs((x1 - x0) - 7.5) > 0.01:
+        err(f"Erfahrung +{x1 - x0:.1f}, erwartet +7,5")
+    if ("Character", "Character_StoneHatchet_Meister") not in k:
+        err("meisterhafter Bauplan hat das Rezept nicht gelehrt")
+
+
 PARTS = {
+    "qualitaet": [(12.0, qualitaet_a), (22.0, qualitaet_b), (23.0, None)],
     "bauplan": [(12.0, bauplan_a), (14.0, bauplan_b), (16.0, bauplan_c), (17.0, None)],
     "auto": [(12.0, auto_open), (13.5, auto_start), (24.0, auto_check), (25.0, None)],
     "figur": [(12.0, figur_start), (22.0, figur_check), (23.0, None)],

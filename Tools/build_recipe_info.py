@@ -74,6 +74,15 @@ for g in groups:
         xp = 0.0 if not prof or unlock in ("Raus", "Fest") else (5.0 if unlock == "Start" else 10.0 * tier)
         rows.append({"Row": n, "Tier": tier, "Profession": prof if unlock != "Raus" else "", "ProfessionLevel": lvl, "Unlock": unlock,
                      "ProfessionXP": xp, "Quality": "Einfach", "List": "" if unlock == "Raus" else lst, "Group": g["id"]})
+# Qualität (Entscheidung 05.10.): je Rezept aus ash_quality.csv „gut“ (Beruf, eine Stufe über dem einfachen, mindestens 2,
+# Erfahrung ×1,5) und „meisterhaft“ (nur über Bauplan, Erfahrung ×2). Gegenstände und Rezepte legt apply_quality.py an.
+byrow = {r["Row"]: r for r in rows}
+for q in csv.DictReader(open(os.path.join(ROOT, "Tools/ash_tables/ash_quality.csv"), encoding="utf-8")):
+    b = byrow[q["recipe"]]
+    xp = float(b["ProfessionXP"]) or 5.0
+    rows.append(dict(b, Row=b["Row"] + "_Gut", ProfessionLevel=min(max(int(b["ProfessionLevel"]) + 1, 2), 5), Unlock="Beruf",
+                     ProfessionXP=xp * 1.5, Quality="Gut"))
+    rows.append(dict(b, Row=b["Row"] + "_Meister", ProfessionLevel=0, Unlock="Fund", ProfessionXP=xp * 2.0, Quality="Meister"))
 path = os.path.join(ROOT, "Tools/ash_tables/ash_recipe_info.csv")
 with open(path, "w", encoding="utf-8", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
