@@ -1,0 +1,172 @@
+"""Inventar-Symbole für die getauschten Modelle der Asset-Leiter Stufe 1 (Block A: Tools/ash_tables/ash_meshes.csv,
+Block B: Tools/building_meshes_plan.py). Ohne Play, ohne Karten-Speichern: jedes Modell wird kurz auf einer Bühne weit
+außerhalb der Karte gespawnt (Himmel der Karte als Licht, keine Platte), zweimal aufgenommen – FinalColor (LDR) für die Farbe,
+DeviceDepth für die Deckung (Himmel = 0, Modell > 0) – beide per export_render_target als PNG (read_render_target_raw liest
+den Puffer zu früh), mit eigenem PNG-Decoder gelesen und zu einem PNG mit Transparenz zusammengesetzt (Ash/Saved/Icons/),
+als Texture2D /Game/Ash/UI/Icons/T_AshIcon_<Zeile> importiert (256×256, UI-Gruppe, sRGB, ohne Mipmaps wie die ESRPG-Symbole)
+und gespeichert. Danach Tools/ash_tables/apply_icons.py (Tabellen) und Tools/check_icons.py.
+Aufruf: ue_remote.py "G:/Game/Tools/render_icons.py [Zeile,Zeile]" --timeout 900   (Editor offen, kein Play)"""
+import csv
+import math
+import os
+import struct
+import sys
+import zlib
+import unreal
+
+TAG = "ASH-ICONS"
+exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())
+SIZE = 256
+OUT = "G:/Game/Ash/Saved/Icons"
+DEST = "/Game/Ash/UI/Icons"
+os.makedirs(OUT, exist_ok=True)
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft")
+world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+eal = unreal.EditorAssetLibrary
+rl = unreal.RenderingLibrary
+stage = unreal.Vector(0.0, -400000.0, 20000.0)
+
+jobs = [(r["row"], r["drop"]) for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_meshes.csv", encoding="utf-8"))]
+jobs += [(row, p["mesh"]) for row, p in PLAN.items()]
+only = sys.argv[1].split(",") if len(sys.argv) > 1 and sys.argv[1] and not sys.argv[1].startswith("--") else None
+if only:
+    jobs = [j for j in jobs if j[0] in only]
+unreal.SystemLibrary.execute_console_command(world, "r.Streaming.FullyLoadUsedTextures 1")
+rt = rl.create_render_target2d(world, SIZE, SIZE, unreal.TextureRenderTargetFormat.RTF_RGBA8)
+
+
+def write_png(path, w, h, rows):
+    raw = b"".join(b"\x00" + r for r in rows)
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b"")
+    with open(path, "wb") as f:
+        f.write(png)
+
+
+def decode_png(path):
+    d = open(path, "rb").read()
+    w, h = struct.unpack(">II", d[16:24])
+    pos, idat = 33, b""
+    while pos < len(d):
+        n = struct.unpack(">I", d[pos:pos + 4])[0]
+        t = d[pos + 4:pos + 8]
+        if t == b"IDAT":
+            idat += d[pos + 8:pos + 8 + n]
+        pos += 12 + n
+    raw = zlib.decompress(idat)
+    bpp, stride = 4, w * 4
+    prev, out, i = bytearray(stride), [], 0
+    for y in range(h):
+        f, line = raw[i], bytearray(raw[i + 1:i + 1 + stride])
+        i += 1 + stride
+        if f:
+            for x in range(stride):
+                a = line[x - bpp] if x >= bpp else 0
+                b = prev[x]
+                c = prev[x - bpp] if x >= bpp else 0
+                if f == 1:
+                    line[x] = (line[x] + a) & 255
+                elif f == 2:
+                    line[x] = (line[x] + b) & 255
+                elif f == 3:
+                    line[x] = (line[x] + (a + b) // 2) & 255
+                else:
+                    pp = a + b - c
+                    pa, pb, pc = abs(pp - a), abs(pp - b), abs(pp - c)
+                    line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        out.append(bytes(line))
+        prev = line
+    return w, h, out
+
+
+def shoot(actor, source, fname, zoom=1.0):
+    o, ext = actor.get_actor_bounds(False)
+    radius = max(ext.x, ext.y, ext.z, 10.0)
+    fov = 30.0
+    dist = (radius / math.tan(math.radians(fov / 2)) * 1.15 + radius) * zoom
+    yaw, pitch_down = math.radians(-145.0), math.radians(25.0)
+    cam = unreal.Vector(o.x + math.cos(yaw) * dist * math.cos(pitch_down), o.y + math.sin(yaw) * dist * math.cos(pitch_down), o.z + dist * math.sin(pitch_down))
+    v = o - cam
+    rot = unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(v.z, math.hypot(v.x, v.y))), yaw=math.degrees(math.atan2(v.y, v.x)))
+    cap = eas.spawn_actor_from_class(unreal.SceneCapture2D, cam, rot)
+    cc = cap.capture_component2d
+    cc.set_editor_property("texture_target", rt)
+    cc.set_editor_property("capture_source", source)
+    cc.set_editor_property("fov_angle", fov)
+    pp = cc.get_editor_property("post_process_settings")
+    pp.set_editor_property("override_auto_exposure_method", True)
+    pp.set_editor_property("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL)
+    pp.set_editor_property("override_auto_exposure_bias", True)
+    pp.set_editor_property("auto_exposure_bias", float(os.environ.get("ASH_EXPOSURE", "7.0")))
+    cc.set_editor_property("post_process_settings", pp)
+    cc.capture_scene()
+    rl.export_render_target(world, rt, OUT, fname)
+    eas.destroy_actor(cap)
+    return decode_png(os.path.join(OUT, fname))[2]
+
+
+def import_png(path, name):
+    task = unreal.AssetImportTask()
+    task.set_editor_property("filename", path)
+    task.set_editor_property("destination_path", DEST)
+    task.set_editor_property("destination_name", name)
+    task.set_editor_property("automated", True)
+    task.set_editor_property("replace_existing", True)
+    task.set_editor_property("save", False)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    t = unreal.load_asset(f"{DEST}/{name}")
+    if t is None:
+        raise RuntimeError(f"{TAG}: Import von {path} ergab kein Asset")
+    t.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI)
+    t.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+    t.set_editor_property("srgb", True)
+    t.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    t.set_editor_property("never_stream", True)
+    t.modify()
+    return eal.save_loaded_asset(t, only_if_is_dirty=False)
+
+
+done, failed = [], []
+for row, mesh_path in jobs:
+    mesh = unreal.load_asset(mesh_path)
+    act = eas.spawn_actor_from_object(mesh, stage, unreal.Rotator(0, 0, 0)) if mesh else None
+    if not act:
+        failed.append((row, "spawn")); print(f"{TAG} {row}: Modell {mesh_path} nicht spawnbar"); continue
+    try:
+        try:
+            act.prestream_textures(2.0, True)
+        except Exception:
+            pass
+        # zwei Durchgänge: erst die Tiefe, daraus die Bildfüllung des Modells (dünne Werkzeuge füllten nur 4 %), dann mit
+        # passendem Zoom (Ziel: längste Seite 85 % des Bildes) Farbe und Tiefe neu aufnehmen
+        depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png")
+        xs = [x for y in range(SIZE) for x in range(SIZE) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
+        ys = [y for y in range(SIZE) for x in range(0, SIZE, 2) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
+        fill = max((max(xs) - min(xs) + 1) / SIZE, (max(ys) - min(ys) + 1) / SIZE) if xs and ys else 1.0
+        zoom = max(0.15, min(1.0, fill / 0.85))
+        if zoom < 0.95:
+            depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom)
+        color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom)
+        rows, opaque = [], 0
+        for y in range(SIZE):
+            c, d = color[y], depth[y]
+            line = bytearray()
+            for x in range(SIZE):
+                a = 255 if (d[x * 4] or d[x * 4 + 1] or d[x * 4 + 2]) else 0
+                opaque += a == 255
+                line += bytes((c[x * 4], c[x * 4 + 1], c[x * 4 + 2], a))
+            rows.append(bytes(line))
+        png = os.path.join(OUT, f"T_AshIcon_{row}.png")
+        write_png(png, SIZE, SIZE, rows)
+        ok = import_png(png, f"T_AshIcon_{row}")
+        done.append(row)
+        print(f"{TAG} {row}: Zoom {zoom:.2f}, {opaque * 100 // (SIZE * SIZE)} % gedeckt, importiert {ok}")
+    finally:
+        eas.destroy_actor(act)
+unreal.SystemLibrary.execute_console_command(world, "r.Streaming.FullyLoadUsedTextures 0")
+print(f"{TAG} fertig: {len(done)} Symbole, Fehler {failed}")

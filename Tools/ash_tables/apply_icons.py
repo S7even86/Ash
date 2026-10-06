@@ -1,0 +1,50 @@
+# Asset-Leiter Stufe 1, Symbole: trägt für jede getauschte Zeile (ash_meshes.csv, building_meshes_plan.py) das gerenderte Symbol
+# /Game/Ash/UI/Icons/T_AshIcon_<Zeile> in DT_Items.Icon und bei Bauobjekten in DT_BuildingObjects.Icon ein (nur, wenn das
+# Symbol existiert). Vorher Tools/render_icons.py. Table aus apply_slice.py: unberührte Zeilen müssen gleich bleiben.
+# Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_icons.py [--dry]"
+import os
+import sys
+import time
+HERE = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(HERE, "apply_slice.py"), encoding="utf-8").read()
+exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.path.abspath(__file__))", f"HERE = {HERE!r}"))
+exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError("ASH apply_icons: Play läuft")
+dry = "--dry" in sys.argv
+ICONS = "/Game/Ash/UI/Icons/"
+rows_a = [r["row"] for r in read_source("ash_meshes.csv")]
+rows_b = list(PLAN.keys())
+items, buildings = Table("DT_Items"), Table("DT_BuildingObjects")
+changed = {"DT_Items": [], "DT_BuildingObjects": []}
+missing = []
+for row in rows_a + rows_b:
+    path = ICONS + "T_AshIcon_" + row
+    if not unreal.EditorAssetLibrary.does_asset_exist(path):
+        missing.append(row); continue
+    ref = "/Script/Engine.Texture2D'" + path + ".T_AshIcon_" + row + "'"
+    for t, keys in ((items, changed["DT_Items"]), (buildings, changed["DT_BuildingObjects"])):
+        if t is buildings and row not in rows_b:
+            continue
+        if row in t.before and t.before[row]["Icon"] != ref:
+            keys.append(row)
+            if not dry:
+                new = dict(t.rows[row]); new["Icon"] = ref
+                t.upsert(row, new)
+print(f"ASH apply_icons: {len(changed['DT_Items'])} Gegenstände, {len(changed['DT_BuildingObjects'])} Bauobjekte zu ändern; ohne Symbol: {missing}")
+if dry:
+    print("ASH apply_icons --dry: nichts eingespielt")
+    raise SystemExit(0)
+os.makedirs(os.path.join(HERE, "backup"), exist_ok=True)
+stamp = time.strftime("%Y%m%d_%H%M%S")
+for t in (items, buildings):
+    keys = changed[t.name]
+    if keys:
+        path = os.path.join(HERE, "backup", f"{t.name}_Icons_{stamp}.csv")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=t.header, lineterminator="\n")
+            w.writeheader()
+            w.writerows([t.before[k] for k in keys])
+        print(f"ASH Sicherung {path}")
+        t.commit()
+print("ASH apply_icons fertig – danach Tools/export_tables.py und Tools/check_icons.py")

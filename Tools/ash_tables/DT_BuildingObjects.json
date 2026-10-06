@@ -133,7 +133,7 @@
 			"RowName": "Building_Totem"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshFlag.BP_AshFlag_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Totem.T_Icon_Totem'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Totem.T_AshIcon_Building_Totem'",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Build_Building_Totem_Desc\", \"Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.\")",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Flag02.SM_Flag02'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Totem.BP_Building_Chaos_Totem_C'",
@@ -337,7 +337,7 @@
 			"RowName": "Building_Campfire"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshCampfire.BP_AshCampfire_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Campfire.T_Icon_Campfire'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Campfire.T_AshIcon_Building_Campfire'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Medieval_Campfire/Campfire.Campfire'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Campfire.BP_Building_Chaos_Campfire_C'",
@@ -473,7 +473,7 @@
 			"RowName": "Building_Workbench"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshWorkbench.BP_AshWorkbench_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_WorkingBench.T_Icon_WorkingBench'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Workbench.T_AshIcon_Building_Workbench'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Garden_Potting_Bench/SM_Garden_Potting_Bench.SM_Garden_Potting_Bench'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Workbench.BP_Building_Chaos_Workbench_C'",
@@ -677,7 +677,7 @@
 			"RowName": "Building_Chest"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshChest.BP_AshChest_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StorageChest_1.T_Icon_StorageChest_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Chest.T_AshIcon_Building_Chest'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenChest/SM_OldWoodenChest.SM_OldWoodenChest'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Chest.BP_Building_Chaos_Chest_C'",
@@ -1085,7 +1085,7 @@
 			"RowName": "Building_Bed"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshBed.BP_AshBed_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Bed.T_AshIcon_Building_Bed'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Meshes/SM_AshBed_001.SM_AshBed_001'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Bed.BP_Building_Chaos_Bed_C'",
@@ -2224,7 +2224,7 @@
 			"RowName": "Building_Door"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Door.BP_Building_Door_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wood_Door.T_Icon_Wood_Door'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Door.T_AshIcon_Building_Door'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Medieval_Environment/Medieval_Houses_Vol2/Meshes/SM_MH_02_Wood_Door_02.SM_MH_02_Wood_Door_02'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Door.BP_Building_Chaos_Door_C'",
@@ -2287,7 +2287,7 @@
 			"RowName": "Building_Window"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Window.BP_Building_Window_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wood_Window.T_Icon_Wood_Window'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Window.T_AshIcon_Building_Window'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Meshes/SM_AshWindow_001.SM_AshWindow_001'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Window.BP_Building_Chaos_Window_C'",
@@ -4300,7 +4300,7 @@
 			"RowName": "Building_Decoration_Wall_Torch"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshWallTorch.BP_AshWallTorch_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wall_Torch.T_Icon_Wall_Torch'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Decoration_Wall_Torch.T_AshIcon_Building_Decoration_Wall_Torch'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch02.SM_Torch02'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_WallTorch.BP_Building_Chaos_WallTorch_C'",
@@ -4368,7 +4368,7 @@
 			"RowName": "Building_Decoration_Standing_Torch"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Decorations/Torches/BP_Building_StandingTorch.BP_Building_StandingTorch_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Standing_Torch.T_Icon_Standing_Torch'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Decoration_Standing_Torch.T_AshIcon_Building_Decoration_Standing_Torch'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Meshes/SM_AshStandingTorch_001.SM_AshStandingTorch_001'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_StandingTorch.BP_Building_Chaos_StandingTorch_C'",
