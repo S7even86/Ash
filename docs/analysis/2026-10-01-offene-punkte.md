@@ -116,7 +116,8 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **Wartet auf dich:** Handtest-Seite „Ash Testlauf Crafting“ (28 Punkte, `docs/tests/week-09-crafting-checkliste.md`), darin neu: Berufe nach Speichern und Laden (cf27), Kosten beim Reparieren (cf28).
 - **Task 11 gebaut (06.10. abends):** Berufs-Übersicht auf Taste B (rechts, Stufe, Erfahrung, Balken; jeder sieht seine eigenen Werte). Schlichter ESRPG-Stil, Aussehen folgt der Interface-Runde.
 - **Abschluss-Durchsicht (Task 12, 06.10. nachts):** 5 Befunde behoben und geprüft: Nachlernen beim Erscheinen der Figur (heilt alte Spielstände nach Rezept-Änderungen, auch nach Tod und Laden), Sprung über mehrere Stufen lernt alle, Stations-Erfahrung im Koop bei gleichzeitigem Klick, Reparatur-Meldung mit Kosten, Setup-Skripte speichern geteilte Blueprints nur noch bei echter Änderung. Kleinere Punkte stehen im Crafting-Ledger.
-- **Offen, Entscheidung von dir:** Wo Baupläne im normalen Spiel liegen (bisher nur Test-Kiste); ob Reparieren fast heile Sachen auslassen soll.
+- **Entschieden 06.10.:** Baupläne bleiben vorerst nur in der Test-Kiste; die Verteilung auf echte Beute kommt mit einer eigenen Beute-Runde.
+- **Offen, Entscheidung von dir:** ob Reparieren fast heile Sachen auslassen soll.
 - **Platzhalter:** Strohdach-Modell (ESRPG-Holzdach), Stroh-Bild (Palmblatt), Symbole Trinkschlauch/Tonkrug (ESRPG), ungebrannter Krug = Lehmbrocken. Trinkschlauch-Modell SM_Pouch_01 hat nur Personal-Lizenz (Release-Liste).
 - **Später (nicht in Stufe 1):** Kupfer/Bronze, Stahl, Endstufe (Name offen), Steinmetzbank, Gerbgestell, fehlende Eisenrüstung, Glas aus Sand (Glasflasche herstellen).
 

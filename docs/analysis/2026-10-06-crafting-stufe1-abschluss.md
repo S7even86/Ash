@@ -19,12 +19,15 @@ Alle automatischen Prüfungen sind grün: Crafting 23 von 23, Speicher-Prüfung 
 ## Braucht dich
 
 - **Handtest Crafting:** 28 Punkte auf der Seite „Ash Testlauf Crafting“ (https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui). Neu: Berufe nach Speichern und Laden (cf27), Kosten beim Reparieren (cf28).
-- **Baupläne:** Wo sollen sie im normalen Spiel liegen? Bisher nur in einer Test-Kiste. Ohne das sind Teppiche, Bilder und alle meisterhaften Sachen im Spiel nicht erreichbar.
 - **Reparieren:** Soll Reparieren fast heile Sachen auslassen? Jetzt repariert ein Klick alles Beschädigte, und jede Zutat kostet mindestens 1.
 - **Zweiter Editor:** Ein zweiter Unreal-Editor läuft noch (wohl das AshLager). Das Spiel läuft dann nur mit 15 bis 20 Bildern pro Sekunde. Danach prüfe ich das Wasserbecken neu.
 - **Push:** 11 lokale Commits warten auf deine Freigabe zum Push.
 - **Rezept-Liste:** Deutsche Anzeigenamen statt Tabellen-Namen? (Frage aus dem Chat „Crafting-Stationen“)
 - **Nächste Stufen:** Kupfer/Bronze, Eisen, Stahl: Wann planen wir die nächsten Leiter-Stufen?
+
+## Entschieden
+
+- **Baupläne (06.10.):** Bleiben vorerst nur in der Test-Kiste. Wo sie im normalen Spiel liegen, kommt mit einer eigenen Beute-Runde.
 
 ## Platzhalter
 
