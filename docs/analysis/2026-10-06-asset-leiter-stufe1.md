@@ -179,3 +179,23 @@ Beim Antworten reicht je Sprosse die Nummer vom Bogen. Meine Empfehlung:
 **Nebenbefund Lager:** Der Lager-Editor hat fünf ungespeicherte Assets der Fab-Einfuhr „Survival Kit – Bow“ (`/Game/Fab/Survival_Kit_-_Bow/…`, Bogen-Mesh, Material, 3 Texturen). Deshalb wurde er nicht geschlossen; S7even sollte dort „Alles speichern“ klicken. Der Bogen liegt damit im Lager und kann beim nächsten Aufnahme-Lauf mit verglichen werden.
 
 **Nächste Schritte nach S7evens Wahl:** (1) Kauf-Bogen für scharfer Stein, Steinbeil, Steinhacke, Trinkschlauch (Fab + Megascans). (2) Je gewählter Sprosse die Umsetzung planen: Lager → Ash als ganzes Paket (Medieval Campfire, ggf. Village Props, Orphans), Tabelleneinträge `Drop`/`Usable`, Bau-Tabelle, Physik-Materialien, Inventarbilder.
+
+## 14. Kauf-Bogen Steinwerkzeuge und Trinkschlauch (06.10., nur Suche, nichts gekauft)
+
+Drei Bögen unter `docs/reference/galerie-basics/`: `kauf_A_Pakete.jpg` (15 Steinzeit-Pakete), `kauf_B_Steinwerkzeuge.jpg` (22 Einzelstücke), `kauf_C_Hammer_Keule_Schlauch.jpg` (20 Stück). Rohdaten `kauf_index.json`. Preise brutto geschätzt (Netto-Preis der Fab-API × 1,19; die Fab-Seite zeigt denselben Wert); „UE“ = fertiges Unreal-Paket über den Launcher, „FBX“ = Rohmodell, das über das Lager importiert werden muss. Rot markiert = vom Anbieter als KI-generiert gekennzeichnet (eher meiden).
+
+**Empfehlung (Summe etwa 12–25 €):**
+
+| Sprosse | Empfehlung | Preis | Warum |
+|---|---|---|---|
+| Steinbeil, Steinhacke, Messer, Holzhammer, Keule in einem | **A-15 Stone Age Weapons** (Etherion Designs, UE) | 21,21 € | Kompletter Satz inkl. Speer und Handstein, realistisch, UE-fertig. Günstigere Alternative **A-11 Survival Stone Tools – Primal Gathering Pack** (Nillusion, UE, 9,53 €): Beil, Hacke, Messer, Hammer mit Feuerstein-Optik, sehr stimmig; dritte Wahl **A-4 Survival Series – Tools and Weapons** (Daniele Calvi, UE, 21,21 €, 5★). |
+| Scharfer Stein | **B-15 Sharpened flint** (1,05 €, FBX) oder aus A-15 | 1 € | echter Feuerstein-Scan; B-22 Handaxe Neolithic (15,90 €, Fotogrammetrie) wäre die Luxus-Variante |
+| Steinhacke einzeln (falls kein Paket) | **B-14 Stone Pickaxe Miners** (Dereza, UE, 13,78 €) oder B-12 Pickaxe Stone (Arigasoft, FBX, 4,22 €) | 4–14 € | gebundener Steinkopf, realistisch |
+| Steinbeil einzeln | **B-5 Stone hatchet** (3,17 €, FBX) oder B-3 Old Primitive Axe (Quixel-Scan, 2,11 €, FBX) | 2–3 € | Lederwicklung, glaubwürdig |
+| Trinkschlauch | **C-15 Leather Water Pot** (Quixel Megascans, FBX) | Privat-Preis auf der Seite prüfen, vermutlich ~2 € | gescannter Ledersack mit Riemen, genau der Leder-Trinkschlauch; C-18 Leather Flask ist eine moderne Flachmann-Form |
+| Keule | **C-7 Wooden Club** (Polyzero, kostenlos, FBX) oder C-10 Club weapon (AnimaZ, 5,28 €) | 0–5 € | sonst ✚ aus Ast |
+| Holzhammer | **kein Kauf**: MGE OldHammer liegt schon in Ash; Quixel-Holzhämmer C-1…C-4 (je 2,11 €) nur, wenn der MGE-Hammer im Spiel nicht gefällt | 0 € | |
+
+Nicht passend: A-5 Survival Tools (Schusswaffen), A-6 Survival Gear (modern), A-8 Tribal Clubs (Low Poly), A-14 Ultimate Stone Age (KI), B-7/B-13/B-19 Flintbound (KI), B-9 Prehistoric Axe Jaw (51 €), C-13/C-14 Mac4D-Keulen (32–38 €), C-16/C-17 (KI).
+
+**Ablauf nach Freigabe:** S7even kauft im Browser (Personal-Lizenz reicht), UE-Pakete über den Launcher ins Lager, FBX-Stücke als Download ins Lager importieren (Texturen mitnehmen, 4K-Grenze), Lizenz in `lager-lizenzen.md`, dann wie die anderen Sprossen in die Tabellen.
