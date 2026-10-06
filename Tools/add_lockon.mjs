@@ -139,25 +139,24 @@ await writeFn(LO, "UpdateBarsLocal", [], `(fn UpdateBarsLocal ()
   (bind now (Utilities|Time|GetGameTimeinSeconds))
   (for c (Actor|GetAllActorsOfClass :ActorClass "${BASE}")
     (if (not (Pawn|IsPlayerControlled :self c))
-      (bind idx (Utilities|Array|FindItem ${V("SeenActors")} c))
-      (bind safe (Math|Integer|Max(Integer) idx 0))
       (bind hpNow (Class|BPCharacterBase|GetHealth :self c))
-      (bind known (>= idx 0))
-      (bind dropped (and known (< hpNow (Utilities|Array|Get(acopy) ${V("SeenHealth")} safe))))
-      (bind recent (and known (< (- now (Utilities|Array|Get(acopy) ${V("HitTimes")} safe)) ${T("TargetBarSeconds")})))
+      ; neu gesehen: erst eintragen (Leben = jetzt, kein Treffer), dann lesen – Blueprint wertet „and“ nicht abgekürzt aus,
+      ; das Lesen bei leerem Array warf je Bild „index 0 … length 0“ ins Log (Crafting-Fenster 06.10.: 521-mal)
+      (if (< (Utilities|Array|FindItem ${V("SeenActors")} c) 0)
+        (Utilities|Array|Add ${V("SeenActors")} c)
+        (Utilities|Array|Add ${V("SeenHealth")} hpNow)
+        (Utilities|Array|Add ${V("HitTimes")} -100.0))
+      (bind safe (Utilities|Array|FindItem ${V("SeenActors")} c))
+      (bind dropped (< hpNow (Utilities|Array|Get(acopy) ${V("SeenHealth")} safe)))
+      (bind recent (< (- now (Utilities|Array|Get(acopy) ${V("HitTimes")} safe)) ${T("TargetBarSeconds")}))
       (bind vis (and (Class|BPCharacterBase|GetIsAlive :self c) (or (== c ${V("LockedTarget")}) (or dropped recent))))
       (Rendering|SetVisibility :self (Class|BPCharacterBase|GetStateWidget :self c) :bNewVisibility vis :bPropagateToChildren true)
       ; Handtest 04.10. (l4: Balken schwarz): ESRPG zeichnet ihn als unbeleuchtete Fläche in der Welt – die Belichtung
       ; (heller DVS-Tag) macht sie fast schwarz. Als Bildschirm-Element gilt keine Belichtung, Größe bleibt lesbar.
       (UserInterface|SetWidgetSpace :self (Class|BPCharacterBase|GetStateWidget :self c) :NewSpace "Screen")
-      (if known
-        ; erst die Trefferzeit, dann das Leben merken: "dropped" ist ein reiner Knoten und wird je Verwendung neu berechnet
-        (Utilities|Array|SetArrayElem ${V("HitTimes")} safe (select dropped now (Utilities|Array|Get(acopy) ${V("HitTimes")} safe)))
-        (Utilities|Array|SetArrayElem ${V("SeenHealth")} safe hpNow)
-        (else
-          (Utilities|Array|Add ${V("SeenActors")} c)
-          (Utilities|Array|Add ${V("SeenHealth")} hpNow)
-          (Utilities|Array|Add ${V("HitTimes")} -100.0))))))`);
+      ; erst die Trefferzeit, dann das Leben merken: "dropped" ist ein reiner Knoten und wird je Verwendung neu berechnet
+      (Utilities|Array|SetArrayElem ${V("HitTimes")} safe (select dropped now (Utilities|Array|Get(acopy) ${V("HitTimes")} safe)))
+      (Utilities|Array|SetArrayElem ${V("SeenHealth")} safe hpNow))))`);
 
 await writeFn(LO, "UpdateBars", [], `(fn UpdateBars ()
   ; alle 0,2 s, nur am eigenen Rechner (beim BeginPlay ist die Figur oft noch nicht übernommen -> hier prüfen):
