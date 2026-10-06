@@ -49,6 +49,7 @@ _2 Spieler, Play As Listen Server – erst nach s1; vor dem Play kurz klären, d
 - [ ] **k2 · Kampf · allein am Übungsplatz** (du) – b1–b4 Block und Parieren, t1, t2, t4 Treffer-Reaktion.
 - [ ] **k3 · Kampf · nie getestet** (du) – k2 Rolle nach hinten, k8 keine Rolle im Wasser oder überladen, g8 Bogenschütze, iu1 Gegenstand benutzen.
 - [ ] **k4 · Kampf · optional mit zwei Fenstern** (du) – b5 und t3.
+- [ ] **k6 · Kampf · Nachtests Gruppe 5 (Korrekturen der Nacht 07.10.)** (du) – Seite „Ash Testlauf Offen“ (https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih), Gruppe 5: ok7 Seitrolle ohne Teleport beim Loslassen, ol2 Abstand mit Lock-on, ong7 Flucht vorwärts, onr1 Regen bis 55 m (dazu stat fps), ows3 Starkregen doppelt so dicht, ows7 Spritzer-Vergleich A/B (Bilder in docs/tests/bilder), og5 Ausholen zurückgestellt.
 - [ ] **k5 · ws7 · Regen-Spritzer sehen aus wie Ringe** (gemeinsam) – Gemeinsam ansehen. Der Dach-Teil (Regen unter dem Dach) ist korrigiert und wird mit nr1 geprüft.
 - [ ] **h1 · Woche 6 · Nachtests Himmel, Wetter, Schlaf** (du) – Seite „Ash Testlauf Woche 6“ (https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf): u2 Nacht und Mond (jetzt Dynamic Volumetric Sky), w2 mehr Wolken bei Regen, n4 Nachtnebel schwächer, s5 Schlaf-Übergang („Die Nacht vergeht …“, ca. 5 s), x7 Nacht im Regen (nie getestet). Play neu starten.
 - [ ] **h2 · Woche 6 · v4 Speichern behält Uhr und Tag** (du) – Deine Frage dort war „was muss ich genau tun?“: 1 Spieler über Demo_Menu (EasySurvivalRPG › Maps), Play Standalone, Neues Spiel, im Tal ke * SetTimeOfDay 15, Esc → Speichern, Play beenden, neu starten, Laden: Uhr und Tag stimmen noch.
@@ -138,4 +139,4 @@ _keine Aktion nötig, nur damit nichts verloren geht_
 - [ ] **g10 · Arbeitsordner und Doku** (Info) – .superpowers/sdd/* (Ledger aller Entscheidungen, git-ignoriert) bleiben liegen, löschen erst auf dein Wort. ESRPG-V5-Doku: die nur-V5-Abschnitte sind noch nicht verdichtet. Anleitung docs/anleitungen/editor-einstellungen.md wird laufend ergänzt.
 - [ ] **g11 · Regeln für dieses Fenster** (Info) – Ash-Editor nur ein Fenster gleichzeitig und nur nach Absprache (vor jedem Play klären). Werkzeuge speichern nur eigene Pakete. Nur eigene Dateien per Pfad committen, nie git add -A, nie git checkout auf Ordner mit fremder Arbeit. Push nur nach deinem Ja, vorher git fetch. Interface-Chat-Dateien (brainstorm-interface.md, hud-vorbilder.md, interface-vorgabe-hud.md) nicht anfassen.
 
-Punkte gesamt: 94.
+Punkte gesamt: 95.

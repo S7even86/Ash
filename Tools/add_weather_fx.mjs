@@ -135,7 +135,9 @@ const VEC = (x, y, z) => `(Math|Vector|MakeVector :X ${x} :Y ${y} :Z ${z})`;
         :End (+ cam (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z ${T("RoofTraceHeight")}))
         :ActorsToIgnore (Utilities|Array|MakeArray (Game|GetPlayerPawn :PlayerIndex 0))))
       (Variables|Default|SetCovered covered)
-      (Variables|Default|SetRainRate (* (* Rain ${T("RainSpawnMax")}) (select covered 0.0 1.0)))
+      ; Handtest 06.10. (ws3: Starkregen sah nicht stark aus): Rate = Stärke^1,5 × Max – Nieselregen (0,3) bleibt dünn,
+      ; Starkregen (1,0) bekommt die volle, höhere Rate (RainSpawnMax 60000 auf 110 × 110 m)
+      (Variables|Default|SetRainRate (* (* (* Rain (Math|Float|Sqrt Rain)) ${T("RainSpawnMax")}) (select covered 0.0 1.0)))
       (Variables|Default|SetSnowRate (* (* Snow ${T("SnowSpawnMax")}) (select covered 0.0 1.0)))
       (Variables|Default|SetScreenWeight (* (* Rain ${T("ScreenRainWeight")}) (select covered 0.0 1.0)))
       (Transformation|SetWorldLocation :self ${V("RainFX")} :NewLocation cam)

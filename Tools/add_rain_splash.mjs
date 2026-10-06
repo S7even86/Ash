@@ -16,7 +16,10 @@ import { execFileSync } from "node:child_process";
 const TS = "NiagaraToolsets.NiagaraToolset_System";
 const SYS = { refPath: "/Game/Ash/Systems/Weather/FX/NS_AshRain.NS_AshRain" };
 const EM = "GPU_Rain_Streak";
-const D = "0.15";
+// Vergleich ws7 (07.10.): ASH_SPLASH_SCALE (Größe der Spritzer, Standard 1) und ASH_SPLASH_LIFE (Dauer in s, Standard 0,15)
+// über Umgebungsvariablen, damit Tools/compare_rain_splash.py Varianten fotografieren kann; ohne Variablen = bisheriger Stand
+const SC = parseFloat(process.env.ASH_SPLASH_SCALE || "1");
+const D = process.env.ASH_SPLASH_LIFE || "0.15";
 const ref = (scriptName = "", moduleName = "", rendererIndex = -1, inputNameStack = []) => ({ system: SYS, emitterName: EM, scriptName, moduleName, rendererIndex, inputNameStack });
 const T = p => ({ classStructOrEnum: { refPath: p } });
 const FLOAT = T("/Script/Niagara.NiagaraFloat"), INT = T("/Script/Niagara.NiagaraInt32");
@@ -54,7 +57,7 @@ const t = `saturate(Particles.AshSplashAge / ${D})`;
 const EXPR = [
   [updSet, "Particles.AshSplashAge", `${c} ? Particles.AshSplashAge + Engine.DeltaTime : 0.0`],
   [updSet, "Particles.Velocity", `${c} ? float3(0.0, 0.0, 1.0) : Particles.Velocity`],
-  [updSet, "Particles.SpriteSize", `${c} ? float2(9.0 + 6.0 * ${t}, 7.0 + 4.0 * ${t}) : Particles.SpriteSize`],
+  [updSet, "Particles.SpriteSize", `${c} ? float2(${9.0 * SC} + ${6.0 * SC} * ${t}, ${7.0 * SC} + ${4.0 * SC} * ${t}) : Particles.SpriteSize`],
   [updSet, "Particles.Color", `${c} ? float4(Particles.Color.rgb, 1.0 - ${t}) : Particles.Color`],
   [updSet, "Particles.VisibilityTag", `${c} ? 1 : 0`],
   ["KillParticles", "Kill Particles", `Particles.AshSplashAge > ${D}`],
@@ -73,6 +76,14 @@ if (topo.renderers.length < 2) {
 // also auch direkt unter Dächern, und solche Striche treffen nie eine Fläche. Jetzt 8 … 23 m über der Kamera: jeder Strich
 // fällt durchs Dach, die Tiefenpuffer-Kollision hält ihn dort an (Spritzer auf dem Dach). Lebensdauer 0,8 → 2,2 s, damit
 // er vom Entstehen bis 8 m unter die Kamera kommt (Fall 15 m/s); die Dichte um die Kamera bleibt gleich.
+// Handtest 06.10. (nr1: „in der Ferne sieht man keine Regentropfen mehr“): Kasten 85 × 85 m -> 110 × 110 m um die Kamera
+// (Höhe und Entstehungshöhe bleiben); die Spawnrate zieht der Himmels-Treiber mit (RainSpawnMax, setup_weather_fx.py)
+{
+  const size = call("GetStackInputData", { stackInputRef: ref("ParticleSpawnScript", "ShapeLocation", -1, ["Box Size"]) }).value;
+  call("SetStackInputData", { stackInputRef: ref("ParticleSpawnScript", "ShapeLocation", -1, ["Box Size"]),
+    inputData: { struct: { refPath: "/Script/CoreUObject.Vector3f" }, value: { x: 11000, y: 11000, z: size.z } } });
+  console.log(`Kasten ${size.x / 100} × ${size.y / 100} -> 110 × 110 m, Höhe ${size.z / 100} m`);
+}
 call("SetStackInputData", { stackInputRef: ref("ParticleSpawnScript", "ShapeLocation", -1, ["Box Midpoint"]),
   inputData: { struct: { refPath: "/Script/CoreUObject.Vector3f" }, value: { x: 0.5, y: 0.5, z: -0.5333 } } });
 call("SetStackInputData", { stackInputRef: ref("ParticleSpawnScript", "InitializeParticle", -1, ["Lifetime"]),

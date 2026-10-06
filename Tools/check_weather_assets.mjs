@@ -50,6 +50,9 @@ for (const [sys, module, script, input, want] of EXPECT) {
   const life = (await call("GetStackInputData", sref(["InitializeParticle", "Lifetime"]))).value.value;
   const low = (0 - mid.z) * size.z, high = (1 - mid.z) * size.z;   // Höhe über der Kamera (cm)
   console.log(`ASH-WFXASSETS NS_AshRain Entstehungshöhe ${(low / 100).toFixed(1)} … ${(high / 100).toFixed(1)} m über der Kamera, Lebensdauer ${life.toFixed(2)} s`);
+  // Handtest 06.10. (nr1): Regen auch in der Ferne -> Kasten mindestens 109 × 109 m um die Kamera
+  console.log(`ASH-WFXASSETS NS_AshRain Kasten ${(size.x / 100).toFixed(0)} × ${(size.y / 100).toFixed(0)} m`);
+  if (size.x < 10900 || size.y < 10900) errs.push(`Regen-Kasten ${(size.x / 100).toFixed(0)} × ${(size.y / 100).toFixed(0)} m – erwartet ≥ 109 × 109 m (Regen in der Ferne)`);
   if (low < 750) errs.push(`Regen entsteht ab ${(low / 100).toFixed(1)} m über der Kamera – erwartet ≥ 7,5 m (sonst Regen unter Dächern)`);
   if (life * 1500 < high + 800) errs.push(`Regen-Lebensdauer ${life.toFixed(2)} s reicht nicht vom Entstehen (${(high / 100).toFixed(1)} m) bis 8 m unter die Kamera (Fall 15 m/s)`);
 }

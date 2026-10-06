@@ -94,6 +94,8 @@ BLOCKS = [
          "k2 Rolle nach hinten, k8 keine Rolle im Wasser oder überladen, g8 Bogenschütze, iu1 Gegenstand benutzen."),
         ("k4", "du", "Kampf · optional mit zwei Fenstern",
          "b5 und t3."),
+        ("k6", "du", "Kampf · Nachtests Gruppe 5 (Korrekturen der Nacht 07.10.)",
+         f"Seite „Ash Testlauf Offen“ ({P_KAMPF}), Gruppe 5: ok7 Seitrolle ohne Teleport beim Loslassen, ol2 Abstand mit Lock-on, ong7 Flucht vorwärts, onr1 Regen bis 55 m (dazu stat fps), ows3 Starkregen doppelt so dicht, ows7 Spritzer-Vergleich A/B (Bilder in docs/tests/bilder), og5 Ausholen zurückgestellt."),
         ("k5", "gemeinsam", "ws7 · Regen-Spritzer sehen aus wie Ringe",
          "Gemeinsam ansehen. Der Dach-Teil (Regen unter dem Dach) ist korrigiert und wird mit nr1 geprüft."),
         ("h1", "du", "Woche 6 · Nachtests Himmel, Wetter, Schlaf",

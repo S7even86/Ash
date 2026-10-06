@@ -1,0 +1,438 @@
+<title>Ash Testlauf Offen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  /* Aufbau: eine Spalte, oben der feste Zählerstand, darunter Tasten/Konsole zum Aufklappen, dann die Prüfpunkte in Gruppen */
+  :root {
+    --bg: #eef0ec;
+    --panel: #f8f9f6;
+    --ink: #1f2420;
+    --muted: #5d665e;
+    --line: #d3d8d0;
+    --moss: #3f6b34;
+    --moss-soft: #dfe9d8;
+    --ember: #b4481f;
+    --ember-soft: #f4ddd2;
+    --chip: #e4e8e1;
+    --focus: #2f6fb3;
+    --font-head: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #161a17;
+      --panel: #1f2420;
+      --ink: #e7ebe4;
+      --muted: #9aa597;
+      --line: #333b34;
+      --moss: #8cc27a;
+      --moss-soft: #263a22;
+      --ember: #f08a5d;
+      --ember-soft: #3d2419;
+      --chip: #2a302b;
+      --focus: #7fb2ea;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161a17;
+    --panel: #1f2420;
+    --ink: #e7ebe4;
+    --muted: #9aa597;
+    --line: #333b34;
+    --moss: #8cc27a;
+    --moss-soft: #263a22;
+    --ember: #f08a5d;
+    --ember-soft: #3d2419;
+    --chip: #2a302b;
+    --focus: #7fb2ea;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; }
+
+  header.top { display: grid; gap: 10px; margin-bottom: 18px; }
+  .eyebrow { font-family: var(--font-head); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); }
+  h1 { font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 1.05; margin: 0; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+  .summary {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 18px;
+  }
+  .bar { flex: 1 1 220px; height: 10px; border-radius: 99px; background: var(--chip); overflow: hidden; display: flex; }
+  .bar i { display: block; height: 100%; }
+  .bar .ok { background: var(--moss); }
+  .bar .bad { background: var(--ember); }
+  .counts { display: flex; gap: 14px; font-family: var(--font-head); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .counts .c-ok { color: var(--moss); }
+  .counts .c-bad { color: var(--ember); }
+  .toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .sync { font-size: 13px; color: var(--muted); width: 100%; }
+
+  details.keys { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  details.keys summary { cursor: pointer; padding: 10px 14px; font-family: var(--font-head); font-weight: 600; font-size: 17px; }
+  .keys-body { padding: 0 14px 14px; display: grid; gap: 12px; }
+  .keys-body p { margin: 0; font-size: 15px; }
+  .keys-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  kbd { font-family: var(--font-head); font-weight: 600; font-size: 14px; background: var(--chip); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; }
+  .keys-grid span { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+  .cmds { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .cmds li { display: grid; grid-template-columns: minmax(0, 250px) 1fr; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+  code { font-family: var(--font-mono); font-size: 13px; background: var(--chip); border-radius: 5px; padding: 2px 6px; overflow-wrap: anywhere; }
+  button.cmd {
+    font-family: var(--font-mono); font-size: 13px; color: var(--ink); background: var(--chip);
+    border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; cursor: pointer;
+    display: inline-flex; align-items: baseline; gap: 6px; margin: 1px 0;
+  }
+  button.cmd::after { content: "kopieren"; font-family: var(--font-body); font-size: 11px; color: var(--muted); }
+  button.cmd.copied::after { content: "kopiert ✓"; color: var(--moss); }
+  button.cmd:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .rule { border-left: 4px solid var(--ember); padding-left: 10px; }
+  .known { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); display: grid; gap: 3px; }
+
+  section.group { margin-bottom: 22px; }
+  section.group h2 {
+    font-family: var(--font-head); font-weight: 700; font-size: 22px; margin: 0 0 8px;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  section.group h2 small { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--muted); }
+  ul.items { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+  li.item { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 12px 14px; border-top: 1px solid var(--line); border-left: 4px solid transparent; }
+  li.item:first-child { border-top: 0; }
+  li.item[data-status="ok"] { border-left-color: var(--moss); }
+  li.item[data-status="problem"] { border-left-color: var(--ember); background: var(--ember-soft); }
+  .text { min-width: 0; }
+  .text .t { font-weight: 600; }
+  .text .h { font-size: 14px; color: var(--muted); }
+  .state { display: flex; gap: 6px; align-items: flex-start; }
+  .state button {
+    font-family: var(--font-head); font-weight: 600; font-size: 15px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 7px; padding: 6px 11px; min-width: 82px;
+  }
+  .state button:focus-visible, textarea:focus-visible, .toggle input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .state button.b-ok[aria-pressed="true"] { background: var(--moss); border-color: var(--moss); color: var(--panel); }
+  .state button.b-bad[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--panel); }
+  .note { grid-column: 1 / -1; }
+  .note textarea {
+    width: 100%; box-sizing: border-box; min-height: 58px; resize: vertical;
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px;
+  }
+  .note .saved { font-size: 12px; color: var(--muted); min-height: 1em; }
+  .addnote { background: none; border: 0; padding: 0; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; justify-self: start; grid-column: 1 / -1; }
+  li.item.hide { display: none; }
+
+  @media (max-width: 560px) {
+    li.item { grid-template-columns: 1fr; }
+    .state button { flex: 1; }
+    h1 { font-size: 28px; }
+    .cmds li { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i { transition: width .25s ease; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Ash · alle offenen Handtests · Stand 07.10. nachts – neu: Gruppe 5 (Nachtests nach den Korrekturen der Nacht 06./07.10.)</div>
+    <h1>Testlauf Offen</h1>
+    <p class="lede">Von oben nach unten durchgehen. Markiere jeden Punkt mit <strong>Geht</strong> oder <strong>Problem</strong>, bei Problemen kurz aufschreiben, was passiert ist. Claude liest deine Markierungen direkt aus. Die anderen Claude-Fenster benutzen den Editor in der Zeit nicht.</p>
+  </header>
+
+  <div class="summary" id="summary">
+    <div class="counts"><span class="c-ok" id="n-ok">0 geht</span><span class="c-bad" id="n-bad">0 Probleme</span><span id="n-open">0 offen</span></div>
+    <div class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="bad" id="bar-bad"></i></div>
+    <label class="toggle"><input type="checkbox" id="only-open"> nur offene zeigen</label>
+    <div class="sync" id="sync">Verbinde …</div>
+  </div>
+
+  <details class="keys" id="keys" open>
+    <summary>Vorbereitung, Tasten und Konsole</summary>
+    <div class="keys-body">
+      <p><strong>Karte:</strong> <code>L_AshTests</code> (Content Browser: Ash › Dev › Maps).</p>
+      <p><strong>Play:</strong> Play-Menü (drei Punkte neben ▶): <strong>Number of Players = 2</strong> (ein anderes Fenster hatte 1 eingestellt), <strong>Net Mode → Play As Listen Server</strong>, dann ▶. Beim Schließen des Editors „Don't Save“.</p>
+      <p><strong>Neu: Übungsplatz.</strong> Vom Testboden dem Weg nach Osten folgen, nach ca. 25 m rechts (Schild): ein Übungs-Angreifer, der sichtbar ausholt und nur ca. 4 Schaden macht. Dort Block, Parieren und Treffer-Reaktionen allein testen.</p>
+      <p><strong>Orte auf der Testkarte:</strong> Übungspuppen am Südrand · freies Lagerfeuer in Reihe 2 · <strong>Kampfecke</strong> 120 m östlich vom Testboden, dem Weg und dem Wegweiser folgen (2 Nahkämpfer, 1 Bogenschütze, 1 Anführer, alle mit KI). Die Banditen im Ordner „Kampftest“ am Testboden stehen absichtlich still (für die automatischen Prüfungen).</p>
+      <div class="keys-grid">
+        <span><kbd>Alt</kbd> links: Rolle</span>
+        <span><kbd>LMT</kbd> angreifen</span>
+        <span><kbd>RMT</kbd> halten: blocken</span>
+        <span><kbd>Mausrad-Klick</kbd> Lock-on</span>
+        <span><kbd>V</kbd> Ich-Sicht</span>
+        <span><kbd>E</kbd> interagieren</span>
+        <span><kbd>^</kbd> Konsole</span>
+      </div>
+      <p class="rule"><strong>Konsole:</strong> nur im <strong>großen Fenster im Editor</strong> (Host): <kbd>^</kbd>, Befehl einfügen, <kbd>Enter</kbd>. Klick auf einen Befehl kopiert ihn.</p>
+      <ul class="cmds">
+        <li><span data-cmd="ke * SetTimeOfDay 22"></span><span>Uhr stellen (0 bis 24)</span></li>
+        <li><span data-cmd="ke * SetWeatherIndex 2"></span><span>Wetter: 0 klar, 1 Nebel, 2 Regen, 3 bewölkt</span></li>
+        <li><span data-cmd="ke * SetRainStrength 0.3"></span><span>Regenstärke 0 bis 1</span></li>
+      </ul>
+      <p><strong>Danach:</strong> Block 4 (neues Tal) läuft über die eigene Seite <a href="https://claude.ai/artifact/Q4meesYQYoRyN9FRFen9VA">Ash Testlauf Tal</a>.</p>
+    </div>
+  </details>
+
+  <main id="groups"></main>
+</div>
+
+<script>
+const GROUPS = [
+  { id: "k", title: "1 · Rolle", hint: "Testkarte, 2 Spieler", items: [
+    ["k1", "Rolle in Bewegungsrichtung", "Beim Laufen nach vorn/hinten/links/rechts Alt drücken: die Figur rollt in diese Richtung."],
+    ["k2", "Ohne Bewegung nach hinten", "Stehen bleiben und Alt drücken: Rolle nach hinten."],
+    ["k3", "Kostet Ausdauer, kurze Pause", "Ausdauerbalken sinkt sichtbar (20). Sofort nochmal Alt: keine zweite Rolle (0,8 s Pause)."],
+    ["k4", "Treffer während der Rolle", "Der Mitspieler schlägt zu, während du rollst: kein Schaden."],
+    ["k5", "Nicht mitten im Angriff", "Angreifen und während des Schlags Alt drücken: keine Rolle."],
+    ["k6", "Mitspieler rollt", "Im zweiten Fenster ohne Bewegung Alt: Rolle nach hinten, in beiden Fenstern gleich, ohne Zurückspringen."],
+    ["k7", "Aussehen", "Sieht die Rolle gut aus (Länge, Weite)? Die Kamera springt dabei nicht mehr kurz zur Seite."],
+    ["k8", "Keine Rolle im Wasser und mit zu schwerem Rucksack", "Rucksack überladen (z. B. viele Steine) und Alt: keine Rolle. Im Wasser schwimmen und Alt: keine Rolle – Testbecken auf der Testkarte: vom Start ca. 15 m nach hinten (Westen), über die Rampe hinein oder von der Ostkante hineinspringen."],
+  ]},
+  { id: "b", title: "1 · Block und Parieren", hint: "Testkarte, 2 Spieler", items: [
+    ["b1", "Block von vorn hält", "Übungsplatz: rechte Maustaste halten, der Übungs-Angreifer schlägt von vorn: kein Schaden, Ausdauer sinkt (10)."],
+    ["b2", "Von hinten trifft immer", "Übungsplatz: weiter blocken und dem Angreifer Rücken oder Seite zudrehen: Treffer."],
+    ["b3", "Parieren", "Übungsplatz: erst kurz bevor sein Schlag trifft die rechte Maustaste drücken (er holt jetzt sichtbar aus): kein Schaden, keine Ausdauer-Kosten, er steht kurz still."],
+    ["b4", "Ohne Ausdauer bricht der Block", "Übungsplatz: mit fast leerer Ausdauer blocken: der Schlag geht durch."],
+    ["b5", "Mitspieler blockt und pariert", "Optional (zwei Fenster nötig): du schlägst, der Mitspieler blockt bzw. pariert im zweiten Fenster."],
+    ["b6", "Kein Dauer-Parieren", "Rechte Maustaste schnell antippen: Parieren klappt nur alle ca. 0,5 s, dazwischen ist es ein normaler Block (kostet Ausdauer)."],
+    ["b7", "Feuer lässt sich nicht blocken", "Ins freie Lagerfeuer (Reihe 2) stellen und blocken: du nimmst trotzdem Schaden."],
+  ]},
+  { id: "a", title: "1 · Ausdauer", hint: "Testkarte", items: [
+    ["a1", "Angriffe kosten Ausdauer", "Mehrmals schnell schlagen: nach etwa 6 Schlägen ist die Ausdauer leer."],
+    ["a2", "Erholung nach kurzer Pause", "Nach dem letzten Schlag: etwa 1 s nichts, dann füllt sich der Balken (ca. 7 s bis voll). Fühlt sich das gut an?"],
+  ]},
+  { id: "l", title: "1 · Lock-on und Lebensbalken", hint: "Übungspuppen am Südrand", items: [
+    ["l1", "Ziel fassen", "Zu einer Übungspuppe schauen, Mausrad-Klick: die Kamera bleibt auf ihr, ohne Ruckeln, auch wenn du die Maus bewegst."],
+    ["l2", "Rolle um das Ziel", "Mit Lock-on seitlich laufen und Alt: du rollst seitlich um die Puppe."],
+    ["l3", "Lösen", "Nochmal Mausrad-Klick: Kamera wieder frei. Weit weglaufen (über 30 m) löst ebenfalls."],
+    ["l4", "Lebensbalken nur am Ziel", "Über den Puppen ist kein Balken, außer bei der anvisierten."],
+    ["l5", "Balken nach Treffer", "Ohne Lock-on eine Puppe schlagen: ihr Balken erscheint für ca. 5 s."],
+  ]},
+  { id: "t", title: "1 · Treffer-Reaktion", hint: "Testkarte, 2 Spieler", items: [
+    ["t1", "Von vorn / hinten / links / rechts", "Übungsplatz: den Angreifer von vorn, hinten, links und rechts schlagen lassen (umdrehen): je Richtung eine andere Reaktion."],
+    ["t2", "Dauer der Reaktion", "Sind die Reaktionen zu lang, zu kurz oder passend?"],
+    ["t3", "Mitspieler sieht es", "Optional (zwei Fenster): im anderen Fenster ist die Reaktion auch zu sehen."],
+    ["t4", "Kein Dauer-Taumeln", "Übungsplatz: mehrere Treffer kurz hintereinander: nur eine Reaktion, danach kannst du dich wieder wehren (2,5 s Pause)."],
+  ]},
+  { id: "s", title: "1 · Schadenszahlen und Ich-Sicht", hint: "Testkarte", items: [
+    ["s1", "Schadenszahlen standardmäßig aus", "Beim Schlagen erscheinen keine Zahlen."],
+    ["s2", "Einschaltbar", "Esc → Settings → Game: „Show floating text“ an → Zahlen erscheinen. Danach wieder aus."],
+    ["i1", "Kämpfen in der Ich-Sicht", "Mit V in die Ich-Sicht, schlagen, blocken, rollen. Wirkt es gut? Bekannt: bei der Rolle geht die Kamera mit dem Kopf fast bis zum Boden. Wenn es nicht gut wirkt: Problem markieren – dann schaltet die Kamera im Kampf automatisch auf Schulter-Sicht."],
+  ]},
+  { id: "g", title: "2 · Banditen", hint: "Kampfecke, 120 m östlich vom Testboden", items: [
+    ["g1", "Aussehen", "Die Banditen-Figuren bewegen sich passend zur Animation (Füße am Boden, Waffe in der Hand), auch im zweiten Fenster."],
+    ["g2", "Greifen dich an, nicht einander", "Sie kommen auf Sicht. Trifft ein Bandit versehentlich einen Kameraden, zuckt der kurz, verliert aber kein Leben."],
+    ["g3", "Bewegung wirkt menschlich", "Anlaufen, Verfolgen und Umstellen im Kampf – jetzt weicher als „wie Bots“?"],
+    ["g4", "Verteilen sich um dich", "Nahkämpfer und Anführer kommen von verschiedenen Seiten statt alle von einer."],
+    ["g5", "Ansturm des Anführers", "Aus 6–12 m holt er kurz aus (0,6 s) und stürmt los. Rolle im richtigen Moment = kein Treffer."],
+    ["g6", "Parieren und Taumeln", "Einen Schlag parieren: der Bandit steht ca. 1,5 s still. Viele schnelle Treffer: er taumelt nicht dauerhaft."],
+    ["g7", "Flucht", "Unter einem Viertel Leben flieht der Bandit und greift nicht mehr an."],
+    ["g8", "Bogenschütze", "Hält Abstand und trifft dich (bisher traf er selten)."],
+    ["g9", "Härte", "Nahkämpfer (ca. 30 je Treffer) und Anführer (ca. 40) töten dich in 2–3 s Dauerkombo. Fordernd-fair oder zu hart?"],
+  ]},
+  { id: "ws", title: "3 · Wetter", hint: "Testkarte · Konsole im Host-Fenster", items: [
+    ["ws1", "Bewölkt", "ke * SetWeatherIndex 3: grauer Himmel, gedämpfte Sonne, kein Regen; oben rechts steht „bewölkt“."],
+    ["ws2", "Nieselregen", "ke * SetWeatherIndex 2, dann ke * SetRainStrength 0.3: deutlich dünnerer Regen, Anzeige „Nieselregen“, im zweiten Fenster genauso."],
+    ["ws3", "Starkregen", "ke * SetRainStrength 1: dichter Regen, Anzeige „Starkregen“."],
+    ["ws7", "Regen-Spritzer", "Bei Regen auf den Boden schauen: kleine Wasserkronen, wo Tropfen aufschlagen."],
+    ["ws5", "Spieltag 60 Minuten", "Uhr oben rechts beobachten: eine Spielstunde dauert ca. 2,5 Minuten."],
+    ["ws6", "Nach dem Schlafen neues Wetter", "ke * SetWeatherIndex 2 und ke * SetTimeOfDay 22, beide schlafen: am Morgen ist das Wetter neu bestimmt (klar, bewölkt, Nebel oder wieder Regen)."],
+    ["ws4", "Wetter folgt aufeinander", "Nebenbei beim weiteren Testen: Regen kommt nie direkt aus klarem Himmel, sondern nach „bewölkt“ oder Nebel."],
+  ]},
+  { id: "n", title: "3 · Nachtests nach Korrektur", hint: "Testkarte", items: [
+    ["o4", "Kein „Die Nacht vergeht“ beim Einloggen", "Play neu starten: beim Start kein schwarzes Bild mit „Die Nacht vergeht …“ (nur noch nach dem Schlafen)."],
+    ["lf2", "Lagerfeuer: dicht daneben stehen", "Direkt neben das freie Lagerfeuer (Reihe 2) stellen: kein Schaden mehr (Schadensradius jetzt 65 cm statt 3 m), „gefühlt“ steigt deutlich."],
+    ["lf3", "Lagerfeuer: Kochen und Herstellen", "Neben dem Feuer E: das Herstellen-Fenster geht auf, ohne dass du Schaden nimmst."],
+    ["iu1", "Gegenstand benutzen (neu)", "Etwas essen, trinken und einen Trank benutzen (aus dem Inventar oder der Schnellleiste): wirkt (Hunger/Durst/Leben steigt) und wird verbraucht – auch im zweiten Fenster. Hintergrund: das Wasser-Fenster hat das Benutzen von Gegenständen für den Wasserkrug erweitert."],
+    ["lf4", "Lagerfeuer: Hineinlaufen tut weh", "Direkt in die Flammen laufen: Leben sinkt (ca. 10 pro Sekunde). Ein Schritt heraus: kein Schaden mehr."],
+  ]},
+  { id: "nn", title: "4 · Nachtests nach den Korrekturen vom 06.10.", hint: "Testkarte, Kampfecke · 2 Spieler", items: [
+    ["nr1", "Kein Regen unter dem Dach", "ke * SetWeatherIndex 2 und ke * SetRainStrength 1, dann unter ein Dach stellen: unter dem Dach fallen keine Tropfen mehr (der Regen entsteht jetzt hoch über dir und trifft das Dach). Die Spritzer am Boden (Ringe statt Kronen) schauen wir später gemeinsam an."],
+    ["ng8b", "Bogenschütze trifft öfter", "Kampfecke: der Bogenschütze zielt jetzt fest auf dich und trifft deutlich öfter. Er streut noch etwas (ESRPG-Standard ca. ±5°). Zu genau, zu ungenau oder passend?"],
+    ["ng5b", "Nach dem Ansturm kurze Pause", "Kampfecke: den Ansturm des Anführers einstecken – danach folgt nicht sofort ein Schwerthieb, sondern erst nach ca. 3 s."],
+    ["ng6b", "Ansturm parieren", "Den Ansturm des Anführers parieren (rechte Maustaste kurz vor dem Treffer): er bricht ab und steht kurz still statt weiterzustürmen."],
+    ["ng7b", "Flucht mitten im Ansturm", "Den Anführer unter ein Viertel Leben bringen, während er ausholt oder stürmt: er flieht in normalem Tempo (nicht im Sturmtempo rückwärts)."],
+    ["ng4b", "Alle Nahkämpfer schlagen zu", "Kampfecke: wenn sich die Nahkämpfer um dich verteilt haben, greift jeder etwa alle 3 s an – keiner steht nur herum."],
+    ["ni1b", "V im Kampf", "In der Ich-Sicht blocken: die Kamera geht automatisch in die Schulter-Sicht. Jetzt V: Ich-Sicht – und sie bleibt, solange du kämpfst. Nochmal V: Schulter-Sicht – und die bleibt auch nach dem Kampf."],
+  ]},
+  { id: "n7", title: "5 · Nachtests nach den Korrekturen der Nacht 06./07.10.", hint: "Testkarte, Kampfecke · 2 Spieler", items: [
+    ["ok7", "Seitrolle: Loslassen ohne Teleport", "Seitlich laufen (A oder D halten), Alt drücken und während der Rolle die Taste loslassen: kein kleiner Sprung zurück mehr. Während der Rolle ist deine Bewegungseingabe kurz aus (0,95 s), danach sofort wieder an – fühlt sich das gut an?"],
+    ["ol2", "Seitrolle mit Lock-on um das Ziel", "Lock-on auf einen Banditen oder eine Puppe, 3 m Abstand, seitlich rollen: der Abstand bleibt ungefähr gleich (Bogen um das Ziel). Bitte einmal ohne und einmal mit gehaltener Seitentaste."],
+    ["ong7", "Flucht vorwärts", "Einen Banditen (auch den Anführer) unter ein Viertel Leben bringen: er dreht sich weg und rennt vorwärts davon – nicht mehr rückwärts mit dem Gesicht zu dir."],
+    ["onr1", "Regen auch in der Ferne", "ke * SetWeatherIndex 2 und ke * SetRainStrength 1: Regen ist jetzt bis ca. 55 m um dich zu sehen (vorher 42 m). Ist das weit genug? Bitte auch stat fps im Regen ansehen (mehr Tropfen)."],
+    ["ows3", "Starkregen dichter", "ke * SetRainStrength 0.3, dann 1: Starkregen ist jetzt doppelt so dicht wie vorher, Nieselregen gleich dünn. Deutlicher Unterschied?"],
+    ["ows7", "Spritzer: Vergleich A/B", "Claude hat zwei Fotos gemacht (docs/tests/bilder/regen_spritzer_A_aktuell.png und _B_doppelt.png): A = heutige Spritzer, B = doppelt so groß. Welche Richtung – oder sind die „Ringe“ die Pfützen-Ringe des nassen Bodens?"],
+    ["og5", "Ausholen der Banditen (zurückgestellt)", "Sound und sichtbare Ausholen-Animation kommen mit dem Animations-Kapitel (keine lizenzierte Quelle im Projekt). Nur zur Kenntnis – Geht = gelesen."],
+  ]},
+];
+const ALL = GROUPS.flatMap(g => g.items.map(([id]) => id));
+const state = {};           // id -> {status, note}
+let db = null, canWrite = true;
+const LOCAL_KEY = "ash-offen-checks";
+
+function loadLocal() {
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}")); } catch (e) {}
+}
+function saveLocal() {
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function build() {
+  const root = document.getElementById("groups");
+  for (const g of GROUPS) {
+    const sec = document.createElement("section");
+    sec.className = "group";
+    const h2 = document.createElement("h2");
+    h2.textContent = g.title;
+    if (g.hint) { const s = document.createElement("small"); s.textContent = g.hint; h2.append(s); }
+    const ul = document.createElement("ul");
+    ul.className = "items";
+    for (const [id, title, hint] of g.items) {
+      const li = document.createElement("li");
+      li.className = "item"; li.id = "item-" + id; li.dataset.status = "open";
+      li.innerHTML = `
+        <div class="text"><div class="t"></div><div class="h"></div></div>
+        <div class="state" role="group">
+          <button type="button" class="b-ok" id="ok-${id}" aria-pressed="false">Geht</button>
+          <button type="button" class="b-bad" id="bad-${id}" aria-pressed="false">Problem</button>
+        </div>
+        <button type="button" class="addnote" id="addnote-${id}">Notiz hinzufügen</button>
+        <div class="note" hidden><textarea id="note-${id}" placeholder="Was ist passiert?"></textarea><div class="saved"></div></div>`;
+      li.querySelector(".t").textContent = title;
+      fillHint(li.querySelector(".h"), hint);
+      li.querySelector(".state").setAttribute("aria-label", title);
+      li.querySelector(".b-ok").addEventListener("click", () => setStatus(id, "ok"));
+      li.querySelector(".b-bad").addEventListener("click", () => setStatus(id, "problem"));
+      li.querySelector(".addnote").addEventListener("click", () => { showNote(li, true); li.querySelector("textarea").focus(); });
+      const ta = li.querySelector("textarea");
+      let timer = null;
+      ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => saveNote(id, ta.value), 800); });
+      ta.addEventListener("blur", () => { clearTimeout(timer); saveNote(id, ta.value); });
+      ul.append(li);
+    }
+    sec.append(h2, ul);
+    root.append(sec);
+  }
+}
+
+// Befehle "ke * Name Zahl" im Text werden zu Knöpfen, die den Befehl kopieren
+const CMD = /(ke \* [A-Za-z]+ [0-9.]+)/g;
+function cmdButton(cmd) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "cmd"; b.textContent = cmd;
+  b.title = "Befehl kopieren";
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(cmd); }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(b);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    b.classList.add("copied");
+    setTimeout(() => b.classList.remove("copied"), 1600);
+  });
+  return b;
+}
+function fillHint(el, text) {
+  el.textContent = "";
+  for (const part of text.split(CMD)) {
+    if (!part) continue;
+    el.append(CMD.test(part) ? cmdButton(part) : document.createTextNode(part));
+    CMD.lastIndex = 0;
+  }
+}
+document.querySelectorAll("[data-cmd]").forEach(el => el.replaceWith(cmdButton(el.dataset.cmd)));
+
+function showNote(li, on) {
+  li.querySelector(".note").hidden = !on;
+  li.querySelector(".addnote").hidden = on;
+}
+
+function render() {
+  let ok = 0, bad = 0;
+  const onlyOpen = document.getElementById("only-open").checked;
+  for (const id of ALL) {
+    const s = state[id] || {};
+    const status = s.status || "open";
+    if (status === "ok") ok++; else if (status === "problem") bad++;
+    const li = document.getElementById("item-" + id);
+    li.dataset.status = status;
+    li.querySelector(".b-ok").setAttribute("aria-pressed", String(status === "ok"));
+    li.querySelector(".b-bad").setAttribute("aria-pressed", String(status === "problem"));
+    const ta = li.querySelector("textarea");
+    if (document.activeElement !== ta) ta.value = s.note || "";
+    showNote(li, status === "problem" || !!s.note || document.activeElement === ta);
+    li.classList.toggle("hide", onlyOpen && status === "ok");
+  }
+  const n = ALL.length;
+  document.getElementById("n-ok").textContent = ok + " geht";
+  document.getElementById("n-bad").textContent = bad + (bad === 1 ? " Problem" : " Probleme");
+  document.getElementById("n-open").textContent = (n - ok - bad) + " offen";
+  document.getElementById("bar-ok").style.width = (ok / n * 100) + "%";
+  document.getElementById("bar-bad").style.width = (bad / n * 100) + "%";
+}
+
+function setSync(text) { document.getElementById("sync").textContent = text; }
+
+async function write(id) {
+  const s = state[id] || {};
+  saveLocal();
+  if (!db || !canWrite) return;
+  try {
+    await db.doc("checks/" + id).set({ status: s.status || "open", note: s.note || "", updatedAt: new Date().toISOString() });
+    setSync("Gespeichert – Claude sieht deine Markierungen.");
+  } catch (e) {
+    if (e && e.code === "invalid_argument") { canWrite = false; setSync("Nur lesen: Du kannst hier nichts ändern."); }
+    else setSync("Speichern gerade nicht möglich – die Markierung bleibt in diesem Browser erhalten.");
+  }
+}
+
+function setStatus(id, status) {
+  const cur = state[id] || {};
+  const next = cur.status === status ? "open" : status;   // nochmal klicken = zurück auf offen
+  state[id] = { ...cur, status: next };
+  render();
+  write(id);
+}
+
+function saveNote(id, value) {
+  const cur = state[id] || {};
+  if ((cur.note || "") === value) return;
+  state[id] = { ...cur, note: value };
+  const saved = document.querySelector("#item-" + id + " .saved");
+  if (saved) saved.textContent = "Notiz gespeichert";
+  render();
+  write(id);
+}
+
+document.getElementById("only-open").addEventListener("change", render);
+loadLocal();
+build();
+render();
+
+(async () => {
+  try { db = window.claude ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) { setSync("Ohne Verbindung: Markierungen bleiben nur in diesem Browser."); return; }
+  setSync("Verbunden – Claude sieht deine Markierungen.");
+  db.collection("checks").onSnapshot(snap => {
+    for (const d of snap.docs) {
+      const v = d.data();
+      if (v) state[d.id] = { status: v.status || "open", note: v.note || "" };
+    }
+    saveLocal();
+    render();
+  }, err => setSync(err && err.code === "revoked" ? "Zugriff beendet." : "Live-Abgleich unterbrochen – bitte Seite neu laden."));
+})();
+</script>

@@ -77,7 +77,7 @@ DRIVER_MGE = "/Game/Ash/Systems/Weather/BP_AshSkyDriver_MGE"
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 DEFAULTS = {
     DRIVER: {
-        "RainSpawnMax": 18000.0,     # Tropfen je Sekunde bei vollem Regen (Fläche 45 × 45 m um die Kamera)
+        "RainSpawnMax": 60000.0,     # Tropfen je Sekunde bei vollem Regen (Fläche 110 × 110 m um die Kamera; 06.10. ws3/nr1: vorher 18000 auf 85 × 85 m; Rate = Stärke^1,5 × Max)
         "SnowSpawnMax": 12000.0,     # Flocken je Sekunde bei vollem Schneefall
         "RainFallSpeed": 1500.0,     # cm/s
         "WetUpSeconds": 45.0,        # so lange, bis der Boden bei Regen ganz nass ist
