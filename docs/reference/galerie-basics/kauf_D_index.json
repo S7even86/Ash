@@ -1,0 +1,703 @@
+[
+ {
+  "nr": 1,
+  "uid": "8c74c30c-09c6-4f3f-a2d0-a5cfcaf5786b",
+  "t": "HB Medieval Weapons Pack 3",
+  "seller": "HB",
+  "price": 5.34,
+  "free": false,
+  "rating": 5.0,
+  "n": 3,
+  "fmts": [
+   "unreal-engine"
+  ],
+  "lic": {
+   "Personal": 5.34,
+   "Professional": 10.68
+  },
+  "td": "",
+  "desc": "Two types of medieval spears, 1 medieval style longbow with arrow and one medieval crossbow with bolt. Relatively low poly counts with LOD, clean texturing and normal maps for easily adding your own personal design touch and simple, low instruction, ",
+  "ai": false
+ },
+ {
+  "nr": 2,
+  "uid": "ff4ad8c6-9539-4ef7-98a2-d02d30f87706",
+  "t": "Medieval Weapons: Realistic",
+  "seller": "DerelictAssets",
+  "price": 17.82,
+  "free": false,
+  "rating": 5.0,
+  "n": 1,
+  "fmts": [
+   "unreal-engine"
+  ],
+  "lic": {
+   "Personal": 17.82,
+   "Professional": 17.82
+  },
+  "td": "",
+  "desc": " An arsenal of 30 weapons (26 melee, 4 ranged, 2 projectiles), built to real world scale based on archeological data and replicas. All weapons are rigged with ranged variations also being animated. Made with quality in mind, the provided 4k textures ",
+  "ai": false
+ },
+ {
+  "nr": 3,
+  "uid": "906bc482-d75b-48dd-ab80-3dc6e12ad2aa",
+  "t": "HB Medieval Weapons",
+  "seller": "HB",
+  "price": 10.68,
+  "free": false,
+  "rating": 4.87,
+  "n": 15,
+  "fmts": [
+   "unreal-engine"
+  ],
+  "lic": {
+   "Personal": 10.68,
+   "Professional": 21.38
+  },
+  "td": "",
+  "desc": "A Medieval Weapons Pack that includes - 4 Swords, each with their own scabbard - 2 Axes - 2 Maces - 2 Spears - 1 Longbow, with arrow - 1 Crossbow, with crossbow bolt The weapons are supplied as a basic set that can be used as is, or easily modified t",
+  "ai": false
+ },
+ {
+  "nr": 4,
+  "uid": "b321ba83-4864-42f7-a8b5-c2501d145bc2",
+  "t": "Modular Longbow Pack - Game-Ready",
+  "seller": "Kozak Assets",
+  "price": 35.65,
+  "free": false,
+  "rating": 4.67,
+  "n": 3,
+  "fmts": [
+   "unreal-engine"
+  ],
+  "lic": {
+   "Personal": 35.65,
+   "Professional": 71.31
+  },
+  "td": "",
+  "desc": " Longbow Animation Demo A modular longbow asset pack designed for real-time applications in Unreal Engine, with a focus on performance, flexibility, and production-ready workflows. The pack includes a collection of longbows, arrows, and quivers struc",
+  "ai": false
+ },
+ {
+  "nr": 5,
+  "uid": "2c871a71-d446-43d9-8a47-8166759b725e",
+  "t": "Animated Medieval Bows",
+  "seller": "Ironbelly Studios Inc",
+  "price": 22.27,
+  "free": false,
+  "rating": 2.93,
+  "n": 15,
+  "fmts": [
+   "unreal-engine"
+  ],
+  "lic": {
+   "Personal": 22.27,
+   "Professional": 44.56
+  },
+  "td": "",
+  "desc": " Preview: https://youtu.be/rvDK21a2zVs Take aim with this Medieval Bows. A Longbow, Recurved bow and Homemade bow. This pack also includes a set of animated FP arms. The perfect pack for any project set in the days of yore. ",
+  "ai": false
+ },
+ {
+  "nr": 6,
+  "uid": "15b37592-0512-485f-9f50-978416968577",
+  "t": "Animated Bow",
+  "seller": "Animate01",
+  "price": 7.12,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "unreal-engine"
+  ],
+  "lic": {
+   "Personal": 7.12,
+   "Professional": 7.12
+  },
+  "td": "",
+  "desc": " Animated Bow with Arrow and Quiver, Materials, Textures and 4 Animation including: String Pull String Release String Idle Complete Animation Short Preview video here : https://youtu.be/1I-foHV2L3s ",
+  "ai": false
+ },
+ {
+  "nr": 7,
+  "uid": "29d3de0e-4cb5-43fe-8cca-0f789beefa50",
+  "t": "Medieval Ranged Weapons",
+  "seller": "Polygonmaker",
+  "price": 17.82,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "unreal-engine"
+  ],
+  "lic": {
+   "Personal": 17.82,
+   "Professional": 35.65
+  },
+  "td": "",
+  "desc": " PBR shaders and hand made LODs and textures There are two versions for the bows: Default: Original rig with some animations IK: Rig with extra bones for the bow flexion and one single bone for the string -Longbow -Composite Bow -Short Bow -Orc Bow -",
+  "ai": false
+ },
+ {
+  "nr": 8,
+  "uid": "7d318b5c-0df7-4adf-9fe7-569c2874c6f1",
+  "t": "Knight bow quiver arrow",
+  "seller": "Haridon",
+  "price": 17.82,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "unreal-engine",
+   "unity",
+   "blender",
+   "fbx",
+   "obj",
+   "additional-files"
+  ],
+  "lic": {
+   "Personal": 17.82,
+   "Professional": 89.14
+  },
+  "td": "",
+  "desc": " From pack - Stylized bows Rig simple, only for a bowstring 2 Materials, 1 for bow 1 for quiver with arrow. Padding on 4k texture - 8 px. Knight_Bow_1 - 6614 Tris (Bow have 12 equipment options) Knight_Arrow - 916 Tris (2 version, one without feather",
+  "ai": false
+ },
+ {
+  "nr": 9,
+  "uid": "27d4e62c-ff87-4200-87f6-903994c9af3e",
+  "t": "PBR Medieval Arrows Bows Сrossbows Kit (57 assets)",
+  "seller": "OlegVerenko",
+  "price": 26.73,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "3ds-max",
+   "additional-files",
+   "unreal-engine",
+   "obj",
+   "fbx",
+   "blender",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 26.73,
+   "Professional": 89.14
+  },
+  "td": "",
+  "desc": " This package contains high-quality PBR assets and props to build a game, environment, cinematics, and CGI video. A collection of intricately designed fantasy-style bows, arrows, and crossbows. Each asset has a unique aesthetic, combining organic, me",
+  "ai": false
+ },
+ {
+  "nr": 10,
+  "uid": "f986cd35-df47-441f-81c7-94e422a8a3b2",
+  "t": "Medieval Bow Pack",
+  "seller": "Empty Publishing",
+  "price": 40.1,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "unreal-engine",
+   "fbx",
+   "blender"
+  ],
+  "lic": {
+   "Personal": 40.1,
+   "Professional": 89.14
+  },
+  "td": "",
+  "desc": " Medieval Bow – Weapon Pack A complete medieval archery set for Unreal Engine 5: 10 skeletal bows with a ready-to-use draw animation, plus 10 static arrow types. All bows share a single animation, keeping things simple to integrate. The whole pack co",
+  "ai": false
+ },
+ {
+  "nr": 11,
+  "uid": "b9b51e6a-c8b8-4cf0-93c0-65b8aed1cd1d",
+  "t": "Bow",
+  "seller": "Naked Singularity Studio - Fantasy",
+  "price": 53.48,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "unreal-engine",
+   "maya",
+   "fbx",
+   "additional-files"
+  ],
+  "lic": {
+   "Personal": 53.48,
+   "Professional": 71.31
+  },
+  "td": "",
+  "desc": " ------------------------------------------------ ⚜️ GENERAL INFORMATION ⚜️ ---------------------------------------------------- 10+ Dark Fantasy Bow. Archery Bow. ------------------------------------------------------- ⚔️ FEATURES ⚔️ ---------------",
+  "ai": false
+ },
+ {
+  "nr": 12,
+  "uid": "95fd79f9-ce9d-4ec3-a9be-8aa74bb24f32",
+  "t": "Recurve Bow",
+  "seller": "jourverse",
+  "price": 0.0,
+  "free": true,
+  "rating": 5.0,
+  "n": 2,
+  "fmts": [
+   "blender",
+   "converted-files"
+  ],
+  "lic": {
+   "CC-BY": 0.0
+  },
+  "td": "",
+  "desc": " Rigged Bow In archery, a recurve bow is one of the main shapes a bow can take, with limbs that curve away from the archer when unstrung. A recurve bow stores more energy and delivers energy more efficiently than the equivalent straight-limbed bow, g",
+  "ai": false
+ },
+ {
+  "nr": 13,
+  "uid": "b84e7288-045c-4a57-a9c8-8d61b5e176ff",
+  "t": "Medieval Wooden Longbow – Game Ready PBR Weapon",
+  "seller": "Sadra",
+  "price": 0.0,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "obj",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 0.0,
+   "Professional": 0.0
+  },
+  "td": "",
+  "desc": " High-quality medieval wooden longbow, optimized for real-time applications and game engines. This asset is designed as a game-ready prop suitable for fantasy, medieval, historical, and RPG environments. Features: Game Ready Clean topology PBR textur",
+  "ai": false
+ },
+ {
+  "nr": 14,
+  "uid": "3757e61f-5df1-41cc-a3a8-d5cba56116b0",
+  "t": "Wooden Bow – Realistic Game-Ready 3D Model",
+  "seller": "GAMICO",
+  "price": 1.77,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx"
+  ],
+  "lic": {
+   "Personal": 1.77,
+   "Professional": 5.34
+  },
+  "td": "",
+  "desc": " This is a realistic wooden bow 3D model, designed for use in survival, medieval, or open-world games. The model features hand-crafted details, aged textures, and a functional design that fits perfectly into archery-based combat systems or hunting me",
+  "ai": false
+ },
+ {
+  "nr": 15,
+  "uid": "36e44458-e08d-46fe-8f26-3b55558d6194",
+  "t": "Historic Medieval Weapon Quiver Leather Full 01",
+  "seller": "Quixel Megascans",
+  "price": 1.77,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "converted-files",
+   "z-brush",
+   "additional-files",
+   "gltf"
+  ],
+  "lic": {
+   "Personal": 1.77,
+   "Professional": 17.82
+  },
+  "td": "",
+  "desc": " Step back in time with ‘ Medieval Weapons ’ themed assets and immerse yourself in the world of chivalry, epic battles, and grand castle life. Now offering a range of weapons that were once the tools of knights, vikings, and warriors. Don't just tell",
+  "ai": false
+ },
+ {
+  "nr": 16,
+  "uid": "4faf20e1-9b80-4adc-82b2-d37e367a7b47",
+  "t": "Wooden Bow Game Ready Model",
+  "seller": "Kaagan",
+  "price": 2.66,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "obj"
+  ],
+  "lic": {
+   "Personal": 2.66,
+   "Professional": 4.44
+  },
+  "td": "",
+  "desc": " Bow Game Ready Model High Quality Textures Low Poly Model Model has no n-gons and overlapping UV's, ready to use any game engine File FORMATS: .glTF .fbx .obj .mtl 1x 2048x2048 Bow Material (PBR Metallic Roughness AO ) You can ask for different text",
+  "ai": false
+ },
+ {
+  "nr": 17,
+  "uid": "aa6895c8-bcf8-4b8d-9a09-8f7f7b8a0471",
+  "t": "Historic Medieval Weapon Bow Wood 02",
+  "seller": "Quixel Megascans",
+  "price": 2.66,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "converted-files",
+   "z-brush",
+   "additional-files",
+   "gltf"
+  ],
+  "lic": {
+   "Personal": 2.66,
+   "Professional": 26.73
+  },
+  "td": "",
+  "desc": " Step back in time with ‘ Medieval Weapons ’ themed assets and immerse yourself in the world of chivalry, epic battles, and grand castle life. Now offering a range of weapons that were once the tools of knights, vikings, and warriors. Don't just tell",
+  "ai": false
+ },
+ {
+  "nr": 18,
+  "uid": "b2efd0bc-48c9-4b3f-bb22-6f52373d6151",
+  "t": "Historic Medieval Weapon Bow Wood 01",
+  "seller": "Quixel Megascans",
+  "price": 2.66,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "converted-files",
+   "z-brush",
+   "additional-files",
+   "gltf"
+  ],
+  "lic": {
+   "Personal": 2.66,
+   "Professional": 26.73
+  },
+  "td": "",
+  "desc": " Step back in time with ‘ Medieval Weapons ’ themed assets and immerse yourself in the world of chivalry, epic battles, and grand castle life. Now offering a range of weapons that were once the tools of knights, vikings, and warriors. Don't just tell",
+  "ai": false
+ },
+ {
+  "nr": 19,
+  "uid": "a6a36f19-9953-41a8-8f30-ef07cb133454",
+  "t": "Traditional Recurve Wooden Long Bow with Wrapped Grip",
+  "seller": "3dia",
+  "price": 2.66,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "additional-files",
+   "converted-files",
+   "obj"
+  ],
+  "lic": {
+   "Personal": 2.66,
+   "Professional": 2.66
+  },
+  "td": "",
+  "desc": " Clean topology No overlapping smart optimum unwrapped UVs High-quality realistic textures FBX, OBJ, gITF, USDZ (request other formats) PBR or Classic ToS (The most flexible terms) Derivative versions of our models (changing the texture or the form) ",
+  "ai": false
+ },
+ {
+  "nr": 20,
+  "uid": "a9728983-f1d6-4658-a15e-d67c7751d303",
+  "t": "Wooden Bow & Arrow - Game Asset | PBR | Low-poly |",
+  "seller": "Heledahn",
+  "price": 3.55,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "obj",
+   "blender",
+   "glb",
+   "fbx"
+  ],
+  "lic": {
+   "Personal": 3.55,
+   "Professional": 5.34
+  },
+  "td": "",
+  "desc": " Check out my website for more products and better deals! 👉 SM5 by Heledahn 👈 This is a digital 3d model of a wooden bow and arrow. The bow is made of varnished wood, damaged by use. The arrow has black feathers and an iron point. 🔹 Texture resolutio",
+  "ai": false
+ },
+ {
+  "nr": 21,
+  "uid": "b35b28d1-962a-48d1-bca6-a8f06d16808e",
+  "t": "Medieval longbow",
+  "seller": "RingtailStudios",
+  "price": 3.55,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx"
+  ],
+  "lic": {
+   "Personal": 3.55,
+   "Professional": 3.55
+  },
+  "td": "",
+  "desc": " Game-ready medieval longbow model This asset is part of our Medieval set High resolution PBR Metal/Roughness textures are provided in the additional files. Texture size: 4096 x 4096 Texture format: PNG 8 bit (uncompressed) File type: .FBX Geometry: ",
+  "ai": false
+ },
+ {
+  "nr": 22,
+  "uid": "baae01b0-b315-4bd5-be85-237993c84077",
+  "t": "Bow & Arrow Set - Medieval Longbow with Quiver",
+  "seller": "RANUI",
+  "price": 3.55,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "blender",
+   "fbx",
+   "glb",
+   "obj",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 3.55,
+   "Professional": 12.47
+  },
+  "td": "",
+  "desc": " 🏹 FANTASY BOW & ARROW SET - MEDIEVAL ARCHERY KIT 🏹 Complete your archer, ranger, or hunter character with this detailed bow and arrow set! This pack includes a beautifully crafted longbow with arrows and quiver, perfect for medieval and fantasy proj",
+  "ai": false
+ },
+ {
+  "nr": 23,
+  "uid": "c41014ff-5c74-4fb9-adbf-b29f70ed1487",
+  "t": "Medieval Bow",
+  "seller": "DzenGame",
+  "price": 3.55,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "3ds-max",
+   "fbx",
+   "obj"
+  ],
+  "lic": {
+   "Personal": 3.55,
+   "Professional": 11.58
+  },
+  "td": "",
+  "desc": " 3d model Medieval Bow. This model is suitable for use in game, film, advertising, design visualization, etc. Include hi quality texture resolution is 2048x2048 Albedo,Normal,Metallic,Roughness,AO. File formats: 3dMax FBX OBJ ",
+  "ai": false
+ },
+ {
+  "nr": 24,
+  "uid": "23459b5c-babc-46a2-ac06-c7e9c3e8f28b",
+  "t": "Bow and Arrow",
+  "seller": "cyberhirsch",
+  "price": 3.55,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "blender",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 3.55,
+   "Professional": 6.23
+  },
+  "td": "",
+  "desc": " Game ready bow and arrow with 8k pbr textures. The arrow has a flintstone arrowhead. ",
+  "ai": false
+ },
+ {
+  "nr": 25,
+  "uid": "0abdb446-8ac4-40b5-a4da-d91dfdcf0789",
+  "t": "Bow 05",
+  "seller": "Red Blue Pixel Studio Asset Store",
+  "price": 3.55,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "additional-files",
+   "glb",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 3.55,
+   "Professional": 7.12
+  },
+  "td": "",
+  "desc": " Medieval Bow- 3D Model High-Quality Game Asset – Optimized for Unity, Unreal, and More... Elevate your project with this professional-grade 3D game asset, crafted for seamless integration into Unity, Unreal Engine, and other major platforms. This as",
+  "ai": false
+ },
+ {
+  "nr": 26,
+  "uid": "6ee3d004-97de-4cbb-b6c3-87cdfee69c28",
+  "t": "Longbow, Flatbow and an Arrow",
+  "seller": "Strifey7",
+  "price": 4.44,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 4.44,
+   "Professional": 4.44
+  },
+  "td": "",
+  "desc": " 3 models in one package. Longbow, Flatbow and an arrow. Arrow has red feathers and a steel tip and bows are very plain wooden bows that are perfect for any archer ",
+  "ai": false
+ },
+ {
+  "nr": 27,
+  "uid": "8151c4d0-0f05-4d22-b4fd-0963652395e2",
+  "t": "Bow and Arrow",
+  "seller": "Abrams Design",
+  "price": 4.44,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "blender",
+   "fbx",
+   "additional-files",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 4.44,
+   "Professional": 8.9
+  },
+  "td": "",
+  "desc": " 3d model of a Bow and Arrow. Textures are 4096 x 4096 in size. PBR metal-roughness and specular-gloss Textures. Modeled and Rendered in Blender using Cycles. Polys - 7,845 Vertices - 7,922 ",
+  "ai": false
+ },
+ {
+  "nr": 28,
+  "uid": "6b36838a-8aaa-43ad-9a1b-96ae97087c58",
+  "t": "Wooden Bow",
+  "seller": "BariaCG",
+  "price": 6.23,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "additional-files",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 6.23,
+   "Professional": 11.58
+  },
+  "td": "",
+  "desc": " Cartoon Wooden Bow 3d model. File Format - 3ds max 2021 - FBX - OBJ Clean topology No Rig Non-overlapping unwrapped UVs PNG texture 2048x2048 - Base Color - Normal - Roughness 2,952 polygons 3,282 vertexs ",
+  "ai": false
+ },
+ {
+  "nr": 29,
+  "uid": "de55968a-3947-4b72-b961-52e5d825943f",
+  "t": "Medieval Longbow and Arrow",
+  "seller": "Martin Ljungblad",
+  "price": 7.12,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "obj",
+   "fbx",
+   "unity",
+   "blender",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 7.12,
+   "Professional": 7.12
+  },
+  "td": "",
+  "desc": " A classic medieval longbow that could be a nice addition to your next fantasy, rpg or adventure project. The longbow and its arrow companion are made to look realistic, to be somewhat used and have a clean design that could fit in many different sce",
+  "ai": false
+ },
+ {
+  "nr": 30,
+  "uid": "f73c705d-b7ef-4f4d-a99d-ff675317d712",
+  "t": "Medieval Bows and Crossbows",
+  "seller": "Jaxxuu",
+  "price": 8.9,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "glb",
+   "obj",
+   "unity"
+  ],
+  "lic": {
+   "Personal": 8.9,
+   "Professional": 13.36
+  },
+  "td": "",
+  "desc": " Looking to fully equip your characters? Check out our matching MEDIEVAL WEAPON PACK and MEDIEVAL SHIELD PACK — or grab all three together in our BUNDLE PACK at a discounted price! A collection of meticulously crafted medieval bows and crossbows desi",
+  "ai": false
+ },
+ {
+  "nr": 31,
+  "uid": "542a081d-4ac2-4fe2-8870-e04aba87b868",
+  "t": "Longbow and Arrow (Rigged/GameReady)",
+  "seller": "Emanuel Ayilara",
+  "price": 13.36,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "additional-files",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 13.36,
+   "Professional": 26.73
+  },
+  "td": "",
+  "desc": " Software used Modelled and rigged in Blender, textured in Substance Painter. Features and Contents * Game ready * Rigged * Two arrow models; flat bladed & explosive arrow * Blend file available w/ rigged-animated model & rigged-only model * Model ex",
+  "ai": false
+ },
+ {
+  "nr": 32,
+  "uid": "0bbc54fd-7673-4312-b871-71ca0f837d13",
+  "t": "Bow With Quiver and Arrow",
+  "seller": "PolinaShishman",
+  "price": 34.75,
+  "free": false,
+  "rating": 0.0,
+  "n": 0,
+  "fmts": [
+   "fbx",
+   "converted-files"
+  ],
+  "lic": {
+   "Personal": 34.75,
+   "Professional": 106.97
+  },
+  "td": "",
+  "desc": " This is a high detailed photorealistic 3D model-The model has a fully textured 4096 - High quality polygonal model, correctly scaled for an accurate representation of the original object. -Models resolutions are optimized for polygon efficiency.-Mod",
+  "ai": false
+ }
+]

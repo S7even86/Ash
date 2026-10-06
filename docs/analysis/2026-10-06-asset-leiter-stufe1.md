@@ -199,3 +199,14 @@ Drei Bögen unter `docs/reference/galerie-basics/`: `kauf_A_Pakete.jpg` (15 Stei
 Nicht passend: A-5 Survival Tools (Schusswaffen), A-6 Survival Gear (modern), A-8 Tribal Clubs (Low Poly), A-14 Ultimate Stone Age (KI), B-7/B-13/B-19 Flintbound (KI), B-9 Prehistoric Axe Jaw (51 €), C-13/C-14 Mac4D-Keulen (32–38 €), C-16/C-17 (KI).
 
 **Ablauf nach Freigabe:** S7even kauft im Browser (Personal-Lizenz reicht), UE-Pakete über den Launcher ins Lager, FBX-Stücke als Download ins Lager importieren (Texturen mitnehmen, 4K-Grenze), Lizenz in `lager-lizenzen.md`, dann wie die anderen Sprossen in die Tabellen.
+
+**Nachtrag Bogen (Kauf-Bogen D, `kauf_D_Bogen.jpg`, 32 Angebote, Rohdaten `kauf_D_index.json`):** S7even will einen besseren Bogen als die vorhandenen Kandidaten (Brushify-Bogen, Survival-Kit-Bogen). Empfehlung:
+
+| Wahl | Angebot | Preis | Warum |
+|---|---|---|---|
+| **Erste Wahl** | **D-17 oder D-18 „Historic Medieval Weapon Bow Wood 01/02“** (Quixel Megascans, FBX) + **D-15 „Historic Medieval Weapon Quiver Leather Full 01“** (Quixel, FBX) | 3,17 € + 2,11 € | gescannte echte Langbögen und ein Lederköcher mit Pfeilen, realistischer geht es nicht; FBX über das Lager importieren |
+| UE-fertig, günstig | **D-1 HB Medieval Weapons Pack 3** (HB, UE, 5★) | 6,35 € | Bogen, Armbrust, Speer, Schwerter in einem; Bogen schlicht, Rest für Stufe 3 brauchbar |
+| Mehr Auswahl | D-7 Medieval Ranged Weapons (Polygonmaker, UE) | 21,21 € | mehrere Bögen und Armbrüste, teils Fantasy-Leuchten |
+| Nicht | D-4 (42 €), D-10 (48 €), D-11 (64 €), D-5 Animated Medieval Bows (2,9★) | | zu teuer oder schlecht bewertet |
+
+Die ESRPG-Bogenlogik nutzt ein statisches Bogen-Modell ohne Sehnen-Animation; jeder dieser Kandidaten passt in `DT_UsableItems`, die Pfeile bleiben MGE `SM_Arrow`.
