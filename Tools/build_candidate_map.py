@@ -115,7 +115,7 @@ for gi, group in enumerate(sorted(spec)):
     x = 0.0
     row_depth = 0.0
     for k, e in enumerate(entries):
-        nr = number_of(group, e["label"], k + 1)
+        nr = e.get("nr") or number_of(group, e["label"], k + 1)
         path = resolve(e)
         obj = unreal.load_asset(path) if path else None
         act = None
