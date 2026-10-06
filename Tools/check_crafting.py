@@ -16,9 +16,11 @@ Teile:
 #           derselben Art bleibt liegen (kennst du schon)
 #   qualitaet – Task 8: gutes Steinbeil herstellen (Zutaten ×1,5) -> Gegenstand Tool_StoneHatchet_Gut im Inventar, mehr Erfahrung als
 #           das einfache (7,5 statt 5); meisterhafter Bauplan lehrt das meisterhafte Rezept
-#   reparatur – Task 9: Steinbeil mit halber Haltbarkeit in der Werkbank, Material (2 Holz, 1 scharfer Stein, 1 Stoff) in der
+#   reparatur – Task 9: Steinbeil mit halber Haltbarkeit in der Werkbank, Material (2 Holz, 1 scharfer Stein, 1 Leinen) in der
 #           Werkbank -> repariert (50/50), Material weg; nochmal reparieren (voll) -> nichts verbraucht; zu wenig Material -> nichts
 #   reparatur_inv – Task 9 (06.10.): beschädigte Keule im Inventar, Material im Inventar, Werkbank offen -> repariert
+#   behaelter_rezepte – Task 10: Mitspieler formt einen Tonkrug aus 4 Lehm und stellt einen Trinkschlauch her (2 Leder, 1 Sehne) ->
+#           Trinkschlauch kommt leer (0 Schlucke), Leder-Erfahrung +5
 #   reparatur_knopf / reparatur_knopf_host – 06.10.: Werkbank über den echten Weg öffnen (TryInteract), im Fenster des Mitspielers
 #           bzw. Hosts den Knopf „Reparieren“ drücken -> Keule im Inventar repariert, 2 Holz weg
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
@@ -430,7 +432,7 @@ def bauplan_c():
 def qualitaet_a():
     host, _ = controllers_server()
     pawn = host.get_controlled_pawn()
-    for it, n in (("Component_Wood", 8), ("Tool_SharpStone", 2), ("Component_Cloth", 2), ("Ash_Plan_Character_StoneHatchet_Meister", 1)):
+    for it, n in (("Component_Wood", 8), ("Tool_SharpStone", 2), ("Ash_Linen", 2), ("Ash_Plan_Character_StoneHatchet_Meister", 1)):
         give(pawn, it, n)
     st["m"]["q0"] = (water(pawn).call_method("DebugCountItem", ("Tool_StoneHatchet_Gut",)), prof(pawn).call_method("GetXP", ("Holz",)))
     prof(pawn).call_method("DebugCraft", ("Character_StoneHatchet_Gut", 1))
@@ -462,10 +464,10 @@ def scount(item):
 def rep_a():
     _, mate = controllers_server()
     pawn, cc = mate.get_controlled_pawn(), crafting_comp(bench(0))
-    for it, n, d in (("Tool_StoneHatchet", 1, 25.0), ("Component_Wood", 2, -1.0), ("Tool_SharpStone", 1, -1.0), ("Component_Cloth", 1, -1.0)):
+    for it, n, d in (("Tool_StoneHatchet", 1, 25.0), ("Component_Wood", 2, -1.0), ("Tool_SharpStone", 1, -1.0), ("Ash_Linen", 1, -1.0)):
         prof(pawn).call_method("DebugGiveToStation", (cc, it, n, d))
     prof(pawn).call_method("DebugSetStation", (cc,))
-    st["m"]["r0"] = {it: scount(it) for it in ("Tool_StoneHatchet", "Component_Wood", "Tool_SharpStone", "Component_Cloth")}
+    st["m"]["r0"] = {it: scount(it) for it in ("Tool_StoneHatchet", "Component_Wood", "Tool_SharpStone", "Ash_Linen")}
     print(f"{TAG} vorher in der Werkbank: {st['m']['r0']}")
     prof(pawn).call_method("RepairAtStation")
 
@@ -477,9 +479,9 @@ def rep_b():
     print(f"{TAG} nach dem Reparieren: {r1}")
     if abs(r1["Tool_StoneHatchet"][1] - 50.0) > 0.5:
         err(f"Steinbeil Haltbarkeit {r1['Tool_StoneHatchet'][1]}, erwartet 50")
-    for it in ("Component_Wood", "Tool_SharpStone", "Component_Cloth"):
+    for it in ("Component_Wood", "Tool_SharpStone", "Ash_Linen"):
         if r1[it][0] != 0:
-            err(f"{it}: noch {r1[it][0]} in der Werkbank, erwartet verbraucht (Kosten 2 Holz, 1 Stein, 1 Stoff)")
+            err(f"{it}: noch {r1[it][0]} in der Werkbank, erwartet verbraucht (Kosten 2 Holz, 1 Stein, 1 Leinen)")
     prof(pawn).call_method("DebugGiveToStation", (crafting_comp(bench(0)), "Component_Wood", 5, -1.0))
     st["m"]["r1"] = scount("Component_Wood")[0]
     prof(pawn).call_method("RepairAtStation")                 # alles heil -> nichts verbrauchen
@@ -500,7 +502,7 @@ def rep_c():
 
 def rep_d():
     w, d = scount("Component_Wood")[0], scount("Tool_StonePickaxe")[1]
-    print(f"{TAG} zu wenig Material (kein Stein, kein Stoff): Holz {st['m']['r2'][0]} -> {w}, Hacke {st['m']['r2'][1]} -> {d}")
+    print(f"{TAG} zu wenig Material (kein Stein, kein Leinen): Holz {st['m']['r2'][0]} -> {w}, Hacke {st['m']['r2'][1]} -> {d}")
     if w != st["m"]["r2"][0] or abs(d - st["m"]["r2"][1]) > 0.5:
         err("ohne vollständiges Material wurde trotzdem verbraucht oder repariert")
 
@@ -567,7 +569,37 @@ def knopf(i):
     return [(12.0, a), (13.5, b), (15.5, c), (16.5, None)]
 
 
+# ---------------------------------------------------------------- Behälter-Rezepte (Task 10)
+def rez_a():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    for it, n in (("Component_Clay", 4), ("Ash_Leather", 2), ("Ash_Sinew", 1)):
+        give(pawn, it, n)
+    st["m"]["z0"] = (water(pawn).call_method("DebugCountItem", ("Ash_ClayJug_Raw",)), water(pawn).call_method("DebugCountItem", ("Component_Clay",)),
+                     prof(pawn).call_method("GetXP", ("Leder",)))
+    prof(pawn).call_method("DebugCraft", ("Ash_Recipe_ClayJugRaw", 1))
+    prof(pawn).call_method("DebugCraft", ("Ash_Recipe_Waterskin", 1))
+
+
+def rez_b():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    raw0, clay0, xp0 = st["m"]["z0"]
+    raw1, clay1 = water(pawn).call_method("DebugCountItem", ("Ash_ClayJug_Raw",)), water(pawn).call_method("DebugCountItem", ("Component_Clay",))
+    xp1 = prof(pawn).call_method("GetXP", ("Leder",))
+    skin = tuple(water(pawn).call_method("DebugCharges", ("Ash_Waterskin",)))
+    print(f"{TAG} Behälter-Rezepte: ungebrannter Krug {raw0} -> {raw1}, Lehm {clay0} -> {clay1}, Trinkschlauch {skin} (erwartet leer), "
+          f"Leder {xp0:.1f} -> {xp1:.1f} (erwartet +5)")
+    if raw1 != raw0 + 1 or clay1 != clay0 - 4:
+        err(f"ungebrannter Tonkrug nicht aus 4 Lehm geformt ({raw0} -> {raw1}, Lehm {clay0} -> {clay1})")
+    if skin != (1, 0, 0):
+        err(f"Trinkschlauch nach dem Herstellen {skin}, erwartet 1 Stück mit 0 Schlucken (neu = leer)")
+    if abs((xp1 - xp0) - 5.0) > 0.01:
+        err(f"Leder-Erfahrung +{xp1 - xp0:.1f}, erwartet +5")
+
+
 PARTS = {
+    "behaelter_rezepte": [(12.0, rez_a), (32.0, rez_b), (33.0, None)],
     "reparatur_knopf": knopf(1),
     "reparatur_knopf_host": knopf(0),
     "reparatur_inv": [(12.0, repinv_a), (14.0, repinv_b), (15.0, None)],

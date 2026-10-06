@@ -22,13 +22,19 @@ if not os.path.exists(path):
     print(f"{TAG} FAILED ({len(errs)} Fehler)")
     sys.exit(1)
 rows = list(csv.DictReader(open(path, encoding="utf-8")))
-recipes = {r["Name"] for r in json.load(open(os.path.join(ROOT, "Tools/ash_tables/DT_Blueprints.json"), encoding="utf-8"))}
+recipes = {r["Name"] for r in json.load(open(os.path.join(ROOT, "Tools/ash_tables/frozen/DT_Blueprints_vor_Task3.json"), encoding="utf-8"))}
 lists = {}
-for l in json.load(open(os.path.join(ROOT, "Tools/ash_tables/DT_CraftingLists.json"), encoding="utf-8")):
+for l in json.load(open(os.path.join(ROOT, "Tools/ash_tables/frozen/DT_CraftingLists_vor_Task3.json"), encoding="utf-8")):
     for h in l["Blueprints"]:
         lists.setdefault(h["RowName"], []).append(l["Name"])
 groups = json.load(open(os.path.join(ROOT, "docs/analysis/crafting-gruppen.json"), encoding="utf-8"))
 group_of = {r["name"]: g["id"] for g in groups for r in g["rezepte"]}
+# Extra-Rezepte (Task 10, Tools/ash_tables/ash_recipe_extra.csv): neue Rezepte mit Gruppe und Liste; bei bekannten ersetzt die Liste
+extra = list(csv.DictReader(open(os.path.join(ROOT, "Tools/ash_tables/ash_recipe_extra.csv"), encoding="utf-8")))
+for e in extra:
+    group_of.setdefault(e["Row"], e["Group"])
+    lists[e["Row"]] = [x for x in e["List"].split("/") if x]
+recipes |= {e["Row"] for e in extra}
 
 names = [r["Row"] for r in rows]
 if len(set(names)) != len(names):

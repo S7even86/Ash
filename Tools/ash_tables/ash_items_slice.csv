@@ -1,4 +1,4 @@
-row,template,name_de,desc_de,icon,max_stack,weight,max_durability,can_decay,decay_time,decay_item,extra_tags,equip_attrs,building
+row,template,name_de,desc_de,icon,max_stack,weight,max_durability,can_decay,decay_time,decay_item,extra_tags,equip_attrs,building,max_charges,drop_mesh
 Ash_Wood_Oak,Component_Wood,Eichenholz,Hartes Holz der Eiche. Ihre Gerbstoffe machen aus Fell Leder.,T_Icon_Planks,100,0.8,,,,,,,
 Ash_Ore_Copper,Component_IronOre,Kupfererz,Grünlich angelaufenes Erz. Wird im Ofen geschmolzen.,T_Icon_Metal_Ore,50,1.0,,,,,,,
 Ash_Herb_Yarrow,Component_BlueFlowers,Schafgarbe,Heilkraut mit weißen Dolden. Stillt Blutungen.,T_Icon_BlueFlowers,50,0.05,,,,,,,
@@ -21,3 +21,8 @@ Ash_Cloth_Wool_Legs,Equipment_BluePants,Wollhose,Hose aus Wolle. Hält warm.,T_I
 Ash_Cloth_Leather_Body,Equipment_Body,Lederwams,"Wams aus gegerbtem Leder. Wärmt, schützt und hält Regen ab.",T_Icon_Equip_Jacket,1,2.0,200,,,,,Ash.Attributes.Insulation:10,
 Ash_Cloth_Leather_Legs,Equipment_LightLeatherPants,Lederhose,Hose aus gegerbtem Leder. Robust und wetterfest.,T_Icon_Equip_LightLeatherPants,1,1.6,200,,,,,Ash.Attributes.Insulation:10,
 Ash_Stick,Component_Wood,Stock,"Gerader, trockener Ast aus dem Gebüsch. Für Werkzeugstiele, Fackeln und zum Feuermachen.",T_Icon_Wood,100,0.2,,,,,,,
+Ash_Straw,Component_PalmLeaf,Stroh,Gebündelte trockene Halme. Deckt Dächer und brennt gut.,T_Icon_PalmLeaf,100,0.05,,,,,,,,,
+Ash_Waterskin,Usable_WaterJar,Trinkschlauch,Lederschlauch für Wasser. Fasst 3 Schlucke und verliert langsam Wasser.,T_Icon_Hotbar_Water,1,0.3,,,,,EasyRPG.Items.Consumable.Rechargeable,,,3,/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Pouch_01
+Ash_ClayJug,Usable_WaterJar,Tonkrug,Gebrannter Krug aus Lehm. Fasst 5 Schlucke.,T_Icon_Pot_001,1,1.0,,,,,EasyRPG.Items.Consumable.Rechargeable,,,5,/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_WaterJug
+Ash_ClayJug_Raw,Component_Clay,Ungebrannter Tonkrug,Aus Lehm geformt. Wird am Lagerfeuer oder im Ofen gebrannt.,T_Icon_Clay,5,1.0,,,,,,,,,/Game/Ash/Items/Resources/SM_AshClay
+Usable_WaterJar,Usable_WaterJar,Glasflasche,Flasche aus Glas. Fasst 8 Schlucke.,T_Icon_Water,1,0.25,,,,,EasyRPG.Items.Consumable.Rechargeable,,,8,

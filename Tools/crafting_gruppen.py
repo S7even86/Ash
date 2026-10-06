@@ -6,8 +6,8 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-B = json.load(open(os.path.join(ROOT, "Tools/ash_tables/DT_Blueprints.json"), encoding="utf-8"))
-C = json.load(open(os.path.join(ROOT, "Tools/ash_tables/DT_CraftingLists.json"), encoding="utf-8"))
+B = json.load(open(os.path.join(ROOT, "Tools/ash_tables/frozen/DT_Blueprints_vor_Task3.json"), encoding="utf-8"))
+C = json.load(open(os.path.join(ROOT, "Tools/ash_tables/frozen/DT_CraftingLists_vor_Task3.json"), encoding="utf-8"))
 
 # (Kennung, Titel, Kurz-Zeile, Vorschlag, Rezept-Namen bzw. Präfixe mit *)
 G = [

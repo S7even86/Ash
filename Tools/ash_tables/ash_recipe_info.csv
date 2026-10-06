@@ -19,9 +19,10 @@ Character_SimpleDoorLock,1,Holz,1,Start,5.0,Einfach,Character/Workbench,g02
 Character_BuildingPlan,1,Holz,1,Start,5.0,Einfach,Character/Workbench,g02
 Character_Totem,1,Holz,1,Start,5.0,Einfach,Character/Workbench,g02
 Character_Window,1,Holz,1,Start,5.0,Einfach,Character,g02
-Workbench_Cloth,1,,0,Start,0.0,Einfach,Character/Workbench,g03
-Ash_Recipe_Linen,1,,0,Start,0.0,Einfach,Workbench,g03
+Workbench_Cloth,1,,0,Raus,0.0,Einfach,,g03
+Ash_Recipe_Linen,1,,0,Start,0.0,Einfach,Character/Workbench,g03
 Workbench_Planks,1,,0,Start,0.0,Einfach,Workbench,g03
+Ash_Recipe_Straw,1,,0,Start,0.0,Einfach,Workbench,g03
 Modular_Foundation,1,Holz,0,Fest,0.0,Einfach,,g04
 Modular_Triangle_Foundation,1,Holz,0,Fest,0.0,Einfach,,g04
 Modular_Ramp,1,Holz,0,Fest,0.0,Einfach,,g04

@@ -3,6 +3,11 @@ Freischalt-Art, Berufs-Erfahrung, Qualität und Liste. Quelle: docs/analysis/cra
 durchgegangen) + die Regeln hier. Ändert keine Spieltabellen (das macht Tools/ash_tables/apply_recipe_info.py).
 Aufruf: python Tools/build_recipe_info.py   danach: python Tools/check_recipe_info.py
 
+Neue Rezepte (Task 10) und geänderte Listen kommen aus Tools/ash_tables/ash_recipe_extra.csv (Row,Group,List): unbekannte Rezepte
+werden ihrer Gruppe angehängt und bekommen deren Regeln (GROUP/ONE), die Liste kommt aus der Extra-Datei. Der Tabellen-Export
+Tools/ash_tables/frozen/*_vor_Task3.json ist der eingefrorene Stand vor Task 3 (aus Git, Commit vor 7f975f4be): Rezeptlisten
+von damals – heute stehen in DT_CraftingLists nur noch Start-Rezepte. export_tables.py darf die DT_*.json frei auffrischen.
+
 Freischalt-Arten: Start = steht in der Liste, kann jeder · Beruf = lernt man mit der Berufsstufe · Fund = nur über Bauplan ·
 Raus = wird nirgends angeboten · Fest = gehört zu keiner Liste und bleibt unberührt (Baukosten Modular_*, ESRPG-Quests)."""
 import csv
@@ -12,7 +17,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 groups = json.load(open(os.path.join(ROOT, "docs/analysis/crafting-gruppen.json"), encoding="utf-8"))
 lists = {}
-for l in json.load(open(os.path.join(ROOT, "Tools/ash_tables/DT_CraftingLists.json"), encoding="utf-8")):
+for l in json.load(open(os.path.join(ROOT, "Tools/ash_tables/frozen/DT_CraftingLists_vor_Task3.json"), encoding="utf-8")):
     for h in l["Blueprints"]:
         lists.setdefault(h["RowName"], []).append(l["Name"])
 
@@ -57,9 +62,18 @@ ONE = {
     "Building_WaterStorage": (3, "Holz", "Beruf", 3), "Workbench_Jar": (3, "Schmieden", "Beruf", 2), "Furnace_Glass": (3, "Schmieden", "Start", 1),
     # g26: nur das leichte Kit bleibt
     "RepairKitAdvanced": (3, "", "Raus", 0),
+    # g03 (Task 10): Stoff und Leinen sind ein Material – der ESRPG-Stoff wird nicht mehr hergestellt
+    "Workbench_Cloth": (1, "", "Raus", 0),
     # g30: Forschungstisch vorerst raus; Schriftrolle/Buch bleiben in ihrer Liste
     "Workbench_ResearchTable": (3, "", "Raus", 0),
 }
+
+# Extra-Rezepte (Task 10): neue Rezepte an ihre Gruppe hängen, Liste aus der Extra-Datei (auch für bekannte Rezepte)
+known = {r["name"] for g in groups for r in g["rezepte"]}
+for e in csv.DictReader(open(os.path.join(ROOT, "Tools/ash_tables/ash_recipe_extra.csv"), encoding="utf-8")):
+    if e["Row"] not in known:
+        next(g for g in groups if g["id"] == e["Group"])["rezepte"].append({"name": e["Row"]})
+    lists[e["Row"]] = [x for x in e["List"].split("/") if x]
 
 rows = []
 for g in groups:

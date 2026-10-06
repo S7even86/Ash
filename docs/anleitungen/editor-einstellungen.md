@@ -346,3 +346,20 @@ Das Fach rechts im Werkbank-Fenster ist unser eigenes Fenster-Bauteil **`Content
 Wichtig: Nach Änderungen im Widget **Compile** und **Save**, aber nicht während Play.
 Baut Claude das Fenster neu (`Tools/add_crafting.mjs`), setzt das Skript Titel, Knopf-Text, Breite und Abstand wieder auf
 die Werte oben – eigene Änderungen daran bitte Claude sagen, dann trägt es sie im Skript ein.
+
+## 25. Rezepte ändern: Zutaten tauschen, Mengen und Zeiten
+
+Rezepte und Gegenstände stehen in ESRPG-Tabellen (`Content/EasySurvivalRPG/Blueprints/DataTables/`). **Nicht von Hand im
+Tabellen-Fenster ändern**: Claude spielt sie aus Dateien in `Tools/ash_tables/` ein, mit Sicherung und Prüfung, dass sich
+sonst nichts ändert. Sag Claude einfach, was anders sein soll. So hängt es zusammen:
+
+| Was | Datei (Tools/ash_tables/) | Einspielen |
+|---|---|---|
+| Eine Zutat in vielen Rezepten gegen eine andere tauschen (z. B. Stoff → Leinen, Palmblatt → Stroh) | `ash_swaps.csv` (Tabelle, Zeile oder *, Spalte, von, zu, Ausnahmen) | `apply_swaps.py`, danach `apply_quality.py` (gute/meisterhafte Stufen ziehen nach) und `setup_crafting.py` |
+| Menge, Zeit oder Zutaten eines Ash-Rezepts (z. B. Leinen 3 Faser, 2 s) | `ash_recipes_slice.csv` | `apply_recipes.py <Rezept>` |
+| Werte eines Ash-Gegenstands (Name, Stapel, Gewicht, Schlucke, Modell am Boden) | `ash_items_slice.csv` | `apply_items.py <Gegenstand>` |
+| Wer ein Rezept wann kann (Start, Beruf mit Stufe, Fund) | `ash_recipe_info.csv` (wird aus Gruppen + `ash_recipe_extra.csv` gebaut) | `build_recipe_info.py`, `apply_crafting_lists.py`, `setup_crafting.py` |
+
+Stand 06.10. (Crafting Task 10): Stoff und Leinen sind ein Material (Leinen, 3 Faser, von Hand und an der Werkbank).
+Knochenwaffen brauchen Knochen (`Ash_Bone`). Dach, halbes Dach, Übungspuppe, Komposter, Hühner- und Schweinestall brauchen Stroh
+(2 Faser an der Werkbank, brennt im Feuer). Das Strohdach sieht noch aus wie das ESRPG-Holzdach (Platzhalter).

@@ -1,0 +1,13 @@
+table,row,column,from,to,skip,note
+DT_Blueprints,*,RequiredItems,Component_Cloth,Ash_Linen,Quest_StarfishNecklace,Task 10: Stoff und Leinen sind ein Material (Spec 4.8); Quest-Rezept bleibt
+DT_LootLists,Container_Crate_1,LootItems,Component_Cloth,Ash_Linen,,Holzkiste (S7even 06.10.)
+DT_LootLists,Container_LockedChest,LootItems,Component_Cloth,Ash_Linen,,verschlossene Truhe
+DT_LootLists,Debug_CommonItems,LootItems,Component_Cloth,Ash_Linen,,Test-Kiste Werkzeug
+DT_Blueprints,Weapon_Bone_Hammer,RequiredItems,Quest_Bones,Ash_Bone,,g27 Knochenwaffen
+DT_Blueprints,Weapon_Bone_Polearm,RequiredItems,Quest_Bones,Ash_Bone,,g27 Knochenwaffen
+DT_Blueprints,Modular_Roof,RequiredItems,Component_PalmLeaf,Ash_Straw,,Strohdach
+DT_Blueprints,Modular_Half_Roof,RequiredItems,Component_PalmLeaf,Ash_Straw,,Strohdach (halb)
+DT_Blueprints,Workbench_Dummy,RequiredItems,Component_PalmLeaf,Ash_Straw,,"Übungspuppe (S7even 06.10., statt g25-Aufschub)"
+DT_Blueprints,Workbench_CompostBin,RequiredItems,Component_PalmLeaf,Ash_Straw,,Komposter
+DT_Blueprints,Building_Farming_ChickenCoop,RequiredItems,Component_PalmLeaf,Ash_Straw,,Hühnerstall
+DT_Blueprints,Building_Farming_PigCoop,RequiredItems,Component_PalmLeaf,Ash_Straw,,Schweinestall
