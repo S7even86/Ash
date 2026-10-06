@@ -47,7 +47,27 @@ def stack(row, amount):
 
 
 def icon(name):
+    """Symbol: Name aus dem ESRPG-Symbolordner oder voller Pfad (enthält „/“, z. B. /Game/Ash/UI/Icons/T_Icon_X)"""
+    if "/" in name:
+        short = name.split("/")[-1]
+        return f"/Script/Engine.Texture2D'{name}.{short}'"
     return f"/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/{name}.{name}'"
+
+
+def shown(nsloc):
+    """Angezeigter Text aus NSLOCTEXT("ns", "key", "Text") ohne regulären Ausdruck (ue_remote.py verträgt keine Backslash-Regex)"""
+    parts = (nsloc or "").split('"')
+    return parts[-2] if len(parts) >= 3 else (nsloc or "")
+
+
+def set_drop_mesh(cell, path):
+    """Eintrag „Drop“ der StaticMeshes-Liste setzen (Modell, wenn der Gegenstand am Boden liegt); andere Einträge bleiben"""
+    short = path.split("/")[-1]
+    entry = '("Drop", "/Script/Engine.StaticMesh' + "'" + f"{path}.{short}" + "'" + '")'
+    if '("Drop", ' in cell:
+        head, tail = cell.split('("Drop", ', 1)
+        return head + entry + tail.split(")", 1)[1]
+    return append_to_list(cell, [entry])
 
 
 def append_to_list(value, entries):
@@ -109,40 +129,51 @@ class Table:
         raise RuntimeError(f"ASH {self.name}: {why} – Tabelle von der Platte neu geladen, nichts gespeichert")
 
 
-items_src = read_source("ash_items_slice.csv")
-recipes_src = read_source("ash_recipes_slice.csv")
-
-# 1) Gegenstände: Kopie der Vorlagezeile mit eigenen Werten
-items = Table("DT_Items")
-for i in items_src:
-    tpl = items.before.get(i["template"])
+def item_row(before, i):
+    """Zeile für DT_Items aus einer Zeile von ash_items_slice.csv: Kopie der Vorlagezeile (aus before) mit eigenen Werten.
+    Gemeinsamer Helfer von apply_slice.py (Abschnitt 1) und apply_items.py. Fehlende Spalten älterer Zeilen gelten als leer."""
+    g = lambda k: i.get(k) or ""
+    tpl = before.get(g("template"))
     if not tpl:
-        raise RuntimeError(f"ASH Vorlage {i['template']} fehlt")
+        raise RuntimeError(f"ASH Vorlage {g('template')} fehlt")
     row = dict(tpl)
     row["ItemHandle"] = handle(ITEMS_REF, i["row"])
-    row["Name"] = text(f"{i['row']}.Name", i["name_de"])
-    row["Description"] = text(f"{i['row']}.Desc", i["desc_de"])
-    row["Icon"] = icon(i["icon"])
-    row["MaxStack"] = i["max_stack"]
-    row["Weight"] = i["weight"]
-    if i["max_durability"]:
-        row["MaxDurability"] = i["max_durability"]
-    if i["can_decay"]:
-        row["CanDecay"] = "True" if i["can_decay"] == "true" else "False"
-        row["DecayTime"] = i["decay_time"]
-        row["DecayItem"] = handle(ITEMS_REF, i["decay_item"])
-    if i["extra_tags"]:
-        row["ItemTags"] = add_tags(row["ItemTags"], i["extra_tags"].split(";"))
+    row["Name"] = text(f"{i['row']}.Name", g("name_de"))
+    row["Description"] = text(f"{i['row']}.Desc", g("desc_de"))
+    row["Icon"] = icon(g("icon"))
+    row["MaxStack"] = g("max_stack")
+    row["Weight"] = g("weight")
+    if g("max_durability"):
+        row["MaxDurability"] = g("max_durability")
+    if g("can_decay"):
+        row["CanDecay"] = "True" if g("can_decay") == "true" else "False"
+        row["DecayTime"] = g("decay_time")
+        row["DecayItem"] = handle(ITEMS_REF, g("decay_item"))
+    if g("extra_tags"):
+        row["ItemTags"] = add_tags(row["ItemTags"], g("extra_tags").split(";"))
     # Ausrüstungswerte (z. B. Ash.Attributes.Insulation:5): ESRPG summiert sie über alle angelegten Teile
-    for pair in i["equip_attrs"].split(";") if i["equip_attrs"] else []:
+    for pair in g("equip_attrs").split(";") if g("equip_attrs") else []:
         tag, value = pair.split(":")
         if f'"{tag}"' in row["EquipmentAttributes"]:
             raise RuntimeError(f"ASH {i['row']}: {tag} steht schon in der Vorlage")
         row["EquipmentAttributes"] = append_to_list(
             row["EquipmentAttributes"], [f'(GameplayTag=(TagName="{tag}"),Value={float(value):.6f})'])
-    if i["building"]:  # Bau-Gegenstand: platziert die DT_BuildingObjects-Zeile
-        row["Handles"] = f'(("Building", {handle(BUILD_REF, i["building"])}))'
-    items.upsert(i["row"], row)
+    if g("building"):  # Bau-Gegenstand: platziert die DT_BuildingObjects-Zeile
+        row["Handles"] = f'(("Building", {handle(BUILD_REF, g("building"))}))'
+    if g("max_charges"):  # Schlucke/Ladungen (Task 10: Wasserbehälter)
+        row["MaxCharges"] = g("max_charges")
+    if g("drop_mesh"):  # Modell am Boden, voller Pfad ohne Endung
+        row["StaticMeshes"] = set_drop_mesh(row["StaticMeshes"], g("drop_mesh"))
+    return row
+
+
+items_src = read_source("ash_items_slice.csv")
+recipes_src = read_source("ash_recipes_slice.csv")
+
+# 1) Gegenstände: Kopie der Vorlagezeile mit eigenen Werten (item_row oben)
+items = Table("DT_Items")
+for i in items_src:
+    items.upsert(i["row"], item_row(items.before, i))
 items_after = items.commit()
 
 # 2) Rezepte: Name, Text, Symbol und Kategorie-Tags vom Ergebnis-Gegenstand

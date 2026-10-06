@@ -1,5 +1,6 @@
 # Crafting Task 3: schreibt die Rezeptlisten (DT_CraftingLists, Spalte Blueprints) neu: jede Liste enthält danach genau ihre
-# Start-Rezepte aus Tools/ash_tables/ash_recipe_info.csv, in der bisherigen Reihenfolge. Gesperrte (Beruf, Fund) und gestrichene
+# Start-Rezepte aus Tools/ash_tables/ash_recipe_info.csv, in der bisherigen Reihenfolge. Task 10: Start-Rezepte, die noch fehlen
+# (neue Rezepte, z. B. Stroh), werden hinten angehängt – nur wenn es die Rezeptzeile in DT_Blueprints gibt, sonst Abbruch. Gesperrte (Beruf, Fund) und gestrichene
 # (Raus) Rezepte verschwinden nur aus den Listen – Rezept- und Gegenstandszeilen bleiben. Vorher Sicherung der alten Tabelle
 # nach Tools/ash_tables/backup/DT_CraftingLists_<Zeit>.csv. Alle anderen Spalten bleiben unverändert, sonst neu laden und abbrechen.
 # Zurück: dieselbe Sicherung mit "restore <Datei>" einspielen.
@@ -39,7 +40,13 @@ else:
     for r in csv.DictReader(open(os.path.join(HERE, "ash_recipe_info.csv"), encoding="utf-8")):
         if r["Unlock"] == "Start":
             for l in r["List"].split("/"):
-                start.setdefault(l, set()).add(r["Row"])
+                start.setdefault(l, []).append(r["Row"])
+    recipes_live = {r["---"] for r in csv.DictReader(io.StringIO(LIB.export_data_table_to_csv_string(
+        unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints"))))}
+    BPS_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'"
+    unknown = [l for l in start if l not in {r["---"] for r in csv.DictReader(io.StringIO(src))}]
+    if unknown:
+        raise RuntimeError(f"{TAG}: Listen aus ash_recipe_info.csv fehlen in DT_CraftingLists: {unknown}")
     header = next(csv.reader(io.StringIO(src)))
     before = list(csv.DictReader(io.StringIO(src)))
     rows, report = [], []
@@ -49,8 +56,14 @@ else:
         parts = [p for p in entries.split("),(") if p]
         parts = [p if p.startswith("(") else "(" + p for p in parts]
         parts = [p if p.endswith(")") else p + ")" for p in parts]
-        keep = [p for p in parts if p.split('RowName="')[1].split('"')[0] in start.get(r["---"], set())]
-        report.append((r["---"], len(parts), len(keep)))
+        keep = [p for p in parts if p.split('RowName="')[1].split('"')[0] in start.get(r["---"], [])]
+        have = {p.split('RowName="')[1].split('"')[0] for p in keep}
+        add = [x for x in dict.fromkeys(start.get(r["---"], [])) if x not in have]
+        missing = [x for x in add if x not in recipes_live]
+        if missing:
+            raise RuntimeError(f"{TAG}: Start-Rezepte für {r['---']} fehlen in DT_Blueprints: {missing} (erst apply_recipes.py)")
+        keep += [f'(DataTable="{BPS_REF}",RowName="{x}")' for x in add]
+        report.append((r["---"], len(parts), len(keep), add))
         r["Blueprints"] = "(" + ",".join(keep) + ")"
         rows.append(r)
     buf = io.StringIO()
@@ -66,6 +79,6 @@ else:
         if any(a[k] != b[k] for k in header if k != "Blueprints"):
             revert(f"andere Spalten der Zeile {b['---']} haben sich geändert")
     unreal.EditorAssetLibrary.save_loaded_asset(dt, only_if_is_dirty=False)
-    for name, n0, n1 in report:
-        print(f"{TAG} {name}: {n0} -> {n1} Rezepte")
+    for name, n0, n1, add in report:
+        print(f"{TAG} {name}: {n0} -> {n1} Rezepte" + (f" (+{len(add)}: {add})" if add else ""))
     print(f"{TAG} gespeichert; Sicherung {backup}")
