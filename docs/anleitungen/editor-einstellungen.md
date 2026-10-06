@@ -1,7 +1,7 @@
 # Ash – Einstellen im Editor
 
 Sammlung kurzer Anleitungen: Wo stelle ich was ein, und welcher Regler bewirkt was. Claude ergänzt diese Datei laufend,
-sobald etwas Neues einstellbar wird. Stand: 05.10.2026 abends (Abschnitte 5–14 zum Tal ergänzt).
+sobald etwas Neues einstellbar wird. Stand: 06.10.2026 (Abschnitt 16 Werkbank-Knopf ergänzt).
 
 **Grundregeln**
 
@@ -327,3 +327,22 @@ Werkzeug: `Tools/prepare_valley_streaming.py`.
 
 4. Gelände übernimmt die Änderung über den Spline-Layer selbst; sonst im Splines-Werkzeug **Apply Splines to Landscape**.
 5. Kreuzt ein Weg den Fluss: danach Claude `check_valley_river.py` laufen lassen (ein angehobener Weg kann einen Damm bilden).
+
+## 16. Werkbank-Fenster: Knopf „Reparieren“
+
+Das Fach rechts im Werkbank-Fenster ist unser eigenes Fenster-Bauteil **`Content/Ash/UI/WBP_AshWorkbenchContainer`**
+(Kopie des ESRPG-Fachs `UI_LootContainer`). Doppelklick öffnet den Widget-Editor.
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| Titel „WERKBANK“ | Designer › `TextBlock_0` › Details › **Text** | |
+| Knopf-Text „Reparieren“ | Designer › `BtnRepair` › Details › **Text**; Schrift unter **Text Font › Size** (24 wie „Take all“) | Hilfetext beim Drüberfahren: **Tool Tip Text** |
+| Breite der Knöpfe | `SizeBox_Repair` / `SizeBox_2` › **Width Override** (200) | Fenster ist 540 breit, beide Knöpfe + Abstand müssen hineinpassen |
+| Abstand zwischen den Knöpfen | `SizeBox_Repair` anklicken › Details › **Slot › Padding › Right** (20) | |
+| Was der Knopf tut | Graph › Funktion `AshRepairClicked` | ruft `AC_AshProfessions.RequestRepair` (Server repariert) |
+| Welches Fach die Werkbank zeigt | ESRPG `BP_Building_Workbench` › Komponente `ContainerComponent` › **Container Widget Class** | leer = ESRPG-Original ohne Knopf |
+| Wie viel die Reparatur kostet | `Content/Ash/Systems/Crafting/AC_AshProfessions` › Class Defaults › **Ash › Tuning › Repair Share** (0,5) | Anteil der Rezept-Zutaten für den fehlenden Haltbarkeits-Anteil |
+
+Wichtig: Nach Änderungen im Widget **Compile** und **Save**, aber nicht während Play.
+Baut Claude das Fenster neu (`Tools/add_crafting.mjs`), setzt das Skript Titel, Knopf-Text, Breite und Abstand wieder auf
+die Werte oben – eigene Änderungen daran bitte Claude sagen, dann trägt es sie im Skript ein.

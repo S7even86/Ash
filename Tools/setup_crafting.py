@@ -37,6 +37,28 @@ if not eal.does_asset_exist(f"{FOLDER}/BP_AshAbility_Plan"):
     factory.set_editor_property("parent_class", unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_AddBlueprint").generated_class())
     tools.create_asset("BP_AshAbility_Plan", FOLDER, unreal.Blueprint, factory)
     print(f"{TAG} angelegt: {FOLDER}/BP_AshAbility_Plan")
+# WBP_AshWorkbenchContainer: Fach-Fenster der Werkbank mit Knopf „Reparieren“ = Kopie von ESRPG UI_LootContainer (Knopf und
+# Klick-Logik baut add_crafting.mjs Abschnitt 6). Einziger ESRPG-Eingriff dafür: BP_Building_Workbench zeigt es als Fach-Fenster.
+WB_UI = "/Game/Ash/UI/WBP_AshWorkbenchContainer"
+if not eal.does_asset_exist(WB_UI):
+    eal.duplicate_asset("/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LootContainer", WB_UI)
+    print(f"{TAG} angelegt: {WB_UI} (Kopie von UI_LootContainer)")
+wb_ui = unreal.load_asset(WB_UI)
+bench = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Workbench")
+bench_cont = None
+for h in sds.k2_gather_subobject_data_for_blueprint(bench):
+    obj = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+    if obj and obj.get_name().startswith("ContainerComponent"):
+        bench_cont = obj
+if bench_cont is None:
+    raise RuntimeError(f"{TAG}: BP_Building_Workbench hat kein ContainerComponent")
+if bench_cont.get_editor_property("ContainerWidgetClass") != wb_ui.generated_class():
+    bench_cont.modify()
+    bench_cont.set_editor_property("ContainerWidgetClass", wb_ui.generated_class())
+    unreal.BlueprintEditorLibrary.compile_blueprint(bench)
+    print(f"{TAG} BP_Building_Workbench: Fach-Fenster = WBP_AshWorkbenchContainer")
+print(f"{TAG} Werkbank-Fach: {bench_cont.get_editor_property('ContainerWidgetClass').get_name()}, Plätze {bench_cont.get_editor_property('Slots')}")
+
 path = f"{FOLDER}/AC_AshProfessions"
 comp_bp = unreal.load_asset(path)
 tracker_bp = unreal.load_asset(f"{FOLDER}/AC_AshCraftTracker")
@@ -105,7 +127,8 @@ try:
 except Exception as e:
     print(f"{TAG} AC_AshProfessions: Standardwerte noch nicht (vollständig) gesetzt:", e)
 saved = []
-for bp in (comp_bp, tracker_bp, unreal.load_asset(f"{FOLDER}/BP_AshAbility_Plan"), player, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent")):
+for bp in (comp_bp, tracker_bp, unreal.load_asset(f"{FOLDER}/BP_AshAbility_Plan"), player, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent"),
+           wb_ui, bench):
     bp.modify()
     saved.append((bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 print(f"{TAG} gespeichert: {saved}")

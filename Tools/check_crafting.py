@@ -19,6 +19,8 @@ Teile:
 #   reparatur – Task 9: Steinbeil mit halber Haltbarkeit in der Werkbank, Material (2 Holz, 1 scharfer Stein, 1 Stoff) in der
 #           Werkbank -> repariert (50/50), Material weg; nochmal reparieren (voll) -> nichts verbraucht; zu wenig Material -> nichts
 #   reparatur_inv – Task 9 (06.10.): beschädigte Keule im Inventar, Material im Inventar, Werkbank offen -> repariert
+#   reparatur_knopf / reparatur_knopf_host – 06.10.: Werkbank über den echten Weg öffnen (TryInteract), im Fenster des Mitspielers
+#           bzw. Hosts den Knopf „Reparieren“ drücken -> Keule im Inventar repariert, 2 Holz weg
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 """
@@ -525,7 +527,49 @@ def repinv_b():
         err(f"Holz {w0} -> {w1}, erwartet 2 weniger")
 
 
+# ---------------------------------------------------------------- Knopf „Reparieren“ im Werkbank-Fach (06.10.)
+WB_UI = "/Game/Ash/UI/WBP_AshWorkbenchContainer"
+
+
+def knopf(i):
+    """Teil reparatur_knopf (i = 1, Mitspieler) bzw. reparatur_knopf_host (i = 0): Werkbank über den echten Weg (TryInteract) öffnen,
+    im Fenster des Spielers den Knopf „Reparieren“ drücken -> beschädigte Keule im Inventar repariert, 2 Holz weg"""
+    def ctrl():
+        host, mate = controllers_server()
+        return mate if i else host
+
+    def a():
+        pawn = ctrl().get_controlled_pawn()
+        prof(pawn).call_method("DebugGiveDamaged", ("Weapon_Club_001", 35.0))
+        give(pawn, "Component_Wood", 2)
+        st["m"]["k0"] = (prof(pawn).call_method("DebugInvDurability", ("Weapon_Club_001",)), water(pawn).call_method("DebugCountItem", ("Component_Wood",)))
+        prof(pawn).call_method("DebugQueueOpenBench", (bench(0),))
+
+    def b():
+        cls = unreal.load_asset(WB_UI).generated_class()
+        found = list(unreal.WidgetLibrary.get_all_widgets_of_class(worlds()[i], cls, False))
+        old = list(unreal.WidgetLibrary.get_all_widgets_of_class(
+            worlds()[i], unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LootContainer").generated_class(), False))
+        print(f"{TAG} Werkbank-Fenster beim {'Mitspieler' if i else 'Host'}: {len(found)}× WBP_AshWorkbenchContainer, {len(old)}× ESRPG UI_LootContainer")
+        if not found:
+            raise RuntimeError("kein Werkbank-Fach WBP_AshWorkbenchContainer offen")
+        found[0].call_method("DebugQueueRepairClick")
+
+    def c():
+        pawn = ctrl().get_controlled_pawn()
+        d0, w0 = st["m"]["k0"]
+        d1, w1 = prof(pawn).call_method("DebugInvDurability", ("Weapon_Club_001",)), water(pawn).call_method("DebugCountItem", ("Component_Wood",))
+        print(f"{TAG} nach dem Klick: Keule {d0} -> {d1} (erwartet 70), Holz {w0} -> {w1} (erwartet -2)")
+        if abs(d1 - 70.0) > 0.5:
+            err(f"Keule nach dem Klick nicht repariert ({d0} -> {d1})")
+        if w0 - w1 != 2:
+            err(f"Holz {w0} -> {w1}, erwartet 2 weniger")
+    return [(12.0, a), (13.5, b), (15.5, c), (16.5, None)]
+
+
 PARTS = {
+    "reparatur_knopf": knopf(1),
+    "reparatur_knopf_host": knopf(0),
     "reparatur_inv": [(12.0, repinv_a), (14.0, repinv_b), (15.0, None)],
     "reparatur": [(12.0, rep_a), (14.0, rep_b), (16.0, rep_c), (18.0, rep_d), (19.0, None)],
     "qualitaet": [(12.0, qualitaet_a), (22.0, qualitaet_b), (23.0, None)],

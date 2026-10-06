@@ -557,7 +557,7 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
 {
   const A = { container: "ARRAY", category: "Ash|Tuning" };
   await ensureVars(PROF, [["RepairItemIDs", "name", A], ["RepairRecipes", "name", A], ["RepairShare", "float", { category: "Ash|Tuning" }],
-    ["TempCost", STR_ITEM, { container: "ARRAY" }], ["TempFound", "bool"]]);
+    ["TempCost", STR_ITEM, { container: "ARRAY" }], ["TempFound", "bool"], ["TempBench", { class: "/Script/Engine.Actor" }]]);
   await call("compile_blueprint", { blueprint: { refPath: PROF }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
   const OWNER = "(Components|GetOwner)";
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
@@ -664,7 +664,7 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
                 (else
                   ${MSG(`(Utilities|Text|ToText(String) "Reparieren geht nur an der Werkbank.")`)})))
             (:"Is Not Valid"
-              ${MSG(`(Utilities|Text|ToText(String) "Öffne zum Reparieren eine Werkbank (E), dann G.")`)})))
+              ${MSG(`(Utilities|Text|ToText(String) "Öffne eine Werkbank (E) und klicke dort auf „Reparieren“.")`)})))
         (:CastFailed)))
     (:CastFailed)))`);
 
@@ -685,8 +685,8 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
     console.log("ASH-CRAFT Ereignis-Graph AC_AshProfessions neu – jetzt: node Tools/ash_rpc.mjs /Game/Ash/Systems/Crafting/AC_AshProfessions ServerRepair");
   }
   await writeFn(PROF, "RequestRepair", [], `(fn RequestRepair ()
-  ; vom Spieler (Taste G): Server-Befehl ServerRepair
-  ${LOG(`"ASH-REPAIR Taste G gedrückt"`)}
+  ; vom Spieler (Knopf „Reparieren“ im Werkbank-Fach, ohne offenes Fenster auch Taste G): Server-Befehl ServerRepair
+  ${LOG(`"ASH-REPAIR Anfrage an den Server"`)}
   (CallFunction|ServerRepair))`);
 
   await writeFn(PROF, "DebugGiveToStation", [["Craft", { class: CRAFT_C }], ["ItemID", "name"], ["Amount", "int"], ["Durability", "float"]], `(fn DebugGiveToStation (Craft ItemID Amount Durability)
@@ -731,6 +731,19 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
     (:CastFailed
       (return 0 -1.0))))`);
 
+  await writeFn(PROF, "DebugQueueOpenBench", [["Bench", { class: "/Script/Engine.Actor" }]], `(fn DebugQueueOpenBench (Bench)
+  ; nur für die Prüfungen (Server): Werkbank gleich über den echten Weg öffnen (Server-Befehle aus Python kommen sonst nicht an)
+  (Variables|Default|SetTempBench Bench)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DebugOpenBench" :Time 0.05 :bLooping false))`);
+  await writeFn(PROF, "DebugOpenBench", [], `(fn DebugOpenBench ()
+  ; wie die Taste E an der Werkbank: ESRPG TryInteract_BPI -> OpenCraftingPlace_BPI -> Fenster beim Spieler
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind pc (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController :self p))
+        (:then
+          (Interfaces|BPIInteractionObject|TryInteractBPI(Message) :self ${V("TempBench")} :Release true :PlayerController pc))
+        (:CastFailed)))
+    (:CastFailed)))`);
   await compile(PROF);
 
   // Spielfigur: Taste G -> AshRepairPressed -> RequestRepair
@@ -749,5 +762,62 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
     console.log("ASH-CRAFT Taste G -> AshRepairPressed verdrahtet");
   }
   await compile(PLAYER);
+}
+
+// ---------- 6) Werkbank-Fach mit Knopf „Reparieren“ ----------
+// Fenster-Bauteil /Game/Ash/UI/WBP_AshWorkbenchContainer = Kopie von ESRPG UI_LootContainer (legt Tools/setup_crafting.py an
+// und trägt es bei BP_Building_Workbench als ContainerWidgetClass ein). Hier: Knopf neben „Take all“, Titel, Klick-Logik.
+// Bei offenem ESRPG-Fenster erreichen Tasten die Figur nicht (OpenHUD_Client schaltet die Eingabe ab) – deshalb ein Knopf.
+{
+  const W = "/Game/Ash/UI/WBP_AshWorkbenchContainer.WBP_AshWorkbenchContainer";
+  const LOG = text => `(Development|PrintString :InString ${text} :bPrintToScreen false :bPrintToLog true)`;
+  const UMG = "UMGToolSet.UMGToolSet", OT = "editor_toolset.toolsets.object.ObjectTools";
+  const wb = { refPath: W };
+  const wref = n => ({ refPath: `${W}:WidgetTree.${n}` });
+  const setp = (n, v) => call("set_properties", { instance: wref(n), values: JSON.stringify(v) }, OT);
+  const names = (await call("GetWidgetDescription", { widgetBlueprint: wb, maxDepth: 12 }, UMG)).widgets.map(w => w.widgetName);
+  if (!names.includes("BtnRepair")) {
+    const row = names.includes("ButtonRow") ? null : (await call("WrapWidgets", { widgetBlueprint: wb, widgets: [wref("SizeBox_2")], wrapperClass: { refPath: "/Script/UMG.HorizontalBox" } }, UMG))[0];
+    if (row) await call("RenameWidget", { widgetBlueprint: wb, widget: row.widget, newDisplayName: "ButtonRow" }, UMG);
+    await call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: "/Script/UMG.SizeBox" }, widgetDisplayName: "SizeBox_Repair", parentWidget: wref("ButtonRow"), childIndex: 0 }, UMG);
+    await call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_Button.UI_Button_C" }, widgetDisplayName: "BtnRepair", parentWidget: wref("SizeBox_Repair") }, UMG);
+    console.log("ASH-CRAFT Knopf BtnRepair im Werkbank-Fach angelegt");
+  }
+  // Aussehen wie „Take all“ (Schrift 24, Breite 200), Abstand 20 dazwischen, Titel WERKBANK
+  const font = (await call("get_properties", { instance: wref("BtnTakeAll"), properties: ["textFont"] }, OT));
+  await setp("BtnRepair", { text: "Reparieren", textFont: JSON.parse(font).textFont,
+    toolTipText: "Beschädigte Sachen in der Werkbank, im Inventar und in der Schnellleiste reparieren (kostet die Hälfte des fehlenden Materials)" });
+  await setp("SizeBox_Repair", { widthOverride: 200, bOverride_WidthOverride: true });
+  const slots = (await call("GetWidgetDescription", { widgetBlueprint: wb, startWidget: wref("ButtonRow"), maxDepth: 1 }, UMG)).widgets.filter(w => w.widgetName !== "ButtonRow");
+  for (const s of slots)
+    await call("set_properties", { instance: s.slot, values: JSON.stringify({ padding: { left: 0, top: 0, right: s.widgetName === "SizeBox_Repair" ? 20 : 0, bottom: 0 }, horizontalAlignment: "HAlign_Center", verticalAlignment: "VAlign_Center" }) }, OT);
+  await setp("TextBlock_0", { text: "WERKBANK" });
+  await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
+
+  await writeFn(W, "AshRepairClicked", [], `(fn AshRepairClicked ()
+  ; Knopf „Reparieren“ (läuft beim Spieler): Anfrage über AC_AshProfessions an den Server (ServerRepair -> RepairAtStation)
+  ${LOG(`"ASH-REPAIR Knopf Reparieren geklickt"`)}
+  (bind ap (Utilities|Casting|CastToAC_AshProfessions :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass "${PROF_C}"))
+    (:then
+      (Class|ACAshProfessions|RequestRepair :self ap))
+    (:CastFailed
+      ${LOG(`"ASH-REPAIR Knopf: keine AC_AshProfessions an der eigenen Figur"`)})))`);
+  await writeFn(W, "DebugQueueRepairClick", [], `(fn DebugQueueRepairClick ()
+  ; nur für die Prüfungen: Klick über einen Zeitgeber auslösen (Server-Befehle aus Python kommen sonst nicht an)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshRepairClicked" :Time 0.05 :bLooping false))`);
+  const eg = { refPath: `${W}:EventGraph` };
+  if (!(await call("find_nodes", { graph: eg, title: "AshRepairClicked" })).length) {
+    const ev = await call("BindToEventProperty", { widgetBlueprint: wb, eventName: "OnClicked", propertyName: "BtnRepair", propertyClass: { refPath: "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_Button.UI_Button_C" } }, UMG);
+    const evNode = (await call("find_nodes", { graph: eg, title: "BtnRepair" }))[0] ?? ev;
+    const fn = await call("create_node", { graph: eg, type_id: "CallFunction|AshRepairClicked", pos: { x: 500, y: 300 } });
+    const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+    const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+    const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+    const ei = await info(evNode), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(evNode, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+    console.log("ASH-CRAFT OnClicked(BtnRepair) -> AshRepairClicked verdrahtet");
+  }
+  await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
+  console.log(await call("read_graph_dsl", { graph: eg }));
 }
 console.log("ASH-CRAFT fertig");
