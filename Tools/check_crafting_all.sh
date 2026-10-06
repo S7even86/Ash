@@ -15,7 +15,7 @@ for c in "check_inhalte.py alle|ASH-INHALTE" "check_crafting_lists.py|ASH-CRAFTL
   v=$("$py" Tools/ue_remote.py "G:/Game/Tools/$script" --project Ash --timeout 180 2>&1 | grep -a "$tag \(PASSED\|FAILED\)" | tail -1)
   echo "== $script: ${v:-KEIN URTEIL}"; echo "$v" | grep -q PASSED || fail=1
 done
-for part in spike lernen beruf aufstieg figur station_xp abbrechen auto bauplan qualitaet reparatur reparatur_inv reparatur_knopf reparatur_knopf_host behaelter_rezepte; do
+for part in spike lernen beruf aufstieg figur station_xp abbrechen auto bauplan qualitaet reparatur reparatur_inv reparatur_knopf reparatur_knopf_host behaelter_rezepte anzeige; do
   out=$(Tools/run_check.sh "Tools/check_crafting.py $part" ASH-CRAFTCHECK "FEHLER" 2>&1 | tail -4)
   verdict=$(echo "$out" | grep -a "ASH-CRAFTCHECK \(PASSED\|FAILED\)" | tail -1)
   echo "== $part: ${verdict:-KEIN URTEIL}"

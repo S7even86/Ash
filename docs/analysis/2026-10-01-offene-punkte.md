@@ -108,13 +108,14 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **Ändert Mapbau Fluss oder Teich:** `Tools/build_water_volumes.py` + `Tools/check_water_volumes.py` neu ausführen. Nach `Tools/add_paket6.mjs` immer `Tools/add_water.mjs`.
 
 - **Behälter mit Schlucken (06.10., Crafting Task 10):** Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke (der Wasserkrug heißt jetzt Glasflasche), E halten füllt alle, Trinkschlauch verliert alle 40 min einen Schluck, Knopf „Behälter füllen“ an Brunnen und Wasserspeicher. Handtest auf der Seite „Ash Testlauf Crafting“.
-- **Rot seit 06.10. 14:15 (vor Task 10):** Prüfungen `becken` (Schwimmlage Kopf +3 statt +12..+27 cm) und `unterwasser` (Effekt-Schalter bleiben aus, Farbe der Fläche kommt an) – wurde das Testbecken umgebaut? Frage an S7even.
+- **Rot seit 06.10. 16:15 (erster Lauf nach Task 10 – Ursache noch offen):** Prüfungen `becken` (Schwimmlage Kopf +3 statt +12..+27 cm) und `unterwasser` (Effekt-Schalter bleiben aus, Farbe der Fläche kommt an). Das Protokoll schreibt UTC-Zeiten; die frühere Angabe „14:15, vor Task 10“ war falsch. Seit dem letzten grünen Lauf (05.10.) liefen beide Teile nicht, Task 10 ist als Ursache also nicht ausgeschlossen. Wird untersucht.
 
 ## I. Crafting Stufe 1 (Stand 06.10. abends)
 
 - **Gebaut und geprüft (Tasks 1–10):** Rezepte freischalten (Start, Beruf, Fund), drei Berufe mit 5 Stufen, Erfahrung an den Starter, Baupläne, Qualität gut/meisterhaft, Reparieren an der Werkbank (Knopf, Handtest bestanden), aufgeräumte Listen, Stoff = Leinen, Stroh statt Palmblatt, Knochenwaffen auf Knochen, Wasserbehälter. Prüfungen `Tools/check_crafting_all.sh`, `Tools/check_inhalte.py`.
 - **Wartet auf dich:** Handtest-Seite „Ash Testlauf Crafting“ (21 Punkte, `docs/tests/week-09-crafting-checkliste.md`).
-- **Offen:** Task 11 Berufs-Übersicht (eigenes Fenster; öffnet über eine Taste ohne offenes ESRPG-Fenster – Taste noch abstimmen), Abschluss-Durchsicht (Task 12).
+- **Task 11 gebaut (06.10. abends):** Berufs-Übersicht auf Taste B (rechts, Stufe, Erfahrung, Balken; jeder sieht seine eigenen Werte). Schlichter ESRPG-Stil, Aussehen folgt der Interface-Runde.
+- **Offen:** Abschluss-Durchsicht (Task 12) und deine Handtests.
 - **Platzhalter:** Strohdach-Modell (ESRPG-Holzdach), Stroh-Bild (Palmblatt), Symbole Trinkschlauch/Tonkrug (ESRPG), ungebrannter Krug = Lehmbrocken. Trinkschlauch-Modell SM_Pouch_01 hat nur Personal-Lizenz (Release-Liste).
 - **Später (nicht in Stufe 1):** Kupfer/Bronze, Stahl, Endstufe (Name offen), Steinmetzbank, Gerbgestell, fehlende Eisenrüstung, Glas aus Sand (Glasflasche herstellen).
 

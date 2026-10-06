@@ -19,6 +19,8 @@ Teile:
 #   reparatur – Task 9: Steinbeil mit halber Haltbarkeit in der Werkbank, Material (2 Holz, 1 scharfer Stein, 1 Leinen) in der
 #           Werkbank -> repariert (50/50), Material weg; nochmal reparieren (voll) -> nichts verbraucht; zu wenig Material -> nichts
 #   reparatur_inv – Task 9 (06.10.): beschädigte Keule im Inventar, Material im Inventar, Werkbank offen -> repariert
+#   anzeige – Task 11: Host Holz 150/Schmieden 300, Mitspieler Leder 50; jeder öffnet mit B seine Berufs-Übersicht ->
+#           eigene Stufen und Balken (Holz Stufe 2 zu 25 %, Leder Stufe 1 zu 50 % …); zweites B schließt nur beim Host
 #   behaelter_rezepte – Task 10: Mitspieler formt einen Tonkrug aus 4 Lehm und stellt einen Trinkschlauch her (2 Leder, 1 Sehne) ->
 #           Trinkschlauch kommt leer (0 Schlucke), Leder-Erfahrung +5
 #   reparatur_knopf / reparatur_knopf_host – 06.10.: Werkbank über den echten Weg öffnen (TryInteract), im Fenster des Mitspielers
@@ -598,7 +600,55 @@ def rez_b():
         err(f"Leder-Erfahrung +{xp1 - xp0:.1f}, erwartet +5")
 
 
+# ---------------------------------------------------------------- Berufs-Übersicht (Task 11)
+PROF_UI = "/Game/Ash/UI/WBP_AshProfessions"
+# erwartet je Fenster: (Balken-Anteil, Anfang des Stufen-Texts) für Holz, Leder, Schmieden
+WANT_HOST = ((0.25, "Stufe 2"), (0.0, "Stufe 1"), (0.0, "Stufe 3"))
+WANT_MATE = ((0.0, "Stufe 1"), (0.5, "Stufe 1"), (0.0, "Stufe 1"))
+
+
+def prof_widgets(i):
+    """angezeigte Berufs-Fenster im Fenster i (ein ausgeblendetes bleibt als Objekt bestehen und zählt nicht)"""
+    cls = unreal.load_asset(PROF_UI).generated_class()
+    return [w for w in unreal.WidgetLibrary.get_all_widgets_of_class(worlds()[i], cls, False) if w.is_in_viewport()]
+
+
+def anz_a():
+    host, mate = controllers_server()
+    prof(host.get_controlled_pawn()).call_method("SetProfessionXP", ("Holz", 150.0))
+    prof(host.get_controlled_pawn()).call_method("SetProfessionXP", ("Schmieden", 300.0))
+    prof(mate.get_controlled_pawn()).call_method("SetProfessionXP", ("Leder", 50.0))
+
+
+def anz_b():
+    for i in (0, 1):                                  # jeder in seinem eigenen Fenster: Taste B
+        local_pc(i).get_controlled_pawn().call_method("AshProfessionsToggle")
+
+
+def anz_c():
+    for i, want in ((0, WANT_HOST), (1, WANT_MATE)):
+        ws = prof_widgets(i)
+        who = "Mitspieler" if i else "Host"
+        if len(ws) != 1:
+            err(f"{who}: {len(ws)} Berufs-Fenster offen, erwartet 1")
+            continue
+        rows = [tuple(ws[0].call_method("DebugRow", (r,))) for r in range(3)]
+        print(f"{TAG} Berufs-Übersicht {who}: {rows}")
+        for r, ((frac, text), (pct, shown)) in enumerate(zip(want, rows)):
+            if abs(pct - frac) > 0.01 or not str(shown).startswith(text):
+                err(f"{who} Zeile {r}: Balken {pct:.2f} / „{shown}“, erwartet {frac:.2f} / „{text} …“")
+    local_pc(0).get_controlled_pawn().call_method("AshProfessionsToggle")   # Host schließt wieder
+
+
+def anz_d():
+    n0, n1 = len(prof_widgets(0)), len(prof_widgets(1))
+    print(f"{TAG} nach zweitem B beim Host: Host {n0}, Mitspieler {n1} Fenster")
+    if n0 != 0 or n1 != 1:
+        err(f"zweites B schließt nicht (Host {n0}) oder wirkt beim Mitspieler mit ({n1})")
+
+
 PARTS = {
+    "anzeige": [(12.0, anz_a), (13.0, anz_b), (15.0, anz_c), (16.0, anz_d), (17.0, None)],
     "behaelter_rezepte": [(12.0, rez_a), (32.0, rez_b), (33.0, None)],
     "reparatur_knopf": knopf(1),
     "reparatur_knopf_host": knopf(0),

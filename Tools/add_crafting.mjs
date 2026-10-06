@@ -820,4 +820,141 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
   await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
   console.log(await call("read_graph_dsl", { graph: eg }));
 }
+
+// ---------- 7) Berufs-Übersicht (Task 11) ----------
+// Fenster /Game/Ash/UI/WBP_AshProfessions (Aufbau: Tools/setup_crafting.py legt es an, Abschnitt 7 baut Elemente und Logik):
+// rechts in der Bildmitte, Titel BERUFE, je Beruf Name, „Stufe N · XP / nächste Schwelle“ und ein Balken. Taste B an der Figur
+// öffnet und schließt es (nur beim steuernden Spieler; ohne Maus, das Spiel läuft weiter). Werte kommen aus
+// AC_AshProfessions.GetProgress (Erfahrung aus den ESRPG-Spielerwerten am Controller) und werden alle 0,5 s aufgefrischt.
+{
+  const PW = "/Game/Ash/UI/WBP_AshProfessions.WBP_AshProfessions";
+  const PW_C = `${PW}_C`;
+  const UMG = "UMGToolSet.UMGToolSet", OT = "editor_toolset.toolsets.object.ObjectTools";
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const GETT = i => `(Utilities|Array|Get(acopy) ${T("LevelThresholds")} ${i})`;
+  const S = (a, b) => `(Utilities|String|Append ${a} ${b})`;
+  const INT = x => `(Utilities|String|ToString(Integer) ${x})`;
+
+  await writeFn(PROF, "GetProgress", [["Index", "int"], ["Level", "int", "out"], ["Fraction", "float", "out"], ["XP", "float", "out"], ["NextXP", "float", "out"]],
+    `(fn GetProgress (Index)
+  ; für die Berufs-Übersicht: Stufe, Anteil bis zur nächsten Stufe (0..1), Erfahrung und nächste Schwelle (auf der letzten
+  ; Stufe: Anteil 1, NextXP = Erfahrung)
+  (bind xp (CallFunction|GetProfessionXP :Index Index))
+  (bind lvl (CallFunction|GetLevelForXP :XP xp))
+  (if (>= lvl (Utilities|Array|Length ${T("LevelThresholds")}))
+    (return lvl 1.0 xp xp)
+    (else
+      (bind lo ${GETT("(- lvl 1)")})
+      (bind hi ${GETT("lvl")})
+      (return lvl (Math|Float|Clamp(Float) (/ (- xp lo) (Math|Float|Max(Float) (- hi lo) 1.0)) 0.0 1.0) xp hi))))`);
+  await compile(PROF);
+
+  // Fenster-Elemente: Aufbau beim ersten Lauf (wie Werkbank-Knopf), danach nur Logik
+  const wb = { refPath: PW };
+  const wref = n => ({ refPath: `${PW}:WidgetTree.${n}` });
+  const names = (await call("GetWidgetDescription", { widgetBlueprint: wb, maxDepth: 12 }, UMG)).widgets.map(w => w.widgetName);
+  if (!names.includes("Bar2")) {
+    const add = (cls, name, parent) => call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: cls }, widgetDisplayName: name, ...(parent ? { parentWidget: wref(parent) } : {}) }, UMG);
+    const steps = [["/Script/UMG.CanvasPanel", "Root", null], ["/Script/UMG.Border", "Panel", "Root"], ["/Script/UMG.SizeBox", "PanelSize", "Panel"],
+      ["/Script/UMG.VerticalBox", "Rows", "PanelSize"], ["/Script/UMG.TextBlock", "Title", "Rows"]];
+    for (const i of [0, 1, 2]) steps.push(["/Script/UMG.TextBlock", `TxtName${i}`, "Rows"], ["/Script/UMG.TextBlock", `TxtLevel${i}`, "Rows"],
+      ["/Script/UMG.SizeBox", `BarBox${i}`, "Rows"], ["/Script/UMG.ProgressBar", `Bar${i}`, `BarBox${i}`], ["/Script/UMG.Spacer", `Gap${i}`, "Rows"]);
+    for (const [cls, name, parent] of steps) if (!names.includes(name)) await add(cls, name, parent);
+    console.log("ASH-CRAFT Berufs-Fenster: Elemente angelegt");
+  }
+  {
+    const getp = async (inst, props) => JSON.parse(await call("get_properties", { instance: inst, properties: props }, OT));
+    const setp = (inst, v) => call("set_properties", { instance: inst, values: JSON.stringify(v) }, OT);
+    const d = await call("GetWidgetDescription", { widgetBlueprint: wb, maxDepth: 12 }, UMG);
+    const slotOf = n => d.widgets.find(w => w.widgetName === n).slot;
+    const ld = (await getp(slotOf("Panel"), ["layoutData"])).layoutData;
+    ld.anchors.minimum = { x: 1, y: 0.5 }; ld.anchors.maximum = { x: 1, y: 0.5 };
+    ld.alignment = { x: 1, y: 0.5 }; ld.offsets = { left: -40, top: 0, right: 0, bottom: 0 };
+    await setp(slotOf("Panel"), { layoutData: ld, bAutoSize: true });
+    await setp(wref("Panel"), { brushColor: { r: 0.02, g: 0.02, b: 0.02, a: 0.8 }, padding: { left: 16, top: 14, right: 16, bottom: 6 } });
+    await setp(wref("PanelSize"), { widthOverride: 340, bOverride_WidthOverride: true });
+    const font = (await getp(wref("Title"), ["font"])).font;
+    font.fontObject = { refPath: "/Game/EasySurvivalRPG/Textures/Fonts/F_ESRPG__RU_EN__Font.F_ESRPG__RU_EN__Font" };
+    font.typefaceFontName = "Default";
+    const f = size => ({ ...font, size });
+    const col = (r, g, b) => ({ specifiedColor: { r, g, b, a: 1 }, colorUseRule: "UseColor_Specified" });
+    await setp(wref("Title"), { text: "BERUFE", font: f(20), colorAndOpacity: col(1, 1, 1) });
+    await setp(slotOf("Title"), { padding: { left: 0, top: 0, right: 0, bottom: 10 } });
+    const titles = ["Holz und Bauhandwerk", "Leder und Schneidern", "Schmieden"];
+    for (const i of [0, 1, 2]) {
+      await setp(wref(`TxtName${i}`), { text: titles[i], font: f(16), colorAndOpacity: col(1, 1, 1) });
+      await setp(wref(`TxtLevel${i}`), { text: "Stufe 1", font: f(13), colorAndOpacity: col(0.72, 0.72, 0.72) });
+      await setp(slotOf(`TxtLevel${i}`), { padding: { left: 0, top: 0, right: 0, bottom: 4 } });
+      await setp(wref(`BarBox${i}`), { heightOverride: 10, bOverride_HeightOverride: true });
+      await setp(wref(`Bar${i}`), { percent: 0, fillColorAndOpacity: { r: 0.99, g: 0.54, b: 0.003, a: 1 } });
+      await setp(wref(`Gap${i}`), { size: { x: 0, y: 12 } });
+      for (const n of [`TxtLevel${i}`, `Bar${i}`]) await call("ToggleWidgetAsVariable", { widgetBlueprint: wb, widget: wref(n), bIsVariable: true }, UMG);
+    }
+    await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
+  }
+  if ((await graphNames(PW)).includes("ProbeGetter")) await call("remove_function_graph", { blueprint: wb, graph_name: "ProbeGetter" });
+
+  const VW = n => `(Variables|WBP_AshProfessions|Get${n})`;
+  const ROW = i => `
+      (bind (l${i} f${i} x${i} n${i}) (Class|ACAshProfessions|GetProgress :self ap :Index ${i}))
+      (Widget|SetText(Text) :self ${VW(`TxtLevel${i}`)} :InText (Utilities|Text|ToText(String)
+        ${S(S(S('"Stufe "', INT(`l${i}`)), S('" · "', INT(`(Math|Float|Round x${i})`))), `(select (>= l${i} 5) " Erfahrung" ${S('" / "', INT(`(Math|Float|Round n${i})`))})`)}))
+      (Class|ProgressBar|SetPercent :self ${VW(`Bar${i}`)} :Percent f${i})`;
+  await writeFn(PW, "Refresh", [], `(fn Refresh ()
+  ; Werte der eigenen Figur (beim Mitspieler seine eigenen) in die drei Zeilen
+  (bind ap (Utilities|Casting|CastToAC_AshProfessions :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass "${PROF_C}"))
+    (:then${ROW(0)}${ROW(1)}${ROW(2)})
+    (:CastFailed)))`);
+  await writeFn(PW, "DebugRow", [["Index", "int"], ["Percent", "float", "out"], ["LevelText", "string", "out"]], `(fn DebugRow (Index)
+  ; nur für die Prüfungen: was Zeile Index gerade zeigt (Balken-Anteil, Stufen-Text)
+  (if (== Index 0)
+    (return (Class|ProgressBar|GetPercent :self ${VW("Bar0")}) (Utilities|String|ToString(Text) (Widget|GetText(Text) :self ${VW("TxtLevel0")})))
+    (elif (== Index 1)
+      (return (Class|ProgressBar|GetPercent :self ${VW("Bar1")}) (Utilities|String|ToString(Text) (Widget|GetText(Text) :self ${VW("TxtLevel1")})))
+      (else
+        (return (Class|ProgressBar|GetPercent :self ${VW("Bar2")}) (Utilities|String|ToString(Text) (Widget|GetText(Text) :self ${VW("TxtLevel2")})))))))`);
+  {
+    const graph = { refPath: `${PW}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event UserInterface|EventConstruct
+  (CallFunction|Refresh)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Refresh" :Time 0.5 :bLooping true))` });
+  }
+  await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
+  console.log("ASH-CRAFT Berufs-Fenster: Logik geschrieben");
+
+  // Spielfigur: Taste B -> AshProfessionsToggle (öffnen/schließen, nur beim steuernden Spieler)
+  await ensureVars(PLAYER, [["AshProfessionsWidget", { class: PW_C }]]);
+  await call("compile_blueprint", { blueprint: { refPath: PLAYER }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
+  await writeFn(PLAYER, "AshProfessionsToggle", [], `(fn AshProfessionsToggle ()
+  ; Taste B: Berufs-Übersicht auf/zu (nur der eigene Bildschirm)
+  (if (Pawn|IsLocallyControlled :self self)
+    (Utilities|IsValid (Variables|Default|GetAshProfessionsWidget)
+      (:"Is Valid"
+        ; schon einmal angelegt: dasselbe Fenster ausblenden bzw. wieder zeigen
+        (if (Appearance|IsinViewport :self (Variables|Default|GetAshProfessionsWidget))
+          (Widget|RemovefromParent :self (Variables|Default|GetAshProfessionsWidget))
+          (else
+            (UserInterface|Viewport|AddtoViewport :self (Variables|Default|GetAshProfessionsWidget)))))
+      (:"Is Not Valid"
+        (bind pc (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController :self self))
+          (:then
+            (bind w (UserInterface|CreateWidget :Class "${PW_C}" :OwningPlayer pc))
+            (UserInterface|Viewport|AddtoViewport :self w)
+            (Variables|Default|SetAshProfessionsWidget w))
+          (:CastFailed))))))`);
+  await call("compile_blueprint", { blueprint: { refPath: PLAYER }, warnings_as_errors: false });
+  const pg = { refPath: `${PLAYER}:EventGraph` };
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+  if (!(await call("find_nodes", { graph: pg, title: "AshProfessionsToggle" })).length) {
+    const key = await call("create_node", { graph: pg, type_id: "Input|KeyboardEvents|B", pos: { x: 0, y: 4000 } });
+    const fn = await call("create_node", { graph: pg, type_id: "CallFunction|AshProfessionsToggle", pos: { x: 400, y: 4000 } });
+    const ki = await info(key), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(key, "out", idx(ki.output_pins, "Pressed")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+    console.log("ASH-CRAFT Taste B -> AshProfessionsToggle verdrahtet");
+  }
+  await compile(PLAYER);
+}
 console.log("ASH-CRAFT fertig");

@@ -590,3 +590,9 @@ Berufsstufe herstellen, „meisterhaft“ nur mit einem gefundenen Bauplan.
 Welche Gegenstände Qualitätsstufen haben: `Tools/ash_tables/ash_quality.csv` (30 Werkzeuge, Waffen, Kleidung). Die Faktoren stehen in
 `Tools/ash_tables/apply_quality.py` (LEVELS); nach einer Änderung lässt Claude `apply_quality.py` laufen, dann entstehen alle
 Qualitätszeilen neu. Reparatur an der Werkbank: Abschnitt 16.
+
+**Berufs-Übersicht (Taste B):** zeigt rechts in der Bildmitte je Beruf Stufe, Erfahrung bis zur nächsten Stufe und einen Balken;
+jeder Spieler sieht seine eigenen Werte, sie frischen sich alle 0,5 s auf. Sie öffnet nur ohne offenes ESRPG-Fenster (dort kommen
+Tasten der Figur nicht an). Fenster: `Content/Ash/UI/WBP_AshProfessions` (Designer: Titel `Title`, Namen `TxtName0–2`, Balken `Bar0–2`,
+Breite `PanelSize` › Width Override, Abstand zum Rand `Panel` › Slot › Offsets Left). Andere Taste: in `BP_AshPlayerCharacter` im
+Event Graph den Knoten „B“ durch eine andere Taste ersetzen (Claude sagen, damit `Tools/add_crafting.mjs` Abschnitt 7 mitzieht).

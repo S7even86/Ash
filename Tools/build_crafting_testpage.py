@@ -26,12 +26,13 @@ KEYS = """<details class="keys" id="keys" open>
       <div class="keys-grid">
         <span><kbd>E</kbd> Werkbank, Lagerfeuer, Brunnen öffnen</span>
         <span><kbd>E</kbd> halten am Wasser: Behälter füllen</span>
+        <span><kbd>B</kbd> Berufs-Übersicht auf/zu</span>
         <span><kbd>I</kbd> Inventar</span>
         <span><kbd>Esc</kbd> Fenster schließen</span>
       </div>
       <p class="rule">Der Knopf „Reparieren“ an der Werkbank ist schon getestet (06.10., alles geht) und fehlt hier.</p>
       <ul class="known">
-        <li>Eine eigene Berufs-Übersicht fehlt noch (kommt mit dem nächsten Schritt). Den Aufstieg siehst du an der Meldung.</li>
+        <li>Die Berufs-Übersicht (Taste B) ist schlicht gehalten. Ihr Aussehen kommt später mit der Interface-Runde.</li>
         <li>Das Strohdach sieht noch aus wie das ESRPG-Holzdach (Platzhalter). Stroh hat noch das Palmblatt-Bild.</li>
         <li>Trinkschlauch und Tonkrug haben noch ESRPG-Bilder als Symbol (Platzhalter).</li>
         <li>Die Brunnen-Rezepte heißen noch englisch „Water jar“.</li>
@@ -49,6 +50,13 @@ ITEMS = [
         ("cf4", "Aufträge laufen weiter", "An der Werkbank mehrere Truhen starten, Fenster schließen, weggehen: die Aufträge werden fertig, und die Erfahrung bekommst du, nicht der andere Spieler."),
         ("cf5", "Gute Qualität", "Mit Holz Stufe 2 „Steinbeil (gut)“ herstellen: es kostet das 1,5-Fache und hält länger (Haltbarkeit im Tooltip). Ist der Unterschied spürbar?"),
         ("cf6", "Mitspieler lernt für sich", "Steigt der Mitspieler auf, bekommt nur er die neuen Rezepte, der Host nicht."),
+    ]),
+    ("b", "Berufs-Übersicht", "Taste B", [
+        ("cf22", "Übersicht mit B", "Ohne offenes Fenster B drücken: rechts erscheint „BERUFE“ mit drei Zeilen (Stufe, Erfahrung, Balken). Noch einmal B: sie verschwindet."),
+        ("cf23", "Werte laufen mit", "Bei offener Übersicht ein paar Dinge herstellen: Erfahrung und Balken steigen von selbst, beim Aufstieg springt die Stufe."),
+        ("cf24", "Jeder sieht seine Werte", "Der Mitspieler öffnet mit B seine eigene Übersicht und sieht seine Stufen, nicht die des Hosts."),
+        ("cf25", "Bei offener Werkbank", "Mit offenem Werkbank-Fenster wirkt B nicht (wie alle Tasten der Figur). Stört das?"),
+        ("cf26", "Platz und Größe", "Passt die Übersicht rechts in der Mitte, verdeckt sie nichts Wichtiges? Laufen und Umsehen gehen weiter."),
     ]),
     ("m", "Stoff, Stroh und Knochen", "Werkbank und Bau-Menü", [
         ("cf7", "Beute gibt Leinen", "Die Holzkiste im Tal und die Test-Kiste Werkzeug geben Leinen statt Stoff."),

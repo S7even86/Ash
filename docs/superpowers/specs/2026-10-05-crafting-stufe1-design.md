@@ -1,6 +1,6 @@
 # Crafting, erste Ausbaustufe – Beschreibung (Entwurf 05.10.2026)
 
-**Status:** Entwurf, alle Fragen bis auf die Endstufe (Lore) beantwortet (05.10.); wartet auf Freigabe durch S7even. Gebaut wird erst nach Freigabe und einem Plan.
+**Status:** freigegeben von S7even am 05.10. („Passt“); gebaut 05./06.10. nach `docs/superpowers/plans/2026-10-05-crafting-stufe1.md` (Stand und Abweichungen im Ledger `.superpowers/sdd/2026-10-05-crafting-stufe1/progress.md`). Offen nur die Endstufe (Lore).
 
 **Grundlagen:** Entscheidungen `docs/analysis/2026-10-05-brainstorm-crafting.md` (Nr. 1–15), Leiter
 `docs/analysis/2026-10-05-crafting-leiter.md`, Rezept-Gruppen `docs/analysis/crafting-gruppen.json` (von S7even am 05.10.

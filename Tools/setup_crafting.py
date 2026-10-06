@@ -59,6 +59,15 @@ if bench_cont.get_editor_property("ContainerWidgetClass") != wb_ui.generated_cla
     print(f"{TAG} BP_Building_Workbench: Fach-Fenster = WBP_AshWorkbenchContainer")
 print(f"{TAG} Werkbank-Fach: {bench_cont.get_editor_property('ContainerWidgetClass').get_name()}, Plätze {bench_cont.get_editor_property('Slots')}")
 
+# WBP_AshProfessions: Berufs-Übersicht (Task 11, Taste B); Elemente und Logik baut add_crafting.mjs Abschnitt 7
+PROF_UI = "/Game/Ash/UI/WBP_AshProfessions"
+if not eal.does_asset_exist(PROF_UI):
+    factory = unreal.WidgetBlueprintFactory()
+    factory.set_editor_property("parent_class", unreal.UserWidget)
+    tools.create_asset("WBP_AshProfessions", "/Game/Ash/UI", unreal.WidgetBlueprint, factory)
+    print(f"{TAG} angelegt: {PROF_UI}")
+prof_ui = unreal.load_asset(PROF_UI)
+
 path = f"{FOLDER}/AC_AshProfessions"
 comp_bp = unreal.load_asset(path)
 tracker_bp = unreal.load_asset(f"{FOLDER}/AC_AshCraftTracker")
@@ -128,7 +137,7 @@ except Exception as e:
     print(f"{TAG} AC_AshProfessions: Standardwerte noch nicht (vollständig) gesetzt:", e)
 saved = []
 for bp in (comp_bp, tracker_bp, unreal.load_asset(f"{FOLDER}/BP_AshAbility_Plan"), player, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent"),
-           wb_ui, bench):
+           wb_ui, bench, prof_ui):
     bp.modify()
     saved.append((bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 print(f"{TAG} gespeichert: {saved}")

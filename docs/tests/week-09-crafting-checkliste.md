@@ -11,6 +11,14 @@ Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf
 - [ ] **cf5** Gute Qualität: Mit Holz Stufe 2 „Steinbeil (gut)“ herstellen: es kostet das 1,5-Fache und hält länger (Haltbarkeit im Tooltip). Ist der Unterschied spürbar?
 - [ ] **cf6** Mitspieler lernt für sich: Steigt der Mitspieler auf, bekommt nur er die neuen Rezepte, der Host nicht.
 
+## Berufs-Übersicht (Taste B)
+
+- [ ] **cf22** Übersicht mit B: Ohne offenes Fenster B drücken: rechts erscheint „BERUFE“ mit drei Zeilen (Stufe, Erfahrung, Balken). Noch einmal B: sie verschwindet.
+- [ ] **cf23** Werte laufen mit: Bei offener Übersicht ein paar Dinge herstellen: Erfahrung und Balken steigen von selbst, beim Aufstieg springt die Stufe.
+- [ ] **cf24** Jeder sieht seine Werte: Der Mitspieler öffnet mit B seine eigene Übersicht und sieht seine Stufen, nicht die des Hosts.
+- [ ] **cf25** Bei offener Werkbank: Mit offenem Werkbank-Fenster wirkt B nicht (wie alle Tasten der Figur). Stört das?
+- [ ] **cf26** Platz und Größe: Passt die Übersicht rechts in der Mitte, verdeckt sie nichts Wichtiges? Laufen und Umsehen gehen weiter.
+
 ## Stoff, Stroh und Knochen (Werkbank und Bau-Menü)
 
 - [ ] **cf7** Beute gibt Leinen: Die Holzkiste im Tal und die Test-Kiste Werkzeug geben Leinen statt Stoff.

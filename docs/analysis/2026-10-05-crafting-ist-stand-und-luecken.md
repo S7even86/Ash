@@ -17,7 +17,7 @@ Nur gelesen, nichts geändert. Der Editor wurde nicht benutzt.
 | `ash_items_slice.csv` | 04.10. 13:08 | **neuer als der Export:** enthält `Ash_Stick`, der Export nicht |
 | `ash_loot_slice.csv` | 05.10. 10:55 | **neuer als der Export:** `Ash_Bush`, `Ash_GrassTuft`, `Ash_Reed`, `Ash_Debug_Wasser` fehlen im Export |
 | `ash_recipes_slice.csv`, `ash_building_slice.csv` | 29.09. | deckungsgleich mit dem Export |
-| `docs/reference/crafting-stationen-rezepte.md` (29.09.) | geprüft | Alle 11 Listen stimmen noch Zeile für Zeile. Es ist weiter gültig |
+| `docs/reference/crafting-stationen-rezepte.md` (29.09.) | geprüft | Alle 11 Listen stimmten am 05.10. noch Zeile für Zeile. **Nachtrag 06.10.:** nach Crafting Task 3/10 neu gebaut (`Tools/build_crafting_list.py`, Commit 19172319b) |
 | `docs/reference/esrpg-intern.md` | 30.09. | enthält **nichts** zum Crafting-Bauteil selbst (nur Lagerfeuer-Brennstoff) |
 | `docs/reference/esrpg-community-wissen.md` §7 | 03.10. | Tutorial-Wissen zu Tabellen und Fähigkeiten |
 | `docs/decisions/0002-fertigkeiten.md` | 29.09. | Wie Erfahrung, Level und Fertigkeiten in ESRPG zusammenhängen (aus Graphen gelesen) |
