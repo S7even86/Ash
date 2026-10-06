@@ -50,7 +50,7 @@ BLOCKS = [
          "Ziel, das in den ersten 0,1 s nach Controller-Start gesetzt wird, fehlt im Blackboard (Bandit läuft mit, greift nie an). Abhilfe in Tools/add_bandit.mjs: nach RunAI das Ziel erneut schreiben. Braucht den Ash-Editor."),
         ("c10", "Claude", "Weitere Prüfskripte auf die Spielzeit-Uhr umstellen",
          "Tools/check_*.py wie check_bandits.py und check_combat.py (GetTimeSeconds des Servers statt Slate-dt). Bei 3–15 Bildern/s messen sie sonst falsch."),
-        ("c11", "Claude", "Schwarze Bild-Aufnahmen im Lager-Editor klären",
+        ("c11", "Claude", "Schwarze Bild-Aufnahmen im Lager-Editor klären (niedrige Priorität)",
          "Betrifft auch frisch gebaute Karten in Ash. Vermutung: Editor-Fenster im Hintergrund zeichnet nicht neu. Lager im Vordergrund, nicht während du in Ash testest."),
         ("c12", "Claude", "Fackel wärmt? Stand prüfen",
          "Dein Wunsch aus Woche 6 (t5): „Fackel soll auch wärmen, jede Art von Feuer.“ Ob das gebaut ist, ist nirgends vermerkt."),
@@ -60,6 +60,8 @@ BLOCKS = [
          "Nach v2–v5: Tools/place_valley_nature.py setzen [eichen] (Probelauf: 19.981 Bäume, 6.874 Sammelpflanzen, Stein 251, Kupfer 8, Eisen 21, Lehm 5; der Setz-Pfad ist noch nie gelaufen). Danach HLOD-Fernmodelle."),
         ("c15", "Claude", "Umsetzungsplan je Sprosse der Asset-Leiter",
          "Nach as1 und as2: Pakete als Ganzes über das Lager nach Ash, Einträge in DT_Items und DT_BuildingObjects, Physik-Materialien für Geräusche, Inventarbilder. Garden Potting Bench als Werkbank-Tisch prüfen."),
+        ("c16", "Claude", "Asset-Leiter Stufe 1 bauen: Block A, dann B und C",
+         "Plan in docs/analysis/2026-10-06-asset-leiter-stufe1.md §16 (Übergabe Assets-Chat 07.10.). Block A = Tabellen: Werkzeuge, Messer, Rohstoffe, Hand-Fackel über Tools/ash_tables/ash_meshes.csv + Tools/apply_meshes.py (neu), danach Handtest. Block B = Bauobjekte mit Kindklassen (Lagerfeuer, Werkbank, Truhe, Tür, Flagge, Wandfackel), Materialien für Bett/Fenster/Standfackel. Block C = Blender (Speer, Pfeil, Köcher). Bogen und Pfeil nur mit Paket 7c. Maße: Ash/Saved/probe_rungs.json, probe_classes.json. Braucht den Ash-Editor."),
     ]),
     ("a", "2 · Handtest auf L_AshTests", "2 Spieler, Play As Listen Server – erst nach s1; vor dem Play kurz klären, dass kein anderer Chat den Editor nutzt", [
         ("a1", "du", "Lauf A · Crafting Gruppe 1: Rezepte und Berufe",

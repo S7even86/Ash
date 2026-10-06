@@ -24,11 +24,12 @@ _nach s1, du musst nichts tun – nur damit du weißt, was läuft_
 - [ ] **c8 · Plan Teil 2 auf Stand bringen** (Claude) – Berufs-Fenster gibt es (WBP_AshProfessions, Taste B), „Crafting Tasks 1–9“ ist veraltet. Zusammen mit der Abnahme (p1).
 - [ ] **c9 · ESRPG-Rennen im Blackboard beheben** (Claude) – Ziel, das in den ersten 0,1 s nach Controller-Start gesetzt wird, fehlt im Blackboard (Bandit läuft mit, greift nie an). Abhilfe in Tools/add_bandit.mjs: nach RunAI das Ziel erneut schreiben. Braucht den Ash-Editor.
 - [ ] **c10 · Weitere Prüfskripte auf die Spielzeit-Uhr umstellen** (Claude) – Tools/check_*.py wie check_bandits.py und check_combat.py (GetTimeSeconds des Servers statt Slate-dt). Bei 3–15 Bildern/s messen sie sonst falsch.
-- [ ] **c11 · Schwarze Bild-Aufnahmen im Lager-Editor klären** (Claude) – Betrifft auch frisch gebaute Karten in Ash. Vermutung: Editor-Fenster im Hintergrund zeichnet nicht neu. Lager im Vordergrund, nicht während du in Ash testest.
+- [ ] **c11 · Schwarze Bild-Aufnahmen im Lager-Editor klären (niedrige Priorität)** (Claude) – Betrifft auch frisch gebaute Karten in Ash. Vermutung: Editor-Fenster im Hintergrund zeichnet nicht neu. Lager im Vordergrund, nicht während du in Ash testest.
 - [ ] **c12 · Fackel wärmt? Stand prüfen** (Claude) – Dein Wunsch aus Woche 6 (t5): „Fackel soll auch wärmen, jede Art von Feuer.“ Ob das gebaut ist, ist nirgends vermerkt.
 - [ ] **c13 · Woche 6 formal abschließen** (Claude) – Nach deinen Nachtests (h1, h2): Tabellen exportieren, committen, Tag week-06 setzen. Der Tag fehlt noch, ebenso week-08 für Paket 7.
 - [ ] **c14 · Wald, Pflanzen und Erz im Tal setzen, dann HLOD** (Claude) – Nach v2–v5: Tools/place_valley_nature.py setzen [eichen] (Probelauf: 19.981 Bäume, 6.874 Sammelpflanzen, Stein 251, Kupfer 8, Eisen 21, Lehm 5; der Setz-Pfad ist noch nie gelaufen). Danach HLOD-Fernmodelle.
 - [ ] **c15 · Umsetzungsplan je Sprosse der Asset-Leiter** (Claude) – Nach as1 und as2: Pakete als Ganzes über das Lager nach Ash, Einträge in DT_Items und DT_BuildingObjects, Physik-Materialien für Geräusche, Inventarbilder. Garden Potting Bench als Werkbank-Tisch prüfen.
+- [ ] **c16 · Asset-Leiter Stufe 1 bauen: Block A, dann B und C** (Claude) – Plan in docs/analysis/2026-10-06-asset-leiter-stufe1.md §16 (Übergabe Assets-Chat 07.10.). Block A = Tabellen: Werkzeuge, Messer, Rohstoffe, Hand-Fackel über Tools/ash_tables/ash_meshes.csv + Tools/apply_meshes.py (neu), danach Handtest. Block B = Bauobjekte mit Kindklassen (Lagerfeuer, Werkbank, Truhe, Tür, Flagge, Wandfackel), Materialien für Bett/Fenster/Standfackel. Block C = Blender (Speer, Pfeil, Köcher). Bogen und Pfeil nur mit Paket 7c. Maße: Ash/Saved/probe_rungs.json, probe_classes.json. Braucht den Ash-Editor.
 
 ## 2 · Handtest auf L_AshTests
 _2 Spieler, Play As Listen Server – erst nach s1; vor dem Play kurz klären, dass kein anderer Chat den Editor nutzt_
@@ -134,4 +135,4 @@ _keine Aktion nötig, nur damit nichts verloren geht_
 - [ ] **g10 · Arbeitsordner und Doku** (Info) – .superpowers/sdd/* (Ledger aller Entscheidungen, git-ignoriert) bleiben liegen, löschen erst auf dein Wort. ESRPG-V5-Doku: die nur-V5-Abschnitte sind noch nicht verdichtet. Anleitung docs/anleitungen/editor-einstellungen.md wird laufend ergänzt.
 - [ ] **g11 · Regeln für dieses Fenster** (Info) – Ash-Editor nur ein Fenster gleichzeitig und nur nach Absprache (vor jedem Play klären). Werkzeuge speichern nur eigene Pakete. Nur eigene Dateien per Pfad committen, nie git add -A, nie git checkout auf Ordner mit fremder Arbeit. Push nur nach deinem Ja, vorher git fetch. Interface-Chat-Dateien (brainstorm-interface.md, hud-vorbilder.md, interface-vorgabe-hud.md) nicht anfassen.
 
-Punkte gesamt: 90.
+Punkte gesamt: 91.
