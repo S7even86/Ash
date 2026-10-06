@@ -132,10 +132,10 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Totem"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Totem.BP_Building_Totem_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshFlag.BP_AshFlag_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Totem.T_Icon_Totem'",
-		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Totem_001.SM_Totem_001'",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Build_Building_Totem_Desc\", \"Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.\")",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Flag02.SM_Flag02'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Totem.BP_Building_Chaos_Totem_C'",
 		"MaxDurability": 25000,
 		"CanBeDamaged": true,
@@ -157,9 +157,9 @@
 			},
 			"Scale3D":
 			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
+				"X": 0.34999999999999998,
+				"Y": 0.34999999999999998,
+				"Z": 0.34999999999999998
 			}
 		},
 		"BuildingBlueprint":
@@ -339,7 +339,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshCampfire.BP_AshCampfire_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Campfire.T_Icon_Campfire'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Campfire_001.SM_Campfire_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Medieval_Campfire/Campfire.Campfire'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Campfire.BP_Building_Chaos_Campfire_C'",
 		"MaxDurability": 100,
 		"CanBeDamaged": true,
@@ -472,10 +472,10 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Workbench"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Workbench.BP_Building_Workbench_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshWorkbench.BP_AshWorkbench_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_WorkingBench.T_Icon_WorkingBench'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_WorkingBench_001.SM_WorkingBench_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Garden_Potting_Bench/SM_Garden_Potting_Bench.SM_Garden_Potting_Bench'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Workbench.BP_Building_Chaos_Workbench_C'",
 		"MaxDurability": 1600,
 		"CanBeDamaged": true,
@@ -497,9 +497,9 @@
 			},
 			"Scale3D":
 			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
+				"X": 1.3999999999999999,
+				"Y": 1.3999999999999999,
+				"Z": 1.3999999999999999
 			}
 		},
 		"BuildingBlueprint":
@@ -676,10 +676,10 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Chest"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Chest.BP_Building_Chest_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshChest.BP_AshChest_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StorageChest_1.T_Icon_StorageChest_1'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Chest_003.SM_Chest_003'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenChest/SM_OldWoodenChest.SM_OldWoodenChest'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Chest.BP_Building_Chaos_Chest_C'",
 		"MaxDurability": 4500,
 		"CanBeDamaged": true,
@@ -2226,7 +2226,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Door.BP_Building_Door_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wood_Door.T_Icon_Wood_Door'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Wood/SM_Wood_Door_001.SM_Wood_Door_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Medieval_Environment/Medieval_Houses_Vol2/Meshes/SM_MH_02_Wood_Door_02.SM_MH_02_Wood_Door_02'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Door.BP_Building_Chaos_Door_C'",
 		"MaxDurability": 1000,
 		"CanBeDamaged": true,
@@ -2242,15 +2242,15 @@
 			},
 			"Translation":
 			{
-				"X": 0,
-				"Y": 0,
-				"Z": 0
+				"X": -59,
+				"Y": -1,
+				"Z": -149.5
 			},
 			"Scale3D":
 			{
-				"X": 1,
+				"X": 0.92000000000000004,
 				"Y": 1,
-				"Z": 1
+				"Z": 0.95999999999999996
 			}
 		},
 		"BuildingBlueprint":
@@ -4299,10 +4299,10 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Decoration_Wall_Torch"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Decorations/Torches/BP_Building_WallTorch.BP_Building_WallTorch_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshWallTorch.BP_AshWallTorch_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wall_Torch.T_Icon_Wall_Torch'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Wall_Torch_001.SM_Wall_Torch_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch02.SM_Torch02'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_WallTorch.BP_Building_Chaos_WallTorch_C'",
 		"MaxDurability": 100,
 		"CanBeDamaged": true,

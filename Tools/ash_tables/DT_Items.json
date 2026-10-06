@@ -6917,7 +6917,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Building_Totem"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7952EE824F77781856B600B8C94B16D4\", \"Totem is used for claiming a piece of land so that only authorized players can build on it.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Item_Building_Totem_Desc\", \"Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Totem.T_Icon_Totem'",
 		"ItemClass": "None",
 		"MaxStack": 1,

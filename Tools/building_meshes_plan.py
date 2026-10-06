@@ -1,0 +1,68 @@
+# Asset-Leiter Stufe 1, Block B (docs/analysis/2026-10-06-asset-leiter-stufe1.md §16, Entscheidung S7even 06.10. 23:58):
+# Planwerte für Bauobjekte – eine Quelle für Tools/setup_building_meshes.py (Kindklassen), Tools/ash_tables/apply_building_meshes.py
+# (Bautabelle) und Tools/check_building_meshes.py (Prüfung). Wird per exec() geladen (Editor-Python hat Tools nicht im Pfad).
+# Maße aus Ash/Saved/probe_rungs.json / probe_classes.json und der Sonde 07.10. (Bounds: origin/extent je Modell).
+#   rel/extent in cm im Actor-Raum (Baukollision und Stützpunkte skalieren NICHT mit CorrectMeshTransform, daher hier schon
+#   in Zielgröße), scale/offset/rot = CorrectMeshTransform der Tabelle (wirkt nur auf das Modell).
+ESRPG_BO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/"
+V = "/Game/Vendor/"
+PLAN = {
+    # Medieval Campfire 146×148×47, Pivot unten (origin z 22): Feuer und Licht auf die Glut (z 40/45), Kollision 70×70×20, Stützen ±50
+    "Building_Campfire": dict(
+        cls="/Game/Ash/Items/BP_AshCampfire", parent=ESRPG_BO + "Placeable/BP_Building_Campfire", new=False,
+        mesh=V + "Medieval_Campfire/Campfire", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={"BuildCollision": dict(rel=(0.0, 0.0, 20.0), extent=(70.0, 70.0, 20.0)),
+               "FireParticles": dict(rel=(0.0, 0.0, 40.0)), "Light": dict(rel=(0.0, 0.0, 45.0)),
+               "SupportChecker": dict(rel=(50.0, 50.0, 0.0)), "SupportChecker2": dict(rel=(50.0, -50.0, 0.0)),
+               "SupportChecker3": dict(rel=(-50.0, -50.0, 0.0)), "SupportChecker4": dict(rel=(-50.0, 50.0, 0.0))}),
+    # Garden Potting Bench 85×37×77 (origin 1/5/39) × 1,4 = 119×52×108: Kollision um die Bank, Skelett-Werkzeuge weg, Stützen ±50/±18
+    "Building_Workbench": dict(
+        cls="/Game/Ash/Items/BP_AshWorkbench", parent=ESRPG_BO + "Placeable/BP_Building_Workbench", new=True,
+        mesh=V + "Garden_Potting_Bench/SM_Garden_Potting_Bench", scale=(1.4, 1.4, 1.4), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={"BuildCollision": dict(rel=(1.0, 7.0, 55.0), extent=(60.0, 25.0, 55.0)),
+               "SkeletalMesh": dict(skeletal=None),
+               "SupportChecker": dict(rel=(50.0, 18.0, 0.0)), "SupportChecker2": dict(rel=(50.0, -18.0, 0.0)),
+               "SupportChecker3": dict(rel=(-50.0, -18.0, 0.0)), "SupportChecker4": dict(rel=(-50.0, 18.0, 0.0))}),
+    # MGE OldWoodenChest 112×52×37, Pivot unten Mitte: Kollision 56×26×19, Deckel-Skelett weg (ein Stück), Stützen ±45/±20
+    "Building_Chest": dict(
+        cls="/Game/Ash/Items/BP_AshChest", parent=ESRPG_BO + "Placeable/BP_Building_Chest", new=True,
+        mesh=V + "MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenChest/SM_OldWoodenChest", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={"BuildCollision": dict(rel=(0.0, 0.0, 19.0), extent=(56.0, 26.0, 19.0)),
+               "SkeletalMesh": dict(skeletal=None),
+               "SupportChecker": dict(rel=(45.0, 20.0, 0.0)), "SupportChecker2": dict(rel=(45.0, -20.0, 0.0)),
+               "SupportChecker3": dict(rel=(-45.0, -20.0, 0.0)), "SupportChecker4": dict(rel=(-45.0, 20.0, 0.0))}),
+    # Fantasy Bundle Flag02 234×123×793 × 0,35 = 82×43×278, Stange am Pivot, Stoff nach +X: Kollision 25×25×140 (50×50×280), Stützen ±20
+    "Building_Totem": dict(
+        cls="/Game/Ash/Items/BP_AshFlag", parent=ESRPG_BO + "Placeable/BP_Building_Totem", new=True,
+        mesh=V + "FantasyBundle/Meshes/SM_Flag02", scale=(0.35, 0.35, 0.35), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        name="Flagge", description="Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.",
+        comps={"BuildCollision": dict(rel=(0.0, 0.0, 140.0), extent=(25.0, 25.0, 140.0)),
+               "SupportChecker": dict(rel=(20.0, 20.0, 0.0)), "SupportChecker2": dict(rel=(20.0, -20.0, 0.0)),
+               "SupportChecker3": dict(rel=(-20.0, -20.0, 0.0)), "SupportChecker4": dict(rel=(-20.0, 20.0, 0.0))}),
+    # Medieval Houses Door 02 132×17×225 (Pivot Angel-Ecke unten, origin 64/0/112) auf das ESRPG-Türmaß 121×25×215 (origin 0/-1/-42):
+    # Scale 0,92/1/0,96, Versatz = ESRPG-Mitte minus skalierte MH-Mitte -> die Tür füllt denselben Raum wie vorher; Drehachse = Handtest
+    "Building_Door": dict(
+        cls=None, parent=None, new=False,
+        mesh=V + "Medieval_Environment/Medieval_Houses_Vol2/Meshes/SM_MH_02_Wood_Door_02", scale=(0.92, 1.0, 0.96), offset=(-59.0, -1.0, -149.5), rot=(0.0, 0.0, 0.0),
+        comps={}),
+    # Fantasy Bundle Torch02 43×65×104 (ragt 65 cm aus der Wand, origin 1/33/7): Flamme und Licht an den Kopf (y 50, z 50/55), Handtest justiert
+    "Building_Decoration_Wall_Torch": dict(
+        cls="/Game/Ash/Items/BP_AshWallTorch", parent=ESRPG_BO + "Decorations/Torches/BP_Building_WallTorch", new=True,
+        mesh=V + "FantasyBundle/Meshes/SM_Torch02", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={"ParticleSystem": dict(rel=(0.0, 50.0, 50.0)), "PointLight": dict(rel=(0.0, 50.0, 55.0))}),
+}
+
+
+def mesh_ref(path):
+    return "/Script/Engine.StaticMesh'" + path + "." + path.split("/")[-1] + "'"
+
+
+def class_ref(path):
+    return "/Script/Engine.BlueprintGeneratedClass'" + path + "." + path.split("/")[-1] + "_C'"
+
+
+def transform_text(scale, offset, rot, unreal_mod):
+    q = unreal_mod.Rotator(roll=rot[0], pitch=rot[1], yaw=rot[2]).quaternion()
+    return (f"(Rotation=(X={q.x:.6f},Y={q.y:.6f},Z={q.z:.6f},W={q.w:.6f}),"
+            f"Translation=(X={offset[0]:.6f},Y={offset[1]:.6f},Z={offset[2]:.6f}),"
+            f"Scale3D=(X={scale[0]:.6f},Y={scale[1]:.6f},Z={scale[2]:.6f}))")
