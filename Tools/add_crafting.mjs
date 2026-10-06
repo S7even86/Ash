@@ -211,6 +211,16 @@ const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
   (bind idx (Utilities|Array|FindItem ${T("RecipeNames")} RecipeID))
   (if (>= idx 0)
     (CallFunction|AddProfessionXP :Profession ${GET("RecipeProfession", "idx")} :Amount (* ${GET("RecipeXP", "idx")} (Math|Conversions|ToFloat(Integer) Amount)))))`);
+  await writeFn(PROF, "DebugCraft", [["RecipeName", "name"], ["Amount", "int"]], `(fn DebugCraft (RecipeName Amount)
+  ; nur für die Prüfungen (Server): Auftrag am Herstell-Bauteil der Figur starten, Zutaten aus dem eigenen Inventar – der echte
+  ; ESRPG-Weg ab StartCrafting (Warteschlange, Zeit, CompleteCrafting, Ereignis CraftingCompleted)
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (Crafting|StartCrafting :self (Class|BPCharacterPlayer|GetCraftingComponent :self ch)
+        :Blueprint (ItemsLibrary|Utility|Other|GetBlueprintFromHandle :BlueprintHandle ${HANDLE(RECIPES, "RecipeName")})
+        :Amount Amount
+        :SubContainer (Class|BPCharacterPlayer|GetInventoryContainer :self ch)))
+    (:CastFailed)))`);
   await compile(PROF);
 }
 

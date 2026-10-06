@@ -4,6 +4,10 @@ Teile:
 #   spike – Task 1: trägt das Freischalten? Ein Rezept, das NICHT in der Werkbank-Liste steht, wird nur dem Mitspieler für die
 #           Liste Workbench beigebracht (ESRPG AddBlueprintToList_BPI): er sieht es an der Werkbank, der Host nicht; es bleibt
 #           nach Tod und Wiedereinstieg; dasselbe für die Liste der Figur (Character). Ändert keine Tabelle, speichert nichts.
+#   lernen – Task 4: AC_AshProfessions.LearnRecipe bringt dem Mitspieler den Bogen bei (Liste Workbench), nur ihm; doppelt lernen
+#           legt keinen zweiten Eintrag an
+#   beruf  – Task 5: die Figur stellt 2 scharfe Steine her (echter ESRPG-Weg) -> Beruf Holz +10, Charakter-Erfahrung unverändert
+#   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 """
 import sys
 import unreal
@@ -154,7 +158,122 @@ def spike_dead():
         print(f"{TAG} Hinweis: Figur ist nach 10 s noch nicht wieder im Spiel – Wiedereinstieg selbst ungeprüft")
 
 
+# ---------------------------------------------------------------- Berufe (Task 4, 5)
+def prof(pawn):
+    c = part(pawn, "AshProfessions")
+    if c is None:
+        raise RuntimeError("Figur hat kein Bauteil AshProfessions")
+    return c
+
+
+def learned(pc):
+    """Rezeptnamen, die der Spieler zusätzlich gelernt hat, je Liste: {(Liste, Rezept), …}"""
+    out = set()
+    for e in manager(pc).get_editor_property("AdditionalBlueprints"):
+        t = e.export_text()                         # str() zeigt bei Blueprint-Strukturen keine Felder
+        rows = [x.split('"')[0] for x in t.split('RowName="')[1:]]
+        if len(rows) >= 2:
+            out.add((rows[0], rows[1]))
+    return out
+
+
+def char_xp(pc):
+    return manager(pc).get_editor_property("CurrentExperience")
+
+
+def give(pawn, item, n):
+    part(pawn, "AshWater").call_method("DebugGiveItem", (item, n))
+
+
+def lernen_a():
+    host, mate = controllers_server()
+    st["m"]["l0"] = (learned(host), learned(mate))
+    ok = prof(mate.get_controlled_pawn()).call_method("LearnRecipe", ("Weapon_Bow",))
+    prof(mate.get_controlled_pawn()).call_method("LearnRecipe", ("Weapon_Bow",))
+    print(f"{TAG} LearnRecipe(Weapon_Bow) beim Mitspieler: {ok}")
+    if not ok:
+        err("LearnRecipe meldet falsch")
+
+
+def lernen_b():
+    host, mate = controllers_server()
+    h0, m0 = st["m"]["l0"]
+    h1, m1 = learned(host), learned(mate)
+    new_m, new_h = m1 - m0, h1 - h0
+    arr = manager(mate).get_editor_property("AdditionalBlueprints")
+    # der Bogen steht in zwei Listen (Figur und Werkbank) -> je Liste genau ein Eintrag, auch nach zweimal Lernen
+    n_bow = sum(1 for e in arr if 'RowName="Weapon_Bow"' in e.export_text() and 'RowName="Workbench"' in e.export_text())
+    print(f"{TAG} neu gelernt: Mitspieler {sorted(new_m)}, Host {sorted(new_h)}; Einträge Bogen beim Mitspieler {n_bow}")
+    if ("Workbench", "Weapon_Bow") not in m1:
+        err("der Mitspieler hat den Bogen für die Werkbank nicht gelernt")
+    if new_h:
+        err(f"der Host hat etwas gelernt, obwohl nur der Mitspieler lernte: {new_h}")
+    if n_bow != 1:
+        err(f"Bogen steht {n_bow}-mal für die Werkbank in der Liste des Mitspielers (doppelt lernen)")
+
+
+def beruf_a():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    give(pawn, "Component_Stone", 6)
+    st["m"]["b0"] = (prof(pawn).call_method("GetXP", ("Holz",)), char_xp(host))
+    prof(pawn).call_method("DebugCraft", ("Character_SharpStone", 2))
+
+
+def beruf_b():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    x0, c0 = st["m"]["b0"]
+    x1, c1 = prof(pawn).call_method("GetXP", ("Holz",)), char_xp(host)
+    print(f"{TAG} 2 scharfe Steine: Beruf Holz {x0:.0f} -> {x1:.0f} (erwartet +10), Charakter-Erfahrung {c0:.0f} -> {c1:.0f} (erwartet gleich)")
+    if abs((x1 - x0) - 10.0) > 0.01:
+        err(f"Beruf Holz: +{x1 - x0:.0f}, erwartet +10")
+    if c1 != c0:
+        err(f"Charakter-Erfahrung stieg um {c1 - c0:.0f} (Herstellen soll nur Berufs-Erfahrung geben)")
+
+
+def aufstieg_a():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    prof(pawn).call_method("SetProfessionXP", ("Holz", 99.0))
+    st["m"]["a0"] = (prof(pawn).call_method("GetLevel", ("Holz",)), learned(host))
+    give(pawn, "Component_Stone", 3)
+    prof(pawn).call_method("DebugCraft", ("Character_SharpStone", 1))
+
+
+def aufstieg_b():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    l0, k0 = st["m"]["a0"]
+    l1 = prof(pawn).call_method("GetLevel", ("Holz",))
+    new = learned(host) - k0
+    print(f"{TAG} Aufstieg: Holz Stufe {l0} -> {l1}, neu gelernt {len(new)}: {sorted(r for _, r in new)[:8]}")
+    if not (l0 == 1 and l1 == 2):
+        err(f"Stufe {l0} -> {l1}, erwartet 1 -> 2")
+    for want in (("Workbench", "Weapon_Bow"), ("Workbench", "Building_SpikedWall")):
+        if want not in new:
+            err(f"mit Holz 2 nicht gelernt: {want[1]}")
+    if any(r.startswith("Workbench_Metal") or r == "Weapon_Crossbow" for _, r in new):
+        err("Stufe 2 hat auch Rezepte höherer Stufen gelernt")
+    st["m"]["dead"] = pawn
+    pawn.call_method("ChangeHealth", (-100000.0, False, None))
+
+
+def aufstieg_c():
+    host, _ = controllers_server()
+    l = prof(st["m"]["dead"]).call_method("GetLevel", ("Holz",))
+    k = learned(host)
+    print(f"{TAG} nach dem Tod: Holz Stufe {l}, Bogen gelernt {('Workbench', 'Weapon_Bow') in k}")
+    if l != 2:
+        err(f"nach dem Tod Holz Stufe {l}, erwartet 2 (Erfahrung hängt am Controller)")
+    if ("Workbench", "Weapon_Bow") not in k:
+        err("nach dem Tod ist der Bogen vergessen")
+
+
 PARTS = {
+    "lernen": [(12.0, lernen_a), (14.0, lernen_b), (15.0, None)],
+    "beruf": [(12.0, beruf_a), (24.0, beruf_b), (25.0, None)],
+    "aufstieg": [(12.0, aufstieg_a), (20.0, aufstieg_b), (24.0, aufstieg_c), (25.0, None)],
     "spike": [(12.0, spike_setup), (15.0, spike_base), (18.0, spike_learned), (28.0, spike_dead), (29.0, None)],
 }
 STEPS = PARTS[PART]
