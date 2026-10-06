@@ -5,6 +5,8 @@
 //   ApplyLook (BeginPlay, jeder Rechner): Fantasy-Modell = AshBanditMeshAsset der Figur (je Rolle anders, Kind-Klassen).
 //   ApplyStats (Server, 0,1 s nach BeginPlay – nach dem Start des ESRPG-Attribut-Bauteils): Attribut-Vorlage = AshAttributesRow
 //     der Figur (Leben/Schaden, Tabelle DT_AshEnemyAttributes), neu einlesen, Leben auffüllen.
+//   RefreshTarget (Server, 0,3 s nach BeginPlay): Ziel aus den ersten 0,1 s (vor ESRPGs RunAI) ins Blackboard nachtragen
+//     (Threat + Target), sonst läuft der Bandit nur mit und greift nie an (Review 06.10., ESRPG-Rennen).
 //   AllowHitReaction (Server): Treffer-Reaktion höchstens alle HitReactCooldown s (Tutorial-Abgleich: kein Dauer-Taumeln).
 //   Stagger(Seconds) / EndStagger (Server): parierter Bandit ohne KI für Seconds s (Aufruf aus AshStagger des Spielers).
 //   FleeTick (Server, alle 0,25 s): unter FleeBelowHealth des Lebens -> Flucht: KI aus (keine Angriffe mehr), rennt weg vom
@@ -411,6 +413,22 @@ await writeFn(AB, "AimTick", [], `(fn AimTick ()
                 (AI|ClearFocus :self ai))))
           (:CastFailed))))
     (:CastFailed)))`);
+await writeFn(AB, "RefreshTarget", [], `(fn RefreshTarget ()
+  ; Server, 0,3 s nach BeginPlay (Review 06.10., ESRPG-Rennen): ein Ziel, das vor RunAI (0,1 s nach BeginPlay) gesetzt wurde,
+  ; steht nur an der Figur, nicht im Blackboard (UpdateTargetActor schreibt nur bei leerem Ziel) -> der Bandit läuft mit,
+  ; greift aber nie an. Einmal nachtragen (Threat + Target, wie ESRPG beim Erkennen).
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (if (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch))
+        (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
+          (:"Is Valid"
+            (bind bb (AI|GetBlackboard :Target ch))
+            (Utilities|IsValid (AI|Components|Blackboard|GetValueasObject :self bb :KeyName (Utilities|Name|MakeLiteralName "TargetActor"))
+              (:"Is Not Valid"
+                (AI|Components|Blackboard|SetValueasObject :self bb :KeyName (Utilities|Name|MakeLiteralName "ThreatActor") :ObjectValue (Class|BPCharacterBase|GetTargetActor :self ch))
+                (AI|Components|Blackboard|SetValueasObject :self bb :KeyName (Utilities|Name|MakeLiteralName "TargetActor") :ObjectValue (Class|BPCharacterBase|GetTargetActor :self ch))))))))
+    (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
   const graph = { refPath: `${AB}:EventGraph` };
@@ -420,6 +438,7 @@ await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors
   (CallFunction|ApplyLook)
   (CallFunction|SetupMovement)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ApplyStats" :Time 0.1 :bLooping false)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "RefreshTarget" :Time 0.3 :bLooping false)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FleeTick" :Time 0.25 :bLooping true)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ChargeTick" :Time 0.1 :bLooping true)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "SpreadTick" :Time 0.25 :bLooping true)

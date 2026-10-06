@@ -49,6 +49,15 @@ def tick(dt):
 
 def _tick(dt):
     st["t"] += dt
+    # Prüf-Uhr = Spielzeit des Servers (Nacht 06.10.: ein Editor im Hintergrund läuft mit 3–15 Bildern/s, die Slate-Zeit misst
+    # dann zu kurz); vor dem Play zählt weiter die Slate-Zeit, ein Setzen von st["t"] von außen verankert neu
+    _pw = unreal.EditorLevelLibrary.get_pie_worlds(False) if les.is_in_play_in_editor() else None
+    if _pw:
+        _gt = unreal.GameplayStatics.get_time_seconds(_pw[0])
+        if abs(st.get("_gt_last", -1.0) - (st["t"] - dt)) > 1e-6 or _gt < st.get("_gt_prev", _gt):
+            st["_gt0"] = _gt - (st["t"] - dt)
+        st["t"] = _gt - st["_gt0"]
+        st["_gt_last"] = st["t"]; st["_gt_prev"] = _gt
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
