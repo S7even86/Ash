@@ -37,3 +37,5 @@ Ash/Content/__ExternalObjects__/Vendor/
 Ash/MAEOakForest.png
 # graphify (Wissensgraph-Werkzeug): erzeugte Ausgabe nicht einchecken
 graphify-out/
+# Python-Zwischendateien der Werkzeuge
+__pycache__/
