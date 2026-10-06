@@ -1,7 +1,7 @@
 # Ash – Einstellen im Editor
 
 Sammlung kurzer Anleitungen: Wo stelle ich was ein, und welcher Regler bewirkt was. Claude ergänzt diese Datei laufend,
-sobald etwas Neues einstellbar wird. Stand: 06.10.2026 (Abschnitt 16 Werkbank-Knopf ergänzt).
+sobald etwas Neues einstellbar wird. Stand: 06.10.2026 (Abschnitte 17–24 aus der ESRPG-Doku ergänzt).
 
 **Grundregeln**
 
@@ -31,6 +31,16 @@ sobald etwas Neues einstellbar wird. Stand: 06.10.2026 (Abschnitt 16 Werkbank-Kn
 12. [Licht, Belichtung, Nebel im Tal](#12-licht-belichtung-nebel-im-tal)
 13. [Streaming (was um den Spieler geladen wird)](#13-streaming-was-um-den-spieler-geladen-wird)
 14. [Testen: Spielerzahl und Bildrate](#14-testen-spielerzahl-und-bildrate)
+15. [Wege (Landschafts-Splines)](#15-wege-landschafts-splines)
+16. [Werkbank-Fenster: Knopf „Reparieren“](#16-werkbank-fenster-knopf-reparieren)
+17. [Projekteinstellungen, die ESRPG voraussetzt](#17-projekteinstellungen-die-esrpg-voraussetzt)
+18. [Gewässer: Kollision für Schwimmen und Trinken](#18-gewässer-kollision-für-schwimmen-und-trinken)
+19. [Bäume und Foliage: fällbar, versteckbar](#19-bäume-und-foliage-fällbar-versteckbar)
+20. [Gegner und Tiere: Verhalten und Wahrnehmung](#20-gegner-und-tiere-verhalten-und-wahrnehmung)
+21. [Bauen: Untergrund, Verbotszonen, neue Bauteile, Flagge](#21-bauen-untergrund-verbotszonen-neue-bauteile-flagge)
+22. [Crafting-Station einstellen](#22-crafting-station-einstellen)
+23. [Items: Pflichtfelder für Meshes, Geräusche, Verweise](#23-items-pflichtfelder-für-meshes-geräusche-verweise)
+24. [Kampf und Werkzeuge im Wasser, Kombos](#24-kampf-und-werkzeuge-im-wasser-kombos)
 
 ---
 
@@ -271,6 +281,15 @@ Bisher lädt das Tal immer die ganze Karte. Einschalten geht nur von Hand:
 2. **Runtime Settings › Grids › Index 0 › Loading Range** = `50000` (500 m um jeden Spieler).
 3. Speichern.
 
+**Wichtig (geprüft 06.10. nachts, `Tools/check_valley_streaming.py`):** Der Haken „Enable Streaming“ ist an, aber das Testspiel
+läuft als **Listen-Server** (der Host ist zugleich Server, auch mit 1 Spieler) – und ein Server lädt ohne **Server-Streaming** immer
+die ganze Karte. Mit Server-Streaming (nur für die Prüfung per Konsole `wp.Runtime.EnableServerStreaming 2` und
+`wp.Runtime.EnableServerStreamingOut 1`) lädt der Start 2.819 statt 4.111 Objekte, nichts weiter als 700 m, und am anderen Ende
+wird nach- und entladen. Dauerhaft einschalten = Entscheidung: World Settings › World Partition Setup (erweitert) ›
+`Server Streaming Mode` = Enabled und `Server Streaming Out Mode` = Enabled, oder die zwei Zeilen in `Config/DefaultEngine.ini`.
+Haken: Das ESRPG-Speichern speichert nur geladene Actors (Abschnitt Speichern, Paket 8) – entladene Kisten/Ressourcen würden
+ihren Stand verlieren. Bildrate mit 1 Spieler kaum anders (Start 59 → 60 fps); der Gewinn ist Grafikspeicher (2 Spieler).
+
 Immer geladen bleiben (Details › **Is Spatially Loaded** = aus): Landschaft (4 Teile), Fluss und Seen, Hintergrundberge, Himmel,
 Nebel, Schwimmbereiche, Lager-Verwalter, Kartenvolumen und -bild, Startpunkte. Soll ein neues Objekt von weitem sichtbar
 bleiben: dort den Haken bei `Is Spatially Loaded` entfernen. Fernmodelle (HLOD) kommen, wenn die Ressourcen feststehen.
@@ -347,6 +366,162 @@ Wichtig: Nach Änderungen im Widget **Compile** und **Save**, aber nicht währen
 Baut Claude das Fenster neu (`Tools/add_crafting.mjs`), setzt das Skript Titel, Knopf-Text, Breite und Abstand wieder auf
 die Werte oben – eigene Änderungen daran bitte Claude sagen, dann trägt es sie im Skript ein.
 
+
+---
+
+*Abschnitte 17 bis 24 stammen aus der ESRPG-Dokumentation (Zusammenfassung in `docs/reference/esrpg-v4-doku.md` und
+`esrpg-v5-doku.md`). Sie sagen, wo ESRPG etwas erwartet. Was davon im Projekt schon so steht, ist noch nicht überall
+nachgeprüft; steht bei einem Punkt „prüfen“, kann Claude das per Skript tun.*
+
+## 17. Projekteinstellungen, die ESRPG voraussetzt
+
+Alles hier liegt in `Ash/Config/DefaultEngine.ini` bzw. `DefaultInput.ini`, nicht in Assets. Nach einer Migration
+(AshLager) oder in einem neuen Projekt fehlt es sonst stillschweigend: kein Fehler, nur Dinge, die nicht gehen.
+
+| Was | Wo (Edit › Project Settings) | Soll-Wert | Wirkung, wenn falsch |
+|---|---|---|---|
+| Kollisionskanäle | Engine › **Collision** › Object Channels | `StaticFoliage`, `FoliageChecker`, `DynamicFoliage`, `SurfaceOverride`, `Water`, `Projectile`, `SpawnPoint`, `SpawnChecker` (Default Response Ignore) | Bäume nicht fällbar, Schwimmen/Trinken ohne Wirkung, Spawnpunkte spawnen ins Leere |
+| Trace-Kanal | Engine › Collision › Trace Channels | `WaterTrace` | Wasser wird nicht erkannt |
+| Presets | Engine › Collision › Preset | je ein Preset gleichen Namens; Foliage/Projectile mit Physik, SurfaceOverride/SpawnPoint/SpawnChecker nur Abfrage | |
+| Navmesh zur Laufzeit | Engine › **Navigation Mesh** › Runtime › **Runtime Generation** | `Dynamic` | KI läuft nicht auf neuem Gelände |
+| Navmesh nur um Figuren | Engine › **Navigation System** › Navigation Enforcing › **Generate Navigation Only Around Navigation Invokers** | an, **Active Tiles Update Interval** 1,0 | Ohne: das ganze Tal bekommt Navmesh, kostet Ladezeit und Speicher |
+| Agentenzahl für Ausweichen | Engine › **Crowd Manager** › **Max Agents** | größer als die Zahl gleichzeitig aktiver Figuren mit Detour-Controller | Zu klein: Figuren bleiben an Ort und Stelle stehen (siehe Abschnitt 20) |
+| Tasten | Engine › **Input** › Action/Axis Mappings | ESRPG-Aktionen (`Interact`, `Jump`, `Sprint`/`FastSwim`, `Dive`, `Hotbar1..6`, `HotbarMainAction`/`SubAction`, `BuildingModifier`, `ToggleInventory` …) und Achsen (`MoveForward`, `MoveRight`, `Turn`, `LookUp`, `BuildingInput` …) | Neue Tasten (Ich-Sicht, Trinken) als **eigene** Action anlegen, keine bestehende umdeuten |
+
+Hinweis Plugins: Die Doku verlangt „Apex Destruction“ für zerstörbare Objekte. Das ist UE4-Technik; in UE 5.8 ist Chaos
+zuständig. Welches Plugin im Projekt aktiv ist und ob ESRPG-Fässer und -Kisten noch zerbrechen, ist zu prüfen.
+
+## 18. Gewässer: Kollision für Schwimmen und Trinken
+
+Ergänzung zu Abschnitten 8 und 9. Jede neue Wasserfläche (Teich, See, Flussabschnitt) muss für ESRPG als Wasser erkennbar sein:
+
+| Was | Wo | Wert |
+|---|---|---|
+| Objekttyp | Wasser-Actor › Kollisionskomponente › Details › **Collision › Collision Presets** = Custom › **Object Type** | `Water` |
+| Antwort auf Wasserabfragen | dieselbe Stelle › Trace Responses | `WaterTrace` nicht ignorieren |
+| Vorlage | Ein Wasser aus der ESRPG-Demokarte öffnen und die Kollisionseinstellungen übernehmen | |
+
+Unser eigenes Wassersystem (`AC_AshWater`) kommt mit Brushify-Flächen und dem Water-Plugin zurecht; die ESRPG-Erkennung
+(Fallgeräusch „Splash“, Schwimm-Zustand der ESRPG-Figur) hängt aber an diesem Objekttyp. Bei einem neuen Gewässertyp
+(Abschnitt 8) beides einstellen.
+
+## 19. Bäume und Foliage: fällbar, versteckbar
+
+**Fällbarer Baum (Regel: jeder Baum ist fällbar).** Zwei Assets gehören zusammen: der Foliage-Typ `FT_AshTree_…` und die
+Komponentenklasse, die beim Treffer den Baum-Actor `BP_AshTree_…` an die Stelle setzt.
+
+| Was | Wo | Wert |
+|---|---|---|
+| Welche Klasse die Instanz ersetzt | Foliage-Typ › Details › **Mesh › Component Class** | Kindklasse von `BP_InstancedComponent_Base` (unsere Baum-Komponente) |
+| Kollision der Instanz | Foliage-Typ › **Instance Settings › Collision Presets** | `StaticFoliage` (sonst findet der Prüfer am Spieler den Baum nicht) |
+| Sichtweite | Foliage-Typ › Instance Settings › **Cull Distance** Max | für große Bäume deutlich über 6000, sonst verschwinden sie sichtbar |
+| Beweglichkeit | Foliage-Typ › Instance Settings › **Mobility** | Stationary |
+| Nur Server spawnt | Komponentenklasse › Class Defaults › **SpawnOnServerOnly** | an (Baum-Actor ist repliziert); sonst doppelte Bäume im Koop |
+| Dedizierter Server | Komponentenklasse › Class Defaults › **SpawnOnDedicatedServer** | nur aus, wenn der Actor **nicht** repliziert ist |
+| Darf versteckt werden | Komponentenklasse › **CanBeHidden** / **HideLevel** | Bäume: aus. Gras, Farn, Büsche: an, mit Stufe |
+
+Der Tausch passiert erst beim Treffer mit dem Werkzeug, nicht bei Annäherung. Der Prüfer dafür ist die
+`BP_FoliageCheckerComponent` in der Spielfigur (Kugelradius dort); bei einer neuen Spielerklasse prüfen, dass sie drin ist.
+
+**Gras unter Gebäuden wegnehmen:** `BP_FoliageHideComponent` an das Bauteil hängen (Fundament, Flagge, Lagerfeuer):
+Add Component › Settings › **HideOnBeginPlay** an, **ShowOnEndPlay** an, **HideLevelRadiuses** = je Versteck-Stufe ein
+Radius; **CollisionComponentTag** nur, wenn statt des Radius die Ausdehnung einer Kollisionskomponente gelten soll
+(denselben Tag an diese Komponente schreiben).
+
+## 20. Gegner und Tiere: Verhalten und Wahrnehmung
+
+Das Lager (Abschnitt 10) regelt, **wann** Gegner da sind. **Wie** sie sich verhalten, steht an der Figur und am Controller.
+
+**An der Figur** (`BP_Character_…` › Class Defaults):
+
+| Regler | Wirkung |
+|---|---|
+| **AI › Default Behavior Tree** | Grundbaum, normal `BT_Base`. Ein Spawnpunkt kann ihn in seinen Spawn-Einstellungen überschreiben. |
+| **SubBehaviorTrees** (Map Tag → Baum) | Die vier Einhängepunkte von `BT_Base`: `EasyRPG.BehaviorTree.Orders` → `BT_Sub_Orders_Base`, `…Combat` → `BT_Sub_Combat_Melee_Base` (oder `_Ranged_Base`, `_Bow_Base`), `…Scared` → `BT_Sub_IsScared_Base`, `…NoThreat` → `BT_Sub_NoThreat_Base`. Eigenes Verhalten = eigener Kindbaum hier eintragen, **nicht** `BT_Base` kopieren. Fehlt ein Eintrag, passiert an der Stelle nichts. |
+| **IsAgressive** + **CanAttack** | Beides an: greift erkannte Bedrohungen von selbst an und verfolgt sie. |
+| **CanBeScared** | An (und `CanAttack` aus): flieht ein Stück und bewertet neu. Für Wild und Dorfbewohner. |
+| Erster Patrouillenpunkt | Figur läuft nach dem Spawn dorthin; ohne Punkt bleibt sie um ihren Wachort (`GuardLocation`). |
+| **AI Controller Class** | `BP_AIController_Base` oder `BP_AIController_Detour`. Detour weicht aus, braucht aber einen Platz in **Max Agents** (Abschnitt 17); sonst Basis nehmen. |
+
+**Am Controller** (Kind von `BP_AIController_Base` › Komponente `AIPerceptionComponent` › **Senses Config**):
+
+| Regler | Wert | Pflicht |
+|---|---|---|
+| AI Sight config › **Sight Radius** | Erkennungsweite (Beispiel der Doku 1000) | |
+| **Lose Sight Radius** | etwas größer als Sight Radius (1100) | ja |
+| **Peripheral Vision Half Angle** | halber Blickwinkel (70) | |
+| **Detect Neutrals**, **Detect Friendlies** | an | **immer an**, sonst erkennt die KI Freund und Feind falsch |
+| **Max Age** | größer 0 (15 s Sehen, 3 s Hören) | ja |
+| AI Hearing config › **Hearing Range** | Hörweite (300) | |
+
+**Leine und Flucht:** Die Verfolgung endet, wenn das Ziel zu weit weg ist oder die Figur zu weit vom Wachort weggelockt
+wurde; diese Abstände stehen in den Aufgaben des Kampf-Baums, nicht an der Figur. Fluchtweite (400 bis 500) und
+Bedrohungsradius (300) stehen im Angst-Baum. Für Wölfe, Hirsche, Plünderer je einen Kindbaum mit eigenen Werten.
+
+## 21. Bauen: Untergrund, Verbotszonen, neue Bauteile, Flagge
+
+| Was | Wo | Wert |
+|---|---|---|
+| Worauf gebaut werden darf | Landschaft bzw. Boden-Mesh › Details › **Actor › Tags** | Tag `IsLandscape` **und** Collision › **Generate Overlap Events** an. Bei World Partition ist jeder Landschaftsteil ein eigener Actor: alle prüfen. |
+| Bauverbot (um Ruinen, Spawnpunkte) | `BP_BlockBuildingZone` ins Level ziehen und aufziehen | Jeder Actor mit Trigger-Kollision und Tag `BlockBuildingZone` wirkt genauso |
+| Platzprüfung eines Bauteils | Bauteil-BP › Kollisionskomponenten mit Tag `BuildCollision` | Überlappt im Baumodus etwas davon, ist der Platz rot |
+| Stützprüfung | Bauteil-BP › Kollisionskomponenten mit Tag `CheckSupport`, Preset OverlapAllDynamic | **Alle** müssen Landschaft oder Boden treffen; auf unebenem Brushify-Gelände großzügiger auslegen |
+| Neues Bauteil | 1. Kind von `BP_Building_BaseObject`, 2. Zeile in `DT_BuildingObjects` (Mesh, Haltbarkeit, Reparatur), 3. Item in `DT_Items` mit Tag `Building` und Handle `Building` auf diese Zeile, 4. in die Bauliste (`DT_BuildingLists`), die das Baumenü lädt | Beim Tausch auf realistische Meshes danach `BuildCollision`, `CheckSupport` und Sockel an die neuen Maße anpassen |
+| Flagge als Baubedingung | noch nicht gebaut. ESRPG-Haken: Interface `BPI_Ownership` (Objekt, das Fremden das Bauen verwehrt) und die Prüfung `CheckBuildStatus` / `TryStartBuildObject` für „ohne Flagge nur Schlafmatte und Lagerfeuer“ | Radius und Ausnahmen werden an der Flagge einstellbar, sobald sie existiert |
+
+## 22. Crafting-Station einstellen
+
+Jede Station (Werkbank, Ofen, Mörser …) hat eine Komponente `CraftingComponent`. Dort stehen die Regler (Station-BP ›
+Komponente › Details › **Settings**):
+
+| Regler | Wirkung | Hinweis |
+|---|---|---|
+| **CraftingListHandle** | Zeile in `DT_CraftingLists` = welche Rezepte die Station anbietet | Unsere gekürzten Listen (Werkbank 36 statt 139) stehen dort |
+| **CraftingEnabled** | Station stellt überhaupt her | Haken für „läuft nur mit Brennstoff“: an die `FuelGeneratorComponent` koppeln (baut Claude) |
+| **Autocrafting** | Station fängt von selbst an, sobald Zutaten für irgendein Rezept im Fach liegen | Schmelzofen nach ARK-Art |
+| **MulticraftCount** | So viele Rezepte laufen gleichzeitig | |
+| **CraftingTickTime** | Takt der Fortschrittsanzeige (s) | |
+| **CompleteEventBinds** | Nur mit Haken feuert `OnCraftingCompleted` | Berufserfahrung und Quest-Zähler hängen daran |
+| Nur Warteschlange zeigen | Station-BP › Interaktionsgraph › Aufruf `OpenCraftingPlace_BPI` › **Only Crafting Queue** | Für Automatik-Stationen: Spieler sieht nur, was gerade läuft |
+
+Das Fach rechts im Fenster: Abschnitt 16. Rezepte freischalten, Qualität und Reparatur sitzen in
+`AC_AshProfessions`, nicht in der Station.
+
+## 23. Items: Pflichtfelder für Meshes, Geräusche, Verweise
+
+In jeder `DT_Items`-Zeile gibt es vier Maps mit **festen Schlüsselnamen**. Ein anderer Name wird von keiner Funktion
+gefunden; neue Schlüssel brauchen eine Funktion in `BP_ItemsLibrary` (Claude fragen).
+
+| Map | Schlüssel | Wofür |
+|---|---|---|
+| **StaticMeshes** | `Drop` | Mesh in der Welt (fallengelassen). Pflicht für alles, was man ablegen kann |
+| | `Usable` | Mesh in der Hand (Werkzeug, Waffe). Pflicht für Handgegenstände |
+| | `Dummy` | Mesh auf der Schaufensterpuppe. Für Kleidung, sonst bleibt die Puppe leer |
+| **SkeletalMeshes** | `Usable` | Handgegenstand mit Skelett (Bogen) |
+| | `Jess` | Kleidung am ESRPG-Standardskelett. **MetaHuman:** offen, ob derselbe Schlüssel mit passenden Meshes oder ein eigener Schlüssel; nicht blind befüllen |
+| **Sounds** | `Take`, `Drop_Grass`/`_Sand`/`_Rock`/`_Wood`/`_Flesh`/`_Splash`, `Impact_Grass`/`_Sand`/`_Rock`/`_Wood`/`_Flesh`, `Whoosh`, `Shoot`, `DryShoot` | Welcher Untergrund gilt, entscheidet das **Physik-Material** der Fläche (Material › Phys Material). Brushify-Materialien brauchen einen der sechs ESRPG-Typen, sonst bleibt es stumm |
+| **Handles** | `Building` auf `DT_BuildingObjects` | Item setzt dieses Bauteil (Tag `Building`) |
+| | `BuildingList` auf `DT_BuildingLists` | Item öffnet das Baumenü mit dieser Liste (Tag `Building.BuildingPlan`) |
+| | `Usable` auf `DT_UsableItems` | erweiterte Handgegenstände (Bogen, Fackel) mit eigener Logik |
+| | `Ability` auf `DT_Abilities` | Fähigkeit mit eigenen Werten je Item (Essen, Trank) |
+
+Qualitätsstufen (gut, meisterhaft) teilen sich die Meshes: Maps von der Grundzeile kopieren.
+
+## 24. Kampf und Werkzeuge im Wasser, Kombos
+
+Laut V5-Doku, im Projekt noch nicht ausprobiert. ESRPG erlaubt pro Item eigene Interaktionen mit eigenen Bedingungen,
+rein über Tabellen. Normal sperrt die Figur im Wasser alles; das lässt sich hier gezielt öffnen.
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| Voreinstellung je Haltung | `DT_PlayerStancePresets` (eine Zeile pro Haltung, z. B. Schwert) | enthält Interaktionen direkt oder verweist auf Zeilen der nächsten Tabelle |
+| Einzelne Interaktion | `DT_PlayerStanceInteractions` | Felder: **InteractionName** (`MainPressed`, `MainReleased`, `MainPressedAim`, `MainReleasedAim`, `SubPressed`, `SubReleased` = linke/rechte Maustaste, Drücken/Loslassen, mit Zielen), **InteractionTypes** (z. B. `StartBlocking`), Montage/Animation, **RequiredEnergy** |
+| Prüfschalter | dieselbe Zeile: `CheckRootMotion`, `CheckUpperBody`, `CheckTiredState`, `CheckFalling`, **`CheckSwimming`** | Haken raus = Bedingung wird nicht geprüft. **Wasserkampf = `CheckSwimming` aus**, `RequiredEnergy` höher |
+| Zuordnung zum Item | Item-Handle-Schlüssel `StanceInteractionsPresetKey` auf eine Zeile in `DT_PlayerStancePresets`; sonst Spieler › **StanceInteractionsPresets** (Map je Haltung) | Erst das Preset wird gesucht, dann die Standard-Interaktion |
+
+Blocken liegt als `StartBlocking` auf `SubPressed` (rechte Maustaste); dort kommt später der Schild hin. Kombos über
+Tasten gemischt (links, rechts) sind hier ebenfalls Tabellenzeilen.
+
 ## 25. Rezepte ändern: Zutaten tauschen, Mengen und Zeiten
 
 Rezepte und Gegenstände stehen in ESRPG-Tabellen (`Content/EasySurvivalRPG/Blueprints/DataTables/`). **Nicht von Hand im
@@ -382,3 +557,13 @@ der frühere „Wasserkrug“). Ein Schluck wirkt wie früher ein ganzer Krug. L
 
 Leer hergestellt: Trinkschlauch (Werkbank, 2 Leder + 1 Sehne) und Tonkrug (4 Lehm von Hand formen, dann am Lagerfeuer oder im
 Ofen brennen) kommen ohne Wasser aus der Herstellung. Nach Änderungen im Blueprint: **Compile** und **Save**, nicht während Play.
+
+## 16. ESRPG-Voraussetzungen im Tal (geprüft 06.10., `Tools/check_valley_esrpg_setup.py`)
+
+| Punkt | Wo | Stand |
+|---|---|---|
+| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **fehlt überall – im Tal kann nicht gebaut werden** |
+| Bauverbot | Actor `BP_BlockBuildingZone` (ESRPG) bzw. Trigger mit Tag `BlockBuildingZone` | noch keine (z. B. um Lager, Ruine) |
+| Fällbare Bäume / Sammelpflanzen | `FT_AshTree_*`, `FT_AshCollectable_*` | ok (nur-Server-Spawn an, nicht versteckbar, Bäume wie ESRPG `BlockAll`, Pflanzen `StaticFoliage`) |
+| Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | **keine Physik-Materialien** – überall „Standard“ |
+| Wasser für ESRPG | Fluss/Seen › Collision › Antwort auf `WaterTrace` | ignorieren es (Schwimmen/Trinken laufen über AshWater-Bereiche, ok); vermutlich keine Wasser-Schrittgeräusche |

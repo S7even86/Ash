@@ -5,7 +5,7 @@ Python kann bEnableStreaming nicht lesen -> im Spiel messen. Play, 1 Spieler:
     Ash_See*, Hintergrundberge (S_FantasyMountain*), Himmel, Lager-Verwalter, Kartenbild, Schwimmbereiche.
  2. Spieler ans andere Ende des Tals (weitestes räumlich geladenes Objekt) -> nach 12 s sind Objekte dort geladen, die am Start
     fehlten.
-Aufruf: Tools/run_check.sh "Tools/check_valley_streaming.py" ASH-STREAMCHECK   (Tal offen, kein Play, 1 Spieler)"""
+Aufruf: Tools/run_check.sh "Tools/check_valley_streaming.py [--server]" ASH-STREAMCHECK   (Tal offen, kein Play, 1 Spieler)"""
 import math
 import unreal
 
@@ -16,6 +16,12 @@ eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
+# Testspiel läuft als Listen-Server; ein Server lädt ohne Server-Streaming die ganze Karte (06.10. gefunden). Für die Prüfung
+# nur in dieser Editor-Sitzung einschalten (Projekteinstellung bleibt): wp.Runtime.EnableServerStreaming 2 = nur im PIE
+SERVER = "--server" in __import__("sys").argv
+if SERVER:
+    for cmd in ("wp.Runtime.EnableServerStreaming 2", "wp.Runtime.EnableServerStreamingOut 1"):
+        unreal.SystemLibrary.execute_console_command(ues.get_editor_world(), cmd)
 if not ues.get_editor_world().get_path_name().startswith(MAP + "."):
     raise RuntimeError(f"{TAG}: Tal nicht offen")
 # Editor-Seite: Lage aller Actors aus den World-Partition-Beschreibungen (auch nicht geladene)
@@ -29,7 +35,9 @@ for d in descs:
     name = str(d.get_editor_property("label") or d.get_editor_property("name"))
     (spatial if d.get_editor_property("is_spatially_loaded") else always).append((name, c, str(d.get_editor_property("guid"))))
 far = [(n, c) for n, c, _ in spatial if math.hypot(c.x - start.x, c.y - start.y) > 70000]
-farthest = max(spatial, key=lambda e: math.hypot(e[1].x - start.x, e[1].y - start.y))
+# nur Objekte auf der Landschaft (0..2050 m); Brushify-Hintergrundflächen liegen bis 16 km draußen
+on_map = [e for e in spatial if 0 <= e[1].x <= 205000 and 0 <= e[1].y <= 205000]
+farthest = max(on_map, key=lambda e: math.hypot(e[1].x - start.x, e[1].y - start.y))
 print(f"{TAG} Editor: {len(descs)} Actors, räumlich geladen {len(spatial)}, immer geladen {len(always)}, "
       f"weiter als 700 m vom Start {len(far)}; weitestes {farthest[0]} {math.hypot(farthest[1].x - start.x, farthest[1].y - start.y) / 100:.0f} m")
 st = {"t": 0.0, "i": 0, "errs": []}
