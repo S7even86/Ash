@@ -75,7 +75,26 @@ for row, p in PLAN.items():
             err(f"{row}: {cname} bei ({rl.x:.0f},{rl.y:.0f},{rl.z:.0f}) statt {want['rel']}")
         if not all(abs(x - y) <= 0.6 for x, y in zip((e.x, e.y, e.z), want["extent"])):
             err(f"{row}: {cname} Ausdehnung ({e.x:.0f},{e.y:.0f},{e.z:.0f}) statt {want['extent']}")
-print(f"{TAG} Tabelle und Kollisionen: {len(errs)} Fehler")
+mi = unreal.load_asset(WOOD_MI) if eal.does_asset_exist(WOOD_MI) else None
+if mi is None:
+    err(f"Material {WOOD_MI} fehlt")
+else:
+    par = mi.get_editor_property("parent")
+    if not par or par.get_path_name().split(".")[0] != WOOD_PARENT:
+        err(f"{WOOD_MI.split('/')[-1]}: Elternmaterial {par.get_name() if par else None} statt MI_Wood_Brown")
+    pm = mi.get_editor_property("phys_material")
+    if not pm or pm.get_name() != "PM_Wood":
+        err(f"{WOOD_MI.split('/')[-1]}: Physik-Material {pm.get_name() if pm else None} statt PM_Wood")
+for row, p in PLAN.items():
+    if not p.get("copy_from"):
+        continue
+    if not eal.does_asset_exist(p["mesh"]):
+        err(f"{row}: Mesh-Kopie {p['mesh']} fehlt"); continue
+    m = unreal.load_asset(p["mesh"])
+    mats = [x.material_interface.get_path_name().split(".")[0] if x.material_interface else None for x in m.get_editor_property("static_materials")]
+    if any(x != p["material"] for x in mats):
+        err(f"{row}: Kopie hat Material {mats} statt {p['material'].split('/')[-1]}")
+print(f"{TAG} Tabelle, Kollisionen und Holz-Kopien: {len(errs)} Fehler")
 st = {"t": 0.0, "i": 0, "actors": []}
 
 

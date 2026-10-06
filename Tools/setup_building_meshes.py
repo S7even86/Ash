@@ -16,6 +16,30 @@ sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 saved = []
+# Holz-Material: Ash-Instanz des Brushify-Presets mit Physik-Material (Vendor-Asset bleibt unverändert)
+if not eal.does_asset_exist(WOOD_MI):
+    f = unreal.MaterialInstanceConstantFactoryNew()   # Elternteil kommt danach über set_material_instance_parent
+    folder, name = WOOD_MI.rsplit("/", 1)
+    tools.create_asset(name, folder, unreal.MaterialInstanceConstant, f)
+    print(f"{TAG} {name} angelegt (Kind von MI_Wood_Brown)")
+mi = unreal.load_asset(WOOD_MI)
+unreal.MaterialEditingLibrary.set_material_instance_parent(mi, unreal.load_asset(WOOD_PARENT))
+mi.set_editor_property("phys_material", unreal.load_asset(PM_WOOD))
+unreal.MaterialEditingLibrary.update_material_instance(mi)
+saved.append(("MI_Ash_Holz_Dunkel", eal.save_loaded_asset(mi, only_if_is_dirty=False), ["phys PM_Wood"]))
+# Mesh-Kopien der ESRPG-Formen mit dem neuen Holz
+for row, p in PLAN.items():
+    if not p.get("copy_from"):
+        continue
+    if not eal.does_asset_exist(p["mesh"]):
+        if not eal.duplicate_asset(p["copy_from"], p["mesh"]):
+            raise RuntimeError(f"{TAG} {row}: Kopie {p['mesh']} nicht angelegt")
+        print(f"{TAG} {p['mesh'].split('/')[-1]} kopiert aus {p['copy_from'].split('/')[-1]}")
+    m = unreal.load_asset(p["mesh"])
+    for i in range(len(m.get_editor_property("static_materials"))):
+        m.set_material(i, mi)
+    m.modify()
+    saved.append((p["mesh"].split("/")[-1], eal.save_loaded_asset(m, only_if_is_dirty=False), ["Material " + WOOD_MI.split("/")[-1]]))
 for row, p in PLAN.items():
     if not p["cls"]:
         continue

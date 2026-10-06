@@ -6,6 +6,9 @@
 #   in Zielgröße), scale/offset/rot = CorrectMeshTransform der Tabelle (wirkt nur auf das Modell).
 ESRPG_BO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/"
 V = "/Game/Vendor/"
+WOOD_MI = "/Game/Ash/Items/Materials/MI_Ash_Holz_Dunkel"            # dunkles Holz für ESRPG-Formen (Bett, Fenster, Stehfackel)
+WOOD_PARENT = V + "Brushify/DesignPacks/MasterMaterial/Presets/Wood/MI_Wood_Brown"
+PM_WOOD = "/Game/EasySurvivalRPG/Blueprints/PhysicalMaterials/PM_Wood"
 PLAN = {
     # Medieval Campfire 146×148×47, Pivot unten (origin z 22): Feuer und Licht auf die Glut (z 40/45), Kollision 70×70×20, Stützen ±50
     "Building_Campfire": dict(
@@ -45,6 +48,17 @@ PLAN = {
         cls=None, parent=None, new=False,
         mesh=V + "Medieval_Environment/Medieval_Houses_Vol2/Meshes/SM_MH_02_Wood_Door_02", scale=(0.92, 1.0, 0.96), offset=(-59.0, -1.0, -149.5), rot=(0.0, 0.0, 0.0),
         comps={}),
+    # ESRPG-Formen behalten, neues Holz: Mesh-Kopien in /Game/Ash/Items/Meshes mit MI_Ash_Holz_Dunkel (Kind von Brushify
+    # MI_Wood_Brown, Physik PM_Wood). Hinweis: Brushify-Master hat keine Schnee-/Nässe-Funktion (wie Kisten/Fässer, offene-punkte g2).
+    "Building_Bed": dict(
+        cls=None, parent=None, new=False, copy_from="/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Bed_001",
+        mesh="/Game/Ash/Items/Meshes/SM_AshBed_001", material=WOOD_MI, scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0), comps={}),
+    "Building_Window": dict(
+        cls=None, parent=None, new=False, copy_from="/Game/EasySurvivalRPG/Meshes/Structures/Wood/SM_Wood_Window_001",
+        mesh="/Game/Ash/Items/Meshes/SM_AshWindow_001", material=WOOD_MI, scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0), comps={}),
+    "Building_Decoration_Standing_Torch": dict(
+        cls=None, parent=None, new=False, copy_from="/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Standing_Torch_001",
+        mesh="/Game/Ash/Items/Meshes/SM_AshStandingTorch_001", material=WOOD_MI, scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0), comps={}),
     # Fantasy Bundle Torch02 43×65×104 (ragt 65 cm aus der Wand, origin 1/33/7): Flamme und Licht an den Kopf (y 50, z 50/55), Handtest justiert
     "Building_Decoration_Wall_Torch": dict(
         cls="/Game/Ash/Items/BP_AshWallTorch", parent=ESRPG_BO + "Decorations/Torches/BP_Building_WallTorch", new=True,
