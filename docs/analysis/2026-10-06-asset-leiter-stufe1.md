@@ -210,3 +210,17 @@ Nicht passend: A-5 Survival Tools (Schusswaffen), A-6 Survival Gear (modern), A-
 | Nicht | D-4 (42 €), D-10 (48 €), D-11 (64 €), D-5 Animated Medieval Bows (2,9★) | | zu teuer oder schlecht bewertet |
 
 Die ESRPG-Bogenlogik nutzt ein statisches Bogen-Modell ohne Sehnen-Animation; jeder dieser Kandidaten passt in `DT_UsableItems`, die Pfeile bleiben MGE `SM_Arrow`.
+
+## 15. Stand nach den Käufen vom 06.10. abends
+
+S7even hat gekauft (Galerie `galerie-basics/gekauft_0610.jpg`): **Artisan Tools Pack** (38 Werkzeuge in Holz, Stein, Kupfer, Eisen + Erze, Klumpen, Barren, Ast; UE-Paket bis 5.6), **Quixel Bow Wood 01** und drei **Quixel Lederköcher** (voll, leer 01, leer 02; FBX), **Garden Potting Bench** (FBX). Dazu das KI-Plugin AdaptivePathfindingSystem (für später).
+
+Was sich in der Leiter ändert:
+- **Bogen und Köcher:** gesetzt → Quixel Bow Wood 01 als Bogen, Quiver Leather Full 01 getragen, die leeren Köcher als Fund und Deko. Brushify-Bogen/-Köcher werden Zweitwahl (Banditen).
+- **Steinwerkzeuge:** zuerst das Artisan Tools Pack im Lager ansehen. Es enthält Steinhämmer, Steinmeißel/-messer, Handsteine und Holzhämmer; ob Steinbeil und Steinhacke als eigene Form dabei sind, muss die Sichtung zeigen. Erst danach entscheiden, ob A-15/A-11 vom Kauf-Bogen noch nötig sind.
+- **Holzhammer:** Artisan (Holzhammer) oder MGE OldHammer, kein Kauf.
+- **Stufe 2 und 3:** Kupfer- und Eisenwerkzeuge, Erze, Klumpen und Barren aus Artisan ersetzen die ESRPG-Modelle dort gleich mit.
+- **Werkbank:** Garden Potting Bench kommt als Kandidat zum MGE OldWoodenTable dazu; Holz dunkler und abgenutzt machen (Material-Instanz).
+- **Noch offen zum Kauf:** scharfer Stein (B-15, 1 €) falls Artisan keinen losen Feuerstein hat, Trinkschlauch (C-15 Quixel Leather Water Pot).
+
+**Nächster Schritt für S7even:** die Sachen ins Lager holen (UE-Paket über den Launcher mit „Alle Projekte anzeigen“ und Version 5.6; FBX-Stücke im Lager-Editor über das Fab-Fenster per Drag-and-drop wie beim Survival-Kit-Bogen), dann „Alles speichern“. Danach: Lizenz-Einträge, Artisan-Sichtung als Zoo-Reihe, Bogen/Köcher in `DT_UsableItems`.
