@@ -46,6 +46,7 @@ Ohne Schritt 4 öffnet sich das Projekt, aber `L_AshValley` zeigt fehlende Meshe
 - Die Editor-Sprache muss **Englisch** sein (in `Ash/Config/DefaultEngine.ini` gesetzt), sonst liefert die Blueprint-Text-Sprache (DSL) leeren Text.
 - Vor jeder Sitzung: im Editor alles speichern und committen.
 - Im Spiel im Editor: **Esc beendet die Vorschau**, das ESRPG-Pausemenü liegt auf **Pos1**.
+- **ESRPG-Wissen:** zuerst in [docs/reference/esrpg-v4-doku.md](docs/reference/esrpg-v4-doku.md) (komplette Doku-Zusammenfassung in eigenen Worten) und [docs/reference/esrpg-v5-doku.md](docs/reference/esrpg-v5-doku.md) (V5-Neuerungen) nachschlagen, dann [docs/reference/esrpg-intern.md](docs/reference/esrpg-intern.md) (Blueprint-Befunde), statt aus den Blueprints zu raten. Die Original-Doku ist eine persönliche, wasserzeichen-geschützte Kopie: nie wörtlich übernehmen, nur eigene Worte und Bezeichner.
 
 ## Regeln
 
