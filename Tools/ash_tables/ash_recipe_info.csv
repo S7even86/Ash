@@ -192,6 +192,9 @@ WaterStorage_WaterJar,1,,0,Start,0.0,Einfach,WaterStorage,g24
 Building_WaterStorage,3,Holz,3,Beruf,30.0,Einfach,Workbench,g24
 Workbench_Jar,3,Schmieden,2,Beruf,30.0,Einfach,Workbench,g24
 Furnace_Glass,3,Schmieden,1,Start,5.0,Einfach,Furnace,g24
+Ash_Recipe_Waterskin,1,Leder,1,Start,5.0,Einfach,Workbench,g24
+Ash_Recipe_ClayJugRaw,1,,0,Start,0.0,Einfach,Character,g24
+Ash_Recipe_ClayJug,1,,0,Start,0.0,Einfach,Campfire/Furnace,g24
 Building_Farming_CropPlot_Small,1,,0,Start,0.0,Einfach,Workbench,g25
 Building_Farming_CropPlot_Medium,1,,0,Start,0.0,Einfach,Workbench,g25
 Building_Farming_CropPlot_Large,1,,0,Start,0.0,Einfach,Workbench,g25

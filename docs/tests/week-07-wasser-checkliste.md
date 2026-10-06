@@ -19,9 +19,9 @@ Krug füllen. Die Nässe steht hinter der Müdigkeit („Müdigkeit 12 · nass 4
 
 ## Trinken und Krug
 - [ ] **wa9** kurz E am Wasser: Durst +25, danach 2 s Sperre (keine Animation – fehlt sie dir?)
-- [ ] **wa10** E halten mit leerem Krug: 1 leerer Krug weg, 1 Wasserkrug da · **wa11** ohne leeren Krug passiert nichts
-- [ ] **wa12** Wasserkrug über die Schnellleiste trinken: Durst steigt, **leerer Krug kommt zurück**
-- [ ] **wa13** voller Rucksack beim Füllen (am Ufer und watend): der volle Krug fällt vor die Füße – im Wasser wieder erreichbar?
+- [ ] **wa10** E halten: alle Behälter in Inventar und Schnellleiste werden voll (Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke), leere Krüge werden Glasflaschen, Meldung „Behälter gefüllt.“ · **wa11** ohne Behälter: Meldung „Du hast keinen leeren Behälter dabei.“ (seit Crafting Task 10, 06.10.)
+- [ ] **wa12** Behälter über die Schnellleiste trinken: Durst steigt, **ein Schluck weniger** (Zahl am Gegenstand), leer bleibt er liegen und lässt sich nicht mehr benutzen (seit Crafting Task 10)
+- [ ] **wa13** voller Rucksack beim Füllen mit leeren Krügen (am Ufer und watend): die neuen Glasflaschen fallen vor die Füße – im Wasser wieder erreichbar?
 - [ ] **wa14** beim Schwimmen kann man nicht trinken/füllen (nur stehend oder watend)
 - [ ] **wa15** anderes Essen (Fleisch, Beeren) funktioniert wie vorher – das Benutzen läuft jetzt über unsere Figur
 
@@ -56,8 +56,11 @@ Aufruf aller Teile: `Tools/check_water_all.sh` · einzeln: `Tools/run_check.sh "
 |---|---|---|
 | `becken` | Testbecken: schwimmen, tauchen, 45 s Luft, Schwimmlage (Kopf im Mittel +11 cm), wieder an Land | PASSED |
 | `trinken` | kurz E: Durst +25, Sperre 2 s, schwimmend nichts | PASSED |
-| `krug` | Krug füllen (leer −1, voll +1), leerer Krug kommt beim Trinken zurück | PASSED |
-| `benutzen` | echtes Benutzen (Wasserkrug, Fleisch) bei Host und Mitspieler über die überschriebene Funktion | PASSED |
+| `krug` | E halten: 2 leere Krüge werden 2 Glasflaschen mit je 8 Schlucken (seit 06.10.) | PASSED |
+| `behaelter` | Trinkschlauch 3 / Tonkrug 5 / Glasflasche 8 Schlucke, Schluck wirkt wie früher ein Krug, leer bleibt liegen, E halten füllt alle (auch Schnellleiste) | PASSED |
+| `schlauch_leck` | gemeinsame Leck-Uhr: alle 40 min ein Schluck weniger bei jedem Trinkschlauch (Host, Mitspieler, Werkbank), Tonkrug/Glasflasche nicht | PASSED |
+| `brunnen_knopf`, `brunnen_knopf_host` | Knopf „Behälter füllen“ im Brunnen-Fenster füllt beim Mitspieler bzw. Host | PASSED |
+| `benutzen` | echtes Benutzen (Glasflasche 8 → 7 Schlucke, auch im Fenster des Mitspielers; Fleisch) bei Host und Mitspieler über die überschriebene Funktion | PASSED |
 | `trinken_koop` | Host und Mitspieler trinken, beide +25 | PASSED |
 | `naesse` | Waten 50 %, Schwimmen 100 %, Nässe kommt beim Mitspieler an, Trocknen nach Wärmestärke | PASSED |
 | `kaelte` | 3-Grad-Wasser kühlt 3-fach schneller, nasse Kleidung wärmt halb, Anzeige | PASSED |

@@ -19,4 +19,4 @@ Ash_Mine_Stone_Stage,Component_Stone:1:4-7;Component_Flint:0.4:1-2
 Ash_Bush,Ash_Stick:1:2-4;Component_Fiber:0.6:1-2
 Ash_GrassTuft,Component_Fiber:1:2-3
 Ash_Reed,Component_Fiber:1:2-4
-Ash_Debug_Wasser,Component_Jar:1:5-5;Usable_WaterJar:1:2-2
+Ash_Debug_Wasser,Component_Jar:1:5-5;Usable_WaterJar:1:2-2;Ash_Waterskin:1:1-1;Ash_ClayJug:1:1-1;Ash_ClayJug_Raw:1:1-1

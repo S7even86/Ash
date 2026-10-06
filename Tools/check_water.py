@@ -4,7 +4,13 @@
 # Teile:
 #   becken   – im Becken schwimmt die Figur, unter Wasser sinkt die Luft, außerhalb schwimmt sie nicht mehr
 #   trinken  – watend am Becken: E (kurz) -> Durst +25; schwimmend -> nichts; zweites Trinken erst nach 2 s
-#   krug     – E halten füllt genau einen leeren Krug; Trinken aus dem Wasserkrug gibt den leeren Krug zurück
+#   krug     – E halten: leere ESRPG-Krüge werden volle Glasflaschen (8 Schlucke), getrunken wird dabei nicht
+#   behaelter – Crafting Task 10: Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke; ein Schluck wirkt wie früher ein Krug;
+#              leer bleibt der Behälter liegen und lässt sich nicht mehr benutzen; E halten füllt alle Behälter (auch Schnellleiste)
+#   schlauch_leck – gemeinsame Leck-Uhr (Uhr vorgestellt): alle 40 min verliert jeder Trinkschlauch überall einen Schluck
+#              (Host, Mitspieler, Werkbank-Behälter), Tonkrug und Glasflasche nicht; Füllen am Wasser macht ihn wieder voll
+#   brunnen_knopf / brunnen_knopf_host – Brunnen über den echten Weg öffnen (TryInteract), im Fenster des Mitspielers bzw. Hosts
+#              „Behälter füllen“ klicken -> Trinkschlauch und Tonkrug voll
 #   naesse   – Waten macht bis 50 % nass, Schwimmen 100 %, danach trocknet es (100 % in 6 min; am Feuer in 1 min)
 #   kaelte   – im 3-Grad-Wasser fällt die Körpertemperatur schneller und tiefer als an der Luft; nass = Kleidung wärmt halb
 #   unterwasser – Kamera unter Wasser: Bild-Effekt und Ton an, Farbe/Sichtweite von der Wasserfläche, je Fenster getrennt
@@ -12,8 +18,9 @@
 #   tod – tote Figur verliert die Nässe (Tod über ESRPG ChangeHealth; Wiedereinstieg ist Handtest)
 #   ausdauer – Schwimmen kostet 2 Ausdauer je Sekunde ohne Erholung; bei leerer Ausdauer geht auch an der Oberfläche Luft
 #              verloren; an Land erholen sich Ausdauer und Luft wieder
-#   benutzen – Gegenstand benutzen läuft weiter über die Überschreibung ItemUsed_Server (Host und Mitspieler): Wasserkrug ->
-#              Durst steigt, Krug verbraucht, leerer Krug zurück; Fleisch -> Hunger steigt, verbraucht, kein Krug
+#   benutzen – Gegenstand benutzen läuft weiter über die Überschreibung ItemUsed_Server (Host und Mitspieler): Glasflasche ->
+#              Durst steigt, ein Schluck weniger (8 -> 7, auch im Fenster des Mitspielers), die Flasche bleibt, kein leerer Krug;
+#              Fleisch -> Hunger steigt, verbraucht
 #   trinken_koop – Mitspieler trinkt: sein Durst steigt auf dem Server und in seinem Fenster, der des Hosts nicht
 #   tal_naht – Tal, Teststrecke am Fluss: längs durch alle Abschnitte bleibt die Figur im Schwimm-Modus (oben und getaucht)
 #   tal_ufer – Tal: vom Ufer ins Wasser laufen, Wassertiefe beim Umschalten auf Schwimmen 0,6–1,2 m
@@ -691,6 +698,11 @@ def trinken_swim_check():
         err("schwimmend erscheint der Trinken-Hinweis noch (CheckCanInteract_BPI wahr)")
 
 
+def charges(ch, item):
+    """(Anzahl, kleinste, größte Schluckzahl) eines Gegenstands in Inventar und Schnellleiste; ohne Treffer (0, 9999, -1)"""
+    return tuple(wcomp(ch).call_method("DebugCharges", (item,)))
+
+
 def krug_start():
     ch = host()
     to_shallow(ch)
@@ -700,7 +712,7 @@ def krug_start():
 
 def krug_press():
     ch = host()
-    st["m"]["jars"] = (count(ch, "Component_Jar"), count(ch, "Usable_WaterJar"))
+    st["m"]["jars"] = (count(ch, "Component_Jar"), charges(ch, "Usable_WaterJar"))
     st["m"]["t0"] = ch.get_editor_property("Thirst")
     interact(ch, False)
 
@@ -711,24 +723,211 @@ def krug_release():
 
 def krug_check():
     ch = host()
-    now = (count(ch, "Component_Jar"), count(ch, "Usable_WaterJar"))
+    jars, bottles = count(ch, "Component_Jar"), charges(ch, "Usable_WaterJar")
     t = ch.get_editor_property("Thirst")
-    print(f"{TAG} Krug füllen (E 0,8 s gehalten): leer/voll {st['m']['jars']} -> {now}, Durst {st['m']['t0']:.1f} -> {t:.1f}")
+    print(f"{TAG} Füllen (E 0,8 s gehalten): leere Krüge {st['m']['jars'][0]} -> {jars}, Glasflaschen {st['m']['jars'][1]} -> {bottles}, "
+          f"Durst {st['m']['t0']:.1f} -> {t:.1f}")
     if st["m"]["jars"][0] != 2:
         err(f"Vorbereitung: {st['m']['jars'][0]} leere Krüge statt 2")
-    if now != (st["m"]["jars"][0] - 1, st["m"]["jars"][1] + 1):
-        err(f"Füllen: leer/voll {st['m']['jars']} -> {now}, erwartet genau ein Krug gefüllt")
+    if jars != 0 or bottles != (2, 8, 8):
+        err(f"Füllen: leere Krüge {jars} (erwartet 0), Glasflaschen {bottles} (erwartet 2 Stück mit je 8 Schlucken)")
     if abs(t - st["m"]["t0"]) > 1.0:
         err("Füllen hat auch getrunken")
-    wcomp(ch).call_method("OnItemUsed", ("Usable_WaterJar",))
 
 
-def krug_back():
+# ---------------------------------------------------------------- Behälter mit Schlucken (Crafting Task 10)
+CONTAINERS = (("Ash_Waterskin", 3), ("Ash_ClayJug", 5), ("Usable_WaterJar", 8))
+
+
+def beh_start():
     ch = host()
-    n = count(ch, "Component_Jar")
-    print(f"{TAG} leerer Krug nach dem Trinken aus dem Wasserkrug: {st['m']['jars'][0] - 1} -> {n}")
-    if n != st["m"]["jars"][0]:
-        err(f"leerer Krug kommt nicht zurück ({n} statt {st['m']['jars'][0]})")
+    to_shallow(ch)
+    set_thirst(ch, 20.0)
+    for it, _ in CONTAINERS:
+        wcomp(ch).call_method("DebugGiveCharged", (it, -1, False))
+
+
+def beh_first():
+    ch = host()
+    got = {it: charges(ch, it) for it, _ in CONTAINERS}
+    print(f"{TAG} Behälter neu (voll): {got}")
+    for it, n in CONTAINERS:
+        if got[it] != (1, n, n):
+            err(f"{it}: {got[it]}, erwartet 1 Stück mit {n} Schlucken")
+    st["m"]["t0"] = ch.get_editor_property("Thirst")
+    if not use_item(ch, "Ash_Waterskin"):
+        err("Trinkschlauch: Benutzen meldet Fehlschlag")
+
+
+def beh_more():
+    ch = host()
+    t = ch.get_editor_property("Thirst")
+    sk = charges(ch, "Ash_Waterskin")
+    print(f"{TAG} ein Schluck aus dem Trinkschlauch: Durst {st['m']['t0']:.1f} -> {t:.1f} (erwartet +10 bis +20), Trinkschlauch {sk}")
+    if sk != (1, 2, 2):
+        err(f"Trinkschlauch nach einem Schluck {sk}, erwartet 1 Stück mit 2 Schlucken")
+    if not (st["m"]["t0"] + 10.0 <= t <= st["m"]["t0"] + 20.0):
+        err(f"ein Schluck wirkt nicht wie ein Krug (Durst {st['m']['t0']:.1f} -> {t:.1f})")
+    res = [use_item(ch, it) for it in ("Ash_ClayJug", "Usable_WaterJar", "Ash_Waterskin", "Ash_Waterskin")]
+    if not all(res):
+        err(f"Benutzen Tonkrug, Glasflasche, 2× Trinkschlauch: {res}, erwartet alles wahr")
+
+
+def beh_empty():
+    ch = host()
+    got = {it: charges(ch, it) for it, _ in CONTAINERS}
+    print(f"{TAG} nach je einem Schluck aus Tonkrug und Glasflasche und dem Trinkschlauch leer getrunken: {got}")
+    for it, want in (("Ash_Waterskin", (1, 0, 0)), ("Ash_ClayJug", (1, 4, 4)), ("Usable_WaterJar", (1, 7, 7))):
+        if got[it] != want:
+            err(f"{it}: {got[it]}, erwartet {want} (leer bleibt der Behälter liegen)")
+    st["m"]["t2"] = ch.get_editor_property("Thirst")
+    if use_item(ch, "Ash_Waterskin"):
+        err("leerer Trinkschlauch lässt sich noch benutzen")
+
+
+def beh_fill_prep():
+    ch = host()
+    t = ch.get_editor_property("Thirst")
+    print(f"{TAG} vierter Schluck aus dem leeren Schlauch: Durst {st['m']['t2']:.1f} -> {t:.1f} (erwartet unverändert)")
+    if abs(t - st["m"]["t2"]) > 1.0:
+        err("aus dem leeren Trinkschlauch wurde getrunken")
+    st["m"]["t3"] = t
+    wcomp(ch).call_method("DebugGiveItem", ("Component_Jar", 2))
+    wcomp(ch).call_method("DebugGiveCharged", ("Ash_ClayJug", 1, True))     # zweiter Tonkrug mit 1 Schluck in der Schnellleiste
+    interact(ch, False)
+
+
+def beh_fill_release():
+    interact(host(), True)
+
+
+def beh_fill_check():
+    ch = host()
+    got = {it: charges(ch, it) for it, _ in CONTAINERS}
+    jars, t = count(ch, "Component_Jar"), ch.get_editor_property("Thirst")
+    print(f"{TAG} nach E halten: {got}, leere Krüge {jars}, Durst {st['m']['t3']:.1f} -> {t:.1f}")
+    for it, want in (("Ash_Waterskin", (1, 3, 3)), ("Ash_ClayJug", (2, 5, 5)), ("Usable_WaterJar", (3, 8, 8))):
+        if got[it] != want:
+            err(f"Füllen: {it} {got[it]}, erwartet {want} (alle Behälter in Inventar und Schnellleiste voll, 2 Krüge -> Flaschen)")
+    if jars != 0:
+        err(f"Füllen: noch {jars} leere Krüge")
+    if abs(t - st["m"]["t3"]) > 1.0:
+        err("Füllen hat auch getrunken")
+
+
+# ---------------------------------------------------------------- Leck-Uhr des Trinkschlauchs (gemeinsamer Takt)
+LEAK = 2400.0
+
+
+def mate_pawn():
+    own = host()
+    others = [p for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Character)
+              if p != own and isinstance(p.get_controller(), unreal.PlayerController)]
+    if not others:
+        raise RuntimeError("kein Mitspieler")
+    return others[0]
+
+
+def bench_cont():
+    cls = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Workbench").generated_class()
+    found = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls)
+    if not found:
+        raise RuntimeError("keine Werkbank auf L_AshTests")
+    cc = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent").generated_class()
+    return found[0].get_component_by_class(cc)
+
+
+def leak_state():
+    own, mate = host(), mate_pawn()
+    return {"Host": charges(own, "Ash_Waterskin"), "Mitspieler": charges(mate, "Ash_Waterskin"),
+            "Werkbank": tuple(wcomp(own).call_method("DebugChargesIn", (bench_cont(), "Ash_Waterskin"))),
+            "Tonkrug": charges(own, "Ash_ClayJug"), "Glasflasche": charges(own, "Usable_WaterJar")}
+
+
+def leak_expect(label, skin):
+    got = leak_state()
+    print(f"{TAG} {label}: {got}")
+    for k in ("Host", "Mitspieler", "Werkbank"):
+        if got[k] != (1, skin, skin):
+            err(f"{label}: Trinkschlauch {k} {got[k]}, erwartet 1 Stück mit {skin} Schlucken")
+    if got["Tonkrug"] != (1, 5, 5) or got["Glasflasche"] != (1, 8, 8):
+        err(f"{label}: Tonkrug {got['Tonkrug']} / Glasflasche {got['Glasflasche']} haben Wasser verloren")
+
+
+def leck_start():
+    own, mate = host(), mate_pawn()
+    to_shallow(own)
+    for it, _ in CONTAINERS:
+        wcomp(own).call_method("DebugGiveCharged", (it, -1, False))
+    wcomp(mate).call_method("DebugGiveCharged", ("Ash_Waterskin", -1, False))
+    wcomp(own).call_method("DebugGiveChargedTo", (bench_cont(), "Ash_Waterskin", -1))
+
+
+def leck_before():
+    wcomp(host()).call_method("DebugSetLeakClock", (LEAK - 10.0,))
+
+
+def leck_one():
+    leak_expect("Uhr kurz vor 40 min", 3)
+    wcomp(host()).call_method("DebugSetLeakClock", (LEAK + 1.0,))
+
+
+def leck_many():
+    leak_expect("Uhr nach 40 min", 2)
+    wcomp(host()).call_method("DebugSetLeakClock", (4 * LEAK + 1.0,))
+
+
+def leck_empty():
+    leak_expect("Uhr nach 160 min", 0)
+    interact(host(), False)
+
+
+def leck_fill_release():
+    interact(host(), True)
+
+
+def leck_refill():
+    got = leak_state()
+    print(f"{TAG} nach E halten am Wasser: {got}")
+    if got["Host"] != (1, 3, 3):
+        err(f"Trinkschlauch des Hosts nach dem Füllen {got['Host']}, erwartet voll (3)")
+    if got["Werkbank"] != (1, 0, 0) or got["Mitspieler"] != (1, 0, 0):
+        err(f"Füllen am Wasser hat auch Werkbank {got['Werkbank']} oder Mitspieler {got['Mitspieler']} gefüllt")
+
+
+# ---------------------------------------------------------------- Knopf „Behälter füllen“ am Brunnen (Crafting Task 10)
+def brunnen(i):
+    """Brunnen über den echten Weg öffnen (AC_AshProfessions.DebugQueueOpenBench -> TryInteract), im Fenster des Spielers
+    (i = 1 Mitspieler, 0 Host) „Behälter füllen“ klicken -> leerer Trinkschlauch und Tonkrug mit 1 Schluck werden voll"""
+    def pawn():
+        return mate_pawn() if i else host()
+
+    def a():
+        ch = pawn()
+        wcomp(ch).call_method("DebugGiveCharged", ("Ash_Waterskin", 0, False))
+        wcomp(ch).call_method("DebugGiveCharged", ("Ash_ClayJug", 1, False))
+        st["m"]["w0"] = (charges(ch, "Ash_Waterskin"), charges(ch, "Ash_ClayJug"))
+        cls = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_Well").generated_class()
+        wells = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls)
+        if not wells:
+            raise RuntimeError("kein Brunnen (BP_Well) auf L_AshTests")
+        part(ch, "AshProfessions").call_method("DebugQueueOpenBench", (wells[0],))
+
+    def b():
+        cls = unreal.load_asset("/Game/Ash/UI/WBP_AshWellContainer").generated_class()
+        found = list(unreal.WidgetLibrary.get_all_widgets_of_class(worlds()[i], cls, False))
+        print(f"{TAG} Brunnen-Fenster beim {'Mitspieler' if i else 'Host'}: {len(found)}× WBP_AshWellContainer")
+        if not found:
+            raise RuntimeError("kein Brunnen-Fach WBP_AshWellContainer offen")
+        found[0].call_method("DebugQueueFillClick")
+
+    def c():
+        ch = pawn()
+        got = (charges(ch, "Ash_Waterskin"), charges(ch, "Ash_ClayJug"))
+        print(f"{TAG} nach dem Klick: Trinkschlauch {st['m']['w0'][0]} -> {got[0]} (erwartet voll 3), Tonkrug {st['m']['w0'][1]} -> {got[1]} (erwartet 5)")
+        if got != ((1, 3, 3), (1, 5, 5)):
+            err(f"Knopf „Behälter füllen“ hat nicht gefüllt: {got}")
+    return [(12.0, a), (13.5, b), (15.5, c), (16.5, None)]
 
 
 def koop_start():
@@ -792,7 +991,7 @@ def benutzen_start():
 
 def benutzen_use():
     for name, ch in (("Host", host()), ("Mitspieler", st["m"]["mate"])):
-        before = (ch.get_editor_property("Thirst"), ch.get_editor_property("Hunger"), count(ch, "Usable_WaterJar"), count(ch, "Component_Jar"), count(ch, "Usable_CookedMeat"))
+        before = (ch.get_editor_property("Thirst"), ch.get_editor_property("Hunger"), charges(ch, "Usable_WaterJar"), count(ch, "Component_Jar"), count(ch, "Usable_CookedMeat"))
         r1 = use_item(ch, "Usable_WaterJar")
         r2 = use_item(ch, "Usable_CookedMeat")
         st["m"]["use_" + name] = (before, r1, r2)
@@ -801,23 +1000,29 @@ def benutzen_use():
 def benutzen_check():
     for name, ch in (("Host", host()), ("Mitspieler", st["m"]["mate"])):
         before, r1, r2 = st["m"]["use_" + name]
-        after = (ch.get_editor_property("Thirst"), ch.get_editor_property("Hunger"), count(ch, "Usable_WaterJar"), count(ch, "Component_Jar"), count(ch, "Usable_CookedMeat"))
+        after = (ch.get_editor_property("Thirst"), ch.get_editor_property("Hunger"), charges(ch, "Usable_WaterJar"), count(ch, "Component_Jar"), count(ch, "Usable_CookedMeat"))
         print(f"{TAG} Benutzen {name}: Rückgabe {r1}/{r2}; Durst {before[0]:.1f} -> {after[0]:.1f}, Hunger {before[1]:.1f} -> {after[1]:.1f}, "
-              f"Wasserkrug {before[2]} -> {after[2]}, leerer Krug {before[3]} -> {after[3]}, Fleisch {before[4]} -> {after[4]}")
+              f"Glasflasche {before[2]} -> {after[2]}, leerer Krug {before[3]} -> {after[3]}, Fleisch {before[4]} -> {after[4]}")
         if not (r1 and r2):
             err(f"{name}: ItemUsed_Server meldet Fehlschlag ({r1}/{r2})")
         if not after[0] > before[0] + 5.0:
             err(f"{name}: Durst steigt nach dem Wasserkrug nicht")
         if not after[1] > before[1] + 5.0:
             err(f"{name}: Hunger steigt nach dem Fleisch nicht")
-        if after[2] != before[2] - 1 or after[4] != before[4] - 1:
-            err(f"{name}: Gegenstand nicht verbraucht")
-        if after[3] != before[3] + 1:
-            err(f"{name}: leerer Krug {before[3]} -> {after[3]}, erwartet genau +1 (nur vom Wasserkrug)")
+        if before[2] != (1, 8, 8) or after[2] != (1, 7, 7):
+            err(f"{name}: Glasflasche {before[2]} -> {after[2]}, erwartet (1, 8, 8) -> (1, 7, 7): ein Schluck weniger, Flasche bleibt")
+        if after[4] != before[4] - 1:
+            err(f"{name}: Fleisch nicht verbraucht")
+        if after[3] != before[3]:
+            err(f"{name}: leerer Krug {before[3]} -> {after[3]}, erwartet unverändert (seit Task 10 kein Krug zurück)")
     ws = worlds()
     cl = unreal.GameplayStatics.get_player_controller(ws[1], 0).get_controlled_pawn() if len(ws) > 1 else None
     if cl is None or abs(cl.get_editor_property("Thirst") - st["m"]["mate"].get_editor_property("Thirst")) > 1.5:
         err("Fenster des Mitspielers zeigt seinen Durst nicht wie der Server")
+    seen = charges(cl, "Usable_WaterJar") if cl else None
+    print(f"{TAG} Glasflasche im Fenster des Mitspielers: {seen}")
+    if seen != (1, 7, 7):
+        err(f"Fenster des Mitspielers zeigt die Glasflasche als {seen}, erwartet (1, 7, 7)")
 
 
 # ---------------------------------------------------------------- Nässe und Kälte (Testbecken)
@@ -1055,7 +1260,13 @@ PARTS = {
     "benutzen": [(12.0, benutzen_start), (14.0, benutzen_use), (24.0, benutzen_check), (25.0, None)],
     "trinken": [(12.0, trinken_start), (15.0, trinken_tap), (15.5, trinken_check), (16.0, trinken_cooldown), (16.5, trinken_deep),
                 (19.5, trinken_swim_tap), (20.5, trinken_swim_check), (21.0, None)],
-    "krug": [(12.0, krug_start), (15.0, krug_press), (15.8, krug_release), (16.5, krug_check), (17.5, krug_back), (18.0, None)],
+    "krug": [(12.0, krug_start), (15.0, krug_press), (15.8, krug_release), (16.5, krug_check), (17.5, None)],
+    "behaelter": [(12.0, beh_start), (13.0, beh_first), (24.0, beh_more), (36.0, beh_empty), (38.0, beh_fill_prep), (38.8, beh_fill_release),
+                  (40.0, beh_fill_check), (41.0, None)],
+    "schlauch_leck": [(12.0, leck_start), (13.0, leck_before), (15.0, leck_one), (17.5, leck_many), (20.0, leck_empty), (20.8, leck_fill_release),
+                      (22.0, leck_refill), (23.0, None)],
+    "brunnen_knopf": brunnen(1),
+    "brunnen_knopf_host": brunnen(0),
     "trinken_koop": [(12.0, koop_start), (15.0, koop_tap), (17.0, koop_check), (18.0, None)],
     "tal_fluss": [(14.0, tal_goto)] + [st_ for i, fr in enumerate(FRACS) for st_ in ((20.0 + i * 8.0, fluss_goto(fr)), (26.0 + i * 8.0, fluss_check(fr)))]
                  + [(20.0 + len(FRACS) * 8.0, fluss_eval), (21.0 + len(FRACS) * 8.0, None)],

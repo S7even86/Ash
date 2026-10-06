@@ -1,3 +1,6 @@
 Row,Group,List
 Ash_Recipe_Linen,g03,Character/Workbench
 Ash_Recipe_Straw,g03,Workbench
+Ash_Recipe_Waterskin,g24,Workbench
+Ash_Recipe_ClayJugRaw,g24,Character
+Ash_Recipe_ClayJug,g24,Campfire/Furnace

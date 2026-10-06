@@ -1,11 +1,15 @@
 # Spielt nur die Beute-Listen aus ash_loot_slice.csv in DT_LootLists ein (04.10., Stein-Felsen) – ohne die übrigen Tabellen
 # aus apply_slice.py anzufassen (die haben spätere Skripte wie apply_paket6/apply_combat zum Teil weitergeschrieben).
 # Gleiche Sicherung wie apply_slice.py: alle übrigen Zeilen müssen unverändert bleiben, sonst neu laden und abbrechen.
-# Aufruf im laufenden Editor: <Engine-Python> Tools/ue_remote.py G:/Game/Tools/ash_tables/apply_loot.py
+# Aufruf im laufenden Editor: <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/ash_tables/apply_loot.py [Zeile1,Zeile2]"
+#   mit Zeilen: nur diese Beute-Listen aus der Datei (Task 10: Ash_Debug_Wasser), sonst alle
 import csv
 import io
 import os
+import sys
 import unreal
+
+ONLY = set(sys.argv[1].split(",")) if len(sys.argv) > 1 and sys.argv[1] else set()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = "/Game/EasySurvivalRPG/Blueprints/DataTables/"
@@ -27,6 +31,8 @@ rows = {k: dict(v) for k, v in before.items()}
 touched = set()
 with open(os.path.join(HERE, "ash_loot_slice.csv"), encoding="utf-8") as f:
     for r in csv.DictReader(f):
+        if ONLY and r["row"] not in ONLY:
+            continue
         entries = []
         for part in r["items"].split(";"):
             row, chance, amounts = part.split(":")

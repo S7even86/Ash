@@ -48,7 +48,12 @@ DEFAULTS = {
                     # Unterwasser-Bild (Werte gehen in MPC_AshUnderwater): Wellen-Verzerrung, Weichzeichner, stärkstes Abdunkeln
                     "UnderwaterDistort": 0.004, "UnderwaterBlur": 1.0,
                     "UnderwaterMaxDark": 0.8,
-                    "UnderwaterSurfaceMargin": 25.0},   # cm über dem glatten Spiegel, ab denen der Effekt schon gilt (Wellen der sichtbaren Fläche)
+                    "UnderwaterSurfaceMargin": 25.0,    # cm über dem glatten Spiegel, ab denen der Effekt schon gilt (Wellen der sichtbaren Fläche)
+                    # Behälter (Crafting Task 10, 06.10.): Schlucke stehen in DT_Items (MaxCharges: Trinkschlauch 3, Tonkrug 5, Glasflasche 8);
+                    # hier nur, welche Gegenstände Wasserbehälter sind, an welchen Stationen der Knopf „Behälter füllen“ wirkt und welche
+                    # lecken: gemeinsamer Takt, alle LeakSeconds ein Schluck (40 min -> voll nach 80–120 min leer)
+                    "ContainerIDs": ["Ash_Waterskin", "Ash_ClayJug", "Usable_WaterJar"], "FillStations": ["Well", "WaterStorage"],
+                    "LeakIDs": ["Ash_Waterskin"], "LeakSeconds": 2400.0, "LastLeakPeriod": -1},
     # Unterwasser-Aussehen: Farbe, Sichtweite (m), Abdunkeln je Meter Tauchtiefe – Vorgaben je Wassertyp in Tools/water_presets.py
     "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0,
                           "UnderwaterTint": unreal.LinearColor(0.30, 0.55, 0.45, 1.0), "UnderwaterVisibility": 12.0, "UnderwaterDarkPerMeter": 0.06},
@@ -168,8 +173,39 @@ unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 print(f"{TAG} Spielfigur: Luftverbrauch {unreal.get_default_object(bp.generated_class()).get_editor_property('OxygenConsumption'):.3f} je Sekunde")
 bp.modify()
 saved.append(("BP_AshPlayerCharacter", eal.save_loaded_asset(bp, only_if_is_dirty=False)))
-# Temperatur-Bauteil: add_water.mjs schreibt dort StepTemperature/GetFatigueText neu und legt GetWaterInfo/GetWetText an
+# Temperatur-Bauteil (gehört P6/Wetter): add_water.mjs Abschnitt 6 schreibt dort StepTemperature/GetFatigueText neu – nur speichern,
+# wenn der Lauf es wirklich geändert hat (Task 10 lässt Abschnitt 6 aus)
 bp = unreal.load_asset("/Game/Ash/Systems/Survival/AC_AshTemperature")
-bp.modify()
-saved.append(("AC_AshTemperature", eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+saved.append(("AC_AshTemperature (nur wenn geändert)", eal.save_loaded_asset(bp, only_if_is_dirty=True)))
+
+# Brunnen und Wasserspeicher (Crafting Task 10, Entscheidung S7even 06.10.): eigenes Fach-Fenster mit Knopf „Behälter füllen“ =
+# Kopie des ESRPG-Fachs (Knopf und Klick-Logik baut add_water.mjs Abschnitt 7); einziger ESRPG-Eingriff dafür: das Fenster bei
+# BP_Well und BP_Building_WaterStorage eintragen (Sicherung Ash/Saved/VendorBackup/2026-10-06-crafting/, docs/esrpg-changes.md)
+HUD = "/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/"
+STATIONS = [("/Game/Ash/UI/WBP_AshWellContainer", HUD + "UI_LootContainer",
+             "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_Well"),
+            ("/Game/Ash/UI/WBP_AshWaterStorageContainer", HUD + "UI_Container_WaterStorage",
+             "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_WaterStorage")]
+for ui, src, station in STATIONS:
+    if not eal.does_asset_exist(ui):
+        eal.duplicate_asset(src, ui)
+        print(f"{TAG} angelegt: {ui} (Kopie von {src.split('/')[-1]})")
+    widget = unreal.load_asset(ui)
+    sbp = unreal.load_asset(station)
+    cont = None
+    for h in sds.k2_gather_subobject_data_for_blueprint(sbp):
+        obj = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+        if obj and obj.get_name().startswith("ContainerComponent"):
+            cont = obj
+    if cont is None:
+        raise RuntimeError(f"{TAG}: {station} hat kein ContainerComponent")
+    if cont.get_editor_property("ContainerWidgetClass") != widget.generated_class():
+        cont.modify()
+        cont.set_editor_property("ContainerWidgetClass", widget.generated_class())
+        unreal.BlueprintEditorLibrary.compile_blueprint(sbp)
+        print(f"{TAG} {sbp.get_name()}: Fach-Fenster = {widget.get_name()}")
+    print(f"{TAG} {sbp.get_name()}: Fach {cont.get_editor_property('ContainerWidgetClass').get_name()}, Plätze {cont.get_editor_property('Slots')}")
+    for a in (widget, sbp):
+        a.modify()
+        saved.append((a.get_name(), eal.save_loaded_asset(a, only_if_is_dirty=False)))
 print(f"{TAG} gespeichert: {saved}")

@@ -363,3 +363,22 @@ sonst nichts ändert. Sag Claude einfach, was anders sein soll. So hängt es zus
 Stand 06.10. (Crafting Task 10): Stoff und Leinen sind ein Material (Leinen, 3 Faser, von Hand und an der Werkbank).
 Knochenwaffen brauchen Knochen (`Ash_Bone`). Dach, halbes Dach, Übungspuppe, Komposter, Hühner- und Schweinestall brauchen Stroh
 (2 Faser an der Werkbank, brennt im Feuer). Das Strohdach sieht noch aus wie das ESRPG-Holzdach (Platzhalter).
+
+## 26. Wasserbehälter: Schlucke, Leck-Uhr, Knopf am Brunnen
+
+Seit Crafting Task 10 (06.10.) haben Wasserbehälter **Schlucke**: Trinkschlauch 3, Tonkrug 5, Glasflasche 8 (die Glasflasche ist
+der frühere „Wasserkrug“). Ein Schluck wirkt wie früher ein ganzer Krug. Leer bleibt der Behälter im Inventar. Am Wasser
+**E halten** füllt alle Behälter in Inventar und Schnellleiste; leere ESRPG-Krüge werden dabei volle Glasflaschen.
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| Wie viele Schlucke ein Behälter hat | Claude sagen → `Tools/ash_tables/ash_items_slice.csv`, Spalte `max_charges` → `apply_items.py` | Steht in DT_Items als **Max Charges**; nicht von Hand im Tabellen-Fenster ändern |
+| Welche Gegenstände Wasserbehälter sind | `Content/Ash/Systems/Water/AC_AshWater` › Class Defaults › **Ash › Tuning › Container IDs** | Zeilennamen aus DT_Items |
+| Welche Behälter lecken | dort **Leak IDs** (heute nur `Ash_Waterskin`) | |
+| Wie schnell der Trinkschlauch leckt | dort **Leak Seconds** (2400 = alle 40 Minuten ein Schluck) | Gemeinsamer Takt für alle Schläuche überall (Inventar, Truhe, Station); ein frisch gefüllter Schlauch ist nach 80–120 Minuten leer |
+| An welchen Stationen der Knopf „Behälter füllen“ wirkt | dort **Fill Stations** (Rezeptlisten `Well`, `WaterStorage`) | |
+| Wie lange E gehalten werden muss | dort **Hold To Fill** (0,5 s) | |
+| Knopf-Text, Titel des Fensters | `Content/Ash/UI/WBP_AshWellContainer` (Brunnen) und `WBP_AshWaterStorageContainer` (Wasserspeicher) › Designer › `BtnFill` / `TextBlock_0` | wie beim Werkbank-Knopf (Abschnitt 16) |
+
+Leer hergestellt: Trinkschlauch (Werkbank, 2 Leder + 1 Sehne) und Tonkrug (4 Lehm von Hand formen, dann am Lagerfeuer oder im
+Ofen brennen) kommen ohne Wasser aus der Herstellung. Nach Änderungen im Blueprint: **Compile** und **Save**, nicht während Play.

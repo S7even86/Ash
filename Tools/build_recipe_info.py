@@ -62,6 +62,8 @@ ONE = {
     "Building_WaterStorage": (3, "Holz", "Beruf", 3), "Workbench_Jar": (3, "Schmieden", "Beruf", 2), "Furnace_Glass": (3, "Schmieden", "Start", 1),
     # g26: nur das leichte Kit bleibt
     "RepairKitAdvanced": (3, "", "Raus", 0),
+    # g24 (Task 10): Trinkschlauch = Beruf Leder Stufe 1 (Start, Erfahrung 5); Tonkrug formen/brennen ohne Beruf
+    "Ash_Recipe_Waterskin": (1, "Leder", "Start", 1),
     # g03 (Task 10): Stoff und Leinen sind ein Material – der ESRPG-Stoff wird nicht mehr hergestellt
     "Workbench_Cloth": (1, "", "Raus", 0),
     # g30: Forschungstisch vorerst raus; Schriftrolle/Buch bleiben in ihrer Liste

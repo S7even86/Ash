@@ -3,6 +3,8 @@
 // Reihenfolge: Tools/setup_water.py (leere Assets, Bauteile) -> dieses Skript (Variablen, Funktionen) -> setup_water.py
 //   (Standardwerte, Speichern) -> Prüfungen Tools/check_water_volumes.py, Tools/check_water_all.sh.
 // Mehrfach ausführbar: Funktionen werden jedes Mal neu geschrieben.
+// Nur einzelne Abschnitte: Nummern anhängen, z. B. `node Tools/add_water.mjs 2 3 4 5 7` (Crafting Task 10 – Abschnitt 6 schreibt
+//   AC_AshTemperature, das gehört P6/Wetter). Ohne Nummern laufen alle.
 // DSL-Regeln wie in Tools/add_paket6.mjs (Kopf): Verzweigung ist letzte Anweisung ihres Blocks; Graphen mit Eltern-Aufruf
 //   nie per DSL neu schreiben (darum hat BP_AshWaterVolume kein eigenes Construction Script – Größe der WaterBox und
 //   Sichtbarkeit der Fläche setzen die Werkzeuge je Instanz); eigene Funktionen mit Rückgabe erst per (bind x (CallFunction|…)).
@@ -14,6 +16,10 @@ const WATERVOL_C = `${WATERVOL}_C`;
 const ACWATER = `${WATER}/AC_AshWater.AC_AshWater`;
 const ACWATER_C = `${ACWATER}_C`;
 const PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+const ONLY = process.argv.slice(2);
+const run = n => !ONLY.length || ONLY.includes(String(n));
+const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent.BP_ContainerComponent_C";
+const MGR_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent.BP_PlayerManagerComponent_C";
 
 async function rpc(body, session) {
   const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
@@ -99,29 +105,38 @@ async function ensureFn(bp, name, params) {
 // Eigene Fläche `WaterSurface` (Box, 60 cm dick wie die Kollision der ESRPG-Wasserfläche): Objekttyp Water (Luft/Platscher,
 // ESRPG CheckSwimming), WaterTrace = Block (Schritte), Visibility = Block (Blick-Strahl der ESRPG-Interaktion, Tutorial
 // „Drinking Zone“). Schwimmen macht das zugehörige Physics Volume <Label>_PV. WaterQuality hat im Slice keine Wirkung.
-{
+if (run(1)) {
   await ensureVars(WATERVOL, [
     ["WaterType", "name", { category: "Ash|Wasser" }], ["WaterQuality", "name", { category: "Ash|Wasser" }],
     ["bDrinkable", "bool", { category: "Ash|Wasser" }], ["WaterTemperatureOverride", "float", { category: "Ash|Wasser" }]]);
   await call("compile_blueprint", { blueprint: { refPath: WATERVOL }, warnings_as_errors: false });
 }
 
-// ---------- 2) AC_AshWater: Trinken und Krug füllen (Server) ----------
+// ---------- 2) AC_AshWater: Trinken und Behälter füllen (Server) ----------
 // Bauteil an BP_AshPlayerCharacter. Die Wasserfläche ruft Interact auf dem Server (ESRPG TryInteract_BPI läuft dort).
-// Kurz E = trinken (Durst +DrinkThirst, höchstens alle DrinkSeconds), E mindestens HoldToFill s halten = einen leeren Krug
-// füllen (Component_Jar -> Usable_WaterJar). Beides nur stehend oder watend. OnItemUsed gibt nach dem Trinken aus dem
-// Wasserkrug den leeren Krug zurück (Aufruf aus BP_AshPlayerCharacter.ItemUsed_Server: eigenes Inventar der Figur, damit
-// im Koop nicht der Host den Krug bekommt, Tutorial 1067957655924117525).
-{
+// Kurz E = trinken (Durst +DrinkThirst, höchstens alle DrinkSeconds), E mindestens HoldToFill s halten = alle getragenen
+// Wasserbehälter füllen (Crafting Task 10, Entscheidungen 06.10.): Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke
+// (ESRPG-Ladungen, MaxCharges in DT_Items; IDs in ContainerIDs). Leere ESRPG-Krüge (Component_Jar) werden dabei volle
+// Glasflaschen. Beides nur stehend oder watend. Ein Schluck = einmal benutzen (Sip aus ItemUsed_Server; leer bleibt der Behälter
+// im Inventar, Kennzeichen Consumable.Rechargeable wie bei ESRPG-Waffen mit Ladungen). Brunnen/Wasserspeicher: Knopf (Abschnitt 7).
+if (run(2)) {
   await ensureVars(ACWATER, [
     ["LastUseTime", "float"], ["PressTime", "float"],
     ["DrinkThirst", "float", { category: "Ash|Tuning" }], ["DrinkSeconds", "float", { category: "Ash|Tuning" }],
     ["FillSeconds", "float", { category: "Ash|Tuning" }], ["DrinkReach", "float", { category: "Ash|Tuning" }],
-    ["HoldToFill", "float", { category: "Ash|Tuning" }]]);
+    ["HoldToFill", "float", { category: "Ash|Tuning" }],
+    ["ContainerIDs", "name", { container: "ARRAY", category: "Ash|Tuning" }], ["FillStations", "name", { container: "ARRAY", category: "Ash|Tuning" }],
+    ["TempCount", "int"], ["TempMin", "int"], ["TempMax", "int"], ["TempJars", "int"]]);
   await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 120)));
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const V = n => `(Variables|Default|Get${n})`;
   const OWNER = "(Components|GetOwner)";
   const WATERPARAM = ["Water", { class: WATERVOL_C }];
+  const CONT = ["Cont", { class: CONT_C }];
+  const MGR = `(Utilities|Casting|CastToBP_PlayerManagerComponent :Object (Actor|GetComponentbyClass :self (Pawn|GetController :self p) :ComponentClass "${MGR_C}"))`;
+  const MSG = text => `(Class|BPPlayerManagerComponent|AddEventMessage(Client) :self mgr :Text (Utilities|Text|ToText(String) ${text}) :TextColor "(R=0.400000,G=0.800000,B=1.000000,A=1.000000)")`;
+  const LOG = text => `(Development|PrintString :InString ${text} :bPrintToScreen false :bPrintToLog true)`;
+  const ISCONT = id => `(>= (Utilities|Array|FindItem ${T("ContainerIDs")} ${id}) 0)`;
   // STR_Item (Zeile in DT_Items + Anzahl): Form, die TryAddItemsorDrop / Check- und RemoveRequiredItems erwarten
   const MAKE = (id, amount = "1") => `(Utilities|Struct|MakeSTRItem (ItemsLibrary|Utility|Transformations|ItemIDToHandle :ItemID ${id}) ${amount} -1 -1 -1)`;
 
@@ -164,42 +179,88 @@ async function ensureFn(bp, name, params) {
       ; Use_Drink aus DT_Animations_Player ist für das Jess-Skelett; für die MetaHuman-Figur gilt DT_AshAnimations_Player)
       (:CastFailed))))`);
 
-  await writeFn(ACWATER, "FillJar", [WATERPARAM], `(fn FillJar (Water)
-  ; genau einen leeren Krug füllen; passt der volle nicht ins Inventar, fällt er vor die Füße (ESRPG TryAddItemsorDrop)
+  await writeFn(ACWATER, "FillIn", [CONT], `(fn FillIn (Cont)
+  ; Server: jeden Wasserbehälter in Cont ganz füllen; TempCount zählt die, die vorher nicht voll waren
+  (for i (range 80)
+    (bind item (Container|Items|GetItem :self Cont :Slot i))
+    (bind c (ItemsLibrary|Property|GetItemCharges :Item item))
+    (bind mx (ItemsLibrary|Property|GetItemMaxCharges :Item item))
+    (if (and (ItemsLibrary|State|ItemIsValid item) (and ${ISCONT("(ItemsLibrary|Property|GetItemID item)")} (< c mx)))
+      (Container|Items|SetItem Cont i (ItemsLibrary|Utility|Calculations|SetItemCharges item mx))
+      (Variables|Default|SetTempCount (+ ${V("TempCount")} 1)))))`);
+
+  await writeFn(ACWATER, "ConvertJars", [["Inv", { class: CONT_C }]], `(fn ConvertJars (Inv)
+  ; Server: leere ESRPG-Krüge (Component_Jar) werden volle Glasflaschen (Usable_WaterJar, Stapel 1: je Krug ein Platz).
+  ; Anzahl erst merken – die Abfrage ist ein reiner Knoten und ergäbe nach dem Entfernen 0
+  (Variables|Default|SetTempJars (Utilities|Map|Find (Container|Items|GetItemList :self Inv) "Component_Jar"))
+  (if (> ${V("TempJars")} 0)
+    (Container|Items|RemoveRequiredItems :self Inv :RequiredItems (Utilities|Array|MakeArray ${MAKE('"Component_Jar"', V("TempJars"))}))
+    (Container|Items|TryAddItemsorDrop :self Inv :Items (Utilities|Array|MakeArray ${MAKE('"Usable_WaterJar"', V("TempJars"))}))
+    (Variables|Default|SetTempCount (+ ${V("TempCount")} ${V("TempJars")}))))`);
+
+  await writeFn(ACWATER, "FillAll", [["Count", "int", "out"]], `(fn FillAll ()
+  ; Server: alle Wasserbehälter in Inventar und Schnellleiste ganz füllen, leere Krüge umwandeln; Rückgabe = wie viele
+  (Variables|Default|SetTempCount 0)
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
+      (CallFunction|FillIn :Cont inv)
+      (bind hb (Utilities|Casting|CastToBP_ContainerComponent :Object (Class|BPCharacterPlayer|GetHotbarContainer :self ch))
+        (:then
+          (CallFunction|FillIn :Cont hb)
+          (CallFunction|ConvertJars :Inv inv)
+          (return ${V("TempCount")}))
+        (:CastFailed
+          (CallFunction|ConvertJars :Inv inv)
+          (return ${V("TempCount")}))))
+    (:CastFailed
+      (return 0))))`);
+
+  await writeFn(ACWATER, "FillNote", [["Count", "int"]], `(fn FillNote (Count)
+  ; Server: Meldung beim Spieler nach dem Füllen
+  ${LOG(`(Utilities|String|Append "ASH-FILL gefüllt: " (Utilities|String|ToString(Integer) Count))`)}
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (if (> Count 0)
+            ${MSG('"Behälter gefüllt."')}
+            (else
+              ${MSG('"Du hast keinen leeren Behälter dabei."')})))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
+  await writeFn(ACWATER, "Sip", [CONT, ["Slot", "int"], ["bSip", "bool", "out"]], `(fn Sip (Cont Slot)
+  ; Server, aus BP_AshPlayerCharacter.ItemUsed_Server nach dem Trinken: Wasserbehälter verliert einen Schluck und bleibt liegen
+  ; (eigener Abzug statt ESRPG ConsumeItem – dessen Verhalten bei Ladungen ist aus dem Graphen nicht sicher ablesbar)
+  (bind item (Container|Items|GetItem Cont Slot))
+  (bind c (ItemsLibrary|Property|GetItemCharges :Item item))
+  (if ${ISCONT("(ItemsLibrary|Property|GetItemID item)")}
+    (Container|Items|SetItem Cont Slot (ItemsLibrary|Utility|Calculations|SetItemCharges item (Math|Integer|Max(Integer) (- c 1) 0)))
+    (return true)
+    (else
+      (return false))))`);
+
+  await writeFn(ACWATER, "FillContainers", [WATERPARAM], `(fn FillContainers (Water)
+  ; E halten am Wasser: alle getragenen Behälter füllen (Entscheidung 06.10.)
   (bind ok (CallFunction|CanUseWater :Water Water))
   (if ok
-    (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
-      (:then
-        (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
-        (bind jar ${MAKE('"Component_Jar"')})
-        (bind have (Container|Items|CheckRequiredItems :self inv :RequiredItems (Utilities|Array|MakeArray jar)))
-        (if have
-          (Variables|Default|SetLastUseTime (Utilities|Time|GetGameTimeinSeconds))
-          (Container|Items|RemoveRequiredItems :self inv :RequiredItems (Utilities|Array|MakeArray jar))
-          (bind full ${MAKE('"Usable_WaterJar"')})
-          (Container|Items|TryAddItemsorDrop :self inv :Items (Utilities|Array|MakeArray full))))
-      (:CastFailed))))`);
+    (Variables|Default|SetLastUseTime (Utilities|Time|GetGameTimeinSeconds))
+    (bind n (CallFunction|FillAll))
+    (CallFunction|FillNote :Count n)))`);
 
   await writeFn(ACWATER, "Interact", [WATERPARAM, ["bRelease", "bool"]], `(fn Interact (Water bRelease)
-  ; Server, von der Wasserfläche: Drücken merkt die Zeit, Loslassen entscheidet kurz = trinken / lang = Krug füllen
+  ; Server, von der Wasserfläche: Drücken merkt die Zeit, Loslassen entscheidet kurz = trinken / lang = Behälter füllen
   (bind now (Utilities|Time|GetGameTimeinSeconds))
   (if bRelease
     (bind held (- now (Variables|Default|GetPressTime)))
     (if (and (>= held ${T("HoldToFill")}) (< held 10.0))
-      (CallFunction|FillJar :Water Water)
+      (CallFunction|FillContainers :Water Water)
       (else
         (CallFunction|Drink :Water Water)))
     (else
       (Variables|Default|SetPressTime now))))`);
 
-  await writeFn(ACWATER, "OnItemUsed", [["ItemID", "name"]], `(fn OnItemUsed (ItemID)
-  ; Server: nach dem Trinken aus dem Wasserkrug den leeren Krug ins Inventar der Figur
-  (if (== ItemID "Usable_WaterJar")
-    (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
-      (:then
-        (bind jar ${MAKE('"Component_Jar"')})
-        (Container|Items|TryAddItemsorDrop :self (Class|BPCharacterPlayer|GetInventoryContainer :self ch) :Items (Utilities|Array|MakeArray jar)))
-      (:CastFailed))))`);
   await writeFn(ACWATER, "DebugPrepareUse", [["ItemID", "name"], ["bFound", "bool", "out"]], `(fn DebugPrepareUse (ItemID)
   ; nur für Prüfungen (Server): ersten passenden Gegenstand im Inventar als „wird benutzt“ merken (Behälter + Platz), so wie
   ; ESRPG es vor ItemUsed_Server tut. Die Prüfung ruft danach ItemUsed_Server an der Figur.
@@ -215,12 +276,60 @@ async function ensureFn(bp, name, params) {
       (return false))
     (:CastFailed
       (return false))))`);
+  await writeFn(ACWATER, "ScanCharges", [CONT, ["ItemID", "name"]], `(fn ScanCharges (Cont ItemID)
+  ; nur für Prüfungen: Anzahl, kleinste und größte Schluckzahl eines Gegenstands in Cont (in TempCount/TempMin/TempMax)
+  (for i (range 80)
+    (bind item (Container|Items|GetItem :self Cont :Slot i))
+    (if (and (ItemsLibrary|State|ItemIsValid item) (== (ItemsLibrary|Property|GetItemID item) ItemID))
+      (bind c (ItemsLibrary|Property|GetItemCharges :Item item))
+      (Variables|Default|SetTempCount (+ ${V("TempCount")} (ItemsLibrary|Property|GetItemAmount item)))
+      (Variables|Default|SetTempMin (Math|Integer|Min(Integer) ${V("TempMin")} c))
+      (Variables|Default|SetTempMax (Math|Integer|Max(Integer) ${V("TempMax")} c)))))`);
+  await writeFn(ACWATER, "DebugChargesIn", [CONT, ["ItemID", "name"], ["Count", "int", "out"], ["MinCharges", "int", "out"], ["MaxCharges", "int", "out"]], `(fn DebugChargesIn (Cont ItemID)
+  ; nur für Prüfungen: (Anzahl, kleinste, größte Schluckzahl) eines Gegenstands in einem Behälter; ohne Treffer (0, 9999, -1)
+  (Variables|Default|SetTempCount 0)
+  (Variables|Default|SetTempMin 9999)
+  (Variables|Default|SetTempMax -1)
+  (CallFunction|ScanCharges :Cont Cont :ItemID ItemID)
+  (return ${V("TempCount")} ${V("TempMin")} ${V("TempMax")}))`);
+  await writeFn(ACWATER, "DebugCharges", [["ItemID", "name"], ["Count", "int", "out"], ["MinCharges", "int", "out"], ["MaxCharges", "int", "out"]], `(fn DebugCharges (ItemID)
+  ; nur für Prüfungen: wie DebugChargesIn über Inventar und Schnellleiste der Figur (läuft auch im Fenster des Mitspielers)
+  (Variables|Default|SetTempCount 0)
+  (Variables|Default|SetTempMin 9999)
+  (Variables|Default|SetTempMax -1)
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (CallFunction|ScanCharges :Cont (Class|BPCharacterPlayer|GetInventoryContainer :self ch) :ItemID ItemID)
+      (bind hb (Utilities|Casting|CastToBP_ContainerComponent :Object (Class|BPCharacterPlayer|GetHotbarContainer :self ch))
+        (:then
+          (CallFunction|ScanCharges :Cont hb :ItemID ItemID)
+          (return ${V("TempCount")} ${V("TempMin")} ${V("TempMax")}))
+        (:CastFailed
+          (return ${V("TempCount")} ${V("TempMin")} ${V("TempMax")}))))
+    (:CastFailed
+      (return 0 9999 -1))))`);
+  await writeFn(ACWATER, "DebugGiveCharged", [["ItemID", "name"], ["Charges", "int"], ["bHotbar", "bool"]], `(fn DebugGiveCharged (ItemID Charges bHotbar)
+  ; nur für Prüfungen (Server): einen Gegenstand mit Schluckzahl (-1 = voll) ins Inventar oder in die Schnellleiste
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (bind item (Utilities|Struct|MakeSTRItem (ItemsLibrary|Utility|Transformations|ItemIDToHandle :ItemID ItemID) 1 Charges -1 -1))
+      (if bHotbar
+        (bind hb (Utilities|Casting|CastToBP_ContainerComponent :Object (Class|BPCharacterPlayer|GetHotbarContainer :self ch))
+          (:then
+            (Container|Items|TryAddItemsorDrop :self hb :Items (Utilities|Array|MakeArray item)))
+          (:CastFailed))
+        (else
+          (Container|Items|TryAddItemsorDrop :self (Class|BPCharacterPlayer|GetInventoryContainer :self ch) :Items (Utilities|Array|MakeArray item)))))
+    (:CastFailed)))`);
+  await writeFn(ACWATER, "DebugGiveChargedTo", [CONT, ["ItemID", "name"], ["Charges", "int"]], `(fn DebugGiveChargedTo (Cont ItemID Charges)
+  ; nur für Prüfungen (Server): einen Gegenstand mit Schluckzahl in einen beliebigen Behälter (z. B. Werkbank)
+  (Container|Items|TryAddItemsorDrop :self Cont :Items (Utilities|Array|MakeArray (Utilities|Struct|MakeSTRItem (ItemsLibrary|Utility|Transformations|ItemIDToHandle :ItemID ItemID) 1 Charges -1 -1))))`);
   // noch nicht streng kompilieren: ServerTick ruft GetDryRate, das erst Abschnitt 5 anlegt (strenger Lauf dort am Ende)
   await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 160)));
 }
 
 // ---------- 3) BP_AshWaterVolume: Kollision der Fläche + Interaktion ----------
-{
+if (run(3)) {
   const graph = { refPath: `${WATERVOL}:EventGraph` };
   for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
@@ -245,7 +354,7 @@ async function ensureFn(bp, name, params) {
     (:"Is Not Valid")))` });
   if (!(await graphNames(WATERVOL)).includes("GetInteractionText_BPI")) await call("add_function_graph", { blueprint: { refPath: WATERVOL }, graph_name: "GetInteractionText_BPI" });
   await call("write_graph_dsl", { graph: { refPath: `${WATERVOL}:GetInteractionText_BPI` }, code: `(fn GetInteractionText_BPI (PlayerController)
-  (return (Utilities|Text|ToText(String) "Trinken (halten: Krug füllen)")))` });
+  (return (Utilities|Text|ToText(String) "Trinken (halten: Behälter füllen)")))` });
   if (!(await graphNames(WATERVOL)).includes("CheckCanInteract_BPI")) await call("add_function_graph", { blueprint: { refPath: WATERVOL }, graph_name: "CheckCanInteract_BPI" });
   await call("write_graph_dsl", { graph: { refPath: `${WATERVOL}:CheckCanInteract_BPI` }, code: `(fn CheckCanInteract_BPI (PlayerController)
   ; kein Hinweis und kein Trinken beim Schwimmen (läuft auch beim Spieler selbst, für die Anzeige)
@@ -256,12 +365,13 @@ async function ensureFn(bp, name, params) {
       (return false))))` });
   await compile(WATERVOL);
 }
-// ---------- 4) BP_AshPlayerCharacter: leerer Krug zurück ----------
+// ---------- 4) BP_AshPlayerCharacter: Benutzen (Baupläne, Behälter mit Schlucken) ----------
 // Überschreibt ESRPG BP_Character_Player.ItemUsed_Server (Server; läuft, wenn ein Gegenstand benutzt wurde). Inhalt wie das
 // Original (04.10.2026 abgelesen: Fähigkeit des Gegenstands auslösen, Verbrauchbares verbrauchen), dazu vor dem Verbrauch
-// AC_AshWater.OnItemUsed(ID) und AC_AshProfessions.OnPlanUsed(ID) (Bauplan lernen; bekannt -> nicht verbrauchen, Crafting 06.10.).
-// Eintrag in docs/esrpg-changes.md. Ändert ESRPG die Funktion, hier nachziehen.
-{
+// AC_AshProfessions.OnPlanUsed(ID) (Bauplan lernen; bekannt -> nicht verbrauchen, Crafting 06.10.) und eine Sperre für leere
+// Behälter (Schlucke 0, wie ESRPG TryUseItem mit ItemHasCharges). Seit Crafting Task 10 kommt kein leerer Krug mehr zurück:
+// Wasserbehälter verlieren einen Schluck (AC_AshWater.Sip) und werden nicht verbraucht. Eintrag in docs/esrpg-changes.md. Ändert ESRPG die Funktion, hier nachziehen.
+if (run(4)) {
   if (!(await graphNames(PLAYER)).includes("ItemUsed_Server")) await call("add_function_graph", { blueprint: { refPath: PLAYER }, graph_name: "ItemUsed_Server" });
   const graph = { refPath: `${PLAYER}:ItemUsed_Server` };
   for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
@@ -269,19 +379,27 @@ async function ensureFn(bp, name, params) {
   (bind cont (Variables|State|Interactions|GetInteractionItemContainer))
   (bind slot (Variables|State|Interactions|GetInteractionItemSlot))
   (bind item (Container|Items|GetItem cont slot))
-  (bind ok (Abilities|TrytoUseAbility (Variables|Default|GetAbilitySystemComponent) (ItemsLibrary|Property|GetItemAbilityHandle item) (ItemsLibrary|Property|GetItemUseAbility item)))
-  (if ok
-    (Class|ACAshWater|OnItemUsed :self (Variables|Default|GetAshWater) :ItemID (ItemsLibrary|Property|GetItemID item))
-    (bind keep (Class|ACAshProfessions|OnPlanUsed :self (Variables|Default|GetAshProfessions) :ItemID (ItemsLibrary|Property|GetItemID item)))
-    (if (and (ItemsLibrary|State|ItemIsConsumable item) (not keep))
-      (Interfaces|BPIPlayer|ItemsAndResources|TrytoConsumeItemBPI(Message) (Pawn|GetController) cont slot)
-      (return true)
-      (else
-        (return true)))
+  (if (and (> (ItemsLibrary|Property|GetItemMaxCharges :Item item) 0) (<= (ItemsLibrary|Property|GetItemCharges :Item item) 0))
+    (return false)
     (else
-      (return false))))` });
+      (bind ok (Abilities|TrytoUseAbility (Variables|Default|GetAbilitySystemComponent) (ItemsLibrary|Property|GetItemAbilityHandle item) (ItemsLibrary|Property|GetItemUseAbility item)))
+      (if ok
+        (bind keep (Class|ACAshProfessions|OnPlanUsed :self (Variables|Default|GetAshProfessions) :ItemID (ItemsLibrary|Property|GetItemID item)))
+        (bind sip (Class|ACAshWater|Sip :self (Variables|Default|GetAshWater) :Cont cont :Slot slot))
+        (if (and (ItemsLibrary|State|ItemIsConsumable item) (not (or keep sip)))
+          (Interfaces|BPIPlayer|ItemsAndResources|TrytoConsumeItemBPI(Message) (Pawn|GetController) cont slot)
+          (return true)
+          (else
+            (return true)))
+        (else
+          (return false))))))` });
   await compile(PLAYER);
   console.log("ASH-WATER ItemUsed_Server:", await call("read_graph_dsl", { graph }));
+  // seit Task 10 ungenutzt (erst entfernen, wenn ItemUsed_Server und Interact sie nicht mehr aufrufen)
+  for (const g of ["OnItemUsed", "FillJar"]) if ((await graphNames(ACWATER)).includes(g)) {
+    await call("remove_function_graph", { blueprint: { refPath: ACWATER }, graph_name: g });
+    console.log(`ASH-WATER AC_AshWater.${g} entfernt`);
+  }
 }
 
 // ---------- 5) AC_AshWater: Nässe, Wasser erkennen, Einfluss auf die Temperatur ----------
@@ -289,7 +407,7 @@ async function ensureFn(bp, name, params) {
 // Wasserfläche wie ESRPG CheckSwimming) -> +WadeWetnessPerSecond bis WadeWetnessMax; sonst trocknet sie (100 % in
 // DrySeconds, in der Wärme eines Feuers in DrySecondsAtFire). Wetness und bInWater replizieren (Anzeige beim Mitspieler).
 // Regen ändert die Nässe hier noch nicht (kommt mit Wetter Schritt 4 an denselben Wert).
-{
+if (run(5)) {
   await ensureVars(ACWATER, [
     ["Wetness", "float", { rep: "Replicated" }], ["bInWater", "bool", { rep: "Replicated" }],
     ["CurrentWater", { class: WATERVOL_C }], ["WaterDepth", "float"],
@@ -305,7 +423,9 @@ async function ensureFn(bp, name, params) {
     ["bWasSwimmingLocal", "bool"], ["bEnterWater", "bool"], ["EntryMaxSinkSpeed", "float", { category: "Ash|Tuning" }],
     ["bCameraUnderwater", "bool"],
     ["UnderwaterDistort", "float", { category: "Ash|Tuning" }], ["UnderwaterBlur", "float", { category: "Ash|Tuning" }],
-    ["UnderwaterMaxDark", "float", { category: "Ash|Tuning" }], ["UnderwaterSurfaceMargin", "float", { category: "Ash|Tuning" }]]);
+    ["UnderwaterMaxDark", "float", { category: "Ash|Tuning" }], ["UnderwaterSurfaceMargin", "float", { category: "Ash|Tuning" }],
+    ["LeakIDs", "name", { container: "ARRAY", category: "Ash|Tuning" }], ["LeakSeconds", "float", { category: "Ash|Tuning" }],
+    ["LeakOffset", "float"], ["LastLeakPeriod", "int"]]);
   // Wasserfläche: Unterwasser-Aussehen je Instanz (Vorgaben je Wassertyp: Tools/water_presets.py)
   await ensureVars(WATERVOL, [
     ["UnderwaterTint", { refPath: "/Script/CoreUObject.LinearColor" }, { category: "Ash|Wasser" }],
@@ -380,8 +500,73 @@ async function ensureFn(bp, name, params) {
           (Class|BPCharacterPlayer|SetOxygenRegeneration :self ch :OxygenRegeneration ${V("SavedOxygenRegeneration")}))))
     (:CastFailed)))`);
 
+  // ----- Leck-Uhr der Trinkschläuche (Crafting Task 10, Entscheidung S7even 06.10.: gemeinsamer Takt) -----
+  // Alle LeakSeconds (40 min) verliert jeder Trinkschlauch (LeakIDs) überall einen Schluck: Inventar, Schnellleiste, Truhen,
+  // Stationen, Brunnen, schlafende Figuren – alle BP_ContainerComponent aller Actors. Am Boden liegende Schläuche (BP_Item) nicht.
+  // Es zählt nur die Figur des ersten Spielers auf dem Server (Host), damit kein Schluck doppelt abgeht. Uhr = Spielzeit +
+  // LeakOffset; Abschnitt = ganze LeakSeconds. Ein frisch gefüllter Schlauch hält so 80–120 statt genau 120 Minuten.
+  const MGR = `(Utilities|Casting|CastToBP_PlayerManagerComponent :Object (Actor|GetComponentbyClass :self (Pawn|GetController :self p) :ComponentClass "${MGR_C}"))`;
+  const MSG = text => `(Class|BPPlayerManagerComponent|AddEventMessage(Client) :self mgr :Text (Utilities|Text|ToText(String) ${text}) :TextColor "(R=0.400000,G=0.800000,B=1.000000,A=1.000000)")`;
+  const LOG = text => `(Development|PrintString :InString ${text} :bPrintToScreen false :bPrintToLog true)`;
+  const CONT = ["Cont", { class: CONT_C }];
+  await writeFn(ACWATER, "LeakIn", [CONT, ["Sips", "int"]], `(fn LeakIn (Cont Sips)
+  ; Server: jeder Trinkschlauch in Cont verliert Sips Schlucke, nicht unter 0
+  (for i (range 80)
+    (bind item (Container|Items|GetItem :self Cont :Slot i))
+    (bind c (ItemsLibrary|Property|GetItemCharges :Item item))
+    (if (and (ItemsLibrary|State|ItemIsValid item) (and (>= (Utilities|Array|FindItem ${T("LeakIDs")} (ItemsLibrary|Property|GetItemID item)) 0) (> c 0)))
+      (Container|Items|SetItem Cont i (ItemsLibrary|Utility|Calculations|SetItemCharges item (- c (Math|Integer|Min(Integer) c Sips)))))))`);
+  await writeFn(ACWATER, "LeakSweep", [["Sips", "int"]], `(fn LeakSweep (Sips)
+  ; Server: alle Behälter aller Actors (läuft nur alle LeakSeconds, darum darf die Suche über alle Actors gehen)
+  ${LOG(`(Utilities|String|Append "ASH-LEAK Trinkschläuche verlieren Schlucke: " (Utilities|String|ToString(Integer) Sips))`)}
+  (for a (Actor|GetAllActorsOfClass :ActorClass "/Script/Engine.Actor")
+    (for c (Actor|GetComponentsByClass :self a :ComponentClass "${CONT_C}")
+      (bind cont (Utilities|Casting|CastToBP_ContainerComponent :Object c)
+        (:then
+          (CallFunction|LeakIn :Cont cont :Sips Sips))
+        (:CastFailed)))))`);
+  await writeFn(ACWATER, "LeakTick", [], `(fn LeakTick ()
+  ; Server, je Sekunde (aus ServerTick): nur die Figur des ersten Spielers zählt die gemeinsame Uhr
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (if (== (Pawn|GetController :self p) (Game|GetPlayerController :PlayerIndex 0))
+        (bind period (Math|Float|Floor (/ (+ (Utilities|Time|GetGameTimeinSeconds) ${V("LeakOffset")}) (Math|Float|Max(Float) ${T("LeakSeconds")} 1.0))))
+        (if (and (>= ${V("LastLeakPeriod")} 0) (> period ${V("LastLeakPeriod")}))
+          (CallFunction|LeakSweep :Sips (- period ${V("LastLeakPeriod")}))
+          (Variables|Default|SetLastLeakPeriod period)
+          (else
+            (Variables|Default|SetLastLeakPeriod period)))))
+    (:CastFailed)))`);
+  await writeFn(ACWATER, "DebugSetLeakClock", [["Seconds", "float"]], `(fn DebugSetLeakClock (Seconds)
+  ; nur für Prüfungen (Server, am Bauteil des Hosts): die Leck-Uhr steht ab jetzt auf Seconds
+  (Variables|Default|SetLeakOffset (- Seconds (Utilities|Time|GetGameTimeinSeconds))))`);
+
+  // ----- Brunnen und Wasserspeicher: Knopf „Behälter füllen“ (Abschnitt 7, Entscheidung S7even 06.10.) -----
+  await writeFn(ACWATER, "FillAtStation", [], `(fn FillAtStation ()
+  ; Server: ist ein Stationsfenster offen, dessen Rezeptliste in FillStations steht (Brunnen, Wasserspeicher), alle getragenen
+  ; Behälter füllen
+  ${LOG('"ASH-FILL Server: Füllen an der Station angefragt"')}
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (bind cc (Class|BPPlayerManagerComponent|GetCurrentCraftingComponent :self mgr))
+          (Utilities|IsValid cc
+            (:"Is Valid"
+              (bind (lt lrow) (Utilities|Struct|BreakDataTableRowHandle (Class|BPCraftingComponent|GetCraftingListHandle :self cc)))
+              (if (>= (Utilities|Array|FindItem ${T("FillStations")} lrow) 0)
+                (bind n (CallFunction|FillAll))
+                (CallFunction|FillNote :Count n)
+                (else
+                  ${MSG('"Behälter füllen geht nur am Brunnen oder am Wasserspeicher."')})))
+            (:"Is Not Valid"
+              ${MSG('"Öffne einen Brunnen oder Wasserspeicher (E) und klicke dort auf „Behälter füllen“."')})))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
   await writeFn(ACWATER, "ServerTick", [], `(fn ServerTick ()
   ; einmal je Sekunde auf dem Server (Timer aus BeginPlay)
+  (CallFunction|LeakTick)
   (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
     (:then
       ; tote Figur: Nässe weg, Schwimm-Zustand (Erholung, Luft) zurücksetzen
@@ -523,23 +708,104 @@ async function ensureFn(bp, name, params) {
     (:CastFailed)))`);
 
   {
+    // Ereignis-Graph nur beim ersten Mal schreiben (wie AC_AshProfessions): das Server-Kennzeichen von ServerFill setzt
+    // Tools/ash_rpc.mjs über die Editor-Oberfläche und ginge beim Neuschreiben verloren. Muss sich BeginPlay/Tick ändern:
+    // Graph im Editor leeren, dieses Skript laufen lassen, dann node Tools/ash_rpc.mjs /Game/Ash/Systems/Water/AC_AshWater ServerFill
     const graph = { refPath: `${ACWATER}:EventGraph` };
-    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
-    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+    if (!(await call("find_nodes", { graph, title: "ServerFill" })).length) {
+      for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+      await call("add_event", { blueprint: { refPath: ACWATER }, event_name: "ServerFill", position: { x: 0, y: 600 } });
+      await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (if (Networking|HasAuthority :self ${OWNER})
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 1.0 :bLooping true)))
 
 (event EventTick (DeltaSeconds)
   (CallFunction|EntryBrake)
-  (CallFunction|ClientLook))` });
+  (CallFunction|ClientLook))
+
+(event Custom|ServerFill
+  (CallFunction|FillAtStation))` });
+      // der Schreiber legt den Tick auf dieselbe Höhe wie ServerFill – sonst verdeckt er ihn (ash_rpc.mjs klickt den Titel an)
+      for (const [title, x] of [["ServerFill", 1000], ["FillAtStation", 1280]])
+        for (const n of await call("find_nodes", { graph, title })) await call("set_node_position", { node: n, pos: { x, y: 600 } });
+      console.log("ASH-WATER Ereignis-Graph AC_AshWater neu – jetzt: node Tools/ash_rpc.mjs /Game/Ash/Systems/Water/AC_AshWater ServerFill");
+    }
   }
+  await writeFn(ACWATER, "RequestFill", [], `(fn RequestFill ()
+  ; beim Spieler (Knopf „Behälter füllen“ im Fenster von Brunnen/Wasserspeicher): Server-Befehl ServerFill
+  ${LOG('"ASH-FILL Anfrage an den Server"')}
+  (CallFunction|ServerFill))`);
   await compile(ACWATER);
+}
+
+// ---------- 7) Brunnen und Wasserspeicher: Knopf „Behälter füllen“ im Fenster ----------
+// Fenster-Bauteile /Game/Ash/UI/WBP_AshWellContainer (Kopie ESRPG UI_LootContainer) und /Game/Ash/UI/WBP_AshWaterStorageContainer
+// (Kopie ESRPG UI_Container_WaterStorage) legt Tools/setup_water.py an und trägt sie bei BP_Well und BP_Building_WaterStorage als
+// ContainerWidgetClass ein (Entscheidung S7even 06.10.: Knopf statt E halten; Muster: Werkbank-Knopf „Reparieren“,
+// Tools/add_crafting.mjs Abschnitt 6). Hier: Knopf neben „Take all“, Titel, Klick-Logik. Bei offenem ESRPG-Fenster erreichen
+// Tasten die Figur nicht – deshalb ein Knopf.
+if (run(7)) {
+  const UMG = "UMGToolSet.UMGToolSet", OT = "editor_toolset.toolsets.object.ObjectTools";
+  const BUTTON_C = "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_Button.UI_Button_C";
+  const LOG = text => `(Development|PrintString :InString ${text} :bPrintToScreen false :bPrintToLog true)`;
+  for (const [W, takeBox, title] of [["/Game/Ash/UI/WBP_AshWellContainer.WBP_AshWellContainer", "SizeBox_2", "BRUNNEN"],
+                                      ["/Game/Ash/UI/WBP_AshWaterStorageContainer.WBP_AshWaterStorageContainer", "SizeBox_1", "Wasserspeicher"]]) {
+    const wb = { refPath: W };
+    const wref = n => ({ refPath: `${W}:WidgetTree.${n}` });
+    const setp = (n, v) => call("set_properties", { instance: wref(n), values: JSON.stringify(v) }, OT);
+    const names = (await call("GetWidgetDescription", { widgetBlueprint: wb, maxDepth: 12 }, UMG)).widgets.map(w => w.widgetName);
+    if (!names.includes("BtnFill")) {
+      if (!names.includes("ButtonRow")) {
+        const row = (await call("WrapWidgets", { widgetBlueprint: wb, widgets: [wref(takeBox)], wrapperClass: { refPath: "/Script/UMG.HorizontalBox" } }, UMG))[0];
+        await call("RenameWidget", { widgetBlueprint: wb, widget: row.widget, newDisplayName: "ButtonRow" }, UMG);
+      }
+      await call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: "/Script/UMG.SizeBox" }, widgetDisplayName: "SizeBox_Fill", parentWidget: wref("ButtonRow"), childIndex: 0 }, UMG);
+      await call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: BUTTON_C }, widgetDisplayName: "BtnFill", parentWidget: wref("SizeBox_Fill") }, UMG);
+      console.log(`ASH-WATER Knopf BtnFill in ${short(W)} angelegt`);
+    }
+    // Aussehen wie „Take all“ (Schrift 24, Breite 200), Abstand 20 dazwischen, deutscher Titel
+    const font = JSON.parse(await call("get_properties", { instance: wref("BtnTakeAll"), properties: ["textFont"] }, OT)).textFont;
+    await setp("BtnFill", { text: "Behälter füllen", textFont: font,
+      toolTipText: "Alle Wasserbehälter in Inventar und Schnellleiste ganz füllen (Trinkschlauch, Tonkrug, Glasflasche; leere Krüge werden Glasflaschen)" });
+    await setp("SizeBox_Fill", { widthOverride: 200, bOverride_WidthOverride: true });
+    const slots = (await call("GetWidgetDescription", { widgetBlueprint: wb, startWidget: wref("ButtonRow"), maxDepth: 1 }, UMG)).widgets.filter(w => w.widgetName !== "ButtonRow");
+    for (const sl of slots)
+      await call("set_properties", { instance: sl.slot, values: JSON.stringify({ padding: { left: 0, top: 0, right: sl.widgetName === "SizeBox_Fill" ? 20 : 0, bottom: 0 }, horizontalAlignment: "HAlign_Center", verticalAlignment: "VAlign_Center" }) }, OT);
+    await setp("TextBlock_0", { text: title });
+    await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
+
+    await writeFn(W, "AshFillClicked", [], `(fn AshFillClicked ()
+  ; Knopf „Behälter füllen“ (läuft beim Spieler): Anfrage über AC_AshWater an den Server (ServerFill -> FillAtStation)
+  ${LOG('"ASH-FILL Knopf Behälter füllen geklickt"')}
+  (bind w (Utilities|Casting|CastToAC_AshWater :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass "${ACWATER_C}"))
+    (:then
+      (Class|ACAshWater|RequestFill :self w))
+    (:CastFailed
+      ${LOG('"ASH-FILL Knopf: keine AC_AshWater an der eigenen Figur"')})))`);
+    await writeFn(W, "DebugQueueFillClick", [], `(fn DebugQueueFillClick ()
+  ; nur für die Prüfungen: Klick über einen Zeitgeber auslösen (Server-Befehle aus Python kommen sonst nicht an)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshFillClicked" :Time 0.05 :bLooping false))`);
+    const eg = { refPath: `${W}:EventGraph` };
+    if (!(await call("find_nodes", { graph: eg, title: "AshFillClicked" })).length) {
+      const ev = await call("BindToEventProperty", { widgetBlueprint: wb, eventName: "OnClicked", propertyName: "BtnFill", propertyClass: { refPath: BUTTON_C } }, UMG);
+      const evNode = (await call("find_nodes", { graph: eg, title: "BtnFill" }))[0] ?? ev;
+      const fn = await call("create_node", { graph: eg, type_id: "CallFunction|AshFillClicked", pos: { x: 500, y: 300 } });
+      const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+      const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+      const idx = (pins, name) => { const i = pins.findIndex(q => q.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(q => q.name)}`); return i; };
+      const ei = await info(evNode), fi = await info(fn);
+      await call("connect_pins", { output_pin: pin(evNode, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+      console.log(`ASH-WATER OnClicked(BtnFill) -> AshFillClicked in ${short(W)} verdrahtet`);
+    }
+    await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
+    console.log(await call("read_graph_dsl", { graph: eg }));
+  }
 }
 
 // ---------- 6) AC_AshTemperature: Wasser und Nässe einrechnen ----------
 // Schreibt StepTemperature und GetFatigueText aus Tools/add_paket6.mjs neu (sonst gleich) und legt GetWaterInfo/GetWetText an.
 // ACHTUNG: Tools/add_paket6.mjs schreibt beide Funktionen ohne Wasser – nach einem erneuten Lauf dieses Skript wieder ausführen.
-{
+if (run(6)) {
   const SURVIVAL = "/Game/Ash/Systems/Survival";
   const TEMP = `${SURVIVAL}/AC_AshTemperature.AC_AshTemperature`;
   const FATIGUE_C = `${SURVIVAL}/AC_AshFatigue.AC_AshFatigue_C`;
