@@ -10,6 +10,8 @@ Teile:
 #   station_xp – Task 6: der Mitspieler startet an der Werkbank 2 Truhen, schließt das Fenster und läuft weg -> nach Fertigstellung
 #           hat er +10 Holz, der Host nichts
 #   figur  – Task 6: Herstellen an der Figur über den echten Fenster-Weg (ESRPG StartCrafting_Server) zählt genau einmal (+5)
+#   auto   – Task 6: Auftrag ohne StartCrafting_Server (wie Autocrafting bei Ofen/Lagerfeuer) gehört dem, der das Fenster zuletzt
+#           offen hatte (Mitspieler) -> +5 Holz für eine Truhe
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 """
@@ -344,7 +346,34 @@ def figur_check():
         err(f"Figur: +{x - st['m']['fx0']:.0f}, erwartet +5")
 
 
+def auto_open():
+    host, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    give(pawn, "Component_Wood", 15)
+    st["m"]["ax0"] = (prof(pawn).call_method("GetXP", ("Holz",)), prof(host.get_controlled_pawn()).call_method("GetXP", ("Holz",)))
+    prof(pawn).call_method("DebugSetStation", (crafting_comp(bench(0)),))
+
+
+def auto_start():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    prof(pawn).call_method("DebugAutoStart", (crafting_comp(bench(0)), "Character_Chest"))
+    prof(pawn).call_method("DebugSetStation", (None,))
+    print(f"{TAG} Autostart: Warteschlange {len(crafting_comp(bench(0)).call_method('GetBlueprintsQueue'))}")
+
+
+def auto_check():
+    host, mate = controllers_server()
+    m0, h0 = st["m"]["ax0"]
+    m1 = prof(mate.get_controlled_pawn()).call_method("GetXP", ("Holz",))
+    h1 = prof(host.get_controlled_pawn()).call_method("GetXP", ("Holz",))
+    print(f"{TAG} Autocrafting: Holz Mitspieler {m0:.0f} -> {m1:.0f} (erwartet +5), Host {h0:.0f} -> {h1:.0f}")
+    if abs((m1 - m0) - 5.0) > 0.01 or h1 != h0:
+        err(f"Autocrafting: Mitspieler +{m1 - m0:.0f}, Host +{h1 - h0:.0f}, erwartet +5 / +0")
+
+
 PARTS = {
+    "auto": [(12.0, auto_open), (13.5, auto_start), (24.0, auto_check), (25.0, None)],
     "figur": [(12.0, figur_start), (22.0, figur_check), (23.0, None)],
     "station_xp": [(12.0, station_xp_start), (13.0, station_away), (30.0, station_check(10, "2 Truhen an der Werkbank")), (31.0, None)],
     "abbrechen": [(12.0, abbrechen_start), (13.0, station_away), (30.0, station_check(10, "3 Truhen, eine abgebrochen")), (31.0, None)],

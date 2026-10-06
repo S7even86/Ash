@@ -265,7 +265,8 @@ const PROF_C = `${PROF}_C`;
 {
   await ensureVars(TRACKER, [
     ["Craft", { class: CRAFT_C }], ["Owners", { class: "/Script/Engine.Controller" }, { container: "ARRAY" }],
-    ["LastLen", "int"], ["LastFront", "int"], ["LastRecipe", "name"], ["NoOwner", { class: "/Script/Engine.Controller" }]]);
+    ["LastLen", "int"], ["LastFront", "int"], ["LastRecipe", "name"], ["NoOwner", { class: "/Script/Engine.Controller" }],
+    ["LastActive", { class: "/Script/Engine.Controller" }]]);
   await call("compile_blueprint", { blueprint: { refPath: TRACKER }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
   const V = n => `(Variables|Default|Get${n})`;
   const Q = `(Crafting|GetBlueprintsQueue :self ${V("Craft")})`;
@@ -305,7 +306,8 @@ const PROF_C = `${PROF}_C`;
     (:"Is Not Valid")))`);
 
   await writeFn(TRACKER, "Poll", [], `(fn Poll ()
-  ; alle 0,1 s: vorderste Zeile fertig geworden? Neue Zeilen ohne Starter (Autocrafting) bekommen einen leeren Eintrag.
+  ; alle 0,1 s: vorderste Zeile fertig geworden? Neue Zeilen ohne Starter (Autocrafting: Ofen, Lagerfeuer) gehören dem Spieler,
+  ; der die Station zuletzt offen hatte (LastActive, gemeldet von AC_AshProfessions.WatchStation)
   (bind len (Utilities|Array|Length ${Q}))
   (bind (a r) (CallFunction|Front))
   (if (< len ${V("LastLen")})
@@ -316,8 +318,11 @@ const PROF_C = `${PROF}_C`;
       (if (> (Utilities|Array|Length ${V("Owners")}) 0)
         (CallFunction|Credit :Owner (Utilities|Array|Get(acopy) ${V("Owners")} 0) :Recipe r :Units (- ${V("LastFront")} a)))))
   (while (< (Utilities|Array|Length ${V("Owners")}) len)
-    (Utilities|Array|Add ${V("Owners")} ${V("NoOwner")}))
+    (Utilities|Array|Add ${V("Owners")} ${V("LastActive")}))
   (CallFunction|Remember))`);
+
+  await writeFn(TRACKER, "RememberOpener", [["Ctrl", { class: "/Script/Engine.Controller" }]], `(fn RememberOpener (Ctrl)
+  (Variables|Default|SetLastActive Ctrl))`);
 
   await writeFn(TRACKER, "Started", [["Owner", { class: "/Script/Engine.Controller" }], ["LenBefore", "int"]], `(fn Started (Owner LenBefore)
   ; direkt nach ESRPG StartCrafting: ist eine Zeile dazugekommen, gehört sie Owner
@@ -391,6 +396,38 @@ const PROF_C = `${PROF}_C`;
             :Blueprint (ItemsLibrary|Utility|Other|GetBlueprintFromHandle :BlueprintHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${RECIPES}" :RowName RecipeName))
             :Amount Amount))
         (:CastFailed)))
+    (:CastFailed)))`);
+  await writeFn(PROF, "WatchStation", [], `(fn WatchStation ()
+  ; Server, alle 0,5 s: hat dieser Spieler ein Stationsfenster offen, merkt sich die Station ihn (für Autocrafting)
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (bind cc (Class|BPPlayerManagerComponent|GetCurrentCraftingComponent :self mgr))
+          (bind n (CallFunction|PreStation :Craft cc))
+          (if (>= n 0)
+            (bind tr ${TR("cc")}
+              (:then
+                (Class|ACAshCraftTracker|RememberOpener :self tr :Ctrl (Pawn|GetController :self p)))
+              (:CastFailed))))
+        (:CastFailed)))
+    (:CastFailed)))`);
+  {
+    const graph = { refPath: `${PROF}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "WatchStation" :Time 0.5 :bLooping true)))` });
+  }
+  await writeFn(PROF, "DebugAutoStart", [["Craft", { class: CRAFT_C }], ["RecipeName", "name"]], `(fn DebugAutoStart (Craft RecipeName)
+  ; nur für die Prüfungen (Server): Auftrag an der Station so starten wie das ESRPG-Autocrafting (ohne StartCrafting_Server),
+  ; Zutaten aus dem Inventar dieser Figur
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (Crafting|StartCrafting :self Craft
+        :Blueprint (ItemsLibrary|Utility|Other|GetBlueprintFromHandle :BlueprintHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${RECIPES}" :RowName RecipeName))
+        :Amount 1
+        :SubContainer (Class|BPCharacterPlayer|GetInventoryContainer :self ch)))
     (:CastFailed)))`);
   await writeFn(PROF, "DebugSetStation", [["Craft", { class: CRAFT_C }]], `(fn DebugSetStation (Craft)
   ; nur für die Prüfungen (Server): Stationsfenster „öffnen“ (Craft) bzw. „schließen“ (leer)
