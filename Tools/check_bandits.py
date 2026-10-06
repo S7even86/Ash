@@ -694,14 +694,21 @@ FEET = ("ball_l", "ball_r")
 ANKLES = ("foot_l", "foot_r")
 
 
-def ft_start():
-    # Spieler 18 m vor Bandit A, Bandit läuft ca. 3 s heran
+def ft_start(label="Kampf_Bandit_A", dist=1800.0):
+    # Spieler 18 m vor dem Banditen, Bandit läuft ca. 3 s heran (Bogenschütze: 25 m, er kommt bis RangeDistance 20 m heran)
+    def f():
+        ft_begin(label, dist)
+    return f
+
+
+def ft_begin(label, dist):
     calm_all()
-    hst, b = host(), bandit()
+    st["ft_label"] = label
+    hst, b = host(), bandit(0, label)
     # freie Strecke mitten auf dem Testboden (Navigationsnetz; vom Platz des Banditen aus lag das Ziel außerhalb)
     b.set_actor_location(unreal.Vector(500.0, 1000.0, 100.0), False, False)
     b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0), False)
-    hst.set_actor_location(unreal.Vector(2300.0, 1000.0, 100.0), False, False)
+    hst.set_actor_location(unreal.Vector(500.0 + dist, 1000.0, 100.0), False, False)
     b.spawn_default_controller()
     hit(b, hst)
     st["ft"] = []
@@ -710,7 +717,7 @@ def ft_start():
 def ft_watch():
     if "ft" not in st or st.get("ft_done"):
         return
-    b = bandit()
+    b = bandit(0, st.get("ft_label", "Kampf_Bandit_A"))
     fp = [m for m in b.get_components_by_class(unreal.SkeletalMeshComponent) if m.component_has_tag("AshBanditMesh")][0]
     jess = b.get_editor_property("Mesh")
     ground = b.get_actor_location().z - b.get_editor_property("CapsuleComponent").get_scaled_capsule_half_height()
@@ -863,7 +870,9 @@ PARTS = {
     "rollen_chef": [(0.0, dmg_start("Kampf_Bandit_Chef", unreal.Vector(1000.0, 1000.0, 100.0))),
                     (6.0, dmg_check("Kampf_Bandit_Chef", 20.0, 30.0, 180.0))],
     "ausholen": [(0.0, at_start), (10.0, at_check)],
-    "fuesse": [(0.0, ft_start), (4.0, ft_check)],
+    "fuesse": [(0.0, ft_start()), (4.0, ft_check)],
+    "fuesse_chef": [(0.0, ft_start("Kampf_Bandit_Chef")), (4.0, ft_check)],
+    "fuesse_bogen": [(0.0, ft_start("Kampf_Bandit_Bogen", 2600.0)), (5.0, ft_check)],
     "masse": [(0.5, ms_check)],
     "pfeile": [(0.0, pf_start), (14.0, pf_check)],
     "bogen": [(0.0, bow_start), (12.2, bow_check)],
