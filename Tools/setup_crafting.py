@@ -22,13 +22,17 @@ eal = unreal.EditorAssetLibrary
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 
+# AC_AshProfessions: Berufe am Spieler. AC_AshCraftTracker: hängt sich zur Laufzeit an Stationen und merkt sich, wer welchen
+# Auftrag gestartet hat (Erfahrung an den Starter, auch bei geschlossenem Fenster).
+for name in ("AC_AshProfessions", "AC_AshCraftTracker"):
+    if not eal.does_asset_exist(f"{FOLDER}/{name}"):
+        factory = unreal.BlueprintFactory()
+        factory.set_editor_property("parent_class", unreal.ActorComponent)
+        tools.create_asset(name, FOLDER, unreal.Blueprint, factory)
+        print(f"{TAG} angelegt: {FOLDER}/{name}")
 path = f"{FOLDER}/AC_AshProfessions"
-if not eal.does_asset_exist(path):
-    factory = unreal.BlueprintFactory()
-    factory.set_editor_property("parent_class", unreal.ActorComponent)
-    tools.create_asset("AC_AshProfessions", FOLDER, unreal.Blueprint, factory)
-    print(f"{TAG} angelegt: {path}")
 comp_bp = unreal.load_asset(path)
+tracker_bp = unreal.load_asset(f"{FOLDER}/AC_AshCraftTracker")
 
 player = unreal.load_asset(PLAYER)
 handles = sds.k2_gather_subobject_data_for_blueprint(player)
@@ -79,7 +83,7 @@ try:
 except Exception as e:
     print(f"{TAG} AC_AshProfessions: Standardwerte noch nicht (vollständig) gesetzt:", e)
 saved = []
-for bp in (comp_bp, player):
+for bp in (comp_bp, tracker_bp, player, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent")):
     bp.modify()
     saved.append((bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 print(f"{TAG} gespeichert: {saved}")

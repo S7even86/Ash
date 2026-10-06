@@ -7,6 +7,10 @@ Teile:
 #   lernen – Task 4: AC_AshProfessions.LearnRecipe bringt dem Mitspieler den Bogen bei (Liste Workbench), nur ihm; doppelt lernen
 #           legt keinen zweiten Eintrag an
 #   beruf  – Task 5: die Figur stellt 2 scharfe Steine her (echter ESRPG-Weg) -> Beruf Holz +10, Charakter-Erfahrung unverändert
+#   station_xp – Task 6: der Mitspieler startet an der Werkbank 2 Truhen, schließt das Fenster und läuft weg -> nach Fertigstellung
+#           hat er +10 Holz, der Host nichts
+#   figur  – Task 6: Herstellen an der Figur über den echten Fenster-Weg (ESRPG StartCrafting_Server) zählt genau einmal (+5)
+#   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 """
 import sys
@@ -270,7 +274,80 @@ def aufstieg_c():
         err("nach dem Tod ist der Bogen vergessen")
 
 
+# ---------------------------------------------------------------- Stations-Aufträge (Task 6)
+def station_start(n_jobs, amount):
+    host, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    comp = crafting_comp(bench(0))
+    give(pawn, "Component_Wood", 15 * n_jobs * amount)
+    st["m"]["sx0"] = (prof(pawn).call_method("GetXP", ("Holz",)), prof(host.get_controlled_pawn()).call_method("GetXP", ("Holz",)))
+    prof(pawn).call_method("DebugSetStation", (comp,))                        # Fenster der Werkbank offen
+    for _ in range(n_jobs):
+        prof(pawn).call_method("DebugStationCraft", ("Character_Chest", amount))
+    st["m"]["qlen"] = len(comp.call_method("GetBlueprintsQueue"))
+    print(f"{TAG} Werkbank-Warteschlange nach dem Start: {st['m']['qlen']} Zeilen")
+
+
+def station_away():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    prof(pawn).call_method("DebugSetStation", (None,))                        # Fenster zu
+    pawn.set_actor_location(pawn.get_actor_location() + unreal.Vector(3000.0, 0.0, 0.0), False, True)
+
+
+def station_check(expect, label):
+    def f():
+        host, mate = controllers_server()
+        m0, h0 = st["m"]["sx0"]
+        m1 = prof(mate.get_controlled_pawn()).call_method("GetXP", ("Holz",))
+        h1 = prof(host.get_controlled_pawn()).call_method("GetXP", ("Holz",))
+        q = len(crafting_comp(bench(0)).call_method("GetBlueprintsQueue"))
+        print(f"{TAG} {label}: Holz Mitspieler {m0:.0f} -> {m1:.0f} (erwartet +{expect}), Host {h0:.0f} -> {h1:.0f} (erwartet +0), Warteschlange jetzt {q}")
+        if abs((m1 - m0) - expect) > 0.01:
+            err(f"{label}: Mitspieler +{m1 - m0:.0f}, erwartet +{expect}")
+        if h1 != h0:
+            err(f"{label}: Host bekam {h1 - h0:.0f} Erfahrung für fremde Aufträge")
+        if q:
+            err(f"{label}: Warteschlange nicht leer ({q})")
+    return f
+
+
+def station_xp_start():
+    station_start(1, 2)
+    if st["m"]["qlen"] != 1:
+        err(f"Auftrag kam nicht in die Warteschlange ({st['m']['qlen']} Zeilen)")
+
+
+def abbrechen_start():
+    station_start(3, 1)
+    if st["m"]["qlen"] != 3:
+        err(f"3 Aufträge erwartet, Warteschlange {st['m']['qlen']}")
+    _, mate = controllers_server()
+    prof(mate.get_controlled_pawn()).call_method("DebugStationCancel", (1,))
+    print(f"{TAG} mittleren Auftrag abgebrochen, Warteschlange {len(crafting_comp(bench(0)).call_method('GetBlueprintsQueue'))}")
+
+
+def figur_start():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    give(pawn, "Component_Stone", 3)
+    st["m"]["fx0"] = prof(pawn).call_method("GetXP", ("Holz",))
+    prof(pawn).call_method("DebugSetStation", (crafting_comp(pawn),))
+    prof(pawn).call_method("DebugStationCraft", ("Character_SharpStone", 1))
+
+
+def figur_check():
+    host, _ = controllers_server()
+    x = prof(host.get_controlled_pawn()).call_method("GetXP", ("Holz",))
+    print(f"{TAG} scharfer Stein über das Fenster der Figur: Holz {st['m']['fx0']:.0f} -> {x:.0f} (erwartet +5, nicht doppelt)")
+    if abs((x - st["m"]["fx0"]) - 5.0) > 0.01:
+        err(f"Figur: +{x - st['m']['fx0']:.0f}, erwartet +5")
+
+
 PARTS = {
+    "figur": [(12.0, figur_start), (22.0, figur_check), (23.0, None)],
+    "station_xp": [(12.0, station_xp_start), (13.0, station_away), (30.0, station_check(10, "2 Truhen an der Werkbank")), (31.0, None)],
+    "abbrechen": [(12.0, abbrechen_start), (13.0, station_away), (30.0, station_check(10, "3 Truhen, eine abgebrochen")), (31.0, None)],
     "lernen": [(12.0, lernen_a), (14.0, lernen_b), (15.0, None)],
     "beruf": [(12.0, beruf_a), (24.0, beruf_b), (25.0, None)],
     "aufstieg": [(12.0, aufstieg_a), (20.0, aufstieg_b), (24.0, aufstieg_c), (25.0, None)],

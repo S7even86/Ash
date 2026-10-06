@@ -1,6 +1,6 @@
 // Crafting (Plan docs/superpowers/plans/2026-10-05-crafting-stufe1.md): Blueprint-Logik über Epics Unreal MCP (Blueprint-DSL).
 // Editor offen, kein Play, Oberfläche Englisch. Aufruf (Git Bash): MSYS_NO_PATHCONV=1 node Tools/add_crafting.mjs
-// Reihenfolge: Tools/setup_crafting.py (leeres Bauteil) -> dieses Skript -> setup_crafting.py (Standardwerte, Speichern)
+// Reihenfolge: Tools/setup_crafting.py (leere Bauteile) -> dieses Skript -> setup_crafting.py (Standardwerte, Speichern)
 //   -> Prüfungen Tools/check_crafting.py. Mehrfach ausführbar. DSL-Regeln wie in Tools/add_water.mjs (Kopf).
 // Nach Tools/add_paket6.mjs und Tools/add_water.mjs erneut ausführen, falls die dort die Spielfigur neu schreiben.
 const url = "http://127.0.0.1:8000/mcp";
@@ -249,5 +249,204 @@ const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
     console.log("ASH-CRAFT Ereignis CraftingCompleted -> AshCraftingCompleted verdrahtet");
   }
   await compile(PLAYER);
+}
+
+// ---------- 3) Stations-Aufträge: Erfahrung an den, der den Auftrag gestartet hat ----------
+// ESRPG merkt sich in der Warteschlange einer Station keinen Besitzer und gibt Erfahrung nur an Spieler mit offenem Fenster.
+// AC_AshCraftTracker hängt sich beim ersten Auftrag zur Laufzeit an die Station (nur Server), führt neben der ESRPG-Warteschlange
+// eine Liste der Starter (gleiche Reihenfolge) und prüft alle 0,1 s die vorderste Zeile: Sinkt deren Restmenge oder verschwindet
+// sie, ist ein Stück fertig -> Berufs-Erfahrung an den Starter. Aufträge, die die Station selbst beginnt (Ofen, Lagerfeuer:
+// Autocrafting), bekommen keinen Starter. Nicht gespeichert: nach Laden gehören offene Aufträge niemandem.
+// Einhängepunkt: ESRPG BP_PlayerManagerComponent.StartCrafting_Server / CancelCrafting_Server (Abschnitt 4).
+const CRAFT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_CraftingComponent.BP_CraftingComponent_C";
+const TRACKER = `${CRAFT}/AC_AshCraftTracker.AC_AshCraftTracker`;
+const TRACKER_C = `${TRACKER}_C`;
+const PROF_C = `${PROF}_C`;
+{
+  await ensureVars(TRACKER, [
+    ["Craft", { class: CRAFT_C }], ["Owners", { class: "/Script/Engine.Controller" }, { container: "ARRAY" }],
+    ["LastLen", "int"], ["LastFront", "int"], ["LastRecipe", "name"], ["NoOwner", { class: "/Script/Engine.Controller" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: TRACKER }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
+  const V = n => `(Variables|Default|Get${n})`;
+  const Q = `(Crafting|GetBlueprintsQueue :self ${V("Craft")})`;
+
+  await writeFn(TRACKER, "Front", [["Amount", "int", "out"], ["Recipe", "name", "out"]], `(fn Front ()
+  ; Restmenge und Rezept der vordersten Zeile der Warteschlange (0 / None, wenn leer)
+  (bind q ${Q})
+  (if (> (Utilities|Array|Length q) 0)
+    (bind (bp amt t) (Utilities|Struct|BreakSTRQueueBlueprint (Utilities|Array|Get(acopy) q 0)))
+    (bind (id nm d ic res req rt xp tags) (Utilities|Struct|BreakSTRBlueprint bp))
+    (return amt id)
+    (else
+      (return 0 "None"))))`);
+
+  await writeFn(TRACKER, "Remember", [], `(fn Remember ()
+  (Variables|Default|SetLastLen (Utilities|Array|Length ${Q}))
+  (bind (a r) (CallFunction|Front))
+  (Variables|Default|SetLastFront a)
+  (Variables|Default|SetLastRecipe r))`);
+
+  await writeFn(TRACKER, "Init", [["NewCraft", { class: CRAFT_C }]], `(fn Init (NewCraft)
+  ; vorhandene Zeilen (z. B. nach Laden) gehören niemandem
+  (Variables|Default|SetCraft NewCraft)
+  (Utilities|Array|Clear ${V("Owners")})
+  (for e ${Q}
+    (Utilities|Array|Add ${V("Owners")} ${V("NoOwner")}))
+  (CallFunction|Remember)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Poll" :Time 0.1 :bLooping true))`);
+
+  await writeFn(TRACKER, "Credit", [["Owner", { class: "/Script/Engine.Controller" }], ["Recipe", "name"], ["Units", "int"]], `(fn Credit (Owner Recipe Units)
+  (Utilities|IsValid Owner
+    (:"Is Valid"
+      (bind ap (Utilities|Casting|CastToAC_AshProfessions :Object (Actor|GetComponentbyClass :self (Pawn|GetControlledPawn :self Owner) :ComponentClass "${PROF_C}"))
+        (:then
+          (Class|ACAshProfessions|OnCraftDone :self ap :RecipeID Recipe :Amount Units))
+        (:CastFailed)))
+    (:"Is Not Valid")))`);
+
+  await writeFn(TRACKER, "Poll", [], `(fn Poll ()
+  ; alle 0,1 s: vorderste Zeile fertig geworden? Neue Zeilen ohne Starter (Autocrafting) bekommen einen leeren Eintrag.
+  (bind len (Utilities|Array|Length ${Q}))
+  (bind (a r) (CallFunction|Front))
+  (if (< len ${V("LastLen")})
+    (if (> (Utilities|Array|Length ${V("Owners")}) 0)
+      (CallFunction|Credit :Owner (Utilities|Array|Get(acopy) ${V("Owners")} 0) :Recipe ${V("LastRecipe")} :Units 1)
+      (Utilities|Array|RemoveIndex ${V("Owners")} 0))
+    (elif (and (== len ${V("LastLen")}) (and (> len 0) (< a ${V("LastFront")})))
+      (if (> (Utilities|Array|Length ${V("Owners")}) 0)
+        (CallFunction|Credit :Owner (Utilities|Array|Get(acopy) ${V("Owners")} 0) :Recipe r :Units (- ${V("LastFront")} a)))))
+  (while (< (Utilities|Array|Length ${V("Owners")}) len)
+    (Utilities|Array|Add ${V("Owners")} ${V("NoOwner")}))
+  (CallFunction|Remember))`);
+
+  await writeFn(TRACKER, "Started", [["Owner", { class: "/Script/Engine.Controller" }], ["LenBefore", "int"]], `(fn Started (Owner LenBefore)
+  ; direkt nach ESRPG StartCrafting: ist eine Zeile dazugekommen, gehört sie Owner
+  (bind len (Utilities|Array|Length ${Q}))
+  (if (== len (+ LenBefore 1))
+    (Utilities|Array|Add ${V("Owners")} Owner)
+    (Variables|Default|SetLastLen len)
+    (if (== LenBefore 0)
+      (CallFunction|Remember))))`);
+
+  await writeFn(TRACKER, "Canceled", [["Index", "int"]], `(fn Canceled (Index)
+  ; direkt nach ESRPG CancelCrafting: Starter dieser Zeile vergessen
+  (if (Utilities|Array|IsValidIndex ${V("Owners")} Index)
+    (Utilities|Array|RemoveIndex ${V("Owners")} Index))
+  (CallFunction|Remember))`);
+  await compile(TRACKER);
+}
+
+{
+  const OWNER = "(Components|GetOwner)";
+  const TR = craft => `(Utilities|Casting|CastToAC_AshCraftTracker :Object (Actor|GetComponentbyClass :self (Components|GetOwner :self ${craft}) :ComponentClass "${TRACKER_C}"))`;
+  await writeFn(PROF, "PreStation", [["Craft", { class: CRAFT_C }], ["LenBefore", "int", "out"]], `(fn PreStation (Craft)
+  ; Server, vor ESRPG StartCrafting: gehört Craft zu einer Station (nicht zur Figur), Merkliste anhängen; -1 = keine Station
+  (Utilities|IsValid Craft
+    (:"Is Valid"
+      (bind st (Components|GetOwner :self Craft))
+      (bind p (Utilities|Casting|CastToPawn :Object st)
+        (:then
+          (return -1))
+        (:CastFailed
+          (bind tr ${TR("Craft")}
+            (:then
+              (return (Utilities|Array|Length (Crafting|GetBlueprintsQueue :self Craft))))
+            (:CastFailed
+              (bind nt (Utilities|Casting|CastToAC_AshCraftTracker :Object (Game|AddComponentbyClass :self st :Class "${TRACKER_C}"))
+                (:then
+                  (Class|ACAshCraftTracker|Init :self nt :NewCraft Craft)
+                  (return (Utilities|Array|Length (Crafting|GetBlueprintsQueue :self Craft))))
+                (:CastFailed
+                  (return -1))))))))
+    (:"Is Not Valid"
+      (return -1))))`);
+
+  await writeFn(PROF, "PostStation", [["Craft", { class: CRAFT_C }], ["LenBefore", "int"]], `(fn PostStation (Craft LenBefore)
+  (if (>= LenBefore 0)
+    (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+      (:then
+        (bind tr ${TR("Craft")}
+          (:then
+            (Class|ACAshCraftTracker|Started :self tr :Owner (Pawn|GetController :self p) :LenBefore LenBefore))
+          (:CastFailed)))
+      (:CastFailed))))`);
+
+  await writeFn(PROF, "PostCancel", [["Craft", { class: CRAFT_C }], ["Index", "int"]], `(fn PostCancel (Craft Index)
+  (Utilities|IsValid Craft
+    (:"Is Valid"
+      (bind tr ${TR("Craft")}
+        (:then
+          (Class|ACAshCraftTracker|Canceled :self tr :Index Index))
+        (:CastFailed)))
+    (:"Is Not Valid")))`);
+  const MGR = `(Utilities|Casting|CastToBP_PlayerManagerComponent :Object (Actor|GetComponentbyClass :self (Pawn|GetController :self p) :ComponentClass "${MGR_C}"))`;
+  await writeFn(PROF, "DebugStationCraft", [["RecipeName", "name"], ["Amount", "int"]], `(fn DebugStationCraft (RecipeName Amount)
+  ; nur für die Prüfungen (Server): wie ein Klick auf „Herstellen“ im offenen Stationsfenster – ESRPG StartCrafting_Server des
+  ; Spielers (nimmt dessen CurrentCraftingComponent; die Prüfung setzt sie vorher)
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (Crafting|StartCraftingServer :self mgr
+            :Blueprint (ItemsLibrary|Utility|Other|GetBlueprintFromHandle :BlueprintHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${RECIPES}" :RowName RecipeName))
+            :Amount Amount))
+        (:CastFailed)))
+    (:CastFailed)))`);
+  await writeFn(PROF, "DebugSetStation", [["Craft", { class: CRAFT_C }]], `(fn DebugSetStation (Craft)
+  ; nur für die Prüfungen (Server): Stationsfenster „öffnen“ (Craft) bzw. „schließen“ (leer)
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (Class|BPPlayerManagerComponent|SetCurrentCraftingComponent :self mgr :CurrentCraftingComponent Craft))
+        (:CastFailed)))
+    (:CastFailed)))`);
+  await writeFn(PROF, "DebugStationCancel", [["Index", "int"]], `(fn DebugStationCancel (Index)
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (Crafting|CancelCraftingServer :self mgr :IndexInQueue Index))
+        (:CastFailed)))
+    (:CastFailed)))`);
+  await compile(PROF);
+}
+
+// ---------- 4) ESRPG BP_PlayerManagerComponent: Starten/Abbrechen an Stationen meldet sich bei AC_AshProfessions ----------
+// Eingriff in ESRPG (docs/esrpg-changes.md, Sicherung Ash/Saved/VendorBackup/2026-10-06-crafting). Original (06.10. abgelesen):
+//   StartCrafting_Server = (Crafting|StartCrafting (GetCurrentCraftingComponent) Blueprint Amount (GetPlayerInventory))
+//   CancelCrafting_Server = (Crafting|CancelCrafting (GetCurrentCraftingComponent) IndexInQueue)
+// Ohne AC_AshProfessions an der Figur läuft genau das Original.
+{
+  const MANAGER = "/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent.BP_PlayerManagerComponent";
+  const AP = `(Utilities|Casting|CastToAC_AshProfessions :Object (Actor|GetComponentbyClass :self (Variables|References|GetPlayerCharacter) :ComponentClass "${PROF_C}"))`;
+  const START = `(Crafting|StartCrafting :self cc :Blueprint Blueprint :Amount Amount :SubContainer (Variables|References|GetPlayerInventory))`;
+  const fns = {
+    StartCrafting_Server: `(fn StartCrafting_Server (Blueprint Amount)
+  ; Ash Crafting (06.10.): Merkliste der Station führen, damit der Starter die Berufs-Erfahrung bekommt
+  (bind cc (Variables|References|GetCurrentCraftingComponent))
+  (bind ap ${AP}
+    (:then
+      (bind n (Class|ACAshProfessions|PreStation :self ap :Craft cc))
+      ${START}
+      (Class|ACAshProfessions|PostStation :self ap :Craft cc :LenBefore n))
+    (:CastFailed
+      ${START})))`,
+    CancelCrafting_Server: `(fn CancelCrafting_Server (IndexInQueue)
+  ; Ash Crafting (06.10.): abgebrochene Zeile aus der Merkliste der Station nehmen
+  (bind cc (Variables|References|GetCurrentCraftingComponent))
+  (Crafting|CancelCrafting :self cc :IndexInQueue IndexInQueue)
+  (bind ap ${AP}
+    (:then
+      (Class|ACAshProfessions|PostCancel :self ap :Craft cc :Index IndexInQueue))
+    (:CastFailed)))`,
+  };
+  for (const [name, code] of Object.entries(fns)) {
+    const graph = { refPath: `${MANAGER}:${name}` };
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code });
+  }
+  await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: false });
+  for (const name of Object.keys(fns)) console.log(`ASH-CRAFT ${name}:`, await call("read_graph_dsl", { graph: { refPath: `${MANAGER}:${name}` } }));
 }
 console.log("ASH-CRAFT fertig");
