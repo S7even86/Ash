@@ -22,7 +22,7 @@ Werkzeuge: `Tools/lager_sort_pack.py <Pack>` → `Tools/lager_deps.py <Pack> <Un
 | 2026-10-06 | Historic Medieval Weapon Bow Wood 01 (Quixel, Fab-Einzelkauf, glTF „ue_high“ per Skript importiert) | `Vendor/Quixel_Bow_Wood_01/` | SM + MI + 4 Texturen 4K (6) | 73 MB | – | PASSED |
 | 2026-10-06 | Historic Medieval Weapon Quiver Leather Full 01 / 01 / 02 (Quixel, wie oben) | `Vendor/Quixel_Quiver_Leather_Full_01/`, `…_01/`, `…_02/` | je SM + MI + 4 Texturen 4K (3×6) | 3×~70 MB | – | PASSED |
 | 2026-10-06 | Garden Potting Bench (Raveldo, Fab-Einzelkauf, FBX per Skript importiert) | `Vendor/Garden_Potting_Bench/` | SM + MI + 4 Texturen (6) | 31 MB | – | PASSED |
-| 2026-10-06 | Medieval Campfire (Zombified Asset Studios, UE, Personal) | `Vendor/Medieval_Campfire/` | SM + Material + 4 Texturen (6), ohne `Map/Showcase` | 146×148×47 cm, 9,4 k Verts, 1 LOD | – | kopiert 23:50 (Lager ohne Fenster sortiert); `check_vendor_migration.py` ausstehend (PIE lief) |
+| 2026-10-06 | Medieval Campfire (Zombified Asset Studios, UE, Personal) | `Vendor/Medieval_Campfire/` | SM + Material + 4 Texturen (6), ohne `Map/Showcase` | 146×148×47 cm, 9,4 k Verts, 1 LOD | – | PASSED (23:53, Lager ohne Fenster sortiert) |
 
 ## Befunde
 
