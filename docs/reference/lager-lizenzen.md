@@ -23,8 +23,8 @@ Stand: 2026-10-01, Nachträge 06.10.2026 · nur gelesen, kein Editor geöffnet, 
 | `CavesAndDungeons` | Caves and Dungeons / Sonus Novum (Musik) | ✅ P | ja – düstere Höhlen-Musik | JSON: 42 WAV + 42 Cues = 84 Dateien im Ordner |
 | `CombatMagicAnims` | Combat Magic Animations / SoerGame | ✅ Pro | ja – Zauber-Anims, Epic-Skelett | JSON; Inventar §9 ✅ |
 | `Content` (verschachtelt) | kein Pack, nur ein falsch verschachtelter Behälter für die zwei Zeilen darunter | – | – | Ordnerstruktur |
-| `Content/Animal_pack_ultra` | Animal Pack Ultra (Hersteller unbekannt), Altkopie aus `F:\UnrealAssets\Mesh\Animal Pack Ultra` | ❌ nicht in Bibliothek | teils – UE 4.18, ältere Qualität | Inventar §9 ❌; Zeitstempel 2020-06-06 (kopiert, kein Launcher) |
-| `Content/DG_medieval_VK` | „Modular medieval asset pack“, Altkopie aus `F:\UnrealAssets\Modular medieval asset pack` (dort Link „Game-asset.info“) | ❌ nicht in Bibliothek | teils – Mittelalter-Baukasten, ungeprüft | F:-Kopie enthält denselben Ordner `DG_medieval_VK`; Inventar §7/§9 ❌; Zeitstempel 2023-12-30 |
+| `Content/Animal_pack_ultra` | Animal Pack Ultra (Hersteller unbekannt), Altkopie aus `F:\UnrealAssets\Mesh\Animal Pack Ultra` | ❌ nicht in Bibliothek | teils – UE 4.18, ältere Qualität | Inventar §9 ❌; Zeitstempel 2020-06-06 (kopiert, kein Launcher); **entfernt – Stand 06.10. nicht mehr im Lager** |
+| `Content/DG_medieval_VK` | „Modular medieval asset pack“, Altkopie aus `F:\UnrealAssets\Modular medieval asset pack` (dort Link „Game-asset.info“) | ❌ nicht in Bibliothek | teils – Mittelalter-Baukasten, ungeprüft | F:-Kopie enthält denselben Ordner `DG_medieval_VK`; Inventar §7/§9 ❌; Zeitstempel 2023-12-30; **entfernt – Stand 06.10. nicht mehr im Lager** |
 | `DragonCave` | Dragon Cave / Denys Rutkovskyi | ✅ Pro | ja – realistische Höhle, 4K, LODs | JSON: 115 Meshes = 115 SM im Ordner |
 | `Dungeon` | Dungeon Environment / 135+ Assets / PackDev | ✅ P | ja – Kerker, Folter, Taverne; keine LODs | JSON: 135 Meshes, 217 Materialien, 446 Texturen; Ordner: 135 SM, 217 M/MI, 445 T |
 | `DynamicVolumetricSky` | Dynamic Volumetric Sky / Natural Level | ✅ P, Pro, UEM | ja – Himmel/Wetter | JSON; Inventar §9 ✅ |
@@ -70,12 +70,12 @@ Stand: 2026-10-01, Nachträge 06.10.2026 · nur gelesen, kein Editor geöffnet, 
 | `Fab/Garden_Potting_Bench` (06.10.2026) | Garden Potting Bench (4K PBR) / Raveldo Studio | ✅ P | Kandidat Werkbank-Grundlage; Holz hell, Material dunkler machen | Fab-Kauf 06.10.; FBX mit eingebetteten Texturen per Skript importiert (`Material_002`, 4 Texturen) |
 | `Fab/Survival_Kit_-_Bow` (06.10.2026, S7even) | Survival Kit – Bow / (Fab, FBX) | ✅ CC-BY 4.0 – Namensnennung | Platzhalter-Bogen, Zweitwahl | von S7even über das Fab-Fenster importiert; am 06.10. abends noch ungespeichert |
 | `ArtisanToolsPack` (06.10.2026, Launcher 5.6 → 5.8) | Artisan Tools Pack / SvitchMark | ✅ Pro | ja – 38 Werkzeuge Holz/Stein/Kupfer/Eisen + Erze, Klumpen, Barren, Ast; 2K, keine LODs | Fab-Kauf 06.10. 20:59; über den Launcher als 5.6 ins Lager geladen (Ordnername nach Download prüfen) |
-| `ScavengersLootPack_CompletePack` | Scavengers Loot Pack – Complete Pack / Michał Orzełek, Altkopie aus `F:\UnrealAssets` | ❌ nicht in Bibliothek | nein – Low-Poly, modernes Gerümpel | Inventar §9 ❌; `Details.txt` auf F:; Zeitstempel 2017–2023; enthält Quelldateien und ein UE4-Projekt |
+| `ScavengersLootPack_CompletePack` | Scavengers Loot Pack – Complete Pack / Michał Orzełek, Altkopie aus `F:\UnrealAssets` | ❌ nicht in Bibliothek | nein – Low-Poly, modernes Gerümpel | Inventar §9 ❌; `Details.txt` auf F:; Zeitstempel 2017–2023; enthält Quelldateien und ein UE4-Projekt; **entfernt – Stand 06.10. nicht mehr im Lager** |
 | `Screenshots` | Teil von [SCANS] Ruined Crypt | ✅ wie RuinedCrypt | – | verweist auf `/Game/RuinedCrypt`; Lauf 23:09:28 |
 | `Ship` | **Ultimate Ship Package / 110+ Assets / PackDev** | ✅ UEFN-Ref, P, Pro, UEM | teils – Mittelalter-Props ja; Schiff, Kanone, Pistole nein | siehe Befund `Ship` unten |
 | `SoulCave` | Soul: Cave / Epic | ✅ Epic (P, Pro, UEM) | teils – Mobile-Look, Platzhalter | JSON; MQ |
 | `StarterContent` | Epic Starter Content, kam mit Ultimate Ship Package | ✅ Epic | nein – Engine-Beispielinhalte | Ship-Karten verweisen 36× darauf; Lauf 23:41 |
-| `Survival_Items_Pack` | „Survival Items Pack“ (Hersteller unbekannt), Altkopie aus `F:\UnrealAssets\Mesh\Survival Items Pack` | ❌ nicht in Bibliothek | nein – modern (Batterie, Radio, Zigaretten) | kein Fab-Titel; Zeitstempel 2020-09-19; Launcher-Format ist kein Besitznachweis (Inventar §9) |
+| `Survival_Items_Pack` | „Survival Items Pack“ (Hersteller unbekannt), Altkopie aus `F:\UnrealAssets\Mesh\Survival Items Pack` | ❌ nicht in Bibliothek | nein – modern (Batterie, Radio, Zigaretten) | kein Fab-Titel; Zeitstempel 2020-09-19; Launcher-Format ist kein Besitznachweis (Inventar §9); **entfernt – Stand 06.10. nicht mehr im Lager** |
 | `TemplesOfCambodia` | [VP] Temples of Cambodia / Scans Factory (nicht Epic) | ✅ P, Pro, UEM | nein – Khmer-Tempel | JSON; MQ §4 |
 | `ThirdPerson` | Epic Third-Person-Vorlage (UE4), kam mit Dragon Cave | ✅ Epic | nein – Vorlage | Lauf 23:18:35 |
 | `ThirdPersonBP` | Epic Third-Person-Vorlage (UE4), kam mit Dragon Cave | ✅ Epic | nein – Vorlage | Lauf 23:18:35; verweist auf Mannequin/ThirdPerson/Geometry |
@@ -120,13 +120,13 @@ Nur als Platzhalter (Infinity Blade, 2014-Look): Pfahlsperren `SM_Log_Spikes_1�
 
 **Weitere Hinweise (kein ❓, aber vor der Migration beachten):**
 - **Nur „Personal“-Lizenz** (gilt bis 100 k $ Umsatz und gehört in die Release-Checkliste): Dungeon Environment, Medieval Campfire, Animated Wooden Crate, Gothic Kitbash, Bitpart, Caves and Dungeons, Free Anims Mix Pack, RIGIPO, Paragon: Agora and Monolith.
-- **❌-Ordner nie migrieren:** `Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`. Alle vier sind Altkopien von F: und kamen nicht über den Launcher.
+- **❌-Ordner nie migrieren:** `Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`. Alle vier sind Altkopien von F: und kamen nicht über den Launcher. **Stand 06.10.: alle vier sind aus dem Lager entfernt.**
 - **Korrekturen in anderen Dokumenten (nicht geändert):** In der Lager-Spec §5 Schritt 2 ist `Ship` kein ❌-Beispiel. In Inventar §9 („Herkunft geklärt“) ist der Anbieter der Fantasy-Prop-Packs PackDev; zwei seiner Bündel sind in der Bibliothek.
 
 
 ## Nachtrag 02.10.2026 (Fab-Export, 685 Einträge)
 
-- Die vier ❌-Ordner (`Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`) stehen auch im neuen Export **nicht** in der Bibliothek → bleibt ❌.
+- Die vier ❌-Ordner (`Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`) stehen auch im neuen Export **nicht** in der Bibliothek → bleibt ❌. Stand 06.10.: nicht mehr im Lager.
 - Alle übrigen Lager-Ordner sind in dieser Liste erfasst (neu seit 01.10.: nur `Vendor/AnimalVarietyPack` aus dem Wolf-Durchlauf und die Verwaltungsordner `Collections`, `Developers`).
 - Die **53 Neuzugänge der Bibliothek** vom 29.09.–01.10. (u. a. Medieval Village Props, Dungeon Kit, Megaplants, Free Torch Fire, Sit/Squat/Kneel) liegen **noch nicht im Lager**. Übersicht: `docs/fab-library/neu_2026-10-02.md`. Bei Bedarf über den Launcher ins Lager laden.
 

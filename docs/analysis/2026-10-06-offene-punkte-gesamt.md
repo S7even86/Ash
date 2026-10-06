@@ -52,7 +52,7 @@ _2 Spieler, Play As Listen Server – erst nach s1; vor dem Play kurz klären, d
 ## 3 · Handtest im Tal L_AshValley
 _1 Spieler (mit 2 Spielern ist der Grafikspeicher voll, ca. 8 Bilder/s)_
 
-- [ ] **t1 · ta1–ta5 Fluss und Seen** (du) – Seite „Ash Testlauf Tal“ (https://claude.ai/artifact/SvjWajhPpjGEUqWYuJv2P). Notizen: docs/tests/tal-handtest.md.
+- [ ] **t1 · ta1–ta5 Fluss und Seen** (du) – Seite „Ash Testlauf Tal“ (https://claude.ai/artifact/SvjWajhPpjGEUqQWYuJv2P). Notizen: docs/tests/tal-handtest.md.
 - [ ] **t2 · ta6–ta9 Schwimmen und Trinken** (du) – ta8 wird von Claude noch auf „alle Behälter“ umgeschrieben (c4).
 - [ ] **t3 · ta10–ta15 Banditenlager** (du) – Aktivierung ab 150 m Lagermitte; vom unteren Dorf erscheinen Banditen erst ca. 40 m vor dir (siehe v6).
 - [ ] **t4 · ta16–ta20 Karte, Sonne, Nebel** (du)

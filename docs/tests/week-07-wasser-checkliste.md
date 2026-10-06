@@ -1,12 +1,12 @@
 # Testlauf Wasser – schwimmen, tauchen, trinken, Krug, Nässe, Kälte, Ausdauer
 
-Stand: 05.10.2026 (Nachbesserung: Unterwasser-Bild, Eintauchen, Schwimmlage, 45 s Luft) · Tester: S7even · Karten: `L_AshTests` (Testbecken westlich der Testfläche, 21 m vom Rand) und `L_AshValley_Alt`
-(Archiv-Karte mit Fluss `Ash_Fluss` und Teich `Ash_Teich`; die neue Brushify-Karte `L_AshValley` hat noch kein Wasser). Plan: `docs/superpowers/plans/2026-10-04-wasser.md`, Spec:
+Stand: 06.10.2026 (Behälter mit Schlucken aus Crafting Task 10; Fluss und Seen im neuen Tal; 05.10.: Unterwasser-Bild, Eintauchen, Schwimmlage 12 cm, 45 s Luft, Ausdauer 80 s) · Tester: S7even · Karten: `L_AshTests` (Testbecken westlich der Testfläche, 21 m vom Rand) und `L_AshValley_Alt`
+(Archiv-Karte, alte Schwimmlage) sowie `L_AshValley` (neues Tal mit 248 Fluss-Abschnitten und 28 See-Streifen; Prüfung dort über `docs/tests/tal-handtest.md`, ta1/ta6/ta7). Plan: `docs/superpowers/plans/2026-10-04-wasser.md`, Spec:
 `docs/superpowers/specs/2026-10-04-wasser-design.md`. **Angeln ist zurückgestellt** (Vorgabe 04.10.) und fehlt hier. Abhaken auf der Seite
 [Ash Testlauf Wasser](https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco) (privat; Quelle `docs/tests/seiten/ash-testlauf-wasser.html`).
 
-Play: 2 Spieler, Listen Server. Bedienung: **kurz E** auf die Wasserfläche = trinken, **E halten (ab 0,5 s)** = einen leeren
-Krug füllen. Die Nässe steht hinter der Müdigkeit („Müdigkeit 12 · nass 40 %“, ab 10 %).
+Play: 2 Spieler, Listen Server. Bedienung: **kurz E** auf die Wasserfläche = trinken, **E halten (ab 0,5 s)** = alle leeren
+Behälter füllen (Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke; Crafting Task 10). Entfallen: wa7, wa8, wa32 (altes Tal, jetzt ta1/ta6/ta7); wa10 → cf14, wa12 → cf15. Die Nässe steht hinter der Müdigkeit („Müdigkeit 12 · nass 40 %“, ab 10 %).
 
 ## Schwimmen und Tauchen
 - [ ] **wa1** ins Becken laufen: ab ca. 1,3 m Tiefe schwimmt die Figur · **wa2** am Rand wieder herauskommen (Rampe / Ufer)

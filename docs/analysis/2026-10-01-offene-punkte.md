@@ -61,7 +61,7 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 - **Flaggen-Blueprint (Paket 8):** neuer Ordner `Content/Ash/Systems/Building/`.
 - **Käufe für den Slice:** vorerst nichts kaufen.
 - **`Burlap_Sacks`:** CC-BY 4.0 (Fab-Export 02.10.) → nutzbar mit Namensnennung.
-- **4 Lager-Pakete ohne Lizenz** (`Animal_pack_ultra`, `DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`): aus dem Lager entfernen – **S7even löscht sie selbst**, danach prüfe ich das Lager und trage es in `docs/reference/lager-lizenzen.md` ein. Stand 02.10. mittags: alle vier noch da (`Content/Content/Animal_pack_ultra`, `Content/Content/DG_medieval_VK`, `Content/ScavengersLootPack_CompletePack`, `Content/Survival_Items_Pack`).
+- **4 Lager-Pakete ohne Lizenz** (`Animal_pack_ultra`, `DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`): aus dem Lager entfernen – **S7even löscht sie selbst**, danach prüfe ich das Lager und trage es in `docs/reference/lager-lizenzen.md` ein. Stand 02.10. mittags: alle vier noch da (`Content/Content/Animal_pack_ultra`, `Content/Content/DG_medieval_VK`, `Content/ScavengersLootPack_CompletePack`, `Content/Survival_Items_Pack`). **Erledigt: Stand 06.10. sind alle vier nicht mehr im Lager.**
 - **Konzept v1** (Lore-Zeilen) und **`.codex/` + `LORE/`:** committet (`699fc6db`, `f946d4ca`).
 - **Kartengröße** (Tal ca. 1 × 1 km statt 1,5 km laut Spec v2 §4.4): später entscheiden.
 - **Ich-Sicht:** siehe A2.

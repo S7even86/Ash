@@ -299,7 +299,7 @@
   <header class="top">
     <div class="eyebrow">Ash · Wasser · Fluss, Teich, Testbecken</div>
     <h1>Testlauf Wasser</h1>
-    <p class="lede">Schwimmen, tauchen, trinken, Krug füllen, Nässe, Kälte und Ausdauer im Wasser. Markiere jeden Punkt mit <strong>Geht</strong> oder <strong>Problem</strong>. Bei Problemen kurz aufschreiben, was passiert ist. Claude liest deine Markierungen direkt aus.</p>
+    <p class="lede">Schwimmen, tauchen, trinken, Behälter füllen, Nässe, Kälte und Ausdauer im Wasser. Stand 06.10.: Behälter mit Schlucken, Fluss und Seen im neuen Tal. Markiere jeden Punkt mit <strong>Geht</strong> oder <strong>Problem</strong>. Bei Problemen kurz aufschreiben, was passiert ist. Claude liest deine Markierungen direkt aus.</p>
   </header>
 
   <div class="summary" id="summary">
@@ -323,16 +323,17 @@
     <div class="keys-body">
       <p><strong>Play:</strong> Play-Menü (drei Punkte neben ▶): <strong>Number of Players = 2</strong>, <strong>Net Mode → Play As Listen Server</strong>, dann ▶. Beim Schließen des Editors „Don't Save“.</p>
       <p><strong>Testbecken:</strong> Karte <strong>L_AshTests</strong> (Ash › Dev › Maps). Das Becken liegt westlich neben dem Testboden, mit Rampe und flacher Zone zum Waten. Lagerfeuer und Krüge findest du auf dem Testboden.</p>
-      <p><strong>Fluss und Teich:</strong> nur noch auf der Archiv-Karte <strong>L_AshValley_Alt</strong> (Ash › Dev › Maps). Die neue Brushify-Karte hat noch kein Wasser. Der Teich ist nur 0,5 m tief, dort watet man.</p>
+      <p><strong>Fluss und Seen:</strong> im neuen Tal <strong>L_AshValley</strong> (248 Fluss-Abschnitte, 28 See-Streifen). Dort prüfst du sie über die Seite „Ash Testlauf Tal“ (ta1, ta6, ta7). Die Archiv-Karte L_AshValley_Alt hat noch die alte Schwimmlage.</p>
       <div class="keys-grid">
         <span><kbd>E</kbd> kurz: trinken</span>
-        <span><kbd>E</kbd> halten (ab 0,5 s): Krug füllen</span>
+        <span><kbd>E</kbd> halten (ab 0,5 s): alle Behälter füllen</span>
         <span><kbd>Shift</kbd> schnell schwimmen</span>
         <span><kbd>^</kbd> Konsole</span>
       </div>
       <p class="rule">Zum Trinken und Füllen auf die <strong>Wasserfläche</strong> schauen und nah am Ufer stehen oder im Flachen waten. Beim Schwimmen geht beides nicht.</p>
       <ul class="known">
         <li>Angeln ist zurückgestellt und fehlt in dieser Liste.</li>
+        <li>Seit Crafting Task 10 (06.10.): der Krug heißt Glasflasche (8 Schlucke), dazu Trinkschlauch (3) und Tonkrug (5). Die Behälter-Punkte wa10 und wa12 testest du auf der Crafting-Seite (cf14, cf15).</li>
         <li>Die Nässe steht hinter der Müdigkeit („Müdigkeit 12 · nass 40 %“), erst ab 10 %.</li>
         <li>Beim Trinken am Wasser gibt es noch keine Animation.</li>
         <li>Die Nässe wird noch nicht gespeichert (kommt mit dem Speicher-Paket), Regen macht noch nicht nass.</li>
@@ -396,7 +397,7 @@ const GROUPS = [
    [
     "wa34",
     "Schwimmlage",
-    "Die Figur liegt 20 cm tiefer im Wasser als vorher. Passt die Höhe, oder noch tiefer oder höher?"
+    "Die Figur liegt 12 cm tief im Wasser (05.10. korrigiert, vorher 20 cm). Passt die Höhe, oder noch tiefer oder höher? Nur bei geschlossenem AshLager testen."
    ],
    [
     "wa6",
@@ -405,19 +406,19 @@ const GROUPS = [
    ],
    [
     "wa7",
-    "Fluss ohne Lücken",
-    "Im Tal an mehreren Stellen in den Fluss und ein Stück entlang schwimmen: keine Stelle, an der die Figur plötzlich läuft oder fällt."
+    "Fluss ohne Lücken – entfällt",
+    "Altes Tal. Den neuen Fluss prüfst du auf der Tal-Seite mit ta1 und ta6."
    ],
    [
     "wa8",
-    "Teich",
-    "Der Teich ist nur 0,5 m tief, man watet. Passt das, oder soll er tiefer werden?"
+    "Teich – entfällt",
+    "Altes Tal. Die Seen im neuen Tal prüfst du auf der Tal-Seite mit ta7."
    ]
   ]
  },
  {
   "id": "t",
-  "title": "Trinken und Krug",
+  "title": "Trinken und Behälter",
   "hint": "auf die Wasserfläche schauen",
   "items": [
    [
@@ -427,23 +428,23 @@ const GROUPS = [
    ],
    [
     "wa10",
-    "Krug füllen",
-    "Mit einem leeren Krug im Inventar E halten: ein leerer Krug weniger, ein Wasserkrug mehr."
+    "Behälter füllen – ersetzt durch cf14",
+    "Seit Crafting Task 10 füllt E halten alle leeren Behälter auf einmal (Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke). Testen auf der Crafting-Seite, Punkt cf14."
    ],
    [
     "wa11",
-    "Ohne leeren Krug",
-    "E halten ohne leeren Krug: es passiert nichts."
+    "Ohne leeren Behälter",
+    "E halten ohne leeren Behälter: Meldung „Du hast keinen leeren Behälter dabei.“ (geändert 06.10., vorher passierte nichts)."
    ],
    [
     "wa12",
-    "Wasserkrug trinken",
-    "Wasserkrug über die Schnellleiste benutzen: Durst steigt, der leere Krug kommt zurück ins Inventar."
+    "Behälter trinken – ersetzt durch cf15",
+    "Glasflasche über die Schnellleiste benutzen: Durst steigt, ein Schluck weniger, die Flasche bleibt. Testen auf der Crafting-Seite, Punkt cf15."
    ],
    [
     "wa13",
     "Voller Rucksack",
-    "Inventar ganz füllen, dann am Ufer und einmal im Flachen watend den Krug füllen: der volle Krug fällt vor die Füße. Kommst du im Wasser wieder an ihn heran?"
+    "Inventar ganz füllen, mit leeren Glasflaschen aus der Kiste „Krüge“ am Ufer und einmal im Flachen watend E halten: die vollen Flaschen fallen vor die Füße. Kommst du im Wasser wieder an sie heran?"
    ],
    [
     "wa14",
@@ -517,7 +518,7 @@ const GROUPS = [
    [
     "wa25",
     "Gefühl",
-    "Volle Ausdauer reicht für etwa 50 s Schwimmen. Zu kurz, zu lang, passend?"
+    "Volle Ausdauer reicht für etwa 80 s Schwimmen (05.10. verlängert, vorher 50 s). Zu kurz, zu lang, passend?"
    ]
   ]
  },
@@ -539,7 +540,7 @@ const GROUPS = [
    [
     "wa28",
     "Mitspieler",
-    "Im zweiten Fenster schwimmen, tauchen, trinken, Krug füllen: alles wie beim Host, die Nässe-Anzeige stimmt in beiden Fenstern."
+    "Im zweiten Fenster schwimmen, tauchen, trinken, Behälter füllen: alles wie beim Host, die Nässe-Anzeige stimmt in beiden Fenstern."
    ]
   ]
  },
@@ -561,12 +562,12 @@ const GROUPS = [
    [
     "wa31",
     "Aufheben unter Wasser",
-    "Einen Gegenstand ins flache Wasser legen (Flussrand oder Teich) und von oben wieder aufheben. Vermutlich fängt die Wasserfläche das E ab und es erscheint „Trinken“ – dann Problem markieren."
+    "Einen Gegenstand ins flache Wasser legen (Flussrand oder Seeufer im Tal) und von oben wieder aufheben. Vermutlich fängt die Wasserfläche das E ab und es erscheint „Trinken“ – dann Problem markieren."
    ],
    [
     "wa32",
-    "Schilf und Seerosen",
-    "Stehen noch an den richtigen Stellen am Ufer und auf dem Teich."
+    "Schilf und Seerosen – entfällt",
+    "Altes Tal. Schilf im neuen Tal gehört zum Mapbau-Vorschlag Wald und Ressourcen."
    ]
   ]
  }

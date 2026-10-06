@@ -95,3 +95,15 @@ Geht: k1, k3, k4, k6, a1, a2, b6, b7, l1, l3, l4, l5, s1, s2, g2, g4, ws1, ws3�
 - b1–b4, t1/t2/t4: Übungsplatz mit Übungs-Angreifer auf L_AshTests (`ac52dd9b7`).
 - ws2 Bildschirmtropfen je Regenstufe (`a4fa1fd2e`).
 - Offen: ws7 (Regen unter dem Dach, Kreise) – gemeinsam ansehen; Prüfteil „Sicht“ der Banditen-Prüfung unzuverlässig (Handtest g2 ok).
+
+### Handtest 06.10. nachts (Seite „Ash Testlauf Offen“, 35 Marken 23:35–23:53)
+Geht: b1–b5, g1, g3, g6, g7, g8, g9, i1, iu1, k1, k5, k8, l4, t1–t4, ws2, ng4b, ng5b, ng6b, ng8b, ni1b. Damit sind alle Punkte der Seite markiert.
+- **k2** Rolle nach hinten: das Gesicht buggt kurz (S7even hat ein Video).
+- **k7** Seitrolle: hört man beim Rollen auf, A oder D zu drücken, gibt es einen leichten Teleport zurück.
+- **l2** Seitrolle mit Lock-on: der Abstand zum Ziel bleibt nicht gleich.
+- **ng7b** Flucht mitten im Ansturm geht, aber der Bandit läuft nur rückwärts weg (g7: „der Anführer rennt nur mit dem Gesicht zu mir weg“).
+- **nr1** Regen unter dem Dach: besser, aber noch nicht genau genug; in der Ferne sieht man keine Regentropfen mehr.
+- **ws3** Starkregen sieht nicht stark aus, man sieht nur die Tropfen auf dem Bildschirm.
+- **ws7** Ringe statt Wasserkronen: noch immer.
+- **g5** (offen gelassen) Ausholen: „da fehlt ein Sound und eine Animation“.
+- Notizen ohne Problem-Marke: b3 „gerne kurz taumeln“ (Parieren); g1/g3 „es müssen eh andere Animationen her“, „sieht nicht so menschlich aus, eher Animationen und KI“; l4 Lebensbalken „etwas zu groß“; ws2 „Starkregen sieht nicht so stark aus“.

@@ -558,16 +558,6 @@ der frühere „Wasserkrug“). Ein Schluck wirkt wie früher ein ganzer Krug. L
 Leer hergestellt: Trinkschlauch (Werkbank, 2 Leder + 1 Sehne) und Tonkrug (4 Lehm von Hand formen, dann am Lagerfeuer oder im
 Ofen brennen) kommen ohne Wasser aus der Herstellung. Nach Änderungen im Blueprint: **Compile** und **Save**, nicht während Play.
 
-## 16. ESRPG-Voraussetzungen im Tal (geprüft 06.10., `Tools/check_valley_esrpg_setup.py`)
-
-| Punkt | Wo | Stand |
-|---|---|---|
-| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **seit 06.10. gesetzt** (`Tools/fix_valley_landscape_build.py`, Prüfung `check_valley_build.py`). Neue Landschafts-Teile brauchen beides wieder. Ein Fundament wirklich setzen = Handtest |
-| Bauverbot | Actor `BP_BlockBuildingZone` (ESRPG) bzw. Trigger mit Tag `BlockBuildingZone` | noch keine (z. B. um Lager, Ruine) |
-| Fällbare Bäume / Sammelpflanzen | `FT_AshTree_*`, `FT_AshCollectable_*` | ok (nur-Server-Spawn an, nicht versteckbar, Bäume wie ESRPG `BlockAll`, Pflanzen `StaticFoliage`) |
-| Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | seit 06.10.: Gras/Wald → `PM_Grass`, Wüste/Matsch/Pfützen/Schnee → `PM_Sand`; ungemalte (automatisch gefärbte) Flächen über das **Default Phys Material** jedes Landschafts-Teils → `PM_Grass` (`Tools/fix_valley_physmats.py`, Prüfung `check_valley_surfaces.py`: 120 Gras, 3 Sand von 123). Felsen/Klippen sind Meshes mit eigenem Material |
-| Wasser für ESRPG | Fluss/Seen › Collision › Antwort auf `WaterTrace` | Fluss/Seen selbst ignorieren es – richtig so: die AshWater-Bereiche setzen beim Spielstart Objekttyp Water und antworten auf `WaterTrace` (geprüft 06.10.: Strahl trifft an Fluss und See 2). Fluss/Seen zusätzlich antworten lassen = jede Wasserfläche doppelt |
-
 ## 27. Berufe und Qualität
 
 Drei Berufe steigen beim Herstellen: **Holz und Bauhandwerk**, **Leder und Schneidern**, **Schmieden**. Jeder hat 5 Stufen.
@@ -597,3 +587,14 @@ jeder Spieler sieht seine eigenen Werte, sie frischen sich alle 0,5 s auf. Sie �
 Tasten der Figur nicht an). Fenster: `Content/Ash/UI/WBP_AshProfessions` (Designer: Titel `Title`, Namen `TxtName0–2`, Balken `Bar0–2`,
 Breite `PanelSize` › Width Override, Abstand zum Rand `Panel` › Slot › Offsets Left). Andere Taste: in `BP_AshPlayerCharacter` im
 Event Graph den Knoten „B“ durch eine andere Taste ersetzen (Claude sagen, damit `Tools/add_crafting.mjs` Abschnitt 7 mitzieht).
+
+
+## 28. ESRPG-Voraussetzungen im Tal (geprüft 06.10., `Tools/check_valley_esrpg_setup.py`)
+
+| Punkt | Wo | Stand |
+|---|---|---|
+| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **seit 06.10. gesetzt** (`Tools/fix_valley_landscape_build.py`, Prüfung `check_valley_build.py`). Neue Landschafts-Teile brauchen beides wieder. Ein Fundament wirklich setzen = Handtest |
+| Bauverbot | Actor `BP_BlockBuildingZone` (ESRPG) bzw. Trigger mit Tag `BlockBuildingZone` | noch keine (z. B. um Lager, Ruine) |
+| Fällbare Bäume / Sammelpflanzen | `FT_AshTree_*`, `FT_AshCollectable_*` | ok (nur-Server-Spawn an, nicht versteckbar, Bäume wie ESRPG `BlockAll`, Pflanzen `StaticFoliage`) |
+| Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | seit 06.10.: Gras/Wald → `PM_Grass`, Wüste/Matsch/Pfützen/Schnee → `PM_Sand`; ungemalte (automatisch gefärbte) Flächen über das **Default Phys Material** jedes Landschafts-Teils → `PM_Grass` (`Tools/fix_valley_physmats.py`, Prüfung `check_valley_surfaces.py`: 120 Gras, 3 Sand von 123). Felsen/Klippen sind Meshes mit eigenem Material |
+| Wasser für ESRPG | Fluss/Seen › Collision › Antwort auf `WaterTrace` | Fluss/Seen selbst ignorieren es – richtig so: die AshWater-Bereiche setzen beim Spielstart Objekttyp Water und antworten auf `WaterTrace` (geprüft 06.10.: Strahl trifft an Fluss und See 2). Fluss/Seen zusätzlich antworten lassen = jede Wasserfläche doppelt |

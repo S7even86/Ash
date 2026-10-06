@@ -16,7 +16,7 @@ P_CRAFT = "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
 P_WASSER = "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
 P_KAMPF = "https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih"
 P_WOCHE6 = "https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf"
-P_TAL = "https://claude.ai/artifact/SvjWajhPpjGEUqWYuJv2P"
+P_TAL = "https://claude.ai/artifact/SvjWajhPpjGEUqQWYuJv2P"
 
 # (Block-ID, Titel, Untertitel, [(ID, Wer, Kurzname, Text)])
 # Wer: du | Claude | gemeinsam | Info
