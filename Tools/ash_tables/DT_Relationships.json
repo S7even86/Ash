@@ -5,7 +5,8 @@
 			"SmallAnimals"
 		],
 		"EnemyFactions": [
-			"Undead"
+			"Undead",
+			"Bandit"
 		]
 	},
 	{
@@ -52,7 +53,8 @@
 			"Human"
 		],
 		"EnemyFactions": [
-			"Undead"
+			"Undead",
+			"Bandit"
 		]
 	},
 	{
@@ -75,6 +77,16 @@
 		],
 		"EnemyFactions": [
 			"Undead"
+		]
+	},
+	{
+		"Name": "Bandit",
+		"FriendlyFactions": [
+			"Bandit"
+		],
+		"EnemyFactions": [
+			"Player",
+			"Human"
 		]
 	}
 ]

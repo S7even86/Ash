@@ -1,9 +1,10 @@
 ---,FriendlyFactions,EnemyFactions
-Player,"(SmallAnimals)","(Undead)"
+Player,"(SmallAnimals)","(Undead,Bandit)"
 SmallAnimals,"(SmallAnimals)","(Player,Undead)"
 Undead,"(Undead,SmallAnimals)","(Player,Human)"
 Undead_Trader,"(Undead,SmallAnimals)",""
 Undead_Npc,"(Undead,SmallAnimals)",""
-Human,"(SmallAnimals,Human)","(Undead)"
+Human,"(SmallAnimals,Human)","(Undead,Bandit)"
 Chickens,"(SmallAnimals,Chickens,Pigs)","(Undead)"
 Pigs,"(SmallAnimals,Chickens,Pigs)","(Undead)"
+Bandit,"(Bandit)","(Player,Human)"
