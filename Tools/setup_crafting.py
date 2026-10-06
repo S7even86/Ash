@@ -30,6 +30,13 @@ for name in ("AC_AshProfessions", "AC_AshCraftTracker"):
         factory.set_editor_property("parent_class", unreal.ActorComponent)
         tools.create_asset(name, FOLDER, unreal.Blueprint, factory)
         print(f"{TAG} angelegt: {FOLDER}/{name}")
+# BP_AshAbility_Plan: Fähigkeit der Bauplan-Gegenstände (Kind von ESRPG BP_Ability_AddBlueprint, macht selbst nichts außer sich
+# zu beenden – das Lernen übernimmt AC_AshProfessions.OnPlanUsed in ItemUsed_Server)
+if not eal.does_asset_exist(f"{FOLDER}/BP_AshAbility_Plan"):
+    factory = unreal.BlueprintFactory()
+    factory.set_editor_property("parent_class", unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_AddBlueprint").generated_class())
+    tools.create_asset("BP_AshAbility_Plan", FOLDER, unreal.Blueprint, factory)
+    print(f"{TAG} angelegt: {FOLDER}/BP_AshAbility_Plan")
 path = f"{FOLDER}/AC_AshProfessions"
 comp_bp = unreal.load_asset(path)
 tracker_bp = unreal.load_asset(f"{FOLDER}/AC_AshCraftTracker")
@@ -83,7 +90,7 @@ try:
 except Exception as e:
     print(f"{TAG} AC_AshProfessions: Standardwerte noch nicht (vollständig) gesetzt:", e)
 saved = []
-for bp in (comp_bp, tracker_bp, player, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent")):
+for bp in (comp_bp, tracker_bp, unreal.load_asset(f"{FOLDER}/BP_AshAbility_Plan"), player, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent")):
     bp.modify()
     saved.append((bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 print(f"{TAG} gespeichert: {saved}")

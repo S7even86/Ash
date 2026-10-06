@@ -12,6 +12,8 @@ Teile:
 #   figur  – Task 6: Herstellen an der Figur über den echten Fenster-Weg (ESRPG StartCrafting_Server) zählt genau einmal (+5)
 #   auto   – Task 6: Auftrag ohne StartCrafting_Server (wie Autocrafting bei Ofen/Lagerfeuer) gehört dem, der das Fenster zuletzt
 #           offen hatte (Mitspieler) -> +5 Holz für eine Truhe
+#   bauplan – Task 7: Bauplan „Teppich 1“ benutzen -> Rezept für die Werkbank gelernt, Bauplan verbraucht; ein zweiter Bauplan
+#           derselben Art bleibt liegen (kennst du schon)
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 """
@@ -372,7 +374,53 @@ def auto_check():
         err(f"Autocrafting: Mitspieler +{m1 - m0:.0f}, Host +{h1 - h0:.0f}, erwartet +5 / +0")
 
 
+# ---------------------------------------------------------------- Baupläne (Task 7)
+PLAN = "Ash_Plan_Building_Decoration_Carpet_001"
+
+
+def water(pawn):
+    return part(pawn, "AshWater")
+
+
+def use(pawn, item):
+    if not water(pawn).call_method("DebugPrepareUse", (item,)):
+        raise RuntimeError(f"{item} nicht im Inventar")
+    return pawn.call_method("ItemUsed_Server")
+
+
+def bauplan_a():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    give(pawn, PLAN, 2)
+    st["m"]["p0"] = (water(pawn).call_method("DebugCountItem", (PLAN,)), learned(host))
+    r = use(pawn, PLAN)
+    print(f"{TAG} Bauplan benutzt: Rückgabe {r}")
+
+
+def bauplan_b():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    n0, k0 = st["m"]["p0"]
+    n1, k1 = water(pawn).call_method("DebugCountItem", (PLAN,)), learned(host)
+    print(f"{TAG} nach dem ersten Bauplan: {n0} -> {n1} Baupläne, neu gelernt {sorted(k1 - k0)}")
+    if ("Workbench", "Building_Decoration_Carpet_001") not in k1:
+        err("Teppich 1 nach dem Bauplan nicht gelernt")
+    if n1 != n0 - 1:
+        err(f"Bauplan nicht verbraucht ({n0} -> {n1})")
+    st["m"]["p1"] = n1
+    use(pawn, PLAN)
+
+
+def bauplan_c():
+    host, _ = controllers_server()
+    n2 = water(host.get_controlled_pawn()).call_method("DebugCountItem", (PLAN,))
+    print(f"{TAG} zweiter Bauplan (schon bekannt): {st['m']['p1']} -> {n2}")
+    if n2 != st["m"]["p1"]:
+        err(f"bekannter Bauplan wurde verbraucht ({st['m']['p1']} -> {n2})")
+
+
 PARTS = {
+    "bauplan": [(12.0, bauplan_a), (14.0, bauplan_b), (16.0, bauplan_c), (17.0, None)],
     "auto": [(12.0, auto_open), (13.5, auto_start), (24.0, auto_check), (25.0, None)],
     "figur": [(12.0, figur_start), (22.0, figur_check), (23.0, None)],
     "station_xp": [(12.0, station_xp_start), (13.0, station_away), (30.0, station_check(10, "2 Truhen an der Werkbank")), (31.0, None)],

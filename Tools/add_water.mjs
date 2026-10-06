@@ -259,7 +259,8 @@ async function ensureFn(bp, name, params) {
 // ---------- 4) BP_AshPlayerCharacter: leerer Krug zurück ----------
 // Überschreibt ESRPG BP_Character_Player.ItemUsed_Server (Server; läuft, wenn ein Gegenstand benutzt wurde). Inhalt wie das
 // Original (04.10.2026 abgelesen: Fähigkeit des Gegenstands auslösen, Verbrauchbares verbrauchen), dazu vor dem Verbrauch
-// AC_AshWater.OnItemUsed(ID). Eintrag in docs/esrpg-changes.md. Ändert ESRPG die Funktion, hier nachziehen.
+// AC_AshWater.OnItemUsed(ID) und AC_AshProfessions.OnPlanUsed(ID) (Bauplan lernen; bekannt -> nicht verbrauchen, Crafting 06.10.).
+// Eintrag in docs/esrpg-changes.md. Ändert ESRPG die Funktion, hier nachziehen.
 {
   if (!(await graphNames(PLAYER)).includes("ItemUsed_Server")) await call("add_function_graph", { blueprint: { refPath: PLAYER }, graph_name: "ItemUsed_Server" });
   const graph = { refPath: `${PLAYER}:ItemUsed_Server` };
@@ -271,7 +272,8 @@ async function ensureFn(bp, name, params) {
   (bind ok (Abilities|TrytoUseAbility (Variables|Default|GetAbilitySystemComponent) (ItemsLibrary|Property|GetItemAbilityHandle item) (ItemsLibrary|Property|GetItemUseAbility item)))
   (if ok
     (Class|ACAshWater|OnItemUsed :self (Variables|Default|GetAshWater) :ItemID (ItemsLibrary|Property|GetItemID item))
-    (if (ItemsLibrary|State|ItemIsConsumable item)
+    (bind keep (Class|ACAshProfessions|OnPlanUsed :self (Variables|Default|GetAshProfessions) :ItemID (ItemsLibrary|Property|GetItemID item)))
+    (if (and (ItemsLibrary|State|ItemIsConsumable item) (not keep))
       (Interfaces|BPIPlayer|ItemsAndResources|TrytoConsumeItemBPI(Message) (Pawn|GetController) cont slot)
       (return true)
       (else

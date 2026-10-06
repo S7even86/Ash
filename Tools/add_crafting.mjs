@@ -449,6 +449,67 @@ const PROF_C = `${PROF}_C`;
   await compile(PROF);
 }
 
+// ---------- 3b) Baupläne: Gegenstand Ash_Plan_<Rezept> lehrt beim Benutzen das Rezept (einmal gelernt, immer herstellbar) ----------
+// Die Gegenstände legt Tools/ash_tables/apply_plans.py an. Ihre Fähigkeit BP_AshAbility_Plan beendet sich nur (Benutzen gelingt,
+// ESRPG verbraucht dann den Gegenstand); gelernt wird in BP_AshPlayerCharacter.ItemUsed_Server über OnPlanUsed (Tools/add_water.mjs
+// Abschnitt 4). Kennt der Spieler das Rezept schon: Meldung, der Bauplan bleibt liegen.
+{
+  const ABILITY = `${CRAFT}/BP_AshAbility_Plan.BP_AshAbility_Plan`;
+  const graph = { refPath: `${ABILITY}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(event EventUse
+  (Actor|DestroyActor))` });
+  await compile(ABILITY);
+
+  const OWNER = "(Components|GetOwner)";
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const GET = (arr, i) => `(Utilities|Array|Get(acopy) ${T(arr)} ${i})`;
+  const HANDLE = (table, row) => `(Utilities|Struct|MakeDataTableRowHandle :DataTable "${table}" :RowName ${row})`;
+  const MGR = `(Utilities|Casting|CastToBP_PlayerManagerComponent :Object (Actor|GetComponentbyClass :self (Pawn|GetController :self p) :ComponentClass "${MGR_C}"))`;
+  await writeFn(PROF, "KnowsRecipe", [["RecipeName", "name"], ["bKnown", "bool", "out"]], `(fn KnowsRecipe (RecipeName)
+  ; hat der Spieler das Rezept (für seine erste Liste) schon gelernt? Start-Rezepte gelten als bekannt
+  (bind idx (Utilities|Array|FindItem ${T("RecipeNames")} RecipeName))
+  (if (>= idx 0)
+    (if (== ${GET("RecipeUnlock", "idx")} "Start")
+      (return true)
+      (else
+        (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+          (:then
+            (bind mgr ${MGR}
+              (:then
+                (return (Utilities|Array|ContainsItem (Class|BPPlayerManagerComponent|GetAdditionalBlueprints :self mgr)
+                  (Utilities|Struct|MakeSTRAdditionalBlueprint ${HANDLE(LISTS, GET("RecipeList1", "idx"))} ${HANDLE(RECIPES, "RecipeName")}))))
+              (:CastFailed
+                (return false))))
+          (:CastFailed
+            (return false)))))
+    (else
+      (return false))))`);
+  await writeFn(PROF, "OnPlanUsed", [["ItemID", "name"], ["bKeep", "bool", "out"]], `(fn OnPlanUsed (ItemID)
+  ; Server, aus ItemUsed_Server: Ash_Plan_<Rezept> -> Rezept lernen; schon bekannt -> Meldung und bKeep (nicht verbrauchen)
+  (bind s (Utilities|String|ToString(Name) ItemID))
+  (if (Utilities|String|StartsWith :SourceString s :InPrefix "Ash_Plan_")
+    (bind r (Utilities|String|StringToName (Utilities|String|RightChop :SourceString s :Count 9)))
+    (bind known (CallFunction|KnowsRecipe :RecipeName r))
+    (if known
+      (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+        (:then
+          (bind mgr ${MGR}
+            (:then
+              (Class|BPPlayerManagerComponent|AddEventMessage(Client) :self mgr :Text (Utilities|Text|ToText(String) "Diesen Bauplan kennst du schon.") :TextColor "(R=1.000000,G=0.800000,B=0.200000,A=1.000000)")
+              (return true))
+            (:CastFailed
+              (return true))))
+        (:CastFailed
+          (return true)))
+      (else
+        (bind ok (CallFunction|LearnRecipe :RecipeName r))
+        (return false)))
+    (else
+      (return false))))`);
+  await compile(PROF);
+}
+
 // ---------- 4) ESRPG BP_PlayerManagerComponent: Starten/Abbrechen an Stationen meldet sich bei AC_AshProfessions ----------
 // Eingriff in ESRPG (docs/esrpg-changes.md, Sicherung Ash/Saved/VendorBackup/2026-10-06-crafting). Original (06.10. abgelesen):
 //   StartCrafting_Server = (Crafting|StartCrafting (GetCurrentCraftingComponent) Blueprint Amount (GetPlayerInventory))
