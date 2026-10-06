@@ -562,7 +562,7 @@ Ofen brennen) kommen ohne Wasser aus der Herstellung. Nach Änderungen im Bluepr
 
 | Punkt | Wo | Stand |
 |---|---|---|
-| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **fehlt überall – im Tal kann nicht gebaut werden** |
+| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **seit 06.10. gesetzt** (`Tools/fix_valley_landscape_build.py`, Prüfung `check_valley_build.py`). Neue Landschafts-Teile brauchen beides wieder. Ein Fundament wirklich setzen = Handtest |
 | Bauverbot | Actor `BP_BlockBuildingZone` (ESRPG) bzw. Trigger mit Tag `BlockBuildingZone` | noch keine (z. B. um Lager, Ruine) |
 | Fällbare Bäume / Sammelpflanzen | `FT_AshTree_*`, `FT_AshCollectable_*` | ok (nur-Server-Spawn an, nicht versteckbar, Bäume wie ESRPG `BlockAll`, Pflanzen `StaticFoliage`) |
 | Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | **keine Physik-Materialien** – überall „Standard“ |
