@@ -31,7 +31,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -104,7 +104,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -166,7 +166,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -250,7 +250,7 @@
 			}
 		],
 		"RequiredTime": 25,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -334,7 +334,7 @@
 			}
 		],
 		"RequiredTime": 18,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -418,7 +418,7 @@
 			}
 		],
 		"RequiredTime": 25,
-		"Experience": 25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -502,7 +502,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 7,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -597,7 +597,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 18,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -692,7 +692,7 @@
 			}
 		],
 		"RequiredTime": 45,
-		"Experience": 14,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -787,7 +787,7 @@
 			}
 		],
 		"RequiredTime": 17,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -871,7 +871,7 @@
 			}
 		],
 		"RequiredTime": 9,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -966,7 +966,7 @@
 			}
 		],
 		"RequiredTime": 13,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -1028,7 +1028,7 @@
 			}
 		],
 		"RequiredTime": 7,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -1112,7 +1112,7 @@
 			}
 		],
 		"RequiredTime": 14,
-		"Experience": 9,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -1185,7 +1185,7 @@
 			}
 		],
 		"RequiredTime": 7,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -1247,7 +1247,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -1320,7 +1320,7 @@
 			}
 		],
 		"RequiredTime": 9,
-		"Experience": 7,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -1382,7 +1382,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -1491,7 +1491,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1518,7 +1518,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1545,7 +1545,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1572,7 +1572,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1599,7 +1599,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1626,7 +1626,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1653,7 +1653,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1680,7 +1680,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1707,7 +1707,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1734,7 +1734,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1761,7 +1761,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1788,7 +1788,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1815,7 +1815,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1853,7 +1853,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1891,7 +1891,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -1930,7 +1930,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -1977,7 +1977,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2004,7 +2004,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2042,7 +2042,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2069,7 +2069,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2096,7 +2096,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2134,7 +2134,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2172,7 +2172,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2210,7 +2210,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2248,7 +2248,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2286,7 +2286,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2324,7 +2324,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2362,7 +2362,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2400,7 +2400,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2427,7 +2427,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2454,7 +2454,7 @@
 			}
 		],
 		"RequiredTime": 0,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [],
@@ -2504,7 +2504,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -2577,7 +2577,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -2638,7 +2638,7 @@
 			}
 		],
 		"RequiredTime": 1,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -2699,7 +2699,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -2760,7 +2760,7 @@
 			}
 		],
 		"RequiredTime": 1,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -2810,7 +2810,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -2860,7 +2860,7 @@
 			}
 		],
 		"RequiredTime": 1,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -2910,7 +2910,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -2960,7 +2960,7 @@
 			}
 		],
 		"RequiredTime": 1,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3010,7 +3010,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3082,7 +3082,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3144,7 +3144,7 @@
 			}
 		],
 		"RequiredTime": 18,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3217,7 +3217,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3278,7 +3278,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3350,7 +3350,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3428,7 +3428,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3506,7 +3506,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3562,7 +3562,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3623,7 +3623,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3693,7 +3693,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3752,7 +3752,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3802,7 +3802,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3863,7 +3863,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3913,7 +3913,7 @@
 			}
 		],
 		"RequiredTime": 1,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -3963,7 +3963,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4013,7 +4013,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4063,7 +4063,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4122,7 +4122,7 @@
 			}
 		],
 		"RequiredTime": 25,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4181,7 +4181,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4265,7 +4265,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4338,7 +4338,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4422,7 +4422,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4495,7 +4495,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4568,7 +4568,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4641,7 +4641,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4703,7 +4703,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4753,7 +4753,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4814,7 +4814,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4876,7 +4876,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4938,7 +4938,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -4988,7 +4988,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5050,7 +5050,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5112,7 +5112,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5165,7 +5165,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5218,7 +5218,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5282,7 +5282,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5335,7 +5335,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5388,7 +5388,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5450,7 +5450,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5534,7 +5534,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5596,7 +5596,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5657,7 +5657,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 35,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5732,7 +5732,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 60,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5796,7 +5796,7 @@
 			}
 		],
 		"RequiredTime": 25,
-		"Experience": 25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5871,7 +5871,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 35,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5924,7 +5924,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -5977,7 +5977,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6030,7 +6030,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6094,7 +6094,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6169,7 +6169,7 @@
 			}
 		],
 		"RequiredTime": 25,
-		"Experience": 25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6222,7 +6222,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6275,7 +6275,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6339,7 +6339,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6403,7 +6403,7 @@
 			}
 		],
 		"RequiredTime": 25,
-		"Experience": 25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6467,7 +6467,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 60,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6520,7 +6520,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6584,7 +6584,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6659,7 +6659,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 30,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6723,7 +6723,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6798,7 +6798,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 30,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6882,7 +6882,7 @@
 			}
 		],
 		"RequiredTime": 55,
-		"Experience": 40,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -6966,7 +6966,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 30,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7028,7 +7028,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7205,7 +7205,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7255,7 +7255,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7330,7 +7330,7 @@
 			}
 		],
 		"RequiredTime": 120,
-		"Experience": 120,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7394,7 +7394,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 60,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7444,7 +7444,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7494,7 +7494,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7555,7 +7555,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7654,7 +7654,7 @@
 			}
 		],
 		"RequiredTime": 24,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7753,7 +7753,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7863,7 +7863,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7940,7 +7940,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 0.25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -7993,7 +7993,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 0.25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8046,7 +8046,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 0.25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8121,7 +8121,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8205,7 +8205,7 @@
 			}
 		],
 		"RequiredTime": 14,
-		"Experience": 18,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8289,7 +8289,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 14,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8362,7 +8362,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8446,7 +8446,7 @@
 			}
 		],
 		"RequiredTime": 13,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8519,7 +8519,7 @@
 			}
 		],
 		"RequiredTime": 14,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8603,7 +8603,7 @@
 			}
 		],
 		"RequiredTime": 24,
-		"Experience": 0.5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8670,7 +8670,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 1.5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8748,7 +8748,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8837,7 +8837,7 @@
 			}
 		],
 		"RequiredTime": 300,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -8928,7 +8928,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 0.1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9012,7 +9012,7 @@
 			}
 		],
 		"RequiredTime": 180,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9111,7 +9111,7 @@
 			}
 		],
 		"RequiredTime": 180,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9210,7 +9210,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9277,7 +9277,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 0.15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9355,7 +9355,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9454,7 +9454,7 @@
 			}
 		],
 		"RequiredTime": 45,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9542,7 +9542,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9624,7 +9624,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 0.01,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9691,7 +9691,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9764,7 +9764,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9837,7 +9837,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9910,7 +9910,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -9983,7 +9983,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10056,7 +10056,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10129,7 +10129,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10202,7 +10202,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10275,7 +10275,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10348,7 +10348,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10421,7 +10421,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10494,7 +10494,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10567,7 +10567,7 @@
 			}
 		],
 		"RequiredTime": 38,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10640,7 +10640,7 @@
 			}
 		],
 		"RequiredTime": 40,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10702,7 +10702,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10764,7 +10764,7 @@
 			}
 		],
 		"RequiredTime": 28,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10837,7 +10837,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10921,7 +10921,7 @@
 			}
 		],
 		"RequiredTime": 40,
-		"Experience": 1.5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -10983,7 +10983,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11056,7 +11056,7 @@
 			}
 		],
 		"RequiredTime": 23,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11118,7 +11118,7 @@
 			}
 		],
 		"RequiredTime": 25,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11180,7 +11180,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11242,7 +11242,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11304,7 +11304,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11366,7 +11366,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11428,7 +11428,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11490,7 +11490,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11552,7 +11552,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 0.5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11625,7 +11625,7 @@
 			}
 		],
 		"RequiredTime": 26,
-		"Experience": 0.5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11709,7 +11709,7 @@
 			}
 		],
 		"RequiredTime": 22,
-		"Experience": 0.35,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11793,7 +11793,7 @@
 			}
 		],
 		"RequiredTime": 22,
-		"Experience": 0.35,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11866,7 +11866,7 @@
 			}
 		],
 		"RequiredTime": 18,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -11939,7 +11939,7 @@
 			}
 		],
 		"RequiredTime": 18,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12034,7 +12034,7 @@
 			}
 		],
 		"RequiredTime": 120,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12118,7 +12118,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12191,7 +12191,7 @@
 			}
 		],
 		"RequiredTime": 18,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12266,7 +12266,7 @@
 			}
 		],
 		"RequiredTime": 80,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12341,7 +12341,7 @@
 			}
 		],
 		"RequiredTime": 18,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12422,7 +12422,7 @@
 			}
 		],
 		"RequiredTime": 28,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12503,7 +12503,7 @@
 			}
 		],
 		"RequiredTime": 38,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12573,7 +12573,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12657,7 +12657,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12725,7 +12725,7 @@
 			}
 		],
 		"RequiredTime": 24,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12781,7 +12781,7 @@
 			}
 		],
 		"RequiredTime": 24,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12837,7 +12837,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 0.1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12896,7 +12896,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -12958,7 +12958,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13031,7 +13031,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13126,7 +13126,7 @@
 			}
 		],
 		"RequiredTime": 90,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13188,7 +13188,7 @@
 			}
 		],
 		"RequiredTime": 16,
-		"Experience": 0.1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13252,7 +13252,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13336,7 +13336,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13431,7 +13431,7 @@
 			}
 		],
 		"RequiredTime": 35,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13515,7 +13515,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13588,7 +13588,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13661,7 +13661,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13734,7 +13734,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13807,7 +13807,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13880,7 +13880,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -13953,7 +13953,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14037,7 +14037,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14099,7 +14099,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14183,7 +14183,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14254,7 +14254,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14313,7 +14313,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14372,7 +14372,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14431,7 +14431,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14501,7 +14501,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14591,7 +14591,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14681,7 +14681,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14760,7 +14760,7 @@
 			}
 		],
 		"RequiredTime": 16,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14850,7 +14850,7 @@
 			}
 		],
 		"RequiredTime": 60,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14918,7 +14918,7 @@
 			}
 		],
 		"RequiredTime": 28,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -14991,7 +14991,7 @@
 			}
 		],
 		"RequiredTime": 32,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15053,7 +15053,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15112,7 +15112,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15193,7 +15193,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15263,7 +15263,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 1,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15324,7 +15324,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15405,7 +15405,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15493,7 +15493,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15563,7 +15563,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15625,7 +15625,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15675,7 +15675,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15731,7 +15731,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15798,7 +15798,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15865,7 +15865,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15932,7 +15932,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15999,7 +15999,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -16066,7 +16066,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -16127,7 +16127,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -16197,7 +16197,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -16267,7 +16267,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -16290,6 +16290,4398 @@
 				},
 				{
 					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_StoneHatchet_Gut",
+		"ID": "Character_StoneHatchet_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E9127B9D43093DB075A099B77321517E\", \"A sharp stone hatchet for harvesting wood from trees.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_1.T_Icon_Hatchet_1'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_StoneHatchet_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SharpStone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_StoneHatchet_Meister",
+		"ID": "Character_StoneHatchet_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E9127B9D43093DB075A099B77321517E\", \"A sharp stone hatchet for harvesting wood from trees.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_1.T_Icon_Hatchet_1'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_StoneHatchet_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SharpStone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_StonePickaxe_Gut",
+		"ID": "Character_StonePickaxe_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"1EC8B63943E6F07C974C4192A48FF23D\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_1.T_Icon_Pickaxe_1'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_StonePickaxe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SharpStone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_StonePickaxe_Meister",
+		"ID": "Character_StonePickaxe_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"1EC8B63943E6F07C974C4192A48FF23D\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_1.T_Icon_Pickaxe_1'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_StonePickaxe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SharpStone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_StoneShovel_Gut",
+		"ID": "Character_StoneShovel_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A718FF0D422FD56772F6B7928ED32C51\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StoneShovel.T_Icon_StoneShovel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_StoneShovel_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SharpStone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_StoneShovel_Meister",
+		"ID": "Character_StoneShovel_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A718FF0D422FD56772F6B7928ED32C51\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StoneShovel.T_Icon_StoneShovel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_StoneShovel_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SharpStone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_Mallet_Gut",
+		"ID": "Character_Mallet_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F891B5504A7A72342EF82A94F5D8207E\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Mallet.T_Icon_Mallet'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_Mallet_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 4,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_Mallet_Meister",
+		"ID": "Character_Mallet_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F891B5504A7A72342EF82A94F5D8207E\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Mallet.T_Icon_Mallet'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_Mallet_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 4,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Knife_Gut",
+		"ID": "Ash_Recipe_Knife_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Knife.Desc\", \"Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade.T_Icon_Throwing_Blade'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SharpStone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Knife_Meister",
+		"ID": "Ash_Recipe_Knife_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Knife.Desc\", \"Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade.T_Icon_Throwing_Blade'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SharpStone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_WoodenClub_Gut",
+		"ID": "Character_WoodenClub_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"899F5E444BFF8685278051B465936309\", \"Simple wooden club.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Club.T_Icon_Club'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Club_001_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_WoodenClub_Meister",
+		"ID": "Character_WoodenClub_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"899F5E444BFF8685278051B465936309\", \"Simple wooden club.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Club.T_Icon_Club'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Club_001_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 16,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_WoodenSpear_Gut",
+		"ID": "Character_WoodenSpear_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"BBD92AF24DC786EB2333FA80161B5E10\", \"Simple wooden spear. An easily made melee weapon.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_1.T_Icon_Spear_1'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_WoodenSpear_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Spear"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Spear"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Character_WoodenSpear_Meister",
+		"ID": "Character_WoodenSpear_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"BBD92AF24DC786EB2333FA80161B5E10\", \"Simple wooden spear. An easily made melee weapon.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_1.T_Icon_Spear_1'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_WoodenSpear_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 16,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Spear"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Spear"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_BigClub_Gut",
+		"ID": "Equipment_BigClub_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"D21C964C4CD4F3713D00DB9CE54B2829\", \"A heavy two-handed piece of wood. Use it! If that fails, run away!\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_Club.T_Icon_Weapon_TH_Club'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_BigClub_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 24,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 18,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.TwoHanded"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.TwoHanded"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_BigClub_Meister",
+		"ID": "Equipment_BigClub_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"D21C964C4CD4F3713D00DB9CE54B2829\", \"A heavy two-handed piece of wood. Use it! If that fails, run away!\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_Club.T_Icon_Weapon_TH_Club'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_BigClub_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 32,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 18,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.TwoHanded"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.TwoHanded"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Bone_Hammer_Gut",
+		"ID": "Weapon_Bone_Hammer_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B7865C364F9EB067BDFA41BEAA51BD68\", \"Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_002.T_Icon_Hammer_002'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Bone_Hammer_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 9,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Quest_Bones"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 13,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Bone_Hammer_Meister",
+		"ID": "Weapon_Bone_Hammer_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B7865C364F9EB067BDFA41BEAA51BD68\", \"Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_002.T_Icon_Hammer_002'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Bone_Hammer_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Quest_Bones"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 13,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Bone_Polearm_Gut",
+		"ID": "Weapon_Bone_Polearm_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A2F1394444156ED6178D0C82E991D3DF\", \"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_002.T_Icon_Polearm_002'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Bone_Polearm_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 11,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Quest_Bones"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 14,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Bone_Polearm_Meister",
+		"ID": "Weapon_Bone_Polearm_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A2F1394444156ED6178D0C82E991D3DF\", \"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_002.T_Icon_Polearm_002'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Bone_Polearm_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 14,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Quest_Bones"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 14,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Bow_Gut",
+		"ID": "Weapon_Bow_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"51C5C0E7491FC945EA257C87CA9D1A90\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Bow_Gut"
+				},
+				"Amount": 1,
+				"Charges": 1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 9,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 18,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 30,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance.Bow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Bow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Charging"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo.Arrow"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Bow_Meister",
+		"ID": "Weapon_Bow_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"51C5C0E7491FC945EA257C87CA9D1A90\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Bow_Meister"
+				},
+				"Amount": 1,
+				"Charges": 1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 24,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 30,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance.Bow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Bow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Charging"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo.Arrow"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Crossbow_Gut",
+		"ID": "Weapon_Crossbow_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"12944F304B11C5D17E4579B1C5E3C90C\", \"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Crossbow.T_Icon_Crossbow'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Crossbow_Gut"
+				},
+				"Amount": 1,
+				"Charges": 1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Plank"
+				},
+				"Amount": 9,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 18,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 60,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable.Rechargeable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Crossbow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Crossbow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo.Bolt"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.UsedAtStart"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Crossbow_Meister",
+		"ID": "Weapon_Crossbow_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"12944F304B11C5D17E4579B1C5E3C90C\", \"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Crossbow.T_Icon_Crossbow'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Crossbow_Meister"
+				},
+				"Amount": 1,
+				"Charges": 1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Plank"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 24,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 60,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable.Rechargeable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Crossbow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Crossbow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo.Bolt"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.UsedAtStart"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_RopeShoes_Gut",
+		"ID": "Equipment_RopeShoes_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"888194584EE4F8BD009BA9B13FA12089\", \"For those that like to feel the deck beneath their feet and the sand between their toes.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopeShoes.T_Icon_Equip_RopeShoes'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_RopeShoes_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 15,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_RopeShoes_Meister",
+		"ID": "Equipment_RopeShoes_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"888194584EE4F8BD009BA9B13FA12089\", \"For those that like to feel the deck beneath their feet and the sand between their toes.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopeShoes.T_Icon_Equip_RopeShoes'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_RopeShoes_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 20,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_RopeGloves_Gut",
+		"ID": "Equipment_RopeGloves_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E3FF76D24E1B477771B19AAB4D2B17EA\", \"Years of not-so-honest hard work has worn away these once pristine gloves.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopeGloves.T_Icon_Equip_RopeGloves'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_RopeGloves_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Hands"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_RopeGloves_Meister",
+		"ID": "Equipment_RopeGloves_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E3FF76D24E1B477771B19AAB4D2B17EA\", \"Years of not-so-honest hard work has worn away these once pristine gloves.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopeGloves.T_Icon_Equip_RopeGloves'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_RopeGloves_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 16,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Hands"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_RopePants_Gut",
+		"ID": "Equipment_RopePants_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"8C360982450BA5A61192AA9E4E375F85\", \"These pants are an indicator of carelessness and laziness. But they look stylish.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopePants.T_Icon_Equip_RopePants'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_RopePants_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 18,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Pants"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_RopePants_Meister",
+		"ID": "Equipment_RopePants_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"8C360982450BA5A61192AA9E4E375F85\", \"These pants are an indicator of carelessness and laziness. But they look stylish.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopePants.T_Icon_Equip_RopePants'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_RopePants_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 24,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Pants"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_WoodenHat_Gut",
+		"ID": "Equipment_WoodenHat_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"310EF56F44D5D0F2E8B52591E5698C3B\", \"Not too trendy hat. But head protection is more important, isn\\'t it?\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_WoodenHat.T_Icon_Equip_WoodenHat'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_WoodenHat_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_WoodenHat_Meister",
+		"ID": "Equipment_WoodenHat_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"310EF56F44D5D0F2E8B52591E5698C3B\", \"Not too trendy hat. But head protection is more important, isn\\'t it?\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_WoodenHat.T_Icon_Equip_WoodenHat'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_WoodenHat_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Linen_Body_Gut",
+		"ID": "Ash_Recipe_Linen_Body_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen_Body.Desc\", \"Einfaches Hemd aus Leinen. Luftig und kaum wärmend.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_TShirt.T_Icon_Equip_TShirt'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Linen_Body_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Linen"
+				},
+				"Amount": 9,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Body"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Linen_Body_Meister",
+		"ID": "Ash_Recipe_Linen_Body_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen_Body.Desc\", \"Einfaches Hemd aus Leinen. Luftig und kaum wärmend.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_TShirt.T_Icon_Equip_TShirt'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Linen_Body_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Linen"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Body"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Linen_Legs_Gut",
+		"ID": "Ash_Recipe_Linen_Legs_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen_Legs.Desc\", \"Einfache Hose aus Leinen. Luftig und kaum wärmend.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Pants.T_Icon_Equip_Pants'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Linen_Legs_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Linen"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Pants"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Linen_Legs_Meister",
+		"ID": "Ash_Recipe_Linen_Legs_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen_Legs.Desc\", \"Einfache Hose aus Leinen. Luftig und kaum wärmend.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Pants.T_Icon_Equip_Pants'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Cloth_Linen_Legs_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Linen"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Pants"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_MetalHatchet_Gut",
+		"ID": "Workbench_MetalHatchet_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"826DF4164960A1D63E46089BCBD40CF8\", \"A sharp metal hatchet for harvesting wood from trees.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_2.T_Icon_Hatchet_2'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalHatchet_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_MetalHatchet_Meister",
+		"ID": "Workbench_MetalHatchet_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"826DF4164960A1D63E46089BCBD40CF8\", \"A sharp metal hatchet for harvesting wood from trees.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_2.T_Icon_Hatchet_2'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalHatchet_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_MetalPickaxe_Gut",
+		"ID": "Workbench_MetalPickaxe_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B85F497B4C231929B10860BD7FEFD651\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_2.T_Icon_Pickaxe_2'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalPickaxe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_MetalPickaxe_Meister",
+		"ID": "Workbench_MetalPickaxe_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B85F497B4C231929B10860BD7FEFD651\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_2.T_Icon_Pickaxe_2'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalPickaxe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_Shovel_Gut",
+		"ID": "Workbench_Shovel_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"AB1BDFC84B3703F81D2BC58E57578055\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Shovel.T_Icon_Shovel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_Shovel_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_Shovel_Meister",
+		"ID": "Workbench_Shovel_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"AB1BDFC84B3703F81D2BC58E57578055\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Shovel.T_Icon_Shovel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_Shovel_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_Sword_Gut",
+		"ID": "Workbench_Sword_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"EA0DA3DC45242D6310507ABFCE33DCC3\", \"Curved metal sword. The undisputed ruler of short-range combat.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_002.T_Icon_Sword_002'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Sword_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_Sword_Meister",
+		"ID": "Workbench_Sword_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"EA0DA3DC45242D6310507ABFCE33DCC3\", \"Curved metal sword. The undisputed ruler of short-range combat.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_002.T_Icon_Sword_002'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Sword_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_MetalSpear_Gut",
+		"ID": "Workbench_MetalSpear_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"2205F5B14CA803561AA3AAA5647E6301\", \"A powerful spear tipped with metal.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_2.T_Icon_Spear_2'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_MetalSpear_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 11,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 15,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Spear"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Spear"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Workbench_MetalSpear_Meister",
+		"ID": "Workbench_MetalSpear_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"2205F5B14CA803561AA3AAA5647E6301\", \"A powerful spear tipped with metal.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_2.T_Icon_Spear_2'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_MetalSpear_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 14,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 20,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Spear"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Spear"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Axe_Gut",
+		"ID": "Weapon_Metal_Axe_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B33ACC954AA26D32FE3499BE3D6DDF6D\", \"Reliable and very heavy metal boarding axe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Axe_001.T_Icon_Axe_001'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Metal_Axe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 18,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Axe_Meister",
+		"ID": "Weapon_Metal_Axe_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B33ACC954AA26D32FE3499BE3D6DDF6D\", \"Reliable and very heavy metal boarding axe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Axe_001.T_Icon_Axe_001'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Metal_Axe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 24,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Hammer_Gut",
+		"ID": "Weapon_Metal_Hammer_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"AFEC894B43CAF1319C8E858D7DA9DBA4\", \"Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_001.T_Icon_Hammer_001'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Metal_Hammer_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 9,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 21,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 14,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Hammer_Meister",
+		"ID": "Weapon_Metal_Hammer_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"AFEC894B43CAF1319C8E858D7DA9DBA4\", \"Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_001.T_Icon_Hammer_001'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Metal_Hammer_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 28,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 14,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Polearm_Gut",
+		"ID": "Weapon_Metal_Polearm_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E52781384FF951D2C5065C8194B8D64F\", \"A dangerous and sharp weapon. A rarity in the hands of a pirate.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_001.T_Icon_Polearm_001'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Metal_Polearm_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 23,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Weapon_Metal_Polearm_Meister",
+		"ID": "Weapon_Metal_Polearm_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E52781384FF951D2C5065C8194B8D64F\", \"A dangerous and sharp weapon. A rarity in the hands of a pirate.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_001.T_Icon_Polearm_001'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Metal_Polearm_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 30,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Polearm"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_RoughIronSword_Gut",
+		"ID": "Equipment_RoughIronSword_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"FCA055C548857C0E5A211A98AE3E8887\", \"A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_RoughSword.T_Icon_Weapon_TH_RoughSword'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_RoughIronSword_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 23,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 30,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.TwoHanded"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.TwoHanded"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_RoughIronSword_Meister",
+		"ID": "Equipment_RoughIronSword_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"FCA055C548857C0E5A211A98AE3E8887\", \"A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_RoughSword.T_Icon_Weapon_TH_RoughSword'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_RoughIronSword_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 16,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 30,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 30,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.TwoHanded"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.TwoHanded"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_ElegantCutlass_Gut",
+		"ID": "Equipment_ElegantCutlass_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"BC4C0E554E47795E925BC4AF229BAB28\", \"An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana).\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_ElegantSword.T_Icon_Weapon_TH_ElegantSword'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_ElegantCutlass_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 18,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 30,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 55,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.TwoHanded"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.TwoHanded"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_ElegantCutlass_Meister",
+		"ID": "Equipment_ElegantCutlass_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"BC4C0E554E47795E925BC4AF229BAB28\", \"An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana).\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_ElegantSword.T_Icon_Weapon_TH_ElegantSword'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_ElegantCutlass_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 24,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 40,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 55,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.TwoHanded"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.TwoHanded"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_MetalJacket_Gut",
+		"ID": "Equipment_MetalJacket_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"3056C812412E36370260B6ADE92645DD\", \"Fastened tight against the cold sea air, this armor is practical and reliable.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_MetalChest.T_Icon_Equip_MetalChest'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_MetalJacket_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 38,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 15,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 35,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Body"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_MetalJacket_Meister",
+		"ID": "Equipment_MetalJacket_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"3056C812412E36370260B6ADE92645DD\", \"Fastened tight against the cold sea air, this armor is practical and reliable.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_MetalChest.T_Icon_Equip_MetalChest'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_MetalJacket_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 50,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 20,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 35,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Body"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_MetalHat_Gut",
+		"ID": "Equipment_MetalHat_Gut",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"82015B0449B1775EE117629B455496DE\", \"This one is as stylish as your effortless kills. Plus, it keeps blood off your hair.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_MetalHat.T_Icon_Equip_MetalHat'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_MetalHat_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 9,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Equipment_MetalHat_Meister",
+		"ID": "Equipment_MetalHat_Meister",
+		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"82015B0449B1775EE117629B455496DE\", \"This one is as stylish as your effortless kills. Plus, it keeps blood off your hair.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_MetalHat.T_Icon_Equip_MetalHat'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Equipment_MetalHat_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cloth"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
 				}
 			]
 		}
