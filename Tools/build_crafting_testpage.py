@@ -30,7 +30,7 @@ KEYS = """<details class="keys" id="keys" open>
         <span><kbd>I</kbd> Inventar</span>
         <span><kbd>Esc</kbd> Fenster schließen</span>
       </div>
-      <p class="rule">Der Knopf „Reparieren“ an der Werkbank ist schon getestet (06.10., alles geht). Neu ist nur die Kosten-Meldung (cf28).</p>
+      <p class="rule">Neu am Knopf „Reparieren“: die Kosten-Meldung (cf28) und dass nur noch das Werkbank-Fach repariert wird (cf29).</p>
       <ul class="known">
         <li>Die Berufs-Übersicht (Taste B) ist schlicht gehalten. Ihr Aussehen kommt später mit der Interface-Runde.</li>
         <li>Das Strohdach sieht noch aus wie das ESRPG-Holzdach (Platzhalter). Stroh hat noch das Palmblatt-Bild.</li>
@@ -52,7 +52,8 @@ ITEMS = [
         ("cf5", "Gute Qualität", "Mit Holz Stufe 2 „Steinbeil (gut)“ herstellen: es kostet das 1,5-Fache und hält länger (Haltbarkeit im Tooltip). Ist der Unterschied spürbar?"),
         ("cf6", "Mitspieler lernt für sich", "Steigt der Mitspieler auf, bekommt nur er die neuen Rezepte, der Host nicht."),
         ("cf27", "Berufe nach Speichern und Laden", "Mit Holz Stufe 2 (Bogen gelernt) speichern, Spiel beenden, laden: Stufe und Erfahrung (Taste B) stimmen, der Bogen steht noch an der Werkbank."),
-        ("cf28", "Kosten beim Reparieren", "Beschädigtes Werkzeug an der Werkbank reparieren: die Meldung nennt die Kosten, z. B. „Steinbeil repariert (2 Wood, 1 Sharp Stone, 1 Leinen).“ Die Namen aus ESRPG sind noch englisch."),
+        ("cf28", "Kosten beim Reparieren", "Beschädigtes Werkzeug ins Werkbank-Fach legen und „Reparieren“ klicken: die Meldung nennt die Kosten, z. B. „Steinbeil repariert (2 Wood, 1 Sharp Stone, 1 Leinen).“ Die Namen aus ESRPG sind noch englisch."),
+        ("cf29", "Nur was im Fach liegt", "Eine beschädigte Waffe in der Hand bzw. im Inventar lassen und „Reparieren“ klicken: sie wird NICHT repariert, die Meldung sagt, man soll sie ins Werkbank-Fach legen. Ins Fach gelegt: repariert."),
     ]),
     ("b", "Berufs-Übersicht", "Taste B", [
         ("cf22", "Übersicht mit B", "Ohne offenes Fenster B drücken: rechts erscheint „BERUFE“ mit drei Zeilen (Stufe, Erfahrung, Balken). Noch einmal B: sie verschwindet."),
@@ -109,7 +110,7 @@ def main():
     lines = ["# Testlauf Crafting – Rezepte, Berufe, Qualität, Stoff/Stroh/Knochen, Wasserbehälter", "",
              "Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf-crafting.html`, gebaut mit "
              "`Tools/build_crafting_testpage.py`). Karte L_AshTests, Play mit 2 Spielern als Listen Server. "
-             "Der Knopf „Reparieren“ ist schon getestet (06.10.).", ""]
+             "Neu am Knopf „Reparieren“: Kosten-Meldung und nur noch das Werkbank-Fach (cf28, cf29).", ""]
     for g, t, h, items in ITEMS:
         lines += [f"## {t} ({h})", ""]
         lines += [f"- [ ] **{i}** {name}: {text}" for i, name, text in items]

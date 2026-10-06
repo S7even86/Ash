@@ -1,6 +1,6 @@
 # Testlauf Crafting – Rezepte, Berufe, Qualität, Stoff/Stroh/Knochen, Wasserbehälter
 
-Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf-crafting.html`, gebaut mit `Tools/build_crafting_testpage.py`). Karte L_AshTests, Play mit 2 Spielern als Listen Server. Der Knopf „Reparieren“ ist schon getestet (06.10.).
+Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf-crafting.html`, gebaut mit `Tools/build_crafting_testpage.py`). Karte L_AshTests, Play mit 2 Spielern als Listen Server. Neu am Knopf „Reparieren“: Kosten-Meldung und nur noch das Werkbank-Fach (cf28, cf29).
 
 ## Rezepte und Berufe (Figur und Werkbank)
 
@@ -11,7 +11,8 @@ Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf
 - [ ] **cf5** Gute Qualität: Mit Holz Stufe 2 „Steinbeil (gut)“ herstellen: es kostet das 1,5-Fache und hält länger (Haltbarkeit im Tooltip). Ist der Unterschied spürbar?
 - [ ] **cf6** Mitspieler lernt für sich: Steigt der Mitspieler auf, bekommt nur er die neuen Rezepte, der Host nicht.
 - [ ] **cf27** Berufe nach Speichern und Laden: Mit Holz Stufe 2 (Bogen gelernt) speichern, Spiel beenden, laden: Stufe und Erfahrung (Taste B) stimmen, der Bogen steht noch an der Werkbank.
-- [ ] **cf28** Kosten beim Reparieren: Beschädigtes Werkzeug an der Werkbank reparieren: die Meldung nennt die Kosten, z. B. „Steinbeil repariert (2 Wood, 1 Sharp Stone, 1 Leinen).“ Die Namen aus ESRPG sind noch englisch.
+- [ ] **cf28** Kosten beim Reparieren: Beschädigtes Werkzeug ins Werkbank-Fach legen und „Reparieren“ klicken: die Meldung nennt die Kosten, z. B. „Steinbeil repariert (2 Wood, 1 Sharp Stone, 1 Leinen).“ Die Namen aus ESRPG sind noch englisch.
+- [ ] **cf29** Nur was im Fach liegt: Eine beschädigte Waffe in der Hand bzw. im Inventar lassen und „Reparieren“ klicken: sie wird NICHT repariert, die Meldung sagt, man soll sie ins Werkbank-Fach legen. Ins Fach gelegt: repariert.
 
 ## Berufs-Übersicht (Taste B)
 

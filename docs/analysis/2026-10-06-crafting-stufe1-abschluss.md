@@ -9,7 +9,7 @@ Plan `docs/superpowers/plans/2026-10-05-crafting-stufe1.md`, Spec `docs/superpow
 - **Erfahrung an Stationen:** Bekommt immer, wer den Auftrag gestartet hat, auch wenn er weggeht oder das Fenster schließt. Klappt jetzt auch, wenn zwei Spieler gleichzeitig klicken.
 - **Nachlernen:** 2 s und 10 s nach dem Erscheinen der Figur (Spielstart, Laden, Wiederbeleben) lernt jeder alle Rezepte bis zu seiner Stufe nach. Ändern wir später Rezepte, verliert kein Spielstand etwas.
 - **Qualität:** „gut“ über die Berufsstufe, „meisterhaft“ nur über Baupläne. Mehr Haltbarkeit und Wirkung, mehr Zutaten.
-- **Reparieren:** Knopf im Werkbank-Fenster. Die Meldung nennt jetzt die Kosten.
+- **Reparieren:** Knopf im Werkbank-Fenster, repariert alles im Werkbank-Fach. Die Meldung nennt die Kosten.
 - **Material:** Stoff ist jetzt Leinen. Stroh ersetzt Palmblätter. Knochenwaffen brauchen Knochen.
 - **Wasserbehälter:** Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke. Der Trinkschlauch verliert alle 40 Minuten einen Schluck. Brunnen und Wasserspeicher haben den Knopf „Behälter füllen“.
 - **Berufs-Übersicht:** Mit Taste B. Jeder sieht seine eigenen Stufen. Das Aussehen ist noch schlicht.
@@ -18,8 +18,7 @@ Alle automatischen Prüfungen sind grün: Crafting 23 von 23, Speicher-Prüfung 
 
 ## Braucht dich
 
-- **Handtest Crafting:** 28 Punkte auf der Seite „Ash Testlauf Crafting“ (https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui). Neu: Berufe nach Speichern und Laden (cf27), Kosten beim Reparieren (cf28).
-- **Reparieren:** Soll Reparieren fast heile Sachen auslassen? Jetzt repariert ein Klick alles Beschädigte, und jede Zutat kostet mindestens 1.
+- **Handtest Crafting:** 29 Punkte auf der Seite „Ash Testlauf Crafting“ (https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui). Neu: Berufe nach Speichern und Laden (cf27), Kosten beim Reparieren (cf28), nur das Werkbank-Fach wird repariert (cf29).
 - **Zweiter Editor:** Ein zweiter Unreal-Editor läuft noch (wohl das AshLager). Das Spiel läuft dann nur mit 15 bis 20 Bildern pro Sekunde. Danach prüfe ich das Wasserbecken neu.
 - **Push:** 11 lokale Commits warten auf deine Freigabe zum Push.
 - **Rezept-Liste:** Deutsche Anzeigenamen statt Tabellen-Namen? (Frage aus dem Chat „Crafting-Stationen“)
@@ -28,6 +27,7 @@ Alle automatischen Prüfungen sind grün: Crafting 23 von 23, Speicher-Prüfung 
 ## Entschieden
 
 - **Baupläne (06.10.):** Bleiben vorerst nur in der Test-Kiste. Wo sie im normalen Spiel liegen, kommt mit einer eigenen Beute-Runde.
+- **Reparieren (06.10., gebaut):** Repariert wird nur, was im Werkbank-Fach liegt. Inventar und Schnellleiste nicht mehr. Material erst aus der Werkbank, sonst aus dem Inventar. Handtest cf29.
 
 ## Platzhalter
 
@@ -52,10 +52,10 @@ Strohdach sieht aus wie das ESRPG-Holzdach. Stroh hat das Palmblatt-Bild. Trinks
 - keine Prüfung von Meldungen (Plan schon bekannt, nichts beschädigt)
 - Erfahrung von Stationsaufträgen geht verloren, solange der Starter tot ist
 - Leck-Uhr beginnt jede Sitzung neu und überspringt Grenzen während des Todes des Hosts
-- Reparieren lässt angelegte Ausrüstung aus
+- Reparieren lässt angelegte Ausrüstung aus [erledigt 06.10.: es wird nur noch das Werkbank-Fach repariert]
 - Gießkanne verbraucht 6 Glasflaschen (auch leere)
 - Anleitung nennt Class Defaults, die die Setup-Skripte überschreiben; weitere Abweichungen §22/§26/§27
-- Reparieren repariert alles Beschädigte auf einmal, jede Zutat mindestens 1 (Frage an S7even: Schwelle?)
+- Reparieren repariert alles Beschädigte auf einmal, jede Zutat mindestens 1 (Frage an S7even: Schwelle?) [erledigt 06.10.: es wird nur noch das Werkbank-Fach repariert]
 - Gegenstandsnamen in der Kosten-Meldung kommen aus ESRPG (englisch, z. B. „Wood“)
 
 ## Alle Entscheidungen, die Claude unterwegs getroffen hat (Wortlaut Ledger)

@@ -698,12 +698,13 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
       (:then
         (bind mgr ${MGR}
           (:then
-            ${MSG(`(Utilities|Text|ToText(String) "Nichts Beschädigtes gefunden.")`)})
+            ${MSG(`(Utilities|Text|ToText(String) "Nichts Beschädigtes im Werkbank-Fach. Leg es hinein und klicke dann auf „Reparieren“.")`)})
           (:CastFailed)))
       (:CastFailed))))`);
 
   await writeFn(PROF, "RepairAtStation", [], `(fn RepairAtStation ()
-  ; Server: an der offenen Werkbank alles Beschädigte reparieren – im Werkbank-Behälter, in der Schnellleiste und im Inventar
+  ; Server: an der offenen Werkbank alles Beschädigte im Werkbank-Fach reparieren (06.10. nachts, S7even: „man muss es in die Werkbank
+  ; legen“ – Inventar und Schnellleiste nicht mehr); Material erst aus der Werkbank, sonst aus dem Inventar
   (Variables|Default|SetTempFound false)
   ${LOG(`"ASH-REPAIR Server: Reparieren angefragt"`)}
   (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
@@ -721,13 +722,7 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
                       (:then
                         (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
                         (CallFunction|RepairIn :Cont cont :Station cont :Inv inv)
-                        (CallFunction|RepairIn :Cont inv :Station cont :Inv inv)
-                        (bind hb (Utilities|Casting|CastToBP_ContainerComponent :Object (Class|BPCharacterPlayer|GetHotbarContainer :self ch))
-                          (:then
-                            (CallFunction|RepairIn :Cont hb :Station cont :Inv inv)
-                            (CallFunction|RepairNothingNote))
-                          (:CastFailed
-                            (CallFunction|RepairNothingNote))))
+                        (CallFunction|RepairNothingNote))
                       (:CastFailed)))
                   (:CastFailed))
                 (else
@@ -855,7 +850,7 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
   // Aussehen wie „Take all“ (Schrift 24, Breite 200), Abstand 20 dazwischen, Titel WERKBANK
   const font = (await call("get_properties", { instance: wref("BtnTakeAll"), properties: ["textFont"] }, OT));
   await setp("BtnRepair", { text: "Reparieren", textFont: JSON.parse(font).textFont,
-    toolTipText: "Beschädigte Sachen in der Werkbank, im Inventar und in der Schnellleiste reparieren (kostet die Hälfte des fehlenden Materials)" });
+    toolTipText: "Beschädigte Sachen im Werkbank-Fach reparieren (kostet die Hälfte des fehlenden Materials, erst aus der Werkbank, sonst aus dem Inventar)" });
   await setp("SizeBox_Repair", { widthOverride: 200, bOverride_WidthOverride: true });
   const slots = (await call("GetWidgetDescription", { widgetBlueprint: wb, startWidget: wref("ButtonRow"), maxDepth: 1 }, UMG)).widgets.filter(w => w.widgetName !== "ButtonRow");
   for (const s of slots)

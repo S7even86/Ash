@@ -18,13 +18,14 @@ Teile:
 #           das einfache (7,5 statt 5); meisterhafter Bauplan lehrt das meisterhafte Rezept
 #   reparatur – Task 9: Steinbeil mit halber Haltbarkeit in der Werkbank, Material (2 Holz, 1 scharfer Stein, 1 Leinen) in der
 #           Werkbank -> repariert (50/50), Material weg; nochmal reparieren (voll) -> nichts verbraucht; zu wenig Material -> nichts
-#   reparatur_inv – Task 9 (06.10.): beschädigte Keule im Inventar, Material im Inventar, Werkbank offen -> repariert
+#   reparatur_inv – 06.10. nachts (S7even: „man muss es in die Werkbank legen“): beschädigte Keule im Inventar, Material im Inventar,
+#           Werkbank offen -> NICHT repariert, Holz bleibt
 #   anzeige – Task 11: Host Holz 150/Schmieden 300, Mitspieler Leder 50; jeder öffnet mit B seine Berufs-Übersicht ->
 #           eigene Stufen und Balken (Holz Stufe 2 zu 25 %, Leder Stufe 1 zu 50 % …); zweites B schließt nur beim Host
 #   behaelter_rezepte – Task 10: Mitspieler formt einen Tonkrug aus 4 Lehm und stellt einen Trinkschlauch her (2 Leder, 1 Sehne) ->
 #           Trinkschlauch kommt leer (0 Schlucke), Leder-Erfahrung +5
 #   reparatur_knopf / reparatur_knopf_host – 06.10.: Werkbank über den echten Weg öffnen (TryInteract), im Fenster des Mitspielers
-#           bzw. Hosts den Knopf „Reparieren“ drücken -> Keule im Inventar repariert, 2 Holz weg
+#           bzw. Hosts den Knopf „Reparieren“ drücken -> Keule im Werkbank-Fach repariert, 2 Holz aus dem Inventar weg
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 #   mehrstufig – Durchsicht 06.10.: Holz 0 -> 400 in einem Schritt -> Rezepte von Stufe 2 UND 3 gelernt
@@ -532,11 +533,11 @@ def repinv_b():
     pawn = mate.get_controlled_pawn()
     d0, w0 = st["m"]["ri0"]
     d1, w1 = prof(pawn).call_method("DebugInvDurability", ("Weapon_Club_001",)), water(pawn).call_method("DebugCountItem", ("Component_Wood",))
-    print(f"{TAG} Keule im Inventar: Haltbarkeit {d0} -> {d1} (erwartet 70), Holz {w0} -> {w1} (erwartet -2)")
-    if abs(d1 - 70.0) > 0.5:
-        err(f"Keule im Inventar nicht repariert ({d0} -> {d1})")
-    if w0 - w1 != 2:
-        err(f"Holz {w0} -> {w1}, erwartet 2 weniger")
+    print(f"{TAG} Keule im Inventar: Haltbarkeit {d0} -> {d1} (erwartet unverändert), Holz {w0} -> {w1} (erwartet unverändert)")
+    if abs(d1 - d0) > 0.5:
+        err(f"Keule im Inventar wurde repariert ({d0} -> {d1}) – repariert werden soll nur, was im Werkbank-Fach liegt")
+    if w0 != w1:
+        err(f"Holz {w0} -> {w1}, erwartet unverändert")
 
 
 # ---------------------------------------------------------------- Knopf „Reparieren“ im Werkbank-Fach (06.10.)
@@ -545,16 +546,16 @@ WB_UI = "/Game/Ash/UI/WBP_AshWorkbenchContainer"
 
 def knopf(i):
     """Teil reparatur_knopf (i = 1, Mitspieler) bzw. reparatur_knopf_host (i = 0): Werkbank über den echten Weg (TryInteract) öffnen,
-    im Fenster des Spielers den Knopf „Reparieren“ drücken -> beschädigte Keule im Inventar repariert, 2 Holz weg"""
+    im Fenster des Spielers den Knopf „Reparieren“ drücken -> beschädigte Keule im Werkbank-Fach repariert, 2 Holz aus dem Inventar weg"""
     def ctrl():
         host, mate = controllers_server()
         return mate if i else host
 
     def a():
         pawn = ctrl().get_controlled_pawn()
-        prof(pawn).call_method("DebugGiveDamaged", ("Weapon_Club_001", 35.0))
+        prof(pawn).call_method("DebugGiveToStation", (crafting_comp(bench(0)), "Weapon_Club_001", 1, 35.0))   # Keule ins Werkbank-Fach
         give(pawn, "Component_Wood", 2)
-        st["m"]["k0"] = (prof(pawn).call_method("DebugInvDurability", ("Weapon_Club_001",)), water(pawn).call_method("DebugCountItem", ("Component_Wood",)))
+        st["m"]["k0"] = (scount("Weapon_Club_001")[1], water(pawn).call_method("DebugCountItem", ("Component_Wood",)))
         prof(pawn).call_method("DebugQueueOpenBench", (bench(0),))
 
     def b():
@@ -570,8 +571,8 @@ def knopf(i):
     def c():
         pawn = ctrl().get_controlled_pawn()
         d0, w0 = st["m"]["k0"]
-        d1, w1 = prof(pawn).call_method("DebugInvDurability", ("Weapon_Club_001",)), water(pawn).call_method("DebugCountItem", ("Component_Wood",))
-        print(f"{TAG} nach dem Klick: Keule {d0} -> {d1} (erwartet 70), Holz {w0} -> {w1} (erwartet -2)")
+        d1, w1 = scount("Weapon_Club_001")[1], water(pawn).call_method("DebugCountItem", ("Component_Wood",))
+        print(f"{TAG} nach dem Klick: Keule im Fach {d0} -> {d1} (erwartet 70), Holz {w0} -> {w1} (erwartet -2)")
         if abs(d1 - 70.0) > 0.5:
             err(f"Keule nach dem Klick nicht repariert ({d0} -> {d1})")
         if w0 - w1 != 2:
