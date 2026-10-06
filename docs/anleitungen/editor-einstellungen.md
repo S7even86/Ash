@@ -567,3 +567,26 @@ Ofen brennen) kommen ohne Wasser aus der Herstellung. Nach Änderungen im Bluepr
 | Fällbare Bäume / Sammelpflanzen | `FT_AshTree_*`, `FT_AshCollectable_*` | ok (nur-Server-Spawn an, nicht versteckbar, Bäume wie ESRPG `BlockAll`, Pflanzen `StaticFoliage`) |
 | Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | seit 06.10.: Gras/Wald → `PM_Grass`, Wüste/Matsch/Pfützen/Schnee → `PM_Sand`; ungemalte (automatisch gefärbte) Flächen über das **Default Phys Material** jedes Landschafts-Teils → `PM_Grass` (`Tools/fix_valley_physmats.py`, Prüfung `check_valley_surfaces.py`: 120 Gras, 3 Sand von 123). Felsen/Klippen sind Meshes mit eigenem Material |
 | Wasser für ESRPG | Fluss/Seen › Collision › Antwort auf `WaterTrace` | Fluss/Seen selbst ignorieren es – richtig so: die AshWater-Bereiche setzen beim Spielstart Objekttyp Water und antworten auf `WaterTrace` (geprüft 06.10.: Strahl trifft an Fluss und See 2). Fluss/Seen zusätzlich antworten lassen = jede Wasserfläche doppelt |
+
+## 27. Berufe und Qualität
+
+Drei Berufe steigen beim Herstellen: **Holz und Bauhandwerk**, **Leder und Schneidern**, **Schmieden**. Jeder hat 5 Stufen.
+Eine neue Stufe schaltet Rezepte frei (Meldung im Spiel). Herstellen gibt nur Berufs-Erfahrung, keine Charakter-Erfahrung.
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| Erfahrung bis zur nächsten Stufe | `Content/Ash/Systems/Crafting/AC_AshProfessions` › Class Defaults › **Level Thresholds** | Stufe 1 bis 5: 0, 100, 300, 700, 1500. Stufe 2 nach etwa 20 einfachen Aufträgen |
+| Erfahrung je Rezept, welcher Beruf, ab welcher Stufe, Start/Beruf/Fund | Claude sagen → `Tools/ash_tables/ash_recipe_info.csv` (gebaut von `Tools/build_recipe_info.py`) → `Tools/setup_crafting.py` | Start-Rezept 5, Beruf-Rezept 10 × Leiter-Stufe; gut × 1,5, meisterhaft × 2. Nicht in den Class Defaults von Hand ändern, das Skript überschreibt sie |
+| Wer die Erfahrung an einer Station bekommt | fest: wer den Auftrag gestartet hat (auch bei geschlossenem Fenster); beim Lagerfeuer/Ofen ohne Start-Knopf, wer das Fenster zuletzt offen hatte | |
+
+**Qualität** gibt es als eigene Gegenstände mit „(gut)“ oder „(meisterhaft)“ im Namen. „Gut“ kann man mit einer höheren
+Berufsstufe herstellen, „meisterhaft“ nur mit einem gefundenen Bauplan.
+
+| Stufe | Haltbarkeit | Wirkung (Schaden, Holz-/Erzschaden, Rüstung, Kälteschutz, Hitzeschutz) | Zutaten |
+|---|---|---|---|
+| gut | × 1,5 | × 1,2 | × 1,5 (aufgerundet) |
+| meisterhaft | × 2 | × 1,4 | × 2 |
+
+Welche Gegenstände Qualitätsstufen haben: `Tools/ash_tables/ash_quality.csv` (30 Werkzeuge, Waffen, Kleidung). Die Faktoren stehen in
+`Tools/ash_tables/apply_quality.py` (LEVELS); nach einer Änderung lässt Claude `apply_quality.py` laufen, dann entstehen alle
+Qualitätszeilen neu. Reparatur an der Werkbank: Abschnitt 16.
