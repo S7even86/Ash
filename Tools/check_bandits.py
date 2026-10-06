@@ -190,6 +190,13 @@ def w_sight_check():
     t = b.get_editor_property("TargetActor")
     print(f"{TAG} Fraktion: Bandit B sieht den Spieler (ohne Treffer) – Ziel {t.get_name() if t else None}, erkannt nach {st.get('ws_seen', -1):.1f} s")
     if t != host():
+        c = b.get_controller()
+        perc = c.get_component_by_class(unreal.AIPerceptionComponent) if c else None
+        seen = [a.get_name() for a in perc.get_currently_perceived_actors(None)] if perc else None
+        known = [a.get_name() for a in perc.get_known_perceived_actors(None)] if perc else None
+        print(f"{TAG} Fraktion: Diagnose – Controller {c.get_name() if c else None}, KI an {b.get_editor_property('IsEnabledAI')}, "
+              f"Wahrnehmung an {b.get_editor_property('IsEnabledPerception')}, sieht {seen}, kennt {known}, Bedrohung {b.get_editor_property('ThreatActor')}, "
+              f"Abstand {(b.get_actor_location() - host().get_actor_location()).length():.0f}, Blick {b.get_actor_rotation().yaw:.0f}")
         err("Bandit greift den Spieler auf Sicht nicht an")
     calm_all()                 # sonst erschlägt B den Spieler (4 Treffer à 30), bevor die nächsten Teile laufen
     refill_host(host())
@@ -564,6 +571,16 @@ def sp_start():
 
 
 def sp_peek():
+    hst = host()
+    others = [x.get_actor_label() for x in unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshKampfBandit") + unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshKampfecke") + unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshUebung") if x.get_editor_property("TargetActor") == hst]
+    print(f"{TAG} Verteilen: bei t={st['t']:.1f} Ziel Spieler haben: {others}")
+    for l in SPREAD:
+        b = placed(l)
+        cm = [x for x in b.get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")][0]
+        i, n = cm.get_editor_property("SlotIndex"), max(cm.get_editor_property("SlotCount"), 1)
+        slot = hst.get_actor_location() + unreal.MathLibrary.rotate_angle_axis(unreal.Vector(130.0, 0.0, 0.0), 360.0 * i / n, unreal.Vector(0.0, 0.0, 1.0))
+        print(f"{TAG}   {l[-1]}: Platz {i}/{n}, umsetzen {cm.get_editor_property('Repositioning')}, Abstand zum Platz {(b.get_actor_location() - slot).length():.0f}, "
+              f"zum Spieler {(b.get_actor_location() - hst.get_actor_location()).length():.0f}, Tempo {b.get_velocity().length():.0f}, KI {b.get_editor_property('IsEnabledAI')}, greift an {b.get_editor_property('IsAttacking')}")
     c = host().get_actor_location()
     angs = sorted(unreal.MathLibrary.make_rot_from_x(placed(l).get_actor_location() - c).yaw % 360.0 for l in SPREAD)
     gaps = [((angs[(i + 1) % 3] - angs[i]) % 360.0) for i in range(3)]
@@ -880,7 +897,7 @@ PARTS = {
     "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
     "alarm": [(0.0, a_start), (1.0, a_hit), (2.5, a_check)],
     "ansturm": [(0.0, c_start), (6.0, c_check)],
-    "verteilen": [(0.0, sp_start), (6.0, sp_peek), (9.0, sp_peek), (12.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s, danach je Bandit ein Schlag alle 3 s
+    "verteilen": [(0.0, sp_start), (3.0, sp_peek), (5.0, sp_peek), (7.0, sp_peek), (9.0, sp_peek), (11.0, sp_peek), (12.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s, danach je Bandit ein Schlag alle 3 s
     "fluss": [(0.0, fl_start), (5.0, fl_move), (11.0, fl_check)],
 }
 WANT = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
