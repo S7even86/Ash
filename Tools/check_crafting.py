@@ -18,6 +18,7 @@ Teile:
 #           das einfache (7,5 statt 5); meisterhafter Bauplan lehrt das meisterhafte Rezept
 #   reparatur – Task 9: Steinbeil mit halber Haltbarkeit in der Werkbank, Material (2 Holz, 1 scharfer Stein, 1 Stoff) in der
 #           Werkbank -> repariert (50/50), Material weg; nochmal reparieren (voll) -> nichts verbraucht; zu wenig Material -> nichts
+#   reparatur_inv – Task 9 (06.10.): beschädigte Keule im Inventar, Material im Inventar, Werkbank offen -> repariert
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 """
@@ -502,7 +503,30 @@ def rep_d():
         err("ohne vollständiges Material wurde trotzdem verbraucht oder repariert")
 
 
+def repinv_a():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    prof(pawn).call_method("DebugGiveDamaged", ("Weapon_Club_001", 35.0))
+    give(pawn, "Component_Wood", 2)
+    prof(pawn).call_method("DebugSetStation", (crafting_comp(bench(0)),))
+    st["m"]["ri0"] = (prof(pawn).call_method("DebugInvDurability", ("Weapon_Club_001",)), water(pawn).call_method("DebugCountItem", ("Component_Wood",)))
+    prof(pawn).call_method("RepairAtStation")
+
+
+def repinv_b():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    d0, w0 = st["m"]["ri0"]
+    d1, w1 = prof(pawn).call_method("DebugInvDurability", ("Weapon_Club_001",)), water(pawn).call_method("DebugCountItem", ("Component_Wood",))
+    print(f"{TAG} Keule im Inventar: Haltbarkeit {d0} -> {d1} (erwartet 70), Holz {w0} -> {w1} (erwartet -2)")
+    if abs(d1 - 70.0) > 0.5:
+        err(f"Keule im Inventar nicht repariert ({d0} -> {d1})")
+    if w0 - w1 != 2:
+        err(f"Holz {w0} -> {w1}, erwartet 2 weniger")
+
+
 PARTS = {
+    "reparatur_inv": [(12.0, repinv_a), (14.0, repinv_b), (15.0, None)],
     "reparatur": [(12.0, rep_a), (14.0, rep_b), (16.0, rep_c), (18.0, rep_d), (19.0, None)],
     "qualitaet": [(12.0, qualitaet_a), (22.0, qualitaet_b), (23.0, None)],
     "bauplan": [(12.0, bauplan_a), (14.0, bauplan_b), (16.0, bauplan_c), (17.0, None)],

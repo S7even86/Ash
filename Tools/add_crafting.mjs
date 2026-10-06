@@ -398,19 +398,24 @@ const PROF_C = `${PROF}_C`;
         (:CastFailed)))
     (:CastFailed)))`);
   await writeFn(PROF, "WatchStation", [], `(fn WatchStation ()
-  ; Server, alle 0,5 s: hat dieser Spieler ein Stationsfenster offen, merkt sich die Station ihn (für Autocrafting)
+  ; Server, alle 0,5 s: hat dieser Spieler ein Stationsfenster offen, merkt sich die Station ihn (für Autocrafting).
+  ; Ohne Controller (tote Figur) nichts tun.
   (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
     (:then
-      (bind mgr ${MGR}
-        (:then
-          (bind cc (Class|BPPlayerManagerComponent|GetCurrentCraftingComponent :self mgr))
-          (bind n (CallFunction|PreStation :Craft cc))
-          (if (>= n 0)
-            (bind tr ${TR("cc")}
-              (:then
-                (Class|ACAshCraftTracker|RememberOpener :self tr :Ctrl (Pawn|GetController :self p)))
-              (:CastFailed))))
-        (:CastFailed)))
+      (bind c (Pawn|GetController :self p))
+      (Utilities|IsValid c
+        (:"Is Valid"
+          (bind mgr (Utilities|Casting|CastToBP_PlayerManagerComponent :Object (Actor|GetComponentbyClass :self c :ComponentClass "${MGR_C}"))
+            (:then
+              (bind cc (Class|BPPlayerManagerComponent|GetCurrentCraftingComponent :self mgr))
+              (bind n (CallFunction|PreStation :Craft cc))
+              (if (>= n 0)
+                (bind tr ${TR("cc")}
+                  (:then
+                    (Class|ACAshCraftTracker|RememberOpener :self tr :Ctrl c))
+                  (:CastFailed))))
+            (:CastFailed)))
+        (:"Is Not Valid")))
     (:CastFailed)))`);
   await writeFn(PROF, "DebugAutoStart", [["Craft", { class: CRAFT_C }], ["RecipeName", "name"]], `(fn DebugAutoStart (Craft RecipeName)
   ; nur für die Prüfungen (Server): Auftrag an der Station so starten wie das ESRPG-Autocrafting (ohne StartCrafting_Server),
@@ -542,7 +547,8 @@ const PROF_C = `${PROF}_C`;
 }
 
 // ---------- 5) Reparieren an der Werkbank (Taste G bei offenem Werkbank-Fenster) ----------
-// Server: jeder beschädigte, reparierbare Gegenstand im Werkbank-Behälter wird voll repariert. Kosten = Anteil der fehlenden
+// Server: jeder beschädigte, reparierbare Gegenstand im Werkbank-Behälter, in der Schnellleiste und im Inventar wird voll
+// repariert (06.10.: S7even wollte die Keule aus der Hand reparieren). Kosten = Anteil der fehlenden
 // Haltbarkeit × RepairShare (0,5) × Zutaten seines Rezepts, aufgerundet, mindestens 1 der ersten Zutat. Material zuerst aus der
 // Werkbank, sonst aus dem Inventar (wie ESRPG beim Herstellen: je Behälter alles oder nichts). Meldung je Gegenstand.
 // Gegenstand -> Rezept: RepairItemIDs / RepairRecipes (Tools/setup_crafting.py aus DT_Blueprints).
@@ -585,9 +591,52 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
     (else
       (return false))))`);
 
+  const LOG = text => `(Development|PrintString :InString ${text} :bPrintToScreen false :bPrintToLog true)`;
+  await writeFn(PROF, "RepairIn", [["Cont", { class: CONT_C }], ["Station", { class: CONT_C }], ["Inv", { class: CONT_C }]], `(fn RepairIn (Cont Station Inv)
+  ; Server: alle beschädigten, reparierbaren Gegenstände in Cont reparieren; Material erst aus Station, sonst aus Inv
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (for i (range 80)
+            (bind item (Container|Items|GetItem :self Cont :Slot i))
+            (bind dur (ItemsLibrary|Property|GetItemDurability :Item item))
+            (bind mx (ItemsLibrary|Property|GetItemMaxDurability :Item item))
+            (if (and (ItemsLibrary|State|ItemIsValid item) (and (ItemsLibrary|State|ItemIsRepairable :Item item) (and (> mx 0.0) (< dur mx))))
+              (Variables|Default|SetTempFound true)
+              (bind name (ItemsLibrary|Property|GetItemName :Item item))
+              (bind ok (CallFunction|GetRepairCost :ItemID (ItemsLibrary|Property|GetItemID item) :Fraction (- 1.0 (/ dur mx))))
+              ${LOG(`(Utilities|String|Append "ASH-REPAIR Gegenstand " (Utilities|String|ToString(Name) (ItemsLibrary|Property|GetItemID item)))`)}
+              (if (and ok (Container|Items|CheckRequiredItems :self Station :RequiredItems ${V("TempCost")}))
+                (Container|Items|RemoveRequiredItems :self Station :RequiredItems ${V("TempCost")})
+                (Container|Items|ChangeItemDurability :self Cont :Slot i :Value (- mx dur))
+                ${MSG(FMT("{0} repariert.", "name"))}
+                (elif (and ok (Container|Items|CheckRequiredItems :self Inv :RequiredItems ${V("TempCost")}))
+                  (Container|Items|RemoveRequiredItems :self Inv :RequiredItems ${V("TempCost")})
+                  (Container|Items|ChangeItemDurability :self Cont :Slot i :Value (- mx dur))
+                  ${MSG(FMT("{0} repariert.", "name"))}
+                  (else
+                    (if ok
+                      ${MSG(FMT("Für {0} fehlt Material.", "name"))}
+                      (else
+                        ${MSG(FMT("{0} lässt sich hier nicht reparieren.", "name"))}))))))))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
+  await writeFn(PROF, "RepairNothingNote", [], `(fn RepairNothingNote ()
+  (if (not ${V("TempFound")})
+    (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+      (:then
+        (bind mgr ${MGR}
+          (:then
+            ${MSG(`(Utilities|Text|ToText(String) "Nichts Beschädigtes gefunden.")`)})
+          (:CastFailed)))
+      (:CastFailed))))`);
+
   await writeFn(PROF, "RepairAtStation", [], `(fn RepairAtStation ()
-  ; Server: alles Beschädigte im Behälter der offenen Werkbank reparieren
+  ; Server: an der offenen Werkbank alles Beschädigte reparieren – im Werkbank-Behälter, in der Schnellleiste und im Inventar
   (Variables|Default|SetTempFound false)
+  ${LOG(`"ASH-REPAIR Server: Reparieren angefragt"`)}
   (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
     (:then
       (bind mgr ${MGR}
@@ -602,32 +651,20 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
                     (bind ch (Utilities|Casting|CastToBP_Character_Player :Object p)
                       (:then
                         (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
-                        (for i (range 80)
-                          (bind item (Container|Items|GetItem :self cont :Slot i))
-                          (bind dur (ItemsLibrary|Property|GetItemDurability :Item item))
-                          (bind mx (ItemsLibrary|Property|GetItemMaxDurability :Item item))
-                          (if (and (ItemsLibrary|State|ItemIsValid item) (and (ItemsLibrary|State|ItemIsRepairable :Item item) (and (> mx 0.0) (< dur mx))))
-                            (Variables|Default|SetTempFound true)
-                            (bind name (ItemsLibrary|Property|GetItemName :Item item))
-                            (bind ok (CallFunction|GetRepairCost :ItemID (ItemsLibrary|Property|GetItemID item) :Fraction (- 1.0 (/ dur mx))))
-                            (if (and ok (Container|Items|CheckRequiredItems :self cont :RequiredItems ${V("TempCost")}))
-                              (Container|Items|RemoveRequiredItems :self cont :RequiredItems ${V("TempCost")})
-                              (Container|Items|ChangeItemDurability :self cont :Slot i :Value (- mx dur))
-                              ${MSG(FMT("{0} repariert.", "name"))}
-                              (elif (and ok (Container|Items|CheckRequiredItems :self inv :RequiredItems ${V("TempCost")}))
-                                (Container|Items|RemoveRequiredItems :self inv :RequiredItems ${V("TempCost")})
-                                (Container|Items|ChangeItemDurability :self cont :Slot i :Value (- mx dur))
-                                ${MSG(FMT("{0} repariert.", "name"))}
-                                (else
-                                  ${MSG(FMT("Für {0} fehlt Material.", "name"))})))))
-                        (if (not ${V("TempFound")})
-                          ${MSG(`(Utilities|Text|ToText(String) "In der Werkbank liegt nichts Beschädigtes.")`)}))
+                        (CallFunction|RepairIn :Cont cont :Station cont :Inv inv)
+                        (CallFunction|RepairIn :Cont inv :Station cont :Inv inv)
+                        (bind hb (Utilities|Casting|CastToBP_ContainerComponent :Object (Class|BPCharacterPlayer|GetHotbarContainer :self ch))
+                          (:then
+                            (CallFunction|RepairIn :Cont hb :Station cont :Inv inv)
+                            (CallFunction|RepairNothingNote))
+                          (:CastFailed
+                            (CallFunction|RepairNothingNote))))
                       (:CastFailed)))
                   (:CastFailed))
                 (else
                   ${MSG(`(Utilities|Text|ToText(String) "Reparieren geht nur an der Werkbank.")`)})))
             (:"Is Not Valid"
-              ${MSG(`(Utilities|Text|ToText(String) "Öffne eine Werkbank und lege Beschädigtes hinein.")`)})))
+              ${MSG(`(Utilities|Text|ToText(String) "Öffne zum Reparieren eine Werkbank (E), dann G.")`)})))
         (:CastFailed)))
     (:CastFailed)))`);
 
@@ -649,6 +686,7 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
   }
   await writeFn(PROF, "RequestRepair", [], `(fn RequestRepair ()
   ; vom Spieler (Taste G): Server-Befehl ServerRepair
+  ${LOG(`"ASH-REPAIR Taste G gedrückt"`)}
   (CallFunction|ServerRepair))`);
 
   await writeFn(PROF, "DebugGiveToStation", [["Craft", { class: CRAFT_C }], ["ItemID", "name"], ["Amount", "int"], ["Durability", "float"]], `(fn DebugGiveToStation (Craft ItemID Amount Durability)
@@ -658,6 +696,24 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
       (Container|Items|TryAddItemsorDrop :self cont :Items (Utilities|Array|MakeArray (Utilities|Struct|MakeSTRItem (ItemsLibrary|Utility|Transformations|ItemIDToHandle :ItemID ItemID) Amount -1 Durability -1))))
     (:CastFailed)))`);
 
+  await writeFn(PROF, "DebugGiveDamaged", [["ItemID", "name"], ["Durability", "float"]], `(fn DebugGiveDamaged (ItemID Durability)
+  ; nur für die Prüfungen (Server): beschädigten Gegenstand ins Inventar der Figur
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (Container|Items|TryAddItemsorDrop :self (Class|BPCharacterPlayer|GetInventoryContainer :self ch) :Items (Utilities|Array|MakeArray (Utilities|Struct|MakeSTRItem (ItemsLibrary|Utility|Transformations|ItemIDToHandle :ItemID ItemID) 1 -1 Durability -1))))
+    (:CastFailed)))`);
+  await writeFn(PROF, "DebugInvDurability", [["ItemID", "name"], ["Durability", "float", "out"]], `(fn DebugInvDurability (ItemID)
+  ; nur für die Prüfungen: Haltbarkeit des ersten passenden Gegenstands im Inventar (-1 = keiner)
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
+      (for i (range 80)
+        (bind item (Container|Items|GetItem :self inv :Slot i))
+        (if (and (ItemsLibrary|State|ItemIsValid item) (== (ItemsLibrary|Property|GetItemID item) ItemID))
+          (return (ItemsLibrary|Property|GetItemDurability :Item item))))
+      (return -1.0))
+    (:CastFailed
+      (return -1.0))))`);
   await writeFn(PROF, "DebugStationCount", [["Craft", { class: CRAFT_C }], ["ItemID", "name"], ["Count", "int", "out"], ["Durability", "float", "out"]], `(fn DebugStationCount (Craft ItemID)
   ; nur für die Prüfungen: Anzahl eines Gegenstands im Behälter der Station und Haltbarkeit des ersten
   (Variables|Default|SetTempLevel 0)
