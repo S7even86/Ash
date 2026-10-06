@@ -6,7 +6,7 @@ if ! grep -q "^PlayNumberOfClients=2" "$ini"; then   # Teile mit Mitspieler-Fens
   echo "ASH-BANDITCHECK ABBRUCH: Play steht nicht auf 2 Spieler ($(grep "^PlayNumberOfClients" "$ini")) – Editor > Play > Number of Players = 2"; exit 2
 fi
 fail=0
-for part in ki aussehen werte rollen_nah rollen_chef bogen taumeln flucht alarm ansturm verteilen fluss ausholen fuesse; do
+for part in ki aussehen werte rollen_nah rollen_chef bogen taumeln flucht alarm ansturm verteilen fluss ausholen fuesse pfeile; do
   out=$(Tools/run_check.sh "Tools/check_bandits.py $part" ASH-BANDITCHECK "FEHLER" 2>&1 | tail -4)
   verdict=$(echo "$out" | grep -a "ASH-BANDITCHECK \(PASSED\|FAILED\)" | tail -1)
   echo "== $part: ${verdict:-KEIN URTEIL}"

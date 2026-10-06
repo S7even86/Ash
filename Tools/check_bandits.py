@@ -784,6 +784,73 @@ def ms_check():
               f"Ballen {m.get_socket_location('ball_l').z - g:.1f} / Zehe {m.get_socket_location('ball_l').z - m.get_socket_location('foot_l').z:+.1f} zum Knöchel, Kopf {m.get_socket_location('head').z - g:.1f}")
 
 
+# ---------- Pfeile (Nacht 06.10., Handtest g8: „Bogenschütze trifft selten“) ----------
+# Bogenschütze 12 m vor dem stehenden Spieler (außerhalb ThreatDistance 9 m, innerhalb RangeDistance 20 m: steht und schießt).
+# Jeder Pfeil: Abschussrichtung (Neigung), tiefster Punkt / Ende seiner Bahn gegen den Spieler.
+def pf_start():
+    calm_all()
+    b = placed("Kampf_Bandit_Bogen")
+    spot = unreal.Vector(1500.0, -400.0, 100.0)
+    b.set_actor_location(spot, False, False)
+    b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=90.0), False)
+    host().set_actor_location(spot + unreal.Vector(0.0, 1200.0, 0.0), False, False)
+    b.spawn_default_controller()
+    hit(b, host(), 1.0)
+    refill_host(host())
+    st["pf"], st["drops"], st["hp_last"], st["watch"] = {}, [], host().get_editor_property("Health"), True
+
+
+def pf_watch():
+    if "pf" not in st or st.get("pf_done"):
+        return
+    for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor):
+        cn = a.get_class().get_name()
+        if "Projectile" in cn or "Arrow" in cn:
+            k = a.get_name()
+            if k not in st["pf"]:
+                bw = placed("Kampf_Bandit_Bogen")
+                c = bw.get_controller()
+                st["pf"][k] = {"cls": cn, "pts": [], "by": bw.get_actor_rotation().yaw, "cy": c.get_control_rotation().yaw if c else None,
+                             "cp": c.get_control_rotation().pitch if c else None, "focus": (c.get_focus_actor().get_name() if c and c.get_focus_actor() else None),
+                             "aim": bw.get_editor_property("AshAimArrows"), "cdir": unreal.MathLibrary.make_rot_from_x(host().get_actor_location() - bw.get_actor_location()).yaw, "tg": (bw.get_editor_property("TargetActor").get_name() if bw.get_editor_property("TargetActor") else None), "tgt": unreal.MathLibrary.make_rot_from_x(host().get_actor_location() - a.get_actor_location()).yaw}
+            rec = st["pf"][k]
+            rec["pts"].append((round(st["t"], 2), a.get_actor_location(), a.get_velocity()))
+
+
+def pf_check():
+    st["pf_done"], st["watch"] = True, False
+    h = host().get_actor_location()
+    print(f"{TAG} Pfeile: {len(st['pf'])} Geschosse, Treffer auf den Spieler {st['drops']}, Spieler bei z {h.z:.0f}")
+    for k, r in list(st["pf"].items())[:8]:
+        p0, v0 = r["pts"][0][1], r["pts"][0][2]
+        pitch = unreal.MathLibrary.make_rot_from_x(v0).pitch if v0.length() > 1 else 0.0
+        last = r["pts"][-1][1]
+        horiz = ((last.x - p0.x) ** 2 + (last.y - p0.y) ** 2) ** 0.5
+        print(f"{TAG} Pfeil {r['cls']}: Start z {p0.z - h.z:+.0f} cm (zur Spielermitte), Tempo {v0.length():.0f}, Neigung {pitch:+.1f}°, "
+              f"Flug {horiz:.0f} cm, Ende z {last.z - h.z:+.0f}, Ende seitlich {abs(last.x - h.x):.0f} cm, Punkte {len(r['pts'])}")
+        print(f"{TAG}   Richtung Pfeil {unreal.MathLibrary.make_rot_from_x(v0).yaw:.0f}°, zum Spieler {r['tgt']:.0f}°, Bogenschütze blickt {r['by']:.0f}°, "
+              f"Controller {r['cy']}° Neigung {r['cp']}, Fokus {r.get('focus')}, zielen {r.get('aim')}, Ziel {r.get('tg')}")
+    # Grenze: ESRPG streut jeden KI-Schuss absichtlich um bis zu ±5° (BP_AIController_*.GetAccuracyVariables_BPI 5/5), dazu
+    # Abstand Bogen–Körpermitte -> höchstens 6°. Vorher (ohne Ziel-Blick, Pfeil folgt der weich drehenden Figur): 4–17°, erster
+    # Pfeil 158° daneben (Figur noch nicht zum Ziel gedreht)
+    # Fix-Prüfung: Controller-Blick liegt auf dem Spieler (Fokus) und der Pfeil weicht davon höchstens um die ESRPG-Streuung ab
+    offs = [abs((unreal.MathLibrary.make_rot_from_x(r["pts"][0][2]).yaw - r["cy"] + 180.0) % 360.0 - 180.0) for r in st["pf"].values() if r["pts"][0][2].length() > 1 and r["cy"] is not None]
+    unfocused = [r.get("focus") for r in st["pf"].values() if r.get("focus") != host().get_name()]
+    print(f"{TAG} Pfeile: Abweichung vom Controller-Ziel {[round(o, 1) for o in offs]}°, ohne Fokus auf dem Spieler: {unfocused}")
+    if len(offs) < 2:
+        err(f"Pfeile: zu wenig Schüsse in 14 s ({len(offs)})")
+    elif max(offs) > 5.5:
+        err(f"Pfeile weichen vom Ziel-Blick ab ({max(offs):.1f}°, erwartet ≤ 5,5°: ESRPG-Streuung 5°)")
+    if unfocused:
+        err(f"Bogenschütze schießt ohne Blick aufs Ziel (Fokus {unfocused})")
+    # Nachlauf des Blicks: Controller-Richtung gegen Richtung Schütze -> Spieler beim Schuss (vorher bis 17°: weiche ESRPG-Drehung)
+    lag = [abs((r["cy"] - r["cdir"] + 180.0) % 360.0 - 180.0) for r in st["pf"].values() if r.get("cdir") is not None and r["cy"] is not None]
+    print(f"{TAG} Pfeile: Blick-Nachlauf beim Schuss {[round(x, 1) for x in lag]}°")
+    if lag and max(lag) > 1.5:
+        err(f"Bogenschütze blickt beim Schuss nicht aufs Ziel (Nachlauf bis {max(lag):.1f}°, erwartet ≤ 1,5°)")
+    calm_all()
+
+
 # Teile laufen je in einer eigenen frischen Play-Sitzung (Banditen alarmieren sich im 30-m-Umkreis gegenseitig und ESRPG
 # behält Ziele/Feindlisten – in einer gemeinsamen Sitzung verfälschten sich die Teile, 03.10.). Zeiten relativ zum Start (4 s).
 # Aufruf eines Teils: Tools/run_check.sh "Tools/check_bandits.py rollen_nah" ASH-BANDITCHECK; alle: Tools/check_bandits_all.sh
@@ -798,6 +865,7 @@ PARTS = {
     "ausholen": [(0.0, at_start), (10.0, at_check)],
     "fuesse": [(0.0, ft_start), (4.0, ft_check)],
     "masse": [(0.5, ms_check)],
+    "pfeile": [(0.0, pf_start), (14.0, pf_check)],
     "bogen": [(0.0, bow_start), (12.2, bow_check)],
     "taumeln": [(0.0, s_hit1), (0.5, s_hit2), (3.5, s_hit3), (4.0, p_start), (5.1, p_parry), (5.8, p_during), (7.3, p_after)],
     "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
@@ -825,6 +893,7 @@ def tick(dt):
             at_watch()
             w_sight_watch()
             ft_watch()
+            pf_watch()
         except Exception as e:
             err(f"Schaden-Messung: {e}")
             st["watch"] = False

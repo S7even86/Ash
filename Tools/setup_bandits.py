@@ -92,7 +92,7 @@ FP = "/Game/Vendor/Fantasy_Pack/Characters"
 ITEMS = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items")
 ROLES = {
     "Melee": {"mesh": f"{FP}/Warrior/Mesh/SK_Warrior", "weapon": "Weapon_Sword", "row": "Ash_Bandit"},
-    "Archer": {"mesh": f"{FP}/Fantasy_Barbarian/Mesh/SK_Fantasy_Barbarian_Full", "weapon": "Weapon_Bow", "row": "Ash_BanditArcher",
+    "Archer": {"mesh": f"{FP}/Fantasy_Barbarian/Mesh/SK_Fantasy_Barbarian_Full", "weapon": "Weapon_Bow", "row": "Ash_BanditArcher", "AshAimArrows": True,
                "RangeDistance": 2000.0, "ThreatDistance": 900.0, "AshSpread": False},
     "Leader": {"mesh": f"{FP}/RPG_Knight/Mesh/SK_Knight_Full", "weapon": "Weapon_Sword", "row": "Ash_BanditLeader", "AshCanCharge": True},   # Axt: ca. 65 je Treffer (03.10.) – Schwert + Grundschaden 20 = ca. 40
 }
@@ -106,7 +106,7 @@ for role, v in ROLES.items():
     w = rc.get_editor_property("WeaponItem")
     w.import_text(re.sub(r'RowName="[^"]*"', f'RowName="{v["weapon"]}"', w.export_text(), count=1))
     rc.set_editor_property("WeaponItem", w)
-    for k in ("RangeDistance", "ThreatDistance", "AshCanCharge", "AshSpread"):
+    for k in ("RangeDistance", "ThreatDistance", "AshCanCharge", "AshSpread", "AshAimArrows"):
         if k in v:
             rc.set_editor_property(k, v[k])
     unreal.BlueprintEditorLibrary.compile_blueprint(rbp)

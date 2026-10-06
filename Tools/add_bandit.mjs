@@ -171,8 +171,9 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
                  (< (Class|BPCharacterBase|GetHealth :self ch) (* (Class|BPCharacterBase|GetMaxHealth :self ch) (Variables|Ash|Combat|GetFleeBelowHealth))))
           (Variables|Default|SetFleeing true)
           (AI|DisableAI :self ch)
-          ; laufenden Schlag abbrechen – sonst trifft der Schwung noch nach Fluchtbeginn (Test 03.10.: 23 Schaden)
-          (Interactions|Base|ResetInteractionStates :self (Utilities|Casting|CastToBP_Character_Human :Object ch))
+          ; laufenden Schlag abbrechen – sonst trifft der Schwung noch nach Fluchtbeginn (Test 03.10.: 23 Schaden). Mit der
+          ; Schlag-Animation enden ihre Zustands-Notifies (IsAttacking …). ResetInteractionStates gibt es zweimal mit derselben
+          ; DSL-Kennung (06.10.: der DSL griff die falsche Klasse) -> nicht mehr aufgerufen
           (Animation|StopAnimMontage :self ch)
           (Class|BPCharacterBase|SetShouldRun :self ch :ShouldRun true)
           (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
@@ -359,6 +360,30 @@ await writeFn(AB, "AttackTick", [], `(fn AttackTick ()
               (bind ok (Abilities|StartAbilityCooldown asc (Utilities|Name|MakeLiteralName "Attack") (Variables|Ash|Combat|GetAttackPause))))
             (:CastFailed)))))
     (:CastFailed)))`);
+// Nacht 06.10. (Handtest g8: „Bogenschütze trifft selten“): der ESRPG-Pfeil fliegt in die Blickrichtung des Schützen, die
+// nur weich (RInterpTo) zum Ziel dreht; der Baum schießt schon bei ±10° (gemessen 4–17° daneben, erster Pfeil 158°).
+// Schützen (AshAimArrows der Figur) richten den Controller-Blick fest aufs Ziel (SetFocus) -> Schussrichtung = Ziel.
+// Nahkämpfer bleiben bei der weichen Drehung (S7even 03.10. „wie Bots“). Flucht: Blick frei.
+await ensureVars(BB, [["AshAimArrows", "bool", combat]]);
+await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors: false });
+await writeFn(AB, "AimTick", [], `(fn AimTick ()
+  (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)
+    (:then
+      (bind bandit (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)))
+      (if (and (Networking|HasAuthority :self bandit) ${BV("AshAimArrows")})
+        (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self bandit)
+          (:then
+            (bind ai (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self bandit)))
+            (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self bandit)
+              (:"Is Valid"
+                (if (Variables|Default|GetFleeing)
+                  (AI|ClearFocus :self ai)
+                  (else
+                    (AI|SetFocus :self ai :NewFocus (Class|BPCharacterBase|GetTargetActor :self bandit)))))
+              (:"Is Not Valid"
+                (AI|ClearFocus :self ai))))
+          (:CastFailed))))
+    (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 {
   const graph = { refPath: `${AB}:EventGraph` };
@@ -371,7 +396,8 @@ await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FleeTick" :Time 0.25 :bLooping true)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ChargeTick" :Time 0.1 :bLooping true)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "SpreadTick" :Time 0.25 :bLooping true)
-  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AttackTick" :Time 0.05 :bLooping true))` });
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AttackTick" :Time 0.05 :bLooping true)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AimTick" :Time 0.1 :bLooping true))` });
 }
 await compile(AB);
 
