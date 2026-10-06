@@ -136,8 +136,11 @@ try:
 except Exception as e:
     print(f"{TAG} AC_AshProfessions: Standardwerte noch nicht (vollständig) gesetzt:", e)
 saved = []
-for bp in (comp_bp, tracker_bp, unreal.load_asset(f"{FOLDER}/BP_AshAbility_Plan"), player, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent"),
-           wb_ui, bench, prof_ui):
-    bp.modify()
-    saved.append((bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+# eigene Assets immer speichern; geteilte (Spielfigur, ESRPG) nur, wenn sie wirklich geändert wurden – sonst landen unfertige
+# Änderungen anderer Fenster mit auf der Platte (Durchsicht 06.10., Prüfung Tools/check_setup_saves.py)
+for bp, own in ((comp_bp, True), (tracker_bp, True), (unreal.load_asset(f"{FOLDER}/BP_AshAbility_Plan"), True), (wb_ui, True), (prof_ui, True),
+                (player, False), (unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent"), False), (bench, False)):
+    if own:
+        bp.modify()
+    saved.append((bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=not own)))
 print(f"{TAG} gespeichert: {saved}")

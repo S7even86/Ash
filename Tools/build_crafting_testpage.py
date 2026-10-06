@@ -30,12 +30,13 @@ KEYS = """<details class="keys" id="keys" open>
         <span><kbd>I</kbd> Inventar</span>
         <span><kbd>Esc</kbd> Fenster schließen</span>
       </div>
-      <p class="rule">Der Knopf „Reparieren“ an der Werkbank ist schon getestet (06.10., alles geht) und fehlt hier.</p>
+      <p class="rule">Der Knopf „Reparieren“ an der Werkbank ist schon getestet (06.10., alles geht). Neu ist nur die Kosten-Meldung (cf28).</p>
       <ul class="known">
         <li>Die Berufs-Übersicht (Taste B) ist schlicht gehalten. Ihr Aussehen kommt später mit der Interface-Runde.</li>
         <li>Das Strohdach sieht noch aus wie das ESRPG-Holzdach (Platzhalter). Stroh hat noch das Palmblatt-Bild.</li>
         <li>Trinkschlauch und Tonkrug haben noch ESRPG-Bilder als Symbol (Platzhalter).</li>
         <li>Die Brunnen-Rezepte heißen noch englisch „Water jar“.</li>
+        <li>Viele Gegenstandsnamen aus ESRPG sind noch englisch (z. B. „Wood“ in Meldungen).</li>
         <li>Baupläne liegen in keiner Test-Kiste. Wenn du sie testen willst, sag Claude Bescheid.</li>
       </ul>
     </div>
@@ -50,6 +51,8 @@ ITEMS = [
         ("cf4", "Aufträge laufen weiter", "An der Werkbank mehrere Truhen starten, Fenster schließen, weggehen: die Aufträge werden fertig, und die Erfahrung bekommst du, nicht der andere Spieler."),
         ("cf5", "Gute Qualität", "Mit Holz Stufe 2 „Steinbeil (gut)“ herstellen: es kostet das 1,5-Fache und hält länger (Haltbarkeit im Tooltip). Ist der Unterschied spürbar?"),
         ("cf6", "Mitspieler lernt für sich", "Steigt der Mitspieler auf, bekommt nur er die neuen Rezepte, der Host nicht."),
+        ("cf27", "Berufe nach Speichern und Laden", "Mit Holz Stufe 2 (Bogen gelernt) speichern, Spiel beenden, laden: Stufe und Erfahrung (Taste B) stimmen, der Bogen steht noch an der Werkbank."),
+        ("cf28", "Kosten beim Reparieren", "Beschädigtes Werkzeug an der Werkbank reparieren: die Meldung nennt die Kosten, z. B. „Steinbeil repariert (2 Wood, 1 Sharp Stone, 1 Leinen).“ Die Namen aus ESRPG sind noch englisch."),
     ]),
     ("b", "Berufs-Übersicht", "Taste B", [
         ("cf22", "Übersicht mit B", "Ohne offenes Fenster B drücken: rechts erscheint „BERUFE“ mit drei Zeilen (Stufe, Erfahrung, Balken). Noch einmal B: sie verschwindet."),

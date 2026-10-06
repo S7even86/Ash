@@ -99,8 +99,7 @@ for bp_path, comp_cls, comp_name in COMPONENTS:
         raise RuntimeError(f"{TAG}: {comp_name} nicht angelegt: {fail}")
     sds.rename_subobject(handle, unreal.Text(comp_name))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
-    bp.modify()
-    print(f"{TAG} {bp.get_name()}: Bauteil {comp_name} angehängt, gespeichert:", eal.save_loaded_asset(bp, only_if_is_dirty=False))
+    print(f"{TAG} {bp.get_name()}: Bauteil {comp_name} angehängt, gespeichert:", eal.save_loaded_asset(bp, only_if_is_dirty=True))
 
 # Maße der Wasserfläche (Vorlage im Blueprint)
 bp = unreal.load_asset(f"{FOLDER}/BP_AshWaterVolume")
@@ -163,16 +162,16 @@ for folder, name, parent in ASSETS:
             print(f"{TAG} {name}:", {k: cdo.get_editor_property(k) for k in values})
         except Exception as e:
             print(f"{TAG} {name}: Standardwerte noch nicht gesetzt (erst add_water.mjs):", e)
-    bp.modify()
+    bp.modify()                                                         # eigene Assets immer speichern
     saved.append((name, eal.save_loaded_asset(bp, only_if_is_dirty=False)))
 # Spielfigur: add_water.mjs schreibt dort die Überschreibung ItemUsed_Server (leerer Krug zurück)
 bp = unreal.load_asset(PLAYER)
 cdo = unreal.get_default_object(bp.generated_class())
-cdo.set_editor_property("OxygenConsumption", 100.0 / DIVE_AIR_SECONDS)      # Luft reicht DIVE_AIR_SECONDS
-unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+if abs(cdo.get_editor_property("OxygenConsumption") - 100.0 / DIVE_AIR_SECONDS) > 1e-4:      # Luft reicht DIVE_AIR_SECONDS
+    cdo.set_editor_property("OxygenConsumption", 100.0 / DIVE_AIR_SECONDS)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 print(f"{TAG} Spielfigur: Luftverbrauch {unreal.get_default_object(bp.generated_class()).get_editor_property('OxygenConsumption'):.3f} je Sekunde")
-bp.modify()
-saved.append(("BP_AshPlayerCharacter", eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+saved.append(("BP_AshPlayerCharacter (nur wenn geändert)", eal.save_loaded_asset(bp, only_if_is_dirty=True)))
 # Temperatur-Bauteil (gehört P6/Wetter): add_water.mjs Abschnitt 6 schreibt dort StepTemperature/GetFatigueText neu – nur speichern,
 # wenn der Lauf es wirklich geändert hat (Task 10 lässt Abschnitt 6 aus)
 bp = unreal.load_asset("/Game/Ash/Systems/Survival/AC_AshTemperature")
@@ -206,6 +205,5 @@ for ui, src, station in STATIONS:
         print(f"{TAG} {sbp.get_name()}: Fach-Fenster = {widget.get_name()}")
     print(f"{TAG} {sbp.get_name()}: Fach {cont.get_editor_property('ContainerWidgetClass').get_name()}, Plätze {cont.get_editor_property('Slots')}")
     for a in (widget, sbp):
-        a.modify()
-        saved.append((a.get_name(), eal.save_loaded_asset(a, only_if_is_dirty=False)))
+        saved.append((a.get_name(), eal.save_loaded_asset(a, only_if_is_dirty=True)))   # ESRPG-Station nur, wenn geändert (Durchsicht 06.10.)
 print(f"{TAG} gespeichert: {saved}")

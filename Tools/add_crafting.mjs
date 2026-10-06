@@ -106,7 +106,7 @@ const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
     ["RecipeNames", "name", A], ["RecipeProfession", "name", A], ["RecipeLevel", "int", A], ["RecipeXP", "float", A],
     ["RecipeUnlock", "name", A], ["RecipeList1", "name", A], ["RecipeList2", "name", A],
     ["ProfessionNames", "name", A], ["ProfessionTags", TAGTYPE, A], ["LevelThresholds", "float", A],
-    ["TempLevel", "int"]]);
+    ["TempLevel", "int"], ["CatchUpTicks", "int"]]);
   await call("compile_blueprint", { blueprint: { refPath: PROF }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const V = n => `(Variables|Default|Get${n})`;
@@ -180,6 +180,28 @@ const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
     (if (and (== ${GET("RecipeProfession", "i")} Profession) (and (== ${GET("RecipeUnlock", "i")} "Beruf") (== ${GET("RecipeLevel", "i")} Level)))
       (bind ok (CallFunction|LearnRecipe :RecipeName n)))))`);
 
+  await writeFn(PROF, "LearnLevels", [["Profession", "name"], ["FromLevel", "int"], ["ToLevel", "int"]], `(fn LearnLevels (Profession FromLevel ToLevel)
+  ; Server: alle Beruf-Rezepte der Stufen FromLevel..ToLevel lernen (Lernen ist idempotent). Durchsicht 06.10.: ein Sprung über
+  ; mehrere Stufen lernte vorher nur die letzte Stufe
+  (for k (range 4)
+    (bind lv (+ k 2))
+    (if (and (>= lv FromLevel) (<= lv ToLevel))
+      (CallFunction|LearnLevel :Profession Profession :Level lv))))`);
+
+  await writeFn(PROF, "CatchUpLearning", [], `(fn CatchUpLearning ()
+  ; Server: für jeden Beruf alle Rezepte bis zur erreichten Stufe nachlernen – heilt Spielstände nach Rezept-Änderungen
+  ; (ash_recipe_info.csv) und nach dem Laden
+  (for p ${T("ProfessionNames")}
+    (bind lvl (CallFunction|GetLevel :Profession p))
+    (CallFunction|LearnLevels :Profession p :FromLevel 2 :ToLevel lvl)))`);
+
+  await writeFn(PROF, "CatchUpOnce", [], `(fn CatchUpOnce ()
+  ; Server, aus WatchStation (alle 0,5 s): 2 s und 10 s nach dem Start der Figur nachlernen (dann sind Controller und geladene
+  ; Spielerwerte da)
+  (Variables|Default|SetCatchUpTicks (+ ${V("CatchUpTicks")} 1))
+  (if (or (== ${V("CatchUpTicks")} 4) (== ${V("CatchUpTicks")} 20))
+    (CallFunction|CatchUpLearning)))`);
+
   await writeFn(PROF, "SetProfessionXP", [["Profession", "name"], ["NewXP", "float"]], `(fn SetProfessionXP (Profession NewXP)
   ; Server: Erfahrung setzen; bei einem Stufenaufstieg die Rezepte der neuen Stufe lernen und melden
   (bind idx (Utilities|Array|FindItem ${T("ProfessionNames")} Profession))
@@ -196,8 +218,17 @@ const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
               (Class|BPPlayerManagerComponent|AddEventMessage(Client) :self mgr
                 :Text (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|String|ToString(Name) Profession) ": Stufe ") (Utilities|String|ToString(Integer) l1)))
                 :TextColor "(R=1.000000,G=0.800000,B=0.200000,A=1.000000)")
-              (CallFunction|LearnLevel :Profession Profession :Level l1))
+              (CallFunction|LearnLevels :Profession Profession :FromLevel (+ l0 1) :ToLevel l1))
             (:CastFailed))))
+      (:CastFailed))))`);
+
+  await writeFn(PROF, "DebugSetXPRaw", [["Profession", "name"], ["NewXP", "float"]], `(fn DebugSetXPRaw (Profession NewXP)
+  ; nur für die Prüfungen (Server): Erfahrung setzen, ohne zu lernen (wie ein alter Spielstand nach einer Rezept-Änderung)
+  (bind idx (Utilities|Array|FindItem ${T("ProfessionNames")} Profession))
+  (if (>= idx 0)
+    (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+      (:then
+        (Interfaces|BPIPlayer|CharacterandAttributes|ChangePlayerAttributeBPI(Message) :self ${CTRL} :AttributeTag ${GET("ProfessionTags", "idx")} :Value NewXP :Operation "NewEnumerator0"))
       (:CastFailed))))`);
 
   await writeFn(PROF, "AddProfessionXP", [["Profession", "name"], ["Amount", "float"]], `(fn AddProfessionXP (Profession Amount)
@@ -319,25 +350,43 @@ const PROF_C = `${PROF}_C`;
         (CallFunction|Credit :Owner (Utilities|Array|Get(acopy) ${V("Owners")} 0) :Recipe r :Units (- ${V("LastFront")} a)))))
   (while (< (Utilities|Array|Length ${V("Owners")}) len)
     (Utilities|Array|Add ${V("Owners")} ${V("LastActive")}))
+  ; Selbstheilung (Durchsicht 06.10.): mehr Starter als Zeilen (z. B. zwei Zeilen in einem Takt fertig) -> vorderste vergessen
+  (while (> (Utilities|Array|Length ${V("Owners")}) len)
+    (Utilities|Array|RemoveIndex ${V("Owners")} 0))
   (CallFunction|Remember))`);
 
   await writeFn(TRACKER, "RememberOpener", [["Ctrl", { class: "/Script/Engine.Controller" }]], `(fn RememberOpener (Ctrl)
   (Variables|Default|SetLastActive Ctrl))`);
 
   await writeFn(TRACKER, "Started", [["Owner", { class: "/Script/Engine.Controller" }], ["LenBefore", "int"]], `(fn Started (Owner LenBefore)
-  ; direkt nach ESRPG StartCrafting: ist eine Zeile dazugekommen, gehört sie Owner
+  ; direkt nach ESRPG StartCrafting: ist eine Zeile dazugekommen, gehört sie Owner. Der Abgleich zählt nur diese Zeile dazu – eine
+  ; Zeile, die kurz vor dem Klick fertig wurde, sieht Poll so trotzdem noch (Durchsicht 06.10.: vorher ging ihre Erfahrung verloren
+  ; und die nächste Zeile wurde dem falschen Spieler gutgeschrieben)
   (bind len (Utilities|Array|Length ${Q}))
   (if (== len (+ LenBefore 1))
     (Utilities|Array|Add ${V("Owners")} Owner)
-    (Variables|Default|SetLastLen len)
-    (if (== LenBefore 0)
-      (CallFunction|Remember))))`);
+    (if (== ${V("LastLen")} 0)
+      (CallFunction|Remember)
+      (else
+        (Variables|Default|SetLastLen (+ ${V("LastLen")} 1))))))`);
 
   await writeFn(TRACKER, "Canceled", [["Index", "int"]], `(fn Canceled (Index)
-  ; direkt nach ESRPG CancelCrafting: Starter dieser Zeile vergessen
+  ; direkt nach ESRPG CancelCrafting: Starter dieser Zeile vergessen, Abgleich um eine Zeile kürzen (eine kurz vorher fertig
+  ; gewordene Zeile bleibt für Poll sichtbar); die vorderste Zeile nur neu merken, wenn sie abgebrochen wurde
   (if (Utilities|Array|IsValidIndex ${V("Owners")} Index)
     (Utilities|Array|RemoveIndex ${V("Owners")} Index))
-  (CallFunction|Remember))`);
+  (Variables|Default|SetLastLen (Math|Integer|Max(Integer) (- ${V("LastLen")} 1) 0))
+  (if (== Index 0)
+    (bind (a r) (CallFunction|Front))
+    (Variables|Default|SetLastFront a)
+    (Variables|Default|SetLastRecipe r)))`);
+
+  await writeFn(TRACKER, "DebugPausePoll", [["bPause", "bool"]], `(fn DebugPausePoll (bPause)
+  ; nur für die Prüfungen: Abgleich anhalten / fortsetzen (Rennen „Zeile fertig und neuer Klick vor dem nächsten Abgleich“)
+  (if bPause
+    (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "Poll")
+    (else
+      (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Poll" :Time 0.1 :bLooping true))))`);
   await compile(TRACKER);
 }
 
@@ -399,7 +448,8 @@ const PROF_C = `${PROF}_C`;
     (:CastFailed)))`);
   await writeFn(PROF, "WatchStation", [], `(fn WatchStation ()
   ; Server, alle 0,5 s: hat dieser Spieler ein Stationsfenster offen, merkt sich die Station ihn (für Autocrafting).
-  ; Ohne Controller (tote Figur) nichts tun.
+  ; Ohne Controller (tote Figur) nichts tun. Außerdem: Nachlernen kurz nach dem Start (CatchUpOnce).
+  (CallFunction|CatchUpOnce)
   (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
     (:then
       (bind c (Pawn|GetController :self p))
@@ -557,7 +607,8 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
 {
   const A = { container: "ARRAY", category: "Ash|Tuning" };
   await ensureVars(PROF, [["RepairItemIDs", "name", A], ["RepairRecipes", "name", A], ["RepairShare", "float", { category: "Ash|Tuning" }],
-    ["TempCost", STR_ITEM, { container: "ARRAY" }], ["TempFound", "bool"], ["TempBench", { class: "/Script/Engine.Actor" }]]);
+    ["TempCost", STR_ITEM, { container: "ARRAY" }], ["TempFound", "bool"], ["TempBench", { class: "/Script/Engine.Actor" }],
+    ["TempText", "string"], ["LastRepairCost", "string"]]);
   await call("compile_blueprint", { blueprint: { refPath: PROF }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
   const OWNER = "(Components|GetOwner)";
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
@@ -592,6 +643,18 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
       (return false))))`);
 
   const LOG = text => `(Development|PrintString :InString ${text} :bPrintToScreen false :bPrintToLog true)`;
+  await writeFn(PROF, "CostText", [["Text", "string", "out"]], `(fn CostText ()
+  ; TempCost als Text „2 Holz, 1 Stein“ (für die Meldung beim Reparieren; Durchsicht 06.10., Spec 4.6 „Kosten werden angezeigt“)
+  (Variables|Default|SetTempText "")
+  (for e ${V("TempCost")}
+    (bind (h a c du de) (Utilities|Struct|BreakSTRItem e))
+    (bind part (Utilities|String|Append (Utilities|String|Append (Utilities|String|ToString(Integer) a) " ") (Utilities|String|ToString(Text) (ItemsLibrary|Property|GetItemName :Item (ItemsLibrary|Utility|MakeItems|MakeItembyHandle :ItemHandle h :Amount a :Charges -1 :Durability -1 :Decay -1)))))
+    (if (Utilities|String|IsEmpty ${V("TempText")})
+      (Variables|Default|SetTempText part)
+      (else
+        (Variables|Default|SetTempText (Utilities|String|Append (Utilities|String|Append ${V("TempText")} ", ") part)))))
+  (return ${V("TempText")}))`);
+  const PAID = `(Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|ToString(Text) name) " repariert (") ${V("LastRepairCost")}) ")."))`;
   await writeFn(PROF, "RepairIn", [["Cont", { class: CONT_C }], ["Station", { class: CONT_C }], ["Inv", { class: CONT_C }]], `(fn RepairIn (Cont Station Inv)
   ; Server: alle beschädigten, reparierbaren Gegenstände in Cont reparieren; Material erst aus Station, sonst aus Inv
   (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
@@ -608,13 +671,19 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
               (bind ok (CallFunction|GetRepairCost :ItemID (ItemsLibrary|Property|GetItemID item) :Fraction (- 1.0 (/ dur mx))))
               ${LOG(`(Utilities|String|Append "ASH-REPAIR Gegenstand " (Utilities|String|ToString(Name) (ItemsLibrary|Property|GetItemID item)))`)}
               (if (and ok (Container|Items|CheckRequiredItems :self Station :RequiredItems ${V("TempCost")}))
+                (bind cost1 (CallFunction|CostText))
+                (Variables|Default|SetLastRepairCost cost1)
                 (Container|Items|RemoveRequiredItems :self Station :RequiredItems ${V("TempCost")})
                 (Container|Items|ChangeItemDurability :self Cont :Slot i :Value (- mx dur))
-                ${MSG(FMT("{0} repariert.", "name"))}
+                ${LOG(`(Utilities|String|Append "ASH-REPAIR Kosten: " ${V("LastRepairCost")})`)}
+                ${MSG(PAID)}
                 (elif (and ok (Container|Items|CheckRequiredItems :self Inv :RequiredItems ${V("TempCost")}))
+                  (bind cost2 (CallFunction|CostText))
+                  (Variables|Default|SetLastRepairCost cost2)
                   (Container|Items|RemoveRequiredItems :self Inv :RequiredItems ${V("TempCost")})
                   (Container|Items|ChangeItemDurability :self Cont :Slot i :Value (- mx dur))
-                  ${MSG(FMT("{0} repariert.", "name"))}
+                  ${LOG(`(Utilities|String|Append "ASH-REPAIR Kosten: " ${V("LastRepairCost")})`)}
+                  ${MSG(PAID)}
                   (else
                     (if ok
                       ${MSG(FMT("Für {0} fehlt Material.", "name"))}

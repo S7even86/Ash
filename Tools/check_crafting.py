@@ -27,6 +27,10 @@ Teile:
 #           bzw. Hosts den Knopf „Reparieren“ drücken -> Keule im Inventar repariert, 2 Holz weg
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
+#   mehrstufig – Durchsicht 06.10.: Holz 0 -> 400 in einem Schritt -> Rezepte von Stufe 2 UND 3 gelernt
+#   nachlernen_tod – Durchsicht 06.10.: Holz-Erfahrung 150 ohne Lernen (alter Spielstand), Tod, „Wiederbeleben“ -> neue Figur,
+#           Stufe 2, Bogen nachgelernt und an der Werkbank angeboten
+#   koop_merkliste – Durchsicht 06.10.: Host-Truhe wird fertig, der Mitspieler klickt, bevor der Abgleich läuft -> je +5
 """
 import sys
 import unreal
@@ -484,6 +488,10 @@ def rep_b():
     for it in ("Component_Wood", "Tool_SharpStone", "Ash_Linen"):
         if r1[it][0] != 0:
             err(f"{it}: noch {r1[it][0]} in der Werkbank, erwartet verbraucht (Kosten 2 Holz, 1 Stein, 1 Leinen)")
+    cost = str(prof(pawn).get_editor_property("LastRepairCost"))          # Durchsicht 06.10.: Kosten in der Meldung
+    print(f"{TAG} gemeldete Kosten: '{cost}'")
+    if not all(w in cost for w in ("2", "1")) or cost.count(",") != 2:
+        err(f"Reparatur-Kosten nicht gemeldet oder unvollständig: '{cost}' (erwartet 3 Posten: 2 Holz, 1 Stein, 1 Leinen)")
     prof(pawn).call_method("DebugGiveToStation", (crafting_comp(bench(0)), "Component_Wood", 5, -1.0))
     st["m"]["r1"] = scount("Component_Wood")[0]
     prof(pawn).call_method("RepairAtStation")                 # alles heil -> nichts verbrauchen
@@ -647,7 +655,101 @@ def anz_d():
         err(f"zweites B schließt nicht (Host {n0}) oder wirkt beim Mitspieler mit ({n1})")
 
 
+# ---------------------------------------------------------------- Durchsicht 06.10.: Nachlernen, Wiedereinstieg, Merkliste im Koop
+def mehr_a():
+    _, mate = controllers_server()
+    st["m"]["mk0"] = learned(mate)
+    prof(mate.get_controlled_pawn()).call_method("SetProfessionXP", ("Holz", 400.0))      # Stufe 1 -> 3 in einem Schritt
+
+
+def mehr_b():
+    _, mate = controllers_server()
+    new = learned(mate) - st["m"]["mk0"]
+    print(f"{TAG} Sprung Holz 1 -> 3: neu gelernt {len(new)}, Bogen {('Workbench', 'Weapon_Bow') in new}, Armbrust {('Workbench', 'Weapon_Crossbow') in new}")
+    for want in (("Workbench", "Weapon_Bow"), ("Workbench", "Building_SpikedWall"), ("Workbench", "Weapon_Crossbow")):
+        if want not in new:
+            err(f"nach dem Sprung auf Stufe 3 nicht gelernt: {want[1]}")
+
+
+def tod_a():
+    host, _ = controllers_server()
+    pawn = host.get_controlled_pawn()
+    prof(pawn).call_method("DebugSetXPRaw", ("Holz", 150.0))          # alter Spielstand: Stufe 2, Rezepte aber nicht gelernt
+    k = learned(host)
+    st["m"]["t0"] = (pawn, ("Workbench", "Weapon_Bow") in k)
+    print(f"{TAG} vorher: Holz Stufe {prof(pawn).call_method('GetLevel', ('Holz',))}, Bogen gelernt {('Workbench', 'Weapon_Bow') in k}")
+    pawn.call_method("ChangeHealth", (-100000.0, False, None))
+
+
+def tod_b():
+    host, _ = controllers_server()
+    manager(host).call_method("RespawnPlayerCharacter_Server")       # wie der Knopf „Wiederbeleben“
+
+
+def tod_c():
+    host, _ = controllers_server()
+    old, had_bow = st["m"]["t0"]
+    pawn = host.get_controlled_pawn()
+    lvl = prof(pawn).call_method("GetLevel", ("Holz",)) if pawn else None
+    k = learned(host)
+    shown = offered(0, crafting_comp(bench(0)))
+    print(f"{TAG} nach Tod und Wiedereinstieg: neue Figur {pawn is not None and pawn != old}, Holz Stufe {lvl}, Bogen gelernt {('Workbench', 'Weapon_Bow') in k}, "
+          f"an der Werkbank angeboten {'Weapon_Bow' in shown} (vorher gelernt {had_bow})")
+    if pawn is None or pawn == old:
+        err("keine neue Figur nach dem Wiedereinstieg")
+    if lvl != 2:
+        err(f"Berufsstufe nach dem Wiedereinstieg {lvl}, erwartet 2")
+    if had_bow:
+        err("Versuch ungültig: Bogen war schon vor dem Tod gelernt")
+    if ("Workbench", "Weapon_Bow") not in k or "Weapon_Bow" not in shown:
+        err("Rezepte der erreichten Stufe wurden nach dem Wiedereinstieg nicht nachgelernt")
+
+
+def tracker_of(i):
+    cls = unreal.load_asset("/Game/Ash/Systems/Crafting/AC_AshCraftTracker").generated_class()
+    return bench(i).get_component_by_class(cls)
+
+
+def km_a():
+    host, mate = controllers_server()
+    comp = crafting_comp(bench(0))
+    st["m"]["km0"] = (prof(host.get_controlled_pawn()).call_method("GetXP", ("Holz",)), prof(mate.get_controlled_pawn()).call_method("GetXP", ("Holz",)))
+    give(host.get_controlled_pawn(), "Component_Wood", 15)
+    prof(host.get_controlled_pawn()).call_method("DebugSetStation", (comp,))
+    prof(host.get_controlled_pawn()).call_method("DebugStationCraft", ("Character_Chest", 1))   # 7 s
+
+
+def km_b():
+    tracker_of(0).call_method("DebugPausePoll", (True,))              # Abgleich bleibt stehen, bis B klickt
+
+
+def km_c():
+    host, mate = controllers_server()
+    comp = crafting_comp(bench(0))
+    q = len(comp.call_method("GetBlueprintsQueue"))
+    print(f"{TAG} Truhe des Hosts fertig (Warteschlange {q}); jetzt klickt der Mitspieler, bevor der Abgleich läuft")
+    if q:
+        err(f"Versuch ungültig: Auftrag des Hosts noch nicht fertig ({q})")
+    prof(host.get_controlled_pawn()).call_method("DebugSetStation", (None,))
+    give(mate.get_controlled_pawn(), "Component_Wood", 15)
+    prof(mate.get_controlled_pawn()).call_method("DebugSetStation", (comp,))
+    prof(mate.get_controlled_pawn()).call_method("DebugStationCraft", ("Character_Chest", 1))
+    tracker_of(0).call_method("DebugPausePoll", (False,))
+
+
+def km_d():
+    host, mate = controllers_server()
+    h0, m0 = st["m"]["km0"]
+    h1, m1 = prof(host.get_controlled_pawn()).call_method("GetXP", ("Holz",)), prof(mate.get_controlled_pawn()).call_method("GetXP", ("Holz",))
+    print(f"{TAG} Merkliste im Koop: Host {h0:.0f} -> {h1:.0f} (erwartet +5), Mitspieler {m0:.0f} -> {m1:.0f} (erwartet +5)")
+    if abs((h1 - h0) - 5.0) > 0.01 or abs((m1 - m0) - 5.0) > 0.01:
+        err(f"Erfahrung falsch verteilt: Host +{h1 - h0:.0f}, Mitspieler +{m1 - m0:.0f}, erwartet je +5")
+
+
 PARTS = {
+    "mehrstufig": [(12.0, mehr_a), (14.0, mehr_b), (15.0, None)],
+    "nachlernen_tod": [(12.0, tod_a), (15.0, tod_b), (21.0, tod_c), (22.0, None)],
+    "koop_merkliste": [(12.0, km_a), (12.5, km_b), (21.0, km_c), (31.0, km_d), (32.0, None)],
     "anzeige": [(12.0, anz_a), (13.0, anz_b), (15.0, anz_c), (16.0, anz_d), (17.0, None)],
     "behaelter_rezepte": [(12.0, rez_a), (32.0, rez_b), (33.0, None)],
     "reparatur_knopf": knopf(1),

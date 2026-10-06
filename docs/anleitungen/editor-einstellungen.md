@@ -360,7 +360,7 @@ Das Fach rechts im Werkbank-Fenster ist unser eigenes Fenster-Bauteil **`Content
 | Abstand zwischen den Knöpfen | `SizeBox_Repair` anklicken › Details › **Slot › Padding › Right** (20) | |
 | Was der Knopf tut | Graph › Funktion `AshRepairClicked` | ruft `AC_AshProfessions.RequestRepair` (Server repariert) |
 | Welches Fach die Werkbank zeigt | ESRPG `BP_Building_Workbench` › Komponente `ContainerComponent` › **Container Widget Class** | leer = ESRPG-Original ohne Knopf |
-| Wie viel die Reparatur kostet | `Content/Ash/Systems/Crafting/AC_AshProfessions` › Class Defaults › **Ash › Tuning › Repair Share** (0,5) | Anteil der Rezept-Zutaten für den fehlenden Haltbarkeits-Anteil |
+| Wie viel die Reparatur kostet | `Content/Ash/Systems/Crafting/AC_AshProfessions` › Class Defaults › **Ash › Tuning › Repair Share** (0,5) | Anteil der Rezept-Zutaten für den fehlenden Haltbarkeits-Anteil; die Meldung nennt die Kosten, z. B. „Steinbeil repariert (2 Wood, 1 Sharp Stone, 1 Leinen).“ |
 
 Wichtig: Nach Änderungen im Widget **Compile** und **Save**, aber nicht während Play.
 Baut Claude das Fenster neu (`Tools/add_crafting.mjs`), setzt das Skript Titel, Knopf-Text, Breite und Abstand wieder auf
@@ -578,6 +578,7 @@ Eine neue Stufe schaltet Rezepte frei (Meldung im Spiel). Herstellen gibt nur Be
 | Erfahrung bis zur nächsten Stufe | `Content/Ash/Systems/Crafting/AC_AshProfessions` › Class Defaults › **Level Thresholds** | Stufe 1 bis 5: 0, 100, 300, 700, 1500. Stufe 2 nach etwa 20 einfachen Aufträgen |
 | Erfahrung je Rezept, welcher Beruf, ab welcher Stufe, Start/Beruf/Fund | Claude sagen → `Tools/ash_tables/ash_recipe_info.csv` (gebaut von `Tools/build_recipe_info.py`) → `Tools/setup_crafting.py` | Start-Rezept 5, Beruf-Rezept 10 × Leiter-Stufe; gut × 1,5, meisterhaft × 2. Nicht in den Class Defaults von Hand ändern, das Skript überschreibt sie |
 | Wer die Erfahrung an einer Station bekommt | fest: wer den Auftrag gestartet hat (auch bei geschlossenem Fenster); beim Lagerfeuer/Ofen ohne Start-Knopf, wer das Fenster zuletzt offen hatte | |
+| Nachlernen | fest: 2 s und 10 s nach dem Erscheinen der Figur (Spielstart, Laden, Wiederbeleben) lernt jeder Spieler alle Rezepte bis zu seiner Stufe nach; ein Sprung über mehrere Stufen lernt alle dazwischen | heilt alte Spielstände, wenn Claude Rezepte einer Stufe ändert |
 
 **Qualität** gibt es als eigene Gegenstände mit „(gut)“ oder „(meisterhaft)“ im Namen. „Gut“ kann man mit einer höheren
 Berufsstufe herstellen, „meisterhaft“ nur mit einem gefundenen Bauplan.

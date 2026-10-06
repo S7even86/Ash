@@ -10,6 +10,8 @@ Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf
 - [ ] **cf4** Aufträge laufen weiter: An der Werkbank mehrere Truhen starten, Fenster schließen, weggehen: die Aufträge werden fertig, und die Erfahrung bekommst du, nicht der andere Spieler.
 - [ ] **cf5** Gute Qualität: Mit Holz Stufe 2 „Steinbeil (gut)“ herstellen: es kostet das 1,5-Fache und hält länger (Haltbarkeit im Tooltip). Ist der Unterschied spürbar?
 - [ ] **cf6** Mitspieler lernt für sich: Steigt der Mitspieler auf, bekommt nur er die neuen Rezepte, der Host nicht.
+- [ ] **cf27** Berufe nach Speichern und Laden: Mit Holz Stufe 2 (Bogen gelernt) speichern, Spiel beenden, laden: Stufe und Erfahrung (Taste B) stimmen, der Bogen steht noch an der Werkbank.
+- [ ] **cf28** Kosten beim Reparieren: Beschädigtes Werkzeug an der Werkbank reparieren: die Meldung nennt die Kosten, z. B. „Steinbeil repariert (2 Wood, 1 Sharp Stone, 1 Leinen).“ Die Namen aus ESRPG sind noch englisch.
 
 ## Berufs-Übersicht (Taste B)
 
