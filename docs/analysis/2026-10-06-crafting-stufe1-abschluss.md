@@ -14,13 +14,12 @@ Plan `docs/superpowers/plans/2026-10-05-crafting-stufe1.md`, Spec `docs/superpow
 - **Wasserbehälter:** Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke. Der Trinkschlauch verliert alle 40 Minuten einen Schluck. Brunnen und Wasserspeicher haben den Knopf „Behälter füllen“.
 - **Berufs-Übersicht:** Mit Taste B. Jeder sieht seine eigenen Stufen. Das Aussehen ist noch schlicht.
 
-Alle automatischen Prüfungen sind grün: Crafting 23 von 23, Speicher-Prüfung der Setup-Skripte, dazu die drei Kampf-Prüfungen von P6. Lokal committet, nicht gepusht (letzter Crafting-Commit 234603c9d).
+Alle automatischen Prüfungen sind grün: Crafting 23 von 23, Speicher-Prüfung der Setup-Skripte, dazu die drei Kampf-Prüfungen von P6. Lokal committet, nicht gepusht (Push nach dem Handtest). Offene Punkte und Handtest-Lauf liegen seit 06.10. abends beim Chat „Offen“ (docs/analysis/2026-10-06-uebergabe-offen.md).
 
 ## Braucht dich
 
 - **Handtest Crafting:** 29 Punkte auf der Seite „Ash Testlauf Crafting“ (https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui). Neu: Berufe nach Speichern und Laden (cf27), Kosten beim Reparieren (cf28), nur das Werkbank-Fach wird repariert (cf29).
 - **Zweiter Editor:** Ein zweiter Unreal-Editor läuft noch (wohl das AshLager). Das Spiel läuft dann nur mit 15 bis 20 Bildern pro Sekunde. Danach prüfe ich das Wasserbecken neu.
-- **Push:** 11 lokale Commits warten auf deine Freigabe zum Push.
 - **Rezept-Liste:** Deutsche Anzeigenamen statt Tabellen-Namen? (Frage aus dem Chat „Crafting-Stationen“)
 - **Nächste Stufen:** Kupfer/Bronze, Eisen, Stahl: Wann planen wir die nächsten Leiter-Stufen?
 
@@ -28,6 +27,7 @@ Alle automatischen Prüfungen sind grün: Crafting 23 von 23, Speicher-Prüfung 
 
 - **Baupläne (06.10.):** Bleiben vorerst nur in der Test-Kiste. Wo sie im normalen Spiel liegen, kommt mit einer eigenen Beute-Runde.
 - **Reparieren (06.10., gebaut):** Repariert wird nur, was im Werkbank-Fach liegt. Inventar und Schnellleiste nicht mehr. Material erst aus der Werkbank, sonst aus dem Inventar. Handtest cf29.
+- **Push (06.10.):** Erst nach dem Crafting-Handtest. Bis dahin bleiben die Commits lokal.
 
 ## Platzhalter
 
