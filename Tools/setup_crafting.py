@@ -60,7 +60,22 @@ if "AshProfessions" not in names:
 # Rezept-Angaben: nur Rezepte, die es im Spiel gibt (Start, Beruf, Fund)
 rows = [r for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_recipe_info.csv", encoding="utf-8")) if r["Unlock"] in ("Start", "Beruf", "Fund")]
 lists = [r["List"].split("/") for r in rows]
+# Reparatur: Gegenstand -> Rezept (für Rezepte im Spiel, deren Ergebnis Haltbarkeit hat)
+import io
+LIB = unreal.DataTableFunctionLibrary
+bps = {r["---"]: r for r in csv.DictReader(io.StringIO(LIB.export_data_table_to_csv_string(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints"))))}
+its = {r["---"]: r for r in csv.DictReader(io.StringIO(LIB.export_data_table_to_csv_string(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items"))))}
+repair_items, repair_recipes = [], []
+for r in rows:
+    b = bps.get(r["Row"])
+    if not b or 'RowName="' not in b["ResultItems"]:
+        continue
+    item = b["ResultItems"].split('RowName="')[1].split('"')[0]
+    if item in its and float(its[item]["MaxDurability"] or 0) > 0 and item not in repair_items:
+        repair_items.append(item)
+        repair_recipes.append(r["Row"])
 values = {
+    "RepairItemIDs": repair_items, "RepairRecipes": repair_recipes, "RepairShare": 0.5,
     "RecipeNames": [r["Row"] for r in rows],
     "RecipeProfession": [r["Profession"] or "None" for r in rows],
     "RecipeLevel": [int(r["ProfessionLevel"]) for r in rows],

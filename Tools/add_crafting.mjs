@@ -412,13 +412,6 @@ const PROF_C = `${PROF}_C`;
               (:CastFailed))))
         (:CastFailed)))
     (:CastFailed)))`);
-  {
-    const graph = { refPath: `${PROF}:EventGraph` };
-    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
-    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
-  (if (Networking|HasAuthority :self ${OWNER})
-    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "WatchStation" :Time 0.5 :bLooping true)))` });
-  }
   await writeFn(PROF, "DebugAutoStart", [["Craft", { class: CRAFT_C }], ["RecipeName", "name"]], `(fn DebugAutoStart (Craft RecipeName)
   ; nur für die Prüfungen (Server): Auftrag an der Station so starten wie das ESRPG-Autocrafting (ohne StartCrafting_Server),
   ; Zutaten aus dem Inventar dieser Figur
@@ -546,5 +539,159 @@ const PROF_C = `${PROF}_C`;
   }
   await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: false });
   for (const name of Object.keys(fns)) console.log(`ASH-CRAFT ${name}:`, await call("read_graph_dsl", { graph: { refPath: `${MANAGER}:${name}` } }));
+}
+
+// ---------- 5) Reparieren an der Werkbank (Taste G bei offenem Werkbank-Fenster) ----------
+// Server: jeder beschädigte, reparierbare Gegenstand im Werkbank-Behälter wird voll repariert. Kosten = Anteil der fehlenden
+// Haltbarkeit × RepairShare (0,5) × Zutaten seines Rezepts, aufgerundet, mindestens 1 der ersten Zutat. Material zuerst aus der
+// Werkbank, sonst aus dem Inventar (wie ESRPG beim Herstellen: je Behälter alles oder nichts). Meldung je Gegenstand.
+// Gegenstand -> Rezept: RepairItemIDs / RepairRecipes (Tools/setup_crafting.py aus DT_Blueprints).
+const STR_ITEM = { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_Item.STR_Item" };
+const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent.BP_ContainerComponent_C";
+{
+  const A = { container: "ARRAY", category: "Ash|Tuning" };
+  await ensureVars(PROF, [["RepairItemIDs", "name", A], ["RepairRecipes", "name", A], ["RepairShare", "float", { category: "Ash|Tuning" }],
+    ["TempCost", STR_ITEM, { container: "ARRAY" }], ["TempFound", "bool"]]);
+  await call("compile_blueprint", { blueprint: { refPath: PROF }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
+  const OWNER = "(Components|GetOwner)";
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const V = n => `(Variables|Default|Get${n})`;
+  const GET = (arr, i) => `(Utilities|Array|Get(acopy) ${T(arr)} ${i})`;
+  const HANDLE = (table, row) => `(Utilities|Struct|MakeDataTableRowHandle :DataTable "${table}" :RowName ${row})`;
+  const MGR = `(Utilities|Casting|CastToBP_PlayerManagerComponent :Object (Actor|GetComponentbyClass :self (Pawn|GetController :self p) :ComponentClass "${MGR_C}"))`;
+  const MSG = text => `(Class|BPPlayerManagerComponent|AddEventMessage(Client) :self mgr :Text ${text} :TextColor "(R=1.000000,G=0.800000,B=0.200000,A=1.000000)")`;
+  // Text zusammensetzen: vor + Name + nach (Text-Format-Knoten mit Platzhaltern legt der DSL nicht an)
+  const FMT = (pattern, arg) => {
+    const [pre, post] = pattern.split("{0}");
+    return `(Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append "${pre}" (Utilities|String|ToString(Text) ${arg})) "${post}"))`;
+  };
+
+  await writeFn(PROF, "GetRepairCost", [["ItemID", "name"], ["Fraction", "float"], ["bOk", "bool", "out"]], `(fn GetRepairCost (ItemID Fraction)
+  ; füllt TempCost mit den Reparaturkosten; falsch, wenn es zum Gegenstand kein Rezept gibt
+  (Utilities|Array|Clear ${V("TempCost")})
+  (bind idx (Utilities|Array|FindItem ${T("RepairItemIDs")} ItemID))
+  (if (>= idx 0)
+    (bind bp (ItemsLibrary|Utility|Other|GetBlueprintFromHandle :BlueprintHandle ${HANDLE(RECIPES, GET("RepairRecipes", "idx"))}))
+    (bind (id nm d ic res req rt xp tags) (Utilities|Struct|BreakSTRBlueprint bp))
+    (for e req
+      (bind (h a c du de) (Utilities|Struct|BreakSTRItem e))
+      (bind n (Math|Float|Ceil (* (Math|Conversions|ToFloat(Integer) a) (* ${T("RepairShare")} Fraction))))
+      (if (> n 0)
+        (Utilities|Array|Add ${V("TempCost")} (Utilities|Struct|MakeSTRItem h n -1 -1 -1))))
+    (if (and (== (Utilities|Array|Length ${V("TempCost")}) 0) (> (Utilities|Array|Length req) 0))
+      (bind (h0 a0 c0 du0 de0) (Utilities|Struct|BreakSTRItem (Utilities|Array|Get(acopy) req 0)))
+      (Utilities|Array|Add ${V("TempCost")} (Utilities|Struct|MakeSTRItem h0 1 -1 -1 -1)))
+    (return true)
+    (else
+      (return false))))`);
+
+  await writeFn(PROF, "RepairAtStation", [], `(fn RepairAtStation ()
+  ; Server: alles Beschädigte im Behälter der offenen Werkbank reparieren
+  (Variables|Default|SetTempFound false)
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          (bind cc (Class|BPPlayerManagerComponent|GetCurrentCraftingComponent :self mgr))
+          (Utilities|IsValid cc
+            (:"Is Valid"
+              (bind (lt lrow) (Utilities|Struct|BreakDataTableRowHandle (Class|BPCraftingComponent|GetCraftingListHandle :self cc)))
+              (if (== lrow "Workbench")
+                (bind cont (Utilities|Casting|CastToBP_ContainerComponent :Object (Actor|GetComponentbyClass :self (Components|GetOwner :self cc) :ComponentClass "${CONT_C}"))
+                  (:then
+                    (bind ch (Utilities|Casting|CastToBP_Character_Player :Object p)
+                      (:then
+                        (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
+                        (for i (range 80)
+                          (bind item (Container|Items|GetItem :self cont :Slot i))
+                          (bind dur (ItemsLibrary|Property|GetItemDurability :Item item))
+                          (bind mx (ItemsLibrary|Property|GetItemMaxDurability :Item item))
+                          (if (and (ItemsLibrary|State|ItemIsValid item) (and (ItemsLibrary|State|ItemIsRepairable :Item item) (and (> mx 0.0) (< dur mx))))
+                            (Variables|Default|SetTempFound true)
+                            (bind name (ItemsLibrary|Property|GetItemName :Item item))
+                            (bind ok (CallFunction|GetRepairCost :ItemID (ItemsLibrary|Property|GetItemID item) :Fraction (- 1.0 (/ dur mx))))
+                            (if (and ok (Container|Items|CheckRequiredItems :self cont :RequiredItems ${V("TempCost")}))
+                              (Container|Items|RemoveRequiredItems :self cont :RequiredItems ${V("TempCost")})
+                              (Container|Items|ChangeItemDurability :self cont :Slot i :Value (- mx dur))
+                              ${MSG(FMT("{0} repariert.", "name"))}
+                              (elif (and ok (Container|Items|CheckRequiredItems :self inv :RequiredItems ${V("TempCost")}))
+                                (Container|Items|RemoveRequiredItems :self inv :RequiredItems ${V("TempCost")})
+                                (Container|Items|ChangeItemDurability :self cont :Slot i :Value (- mx dur))
+                                ${MSG(FMT("{0} repariert.", "name"))}
+                                (else
+                                  ${MSG(FMT("Für {0} fehlt Material.", "name"))})))))
+                        (if (not ${V("TempFound")})
+                          ${MSG(`(Utilities|Text|ToText(String) "In der Werkbank liegt nichts Beschädigtes.")`)}))
+                      (:CastFailed)))
+                  (:CastFailed))
+                (else
+                  ${MSG(`(Utilities|Text|ToText(String) "Reparieren geht nur an der Werkbank.")`)})))
+            (:"Is Not Valid"
+              ${MSG(`(Utilities|Text|ToText(String) "Öffne eine Werkbank und lege Beschädigtes hinein.")`)})))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
+  // Ereignis-Graph: nur beim ersten Mal schreiben – das Server-Kennzeichen von ServerRepair setzt Tools/ash_rpc.mjs über die
+  // Editor-Oberfläche und ginge beim Neuschreiben verloren
+  const graph = { refPath: `${PROF}:EventGraph` };
+  if (!(await call("find_nodes", { graph, title: "ServerRepair" })).length) {
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("add_event", { blueprint: { refPath: PROF }, event_name: "ServerRepair", position: { x: 0, y: 400 } });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  ; Bauteil repliziert (Server-Befehl ServerRepair); der Server beobachtet offene Stationsfenster
+  (Components|SetIsReplicated :ShouldReplicate true)
+  (if (Networking|HasAuthority :self ${OWNER})
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "WatchStation" :Time 0.5 :bLooping true)))
+
+(event Custom|ServerRepair
+  (CallFunction|RepairAtStation))` });
+    console.log("ASH-CRAFT Ereignis-Graph AC_AshProfessions neu – jetzt: node Tools/ash_rpc.mjs /Game/Ash/Systems/Crafting/AC_AshProfessions ServerRepair");
+  }
+  await writeFn(PROF, "RequestRepair", [], `(fn RequestRepair ()
+  ; vom Spieler (Taste G): Server-Befehl ServerRepair
+  (CallFunction|ServerRepair))`);
+
+  await writeFn(PROF, "DebugGiveToStation", [["Craft", { class: CRAFT_C }], ["ItemID", "name"], ["Amount", "int"], ["Durability", "float"]], `(fn DebugGiveToStation (Craft ItemID Amount Durability)
+  ; nur für die Prüfungen (Server): Gegenstand in den Behälter der Station legen (Durability < 0 = Standard)
+  (bind cont (Utilities|Casting|CastToBP_ContainerComponent :Object (Actor|GetComponentbyClass :self (Components|GetOwner :self Craft) :ComponentClass "${CONT_C}"))
+    (:then
+      (Container|Items|TryAddItemsorDrop :self cont :Items (Utilities|Array|MakeArray (Utilities|Struct|MakeSTRItem (ItemsLibrary|Utility|Transformations|ItemIDToHandle :ItemID ItemID) Amount -1 Durability -1))))
+    (:CastFailed)))`);
+
+  await writeFn(PROF, "DebugStationCount", [["Craft", { class: CRAFT_C }], ["ItemID", "name"], ["Count", "int", "out"], ["Durability", "float", "out"]], `(fn DebugStationCount (Craft ItemID)
+  ; nur für die Prüfungen: Anzahl eines Gegenstands im Behälter der Station und Haltbarkeit des ersten
+  (Variables|Default|SetTempLevel 0)
+  (bind cont (Utilities|Casting|CastToBP_ContainerComponent :Object (Actor|GetComponentbyClass :self (Components|GetOwner :self Craft) :ComponentClass "${CONT_C}"))
+    (:then
+      (for i (range 80)
+        (bind item (Container|Items|GetItem :self cont :Slot i))
+        (if (and (ItemsLibrary|State|ItemIsValid item) (== (ItemsLibrary|Property|GetItemID item) ItemID))
+          (Variables|Default|SetTempLevel (+ ${V("TempLevel")} (ItemsLibrary|Property|GetItemAmount item)))))
+      (for j (range 80)
+        (bind it2 (Container|Items|GetItem :self cont :Slot j))
+        (if (and (ItemsLibrary|State|ItemIsValid it2) (== (ItemsLibrary|Property|GetItemID it2) ItemID))
+          (return ${V("TempLevel")} (ItemsLibrary|Property|GetItemDurability :Item it2))))
+      (return ${V("TempLevel")} -1.0))
+    (:CastFailed
+      (return 0 -1.0))))`);
+
+  await compile(PROF);
+
+  // Spielfigur: Taste G -> AshRepairPressed -> RequestRepair
+  await writeFn(PLAYER, "AshRepairPressed", [], `(fn AshRepairPressed ()
+  (Class|ACAshProfessions|RequestRepair :self (Variables|Default|GetAshProfessions)))`);
+  await call("compile_blueprint", { blueprint: { refPath: PLAYER }, warnings_as_errors: false });
+  const pg = { refPath: `${PLAYER}:EventGraph` };
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+  if (!(await call("find_nodes", { graph: pg, title: "AshRepairPressed" })).length) {
+    const key = await call("create_node", { graph: pg, type_id: "Input|KeyboardEvents|G", pos: { x: 0, y: 3800 } });
+    const fn = await call("create_node", { graph: pg, type_id: "CallFunction|AshRepairPressed", pos: { x: 400, y: 3800 } });
+    const ki = await info(key), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(key, "out", idx(ki.output_pins, "Pressed")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+    console.log("ASH-CRAFT Taste G -> AshRepairPressed verdrahtet");
+  }
+  await compile(PLAYER);
 }
 console.log("ASH-CRAFT fertig");

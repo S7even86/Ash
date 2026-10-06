@@ -16,6 +16,8 @@ Teile:
 #           derselben Art bleibt liegen (kennst du schon)
 #   qualitaet – Task 8: gutes Steinbeil herstellen (Zutaten ×1,5) -> Gegenstand Tool_StoneHatchet_Gut im Inventar, mehr Erfahrung als
 #           das einfache (7,5 statt 5); meisterhafter Bauplan lehrt das meisterhafte Rezept
+#   reparatur – Task 9: Steinbeil mit halber Haltbarkeit in der Werkbank, Material (2 Holz, 1 scharfer Stein, 1 Stoff) in der
+#           Werkbank -> repariert (50/50), Material weg; nochmal reparieren (voll) -> nichts verbraucht; zu wenig Material -> nichts
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 """
@@ -448,7 +450,60 @@ def qualitaet_b():
         err("meisterhafter Bauplan hat das Rezept nicht gelehrt")
 
 
+# ---------------------------------------------------------------- Reparatur (Task 9)
+def scount(item):
+    _, mate = controllers_server()
+    return prof(mate.get_controlled_pawn()).call_method("DebugStationCount", (crafting_comp(bench(0)), item))
+
+
+def rep_a():
+    _, mate = controllers_server()
+    pawn, cc = mate.get_controlled_pawn(), crafting_comp(bench(0))
+    for it, n, d in (("Tool_StoneHatchet", 1, 25.0), ("Component_Wood", 2, -1.0), ("Tool_SharpStone", 1, -1.0), ("Component_Cloth", 1, -1.0)):
+        prof(pawn).call_method("DebugGiveToStation", (cc, it, n, d))
+    prof(pawn).call_method("DebugSetStation", (cc,))
+    st["m"]["r0"] = {it: scount(it) for it in ("Tool_StoneHatchet", "Component_Wood", "Tool_SharpStone", "Component_Cloth")}
+    print(f"{TAG} vorher in der Werkbank: {st['m']['r0']}")
+    prof(pawn).call_method("RepairAtStation")
+
+
+def rep_b():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    r1 = {it: scount(it) for it in st["m"]["r0"]}
+    print(f"{TAG} nach dem Reparieren: {r1}")
+    if abs(r1["Tool_StoneHatchet"][1] - 50.0) > 0.5:
+        err(f"Steinbeil Haltbarkeit {r1['Tool_StoneHatchet'][1]}, erwartet 50")
+    for it in ("Component_Wood", "Tool_SharpStone", "Component_Cloth"):
+        if r1[it][0] != 0:
+            err(f"{it}: noch {r1[it][0]} in der Werkbank, erwartet verbraucht (Kosten 2 Holz, 1 Stein, 1 Stoff)")
+    prof(pawn).call_method("DebugGiveToStation", (crafting_comp(bench(0)), "Component_Wood", 5, -1.0))
+    st["m"]["r1"] = scount("Component_Wood")[0]
+    prof(pawn).call_method("RepairAtStation")                 # alles heil -> nichts verbrauchen
+
+
+def rep_c():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    w = scount("Component_Wood")[0]
+    print(f"{TAG} zweites Reparieren (alles heil): Holz {st['m']['r1']} -> {w}")
+    if w != st["m"]["r1"]:
+        err("bei voller Haltbarkeit wurde Material verbraucht")
+    cc = crafting_comp(bench(0))
+    prof(pawn).call_method("DebugGiveToStation", (cc, "Tool_StonePickaxe", 1, 10.0))   # Hacke fast kaputt, nur Holz da
+    st["m"]["r2"] = (scount("Component_Wood")[0], scount("Tool_StonePickaxe")[1])
+    prof(pawn).call_method("RepairAtStation")
+
+
+def rep_d():
+    w, d = scount("Component_Wood")[0], scount("Tool_StonePickaxe")[1]
+    print(f"{TAG} zu wenig Material (kein Stein, kein Stoff): Holz {st['m']['r2'][0]} -> {w}, Hacke {st['m']['r2'][1]} -> {d}")
+    if w != st["m"]["r2"][0] or abs(d - st["m"]["r2"][1]) > 0.5:
+        err("ohne vollständiges Material wurde trotzdem verbraucht oder repariert")
+
+
 PARTS = {
+    "reparatur": [(12.0, rep_a), (14.0, rep_b), (16.0, rep_c), (18.0, rep_d), (19.0, None)],
     "qualitaet": [(12.0, qualitaet_a), (22.0, qualitaet_b), (23.0, None)],
     "bauplan": [(12.0, bauplan_a), (14.0, bauplan_b), (16.0, bauplan_c), (17.0, None)],
     "auto": [(12.0, auto_open), (13.5, auto_start), (24.0, auto_check), (25.0, None)],
