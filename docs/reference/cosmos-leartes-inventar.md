@@ -1,6 +1,6 @@
 # Cosmos (Leartes): S7evens Inventar und was davon für Ash taugt
 
-Stand: 05.10.2026, gelesen unter https://cosmos.leartesstudios.com/inventory mit S7evens eigenem Login.
+Stand: 05.10.2026, gelesen unter https://cosmos.leartesstudios.com/inventory mit S7evens eigenem Login. **Nachgeprüft 06.10.2026:** unverändert 24 Einträge, nichts nach Fab eingelöst; Galerien der 9 Umgebungen in `galerie-basics/cosmos_01..03.jpg` (siehe `asset-galerie-basics.md` §9).
 
 **Inventar:**
 - 24 Einträge. 23 davon sind „Owned“, alle mit **Studio License**.

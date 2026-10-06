@@ -1,6 +1,6 @@
 # Lizenzprüfung AshLager (alle Ordner in `G:\AshLager\AshLager\Content`)
 
-Stand: 2026-10-01 · nur gelesen, kein Editor geöffnet, nichts im Lager oder in Ash verändert · Bezug: Lager-Spec `docs/superpowers/specs/2026-09-30-ash-lager-design.md` §5 Schritt 2
+Stand: 2026-10-01, Nachträge 06.10.2026 · nur gelesen, kein Editor geöffnet, nichts im Lager oder in Ash verändert · Bezug: Lager-Spec `docs/superpowers/specs/2026-09-30-ash-lager-design.md` §5 Schritt 2
 
 ## Methode (kurz)
 
@@ -58,6 +58,11 @@ Stand: 2026-10-01 · nur gelesen, kein Editor geöffnet, nichts im Lager oder in
 | `Rocks` | Ultimate Ship Package (Teilordner) | ✅ wie `Ship` | ja – Felsen + Äste | Lauf 23:41; Ship verweist 753× darauf |
 | `RuinedCrypt` | [SCANS] Ruined Crypt / Scans Factory | ✅ Pro | ja – Fotoscan-Krypta, Fackeln, Zäune | JSON; MQ |
 | `SampleMap` | Paragon: Agora and Monolith (Beispielkarte) | ✅ Epic | – (Demo) | verweist auf ParagonProps, KiteDemo, Lighting |
+| `MedievalVillageProps` (06.10.2026) | Medieval Village Props – Furniture, Containers & Clutter / DuplexG | ✅ P | ja – Tische, Truhe, Karren, Krüge, Brunnen, Laternen (Optik mittel, hell) | Fab-Export 06.10. (`fab_library_2026-10-06.csv`, erworben 01.10.); 320 Assets: Clutter, Container, Furniture, Structures, Vehicles |
+| `ORPH_Tools_AssetPack` (06.10.2026) | Orphans of the Great War – Props for characters / (Fab) | ✅ P | teils – Fällaxt, Messer, Spaten zeitlos; Taschenlampe, Granate, Brecheisen nicht | Fab-Export 06.10. (erworben 28.09.); 6 Meshes |
+| `SpearAnimationsV2` (06.10.2026) | Mega Spear Animation Pack / (Fab) | ✅ P | ja – Speer-Animationen für Paket 7 (Epic-Skelett, umzielen) | Fab-Export 06.10. (erworben 28.09.); 401 Assets |
+| `RamsterZ_FreeAnims_Volume1` (06.10.2026) | RamsterZ Free Anims Volume 1 / (Fab) | ✅ P | prüfen – allgemeine Animationen | Fab-Export 06.10. (erworben 28.09.); 71 Assets |
+| `MCO_Mocap_Basics` (06.10.2026) | vermutlich „MCO Mocap Basics“ (MoCap Online) | ❓ **kein passender Titel in der Fab-Bibliothek** (Export 06.10., 695 Einträge; „Free Animation Library“ vom selben Tag ist von voxel vision) | – | Herkunft bei S7even erfragen; bis zur Klärung nicht migrieren |
 | `ScavengersLootPack_CompletePack` | Scavengers Loot Pack – Complete Pack / Michał Orzełek, Altkopie aus `F:\UnrealAssets` | ❌ nicht in Bibliothek | nein – Low-Poly, modernes Gerümpel | Inventar §9 ❌; `Details.txt` auf F:; Zeitstempel 2017–2023; enthält Quelldateien und ein UE4-Projekt |
 | `Screenshots` | Teil von [SCANS] Ruined Crypt | ✅ wie RuinedCrypt | – | verweist auf `/Game/RuinedCrypt`; Lauf 23:09:28 |
 | `Ship` | **Ultimate Ship Package / 110+ Assets / PackDev** | ✅ UEFN-Ref, P, Pro, UEM | teils – Mittelalter-Props ja; Schiff, Kanone, Pistole nein | siehe Befund `Ship` unten |

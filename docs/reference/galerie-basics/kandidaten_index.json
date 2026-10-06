@@ -1,0 +1,518 @@
+[
+ [
+  "01_Messer",
+  1,
+  "Weapon Pack Dagger 1",
+  "Ash"
+ ],
+ [
+  "01_Messer",
+  2,
+  "Weapon Pack Dagger 2",
+  "Ash"
+ ],
+ [
+  "01_Messer",
+  3,
+  "Modular Town Knife",
+  "Ash"
+ ],
+ [
+  "01_Messer",
+  4,
+  "Fantasy Interior Knife",
+  "Ash"
+ ],
+ [
+  "01_Messer",
+  5,
+  "Orphans: Messer (Galerie)",
+  "Lager"
+ ],
+ [
+  "02_Fackel",
+  1,
+  "ESRPG heute",
+  "Ash"
+ ],
+ [
+  "02_Fackel",
+  2,
+  "Fantasy Bundle Torch01",
+  "Ash"
+ ],
+ [
+  "02_Fackel",
+  3,
+  "Fantasy Bundle Torch02",
+  "Ash"
+ ],
+ [
+  "02_Fackel",
+  4,
+  "Fantasy Bundle Torch03",
+  "Ash"
+ ],
+ [
+  "02_Fackel",
+  5,
+  "Dungeon Torch",
+  "Ash"
+ ],
+ [
+  "02_Fackel",
+  6,
+  "LakeTown Torch",
+  "Ash"
+ ],
+ [
+  "02_Fackel",
+  7,
+  "Weapon Pack Wall Torch1",
+  "Ash"
+ ],
+ [
+  "02_Fackel",
+  8,
+  "Medieval Village (Rossi): Fackeln (Galerie)",
+  "Lager"
+ ],
+ [
+  "02_Fackel",
+  9,
+  "Village Props: Feuerkorb, Lampe (Galerie)",
+  "Lager"
+ ],
+ [
+  "03_Speer",
+  1,
+  "ESRPG heute",
+  "Ash"
+ ],
+ [
+  "03_Speer",
+  2,
+  "Weapon Pack Spear",
+  "Ash"
+ ],
+ [
+  "03_Speer",
+  3,
+  "Dungeon Spear",
+  "Ash"
+ ],
+ [
+  "03_Speer",
+  4,
+  "Brushify WoodenPole",
+  "Ash"
+ ],
+ [
+  "04_Lagerfeuer",
+  1,
+  "ESRPG heute",
+  "Ash"
+ ],
+ [
+  "04_Lagerfeuer",
+  2,
+  "Brushify Campfire 01",
+  "Ash"
+ ],
+ [
+  "04_Lagerfeuer",
+  3,
+  "Medieval Campfire (Galerie)",
+  "Lager"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  1,
+  "ESRPG heute Werkbank",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  2,
+  "Brushify TableWooden",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  3,
+  "Brushify Table",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  4,
+  "Brushify Table Round",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  5,
+  "Fantasy Interior Table 01",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  6,
+  "Fantasy Interior Table 02",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  7,
+  "MGE OldWoodenTable",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  8,
+  "Modular Town Table 1",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  9,
+  "Modular Town Table 2",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  10,
+  "Modular Town Table 3",
+  "Ash"
+ ],
+ [
+  "05_Werkbank_Tisch",
+  11,
+  "Village Props: Tische A-C, Bank (Galerie)",
+  "Lager"
+ ],
+ [
+  "06_Truhe",
+  1,
+  "ESRPG heute",
+  "Ash"
+ ],
+ [
+  "06_Truhe",
+  2,
+  "MGE OldWoodenChest",
+  "Ash"
+ ],
+ [
+  "06_Truhe",
+  3,
+  "Fantasy Interior Chest 01",
+  "Ash"
+ ],
+ [
+  "06_Truhe",
+  4,
+  "Fantasy Interior Chest 02",
+  "Ash"
+ ],
+ [
+  "06_Truhe",
+  5,
+  "Old West Vol. 3: Truhen 02a-c (Galerie)",
+  "Lager"
+ ],
+ [
+  "06_Truhe",
+  6,
+  "Village Props: Truhe A, Kiste C (Galerie)",
+  "Lager"
+ ],
+ [
+  "07_Bett",
+  1,
+  "ESRPG heute",
+  "Ash"
+ ],
+ [
+  "07_Bett",
+  2,
+  "Modular Town Bed",
+  "Ash"
+ ],
+ [
+  "07_Bett",
+  3,
+  "Dungeon bed",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  1,
+  "ESRPG heute",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  2,
+  "MGE OldWoodenDoor",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  3,
+  "Medieval Houses Door 01",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  4,
+  "Medieval Houses Door 02",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  5,
+  "Medieval Houses Door 03",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  6,
+  "Fantasy Bundle WoodenDoor01",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  7,
+  "Fantasy Bundle WoodenDoor02",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  8,
+  "Fantasy Interior Door 01",
+  "Ash"
+ ],
+ [
+  "08_Tuer",
+  9,
+  "Fantasy Interior Door 02",
+  "Ash"
+ ],
+ [
+  "09_Fenster",
+  1,
+  "ESRPG heute",
+  "Ash"
+ ],
+ [
+  "09_Fenster",
+  2,
+  "MGE Window",
+  "Ash"
+ ],
+ [
+  "09_Fenster",
+  3,
+  "MGE WindowOpen L",
+  "Ash"
+ ],
+ [
+  "09_Fenster",
+  4,
+  "Medieval Houses Window 01",
+  "Ash"
+ ],
+ [
+  "09_Fenster",
+  5,
+  "Medieval Houses Window Half Open",
+  "Ash"
+ ],
+ [
+  "09_Fenster",
+  6,
+  "Modular Town Window 1",
+  "Ash"
+ ],
+ [
+  "09_Fenster",
+  7,
+  "Modular Town Window 2",
+  "Ash"
+ ],
+ [
+  "10_Flagge",
+  1,
+  "ESRPG heute Totem",
+  "Ash"
+ ],
+ [
+  "10_Flagge",
+  2,
+  "ESRPG Banner 001",
+  "Ash"
+ ],
+ [
+  "10_Flagge",
+  3,
+  "Fantasy Bundle Flag01",
+  "Ash"
+ ],
+ [
+  "10_Flagge",
+  4,
+  "Fantasy Bundle Flag02",
+  "Ash"
+ ],
+ [
+  "10_Flagge",
+  5,
+  "Fantasy Bundle FlagPole01",
+  "Ash"
+ ],
+ [
+  "10_Flagge",
+  6,
+  "MGE FlagA",
+  "Ash"
+ ],
+ [
+  "10_Flagge",
+  7,
+  "MGE FlagB",
+  "Ash"
+ ],
+ [
+  "11_Bogen",
+  1,
+  "ESRPG heute",
+  "Ash"
+ ],
+ [
+  "11_Bogen",
+  2,
+  "Brushify Arrow Bow",
+  "Ash"
+ ],
+ [
+  "11_Bogen",
+  3,
+  "Brushify Quiver 01",
+  "Ash"
+ ],
+ [
+  "11_Bogen",
+  4,
+  "Brushify Quiver 02",
+  "Ash"
+ ],
+ [
+  "11_Bogen",
+  5,
+  "MGE Arrow",
+  "Ash"
+ ],
+ [
+  "12_Tonkrug",
+  1,
+  "ESRPG heute Jar",
+  "Ash"
+ ],
+ [
+  "12_Tonkrug",
+  2,
+  "Brushify WaterJug",
+  "Ash"
+ ],
+ [
+  "12_Tonkrug",
+  3,
+  "Brushify MilkJug",
+  "Ash"
+ ],
+ [
+  "12_Tonkrug",
+  4,
+  "MGE JuteJug",
+  "Ash"
+ ],
+ [
+  "12_Tonkrug",
+  5,
+  "Fantasy Interior Jug 01",
+  "Ash"
+ ],
+ [
+  "12_Tonkrug",
+  6,
+  "Dungeon Jug",
+  "Ash"
+ ],
+ [
+  "12_Tonkrug",
+  7,
+  "Dungeon Pitcher 01",
+  "Ash"
+ ],
+ [
+  "12_Tonkrug",
+  8,
+  "Village Props: Tonkrüge A-I (Galerie)",
+  "Lager"
+ ],
+ [
+  "13_Axt_Spaten",
+  1,
+  "ESRPG heute Hatchet",
+  "Ash"
+ ],
+ [
+  "13_Axt_Spaten",
+  2,
+  "ESRPG heute Pickaxe",
+  "Ash"
+ ],
+ [
+  "13_Axt_Spaten",
+  3,
+  "ESRPG heute Shovel",
+  "Ash"
+ ],
+ [
+  "13_Axt_Spaten",
+  4,
+  "Brushify Axe",
+  "Ash"
+ ],
+ [
+  "13_Axt_Spaten",
+  5,
+  "MGE Megascans Axe",
+  "Ash"
+ ],
+ [
+  "13_Axt_Spaten",
+  6,
+  "MGE OldShovel",
+  "Ash"
+ ],
+ [
+  "13_Axt_Spaten",
+  7,
+  "MGE OldHammer",
+  "Ash"
+ ],
+ [
+  "13_Axt_Spaten",
+  8,
+  "Basic Pickaxe",
+  "Ash"
+ ],
+ [
+  "13_Axt_Spaten",
+  9,
+  "Orphans: Axt, Spaten (Galerie)",
+  "Lager"
+ ]
+]

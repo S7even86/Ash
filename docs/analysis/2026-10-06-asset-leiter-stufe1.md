@@ -1,0 +1,181 @@
+# Asset-Leiter Stufe 1 – welches Modell für welche Sprosse (Entwurf 06.10.2026)
+
+Stand: Entwurf zum Abstimmen. Gegenstück zur Crafting-Leiter (`2026-10-05-crafting-leiter.md`): Dort steht, **was** man in Stufe 1 herstellt; hier steht, **wie es aussieht** – welches Modell aus welchem Paket jede Sprosse bekommt, wo es liegt und was noch fehlt. Grundlage ist die Galerie-Sichtung vom 06.10. (`docs/reference/asset-galerie-basics.md`) und die Modell-Listen aus `Ash/Content/Vendor` und dem Lager.
+
+**Entscheidungen 06.10. (S7even):**
+1. Umfang: ganze Stufe 1 **plus** die Rohstoff-Fundstellen in der Welt.
+2. Steinwerkzeuge: **kaufen**; bei der Suche auch Quixel-Megascans-Einzelstücke (gescannte Steinwerkzeuge, Feuerstein) mitnehmen.
+3. Werkbank Stufe 1: **grober Holztisch mit Handwerkzeug**. Amboss und Schleifstein (Medieval Blacksmith Set) bleiben der Schmiede in Stufe 3.
+4. Holzbauteile, Palisaden, Zäune: **ESRPG-Formen behalten, neue Materialien** (Megascans-Holz, Stroh). Austausch der Formen später.
+5. Qualität: **gleiches Modell, andere Oberfläche** (gut = saubere Materialvariante, meisterhaft = dunkler/verziert).
+6. Brushify bleibt das Landschaftsmaterial und wird erweitert (06.10., Nachmittag).
+
+**Zeichen:** ✔ Modell passt und liegt in Ash · ✔L passt, liegt im Lager · ✔F passt, in der Fab-Bibliothek, noch nicht geladen · 👁 mehrere Kandidaten, **Auswahl per Bild** (Zoo-Bogen) · ✚ anpassen (ESRPG-Form mit neuem Material, Teile zusammensetzen, Maße angleichen) · 🛒 kaufen · ✖ nichts Brauchbares da · ▶ eigenes Kapitel später.
+
+**Zwei Dinge, die für alle Sprossen gelten:**
+- Stationen mit Skelett-Modell und Animation (Werkbank, Mörser, Truhe mit Deckel, Übungspuppe) bekommen statische Modelle. Dafür braucht jede dieser Stationen eine kleine Blueprint-Anpassung: Skelett-Komponente gegen Static Mesh tauschen, die Animation entfällt oder wird durch Geräusch und Partikel ersetzt (Werkbank, Mörser) bzw. durch ein Deckel-Teil mit eigener Drehung (Truhe).
+- Neue Modelle brauchen neue Inventarbilder. Die lassen sich aus dem Zoo rendern (eigenes Thema, nicht hier).
+
+**Was die ESRPG-Doku für die Umsetzung festlegt** (nachgelesen 06.10. in `docs/reference/esrpg-v4-doku.md` §3.2.5–3.2.7, §3.3, §3.4 und `esrpg-v5-doku.md` §3.2.5, §3.4; eigene Worte):
+
+- **Werkzeuge, Waffen, Gegenstände:** Jedes Item trägt seine Modelle in einer Map mit festen Schlüsseln: `Drop` (liegt in der Welt), `Usable` (in der Hand), `Dummy` (auf der Schaufensterpuppe). Ein neues Modell heißt also pro Gegenstand: beide Einträge `Drop` und `Usable` in `DT_Items` tauschen; Kleidung zusätzlich `Dummy`. Fackel und Bogen sind „erweiterte“ Handgegenstände mit eigener Zeile in `DT_UsableItems` (Modell, Partikel, Haltung) – dort wird das Modell getauscht, nicht nur im Item.
+- **Qualität „gleiches Modell, andere Oberfläche“:** gut und meisterhaft sind eigene Item-Zeilen, die dieselbe Modell-Map bekommen (Kopieren reicht laut Doku). Für die andere Oberfläche entweder je Stufe eine Kopie des Modells mit anderem Standard-Material (kein Code) oder das Material in der Usable-Klasse nach Qualität setzen (Code). Vorschlag: Modell-Kopie, weil es ohne Blueprint-Arbeit geht.
+- **Geräusche:** Treffer-, Fall- und Schrittgeräusche hängen an den festen ESRPG-Oberflächentypen (Gras, Sand, Fels, Holz, Fleisch, Wasser). Jedes neue Material (Werkbank-Holz, Megascans-Boden, Steinwerkzeug) braucht ein Physik-Material, das auf einen dieser Typen zeigt, sonst sind die neuen Dinge stumm. Das gehört als fester Schritt in jede Umsetzung.
+- **Stationen (Lagerfeuer, Werkbank, Mörser, Truhe, Bett, Puppe):** Bodenobjekte der Klasse `BP_Building_FloorObject`. Das Modell steht in `DT_BuildingObjects` (Spalten StaticMesh und DestructibleMesh, Versatz über CorrectMeshTransform). Nach dem Tausch müssen Baukollisionen, die Stützprüfung (`CheckSupport`-Volumen, alle müssen Boden treffen) und – falls vorhanden – Sockel an die neuen Maße. Auf dem unebenen Brushify-Gelände die Stützvolumen großzügig setzen. Werkbank, Mörser und Truhe tragen ihr Modell als animiertes Skelett in der Klasse, nicht in der Tabelle; dort ist der Tausch auf ein statisches Modell die oben genannte Blueprint-Anpassung.
+- **Lagerfeuer:** Zeile `Building_Campfire` in `DT_BuildingObjects`; Brennen, Licht und Partikel laufen über die Brennstoff-Komponente, das neue Modell braucht nur den Partikel-Punkt an der richtigen Stelle. Im Tal gesetzte Lagerfeuer müssen danach getauscht werden.
+- **Flagge (Landanspruch):** Eigenes Bodenobjekt (steht auf Landschaft, kein Einrasten), eigene Zeile in `DT_BuildingObjects`, Item mit Tag `Building` und Handle `Building`. Den Gebietsanspruch sieht ESRPG über das Interface `BPI_Ownership` vor; die Regel „ohne Flagge nur Bettrolle und Lagerfeuer“ muss zusätzlich in die Bauprüfung. Flagge, Fundament und Lagerfeuer bekommen die V5-Komponente zum Ausblenden von Gras und Farn darunter.
+- **Tür und Fenster:** Türrahmen und Fensterrahmen sind Wandteile im ESRPG-Raster; die Formen bleiben (Entscheidung 4). Getauscht wird nur das Türblatt bzw. der Fensterladen, und der muss in die Rahmenöffnung passen – Maß vorher messen.
+- **Holzbau, Palisaden, Zäune:** Da die Formen bleiben, ändert sich in den Tabellen nichts. Nur die Materialien der Meshes und ihrer Zerstörungs-Fassungen (Chaos-Meshes) werden ersetzt; Physik-Material beachten.
+- **Puppe (Kleiderständer):** Zeigt Kleidung über die `Dummy`-Modelle der Items. Solange die Kleidung aus ESRPG stammt, passt nur die ESRPG-Puppe dazu; deshalb bleibt ihre Form bis zum Kleidungs-Kapitel.
+- **Rohstoffe in der Welt:** Fällbare Bäume laufen über das austauschbare Instanz-System (Foliage-Typ mit Kollision `StaticFoliage`, Tausch erst beim Axtschlag); im Koop nur der Server spawnt. Kleine Fundstücke (Stöcke, Feuerstein, Lehm) sind Sammelobjekte (`BP_Collectable_*`) mit eigenem Modell oder Foliage-Instanzen, die in Spielernähe getauscht werden. Beides erlaubt die neuen Modelle ohne Eingriff in die Logik.
+- **Werkbank-Zusammenstellung (Tisch + Werkzeug):** ESRPG erwartet ein einzelnes Modell in der Tabelle. Tisch und aufgelegtes Werkzeug deshalb im Editor zu einem Mesh zusammenführen (Merge), dann wie ein normales Bodenobjekt eintragen.
+
+## 0. Rohstoffe in der Welt
+
+| Rohstoff | Heute im Tal | Vorschlag | Zeichen |
+|---|---|---|---|
+| Stein | Stein-Vorkommen = Brushify `S_FantasyRock_02` (seit 04.10., abbaubar in Stufen) | bleibt | ✔ |
+| Feuerstein | kommt aus dem Stein-Vorkommen mit | eigene kleine Fundstelle als dunkler Kiesel: Brushify `S_Pebbles_01` / MGE `SM_MossyStonesPack` mit dunklem Material | ✚ |
+| Holz, Eichenholz | fällbare Bäume `FT_AshTree_*`: European Beech (`SM_EuropeanBeech_*`), Stumpf MGE `SM_BrokenTreeStump` | bleibt; Eiche als zweite fällbare Art aus MAE Oak Forest (`SM_Oak_Log_*` für Stämme) | ✔ / ✚ Eiche |
+| Faser | Gras MGE `SM_ThatchingGrass00_*`, Schilf MS_Aquatic (Sumpfgras) | bleibt | ✔ |
+| Stöcke | Büsche Brushify `S_GenericBush_*` (geben `Ash_Stick`) | bleibt; zusätzlich liegende Äste als Fund: MGE `SM_DeadBranches_00…05`, Medieval Houses `SM_Dead_Branch_01…09` | ✔ / ✚ Äste |
+| Lehm | ESRPG `BP_Collectable_Clay` (Start_Ton) | Lehmstelle realistisch: flacher Schlamm-Kiesel Brushify `S_Pebbles_01_mud` oder Megascans-Schlammfläche; ESRPG-Modell prüfen und ersetzen | ✚ |
+| Beeren | **ESRPG `SM_Pepper_Stage_3`** (Paprika als Beerenbusch) | Wild Berries `PN_WildBerries` (liegt in Ash): Himbeere, Heidelbeere, Brombeere | ✚ tauschen |
+| Kräuter, Moos | MGE 3D_Plants (Crownbeard, Dandelion …) | bleibt | ✔ |
+| Pilze | – | Mushrooms (DzenGame, 11 Pilze) | ✔F |
+| Knochen, Fell, Sehnen | keine Kadaver im Tal | Jagd-Thema (Konzept Kap. 15). Kadaver-Modell: Animal Variety Pack (Hirsch/Wolf, liegende Pose) | ✖ Spielregel offen |
+
+## 1. Erste Handgriffe (Grundwerkzeug, Gruppe g01)
+
+| Gegenstand | Heute (ESRPG) | Vorschlag | Zeichen |
+|---|---|---|---|
+| Scharfer Stein (SharpStone) | ESRPG-Stein | Steinzeit-Paket oder Megascans-Feuerstein-Scan | 🛒 |
+| Steinbeil (StoneHatchet) | `SM_Hatchet_001` | Steinzeit-Paket | 🛒 |
+| Steinhacke (StonePickaxe) | `SM_Pickaxe_001` | Steinzeit-Paket | 🛒 |
+| Steinschaufel (StoneShovel) | `SM_Shovel_001` | Steinzeit-Paket (Holzschaufel mit Steinblatt) | 🛒 |
+| Holzhammer (Mallet) | `SM_Mallet_001` | in keinem Paket. Mit ins Steinzeit-Paket, sonst zusammensetzen: Brushify `S_WoodenLog_01` (Kopf) + `S_WoodenPole` (Stiel) | 🛒 / ✚ |
+| Messer (Ash_Knife) | ESRPG-Dolch | Weapon_Pack `SM_Dagger_1` / `SM_Dagger_2` (Ash) · Modular Town `SM_Knife` (Ash) · Orphans-Messer (✔F) | 👁 |
+| Fackel (Torch) | `SM_Torch_001` | Fantasy Bundle `SM_Torch01…03` (Ash) · Dungeon `SM_Torch` (Ash) · LakeTown `SM_Torch` (Ash) · Medieval Village `SM_Torch_01/02` (Lager) | 👁 |
+
+## 2. Erste Waffen (g01 Rest, Knochenwaffen g27)
+
+| Gegenstand | Heute | Vorschlag | Zeichen |
+|---|---|---|---|
+| Holzkeule (Club_001), große Keule (BigClub) | `SM_Club_001`, `SM_TH_Club_001` | keine Keule in den Paketen. Aus Ast zuschneiden (MGE `SM_WoodBranchA…C`, MAE `SM_Oak_Stick_a`) oder mit ins Steinzeit-Paket | ✚ / 🛒 |
+| Holzspeer (WoodenSpear) | `SM_Spear_001` | Weapon_Pack `SM_Spear` (Ash, Metallspitze prüfen) · Dungeon `SM_Spear` (Ash) · angespitzter Brushify `S_WoodenPole` | 👁 |
+| Knochenhammer, Knochen-Stangenwaffe | `SM_BoneWeapon_001/002` | nichts Fertiges. Zusammensetzen: Schädel Dungeon `SM_Skull_00…02` oder Fantasy_Pack `SK_Barbarian_Skull` + Stock; oder kleines Knochenwaffen-Paket | ✚ / 🛒 |
+
+## 3. Lager und Stationen (g02)
+
+| Station | Heute | Vorschlag | Zeichen |
+|---|---|---|---|
+| Lagerfeuer (Campfire) | `SM_Campfire_001` | Medieval Campfire (Lager, Steinring + Holz + Asche) · Brushify `S_Campfire_01` (Ash) | 👁 (✔L voraus) |
+| **Werkbank** (Workbench) | `SK_Workbench` (animiert) | Grober Holztisch + Werkzeug als ein zusammengesetztes Modell. Tisch: Brushify `S_TableWooden` (Ash) · Fantasy Interior `SM_Table_01/02` (Ash) · MGE `SM_OldWoodenTable` (Ash) · Village Props (✔F). Werkzeug darauf: Weapon_Pack `SM_Dagger_1`, Brushify `S_Axe`, `S_WoodPlank_Single_01`, MGE `SM_RopeLoop`, `SM_OldHammer` | 👁 + ✚ |
+| Mörser (Mortar) | `SK_Mortar_001` (animiert) | keine Mörser-Station in den Paketen (Fantasy Interior `SM_PestleAndMortar_01` ist handgroß). Zusammensetzen: Steinblock mit Mulde (Brushify `S_FantasyRock_01` / MGE `SM_MossyRock`) + Stößel aus `S_WoodenPole`; oder kaufen | ✚ / 🛒 |
+| Truhe (Chest) | `SK_StorageChest_1/2` (Deckel animiert) | MGE `SM_OldWoodenChest` (Ash) · Fantasy Interior `SM_Chest_01/02` (Ash) · Old West `SM_Chest_02a…c` (Lager) · Animated Wooden Crate `SK_WoodenCrate` (Lager, mit Deckel-Animation) | 👁 |
+| Bett (Bed) | `SM_Bed_001` | Modular Town `SM_Bed` (Ash) · Dungeon `SM_Dungeon_bed` (Ash) · Stufe-1-Alternative Strohlager aus MGE Thatch + Fantasy Interior `SM_Cloth` | 👁 |
+| Tür (Door) | `SM_Wood_Door_001` + Rahmen | MGE `SM_OldWoodenDoor` (Ash) · Medieval Houses `SM_MH_02_Wood_Door_01…03` (Ash) · Fantasy Bundle `SM_WoodenDoor01/02` (Ash) · Fantasy Interior `SM_Door_01/02` (Ash). Muss in den ESRPG-Türrahmen passen (Maß angleichen) | 👁 + ✚ |
+| Fenster (Window) | `SM_Wood_Window_001` | MGE `SM_Window`, `SM_WindowOpen_L/R` (Ash) · Medieval Houses `SM_MH_02_Wood_Window_01`, `…Half_Open_01` (Ash) · Modular Town `SM_Window_1/2` (Ash). Rahmenmaß angleichen | 👁 + ✚ |
+| Einfaches Schloss (Simpledoorlock) | `SM_Lock_001`, `SM_LockItem_001` | kein Vorhängeschloss in den Paketen; klein und selten sichtbar → ESRPG-Form mit Megascans-Metall | ✚ |
+| Bauplan (BuildingPlan) | `SM_Blueprint_*` (Papierrolle) | Fantasy Interior `SM_Scroll_01…03` (Ash) | ✔ |
+| Flagge (Totem → Flagge, Landanspruch) | `SM_Totem_001` | Fantasy Bundle `SM_Flag01/02` + `SM_FlagPole01/02` (Ash) · MGE `SK_FlagA/B` (Stoff mit Wind, Ash) · ESRPG `SK_Banner_001/002` nur Form. Eigenes Wappen-Material nötig | 👁 + ✚ |
+
+## 4. Grundmaterial (g03)
+
+| Gegenstand | Heute | Vorschlag | Zeichen |
+|---|---|---|---|
+| Stoff (Cloth), Leinen (Ash_Linen) | `SM_Cloth_001` | Fantasy Interior `SM_Cloth_01…06` (gefaltete Tücher, Ash) | ✔ |
+| Bretter (Plank) | `SM_Plank_001`, `SM_Planks_001` | Brushify `S_WoodPlanks_01…04`, `S_WoodPlank_Single_01…05` (Ash) · Fantasy Bundle `SM_Planks` (Ash) | ✔ |
+| Stroh (neu) | – | MGE `SM_ThatchingGrass00_*` als Bündel (Ash) | ✔ |
+
+## 5. Holzbau, Palisaden, Zäune (g04, g05) – entschieden: ESRPG-Formen, neue Materialien
+
+| Teile | Heute | Vorschlag | Zeichen |
+|---|---|---|---|
+| 15 Holzbauteile (Fundament, Wand, Decke, Rahmen, Treppe, Schrägen, Tür-/Fensterrahmen) | `Structures/Wood/SM_Wood_*` | Megascans-Holz aus MGE auf die ESRPG-Meshes (Balken-, Bretter-Materialien), Kanten dunkel | ✚ |
+| Strohdach (statt Palmblatt) | `SM_Wood_Roof_001`, `SM_Wood_Half_Roof_001` mit Palm-Textur | Dachform bleibt, Stroh-Material aus MGE `SM_ThatchD_Dense_*` (Textur + Normal) | ✚ |
+| Palisade, verstärkte Palisade, Tor (SpikedWall_*) | `SM_Spike_Wall_01/02` | neue Materialien jetzt; später Brushify `S_Fort`, `S_Fort_GatePost`, `S_Fort_Door_*` (Ash) als Formersatz | ✚ |
+| Zäune (Farming_Fence_*) | `Structures/Fences/SM_Fence_01…05`, Tor | neue Materialien jetzt; später Windmills `SM_FencePrefab01`/`SM_FenceBoardA…C`, Ultimate Farming `SM_Fence`, MGE `SM_Fence_Rough_01/02` (alle Ash) | ✚ |
+
+## 6. Möbel (g19)
+
+| Gegenstand | Heute | Vorschlag | Zeichen |
+|---|---|---|---|
+| Tische 1–4 | `SM_Table_001…004` | Brushify `S_Table`, `S_TableWooden`, `S_Table_Round` · Fantasy Interior `SM_Table_01/02` · Modular Town `SM_Table_1…3` · MGE `SM_OldWoodenTable` (alle Ash) – vier auswählen | ✔ (Auswahl) |
+| Hocker 1–3, Bank | `SM_Stool_001…003` | Brushify `S_Stool`, `S_Bench` · Fantasy Interior `SM_Stool_01` · Modular Town `SM_Stool`, `SM_Bench` · MGE `SM_OldWoodenBench` | ✔ |
+| Regal 1–2 | `SM_Shelf_001/002` | Brushify `S_Shelf` · Modular Town `SM_Shelf`, `SM_CabinetShelf` | ✔ |
+| Wandfackel, Standfackel | `SM_Wall_Torch_001`, `SM_Standing_Torch_001` | Weapon_Pack `SM_Wall_Torch1` · Dungeon `SM_Torch` · Fantasy Bundle `SM_Torch01…03`; Standfackel: MGE `SM_LanternPost` (Laterne) oder Fackel auf `S_WoodenPole` | ✔ (gleiche Wahl wie Fackel) |
+| Töpfe 1–3 | `SM_Pot_001…004` | Brushify `S_MetalPot*`, `S_MetalFrame` (Kochstelle) · Fantasy Interior `SM_Pot_01/02`, `SM_CeramicPot_01`, `SM_CeramicBowl_*` | ✔ |
+| Puppe (Mannequin, Kleiderständer) | `SM_Jess_Dummy_001` | kein Kleiderständer in den Paketen; ESRPG-Form mit Holz-Material | ✚ |
+| Übungspuppe (Dummy) | `SK_Dummy` (Treffer-Animation) | Brushify `S_TrainingDummy_01` (Ash); Treffer-Animation entfällt | ✔ + ✚ |
+
+## 7. Bogen und Pfeile (g07, Stufe-1-Teil)
+
+| Gegenstand | Heute | Vorschlag | Zeichen |
+|---|---|---|---|
+| Bogen (Bow) | `SM_Bow_001` | Brushify `S_Arrow_Bow` (Ash) · Survival Kit Bow (✔F, FBX, CC-BY, einfach) · ESRPG-Form mit neuem Material | 👁 |
+| Pfeile (5x Ammo_Arrow) | `SM_Arrow_001` | MGE `SM_Arrow`, `SM_ArrowBundle` (Ash) · Brushify `S_Arrow_Arrow` (Ash) | ✔ |
+| Köcher (war Lücke im Mesh-Katalog) | – | Brushify `S_Arrow_Quiver_01/02` (Ash) | ✔ |
+
+## 8. Kleidung und Tasche (g08, g12)
+
+| Gegenstand | Heute | Vorschlag | Zeichen |
+|---|---|---|---|
+| Seil-Schuhe/-Handschuhe/-Hose, Holzhut, Leinen-Hemd/-Hose | ESRPG-Kleidung auf dem MetaHuman | MetaHuman-Kleidung gibt es in keinem Paket der Stufe 1 → eigenes Kapitel Figuren und Kleidung. Bodenmodelle (`SM_Dropped_RopeShoes_001` …) bis dahin mit neuem Material | ▶ / ✚ |
+| Umhängetasche (Backpack_Bag) | `SM_Backpack_001` | Der Rucksack-Platz am Spieler (`BackpackMesh`) nimmt laut Doku ein **statisches** Modell: Fantasy Interior `SM_Bag_01/02` (Ash) oder Dungeon `SM_Pouch_01`; `SK_Barbarian_Bag` nur nach Umwandlung in ein statisches Mesh. Am Boden dasselbe Modell | ✔ + ✚ |
+
+## 9. Wasser, Kochen, Heilung (g24, g21, g22)
+
+| Gegenstand | Heute | Vorschlag | Zeichen |
+|---|---|---|---|
+| Leder-Trinkschlauch (neu, Stufe 1) | – | in keinem Paket → Einzelstück „waterskin“ auf Fab/Megascans | 🛒 |
+| Tonkrug (neu) | `SM_Jar_001` (heute WaterJar) | Brushify `S_WaterJug`, `S_MilkJug` (Ash) · MGE `SM_JuteJug` (Ash) · Fantasy Interior `SM_Jug_01` · Dungeon `SM_Jug`, `SM_Pitcher_01` | 👁 |
+| Wasserspeicher (WaterStorage) | `SM_WaterStorage_NoCloth` | Brushify `S_Barrel` oder MGE `SM_WoodenBarrelA` + Tuch | ✚ |
+| Gebratenes Fleisch, Fische (Bodenmodelle) | ESRPG | später; Food Pack 01 hat kein rohes Fleisch | ▶ |
+| Verband, Moos-Verband | ESRPG | MGE `SK_ClothStripA/B` (Ash) | ✔ |
+| Kräutertrank, Brennnesseltrank | ESRPG-Flasche | Fantasy Interior `SM_Flask_01…03` · Modular Town `SM_Bottle_1/2` | ✔ |
+
+## 10. Käufe in einer Runde (🛒)
+
+1. **Steinzeit-Werkzeuge:** scharfer Stein, Steinbeil, Steinhacke, Steinschaufel; wenn im selben Paket: Holzhammer, Keule. Auf Fab nach Paketen suchen und zusätzlich Quixel-Megascans-Einzelscans (Steinwerkzeuge, Feuerstein) prüfen. Galerie, Preis, Lizenz als Bogen vorlegen.
+2. **Trinkschlauch** (waterskin) als Einzelstück.
+3. Optional: Knochenwaffen, Mörser-Station, Vorhängeschloss – nur wenn beim Zusammensetzen nichts Brauchbares entsteht.
+
+## 11. Lücken, die bleiben
+
+- Kleidung auf dem MetaHuman (Stufe 1 ganz): eigenes Kapitel.
+- Knochen, Fell, Sehnen ohne Quelle im Tal (Spielregel, nicht Modell).
+- Kleiderständer, Vorhängeschloss: nur ESRPG-Form mit neuem Material.
+
+## 12. Nächste Schritte (Vorschlag)
+
+1. S7even liest den Entwurf, streicht und ergänzt.
+2. Claude stellt die 👁-Sprossen als Zoo-Bogen nebeneinander (Messer, Fackel, Speer, Lagerfeuer, Werkbank-Tische, Truhe, Bett, Tür, Fenster, Flagge, Bogen, Tonkrug; Karte `L_AshAssetZoo`, Nahaufnahmen) – S7even wählt je Sprosse.
+3. Claude sucht die 🛒-Stücke auf Fab mit Galerie-Bogen – S7even kauft.
+4. Danach je Sprosse die Umsetzung als Plan: Lager → Ash, Gegenstands-Tabellen umstellen, Materialien, Blueprint-Anpassung der animierten Stationen, Inventarbilder.
+
+## 13. Bild-Auswahl: Kandidaten-Bögen (Nachtzug 06.10.)
+
+Je 👁-Sprosse ein Bogen unter `docs/reference/galerie-basics/kandidaten_<Sprosse>.jpg`. Alle Ash-Kandidaten sind echte Aufnahmen aus dem Editor (gleiche Bühne, gleiches Licht, Texturen vollständig geladen; Skript `Tools/capture_candidates.py`, temporäre Actors, nichts gespeichert). Das heutige ESRPG-Modell steht jeweils als Nr. 1 zum Vergleich. **Lager-Kandidaten sind nur als Fab-Galeriebild drin:** Im Lager-Editor liefert die Szenen-Aufnahme nur Schwarz, mit und ohne eigenes Licht, auch auf einer leeren Karte und auch als reine Farbaufnahme – Ursache offen (vermutlich Editor-Fenster im Hintergrund ohne Bildschirm-Tick); beim nächsten Mal mit Lager-Fenster im Vordergrund prüfen oder die gewählten Lager-Pakete erst nach Ash holen und dort aufnehmen.
+
+Beim Antworten reicht je Sprosse die Nummer vom Bogen. Meine Empfehlung:
+
+| Sprosse | Bogen | Empfehlung | Begründung |
+|---|---|---|---|
+| Messer | 01 | **3** Modular Town Knife (Alternative 5 Orphans) | schlichtes Messer mit Holzgriff, passt zu Stein/Holz; die Weapon-Pack-Dolche (1, 2) sind Waffen, nicht Werkzeug |
+| Fackel | 02 | Hand **2** Torch01 · Wand **3/4** Torch02/03 (gleicher Kopf mit Halterung) · Stand: 5 Dungeon-Korb auf Pfahl | eine Familie, dunkles Holz, Kopf aus Stoffwicklung |
+| Holzspeer | 03 | **4** Brushify WoodenPole, vorn angespitzt (✚) | 2 und 3 haben Metallspitzen → später Eisenspeer (2) |
+| Lagerfeuer | 04 | **3** Medieval Campfire (Lager) · sofort verfügbar: 2 Brushify | Steinring mit Asche liest sich als Feuerstelle; Brushify-Variante glüht bereits (gut für brennend) |
+| Werkbank-Tisch | 05 | **7** MGE OldWoodenTable (Alternative 2 Brushify TableWooden) | grobe Bohlen auf Astbeinen = Stein-und-Holz-Zeit; Brushify-Tisch ist glatter, Modular-Town-Tische orange-stilisiert |
+| Truhe | 06 | **2** MGE OldWoodenChest · 3/4 Fantasy Interior als „gut“/spätere Truhe | schlichtes Holz mit Runddeckel; die beschlagenen Truhen wirken wie Eisenzeit |
+| Bett | 07 | **ESRPG-Form behalten**, neues Holz-Material; später Strohlager (✚) | 2 ist ein Vollbett (Dorf), 3 eine Hängepritsche (Kerker) – beides nicht Stufe 1 |
+| Tür | 08 | **4** Medieval Houses Door 02 (Alternative 3) | schlichte Bohlentür ohne Gitter; 2 hat Gitterfenster (Kerker), 6/7 zu hoch |
+| Fenster | 09 | **4** Window 01 (zu) + **5** Half Open (offen) aus Medieval Houses | Holzladen statt Glasgitter (6/7 = Stadt, Stufe 3) |
+| Flagge | 10 | **4** Fantasy Bundle Flag02 mit eigenem Wappen-Material | stehende Fahne an Stange; 3 ist ein Wandbanner, MGE-Fahnen (6/7) sind Stoffstücke ohne Stange |
+| Bogen | 11 | **2** Brushify Arrow Bow + Köcher 3 + Pfeil 5 | schlichter Holzbogen, Köcher schließt die alte Lücke |
+| Tonkrug | 12 | **2** Brushify WaterJug (Alternative 3 MilkJug) | runder Lehmkrug mit Ausguss, genau der Tonkrug aus der Crafting-Leiter |
+| Axt, Hacke, Spaten | 13 | Steinschaufel → **6** MGE OldShovel (Holzschaufel) · Holzhammer → **7** MGE OldHammer · Eisenbeil später **9** Orphans-Axt oder **4** Brushify | **damit schrumpft der Kauf** auf scharfer Stein, Steinbeil, Steinhacke (Keule bleibt ✚ aus Ast) |
+
+**Nebenbefund Lager:** Der Lager-Editor hat fünf ungespeicherte Assets der Fab-Einfuhr „Survival Kit – Bow“ (`/Game/Fab/Survival_Kit_-_Bow/…`, Bogen-Mesh, Material, 3 Texturen). Deshalb wurde er nicht geschlossen; S7even sollte dort „Alles speichern“ klicken. Der Bogen liegt damit im Lager und kann beim nächsten Aufnahme-Lauf mit verglichen werden.
+
+**Nächste Schritte nach S7evens Wahl:** (1) Kauf-Bogen für scharfer Stein, Steinbeil, Steinhacke, Trinkschlauch (Fab + Megascans). (2) Je gewählter Sprosse die Umsetzung planen: Lager → Ash als ganzes Paket (Medieval Campfire, ggf. Village Props, Orphans), Tabelleneinträge `Drop`/`Usable`, Bau-Tabelle, Physik-Materialien, Inventarbilder.
