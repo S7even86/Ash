@@ -85,12 +85,49 @@ def s_check_third():
         err("Blocken in der Schulter-Sicht verändert die Sicht")
 
 
+# Review 06.10.: V (ToggleCameraMode) während der automatischen Kampf-Sicht hat Vorrang – die gewählte Sicht gilt sofort,
+# die Automatik greift in diesem Kampf nicht mehr ein und das Kampfende zwingt keine Ich-Sicht zurück
+def s_v_start():
+    me()[1].call_method("SetFirstPerson", (True, False))
+    me()[0].call_method("SetBlockingMode", (True,))
+
+
+def s_v_press():
+    fp, auto = state("V-Test: blockt in der Ich-Sicht")
+    if fp or not auto:
+        err("V-Test: Automatik schaltet beim Blocken nicht in die Schulter-Sicht")
+    me()[1].call_method("ToggleCameraMode")   # V: zurück in die Ich-Sicht (speichert die Wahl – s_restore stellt sie wieder her)
+
+
+def s_v_check1():
+    fp, auto = state("V-Test: nach V im Kampf")
+    if not fp:
+        err("V im Kampf wirkt nicht – die Automatik schaltet gleich wieder in die Schulter-Sicht")
+    me()[1].call_method("ToggleCameraMode")   # V nochmal: Schulter-Sicht gewählt
+
+
+def s_v_check2():
+    fp, auto = state("V-Test: zweites V im Kampf")
+    if fp:
+        err("zweites V im Kampf wählt nicht die Schulter-Sicht")
+    me()[0].call_method("SetBlockingMode", (False,))
+
+
+def s_v_check3():
+    fp, auto = state("V-Test: nach dem Kampf")
+    if fp or auto:
+        err("nach dem Kampf zwingt die Automatik die Ich-Sicht zurück, obwohl V die Schulter-Sicht wählte")
+
+
 def s_restore():
-    me()[1].call_method("SetFirstPerson", (bool(st.get("orig")), False))
+    # gespeicherte Wahl wiederherstellen (ToggleCameraMode im V-Test speichert)
+    me()[1].call_method("SetFirstPerson", (bool(st.get("orig")), True))
 
 
 STEPS = [(4.0, s_fp), (5.0, s_block_on), (5.8, s_check_combat), (6.0, s_block_off), (7.0, s_check_still),
-         (11.0, s_check_back), (11.5, s_third), (12.5, s_check_third), (13.0, s_restore), (13.5, None)]
+         (11.0, s_check_back), (11.5, s_third), (12.5, s_check_third),
+         (13.0, s_v_start), (13.8, s_v_press), (14.3, s_v_check1), (14.8, s_v_check2), (18.0, s_v_check3),
+         (18.5, s_restore), (19.0, None)]
 
 
 def tick(dt):

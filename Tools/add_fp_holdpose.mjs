@@ -119,7 +119,8 @@ async function writeFn(bp, name, params, code) {
   const have = await call("list_variables", { blueprint });
   for (const [n, t] of [["bHoldPose", "bool"], ["HoldHandOffset", VEC], ["HoldElbowOffset", VEC], ["HoldHandRot", ROT],
     ["FirstPersonFOV", "float"], ["ThirdPersonFOV", "float"], ["HoldBlendSpeed", "float"], ["HoldAlpha", "float"],
-    ["CombatAuto", "bool"], ["CombatLocked", "bool"], ["CombatLastTime", "float"], ["CombatHoldSeconds", "float"]]) await ensureVar(AC, have, n, t);
+    ["CombatAuto", "bool"], ["CombatLocked", "bool"], ["CombatLastTime", "float"], ["CombatHoldSeconds", "float"],
+    ["CombatUserChose", "bool"]]) await ensureVar(AC, have, n, t);
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   const V = n => `(Variables|Default|Get${n})`;
   const DIR = (vec, f, r, u) => `(+ (+ (* ${f} (.x ${vec})) (* ${r} (.y ${vec}))) (* ${u} (.z ${vec})))`;
@@ -158,11 +159,24 @@ async function writeFn(bp, name, params, code) {
         (:"Is Valid" (return true))
         (:"Is Not Valid" (return false))))
     (:CastFailed (return false))))`);
+  // überschreibt ToggleCameraMode aus Tools/add_first_person.mjs (dieses Skript läuft danach): V während der automatischen
+  // Kampf-Sicht beendet sie und hat bis zum Kampfende Vorrang (Review 06.10.: sonst zwang das Kampfende die Ich-Sicht
+  // zurück, obwohl V die Schulter-Sicht wählte; nur CombatAuto zu löschen reichte nicht – die Automatik schaltete im
+  // nächsten Bild wieder um)
+  await writeFn(AC, "ToggleCameraMode", [], `(fn ToggleCameraMode ()
+  ; Taste V (Aktion AshToggleCamera): zwischen Schulter-Sicht und First Person wechseln und die Wahl merken; beendet die
+  ; automatische Kampf-Sicht, im laufenden Kampf greift sie nicht mehr ein (CombatUserChose, UpdateCombatView)
+  (if (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetCombatLastTime)) (Variables|Default|GetCombatHoldSeconds))
+    (Variables|Default|SetCombatUserChose false)
+    (else
+      (Variables|Default|SetCombatUserChose true)))
+  (Variables|Default|SetCombatAuto false)
+  (CallFunction|SetFirstPerson :bNew (not (Variables|Default|GetFirstPerson)) :bSave true))`);
   await writeFn(AC, "UpdateCombatView", [], `(fn UpdateCombatView ()
   ; Handtest 04.10. (i1: in der Ich-Sicht sieht man in Oberkörper/Hände, Zielen im Nahkampf schwer): im Kampf (Angriff –
   ; ESRPG InCombatStance bis 5 s danach –, Block oder Lock-on) automatisch Schulter-Sicht, CombatHoldSeconds nach dem
-  ; Kampf zurück in die Ich-Sicht. Die gemerkte Wahl bleibt (kein Speichern); V während des Kampfes hat Vorrang (CombatAuto
-  ; bleibt an -> kein erneuter Wechsel bis zum Kampfende).
+  ; Kampf zurück in die Ich-Sicht. Die gemerkte Wahl bleibt (kein Speichern); V während des Kampfes hat Vorrang
+  ; (ToggleCameraMode: CombatAuto aus, CombatUserChose an -> kein Wechsel bis CombatHoldSeconds nach dem Kampfende).
   (bind player (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Components|GetOwner))
     (:then
       (bind now (Utilities|Time|GetGameTimeinSeconds))
@@ -171,7 +185,10 @@ async function writeFn(bp, name, params, code) {
       (bind fight (or (Variables|Default|GetCombatLocked) (or (Class|BPCharacterPlayer|GetInCombatStance :self player) (Class|BPCharacterBase|GetShouldBlocking :self player))))
       (if fight
         (Variables|Default|SetCombatLastTime now))
-      (if (and fight (and (Variables|Default|GetFirstPerson) (not (Variables|Default|GetCombatAuto))))
+      ; V im Kampf (CombatUserChose): keine Automatik bis CombatHoldSeconds nach dem Kampf
+      (if (and (Variables|Default|GetCombatUserChose) (> (- now (Variables|Default|GetCombatLastTime)) (Variables|Default|GetCombatHoldSeconds)))
+        (Variables|Default|SetCombatUserChose false))
+      (if (and (and fight (not (Variables|Default|GetCombatUserChose))) (and (Variables|Default|GetFirstPerson) (not (Variables|Default|GetCombatAuto))))
         (Variables|Default|SetCombatAuto true)
         (CallFunction|SetFirstPerson :bNew false :bSave false))
       (if (and (Variables|Default|GetCombatAuto) (> (- now (Variables|Default|GetCombatLastTime)) (Variables|Default|GetCombatHoldSeconds)))

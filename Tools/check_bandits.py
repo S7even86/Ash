@@ -516,7 +516,8 @@ def c_start():
     refill_host(hst)
     c.spawn_default_controller()
     hit(c, hst, 1.0)
-    st["c_vmax"], st["c_watch"] = 0.0, True
+    st["c_vmax"], st["c_watch"], st["c_states"] = 0.0, True, set()
+    st["c_last0"] = [x for x in c.get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")][0].get_editor_property("LastCharge")
     st["drops"], st["hp_last"], st["watch"] = [], hst.get_editor_property("Health"), True
 
 
@@ -524,6 +525,7 @@ def c_watch():
     if st.get("c_watch"):
         c = placed("Kampf_Bandit_Chef")
         st["c_vmax"] = max(st["c_vmax"], c.get_velocity().length())
+        st["c_states"].add([x for x in c.get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")][0].get_editor_property("ChargeState"))
         # Abstand und Ziel je Sekunde mitschreiben (Diagnose, falls kein Ansturm)
         sec = int(st["t"])
         if st.get("c_sec") != sec:
@@ -544,8 +546,13 @@ def c_check():
           f"darf stürmen {c.get_editor_property('AshCanCharge')}, flieht {comp.get_editor_property('Fleeing')}, "
           f"Leben {c.get_editor_property('Health'):.0f}/{c.get_editor_property('MaxHealth'):.0f}, Abstand {(c.get_actor_location() - host().get_actor_location()).length():.0f}")
     print(f"{TAG} Lager: Anführer-Ansturm aus 9 m – höchstes Tempo {st['c_vmax']:.0f} cm/s, Treffer {drops}")
-    if st["c_vmax"] < 600.0:
-        err(f"Anführer stürmt nicht (höchstes Tempo {st['c_vmax']:.0f} cm/s, erwartet > 600)")
+    # Review 06.10.: 600 cm/s erreicht auch normales Rennen und jeder Schwerthieb zählt als Treffer -> Ansturm selbst nachweisen:
+    # LastCharge neu gesetzt, Phasen Ausholen (1) und Sturm (2) durchlaufen, Sturmtempo über 900 cm/s
+    print(f"{TAG} Lager: Ansturm-Phasen {sorted(st['c_states'])}, LastCharge {st['c_last0']:.1f} -> {comp.get_editor_property('LastCharge'):.1f}")
+    if not ({1, 2} <= st["c_states"]) or comp.get_editor_property("LastCharge") <= st["c_last0"]:
+        err(f"Anführer stürmt nicht (Phasen {sorted(st['c_states'])}, LastCharge unverändert)")
+    if st["c_vmax"] < 900.0:
+        err(f"Anführer stürmt nicht (höchstes Tempo {st['c_vmax']:.0f} cm/s, erwartet > 900)")
         print(f"{TAG} Lager: Diagnose – LastCharge {comp.get_editor_property('LastCharge'):.1f}, Umsetzen {comp.get_editor_property('Repositioning')}, "
               f"Zeit {st['t']:.1f}, Weg {st.get('c_path')}")
     if not drops:
@@ -566,12 +573,73 @@ def sp_start():
         b = placed(lbl)
         b.set_actor_location(center + unreal.Vector(500.0, -150.0 + 150.0 * i, 0.0), False, False)   # alle von +X
         b.spawn_default_controller()
-        hit(b, hst, 1.0)
     st["drops"], st["hp_last"], st["watch"] = [], hst.get_editor_property("Health"), True
+    st["sp_att"], st["sp_spans"] = {}, []
+
+
+def sp_aggro():
+    # erst 0,5 s nach dem neuen Controller reizen (Nacht 06.10.: der ESRPG-Controller startet den Baum 0,1 s nach BeginPlay
+    # neu – ein Ziel von davor landete bei B und C nie im Blackboard, sie standen dann ohne Angriff im Ring)
+    for lbl in SPREAD:
+        hit(placed(lbl), host(), 1.0)
+
+
+def sp_att_watch():
+    # Kombo-Messung (Nacht 06.10.): wie lange bleibt IsAttacking je Bandit ununterbrochen an? Ein Schlag ca. 2,9 s
+    if "sp_att" not in st or st.get("sp_done"):
+        return
+    for l in SPREAD:
+        on = bool(placed(l).get_editor_property("IsAttacking"))
+        since = st["sp_att"].get(l)
+        if on and since is None:
+            st["sp_att"][l] = st["t"]
+            ai = placed(l).get_components_by_class(unreal.SkeletalMeshComponent)[0].get_anim_instance()
+            m = ai.get_current_active_montage() if ai else None
+            try:
+                seq = m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name() if m else None
+            except Exception as e:
+                seq = f"? {e}"
+            print(f"{TAG} Verteilen: t={st['t']:.2f} {l[-1]} greift an, Montage {m.get_name() if m else None} ({seq}), "
+                  f"Tempo {ai.montage_get_play_rate(m) if m else '-'}, Abstand {(placed(l).get_actor_location() - host().get_actor_location()).length():.0f}, {brain_info(placed(l))}")
+        elif not on and since is not None:
+            ai = placed(l).get_components_by_class(unreal.SkeletalMeshComponent)[0].get_anim_instance()
+            m = ai.get_current_active_montage() if ai else None
+            print(f"{TAG} Verteilen: t={st['t']:.2f} {l[-1]} Angriff aus, Montage noch {m.get_name() if m else None} "
+                  f"Position {ai.montage_get_position(m) if m else '-'}, {brain_info(placed(l))}")
+            st["sp_spans"].append(round(st["t"] - since, 2))
+            st["sp_att"][l] = None
+
+
+def facing_off(b, tgt):
+    # Winkel zwischen Blickrichtung des Banditen und der Richtung zum Ziel (ESRPG-Angriffsdienst: nur bis 15°)
+    want = unreal.MathLibrary.make_rot_from_x(tgt.get_actor_location() - b.get_actor_location()).yaw
+    return abs((b.get_actor_rotation().yaw - want + 180.0) % 360.0 - 180.0)
+
+
+def brain_info(b):
+    try:
+        ctl = b.get_controller()
+        br = ctl.get_editor_property("brain_component") if ctl else None
+        bb = ctl.get_editor_property("blackboard") if ctl else None
+        asc = [x for x in b.get_components_by_class(unreal.ActorComponent) if "AbilitySystem" in x.get_class().get_name()]
+        cds = dict(asc[0].get_editor_property("AbilityCooldowns")) if asc else "?"
+        keys = {}
+        if bb:
+            for k in ("DistanceToTarget", "AcceptanceRange"):
+                keys[k] = round(bb.get_value_as_float(k), 0)
+            keys["RotationToTarget"] = round(bb.get_value_as_rotator("RotationToTarget").yaw, 0)
+            keys["Ziel"] = bb.get_value_as_object("TargetActor").get_name() if bb.get_value_as_object("TargetActor") else None
+        run = (br.is_running(), br.is_paused()) if br else None
+        return f"läuft/pausiert {run}, Abklingzeiten {cds}, Blackboard {keys}, Blick {round(b.get_actor_rotation().yaw)}"
+    except Exception as e:
+        return f"? {e}"
 
 
 def sp_peek():
     hst = host()
+    w = worlds()[0]
+    print(f"{TAG} Uhr: Prüf-Zeit {st['t']:.2f}, Spielzeit {unreal.GameplayStatics.get_time_seconds(w):.2f}, Echtzeit {unreal.GameplayStatics.get_real_time_seconds(w):.2f}, "
+          f"Zeitlupe {unreal.GameplayStatics.get_global_time_dilation(w)}, Bild-Delta {unreal.GameplayStatics.get_world_delta_seconds(w):.3f}")
     others = [x.get_actor_label() for x in unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshKampfBandit") + unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshKampfecke") + unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshUebung") if x.get_editor_property("TargetActor") == hst]
     print(f"{TAG} Verteilen: bei t={st['t']:.1f} Ziel Spieler haben: {others}")
     for l in SPREAD:
@@ -580,7 +648,9 @@ def sp_peek():
         i, n = cm.get_editor_property("SlotIndex"), max(cm.get_editor_property("SlotCount"), 1)
         slot = hst.get_actor_location() + unreal.MathLibrary.rotate_angle_axis(unreal.Vector(130.0, 0.0, 0.0), 360.0 * i / n, unreal.Vector(0.0, 0.0, 1.0))
         print(f"{TAG}   {l[-1]}: Platz {i}/{n}, umsetzen {cm.get_editor_property('Repositioning')}, Abstand zum Platz {(b.get_actor_location() - slot).length():.0f}, "
-              f"zum Spieler {(b.get_actor_location() - hst.get_actor_location()).length():.0f}, Tempo {b.get_velocity().length():.0f}, KI {b.get_editor_property('IsEnabledAI')}, greift an {b.get_editor_property('IsAttacking')}")
+              f"zum Spieler {(b.get_actor_location() - hst.get_actor_location()).length():.0f}, Tempo {b.get_velocity().length():.0f}, KI {b.get_editor_property('IsEnabledAI')}, greift an {b.get_editor_property('IsAttacking')}, "
+              f"Blick neben Spieler {facing_off(b, hst):.0f}°, MeleeDistance {b.get_editor_property('MeleeDistance')}")
+        print(f"{TAG}     {l[-1]} Baum: {brain_info(b)}")
     c = host().get_actor_location()
     angs = sorted(unreal.MathLibrary.make_rot_from_x(placed(l).get_actor_location() - c).yaw % 360.0 for l in SPREAD)
     gaps = [((angs[(i + 1) % 3] - angs[i]) % 360.0) for i in range(3)]
@@ -610,7 +680,10 @@ def sp_check():
         err(f"Nahkämpfer stehen gebündelt (kleinster Winkelabstand {min(gaps):.0f}°, erwartet ≥ 45°)")
     if max(dists) > 300:
         err(f"ein Nahkämpfer kommt nicht heran (Abstände {dists})")
-    print(f"{TAG} Verteilen: Treffer auf den Spieler in 12 s: {len(st['drops'])}")
+    print(f"{TAG} Verteilen: Treffer auf den Spieler in 12 s: {len(st['drops'])}, Angriffsdauern {st.get('sp_spans')}")
+    st["sp_done"] = True
+    if any(x > 4.5 for x in st.get("sp_spans", [])):   # ein langsamer Schlag dauert ca. 2,9 s; länger = Kombo
+        err(f"ein Bandit schlägt Kombos (Angriff ununterbrochen {max(st['sp_spans'])} s)")
     if len(st["drops"]) < 2:   # Handtest 04.10.: je Bandit ein Schlag alle 3 s (vorher Kombos, ≥ 3 in 9 s)
         err(f"verteilte Banditen schlagen kaum zu ({len(st['drops'])} Treffer in 12 s)")
     calm_all()
@@ -875,6 +948,53 @@ def pf_check():
     calm_all()
 
 
+# ---------- Ansturm abbrechen (Review 06.10.: Flucht/Parieren mitten im Ansturm) ----------
+def cx_comp():
+    return [x for x in placed("Kampf_Bandit_Chef").get_components_by_class(unreal.ActorComponent) if x.get_name().startswith("AshBandit")][0]
+
+
+def cx_wait_charge(label):
+    def f():
+        st["cx_state"] = cx_comp().get_editor_property("ChargeState")
+        print(f"{TAG} {label}: Ansturm-Phase vor dem Eingriff {st['cx_state']}")
+        if st["cx_state"] == 0:
+            err(f"{label}: Anführer stürmt nicht (Voraussetzung)")
+    return f
+
+
+def cxf_wound():
+    c = placed("Kampf_Bandit_Chef")
+    hit(c, host(), c.get_editor_property("Health") - 30.0)   # unter 25 % von 180 -> Flucht
+
+
+def cxf_check():
+    c, comp = placed("Kampf_Bandit_Chef"), cx_comp()
+    ctrl = c.get_controller()
+    foc = ctrl.get_focus_actor() if ctrl else None
+    acc = c.get_editor_property("CharacterMovement").get_editor_property("max_acceleration")
+    print(f"{TAG} Ansturm+Flucht: flieht {comp.get_editor_property('Fleeing')}, Phase {comp.get_editor_property('ChargeState')}, "
+          f"Beschleunigung {acc:.0f}, Fokus {foc.get_name() if foc else None}")
+    if comp.get_editor_property("ChargeState") != 0 or acc > 1500.0 or foc is not None:
+        err("Flucht im Ansturm: Sturm nicht beendet (Phase/Beschleunigung/Blick hängen)")
+    calm_all()
+
+
+def cxp_parry():
+    cx_comp().call_method("Stagger", (1.5,))
+    st["cxp_t"] = st["t"]
+
+
+def cxp_check():
+    c, comp = placed("Kampf_Bandit_Chef"), cx_comp()
+    print(f"{TAG} Ansturm pariert: Phase {comp.get_editor_property('ChargeState')}, KI an {c.get_editor_property('IsEnabledAI')}, "
+          f"{st['t'] - st['cxp_t']:.1f} s nach dem Parieren")
+    if comp.get_editor_property("ChargeState") != 0:
+        err("Parieren im Ansturm bricht ihn nicht ab")
+    if c.get_editor_property("IsEnabledAI"):
+        err("Parieren im Ansturm: KI läuft während des Taumelns (1,5 s) weiter")
+    calm_all()
+
+
 # Teile laufen je in einer eigenen frischen Play-Sitzung (Banditen alarmieren sich im 30-m-Umkreis gegenseitig und ESRPG
 # behält Ziele/Feindlisten – in einer gemeinsamen Sitzung verfälschten sich die Teile, 03.10.). Zeiten relativ zum Start (4 s).
 # Aufruf eines Teils: Tools/run_check.sh "Tools/check_bandits.py rollen_nah" ASH-BANDITCHECK; alle: Tools/check_bandits_all.sh
@@ -897,8 +1017,10 @@ PARTS = {
     "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
     "alarm": [(0.0, a_start), (1.0, a_hit), (2.5, a_check)],
     "ansturm": [(0.0, c_start), (6.0, c_check)],
-    "verteilen": [(0.0, sp_start), (3.0, sp_peek), (5.0, sp_peek), (7.0, sp_peek), (9.0, sp_peek), (11.0, sp_peek), (12.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s, danach je Bandit ein Schlag alle 3 s
-    "fluss": [(0.0, fl_start), (5.0, fl_move), (11.0, fl_check)],
+    "ansturm_flucht": [(0.0, c_start), (0.6, cx_wait_charge("Ansturm+Flucht")), (0.65, cxf_wound), (1.5, cxf_check)],
+    "ansturm_pariert": [(0.0, c_start), (0.9, cx_wait_charge("Ansturm pariert")), (1.0, cxp_parry), (1.8, cxp_check)],
+    "verteilen": [(0.0, sp_start), (0.5, sp_aggro), (3.0, sp_peek), (5.0, sp_peek), (7.0, sp_peek), (9.0, sp_peek), (11.0, sp_peek), (12.0, sp_check)],   # Umlaufen zum Ring-Platz dauert bis ca. 8 s, danach je Bandit ein Schlag alle 3 s
+    "fluss": [(0.0, fl_start), (0.5, sp_aggro), (5.0, fl_move), (11.0, fl_check)],
 }
 WANT = [a for a in sys.argv[1:] if a in PARTS] or list(PARTS)
 STEPS, t0 = [], 4.0
@@ -910,13 +1032,22 @@ print(f"{TAG} Teile {WANT}")
 
 
 def tick(dt):
-    st["t"] += dt
+    # Prüf-Uhr = Spielzeit des Servers (Nacht 06.10.: lief der Editor im Hintergrund mit ca. 3 Bildern/s, zählte die
+    # Slate-Zeit 4 s, während im Spiel 10,7 s vergingen – Schläge wirkten 2,7-mal so schnell, „verteilen“ war Glückssache)
+    if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
+        gt = unreal.GameplayStatics.get_time_seconds(worlds()[0])
+        if "gt0" not in st:
+            st["gt0"] = gt - st["t"]
+        st["t"] = gt - st["gt0"]
+    else:
+        st["t"] += dt
     if les.is_in_play_in_editor() and st["t"] > 3.0:
         try:
             dmg_watch()
             c_watch()
             fl_watch()
             at_watch()
+            sp_att_watch()
             w_sight_watch()
             ft_watch()
             pf_watch()

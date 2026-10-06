@@ -607,31 +607,57 @@ def play_attack(p):
     p.call_method("TryPlayMontageOrAnimation", tuple(vals[:2]))
 
 
-def kc_attack():
-    hst = host()
-    refill(hst)
-    play_attack(hst)
-    st["kc_t0"] = st["t"]
+def kc_attack(mode):
+    # Nacht 06.10.: bildraten-fest. „früh“ = Ausweich-Befehl im selben Bild wie der Schlagbeginn (darf frühestens ab dem
+    # Treffer-Moment rollen, ESRPG-Puffer rollt dann nach); „spät“ = Befehl erst, wenn die Schlag-Montage über 0,45 s steht
+    # (kc_watch). Vorher feste Zeitpunkte 0,15/0,40 s – bei ca. 3–12 Bildern/s landeten sie bei 0,47 s und prüften Falsches.
+    def f():
+        hst = host()
+        refill(hst)
+        play_attack(hst)
+        st["kc_t0"] = st["t"]
+        st["kc_gt0"] = unreal.GameplayStatics.get_time_seconds(worlds()[0])
+        st["kc_e"] = en(hst)
+        st["kc_mode"], st["kc_log"], st["kc_sent"] = mode, [], False
+        if mode == "früh":
+            dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(-1.0, 0.0),))
+            st["kc_sent"] = 0.0
+    return f
 
 
-def kc_dodge():
+def kc_watch():
+    if "kc_log" not in st:
+        return
     hst = host()
-    st["kc_e"] = en(hst)
-    dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(-1.0, 0.0),))
+    ai = hst.get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    pos = ai.montage_get_position(m) if m else -1.0
+    if st["kc_mode"] == "spät" and st["kc_sent"] is False and hst.get_editor_property("IsAttacking") and pos >= 0.45:
+        dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(-1.0, 0.0),))
+        st["kc_sent"] = round(st["t"] - st["kc_t0"], 2)
+    st["kc_log"].append((round(st["t"] - st["kc_t0"], 2), hst.get_editor_property("IsAttacking"), m.get_name() if m else None,
+                         round(pos, 2), round(dodge_of(hst).get_editor_property("LastDodge") - st["kc_gt0"], 2)))
 
 
 def kc_check(want_roll):
     def f():
         hst = host()
-        rolled = (not hst.get_editor_property("bCanBeDamaged")) or en(hst) < st["kc_e"] - 0.5
-        print(f"{TAG} Rolle aus dem Schlag: {st['t'] - st['kc_t0']:.2f} s nach Schlagbeginn – greift an {hst.get_editor_property('IsAttacking')}, "
-              f"gerollt {rolled}, Montage {montage_on(hst)}")
-        if want_roll and not rolled:
+        log = st.pop("kc_log", [])
+        roll = dodge_of(hst).get_editor_property("LastDodge") - st["kc_gt0"]   # < 0: keine Rolle seit Schlagbeginn
+        print(f"{TAG} Rolle aus dem Schlag ({st['kc_mode']}): Befehl bei {st['kc_sent']} s, Rolle bei {roll:.2f} s nach Schlagbeginn, "
+              f"Verlauf (t, greift an, Montage, Position, Rolle) {log[:14]}")
+        if not want_roll:
+            if 0.0 <= roll < 0.30:   # Sperre bis DodgeAttackCancel 0,35 s (Treffer ca. 0,28 s); ein Bild Spielraum
+                err(f"Rolle mitten im Ausholen des eigenen Schlags (bei {roll:.2f} s, vor dem Treffer) – sollte gesperrt sein")
+            return
+        if roll < 0.0:
             err("nach dem Treffer-Moment des eigenen Schlags keine Rolle möglich (k5)")
-        if not want_roll and rolled:
-            err("Rolle mitten im Ausholen des eigenen Schlags (vor dem Treffer) – sollte gesperrt sein")
-        if want_roll and rolled and hst.get_editor_property("IsAttacking"):
-            err("Rolle aus dem Schlag: Schlag läuft weiter (IsAttacking bleibt an)")
+            return
+        after = [r for r in log if r[0] >= roll + 0.25]
+        if not after:
+            err("Rolle aus dem Schlag: zu wenig Verlauf nach der Rolle (Prüfschritt zu früh)")
+        elif after[0][1]:
+            err(f"Rolle aus dem Schlag: Schlag läuft weiter (IsAttacking {after[0][0] - roll:.2f} s nach der Rolle noch an)")
     return f
 
 
@@ -697,16 +723,28 @@ STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          # Treffer nach Richtung im Abstand > HitReactCooldown (2,5 s), danach die Abklingzeit selbst
          (34.5, r_hit(0)), (34.8, r_check(0)), (38.0, r_hit(1)), (38.3, r_check(1)), (41.5, r_hit(2)), (41.8, r_check(2)),
          (45.0, r_hit(3)), (45.3, r_check(3)), (45.5, s_again), (45.7, s_again_check), (48.0, r_hit(0)), (48.3, s_after_check),
-         (48.6, kc_attack), (48.75, kc_dodge), (48.9, kc_check(False)), (50.4, kc_attack), (50.8, kc_dodge), (50.95, kc_check(True)),
-         (51.6, or_start), (53.1, or_roll), (54.4, or_check),
-         (55.0, d_death), (55.1, d_death_kill), (55.7, d_death_check), (56.2, None)]   # Tod zuletzt: danach bleibt die Figur tot
+         (48.6, kc_attack("früh")), (49.6, kc_check(False)), (50.4, kc_attack("spät")), (52.4, kc_check(True)),
+         (53.1, or_start), (54.6, or_roll), (55.9, or_check),   # Nacht 06.10.: je 1,5 s Luft – bei 3 Bildern/s lief die Rolle sonst noch
+         (56.5, d_death), (56.6, d_death_kill), (57.2, d_death_check), (57.7, None)]   # Tod zuletzt: danach bleibt die Figur tot
 
 
 def tick(dt):
-    st["t"] += dt
+    # Prüf-Uhr = Spielzeit des Servers (Nacht 06.10.: Editor im Hintergrund lief mit ca. 3 Bildern/s; mit der Slate-Zeit
+    # lagen „0,25 s nach Schlagbeginn“ im Spiel schon bei 0,67 s – Rollen-Sperre und Abbruch wurden falsch gemessen)
+    if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
+        w = worlds()[0]
+        gt = unreal.GameplayStatics.get_time_seconds(w)
+        if "gt0" not in st:
+            st["gt0"] = gt - st["t"]
+        st["t"] = gt - st["gt0"]
+        st["dmax"] = max(st.get("dmax", 0.0), unreal.GameplayStatics.get_world_delta_seconds(w))
+        st["frames"] = st.get("frames", 0) + 1
+    else:
+        st["t"] += dt
     if les.is_in_play_in_editor():
         try:
             cam_watch()
+            kc_watch()
             or_watch()
         except Exception as e:
             err(f"Kamera-Messung: {e}")
@@ -714,6 +752,7 @@ def tick(dt):
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
+            print(f"{TAG} grösstes Bild-Delta im Spiel {st.get('dmax', 0.0):.3f} s, im Schnitt {st.get('frames', 0) / max(st['t'], 1e-3):.0f} Bilder/s")
             print(f"{TAG} {'PASSED' if not st['errs'] else 'FAILED'} ({len(st['errs'])} Fehler)")
         return
     t, fn = STEPS[st["i"]]

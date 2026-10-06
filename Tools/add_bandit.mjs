@@ -131,7 +131,7 @@ await writeFn(AB, "ApplyStats", [], `(fn ApplyStats ()
           (:CastFailed))))
     (:CastFailed)))`);
 await ensureVars(AB, [["HitReactCooldown", "float", combat], ["LastHitReact", "float"], ["StaggerUntil", "float"],
-  ["Repositioning", "bool"], ["Fleeing", "bool"]]);
+  ["Repositioning", "bool"], ["Fleeing", "bool"], ["ChargeState", "int"]]);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 await writeFn(AB, "AllowHitReaction", [["Allowed", "bool", "out"]], `(fn AllowHitReaction ()
   ; Server, bei jedem Treffer: Reaktion erlaubt, wenn die letzte mindestens HitReactCooldown s her ist (merkt sich dann die Zeit)
@@ -147,6 +147,9 @@ await writeFn(AB, "Stagger", [["Seconds", "float"]], `(fn Stagger (Seconds)
     (:then
       (AI|DisableAI :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
       (Variables|Default|SetStaggerUntil (+ (Utilities|Time|GetGameTimeinSeconds) Seconds))
+      ; Review 06.10.: pariert im Ausholen/Sturm -> Ansturm abbrechen (EndCharge lässt die KI wegen StaggerUntil aus)
+      (if (!= (Variables|Default|GetChargeState) 0)
+        (CallFunction|EndCharge))
       (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndStagger" :Time Seconds :bLooping false))
     (:CastFailed)))`);
 await writeFn(AB, "EndStagger", [], `(fn EndStagger ()
@@ -155,7 +158,10 @@ await writeFn(AB, "EndStagger", [], `(fn EndStagger ()
   (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
     (:then
       (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
-      (if (and (Class|BPCharacterBase|GetIsAlive :self ch) (and (not (Variables|Default|GetRepositioning)) (not (Variables|Default|GetFleeing))))
+      ; Review 06.10.: während eines Ansturms (Ausholen/Sturm) nicht – sonst zieht der ESRPG-Baum gegen den Ansturm; dessen
+      ; Ende schaltet die KI ein
+      (if (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (== (Variables|Default|GetChargeState) 0))
+               (and (not (Variables|Default|GetRepositioning)) (not (Variables|Default|GetFleeing))))
         (AI|EnableAI :self ch)))
     (:CastFailed)))`);
 await ensureVars(AB, [["FleeBelowHealth", "float", combat], ["FleeDistance", "float", combat], ["Fleeing", "bool"],
@@ -170,6 +176,10 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
         (if (and (not (Variables|Default|GetFleeing))
                  (< (Class|BPCharacterBase|GetHealth :self ch) (* (Class|BPCharacterBase|GetMaxHealth :self ch) (Variables|Ash|Combat|GetFleeBelowHealth))))
           (Variables|Default|SetFleeing true)
+          ; Review 06.10.: Flucht mitten im Ansturm – Sturmtempo, Beschleunigung und Blick zurücksetzen (ChargeTick läuft beim
+          ; Fliehen nicht mehr und hätte sie sonst nie beendet: Anführer floh im Sturmtempo rückwärts)
+          (if (!= (Variables|Default|GetChargeState) 0)
+            (CallFunction|EndCharge))
           (AI|DisableAI :self ch)
           ; laufenden Schlag abbrechen – sonst trifft der Schwung noch nach Fluchtbeginn (Test 03.10.: 23 Schaden). Mit der
           ; Schlag-Animation enden ihre Zustands-Notifies (IsAttacking …). ResetInteractionStates gibt es zweimal mit derselben
@@ -206,8 +216,12 @@ await ensureVars(AB, [["ChargeMinDist", "float", combat], ["ChargeMaxDist", "flo
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 const CV = n => `(Variables|Ash|Combat|Get${n})`;
 const DV = n => `(Variables|Default|Get${n})`;
+await ensureVars(AB, [["AttackPause", "float", combat], ["StaggerUntil", "float"]]);
+await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 await writeFn(AB, "EndCharge", [], `(fn EndCharge ()
-  ; Ansturm beenden: Tempo zurück, stehen, KI an (wenn lebendig)
+  ; Ansturm beenden: Tempo zurück, stehen, KI an (wenn lebendig, nicht taumelnd, nicht fliehend – Review 06.10.: ein parierter
+  ; Ansturm ließ den Anführer sonst nie taumeln). Danach AttackPause s kein Schlag (Review 06.10.: sonst folgte 0,5 s nach dem
+  ; Sturmtreffer 30 ein Schwerthieb 25 – kaum ausweichbar)
   (Variables|Default|SetChargeState 0)
   (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
     (:then
@@ -216,8 +230,14 @@ await writeFn(AB, "EndCharge", [], `(fn EndCharge ()
       (Class|CharacterMovementComponent|SetMaxAcceleration :self (Class|Character|GetCharacterMovement :self ch) :MaxAcceleration 1000.0)
       (AI|ClearFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)))
       (AI|Navigation|StopMovement :self (Pawn|GetController :self ch))
-      (if (Class|BPCharacterBase|GetIsAlive :self ch)
-        (AI|EnableAI :self ch)))
+      (if (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Variables|Default|GetFleeing)))
+               (>= (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetStaggerUntil)))
+        (AI|EnableAI :self ch))
+      (Utilities|Casting|CastToBP_AbilitySystemComponent :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_AbilitySystemComponent.BP_AbilitySystemComponent_C")
+        (:then
+          (bind asc (Utilities|Casting|CastToBP_AbilitySystemComponent :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_AbilitySystemComponent.BP_AbilitySystemComponent_C")))
+          (bind ok (Abilities|StartAbilityCooldown asc (Utilities|Name|MakeLiteralName "Attack") ${CV("AttackPause")})))
+        (:CastFailed)))
     (:CastFailed)))`);
 await writeFn(AB, "ChargeTick", [], `(fn ChargeTick ()
   (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object (Components|GetOwner)
@@ -235,7 +255,9 @@ await writeFn(AB, "ChargeTick", [], `(fn ChargeTick ()
             (:"Is Valid"
               (bind tgt (Class|BPCharacterBase|GetTargetActor :self ch))
               (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self tgt)))
-              (if (and (and (>= d ${CV("ChargeMinDist")}) (<= d ${CV("ChargeMaxDist")}))
+              ; Review 06.10.: nicht während des Taumelns (pariert) und nur mit eingeschalteter KI
+              (if (and (and (and (>= d ${CV("ChargeMinDist")}) (<= d ${CV("ChargeMaxDist")}))
+                            (and (>= now ${DV("StaggerUntil")}) (Class|BPCharacterBase|GetIsEnabledAI :self ch)))
                        (and (>= (- now ${DV("LastCharge")}) ${CV("ChargeCooldown")})
                             (Controller|LineOfSightTo :self (Pawn|GetController :self ch) :Other tgt)))
                 (Variables|Default|SetChargeTarget tgt)
@@ -284,7 +306,9 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
         ; unterwegs zum Ring-Platz (KI aus, damit der ESRPG-Baum nicht dagegen zieht): angekommen (< 0,8 m) oder 2,5 s -> KI an;
         ; neu gesetzt erst ab 1,1 m Abweichung und frühestens 3 s nach dem letzten Umsetzen (sonst setzten sich Banditen,
         ; vom Spieler weggeschoben, dauernd neu und schlugen nie zu)
-        (if (or (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) (Variables|Default|GetRepoGoal)) 80.0)
+        ; waagrecht messen (Review 06.10.: der Platz liegt auf dem Navigationsnetz = Bodenhöhe, die Figur ca. 90 cm höher ->
+        ; „angekommen < 0,8 m“ war nie erfüllt, jedes Umsetzen lief die vollen 2,5 s mit pausiertem Baum)
+        (if (or (< (Math|Vector|VectorLengthXY (- (Transformation|GetActorLocation :self ch) (Variables|Default|GetRepoGoal))) 80.0)
                 (or (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetRepoStart)) 2.5)
                     (or (Variables|Default|GetFleeing) (not (Class|BPCharacterBase|GetIsAlive :self ch)))))
           (Variables|Default|SetRepositioning false)
@@ -300,7 +324,7 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
         (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
           (:"Is Valid"
             (bind tgt (Class|BPCharacterBase|GetTargetActor :self ch))
-            ; Plätze: alle lebenden Ring-Banditen mit demselben Ziel, in Reihenfolge der Welt; der erste bestimmt die Ausrichtung
+            ; Plätze: alle lebenden Ring-Banditen mit demselben Ziel, in Reihenfolge der Welt (Richtungen fest, s. u.)
             (Variables|Default|SetSlotIndex -1)
             (Variables|Default|SetSlotCount 0)
             (for b (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base_C")
@@ -326,8 +350,10 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
               (bind (slot onnav) (AI|Navigation|ProjectPointtoNavigation
                 :Point (+ (Transformation|GetActorLocation :self tgt) (Math|Vector|RotateVectorAroundAxis :InVect (Math|Vector|MakeVector :X 130.0 :Y 0.0 :Z 0.0) :AngleDeg yaw :Axis (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 1.0)))
                 :QueryExtent (Math|Vector|MakeVector :X 100.0 :Y 100.0 :Z 200.0)))
-              (if (and (and onnav (> (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) slot) 110.0))
-                       (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetRepoEnd)) 3.0))
+              ; waagrecht (Höhe s. o.), nicht mitten im Schlag (Review 06.10.: sonst rutscht der Bandit, während der Hieb trifft)
+              (if (and (and onnav (> (Math|Vector|VectorLengthXY (- (Transformation|GetActorLocation :self ch) slot)) 110.0))
+                       (and (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetRepoEnd)) 3.0)
+                            (not (Class|BPCharacterBase|GetIsAttacking :self ch))))
                 (Variables|Default|SetRepoGoal slot)
                 (Variables|Default|SetRepoStart (Utilities|Time|GetGameTimeinSeconds))
                 (Variables|Default|SetRepositioning true)
@@ -350,7 +376,8 @@ await writeFn(AB, "AttackTick", [], `(fn AttackTick ()
       (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
       (if (Networking|HasAuthority :self ch)
         (bind att (Class|BPCharacterBase|GetIsAttacking :self ch))
-        ; Flanke erst in eine Variable (ein reiner Getter würde nach dem Setzen neu gelesen)
+        ; Flanke erst in eine Variable (ein reiner Getter würde nach dem Setzen neu gelesen). Nacht 06.10. geprüft: keine Kombo –
+        ; die „16 Treffer in 12 s“ waren ein Messfehler der Prüfung (Editor im Hintergrund, ca. 3 Bilder/s, Prüf-Uhr zu langsam)
         (Variables|Default|SetAttackEdge (and att (not (Variables|Default|GetWasAttacking))))
         (Variables|Default|SetWasAttacking att)
         (if (Variables|Default|GetAttackEdge)
@@ -414,10 +441,16 @@ await writeFn(BB, "CheckBlocking", [], `(fn CheckBlocking (DamageData Instigated
   (if (or friendly blocked)
     (return true)
     (else
-      (bind allowed (Class|ACAshBandit|AllowHitReaction :self (Variables|Default|GetAshBandit)))
-      (if (and allowed (DamageSystemLibrary|DamageProperties|DoesDamageInterruptAnimations DamageData))
-        (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (Variables|Settings|Anims|GetDefaultHitReactionAnim))
-        (return false)
+      ; Review 06.10.: erst prüfen, ob der Treffer überhaupt unterbricht – sonst verbrauchte z. B. ein Schaden ohne Reaktion
+      ; das 2,5-s-Fenster (AllowHitReaction merkt sich die Zeit) und der nächste echte Hieb zeigte keine Reaktion
+      (if (DamageSystemLibrary|DamageProperties|DoesDamageInterruptAnimations DamageData)
+        (bind allowed (Class|ACAshBandit|AllowHitReaction :self (Variables|Default|GetAshBandit)))
+        (if allowed
+          (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (Variables|Settings|Anims|GetDefaultHitReactionAnim))
+          (return false)
+          (else
+            (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (Variables|Ash|Combat|GetAshHitReactNone))
+            (return false)))
         (else
           (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (Variables|Ash|Combat|GetAshHitReactNone))
           (return false))))))`);
