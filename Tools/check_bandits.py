@@ -469,6 +469,13 @@ def f_check():
           f"Spieler-Leben {st['f_hp']:.0f} -> {hst.get_editor_property('Health'):.0f}")
     if d - st["f_d0"] < 300.0:
         err(f"verwundeter Bandit flieht nicht (Abstand {st['f_d0']:.0f} -> {d:.0f})")
+    # Handtest 06.10. (ng7b/g7): er lief rückwärts weg, Gesicht zum Spieler – beim Fliehen muss der Blick in die Laufrichtung
+    v = b.get_velocity()
+    if v.length() > 100.0:
+        facing = b.get_actor_forward_vector().dot(v / v.length())
+        print(f"{TAG} Flucht: Blick zur Laufrichtung {facing:.2f} (1 = vorwärts, -1 = rückwärts)")
+        if facing < 0.5:
+            err(f"fliehender Bandit läuft nicht vorwärts (Blick·Laufrichtung {facing:.2f})")
     if hst.get_editor_property("Health") < st["f_hp"] - 0.5:
         err("fliehender Bandit greift weiter an")
     hit(b, hst, 500.0)

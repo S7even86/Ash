@@ -107,3 +107,8 @@ Geht: b1–b5, g1, g3, g6, g7, g8, g9, i1, iu1, k1, k5, k8, l4, t1–t4, ws2, ng
 - **ws7** Ringe statt Wasserkronen: noch immer.
 - **g5** (offen gelassen) Ausholen: „da fehlt ein Sound und eine Animation“.
 - Notizen ohne Problem-Marke: b3 „gerne kurz taumeln“ (Parieren); g1/g3 „es müssen eh andere Animationen her“, „sieht nicht so menschlich aus, eher Animationen und KI“; l4 Lebensbalken „etwas zu groß“; ws2 „Starkregen sieht nicht so stark aus“.
+
+### Nacharbeit 07.10. nachts (Offen-Fenster, Rückmeldung zum Handtest 06.10.)
+- **k7** Teleport beim Loslassen von A/D in der Seitrolle: auf dem eigenen Rechner ist die Bewegungseingabe während der Rolle aus (`AC_AshDodge.LockMoveInput`, 0,95 s, danach frei); die Vorhersage lief sonst gegen die Wurzelbewegung der Rolle, und der Server korrigierte beim Loslassen. Prüfung `check_combat` (Eingabe während/nach der Rolle) PASSED – bitte neu testen.
+- **l2** Abstand bei der Seitrolle mit Lock-on: automatisch 300 → 302 cm (Bogen um das Ziel stimmt); im Handtest hing der Abstand vermutlich an der gehaltenen Seiteneingabe (k7). Bitte mit k7 zusammen neu testen.
+- **ng7b / g7** Flucht rückwärts mit Gesicht zum Spieler: beim Fliehen werden Ziel und Bedrohung gelöscht, die Wahrnehmung ist aus, und der KI-Controller bekommt das Etappenziel als Fokuspunkt (vorher hielt er ohne Fokus die alte Blickrichtung). Prüfung `check_bandits flucht`: Blick·Laufrichtung −1,00 → 1,00, PASSED – bitte neu testen.

@@ -440,12 +440,26 @@ def d_during():
         err(f"Rolle kostete {st['e0'] - en(hst):.1f} Ausdauer, erwartet 20")
     if not montage_on(hst):
         err("Rolle spielt keine Animation")
+    # Handtest 06.10. (k7): A/D während der Rolle gehalten und losgelassen = kleiner Teleport zurück (Eingabe-Vorhersage
+    # gegen die Wurzelbewegung der Rolle) -> während der Rolle ist die Bewegungseingabe beim Spieler ausgeschaltet
+    ignored = hst.get_controller().is_move_input_ignored()
+    print(f"{TAG} Ausweichen: Bewegungseingabe während der Rolle ignoriert {ignored}")
+    if not ignored:
+        err("Bewegungseingabe während der Rolle nicht ausgeschaltet (k7)")
     h0 = hp(hst)
     hit(hst, dummy(worlds()[0], "Kampf_Puppe_B"))
     if hp(hst) < h0 - 0.5:
         err(f"Treffer während der Rolle wirkte (Leben {h0:.0f} → {hp(hst):.0f})")
     st["e1"] = en(hst)
     dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(0.0, -1.0),))   # zu früh (Abklingzeit 0,8 s)
+
+
+def d_input_free():
+    hst = host()
+    ignored = hst.get_controller().is_move_input_ignored()
+    print(f"{TAG} Ausweichen: 1,5 s nach der Rolle Bewegungseingabe ignoriert {ignored}")
+    if ignored:
+        err("Bewegungseingabe nach der Rolle bleibt ausgeschaltet")
 
 
 def d_after():
@@ -718,7 +732,7 @@ STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.6, b_env), (18.8, b_client), (19.0, b_spam_on), (19.1, b_spam_off), (19.4, b_spam_hit),
          (19.8, l_start), (20.5, l_follow), (20.9, l_kill), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
-         (29.5, d_start), (29.65, d_during), (30.1, d_after), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
+         (29.5, d_start), (29.65, d_during), (30.1, d_after), (31.2, d_input_free), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
          (32.4, d_client_check), (32.8, d_air), (33.1, d_air_check),
          # Treffer nach Richtung im Abstand > HitReactCooldown (2,5 s), danach die Abklingzeit selbst
          (34.5, r_hit(0)), (34.8, r_check(0)), (38.0, r_hit(1)), (38.3, r_check(1)), (41.5, r_hit(2)), (41.8, r_check(2)),

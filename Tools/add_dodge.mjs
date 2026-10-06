@@ -205,7 +205,28 @@ if (!ONLY) {
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 
 // Eigener Rechner: Taste -> QueueDodge (ein Takt später TryDodge; so kommt der Server-Befehl auch aus Prüfungen an)
+await writeFn(DG, "ReleaseMoveInput", [], `(fn ReleaseMoveInput ()
+  ; eigener Rechner, nach der Rolle: Bewegungseingabe wieder an (Zähler zurücksetzen, nicht nur einmal abziehen)
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (Input|ResetIgnoreMoveInput :self (Pawn|GetController :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))))
+    (:CastFailed)))`);
+await writeFn(DG, "LockMoveInput", [], `(fn LockMoveInput ()
+  ; Handtest 06.10. (k7): A/D während der Rolle gehalten und losgelassen = kleiner Teleport zurück (die Vorhersage des eigenen
+  ; Rechners bewegt gegen die Wurzelbewegung der Rolle, der Server korrigiert). Darum auf dem eigenen Rechner die Bewegungs-
+  ; eingabe für DodgeRollSeconds aus, sobald die Rolle voraussichtlich kommt (Ausdauer reicht, am Boden); ReleaseMoveInput danach
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (bind ctrl (Pawn|GetController :self ch))
+      (if (and (and (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")})
+                    (not (Movement|IsFalling :self (Class|Character|GetCharacterMovement :self ch))))
+               (not (Input|IsMoveInputIgnored :self ctrl)))
+        (Input|SetIgnoreMoveInput :self ctrl :bNewMoveInput true)
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ReleaseMoveInput" :Time ${T("DodgeRollSeconds")} :bLooping false)))
+    (:CastFailed)))`);
 await writeFn(DG, "TryDodge", [], `(fn TryDodge ()
+  (CallFunction|LockMoveInput)
   ; Richtung aus PendingDir (X rechts, Y vorn, relativ zur Figur): stärkere Achse gewinnt; ohne Eingabe nach hinten
   (bind (dx dy) (Math|Vector2D|BreakVector2D ${V("PendingDir")}))
   (bind none (and (< (Math|Float|Absolute(Float) dx) 0.1) (< (Math|Float|Absolute(Float) dy) 0.1)))

@@ -9,7 +9,8 @@
 //     (Threat + Target), sonst läuft der Bandit nur mit und greift nie an (Review 06.10., ESRPG-Rennen).
 //   AllowHitReaction (Server): Treffer-Reaktion höchstens alle HitReactCooldown s (Tutorial-Abgleich: kein Dauer-Taumeln).
 //   Stagger(Seconds) / EndStagger (Server): parierter Bandit ohne KI für Seconds s (Aufruf aus AshStagger des Spielers).
-//   FleeTick (Server, alle 0,25 s): unter FleeBelowHealth des Lebens -> Flucht: KI aus (keine Angriffe mehr), rennt weg vom
+//   FleeTick (Server, alle 0,25 s): unter FleeBelowHealth des Lebens -> Flucht: KI aus (keine Angriffe mehr), Ziel/Bedrohung
+//     gelöscht und Wahrnehmung aus (06.10. ng7b: sonst läuft er rückwärts mit Gesicht zum Spieler), rennt weg vom
 //     Gegner (TargetActor, sonst Spieler 0) bis FleeDistance; kommt der Gegner wieder näher, erneut weg. Kein Zurück in den
 //     Kampf (Review-Fokus 7b: keine Schleife). ESRPG kennt keine Lebens-Schwelle zum Fliehen (esrpg-intern §8).
 //   ChargeTick (Server, alle 0,1 s, nur AshCanCharge der Figur = Anführer): Ansturm (Plan 7b Task 6, Fragerunde B3). Ziel in ChargeMinDist–
@@ -188,16 +189,25 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
           ; DSL-Kennung (06.10.: der DSL griff die falsche Klasse) -> nicht mehr aufgerufen
           (Animation|StopAnimMontage :self ch)
           (Class|BPCharacterBase|SetShouldRun :self ch :ShouldRun true)
+          ; Handtest 06.10. (ng7b/g7): er lief rückwärts weg, Gesicht zum Spieler – ESRPG dreht die Figur zum TargetActor.
+          ; Beim Fliehen Wahrnehmung aus (sonst setzt sie das Ziel sofort wieder), dann Ziel und Bedrohung löschen
+          ; (erst FleeFrom merken; der IsValid-Zweig beendet den Ablauf, darum in beiden Zweigen)
+          (Class|BPCharacterBase|SetIsEnabledPerception :self ch :IsEnabledPerception false)
           (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
             (:"Is Valid"
-              (Variables|Default|SetFleeFrom (Class|BPCharacterBase|GetTargetActor :self ch)))
+              (Variables|Default|SetFleeFrom (Class|BPCharacterBase|GetTargetActor :self ch))
+              (AI|ClearTargetActor :self ch)
+              (AI|ClearThreatActor :self ch))
             (:"Is Not Valid"
-              (Variables|Default|SetFleeFrom (Game|GetPlayerPawn :PlayerIndex 0))))
+              (Variables|Default|SetFleeFrom (Game|GetPlayerPawn :PlayerIndex 0))
+              (AI|ClearThreatActor :self ch)))
           (else
             (if (Variables|Default|GetFleeing)
               ; ESRPG schaltet die KI bei Alarm/neuem Controller wieder ein -> während der Flucht immer aus (Test 03.10.)
               (if (Class|BPCharacterBase|GetIsEnabledAI :self ch)
                 (AI|DisableAI :self ch))
+              ; ein neuer Treffer setzt das Ziel wieder (AddAggressiveActor) -> beim Fliehen jedes Mal löschen
+              (AI|ClearTargetActor :self ch)
               (Utilities|IsValid (Variables|Default|GetFleeFrom)
                 (:"Is Valid"
                   (bind away (- (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self (Variables|Default|GetFleeFrom))))
@@ -207,7 +217,10 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
                     :Point (+ (Transformation|GetActorLocation :self ch) (* (Math|Vector|Normalize away) 800.0))
                     :QueryExtent (Math|Vector|MakeVector :X 600.0 :Y 600.0 :Z 300.0)))
                   (if (and onnav (< (Math|Vector|VectorLength away) (Variables|Ash|Combat|GetFleeDistance)))
-                    (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal navpoint)))))))))
+                    (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal navpoint)
+                    ; Handtest 06.10. (ng7b): ohne Fokus hält der KI-Controller die alte Blickrichtung (zum Spieler) und die
+                    ; Figur rennt rückwärts -> Fokuspunkt = Etappenziel, dann schaut sie in Laufrichtung
+                    (AI|SetFocalPoint :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)) :FP navpoint)))))))))
     (:CastFailed)))`);
 await ensureVars(BB, [["AshCanCharge", "bool", combat]]);   // je Rolle (Anführer an) – an der Figur, nicht am geerbten Bauteil
 await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors: false });
@@ -403,14 +416,13 @@ await writeFn(AB, "AimTick", [], `(fn AimTick ()
         (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self bandit)
           (:then
             (bind ai (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self bandit)))
-            (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self bandit)
-              (:"Is Valid"
-                (if (Variables|Default|GetFleeing)
-                  (AI|ClearFocus :self ai)
-                  (else
-                    (AI|SetFocus :self ai :NewFocus (Class|BPCharacterBase|GetTargetActor :self bandit)))))
-              (:"Is Not Valid"
-                (AI|ClearFocus :self ai))))
+            ; beim Fliehen setzt FleeTick den Fokuspunkt (Etappenziel) – hier nicht anfassen
+            (if (not (Variables|Default|GetFleeing))
+              (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self bandit)
+                (:"Is Valid"
+                  (AI|SetFocus :self ai :NewFocus (Class|BPCharacterBase|GetTargetActor :self bandit)))
+                (:"Is Not Valid"
+                  (AI|ClearFocus :self ai)))))
           (:CastFailed))))
     (:CastFailed)))`);
 await writeFn(AB, "RefreshTarget", [], `(fn RefreshTarget ()
