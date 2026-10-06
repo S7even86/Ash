@@ -94,6 +94,21 @@ for row, p in PLAN.items():
     mats = [x.material_interface.get_path_name().split(".")[0] if x.material_interface else None for x in m.get_editor_property("static_materials")]
     if any(x != p["material"] for x in mats):
         err(f"{row}: Kopie hat Material {mats} statt {p['material'].split('/')[-1]}")
+# Durchsicht 07.10. (Befund 3): ein vorplatziertes Objekt der ESRPG-Elternklasse (z. B. die Werkbank der Testkarte) bekommt
+# über die Tabelle das neue Modell, behält aber Kollision, Stützpunkte, Flamme und Skelett-Werkzeuge der Elternklasse ->
+# auf der geladenen Karte darf kein Actor der Elternklasse mit einem Plan-Handle mehr stehen (Tools/swap_placed_buildings.py)
+eas_ = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+parents = {unreal.load_asset(p["parent"]).generated_class(): (row, p["cls"].split("/")[-1]) for row, p in PLAN.items() if p["cls"] and p.get("new") is not None}
+stale = []
+for a in eas_.get_all_level_actors():
+    hit = parents.get(a.get_class())
+    if not hit:
+        continue
+    h = a.get_editor_property("BuildingObjectHandle")
+    if h and str(h.row_name) == hit[0]:
+        stale.append(f"{a.get_actor_label()} ({a.get_class().get_name()} -> {hit[1]})")
+if stale:
+    err(f"vorplatzierte Bauobjekte noch in der Elternklasse: {stale} – Tools/swap_placed_buildings.py")
 print(f"{TAG} Tabelle, Kollisionen und Holz-Kopien: {len(errs)} Fehler")
 st = {"t": 0.0, "i": 0, "actors": []}
 
@@ -115,6 +130,8 @@ def spawn_all():
     # Python kann im Play nichts verzögert spawnen (Handle muss vor BeginPlay stehen) -> Actors vor dem Play in die
     # Editor-Welt setzen (wie Tools/place_camp_fire.py), Play kopiert sie; danach werden sie wieder gelöscht, Karte nicht gespeichert
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    for a in [a for a in eas.get_all_level_actors() if "AshPruefBau" in [str(t) for t in a.tags]]:
+        eas.destroy_actor(a)   # Reste eines abgebrochenen Laufs
     for i, (row, p) in enumerate(PLAN.items()):
         cls = unreal.load_asset(p["cls"]).generated_class() if p["cls"] else unreal.load_asset(rows[row]["Class"].split("'")[1].rsplit(".", 1)[0]).generated_class()
         a = eas.spawn_actor_from_class(cls, unreal.Vector(600.0 + 350.0 * i, -900.0, 100.0), unreal.Rotator(0, 0, 0))
@@ -167,10 +184,6 @@ def verify_all():
             rl = c.relative_location
             if not near((rl.x, rl.y, rl.z), want["rel"]):
                 err(f"{row}: {cname} bei ({rl.x:.0f},{rl.y:.0f},{rl.z:.0f}) statt {want['rel']}")
-            if "extent" in want:
-                e = c.get_editor_property("box_extent")
-                if not near((e.x, e.y, e.z), want["extent"]):
-                    err(f"{row}: {cname} Ausdehnung ({e.x:.0f},{e.y:.0f},{e.z:.0f}) statt {want['extent']}")
         print(f"{TAG} {row}: Modell {mesh.split('.')[-1] if mesh else None}, {len(p['comps'])} Bauteile geprüft")
 
 

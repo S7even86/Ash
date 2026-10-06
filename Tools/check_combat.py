@@ -454,10 +454,23 @@ def d_during():
     dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(0.0, -1.0),))   # zu früh (Abklingzeit 0,8 s)
 
 
+def d_chain():
+    # Durchsicht 07.10. (Befund 2): zweite Rolle 0,85 s nach der ersten (Abklingzeit 0,8 s vorbei) – die Sperre muss neu laden
+    dodge_of(host()).call_method("QueueDodge", (unreal.Vector2D(0.0, -1.0),))
+
+
+def d_chain_locked():
+    hst = host()
+    ignored = hst.get_controller().is_move_input_ignored()
+    print(f"{TAG} Ausweichen: 0,5 s in der zweiten Rolle Bewegungseingabe ignoriert {ignored}")
+    if not ignored:
+        err("verkettete Rolle: Eingabesperre wurde nicht neu geladen (Teleport beim Loslassen kommt zurück)")
+
+
 def d_input_free():
     hst = host()
     ignored = hst.get_controller().is_move_input_ignored()
-    print(f"{TAG} Ausweichen: 1,5 s nach der Rolle Bewegungseingabe ignoriert {ignored}")
+    print(f"{TAG} Ausweichen: nach der zweiten Rolle Bewegungseingabe ignoriert {ignored}")
     if ignored:
         err("Bewegungseingabe nach der Rolle bleibt ausgeschaltet")
 
@@ -488,6 +501,8 @@ def d_noenergy_check():
     print(f"{TAG} Ausweichen: mit {st['e2']:.0f} Ausdauer – kann Schaden nehmen {hst.get_editor_property('bCanBeDamaged')}, Ausdauer {en(hst):.0f}")
     if not hst.get_editor_property("bCanBeDamaged") or en(hst) < st["e2"] - 0.5:
         err("Rolle trotz zu wenig Ausdauer")
+    if hst.get_controller().is_move_input_ignored():
+        err("abgelehnte Rolle (keine Ausdauer) hat die Bewegungseingabe gesperrt")
     refill(hst)
     # „keine Rolle während eines Angriffs“ (IsAttacking/UpperBody) lässt sich aus Python nicht herstellen: der ESRPG-Typ
     # E_InteractionState ist in Python nicht erreichbar, ein echter Angriff braucht eine Waffe in der Hand → Handtest
@@ -650,7 +665,8 @@ def kc_watch():
         dodge_of(hst).call_method("QueueDodge", (unreal.Vector2D(-1.0, 0.0),))
         st["kc_sent"] = round(st["t"] - st["kc_t0"], 2)
     st["kc_log"].append((round(st["t"] - st["kc_t0"], 2), hst.get_editor_property("IsAttacking"), m.get_name() if m else None,
-                         round(pos, 2), round(dodge_of(hst).get_editor_property("LastDodge") - st["kc_gt0"], 2)))
+                         round(pos, 2), round(dodge_of(hst).get_editor_property("LastDodge") - st["kc_gt0"], 2),
+                         hst.get_controller().is_move_input_ignored()))
 
 
 def kc_check(want_roll):
@@ -663,6 +679,9 @@ def kc_check(want_roll):
         if not want_roll:
             if 0.0 <= roll < 0.30:   # Sperre bis DodgeAttackCancel 0,35 s (Treffer ca. 0,28 s); ein Bild Spielraum
                 err(f"Rolle mitten im Ausholen des eigenen Schlags (bei {roll:.2f} s, vor dem Treffer) – sollte gesperrt sein")
+            # Durchsicht 07.10. (Befund 1): eine abgelehnte Rolle darf die Bewegungseingabe nicht sperren (sonst 0,95 s Stillstand)
+            if any(r[5] for r in log if r[0] >= st["kc_sent"]):
+                err("abgelehnte Rolle im Ausholen hat die Bewegungseingabe gesperrt (Figur stünde 0,95 s still)")
             return
         if roll < 0.0:
             err("nach dem Treffer-Moment des eigenen Schlags keine Rolle möglich (k5)")
@@ -732,7 +751,7 @@ STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.6, b_env), (18.8, b_client), (19.0, b_spam_on), (19.1, b_spam_off), (19.4, b_spam_hit),
          (19.8, l_start), (20.5, l_follow), (20.9, l_kill), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
-         (29.5, d_start), (29.65, d_during), (30.1, d_after), (31.2, d_input_free), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
+         (29.5, d_start), (29.65, d_during), (30.1, d_after), (30.35, d_chain), (30.85, d_chain_locked), (31.45, d_input_free), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
          (32.4, d_client_check), (32.8, d_air), (33.1, d_air_check),
          # Treffer nach Richtung im Abstand > HitReactCooldown (2,5 s), danach die Abklingzeit selbst
          (34.5, r_hit(0)), (34.8, r_check(0)), (38.0, r_hit(1)), (38.3, r_check(1)), (41.5, r_hit(2)), (41.8, r_check(2)),

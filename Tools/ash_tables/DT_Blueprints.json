@@ -2,8 +2,8 @@
 	{
 		"Name": "Character_Totem",
 		"ID": "Character_Totem",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"DA35E0A64268EEE396B585816B81AE9E\", \"Totem is used for claiming a piece of land so that only authorized players can build on it.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Totem.T_Icon_Totem'",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Recipe_Character_Totem_Desc\", \"Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Totem.T_AshIcon_Building_Totem'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -65,7 +65,7 @@
 		"Name": "Character_Campfire",
 		"ID": "Character_Campfire",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"42FD7DDD4F76731E71CC329EE8E36D81\", \"Perfect for cooking meat, staying warm, and providing light.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Campfire.T_Icon_Campfire'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Campfire.T_AshIcon_Building_Campfire'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -138,7 +138,7 @@
 		"Name": "Character_Workbench",
 		"ID": "Character_Workbench",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"CE3085D44DF95C6672D12F948FC4846B\", \"Place materials along with blueprints in this to create certain advanced forged items.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_WorkingBench.T_Icon_WorkingBench'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Workbench.T_AshIcon_Building_Workbench'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -1000,7 +1000,7 @@
 		"Name": "Character_Chest",
 		"ID": "Character_Chest",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"6F02F99D479ADA6120ECD7AAD9E95631\", \"A small chest to store goods in.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StorageChest_1.T_Icon_StorageChest_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Chest.T_AshIcon_Building_Chest'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -1146,7 +1146,7 @@
 		"Name": "Workbench_Bed",
 		"ID": "Workbench_Bed",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"07C77E804AE9EA80BA0EA79F834A8E99\", \"This bed may not make the most comfortable, but this one acts as a respawn point for you.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Bed.T_AshIcon_Building_Bed'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -1219,7 +1219,7 @@
 		"Name": "Character_Door",
 		"ID": "Character_Door",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A2BD1F9146A8B99597AC428BE67EF25C\", \"A stable wooden door that provides entrance to structures. Can be locked for security.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wood_Door.T_Icon_Wood_Door'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Door.T_AshIcon_Building_Door'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -1354,7 +1354,7 @@
 		"Name": "Character_Window",
 		"ID": "Character_Window",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"3C6C591240627A70264D0D952B93D4F3\", \"Simple wooden window bars.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wood_Window.T_Icon_Wood_Window'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Window.T_AshIcon_Building_Window'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -2982,7 +2982,7 @@
 		"Name": "Furnace_IronIngot",
 		"ID": "Furnace_IronIngot",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"159805A94604A6B0009B2381337968B9\", \"Created by refining metal ore in a furnace.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Metal_Ingot.T_Icon_Metal_Ingot'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_IronIngot.T_AshIcon_Component_IronIngot'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -3032,7 +3032,7 @@
 		"Name": "Character_StoneShovel",
 		"ID": "Character_StoneShovel",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A718FF0D422FD56772F6B7928ED32C51\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StoneShovel.T_Icon_StoneShovel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneShovel.T_AshIcon_Tool_StoneShovel'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -4153,7 +4153,7 @@
 		"Name": "Character_Mallet",
 		"ID": "Character_Mallet",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F891B5504A7A72342EF82A94F5D8207E\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Mallet.T_Icon_Mallet'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Mallet.T_AshIcon_Tool_Mallet'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -4215,7 +4215,7 @@
 		"Name": "Character_StoneHatchet",
 		"ID": "Character_StoneHatchet",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E9127B9D43093DB075A099B77321517E\", \"A sharp stone hatchet for harvesting wood from trees.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_1.T_Icon_Hatchet_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneHatchet.T_AshIcon_Tool_StoneHatchet'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -4299,7 +4299,7 @@
 		"Name": "Workbench_MetalHatchet",
 		"ID": "Workbench_MetalHatchet",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"826DF4164960A1D63E46089BCBD40CF8\", \"A sharp metal hatchet for harvesting wood from trees.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_2.T_Icon_Hatchet_2'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet.T_AshIcon_Tool_MetalHatchet'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -4372,7 +4372,7 @@
 		"Name": "Character_StonePickaxe",
 		"ID": "Character_StonePickaxe",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"1EC8B63943E6F07C974C4192A48FF23D\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_1.T_Icon_Pickaxe_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StonePickaxe.T_AshIcon_Tool_StonePickaxe'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -4456,7 +4456,7 @@
 		"Name": "Workbench_MetalPickaxe",
 		"ID": "Workbench_MetalPickaxe",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B85F497B4C231929B10860BD7FEFD651\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_2.T_Icon_Pickaxe_2'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe.T_AshIcon_Tool_MetalPickaxe'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -4529,7 +4529,7 @@
 		"Name": "Workbench_Shovel",
 		"ID": "Workbench_Shovel",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"AB1BDFC84B3703F81D2BC58E57578055\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Shovel.T_Icon_Shovel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel.T_AshIcon_Tool_Shovel'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -8889,7 +8889,7 @@
 		"Name": "Weapon_Torch",
 		"ID": "Weapon_Torch",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"7D27F0A847643F00EC6C37BD17741841\", \"Your best friend in the dark. Handmade one. Provides light.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Torch.T_Icon_Torch'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Torch.T_AshIcon_Weapon_Torch'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -10528,7 +10528,7 @@
 		"Name": "Building_Decoration_Wall_Torch",
 		"ID": "Building_Decoration_Wall_Torch",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"2CF1D4B842661E4C623BC898CD66E76E\", \"A torch on a wood connector that lights the immediate area. Must be placed on a wall.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wall_Torch.T_Icon_Wall_Torch'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Decoration_Wall_Torch.T_AshIcon_Building_Decoration_Wall_Torch'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -10601,7 +10601,7 @@
 		"Name": "Building_Decoration_Standing_Torch",
 		"ID": "Building_Decoration_Standing_Torch",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F79EB14549F0B18B02282C9D900D13BD\", \"A torch on a small piece of wood that lights the immediate area.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Standing_Torch.T_Icon_Standing_Torch'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Decoration_Standing_Torch.T_AshIcon_Building_Decoration_Standing_Torch'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -15355,7 +15355,7 @@
 		"Name": "Ash_Recipe_Knife",
 		"ID": "Ash_Recipe_Knife",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Knife.Desc\", \"Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade.T_Icon_Throwing_Blade'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife.T_AshIcon_Ash_Knife'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16298,7 +16298,7 @@
 		"Name": "Character_StoneHatchet_Gut",
 		"ID": "Character_StoneHatchet_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E9127B9D43093DB075A099B77321517E\", \"A sharp stone hatchet for harvesting wood from trees.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_1.T_Icon_Hatchet_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneHatchet_Gut.T_AshIcon_Tool_StoneHatchet_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16382,7 +16382,7 @@
 		"Name": "Character_StoneHatchet_Meister",
 		"ID": "Character_StoneHatchet_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E9127B9D43093DB075A099B77321517E\", \"A sharp stone hatchet for harvesting wood from trees.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_1.T_Icon_Hatchet_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneHatchet_Meister.T_AshIcon_Tool_StoneHatchet_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16466,7 +16466,7 @@
 		"Name": "Character_StonePickaxe_Gut",
 		"ID": "Character_StonePickaxe_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"1EC8B63943E6F07C974C4192A48FF23D\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_1.T_Icon_Pickaxe_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StonePickaxe_Gut.T_AshIcon_Tool_StonePickaxe_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16550,7 +16550,7 @@
 		"Name": "Character_StonePickaxe_Meister",
 		"ID": "Character_StonePickaxe_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"1EC8B63943E6F07C974C4192A48FF23D\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_1.T_Icon_Pickaxe_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StonePickaxe_Meister.T_AshIcon_Tool_StonePickaxe_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16634,7 +16634,7 @@
 		"Name": "Character_StoneShovel_Gut",
 		"ID": "Character_StoneShovel_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A718FF0D422FD56772F6B7928ED32C51\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StoneShovel.T_Icon_StoneShovel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneShovel_Gut.T_AshIcon_Tool_StoneShovel_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16718,7 +16718,7 @@
 		"Name": "Character_StoneShovel_Meister",
 		"ID": "Character_StoneShovel_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A718FF0D422FD56772F6B7928ED32C51\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StoneShovel.T_Icon_StoneShovel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneShovel_Meister.T_AshIcon_Tool_StoneShovel_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16802,7 +16802,7 @@
 		"Name": "Character_Mallet_Gut",
 		"ID": "Character_Mallet_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F891B5504A7A72342EF82A94F5D8207E\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Mallet.T_Icon_Mallet'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Mallet_Gut.T_AshIcon_Tool_Mallet_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16864,7 +16864,7 @@
 		"Name": "Character_Mallet_Meister",
 		"ID": "Character_Mallet_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F891B5504A7A72342EF82A94F5D8207E\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Mallet.T_Icon_Mallet'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Mallet_Meister.T_AshIcon_Tool_Mallet_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16926,7 +16926,7 @@
 		"Name": "Ash_Recipe_Knife_Gut",
 		"ID": "Ash_Recipe_Knife_Gut",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Knife.Desc\", \"Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade.T_Icon_Throwing_Blade'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Gut.T_AshIcon_Ash_Knife_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -17025,7 +17025,7 @@
 		"Name": "Ash_Recipe_Knife_Meister",
 		"ID": "Ash_Recipe_Knife_Meister",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Knife.Desc\", \"Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade.T_Icon_Throwing_Blade'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Meister.T_AshIcon_Ash_Knife_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -18842,7 +18842,7 @@
 		"Name": "Workbench_MetalHatchet_Gut",
 		"ID": "Workbench_MetalHatchet_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"826DF4164960A1D63E46089BCBD40CF8\", \"A sharp metal hatchet for harvesting wood from trees.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_2.T_Icon_Hatchet_2'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet_Gut.T_AshIcon_Tool_MetalHatchet_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -18915,7 +18915,7 @@
 		"Name": "Workbench_MetalHatchet_Meister",
 		"ID": "Workbench_MetalHatchet_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"826DF4164960A1D63E46089BCBD40CF8\", \"A sharp metal hatchet for harvesting wood from trees.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hatchet_2.T_Icon_Hatchet_2'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet_Meister.T_AshIcon_Tool_MetalHatchet_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -18988,7 +18988,7 @@
 		"Name": "Workbench_MetalPickaxe_Gut",
 		"ID": "Workbench_MetalPickaxe_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B85F497B4C231929B10860BD7FEFD651\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_2.T_Icon_Pickaxe_2'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe_Gut.T_AshIcon_Tool_MetalPickaxe_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -19061,7 +19061,7 @@
 		"Name": "Workbench_MetalPickaxe_Meister",
 		"ID": "Workbench_MetalPickaxe_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B85F497B4C231929B10860BD7FEFD651\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pickaxe_2.T_Icon_Pickaxe_2'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe_Meister.T_AshIcon_Tool_MetalPickaxe_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -19134,7 +19134,7 @@
 		"Name": "Workbench_Shovel_Gut",
 		"ID": "Workbench_Shovel_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"AB1BDFC84B3703F81D2BC58E57578055\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Shovel.T_Icon_Shovel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel_Gut.T_AshIcon_Tool_Shovel_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -19207,7 +19207,7 @@
 		"Name": "Workbench_Shovel_Meister",
 		"ID": "Workbench_Shovel_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"AB1BDFC84B3703F81D2BC58E57578055\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Shovel.T_Icon_Shovel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel_Meister.T_AshIcon_Tool_Shovel_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":

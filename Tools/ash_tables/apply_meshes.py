@@ -22,6 +22,8 @@ exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH apply_meshes: Play läuft")
 dry, check = "--dry" in sys.argv, "--check" in sys.argv
+if "--noguard" in sys.argv:   # RED-Probe: Schutz in item_row aus, die Slice-Prüfung muss dann rot werden
+    MESH_ROWS = set()
 USABLE_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'"
 
 
@@ -73,11 +75,11 @@ if errors:
 if check:
     for m in plan:
         it = items.before[m["row"]]
-        if mesh_ref(m["drop"]) not in it["StaticMeshes"]:
+        if f'("Drop", "{mesh_ref(m["drop"])}")' not in it["StaticMeshes"]:
             errors.append(f"{m['row']}: Drop zeigt nicht {m['drop'].split('/')[-1]}")
         if m["usable"]:
             u = usables.before.get("Ash_U_" + m["row"])
-            if mesh_ref(m["usable"]) not in it["StaticMeshes"]:
+            if f'("Usable", "{mesh_ref(m["usable"])}")' not in it["StaticMeshes"]:
                 errors.append(f"{m['row']}: Usable zeigt nicht {m['usable'].split('/')[-1]}")
             if f'RowName="Ash_U_{m["row"]}"' not in it["Handles"]:
                 errors.append(f"{m['row']}: Handle Usable zeigt nicht auf Ash_U_{m['row']}")
@@ -85,6 +87,13 @@ if check:
                 errors.append(f"{m['row']}: Zeile Ash_U_{m['row']} fehlt oder hat anderes Modell/Transform")
         if "/EasySurvivalRPG/" in it["StaticMeshes"]:
             errors.append(f"{m['row']}: noch ein ESRPG-Modell in StaticMeshes")
+    # Durchsicht 07.10. (Befund 5): ash_items_slice.csv darf getauschte Zeilen nicht zurücksetzen (item_row-Schutz in apply_slice.py)
+    for i in read_source("ash_items_slice.csv"):
+        if i["row"] in items.before and any(m["row"] == i["row"] for m in plan):
+            rebuilt = item_row(items.before, i)
+            for k in ("StaticMeshes", "Handles", "Icon"):
+                if rebuilt[k] != items.before[i["row"]][k]:
+                    errors.append(f"{i['row']}: apply_slice/apply_items würde {k} zurücksetzen ({rebuilt[k][-60:]})")
     for e in errors:
         print("ASH-MESHCHECK FEHLER " + e)
     print(f"ASH-MESHCHECK {'FAILED' if errors else 'PASSED'} ({len(errors)} Fehler, {len(plan)} Zeilen)")

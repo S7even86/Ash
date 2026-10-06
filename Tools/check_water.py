@@ -1294,6 +1294,15 @@ def finish():
 
 def tick(dt):
     st["t"] += dt
+    # Prüf-Uhr = Spielzeit des Servers (Durchsicht 07.10.: dieses Skript fehlte beim Umstellen fd0289176); vor dem Play zählt
+    # weiter die Slate-Zeit, ein Setzen von st["t"] von außen verankert neu
+    _pw = unreal.EditorLevelLibrary.get_pie_worlds(False) if les.is_in_play_in_editor() else None
+    if _pw:
+        _gt = unreal.GameplayStatics.get_time_seconds(_pw[0])
+        if abs(st.get("_gt_last", -1.0) - (st["t"] - dt)) > 1e-6 or _gt < st.get("_gt_prev", _gt):
+            st["_gt0"] = _gt - (st["t"] - dt)
+        st["t"] = _gt - st["_gt0"]
+        st["_gt_last"] = st["t"]; st["_gt_prev"] = _gt
     hold = st.get("hold")
     if hold and les.is_in_play_in_editor():
         if st["t"] < hold[0]:

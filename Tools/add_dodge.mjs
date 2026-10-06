@@ -211,18 +211,30 @@ await writeFn(DG, "ReleaseMoveInput", [], `(fn ReleaseMoveInput ()
     (:then
       (Input|ResetIgnoreMoveInput :self (Pawn|GetController :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))))
     (:CastFailed)))`);
+await ensureVars(DG, [["LastLock", "float"]]);
 await writeFn(DG, "LockMoveInput", [], `(fn LockMoveInput ()
   ; Handtest 06.10. (k7): A/D während der Rolle gehalten und losgelassen = kleiner Teleport zurück (die Vorhersage des eigenen
   ; Rechners bewegt gegen die Wurzelbewegung der Rolle, der Server korrigiert). Darum auf dem eigenen Rechner die Bewegungs-
-  ; eingabe für DodgeRollSeconds aus, sobald die Rolle voraussichtlich kommt (Ausdauer reicht, am Boden); ReleaseMoveInput danach
-  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+  ; eingabe für DodgeRollSeconds aus – aber nur, wenn der Server die Rolle voraussichtlich annimmt (Durchsicht 07.10.:
+  ; dieselben Bedingungen wie DoDodge: lebt, Ausdauer, am Boden, nicht im Wasser, nicht überladen, kein Schlag vor dem
+  ; Treffer-Moment, Abklingzeit über LastLock), sonst stünde die Figur 0,95 s still. Timer immer neu laden (verkettete Rollen).
+  (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)
     (:then
-      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)))
       (bind ctrl (Pawn|GetController :self ch))
-      (if (and (and (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")})
-                    (not (Movement|IsFalling :self (Class|Character|GetCharacterMovement :self ch))))
-               (not (Input|IsMoveInputIgnored :self ctrl)))
-        (Input|SetIgnoreMoveInput :self ctrl :bNewMoveInput true)
+      (bind cm (Class|Character|GetCharacterMovement :self ch))
+      (bind now (Utilities|Time|GetGameTimeinSeconds))
+      (bind animi (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
+      (bind attacking (Class|BPCharacterBase|GetIsAttacking :self ch))
+      (bind cancel (and attacking (>= (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) ${T("DodgeAttackCancel")})))
+      (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")}))
+                         (and (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))) (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
+                    (and (>= (- now ${V("LastLock")}) ${T("DodgeCooldown")})
+                         (or cancel (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))))
+      (if ok
+        (Variables|Default|SetLastLock now)
+        (if (not (Input|IsMoveInputIgnored :self ctrl))
+          (Input|SetIgnoreMoveInput :self ctrl :bNewMoveInput true))
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ReleaseMoveInput" :Time ${T("DodgeRollSeconds")} :bLooping false)))
     (:CastFailed)))`);
 await writeFn(DG, "TryDodge", [], `(fn TryDodge ()

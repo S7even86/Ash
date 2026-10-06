@@ -129,6 +129,12 @@ class Table:
         raise RuntimeError(f"ASH {self.name}: {why} – Tabelle von der Platte neu geladen, nichts gespeichert")
 
 
+try:
+    MESH_ROWS = {r["row"] for r in read_source("ash_meshes.csv")}
+except OSError:
+    MESH_ROWS = set()
+
+
 def item_row(before, i):
     """Zeile für DT_Items aus einer Zeile von ash_items_slice.csv: Kopie der Vorlagezeile (aus before) mit eigenen Werten.
     Gemeinsamer Helfer von apply_slice.py (Abschnitt 1) und apply_items.py. Fehlende Spalten älterer Zeilen gelten als leer."""
@@ -160,6 +166,11 @@ def item_row(before, i):
             row["EquipmentAttributes"], [f'(GameplayTag=(TagName="{tag}"),Value={float(value):.6f})'])
     if g("building"):  # Bau-Gegenstand: platziert die DT_BuildingObjects-Zeile
         row["Handles"] = f'(("Building", {handle(BUILD_REF, g("building"))}))'
+    # Asset-Leiter 07.10. (Durchsicht, Befund 5): Zeilen aus ash_meshes.csv behalten Modell, Handles und Symbol des Live-Stands –
+    # sonst setzt ein erneutes apply_slice/apply_items die ESRPG-Modelle und alten Symbole still zurück
+    if i["row"] in MESH_ROWS and i["row"] in before:
+        for k in ("StaticMeshes", "Handles", "Icon"):
+            row[k] = before[i["row"]].get(k, row[k])
     if g("max_charges"):  # Schlucke/Ladungen (Task 10: Wasserbehälter)
         row["MaxCharges"] = g("max_charges")
     if g("drop_mesh"):  # Modell am Boden, voller Pfad ohne Endung

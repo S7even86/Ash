@@ -43,4 +43,19 @@ for row in rows_a + rows_b:
         err(f"{row}: DT_Items Icon {items[row]['Icon'].split('/')[-1][:40]} statt T_AshIcon_{row}")
     if row in rows_b and buildings[row]["Icon"] != ref:
         err(f"{row}: DT_BuildingObjects Icon {buildings[row]['Icon'].split('/')[-1][:40]} statt T_AshIcon_{row}")
-print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler, {len(rows_a) + len(rows_b)} Zeilen)")
+# Durchsicht 07.10. (Befund 4): die Rezeptliste zeigt DT_Blueprints.Icon/Name – jedes Rezept, dessen erstes Ergebnis eine
+# getauschte Zeile ist, zeigt dasselbe Symbol; das Flaggen-Rezept heißt „Flagge“
+import re as _re
+bps = table("DT_Blueprints")
+n_bp = 0
+for name, r in bps.items():
+    res = _re.findall(r'RowName="([^"]+)"', r["ResultItems"])
+    if not res or res[0] not in rows_a + rows_b:
+        continue
+    n_bp += 1
+    want = "/Script/Engine.Texture2D'" + ICONS + "T_AshIcon_" + res[0] + ".T_AshIcon_" + res[0] + "'"
+    if r["Icon"] != want:
+        err(f"Rezept {name}: Icon {r['Icon'].split('/')[-1][:40]} statt T_AshIcon_{res[0]}")
+    if res[0] == "Building_Totem" and '"Flagge")' not in r["Name"]:
+        err(f"Rezept {name} heißt nicht Flagge")
+print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler, {len(rows_a) + len(rows_b)} Zeilen, {n_bp} Rezepte)")
