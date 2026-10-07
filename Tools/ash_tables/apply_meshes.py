@@ -5,6 +5,8 @@
 #            (Kopie der ESRPG-Zeile src_usable: Klasse, Haltung, Socket; neues StaticMesh, kein SkeletalMesh, RelativeTransform
 #            aus rot (Roll Pitch Yaw in Grad), offset (cm) und scale), dazu in DT_Items.Handles der Eintrag "Usable" -> Ash_U_<row>.
 #            ESRPG-Zeilen in DT_UsableItems bleiben unverändert (Rückweg = Handle entfernen).
+#   cls    = (optional) Ash-Kindklasse für die Hand (z. B. BP_AshBow): sie trägt das Modell als eigenes Bauteil (rot/offset/scale
+#            liest Tools/setup_hand_classes.py), die Hand-Zeile behält SkeletalMesh der Vorlage, StaticMesh leer, Transform neutral.
 #   leeres usable = nur Drop.
 # Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_meshes.py [--dry] [--check]"
 #   --dry: zeigt je Zeile, was sich ändern würde, spielt nichts ein.
@@ -29,6 +31,10 @@ USABLE_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTabl
 
 def mesh_ref(path):
     return "/Script/Engine.StaticMesh'" + path + "." + path.split("/")[-1] + "'"
+
+
+def class_ref(path):
+    return "/Script/Engine.BlueprintGeneratedClass'" + path + "." + path.split("/")[-1] + "_C'"
 
 
 def _append(value, entries):
@@ -83,7 +89,10 @@ if check:
                 errors.append(f"{m['row']}: Usable zeigt nicht {m['usable'].split('/')[-1]}")
             if f'RowName="Ash_U_{m["row"]}"' not in it["Handles"]:
                 errors.append(f"{m['row']}: Handle Usable zeigt nicht auf Ash_U_{m['row']}")
-            if not u or mesh_ref(m["usable"]) not in u["StaticMesh"] or u["RelativeTransform"] != transform(m["rot"], m["offset"], m["scale"]):
+            if m.get("cls"):
+                if not u or class_ref(m["cls"]) != u["UsableItemClass"] or u["StaticMesh"] != "None" or u["SkeletalMesh"] == "None":
+                    errors.append(f"{m['row']}: Zeile Ash_U_{m['row']} fehlt oder zeigt nicht Klasse {m['cls'].split('/')[-1]} mit Skelett der Vorlage")
+            elif not u or mesh_ref(m["usable"]) not in u["StaticMesh"] or u["RelativeTransform"] != transform(m["rot"], m["offset"], m["scale"]):
                 errors.append(f"{m['row']}: Zeile Ash_U_{m['row']} fehlt oder hat anderes Modell/Transform")
             if u and m.get("stance") and u["EquipmentStance"] != m["stance"]:
                 errors.append(f"{m['row']}: Haltung {u['EquipmentStance']} statt {m['stance']}")
@@ -113,6 +122,9 @@ for m in plan:
         u = dict(usables.before[m["src_usable"]])
         u.update({"StaticMesh": mesh_ref(m["usable"]), "SkeletalMesh": "None",
                   "RelativeTransform": transform(m["rot"], m["offset"], m["scale"])})
+        if m.get("cls"):   # Kindklasse trägt das Modell selbst; ESRPG legt RelativeTransform auch auf das Skelett (Sonde 07.10.)
+            u.update({"UsableItemClass": class_ref(m["cls"]), "StaticMesh": "None",
+                      "SkeletalMesh": usables.before[m["src_usable"]]["SkeletalMesh"], "RelativeTransform": transform("0 0 0", "0 0 0", 1)})
         if m.get("stance"):   # Haltung (ESRPG EquipmentStance: Tool, Stone, Torch …), sonst wie die Vorlage
             u["EquipmentStance"] = m["stance"]
         if usables.before.get(uname) != {**u, "---": uname}:
