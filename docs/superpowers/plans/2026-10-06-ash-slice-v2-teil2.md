@@ -70,6 +70,17 @@ Fälle, die keine Aufgabe von allein abdeckt; jede Zeile bekommt ihren Test in d
   - Ernten/Säen und Bäume fällen
   - Truhe öffnen
   - Tragen
+  - **Alle Waffenklassen (Wunsch S7even 07.10.), je ein vollständiger Satz:** Ruhehaltung, Laufen, Angriffe/Kombo, Block, Treffer-Reaktion, Ziehen/Wegstecken.
+    - Unbewaffnet (Faust)
+    - Messer/Dolch
+    - Einhandschwert
+    - Axt (Waffe und Werkzeug)
+    - Speer
+    - Zweihänder
+    - Bogen (Zielen, Spannen, Schießen)
+    - Werkzeuge (Spitzhacke, Fackel)
+    - **Lücke:** Quaternius hat keinen Speer, keinen Zweihänder und keinen Axt-Kampf. Dafür andere lizenzierte Quellen suchen: Close Combat, Flexible Combat, Hyper v4 (Cosmos), sonst Kauf.
+    - Schild und Beidhändigkeit kommen erst in P1, siehe unten.
 - **Regel:** Spieler-Animationen nur über `DT_AshAnimations_Player` (MetaHuman), nie `DT_Animations_Player` (Jess).
 - **Nicht hier:** Schild und Beidhändigkeit (P1).
 
