@@ -60,6 +60,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Metaldoorlock"
+			}
 		}
 	},
 	{
@@ -123,6 +128,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Simpledoorlock"
+			}
 		}
 	},
 	{
@@ -1248,7 +1258,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Foundation"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1269,6 +1279,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Foundation"
+			}
 		}
 	},
 	{
@@ -1311,7 +1326,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Triangle_Foundation"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1332,6 +1347,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_TriangleFoundation"
+			}
 		}
 	},
 	{
@@ -1374,7 +1394,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Wall"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1395,6 +1415,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Wall"
+			}
 		}
 	},
 	{
@@ -1437,7 +1462,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Doorframe"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1458,6 +1483,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_DoorFrame"
+			}
 		}
 	},
 	{
@@ -1500,7 +1530,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Windowframe"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1521,6 +1551,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_WindowFrame"
+			}
 		}
 	},
 	{
@@ -1563,7 +1598,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Ceiling"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1584,6 +1619,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Ceiling"
+			}
 		}
 	},
 	{
@@ -1626,7 +1666,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Triangle_Ceiling"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1647,6 +1687,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_TriangleCeiling"
+			}
 		}
 	},
 	{
@@ -1689,7 +1734,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Top_Triangle_Wall"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1710,6 +1755,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_RoofWall"
+			}
 		}
 	},
 	{
@@ -1752,7 +1802,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Sloped_Wall_Left"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1773,6 +1823,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_TriangleWall_Left"
+			}
 		}
 	},
 	{
@@ -1815,7 +1870,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Sloped_Wall_Right"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1836,6 +1891,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_TriangleWall_Right"
+			}
 		}
 	},
 	{
@@ -1878,7 +1938,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stairs"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1899,6 +1959,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stairs"
+			}
 		}
 	},
 	{
@@ -1941,7 +2006,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Ramp"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -1962,6 +2027,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Ramp"
+			}
 		}
 	},
 	{
@@ -2004,7 +2074,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Fence"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2025,6 +2095,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Fence"
+			}
 		}
 	},
 	{
@@ -2067,7 +2142,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Roof"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2088,6 +2163,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Roof"
+			}
 		}
 	},
 	{
@@ -2130,7 +2210,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Half_Roof"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2151,6 +2231,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_TopRoof"
+			}
 		}
 	},
 	{
@@ -2277,6 +2362,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Door"
+			}
 		}
 	},
 	{
@@ -2340,6 +2430,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Window"
+			}
 		}
 	},
 	{
@@ -2403,6 +2498,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Reinforced_Door"
+			}
 		}
 	},
 	{
@@ -2508,7 +2608,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Foundation"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2529,6 +2629,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_Foundation"
+			}
 		}
 	},
 	{
@@ -2571,7 +2676,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Triangle_Foundation"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2592,6 +2697,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_TriangleFoundation"
+			}
 		}
 	},
 	{
@@ -2634,7 +2744,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Wall"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2655,6 +2765,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_Wall"
+			}
 		}
 	},
 	{
@@ -2697,7 +2812,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Doorframe"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2718,6 +2833,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_DoorFrame"
+			}
 		}
 	},
 	{
@@ -2760,7 +2880,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Windowframe"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2781,6 +2901,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_WindowFrame"
+			}
 		}
 	},
 	{
@@ -2823,7 +2948,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Ceiling"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2844,6 +2969,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_Ceiling"
+			}
 		}
 	},
 	{
@@ -2886,7 +3016,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Triangle_Ceiling"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2907,6 +3037,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_TriangleCeiling"
+			}
 		}
 	},
 	{
@@ -2949,7 +3084,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Top_Triangle_Wall"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -2970,6 +3105,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_RoofWall"
+			}
 		}
 	},
 	{
@@ -3012,7 +3152,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Sloped_Wall_Left"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -3033,6 +3173,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_TriangleWall_Left"
+			}
 		}
 	},
 	{
@@ -3075,7 +3220,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Sloped_Wall_Right"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -3096,6 +3241,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_TriangleWall_Right"
+			}
 		}
 	},
 	{
@@ -3138,7 +3288,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Stairs"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -3159,6 +3309,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_Stairs"
+			}
 		}
 	},
 	{
@@ -3201,7 +3356,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Ramp"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -3222,6 +3377,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_Ramp"
+			}
 		}
 	},
 	{
@@ -3264,7 +3424,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Fence"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -3285,6 +3445,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_Fence"
+			}
 		}
 	},
 	{
@@ -3327,7 +3492,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Roof"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -3348,6 +3513,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_Roof"
+			}
 		}
 	},
 	{
@@ -3390,7 +3560,7 @@
 		"BuildingBlueprint":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Modular_Stone_Half_Roof"
+			"RowName": "None"
 		},
 		"UpgradeObject":
 		{
@@ -3411,6 +3581,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Stone_TopRoof"
+			}
 		}
 	},
 	{
@@ -6630,6 +6805,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_SpikedWall"
+			}
 		}
 	},
 	{
@@ -6693,6 +6873,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_SpikedWall_Fortified"
+			}
 		}
 	},
 	{
@@ -6756,6 +6941,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_SpikedWall_Gate"
+			}
 		}
 	},
 	{
@@ -7159,6 +7349,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Farming_Fence_Large_001"
+			}
 		}
 	},
 	{
@@ -7222,6 +7417,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Farming_Fence_Large_002"
+			}
 		}
 	},
 	{
@@ -7285,6 +7485,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Farming_Fence_Large_003"
+			}
 		}
 	},
 	{
@@ -7348,6 +7553,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Farming_Fence_Short_001"
+			}
 		}
 	},
 	{
@@ -7411,6 +7621,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Farming_Fence_Short_002"
+			}
 		}
 	},
 	{
@@ -7474,6 +7689,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Farming_Fence_Gate_001"
+			}
 		}
 	},
 	{
@@ -7537,6 +7757,11 @@
 		"RotateByNormal": false,
 		"Handles":
 		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Building_Farming_Fence_Gate_002"
+			}
 		}
 	},
 	{
