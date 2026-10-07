@@ -7,7 +7,9 @@
 import sys
 import unreal
 
-DATE = sys.argv[-1] if len(sys.argv) > 1 else "2026-10-07"
+ARGS = [a for a in sys.argv[1:] if not a.endswith(".py")]
+DATE = ARGS[0] if ARGS else "2026-10-07"
+ONLY = ARGS[1].split(",") if len(ARGS) > 1 else None   # nur diese Ordner
 MAP = f"/Game/Sketchfab/L_Sichtung_{DATE}"
 # Name: (Zielgröße größte Kante in cm, Anzeigename)
 TARGET = {
@@ -19,25 +21,38 @@ TARGET = {
     "necromancer_staff": (190, "Nekromant + Stab (KI-Modell)"), "old_bed": (200, "Altes Bett (Old Bed)"),
     "palisade": (300, "Palisade"), "primal_hunter": (160, "Steinzeit-Bogen + Speere (Primal hunter)"),
     "simple_helmet": (28, "Einfacher Helm (Simple Medieval Helmet)"), "winter_coat": (170, "Wintermantel (Winter Coat)"),
+    "hooded_cloak": (170, "Kapuzenumhang (CGTrader)"), "medieval_clothes": (170, "Mittelalter-Kleidung (CGTrader)"),
+    "bow_arrow": (150, "Bogen + Pfeil (Bow& Arrow)"), "wolf": (150, "Wolf mit Skelett (CGTrader, .blend)"),
 }
 eal = unreal.EditorAssetLibrary
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-if eal.does_asset_exist(MAP):
-    eal.delete_asset(MAP)
-les.new_level(MAP)
+if ONLY:   # nur ergänzen: Karte muss offen sein, übrige Plätze bleiben
+    if MAP not in unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name():
+        les.load_level(MAP)
+else:
+    if eal.does_asset_exist(MAP):
+        eal.delete_asset(MAP)
+    les.new_level(MAP)
 V, R = unreal.Vector, unreal.Rotator
-floor = eas.spawn_actor_from_class(unreal.StaticMeshActor, V(len(TARGET) * 250, 0, -5))
-floor.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Plane"))
+if ONLY:   # Boden auf die längere Reihe ziehen
+    floor = [x for x in eas.get_all_level_actors() if isinstance(x, unreal.StaticMeshActor) and x.static_mesh_component.static_mesh
+             and x.static_mesh_component.static_mesh.get_name() == "Plane"][0]
+else:
+    floor = eas.spawn_actor_from_class(unreal.StaticMeshActor, V(0, 0, 0))
+    floor.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Plane"))
+    sun = eas.spawn_actor_from_class(unreal.DirectionalLight, V(0, 0, 1000), R(roll=0, pitch=-40, yaw=-60))
+    sun.light_component.set_editor_property("atmosphere_sun_light", True)
+    eas.spawn_actor_from_class(unreal.SkyAtmosphere, V(0, 0, 0))
+    sky = eas.spawn_actor_from_class(unreal.SkyLight, V(0, 0, 300))
+    sky.light_component.set_editor_property("real_time_capture", True)
+    eas.spawn_actor_from_class(unreal.ExponentialHeightFog, V(0, 0, 0))
+floor.set_actor_location(V(len(TARGET) * 250, 0, -5), False, False)
 floor.set_actor_scale3d(V(len(TARGET) * 5 + 10, 20, 1))
-sun = eas.spawn_actor_from_class(unreal.DirectionalLight, V(0, 0, 1000), R(roll=0, pitch=-40, yaw=-60))
-sun.light_component.set_editor_property("atmosphere_sun_light", True)
-eas.spawn_actor_from_class(unreal.SkyAtmosphere, V(0, 0, 0))
-sky = eas.spawn_actor_from_class(unreal.SkyLight, V(0, 0, 300))
-sky.light_component.set_editor_property("real_time_capture", True)
-eas.spawn_actor_from_class(unreal.ExponentialHeightFog, V(0, 0, 0))
 done = []
 for i, (name, (size, label)) in enumerate(TARGET.items()):
+    if ONLY and name not in ONLY:
+        continue
     folder = f"/Game/Sketchfab/{name}"
     meshes = [unreal.load_asset(p) for p in eal.list_assets(folder, True, False)]
     meshes = [m for m in meshes if isinstance(m, (unreal.StaticMesh, unreal.SkeletalMesh))]

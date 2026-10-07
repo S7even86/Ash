@@ -9,7 +9,9 @@ import os
 import sys
 import unreal
 
-DATE = sys.argv[-1] if len(sys.argv) > 1 else "2026-10-07"
+ARGS = [a for a in sys.argv[1:] if not a.endswith(".py")]
+DATE = ARGS[0] if ARGS else "2026-10-07"
+ONLY = ARGS[1].split(",") if len(ARGS) > 1 else None   # nur diese Ordner
 SRC = f"G:/AshLager/Import/{DATE}"
 OUT = f"G:/AshLager/AshLager/Saved/lager_import_{DATE}.json"
 MESH_EXT = (".glb", ".gltf", ".fbx", ".obj")
@@ -35,7 +37,7 @@ def run(files, dest):
 report = {}
 for name in sorted(os.listdir(SRC)):
     folder = os.path.join(SRC, name)
-    if not os.path.isdir(folder):
+    if not os.path.isdir(folder) or (ONLY and name not in ONLY):
         continue
     dest = f"/Game/Sketchfab/{name}"
     files = sorted(os.listdir(folder))
@@ -71,5 +73,6 @@ for name in sorted(os.listdir(SRC)):
                 info["materials_without_texture"].append(p.split(".")[0])
     report[name] = info
     unreal.log_warning(f"ASH-LAGERIMPORT {name}: {info['assets']} Assets, Meshes {[(m['type'], m.get('size_cm')) for m in info['meshes']]}")
+OUT = OUT.replace('.json', '_' + '_'.join(ONLY) + '.json') if ONLY else OUT
 json.dump(report, open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 unreal.log_warning(f"ASH-LAGERIMPORT fertig: {len(report)} Modelle -> {OUT}")

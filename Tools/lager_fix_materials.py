@@ -10,11 +10,13 @@ import re
 import sys
 import unreal
 
-DATE = sys.argv[-1] if len(sys.argv) > 1 else "2026-10-07"
+ARGS = [a for a in sys.argv[1:] if not a.endswith(".py")]
+DATE = ARGS[0] if ARGS else "2026-10-07"
+ONLY = ARGS[1].split(",") if len(ARGS) > 1 else None   # nur diese Ordner
 SRC = f"G:/AshLager/Import/{DATE}"
 IMG_EXT = (".png", ".jpg", ".jpeg", ".tga")
-SLOTS = {"BaseColorMap": r"(basecolor|albedo|diffuse|color|_d$)", "NormalMap": r"(normal|_n$)",
-         "RoughnessMap": r"(roughness|_r$)", "MetallicMap": r"(metallic|metalness|_m$)"}
+SLOTS = {"BaseColorMap": r"(basecolor|albedo|diffuse|color|_d$)", "NormalMap": r"(normal|_norm$|_n$)",
+         "RoughnessMap": r"(roughness|_rough$|_r$)", "MetallicMap": r"(metallic|metalness|_metal$|_m$)"}
 eal = unreal.EditorAssetLibrary
 mel = unreal.MaterialEditingLibrary
 master = unreal.load_asset("/InterchangeAssets/Materials/PBRSurfaceMaterial_MR")
@@ -22,7 +24,7 @@ tools = unreal.AssetToolsHelpers.get_asset_tools()
 log = []
 for name in sorted(os.listdir(SRC)):
     dest = f"/Game/Sketchfab/{name}"
-    if not eal.does_directory_exist(dest):
+    if not eal.does_directory_exist(dest) or (ONLY and name not in ONLY):
         continue
     assets = [unreal.load_asset(p) for p in eal.list_assets(dest, True, False)]
     texs = {a.get_name(): a for a in assets if a.get_class().get_name() == "Texture2D"}
@@ -44,7 +46,7 @@ for name in sorted(os.listdir(SRC)):
         elif re.search(SLOTS["RoughnessMap"] + "|" + SLOTS["MetallicMap"] + "|ao|opac", n):
             t.set_editor_property("srgb", False)
         eal.save_loaded_asset(t)
-    stems = sorted({re.sub(r"_?(basecolor|albedo|diffuse|color|normal_map|normalgl|normaldx|normal|roughness|metallic|metalness|ao|opacity|opac|rm|[dnrm])$", "", k, flags=re.I) for k in texs})
+    stems = sorted({re.sub(r"_?(basecolor|albedo|diffuse|color|normal_map|normalgl|normaldx|normal|roughness|metallic|metalness|ao|opacity|opac|rm|bcolor|norm|rough|metal|height|metallicsmoothness|albedotransparency|mixed_ao|[dnrm])$", "", k, flags=re.I) for k in texs})
     for a in assets:
         if a.get_class().get_name() != "MaterialInstanceConstant":
             continue
