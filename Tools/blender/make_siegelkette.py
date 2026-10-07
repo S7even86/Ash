@@ -16,7 +16,7 @@ OUT = os.path.join(D, "SM_AshSiegelkette_001.fbx")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 CM = 0.01
 OUTLINE = [(-1.7, 4.6), (1.7, 4.6), (3.1, 2.3), (3.1, -1.9), (0.0, -5.4), (-3.1, -1.9), (-3.1, 2.3)]   # cm, Platte
-THICK = 0.6
+THICK = 1.4   # S7even 07.10.: dicker, es ist eine Siegel-Rune (vorher 0,6)
 SIGIL_W, SIGIL_CY = 7.6, -0.4   # Zeichen ~5,8 × 6,7 cm; UVs auf 0..1 begrenzt (Rand der Textur ist schlichtes Metall)   # Texturbreite in cm auf der Platte, Mitte des Zeichens
 metal, leather = bpy.data.materials.new("M_Metall"), bpy.data.materials.new("M_Leder")
 
@@ -52,8 +52,8 @@ bm.free()
 plate = bpy.data.objects.new("Platte", me)
 bpy.context.collection.objects.link(plate)
 bev = plate.modifiers.new("Fase", "BEVEL")
-bev.width = 0.22 * CM
-bev.segments = 3
+bev.width = 0.35 * CM
+bev.segments = 4
 bpy.context.view_layer.objects.active = plate
 bpy.ops.object.modifier_apply(modifier="Fase")
 me = plate.data
@@ -68,13 +68,13 @@ finish(plate, metal)
 # --- Öse (abgerundeter Steg) und Ring
 bpy.ops.mesh.primitive_cube_add(size=1)
 bail = bpy.context.active_object
-bail.scale = (1.3 * CM, 1.4 * CM, 0.55 * CM)
+bail.scale = (1.6 * CM, 1.4 * CM, 1.0 * CM)
 bail.location = (0, 5.1 * CM, 0)
 bpy.ops.object.transform_apply(scale=True, location=True)
 m = bail.modifiers.new("Fase", "BEVEL"); m.width = 0.2 * CM; m.segments = 2
 bpy.ops.object.modifier_apply(modifier="Fase")
 plain_uv(bail.data); finish(bail, metal)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.85 * CM, minor_radius=0.2 * CM, major_segments=20, minor_segments=8)
+bpy.ops.mesh.primitive_torus_add(major_radius=0.95 * CM, minor_radius=0.26 * CM, major_segments=20, minor_segments=8)
 ring = bpy.context.active_object
 ring.rotation_euler = (0, math.radians(90), 0)
 ring.location = (0, 6.45 * CM, 0)

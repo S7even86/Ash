@@ -32,7 +32,7 @@ fill.location = (-0.3, 0.1, 0.3); fill.rotation_euler = (0.3, -0.7, 0); sc.colle
 w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[1].default_value = 0.01
 cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam")); sc.collection.objects.link(cam); sc.camera = cam
 sc.render.engine = "CYCLES"; sc.cycles.samples = 96; sc.cycles.device = "CPU"
-for name, loc, rot, lens, res in (("nah", (0.0, -0.14, 0.15), (math.radians(42), 0, 0), 60, (900, 900)),
+for name, loc, rot, lens, res in (("nah", (0.07, -0.13, 0.12), (math.radians(50), 0, math.radians(28)), 60, (900, 900)),
                                   ("gesamt", (0.0, 0.05, 0.62), (math.radians(8), 0, 0), 45, (700, 1000))):
     cam.location = loc; cam.rotation_euler = rot; cam.data.lens = lens
     sc.render.resolution_x, sc.render.resolution_y = res
