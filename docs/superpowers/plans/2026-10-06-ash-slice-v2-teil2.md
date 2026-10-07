@@ -55,6 +55,26 @@ Fälle, die keine Aufgabe von allein abdeckt; jede Zeile bekommt ihren Test in d
 
 ---
 
+## Animations-Kapitel (zwischen Paket 8 und 9, Entscheidung S7even 07.10.)
+
+> Eigener Abschnitt, **nach** Tag `slice-loop` (Paket 8) und **vor** Paket 9. Ein eigener Detailplan (superpowers:writing-plans) entsteht zu Beginn. Davor der GASP-Spike (≤ 2 Tage, Memory „GASP“) als Entscheidungshilfe.
+
+- **Quelle:** Quaternius UAL 1+2 (CC0, im Lager `Vendor/QuaterniusUAL`, 4 × 43 Sequenzen, ein Skelett). Dazu die vorhandenen Close Combat / Flexible Combat Sets. Jede Animation erst am MetaHuman ansehen (stilisiert handanimiert).
+- **Retarget:** IK Retargeter UAL-Skelett → MetaHuman im Lager (Lehren: Root-Motion-Op auf `root`, nur Sequenzen neu erzeugen; Memory „MetaHuman retarget lessons“). Danach als ganzes Paket nach Ash.
+- **Gesammelte Wünsche:**
+  - Trinken am Wasser (Knien/Schöpfen)
+  - Ausholen mit Ton
+  - Hinlegen/Aufstehen (Schlafrolle)
+  - Fackel/Laterne
+  - Schwert-Kombos und Block aus UAL
+  - Ernten/Säen und Bäume fällen
+  - Truhe öffnen
+  - Tragen
+- **Regel:** Spieler-Animationen nur über `DT_AshAnimations_Player` (MetaHuman), nie `DT_Animations_Player` (Jess).
+- **Nicht hier:** Schild und Beidhändigkeit (P1).
+
+---
+
 ## Paket 9
 
 ### Task 1: Fertigkeiten durch Nutzung – Nahkampf, Fernkampf, Überleben (Handwerk = Berufe)
