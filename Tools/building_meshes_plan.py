@@ -66,6 +66,12 @@ PLAN = {
         cls="/Game/Ash/Items/BP_AshWallTorch", parent=ESRPG_BO + "Decorations/Torches/BP_Building_WallTorch", new=True,
         mesh=V + "FantasyBundle/Meshes/SM_Torch02", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
         comps={"ParticleSystem": dict(rel=(0.0, 50.0, 50.0)), "PointLight": dict(rel=(0.0, 50.0, 55.0))}),
+    # S7evens eigener Schlafsack (07.10.) 112×190×24, Pivot in der Mitte (z −11,5…12,2), lang in Y: um 90° gedreht, damit die
+    # Länge zur geerbten Bett-Baukollision/Stützen (lang in X) passt, 11 cm hoch -> liegt auf dem Boden (vorher SM_Carpet_003)
+    "Ash_Bedroll": dict(
+        cls=None, parent=None, new=False,
+        mesh="/Game/Ash/Items/Bedroll/SM_AshBedroll_001", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 11.0), rot=(0.0, 0.0, 90.0),
+        comps={}),
 }
 
 

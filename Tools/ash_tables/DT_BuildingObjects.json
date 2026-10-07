@@ -7821,7 +7821,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshBedroll.BP_AshBedroll_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Carpet_003.SM_Carpet_003'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Bedroll/SM_AshBedroll_001.SM_AshBedroll_001'",
 		"DestructibleClass": "None",
 		"MaxDurability": 100,
 		"CanBeDamaged": true,
@@ -7832,20 +7832,20 @@
 			{
 				"X": 0,
 				"Y": -0,
-				"Z": 0,
-				"W": 1
+				"Z": 0.70710700000000004,
+				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 3
+				"Z": 11
 			},
 			"Scale3D":
 			{
-				"X": 0.45000000000000001,
-				"Y": 0.55000000000000004,
-				"Z": 1.5
+				"X": 1,
+				"Y": 1,
+				"Z": 1
 			}
 		},
 		"BuildingBlueprint":
