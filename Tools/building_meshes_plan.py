@@ -20,14 +20,14 @@ PLAN = {
                "FireParticles": dict(rel=(0.0, 0.0, 40.0)), "Light": dict(rel=(0.0, 0.0, 45.0)),
                "SupportChecker": dict(rel=(50.0, 50.0, 0.0)), "SupportChecker2": dict(rel=(50.0, -50.0, 0.0)),
                "SupportChecker3": dict(rel=(-50.0, -50.0, 0.0)), "SupportChecker4": dict(rel=(-50.0, 50.0, 0.0))}),
-    # Garden Potting Bench 85×37×77 (origin 1/5/39) × 1,4 = 119×52×108: Kollision um die Bank, Skelett-Werkzeuge weg, Stützen ±50/±18
+    # Garden Potting Bench 85×37×77 (origin 1/5/39) × 1,8 = 153×67×139 (S7even 07.10.: größer, vorher 1,4): Kollision um die Bank, Skelett-Werkzeuge weg, Stützen ±64/±23
     "Building_Workbench": dict(
         cls="/Game/Ash/Items/BP_AshWorkbench", parent=ESRPG_BO + "Placeable/BP_Building_Workbench", new=True,
-        mesh=V + "Garden_Potting_Bench/SM_Garden_Potting_Bench", scale=(1.4, 1.4, 1.4), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
-        comps={"BuildCollision": dict(rel=(1.0, 7.0, 60.0), extent=(60.0, 25.0, 50.0)),
+        mesh=V + "Garden_Potting_Bench/SM_Garden_Potting_Bench", scale=(1.8, 1.8, 1.8), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={"BuildCollision": dict(rel=(1.0, 9.0, 77.0), extent=(77.0, 32.0, 64.0)),
                "SkeletalMesh": dict(skeletal=None),
-               "SupportChecker": dict(rel=(50.0, 18.0, 0.0)), "SupportChecker2": dict(rel=(50.0, -18.0, 0.0)),
-               "SupportChecker3": dict(rel=(-50.0, -18.0, 0.0)), "SupportChecker4": dict(rel=(-50.0, 18.0, 0.0))}),
+               "SupportChecker": dict(rel=(64.0, 23.0, 0.0)), "SupportChecker2": dict(rel=(64.0, -23.0, 0.0)),
+               "SupportChecker3": dict(rel=(-64.0, -23.0, 0.0)), "SupportChecker4": dict(rel=(-64.0, 23.0, 0.0))}),
     # MGE OldWoodenChest 112×52×37, Pivot unten Mitte: Kollision 56×26×19, Deckel-Skelett weg (ein Stück), Stützen ±45/±20
     "Building_Chest": dict(
         cls="/Game/Ash/Items/BP_AshChest", parent=ESRPG_BO + "Placeable/BP_Building_Chest", new=True,
