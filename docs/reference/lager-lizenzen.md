@@ -206,6 +206,8 @@ Quelle laut S7even: Sketchfab und CGTrader. 7-Zip und Blender 5.2 am 07.10. per 
 | `hooded_cloak` | Medieval Hooded Cloak (CGTrader; Bezahlversion 9,99 $ gefunden) | ❓ Royalty Free, falls gekauft/gratis geladen – S7even bestätigt | ja | |
 | `medieval_clothes` | „Medieval Clothes free 3D model“ (CGTrader) | ❓ vermutlich Royalty Free (Gratismodell; prüfen, dass nicht „Editorial“) | ja | |
 | `wolf` | black red eyes wolf (CGTrader-Gratismodell, simonoobtopro, Item 183540) | ✅ Royalty Free (no AI) – Link von S7even 07.10.; ⚠ Augen-Bild stammt von DeviantArt | ja (Blender → FBX) | Fell-Textur fehlt in der Datei (grau); Ash hat schon einen Wolf |
+**Auswahl S7even 07.10.:** behalten (für Ash) Nr. 3 Bett niedrig, 4 Schmied-Kleidung, 5 Bogen + Pfeile, 6 Cool Bow, 7 Feldflasche, 8 Gambeson, 9 Lederrüstung MetaHuman, 10 Mittelalter-Kleidung (Red_Ilya), 11 Wasserschlauch, 12 Nekromant + Stab (KI – Steam-Angabe), 13 Altes Bett, 14 Palisade, 15 Steinzeit-Bogen/Speere/Pfeile, 19 Mittelalter-Kleidung (CGTrader), 20 Bow & Arrow. Nur im Lager: 1 Armschiene, 2 Armteil, 16 Helm, 17 Wintermantel, 18 Kapuzenumhang. Wolf gelöscht (Lager + Schau-Karte).
+
 | – | „Baked Textures“ (Bogen/Pfeil/Feder) | ❓ CGTrader, kein Mesh dabei | nein | nur Bilder |
 | – | Historic Medieval Weapon Bow Wood 01 (Quixel) | ✅ gekauft 06.10. | schon in Ash | doppelt |
 | – | Sleepingbag.zip | eigenes Modell S7even | schon in Ash | doppelt |
