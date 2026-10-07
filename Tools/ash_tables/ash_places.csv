@@ -1,0 +1,9 @@
+Id,NameKey,X,Y,Z,Radius,Icon,ServicesKey
+Dorf,place_dorf,141500,82000,0,20000,T_AshIcon_UI_Kat_Alles,svc_dorf
+Fluss,place_fluss,125000,96000,0,12000,T_AshIcon_UI_Kat_Alles,svc_fluss
+FortRuine,place_fort,133000,120000,0,12000,T_AshIcon_UI_Kat_Alles,svc_fort
+Windmuehlen,place_windmuehlen,130000,140000,0,12000,T_AshIcon_UI_Kat_Alles,svc_windmuehlen
+Banditenlager,place_banditen,67200,131200,0,12000,T_AshIcon_UI_Kat_Alles,svc_banditen
+Siedlung,place_siedlung,105600,86400,0,12000,T_AshIcon_UI_Kat_Alles,svc_siedlung
+Kreaturenlager,place_kreaturen,47000,29000,0,12000,T_AshIcon_UI_Kat_Alles,svc_kreaturen
+Ordensruine,place_orden,139200,25600,0,12000,T_AshIcon_UI_Kat_Alles,svc_orden

@@ -599,3 +599,32 @@ Event Graph den Knoten „B“ durch eine andere Taste ersetzen (Claude sagen, d
 | Fällbare Bäume / Sammelpflanzen | `FT_AshTree_*`, `FT_AshCollectable_*` | ok (nur-Server-Spawn an, nicht versteckbar, Bäume wie ESRPG `BlockAll`, Pflanzen `StaticFoliage`) |
 | Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | seit 06.10.: Gras/Wald → `PM_Grass`, Wüste/Matsch/Pfützen/Schnee → `PM_Sand`; ungemalte (automatisch gefärbte) Flächen über das **Default Phys Material** jedes Landschafts-Teils → `PM_Grass` (`Tools/fix_valley_physmats.py`, Prüfung `check_valley_surfaces.py`: 120 Gras, 3 Sand von 123). Felsen/Klippen sind Meshes mit eigenem Material |
 | Wasser für ESRPG | Fluss/Seen › Collision › Antwort auf `WaterTrace` | Fluss/Seen selbst ignorieren es – richtig so: die AshWater-Bereiche setzen beim Spielstart Objekttyp Water und antworten auf `WaterTrace` (geprüft 06.10.: Strahl trifft an Fluss und See 2). Fluss/Seen zusätzlich antworten lassen = jede Wasserfläche doppelt |
+
+## 29. Schriften und UI-Pinsel (Interface)
+
+Seit 07.10. (Interface Task 1). Alles liegt unter `Content/Ash/UI/Style` bzw. `Content/Ash/Core`; angelegt von
+`Tools/setup_ui_style.py`, Logik von `Tools/add_ui_style.mjs`, Prüfung `Tools/check_ui_style.py`.
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| **Farben, Schriftgrößen** | `Content/Ash/UI/Style/DT_AshUiStyle`, Zeile `Default` | **Die einzige Stelle für Farben.** Doppelklick, Zeile `Default` wählen, Farbe ändern (z. B. `Text`, `Gold`, `Health`), Save. Wirkt beim nächsten Play. `BaseFontPx` 19 = Grundgröße, `MinFontPx` 15 = kleinste Schrift. `BuildWood`/`BuildStone` = Tönung der Bauteil-Plätze |
+| ESRPG-Rahmen, die Ash ersetzt | dieselbe Zeile, `EsrpgFrameTextures` | Namen der ESRPG-Texturen (`T_UI_Button_001`, `T_UI_Button_002`, `T_UI_Button_LongFrame_001`), die `Restyle` gegen den Ash-Kasten tauscht |
+| Pinsel-Liste, 9-Slice-Ränder | dieselbe Zeile, `Brushes` und `BrushMarginPx` | Name → Textur; Rand in Pixeln der Textur (die Pinsel sind doppelt so groß gezeichnet wie sie erscheinen) |
+| Schriften | `Content/Ash/UI/Style/F_AshOswald` (Titel, Versalien), `F_AshSourceSans` (Fließtext; Eintrag „Bold“ = halbfett), `F_AshCormorant` (Erzähltexte) | daneben die Schrift-Dateien `FF_*`; Quelle `G:/AshLager/Fonts`, Lizenzen `docs/reference/lizenzen-schriften.md` |
+| Pinsel | `Content/Ash/UI/Style/Brushes/T_AshUI_*` | Übersicht: `docs/tests/bilder/interface/stil-pinsel.png` |
+| Symbole | `Content/Ash/UI/Icons/T_AshIcon_UI_*` | weiß, Farbe kommt aus dem Widget; die Gegenstands-Symbole `T_AshIcon_<Zeile>` daneben gehören zur Asset-Leiter |
+| Texte | `Content/Ash/Core/Localization/ST_Ash_UI` | Quelle ist `Tools/ash_tables/ash_ui_strings.csv` (Spalte `de`, `en` = Rohübersetzung). Text ändern: dort, dann `setup_ui_style.py` – direkt in der String Table geänderte Texte überschreibt der nächste Lauf |
+| Orte im Tal | `Content/Ash/Core/DT_AshPlaces` | 8 Orte: Name (aus `ST_Ash_UI`, noch Platzhalter wie `[Dorf]`), Mitte in cm, Radius, Symbol, Dienste. `BFL_AshUI.GetPlaceName` nennt den nächsten Ort im Radius, sonst „im Tal“ (für Kompass und Karte, ab Task 3/4) |
+| Balken, Ringe, Karte | `M_AshBar` (`Fill`, `Color`, `Glow`), `M_AshRing` (`Fill`, `Color`, `Critical`), `M_AshMapParchment` (`MapRT`, `Parchment`) | Werte über Material-Instanzen; das Aussehen der Karte wird in Task 4 abgestimmt |
+| Testfenster | `Content/Ash/UI/Windows/WBP_AshStyleProbe` | im Designer ESRPG-Optik; in Play nach dem Knopf „Restyle“ Ash-Optik |
+
+**Pinsel neu zeichnen:** Claude ändert `Tools/render_ui_brushes.py` und lässt es laufen (schreibt nach `G:/AshLager/UI`), danach
+`setup_ui_style.py`: es importiert jede PNG neu, die neuer ist als ihr Asset. Von Hand geht es auch: im Content Browser Rechtsklick
+auf die Textur › **Reimport**. Danach müssen in der Textur stehen: Texture Group **UI**, **sRGB** an, Mip Gen Settings
+**NoMipmaps**, Compression **UserInterface2D** (setzt das Skript selbst; `check_ui_style.py` prüft es).
+
+**Schrift neu importieren:** neue TTF unter gleichem Namen nach `G:/AshLager/Fonts/<Familie>/` legen, im Content Browser die
+`FF_*`-Datei › **Reimport**. Eine neue Schrift-Art (anderer Schnitt, andere Familie) macht Claude (Font-Asset und Typeface-Eintrag).
+
+**Tabellen und Skript:** `setup_ui_style.py` füllt `DT_AshUiStyle` und `DT_AshPlaces` nur, wenn sie neu sind oder Zeilen fehlen
+(Saat: `Tools/ash_tables/ash_ui_style.csv`, `ash_places.csv`). Danach gilt, was im Editor steht – deine Änderungen bleiben.

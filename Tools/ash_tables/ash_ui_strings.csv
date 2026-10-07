@@ -1,0 +1,80 @@
+Key,de,en
+win_inventory,Inventar,Inventory
+win_skills,Fertigkeiten,Skills
+win_journal,Tagebuch,Journal
+win_map,Karte,Map
+win_workbench,Werkbank,Workbench
+win_professions,Berufe,Professions
+win_trade,Handel,Trade
+win_build,Bauen,Build
+win_loot,Beute,Loot
+win_spells,Zauberbuch,Spellbook
+win_dialog,Gespräch,Conversation
+win_settings,Einstellungen,Settings
+win_pause,Pause,Pause
+win_main_menu,Hauptmenü,Main menu
+win_coop,Koop,Co-op
+win_death,Gestorben,You died
+nav_tab_prev,Reiter zurück,Previous tab
+nav_tab_next,Reiter weiter,Next tab
+key_use,Benutzen,Use
+key_drop,Fallenlassen,Drop
+key_sort,Sortieren,Sort
+key_stats,Werte,Stats
+key_back,Zurück,Back
+key_craft,Herstellen,Craft
+key_pin,Anheften,Pin
+key_track,Verfolgen,Track
+key_on_map,Auf der Karte,On the map
+key_select,Wählen,Select
+key_rotate,Drehen,Rotate
+key_buy,Kaufen,Buy
+key_sell,Verkaufen,Sell
+key_continue,Weiter,Continue
+key_wake,Aufwachen,Wake up
+key_tabs,Reiter,Tabs
+key_close,Schließen,Close
+key_take,Nehmen,Take
+key_take_all,Alles nehmen,Take all
+key_place,Setzen,Place
+key_repair,Reparieren,Repair
+set_text_size,Textgröße,Text size
+set_text_size_hint,Größe aller Texte im Spiel.,Size of all text in the game.
+set_hud,Anzeige,HUD
+set_hud_hint,"Voll, schlank oder aus.","Full, slim or off."
+set_compass,Kompass,Compass
+set_compass_hint,Kompass oben in der Bildmitte zeigen.,Show the compass at the top centre.
+set_subtitles,Untertitel,Subtitles
+set_subtitles_hint,Gesprochene Sätze als Text zeigen.,Show spoken lines as text.
+set_lumen,Lumen-Beleuchtung,Lumen lighting
+set_lumen_hint,"Globale Beleuchtung an oder aus (aus ist schneller).","Global illumination on or off (off is faster)."
+hud_full,Voll,Full
+hud_slim,Schlank,Slim
+hud_off,Aus,Off
+msg_sleeping,schläft · {0} von {1},sleeping · {0} of {1}
+msg_left_world,hat die Welt verlassen,has left the world
+msg_journal_new,Neuer Eintrag im Tagebuch,New journal entry
+grp_main_quest,Hauptquest,Main quest
+grp_settlement,Siedlung,Settlement
+grp_side_quests,Nebenquests,Side quests
+grp_done,Erledigt,Done
+qual_simple,Einfach,Common
+qual_good,Gut,Good
+qual_master,Meisterhaft,Masterwork
+place_valley,im Tal,in the valley
+place_dorf,[Dorf],[Village]
+place_fluss,[Fluss],[River]
+place_fort,[Fort-Ruine],[Fort ruin]
+place_windmuehlen,[Windmühlen],[Windmills]
+place_banditen,[Banditenlager],[Bandit camp]
+place_siedlung,[verlassene Siedlung],[Abandoned settlement]
+place_kreaturen,[Kreaturenlager],[Creature den]
+place_orden,[Ordensruine],[Order ruin]
+svc_dorf,"Händler, Schmied, Brunnen","Trader, smith, well"
+svc_fluss,"Wassermühle, Trinkwasser","Water mill, drinking water"
+svc_fort,"Ruine, Beute","Ruin, loot"
+svc_windmuehlen,"Felder, Windmühlen","Fields, windmills"
+svc_banditen,Gefahr: Banditen,Danger: bandits
+svc_siedlung,"verlassen, Beute","abandoned, loot"
+svc_kreaturen,Gefahr: Kreaturen,Danger: creatures
+svc_orden,Ruine des Ordens,Ruin of the order

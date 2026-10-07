@@ -1,0 +1,106 @@
+[
+	{
+		"Name": "Dorf",
+		"Id": "Dorf",
+		"Location":
+		{
+			"X": 141500,
+			"Y": 82000,
+			"Z": 0
+		},
+		"Radius": 20000,
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_UI_Kat_Alles.T_AshIcon_UI_Kat_Alles'",
+		"Services": "LOCTABLE(\"/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI\", \"svc_dorf\")"
+	},
+	{
+		"Name": "Fluss",
+		"Id": "Fluss",
+		"Location":
+		{
+			"X": 125000,
+			"Y": 96000,
+			"Z": 0
+		},
+		"Radius": 12000,
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_UI_Kat_Alles.T_AshIcon_UI_Kat_Alles'",
+		"Services": "LOCTABLE(\"/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI\", \"svc_fluss\")"
+	},
+	{
+		"Name": "FortRuine",
+		"Id": "FortRuine",
+		"Location":
+		{
+			"X": 133000,
+			"Y": 120000,
+			"Z": 0
+		},
+		"Radius": 12000,
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_UI_Kat_Alles.T_AshIcon_UI_Kat_Alles'",
+		"Services": "LOCTABLE(\"/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI\", \"svc_fort\")"
+	},
+	{
+		"Name": "Windmuehlen",
+		"Id": "Windmuehlen",
+		"Location":
+		{
+			"X": 130000,
+			"Y": 140000,
+			"Z": 0
+		},
+		"Radius": 12000,
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_UI_Kat_Alles.T_AshIcon_UI_Kat_Alles'",
+		"Services": "LOCTABLE(\"/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI\", \"svc_windmuehlen\")"
+	},
+	{
+		"Name": "Banditenlager",
+		"Id": "Banditenlager",
+		"Location":
+		{
+			"X": 67200,
+			"Y": 131200,
+			"Z": 0
+		},
+		"Radius": 12000,
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_UI_Kat_Alles.T_AshIcon_UI_Kat_Alles'",
+		"Services": "LOCTABLE(\"/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI\", \"svc_banditen\")"
+	},
+	{
+		"Name": "Siedlung",
+		"Id": "Siedlung",
+		"Location":
+		{
+			"X": 105600,
+			"Y": 86400,
+			"Z": 0
+		},
+		"Radius": 12000,
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_UI_Kat_Alles.T_AshIcon_UI_Kat_Alles'",
+		"Services": "LOCTABLE(\"/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI\", \"svc_siedlung\")"
+	},
+	{
+		"Name": "Kreaturenlager",
+		"Id": "Kreaturenlager",
+		"Location":
+		{
+			"X": 47000,
+			"Y": 29000,
+			"Z": 0
+		},
+		"Radius": 12000,
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_UI_Kat_Alles.T_AshIcon_UI_Kat_Alles'",
+		"Services": "LOCTABLE(\"/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI\", \"svc_kreaturen\")"
+	},
+	{
+		"Name": "Ordensruine",
+		"Id": "Ordensruine",
+		"Location":
+		{
+			"X": 139200,
+			"Y": 25600,
+			"Z": 0
+		},
+		"Radius": 12000,
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_UI_Kat_Alles.T_AshIcon_UI_Kat_Alles'",
+		"Services": "LOCTABLE(\"/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI\", \"svc_orden\")"
+	}
+]
