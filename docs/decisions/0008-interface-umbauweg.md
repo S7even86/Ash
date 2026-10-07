@@ -6,14 +6,14 @@ Datum: 2026-10-07 · Status: **entschieden: Weg A (Kind-Klasse + Umbau zur Laufz
 Bekommen die ESRPG-Fenster ihre Ash-Anordnung und -Optik über eine Kind-Klasse von `UI_HUD`, die die geerbten Bauteile zur Laufzeit verschiebt, umfärbt und in Ash-Rahmen hängt (A) – oder müssen einzelne Widgets als Ash-Kopie umgebaut werden (B, Abgleich bei jedem ESRPG-Update)? Prüfstein: die Probe am Inventar, die Tasten bei offenem Fenster, der Mitspieler, und zwei Fälle, die A sprengen könnten (Rasterspalten, Umhängen in einen Rahmen).
 
 ## Vorgehen und Messung
-Gebaut (Task 2): `BP_AshHUD` (Kind von `BP_HUD_Game`, `HUDWidgetClass = WBP_AshHUD`, Overrides `CreateHUD`/`InitPlayerContainers` mit Eltern-Aufruf), `WBP_AshHUD` (Kind von `UI_HUD`), `BP_AshGameMode.HUDClass = BP_AshHUD`. Probe in `AshBuild`: Inventar links oben (58, 128) 576 × 820, Figur am Mittelanker (768, 128 bei 1920) 690 × 820, Minikarte aus, `Restyle` für Inventar, Figur, Schnellleiste. Prüfung `Tools/check_hud_shell.py` in Play mit 2 Spielern (Listen Server), echte Tasten und echtes Ziehen über den SlateInspector des Unreal MCP; Bilder `docs/tests/bilder/interface/hud-leer.png`, `inventar-probe.png`.
+Gebaut (Task 2): `BP_AshHUD` (Kind von `BP_HUD_Game`, `HUDWidgetClass = WBP_AshHUD`, Overrides `CreateHUD`/`InitPlayerContainers` mit Eltern-Aufruf), `WBP_AshHUD` (Kind von `UI_HUD`), `BP_AshGameMode.HUDClass = BP_AshHUD`. Probe in `AshBuild`: Inventar links oben (58, 128) 576 × 820, Figur am Mittelanker (768, 128 bei 1920) 690 × 820, Minikarte aus, `Restyle` für Inventar, Figur, Schnellleiste. Prüfung `Tools/check_hud_shell.py` in Play mit 2 Spielern (Listen Server), echte Tasten und echtes Ziehen über den SlateInspector des Unreal MCP; die Zahlen unten stammen aus Lauf C (07.10., letzter 2-Spieler-Lauf; Funktionsprüfungen alle bestanden, Urteil FAILED nur wegen Python-Fehlern einer fremden Sitzung im Log, siehe Task-2-Bericht); Bilder `docs/tests/bilder/interface/hud-leer.png`, `inventar-probe.png`.
 
 | Messung | Ergebnis |
 |---|---|
 | HUD-Klassen | beide Spieler `BP_AshHUD` mit `WBP_AshHUD`, `AshBuild` 2× im Log |
 | Anordnung | Inventar (58, 128, 576 × 820), Figur (−192 am Mittelanker = 768, 128, 690 × 820), Minikarte Collapsed – bei Host und Mitspieler |
 | Schrift/Optik | 0 von 21 Textblöcken unter dem Inventar und 0 von 84 unter der Figur in ESRPG-Schrift (inkl. der 18 ESRPG-Fächer darin), keine Magenta-Texte; Schnellleiste: 0 ESRPG-Rahmen, 6 Ash-Kästen |
-| Sweep | neu erzeugter `UI_ItemToolTip` nach 0,185 s in Ash-Schrift (Takt 0,25 s); Zeitgeber steht nach dem Schließen (24 → 24 Läufe) |
+| Sweep | neu erzeugter `UI_ItemToolTip` nach 0,21 s in Ash-Schrift (Takt 0,25 s); Zeitgeber steht nach dem Schließen (25 → 25 Läufe) |
 | ESRPG-Logik | Stapel per ESRPG `SetItem` verschoben → Fach-Anzeige folgt; echtes Ziehen Fach 7 → 8 verschiebt (ESRPG Drag & Drop); Behälter-Fenster öffnet/schließt; Enter öffnet den Chat; Pos1 das Pausenmenü; Todesmenü entsteht |
 | Tasten bei offenem Inventar | Fokus auf `WBP_AshHUD`; Q: Fenster bleibt, kein Emote-Menü; J → Tagebuch, I → zurück, I → zu; Tab → zu; Esc → zu; ohne Fenster behandelt das HUD keine Taste |
 | Mitspieler | Client öffnet sein Inventar (Fokus, Umbau wirkt), sieht nur sein Test-Item (`Weapon_Club_001`), Host bleibt zu und sieht nur sein Holz |
@@ -56,7 +56,7 @@ Kein Fall verlangt eine Kopie: Anordnung, Ausblenden, Umfärben, Umhängen in Ra
 
 ## Entscheidung
 1. **Weg A für alle 20 Widgets.** Keine neue Kopie eines ESRPG-Widgets; Paket 13 baut Kind-Klassen, Laufzeit-Umbau und Ash-Rahmen. (Die schon bestehende Kopie `WBP_AshWorkbenchContainer` aus dem Herstellen-Paket bleibt, sie gehört nicht zu den 20 und wird über `RestyleUserWidget` gefärbt.)
-2. **Rahmen dürfen ESRPG-Fenster umhängen** (`RemoveFromParent` + `AddChild` in einen `NamedSlot` von `WBP_AshWindowFrame`, Task 4) – Variablen, Bindungen, Fach-Aktualisierung und Ziehen bleiben intakt. Dabei den ZOrder des alten Canvas-Slots übernehmen (über `UI_ItemDropBorder` liegen bleiben).
+2. **Rahmen dürfen ESRPG-Fenster umhängen** (`RemoveFromParent` + `AddChild` in einen `NamedSlot` von `WBP_AshWindowFrame`, Task 4) – Variablen, Bindungen, Fach-Aktualisierung und Ziehen bleiben intakt. Dabei den ZOrder des alten Canvas-Slots übernehmen (über `UI_ItemDropBorder` liegen bleiben). Grenze der Messung 6b: gemessen wurde ein zur Laufzeit erzeugter `NamedSlot` direkt im Canvas von `WBP_AshHUD`, nicht der Slot eines eigenen UserWidgets `WBP_AshWindowFrame` – Task 4 wiederholt die Prüfung mit dem echten Rahmen.
 3. **Fensterzustand nur über den Wächter** (`WatchWindows` 0,1 s → `SetWindow`), nicht über `OnVisibilityChanged`.
 4. **Tasten:** `WBP_AshHUD` ist zur Laufzeit fokussierbar; Esc und Tab schließen, Q/E Reiter (Task 4), I/K/J/M eigenes Fenster zu oder wechseln (`OpenWindowByKey`, wie ESRPG über `BPI_Player`), Pfeiltasten werden bei offenem Fenster geschluckt, alles andere geht an ESRPG.
 5. **Schritt 6a:** Spaltenzahlen über `SetSlotColumns` (ESRPG `SlotsPerRow`), kein eigenes Raster.

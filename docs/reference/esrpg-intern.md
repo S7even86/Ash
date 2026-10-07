@@ -97,7 +97,7 @@ Gehen 250, Laufen 450 (Standard), Sprinten 600, Ducken 150. „Trapped“ setzt 
 
 - **Balken:** `UI_CharacterState` (Instanz `CharacterStateBar` in `UI_HUD`), läuft über Tick: `UpdateHealth/Energy/Oxygen/Hunger/Thirst/Mana` holen die Werte über `BPI_Player.GetCharacterHunger_BPI(OwningPlayer)` usw. Aufbau: `SizeBox_0 > Border_0 > VerticalBox_0 > {BreathingBox, ManaBox, HealthBox, EnergyBox, HungerBox, ThirstBox}`; nur die Balken und Texte sind Variablen.
 - **Widget holen (eigener Rechner):** `GetController → GetHUD → Cast BP_HUD_Game → Variable HUD` (= `UI_HUD`). Keine Schnittstellen-Funktion dafür.
-- **`UI_HUD`:** Wurzel `CanvasPanel_0` (keine Variable, über `GetRootWidget`). Variablen-Behälter: `ActiveStatusEffectsBox` (oben links 15/60), `EventMessagesBox` (oben links 100/100, wird bei jeder neuen Meldung geleert), `PickedItemsBox` (unten rechts), `CharacterStateBar` (Anker Mitte, Position −897/332).
+- **`UI_HUD`:** Wurzel `CanvasPanel_0` (keine Variable; `GetRootWidget` ist in Blueprint nicht aufrufbar – Einstieg über eine Widget-Variable und `GetParent`, siehe Befunde Task 2 unten). Variablen-Behälter: `ActiveStatusEffectsBox` (oben links 15/60), `EventMessagesBox` (oben links 100/100, wird bei jeder neuen Meldung geleert), `PickedItemsBox` (unten rechts), `CharacterStateBar` (Anker Mitte, Position −897/332).
 - **Kurze Meldung an den Spieler:** `BP_PlayerManagerComponent.AddEventMessage(Client)(Text, TextColor)` → `UI_HUD.AddEventMessage`; erreichbar über die Variable `ManagerComponent` des Controllers. Alternativen: `BPI_Player.CreateFloatingTextAtLocation_BPI(Location, Text, TextColor, TextType)`, `AddChatMessage_BPI(Message)`.
 
 ### Befunde Interface Task 2 (07.10.2026, Spike HUD-Gerüst, Entscheidung 0008)

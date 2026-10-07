@@ -68,11 +68,11 @@ const PLACE = (slot, ax, ay, x, y, w, h) => `(Layout|CanvasSlot|SetAnchors :self
   (Layout|CanvasSlot|SetPosition :self ${slot} :InPosition ${V2(x, y)})
   (Layout|CanvasSlot|SetSize :self ${slot} :InSize ${V2(w, h)})`;
 const OWNER = "(Widget|GetOwningPlayer)";
-// dynamisch erzeugte ESRPG-Widgets, die der Sweep bei offenem Fenster umfärbt (UI_DraggedItem hat keine Widget-Variable und bleibt
-// darum in ESRPG-Optik, siehe 0008)
+// dynamisch erzeugte ESRPG-Widgets, die der Sweep bei offenem Fenster umfärbt (UI_DraggedItem fehlt: es hat keine Widget-Variable,
+// EntryOf kann es nicht öffnen – es bleibt in ESRPG-Optik, siehe 0008)
 const UIDIR = "/Game/EasySurvivalRPG/Blueprints/UserInterface";
 const SWEEP = ["Elements/UI_ItemToolTip", "Elements/UI_DescriptionToolTip", "Elements/UI_ToolTip", "Elements/UI_SkillToolTip",
-  "Elements/UI_AbilityItemToolTip", "Elements/UI_StatusEffectToolTip", "Elements/UI_DraggedItem", "Menus/UI_MessageBox"];
+  "Elements/UI_AbilityItemToolTip", "Elements/UI_StatusEffectToolTip", "Menus/UI_MessageBox"];
 const ST_ID = "/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI";
 
 // ---------- 1) WBP_AshHUD ----------
@@ -91,8 +91,8 @@ await writeFn(WBP, "AshStyleWindows", `(fn AshStyleWindows ()
   (CallFunction|Restyle :Root ${UIHUD("InventoryContainer")} :Scope "${SCOPE.Window}")
   (CallFunction|Restyle :Root ${UIHUD("CharacterInformation")} :Scope "${SCOPE.Window}"))`);
 await writeFn(WBP, "AshBuild", `(fn AshBuild ()
-  ; Umbau der geerbten ESRPG-Bauteile nach CreateHUD (BP_AshHUD). Task 3 ersetzt die Abschnitte 1–2 durch die Anordnung der
-  ; Vorgabe; 3–4 bleiben.
+  ; Umbau der geerbten ESRPG-Bauteile nach CreateHUD (BP_AshHUD). Abschnitt 1 (Fenster-Anordnung) ersetzt Task 4, Abschnitt 2
+  ; (HUD-Teile ausblenden/anordnen) Task 3; 3–4 bleiben.
   (Development|PrintString :InString "Ash: HUD-Gerüst" :bPrintToScreen false :bPrintToLog true)
   ; 1) Anordnung – Probe-Werte des Spikes (Task 4 ersetzt sie): Inventar links oben, Figur am Mittelanker
   (bind inv (Slot|SlotasCanvasSlot :Widget ${UIHUD("InventoryContainer")}))
@@ -191,11 +191,12 @@ await writeFn(WBP, "NextTab", `(fn NextTab (Dir)
 await writeFn(WBP, "HandleKey", `(fn HandleKey (Key)
   ; Tasten bei offenem Fenster (S7even 07.10., Tabelle KeyActions): Esc und Tab schließen (Tab wie ESRPG ToggleHUD), Q/E Reiter
   ; (nie Emote-Menü), I/K/J/M eigenes Fenster zu oder wechseln, Pfeiltasten geschluckt (sonst Slate-Navigation, das HUD verlöre den
-  ; Fokus); alles andere geht weiter an ESRPG. Ohne offenes Fenster bleibt jede Taste beim Spiel.
+  ; Fokus); alles andere geht weiter an ESRPG. Ohne offenes Fenster und bei offenem Chat (Texteingabe) bleibt jede Taste beim
+  ; Spiel bzw. beim Chat.
   ; Aktionsnummern (setup_hud_shell.py KEY_ACTIONS): 0 schließen, 1 Reiter zurück, 2 Reiter vor, 3–6 Inventar/Fertigkeiten/
   ; Tagebuch/Karte, 7 schlucken
   (bind (action found) (Utilities|Map|Find (Variables|Default|GetKeyActions) Key))
-  (if (or ${IS(OPEN, WLIT("None"))} (not found))
+  (if (or (or ${IS(OPEN, WLIT("None"))} (not found)) (Variables|State|GetChatIsOpen))
     (return false)
     (else
       (switch int action

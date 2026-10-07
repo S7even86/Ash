@@ -8,9 +8,11 @@
 #      0 Textblöcke mit ESRPG-Schrift unter Inventar und Figur (auch in den ESRPG-Fächern darin), keine Magenta-Texte,
 #      Schnellleiste ohne ESRPG-Rahmentexturen.
 #   3) Sweep: ein neu erzeugter UI_ItemToolTip ist nach 0,3 s in Ash-Schrift; der Sweep-Zeitgeber läuft nur bei offenem Fenster.
-#   4) Tasten (echte Slate-Tasten über SlateInspector): bei offenem Inventar hat WBP_AshHUD den Tastaturfokus; Q lässt das Fenster
-#      offen und öffnet kein Emote-Menü; J wechselt ins Tagebuch, I zurück, I schließt; Tab schließt; Esc schließt. Ohne Fenster
-#      behandelt HandleKey keine Taste. Danach: Enter öffnet den Chat, Pos1 das Pausenmenü (ESRPG unverändert).
+#   4) Tasten (echte Slate-Tasten über SlateInspector): ohne Fenster öffnet Tab das Inventar (ESRPG ToggleHUD) und Q das
+#      Emote-Menü (ESRPG, gezählt über OnVisibilityChanged des Emote-Menüs, das ESRPG per SetVisibility zeigt); HandleKey behandelt
+#      ohne Fenster keine Taste. Bei offenem Inventar hat WBP_AshHUD den Tastaturfokus; HandleKey(Q/E) behandelt beide (Reiter);
+#      echtes Q und E lassen das Fenster offen und lösen kein Emote-Menü aus; J wechselt ins Tagebuch, I zurück, I schließt;
+#      Tab schließt; Esc schließt. Danach: Enter öffnet den Chat, Pos1 das Pausenmenü (ESRPG unverändert).
 #   5) Mitspieler: der Client öffnet sein Inventar (Fokus, Umbau wirkt), sieht sein Test-Item (nur er hat es), der Host bleibt zu.
 #   6) ESRPG unverändert: Stapel per ESRPG SetItem verschoben -> Fach-Anzeige folgt; echtes Ziehen (Slate-Drag) verschiebt;
 #      Behälter-Fenster öffnet/schließt (Beute); Todesmenü entsteht.
@@ -42,7 +44,8 @@ CVARS = {"r.Lumen.DiffuseIndirect.Allow": "0", "r.Lumen.Reflections.Allow": "0"}
 restore = [(n, unreal.SystemLibrary.get_console_variable_string_value(n)) for n in CVARS]
 log_start = sum(1 for _ in open(LOG, encoding="utf-8", errors="replace"))
 slate = unreal.get_default_object(unreal.SlateInspectorToolset)
-st = {"step": 0, "started": False, "done": False, "errs": [], "m": {}, "vis": 0}
+st = {"step": 0, "started": False, "done": False, "errs": [], "m": {}, "vis": 0, "emote": 0, "wait": 0.0}
+START_TIMEOUT = 90.0   # s Echtzeit bis Play laufen muss, sonst Urteil FAILED (Lumen und Callback werden trotzdem zurückgesetzt)
 
 
 def err(text):
@@ -248,12 +251,7 @@ def s_shell():
     if built < len(worlds()):
         err(f"„Ash: HUD-Gerüst“ {built}× im Log, erwartet {len(worlds())}")
     # ohne offenes Fenster behandelt das HUD keine Taste (Q/E Emote/Interact, Tab ToggleHUD, I/J/M bleiben bei ESRPG)
-    handled = []
-    for name in ("Q", "E", "Tab", "I", "J", "K", "M", "Escape", "Left"):
-        k = unreal.Key()
-        k.import_text(name)
-        if wid(0).call_method("HandleKey", (k,)):
-            handled.append(name)
+    handled = [n for n in ("Q", "E", "Tab", "I", "J", "K", "M", "Escape", "Left") if wid(0).call_method("HandleKey", (key(n),))]
     note("HandleKey ohne Fenster behandelt", handled)
     if handled:
         err(f"ohne Fenster behandelt HandleKey {handled}")
@@ -264,6 +262,42 @@ def s_shell():
     if mates:
         part(mates[0].get_controlled_pawn(), "AshWater").call_method("DebugGiveItem", ("Weapon_Club_001", 1))
     inv(0).on_visibility_changed.add_callable(lambda v: st.__setitem__("vis", st["vis"] + 1))
+    # ESRPG zeigt das Emote-Menü per SetVisibility -> OnVisibilityChanged zählt Öffnen/Schließen (Q drückt und löst im selben Bild)
+    wid(0).get_editor_property("EmoteMenu").on_visibility_changed.add_callable(lambda v: st.__setitem__("emote", st["emote"] + 1))
+
+
+def key(name):
+    k = unreal.Key()
+    k.import_text(name)
+    return k
+
+
+def focus_host_game():
+    """Tastaturfokus auf die Spielansicht des Hosts (wie nach dem Schließen eines Fensters)"""
+    unreal.WidgetLibrary.set_input_mode_game_only(pc(0))
+
+
+def emote_mark():
+    st["emote_before"] = st["emote"]
+
+
+def emote_check(label, want_event):
+    def f():
+        n = st["emote"] - st["emote_before"]
+        note(f"Emote-Menü-Ereignisse {label}", n)
+        if (n > 0) != want_event:
+            err(f"{label}: {n} Emote-Menü-Ereignisse, erwartet {'mindestens 1' if want_event else '0'}")
+        if wid(0).get_editor_property("EmoteMenuIsOpen"):
+            wid(0).call_method("HideEmoteMenu")
+    return f
+
+
+def s_keys_in_window():
+    """bei offenem Fenster behandelt das HUD Q und E selbst (Reiter, NextTab) – sie erreichen ESRPG nicht"""
+    got = {n: wid(0).call_method("HandleKey", (key(n),)) for n in ("Q", "E")}
+    note("HandleKey bei offenem Fenster", got)
+    if not all(got.values()):
+        err(f"HandleKey bei offenem Fenster: {got}")
 
 
 def s_client_check():
@@ -451,53 +485,73 @@ def s_reparent_closed():
 MATE = "Mitspieler"
 STEPS = [
     (12.0, s_shell),
-    (13.0, open_window(1, "Inventar"), MATE),
-    (14.5, s_client_check, MATE),
-    (15.5, expect(1, "Mitspieler zu", open=NONE, inv=False), MATE),
-    (15.6, open_window(0, "Inventar")),
-    (16.8, s_host_open_check),
-    (17.4, s_tooltip_check),
-    (17.5, esrpg_move("Component_Wood", 7)),
-    (18.0, esrpg_move_check("Component_Wood", "ESRPG SetItem")),
-    (18.2, drag(7, 8, "Ziehen vor dem Umhängen")),
-    (19.0, drag_check(7, 8, "Component_Wood", "Ziehen vor dem Umhängen")),
-    (19.2, press("Q")),
-    (19.8, expect(0, "nach Q", open=INVENTAR, inv=True, emote=False, focus=True)),
-    (19.9, press("J")),
-    (21.0, expect(0, "nach J", open=TAGEBUCH, inv=False, journal=True)),
-    (21.1, press("I")),
-    (22.2, expect(0, "nach I", open=INVENTAR, inv=True, journal=False)),
-    (22.3, press("I")),
-    (23.4, expect(0, "nach I (eigenes)", open=NONE, inv=False)),
-    (23.5, s_sweep_stopped),
-    (24.3, s_sweep_stopped_check),
-    (24.4, open_window(0, "Inventar")),
-    (25.6, press("Tab")),
-    (26.5, expect(0, "nach Tab", open=NONE, inv=False)),
-    (26.6, open_window(0, "Inventar")),
-    (27.8, press("Escape", need_focus=True)),
-    (28.7, expect(0, "nach Esc", open=NONE, inv=False)),
-    (28.9, s_columns),
-    (29.0, open_window(0, "Inventar")),
-    (30.2, drag(8, 9, "Ziehen vor dem Umhängen (Gegenprobe)")),
-    (31.0, drag_check(8, 9, "Component_Wood", "Ziehen vor dem Umhängen (Gegenprobe)")),
-    (31.2, s_reparent),
-    (31.6, s_reparent_check),
-    (31.8, esrpg_move("Component_Wood", 11)),
-    (32.5, esrpg_move_check("Component_Wood", "Messung 6b ESRPG SetItem")),
-    (32.7, drag(11, 12, "Messung 6b Ziehen")),
-    (33.5, drag_check(11, 12, "Component_Wood", "Messung 6b Ziehen")),
-    (33.6, open_window(0, "Zu")),
-    (34.7, s_reparent_closed),
-    (35.0, press("Enter")),
-    (35.8, s_chat_check),
-    (36.1, press("Home")),
-    (36.8, s_pause_check),
-    (37.1, s_loot_open),
-    (38.1, s_loot_check),
-    (39.3, expect(0, "Behälter zu", open=NONE)),
-    (39.4, s_death),
-    (39.6, None),
+    # ohne Fenster: echte Tasten gehen an ESRPG (Tab -> Inventar, Q -> Emote-Menü)
+    (12.2, focus_host_game),
+    (12.3, press("Tab")),
+    (13.4, expect(0, "Tab ohne Fenster", open=INVENTAR, inv=True)),
+    (13.5, open_window(0, "Zu")),
+    (14.6, expect(0, "wieder zu", open=NONE, inv=False)),
+    (14.7, focus_host_game),
+    (14.8, emote_mark),
+    (14.9, press("Q")),
+    (15.6, emote_check("Q ohne Fenster", True)),
+    # Mitspieler
+    (17.0, open_window(1, "Inventar"), MATE),
+    (18.5, s_client_check, MATE),
+    (19.5, expect(1, "Mitspieler zu", open=NONE, inv=False), MATE),
+    # Host: Fenster, Sweep, ESRPG-Logik
+    (19.6, open_window(0, "Inventar")),
+    (20.8, s_host_open_check),
+    (21.4, s_tooltip_check),
+    (21.5, esrpg_move("Component_Wood", 7)),
+    (22.0, esrpg_move_check("Component_Wood", "ESRPG SetItem")),
+    (22.2, drag(7, 8, "Ziehen vor dem Umhängen")),
+    (23.0, drag_check(7, 8, "Component_Wood", "Ziehen vor dem Umhängen")),
+    # Tasten bei offenem Fenster
+    (23.1, s_keys_in_window),
+    (23.2, emote_mark),
+    (23.3, press("Q")),
+    (23.9, expect(0, "nach Q", open=INVENTAR, inv=True, focus=True)),
+    (24.0, press("E")),
+    (24.6, expect(0, "nach E", open=INVENTAR, inv=True, focus=True)),
+    (24.7, emote_check("Q/E bei offenem Fenster", False)),
+    (24.8, press("J")),
+    (25.9, expect(0, "nach J", open=TAGEBUCH, inv=False, journal=True)),
+    (26.0, press("I")),
+    (27.1, expect(0, "nach I", open=INVENTAR, inv=True, journal=False)),
+    (27.2, press("I")),
+    (28.3, expect(0, "nach I (eigenes)", open=NONE, inv=False)),
+    (28.4, s_sweep_stopped),
+    (29.2, s_sweep_stopped_check),
+    (29.3, open_window(0, "Inventar")),
+    (30.5, press("Tab")),
+    (31.4, expect(0, "nach Tab", open=NONE, inv=False)),
+    (31.5, open_window(0, "Inventar")),
+    (32.7, press("Escape", need_focus=True)),
+    (33.6, expect(0, "nach Esc", open=NONE, inv=False)),
+    # Schritt 6
+    (33.8, s_columns),
+    (33.9, open_window(0, "Inventar")),
+    (35.1, drag(8, 9, "Ziehen vor dem Umhängen (Gegenprobe)")),
+    (35.9, drag_check(8, 9, "Component_Wood", "Ziehen vor dem Umhängen (Gegenprobe)")),
+    (36.1, s_reparent),
+    (36.5, s_reparent_check),
+    (36.7, esrpg_move("Component_Wood", 11)),
+    (37.4, esrpg_move_check("Component_Wood", "Messung 6b ESRPG SetItem")),
+    (37.6, drag(11, 12, "Messung 6b Ziehen")),
+    (38.4, drag_check(11, 12, "Component_Wood", "Messung 6b Ziehen")),
+    (38.5, open_window(0, "Zu")),
+    (39.6, s_reparent_closed),
+    # ESRPG-Menüs (zuletzt: danach ging in der Prüfung kein Slate-Ziehen mehr, Befund 07.10.)
+    (39.9, press("Enter")),
+    (40.7, s_chat_check),
+    (41.0, press("Home")),
+    (41.7, s_pause_check),
+    (42.0, s_loot_open),
+    (43.0, s_loot_check),
+    (44.2, expect(0, "Behälter zu", open=NONE)),
+    (44.3, s_death),
+    (44.5, None),
 ]
 
 
@@ -530,7 +584,14 @@ def tick(dt):
         running = les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False)
         if running:
             st["started"] = True
-        elif st["started"]:
+        elif not st["started"]:
+            st["wait"] += dt
+            if st["wait"] > START_TIMEOUT:
+                unreal.unregister_slate_post_tick_callback(handle)
+                err(f"Play startet nicht ({START_TIMEOUT:.0f} s gewartet)")
+                finish()
+            return
+        else:
             unreal.unregister_slate_post_tick_callback(handle)
             if st["step"] < len(STEPS):
                 err(f"Play endete vorzeitig bei Schritt {st['step']}")

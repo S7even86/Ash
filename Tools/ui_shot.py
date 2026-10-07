@@ -109,9 +109,10 @@ cfg.call_method("SetSectionProperties", ("Editor", "LevelEditor", "PlayIn", json
 for n, v in cvars.items():
     unreal.SystemLibrary.execute_console_command(None, n + " " + v)
 """
-    mcp = Mcp()
+    mcp = None
     try:
         # 2) Play im eigenen Fenster; StartPIE kehrt nach BeginPlay + Aufwärmzeit zurück
+        mcp = Mcp()
         mcp.call("EditorToolset.EditorAppToolset", "StartPIE", {"options": {"playMode": "PlayMode_InEditorFloating", "warmupSeconds": 8}})
         world = "unreal.EditorLevelLibrary.get_pie_worlds(False)[0]"
         if a.open:
@@ -130,8 +131,10 @@ unreal.SystemLibrary.execute_console_command({world}, "shot showui filename={sho
             time.sleep(0.5)
         time.sleep(1.0)
     finally:
+        # Einstellungen und Lumen auf jedem Weg zurück (auch wenn der MCP-Server nicht antwortet oder StartPIE scheitert)
         try:
-            mcp.call("EditorToolset.EditorAppToolset", "StopPIE", {})
+            if mcp is not None:
+                mcp.call("EditorToolset.EditorAppToolset", "StopPIE", {})
         except Exception as e:
             print(f"{TAG} StopPIE: {e}")
         time.sleep(3)
@@ -164,4 +167,8 @@ unreal.SystemLibrary.execute_console_command({world}, "shot showui filename={sho
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as e:   # jede Ausnahme endet mit einer Urteilszeile
+        print(f"{TAG} FAILED: {e}")
+        sys.exit(1)
