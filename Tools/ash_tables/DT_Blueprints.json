@@ -15524,7 +15524,7 @@
 		"Name": "Ash_Recipe_Bedroll",
 		"ID": "Ash_Recipe_Bedroll",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Bedroll.Desc\", \"Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bedroll.T_AshIcon_Ash_Bedroll'",
 		"ResultItems": [
 			{
 				"ItemHandle":
