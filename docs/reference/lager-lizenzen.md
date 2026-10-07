@@ -183,7 +183,7 @@ Quelle laut S7even: Sketchfab und CGTrader. 7-Zip und Blender 5.2 am 07.10. per 
 | `arm_guard` | Arm Guard / Multipainkiller Studio | ✅ CC-BY 4.0 | ja | statisch, verziert |
 | `arm_piece_armor` | Arm Piece Armor / eissg | ✅ CC-BY 4.0 | ja | statisch |
 | `bed_low` | Bed Low / filthycent | ✅ CC-BY 4.0 | ja | kam 79 m groß an |
-| `blacksmith_free` | BlackSmith Free / Red_Ilya | ✅ CC-BY 4.0 | ja | Kleidung statisch |
+| `blacksmith_free` | BlackSmith Free / Red_Ilya (Link von S7even bestätigt) | ✅ CC-BY 4.0 | ja | Kleidung statisch; FBX ohne Material → MI_BlackSmith |
 | `bow_and_arrows` | Bow and arrows / alixor22 oder Severi (beide CC-BY, Ordnername gleich) | ✅ CC-BY 4.0 | ja | Autor per Bild klären |
 | `cool_bow` | Cool Bow / Incg5764 | ✅ CC-BY 4.0 | ja | |
 | `flask` | Flask / Normal Map Enjoyer | ✅ CC-BY 4.0 | ja | 15 Teile |
@@ -205,7 +205,7 @@ Quelle laut S7even: Sketchfab und CGTrader. 7-Zip und Blender 5.2 am 07.10. per 
 | `bow_arrow` | Bow& Arrow / Froggreen (Sketchfab) | ✅ CC-BY 4.0 | ja (nachgeholt, 7-Zip) | |
 | `hooded_cloak` | Medieval Hooded Cloak (CGTrader; Bezahlversion 9,99 $ gefunden) | ❓ Royalty Free, falls gekauft/gratis geladen – S7even bestätigt | ja | |
 | `medieval_clothes` | „Medieval Clothes free 3D model“ (CGTrader) | ❓ vermutlich Royalty Free (Gratismodell; prüfen, dass nicht „Editorial“) | ja | |
-| `wolf` | „black red eyes wolf 3d model rigged“ (.blend, CGTrader) | ❓ Royalty Free prüfen; ⚠ Augen-Bild von DeviantArt (fremdes Bild) | ja (Blender → FBX) | Fell-Textur fehlt in der Datei (grau); Ash hat schon einen Wolf |
+| `wolf` | black red eyes wolf (CGTrader-Gratismodell, simonoobtopro, Item 183540) | ✅ Royalty Free (no AI) – Link von S7even 07.10.; ⚠ Augen-Bild stammt von DeviantArt | ja (Blender → FBX) | Fell-Textur fehlt in der Datei (grau); Ash hat schon einen Wolf |
 | – | „Baked Textures“ (Bogen/Pfeil/Feder) | ❓ CGTrader, kein Mesh dabei | nein | nur Bilder |
 | – | Historic Medieval Weapon Bow Wood 01 (Quixel) | ✅ gekauft 06.10. | schon in Ash | doppelt |
 | – | Sleepingbag.zip | eigenes Modell S7even | schon in Ash | doppelt |

@@ -3,7 +3,7 @@
 # (/Game/Sketchfab/<Name>/Textures), hängt jede Legacy-Instanz auf /InterchangeAssets/Materials/PBRSurfaceMaterial_MR um
 # (wie Tools/setup_bedroll_mesh.py) und verbindet Grundfarbe/Normal/Rauheit/Metall über den Namen (Materialname im
 # Texturnamen, sonst der einzige Textursatz im Ordner). Normal-/Rauheit-/Metall-Texturen ohne sRGB.
-# Aufruf (Lager geschlossen): UnrealEditor-Cmd.exe <AshLager.uproject> -run=pythonscript
+# Aufruf am besten im OFFENEN Lager (ue_remote.py --project AshLager), sonst Texturen danach dort neu bauen; headless: UnrealEditor-Cmd.exe <AshLager.uproject> -run=pythonscript
 #   -script="G:/Game/Tools/lager_fix_materials.py 2026-10-07" -unattended -nullrhi
 import os
 import re
@@ -38,13 +38,17 @@ for name in sorted(os.listdir(SRC)):
         tasks.append(t)
     tools.import_asset_tasks(tasks)
     texs = {a.get_name(): a for a in (unreal.load_asset(p) for p in eal.list_assets(dest, True, False)) if a.get_class().get_name() == "Texture2D"}
-    for t in texs.values():
+    for t in texs.values():   # lod_bias hin und zurück: Importe aus -nullrhi-Läufen haben keine gebauten Texturdaten (07.10.: Grundfarben blieben Schachbrett) – nur im offenen Lager-Editor wirksam
+        lb = t.get_editor_property("lod_bias")
+        t.set_editor_property("lod_bias", lb + 1)
+        t.set_editor_property("lod_bias", lb)
         n = t.get_name().lower()
         if re.search(SLOTS["NormalMap"], n):
             t.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
             t.set_editor_property("srgb", False)
         elif re.search(SLOTS["RoughnessMap"] + "|" + SLOTS["MetallicMap"] + "|ao|opac", n):
             t.set_editor_property("srgb", False)
+            t.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
         eal.save_loaded_asset(t)
     stems = sorted({re.sub(r"_?(basecolor|albedo|diffuse|color|normal_map|normalgl|normaldx|normal|roughness|metallic|metalness|ao|opacity|opac|rm|bcolor|norm|rough|metal|height|metallicsmoothness|albedotransparency|mixed_ao|[dnrm])$", "", k, flags=re.I) for k in texs})
     for a in assets:
@@ -68,6 +72,7 @@ for name in sorted(os.listdir(SRC)):
                 hit = sorted(hit, key=lambda k: "dx" in k.lower())   # GL vor DX
             if hit:
                 mel.set_material_instance_texture_parameter_value(a, slot, texs[hit[0]])
+                mel.set_material_instance_scalar_parameter_value(a, slot + "Weight", 1.0)   # ohne Gewicht bleibt die Textur aus (grau/schwarz)
                 hooked.append(f"{slot}={hit[0]}")
         mel.update_material_instance(a)
         eal.save_loaded_asset(a, only_if_is_dirty=False)
