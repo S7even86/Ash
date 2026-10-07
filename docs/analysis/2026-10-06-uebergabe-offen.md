@@ -213,7 +213,7 @@ Was der Chat „Offen“ (oder der genannte Chat) ohne S7even erledigen kann. Vo
 
 ## 8. Übergabe vom Chat „Assets“ (Asset-Leiter Stufe 1), 07.10. 00:05
 
-S7even hat den Chat „Assets“ geschlossen („wir sind hier fertig“). Alles Weitere zur Asset-Leiter übernimmt „Offen“.
+S7even hat den Chat „Assets“ geschlossen („wir sind hier fertig“). **Die Umsetzung der Modell-Tausche (Aufgaben 1–6 unten) übernimmt der Chat „Asset-Wechsel“ (Entscheidung S7even 07.10.);** „Offen“ behält nur die Koordination (Push, Handtests, Punkte 7 und 8).
 
 **Stand (fertig, nicht noch einmal machen):**
 - Bild-Sichtung aller 450 Fab-Pakete und Cosmos: `docs/reference/asset-galerie-basics.md`, Bögen in `docs/reference/galerie-basics/`. Fab-Bibliothek 704 Einträge (`docs/fab-library/fab_library.json`, `neu_2026-10-06.md`).
@@ -223,7 +223,7 @@ S7even hat den Chat „Assets“ geschlossen („wir sind hier fertig“). Alles
 - Gemessen (für die Umsetzung): `Ash/Saved/probe_rungs.json` (Maße, Pivot, Material, Physik-Material aller gewählten und heutigen Modelle), `Ash/Saved/probe_classes.json` (Bauteile der ESRPG-Klassen: Kollisionen, Stützpunkte, Partikel, Skelett-Teile). Skripte im Scratchpad des Assets-Chats, Werte stehen in §16.
 - Lager: S7even hat den Lager-Editor um 23:25 gespeichert und geschlossen; die Survival-Kit-Bow-Assets liegen unter `/Game/Fab/Survival_Kit_-_Bow` (noch nicht nach `Vendor/` sortiert, Lizenz CC-BY steht im Ledger). Pakete lassen sich bei geschlossenem Lager ohne Fenster sortieren: `UnrealEditor-Cmd.exe G:/AshLager/AshLager/AshLager.uproject -run=pythonscript -script="G:/Game/Tools/lager_sort_pack.py <Pack>" -unattended -nosplash -nullrhi`, dann robocopy nach `Ash/Content/Vendor/<Pack>` (ohne Map/Maps und Rohdateien), dann `check_vendor_migration.py <Pack>` im Ash-Editor (verweigert während Play).
 
-**Aufgaben für Claude („Offen“), Reihenfolge wie §16:**
+**Aufgaben für Claude (Chat „Asset-Wechsel“), Reihenfolge wie §16:**
 1. **Block A, nur Tabellen:** Werkzeuge, Messer, Rohstoffe, Hand-Fackel. Vorgeschlagen: `Tools/ash_tables/ash_meshes.csv` + `apply_meshes.py` (Drop/Usable in `DT_Items` über das CSV-Verfahren wie `apply_items.py`, nie DataTableTools bei Tabellen mit Spalte `Name`); je Werkzeug eine `DT_UsableItems`-Zeile `Ash_U_<Item>` für Drehung (Beil, Hacke um 90°) und Griff-Versatz (Schaufel), Handle `Usable`. Qualitätskopien `_Gut`/`_Meister` mitziehen. Danach Handtest: Griff und Ausrichtung in der Hand, Baum fällen, Stein hauen, graben, Flamme der Fackel (Partikel sitzt im BP bei 0/0/0).
 2. **Block B, Bauobjekte:** Lagerfeuer (in `BP_AshCampfire` Partikel/Licht auf ≈ z 40/45, Baukollision 70×70×20), Truhe (`BP_AshChest`, Skelett-Deckel leer, Kollision 112×52×38), Werkbank (`BP_AshWorkbench`, Skelett-Werkzeuge aus, Kollision an die Bank, Artisan-Steinwerkzeuge als Deko drauf, Material dunkler), Flagge (`BP_AshFlag`, Kollision 50×50×280, Name „Flagge“ deutsch). Tabellenteil über `ash_building_meshes.csv` + `apply_building_meshes.py` (Muster `apply_campfire.py`). Scale-Werte 1,4 und 0,35 vorher auf der Kandidaten-Karte zeigen lassen.
 3. **Block C:** Tür (CorrectMeshTransform Scale ≈ 0,92/1/0,96, Angel am Rahmen, Drehachse im Play prüfen, `DoorLockSocket`), Wandfackel (`BP_AshWallTorch` mit Partikel am neuen Kopf), Material-Kopien für Bett, Fenster, Stehfackel (`SM_Ash*_001` in `Ash/Items/Meshes` mit MI aus MGE/Brushify-Holz und `PM_Wood`).
