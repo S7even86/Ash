@@ -171,3 +171,36 @@ eigenen Worten, kein Vertragstext:
 - **Nennung:** nur wenn Leartes es verlangt (dann wie angegeben).
 - **Für Ash:** passt (Einzelentwickler, kommerziell erlaubt). Beim Release darauf achten, dass Pakete normal (cooked/pak) ausgeliefert werden,
   nicht als lose Quelldateien. Recht: Türkei, Gerichtsstand Istanbul.
+
+## Sketchfab-Downloads 07.10.2026 (S7even, `Downloads/assets` → Lager `/Game/Sketchfab/<Name>`)
+
+Lizenz aus der .glb-Datei (asset.extras) bzw. über die Sketchfab-Suche nach dem Download-Ordnernamen. CC-BY = kommerziell erlaubt, Namensnennung im Abspann Pflicht. NC/ND = nicht für ein verkauftes Spiel. Import: `Tools/lager_import_files.py`, Materialien `Tools/lager_fix_materials.py`, Schau-Karte `Tools/lager_build_sichtung.py` → `/Game/Sketchfab/L_Sichtung_2026-10-07`.
+
+| Lager-Ordner | Modell / Autor | Lizenz | Im Lager | Anmerkung |
+|---|---|---|---|---|
+| `arm_guard` | Arm Guard / Multipainkiller Studio | ✅ CC-BY 4.0 | ja | statisch, verziert |
+| `arm_piece_armor` | Arm Piece Armor / eissg | ✅ CC-BY 4.0 | ja | statisch |
+| `bed_low` | Bed Low / filthycent | ✅ CC-BY 4.0 | ja | kam 79 m groß an |
+| `blacksmith_free` | BlackSmith Free / Red_Ilya | ✅ CC-BY 4.0 | ja | Kleidung statisch |
+| `bow_and_arrows` | Bow and arrows / alixor22 oder Severi (beide CC-BY, Ordnername gleich) | ✅ CC-BY 4.0 | ja | Autor per Bild klären |
+| `cool_bow` | Cool Bow / Incg5764 | ✅ CC-BY 4.0 | ja | |
+| `flask` | Flask / Normal Map Enjoyer | ✅ CC-BY 4.0 | ja | 15 Teile |
+| `gambeson` | Gambeson / Leon.Steiner | ✅ CC-BY 4.0 | ja | statisch, mit Puppe |
+| `leather_armor_mh` | 4 Piece Leather Armor – MetaHuman (rigged) / DevonLux | ✅ CC-BY 4.0 | ja | Skelett-Meshes (MetaHuman) |
+| `medieval_clothing_free` | Medieval clothing Free / Red_Ilya | ✅ CC-BY 4.0 | ja | statisch |
+| `medieval_water_bag` | Medieval water Bag / Sizu | ✅ CC-BY 4.0 | ja | Wasserschlauch |
+| `necromancer_staff` | Dark Necromancer – Corrupted Staff & Skulls / s8819296 | ✅ CC-BY 4.0 | ja | ⚠ KI-erzeugt (Tripo), 1,9 Mio. Flächen |
+| `old_bed` | Old Bed / donnichols oder asin10009 (beide CC-BY) | ✅ CC-BY 4.0 | ja | Autor per Bild klären |
+| `palisade` | Palisade / adam127 | ✅ CC-BY 4.0 | ja | 636 Dreiecke |
+| `primal_hunter` | Primal hunter / minghau | ✅ CC-BY 4.0 | ja | Steinzeit-Bogen, Speere, Pfeile |
+| `simple_helmet` | Simple Medieval Helmet / Marcin.Kwiatkowski | ✅ CC-BY 4.0 | ja | |
+| `winter_coat` | Winter Coat / KlyuckySnyuKi (Texturnamen passen) | ✅ CC-BY 4.0 | ja | Maßstab der Teile uneinheitlich |
+| – | Archers Simple Hood 1+2 / AQUILA miniatures | ❌ CC-BY-NC-SA | nein | nicht kommerziell |
+| – | Nile Crocodile Swimming / Monster | ❌ CC-BY-NC-ND | nein | nicht kommerziell |
+| – | Medieval Chain Mail Coifs V1.1 / Inkxo | ❌ CC-BY-NC-ND | nein | nicht kommerziell |
+| – | Women's #1 costume / alekseimoskvin1 | ❌ CC-BY-NC-ND | nein | nicht kommerziell |
+| – | Witcher Jacket / Blue Spirit; the bear school cloak / DEYMAR | ⚠ CC-BY, aber Nachbau von The-Witcher-Designs (CD Projekt) | nein | Marken-/Design-Risiko bei Verkauf; Umhang 2 Mio. Dreiecke |
+| – | Bow& Arrow / Froggreen | ✅ CC-BY 4.0 | nein | nur .rar, kein Entpacker |
+| – | Medieval Hooded Cloak, Medieval Clothes (blend/obj), wolf.blend, „Baked Textures“ | ❓ Quelle unbekannt | nein | .rar/.blend nicht lesbar, Herkunft offen |
+| – | Historic Medieval Weapon Bow Wood 01 (Quixel) | ✅ gekauft 06.10. | schon in Ash | doppelt |
+| – | Sleepingbag.zip | eigenes Modell S7even | schon in Ash | doppelt |
