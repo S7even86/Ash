@@ -6,7 +6,7 @@ bpy.ops.import_scene.fbx(filepath=D + "SM_AshSiegelkette_001.fbx")
 ob = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]
 def img(p, data=False):
     i = bpy.data.images.load(p); i.colorspace_settings.name = "Non-Color" if data else "sRGB"; return i
-def mat(m, base, rough, height=None, metal=None, normal=None):
+def mat(m, base, rough, height=None, metal=None, normal=None, emis=None):
     m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = img(base); nt.links.new(t.outputs[0], b.inputs["Base Color"])
     r = nt.nodes.new("ShaderNodeTexImage"); r.image = img(rough, True); nt.links.new(r.outputs[0], b.inputs["Roughness"])
@@ -16,10 +16,12 @@ def mat(m, base, rough, height=None, metal=None, normal=None):
         h = nt.nodes.new("ShaderNodeTexImage"); h.image = img(height, True)
         bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8; bp.inputs["Distance"].default_value = 0.002
         nt.links.new(h.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    if emis:
+        e = nt.nodes.new("ShaderNodeTexImage"); e.image = img(emis); nt.links.new(e.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.12
     if normal:
         n = nt.nodes.new("ShaderNodeTexImage"); n.image = img(normal, True)
         nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(n.outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"])
-mat(ob.material_slots[0].material, D + "T_Siegelkette_D.png", D + "T_Siegelkette_R.png", height=D + "T_Siegelkette_H.png", metal=D + "T_Siegelkette_M.png")
+mat(ob.material_slots[0].material, D + "T_Siegelkette_D.png", D + "T_Siegelkette_R.png", height=D + "T_Siegelkette_H.png", metal=D + "T_Siegelkette_M.png", emis=D + "T_Siegelkette_E.png")
 mat(ob.material_slots[1].material, D + "T_Siegelkette_Leder_D.png", T + "Rope_R.jpeg", normal=T + "Rope_N.jpg")
 sc = bpy.context.scene
 bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, -0.004))
