@@ -13,7 +13,9 @@ Zwei Arten des Aufrufs (Editor offen, kein Play; Lumen ist während jedes Laufs 
    WBP_AshHint „[E] …“ mit Taste im Kästchen (ESRPG-Tick-Arbeit im HudTick); Lock-on auf einen
    Kampfecke-Banditen -> dessen Leiste (WBP_AshWorldCharacterState) sichtbar, bei einem anderen nicht; Schlafhinweis
    „1 von 2“, dann Schlafblende -> SetCinematic an, 8 s später HUD wieder sichtbar in der eingestellten Dichte; keine
-   ESRPG-Schrift in den HUD-Teilen, kleinste Schrift ≥ 15; Log ohne neue Fehler aus HUD/UMG/Blueprint.
+   ESRPG-Schrift in den HUD-Teilen, kleinste Schrift ≥ 15; Log ohne neue Fehler aus HUD/UMG/Blueprint. Fix-Runde 1: echte Tasten
+   7/8/9/1 (Actions aus DefaultInput.ini, nach Editor-Neustart), SetCinematic(true) von außen bleibt stehen, Gegner-Leiste 115 × 9 mit
+   „Name · Stufe“, Bildrate je 30 s mit/ohne Ash-HUD ungedeckelt (t.MaxFPS 0, VSync aus, danach zurück).
    Die Tab-Taste ist seit dem 07.10. die Inventar-Taste (Tasten-Entscheidung S7even) – „Aus“ wird darum über
    AshPreviewDensity geprüft, nicht über Tab.
 2) Geometrie mit 1 Spieler in einem eigenen Fenster der Auflösung (von außen, Engine-Python):
@@ -23,6 +25,10 @@ Zwei Arten des Aufrufs (Editor offen, kein Play; Lumen ist während jedes Laufs 
    ESRPG-Schrift; --full zusätzlich Bildrate über je 30 s mit und ohne Ash-HUD (AshHud 0/1, Differenz ≤ 2) und die Dichte
    nach einem Neustart von Play (Schlank bleibt; danach zurück auf Voll).
 Die Prüfung speichert nichts außer dem Einstellungs-Slot (am Ende wieder Voll) und wechselt die Karte nicht.
+REGEL (Absturz 07.10., 22:09): auf Widgets von Widget-Komponenten (Welt-Widgets, z. B. StateWidget der Gegner) aus Python nie
+BFL_AshUI.ScreenRect, LocalToViewport, get_cached_geometry oder get_viewport_scale aufrufen – der Editor stürzte dabei in
+PythonScriptPlugin ab (Nullzeiger). Maße solcher Widgets misst das Widget selbst und legt sie in eine Variable (BarSize); Python liest
+nur die Variable. ScreenRect nur für Widgets im Spieler-Viewport (HUD).
 """
 import json
 import os
@@ -31,7 +37,8 @@ import sys
 
 TAG = "ASH-HUD"
 ARGS = "G:/Game/Ash/Saved/check_hud_args.json"
-LOG = "G:/Game/Ash/Saved/Logs/Ash.log"
+# aktives Log (Ash_2.log, wenn Ash.log beim Editor-Start von einem anderen Programm gehalten wurde)
+LOG = max(("G:/Game/Ash/Saved/Logs/Ash.log", "G:/Game/Ash/Saved/Logs/Ash_2.log"), key=lambda f: os.path.getmtime(f) if os.path.exists(f) else 0)
 
 try:
     import unreal
@@ -412,15 +419,17 @@ if unreal is not None:
             err(f"zweites F: Platz {s2}, erwartet {st['sel0']}")
 
     def s_hint_place():
-        """vor die nächste Kiste, Blick darauf: ESRPG setzt den Interaktionstext, WBP_AshHint zeigt ihn mit Taste im Kästchen"""
+        """vor die erste Kiste (immer dieselbe, nach Namen), 220 cm westlich, Blick nach Osten (+X) auf den Kistendeckel: ESRPG setzt den
+        Interaktionstext, WBP_AshHint zeigt ihn mit Taste im Kästchen. Die Blickrichtung kommt nicht aus der Kamera (die steht im selben
+        Bild noch am alten Platz – Fehlschlag 07.10.), sondern fest +X."""
         pawn = pc(0).get_controlled_pawn()
-        st["home"] = pawn.get_actor_location()
-        chests = [a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor) if a.get_name().startswith("BP_Container_Crate")]
-        c = min(chests, key=lambda a: a.get_distance_to(pawn))
-        t = c.get_actor_location()
+        st.setdefault("home", pawn.get_actor_location())
+        chests = sorted([a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor) if a.get_name().startswith("BP_Container_Crate")],
+                        key=lambda a: a.get_name())
+        t = chests[0].get_actor_location()
+        st["hint_chest"] = chests[0].get_name()
         pawn.set_actor_location(unreal.Vector(t.x - 220.0, t.y, t.z + 90.0), False, True)
-        look = unreal.MathLibrary.find_look_at_rotation(pc(0).player_camera_manager.get_camera_location(), t)
-        pc(0).set_control_rotation(unreal.Rotator(roll=0.0, pitch=-25.0, yaw=look.yaw))   # Blick auf den Kistendeckel (gemessen 07.10.)
+        pc(0).set_control_rotation(unreal.Rotator(roll=0.0, pitch=-25.0, yaw=0.0))
 
     def hint_state():
         h, target = wid(0).get_editor_property("WBP_AshHint"), wid(0).get_editor_property("TargetActor")
@@ -435,10 +444,11 @@ if unreal is not None:
 
     def s_hint_check():
         got = hint_state()
+        got["Kiste"] = st.get("hint_chest")
         note("Interaktions-Hinweis vor einer Kiste", got)
         if got["Kasten"] == "COLLAPSED" or got["Taste"] != "E" or not got["Text"]:
             err(f"Interaktions-Hinweis: {got}")
-        pc(0).get_controlled_pawn().set_actor_location(st["home"], False, True)
+        pc(0).get_controlled_pawn().set_actor_location(st.pop("home"), False, True)
 
     def kampfecke():
         bandits = [a for a in unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshKampfecke") if unreal.MathLibrary.class_is_child_of(a.get_class(), BANDIT_CLS)]
@@ -466,22 +476,50 @@ if unreal is not None:
         comp(pc(0).get_controlled_pawn(), LOCK_CLS).call_method("ToggleLockOn")
 
     def s_lock_check():
-        target, other = st["lock"]
         lock = comp(pc(0).get_controlled_pawn(), LOCK_CLS)
         locked = lock.get_editor_property("LockedTarget")
-        ta, ot = target.get_editor_property("StateWidget"), other.get_editor_property("StateWidget")
-        cls = ta.get_widget().get_class().get_name() if ta.get_widget() else None
-        note("Lock-on", {"Ziel": locked.get_name() if locked else None, "Leiste Ziel": ta.is_visible(), "Leiste anderer": ot.is_visible(), "Widget": cls})
-        if locked is None or locked not in (target, other):
-            err(f"Lock-on erfasst keinen der beiden Kampfecke-Banditen ({locked and locked.get_name()})")
+        # die Banditen der Kampfecke bewegen sich (KI): jeder von ihnen darf das Ziel sein; die übrigen dürfen keine Leiste zeigen
+        bandits = kampfecke()
+        if locked is None or locked not in bandits:
+            err(f"Lock-on erfasst keinen Kampfecke-Banditen ({locked and locked.get_name()})")
         else:
-            mine, rest = (ta, ot) if locked == target else (ot, ta)
+            mine = locked.get_editor_property("StateWidget")
+            rest = {b.get_name(): b.get_editor_property("StateWidget").is_visible() for b in bandits if b != locked}
             cls = mine.get_widget().get_class().get_name() if mine.get_widget() else None
-            if not mine.is_visible() or rest.is_visible() or cls != "WBP_AshWorldCharacterState_C":
-                err(f"Lock-on-Leiste: erfasster sichtbar {mine.is_visible()}, anderer sichtbar {rest.is_visible()}, Widget {cls}")
+            note("Lock-on Leisten", {"erfasst": locked.get_name(), "sichtbar": mine.is_visible(), "andere sichtbar": rest})
+            if not mine.is_visible() or any(rest.values()) or cls != "WBP_AshWorldCharacterState_C":
+                err(f"Lock-on-Leiste: erfasster sichtbar {mine.is_visible()}, andere {rest}, Widget {cls}")
+            if mine.get_widget():
+                # Größe misst das Widget selbst (BarSize, Widget-Einheiten); kein ScreenRect/LocalToViewport auf Welt-Widgets (Kopf)
+                size = mine.get_widget().get_editor_property("BarSize")
+                label = text_of(mine.get_widget().get_editor_property("CharacterNameLabel"))
+                note("Gegner-Leiste", {"Leiste (Widget-Einheiten)": (round(size.x, 1), round(size.y, 1)), "soll": (115, 9), "Name": label})
+                if abs(size.x - 115.0) > 1.0 or abs(size.y - 9.0) > 1.0:
+                    err(f"Gegner-Leiste {size.x:.1f}×{size.y:.1f}, soll 115×9")
+                if " · Stufe " not in label:
+                    err(f"Gegner-Name ohne Stufe: „{label}“")
             lock.call_method("ToggleLockOn")
         # zurück an den Startplatz (sonst greifen die Banditen die schlafende Figur an)
         pc(0).get_controlled_pawn().set_actor_location(st["home"], False, True)
+
+    def s_cine_external():
+        """SetCinematic von anderer Stelle (Vision, Tod) darf der Blenden-Abgleich nicht zurücksetzen"""
+        wid(0).call_method("SetCinematic", (True,))
+
+    def s_cine_external_check():
+        got = cinematic(0)
+        note("SetCinematic(true) von außen nach 0,6 s (Cinematic, Deckkraft)", got)
+        if not got[0] or got[1] > 0.01:
+            err(f"äußeres SetCinematic wurde zurückgesetzt: {got}")
+        wid(0).call_method("SetCinematic", (False,))
+
+    def key_check(label, want):
+        def f():
+            got = selected()
+            note(f"Taste {label}", {"Platz": got, "erwartet": want})
+            if got != want:
+                err(f"Taste {label}: Platz {got}, erwartet {want} (Actions Hotbar7–9 aus DefaultInput.ini wirken erst nach Editor-Neustart)")
+        return f
 
     def cinematic(i):
         w = wid(i)
@@ -526,7 +564,10 @@ if unreal is not None:
 
     def rect(w):
         """Pixel-Rechteck in der Ansicht (BFL_AshUI.ScreenRect: FGeometry ist aus Python nicht lesbar)"""
-        pos, size = BFL_UI.call_method("ScreenRect", (worlds()[0], w))
+        try:   # Welt-Kontext steht je nach Kompilierstand vor oder hinter dem Widget (beides gesehen 07.10.)
+            pos, size = BFL_UI.call_method("ScreenRect", (worlds()[0], w))
+        except Exception:
+            pos, size = BFL_UI.call_method("ScreenRect", (w, worlds()[0]))
         return (pos.x, pos.y, size.x, size.y)
 
     def leaves():
@@ -564,7 +605,11 @@ if unreal is not None:
         if abs(W - want[0]) > 4 or abs(H - want[1]) > 4:   # das schwebende Play-Fenster hat 0–2 px mehr Ansicht
             err(f"Ansicht {W:.0f}×{H:.0f}, erwartet {want}")
         tol = 4.0 * s
-        got = {k: rect(v) for k, v in leaves().items()}
+        parts = leaves()
+        missing = [k for k, v in parts.items() if not isinstance(v, unreal.Widget)]
+        for k in missing:
+            err(f"Element {k} fehlt ({parts[k]!r})")
+        got = {k: rect(v) for k, v in parts.items() if k not in missing}
         bad = []
         for name, (anc, al, pos, size) in GEO.items():
             if name not in got:
@@ -609,22 +654,56 @@ if unreal is not None:
             err(f"Überschneidung {h_}")
         check_fonts(0)
 
-    def s_fps_on():
-        st["fps_on"] = (st["frames"], unreal.GameplayStatics.get_real_time_seconds(worlds()[0]))
+    FPS_CVARS = ("t.MaxFPS", "r.VSync")
 
-    def s_fps_off():
-        f0, t0 = st["fps_on"]
-        st["fps_a"] = (st["frames"] - f0) / (unreal.GameplayStatics.get_real_time_seconds(worlds()[0]) - t0)
-        wid(0).call_method("AshHud", (False,))
-        st["fps_off"] = (st["frames"], unreal.GameplayStatics.get_real_time_seconds(worlds()[0]))
+    def fps_uncap():
+        """Bildraten-Fenster ohne Deckel (Review Task 3: 58,5/59,5 lagen am 60-fps-Deckel): t.MaxFPS 0, VSync aus"""
+        st["fps_cv"] = [(n, unreal.SystemLibrary.get_console_variable_string_value(n)) for n in FPS_CVARS]
+        for n in FPS_CVARS:
+            unreal.SystemLibrary.execute_console_command(None, f"{n} 0")
+        note("Bildrate ungedeckelt", {n: unreal.SystemLibrary.get_console_variable_string_value(n) for n in FPS_CVARS})
+
+    def fps_restore():
+        """Deckel zurück (auch im Fehlerpfad, aus finish), Rohzeile mit den Werten danach"""
+        if "fps_cv" not in st or st.get("fps_restored"):
+            return
+        st["fps_restored"] = True
+        for n, v in st["fps_cv"]:
+            unreal.SystemLibrary.execute_console_command(None, f"{n} {v}")
+        print(f"{TAG} Bildrate zurück: " + ", ".join(f"{n}={unreal.SystemLibrary.get_console_variable_string_value(n)} (vorher {v})" for n, v in st["fps_cv"]))
+
+    # Bildrate mit/ohne Ash-HUD je 30 s in der Folge A-B-A (15 s mit, 30 s ohne, 15 s mit): gleicht einen Drift aus (z. B. Himmel nach
+    # der Schlafblende; 2-Spieler-Lauf 07.10. mit A-B: 41,8 / 44,9). AshHud schaltet das HUD aller Welten (Host und Mitspieler).
+    def now_frames():
+        return st["frames"], unreal.GameplayStatics.get_real_time_seconds(worlds()[0])
+
+    def ash_hud_all(on):
+        for i in range(len(worlds())):
+            wid(i).call_method("AshHud", (on,))
+
+    def s_fps_on():
+        fps_uncap()
+        st["fps_marks"] = [now_frames()]
+
+    def fps_switch(on):
+        def f():
+            st["fps_marks"].append(now_frames())
+            ash_hud_all(on)
+        return f
 
     def s_fps_end():
-        f0, t0 = st["fps_off"]
-        b = (st["frames"] - f0) / (unreal.GameplayStatics.get_real_time_seconds(worlds()[0]) - t0)
-        wid(0).call_method("AshHud", (True,))
-        note("Bilder/s je 30 s", {"mit Ash-HUD": round(st["fps_a"], 1), "ohne Ash-HUD": round(b, 1), "Differenz": round(b - st["fps_a"], 1)})
-        if b - st["fps_a"] > 2.0:
-            err(f"Ash-HUD kostet {b - st['fps_a']:.1f} Bilder/s (> 2)")
+        st["fps_marks"].append(now_frames())
+        ash_hud_all(True)
+        fps_restore()
+        m = st["fps_marks"]
+        rate = lambda k: (m[k + 1][0] - m[k][0]) / (m[k + 1][1] - m[k][1])
+        frames_a = (m[1][0] - m[0][0]) + (m[3][0] - m[2][0])
+        time_a = (m[1][1] - m[0][1]) + (m[3][1] - m[2][1])
+        a_, b_ = frames_a / time_a, rate(1)
+        note("Bilder/s (Rohwerte, A-B-A)", {"mit Ash-HUD 1. Hälfte": round(rate(0), 2), "ohne Ash-HUD 30 s": round(b_, 2), "mit Ash-HUD 2. Hälfte": round(rate(2), 2),
+                                             "mit Ash-HUD gesamt 30 s": round(a_, 2), "Differenz": round(b_ - a_, 2)})
+        if b_ - a_ > 2.0:
+            err(f"Ash-HUD kostet {b_ - a_:.1f} Bilder/s (> 2)")
 
     def s_persist_set():
         wid(0).call_method("AshSetDensity", (1,))
@@ -664,15 +743,20 @@ if unreal is not None:
         (16.4, call(0, "AshTestPickup", "Component_Stone", 3)), (16.9, s_pickup_check),
         (17.0, call(0, "AshTestXP")), (17.8, s_xp_check),
         (18.0, focus_game), (18.1, s_light_mark), (18.2, press("F")), (19.0, s_light_1), (19.1, focus_game), (19.2, press("F")), (20.0, s_light_2),
-        (20.2, s_hint_place), (22.0, s_hint_try), (23.8, s_hint_check),
-        (24.0, s_lock_on), (24.6, s_lock_toggle), (25.4, s_lock_check),
-        (25.8, s_night), (26.8, sleep("host")), (27.8, s_sleep_hint), (28.0, sleep("mate"), MATE),
-        (29.8, s_fade_on), (37.8, s_fade_off),
-        (38.3, None),
+        (20.1, focus_game), (20.2, press("Seven")), (20.8, key_check("7", 6)), (20.9, focus_game), (21.0, press("Eight")), (21.6, key_check("8", 7)),
+        (21.7, focus_game), (21.8, press("Nine")), (22.4, key_check("9", 8)), (22.5, focus_game), (22.6, press("One")), (23.2, key_check("1", 0)),
+        (23.3, s_cine_external), (23.9, s_cine_external_check),
+        (24.0, s_hint_place), (25.8, s_hint_try), (27.6, s_hint_check),
+        (27.8, s_lock_on), (28.4, s_lock_toggle), (29.2, s_lock_check),
+        (29.6, s_night), (30.6, sleep("host")), (31.6, s_sleep_hint), (31.8, sleep("mate"), MATE),
+        (33.6, s_fade_on), (41.6, s_fade_off),
+        # Bildrate je 30 s mit und ohne Ash-HUD (Host), ungedeckelt (t.MaxFPS 0, VSync aus)
+        (44.0, s_fps_on), (59.0, fps_switch(False)), (89.0, fps_switch(True)), (104.0, s_fps_end),
+        (104.5, None),
     ]
     STEPS_GEO = [(1.0, s_geo_prepare), (2.0, s_geometry)]
     if cfg_args.get("full"):
-        STEPS_GEO += [(3.0, s_fps_on), (33.0, s_fps_off), (63.0, s_fps_end), (64.0, s_persist_set), (64.6, s_persist_mark)]
+        STEPS_GEO += [(3.0, s_fps_on), (18.0, fps_switch(False)), (48.0, fps_switch(True)), (63.0, s_fps_end), (64.0, s_persist_set), (64.6, s_persist_mark)]
     STEPS_GEO += [(65.0 if cfg_args.get("full") else 2.5, None)]
     STEPS_PERSIST = [(1.0, s_persist_check), (1.6, s_persist_reset), (2.0, None)]
     STEPS = {"main": STEPS_MAIN, "geo": STEPS_GEO, "persist": STEPS_PERSIST}[MODE]
@@ -690,6 +774,7 @@ if unreal is not None:
         if st["done"]:
             return
         st["done"] = True
+        fps_restore()
         if MODE == "main":
             for n, v in restore:
                 unreal.SystemLibrary.execute_console_command(None, f"{n} {v}")

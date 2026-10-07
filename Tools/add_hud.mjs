@@ -127,6 +127,7 @@ const PLACE = (slot, ax, ay, lx, ly, x, y, w, h) => `(Layout|CanvasSlot|SetAncho
   ${w === null ? `(Layout|CanvasSlot|SetAutoSize :self ${slot} :InbAutoSize true)` : `(Layout|CanvasSlot|SetSize :self ${slot} :InSize ${V2(w, h)})`}`;
 const BPI = (fn, pc) => `(Interfaces|BPIPlayer|CharacterAndAttributes|${fn}BPI(Message) :self ${pc})`;
 const SURV_C = `${SURV}_C`, FADE_C = `${FADE}_C`;
+const NL4 = String.fromCharCode(10) + "    ";
 
 // ---------- 0) Hilfsfunktionen in BFL_AshUI, von Hand (mehrdeutige DSL-Knoten: Image/Border, MID/Parameter-Sammlung) ----------
 if (step("helpers")) {
@@ -170,6 +171,21 @@ if (step("helpers")) {
       await call("connect_pins", { output_pin: pin(last, OUT, lastInfo.output_pins, ret[0]), input_pin: pin(result, IN, ri.input_pins, ret[1]) });
     }
     console.log(`${TAG} BFL_AshUI.${fn} verdrahtet`);
+  }
+  // GetCompassMarkers bekommt die markierten Actors (Tags, Review Task 3) vom Kompass: Eingang Tagged (Array<Actor>), falls er fehlt
+  {
+    const nodes = await call("find_nodes", { graph: { refPath: `${BFL}:GetCompassMarkers` }, title: "" });
+    const entry = nodes.find(n => /FunctionEntry/.test(n.refPath));
+    const have = (await call("get_node_infos", { nodes: [entry] }))[0].output_pins.map(p => p.name);
+    if (!have.includes("Tagged")) {
+      editorPy(`import unreal
+t = unreal.EdGraphPinType()
+t.import_text('(PinCategory="object",PinSubCategoryObject="/Script/Engine.Actor",ContainerType=Array)')
+g = unreal.BlueprintEditorLibrary.find_graph(unreal.load_asset("/Game/Ash/Core/BFL_AshUI"), "GetCompassMarkers")
+unreal.BlueprintGraphEditor.get_graph_editor(g).add_graph_input_parameter("Tagged", t)
+`, "tagged");
+      console.log(`${TAG} BFL_AshUI.GetCompassMarkers: Eingang Tagged`);
+    }
   }
   await compile(BFL);
   SAVE.add("/Game/Ash/Core/BFL_AshUI");
@@ -458,7 +474,15 @@ if (step("widgets")) {
   (bind x0 (- 269.0 (* (/ yaw 360.0) 2048.0)))
   (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget (Widget|Panel|GetChildAt :self ${CANVAS} :Index 0)) :InPosition ${V2("x0", "0.0")})
   (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget (Widget|Panel|GetChildAt :self ${CANVAS} :Index 1)) :InPosition ${V2(`(select (> x0 0.0) (- x0 2048.0) (+ x0 2048.0))`, "0.0")})
-  (bind markers (Class|BFLAshUI|GetCompassMarkers :Player (Widget|GetOwningPlayer)))
+  ; Marker-Quellen über Actor-Tags (selbstaktivierend, kein harter Verweis): AshFlag (Flagge, Paket 8), AshGrave (+ AshGraveOf:<Name>,
+  ; Grab 7e), AshQuestTarget (Paket 12); höchstens alle 5 s neu gesucht
+  (bind now (Utilities|Time|GetGameTimeinSeconds))
+  (if (or (== ${HV("TaggedAt")} 0.0) (>= (- now ${HV("TaggedAt")}) 5.0))
+    (Variables|Default|SetTaggedAt now)
+    (Utilities|Array|Clear ${HV("Tagged")})
+    ${["AshFlag", "AshGrave", "AshQuestTarget"].map((t, i) => `(bind found${i} (Actor|GetAllActorswithTag :Tag "${t}"))
+    (Utilities|Array|AppendArray :TargetArray ${HV("Tagged")} :SourceArray found${i})`).join(NL4)})
+  (bind markers (Class|BFLAshUI|GetCompassMarkers :Player (Widget|GetOwningPlayer) :Tagged ${HV("Tagged")}))
   (for i (range (Utilities|Array|Length markers))
     (CallFunction|PlaceMarker :Index i :Marker (Utilities|Array|Get(acopy) markers i)))
   (for i (range (Utilities|Array|Length markers) (Utilities|Array|Length ${HV("MarkerImages")}))
@@ -736,13 +760,17 @@ if (step("widgets")) {
   {
     const B = "WBP_AshWorldCharacterState";
     await writeEvents(BPP(B), `(event UserInterface|EventTick (MyGeometry InDeltaTime)
-  ; wie ESRPG (Tick: UpdateHealth), dazu einmal die Ash-Optik; sichtbar macht die Leiste AC_AshLockOn.UpdateBars (Lock-on
-  ; oder Treffer vor weniger als TargetBarSeconds, Paket 7a)
+  ; wie ESRPG (Tick: UpdateHealth), dazu einmal die Ash-Optik und „Name · Stufe“ (neu nach jedem ESRPG UpdateCharacterName);
+  ; sichtbar macht die Leiste AC_AshLockOn.UpdateBars (Lock-on oder Treffer vor weniger als TargetBarSeconds, Paket 7a)
   (CallFunction|UpdateHealth)
+  ; gemessene Größe der Leiste in Widget-Einheiten (für Tools/check_hud.py: Python misst Welt-Widgets nicht selbst, Absturz 07.10.)
+  (Variables|Default|SetBarSize (UserInterface|Geometry|GetLocalSize (Widget|GetCachedGeometry :self (Variables|UI_WorldCharacterState|GetHealthBar))))
   (if (not ${HV("Styled")})
-    (CallFunction|AshStyle)))`);
+    (CallFunction|AshStyle))
+  (if (not ${HV("Named")})
+    (CallFunction|AshName)))`);
     await writeFn(BPP(B), "AshStyle", `(fn AshStyle ()
-  ; Name + Stufe 17 px, Leiste 115 × 9 (Health), keine Zahl
+  ; Name + Stufe 17 px, Leiste genau 115 × 9 (Health; alle ESRPG-Abstände um die Leiste auf 0), keine Zahl
   (Variables|Default|SetStyled true)
   ${STYLE}
   (bind label (Variables|UI_WorldCharacterState|GetCharacterNameLabel))
@@ -757,10 +785,31 @@ if (step("widgets")) {
     :FillImage (Utilities|Struct|MakeSlateBrush :TintColor ftint :DrawAs fdrawAs :ImageSize ${V2(115.0, 9.0)} :Margin fmargin :ResourceObject fres)
     :MarqueeImage (Utilities|Struct|MakeSlateBrush :TintColor ftint :DrawAs fdrawAs :ImageSize ${V2(115.0, 9.0)} :Margin fmargin :ResourceObject fres)))
   ${VIS("(Variables|UI_WorldCharacterState|GetHealthLabel)", "Collapsed")}
+  ; Leiste > Overlay_0 (BorderSlot L2 R2) > Border_1 (Innenabstand L2 R2, HorizontalBoxSlot 2 rundum) > HealthBox: alles 0
+  (bind overlay (Widget|GetParent :self bar))
+  (Layout|BorderSlot|SetPadding :self (Slot|SlotasBorderSlot :Widget overlay) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))
+  ; Wurzel SizeBox_0 auf 115 breit (vor den Casts: ein Cast beendet den Ablauf)
   (bind root (Class|BFLAshUI|FindRoot :Widget label))
+  (bind frameWidget (Widget|GetParent :self overlay))
   (bind box (Utilities|Casting|CastToSizeBox :Object root)
     (:then
-      (Layout|SizeBox|SetWidthOverride :self box :InWidthOverride 125.0))
+      (Layout|SizeBox|SetWidthOverride :self box :InWidthOverride 115.0)
+      (bind frame (Utilities|Casting|CastToBorder :Object frameWidget)
+        (:then
+          (Class|Border|SetPadding :self frame :Padding (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))
+          (Layout|HorizontalBoxSlot|SetPadding :self (Slot|SlotasHorizontalBoxSlot :Widget frame) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0)))
+        (:CastFailed)))
+    (:CastFailed)))`);
+    await writeFn(BPP(B), "AshName", `(fn AshName ()
+  ; „Name · Stufe N“ (ST_Ash_UI hud_enemy_level): Name aus BP_Character_Base.CharacterName, Stufe CurrentCharacterLevel
+  ; (0 = noch nicht gesetzt -> CharacterLevel); erst wenn die Figur bekannt ist (ESRPG SetCharacter)
+  (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Variables|References|GetCharacter))
+    (:then
+      (Variables|Default|SetNamed true)
+      (bind cur (Class|BPCharacterBase|GetCurrentCharacterLevel :self ch))
+      (bind level (select (> cur 0) cur (Class|BPCharacterBase|GetCharacterLevel :self ch)))
+      (Widget|SetText(Text) :self (Variables|UI_WorldCharacterState|GetCharacterNameLabel)
+        :InText ${TXT(FMT("hud_enemy_level", STR("(Class|BPCharacterBase|GetCharacterName :self ch)"), "(Utilities|String|ToString(Integer) level)"))}))
     (:CastFailed)))`);
     await compile(BPP(B));
   }
@@ -774,7 +823,8 @@ def pin(t):
     p.import_text(t)
     return p
 bp = unreal.load_asset("/Game/Ash/Core/BFL_AshUI")
-for fn, locals_ in (("GetCompassMarkers", [("Found", '(PinCategory="struct",PinSubCategoryObject="/Game/Ash/Core/S_AshCompassMarker.S_AshCompassMarker",ContainerType=Array)')]),
+for fn, locals_ in (("GetCompassMarkers", [("Found", '(PinCategory="struct",PinSubCategoryObject="/Game/Ash/Core/S_AshCompassMarker.S_AshCompassMarker",ContainerType=Array)'),
+                                           ("MyName", '(PinCategory="string")')]),
                     ("GetKeyHints", [("OutKeys", '(PinCategory="text",ContainerType=Array)'), ("OutVerbs", '(PinCategory="text",ContainerType=Array)')])):
     ed = unreal.BlueprintGraphEditor.get_graph_editor(unreal.BlueprintEditorLibrary.find_graph(bp, fn))
     have = [str(n) for n in ed.list_local_variable_names()]
@@ -789,19 +839,35 @@ for fn, locals_ in (("GetCompassMarkers", [("Found", '(PinCategory="struct",PinS
   (bind (p0 v0) (UserInterface|Geometry|LocaltoViewport :Geometry g :LocalCoordinate ${V2("0.0", "0.0")}))
   (bind (p1 v1) (UserInterface|Geometry|LocaltoViewport :Geometry g :LocalCoordinate (UserInterface|Geometry|GetLocalSize g)))
   (return p0 (- p1 p0)))`);
-  await writeFn(BFL, "GetCompassMarkers", `(fn GetCompassMarkers (Player)
+  const MARKER = (type, label, color) => `(Utilities|Array|Add (Variables|Default|GetFound) (Utilities|Struct|MakeSAshCompassMarker (Transformation|GetActorLocation :self a)
+            "${MARK[type]}" ${label} ${color}))`;
+  await writeFn(BFL, "GetCompassMarkers", `(fn GetCompassMarkers (Player Tagged)
   ; Kompass-Marker (WBP_AshCompass): Mitspieler grün mit Name aus GameState.PlayerArray (ohne den eigenen Pawn); keine Gegner.
-  ; Vorbereitet, Quellen fehlen noch (Typen in E_AshMarkerType, Pinsel Mark_*, Zeichnung im Kompass vorhanden):
-  ;   Flagge (Paket 8): eigene Flaggen, GetAllActorsOfClass höchstens alle 5 s, nach Besitzer gefiltert;
-  ;   Grab (7e): BP_AshPlayerCharacter.LastGraveActor; Questziel (Paket 12): DT_AshQuestInfo.TargetTag der aktiven Quest.
+  ; Tagged = Actors mit Marker-Tag (der Kompass sucht sie alle 5 s): AshFlag -> Flagge (Gold; Paket 8 vergibt den Tag),
+  ; AshGrave -> Grab, nur mit zweitem Tag AshGraveOf:<eigener Spielername> (7e; Loot-Behälter des eigenen Spielers),
+  ; AshQuestTarget -> Questziel, gestrichelter Kreis (Paket 12). Ohne getaggte Actors bleibt es bei den Mitspielern.
   ${STYLE.replace("Class|BFLAshUI|GetStyle", "CallFunction|GetStyle")}
   (Utilities|Array|Clear (Variables|Default|GetFound))
+  (Variables|Default|SetMyName "")
   (bind own (Pawn|GetControlledPawn :self Player))
   (for ps (Class|GameStateBase|GetPlayerArray :self (Game|GetGameState))
     (bind pawn (PlayerState|GetPawn :self ps))
-    (if (and ${VALID("pawn")} (Utilities|Operators|NotEqual(!=) pawn own))
-      (Utilities|Array|Add (Variables|Default|GetFound) (Utilities|Struct|MakeSAshCompassMarker (Transformation|GetActorLocation :self pawn)
-        "${MARK.Mitspieler}" ${TXT("(PlayerState|GetPlayerName :self ps)")} sXP))))
+    (if ${VALID("pawn")}
+      (if (Utilities|Operators|NotEqual(!=) pawn own)
+        (Utilities|Array|Add (Variables|Default|GetFound) (Utilities|Struct|MakeSAshCompassMarker (Transformation|GetActorLocation :self pawn)
+          "${MARK.Mitspieler}" ${TXT("(PlayerState|GetPlayerName :self ps)")} sXP))
+        (else
+          (Variables|Default|SetMyName (PlayerState|GetPlayerName :self ps))))))
+  (bind graveTag (Utilities|String|StringToName ${CAT('"AshGraveOf:"', "(Variables|Default|GetMyName)")}))
+  (for a Tagged
+    (if ${VALID("a")}
+      (if (Actor|ActorHasTag :self a :Tag "AshFlag")
+        ${MARKER("Flagge", TXT('""'), "sGold")}
+        (elif (Actor|ActorHasTag :self a :Tag "AshGrave")
+          (if (Actor|ActorHasTag :self a :Tag graveTag)
+            ${MARKER("Grab", TXT('""'), "sText")})
+          (elif (Actor|ActorHasTag :self a :Tag "AshQuestTarget")
+            ${MARKER("Questziel", TXT('""'), "sGold")})))))
   (return (Variables|Default|GetFound)))`);
   const ADD = (k, v) => `(Utilities|Array|Add (Variables|Default|GetOutKeys) ${k})
       (Utilities|Array|Add (Variables|Default|GetOutVerbs) ${v})`;
@@ -1026,13 +1092,15 @@ unreal.BlueprintGraphEditor.get_graph_editor(g).set_is_pure_function(False)
   (Class|WBPAshHint|ShowFrom :self ${A("WBP_AshHint")} :Source label)
   (CallFunction|SyncSleepFade))`);
   await writeFn(WBP, "SyncSleepFade", `(fn SyncSleepFade ()
-  ; Schlafblende (WBP_AshSleepFade, legt WBP_AshSurvivalInfo an): sobald sie deckt, HUD aus (SetCinematic), danach wieder an
+  ; Schlafblende (WBP_AshSleepFade, legt WBP_AshSurvivalInfo an): nur an den Flanken der Blende (FadeOn kippt) SetCinematic –
+  ; ein SetCinematic von anderer Stelle (Vision Paket 10, Tod) bleibt stehen, solange die Blende sich nicht ändert
   (if (not ${VALID(HV("SleepFade"))})
     (for f (Widget|GetAllWidgetsOfClass :WidgetClass "${FADE_C}" :TopLevelOnly true)
       (Variables|Default|SetSleepFade f)))
   (if ${VALID(HV("SleepFade"))}
     (bind on (> (Widget|GetRenderOpacity :self ${HV("SleepFade")}) 0.01))
-    (if (xor on ${HV("Cinematic")})
+    (if (xor on ${HV("FadeOn")})
+      (Variables|Default|SetFadeOn on)
       (CallFunction|SetCinematic :On on))))`);
   await writeFn(WBP, "CompassTick", `(fn CompassTick ()
   ; alle 0,05 s: Kompass (nicht bei Dichte „Aus“)
@@ -1322,10 +1390,11 @@ if (step("hooks")) {
     return { direction: dir, index_id: i, node };
   };
   // [Override, eigene Funktion, Eltern-Aufruf behalten?] – OnItemPicked ersetzt ESRPG ganz (Log statt UI_Item)
-  for (const [override, fn, keepParent] of [["AddStatusEffect", "AshAfterStatusEffect", true], ["AddEventMessage", "AshAfterEventMessage", true],
+  const WCS = BPP("WBP_AshWorldCharacterState");
+  for (const [override, fn, keepParent, bp = WBP] of [["AddStatusEffect", "AshAfterStatusEffect", true], ["AddEventMessage", "AshAfterEventMessage", true],
     ["OnItemPicked", "AshItemPicked", false], ["UpdateActiveQuests", "AshAfterQuests", true], ["UpdateSelectedItem", "AshAfterSelectedItem", true],
-    ["HotbarSlotSelected", "AshAfterHotbarSelected", true]]) {
-    const graph = { refPath: `${WBP}:${override}` };
+    ["HotbarSlotSelected", "AshAfterHotbarSelected", true], ["UpdateCharacterName", "AshName", true, WCS]]) {
+    const graph = { refPath: `${bp}:${override}` };
     const nodes = await call("find_nodes", { graph, title: "" });
     const entry = nodes.find(n => /FunctionEntry/.test(n.refPath));
     const parent = nodes.find(n => /CallParentFunction/.test(n.refPath));
@@ -1338,9 +1407,10 @@ if (step("hooks")) {
     await call("connect_pins", { output_pin: pin(from, OUT, fi.output_pins, "then"), input_pin: pin(node, IN, ni.input_pins, "execute") });
     for (const p of ni.input_pins.filter(p => !["execute", "self"].includes(p.name)))
       await call("connect_pins", { output_pin: pin(entry, OUT, ei.output_pins, p.name), input_pin: pin(node, IN, ni.input_pins, p.name) });
-    console.log(`${TAG} ${override}: ${parent && keepParent ? "Eltern-Aufruf" : "Einstieg"} -> ${fn}`);
+    console.log(`${TAG} ${bp.split(".").pop()}.${override}: ${parent && keepParent ? "Eltern-Aufruf" : "Einstieg"} -> ${fn}`);
   }
   await compile(WBP);
+  await compile(WCS);
 }
 
 console.log(`${TAG} fertig`);

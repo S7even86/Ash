@@ -91,3 +91,4 @@ Key,SourceString,DevNotes
 "hud_sleep_hint","Du schläfst · {0} von {1} · WASD Aufstehen",""
 "hud_recipe","{0} · {1} von {2} Zutaten",""
 "hud_light_slot","Fackel oder Laterne",""
+"hud_enemy_level","{0} · Stufe {1}",""

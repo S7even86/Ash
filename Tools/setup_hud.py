@@ -179,7 +179,8 @@ SPEC = {
     "WBP_AshStatusRings": ([("Slim", BOOL)], [("Refresh", False, [], []), ("ShowRing", False, [("Ring", MINE("WBP_AshStatusRing"))], [])]),
     "WBP_AshPartyRow": ([("MID", MID)], [("SetMate", False, [("Mate", PLAYERSTATE)], [])]),
     "WBP_AshParty": ([], [("Refresh", False, [], [])]),
-    "WBP_AshCompass": ([("MarkerImages", array(W("Image"))), ("MarkerLabels", array(W("TextBlock"))), ("Yaw", FLOAT)],
+    "WBP_AshCompass": ([("MarkerImages", array(W("Image"))), ("MarkerLabels", array(W("TextBlock"))), ("Yaw", FLOAT),
+                        ("Tagged", array(obj("/Script/Engine.Actor"))), ("TaggedAt", FLOAT)],   # Actors mit Marker-Tag, alle 5 s neu
                        [("Refresh", False, [], []), ("PlaceMarker", False, [("Index", INT), ("Marker", struct(f"{CORE}/S_AshCompassMarker.S_AshCompassMarker"))], [])]),
     "WBP_AshPinnedRecipe": ([("PinnedRow", NAME)], [("Refresh", False, [], [])]),
     "WBP_AshHotbarLabels": ([("Numbers", array(W("TextBlock"))), ("Names", array(W("TextBlock"))), ("Signature", STRING), ("LightIcon", W("Image"))],
@@ -191,7 +192,7 @@ SPEC = {
     "WBP_AshHint": ([], [("ShowFrom", False, [("Source", W("TextBlock"))], [])]),
     "WBP_AshSleepHint": ([], [("Refresh", False, [], [])]),
     "WBP_AshManaFrame": ([], [("Refresh", False, [], [])]),
-    "WBP_AshWorldCharacterState": ([("Styled", BOOL)], [("AshStyle", False, [], [])]),
+    "WBP_AshWorldCharacterState": ([("Styled", BOOL), ("Named", BOOL), ("BarSize", struct("/Script/CoreUObject.Vector2D"))], [("AshStyle", False, [], []), ("AshName", False, [], [])]),
 }
 for n, (vars_, funcs) in SPEC.items():
     ensure_vars(bps[n], f"{HUD}/{n}", vars_)
@@ -203,7 +204,8 @@ hud = unreal.load_asset(HUD_WBP)
 ensure_vars(hud, HUD_WBP, [(n, MINE(n)) for n in ("WBP_AshVitals", "WBP_AshStatusRings", "WBP_AshParty", "WBP_AshCompass",
                                                     "WBP_AshPinnedRecipe", "WBP_AshHotbarLabels", "WBP_AshToolBox", "WBP_AshKeyHints",
                                                     "WBP_AshReticle", "WBP_AshHint", "WBP_AshSleepHint", "WBP_AshManaFrame")]
-           + [("HudCanvas", W("CanvasPanel")), ("SleepFade", W("UserWidget")), ("PrevSlot", INT), ("AshHudOn", BOOL), ("Cinematic", BOOL)])
+           + [("HudCanvas", W("CanvasPanel")), ("SleepFade", W("UserWidget")), ("PrevSlot", INT), ("AshHudOn", BOOL), ("Cinematic", BOOL),
+              ("FadeOn", BOOL)])   # FadeOn: letzte Flanke der Schlafblende (SyncSleepFade)
 ensure_functions(hud, HUD_WBP, [
     ("AshBuildHud", False, [], []),
     ("AshStyleParts", False, [], []),
@@ -232,6 +234,8 @@ ensure_functions(hud, HUD_WBP, [
     ("AshTestXP", False, [], []),
     ("AshTestXPNow", False, [], []),
 ])
+# Gegner-Leiste: ESRPG UpdateCharacterName (Eltern-Aufruf, dann Named = false -> nächster Tick setzt „Name · Stufe“)
+ensure_overrides(bps["WBP_AshWorldCharacterState"], f"{HUD}/WBP_AshWorldCharacterState", ["UpdateCharacterName"])
 ensure_overrides(hud, HUD_WBP, ["AddStatusEffect", "AddEventMessage", "OnItemPicked", "UpdateActiveQuests", "UpdateSelectedItem",
                                 "HotbarSlotSelected"])
 

@@ -91,3 +91,4 @@ log_xp,+{0} Erfahrung {1},+{0} {1} experience
 hud_sleep_hint,Du schläfst · {0} von {1} · WASD Aufstehen,You are asleep · {0} of {1} · WASD to get up
 hud_recipe,{0} · {1} von {2} Zutaten,{0} · {1} of {2} ingredients
 hud_light_slot,Fackel oder Laterne,Torch or lantern
+hud_enemy_level,{0} · Stufe {1},{0} · Level {1}

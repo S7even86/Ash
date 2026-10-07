@@ -1,13 +1,13 @@
 // Übergang beim Durchschlafen (02.10.2026, S7even: "ca. 3–5 Sekunden mit einem Text … schläft"). Blueprint-DSL über MCP.
 // Ablauf: Tools/setup_sleep_fade.py → dieses Skript (MSYS_NO_PATHCONV=1 node Tools/add_sleep_fade.mjs) → setup_sleep_fade.py.
 //   BP_AshGameState.SkipNight (Server, alle schlafen): statt sofort zu springen merkt der Wettermanager den Beginn
-// Interface Task 3 (07.10.): danach Tools/add_hud.mjs ausführen (Pille in WBP_AshSurvivalInfo, Schrift der Schlafblende Cormorant 29 px).
 //     (SleepFadeStart, repliziert, Server-Zeit); nach SleepSkipDelay springt FinishSkipNight die Uhr auf den Morgen und
 //     weckt alle – dann ist das Bild schwarz.
 //   WBP_AshSleepFade (je Fenster, angelegt von WBP_AshSurvivalInfo beim Erscheinen): schwarz mit "Die Nacht vergeht …",
 //     blendet über SleepFadeIn ein, hält SleepFadeHold, blendet über SleepFadeOut aus – aus der Server-Zeit gerechnet, also
 //     in allen Fenstern gleich, ohne eigene Nachricht an die Mitspieler.
 // ACHTUNG: Tools/add_paket6.mjs schreibt SkipNight in der alten Form (sofort) – nach einem erneuten Lauf dieses Skript wieder ausführen.
+// Interface Task 3 (07.10.): danach Tools/add_hud.mjs ausführen (Pille in WBP_AshSurvivalInfo, Schrift der Schlafblende Cormorant 29 px).
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
 const UMG = "UMGToolSet.UMGToolSet";

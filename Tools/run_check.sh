@@ -5,7 +5,8 @@
 # Holt den Editor vorher in den Vordergrund (im Hintergrund drosselt er auf wenige Bilder je Sekunde).
 # Ende: Urteil gefunden (Exit 0 bei PASSED, 1 bei FAILED), Absturz des Editors (2) oder 5 Minuten ohne Urteil (3).
 script="$1"; tag="$2"; filter="${3:-.}"
-log="G:/Game/Ash/Saved/Logs/Ash.log"
+# aktives Log: Ash.log, oder Ash_2.log, wenn Ash.log beim Editor-Start noch von einem anderen Programm gehalten wurde (07.10.)
+log=$(ls -t G:/Game/Ash/Saved/Logs/Ash.log G:/Game/Ash/Saved/Logs/Ash_2.log 2>/dev/null | head -1)
 py="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
 powershell -NoProfile -File G:/Game/Tools/editor_foreground.ps1 >/dev/null
 before=$(grep -a -c "$tag" "$log")
