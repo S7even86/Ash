@@ -61,3 +61,8 @@ Mandat S7even 00:30: „arbeite das alles ab, ich will gute Ergebnisse sehen.“
 6. `check_water.py` fehlte beim Umstellen auf die Spielzeit-Uhr – nachgerüstet, Becken-Prüfung grün.
 
 Zehn kleine Befunde sind im Ledger als „deferred“ notiert (Uhr-Block liest die erste statt der Server-Welt; Symbol-Renderer ohne try/finally und ohne Deckungs-Mindestwert; Tabellen-Commits nacheinander; Wetter-Schwelle sieht die neue Rate nicht; Flucht-Blickprüfung nur bei Tempo; k7 nur am Host geprüft; keine Kollisionsprüfung der Vendor-Meshes).
+
+## Nachtrag 07.10. morgens
+
+- **Werkbank/Truhe im Spiel unsichtbar** (dein Handtest): ESRPG blendet nach dem Bauen das Standmodell aus und zeigt das Skelett-Modell; die neuen Kinder haben keins. Behoben über das Bauteil `AC_AshShowStaticMesh` (blendet 0,1 s nach dem Start das Standmodell ein). Prüfung erweitert und grün.
+- **Kisten-Reihe** auf der Testkarte neu und sortiert (9 Kisten mit Nummern-Schildern), Testkarte gespeichert und committet.

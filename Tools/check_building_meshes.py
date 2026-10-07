@@ -169,6 +169,10 @@ def verify_all():
         mesh = sm.static_mesh.get_path_name() if sm and sm.static_mesh else None
         if mesh != p["mesh"] + "." + p["mesh"].split("/")[-1]:
             err(f"{row}: im Play Modell {mesh} statt {p['mesh'].split('/')[-1]}")
+        # S7even 07.10. morgens: Werkbank im Spiel unsichtbar – ESRPG versteckt nach dem Bauen das Standmodell und zeigt das
+        # (bei uns leere) Skelett; das Standmodell muss im Play sichtbar sein
+        if sm and (sm.hidden_in_game or not sm.is_visible()):
+            err(f"{row}: Standmodell im Play versteckt (hidden_in_game {sm.hidden_in_game}, visible {sm.is_visible()})")
         if sm and not near((sm.relative_scale3d.x, sm.relative_scale3d.y, sm.relative_scale3d.z), p["scale"], 0.01):
             err(f"{row}: Modell-Scale ({sm.relative_scale3d.x:.2f},{sm.relative_scale3d.y:.2f},{sm.relative_scale3d.z:.2f}) statt {p['scale']}")
         for cname, want in p["comps"].items():
