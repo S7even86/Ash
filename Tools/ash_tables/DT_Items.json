@@ -18968,7 +18968,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Bow_001.SM_Bow_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'"
 			}
 		},
 		"SkeletalMeshes":
@@ -19006,7 +19010,7 @@
 			"Usable":
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
-				"RowName": "Weapon_Bow"
+				"RowName": "Ash_U_Weapon_Bow"
 			},
 			"Ability":
 			{
@@ -37314,7 +37318,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Bow_001.SM_Bow_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'"
 			}
 		},
 		"SkeletalMeshes":
@@ -37352,7 +37360,7 @@
 			"Usable":
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
-				"RowName": "Weapon_Bow"
+				"RowName": "Ash_U_Weapon_Bow_Gut"
 			},
 			"Ability":
 			{
@@ -37454,7 +37462,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Bow_001.SM_Bow_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'"
 			}
 		},
 		"SkeletalMeshes":
@@ -37492,7 +37504,7 @@
 			"Usable":
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
-				"RowName": "Weapon_Bow"
+				"RowName": "Ash_U_Weapon_Bow_Meister"
 			},
 			"Ability":
 			{

@@ -2878,5 +2878,95 @@
 				"Z": 0.80000000000000004
 			}
 		}
+	},
+	{
+		"Name": "Ash_U_Weapon_Bow",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Bow/BP_UsableItem_Bow.BP_UsableItem_Bow_C'",
+		"EquipmentStance": "Bow",
+		"SocketName": "hand_l",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0.70710700000000004,
+				"Z": 0,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 1.5,
+				"Y": -11,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 0.80000000000000004,
+				"Y": 0.80000000000000004,
+				"Z": 0.80000000000000004
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Weapon_Bow_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Bow/BP_UsableItem_Bow.BP_UsableItem_Bow_C'",
+		"EquipmentStance": "Bow",
+		"SocketName": "hand_l",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0.70710700000000004,
+				"Z": 0,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 1.5,
+				"Y": -11,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 0.80000000000000004,
+				"Y": 0.80000000000000004,
+				"Z": 0.80000000000000004
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Weapon_Bow_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Bow/BP_UsableItem_Bow.BP_UsableItem_Bow_C'",
+		"EquipmentStance": "Bow",
+		"SocketName": "hand_l",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1.SM_xiwkeab_tier_1'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0.70710700000000004,
+				"Z": 0,
+				"W": 0.70710700000000004
+			},
+			"Translation":
+			{
+				"X": 1.5,
+				"Y": -11,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 0.80000000000000004,
+				"Y": 0.80000000000000004,
+				"Z": 0.80000000000000004
+			}
+		}
 	}
 ]
