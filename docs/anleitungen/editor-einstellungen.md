@@ -462,6 +462,7 @@ Bedrohungsradius (300) stehen im Angst-Baum. Für Wölfe, Hirsche, Plünderer je
 
 | Was | Wo | Wert |
 |---|---|---|
+| Editor drosselt im Hintergrund (automatische Prüfungen laufen mit 3 Bildern/s, Zeitwerte wertlos) | Edit › Editor Preferences › General › **Performance** › „Use Less CPU when in Background“ | **aus** (S7even 07.10.); vorher liefen alle Play-Prüfungen gedrosselt, sobald ein anderes Fenster vorn war |
 | Worauf gebaut werden darf | Landschaft bzw. Boden-Mesh › Details › **Actor › Tags** | Tag `IsLandscape` **und** Collision › **Generate Overlap Events** an. Bei World Partition ist jeder Landschaftsteil ein eigener Actor: alle prüfen. |
 | Bauverbot (um Ruinen, Spawnpunkte) | `BP_BlockBuildingZone` ins Level ziehen und aufziehen | Jeder Actor mit Trigger-Kollision und Tag `BlockBuildingZone` wirkt genauso |
 | Platzprüfung eines Bauteils | Bauteil-BP › Kollisionskomponenten mit Tag `BuildCollision` | Überlappt im Baumodus etwas davon, ist der Platz rot |
