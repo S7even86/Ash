@@ -54,6 +54,7 @@ hud_off,Aus,Off
 msg_sleeping,schläft · {0} von {1},sleeping · {0} of {1}
 msg_left_world,hat die Welt verlassen,has left the world
 msg_journal_new,Neuer Eintrag im Tagebuch,New journal entry
+msg_skills_later,Fertigkeiten kommen mit Paket 9,Skills arrive with package 9
 grp_main_quest,Hauptquest,Main quest
 grp_settlement,Siedlung,Settlement
 grp_side_quests,Nebenquests,Side quests

@@ -52,7 +52,7 @@ icons = sorted(f[:-4] for f in os.listdir(f"{LAGER}/icons") if f.startswith("T_A
 assets = ([f"{STYLE}/{n}" for n in ("FF_AshOswald_500", "FF_AshSourceSans_400", "FF_AshSourceSans_600", "FF_AshCormorant_400", "F_AshOswald",
                                     "F_AshSourceSans", "F_AshCormorant", "DT_AshUiStyle", "M_AshBar", "M_AshRing", "M_AshMapParchment")]
           + [f"{BRUSHES}/{n}" for n in brushes] + [f"{ICONS}/{n}" for n in icons]
-          + [f"{CORE}/{n}" for n in ("E_AshFontRole", "E_AshRestyleScope", "E_AshHudDensity", "E_AshMarkerType", "S_AshUiStyle", "S_AshPlace",
+          + [f"{CORE}/{n}" for n in ("E_AshFontRole", "E_AshRestyleScope", "E_AshHudDensity", "E_AshMarkerType", "E_AshWindow", "S_AshUiStyle", "S_AshPlace",
                                      "S_AshCompassMarker", "DT_AshPlaces", "BFL_AshUI", "Localization/ST_Ash_UI")] + [PROBE])
 missing = [a for a in assets if not eal.does_asset_exist(a)]
 if missing:

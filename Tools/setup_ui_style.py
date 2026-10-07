@@ -43,7 +43,7 @@ CORE = "/Game/Ash/Core"
 ST_PATH = CORE + "/Localization/ST_Ash_UI"
 ST_ID = ST_PATH + ".ST_Ash_UI"
 PROBE = "/Game/Ash/UI/Windows/WBP_AshStyleProbe"
-ENUMS = ["E_AshFontRole", "E_AshRestyleScope", "E_AshHudDensity", "E_AshMarkerType"]
+ENUMS = ["E_AshFontRole", "E_AshRestyleScope", "E_AshHudDensity", "E_AshMarkerType", "E_AshWindow"]
 STRUCTS = ["S_AshUiStyle", "S_AshPlace", "S_AshCompassMarker"]
 FACES = {"FF_AshOswald_500": "Oswald/Oswald-Medium.ttf", "FF_AshSourceSans_400": "SourceSans3/SourceSans3-Regular.ttf",
          "FF_AshSourceSans_600": "SourceSans3/SourceSans3-Semibold.ttf",

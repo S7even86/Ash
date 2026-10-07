@@ -8,6 +8,10 @@
 //      GetPlaces, GetPlaceName.
 //   3) WBP_AshStyleProbe: Testfenster mit ESRPG-Schrift (12/19/28 px), ESRPG-Rahmen, Knopf, Balken; Knopf „Restyle“ ruft
 //      BFL_AshUI.Restyle(self, Seen, HUD) über die Funktion DoRestyle (die Prüfung ruft DoRestyle direkt).
+// Nachtrag Task 2 (07.10., Review Task 1): Aufzählung E_AshWindow (Fensterzustand des HUD); Restyle steigt in ESRPG-UserWidgets
+// über EntryOf (bekannte Variable je Klasse, Tabelle ENTRY) + FindRoot ein (GetRootWidget ist in 5.8 nicht Blueprint-aufrufbar);
+// RestyleUserWidget für Klassen ohne Tabellen-Eintrag; RestyleText färbt nur festgelegte Farben (UseColor_Specified) um;
+// RestyleButton tauscht nur die drei Pinsel (ESRPG-Klicktöne, Disabled-Optik, Abstände bleiben).
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -171,6 +175,9 @@ await ensureEnum("E_AshFontRole", ["Titel", "Fliess", "FliessFett", "Erzaehl"]);
 await ensureEnum("E_AshRestyleScope", ["HUD", "Window", "Menu"]);
 await ensureEnum("E_AshHudDensity", ["Voll", "Schlank", "Aus"]);
 await ensureEnum("E_AshMarkerType", ["Flagge", "Mitspieler", "Grab", "Questziel", "Ort"]);
+// Fensterzustand des HUD (Task 2, WBP_AshHUD.OpenWindow); Bauen bleibt für ESRPG-Zustände, ein Bau-Fenster gibt es nicht
+await ensureEnum("E_AshWindow", ["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute",
+  "Dialog", "Einstellungen"]);
 const COLOR_MEMBER = name => [name, "Linear Color", "Linear Color"];
 await ensureStruct("S_AshUiStyle", [
   ...["Text", "TextDim", "Gold", "Health", "Stamina", "Hunger", "Thirst", "Warmth", "Cold", "XP", "GoodQuality", "Red", "Box", "Window",
@@ -186,7 +193,7 @@ await ensureStruct("S_AshCompassMarker", [["Location", "Vector", "Vector"], ["Ty
 // Asset-Editoren wieder schließen; dann legt setup_ui_style.py die Tabellen an (die Strukturen haben jetzt ihre Glieder)
 editorPy(`import unreal
 aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
-for n in ("E_AshFontRole", "E_AshRestyleScope", "E_AshHudDensity", "E_AshMarkerType", "S_AshUiStyle", "S_AshPlace", "S_AshCompassMarker"):
+for n in ("E_AshFontRole", "E_AshRestyleScope", "E_AshHudDensity", "E_AshMarkerType", "E_AshWindow", "S_AshUiStyle", "S_AshPlace", "S_AshCompassMarker"):
     aes.close_all_editors_for_asset(unreal.load_asset("${CORE}/" + n))
 `, "close");
 console.log(editorPy("exec(open('G:/Game/Tools/setup_ui_style.py', encoding='utf-8').read())", "setup").trim().split(/\r?\n/).filter(l => !/importiert/.test(l)).join("\n"));
@@ -219,6 +226,7 @@ const SIGS = [
   ["StyleText", false, [["Text", W("TextBlock")], ["Role", ROLE], ["SizePx", T.float], ["Color", COLOR]], [], []],
   ["StyleKeyBox", false, [["Text", W("TextBlock")]], [], []],
   ["MakeKeyHint", false, [["Key", T.text], ["Verb", T.text]], [["Hint", W("Widget")]], []],
+  ["TextRole", true, [["SizePx", T.float], ["Upper", T.bool], ["Bold", T.bool]], [["Role", ROLE]], []],
   ["RestyleText", false, [["Text", W("TextBlock")]], [], []],
   ["RestyleBorder", false, [["Border", W("Border")], ["Frame", T.name]], [], []],
   ["RestyleImage", false, [["Image", W("Image")], ["Frame", T.name]], [], []],
@@ -226,7 +234,11 @@ const SIGS = [
   ["RestyleBar", false, [["Bar", W("ProgressBar")]], [], []],
   ["RestyleSlider", false, [["Slider", W("Slider")]], [], []],
   ["RestyleWidget", false, [["Widget", W("Widget")], ["Scope", SCOPE]], [], []],
+  ["FindRoot", false, [["Widget", W("Widget")]], [["Root", W("Widget")]], [["Current", W("Widget")]]],
+  ["EntryOf", false, [["UserWidget", W("UserWidget")]], [["Entry", W("Widget")]], []],
   ["Restyle", false, [["Root", W("Widget")], ["Seen", T.ref(T.array(W("Widget")))], ["Scope", SCOPE]], [], []],
+  ["RestyleUserWidget", false, [["UserWidget", W("UserWidget")], ["KnownChild", W("Widget")], ["Seen", T.ref(T.array(W("Widget")))],
+    ["Scope", SCOPE]], [], []],
   ["GetPlaces", true, [], [["Places", T.array(S_PLACE)]], [["Found", T.array(S_PLACE)]]],
   ["GetPlaceName", true, [["Location", T.struct("/Script/CoreUObject.Vector")]], [["PlaceName", T.text]],
     [["AllPlaces", T.array(S_PLACE)], ["BestDist", T.float], ["BestName", T.text]]],
@@ -381,25 +393,33 @@ await writeFn(BFL, "MakeKeyHint", `(fn MakeKeyHint (Key Verb)
   (bind verbSlot (Widget|AddChildtoHorizontalBox :self row :Content verbText))
   (Class|HorizontalBoxSlot|SetPadding :self verbSlot :Padding (Utilities|Struct|MakeMargin 6.0 0.0 0.0 0.0))
   (return row))`);
+await writeFn(BFL, "TextRole", `(fn TextRole (SizePx Upper Bold)
+  ; Rolle eines ESRPG-Textes: ab 24 px oder in Versalien Titel, sonst Fliess (FliessFett, wenn die Schrift "Bold" heißt)
+  (if (or (>= SizePx 24.0) Upper)
+    (return "${ROLE_ID.Titel}")
+    (elif Bold
+      (return "${ROLE_ID.FliessFett}")
+      (else
+        (return "${ROLE_ID.Fliess}")))))`);
 await writeFn(BFL, "RestyleText", `(fn RestyleText (Text)
-  ; Rolle: ab 24 px oder in Versalien Titel, sonst Fliess (FliessFett, wenn die Schrift "Bold" heißt); Größe bleibt (mindestens
-  ; MinFontPx). Farbe: Weiß (sRGB ab 247 je Kanal = linear 0,930) -> Text, Grau (R=G=B, sRGB 120–200 = linear 0,188–0,578)
-  ; -> TextDim, andere Farben bleiben
+  ; Rolle über TextRole; Größe bleibt (mindestens MinFontPx). Farbe nur, wenn sie festgelegt ist (UseColor_Specified): Weiß
+  ; (sRGB ab 247 je Kanal = linear 0,930) -> Text, Grau (R=G=B, sRGB 120–200 = linear 0,188–0,578) -> TextDim, andere bleiben.
+  ; Geerbte Farben (Inherited/Foreground) bleiben unangetastet – ihr SpecifiedColor ist intern Magenta und würde sonst sichtbar.
   ${STYLE}
   (bind (fobj fmat foutline typeface size spacing skew mono stencil monoWidth) (Utilities|Struct|BreakSlateFontInfo (Class|Text|GetFont :self Text)))
-  (bind (color rule) (Utilities|Struct|BreakSlateColor (Class|Text|GetColorandOpacity :self Text)))
+  (bind original (Class|Text|GetColorandOpacity :self Text))
+  (bind (color rule) (Utilities|Struct|BreakSlateColor original))
   (bind (r g b a) (Utilities|Struct|BreakLinearColor color))
   (bind str (Utilities|String|ToString(Text) (Widget|GetText(Text) :self Text)))
   (bind upper (and (Utilities|String|EqualExactly(String) str (Utilities|String|ToUpper str)) (not (Utilities|String|EqualExactly(String) str (Utilities|String|ToLower str)))))
+  (bind bold (Utilities|String|Contains :SearchIn (Utilities|String|ToString(Name) typeface) :Substring "Bold"))
   (bind white (and (and (>= r 0.93) (>= g 0.93)) (>= b 0.93)))
   (bind grey (and (and (< (Math|Float|Absolute(Float) (- r g)) 0.01) (< (Math|Float|Absolute(Float) (- g b)) 0.01)) (and (>= r 0.188) (<= r 0.578))))
   (bind newColor (Math|Color|SelectColor :A sText :B (Math|Color|SelectColor :A sTextDim :B color :bPickA grey) :bPickA white))
-  (if (or (>= size 24.0) upper)
-    (CallFunction|StyleText :Text Text :Role "${ROLE_ID.Titel}" :SizePx size :Color newColor)
-    (elif (Utilities|String|Contains :SearchIn (Utilities|String|ToString(Name) typeface) :Substring "Bold")
-      (CallFunction|StyleText :Text Text :Role "${ROLE_ID.FliessFett}" :SizePx size :Color newColor)
-      (else
-        (CallFunction|StyleText :Text Text :Role "${ROLE_ID.Fliess}" :SizePx size :Color newColor)))))`);
+  (bind role (CallFunction|TextRole :SizePx size :Upper upper :Bold bold))
+  (CallFunction|StyleText :Text Text :Role role :SizePx size :Color newColor)
+  (if (Utilities|Enum|NotEqual(Enum) rule (Utilities|Enum|LiteralenumESlateColorStylingMode "UseColor_Specified"))
+    (Class|Text|SetColorandOpacity :self Text :ColorAndOpacity original)))`);
 await writeFn(BFL, "RestyleBorder", `(fn RestyleBorder (Border Frame)
   ; ESRPG-Rahmen-Textur -> Ash-Pinsel (Box im HUD, Window in Fenstern); der Pinsel bringt seine Farbe selbst mit
   (if (CallFunction|IsEsrpgFrame :Brush (Class|Border|GetBrush :self Border))
@@ -411,10 +431,13 @@ await writeFn(BFL, "RestyleImage", `(fn RestyleImage (Image Frame)
     (Class|Image|SetBrush :self Image :Brush (CallFunction|GetBrush :Name Frame))
     (Class|Image|SetColorandOpacity :self Image :ColorAndOpacity ${WHITE})))`);
 await writeFn(BFL, "RestyleButton", `(fn RestyleButton (Button)
-  ; Knopf: Normal/Hover/Pressed = Pinsel Btn, BtnHover (Goldlinie), BtnPressed
+  ; Knopf: nur Normal/Hover/Pressed tauschen (Pinsel Btn, BtnHover mit Goldlinie, BtnPressed); Disabled-Optik, Vordergrundfarben,
+  ; Abstände und die ESRPG-Klick-/Hover-Töne bleiben aus dem bestehenden Stil
+  (bind (n h p disabled nf hf pf df np pp pressSound clickSound hoverSound) (Utilities|Struct|BreakButtonStyle (Class|Button|GetStyle :self Button)))
   (Class|Button|SetStyle :self Button :WidgetStyle (Utilities|Struct|MakeButtonStyle :Normal ${BRUSH_OF("Btn")} :Hovered ${BRUSH_OF("BtnHover")}
-    :Pressed ${BRUSH_OF("BtnPressed")} :Disabled ${BRUSH_OF("Btn")} :NormalPadding (Utilities|Struct|MakeMargin 2.0 2.0 2.0 2.0)
-    :PressedPadding (Utilities|Struct|MakeMargin 2.0 3.0 2.0 1.0))))`);
+    :Pressed ${BRUSH_OF("BtnPressed")} :Disabled disabled :NormalForeground nf :HoveredForeground hf :PressedForeground pf
+    :DisabledForeground df :NormalPadding np :PressedPadding pp :PressedSlateSound pressSound :ClickedSlateSound clickSound
+    :HoveredSlateSound hoverSound)))`);
 await writeFn(BFL, "RestyleBar", `(fn RestyleBar (Bar)
   ; Balken: Füllfarbe nach Rolle im Namen (Health, Energy/Stamina, Food/Hunger, Water/Thirst, Durability, XP), sonst Gold;
   ; Grund BarBack, Füllung BarFill
@@ -457,10 +480,64 @@ await writeFn(BFL, "RestyleWidget", `(fn RestyleWidget (Widget Scope)
                         (:then
                           (CallFunction|RestyleSlider :Slider sl))
                         (:CastFailed)))))))))))))`);
+// Einstieg in ESRPG-UserWidgets: GetRootWidget/GetWidgetFromName sind in 5.8 nicht Blueprint-aufrufbar, darum je Klasse eine
+// bekannte Widget-Variable (die erste Variable laut Designer, gelesen 07.10. mit UMGToolSet.GetWidgets); FindRoot steigt von dort
+// mit GetParent bis zur Wurzel. Ordner unter /Game/EasySurvivalRPG/Blueprints/UserInterface; nicht drin: Debug, UI_HUD (Wurzel des
+// HUD selbst), UI_DraggedItem/UI_ItemDropBorder (keine Variable), UI_BuildingMenuSegment (Kind von UI_MenuSegment, wird mitgefangen).
+const ENTRY = {
+  Elements: "UI_ItemSlot:ButtonItem UI_Button:Btn UI_ItemSlotsBox:ItemSlotsGridBox UI_Item:ItemSizeBox UI_ItemToolTip:ItemIcon " +
+    "UI_DescriptionToolTip:DescriptionLabel UI_ToolTip:TitleLabel UI_AbilityItemSlot:ButtonItem UI_AbilityItemToolTip:ItemIcon " +
+    "UI_ActiveQuest:QuestNameLabel UI_AttributeValue:AttributeName UI_Blueprint:SelectedBorder UI_CategorySelector:BtnSelectCategory " +
+    "UI_ChatMessage:MessageTitleLabel UI_DialogueReply:BtnReply UI_EventMessage:TextLabel UI_GameSave:BtnSelect UI_ImageButton:Button " +
+    "UI_InputSelector:InputNameLabel UI_JournalNote:NoteButton UI_MapMark:BtnSelectMark UI_MenuSegment:SegmentOverlay " +
+    "UI_QueueBlueprint:BlueprintSizeBox UI_RequiredItem:ItemSizeBox UI_Session:BtnSelect UI_SkillLevelDescription:LevelLabel " +
+    "UI_SkillSlot:ButtonItem UI_SkillToolTip:NameLabel UI_SkillTree:CharacterLevel UI_SpellBook:CharacterLevel " +
+    "UI_StatusEffect:BlueprintSizeBox UI_StatusEffectToolTip:EffectNameText UI_TradingItem:SelectedBorder UI_Value:NameText",
+  HUD: "UI_Inventory:CoinsText UI_Character:BtnStats UI_Hotbar:ItemSlotsBox UI_LootContainer:ItemSlotsBox UI_CraftingList:CategoryAll " +
+    "UI_CraftingQueue:CraftingQueueBox UI_SelectedBlueprintInfo:SelectedBlueprintIcon UI_TradeList:CategoryAll " +
+    "UI_SelectedTradingItemInfo:SelectedItemIcon UI_Journal:BtnActiveQuests UI_Map:MapImage UI_Dialogue:CharacterIcon " +
+    "UI_ActiveQuests:TitleTextBox UI_BuildingMenu:BackgroundImage UI_MalletMenu:RotateSegment UI_EmoteMenu:GreatingsEmoteSegment " +
+    "UI_CharacterState:BreathingBox UI_Chat:MessagesBox UI_Codelock:BtnLock UI_InteractionSwitcher:NameText UI_Minimap:MinimapImage " +
+    "UI_DurabilityBar:DurabilityBar UI_GrowthBar:GrowthBar UI_InterestPoint:InterestPointText UI_LoadingScreen:LoadingScreenImage " +
+    "UI_Container_Campfire:FuelItemSlot1 UI_Container_CompostBin:ItemSlotsBox UI_Container_Fringe:ItemSlotsBox " +
+    "UI_Container_Furnace:FuelItemSlot1 UI_Container_MillStone:ItemSlot1 UI_Container_WaterStorage:ItemSlot1",
+  Menus: "UI_MessageBox:MessageLabel UI_PauseMenu:MenuWidgetSwitcher UI_DeathMenu:BtnRespawn UI_MainMenu:MenuSwitcher " +
+    "UI_GameSettings:AutosaveComboBox UI_GraphicSettings:CbWindowMode UI_AudioSettings:MasterVolumeSlider UI_InputSettings:MoveForward " +
+    "UI_LoadGameMenu:GameSaves UI_SaveGameMenu:GameSaves UI_SessionsMenu:BtnUpdateSessions",
+  World: "UI_WorldCharacterState:CharacterNameLabel UI_FloatingText:PositionSizeBox UI_WorldMark:MarkIcon UI_WorldProgressState:ProgressBox",
+};
+const ENTRIES = Object.entries(ENTRY).flatMap(([dir, list]) => list.split(" ").map(e => [dir, ...e.split(":")]));
+// die Klassen müssen geladen sein, damit die Cast-Knoten im Knotenkatalog stehen
+editorPy(`import unreal
+for p in ${JSON.stringify(ENTRIES.map(([dir, cls]) => `/Game/EasySurvivalRPG/Blueprints/UserInterface/${dir}/${cls}`))}:
+    unreal.load_asset(p)
+`, "load_entry_classes");
+const castChain = i => i >= ENTRIES.length ? "(return)" : `(bind w${i} (Utilities|Casting|CastTo${ENTRIES[i][1]} :Object UserWidget)
+    (:then
+      (return (Class|${ENTRIES[i][1].replace(/_/g, "")}|Get${ENTRIES[i][2]} :self w${i})))
+    (:CastFailed
+      ${castChain(i + 1)}))`;
+await writeFn(BFL, "EntryOf", `(fn EntryOf (UserWidget)
+  ; bekannte Widget-Variable eines ESRPG-UserWidgets (Tabelle ENTRY in Tools/add_ui_style.mjs); None für andere Klassen
+  ${castChain(0)})`);
+await writeFn(BFL, "FindRoot", `(fn FindRoot (Widget)
+  ; Wurzel des Widget-Baums, in dem Widget steckt: GetParent bis null (die Wurzel eines UserWidgets hat keinen Slot);
+  ; höchstens 64 Ebenen
+  (Utilities|IsValid Widget
+    (:"Is Valid"
+      (Variables|Default|SetCurrent Widget)
+      (for i (range 64)
+        (Utilities|IsValid (Widget|GetParent :self (Variables|Default|GetCurrent))
+          (:"Is Valid"
+            (Variables|Default|SetCurrent (Widget|GetParent :self (Variables|Default|GetCurrent))))
+          (:"Is Not Valid"
+            (return (Variables|Default|GetCurrent)))))
+      (return (Variables|Default|GetCurrent)))
+    (:"Is Not Valid"
+      (return))))`);
 await writeFn(BFL, "Restyle", `(fn Restyle (Root Seen Scope)
-  ; Ash-Optik für Root und alles darunter (Panels und Inhalts-Widgets über GetAllChildren). Seen (Array, Referenz) merkt sich die
-  ; bearbeiteten Widgets: ein zweiter Durchlauf ändert nichts. Ein UserWidget lässt sich in Blueprint nicht öffnen
-  ; (GetRootWidget ist nicht BlueprintCallable) – für ein UserWidget dessen Wurzel-Panel übergeben.
+  ; Ash-Optik für Root und alles darunter: Panels und Inhalts-Widgets über GetAllChildren, ESRPG-UserWidgets über EntryOf +
+  ; FindRoot. Seen (Array, Referenz) merkt sich die bearbeiteten Widgets: ein zweiter Durchlauf ändert nichts.
   (Utilities|IsValid Root
     (:"Is Valid"
       (if (not (Utilities|Array|ContainsItem Seen Root))
@@ -470,8 +547,19 @@ await writeFn(BFL, "Restyle", `(fn Restyle (Root Seen Scope)
           (:then
             (for child (Widget|Panel|GetAllChildren :self panel)
               (CallFunction|Restyle :Root child :Seen Seen :Scope Scope)))
-          (:CastFailed))))
+          (:CastFailed
+            (bind uw (Utilities|Casting|CastToUserWidget :Object Root)
+              (:then
+                (bind entry (CallFunction|EntryOf :UserWidget uw))
+                (bind inner (CallFunction|FindRoot :Widget entry))
+                (CallFunction|Restyle :Root inner :Seen Seen :Scope Scope))
+              (:CastFailed))))))
     (:"Is Not Valid")))`);
+await writeFn(BFL, "RestyleUserWidget", `(fn RestyleUserWidget (UserWidget KnownChild Seen Scope)
+  ; für UserWidgets ohne Eintrag in EntryOf (z. B. Ash-Kopien von ESRPG-Widgets): Wurzel über ein bekanntes Kind
+  (Utilities|Array|AddUnique Seen UserWidget)
+  (bind inner (CallFunction|FindRoot :Widget KnownChild))
+  (CallFunction|Restyle :Root inner :Seen Seen :Scope Scope))`);
 await writeFn(BFL, "GetPlaces", `(fn GetPlaces ()
   ; alle Orte des Tals (DT_AshPlaces)
   (bind names (DataTable|GetDataTableRowNames :Table "${PLACES_DT}"))
