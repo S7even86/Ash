@@ -1,6 +1,8 @@
-# Ash Slice v2, Teil 2: Umsetzungsplan Pakete 9–14 (Fertigkeiten, Siegel, Ruine, Questkette, Politur, Freundes-Test)
+# Ash Slice v2, Teil 2: Umsetzungsplan Pakete 9–15 (Fertigkeiten, Siegel, Ruine, Questkette, Interface, Politur, Freundes-Test)
 
 > **Status: Entwurf vom 06.10.2026 (Nachtarbeit, zur Abnahme durch S7even).** Nichts hieraus ist gebaut. Schrittfolgen, die ESRPG-Signaturen brauchen, werden wie in Teil 1 zu Beginn des jeweiligen Pakets mit `list_functions`/`read_graph_dsl` nachgeschärft; Schnittstellen, Daten, Prüfungen und Abnahmen hier sind bindend.
+
+> **07.10.:** Das Interface ist ein eigenes Paket 13 (`docs/superpowers/plans/2026-10-07-ash-interface-paket13.md`); Politur ist Paket 14 (Task 7), der Freundes-Test Paket 15 (Task 8). In Task 5 ersetzt `DT_AshQuestInfo` das nicht existierende `DT_Quests`.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -10,7 +12,7 @@
 
 **Tech Stack:** Unreal Engine 5.8.3 (Blueprints, World Partition + Runtime Data Layers, Level Instances, Level Sequence, Niagara, Post-Process-Materials, Gameplay Tags, OnlineSubsystemSteam), Epic Unreal MCP + All Toolsets, Python Remote Execution, Git + LFS.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` (§4.2 Weltzustand/Siegel/Fertigkeiten/Magie/Quests, §4.4 Welt, §4.8–4.9 Inhalt und Questkette, §5 Pakete 9–14, §6 Qualität, §7 Risiken). Ergänzend: `docs/decisions/0002-fertigkeiten.md`, `0005-data-layers.md`, `0006-dialog-bedingungen.md`; Crafting-Spec `docs/superpowers/specs/2026-10-05-crafting-stufe1-design.md` (Berufe); Konzept V1 `docs/konzept/2026-09-28-ash-konzept-v1.md` §24–43 (Lore, Siegel, Magie, Prolog).
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` (§4.2 Weltzustand/Siegel/Fertigkeiten/Magie/Quests, §4.4 Welt, §4.8–4.9 Inhalt und Questkette, §5 Pakete 9–15, §6 Qualität, §7 Risiken). Ergänzend: `docs/decisions/0002-fertigkeiten.md`, `0005-data-layers.md`, `0006-dialog-bedingungen.md`; Crafting-Spec `docs/superpowers/specs/2026-10-05-crafting-stufe1-design.md` (Berufe); Konzept V1 `docs/konzept/2026-09-28-ash-konzept-v1.md` §24–43 (Lore, Siegel, Magie, Prolog).
 
 ## Stand heute (06.10.) und Voraussetzungen aus Teil 1
 
@@ -215,7 +217,7 @@ Erfahrung je Stufe: `XPPerLevel = [20, 40, 70, 110, 160, 220, 290, 370, 460, 560
 ### Task 5: Questkette, Dialoge, NPCs, Abstimmung, Journal, Texte
 
 **Files:**
-- Create (Editor): `/Game/Ash/Systems/Quests/{BP_AshDialogue_Base, AC_AshVote, WBP_AshVote, BP_QuestTaskComponent_AshWorldState, BP_QuestTaskComponent_AshVote, BP_AshQuest_01_Bandits … BP_AshQuest_08_Outlook (8 Quests), BP_AshInterestPoint_Settlement, BP_AshPrisonCage}`, `/Game/Ash/Characters/NPCs/{BP_AshNpc_Base (Kind der ESRPG-NPC-Basis), BP_AshNpc_Merchant, BP_AshNpc_Innkeeper, BP_AshNpc_Healer, BP_AshNpc_Client (Auftraggeber), BP_AshNpc_BanditLeader_Informant, MH_Ash_Npc_{Merchant,Innkeeper,Healer,Client} (MetaHumans aus dem Creator)}`, `/Game/Ash/Core/Localization/{ST_Ash_Dialogue_Village, ST_Ash_Dialogue_Client, ST_Ash_Quests, ST_Ash_Journal, ST_Ash_UI, ST_Ash_Vision, ST_Ash_Skills, ST_Ash_Seal}`; Tabellenzeilen in ESRPG `DT_Dialogues`, `DT_DialogueReplies`, `DT_Quests`, `DT_JournalNotes`, `DT_TradeLists` (`Ash_Village_Trader`), `DT_Items` (`Quest_AshParchment`, `Quest_AshArtifact_Valley` aus Task 3) → `esrpg-changes.md`; Tags `Ash.Story.{BanditsCleared, LeaderSpared, LeaderKilled, ClientMissing, SettlementFound, ClientRescued, Awakened, GeneralKilled, SealRepaired, OutlookGiven}`
+- Create (Editor): `/Game/Ash/Systems/Quests/{BP_AshDialogue_Base, AC_AshVote, WBP_AshVote, BP_QuestTaskComponent_AshWorldState, BP_QuestTaskComponent_AshVote, BP_AshQuest_01_Bandits … BP_AshQuest_08_Outlook (8 Quests), BP_AshInterestPoint_Settlement, BP_AshPrisonCage, DT_AshQuestInfo (eine Zeile je QuestID: Group Haupt/Siedlung/Neben, Badge, Chapter, Place, RewardLine, TargetTag; Fenster-Vorgabe §3)}`, `/Game/Ash/Characters/NPCs/{BP_AshNpc_Base (Kind der ESRPG-NPC-Basis), BP_AshNpc_Merchant, BP_AshNpc_Innkeeper, BP_AshNpc_Healer, BP_AshNpc_Client (Auftraggeber), BP_AshNpc_BanditLeader_Informant, MH_Ash_Npc_{Merchant,Innkeeper,Healer,Client} (MetaHumans aus dem Creator)}`, `/Game/Ash/Core/Localization/{ST_Ash_Dialogue_Village, ST_Ash_Dialogue_Client, ST_Ash_Quests, ST_Ash_Journal, ST_Ash_UI, ST_Ash_Vision, ST_Ash_Skills, ST_Ash_Seal}`; Tabellenzeilen in ESRPG `DT_Dialogues`, `DT_DialogueReplies`, `DT_JournalNotes`, `DT_TradeLists` (`Ash_Village_Trader`), `DT_Items` (`Quest_AshParchment`, `Quest_AshArtifact_Valley` aus Task 3) → `esrpg-changes.md`; Tags `Ash.Story.{BanditsCleared, LeaderSpared, LeaderKilled, ClientMissing, SettlementFound, ClientRescued, Awakened, GeneralKilled, SealRepaired, OutlookGiven}`
 - Create: `Tools/add_dialogue.mjs`, `Tools/add_vote.mjs`, `Tools/add_quests.mjs`, `Tools/setup_quests.py`, `Tools/ash_tables/apply_quests.py`, `Tools/check_dialogue.py`, `Tools/check_vote.py`, `Tools/check_quests.py`, `docs/tests/week-12-checkliste.md`
 
 **Interfaces:**
@@ -233,9 +235,9 @@ Erfahrung je Stufe: `XPPerLevel = [20, 40, 70, 110, 160, 220, 290, 370, 460, 560
 | 5 | Das Siegel | Dialog Auftraggeber | `AshWorldState RequiredFlag Ash.Story.Awakened` (Siegel in der Ruine berühren) | Journal „Erwachen“ |
 | 6 | Die Ruine | automatisch nach 5 | `KillCharacter` General 1 (oder `ItemRequired Quest_AshArtifact_Valley`) ; 3 Chronik-Fragmente als `NOTE.*` an Interaktionspunkten | `GeneralKilled`; Notizen |
 | 7 | Reparatur | automatisch nach 6 | `AshWorldState RequiredSealState Repaired` | `SealRepaired`; Dialog Auftraggeber (kennt nur Teile) |
-| 8 | Ausblick | Dialog Auftraggeber | `TimeRemaining` 0 / Dialog-Ende | `OutlookGiven`; Journal „Ordensruine“; Slice-Ende-Einblendung `WBP_AshSliceEnd` („Danke fürs Spielen – hier endet der Vertical Slice“) |
+| 8 | Ausblick | Dialog Auftraggeber | `TimeRemaining` 0 / Dialog-Ende | `OutlookGiven`; Journal „Ordensruine“; Slice-Ende: Server ruft `BP_AshGameState.SliceEndStart` (Multicast); das Widget `WBP_AshSliceEnd` baut Paket 13 Task 6, bis dahin HUD-Meldung „Danke fürs Spielen – hier endet der Vertical Slice“ |
 
-- [ ] **Schritt 1: Texte** (Claude, S7even liest) — alle Dialogzeilen (ca. 120), Journal-Notizen (12), Quest-Texte, UI-Texte deutsch in `ST_Ash_*` (en-Spalte als Rohübersetzung), Namen als Platzhalter (`[Auftraggeber]`, `[Dorf]`) bis S7even Namen setzt (Konzept §48). Tabellenzeilen in `DT_Dialogues`/`DT_DialogueReplies` mit `ConditionsID`/`EventID` nach 0006, `DT_Quests` 8 Zeilen, `DT_JournalNotes`. Export. `esrpg-changes.md`.
+- [ ] **Schritt 1: Texte** (Claude, S7even liest) — alle Dialogzeilen (ca. 120), Journal-Notizen (12), Quest-Texte, UI-Texte deutsch in `ST_Ash_*` (en-Spalte als Rohübersetzung), Namen als Platzhalter (`[Auftraggeber]`, `[Dorf]`) bis S7even Namen setzt (Konzept §48). Tabellenzeilen in `DT_Dialogues`/`DT_DialogueReplies` mit `ConditionsID`/`EventID` nach 0006, `DT_AshQuestInfo` 8 Zeilen (ESRPG hat keine Quest-Tabelle), `DT_JournalNotes`. Export. `esrpg-changes.md`.
 - [ ] **Schritt 2: `BP_AshDialogue_Base`** (Claude, DSL `add_dialogue.mjs`) — Regel-Parser (Split an `.`/`&`), Zugriffe auf `AC_AshSkills`, Weltzustand, Inventar (`GetInventoryContainer_BPI → GetItemList`), ESRPG-Funktionen für Quest starten/Item geben (per `list_functions BP_PlayerManagerComponent`), Journal. `check_dialogue.py`: Antwort mit `SKILL.Melee.3` erscheint erst ab Stufe 3; `SETFLAG` setzt Flag auf dem Server, Client sieht es; `GIVE` legt Item ins Inventar; `GameQuery` wählt nach `ClientMissing` den zweiten Einstieg beim Wirt.
 - [ ] **Schritt 3: `AC_AshVote` + `WBP_AshVote`** (Claude, DSL `add_vote.mjs`) — wie Schnittstelle; `DoDialogueEvent VOTE.*` startet; Dialog-Ablauf: die Antwort wird erst „verbraucht“, wenn `OnVoteResolved` mit einem Ergebnis kommt (Dialog hält an `WaitingForVote`; bei `Undecided` zurück zur Frage).
 - [ ] **Schritt 4: NPCs** (Claude + S7even) — 4 MetaHumans im Creator (per MCP wie Teil 1 Task 2; S7even wählt Gesichter), Kleidung: ROG Robes auf MetaHuman (Skin-Transfer-Skript `Tools/setup_npc_clothing.py`; falls der Transfer scheitert: Fantasy-Characters-Kleidung als Platzhalter, als ❓-Optik markiert, **kein ESRPG-Low-Poly**), Plätze im Dorf (Händler am Markt, Wirt vor der Taverne, Heiler am Brunnen, Auftraggeber am Tor), Händlerliste `Ash_Village_Trader` (Verbände, Fackeln, Pfeile, Essen; kein Werkzeug über Stufe 1). Informant = Banditenführer-Klasse mit `AC_AshBandit` passiv + Dialog.
@@ -251,37 +253,45 @@ Erfahrung je Stufe: `XPPerLevel = [20, 40, 70, 110, 160, 220, 290, 370, 460, 560
 
 ## Paket 13
 
-### Task 6: Politur – HUD, Menü, Lokalisierung, Leistung, Tests, Release-Checkliste
+### Task 6: Interface – HUD, Fenster, Menüs (eigener Plan)
 
-**Files:**
-- Create (Editor): `/Game/Ash/UI/{WBP_AshHUD_Skin (Stil-Überschreibung), WBP_AshMainMenu (Kind ESRPG-Hauptmenü), WBP_AshSliceEnd}`, Icons für Ash-Status-Effekte (Unterkühlt, Frierend, Erschöpft, Nass) aus `Craft Resources Icons`/eigene; Localization Target `Ash` (Kulturen `de`, `en`)
-- Modify: `DefaultEngine.ini`/`DefaultGame.ini` (Localization, Packaging ohne `Dev/`), HLOD der Tal-Karte (Commandlet), Streaming-Einstellungen
-- Create: `Tools/check_perf.py` (Bilder/s an 5 Messpunkten), `Tools/check_localization.py`, `Tools/release_checklist.py` (Platzhalter-Scan), `docs/tests/release-checkliste.md`, `docs/tests/week-13-checkliste.md`
-
-**Interfaces:**
-- Consumes: alle Pakete; `docs/analysis/2026-10-01-offene-punkte.md` (bekannte Lücken), `docs/asset-inventory.md` §9 (❓/⚠️-Liste), `docs/reference/lager-lizenzen.md`, CC-BY-Liste.
-- Produces: HUD in eigener Optik (ESRPG-Widgets über Stil-Variablen/Texturen umgefärbt, keine Logik-Änderung), Hauptmenü mit „Neues Spiel / Laden / Koop beitreten / Einstellungen“ und Ash-Hintergrund; alle sichtbaren Texte deutsch, Englisch über `Localization Dashboard` kompiliert; `Dev/`, Test-Kisten (`Ash_Dev_TestKiste_*`), Kampfecke, Übungsplatz aus dem Build ausgeschlossen; 60 FPS-Ziel geprüft im **Standalone** (nicht PIE) an 5 Messpunkten (Dorf, Wald, Banditenlager, Ruine, Fluss) mit 2 Spielern; Release-Checkliste erfüllt.
-
-- [ ] **Schritt 1: Bekannte Lücken abarbeiten** — Liste aus `offene-punkte.md` Abschnitt B/C/D und den Handtest-Befunden aller Pakete sichten; Ruling je Punkt: beheben / dokumentiert verschieben (P1). Pflicht: Figur legt sich ins Bett; Bett-Freigabe ohne Abbauen; Status-Icons; Anzeige verschwindet bei offenen ESRPG-Fenstern; ESRPG `LoadData_BPI`-Fehler beim Laden mitten im Spiel; englisches Schild „The Inn“.
-- [ ] **Schritt 2: HUD und Menü** — Stil-Pass über ESRPG-Widgets (Farben, Rahmen-Texturen, Schrift) nur über Kind-Widgets/Materialien; Hauptmenü-Kind mit Ash-Hintergrund (Screenshot Tal), Lumen-Option bleibt; `BP_GameInstance.Singleplayer/MultiplayerStartLevel` → `L_AshValley` (`esrpg-changes.md`).
-- [ ] **Schritt 3: Lokalisierung** — Localization Target `Ash`, Gather (StringTables + `NSLOCTEXT`), Übersetzung `en` aus den ST-Spalten, Compile; `check_localization.py`: Kulturwechsel im Spiel ändert 5 Stichproben-Texte; keine fehlenden Schlüssel im Log.
-- [ ] **Schritt 4: Leistung** — HLOD-Neubau für `L_AshValley` (`WorldPartitionBuilderCommandlet -Builder=WorldPartitionHLODsBuilder`, Editor zu), Streaming-Abstand, Foliage-Cull (Lehre: ESRPG-Vorlage 48 m), Kreaturen/NPC-Nähe-Regel überall; Standalone-Messung `check_perf.py` (Start mit `-game`, 2 Instanzen, `stat fps` Mittelwert 30 s je Punkt) – Ziel ≥ 60 FPS 1440p auf dem Referenzrechner; unter 60 → Maßnahmenliste (VSM-Qualität, Lumen-Qualität, Schatten-Distanz, Nanite-Fallback) mit Messung je Maßnahme; Ergebnis in `docs/tests/week-13-checkliste.md`.
-- [ ] **Schritt 5: Automation-Tests** — Functional Tests in `L_AshTests` für Spec §6: Temperatur, Dodge, Parry, Fertigkeits-XP, Welt-Mana-Regeneration, Abstimmung (Einstimmigkeit/Zeitablauf), Siegel-Zustandswechsel – als Blueprint Functional Tests mit Filter `Ash.`, `AutomationTestToolset.RunTests` grün; die bestehenden `check_*.py` bleiben die PIE-Prüfungen.
-- [ ] **Schritt 6: Release-Checkliste** — `Tools/release_checklist.py`: scannt Content nach Verweisen auf ❓/⚠️-Vendor-Ordner und ESRPG-Low-Poly-Meshes in sichtbaren Ash-Klassen, listet CC-BY-Pakete für die Credits (`WBP_AshCredits`), prüft `Dev/` im Packaging-Ausschluss, Test-Kisten/Kampfecke entfernt, `SteamDevAppId` (480 bleibt bis zum eigenen Konto – Hinweis), Lizenzstufen „Personal“ (Umsatzgrenze) dokumentiert. Ergebnis `docs/tests/release-checkliste.md`.
-- [ ] **Schritt 7: Paketieren** — Shipping-Build (Windows, `-build -cook -stage -pak`) nach `G:\Game\Builds\Ash_slice_<Datum>\`; Start des Pakets, Hauptmenü, Neues Spiel, 5-Minuten-Lauf, Koop über Steam (AppId 480) mit zwei Rechnern oder zwei Instanzen.
-- [ ] **Schritt 8: Commit, Tag `week-13`**.
-
-**Abnahme:** Standalone ≥ 60 FPS an allen Messpunkten oder dokumentierte Abweichung mit Entscheidung von S7even; Automation-Tests grün; Release-Checkliste ohne offene Pflichtpunkte; Shipping-Build läuft.
+Eigener Umsetzungsplan `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md` (07.10.): sechs Tasks – Stil-Grundlage (Schriften, Farben, Pinsel, `BFL_AshUI`; läuft **vor Paket 9**), HUD-Gerüst mit Umbauweg (Entscheidung 0008), HUD „Hexer-Grundriss“, Fenster Teil 1 (Inventar, Tagebuch, Karte, Herstellen), Fenster Teil 2 (Fertigkeiten, Dialog und Abstimmung, Handel, Bauen, Beute, Tod, Zauberbuch, Schlafen, Vision), Menüs (Hauptmenü, Figurwahl, Pause, Einstellungen, Koop, Slice-Ende, Verbindungsfehler). Grundlage: `docs/proposals/2026-10-06-interface-vorgabe-hud.md` und `…-fenster.md`. Baut auf Paket 7e, 8 und 9–12; liefert `WBP_AshSliceEnd` (Task 5 ruft `SliceEndStart`), `WBP_AshPauseMenu` (Task 1 nutzt den Knopf „Fertigkeiten“), Stil-Grundlage für `WBP_AshSkillsWindow` (Task 1) und `WBP_AshVote` (Task 5). Abnahme und Tag `week-13` stehen dort.
 
 ---
 
 ## Paket 14
 
-### Task 7: Freundes-Test, Fehlerbehebung, Tag `slice-01`
+### Task 7: Politur – Lokalisierung, Leistung, Tests, Release-Checkliste
+
+**Files:**
+- Create (Editor): Localization Target `Ash` (Kulturen `de`, `en`); `/Game/Ash/UI/Menus/WBP_AshCredits` (Abspann mit Rollen und Lizenzliste, Band-Stil aus Paket 13)
+- Modify: `DefaultEngine.ini`/`DefaultGame.ini` (Localization, Packaging ohne `Dev/`), HLOD der Tal-Karte (Commandlet), Streaming-Einstellungen
+- Create: `Tools/check_perf.py` (Bilder/s an 5 Messpunkten), `Tools/check_localization.py`, `Tools/release_checklist.py` (Platzhalter-Scan), `docs/tests/release-checkliste.md`, `docs/tests/week-14-checkliste.md`
+
+**Interfaces:**
+- Consumes: alle Pakete; `docs/analysis/2026-10-01-offene-punkte.md` (bekannte Lücken), `docs/asset-inventory.md` §9 (❓/⚠️-Liste), `docs/reference/lager-lizenzen.md`, CC-BY-Liste.
+- Produces: Interface aus Paket 13 nachgezogen (Handtest-Befunde), Abspann; alle sichtbaren Texte deutsch, Englisch über `Localization Dashboard` kompiliert; `Dev/`, Test-Kisten (`Ash_Dev_TestKiste_*`), Kampfecke, Übungsplatz aus dem Build ausgeschlossen; 60 FPS-Ziel geprüft im **Standalone** (nicht PIE) an 5 Messpunkten (Dorf, Wald, Banditenlager, Ruine, Fluss) mit 2 Spielern; Release-Checkliste erfüllt.
+
+- [ ] **Schritt 1: Bekannte Lücken abarbeiten** — Liste aus `offene-punkte.md` Abschnitt B/C/D und den Handtest-Befunden aller Pakete sichten; Ruling je Punkt: beheben / dokumentiert verschieben (P1). Pflicht: Figur legt sich ins Bett; Bett-Freigabe ohne Abbauen; ESRPG `LoadData_BPI`-Fehler beim Laden mitten im Spiel; englisches Schild „The Inn“.
+- [ ] **Schritt 2: Interface-Nacharbeit** — Befunde aus den Handtests von Paket 13 (HUD, Fenster, Menüs) abarbeiten; Abspann `WBP_AshCredits` hinter „Credits“ im Hauptmenü mit Rollen und der Lizenzliste aus Schritt 6 (Fenster-Vorgabe Teil 3, Vorschlag 14); `BP_GameInstance.Singleplayer/MultiplayerStartLevel` → `L_AshValley` ist seit 29.09. gesetzt (`esrpg-changes.md`), hier nur prüfen.
+- [ ] **Schritt 3: Lokalisierung** — Localization Target `Ash`, Gather (StringTables + `NSLOCTEXT`), Übersetzung `en` aus den ST-Spalten, Compile; `check_localization.py`: Kulturwechsel im Spiel ändert 5 Stichproben-Texte; keine fehlenden Schlüssel im Log.
+- [ ] **Schritt 4: Leistung** — HLOD-Neubau für `L_AshValley` (`WorldPartitionBuilderCommandlet -Builder=WorldPartitionHLODsBuilder`, Editor zu), Streaming-Abstand, Foliage-Cull (Lehre: ESRPG-Vorlage 48 m), Kreaturen/NPC-Nähe-Regel überall; Standalone-Messung `check_perf.py` (Start mit `-game`, 2 Instanzen, `stat fps` Mittelwert 30 s je Punkt) – Ziel ≥ 60 FPS 1440p auf dem Referenzrechner; unter 60 → Maßnahmenliste (VSM-Qualität, Lumen-Qualität, Schatten-Distanz, Nanite-Fallback) mit Messung je Maßnahme; Ergebnis in `docs/tests/week-14-checkliste.md`.
+- [ ] **Schritt 5: Automation-Tests** — Functional Tests in `L_AshTests` für Spec §6: Temperatur, Dodge, Parry, Fertigkeits-XP, Welt-Mana-Regeneration, Abstimmung (Einstimmigkeit/Zeitablauf), Siegel-Zustandswechsel – als Blueprint Functional Tests mit Filter `Ash.`, `AutomationTestToolset.RunTests` grün; die bestehenden `check_*.py` bleiben die PIE-Prüfungen.
+- [ ] **Schritt 6: Release-Checkliste** — `Tools/release_checklist.py`: scannt Content nach Verweisen auf ❓/⚠️-Vendor-Ordner und ESRPG-Low-Poly-Meshes in sichtbaren Ash-Klassen, listet CC-BY-Pakete für die Credits (`WBP_AshCredits`), prüft `Dev/` im Packaging-Ausschluss, Test-Kisten/Kampfecke entfernt, `SteamDevAppId` (480 bleibt bis zum eigenen Konto – Hinweis), Lizenzstufen „Personal“ (Umsatzgrenze) dokumentiert. Ergebnis `docs/tests/release-checkliste.md`.
+- [ ] **Schritt 7: Paketieren** — Shipping-Build (Windows, `-build -cook -stage -pak`) nach `G:\Game\Builds\Ash_slice_<Datum>\`; Start des Pakets, Hauptmenü, Neues Spiel, 5-Minuten-Lauf, Koop über Steam (AppId 480) mit zwei Rechnern oder zwei Instanzen.
+- [ ] **Schritt 8: Commit, Tag `week-14`**.
+
+**Abnahme:** Standalone ≥ 60 FPS an allen Messpunkten oder dokumentierte Abweichung mit Entscheidung von S7even; Automation-Tests grün; Release-Checkliste ohne offene Pflichtpunkte; Shipping-Build läuft.
+
+---
+
+## Paket 15
+
+### Task 8: Freundes-Test, Fehlerbehebung, Tag `slice-01`
 
 **Files:** `docs/tests/slice-01-testlauf.md`, Artifact-Seite „Ash Slice-01 Testlauf“ (db `checks`), Fehlerliste `docs/analysis/<Datum>-slice-01-befunde.md`, Build `Ash_slice_rc<N>`
 
-**Interfaces:** Consumes: Shipping-Build (Task 6), Spec §1 Erfolgskriterium.
+**Interfaces:** Consumes: Shipping-Build (Task 7), Spec §1 Erfolgskriterium.
 
 - [ ] **Schritt 1: Testlauf planen** — Termin mit 1–3 Freunden, Build verteilen (Zip, Steam AppId 480 → alle brauchen Steam offen), Testbogen mit 15 Punkten entlang der Kette + Fragen (Spaß 1–5, Kampf fair?, Siegel/Mana verstanden?, Abstürze, fps).
 - [ ] **Schritt 2: Durchführung** — 2–3 Stunden, S7even hostet; Claude liest Logs der Hosts (`Saved/Logs`) nach dem Lauf, sammelt Befunde.
@@ -301,14 +311,15 @@ Erfahrung je Stufe: `XPPerLevel = [20, 40, 70, 110, 160, 220, 290, 370, 460, 560
 | 10 | 3 Siegel/Mana-Sicht/Heilung/Vision | Task 2 | 1,5 | Siegel steht bis Task 4 auf `L_AshTests` |
 | 11 | 4 Ruine/Kreaturen/General/Data Layers | Task 2, 3, Paket 7 (Banditen-Muster), Lager-Migrationen | 3 | S7even baut die Ruine parallel |
 | 12 | 5 Questkette/Dialoge/NPCs/Abstimmung | Task 3, 4, Paket 8 (Speichern) | 3 | Texte zuerst, S7even liest gegen |
-| 13 | 6 Politur/Leistung/Release-Checkliste | alle | 2 | HLOD mit geschlossenem Editor |
-| 14 | 7 Freundes-Test | Task 6 | 2 | Termin mit Freunden |
+| 13 | 6 Interface (eigener Plan, 6 Tasks) | 7e, 8, 9–12 (Task 1 sofort; Tasks 2–3 HUD nach Paket 10; Tasks 4–6 nach 12) | 7 | `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md` |
+| 14 | 7 Politur/Leistung/Release-Checkliste | alle | 2 | HLOD mit geschlossenem Editor |
+| 15 | 8 Freundes-Test | Task 7 | 2 | Termin mit Freunden |
 
-Summe 15 Wochen laut Spec-Plan; nach dem Tempo von Teil 1 (Pakete 1–7b in ~9 Kalendertagen) ist deutlich weniger realistisch, aber der Freundes-Test braucht einen echten Termin.
+Summe 22 Wochen laut Spec-Plan (davon 7 Interface); nach dem Tempo von Teil 1 (Pakete 1–7b in ~9 Kalendertagen) ist deutlich weniger realistisch, aber der Freundes-Test braucht einen echten Termin.
 
 ## Self-Review (Ergebnis)
 
-- **Spec-Abdeckung:** §4.2 Weltzustand → Task 2; Siegel/Magie/Mana-Sicht/Heilung/Aufmerksamkeit → Task 3 (+ Jagdtrupp Task 2/4); Fertigkeiten → Task 1 (Handwerk über die gebauten Berufe, Ruling dokumentiert); Quests/Dialoge/Abstimmung → Task 5 (0006, Einstimmigkeit); §4.4 Ruine/Kreaturen/General/Data Layers/NPCs → Task 4/5; §4.8 Loot (Artefakt + Unikat) → Task 4; §4.9 alle 8 Schritte → Task 5 Tabelle; §5 Pakete 9–14 → Tasks 1–7; §6 Automation-Tests/Performance/Release-Checkliste → Task 6; §1 Erfolgskriterium → Task 7. Nicht in Teil 2: Paket 7 Rest und Paket 8 (Voraussetzungen, Teil 1), Schild/Beidhändigkeit (P1), Ruf (P1, Regel `REP.*` liefert `true`).
+- **Spec-Abdeckung:** §4.2 Weltzustand → Task 2; Siegel/Magie/Mana-Sicht/Heilung/Aufmerksamkeit → Task 3 (+ Jagdtrupp Task 2/4); Fertigkeiten → Task 1 (Handwerk über die gebauten Berufe, Ruling dokumentiert); Quests/Dialoge/Abstimmung → Task 5 (0006, Einstimmigkeit); §4.4 Ruine/Kreaturen/General/Data Layers/NPCs → Task 4/5; §4.8 Loot (Artefakt + Unikat) → Task 4; §4.9 alle 8 Schritte → Task 5 Tabelle; §5 Pakete 9–15 → Tasks 1–8 (Interface = Paket 13, eigener Plan); §6 Automation-Tests/Performance/Release-Checkliste → Task 7; §1 Erfolgskriterium → Task 8. Nicht in Teil 2: Paket 7 Rest und Paket 8 (Voraussetzungen, Teil 1), Schild/Beidhändigkeit (P1), Ruf (P1, Regel `REP.*` liefert `true`).
 - **Platzhalter:** keine „TBD“. Schritte mit ESRPG-Signaturen nennen Asset, Werkzeug und Erwartung (Arbeitsweise Teil 1). Konzeptbilder der Vision dürfen Platzhalter sein (gekennzeichnet).
 - **Typ-Konsistenz:** `AC_AshSkills.AddSkillXP/GetSkillLevel` (Task 1 → 5 `SKILL.*`); `BP_AshWorldState.SetStoryFlag/HasStoryFlag/SetSealState/ModifyMana/AddAttention/ApplyRegionVisuals` (Task 2 → 3, 4, 5); `BPI_AshManaVisible` (Task 3); `BP_AshCreatureNest`, `BP_AshEnemy_Hound` (Task 4 → Task 2 Jagdtrupp, Task 5 Quest 4); `AC_AshVote.StartVote/OnVoteResolved` (Task 5); Tags `Ash.Story.*` einheitlich (Liste in Task 5).
 - **Review Focus:** 1 → Task 1 Schritt 6; 2 → Task 2 Schritt 7; 3 → Task 3 Schritt 8; 4 → Task 4 Schritt 7; 5 → Task 5 Schritt 6; 6 → Task 5 Schritt 7.

@@ -245,3 +245,15 @@ Mischformen sind möglich (z. B. A fürs HUD, B für Buch und Karte). Für alle 
 
 Nächster Schritt (wenn gewünscht): Bildrunde mit drei Mockups desselben Spielmoments (Abend, Regen, Lagerfeuer,
 Gegner in Zielerfassung) für A, B und C, danach Fragen 1–9 als Fragerunde.
+
+### Umsetzungsplan (07.10., 12:30)
+
+S7even: „mach das interface als separates paket“. Plan `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md` (Entwurf, zur Abnahme): sechs Tasks (Stil-Grundlage, HUD-Gerüst mit Umbauweg 0008, HUD, Fenster Teil 1, Fenster Teil 2, Menüs), 7 Wochen laut Spec-Takt. Politur wird Paket 14, der Freundes-Test Paket 15 (Plan Teil 2, Spec §5/§6/§10 und die Verweise in week-02-Checkliste, mesh-quellen, place_test_chests.py, offene-punkte nachgezogen). Vorgabe §20: Punkte 2, 4, 7, 8, 9, 11, 12 im Plan entschieden bzw. erledigt.
+
+**Antworten der Fragen-Seite (07.10., 11:57, Seite `TqDYkemBA7qWFS23kxr1M6`):** 1 kein Fenster-Ring, Q und E weg; Tasten Tab Inventar („da kann man ja auch umschalten“), K Fähigkeiten, J Questlog, M Karte → Zauberbuch wird Reiter im Inventar, Reiter-Wechsel mit Q/E als Vorschlag (Bestätigung offen). 2 Hauptmenü-Bild: Hang über dem Dorf, Abend 19:30. 3 HUD früh, nach Paket 10. 4 Ausführung je Task mit Bauer und Prüfer. Plan, Vorgaben und Teil 2 nachgezogen.
+
+**Bauen geändert (Chat „Tests“, 07.10. 12:33–13:45):** S7even: „alle Hausteile als Items, wie bei Conan und ARK“; gebaut: 15 Holz- und 15 Steinteile als Gegenstände, Setzen aus Inventar/Schnellleiste, Bau-Rad raus, Hammer gibt Teil (Aufheben) bzw. Rohstoffe (Zerstören) zurück. Folge fürs Interface: Vorschlag 10 (Bau-Fenster) entfällt; Ersatz Setz-Hinweis + Hammer-Menü + Gruppe „Bauteile“ im Herstellen (Vorgabe §10, Plan Task 5); Entscheidung Fenster ganz weg oder schlank offen (§20 Punkt 15).
+
+**07.10., 14:05 (S7even):** „setzen wie in ARK, farblich abgesetzt“ → kein Bau-Fenster, Setzen aus der Schnellleiste; Bauteile mit getöntem Platz-Hintergrund (Holz ocker, Stein schiefer) in Inventar, Schnellleiste, Rezeptliste. Offen bleibt nur Q/E für Reiter.
+
+**07.10., 14:10 (S7even):** Q/E für Reiter bestätigt, aber nur bei offenem Fenster oder Menü; in der Welt bleiben Q und E für künftige Spielmechaniken frei. Damit sind alle Vorfragen zu Paket 13 beantwortet.

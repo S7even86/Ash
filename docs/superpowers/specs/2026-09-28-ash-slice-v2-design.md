@@ -218,17 +218,18 @@ Alle Namen sind Platzhalter (V1 §48).
 | 10 | Weltzustand, Siegel, Mana-Sicht, Heilung mit Welt-Mana, Aufmerksamkeit | 4, 6 | 3 | Siegel erwacht |
 | 11 | Ruine (Level Instance, Data Layers), Skelett-Wache, Jagdtier, General mit 2 Phasen | 7, 10 | 3 | Boss besiegbar |
 | 12 | Questkette, Dialoge, 4 NPCs, Abstimmung, Vision-Sequenz, Journal, Texte DE/EN | 10, 11 | 3 | Kette durchspielbar |
-| 13 | Politur: HUD-Optik, Menü, Lokalisierung, Performance (VSM, HLOD, LODs), Automation-Tests, Release-Checkliste Lizenzen | alle | 2 | stabil |
-| 14 | Freundes-Test (1–4 Spieler, 2–3 h), Bugfix, Tag `slice-01` | 13 | 2 | **Slice fertig** |
+| 13 | Interface: HUD „Hexer-Grundriss“, Fenster, Menüs, Figurwahl, Einstellungen, Slice-Ende (Vorgaben 06./07.10., eigener Plan) | 7, 8, 9–12 | 7 | sieht aus wie Ash |
+| 14 | Politur: Lokalisierung, Performance (VSM, HLOD, LODs), Automation-Tests, Release-Checkliste Lizenzen, Abspann | alle | 2 | stabil |
+| 15 | Freundes-Test (1–4 Spieler, 2–3 h), Bugfix, Tag `slice-01` | 14 | 2 | **Slice fertig** |
 
-Summe 26,5 Wochen; Ziel 20–26 durch Überschneidungen (S7even-Weltbau parallel zu Claude-Logik).
+Summe 33,5 Wochen (07.10.: Interface-Paket 13 mit 7 Wochen eingeschoben); Ziel 26–32 durch Überschneidungen (S7even-Weltbau parallel zu Claude-Logik).
 
 ## 6. Qualität und Test
 - Wöchentliche Checkliste (5–10 Punkte) von Claude, Feedback von S7even im Chat.
 - Vor jeder Übergabe: Kompilieren mit Warnungen als Fehler; Karte lädt; Automation-Tests (Blueprint Functional Tests in `L_AshTests`, Filter `Ash.`): Temperatur-Formel, Dodge-Fenster, Parry-Fenster, Fertigkeits-XP, Welt-Mana-Regeneration, Abstimmung (Einstimmigkeit, Zeitablauf), Siegel-Zustandswechsel.
 - Koop-Regel: nichts ist fertig, bevor es mit Host und Client lief.
-- Performance: 60 FPS in 1440p; Messung nach Paket 1 (VSM), 2 (MetaHuman ×2) und 13.
-- Release-Checkliste (Paket 13): alle ❓/⚠️-Platzhalter aus dem Inventar ersetzt oder belegt.
+- Performance: 60 FPS in 1440p; Messung nach Paket 1 (VSM), 2 (MetaHuman ×2) und 14.
+- Release-Checkliste (Paket 14): alle ❓/⚠️-Platzhalter aus dem Inventar ersetzt oder belegt.
 
 ## 7. Risiken und Alternativen
 
@@ -273,3 +274,4 @@ Jahreszeiten-Optik und -Wechsel · Ordensruine als Sitz · Siedlungsverwaltung, 
 | 2026-09-28 | Lizenz-Regel: Platzhalter erlaubt, vor Release ersetzen | 4.16 |
 | 2026-10-03 | Wetter: Abfolgen je Jahreszeit/Tageszeit, bewölkt, Regenstärke, Spieltag 60 Min (Schritt 1 gebaut) | Fragerunde Wetter |
 | 2026-10-04 | Kampf: Lock-on, Treffer nach Richtung, Block nur vorn, Ich-Sicht mit Schulter-Rückfall, Banditen-Gruppen-KI, Anführer-Spezialangriff, Wölfe 2–3, Lager neu besetzt, Respawn am letzten Bett, Wiederbeleben im Koop, kein Eigenbeschuss, Reparatur, Schadenszahlen aus, Lebensbalken nur am Ziel | Fragerunde Kampf |
+| 2026-10-07 | Interface als eigenes Paket 13 (HUD, Fenster, Menüs nach den Interface-Vorgaben, 7 Wochen); Politur → Paket 14, Freundes-Test → Paket 15; Summe 33,5 Wochen | Interface-Runden 06./07.10., Entscheidung S7even 07.10. |

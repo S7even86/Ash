@@ -1,6 +1,6 @@
 # Entwickler-Hilfe (Plan v2, Task 1 Koop-Test): zwei Test-Kisten hinter den PlayerStarts mit ESRPG-Debug-Beutelisten,
 # weil beim direkten PIE-Start kein Startinventar vergeben wird (ESRPG gibt es nur über Hauptmenü → Neues Spiel).
-# Label "Ash_Dev_*", Ordner "Ash/Dev". VOR DEM RELEASE ENTFERNEN (Release-Checkliste, Paket 13).
+# Label "Ash_Dev_*", Ordner "Ash/Dev". VOR DEM RELEASE ENTFERNEN (Release-Checkliste, Paket 14).
 import unreal
 
 MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt"

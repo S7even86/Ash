@@ -103,7 +103,7 @@ _Kandidaten, Käufe, Lager_
 ## 7 · Planung und Spielkonzept
 _Pläne abnehmen, Reihenfolge, nächste Stufen_
 
-- [ ] **p1 · Plan v2 Teil 2 abnehmen** (du) – Pakete 9–14: Fertigkeiten, Siegel und Mana, Ruine und General, Questkette, Politur, Freundes-Test. Datei docs/superpowers/plans/2026-10-06-ash-slice-v2-teil2.md, Status Entwurf. Erst danach wird gebaut.
+- [ ] **p1 · Plan v2 Teil 2 abnehmen** (du) – Pakete 9–15: Fertigkeiten, Siegel und Mana, Ruine und General, Questkette, Interface (eigener Plan 07.10.), Politur, Freundes-Test. Datei docs/superpowers/plans/2026-10-06-ash-slice-v2-teil2.md, Status Entwurf. Erst danach wird gebaut.
 - [ ] **p2 · Vier Punkte für Teil 2 (vor Paket 10/11)** (du) – Namen für Dorf, Auftraggeber und NPCs; Taste für die Mana-Sicht; die drei Bilder der Vision; ob „[SCANS] Ruined Crypt“ für den Siegelraum ins Projekt kommt. Die nicht committete Lore in konzept-v1.md liefert Stoff für die Vision-Bilder.
 - [ ] **p3 · Bau-Pläne für 7c, 7d, 7e und 8 schreiben lassen?** (du) – 7c Waffen, 7d Wolf, 7e Tod/Grab/Wiederbeleben, 8 Bauen mit Flagge, Speicher-Sperre, Koop-Laden, Temperatur/Müdigkeit je Spieler, LoadData-Fehler. Müssen vor Paket 9 fertig sein; Pläne gibt es nur für 7a und 7b.
 - [ ] **p4 · Reihenfolge der nächsten Bauabschnitte** (du) – Vorschlag: 7c → 7d → 7e → 8 (Tag slice-loop), dazwischen Wetter-Rest (Schritte 2–4), danach GASP-Spike (≤ 2 Tage) und Animations-Kapitel. Passt das, oder anders?

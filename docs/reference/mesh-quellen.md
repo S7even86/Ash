@@ -5,7 +5,7 @@ Zusammenführung aus drei Recherchen (nur gelesen, kein Editor):
 - `mesh-quellen-platte.md` – was im Projekt, auf E/F/G/I und in den Repos schon liegt (nur belegte Lizenzen)
 - `mesh-quellen-web.md` – Alternativen auf Fab/Megascans 2026 für die Lücken, mit Preisen ([V] verifiziert / [S] Suchtreffer / [?] unklar)
 
-**Grundregel Leistung:** Statische Architektur/Fels → Nanite an (gleicht fehlende LODs aus). Vegetation → LODs + Impostor behalten (Project Nature) oder Nanite-Foliage (Quixel Megaplants, PVE). Skeletal Meshes → LODs im Editor erzeugen (kein Nanite). Texturen beim Import auf **4K begrenzen** (Max Texture Size), 8K-Pakete nur für Hero-Assets. Budget-Referenz: 60 FPS in 1440p auf RTX 5080; heute 50 FPS im PIE mit dem Quixel-Dorf (Editor-Overhead, Messung ohne Editor in Paket 13).
+**Grundregel Leistung:** Statische Architektur/Fels → Nanite an (gleicht fehlende LODs aus). Vegetation → LODs + Impostor behalten (Project Nature) oder Nanite-Foliage (Quixel Megaplants, PVE). Skeletal Meshes → LODs im Editor erzeugen (kein Nanite). Texturen beim Import auf **4K begrenzen** (Max Texture Size), 8K-Pakete nur für Hero-Assets. Budget-Referenz: 60 FPS in 1440p auf RTX 5080; heute 50 FPS im PIE mit dem Quixel-Dorf (Editor-Overhead, Messung ohne Editor in Paket 14, Politur).
 
 **Lizenz:** ✅ = in der Fab-Bibliothek belegt (Personal/Professional/UE Marketplace = kommerziell nutzbar); „Personal“ allein bis 100 k $ Umsatz; CC-BY = Credits. Kaufoptionen sind mit Preis markiert.
 

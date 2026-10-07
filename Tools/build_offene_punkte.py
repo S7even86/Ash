@@ -167,7 +167,7 @@ BLOCKS = [
     ]),
     ("p", "7 · Planung und Spielkonzept", "Pläne abnehmen, Reihenfolge, nächste Stufen", [
         ("p1", "du", "Plan v2 Teil 2 abnehmen",
-         "Pakete 9–14: Fertigkeiten, Siegel und Mana, Ruine und General, Questkette, Politur, Freundes-Test. Datei docs/superpowers/plans/2026-10-06-ash-slice-v2-teil2.md, Status Entwurf. Erst danach wird gebaut."),
+         "Pakete 9–15: Fertigkeiten, Siegel und Mana, Ruine und General, Questkette, Interface (eigener Plan 07.10.), Politur, Freundes-Test. Datei docs/superpowers/plans/2026-10-06-ash-slice-v2-teil2.md, Status Entwurf. Erst danach wird gebaut."),
         ("p2", "du", "Vier Punkte für Teil 2 (vor Paket 10/11)",
          "Namen für Dorf, Auftraggeber und NPCs; Taste für die Mana-Sicht; die drei Bilder der Vision; ob „[SCANS] Ruined Crypt“ für den Siegelraum ins Projekt kommt. Die nicht committete Lore in konzept-v1.md liefert Stoff für die Vision-Bilder."),
         ("p3", "du", "Bau-Pläne für 7c, 7d, 7e und 8 schreiben lassen?",

@@ -20,16 +20,19 @@ Startwerte für den Feinschliff im Spiel.
 - **Rahmen:** Fenster füllen den Bildschirm, Rand 2,2 % oben/unten und 3 % seitlich. Dahinter die Spielwelt abgedunkelt
   (Helligkeit ~40 %) und unscharf, keine Vollfläche.
 - **Kopfzeile** (Inventar, Tagebuch, Karte, Herstellen): links Gewicht „23 / 60“ und Münzen mit Symbol; Mitte der
-  Fenstername in Oswald-Versalien (1,6 em) mit den Nachbar-Fenstern klein daneben („‹ Tagebuch · Inventar · Karte ›“);
-  rechts Berufsname klein, Stufe groß, XP-Leiste 7 %, Schließkreuz. Reihenfolge der Nachbarn: Tagebuch ‹ Inventar › Karte,
-  Wechsel mit Q/E; direkte Tasten I Inventar, J Tagebuch, M Karte; Herstellen öffnet an der Station mit E.
-- **Reiter:** Reiter innerhalb eines Fensters wechseln immer mit Tab (vor) und Shift+Tab (zurück); Q/E bleiben dem
-  Wechsel zwischen Nachbar-Fenstern vorbehalten. Welche Welt-Aktion ESRPG auf Tab legt, steht in `DefaultInput.ini`; bei
-  offenem Fenster fängt das Ash-Kind-Widget Tab ab (siehe Fußzeile).
+  Fenstername in Oswald-Versalien (1,6 em) ohne Nachbar-Fenster (S7even 07.10.: kein Nachbar-Ring, kein Q/E-Wechsel);
+  rechts Berufsname klein, Stufe groß, XP-Leiste 7 %, Schließkreuz. Tasten (07.10.): Tab Inventar (I bleibt zusätzlich),
+  K Fertigkeiten und Berufe, J Tagebuch, M Karte; Herstellen öffnet an der Station mit E; das Zauberbuch ist ein Reiter des
+  Inventars (Rucksack · Zauberbuch).
+- **Reiter:** Reiter innerhalb eines Fensters wechseln mit E (vor) und Q (zurück) oder per Klick (S7even 07.10.: nur bei offenem
+  Fenster oder Menü; in der Welt bleiben Q/E frei für Spielmechaniken); Tab ist die Inventar-Taste (ESRPG `ToggleHUD`) und schließt jedes andere Fenster; bei
+  offenem Fenster fängt das Ash-Kind-Widget Q/E ab (siehe Fußzeile), damit kein Emote-Menü aufgeht.
 - **Flächen:** Kasten `rgba(10,10,12,.74)` über abgedunkelter Welt, `rgba(10,10,12,.88)` über heller Szene (Titelbild, Koop; Rückmeldung 07.10.: zu durchsichtig liest sich nicht), Linie `rgba(255,255,255,.14)`; gewählte Zeile/Zelle Goldrahmen `#D9A84A`;
   Hauptkästen mit Gold-Eckmarken (1,2 %); Kopfbalken in Kästen 1 px Linie unten, Titel Oswald 1,15 em Versalien.
 - **Raster:** Zellen quadratisch, 5 bis 6 breit, Lücke 0,35 %; Zahl unten rechts, Haltbarkeit als dünner Strich im
-  Platz; Qualität als Rahmenfarbe (einfach grau, gut grün `#8FC27A`, meisterhaft gold), Quest-Gegenstände gestrichelt gold.
+  Platz; Qualität als Rahmenfarbe (einfach grau, gut grün `#8FC27A`, meisterhaft gold), Quest-Gegenstände gestrichelt gold;
+  Bauteile (Gegenstandstyp `Building`) mit getöntem Platz-Hintergrund (Holz ocker `#4A3A22`, Stein schiefer `#3A3F46`, 60 %),
+  damit sie sich in Inventar, Schnellleiste und Rezeptliste abheben (S7even 07.10.: „farblich abgesetzt“).
 - **Tooltip:** dunkler Kasten `rgba(6,6,8,.92)` mit Goldlinie, mindestens 16 % breit: Name (Oswald 1,25 em), Typ und
   Qualität klein, dann Zeilen Wert links, Zahl rechts.
 - **Fußzeile:** Tastenhinweise rechts (Taste als Kästchen, Oswald), Esc schließt immer. Tasten der Figur (Action-Mappings
@@ -58,7 +61,7 @@ und `UI_ItemToolTip` als Kinder mit neuer Optik, Kategorien über `UI_CategorySe
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Kopfzeile | | „Tagebuch“, Nachbarn ‹ Karte · Tagebuch · Inventar ›; rechts vor dem Berufsfeld klein „Tag 3 · 19:40“ (einzige Tagesanzeige im Spiel, HUD §1 „Tag nur im Tagebuch“; Ergänzung 07.10.) |
+| Kopfzeile | | „Tagebuch“ (Taste J); rechts vor dem Berufsfeld klein „Tag 3 · 19:40“ (einzige Tagesanzeige im Spiel, HUD §1 „Tag nur im Tagebuch“; Ergänzung 07.10.) |
 | Linke Spalte | 30 % breit | Questliste in Gruppen (Hauptquest, Siedlung, Nebenquests, Erledigt mit Zähler; später auch Orden, Erkundung, Hinweise, Notizen): Gruppenkopf gold in Versalien, Zeile mit Wappen-Symbol 2,2 %, Name, Ort klein, rechts die Rautenkette der Schritte (gefüllt = erledigt); gewählte Quest Goldrahmen; erledigte gedimmt mit Haken |
 | Mittlere Spalte | 28 % breit | Kennzeile mit Siegel-Abzeichen (Ring 2,6 %) „Hauptquest · Kapitel 1 · Aktiv“; „Ziele“ mit Haken (erledigt, durchgestrichen) und offenem Goldring (aktuell fett); „Belohnung“ als eine Zeile mit Symbolen (Münzen, Gegenstände; im Slice laut Plan Teil 2 Task 5 nur Münzen bei Quest 1; keine Berufs-Erfahrung, Berufe steigen nur durch Herstellen, Plan Teil 2 Task 1); Knöpfe Verfolgen (gold gefüllt) · M Auf der Karte. **Kein Kartenausschnitt** (Beschluss 06.10.) |
 | Rechte Spalte | Rest (~32 %) | Erzähltext: Titel gold in Versalien, Erzähltext Cormorant Garamond 1,25 em, zwei bis drei Absätze, in der Stimme der Gruppe; Hinweise (Zettel, Aussagen) werden hier als Fundstücke ergänzt |
@@ -72,14 +75,14 @@ Task 5 (§20 Punkt 13). ESRPG: `UI_Journal`, `UI_ActiveQuest`, `UI_JournalNote` 
 (`BP_QuestTaskComponent_*` der laufenden `BP_AshQuest_*`); Titel und Erzähltext aus `DT_JournalNotes` (NoteID = QuestID).
 ESRPG hat keine Quest-Tabelle (`STR_Quest` ist nur das Laufzeit-Struct, Belohnungen sitzen in `CompleteQuestStage` der
 Questklasse): Abzeichen, Gruppe (Haupt/Siedlung/Neben) und Belohnungszeile kommen aus einer neuen Ash-Tabelle
-`DT_AshQuestInfo` (eine Zeile je QuestID, auch für erledigte Quests lesbar). Plan Teil 2 Task 5 nennt noch `DT_Quests`
-und ist entsprechend nachzuziehen (§20).
+`DT_AshQuestInfo` (eine Zeile je QuestID, auch für erledigte Quests lesbar). Plan Teil 2 Task 5 nennt seit 07.10.
+`DT_AshQuestInfo`.
 
 ## 4. Karte (Vorschlag 19)
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Kopfzeile | oben, über der Karte | wie §1, Nachbarn ‹ Inventar · Karte · Tagebuch › |
+| Kopfzeile | oben, über der Karte | wie §1 (Taste M) |
 | Karte | Vollbild | Pergament in Grün-Sepia: Papier `#8F8A6E`, Wasser `#6E8783`, Wald `#6D7452`, Berge `#7C7562`, Wege hell gestrichelt `#D8CBA0`, Tinte `#2F2A20`; unerkundete Ränder als dunkle Vignette (12 % weich) |
 | Marker | auf der Karte | Orte als Schild 2,6 × 3 % mit Goldsymbol und Name darunter; unbekannte Orte gedimmt mit „?“; Lager-Schild; Grab (= letzter Tod); Mitspieler grün mit Name; du als Pfeil; Questziel als gestrichelter Goldkreis 4 % („hier ungefähr“); eigene Marker als Pin |
 | Infokasten | unten Mitte, min. 22 % breit | Ortsname Versalien + eine Zeile (Dienste, Hinweis) |
@@ -94,12 +97,12 @@ Aufwand mittel bis groß, Paket 13 oder P1); Minikarte bleibt aus (Beschluss 06.
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Kopfzeile | | „Herstellen“; Reiter Herstellen · Reparieren · Lager (Tab / Shift+Tab) |
+| Kopfzeile | | „Herstellen“; Reiter Herstellen · Reparieren · Lager (Q/E) |
 | Linke Spalte | 30 % | Rezepte in Gruppen (Werkzeug, Überleben, Waffen, Bau …) mit Gruppenkopf (Symbol + Versalien); Zeile: Symbolkasten 2,6 %, Name, Statuszeile grün „Alle Teile da“ oder rot „Leder fehlt 1“ / „Bauplan fehlt“, rechts Qualität; gewählt Goldrahmen |
 | Mitte | 1fr | Bild 8 %, Name Versalien 1,3 em, Ressourcenzeilen (Symbolkasten, Name, „8 / 2“ grün oder rot), Dauer-Zeile, Knöpfe Enter Herstellen (gold gefüllt) · F Anheften (angeheftetes Rezept erscheint als HUD-Zeile), „Im Rucksack: 0“ |
 | Rechte Spalte oben | 26 % | Wertekasten: Schaden, Fällen, Haltbarkeit, Gewicht; Berufsleiste „Holz und Bauhandwerk · Stufe 2 · 40 %“ |
 | Rechte Spalte unten | 26 % | Stationskasten: Name + wer gerade dort arbeitet („Mara arbeitet hier“), Brennstoffleiste (nur Feuerstellen: Lagerfeuer, Ofen; Brennstoff und Brenndauer), Warteschlange 6 Plätze mit Fortschrittsstrich, Knöpfe Alle · 10 · Leeren |
-| Fußzeile | rechts | Enter Herstellen · Tab Reiter · Esc Zurück |
+| Fußzeile | rechts | Enter Herstellen · Q/E Reiter · Esc Zurück |
 
 Gilt für alle Stationen gleich; Lagerfeuer und Ofen zeigen zusätzlich die Brennstoffleiste und ihr eigenes Inventar als
 Reiter „Lager“. Reparieren ist der zweite Reiter (bestehender Knopf aus `WBP_AshWorkbenchContainer`).
@@ -120,7 +123,7 @@ Zauberbuch = 19 (Skyrim-Liste). Die gemeinsamen Regeln aus §1 gelten; Fenster, 
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Kopfzeile | | „Fertigkeiten“, Nachbarn ‹ Inventar · Fertigkeiten · Tagebuch › |
+| Kopfzeile | | „Fertigkeiten“ (Taste K) |
 | Reiter | unter der Kopfzeile | „Fertigkeiten“ und „Berufe“ (Tab); beide Listen können auch untereinander auf einer Seite stehen, wenn der Platz reicht (Slice: 3 + 3 Zeilen, also eine Seite) |
 | Liste | links, 1,3 Anteile | Zeile je Fertigkeit: Symbolkasten 2,6 %, Name, darunter klein der nächste Vorteil („Stufe 4: +10 % Nahkampfschaden“), Erfahrungsleiste 12 % × 0,6 % zur nächsten Stufe (Fertigkeiten Ausdauer-Gelb `#D9B24A`, Berufe Erfahrung-Grün `#8FB36A`, Farben aus HUD §3), Stufe groß rechts (Oswald 1,4 em); gewählte Zeile Goldrahmen; Gruppenkopf „Berufe“ klein in Versalien |
 | Karte | rechts, 1 Anteil, Gold-Eckmarken | Name (1,5 em), Zeile „Stufe 3 von 10 · 45 / 70 Erfahrung · wächst durch Treffer mit Nahkampfwaffen (+4), Paraden (+6), Kills (+10)“, darunter alle Vorteile als Kästen: erreicht mit Haken, kommende mit Schloss und halb gedimmt; Text je Vorteil eine Zeile |
@@ -130,7 +133,7 @@ Alle Zahlen sind Beispielwerte aus Plan Teil 2 Task 1 (Nahkampf: Stufe 2 Ausdaue
 +10 %, Stufe 6 Parry-Fenster; XPPerLevel 20/40/70/110 …); verbindlich bleiben `DT_AshSkills` und `DT_Skills`.
 Nichts ist klickbar außer Zeilen und Reitern: Fertigkeiten und Berufe wachsen durch Tun (Entscheidung 0002 und Crafting
 Nr. 20/22). Werte: Fertigkeiten Stufen 1–10 (Nahkampf, Fernkampf, Überleben), Berufe Stufen 1–5 (Holz und Bauhandwerk,
-Leder und Schneidern, Schmieden). Öffnen über das Pausemenü („Fertigkeiten“) und eine eigene Taste (Vorschlag K, offen).
+Leder und Schneidern, Schmieden). Öffnen über das Pausemenü („Fertigkeiten“) und Taste K (S7even 07.10.).
 Aufstiegs-Meldung bleibt die HUD-Zeile aus der HUD-Vorgabe.
 
 ESRPG: eigenes `WBP_AshSkillsWindow` mit `WBP_AshSkillRow` (Plan Teil 2 Task 1 Schritt 4), Berufe-Zeilen aus
@@ -161,7 +164,7 @@ Task 5 Schritt 3), Bedingungs-Etiketten aus `BP_AshDialogue_Base.CheckConditions
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Kopfzeile | | „Handel“, Nachbarn ‹ Inventar · Handel · Tagebuch › |
+| Kopfzeile | | „Handel“ |
 | Links | 1 Anteil, ab 4 % Rand | deine Kategorie-Symbole und dein Raster 5 breit (wie Inventar) |
 | Rechts | 1 Anteil, Kasten mit Gold-Eckmarken | Kopf: Münzen des Händlers links, Name und Rolle rechts („Albrecht · Händler“); Raster 5 breit mit seinen Waren |
 | Tooltip | an der Zelle | Name, Typ und Qualität, „Verkauf 13 (182)“ (du bekommst 13, Wert 182) bzw. „Preis 18“, Gewicht, Haltbarkeit |
@@ -173,21 +176,28 @@ ESRPG: `UI_TradeList`, `UI_TradingItem`, `UI_SelectedTradingItemInfo` als Kinder
 
 ## 10. Bauen (Vorschlag 10)
 
+> **Geändert 07.10. (S7even): alle Hausteile werden Gegenstände.** Fundament, Wand, Dach, Tür, Fenster, Stationen und
+> Einrichtung stellt man an der Werkbank her (ESRPG-Gegenstandstyp `Building`, Handle „Building“); sie liegen im Inventar
+> und werden aus Inventar/Schnellleiste gesetzt, Abreißen gibt das Teil zurück. Rohstoffe werden beim Herstellen verbraucht,
+> nicht beim Setzen. Das Raster unten zeigt deshalb nur noch getragene Teile, der Zähler = Anzahl im Inventar statt „wie oft
+> baubar“; ob das Fenster überhaupt bleibt oder nur die Schnellleiste genutzt wird, wird beim Bauplan festgelegt.
+
+**Entschieden 07.10. (S7even: „setzen wie in ARK“):** kein eigenes Bau-Fenster, Setzen aus der Schnellleiste; Bauteile
+sind farblich abgesetzt (§1 Raster). Das Interface zeigt stattdessen:
+
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Fenster | über der Welt, Rand 8 % seitlich, 2,6 % oben/unten, Welt leicht abgedunkelt | das Geisterteil bleibt hinter dem Fenster sichtbar |
-| Reiter | oben | Bauteile · Stationen · Einrichtung; Wechsel mit Tab / Shift+Tab |
-| Werkstoffe | links, 14 % | Textliste mit Symbol: Holz, Stein, Lehm, Flagge; gewählt Goldbalken links |
-| Raster | Mitte | Zellen 4 breit (einzige Ausnahme von §1: große Kacheln, damit das Teil als Vorschau lesbar bleibt), Symbol des Teils, Zähler unten rechts „wie oft baubar“; nicht baubare gedimmt; gewählt Goldrahmen |
-| Detail | rechts, 20 % | Name, „Benötigt“ als Zeilen (Symbolkasten, Name, „12 / 4“ grün oder rot), Beschreibung zwei Sätze, „Baubar: 3 ×“ |
-| Fußzeile | | links Flaggen-Hinweis mit Symbol („Ohne Flagge nur Bettrolle und Lagerfeuer“), rechts Leer Wählen · R Drehen · Esc Zurück |
+| Herstellen (§5) | Gruppe „Bauteile“ | Fundamente, Wände, Dächer, Türen und Fenster, Stationen, Einrichtung als Gruppen in der Rezeptliste; Steinteile ab Holz Stufe 2, davor gedimmt mit Grund |
+| Setz-Hinweis | Mitte unten, über der Schnellleiste, Kasten | nur während der Platzierung: Name des Teils, „noch 5 im Stapel“, Tasten Leer Setzen · R Drehen · Esc Abbrechen; außerhalb einer eigenen Flagge darunter in Rot „Ohne Flagge nur Bettrolle und Lagerfeuer“, Setzen gesperrt |
+| Werkzeugkasten (HUD §1) | wie HUD | zeigt das gehaltene Bauteil mit Stapelzahl |
+| Hammer-Menü | am Zielpunkt, kleiner Kasten | Aufheben · Zerstören · Aufwerten · Reparieren als Knöpfe mit Tastenhinweis; Vorschau „gibt zurück: 8 Holz“ aus dem Rezept des Teils |
 
-Nach dem Wählen schließt das Fenster, das Teil hängt am Zielpunkt (ESRPG-Platzierung mit Einrasten); Drehen und Setzen
-wie heute. Die Flaggen-Regel aus der Land-Claim-Entscheidung: Bauen überall nur im Umkreis einer eigenen Flagge,
-Bettrolle und Lagerfeuer ausgenommen; außerhalb zeigt das Fenster nur diese zwei Teile aktiv.
+Die Flaggen-Regel aus der Land-Claim-Entscheidung bleibt: Bauen
+nur im Umkreis einer eigenen Flagge, Bettrolle und Lagerfeuer ausgenommen.
 
-ESRPG: `UI_BuildingMenu` und `UI_BuildingMenuSegment` als Kinder (Reiter = Segmente, Werkstoffe = neue Filterliste),
-Zähler aus `BP_BuildingComponent`/Inventar, Flaggen-Prüfung aus dem umgebauten Totem.
+ESRPG: `UI_MalletMenu` als Kind (Hammer); Setz-Hinweis neu (`WBP_AshPlaceHint`, liest den Platzierungszustand von
+`BP_BuildingComponent`); Rückgabe-Liste aus dem Umbau des Chats „Tests“ (07.10., `Tools/check_build_refund.py`);
+`UI_BuildingMenu` und `UI_BuildingMenuSegment` bleiben ungenutzt.
 
 ## 11. Kiste und Beute (Vorschlag 13)
 
@@ -230,10 +240,10 @@ ESRPG: `UI_DeathMenu` als Kind (Band, Titel, Zeile, Knopf, Zähler), Aufwachpunk
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Kopfzeile | | „Zauberbuch“, Nachbarn ‹ Tagebuch · Zauberbuch · Karte › |
+| Kopfzeile | | „Zauberbuch“ als zweiter Reiter des Inventar-Fensters (S7even 07.10.: Tab öffnet das Inventar, dort umschalten: Rucksack · Zauberbuch) |
 | Liste | links, 40 % | Spalten Zauber · Stufe · Welt-Mana · Dauer; Gruppen „Heilen und Schützen“, „Elementar“, „Natur“ in Gold; gefundene Zauber mit Siegel-Symbol, nicht gefundene als gedimmte Zeile mit Schloss und „unbekannt“ (Zahl der Plätze zeigt, dass es mehr gibt) |
 | Karte | rechts, mittig, Gold-Eckmarken, min. 24 % breit | Siegelzeichen im Ring (7 %), Name, Text zwei Sätze (Welt-Mana aus der Umgebung, in mana-armen Gegenden schwächer), Tabelle Stufe · Welt-Mana · Wirkung · Gefunden, Knopf „Auf Platz 6 legen“ |
-| Fußzeile | rechts | Esc Zurück (die Mana-Sicht liegt auf Q im HUD, nicht im Fenster; Q/E wechseln hier die Nachbar-Fenster) |
+| Fußzeile | rechts | Esc Zurück (Q/E wechseln die Reiter; die Mana-Sicht liegt im HUD auf Q und ist bei offenem Fenster gesperrt) |
 
 Slice: nur Heilung, gelernt beim Erwachen am Siegel (Spec §4.9 Schritt 5, Plan Teil 2 Task 3: alle Spieler der Sitzung,
 kein Fund-Gegenstand); Kosten und Wirkung kommen unverändert vom ESRPG-Heilzauber (laut Prüfung 07.10.:
@@ -276,7 +286,7 @@ sind Kästen mindestens 85 % deckend (`rgba(10,10,12,.88)`); halbdurchsichtige F
 | Band | links, 27 % breit, volle Höhe | Verlauf `rgba(6,6,8,.94)` → `.78`, Linie rechts; Innenabstand 2,6 % oben, 2,4 % seitlich |
 | Titel | oben im Band | Siegel-Ring 5,6 %, darunter „ASH“ in Oswald 2,6 em gesperrt (Arbeitstitel, kein Logo-Entwurf), Zeile „Arbeitstitel · Slice 0.1“ klein |
 | Liste | im Band, Oswald 1,3 em Versalien | Weiterspielen (darunter klein der letzte Stand „Tag 3 · 19:40 · Aschtal“), Neues Spiel, Laden, Koop beitreten, Einstellungen, Beenden; gewählt gold mit Goldbalken links 0,2 %; Maus und Tastatur (↑↓ Enter), Esc = Beenden-Abfrage |
-| Szene | rechts, 73 % | langsame Kamerafahrt durchs Tal (Level Sequence, 60–90 s Schleife, Tageszeit Abend), Standbild als Rückfall; leicht abgedunkelt (Helligkeit ~60 %), Vignette oben/unten |
+| Szene | rechts, 73 % | Standbild (S7even 07.10.: Hang über dem Dorf, Abend 19:30) mit langsamer Drift, Kamerafahrt später (P1); leicht abgedunkelt (Helligkeit ~60 %), Vignette oben/unten |
 | Unten links | | Version „Slice 0.1 · Unreal Engine 5.8“ |
 | Unten rechts | | Steam-Avatar (2 %), Steam-Name, Taste „E Wählen“ |
 
@@ -323,7 +333,7 @@ Online-Subsystem-Session), Rückfall: Hinweis „über die Steam-Freundesliste e
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Reiter | oben, Oswald Versalien | Spiel · Anzeige · Grafik · Ton · Steuerung · Barrierefreiheit; Wechsel mit Tab / Shift+Tab, gewählt mit Goldlinie unten |
+| Reiter | oben, Oswald Versalien | Spiel · Anzeige · Grafik · Ton · Steuerung · Barrierefreiheit; Wechsel mit Q/E, gewählt mit Goldlinie unten |
 | Zeilen | links, 1 Anteil | Gruppenkopf gold Versalien; Zeile 2 Spalten: Name links, Wert rechts 15 % breit mit ‹ ›; Schieber als Linie mit Goldraute und Zahl; HUD-Dichte als drei Felder Voll · Schlank · Aus; gewählte Zeile Goldrahmen |
 | Erklärkasten | rechts, 24 %, Gold-Eckmarken | Titel der Zeile, zwei bis drei Sätze Erklärung, „Standard: …“ |
 | Fußzeile | | Esc Zurück · F Standardwerte (nur diese Seite) |
@@ -414,19 +424,20 @@ Der Abspann (Vorschlag 14) liegt später hinter „Credits“ im Hauptmenü und 
 ESRPG: neues `WBP_AshSliceEnd` (bereits in der Create-Liste von Plan Teil 2, Paket 13, Task 6); Auslöser aus dem letzten
 Quest-Task; Browser über `Launch URL`.
 
-## 20. Offen (Stand 07.10., 11:30, nach zwei Prüfdurchgängen)
+## 20. Offen (Stand 07.10., 12:30; Umsetzung: Plan Paket 13 `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md`)
 
 1. 3D-Vorschau der Spielfigur im Inventar (ESRPG-Charaktervorschau prüfen) oder Silhouette.
-2. Karten-Aufdecken: Slice oder P1.
+2. Karten-Aufdecken: Slice oder P1. → Plan Paket 13 (07.10.): P1.
 3. Gamepad-Bedienung der Fenster (P2, aber Reiter und Listen jetzt schon steuerkreuz-tauglich planen).
-4. Taste für das Fertigkeiten-Fenster (Vorschlag K) und Reihenfolge der Nachbar-Fenster in der Kopfzeile (Inventar · Fertigkeiten · Tagebuch · Zauberbuch · Karte) festlegen, sobald die Tastenbelegung insgesamt steht.
+4. Taste für das Fertigkeiten-Fenster (Vorschlag K) und Reihenfolge der Nachbar-Fenster in der Kopfzeile (Inventar · Fertigkeiten · Tagebuch · Zauberbuch · Karte) festlegen, sobald die Tastenbelegung insgesamt steht. → entschieden 07.10. (Fragen-Seite): kein Ring, keine Q/E-Fensterwechsel; Tab Inventar, K Fertigkeiten, J Tagebuch, M Karte; Zauberbuch als Inventar-Reiter; Reiter mit Q/E nur bei offenem Fenster (bestätigt 07.10.).
 5. Grab-Restzeit nur anzeigen, wenn der ESRPG-Loot-Bag eine Lebensdauer hat.
 6. Koop: Steam-Freundesliste mit Spielstatus (Advanced Sessions oder C++) und Einladungscode (Lobby-ID oder Steam-Overlay) im Koop-Spike klären.
-7. Pause im Einzelspiel: Welt wirklich weiterlaufen lassen (wie Koop) oder anhalten? Vorschlag: weiterlaufen, damit beide Modi gleich wirken.
-8. Kamerafahrt fürs Hauptmenü (Level Sequence) oder Standbild, Entscheidung in Paket 13.
-9. Figurwahl (§15): Klassenliste oder Mesh-Index und die Klassenübergabe des Gastes (§18) im Bauplan Paket 13 bzw. im Koop-Spike festlegen.
+7. Pause im Einzelspiel: Welt wirklich weiterlaufen lassen (wie Koop) oder anhalten? Vorschlag: weiterlaufen, damit beide Modi gleich wirken. → Plan Paket 13 Task 6: weiterlaufen.
+8. Kamerafahrt fürs Hauptmenü (Level Sequence) oder Standbild. → Plan Paket 13 Task 6: Standbild im Slice (4K-Bild mit langsamer Drift), Kamerafahrt P1; Stelle: Hang über dem Dorf, 19:30 (S7even 07.10.).
+9. Figurwahl (§15): Klassenliste oder Mesh-Index und die Klassenübergabe des Gastes (§18) im Bauplan Paket 13 bzw. im Koop-Spike festlegen. → Plan Paket 13 Task 6: zwei Klassen (`BP_AshPlayerCharacter`, `BP_AshPlayerCharacter_F`); die Übergabe des Gastes wird dort gemessen.
 10. Ladebildschirm (ESRPG `UI_LoadingScreen`) und Chat (`UI_Chat`): nur Stil-Pass, kein eigener Entwurf.
-11. Plan Teil 2 Task 5 nachziehen: `DT_Quests` gibt es in ESRPG nicht, dort `DT_AshQuestInfo` eintragen (§3).
-12. `BP_AshGameInstance` als Kind der ESRPG-GameInstance für Verbindungsfehler (§18) in esrpg-changes.md aufnehmen.
+11. ~~Plan Teil 2 Task 5 nachziehen: `DT_Quests` gibt es in ESRPG nicht, dort `DT_AshQuestInfo` eintragen (§3).~~ erledigt 07.10.
+12. `BP_AshGameInstance` als Kind der ESRPG-GameInstance für Verbindungsfehler (§18) in esrpg-changes.md aufnehmen. → Plan Paket 13 Task 6 Schritt 2 und 7.
 13. Koop: Questliste und Tagebuch je Spieler oder gruppenweit synchron (Plan Teil 2 Task 5, §3).
 14. Abstimm-Taste für Mitspieler (§8) mit der Gesamt-Tastenbelegung festlegen; bis dahin nur Knöpfe.
+15. ~~Bauen (§10): Bau-Fenster ganz weg oder schlank?~~ entschieden 07.10.: kein Bau-Fenster, Setzen wie in ARK, Bauteile farblich abgesetzt.

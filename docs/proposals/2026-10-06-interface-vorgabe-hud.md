@@ -30,10 +30,11 @@ Maße in % der Bildschirmbreite (bei 1920 px: 1 % = 19,2 px). Alle Werte sind St
 | Schnellleiste | Mitte, unten 2,2 % | 6 Plätze à 4,2 % (81 px), Rahmen | Nummer oben links, Anzahl unten rechts, Haltbarkeit als Strich, Name darunter (nur „Voll“); aktiver Platz goldener Rand |
 | Log | links 2,2 %, unten 2,6 % | bis 3 Zeilen | Aufgesammeltes („+ 6× Stein“) und Berufs-Erfahrung („+2 Erfahrung Holz“), blendet aus |
 | Werkzeugkasten | rechts 2,2 %, unten 8,6 % | Kasten | Symbol, Name, Haltbarkeitsstrich des gehaltenen Werkzeugs/der Waffe |
-| Tasten | rechts 2,4 %, unten 2,6 % | 3 Zeilen | „Aufheben E · Mana-Sicht Q · Karte M“, Taste als Kästchen; kontextabhängig |
+| Tasten | rechts 2,4 %, unten 2,6 % | 3 Zeilen | „Aufheben E · Inventar Tab · Karte M“ (Mana-Sicht Q nach dem Erwachen), Taste als Kästchen; kontextabhängig |
 | Gegner | über dem Kopf | Name + Stufe, Leiste 6 % × 0,45 % | nur bei Zielerfassung oder Treffer; keine Boss-Leiste oben |
 | Zielpunkt | Bildmitte | Ø 0,45 % (9 px) | weißer Punkt mit Schatten, in Ich- und Dritte-Person gleich |
 | Hinweis | Mitte, 57 % Höhe | Kasten | Taste im Kästchen + Text („E Zettel aufheben“) |
+| Setz-Hinweis | Mitte, über der Schnellleiste | Kasten | nur während der Platzierung eines Bauteils: Name, „noch 5 im Stapel“, Tasten Leer Setzen · R Drehen · Esc Abbrechen, Flaggen-Hinweis in Rot (Ergänzung 07.10.: Hausteile sind Gegenstände, Fenster-Vorgabe §10) |
 
 Frei bleiben: die Bildmitte (außer Zielpunkt/Hinweis/Gegner), der Streifen zwischen Gruppe und Log links, der
 Bereich zwischen angeheftetem Rezept und Werkzeugkasten rechts.
@@ -81,7 +82,7 @@ Regel aus dem Plan bleibt: ESRPG-Logik nicht anfassen, nur Kind-Widgets, Texture
 
 1. **Fenster und Menüs:** erledigt 06./07.10. (Inventar 17, Tagebuch 18, Karte 19, Werkbank 20, Spiel-Fenster, Hauptmenü bis Slice-Ende) in `docs/proposals/2026-10-06-interface-vorgabe-fenster.md`; offen bleibt dort nur §20.
 2. ~~Dichte als Einstellung oder fest „Voll“.~~ erledigt 07.10. (Menü-Runde, Einstellungen = Vorschlag 8): Dichte ist eine Einstellung (Voll · Schlank · Aus, Standard Voll), Feld `AshHudDensity` im Ash-Slot „AshSettings“, siehe Fenster-Vorgabe §17.
-3. Welt-Mana: nur in der Mana-Sicht (Glut-Rahmen) oder dauerhaft klein.
+3. Welt-Mana: nur in der Mana-Sicht (Glut-Rahmen) oder dauerhaft klein. → Plan Paket 13 Task 3: nur in der Mana-Sicht (`WBP_AshManaFrame`).
 4. Siegel-Risse im Medaillon und Kompass (Idee aus der Ideensammlung).
 5. Schriftprobe mit Umlauten im Spiel; Alternative zu Oswald, falls zu „modern“.
-6. Zeitpunkt: HUD-Umsetzung in Paket 13; die vorher entstehenden Fenster (Berufe, Fertigkeiten) bekommen schon Kasten-, Schrift- und Farbwerte aus Abschnitt 3.
+6. Zeitpunkt: HUD-Umsetzung in Paket 13 (seit 07.10. das Interface-Paket, Plan `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md`); die vorher entstehenden Fenster (Berufe, Fertigkeiten) bekommen schon Kasten-, Schrift- und Farbwerte aus Abschnitt 3.
