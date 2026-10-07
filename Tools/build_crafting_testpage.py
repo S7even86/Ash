@@ -22,7 +22,7 @@ KEYS = """<details class="keys" id="keys" open>
     <div class="keys-body">
       <p><strong>Play:</strong> Play-Menü (drei Punkte neben ▶): <strong>Number of Players = 2</strong>, <strong>Net Mode → Play As Listen Server</strong>, dann ▶. Beim Schließen des Editors „Don't Save“.</p>
       <p><strong>Karte:</strong> <strong>L_AshTests</strong> (Ash › Dev › Maps). Werkbank, Lagerfeuer, Brunnen und das Testbecken stehen dort.</p>
-      <p><strong>Test-Kisten auf dem Testboden:</strong> <em>Material</em> (Holz, Stein, Lehm …), <em>Werkzeug</em> (u. a. 100 Leinen), <em>Paket 5</em> (Fell, Sehne, Knochen, Leder, Leinen, Wolle), <em>Krüge</em> (Trinkschlauch, Tonkrug, ungebrannter Krug, 2 Glasflaschen, 5 leere Krüge), <em>Kleidung</em>.</p>
+      <p><strong>Test-Kisten auf dem Testboden</strong> (Reihe mit Nummern-Schildern, seit 07.10.): <em>1 Rohstoffe: Holz und Fasern</em> (Holz, Bretter, Eichenholz, Stöcke, Fasern, Stroh), <em>2 Rohstoffe: Stein, Lehm, Kohle</em> (Stein, Feuerstein, Lehm, Kohle, Schwefel), <em>3 Rohstoffe: Tier und Pflanze</em> (Fell, Sehne, Knochen, Leder, Wolle, Leinen, Fleisch, Beeren, Kräuter), <em>4 Steinwerkzeuge und Waffen</em>, <em>5 Metall</em> (Erz, Barren, Kohle, Eisenwerkzeuge, Schwert), <em>6 Kleidung</em>, <em>7 Wasser</em> (Trinkschlauch, Tonkrug, ungebrannter Krug, 2 Glasflaschen, 5 leere Krüge), <em>8 Bauteile</em>, <em>9 Baupläne</em>.</p>
       <div class="keys-grid">
         <span><kbd>E</kbd> Werkbank, Lagerfeuer, Brunnen öffnen</span>
         <span><kbd>E</kbd> halten am Wasser: Behälter füllen</span>
