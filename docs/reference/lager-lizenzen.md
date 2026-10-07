@@ -120,13 +120,15 @@ Nur als Platzhalter (Infinity Blade, 2014-Look): Pfahlsperren `SM_Log_Spikes_1�
 
 **Weitere Hinweise (kein ❓, aber vor der Migration beachten):**
 - **Nur „Personal“-Lizenz** (gilt bis 100 k $ Umsatz und gehört in die Release-Checkliste): Dungeon Environment, Medieval Campfire, Animated Wooden Crate, Gothic Kitbash, Bitpart, Caves and Dungeons, Free Anims Mix Pack, RIGIPO, Paragon: Agora and Monolith.
-- **❌-Ordner nie migrieren:** `Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`. Alle vier sind Altkopien von F: und kamen nicht über den Launcher. **Stand 06.10.: alle vier sind aus dem Lager entfernt.**
+- **❌-Ordner nie migrieren:** `Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`. Alle vier sind Altkopien von F: und kamen nicht über den Launcher.
+ **Stand 06.10.: alle vier sind aus dem Lager entfernt.**
 - **Korrekturen in anderen Dokumenten (nicht geändert):** In der Lager-Spec §5 Schritt 2 ist `Ship` kein ❌-Beispiel. In Inventar §9 („Herkunft geklärt“) ist der Anbieter der Fantasy-Prop-Packs PackDev; zwei seiner Bündel sind in der Bibliothek.
 
 
 ## Nachtrag 02.10.2026 (Fab-Export, 685 Einträge)
 
-- Die vier ❌-Ordner (`Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`) stehen auch im neuen Export **nicht** in der Bibliothek → bleibt ❌. Stand 06.10.: nicht mehr im Lager.
+- Die vier ❌-Ordner (`Content/Animal_pack_ultra`, `Content/DG_medieval_VK`, `ScavengersLootPack_CompletePack`, `Survival_Items_Pack`) stehen auch im neuen Export **nicht** in der Bibliothek → bleibt ❌.
+ Stand 06.10.: nicht mehr im Lager.
 - Alle übrigen Lager-Ordner sind in dieser Liste erfasst (neu seit 01.10.: nur `Vendor/AnimalVarietyPack` aus dem Wolf-Durchlauf und die Verwaltungsordner `Collections`, `Developers`).
 - Die **53 Neuzugänge der Bibliothek** vom 29.09.–01.10. (u. a. Medieval Village Props, Dungeon Kit, Megaplants, Free Torch Fire, Sit/Squat/Kneel) liegen **noch nicht im Lager**. Übersicht: `docs/fab-library/neu_2026-10-02.md`. Bei Bedarf über den Launcher ins Lager laden.
 
@@ -174,7 +176,7 @@ eigenen Worten, kein Vertragstext:
 
 ## Sketchfab-Downloads 07.10.2026 (S7even, `Downloads/assets` → Lager `/Game/Sketchfab/<Name>`)
 
-Lizenz aus der .glb-Datei (asset.extras) bzw. über die Sketchfab-Suche nach dem Download-Ordnernamen. CC-BY = kommerziell erlaubt, Namensnennung im Abspann Pflicht. NC/ND = nicht für ein verkauftes Spiel. Import: `Tools/lager_import_files.py`, Materialien `Tools/lager_fix_materials.py`, Schau-Karte `Tools/lager_build_sichtung.py` → `/Game/Sketchfab/L_Sichtung_2026-10-07`.
+Quelle laut S7even: Sketchfab und CGTrader. 7-Zip und Blender 5.2 am 07.10. per winget installiert (S7even ja). Lizenz aus der .glb-Datei (asset.extras) bzw. über die Sketchfab-Suche nach dem Download-Ordnernamen. CC-BY = kommerziell erlaubt, Namensnennung im Abspann Pflicht. NC/ND = nicht für ein verkauftes Spiel. Import: `Tools/lager_import_files.py`, Materialien `Tools/lager_fix_materials.py`, Schau-Karte `Tools/lager_build_sichtung.py` → `/Game/Sketchfab/L_Sichtung_2026-10-07`.
 
 | Lager-Ordner | Modell / Autor | Lizenz | Im Lager | Anmerkung |
 |---|---|---|---|---|
@@ -200,7 +202,10 @@ Lizenz aus der .glb-Datei (asset.extras) bzw. über die Sketchfab-Suche nach dem
 | – | Medieval Chain Mail Coifs V1.1 / Inkxo | ❌ CC-BY-NC-ND | nein | nicht kommerziell |
 | – | Women's #1 costume / alekseimoskvin1 | ❌ CC-BY-NC-ND | nein | nicht kommerziell |
 | – | Witcher Jacket / Blue Spirit; the bear school cloak / DEYMAR | ⚠ CC-BY, aber Nachbau von The-Witcher-Designs (CD Projekt) | nein | Marken-/Design-Risiko bei Verkauf; Umhang 2 Mio. Dreiecke |
-| – | Bow& Arrow / Froggreen | ✅ CC-BY 4.0 | nein | nur .rar, kein Entpacker |
-| – | Medieval Hooded Cloak, Medieval Clothes (blend/obj), wolf.blend, „Baked Textures“ | ❓ Quelle unbekannt | nein | .rar/.blend nicht lesbar, Herkunft offen |
+| `bow_arrow` | Bow& Arrow / Froggreen (Sketchfab) | ✅ CC-BY 4.0 | ja (nachgeholt, 7-Zip) | |
+| `hooded_cloak` | Medieval Hooded Cloak (CGTrader; Bezahlversion 9,99 $ gefunden) | ❓ Royalty Free, falls gekauft/gratis geladen – S7even bestätigt | ja | |
+| `medieval_clothes` | „Medieval Clothes free 3D model“ (CGTrader) | ❓ vermutlich Royalty Free (Gratismodell; prüfen, dass nicht „Editorial“) | ja | |
+| `wolf` | „black red eyes wolf 3d model rigged“ (.blend, CGTrader) | ❓ Royalty Free prüfen; ⚠ Augen-Bild von DeviantArt (fremdes Bild) | ja (Blender → FBX) | Fell-Textur fehlt in der Datei (grau); Ash hat schon einen Wolf |
+| – | „Baked Textures“ (Bogen/Pfeil/Feder) | ❓ CGTrader, kein Mesh dabei | nein | nur Bilder |
 | – | Historic Medieval Weapon Bow Wood 01 (Quixel) | ✅ gekauft 06.10. | schon in Ash | doppelt |
 | – | Sleepingbag.zip | eigenes Modell S7even | schon in Ash | doppelt |
