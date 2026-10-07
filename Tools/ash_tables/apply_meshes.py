@@ -1,5 +1,5 @@
 # Asset-Leiter Stufe 1, Block A (docs/analysis/2026-10-06-asset-leiter-stufe1.md §16): tauscht die Modelle von Gegenständen.
-# Quelle: Tools/ash_tables/ash_meshes.csv (row, drop, usable, src_usable, rot, offset, scale, note)
+# Quelle: Tools/ash_tables/ash_meshes.csv (row, drop, usable, src_usable, rot, offset, scale, stance, note)
 #   drop   = Modell am Boden -> DT_Items.StaticMeshes Eintrag "Drop"
 #   usable = Modell in der Hand -> DT_Items.StaticMeshes Eintrag "Usable" UND eine eigene Zeile Ash_U_<row> in DT_UsableItems
 #            (Kopie der ESRPG-Zeile src_usable: Klasse, Haltung, Socket; neues StaticMesh, kein SkeletalMesh, RelativeTransform
@@ -85,6 +85,8 @@ if check:
                 errors.append(f"{m['row']}: Handle Usable zeigt nicht auf Ash_U_{m['row']}")
             if not u or mesh_ref(m["usable"]) not in u["StaticMesh"] or u["RelativeTransform"] != transform(m["rot"], m["offset"], m["scale"]):
                 errors.append(f"{m['row']}: Zeile Ash_U_{m['row']} fehlt oder hat anderes Modell/Transform")
+            if u and m.get("stance") and u["EquipmentStance"] != m["stance"]:
+                errors.append(f"{m['row']}: Haltung {u['EquipmentStance']} statt {m['stance']}")
         if "/EasySurvivalRPG/" in it["StaticMeshes"]:
             errors.append(f"{m['row']}: noch ein ESRPG-Modell in StaticMeshes")
     # Durchsicht 07.10. (Befund 5): ash_items_slice.csv darf getauschte Zeilen nicht zurücksetzen (item_row-Schutz in apply_slice.py)
@@ -111,6 +113,8 @@ for m in plan:
         u = dict(usables.before[m["src_usable"]])
         u.update({"StaticMesh": mesh_ref(m["usable"]), "SkeletalMesh": "None",
                   "RelativeTransform": transform(m["rot"], m["offset"], m["scale"])})
+        if m.get("stance"):   # Haltung (ESRPG EquipmentStance: Tool, Stone, Torch …), sonst wie die Vorlage
+            u["EquipmentStance"] = m["stance"]
         if usables.before.get(uname) != {**u, "---": uname}:
             changed_usables.append(uname)
             if not dry:

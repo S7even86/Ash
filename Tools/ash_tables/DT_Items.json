@@ -5482,7 +5482,7 @@
 			"RowName": "Tool_SharpStone"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"6FABF1FE4CF07BDD2A7FE98FF669C65F\", \"A sharp stone for harvesting resources.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_Stone.T_Icon_Weapon_Stone'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SharpStone.T_AshIcon_Tool_SharpStone'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -5491,11 +5491,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneOre_Mesh.StoneOre_Mesh'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Weapon_Stone_001.SM_Weapon_Stone_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ArtisanToolsPack/Meshes/StoneOre_Mesh.StoneOre_Mesh'"
 			}
 		},
 		"SkeletalMeshes":
@@ -5554,6 +5554,11 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities'",
 				"RowName": "Item_Launch_SharpStone"
+			},
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Tool_SharpStone"
 			}
 		},
 		"ItemTags":

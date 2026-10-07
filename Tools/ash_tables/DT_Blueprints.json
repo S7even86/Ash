@@ -4960,7 +4960,7 @@
 		"Name": "Character_SharpStone",
 		"ID": "Character_SharpStone",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"07C97FCD46F1ECD29638A1A3052305C3\", \"A sharp stone for harvesting resources.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_Stone.T_Icon_Weapon_Stone'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SharpStone.T_AshIcon_Tool_SharpStone'",
 		"ResultItems": [
 			{
 				"ItemHandle":
