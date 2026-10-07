@@ -66,3 +66,4 @@ Zehn kleine Befunde sind im Ledger als „deferred“ notiert (Uhr-Block liest d
 
 - **Werkbank/Truhe im Spiel unsichtbar** (dein Handtest): ESRPG blendet nach dem Bauen das Standmodell aus und zeigt das Skelett-Modell; die neuen Kinder haben keins. Behoben über das Bauteil `AC_AshShowStaticMesh` (blendet 0,1 s nach dem Start das Standmodell ein). Prüfung erweitert und grün.
 - **Kisten-Reihe** auf der Testkarte neu und sortiert (9 Kisten mit Nummern-Schildern), Testkarte gespeichert und committet.
+- **Bauteile nicht setzbar** (dein Handtest): die Landschaft der Testkarte hatte „Generate Overlap Events“ aus, damit war ESRPGs Stützprüfung immer rot – nicht die neuen Modelle. Behoben wie im Tal (Bau-Fix mit `--map`), Testkarte gespeichert; `check_building_meshes.py` fragt jetzt ESRPGs Setzprüfung für Vorschau-Objekte auf dem Boden ab (grün). Bett geht nur auf gebautem Boden (ESRPG-Vorgabe), zum Testen erst ein Fundament setzen.

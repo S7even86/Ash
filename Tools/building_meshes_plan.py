@@ -4,6 +4,8 @@
 # Maße aus Ash/Saved/probe_rungs.json / probe_classes.json und der Sonde 07.10. (Bounds: origin/extent je Modell).
 #   rel/extent in cm im Actor-Raum (Baukollision und Stützpunkte skalieren NICHT mit CorrectMeshTransform, daher hier schon
 #   in Zielgröße), scale/offset/rot = CorrectMeshTransform der Tabelle (wirkt nur auf das Modell).
+#   Baukollision beginnt wie bei ESRPG 10 cm über dem Boden (07.10., S7even: „Bauteile kann ich nicht setzen“ – Box bei z 0
+#   berührte den Boden und zählte als Kollision).
 ESRPG_BO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/"
 V = "/Game/Vendor/"
 WOOD_MI = "/Game/Ash/Items/Materials/MI_Ash_Holz_Dunkel"            # dunkles Holz für ESRPG-Formen (Bett, Fenster, Stehfackel)
@@ -14,7 +16,7 @@ PLAN = {
     "Building_Campfire": dict(
         cls="/Game/Ash/Items/BP_AshCampfire", parent=ESRPG_BO + "Placeable/BP_Building_Campfire", new=False,
         mesh=V + "Medieval_Campfire/Campfire", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
-        comps={"BuildCollision": dict(rel=(0.0, 0.0, 20.0), extent=(70.0, 70.0, 20.0)),
+        comps={"BuildCollision": dict(rel=(0.0, 0.0, 25.0), extent=(70.0, 70.0, 15.0)),
                "FireParticles": dict(rel=(0.0, 0.0, 40.0)), "Light": dict(rel=(0.0, 0.0, 45.0)),
                "SupportChecker": dict(rel=(50.0, 50.0, 0.0)), "SupportChecker2": dict(rel=(50.0, -50.0, 0.0)),
                "SupportChecker3": dict(rel=(-50.0, -50.0, 0.0)), "SupportChecker4": dict(rel=(-50.0, 50.0, 0.0))}),
@@ -22,7 +24,7 @@ PLAN = {
     "Building_Workbench": dict(
         cls="/Game/Ash/Items/BP_AshWorkbench", parent=ESRPG_BO + "Placeable/BP_Building_Workbench", new=True,
         mesh=V + "Garden_Potting_Bench/SM_Garden_Potting_Bench", scale=(1.4, 1.4, 1.4), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
-        comps={"BuildCollision": dict(rel=(1.0, 7.0, 55.0), extent=(60.0, 25.0, 55.0)),
+        comps={"BuildCollision": dict(rel=(1.0, 7.0, 60.0), extent=(60.0, 25.0, 50.0)),
                "SkeletalMesh": dict(skeletal=None),
                "SupportChecker": dict(rel=(50.0, 18.0, 0.0)), "SupportChecker2": dict(rel=(50.0, -18.0, 0.0)),
                "SupportChecker3": dict(rel=(-50.0, -18.0, 0.0)), "SupportChecker4": dict(rel=(-50.0, 18.0, 0.0))}),
@@ -30,7 +32,7 @@ PLAN = {
     "Building_Chest": dict(
         cls="/Game/Ash/Items/BP_AshChest", parent=ESRPG_BO + "Placeable/BP_Building_Chest", new=True,
         mesh=V + "MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenChest/SM_OldWoodenChest", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
-        comps={"BuildCollision": dict(rel=(0.0, 0.0, 19.0), extent=(56.0, 26.0, 19.0)),
+        comps={"BuildCollision": dict(rel=(0.0, 0.0, 24.0), extent=(56.0, 26.0, 14.0)),
                "SkeletalMesh": dict(skeletal=None),
                "SupportChecker": dict(rel=(45.0, 20.0, 0.0)), "SupportChecker2": dict(rel=(45.0, -20.0, 0.0)),
                "SupportChecker3": dict(rel=(-45.0, -20.0, 0.0)), "SupportChecker4": dict(rel=(-45.0, 20.0, 0.0))}),
@@ -39,7 +41,7 @@ PLAN = {
         cls="/Game/Ash/Items/BP_AshFlag", parent=ESRPG_BO + "Placeable/BP_Building_Totem", new=True,
         mesh=V + "FantasyBundle/Meshes/SM_Flag02", scale=(0.35, 0.35, 0.35), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
         name="Flagge", description="Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.",
-        comps={"BuildCollision": dict(rel=(0.0, 0.0, 140.0), extent=(25.0, 25.0, 140.0)),
+        comps={"BuildCollision": dict(rel=(0.0, 0.0, 145.0), extent=(25.0, 25.0, 135.0)),
                "SupportChecker": dict(rel=(20.0, 20.0, 0.0)), "SupportChecker2": dict(rel=(20.0, -20.0, 0.0)),
                "SupportChecker3": dict(rel=(-20.0, -20.0, 0.0)), "SupportChecker4": dict(rel=(-20.0, 20.0, 0.0))}),
     # Medieval Houses Door 02 132×17×225 (Pivot Angel-Ecke unten, origin 64/0/112) auf das ESRPG-Türmaß 121×25×215 (origin 0/-1/-42):

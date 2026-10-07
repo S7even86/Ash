@@ -140,6 +140,19 @@ def spawn_all():
         a.set_actor_label(f"Pruef_{row}")
         a.tags = [unreal.Name("AshPruefBau"), unreal.Name(f"AshPruef_{row}")]
         st["actors"].append((row, a))
+        if row in FREE:   # Vorschau (Built = False) auf dem Boden: ESRPG-Setzprüfung CheckBuildStatus muss „darf bauen“ sagen
+            s = unreal.Vector(600.0 + 350.0 * i, -1300.0, 200.0)
+            hit = unreal.SystemLibrary.line_trace_single(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(),
+                                                         s, s - unreal.Vector(0, 0, 700), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [],
+                                                         unreal.DrawDebugTrace.NONE, True).to_tuple()
+            if not hit[0]:
+                err(f"{row}: kein Boden unter dem Vorschau-Platz {s}"); continue
+            b = eas.spawn_actor_from_class(cls, hit[4], unreal.Rotator(0, 0, 0))   # auf Bodenhöhe, damit die Stützprüfung überlappt
+            b.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=dt, row_name=row))
+            b.set_editor_property("Built", False)
+            b.set_actor_label(f"PruefVorschau_{row}")
+            b.tags = [unreal.Name("AshPruefBau"), unreal.Name(f"AshPruefVorschau_{row}")]
+            st["actors"].append((row + "#vorschau", b))
     print(f"{TAG} {len(st['actors'])} Bauobjekte in die Editor-Welt gesetzt")
 
 
@@ -157,9 +170,49 @@ def near(a, b, tol=0.6):
     return all(abs(x - y) <= tol for x, y in zip(a, b))
 
 
+FREE = ("Building_Campfire", "Building_Workbench", "Building_Chest", "Building_Totem", "Building_Bed", "Building_Decoration_Standing_Torch")
+
+
 def verify_all():
     w = worlds()[0]
+    # S7even 07.10.: „Bauteile kann ich nicht setzen“ – Vorschau-Actors auf dem Boden fragen ESRPGs Gesamtprüfung
     for row, _ in st["actors"]:
+        if not row.endswith("#vorschau"):
+            continue
+        base = row[:-len("#vorschau")]
+        found = unreal.GameplayStatics.get_all_actors_with_tag(w, unreal.Name(f"AshPruefVorschau_{base}"))
+        if not found:
+            err(f"{base}: Vorschau-Actor fehlt im Play"); continue
+        # CheckBuildStatus(TargetActor) erwartet den vom Bautrace getroffenen Actor (Boden/Landschaft) -> Bodentrace unter der Vorschau
+        a = found[0]
+        loc = a.get_actor_location()
+        hit = unreal.SystemLibrary.line_trace_single(w, loc + unreal.Vector(0, 0, 200), loc - unreal.Vector(0, 0, 500),
+                                                     unreal.TraceTypeQuery.ECC_VISIBILITY, False, [a], unreal.DrawDebugTrace.NONE, True).to_tuple()
+        target = hit[9] if hit[0] else None
+        if target is None:
+            err(f"{base}: kein Boden unter der Vorschau bei {loc}"); continue
+        ok = a.call_method("CheckBuildStatus", args=(target,))
+        parts = {}
+        for fn in ("CheckBuildCollisions", "CheckActorCollisions", "CheckSupport", "CheckClaim", "CheckOwnership"):
+            try:
+                parts[fn] = a.call_method(fn, args=(target,))
+            except Exception:
+                try:
+                    parts[fn] = a.call_method(fn)
+                except Exception as e:
+                    parts[fn] = f"? ({str(e)[:40]})"
+        want = bool(a.get_editor_property("PlacedOnLandscape"))   # Bett: nur auf gebautem Boden (ESRPG-Vorgabe, geerbt) -> auf Landschaft „nein“ erwartet
+        print(f"{TAG} {base}: ESRPG-Setzprüfung auf {target.get_actor_label()} {ok} (erwartet {want}) – {parts}")
+        if ok != want:
+            err(f"{base}: ESRPG sagt „darf {'nicht ' if not ok else ''}bauen“, erwartet {want} – {parts}")
+            for c in a.get_components_by_class(unreal.PrimitiveComponent):   # Stützpunkte: wo sitzen sie, was überlappen sie?
+                if "SupportChecker" in [str(t) for t in c.component_tags]:   # V5-Tag (V4-Doku nennt CheckSupport)
+                    l = c.get_world_location()
+                    print(f"{TAG}   {c.get_name()} bei z={l.z:.0f} Profil {c.get_collision_profile_name()} überlappt "
+                          f"{[o.get_actor_label() for o in c.get_overlapping_actors()]}")
+    for row, _ in st["actors"]:
+        if row.endswith("#vorschau"):
+            continue
         p = PLAN[row]
         found = unreal.GameplayStatics.get_all_actors_with_tag(w, unreal.Name(f"AshPruef_{row}"))
         if not found:
