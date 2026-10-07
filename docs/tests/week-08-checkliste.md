@@ -116,3 +116,9 @@ Geht: b1–b5, g1, g3, g6, g7, g8, g9, i1, iu1, k1, k5, k8, l4, t1–t4, ws2, ng
 - **ws7** Spritzer: zwei Fotos (A aktuell, B doppelt so groß) in `docs/tests/bilder/regen_spritzer_*.png` für die gemeinsame Sichtung; keine Änderung am Spritzer-Material.
 - **g5** Ausholen mit Ton und Animation: zurückgestellt ins Animations-Kapitel (keine lizenzierte Quelle im Projekt).
 - Nachtest-Punkte auf der Seite „Ash Testlauf Offen“, Gruppe 5: ok7, ol2, ong7, onr1, ows3, ows7, og5.
+
+## Handtest 07.10. vormittags (S7even, Testkarte)
+
+- Werkzeuge in der Hand: Beil, Hacke, Schaufel, Hammer in Ordnung. Messer hielt er wie einen Stein → Werkzeug-Haltung mit 13 cm Griffversatz; Feinarbeit an Haltungen und Messer-Schlag-Animation kommt im Animations-Kapitel. Scharfer Stein = Artisan-Steinbrocken (0,8-fach).
+- Werkbank/Truhe waren im Spiel unsichtbar (ESRPG blendet nach dem Bauen das Standmodell aus) → Bauteil AC_AshShowStaticMesh, behoben.
+- Bauteile ließen sich nicht setzen → Landschaft der Testkarte hatte „Generate Overlap Events“ aus (wie im Tal am 06.10.), Fix gesetzt, Karte gespeichert. Danach alle neun Bauobjekte gesetzt: Lagerfeuer, Werkbank, Truhe, Flagge, Stehfackel auf dem Boden; Bett, Tür, Fenster, Wandfackel auf Fundament, Rahmen und Wand (ESRPG-Bauplan jetzt in Kiste 8). Entscheidung: Bett bleibt „nur auf gebautem Boden“.
