@@ -81,6 +81,13 @@ Fälle, die keine Aufgabe von allein abdeckt; jede Zeile bekommt ihren Test in d
     - Werkzeuge (Spitzhacke, Fackel)
     - **Lücke:** Quaternius hat keinen Speer, keinen Zweihänder und keinen Axt-Kampf. Dafür andere lizenzierte Quellen suchen: Close Combat, Flexible Combat, Hyper v4 (Cosmos), sonst Kauf.
     - Schild und Beidhändigkeit kommen erst in P1, siehe unten.
+- **Gesamte Bewegung überarbeiten (Wunsch S7even 07.10.):**
+  - Ruhehaltung mit Variationen, Gehen/Joggen/Sprinten mit Start und Stopp, Drehen auf der Stelle, Richtungswechsel.
+  - Hänge, Ducken/Schleichen, Springen/Landen (hart/weich, Abrollen nach Sturz), Schwimmen/Tauchen, Klettern/Vault (falls im GASP-Spike machbar).
+  - Gleiches Gefühl in Ich-Sicht und Schulter-Sicht.
+  - **Weg:** Der GASP-Spike entscheidet zwischen Motion Matching (GASP) und überarbeitetem ESRPG-AnimBlueprint.
+  - **Bedingung:** ESRPG-Kopplungen bleiben intakt: Schrittgeräusche, Ausdauer beim Sprinten, Blick/Aim, Haltungen (Community-Warnung: fremde Bewegungssysteme brechen genau diese, Threads `1431654046024073287`, `1471612809199616151`). Kein Wechsel auf den Mover-Pawn.
+  - **Prüfung:** Koop mit 2 Spielern, keine Ruckler oder Teleports beim Mitspieler.
 - **Regel:** Spieler-Animationen nur über `DT_AshAnimations_Player` (MetaHuman), nie `DT_Animations_Player` (Jess).
 - **Nicht hier:** Schild und Beidhändigkeit (P1).
 
