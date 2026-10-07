@@ -20,7 +20,7 @@ MAPPING = {
     V + "FantasyBundle/Materials/MI_WoodMetalsTiles": "PM_Wood",          # Fackel Torch01/02, Flaggenstange
     V + "FantasyBundle/Materials/M_FabricAnimated": "PM_Wood",            # Flaggenstoff (kein Stoff-Typ in ESRPG)
     V + "Medieval_Environment/Medieval_Houses_Vol2/Materials/MI_MH_02_Atlas_03": "PM_Wood",   # Tür
-    "/Game/Ash/Items/Materials/MI_Ash_Holz_Dunkel": "PM_Wood",
+    "/Game/Ash/Items/Shared/Materials/MI_Ash_Holz_Dunkel": "PM_Wood",
 }
 A = V + "ArtisanToolsPack/Materials/"
 for name in ("StoneCarvingKnife", "StoneAxe", "StonePickAxe", "StoneShovel", "StoneOre", "IronAxe", "IronPickaxe", "IronShovel",
