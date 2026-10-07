@@ -10294,7 +10294,7 @@
 			"RowName": "Weapon_WoodenSpear"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"FEEB90D047BAD5EF9B7C36A922588BFE\", \"Simple wooden spear. An easily made melee weapon.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_1.T_Icon_Spear_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear.T_AshIcon_Weapon_WoodenSpear'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -10303,11 +10303,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_001.SM_Spear_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_001.SM_Spear_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -10362,6 +10362,11 @@
 		},
 		"Handles":
 		{
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Weapon_WoodenSpear"
+			}
 		},
 		"ItemTags":
 		{
@@ -18959,7 +18964,7 @@
 			"RowName": "Weapon_Bow"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7C0DCAC147083A300ADBE8A7D29CDC7C\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow.T_AshIcon_Weapon_Bow'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -36037,7 +36042,7 @@
 			"RowName": "Weapon_WoodenSpear_Gut"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Weapon_WoodenSpear_Gut.Desc\", \"Simple wooden spear. An easily made melee weapon. Qualität: gut.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_1.T_Icon_Spear_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear_Gut.T_AshIcon_Weapon_WoodenSpear_Gut'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -36046,11 +36051,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_001.SM_Spear_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_001.SM_Spear_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -36105,6 +36110,11 @@
 		},
 		"Handles":
 		{
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Weapon_WoodenSpear_Gut"
+			}
 		},
 		"ItemTags":
 		{
@@ -36196,7 +36206,7 @@
 			"RowName": "Weapon_WoodenSpear_Meister"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Weapon_WoodenSpear_Meister.Desc\", \"Simple wooden spear. An easily made melee weapon. Qualität: meisterhaft.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_1.T_Icon_Spear_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear_Meister.T_AshIcon_Weapon_WoodenSpear_Meister'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -36205,11 +36215,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_001.SM_Spear_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_001.SM_Spear_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -36264,6 +36274,11 @@
 		},
 		"Handles":
 		{
+			"Usable":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'",
+				"RowName": "Ash_U_Weapon_WoodenSpear_Meister"
+			}
 		},
 		"ItemTags":
 		{
@@ -37309,7 +37324,7 @@
 			"RowName": "Weapon_Bow_Gut"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Weapon_Bow_Gut.Desc\", \"Masters of the bow often is more dangerous than a man with a rifle. Qualität: gut.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow_Gut.T_AshIcon_Weapon_Bow_Gut'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -37453,7 +37468,7 @@
 			"RowName": "Weapon_Bow_Meister"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Weapon_Bow_Meister.Desc\", \"Masters of the bow often is more dangerous than a man with a rifle. Qualität: meisterhaft.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow_Meister.T_AshIcon_Weapon_Bow_Meister'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,

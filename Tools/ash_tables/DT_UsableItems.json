@@ -2968,5 +2968,95 @@
 				"Z": 1
 			}
 		}
+	},
+	{
+		"Name": "Ash_U_Weapon_WoodenSpear",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Spear",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Weapon_WoodenSpear_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Spear",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Weapon_WoodenSpear_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Spear",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Spear/SM_AshSpear_Wood_001.SM_AshSpear_Wood_001'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
 	}
 ]

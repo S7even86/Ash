@@ -5422,7 +5422,7 @@
 		"Name": "Character_WoodenSpear",
 		"ID": "Character_WoodenSpear",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"BBD92AF24DC786EB2333FA80161B5E10\", \"Simple wooden spear. An easily made melee weapon.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_1.T_Icon_Spear_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear.T_AshIcon_Weapon_WoodenSpear'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -9503,7 +9503,7 @@
 		"Name": "Weapon_Bow",
 		"ID": "Weapon_Bow",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"51C5C0E7491FC945EA257C87CA9D1A90\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow.T_AshIcon_Weapon_Bow'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -17248,7 +17248,7 @@
 		"Name": "Character_WoodenSpear_Gut",
 		"ID": "Character_WoodenSpear_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"BBD92AF24DC786EB2333FA80161B5E10\", \"Simple wooden spear. An easily made melee weapon.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_1.T_Icon_Spear_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear_Gut.T_AshIcon_Weapon_WoodenSpear_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -17310,7 +17310,7 @@
 		"Name": "Character_WoodenSpear_Meister",
 		"ID": "Character_WoodenSpear_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"BBD92AF24DC786EB2333FA80161B5E10\", \"Simple wooden spear. An easily made melee weapon.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_1.T_Icon_Spear_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear_Meister.T_AshIcon_Weapon_WoodenSpear_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -17810,7 +17810,7 @@
 		"Name": "Weapon_Bow_Gut",
 		"ID": "Weapon_Bow_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"51C5C0E7491FC945EA257C87CA9D1A90\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow_Gut.T_AshIcon_Weapon_Bow_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -17892,7 +17892,7 @@
 		"Name": "Weapon_Bow_Meister",
 		"ID": "Weapon_Bow_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"51C5C0E7491FC945EA257C87CA9D1A90\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bow.T_Icon_Bow'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow_Meister.T_AshIcon_Weapon_Bow_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
