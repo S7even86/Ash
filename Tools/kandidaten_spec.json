@@ -1,0 +1,850 @@
+{
+ "01_Werkzeug_Messer": [
+  {
+   "label": "Weapon_Pack Dagger_1",
+   "name": "SM_Dagger_1",
+   "pack": "/Game/Vendor/Weapon_Pack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Weapon_Pack Dagger_2",
+   "name": "SM_Dagger_2",
+   "pack": "/Game/Vendor/Weapon_Pack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Modular Town Knife",
+   "name": "SM_Knife",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Interior Knife",
+   "name": "SM_Silverware_Knife_01",
+   "pack": "/Game/Vendor/FantasyInterior01",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan StoneCarvingKnife",
+   "name": "StoneCarvingKnife_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  }
+ ],
+ "02_Werkzeug_Stein_Holz": [
+  {
+   "label": "ESRPG heute Hatchet",
+   "name": "SM_Hatchet_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "ESRPG heute Pickaxe",
+   "name": "SM_Pickaxe_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "ESRPG heute Shovel",
+   "name": "SM_Shovel_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "Brushify Axe",
+   "name": "S_Axe",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE Megascans Axe",
+   "name": "SM_Axe",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE OldShovel",
+   "name": "SM_OldShovel",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE OldHammer",
+   "name": "SM_OldHammer",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Basic Pickaxe",
+   "name": "SM_BasicPickaxe",
+   "pack": "/Game/Vendor/BasicPickaxe",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan StoneAxe",
+   "name": "StoneAxe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan StonePickaxe",
+   "name": "StonePickaxe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan StoneShovel",
+   "name": "StoneShovel_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan StoneMallet",
+   "name": "StoneMallet_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan StoneHoe",
+   "name": "StoneHoe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan StoneOre",
+   "name": "StoneOre_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan WoodenMallet",
+   "name": "WoodenMallet_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan WoodenMalletRectangle",
+   "name": "WoodenMalletRectangle_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan WoodenShovel",
+   "name": "WoodenShovel_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan WoodenRake",
+   "name": "WoodenRake_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan WoodenHoe",
+   "name": "WoodenHoe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan WoodenWoodenBranch",
+   "name": "WoodenWoodenBranch_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  }
+ ],
+ "03_Werkzeug_Kupfer_Eisen_Erz": [
+  {
+   "label": "Artisan CopperAxe",
+   "name": "CopperAxe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan CopperPickAxe",
+   "name": "CopperPickAxe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan CopperCarvingKnife",
+   "name": "CopperCarvingKnife_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan CopperChisel",
+   "name": "CopperChisel_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan CopperRoundedMallet",
+   "name": "CopperRoundedMallet_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan CopperOre",
+   "name": "CopperOre_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan CopperLump",
+   "name": "CopperLump_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan CopperIngot",
+   "name": "CopperIngot_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronAxe",
+   "name": "IronAxe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan IronPickAxe",
+   "name": "IronPickAxe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan IronShovel",
+   "name": "IronShovel_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan IronHammer",
+   "name": "IronHammer_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronBigHammer",
+   "name": "IronBigHammer_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronCarvingKnife",
+   "name": "IronCarvingKnife_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronChisel",
+   "name": "IronChisel_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronHoe",
+   "name": "IronHoe_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronRake",
+   "name": "IronRake_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronPitchfork",
+   "name": "IronPitchfork_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronOre",
+   "name": "IronOre_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  },
+  {
+   "label": "Artisan IronLump",
+   "name": "IronLump_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Artisan IronIngot",
+   "name": "IronIngot_Mesh",
+   "pack": "/Game/Vendor/ArtisanToolsPack",
+   "status": "spiel"
+  }
+ ],
+ "04_Waffe_Speer": [
+  {
+   "label": "ESRPG heute",
+   "name": "SM_Spear_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "Weapon_Pack Spear",
+   "name": "SM_Spear",
+   "pack": "/Game/Vendor/Weapon_Pack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Dungeon Spear",
+   "name": "SM_Spear",
+   "pack": "/Game/Vendor/Dungeon",
+   "status": "kandidat"
+  },
+  {
+   "label": "Brushify WoodenPole",
+   "name": "S_WoodenPole",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "Ash Holzspeer (umgebaute Stange)",
+   "path": "/Game/Ash/Items/Spear/SM_AshSpear_Wood_001",
+   "status": "spiel"
+  },
+  {
+   "label": "Sketchfab Steinzeit-Bogen, Speere, Pfeile (Primal hunter)",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/primal_hunter"
+  }
+ ],
+ "05_Waffe_Bogen_Pfeil_Koecher": [
+  {
+   "label": "ESRPG heute",
+   "name": "SM_Bow_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "Brushify Arrow_Bow",
+   "name": "S_Arrow_Bow",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "Brushify Quiver_01",
+   "name": "S_Arrow_Quiver_01",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "Brushify Quiver_02",
+   "name": "S_Arrow_Quiver_02",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE Arrow",
+   "name": "SM_Arrow",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Quixel Bow Wood 01 (gekauft)",
+   "name": "SM_xiwkeab_tier_1",
+   "pack": "/Game/Vendor/Quixel_Bow_Wood_01",
+   "status": "spiel"
+  },
+  {
+   "label": "Quixel Quiver Leather Full 01 (gekauft)",
+   "name": "SM_xiwkfdk_tier_1",
+   "pack": "/Game/Vendor/Quixel_Quiver_Leather_Full_01",
+   "status": "kandidat"
+  },
+  {
+   "label": "Quixel Quiver Leather 01 (gekauft)",
+   "name": "SM_xjsjdis_tier_1",
+   "pack": "/Game/Vendor/Quixel_Quiver_Leather_01",
+   "status": "kandidat"
+  },
+  {
+   "label": "Quixel Quiver Leather 02 (gekauft)",
+   "name": "SM_xiwkedg_tier_1",
+   "pack": "/Game/Vendor/Quixel_Quiver_Leather_02",
+   "status": "kandidat"
+  },
+  {
+   "label": "Sketchfab Cool Bow",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/cool_bow",
+   "scale": 0.35
+  },
+  {
+   "label": "Sketchfab Bow and arrows",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/bow_and_arrows",
+   "scale": 2.36
+  },
+  {
+   "label": "Sketchfab Bow & Arrow (Froggreen)",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/bow_arrow",
+   "scale": 1.43
+  }
+ ],
+ "06_Licht_Fackeln": [
+  {
+   "label": "ESRPG heute",
+   "name": "SM_Torch_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "Fantasy Bundle Torch01",
+   "name": "SM_Torch01",
+   "pack": "/Game/Vendor/FantasyBundle",
+   "status": "spiel"
+  },
+  {
+   "label": "Fantasy Bundle Torch02",
+   "name": "SM_Torch02",
+   "pack": "/Game/Vendor/FantasyBundle",
+   "status": "spiel"
+  },
+  {
+   "label": "Fantasy Bundle Torch03",
+   "name": "SM_Torch03",
+   "pack": "/Game/Vendor/FantasyBundle",
+   "status": "kandidat"
+  },
+  {
+   "label": "Dungeon Torch",
+   "name": "SM_Torch",
+   "pack": "/Game/Vendor/Dungeon",
+   "status": "kandidat"
+  },
+  {
+   "label": "LakeTown Torch",
+   "name": "SM_Torch",
+   "pack": "/Game/Vendor/LakeTown",
+   "status": "kandidat"
+  },
+  {
+   "label": "Weapon_Pack Wall_Torch1",
+   "name": "SM_Wall_Torch1",
+   "pack": "/Game/Vendor/Weapon_Pack",
+   "status": "kandidat"
+  },
+  {
+   "label": "Ash Stehfackel (ESRPG-Form, Holz neu)",
+   "path": "/Game/Ash/Items/StandingTorch/SM_AshStandingTorch_001",
+   "status": "spiel"
+  }
+ ],
+ "07_Bau_Lagerfeuer": [
+  {
+   "label": "ESRPG heute",
+   "name": "SM_Campfire_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "Brushify Campfire_01",
+   "name": "S_Campfire_01",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "Medieval Campfire",
+   "name": "Campfire",
+   "pack": "/Game/Vendor/Medieval_Campfire",
+   "status": "spiel"
+  }
+ ],
+ "08_Bau_Werkbank": [
+  {
+   "label": "ESRPG heute Werkbank",
+   "name": "SM_WorkingBench_001",
+   "pack": "/Game/EasySurvivalRPG",
+   "status": "alt"
+  },
+  {
+   "label": "Brushify TableWooden",
+   "name": "S_TableWooden",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "Brushify Table",
+   "name": "S_Table",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "Brushify Table_Round",
+   "name": "S_Table_Round",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Interior Table_01",
+   "name": "SM_Table_01",
+   "pack": "/Game/Vendor/FantasyInterior01",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Interior Table_02",
+   "name": "SM_Table_02",
+   "pack": "/Game/Vendor/FantasyInterior01",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE OldWoodenTable",
+   "name": "SM_OldWoodenTable",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Modular Town Table_1",
+   "name": "SM_Table_1",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI",
+   "status": "kandidat"
+  },
+  {
+   "label": "Modular Town Table_2",
+   "name": "SM_Table_2",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI",
+   "status": "kandidat"
+  },
+  {
+   "label": "Modular Town Table_3",
+   "name": "SM_Table_3",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI",
+   "status": "kandidat"
+  },
+  {
+   "label": "Garden Potting Bench (gekauft)",
+   "name": "SM_Garden_Potting_Bench",
+   "pack": "/Game/Vendor/Garden_Potting_Bench",
+   "status": "spiel"
+  }
+ ],
+ "09_Bau_Truhe": [
+  {
+   "label": "ESRPG heute",
+   "name": "SK_StorageChest_1",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "MGE OldWoodenChest",
+   "name": "SM_OldWoodenChest",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "spiel"
+  },
+  {
+   "label": "Fantasy Interior Chest_01",
+   "name": "SM_Chest_01",
+   "pack": "/Game/Vendor/FantasyInterior01",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Interior Chest_02",
+   "name": "SM_Chest_02",
+   "pack": "/Game/Vendor/FantasyInterior01",
+   "status": "kandidat"
+  }
+ ],
+ "10_Bau_Bett_Schlafplatz": [
+  {
+   "label": "ESRPG heute",
+   "name": "SM_Bed_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "Modular Town Bed",
+   "name": "SM_Bed",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI",
+   "status": "kandidat"
+  },
+  {
+   "label": "Dungeon bed",
+   "name": "SM_Dungeon_bed",
+   "pack": "/Game/Vendor/Dungeon",
+   "status": "kandidat"
+  },
+  {
+   "label": "Sketchfab Bed Low",
+   "status": "spiel",
+   "folder": "/Game/Vendor/Sketchfab/bed_low",
+   "scale": 0.025
+  },
+  {
+   "label": "Sketchfab Old Bed",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/old_bed"
+  },
+  {
+   "label": "Ash Schlafrolle (eigenes Modell)",
+   "path": "/Game/Ash/Items/Bedroll/SM_AshBedroll_001",
+   "status": "spiel"
+  }
+ ],
+ "11_Bau_Tuer": [
+  {
+   "label": "ESRPG heute",
+   "name": "SM_Wood_Door_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "MGE OldWoodenDoor",
+   "name": "SM_OldWoodenDoor",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Medieval Houses Door_01",
+   "name": "SM_MH_02_Wood_Door_01",
+   "pack": "/Game/Vendor/Medieval_Environment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Medieval Houses Door_02",
+   "name": "SM_MH_02_Wood_Door_02",
+   "pack": "/Game/Vendor/Medieval_Environment",
+   "status": "spiel"
+  },
+  {
+   "label": "Medieval Houses Door_03",
+   "name": "SM_MH_02_Wood_Door_03",
+   "pack": "/Game/Vendor/Medieval_Environment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Bundle WoodenDoor01",
+   "name": "SM_WoodenDoor01",
+   "pack": "/Game/Vendor/FantasyBundle",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Bundle WoodenDoor02",
+   "name": "SM_WoodenDoor02",
+   "pack": "/Game/Vendor/FantasyBundle",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Interior Door_01",
+   "name": "SM_Door_01",
+   "pack": "/Game/Vendor/FantasyInterior01",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Interior Door_02",
+   "name": "SM_Door_02",
+   "pack": "/Game/Vendor/FantasyInterior01",
+   "status": "kandidat"
+  }
+ ],
+ "12_Bau_Fenster": [
+  {
+   "label": "ESRPG heute",
+   "name": "SM_Wood_Window_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "MGE Window",
+   "name": "SM_Window",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE WindowOpen_L",
+   "name": "SM_WindowOpen_L",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Medieval Houses Window_01",
+   "name": "SM_MH_02_Wood_Window_01",
+   "pack": "/Game/Vendor/Medieval_Environment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Medieval Houses Window_Half_Open",
+   "name": "SM_MH_02_Wood_Window_Half_Open_01",
+   "pack": "/Game/Vendor/Medieval_Environment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Modular Town Window_1",
+   "name": "SM_Window_1",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI",
+   "status": "kandidat"
+  },
+  {
+   "label": "Modular Town Window_2",
+   "name": "SM_Window_2",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI",
+   "status": "kandidat"
+  },
+  {
+   "label": "Ash Fenster (ESRPG-Form, Holz neu)",
+   "path": "/Game/Ash/Items/Window/SM_AshWindow_001",
+   "status": "spiel"
+  }
+ ],
+ "13_Bau_Flagge": [
+  {
+   "label": "ESRPG heute Totem",
+   "name": "SM_Totem_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "ESRPG Banner_001",
+   "name": "SK_Banner_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "Fantasy Bundle Flag01",
+   "name": "SM_Flag01",
+   "pack": "/Game/Vendor/FantasyBundle",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Bundle Flag02",
+   "name": "SM_Flag02",
+   "pack": "/Game/Vendor/FantasyBundle",
+   "status": "spiel"
+  },
+  {
+   "label": "Fantasy Bundle FlagPole01",
+   "name": "SM_FlagPole01",
+   "pack": "/Game/Vendor/FantasyBundle",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE FlagA",
+   "path": "/Game/Vendor/MedievalGameEnvironment/Meshes/Flag/SK_FlagA",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE FlagB",
+   "path": "/Game/Vendor/MedievalGameEnvironment/Meshes/Flag/SK_FlagB",
+   "status": "kandidat"
+  }
+ ],
+ "14_Bau_Palisade": [
+  {
+   "label": "Sketchfab Palisade",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/palisade",
+   "scale": 4.6
+  }
+ ],
+ "15_Behaelter_Wasser": [
+  {
+   "label": "ESRPG heute Jar",
+   "name": "SM_Jar_001",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "alt"
+  },
+  {
+   "label": "Brushify WaterJug",
+   "name": "S_WaterJug",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "spiel"
+  },
+  {
+   "label": "Brushify MilkJug",
+   "name": "S_MilkJug",
+   "pack": "/Game/Vendor/Brushify",
+   "status": "kandidat"
+  },
+  {
+   "label": "MGE JuteJug",
+   "name": "SM_JuteJug",
+   "pack": "/Game/Vendor/MedievalGameEnvironment",
+   "status": "kandidat"
+  },
+  {
+   "label": "Fantasy Interior Jug_01",
+   "name": "SM_Jug_01",
+   "pack": "/Game/Vendor/FantasyInterior01",
+   "status": "kandidat"
+  },
+  {
+   "label": "Dungeon Jug",
+   "name": "SM_Jug",
+   "pack": "/Game/Vendor/Dungeon",
+   "status": "kandidat"
+  },
+  {
+   "label": "Dungeon Pitcher_01",
+   "name": "SM_Pitcher_01",
+   "pack": "/Game/Vendor/Dungeon",
+   "status": "kandidat"
+  },
+  {
+   "label": "Sketchfab Wasserschlauch (Trinkschlauch)",
+   "status": "spiel",
+   "folder": "/Game/Vendor/Sketchfab/medieval_water_bag"
+  },
+  {
+   "label": "Sketchfab Feldflasche (Flask)",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/flask"
+  },
+  {
+   "label": "ESRPG Glasflasche",
+   "name": "SM_Bottle_003",
+   "pack": "/Game/EasySurvivalRPG/",
+   "status": "spiel"
+  },
+  {
+   "label": "Dungeon Beutel (alter Trinkschlauch)",
+   "name": "SM_Pouch_01",
+   "pack": "/Game/Vendor/Dungeon",
+   "status": "kandidat"
+  }
+ ],
+ "16_Kleidung_Ruestung": [
+  {
+   "label": "Sketchfab Gambeson",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/gambeson"
+  },
+  {
+   "label": "Sketchfab Schmied-Kleidung",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/blacksmith_free"
+  },
+  {
+   "label": "Sketchfab Mittelalter-Kleidung (Red_Ilya)",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/medieval_clothing_free"
+  },
+  {
+   "label": "CGTrader Mittelalter-Kleidung",
+   "status": "download",
+   "folder": "/Game/Vendor/CGTrader/medieval_clothes",
+   "scale": 1.08
+  },
+  {
+   "label": "Sketchfab Lederruestung MetaHuman",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/leather_armor_mh"
+  }
+ ],
+ "17_Magie": [
+  {
+   "label": "Sketchfab Nekromant + Stab (KI-Modell)",
+   "status": "download",
+   "folder": "/Game/Vendor/Sketchfab/necromancer_staff",
+   "scale": 1.94
+  }
+ ]
+}

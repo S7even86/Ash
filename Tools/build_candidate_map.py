@@ -1,4 +1,4 @@
-"""Baut die Karte /Game/Ash/Dev/Maps/L_AshKandidaten: je Sprosse der Asset-Leiter Stufe 1 eine Reihe,
+"""Baut die Karte /Game/Ash/Dev/Maps/L_AshKandidaten: je Thema eine Reihe (seit 07.10. Spec Tools/kandidaten_spec.json mit status/folder/scale),
 links das heutige ESRPG-Modell (rote Platte), daneben die Kandidaten (blaue Platte), Nummern wie auf den
 Kontaktbögen docs/reference/galerie-basics/kandidaten_*.jpg. Jederzeit neu ausführbar (Karte wird neu aufgebaut).
 Aufruf (Ash-Editor offen, kein Play):
@@ -31,7 +31,9 @@ NAMES = {"01_Messer": "Messer", "02_Fackel": "Fackel", "03_Speer": "Holzspeer", 
          "09_Fenster": "Fenster", "10_Flagge": "Flagge", "11_Bogen": "Bogen und Koecher", "12_Tonkrug": "Tonkrug",
          "13_Axt_Spaten": "Axt, Hacke, Spaten"}
 PLATE = {"alt": unreal.LinearColor(0.85, 0.12, 0.10, 1), "kandidat": unreal.LinearColor(0.15, 0.45, 0.95, 1),
+         "spiel": unreal.LinearColor(0.15, 0.75, 0.20, 1), "download": unreal.LinearColor(0.55, 0.20, 0.85, 1),
          "boden": unreal.LinearColor(0.16, 0.16, 0.17, 1)}
+STATUS_TEXT = {"alt": "ESRPG (frueher)", "kandidat": "Kandidat", "spiel": "IM SPIEL", "download": "Download 07.10."}
 
 # ---------------------------------------------------------------- Modelle finden (wie capture_candidates.py)
 lookup = {}
@@ -110,37 +112,55 @@ placed, missing = [], []
 y = 0.0
 for gi, group in enumerate(sorted(spec)):
     entries = spec[group]
-    title = NAMES.get(group, group)
+    title = NAMES.get(group, group[3:].replace("_", " "))
     text(unreal.Vector(-500, y + 200, 160), f"{group[:2]}  {title}", size=140, color=unreal.Color(255, 220, 120, 255), yaw=90, label=f"_Reihe_{group}")
     x = 0.0
     row_depth = 0.0
     for k, e in enumerate(entries):
-        nr = e.get("nr") or number_of(group, e["label"], k + 1)
-        path = resolve(e)
-        obj = unreal.load_asset(path) if path else None
-        act = None
-        if obj:
+        nr = e.get("nr") or (number_of(group, e["label"], k + 1) if index else k + 1)
+        # „folder“ = Modell aus mehreren Teilen (alle Meshes des Ordners), „scale“ = Größenkorrektur (Sketchfab-Maßstab)
+        if e.get("folder"):
+            objs = [unreal.load_asset(p) for p in eal.list_assets(e["folder"], True, False)]
+            objs = [o for o in objs if isinstance(o, (unreal.StaticMesh, unreal.SkeletalMesh))]
+            path = e["folder"]
+        else:
+            path = resolve(e)
+            objs = [unreal.load_asset(path)] if path else []
+        acts = []
+        for obj in objs:
             try:
-                act = eas.spawn_actor_from_object(obj, unreal.Vector(0, -300000, 0), unreal.Rotator(0, 0, 0))
+                acts.append(eas.spawn_actor_from_object(obj, unreal.Vector(0, -300000, 0), unreal.Rotator(0, 0, 0)))
             except Exception:
-                act = None
-        if not act:
-            missing.append((group, e["label"], e.get("name") or e.get("path")))
+                pass
+        acts = [a for a in acts if a]
+        if not acts:
+            missing.append((group, e["label"], e.get("name") or e.get("path") or e.get("folder")))
             continue
-        o, ext = act.get_actor_bounds(False)
+        sc = float(e.get("scale", 1.0))
+        lo = hi = None
+        for a in acts:
+            a.set_actor_scale3d(unreal.Vector(sc, sc, sc))
+            a.set_actor_location(unreal.Vector(0, -300000, 0) * 1.0, False, False)
+            o_, x_ = a.get_actor_bounds(False)
+            mn, mx = o_ - x_, o_ + x_
+            lo = mn if lo is None else unreal.Vector(min(lo.x, mn.x), min(lo.y, mn.y), min(lo.z, mn.z))
+            hi = mx if hi is None else unreal.Vector(max(hi.x, mx.x), max(hi.y, mx.y), max(hi.z, mx.z))
+        o = (lo + hi) * 0.5; ext = (hi - lo) * 0.5
         w = max(ext.x * 2, MIN_CELL); d = max(ext.y * 2, MIN_CELL)
-        loc = act.get_actor_location()
-        act.set_actor_location(unreal.Vector(x + w / 2 - (o.x - loc.x), y + d / 2 - (o.y - loc.y), loc.z - (o.z - ext.z)), False, False)
-        status = "alt" if e["label"].startswith("ESRPG") else "kandidat"
-        act.set_folder_path(group)
-        act.set_actor_label(f"{group} {nr}. {e['label']}")
+        shift = unreal.Vector(x + w / 2 - o.x, y + d / 2 - o.y, -lo.z)
+        status = e.get("status") or ("alt" if e["label"].startswith("ESRPG") else "kandidat")
+        for i, a in enumerate(acts):
+            a.set_actor_location(a.get_actor_location() + shift, False, False)
+            a.set_folder_path(group)
+            a.set_actor_label(f"{group} {nr}. {e['label']}" + (f" ({i + 1})" if len(acts) > 1 else ""))
+        act = acts[0]
         pl = eas.spawn_actor_from_object(plane, unreal.Vector(x + w / 2, y + d / 2, -1), unreal.Rotator(0, 0, 0))
         pl.set_actor_scale3d(unreal.Vector(w / 100, d / 100, 1))
         pl.static_mesh_component.set_material(0, plate_mats[status])
         pl.set_folder_path("_Platten"); pl.set_actor_label(f"Platte {group} {nr}")
-        lines = [f"{nr}. {e['label']}", path.split('/')[-1], "ESRPG heute" if status == "alt" else "Kandidat", f"{max(ext.x, ext.y, ext.z) * 2 / 100:.1f} m"]
+        lines = [f"{nr}. {e['label']}", path.split('/')[-1], STATUS_TEXT[status], f"{max(ext.x, ext.y, ext.z) * 2 / 100:.1f} m"]
         text(unreal.Vector(x + w / 2, y - 40, max(ext.z * 2, 120) + 50), "\n".join(lines), size=22,
-             color=unreal.Color(170, 170, 170, 255) if status == "alt" else unreal.Color(255, 255, 255, 255))
+             color=unreal.Color(170, 170, 170, 255) if status == "alt" else unreal.Color(120, 255, 120, 255) if status == "spiel" else unreal.Color(255, 255, 255, 255))
         placed.append(dict(group=group, nr=nr, label=e["label"], path=path, x=round(x + w / 2), y=round(y + d / 2)))
         x += w + GAP
         row_depth = max(row_depth, d)
@@ -152,10 +172,10 @@ floor.set_actor_scale3d(unreal.Vector(160, y / 100 + 40, 1))
 floor.static_mesh_component.set_material(0, plate_mats["boden"])
 floor.set_folder_path("_Platten"); floor.set_actor_label("_Boden")
 
-legend = ["ASH KANDIDATEN STUFE 1  (Tools/build_candidate_map.py)", "",
-          "rote Platte  = heutiges ESRPG-Modell", "blaue Platte = Kandidat",
-          "Nummern = wie auf den Boegen docs/reference/galerie-basics/kandidaten_*.jpg",
-          "Lager-Kandidaten fehlen hier (nur im Lager, siehe Boegen)"]
+legend = ["ASH ASSET-UEBERSICHT  (Tools/build_candidate_map.py Tools/kandidaten_spec.json)", "",
+          "Reihen nach Thema: Werkzeug, Waffe, Licht, Bau, Behaelter, Kleidung, Magie",
+          "gruene Platte = heute im Spiel", "rote Platte  = altes ESRPG-Modell",
+          "blaue Platte = Kandidat aus vorhandenen Paketen", "lila Platte  = Download 07.10. (Sketchfab/CGTrader)"]
 text(unreal.Vector(-1200, -900, 50), "\n".join(legend), size=60, label="_Legende", center=False)
 
 les.save_current_level()
