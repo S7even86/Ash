@@ -46361,7 +46361,7 @@
 			"RowName": "Ash_Waterskin"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Waterskin.Desc\", \"Lederschlauch für Wasser. Fasst 3 Schlucke und verliert langsam Wasser.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hotbar_Water.T_Icon_Hotbar_Water'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Waterskin.T_AshIcon_Ash_Waterskin'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 3,
@@ -46370,7 +46370,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Pouch_01.SM_Pouch_01'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Sketchfab/medieval_water_bag/medieval_water_bag/StaticMeshes/medieval_water_bag.medieval_water_bag'"
 			}
 		},
 		"SkeletalMeshes":

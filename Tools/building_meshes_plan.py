@@ -52,9 +52,11 @@ PLAN = {
         comps={}),
     # ESRPG-Formen behalten, neues Holz: Mesh-Kopien in /Game/Ash/Items/<Gegenstand>/ (Holz in Items/Shared/Materials) mit MI_Ash_Holz_Dunkel (Kind von Brushify
     # MI_Wood_Brown, Physik PM_Wood). Hinweis: Brushify-Master hat keine Schnee-/Nässe-Funktion (wie Kisten/Fässer, offene-punkte g2).
+    # S7even 07.10.: erstes Standard-Bett = Sketchfab „Bed Low“ (filthycent, CC-BY; Lager-Sichtung), kam 79 m groß an -> 0,025-fach
+    # = 197×104×62 cm (ESRPG-Bett 244×119×50), Pivot unten Mitte; Klasse BP_AshBed bleibt (Tabelle). Vorher: SM_AshBed_001 (ESRPG-Form, dunkles Holz).
     "Building_Bed": dict(
-        cls=None, parent=None, new=False, copy_from="/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Bed_001",
-        mesh="/Game/Ash/Items/Bed/SM_AshBed_001", material=WOOD_MI, scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0), comps={}),
+        cls=None, parent=None, new=False,
+        mesh="/Game/Vendor/Sketchfab/bed_low/bed_low/StaticMeshes/bed_low", scale=(0.025, 0.025, 0.025), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0), comps={}),
     "Building_Window": dict(
         cls=None, parent=None, new=False, copy_from="/Game/EasySurvivalRPG/Meshes/Structures/Wood/SM_Wood_Window_001",
         mesh="/Game/Ash/Items/Window/SM_AshWindow_001", material=WOOD_MI, scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0), comps={}),

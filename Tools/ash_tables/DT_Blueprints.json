@@ -20691,7 +20691,7 @@
 		"Name": "Ash_Recipe_Waterskin",
 		"ID": "Ash_Recipe_Waterskin",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Waterskin.Desc\", \"Lederschlauch für Wasser. Fasst 3 Schlucke und verliert langsam Wasser.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hotbar_Water.T_Icon_Hotbar_Water'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Waterskin.T_AshIcon_Ash_Waterskin'",
 		"ResultItems": [
 			{
 				"ItemHandle":

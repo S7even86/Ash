@@ -1097,7 +1097,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshBed.BP_AshBed_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Bed.T_AshIcon_Building_Bed'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Bed/SM_AshBed_001.SM_AshBed_001'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Sketchfab/bed_low/bed_low/StaticMeshes/bed_low.bed_low'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Bed.BP_Building_Chaos_Bed_C'",
 		"MaxDurability": 3200,
 		"CanBeDamaged": true,
@@ -1119,9 +1119,9 @@
 			},
 			"Scale3D":
 			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
+				"X": 0.025000000000000001,
+				"Y": 0.025000000000000001,
+				"Z": 0.025000000000000001
 			}
 		},
 		"BuildingBlueprint":

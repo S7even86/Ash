@@ -193,7 +193,7 @@ def check_stroh():
 
 def check_behaelter():
     jar = items.get("Usable_WaterJar", {})
-    for row, stack, charges, mesh in (("Ash_Waterskin", "1", "3", "SM_Pouch_01"), ("Ash_ClayJug", "1", "5", "S_WaterJug"), ("Usable_WaterJar", "1", "8", "")):
+    for row, stack, charges, mesh in (("Ash_Waterskin", "1", "3", "medieval_water_bag"), ("Ash_ClayJug", "1", "5", "S_WaterJug"), ("Usable_WaterJar", "1", "8", "")):
         it = items.get(row)
         if not it:
             err(f"Gegenstand {row} fehlt")
