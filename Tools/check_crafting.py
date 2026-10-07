@@ -580,6 +580,59 @@ def knopf(i):
     return [(12.0, a), (13.5, b), (15.5, c), (16.5, None)]
 
 
+def einzeln():
+    """Teil reparatur_einzeln (07.10., S7even „Auswählen + Knopf“, Host): Steinbeil (Platz 0) und Keule (Platz 1) beschädigt ins
+    Werkbank-Fach, im Fenster Platz 1 wählen, „Reparieren“ -> nur die Keule ist repariert, das Steinbeil nicht; danach
+    „Alle reparieren“ -> auch das Steinbeil"""
+    def ctrl():
+        return controllers_server()[0]
+
+    def a():
+        pawn = ctrl().get_controlled_pawn()
+        cc = crafting_comp(bench(0))
+        prof(pawn).call_method("DebugGiveToStation", (cc, "Tool_StoneHatchet", 1, 25.0))
+        prof(pawn).call_method("DebugGiveToStation", (cc, "Weapon_Club_001", 1, 35.0))
+        give(pawn, "Component_Wood", 10)
+        give(pawn, "Tool_SharpStone", 3)
+        st["m"]["e0"] = (scount("Tool_StoneHatchet")[1], scount("Weapon_Club_001")[1])
+        print(f"{TAG} vorher: Steinbeil {st['m']['e0'][0]}, Keule {st['m']['e0'][1]}")
+        prof(pawn).call_method("DebugQueueOpenBench", (bench(0),))
+
+    def win():
+        found = list(unreal.WidgetLibrary.get_all_widgets_of_class(worlds()[0], unreal.load_asset(WB_UI).generated_class(), False))
+        if not found:
+            raise RuntimeError("kein Werkbank-Fach WBP_AshWorkbenchContainer offen")
+        return found[0]
+
+    def b():
+        w = win()
+        w.call_method("AshSelectSlot", (0,))   # Steinbeil braucht Leinen, das noch fehlt -> Zeile nennt es
+        line = str(w.get_editor_property("RepairInfo").get_text())
+        print(f"{TAG} Steinbeil gewählt, Zeile: {line}")
+        if "fehlt" not in line:
+            err(f"Kosten-Zeile nennt nicht, was fehlt: {line}")
+        w.call_method("AshSelectSlot", (1,))
+        print(f"{TAG} gewählt: Platz {w.get_editor_property('AshSelPlus1') - 1}, Zeile: {w.get_editor_property('RepairInfo').get_text()}")
+        w.call_method("DebugQueueRepairOneClick")
+
+    def c():
+        h, k = scount("Tool_StoneHatchet")[1], scount("Weapon_Club_001")[1]
+        print(f"{TAG} nach „Reparieren“: Steinbeil {h} (erwartet unverändert), Keule {k} (erwartet 70)")
+        if abs(k - 70.0) > 0.5:
+            err(f"Keule (gewählt) nicht repariert: {k}")
+        if abs(h - st["m"]["e0"][0]) > 0.5:
+            err(f"Steinbeil (nicht gewählt) wurde mit repariert: {st['m']['e0'][0]} -> {h}")
+        give(ctrl().get_controlled_pawn(), "Ash_Linen", 2)   # jetzt reicht es auch fürs Steinbeil
+        win().call_method("DebugQueueRepairClick")
+
+    def d():
+        h = scount("Tool_StoneHatchet")[1]
+        print(f"{TAG} nach „Alle reparieren“: Steinbeil {h}")
+        if h <= st["m"]["e0"][0] + 0.5:
+            err(f"Steinbeil nach „Alle reparieren“ nicht repariert: {h}")
+    return [(12.0, a), (13.5, b), (15.5, c), (17.5, d), (18.5, None)]
+
+
 # ---------------------------------------------------------------- Behälter-Rezepte (Task 10)
 def rez_a():
     _, mate = controllers_server()
@@ -755,6 +808,7 @@ PARTS = {
     "behaelter_rezepte": [(12.0, rez_a), (32.0, rez_b), (33.0, None)],
     "reparatur_knopf": knopf(1),
     "reparatur_knopf_host": knopf(0),
+    "reparatur_einzeln": einzeln(),
     "reparatur_inv": [(12.0, repinv_a), (14.0, repinv_b), (15.0, None)],
     "reparatur": [(12.0, rep_a), (14.0, rep_b), (16.0, rep_c), (18.0, rep_d), (19.0, None)],
     "qualitaet": [(12.0, qualitaet_a), (22.0, qualitaet_b), (23.0, None)],

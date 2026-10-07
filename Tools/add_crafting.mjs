@@ -608,7 +608,7 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
   const A = { container: "ARRAY", category: "Ash|Tuning" };
   await ensureVars(PROF, [["RepairItemIDs", "name", A], ["RepairRecipes", "name", A], ["RepairShare", "float", { category: "Ash|Tuning" }],
     ["TempCost", STR_ITEM, { container: "ARRAY" }], ["TempFound", "bool"], ["TempBench", { class: "/Script/Engine.Actor" }],
-    ["TempText", "string"], ["LastRepairCost", "string"]]);
+    ["TempText", "string"], ["LastRepairCost", "string"], ["AshRepairPick", "int"]]);
   await call("compile_blueprint", { blueprint: { refPath: PROF }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
   const OWNER = "(Components|GetOwner)";
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
@@ -654,6 +654,21 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
       (else
         (Variables|Default|SetTempText (Utilities|String|Append (Utilities|String|Append ${V("TempText")} ", ") part)))))
   (return ${V("TempText")}))`);
+  await writeFn(PROF, "MissingText", [["Station", { class: CONT_C }], ["Inv", { class: CONT_C }], ["Text", "string", "out"]], `(fn MissingText (Station Inv)
+  ; was zu TempCost fehlt, gezählt über Werkbank-Fach und Inventar zusammen, als „1 Leinen, 2 Holz“ (leer = nichts fehlt;
+  ; S7even 07.10.: „anzeigen, was zum Reparieren fehlt“) – läuft auf Server und beim Spieler (Kosten-Zeile im Fenster)
+  (Variables|Default|SetTempText "")
+  (for e ${V("TempCost")}
+    (bind (h a c du de) (Utilities|Struct|BreakSTRItem e))
+    (bind (dt id) (Utilities|Struct|BreakDataTableRowHandle h))
+    (bind have (+ (Utilities|Map|Find (Container|Items|GetItemList :self Station) id) (Utilities|Map|Find (Container|Items|GetItemList :self Inv) id)))
+    (if (> a have)
+      (bind part (Utilities|String|Append (Utilities|String|Append (Utilities|String|ToString(Integer) (- a have)) " ") (Utilities|String|ToString(Text) (ItemsLibrary|Property|GetItemName :Item (ItemsLibrary|Utility|MakeItems|MakeItembyHandle :ItemHandle h)))))
+      (if (Utilities|String|IsEmpty ${V("TempText")})
+        (Variables|Default|SetTempText part)
+        (else
+          (Variables|Default|SetTempText (Utilities|String|Append (Utilities|String|Append ${V("TempText")} ", ") part))))))
+  (return ${V("TempText")}))`);
   const PAID = `(Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|ToString(Text) name) " repariert (") ${V("LastRepairCost")}) ")."))`;
   await writeFn(PROF, "RepairIn", [["Cont", { class: CONT_C }], ["Station", { class: CONT_C }], ["Inv", { class: CONT_C }]], `(fn RepairIn (Cont Station Inv)
   ; Server: alle beschädigten, reparierbaren Gegenstände in Cont reparieren; Material erst aus Station, sonst aus Inv
@@ -665,7 +680,7 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
             (bind item (Container|Items|GetItem :self Cont :Slot i))
             (bind dur (ItemsLibrary|Property|GetItemDurability :Item item))
             (bind mx (ItemsLibrary|Property|GetItemMaxDurability :Item item))
-            (if (and (ItemsLibrary|State|ItemIsValid item) (and (ItemsLibrary|State|ItemIsRepairable :Item item) (and (> mx 0.0) (< dur mx))))
+            (if (and (or (== ${V("AshRepairPick")} 0) (== i (- ${V("AshRepairPick")} 1))) (and (ItemsLibrary|State|ItemIsValid item) (and (ItemsLibrary|State|ItemIsRepairable :Item item) (and (> mx 0.0) (< dur mx)))))
               (Variables|Default|SetTempFound true)
               (bind name (ItemsLibrary|Property|GetItemName :Item item))
               (bind ok (CallFunction|GetRepairCost :ItemID (ItemsLibrary|Property|GetItemID item) :Fraction (- 1.0 (/ dur mx))))
@@ -686,7 +701,11 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
                   ${MSG(PAID)}
                   (else
                     (if ok
-                      ${MSG(FMT("Für {0} fehlt Material.", "name"))}
+                      (bind miss (CallFunction|MissingText :Station Station :Inv Inv))
+                      (if (Utilities|String|IsEmpty miss)
+                        ${MSG(FMT("Für {0} fehlt Material: alles zusammen in die Werkbank oder ins Inventar legen.", "name"))}
+                        (else
+                          ${MSG(`(Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append "Für " (Utilities|String|ToString(Text) name)) " fehlt: ") miss))`)}))
                       (else
                         ${MSG(FMT("{0} lässt sich hier nicht reparieren.", "name"))}))))))))
         (:CastFailed)))
@@ -698,7 +717,10 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
       (:then
         (bind mgr ${MGR}
           (:then
-            ${MSG(`(Utilities|Text|ToText(String) "Nichts Beschädigtes im Werkbank-Fach. Leg es hinein und klicke dann auf „Reparieren“.")`)})
+            (if (> ${V("AshRepairPick")} 0)
+              ${MSG(`(Utilities|Text|ToText(String) "Der gewählte Gegenstand ist nicht beschädigt.")`)}
+              (else
+                ${MSG(`(Utilities|Text|ToText(String) "Nichts Beschädigtes im Werkbank-Fach. Leg es hinein und klicke dann auf „Alle reparieren“.")`)})))
           (:CastFailed)))
       (:CastFailed))))`);
 
@@ -752,6 +774,35 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
   ; vom Spieler (Knopf „Reparieren“ im Werkbank-Fach, ohne offenes Fenster auch Taste G): Server-Befehl ServerRepair
   ${LOG(`"ASH-REPAIR Anfrage an den Server"`)}
   (CallFunction|ServerRepair))`);
+
+  // Einzeln reparieren (S7even 07.10.: „Auswählen + Knopf“): Server-Befehle ohne Angaben (DSL kann keine anlegen) -> der
+  // Platz geht als Zähler hinüber: ServerRepairSelReset (Platz 0), ServerRepairSelInc je weiterem Platz, ServerRepairSelected
+  // repariert nur diesen Platz. Zuverlässige Server-Befehle desselben Bauteils kommen in Reihenfolge an.
+  await writeFn(PROF, "RepairSelReset", [], `(fn RepairSelReset ()
+  (Variables|Default|SetAshRepairPick 1))`);
+  await writeFn(PROF, "RepairSelInc", [], `(fn RepairSelInc ()
+  (Variables|Default|SetAshRepairPick (+ ${V("AshRepairPick")} 1)))`);
+  await writeFn(PROF, "RepairSelectedAtStation", [], `(fn RepairSelectedAtStation ()
+  ; Server: nur den übertragenen Platz reparieren, danach wieder „alle“
+  (CallFunction|RepairAtStation)
+  (Variables|Default|SetAshRepairPick 0))`);
+  for (const [ev, fn] of [["ServerRepairSelReset", "RepairSelReset"], ["ServerRepairSelInc", "RepairSelInc"], ["ServerRepairSelected", "RepairSelectedAtStation"]]) {
+    if ((await call("find_nodes", { graph, title: ev })).length) continue;
+    const e = await call("add_event", { blueprint: { refPath: PROF }, event_name: ev, position: { x: 0, y: 900 + 200 * ["ServerRepairSelReset", "ServerRepairSelInc", "ServerRepairSelected"].indexOf(ev) } });
+    const evNode = (await call("find_nodes", { graph, title: ev }))[0] ?? e;
+    const fnNode = await call("create_node", { graph, type_id: `CallFunction|${fn}`, pos: { x: 400, y: 900 + 200 * ["ServerRepairSelReset", "ServerRepairSelInc", "ServerRepairSelected"].indexOf(ev) } });
+    const pinOf = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+    const ei = (await call("get_node_infos", { nodes: [evNode] }))[0], fi = (await call("get_node_infos", { nodes: [fnNode] }))[0];
+    await call("connect_pins", { output_pin: pinOf(evNode, "out", ei.output_pins.findIndex(x => x.name === "then")), input_pin: pinOf(fnNode, "in", fi.input_pins.findIndex(x => x.name === "execute")) });
+    console.log(`ASH-CRAFT Ereignis ${ev} -> ${fn} neu – jetzt: node Tools/ash_rpc.mjs /Game/Ash/Systems/Crafting/AC_AshProfessions ${ev}`);
+  }
+  await writeFn(PROF, "RequestRepairSlot", [["Slot", "int"]], `(fn RequestRepairSlot (Slot)
+  ; vom Spieler (Knopf „Reparieren“ mit gewähltem Platz im Werkbank-Fach)
+  ${LOG(`(Utilities|String|Append "ASH-REPAIR Anfrage Platz " (Utilities|String|ToString(Integer) Slot))`)}
+  (CallFunction|ServerRepairSelReset)
+  (for i (range Slot)
+    (CallFunction|ServerRepairSelInc))
+  (CallFunction|ServerRepairSelected))`);
 
   await writeFn(PROF, "DebugGiveToStation", [["Craft", { class: CRAFT_C }], ["ItemID", "name"], ["Amount", "int"], ["Durability", "float"]], `(fn DebugGiveToStation (Craft ItemID Amount Durability)
   ; nur für die Prüfungen (Server): Gegenstand in den Behälter der Station legen (Durability < 0 = Standard)
@@ -847,27 +898,110 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
     await call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_Button.UI_Button_C" }, widgetDisplayName: "BtnRepair", parentWidget: wref("SizeBox_Repair") }, UMG);
     console.log("ASH-CRAFT Knopf BtnRepair im Werkbank-Fach angelegt");
   }
+  // 07.10. (S7even „Auswählen + Knopf“): zweiter Knopf „Alle reparieren“ und eine Zeile mit Auswahl und Kosten über den Knöpfen
+  if (!names.includes("BtnRepairAll")) {
+    await call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: "/Script/UMG.SizeBox" }, widgetDisplayName: "SizeBox_RepairAll", parentWidget: wref("ButtonRow"), childIndex: 1 }, UMG);
+    await call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_Button.UI_Button_C" }, widgetDisplayName: "BtnRepairAll", parentWidget: wref("SizeBox_RepairAll") }, UMG);
+    console.log("ASH-CRAFT Knopf BtnRepairAll angelegt");
+  }
+  if (!names.includes("RepairInfo")) {
+    const kids = (await call("GetWidgetDescription", { widgetBlueprint: wb, startWidget: wref("VerticalBox_0"), maxDepth: 1 }, UMG)).widgets.filter(w => w.widgetName !== "VerticalBox_0").map(w => w.widgetName);
+    await call("AddWidget", { widgetBlueprint: wb, widgetClass: { refPath: "/Script/UMG.TextBlock" }, widgetDisplayName: "RepairInfo", parentWidget: wref("VerticalBox_0"), childIndex: kids.indexOf("ButtonRow") }, UMG);
+    console.log("ASH-CRAFT Zeile RepairInfo angelegt");
+  }
   // Aussehen wie „Take all“ (Schrift 24, Breite 200), Abstand 20 dazwischen, Titel WERKBANK
   const font = (await call("get_properties", { instance: wref("BtnTakeAll"), properties: ["textFont"] }, OT));
   await setp("BtnRepair", { text: "Reparieren", textFont: JSON.parse(font).textFont,
     toolTipText: "Beschädigte Sachen im Werkbank-Fach reparieren (kostet die Hälfte des fehlenden Materials, erst aus der Werkbank, sonst aus dem Inventar)" });
   await setp("SizeBox_Repair", { widthOverride: 200, bOverride_WidthOverride: true });
+  await setp("BtnRepair", { text: "Reparieren", toolTipText: "Den gewählten Gegenstand reparieren: erst im Fach anklicken (Rahmen), die Kosten stehen darüber" });
+  await setp("BtnRepairAll", { text: "Alle reparieren", textFont: JSON.parse(font).textFont,
+    toolTipText: "Alles Beschädigte im Werkbank-Fach reparieren (kostet die Hälfte des fehlenden Materials, erst aus der Werkbank, sonst aus dem Inventar)" });
+  await setp("SizeBox_RepairAll", { widthOverride: 240, bOverride_WidthOverride: true });
+  await setp("RepairInfo", { text: "Gegenstand im Fach anklicken, um ihn einzeln zu reparieren.", justification: "ETextJustify::Center", autoWrapText: true });
+  for (const n of ["RepairInfo", "BtnRepairAll"]) await call("ToggleWidgetAsVariable", { widgetBlueprint: wb, widget: wref(n), bIsVariable: true }, UMG);
   const slots = (await call("GetWidgetDescription", { widgetBlueprint: wb, startWidget: wref("ButtonRow"), maxDepth: 1 }, UMG)).widgets.filter(w => w.widgetName !== "ButtonRow");
   for (const s of slots)
-    await call("set_properties", { instance: s.slot, values: JSON.stringify({ padding: { left: 0, top: 0, right: s.widgetName === "SizeBox_Repair" ? 20 : 0, bottom: 0 }, horizontalAlignment: "HAlign_Center", verticalAlignment: "VAlign_Center" }) }, OT);
+    await call("set_properties", { instance: s.slot, values: JSON.stringify({ padding: { left: 0, top: 0, right: s.widgetName === "SizeBox_2" ? 0 : 20, bottom: 0 }, horizontalAlignment: "HAlign_Center", verticalAlignment: "VAlign_Center" }) }, OT);
   await setp("TextBlock_0", { text: "WERKBANK" });
   await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
 
-  await writeFn(W, "AshRepairClicked", [], `(fn AshRepairClicked ()
-  ; Knopf „Reparieren“ (läuft beim Spieler): Anfrage über AC_AshProfessions an den Server (ServerRepair -> RepairAtStation)
-  ${LOG(`"ASH-REPAIR Knopf Reparieren geklickt"`)}
-  (bind ap (Utilities|Casting|CastToAC_AshProfessions :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass "${PROF_C}"))
+  const AP = `(Utilities|Casting|CastToAC_AshProfessions :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass "${PROF_C}"))`;
+  const INFO = t => `(Widget|SetText(Text) :self (Variables|WBP_AshWorkbenchContainer|GetRepairInfo) :InText (Utilities|Text|ToText(String) ${t}))`;
+  const PICK = "(Variables|Default|GetAshSelPlus1)";   // gewählter Platz + 1 (0 = keiner)
+  await ensureVars(W, [["AshSelPlus1", "int"], ["AshMissing", "string"]]);
+  await writeFn(W, "AshCalcMissing", [["AP", { class: PROF_C }]], `(fn AshCalcMissing (AP)
+  ; AshMissing = was zu den eben berechneten Kosten (AP.TempCost) in Werkbank-Fach und Inventar zusammen fehlt
+  (Variables|Default|SetAshMissing "")
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Player|GetOwningPlayerPawn))
     (:then
-      (Class|ACAshProfessions|RequestRepair :self ap))
+      (Variables|Default|SetAshMissing (Class|ACAshProfessions|MissingText :self AP :Station (Variables|State|GetContainerComponent) :Inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))))
+    (:CastFailed)))`);
+  await writeFn(W, "AshUpdateRepairInfo", [], `(fn AshUpdateRepairInfo ()
+  ; Zeile über den Knöpfen: gewählter Gegenstand und was das Reparieren kostet (gleiche Rechnung wie auf dem Server)
+  (if (== ${PICK} 0)
+    ${INFO('"Gegenstand im Fach anklicken, um ihn einzeln zu reparieren."')}
+    (else
+      (bind item (Container|Items|GetItem :self (Variables|State|GetContainerComponent) :Slot (- ${PICK} 1)))
+      (bind dur (ItemsLibrary|Property|GetItemDurability :Item item))
+      (bind mx (ItemsLibrary|Property|GetItemMaxDurability :Item item))
+      (bind name (Utilities|String|ToString(Text) (ItemsLibrary|Property|GetItemName :Item item)))
+      (if (not (ItemsLibrary|State|ItemIsValid item))
+        ${INFO('"Gegenstand im Fach anklicken, um ihn einzeln zu reparieren."')}
+        (elif (or (not (ItemsLibrary|State|ItemIsRepairable :Item item)) (or (<= mx 0.0) (>= dur mx)))
+          ${INFO('(Utilities|String|Append name " ist nicht beschädigt.")')}
+          (else
+            (bind ap ${AP}
+              (:then
+                (bind ok (Class|ACAshProfessions|GetRepairCost :self ap :ItemID (ItemsLibrary|Property|GetItemID item) :Fraction (- 1.0 (/ dur mx))))
+                (bind cost (Class|ACAshProfessions|CostText :self ap))
+                (CallFunction|AshCalcMissing :AP ap)
+                (if (and ok (Utilities|String|IsEmpty (Variables|Default|GetAshMissing)))
+                  ${INFO('(Utilities|String|Append (Utilities|String|Append name " reparieren: ") cost)')}
+                  (elif ok
+                    ${INFO('(Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append name " reparieren: ") cost) "  –  fehlt: ") (Variables|Default|GetAshMissing))')}
+                  (else
+                    ${INFO('(Utilities|String|Append name " lässt sich hier nicht reparieren.")')}))))
+              (:CastFailed))))))))`);
+  await writeFn(W, "AshSelectSlot", [["Slot", "int"]], `(fn AshSelectSlot (Slot)
+  ; Platz wählen: Rahmen nur an diesem Platz, Kosten-Zeile auffrischen
+  (Variables|Default|SetAshSelPlus1 (+ Slot 1))
+  (for s (Class|UIItemSlotsBox|GetItemSlots :self (Variables|WBP_AshWorkbenchContainer|GetItemSlotsBox))
+    (Slot|SetSelected :self s :Selected (== (Class|UIItemSlot|GetSlotNumber :self s) Slot)))
+  (CallFunction|AshUpdateRepairInfo))`);
+  await writeFn(W, "OnPreviewMouseButtonDown", [], `(fn OnPreviewMouseButtonDown (MyGeometry MouseEvent)
+  ; Linksklick ins Fach wählt den Platz unter der Maus; der Klick geht trotzdem an den Platz weiter (Ziehen bleibt möglich)
+  (if (Input|PointerEvent|IsMouseButtonDown MouseEvent "LeftMouseButton")
+    (for s (Class|UIItemSlotsBox|GetItemSlots :self (Variables|WBP_AshWorkbenchContainer|GetItemSlotsBox))
+      (if (Widget|IsHovered :self s)
+        (CallFunction|AshSelectSlot :Slot (Class|UIItemSlot|GetSlotNumber :self s)))))
+  (return (Widget|EventReply|Unhandled)))`);
+  await writeFn(W, "AshRepairClicked", [], `(fn AshRepairClicked ()
+  ; Knopf „Reparieren“ (läuft beim Spieler): nur den gewählten Platz (RequestRepairSlot -> ServerRepairSel*)
+  ${LOG(`"ASH-REPAIR Knopf Reparieren geklickt"`)}
+  (if (== ${PICK} 0)
+    ${INFO('"Erst einen Gegenstand im Fach anklicken, dann auf Reparieren."')}
+    (else
+      (bind ap ${AP}
+        (:then
+          (Class|ACAshProfessions|RequestRepairSlot :self ap :Slot (- ${PICK} 1))
+          (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshUpdateRepairInfo" :Time 0.5 :bLooping false))
+        (:CastFailed
+          ${LOG(`"ASH-REPAIR Knopf: keine AC_AshProfessions an der eigenen Figur"`)})))))`);
+  await writeFn(W, "AshRepairAllClicked", [], `(fn AshRepairAllClicked ()
+  ; Knopf „Alle reparieren“: alles Beschädigte im Fach (ServerRepair -> RepairAtStation)
+  ${LOG(`"ASH-REPAIR Knopf Alle reparieren geklickt"`)}
+  (bind ap ${AP}
+    (:then
+      (Class|ACAshProfessions|RequestRepair :self ap)
+      (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshUpdateRepairInfo" :Time 0.5 :bLooping false))
     (:CastFailed
       ${LOG(`"ASH-REPAIR Knopf: keine AC_AshProfessions an der eigenen Figur"`)})))`);
   await writeFn(W, "DebugQueueRepairClick", [], `(fn DebugQueueRepairClick ()
-  ; nur für die Prüfungen: Klick über einen Zeitgeber auslösen (Server-Befehle aus Python kommen sonst nicht an)
+  ; nur für die Prüfungen: Klick auf „Alle reparieren“ über einen Zeitgeber auslösen (Server-Befehle aus Python kommen sonst nicht an)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshRepairAllClicked" :Time 0.05 :bLooping false))`);
+  await writeFn(W, "DebugQueueRepairOneClick", [], `(fn DebugQueueRepairOneClick ()
+  ; nur für die Prüfungen: Klick auf „Reparieren“ (gewählter Platz) über einen Zeitgeber
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshRepairClicked" :Time 0.05 :bLooping false))`);
   const eg = { refPath: `${W}:EventGraph` };
   if (!(await call("find_nodes", { graph: eg, title: "AshRepairClicked" })).length) {
@@ -880,6 +1014,15 @@ const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponen
     const ei = await info(evNode), fi = await info(fn);
     await call("connect_pins", { output_pin: pin(evNode, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
     console.log("ASH-CRAFT OnClicked(BtnRepair) -> AshRepairClicked verdrahtet");
+  }
+  if (!(await call("find_nodes", { graph: eg, title: "AshRepairAllClicked" })).length) {
+    const ev = await call("BindToEventProperty", { widgetBlueprint: wb, eventName: "OnClicked", propertyName: "BtnRepairAll", propertyClass: { refPath: "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_Button.UI_Button_C" } }, UMG);
+    const evNode = (await call("find_nodes", { graph: eg, title: "BtnRepairAll" }))[0] ?? ev;
+    const fn = await call("create_node", { graph: eg, type_id: "CallFunction|AshRepairAllClicked", pos: { x: 500, y: 600 } });
+    const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+    const ei = (await call("get_node_infos", { nodes: [evNode] }))[0], fi = (await call("get_node_infos", { nodes: [fn] }))[0];
+    await call("connect_pins", { output_pin: pin(evNode, "out", ei.output_pins.findIndex(p => p.name === "then")), input_pin: pin(fn, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
+    console.log("ASH-CRAFT OnClicked(BtnRepairAll) -> AshRepairAllClicked verdrahtet");
   }
   await call("CompileWidgetBlueprint", { widgetBlueprint: wb }, UMG);
   console.log(await call("read_graph_dsl", { graph: eg }));
