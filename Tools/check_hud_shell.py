@@ -12,7 +12,8 @@
 #      Emote-Menü (ESRPG, gezählt über OnVisibilityChanged des Emote-Menüs, das ESRPG per SetVisibility zeigt); HandleKey behandelt
 #      ohne Fenster keine Taste. Bei offenem Inventar hat WBP_AshHUD den Tastaturfokus; HandleKey(Q/E) behandelt beide (Reiter);
 #      echtes Q und E lassen das Fenster offen und lösen kein Emote-Menü aus; J wechselt ins Tagebuch, I zurück, I schließt;
-#      Tab schließt; Esc schließt. Danach: Enter öffnet den Chat, Pos1 das Pausenmenü (ESRPG unverändert).
+#      Tab schließt; Esc schließt. Messung: Enter bei offenem Fenster (öffnet ESRPG den Chat? dann fängt HandleKey nichts ab).
+#      Danach: Enter ohne Fenster öffnet den Chat, Pos1 das Pausenmenü (ESRPG unverändert).
 #   5) Mitspieler: der Client öffnet sein Inventar (Fokus, Umbau wirkt), sieht sein Test-Item (nur er hat es), der Host bleibt zu.
 #   6) ESRPG unverändert: Stapel per ESRPG SetItem verschoben -> Fach-Anzeige folgt; echtes Ziehen (Slate-Drag) verschiebt;
 #      Behälter-Fenster öffnet/schließt (Beute); Todesmenü entsteht.
@@ -292,6 +293,19 @@ def emote_check(label, want_event):
     return f
 
 
+def s_chat_over_window():
+    """Messung: öffnet Enter (ESRPG ToggleChat) den Chat über einem offenen Fenster? Gemessen 07.10.: nein – Enter geht am HUD
+    vorbei an ESRPG, das bei offenem HUD CloseChat_Client ruft und damit CloseHUD_Client: das Fenster schließt (ESRPG-Verhalten).
+    Öffnet sich der Chat doch einmal, darf HandleKey keine Fenstertaste abfangen (Texteingabe)."""
+    w = wid(0)
+    chat = w.get_editor_property("ChatIsOpen")
+    note("Enter bei offenem Fenster", {"Chat offen": chat, "Fenster danach": win(w.get_editor_property("OpenWindow"))})
+    if chat:
+        if w.call_method("HandleKey", (key("I"),)):
+            err("bei offenem Chat fängt HandleKey die Taste I ab")
+        pc(0).get_editor_property("ManagerComponent").call_method("CloseChat_Client")
+
+
 def s_keys_in_window():
     """bei offenem Fenster behandelt das HUD Q und E selbst (Reiter, NextTab) – sie erreichen ESRPG nicht"""
     got = {n: wid(0).call_method("HandleKey", (key(n),)) for n in ("Q", "E")}
@@ -515,43 +529,46 @@ STEPS = [
     (24.0, press("E")),
     (24.6, expect(0, "nach E", open=INVENTAR, inv=True, focus=True)),
     (24.7, emote_check("Q/E bei offenem Fenster", False)),
-    (24.8, press("J")),
-    (25.9, expect(0, "nach J", open=TAGEBUCH, inv=False, journal=True)),
-    (26.0, press("I")),
-    (27.1, expect(0, "nach I", open=INVENTAR, inv=True, journal=False)),
-    (27.2, press("I")),
-    (28.3, expect(0, "nach I (eigenes)", open=NONE, inv=False)),
-    (28.4, s_sweep_stopped),
-    (29.2, s_sweep_stopped_check),
-    (29.3, open_window(0, "Inventar")),
-    (30.5, press("Tab")),
-    (31.4, expect(0, "nach Tab", open=NONE, inv=False)),
-    (31.5, open_window(0, "Inventar")),
-    (32.7, press("Escape", need_focus=True)),
-    (33.6, expect(0, "nach Esc", open=NONE, inv=False)),
+    (24.8, press("Enter")),
+    (25.5, s_chat_over_window),
+    (25.7, open_window(0, "Inventar")),
+    (26.9, press("J")),
+    (28.0, expect(0, "nach J", open=TAGEBUCH, inv=False, journal=True)),
+    (28.1, press("I")),
+    (29.2, expect(0, "nach I", open=INVENTAR, inv=True, journal=False)),
+    (29.3, press("I")),
+    (30.4, expect(0, "nach I (eigenes)", open=NONE, inv=False)),
+    (30.5, s_sweep_stopped),
+    (31.3, s_sweep_stopped_check),
+    (31.4, open_window(0, "Inventar")),
+    (32.6, press("Tab")),
+    (33.5, expect(0, "nach Tab", open=NONE, inv=False)),
+    (33.6, open_window(0, "Inventar")),
+    (34.8, press("Escape", need_focus=True)),
+    (35.7, expect(0, "nach Esc", open=NONE, inv=False)),
     # Schritt 6
-    (33.8, s_columns),
-    (33.9, open_window(0, "Inventar")),
-    (35.1, drag(8, 9, "Ziehen vor dem Umhängen (Gegenprobe)")),
-    (35.9, drag_check(8, 9, "Component_Wood", "Ziehen vor dem Umhängen (Gegenprobe)")),
-    (36.1, s_reparent),
-    (36.5, s_reparent_check),
-    (36.7, esrpg_move("Component_Wood", 11)),
-    (37.4, esrpg_move_check("Component_Wood", "Messung 6b ESRPG SetItem")),
-    (37.6, drag(11, 12, "Messung 6b Ziehen")),
-    (38.4, drag_check(11, 12, "Component_Wood", "Messung 6b Ziehen")),
-    (38.5, open_window(0, "Zu")),
-    (39.6, s_reparent_closed),
+    (35.9, s_columns),
+    (36.0, open_window(0, "Inventar")),
+    (37.2, drag(8, 9, "Ziehen vor dem Umhängen (Gegenprobe)")),
+    (38.0, drag_check(8, 9, "Component_Wood", "Ziehen vor dem Umhängen (Gegenprobe)")),
+    (38.2, s_reparent),
+    (38.6, s_reparent_check),
+    (38.8, esrpg_move("Component_Wood", 11)),
+    (39.5, esrpg_move_check("Component_Wood", "Messung 6b ESRPG SetItem")),
+    (39.7, drag(11, 12, "Messung 6b Ziehen")),
+    (40.5, drag_check(11, 12, "Component_Wood", "Messung 6b Ziehen")),
+    (40.6, open_window(0, "Zu")),
+    (41.7, s_reparent_closed),
     # ESRPG-Menüs (zuletzt: danach ging in der Prüfung kein Slate-Ziehen mehr, Befund 07.10.)
-    (39.9, press("Enter")),
-    (40.7, s_chat_check),
-    (41.0, press("Home")),
-    (41.7, s_pause_check),
-    (42.0, s_loot_open),
-    (43.0, s_loot_check),
-    (44.2, expect(0, "Behälter zu", open=NONE)),
-    (44.3, s_death),
-    (44.5, None),
+    (42.0, press("Enter")),
+    (42.8, s_chat_check),
+    (43.1, press("Home")),
+    (43.8, s_pause_check),
+    (44.1, s_loot_open),
+    (45.1, s_loot_check),
+    (46.3, expect(0, "Behälter zu", open=NONE)),
+    (46.4, s_death),
+    (46.6, None),
 ]
 
 
