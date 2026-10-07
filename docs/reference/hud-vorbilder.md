@@ -74,3 +74,23 @@ Je Spiel vier Bilder pro Fenster (Bildersuche), wieder nur Anordnung in eigenen 
 Was sich wiederholt: große Figur in der Mitte mit Plätzen beidseitig (W3, Conan, Palworld, ARK, KCD2); Raster 5 bis 8 breit; Kopfzeile mit Gewicht, Münzen, Stufe; Tooltip oder Detailspalte rechts; Werkbank = Liste links, Bild und Zutaten Mitte, Herstellen unten; Quest = Liste links, Detail rechts; Karte = Pergament mit Nebel, Marker klein, Filter als Liste.
 
 Die Fenster-Vorschläge (Seite „Ash Interface Fenster“) setzen je Fenster vier dieser Anordnungen in Ash um, alle in der Optik der HUD-Vorgabe „Hexer-Grundriss“.
+
+## Fertigkeiten, Dialog, Handel, Bauen, Beute, Tod, Zauber (07.10.2026, dritter Durchgang)
+
+| Spiel | Fertigkeiten | Dialog | Handel | Bauen | Beute / Kiste | Tod | Zauber |
+|---|---|---|---|---|---|---|---|
+| Valheim | Holzbrett „Skills“: Zeile je Fertigkeit mit Symbol, Name, gelber Leiste und Zahl, sortiert; schließt mit Knopf | – | – | Hammer öffnet Brett mit Reitern (Sonstiges, Herstellen, Bauen, Möbel) mit Zählern, Symbolraster, Name des gewählten Teils unten, Tasten rechts | Inventar oben links + Kiste als zweites Brett darunter mit „Alles nehmen“; Tooltip mit Werten | „YOU DIED!“ klein über der Figur, Grabstein mit Namen in der Welt, Hinweis „Fertigkeiten gesenkt“ | – |
+| The Witcher 3 | „Charakter“: Zweige (Kampf, Zeichen, Alchemie) als Spalten mit Fähigkeitskästen 5 breit, Punkte je Zweig; rechts die aktiven Plätze um das Mutagen; Tooltip mit Stufe x/5 | Antworten unten rechts nummeriert in Gold mit Pfeil, Zeitbalken „Zeit zu entscheiden“ links davon, Untertitel unten Mitte, Kamera-Letterbox | „Shop“: Kopfzeile wie Inventar, links deine Kategorien + Raster, rechts Händlerkasten mit Münzen und Name + Raster, Tooltip mit Preis „13 (182)“, Leertaste Verkaufen | – | – | – | Zeichen als Schnellrad |
+| Enshrouded | Fertigkeitsbaum als Sternenkarte um einen Kreis, Klassen als Beschriftungen, Werte rechts, Punkte oben links | – | – | Bauhammer: Raster nach Größe (1 m, 2 m, 4 m, Dächer, Gelände), Material rechts, Tasten „Verschieben, Drehen, Einrasten“, unten die Formenleiste | zwei Kästen mit Tauschknopf | Respawn am Flammenaltar, Rucksack bleibt am Ort | – |
+| Horizon FW | Säulen je Zweig mit Figur-Silhouette, Zahl x/y, Netz von Knoten; Detailkarte rechts mit Bild | Rad mit vier Richtungen, Symbole für Haltung (Herz, Hirn, Faust) | – | – | – | – | – |
+| Kingdom Come 2 | – | Antworten rechts gestapelt auf Schriftband, Fertigkeit und Schwierigkeit („leicht/mittel/schwer“) daneben, Werte oben rechts; Untertitel unten Mitte | Listenansicht mit Spalten (Zustand, Gewicht, Wert), Fußzeile „Du · Händler · Verkaufen · Kaufen · Zahlen“, Feilschen als senkrechte Waage mit Angebot; Händler wird sauer | – | – | – | – |
+| Skyrim | – | – | Liste links mit Spalten Typ/Gewicht/Wert, Händlername + Gold unten, „Wie viele?“-Schieber in der Mitte | – | – | – | Liste je Schule mit Stufe, Magie, Dauer, Kosten; Detailkarte „Name · Text · Stufe · Kosten“ rechts |
+| Conan Exiles | Feats: Kategorien oben, Raster je Gruppe, rechts „lehrt“-Liste, Punkte oben | – | – | Reiter Bauteile/Stationen/Schmuck, Kategorien links (Sandstein, Ziegel …), Raster mit Zählern, rechts Zutaten + Text, Scrollpfeile Shift-Q/E | Leiche/Kiste: kleines Fenster neben dem Zielpunkt mit Raster und „Alles plündern“; Kiste „Gesperrt“ | Serveroptionen „Ausrüstung bei Tod fallen lassen“ | – |
+| Palworld | Technik als Raster je Stufe | – | – | Rad: Kategorien oben als Reiter, Teile ringsum mit Bild und Name, Mitte Vorschau + Name, „Abbaumodus“ unten | – | „DEFEAT“ als rote Raute, „alle Gegenstände fallen gelassen“, Zähler „Wiederbeleben in 4 s“, Knopf | – |
+| Elden Ring | – | – | – | – | – | nur „YOU DIED“ groß und rot in der Mitte, Rest bleibt; Runen verloren | – |
+| ARK Ascended | – | – | – | – | – | Karte mit Regionen/Betten, letzter Tod markiert, Liste der Betten mit „Bereit“, Knopf „Wiedereinstieg bei: Bett“ | – |
+| Dragon Age | – | Rad mit 6 nummerierten Antworten um ein Symbol (Daumen, Herz, Stern) | – | – | – | – | – |
+
+Für Ash: Fertigkeiten wachsen durch Tun (Valheim-Logik, drei Fertigkeiten + drei Berufe), die Abstimmung braucht ein Fenster
+mit Spielern, Händen und 60-s-Uhr (kein Vorbild hat das), Handel ohne Feilschen im Slice, Bauen mit Flagge als Pflicht,
+Grab = Beutebeutel mit Inventar und Schnellleiste, Tod ohne Lore, Zauberbuch nur Heilung mit Welt-Mana.
