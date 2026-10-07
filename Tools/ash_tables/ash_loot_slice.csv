@@ -20,3 +20,5 @@ Ash_Bush,Ash_Stick:1:2-4;Component_Fiber:0.6:1-2
 Ash_GrassTuft,Component_Fiber:1:2-3
 Ash_Reed,Component_Fiber:1:2-4
 Ash_Debug_Wasser,Component_Jar:1:5-5;Usable_WaterJar:1:2-2;Ash_Waterskin:1:1-1;Ash_ClayJug:1:1-1;Ash_ClayJug_Raw:1:1-1
+Ash_Debug_Werkzeuge,Tool_StoneHatchet:1:1-1;Tool_StoneHatchet_Gut:1:1-1;Tool_StonePickaxe:1:1-1;Tool_StoneShovel:1:1-1;Tool_Mallet:1:1-1;Ash_Knife:1:1-1;Weapon_Torch:1:2-2;Tool_MetalHatchet:1:1-1;Tool_MetalPickaxe:1:1-1;Tool_Shovel:1:1-1;Component_IronOre:1:5-5;Ash_Ore_Copper:1:5-5;Component_IronIngot:1:5-5;Component_Stone:1:10-10
+Ash_Debug_Bauteile,Building_Campfire:1:2-2;Building_Workbench:1:1-1;Building_Chest:1:2-2;Building_Totem:1:1-1;Building_Door:1:2-2;Building_Decoration_Wall_Torch:1:2-2;Building_Bed:1:1-1;Building_Window:1:2-2;Building_Decoration_Standing_Torch:1:2-2
