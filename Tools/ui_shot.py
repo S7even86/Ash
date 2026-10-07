@@ -1,7 +1,10 @@
 """Bild eines Interface-Bildschirms für S7even (Interface Paket 13, ab Task 2).
 Aufruf (Git Bash, Editor offen, kein Play):
-  "<Engine-Python>" Tools/ui_shot.py <name> [--open <Fenster>] [--res BxH]
+  "<Engine-Python>" Tools/ui_shot.py <name> [--open <Fenster>] [--res BxH] [--py "<Python>"] [--wait s]
   z. B. Tools/ui_shot.py hud-leer   ·   Tools/ui_shot.py inventar-probe --open Inventar
+  --py: Python im Editor nach dem Start (Namen w = PIE-Welt, pc, pawn, hud = WBP_AshHUD), danach --wait Sekunden (Standard 2,5);
+        mehrfach möglich (nacheinander),
+        z. B. --py "hud.call_method('AshPreviewDensity', (1,))" für das HUD in der Dichte „Schlank“ (Interface Task 3)
 Ablauf: Play mit 1 Spieler in einem eigenen Fenster der Größe --res (Standard 1920x1080; MCP EditorAppToolset.StartPIE mit
 PlayMode_InEditorFloating – aus Python lässt sich der Fenster-Modus nicht wählen), Lumen aus (Grafikspeicher, Regel 07.10.),
 optional WBP_AshHUD.AshOpenWindow(<Fenster>) (Name wie in E_AshWindow, öffnet wie die Taste), dann „shot showui“ (HighResShot
@@ -82,6 +85,8 @@ def main():
     ap.add_argument("name")
     ap.add_argument("--open", default="")
     ap.add_argument("--res", default="1920x1080")
+    ap.add_argument("--py", action="append", default=[])
+    ap.add_argument("--wait", type=float, default=2.5)
     a = ap.parse_args()
     w, h = (int(v) for v in a.res.lower().split("x"))
     shot = f"ash_{a.name}"
@@ -121,6 +126,14 @@ w = {world}
 unreal.GameplayStatics.get_player_controller(w, 0).get_hud().get_editor_property("HUD").call_method("AshOpenWindow", ("{a.open}",))
 """)
             time.sleep(2.5)
+        for code in a.py:   # mehrere --py nacheinander, jeweils --wait Sekunden danach
+            editor(f"""import unreal
+w = {world}
+pc = unreal.GameplayStatics.get_player_controller(w, 0)
+pawn = pc.get_controlled_pawn()
+hud = pc.get_hud().get_editor_property("HUD")
+""" + code + "\n")
+            time.sleep(a.wait)
         # 3) Bild mit UMG
         editor(f"""import unreal
 unreal.SystemLibrary.execute_console_command({world}, "shot showui filename={shot} -nosuffix")

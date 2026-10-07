@@ -79,3 +79,15 @@ svc_banditen,Gefahr: Banditen,Danger: bandits
 svc_siedlung,"verlassen, Beute","abandoned, loot"
 svc_kreaturen,Gefahr: Kreaturen,Danger: creatures
 svc_orden,Ruine des Ordens,Ruin of the order
+key_mana_sight,Mana-Sicht,Mana sight
+key_sleep_night,Schlafen · überspringt die Nacht,Sleep · skips the night
+key_rest,Ausruhen,Rest
+key_surface,Auftauchen,Surface
+key_roll,Rolle,Roll
+key_unpin,Lösen,Unpin
+key_name_space,Leer,Space
+log_picked,+ {0}× {1},+ {0}× {1}
+log_xp,+{0} Erfahrung {1},+{0} {1} experience
+hud_sleep_hint,Du schläfst · {0} von {1} · WASD Aufstehen,You are asleep · {0} of {1} · WASD to get up
+hud_recipe,{0} · {1} von {2} Zutaten,{0} · {1} of {2} ingredients
+hud_light_slot,Fackel oder Laterne,Torch or lantern

@@ -1,6 +1,7 @@
 // Paket 6 (Wetter, Temperatur, Müdigkeit, Schlafen, Lagerfeuer): Blueprint-Logik über Epics Unreal MCP (Blueprint-DSL).
 // Editor offen, kein Play. Aufruf (Git Bash): MSYS_NO_PATHCONV=1 node Tools/add_paket6.mjs
 // Reihenfolge: Tools/setup_paket6.py (leere Assets) -> dieses Skript (Variablen, Funktionen) -> setup_paket6.py
+// Interface Task 3 (07.10.): danach Tools/add_hud.mjs ausführen (baut WBP_AshSurvivalInfo zur Zeit/Wetter-Pille um, schreibt UpdateInfo neu, ergänzt AC_AshTemperature.GetWarmth01).
 //   (Standardwerte, Speichern) -> Prüfungen Tools/check_temperature.py, Tools/check_weather.py.
 // Mehrfach ausführbar: Funktionen werden jedes Mal neu geschrieben.
 // ACHTUNG (04.10.): Tools/add_water.mjs schreibt AC_AshTemperature.StepTemperature und GetFatigueText mit Wasser/Nässe neu –

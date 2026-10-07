@@ -1,6 +1,7 @@
 // Grafik-Einstellung „Lumen-Beleuchtung: Aus/An“ (02.10.2026). Blueprint-DSL über MCP.
 // Ablauf: Tools/setup_lumen_option.py → dieses Skript (MSYS_NO_PATHCONV=1 node Tools/add_lumen_option.mjs) → setup_lumen_option.py.
 //   BP_AshSettingsSave (Slot „AshSettings“): LumenOff – Einstellung je Rechner, unabhängig vom Spielstand.
+// Interface Task 3 (07.10.): BP_AshGameState.ApplyLocalSettings wendet zusätzlich die HUD-Dichte an (Tools/add_hud.mjs) – danach add_hud.mjs ausführen.
 //   BFL_AshSettings: LoadSettings, IsLumenOn, ApplyLumen (Konsolen-Schalter r.Lumen.DiffuseIndirect.Allow /
 //     r.Lumen.Reflections.Allow), SetLumenOn (merkt + schaltet), ApplySavedSettings (beim Start: nur „aus“ wird gesetzt,
 //     „an“ lässt die Engine-Vorgabe unangetastet).

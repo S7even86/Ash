@@ -307,11 +307,28 @@ def s_chat_over_window():
 
 
 def s_keys_in_window():
-    """bei offenem Fenster behandelt das HUD Q und E selbst (Reiter, NextTab) – sie erreichen ESRPG nicht"""
-    got = {n: wid(0).call_method("HandleKey", (key(n),)) for n in ("Q", "E")}
+    """bei offenem Fenster behandelt das HUD Q und E selbst (Reiter, NextTab) – sie erreichen ESRPG nicht. Chat-Sicherung direkt:
+    ChatIsOpen kurz auf True (ohne PostEditChange), HandleKey(I) muss dann False liefern (Texteingabe), danach zurück."""
+    w = wid(0)
+    got = {n: w.call_method("HandleKey", (key(n),)) for n in ("Q", "E")}
     note("HandleKey bei offenem Fenster", got)
     if not all(got.values()):
         err(f"HandleKey bei offenem Fenster: {got}")
+    # ChatIsOpen ist nicht instanz-editierbar (set_editor_property scheitert, Lauf 07.10.) -> ESRPG UI_HUD.OpenChat/CloseChat (lokal,
+    # setzen nur ChatIsOpen + Chat-Zeile, kein CloseHUD); der Chat nimmt den Fokus -> danach zurück aufs HUD
+    w.call_method("OpenChat")
+    try:
+        guard = {"ChatIsOpen": w.get_editor_property("ChatIsOpen"), "I bei ChatIsOpen": w.call_method("HandleKey", (key("I"),))}
+    finally:
+        w.call_method("CloseChat")
+        w.set_keyboard_focus()
+    if not guard["ChatIsOpen"]:
+        err("OpenChat setzt ChatIsOpen nicht – Chat-Sicherung ungeprüft")
+    # Gegenprobe ohne Nebenwirkung: Pfeiltaste (wird bei offenem Fenster geschluckt, schließt nichts)
+    guard["Left ohne Chat (Gegenprobe)"] = w.call_method("HandleKey", (key("Left"),))
+    note("Chat-Sicherung HandleKey", guard)
+    if guard["I bei ChatIsOpen"] or not guard["Left ohne Chat (Gegenprobe)"]:
+        err(f"Chat-Sicherung: {guard} (erwartet I bei ChatIsOpen False, Left ohne Chat True)")
 
 
 def s_client_check():
@@ -590,6 +607,7 @@ def finish():
     st["done"] = True
     for n, v in restore:
         unreal.SystemLibrary.execute_console_command(None, f"{n} {v}")
+    print(f"{TAG} Lumen zurück: " + ", ".join(f"{n}={unreal.SystemLibrary.get_console_variable_string_value(n)} (vorher {v})" for n, v in restore))
     scan_log()
     if players < 2:
         err(f"nur {players} Spieler (Entwicklungslauf, Mitspieler-Teil nicht geprüft)")

@@ -1,6 +1,7 @@
 // Interface Task 2 (Paket 13), HUD-Gerüst: Blueprint-Logik von WBP_AshHUD (Kind von ESRPG UI_HUD) und BP_AshHUD (Kind von
 // BP_HUD_Game) über die Blueprint-DSL des Unreal MCP. Weg A (Entscheidung 0008): ESRPG behält die Fenster-Logik, WBP_AshHUD
 // verschiebt, blendet aus und färbt um – zur Laufzeit, nach dem Erzeugen.
+// Seit Interface Task 3 schreibt Tools/add_hud.mjs AshBuild, AshAfterContainers, AshStyleHUD, ApplyDensity und SetCinematic neu: danach add_hud.mjs ausführen.
 // Ablauf (Editor offen, kein Play, Editor-Oberfläche Englisch):
 //   Tools/setup_hud_shell.py -> MSYS_NO_PATHCONV=1 node Tools/add_hud_shell.mjs -> (ruft setup_hud_shell.py zum Speichern)
 //   1) WBP_AshHUD: AshBuild (Umbau, hier nur die Probe am Inventar), AshAfterContainers, Stil (Restyle, AshStyleHUD,

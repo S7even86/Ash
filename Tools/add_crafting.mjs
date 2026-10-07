@@ -1,6 +1,7 @@
 // Crafting (Plan docs/superpowers/plans/2026-10-05-crafting-stufe1.md): Blueprint-Logik über Epics Unreal MCP (Blueprint-DSL).
 // Editor offen, kein Play, Oberfläche Englisch. Aufruf (Git Bash): MSYS_NO_PATHCONV=1 node Tools/add_crafting.mjs
 // Reihenfolge: Tools/setup_crafting.py (leere Bauteile) -> dieses Skript -> setup_crafting.py (Standardwerte, Speichern)
+// Interface Task 3 (07.10.): danach Tools/add_hud.mjs ausführen (AC_AshProfessions.AddProfessionXP mit Log-Meldung „+2 Erfahrung Holz“).
 //   -> Prüfungen Tools/check_crafting.py. Mehrfach ausführbar. DSL-Regeln wie in Tools/add_water.mjs (Kopf).
 // Nach Tools/add_paket6.mjs und Tools/add_water.mjs erneut ausführen, falls die dort die Spielfigur neu schreiben.
 const url = "http://127.0.0.1:8000/mcp";

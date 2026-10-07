@@ -50,7 +50,8 @@ RAENDER = {"Box": 8, "Window": 8, "WindowOpaque": 8, "Tooltip": 8, "Btn": 12, "B
 SYMBOLE = ["Hunger", "Durst", "Temperatur", "Naesse", "Muedigkeit", "Kalt", "Erfrierend", "Erschoepft", "Blutung", "Mond",
            "Muenze", "Gewicht", "Kat_Alles", "Kat_Waffen", "Kat_Ruestung", "Kat_Nahrung", "Kat_Material", "Kat_Quest",
            "Stoff_Holz", "Stoff_Stein", "Stoff_Lehm", "Stoff_Flagge", "Wetter_Klar", "Wetter_Wolken", "Wetter_Regen",
-           "Wetter_Nebel", "Wetter_Schnee", "Pfeil", "Haken", "Schloss", "Sanduhr", "Schliessen", "Pin", "Steam"]
+           "Wetter_Nebel", "Wetter_Schnee", "Pfeil", "Haken", "Schloss", "Sanduhr", "Schliessen", "Pin", "Steam",
+           "Fackel"]
 
 
 # ---------- Grundwerkzeuge ----------
@@ -613,6 +614,9 @@ SYMBOL_ZEICHNER = {
     "Schliessen": lambda d, i: (strich(d, [(6, 6), (18, 18)]), strich(d, [(18, 6), (6, 18)])),
     "Pin": lambda d, i: (strich(d, [(8.5, 3), (15.5, 3)]), strich(d, [(10, 3), (10, 8.5), (6.5, 12.5), (17.5, 12.5), (14, 8.5), (14, 3)]),
                          strich(d, [(12, 12.5), (12, 21.5)])),
+    # Lichtplatz der Schnellleiste (Interface Task 3, S7even 07.10.): Stiel schräg, Wickel, Flamme als Tropfen nach oben
+    "Fackel": lambda d, i: (strich(d, [(8.5, 21.5), (12.5, 12.5)]), strich(d, [(10, 11.5), (15.5, 13.5)]),
+                            strich(d, tropfen(13.5, 2, 7.5, 3.4), True)),
     # Platzhalter bis ein offizielles Steam-Symbol (Valve-Markenrichtlinien) eingesetzt wird: zwei Mitspieler, kein Logo
     "Steam": lambda d, i: (strich(d, ellipse_pkt(9.5, 8, 3), True), strich(d, bez((3.5, 20.5), (3.5, 13.5), (15.5, 13.5), (15.5, 20.5))),
                            strich(d, ellipse_pkt(16.5, 6.5, 2.5), True), strich(d, bez((17, 12), (19.5, 12.3), (21, 14.5), (21, 18)))),
