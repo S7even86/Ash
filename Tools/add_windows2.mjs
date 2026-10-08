@@ -105,7 +105,7 @@ const assets = [];
 // Designer-Elemente heißen in der DSL Variables|<Widget>|GetX, eigene Variablen Variables|Default|GetX: V() schreibt Default,
 // add() setzt für Elemente des Baums die Widget-Kategorie ein
 const add = a => {
-  const only = ONLY.filter(x => x !== "--phaseB");
+  const only = ONLY.filter(x => x !== "--phaseB" && x !== "--hud");
   if (only.length && !only.includes(a.name)) return;
   const els = new Set((a.tree || []).filter(e => e[5]).map(e => e[1]));
   const fix = code => code && code.replace(/\(Variables\|Default\|(Get|Set)([A-Za-z0-9_]+)/g, (m, gs, n) => els.has(n) ? `(Variables|${a.name}|${gs}${n}` : m);
@@ -238,10 +238,10 @@ add({
   graphs: [["SetVote", `(fn SetVote (On) ${VISIF(V("VoteTag"), "On", "HitTestInvisible")})`]],
   eventgraph: `(event UserInterface|EventConstruct
   ${STYLE}
-  ${SETBRUSH(V("Dim"), "Band")}
+  ${TINT(V("Dim"), "(Math|Color|LinearColorBlack)")}
   ${OPACITY(V("Dim"), "0.4")}
-  ${SETBRUSH(V("TopBar"), "Band")}
-  ${SETBRUSH(V("BotBar"), "Band")}
+  ${TINT(V("TopBar"), "(Math|Color|LinearColorBlack)")}
+  ${TINT(V("BotBar"), "(Math|Color|LinearColorBlack)")}
   ${BORDERBRUSH(V("VoteTag"), "Box")}
   ${SETTEXT(V("VoteText"), UP(ST("w2_vote_label")))}
   ${STYLE_TEXT(V("VoteText"), "Titel", "15.0", "sGold")})`,
@@ -380,9 +380,9 @@ add({
     ${VIS("self", "Collapsed")}))`]],
   eventgraph: `(event UserInterface|EventConstruct
   ${STYLE}
-  ${SETBRUSH(V("Black"), "Band")}
-  ${SETBRUSH(V("TopBar"), "Band")}
-  ${SETBRUSH(V("BotBar"), "Band")}
+  ${TINT(V("Black"), "(Math|Color|LinearColorBlack)")}
+  ${TINT(V("TopBar"), "(Math|Color|LinearColorBlack)")}
+  ${TINT(V("BotBar"), "(Math|Color|LinearColorBlack)")}
   ${STYLE_TEXT(V("Frag"), "Erzaehl", "29.0", "sText")}
   (Appearance|SetShadowOffset :self ${V("Frag")} :InShadowOffset (Math|Vector2D|MakeVector2D 1.5 1.5))
   ${VIS("self", "Collapsed")})`,
@@ -719,7 +719,8 @@ add({
 // Zauberbuch (§13): WBP_AshSpellList (768 px: Spalten Zauber · Stufe · Welt-Mana · Dauer, 3 Gruppen Gold, bekannte mit Siegel,
 // unbekannte gedimmt mit Schloss) + WBP_AshSpellCard (Eckmarken, ≥ 461 px, Siegel im Ring 134 px, Name, zwei Sätze, Tabelle,
 // Knopf „Auf Platz 6 legen“). Daten: ST_AshSpellInfo (<SpellID>.<Feld>, _ids) aus Tools/ash_tables/ash_spell_info.csv.
-// Reihenfolge der CSV = Anzeige; Gruppenköpfe stehen vor Zeile 0, 2, 4.
+// Reihenfolge der CSV = Anzeige; Gruppenköpfe stehen vor Zeile 0, 2, 4. Heilung = ESRPG DT_Items_Abilities Spell_Healing ->
+// DT_Abilities Ability_Healing (Manakosten 10) -> DT_StatusEffects Effect_Healing (5 % Leben/s, 5 s), am 08.10. ausgelesen.
 add({
   name: "WBP_AshSpellCard", vars: [["SpellID", STRING]],
   funcs: [["ShowSpell", false, [["ID", STRING]], []]],
@@ -855,8 +856,55 @@ const DESCRIBE = `(fn DescribeCondition (ConditionsID)
   (if (> (Utilities|String|FindSubstring :SearchIn kind :Substring "ITEM") -1)
     (return ${UP(TXT('(Utilities|String|Replace :SourceString name :From "Ash_" :To "")'))}))
   (return ${TXT('""')}))`;
-const plan = { only: ONLY.filter(x => x !== "--phaseB"), phaseB: ONLY.includes("--phaseB"), describeCondition: DESCRIBE, assets, probe: ["AddOrUpdateBlendable", "SetUnbound"], readTables: ["/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities", "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities",
-  "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects"] };
+// Phase B in WBP_AshHUD: nur NEUE Funktionen, Variablen und Konsolen-Ereignisse (keine Task-4-Funktion wird neu geschrieben).
+// ShowVision(Fragments, Seconds): Paket 10 ruft es über VisionStart; HUD aus (SetCinematic) während der Vision, danach Meldung.
+const MGR = `(Utilities|Casting|CastToBP_PlayerManagerComponent :Object (Actor|GetComponentbyClass :self (Widget|GetOwningPlayer) :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent.BP_PlayerManagerComponent_C"))`;
+const HUD_PLAN = {
+  vars: [["VisionWidget", obj(CLS("WBP_AshVisionText"))], ["VoteWidget", obj(CLS("WBP_AshVote"))], ["AshTmpTexts", arr(TEXT)], ["AshTmpInts", arr(INT)]],
+  funcs: [["ShowVision", false, [["Fragments", arr(TEXT)], ["Seconds", FLOAT]], []], ["VisionEnd", false, [], []],
+    ["ShowVoteBox", false, [["Question", TEXT], ["Options", arr(TEXT)], ["EndTime", FLOAT], ["Votes", arr(INT)]], []],
+    ["AshTestVisionRun", false, [], []], ["AshTestVoteRun", false, [], []]],
+  events: [["AshTestVision", "AshTestVisionRun"], ["AshTestVote", "AshTestVoteRun"]],
+  graphs: [
+    ["ShowVision", `(fn ShowVision (Fragments Seconds)
+  (bind vw (UserInterface|CreateWidget :Class "${CLS("WBP_AshVisionText")}" :OwningPlayer (Widget|GetOwningPlayer)))
+  (Variables|Default|SetVisionWidget vw)
+  (UserInterface|Viewport|AddtoViewport :self vw :ZOrder 70)
+  (Class|WBPAshVisionText|Show :self vw :NewFragments Fragments :NewSeconds Seconds)
+  (CallFunction|SetCinematic :On true)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "VisionEnd" :Time Seconds :bLooping false))`],
+    ["VisionEnd", `(fn VisionEnd ()
+  (CallFunction|SetCinematic :On false)
+  (if (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetVisionWidget)))
+    (Widget|RemovefromParent :self (Variables|Default|GetVisionWidget)))
+  (bind manager ${MGR}
+    (:then
+      (Class|BPPlayerManagerComponent|AddEventMessage(Client) :self manager :Text ${ST("msg_journal_new")} :TextColor (Math|Color|LinearColorWhite)))
+    (:CastFailed)))`],
+    ["ShowVoteBox", `(fn ShowVoteBox (Question Options EndTime Votes)
+  ; Abstimmungskasten (Paket 12 ruft es aus AC_AshVote; ein Kasten je Spieler, wiederverwendet)
+  (if (not (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetVoteWidget))))
+    (bind vb (UserInterface|CreateWidget :Class "${CLS("WBP_AshVote")}" :OwningPlayer (Widget|GetOwningPlayer)))
+    (Variables|Default|SetVoteWidget vb)
+    (UserInterface|Viewport|AddtoViewport :self vb :ZOrder 65))
+  (Class|WBPAshVote|ShowVote :self (Variables|Default|GetVoteWidget) :Question Question :NewOptions Options :NewEndTime EndTime :NewVotes Votes))`],
+    ["AshTestVisionRun", `(fn AshTestVisionRun ()
+  ; Konsole „ke * AshTestVision“: Vorführung mit drei Fragmenten, 12 s
+  (Utilities|Array|Clear (Variables|Default|GetAshTmpTexts))
+  ${['"Asche fällt wie Schnee."', '"Ein Siegel bricht."', '"Jemand ruft deinen Namen."'].map(t => `(Utilities|Array|Add (Variables|Default|GetAshTmpTexts) ${TXT(t)})`).join("\n  ")}
+  (CallFunction|ShowVision :Fragments (Variables|Default|GetAshTmpTexts) :Seconds 12.0))`],
+    ["AshTestVoteRun", `(fn AshTestVoteRun ()
+  ; Konsole „ke * AshTestVote“: Vorführung, 42 s, erster Spieler dafür
+  (Utilities|Array|Clear (Variables|Default|GetAshTmpTexts))
+  (Utilities|Array|Add (Variables|Default|GetAshTmpTexts) ${TXT('"Ja"')})
+  (Utilities|Array|Add (Variables|Default|GetAshTmpTexts) ${TXT('"Nein"')})
+  (Utilities|Array|Clear (Variables|Default|GetAshTmpInts))
+  (Utilities|Array|Add (Variables|Default|GetAshTmpInts) 0)
+  (CallFunction|ShowVoteBox :Question ${TXT('"Weiterziehen zum Fort?"')} :Options (Variables|Default|GetAshTmpTexts)
+    :EndTime (+ (GameState|GetServerWorldTimeSeconds (Game|GetGameState)) 42.0) :Votes (Variables|Default|GetAshTmpInts)))`]],
+};
+const plan = { only: ONLY.filter(x => x !== "--phaseB" && x !== "--hud"), phaseB: ONLY.includes("--phaseB"), hud: ONLY.includes("--hud") ? HUD_PLAN : null,
+  describeCondition: DESCRIBE, assets };
 writeFileSync("G:/Game/Ash/Saved/ash_windows2_plan.json", JSON.stringify(plan, null, 1));
 console.log(`${TAG} Plan: ${assets.map(a => a.name).join(", ")}`);
 if (process.env.PLAN_ONLY) process.exit(0);

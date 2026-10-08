@@ -82,15 +82,6 @@ for r in spell_rows:
 # eigenes Asset, vom laufenden Spiel nicht benutzt: auch während Play
 import_string_table("/Game/Ash/Core/Localization/ST_AshSpellInfo", spell_st)
 
-# ESRPG-Heilzauber nachlesen (Werte für die CSV-Zeile Heilung; nur lesen)
-for t in PLAN.get("readTables", []):
-    dt = unreal.load_asset(t)
-    if dt:
-        for line in unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt).splitlines():
-            if "Heal" in line[:300]:
-                log("ESRPG", t.rsplit("/", 1)[1], line[:1500])
-
-
 # ---------- Widgets ----------
 def widget_bp(name, parent):
     path = f"{WIN}/{name}"
@@ -137,13 +128,6 @@ def find_pin(node, name, direction):
         if str(p.get_pin_name()) == name:
             return p
     raise RuntimeError(f"Pin {name} fehlt an {node.get_name()}")
-
-
-def connect_exec(src, fn_node):
-    o = find_pin(src, "then", unreal.EdGraphPinDirection.EGPD_OUTPUT)
-    i = find_pin(fn_node, "execute", unreal.EdGraphPinDirection.EGPD_INPUT)
-    if not o.try_create_connection(i):
-        raise RuntimeError(f"{src.get_name()} -> {fn_node.get_name()} nicht verbunden")
 
 
 def write_fn(bp, name, code):
@@ -242,13 +226,6 @@ try:
     SAVE.append(MAT_PATH)
 except Exception as e:
     ERRORS.append(f"M_AshDeathDesaturate: {e}")
-for f in PLAN.get("probe", []):
-    try:
-        g = BT.get_graph(unreal.load_asset("/Game/Ash/UI/WBP_AshSleepFade"), "UpdateFade")
-        log("TYP", f, [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, f, [])][:8])
-    except Exception as e:
-        log("TYP", f, e)
-
 
 only = PLAN.get("only") or []
 for a in PLAN["assets"]:
@@ -346,6 +323,57 @@ if PLAN.get("phaseB"):
             SAVE.append("/Game/Ash/Core/BFL_AshUI")
         except Exception as e:
             ERRORS.append(f"BFL_AshUI.DescribeCondition: {str(e)[-800:]}")
+
+# ---------- Phase B in WBP_AshHUD (--hud): nur neue Funktionen/Variablen/Konsolen-Ereignisse; bei Kompilierfehler zurückbauen ----------
+if PLAN.get("hud"):
+    import os
+    H = PLAN["hud"]
+    if PIE or not os.path.exists("G:/Game/.superpowers/sdd/2026-10-07-ash-interface-paket13/hud-frei"):
+        ERRORS.append("HUD-Teil übersprungen: Play läuft oder hud-frei fehlt")
+    else:
+        hud = unreal.load_asset("/Game/Ash/UI/WBP_AshHUD")
+        added = []
+        try:
+            have = [str(n) for n in bel.list_member_variable_names(hud)]
+            for vn, t in H["vars"]:
+                if vn not in have and not bel.add_member_variable(hud, vn, pin(t)):
+                    raise RuntimeError(f"Variable {vn}")
+            for fname, pure, ins, outs in H["funcs"]:
+                if bel.find_graph(hud, fname):
+                    continue
+                ed = unreal.BlueprintGraphEditor.get_graph_editor(bel.add_function_graph(hud, fname))
+                added.append(fname)
+                for n, t in ins:
+                    ed.add_graph_input_parameter(n, pin(t))
+            for fname, code in H["graphs"]:
+                write_fn(hud, fname, code)
+            with tool_raising_exceptions():
+                eg = BT.get_graph(hud, "EventGraph")
+                for i, (ev, fn) in enumerate(H["events"]):
+                    n = BT.add_event(hud, ev, unreal.IntPoint(-2000, 6000 + 200 * i))
+                    then = find_pin(n, "then", unreal.EdGraphPinDirection.EGPD_OUTPUT)
+                    if not then.list_connected_pins():
+                        f = BT.create_node(eg, f"CallFunction|{fn}", unreal.IntPoint(-1600, 6000 + 200 * i))
+                        if not then.try_create_connection(find_pin(f, "execute", unreal.EdGraphPinDirection.EGPD_INPUT)):
+                            raise RuntimeError(f"{ev} -> {fn} nicht verbunden")
+                BT.compile_blueprint(hud, True)
+            log("WBP_AshHUD: ShowVision, VisionEnd, ShowVoteBox, AshTestVision, AshTestVote angehängt und kompiliert")
+            SAVE.append("/Game/Ash/UI/WBP_AshHUD")
+        except Exception as e:
+            ERRORS.append(f"WBP_AshHUD (zurückgebaut): {str(e)[-900:]}")
+            for fname in added:
+                g = bel.find_graph(hud, fname)
+                if g:
+                    bel.remove_function_graph(hud, fname)
+            try:
+                eg = BT.get_graph(hud, "EventGraph")
+                for n in BT.find_nodes(eg, "AshTest"):
+                    info = str(BT.get_node_infos([n])[0])
+                    if "AshTestVision" in info or "AshTestVote" in info:
+                        BT.delete_node(n)
+                bel.compile_blueprint(hud)
+            except Exception as e2:
+                ERRORS.append(f"Rückbau WBP_AshHUD: {e2}")
 
 for p in dict.fromkeys(SAVE):
     a = unreal.load_asset(p)
