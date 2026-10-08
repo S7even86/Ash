@@ -15,6 +15,8 @@ Maße in % der Bildschirmbreite (bei 1920 px: 1 % = 19,2 px). Schriftgrößen in
 Bildschirmbreite (19,2 px bei 1920, 25,6 px bei 2560); Sperrung in em bezieht sich auf die jeweilige Schriftgröße.
 Startwerte für den Feinschliff im Spiel.
 
+> **Fassung 2 (08.10.2026):** Nach Sichtung der gebauten Fenster hat S7even am 08.10. einen gemeinsamen Aufbau für alle Fenster festgelegt (Fenster-Ring in der Kopfzeile, Filterzeile + Suche, dunkle Kästen) und jedes Fenster neu abgenommen. Die verbindlichen Vorgaben je Fenster stehen in `docs/proposals/2026-10-08-interface-fassung2/` und gehen dieser Datei vor, wo sie abweichen.
+
 ## 1. Gemeinsame Regeln für alle Fenster
 
 - **Rahmen:** Fenster füllen den Bildschirm, Rand 2,2 % oben/unten und 3 % seitlich. Dahinter die Spielwelt abgedunkelt
