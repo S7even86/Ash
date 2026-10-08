@@ -1,6 +1,8 @@
 # Testgelände-Rohbau auf L_AshTests (Roadmap Schritt B, S7even 08.10.: „gemischt, du stellst den Rohbau“; Räume größer, Teile mit
 # umziehen). Stellt Wände (4 m, Durchgänge 4 m), Raum-Schilder und eine Bau-Rampe (15°, IsLandscape) auf, zieht Bett/Schlafrolle/
 # Standfackel, Dach+Feuer (Paket 6) und die 9 Test-Kisten samt Schildern in ihre Räume, vergrößert die Navigation.
+# ACHTUNG seit 09.10.: S7even baut von Hand weiter (8 Wände entfernt: Wand_003-005, 009, 010, 052, 060, 061). Ein neuer Lauf
+# stellt alle Wände wieder her und setzt die Umzüge zurück – nur nach Rücksprache ausführen.
 # Wiederholbar: alles mit Tag AshTestgelaende wird vorher entfernt, Umzüge setzen feste Ziele. Becken, Kampftest, Stationen,
 # Erntestellen, Übungsplatz und Kampfecke bleiben stehen.
 # Aufruf: ue_remote.py G:/Game/Tools/build_testgelaende.py --timeout 300   (Editor offen, L_AshTests geladen, kein Play)
