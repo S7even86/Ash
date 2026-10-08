@@ -1,6 +1,6 @@
 # Gesamtüberblick und Vorschlag neue Reihenfolge (08.10.2026 abends)
 
-**Status:** Vorschlag, wartet auf S7even. Grundlage: Gedächtnis, offene Listen, Pläne, Nachtberichte, Git-Stand (nur gelesen).
+**Status:** Reihenfolge freigegeben von S7even am 08.10. (mit Testkarten-Umbau als Schritt B, Tal als Schritt H). Grundlage: Gedächtnis, offene Listen, Pläne, Nachtberichte, Git-Stand (nur gelesen).
 Abhak-Stände auf den Testseiten liegen in Artifact-Datenbanken und sind hier nicht ausgewertet.
 
 ## 1. Wo wir stehen
@@ -63,14 +63,15 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 
 | Schritt | Inhalt | Ergebnis |
 |---|---|---|
-| A | Sichern: Arbeitsbaum sortieren, ESRPG-Absturzreste zurück, Push; Doku-Altlasten (Offene-Punkte-Liste neu, Testlisten-Stände) | sauberer, gesicherter Stand |
-| B | Abnahme-Runde (eine Testseite, priorisiert) + Fehlerbehebung | Tags `week-06`, `week-08` |
-| C | Gegenstands-BPs (Plan steht) | Fackel/Werkzeuge/Stationen sauber |
-| D | Pakete 7c → 7d → 7e → 8 (Detailpläne zuerst), auf der Testkarte | Tag `slice-loop` |
-| E | Animations-Kapitel + eigene Figuren (MetaHuman-Stufen); ESRPG-Löschrunde | ein Skelett für alle Menschen |
-| F | Pakete 9–12 mit Interface-Resten, Orte als verschiebbare Bausteine | Slice-Inhalt komplett |
-| G | **Tal komplett neu** (Streaming, Wald, Ressourcen, Leistung mit zwei Spielern, Orte einsetzen) | Tal im Koop spielbar |
-| H | Wetter-Rest, Paket 14 Politur, Paket 15 Freundes-Test | Tag `slice-01` |
+| A | Sichern: Arbeitsbaum sortieren, ESRPG-Absturzreste zurück, Push; Tal-Karten-Änderungen nicht einchecken (nach Rückfrage verwerfen); Doku-Altlasten | sauberer, gesicherter Stand |
+| B | **Testkarte umbauen** (`L_AshTests`, Wunsch S7even 08.10.; Umfang wird noch geklärt) | Testkarte trägt alle weiteren Tests |
+| C | Abnahme-Runde (eine Testseite: Woche 6 → Kampf → Crafting → Wasser → Interface) + Fehlerbehebung | Tags `week-06`, `week-08` |
+| D | Gegenstands-BPs (Plan steht) | Fackel/Werkzeuge/Stationen sauber |
+| E | Pakete 7c → 7d → 7e → 8 (Detailpläne zuerst), auf der Testkarte | Tag `slice-loop` |
+| F | Animations-Kapitel + eigene Figuren (MetaHuman-Stufen); ESRPG-Löschrunde | ein Skelett für alle Menschen |
+| G | Pakete 9–12 mit Interface-Resten, Orte als verschiebbare Bausteine | Slice-Inhalt komplett |
+| H | **Tal komplett neu** (Streaming, Wald, Ressourcen, Leistung mit zwei Spielern, Orte einsetzen) | Tal im Koop spielbar |
+| I | Wetter-Rest, Paket 14 Politur, Paket 15 Freundes-Test | Tag `slice-01` |
 
 **Arbeitsregel:** höchstens ein Bau-Strang und ein Test-Strang gleichzeitig; neue Ideen wandern in die Brainstorming-Liste statt
 in einen neuen Strang.
