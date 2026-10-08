@@ -9,7 +9,8 @@ Pillow, nichts aus Spielen oder Asset-Paketen. Werte aus HUD-Vorgabe §3 und Fen
 Braucht die Schriften aus Tools/fetch_ui_fonts.py (G:/AshLager/Fonts/).
 Aufruf:  python Tools/render_ui_brushes.py          (alles rendern + Kontaktbogen + Prüfung)
          python Tools/render_ui_brushes.py --check  (nur prüfen)
-         python Tools/render_ui_brushes.py --siegel (nur das HUD-Siegel-Medaillon aus docs/concept-art)"""
+         python Tools/render_ui_brushes.py --siegel (nur das HUD-Siegel-Medaillon aus docs/concept-art)
+         python Tools/render_ui_brushes.py --nacharbeit (nur Silhouette-Umriss + Symbole der Inventar-Fassung 2)"""
 import json
 import os
 import random
@@ -53,7 +54,9 @@ SYMBOLE = ["Hunger", "Durst", "Temperatur", "Naesse", "Muedigkeit", "Kalt", "Erf
            "Muenze", "Gewicht", "Kat_Alles", "Kat_Waffen", "Kat_Ruestung", "Kat_Nahrung", "Kat_Material", "Kat_Quest",
            "Stoff_Holz", "Stoff_Stein", "Stoff_Lehm", "Stoff_Flagge", "Wetter_Klar", "Wetter_Wolken", "Wetter_Regen",
            "Wetter_Nebel", "Wetter_Schnee", "Pfeil", "Haken", "Schloss", "Sanduhr", "Schliessen", "Pin", "Steam",
-           "Fackel"]
+           "Fackel", "Kat_Werkzeug", "Kat_Bauteile", "Suche", "Person", "Halskette", "Ring"]
+# Nacharbeit Inventar Fassung 2 (08.10.): neue Symbole + Silhouette als Umriss; nur diese schreibt --nacharbeit
+NACHARBEIT = ["Kat_Werkzeug", "Kat_Bauteile", "Suche", "Person", "Halskette", "Ring"]
 
 
 # ---------- Grundwerkzeuge ----------
@@ -415,17 +418,16 @@ def zettel():
 
 
 def silhouette():
-    """Figur im Inventar (Fenster-Vorgabe §2 / §20 Punkt 1: ESRPG UI_Character rendert keine Vorschau): Vorderansicht einer
-    stehenden Figur, Fläche Text #EFE9DC 14 %, Umriss Goldton 35 %; eigene Zeichnung, 300 × 600 bei 1080p (2× = 600 × 1200)."""
+    """Figur im Inventar (Fenster-Vorgabe §2 / Vorschlag 17, Nacharbeit 08.10.): Vorderansicht einer stehenden Figur als dünne
+    helle Umrisslinie (Text #EFE9DC 70 %), keine Füllung; eigene Zeichnung, 300 × 600 bei 1080p (2× = 600 × 1200)."""
     img, d = neu(600, 1200)
     p = lambda pts: [(x * 2 * S, y * 2 * S) for x, y in pts]
     koerper = [(150, 92), (178, 98), (186, 112), (232, 128), (248, 150), (262, 270), (270, 352), (256, 356), (238, 276), (226, 196),
                (214, 300), (208, 330), (212, 448), (204, 560), (214, 584), (166, 586), (164, 560), (158, 360), (150, 340)]
     koerper = koerper + [(300 - x, y) for x, y in reversed(koerper)]
-    flaeche = TEXT[:3] + (36,)
-    rand = GOLD[:3] + (90,)
-    d.polygon(p(koerper), fill=flaeche, outline=rand, width=4 * S)
-    d.ellipse([236 * S, 44 * S, 364 * S, 192 * S], fill=flaeche, outline=rand, width=4 * S)
+    rand = TEXT[:3] + (178,)
+    d.line(p(koerper + koerper[:1]), fill=rand, width=3 * S, joint="curve")
+    d.ellipse([236 * S, 44 * S, 364 * S, 192 * S], outline=rand, width=3 * S)
     return klein(img)
 
 
@@ -644,6 +646,16 @@ SYMBOL_ZEICHNER = {
     # Platzhalter bis ein offizielles Steam-Symbol (Valve-Markenrichtlinien) eingesetzt wird: zwei Mitspieler, kein Logo
     "Steam": lambda d, i: (strich(d, ellipse_pkt(9.5, 8, 3), True), strich(d, bez((3.5, 20.5), (3.5, 13.5), (15.5, 13.5), (15.5, 20.5))),
                            strich(d, ellipse_pkt(16.5, 6.5, 2.5), True), strich(d, bez((17, 12), (19.5, 12.3), (21, 14.5), (21, 18)))),
+    # Nacharbeit Inventar Fassung 2 (08.10.): Filter Werkzeuge (Beil) und Bauteile (Haus), Suche, Spielername, Halskette, Ring
+    "Kat_Werkzeug": lambda d, i: (strich(d, [(6, 20), (15.5, 6.5)]),
+                                  strich(d, [(12.5, 4.5), (18.5, 3.5), (20.5, 9.5), (17, 11), (14, 8.5)], True)),
+    "Kat_Bauteile": lambda d, i: (strich(d, [(3.5, 11.5), (12, 4), (20.5, 11.5)]), strich(d, [(6, 9.5), (6, 20.5), (18, 20.5), (18, 9.5)]),
+                                  strich(d, [(10, 20.5), (10, 14.5), (14, 14.5), (14, 20.5)])),
+    "Suche": lambda d, i: (strich(d, ellipse_pkt(10, 10, 6), True), strich(d, [(14.5, 14.5), (20.5, 20.5)])),
+    "Person": lambda d, i: (strich(d, ellipse_pkt(12, 7.5, 4), True), strich(d, bez((4, 21), (4, 14), (20, 14), (20, 21)))),
+    "Halskette": lambda d, i: (strich(d, bez((4, 3), (4, 11), (8.5, 13), (12, 13.5)) + bez((12, 13.5), (15.5, 13), (20, 11), (20, 3))),
+                               strich(d, ellipse_pkt(12, 17.5, 4), True), punkt(d, 12, 17.5, 1.4)),
+    "Ring": lambda d, i: (strich(d, ellipse_pkt(12, 14.5, 6.5), True), strich(d, [(9, 6.5), (12, 3), (15, 6.5), (12, 8.5)], True)),
 }
 
 
@@ -920,6 +932,14 @@ if __name__ == "__main__":
         os.makedirs(PINSEL_DIR, exist_ok=True)
         medaillon().save(f"{PINSEL_DIR}/T_AshUI_Medallion.png", optimize=True)
         print(f"Siegel-Medaillon geschrieben: {PINSEL_DIR}/T_AshUI_Medallion.png")
+        sys.exit(0)
+    if "--nacharbeit" in sys.argv:  # nur Silhouette + neue Symbole (Nacharbeit Inventar Fassung 2, 08.10.)
+        os.makedirs(PINSEL_DIR, exist_ok=True)
+        os.makedirs(SYMBOL_DIR, exist_ok=True)
+        silhouette().save(f"{PINSEL_DIR}/T_AshUI_Silhouette.png", optimize=True)
+        for name in NACHARBEIT:
+            symbol(name).save(f"{SYMBOL_DIR}/T_AshIcon_UI_{name}.png", optimize=True)
+        print(f"Silhouette + {len(NACHARBEIT)} Symbole geschrieben ({', '.join(NACHARBEIT)})")
         sys.exit(0)
     if "--check" not in sys.argv:
         rendern()

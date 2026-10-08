@@ -11,13 +11,15 @@ Ergebnis des vorigen an. Ein früheres Skript voll laufen zu lassen, schreibt Fu
 | 3 HUD | `setup_hud.py` (16 HUD-Widgets, Dichte, Schnellleiste 10) | `add_hud.mjs` | `run_check.sh Tools/check_hud.py ASH-HUD` |
 | 4 Fenster 1 | `setup_windows.py` (Rahmen, Inventar, Tagebuch, Karte, Herstellen) | `add_windows.mjs designer widgets bfl hud` | `run_check.sh Tools/check_windows.py ASH-WINDOWS` |
 | 5 Fenster 2 | `setup_windows2.py` (Fertigkeiten, Vote, Vision, Tod, Setz-Hinweis, Hammer, Beute, Handel, Zauberbuch) | `add_windows2.mjs` (hängt nur an) | `run_check.sh Tools/check_windows2.py ASH-WINDOWS2` |
+| 5b Inventar Fassung 2 (nach 5) | `setup_windows.py` (Ring-Rahmen, `WBP_AshInvFilter`, `AC_AshInventory` an der Figur, Symbole) | `add_windows.mjs enum` (einmal, Editor-Oberfläche), dann `add_windows.mjs ring` (nutzt Task-5-Teile); `node Tools/ash_rpc.mjs /Game/Ash/Items/AC_AshInventory <ServerPickReset/ServerPickInc/ServerDestroyPick>` (je einmal) | `run_check.sh Tools/check_windows.py ASH-WINDOWS` |
 | 6 Menüs | `setup_menus.py` (Hauptmenü, Figurwahl, Ladebildschirm, Pause, Einstellungen, Koop, Slice-Ende) | `add_menus.mjs` | `run_check.sh "Tools/check_menus.py --widgets" ASH-MENUS`, am Ende `--karte` |
 
 ## Regeln
 - **Nacharbeit an `WBP_AshHUD` nie mit einem vollen Lauf** von `add_hud.mjs` oder `add_windows.mjs` (Schritt `hud`), sondern
   nur mit `ONLYFN=<Funktion>,<Funktion>` – sonst sind die Funktionen der späteren Schritte weg. `FROM=<Widget>` schreibt im
   Schritt `widgets` erst ab diesem Widget.
-- Muss ein voller Lauf sein (z. B. nach Datenverlust): die ganze Folge 2 → 3 → 4 → 5 → 6 wiederholen, in dieser Reihenfolge.
+- Muss ein voller Lauf sein (z. B. nach Datenverlust): die ganze Folge 2 → 3 → 4 → 5 → 5b → 6 wiederholen, in dieser Reihenfolge
+  (Schritt 4 schreibt die Inventar-Fassung 2 mit; `ring` gehört hinter 5, weil `add_windows2.mjs --fix1` die Task-5-Funktionen anlegt).
 - Play nur über `Tools/run_check.sh` und `Tools/ui_shot.py` (Play-Schloss `Ash/Saved/ash_pie.lock`, ≤ 3 Starts zu 2 Spielern
   je Editor-Sitzung, Lumen während der Prüfung aus). Kompilierfehler eines Widgets öffnen beim Play-Start einen modalen
   Dialog, der den ganzen Editor anhält – `Tools/confirm_pie_dialog.ps1` bestätigt ihn.

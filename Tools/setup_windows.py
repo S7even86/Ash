@@ -11,6 +11,9 @@
 # Ablauf (Editor offen, kein Play): dieses Skript -> MSYS_NO_PATHCONV=1 node Tools/add_windows.mjs (ruft am Ende dieses Skript
 # erneut zum Speichern). Mehrfach ausführbar: vorhandene Assets, Variablen und Funktionen bleiben, es wird nur ergänzt.
 # Aufruf: "<Engine-Python>" Tools/ue_remote.py G:/Game/Tools/setup_windows.py --project Ash --timeout 300
+# Nacharbeit Inventar Fassung 2 (08.10.): Fenster-Ring (Rahmen-Seiten Fertigkeiten/Berufe/Zauberbuch), Filterzeile (WBP_AshInvFilter),
+# Zerstören (AC_AshInventory an der Spielfigur, Server-Befehle über einen Platz-Zähler), Sortieren, neue Symbole + Silhouette-Umriss
+# (Tools/render_ui_brushes.py --nacharbeit), Taste Entf; die Glieder Berufe/Zauberbuch von E_AshWindow legt add_windows.mjs enum an.
 import csv
 import io
 import os
@@ -63,6 +66,8 @@ ITEM_SLOT = obj(f"{ESRPG_UI}/Elements/UI_ItemSlot.UI_ItemSlot_C")
 BLUEPRINT_W = obj(f"{ESRPG_UI}/Elements/UI_Blueprint.UI_Blueprint_C")
 STR_BLUEPRINT = struct("/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_Blueprint.STR_Blueprint")
 ITEM_MAP = '(PinCategory="name",ContainerType=Map,PinValueType=(TerminalCategory="int"))'
+ITEM_DATA = struct("/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_ItemData.STR_ItemData")
+WINDOW_E = f'(PinCategory="byte",PinSubCategoryObject="{CORE}/E_AshWindow.E_AshWindow")'
 STR_NOTE = struct("/Game/EasySurvivalRPG/Blueprints/Structures/DialogueSystem/STR_JournalNote.STR_JournalNote")
 
 
@@ -122,26 +127,29 @@ if have != {r["Key"]: r["de"] for r in rows}:
     print(f"{TAG} ST_Ash_UI: {len(rows)} Einträge")
     touched(ST_PATH)
 
-# ---------- 2) Pinsel Silhouette und Pergament-Karte ----------
-src, sil = "G:/AshLager/UI/brushes/T_AshUI_Silhouette.png", f"{STYLE}/Brushes/T_AshUI_Silhouette"
-if not os.path.exists(src):
-    raise RuntimeError(f"{TAG}: {src} fehlt – erst Tools/render_ui_brushes.py")
-uasset = CONTENT + sil[len("/Game"):] + ".uasset"
-if not (eal.does_asset_exist(sil) and os.path.exists(uasset) and os.path.getmtime(src) <= os.path.getmtime(uasset)):
-    task = unreal.AssetImportTask()
-    for k, v in (("filename", src), ("destination_path", f"{STYLE}/Brushes"), ("destination_name", "T_AshUI_Silhouette"),
-                 ("automated", True), ("replace_existing", True), ("save", False)):
-        task.set_editor_property(k, v)
-    tools.import_asset_tasks([task])
-    print(f"{TAG} importiert {sil}")
-    touched(sil)
-tex = unreal.load_asset(sil)
-for prop, value in (("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI), ("srgb", True),
-                    ("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS),
-                    ("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON)):
-    if tex.get_editor_property(prop) != value:
-        tex.set_editor_property(prop, value)
-        touched(sil)
+# ---------- 2) Pinsel Silhouette, Symbole der Nacharbeit und Pergament-Karte ----------
+IMPORTS = [("G:/AshLager/UI/brushes", f"{STYLE}/Brushes", "T_AshUI_Silhouette")] + [
+    ("G:/AshLager/UI/icons", "/Game/Ash/UI/Icons", f"T_AshIcon_UI_{n}") for n in ("Kat_Werkzeug", "Kat_Bauteile", "Suche", "Person", "Halskette", "Ring")]
+for src_dir, folder, name in IMPORTS:
+    src, dst = f"{src_dir}/{name}.png", f"{folder}/{name}"
+    if not os.path.exists(src):
+        raise RuntimeError(f"{TAG}: {src} fehlt – erst Tools/render_ui_brushes.py --nacharbeit")
+    uasset = CONTENT + dst[len("/Game"):] + ".uasset"
+    if not (eal.does_asset_exist(dst) and os.path.exists(uasset) and os.path.getmtime(src) <= os.path.getmtime(uasset)):
+        task = unreal.AssetImportTask()
+        for k, v in (("filename", src), ("destination_path", folder), ("destination_name", name),
+                     ("automated", True), ("replace_existing", True), ("save", False)):
+            task.set_editor_property(k, v)
+        tools.import_asset_tasks([task])
+        print(f"{TAG} importiert {dst}")
+        touched(dst)
+    tex = unreal.load_asset(dst)
+    for prop, value in (("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI), ("srgb", True),
+                        ("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS),
+                        ("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON)):
+        if tex.get_editor_property(prop) != value:
+            tex.set_editor_property(prop, value)
+            touched(dst)
 
 MI = f"{STYLE}/MI_AshMapParchment"
 mel = unreal.MaterialEditingLibrary
@@ -163,24 +171,29 @@ if mel.get_material_instance_texture_parameter_value(mi, "MapRT") != rt:
 # ---------- 3) neue Fenster-Widgets ----------
 WIDGETS = ["WBP_AshActionButton", "WBP_AshWindowFrame", "WBP_AshGroupHeader", "WBP_AshCharacterValues", "WBP_AshFigure",
            "WBP_AshQuestRow", "WBP_AshQuestList", "WBP_AshQuestDetail", "WBP_AshMapPlace", "WBP_AshMapView", "WBP_AshItemValues",
-           "WBP_AshStationBox"]
+           "WBP_AshStationBox", "WBP_AshInvFilter"]
 bps = {n: widget_bp(n) for n in WIDGETS}
 SPEC = {   # [Variablen], [(Funktion, rein?, Eingänge, Ausgänge)]
     "WBP_AshActionButton": ([("Action", NAME), ("Flat", BOOL), ("Selected", BOOL)],
                             [("Setup", False, [("NewAction", NAME), ("Label", TEXT), ("NewFlat", BOOL)], []),
                              ("SetSelected", False, [("On", BOOL)], []), ("Clicked", False, [], [])]),
     "WBP_AshWindowFrame": ([("Tab", INT), ("TabPages", array(INT)), ("TabButtons", array(MINE("WBP_AshActionButton"))),
-                            ("Shared", W("Widget")), ("XPMID", MID)],
+                            ("Shared", W("Widget")), ("XPMID", MID), ("RingButtons", array(MINE("WBP_AshActionButton")))],
                            [("Setup", False, [("Title", TEXT), ("Tabs", array(TEXT)), ("Pages", array(INT)), ("LeftW", FLOAT), ("RightW", FLOAT)], []),
                             ("SetFooter", False, [("Keys", array(TEXT)), ("Verbs", array(TEXT))], []),
                             ("SetTab", False, [("Index", INT)], []),
                             ("NextTab", False, [("Dir", INT)], [("Handled", BOOL)]),
                             ("SetHeader", False, [("Weight", TEXT), ("Coins", TEXT), ("ProfName", TEXT), ("Level", INT), ("Fraction", FLOAT), ("Extra", TEXT)], []),
-                            ("CloseClicked", False, [], [])]),
+                            ("CloseClicked", False, [], []),
+                            ("SetRing", False, [("Active", INT)], [])]),
     "WBP_AshGroupHeader": ([], [("Setup", False, [("Title", TEXT)], [])]),
     "WBP_AshCharacterValues": ([("HealthMID", MID), ("StaminaMID", MID)], [("Refresh", False, [], []), ("RefreshArmor", False, [], []),
                                                                           ("RefreshProfession", False, [], [])]),
     "WBP_AshFigure": ([], []),
+    # Filterzeile über dem Inventar-Raster (Nacharbeit 08.10.): 8 Symbol-Knöpfe + Suchfeld; Matches dunkelt nicht passende Fächer ab
+    "WBP_AshInvFilter": ([("Filter", INT)],
+                         [("Pick", False, [("Index", INT)], []), ("Matches", False, [("Item", ITEM_DATA)], [("Ok", BOOL)])]
+                         + [(f"Pick{i}", False, [], []) for i in range(8)]),
     "WBP_AshQuestRow": ([("NoteID", NAME)],
                         [("Setup", False, [("ID", NAME), ("Title", TEXT), ("Place", TEXT), ("Steps", INT), ("Done", INT), ("Finished", BOOL)], []),
                          ("SetSelected", False, [("On", BOOL)], []), ("Clicked", False, [], [])]),
@@ -226,6 +239,11 @@ ensure_vars(hud, HUD_WBP, [
     ("FrameInv", MINE("WBP_AshWindowFrame")), ("FrameJournal", MINE("WBP_AshWindowFrame")), ("FrameMap", MINE("WBP_AshWindowFrame")),
     ("FrameCraft", MINE("WBP_AshWindowFrame")),
     ("InvLayout", struct("/Script/UMG.AnchorData")), ("InvZ", INT),   # ESRPG-Platz des Inventars (Fenster ohne Ash-Rahmen)
+    # Nacharbeit Inventar Fassung 2 (08.10.): Ring-Seiten, Filter, Gewichtszeile, Zerstören-Rückfrage, Sortieren
+    ("FrameSkills", MINE("WBP_AshWindowFrame")), ("FrameProf", MINE("WBP_AshWindowFrame")), ("FrameSpells", MINE("WBP_AshWindowFrame")),
+    ("ProfWidget", W("UserWidget")), ("InvFilter", MINE("WBP_AshInvFilter")), ("WeightLine", W("TextBlock")), ("WeightMID", MID),
+    ("CoinLine", W("TextBlock")), ("ConfirmBox", W("Widget")), ("ConfirmText", W("TextBlock")), ("ConfirmSlot", ITEM_SLOT),
+    ("SortKeys", array(FLOAT)), ("SortAmounts", array(INT)), ("AshPage", WINDOW_E), ("RingTest", INT), ("TestSlot", INT),
 ])
 ensure_functions(hud, HUD_WBP, [
     ("EnsureFrames", False, [], []),
@@ -260,10 +278,23 @@ ensure_functions(hud, HUD_WBP, [
     ("ContainerTitle", False, [("Container", W("UserWidget"))], []),
     ("AshCheckRecipe", False, [("Entry", BLUEPRINT_W)], [("Ok", BOOL)]),
     ("InvHome", False, [], []),
+    ("OpenRing", False, [("Index", INT)], []),
+    ("AshPages", False, [("Window", WINDOW_E)], []),
+    ("PrepSkills", False, [("Widget", W("UserWidget")), ("Prof", BOOL)], []),
+    ("FilterSlots", False, [("On", BOOL)], []),
+    ("SortKey", False, [("Slot", ITEM_SLOT)], [("Key", FLOAT)]),
+    ("SortInventory", False, [], []),
+    ("AskDestroy", False, [], []),
+    ("ConfirmDestroy", False, [("Yes", BOOL)], []),
+    ("AshTestRing", False, [("Index", INT)], []),
+    ("AshTestRingNow", False, [], []),
+    ("AshTestDestroy", False, [("Slot", INT)], []),
+    ("AshTestDestroyNow", False, [], []),
 ])
-# Tastentabelle: gleiche Liste wie Tools/setup_hud_shell.py KEY_ACTIONS (8 Enter, 9 R, 10 F, 11 C: Fenster-Tasten aus den Fußzeilen)
+# Tastentabelle: gleiche Liste wie Tools/setup_hud_shell.py KEY_ACTIONS (8 Enter, 9 R, 10 F, 12 Entf: Fenster-Tasten aus den Fußzeilen;
+# 11 C „Werte“ entfällt seit der Inventar-Fassung 2)
 KEY_ACTIONS = {"Escape": 0, "Tab": 0, "Q": 1, "E": 2, "I": 3, "K": 4, "J": 5, "M": 6, "Left": 7, "Right": 7, "Up": 7, "Down": 7,
-               "Enter": 8, "R": 9, "F": 10, "C": 11}
+               "Enter": 8, "R": 9, "F": 10, "Delete": 12}
 cdo = unreal.get_default_object(hud.generated_class())
 keys = {str(k.get_editor_property("key_name")): int(v) for k, v in cdo.get_editor_property("KeyActions").items()}
 if keys != KEY_ACTIONS:
@@ -278,16 +309,49 @@ if keys != KEY_ACTIONS:
 # ---------- 5) BFL_AshUI.StyleSlot ----------
 BFL = f"{CORE}/BFL_AshUI"
 ensure_functions(unreal.load_asset(BFL), BFL, [("StyleSlot", False, [("Slot", ITEM_SLOT)], []),
-                                               ("BuildTint", False, [("ItemRow", NAME)], [("Kind", INT)])])
+                                               ("BuildTint", False, [("ItemRow", NAME)], [("Kind", INT)]),
+                                               ("ItemCategory", True, [("Item", ITEM_DATA)], [("Category", INT)])])
 
 # ---------- 5b) reine Funktionen (ohne Ablauf, in Ausdrücken aufrufbar) ----------
-for path, fn in ((f"{WIN}/WBP_AshQuestList", "GroupOf"), (BFL, "BuildTint"), (HUD_WBP, "ClockOf")):
+for path, fn in ((f"{WIN}/WBP_AshQuestList", "GroupOf"), (BFL, "BuildTint"), (HUD_WBP, "ClockOf"), (BFL, "ItemCategory")):
     g = bel.find_graph(unreal.load_asset(path), fn)
     if g:
         unreal.BlueprintGraphEditor.get_graph_editor(g).set_is_pure_function(True)
 g = bel.find_graph(unreal.load_asset(HUD_WBP), "FrameOf")   # früher rein angelegt; mit Schalter und Rückgabe je Fall nicht rein
 if g:
     unreal.BlueprintGraphEditor.get_graph_editor(g).set_is_pure_function(False)
+
+# ---------- 5c) AC_AshInventory an der Spielfigur (Zerstören über den Server; Nacharbeit 08.10.) ----------
+# Server-Befehle ohne Angaben (die DSL legt keine Ereignis-Parameter an): ServerPickReset/ServerPickInc zählen den Platz hoch,
+# ServerDestroyPick entfernt den Stapel dieses Platzes aus dem Inventar. Logik: add_windows.mjs inventory, Kennzeichen „Run on
+# Server“: node Tools/ash_rpc.mjs /Game/Ash/Items/AC_AshInventory <Ereignis> (Editor-Oberfläche).
+INVC = "/Game/Ash/Items/AC_AshInventory"
+if not eal.does_asset_exist(INVC):
+    f = unreal.BlueprintFactory()
+    f.set_editor_property("parent_class", unreal.ActorComponent)
+    tools.create_asset("AC_AshInventory", "/Game/Ash/Items", None, f)
+    print(f"{TAG} angelegt {INVC}")
+    touched(INVC)
+invc = unreal.load_asset(INVC)
+ensure_vars(invc, INVC, [("Pick", INT)])
+ensure_functions(invc, INVC, [("RequestDestroy", False, [("Slot", INT)], []), ("PickReset", False, [], []), ("PickInc", False, [], []),
+                              ("DestroyPicked", False, [], [])])
+PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
+sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+player = unreal.load_asset(PLAYER)
+handles = sds.k2_gather_subobject_data_for_blueprint(player)
+names = [sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h)).get_name().replace("_GEN_VARIABLE", "")
+         for h in handles if sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))]
+if "AshInventory" not in names:
+    bel.compile_blueprint(invc)
+    handle, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=invc.generated_class(), blueprint_context=player))
+    if not sdl.is_handle_valid(handle):
+        raise RuntimeError(f"{TAG}: AshInventory nicht an die Spielfigur gehängt: {fail}")
+    sds.rename_subobject(handle, unreal.Text("AshInventory"))
+    bel.compile_blueprint(player)
+    print(f"{TAG} Bauteil AshInventory an BP_AshPlayerCharacter")
+    touched(PLAYER)
 
 # ---------- 6) Speichern (nur eigene, geänderte Assets; add_windows.mjs legt seine Liste in Ash/Saved/ash_windows_save.txt ab) ----------
 extra = []

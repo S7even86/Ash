@@ -19,11 +19,13 @@ Startwerte für den Feinschliff im Spiel.
 
 - **Rahmen:** Fenster füllen den Bildschirm, Rand 2,2 % oben/unten und 3 % seitlich. Dahinter die Spielwelt abgedunkelt
   (Helligkeit ~40 %) und unscharf, keine Vollfläche.
-- **Kopfzeile** (Inventar, Tagebuch, Karte, Herstellen): links Gewicht „23 / 60“ und Münzen mit Symbol; Mitte der
-  Fenstername in Oswald-Versalien (1,6 em) ohne Nachbar-Fenster (S7even 07.10.: kein Nachbar-Ring, kein Q/E-Wechsel);
-  rechts Berufsname klein, Stufe groß, XP-Leiste 7 %, Schließkreuz. Tasten (07.10.): Tab Inventar (I bleibt zusätzlich),
-  K Fertigkeiten und Berufe, J Tagebuch, M Karte; Herstellen öffnet an der Station mit E; das Zauberbuch ist ein Reiter des
-  Inventars (Rucksack · Zauberbuch).
+- **Kopfzeile = Fenster-Ring** (alle Vollbild-Fenster; Fassung 2, S7even 08.10. – ersetzt „kein Nachbar-Ring“ vom 07.10.):
+  Reiter **Inventar · Herstellen · Berufe · Fertigkeiten · Tagebuch · Karte · Zauberbuch**, das aktive Fenster groß (Oswald,
+  Gold, Goldlinie darunter), die anderen klein grau, links das Tastenkästchen Q, rechts E. Q/E wechseln zum Nachbarn (nur bei
+  offenem Fenster, Zauberbuch ↔ Inventar läuft rund); Klick auf einen Reiter springt. Sonst nichts in der Kopfzeile (kein Gewicht,
+  keine Münzen, kein Beruf, kein Schließkreuz). Tasten: Tab Inventar (I bleibt zusätzlich), K Fertigkeiten, J Tagebuch, M Karte,
+  Esc schließt; Herstellen öffnet an der Station mit E. Berufe und Zauberbuch sind eigene Seiten im Rahmen (kein Unterreiter im
+  Inventar mehr); an Stationen bleiben Q/E bei den Stations-Reitern (Herstellen ↔ Reparieren/Lager).
 - **Reiter:** Reiter innerhalb eines Fensters wechseln mit E (vor) und Q (zurück) oder per Klick (S7even 07.10.: nur bei offenem
   Fenster oder Menü; in der Welt bleiben Q/E frei für Spielmechaniken); Tab ist die Inventar-Taste (ESRPG `ToggleHUD`) und schließt jedes andere Fenster; bei
   offenem Fenster fängt das Ash-Kind-Widget Q/E ab (siehe Fußzeile), damit kein Emote-Menü aufgeht.
@@ -40,22 +42,28 @@ Startwerte für den Feinschliff im Spiel.
   selbst ab (OnKeyDown/OnPreviewKeyDown), nie die Figur. Jede Aktion einer Fußzeile ist zusätzlich als Knopf oder Mausklick
   erreichbar (auch Benutzen, Kaufen, Verkaufen, Wählen); reine Navigation (Esc, Tab, Q/E, 1–6 im Dialog) bleibt Taste.
 - **Texte:** Deutsch über String Tables, Felder mit Umbruch (Englisch ~30 % länger); Zahlen tabellarisch.
-- **Figur:** vorerst Silhouette, Ziel ist die 3D-Vorschau der eigenen Spielfigur (ESRPG-Charaktervorschau prüfen).
+- **Figur:** vorerst Silhouette als dünne helle Umrisslinie ohne Füllung (Fassung 2), mittig im Fenster; Ziel ist die
+  3D-Vorschau der eigenen Spielfigur (ESRPG-Charaktervorschau prüfen).
 
 ## 2. Inventar (Vorschlag 17)
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-| Kopfzeile | volle Breite, 4,5 % hoch | wie §1 |
-| Linke Spalte | 30 % breit | Kategorie-Symbole (Alles, Waffen, Rüstung, Nahrung, Material, Quest; Kästchen 2,6 %), Raster 5 breit × 4 Zeilen (Zellen ~5,6 %), darunter Knöpfe Fallenlassen · Wegwerfen · Sortieren, dann Gewichtsleiste mit „23 / 60“ |
-| Mitte | 1fr (~36 %) | Figur mittig; Plätze links: Waffe, Werkzeug, Fernwaffe, Köcher; rechts: Kopf, Brust, Hände, Beine, Füße, Rucksack; Zellen 3,6 %, Beschriftung darunter in Versalien 0,6 em; Trinkschlauch zählt als Verbrauch, kein eigener Platz |
-| Rechte Spalte | 22 % breit | Berufsabzeichen (Ring 3,6 % mit Stufe, Name, „nächste Stufe 40 %“), Leben- und Ausdauer-Leiste mit Zahl, Werteliste: Hunger, Durst, Temperatur, Nässe, Müdigkeit, Kälteschutz, Rüstung, Gewicht (Begriffe wie die Statuskreise in HUD §1); Münzen unten rechts |
+Fassung 2 (S7even 08.10., Vorschau `docs/tests/seiten/ash-inventar-vorschau.html`, Bild `docs/tests/bilder/interface/vorgabe/inventar-v2-vorschau.png`):
+
+| Bereich | Position / Größe | Inhalt |
+|---|---|---|
+| Kopfzeile | volle Breite, 4,5 % hoch | Fenster-Ring wie §1 |
+| Linke Spalte | 30 % breit | Filterzeile: Symbole mit Tooltip-Namen (Alle, Werkzeuge, Waffen, Kleidung, Nahrung, Material, Bauteile, Quest) + Suchfeld (Teilstring des Namens); nicht passende Fächer auf 25 % abgedunkelt; Raster 5 breit (Zellen ~5,6 %, Symbole ~25 % kleiner), darunter Knöpfe Fallenlassen · Zerstören (rot, Rückfrage „Wirklich zerstören? …“, Enter ja / Esc nein) · Sortieren (Kategorie, dann Name; Stapel bleiben), dann Gewichtsleiste mit „23 / 300“ und Münzen in einer Zeile |
+| Mitte | 1fr | Figur mittig im Fenster (Umriss); Plätze links: Kopf, Brust, Hände, Beine, Füße; rechts: Halskette, Ring 1, Ring 2, Rucksack; Zellen 3,6 %, Beschriftung darunter in Versalien; Halskette/Ringe vorerst gedimmte Platzhalter mit Tooltip „Kommt mit der Siegelkette.“ (ESRPG kennt nur sechs Ausrüstungsarten); Trinkschlauch zählt als Verbrauch, kein eigener Platz |
+| Rechte Spalte | 22 % breit | Spielername (Oswald, Personensymbol davor), Leben- und Ausdauer-Leiste mit Zahl, „Werte“ mit Symbol vor jedem Namen: Hunger, Durst, Temperatur, Nässe, Müdigkeit, Kälteschutz, Rüstung (Begriffe wie die Statuskreise in HUD §1); kein Gewicht, keine Münzen |
 | Tooltip | neben der Zelle, überlappt das Raster | Steinaxt · Werkzeug · gut · Schaden, Fällen, Haltbarkeit, Gewicht |
-| Fußzeile | rechts | Enter Benutzen · R Fallenlassen · F Sortieren · C Werte · Esc Zurück |
+| Fußzeile | rechts | Enter Benutzen · R Fallenlassen · Entf Zerstören · F Sortieren · Q/E Reiter · Esc Zurück |
 
 Abbildung auf ESRPG: `UI_Inventory` + `UI_Character` als Kind-Widgets (gleiche Logik, neue Anordnung), `UI_ItemSlot`
-und `UI_ItemToolTip` als Kinder mit neuer Optik, Kategorien über `UI_CategorySelector`; Werteliste aus
-`BPI_Player`-Gettern und `AC_AshTemperature`/`AC_AshWater`/`AC_AshFatigue`; Berufsabzeichen aus `AC_AshProfessions`.
+und `UI_ItemToolTip` als Kinder mit neuer Optik; Filter eigene Logik (`WBP_AshInvFilter`, Kategorie `BFL_AshUI.ItemCategory`), Sortieren
+über ESRPG `TryMoveItemToContainerSlot`, Zerstören über `AC_AshInventory` (Server-Befehle); Werteliste aus `BPI_Player`-Gettern und
+`AC_AshTemperature`/`AC_AshWater`/`AC_AshFatigue`; Berufe als eigene Ring-Seite aus `AC_AshProfessions`.
 
 ## 3. Tagebuch (Vorschlag 18 ohne Kartenausschnitt)
 

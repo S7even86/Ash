@@ -9,6 +9,13 @@
 // Mehrfach ausführbar: jede Funktion wird geleert und neu geschrieben, Elemente nur angelegt, wenn sie fehlen, Klick-Ereignisse
 // nur einmal gebunden. Takte: kein Widget-Tick; der Fenster-Sweep (0,25 s, nur bei offenem Fenster) und ein 1-s-Zeitgeber der Karte
 // (bekannte Orte). Farben, Pinsel, Schriften nur aus DT_AshUiStyle/BFL_AshUI (Task 1).
+// Nacharbeit Inventar Fassung 2 (08.10., S7even): Fenster-Ring in der Kopfzeile aller Vollbild-Fenster (Inventar · Herstellen · Berufe ·
+// Fertigkeiten · Tagebuch · Karte · Zauberbuch, Q/E Nachbar, Kopfzeile sonst leer), Berufe/Fertigkeiten/Zauberbuch als Rahmen-Seiten,
+// Inventar mit Filterzeile (WBP_AshInvFilter), Fallenlassen · Zerstören (Rückfrage, Entf) · Sortieren (F), Gewicht + Münzen unter
+// dem Raster, Figur mittig mit Halskette/Ring 1/Ring 2 (Platzhalter), Spielername und Werte mit Symbolen rechts.
+//   Zusätzliche Schritte (nicht in „alle“): enum (Glieder Berufe/Zauberbuch von E_AshWindow über die Editor-Oberfläche) und ring
+//   (Funktionen, die Teile von Task 5 nutzen: OpenRing, AshPages, PrepSkills, WatchWindows – erst nach add_windows2.mjs). Schritt
+//   inventory: AC_AshInventory (Zerstören über den Server; Kennzeichen „Run on Server“ danach mit Tools/ash_rpc.mjs).
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -20,7 +27,7 @@ const OT = "editor_toolset.toolsets.object.ObjectTools";
 const PY = "G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe";
 const TAG = "ASH-WIN";
 const STEPS = process.argv.slice(2);
-const step = s => !STEPS.length || STEPS.includes(s);
+const step = s => (STEPS.length ? STEPS.includes(s) : !["enum", "ring"].includes(s));
 // FROM=<Widget> (Umgebung): im Schritt widgets erst ab diesem Widget schreiben (Entwicklung; ohne FROM alle)
 let reached = !process.env.FROM;
 const go = b => (reached ||= b === process.env.FROM);
@@ -136,7 +143,11 @@ const MGR_C = `"/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComp
 const DT_BP = `"/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints"`;
 const ROLE = { Titel: "NewEnumerator0", Fliess: "NewEnumerator1", FliessFett: "NewEnumerator2", Erzaehl: "NewEnumerator3" };
 const SCOPE_WIN = "NewEnumerator1";
-const WINDOWS = ["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"];
+const WINDOWS = ["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen",
+  "Berufe", "Zauberbuch"];
+// Fenster-Ring (Nacharbeit 08.10.): Reihenfolge der Reiter in der Kopfzeile, Fenster und Titel-Text je Reiter
+const RING_W = ["Inventar", "Herstellen", "Berufe", "Fertigkeiten", "Tagebuch", "Karte", "Zauberbuch"];
+const RING_T = ["win_inventory", "win_crafting", "win_professions", "win_skills", "win_journal", "win_map", "win_spells"];
 const W = name => `NewEnumerator${WINDOWS.indexOf(name)}`;
 const WLIT = name => `(Utilities|Enum|LiteralenumE_AshWindow "${W(name)}")`;
 const IS = (a, b) => `(Utilities|Enum|Equal(Enum) ${a} ${b})`;
@@ -189,13 +200,23 @@ async function build(wbp, spec) {
   // spec: [Klasse, Name, Eltern (null = Wurzel), Eigenschaften, Slot-Eigenschaften, Variable?]
   let ws = await tree(wbp);
   const find = n => ws.find(w => w.widgetName === n);
-  for (const [cls, name, parent, props, slot, isVar] of spec) {
+  for (const [cls, name, parent, props, slot, isVar, index] of spec) {
     if (!find(name)) {
       const klass = cls.startsWith("/") ? cls : `/Script/UMG.${cls}`;
       await call("AddWidget", { widgetBlueprint: { refPath: wbp }, widgetClass: { refPath: klass }, widgetDisplayName: name, ...(parent ? { parentWidget: find(parent).widget } : {}) }, UMG);
       ws = await tree(wbp);
     }
-    const w = find(name);
+    // Nacharbeit 08.10.: vorhandenes Element in einen anderen Container umhängen bzw. an die Stelle index (Kind-Reihenfolge) setzen
+    let w = find(name);
+    if (w && parent) {
+      const p = find(parent).widget.refPath;
+      const sibs = ws.filter(x => x.parent?.refPath === p);
+      if (w.parent?.refPath !== p || (index !== undefined && sibs.indexOf(w) !== index)) {
+        await call("MoveWidget", { widgetBlueprint: { refPath: wbp }, widget: w.widget, newParent: find(parent).widget, childIndex: index ?? -1 }, UMG);
+        ws = await tree(wbp);
+        w = find(name);
+      }
+    }
     if (!w) throw new Error(`${TAG}: ${name} in ${wbp} nicht angelegt`);
     if (props) await call("set_properties", { instance: w.widget, values: JSON.stringify(props) }, OT);
     if (slot && w.slot && w.slot !== "None") await call("set_properties", { instance: w.slot, values: JSON.stringify(slot) }, OT);
@@ -226,13 +247,14 @@ if (step("designer")) {
     ["VerticalBox", "Body", "Panel", NOHIT, FILL],
     ["SizeBox", "HeaderBox", "Body", { ...SIZE(null, 86), ...NOHIT }],
     ["Overlay", "Header", "HeaderBox", NOHIT],
-    ["HorizontalBox", "HeadLeft", "Header", NOHIT, AT("Left", "Center", 28)],
+    ["HorizontalBox", "HeadLeft", "Header", NOHIT, AT("Left", "Center", 28), true],
     ["SizeBox", "WeightIconBox", "HeadLeft", { ...SIZE(22, 22), ...DECO }, MID_V], ["Image", "WeightIcon", "WeightIconBox", DECO, null, true],
     ["TextBlock", "WeightText", "HeadLeft", { text: "0 / 60", ...DECO }, PAD(8, 0, 24, 0, MID_V), true],
     ["SizeBox", "CoinIconBox", "HeadLeft", { ...SIZE(22, 22), ...DECO }, MID_V], ["Image", "CoinIcon", "CoinIconBox", DECO, null, true],
     ["TextBlock", "CoinText", "HeadLeft", { text: "0", ...DECO }, PAD(8, 0, 0, 0, MID_V), true],
     ["TextBlock", "TitleText", "Header", { text: "FENSTER", ...DECO }, CENTER, true],
-    ["HorizontalBox", "HeadRight", "Header", NOHIT, AT("Right", "Center", 0, 0, 18)],
+    ["HorizontalBox", "Ring", "Header", NOHIT, CENTER, true],
+    ["HorizontalBox", "HeadRight", "Header", NOHIT, AT("Right", "Center", 0, 0, 18), true],
     ["TextBlock", "ExtraText", "HeadRight", { text: "", visibility: "Collapsed" }, PAD(0, 0, 28, 0, MID_V), true],
     ["VerticalBox", "ProfBox", "HeadRight", NOHIT, PAD(0, 0, 12, 0, MID_V)],
     ["TextBlock", "ProfName", "ProfBox", { text: "Beruf", justification: "Right", ...DECO }, { horizontalAlignment: "HAlign_Right" }, true],
@@ -266,6 +288,9 @@ if (step("designer")) {
     ["TextBlock", `${prefix}Name${i}`, `${prefix}Row${i}`, { text: "Wert", ...DECO }, GROW, true],
     ["TextBlock", `${prefix}Val${i}`, `${prefix}Row${i}`, { text: "0", justification: "Right", ...DECO }, null, true]]).flat();
   await build(BPP("WBP_AshCharacterValues"), [["VerticalBox", "Root", null, NOHIT],
+    ["HorizontalBox", "NameRow", "Root", DECO, PAD(0, 0, 0, 16), false, 0],
+    ["SizeBox", "NameIconBox", "NameRow", { ...SIZE(22, 22), ...DECO }, MID_V], ["Image", "NameIcon", "NameIconBox", DECO, null, true],
+    ["TextBlock", "PlayerName", "NameRow", { text: "Name", ...DECO }, PAD(10, 0, 0, 0, MID_V), true],
     ["HorizontalBox", "ProfRow", "Root", DECO, PAD(0, 0, 0, 18)],
     ["SizeBox", "BadgeBox", "ProfRow", { ...SIZE(69, 69), ...DECO }, MID_V], ["Overlay", "BadgeStack", "BadgeBox", DECO],
     ["Image", "BadgeRing", "BadgeStack", DECO, FILL, true], ["TextBlock", "BadgeLevel", "BadgeStack", { text: "1", ...DECO }, CENTER, true],
@@ -283,17 +308,36 @@ if (step("designer")) {
     ["VerticalBox", "ValueBlock", "Root", DECO, PAD(0, 18, 0, 0), true],
     ["TextBlock", "ValuesTitle", "ValueBlock", { text: "WERTE", ...DECO }, PAD(0, 0, 0, 6), true],
     ...VALUE_ROWS("ValueBlock", 8),
+    ...Array.from({ length: 7 }, (_, i) => [["SizeBox", `IconBox${i}`, `Row${i}`, { ...SIZE(18, 18), ...DECO }, PAD(0, 0, 10, 0, MID_V), false, 0],
+      ["Image", `Icon${i}`, `IconBox${i}`, DECO, null, true]]).flat(),
     ["HorizontalBox", "CoinRow", "Root", DECO, PAD(0, 24, 0, 0, { horizontalAlignment: "HAlign_Right" })],
     ["SizeBox", "CoinIconBox", "CoinRow", { ...SIZE(22, 22), ...DECO }, MID_V], ["Image", "CoinIcon", "CoinIconBox", DECO, null, true],
     ["TextBlock", "CoinText", "CoinRow", { text: "0", ...DECO }, PAD(8, 0, 0, 0, MID_V), true]]);
+  // Nacharbeit 08.10.: links Kopf/Brust/Hände/Beine/Füße (ESRPG-Plätze 0–4), rechts Halskette/Ring 1/Ring 2 (Ash-Platzhalter 6–8:
+  // ESRPG E_EquipmentSlot kennt nur sechs Arten) und Rucksack (ESRPG 5); Silhouette mittig
+  const SLOTCOL = (i, parent, index) => [
+    ["VerticalBox", `SlotCol${i}`, parent, NOHIT, PAD(0, 0, 0, 10, { horizontalAlignment: "HAlign_Center" }), false, index],
+    ["SizeBox", `SlotBox${i}`, `SlotCol${i}`, { ...SIZE(69, 69), ...(i > 5 ? { visibility: "Visible" } : NOHIT) }, { horizontalAlignment: "HAlign_Center" }, i > 5],
+    ...(i > 5 ? [["Overlay", `PH${i}`, `SlotBox${i}`, DECO], ["Image", `PHBack${i}`, `PH${i}`, DECO, FILL, true],
+      ["SizeBox", `PHIconBox${i}`, `PH${i}`, { ...SIZE(34, 34), ...DECO }, CENTER], ["Image", `PHIcon${i}`, `PHIconBox${i}`, DECO, null, true]]
+      : [["NamedSlot", `Slot${i}`, `SlotBox${i}`, NOHIT, null, true]]),
+    ["TextBlock", `SlotLabel${i}`, `SlotCol${i}`, { text: "PLATZ", justification: "Center", ...DECO }, { horizontalAlignment: "HAlign_Center" }, true]];
   await build(BPP("WBP_AshFigure"), [["Overlay", "Root", null, NOHIT],
     ["SizeBox", "SilBox", "Root", { ...SIZE(300, 600), ...DECO }, CENTER], ["Image", "Silhouette", "SilBox", DECO, null, true],
+    ["VerticalBox", "SlotsLeft", "Root", NOHIT, AT("Left", "Center", 24), true],
     ["VerticalBox", "SlotsRight", "Root", NOHIT, AT("Right", "Center", 0, 0, 24), true],
-    ...Array.from({ length: 6 }, (_, i) => [
-      ["VerticalBox", `SlotCol${i}`, "SlotsRight", NOHIT, PAD(0, 0, 0, 10, { horizontalAlignment: "HAlign_Center" })],
-      ["SizeBox", `SlotBox${i}`, `SlotCol${i}`, { ...SIZE(69, 69), ...NOHIT }, { horizontalAlignment: "HAlign_Center" }],
-      ["NamedSlot", `Slot${i}`, `SlotBox${i}`, NOHIT, null, true],
-      ["TextBlock", `SlotLabel${i}`, `SlotCol${i}`, { text: "PLATZ", justification: "Center", ...DECO }, { horizontalAlignment: "HAlign_Center" }, true]]).flat()]);
+    ...[0, 1, 2, 3, 4].flatMap(i => SLOTCOL(i, "SlotsLeft")),
+    ...[6, 7, 8].flatMap((i, k) => SLOTCOL(i, "SlotsRight", k)), ...SLOTCOL(5, "SlotsRight", 3)]);
+  // Filterzeile über dem Inventar-Raster: 8 Symbol-Knöpfe (Tooltip = Name) + Suchfeld
+  await build(BPP("WBP_AshInvFilter"), [["HorizontalBox", "Root", null, NOHIT, null, true],
+    ...Array.from({ length: 8 }, (_, i) => [["Button", `FBtn${i}`, "Root", null, PAD(0, 0, 4, 0, MID_V), true],
+      ["SizeBox", `FIconBox${i}`, `FBtn${i}`, { ...SIZE(20, 20), ...DECO }, PAD(4, 4, 4, 4, CENTER)], ["Image", `FIcon${i}`, `FIconBox${i}`, DECO, null, true]]).flat(),
+    ["Spacer", "Gap", "Root", null, GROW],
+    ["Border", "SearchBack", "Root", { padding: { left: 8, top: 4, right: 8, bottom: 4 } }, MID_V, true],
+    ["SizeBox", "SearchSize", "SearchBack", SIZE(140, null)], ["HorizontalBox", "SearchRow", "SearchSize", NOHIT],
+    ["SizeBox", "SIconBox", "SearchRow", { ...SIZE(14, 14), ...DECO }, MID_V], ["Image", "SearchIcon", "SIconBox", DECO, null, true],
+    ["EditableText", "SearchText", "SearchRow", { hintText: "Suchen …", widgetStyle: { font: { fontObject: "/Game/Ash/UI/Style/F_AshSourceSans.F_AshSourceSans", typefaceFontName: "Regular", size: 15 } } },
+      { ...PAD(6, 0, 0, 0, MID_V), ...GROW }, true]]);
   await build(BPP("WBP_AshQuestRow"), [["Button", "Btn", null, null, null, true],
     ["HorizontalBox", "Row", "Btn", DECO, FILL, true],
     ["SizeBox", "BadgeBox", "Row", { ...SIZE(42, 42), ...DECO }, MID_V], ["Image", "Badge", "BadgeBox", DECO, null, true],
@@ -404,7 +448,11 @@ if (step("widgets")) {
   (bind xp ${MID(E("XPFill"), M_BAR)})
   (Variables|Default|SetXPMID xp)
   ${COLOR("xp", "Color", "sXP")}
-  (Button|Appearance|SetBackgroundColor :self ${E("CloseBtn")} :InBackgroundColor "(R=1.0,G=1.0,B=1.0,A=0.0)"))`);
+  (Button|Appearance|SetBackgroundColor :self ${E("CloseBtn")} :InBackgroundColor "(R=1.0,G=1.0,B=1.0,A=0.0)")
+  ; Nacharbeit 08.10.: die Kopfzeile zeigt nur den Fenster-Ring (SetRing) – Gewicht/Münzen, Titel, Beruf und Kreuz aus
+  ${VIS(E("HeadLeft"), "Collapsed")}
+  ${VIS(E("HeadRight"), "Collapsed")}
+  ${VIS(E("TitleText"), "Collapsed")})`);
     await writeFn(BPP(B), "CloseClicked", `(fn CloseClicked ()
   ${HUDCALL("WindowAction", ':Action "Close"')})`);
     await bindClick(BPP(B), "CloseBtn", "CloseClicked");
@@ -467,6 +515,28 @@ if (step("widgets")) {
   (Widget|SetText(Text) :self ${E("ExtraText")} :InText Extra)
   ${VIS(E("ExtraText"), `(select (Utilities|Text|TextIsEmpty Extra) "Collapsed" "HitTestInvisible")`)}
   ${SCALAR(HV("XPMID"), "Fill", CLAMP01("Fraction"))})`);
+    await writeFn(BPP(B), "SetRing", `(fn SetRing (Active)
+  ; Fenster-Ring in der Kopfzeile (Nacharbeit 08.10.): Q · Inventar · Herstellen · Berufe · Fertigkeiten · Tagebuch · Karte · Zauberbuch · E;
+  ; aktives Fenster groß (Oswald 27, Gold, Goldlinie), die anderen klein grau; Klick -> WBP_AshHUD.WindowAction(Ring<n>) -> OpenRing
+  ${STYLE}
+  (if (== (Utilities|Array|Length ${HV("RingButtons")}) 0)
+    (Widget|Panel|ClearChildren :self ${E("Ring")})
+    (bind q (Widget|AddChildtoHorizontalBox :self ${E("Ring")} :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT('"Q"')} :Verb ${TXT('""')})))
+    (Layout|HorizontalBoxSlot|SetVerticalAlignment :self q :InVerticalAlignment "VAlign_Center")
+    (Layout|HorizontalBoxSlot|SetPadding :self q :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 8.0 0.0))
+    ${RING_T.map((k, i) => `(bind b${i} (UserInterface|CreateWidget :Class "${CLS("WBP_AshActionButton")}" :OwningPlayer (Widget|GetOwningPlayer)))
+    (Class|WBPAshActionButton|Setup :self b${i} :NewAction "Ring${i}" :Label ${ST(k)} :NewFlat true)
+    (bind s${i} (Widget|AddChildtoHorizontalBox :self ${E("Ring")} :Content b${i}))
+    (Layout|HorizontalBoxSlot|SetVerticalAlignment :self s${i} :InVerticalAlignment "VAlign_Center")
+    (Layout|HorizontalBoxSlot|SetPadding :self s${i} :InPadding (Utilities|Struct|MakeMargin 8.0 0.0 8.0 0.0))
+    (Utilities|Array|Add ${HV("RingButtons")} b${i})`).join("\n    ")}
+    (bind e (Widget|AddChildtoHorizontalBox :self ${E("Ring")} :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT('"E"')} :Verb ${TXT('""')})))
+    (Layout|HorizontalBoxSlot|SetVerticalAlignment :self e :InVerticalAlignment "VAlign_Center")
+    (Layout|HorizontalBoxSlot|SetPadding :self e :InPadding (Utilities|Struct|MakeMargin 8.0 0.0 0.0 0.0)))
+  (for i (range (Utilities|Array|Length ${HV("RingButtons")}))
+    (bind b (Utilities|Array|Get(acopy) ${HV("RingButtons")} i))
+    (Class|WBPAshActionButton|SetSelected :self b :On (== i Active))
+    ${STYLE_TEXT("(Class|WBPAshActionButton|GetLabelText :self b)", "Titel", "(select (== i Active) 27.0 17.0)", "(Math|Color|SelectColor :A sGold :B sTextDim :bPickA (== i Active))")}))`);
     await compile(BPP(B));
   }
   // Gruppenkopf
@@ -509,7 +579,16 @@ if (step("widgets")) {
   ${STYLE_TEXT(E(`Val${i}`), "Titel", "17.0", "sText")}`).join("\n  ")}
   ${SETTEX(E("CoinIcon"), ICON("Muenze"))}
   ${TINT(E("CoinIcon"), "sGold")}
-  ${STYLE_TEXT(E("CoinText"), "Titel", "19.0", "sText")})`);
+  ${STYLE_TEXT(E("CoinText"), "Titel", "19.0", "sText")}
+  ; Nacharbeit 08.10.: Spielername statt Berufsring, Symbol vor jedem Wert, kein Gewicht (steht unter dem Raster), keine Münzen
+  ${SETTEX(E("NameIcon"), ICON("Person"))}
+  ${TINT(E("NameIcon"), "sGold")}
+  ${STYLE_TEXT(E("PlayerName"), "Titel", "22.0", "sText")}
+  ${["Hunger", "Durst", "Temperatur", "Naesse", "Muedigkeit", "Kalt", "Kat_Ruestung"].map((n, i) => `${SETTEX(E(`Icon${i}`), ICON(n))}
+  ${TINT(E(`Icon${i}`), "sTextDim")}`).join("\n  ")}
+  ${VIS(`(Widget|GetParent :self (Widget|GetParent :self ${E("ProfName")}))`, "Collapsed")}
+  ${VIS(`(Widget|GetParent :self ${E("CoinText")})`, "Collapsed")}
+  ${VIS(`(Widget|GetParent :self ${E("Name7")})`, "Collapsed")})`);
     const PCT = v => TXT(CAT(INT(`(* ${v} 100.0)`), '" %"'));
     await writeFn(BPP(B), "Refresh", `(fn Refresh ()
   ; Werte der eigenen Figur (Komponenten am eigenen Pawn, BPI am eigenen Controller): Hunger/Durst in % des Höchstwerts,
@@ -539,7 +618,7 @@ if (step("widgets")) {
   (if ${VALID("fatigue")}
     (Widget|SetText(Text) :self ${E("Val4")} :InText ${PCT(CLAMP01("(/ (Class|ACAshFatigue|GetFatigue :self fatigue) 100.0)"))}))
   (CallFunction|RefreshArmor)
-  (CallFunction|RefreshProfession))`);
+  (Widget|SetText(Text) :self ${E("PlayerName")} :InText ${TXT("(PlayerState|GetPlayerName :self (Class|Pawn|GetPlayerState :self pawn))")}))`);
     await writeFn(BPP(B), "RefreshArmor", `(fn RefreshArmor ()
   ; Rüstung: ESRPG-Kennwert Armor der eigenen Figur (BP_AttributesComponent)
   (bind pawn (Player|GetOwningPlayerPawn))
@@ -568,14 +647,57 @@ if (step("widgets")) {
   // Figur (Inventar Mitte)
   if (go("WBP_AshFigure")) {
     const B = "WBP_AshFigure", E = n => WV(B, n);
-    const LABELS = ["eq_head", "eq_body", "eq_hands", "eq_legs", "eq_feet", "eq_backpack"];
+    const LABELS = ["eq_head", "eq_body", "eq_hands", "eq_legs", "eq_feet", "eq_backpack", "eq_neck", "eq_ring1", "eq_ring2"];
     await writeEvents(BPP(B), `(event UserInterface|EventConstruct
   ; Silhouette (ESRPG UI_Character rendert keine Vorschau, CharacterRenderImage ohne Pinsel); Plätze rechts mit Beschriftung in
   ; Versalien (die Schrift-Untergrenze MinFontPx 15 hebt die 11,5 px der Vorgabe an)
   ${STYLE}
   ${SETTEX(E("Silhouette"), SILHOUETTE)}
   ${LABELS.map((k, i) => `(Widget|SetText(Text) :self ${E(`SlotLabel${i}`)} :InText ${UP(ST(k))})
-  ${STYLE_TEXT(E(`SlotLabel${i}`), "Titel", "11.5", "sTextDim")}`).join("\n  ")})`);
+  ${STYLE_TEXT(E(`SlotLabel${i}`), "Titel", "11.5", "sTextDim")}`).join("\n  ")}
+  ; Halskette, Ring 1, Ring 2: Ash-Platzhalter (gedimmt, Tooltip), bis ESRPG weitere Ausrüstungsarten bekommt (Siegelkette)
+  ${[6, 7, 8].map(i => `${SETBRUSH(E(`PHBack${i}`), "Box")}
+  ${SETTEX(E(`PHIcon${i}`), ICON(i === 6 ? "Halskette" : "Ring"))}
+  ${TINT(E(`PHIcon${i}`), "sTextDim")}
+  (Widget|SetRenderOpacity :self ${E(`SlotBox${i}`)} :InOpacity 0.5)
+  (Widget|SetToolTipText :self ${E(`SlotBox${i}`)} :InToolTipText ${ST("eq_seal_later")})`).join("\n  ")})`);
+    await compile(BPP(B));
+  }
+  // Filterzeile über dem Inventar-Raster (Nacharbeit 08.10.)
+  if (go("WBP_AshInvFilter")) {
+    const B = "WBP_AshInvFilter", E = n => WV(B, n);
+    const ICONS = ["Kat_Alles", "Kat_Werkzeug", "Kat_Waffen", "Kat_Ruestung", "Kat_Nahrung", "Kat_Material", "Kat_Bauteile", "Kat_Quest"];
+    const NAMES = ["flt_all", "flt_tools", "flt_weapons", "flt_clothes", "flt_food", "flt_material", "flt_build", "flt_quest"];
+    await writeEvents(BPP(B), `(event UserInterface|EventConstruct
+  ; Symbole mit Tooltip-Namen (Alle, Werkzeuge, Waffen, Kleidung, Nahrung, Material, Bauteile, Quest), Suchfeld mit Lupe
+  ${STYLE}
+  ${ICONS.map((n, i) => `${SETTEX(E(`FIcon${i}`), ICON(n))}
+  (Class|BFLAshUI|RestyleButton :Button ${E(`FBtn${i}`)})
+  (Widget|SetToolTipText :self ${E(`FBtn${i}`)} :InToolTipText ${ST(NAMES[i])})`).join("\n  ")}
+  (Appearance|SetBrush :self ${E("SearchBack")} :InBrush ${BRUSH("Box")})
+  ${SETTEX(E("SearchIcon"), ICON("Suche"))}
+  ${TINT(E("SearchIcon"), "sTextDim")}
+  (Class|EditableText|SetHintText :self ${E("SearchText")} :HintText ${ST("inv_search")})
+  (CallFunction|Pick :Index 0))`);
+    await writeFn(BPP(B), "Pick", `(fn Pick (Index)
+  ; gewählte Kategorie Gold, die anderen grau (0 = Alle)
+  ${STYLE}
+  (Variables|Default|SetFilter Index)
+  ${ICONS.map((n, i) => TINT(E(`FIcon${i}`), `(Math|Color|SelectColor :A sGold :B sTextDim :bPickA (== Index ${i}))`)).join("\n  ")})`);
+    for (let i = 0; i < 8; i++) {
+      await writeFn(BPP(B), `Pick${i}`, `(fn Pick${i} () (CallFunction|Pick :Index ${i}))`);
+      await bindClick(BPP(B), `FBtn${i}`, `Pick${i}`);
+    }
+    await writeFn(BPP(B), "Matches", `(fn Matches (Item)
+  ; passt ein Fach-Inhalt zu Filter und Suche? Kategorie aus BFL_AshUI.ItemCategory, Suche = Teilstring des Anzeigenamens (ohne
+  ; Groß/Klein); leere Fächer passen nur ohne Filter und ohne Suche
+  (bind q (Utilities|String|ToLower (Utilities|String|Trim ${STR(`(Class|EditableText|GetText :self ${E("SearchText")})`)})))
+  (if (ItemsLibrary|State|ItemIsValid :Item Item)
+    (bind cat (Class|BFLAshUI|ItemCategory :Item Item))
+    (bind name (Utilities|String|ToLower ${STR("(ItemsLibrary|Property|GetItemName :Item Item)")}))
+    (return (and (or (== ${HV("Filter")} 0) (== cat ${HV("Filter")})) (or (Utilities|String|IsEmpty q) (Utilities|String|Contains :SearchIn name :Substring q))))
+    (else
+      (return (and (== ${HV("Filter")} 0) (Utilities|String|IsEmpty q))))))`);
     await compile(BPP(B));
   }
   // Questzeile
@@ -1031,11 +1153,23 @@ if (step("bfl")) {
           (Class|Image|SetColorandOpacity :self back :ColorAndOpacity "(R=1.0,G=1.0,B=1.0,A=0.6)"))
         (:Default)))
     (:CastFailed)))`);
+  await writeFn(BFL, "ItemCategory", `(fn ItemCategory (Item)
+  ; Filter-/Sortier-Kategorie (Nacharbeit 08.10.): 1 Werkzeuge, 2 Waffen (auch Munition), 3 Kleidung, 4 Nahrung, 5 Material,
+  ; 6 Bauteile, 7 Quest, 0 = kein Gegenstand. Vorrang Quest > Bauteil > Werkzeug > Waffe > Kleidung > Nahrung, Rest Material: ESRPG
+  ; markiert auch Bauteile, Werkzeuge und Munition als verbrauchbar (ItemTags EasyRPG.Items.Consumable)
+  (if (ItemsLibrary|State|ItemIsValid :Item Item)
+    (return (select (ItemsLibrary|State|ItemIsQuestItem :Item Item) 7 (select (ItemsLibrary|State|ItemIsBuilding :Item Item) 6
+      (select (ItemsLibrary|State|ItemIsTool :Item Item) 1
+      (select (or (ItemsLibrary|State|ItemIsWeapon :Item Item) (GameplayTags|HasTag :TagContainer (ItemsLibrary|Property|GetItemTags :Item Item) :Tag ${TAGLIT("EasyRPG.Items.Ammo")} :bExactMatch false)) 2
+      (select (ItemsLibrary|State|ItemIsEquipment :Item Item) 3 (select (ItemsLibrary|State|ItemIsConsumable :Item Item) 4 5)))))))
+    (else
+      (return 0))))`);
   await compile(BFL);
 }
 
 // ---------- 4) WBP_AshHUD: Fensterebene ----------
-const FRAMEVAR = { Inventar: "FrameInv", Tagebuch: "FrameJournal", Karte: "FrameMap", Herstellen: "FrameCraft" };
+const FRAMEVAR = { Inventar: "FrameInv", Tagebuch: "FrameJournal", Karte: "FrameMap", Herstellen: "FrameCraft", Fertigkeiten: "FrameSkills",
+  Berufe: "FrameProf", Zauberbuch: "FrameSpells" };
 const FRAME = w => `(Variables|Default|Get${FRAMEVAR[w]})`;
 const OWNER = "(Widget|GetOwningPlayer)";
 const INV = UIHUD("InventoryContainer");
@@ -1051,14 +1185,18 @@ const SETUP = (f, title, tabs, pages, l, r) => `${FILLARR("TabTexts", tabs)}
 const FOOTER = (f, pairs) => `${FILLARR("Keys", pairs.map(([k]) => TXT(`"${k}"`)))}
       ${FILLARR("Verbs", pairs.map(([, v]) => ST(v)))}
       (Class|WBPAshWindowFrame|SetFooter :self ${f} :Keys ${HV("Keys")} :Verbs ${HV("Verbs")})`;
-const FULL = ["Inventar", "Tagebuch", "Karte", "Herstellen"];
+const FULL = ["Inventar", "Tagebuch", "Karte", "Herstellen", "Fertigkeiten", "Berufe", "Zauberbuch"];
+// Ring-Stelle eines Fensters (−1 = kein Ring-Fenster), als Ausdruck
+const RINGIDX = w => RING_W.reduceRight((acc, name, i) => `(select ${IS(w, WLIT(name))} ${i} ${acc})`, "-1");
+const ASHPAGE = w => `(or (or ${IS(w, WLIT("Fertigkeiten"))} ${IS(w, WLIT("Berufe"))}) ${IS(w, WLIT("Zauberbuch"))})`;
+const ITEM_OK = s => `(ItemsLibrary|State|ItemIsValid :Item (Class|UIItemSlot|GetItemData :self ${s}))`;
 const EQUIP = ["Equipment_HeadSlot", "Equipment_BodySlot", "Equipment_HandsSlot", "Equipment_PantsSlot", "Equipment_FeetSlot", "Equipment_BackpackSlot"];
 const SBI = UIHUD("SelectedBlueprintInfo");
 
 if (step("hud")) {
   // parameterlose Hilfsfunktionen vorab anlegen (Aufrufe stehen teils vor ihrer Definition; mit Parametern: setup_windows.py)
   for (const fn of ["HotbarTint", "FitInventory", "LayoutCrafting", "SelectDefaultQuest", "CraftSelected", "ToggleTrack", "RefreshQuestDetail",
-    "RefreshCrafting", "RefreshSelected", "AshTestEnableMap", "UnfitInventory", "ContainerTitleOf"]) await ensureFn(WBP, fn);
+    "RefreshCrafting", "RefreshSelected", "AshTestEnableMap", "UnfitInventory", "ContainerTitleOf", "WatchWindows"]) await ensureFn(WBP, fn);
   await writeFn(WBP, "AshBuild", `(fn AshBuild ()
   ; Umbau der geerbten ESRPG-Bauteile nach CreateHUD (BP_AshHUD): 1) HUD „Hexer-Grundriss“ (Task 3, AshBuildHud), 2) Fensterebene
   ; (Task 4, EnsureFrames: Rahmen, Hintergrund, ESRPG-Fenster in die NamedSlots umgehängt), 3) Stil, 4) Tasten und Fenster-Wächter
@@ -1119,24 +1257,34 @@ if (step("hud")) {
   (Utilities|Map|Add ${HV("Frames")} Window f)
   (switch Utilities|FlowControl|Switch|SwitchonE_AshWindow Window
     (:${W("Inventar")}
-      ${SETUP("f", ST("win_inventory"), [ST("tab_backpack"), ST("win_spells")], [0, 1], "576.0", "422.0")}
-      ${FOOTER("f", [["Enter", "key_use"], ["R", "key_drop"], ["C", "key_stats"], ["Esc", "key_back"]])}
+      ${SETUP("f", ST("win_inventory"), [ST("win_inventory")], [0], "576.0", "422.0")}
+      ${FOOTER("f", [["Enter", "key_use"], ["R", "key_drop"], ["Entf", "key_destroy"], ["F", "key_sort"], ["Q/E", "key_tabs"], ["Esc", "key_back"]])}
+      (Class|WBPAshWindowFrame|SetRing :self f :Active 0)
       (return f))
     (:${W("Tagebuch")}
       ${SETUP("f", ST("win_journal"), [ST("win_journal")], [0], "576.0", "578.0")}
-      ${FOOTER("f", [["F", "key_track"], ["M", "key_on_map"], ["Esc", "key_back"]])}
+      ${FOOTER("f", [["F", "key_track"], ["M", "key_on_map"], ["Q/E", "key_tabs"], ["Esc", "key_back"]])}
+      (Class|WBPAshWindowFrame|SetRing :self f :Active 4)
       (return f))
     (:${W("Karte")}
       ${SETUP("f", ST("win_map"), [ST("win_map")], [0], "0.0", "0.0")}
-      ${FOOTER("f", [["M", "key_close"]])}
+      ${FOOTER("f", [["Q/E", "key_tabs"], ["M", "key_close"]])}
+      (Class|WBPAshWindowFrame|SetRing :self f :Active 5)
       (return f))
     (:${W("Herstellen")}
       ${SETUP("f", ST("win_crafting"), [ST("key_craft")], [0], "576.0", "499.0")}
-      (return f))))`);
+      (Class|WBPAshWindowFrame|SetRing :self f :Active 1)
+      (return f))
+    ${[["Fertigkeiten", "win_skills", 3], ["Berufe", "win_professions", 2], ["Zauberbuch", "win_spells", 6]].map(([w, t, r]) => `(:${W(w)}
+      ${SETUP("f", ST(t), [ST(t)], [0], "0.0", "0.0")}
+      ${FOOTER("f", [["Q/E", "key_tabs"], ["Esc", "key_back"]])}
+      (Class|WBPAshWindowFrame|SetRing :self f :Active ${r})
+      (return f))`).join("\n    ")}))`);
   await writeFn(WBP, "EnsureFrames", `(fn EnsureFrames ()
   ; einmal je HUD (AshBuild): Hintergrund (BackgroundBlur 8 + Schwarz 60 %, unter UI_ItemDropBorder), Ablage, vier Rahmen, und die
   ; ESRPG-Teile in ihre Slots (Entscheidung 0008, Weg A: Umhängen behält Variablen, Bindungen, Fach-Aktualisierung und Ziehen).
   ; Inventar und Behälter-Fenster wandern je nach Fenster (LayoutWindow), alles andere bleibt, wo es hier hingehängt wird.
+  ${STYLE}
   (if (not ${HV("Built")})
     (Variables|Default|SetBuilt true)
     (bind canvas ${HV("HudCanvas")})
@@ -1163,16 +1311,98 @@ if (step("hud")) {
     ; Rahmen
     ${FULL.map(w => `(bind f${w} (CallFunction|MakeFrame :Window ${WLIT(w)}))
     (Variables|Default|Set${FRAMEVAR[w]} f${w})`).join("\n    ")}
-    ; Inventar: links Raster + Knöpfe, Mitte Figur mit den 6 ESRPG-Ausrüstungsplätzen, rechts Werte, Reiter 2 Zauberbuch-Platzhalter
+    ; Inventar (Fassung 2, 08.10.): links Filterzeile, Raster, Knöpfe Fallenlassen · Zerstören · Sortieren, Gewichtsleiste + Münzen;
+    ; Mitte Figur (mittig im Fenster: rechte Spalte mit gleichem Außenmaß wie die linke); rechts Spielername und Werte
+    (Layout|HorizontalBoxSlot|SetPadding :self (Slot|SlotasHorizontalBoxSlot :Widget (Class|WBPAshWindowFrame|GetRightBox :self fInventar)) :InPadding (Utilities|Struct|MakeMargin 182.0 0.0 0.0 0.0))
     (bind col (Game|ConstructObjectfromClass :Class "/Script/UMG.VerticalBox" :self outer))
+    (bind filter (UserInterface|CreateWidget :Class "${CLS("WBP_AshInvFilter")}" :OwningPlayer ${OWNER}))
+    (bind fslot (Panel|AddChildtoVerticalBox :self col :Content filter))
+    (Layout|VerticalBoxSlot|SetPadding :self fslot :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 0.0 12.0))
+    (Variables|Default|SetInvFilter filter)
     (bind holder (Game|ConstructObjectfromClass :Class "/Script/UMG.SizeBox" :self outer))
     (Widget|Panel|AddChild :self col :Content holder)
     (bind buttons (Game|ConstructObjectfromClass :Class "/Script/UMG.HorizontalBox" :self outer))
-    (bind bu (CallFunction|AddButton :Panel buttons :Action "Use" :Label ${ST("key_use")}))
     (bind bd (CallFunction|AddButton :Panel buttons :Action "Drop" :Label ${ST("key_drop")}))
-    (bind bc (CallFunction|AddButton :Panel buttons :Action "Craft" :Label ${ST("key_craft")}))
+    (bind bx (CallFunction|AddButton :Panel buttons :Action "Destroy" :Label ${ST("key_destroy")}))
+    ${STYLE_TEXT("(Class|WBPAshActionButton|GetLabelText :self bx)", "Titel", "17.0", "sRed")}
+    (bind bsort (CallFunction|AddButton :Panel buttons :Action "Sort" :Label ${ST("key_sort")}))
     (bind bslot (Panel|AddChildtoVerticalBox :self col :Content buttons))
     (Layout|VerticalBoxSlot|SetPadding :self bslot :InPadding (Utilities|Struct|MakeMargin 0.0 14.0 0.0 0.0))
+    ; Gewichtsleiste mit Zahl und Münzen in einer Zeile (Texte aus dem ESRPG-Inventar, SweepWindow)
+    (bind wrow (Game|ConstructObjectfromClass :Class "/Script/UMG.HorizontalBox" :self outer))
+    (bind wbox (Game|ConstructObjectfromClass :Class "/Script/UMG.SizeBox" :self outer))
+    (Layout|SizeBox|SetWidthOverride :self wbox :InWidthOverride 18.0)
+    (Layout|SizeBox|SetHeightOverride :self wbox :InHeightOverride 18.0)
+    (bind wicon (Game|ConstructObjectfromClass :Class "/Script/UMG.Image" :self outer))
+    ${SETTEX("wicon", ICON("Gewicht"))}
+    ${TINT("wicon", "sTextDim")}
+    (Widget|Panel|AddChild :self wbox :Content wicon)
+    (bind ws0 (Widget|AddChildtoHorizontalBox :self wrow :Content wbox))
+    (Layout|HorizontalBoxSlot|SetVerticalAlignment :self ws0 :InVerticalAlignment "VAlign_Center")
+    (bind bar (Game|ConstructObjectfromClass :Class "/Script/UMG.SizeBox" :self outer))
+    (Layout|SizeBox|SetHeightOverride :self bar :InHeightOverride 6.0)
+    (bind barStack (Game|ConstructObjectfromClass :Class "/Script/UMG.Overlay" :self outer))
+    (Widget|Panel|AddChild :self bar :Content barStack)
+    (bind barBack (Game|ConstructObjectfromClass :Class "/Script/UMG.Image" :self outer))
+    ${SETBRUSH("barBack", "BarBack")}
+    (bind bbs (Widget|AddChildtoOverlay :self barStack :Content barBack))
+    (Layout|OverlaySlot|SetHorizontalAlignment :self bbs :InHorizontalAlignment "HAlign_Fill")
+    (Layout|OverlaySlot|SetVerticalAlignment :self bbs :InVerticalAlignment "VAlign_Fill")
+    (bind barFill (Game|ConstructObjectfromClass :Class "/Script/UMG.Image" :self outer))
+    (bind bfs (Widget|AddChildtoOverlay :self barStack :Content barFill))
+    (Layout|OverlaySlot|SetHorizontalAlignment :self bfs :InHorizontalAlignment "HAlign_Fill")
+    (Layout|OverlaySlot|SetVerticalAlignment :self bfs :InVerticalAlignment "VAlign_Fill")
+    (bind wmid ${MID("barFill", M_BAR)})
+    ${COLOR("wmid", "Color", "sStamina")}
+    (Variables|Default|SetWeightMID wmid)
+    (bind ws1 (Widget|AddChildtoHorizontalBox :self wrow :Content bar))
+    (Layout|HorizontalBoxSlot|SetVerticalAlignment :self ws1 :InVerticalAlignment "VAlign_Center")
+    (Layout|HorizontalBoxSlot|SetPadding :self ws1 :InPadding (Utilities|Struct|MakeMargin 10.0 0.0 12.0 0.0))
+    (Layout|HorizontalBoxSlot|SetSize :self ws1 :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Fill"))
+    (bind wtext (CallFunction|MakeText :Text ${TXT('""')} :SizePx 15.0))
+    (bind ws2 (Widget|AddChildtoHorizontalBox :self wrow :Content wtext))
+    (Layout|HorizontalBoxSlot|SetVerticalAlignment :self ws2 :InVerticalAlignment "VAlign_Center")
+    (Variables|Default|SetWeightLine wtext)
+    (bind cbox0 (Game|ConstructObjectfromClass :Class "/Script/UMG.SizeBox" :self outer))
+    (Layout|SizeBox|SetWidthOverride :self cbox0 :InWidthOverride 18.0)
+    (Layout|SizeBox|SetHeightOverride :self cbox0 :InHeightOverride 18.0)
+    (bind cicon (Game|ConstructObjectfromClass :Class "/Script/UMG.Image" :self outer))
+    ${SETTEX("cicon", ICON("Muenze"))}
+    ${TINT("cicon", "sGold")}
+    (Widget|Panel|AddChild :self cbox0 :Content cicon)
+    (bind ws3 (Widget|AddChildtoHorizontalBox :self wrow :Content cbox0))
+    (Layout|HorizontalBoxSlot|SetVerticalAlignment :self ws3 :InVerticalAlignment "VAlign_Center")
+    (Layout|HorizontalBoxSlot|SetPadding :self ws3 :InPadding (Utilities|Struct|MakeMargin 22.0 0.0 6.0 0.0))
+    (bind ctext0 (CallFunction|MakeText :Text ${TXT('""')} :SizePx 15.0))
+    ${STYLE_TEXT("ctext0", "Titel", "17.0", "sText")}
+    (bind ws4 (Widget|AddChildtoHorizontalBox :self wrow :Content ctext0))
+    (Layout|HorizontalBoxSlot|SetVerticalAlignment :self ws4 :InVerticalAlignment "VAlign_Center")
+    (Variables|Default|SetCoinLine ctext0)
+    (bind wslot (Panel|AddChildtoVerticalBox :self col :Content wrow))
+    (Layout|VerticalBoxSlot|SetPadding :self wslot :InPadding (Utilities|Struct|MakeMargin 0.0 14.0 0.0 0.0))
+    ; Rückfrage „Wirklich zerstören? …“ mitten über dem Inventar (Enter ja, Esc nein; HandleKey)
+    (bind cbox (Game|ConstructObjectfromClass :Class "/Script/UMG.Border" :self outer))
+    (Appearance|SetBrush :self cbox :InBrush ${BRUSH("Tooltip")})
+    (bind ccol (Game|ConstructObjectfromClass :Class "/Script/UMG.VerticalBox" :self outer))
+    (Widget|Panel|AddChild :self cbox :Content ccol)
+    (bind ctext (CallFunction|MakeText :Text ${TXT('""')} :SizePx 19.0))
+    ${STYLE_TEXT("ctext", "Titel", "21.0", "sText")}
+    (bind cts (Panel|AddChildtoVerticalBox :self ccol :Content ctext))
+    (Layout|VerticalBoxSlot|SetPadding :self cts :InPadding (Utilities|Struct|MakeMargin 28.0 18.0 28.0 10.0))
+    (Layout|VerticalBoxSlot|SetHorizontalAlignment :self cts :InHorizontalAlignment "HAlign_Center")
+    (Variables|Default|SetConfirmText ctext)
+    (bind chints (Game|ConstructObjectfromClass :Class "/Script/UMG.HorizontalBox" :self outer))
+    (Widget|AddChildtoHorizontalBox :self chints :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT('"Enter"')} :Verb ${ST("key_yes")}))
+    (bind chs2 (Widget|AddChildtoHorizontalBox :self chints :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT('"Esc"')} :Verb ${ST("key_no")})))
+    (Layout|HorizontalBoxSlot|SetPadding :self chs2 :InPadding (Utilities|Struct|MakeMargin 22.0 0.0 0.0 0.0))
+    (bind chs (Panel|AddChildtoVerticalBox :self ccol :Content chints))
+    (Layout|VerticalBoxSlot|SetPadding :self chs :InPadding (Utilities|Struct|MakeMargin 28.0 0.0 28.0 18.0))
+    (Layout|VerticalBoxSlot|SetHorizontalAlignment :self chs :InHorizontalAlignment "HAlign_Center")
+    (bind cos (Widget|AddChildtoOverlay :self (Class|WBPAshWindowFrame|GetRoot :self fInventar) :Content cbox))
+    (Layout|OverlaySlot|SetHorizontalAlignment :self cos :InHorizontalAlignment "HAlign_Center")
+    (Layout|OverlaySlot|SetVerticalAlignment :self cos :InVerticalAlignment "VAlign_Center")
+    ${VIS("cbox", "Collapsed")}
+    (Variables|Default|SetConfirmBox cbox)
     (Widget|Panel|AddChild :self (Class|WBPAshWindowFrame|GetLeft :self fInventar) :Content col)
     (Variables|Default|SetLeftCol col)
     (Variables|Default|SetInvHolder holder)
@@ -1191,9 +1421,6 @@ if (step("hud")) {
     (bind values (UserInterface|CreateWidget :Class "${CLS("WBP_AshCharacterValues")}" :OwningPlayer ${OWNER}))
     (Widget|Panel|AddChild :self (Class|WBPAshWindowFrame|GetRight :self fInventar) :Content values)
     (Variables|Default|SetValues values)
-    (bind spell (CallFunction|MakeText :Text ${ST("win_spellbook_later")} :SizePx 24.0))
-    (Widget|Panel|AddChild :self (Class|WBPAshWindowFrame|GetP1Right :self fInventar) :Content spell)
-    (Variables|Default|SetSpellText spell)
     (CallFunction|Stashed :Widget chr)
     ; Tagebuch: links Ash-Questliste, Mitte Detail mit dem ESRPG-Fortschrittstext, rechts das ESRPG-Notizfeld (Titel + Text)
     (bind journal ${UIHUD("Journal")})
@@ -1308,7 +1535,7 @@ if (step("hud")) {
   ; wandernden ESRPG-Teile (Inventar, Behälter-Fenster der Station) an ihren Platz, Reiter an Stationen, Fußzeile
   (CallFunction|EnsureFrames)
   ${FULL.map(SHOWFRAME).join("\n  ")}
-  (bind full (or (or ${IS("Window", WLIT("Inventar"))} ${IS("Window", WLIT("Tagebuch"))}) (or ${IS("Window", WLIT("Karte"))} ${IS("Window", WLIT("Herstellen"))})))
+  (bind full ${FULL.map(w => IS("Window", WLIT(w))).reduce((a, b) => `(or ${a} ${b})`)})
   ${VIS(HV("Blur"), `(select full "HitTestInvisible" "Collapsed")`)}
   ; HUD-Teile hinter dem Fenster aus (über die Deckkraft wie bei der Schlafblende), die Schnellleiste bleibt: Gegenstände werden
   ; zwischen Inventar und Schnellleiste gezogen; während der Schlafblende bleibt das HUD aus
@@ -1325,6 +1552,9 @@ if (step("hud")) {
   (Layout|CanvasSlot|SetZOrder :self (Slot|SlotasCanvasSlot :Widget ${UIHUD("HotBar")}) :InZOrder (select inInv 2 0))
   (Layout|CanvasSlot|SetZOrder :self (Slot|SlotasCanvasSlot :Widget ${HV("WBPAshHotbarLabels")}) :InZOrder (select inInv 2 0))
   (Layout|VerticalBoxSlot|SetPadding :self (Slot|SlotasVerticalBoxSlot :Widget (Class|WBPAshWindowFrame|GetFooter :self ${FRAME("Inventar")})) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 28.0 (select inInv 140.0 16.0)))
+  ; Filter dunkelt nur im Inventar ab (das Raster wandert auch ins Herstellen); offene Zerstören-Rückfrage schließt bei jedem Wechsel
+  (CallFunction|FilterSlots :On inInv)
+  ${VIS(HV("ConfirmBox"), "Collapsed")}
   (bind box (Class|UIInventory|GetItemSlotsBox :self ${INV}))
   (switch Utilities|FlowControl|Switch|SwitchonE_AshWindow Window
     ; kein Fenster: Inventar in den (eingeklappten) Inventar-Rahmen – ESRPG blendet es beim nächsten Öffnen sofort per Bindung ein,
@@ -1333,8 +1563,11 @@ if (step("hud")) {
       (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})
       (CallFunction|SetSlotColumns :Box box :Columns 5)
       (CallFunction|FitInventory))
-    ${["Fertigkeiten", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"].map(w => `(:${W(w)}
+    ${["Handel", "Bauen", "Beute", "Dialog", "Einstellungen"].map(w => `(:${W(w)}
       (CallFunction|InvHome))`).join("\n    ")}
+    ${["Fertigkeiten", "Berufe", "Zauberbuch"].map(w => `(:${W(w)}
+      (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})
+      (CallFunction|AshPages :Window Window))`).join("\n    ")}
     (:${W("Inventar")}
       (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})
       (CallFunction|SetSlotColumns :Box box :Columns 5)
@@ -1401,7 +1634,7 @@ if (step("hud")) {
     (else
       (Class|WBPAshWindowFrame|SetShared :self f :Shared ${HV("NoWidget")})
       ${SETUP("f", ST("win_crafting"), [ST("key_craft")], [0], "576.0", "499.0")}
-      ${FOOTER("f", [["Enter", "key_craft"], ["F", "key_pin"], ["Esc", "key_back"]])})))`);
+      ${FOOTER("f", [["Enter", "key_craft"], ["F", "key_pin"], ["Q/E", "key_tabs"], ["Esc", "key_back"]])})))`);
   await ensureFn(WBP, "SelectDefaultQuest");
   await writeFn(WBP, "SelectDefaultQuest", `(fn SelectDefaultQuest ()
   ; beim Öffnen des Tagebuchs: gewählte Quest behalten, sonst die erste laufende, sonst den ersten Eintrag (ESRPG-Auswahl)
@@ -1486,7 +1719,13 @@ if (step("hud")) {
   await writeFn(WBP, "WindowAction", `(fn WindowAction (Action)
   ; Knöpfe der Fenster (WBP_AshActionButton, Kreuz, Reiter, Zeilen) und Fenster-Tasten
   (bind a (Utilities|String|ToString(Name) Action))
-  (if (Utilities|String|EqualExactly(String) a "Close")
+  (if (Utilities|String|StartsWith :SourceString a :InPrefix "Ring")
+    (CallFunction|OpenRing :Index (Utilities|String|StringToInteger (Utilities|String|RightChop :SourceString a :Count 4)))
+    (elif (Utilities|String|EqualExactly(String) a "Destroy")
+      (CallFunction|AskDestroy)
+    (elif (Utilities|String|EqualExactly(String) a "Sort")
+      (CallFunction|SortInventory)
+    (elif (Utilities|String|EqualExactly(String) a "Close")
     (CallFunction|CloseCurrent)
     (elif (Utilities|String|StartsWith :SourceString a :InPrefix "Tab")
       (bind frame (CallFunction|FrameOf :Window ${HV("OpenWindow")}))
@@ -1511,7 +1750,7 @@ if (step("hud")) {
                     (CallFunction|CraftAmount :Limit 10)
                     (elif (Utilities|String|EqualExactly(String) a "CraftClear")
                       (for i (range (Utilities|Array|Length (Class|UICraftingQueue|GetQueueBlueprintWidgets :self ${UIHUD("CraftingQueue")})))
-                        (Interfaces|BPIPlayer|ItemsAndResources|CancelCraftingBPI(Message) :self ${OWNER} :IndexInQueue 0)))))))))))))`);
+                        (Interfaces|BPIPlayer|ItemsAndResources|CancelCraftingBPI(Message) :self ${OWNER} :IndexInQueue 0))))))))))))))))`);
   await ensureFn(WBP, "ToggleTrack");
   await writeFn(WBP, "ToggleTrack", `(fn ToggleTrack ()
   ; Verfolgen der gewählten laufenden Quest umschalten (ESRPG BPI UpdateQuestTrackingState, wie das Häkchen im ESRPG-Tagebuch)
@@ -1521,7 +1760,7 @@ if (step("hud")) {
     (if (and (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) nid) (Utilities|String|ToString(Name) sel)) (Utilities|Enum|Equal(Enum) ntype (Utilities|Enum|LiteralenumE_JournalNoteType "NewEnumerator0")))
       (Interfaces|BPIPlayer|Gameplay|UpdateQuestTrackingStateBPI(Message) :self ${OWNER} :QuestNoteID nid :QuestIsTracked (not ntrack)))))`);
   await writeFn(WBP, "WindowKey", `(fn WindowKey (Action)
-  ; Fußzeilen-Tasten (KeyActions 8 Enter, 9 R, 10 F, 11 C) im passenden Fenster; sonst nicht behandelt (geht an ESRPG)
+  ; Fußzeilen-Tasten (KeyActions 8 Enter, 9 R, 10 F, 12 Entf) im passenden Fenster; sonst nicht behandelt (geht an ESRPG)
   (bind inv ${IS(HV("OpenWindow"), WLIT("Inventar"))})
   (bind craft ${IS(HV("OpenWindow"), WLIT("Herstellen"))})
   (bind journal ${IS(HV("OpenWindow"), WLIT("Tagebuch"))})
@@ -1534,18 +1773,20 @@ if (step("hud")) {
       (elif (and (== Action 9) inv)
         (CallFunction|InvAction :Drop true)
         (return true)
-        (elif (and (== Action 10) craft)
-          (CallFunction|WindowAction :Action "Pin")
+        (elif (and (== Action 10) inv)
+          (CallFunction|SortInventory)
           (return true)
-          (elif (and (== Action 10) journal)
-            (CallFunction|ToggleTrack)
+          (elif (and (== Action 10) craft)
+            (CallFunction|WindowAction :Action "Pin")
             (return true)
-            (elif (and (== Action 11) inv)
-              (Variables|Default|SetValuesHidden (not ${HV("ValuesHidden")}))
-              ${VIS(`(Class|WBPAshCharacterValues|GetValueBlock :self ${HV("Values")})`, `(select ${HV("ValuesHidden")} "Hidden" "HitTestInvisible")`)}
+            (elif (and (== Action 10) journal)
+              (CallFunction|ToggleTrack)
               (return true)
-              (else
-                (return false)))))))))`);
+              (elif (and (== Action 12) inv)
+                (CallFunction|AskDestroy)
+                (return true)
+                (else
+                  (return false))))))))))`);
   await ensureFn(WBP, "CraftSelected");
   await writeFn(WBP, "CraftSelected", `(fn CraftSelected ()
   ; Enter im Herstellen = ESRPG-Knopf Herstellen (StartCrafting mit der gewählten Menge)
@@ -1553,23 +1794,46 @@ if (step("hud")) {
   (if valid
     (Interfaces|BPIPlayer|ItemsAndResources|StartCraftingBPI(Message) :self ${OWNER} :Blueprint bp :Amount (Class|UISelectedBlueprintInfo|GetBlueprintAmount :self ${SBI}))))`);
   await writeFn(WBP, "NextTab", `(fn NextTab (Dir)
-  ; Q (−1) / E (+1): Reiter des aktiven Rahmens
+  ; Q (−1) / E (+1): erst die Reiter des Rahmens (an Stationen Herstellen ↔ Reparieren/Lager), sonst der Fenster-Ring (Nacharbeit
+  ; 08.10.: Inventar · Herstellen · Berufe · Fertigkeiten · Tagebuch · Karte · Zauberbuch; die Karte nur, wenn ESRPG sie freigibt)
   (bind f (CallFunction|FrameOf :Window ${HV("OpenWindow")}))
+  (Variables|Default|SetTmpFlag false)
   (if ${VALID("f")}
-    (bind handled (Class|WBPAshWindowFrame|NextTab :self f :Dir Dir))
-    (return handled)
+    (bind tabbed (Class|WBPAshWindowFrame|NextTab :self f :Dir Dir))
+    (Variables|Default|SetTmpFlag tabbed))
+  (bind idx ${RINGIDX(HV("OpenWindow"))})
+  (if (or ${HV("TmpFlag")} (< idx 0))
+    (return ${HV("TmpFlag")})
     (else
-      (return false))))`);
+      (Variables|Default|SetTmpInt (Math|Integer|%(Integer) (+ (+ idx Dir) 7) 7))
+      (if (and (== ${HV("TmpInt")} 5) (not (Variables|State|GetMapEnabled)))
+        (Variables|Default|SetTmpInt (Math|Integer|%(Integer) (+ (+ ${HV("TmpInt")} Dir) 7) 7)))
+      (CallFunction|OpenRing :Index ${HV("TmpInt")})
+      (return true))))`);
   await writeFn(WBP, "HandleKey", `(fn HandleKey (Key)
   ; Tasten bei offenem Fenster (S7even 07.10., Tabelle KeyActions): Esc und Tab schließen (Tab wie ESRPG ToggleHUD), Q/E Reiter
   ; (nie Emote-Menü), I/K/J/M eigenes Fenster zu oder wechseln, Pfeiltasten geschluckt; seit Task 4 Enter/R/F/C als Fußzeilen-Tasten
   ; (WindowKey, nur im passenden Fenster). Ohne offenes Fenster und bei offenem Chat bleibt jede Taste beim Spiel bzw. beim Chat.
   ; Aktionsnummern (setup_hud_shell.py/setup_windows.py KEY_ACTIONS): 0 schließen, 1 Reiter zurück, 2 Reiter vor, 3–6
   ; Inventar/Fertigkeiten/Tagebuch/Karte, 7 schlucken, 8 Enter, 9 R, 10 F, 11 C
+  ; Nacharbeit 08.10.: offene Zerstören-Rückfrage nimmt jede Taste (Enter ja, Esc/Tab nein); im Suchfeld der Filterzeile gehen die
+  ; Tasten an das Feld (Enter/Esc geben den Fokus ans HUD zurück); K öffnet die Ring-Seite Fertigkeiten
   (bind (action found) (Utilities|Map|Find (Variables|Default|GetKeyActions) Key))
   (if (or (or ${IS(HV("OpenWindow"), WLIT("None"))} (not found)) (Variables|State|GetChatIsOpen))
     (return false)
+    (elif (Widget|IsVisible :self ${HV("ConfirmBox")})
+      (if (or (== action 8) (== action 0))
+        (CallFunction|ConfirmDestroy :Yes (== action 8)))
+      (return true)
+    (elif (Widget|HasKeyboardFocus :self (Class|WBPAshInvFilter|GetSearchText :self ${HV("InvFilter")}))
+      (if (or (== action 8) (== action 0))
+        (Widget|SetKeyboardFocus :self self)
+        (return true)
+        (else
+          (return false)))
     (else
+      (if (== action 4)
+        (Variables|Default|SetAshPage ${WLIT("Fertigkeiten")}))
       (switch int action
         (:0
           (CallFunction|OpenWindowByKey :Window ${HV("OpenWindow")})
@@ -1587,7 +1851,7 @@ if (step("hud")) {
           (return true))
         (:Default
           (bind handled (CallFunction|WindowKey :Action action))
-          (return handled))))))`);
+          (return handled))))))))`);
   await writeFn(WBP, "Sweep", `(fn Sweep ()
   ; alle 0,25 s bei offenem Fenster: dynamisch erzeugte ESRPG-Widgets (Tooltips, Meldungsfenster) in Ash-Optik, dann der
   ; Fenster-Teil (SweepWindow); Läufe zählen
@@ -1599,14 +1863,18 @@ if (step("hud")) {
   await writeFn(WBP, "SweepWindow", `(fn SweepWindow ()
   ; Fenster-Teil des Sweeps: Kopfzeile, Inventar (Tönung, markierter Platz, Werte), Tagebuch (Liste, Detail), Karte (Marken),
   ; Herstellen (Gruppen, Statuszeilen, Werte, Station, Anheften)
-  (CallFunction|RefreshHeader)
   (switch Utilities|FlowControl|Switch|SwitchonE_AshWindow ${HV("OpenWindow")}
     (:${W("Inventar")}
       (CallFunction|StyleInventorySlots)
-      (bind values ${HV("Values")})
-      (Class|WBPAshCharacterValues|Refresh :self values)
-      (Widget|SetText(Text) :self (Class|WBPAshCharacterValues|GetVal7 :self values) :InText (Widget|GetText(Text) :self (Class|UIInventory|GetWeightText :self ${INV})))
-      (Widget|SetText(Text) :self (Class|WBPAshCharacterValues|GetCoinText :self values) :InText (Widget|GetText(Text) :self (Class|UIInventory|GetCoinsText :self ${INV}))))
+      (CallFunction|FilterSlots :On true)
+      (Class|WBPAshCharacterValues|Refresh :self ${HV("Values")})
+      ; Gewichtsleiste „23 / 300“ (Text des ESRPG-Inventars, Dezimalkomma) und Münzen unter dem Raster
+      (bind wt (Widget|GetText(Text) :self (Class|UIInventory|GetWeightText :self ${INV})))
+      (Widget|SetText(Text) :self ${HV("WeightLine")} :InText wt)
+      (Widget|SetText(Text) :self ${HV("CoinLine")} :InText (Widget|GetText(Text) :self (Class|UIInventory|GetCoinsText :self ${INV})))
+      (bind (wl wr wok) (Utilities|String|Split :SourceString ${STR("wt")} :InStr " / "))
+      ; ponytail: Tausenderpunkte (ab 1000) liest StringToFloat falsch; Traglast liegt im Slice weit darunter
+      ${SCALAR(HV("WeightMID"), "Fill", RATIO('(Utilities|String|StringToFloat (Utilities|String|Replace :SourceString wl :From "," :To "."))', '(Utilities|String|StringToFloat (Utilities|String|Replace :SourceString wr :From "," :To "."))'))})
     (:${W("Tagebuch")}
       (Class|WBPAshQuestList|Refresh :self ${HV("QuestList")})
       (CallFunction|RefreshQuestDetail))
@@ -1668,8 +1936,89 @@ if (step("hud")) {
   ; Bauteil-Tönung der Inventar-Plätze; überfahrener Platz = markiert (Enter/R)
   (for s ${SLOTS_INV}
     (Class|BFLAshUI|StyleSlot :Slot s)
+    ; Fassung 2: Symbole im Fach 25 % kleiner (Fach bleibt 96 px)
+    (Widget|Transform|SetRenderScale :self (Class|UIItemSlot|GetIcon :self s) :Scale ${V2("0.75", "0.75")})
     (if (Widget|IsHovered :self (Class|UIItemSlot|GetButtonItem :self s))
       (Variables|Default|SetMarked s))))`);
+  await writeFn(WBP, "FilterSlots", `(fn FilterSlots (On)
+  ; Filterzeile (WBP_AshInvFilter): nicht passende Fächer 25 % Deckkraft, passende voll; außerhalb des Inventars alle voll
+  (for s ${SLOTS_INV}
+    (Variables|Default|SetTmpFlag2 true)
+    (if (and On ${VALID(HV("InvFilter"))})
+      (bind ok (Class|WBPAshInvFilter|Matches :self ${HV("InvFilter")} :Item (Class|UIItemSlot|GetItemData :self s)))
+      (Variables|Default|SetTmpFlag2 ok))
+    (Widget|SetRenderOpacity :self s :InOpacity (select ${HV("TmpFlag2")} 1.0 0.25))))`);
+  await writeFn(WBP, "SortKey", `(fn SortKey (Slot)
+  ; Sortierschlüssel eines Fachs: Kategorie (BFL_AshUI.ItemCategory), dann die ersten vier Buchstaben des Namens; leer = ganz hinten
+  ; ponytail: Name nur über vier Zeichen (Zeichencode, Umlaute hinter z) – reicht für die Slice-Gegenstände
+  (bind data (Class|UIItemSlot|GetItemData :self Slot))
+  (if (ItemsLibrary|State|ItemIsValid :Item data)
+    (bind n (Utilities|String|Append (Utilities|String|ToLower ${STR("(ItemsLibrary|Property|GetItemName :Item data)")}) "    "))
+    (bind c0 (Math|Conversions|ToFloat(Integer) (Math|Integer|Min(Integer) (Utilities|String|GetCharacterasNumber :SourceString n :Index 0) 255)))
+    (bind c1 (Math|Conversions|ToFloat(Integer) (Math|Integer|Min(Integer) (Utilities|String|GetCharacterasNumber :SourceString n :Index 1) 255)))
+    (bind c2 (Math|Conversions|ToFloat(Integer) (Math|Integer|Min(Integer) (Utilities|String|GetCharacterasNumber :SourceString n :Index 2) 255)))
+    (bind c3 (Math|Conversions|ToFloat(Integer) (Math|Integer|Min(Integer) (Utilities|String|GetCharacterasNumber :SourceString n :Index 3) 255)))
+    (return (+ (* (Math|Conversions|ToFloat(Integer) (Class|BFLAshUI|ItemCategory :Item data)) 4294967296.0) (+ (* c0 16777216.0) (+ (* c1 65536.0) (+ (* c2 256.0) c3)))))
+    (else
+      (return 1000000000000.0))))`);
+  await writeFn(WBP, "SortInventory", `(fn SortInventory ()
+  ; Sortieren (Knopf, Taste F): nach Kategorie, dann Name; Stapel bleiben (gleiche Gegenstände werden nie aufeinander gezogen).
+  ; Auswahl-Sortierung über ESRPG TryMoveItemToContainerSlot (Server-Befehl, tauscht verschiedene Gegenstände); die Tausche werden
+  ; hier nachgespielt, damit jeder Befehl vom Stand nach dem vorigen ausgeht (zuverlässige Befehle kommen in Reihenfolge an)
+  (bind slots ${SLOTS_INV})
+  (Utilities|Array|Clear ${HV("SortKeys")})
+  (Utilities|Array|Clear ${HV("SortAmounts")})
+  (for s slots
+    (bind key (CallFunction|SortKey :Slot s))
+    (Utilities|Array|Add ${HV("SortKeys")} key)
+    (Utilities|Array|Add ${HV("SortAmounts")} (ItemsLibrary|Property|GetItemAmount :Item (Class|UIItemSlot|GetItemData :self s))))
+  (bind n (Utilities|Array|Length slots))
+  (for i (range n)
+    (Variables|Default|SetTmpInt i)
+    (for j (range (+ i 1) n)
+      (if (< (Utilities|Array|Get(acopy) ${HV("SortKeys")} j) (Utilities|Array|Get(acopy) ${HV("SortKeys")} ${HV("TmpInt")}))
+        (Variables|Default|SetTmpInt j)))
+    (if (< (Utilities|Array|Get(acopy) ${HV("SortKeys")} ${HV("TmpInt")}) (Utilities|Array|Get(acopy) ${HV("SortKeys")} i))
+      (bind from (Utilities|Array|Get(acopy) slots ${HV("TmpInt")}))
+      (bind to (Utilities|Array|Get(acopy) slots i))
+      (Interfaces|BPIPlayer|ItemsAndResources|TryMoveItemToContainerSlotBPI(Message) :self ${OWNER} :FromContainer (Class|UIItemSlot|GetContainer :self from) :FromSlot (Class|UIItemSlot|GetSlotNumber :self from) :FromSlotType (Class|UIItemSlot|GetItemSlotType :self from) :ToContainer (Class|UIItemSlot|GetContainer :self to) :ToSlot (Class|UIItemSlot|GetSlotNumber :self to) :Amount (Utilities|Array|Get(acopy) ${HV("SortAmounts")} ${HV("TmpInt")}))
+      (Utilities|Array|SwapArrayElements :TargetArray ${HV("SortKeys")} :FirstIndex i :SecondIndex ${HV("TmpInt")})
+      (Utilities|Array|SwapArrayElements :TargetArray ${HV("SortAmounts")} :FirstIndex i :SecondIndex ${HV("TmpInt")}))))`);
+  await writeFn(WBP, "AskDestroy", `(fn AskDestroy ()
+  ; Zerstören (Knopf, Taste Entf) auf den markierten Platz: Rückfrage „Wirklich zerstören? Steinaxt“; Enter ja, Esc nein (HandleKey)
+  (bind s (CallFunction|MarkedSlot))
+  (if ${VALID("s")}
+    (if ${ITEM_OK("s")}
+      (Variables|Default|SetConfirmSlot s)
+      (Widget|SetText(Text) :self ${HV("ConfirmText")} :InText ${TXT(FMT("inv_destroy_ask", STR("(ItemsLibrary|Property|GetItemName :Item (Class|UIItemSlot|GetItemData :self s))")))})
+      ${VIS(HV("ConfirmBox"), "HitTestInvisible")})))`);
+  await writeFn(WBP, "ConfirmDestroy", `(fn ConfirmDestroy (Yes)
+  ; Antwort auf die Rückfrage: ja = Stapel des Platzes über den Server entfernen (AC_AshInventory an der eigenen Figur)
+  ${VIS(HV("ConfirmBox"), "Collapsed")}
+  (bind s ${HV("ConfirmSlot")})
+  (if (and Yes ${VALID("s")})
+    (if ${ITEM_OK("s")}
+      (bind inv (Utilities|Casting|CastToAC_AshInventory :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass "/Game/Ash/Items/AC_AshInventory.AC_AshInventory_C"))
+        (:then
+          (Class|ACAshInventory|RequestDestroy :self inv :Slot (Class|UIItemSlot|GetSlotNumber :self s)))
+        (:CastFailed)))))`);
+  await writeFn(WBP, "AshTestRing", `(fn AshTestRing (Index)
+  ; nur Prüfung und Bilder (ke * AshTestRing 2): Ring-Reiter Index öffnen wie mit Q/E – über einen Zeitgeber (Server-Befehle aus
+  ; Python kommen sonst nicht an)
+  (Variables|Default|SetRingTest Index)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshTestRingNow" :Time 0.05 :bLooping false))`);
+  await writeFn(WBP, "AshTestRingNow", `(fn AshTestRingNow ()
+  (CallFunction|OpenRing :Index ${HV("RingTest")}))`);
+  await writeFn(WBP, "AshTestDestroy", `(fn AshTestDestroy (Slot)
+  ; nur Prüfung (Mitspieler-Welt): Zerstören des Inventar-Platzes Slot wie nach „Enter“ in der Rückfrage – über einen Zeitgeber, damit
+  ; die Server-Befehle von AC_AshInventory aus dem Netz-Zusammenhang der Welt gehen
+  (Variables|Default|SetTestSlot Slot)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshTestDestroyNow" :Time 0.05 :bLooping false))`);
+  await writeFn(WBP, "AshTestDestroyNow", `(fn AshTestDestroyNow ()
+  (bind inv (Utilities|Casting|CastToAC_AshInventory :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass "/Game/Ash/Items/AC_AshInventory.AC_AshInventory_C"))
+    (:then
+      (Class|ACAshInventory|RequestDestroy :self inv :Slot ${HV("TestSlot")}))
+    (:CastFailed)))`);
   await ensureFn(WBP, "RefreshCrafting");
   await writeFn(WBP, "RefreshCrafting", `(fn RefreshCrafting ()
   ; Herstellen alle 0,25 s: Bestände (Inventar + Fach) einmal lesen, Gruppenköpfe, Statuszeilen, Werte, Station, Anheften
@@ -1945,6 +2294,199 @@ if (step("hud")) {
       (Class|BPPlayerManagerComponent|StartQuest(Server) :self (Class|BPPlayerController|GetManagerComponent :self pc) :QuestClass "/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C"))
     (:CastFailed)))`);
   await compile(WBP);
+}
+
+// ---------- 5) AC_AshInventory: Zerstören über den Server (Nacharbeit 08.10.) ----------
+// ESRPG hat keinen Server-Befehl zum Entfernen eines Platzes (RemoveRequiredItems_Server ist eine Server-Funktion, kein Befehl).
+// Server-Befehle ohne Angaben (die DSL legt keine Ereignis-Parameter an) tragen den Platz als Zähler hinüber – wie
+// AC_AshProfessions RequestRepairSlot. „Run on Server“ (Reliable) danach je Ereignis mit Tools/ash_rpc.mjs.
+const INVC = "/Game/Ash/Items/AC_AshInventory.AC_AshInventory";
+if (step("inventory")) {
+  const graph = { refPath: `${INVC}:EventGraph` };
+  const EVENTS = [["ServerPickReset", "PickReset"], ["ServerPickInc", "PickInc"], ["ServerDestroyPick", "DestroyPicked"]];
+  // Ereignis-Graph nur beim ersten Mal (das Server-Kennzeichen ginge beim Neuschreiben verloren)
+  if (!(await call("find_nodes", { graph, title: "ServerDestroyPick" })).length) {
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    for (const [ev] of EVENTS) await call("add_event", { blueprint: { refPath: INVC }, event_name: ev, position: { x: 0, y: 400 + 200 * EVENTS.findIndex(e => e[0] === ev) } });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  ; Bauteil repliziert (Server-Befehle ServerPickReset/ServerPickInc/ServerDestroyPick)
+  (Components|SetIsReplicated :ShouldReplicate true))
+
+${EVENTS.map(([ev, fn]) => `(event Custom|${ev}
+  (CallFunction|${fn}))`).join("\n\n")}` });
+    console.log(`${TAG} AC_AshInventory: Ereignisse neu – jetzt je Ereignis node Tools/ash_rpc.mjs /Game/Ash/Items/AC_AshInventory ${EVENTS.map(e => e[0]).join(" / ")}`);
+  }
+  await writeFn(INVC, "PickReset", `(fn PickReset ()
+  (Variables|Default|SetPick 0))`);
+  await writeFn(INVC, "PickInc", `(fn PickInc ()
+  (Variables|Default|SetPick (+ (Variables|Default|GetPick) 1)))`);
+  await writeFn(INVC, "DestroyPicked", `(fn DestroyPicked ()
+  ; Server: Stapel im Inventar-Platz Pick der eigenen Figur entfernen (ESRPG RemoveAmountFromSlot – wie Fallenlassen, nur ohne
+  ; Gegenstand in der Welt; der Behälter meldet die Änderung an den Besitzer)
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
+    (:then
+      (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
+      (bind item (Container|Items|GetItem :self inv :Slot (Variables|Default|GetPick)))
+      (if (ItemsLibrary|State|ItemIsValid :Item item)
+        (Container|Items|RemoveAmountFromSlot :self inv :Slot (Variables|Default|GetPick) :Amount (ItemsLibrary|Property|GetItemAmount :Item item))))
+    (:CastFailed)))`);
+  await writeFn(INVC, "RequestDestroy", `(fn RequestDestroy (Slot)
+  ; vom HUD (Rückfrage „Wirklich zerstören?“ mit Enter bestätigt): Platz als Zähler an den Server, dann ServerDestroyPick
+  ; (zuverlässige Server-Befehle desselben Bauteils kommen in Reihenfolge an)
+  (CallFunction|ServerPickReset)
+  (for i (range Slot)
+    (CallFunction|ServerPickInc))
+  (CallFunction|ServerDestroyPick))`);
+  await compile(INVC);
+}
+
+// ---------- 6) Fenster-Ring: Funktionen mit Teilen von Task 5 (SkillsWidget, SpellList, AshWindowOpen) – nach add_windows2.mjs ----------
+if (step("ring")) {
+  const OPEN = HV("OpenWindow");
+  const PAGE = w => `(Variables|Default|SetAshPage ${WLIT(w)})
+        (if (not (Variables|Default|GetAshWindowOpen))
+          (CallFunction|CloseCurrent)
+          (Variables|Default|SetAshWindowOpen true))`;
+  await writeFn(WBP, "OpenRing", `(fn OpenRing (Index)
+  ; Fenster-Ring (Q/E, Klick auf einen Ring-Reiter; Nacharbeit 08.10.): 0 Inventar, 1 Herstellen an der Figur, 2 Berufe,
+  ; 3 Fertigkeiten, 4 Tagebuch, 5 Karte, 6 Zauberbuch. ESRPG-Fenster über OpenWindowByKey (Schließen + Öffnen als Server-Befehle),
+  ; Ash-Seiten über AshWindowOpen (Task 5) + AshPage (WatchWindows); Inventar ↔ Herstellen nur über CraftView (Inventar bleibt offen)
+  (bind invOpen (and (Variables|State|GetInventoryIsOpen) (not (Variables|State|GetContainerIsOpen))))
+  (if (!= Index ${RINGIDX(OPEN)})
+    ; CraftView nur für Herstellen (sonst öffnete das nächste Inventar wieder als Herstellen)
+    (Variables|Default|SetCraftView (== Index 1))
+    (switch int Index
+      (:0
+        (Variables|Default|SetAshWindowOpen false)
+        (if (not invOpen)
+          (CallFunction|OpenWindowByKey :Window ${WLIT("Inventar")})))
+      (:1
+        (Variables|Default|SetAshWindowOpen false)
+        (if (not invOpen)
+          (CallFunction|OpenWindowByKey :Window ${WLIT("Inventar")})))
+      (:2
+        ${PAGE("Berufe")})
+      (:3
+        ${PAGE("Fertigkeiten")})
+      (:4
+        (Variables|Default|SetAshWindowOpen false)
+        (CallFunction|OpenWindowByKey :Window ${WLIT("Tagebuch")}))
+      (:5
+        (Variables|Default|SetAshWindowOpen false)
+        (CallFunction|OpenWindowByKey :Window ${WLIT("Karte")}))
+      (:6
+        ${PAGE("Zauberbuch")})
+      (:Default))))`);
+  const SK = n => `(Class|WBPAshSkillsWindow|Get${n} :self sk)`;
+  await writeFn(WBP, "PrepSkills", `(fn PrepSkills (Widget Prof)
+  ; WBP_AshSkillsWindow (Task 5) als Rahmen-Seite: eigener Schleier, Kasten, Titel und Fußzeile aus (Ring und Fußzeile zeigt der
+  ; Rahmen); Fertigkeiten ohne den Berufe-Block, Berufe nur mit den drei Berufen (Zeilen 3–5)
+  (bind sk (Utilities|Casting|CastToWBP_AshSkillsWindow :Object Widget)
+    (:then
+      ${["Shade", "TitleText", "Footer", "GroupText"].map(n => VIS(SK(n), "Collapsed")).join("\n      ")}
+      ${VIS(`(Widget|GetParent :self ${SK("GLine")})`, "Collapsed")}
+      (Appearance|SetBrushColor :self ${SK("Panel")} :InBrushColor "(R=0.0,G=0.0,B=0.0,A=0.0)")
+      (Layout|OverlaySlot|SetPadding :self (Slot|SlotasOverlaySlot :Widget ${SK("Panel")}) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))
+      ${[0, 1, 2].map(i => VIS(SK(`RowBtn${i}`), `(select Prof "Collapsed" "Visible")`)).join("\n      ")}
+      ${[3, 4, 5].map(i => VIS(SK(`RowBtn${i}`), `(select Prof "Visible" "Collapsed")`)).join("\n      ")})
+    (:CastFailed)))`);
+  await writeFn(WBP, "AshPages", `(fn AshPages (Window)
+  ; Ash-Seiten im Rahmen (LayoutWindow): Fertigkeiten = WBP_AshSkillsWindow von Task 5 (AshSync blendet es ein) ohne Berufe-Block,
+  ; Berufe = zweites WBP_AshSkillsWindow nur mit den drei Berufen, Zauberbuch = WBP_AshSpellList (Task 5); Mauszeiger frei
+  (bind pc ${OWNER})
+  (Class|PlayerController|SetShowMouseCursor :self pc :bShowMouseCursor true)
+  (Input|SetInputModeGameAndUI :PlayerController pc)
+  (Widget|SetKeyboardFocus :self self)
+  (switch Utilities|FlowControl|Switch|SwitchonE_AshWindow Window
+    (:${W("Fertigkeiten")}
+      (bind skills (Variables|Default|GetSkillsWidget))
+      (if ${VALID("skills")}
+        (CallFunction|Fill :Holder (Class|WBPAshWindowFrame|GetMid :self ${HV("FrameSkills")}) :Content skills)
+        (CallFunction|PrepSkills :Widget skills :Prof false)
+        (Class|WBPAshSkillsWindow|Select :self skills :Index 0)))
+    (:${W("Berufe")}
+      (if (not ${VALID(HV("ProfWidget"))})
+        (bind pw (UserInterface|CreateWidget :Class "${CLS("WBP_AshSkillsWindow")}" :OwningPlayer pc))
+        (Variables|Default|SetProfWidget pw))
+      (CallFunction|Fill :Holder (Class|WBPAshWindowFrame|GetMid :self ${HV("FrameProf")}) :Content ${HV("ProfWidget")})
+      (CallFunction|PrepSkills :Widget ${HV("ProfWidget")} :Prof true)
+      (bind prof (Utilities|Casting|CastToWBP_AshSkillsWindow :Object ${HV("ProfWidget")})
+        (:then
+          (Class|WBPAshSkillsWindow|Refresh :self prof)
+          (Class|WBPAshSkillsWindow|Select :self prof :Index 3))
+        (:CastFailed)))
+    (:${W("Zauberbuch")}
+      (Variables|Default|SetAshSpellPlaced true)
+      (bind spells (Variables|Default|GetSpellList))
+      (if ${VALID("spells")}
+        (CallFunction|Fill :Holder (Class|WBPAshWindowFrame|GetMid :self ${HV("FrameSpells")}) :Content spells)
+        (Class|WBPAshSpellList|Refresh :self spells)))))`);
+  await writeFn(WBP, "WatchWindows", `(fn WatchWindows ()
+  ; alle 0,1 s (AshBuild): Wechsel des offenen Fensters an SetWindow melden. Task 5 liefert für jedes Ash-Fenster (AshWindowOpen)
+  ; „Fertigkeiten“; welche Ring-Seite es ist, sagt AshPage (Nacharbeit 08.10.). Geht ein ESRPG-Fenster auf, während eine Ash-Seite
+  ; offen ist, gibt die Ash-Seite ab; schließt Berufe/Zauberbuch, gehen Mauszeiger und Eingabe zurück ans Spiel (Fertigkeiten: AshSync)
+  (bind raw (CallFunction|CurrentWindow))
+  (bind cur ${OPEN})
+  (bind ashRaw ${IS("raw", WLIT("Fertigkeiten"))})
+  (if (and (and (Variables|Default|GetAshWindowOpen) ${ASHPAGE("cur")}) (and (not ashRaw) (not ${IS("raw", WLIT("None"))})))
+    (Variables|Default|SetAshWindowOpen false))
+  (bind now (select (and ashRaw (not ${IS(HV("AshPage"), WLIT("None"))})) ${HV("AshPage")} raw))
+  (if (Utilities|Enum|NotEqual(Enum) now cur)
+    (if ${IS("now", WLIT("None"))}
+      (Variables|Default|SetAshPage ${WLIT("Fertigkeiten")})
+      (if (or ${IS("cur", WLIT("Berufe"))} ${IS("cur", WLIT("Zauberbuch"))})
+        (Class|PlayerController|SetShowMouseCursor :self ${OWNER} :bShowMouseCursor false)
+        (Input|SetInputModeGameOnly :PlayerController ${OWNER})))
+    (CallFunction|SetWindow :Window now)))`);
+  await compile(WBP);
+}
+
+// ---------- 7) E_AshWindow: Glieder Berufe (11) und Zauberbuch (12) anhängen (Nacharbeit 08.10.) ----------
+// Python und die Blueprint-Werkzeuge legen keine Glieder an: Editor-Oberfläche wie Tools/add_ui_style.mjs ensureEnum (dort steht die
+// volle Liste; vorhandene Glieder bleiben in ihrer Reihenfolge, interne Namen NewEnumerator11/12)
+if (step("enum")) {
+  const SLATE = "SlateInspectorToolset.SlateInspectorToolset";
+  const slate = (tool, args) => call(tool, args, SLATE);
+  const refOf = l => (l.match(/\[ref=([a-z]+\d+)\]/) || [])[1];
+  const label = l => (l.match(/^\s*\w+ "([^"]*)"/) || [])[1];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const lines = async () => {
+    const all = String(await slate("Snapshot", { ref: "", maxDepth: 120 })).split(/\r?\n/);
+    const i = all.findIndex(l => l.startsWith('window "E_AshWindow"'));
+    if (i < 0) return [];
+    const j = all.findIndex((l, k) => k > i && l.startsWith("window"));
+    return all.slice(i, j < 0 ? undefined : j);
+  };
+  const rows = async () => { const w = await lines(); return w.flatMap((l, i) => l.includes('text "Display Name"') && /^\s*textbox/.test(w[i + 1]) ? [{ text: label(w[i + 1]), ref: refOf(w[i + 1]) }] : []); };
+  const until = async (ok, what, act) => {
+    for (let t = 0; t < 30; t++) { if (act && t % 10 === 0) await act(); await sleep(200); const v = await rows(); if (ok(v)) return v; }
+    throw new Error(`${TAG}: ${what} kommt in der Oberfläche nicht an`);
+  };
+  editorPy(`import unreal
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError("${TAG}: Play läuft")
+unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([unreal.load_asset("/Game/Ash/Core/E_AshWindow")])
+`, "enum_open");
+  execFileSync("powershell", ["-NoProfile", "-File", "G:/Game/Tools/editor_foreground.ps1"]);
+  await slate("Observe", { ref: "", maxDepth: 120 });
+  let r = await until(x => x.length >= 11, "Enum-Editor E_AshWindow");
+  const have = r.map(x => x.text);
+  if (WINDOWS.slice(0, 11).some((n, i) => have[i] !== n)) throw new Error(`${TAG}: E_AshWindow weicht ab (${have.join(", ")}) – nichts geändert`);
+  while (r.length < WINDOWS.length) {
+    const n = r.length;
+    const add = refOf((await lines()).find(l => l.includes('button "Add Enumerator"')));
+    r = await until(x => x.length > n, "Add Enumerator", () => slate("Click", { ref: add }));
+  }
+  for (let i = 11; i < WINDOWS.length; i++) {
+    if (r[i].text !== WINDOWS[i]) r = await until(x => x[i].text === WINDOWS[i], `Name ${WINDOWS[i]}`, async () => slate("Type", { ref: (await rows())[i].ref, text: "\b".repeat(60) + WINDOWS[i], submit: true }));
+  }
+  console.log(`${TAG} E_AshWindow: ${r.map(x => x.text).join(", ")}`);
+  console.log(editorPy(`import unreal
+e = unreal.load_asset("/Game/Ash/Core/E_AshWindow")
+unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).close_all_editors_for_asset(e)
+e.modify()
+print("${TAG} E_AshWindow gespeichert:", unreal.EditorAssetLibrary.save_loaded_asset(e, only_if_is_dirty=False))
+`, "enum_save").trim());
 }
 
 console.log(`${TAG} fertig`);

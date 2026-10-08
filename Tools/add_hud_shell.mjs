@@ -55,7 +55,7 @@ if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor
 
 // ---------- Bausteine ----------
 // E_AshWindow-Glieder heißen intern NewEnumeratorN (Reihenfolge wie in add_ui_style.mjs)
-const WINDOWS = ["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"];
+const WINDOWS = ["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen", "Berufe", "Zauberbuch"];
 const W = name => `NewEnumerator${WINDOWS.indexOf(name)}`;
 const WLIT = name => `(Utilities|Enum|LiteralenumE_AshWindow "${W(name)}")`;
 const SCOPE = { HUD: "NewEnumerator0", Window: "NewEnumerator1" };

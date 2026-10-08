@@ -173,7 +173,7 @@ const MSGBOX = "/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_MessageB
 const SIEGEL = `"/Game/Ash/UI/Menus/T_AshMenu_Siegel.T_AshMenu_Siegel"`;
 const ROLE = { Titel: "NewEnumerator0", Fliess: "NewEnumerator1", FliessFett: "NewEnumerator2", Erzaehl: "NewEnumerator3" };
 const SCOPE_WIN = "NewEnumerator1";
-const WINDOWS = ["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"];
+const WINDOWS = ["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen", "Berufe", "Zauberbuch"];
 const WLIT = name => `(Utilities|Enum|LiteralenumE_AshWindow "NewEnumerator${WINDOWS.indexOf(name)}")`;
 const DENS = { Voll: "NewEnumerator0", Schlank: "NewEnumerator1", Aus: "NewEnumerator2" };
 const DLIT = n => `(Utilities|Enum|LiteralenumE_AshHudDensity "${DENS[n]}")`;

@@ -920,7 +920,7 @@ const HUD_PLAN = {
 //   CurrentWindow: (CallFunction|AshSync) am Anfang; else-Zweig liefert Fertigkeiten, solange AshWindowOpen
 //   OpenWindowByKey: im Schließen-Zweig AshWindowOpen = false
 //   OpenSkills (Platzhalter aus Task 2 „Paket 9 verdrahtet hier das Öffnen“): öffnet jetzt das Ash-Fenster
-const WL = n => `(Utilities|Enum|LiteralenumE_AshWindow "NewEnumerator${["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"].indexOf(n)}")`;
+const WL = n => `(Utilities|Enum|LiteralenumE_AshWindow "NewEnumerator${["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen", "Berufe", "Zauberbuch"].indexOf(n)}")`;
 const OPENW = "(Variables|Default|GetOpenWindow)";
 const ISW = n => `(Utilities|Enum|Equal(Enum) ${OPENW} ${WL(n)})`;
 const CANVAS_ADD = (w, z) => `(bind sl_${w} (CanvasPanel|AddChildtoCanvas :self (Variables|Default|GetHudCanvas) :Content ${w}))

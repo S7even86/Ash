@@ -177,7 +177,7 @@ await ensureEnum("E_AshHudDensity", ["Voll", "Schlank", "Aus"]);
 await ensureEnum("E_AshMarkerType", ["Flagge", "Mitspieler", "Grab", "Questziel", "Ort"]);
 // Fensterzustand des HUD (Task 2, WBP_AshHUD.OpenWindow); Bauen bleibt für ESRPG-Zustände, ein Bau-Fenster gibt es nicht
 await ensureEnum("E_AshWindow", ["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute",
-  "Dialog", "Einstellungen"]);
+  "Dialog", "Einstellungen", "Berufe", "Zauberbuch"]);   // Berufe/Zauberbuch: Fenster-Ring (Nacharbeit Inventar 08.10.)
 const COLOR_MEMBER = name => [name, "Linear Color", "Linear Color"];
 await ensureStruct("S_AshUiStyle", [
   ...["Text", "TextDim", "Gold", "Health", "Stamina", "Hunger", "Thirst", "Warmth", "Cold", "XP", "GoodQuality", "Red", "Box", "Window",

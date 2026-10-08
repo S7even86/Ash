@@ -330,3 +330,20 @@ w2_to_slot,Auf Platz 6 legen,Put on slot 6
 map_scale_n,{0} Schritt,{0} paces
 w2_dead_wake_village,Du wachst im Dorf auf,You wake up in the village
 w2_village,Dorf,Village
+key_destroy,Zerstören,Destroy
+key_yes,Ja,Yes
+key_no,Nein,No
+inv_destroy_ask,Wirklich zerstören? {0},Really destroy? {0}
+inv_search,Suchen …,Search …
+flt_all,Alle,All
+flt_tools,Werkzeuge,Tools
+flt_weapons,Waffen,Weapons
+flt_clothes,Kleidung,Clothing
+flt_food,Nahrung,Food
+flt_material,Material,Materials
+flt_build,Bauteile,Building parts
+flt_quest,Quest,Quest
+eq_neck,Halskette,Necklace
+eq_ring1,Ring 1,Ring 1
+eq_ring2,Ring 2,Ring 2
+eq_seal_later,Kommt mit der Siegelkette.,Arrives with the seal chain.

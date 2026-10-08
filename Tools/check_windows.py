@@ -20,6 +20,12 @@
 #   Reiter und Behälter-Fenster im Reiter.
 #   Tooltip in Ash-Schrift ≤ 0,3 s; keine ESRPG-Schrift in offenen Fenstern; Sweep steht nach dem Schließen; Kompass zeigt eine
 #   Flagge für einen Actor mit Tag AshFlag 20 m voraus (danach zurückgesetzt); Log ohne neue Fehler aus HUD/UMG/Blueprint.
+# Nacharbeit Inventar Fassung 2 (08.10.): Kopfzeile = Fenster-Ring (7 Reiter, aktiver groß, sonst nichts in der Kopfzeile), Q/E
+#   wandern Inventar → Herstellen → Berufe → Fertigkeiten und zurück, Q aus dem Inventar → Zauberbuch (Seiten-Inhalt je Rahmen);
+#   Filterzeile (Bauteile: nur Bauteil-Fächer voll, Suche ohne Treffer dunkelt alles ab), F sortiert (Kategorie/Name, nichts geht
+#   verloren, belegte Fächer vorn), Entf → Rückfrage (Esc bricht ab, Fenster bleibt offen), Entf + Enter zerstört (Stapel weg aus dem
+#   Behälter, Mitspieler über AC_AshInventory-Server-Befehle), Plätze links 5 / rechts 4 (Halskette/Ringe als Platzhalter),
+#   Spielername rechts, Gewichtszeile unter dem Raster, Silhouette (Umriss) mittig im Fenster.
 # Englisch-Lauf: Texte der offenen Fenster mit der Rohübersetzung (Spalte en von ash_ui_strings.csv) – kein Textblock breiter als
 #   sein Platz ohne Umbruch (SetCurrentCulture("en") allein ändert nichts: die en-Spalte ist nicht als Übersetzung kompiliert).
 import csv
@@ -48,11 +54,11 @@ PROF_CLS = unreal.load_asset("/Game/Ash/Systems/Crafting/AC_AshProfessions").gen
 FATIGUE_CLS = unreal.load_asset("/Game/Ash/Systems/Survival/AC_AshFatigue").generated_class()
 QUEST_CLS = unreal.load_class(None, "/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C")
 MI_MAP = unreal.load_asset("/Game/Ash/UI/Style/MI_AshMapParchment")
-NONE, INVENTAR, TAGEBUCH, KARTE, HERSTELLEN = 0, 1, 3, 4, 5   # E_AshWindow
+NONE, INVENTAR, FERTIGKEITEN, TAGEBUCH, KARTE, HERSTELLEN, BERUFE, ZAUBERBUCH = 0, 1, 2, 3, 4, 5, 11, 12   # E_AshWindow
 ESRPG_FONT = "F_ESRPG__RU_EN__Font"
 MINE = ("WBP_AshHUD", "BFL_AshUI", "WBP_AshActionButton", "WBP_AshWindowFrame", "WBP_AshGroupHeader", "WBP_AshCharacterValues",
         "WBP_AshFigure", "WBP_AshQuestRow", "WBP_AshQuestList", "WBP_AshQuestDetail", "WBP_AshMapPlace", "WBP_AshMapView",
-        "WBP_AshItemValues", "WBP_AshStationBox")
+        "WBP_AshItemValues", "WBP_AshStationBox", "WBP_AshInvFilter", "AC_AshInventory")
 STRINGS = list(csv.DictReader(open("G:/Game/Tools/ash_tables/ash_ui_strings.csv", encoding="utf-8")))
 cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
 SEC = ("Editor", "LevelEditor", "PlayIn")
@@ -111,7 +117,8 @@ def frame(i, var):
     return wid(i).get_editor_property(var)
 
 
-FRAMES = {INVENTAR: "FrameInv", TAGEBUCH: "FrameJournal", KARTE: "FrameMap", HERSTELLEN: "FrameCraft"}
+FRAMES = {INVENTAR: "FrameInv", TAGEBUCH: "FrameJournal", KARTE: "FrameMap", HERSTELLEN: "FrameCraft", FERTIGKEITEN: "FrameSkills",
+          BERUFE: "FrameProf", ZAUBERBUCH: "FrameSpells"}
 
 
 def state(i):
@@ -719,6 +726,175 @@ def s_fire_tab_check():
         err(f"E am Lagerfeuer: Reiter {f.get_editor_property('Tab')}, Inventar in {inv(0).get_parent().get_name()}")
 
 
+# ---------- Nacharbeit Inventar Fassung 2 ----------
+def slots_of(i=0):
+    return list(inv(i).get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots"))
+
+
+def s_layout_v2():
+    """Kopfzeile nur Ring, Ring aktiv Inventar, Plätze, Spielername, Gewichtszeile, Silhouette mittig"""
+    w, f = wid(0), frame(0, "FrameInv")
+    ring = list(f.get_editor_property("RingButtons"))
+    labels = [str(b.get_editor_property("LabelText").get_text()) for b in ring]
+    active = [k for k, b in enumerate(ring) if b.get_editor_property("Selected")]
+    head = {n: vis(f.get_editor_property(n)) for n in ("HeadLeft", "HeadRight", "TitleText")}
+    fig = w.get_editor_property("Figure")
+    esrpg = [fig.get_editor_property(f"Slot{k}").get_child_at(0) is not None for k in range(6)]
+    ph = [(str(fig.get_editor_property(f"SlotBox{k}").get_editor_property("tool_tip_text")), round(fig.get_editor_property(f"SlotBox{k}").get_render_opacity(), 2))
+          for k in (6, 7, 8)]
+    left = fig.get_editor_property("SlotsLeft").get_children_count()
+    right = fig.get_editor_property("SlotsRight").get_children_count()
+    sil = fig.get_editor_property("Silhouette").get_editor_property("brush").resource_object
+    vals = w.get_editor_property("Values")
+    name = str(vals.get_editor_property("PlayerName").get_text())
+    want_name = pc(0).get_editor_property("player_state").get_player_name()
+    weight = str(w.get_editor_property("WeightLine").get_text())
+    want_weight = str(inv(0).get_editor_property("WeightText").get_text())
+    pos, size = bfl.call_method("ScreenRect", (fig.get_editor_property("Silhouette"), worlds()[0]))
+    view = unreal.WidgetLayoutLibrary.get_viewport_size(worlds()[0])
+    dx = round(pos.x + size.x / 2 - view.x / 2)
+    note("Inventar Fassung 2", {"Ring": labels, "aktiv": active, "Kopfzeile": head, "ESRPG-Plätze": sum(esrpg), "Platzhalter": ph,
+                                "links/rechts": (left, right), "Silhouette": sil.get_name() if sil else None, "Name": name,
+                                "Gewicht": weight, "Mitte dx": dx})
+    if len(ring) != 7 or active != [0] or any(v != "COLLAPSED" for v in head.values()):
+        err(f"Ring/Kopfzeile: {labels}, aktiv {active}, {head}")
+    if sum(esrpg) != 6 or (left, right) != (5, 4) or any(o > 0.6 or not t for t, o in ph):
+        err(f"Plätze: ESRPG {esrpg}, links/rechts {(left, right)}, Platzhalter {ph}")
+    if not sil or sil.get_name() != "T_AshUI_Silhouette" or abs(dx) > 24:
+        err(f"Silhouette {sil and sil.get_name()} nicht mittig (dx {dx})")
+    if name != want_name or weight != want_weight or not weight:
+        err(f"Name {name!r} (soll {want_name!r}) / Gewicht {weight!r} (soll {want_weight!r})")
+
+
+def s_filter_set():
+    wid(0).get_editor_property("InvFilter").call_method("Pick", (6,))
+
+
+def s_filter_check():
+    rows = [(item_row(s_.get_editor_property("ItemData").export_text()), round(s_.get_render_opacity(), 2)) for s_ in slots_of()]
+    full = sorted({r for r, o in rows if o > 0.9})
+    bad = [(r, o) for r, o in rows if (r.startswith("Ash_Build_") and o < 0.9) or (not r.startswith("Ash_Build_") and o > 0.3)]
+    note("Filter Bauteile (volle Fächer)", full)
+    if bad or not full:
+        err(f"Filter Bauteile dunkelt falsch ab: {bad[:6]}")
+    flt = wid(0).get_editor_property("InvFilter")
+    flt.call_method("Pick", (0,))
+    flt.get_editor_property("SearchText").set_text(unreal.Text("zzqx"))
+
+
+def s_search_check():
+    ops = [round(s_.get_render_opacity(), 2) for s_ in slots_of()]
+    note("Suche „zzqx“ (Deckkraft)", sorted(set(ops)))
+    if any(o > 0.3 for o in ops):
+        err(f"Suche ohne Treffer dunkelt nicht alle Fächer ab ({sorted(set(ops))})")
+    wid(0).get_editor_property("InvFilter").get_editor_property("SearchText").set_text(unreal.Text(""))
+    st["sort_before"] = sorted(x for x in box_slots() if x[0])
+
+
+def s_sort_check():
+    box = box_slots()
+    items = sorted(x for x in box if x[0])
+    used = [k for k, x in enumerate(box) if x[0]]
+    keys = [wid(0).call_method("SortKey", (s_,)) for s_ in slots_of()]
+    order = all(keys[k] <= keys[k + 1] for k in range(len(keys) - 1))
+    note("Sortieren (F)", {"belegt": [x for x in box if x[0]], "vorn": used == list(range(len(used))), "Schlüssel steigend": order})
+    if items != st["sort_before"] or used != list(range(len(used))) or not order:
+        err(f"Sortieren: vorher {st['sort_before']}, nachher {box[:10]}, steigend {order}")
+
+
+def s_destroy_mark():
+    box = box_slots()
+    k = next(k for k, x in enumerate(box) if x[0] == "Ash_Build_Foundation")
+    wid(0).set_editor_property("Marked", slots_of()[k])
+    st["destroy"] = k
+    press("Delete", need_focus=True)()
+
+
+def s_confirm_check(open_):
+    def f():
+        w = wid(0)
+        v = vis(w.get_editor_property("ConfirmBox"))
+        text = str(w.get_editor_property("ConfirmText").get_text())
+        note("Zerstören-Rückfrage" + (" nach Esc" if not open_ else ""), {"Sichtbarkeit": v, "Text": text, "Fenster": state(0)["open"],
+                                                                          "Platz": box_slots()[st["destroy"]]})
+        if open_ and (v == "COLLAPSED" or "zerstören" not in text.lower()):
+            err(f"Entf zeigt keine Rückfrage ({v}, {text!r})")
+        if not open_ and (v != "COLLAPSED" or state(0)["open"] != INVENTAR or box_slots()[st["destroy"]][0] != "Ash_Build_Foundation"):
+            err(f"Esc in der Rückfrage: {v}, Fenster {state(0)['open']}, Platz {box_slots()[st['destroy']]}")
+    return f
+
+
+def s_destroy_check():
+    after = box_slots()[st["destroy"]]
+    note("Zerstören (Entf, Enter): Platz danach", after)
+    if after[0]:
+        err(f"Entf + Enter hat den Stapel nicht entfernt ({after})")
+
+
+def s_ring(label, want, check=None):
+    def f():
+        s_ = state(0)
+        f_ = frame(0, FRAMES[want]) if want in FRAMES else None
+        ring = list(f_.get_editor_property("RingButtons")) if f_ else []
+        active = [k for k, b in enumerate(ring) if b.get_editor_property("Selected")]
+        extra = check() if check else {}
+        note(label, {"open": s_["open"], "frames": s_["frames"], "aktiv": active, **extra})
+        if s_["open"] != want or s_["frames"] != [want]:
+            err(f"{label}: {s_} (soll {want})")
+        if extra.get("fehler"):
+            err(f"{label}: {extra['fehler']}")
+    return f
+
+
+def skills_rows(var):
+    def f():
+        sk = wid(0).get_editor_property(var)
+        if sk is None:
+            return {"fehler": f"{var} fehlt"}
+        shown = [k for k in range(6) if vis(sk.get_editor_property(f"RowBtn{k}")) != "COLLAPSED"]
+        frame_var = "FrameProf" if var == "ProfWidget" else "FrameSkills"
+        inside = descendant(sk, frame(0, frame_var))
+        want = [3, 4, 5] if var == "ProfWidget" else [0, 1, 2]
+        return {"Zeilen": shown, "im Rahmen": inside, **({"fehler": f"Zeilen {shown} (soll {want}), im Rahmen {inside}"} if shown != want or not inside else {})}
+    return f
+
+
+def spells_inside():
+    sp = wid(0).get_editor_property("SpellList")
+    inside = sp is not None and descendant(sp, frame(0, "FrameSpells"))
+    return {"Zauberliste im Rahmen": inside, **({} if inside else {"fehler": "WBP_AshSpellList nicht im Zauberbuch-Rahmen"})}
+
+
+def s_client_destroy():
+    """Mitspieler: Gegenstand auf dem Server geben, dann in der Mitspieler-Welt zerstören (Server-Befehle von AC_AshInventory)"""
+    host_pc = pc(0)
+    other = next(p_ for p_ in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.PlayerController) if p_ != host_pc)
+    water = [c for c in other.get_controlled_pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater"][0]
+    water.call_method("DebugGiveItem", ("Component_Stone", 3))
+    st["client_pc"] = other
+
+
+def s_client_destroy_go():
+    box = box_slots(1)
+    k = next((k for k, x in enumerate(box) if x[0] == "Component_Stone"), None)
+    st["client_slot"] = k
+    if k is None:
+        err(f"Mitspieler hat den Stein nicht bekommen ({box[:6]})")
+        return
+    wid(1).call_method("AshTestDestroy", (k,))
+
+
+def s_client_destroy_check():
+    k = st.get("client_slot")
+    if k is None:
+        return
+    server = st["client_pc"].call_method("GetInventoryContainer_BPI")
+    on_server = item_row(server.call_method("GetItem", (k,)).export_text())
+    note("Mitspieler zerstört (Server-Behälter Platz)", {"Platz": k, "Server": on_server, "Mitspieler": box_slots(1)[k]})
+    if on_server:
+        err(f"Zerstören des Mitspielers kommt nicht am Server an (Platz {k}: {on_server}) – „Run on Server“ an AC_AshInventory fehlt?")
+
+
 # ---------- Englisch-Lauf ----------
 EN = {r["de"]: r["en"] for r in STRINGS if r["de"] != r["en"]}
 
@@ -780,6 +956,7 @@ MAIN = [
     (14.3, s_tooltip_and_tint),
     (14.35, s_footer_free),
     (14.4, compare_ui("Start")),
+    (14.45, s_layout_v2),
     (14.5, s_esrpg_move),
     (15.1, compare_ui("SetItem")),
     (15.2, s_drag),
@@ -788,65 +965,92 @@ MAIN = [
     (16.4, s_drop),
     (17.4, s_drop_check),
     (17.5, compare_ui("Fallenlassen")),
-    (17.6, emote_mark),
-    (17.7, press("E", need_focus=True)),
-    (18.2, tab_is("FrameInv", 1, "Inventar nach E (Zauberbuch)")),
-    (18.3, press("Q", need_focus=True)),
-    (18.8, tab_is("FrameInv", 0, "Inventar nach Q (Rucksack)")),
-    (18.9, emote_check("Q/E im Inventar")),
-    (19.0, press("J", need_focus=True)),
-    (20.4, s_journal),
-    (20.5, press("F", need_focus=True)),
-    (21.6, s_track_check),
-    (21.7, press("M", need_focus=True)),
-    (23.0, s_map),
-    (23.4, s_zoom),
-    (23.6, s_map_legend),
-    (23.7, s_zoom_check),
-    (23.8, press("Escape", need_focus=True)),
-    (24.8, expect("nach Esc (Karte)", open=NONE, frames=[], blur="COLLAPSED")),
-    (24.9, s_sweep_mark),
-    (25.8, s_sweep_check),
-    (25.9, open_window("Inventar")),
-    (27.0, press("I", need_focus=True)),
-    (28.0, expect("nach I (eigenes Fenster)", open=NONE, frames=[])),
-    (28.1, open_window("Tagebuch")),
-    (29.3, press("Tab", need_focus=True)),
-    (30.3, expect("nach Tab (Tagebuch)", open=NONE, frames=[])),
-    (30.4, open_window("Inventar")),
-    (31.6, s_craft_open),
-    (32.6, s_craft_check),
-    (32.7, s_no_missing),
-    (32.8, press("F", need_focus=True)),
-    (33.8, s_pin_check),
-    (33.9, press("F", need_focus=True)),
-    (34.9, s_unpin_check),
+    (17.55, s_filter_set),
+    (17.9, s_filter_check),
+    (18.3, s_search_check),
+    (18.35, press("F", need_focus=True)),
+    (19.4, s_sort_check),
+    (19.45, s_destroy_mark),
+    (19.9, s_confirm_check(True)),
+    (19.95, press("Escape", need_focus=True)),
+    (20.4, s_confirm_check(False)),
+    (20.45, press("Delete", need_focus=True)),
+    (20.8, press("Enter", need_focus=True)),
+    (21.8, s_destroy_check),
+    (21.9, emote_mark),
+    (22.0, press("E", need_focus=True)),
+    (22.9, s_ring("Ring E: Herstellen", HERSTELLEN)),
+    (23.0, press("E", need_focus=True)),
+    (23.9, s_ring("Ring E: Berufe", BERUFE, skills_rows("ProfWidget"))),
+    (24.0, press("E", need_focus=True)),
+    (25.0, s_ring("Ring E: Fertigkeiten", FERTIGKEITEN, skills_rows("SkillsWidget"))),
+    (25.1, press("Q", need_focus=True)),
+    (26.0, s_ring("Ring Q: Berufe", BERUFE)),
+    (26.1, press("Q", need_focus=True)),
+    (27.0, s_ring("Ring Q: Herstellen", HERSTELLEN)),
+    (27.1, press("Q", need_focus=True)),
+    (28.0, s_ring("Ring Q: Inventar", INVENTAR)),
+    (28.1, press("Q", need_focus=True)),
+    (29.0, s_ring("Ring Q: Zauberbuch", ZAUBERBUCH, spells_inside)),
+    (29.1, press("E", need_focus=True)),
+    (30.0, s_ring("Ring E: Inventar", INVENTAR)),
+    (30.1, emote_check("Q/E im Ring")),
+    (30.2, press("J", need_focus=True)),
+    (31.6, s_journal),
+    (31.7, press("F", need_focus=True)),
+    (32.8, s_track_check),
+    (32.9, press("M", need_focus=True)),
+    (34.2, s_map),
+    (34.6, s_zoom),
+    (34.8, s_map_legend),
+    (34.9, s_zoom_check),
     (35.0, press("Escape", need_focus=True)),
-    (36.0, expect("nach Esc (Herstellen)", open=NONE, frames=[])),
-    (36.2, s_station_open),
-    (37.8, s_station_check),
-    (37.9, emote_mark),
-    (38.0, press("E", need_focus=True)),
-    (38.6, s_station_tab_check),
-    (38.7, press("Q", need_focus=True)),
-    (39.2, tab_is("FrameCraft", 0, "Werkbank nach Q")),
-    (39.3, emote_check("Q/E an der Werkbank")),
-    (39.4, press("Escape", need_focus=True)),
-    (40.4, expect("nach Esc (Werkbank)", open=NONE, frames=[])),
-    (40.45, s_unpause),
-    (40.5, s_loot_open),
-    (41.5, s_loot_check),
-    (42.6, s_fire_open),
-    (44.2, s_fire_check),
-    (44.3, press("E", need_focus=True)),
-    (44.9, s_fire_tab_check),
-    (45.0, press("Escape", need_focus=True)),
-    (46.0, expect("nach Esc (Lagerfeuer)", open=NONE, frames=[])),
-    (46.2, open_window("Inventar", 1), MATE),
-    (47.6, s_client_values, MATE),
-    (47.8, s_flag),
-    (54.0, s_flag_check),
-    (54.2, None),
+    (36.0, expect("nach Esc (Karte)", open=NONE, frames=[], blur="COLLAPSED")),
+    (36.1, s_sweep_mark),
+    (37.0, s_sweep_check),
+    (37.1, open_window("Inventar")),
+    (38.2, press("I", need_focus=True)),
+    (39.2, expect("nach I (eigenes Fenster)", open=NONE, frames=[])),
+    (39.3, open_window("Tagebuch")),
+    (40.5, press("Tab", need_focus=True)),
+    (41.5, expect("nach Tab (Tagebuch)", open=NONE, frames=[])),
+    (41.6, open_window("Inventar")),
+    (42.8, s_craft_open),
+    (43.8, s_craft_check),
+    (43.9, s_no_missing),
+    (44.0, press("F", need_focus=True)),
+    (45.0, s_pin_check),
+    (45.1, press("F", need_focus=True)),
+    (46.1, s_unpin_check),
+    (46.2, press("Escape", need_focus=True)),
+    (47.2, expect("nach Esc (Herstellen)", open=NONE, frames=[])),
+    (47.4, s_station_open),
+    (49.0, s_station_check),
+    (49.1, emote_mark),
+    (49.2, press("E", need_focus=True)),
+    (49.8, s_station_tab_check),
+    (49.9, press("Q", need_focus=True)),
+    (50.4, tab_is("FrameCraft", 0, "Werkbank nach Q")),
+    (50.5, emote_check("Q/E an der Werkbank")),
+    (50.6, press("Escape", need_focus=True)),
+    (51.6, expect("nach Esc (Werkbank)", open=NONE, frames=[])),
+    (51.65, s_unpause),
+    (51.7, s_loot_open),
+    (52.7, s_loot_check),
+    (53.8, s_fire_open),
+    (55.4, s_fire_check),
+    (55.5, press("E", need_focus=True)),
+    (56.1, s_fire_tab_check),
+    (56.2, press("Escape", need_focus=True)),
+    (57.2, expect("nach Esc (Lagerfeuer)", open=NONE, frames=[])),
+    (57.4, open_window("Inventar", 1), MATE),
+    (58.8, s_client_values, MATE),
+    (58.85, s_client_destroy, MATE),
+    (59.0, s_flag),
+    (59.6, s_client_destroy_go, MATE),
+    (60.75, s_client_destroy_check, MATE),
+    (65.2, s_flag_check),
+    (65.4, None),
 ]
 EN_STEPS = [
     (10.0, lambda: (unreal.InternationalizationLibrary.set_current_culture("en", False), wid(0).call_method("AshTestEnableMap"))),
