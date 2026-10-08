@@ -349,3 +349,20 @@ eq_ring2,Ring 2,Ring 2
 eq_seal_later,Kommt mit der Siegelkette.,Arrives with the seal chain.
 key_cancel,Abbrechen,Cancel
 inv_destroy_hotbar,Erst aus der Schnellleiste nehmen.,Take it out of the hotbar first.
+craft_bag,Dein Rucksack,Your backpack
+craft_marked,Zutaten grün markiert,Ingredients marked green
+craft_ingredients,Zutaten,Ingredients
+craft_amount,Menge,Amount
+craft_time,Dauer,Time
+craft_running,{0} · {1} läuft,{0} · {1} running
+craft_fuel_n,Brennstoff: {0} {1},Fuel: {0} {1}
+craft_fuel_none,Kein Brennstoff,No fuel
+craft_burning,brennt,burning
+craft_out,aus,out
+flt_survival,Überleben,Survival
+flt_stations,Stationen,Stations
+rep_pick,Beschädigten Gegenstand im Werkbank-Fach anklicken.,Click a damaged item in the workbench slots.
+rep_cost,{0} reparieren: {1},Repair {0}: {1}
+rep_missing,{0} reparieren: {1} – fehlt: {2},Repair {0}: {1} – missing: {2}
+rep_whole,{0} ist nicht beschädigt.,{0} is not damaged.
+rep_cannot,{0} lässt sich hier nicht reparieren.,{0} cannot be repaired here.

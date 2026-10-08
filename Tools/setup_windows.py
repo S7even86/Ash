@@ -14,6 +14,8 @@
 # Nacharbeit Inventar Fassung 2 (08.10.): Fenster-Ring (Rahmen-Seiten Fertigkeiten/Berufe/Zauberbuch), Filterzeile (WBP_AshInvFilter),
 # Zerstören (AC_AshInventory an der Spielfigur, Server-Befehle über einen Platz-Zähler), Sortieren, neue Symbole + Silhouette-Umriss
 # (Tools/render_ui_brushes.py --nacharbeit), Taste Entf; die Glieder Berufe/Zauberbuch von E_AshWindow legt add_windows.mjs enum an.
+# Nacharbeit Herstellen Fassung 2 (08.10.): WBP_AshRecipePanel (Rezept rechts), Stationskasten mit Fach-Platz, Filterzeile auch über
+# den Rezepten (WBP_AshInvFilter.SetCraftMode/MatchesCat), HUD-Variablen und -Funktionen dazu (Logik: add_windows.mjs craft2).
 import csv
 import io
 import os
@@ -171,7 +173,7 @@ if mel.get_material_instance_texture_parameter_value(mi, "MapRT") != rt:
 # ---------- 3) neue Fenster-Widgets ----------
 WIDGETS = ["WBP_AshActionButton", "WBP_AshWindowFrame", "WBP_AshGroupHeader", "WBP_AshCharacterValues", "WBP_AshFigure",
            "WBP_AshQuestRow", "WBP_AshQuestList", "WBP_AshQuestDetail", "WBP_AshMapPlace", "WBP_AshMapView", "WBP_AshItemValues",
-           "WBP_AshStationBox", "WBP_AshInvFilter", "WBP_AshConfirm"]
+           "WBP_AshStationBox", "WBP_AshInvFilter", "WBP_AshConfirm", "WBP_AshRecipePanel"]
 bps = {n: widget_bp(n) for n in WIDGETS}
 SPEC = {   # [Variablen], [(Funktion, rein?, Eingänge, Ausgänge)]
     "WBP_AshActionButton": ([("Action", NAME), ("Flat", BOOL), ("Selected", BOOL)],
@@ -195,7 +197,8 @@ SPEC = {   # [Variablen], [(Funktion, rein?, Eingänge, Ausgänge)]
     "WBP_AshConfirm": ([], [("SetMessage", False, [("Message", TEXT)], []), ("Answer", False, [("Yes", BOOL)], []),
                             ("ForwardKey", False, [("Key", struct("/Script/InputCore.Key"))], [])]),
     "WBP_AshInvFilter": ([("Filter", INT)],
-                         [("Pick", False, [("Index", INT)], []), ("Matches", False, [("Item", ITEM_DATA)], [("Ok", BOOL)])]
+                         [("Pick", False, [("Index", INT)], []), ("Matches", False, [("Item", ITEM_DATA)], [("Ok", BOOL)]),
+                          ("SetCraftMode", False, [], []), ("MatchesCat", False, [("Cat", INT), ("Name", STRING)], [("Ok", BOOL)])]
                          + [(f"Pick{i}", False, [], []) for i in range(8)]),
     "WBP_AshQuestRow": ([("NoteID", NAME)],
                         [("Setup", False, [("ID", NAME), ("Title", TEXT), ("Place", TEXT), ("Steps", INT), ("Done", INT), ("Finished", BOOL)], []),
@@ -216,8 +219,12 @@ SPEC = {   # [Variablen], [(Funktion, rein?, Eingänge, Ausgänge)]
                         ("Project", False, [("World", struct("/Script/CoreUObject.Vector"))], [("Pos", VEC2), ("Inside", BOOL)]),
                         ("PlaceMark", False, [("Mark", MINE("WBP_AshMapPlace")), ("World", struct("/Script/CoreUObject.Vector")), ("Show", BOOL)], [])]),
     "WBP_AshItemValues": ([("ProfMID", MID)], [("ShowRecipe", False, [("Recipe", STR_BLUEPRINT)], [])]),
-    "WBP_AshStationBox": ([("FuelMID", MID)], [("Refresh", False, [], []), ("ShowWorker", False, [("Station", obj("/Script/Engine.Actor"))], []),
-                                              ("ShowFuel", False, [("Station", obj("/Script/Engine.Actor"))], [])]),
+    "WBP_AshStationBox": ([("FuelMID", MID), ("StationTitle", TEXT)],
+                          [("Refresh", False, [], []), ("ShowWorker", False, [("Station", obj("/Script/Engine.Actor"))], []),
+                           ("ShowFuel", False, [("Station", obj("/Script/Engine.Actor"))], []),
+                           ("SetTitles", False, [("Title", TEXT), ("Right", TEXT)], []), ("SetFuelText", False, [("Label", TEXT)], [])]),
+    # Herstellen Fassung 2: Rezept rechts (Bild, Name, Art · Qualität, Beschreibung, Zutaten-Zeilen, Menge/Dauer, Knöpfe, Warteschlange, Werte)
+    "WBP_AshRecipePanel": ([], [("SetRow", False, [("Index", INT), ("Icon", TEX), ("Name", TEXT), ("Value", TEXT), ("Ok", BOOL), ("Show", BOOL)], [])]),
 }
 for n, (vars_, funcs) in SPEC.items():
     ensure_vars(bps[n], f"{WIN}/{n}", vars_)
@@ -247,6 +254,10 @@ ensure_vars(hud, HUD_WBP, [
     ("ProfWidget", W("UserWidget")), ("InvFilter", MINE("WBP_AshInvFilter")), ("WeightLine", W("TextBlock")), ("WeightMID", MID),
     ("CoinLine", W("TextBlock")), ("ConfirmBox", W("Widget")), ("ConfirmText", W("TextBlock")), ("ConfirmSlot", ITEM_SLOT),
     ("SortKeys", array(FLOAT)), ("SortAmounts", array(INT)), ("AshPage", WINDOW_E), ("RingTest", INT), ("TestSlot", INT), ("PickedSlot", ITEM_SLOT),
+    # Herstellen Fassung 2 (08.10.)
+    ("CraftFilter", MINE("WBP_AshInvFilter")), ("RecipePanel", MINE("WBP_AshRecipePanel")), ("BagBox", MINE("WBP_AshStationBox")),
+    ("CraftInvHolder", W("SizeBox")), ("CraftCount", INT), ("LastRecipe", NAME), ("ReqIDs", array(NAME)), ("StationSlots", array(ITEM_SLOT)),
+    ("RepairButton", MINE("WBP_AshActionButton")), ("AtBench", BOOL),
 ])
 ensure_functions(hud, HUD_WBP, [
     ("EnsureFrames", False, [], []),
@@ -294,6 +305,19 @@ ensure_functions(hud, HUD_WBP, [
     ("AshTestDestroy", False, [("Slot", INT)], []),
     ("ConfirmKey", False, [("Key", struct("/Script/InputCore.Key"))], []),
     ("AshTestDestroyNow", False, [], []),
+    # Herstellen Fassung 2 (08.10.)
+    ("PlaceWeight", False, [("Holder", W("VerticalBox"))], []),
+    ("RefreshWeight", False, [], []),
+    ("FitCraftInventory", False, [("Rows", INT)], []),
+    ("FitStation", False, [("Container", W("UserWidget"))], []),
+    ("HideFirstRow", False, [("Root", W("Widget"))], []),
+    ("SizeRoot", False, [("Root", W("Widget")), ("Width", FLOAT)], []),
+    ("StyleSlotList", False, [("Slots", array(ITEM_SLOT)), ("Green", BOOL)], []),
+    ("CollectStationSlots", False, [], []),
+    ("RepairInfo", False, [], [("Info", TEXT), ("Ok", BOOL)]),
+    ("RepairPicked", False, [], []),
+    ("StationFuel", False, [], [("Label", TEXT)]),
+    ("RecipeCategory", False, [("Recipe", STR_BLUEPRINT)], [("Cat", INT)]),
 ])
 # Tastentabelle: gleiche Liste wie Tools/setup_hud_shell.py KEY_ACTIONS (8 Enter, 9 R, 10 F, 12 Entf: Fenster-Tasten aus den Fußzeilen;
 # 11 C „Werte“ entfällt seit der Inventar-Fassung 2)
@@ -330,7 +354,10 @@ if not bel.find_graph(hud, "OnPreviewMouseButtonDown"):
 BFL = f"{CORE}/BFL_AshUI"
 ensure_functions(unreal.load_asset(BFL), BFL, [("StyleSlot", False, [("Slot", ITEM_SLOT)], []),
                                                ("BuildTint", False, [("ItemRow", NAME)], [("Kind", INT)]),
-                                               ("ItemCategory", True, [("Item", ITEM_DATA)], [("Category", INT)])])
+                                               ("ItemCategory", True, [("Item", ITEM_DATA)], [("Category", INT)]),
+                                               # Herstellen Fassung 2: SizeBox-Größe freigeben (Knoten in add_windows.mjs mit declaring_class)
+                                               ("ClearWidth", False, [("Box", W("SizeBox"))], []),
+                                               ("ClearHeight", False, [("Box", W("SizeBox"))], [])])
 
 # ---------- 5b) reine Funktionen (ohne Ablauf, in Ausdrücken aufrufbar) ----------
 for path, fn in ((f"{WIN}/WBP_AshQuestList", "GroupOf"), (BFL, "BuildTint"), (HUD_WBP, "ClockOf"), (BFL, "ItemCategory")):

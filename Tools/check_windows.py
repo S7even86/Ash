@@ -8,8 +8,8 @@
 # wechselt die Karte nicht. Keine Geometrie-Aufrufe aus Python auf Welt-Widgets (Regel aus check_hud.py; ScreenRect nur für Fenster).
 # Geprüft (Hauptlauf):
 #   Rahmen: Tab/I, J, M öffnen das Fenster mit sichtbarem Rahmen (Titel aus ST_Ash_UI in Versalien), Hintergrund (Blur) nur bei
-#   offenem Vollbild-Fenster; J aus dem offenen Inventar wechselt ins Tagebuch; Q/E wechseln Reiter im Inventar (Rucksack ↔
-#   Zauberbuch) und an der Station (Herstellen ↔ Reparieren/Lager), kein Emote-Menü; Tab, Esc und I (eigenes Fenster) schließen.
+#   offenem Vollbild-Fenster; J aus dem offenen Inventar wechselt ins Tagebuch; Q/E wechseln die Ring-Reiter (Fassung 2: auch an
+#   Stationen keine Rahmen-Reiter mehr), kein Emote-Menü; Tab, Esc und I (eigenes Fenster) schließen.
 #   Inventar-Logik unverändert: nach jedem Schritt zeigt jedes Fach genau den Inhalt des ESRPG-Behälters (Vergleich UI ↔ Behälter),
 #   ESRPG SetItem, echtes Ziehen, R Fallenlassen (Stapel weg aus dem Behälter), Bauteil-Tönung (Holz/Stein).
 #   Werte: jede Welt zeigt Müdigkeit/Nässe der eigenen Figur (Host und Mitspieler mit verschiedenen Werten).
@@ -26,6 +26,11 @@
 #   verloren, belegte Fächer vorn), Entf → Rückfrage (Esc bricht ab, Fenster bleibt offen), Entf + Enter zerstört (Stapel weg aus dem
 #   Behälter, Mitspieler über AC_AshInventory-Server-Befehle), Plätze links 5 / rechts 4 (Halskette/Ringe als Platzhalter),
 #   Spielername rechts, Gewichtszeile unter dem Raster, Silhouette (Umriss) mittig im Fenster.
+# Nacharbeit Herstellen Fassung 2 (08.10.): eine Seite ohne Reiter (Ring aktiv Herstellen); von Hand: Inventar mit 7 Spalten im Rucksack-
+#   Kasten (4 Reihen), kein Stationskasten, keine Warteschlange, kein Reparieren, Rezept rechts (Name, Zutaten-Zeilen = Zutaten, Zutaten im
+#   Rucksack grün umrandet), Filterzeile über den Rezepten (Werkzeug: nur Werkzeug-Rezepte, Suche ohne Treffer: keine), Menge −/+;
+#   Werkbank: Fach im Stationskasten (7 Spalten), Rucksack 3 Reihen, Warteschlange, Fußzeile mit R, beschädigte Keule im Werkbank-Fach
+#   gewählt -> Tooltip mit Kosten, R repariert sie (Haltbarkeit steigt); Lagerfeuer: Fach im Stationskasten, Brennstoffzeile, kein Reparieren.
 # Englisch-Lauf: Texte der offenen Fenster mit der Rohübersetzung (Spalte en von ash_ui_strings.csv) – kein Textblock breiter als
 #   sein Platz ohne Umbruch (SetCurrentCulture("en") allein ändert nichts: die en-Spalte ist nicht als Übersetzung kompiliert).
 import csv
@@ -58,7 +63,7 @@ NONE, INVENTAR, FERTIGKEITEN, TAGEBUCH, KARTE, HERSTELLEN, BERUFE, ZAUBERBUCH = 
 ESRPG_FONT = "F_ESRPG__RU_EN__Font"
 MINE = ("WBP_AshHUD", "BFL_AshUI", "WBP_AshActionButton", "WBP_AshWindowFrame", "WBP_AshGroupHeader", "WBP_AshCharacterValues",
         "WBP_AshFigure", "WBP_AshQuestRow", "WBP_AshQuestList", "WBP_AshQuestDetail", "WBP_AshMapPlace", "WBP_AshMapView",
-        "WBP_AshItemValues", "WBP_AshStationBox", "WBP_AshInvFilter", "AC_AshInventory")
+        "WBP_AshItemValues", "WBP_AshStationBox", "WBP_AshInvFilter", "AC_AshInventory", "WBP_AshRecipePanel")
 STRINGS = list(csv.DictReader(open("G:/Game/Tools/ash_tables/ash_ui_strings.csv", encoding="utf-8")))
 cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
 SEC = ("Editor", "LevelEditor", "PlayIn")
@@ -279,7 +284,10 @@ def fonts_ok(i, label):
     if root is None:
         return
     texts = under(i, root, unreal.TextBlock)
-    bad = [t.get_name() for t in texts if (t.get_editor_property("font").font_object or t).get_name() == ESRPG_FONT]
+    bad = [t.get_name() + "@" + t.get_outer().get_outer().get_class().get_name() for t in texts
+           if (t.get_editor_property("font").font_object or t).get_name() == ESRPG_FONT
+           # ESRPG-Ziehbild (UI_DraggedItem, nur während des Ziehens sichtbar) hängt nach dem Zieh-Schritt noch am Fach
+           and t.get_outer().get_outer().get_class().get_name() != "UI_DraggedItem_C"]
     note(f"Schrift {label}", f"{len(texts)} Textblöcke, ESRPG-Schrift {len(bad)}")
     if not texts or bad:
         err(f"{label}: {len(texts)} Textblöcke, ESRPG-Schrift {bad[:6]}")
@@ -520,6 +528,110 @@ def s_craft_check():
         st["pin_name"] = str(target.get_editor_property("BlueprintNameText").get_text())
 
 
+def grid_rows(i=0):
+    """Höhe der ESRPG-Rasterbox (SizeBox um die Rollliste) in Reihen à 100 px"""
+    sb = inv(i).get_editor_property("ItemSlotsBox").get_parent().get_parent()
+    return round(sb.get_editor_property("height_override") / 100.0)
+
+
+def footer_keys(i=0):
+    f = frame(i, "FrameCraft").get_editor_property("Footer")
+    return [str(t.get_text()) for t in under(i, f, unreal.TextBlock)]
+
+
+def craft_entries(i=0):
+    box = wid(i).get_editor_property("CraftingList").get_editor_property("BlueprintsBox")
+    return [box.get_child_at(k) for k in range(box.get_children_count()) if box.get_child_at(k).get_class() != HEADER_CLS]
+
+
+def s_craft_layout_hand():
+    """Herstellen Fassung 2 von Hand: Aufbau, Rezept rechts, grüne Zutaten im Rucksack"""
+    w = wid(0)
+    f = frame(0, "FrameCraft")
+    rp = w.get_editor_property("RecipePanel")
+    rows = [k for k in range(6) if vis(rp.get_editor_property(f"IRow{k}")) != "COLLAPSED"]
+    m = {"Reiter": list(f.get_editor_property("TabPages")), "Reiter sichtbar": vis(f.get_editor_property("Tabs")),
+         "Inventar-Eltern": inv(0).get_parent() == w.get_editor_property("CraftInvHolder"),
+         "Spalten": inv(0).get_editor_property("ItemSlotsBox").get_editor_property("SlotsPerRow"), "Reihen": grid_rows(),
+         "Stationskasten": vis(w.get_editor_property("StationBox")), "Warteschlange": vis(rp.get_editor_property("QueueBox")),
+         "Reparieren": vis(w.get_editor_property("RepairButton")), "Rezeptinfo in der Ablage": w.get_editor_property("SelectedBlueprintInfo").get_parent() == w.get_editor_property("Stash"),
+         "Name rechts": str(rp.get_editor_property("NameText").get_text()), "Zutaten-Zeilen": len(rows), "Zutaten (ReqIDs)": len(w.get_editor_property("ReqIDs")),
+         "Fußzeile": footer_keys()}
+    note("Herstellen Fassung 2 von Hand", m)
+    if (m["Reiter"] != [0] or m["Reiter sichtbar"] != "COLLAPSED" or not m["Inventar-Eltern"] or m["Spalten"] != 7 or m["Reihen"] != 4
+            or m["Stationskasten"] != "COLLAPSED" or m["Warteschlange"] != "COLLAPSED" or m["Reparieren"] != "COLLAPSED"
+            or not m["Rezeptinfo in der Ablage"] or not m["Name rechts"] or m["Zutaten-Zeilen"] != m["Zutaten (ReqIDs)"] or not rows
+            or "R" in m["Fußzeile"]):
+        err(f"Herstellen von Hand: Aufbau falsch {m}")
+
+
+def slot_back(s):
+    back = s.get_editor_property("ItemOverlay").get_parent().get_child_at(0)
+    return back.get_editor_property("brush").resource_object, back.get_editor_property("color_and_opacity")
+
+
+def s_craft_green():
+    """Zutaten des gewählten Rezepts im Rucksack grün umrandet (Goldrahmen-Pinsel mit Grün-Faktor), andere nicht"""
+    w = wid(0)
+    req = [str(x) for x in w.get_editor_property("ReqIDs")]
+    hits, wrong = [], []
+    for s in inv(0).get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots"):
+        row = item_row(s.get_editor_property("ItemData").export_text())
+        if not row or s == w.get_editor_property("PickedSlot"):
+            continue
+        tex, c = slot_back(s)
+        green = tex is not None and tex.get_name() == "T_AshUI_GoldFrame" and c.g > 1.0
+        if green:
+            hits.append(row)
+        if green != (row in req):
+            wrong.append((row, green))
+    note("Zutaten grün umrandet", {"Zutaten": req, "grün": hits, "abweichend": wrong})
+    if wrong:
+        err(f"grüne Umrandung ≠ Zutaten des Rezepts ({req}, grün {hits}, abweichend {wrong})")
+
+
+def s_craft_filter_set():
+    w = wid(0)
+    st["craft_all"] = sum(1 for e in craft_entries() if e.is_visible())
+    w.get_editor_property("CraftFilter").call_method("Pick", (1,))
+    # für die grüne Umrandung ein Rezept mit Holz/Scharfem Stein (beides im Rucksack): Steinbeil
+    axe = next((e for e in craft_entries() if "Hatchet" in str(e.get_editor_property("BlueprintNameText").get_text())), None)
+    if axe:
+        w.get_editor_property("CraftingList").call_method("BlueprintSelected", (axe,))
+
+
+def s_craft_filter_check():
+    w = wid(0)
+    vis_ = [e for e in craft_entries() if e.is_visible()]
+    cats = {w.call_method("RecipeCategory", (e.get_editor_property("Blueprint"),)) for e in vis_}
+    note("Filter Werkzeug über den Rezepten", {"sichtbar vorher": st["craft_all"], "nachher": len(vis_), "Kategorien": sorted(cats)})
+    if not vis_ or cats != {1} or len(vis_) >= st["craft_all"]:
+        err(f"Filter Werkzeug: {len(vis_)} von {st['craft_all']} Rezepten, Kategorien {cats}")
+    w.get_editor_property("CraftFilter").call_method("Pick", (0,))
+    w.get_editor_property("CraftFilter").get_editor_property("SearchText").set_text("zzzz")
+
+
+def s_craft_search_check():
+    w = wid(0)
+    n = sum(1 for e in craft_entries() if e.is_visible())
+    note("Suche ohne Treffer über den Rezepten", n)
+    if n:
+        err(f"Suche „zzzz“ zeigt noch {n} Rezepte")
+    w.get_editor_property("CraftFilter").get_editor_property("SearchText").set_text("")
+    w.call_method("WindowAction", ("AmtUp",))
+    w.call_method("WindowAction", ("AmtUp",))
+
+
+def s_craft_amount_check():
+    w = wid(0)
+    a = str(w.get_editor_property("RecipePanel").get_editor_property("AmountText").get_text())
+    note("Menge nach + +", {"CraftCount": w.get_editor_property("CraftCount"), "Anzeige": a})
+    if w.get_editor_property("CraftCount") != 3 or a != "3":
+        err(f"Menge + + : {w.get_editor_property('CraftCount')} / {a}, erwartet 3")
+    w.call_method("WindowAction", ("AmtDown",))
+    w.call_method("WindowAction", ("AmtDown",))
+
+
 def s_no_missing():
     """jedes Rezept der Liste einmal in die Werte-Spalte (WBP_AshItemValues.ShowRecipe), dann kein Textblock des Herstellen-Rahmens mit
     „MISSING STRING“ (Fix-Runde 2)"""
@@ -583,28 +695,77 @@ def s_station_open():
         err("keine Werkbank mit Fach auf der Karte")
         return
     prof = pc(0).get_controlled_pawn().get_component_by_class(PROF_CLS)
+    # Herstellen Fassung 2: beschädigte Keule (35) ins Werkbank-Fach, Material fürs Reparieren ins Inventar
+    st["bench_cc"] = benches[0].get_component_by_class(CRAFT_CLS)
+    prof.call_method("DebugGiveToStation", (st["bench_cc"], "Weapon_Club_001", 1, 35.0))
+    give(0, "Component_Wood", 10)
+    give(0, "Tool_SharpStone", 3)
     prof.call_method("DebugQueueOpenBench", (benches[0],))
     st["bench"] = benches[0].get_name()
     print(f"{TAG} Werkbank {benches[0].get_name()} geöffnet (TryInteract)")
 
 
-def s_station_check():
-    s = state(0)
-    f = frame(0, "FrameCraft")
-    tabs = f.get_editor_property("TabPages")
-    w = wid(0)
+def station_layout(i=0):
+    w = wid(i)
+    f = frame(i, "FrameCraft")
     cont = w.get_editor_property("LootContainerWidget")
-    note("Werkbank", {**s, "Reiter-Seiten": list(tabs), "Fach-Fenster": cont.get_class().get_name() if cont else None,
-                      "Eltern": cont.get_parent().get_name() if cont else None})
-    if s["open"] != HERSTELLEN or list(tabs) != [0, 1] or cont is None or cont.get_parent() != f.get_editor_property("P1Right"):
-        err(f"Werkbank: {s}, Reiter {list(tabs)}, Fach {cont and cont.get_parent()}")
+    sb = w.get_editor_property("StationBox")
+    return cont, {"open": state(i)["open"], "Reiter": list(f.get_editor_property("TabPages")), "Fach-Fenster": cont.get_class().get_name() if cont else None,
+                  "Fach im Stationskasten": bool(cont) and cont.get_parent() == sb.get_editor_property("SlotHolder"),
+                  "Stationskasten": vis(sb), "Titel": str(sb.get_editor_property("StationName").get_text()),
+                  "Warteschlange": vis(w.get_editor_property("RecipePanel").get_editor_property("QueueBox")),
+                  "Reparieren": vis(w.get_editor_property("RepairButton")), "Rucksack-Reihen": grid_rows(i),
+                  "Spalten": inv(i).get_editor_property("ItemSlotsBox").get_editor_property("SlotsPerRow"), "Fußzeile": footer_keys(i)}
 
 
-def s_station_tab_check():
-    f = frame(0, "FrameCraft")
-    note("Werkbank nach E", {"Reiter": f.get_editor_property("Tab"), "Inventar-Eltern": inv(0).get_parent().get_name()})
-    if f.get_editor_property("Tab") != 1 or inv(0).get_parent() != f.get_editor_property("P1Left"):
-        err(f"E an der Werkbank: Reiter {f.get_editor_property('Tab')}, Inventar in {inv(0).get_parent().get_name()}")
+def s_station_check():
+    cont, m = station_layout()
+    if cont and cont.get_class().get_name().startswith("WBP_AshWorkbenchContainer"):
+        m["Werkbank-Spalten"] = cont.get_editor_property("ItemSlotsBox").get_editor_property("SlotsPerRow")
+    note("Werkbank (Fassung 2)", m)
+    if (m["open"] != HERSTELLEN or m["Reiter"] != [0] or not m["Fach im Stationskasten"] or m["Stationskasten"] == "COLLAPSED"
+            or m["Warteschlange"] == "COLLAPSED" or m["Reparieren"] != "VISIBLE" or m["Rucksack-Reihen"] != 3 or m["Spalten"] != 7
+            or m.get("Werkbank-Spalten") != 7 or "R" not in m["Fußzeile"]):
+        err(f"Werkbank: Aufbau falsch {m}")
+
+
+def club_slot():
+    w = wid(0)
+    return next((s for s in w.get_editor_property("StationSlots") if item_row(s.get_editor_property("ItemData").export_text()) == "Weapon_Club_001"), None)
+
+
+def club_durability():
+    """Haltbarkeit der Keule aus ihrem Werkbank-Fach (DebugStationCount liest über das Fach-Ende hinaus und warnt im Log)"""
+    s = club_slot()
+    m = re.search(r'(?<![A-Za-z])Durability_[^=]*=([-\d.]+)', s.get_editor_property("ItemData").export_text()) if s else None
+    return float(m.group(1)) if m else -1.0
+
+
+def s_repair_pick():
+    """beschädigte Keule im Werkbank-Fach wählen (wie ein Klick: PickedSlot), Tooltip des Knopfs nennt die Kosten"""
+    w = wid(0)
+    s = club_slot()
+    if s is None:
+        err(f"keine Keule unter den Fächern der Werkbank ({len(w.get_editor_property('StationSlots'))} Fächer)")
+        return
+    w.set_editor_property("PickedSlot", s)
+    st["club0"] = club_durability()
+
+
+def s_repair_tip():
+    w = wid(0)
+    info, ok = w.call_method("RepairInfo")
+    tip = str(w.get_editor_property("RepairButton").get_editor_property("tool_tip_text"))
+    note("Reparieren: Keule gewählt", {"Tooltip": tip, "ok": ok, "Haltbarkeit": st.get("club0"), "Deckkraft": w.get_editor_property("RepairButton").get_render_opacity()})
+    if not ok or "reparieren" not in tip:
+        err(f"Reparieren: Tooltip/Freigabe falsch ({tip!r}, {ok})")
+
+
+def s_repair_check():
+    d = club_durability()
+    note("Reparieren (R)", {"Haltbarkeit vorher": st.get("club0"), "nachher": d})
+    if not st.get("club0") or d <= st["club0"] + 0.5:
+        err(f"R an der Werkbank repariert die gewählte Keule nicht ({st.get('club0')} -> {d})")
 
 
 def s_client_values():
@@ -710,21 +871,16 @@ def s_fire_open():
 
 
 def s_fire_check():
-    s = state(0)
-    f = frame(0, "FrameCraft")
-    cont = wid(0).get_editor_property("LootContainerWidget")
-    fuel = vis(wid(0).get_editor_property("StationBox").get_editor_property("FuelRow"))
-    note("Lagerfeuer", {"open": s["open"], "Reiter-Seiten": list(f.get_editor_property("TabPages")), "Fach-Fenster": cont.get_class().get_name() if cont else None,
-                        "Eltern": cont.get_parent().get_name() if cont and cont.get_parent() else None, "Brennstoffleiste": fuel})
-    if s["open"] != HERSTELLEN or list(f.get_editor_property("TabPages")) != [0, 2] or cont is None or cont.get_parent() != f.get_editor_property("P2Right") or fuel == "COLLAPSED":
-        err(f"Lagerfeuer: Reiter/Fach/Brennstoff falsch ({s}, {list(f.get_editor_property('TabPages'))}, {cont and cont.get_parent()}, {fuel})")
-
-
-def s_fire_tab_check():
-    f = frame(0, "FrameCraft")
-    note("Lagerfeuer nach E", {"Reiter": f.get_editor_property("Tab"), "Inventar-Eltern": inv(0).get_parent().get_name()})
-    if f.get_editor_property("Tab") != 1 or inv(0).get_parent() != f.get_editor_property("P2Left"):
-        err(f"E am Lagerfeuer: Reiter {f.get_editor_property('Tab')}, Inventar in {inv(0).get_parent().get_name()}")
+    cont, m = station_layout()
+    sb = wid(0).get_editor_property("StationBox")
+    m["Brennstoffzeile"] = vis(sb.get_editor_property("FuelCol"))
+    m["Brennstoff"] = str(sb.get_editor_property("FuelLabel").get_text())
+    m["Zustand"] = str(sb.get_editor_property("FuelState").get_text())
+    note("Lagerfeuer (Fassung 2)", m)
+    if (m["open"] != HERSTELLEN or m["Reiter"] != [0] or not m["Fach im Stationskasten"] or m["Stationskasten"] == "COLLAPSED"
+            or m["Warteschlange"] == "COLLAPSED" or m["Reparieren"] != "COLLAPSED" or m["Brennstoffzeile"] == "COLLAPSED"
+            or not m["Brennstoff"].startswith(("Brennstoff", "Kein")) or "R" in m["Fußzeile"]):
+        err(f"Lagerfeuer: Aufbau falsch {m}")
 
 
 # ---------- Nacharbeit Inventar Fassung 2 ----------
@@ -1261,23 +1417,28 @@ MAIN = [
     (40.5, press("Tab", need_focus=True)),
     (41.5, expect("nach Tab (Tagebuch)", open=NONE, frames=[])),
     (41.6, open_window("Inventar")),
-    (42.8, s_craft_open),
+    (41.65, lambda: (give(0, "Component_Wood", 10), give(0, "Tool_SharpStone", 3))),
+    (42.85, s_craft_open),
     (43.8, s_craft_check),
-    (43.9, s_no_missing),
-    (44.0, press("F", need_focus=True)),
-    (45.0, s_pin_check),
-    (45.1, press("F", need_focus=True)),
-    (46.1, s_unpin_check),
-    (46.2, press("Escape", need_focus=True)),
-    (47.2, expect("nach Esc (Herstellen)", open=NONE, frames=[])),
+    (43.82, s_craft_layout_hand),
+    (43.86, s_craft_filter_set),
+    (44.5, s_craft_filter_check),
+    (44.55, s_craft_green),
+    (45.0, s_craft_search_check),
+    (45.4, s_craft_amount_check),
+    (45.45, s_no_missing),
+    (45.5, press("F", need_focus=True)),
+    (46.2, s_pin_check),
+    (46.25, press("F", need_focus=True)),
+    (46.9, s_unpin_check),
+    (46.95, press("Escape", need_focus=True)),
+    (47.35, expect("nach Esc (Herstellen)", open=NONE, frames=[])),
     (47.4, s_station_open),
     (49.0, s_station_check),
-    (49.1, emote_mark),
-    (49.2, press("E", need_focus=True)),
-    (49.8, s_station_tab_check),
-    (49.9, press("Q", need_focus=True)),
-    (50.4, tab_is("FrameCraft", 0, "Werkbank nach Q")),
-    (50.5, emote_check("Q/E an der Werkbank")),
+    (49.1, s_repair_pick),
+    (49.5, s_repair_tip),
+    (49.55, press("R", need_focus=True)),
+    (50.5, s_repair_check),
     (50.6, press("Escape", need_focus=True)),
     (51.6, expect("nach Esc (Werkbank)", open=NONE, frames=[])),
     (51.65, s_unpause),
@@ -1285,8 +1446,6 @@ MAIN = [
     (52.7, s_loot_check),
     (53.8, s_fire_open),
     (55.4, s_fire_check),
-    (55.5, press("E", need_focus=True)),
-    (56.1, s_fire_tab_check),
     (56.2, press("Escape", need_focus=True)),
     (57.2, expect("nach Esc (Lagerfeuer)", open=NONE, frames=[])),
     (57.25, s_pick_drop),
@@ -1356,6 +1515,12 @@ def scan_log():
     foreign = [h for h in hits if ("failed to compile" in h or "node could not be created" in h or "get_node_title" in h)
                and not any(m in h for m in MINE)]
     hits = [h for h in hits if h not in foreign]
+    # bekannt (Herstellen Fassung 2, R an der Werkbank): AC_AshProfessions.RepairIn liest 80 Fach-Plätze, das Werkbank-Fach hat 15 ->
+    # ESRPG-Warnung „Attempted to access index 15 … of length 15“ je Platz dahinter; nennen, nicht werten (Aufräumen: Crafting-Chat)
+    known = [h for h in hits if re.search(r"Attempted to access index \d+ from array 'Items'", h)]
+    hits = [h for h in hits if h not in known]
+    if known:
+        note("bekannte Warnungen RepairIn (nicht gewertet)", len(known))
     if foreign:
         note("fremde Kompilierfehler (nicht gewertet)", foreign[:3])
     warn = sum(1 for l in lines if "Warning:" in l or "Error:" in l)

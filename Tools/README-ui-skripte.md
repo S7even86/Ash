@@ -12,6 +12,7 @@ Ergebnis des vorigen an. Ein früheres Skript voll laufen zu lassen, schreibt Fu
 | 4 Fenster 1 | `setup_windows.py` (Rahmen, Inventar, Tagebuch, Karte, Herstellen) | `add_windows.mjs designer widgets bfl hud` | `run_check.sh Tools/check_windows.py ASH-WINDOWS` |
 | 5 Fenster 2 | `setup_windows2.py` (Fertigkeiten, Vote, Vision, Tod, Setz-Hinweis, Hammer, Beute, Handel, Zauberbuch) | `add_windows2.mjs` (hängt nur an) | `run_check.sh Tools/check_windows2.py ASH-WINDOWS2` |
 | 5b Inventar Fassung 2 (nach 5) | `setup_windows.py` (Ring-Rahmen, `WBP_AshInvFilter`, `AC_AshInventory` an der Figur, Symbole) | `add_windows.mjs enum` (einmal, Editor-Oberfläche), dann `add_windows.mjs ring` (nutzt Task-5-Teile); `node Tools/ash_rpc.mjs /Game/Ash/Items/AC_AshInventory <ServerPickReset/ServerPickInc/ServerDestroyPick>` (je einmal) | `run_check.sh Tools/check_windows.py ASH-WINDOWS` |
+| 5c Herstellen Fassung 2 (nach 5b) | `setup_windows.py` (`WBP_AshRecipePanel`, Stationskasten-Funktionen, HUD-Variablen, `BFL_AshUI.ClearWidth/ClearHeight`) | `add_windows.mjs craft2` (nur die Herstellen-Widgets und die Herstellen-Funktionen von `WBP_AshHUD`; mit `ONLYFN` weiter eingrenzbar) | `run_check.sh Tools/check_windows.py ASH-WINDOWS` |
 | 6 Menüs | `setup_menus.py` (Hauptmenü, Figurwahl, Ladebildschirm, Pause, Einstellungen, Koop, Slice-Ende) | `add_menus.mjs` | `run_check.sh "Tools/check_menus.py --widgets" ASH-MENUS`, am Ende `--karte` |
 
 ## Regeln
@@ -25,6 +26,7 @@ Ergebnis des vorigen an. Ein früheres Skript voll laufen zu lassen, schreibt Fu
   Dialog, der den ganzen Editor anhält – `Tools/confirm_pie_dialog.ps1` bestätigt ihn.
 - Editor-Sprache muss **Englisch** bleiben (die DSL nutzt englische Knotennamen); `setup_windows2.py` stellt „en“ zurück.
 - Editor-Absturz: `bash Tools/editor_restart.sh` (kein „Restore Packages“).
+- Seit 08.10. gibt es zwei Knoten „Layout|SizeBox|ClearWidthOverride/ClearHeightOverride“ (SizeBox und SizeBoxComponent); die DSL nimmt den falschen. In Graphen stattdessen `(Class|BFLAshUI|ClearWidth :Box …)` bzw. `ClearHeight` (angelegt von `add_windows.mjs` bfl/craft2).
 - Texte: nur Zeilen an `Tools/ash_tables/ash_ui_strings.csv` anhängen; jeder Import nimmt die ganze Tabelle.
 - Bilder für S7even: `Tools/ui_shot.py <name> [--open <Fenster>] [--py "<Python>"]` → `docs/tests/bilder/interface/`.
 - Handtest-Seite: `python Tools/build_interface_testpage.py` aus `docs/tests/week-13-interface-checkliste.md`, dann als
