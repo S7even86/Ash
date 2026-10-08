@@ -40,10 +40,12 @@ Abhak-Stände auf den Testseiten liegen in Artifact-Datenbanken und sind hier ni
   bei geschlossenem Editor zurücksetzen (nur nach Einzelprüfung, nie ganze Ordner); dann pushen.
 
 **Hoch (bevor Neues gebaut wird):**
-- Abnahme-Runde: eine zusammengefasste Testseite in Reihenfolge Woche 6 → Kampf (7a/7b) → Crafting → Wasser → Tal → Interface;
-  danach Tags `week-06`, `week-08`.
-- Entscheidungen Tal: Server-Streaming, Wald-Fragen (Laub/Nadel, Eiche, Startwiese, Ressourcen-Mengen), Aktivierungsradius Banditenlager.
-- Leistung im Tal mit zwei Spielern (Streaming, HLOD, Grafikspeicher).
+- Abnahme-Runde: eine zusammengefasste Testseite in Reihenfolge Woche 6 → Kampf (7a/7b) → Crafting → Wasser → Interface;
+  danach Tags `week-06`, `week-08`. Tal-Punkte entfallen (siehe unten).
+
+**Entscheidung S7even 08.10.: Das Tal wird am Schluss komplett neu gebaut.** Bis dahin ruhen Tal-Entscheidungen (Streaming, Wald,
+Ressourcen-Mengen, Ort der Ruine), Tal-Leistung und Tal-Handtests. Gebaut und getestet wird auf `L_AshTests` und kleinen
+Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehen als verschiebbare Bausteine.
 
 **Mittel (Kern-Schleife):**
 - Detailpläne und Bau 7c, 7d, 7e, 8 → Tag `slice-loop`.
@@ -63,11 +65,11 @@ Abhak-Stände auf den Testseiten liegen in Artifact-Datenbanken und sind hier ni
 |---|---|---|
 | A | Sichern: Arbeitsbaum sortieren, ESRPG-Absturzreste zurück, Push; Doku-Altlasten (Offene-Punkte-Liste neu, Testlisten-Stände) | sauberer, gesicherter Stand |
 | B | Abnahme-Runde (eine Testseite, priorisiert) + Fehlerbehebung | Tags `week-06`, `week-08` |
-| C | Tal-Entscheidungen + Leistung zwei Spieler | Tal spielbar im Koop |
-| D | Gegenstands-BPs (Plan steht) | Fackel/Werkzeuge/Stationen sauber |
-| E | Pakete 7c → 7d → 7e → 8 (Detailpläne zuerst) | Tag `slice-loop` |
-| F | Animations-Kapitel + eigene Figuren (MetaHuman-Stufen); ESRPG-Löschrunde | ein Skelett für alle Menschen |
-| G | Pakete 9–12 mit Interface-Resten | Slice-Inhalt komplett |
+| C | Gegenstands-BPs (Plan steht) | Fackel/Werkzeuge/Stationen sauber |
+| D | Pakete 7c → 7d → 7e → 8 (Detailpläne zuerst), auf der Testkarte | Tag `slice-loop` |
+| E | Animations-Kapitel + eigene Figuren (MetaHuman-Stufen); ESRPG-Löschrunde | ein Skelett für alle Menschen |
+| F | Pakete 9–12 mit Interface-Resten, Orte als verschiebbare Bausteine | Slice-Inhalt komplett |
+| G | **Tal komplett neu** (Streaming, Wald, Ressourcen, Leistung mit zwei Spielern, Orte einsetzen) | Tal im Koop spielbar |
 | H | Wetter-Rest, Paket 14 Politur, Paket 15 Freundes-Test | Tag `slice-01` |
 
 **Arbeitsregel:** höchstens ein Bau-Strang und ein Test-Strang gleichzeitig; neue Ideen wandern in die Brainstorming-Liste statt
