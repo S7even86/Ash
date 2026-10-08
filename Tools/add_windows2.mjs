@@ -105,7 +105,7 @@ const assets = [];
 // Designer-Elemente heißen in der DSL Variables|<Widget>|GetX, eigene Variablen Variables|Default|GetX: V() schreibt Default,
 // add() setzt für Elemente des Baums die Widget-Kategorie ein
 const add = a => {
-  const only = ONLY.filter(x => x !== "--phaseB" && x !== "--hud");
+  const only = ONLY.filter(x => !x.startsWith("--"));
   if (only.length && !only.includes(a.name)) return;
   const els = new Set((a.tree || []).filter(e => e[5]).map(e => e[1]));
   const fix = code => code && code.replace(/\(Variables\|Default\|(Get|Set)([A-Za-z0-9_]+)/g, (m, gs, n) => els.has(n) ? `(Variables|${a.name}|${gs}${n}` : m);
@@ -254,7 +254,7 @@ add({
 {
   const B = "WBP_AshVote";
   add({
-    name: B, vars: [["EndTime", FLOAT], ["Span", FLOAT], ["Votes", arr(INT)], ["Options", arr(TEXT)], ["Open", BOOL], ["Tmp", INT]],
+    name: B, vars: [["EndTime", FLOAT], ["Span", FLOAT], ["Votes", arr(INT)], ["Options", arr(TEXT)], ["Open", BOOL], ["Tmp", INT], ["PrevCursor", BOOL]],
     dispatchers: [["OnVoteButton", [["Index", "int"]]]],
     funcs: [["ShowVote", false, [["Question", TEXT], ["NewOptions", arr(TEXT)], ["NewEndTime", FLOAT], ["NewVotes", arr(INT)]], []],
       ["UpdateRows", false, [], []], ["Step", false, [], []], ["HideVote", false, [], []], ["ClickA", false, [], []], ["ClickB", false, [], []]],
@@ -277,7 +277,6 @@ add({
   ${SETV("Options", "NewOptions")}
   ${SETV("Votes", "NewVotes")}
   ${SETV("EndTime", "NewEndTime")}
-  ${SETV("Span", MAX(`(- NewEndTime (GameState|GetServerWorldTimeSeconds (Game|GetGameState)))`, "1.0"))}
   ${SETTEXT(V("Question"), "Question")}
   (if (> (Utilities|Array|Length NewOptions) 1)
     ${SETTEXT(V("BtnAText"), "(Utilities|Array|Get(acopy) NewOptions 0)")}
@@ -286,8 +285,12 @@ add({
   ${VIS("self", "SelfHitTestInvisible")}
   (if (not ${V("Open")})
     ${SETV("Open", "true")}
-    (Class|PlayerController|SetShowMouseCursor :self (Widget|GetOwningPlayer) :bShowMouseCursor true)
-    (Input|SetInputModeGameAndUI :PlayerController (Widget|GetOwningPlayer))
+    ${SETV("Span", MAX(`(- NewEndTime (GameState|GetServerWorldTimeSeconds (Game|GetGameState)))`, "1.0"))}
+    ; vorherigen Mauszeiger merken; nur wenn er aus war, wird er an- und beim Schließen wieder ausgeschaltet
+    ${SETV("PrevCursor", "(Class|PlayerController|GetShowMouseCursor :self (Widget|GetOwningPlayer))")}
+    (if (not ${V("PrevCursor")})
+      (Class|PlayerController|SetShowMouseCursor :self (Widget|GetOwningPlayer) :bShowMouseCursor true)
+      (Input|SetInputModeGameAndUI :PlayerController (Widget|GetOwningPlayer)))
     ${TIMER("Step", "0.25")})
   (CallFunction|Step))`],
       ["UpdateRows", `(fn UpdateRows ()
@@ -314,8 +317,9 @@ add({
   ${VIS("self", "Collapsed")}
   (if ${V("Open")}
     ${SETV("Open", "false")}
-    (Class|PlayerController|SetShowMouseCursor :self (Widget|GetOwningPlayer) :bShowMouseCursor false)
-    (Input|SetInputModeGameOnly :PlayerController (Widget|GetOwningPlayer))))`],
+    (if (not ${V("PrevCursor")})
+      (Class|PlayerController|SetShowMouseCursor :self (Widget|GetOwningPlayer) :bShowMouseCursor false)
+      (Input|SetInputModeGameOnly :PlayerController (Widget|GetOwningPlayer)))))`],
       ["ClickA", `(fn ClickA () (Default|CallOnVoteButton :Index 0))`],
       ["ClickB", `(fn ClickB () (Default|CallOnVoteButton :Index 1))`]],
     eventgraph: `(event UserInterface|EventConstruct
@@ -427,13 +431,14 @@ add({
   ${STYLE_TEXT(V("GraveLine"), "Fliess", "21.0", "sText")}
   (bind beds (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Items/BP_AshBedroll.BP_AshBedroll_C"))
   (bind hasBed (> (Utilities|Array|Length beds) 0))
-  ${SETTEXT(V("WakeLine"), `(select hasBed ${ST("w2_dead_wake")} ${TXT(FMT("w2_dead_wake_place", STR(ST("place_dorf"))))})`)}
+  ${SETTEXT(V("WakeLine"), `(select hasBed ${ST("w2_dead_wake")} ${ST("w2_dead_wake_village")})`)}
   ${STYLE_TEXT(V("WakeLine"), "Fliess", "19.0", "sTextDim")}
-  ${SETTEXT(V("WakeText"), TXT(FMT("w2_dead_btn", `(select hasBed ${STR(ST("w2_bedroll"))} ${STR(ST("place_dorf"))})`)))}
+  ${SETTEXT(V("WakeText"), TXT(FMT("w2_dead_btn", `(select hasBed ${STR(ST("w2_bedroll"))} ${STR(ST("w2_village"))})`)))}
   ${STYLE_TEXT(V("WakeText"), "Titel", "21.0", "sGold")}
   ${STYLE_TEXT(V("CountText"), "Fliess", "17.0", "sTextDim")}
   (Class|BFLAshUI|RestyleButton :Button ${V("WakeBtn")})
-  ${SETTEXT(V("ElseLine"), TXT(FMT("w2_dead_else", STR(ST("place_dorf")))))}
+  ${SETTEXT(V("ElseLine"), TXT(FMT("w2_dead_else", STR(ST("w2_village")))))}
+  ${VISIF(V("ElseLine"), "hasBed", "HitTestInvisible")}
   ${STYLE_TEXT(V("ElseLine"), "Fliess", "15.0", "sTextDim")}
   ${SETTEXT(V("FootLine"), ST("w2_dead_foot"))}
   ${STYLE_TEXT(V("FootLine"), "Fliess", "15.0", "sTextDim")}
@@ -577,7 +582,7 @@ add({
       (bind obj (BuildingComponent|Other|GetBuildingObject :self bc))
       (if (Utilities|IsValidClass (Utilities|GetClass obj))
         (bind (dtbl row) (Utilities|Struct|BreakDataTableRowHandle (Class|BPBuildingBaseObject|GetBuildingObjectHandle obj)))
-        (CallFunction|SetInfo :PartName ${TXT("(Utilities|String|ToString(Name) row)")} :Count -1 :Blocked false)
+        ${SETTEXT(V("NameText"), UP(TXT("(Utilities|String|ToString(Name) row)")))}
         ${VIS("self", "HitTestInvisible")}
         (else ${VIS("self", "Collapsed")})))
     (:CastFailed ${VIS("self", "Collapsed")})))`]],
@@ -602,12 +607,18 @@ add({
 // (Phase B blendet es mit MalletMenuIsOpen ein und setzt SetTarget).
 add({
   name: "WBP_AshMalletMenu", vars: [],
-  funcs: [["SetTarget", false, [["PartName", TEXT], ["Refund", TEXT]], []]],
+  funcs: [["SetTarget", false, [["PartName", TEXT], ["Refund", TEXT]], []], ["MakeLine", false, [["Text", TEXT]], [["Line", W("TextBlock")]]]],
   tree: [["Overlay", "Root", null, DECO], ...BOX("Box", "Root", AT("Center", "Center", 420, 0, 0, 0), 20),
     T("NameText", "BoxCol", "Bauteil"), ["VerticalBox", "Acts", "BoxCol", DECO, PAD(0, 10, 0, 10), true],
     ...[0, 1, 2, 3].map(i => ["HorizontalBox", `Act${i}`, "Acts", DECO, PAD(0, 3, 0, 3), true]),
     T("RefundText", "BoxCol", "", null, { autoWrapText: true })],
-  graphs: [["SetTarget", `(fn SetTarget (PartName Refund)
+  graphs: [["MakeLine", `(fn MakeLine (Text)
+  ; Mausfeld-Beschriftung wie im ESRPG-Hammermenü (keine eigenen Tasten)
+  ${STYLE}
+  (bind t (Game|ConstructObjectfromClass :Class "/Script/UMG.TextBlock" :self (Game|GetGameInstance)))
+  (Widget|SetText(Text) :self t :InText Text)
+  ${STYLE_TEXT("t", "Fliess", "17.0", "sText")}
+  (return t))`], ["SetTarget", `(fn SetTarget (PartName Refund)
   ${SETTEXT(V("NameText"), UP("PartName"))}
   ${SETTEXT(V("RefundText"), TXT(FMT("w2_mallet_refund", STR("Refund"))))}
   ${VISIF(V("RefundText"), `(> (Utilities|String|Len ${STR("Refund")}) 0)`, "HitTestInvisible")})`]],
@@ -616,9 +627,10 @@ add({
   ${BOX_STYLE("Box")}
   ${STYLE_TEXT(V("NameText"), "Titel", "21.0", "sText")}
   ${STYLE_TEXT(V("RefundText"), "Fliess", "17.0", "sGold")}
-  ${[["E", "w2_mallet_pickup"], ["X", "w2_mallet_destroy"], ["U", "w2_mallet_upgrade"], ["R", "key_repair"]].map(([k, s], i) =>
+  ${["w2_mallet_pickup", "w2_mallet_destroy", "key_rotate", "w2_mallet_upgrade"].map((k, i) =>
     `(Widget|Panel|ClearChildren :self ${V(`Act${i}`)})
-  ${KEYHINT(V(`Act${i}`), TXT(`"${k}"`), ST(s))}`).join("\n  ")})`,
+  (bind t${i} (CallFunction|MakeLine :Text ${ST(k)}))
+  (Widget|AddChildtoHorizontalBox :self ${V(`Act${i}`)} :Content t${i})`).join("\n  ")})`,
 });
 
 // ======================================================================================================================
@@ -789,7 +801,7 @@ add({
       ["SizeBox", "ColDurBox", "Cols", { ...SIZE(110, null), ...DECO }], T("ColDur", "ColDurBox", "DAUER"),
       head(0, "Rows"), ...row(0), ...row(1), head(1, "Rows"), ...row(2), ...row(3), head(2, "Rows"), ...row(4), ...row(5),
       ["NamedSlot", "BookSlot", "Rows", { visibility: "Collapsed" }, PAD(0, 12, 0, 0), true],
-      ["SizeBox", "CardBox", "Root", NOHIT, null],
+      ["SizeBox", "CardBox", "Root", { ...SIZE(520, null), ...NOHIT }, null],
       ["/Game/Ash/UI/Windows/WBP_AshSpellCard.WBP_AshSpellCard_C", "Card", "CardBox", null, null, true],
       ["HorizontalBox", "Footer", "Rows", NOHIT, PAD(0, 18, 0, 0), true]],
     clicks: rows.map(i => [`RowBtn${i}`, `Sel${i}`]),
@@ -903,7 +915,147 @@ const HUD_PLAN = {
   (CallFunction|ShowVoteBox :Question ${TXT('"Weiterziehen zum Fort?"')} :Options (Variables|Default|GetAshTmpTexts)
     :EndTime (+ (GameState|GetServerWorldTimeSeconds (Game|GetGameState)) 42.0) :Votes (Variables|Default|GetAshTmpInts)))`]],
 };
-const plan = { only: ONLY.filter(x => x !== "--phaseB" && x !== "--hud"), phaseB: ONLY.includes("--phaseB"), hud: ONLY.includes("--hud") ? HUD_PLAN : null,
+// ---------- Fix-Runde 1 (Phase B): Fertigkeiten-Fenster, Zauberbuch-Reiter, Setz-Hinweis/Am-Boden/Hammer im HUD, Schläfer-Meldung ----
+// Neue Funktionen AshSync (aus CurrentWindow, 0,1 s), AshBuild2, AshBindKeys, OnSkillsKey, AshSleepNote. Einschübe (je eine Zeile):
+//   CurrentWindow: (CallFunction|AshSync) am Anfang; else-Zweig liefert Fertigkeiten, solange AshWindowOpen
+//   OpenWindowByKey: im Schließen-Zweig AshWindowOpen = false
+//   OpenSkills (Platzhalter aus Task 2 „Paket 9 verdrahtet hier das Öffnen“): öffnet jetzt das Ash-Fenster
+const WL = n => `(Utilities|Enum|LiteralenumE_AshWindow "NewEnumerator${["None", "Inventar", "Fertigkeiten", "Tagebuch", "Karte", "Herstellen", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"].indexOf(n)}")`;
+const OPENW = "(Variables|Default|GetOpenWindow)";
+const ISW = n => `(Utilities|Enum|Equal(Enum) ${OPENW} ${WL(n)})`;
+const CANVAS_ADD = (w, z) => `(bind sl_${w} (CanvasPanel|AddChildtoCanvas :self (Variables|Default|GetHudCanvas) :Content ${w}))
+  (Layout|CanvasSlot|SetAnchors :self sl_${w} :InAnchors (Utilities|Struct|MakeAnchors :Minimum (Math|Vector2D|MakeVector2D 0.0 0.0) :Maximum (Math|Vector2D|MakeVector2D 1.0 1.0)))
+  (Layout|CanvasSlot|SetOffsets :self sl_${w} :InOffset (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))
+  (Layout|CanvasSlot|SetZOrder :self sl_${w} :InZOrder ${z})`;
+const CURRENT_WINDOW = sync => `(fn CurrentWindow ()
+  ; offenes Fenster aus den ESRPG-Zuständen (UI_HUD, Kategorie State); Fertigkeiten ist ein Ash-Fenster (AshWindowOpen, Task 5)
+  ${sync ? "(CallFunction|AshSync)" : ""}
+  (if (Variables|State|GetDialogueIsOpen)
+    (return ${WL("Dialog")})
+    (elif (Variables|State|GetTradeIsOpen)
+      (return ${WL("Handel")})
+      (elif (and (Variables|State|GetContainerIsOpen) (Variables|State|GetCraftingIsOpen))
+        (return ${WL("Herstellen")})
+        (elif (Variables|State|GetContainerIsOpen)
+          (return ${WL("Beute")})
+          (elif (Variables|State|GetInventoryIsOpen)
+            (return (select (Variables|Default|GetCraftView) ${WL("Herstellen")} ${WL("Inventar")}))
+            (elif (Variables|State|GetJournalIsOpen)
+              (return ${WL("Tagebuch")})
+              (elif (and (Variables|State|GetMapIsOpen) (Variables|State|GetMapEnabled))
+                (return ${WL("Karte")})
+                (else
+                  (return ${sync ? `(select (Variables|Default|GetAshWindowOpen) ${WL("Fertigkeiten")} ${WL("None")})` : WL("None")}))))))))))`;
+const OPEN_BY_KEY = ins => `(fn OpenWindowByKey (Window)
+  ; Fenstertaste bei offenem Fenster: das eigene Fenster schließt, ein anderes wechselt – wie ESRPG bei I/J/M
+  (if (Utilities|Enum|Equal(Enum) Window ${OPENW})
+    ${ins ? "(Variables|Default|SetAshWindowOpen false)" : ""}
+    (Interfaces|BPIPlayer|HUD|CloseHUDBPI(Message) :self (Widget|GetOwningPlayer))
+    (else
+      (switch Utilities|FlowControl|Switch|SwitchonE_AshWindow Window
+        (:NewEnumerator1
+          (CallFunction|CloseCurrent)
+          (Interfaces|BPIPlayer|Interactions|OpenInventoryBPI(Message) :self (Widget|GetOwningPlayer)))
+        (:NewEnumerator2
+          (CallFunction|OpenSkills))
+        (:NewEnumerator3
+          (CallFunction|CloseCurrent)
+          (Interfaces|BPIPlayer|HUD|OpenJournalBPI(Message) :self (Widget|GetOwningPlayer)))
+        (:NewEnumerator4
+          (CallFunction|CloseCurrent)
+          (Interfaces|BPIPlayer|HUD|OpenMapBPI(Message) :self (Widget|GetOwningPlayer)))))))`;
+const SV = v => `(Variables|Default|Get${v})`;
+const VALIDV = v => `(Utilities|IsValidClass (Utilities|GetClass ${SV(v)}))`;
+const FIX1 = {
+  vars: [["AshWindowOpen", BOOL], ["AshSkillsShown", BOOL], ["AshKeysBound", BOOL], ["AshBuilt2", BOOL], ["AshSleepSeen", INT],
+    ["SkillsWidget", obj(CLS("WBP_AshSkillsWindow"))], ["SpellList", obj(CLS("WBP_AshSpellList"))], ["PlaceHint", obj(CLS("WBP_AshPlaceHint"))],
+    ["DownedWidget", obj(CLS("WBP_AshDowned"))], ["MalletWidget", obj(CLS("WBP_AshMalletMenu"))]],
+  funcs: ["AshSync", "AshBuild2", "AshBindKeys", "OnSkillsKey", "AshSleepNote"],
+  graphs: [
+    ["OnSkillsKey", `(fn OnSkillsKey ()
+  ; Taste K ohne offenes Fenster (Action AshSkills; mit offenem Fenster nimmt HandleKey die Taste)
+  (CallFunction|OpenWindowByKey :Window ${WL("Fertigkeiten")}))`],
+    ["AshBindKeys", `(fn AshBindKeys ()
+  (Variables|Default|SetAshKeysBound true)
+  (Input|ListenforInputAction :ActionName "AshSkills" :EventType "IE_Pressed" :bConsume false :Callback (EventDispatchers|CreateEvent)))`],
+    ["AshBuild2", `(fn AshBuild2 ()
+  ; einmal je HUD: Fertigkeiten-Fenster, Setz-Hinweis, Am-Boden, Hammer-Kasten in die HUD-Leinwand; Zauberbuch in Reiter 2 des
+  ; Inventar-Rahmens (Task 4: FrameInv, Seite 1 = P1Left/P1Right; P1Left mit dem Platzhalter wird eingeklappt)
+  (Variables|Default|SetAshBuilt2 true)
+  (bind pc (Widget|GetOwningPlayer))
+  (bind sk (UserInterface|CreateWidget :Class "${CLS("WBP_AshSkillsWindow")}" :OwningPlayer pc))
+  (Variables|Default|SetSkillsWidget sk)
+  ${CANVAS_ADD("sk", 1)}
+  ${VIS("sk", "Collapsed")}
+  (bind ph (UserInterface|CreateWidget :Class "${CLS("WBP_AshPlaceHint")}" :OwningPlayer pc))
+  (Variables|Default|SetPlaceHint ph)
+  ${CANVAS_ADD("ph", 0)}
+  (bind dw (UserInterface|CreateWidget :Class "${CLS("WBP_AshDowned")}" :OwningPlayer pc))
+  (Variables|Default|SetDownedWidget dw)
+  ${CANVAS_ADD("dw", 0)}
+  (bind mw (UserInterface|CreateWidget :Class "${CLS("WBP_AshMalletMenu")}" :OwningPlayer pc))
+  (Variables|Default|SetMalletWidget mw)
+  ${CANVAS_ADD("mw", 0)}
+  ${VIS("mw", "Collapsed")}
+  (bind sp (UserInterface|CreateWidget :Class "${CLS("WBP_AshSpellList")}" :OwningPlayer pc))
+  (Variables|Default|SetSpellList sp)
+  (if ${VALIDV("FrameInv")}
+    (CallFunction|Fill :Holder (Class|WBPAshWindowFrame|GetP1Right :self ${SV("FrameInv")}) :Content sp)
+    ${VIS(`(Class|WBPAshWindowFrame|GetP1LeftBox :self ${SV("FrameInv")})`, "Collapsed")}))`],
+    ["AshSleepNote", `(fn AshSleepNote ()
+  ; Meldung „Mara schläft · 1 von 3“ bei allen, sobald die Schläferliste (BP_AshGameState, Paket 6) wächst
+  (bind gs (Utilities|Casting|CastToBP_AshGameState :Object (Game|GetGameState))
+    (:then
+      (bind sleepers (Class|BPAshGameState|GetSleepingPlayers :self gs))
+      (bind n (Utilities|Array|Length sleepers))
+      (if (> n ${SV("AshSleepSeen")})
+        (bind ps (Utilities|Array|Get(acopy) sleepers (- n 1)))
+        (Other|AddEventMessage :Text ${TXT(CAT("(PlayerState|GetPlayerName :self ps)", '" "', FMT("msg_sleeping", ISTR("n"), ISTR("(Utilities|Array|Length (Class|GameStateBase|GetPlayerArray :self gs))"))))}
+          :TextColor (Math|Color|LinearColorWhite)))
+      (Variables|Default|SetAshSleepSeen n))
+    (:CastFailed)))`],
+    ["AshSync", `(fn AshSync ()
+  ; alle 0,1 s aus CurrentWindow: einmal aufbauen, Taste K binden, Fertigkeiten-Fenster dem offenen Fenster folgen lassen (HUD aus,
+  ; Mauszeiger frei), Hammer-Kasten mit dem ESRPG-Hammermenü, Schläfer-Meldung
+  (if (not ${SV("AshBuilt2")})
+    (if ${VALIDV("HudCanvas")}
+      (CallFunction|AshBuild2)))
+  (if (not ${SV("AshKeysBound")})
+    (CallFunction|AshBindKeys))
+  (bind pc (Widget|GetOwningPlayer))
+  (bind isSkills ${ISW("Fertigkeiten")})
+  ; ein ESRPG-Fenster öffnet sich, während Fertigkeiten offen ist -> das Ash-Fenster gibt ab
+  (if (and isSkills (or (or (Variables|State|GetInventoryIsOpen) (Variables|State|GetJournalIsOpen)) (or (Variables|State|GetMapIsOpen) (Variables|State|GetContainerIsOpen))))
+    (Variables|Default|SetAshWindowOpen false))
+  (if (and ${VALIDV("SkillsWidget")} (and isSkills (not ${SV("AshSkillsShown")})))
+    (Variables|Default|SetAshSkillsShown true)
+    (Class|WBPAshSkillsWindow|Refresh :self ${SV("SkillsWidget")})
+    ${VIS(SV("SkillsWidget"), "Visible")}
+    (CallFunction|SetCinematic :On true)
+    (Class|PlayerController|SetShowMouseCursor :self pc :bShowMouseCursor true)
+    (Input|SetInputModeGameAndUI :PlayerController pc)
+    (Widget|SetKeyboardFocus :self self))
+  (if (and ${VALIDV("SkillsWidget")} (and (not isSkills) ${SV("AshSkillsShown")}))
+    (Variables|Default|SetAshSkillsShown false)
+    ${VIS(SV("SkillsWidget"), "Collapsed")}
+    (if ${ISW("None")}
+      (CallFunction|SetCinematic :On false)
+      (Class|PlayerController|SetShowMouseCursor :self pc :bShowMouseCursor false)
+      (Input|SetInputModeGameOnly :PlayerController pc)))
+  (if ${VALIDV("MalletWidget")}
+    ${VISIF(SV("MalletWidget"), "(Variables|State|GetMalletMenuIsOpen)", "HitTestInvisible")})
+  (CallFunction|AshSleepNote))`],
+    ["OpenSkills", `(fn OpenSkills ()
+  ; Fertigkeiten (Task 5): Ash-Fenster ohne ESRPG-Zustand – offenes ESRPG-Fenster schließen, AshWindowOpen setzen; CurrentWindow
+  ; liefert dann Fertigkeiten, AshSync zeigt WBP_AshSkillsWindow
+  (CallFunction|CloseCurrent)
+  (Variables|Default|SetAshWindowOpen true))`],
+    ["OpenWindowByKey", OPEN_BY_KEY(true)],
+    ["CurrentWindow", CURRENT_WINDOW(true)]],
+  restore: { CurrentWindow: CURRENT_WINDOW(false), OpenWindowByKey: OPEN_BY_KEY(false) },
+  bindKey: ["AshBindKeys", "OnSkillsKey"],
+};
+const plan = { fix1: ONLY.includes("--fix1") ? FIX1 : null, only: ONLY.filter(x => !x.startsWith("--")), phaseB: ONLY.includes("--phaseB"), hud: ONLY.includes("--hud") ? HUD_PLAN : null,
   describeCondition: DESCRIBE, assets };
 writeFileSync("G:/Game/Ash/Saved/ash_windows2_plan.json", JSON.stringify(plan, null, 1));
 console.log(`${TAG} Plan: ${assets.map(a => a.name).join(", ")}`);

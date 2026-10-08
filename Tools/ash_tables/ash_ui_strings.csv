@@ -328,3 +328,5 @@ w2_draw,Zieht aus der Gegend,Draws from the area
 w2_found,Gefunden,Found
 w2_to_slot,Auf Platz 6 legen,Put on slot 6
 map_scale_n,{0} Schritt,{0} paces
+w2_dead_wake_village,Du wachst im Dorf auf,You wake up in the village
+w2_village,Dorf,Village

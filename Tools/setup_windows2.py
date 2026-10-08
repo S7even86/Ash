@@ -375,6 +375,71 @@ if PLAN.get("hud"):
             except Exception as e2:
                 ERRORS.append(f"Rückbau WBP_AshHUD: {e2}")
 
+# ---------- Fix-Runde 1 (--fix1): WBP_AshHUD – neue Funktionen + Einschübe in CurrentWindow/OpenWindowByKey/OpenSkills ----------
+if PLAN.get("fix1"):
+    import os
+    F = PLAN["fix1"]
+    if PIE or not os.path.exists("G:/Game/.superpowers/sdd/2026-10-07-ash-interface-paket13/hud-frei"):
+        ERRORS.append("Fix-Runde 1 übersprungen: Play läuft oder hud-frei fehlt")
+    else:
+        # Action AshSkills = K im Speicher (DefaultInput.ini wirkt erst nach einem Neustart); nicht gespeichert
+        try:
+            ins = unreal.InputSettings.get_input_settings()
+            if not any(str(m.get_editor_property("action_name")) == "AshSkills" for m in ins.get_editor_property("action_mappings")):
+                m = unreal.InputActionKeyMapping()
+                m.set_editor_property("action_name", "AshSkills")
+                k = unreal.Key()
+                k.import_text("K")
+                m.set_editor_property("key", k)
+                ins.add_action_mapping(m, True)
+                log("Action AshSkills = K im Speicher")
+        except Exception as e:
+            ERRORS.append(f"AshSkills im Speicher: {e}")
+        hud = unreal.load_asset("/Game/Ash/UI/WBP_AshHUD")
+        added = []
+        try:
+            have = [str(n) for n in bel.list_member_variable_names(hud)]
+            for vn, t in F["vars"]:
+                if vn not in have and not bel.add_member_variable(hud, vn, pin(t)):
+                    raise RuntimeError(f"Variable {vn}")
+            for fname in F["funcs"]:
+                if not bel.find_graph(hud, fname):
+                    bel.add_function_graph(hud, fname)
+                    added.append(fname)
+            BT.compile_blueprint(hud, False)
+            for fname, code in F["graphs"]:
+                write_fn(hud, fname, code)
+            with tool_raising_exceptions():
+                g = BT.get_graph(hud, F["bindKey"][0])
+                nodes = BT.find_nodes(g, "")
+                listen = [n for n in nodes if "listenforinputaction" in str(BT.get_node_infos([n])[0]).lower()]
+                dele = [n for n in nodes if "CreateDelegate" in n.get_class().get_name()]
+                if not listen or not dele:
+                    raise RuntimeError(f"Tastenbindung: Knoten fehlen {[n.get_class().get_name() for n in nodes]}")
+                cb = find_pin(listen[0], "Callback", unreal.EdGraphPinDirection.EGPD_INPUT)
+                if not cb.list_connected_pins():
+                    outp = BT._list_pins(dele[0], unreal.EdGraphPinDirection.EGPD_OUTPUT)[0]
+                    if not outp.try_create_connection(cb):
+                        raise RuntimeError("CreateEvent -> Callback nicht verbunden")
+                BT.set_create_event_function(dele[0], F["bindKey"][1])
+                BT.compile_blueprint(hud, True)
+            log("WBP_AshHUD Fix-Runde 1: AshSync, AshBuild2, AshBindKeys (K), AshSleepNote, OpenSkills + Einschübe CurrentWindow/OpenWindowByKey kompiliert")
+            SAVE.append("/Game/Ash/UI/WBP_AshHUD")
+        except Exception as e:
+            ERRORS.append(f"WBP_AshHUD Fix-Runde 1 (zurückgebaut): {str(e)[-1200:]}")
+            for fname, code in F["restore"].items():
+                try:
+                    write_fn(hud, fname, code)
+                except Exception as e2:
+                    ERRORS.append(f"Rückbau {fname}: {str(e2)[-300:]}")
+            for fname in added:
+                if bel.find_graph(hud, fname):
+                    bel.remove_function_graph(hud, fname)
+            try:
+                bel.compile_blueprint(hud)
+            except Exception as e3:
+                ERRORS.append(f"Rückbau kompilieren: {e3}")
+
 for p in dict.fromkeys(SAVE):
     a = unreal.load_asset(p)
     if a:

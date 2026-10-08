@@ -15,6 +15,8 @@
 #   Kiste/Grab: Setup mit Grab + Restzeit, „Alles einlagern“/Tausch aus, „Alles nehmen“ da; Handel: „Albrecht · Händler“, 4 Tasten
 #   Zauberbuch: 6 Zeilen, Heilung bekannt (volle Deckkraft), 5 unbekannt gedimmt, Karte „0,3“
 #   HUD (Phase B Anfang): ke * AshTestVote / AshTestVision, DeathMenuWidgetClass = WBP_AshDeathMenu
+#   Fix-Runde 1: Fertigkeiten über die Fenstertaste auf/zu, Zauberbuch in FrameInv/P1Right, Canvas-Teile, Hammer-Mausfelder,
+#   kein „[Dorf]“; Entsättigung: nur Aufbau, die Bildwirkung ist NICHT geprüft
 #   Log ohne neue Fehler aus den eigenen Widgets
 import json
 import os
@@ -191,11 +193,13 @@ def s_death_check():
        "Tod: Knopf „Aufwachen“ nach 3 s", str(scr.get_editor_property("WakeText").get_text()))
     ok(re.fullmatch(r"in ([1-9]|10) s", str(scr.get_editor_property("CountText").get_text())) is not None, "Tod: Zähler",
        str(scr.get_editor_property("CountText").get_text()))
+    ok("[" not in str(scr.get_editor_property("WakeLine").get_text()) and "[" not in str(scr.get_editor_property("WakeText").get_text()),
+       "Tod: kein Platzhalter „[Dorf]“ im Aufwachtext", str(scr.get_editor_property("WakeLine").get_text()))
     ok(str(scr.get_editor_property("GraveLine").get_text()).startswith("Dein Grab liegt"), "Tod: Grabzeile mit Ort",
        str(scr.get_editor_property("GraveLine").get_text()))
     pp = scr.get_editor_property("PP")
     ok(pp is not None and pp.get_editor_property("unbound") and len(pp.get_editor_property("settings").get_editor_property("weighted_blendables").get_editor_property("array")) == 1,
-       "Tod: Entsättigung (PostProcess am Kameramanager, M_AshDeathDesaturate)")
+       "Tod: Entsättigungs-Aufbau (PostProcess, Blendable) – Wirkung im Bild NICHT geprüft (gefallen.png farbig)")
     st["pp"] = pp
     scr.call_method("Cleanup")
     drop(n)
@@ -300,10 +304,46 @@ def s_hud_check():
     vote.call_method("HideVote")
 
 
+def s_fix1():
+    # Fix-Runde 1: Fertigkeiten über die Fenstertaste (AshOpenWindow = wie K), Zauberbuch im Inventar-Rahmen, Canvas-Teile
+    hud = pc().get_hud().get_editor_property("HUD")
+    st["hud"] = hud
+    ok(hud.get_editor_property("SpellList") is not None and hud.get_editor_property("SpellList").get_parent() == hud.get_editor_property("FrameInv").get_editor_property("P1Right"),
+       "Zauberbuch: WBP_AshSpellList im Inventar-Rahmen, Reiter 2 (P1Right)")
+    ok(all(hud.get_editor_property(v) is not None and hud.get_editor_property(v).get_parent() is not None for v in ("PlaceHint", "DownedWidget", "MalletWidget", "SkillsWidget")),
+       "HUD-Leinwand: Setz-Hinweis, Am-Boden, Hammer-Kasten, Fertigkeiten-Fenster eingehängt")
+    ok(vis(hud.get_editor_property("DownedWidget")) == "COLLAPSED" and vis(hud.get_editor_property("PlaceHint")) == "COLLAPSED",
+       "HUD: Am-Boden und Setz-Hinweis ohne Quelle aus")
+    hud.call_method("AshOpenWindow", ("Fertigkeiten",))
+
+
+def s_fix1_open():
+    hud = st["hud"]
+    ow = hud.get_editor_property("OpenWindow")
+    ok((ow.value if hasattr(ow, "value") else int(ow)) == 2 and vis(hud.get_editor_property("SkillsWidget")) == "VISIBLE",
+       "K/Fenstertaste: Fertigkeiten offen (OpenWindow 2, Fenster sichtbar)", f"{ow} {vis(hud.get_editor_property('SkillsWidget'))}")
+    hud.call_method("AshOpenWindow", ("Fertigkeiten",))
+
+
+def s_fix1_close():
+    hud = st["hud"]
+    ow = hud.get_editor_property("OpenWindow")
+    ok((ow.value if hasattr(ow, "value") else int(ow)) == 0 and vis(hud.get_editor_property("SkillsWidget")) == "COLLAPSED" and not hud.get_editor_property("AshWindowOpen"),
+       "Fertigkeiten: zweiter Druck schließt", f"{ow}")
+    m = make("WBP_AshMalletMenu")
+
+
+def s_fix1_mallet():
+    m = st["w"]["WBP_AshMalletMenu"]
+    labels = [str(m.get_editor_property(f"Act{i}").get_child_at(0).get_text()) for i in range(4)]
+    ok(labels == ["Aufheben", "Zerstören", "Drehen", "Aufwerten"], "Hammer-Menü: Mausfelder wie ESRPG, keine eigenen Tasten", labels)
+    drop("WBP_AshMalletMenu")
+
+
 STEPS = [(5.0, s_skills), (6.0, s_skills_check), (6.2, s_vote), (6.6, s_vote_check), (6.8, s_vision), (7.3, s_vision_early),
          (8.9, s_vision_mid), (16.3, s_vision_end), (16.5, s_death), (20.3, s_death_check), (20.9, s_death_gone),
          (21.1, s_downed), (24.0, s_downed_check), (24.2, s_build), (24.6, s_build_check), (24.8, s_loot_trade), (25.2, s_loot_trade_check),
-         (25.4, s_spells), (26.0, s_spells_check), (26.2, s_frame), (26.6, s_frame_check), (26.8, s_hud), (28.0, s_hud_check), (28.5, None)]
+         (25.4, s_spells), (26.0, s_spells_check), (26.2, s_frame), (26.6, s_frame_check), (26.8, s_hud), (28.0, s_hud_check), (28.3, s_fix1), (30.0, s_fix1_open), (31.8, s_fix1_close), (32.6, s_fix1_mallet), (33.0, None)]
 
 
 def scan_log():
