@@ -59,6 +59,8 @@ SEC = ("Editor", "LevelEditor", "PlayIn")
 play_before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients"])))
 if MODE in ("en", "dev"):   # dev = Hauptlauf mit 1 Spieler (Entwicklung; endet FAILED „nur 1 Spieler“)
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 1})))
+else:                       # Hauptlauf immer mit 2 Spielern (parallele Tasks lassen die Einstellung manchmal auf 1)
+    cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2})))
 players = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients"])))["PlayNumberOfClients"]
 CVARS = {"r.Lumen.DiffuseIndirect.Allow": "0", "r.Lumen.Reflections.Allow": "0"}
 restore = [(n, unreal.SystemLibrary.get_console_variable_string_value(n)) for n in CVARS]
@@ -607,6 +609,79 @@ def s_flag_check():
         err(f"Kompass zeigt {len(flags)} Flaggen-Marker für den AshFlag-Actor, erwartet 1")
 
 
+def s_footer_free():
+    """Inventar: Fußzeile und Schnellleiste (mit Lichtplatz und Namen) überschneiden sich nicht, die Namen liegen in der Rahmenlinie"""
+    w = wid(0)
+    rect = lambda x: bfl.call_method("ScreenRect", (x, worlds()[0]))
+    fp, fs = rect(frame(0, "FrameInv").get_editor_property("Footer"))
+    hp, hs = rect(w.get_editor_property("HotBar"))
+    lp, ls = rect(w.get_editor_property("WBP_AshHotbarLabels"))
+    pp, ps = rect(frame(0, "FrameInv").get_editor_property("Panel"))
+    overlap = not (fp.y + fs.y <= hp.y or hp.y + hs.y <= fp.y or fp.x + fs.x <= hp.x or hp.x + hs.x <= fp.x)
+    inside = lp.y + ls.y <= pp.y + ps.y + 1
+    note("Inventar Fußzeile/Schnellleiste", {"Fußzeile": (round(fp.x), round(fp.y), round(fs.x), round(fs.y)), "Schnellleiste": (round(hp.x), round(hp.y), round(hs.x), round(hs.y)),
+                                             "Namen unten": round(lp.y + ls.y), "Rahmen unten": round(pp.y + ps.y), "überschneiden": overlap})
+    if overlap or not inside:
+        err(f"Inventar: Fußzeile überschneidet die Schnellleiste ({overlap}) oder Namen unter der Rahmenlinie ({not inside})")
+
+
+def s_unpause():
+    """falls Esc doch das ESRPG-Pausenmenü öffnete (hält Zeitgeber an): schließen und weiter (Fehler wird oben schon gemeldet)"""
+    if unreal.GameplayStatics.is_game_paused(worlds()[0]):
+        pc(0).get_hud().call_method("ClosePauseMenu")
+        unreal.GameplayStatics.set_game_paused(worlds()[0], False)
+        err("Esc öffnete das Pausenmenü statt das Fenster zu schließen")
+        wid(0).call_method("AshOpenWindow", ("Zu",))
+
+
+def s_loot_open():
+    chests = [a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor)
+              if a.get_name().startswith("BP_Container_Crate") and a.get_components_by_class(CC_CLS)]
+    pc(0).get_hud().call_method("OpenContainer_BPI", (chests[0].get_components_by_class(CC_CLS)[0],))
+    pc(0).get_hud().call_method("OpenHUD")
+    print(f"{TAG} Truhe {chests[0].get_name()} geöffnet (HUD-Funktionen, lokal)")
+
+
+def s_loot_check():
+    w = wid(0)
+    s = state(0)
+    parent = inv(0).get_parent()
+    slots = len(inv(0).get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots"))
+    note("Truhe (Beute, ohne Ash-Rahmen)", {"open": s["open"], "Inventar-Eltern": parent.get_name() if parent else None,
+                                            "Sichtbarkeit": vis(inv(0)), "Fächer": slots, "Spalten": inv(0).get_editor_property("ItemSlotsBox").get_editor_property("SlotsPerRow")})
+    if s["open"] != 8 or parent != w.get_editor_property("HudCanvas") or vis(inv(0)) != "VISIBLE" or slots < 10:
+        err(f"Truhe: eigenes Inventar nicht sichtbar (Eltern {parent and parent.get_name()}, {vis(inv(0))}, {slots} Fächer)")
+    w.call_method("AshOpenWindow", ("Zu",))
+
+
+def s_fire_open():
+    fires = [a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor)
+             if "Campfire" in a.get_class().get_name() and a.get_component_by_class(CRAFT_CLS) and a.get_component_by_class(CC_CLS)]
+    if not fires:
+        err("kein Lagerfeuer mit Handwerk und Fach auf der Karte")
+        return
+    pc(0).get_controlled_pawn().get_component_by_class(PROF_CLS).call_method("DebugQueueOpenBench", (fires[0],))
+    print(f"{TAG} Lagerfeuer {fires[0].get_name()} geöffnet (TryInteract)")
+
+
+def s_fire_check():
+    s = state(0)
+    f = frame(0, "FrameCraft")
+    cont = wid(0).get_editor_property("LootContainerWidget")
+    fuel = vis(wid(0).get_editor_property("StationBox").get_editor_property("FuelRow"))
+    note("Lagerfeuer", {"open": s["open"], "Reiter-Seiten": list(f.get_editor_property("TabPages")), "Fach-Fenster": cont.get_class().get_name() if cont else None,
+                        "Eltern": cont.get_parent().get_name() if cont and cont.get_parent() else None, "Brennstoffleiste": fuel})
+    if s["open"] != HERSTELLEN or list(f.get_editor_property("TabPages")) != [0, 2] or cont is None or cont.get_parent() != f.get_editor_property("P2Right") or fuel == "COLLAPSED":
+        err(f"Lagerfeuer: Reiter/Fach/Brennstoff falsch ({s}, {list(f.get_editor_property('TabPages'))}, {cont and cont.get_parent()}, {fuel})")
+
+
+def s_fire_tab_check():
+    f = frame(0, "FrameCraft")
+    note("Lagerfeuer nach E", {"Reiter": f.get_editor_property("Tab"), "Inventar-Eltern": inv(0).get_parent().get_name()})
+    if f.get_editor_property("Tab") != 1 or inv(0).get_parent() != f.get_editor_property("P2Left"):
+        err(f"E am Lagerfeuer: Reiter {f.get_editor_property('Tab')}, Inventar in {inv(0).get_parent().get_name()}")
+
+
 # ---------- Englisch-Lauf ----------
 EN = {r["de"]: r["en"] for r in STRINGS if r["de"] != r["en"]}
 
@@ -660,6 +735,7 @@ MAIN = [
     (12.5, press("Tab")),
     (13.8, s_inventory_open),
     (14.3, s_tooltip_and_tint),
+    (14.35, s_footer_free),
     (14.4, compare_ui("Start")),
     (14.5, s_esrpg_move),
     (15.1, compare_ui("SetItem")),
@@ -711,11 +787,20 @@ MAIN = [
     (39.3, emote_check("Q/E an der Werkbank")),
     (39.4, press("Escape", need_focus=True)),
     (40.4, expect("nach Esc (Werkbank)", open=NONE, frames=[])),
-    (40.6, open_window("Inventar", 1), MATE),
-    (42.0, s_client_values, MATE),
-    (42.2, s_flag),
-    (48.5, s_flag_check),
-    (48.7, None),
+    (40.45, s_unpause),
+    (40.5, s_loot_open),
+    (41.5, s_loot_check),
+    (42.6, s_fire_open),
+    (44.2, s_fire_check),
+    (44.3, press("E", need_focus=True)),
+    (44.9, s_fire_tab_check),
+    (45.0, press("Escape", need_focus=True)),
+    (46.0, expect("nach Esc (Lagerfeuer)", open=NONE, frames=[])),
+    (46.2, open_window("Inventar", 1), MATE),
+    (47.6, s_client_values, MATE),
+    (47.8, s_flag),
+    (54.0, s_flag_check),
+    (54.2, None),
 ]
 EN_STEPS = [
     (10.0, lambda: (unreal.InternationalizationLibrary.set_current_culture("en", False), wid(0).call_method("AshTestEnableMap"))),

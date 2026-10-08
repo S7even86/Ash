@@ -225,6 +225,7 @@ ensure_vars(hud, HUD_WBP, [
     ("NoFrame", MINE("WBP_AshWindowFrame")), ("NoWidget", W("Widget")),   # nie gesetzt: „kein Rahmen/Widget“ als Rückgabe
     ("FrameInv", MINE("WBP_AshWindowFrame")), ("FrameJournal", MINE("WBP_AshWindowFrame")), ("FrameMap", MINE("WBP_AshWindowFrame")),
     ("FrameCraft", MINE("WBP_AshWindowFrame")),
+    ("InvLayout", struct("/Script/UMG.AnchorData")), ("InvZ", INT),   # ESRPG-Platz des Inventars (Fenster ohne Ash-Rahmen)
 ])
 ensure_functions(hud, HUD_WBP, [
     ("EnsureFrames", False, [], []),
@@ -258,6 +259,7 @@ ensure_functions(hud, HUD_WBP, [
     ("TintIcon", False, [("Tint", W("Widget")), ("Kind", INT)], []),
     ("ContainerTitle", False, [("Container", W("UserWidget"))], []),
     ("AshCheckRecipe", False, [("Entry", BLUEPRINT_W)], [("Ok", BOOL)]),
+    ("InvHome", False, [], []),
 ])
 # Tastentabelle: gleiche Liste wie Tools/setup_hud_shell.py KEY_ACTIONS (8 Enter, 9 R, 10 F, 11 C: Fenster-Tasten aus den Fußzeilen)
 KEY_ACTIONS = {"Escape": 0, "Tab": 0, "Q": 1, "E": 2, "I": 3, "K": 4, "J": 5, "M": 6, "Left": 7, "Right": 7, "Up": 7, "Down": 7,

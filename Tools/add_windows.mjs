@@ -884,9 +884,13 @@ if (step("widgets")) {
     ${VIS(HV("QuestRing"), `(select (and qin (Widget|IsChecked :self ${E("Check4")})) "HitTestInvisible" "Collapsed")`)}
     (else
       ${VIS(HV("QuestRing"), "Collapsed")}))
-  ; Maßstab: 500 Schritt = 35000 cm
+  ; Maßstab: 1 Schritt = 70 cm (500 Schritt = 350 m); größte Länge aus 500/200/100/50/20/10 Schritt, deren Leiste ≤ 400 px bleibt
   (bind (bw bh) (Math|Vector2D|BreakVector2D (Widget|GetDesiredSize :self ${E("MapBox")})))
-  (Layout|SizeBox|SetWidthOverride :self ${E("ScaleBar")} :InWidthOverride (Math|Float|Clamp(Float) (/ (* 35000.0 bw) (Math|Float|Max(Float) ${HV("Extent")} 1.0)) 4.0 400.0)))`);
+  (bind perStep (/ (* 70.0 bw) (Math|Float|Max(Float) ${HV("Extent")} 1.0)))
+  (bind n (select (<= (* perStep 500.0) 400.0) 500 (select (<= (* perStep 200.0) 400.0) 200 (select (<= (* perStep 100.0) 400.0) 100
+    (select (<= (* perStep 50.0) 400.0) 50 (select (<= (* perStep 20.0) 400.0) 20 10))))))
+  (Layout|SizeBox|SetWidthOverride :self ${E("ScaleBar")} :InWidthOverride (Math|Float|Max(Float) (* perStep (Math|Conversions|ToFloat(Integer) n)) 4.0))
+  (Widget|SetText(Text) :self ${E("ScaleText")} :InText ${TXT(FMT("map_scale_n", "(Utilities|String|ToString(Integer) n)"))}))`);
     await compile(BPP(B));
   }
   // Gegenstandswerte (Herstellen rechts oben)
@@ -1048,7 +1052,7 @@ const SBI = UIHUD("SelectedBlueprintInfo");
 if (step("hud")) {
   // parameterlose Hilfsfunktionen vorab anlegen (Aufrufe stehen teils vor ihrer Definition; mit Parametern: setup_windows.py)
   for (const fn of ["HotbarTint", "FitInventory", "LayoutCrafting", "SelectDefaultQuest", "CraftSelected", "ToggleTrack", "RefreshQuestDetail",
-    "RefreshCrafting", "RefreshSelected", "AshTestEnableMap"]) await ensureFn(WBP, fn);
+    "RefreshCrafting", "RefreshSelected", "AshTestEnableMap", "UnfitInventory", "ContainerTitleOf"]) await ensureFn(WBP, fn);
   await writeFn(WBP, "AshBuild", `(fn AshBuild ()
   ; Umbau der geerbten ESRPG-Bauteile nach CreateHUD (BP_AshHUD): 1) HUD „Hexer-Grundriss“ (Task 3, AshBuildHud), 2) Fensterebene
   ; (Task 4, EnsureFrames: Rahmen, Hintergrund, ESRPG-Fenster in die NamedSlots umgehängt), 3) Stil, 4) Tasten und Fenster-Wächter
@@ -1166,7 +1170,10 @@ if (step("hud")) {
     (Widget|Panel|AddChild :self (Class|WBPAshWindowFrame|GetLeft :self fInventar) :Content col)
     (Variables|Default|SetLeftCol col)
     (Variables|Default|SetInvHolder holder)
-    ; Inventar gleich in den Rahmen (sonst stünde es an Stationen an der ESRPG-Stelle mitten im Bild)
+    ; ESRPG-Platz des Inventars merken (Fenster ohne Ash-Rahmen – Beute, Handel – zeigen es dort, InvHome), dann in den Rahmen
+    (bind invSlot (Slot|SlotasCanvasSlot :Widget ${INV}))
+    (Variables|Default|SetInvLayout (Layout|CanvasSlot|GetLayout :self invSlot))
+    (Variables|Default|SetInvZ (Layout|CanvasSlot|GetZOrder :self invSlot))
     (CallFunction|Fill :Holder holder :Content ${INV})
     (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self ${INV}) :Columns 5)
     (CallFunction|FitInventory)
@@ -1304,20 +1311,48 @@ if (step("hud")) {
   (bind bar (or (not full) ${IS("Window", WLIT("Inventar"))}))
   (Widget|SetRenderOpacity :self ${UIHUD("HotBar")} :InOpacity (select bar 1.0 0.0))
   (Widget|SetRenderOpacity :self ${HV("WBPAshHotbarLabels")} :InOpacity (select bar 1.0 0.0))
+  ; Inventar: Schnellleiste samt Namen 40 px höher (innerhalb der Rahmenlinie), Fußzeile darüber (frei vom Lichtplatz)
+  (bind inInv ${IS("Window", WLIT("Inventar"))})
+  (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget ${UIHUD("HotBar")}) :InPosition ${V2("0.0", "(select inInv -82.0 -42.0)")})
+  (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget ${HV("WBPAshHotbarLabels")}) :InPosition ${V2("0.0", "(select inInv -60.0 -20.0)")})
+  (Layout|VerticalBoxSlot|SetPadding :self (Slot|SlotasVerticalBoxSlot :Widget (Class|WBPAshWindowFrame|GetFooter :self ${FRAME("Inventar")})) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 28.0 (select inInv 140.0 16.0)))
   (bind box (Class|UIInventory|GetItemSlotsBox :self ${INV}))
   (switch Utilities|FlowControl|Switch|SwitchonE_AshWindow Window
+    ${["None", "Fertigkeiten", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"].map(w => `(:${W(w)}
+      (CallFunction|InvHome))`).join("\n    ")}
     (:${W("Inventar")}
       (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})
       (CallFunction|SetSlotColumns :Box box :Columns 5)
       (Class|WBPAshWindowFrame|SetTab :self ${FRAME("Inventar")} :Index 0)
       (CallFunction|FitInventory))
     (:${W("Tagebuch")}
+      (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})
       (Class|WBPAshQuestList|Refresh :self ${HV("QuestList")})
       (CallFunction|SelectDefaultQuest))
     (:${W("Karte")}
+      (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})
       (Class|WBPAshMapView|Refresh :self ${HV("MapView")}))
     (:${W("Herstellen")}
       (CallFunction|LayoutCrafting))))`);
+  await writeFn(WBP, "InvHome", `(fn InvHome ()
+  ; Fenster ohne Ash-Rahmen (Beute, Handel, Dialog …, bis Task 5 sie rahmt): Inventar zurück an den gemerkten ESRPG-Platz in der
+  ; Wurzel-Leinwand, 6 Spalten, Breite 640, ESRPG-Kopfzeile wieder sichtbar
+  (bind inv ${INV})
+  (if (Utilities|Operators|NotEqual(!=) (Widget|GetParent :self inv) ${HV("HudCanvas")})
+    (Widget|RemovefromParent :self inv)
+    (bind s (CanvasPanel|AddChildtoCanvas :self ${HV("HudCanvas")} :Content inv))
+    (Layout|CanvasSlot|SetLayout :self s :InLayoutData ${HV("InvLayout")})
+    (Layout|CanvasSlot|SetZOrder :self s :InZOrder ${HV("InvZ")})
+    (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self inv) :Columns 6)
+    ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetCoinsText :self inv))`, "SelfHitTestInvisible")}
+    (CallFunction|UnfitInventory)))`);
+  await ensureFn(WBP, "UnfitInventory");
+  await writeFn(WBP, "UnfitInventory", `(fn UnfitInventory ()
+  (bind root (Class|BFLAshUI|FindRoot :Widget (Class|UIInventory|GetItemSlotsBox :self ${INV})))
+  (bind sb (Utilities|Casting|CastToSizeBox :Object root)
+    (:then
+      (Layout|SizeBox|SetWidthOverride :self sb :InWidthOverride 640.0))
+    (:CastFailed)))`);
   await ensureFn(WBP, "FitInventory");
   await writeFn(WBP, "FitInventory", `(fn FitInventory ()
   ; ESRPG-Inventar (Wurzel SizeBox 640 breit) auf die Spaltenbreite 576 = 5 Fächer à 96 px (Spaltenzahl per SetSlotColumns)
@@ -1334,6 +1369,9 @@ if (step("hud")) {
   ; Station: an der Figur nur Herstellen, Werkbank (WBP_AshWorkbenchContainer) + Reparieren, andere Stationen mit Fach (Lagerfeuer,
   ; Ofen …) + Lager; das Inventar wandert dann in die linke Spalte der zweiten Seite (Shared), das Behälter-Fenster rechts daneben
   (bind f ${FRAME("Herstellen")})
+  (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})
+  (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self ${INV}) :Columns 5)
+  (CallFunction|FitInventory)
   (bind cs (Slot|SlotasCanvasSlot :Widget ${UIHUD("CraftingList")}))
   (Layout|CanvasSlot|SetAnchors :self cs :InAnchors (Utilities|Struct|MakeAnchors :Minimum ${V2("0.0", "0.0")} :Maximum ${V2("1.0", "1.0")}))
   (Layout|CanvasSlot|SetOffsets :self cs :InOffset (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))
@@ -1830,11 +1868,22 @@ if (step("hud")) {
   ${STYLE_TEXT("(Class|UIJournal|GetNoteText :self journal)", "Erzaehl", "24.0", "sText")}
   ${STYLE_TEXT("(Class|UIJournal|GetQuestProgressText :self journal)", "Fliess", "19.0", "sText")}
   (Class|TextLayoutWidget|SetJustification :self (Class|UIJournal|GetQuestProgressText :self journal) :Justification "Left")
-  ${STYLE_TEXT(`(Class|UISelectedBlueprintInfo|GetSelectedBlueprintName :self ${SBI})`, "Titel", "25.0", "sText")}
+  ${STYLE_TEXT(`(Class|UISelectedBlueprintInfo|GetSelectedBlueprintName :self ${SBI})`, "Titel", "21.0", "sText")}
+  (Class|TextLayoutWidget|SetAutoWrapText :self (Class|UISelectedBlueprintInfo|GetSelectedBlueprintName :self ${SBI}) :AutoWrapText true)
+  (bind reqLabel (Utilities|Casting|CastToTextBlock :Object (Widget|Panel|GetChildAt :self (Widget|GetParent :self (Class|UISelectedBlueprintInfo|GetRequiredItemsBox :self ${SBI})) :Index 0))
+    (:then
+      (Class|TextLayoutWidget|SetAutoWrapText :self reqLabel :AutoWrapText true)
+      (CallFunction|ContainerTitleOf))
+    (:CastFailed
+      (CallFunction|ContainerTitleOf))))`);
+  await writeFn(WBP, "ContainerTitleOf", `(fn ContainerTitleOf ()
+  ; Behälter-Fenster der Station/Truhe restylen und betiteln (eigene Funktion: der Cast davor beendet den Ablauf)
+  ${STYLE}
   (bind container (Variables|State|GetLootContainerWidget))
   (if ${VALID("container")}
     (CallFunction|Restyle :Root container :Scope "${SCOPE_WIN}")
     (CallFunction|ContainerTitle :Container container)))`);
+
   await ensureFn(WBP, "ContainerTitle");
   await writeFn(WBP, "ContainerTitle", `(fn ContainerTitle (Container)
   ; Titel der Ash-Fach-Fenster aus ST_Ash_UI (erstes Textfeld unter der Wurzel: SizeBox > Border > VerticalBox > [HorizontalBox >] Text)
