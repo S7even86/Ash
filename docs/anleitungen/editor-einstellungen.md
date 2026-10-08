@@ -628,3 +628,14 @@ auf die Textur › **Reimport**. Danach müssen in der Textur stehen: Texture Gr
 
 **Tabellen und Skript:** `setup_ui_style.py` füllt `DT_AshUiStyle` und `DT_AshPlaces` nur, wenn sie neu sind oder Zeilen fehlen
 (Saat: `Tools/ash_tables/ash_ui_style.csv`, `ash_places.csv`). Danach gilt, was im Editor steht – deine Änderungen bleiben.
+
+## 30. Menüs: Hauptmenü-Bild, Ladebilder, Einstellungs-Slot, Spielstart (Interface Task 6)
+
+- **Hauptmenü-Bild:** Textur `Content/Ash/UI/Menus/T_AshMenu_Siegel` (links 35–40 % bewusst dunkel fürs Band). Austauschen: neue Textur gleichen Namens importieren (UI-Gruppe, keine Mips) – das Band (`WBP_AshMenuBand`, Element `Bg`) holt sie per Name. Drift: Funktion `Drift` in `WBP_AshMenuBand` (eine Runde 90 s, 9 × 5 px).
+- **Ladebilder und Tipps:** `Content/Ash/UI/Menus/WBP_AshLoadingScreen` → Class Defaults → `Random Images` (Wald, Archiv, Gebirge) und `Random Tips` (Texte aus `ST_Ash_UI`, Zeilen `tip_1`…`tip_7` in `Tools/ash_tables/ash_ui_strings.csv`). Angebunden über `BP_AshGameInstance` → Funktion `AddLoadingScreen`.
+- **Spielstart:** Project Settings → Maps & Modes: `Game Default Map = L_AshMainMenu`, `Game Instance Class = BP_AshGameInstance` (steht in `Ash/Config/DefaultEngine.ini`, wirkt nach Editor-Neustart). Die Hauptmenü-Karte (Kopie von `Demo_Menu`) hat in den World Settings den GameMode `BP_AshGameMode_MainMenu` (HUD `BP_AshHUD_MainMenu` → `WBP_AshMainMenu`).
+- **Figurwahl:** `BP_AshGameInstance` → Class Defaults → `Player Character Classes` (0 = Mann `BP_AshPlayerCharacter`, 1 = Frau `BP_AshPlayerCharacter_F`; die Frau trägt bis zur MetaHuman-Montage dieselbe Gestalt).
+- **Welt eröffnen (Host):** Startwerte in `BP_AshGameInstance` → `Host Max Players`, `Host Day Length`, `Host Weather`, `Host Storm`.
+- **Einstellungs-Slot:** Spielstand-Slot `AshSettings` (`Ash/Saved/SaveGames/AshSettings.sav`), Felder in `Content/Ash/Core/BP_AshSettingsSave` (`AshFovFP`, `AshFovTP`, `AshTextSize`, …; Standardwerte = Class Defaults). Zeilen und Seiten des Einstellungsfensters: `Tools/add_menus.mjs` (Tabelle `SET`/`PAGES`), Texte `set_*` in `ash_ui_strings.csv`. Zum Zurücksetzen die Datei `AshSettings.sav` löschen.
+- **Pause:** `BP_AshHUD` → Class Defaults → `Pause Menu Widget Class = WBP_AshPauseMenu` (die Welt läuft weiter).
+- **Slice-Ende testen:** im Spiel Konsole `ke * AshTestSliceEnd`; die Rückmelde-Adresse steht in `BP_AshGameState` → Class Defaults → `Slice Feedback Url`.

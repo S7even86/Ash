@@ -497,6 +497,8 @@ if (step("widgets")) {
     (Widget|Panel|AddChild :self ${E("HintBox")} :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT('"Esc"')} :Verb ${ST("me_resume")})))
   ${VIS(E("Bg"), `(select Pause "Collapsed" "HitTestInvisible")`)}
   ${VIS(E("SealBox"), `(select Pause "Collapsed" "HitTestInvisible")`)}
+  ; Pause: ohne Siegel und Titel, damit Liste, Gruppe und Chip in 1080 px passen
+  ${VIS(E("TitleText"), `(select Pause "Collapsed" "HitTestInvisible")`)}
   ${VIS(E("SubtitleText"), `(select Pause "Collapsed" "HitTestInvisible")`)}
   ${VIS(E("VersionText"), `(select Pause "Collapsed" "HitTestInvisible")`)}
   ${VIS(E("ChipText"), `(select Pause "HitTestInvisible" "Collapsed")`)}
@@ -511,7 +513,7 @@ if (step("widgets")) {
   (bind it (UserInterface|CreateWidget :Class "${CLS("WBP_AshMenuItem")}" :OwningPlayer (Widget|GetOwningPlayer)))
   (Class|WBPAshMenuItem|Setup :self it :NewId NewId :Label Label :Sub Sub :NewBand self :NewDim NewDim)
   (bind s (Panel|AddChildtoVerticalBox :self ${E("List")} :Content it))
-  (Layout|VerticalBoxSlot|SetPadding :self s :InPadding (Utilities|Struct|MakeMargin 0.0 6.0 0.0 6.0))
+  (Layout|VerticalBoxSlot|SetPadding :self s :InPadding (Utilities|Struct|MakeMargin 0.0 4.0 0.0 4.0))
   (Layout|VerticalBoxSlot|SetHorizontalAlignment :self s :InHorizontalAlignment "HAlign_Left")
   (return it))`);
     await writeFn(BPP(B), "AddGap", `(fn AddGap ()
@@ -1075,7 +1077,7 @@ if (step("menus")) {
   (Widget|SetText(Text) :self ${E("HintText")} :InText ${ST("end_hint")})
   ${STYLE_TEXT(E("HintText"), "Fliess", "14.0", "sTextDim")}
   ${["TitleText", "SealBox", "Lines", "Buttons", "HintText"].map(n => `(Widget|SetRenderOpacity :self ${E(n)} :InOpacity 0.0)`).join("\n  ")}
-  ${SETV("T", "0.0")}
+  ${SETV("T", "(Utilities|Time|GetRealTimeSeconds)")}
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Reveal" :Time 0.05 :bLooping true)
   (Class|PlayerController|SetShowMouseCursor :self (Widget|GetOwningPlayer) :bShowMouseCursor true)
   (Input|SetInputModeUIOnly (Widget|GetOwningPlayer))
@@ -1089,8 +1091,8 @@ if (step("menus")) {
             (Widget|SetText(Text) :self ${E("Line1")} :InText ${ST("end_killed")})))))
     (:CastFailed)))`);
     await writeFn(BPP(B), "Reveal", `(fn Reveal ()
-  ${SETV("T", `(+ ${HV("T")} 0.05)`)}
-  (bind t ${HV("T")})
+  ; Zeit seit dem Öffnen in Echtzeit (T = Startzeit; der Zeitgeber feuert bei wenigen Bildern je Sekunde seltener als 20×/s)
+  (bind t (- (Utilities|Time|GetRealTimeSeconds) ${HV("T")}))
   (Widget|SetRenderOpacity :self ${E("TitleText")} :InOpacity ${CLAMP01("(/ (- t 0.5) 0.5)")})
   (Widget|SetRenderOpacity :self ${E("SealBox")} :InOpacity ${CLAMP01("(/ (- t 1.0) 0.6)")})
   (Widget|SetRenderOpacity :self ${E("Lines")} :InOpacity ${CLAMP01("(/ (- t 2.0) 0.6)")})
