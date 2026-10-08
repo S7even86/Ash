@@ -1,5 +1,7 @@
 # Offene Punkte gesamt – Stand 06.10.2026 nachts
 
+> **Abgelöst am 09.10.:** Reihenfolge und offene Punkte stehen jetzt in `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md` (Roadmap A–I), die offenen Handtests auf der gemeinsamen Abnahme-Seite (Schritt C). Tal-Punkte ruhen bis zum Tal-Neubau (Schritt H). Diese Liste bleibt als Nachschlagewerk.
+
 Alle offenen Punkte aus den Übergaben (Mapbau, P6, Crafting/Wasser), den Testseiten-Datenbanken, den Checklisten, Ledgern, dem Gedächtnis und dem Git-Stand, in der Reihenfolge zum Abarbeiten. Erzeugt von `Tools/build_offene_punkte.py`; Seite zum Abhaken: docs/tests/seiten/ash-offene-punkte.html (Artifact, Datenbank-Sammlung `punkte`).
 
 Wer: **du** = braucht dich · **Claude** = läuft ohne dich · **gemeinsam** · **Info** = geparkt.

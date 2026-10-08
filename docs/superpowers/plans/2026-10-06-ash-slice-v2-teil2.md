@@ -253,6 +253,8 @@ Erfahrung je Stufe: `XPPerLevel = [20, 40, 70, 110, 160, 220, 290, 370, 460, 560
 
 ## Paket 13
 
+> **09.10.:** Das Interface wurde vor 7e/8 gebaut, mit Platzhaltern für alles, was erst später kommt (Tod, Bauen, Speichern, Quests, Zauber). Neue Reihenfolge aller Pakete: `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md`.
+
 ### Task 6: Interface – HUD, Fenster, Menüs (eigener Plan)
 
 Eigener Umsetzungsplan `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md` (07.10.): sechs Tasks – Stil-Grundlage (Schriften, Farben, Pinsel, `BFL_AshUI`; läuft **vor Paket 9**), HUD-Gerüst mit Umbauweg (Entscheidung 0008), HUD „Hexer-Grundriss“, Fenster Teil 1 (Inventar, Tagebuch, Karte, Herstellen), Fenster Teil 2 (Fertigkeiten, Dialog und Abstimmung, Handel, Bauen, Beute, Tod, Zauberbuch, Schlafen, Vision), Menüs (Hauptmenü, Figurwahl, Pause, Einstellungen, Koop, Slice-Ende, Verbindungsfehler). Grundlage: `docs/proposals/2026-10-06-interface-vorgabe-hud.md` und `…-fenster.md`. Baut auf Paket 7e, 8 und 9–12; liefert `WBP_AshSliceEnd` (Task 5 ruft `SliceEndStart`), `WBP_AshPauseMenu` (Task 1 nutzt den Knopf „Fertigkeiten“), Stil-Grundlage für `WBP_AshSkillsWindow` (Task 1) und `WBP_AshVote` (Task 5). Abnahme und Tag `week-13` stehen dort.
