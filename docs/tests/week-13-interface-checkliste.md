@@ -37,3 +37,27 @@ gestrichelter Kreis (Paket 12). Mitspieler erscheinen ohne Tag. Ohne getaggte Ac
 - [ ] **hu12** Log unten links: Steine aufheben: „+ 3× Stone“ mit Symbol (Namen aus ESRPG noch englisch); an der Werkbank etwas herstellen: „+… Erfahrung Holz“. Die Zeilen verschwinden nach einigen Sekunden.
 - [ ] **hu13** Hinweise: Eine Kiste anschauen: in der Mitte unter dem Punkt „[E] Open Crate“ im Kasten. Unten rechts: am Bett „E Schlafen · überspringt die Nacht“ (abends) bzw. „E Ausruhen“ (tags), im Wasser „Leer Auftauchen“, mit Lock-on „Alt Rolle“. Passt das?
 - [ ] **hu14** 21:9 auf deinem Monitor: Play im Vollbild auf dem Breitbild-Monitor: alles mit gleichem Randabstand, nichts abgeschnitten, die Mitte frei.
+
+## Fenster 1 (Inventar, Tagebuch, Karte, Herstellen)
+
+Vorlage: Vorschläge 17/18/19/20 der Seite „Ash Interface Fenster“, Werte in `docs/proposals/2026-10-06-interface-vorgabe-fenster.md`
+§1–§5. Kontrollbilder (1920 × 1080, Task 4): `inventar.png`, `inventar-zauberbuch.png`, `inventar-tooltip.png`, `tagebuch.png`,
+`karte.png`, `herstellen-figur.png`, `herstellen-werkbank.png`, `herstellen-lagerfeuer.png` unter `docs/tests/bilder/interface/`.
+Eine Demo-Quest für das Tagebuch startet `ke * AshTestQuest` (Konsole im Play-Fenster).
+
+- [ ] **fe1** Anordnung Inventar: links Raster (5 breit) mit Knöpfen Benutzen · Fallenlassen · Herstellen, Mitte Figur mit Kopf/Brust/Hände/Beine/Füße/Rucksack rechts daneben, rechts Beruf, Leben/Ausdauer und Werteliste. Wie Vorschlag 17? Fehlen dir die linken Plätze (Waffe, Werkzeug, Fernwaffe, Köcher – gibt es in ESRPG nicht, Waffen liegen in der Schnellleiste)?
+- [ ] **fe2** Lesbarkeit: Fenstername, Reiter, Werte, Fußzeile auf dem abgedunkelten, unscharfen Hintergrund gut lesbar? Zu dunkel oder zu hell?
+- [ ] **fe3** Tasten: Tab öffnet das Inventar und schließt jedes Fenster, J Tagebuch, M Karte, Esc schließt; I im offenen Inventar schließt es, J aus dem Inventar wechselt direkt. Fühlt sich das natürlich an?
+- [ ] **fe4** Reiter mit Q/E: im Inventar Rucksack ↔ Zauberbuch (Zauberbuch zeigt nur „kommt mit Paket 10“), an der Werkbank Herstellen ↔ Reparieren; auch per Klick. Kein Emote-Menü dabei.
+- [ ] **fe5** Inventar-Logik wie vorher: Stapel ziehen, ausrüsten (Rechtsklick), aus dem Inventar in die Schnellleiste und zurück, nach draußen ziehen = fallen lassen. Enter auf einem überfahrenen Platz benutzt ihn, R lässt ihn fallen, C blendet die Werteliste aus/ein.
+- [ ] **fe6** Bauteile farblich abgesetzt: ein Holzfundament (ocker) und eine Steinwand (schiefer) im Inventar, in der Schnellleiste und in der Rezeptliste – erkennst du sie auf einen Blick?
+- [ ] **fe7** Tooltip: über einem Gegenstand erscheint der Tooltip im dunklen Ash-Kasten mit Goldlinie. Passt das?
+- [ ] **fe8** Tagebuch: `ke * AshTestQuest`, dann J: links „Nebenquests“ mit der Quest und Rauten (gefüllt = erledigt), Mitte Kennzeile, Ziele, Belohnung (Platzhalter bis Paket 12), Knöpfe Verfolgen · Auf der Karte, rechts Titel und Erzähltext. F schaltet Verfolgen. Vermisst du den Kartenausschnitt?
+- [ ] **fe9** Karte als Pergament: M zeigt die Karte in Grün-Sepia mit Vignette; Legende unten links schaltet Orte; unten rechts der Maßstab „500 Schritt“. Gefällt dir das Pergament?
+- [ ] **fe10** Orte auf der Karte (im Tal, L_AshValley): unbekannte Orte gedimmt mit „?“, nach einem Besuch mit Namen; Überfahren zeigt unten den Infokasten. (Auf L_AshTests liegen die Orte außerhalb der Karte.)
+- [ ] **fe11** Herstellen an der Figur: Tab, dann Knopf „Herstellen“: Rezepte in Gruppen (Werkzeug, Waffen, … Fundamente, Wände …), Statuszeile grün „Alle Teile da“ oder rot „Holz fehlt 2“, rechts Qualität. Ist der Weg über den Knopf in Ordnung oder willst du eine eigene Taste?
+- [ ] **fe12** Herstellen an der Werkbank: Reiter Herstellen · Reparieren; im Reiter Reparieren das Inventar links und das Werkbank-Fach mit den Knöpfen Reparieren / Alle reparieren rechts. Reparieren geht wie vorher?
+- [ ] **fe13** Herstellen am Lagerfeuer: Reiter Herstellen · Lager; im Lager Inventar und Brennstoff-/Kochfächer; die Brennstoffleiste zeigt an/aus.
+- [ ] **fe14** Anheften: Rezept wählen, F (oder Knopf Anheften): rechts im HUD steht „Name · n von m Zutaten“; zweites F (Knopf heißt dann „Lösen“) nimmt es weg. Brauchbar?
+- [ ] **fe15** Koop: beim Mitspieler zeigt sein Inventar seine Werte (Hunger, Nässe, Müdigkeit) und sein Rucksack, nicht die des Hosts.
+- [ ] **fe16** Behälter-Fenster: Werkbank-Fach, Brunnen („Behälter füllen“) und Wasserfass in Ash-Optik mit deutschem Titel, Knöpfe im Ash-Stil.

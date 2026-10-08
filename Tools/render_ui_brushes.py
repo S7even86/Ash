@@ -8,7 +8,8 @@ Pillow, nichts aus Spielen oder Asset-Paketen. Werte aus HUD-Vorgabe §3 und Fen
 - Kontaktbogen docs/tests/bilder/interface/stil-pinsel.png für S7even.
 Braucht die Schriften aus Tools/fetch_ui_fonts.py (G:/AshLager/Fonts/).
 Aufruf:  python Tools/render_ui_brushes.py          (alles rendern + Kontaktbogen + Prüfung)
-         python Tools/render_ui_brushes.py --check  (nur prüfen)"""
+         python Tools/render_ui_brushes.py --check  (nur prüfen)
+         python Tools/render_ui_brushes.py --siegel (nur das HUD-Siegel-Medaillon aus docs/concept-art)"""
 import json
 import os
 import random
@@ -20,6 +21,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import fetch_ui_fonts as ff
 
 PINSEL_DIR = "G:/AshLager/UI/brushes"
+SIEGEL = "G:/Game/docs/concept-art/ash-hud-siegel-A-v1.png"  # Konzept-Siegel A (S7even 07.10.) ersetzt das gezeichnete Medaillon
 SYMBOL_DIR = "G:/AshLager/UI/icons"
 BOGEN = "G:/Game/docs/tests/bilder/interface/stil-pinsel.png"
 S = 4  # Überabtastung für weiche Kanten
@@ -276,8 +278,14 @@ def ring_maske():
 
 
 def medaillon():
-    """Eisen-Medaillon mit eigenem Siegel: Kreis mit drei Schnitten (oben, rechts unten, links unten) und Mittel-Rune
-    (Stab mit Raute oben und zwei wechselseitigen Ästen) – eigene Form."""
+    """HUD-Siegel: liegt das Konzept-Siegel A vor (docs/concept-art, S7even 07.10.), wird es auf den sichtbaren Kreis
+    beschnitten und auf 216 px gebracht – gleicher Pinselname „Medallion“, darum kein Blueprint-Umbau. Sonst das alte
+    gezeichnete Eisen-Medaillon (Kreis mit drei Schnitten und Mittel-Rune) als Rückfall."""
+    if os.path.isfile(SIEGEL):
+        im = Image.open(SIEGEL).convert("RGBA")
+        l, t, r, b = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+        cx, cy, h = (l + r) / 2, (t + b) / 2, max(r - l, b - t) / 2 + 4
+        return im.crop((round(cx - h), round(cy - h), round(cx + h), round(cy + h))).resize((216, 216), Image.LANCZOS)
     img, d = neu(216, 216)
     c = 108 * S
     d.ellipse([c - 92 * S, c - 92 * S, c + 92 * S, c + 92 * S], fill=rgba(10, 10, 12, .92))
@@ -406,6 +414,21 @@ def zettel():
     return ueber(schatten(papier, 6, 0.35, (3, 5)), papier)
 
 
+def silhouette():
+    """Figur im Inventar (Fenster-Vorgabe §2 / §20 Punkt 1: ESRPG UI_Character rendert keine Vorschau): Vorderansicht einer
+    stehenden Figur, Fläche Text #EFE9DC 14 %, Umriss Goldton 35 %; eigene Zeichnung, 300 × 600 bei 1080p (2× = 600 × 1200)."""
+    img, d = neu(600, 1200)
+    p = lambda pts: [(x * 2 * S, y * 2 * S) for x, y in pts]
+    koerper = [(150, 92), (178, 98), (186, 112), (232, 128), (248, 150), (262, 270), (270, 352), (256, 356), (238, 276), (226, 196),
+               (214, 300), (208, 330), (212, 448), (204, 560), (214, 584), (166, 586), (164, 560), (158, 360), (150, 340)]
+    koerper = koerper + [(300 - x, y) for x, y in reversed(koerper)]
+    flaeche = TEXT[:3] + (36,)
+    rand = GOLD[:3] + (90,)
+    d.polygon(p(koerper), fill=flaeche, outline=rand, width=4 * S)
+    d.ellipse([236 * S, 44 * S, 364 * S, 192 * S], fill=flaeche, outline=rand, width=4 * S)
+    return klein(img)
+
+
 def hex_knopf():
     img, d = neu(96, 96)
     pts = [(48 + 44 * cos(radians(-90 + 60 * k)), 48 + 44 * sin(radians(-90 + 60 * k))) for k in range(6)]
@@ -455,6 +478,7 @@ PINSEL = {
     "Hex": hex_knopf,
     "TintWood": lambda: toenung(BUILD_WOOD),
     "TintStone": lambda: toenung(BUILD_STONE),
+    "Silhouette": silhouette,
 }
 
 
@@ -855,7 +879,7 @@ def rendern():
 # Maße, die Vorgabe oder Brief nennen (2×-Pixel); Symbole immer 96 × 96
 MASSE = {"HealthBar": (692, 54), "CompassStrip": (2048, 100), "Medallion": (216, 216), "Parchment": (1024, 1024),
          "Vignette": (1024, 576), "Corner": (46, 46), "Ring": (92, 92), "RingMask": (92, 92), "Reticle": (32, 32),
-         "TintWood": (64, 64), "TintStone": (64, 64)}
+         "TintWood": (64, 64), "TintStone": (64, 64), "Silhouette": (600, 1200)}
 
 
 def pruefen():
@@ -892,6 +916,11 @@ def pruefen():
 
 
 if __name__ == "__main__":
+    if "--siegel" in sys.argv:  # nur das Siegel-Medaillon neu schreiben (Paket 13, HUD-Siegel)
+        os.makedirs(PINSEL_DIR, exist_ok=True)
+        medaillon().save(f"{PINSEL_DIR}/T_AshUI_Medallion.png", optimize=True)
+        print(f"Siegel-Medaillon geschrieben: {PINSEL_DIR}/T_AshUI_Medallion.png")
+        sys.exit(0)
     if "--check" not in sys.argv:
         rendern()
     sys.exit(1 if pruefen() else 0)

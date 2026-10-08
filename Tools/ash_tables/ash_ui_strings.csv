@@ -92,3 +92,78 @@ hud_sleep_hint,Du schläfst · {0} von {1} · WASD Aufstehen,You are asleep · {
 hud_recipe,{0} · {1} von {2} Zutaten,{0} · {1} of {2} ingredients
 hud_light_slot,Fackel oder Laterne,Torch or lantern
 hud_enemy_level,{0} · Stufe {1},{0} · Level {1}
+win_crafting,Herstellen,Crafting
+tab_backpack,Rucksack,Backpack
+tab_storage,Lager,Storage
+win_spellbook_later,Das Zauberbuch kommt mit Paket 10.,The spellbook arrives with package 10.
+val_hunger,Hunger,Hunger
+val_thirst,Durst,Thirst
+val_temp,Temperatur,Temperature
+val_wet,Nässe,Wetness
+val_fatigue,Müdigkeit,Fatigue
+val_insulation,Kälteschutz,Cold protection
+val_armor,Rüstung,Armour
+val_weight,Gewicht,Weight
+val_damage,Schaden,Damage
+val_chop,Fällen,Chopping
+val_durability,Haltbarkeit,Durability
+val_values,Werte,Values
+prof_level,Stufe {0},Level {0}
+prof_next,nächste Stufe {0} %,next level {0} %
+prof_line,{0} · Stufe {1} · {2} %,{0} · level {1} · {2} %
+prof_Holz,Holz und Bauhandwerk,Wood and building
+prof_Leder,Leder und Schneidern,Leather and tailoring
+prof_Schmieden,Schmieden,Smithing
+eq_head,Kopf,Head
+eq_body,Brust,Chest
+eq_hands,Hände,Hands
+eq_legs,Beine,Legs
+eq_feet,Füße,Feet
+eq_backpack,Rucksack,Backpack
+journal_day,Tag {0} · {1},Day {0} · {1}
+journal_goals,Ziele,Objectives
+journal_reward,Belohnung,Reward
+journal_reward_none,noch nicht festgelegt,not set yet
+journal_untrack,Nicht verfolgen,Untrack
+journal_empty,Noch keine Einträge.,No entries yet.
+st_active,Aktiv,Active
+st_done,Erledigt,Completed
+st_failed,Gescheitert,Failed
+grp_notes,Notizen,Notes
+map_show,Anzeigen,Show
+map_places,Orte,Places
+map_camps,Lager,Camps
+map_grave,Grab · letzter Tod,Grave · last death
+map_mates,Mitspieler,Players
+map_quest,Questziel,Quest target
+map_own,Eigene Marker,Own markers
+map_scale,500 Schritt,500 paces
+craft_ok,Alle Teile da,All parts available
+craft_missing,{0} fehlt {1},{0} missing {1}
+craft_locked,ab {0} Stufe {1},from {0} level {1}
+craft_in_bag,Im Rucksack: {0},In backpack: {0}
+craft_all,Alle,All
+craft_ten,10,10
+craft_clear,Leeren,Clear
+craft_works,{0} arbeitet hier,{0} is working here
+craft_fuel,Brennstoff,Fuel
+craft_queue,Warteschlange,Queue
+st_workbench,Werkbank,Workbench
+st_campfire,Lagerfeuer,Campfire
+st_furnace,Ofen,Furnace
+st_mortar,Mörser,Mortar
+st_body,Aus der Hand,By hand
+grp_tools,Werkzeug,Tools
+grp_weapons,Waffen,Weapons
+grp_clothes,Kleidung,Clothing
+grp_survival,Überleben,Survival
+grp_material,Material,Materials
+grp_found,Fundamente,Foundations
+grp_walls,Wände,Walls
+grp_roofs,Dächer,Roofs
+grp_doors,Türen und Fenster,Doors and windows
+grp_stations,Stationen,Stations
+grp_furnish,Einrichtung,Furnishing
+st_well,Brunnen,Well
+st_waterstorage,Wasserfass,Water barrel
+grp_done_count,Erledigt ({0}),Completed ({0})
