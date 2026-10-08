@@ -20,6 +20,7 @@ Die Tab-Taste bleibt die Inventar-Taste (Tasten-Entscheidung 07.10.), sie schalt
 Kompass-Marker über Actor-Tags (Ruling Review Task 3; selbstaktivierend, der Kompass sucht alle 5 s): `AshFlag` = Flagge (vergibt
 Paket 8), `AshGrave` + zweiter Tag `AshGraveOf:<Spielername>` = eigenes Grab (Loot-Behälter, 7e), `AshQuestTarget` = Questziel als
 gestrichelter Kreis (Paket 12). Mitspieler erscheinen ohne Tag. Ohne getaggte Actors zeigt der Kompass nur Himmelsrichtungen und Mitspieler.
+**Achtung (Review 07.10.):** Actor-Tags werden nicht repliziert – Paket 7e, 8 und 12 müssen die Tags auch auf dem Client setzen (Klassen-Standardwert, oder Client-RPC/OnRep), sonst sieht nur der Host die Marker.
 
 ## HUD
 
@@ -80,3 +81,26 @@ Hauptmenü-Karte erst nach dem nächsten Editor-Start als Spielstart (Ash/Config
 - [ ] **me12** Welt eröffnen: Spieler 2–4, Tageslänge 30/60/90, Wetter-Häufigkeit, Sturm; Start eröffnet die Welt als Host. (Welt-Werte werden gemerkt; die Übergabe an das Wetter folgt.)
 - [ ] **me13** Verbindungsfehler: Host beendet die Welt → beim Freund Hauptmenü mit Kasten „Der Host hat die Welt beendet.“
 - [ ] **me14** Slice-Ende: `ke * AshTestSliceEnd` – Welt abgedunkelt und unscharf, nacheinander Titel „Ende des Slices“, Siegel, Text, „Danke fürs Testen.“, dann Rückmeldung geben · Weiterspielen · Hauptmenü. Passt der Text?
+
+## Fenster 2 (Fertigkeiten, Dialog und Abstimmung, Handel, Setzen und Hammer, Kiste und Beute, Tod, Zauberbuch, Schlafen, Vision)
+
+Hinweis: Punkte mit „(Verdrahtung)“ gehen erst, wenn der zweite Teil von Task 5 ins HUD eingebaut ist; vorher nur über die Testbefehle.
+
+- [ ] **fz1** Fertigkeiten: K öffnet das Fenster „Fertigkeiten“ (Verdrahtung). Links drei Fertigkeiten gedimmt „kommt mit Paket 9“, darunter „Berufe“ mit deinen drei Berufen (Stufe rechts, grüne Leiste). Klick auf einen Beruf zeigt rechts die Karte „Stufe 3 von 10 · 45 / 70 Erfahrung“. Gut lesbar?
+- [ ] **fz2** Fertigkeiten schließen: Esc schließt, K aus einem anderen offenen Fenster wechselt zu Fertigkeiten (Verdrahtung).
+- [ ] **fz3** Dialog: Gespräch mit einem Händler oder Dorfbewohner – Balken oben und unten, Welt etwas dunkler, Kamera fährt in 0,6 s vor das Gesicht und beim Ende zurück (Verdrahtung). Angenehm oder zu viel Bewegung?
+- [ ] **fz4** Dialog-Antworten: Nummern 1–6, gewählte Antwort gold mit Pfeil; Bedingungen klein in Versalien (z. B. „NAHKAMPF 3“), Etikett „Abstimmung“ bei Gruppen-Antworten (Verdrahtung).
+- [ ] **fz5** Abstimmung (zu zweit): Kasten oben rechts „Abstimmung · einstimmig“, je Spieler eine Zeile mit grün/rot/grau, Sanduhr „noch 42 s“, zwei Knöpfe, Mauszeiger frei; die Tasten 1–6 wechseln weiter die Schnellleiste. Verständlich und fair? Test: `ke * AshTestVote` (Verdrahtung).
+- [ ] **fz6** Handel: Fenster „Handel“, links dein Rucksack, rechts der Händler mit Münzen und „Albrecht · Händler“; Fußzeile „Leer Verkaufen · Enter Kaufen · F Sortieren · Esc Zurück“. Kaufen verringert die Münzen (Verdrahtung).
+- [ ] **fz7** Setzen aus der Schnellleiste: Holzfundament auf einen Platz legen und benutzen – Mitte unten Name, „noch 5 im Stapel“, Tasten Leer Setzen · R Drehen · Esc Abbrechen. Fühlt sich das wie in ARK an?
+- [ ] **fz8** Bauteile farblich erkennbar: Bauteil-Plätze in Inventar und Schnellleiste getönt (Holz bräunlich, Stein grau). Auf einen Blick zu sehen?
+- [ ] **fz9** Ohne Flagge: roter Satz „Ohne Flagge nur Bettrolle und Lagerfeuer“ und Setzen gesperrt (kommt mit Paket 8; bis dahin erscheint der Satz nicht).
+- [ ] **fz10** Hammer-Menü: Hammer auf ein gebautes Holzfundament – Kasten mit Aufheben · Zerstören · Aufwerten · Reparieren und „gibt zurück: 8 Holz“ (Verdrahtung).
+- [ ] **fz11** Truhe: zwei Kästen (links Rucksack, rechts Truhe), „Alles nehmen“ gold leert die Truhe (Verdrahtung).
+- [ ] **fz12** Grab: nach dem Tod am eigenen Grab „Dein Grab · …“, Kopfzeile „Inventar + Schnellleiste“, Restzeit nur wenn das Grab zerfällt; „Alles nehmen“ holt alles zurück.
+- [ ] **fz13** Tod allein: Bild wird grau, Band in der Mitte, „GEFALLEN“ rot, Grabzeile mit Ort, Knopf „Aufwachen · Bettrolle“ mit „in 10 s“; nach 10 s wachst du ohne Klick auf, das Grau ist weg (Verdrahtung: Todesmenü-Klasse). Zu lang oder passend?
+- [ ] **fz14** Am Boden (zu zweit): kommt mit Paket 7e – bis dahin darf der Kasten „noch 24 s · Ein Mitspieler kann dich aufhelfen“ nie erscheinen.
+- [ ] **fz15** Zauberbuch: im Inventar mit Q/E auf den Reiter „Zauberbuch“ (Verdrahtung) – Heilung mit Siegel (Stufe 1, Welt-Mana 10, 5 s), fünf Zeilen „unbekannt“ gedimmt mit Schloss; rechts die Karte mit „Zieht aus der Gegend: 0,3“. Macht „unbekannt“ neugierig?
+- [ ] **fz16** Schlafen: an der Bettrolle schlafen – Hinweis mit Zähler beim Schläfer, Meldung „Mara schläft · 1 von 2“ beim anderen, Blende mit Schrift „Die Nacht vergeht …“ und danach Uhrzeit-Meldung. Klar?
+- [ ] **fz17** Vision: `ke * AshTestVision` – Balken, schwarz ein, drei Sätze nacheinander unten in der Mitte, HUD aus; danach HUD wieder da und Meldung „Neuer Eintrag im Tagebuch“ (Verdrahtung).
+- [ ] **fz18** Englisch: Spiel auf Englisch – kein Text in diesen Fenstern läuft über seinen Kasten hinaus.

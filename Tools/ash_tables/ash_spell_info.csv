@@ -1,0 +1,7 @@
+SpellID,Name,Group,Level,WorldMana,Duration,Effect,Draw,FoundAt,Known,Desc
+Heilung,Heilung,Heilen und Schützen,1,10,5 s,+25 % Leben in 5 s,"0,3",Siegel am Fluss,true,Ein warmer Faden aus Welt-Mana schließt frische Wunden. Die Gegend gibt dafür ein wenig von ihrer Kraft her.
+Unbekannt1,unbekannt,Heilen und Schützen,–,–,–,–,–,–,false,Noch nicht gefunden. Ein Siegel irgendwo im Tal kennt diesen Zauber.
+Unbekannt2,unbekannt,Elementar,–,–,–,–,–,–,false,Noch nicht gefunden. Ein Siegel irgendwo im Tal kennt diesen Zauber.
+Unbekannt3,unbekannt,Elementar,–,–,–,–,–,–,false,Noch nicht gefunden. Ein Siegel irgendwo im Tal kennt diesen Zauber.
+Unbekannt4,unbekannt,Natur,–,–,–,–,–,–,false,Noch nicht gefunden. Ein Siegel irgendwo im Tal kennt diesen Zauber.
+Unbekannt5,unbekannt,Natur,–,–,–,–,–,–,false,Noch nicht gefunden. Ein Siegel irgendwo im Tal kennt diesen Zauber.

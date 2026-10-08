@@ -281,3 +281,50 @@ tip_4,"Tab öffnet das Inventar, J das Tagebuch, M die Karte und K die Fertigkei
 tip_5,Q und E blättern in offenen Fenstern durch die Reiter.,Q and E page through the tabs of open windows.
 tip_6,Jeder Baum lässt sich fällen – das Holz brauchst du für Werkbank und Haus.,Every tree can be felled – you need the wood for workbench and house.
 tip_7,Nasse Kleidung kühlt: Feuer und Dach halten dich warm.,Wet clothes chill you: fire and a roof keep you warm.
+w2_skill_melee,Nahkampf,Melee
+w2_skill_ranged,Fernkampf,Ranged
+w2_skill_magic,Magie,Magic
+w2_skill_later,kommt mit Paket 9,arrives with package 9
+w2_professions,Berufe,Professions
+w2_card_line,Stufe {0} von 10 · {1} / {2} Erfahrung · wächst durch {3},Level {0} of 10 · {1} / {2} experience · grows by {3}
+w2_grows_craft,Herstellen,crafting
+w2_perk_reached,Stufe {0} erreicht,Level {0} reached
+w2_perk_next,Stufe {0} · neue Rezepte,Level {0} · new recipes
+w2_vote_title,Abstimmung · einstimmig,Vote · unanimous
+w2_vote_left,noch {0} s,{0} s left
+w2_vote_hint,"Alle müssen zustimmen. Wer nicht abstimmt, zählt als dagegen.",Everyone has to agree. No vote counts as no.
+w2_vote_yes,dafür,for
+w2_vote_no,dagegen,against
+w2_vote_open,offen,open
+w2_vote_label,Abstimmung,Vote
+w2_dead_title,GEFALLEN,FALLEN
+w2_dead_grave,Dein Grab liegt {0}.,Your grave lies {0}.
+w2_dead_wake,Du wachst an deiner Bettrolle auf,You wake up at your bedroll
+w2_dead_wake_place,Du wachst {0} auf,You wake up {0}
+w2_dead_btn,Aufwachen · {0},Wake up · {0}
+w2_dead_in,in {0} s,in {0} s
+w2_dead_else,sonst: {0},otherwise: {0}
+w2_dead_foot,Fertigkeiten unverändert · Grab auf Karte und Kompass,Skills unchanged · grave on map and compass
+w2_bedroll,Bettrolle,Bedroll
+w2_downed_help,Ein Mitspieler kann dich aufhelfen (E halten),A companion can help you up (hold E)
+w2_place_stack,noch {0} im Stapel,{0} left in the stack
+w2_place_flag,Ohne Flagge nur Bettrolle und Lagerfeuer,Without a flag only bedroll and campfire
+w2_key_cancel,Abbrechen,Cancel
+w2_mallet_pickup,Aufheben,Pick up
+w2_mallet_destroy,Zerstören,Destroy
+w2_mallet_upgrade,Aufwerten,Upgrade
+w2_mallet_refund,gibt zurück: {0},returns: {0}
+w2_loot_store_all,Alles einlagern,Store all
+w2_loot_rest,zerfällt in {0} min,decays in {0} min
+w2_loot_grave_head,Inventar + Schnellleiste,Inventory + hotbar
+w2_chest,Truhe,Chest
+w2_trade_role,Händler,Trader
+w2_col_spell,Zauber,Spell
+w2_col_level,Stufe,Level
+w2_col_mana,Welt-Mana,World mana
+w2_col_dur,Dauer,Duration
+w2_effect,Wirkung,Effect
+w2_draw,Zieht aus der Gegend,Draws from the area
+w2_found,Gefunden,Found
+w2_to_slot,Auf Platz 6 legen,Put on slot 6
+map_scale_n,{0} Schritt,{0} paces
