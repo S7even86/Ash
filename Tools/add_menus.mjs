@@ -89,7 +89,10 @@ function desugar(code) {
   }
   return code;
 }
+// ONLYFN=WBP_X.Fn,WBP_X.Fn2 (Umgebung): nur diese Funktionen neu schreiben (Nacharbeit; die übrigen Schritte bleiben unberührt)
+const ONLYFN = process.env.ONLYFN ? process.env.ONLYFN.split(",") : null;
 async function writeFn(bp, name, code) {
+  if (ONLYFN && !ONLYFN.includes(`${bp.split(".").pop()}.${name}`)) return;
   code = desugar(code);
   const graph = { refPath: `${bp}:${name}` };
   for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
@@ -474,7 +477,7 @@ if (step("widgets")) {
   ${STYLE}
   ${SETV("Menu", "NewMenu")}
   ${SETTEX(E("Bg"), SIEGEL)}
-  (Widget|Transform|SetRenderScale :self ${E("Bg")} :Scale ${V2(1.03, 1.03)})
+  (Widget|Transform|SetRenderScale :self ${E("Bg")} :Scale ${V2(1.01, 1.01)})
   ${SETBRUSH(E("Vignette"), "Vignette")}
   (Appearance|SetBrush :self ${E("Band")} :InBrush ${BRUSH("Band")})
   ${SETBRUSH(E("Seal"), "Medallion")}
@@ -506,10 +509,10 @@ if (step("widgets")) {
   (if (not Pause)
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Drift" :Time 0.05 :bLooping true)))`);
     await writeFn(BPP(B), "Drift", `(fn Drift ()
-  ; langsame Drift des Siegelbilds: eine Runde in 90 s, wenige Pixel
+  ; langsame Drift des Siegelbilds: eine Runde in 90 s, höchstens ±8 px (Scale 1,01 deckt 9,6 px/5,4 px Rand: nie ein Rand, kein Zoom)
   ${SETV("T", `(+ ${HV("T")} 0.05)`)}
   (bind a (* ${HV("T")} 0.0698))
-  (Widget|Transform|SetRenderTranslation :self ${E("Bg")} :Translation ${V2("(* (Math|Trig|Sin(Radians) a) 9.0)", "(* (Math|Trig|Cos(Radians) a) 5.0)")}))`);
+  (Widget|Transform|SetRenderTranslation :self ${E("Bg")} :Translation ${V2("(* (Math|Trig|Sin(Radians) a) 8.0)", "(* (Math|Trig|Cos(Radians) a) 5.0)")}))`);
     await writeFn(BPP(B), "AddItem", `(fn AddItem (NewId Label Sub NewDim)
   (bind it (UserInterface|CreateWidget :Class "${CLS("WBP_AshMenuItem")}" :OwningPlayer (Widget|GetOwningPlayer)))
   (Class|WBPAshMenuItem|Setup :self it :NewId NewId :Label Label :Sub Sub :NewBand self :NewDim NewDim)
