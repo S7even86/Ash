@@ -14,6 +14,7 @@
 #   Setz-Hinweis: ohne Platzierung aus; SetInfo setzt Stapelzeile; Hammer-Menü: „gibt zurück: 8 Holz“, 4 Tastenzeilen
 #   Kiste/Grab: Setup mit Grab + Restzeit, „Alles einlagern“/Tausch aus, „Alles nehmen“ da; Handel: „Albrecht · Händler“, 4 Tasten
 #   Zauberbuch: 6 Zeilen, Heilung bekannt (volle Deckkraft), 5 unbekannt gedimmt, Karte „0,3“
+#   HUD (Phase B Anfang): ke * AshTestVote / AshTestVision, DeathMenuWidgetClass = WBP_AshDeathMenu
 #   Log ohne neue Fehler aus den eigenen Widgets
 import json
 import os
@@ -280,10 +281,29 @@ def s_frame_check():
     drop(n)
 
 
+def s_hud():
+    # Phase B (Anfang): neue HUD-Funktionen über die Konsolen-Vorführungen
+    hud = pc().get_hud().get_editor_property("HUD")
+    hud.call_method("AshTestVoteRun")
+    hud.call_method("AshTestVisionRun")
+    st["hud"] = hud
+
+
+def s_hud_check():
+    hud = st["hud"]
+    vote, vision = hud.get_editor_property("VoteWidget"), hud.get_editor_property("VisionWidget")
+    ok(vote is not None and vis(vote) != "COLLAPSED" and str(vote.get_editor_property("Row0").get_text()).endswith("· dafür"),
+       "HUD: ke * AshTestVote zeigt den Abstimmungskasten")
+    ok(vision is not None and vision.get_editor_property("Playing"), "HUD: ke * AshTestVision spielt die Vision")
+    cls = unreal.load_asset("/Game/Ash/UI/Windows/WBP_AshDeathMenu").generated_class()
+    ok(pc().get_hud().get_editor_property("DeathMenuWidgetClass") == cls, "HUD: DeathMenuWidgetClass = WBP_AshDeathMenu")
+    vote.call_method("HideVote")
+
+
 STEPS = [(5.0, s_skills), (6.0, s_skills_check), (6.2, s_vote), (6.6, s_vote_check), (6.8, s_vision), (7.3, s_vision_early),
          (8.9, s_vision_mid), (16.3, s_vision_end), (16.5, s_death), (20.3, s_death_check), (20.9, s_death_gone),
          (21.1, s_downed), (24.0, s_downed_check), (24.2, s_build), (24.6, s_build_check), (24.8, s_loot_trade), (25.2, s_loot_trade_check),
-         (25.4, s_spells), (26.0, s_spells_check), (26.2, s_frame), (26.6, s_frame_check), (27.1, None)]
+         (25.4, s_spells), (26.0, s_spells_check), (26.2, s_frame), (26.6, s_frame_check), (26.8, s_hud), (28.0, s_hud_check), (28.5, None)]
 
 
 def scan_log():
