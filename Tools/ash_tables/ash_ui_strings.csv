@@ -167,3 +167,117 @@ grp_furnish,Einrichtung,Furnishing
 st_well,Brunnen,Well
 st_waterstorage,Wasserfass,Water barrel
 grp_done_count,Erledigt ({0}),Completed ({0})
+me_continue,Weiterspielen,Continue
+me_new,Neues Spiel,New game
+me_load,Laden,Load
+me_coop,Koop beitreten,Join co-op
+me_settings,Einstellungen,Settings
+me_quit,Beenden,Quit
+me_resume,Weiter,Resume
+me_journal,Tagebuch,Journal
+me_map,Karte,Map
+me_skills,Fertigkeiten und Berufe,Skills and professions
+me_save,Speichern,Save
+me_mainmenu,Hauptmenü,Main menu
+me_title,ASH,ASH
+me_subtitle,Arbeitstitel · Slice 0.1,Working title · Slice 0.1
+me_version,Slice 0.1 · Unreal Engine 5.8,Slice 0.1 · Unreal Engine 5.8
+me_choose,Wählen,Select
+me_nosave,kein Spielstand,no saved game
+me_lastsave,letzter Spielstand: {0},last save: {0}
+me_quit_ask,Das Spiel beenden?,Quit the game?
+me_quit_host,Die Welt endet für alle.,The world ends for everyone.
+me_main_ask,Zurück ins Hauptmenü?,Back to the main menu?
+me_yes,Ja,Yes
+me_cancel,Abbrechen,Cancel
+me_running,Spiel läuft weiter,Game keeps running
+me_group,Gruppe · {0} von 4,Group · {0} of 4
+me_free,Platz frei,Free slot
+me_invite,Einladen über die Steam-Freundesliste,Invite via the Steam friends list
+me_onlyhost,nur der Host,host only
+me_saverule,Speicherregel kommt mit Paket 8,Save rule arrives with package 8
+me_host,Host,Host
+me_back,Zurück,Back
+me_hint_pause,E Wählen · Esc Weiter,E Select · Esc Resume
+pick_title,Deine Figur,Your character
+pick_m,Mann,Man
+pick_f,Frau,Woman
+pick_f_hint,Figur folgt – vorerst gleiche Gestalt,Character follows – same body for now
+pick_go,Ins Tal,Into the valley
+coop_title,Koop · Welten,Co-op · Worlds
+coop_host,Eigene Welt eröffnen,Host your own world
+coop_later,Freundesliste und Einladungscode folgen nach dem Koop-Test.,Friends list and invite code follow after the co-op test.
+host_title,Welt eröffnen,Host a world
+host_players,Spieler,Players
+host_day,Tageslänge,Day length
+host_weather,Wetter-Häufigkeit,Weather frequency
+host_storm,Sturm,Storms
+host_start,Start,Start
+host_min,{0} min,{0} min
+opt_rare,Selten,Rare
+opt_normal,Normal,Normal
+opt_often,Oft,Often
+opt_on,An,On
+opt_off,Aus,Off
+net_host_left,Der Host hat die Welt beendet.,The host has closed the world.
+net_lost,Die Verbindung zum Host ist abgerissen.,The connection to the host was lost.
+net_left,{0} hat die Welt verlassen.,{0} has left the world.
+end_title,Ende des Slices,End of the slice
+end_spared,Du hast den Anführer laufen lassen. Das Dorf atmet auf – doch das Siegel ist noch nicht ganz.,You let the leader go. The village breathes again – but the seal is not yet whole.
+end_killed,Der Anführer ist gefallen. Das Dorf atmet auf – doch das Siegel ist noch nicht ganz.,The leader has fallen. The village breathes again – but the seal is not yet whole.
+end_open,Das Tal ist ruhiger geworden. Das Siegel wartet auf seine übrigen Runen.,The valley has grown quieter. The seal waits for its remaining runes.
+end_thanks,Danke fürs Testen.,Thank you for testing.
+end_feedback,Rückmeldung geben,Give feedback
+end_continue,Weiterspielen,Keep playing
+end_hint,Rückmeldung öffnet die Testseite im Browser · Code ASH-07,Feedback opens the test page in the browser · code ASH-07
+set_title,Einstellungen,Settings
+set_tab_game,Spiel,Game
+set_tab_display,Anzeige,Display
+set_tab_gfx,Grafik,Graphics
+set_tab_audio,Ton,Audio
+set_tab_input,Steuerung,Controls
+set_tab_access,Barrierefreiheit,Accessibility
+set_footer,Esc Zurück · F Standardwerte (nur diese Seite),Esc Back · F Defaults (this page only)
+set_default,Standard: {0},Default: {0}
+set_density,HUD-Dichte,HUD density
+set_density_help,Voll zeigt alle Leisten und Hinweise. Schlank lässt nur das Nötigste stehen. Aus blendet das HUD bis auf Meldungen aus.,Full shows all bars and hints. Slim keeps only the essentials. Off hides the HUD except messages.
+set_compass_help,"Der Kompass oben zeigt Mitspieler, Flagge, Grab und Questziel.","The compass at the top shows companions, flag, grave and quest target."
+set_numbers,Zahlen an den Leisten,Numbers on bars
+set_numbers_help,"Zeigt die Werte als Zahl neben Leben, Ausdauer und den Bedürfnissen.","Shows values as numbers next to health, stamina and needs."
+set_dmgnum,Schadenszahlen,Damage numbers
+set_dmgnum_help,Schwebende Zahlen bei Treffern. Im Slice standardmäßig aus.,Floating numbers on hits. Off by default in the slice.
+set_textsize,Textgröße,Text size
+set_textsize_help,"Klein 0,9 · Mittel 1,0 · Groß 1,15 – gilt für Fenster und HUD beim nächsten Aufbau.",Small 0.9 · Medium 1.0 · Large 1.15 – applies to windows and HUD on next build.
+set_fovfp,Sichtfeld Ich-Sicht,Field of view first person
+set_fovfp_help,Wie weit die Ich-Sicht reicht (70 bis 110 Grad).,How wide the first-person view is (70 to 110 degrees).
+set_fovtp,Sichtfeld Dritte Person,Field of view third person
+set_fovtp_help,Wie weit die Schulterkamera reicht (70 bis 110 Grad).,How wide the shoulder camera is (70 to 110 degrees).
+set_subtitles_help,Gesprochene Zeilen erscheinen als Text.,Spoken lines appear as text.
+set_hints,Hinweise für Einsteiger,Beginner hints
+set_hints_help,Tastenhinweise am unteren Rand.,Key hints along the bottom edge.
+set_autosave,Autospeichern,Autosave
+set_autosave_help,Nur der Host speichert. Aus schaltet das Speichern nach Zeit ab.,Only the host saves. Off disables timed saving.
+set_lang,Sprache,Language
+set_lang_help,Die Sprache wechselt sofort; manche Texte erst nach einem Neustart.,The language switches at once; some texts only after a restart.
+set_lumen_help,Weiches Umgebungslicht. Aus spart viel Grafikleistung.,Soft ambient light. Off saves a lot of GPU time.
+set_weatherfx,Wetter-Effekte,Weather effects
+set_weatherfx_help,Niedrig halbiert die Regentropfen in der Luft.,Low halves the rain drops in the air.
+set_drops,Bildschirmtropfen,Screen drops
+set_drops_help,Regentropfen auf der Kamera.,Rain drops on the camera.
+opt_full,Voll,Full
+opt_slim,Schlank,Slim
+opt_small,Klein,Small
+opt_medium,Mittel,Medium
+opt_large,Groß,Large
+opt_low,Niedrig,Low
+opt_high,Hoch,High
+opt_de,Deutsch,Deutsch
+opt_en,English,English
+set_later,Diese Seite folgt mit dem nächsten Schritt; bis dahin gelten die ESRPG-Einstellungen.,This page follows in the next step; until then the ESRPG settings apply.
+tip_1,Trink regelmäßig: Wasser aus Fluss und See ist trinkbar – Flasche oder Schlauch füllen spart Wege.,Drink regularly: river and lake water is drinkable – filling a bottle or waterskin saves trips.
+tip_2,Ohne Flagge kein Bau: Setz zuerst deine Flagge – Bettrolle und Lagerfeuer gehen überall.,No flag no building: place your flag first – bedroll and campfire work anywhere.
+tip_3,Die Schnellleiste liegt auf 1 bis 9 – F nimmt die Fackel in die Hand.,The hotbar sits on 1 to 9 – F takes the torch in hand.
+tip_4,"Tab öffnet das Inventar, J das Tagebuch, M die Karte und K die Fertigkeiten.","Tab opens the inventory, J the journal, M the map and K the skills."
+tip_5,Q und E blättern in offenen Fenstern durch die Reiter.,Q and E page through the tabs of open windows.
+tip_6,Jeder Baum lässt sich fällen – das Holz brauchst du für Werkbank und Haus.,Every tree can be felled – you need the wood for workbench and house.
+tip_7,Nasse Kleidung kühlt: Feuer und Dach halten dich warm.,Wet clothes chill you: fire and a roof keep you warm.

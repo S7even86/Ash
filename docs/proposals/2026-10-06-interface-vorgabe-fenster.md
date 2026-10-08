@@ -426,7 +426,7 @@ Quest-Task; Browser über `Launch URL`.
 
 ## 20. Offen (Stand 07.10., 12:30; Umsetzung: Plan Paket 13 `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md`)
 
-1. 3D-Vorschau der Spielfigur im Inventar (ESRPG-Charaktervorschau prüfen) oder Silhouette.
+1. 3D-Vorschau der Spielfigur im Inventar (ESRPG-Charaktervorschau prüfen) oder Silhouette. → entschieden 08.10. (Paket 13): im Inventar die Silhouette (`WBP_AshFigure`, Task 4); die 3D-Vorschau gibt es nur in der Figurwahl (ESRPG `CreatePreviewCharacter` auf `L_AshMainMenu`, Task 6); 3D im Inventar P1.
 2. Karten-Aufdecken: Slice oder P1. → Plan Paket 13 (07.10.): P1.
 3. Gamepad-Bedienung der Fenster (P2, aber Reiter und Listen jetzt schon steuerkreuz-tauglich planen).
 4. Taste für das Fertigkeiten-Fenster (Vorschlag K) und Reihenfolge der Nachbar-Fenster in der Kopfzeile (Inventar · Fertigkeiten · Tagebuch · Zauberbuch · Karte) festlegen, sobald die Tastenbelegung insgesamt steht. → entschieden 07.10. (Fragen-Seite): kein Ring, keine Q/E-Fensterwechsel; Tab Inventar, K Fertigkeiten, J Tagebuch, M Karte; Zauberbuch als Inventar-Reiter; Reiter mit Q/E nur bei offenem Fenster (bestätigt 07.10.).
@@ -435,9 +435,9 @@ Quest-Task; Browser über `Launch URL`.
 7. Pause im Einzelspiel: Welt wirklich weiterlaufen lassen (wie Koop) oder anhalten? Vorschlag: weiterlaufen, damit beide Modi gleich wirken. → Plan Paket 13 Task 6: weiterlaufen.
 8. Kamerafahrt fürs Hauptmenü (Level Sequence) oder Standbild. → Plan Paket 13 Task 6: Standbild im Slice (4K-Bild mit langsamer Drift), Kamerafahrt P1; Stelle: Hang über dem Dorf, 19:30 (S7even 07.10.).
 9. Figurwahl (§15): Klassenliste oder Mesh-Index und die Klassenübergabe des Gastes (§18) im Bauplan Paket 13 bzw. im Koop-Spike festlegen. → Plan Paket 13 Task 6: zwei Klassen (`BP_AshPlayerCharacter`, `BP_AshPlayerCharacter_F`); die Übergabe des Gastes wird dort gemessen.
-10. Ladebildschirm (ESRPG `UI_LoadingScreen`) und Chat (`UI_Chat`): nur Stil-Pass, kein eigener Entwurf.
+10. Ladebildschirm (ESRPG `UI_LoadingScreen`) und Chat (`UI_Chat`): nur Stil-Pass, kein eigener Entwurf. → erledigt 08.10. (Task 6): `WBP_AshLoadingScreen` (Kind `UI_LoadingScreen`) zeigt je Ladevorgang eines der drei Ladebilder (Wald, Archiv, Gebirge) und einen Tipp aus `ST_Ash_UI`, Stil-Pass per `BFL_AshUI.RestyleUserWidget`; angebunden über `BP_AshGameInstance.AddLoadingScreen`. `UI_Chat`: kein Umbau.
 11. ~~Plan Teil 2 Task 5 nachziehen: `DT_Quests` gibt es in ESRPG nicht, dort `DT_AshQuestInfo` eintragen (§3).~~ erledigt 07.10.
-12. `BP_AshGameInstance` als Kind der ESRPG-GameInstance für Verbindungsfehler (§18) in esrpg-changes.md aufnehmen. → Plan Paket 13 Task 6 Schritt 2 und 7.
+12. `BP_AshGameInstance` als Kind der ESRPG-GameInstance für Verbindungsfehler (§18) in esrpg-changes.md aufnehmen. → Plan Paket 13 Task 6 Schritt 2 und 7. erledigt 08.10.: `BP_AshGameInstance` (Kind `BP_GameInstance`) mit `NetworkError`/`TravelError` → `LastNetError` → Kasten im Hauptmenü; Eintrag (DefaultEngine.ini) in `docs/esrpg-changes.md`.
 13. Koop: Questliste und Tagebuch je Spieler oder gruppenweit synchron (Plan Teil 2 Task 5, §3).
 14. Abstimm-Taste für Mitspieler (§8) mit der Gesamt-Tastenbelegung festlegen; bis dahin nur Knöpfe.
 15. ~~Bauen (§10): Bau-Fenster ganz weg oder schlank?~~ entschieden 07.10.: kein Bau-Fenster, Setzen wie in ARK, Bauteile farblich abgesetzt.

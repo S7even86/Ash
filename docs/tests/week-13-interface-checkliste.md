@@ -61,3 +61,22 @@ Eine Demo-Quest für das Tagebuch startet `ke * AshTestQuest` (Konsole im Play-F
 - [ ] **fe14** Anheften: Rezept wählen, F (oder Knopf Anheften): rechts im HUD steht „Name · n von m Zutaten“; zweites F (Knopf heißt dann „Lösen“) nimmt es weg. Brauchbar?
 - [ ] **fe15** Koop: beim Mitspieler zeigt sein Inventar seine Werte (Hunger, Nässe, Müdigkeit) und sein Rucksack, nicht die des Hosts.
 - [ ] **fe16** Behälter-Fenster: Werkbank-Fach, Brunnen („Behälter füllen“) und Wasserfass in Ash-Optik mit deutschem Titel, Knöpfe im Ash-Stil.
+
+## Menüs (Hauptmenü, Figurwahl, Pause, Einstellungen, Koop, Slice-Ende, Ladebildschirm)
+
+Hauptmenü-Karte erst nach dem nächsten Editor-Start als Spielstart (Ash/Config/DefaultEngine.ini: GameDefaultMap = L_AshMainMenu, GameInstanceClass = BP_AshGameInstance). Im Editor: Karte **L_AshMainMenu** öffnen, ▶ (1 Spieler). Slice-Ende auf L_AshTests über die Konsole: `ke * AshTestSliceEnd`.
+
+- [ ] **me1** Band-Optik: links das dunkle Band (518 px) mit Siegel, „ASH“ und „Arbeitstitel · Slice 0.1“, rechts das Siegelbild, das ganz langsam wandert. Gefällt dir das Bild als Startbild, oder lieber später eine Kamerafahrt (P1)?
+- [ ] **me2** Liste: Weiterspielen (gedimmt ohne Spielstand, sonst „letzter Spielstand: …“), Neues Spiel, Laden, Koop beitreten, Einstellungen, Beenden. Beim Überfahren Goldbalken links und Gold-Schrift; Beenden fragt nach.
+- [ ] **me3** Figurwahl: Neues Spiel → Kasten „Deine Figur“ mit zwei Kacheln Mann/Frau (Frau trägt vorerst dieselbe Gestalt, „Figur folgt“), gewählt mit Goldrahmen; Zurück · Ins Tal. Reicht dir das für den Slice?
+- [ ] **me4** Ins Tal: nach „Ins Tal“ kommt der Ladebildschirm mit einem der drei Bilder (Wald, Archiv, Gebirge) und einem Tipp unten, danach startest du im Tal.
+- [ ] **me5** Laden: Laden zeigt die ESRPG-Spielstandliste im Ash-Stil im Band; Zurück führt wieder zur Liste.
+- [ ] **me6** Pause allein: Esc im Spiel – Band links ohne Siegel, Chip „Spiel läuft weiter“, die Welt läuft wirklich weiter (Tageszeit, Gegner). Weiter/Esc schließt.
+- [ ] **me7** Pause im Koop: Gruppe „2 von 4“ mit euren Namen und dem Ort, zwei Zeilen „Platz frei“; beim Freund sind Speichern und Laden gedimmt mit „nur der Host“. Verständlich?
+- [ ] **me8** Pause-Sprünge: Tagebuch, Karte, Fertigkeiten und Berufe öffnen direkt das Fenster; Hauptmenü fragt nach und führt zurück ins Hauptmenü.
+- [ ] **me9** Einstellungen „Spiel“: zwölf Zeilen (HUD-Dichte … Lumen) mit ‹ › und Erklärkasten rechts samt „Standard: …“; jede Änderung wirkt sofort (Dichte, Lumen, Sichtfeld beim nächsten Kamerawechsel). Fehlt dir eine Einstellung?
+- [ ] **me10** Standardwerte: „Standardwerte“ setzt nur die Zeilen der offenen Seite zurück; Reiter Grafik zeigt Lumen, Wetter-Effekte, Bildschirmtropfen. Die Seiten Anzeige, Ton, Steuerung folgen (Hinweis im Kasten).
+- [ ] **me11** Koop beitreten: Kasten „Koop · Welten“ mit der Sitzungsliste; dein Freund sieht deine Welt und kann beitreten (Welt eröffnen und beitreten in unter 2 Minuten?).
+- [ ] **me12** Welt eröffnen: Spieler 2–4, Tageslänge 30/60/90, Wetter-Häufigkeit, Sturm; Start eröffnet die Welt als Host. (Welt-Werte werden gemerkt; die Übergabe an das Wetter folgt.)
+- [ ] **me13** Verbindungsfehler: Host beendet die Welt → beim Freund Hauptmenü mit Kasten „Der Host hat die Welt beendet.“
+- [ ] **me14** Slice-Ende: `ke * AshTestSliceEnd` – Welt abgedunkelt und unscharf, nacheinander Titel „Ende des Slices“, Siegel, Text, „Danke fürs Testen.“, dann Rückmeldung geben · Weiterspielen · Hauptmenü. Passt der Text?
