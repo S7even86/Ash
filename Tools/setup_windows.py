@@ -171,7 +171,7 @@ if mel.get_material_instance_texture_parameter_value(mi, "MapRT") != rt:
 # ---------- 3) neue Fenster-Widgets ----------
 WIDGETS = ["WBP_AshActionButton", "WBP_AshWindowFrame", "WBP_AshGroupHeader", "WBP_AshCharacterValues", "WBP_AshFigure",
            "WBP_AshQuestRow", "WBP_AshQuestList", "WBP_AshQuestDetail", "WBP_AshMapPlace", "WBP_AshMapView", "WBP_AshItemValues",
-           "WBP_AshStationBox", "WBP_AshInvFilter"]
+           "WBP_AshStationBox", "WBP_AshInvFilter", "WBP_AshConfirm"]
 bps = {n: widget_bp(n) for n in WIDGETS}
 SPEC = {   # [Variablen], [(Funktion, rein?, Eingänge, Ausgänge)]
     "WBP_AshActionButton": ([("Action", NAME), ("Flat", BOOL), ("Selected", BOOL)],
@@ -191,6 +191,9 @@ SPEC = {   # [Variablen], [(Funktion, rein?, Eingänge, Ausgänge)]
                                                                           ("RefreshProfession", False, [], [])]),
     "WBP_AshFigure": ([], []),
     # Filterzeile über dem Inventar-Raster (Nacharbeit 08.10.): 8 Symbol-Knöpfe + Suchfeld; Matches dunkelt nicht passende Fächer ab
+    # Zerstören-Rückfrage (Fix-Runde 2): hält den Tastaturfokus, Leer bestätigt, Esc bricht ab, alles andere wird verbraucht
+    "WBP_AshConfirm": ([], [("SetMessage", False, [("Message", TEXT)], []), ("Answer", False, [("Yes", BOOL)], []),
+                            ("ForwardKey", False, [("Key", struct("/Script/InputCore.Key"))], [])]),
     "WBP_AshInvFilter": ([("Filter", INT)],
                          [("Pick", False, [("Index", INT)], []), ("Matches", False, [("Item", ITEM_DATA)], [("Ok", BOOL)])]
                          + [(f"Pick{i}", False, [], []) for i in range(8)]),
@@ -289,12 +292,13 @@ ensure_functions(hud, HUD_WBP, [
     ("AshTestRing", False, [("Index", INT)], []),
     ("AshTestRingNow", False, [], []),
     ("AshTestDestroy", False, [("Slot", INT)], []),
+    ("ConfirmKey", False, [("Key", struct("/Script/InputCore.Key"))], []),
     ("AshTestDestroyNow", False, [], []),
 ])
 # Tastentabelle: gleiche Liste wie Tools/setup_hud_shell.py KEY_ACTIONS (8 Enter, 9 R, 10 F, 12 Entf: Fenster-Tasten aus den Fußzeilen;
 # 11 C „Werte“ entfällt seit der Inventar-Fassung 2)
 KEY_ACTIONS = {"Escape": 0, "Tab": 0, "Q": 1, "E": 2, "I": 3, "K": 4, "J": 5, "M": 6, "Left": 7, "Right": 7, "Up": 7, "Down": 7,
-               "Enter": 8, "R": 9, "F": 10, "Delete": 12}
+               "Enter": 8, "R": 9, "F": 10, "Delete": 12, "SpaceBar": 13}
 cdo = unreal.get_default_object(hud.generated_class())
 keys = {str(k.get_editor_property("key_name")): int(v) for k, v in cdo.get_editor_property("KeyActions").items()}
 if keys != KEY_ACTIONS:
@@ -305,6 +309,15 @@ if keys != KEY_ACTIONS:
     cdo.set_editor_property("KeyActions", {key(k): v for k, v in KEY_ACTIONS.items()})
     print(f"{TAG} WBP_AshHUD.KeyActions = {KEY_ACTIONS}")
     touched(HUD_WBP)
+
+# Fix-Runde 2: Rückfrage-Widget fängt Tasten selbst (vor ESRPG und dem HUD)
+confirm = unreal.load_asset(f"{WIN}/WBP_AshConfirm")
+for ov in ("OnPreviewKeyDown", "OnKeyDown"):
+    if not bel.find_graph(confirm, ov):
+        if not bel.add_function_override(confirm, ov):
+            raise RuntimeError(f"{TAG}: Override {ov} an WBP_AshConfirm nicht angelegt")
+        print(f"{TAG} Override WBP_AshConfirm.{ov}")
+        touched(f"{WIN}/WBP_AshConfirm")
 
 # Fix-Runde 1 (08.10.): Klick auf ein Inventar-Fach wählt es (OnPreviewMouseButtonDown, vor ESRPG; Ziehen bleibt ESRPG)
 if not bel.find_graph(hud, "OnPreviewMouseButtonDown"):

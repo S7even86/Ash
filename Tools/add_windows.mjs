@@ -330,6 +330,11 @@ if (step("designer")) {
     ["VerticalBox", "SlotsRight", "Row", NOHIT, MID_V, true, 2],
     ...[0, 1, 2, 3, 4].flatMap(i => SLOTCOL(i, "SlotsLeft")),
     ...[6, 7, 8].flatMap((i, k) => SLOTCOL(i, "SlotsRight", k)), ...SLOTCOL(5, "SlotsRight", 3)]);
+  // Zerstören-Rückfrage (Fix-Runde 2): eigenes, fokussierbares Widget
+  await build(BPP("WBP_AshConfirm"), [["Border", "Root", null, { padding: { left: 0, top: 0, right: 0, bottom: 0 } }, null, true],
+    ["VerticalBox", "Col", "Root", NOHIT],
+    ["TextBlock", "MsgText", "Col", { text: "", ...DECO }, PAD(28, 18, 28, 10, { horizontalAlignment: "HAlign_Center" }), true],
+    ["HorizontalBox", "Hints", "Col", NOHIT, PAD(28, 0, 28, 18, { horizontalAlignment: "HAlign_Center" }), true]]);
   // Filterzeile über dem Inventar-Raster: 8 Symbol-Knöpfe (Tooltip = Name) + Suchfeld
   await build(BPP("WBP_AshInvFilter"), [["HorizontalBox", "Root", null, NOHIT, null, true],
     ...Array.from({ length: 8 }, (_, i) => [["Button", `FBtn${i}`, "Root", null, PAD(0, 0, 4, 0, MID_V), true],
@@ -700,6 +705,36 @@ if (step("widgets")) {
     (return (and (or (== ${HV("Filter")} 0) (== cat ${HV("Filter")})) (or (Utilities|String|IsEmpty q) (Utilities|String|Contains :SearchIn name :Substring q))))
     (else
       (return (and (== ${HV("Filter")} 0) (Utilities|String|IsEmpty q))))))`);
+    await compile(BPP(B));
+  }
+  // Zerstören-Rückfrage (Fix-Runde 2)
+  if (go("WBP_AshConfirm")) {
+    const B = "WBP_AshConfirm", E = n => WV(B, n);
+    await writeEvents(BPP(B), `(event UserInterface|EventConstruct
+  ; Kasten im Tooltip-Stil, Text Oswald 21, Hinweise „Leer Zerstören · Esc Abbrechen“; fokussierbar (hält die Tasten, solange offen)
+  ${STYLE}
+  (Variables|Interaction|SetIsFocusable true)
+  (Appearance|SetBrush :self ${E("Root")} :InBrush ${BRUSH("Tooltip")})
+  ${STYLE_TEXT(E("MsgText"), "Titel", "21.0", "sText")}
+  (Widget|Panel|ClearChildren :self ${E("Hints")})
+  (Widget|AddChildtoHorizontalBox :self ${E("Hints")} :Content (Class|BFLAshUI|MakeKeyHint :Key ${ST("key_name_space")} :Verb ${ST("key_destroy")}))
+  (bind esc (Widget|AddChildtoHorizontalBox :self ${E("Hints")} :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT('"Esc"')} :Verb ${ST("key_cancel")})))
+  (Layout|HorizontalBoxSlot|SetPadding :self esc :InPadding (Utilities|Struct|MakeMargin 22.0 0.0 0.0 0.0)))`);
+    await writeFn(BPP(B), "SetMessage", `(fn SetMessage (Message)
+  (Widget|SetText(Text) :self ${E("MsgText")} :InText Message))`);
+    await writeFn(BPP(B), "Answer", `(fn Answer (Yes)
+  ; Antwort an WBP_AshHUD.ConfirmDestroy (ja = Stapel über den Server entfernen)
+  ${HUDCALL("ConfirmDestroy", ":Yes Yes")})`);
+    await writeFn(BPP(B), "OnPreviewKeyDown", `(fn OnPreviewKeyDown (MyGeometry InKeyEvent)
+  ; solange offen hat die Rückfrage den Fokus: Leer bestätigt, Esc bricht ab, jede andere Taste (auch Enter) wird verbraucht – so
+  ; erreicht keine Taste den ESRPG-Pfad (Benutzen, Schließen) oder das HUD
+  (CallFunction|ForwardKey :Key (Input|KeyEvent|GetKey :Input InKeyEvent))
+  (return (Widget|EventReply|Handled)))`);
+    await writeFn(BPP(B), "ForwardKey", `(fn ForwardKey (Key)
+  ; Taste an WBP_AshHUD.ConfirmKey (Tastentabelle KeyActions: 13 Leer = ja, 0 Esc/Tab = nein; eigene Funktion, der Cast beendet den Ablauf)
+  ${HUDCALL("ConfirmKey", ":Key Key")})`);
+    await writeFn(BPP(B), "OnKeyDown", `(fn OnKeyDown (MyGeometry InKeyEvent)
+  (return (Widget|EventReply|Handled)))`);
     await compile(BPP(B));
   }
   // Questzeile
@@ -1382,24 +1417,8 @@ if (step("hud")) {
     (Variables|Default|SetCoinLine ctext0)
     (bind wslot (Panel|AddChildtoVerticalBox :self col :Content wrow))
     (Layout|VerticalBoxSlot|SetPadding :self wslot :InPadding (Utilities|Struct|MakeMargin 0.0 14.0 0.0 0.0))
-    ; Rückfrage „Wirklich zerstören? …“ mitten über dem Inventar (Enter ja, Esc nein; HandleKey)
-    (bind cbox (Game|ConstructObjectfromClass :Class "/Script/UMG.Border" :self outer))
-    (Appearance|SetBrush :self cbox :InBrush ${BRUSH("Tooltip")})
-    (bind ccol (Game|ConstructObjectfromClass :Class "/Script/UMG.VerticalBox" :self outer))
-    (Widget|Panel|AddChild :self cbox :Content ccol)
-    (bind ctext (CallFunction|MakeText :Text ${TXT('""')} :SizePx 19.0))
-    ${STYLE_TEXT("ctext", "Titel", "21.0", "sText")}
-    (bind cts (Panel|AddChildtoVerticalBox :self ccol :Content ctext))
-    (Layout|VerticalBoxSlot|SetPadding :self cts :InPadding (Utilities|Struct|MakeMargin 28.0 18.0 28.0 10.0))
-    (Layout|VerticalBoxSlot|SetHorizontalAlignment :self cts :InHorizontalAlignment "HAlign_Center")
-    (Variables|Default|SetConfirmText ctext)
-    (bind chints (Game|ConstructObjectfromClass :Class "/Script/UMG.HorizontalBox" :self outer))
-    (Widget|AddChildtoHorizontalBox :self chints :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT('"Enter"')} :Verb ${ST("key_yes")}))
-    (bind chs2 (Widget|AddChildtoHorizontalBox :self chints :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT('"Esc"')} :Verb ${ST("key_no")})))
-    (Layout|HorizontalBoxSlot|SetPadding :self chs2 :InPadding (Utilities|Struct|MakeMargin 22.0 0.0 0.0 0.0))
-    (bind chs (Panel|AddChildtoVerticalBox :self ccol :Content chints))
-    (Layout|VerticalBoxSlot|SetPadding :self chs :InPadding (Utilities|Struct|MakeMargin 28.0 0.0 28.0 18.0))
-    (Layout|VerticalBoxSlot|SetHorizontalAlignment :self chs :InHorizontalAlignment "HAlign_Center")
+    ; Rückfrage „Wirklich zerstören? …“ mitten über dem Inventar (WBP_AshConfirm: Leer ja, Esc nein, hält den Fokus)
+    (bind cbox (UserInterface|CreateWidget :Class "${CLS("WBP_AshConfirm")}" :OwningPlayer ${OWNER}))
     (bind cos (Widget|AddChildtoOverlay :self (Class|WBPAshWindowFrame|GetRoot :self fInventar) :Content cbox))
     (Layout|OverlaySlot|SetHorizontalAlignment :self cos :InHorizontalAlignment "HAlign_Center")
     (Layout|OverlaySlot|SetVerticalAlignment :self cos :InVerticalAlignment "VAlign_Center")
@@ -1702,7 +1721,11 @@ if (step("hud")) {
   (if (or ${IS(HV("OpenWindow"), WLIT("Inventar"))} ${IS(HV("OpenWindow"), WLIT("Herstellen"))})
     (for s ${SLOTS_INV}
       (if (Widget|IsHovered :self (Class|UIItemSlot|GetButtonItem :self s))
-        (Variables|Default|SetPickedSlot s))))
+        (Variables|Default|SetPickedSlot s)))
+    ; Fix-Runde 2: auch ein Fach der Schnellleiste (Zerstören lehnt es ab, Fallenlassen/Benutzen gehen)
+    (for h (Class|UIItemSlotsBox|GetItemSlots :self (Class|UIHotbar|GetItemSlotsBox :self ${UIHUD("HotBar")}))
+      (if (Widget|IsHovered :self (Class|UIItemSlot|GetButtonItem :self h))
+        (Variables|Default|SetPickedSlot h))))
   (return (Widget|EventReply|Unhandled)))`);
   await writeFn(WBP, "InvAction", `(fn InvAction (Drop)
   ; Enter Benutzen = ESRPG-Schnellaktion des Platzes (wie Rechtsklick: Ausrüsten, Essen, Verschieben), R Fallenlassen = ESRPG
@@ -1835,14 +1858,14 @@ if (step("hud")) {
   ; (WindowKey, nur im passenden Fenster). Ohne offenes Fenster und bei offenem Chat bleibt jede Taste beim Spiel bzw. beim Chat.
   ; Aktionsnummern (setup_hud_shell.py/setup_windows.py KEY_ACTIONS): 0 schließen, 1 Reiter zurück, 2 Reiter vor, 3–6
   ; Inventar/Fertigkeiten/Tagebuch/Karte, 7 schlucken, 8 Enter, 9 R, 10 F, 11 C
-  ; Nacharbeit 08.10.: offene Zerstören-Rückfrage nimmt jede Taste (Enter ja, Esc/Tab nein); im Suchfeld der Filterzeile gehen die
+  ; Nacharbeit 08.10.: offene Zerstören-Rückfrage nimmt jede Taste (Leer ja, Esc/Tab nein, Fix-Runde 2); im Suchfeld der Filterzeile gehen die
   ; Tasten an das Feld (Enter/Esc geben den Fokus ans HUD zurück); K öffnet die Ring-Seite Fertigkeiten
   (bind (action found) (Utilities|Map|Find (Variables|Default|GetKeyActions) Key))
   (if (or (or ${IS(HV("OpenWindow"), WLIT("None"))} (not found)) (Variables|State|GetChatIsOpen))
     (return false)
     (elif (Widget|IsVisible :self ${HV("ConfirmBox")})
-      (if (or (== action 8) (== action 0))
-        (CallFunction|ConfirmDestroy :Yes (== action 8)))
+      (if (or (== action 13) (== action 0))
+        (CallFunction|ConfirmDestroy :Yes (== action 13)))
       (return true)
     (elif (Widget|HasKeyboardFocus :self (Class|WBPAshInvFilter|GetSearchText :self ${HV("InvFilter")}))
       (if (or (== action 8) (== action 0))
@@ -1886,6 +1909,9 @@ if (step("hud")) {
     (:${W("Inventar")}
       (CallFunction|StyleInventorySlots)
       (CallFunction|FilterSlots :On true)
+      ; Fix-Runde 2: offene Rückfrage holt sich den Fokus zurück (falls ein Klick ihn genommen hat)
+      (if (and (Widget|IsVisible :self ${HV("ConfirmBox")}) (not (Widget|HasKeyboardFocus :self ${HV("ConfirmBox")})))
+        (Widget|SetKeyboardFocus :self ${HV("ConfirmBox")}))
       (Class|WBPAshCharacterValues|Refresh :self ${HV("Values")})
       ; Gewichtsleiste „23 / 300“ (Text des ESRPG-Inventars, Dezimalkomma) und Münzen unter dem Raster
       (bind wt (Widget|GetText(Text) :self (Class|UIInventory|GetWeightText :self ${INV})))
@@ -2013,15 +2039,26 @@ if (step("hud")) {
       (Utilities|Array|SwapArrayElements :TargetArray ${HV("SortAmounts")} :FirstIndex i :SecondIndex ${HV("TmpInt")}))))`);
   await writeFn(WBP, "AskDestroy", `(fn AskDestroy ()
   ; Zerstören (Knopf, Taste Entf) auf den markierten Platz: Rückfrage „Wirklich zerstören? Steinaxt“; Enter ja, Esc nein (HandleKey)
+  ; Fix-Runde 2: Fächer der Schnellleiste werden abgelehnt (ESRPG-Schnellleiste ist ein eigener Behälter); die Rückfrage bekommt den
+  ; Tastaturfokus (Leer ja, Esc nein, alles andere verbraucht sie)
   (bind s (CallFunction|MarkedSlot))
   (if ${VALID("s")}
     (if ${ITEM_OK("s")}
-      (Variables|Default|SetConfirmSlot s)
-      (Widget|SetText(Text) :self ${HV("ConfirmText")} :InText ${TXT(FMT("inv_destroy_ask", STR("(ItemsLibrary|Property|GetItemName :Item (Class|UIItemSlot|GetItemData :self s))")))})
-      ${VIS(HV("ConfirmBox"), "HitTestInvisible")})))`);
+      (if (Utilities|Operators|NotEqual(!=) (Class|UIItemSlot|GetContainer :self s) ${BPI("GetInventoryContainer", OWNER)})
+        (Other|AddEventMessage :Text ${ST("inv_destroy_hotbar")} :TextColor (Math|Color|LinearColorWhite))
+        (else
+          (Variables|Default|SetConfirmSlot s)
+          (bind box (Utilities|Casting|CastToWBP_AshConfirm :Object ${HV("ConfirmBox")})
+            (:then
+              (Class|WBPAshConfirm|SetMessage :self box :Message ${TXT(FMT("inv_destroy_ask", STR("(ItemsLibrary|Property|GetItemName :Item (Class|UIItemSlot|GetItemData :self s))")))})
+              ${VIS("box", "Visible")}
+              (Widget|SetKeyboardFocus :self box)
+              (Widget|SetUserFocus :self box :PlayerController ${OWNER}))
+            (:CastFailed)))))))`);
   await writeFn(WBP, "ConfirmDestroy", `(fn ConfirmDestroy (Yes)
-  ; Antwort auf die Rückfrage: ja = Stapel des Platzes über den Server entfernen (AC_AshInventory an der eigenen Figur)
+  ; Antwort auf die Rückfrage: ja = Stapel des Platzes über den Server entfernen (AC_AshInventory an der eigenen Figur); Fokus zurück
   ${VIS(HV("ConfirmBox"), "Collapsed")}
+  (Widget|SetKeyboardFocus :self self)
   (bind s ${HV("ConfirmSlot")})
   (if (and Yes ${VALID("s")})
     (if ${ITEM_OK("s")}
@@ -2029,6 +2066,11 @@ if (step("hud")) {
         (:then
           (Class|ACAshInventory|RequestDestroy :self inv :Slot (Class|UIItemSlot|GetSlotNumber :self s)))
         (:CastFailed)))))`);
+  await writeFn(WBP, "ConfirmKey", `(fn ConfirmKey (Key)
+  ; Taste aus der Zerstören-Rückfrage (WBP_AshConfirm): Leer bestätigt, Esc/Tab bricht ab, alles andere nichts
+  (bind (action found) (Utilities|Map|Find (Variables|Default|GetKeyActions) Key))
+  (if (and found (or (== action 13) (== action 0)))
+    (CallFunction|ConfirmDestroy :Yes (== action 13))))`);
   await writeFn(WBP, "AshTestRing", `(fn AshTestRing (Index)
   ; nur Prüfung und Bilder (ke * AshTestRing 2): Ring-Reiter Index öffnen wie mit Q/E – über einen Zeitgeber (Server-Befehle aus
   ; Python kommen sonst nicht an)

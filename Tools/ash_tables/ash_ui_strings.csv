@@ -347,3 +347,5 @@ eq_neck,Halskette,Necklace
 eq_ring1,Ring 1,Ring 1
 eq_ring2,Ring 2,Ring 2
 eq_seal_later,Kommt mit der Siegelkette.,Arrives with the seal chain.
+key_cancel,Abbrechen,Cancel
+inv_destroy_hotbar,Erst aus der Schnellleiste nehmen.,Take it out of the hotbar first.

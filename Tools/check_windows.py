@@ -815,7 +815,7 @@ def s_confirm_check(open_):
     def f():
         w = wid(0)
         v = vis(w.get_editor_property("ConfirmBox"))
-        text = str(w.get_editor_property("ConfirmText").get_text())
+        text = str(w.get_editor_property("ConfirmBox").get_editor_property("MsgText").get_text())
         if open_:   # Ziel ist der markierte Platz – der überfahrene hat Vorrang (wie bei R), darum den Platz der Rückfrage nehmen
             st["destroy"] = w.get_editor_property("ConfirmSlot").get_editor_property("SlotNumber")
             st["destroy_row"] = box_slots()[st["destroy"]][0]
@@ -984,7 +984,8 @@ def s_pick_destroy_confirm():
     note("Knopf Zerstören: Rückfrage", {"Sichtbarkeit": v, "Platz": slot, "gewählt": st.get("pick")})
     if v == "COLLAPSED" or slot != st.get("pick"):
         err(f"Knopf Zerstören: Rückfrage {v}, Platz {slot} (gewählt {st.get('pick')})")
-    press("Enter", need_focus=True)()
+    focus_log("vor Leer (Knopf Zerstören)")
+    press("SpaceBar")()
 
 
 def s_pick_destroy_check():
@@ -996,6 +997,7 @@ def s_pick_destroy_check():
 
 
 def s_sort_button():
+    give(0, "Component_Stone", 3)   # sicher etwas zum Sortieren (welche Stapel vorher zerstört wurden, hängt vom überfahrenen Fach ab)
     c = container(0)
     box = box_slots()
     src = next(k for k, x in enumerate(box) if x[0])
@@ -1008,6 +1010,133 @@ def s_sort_button():
 
 def s_sort_button_click():
     click_label("SORTIEREN")
+
+
+# ---------- Fix-Runde 2: echte Tasten aus verschiedenen Ausgangslagen, Hemd / Steinbeil im Inventar / Steinbeil in der Schnellleiste
+def focus_log(label):
+    w = wid(0)
+    box = w.get_editor_property("ConfirmBox")
+    f = {"HUD": w.has_keyboard_focus(), "HUD-Kind": w.has_focused_descendants(), "Rückfrage": bool(box and box.has_keyboard_focus())}
+    note(f"Fokus {label}", f)
+    st.setdefault("focus", []).append((label, f))
+
+
+def confirm_open():
+    return vis(wid(0).get_editor_property("ConfirmBox")) != "COLLAPSED"
+
+
+def hotbar_slots():
+    return list(wid(0).get_editor_property("HotBar").get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots"))
+
+
+def hotbar_buttons():
+    """Knöpfe der Schnellleisten-Fächer im Hauptfenster (quadratisch, so viele wie Fächer, nicht die Inventar-Größe)"""
+    n = len(hotbar_slots())
+    sizes = {}
+    for l in host_lines():
+        m = re.search(r"size=(\d+),(\d+)", l)
+        if l.strip().startswith("button") and m and m.group(1) == m.group(2) and "[ref=" in l:
+            sizes.setdefault(m.group(1), []).append(re.search(r"\[ref=(\w+)\]", l).group(1))
+    for k, v in sizes.items():
+        if len(v) == n:
+            return v
+    raise RuntimeError(f"Schnellleisten-Fächer nicht gefunden ({ {k: len(v) for k, v in sizes.items()} })")
+
+
+def s_fr2_give():
+    give(0, "Equipment_TShirt", 1)
+    give(0, "Tool_StoneHatchet", 2)
+
+
+def s_fr2_hotbar():
+    """ein Steinbeil aus dem Inventar in Schnellleisten-Fach 2 (Server-Behälter direkt, Host)"""
+    box = box_slots()
+    k = max(k for k, x in enumerate(box) if x[0] == "Tool_StoneHatchet")
+    inv_c = container(0)
+    hb = hotbar_slots()[2]
+    hb_c = hb.get_editor_property("Container")
+    empty = inv_c.call_method("GetItem", (next(j for j, x in enumerate(box) if not x[0]),))
+    hb_c.call_method("SetItem", (2, inv_c.call_method("GetItem", (k,))))
+    inv_c.call_method("SetItem", (k, empty))
+
+
+def s_fr2_shirt_click():
+    st["fr2"] = click_slot("Equipment_TShirt")
+
+
+def s_fr2_shirt_key():
+    focus_log("nach Fach-Klick (Hemd)")
+    press("Delete")()
+
+
+def s_fr2_shirt_confirm():
+    note("Hemd: Rückfrage nach Entf", confirm_open())
+    if not confirm_open():
+        err("Hemd: Entf nach Fach-Klick zeigt keine Rückfrage")
+    focus_log("Rückfrage offen (Hemd)")
+    press("SpaceBar")()
+
+
+def slot_empty_check(label):
+    def f():
+        k = st.get("fr2")
+        after = box_slots()[k] if k is not None else None
+        note(f"{label}: Fach danach", {"Fach": after, "Fenster": state(0)["open"]})
+        if after is None or after[0] or state(0)["open"] != INVENTAR:
+            err(f"{label}: Fach {after}, Fenster {state(0)['open']} (soll leer, Inventar offen)")
+    return f
+
+
+def s_fr2_axe_click():
+    st["fr2"] = click_slot("Tool_StoneHatchet")
+
+
+def s_fr2_axe_enter():
+    note("Steinbeil: Rückfrage nach Knopf", confirm_open())
+    if not confirm_open():
+        err("Steinbeil im Inventar: Knopf Zerstören zeigt keine Rückfrage")
+    focus_log("nach Knopf-Klick (Steinbeil)")
+    press("Enter")()
+
+
+def s_fr2_axe_after_enter():
+    o, w_ = confirm_open(), state(0)["open"]
+    note("Steinbeil: nach Enter (soll nichts tun)", {"Rückfrage offen": o, "Fenster": w_, "Fach": box_slots()[st["fr2"]]})
+    if not o or w_ != INVENTAR:
+        err(f"Enter in der Rückfrage: Rückfrage {o}, Fenster {w_} (Enter muss verbraucht werden)")
+    press("SpaceBar")()
+
+
+def s_fr2_hotbar_click():
+    hb = hotbar_slots()[2]
+    st["hb_before"] = item_row(hb.get_editor_property("ItemData").export_text())
+    click_ref(hotbar_buttons()[2])
+    print(f"{TAG} Klick Schnellleiste 3 ({st['hb_before']})")
+
+
+def s_fr2_hotbar_key():
+    focus_log("nach Klick Schnellleiste")
+    press("Delete")()
+
+
+def s_fr2_hotbar_check():
+    hb = item_row(hotbar_slots()[2].get_editor_property("ItemData").export_text())
+    note("Steinbeil in der Schnellleiste: Entf", {"Rückfrage": confirm_open(), "Fach danach": hb, "vorher": st["hb_before"], "Fenster": state(0)["open"]})
+    if st["hb_before"] != "Tool_StoneHatchet" or confirm_open() or hb != "Tool_StoneHatchet" or state(0)["open"] != INVENTAR:
+        err(f"Schnellleiste: Rückfrage {confirm_open()}, Fach {hb} (vorher {st['hb_before']}), Fenster {state(0)['open']} – soll abgelehnt werden")
+
+
+def s_fr2_drop_r():
+    give(0, "Component_Stone", 2)
+
+
+def s_fr2_drop_click():
+    st["fr2"] = click_slot("Component_Stone")
+
+
+def s_fr2_drop_key():
+    focus_log("nach Fach-Klick (R)")
+    press("R")()
 
 
 # ---------- Englisch-Lauf ----------
@@ -1090,7 +1219,9 @@ MAIN = [
     (19.95, press("Escape", need_focus=True)),
     (20.4, s_confirm_check(False)),
     (20.45, press("Delete", need_focus=True)),
-    (20.8, press("Enter", need_focus=True)),
+    (20.8, press("Enter")),
+    (21.1, lambda: note("nach Enter: Rückfrage noch offen", confirm_open()) if confirm_open() else err("Enter schloss die Rückfrage")),
+    (21.2, press("SpaceBar")),
     (21.8, s_destroy_check),
     (21.9, emote_mark),
     (22.0, press("E", need_focus=True)),
@@ -1170,16 +1301,34 @@ MAIN = [
     (62.7, s_sort_button),
     (63.2, s_sort_button_click),
     (64.0, s_sort_check),
-    (63.9, press("Escape", need_focus=True)),
-    (65.0, expect("nach Esc (Knöpfe)", open=NONE, frames=[])),
-    (65.4, open_window("Inventar", 1), MATE),
-    (66.8, s_client_values, MATE),
-    (66.85, s_client_destroy, MATE),
-    (67.0, s_flag),
-    (67.6, s_client_destroy_go, MATE),
-    (68.75, s_client_destroy_check, MATE),
-    (73.2, s_flag_check),
-    (73.4, None),
+    (64.1, s_fr2_give),
+    (64.6, s_fr2_hotbar),
+    (65.3, s_fr2_shirt_click),
+    (65.8, s_fr2_shirt_key),
+    (66.4, s_fr2_shirt_confirm),
+    (67.2, slot_empty_check("Hemd (Fach-Klick, Entf, Leer)")),
+    (67.3, s_fr2_axe_click),
+    (67.8, lambda: click_label("ZERSTÖREN")),
+    (68.4, s_fr2_axe_enter),
+    (69.0, s_fr2_axe_after_enter),
+    (69.8, slot_empty_check("Steinbeil im Inventar (Knopf, Enter verbraucht, Leer)")),
+    (69.9, s_fr2_hotbar_click),
+    (70.4, s_fr2_hotbar_key),
+    (71.2, s_fr2_hotbar_check),
+    (71.3, s_fr2_drop_r),
+    (71.8, s_fr2_drop_click),
+    (72.3, s_fr2_drop_key),
+    (73.4, slot_empty_check("Fallenlassen (Fach-Klick, R)")),
+    (76.9, press("Escape", need_focus=True)),
+    (78.0, expect("nach Esc (Knöpfe)", open=NONE, frames=[])),
+    (78.4, open_window("Inventar", 1), MATE),
+    (79.8, s_client_values, MATE),
+    (79.85, s_client_destroy, MATE),
+    (80.0, s_flag),
+    (80.6, s_client_destroy_go, MATE),
+    (81.75, s_client_destroy_check, MATE),
+    (86.2, s_flag_check),
+    (86.4, None),
 ]
 EN_STEPS = [
     (10.0, lambda: (unreal.InternationalizationLibrary.set_current_culture("en", False), wid(0).call_method("AshTestEnableMap"))),

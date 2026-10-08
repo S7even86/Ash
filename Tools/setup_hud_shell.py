@@ -58,7 +58,7 @@ WINDOW = enum("E_AshWindow")
 # fokussierbares UserWidget macht aus Tab und Pfeiltasten Slate-Navigation (SWidget::OnKeyDown), sie kämen nie bei ESRPG an und
 # nähmen dem HUD den Fokus (gemessen 07.10.) – darum schließt Tab hier selbst und die Pfeiltasten werden geschluckt.
 KEY_ACTIONS = {"Escape": 0, "Tab": 0, "Q": 1, "E": 2, "I": 3, "K": 4, "J": 5, "M": 6, "Left": 7, "Right": 7, "Up": 7, "Down": 7,
-               "Enter": 8, "R": 9, "F": 10, "Delete": 12}   # 8–10, 12 Fenster-Tasten (Tools/setup_windows.py; C entfällt seit Inventar-Fassung 2)
+               "Enter": 8, "R": 9, "F": 10, "Delete": 12, "SpaceBar": 13}   # 8–10, 12 Fenster-Tasten (Tools/setup_windows.py; C entfällt seit Inventar-Fassung 2)
 
 
 def ensure_functions(bp, funcs):
