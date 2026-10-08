@@ -47,7 +47,7 @@ set_compass_hint,Kompass oben in der Bildmitte zeigen.,Show the compass at the t
 set_subtitles,Untertitel,Subtitles
 set_subtitles_hint,Gesprochene Sätze als Text zeigen.,Show spoken lines as text.
 set_lumen,Lumen-Beleuchtung,Lumen lighting
-set_lumen_hint,"Globale Beleuchtung an oder aus (aus ist schneller).","Global illumination on or off (off is faster)."
+set_lumen_hint,Globale Beleuchtung an oder aus (aus ist schneller).,Global illumination on or off (off is faster).
 hud_full,Voll,Full
 hud_slim,Schlank,Slim
 hud_off,Aus,Off

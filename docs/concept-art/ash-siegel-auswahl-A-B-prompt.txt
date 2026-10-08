@@ -1,0 +1,14 @@
+Generated with the built-in image_gen tool using both prior sketch sheets as references.
+User selected number 6 from ash-siegel-lore-skizzen-02.png (A) and number 6 from ash-siegel-runen-skizzen-03.png (B).
+This sheet re-renders the selected designs for comparison. Original sheets remain the source of the selection. No final role assignment or hybrid has been approved.
+
+Use case: precise-object-edit
+Asset type: selected concept comparison sheet for ASH's ancient seal symbol.
+Input images:
+Image 1 is the earlier organic lore-based six-symbol sketch sheet (ash-siegel-lore-skizzen-02.png). ONLY its BOTTOM RIGHT design numbered 6 is selected.
+Image 2 is the angular runic six-symbol sketch sheet (ash-siegel-runen-skizzen-03.png). ONLY its BOTTOM RIGHT design numbered 6 is selected.
+User explicitly chose number 6 from BOTH sheets. Present those two selected designs enlarged side by side on one clean warm paper pencil concept sheet.
+CRITICAL: preserve the visual identity, geometry, distinctive central dark vertical pointed opening, surrounding contours, feeder placements and interlacing relationships of EACH selected design. This is a faithful selection/extraction presentation, not a redesign, not a hybrid, not new alternatives.
+LEFT: reproduce image 1 bottom-right #6 faithfully: a tall elegant seal with an enclosed pointed central dark void, flowing horizontal woven binding bands, elongated angular/curved enclosing lines, and sparse branching vein feeders around its exterior. Keep it graceful but recognizably the SAME drawing.
+RIGHT: reproduce image 2 bottom-right #6 faithfully: a tall strong thick-stroked angular rune with a slim pointed dark center, straight enclosing rails, angular peaked top and bottom, short outward cuts at the upper and lower shoulders, vertical top and bottom stems, staggered feeder bars on the left and right ending in short forks. Preserve its actual outline and negative spaces.
+Both at equal visual height with generous separation and margins. Landscape 3:2 sheet. Retain monochrome graphite sketch character, confident pencil strokes on light warm paper, no glowing magic, no color, no 3D stone, no extra ornaments, no border. Place a small plain handwritten "A" beneath the LEFT selected organic design and "B" beneath the RIGHT selected runic design. No other text or numbers. Remove all unselected symbols and the original number labels. Exactly TWO symbols total.

@@ -1547,7 +1547,11 @@ Folgen:
 Bei der Reparatur des beschädigten Siegels:
 
 - wird eine Vision ausgelöst
-- gezeigt wird ein Ausschnitt des ursprünglichen Kampfes gegen das uralte Wesen
+- gezeigt wird ein Ausschnitt des ursprünglichen Kriegs gegen das uralte Wesen
+
+Der Spieler sieht die Anlage während des Kriegs: Menschen fliehen, während einige Hüter zurückbleiben. Einer von ihnen verabschiedet sich von einem Angehörigen, bevor die Gruppe das Siegel aktiviert. Dann bricht die Erinnerung ab. Das Opfer der Hüter wird als menschliche Entscheidung erfahrbar.
+
+Vor längeren Reisen berühren Menschen im heutigen Dorf einen alten Wegstein und wünschen einander, heil zurückzukehren. Der Spieler erlebt diesen Brauch schon bei einer alltäglichen frühen Aufgabe. In der Vision wiederholt ein Hüter die Geste beim Abschied von einem Angehörigen, obwohl er weiß, dass er selbst nicht zurückkehren wird. Dadurch erhält die vertraute Handlung eine neue Bedeutung. Die genauen Worte bleiben offen.
 
 Vision:
 
@@ -1555,6 +1559,8 @@ Vision:
 - verstörend
 - reine Beobachtung
 - nicht spielbar
+
+Die Vision erklärt weder den Ausbruch des alten Kriegs noch die volle Natur des Wesens oder die Rolle des Mana-Kreislaufs. Diese Erkenntnisse folgen später aus weiteren Hinweisen.
 
 Die Vision gibt dem Spieler und dem Auftraggeber einen weiteren Hinweis auf die alte Geschichte. Sie beweist keine einzigartige Auserwähltenrolle des Spielers; seine Verbindung zu den Siegeln beruht auf seiner erwachten Nachfahrenbegabung.
 
@@ -1788,7 +1794,7 @@ Während der Handlung kann der Spieler die Bedrohung regional zurückdrängen. I
 
 Kleine Alltagstraditionen können Wissen der alten Zivilisation oder des Schutzordens bewahren, obwohl ihre ursprüngliche Bedeutung vergessen wurde. Diese Richtung ist bestätigt; konkrete Quests und örtliche Ausprägungen bleiben auszuarbeiten.
 
-Passende Ansätze sind ein gemeinsamer Quelltag zur Reinigung einer Quelle und ein geschützter Hain, in dem keine Bäume gefällt werden dürfen. Beide können zunächst als normale Dorfaufgaben begegnen und später einen Zusammenhang mit dem Mana der Region erhalten. Weitere mögliche Bräuche sind die Pflege alter Wegsteine oder das Gedenken an Menschen, die nicht heimkehrten.
+Passende Ansätze sind ein gemeinsamer Quelltag zur Reinigung einer Quelle und ein geschützter Hain, in dem keine Bäume gefällt werden dürfen. Beide können zunächst als normale Dorfaufgaben begegnen und später einen Zusammenhang mit dem Mana der Region erhalten. Festgelegt ist außerdem der Abschiedsbrauch am alten Wegstein: Vor längeren Reisen berührt man ihn und wünscht einander eine sichere Rückkehr. Dieselbe Geste erscheint in der ersten Vision (Abschnitt 37). Ein weiterer möglicher Brauch ist das Gedenken an Menschen, die nicht heimkehrten.
 
 Nicht jeder Brauch hat einen magischen Hintergrund. Manche dienen einfach der Gemeinschaft, Erinnerung oder beruhen auf Aberglauben.
 
