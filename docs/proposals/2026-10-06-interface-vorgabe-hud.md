@@ -27,7 +27,7 @@ Maße in % der Bildschirmbreite (bei 1920 px: 1 % = 19,2 px). Alle Werte sind St
 | Zeit und Wetter | rechts 2,2 %, oben 2,2 % | Pille | „19:40 · Regen“ + Wettersymbol im Kreis; Tag nur im Tagebuch |
 | Quest | rechts 2,2 %, oben 8,6 % | max. 26 % breit, rechtsbündig | Titel in Gold, Versalien; Ziel weiß darunter; zweite Quest blass (65 %) darunter, nur „Voll“ |
 | Angeheftetes Rezept | rechts 2,2 %, direkt unter dem Quest-Block | eine Zeile, max. 26 % breit, rechtsbündig | Name + Zutaten-Zähler („Steinaxt · 2 von 3 Zutaten“, grün wenn alles da); nur solange ein Rezept angeheftet ist (Werkbank F), nur Dichte „Voll“ |
-| Schnellleiste | Mitte, unten 2,2 % | 6 Plätze à 4,2 % (81 px), Rahmen | Nummer oben links, Anzahl unten rechts, Haltbarkeit als Strich, Name darunter (nur „Voll“); aktiver Platz goldener Rand |
+| Schnellleiste | Mitte, unten 2,2 % | **9 Plätze + 1 Zusatzfeld** (S7even 07.10., 19:50; vorher 6) à 4,2 % (81 px), Rahmen; Tasten 1–9; Zusatzfeld rechts abgesetzt = **Lichtplatz** (S7even 07.10., 20:30: „10ter Platz für Fackel oder sowas“): Fackel, später Laterne; statt Nummer ein Fackel-Symbol, Taste F nimmt das Licht in die Hand und legt es wieder weg (zurück zum vorigen Platz); kein harter Filter im Slice, leerer Platz zeigt blass das Fackel-Symbol | Nummer oben links, Anzahl unten rechts, Haltbarkeit als Strich, Name darunter (nur „Voll“); aktiver Platz goldener Rand |
 | Log | links 2,2 %, unten 2,6 % | bis 3 Zeilen | Aufgesammeltes („+ 6× Stein“) und Berufs-Erfahrung („+2 Erfahrung Holz“), blendet aus |
 | Werkzeugkasten | rechts 2,2 %, unten 8,6 % | Kasten | Symbol, Name, Haltbarkeitsstrich des gehaltenen Werkzeugs/der Waffe |
 | Tasten | rechts 2,4 %, unten 2,6 % | 3 Zeilen | „Aufheben E · Inventar Tab · Karte M“ (Mana-Sicht Q nach dem Erwachen), Taste als Kästchen; kontextabhängig |
@@ -45,7 +45,7 @@ Bereich zwischen angeheftetem Rezept und Werkzeugkasten rechts.
 - **Schlank** (Einstellung, Seite „Spiel“ in den Einstellungen, Fenster-Vorgabe §17): Meldung, zweite Quest, Platznamen und die fünf inaktiven
   Schnellplätze ausgeblendet; Statuskreise nur bei Änderung oder kritisch; Zahlen bleiben. Zustände bleiben in allen
   Dichten sichtbar, weil sie nur bei Wirkung erscheinen.
-- **Aus**: nur Zielpunkt, Hinweis, Gegner (ESRPG `ToggleHUD` vorhanden).
+- **Aus**: nur Zielpunkt, Hinweis, Gegner. Umschalten über die Einstellung „HUD-Dichte“ (Fenster-Vorgabe §17); ~~ESRPG `ToggleHUD` auf Tab~~ geht seit 07.10. nicht mehr, weil Tab das Inventar öffnet – eine Schnelltaste für „Aus“ ist offen (Vorschlag H, Entscheidung S7even).
 
 ## 3. Optik
 

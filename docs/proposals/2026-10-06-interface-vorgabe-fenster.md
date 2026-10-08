@@ -286,7 +286,7 @@ sind Kästen mindestens 85 % deckend (`rgba(10,10,12,.88)`); halbdurchsichtige F
 | Band | links, 27 % breit, volle Höhe | Verlauf `rgba(6,6,8,.94)` → `.78`, Linie rechts; Innenabstand 2,6 % oben, 2,4 % seitlich |
 | Titel | oben im Band | Siegel-Ring 5,6 %, darunter „ASH“ in Oswald 2,6 em gesperrt (Arbeitstitel, kein Logo-Entwurf), Zeile „Arbeitstitel · Slice 0.1“ klein |
 | Liste | im Band, Oswald 1,3 em Versalien | Weiterspielen (darunter klein der letzte Stand „Tag 3 · 19:40 · Aschtal“), Neues Spiel, Laden, Koop beitreten, Einstellungen, Beenden; gewählt gold mit Goldbalken links 0,2 %; Maus und Tastatur (↑↓ Enter), Esc = Beenden-Abfrage |
-| Szene | rechts, 73 % | Standbild (S7even 07.10.: Hang über dem Dorf, Abend 19:30) mit langsamer Drift, Kamerafahrt später (P1); leicht abgedunkelt (Helligkeit ~60 %), Vignette oben/unten |
+| Szene | rechts, 73 % | Standbild = Siegel-Konzeptbild `docs/concept-art/ash-startmenue-siegel-A-v1.png` (S7even 07.10., 23:45; ersetzt das Tal-Abendbild; linke 35–40 % dunkel für das Band) mit langsamer Drift, Kamerafahrt später (P1); leicht abgedunkelt (Helligkeit ~60 %), Vignette oben/unten |
 | Unten links | | Version „Slice 0.1 · Unreal Engine 5.8“ |
 | Unten rechts | | Steam-Avatar (2 %), Steam-Name, Taste „E Wählen“ |
 
@@ -433,7 +433,7 @@ Quest-Task; Browser über `Launch URL`.
 5. Grab-Restzeit nur anzeigen, wenn der ESRPG-Loot-Bag eine Lebensdauer hat.
 6. Koop: Steam-Freundesliste mit Spielstatus (Advanced Sessions oder C++) und Einladungscode (Lobby-ID oder Steam-Overlay) im Koop-Spike klären.
 7. Pause im Einzelspiel: Welt wirklich weiterlaufen lassen (wie Koop) oder anhalten? Vorschlag: weiterlaufen, damit beide Modi gleich wirken. → Plan Paket 13 Task 6: weiterlaufen.
-8. Kamerafahrt fürs Hauptmenü (Level Sequence) oder Standbild. → Plan Paket 13 Task 6: Standbild im Slice (4K-Bild mit langsamer Drift), Kamerafahrt P1; Stelle: Hang über dem Dorf, 19:30 (S7even 07.10.).
+8. Kamerafahrt fürs Hauptmenü (Level Sequence) oder Standbild. → Plan Paket 13 Task 6: Standbild im Slice (4K-Bild mit langsamer Drift), Kamerafahrt P1; Stelle: ~~Hang über dem Dorf, 19:30~~ → 23:45: Siegel-Konzeptbild statt Talbild (docs/concept-art).
 9. Figurwahl (§15): Klassenliste oder Mesh-Index und die Klassenübergabe des Gastes (§18) im Bauplan Paket 13 bzw. im Koop-Spike festlegen. → Plan Paket 13 Task 6: zwei Klassen (`BP_AshPlayerCharacter`, `BP_AshPlayerCharacter_F`); die Übergabe des Gastes wird dort gemessen.
 10. Ladebildschirm (ESRPG `UI_LoadingScreen`) und Chat (`UI_Chat`): nur Stil-Pass, kein eigener Entwurf. → erledigt 08.10. (Task 6): `WBP_AshLoadingScreen` (Kind `UI_LoadingScreen`) zeigt je Ladevorgang eines der drei Ladebilder (Wald, Archiv, Gebirge) und einen Tipp aus `ST_Ash_UI`, Stil-Pass per `BFL_AshUI.RestyleUserWidget`; angebunden über `BP_AshGameInstance.AddLoadingScreen`. `UI_Chat`: kein Umbau.
 11. ~~Plan Teil 2 Task 5 nachziehen: `DT_Quests` gibt es in ESRPG nicht, dort `DT_AshQuestInfo` eintragen (§3).~~ erledigt 07.10.

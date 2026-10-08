@@ -21,6 +21,25 @@ import time
 import urllib.request
 
 TAG = "ASH-UISHOT"
+LOCK = "G:/Game/Ash/Saved/ash_pie.lock"  # Play-Schloss: nur eine Play-Sitzung zugleich (mehrere Chats/Agenten am selben Editor, 08.10.)
+
+
+def take_lock(name):
+    """Wartet (bis 15 min), solange ein anderes Skript Play hält; ein Schloss älter als 15 min gilt als verwaist."""
+    for _ in range(180):
+        if os.path.isfile(LOCK) and time.time() - os.path.getmtime(LOCK) < 900:
+            time.sleep(5)
+        else:
+            break
+    with open(LOCK, "w", encoding="utf-8") as f:
+        f.write(f"ui_shot {name} {os.getpid()} {time.strftime('%H:%M:%S')}\n")
+
+
+def free_lock():
+    try:
+        os.remove(LOCK)
+    except OSError:
+        pass
 MCP = "http://127.0.0.1:8000/mcp"
 SHOTS = "G:/Game/Ash/Saved/Screenshots/WindowsEditor"
 OUT = "G:/Game/docs/tests/bilder/interface"
@@ -180,8 +199,11 @@ unreal.SystemLibrary.execute_console_command({world}, "shot showui filename={sho
 
 
 if __name__ == "__main__":
+    take_lock(sys.argv[1] if len(sys.argv) > 1 else "?")
     try:
         sys.exit(main())
     except Exception as e:   # jede Ausnahme endet mit einer Urteilszeile
         print(f"{TAG} FAILED: {e}")
         sys.exit(1)
+    finally:
+        free_lock()

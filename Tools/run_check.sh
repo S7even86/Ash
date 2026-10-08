@@ -8,6 +8,11 @@ script="$1"; tag="$2"; filter="${3:-.}"
 # aktives Log: Ash.log, oder Ash_2.log, wenn Ash.log beim Editor-Start noch von einem anderen Programm gehalten wurde (07.10.)
 log=$(ls -t G:/Game/Ash/Saved/Logs/Ash.log G:/Game/Ash/Saved/Logs/Ash_2.log 2>/dev/null | head -1)
 py="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
+lock=G:/Game/Ash/Saved/ash_pie.lock   # Play-Schloss: nur eine Play-Sitzung zugleich (mehrere Chats/Agenten am selben Editor, 08.10.); älter als 15 min = verwaist
+for _ in $(seq 1 180); do
+  if [ -f "$lock" ] && [ $(( $(date +%s) - $(stat -c %Y "$lock") )) -lt 900 ]; then sleep 5; else break; fi
+done
+echo "$tag $$ $(date '+%H:%M:%S')" > "$lock"; trap 'rm -f "$lock"' EXIT
 powershell -NoProfile -File G:/Game/Tools/editor_foreground.ps1 >/dev/null
 before=$(grep -a -c "$tag" "$log")
 "$py" G:/Game/Tools/ue_remote.py "G:/Game/$script" 2>&1 | grep -a -v "^$" | grep -a "rror\|Traceback" | head -5

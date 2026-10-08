@@ -1,0 +1,1008 @@
+<title>Ash Testlauf Interface</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+
+<style>
+
+  /* Aufbau: eine Spalte, oben der feste Zählerstand, darunter Tasten/Konsole zum Aufklappen, dann die Prüfpunkte in Gruppen */
+
+  :root {
+
+    --bg: #eef0ec;
+
+    --panel: #f8f9f6;
+
+    --ink: #1f2420;
+
+    --muted: #5d665e;
+
+    --line: #d3d8d0;
+
+    --moss: #3f6b34;
+
+    --moss-soft: #dfe9d8;
+
+    --ember: #b4481f;
+
+    --ember-soft: #f4ddd2;
+
+    --chip: #e4e8e1;
+
+    --focus: #2f6fb3;
+
+    --font-head: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+    --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  }
+
+  @media (prefers-color-scheme: dark) {
+
+    :root:not([data-theme="light"]) {
+
+      color-scheme: dark;
+
+      --bg: #161a17;
+
+      --panel: #1f2420;
+
+      --ink: #e7ebe4;
+
+      --muted: #9aa597;
+
+      --line: #333b34;
+
+      --moss: #8cc27a;
+
+      --moss-soft: #263a22;
+
+      --ember: #f08a5d;
+
+      --ember-soft: #3d2419;
+
+      --chip: #2a302b;
+
+      --focus: #7fb2ea;
+
+    }
+
+  }
+
+  :root[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --bg: #161a17;
+
+    --panel: #1f2420;
+
+    --ink: #e7ebe4;
+
+    --muted: #9aa597;
+
+    --line: #333b34;
+
+    --moss: #8cc27a;
+
+    --moss-soft: #263a22;
+
+    --ember: #f08a5d;
+
+    --ember-soft: #3d2419;
+
+    --chip: #2a302b;
+
+    --focus: #7fb2ea;
+
+  }
+
+
+
+  body {
+
+    background: var(--bg);
+
+    color: var(--ink);
+
+    font-family: var(--font-body);
+
+    font-size: 16px;
+
+    line-height: 1.45;
+
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; }
+
+
+
+  header.top { display: grid; gap: 10px; margin-bottom: 18px; }
+
+  .eyebrow { font-family: var(--font-head); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); }
+
+  h1 { font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 1.05; margin: 0; text-wrap: balance; }
+
+  .lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+
+
+  .summary {
+
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+
+    padding: 12px 14px; margin-bottom: 18px;
+
+  }
+
+  .bar { flex: 1 1 220px; height: 10px; border-radius: 99px; background: var(--chip); overflow: hidden; display: flex; }
+
+  .bar i { display: block; height: 100%; }
+
+  .bar .ok { background: var(--moss); }
+
+  .bar .bad { background: var(--ember); }
+
+  .counts { display: flex; gap: 14px; font-family: var(--font-head); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+  .counts .c-ok { color: var(--moss); }
+
+  .counts .c-bad { color: var(--ember); }
+
+  .toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+
+  .sync { font-size: 13px; color: var(--muted); width: 100%; }
+
+
+
+  details.keys { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+
+  details.keys summary { cursor: pointer; padding: 10px 14px; font-family: var(--font-head); font-weight: 600; font-size: 17px; }
+
+  .keys-body { padding: 0 14px 14px; display: grid; gap: 12px; }
+
+  .keys-body p { margin: 0; font-size: 15px; }
+
+  .keys-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  kbd { font-family: var(--font-head); font-weight: 600; font-size: 14px; background: var(--chip); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; }
+
+  .keys-grid span { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+
+  .cmds { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+  .cmds li { display: grid; grid-template-columns: minmax(0, 250px) 1fr; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+
+  code { font-family: var(--font-mono); font-size: 13px; background: var(--chip); border-radius: 5px; padding: 2px 6px; overflow-wrap: anywhere; }
+
+  button.cmd {
+
+    font-family: var(--font-mono); font-size: 13px; color: var(--ink); background: var(--chip);
+
+    border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; cursor: pointer;
+
+    display: inline-flex; align-items: baseline; gap: 6px; margin: 1px 0;
+
+  }
+
+  button.cmd::after { content: "kopieren"; font-family: var(--font-body); font-size: 11px; color: var(--muted); }
+
+  button.cmd.copied::after { content: "kopiert ✓"; color: var(--moss); }
+
+  button.cmd:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .rule { border-left: 4px solid var(--ember); padding-left: 10px; }
+
+  .known { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); display: grid; gap: 3px; }
+
+
+
+  section.group { margin-bottom: 22px; }
+
+  section.group h2 {
+
+    font-family: var(--font-head); font-weight: 700; font-size: 22px; margin: 0 0 8px;
+
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+
+  }
+
+  section.group h2 small { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--muted); }
+
+  ul.items { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+
+  li.item { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 12px 14px; border-top: 1px solid var(--line); border-left: 4px solid transparent; }
+
+  li.item:first-child { border-top: 0; }
+
+  li.item[data-status="ok"] { border-left-color: var(--moss); }
+
+  li.item[data-status="problem"] { border-left-color: var(--ember); background: var(--ember-soft); }
+
+  .text { min-width: 0; }
+
+  .text .t { font-weight: 600; }
+
+  .text .h { font-size: 14px; color: var(--muted); }
+
+  .state { display: flex; gap: 6px; align-items: flex-start; }
+
+  .state button {
+
+    font-family: var(--font-head); font-weight: 600; font-size: 15px; cursor: pointer;
+
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+
+    border-radius: 7px; padding: 6px 11px; min-width: 82px;
+
+  }
+
+  .state button:focus-visible, textarea:focus-visible, .toggle input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .state button.b-ok[aria-pressed="true"] { background: var(--moss); border-color: var(--moss); color: var(--panel); }
+
+  .state button.b-bad[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--panel); }
+
+  .note { grid-column: 1 / -1; }
+
+  .note textarea {
+
+    width: 100%; box-sizing: border-box; min-height: 58px; resize: vertical;
+
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--panel);
+
+    border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px;
+
+  }
+
+  .note .saved { font-size: 12px; color: var(--muted); min-height: 1em; }
+
+  .addnote { background: none; border: 0; padding: 0; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; justify-self: start; grid-column: 1 / -1; }
+
+  li.item.hide { display: none; }
+
+
+
+  @media (max-width: 560px) {
+
+    li.item { grid-template-columns: 1fr; }
+
+    .state button { flex: 1; }
+
+    h1 { font-size: 28px; }
+
+    .cmds li { grid-template-columns: 1fr; }
+
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .bar i { transition: width .25s ease; }
+
+  }
+
+</style>
+
+
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Ash · Interface · HUD, Fenster, Menüs</div>
+    <h1>Testlauf Interface</h1>
+    <p class="lede">Das neue Interface „Hexer-Grundriss“ aus Paket 13: HUD, die Fenster im Spiel und die Menüs. Markiere jeden Punkt mit <strong>Geht</strong> oder <strong>Problem</strong>. Bei Problemen kurz aufschreiben, was du gesehen hast; Geschmacksfragen bitte auch beantworten.</p>
+  </header>
+
+  <div class="summary" id="summary">
+
+    <div class="counts"><span class="c-ok" id="n-ok">0 geht</span><span class="c-bad" id="n-bad">0 Probleme</span><span id="n-open">0 offen</span></div>
+
+    <div class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="bad" id="bar-bad"></i></div>
+
+    <label class="toggle"><input type="checkbox" id="only-open"> nur offene zeigen</label>
+
+    <div class="sync" id="sync">Verbinde …</div>
+
+  </div>
+
+
+
+  <details class="keys" id="keys" open>
+
+    <summary>Vorbereitung, Tasten und Konsole</summary>
+
+    <div class="keys-body">
+      <p><strong>Play:</strong> Play-Menü (drei Punkte neben ▶): <strong>Number of Players = 2</strong>, <strong>Net Mode → Play As Listen Server</strong>, dann ▶. Karte <strong>L_AshTests</strong>; Hauptmenü und Koop über <strong>L_AshMainMenu</strong> (Ash › World › Maps) mit Play.</p>
+      <p><strong>Konsole</strong> im Spiel mit der Taste <kbd>^</kbd>: <code>ke * AshSetDensity 1</code> (Schlank, wird gemerkt), <code>0</code> (Voll), <code>ke * AshPreviewDensity 2</code> (Aus, nur ansehen), <code>ke * SetTimeOfDay 22</code>, <code>ke * SetWeatherIndex 2</code> (Regen), <code>ke * AshTestVote</code>, <code>ke * AshTestVision</code>, <code>ke * AshTestSliceEnd</code>.</p>
+      <div class="keys-grid">
+        <span><kbd>Tab</kbd> Inventar auf/zu (schließt jedes Fenster)</span>
+        <span><kbd>K</kbd> Fertigkeiten und Berufe</span>
+        <span><kbd>J</kbd> Tagebuch</span>
+        <span><kbd>M</kbd> Karte</span>
+        <span><kbd>Q</kbd> / <kbd>E</kbd> Reiter im offenen Fenster</span>
+        <span><kbd>Esc</kbd> Fenster schließen / Pause</span>
+        <span><kbd>1</kbd>–<kbd>9</kbd> Schnellleiste, <kbd>F</kbd> Fackelplatz</span>
+        <span><kbd>Alt</kbd> Rolle, mittlere Maustaste Zielerfassung</span>
+      </div>
+      <ul class="known">
+        <li>Namen von ESRPG-Gegenständen sind noch englisch („Stone“, „Torch“); Deutsch kommt mit Paket 14.</li>
+        <li>Fertigkeiten, Zauberbuch, Abstimmung, Vision und Grab sind vorbereitet und füllen sich, sobald die Pakete 7e, 9, 10 und 12 gebaut sind. Was heute leer ist, zeigt einen Hinweis.</li>
+        <li>Dichte „Aus“ hat noch keine eigene Taste (Tab ist das Inventar). Einstellung im Menü oder Konsole.</li>
+      </ul>
+    </div>
+  </details>
+
+
+
+  <main id="groups"></main>
+
+</div>
+
+
+
+<script>
+
+const GROUPS = [
+ {
+  "id": "hud",
+  "title": "HUD",
+  "hint": "",
+  "items": [
+   [
+    "hu1",
+    "Lesbar am Tag",
+    "Leben, Ausdauer, Zahlen, Statuskreise, Kompass, Uhrzeit und Tasten unten rechts sind auf hellem Boden und Himmel gut zu lesen. Wo nicht?"
+   ],
+   [
+    "hu2",
+    "Lesbar nachts und im Regen",
+    "Uhr auf 22 Uhr (`ke * SetTimeOfDay 22`) und Regen (`ke * SetWeatherIndex 2`): alles bleibt lesbar, die Pille zeigt „22:… · Regen“ mit Regensymbol."
+   ],
+   [
+    "hu3",
+    "Kompass stimmt",
+    "Mit der Karte (M) vergleichen: wohin „N“ zeigt, liegt auf der Karte Norden. Beim Drehen läuft der Streifen flüssig mit."
+   ],
+   [
+    "hu4",
+    "Statuskreise ohne Erklärung",
+    "Hunger, Durst, Temperatur, Nässe, Müdigkeit – sind die Symbole klar? Ein Kreis leert sich von oben, unter einem Viertel leuchtet er rot (z. B. lange nichts essen)."
+   ],
+   [
+    "hu5",
+    "Zahlen an den Leisten",
+    "„100 / 100“ rechts neben Leben und Ausdauer – willst du die Zahlen behalten oder lieber ohne?"
+   ],
+   [
+    "hu6",
+    "Schrift",
+    "Zahlen und Titel in Oswald, Text in Source Sans – wirkt Oswald „zu modern“ (HUD-Vorgabe §5 Punkt 5)?"
+   ],
+   [
+    "hu7",
+    "Dichte Schlank",
+    "`ke * AshSetDensity 1`: Meldung oben, Platznamen, Rezeptzeile und die leeren Schnellplätze verschwinden, die Statuskreise erscheinen nur kurz bei Änderungen. Angenehm? Nach Play-Neustart bleibt Schlank, `ke * AshSetDensity 0` stellt Voll zurück."
+   ],
+   [
+    "hu8",
+    "Dichte Aus",
+    "`ke * AshPreviewDensity 2`: nur der Punkt in der Mitte, der Hinweis und die Gegner-Leiste bleiben. Brauchst du dafür eine eigene Taste?"
+   ],
+   [
+    "hu9",
+    "Gruppe im Koop",
+    "Links unter den Statuskreisen steht der Mitspieler mit Namen und grüner Leiste (sein Leben); schläft er, erscheint ein Mond. Beim Mitspieler steht der Host."
+   ],
+   [
+    "hu10",
+    "Gegner-Leiste",
+    "Über Banditen steht „Name · Stufe“ mit schmaler Leiste, nur bei Lock-on (mittlere Maustaste) oder kurz nach einem Treffer. Stört das, fehlt sie dir sonst?"
+   ],
+   [
+    "hu11",
+    "Schnellleiste 9 + Lichtplatz",
+    "Tasten 1–6 wählen wie bisher; 7, 8, 9 wählen die Plätze 7–9. Die Fackel in den abgesetzten Platz rechts legen: F nimmt sie in die Hand, noch einmal F geht zurück zum vorigen Platz. Leer zeigt der Platz eine blasse Fackel und „Fackel oder Laterne“."
+   ],
+   [
+    "hu12",
+    "Log unten links",
+    "Steine aufheben: „+ 3× Stone“ mit Symbol (Namen aus ESRPG noch englisch); an der Werkbank etwas herstellen: „+… Erfahrung Holz“. Die Zeilen verschwinden nach einigen Sekunden."
+   ],
+   [
+    "hu13",
+    "Hinweise",
+    "Eine Kiste anschauen: in der Mitte unter dem Punkt „[E] Open Crate“ im Kasten. Unten rechts: am Bett „E Schlafen · überspringt die Nacht“ (abends) bzw. „E Ausruhen“ (tags), im Wasser „Leer Auftauchen“, mit Lock-on „Alt Rolle“. Passt das?"
+   ],
+   [
+    "hu14",
+    "21:9 auf deinem Monitor",
+    "Play im Vollbild auf dem Breitbild-Monitor: alles mit gleichem Randabstand, nichts abgeschnitten, die Mitte frei."
+   ]
+  ]
+ },
+ {
+  "id": "fenster1inve",
+  "title": "Fenster 1 (Inventar, Tagebuch, Karte, Herstellen)",
+  "hint": "",
+  "items": [
+   [
+    "fe1",
+    "Anordnung Inventar",
+    "links Raster (5 breit) mit Knöpfen Benutzen · Fallenlassen · Herstellen, Mitte Figur mit Kopf/Brust/Hände/Beine/Füße/Rucksack rechts daneben, rechts Beruf, Leben/Ausdauer und Werteliste. Wie Vorschlag 17? Fehlen dir die linken Plätze (Waffe, Werkzeug, Fernwaffe, Köcher – gibt es in ESRPG nicht, Waffen liegen in der Schnellleiste)?"
+   ],
+   [
+    "fe2",
+    "Lesbarkeit",
+    "Fenstername, Reiter, Werte, Fußzeile auf dem abgedunkelten, unscharfen Hintergrund gut lesbar? Zu dunkel oder zu hell?"
+   ],
+   [
+    "fe3",
+    "Tasten",
+    "Tab öffnet das Inventar und schließt jedes Fenster, J Tagebuch, M Karte, Esc schließt; I im offenen Inventar schließt es, J aus dem Inventar wechselt direkt. Fühlt sich das natürlich an?"
+   ],
+   [
+    "fe4",
+    "Reiter mit Q/E",
+    "im Inventar Rucksack ↔ Zauberbuch (Zauberbuch zeigt nur „kommt mit Paket 10“), an der Werkbank Herstellen ↔ Reparieren; auch per Klick. Kein Emote-Menü dabei."
+   ],
+   [
+    "fe5",
+    "Inventar-Logik wie vorher",
+    "Stapel ziehen, ausrüsten (Rechtsklick), aus dem Inventar in die Schnellleiste und zurück, nach draußen ziehen = fallen lassen. Enter auf einem überfahrenen Platz benutzt ihn, R lässt ihn fallen, C blendet die Werteliste aus/ein."
+   ],
+   [
+    "fe6",
+    "Bauteile farblich abgesetzt",
+    "ein Holzfundament (ocker) und eine Steinwand (schiefer) im Inventar, in der Schnellleiste und in der Rezeptliste – erkennst du sie auf einen Blick?"
+   ],
+   [
+    "fe7",
+    "Tooltip",
+    "über einem Gegenstand erscheint der Tooltip im dunklen Ash-Kasten mit Goldlinie. Passt das?"
+   ],
+   [
+    "fe8",
+    "Tagebuch",
+    "`ke * AshTestQuest`, dann J: links „Nebenquests“ mit der Quest und Rauten (gefüllt = erledigt), Mitte Kennzeile, Ziele, Belohnung (Platzhalter bis Paket 12), Knöpfe Verfolgen · Auf der Karte, rechts Titel und Erzähltext. F schaltet Verfolgen. Vermisst du den Kartenausschnitt?"
+   ],
+   [
+    "fe9",
+    "Karte als Pergament",
+    "M zeigt die Karte in Grün-Sepia mit Vignette; Legende unten links schaltet Orte; unten rechts der Maßstab „500 Schritt“. Gefällt dir das Pergament?"
+   ],
+   [
+    "fe10",
+    "Orte auf der Karte (im Tal, L_AshValley)",
+    "unbekannte Orte gedimmt mit „?“, nach einem Besuch mit Namen; Überfahren zeigt unten den Infokasten. (Auf L_AshTests liegen die Orte außerhalb der Karte.)"
+   ],
+   [
+    "fe11",
+    "Herstellen an der Figur",
+    "Tab, dann Knopf „Herstellen“: Rezepte in Gruppen (Werkzeug, Waffen, … Fundamente, Wände …), Statuszeile grün „Alle Teile da“ oder rot „Holz fehlt 2“, rechts Qualität. Ist der Weg über den Knopf in Ordnung oder willst du eine eigene Taste?"
+   ],
+   [
+    "fe12",
+    "Herstellen an der Werkbank",
+    "Reiter Herstellen · Reparieren; im Reiter Reparieren das Inventar links und das Werkbank-Fach mit den Knöpfen Reparieren / Alle reparieren rechts. Reparieren geht wie vorher?"
+   ],
+   [
+    "fe13",
+    "Herstellen am Lagerfeuer",
+    "Reiter Herstellen · Lager; im Lager Inventar und Brennstoff-/Kochfächer; die Brennstoffleiste zeigt an/aus."
+   ],
+   [
+    "fe14",
+    "Anheften",
+    "Rezept wählen, F (oder Knopf Anheften): rechts im HUD steht „Name · n von m Zutaten“; zweites F (Knopf heißt dann „Lösen“) nimmt es weg. Brauchbar?"
+   ],
+   [
+    "fe15",
+    "Koop",
+    "beim Mitspieler zeigt sein Inventar seine Werte (Hunger, Nässe, Müdigkeit) und sein Rucksack, nicht die des Hosts."
+   ],
+   [
+    "fe16",
+    "Behälter-Fenster",
+    "Werkbank-Fach, Brunnen („Behälter füllen“) und Wasserfass in Ash-Optik mit deutschem Titel, Knöpfe im Ash-Stil."
+   ]
+  ]
+ },
+ {
+  "id": "menshauptmen",
+  "title": "Menüs (Hauptmenü, Figurwahl, Pause, Einstellungen, Koop, Slice-Ende, Ladebildschirm)",
+  "hint": "",
+  "items": [
+   [
+    "me1",
+    "Band-Optik",
+    "links das dunkle Band (518 px) mit Siegel, „ASH“ und „Arbeitstitel · Slice 0.1“, rechts das Siegelbild, das ganz langsam wandert. Gefällt dir das Bild als Startbild, oder lieber später eine Kamerafahrt (P1)?"
+   ],
+   [
+    "me2",
+    "Liste",
+    "Weiterspielen (gedimmt ohne Spielstand, sonst „letzter Spielstand: …“), Neues Spiel, Laden, Koop beitreten, Einstellungen, Beenden. Beim Überfahren Goldbalken links und Gold-Schrift; Beenden fragt nach."
+   ],
+   [
+    "me3",
+    "Figurwahl",
+    "Neues Spiel → Kasten „Deine Figur“ mit zwei Kacheln Mann/Frau (Frau trägt vorerst dieselbe Gestalt, „Figur folgt“), gewählt mit Goldrahmen; Zurück · Ins Tal. Reicht dir das für den Slice?"
+   ],
+   [
+    "me4",
+    "Ins Tal",
+    "nach „Ins Tal“ kommt der Ladebildschirm mit einem der drei Bilder (Wald, Archiv, Gebirge) und einem Tipp unten, danach startest du im Tal."
+   ],
+   [
+    "me5",
+    "Laden",
+    "Laden zeigt die ESRPG-Spielstandliste im Ash-Stil im Band; Zurück führt wieder zur Liste."
+   ],
+   [
+    "me6",
+    "Pause allein",
+    "Esc im Spiel – Band links ohne Siegel, Chip „Spiel läuft weiter“, die Welt läuft wirklich weiter (Tageszeit, Gegner). Weiter/Esc schließt."
+   ],
+   [
+    "me7",
+    "Pause im Koop",
+    "Gruppe „2 von 4“ mit euren Namen und dem Ort, zwei Zeilen „Platz frei“; beim Freund sind Speichern und Laden gedimmt mit „nur der Host“. Verständlich?"
+   ],
+   [
+    "me8",
+    "Pause-Sprünge",
+    "Tagebuch, Karte, Fertigkeiten und Berufe öffnen direkt das Fenster; Hauptmenü fragt nach und führt zurück ins Hauptmenü."
+   ],
+   [
+    "me9",
+    "Einstellungen „Spiel“",
+    "zwölf Zeilen (HUD-Dichte … Lumen) mit ‹ › und Erklärkasten rechts samt „Standard: …“; jede Änderung wirkt sofort (Dichte, Lumen, Sichtfeld beim nächsten Kamerawechsel). Fehlt dir eine Einstellung?"
+   ],
+   [
+    "me10",
+    "Standardwerte",
+    "„Standardwerte“ setzt nur die Zeilen der offenen Seite zurück; Reiter Grafik zeigt Lumen, Wetter-Effekte, Bildschirmtropfen. Die Seiten Anzeige, Ton, Steuerung folgen (Hinweis im Kasten)."
+   ],
+   [
+    "me11",
+    "Koop beitreten",
+    "Kasten „Koop · Welten“ mit der Sitzungsliste; dein Freund sieht deine Welt und kann beitreten (Welt eröffnen und beitreten in unter 2 Minuten?)."
+   ],
+   [
+    "me12",
+    "Welt eröffnen",
+    "Spieler 2–4, Tageslänge 30/60/90, Wetter-Häufigkeit, Sturm; Start eröffnet die Welt als Host. (Welt-Werte werden gemerkt; die Übergabe an das Wetter folgt.)"
+   ],
+   [
+    "me13",
+    "Verbindungsfehler",
+    "Host beendet die Welt → beim Freund Hauptmenü mit Kasten „Der Host hat die Welt beendet.“"
+   ],
+   [
+    "me14",
+    "Slice-Ende",
+    "`ke * AshTestSliceEnd` – Welt abgedunkelt und unscharf, nacheinander Titel „Ende des Slices“, Siegel, Text, „Danke fürs Testen.“, dann Rückmeldung geben · Weiterspielen · Hauptmenü. Passt der Text?"
+   ]
+  ]
+ },
+ {
+  "id": "fenster2fert",
+  "title": "Fenster 2 (Fertigkeiten, Dialog und Abstimmung, Handel, Setzen und Hammer, Kiste und Beute, Tod, Zauberbuch, Schlafen, Vision)",
+  "hint": "",
+  "items": [
+   [
+    "fz1",
+    "Fertigkeiten",
+    "K öffnet das Fenster „Fertigkeiten“ (Verdrahtung). Links drei Fertigkeiten gedimmt „kommt mit Paket 9“, darunter „Berufe“ mit deinen drei Berufen (Stufe rechts, grüne Leiste). Klick auf einen Beruf zeigt rechts die Karte „Stufe 3 von 10 · 45 / 70 Erfahrung“. Gut lesbar?"
+   ],
+   [
+    "fz2",
+    "Fertigkeiten schließen",
+    "Esc schließt, K aus einem anderen offenen Fenster wechselt zu Fertigkeiten (Verdrahtung)."
+   ],
+   [
+    "fz3",
+    "Dialog",
+    "Gespräch mit einem Händler oder Dorfbewohner – Balken oben und unten, Welt etwas dunkler, Kamera fährt in 0,6 s vor das Gesicht und beim Ende zurück (Verdrahtung). Angenehm oder zu viel Bewegung?"
+   ],
+   [
+    "fz4",
+    "Dialog-Antworten",
+    "Nummern 1–6, gewählte Antwort gold mit Pfeil; Bedingungen klein in Versalien (z. B. „NAHKAMPF 3“), Etikett „Abstimmung“ bei Gruppen-Antworten (Verdrahtung)."
+   ],
+   [
+    "fz5",
+    "Abstimmung (zu zweit)",
+    "Kasten oben rechts „Abstimmung · einstimmig“, je Spieler eine Zeile mit grün/rot/grau, Sanduhr „noch 42 s“, zwei Knöpfe, Mauszeiger frei; die Tasten 1–6 wechseln weiter die Schnellleiste. Verständlich und fair? Test: `ke * AshTestVote` (Verdrahtung)."
+   ],
+   [
+    "fz6",
+    "Handel",
+    "Fenster „Handel“, links dein Rucksack, rechts der Händler mit Münzen und „Albrecht · Händler“; Fußzeile „Leer Verkaufen · Enter Kaufen · F Sortieren · Esc Zurück“. Kaufen verringert die Münzen (Verdrahtung)."
+   ],
+   [
+    "fz7",
+    "Setzen aus der Schnellleiste",
+    "Holzfundament auf einen Platz legen und benutzen – Mitte unten Name, „noch 5 im Stapel“, Tasten Leer Setzen · R Drehen · Esc Abbrechen. Fühlt sich das wie in ARK an?"
+   ],
+   [
+    "fz8",
+    "Bauteile farblich erkennbar",
+    "Bauteil-Plätze in Inventar und Schnellleiste getönt (Holz bräunlich, Stein grau). Auf einen Blick zu sehen?"
+   ],
+   [
+    "fz9",
+    "Ohne Flagge",
+    "roter Satz „Ohne Flagge nur Bettrolle und Lagerfeuer“ und Setzen gesperrt (kommt mit Paket 8; bis dahin erscheint der Satz nicht)."
+   ],
+   [
+    "fz10",
+    "Hammer-Menü",
+    "Hammer auf ein gebautes Holzfundament – Kasten mit Aufheben · Zerstören · Aufwerten · Reparieren und „gibt zurück: 8 Holz“ (Verdrahtung)."
+   ],
+   [
+    "fz11",
+    "Truhe",
+    "zwei Kästen (links Rucksack, rechts Truhe), „Alles nehmen“ gold leert die Truhe (Verdrahtung)."
+   ],
+   [
+    "fz12",
+    "Grab",
+    "nach dem Tod am eigenen Grab „Dein Grab · …“, Kopfzeile „Inventar + Schnellleiste“, Restzeit nur wenn das Grab zerfällt; „Alles nehmen“ holt alles zurück."
+   ],
+   [
+    "fz13",
+    "Tod allein",
+    "Bild wird grau, Band in der Mitte, „GEFALLEN“ rot, Grabzeile mit Ort, Knopf „Aufwachen · Bettrolle“ mit „in 10 s“; nach 10 s wachst du ohne Klick auf, das Grau ist weg (Verdrahtung: Todesmenü-Klasse). Zu lang oder passend?"
+   ],
+   [
+    "fz14",
+    "Am Boden (zu zweit)",
+    "kommt mit Paket 7e – bis dahin darf der Kasten „noch 24 s · Ein Mitspieler kann dich aufhelfen“ nie erscheinen."
+   ],
+   [
+    "fz15",
+    "Zauberbuch",
+    "im Inventar mit Q/E auf den Reiter „Zauberbuch“ (Verdrahtung) – Heilung mit Siegel (Stufe 1, Welt-Mana 10, 5 s), fünf Zeilen „unbekannt“ gedimmt mit Schloss; rechts die Karte mit „Zieht aus der Gegend: 0,3“. Macht „unbekannt“ neugierig?"
+   ],
+   [
+    "fz16",
+    "Schlafen",
+    "an der Bettrolle schlafen – Hinweis mit Zähler beim Schläfer, Meldung „Mara schläft · 1 von 2“ beim anderen, Blende mit Schrift „Die Nacht vergeht …“ und danach Uhrzeit-Meldung. Klar?"
+   ],
+   [
+    "fz17",
+    "Vision",
+    "`ke * AshTestVision` – Balken, schwarz ein, drei Sätze nacheinander unten in der Mitte, HUD aus; danach HUD wieder da und Meldung „Neuer Eintrag im Tagebuch“ (Verdrahtung)."
+   ],
+   [
+    "fz18",
+    "Englisch",
+    "Spiel auf Englisch – kein Text in diesen Fenstern läuft über seinen Kasten hinaus."
+   ]
+  ]
+ }
+];
+const ALL = GROUPS.flatMap(g => g.items.map(([id]) => id));
+
+const state = {};           // id -> {status, note}
+
+let db = null, canWrite = true;
+
+const LOCAL_KEY = "ash-interface-checks";
+
+
+
+function loadLocal() {
+
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}")); } catch (e) {}
+
+}
+
+function saveLocal() {
+
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+
+}
+
+
+
+function build() {
+
+  const root = document.getElementById("groups");
+
+  for (const g of GROUPS) {
+
+    const sec = document.createElement("section");
+
+    sec.className = "group";
+
+    const h2 = document.createElement("h2");
+
+    h2.textContent = g.title;
+
+    if (g.hint) { const s = document.createElement("small"); s.textContent = g.hint; h2.append(s); }
+
+    const ul = document.createElement("ul");
+
+    ul.className = "items";
+
+    for (const [id, title, hint] of g.items) {
+
+      const li = document.createElement("li");
+
+      li.className = "item"; li.id = "item-" + id; li.dataset.status = "open";
+
+      li.innerHTML = `
+
+        <div class="text"><div class="t"></div><div class="h"></div></div>
+
+        <div class="state" role="group">
+
+          <button type="button" class="b-ok" id="ok-${id}" aria-pressed="false">Geht</button>
+
+          <button type="button" class="b-bad" id="bad-${id}" aria-pressed="false">Problem</button>
+
+        </div>
+
+        <button type="button" class="addnote" id="addnote-${id}">Notiz hinzufügen</button>
+
+        <div class="note" hidden><textarea id="note-${id}" placeholder="Was ist passiert?"></textarea><div class="saved"></div></div>`;
+
+      li.querySelector(".t").textContent = title;
+
+      fillHint(li.querySelector(".h"), hint);
+
+      li.querySelector(".state").setAttribute("aria-label", title);
+
+      li.querySelector(".b-ok").addEventListener("click", () => setStatus(id, "ok"));
+
+      li.querySelector(".b-bad").addEventListener("click", () => setStatus(id, "problem"));
+
+      li.querySelector(".addnote").addEventListener("click", () => { showNote(li, true); li.querySelector("textarea").focus(); });
+
+      const ta = li.querySelector("textarea");
+
+      let timer = null;
+
+      ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => saveNote(id, ta.value), 800); });
+
+      ta.addEventListener("blur", () => { clearTimeout(timer); saveNote(id, ta.value); });
+
+      ul.append(li);
+
+    }
+
+    sec.append(h2, ul);
+
+    root.append(sec);
+
+  }
+
+}
+
+
+
+// Befehle "ke * Name Zahl" im Text werden zu Knöpfen, die den Befehl kopieren
+
+const CMD = /(ke \* [A-Za-z]+ [0-9.]+)/g;
+
+function cmdButton(cmd) {
+
+  const b = document.createElement("button");
+
+  b.type = "button"; b.className = "cmd"; b.textContent = cmd;
+
+  b.title = "Befehl kopieren";
+
+  b.addEventListener("click", async () => {
+
+    try { await navigator.clipboard.writeText(cmd); }
+
+    catch (e) {
+
+      const r = document.createRange(); r.selectNodeContents(b);
+
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+
+    }
+
+    b.classList.add("copied");
+
+    setTimeout(() => b.classList.remove("copied"), 1600);
+
+  });
+
+  return b;
+
+}
+
+function fillHint(el, text) {
+
+  el.textContent = "";
+
+  for (const part of text.split(CMD)) {
+
+    if (!part) continue;
+
+    el.append(CMD.test(part) ? cmdButton(part) : document.createTextNode(part));
+
+    CMD.lastIndex = 0;
+
+  }
+
+}
+
+document.querySelectorAll("[data-cmd]").forEach(el => el.replaceWith(cmdButton(el.dataset.cmd)));
+
+
+
+function showNote(li, on) {
+
+  li.querySelector(".note").hidden = !on;
+
+  li.querySelector(".addnote").hidden = on;
+
+}
+
+
+
+function render() {
+
+  let ok = 0, bad = 0;
+
+  const onlyOpen = document.getElementById("only-open").checked;
+
+  for (const id of ALL) {
+
+    const s = state[id] || {};
+
+    const status = s.status || "open";
+
+    if (status === "ok") ok++; else if (status === "problem") bad++;
+
+    const li = document.getElementById("item-" + id);
+
+    li.dataset.status = status;
+
+    li.querySelector(".b-ok").setAttribute("aria-pressed", String(status === "ok"));
+
+    li.querySelector(".b-bad").setAttribute("aria-pressed", String(status === "problem"));
+
+    const ta = li.querySelector("textarea");
+
+    if (document.activeElement !== ta) ta.value = s.note || "";
+
+    showNote(li, status === "problem" || !!s.note || document.activeElement === ta);
+
+    li.classList.toggle("hide", onlyOpen && status === "ok");
+
+  }
+
+  const n = ALL.length;
+
+  document.getElementById("n-ok").textContent = ok + " geht";
+
+  document.getElementById("n-bad").textContent = bad + (bad === 1 ? " Problem" : " Probleme");
+
+  document.getElementById("n-open").textContent = (n - ok - bad) + " offen";
+
+  document.getElementById("bar-ok").style.width = (ok / n * 100) + "%";
+
+  document.getElementById("bar-bad").style.width = (bad / n * 100) + "%";
+
+}
+
+
+
+function setSync(text) { document.getElementById("sync").textContent = text; }
+
+
+
+async function write(id) {
+
+  const s = state[id] || {};
+
+  saveLocal();
+
+  if (!db || !canWrite) return;
+
+  try {
+
+    await db.doc("checks/" + id).set({ status: s.status || "open", note: s.note || "", updatedAt: new Date().toISOString() });
+
+    setSync("Gespeichert – Claude sieht deine Markierungen.");
+
+  } catch (e) {
+
+    if (e && e.code === "invalid_argument") { canWrite = false; setSync("Nur lesen: Du kannst hier nichts ändern."); }
+
+    else setSync("Speichern gerade nicht möglich – die Markierung bleibt in diesem Browser erhalten.");
+
+  }
+
+}
+
+
+
+function setStatus(id, status) {
+
+  const cur = state[id] || {};
+
+  const next = cur.status === status ? "open" : status;   // nochmal klicken = zurück auf offen
+
+  state[id] = { ...cur, status: next };
+
+  render();
+
+  write(id);
+
+}
+
+
+
+function saveNote(id, value) {
+
+  const cur = state[id] || {};
+
+  if ((cur.note || "") === value) return;
+
+  state[id] = { ...cur, note: value };
+
+  const saved = document.querySelector("#item-" + id + " .saved");
+
+  if (saved) saved.textContent = "Notiz gespeichert";
+
+  render();
+
+  write(id);
+
+}
+
+
+
+document.getElementById("only-open").addEventListener("change", render);
+
+loadLocal();
+
+build();
+
+render();
+
+
+
+(async () => {
+
+  try { db = window.claude ? await window.claude.use("db") : null; } catch (e) { db = null; }
+
+  if (!db) { setSync("Ohne Verbindung: Markierungen bleiben nur in diesem Browser."); return; }
+
+  setSync("Verbunden – Claude sieht deine Markierungen.");
+
+  db.collection("checks").onSnapshot(snap => {
+
+    for (const d of snap.docs) {
+
+      const v = d.data();
+
+      if (v) state[d.id] = { status: v.status || "open", note: v.note || "" };
+
+    }
+
+    saveLocal();
+
+    render();
+
+  }, err => setSync(err && err.code === "revoked" ? "Zugriff beendet." : "Live-Abgleich unterbrochen – bitte Seite neu laden."));
+
+})();
+
+</script>
