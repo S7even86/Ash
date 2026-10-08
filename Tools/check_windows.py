@@ -150,7 +150,8 @@ def under(i, root, cls):
 
 def press(k, need_focus=False):
     def f():
-        if need_focus and not wid(0).has_keyboard_focus():
+        # Fokus auf dem HUD oder einem Kind (nach einem Knopf-Klick): OnPreviewKeyDown des HUD sieht die Taste so oder so
+        if need_focus and not (wid(0).has_keyboard_focus() or wid(0).has_focused_descendants()):
             err(f"Taste {k} nicht gedrückt: Host-HUD ohne Tastaturfokus")
             return
         slate.call_method("PressKey", (k,))
@@ -898,6 +899,117 @@ def s_client_destroy_check():
         err(f"Zerstören des Mitspielers kommt nicht am Server an (Platz {k}: {on_server}) – „Run on Server“ an AC_AshInventory fehlt?")
 
 
+# ---------- Fix-Runde 1: Fach per Klick wählen, Knöpfe Fallenlassen/Zerstören/Sortieren per Klick ----------
+def host_lines():
+    full = str(slate.call_method("Snapshot", ("", 160, False))).splitlines()
+    starts = [k for k, l in enumerate(full) if l.startswith("window") and ("Unreal Editor" in l or ("Preview" in l and "Client" not in l))]
+    out = []
+    for start in starts:
+        stop = next((k for k, l in enumerate(full) if k > start and l.startswith("window")), len(full))
+        out += full[start:stop]
+    return out
+
+
+def click_ref(ref):
+    try:
+        slate.call_method("Click", (ref,))
+    except Exception:
+        slate.call_method("Click", (ref, unreal.SlateInspectorToolsetModifierKeys()))
+
+
+def click_label(label):
+    """Ash-Knopf mit dieser Beschriftung im Hauptfenster anklicken (die Beschriftung selbst hat keinen ref: nächster Knopf darüber)"""
+    lines = host_lines()
+    hits = [k for k, l in enumerate(lines) if f'"{label.lower()}"' in l.lower()]
+    for k in reversed(hits):
+        btn = next((lines[j] for j in range(k, max(k - 6, -1), -1) if lines[j].strip().startswith("button") and "[ref=" in lines[j]), None)
+        if btn:
+            click_ref(re.search(r"\[ref=(\w+)\]", btn).group(1))
+            print(f"{TAG} Klick {label}")
+            return
+    err(f"Knopf „{label}“ im SlateInspector nicht gefunden ({[lines[k].strip()[:80] for k in hits][:3]})")
+
+
+def click_slot(row):
+    box = box_slots()
+    k = next((k for k, x in enumerate(box) if x[0] == row), None)
+    if k is None:
+        err(f"kein Fach mit {row} ({[x for x in box if x[0]]})")
+        return None
+    click_ref(inventory_buttons()[k][0])
+    print(f"{TAG} Klick Fach {k} ({row})")
+    return k
+
+
+def s_pick_drop():
+    give(0, "Component_Stone", 5)
+    give(0, "Ash_Build_Foundation", 1)
+
+
+def s_pick_drop_click():
+    st["pick"] = click_slot("Component_Stone")
+
+
+def s_pick_drop_button():
+    picked = wid(0).get_editor_property("PickedSlot")
+    k = picked.get_editor_property("SlotNumber") if picked else None
+    note("Fach gewählt (Klick)", k)
+    if k != st.get("pick"):
+        err(f"Klick wählt das Fach nicht (gewählt {k}, geklickt {st.get('pick')})")
+    st["items_before"] = len(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor))
+    click_label("FALLENLASSEN")
+
+
+def s_pick_drop_check():
+    k = st.get("pick")
+    after = box_slots()[k] if k is not None else None
+    actors = len(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor))
+    note("Knopf Fallenlassen (gewähltes Fach)", {"Fach danach": after, "neue Actors in der Welt": actors - st["items_before"]})
+    if after is None or after[0] or actors <= st["items_before"]:
+        err(f"Knopf Fallenlassen: Fach {after}, Welt-Actors {st['items_before']} -> {actors}")
+
+
+def s_pick_destroy_click():
+    st["pick"] = click_slot("Ash_Build_Foundation")
+
+
+def s_pick_destroy_button():
+    click_label("ZERSTÖREN")
+
+
+def s_pick_destroy_confirm():
+    w = wid(0)
+    v = vis(w.get_editor_property("ConfirmBox"))
+    slot = w.get_editor_property("ConfirmSlot").get_editor_property("SlotNumber")
+    note("Knopf Zerstören: Rückfrage", {"Sichtbarkeit": v, "Platz": slot, "gewählt": st.get("pick")})
+    if v == "COLLAPSED" or slot != st.get("pick"):
+        err(f"Knopf Zerstören: Rückfrage {v}, Platz {slot} (gewählt {st.get('pick')})")
+    press("Enter", need_focus=True)()
+
+
+def s_pick_destroy_check():
+    k = st.get("pick")
+    after = box_slots()[k] if k is not None else None
+    note("Knopf Zerstören + Enter: Fach danach", after)
+    if after is None or after[0]:
+        err(f"Knopf Zerstören: Fach nicht leer ({after})")
+
+
+def s_sort_button():
+    c = container(0)
+    box = box_slots()
+    src = next(k for k, x in enumerate(box) if x[0])
+    dst = len(box) - 1
+    empty = c.call_method("GetItem", (dst,))
+    c.call_method("SetItem", (dst, c.call_method("GetItem", (src,))))
+    c.call_method("SetItem", (src, empty))
+    st["sort_before"] = sorted(x for x in box_slots() if x[0])
+
+
+def s_sort_button_click():
+    click_label("SORTIEREN")
+
+
 # ---------- Englisch-Lauf ----------
 EN = {r["de"]: r["en"] for r in STRINGS if r["de"] != r["en"]}
 
@@ -1046,14 +1158,28 @@ MAIN = [
     (56.1, s_fire_tab_check),
     (56.2, press("Escape", need_focus=True)),
     (57.2, expect("nach Esc (Lagerfeuer)", open=NONE, frames=[])),
-    (57.4, open_window("Inventar", 1), MATE),
-    (58.8, s_client_values, MATE),
-    (58.85, s_client_destroy, MATE),
-    (59.0, s_flag),
-    (59.6, s_client_destroy_go, MATE),
-    (60.75, s_client_destroy_check, MATE),
-    (65.2, s_flag_check),
-    (65.4, None),
+    (57.25, s_pick_drop),
+    (57.3, open_window("Inventar")),
+    (58.6, s_pick_drop_click),
+    (59.2, s_pick_drop_button),
+    (60.4, s_pick_drop_check),
+    (60.5, s_pick_destroy_click),
+    (61.0, s_pick_destroy_button),
+    (61.6, s_pick_destroy_confirm),
+    (62.6, s_pick_destroy_check),
+    (62.7, s_sort_button),
+    (63.2, s_sort_button_click),
+    (64.0, s_sort_check),
+    (63.9, press("Escape", need_focus=True)),
+    (65.0, expect("nach Esc (Knöpfe)", open=NONE, frames=[])),
+    (65.4, open_window("Inventar", 1), MATE),
+    (66.8, s_client_values, MATE),
+    (66.85, s_client_destroy, MATE),
+    (67.0, s_flag),
+    (67.6, s_client_destroy_go, MATE),
+    (68.75, s_client_destroy_check, MATE),
+    (73.2, s_flag_check),
+    (73.4, None),
 ]
 EN_STEPS = [
     (10.0, lambda: (unreal.InternationalizationLibrary.set_current_culture("en", False), wid(0).call_method("AshTestEnableMap"))),

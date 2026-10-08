@@ -418,17 +418,33 @@ def zettel():
 
 
 def silhouette():
-    """Figur im Inventar (Fenster-Vorgabe §2 / Vorschlag 17, Nacharbeit 08.10.): Vorderansicht einer stehenden Figur als dünne
-    helle Umrisslinie (Text #EFE9DC 70 %), keine Füllung; eigene Zeichnung, 300 × 600 bei 1080p (2× = 600 × 1200)."""
-    img, d = neu(600, 1200)
-    p = lambda pts: [(x * 2 * S, y * 2 * S) for x, y in pts]
-    koerper = [(150, 92), (178, 98), (186, 112), (232, 128), (248, 150), (262, 270), (270, 352), (256, 356), (238, 276), (226, 196),
-               (214, 300), (208, 330), (212, 448), (204, 560), (214, 584), (166, 586), (164, 560), (158, 360), (150, 340)]
-    koerper = koerper + [(300 - x, y) for x, y in reversed(koerper)]
-    rand = TEXT[:3] + (178,)
-    d.line(p(koerper + koerper[:1]), fill=rand, width=3 * S, joint="curve")
-    d.ellipse([236 * S, 44 * S, 364 * S, 192 * S], outline=rand, width=3 * S)
-    return klein(img)
+    """Figur im Inventar (Fenster-Vorgabe §2, Fix-Runde 1 der Inventar-Fassung 2, S7even 08.10.): Vorderansicht wie die Figur der
+    Vorschau (Kopf, Schultern, Arme, getrennte Beine; eigene Zeichnung im Raster 100 × 220), weiche helle Linie (~4 px in 2×,
+    Text #EFE9DC 60 %), leichte dunkle Füllung (Schwarz 35 %), schwacher goldener Schein außen. 240 × 600 bei 1080p (2× = 480 × 1200;
+    schmal, damit die Plätze dicht an der Figur stehen)."""
+    W, H = 480, 1200
+    sk = 1200 / 228 * S                      # Rastereinheit -> Pixel der Überabtastung
+    ox, oy = (W * S - 100 * sk) / 2, 4 * sk  # mittig, oben 4 Einheiten Luft
+    q = lambda pts: [(ox + x * sk, oy + y * sk) for x, y in pts]
+    # Umriss (Hals links unten im Uhrzeigersinn um den Körper): Schulterbogen, Arm, Bein, Schritt, Bein, Arm, Schulterbogen
+    koerper = (bez((38, 40), (24, 44), (16, 52), (14, 68)) + [(10, 118), (22, 118), (28, 76), (30, 138), (26, 212), (40, 212), (50, 146),
+               (60, 212), (74, 212), (70, 138), (72, 76), (78, 118), (90, 118), (86, 68)] + bez((86, 68), (84, 52), (76, 44), (62, 40))
+               + bez((62, 40), (56, 44), (44, 44), (38, 40)))
+    kopf = ellipse_pkt(50, 22, 14)
+    flaeche, df = neu(W, H)
+    df.polygon(q(koerper), fill=(0, 0, 0, 89))
+    df.polygon(q(kopf), fill=(0, 0, 0, 89))
+    linie, dl = neu(W, H)
+    farbe = TEXT[:3] + (153,)
+    breite = 4 * S / sk                      # 4 px der 2×-Textur in Rastereinheiten
+    for pts, zu in ((koerper, True), (kopf, True), (bez((38, 40), (44, 44), (56, 44), (62, 40)), False)):
+        zug(dl, [(ox / sk + x, oy / sk + y) for x, y in pts], breite, sk, farbe, zu)
+    form = ueber(flaeche, linie)
+    m = form.getchannel("A").point(lambda v: 255 if v else 0).filter(ImageFilter.MaxFilter(9))
+    schein = Image.new("RGBA", form.size, GOLD[:3] + (0,))
+    innen = form.getchannel("A").point(lambda v: 0 if v else 255)   # Schein nur außen (die Füllung ist halbdurchsichtig)
+    schein.putalpha(ImageChops.multiply(m.filter(ImageFilter.GaussianBlur(26 * S)).point(lambda v: round(v * 0.22)), innen))
+    return klein(ueber(schein, form))
 
 
 def hex_knopf():
@@ -891,7 +907,7 @@ def rendern():
 # Maße, die Vorgabe oder Brief nennen (2×-Pixel); Symbole immer 96 × 96
 MASSE = {"HealthBar": (692, 54), "CompassStrip": (2048, 100), "Medallion": (216, 216), "Parchment": (1024, 1024),
          "Vignette": (1024, 576), "Corner": (46, 46), "Ring": (92, 92), "RingMask": (92, 92), "Reticle": (32, 32),
-         "TintWood": (64, 64), "TintStone": (64, 64), "Silhouette": (600, 1200)}
+         "TintWood": (64, 64), "TintStone": (64, 64), "Silhouette": (480, 1200)}
 
 
 def pruefen():

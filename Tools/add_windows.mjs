@@ -322,10 +322,12 @@ if (step("designer")) {
       ["SizeBox", `PHIconBox${i}`, `PH${i}`, { ...SIZE(34, 34), ...DECO }, CENTER], ["Image", `PHIcon${i}`, `PHIconBox${i}`, DECO, null, true]]
       : [["NamedSlot", `Slot${i}`, `SlotBox${i}`, NOHIT, null, true]]),
     ["TextBlock", `SlotLabel${i}`, `SlotCol${i}`, { text: "PLATZ", justification: "Center", ...DECO }, { horizontalAlignment: "HAlign_Center" }, true]];
+  // Fix-Runde 1 (S7even 08.10.): Plätze dicht an der Figur (Zeile Plätze · Silhouette · Plätze, mittig im Fenster)
   await build(BPP("WBP_AshFigure"), [["Overlay", "Root", null, NOHIT],
-    ["SizeBox", "SilBox", "Root", { ...SIZE(300, 600), ...DECO }, CENTER], ["Image", "Silhouette", "SilBox", DECO, null, true],
-    ["VerticalBox", "SlotsLeft", "Root", NOHIT, AT("Left", "Center", 24), true],
-    ["VerticalBox", "SlotsRight", "Root", NOHIT, AT("Right", "Center", 0, 0, 24), true],
+    ["HorizontalBox", "Row", "Root", NOHIT, CENTER, true],
+    ["VerticalBox", "SlotsLeft", "Row", NOHIT, MID_V, true, 0],
+    ["SizeBox", "SilBox", "Row", { ...SIZE(240, 600), ...DECO }, PAD(20, 0, 20, 0, MID_V), false, 1], ["Image", "Silhouette", "SilBox", DECO, null, true],
+    ["VerticalBox", "SlotsRight", "Row", NOHIT, MID_V, true, 2],
     ...[0, 1, 2, 3, 4].flatMap(i => SLOTCOL(i, "SlotsLeft")),
     ...[6, 7, 8].flatMap((i, k) => SLOTCOL(i, "SlotsRight", k)), ...SLOTCOL(5, "SlotsRight", 3)]);
   // Filterzeile über dem Inventar-Raster: 8 Symbol-Knöpfe (Tooltip = Name) + Suchfeld
@@ -1685,11 +1687,23 @@ if (step("hud")) {
   (bind c (Interfaces|BPIPlayer|CharacterandAttributes|GetLootContainerBPI(Message) :self ${OWNER}))
   (return c))`);
   await writeFn(WBP, "MarkedSlot", `(fn MarkedSlot ()
-  ; markierter Inventar-Platz: der gerade überfahrene, sonst der zuletzt überfahrene (Sweep merkt ihn in Marked)
-  (for s ${SLOTS_INV}
-    (if (Widget|IsHovered :self (Class|UIItemSlot|GetButtonItem :self s))
-      (Variables|Default|SetMarked s)))
-  (return ${HV("Marked")}))`);
+  ; Ziel von Enter/R/Entf und den Knöpfen (Fix-Runde 1): das per Klick gewählte Fach (Goldrahmen), wenn es etwas enthält; sonst der
+  ; gerade überfahrene, sonst der zuletzt überfahrene Platz (Sweep merkt ihn in Marked)
+  (bind sel ${HV("PickedSlot")})
+  (if (and ${VALID("sel")} ${ITEM_OK("sel")})
+    (return sel)
+    (else
+      (for s ${SLOTS_INV}
+        (if (Widget|IsHovered :self (Class|UIItemSlot|GetButtonItem :self s))
+          (Variables|Default|SetMarked s)))
+      (return ${HV("Marked")}))))`);
+  await writeFn(WBP, "OnPreviewMouseButtonDown", `(fn OnPreviewMouseButtonDown (MyGeometry MouseEvent)
+  ; Fix-Runde 1: Klick auf ein Inventar-Fach wählt es (vor ESRPG; nicht behandelt, damit Ziehen und Rechtsklick bei ESRPG bleiben)
+  (if (or ${IS(HV("OpenWindow"), WLIT("Inventar"))} ${IS(HV("OpenWindow"), WLIT("Herstellen"))})
+    (for s ${SLOTS_INV}
+      (if (Widget|IsHovered :self (Class|UIItemSlot|GetButtonItem :self s))
+        (Variables|Default|SetPickedSlot s))))
+  (return (Widget|EventReply|Unhandled)))`);
   await writeFn(WBP, "InvAction", `(fn InvAction (Drop)
   ; Enter Benutzen = ESRPG-Schnellaktion des Platzes (wie Rechtsklick: Ausrüsten, Essen, Verschieben), R Fallenlassen = ESRPG
   ; TryDropItemFromSlot (ganzer Stapel, wie Strg+Rechtsklick); ohne markierten Platz keine Wirkung
@@ -1722,6 +1736,8 @@ if (step("hud")) {
   await writeFn(WBP, "WindowAction", `(fn WindowAction (Action)
   ; Knöpfe der Fenster (WBP_AshActionButton, Kreuz, Reiter, Zeilen) und Fenster-Tasten
   (bind a (Utilities|String|ToString(Name) Action))
+  ; Fix-Runde 1: nach einem Knopf-Klick Tastaturfokus zurück aufs HUD (Enter/Esc der Zerstören-Rückfrage, Q/E, R, F)
+  (Widget|SetKeyboardFocus :self self)
   (if (Utilities|String|StartsWith :SourceString a :InPrefix "Ring")
     (CallFunction|OpenRing :Index (Utilities|String|StringToInteger (Utilities|String|RightChop :SourceString a :Count 4)))
     (elif (Utilities|String|EqualExactly(String) a "Destroy")
@@ -1942,7 +1958,15 @@ if (step("hud")) {
     ; Fassung 2: Symbole im Fach 25 % kleiner (Fach bleibt 96 px)
     (Widget|Transform|SetRenderScale :self (Class|UIItemSlot|GetIcon :self s) :Scale ${V2("0.75", "0.75")})
     (if (Widget|IsHovered :self (Class|UIItemSlot|GetButtonItem :self s))
-      (Variables|Default|SetMarked s))))`);
+      (Variables|Default|SetMarked s))
+    ; Fix-Runde 1: gewähltes Fach mit Goldrahmen (StyleSlot setzt den Hintergrund jedes Mal neu, die anderen werden so wieder normal;
+    ; der Cast beendet den Durchlauf, darum am Ende)
+    (if (and (Utilities|Operators|Equal(==) s ${HV("PickedSlot")}) ${ITEM_OK("s")})
+      (bind back (Utilities|Casting|CastToImage :Object (Widget|Panel|GetChildAt :self (Widget|GetParent :self (Class|UIItemSlot|GetItemOverlay :self s)) :Index 0))
+        (:then
+          (Class|Image|SetBrush :self back :Brush ${BRUSH("GoldFrame")})
+          (Class|Image|SetColorandOpacity :self back :ColorAndOpacity (Math|Color|LinearColorWhite)))
+        (:CastFailed)))))`);
   await writeFn(WBP, "FilterSlots", `(fn FilterSlots (On)
   ; Filterzeile (WBP_AshInvFilter): nicht passende Fächer 25 % Deckkraft, passende voll; außerhalb des Inventars alle voll
   (for s ${SLOTS_INV}
@@ -2280,6 +2304,7 @@ if (step("hud")) {
   (CallFunction|HotbarTint))`);
   // Marked (markierter Inventar-Platz) instanz-editierbar, damit die Prüfung ihn setzen kann (wie PinnedRow in Task 3)
   await call("set_variable_instance_editable", { blueprint: { refPath: WBP }, variable_name: "Marked", instance_editable: true });
+  await call("set_variable_instance_editable", { blueprint: { refPath: WBP }, variable_name: "PickedSlot", instance_editable: true });
   await writeFn(WBP, "AshTestEnableMap", `(fn AshTestEnableMap ()
   ; nur Prüfung und Bilder: Karte auf Karten ohne ESRPG-Kartenvolumen (L_AshTests) freischalten – Manager und HUD, nur lokal
   ; (ESRPG OpenMap_Client öffnet nur mit MapEnabled)

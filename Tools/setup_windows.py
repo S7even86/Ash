@@ -243,7 +243,7 @@ ensure_vars(hud, HUD_WBP, [
     ("FrameSkills", MINE("WBP_AshWindowFrame")), ("FrameProf", MINE("WBP_AshWindowFrame")), ("FrameSpells", MINE("WBP_AshWindowFrame")),
     ("ProfWidget", W("UserWidget")), ("InvFilter", MINE("WBP_AshInvFilter")), ("WeightLine", W("TextBlock")), ("WeightMID", MID),
     ("CoinLine", W("TextBlock")), ("ConfirmBox", W("Widget")), ("ConfirmText", W("TextBlock")), ("ConfirmSlot", ITEM_SLOT),
-    ("SortKeys", array(FLOAT)), ("SortAmounts", array(INT)), ("AshPage", WINDOW_E), ("RingTest", INT), ("TestSlot", INT),
+    ("SortKeys", array(FLOAT)), ("SortAmounts", array(INT)), ("AshPage", WINDOW_E), ("RingTest", INT), ("TestSlot", INT), ("PickedSlot", ITEM_SLOT),
 ])
 ensure_functions(hud, HUD_WBP, [
     ("EnsureFrames", False, [], []),
@@ -304,6 +304,13 @@ if keys != KEY_ACTIONS:
         return k
     cdo.set_editor_property("KeyActions", {key(k): v for k, v in KEY_ACTIONS.items()})
     print(f"{TAG} WBP_AshHUD.KeyActions = {KEY_ACTIONS}")
+    touched(HUD_WBP)
+
+# Fix-Runde 1 (08.10.): Klick auf ein Inventar-Fach wählt es (OnPreviewMouseButtonDown, vor ESRPG; Ziehen bleibt ESRPG)
+if not bel.find_graph(hud, "OnPreviewMouseButtonDown"):
+    if not bel.add_function_override(hud, "OnPreviewMouseButtonDown"):
+        raise RuntimeError(f"{TAG}: Override OnPreviewMouseButtonDown nicht angelegt")
+    print(f"{TAG} Override WBP_AshHUD.OnPreviewMouseButtonDown")
     touched(HUD_WBP)
 
 # ---------- 5) BFL_AshUI.StyleSlot ----------
