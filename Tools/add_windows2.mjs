@@ -967,7 +967,7 @@ const OPEN_BY_KEY = ins => `(fn OpenWindowByKey (Window)
 const SV = v => `(Variables|Default|Get${v})`;
 const VALIDV = v => `(Utilities|IsValidClass (Utilities|GetClass ${SV(v)}))`;
 const FIX1 = {
-  vars: [["AshWindowOpen", BOOL], ["AshSkillsShown", BOOL], ["AshKeysBound", BOOL], ["AshBuilt2", BOOL], ["AshSleepSeen", INT],
+  vars: [["AshWindowOpen", BOOL], ["AshSpellPlaced", BOOL], ["AshSkillsShown", BOOL], ["AshKeysBound", BOOL], ["AshBuilt2", BOOL], ["AshSleepSeen", INT],
     ["SkillsWidget", obj(CLS("WBP_AshSkillsWindow"))], ["SpellList", obj(CLS("WBP_AshSpellList"))], ["PlaceHint", obj(CLS("WBP_AshPlaceHint"))],
     ["DownedWidget", obj(CLS("WBP_AshDowned"))], ["MalletWidget", obj(CLS("WBP_AshMalletMenu"))]],
   funcs: ["AshSync", "AshBuild2", "AshBindKeys", "OnSkillsKey", "AshSleepNote"],
@@ -998,10 +998,7 @@ const FIX1 = {
   ${CANVAS_ADD("mw", 0)}
   ${VIS("mw", "Collapsed")}
   (bind sp (UserInterface|CreateWidget :Class "${CLS("WBP_AshSpellList")}" :OwningPlayer pc))
-  (Variables|Default|SetSpellList sp)
-  (if ${VALIDV("FrameInv")}
-    (CallFunction|Fill :Holder (Class|WBPAshWindowFrame|GetP1Right :self ${SV("FrameInv")}) :Content sp)
-    ${VIS(`(Class|WBPAshWindowFrame|GetP1LeftBox :self ${SV("FrameInv")})`, "Collapsed")}))`],
+  (Variables|Default|SetSpellList sp))`],
     ["AshSleepNote", `(fn AshSleepNote ()
   ; Meldung „Mara schläft · 1 von 3“ bei allen, sobald die Schläferliste (BP_AshGameState, Paket 6) wächst
   (bind gs (Utilities|Casting|CastToBP_AshGameState :Object (Game|GetGameState))
@@ -1022,6 +1019,11 @@ const FIX1 = {
       (CallFunction|AshBuild2)))
   (if (not ${SV("AshKeysBound")})
     (CallFunction|AshBindKeys))
+  ; Zauberbuch in Reiter 2 des Inventar-Rahmens, sobald Task 4 die Rahmen angelegt hat (EnsureFrames beim ersten Fenster)
+  (if (and (not ${SV("AshSpellPlaced")}) (and ${VALIDV("FrameInv")} ${VALIDV("SpellList")}))
+    (Variables|Default|SetAshSpellPlaced true)
+    (CallFunction|Fill :Holder (Class|WBPAshWindowFrame|GetP1Right :self ${SV("FrameInv")}) :Content ${SV("SpellList")})
+    ${VIS(`(Class|WBPAshWindowFrame|GetP1LeftBox :self ${SV("FrameInv")})`, "Collapsed")})
   (bind pc (Widget|GetOwningPlayer))
   (bind isSkills ${ISW("Fertigkeiten")})
   ; ein ESRPG-Fenster öffnet sich, während Fertigkeiten offen ist -> das Ash-Fenster gibt ab

@@ -308,8 +308,6 @@ def s_fix1():
     # Fix-Runde 1: Fertigkeiten über die Fenstertaste (AshOpenWindow = wie K), Zauberbuch im Inventar-Rahmen, Canvas-Teile
     hud = pc().get_hud().get_editor_property("HUD")
     st["hud"] = hud
-    ok(hud.get_editor_property("SpellList") is not None and hud.get_editor_property("SpellList").get_parent() == hud.get_editor_property("FrameInv").get_editor_property("P1Right"),
-       "Zauberbuch: WBP_AshSpellList im Inventar-Rahmen, Reiter 2 (P1Right)")
     ok(all(hud.get_editor_property(v) is not None and hud.get_editor_property(v).get_parent() is not None for v in ("PlaceHint", "DownedWidget", "MalletWidget", "SkillsWidget")),
        "HUD-Leinwand: Setz-Hinweis, Am-Boden, Hammer-Kasten, Fertigkeiten-Fenster eingehängt")
     ok(vis(hud.get_editor_property("DownedWidget")) == "COLLAPSED" and vis(hud.get_editor_property("PlaceHint")) == "COLLAPSED",
@@ -330,6 +328,9 @@ def s_fix1_close():
     ow = hud.get_editor_property("OpenWindow")
     ok((ow.value if hasattr(ow, "value") else int(ow)) == 0 and vis(hud.get_editor_property("SkillsWidget")) == "COLLAPSED" and not hud.get_editor_property("AshWindowOpen"),
        "Fertigkeiten: zweiter Druck schließt", f"{ow}")
+    ok(hud.get_editor_property("SpellList") is not None and hud.get_editor_property("FrameInv") is not None
+       and hud.get_editor_property("SpellList").get_parent() == hud.get_editor_property("FrameInv").get_editor_property("P1Right"),
+       "Zauberbuch: WBP_AshSpellList im Inventar-Rahmen, Reiter 2 (P1Right)")
     m = make("WBP_AshMalletMenu")
 
 
