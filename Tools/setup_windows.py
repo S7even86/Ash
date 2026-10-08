@@ -258,6 +258,7 @@ ensure_vars(hud, HUD_WBP, [
     ("CraftFilter", MINE("WBP_AshInvFilter")), ("RecipePanel", MINE("WBP_AshRecipePanel")), ("BagBox", MINE("WBP_AshStationBox")),
     ("CraftInvHolder", W("SizeBox")), ("CraftCount", INT), ("LastRecipe", NAME), ("ReqIDs", array(NAME)), ("StationSlots", array(ITEM_SLOT)),
     ("RepairButton", MINE("WBP_AshActionButton")), ("AtBench", BOOL),
+    ("LastStation", obj("/Script/Engine.Actor")), ("StationRing", BOOL), ("RingBack", BOOL),   # Fix-Runde 1: Rückweg Ring -> Herstellen an der Station
 ])
 ensure_functions(hud, HUD_WBP, [
     ("EnsureFrames", False, [], []),
@@ -318,6 +319,7 @@ ensure_functions(hud, HUD_WBP, [
     ("RepairPicked", False, [], []),
     ("StationFuel", False, [], [("Label", TEXT)]),
     ("RecipeCategory", False, [("Recipe", STR_BLUEPRINT)], [("Cat", INT)]),
+    ("FuelCycle", False, [("ItemID", NAME)], [("Seconds", FLOAT)]),
 ])
 # Tastentabelle: gleiche Liste wie Tools/setup_hud_shell.py KEY_ACTIONS (8 Enter, 9 R, 10 F, 12 Entf: Fenster-Tasten aus den Fußzeilen;
 # 11 C „Werte“ entfällt seit der Inventar-Fassung 2)

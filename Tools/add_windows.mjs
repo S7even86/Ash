@@ -34,12 +34,12 @@ const PY = "G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/pyt
 const TAG = "ASH-WIN";
 const STEPS = process.argv.slice(2);
 const CRAFT2 = STEPS.includes("craft2");
-const step = s => (STEPS.length ? STEPS.includes(s) || (CRAFT2 && ["designer", "widgets", "hud"].includes(s)) : !["enum", "ring", "craft2"].includes(s));
+const step = s => (STEPS.length ? STEPS.includes(s) || (CRAFT2 && ["designer", "widgets", "hud", "ring"].includes(s)) : !["enum", "ring", "craft2"].includes(s));
 const CRAFT2_W = ["WBP_AshInvFilter", "WBP_AshItemValues", "WBP_AshStationBox", "WBP_AshRecipePanel"];
 const CRAFT2_FN = ["EnsureFrames", "MakeFrame", "LayoutWindow", "FitInventory", "UnfitInventory", "LayoutCrafting", "OnPreviewMouseButtonDown",
   "WindowAction", "WindowKey", "CraftSelected", "HandleKey", "SweepWindow", "StyleInventorySlots", "RefreshCrafting", "RefreshSelected",
   "PlaceWeight", "RefreshWeight", "FitCraftInventory", "FitStation", "HideFirstRow", "SizeRoot", "StyleSlotList", "CollectStationSlots",
-  "RepairInfo", "RepairPicked", "StationFuel", "RecipeCategory"];
+  "RepairInfo", "RepairPicked", "StationFuel", "RecipeCategory", "FuelCycle", "OpenRing", "SetWindow"];
 // FROM=<Widget> (Umgebung): im Schritt widgets erst ab diesem Widget schreiben (Entwicklung; ohne FROM alle)
 let reached = !process.env.FROM;
 const go = b => (!CRAFT2 || CRAFT2_W.includes(b)) && (reached ||= b === process.env.FROM);
@@ -466,7 +466,7 @@ if (step("designer")) {
     ["TextBlock", "QueueInfo", "QHead", { text: "", ...DECO }, MID_V, true],
     ["HorizontalBox", "QRow", "QueueBox", NOHIT, PAD(0, 8, 0, 0)],
     ["NamedSlot", "QueueSlot", "QRow", NOHIT, { ...MID_V, ...GROW }, true],
-    ["HorizontalBox", "QueueBtns", "QRow", NOHIT, PAD(8, 0, 0, 0, MID_V), true],
+    ["HorizontalBox", "QueueBtns", "QueueBox", NOHIT, PAD(0, 8, 0, 0), true],
     ["SizeBox", "VLineBox", "Root", { ...SIZE(null, 1), ...DECO }, PAD(0, 14, 0, 10)], ["Image", "VLine", "VLineBox", DECO, null, true],
     ["NamedSlot", "ValuesSlot", "Root", NOHIT, null, true]]);
 }
@@ -784,11 +784,11 @@ if (step("widgets")) {
   (Widget|SetToolTipText :self ${E("FBtn4")} :InToolTipText ${ST("flt_survival")})
   ${SETTEX(E("FIcon7"), ICON("Fackel"))}
   (Widget|SetToolTipText :self ${E("FBtn7")} :InToolTipText ${ST("flt_stations")})
-  ; Knöpfe ohne Abstand und Suchfeld schmaler (linke Spalte im Herstellen 520 statt 576)
+  ; Knöpfe ohne Abstand, Suchfeld 132 px (≥ 8,5 em, „Suchen …“ ganz; linke Spalte im Herstellen 564)
   ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `(Layout|HorizontalBoxSlot|SetPadding :self (Slot|SlotasHorizontalBoxSlot :Widget ${E(`FBtn${i}`)}) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))`).join("\n  ")}
   (bind size (Utilities|Casting|CastToSizeBox :Object (Widget|Panel|GetChildAt :self ${E("SearchBack")} :Index 0))
     (:then
-      (Layout|SizeBox|SetWidthOverride :self size :InWidthOverride 80.0))
+      (Layout|SizeBox|SetWidthOverride :self size :InWidthOverride 132.0))
     (:CastFailed)))`);
     await compile(BPP(B));
   }
@@ -1477,7 +1477,7 @@ if (step("hud")) {
       (Class|WBPAshWindowFrame|SetRing :self f :Active 5)
       (return f))
     (:${W("Herstellen")}
-      ${SETUP("f", ST("win_crafting"), [ST("key_craft")], [0], "520.0", "460.0")}
+      ${SETUP("f", ST("win_crafting"), [ST("key_craft")], [0], "564.0", "416.0")}
       (Class|WBPAshWindowFrame|SetRing :self f :Active 1)
       (return f))
     ${[["Fertigkeiten", "win_skills", 3], ["Berufe", "win_professions", 2], ["Zauberbuch", "win_spells", 6]].map(([w, t, r]) => `(:${W(w)}
@@ -1731,6 +1731,8 @@ if (step("hud")) {
   (CallFunction|LayoutWindow :Window Window)
   (if ${IS("Window", WLIT("None"))}
     (Variables|Default|SetCraftView false)
+    ; Fenster ganz zu: kein Rückweg mehr zur Station (Herstellen ↔ Ring, Fix-Runde 1)
+    (Variables|Default|SetStationRing false)
     (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "Sweep")
     (else
       (Widget|SetKeyboardFocus :self self)
@@ -1847,7 +1849,7 @@ if (step("hud")) {
   (Layout|CanvasSlot|SetAnchors :self cs :InAnchors (Utilities|Struct|MakeAnchors :Minimum ${V2("0.0", "0.0")} :Maximum ${V2("1.0", "1.0")}))
   (Layout|CanvasSlot|SetOffsets :self cs :InOffset (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))
   (Class|WBPAshWindowFrame|SetShared :self f :Shared ${HV("NoWidget")})
-  ${SETUP("f", ST("win_crafting"), [ST("key_craft")], [0], "520.0", "460.0")}
+  ${SETUP("f", ST("win_crafting"), [ST("key_craft")], [0], "564.0", "416.0")}
   ${VIS(HV("StationBox"), `(select station "SelfHitTestInvisible" "Collapsed")`)}
   ${VIS(`(Class|WBPAshRecipePanel|GetQueueBox :self ${HV("RecipePanel")})`, `(select station "SelfHitTestInvisible" "Collapsed")`)}
   ${VIS(HV("RepairButton"), `(select bench "Visible" "Collapsed")`)}
@@ -1856,6 +1858,10 @@ if (step("hud")) {
     (else
       ${FOOTER("f", [["Enter", "key_craft"], ["F", "key_pin"], ["Q/E", "key_tabs"], ["Esc", "key_back"]])}))
   (if station
+    ; Fix-Runde 1: Station merken – OpenRing öffnet sie beim Zurückwechseln auf Herstellen wieder
+    (bind sc (CallFunction|StationContainer))
+    (if ${VALID("sc")}
+      (Variables|Default|SetLastStation (Components|GetOwner :self sc)))
     (bind holder (Class|WBPAshStationBox|GetSlotHolder :self ${HV("StationBox")}))
     (if (Utilities|Operators|NotEqual(!=) (Widget|GetParent :self container) holder)
       (Widget|Panel|ClearChildren :self holder)
@@ -1896,15 +1902,15 @@ if (step("hud")) {
     (:CastFailed)))`);
   await writeFn(WBP, "FitStation", `(fn FitStation (Container)
   ; ESRPG-Fach der Station im Stationskasten: Titelzeile aus, ohne feste Höhe; Werkbank 7 Spalten (720 breit) ohne die eigenen
-  ; Reparieren-Knöpfe und -Zeile (Reparieren rechts im Rezept); Lagerfeuer in ESRPG-Anordnung, verkleinert
+  ; Knopfzeile und Kosten-Zeile (Reparieren rechts im Rezept); Lagerfeuer 7 Spalten (Brennstoff/Asche + 5 Speisen) in Rucksack-Größe
   ; Wurzel über ein bekanntes Kind (EntryOf kennt die Ash-Kopie WBP_AshWorkbenchContainer nicht)
   (bind wb (Utilities|Casting|CastToWBP_AshWorkbenchContainer :Object Container)
     (:then
       (bind wroot (Class|BFLAshUI|FindRoot :Widget (Class|WBPAshWorkbenchContainer|GetItemSlotsBox :self wb)))
       (CallFunction|HideFirstRow :Root wroot)
       ${VIS("(Class|WBPAshWorkbenchContainer|GetRepairInfo :self wb)", "Collapsed")}
-      ${VIS("(Widget|GetParent :self (Class|WBPAshWorkbenchContainer|GetBtnRepair :self wb))", "Collapsed")}
-      ${VIS("(Widget|GetParent :self (Class|WBPAshWorkbenchContainer|GetBtnRepairAll :self wb))", "Collapsed")}
+      ; Fix-Runde 1: ganze ESRPG-Knopfzeile weg (Reparieren, Alle reparieren, Take all)
+      ${VIS("(Widget|GetParent :self (Widget|GetParent :self (Class|WBPAshWorkbenchContainer|GetBtnRepair :self wb)))", "Collapsed")}
       (CallFunction|SetSlotColumns :Box (Class|WBPAshWorkbenchContainer|GetItemSlotsBox :self wb) :Columns 7)
       (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.92)
       (CallFunction|SizeRoot :Root wroot :Width 720.0))
@@ -1913,9 +1919,16 @@ if (step("hud")) {
         (:then
           (bind froot (Class|BFLAshUI|FindRoot :Widget (Class|UIContainerCampfire|GetFoodSlotsBox :self fire)))
           (CallFunction|HideFirstRow :Root froot)
-          ; ESRPG-Anordnung (Brennstoff/Asche 2 × 2, Speisen), kleiner (0,78), damit Zünden/Alles nehmen im Kasten bleiben
-          (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.78)
-          (CallFunction|SizeRoot :Root froot :Width -1.0))
+          ; Fix-Runde 1: gleiche Fachgröße wie der Rucksack (0,92), 7 Spalten = Brennstoff/Asche 2 + Speisen 5; Überschriften „Fuel“/„Food“
+          ; aus, damit Zünden/Alles nehmen im Kasten bleiben
+          ${VIS("(Widget|Panel|GetChildAt :self (Widget|GetParent :self (Widget|GetParent :self (Class|UIContainerCampfire|GetFuelItemSlot1 :self fire))) :Index 0)", "Collapsed")}
+          ${VIS("(Widget|Panel|GetChildAt :self (Widget|GetParent :self (Widget|GetParent :self (Class|UIContainerCampfire|GetFoodSlotsBox :self fire))) :Index 0)", "Collapsed")}
+          (CallFunction|SetSlotColumns :Box (Class|UIContainerCampfire|GetFoodSlotsBox :self fire) :Columns 5)
+          ; beide Spalten nach Inhalt breit (ESRPG teilt 50/50 – die fünf Speise-Fächer wären abgeschnitten)
+          (Layout|HorizontalBoxSlot|SetSize :self (Slot|SlotasHorizontalBoxSlot :Widget (Widget|GetParent :self (Widget|GetParent :self (Class|UIContainerCampfire|GetFuelItemSlot1 :self fire)))) :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Automatic"))
+          (Layout|HorizontalBoxSlot|SetSize :self (Slot|SlotasHorizontalBoxSlot :Widget (Widget|GetParent :self (Widget|GetParent :self (Class|UIContainerCampfire|GetFoodSlotsBox :self fire)))) :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Automatic"))
+          (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.92)
+          (CallFunction|SizeRoot :Root froot :Width 720.0))
         (:CastFailed
           (bind root (Class|BFLAshUI|FindRoot :Widget (Class|BFLAshUI|EntryOf :UserWidget Container)))
           (CallFunction|HideFirstRow :Root root)
@@ -2201,6 +2214,13 @@ if (step("hud")) {
       (CallFunction|RefreshQuestDetail))
     (:${W("Karte")}
       (Class|WBPAshMapView|Refresh :self ${HV("MapView")}))
+    (:${W("Berufe")}
+      ; Fix-Runde 1: Erfahrung kommt erst, wenn der Auftrag fertig ist (oft nach dem Wechsel hierher) – Zeilen und Karte frisch halten
+      (bind pw (Utilities|Casting|CastToWBP_AshSkillsWindow :Object ${HV("ProfWidget")})
+        (:then
+          (Class|WBPAshSkillsWindow|Refresh :self pw)
+          (Class|WBPAshSkillsWindow|Select :self pw :Index (Class|WBPAshSkillsWindow|GetSel :self pw)))
+        (:CastFailed)))
     (:${W("Herstellen")}
       ; erst das Rezept (ReqIDs), dann die Fächer (grüne Zutaten im selben Durchlauf)
       (CallFunction|CollectStationSlots)
@@ -2347,8 +2367,9 @@ if (step("hud")) {
     (else
       (Other|AddEventMessage :Text info :TextColor (Math|Color|LinearColorWhite)))))`);
   await writeFn(WBP, "StationFuel", `(fn StationFuel ()
-  ; Brennstoffzeile am Lagerfeuer: Name und Menge aus den beiden ESRPG-Brennstoff-Fächern; andere Stationen nur „Brennstoff“
-  ; ponytail: keine Restdauer (Brennzyklus-Zeitgeber ist privat in ESRPG), rechts nur brennt/aus (ShowFuel)
+  ; Brennstoffzeile am Lagerfeuer: Name, Menge und geschätzte Restdauer (Menge × Brennzeit je Stück aus BP_FuelGeneratorComponent,
+  ; FuelCycle) aus den beiden ESRPG-Brennstoff-Fächern; andere Stationen nur „Brennstoff“
+  ; ponytail: Schätzung ohne den laufenden Zyklus (ESRPG-Zeitgeber privat) – genau, wenn ESRPG die Restzeit freigibt
   (bind fire (Utilities|Casting|CastToUI_Container_Campfire :Object (Variables|State|GetLootContainerWidget))
     (:then
       (bind d1 (Class|UIItemSlot|GetItemData :self (Class|UIContainerCampfire|GetFuelItemSlot1 :self fire)))
@@ -2356,14 +2377,32 @@ if (step("hud")) {
       (bind v1 (ItemsLibrary|State|ItemIsValid :Item d1))
       (bind v2 (ItemsLibrary|State|ItemIsValid :Item d2))
       (bind n (+ (select v1 (ItemsLibrary|Property|GetItemAmount :Item d1) 0) (select v2 (ItemsLibrary|Property|GetItemAmount :Item d2) 0)))
+      (bind cycle (CallFunction|FuelCycle :ItemID (select v1 (ItemsLibrary|Property|GetItemID :Item d1) (ItemsLibrary|Property|GetItemID :Item d2))))
+      (bind mins ${ISTR("(Math|Float|Ceil (/ (* (Math|Conversions|ToFloat(Integer) n) cycle) 60.0))")})
       (if v1
-        (return ${TXT(FMT("craft_fuel_n", STR("(ItemsLibrary|Property|GetItemName :Item d1)"), ISTR("n")))})
+        (return ${TXT(FMT("craft_fuel_est", STR("(ItemsLibrary|Property|GetItemName :Item d1)"), ISTR("n"), "mins"))})
         (elif v2
-          (return ${TXT(FMT("craft_fuel_n", STR("(ItemsLibrary|Property|GetItemName :Item d2)"), ISTR("n")))})
+          (return ${TXT(FMT("craft_fuel_est", STR("(ItemsLibrary|Property|GetItemName :Item d2)"), ISTR("n"), "mins"))})
           (else
             (return ${ST("craft_fuel_none")})))))
     (:CastFailed
       (return ${ST("craft_fuel")}))))`);
+  await writeFn(WBP, "FuelCycle", `(fn FuelCycle (ItemID)
+  ; Brennzeit je Stück (s) an der offenen Station: BP_FuelGeneratorComponent Kohle / Flüssig / Holz / Laub nach dem Gegenstands-Namen
+  ; ponytail: Brennstoff-Art über den Zeilennamen (Coal, Oil/Fuel, Wood/Log/Plank/Stick, sonst Laub) – ESRPG ordnet sie intern zu
+  (bind sc (CallFunction|StationContainer))
+  (if ${VALID("sc")}
+    (bind fuel (Utilities|Casting|CastToBP_FuelGeneratorComponent :Object (Actor|GetComponentbyClass :self (Components|GetOwner :self sc) :ComponentClass ${FUEL_C}))
+      (:then
+        (bind id (Utilities|String|ToString(Name) ItemID))
+        (return (select ${HAS("id", ["Coal"])} (Class|BPFuelGeneratorComponent|GetCoalCycleTime :self fuel)
+          (select ${HAS("id", ["Oil", "Fuel"])} (Class|BPFuelGeneratorComponent|GetLiquidFuelCycleTime :self fuel)
+          (select ${HAS("id", ["Wood", "Log", "Plank", "Stick"])} (Class|BPFuelGeneratorComponent|GetWoodCycleTime :self fuel)
+          (Class|BPFuelGeneratorComponent|GetFoliageCycleTime :self fuel))))))
+      (:CastFailed
+        (return 0.0)))
+    (else
+      (return 0.0))))`);
   await writeFn(WBP, "RecipeCategory", `(fn RecipeCategory (Recipe)
   ; Filter-Kategorie eines Rezepts (Filterzeile im Herstellen, WBP_AshInvFilter.SetCraftMode): 1 Werkzeug, 2 Waffen, 3 Kleidung,
   ; 4 Überleben, 5 Material, 6 Bauteile (Fundamente, Wände, Dächer, Türen/Fenster, Einrichtung), 7 Stationen
@@ -2852,10 +2891,20 @@ if (step("ring")) {
   ; Fenster-Ring (Q/E, Klick auf einen Ring-Reiter; Nacharbeit 08.10.): 0 Inventar, 1 Herstellen an der Figur, 2 Berufe,
   ; 3 Fertigkeiten, 4 Tagebuch, 5 Karte, 6 Zauberbuch. ESRPG-Fenster über OpenWindowByKey (Schließen + Öffnen als Server-Befehle),
   ; Ash-Seiten über AshWindowOpen (Task 5) + AshPage (WatchWindows); Inventar ↔ Herstellen nur über CraftView (Inventar bleibt offen)
+  ; Fix-Runde 1: verlässt man Herstellen an einer Station über den Ring, öffnet Herstellen die Station wieder (ESRPG-Interaktion
+  ; TryInteract(Server) am Controller, wie die Taste E), solange kein Fenster ganz zu war (StationRing; bei offenem Fenster läuft die
+  ; Figur nicht weg, darum keine Abstandsprüfung)
   (bind invOpen (and (Variables|State|GetInventoryIsOpen) (not (Variables|State|GetContainerIsOpen))))
+  (bind fromStation (and ${IS(OPEN, WLIT("Herstellen"))} (Variables|State|GetContainerIsOpen)))
+  (bind last ${HV("LastStation")})
+  (bind near ${VALID("last")})
+  ; Wert festhalten: reine Knoten werden erst beim Gebrauch ausgewertet – nach SetStationRing wäre er schon falsch
+  (Variables|Default|SetRingBack (and (== Index 1) (and ${HV("StationRing")} near)))
+  (bind back ${HV("RingBack")})
   (if (!= Index ${RINGIDX(OPEN)})
+    (Variables|Default|SetStationRing (or fromStation (and ${HV("StationRing")} (!= Index 1))))
     ; CraftView nur für Herstellen (sonst öffnete das nächste Inventar wieder als Herstellen)
-    (Variables|Default|SetCraftView (== Index 1))
+    (Variables|Default|SetCraftView (and (== Index 1) (not back)))
     (switch int Index
       (:0
         (Variables|Default|SetAshWindowOpen false)
@@ -2863,8 +2912,16 @@ if (step("ring")) {
           (CallFunction|OpenWindowByKey :Window ${WLIT("Inventar")})))
       (:1
         (Variables|Default|SetAshWindowOpen false)
-        (if (not invOpen)
-          (CallFunction|OpenWindowByKey :Window ${WLIT("Inventar")})))
+        (if back
+          (bind ic (Utilities|Casting|CastToBP_InteractionComponent :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_InteractionComponent.BP_InteractionComponent_C"))
+            (:then
+              ; offenes ESRPG-Fenster (Tagebuch, Karte) erst zu; eine Ash-Seite (Berufe …) braucht das nicht
+              (if (not (or ${IS(OPEN, WLIT("None"))} ${ASHPAGE(OPEN)}))
+                (CallFunction|CloseCurrent))
+              (Class|BPInteractionComponent|TryInteract(Server) :self ic :Release true :TargetActor last))
+            (:CastFailed))
+          (elif (not invOpen)
+            (CallFunction|OpenWindowByKey :Window ${WLIT("Inventar")}))))
       (:2
         ${PAGE("Berufe")})
       (:3

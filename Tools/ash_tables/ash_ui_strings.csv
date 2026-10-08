@@ -366,3 +366,4 @@ rep_cost,{0} reparieren: {1},Repair {0}: {1}
 rep_missing,{0} reparieren: {1} – fehlt: {2},Repair {0}: {1} – missing: {2}
 rep_whole,{0} ist nicht beschädigt.,{0} is not damaged.
 rep_cannot,{0} lässt sich hier nicht reparieren.,{0} cannot be repaired here.
+craft_fuel_est,Brennstoff: {0} {1} · reicht etwa {2} min,Fuel: {0} {1} · lasts about {2} min

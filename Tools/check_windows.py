@@ -722,10 +722,11 @@ def s_station_check():
     cont, m = station_layout()
     if cont and cont.get_class().get_name().startswith("WBP_AshWorkbenchContainer"):
         m["Werkbank-Spalten"] = cont.get_editor_property("ItemSlotsBox").get_editor_property("SlotsPerRow")
+        m["ESRPG-Knöpfe"] = vis(cont.get_editor_property("BtnTakeAll").get_parent().get_parent())
     note("Werkbank (Fassung 2)", m)
     if (m["open"] != HERSTELLEN or m["Reiter"] != [0] or not m["Fach im Stationskasten"] or m["Stationskasten"] == "COLLAPSED"
             or m["Warteschlange"] == "COLLAPSED" or m["Reparieren"] != "VISIBLE" or m["Rucksack-Reihen"] != 3 or m["Spalten"] != 7
-            or m.get("Werkbank-Spalten") != 7 or "R" not in m["Fußzeile"]):
+            or m.get("Werkbank-Spalten") != 7 or m.get("ESRPG-Knöpfe") != "COLLAPSED" or "R" not in m["Fußzeile"]):
         err(f"Werkbank: Aufbau falsch {m}")
 
 
@@ -739,6 +740,49 @@ def club_durability():
     s = club_slot()
     m = re.search(r'(?<![A-Za-z])Durability_[^=]*=([-\d.]+)', s.get_editor_property("ItemData").export_text()) if s else None
     return float(m.group(1)) if m else -1.0
+
+
+def prof_xp():
+    prof = pc(0).get_controlled_pawn().get_component_by_class(PROF_CLS)
+    return sum(prof.call_method("GetProfessionXP", (k,)) for k in range(3))
+
+
+def s_xp_make():
+    """Fix-Runde 1: über das Rezept rechts herstellen (Knopf Herstellen = Aktion Make), dann sofort über den Ring zu Berufe"""
+    w = wid(0)
+    give(0, "Component_Stone", 3)
+    st["xp0"] = prof_xp()
+    e = next((e for e in craft_entries() if str(e.get_editor_property("BlueprintNameText").get_text()) == "Sharp Stone"), None)
+    if e is None:
+        err("kein Rezept Sharp Stone in der Liste")
+        return
+    w.get_editor_property("CraftingList").call_method("BlueprintSelected", (e,))
+    w.call_method("WindowAction", ("Make",))
+
+
+def card(var="ProfWidget"):
+    return str(wid(0).get_editor_property(var).get_editor_property("CardLine").get_text())
+
+
+def s_xp_card():
+    st["card0"] = card()
+    note("Berufe nach dem Herstellen (Auftrag läuft)", {"open": state(0)["open"], "Karte": st["card0"]})
+
+
+def s_xp_check():
+    xp, c = prof_xp(), card()
+    note("Erfahrung nach dem Herstellen (Berufe offen)", {"vorher": st.get("xp0"), "nachher": xp, "Karte vorher": st.get("card0"), "Karte jetzt": c})
+    if st.get("xp0") is None or xp <= st["xp0"] or c == st.get("card0"):
+        err(f"Herstellen gibt keine Erfahrung oder Berufe zeigt sie nicht ({st.get('xp0')} -> {xp}, Karte {st.get('card0')!r} -> {c!r})")
+    pc(0).get_hud().get_editor_property("HUD").call_method("AshOpenWindow", ("Zu",))
+
+
+def s_bench_back():
+    """Fix-Runde 1: Werkbank → Ring Berufe → Q zurück: Herstellen wieder mit dem Werkbank-Fach im Stationskasten"""
+    cont, m = station_layout()
+    note("Werkbank nach Berufe und zurück", m)
+    if m["open"] != HERSTELLEN or not m["Fach im Stationskasten"] or m["Fach-Fenster"] != "WBP_AshWorkbenchContainer_C" or m["Stationskasten"] == "COLLAPSED":
+        err(f"Werkbank nach dem Ring-Wechsel ohne Stationskasten: {m}")
 
 
 def s_repair_pick():
@@ -1431,63 +1475,70 @@ MAIN = [
     (46.2, s_pin_check),
     (46.25, press("F", need_focus=True)),
     (46.9, s_unpin_check),
-    (46.95, press("Escape", need_focus=True)),
-    (47.35, expect("nach Esc (Herstellen)", open=NONE, frames=[])),
-    (47.4, s_station_open),
-    (49.0, s_station_check),
-    (49.1, s_repair_pick),
-    (49.5, s_repair_tip),
-    (49.55, press("R", need_focus=True)),
-    (50.5, s_repair_check),
-    (50.6, press("Escape", need_focus=True)),
-    (51.6, expect("nach Esc (Werkbank)", open=NONE, frames=[])),
-    (51.65, s_unpause),
-    (51.7, s_loot_open),
-    (52.7, s_loot_check),
-    (53.8, s_fire_open),
-    (55.4, s_fire_check),
-    (56.2, press("Escape", need_focus=True)),
-    (57.2, expect("nach Esc (Lagerfeuer)", open=NONE, frames=[])),
-    (57.25, s_pick_drop),
-    (57.3, open_window("Inventar")),
-    (58.6, s_pick_drop_click),
-    (59.2, s_pick_drop_button),
-    (60.4, s_pick_drop_check),
-    (60.5, s_pick_destroy_click),
-    (61.0, s_pick_destroy_button),
-    (61.6, s_pick_destroy_confirm),
-    (62.6, s_pick_destroy_check),
-    (62.7, s_sort_button),
-    (63.2, s_sort_button_click),
-    (64.0, s_sort_check),
-    (64.1, s_fr2_give),
-    (64.6, s_fr2_hotbar),
-    (65.3, s_fr2_shirt_click),
-    (65.8, s_fr2_shirt_key),
-    (66.4, s_fr2_shirt_confirm),
-    (67.2, slot_empty_check("Hemd (Fach-Klick, Entf, Leer)")),
-    (67.3, s_fr2_axe_click),
-    (67.8, lambda: click_label("ZERSTÖREN")),
-    (68.4, s_fr2_axe_enter),
-    (69.0, s_fr2_axe_after_enter),
-    (69.8, slot_empty_check("Steinbeil im Inventar (Knopf, Enter verbraucht, Leer)")),
-    (69.9, s_fr2_hotbar_click),
-    (70.4, s_fr2_hotbar_key),
-    (71.2, s_fr2_hotbar_check),
-    (71.3, s_fr2_drop_r),
-    (71.8, s_fr2_drop_click),
-    (72.3, s_fr2_drop_key),
-    (73.4, slot_empty_check("Fallenlassen (Fach-Klick, R)")),
-    (76.9, press("Escape", need_focus=True)),
-    (78.0, expect("nach Esc (Knöpfe)", open=NONE, frames=[])),
-    (78.4, open_window("Inventar", 1), MATE),
-    (79.8, s_client_values, MATE),
-    (79.85, s_client_destroy, MATE),
-    (80.0, s_flag),
-    (80.6, s_client_destroy_go, MATE),
-    (81.75, s_client_destroy_check, MATE),
-    (86.2, s_flag_check),
-    (86.4, None),
+    (46.92, s_xp_make),
+    (47.3, press("E", need_focus=True)),
+    (48.3, s_xp_card),
+    (53.0, s_xp_check),
+    (53.75, expect("nach Esc (Herstellen)", open=NONE, frames=[])),
+    (53.8, s_station_open),
+    (55.4, s_station_check),
+    (55.5, s_repair_pick),
+    (55.9, s_repair_tip),
+    (55.95, press("R", need_focus=True)),
+    (56.9, s_repair_check),
+    (57.0, press("E", need_focus=True)),
+    (57.9, s_ring("Werkbank → E: Berufe", BERUFE)),
+    (57.95, press("Q", need_focus=True)),
+    (59.2, s_bench_back),
+    (59.3, press("Escape", need_focus=True)),
+    (60.3, expect("nach Esc (Werkbank)", open=NONE, frames=[])),
+    (60.35, s_unpause),
+    (60.4, s_loot_open),
+    (61.4, s_loot_check),
+    (62.5, s_fire_open),
+    (64.1, s_fire_check),
+    (64.9, press("Escape", need_focus=True)),
+    (65.9, expect("nach Esc (Lagerfeuer)", open=NONE, frames=[])),
+    (65.95, s_pick_drop),
+    (66.0, open_window("Inventar")),
+    (67.3, s_pick_drop_click),
+    (67.9, s_pick_drop_button),
+    (69.1, s_pick_drop_check),
+    (69.2, s_pick_destroy_click),
+    (69.7, s_pick_destroy_button),
+    (70.3, s_pick_destroy_confirm),
+    (71.3, s_pick_destroy_check),
+    (71.4, s_sort_button),
+    (71.9, s_sort_button_click),
+    (72.7, s_sort_check),
+    (72.8, s_fr2_give),
+    (73.3, s_fr2_hotbar),
+    (74.0, s_fr2_shirt_click),
+    (74.5, s_fr2_shirt_key),
+    (75.1, s_fr2_shirt_confirm),
+    (75.9, slot_empty_check("Hemd (Fach-Klick, Entf, Leer)")),
+    (76.0, s_fr2_axe_click),
+    (76.5, lambda: click_label("ZERSTÖREN")),
+    (77.1, s_fr2_axe_enter),
+    (77.7, s_fr2_axe_after_enter),
+    (78.5, slot_empty_check("Steinbeil im Inventar (Knopf, Enter verbraucht, Leer)")),
+    (78.6, s_fr2_hotbar_click),
+    (79.1, s_fr2_hotbar_key),
+    (79.9, s_fr2_hotbar_check),
+    (80.0, s_fr2_drop_r),
+    (80.5, s_fr2_drop_click),
+    (81.0, s_fr2_drop_key),
+    (82.1, slot_empty_check("Fallenlassen (Fach-Klick, R)")),
+    (85.6, press("Escape", need_focus=True)),
+    (86.7, expect("nach Esc (Knöpfe)", open=NONE, frames=[])),
+    (87.1, open_window("Inventar", 1), MATE),
+    (88.5, s_client_values, MATE),
+    (88.55, s_client_destroy, MATE),
+    (88.7, s_flag),
+    (89.3, s_client_destroy_go, MATE),
+    (90.45, s_client_destroy_check, MATE),
+    (94.9, s_flag_check),
+    (95.1, None),
 ]
 EN_STEPS = [
     (10.0, lambda: (unreal.InternationalizationLibrary.set_current_culture("en", False), wid(0).call_method("AshTestEnableMap"))),
