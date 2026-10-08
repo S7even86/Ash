@@ -923,7 +923,7 @@ if (step("widgets")) {
   (bind prof (Utilities|Casting|CastToAC_AshProfessions :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass ${PROF_C}))
     (:then
       (bind ri (Utilities|Array|FindItem (Class|ACAshProfessions|GetRecipeNames :self prof) rid))
-      (bind pname (select (>= ri 0) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetRecipeProfession :self prof) ri) "Holz"))
+      (bind pname (select (>= ri 0) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetRecipeProfession :self prof) (Math|Integer|Max(Integer) ri 0)) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetProfessionNames :self prof) 0)))
       (bind pi (Math|Integer|Max(Integer) (Utilities|Array|FindItem (Class|ACAshProfessions|GetProfessionNames :self prof) pname) 0))
       (bind (lv fr xp nx) (Class|ACAshProfessions|GetProgress :self prof :Index pi))
       (Widget|SetText(Text) :self ${E("ProfLine")} :InText ${TXT(FMT("prof_line", STR(STK(CAT('"prof_"', "(Utilities|String|ToString(Name) pname)"))), ISTR("lv"), INT("(* fr 100.0)")))})
@@ -1166,6 +1166,10 @@ if (step("hud")) {
     (Widget|Panel|AddChild :self (Class|WBPAshWindowFrame|GetLeft :self fInventar) :Content col)
     (Variables|Default|SetLeftCol col)
     (Variables|Default|SetInvHolder holder)
+    ; Inventar gleich in den Rahmen (sonst stünde es an Stationen an der ESRPG-Stelle mitten im Bild)
+    (CallFunction|Fill :Holder holder :Content ${INV})
+    (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self ${INV}) :Columns 5)
+    (CallFunction|FitInventory)
     (bind figure (UserInterface|CreateWidget :Class "${CLS("WBP_AshFigure")}" :OwningPlayer ${OWNER}))
     (Widget|Panel|AddChild :self (Class|WBPAshWindowFrame|GetMid :self fInventar) :Content figure)
     (Variables|Default|SetFigure figure)
@@ -1735,7 +1739,7 @@ if (step("hud")) {
     (:then
       (bind ri (Utilities|Array|FindItem (Class|ACAshProfessions|GetRecipeNames :self prof) rid))
       (bind need (select (>= ri 0) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetRecipeLevel :self prof) (Math|Integer|Max(Integer) ri 0)) 0))
-      (bind pname (select (>= ri 0) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetRecipeProfession :self prof) (Math|Integer|Max(Integer) ri 0)) "Holz"))
+      (bind pname (select (>= ri 0) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetRecipeProfession :self prof) (Math|Integer|Max(Integer) ri 0)) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetProfessionNames :self prof) 0)))
       (if (< (Class|ACAshProfessions|GetLevel :self prof :Profession pname) need)
         (return ${TXT(FMT("craft_locked", "(Utilities|String|ToString(Name) pname)", "(Utilities|String|ToString(Integer) need)"))} false true)
         (else

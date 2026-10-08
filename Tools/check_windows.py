@@ -381,22 +381,24 @@ def s_drag_check():
 
 
 def s_drop():
+    """R lässt den markierten Platz fallen: der gerade überfahrene Platz hat Vorrang (nach dem Ziehen steht die Maus über dem
+    Stein), sonst der zuletzt gemerkte (hier die Steinwand, über Marked gesetzt)"""
     box = box_slots()
     k = next(k for k, x in enumerate(box) if x[0] == "Ash_Build_Stone_Wall")
     w = wid(0)
     slot = inv(0).get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")[k]
     w.set_editor_property("Marked", slot)
-    st["drop"] = k
+    st["drop_before"] = box
     # echte Taste (aus Python gerufene Abläufe mit Server-RPCs kommen nicht an, Lehre Paket 7a)
     press("R", need_focus=True)()
-    print(f"{TAG} R auf Fach {k} (Steinwand, markiert)")
 
 
 def s_drop_check():
-    box = box_slots()
-    note("Fallenlassen Ergebnis", box[st["drop"]])
-    if box[st["drop"]][0]:
-        err(f"R hat die Steinwand nicht fallen lassen ({box[st['drop']]})")
+    before, after = st["drop_before"], box_slots()
+    gone = [before[k] for k in range(len(before)) if before[k][0] and not after[k][0]]
+    note("Fallenlassen (R): weg aus dem Behälter", gone)
+    if len(gone) != 1:
+        err(f"R hat nicht genau einen Stapel fallen lassen ({gone})")
 
 
 def emote_mark():
@@ -637,9 +639,11 @@ def s_en_check(window, label):
         for t in texts:
             if t.get_editor_property("auto_wrap_text"):
                 continue
-            pos, size = bfl.call_method("ScreenRect", (t,))
+            pos, size = bfl.call_method("ScreenRect", (t, worlds()[0]))
             want = t.get_desired_size().x
             have = size.x / max(scale, 0.01)
+            if size.x <= 0.0:   # nicht angeordnet (außerhalb des Bildlaufs) – keine Aussage
+                continue
             if want > have + 1.5:
                 over.append((str(t.get_text())[:30], round(want), round(have)))
         note(f"en {label}", {"getauscht": st.get("swapped"), "Textblöcke": len(texts), "zu breit": over[:6]})
@@ -714,7 +718,7 @@ MAIN = [
     (48.7, None),
 ]
 EN_STEPS = [
-    (10.0, lambda: (unreal.KismetInternationalizationLibrary.set_current_culture("en", False), wid(0).call_method("AshTestEnableMap"))),
+    (10.0, lambda: (unreal.InternationalizationLibrary.set_current_culture("en", False), wid(0).call_method("AshTestEnableMap"))),
     (10.2, open_window("Inventar")),
     (11.5, s_en_measure(INVENTAR)), (11.9, s_en_check(INVENTAR, "Inventar")),
     (12.0, open_window("Tagebuch")),
@@ -735,7 +739,9 @@ def scan_log():
     lines = open(LOG, encoding="utf-8", errors="replace").readlines()[log_start:]
     hits = [l.strip()[30:300] for l in lines if ("Warning" in l or "Error" in l) and bad.search(l)]
     # Kompilierfehler fremder Blueprints (parallele Tasks am selben Editor, z. B. Task 6 WBP_AshPauseMenu) nennen, nicht werten
-    foreign = [h for h in hits if "failed to compile" in h and not any(m in h for m in MINE)]
+    # dazu Editor-Meldungen der DSL-Werkzeuge anderer Tasks („node could not be created“ beim Schreiben ihrer Graphen)
+    foreign = [h for h in hits if ("failed to compile" in h or "node could not be created" in h or "get_node_title" in h)
+               and not any(m in h for m in MINE)]
     hits = [h for h in hits if h not in foreign]
     if foreign:
         note("fremde Kompilierfehler (nicht gewertet)", foreign[:3])

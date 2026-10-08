@@ -214,3 +214,28 @@ Quelle: DSL der KI-Blueprints, Baumstruktur der Behavior Trees und Klassen-Stand
 - `StartFishing`: Kugel-Suche (1 cm, Objekttyp `ObjectTypeQuery2` = WorldDynamic) am Schwimmer nach `BP_FishingPlace_Base` → Zeit bis zum Biss aus dem Platz (`GetRandomCatchFishTime`, Min/Max), Beute aus `CatchFishLootHandles` des Platzes. Ohne Platz: nur wenn `UseOnlyFishingPlaces` aus ist, dann mit den Werten des Schwimmers (überall angeln möglich).
 - Biss: `FishOnTheHook` (Schwimmer-Animation `A_Floater_Take`), nach `FishOffTime` wieder weg. Einholen = `TryCatchFish` (über AnimNotify `BP_Notify_CatchFish`): Beute per `TryAddItems` ins Inventar, Schwimmer weg. Schnur reißt ab `FishingLineMaxDistance`.
 - `BP_FishingPlace_Sphere` = Basis + Kugel `FishingSphereCollision` (Radius `SphereRadius`), sonst leer.
+
+### Befunde Interface Task 4 (08.10.2026, Fenster Teil 1)
+- **Inventar:** `UI_Inventory` hat keinen Kategorie-Filter (`UI_CategorySelector` gibt es nur in `UI_CraftingList`), keine Sortier-,
+  Wegwerf- oder Mengenfunktion. `UI_Character`: nur 6 Ausrüstungsplätze (`Equipment_Head/Body/Pants/Hands/Feet/BackpackSlot`), Waffen
+  liegen in der Schnellleiste; `CharacterRenderImage` (Umschalter-Index 1) hat keinen Pinsel und wird nie gewählt → keine Vorschau.
+  `OpenInventory_Server` öffnet immer auch das Handwerk der Figur (`CraftingIsOpen` true mit dem Inventar); an Stationen
+  `OpenCraftingPlace_Server` = Handwerk + Behälter (`ContainerIsOpen` + `CraftingIsOpen`).
+- **BPI-Pins** (für Ash-Knöpfe): `QuickActionContainerSlot_BPI(Container, Slot)` (= Rechtsklick), `TryDropItemFromSlot_BPI(FromContainer,
+  FromSlot, FromSlotType, Amount)`, `StartCrafting_BPI(Blueprint, Amount)`, `CancelCrafting_BPI(IndexInQueue)`,
+  `UpdateQuestTrackingState_BPI(QuestNoteID, QuestIsTracked)`, `GetJournalNotes_BPI` → `STR_JournalNote {NoteID, NoteType
+  (E_JournalNoteType: 0 aktiv, 1 erledigt, 2 gescheitert, 3 Hinweis), Name, Text, QuestProgressText, QuestIsTracked}`.
+- **Tagebuch:** `UI_Journal` startet in der Kategorie „Information“; Auswahl = `UpdateNoteCategory(Typ)` + `NoteSelected(Widget)`;
+  Fortschritt „- Collect Stones [ 0 / 3 ]“ je Aufgabe, Zeilen mit CRLF. `StartQuest_Server(QuestClass)` lässt sich auf dem Host direkt
+  rufen (Demo `BP_Quest_Training`).
+- **Karte:** `UI_Map` zeigt die Marken als Liste (`MarksScrollBox`), auf dem Bild sind es Sprites der `BP_Mark`-Actors im Render-Target
+  `RT_Map` (`M_RenderMap` liest es direkt, ohne Parameter). `BP_MapRenderActor` folgt der Figur, Aufnahme senkrecht (Nick −90°, Gier 0:
+  oben = +X, rechts = +Y), Breite = `CurrentRenderWidth` = OrthoWidth (Standard 4200). Ohne `BP_MapSelectionVolume` (z. B. L_AshTests)
+  bleibt `MapEnabled` false und `OpenMap_Client` tut nichts.
+- **Brennstoff:** `BP_FuelGeneratorComponent.BurnCycleTimerHandle` ist privat; von außen nur an/aus (`IsTurnedOn_BPI`).
+- **DSL (Unreal MCP):** `MakeArray` hat nur einen Eingang (Felder über Variablen füllen); `switch int` braucht lückenlose Fälle ab 0,
+  `switch` über Enums hat kein `:Default`; ein Schalter oder Cast beendet den Ablauf (auch hinter einem `if`); ein echter Zeilenumbruch
+  in einer DSL-Zeichenkette bricht den Leser; Namen vergleichen über `EqualExactly(String)` der ToString-Werte (kein Name-Knoten im
+  Katalog); `Appearance|SetAutoWrapText`/`GetDynamicMaterial` sind mehrdeutig; Widget-Variablen anderer Klassen heißen mit Unterstrich
+  (`Class|UICharacter|GetEquipment_HeadSlot`); `select` wertet beide Zweige aus (ESRPG `MakeItemByHandle` mit leerer Zeile druckt dann
+  „Server: Wrong ItemID!“ jeden Takt – Ursache des roten Textes im ersten Entwicklungsbild).
