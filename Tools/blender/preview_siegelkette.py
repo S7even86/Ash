@@ -40,4 +40,10 @@ for name, loc, rot, lens, res in (("nah", (0.07, -0.13, 0.12), (math.radians(50)
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.filepath = D + f"SM_AshSiegelkette_001_{name}.png"
     bpy.ops.render.render(write_still=True)
+# Inventar-Symbol: frontal auf die Platte, transparenter Hintergrund, 512 px (ICON)
+fl.hide_render = True; sc.render.film_transparent = True
+cam.location = (0.0, 0.008, 0.34); cam.rotation_euler = (0, 0, 0); cam.data.lens = 80
+sc.render.resolution_x = sc.render.resolution_y = 512
+sc.render.filepath = D + "T_AshIcon_Ash_Siegelkette.png"
+bpy.ops.render.render(write_still=True)
 print("ASH-SIEGEL Vorschau gespeichert")

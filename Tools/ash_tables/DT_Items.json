@@ -18157,11 +18157,11 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch01.SM_Torch01'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Torch/SM_AshTorch_001.SM_AshTorch_001'"
 			},
 			"Usable":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch01.SM_Torch01'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Torch/SM_AshTorch_Burning_001.SM_AshTorch_Burning_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -50014,6 +50014,97 @@
 			"RowName": "None"
 		},
 		"Weight": 2.7,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Siegelkette",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Siegelkette"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Siegelkette.Desc\", \"Bronzene Siegel-Rune an geflochtener Lederschnur. In den Rillen des alten Zeichens fließt ein schwaches, blau-grünes Licht.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Siegelkette.T_AshIcon_Ash_Siegelkette'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Siegelkette/SM_AshSiegelkette_001.SM_AshSiegelkette_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Quest"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.3,
 		"UseAbilityClass": "None"
 	}
 ]

@@ -2824,7 +2824,7 @@
 		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Presets/Torch/BP_UsableItem_Torch.BP_UsableItem_Torch_C'",
 		"EquipmentStance": "Torch",
 		"SocketName": "hand_r_torch",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch01.SM_Torch01'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Torch/SM_AshTorch_Burning_001.SM_AshTorch_Burning_001'",
 		"SkeletalMesh": "None",
 		"RelativeTransform":
 		{

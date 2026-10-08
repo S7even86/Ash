@@ -23,7 +23,7 @@ Tool_MetalPickaxe_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,
 Tool_Shovel,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,,Stufe 3 vorbereitet
 Tool_Shovel_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,,wie Tool_Shovel
 Tool_Shovel_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,,wie Tool_Shovel
-Weapon_Torch,/Game/Vendor/FantasyBundle/Meshes/SM_Torch01,/Game/Vendor/FantasyBundle/Meshes/SM_Torch01,Weapon_Torch,0 0 0,0 0 0,1,,Fackelkopf: Flamme/Licht sitzen im BP bei 0/0/0 – im Play prüfen (sonst Kindklasse BP_AshTorch)
+Weapon_Torch,/Game/Ash/Items/Torch/SM_AshTorch_001,/Game/Ash/Items/Torch/SM_AshTorch_Burning_001,Weapon_Torch,0 0 0,0 0 0,1,,Eigene Stufe-1-Fackel (Blender; S7even 08.10.): am Boden unverbrannt; in der Hand brennend (Kopf verkohlt + Glut); Maße wie SM_Torch01 – Flamme/Licht im BP unverändert,
 Component_IronOre,/Game/Vendor/ArtisanToolsPack/Meshes/IronOre_Mesh,,,,,,,nur am Boden
 Ash_Ore_Copper,/Game/Vendor/ArtisanToolsPack/Meshes/CopperOre_Mesh,,,,,,,nur am Boden
 Component_IronIngot,/Game/Vendor/ArtisanToolsPack/Meshes/IronIngot_Mesh,,,,,,,nur am Boden
@@ -37,3 +37,4 @@ Weapon_WoodenSpear,/Game/Ash/Items/Spear/SM_AshSpear_Wood_001,/Game/Ash/Items/Sp
 Weapon_WoodenSpear_Gut,/Game/Ash/Items/Spear/SM_AshSpear_Wood_001,/Game/Ash/Items/Spear/SM_AshSpear_Wood_001,Weapon_WoodenSpear,0 0 0,0 0 0,1,,Holzspeer aus Brushify S_WoodenPole (Tools/make_spear.py; Achse und Griff wie ESRPG SM_Spear_001),
 Weapon_WoodenSpear_Meister,/Game/Ash/Items/Spear/SM_AshSpear_Wood_001,/Game/Ash/Items/Spear/SM_AshSpear_Wood_001,Weapon_WoodenSpear,0 0 0,0 0 0,1,,Holzspeer aus Brushify S_WoodenPole (Tools/make_spear.py; Achse und Griff wie ESRPG SM_Spear_001),
 Ash_Waterskin,/Game/Vendor/Sketchfab/medieval_water_bag/medieval_water_bag/StaticMeshes/medieval_water_bag,,,0 0 0,0 0 0,1,,Trinkschlauch = Sketchfab Medieval water Bag (Sizu; CC-BY; S7even 07.10.); Mesh-Baumassstab 0.2 im Vendor-Asset,
+
