@@ -241,29 +241,29 @@ set_footer,Esc Zurück · F Standardwerte (nur diese Seite),Esc Back · F Defaul
 set_default,Standard: {0},Default: {0}
 set_density,HUD-Dichte,HUD density
 set_density_help,Voll zeigt alle Leisten und Hinweise. Schlank lässt nur das Nötigste stehen. Aus blendet das HUD bis auf Meldungen aus.,Full shows all bars and hints. Slim keeps only the essentials. Off hides the HUD except messages.
-set_compass_help,"Der Kompass oben zeigt Mitspieler, Flagge, Grab und Questziel.","The compass at the top shows companions, flag, grave and quest target."
+set_compass_help,Wird gespeichert; das HUD liest die Einstellung ab Paket 14.,Saved; the HUD reads this setting from package 14.
 set_numbers,Zahlen an den Leisten,Numbers on bars
-set_numbers_help,"Zeigt die Werte als Zahl neben Leben, Ausdauer und den Bedürfnissen.","Shows values as numbers next to health, stamina and needs."
+set_numbers_help,Wird gespeichert; das HUD liest die Einstellung ab Paket 14.,Saved; the HUD reads this setting from package 14.
 set_dmgnum,Schadenszahlen,Damage numbers
-set_dmgnum_help,Schwebende Zahlen bei Treffern. Im Slice standardmäßig aus.,Floating numbers on hits. Off by default in the slice.
+set_dmgnum_help,Schwebende Zahlen bei Treffern. Wird gespeichert; wirkt ab Paket 14.,Floating numbers on hits. Saved; takes effect from package 14.
 set_textsize,Textgröße,Text size
-set_textsize_help,"Klein 0,9 · Mittel 1,0 · Groß 1,15 – gilt für Fenster und HUD beim nächsten Aufbau.",Small 0.9 · Medium 1.0 · Large 1.15 – applies to windows and HUD on next build.
+set_textsize_help,Klein · Mittel · Groß. Wird gespeichert; wirkt ab Paket 14 auf Fenster und HUD.,Small · Medium · Large. Saved; takes effect on windows and HUD from package 14.
 set_fovfp,Sichtfeld Ich-Sicht,Field of view first person
-set_fovfp_help,Wie weit die Ich-Sicht reicht (70 bis 110 Grad).,How wide the first-person view is (70 to 110 degrees).
+set_fovfp_help,Wie weit die Ich-Sicht reicht (70 bis 110 Grad). Wirkt sofort.,How wide the first-person view is (70 to 110 degrees). Applies at once.
 set_fovtp,Sichtfeld Dritte Person,Field of view third person
-set_fovtp_help,Wie weit die Schulterkamera reicht (70 bis 110 Grad).,How wide the shoulder camera is (70 to 110 degrees).
-set_subtitles_help,Gesprochene Zeilen erscheinen als Text.,Spoken lines appear as text.
+set_fovtp_help,Wie weit die Schulterkamera reicht (70 bis 110 Grad). Wird gespeichert.,How wide the shoulder camera is (70 to 110 degrees). Saved.
+set_subtitles_help,Wird gespeichert; Untertitel kommen mit den Dialogen (Paket 14).,Saved; subtitles arrive with dialogues (package 14).
 set_hints,Hinweise für Einsteiger,Beginner hints
-set_hints_help,Tastenhinweise am unteren Rand.,Key hints along the bottom edge.
+set_hints_help,Wird gespeichert; die Tastenhinweise lesen die Einstellung ab Paket 14.,Saved; key hints read this setting from package 14.
 set_autosave,Autospeichern,Autosave
-set_autosave_help,Nur der Host speichert. Aus schaltet das Speichern nach Zeit ab.,Only the host saves. Off disables timed saving.
+set_autosave_help,Nur der Host speichert. Wird gespeichert; die Zeitsteuerung kommt mit Paket 8.,Only the host saves. Saved; timed saving arrives with package 8.
 set_lang,Sprache,Language
-set_lang_help,Die Sprache wechselt sofort; manche Texte erst nach einem Neustart.,The language switches at once; some texts only after a restart.
+set_lang_help,Deutsch. Weitere Sprachen folgen später.,German. More languages later.
 set_lumen_help,Weiches Umgebungslicht. Aus spart viel Grafikleistung.,Soft ambient light. Off saves a lot of GPU time.
 set_weatherfx,Wetter-Effekte,Weather effects
-set_weatherfx_help,Niedrig halbiert die Regentropfen in der Luft.,Low halves the rain drops in the air.
+set_weatherfx_help,Niedrig halbiert die Regentropfen in der Luft. Wird gespeichert; wirkt ab dem Wetter-Umbau.,Low halves the rain drops. Saved; takes effect with the weather rework.
 set_drops,Bildschirmtropfen,Screen drops
-set_drops_help,Regentropfen auf der Kamera.,Rain drops on the camera.
+set_drops_help,Regentropfen auf der Kamera. Wird gespeichert; wirkt ab dem Wetter-Umbau.,Rain drops on the camera. Saved; takes effect with the weather rework.
 opt_full,Voll,Full
 opt_slim,Schlank,Slim
 opt_small,Klein,Small

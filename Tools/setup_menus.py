@@ -127,12 +127,16 @@ ensure_vars(L("WBP_AshMenuItem"), W["WBP_AshMenuItem"], [("Id", NAME), ("Band", 
 ensure_functions(L("WBP_AshMenuItem"), W["WBP_AshMenuItem"], [
     ("Setup", False, [("NewId", NAME), ("Label", TEXT), ("Sub", TEXT), ("NewBand", MINE("WBP_AshMenuBand")), ("NewDim", BOOL)], []),
     ("SetHot", False, [("On", BOOL)], []), ("Clicked", False, [], []), ("Hover", False, [], []), ("Unhover", False, [], [])])
-ensure_vars(L("WBP_AshMenuBand"), W["WBP_AshMenuBand"], [("Menu", UW), ("T", FLOAT)])
+ensure_vars(L("WBP_AshMenuBand"), W["WBP_AshMenuBand"], [("Menu", UW), ("T", FLOAT), ("Hot", INT)])
 ensure_functions(L("WBP_AshMenuBand"), W["WBP_AshMenuBand"], [
     ("Setup", False, [("NewMenu", UW), ("Pause", BOOL)], []),
     ("AddItem", False, [("NewId", NAME), ("Label", TEXT), ("Sub", TEXT), ("NewDim", BOOL)], [("Item", MINE("WBP_AshMenuItem"))]),
     ("AddGap", False, [], []), ("Chosen", False, [("ItemId", NAME)], []), ("Drift", False, [], []),
-    ("SetGroup", False, [("Rows", array(TEXT)), ("Title", TEXT)], [])])
+    ("SetGroup", False, [("Rows", array(TEXT)), ("Title", TEXT)], []),
+    ("Nav", False, [("Dir", INT)], []), ("ChooseHot", False, [], [])])
+# Fix-Runde 1: Tasten (↑↓ Enter/E Esc, in den Einstellungen Esc/F/Q/E) über OnKeyDown der beiden Menüs
+ensure_overrides(MAIN, f"{MENUS}/WBP_AshMainMenu", ["OnKeyDown"])
+ensure_overrides(PAUSE, f"{MENUS}/WBP_AshPauseMenu", ["OnKeyDown"])
 ensure_vars(MAIN, MAIN.get_path_name().split(".")[0], [("Band", MINE("WBP_AshMenuBand")), ("Pick", MINE("WBP_AshCharacterPick")),
                                                        ("Coop", MINE("WBP_AshSessions")), ("SettingsWin", MINE("WBP_AshSettings"))])
 ensure_functions(MAIN, f"{MENUS}/WBP_AshMainMenu", [
@@ -189,7 +193,7 @@ ensure_vars(GS, f"{CORE}/BP_AshGameState", [("SliceFeedbackUrl", STRING), ("Lead
 for bp in [MAIN, PAUSE, GI, SS, BFLS, GS] + [L(n) for n in W]:
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 cdo_set(f"{CORE}/BP_AshSettingsSave", {n: v for n, _, v in SETFIELDS})
-cdo_set(f"{CORE}/BP_AshGameState", {"SliceFeedbackUrl": "https://claude.ai/artifact/ash-testlauf-questkette"})
+cdo_set(f"{CORE}/BP_AshGameState", {"SliceFeedbackUrl": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"})   # Handtest-Seite „Ash Testlauf Interface“
 
 # ---------- 3) Texte (ST_Ash_UI aus der gemeinsamen CSV; Zeilen von Task 6 werden nur angehängt) ----------
 CSV = "G:/Game/Tools/ash_tables/ash_ui_strings.csv"
@@ -312,6 +316,32 @@ tip_6|Jeder Baum lässt sich fällen – das Holz brauchst du für Werkbank und 
 tip_7|Nasse Kleidung kühlt: Feuer und Dach halten dich warm.|Wet clothes chill you: fire and a roof keep you warm.
 """
 text = open(CSV, encoding="utf-8").read()
+HONEST = {   # Fix-Runde 1: nichts versprechen, was noch nicht wirkt
+    "set_compass_help": ("Wird gespeichert; das HUD liest die Einstellung ab Paket 14.", "Saved; the HUD reads this setting from package 14."),
+    "set_numbers_help": ("Wird gespeichert; das HUD liest die Einstellung ab Paket 14.", "Saved; the HUD reads this setting from package 14."),
+    "set_textsize_help": ("Klein · Mittel · Groß. Wird gespeichert; wirkt ab Paket 14 auf Fenster und HUD.", "Small · Medium · Large. Saved; takes effect on windows and HUD from package 14."),
+    "set_subtitles_help": ("Wird gespeichert; Untertitel kommen mit den Dialogen (Paket 14).", "Saved; subtitles arrive with dialogues (package 14)."),
+    "set_hints_help": ("Wird gespeichert; die Tastenhinweise lesen die Einstellung ab Paket 14.", "Saved; key hints read this setting from package 14."),
+    "set_dmgnum_help": ("Schwebende Zahlen bei Treffern. Wird gespeichert; wirkt ab Paket 14.", "Floating numbers on hits. Saved; takes effect from package 14."),
+    "set_autosave_help": ("Nur der Host speichert. Wird gespeichert; die Zeitsteuerung kommt mit Paket 8.", "Only the host saves. Saved; timed saving arrives with package 8."),
+    "set_lang_help": ("Deutsch. Weitere Sprachen folgen später.", "German. More languages later."),
+    "set_weatherfx_help": ("Niedrig halbiert die Regentropfen in der Luft. Wird gespeichert; wirkt ab dem Wetter-Umbau.", "Low halves the rain drops. Saved; takes effect with the weather rework."),
+    "set_drops_help": ("Regentropfen auf der Kamera. Wird gespeichert; wirkt ab dem Wetter-Umbau.", "Rain drops on the camera. Saved; takes effect with the weather rework."),
+    "set_fovfp_help": ("Wie weit die Ich-Sicht reicht (70 bis 110 Grad). Wirkt sofort.", "How wide the first-person view is (70 to 110 degrees). Applies at once."),
+    "set_fovtp_help": ("Wie weit die Schulterkamera reicht (70 bis 110 Grad). Wird gespeichert.", "How wide the shoulder camera is (70 to 110 degrees). Saved."),
+}
+rows_all = list(csv.reader(io.StringIO(text)))
+changed = False
+for r in rows_all[1:]:
+    if r and r[0] in HONEST and (r[1], r[2]) != HONEST[r[0]]:
+        r[1], r[2] = HONEST[r[0]]
+        changed = True
+if changed:
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=chr(10)).writerows(rows_all)
+    text = buf.getvalue()
+    open(CSV, "w", encoding="utf-8", newline="").write(text)
+    print(f"{TAG} CSV: Erklärtexte ehrlich gemacht")
 have_keys = {r["Key"] for r in csv.DictReader(io.StringIO(text))}
 new_rows = [r for r in csv.reader(io.StringIO(MINE_ROWS), delimiter="|") if r and r[0] not in have_keys]
 if new_rows:

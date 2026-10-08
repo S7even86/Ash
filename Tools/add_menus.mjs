@@ -47,7 +47,8 @@ function editorPy(code, name) {
 const SAVE = new Set();
 const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
 
-// (switch name|int X (:A …) (:B …) (:Default …)) -> verschachtelte ifs: der DSL legt bei SwitchOnName/SwitchOnInt nur
+// (switch name|int X (:A …) (:B …) (:Default …)) -> verschachtelte ifs (keine ;-Kommentare in den Fällen, der Zerleger kennt sie
+// nicht; Fall HostPick = Welt eröffnen -> gleiche Figurwahl, „Ins Tal“ eröffnet dann die Welt): der DSL legt bei SwitchOnName/SwitchOnInt nur
 // Case_0…-Ausgänge an und kennt die Fall-Namen nicht (gemessen 08.10.)
 function balanced(code, i) {   // Ende der Klammer ab code[i] === "("
   let depth = 0, str = false;
@@ -318,7 +319,7 @@ if (step("designer")) {
     ["HorizontalBox", "Tiles", "Root", NOHIT, { horizontalAlignment: "HAlign_Center" }],
     ...[0, 1].map(i => [["Button", `Tile${i}`, "Tiles", null, PAD(14, 0, 14, 0), true],
       ["SizeBox", `TileBox${i}`, `Tile${i}`, { ...SIZE(300, 380), ...DECO }], ["Overlay", `TileStack${i}`, `TileBox${i}`, DECO],
-      ["Image", `TileImg${i}`, `TileStack${i}`, DECO, PAD(40, 20, 40, 70, FILL), true], ["Image", `TileFrame${i}`, `TileStack${i}`, DECO, FILL, true],
+      ["Image", `TileImg${i}`, `TileStack${i}`, DECO, PAD(70, 18, 70, 112, FILL), true], ["Image", `TileFrame${i}`, `TileStack${i}`, DECO, FILL, true],
       ["VerticalBox", `TileCol${i}`, `TileStack${i}`, DECO, AT("Center", "Bottom", 12, 0, 12, 14)],
       ["TextBlock", `TileName${i}`, `TileCol${i}`, { text: "", justification: "Center", ...DECO }, { horizontalAlignment: "HAlign_Center" }, true],
       ["TextBlock", `TileHint${i}`, `TileCol${i}`, { text: "", justification: "Center", autoWrapText: true, ...DECO }, { horizontalAlignment: "HAlign_Center" }, true]]).flat(),
@@ -391,7 +392,7 @@ const SET = {
   set_subtitles: { opts: ["opt_off", "opt_on"], def: 1, field: "AshSubtitles", kind: "bool" },
   set_hints: { opts: ["opt_off", "opt_on"], def: 1, field: "AshHints", kind: "bool" },
   set_autosave: { vals: [0, 5, 10, 20], def: 10, field: "AshAutosaveMin", kind: "int" },
-  set_lang: { opts: ["opt_de", "opt_en"], def: 0, field: "AshLanguage", kind: "lang" },
+  set_lang: { opts: ["opt_de"], def: 0, field: "AshLanguage", kind: "lang" },   // weitere Sprachen später (kein Localization-Target)
   set_lumen: { opts: ["opt_off", "opt_on"], def: 1 },
   set_weatherfx: { opts: ["opt_low", "opt_high"], def: 1, field: "AshWeatherFx", kind: "int" },
   set_drops: { opts: ["opt_off", "opt_on"], def: 1, field: "AshScreenDrops", kind: "bool" },
@@ -529,6 +530,25 @@ if (step("widgets")) {
         (:then
           (Class|WBPAshPauseMenu|MenuChosen :self pm :ItemId ItemId))
         (:CastFailed)))))`);
+    await writeFn(BPP(B), "Nav", `(fn Nav (Dir)
+  ; ↑/↓: nächster Eintrag (eine Lücke bekommt keine Markierung; gedimmte lassen sich nicht wählen), Goldmarkierung wie beim Überfahren
+  (bind kids (Widget|Panel|GetAllChildren :self ${E("List")}))
+  (bind n (Utilities|Array|Length kids))
+  ${SETV("Hot", "(Math|Integer|%(Integer) (+ (+ " + HV("Hot") + " Dir) n) (Math|Integer|Max(Integer) n 1))")}
+  (for k (range n)
+    (bind it2 (Utilities|Casting|CastToWBP_AshMenuItem :Object (Utilities|Array|Get(acopy) kids k))
+      (:then
+        (Class|WBPAshMenuItem|SetHot :self it2 :On (== k ${HV("Hot")})))
+      (:CastFailed))))`);
+    await writeFn(BPP(B), "ChooseHot", `(fn ChooseHot ()
+  ; Enter/E: markierten Eintrag wählen
+  (bind kids (Widget|Panel|GetAllChildren :self ${E("List")}))
+  (if (Utilities|Array|IsValidIndex kids ${HV("Hot")})
+    (bind it (Utilities|Casting|CastToWBP_AshMenuItem :Object (Utilities|Array|Get(acopy) kids ${HV("Hot")}))
+      (:then
+        (if (not (Class|WBPAshMenuItem|GetDim :self it))
+          (Class|WBPAshMenuItem|Clicked :self it)))
+      (:CastFailed))))`);
     await writeFn(BPP(B), "SetGroup", `(fn SetGroup (Rows Title)
   ${STYLE}
   ${VIS(E("Group"), "SelfHitTestInvisible")}
@@ -555,7 +575,8 @@ if (step("widgets")) {
   (Widget|SetText(Text) :self ${E("PlayerText")} :InText ${TXT("(GameLibrary|Utility|GetNetworkedPlayerName :PlayerController (Widget|GetOwningPlayer))")})
   ${STYLE_TEXT(E("PlayerText"), "Fliess", "17.0", "sTextDim")}
   ${[0, 1].map(i => `${CLEARBTN(E(`Tile${i}`))}
-  ${SETBRUSH(E(`TileImg${i}`), "Silhouette")}
+  ${SETTEX(E(`TileImg${i}`), '"/Game/Ash/UI/Style/Brushes/T_AshUI_Silhouette.T_AshUI_Silhouette"')}
+  ${TINT(E(`TileImg${i}`), "sTextDim")}
   ${SETBRUSH(E(`TileFrame${i}`), "GoldFrame")}
   (Widget|SetText(Text) :self ${E(`TileName${i}`)} :InText ${UP(ST(i ? "pick_f" : "pick_m"))})
   ${STYLE_TEXT(E(`TileName${i}`), "Titel", "25.0", "sText")}
@@ -725,8 +746,45 @@ const BTNTEXT = (E, b, key, color = "sText") => `(Widget|SetText(Text) :self ${E
   ${STYLE_TEXT(E(`${b}Text`), "Titel", "19.0", color)}
   (Class|BFLAshUI|RestyleButton :Button ${E(b)})`;
 
+// Tasten (Fix-Runde 1): Anzeigename der Taste als Text vergleichen; Einstellungsfenster bekommt Esc/F/Q/E vom Menü darunter
+const KEYNAME = `(bind key (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))))`;
+const ISKEY = k => `(Utilities|String|EqualExactly(String) key "${k}")`;
+const HANDLED = "(return (Widget|EventReply|Handled))";
+const SETTINGS_KEYS = `(if (and ${HV("SubOpen")} ${VALID(HV("SettingsWin"))})
+    (bind sw ${HV("SettingsWin")})
+    (if ${VALID("(Widget|GetParent :self sw)")}
+      (if ${ISKEY("F")}
+        (Class|WBPAshSettings|ResetPage :self sw)
+        ${HANDLED})
+      (if ${ISKEY("Q")}
+        (Class|WBPAshSettings|SetPage :self sw :Page (Math|Integer|%(Integer) (+ (Class|WBPAshSettings|GetPage :self sw) 5) 6))
+        (Class|WBPAshSettings|Build :self sw)
+        ${HANDLED})
+      (if ${ISKEY("E")}
+        (Class|WBPAshSettings|SetPage :self sw :Page (Math|Integer|%(Integer) (+ (Class|WBPAshSettings|GetPage :self sw) 1) 6))
+        (Class|WBPAshSettings|Build :self sw)
+        ${HANDLED})))`;
+const LIST_KEYS = `(if (not ${HV("SubOpen")})
+    (if ${ISKEY("Up")}
+      (Class|WBPAshMenuBand|Nav :self ${HV("Band")} :Dir -1)
+      ${HANDLED})
+    (if ${ISKEY("Down")}
+      (Class|WBPAshMenuBand|Nav :self ${HV("Band")} :Dir 1)
+      ${HANDLED})
+    (if (or ${ISKEY("Enter")} ${ISKEY("E")})
+      (Class|WBPAshMenuBand|ChooseHot :self ${HV("Band")})
+      ${HANDLED}))`;
+const HUDCINE = on => `(bind hudActor (Utilities|Casting|CastToBP_HUD_Game :Object (HUD|GetHUD :self (Widget|GetOwningPlayer)))
+    (:then
+      (bind ashHud (Utilities|Casting|CastToWBP_AshHUD :Object (Class|BPHUDGame|GetHUD :self hudActor))
+        (:then
+          (Class|WBPAshHUD|SetCinematic :self ashHud :On ${on}))
+        (:CastFailed)))
+    (:CastFailed))`;
+
 if (step("menus")) {
   await ensureVar(BPP("WBP_AshPauseMenu"), "GroupText", "text", null, "Array");
+  await ensureVar(BPP("WBP_AshPauseMenu"), "SubOpen", "bool");
   for (const b of ["WBP_AshMainMenu", "WBP_AshPauseMenu"]) await ensureVar(BPP(b), "Pending", "name");
   // Hauptmenü
   {
@@ -734,6 +792,7 @@ if (step("menus")) {
     for (const f of ["AshAskQuit", "AshHostStart"]) { /* Ereignisse im EventGraph */ }
     await writeEventsConfirm(BPP(B), `(event UserInterface|EventOnInitialized
   ; Weg A: ESRPG-Teile bleiben für Laden/Sitzungen/Vorschau, sichtbar ist das Band mit der eigenen Liste
+  (Variables|Interaction|SetIsFocusable true)
   ${ROOT(MAINSW, 4, `(bind band (UserInterface|CreateWidget :Class "${CLS("WBP_AshMenuBand")}" :OwningPlayer (Widget|GetOwningPlayer)))
       ${SETV("Band", "band")}
       (bind s (CanvasPanel|AddChildtoCanvas :self rootCanvas :Content band))
@@ -771,11 +830,26 @@ if (step("menus")) {
       (Interfaces|BPIGameInstance|LevelTransitions|StartNewGameBPI(Message) :self ${GI} :IsMultiplayer true))
     (:OnFailure
       (CallFunction|ShowError :Msg ${ST("net_lost")}))))`);
+    await writeFn(BPP(B), "OnKeyDown", `(fn OnKeyDown (MyGeometry InKeyEvent)
+  ; ↑/↓ Auswahl, Enter oder E wählen, Esc = Unterfenster zu bzw. Beenden-Abfrage; im Einstellungsfenster F Standardwerte, Q/E Reiter
+  ${KEYNAME}
+  ${SETTINGS_KEYS}
+  (if ${ISKEY("Escape")}
+    (if ${HV("SubOpen")}
+      (CallFunction|CloseSub)
+      (else
+        (CallFunction|AshAskQuit)))
+    ${HANDLED})
+  ${LIST_KEYS}
+  (return (Widget|EventReply|Unhandled)))`);
     await writeFn(BPP(B), "AshWatch", `(fn AshWatch ()
   ; ESRPG-Seiten: nur die Lade-Seite (MenuSwitcher 1 / SP 2) zeigt den ESRPG-Kasten; ESRPG-Zurück landet auf Seite 1/0 bzw. 3/0
   (bind ms (Switcher|GetActiveWidgetIndex :self ${MAINSW}))
   (bind sp (Switcher|GetActiveWidgetIndex :self (Variables|UI_MainMenu|GetSPMenuSwitcher)))
   (bind load (and (== ms 1) (== sp 2)))
+  ; Tastatur: ohne Unterfenster und ohne ESRPG-Seite liegt der Fokus beim Menü (OnKeyDown)
+  (if (not (or load ${HV("SubOpen")}))
+    (Widget|SetKeyboardFocus :self self))
   (if (and (== ms 1) (== sp 0))
     (Switcher|SetActiveWidgetIndex :self ${MAINSW} :Index 0))
   (if (== ms 3)
@@ -798,6 +872,13 @@ if (step("menus")) {
       (CharacterSettings|CreateDefaultPreviewCharacter)
       (Class|WBPAshCharacterPick|Setup :self p :NewMenu self :NewHost false)
       (CallFunction|ShowSub :Sub p))
+    (:HostPick
+      (bind hp (UserInterface|CreateWidget :Class "${CLS("WBP_AshCharacterPick")}" :OwningPlayer (Widget|GetOwningPlayer)))
+      ${SETV("Pick", "hp")}
+      (CallFunction|MovetoCharacter)
+      (CharacterSettings|CreateDefaultPreviewCharacter)
+      (Class|WBPAshCharacterPick|Setup :self hp :NewMenu self :NewHost true)
+      (CallFunction|ShowSub :Sub hp))
     (:Load
       (Switcher|SetActiveWidgetIndex :self ${MAINSW} :Index 1)
       (Switcher|SetActiveWidgetIndex :self (Variables|UI_MainMenu|GetSPMenuSwitcher) :Index 2)
@@ -868,7 +949,12 @@ if (step("menus")) {
       ${ITEM("MainMenu", ST("me_mainmenu"))}
       ${ITEM("Quit", ST("me_quit"), `(select (and host mp) ${ST("me_quit_host")} ${TXT('""')})`)}
       ${RESTYLE("self")}
-      (CallFunction|RefreshGroup)`)})
+      (CallFunction|RefreshGroup)
+      ; HUD unter dem Band ausblenden (vorhandene Funktion von WBP_AshHUD, nur aufgerufen)
+      ${HUDCINE("true")}`)})
+
+(event UserInterface|EventDestruct
+  ${HUDCINE("false")})
 
 (event UserInterface|EventTick (MyGeometry InDeltaTime)
   ; ESRPG pausiert beim Öffnen (Einzelspiel) – sofort aufheben; ESRPG-Kasten nur für Speichern/Laden (Umschalter 2/3)
@@ -925,6 +1011,7 @@ if (step("menus")) {
     (:Settings
       (bind w (UserInterface|CreateWidget :Class "${CLS("WBP_AshSettings")}" :OwningPlayer (Widget|GetOwningPlayer)))
       ${SETV("SettingsWin", "w")}
+      ${SETV("SubOpen", "true")}
       ${ROOT(PAUSESW, 4, `(bind s (CanvasPanel|AddChildtoCanvas :self rootCanvas :Content w))
       ${CENTERED("s", 20)}`)})
     (:Save
@@ -944,6 +1031,24 @@ if (step("menus")) {
     (:Quit
       (CallFunction|AshAskQuit))
     (:Default)))`);
+    await writeFn(BPP(B), "OnKeyDown", `(fn OnKeyDown (MyGeometry InKeyEvent)
+  ; Esc: Einstellungen zu bzw. Pause zu (wie ESRPG); ↑/↓ Enter/E in der Liste; im Einstellungsfenster F, Q/E
+  ${KEYNAME}
+  (if (and ${HV("SubOpen")} (not ${VALID(HV("SettingsWin"))}))
+    ${SETV("SubOpen", "false")})
+  (if (and ${HV("SubOpen")} ${VALID(HV("SettingsWin"))})
+    (if (not ${VALID("(Widget|GetParent :self " + HV("SettingsWin") + ")")})
+      ${SETV("SubOpen", "false")}))
+  ${SETTINGS_KEYS}
+  (if ${ISKEY("Escape")}
+    (if ${HV("SubOpen")}
+      (Widget|RemovefromParent :self ${HV("SettingsWin")})
+      ${SETV("SubOpen", "false")}
+      (else
+        (Interfaces|BPIPlayer|HUD|ClosePauseMenuBPI(Message) :self (Widget|GetOwningPlayer))))
+    ${HANDLED})
+  ${LIST_KEYS}
+  (return (Widget|EventReply|Handled)))`);
     await writeFn(BPP(B), "RefreshGroup", `(fn RefreshGroup ()
   ; Gruppe · n von 4: Name, Host-Zeichen, Ort (BFL_AshUI.GetPlaceName); freie Plätze
   (Utilities|Array|Clear ${HV("GroupText")})
@@ -986,6 +1091,10 @@ if (step("menus")) {
     (Widget|RemovefromParent :self sm)
     (Widget|Panel|AddChild :self ${E("ListSlot")} :Content sm)
     ${RESTYLE("sm")}
+    ; ESRPG-Suchfeld (Anzahl), LAN-Häkchen und eigener ESRPG-Zurück-Knopf: im Ash-Kasten nicht gebraucht
+    ${VIS("(Widget|GetParent :self (Class|UISessionsMenu|GetSessionsCountBox :self sm))", "Collapsed")}
+    ${VIS("(Widget|GetParent :self (Class|UISessionsMenu|GetLanCheckBox :self sm))", "Collapsed")}
+    ${VIS("(Class|UISessionsMenu|GetBtnBack :self sm)", "Collapsed")}
     (Class|UISessionsMenu|TrytoFindSessions :self sm)))`);
     await writeFn(BPP(B), "ClickBack", `(fn ClickBack ()
   (if ${VALID(HV("Menu"))}
@@ -1047,8 +1156,9 @@ if (step("menus")) {
   ${AGI(`(Class|BPAshGameInstance|SetHostMaxPlayers :self agi :HostMaxPlayers ${HV("Players")})
       (Class|BPAshGameInstance|SetHostDayLength :self agi :HostDayLength ${HV("DayLen")})
       (Class|BPAshGameInstance|SetHostWeather :self agi :HostWeather ${HV("Weather")})
-      (Class|BPAshGameInstance|SetHostStorm :self agi :HostStorm ${HV("Storm")})`, `(if ${VALID(HV("Menu"))}
-        (Class|WBPAshMainMenu|HostWorld :self ${HV("Menu")}))`)})`);
+      (Class|BPAshGameInstance|SetHostStorm :self agi :HostStorm ${HV("Storm")})`, `(Widget|RemovefromParent :self self)
+      (if ${VALID(HV("Menu"))}
+        (Class|WBPAshMainMenu|MenuChosen :self ${HV("Menu")} :ItemId "HostPick"))`)})`);
     await writeFn(BPP(B), "ClickBack", `(fn ClickBack ()
   (Widget|RemovefromParent :self self)
   (if ${VALID(HV("Menu"))}
@@ -1120,8 +1230,12 @@ if (step("menus") || step("loading")) {
     const B = "WBP_AshLoadingScreen";
     await writeEvents(BPP(B), `(event UserInterface|EventOnInitialized
   ; je Ladevorgang ein zufälliges Bild (Wald, Archiv, Gebirge) und ein Tipp aus ST_Ash_UI
+  ${STYLE}
   (CallFunction|RandomizeWidget)
-  ${RESTYLE("self")})`);
+  (Class|BFLAshUI|Restyle :Root (Class|BFLAshUI|FindRoot :Widget (Variables|Widget|GetTipTextLabel)) :Seen ${HV("Seen")} :Scope "${SCOPE_WIN}")
+  ${STYLE_TEXT("(Variables|Widget|GetTipTextLabel)", "Fliess", "21.0", "sText")}
+  ${VIS("(Widget|Panel|GetChildAt :self (Widget|GetParent :self (Variables|Widget|GetTipTextLabel)) :Index 0)", "Collapsed")}
+  ${VIS("(Variables|Widget|GetTipTextLabel)", "HitTestInvisible")})`);
     await compile(BPP(B));
   }
 }
@@ -1163,6 +1277,7 @@ bel.add_function_override(bp, "AddLoadingScreen")
 (event EventTravelError (FailureType)
   ${SETV("LastNetError", ST("net_lost"))}
   (LevelTransitions|OpenMainMenuLevel))`);
+  await call("set_variable_instance_editable", { blueprint: { refPath: AGIP }, variable_name: "LastNetError", instance_editable: true });
   await compile(AGIP);
 
   const HM = CORE("BP_AshHUD_MainMenu");
@@ -1203,8 +1318,7 @@ bel.add_function_override(bp, "AddLoadingScreen")
       (return)`;
     if (d.kind === "bool") return `(Class|BPAshSettingsSave|Set${d.field} (> Value 0.5) s)`;
     if (d.kind === "int") return `(Class|BPAshSettingsSave|Set${d.field} n s)`;
-    if (d.kind === "lang") return `(Class|BPAshSettingsSave|Set${d.field} (select (== n 1) "en" "de") s)
-      (Utilities|Internationalization|SetCurrentCulture :Culture (select (== n 1) "en" "de") :SaveToConfig true)`;
+    if (d.kind === "lang") return `(Class|BPAshSettingsSave|Set${d.field} "de" s)`;
     return `(Class|BPAshSettingsSave|Set${d.field} Value s)`;
   })}
   (SaveGame|SaveGameToSlot s "AshSettings")
@@ -1219,7 +1333,11 @@ bel.add_function_override(bp, "AddLoadingScreen")
     (bind cm (Utilities|Casting|CastToAC_AshCameraMode :Object (Actor|GetComponentbyClass :self pawn :ComponentClass "/Game/Ash/Systems/Camera/AC_AshCameraMode.AC_AshCameraMode_C"))
       (:then
         (Class|ACAshCameraMode|SetFirstPersonFOV ${SAVEGET("AshFovFP")} cm)
-        (Class|ACAshCameraMode|SetThirdPersonFOV ${SAVEGET("AshFovTP")} cm))
+        (Class|ACAshCameraMode|SetThirdPersonFOV ${SAVEGET("AshFovTP")} cm)
+        (bind ap (Utilities|Casting|CastToBP_AshPlayerCharacter :Object pawn)
+          (:then
+            (Class|BPAshPlayerCharacter|AshSetFOV :self ap :Value ${SAVEGET("AshFovFP")}))
+          (:CastFailed)))
       (:CastFailed))))`);
   await writeFn(BFLS, "TextScale", `(fn TextScale ()
   ; Textgröße Klein 0,9 · Mittel 1,0 · Groß 1,15

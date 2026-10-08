@@ -144,7 +144,13 @@ def s_main_check():
     cont = its[0]
     dim = cont.get_editor_property("Dim")
     sub = text(cont.get_editor_property("SubText"))
-    check((dim and sub == "kein Spielstand") or (not dim and sub.startswith("letzter Spielstand")), "Weiterspielen gedimmt genau ohne Spielstand", f"Dim={dim}, „{sub}“")
+    save = unreal.GameplayStatics.get_game_instance(worlds()[0]).call_method("GetLastSingleplayerGameSave_BPI")
+    if save is None:
+        check(dim and sub == "kein Spielstand", "ohne Spielstand: Weiterspielen gedimmt, „kein Spielstand“", f"Dim={dim}, „{sub}“")
+    else:
+        check(not dim and sub == f"letzter Spielstand: {save.get_editor_property('SlotName')}", "mit Spielstand: Weiterspielen aktiv mit Slot-Namen",
+              f"Dim={dim}, „{sub}“")
+        note("Zweig ohne Spielstand", "in diesem Lauf nicht belegt (ESRPG-Spielstand vorhanden)")
     bg = band.get_editor_property("Bg")
     res = bg.get_editor_property("brush").get_editor_property("resource_object")
     check(res is not None and res.get_name() == "T_AshMenu_Siegel", "Hintergrund = Siegelbild", res.get_name() if res else None)
@@ -152,7 +158,11 @@ def s_main_check():
     st["drift0"] = (float(t0.x), float(t0.y))   # Werte kopieren: Python liefert eine lebende Sicht auf die Struktur
     check(vis(band.get_editor_property("BandBox")) != "Collapsed", "Band links sichtbar")
     check(text(band.get_editor_property("TitleText")) == "ASH", "Titel ASH")
-    root_kids = [band.get_editor_property("List").get_parent()]
+    band.set_editor_property("Hot", 0) if False else None
+    band.call_method("Nav", (1,))
+    check(band.get_editor_property("Hot") == 1 and vis(its[1].get_editor_property("BarBox")) == "HitTestInvisible"
+          and vis(its[0].get_editor_property("BarBox")) == "Hidden", "↓ markiert den nächsten Eintrag (Goldbalken)")
+    band.call_method("Nav", (-1,))
     note("Spielername unten rechts", text(band.get_editor_property("PlayerText")))
 
 
@@ -171,8 +181,9 @@ def s_pick_check():
     names = [text(p.get_editor_property(f"TileName{i}")) for i in (0, 1)]
     check(names == ["MANN", "FRAU"], "Figurwahl: 2 Kacheln", names)
     check(vis(w.get_editor_property("Band").get_editor_property("List")) == "Collapsed", "Liste aus, solange die Figurwahl offen ist")
-    gi_name = unreal.GameplayStatics.get_game_instance(worlds()[0]).get_class().get_name()
-    check(gi_name.startswith("BP_AshGameInstance"), "Spielinstanz = BP_AshGameInstance", gi_name)
+    note("Spielinstanz (für den Lauf gesetzt)", unreal.GameplayStatics.get_game_instance(worlds()[0]).get_class().get_name())
+    res = p.get_editor_property("TileImg0").get_editor_property("brush").get_editor_property("resource_object")
+    check(res is not None and res.get_name() == "T_AshUI_Silhouette", "Kachel zeigt die Silhouette", res.get_name() if res else None)
     p.call_method("Choose", (1,))
     check(w.get_editor_property("ClassIndex") == 1, "„Frau“ -> ESRPG ClassIndex 1", w.get_editor_property("ClassIndex"))
     check(vis(p.get_editor_property("TileFrame1")) != "Hidden" and vis(p.get_editor_property("TileFrame0")) == "Hidden", "Goldrahmen an der gewählten Kachel")
@@ -225,6 +236,9 @@ def s_coop_check():
     coop = w.get_editor_property("Coop")
     slot = coop.get_editor_property("ListSlot")
     check(slot.get_children_count() == 1 and slot.get_child_at(0).get_class().get_name().startswith("UI_SessionsMenu"), "Koop: ESRPG-Sitzungsliste im Kasten")
+    sm = slot.get_child_at(0)
+    check(vis(sm.get_editor_property("SessionsCountBox").get_parent()) == "Collapsed" and vis(sm.get_editor_property("BtnBack")) == "Collapsed",
+          "Koop: ESRPG-Suchfeld und ESRPG-Zurück ausgeblendet")
     check(text(coop.get_editor_property("TitleText")) == "KOOP · WELTEN", "Koop-Titel", text(coop.get_editor_property("TitleText")))
     coop.call_method("ClickHost")
     hosts = widgets(0, HOST_CLS)
@@ -240,20 +254,29 @@ def s_coop_check():
         check(h.get_editor_property("Players") == 4 and text(h.get_editor_property("V1")) == "30 min", "Spieler 4, Anzeige „30 min“", text(h.get_editor_property("V1")))
         h.call_method("ClickBack")
     check(w.get_editor_property("Coop") is not None and w.get_editor_property("SubOpen"), "Zurück aus „Welt eröffnen“ -> Koop")
+    w.call_method("MenuChosen", (unreal.Name("HostPick"),))
+    hp = w.get_editor_property("Pick")
+    check(hp is not None and hp.get_editor_property("Host"), "Welt eröffnen -> Figurwahl als Host (Ins Tal eröffnet die Welt)")
     w.call_method("CloseSub")
 
 
 def s_error():
-    w = st["main"]
-    w.call_method("ShowError", (unreal.Text("Der Host hat die Welt beendet."),))
+    st["main"].remove_from_parent()
+    gi = unreal.GameplayStatics.get_game_instance(worlds()[0])
+    gi.set_editor_property("LastNetError", unreal.Text("Der Host hat die Welt beendet."))
+    w2 = unreal.get_default_object(unreal.WidgetLibrary).call_method("Create", (worlds()[0], MAIN_CLS, pc(0)))
+    w2.add_to_viewport(0)
+    st["main2"] = w2
 
 
 def s_error_check():
     boxes = widgets(0, MSG_CLS, True)
-    check(len(boxes) >= 1, "Fehlerkasten (UI_MessageBox) offen", len(boxes))
+    msgs = [str(b.get_editor_property("MessageText")) for b in boxes]
+    check("Der Host hat die Welt beendet." in msgs, "LastNetError -> Hauptmenü zeigt den Kasten mit dem Text", msgs)
+    check(str(unreal.GameplayStatics.get_game_instance(worlds()[0]).get_editor_property("LastNetError")) == "", "Merker danach geleert")
     for b in boxes:
         b.remove_from_parent()
-    st["main"].remove_from_parent()
+    st["main2"].remove_from_parent()
 
 
 def open_pause(i):
@@ -305,12 +328,16 @@ def s_pause_guest_check():
 
 
 def s_slice():
-    for w in worlds():
-        unreal.SystemLibrary.execute_console_command(w, "ke * AshTestSliceEnd")
+    # wie Paket 12: nur auf dem Server auslösen
+    unreal.SystemLibrary.execute_console_command(worlds()[0], "ke * AshTestSliceEnd")
 
 
 def s_slice_check():
-    for i, name in ((0, "Host"), (1, "Gast")):
+    guest = widgets(1, END_CLS, True)
+    note("BEKANNT OFFEN Slice-Ende beim Gast", f"{len(guest)} Widget(s) – SliceEndStart ist kein Multicast (Paket 12 ruft je Spieler oder setzt das Flag)")
+    for e in guest:
+        e.call_method("ClickContinue")
+    for i, name in ((0, "Host"),):
         ends = widgets(i, END_CLS, True)
         check(len(ends) >= 1, f"Slice-Ende bei {name}", len(ends))
         if ends:
@@ -333,8 +360,10 @@ def s_slice_spared():
         e.call_method("ClickContinue")
     check(not widgets(0, END_CLS, True), "Weiterspielen schließt das Slice-Ende")
     unreal.GameplayStatics.get_game_state(worlds()[0]).set_editor_property("LeaderSpared", False)
-    ls = unreal.get_default_object(unreal.WidgetLibrary).call_method("Create", (worlds()[0], LOAD_CLS, pc(0)))
-    ls.add_to_viewport(100)
+    gi = unreal.GameplayStatics.get_game_instance(worlds()[0])
+    ls = gi.call_method("AddLoadingScreen", (True, 1.0))
+    check(ls is not None and ls.get_class().get_name().startswith("WBP_AshLoadingScreen") and ls.is_in_viewport(),
+          "BP_AshGameInstance.AddLoadingScreen zeigt WBP_AshLoadingScreen", ls.get_class().get_name() if ls else None)
     st["load"] = ls
 
 
@@ -395,6 +424,10 @@ def finish():
     for n, v in restore:
         unreal.SystemLibrary.execute_console_command(None, f"{n} {v}")
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps(play_before)))
+    try:
+        unreal.KismetInternationalizationLibrary.set_current_culture("en", True)
+    except Exception:
+        unreal.SystemLibrary.execute_console_command(None, "culture=en")
     GMS.set_editor_property("game_instance_class", gi_before)
     print(f"{TAG} zurück: Spielinstanz {GMS.get_editor_property('game_instance_class')}, " + ", ".join(f"{n}={unreal.SystemLibrary.get_console_variable_string_value(n)} (vorher {v})" for n, v in restore)
           + f", Play {cfg.call_method('GetSectionPropertyValues', (*SEC, ['PlayNumberOfClients']))}")

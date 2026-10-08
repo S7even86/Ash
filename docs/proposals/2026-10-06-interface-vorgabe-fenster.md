@@ -426,7 +426,7 @@ Quest-Task; Browser über `Launch URL`.
 
 ## 20. Offen (Stand 07.10., 12:30; Umsetzung: Plan Paket 13 `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md`)
 
-1. 3D-Vorschau der Spielfigur im Inventar (ESRPG-Charaktervorschau prüfen) oder Silhouette. → entschieden 08.10. (Paket 13): im Inventar die Silhouette (`WBP_AshFigure`, Task 4); die 3D-Vorschau gibt es nur in der Figurwahl (ESRPG `CreatePreviewCharacter` auf `L_AshMainMenu`, Task 6); 3D im Inventar P1.
+1. 3D-Vorschau der Spielfigur im Inventar (ESRPG-Charaktervorschau prüfen) oder Silhouette. → entschieden 08.10. (Paket 13): Silhouette im Inventar (`WBP_AshFigure`, Task 4) und Silhouette-Kacheln in der Figurwahl (Task 6); eine sichtbare 3D-Figur-Vorschau folgt (P1).
 2. Karten-Aufdecken: Slice oder P1. → Plan Paket 13 (07.10.): P1.
 3. Gamepad-Bedienung der Fenster (P2, aber Reiter und Listen jetzt schon steuerkreuz-tauglich planen).
 4. Taste für das Fertigkeiten-Fenster (Vorschlag K) und Reihenfolge der Nachbar-Fenster in der Kopfzeile (Inventar · Fertigkeiten · Tagebuch · Zauberbuch · Karte) festlegen, sobald die Tastenbelegung insgesamt steht. → entschieden 07.10. (Fragen-Seite): kein Ring, keine Q/E-Fensterwechsel; Tab Inventar, K Fertigkeiten, J Tagebuch, M Karte; Zauberbuch als Inventar-Reiter; Reiter mit Q/E nur bei offenem Fenster (bestätigt 07.10.).
