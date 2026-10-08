@@ -1327,7 +1327,13 @@ if (step("hud")) {
   (Layout|VerticalBoxSlot|SetPadding :self (Slot|SlotasVerticalBoxSlot :Widget (Class|WBPAshWindowFrame|GetFooter :self ${FRAME("Inventar")})) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 28.0 (select inInv 140.0 16.0)))
   (bind box (Class|UIInventory|GetItemSlotsBox :self ${INV}))
   (switch Utilities|FlowControl|Switch|SwitchonE_AshWindow Window
-    ${["None", "Fertigkeiten", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"].map(w => `(:${W(w)}
+    ; kein Fenster: Inventar in den (eingeklappten) Inventar-Rahmen – ESRPG blendet es beim nächsten Öffnen sofort per Bindung ein,
+    ; es darf dann nicht an der ESRPG-Stelle aufblitzen, bis der 0,1-s-Wächter umhängt
+    (:${W("None")}
+      (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})
+      (CallFunction|SetSlotColumns :Box box :Columns 5)
+      (CallFunction|FitInventory))
+    ${["Fertigkeiten", "Handel", "Bauen", "Beute", "Dialog", "Einstellungen"].map(w => `(:${W(w)}
       (CallFunction|InvHome))`).join("\n    ")}
     (:${W("Inventar")}
       (CallFunction|Fill :Holder ${HV("InvHolder")} :Content ${INV})

@@ -749,13 +749,19 @@ def s_en_check(window, label):
         over = []
         texts = [t for t in under(0, root, unreal.TextBlock) if t.is_visible() and str(t.get_text()).strip()]
         for t in texts:
-            if t.get_editor_property("auto_wrap_text"):
-                continue
             pos, size = bfl.call_method("ScreenRect", (t, worlds()[0]))
-            want = t.get_desired_size().x
-            have = size.x / max(scale, 0.01)
             if size.x <= 0.0:   # nicht angeordnet (außerhalb des Bildlaufs) – keine Aussage
                 continue
+            if t.get_editor_property("auto_wrap_text"):
+                # umbrechende Texte (Fix-Runde 3): Höhe gegen den Platz, kurze Texte höchstens 2 Zeilen (Zeilenhöhe ≈ 1,75 × Schriftgröße in pt)
+                wy, hy = t.get_desired_size().y, size.y / max(scale, 0.01)
+                lines = wy / max(t.get_editor_property("font").size * 1.75, 1.0)   # Schriftgröße in pt -> px (× 4/3) × Zeilenabstand 1,3
+                # Zeilengrenze nur für kurze Texte (Namen, Beschriftungen ≤ 25 Zeichen); Sätze und Absätze nur über die Höhe
+                if wy > hy + 1.5 or (len(str(t.get_text())) <= 25 and lines > 2.5):
+                    over.append((str(t.get_text())[:30], f"Höhe {round(wy)}/{round(hy)}", f"{lines:.1f} Zeilen"))
+                continue
+            want = t.get_desired_size().x
+            have = size.x / max(scale, 0.01)
             if want > have + 1.5:
                 over.append((str(t.get_text())[:30], round(want), round(have)))
         note(f"en {label}", {"getauscht": st.get("swapped"), "Textblöcke": len(texts), "zu breit": over[:6]})
@@ -860,7 +866,7 @@ STEPS = EN_STEPS if MODE == "en" else MAIN
 
 def scan_log():
     bad = re.compile(r"Blueprint Runtime Error|Accessed None|Script Msg|AshHUD|BFL_AshUI|WBP_Ash|does not support focus|LogUMG: (Warning|Error)|"
-                     r"LogSlate: (Warning|Error)|Infinite loop|LogScript: (Warning|Error)|LogPython: (Warning|Error): .*check_windows")
+                     r"LogSlate: (Warning|Error)|Infinite loop|LogScript: (Warning|Error)|LogPython: (Warning|Error): .*check_windows\.py")
     lines = open(LOG, encoding="utf-8", errors="replace").readlines()[log_start:]
     hits = [l.strip()[30:300] for l in lines if ("Warning" in l or "Error" in l) and bad.search(l)]
     # Kompilierfehler fremder Blueprints (parallele Tasks am selben Editor, z. B. Task 6 WBP_AshPauseMenu) nennen, nicht werten

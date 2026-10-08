@@ -230,7 +230,7 @@ Quelle: DSL der KI-Blueprints, Baumstruktur der Behavior Trees und Klassen-Stand
   rufen (Demo `BP_Quest_Training`).
 - **Karte:** `UI_Map` zeigt die Marken als Liste (`MarksScrollBox`), auf dem Bild sind es Sprites der `BP_Mark`-Actors im Render-Target
   `RT_Map` (`M_RenderMap` liest es direkt, ohne Parameter). `BP_MapRenderActor` folgt der Figur, Aufnahme senkrecht (Nick −90°, Gier 0:
-  oben = +X, rechts = +Y), Breite = `CurrentRenderWidth` = OrthoWidth (Standard 4200). Ohne `BP_MapSelectionVolume` (z. B. L_AshTests)
+  oben = +X, rechts = +Y), Breite = `CurrentRenderWidth` = OrthoWidth (Karte offen `MapRenderWidth` 8000, sonst Minikarte 4200; Mausrad-Achse `MapNavigationZoom` am Controller → `ChangeMapRenderWidth_Client`). Ohne `BP_MapSelectionVolume` (z. B. L_AshTests)
   bleibt `MapEnabled` false und `OpenMap_Client` tut nichts.
 - **Brennstoff:** `BP_FuelGeneratorComponent.BurnCycleTimerHandle` ist privat; von außen nur an/aus (`IsTurnedOn_BPI`).
 - **DSL (Unreal MCP):** `MakeArray` hat nur einen Eingang (Felder über Variablen füllen); `switch int` braucht lückenlose Fälle ab 0,
