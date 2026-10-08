@@ -815,11 +815,14 @@ def s_confirm_check(open_):
         w = wid(0)
         v = vis(w.get_editor_property("ConfirmBox"))
         text = str(w.get_editor_property("ConfirmText").get_text())
+        if open_:   # Ziel ist der markierte Platz – der überfahrene hat Vorrang (wie bei R), darum den Platz der Rückfrage nehmen
+            st["destroy"] = w.get_editor_property("ConfirmSlot").get_editor_property("SlotNumber")
+            st["destroy_row"] = box_slots()[st["destroy"]][0]
         note("Zerstören-Rückfrage" + (" nach Esc" if not open_ else ""), {"Sichtbarkeit": v, "Text": text, "Fenster": state(0)["open"],
                                                                           "Platz": box_slots()[st["destroy"]]})
         if open_ and (v == "COLLAPSED" or "zerstören" not in text.lower()):
             err(f"Entf zeigt keine Rückfrage ({v}, {text!r})")
-        if not open_ and (v != "COLLAPSED" or state(0)["open"] != INVENTAR or box_slots()[st["destroy"]][0] != "Ash_Build_Foundation"):
+        if not open_ and (v != "COLLAPSED" or state(0)["open"] != INVENTAR or box_slots()[st["destroy"]][0] != st["destroy_row"]):
             err(f"Esc in der Rückfrage: {v}, Fenster {state(0)['open']}, Platz {box_slots()[st['destroy']]}")
     return f
 

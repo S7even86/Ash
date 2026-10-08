@@ -1593,6 +1593,7 @@ if (step("hud")) {
     (Layout|CanvasSlot|SetZOrder :self s :InZOrder ${HV("InvZ")})
     (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self inv) :Columns 6)
     ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetCoinsText :self inv))`, "SelfHitTestInvisible")}
+    ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetWeightText :self inv))`, "SelfHitTestInvisible")}
     (CallFunction|UnfitInventory)))`);
   await ensureFn(WBP, "UnfitInventory");
   await writeFn(WBP, "UnfitInventory", `(fn UnfitInventory ()
@@ -1609,7 +1610,9 @@ if (step("hud")) {
     (:then
       (Layout|SizeBox|SetWidthOverride :self sb :InWidthOverride 576.0)
       (Layout|SizeBox|ClearHeightOverride :self sb)
-      ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetCoinsText :self ${INV}))`, "Collapsed")})
+      ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetCoinsText :self ${INV}))`, "Collapsed")}
+      ; Fassung 2: Gewicht steht in der Ash-Zeile unter den Knöpfen, die ESRPG-Gewichtszeile im Raster-Kasten aus
+      ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetWeightText :self ${INV}))`, "Collapsed")})
     (:CastFailed)))`);
   await ensureFn(WBP, "LayoutCrafting");
   await writeFn(WBP, "LayoutCrafting", `(fn LayoutCrafting ()
@@ -2420,7 +2423,9 @@ if (step("ring")) {
       (bind spells (Variables|Default|GetSpellList))
       (if ${VALID("spells")}
         (CallFunction|Fill :Holder (Class|WBPAshWindowFrame|GetMid :self ${HV("FrameSpells")}) :Content spells)
-        (Class|WBPAshSpellList|Refresh :self spells)))))`);
+        (Class|WBPAshSpellList|Refresh :self spells)
+        ; eigene Fußzeile der Liste aus (der Rahmen zeigt Q/E · Esc)
+        ${VIS("(Class|WBPAshSpellList|GetFooter :self spells)", "Collapsed")}))))`);
   await writeFn(WBP, "WatchWindows", `(fn WatchWindows ()
   ; alle 0,1 s (AshBuild): Wechsel des offenen Fensters an SetWindow melden. Task 5 liefert für jedes Ash-Fenster (AshWindowOpen)
   ; „Fertigkeiten“; welche Ring-Seite es ist, sagt AshPage (Nacharbeit 08.10.). Geht ein ESRPG-Fenster auf, während eine Ash-Seite
