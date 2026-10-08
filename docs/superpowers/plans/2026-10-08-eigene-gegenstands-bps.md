@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-08-eigene-gegenstands-bps-design.md`
 
+**Ausführung:** selbst bauen (superpowers:executing-plans, ein Bauer, am Ende ein frischer Prüfer für den ganzen Zweig) – S7even 08.10.; Start erst auf Zuruf. Schätzung 5–7 h in zwei Sitzungen (+1–2 h, falls der Vorab-Test „überschreiben“ ergibt); vorher Unreal-MCP verbinden und mit Chat „Asset-Wechsel“ absprechen.
+
 ## Global Constraints
 
 - Editor offen, **kein Play** bei Einricht-Skripten und beim Kompilieren (`LevelEditorSubsystem.is_in_play_in_editor()` vorher prüfen).
