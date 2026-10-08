@@ -928,7 +928,13 @@ if (step("widgets")) {
     (:then
       (bind ri (Utilities|Array|FindItem (Class|ACAshProfessions|GetRecipeNames :self prof) rid))
       (bind pname (select (>= ri 0) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetRecipeProfession :self prof) (Math|Integer|Max(Integer) ri 0)) (Utilities|Array|Get(acopy) (Class|ACAshProfessions|GetProfessionNames :self prof) 0)))
-      (bind pi (Math|Integer|Max(Integer) (Utilities|Array|FindItem (Class|ACAshProfessions|GetProfessionNames :self prof) pname) 0))
+      ; Rezepte ohne bekannten Beruf (kein Eintrag in RecipeNames oder Beruf nicht in ProfessionNames): Berufsleiste weg, nie ein
+      ; fehlender Text-Schlüssel
+      (bind piRaw (Utilities|Array|FindItem (Class|ACAshProfessions|GetProfessionNames :self prof) pname))
+      (bind pi (Math|Integer|Max(Integer) piRaw 0))
+      (bind known (and (>= ri 0) (>= piRaw 0)))
+      ${VIS(E("ProfLine"), `(select known "HitTestInvisible" "Collapsed")`)}
+      ${VIS(`(Widget|GetParent :self (Widget|GetParent :self ${E("ProfFill")}))`, `(select known "HitTestInvisible" "Collapsed")`)}
       (bind (lv fr xp nx) (Class|ACAshProfessions|GetProgress :self prof :Index pi))
       (Widget|SetText(Text) :self ${E("ProfLine")} :InText ${TXT(FMT("prof_line", STR(STK(CAT('"prof_"', "(Utilities|String|ToString(Name) pname)"))), ISTR("lv"), INT("(* fr 100.0)")))})
       ${SCALAR(HV("ProfMID"), "Fill", "fr")})
@@ -1315,6 +1321,9 @@ if (step("hud")) {
   (bind inInv ${IS("Window", WLIT("Inventar"))})
   (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget ${UIHUD("HotBar")}) :InPosition ${V2("0.0", "(select inInv -82.0 -42.0)")})
   (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget ${HV("WBPAshHotbarLabels")}) :InPosition ${V2("0.0", "(select inInv -60.0 -20.0)")})
+  ; im Inventar über dem Rahmen (ZOrder 2 > Rahmen 1), sonst wie ESRPG (0: die unsichtbare Leiste darf keine Klicks im Rahmen fangen)
+  (Layout|CanvasSlot|SetZOrder :self (Slot|SlotasCanvasSlot :Widget ${UIHUD("HotBar")}) :InZOrder (select inInv 2 0))
+  (Layout|CanvasSlot|SetZOrder :self (Slot|SlotasCanvasSlot :Widget ${HV("WBPAshHotbarLabels")}) :InZOrder (select inInv 2 0))
   (Layout|VerticalBoxSlot|SetPadding :self (Slot|SlotasVerticalBoxSlot :Widget (Class|WBPAshWindowFrame|GetFooter :self ${FRAME("Inventar")})) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 28.0 (select inInv 140.0 16.0)))
   (bind box (Class|UIInventory|GetItemSlotsBox :self ${INV}))
   (switch Utilities|FlowControl|Switch|SwitchonE_AshWindow Window

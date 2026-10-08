@@ -512,6 +512,43 @@ def s_craft_check():
         st["pin_name"] = str(target.get_editor_property("BlueprintNameText").get_text())
 
 
+def s_no_missing():
+    """jedes Rezept der Liste einmal in die Werte-Spalte (WBP_AshItemValues.ShowRecipe), dann kein Textblock des Herstellen-Rahmens mit
+    „MISSING STRING“ (Fix-Runde 2)"""
+    w = wid(0)
+    iv = w.get_editor_property("ItemValues")
+    box = w.get_editor_property("CraftingList").get_editor_property("BlueprintsBox")
+    entries = [box.get_child_at(k) for k in range(box.get_children_count()) if box.get_child_at(k).get_class() != HEADER_CLS]
+    bad = []
+    for e in entries:
+        iv.call_method("ShowRecipe", (e.get_editor_property("Blueprint"),))
+        line = iv.get_editor_property("ProfLine")
+        if "MISSING" in str(line.get_text()) and line.is_visible():
+            bad.append(str(e.get_editor_property("BlueprintNameText").get_text()))
+    texts = [t for t in under(0, frame(0, "FrameCraft"), unreal.TextBlock) if "MISSING" in str(t.get_text()) and t.is_visible()]
+    note("Fehlende Texte (MISSING STRING)", {"Rezepte geprüft": len(entries), "Berufszeile": bad[:5], "Textblöcke": len(texts)})
+    if bad or texts:
+        err(f"„MISSING STRING“ sichtbar: {bad[:5]} / {len(texts)} Textblöcke")
+
+
+def s_zoom():
+    """Karten-Zoom: ESRPG-Achse MapNavigationZoom (Mausrad) liegt am Controller und ruft ChangeMapRenderWidth_Client – hier die Funktion
+    direkt; die Aufnahme-Breite muss sich ändern und der Maßstab folgen"""
+    cls = unreal.load_class(None, "/Game/EasySurvivalRPG/Blueprints/Misc/MapRenderSystem/BP_MapRenderActor.BP_MapRenderActor_C")
+    cap = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls)[0].get_components_by_class(unreal.SceneCaptureComponent2D)[0]
+    st["zoom"] = cap.get_editor_property("ortho_width")
+    pc(0).get_editor_property("ManagerComponent").call_method("ChangeMapRenderWidth_Client", (1500.0,))
+    st["zoom_cap"] = cap
+
+
+def s_zoom_check():
+    after = st["zoom_cap"].get_editor_property("ortho_width")
+    scale = str(wid(0).get_editor_property("MapView").get_editor_property("ScaleText").get_text())
+    note("Karten-Zoom (Breite vorher, nachher, Maßstab)", (st["zoom"], after, scale))
+    if after == st["zoom"]:
+        err(f"Karten-Zoom ändert die Aufnahme nicht ({st['zoom']})")
+
+
 def pinned():
     p = wid(0).get_editor_property("WBP_AshPinnedRecipe")
     return str(p.get_editor_property("PinnedRow")), str(p.get_editor_property("RecipeText").get_text()), vis(p.get_editor_property("RecipeText"))
@@ -757,7 +794,9 @@ MAIN = [
     (21.6, s_track_check),
     (21.7, press("M", need_focus=True)),
     (23.0, s_map),
+    (23.4, s_zoom),
     (23.6, s_map_legend),
+    (23.7, s_zoom_check),
     (23.8, press("Escape", need_focus=True)),
     (24.8, expect("nach Esc (Karte)", open=NONE, frames=[], blur="COLLAPSED")),
     (24.9, s_sweep_mark),
@@ -771,6 +810,7 @@ MAIN = [
     (30.4, open_window("Inventar")),
     (31.6, s_craft_open),
     (32.6, s_craft_check),
+    (32.7, s_no_missing),
     (32.8, press("F", need_focus=True)),
     (33.8, s_pin_check),
     (33.9, press("F", need_focus=True)),
