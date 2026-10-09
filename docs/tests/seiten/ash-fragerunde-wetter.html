@@ -1,0 +1,229 @@
+<title>Ash Fragerunde Wetter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+/* Fragerunde Wetter (10.10.): je Frage Auswahl-Knöpfe (⭐ = Vorschlag) + Notiz; Antworten in der Artifact-Datenbank, Sammlung "antworten". */
+:root{
+  --bg:#f2eee5; --bg2:#fff; --fg:#1f1d19; --mute:#6b665c; --line:rgba(0,0,0,.13);
+  --acc:#a35f1c; --acc-ink:#fff7ea; --ok:#4f8a3d; --soft:rgba(163,95,28,.08);
+  --f-ui:'Source Sans 3','Segoe UI',system-ui,sans-serif; --f-head:'Cormorant Garamond',Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#141518;--bg2:#1d1e23;--fg:#ebe6da;--mute:#a19c90;--line:rgba(255,255,255,.13);--acc:#d08a44;--acc-ink:#1a1206;--ok:#7fb36a;--soft:rgba(208,138,68,.1);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#141518;--bg2:#1d1e23;--fg:#ebe6da;--mute:#a19c90;--line:rgba(255,255,255,.13);--acc:#d08a44;--acc-ink:#1a1206;--ok:#7fb36a;--soft:rgba(208,138,68,.1);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:16px;line-height:1.5;margin:0}
+main{max-width:860px;margin:0 auto;padding-block:28px 72px;padding-inline:16px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-head);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.5vw,44px)} h2{font-size:clamp(23px,3vw,30px)}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+header{display:flex;flex-direction:column;gap:10px}
+.mute{color:var(--mute);font-size:15px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;font-size:14px}
+.bar b{font-variant-numeric:tabular-nums}
+.sync{color:var(--mute)}
+section{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}
+details.basis{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:15px}
+details.basis summary{cursor:pointer;font-weight:600}
+details.basis ul{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
+.q{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.q.done{border-left:3px solid var(--ok)}
+.qt{display:flex;gap:10px;align-items:baseline}
+.qn{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--acc);min-width:2.6em;font-variant-numeric:tabular-nums}
+.qt h3{margin:0;font-size:17px;font-weight:600;line-height:1.35}
+.why{color:var(--mute);font-size:14.5px;margin-left:calc(2.6em + 10px)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-left:calc(2.6em + 10px)}
+.opts button{font:15px var(--f-ui);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 12px;cursor:pointer;min-height:40px;text-align:left}
+.opts button:hover{border-color:var(--acc)}
+.opts button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.opts button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.opts .star{color:var(--acc);font-weight:600}
+.opts button[aria-pressed="true"] .star{color:inherit}
+.multi{font-size:12px;color:var(--mute);margin-left:calc(2.6em + 10px)}
+textarea{font:15px var(--f-ui);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:40px;width:calc(100% - 2.6em - 10px);margin-left:calc(2.6em + 10px);resize:vertical}
+@media (max-width:560px){.why,.opts,.multi{margin-left:0}textarea{margin-left:0;width:100%}}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Ash · Fragerunde · 10.10.2026</div>
+  <h1>Wetter</h1>
+  <p>Das richtige Wetter kommt <strong>nach dem Slice</strong>. Diese Runde legt das Ziel schon jetzt fest (Teil 2 und 3) und
+  entscheidet, was <strong>bis dahin</strong> passiert: Das Wetter soll einigermaßen besser aussehen und weniger Leistung fressen (Teil 1).</p>
+  <p class="mute">Klick die passende Antwort an, ⭐ ist mein Vorschlag. Bei manchen Fragen gehen mehrere Antworten. Die Notiz ist freiwillig.
+  Alles wird sofort gespeichert, du kannst jederzeit aufhören und später weitermachen.</p>
+</header>
+
+<div class="bar"><span><b id="cnt">0</b> von <b id="tot">0</b> beantwortet</span><span class="sync" id="sync">Verbinde …</span></div>
+
+<section id="s1">
+  <div class="sec-head">
+    <div class="eyebrow">Teil 1</div>
+    <h2>Jetzt bis zum Slice-Ende</h2>
+    <p class="mute">Stand heute: Bei Starkregen sank die Bildrate am 07.10. auf 27 Bilder pro Sekunde (2 Spieler, Testkarte), trotzdem war
+    der Regen in der Welt kaum zu sehen, fast nur als Tropfen auf dem Bildschirm. Die Einstellung „Wetter-Effekte niedrig/hoch“ gibt es schon im
+    Menü, sie wirkt aber noch nicht.</p>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-head">
+    <div class="eyebrow">Teil 2</div>
+    <h2>Zielbild nach dem Slice</h2>
+    <p class="mute">Am 03.10. hast du schon 30 Fragen beantwortet. Die Antworten gelten weiter, außer du änderst sie hier.</p>
+  </div>
+  <details class="basis">
+    <summary>Was am 03.10. entschieden wurde</summary>
+    <ul>
+      <li>Wetterarten: klar, bewölkt, Nebel, Regen (Stärke von Niesel bis Starkregen), Sturm; Gewitter später, nur Optik und Ton.</li>
+      <li>Häufigkeit je Jahreszeit, sinnvolle Abfolgen (Regen nach Bewölkung, Sturm nur aus Regen), Tageszeit beeinflusst das Wetter.</li>
+      <li>Ein Wetter hält 10–60 Minuten; ein Spieltag dauert 60 Minuten; beim Aufwachen wird das Wetter neu bestimmt.</li>
+      <li>Wind wechselt Richtung und Stärke und ist sichtbar (Gras, Bäume, Rauch, Fahnen, Regen). Sturm: nur Optik, Feuer gehen schneller aus.</li>
+      <li>Nasse Kleidung macht kälter, Regenfass füllt sich, Sicht und Geräusche helfen beim Schleichen (später).</li>
+      <li>Pfützen wie heute (glänzender Boden), Schnee als weiße Schicht, Höhe und Spuren später.</li>
+      <li>Ausführliche Geräusche (Regen unter Dach anders, Donner verzögert), Vorhersage nur indirekt.</li>
+      <li>Einstellungen: „Wetter-Effekte niedrig/hoch“, „Bildschirmtropfen an/aus“; Host-Optionen beim Erstellen der Welt.</li>
+      <li>Überall dasselbe Wetter; Gebiete erst mit den Temperatur-Zonen.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="s3">
+  <div class="sec-head">
+    <div class="eyebrow">Teil 3</div>
+    <h2>Himmel</h2>
+    <p class="mute">Der Himmel kommt zusammen mit dem Wetter-Umbau. Hintergrund: Die Nacht wirkt heute wie Tag, weil das Himmelspaket mit ganz anderen
+    Lichtstärken rechnet als Fackeln und Materialien und die automatische Belichtung die Nacht wieder aufhellt; der Mond ist technisch eine
+    zweite Sonne. Mehr dazu in <code>docs/analysis/2026-10-09-himmel-kapitel-vorbereitung.md</code>.</p>
+  </div>
+</section>
+</main>
+
+<script>
+// [Nummer, Teil, Frage, Erklärung, Antworten (⭐ am Anfang = Vorschlag), mehrere erlaubt]
+const Q = [
+  ["J1", 1, "Wie viel Arbeit soll das Wetter vor dem Slice-Ende noch bekommen?", "Danach wird es ohnehin neu gemacht.",
+    ["⭐ klein: messen, Regen sichtbar und sparsam machen, Einstellung „Wetter-Effekte“ wirksam machen (etwa 1–2 Tage)", "nur messen und die billigsten Hebel (etwa ½ Tag)", "gar nichts bis nach dem Slice"]],
+  ["J2", 1, "Wie viel Bildrate darf schlechtes Wetter höchstens kosten (gegenüber klarem Himmel)?", "Gemessen wird mit 1 Spieler im Testgelände, Einstellung „hoch“.",
+    ["⭐ höchstens 10 %", "höchstens 20 %", "egal, Hauptsache es sieht gut aus"]],
+  ["J3", 1, "Wie soll der Regen bis dahin aussehen?", "Heute: viele feine Striche weit verteilt – teuer und trotzdem kaum zu sehen.",
+    ["⭐ Regen nur nah um die Kamera, dafür weniger und gut sichtbare Tropfen; die Ferne wirkt grau-diesig (Nebel statt Tropfen)", "wie heute, nur dichter und heller", "keine Tropfen in der Luft; Regen nur über dunklen Himmel, nassen Boden und Geräusch"]],
+  ["J4", 1, "Tropfen auf dem Bildschirm bis dahin?", "", ["⭐ behalten, aber schwächer", "so lassen", "aus bis nach dem Slice"]],
+  ["J5", 1, "Volumen-Nebel (Licht fällt sichtbar durch den Nebel) – wann?", "Volumen-Nebel sieht schön aus, kostet aber spürbar.",
+    ["⭐ nur bei „Wetter-Effekte: hoch“, sonst einfacher Höhennebel", "immer", "nie"]],
+  ["J6", 1, "Wolken bis dahin", "Die Wolken sind echte 3D-Wolken und werden bei schlechtem Wetter dichter.",
+    ["⭐ Wolken-Qualität hängt an „Wetter-Effekte“ (niedrig = gröber, schneller)", "immer volle Qualität"]],
+  ["J7", 1, "Standard für „Wetter-Effekte“ bis nach dem Slice", "", ["⭐ niedrig", "hoch"]],
+  ["J8", 1, "Welche Wetter kommen im Slice von selbst vor?", "Die anderen bleiben per Testbefehl erreichbar.",
+    ["⭐ klar, bewölkt, Nebel, Regen", "alle, auch Sturm", "nur klar und bewölkt"]],
+  ["J9", 1, "Was ist dir an der Zwischenlösung am wichtigsten?", "",
+    ["⭐ Bildrate", "Regen gut zu sehen", "Stimmung (Licht, Nebel, Himmel)", "Geräusche"], true],
+
+  ["Z1", 2, "Die Entscheidungen vom 03.10. (Liste oben)", "", ["⭐ gelten so weiter", "will ich teilweise ändern (bitte Notiz)", "lieber ganz neu besprechen"]],
+  ["Z2", 2, "Womit soll das neue Wetter gebaut werden?", "Heute: eigener Wettermanager, Himmel aus einem Fab-Paket, eigener Regen.",
+    ["⭐ alles eigen aus Engine-Bausteinen (Regen, Wolken, Nebel, Himmel) mit unserem Wettermanager – volle Kontrolle", "fertiges Wetter-Paket aus Fab, an Ash angepasst (müsste gekauft oder geprüft werden)", "Mischung: eigener Manager, Himmel und Wolken aus einem Paket"]],
+  ["Z3", 2, "Leistungsziel für das fertige Wetter", "Zum Vergleich: ein ganzes Bild darf bei 60 Bildern/s 16,7 ms dauern.",
+    ["⭐ Wetter kostet höchstens 2 ms bei „hoch“ und 1 ms bei „niedrig“", "lockerer, wenn es deutlich besser aussieht", "so sparsam wie möglich"]],
+  ["Z4", 2, "Welches Spiel trifft deinen Regen und Sturm am besten?", "",
+    ["⭐ Red Dead Redemption 2", "Witcher 3", "Valheim", "Ghost of Tsushima", "anderes (Notiz)"]],
+  ["Z5", 2, "Was gehört zum Regen-Bild unbedingt dazu?", "",
+    ["⭐ Spritzer und Ringe auf dem Boden", "⭐ nasse, glänzende Oberflächen", "⭐ Tropfen von Dächern und Bäumen", "Regenschleier in der Ferne", "echte Pfützen in Mulden", "nasse Figur (glänzende Haut, Haare, Kleidung)"], true],
+  ["Z6", 2, "Gewitter", "Am 03.10.: später, nur Optik und Ton.", ["⭐ gleich beim Umbau mit (Blitze in den Wolken, Donner verzögert)", "später"]],
+  ["Z7", 2, "Schnee", "Am 03.10.: weiße Schicht, Höhe und Spuren später.", ["⭐ wie entschieden", "Schnee mit Höhe und Fußspuren schon beim Umbau"]],
+  ["Z8", 2, "Wind", "Die Brushify-Pflanzen haben eine eigene Windstärke, die heute nicht mit unserem Wetter verbunden ist.",
+    ["⭐ ein Wind für alles: Gras, Bäume, Regen, Rauch, Fahnen, Geräusch", "nur Regen und Geräusch, Pflanzen bleiben wie sie sind"]],
+  ["Z9", 2, "Wetter je Gebiet", "Am 03.10.: überall gleich, Gebiete später mit den Temperatur-Zonen.",
+    ["⭐ mit dem Neubau des Tals (Gebirge kälter, Schnee eher oben)", "bleibt überall gleich"]],
+  ["Z10", 2, "Reihenfolge beim Umbau nach dem Slice", "",
+    ["⭐ 1. Himmel und Licht, 2. Wolken und Nebel, 3. Regen und Schnee, 4. Wind und Sturm, 5. Gewitter", "Regen zuerst", "andere Reihenfolge (Notiz)"]],
+
+  ["H1", 3, "Welches Spiel trifft deinen Himmel am besten?", "", ["⭐ Witcher 3", "Red Dead Redemption 2", "Valheim", "Skyrim", "anderes (Notiz)"]],
+  ["H2", 3, "Wie dunkel ist die Nacht?", "",
+    ["⭐ dunkel; bei Mondlicht Umrisse, ohne Mond fast schwarz (Fackel nötig)", "immer etwas zu sehen", "stockdunkel"]],
+  ["H3", 3, "Mond", "", ["⭐ Mondphasen (Vollmond hell, Neumond dunkel)", "immer Vollmond", "kein sichtbarer Mond"]],
+  ["H4", 3, "Sterne", "", ["⭐ Sterne und Milchstraße, nur ohne Wolken", "nur Sterne", "kaum Sterne"]],
+  ["H5", 3, "Dämmerung", "Heute dauert eine Spielstunde 2,5 echte Minuten, die Dämmerung ist kurz.",
+    ["⭐ länger: Sonnenuntergang und blaue Stunde zusammen etwa 6–8 echte Minuten", "wie heute", "noch länger"]],
+  ["H6", 3, "Jahreszeiten am Himmel", "", ["⭐ Winter: tiefe Sonne, kürzere Tage, kälteres Licht", "überall gleich"]],
+  ["H7", 3, "Wolken bei schönem Wetter", "", ["⭐ ziehen sichtbar, verschiedene Arten je Wetter", "ruhig, kaum Bewegung", "nur bei schlechtem Wetter Wolken"]],
+  ["H8", 3, "Etwas Eigenes für Ash am Himmel?", "Nur Ideen – mehrere möglich.",
+    ["feine Asche in der Luft an bestimmten Orten", "ein Himmelszeichen, das zum Siegel passt", "Polarlicht im Norden", "nichts Besonderes"], true],
+  ["H9", 3, "Wie viel Leistung darf der Himmel kosten?", "", ["⭐ höchstens so viel wie heute", "mehr, wenn es deutlich besser aussieht"]],
+  ["H10", 3, "Wie wird gewählt?", "Vorschlag aus der Vorbereitung.",
+    ["⭐ Vergleichskarte: zwei Wege nebeneinander, je vier Bilder (Mittag, Sonnenuntergang, blaue Stunde, Mitternacht), du wählst nach Bildern", "Claude entscheidet nach den Antworten hier"]],
+];
+
+const state = {};               // id -> {wahl: [...], notiz}
+let db = null, col = null;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const label = o => o.startsWith("⭐") ? `<span class="star">⭐</span>${esc(o.slice(1))}` : esc(o);
+const clean = o => o.replace(/^⭐\s*/, "");
+
+function card([id, , title, why, opts, multi]) {
+  const el = document.createElement("div");
+  el.className = "q"; el.id = "q-" + id;
+  el.innerHTML = `<div class="qt"><span class="qn">${id}</span><h3>${esc(title)}</h3></div>
+    ${why ? `<p class="why">${esc(why)}</p>` : ""}
+    ${multi ? `<p class="multi">mehrere möglich</p>` : ""}
+    <div class="opts" role="group" aria-label="${esc(title)}">${opts.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="false">${label(o)}</button>`).join("")}</div>
+    <textarea rows="1" placeholder="Notiz (freiwillig)" aria-label="Notiz zu ${id}"></textarea>`;
+  el.querySelector(".opts").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const o = clean(opts[+b.dataset.i]);
+    const cur = state[id]?.wahl ?? [];
+    const wahl = multi ? (cur.includes(o) ? cur.filter(x => x !== o) : [...cur, o]) : (cur[0] === o ? [] : [o]);
+    save(id, { wahl, notiz: state[id]?.notiz ?? "" });
+  });
+  let t;
+  el.querySelector("textarea").addEventListener("input", e => {
+    clearTimeout(t);
+    t = setTimeout(() => save(id, { wahl: state[id]?.wahl ?? [], notiz: e.target.value }), 700);
+  });
+  return el;
+}
+Q.forEach(q => $("s" + q[1]).appendChild(card(q)));
+$("tot").textContent = Q.length;
+
+function paint() {
+  let n = 0;
+  for (const [id, , , , opts] of Q) {
+    const s = state[id], el = $("q-" + id);
+    const wahl = s?.wahl ?? [];
+    if (wahl.length) n++;
+    el.classList.toggle("done", wahl.length > 0);
+    el.querySelectorAll(".opts button").forEach(b => b.setAttribute("aria-pressed", wahl.includes(clean(opts[+b.dataset.i])) ? "true" : "false"));
+    const ta = el.querySelector("textarea");
+    if (document.activeElement !== ta) ta.value = s?.notiz ?? "";
+  }
+  $("cnt").textContent = n;
+}
+
+async function save(id, data) {
+  state[id] = data; paint();
+  try { localStorage.setItem("ash-wetter", JSON.stringify(state)); } catch {}
+  if (!col) { $("sync").textContent = "Nur in diesem Browser gespeichert"; return; }
+  try {
+    await col.doc(id).set({ ...data, frage: Q.find(q => q[0] === id)[2], zeit: new Date().toISOString() });
+    $("sync").textContent = "Gespeichert";
+  } catch (e) {
+    $("sync").textContent = "Speichern fehlgeschlagen – bitte neu laden";
+  }
+}
+
+try { Object.assign(state, JSON.parse(localStorage.getItem("ash-wetter") || "{}")); } catch {}
+paint();
+
+(async () => {
+  db = await window.claude?.use?.("db");
+  if (!db) { $("sync").textContent = "Nur in diesem Browser gespeichert"; return; }
+  col = db.collection("antworten");
+  col.onSnapshot(snap => {
+    for (const d of snap.docs) { const v = d.data(); if (v) state[d.id] = { wahl: v.wahl ?? [], notiz: v.notiz ?? "" }; }
+    paint();
+    $("sync").textContent = "Verbunden";
+  }, () => { $("sync").textContent = "Verbindung unterbrochen – bitte neu laden"; });
+})();
+</script>
