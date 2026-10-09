@@ -1054,7 +1054,10 @@ if (step("menus")) {
       (if (Interfaces|BPIGameInstance|Game|IsSingleplayerBPI(Message) :self ${GI})
         (Class|UILoadGameMenu|UpdateGameSaves :self (Variables|UI_PauseMenu|GetLoadGameMenu) :GameSaveNames (Interfaces|BPIGameInstance|SaveandLoad|GetSingleplayerGameSavesBPI(Message) :self ${GI}))
         (else
-          (Class|UILoadGameMenu|UpdateGameSaves :self (Variables|UI_PauseMenu|GetLoadGameMenu) :GameSaveNames (Interfaces|BPIGameInstance|SaveandLoad|GetMultiplayerGameSavesBPI(Message) :self ${GI})))))
+          (Class|UILoadGameMenu|UpdateGameSaves :self (Variables|UI_PauseMenu|GetLoadGameMenu) :GameSaveNames (Interfaces|BPIGameInstance|SaveandLoad|GetMultiplayerGameSavesBPI(Message) :self ${GI}))))
+      (Class|BFLAshUI|RestyleUserWidget :UserWidget (Variables|UI_PauseMenu|GetLoadGameMenu) :KnownChild (Class|UILoadGameMenu|GetGameSaves :self (Variables|UI_PauseMenu|GetLoadGameMenu)) :Seen ${HV("Seen")} :Scope "${SCOPE_WIN}")
+      (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UILoadGameMenu|GetBtnLoad :self (Variables|UI_PauseMenu|GetLoadGameMenu))) :InText ${UP(ST("me_load"))})
+      (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UILoadGameMenu|GetBtnBack :self (Variables|UI_PauseMenu|GetLoadGameMenu))) :InText ${UP(ST("me_back"))}))
     (:MainMenu
       (CallFunction|AshAskMain))
     (:Quit
