@@ -1,0 +1,1022 @@
+[
+ {
+  "gruppe": "Woche 6",
+  "id": "u2",
+  "text": "Sonnenuntergang",
+  "erwartet": "ke * SetTimeOfDay 17.5 – nach ca. 50 Sekunden (18 Uhr) geht die Sonne unter, danach Mondlicht. In beiden Fenstern gleich.",
+  "status": "offen",
+  "notiz": "Claude 02.10. nachmittags: neuer Himmel (DVS) – echte Nacht mit Sternen und Mond, weiche Dämmerung. Bitte neu testen (Play neu starten).\nDeine Notiz: Mond sieht noch immer aus wie sonne und der himmel sieht aus wie am tag, langsamerer übergang wirkt realistischer",
+  "raum": "Klima",
+  "quelle": "https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf"
+ },
+ {
+  "gruppe": "Woche 6",
+  "id": "s5",
+  "text": "Alle schlafen: Morgen: Spieler 2 legt sich auch hin",
+  "erwartet": "sofort „Tag +1, 6:00“, beide stehen auf.",
+  "status": "offen",
+  "notiz": "Claude 02.10. abends: jetzt mit Übergang – Bild wird schwarz, „Die Nacht vergeht …“, nach ca. 5 Sekunden ist Morgen. Bitte neu testen.\nDeine Notiz: Bitte etwas ändern, das geht so schnell ohne animation oder benachrichtigung",
+  "raum": "Schlafen",
+  "quelle": "https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf"
+ },
+ {
+  "gruppe": "Woche 6",
+  "id": "v4",
+  "text": "Speichern behält Uhr und Tag: 1 Spieler über Demo_Menu, Play Standalone, Neues Spiel. ke * SetTimeOfDay 15, dann Esc → Speichern, Play beenden, neu starten, Laden",
+  "erwartet": "Anzeige zeigt wieder ca. 15 Uhr und denselben Tag.",
+  "status": "nicht ok",
+  "notiz": "was muss ich genau tun ?\nStand früher in der Tal-Gruppe; Speicher-Mechanik, nicht Tal-Inhalt.",
+  "raum": "Klima",
+  "quelle": "https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf"
+ },
+ {
+  "gruppe": "Kampf",
+  "id": "k2",
+  "text": "Ohne Bewegung nach hinten: Stehen bleiben und Alt drücken",
+  "erwartet": "Rolle nach hinten.",
+  "status": "nicht ok",
+  "notiz": "wenn man nach hinten rollt buggt kurz das gesicht. hab ein video",
+  "raum": "Kampf",
+  "quelle": "https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih"
+ },
+ {
+  "gruppe": "Kampf",
+  "id": "k7",
+  "text": "Aussehen",
+  "erwartet": "Sieht die Rolle gut aus (Länge, Weite)? Die Kamera springt dabei nicht mehr kurz zur Seite.",
+  "status": "nicht ok",
+  "notiz": "Claude 04.10.: Rolle jetzt ca. 10 % langsamer und steht 0,4 s weicher auf – bitte neu testen.\nDeine Notiz: etwas länger könnte sie sein, aber nicht so viel\nwenn man bei rollen seitlich aufhört a oder d zu drücken haben wir einen leichten teleport zurück",
+  "raum": "Kampf",
+  "quelle": "https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih"
+ },
+ {
+  "gruppe": "Kampf",
+  "id": "ol2",
+  "text": "Seitrolle mit Lock-on um das Ziel: Lock-on auf einen Banditen oder eine Puppe, 3 m Abstand, seitlich rollen",
+  "erwartet": "der Abstand bleibt ungefähr gleich (Bogen um das Ziel). Bitte einmal ohne und einmal mit gehaltener Seitentaste.",
+  "status": "nicht ok",
+  "notiz": "07.10. S7even: Abstand verändert sich bei der Seitrolle mit Lock-on trotzdem (automatisch 300 -> 302 cm gemessen; Handtest sieht es anders). Notiert, nicht behoben – zusammen mit der Rolle im Animations-Kapitel / Kampf-Nacharbeit ansehen.\nErsetzt l2 (nicht ok: „Abstand bleibt nicht gleich“).",
+  "raum": "Kampf",
+  "quelle": "https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih"
+ },
+ {
+  "gruppe": "Kampf",
+  "id": "g5",
+  "text": "Ansturm des Anführers",
+  "erwartet": "Aus 6–12 m holt er kurz aus (0,6 s) und stürmt los. Rolle im richtigen Moment = kein Treffer.",
+  "status": "offen",
+  "notiz": "Claude 04.10.: Banditen holen jetzt doppelt so lange aus (Treffer 0,5 statt 0,25 s nach Schlagbeginn) und schlagen nur noch ca. alle 3,5 s statt Dauer-Kombos – bitte neu testen.\nDeine Notiz: da fehlt ein sound und eine animation\nSound und Ausholen-Animation kommen mit dem Animations-Kapitel (og5).",
+  "raum": "Kampf",
+  "quelle": "https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf5",
+  "text": "Gute Qualität: Mit Holz Stufe 2 „Steinbeil (gut)“ herstellen",
+  "erwartet": "es kostet das 1,5-Fache und hält länger (Haltbarkeit im Tooltip). Ist der Unterschied spürbar?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf6",
+  "text": "Mitspieler lernt für sich",
+  "erwartet": "Steigt der Mitspieler auf, bekommt nur er die neuen Rezepte, der Host nicht.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf27",
+  "text": "Berufe nach Speichern und Laden: Mit Holz Stufe 2 (Bogen gelernt) speichern, Spiel beenden, laden",
+  "erwartet": "Stufe und Erfahrung (Taste B) stimmen, der Bogen steht noch an der Werkbank.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf7",
+  "text": "Beute gibt Leinen",
+  "erwartet": "Die Test-Kiste Werkzeug (jetzt Ausrüstung) gibt Leinen statt Stoff.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf8",
+  "text": "Stroh herstellen: An der Werkbank",
+  "erwartet": "2 Faser → 1 Stroh (2 s). Stroh brennt im Lagerfeuer.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf9",
+  "text": "Dach aus Stroh",
+  "erwartet": "Ein Dach kostet 5 Holz, 6 Stroh und 1 Faser. Ohne Stroh lässt es sich nicht herstellen. Neu 09.10.: Zutaten dürfen verteilt liegen, z. B. Holz und Stroh im Werkbank-Fach, Faser im Inventar – das Rezept wird grün und lässt sich herstellen. Aussehen ist noch das ESRPG-Holzdach.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Bauen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf10",
+  "text": "Puppe, Komposter, Ställe",
+  "erwartet": "Übungspuppe, Komposter, Hühner- und Schweinestall brauchen Stroh statt Palmblättern.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Bauen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf11",
+  "text": "Knochenwaffen",
+  "erwartet": "Knochenhammer und Knochen-Stangenwaffe brauchen Knochen (Test-Kiste Paket 5).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf12",
+  "text": "Trinkschlauch herstellen",
+  "erwartet": "An der Werkbank aus 2 Leder und 1 Sehne (Test-Kiste Paket 5). Er kommt leer heraus (0 Schlucke), der Leder-Beruf bekommt Erfahrung.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf13",
+  "text": "Tonkrug formen und brennen",
+  "erwartet": "4 Lehm (Test-Kiste Material) von Hand zum ungebrannten Krug formen, dann im brennenden Lagerfeuer oder Ofen brennen (20 s). Er kommt leer heraus.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf14",
+  "text": "Füllen am Wasser: Am Becken E halten",
+  "erwartet": "alle Behälter in Inventar und Schnellleiste werden voll (Trinkschlauch 3, Tonkrug 5, Glasflasche 8), leere Krüge werden Glasflaschen. Meldung „Behälter gefüllt.“",
+  "status": "offen",
+  "notiz": "Wasser-Seite wa10 (alter Punkt, durch cf14 ersetzt): „geht nicht“.",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf15",
+  "text": "Trinken mit Schlucken: Einen Behälter über die Schnellleiste benutzen",
+  "erwartet": "Durst steigt, die Zahl am Gegenstand sinkt um 1. Leer bleibt er liegen und lässt sich nicht mehr benutzen.",
+  "status": "offen",
+  "notiz": "Ersetzt Wasser-Seite wa12.",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf16",
+  "text": "Knopf am Brunnen: Brunnen öffnen (E) und „Behälter füllen“ klicken",
+  "erwartet": "alle getragenen Behälter sind voll. Passen Text und Platz neben „Take all“?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf17",
+  "text": "Knopf am Wasserspeicher: Nur wenn du einen Wasserspeicher bauen kannst (Holz Stufe 3)",
+  "erwartet": "derselbe Knopf, dieselbe Wirkung.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf18",
+  "text": "Speichern und Laden: Behälter halb leer trinken, speichern, laden",
+  "erwartet": "die Schlucke stimmen noch.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf19",
+  "text": "Wie sie aussehen: Trinkschlauch und Tonkrug fallen lassen",
+  "erwartet": "passt die Größe am Boden?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf20",
+  "text": "Zu zweit",
+  "erwartet": "Der Mitspieler füllt, trinkt und nutzt den Brunnen-Knopf genauso, die Zahlen stimmen in seinem Fenster.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Crafting",
+  "id": "cf21",
+  "text": "Leck (dauert lange): Freiwillig",
+  "erwartet": "einen vollen Trinkschlauch liegen lassen. Nach 40 Minuten Spielzeit hat er einen Schluck weniger.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa2",
+  "text": "Wieder heraus",
+  "erwartet": "Über die Rampe oder das Ufer kommt man ohne Hängenbleiben an Land.",
+  "status": "nicht ok",
+  "notiz": "über die Rampe ja, aber an einer ecke vom ufer kommt man nicht hoch",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa34",
+  "text": "Schwimmlage",
+  "erwartet": "Die Figur liegt 12 cm tief im Wasser (05.10. korrigiert, vorher 20 cm). Passt die Höhe, oder noch tiefer oder höher? Nur bei geschlossenem AshLager testen.",
+  "status": "offen",
+  "notiz": "Korrigiert 05.10. – bitte neu testen: Figur liegt jetzt 12 cm statt 20 cm tiefer. (Vorher: ein kleines bisschen wieder höher.)",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa13",
+  "text": "Voller Rucksack: Inventar ganz füllen, mit leeren Glasflaschen aus der Kiste „Krüge“ am Ufer und einmal im Flachen watend E halten",
+  "erwartet": "die vollen Flaschen fallen vor die Füße. Kommst du im Wasser wieder an sie heran?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa14",
+  "text": "Nicht beim Schwimmen: Schwimmend E drücken oder halten",
+  "erwartet": "weder trinken noch füllen.",
+  "status": "offen",
+  "notiz": "Korrigiert 05.10. – bitte neu testen: beim Schwimmen erscheint der Trinken-Hinweis nicht mehr. (Dein Wunsch: Abfrage is swimming.)",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa15",
+  "text": "Anderes Essen: Fleisch oder Beeren benutzen",
+  "erwartet": "wirkt wie vorher.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa19",
+  "text": "Winterbad: Im Winter ist das Wasser 3 °C kalt",
+  "erwartet": "die Körpertemperatur fällt deutlich schneller als an Land. Spürbar, aber fair?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa20",
+  "text": "Nasse Kleidung",
+  "erwartet": "Nach dem Bad wärmt die Kleidung nur halb, man friert an Land eher als trocken.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa25",
+  "text": "Gefühl",
+  "erwartet": "Volle Ausdauer reicht für etwa 80 s Schwimmen (05.10. verlängert, vorher 50 s). Zu kurz, zu lang, passend?",
+  "status": "offen",
+  "notiz": "Korrigiert 05.10. – bitte neu testen: volle Ausdauer reicht jetzt für rund 80 s statt 50 s. (Vorher: etwas zu kurz.)",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa26",
+  "text": "Im Wasser sterben: Ertrinken, dann wieder einsteigen",
+  "erwartet": "die Figur ist trocken, Ausdauer und Luft sind normal.",
+  "status": "offen",
+  "notiz": "Korrigiert 05.10. – bitte neu testen: Bild und Ton gehen jetzt sofort aus, wenn die Figur nicht mehr gesteuert wird. (Vorher: nach dem Tod unter Wasser am Start noch Unterwasser-Bild und Ton.)",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa27",
+  "text": "Speichern und laden: Im Wasser speichern und laden, einmal auch mit leerer Ausdauer",
+  "erwartet": "die Figur schwimmt weiter, an Land erholen sich Ausdauer und Luft normal.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa28",
+  "text": "Mitspieler: Im zweiten Fenster schwimmen, tauchen, trinken, Behälter füllen",
+  "erwartet": "alles wie beim Host, die Nässe-Anzeige stimmt in beiden Fenstern.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa29",
+  "text": "Bauen am Ufer",
+  "erwartet": "Bauteile lassen sich am Ufer und im flachen Wasser setzen.",
+  "status": "offen",
+  "notiz": "Früher in der Tal-Gruppe; jetzt am Testbecken prüfbar.",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa30",
+  "text": "Bandit am Fluss",
+  "erwartet": "Verfolgt dich ein Bandit ins Wasser? Sieht er dich, wenn du hüfttief watest, schwimmst oder tauchst?",
+  "status": "offen",
+  "notiz": "Früher in der Tal-Gruppe; braucht einen Banditen am Wasser.",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Wasser",
+  "id": "wa31",
+  "text": "Aufheben unter Wasser",
+  "erwartet": "Einen Gegenstand ins flache Wasser legen (Flussrand oder Seeufer im Tal) und von oben wieder aufheben. Vermutlich fängt die Wasserfläche das E ab und es erscheint „Trinken“ – dann Problem markieren.",
+  "status": "offen",
+  "notiz": "Früher in der Tal-Gruppe; jetzt am Testbecken prüfbar.",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "hu4",
+  "text": "Statuskreise ohne Erklärung",
+  "erwartet": "Hunger, Durst, Temperatur, Nässe, Müdigkeit – sind die Symbole klar? Ein Kreis leert sich von oben, unter einem Viertel leuchtet er rot (z. B. lange nichts essen).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Klima",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe1",
+  "text": "Anordnung Inventar",
+  "erwartet": "links Raster (5 breit) mit Knöpfen Benutzen · Fallenlassen · Herstellen, Mitte Figur mit Kopf/Brust/Hände/Beine/Füße/Rucksack rechts daneben, rechts Beruf, Leben/Ausdauer und Werteliste. Wie Vorschlag 17? Fehlen dir die linken Plätze (Waffe, Werkzeug, Fernwaffe, Köcher – gibt es in ESRPG nicht, Waffen liegen in der Schnellleiste)?",
+  "status": "nicht ok",
+  "notiz": "herstellen soll oben neben dem zauberbuch",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe2",
+  "text": "Lesbarkeit",
+  "erwartet": "Fenstername, Reiter, Werte, Fußzeile auf dem abgedunkelten, unscharfen Hintergrund gut lesbar? Zu dunkel oder zu hell?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe3",
+  "text": "Tasten",
+  "erwartet": "Tab öffnet das Inventar und schließt jedes Fenster, J Tagebuch, M Karte, Esc schließt; I im offenen Inventar schließt es, J aus dem Inventar wechselt direkt. Fühlt sich das natürlich an?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe4",
+  "text": "Reiter mit Q/E",
+  "erwartet": "im Inventar Rucksack ↔ Zauberbuch (Zauberbuch zeigt nur „kommt mit Paket 10“), an der Werkbank Herstellen ↔ Reparieren; auch per Klick. Kein Emote-Menü dabei.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe5",
+  "text": "Inventar-Logik wie vorher",
+  "erwartet": "Stapel ziehen, ausrüsten (Rechtsklick), aus dem Inventar in die Schnellleiste und zurück, nach draußen ziehen = fallen lassen. Enter auf einem überfahrenen Platz benutzt ihn, R lässt ihn fallen, C blendet die Werteliste aus/ein.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe6",
+  "text": "Bauteile farblich abgesetzt",
+  "erwartet": "ein Holzfundament (ocker) und eine Steinwand (schiefer) im Inventar, in der Schnellleiste und in der Rezeptliste – erkennst du sie auf einen Blick?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe7",
+  "text": "Tooltip",
+  "erwartet": "über einem Gegenstand erscheint der Tooltip im dunklen Ash-Kasten mit Goldlinie. Passt das?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe8",
+  "text": "Tagebuch: `ke * AshTestQuest`, dann J",
+  "erwartet": "links „Nebenquests“ mit der Quest und Rauten (gefüllt = erledigt), Mitte Kennzeile, Ziele, Belohnung (Platzhalter bis Paket 12), Knöpfe Verfolgen · Auf der Karte, rechts Titel und Erzähltext. F schaltet Verfolgen. Vermisst du den Kartenausschnitt?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe9",
+  "text": "Karte als Pergament",
+  "erwartet": "M zeigt die Karte in Grün-Sepia mit Vignette; Legende unten links schaltet Orte; unten rechts der Maßstab „500 Schritt“. Gefällt dir das Pergament?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe11",
+  "text": "Herstellen an der Figur: Tab, dann Knopf „Herstellen“",
+  "erwartet": "Rezepte in Gruppen (Werkzeug, Waffen, … Fundamente, Wände …), Statuszeile grün „Alle Teile da“ oder rot „Holz fehlt 2“, rechts Qualität. Ist der Weg über den Knopf in Ordnung oder willst du eine eigene Taste?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe12",
+  "text": "Herstellen an der Werkbank",
+  "erwartet": "Reiter Herstellen · Reparieren; im Reiter Reparieren das Inventar links und das Werkbank-Fach mit den Knöpfen Reparieren / Alle reparieren rechts. Reparieren geht wie vorher?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe13",
+  "text": "Herstellen am Lagerfeuer",
+  "erwartet": "Reiter Herstellen · Lager; im Lager Inventar und Brennstoff-/Kochfächer; die Brennstoffleiste zeigt an/aus.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe14",
+  "text": "Anheften: Rezept wählen, F (oder Knopf Anheften)",
+  "erwartet": "rechts im HUD steht „Name · n von m Zutaten“; zweites F (Knopf heißt dann „Lösen“) nimmt es weg. Brauchbar?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe15",
+  "text": "Koop",
+  "erwartet": "beim Mitspieler zeigt sein Inventar seine Werte (Hunger, Nässe, Müdigkeit) und sein Rucksack, nicht die des Hosts.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fe16",
+  "text": "Behälter-Fenster",
+  "erwartet": "Werkbank-Fach, Brunnen („Behälter füllen“) und Wasserfass in Ash-Optik mit deutschem Titel, Knöpfe im Ash-Stil.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Wasser",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me1",
+  "text": "Band-Optik",
+  "erwartet": "links das dunkle Band (518 px) mit Siegel, „ASH“ und „Arbeitstitel · Slice 0.1“, rechts das Siegelbild, das ganz langsam wandert. Gefällt dir das Bild als Startbild, oder lieber später eine Kamerafahrt (P1)?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me2",
+  "text": "Liste: Weiterspielen (gedimmt ohne Spielstand, sonst „letzter Spielstand",
+  "erwartet": "…“), Neues Spiel, Laden, Koop beitreten, Einstellungen, Beenden. Beim Überfahren Goldbalken links und Gold-Schrift; Beenden fragt nach.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me3",
+  "text": "Figurwahl",
+  "erwartet": "Neues Spiel → Kasten „Deine Figur“ mit zwei Kacheln Mann/Frau (Frau trägt vorerst dieselbe Gestalt, „Figur folgt“), gewählt mit Goldrahmen; Zurück · Ins Tal. Reicht dir das für den Slice?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me4",
+  "text": "Ins Tal",
+  "erwartet": "nach „Ins Tal“ kommt der Ladebildschirm mit einem der drei Bilder (Wald, Archiv, Gebirge) und einem Tipp unten, danach startest du im Tal.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me5",
+  "text": "Laden",
+  "erwartet": "Laden zeigt die ESRPG-Spielstandliste im Ash-Stil im Band; Zurück führt wieder zur Liste.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me6",
+  "text": "Pause allein",
+  "erwartet": "Esc im Spiel – Band links ohne Siegel, Chip „Spiel läuft weiter“, die Welt läuft wirklich weiter (Tageszeit, Gegner). Weiter/Esc schließt.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me7",
+  "text": "Pause im Koop",
+  "erwartet": "Gruppe „2 von 4“ mit euren Namen und dem Ort, zwei Zeilen „Platz frei“; beim Freund sind Speichern und Laden gedimmt mit „nur der Host“. Verständlich?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me8",
+  "text": "Pause-Sprünge",
+  "erwartet": "Tagebuch, Karte, Fertigkeiten und Berufe öffnen direkt das Fenster; Hauptmenü fragt nach und führt zurück ins Hauptmenü.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me9",
+  "text": "Einstellungen „Spiel“: zwölf Zeilen (HUD-Dichte … Lumen) mit ‹ › und Erklärkasten rechts samt „Standard",
+  "erwartet": "…“; jede Änderung wirkt sofort (Dichte, Lumen, Sichtfeld beim nächsten Kamerawechsel). Fehlt dir eine Einstellung?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me10",
+  "text": "Standardwerte",
+  "erwartet": "„Standardwerte“ setzt nur die Zeilen der offenen Seite zurück; Reiter Grafik zeigt Lumen, Wetter-Effekte, Bildschirmtropfen. Die Seiten Anzeige, Ton, Steuerung folgen (Hinweis im Kasten).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me11",
+  "text": "Koop beitreten",
+  "erwartet": "Kasten „Koop · Welten“ mit der Sitzungsliste; dein Freund sieht deine Welt und kann beitreten (Welt eröffnen und beitreten in unter 2 Minuten?).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me12",
+  "text": "Welt eröffnen",
+  "erwartet": "Spieler 2–4, Tageslänge 30/60/90, Wetter-Häufigkeit, Sturm; Start eröffnet die Welt als Host. (Welt-Werte werden gemerkt; die Übergabe an das Wetter folgt.)",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me13",
+  "text": "Verbindungsfehler",
+  "erwartet": "Host beendet die Welt → beim Freund Hauptmenü mit Kasten „Der Host hat die Welt beendet.“",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "me14",
+  "text": "Slice-Ende",
+  "erwartet": "`ke * AshTestSliceEnd` – Welt abgedunkelt und unscharf, nacheinander Titel „Ende des Slices“, Siegel, Text, „Danke fürs Testen.“, dann Rückmeldung geben · Weiterspielen · Hauptmenü. Passt der Text?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz1",
+  "text": "Fertigkeiten",
+  "erwartet": "K öffnet das Fenster „Fertigkeiten“ (Verdrahtung). Links drei Fertigkeiten gedimmt „kommt mit Paket 9“, darunter „Berufe“ mit deinen drei Berufen (Stufe rechts, grüne Leiste). Klick auf einen Beruf zeigt rechts die Karte „Stufe 3 von 10 · 45 / 70 Erfahrung“. Gut lesbar?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz2",
+  "text": "Fertigkeiten schließen",
+  "erwartet": "Esc schließt, K aus einem anderen offenen Fenster wechselt zu Fertigkeiten (Verdrahtung).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz3",
+  "text": "Dialog",
+  "erwartet": "Gespräch mit einem Händler oder Dorfbewohner – Balken oben und unten, Welt etwas dunkler, Kamera fährt in 0,6 s vor das Gesicht und beim Ende zurück (Verdrahtung). Angenehm oder zu viel Bewegung?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz4",
+  "text": "Dialog-Antworten",
+  "erwartet": "Nummern 1–6, gewählte Antwort gold mit Pfeil; Bedingungen klein in Versalien (z. B. „NAHKAMPF 3“), Etikett „Abstimmung“ bei Gruppen-Antworten (Verdrahtung).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz5",
+  "text": "Abstimmung (zu zweit): Kasten oben rechts „Abstimmung · einstimmig“, je Spieler eine Zeile mit grün/rot/grau, Sanduhr „noch 42 s“, zwei Knöpfe, Mauszeiger frei; die Tasten 1–6 wechseln weiter die Schnellleiste. Verständlich und fair? Test",
+  "erwartet": "`ke * AshTestVote` (Verdrahtung).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz6",
+  "text": "Handel",
+  "erwartet": "Fenster „Handel“, links dein Rucksack, rechts der Händler mit Münzen und „Albrecht · Händler“; Fußzeile „Leer Verkaufen · Enter Kaufen · F Sortieren · Esc Zurück“. Kaufen verringert die Münzen (Verdrahtung).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz7",
+  "text": "Setzen aus der Schnellleiste",
+  "erwartet": "Holzfundament auf einen Platz legen und benutzen – Mitte unten Name, „noch 5 im Stapel“, Tasten Leer Setzen · R Drehen · Esc Abbrechen. Fühlt sich das wie in ARK an?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Bauen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz8",
+  "text": "Bauteile farblich erkennbar",
+  "erwartet": "Bauteil-Plätze in Inventar und Schnellleiste getönt (Holz bräunlich, Stein grau). Auf einen Blick zu sehen?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Bauen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz9",
+  "text": "Ohne Flagge",
+  "erwartet": "roter Satz „Ohne Flagge nur Bettrolle und Lagerfeuer“ und Setzen gesperrt (kommt mit Paket 8; bis dahin erscheint der Satz nicht).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Bauen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz10",
+  "text": "Hammer-Menü: Hammer auf ein gebautes Holzfundament – Kasten mit Aufheben · Zerstören · Aufwerten · Reparieren und „gibt zurück",
+  "erwartet": "8 Holz“ (Verdrahtung).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Bauen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz11",
+  "text": "Truhe",
+  "erwartet": "zwei Kästen (links Rucksack, rechts Truhe), „Alles nehmen“ gold leert die Truhe (Verdrahtung).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz12",
+  "text": "Grab",
+  "erwartet": "nach dem Tod am eigenen Grab „Dein Grab · …“, Kopfzeile „Inventar + Schnellleiste“, Restzeit nur wenn das Grab zerfällt; „Alles nehmen“ holt alles zurück.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Kampf",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz13",
+  "text": "Tod allein: Bild wird grau, Band in der Mitte, „GEFALLEN“ rot, Grabzeile mit Ort, Knopf „Aufwachen · Bettrolle“ mit „in 10 s“; nach 10 s wachst du ohne Klick auf, das Grau ist weg (Verdrahtung",
+  "erwartet": "Todesmenü-Klasse). Zu lang oder passend?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Kampf",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz14",
+  "text": "Am Boden (zu zweit)",
+  "erwartet": "kommt mit Paket 7e – bis dahin darf der Kasten „noch 24 s · Ein Mitspieler kann dich aufhelfen“ nie erscheinen.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Kampf",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz15",
+  "text": "Zauberbuch: im Inventar mit Q/E auf den Reiter „Zauberbuch“ (Verdrahtung) – Heilung mit Siegel (Stufe 1, Welt-Mana 10, 5 s), fünf Zeilen „unbekannt“ gedimmt mit Schloss; rechts die Karte mit „Zieht aus der Gegend",
+  "erwartet": "0,3“. Macht „unbekannt“ neugierig?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Ausrüstung",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz16",
+  "text": "Schlafen",
+  "erwartet": "an der Bettrolle schlafen – Hinweis mit Zähler beim Schläfer, Meldung „Mara schläft · 1 von 2“ beim anderen, Blende mit Schrift „Die Nacht vergeht …“ und danach Uhrzeit-Meldung. Klar?",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Schlafen",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz17",
+  "text": "Vision",
+  "erwartet": "`ke * AshTestVision` – Balken, schwarz ein, drei Sätze nacheinander unten in der Mitte, HUD aus; danach HUD wieder da und Meldung „Neuer Eintrag im Tagebuch“ (Verdrahtung).",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Interface",
+  "id": "fz18",
+  "text": "Englisch",
+  "erwartet": "Spiel auf Englisch – kein Text in diesen Fenstern läuft über seinen Kasten hinaus.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Start",
+  "quelle": "https://claude.ai/artifact/Xxy1ikHe6T7MgbFBzULCLX"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "hu4",
+  "text": "Statuskreise und Balken",
+  "erwartet": "Der Nässe-Kreis füllt sich, wenn du nass wirst (leer = trocken) und wird ab drei Vierteln rot. Die anderen Kreise werden unter einem Viertel rot. Leben- und Ausdauerbalken haben keinen abgesetzten Bereich mehr – auch im Fenster des zweiten Spielers.",
+  "status": "offen",
+  "notiz": "Vorher: Nässe andersherum, Balken mit abgegrenztem Farbbereich.",
+  "raum": "Klima",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "fz7",
+  "text": "Bauteil setzen: Hinweis-Tasten",
+  "erwartet": "Ein Holzfundament aus der Schnellleiste benutzen – der Hinweis unten zeigt „Linksklick Setzen · Mausrad Drehen“, und genau so geht es.",
+  "status": "offen",
+  "notiz": "Vorher: Hinweis zeigte Leertaste und R.",
+  "raum": "Bauen",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "fz12",
+  "text": "Zweimal sterben",
+  "erwartet": "Zweimal hintereinander sterben (z. B. durch Banditen oder Ertrinken im Testbecken). Beim zweiten Tod kommt das Todes-Band mit „Gefallen“ und Aufwach-Knopf wieder, nach dem Aufwachen ist es weg.",
+  "status": "offen",
+  "notiz": "Vorher: nach dem zweiten Tod kam das Band nicht wieder.",
+  "raum": "Kampf",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "fe11",
+  "text": "Herstellen von Hand: Warteschlange",
+  "erwartet": "Tab, Knopf „Herstellen“, zwei Rezepte nacheinander starten. Unter dem Rucksack steht ein Kasten „Aus der Hand · 2 läuft“ mit beiden Aufträgen.",
+  "status": "offen",
+  "notiz": "Vorher: Warteschlange fehlte.",
+  "raum": "Herstellen",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "fe12",
+  "text": "Werkbank: neue Anordnung",
+  "erwartet": "Rucksack und Werkbank-Fach nebeneinander (je 4 breit), darunter die Warteschlange, rechts das Rezept wie von Hand, Schnellleiste an ihrer gewohnten Stelle. Im Werkbank-Kasten die Knöpfe Reparieren und Alles reparieren – Alles reparieren repariert alles im Werkbank-Fach.",
+  "status": "offen",
+  "notiz": "Gebaut nach deinem Entwurf (Fassung 3).",
+  "raum": "Herstellen",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "fe13",
+  "text": "Lagerfeuer: gleiche Anordnung wie Werkbank",
+  "erwartet": "Am Lagerfeuer derselbe Aufbau: Rucksack links, Feuer-Fach rechts mit Knöpfen ANZÜNDEN und ALLES NEHMEN, Brennstoffleiste zeigt an/aus.",
+  "status": "offen",
+  "notiz": "Vorher: Anordnung von der Werkbank kopieren.",
+  "raum": "Herstellen",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "klapp",
+  "text": "Kategorien zuklappen",
+  "erwartet": "In der Rezeptliste auf eine Überschrift klicken (z. B. WERKZEUG): die Gruppe klappt zu, davor steht „+“; nochmal klicken klappt sie auf („–“). Bleibt zu, wenn du das Fenster schließt und wieder öffnest.",
+  "status": "offen",
+  "notiz": "",
+  "raum": "Herstellen",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "such",
+  "text": "Filterzeile und Suchfeld",
+  "erwartet": "In allen Fenstern mit Rucksack (Inventar, Herstellen, Werkbank, Lagerfeuer, Truhe): Filter-Knöpfe und Suchfeld passen in die linke Spalte und ragen nicht mehr über „Dein Rucksack“ hinaus. Auch bei kleinerem Fenster.",
+  "status": "offen",
+  "notiz": "Vorher: Suchfeld ragte in die Mitte (dein Bildschirmfoto).",
+  "raum": "Ausrüstung",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "cf9",
+  "text": "Werkbank mischt Zutaten",
+  "erwartet": "Holz und Stroh ins Werkbank-Fach, Faser im Rucksack lassen, Dach herstellen. Das Rezept ist grün und lässt sich starten, ohne vorher alles ins Inventar zu ziehen.",
+  "status": "offen",
+  "notiz": "Vorher: Werkbank-Fach wurde nicht mitgezählt.",
+  "raum": "Herstellen",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "cf6",
+  "text": "Volle Werkbank zu zweit",
+  "erwartet": "Werkbank-Fach ganz füllen, dann noch etwas herstellen. Das Teil fällt heraus und liegt bei beiden Spielern an derselben Stelle.",
+  "status": "offen",
+  "notiz": "Vorher: lag beim Mitspieler woanders.",
+  "raum": "Herstellen",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "wa31",
+  "text": "Aufheben unter Wasser",
+  "erwartet": "Einen Gegenstand ins Testbecken fallen lassen und vom Rand, knietief stehend und tauchend aufheben. Statt „Trinken/Füllen“ erscheint „Aufheben“, sobald du auf den Gegenstand zielst.",
+  "status": "offen",
+  "notiz": "Vorher: es kam nur Trinken/Füllen.",
+  "raum": "Wasser",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "me1",
+  "text": "Hauptmenü-Bild",
+  "erwartet": "Das Siegelbild ist wieder das Originalbild als Hintergrund, nicht gezoomt und ohne Wandern, passend zur Fenstergröße.",
+  "status": "offen",
+  "notiz": "Vorher: gezoomt und wandernd.",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "me4",
+  "text": "Ladebildschirm",
+  "erwartet": "Nach „Ins Tal“: das Ladebild ist ganz zu sehen (wie das Original, nur auf die Fenstergröße skaliert), nicht gezoomt.",
+  "status": "offen",
+  "notiz": "Vorher: gezoomt.",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "me2",
+  "text": "Weiterspielen-Zeile",
+  "erwartet": "Unter „Weiterspielen“ steht der Spielstand mit Datum, z. B. „automatisch gespeichert · 09.10. 21:14“.",
+  "status": "offen",
+  "notiz": "Vorher: „letzter Spielstand Autosave“.",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest",
+  "id": "me5",
+  "text": "Laden-Liste",
+  "erwartet": "Laden im Hauptmenü und im Pausemenü: kein „Easy Survival RPG“-Titel mehr, Ash-Schrift und -Farben, Knöpfe LADEN und ZURÜCK.",
+  "status": "offen",
+  "notiz": "Vorher: ESRPG-Titel, -Schrift und englische Knöpfe.",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "Nachtest 09.10. abends"
+ }
+]
