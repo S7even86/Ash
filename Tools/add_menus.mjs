@@ -789,6 +789,7 @@ if (step("menus")) {
   await ensureVar(BPP("WBP_AshPauseMenu"), "GroupText", "text", null, "Array");
   await ensureVar(BPP("WBP_AshPauseMenu"), "SubOpen", "bool");
   for (const b of ["WBP_AshMainMenu", "WBP_AshPauseMenu"]) await ensureVar(BPP(b), "Pending", "name");
+  await ensureVar(BPP("WBP_AshMainMenu"), "WasBlocked", "bool");   // Fokus nur beim Übergang holen (09.10.)
   // Hauptmenü
   {
     const B = "WBP_AshMainMenu";
@@ -812,6 +813,7 @@ if (step("menus")) {
       ${ITEM("Settings", ST("me_settings"))}
       ${ITEM("Quit", ST("me_quit"))}
       ${RESTYLE("self")}
+      (Variables|Default|SetWasBlocked true)
       (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshWatch" :Time 0.2 :bLooping true)
       ${AGI(`(if (not (Utilities|Text|TextIsEmpty (Class|BPAshGameInstance|GetLastNetError :self agi)))
         (CallFunction|ShowError :Msg (Class|BPAshGameInstance|GetLastNetError :self agi))
@@ -850,9 +852,12 @@ if (step("menus")) {
   (bind ms (Switcher|GetActiveWidgetIndex :self ${MAINSW}))
   (bind sp (Switcher|GetActiveWidgetIndex :self (Variables|UI_MainMenu|GetSPMenuSwitcher)))
   (bind load (and (== ms 1) (== sp 2)))
-  ; Tastatur: ohne Unterfenster und ohne ESRPG-Seite liegt der Fokus beim Menü (OnKeyDown)
-  (if (not (or load ${HV("SubOpen")}))
+  ; Tastatur: das Menü holt sich den Fokus nur beim Öffnen und wenn ein Unterfenster / die ESRPG-Lade-Seite zugeht – nicht
+  ; dauernd. Sonst stiehlt im Editor-Play das Hauptmenü des zweiten Fensters dem Spiel-Fenster alle 0,2 s die Tastatur (09.10.)
+  (bind blocked (or load ${HV("SubOpen")}))
+  (if (and (not blocked) ${HV("WasBlocked")})
     (Widget|SetKeyboardFocus :self self))
+  (Variables|Default|SetWasBlocked blocked)
   (if (and (== ms 1) (== sp 0))
     (Switcher|SetActiveWidgetIndex :self ${MAINSW} :Index 0))
   (if (== ms 3)
