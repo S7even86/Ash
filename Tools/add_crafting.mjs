@@ -118,9 +118,12 @@ const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
   const HANDLE = (table, row) => `(Utilities|Struct|MakeDataTableRowHandle :DataTable "${table}" :RowName ${row})`;
 
   await writeFn(PROF, "GetProfessionXP", [["Index", "int"], ["XP", "float", "out"]], `(fn GetProfessionXP (Index)
-  ; Erfahrung des Berufs Nr. Index aus den ESRPG-Spielerwerten (0, wenn es noch keinen Wert gibt oder kein Controller da ist)
+  ; Erfahrung des Berufs Nr. Index aus den ESRPG-Spielerwerten (0, wenn es noch keinen Wert gibt oder kein Controller da ist –
+  ; z. B. die schlafende Figur eines abwesenden Mitspielers: ohne die Prüfung meldete GetComponentByClass „Accessed None“, 09.10.)
   (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
     (:then
+      (if (not (Utilities|IsValidClass (Utilities|GetClass ${CTRL})))
+        (return 0.0))
       (bind mgr ${MGR}
         (:then
           (bind (ok v) (GameLibrary|Attributes|GetAttributeValue :Attributes (Class|BPPlayerManagerComponent|GetPlayerAttributes :self mgr) :Attribute ${GET("ProfessionTags", "Index")}))

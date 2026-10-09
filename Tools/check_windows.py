@@ -558,8 +558,9 @@ def s_craft_layout_hand():
          "Name rechts": str(rp.get_editor_property("NameText").get_text()), "Zutaten-Zeilen": len(rows), "Zutaten (ReqIDs)": len(w.get_editor_property("ReqIDs")),
          "Fußzeile": footer_keys()}
     note("Herstellen Fassung 2 von Hand", m)
-    if (m["Reiter"] != [0] or m["Reiter sichtbar"] != "COLLAPSED" or not m["Inventar-Eltern"] or m["Spalten"] != 7 or m["Reihen"] != 4
-            or m["Stationskasten"] != "COLLAPSED" or m["Warteschlange"] != "COLLAPSED" or m["Reparieren"] != "COLLAPSED"
+    # Fassung 3 (09.10.): von Hand 7 breit × 3 Reihen, Warteschlange „Aus der Hand“ sichtbar
+    if (m["Reiter"] != [0] or m["Reiter sichtbar"] != "COLLAPSED" or not m["Inventar-Eltern"] or m["Spalten"] != 7 or m["Reihen"] != 3
+            or m["Stationskasten"] != "COLLAPSED" or m["Warteschlange"] == "COLLAPSED" or m["Reparieren"] != "COLLAPSED"
             or not m["Rezeptinfo in der Ablage"] or not m["Name rechts"] or m["Zutaten-Zeilen"] != m["Zutaten (ReqIDs)"] or not rows
             or "R" in m["Fußzeile"]):
         err(f"Herstellen von Hand: Aufbau falsch {m}")
@@ -725,8 +726,8 @@ def s_station_check():
         m["ESRPG-Knöpfe"] = vis(cont.get_editor_property("BtnTakeAll").get_parent().get_parent())
     note("Werkbank (Fassung 2)", m)
     if (m["open"] != HERSTELLEN or m["Reiter"] != [0] or not m["Fach im Stationskasten"] or m["Stationskasten"] == "COLLAPSED"
-            or m["Warteschlange"] == "COLLAPSED" or m["Reparieren"] != "VISIBLE" or m["Rucksack-Reihen"] != 3 or m["Spalten"] != 7
-            or m.get("Werkbank-Spalten") != 7 or m.get("ESRPG-Knöpfe") != "COLLAPSED" or "R" not in m["Fußzeile"]):
+            or m["Warteschlange"] == "COLLAPSED" or m["Reparieren"] != "VISIBLE" or m["Rucksack-Reihen"] != 5 or m["Spalten"] != 4
+            or m.get("Werkbank-Spalten") != 4 or m.get("ESRPG-Knöpfe") != "COLLAPSED" or "R" not in m["Fußzeile"]):
         err(f"Werkbank: Aufbau falsch {m}")
 
 

@@ -1387,6 +1387,9 @@ const SETUP = (f, title, tabs, pages, l, r) => `${FILLARR("TabTexts", tabs)}
 const FOOTER = (f, pairs) => `${FILLARR("Keys", pairs.map(([k]) => TXT(`"${k}"`)))}
       ${FILLARR("Verbs", pairs.map(([, v]) => ST(v)))}
       (Class|WBPAshWindowFrame|SetFooter :self ${f} :Keys ${HV("Keys")} :Verbs ${HV("Verbs")})`;
+// eine Fußzeilen-Taste an die Fußzeile ft hängen (Herstellen Fassung 3: rechts neben der Schnellleiste)
+const FOOTKEY = (k, v) => { const n = `fk${k.replace(/\W/g, "")}`; return `(bind ${n} (Widget|AddChildtoHorizontalBox :self ft :Content (Class|BFLAshUI|MakeKeyHint :Key ${TXT(`"${k}"`)} :Verb ${ST(v)})))
+  (Layout|HorizontalBoxSlot|SetPadding :self ${n} :InPadding (Utilities|Struct|MakeMargin 18.0 0.0 0.0 0.0))`; };
 const FULL = ["Inventar", "Tagebuch", "Karte", "Herstellen", "Fertigkeiten", "Berufe", "Zauberbuch"];
 // Ring-Stelle eines Fensters (−1 = kein Ring-Fenster), als Ausdruck
 const RINGIDX = w => RING_W.reduceRight((acc, name, i) => `(select ${IS(w, WLIT(name))} ${i} ${acc})`, "-1");
@@ -1669,20 +1672,32 @@ if (step("hud")) {
     ${VIS(`(Widget|Panel|GetChildAt :self (Widget|GetParent :self (Class|UICraftingQueue|GetCraftingQueueBox :self ${UIHUD("CraftingQueue")})) :Index 0)`, "Collapsed")}
     (Widget|RemovefromParent :self clist)
     (CanvasPanel|AddChildtoCanvas :self craftCanvas :Content clist)
+    ; Fassung 3 (09.10.): oben eine Zeile „Dein Rucksack“ | Stationskasten (an Stationen je halbe Breite, von Hand nur der Rucksack),
+    ; darunter der Warteschlangen-Kasten (auch von Hand); die Schnellleiste bleibt am HUD-Platz (LayoutWindow)
     (bind cmid (Game|ConstructObjectfromClass :Class "/Script/UMG.VerticalBox" :self outer))
     (Widget|Panel|AddChild :self (Class|WBPAshWindowFrame|GetMid :self fHerstellen) :Content cmid)
     (Variables|Default|SetCraftMid cmid)
+    (bind crow (Game|ConstructObjectfromClass :Class "/Script/UMG.HorizontalBox" :self outer))
+    (Panel|AddChildtoVerticalBox :self cmid :Content crow)
     (bind bag (UserInterface|CreateWidget :Class "${CLS("WBP_AshStationBox")}" :OwningPlayer ${OWNER}))
-    (Panel|AddChildtoVerticalBox :self cmid :Content bag)
+    (bind bgs (Widget|AddChildtoHorizontalBox :self crow :Content bag))
+    (Layout|HorizontalBoxSlot|SetSize :self bgs :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Fill"))
     (Variables|Default|SetBagBox bag)
     (bind invHolder (Game|ConstructObjectfromClass :Class "/Script/UMG.SizeBox" :self outer))
     (CallFunction|Fill :Holder (Class|WBPAshStationBox|GetSlotHolder :self bag) :Content invHolder)
     (Variables|Default|SetCraftInvHolder invHolder)
     (bind sb (UserInterface|CreateWidget :Class "${CLS("WBP_AshStationBox")}" :OwningPlayer ${OWNER}))
-    (bind sbs (Panel|AddChildtoVerticalBox :self cmid :Content sb))
-    (Layout|VerticalBoxSlot|SetPadding :self sbs :InPadding (Utilities|Struct|MakeMargin 0.0 14.0 0.0 0.0))
-    (Layout|VerticalBoxSlot|SetSize :self sbs :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Fill"))
+    (bind sbs (Widget|AddChildtoHorizontalBox :self crow :Content sb))
+    (Layout|HorizontalBoxSlot|SetPadding :self sbs :InPadding (Utilities|Struct|MakeMargin 14.0 0.0 0.0 0.0))
+    (Layout|HorizontalBoxSlot|SetSize :self sbs :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Fill"))
     (Variables|Default|SetStationBox sb)
+    ; Reparieren (gewählter beschädigter Gegenstand) und Alles reparieren unten im Stationskasten (nur Werkbank, LayoutCrafting)
+    (bind rrow (Game|ConstructObjectfromClass :Class "/Script/UMG.HorizontalBox" :self outer))
+    (bind rrs (Panel|AddChildtoVerticalBox :self (Class|WBPAshStationBox|GetRoot :self sb) :Content rrow))
+    (Layout|VerticalBoxSlot|SetPadding :self rrs :InPadding (Utilities|Struct|MakeMargin 0.0 12.0 0.0 0.0))
+    (bind brep (CallFunction|AddButton :Panel rrow :Action "Repair" :Label ${ST("key_repair")}))
+    (Variables|Default|SetRepairButton brep)
+    (CallFunction|AddButton :Panel rrow :Action "RepairAll" :Label ${ST("craft_repair_all")})
     (bind rp (UserInterface|CreateWidget :Class "${CLS("WBP_AshRecipePanel")}" :OwningPlayer ${OWNER}))
     (Widget|Panel|AddChild :self (Class|WBPAshWindowFrame|GetRight :self fHerstellen) :Content rp)
     (Variables|Default|SetRecipePanel rp)
@@ -1694,13 +1709,23 @@ if (step("hud")) {
     (bind bmake (CallFunction|AddButton :Panel (Class|WBPAshRecipePanel|GetButtons :self rp) :Action "Make" :Label ${ST("key_craft")}))
     (bind pin (CallFunction|AddButton :Panel (Class|WBPAshRecipePanel|GetButtons :self rp) :Action "Pin" :Label ${ST("key_pin")}))
     (Variables|Default|SetPinButton pin)
-    (bind brep (CallFunction|AddButton :Panel (Class|WBPAshRecipePanel|GetButtons :self rp) :Action "Repair" :Label ${ST("key_repair")}))
-    (Variables|Default|SetRepairButton brep)
     (bind bminus (CallFunction|AddButton :Panel (Class|WBPAshRecipePanel|GetMinusHolder :self rp) :Action "AmtDown" :Label ${TXT('"−"')}))
     (bind bplus (CallFunction|AddButton :Panel (Class|WBPAshRecipePanel|GetPlusHolder :self rp) :Action "AmtUp" :Label ${TXT('"+"')}))
     (bind ball (CallFunction|AddButton :Panel (Class|WBPAshRecipePanel|GetQueueBtns :self rp) :Action "CraftAll" :Label ${ST("craft_all")}))
     (bind bten (CallFunction|AddButton :Panel (Class|WBPAshRecipePanel|GetQueueBtns :self rp) :Action "CraftTen" :Label ${ST("craft_ten")}))
     (bind bclr (CallFunction|AddButton :Panel (Class|WBPAshRecipePanel|GetQueueBtns :self rp) :Action "CraftClear" :Label ${ST("craft_clear")}))
+    ; Fassung 3: der Warteschlangen-Block des Rezept-Kastens (Kopf, ESRPG-Warteschlange, Alle · 10 · Leeren) wandert in einen eigenen
+    ; Kasten unter Rucksack und Station (Stationskasten-Rahmen ohne eigenen Kopf)
+    (bind qf (UserInterface|CreateWidget :Class "${CLS("WBP_AshStationBox")}" :OwningPlayer ${OWNER}))
+    (bind qfs (Panel|AddChildtoVerticalBox :self cmid :Content qf))
+    (Layout|VerticalBoxSlot|SetPadding :self qfs :InPadding (Utilities|Struct|MakeMargin 0.0 14.0 0.0 0.0))
+    (bind qbox (Class|WBPAshRecipePanel|GetQueueBox :self rp))
+    (Widget|RemovefromParent :self qbox)
+    ; direkt in die Spalte des Kastens (volle Breite, Kopf: Titel links, „Werkbank · 1 läuft“ rechts), Fach-Maßstab hier unbenutzt
+    (Panel|AddChildtoVerticalBox :self (Class|WBPAshStationBox|GetRoot :self qf) :Content qbox)
+    ${VIS("(Class|WBPAshStationBox|GetSlotScale :self qf)", "Collapsed")}
+    ${VIS("(Class|WBPAshStationBox|GetStationName :self qf)", "Collapsed")}
+    ${VIS("(Class|WBPAshStationBox|GetWorkerText :self qf)", "Collapsed")}
     (CallFunction|Stashed :Widget ${SBI})
     ; ESRPG-Warteschlange: Wurzel ohne feste Größe (640 × 160; Felder 56 px, RefreshCrafting)
     (CallFunction|SizeRoot :Root (Class|BFLAshUI|FindRoot :Widget (Class|UICraftingQueue|GetCraftingQueueBox :self queue)) :Width -1.0)))`);
@@ -1751,16 +1776,22 @@ if (step("hud")) {
   ; zwischen Inventar und Schnellleiste gezogen; während der Schlafblende bleibt das HUD aus
   (if (or full (not ${HV("FadeOn")}))
     (CallFunction|SetCinematic :On full))
-  (bind bar (or (not full) ${IS("Window", WLIT("Inventar"))}))
+  (bind bar (or (not full) (or ${IS("Window", WLIT("Inventar"))} ${IS("Window", WLIT("Herstellen"))})))
   (Widget|SetRenderOpacity :self ${UIHUD("HotBar")} :InOpacity (select bar 1.0 0.0))
   (Widget|SetRenderOpacity :self ${HV("WBPAshHotbarLabels")} :InOpacity (select bar 1.0 0.0))
   ; Inventar: Schnellleiste samt Namen 40 px höher (innerhalb der Rahmenlinie), Fußzeile darüber (frei vom Lichtplatz)
+  ; Fassung 3 (09.10.): auch im Herstellen sichtbar und an derselben Stelle wie im Inventar (barUp)
   (bind inInv ${IS("Window", WLIT("Inventar"))})
-  (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget ${UIHUD("HotBar")}) :InPosition ${V2("0.0", "(select inInv -82.0 -42.0)")})
-  (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget ${HV("WBPAshHotbarLabels")}) :InPosition ${V2("0.0", "(select inInv -60.0 -20.0)")})
+  (bind barUp (or inInv ${IS("Window", WLIT("Herstellen"))}))
+  (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget ${UIHUD("HotBar")}) :InPosition ${V2("0.0", "(select barUp -82.0 -42.0)")})
+  (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget ${HV("WBPAshHotbarLabels")}) :InPosition ${V2("0.0", "(select barUp -60.0 -20.0)")})
   ; im Inventar über dem Rahmen (ZOrder 2 > Rahmen 1), sonst wie ESRPG (0: die unsichtbare Leiste darf keine Klicks im Rahmen fangen)
-  (Layout|CanvasSlot|SetZOrder :self (Slot|SlotasCanvasSlot :Widget ${UIHUD("HotBar")}) :InZOrder (select inInv 2 0))
-  (Layout|CanvasSlot|SetZOrder :self (Slot|SlotasCanvasSlot :Widget ${HV("WBPAshHotbarLabels")}) :InZOrder (select inInv 2 0))
+  (Layout|CanvasSlot|SetZOrder :self (Slot|SlotasCanvasSlot :Widget ${UIHUD("HotBar")}) :InZOrder (select barUp 2 0))
+  (Layout|CanvasSlot|SetZOrder :self (Slot|SlotasCanvasSlot :Widget ${HV("WBPAshHotbarLabels")}) :InZOrder (select barUp 2 0))
+  ; Herstellen: Fußzeile über die ganze Breite (links Reiter/Zurück, rechts Herstellen …), auf Höhe der Schnellleiste
+  (bind cft (Slot|SlotasVerticalBoxSlot :Widget (Class|WBPAshWindowFrame|GetFooter :self ${FRAME("Herstellen")})))
+  (Layout|VerticalBoxSlot|SetHorizontalAlignment :self cft :InHorizontalAlignment "HAlign_Fill")
+  (Layout|VerticalBoxSlot|SetPadding :self cft :InPadding (Utilities|Struct|MakeMargin 28.0 0.0 28.0 40.0))
   (Layout|VerticalBoxSlot|SetPadding :self (Slot|SlotasVerticalBoxSlot :Widget (Class|WBPAshWindowFrame|GetFooter :self ${FRAME("Inventar")})) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 28.0 (select inInv 140.0 16.0)))
   ; Filter dunkelt nur im Inventar ab (das Raster wandert auch ins Herstellen); offene Zerstören-Rückfrage schließt bei jedem Wechsel
   (CallFunction|FilterSlots :On inInv)
@@ -1842,21 +1873,30 @@ if (step("hud")) {
   (Class|WBPAshInvFilter|SetCraftMode :self ${HV("CraftFilter")})
   (Class|WBPAshStationBox|SetTitles :self ${HV("BagBox")} :Title ${ST("craft_bag")} :Right ${ST("craft_marked")})
   (CallFunction|Fill :Holder ${HV("CraftInvHolder")} :Content ${INV})
-  (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self ${INV}) :Columns 7)
-  (CallFunction|FitCraftInventory :Rows (select station 3 4))
+  ; Fassung 3: an Stationen Rucksack und Fach nebeneinander, je 4 Fächer breit (Maßstab 0,86), von Hand 7 breit, 3 Reihen (0,92)
+  (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self ${INV}) :Columns (select station 4 7))
+  (CallFunction|FitCraftInventory :Rows (select station 5 3))
+  (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("BagBox")}) :UserSpecifiedScale (select station 0.86 0.92))
   (CallFunction|PlaceWeight :Holder (Class|WBPAshStationBox|GetRoot :self ${HV("BagBox")}))
   (bind cs (Slot|SlotasCanvasSlot :Widget ${UIHUD("CraftingList")}))
   (Layout|CanvasSlot|SetAnchors :self cs :InAnchors (Utilities|Struct|MakeAnchors :Minimum ${V2("0.0", "0.0")} :Maximum ${V2("1.0", "1.0")}))
   (Layout|CanvasSlot|SetOffsets :self cs :InOffset (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))
   (Class|WBPAshWindowFrame|SetShared :self f :Shared ${HV("NoWidget")})
-  ${SETUP("f", ST("win_crafting"), [ST("key_craft")], [0], "564.0", "416.0")}
+  ; Fassung 3: Rezeptliste schmaler (470), damit die Mitte zwei Kästen trägt; Warteschlange immer sichtbar (eigener Kasten)
+  ${SETUP("f", ST("win_crafting"), [ST("key_craft")], [0], "470.0", "416.0")}
   ${VIS(HV("StationBox"), `(select station "SelfHitTestInvisible" "Collapsed")`)}
-  ${VIS(`(Class|WBPAshRecipePanel|GetQueueBox :self ${HV("RecipePanel")})`, `(select station "SelfHitTestInvisible" "Collapsed")`)}
+  ${VIS(`(Widget|GetParent :self ${HV("RepairButton")})`, `(select bench "SelfHitTestInvisible" "Collapsed")`)}
   ${VIS(HV("RepairButton"), `(select bench "Visible" "Collapsed")`)}
+  ; Fußzeile links und rechts neben der Schnellleiste (sie bleibt am HUD-Platz unten in der Mitte)
+  ${FOOTER("f", [["Q/E", "key_tabs"], ["Esc", "key_back"]])}
+  (bind ft (Class|WBPAshWindowFrame|GetFooter :self f))
+  (bind gap (Widget|AddChildtoHorizontalBox :self ft :Content (Game|ConstructObjectfromClass :Class "/Script/UMG.Spacer" :self f)))
+  (Layout|HorizontalBoxSlot|SetSize :self gap :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Fill"))
+  ${[["Enter", "key_craft"], ["F", "key_pin"]].map(([k, v]) => FOOTKEY(k, v)).join("\n  ")}
   (if bench
-    ${FOOTER("f", [["Enter", "key_craft"], ["F", "key_pin"], ["R", "key_repair"], ["Q/E", "key_tabs"], ["Esc", "key_back"]])}
+    ${FOOTKEY("R", "key_repair")}
     (else
-      ${FOOTER("f", [["Enter", "key_craft"], ["F", "key_pin"], ["Q/E", "key_tabs"], ["Esc", "key_back"]])}))
+      (Variables|Default|SetAtBench false)))
   (if station
     ; Fix-Runde 1: Station merken – OpenRing öffnet sie beim Zurückwechseln auf Herstellen wieder
     (bind sc (CallFunction|StationContainer))
@@ -1869,10 +1909,11 @@ if (step("hud")) {
       (Widget|Panel|AddChild :self holder :Content container))
     (CallFunction|FitStation :Container container)))`);
   await writeFn(WBP, "FitCraftInventory", `(fn FitCraftInventory (Rows)
-  ; Herstellen: ESRPG-Inventar 7 Fächer breit (720 = 7 × 100 + Rand), Raster Rows Reihen hoch (SizeBox um die ESRPG-Rollliste)
+  ; Herstellen: ESRPG-Inventar so breit wie seine Spalten (Spalten × 100 + Rand), Raster Rows Reihen hoch (SizeBox um die ESRPG-Rollliste)
   (CallFunction|FitInventory)
   (bind root (Class|BFLAshUI|FindRoot :Widget (Class|UIInventory|GetItemSlotsBox :self ${INV})))
-  (CallFunction|SizeRoot :Root root :Width 720.0)
+  ; Breite = Spalten × 100 + 20 (Fassung 3: 4 Spalten an Stationen, 7 von Hand)
+  (CallFunction|SizeRoot :Root root :Width (+ (* (Math|Conversions|ToFloat(Integer) (Class|UIItemSlotsBox|GetSlotsPerRow :self (Class|UIInventory|GetItemSlotsBox :self ${INV}))) 100.0) 20.0))
   (bind grid (Utilities|Casting|CastToSizeBox :Object (Widget|GetParent :self (Widget|GetParent :self (Class|UIInventory|GetItemSlotsBox :self ${INV}))))
     (:then
       (Layout|SizeBox|SetHeightOverride :self grid :InHeightOverride (+ (* (Math|Conversions|ToFloat(Integer) Rows) 100.0) 6.0)))
@@ -1901,8 +1942,8 @@ if (step("hud")) {
       ${VIS("(Widget|Panel|GetChildAt :self vb :Index 0)", "Collapsed")})
     (:CastFailed)))`);
   await writeFn(WBP, "FitStation", `(fn FitStation (Container)
-  ; ESRPG-Fach der Station im Stationskasten: Titelzeile aus, ohne feste Höhe; Werkbank 7 Spalten (720 breit) ohne die eigenen
-  ; Knopfzeile und Kosten-Zeile (Reparieren rechts im Rezept); Lagerfeuer 7 Spalten (Brennstoff/Asche + 5 Speisen) in Rucksack-Größe
+  ; ESRPG-Fach der Station im Stationskasten: Titelzeile aus, ohne feste Höhe; Werkbank 4 Spalten (420 breit, Fassung 3) ohne die
+  ; eigenen Knopfzeile und Kosten-Zeile (Reparieren unten im Stationskasten); Lagerfeuer Brennstoff/Asche + Speisen 3 breit
   ; Wurzel über ein bekanntes Kind (EntryOf kennt die Ash-Kopie WBP_AshWorkbenchContainer nicht)
   (bind wb (Utilities|Casting|CastToWBP_AshWorkbenchContainer :Object Container)
     (:then
@@ -1911,9 +1952,9 @@ if (step("hud")) {
       ${VIS("(Class|WBPAshWorkbenchContainer|GetRepairInfo :self wb)", "Collapsed")}
       ; Fix-Runde 1: ganze ESRPG-Knopfzeile weg (Reparieren, Alle reparieren, Take all)
       ${VIS("(Widget|GetParent :self (Widget|GetParent :self (Class|WBPAshWorkbenchContainer|GetBtnRepair :self wb)))", "Collapsed")}
-      (CallFunction|SetSlotColumns :Box (Class|WBPAshWorkbenchContainer|GetItemSlotsBox :self wb) :Columns 7)
-      (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.92)
-      (CallFunction|SizeRoot :Root wroot :Width 720.0))
+      (CallFunction|SetSlotColumns :Box (Class|WBPAshWorkbenchContainer|GetItemSlotsBox :self wb) :Columns 4)
+      (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.86)
+      (CallFunction|SizeRoot :Root wroot :Width 420.0))
     (:CastFailed
       (bind fire (Utilities|Casting|CastToUI_Container_Campfire :Object Container)
         (:then
@@ -1923,16 +1964,19 @@ if (step("hud")) {
           ; aus, damit Zünden/Alles nehmen im Kasten bleiben
           ${VIS("(Widget|Panel|GetChildAt :self (Widget|GetParent :self (Widget|GetParent :self (Class|UIContainerCampfire|GetFuelItemSlot1 :self fire))) :Index 0)", "Collapsed")}
           ${VIS("(Widget|Panel|GetChildAt :self (Widget|GetParent :self (Widget|GetParent :self (Class|UIContainerCampfire|GetFoodSlotsBox :self fire))) :Index 0)", "Collapsed")}
-          (CallFunction|SetSlotColumns :Box (Class|UIContainerCampfire|GetFoodSlotsBox :self fire) :Columns 5)
+          (CallFunction|SetSlotColumns :Box (Class|UIContainerCampfire|GetFoodSlotsBox :self fire) :Columns 3)
           ; beide Spalten nach Inhalt breit (ESRPG teilt 50/50 – die fünf Speise-Fächer wären abgeschnitten)
           (Layout|HorizontalBoxSlot|SetSize :self (Slot|SlotasHorizontalBoxSlot :Widget (Widget|GetParent :self (Widget|GetParent :self (Class|UIContainerCampfire|GetFuelItemSlot1 :self fire)))) :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Automatic"))
           (Layout|HorizontalBoxSlot|SetSize :self (Slot|SlotasHorizontalBoxSlot :Widget (Widget|GetParent :self (Widget|GetParent :self (Class|UIContainerCampfire|GetFoodSlotsBox :self fire)))) :InSize (Utilities|Struct|MakeSlateChildSize :Value 1.0 :SizeRule "Automatic"))
-          (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.92)
-          (CallFunction|SizeRoot :Root froot :Width 720.0))
+          (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.86)
+          ; ESRPG-Knöpfe auf Deutsch (09.10.; ESRPG kann den Zünden-Text beim Umschalten wieder setzen)
+          (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UIContainerCampfire|GetBtnIgnite :self fire)) :InText ${UP(ST("fire_ignite"))})
+          (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UIContainerCampfire|GetBtnTakeAll :self fire)) :InText ${UP(ST("key_take_all"))})
+          (CallFunction|SizeRoot :Root froot :Width 420.0))
         (:CastFailed
           (bind root (Class|BFLAshUI|FindRoot :Widget (Class|BFLAshUI|EntryOf :UserWidget Container)))
           (CallFunction|HideFirstRow :Root root)
-          (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.92)
+          (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.86)
           (CallFunction|SizeRoot :Root root :Width 0.0))))))`);
   await writeFn(WBP, "PlaceWeight", `(fn PlaceWeight (Holder)
   ; Gewichtsleiste + Münzen (eine Zeile, EnsureFrames) wandert zwischen der Inventar-Spalte und dem Rucksack-Kasten im Herstellen
@@ -2042,6 +2086,7 @@ if (step("hud")) {
       (Variables|Default|SetTmpInt (Math|Integer|Min(Integer) ${HV("TmpInt")} (/ total (Math|Integer|Max(Integer) amount 1)))))
     (if (> ${HV("TmpInt")} 0)
       (Interfaces|BPIPlayer|ItemsAndResources|StartCraftingBPI(Message) :self ${OWNER} :Blueprint bp :Amount ${HV("TmpInt")}))))`);
+  await ensureFn(WBP, "RepairAllAtBench");
   await writeFn(WBP, "WindowAction", `(fn WindowAction (Action)
   ; Knöpfe der Fenster (WBP_AshActionButton, Kreuz, Reiter, Zeilen) und Fenster-Tasten
   (bind a (Utilities|String|ToString(Name) Action))
@@ -2055,6 +2100,8 @@ if (step("hud")) {
       (CallFunction|CraftSelected)
     (elif (Utilities|String|EqualExactly(String) a "Repair")
       (CallFunction|RepairPicked)
+    (elif (Utilities|String|EqualExactly(String) a "RepairAll")
+      (CallFunction|RepairAllAtBench)
     (elif (Utilities|String|StartsWith :SourceString a :InPrefix "Amt")
       (Variables|Default|SetCraftCount (Math|Integer|Clamp(Integer) (+ ${HV("CraftCount")} (select (Utilities|String|EqualExactly(String) a "AmtUp") 1 -1)) 1 99))
     (elif (Utilities|String|EqualExactly(String) a "Sort")
@@ -2084,7 +2131,13 @@ if (step("hud")) {
                     (CallFunction|CraftAmount :Limit 10)
                     (elif (Utilities|String|EqualExactly(String) a "CraftClear")
                       (for i (range (Utilities|Array|Length (Class|UICraftingQueue|GetQueueBlueprintWidgets :self ${UIHUD("CraftingQueue")})))
-                        (Interfaces|BPIPlayer|ItemsAndResources|CancelCraftingBPI(Message) :self ${OWNER} :IndexInQueue 0)))))))))))))))))))`);
+                        (Interfaces|BPIPlayer|ItemsAndResources|CancelCraftingBPI(Message) :self ${OWNER} :IndexInQueue 0))))))))))))))))))))`);
+  await writeFn(WBP, "RepairAllAtBench", `(fn RepairAllAtBench ()
+  ; Knopf „Alles reparieren“ im Stationskasten (Fassung 3): wie der frühere Werkbank-Knopf (WBP_AshWorkbenchContainer.AshRepairAllClicked)
+  (bind wbc (Utilities|Casting|CastToWBP_AshWorkbenchContainer :Object (Variables|State|GetLootContainerWidget))
+    (:then
+      (Class|WBPAshWorkbenchContainer|AshRepairAllClicked :self wbc))
+    (:CastFailed)))`);
   await ensureFn(WBP, "ToggleTrack");
   await writeFn(WBP, "ToggleTrack", `(fn ToggleTrack ()
   ; Verfolgen der gewählten laufenden Quest umschalten (ESRPG BPI UpdateQuestTrackingState, wie das Häkchen im ESRPG-Tagebuch)

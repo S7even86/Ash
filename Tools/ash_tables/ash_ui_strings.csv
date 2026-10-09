@@ -370,3 +370,5 @@ rep_cannot,{0} lässt sich hier nicht reparieren.,{0} cannot be repaired here.
 craft_fuel_est,Brennstoff: {0} {1} · reicht etwa {2} min,Fuel: {0} {1} · lasts about {2} min
 key_name_click,Klick,Click
 key_name_wheel,Mausrad,Mouse wheel
+craft_repair_all,Alles reparieren,Repair all
+fire_ignite,Anzünden,Ignite

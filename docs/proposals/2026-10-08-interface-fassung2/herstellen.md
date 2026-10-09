@@ -43,3 +43,8 @@ Vorschau (verbindlich): `docs/tests/seiten/ash-herstellen-v3-vorschau.html` (Art
   stehen links („Q/E Reiter · Esc Zurück“) und rechts („Enter Herstellen · F Anheften · R Reparieren“) neben ihr.
 - **Skalierung:** Entwurf für 1920 × 1080, DPI-Regel kürzeste Seite (720 p 0,67 · 1080 p 1 · 1440 p 1,33 · 2160 p 2); bei 21:9 wird die
   Mittelspalte breiter (beim Bau prüfen).
+- **Gebaut 09.10. abends** (`Tools/add_windows.mjs` Schritt hud: EnsureFrames, LayoutCrafting, FitCraftInventory, FitStation,
+  LayoutWindow, RepairAllAtBench): Rezeptliste 470 breit; Rucksack an Stationen 4 × 5 (Maßstab 0,86), von Hand 7 × 3 (0,92); Werkbank-Fach
+  4 breit, Lagerfeuer-Speisen 3 breit; Warteschlangen-Block des Rezept-Kastens in einem eigenen Kasten unter der Zeile; Schnellleiste an der
+  Inventar-Stelle (sichtbar); Fußzeile links „Q/E Reiter · Esc Zurück“, rechts „Enter Herstellen · F Anheften (· R Reparieren)“.
+  Kontrollbilder `Tools/shot_herstellen.py`. Offen: ESRPG-Knöpfe „Ignite/Take all“ am Lagerfeuer noch englisch.
