@@ -1,5 +1,6 @@
 # Prüfung Testgelände-Tisch (BP_AshTestTisch, Tools/add_test_tisch.mjs). Play auf L_AshTests:
-#   nach 6 s liegen auf Ash_Test_Tisch_Beispiel alle Gegenstände (ESRPG BP_Item im Umkreis 150 cm), in jeder Play-Welt (Server
+#   nach RespawnSeconds + 8 s liegen auf Ash_Test_Tisch_Beispiel alle Gegenstände (ESRPG BP_Item im Umkreis 250 cm, Unterkante auf der
+#   Tischplatte), in jeder Play-Welt (Server
 #   und Mitspieler); dann wird einer auf dem Server entfernt (wie Aufheben); nach RespawnSeconds + 2 s liegen wieder alle da.
 # Aufruf: Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK   (Editor offen, L_AshTests, kein Play)
 import unreal
@@ -22,6 +23,7 @@ if ed is None:
 WANT = len(ed.get_editor_property("Items"))
 WAIT = ed.get_editor_property("RespawnSeconds")
 POS = ed.get_actor_location()
+TOP = 81.6                                    # Tischplatte S_TableWooden
 
 
 def worlds():
@@ -31,7 +33,7 @@ def worlds():
 
 def on_table(w):
     cls = unreal.load_asset(ITEM).generated_class()
-    return [a for a in unreal.GameplayStatics.get_all_actors_of_class(w, cls) if (a.get_actor_location() - POS).length() < 150]
+    return [a for a in unreal.GameplayStatics.get_all_actors_of_class(w, cls) if (a.get_actor_location() - POS).length() < 250]
 
 
 def count(label):
@@ -41,6 +43,12 @@ def count(label):
         print(f"{TAG} {label} {role}: {n} von {WANT} Gegenständen auf dem Tisch")
         if n != WANT:
             err(f"{label} {role}: {n} statt {WANT}")
+        if label == "Start":                      # nach dem ersten Aufräumen: Unterkante auf der Tischplatte (81,6 cm)
+            for a in on_table(w):
+                o, e = a.get_actor_bounds(False)
+                bottom = o.z - e.z - POS.z
+                if abs(bottom - TOP) > 6:
+                    err(f"{role} {a.get_editor_property('ItemHandle').row_name}: Unterkante {bottom:.1f} cm statt {TOP:.1f}")
             cls = unreal.load_asset(ITEM).generated_class()
             for a in unreal.GameplayStatics.get_all_actors_of_class(w, cls):
                 p = a.get_actor_location()
@@ -56,7 +64,8 @@ def take_one():
     print(f"{TAG} einen Gegenstand auf dem Server entfernt")
 
 
-STEPS = [(6.0, lambda: count("Start")), (6.5, take_one), (6.5 + WAIT + 2.0, lambda: count("Nachgelegt")), (7.0 + WAIT + 2.0, None)]
+STEPS = [(8.0 + WAIT, lambda: count("Start")), (8.5 + WAIT, take_one), (8.5 + 2 * WAIT + 3.0, lambda: count("Nachgelegt")),
+         (9.0 + 2 * WAIT + 3.0, None)]   # Zeit läuft ab Play-Anforderung (Laden zählt mit)
 
 
 def tick(dt_):

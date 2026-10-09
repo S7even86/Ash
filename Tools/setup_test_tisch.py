@@ -1,5 +1,5 @@
 # Testgelände (Roadmap Schritt B): BP_AshTestTisch – Tisch, auf dem Gegenstände liegen und nach dem Aufheben wiederkommen.
-# Legt den BP an (Kind von Actor): Bauteil TableMesh (Brushify-Holztisch), Platte (unsichtbare Kollision der Tischplatte), Variablen Items (Array STR_Item, im Level
+# Legt den BP an (Kind von Actor): Bauteil TableMesh (Brushify-Holztisch), Variablen Items (Array STR_Item, im Level
 # einstellbar), RespawnSeconds (5), Spacing (cm), TableHeight (cm), Tmp (intern). Die Logik schreibt
 # Tools/add_test_tisch.mjs (Blueprint-DSL). Wiederholbar.
 # Aufruf: ue_remote.py G:/Game/Tools/setup_test_tisch.py --timeout 120   (Editor offen, kein Play)
@@ -38,18 +38,11 @@ tm = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(names["
 tm.set_editor_property("static_mesh", mesh)
 b = mesh.get_bounding_box()
 height = b.max.z
-# Das Brushify-Modell fängt Gegenstände nicht auf (fielen im Test durch): unsichtbare Kollisionsplatte in Größe der Tischplatte
-if "Platte" not in names:
-    h, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=unreal.BoxComponent, blueprint_context=bp))
-    if not fail.is_empty():
-        raise RuntimeError(f"{TAG}: Platte nicht angelegt {fail}")
-    sds.rename_subobject(h, unreal.Text("Platte"))
-    names["Platte"] = h
-pl = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(names["Platte"]), bp)
-pl.set_editor_property("box_extent", unreal.Vector((b.max.x - b.min.x) / 2, (b.max.y - b.min.y) / 2, 3.0))
-pl.set_editor_property("relative_location", unreal.Vector((b.max.x + b.min.x) / 2, (b.max.y + b.min.y) / 2, height - 3.0))
-pl.set_collision_profile_name("BlockAll")
-pl.set_editor_property("hidden_in_game", True)
+# Früher: unsichtbare Platte „Platte“ (Irrtum 09.10.: das Modell hat Kollision; die Gegenstände erschienen 2 cm über der
+# Platte, steckten teils im Tisch und wurden von der Physik hinausgedrückt). Platte entfernen, Gegenstände 20 cm höher legen.
+if "Platte" in names:
+    sds.delete_subobject(handles[0], names["Platte"], bp)
+    print(f"{TAG} Platte entfernt")
 print(f"{TAG} Tisch {b.min} .. {b.max}")
 
 struct = unreal.load_asset(ITEMDATA)
@@ -71,7 +64,7 @@ bel.compile_blueprint(bp)
 cdo = unreal.get_default_object(bp.generated_class())
 cdo.set_editor_property("RespawnSeconds", 5.0)
 cdo.set_editor_property("Spacing", 45.0)
-cdo.set_editor_property("TableHeight", float(height) + 2.0)
+cdo.set_editor_property("TableHeight", float(height) + 20.0)
 cdo.set_editor_property("replicates", True)
 bel.compile_blueprint(bp)
 print(f"{TAG} gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}, Tischhöhe {height:.1f}")

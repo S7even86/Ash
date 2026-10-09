@@ -1,7 +1,10 @@
 // Testgelände (Roadmap Schritt B, S7even 08.10.): Logik für BP_AshTestTisch (angelegt von Tools/setup_test_tisch.py).
-//   AshRefill (Server, bei Start und alle RespawnSeconds s): AshSpawnSlot für jeden Eintrag in Items.
-//   AshSpawnSlot(Index): liegt ein ESRPG-Gegenstand BP_Item derselben DT_Items-Zeile beim Tisch (150 cm um die Mitte), wird
-//   seine Physik ausgeschaltet und er auf seinen Platz gestellt (ESRPG lässt Gegenstände mit Physik fallen); sonst legt ESRPG ihn neu
+//   AshRefill (jeder Rechner, bei Start und alle RespawnSeconds s): AshSpawnSlot für jeden Eintrag in Items. Aufräumen läuft
+//   überall (ESRPG repliziert die Lage von BP_Item nicht, jeder Rechner rechnet eigene Physik), neu legen nur der Server.
+//   AshSpawnSlot(Index): liegt ein ESRPG-Gegenstand BP_Item derselben DT_Items-Zeile beim Tisch (250 cm um die Mitte), wird
+//   seine Physik ausgeschaltet und er mit der Unterkante auf seinen Platz der Tischplatte gestellt (ESRPG lässt Gegenstände
+//   mit Physik fallen); neue erscheinen 20 cm über der Platte (TableHeight), damit sie nicht im Tisch stecken, und werden
+//   1 s später aufgeräumt (AshTidy, einmaliger Zeitgeber); sonst legt ESRPG ihn neu
 //   (BP_GameInstance.SpawnItems, Eintrag Items[Index] als STR_Item). Plätze nebeneinander entlang der Tisch-Längsachse (Y),
 //   Abstand Spacing, Höhe TableHeight. Aufgehobenes kommt also nach höchstens RespawnSeconds wieder, für beide Spieler.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_test_tisch.mjs   (Editor offen, kein Play)
@@ -47,7 +50,7 @@ await writeFn("AshSpawnSlot", [["Index", "int"]], `(fn AshSpawnSlot (Index)
   (bind off (- (* (Math|Conversions|ToFloat(Integer) Index) sp) (/ (* (Math|Conversions|ToFloat(Integer) (- n 1)) sp) 2.0)))
   (bind loc (Math|Transform|TransformLocation :T (Transformation|GetActorTransform)
               :Location (Math|Vector|MakeVector :X 0.0 :Y off :Z (Variables|Default|GetTableHeight))))
-  ; liegt ein Gegenstand dieser Sorte (gleiche DT_Items-Zeile) beim Tisch (150 cm um die Mitte)? Dann Physik aus und zurück auf
+  ; liegt ein Gegenstand dieser Sorte (gleiche DT_Items-Zeile) beim Tisch (250 cm um die Mitte)? Dann Physik aus und zurück auf
   ; seinen Platz (ESRPG lässt neue Gegenstände mit Physik fallen, sie verrollten oder fielen durch den Boden)
   (bind (h a c du de) (Utilities|Struct|BreakSTRItem (Utilities|Array|Get(acopy) items Index)))
   (bind (dt want) (Utilities|Struct|BreakDataTableRowHandle h))
@@ -56,22 +59,32 @@ await writeFn("AshSpawnSlot", [["Index", "int"]], `(fn AshSpawnSlot (Index)
   (for x (Actor|GetAllActorsOfClass :ActorClass "${ITEM}")
     (bind (dt2 row2) (Utilities|Struct|BreakDataTableRowHandle (Class|BPItem|GetItemHandle :self x)))
     (if (and (not (Variables|Default|GetFound))
-             (and (== row2 want) (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self x) center) 150.0)))
+             (and (== row2 want) (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self x) center) 250.0)))
       (Variables|Default|SetFound true)
       (Physics|SetSimulatePhysics :self (Class|BPItem|GetStaticMesh :self x) :bSimulate false)
-      (Transformation|SetActorLocation :self x :NewLocation loc :bSweep false :bTeleport true)))
-  (if (not (Variables|Default|GetFound))
+      ; Unterkante des Gegenstands genau auf die Tischplatte (TableHeight liegt 20 cm darüber, damit nichts im Tisch erscheint)
+      (bind xl (Transformation|GetActorLocation :self x))
+      (bind (org ext) (Collision|GetActorBounds :self x :bOnlyCollidingComponents false :bIncludeFromChildActors false))
+      (bind restZ (+ (- (.z loc) 20.0) (- (.z xl) (- (.z org) (.z ext)))))
+      (Transformation|SetActorLocation :self x :NewLocation (Math|Vector|MakeVector :X (.x loc) :Y (.y loc) :Z restZ)
+        :bSweep false :bTeleport true)))
+  ; neu legen nur der Server; aufräumen (oben) jeder Rechner, denn ESRPG gleicht die Lage der Gegenstände nicht ab
+  (if (and (not (Variables|Default|GetFound)) (Networking|HasAuthority))
     (Utilities|Array|Clear (Variables|Default|GetTmp))
     (Utilities|Array|Add (Variables|Default|GetTmp) (Utilities|Array|Get(acopy) items Index))
     (bind gi (Utilities|Casting|CastToBP_GameInstance :Object (Game|GetGameInstance))
       (:then
-        (Game|SpawnItems :self gi :Items (Variables|Default|GetTmp) :Location loc :MinRange 0.0 :MaxRange 0.0 :MinHeight 0.0 :MaxHeight 0.0))
+        (Game|SpawnItems :self gi :Items (Variables|Default|GetTmp) :Location loc :MinRange 0.0 :MaxRange 0.0 :MinHeight 0.0 :MaxHeight 0.0)
+        ; 1 s später aufräumen (Physik aus, auf den Platz), bevor er weit wegrollt
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshTidy" :Time 1.0 :bLooping false))
       (:CastFailed))))`);
 
+await writeFn("AshTidy", [], `(fn AshTidy ()
+  (CallFunction|AshRefill))`);
+
 await writeFn("AshRefill", [], `(fn AshRefill ()
-  (if (Networking|HasAuthority)
-    (for i (range (Utilities|Array|Length (Variables|Default|GetItems)))
-      (CallFunction|AshSpawnSlot :Index i))))`);
+  (for i (range (Utilities|Array|Length (Variables|Default|GetItems)))
+    (CallFunction|AshSpawnSlot :Index i)))`);
 
 {
   const graph = { refPath: `${BP}:EventGraph` };
