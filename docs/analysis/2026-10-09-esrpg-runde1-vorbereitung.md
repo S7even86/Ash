@@ -1,5 +1,7 @@
 # ESRPG-Abbau Runde 1 – Bestandsaufnahme (09.10.2026, Abend)
 
+Gehört als **Stufe 0** zum Plan `2026-10-09-esrpg-widgets-abloesen.md` (S7even 09.10.); weitere Löschrunden folgen dort nach jeder Stufe.
+
 Entscheidung 0009: ESRPG eingefroren, ersetzte Inhalte rundenweise löschen, Demo-Karten zuerst. Hier nur die **Liste** – gelöscht
 ist nichts. Werkzeug: `Tools/list_esrpg_unused.py` (Asset-Registry, harte und weiche Verweise, rekursiv ab allen `/Game/Ash`-Paketen und
 den Pfaden in den Projekt-Konfigurationen). Vollständige Liste: `docs/analysis/2026-10-09-esrpg-unbenutzt-liste.txt`.

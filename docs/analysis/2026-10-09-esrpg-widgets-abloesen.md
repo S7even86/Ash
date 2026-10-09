@@ -41,6 +41,7 @@ TryDropItemFromSlot, StartCrafting, CancelCrafting, Respawn …) auslösen.
 
 | Stufe | Was | Aufwand | Gewinn |
 |---|---|---|---|
+| **0** | **Löschrunde 1:** ESRPG-Demo-Karten und alles, was nur sie brauchen (521 Pakete, 215 MB, davon Karten 142 MB). Spiel braucht nichts davon. Bestandsaufnahme und Ablauf: `2026-10-09-esrpg-runde1-vorbereitung.md`. | ½ Std. | 215 MB weniger, schnellere Editor-Suche; kein Risiko fürs Spiel |
 | **1** | **Menüs ohne ESRPG-Optik:** eigene Spielstand-Liste (Laden in Hauptmenü und Pause) aus `GetSingleplayer/MultiplayerGameSaves_BPI` + Löschen/Laden per BPI; Einstellungen und Sitzungen ebenso. `WBP_AshMainMenu` bleibt Kind, zeigt aber keine ESRPG-Teile mehr. | ½–1 Tag | kein „Load Game/Back“, kein Restyle-Takt im Menü |
 | **2** | **Herstellen ohne `UI_CraftingList`/`UI_CraftingQueue`:** eigene Rezeptliste (Gruppen zuklappbar, Status, Qualität) aus `GetAvailableBlueprints` + AC_AshProfessions, eigene Warteschlange aus `GetBlueprintsQueue`; Starten/Abbrechen über die vorhandenen BPI-Befehle. | 1–2 Tage | `RegroupRecipes`/`StyleRecipe`/Sweep für Herstellen entfallen; eigene Funktionen leicht ergänzbar |
 | **3** | **Eigenes Fach-Widget `WBP_AshSlot`:** zeigt einen Platz eines `BP_ContainerComponent` (Symbol, Anzahl, Haltbarkeit, Qualität, Bauteil-Tönung, Tooltip), Ziehen/Ablegen/Rechtsklick lösen die ESRPG-Befehle aus. Danach Inventar, Schnellleiste, Ausrüstung, Werkbank/Lagerfeuer/Truhe/Grab, Handel damit. | 3–5 Tage | größter Gewinn: kein Umfärben, beliebige Fachgröße, kein `SetSlotColumns`/ScaleBox, Mitspieler-sicher wie heute |
@@ -50,6 +51,11 @@ TryDropItemFromSlot, StartCrafting, CancelCrafting, Respawn …) auslösen.
 Reihenfolge-Logik: Stufe 1 und 2 sind klein, sofort sichtbar und senken die Takte; Stufe 3 ist das Herzstück und erst sinnvoll,
 wenn das Gegenstands-BP-Vorhaben (Plan 2026-10-08, „Start auf Zuruf“) entschieden ist, weil beide die Gegenstandsdarstellung
 anfassen. Jede Stufe endet mit grünen `check_windows`/`check_menus` und einem Handtest.
+
+**Löschen gehört zum selben Plan (S7even 09.10.):** Nach jeder Stufe 1–5 läuft `Tools/list_esrpg_unused.py` neu; was die Stufe
+freigemacht hat (z. B. nach Stufe 2 `UI_CraftingList`/`UI_CraftingQueue`, nach Stufe 5 die ESRPG-UI-Ordner), wird als nächste
+Löschrunde mit demselben Ablauf wie Runde 1 entfernt (Git-Tag vorher, Editor-Löschen mit Verweis-Prüfung, Kompilieren, Prüfungen,
+Eintrag in `docs/esrpg-changes.md`). Gelöscht wird jeweils erst nach S7evens Ja.
 
 ## 4. Vorsichtsregeln
 
@@ -61,6 +67,7 @@ anfassen. Jede Stufe endet mit grünen `check_windows`/`check_menus` und einem H
 
 ## 5. Fragen an S7even
 
-1. Passt die Richtung (Stufe 1 → 5), oder lieber Weg A behalten und nur härten?
+1. Passt die Richtung (Stufe 0 → 5), oder lieber Weg A behalten und nur härten?
+   Stufe 0 (Löschrunde 1) kann unabhängig davon jederzeit laufen.
 2. Stufe 1 und 2 jetzt (vor Paket 9/10) oder nach dem Slice?
 3. Stufe 3 zusammen mit den eigenen Gegenstands-BPs planen?
