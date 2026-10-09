@@ -28,3 +28,18 @@ Vorschau (verbindlich): `docs/tests/seiten/ash-herstellen-vorschau.html` (Artifa
 - Brennstoff: Zeitgeber ist privat (Task 4) → Leiste aus Brennstoffmenge/Verbrauch schätzen oder nur an/aus + Menge zeigen; ehrlich im Bericht.
 - Prüfung: `check_windows.py` Herstellen-Schritte anpassen (von Hand, Werkbank mit Reparieren, Lagerfeuer); Bilder `herstellen-hand`,
   `herstellen-werkbank`, `herstellen-lagerfeuer`.
+
+## Fassung 3 – S7even 09.10. „passt so“ (Abnahme fe11, fe12, fe13)
+Vorschau (verbindlich): `docs/tests/seiten/ash-herstellen-v3-vorschau.html` (Artifact 8JdrVuijSNpFPHctDDFBuj, gebaut von
+`Tools/build_herstellen_v3.py`). Ändert gegenüber Fassung 2 nur die Mitte und die Fußzeile:
+- **Werkbank:** oben „Dein Rucksack“ und „Werkbank“ nebeneinander, je **4 Fächer breit** (größere Fächer); im Werkbank-Kasten unten
+  die Knöpfe **Reparieren (R)** für den gewählten beschädigten Gegenstand und **Alles reparieren**. Darunter die **Warteschlange** über
+  die ganze Mittelbreite (Felder, Klick auf einen Auftrag bricht ihn ab, Alle · 10 · Leeren). Rechts das Rezept **wie von Hand**
+  (ohne Warteschlange, ohne Reparieren).
+- **Lagerfeuer (und Ofen):** derselbe Aufbau; rechts neben dem Rucksack das Feuer mit Brennstoffleiste, Brennstoff- und Koch-Fächern.
+- **Von Hand:** Rucksack über die ganze Mittelbreite (7 breit), darunter neu die Warteschlange „Aus der Hand“ (Herstell-Bauteil der Figur).
+- **Schnellleiste:** kein eigener Kasten im Fenster – sie bleibt an ihrem HUD-Platz unten in der Mitte (9 + Lichtplatz) und ist bei
+  offenem Herstellen-Fenster sichtbar und bedienbar (ziehen zwischen Rucksack und Leiste). Die Spalten enden darüber; die Tastenhinweise
+  stehen links („Q/E Reiter · Esc Zurück“) und rechts („Enter Herstellen · F Anheften · R Reparieren“) neben ihr.
+- **Skalierung:** Entwurf für 1920 × 1080, DPI-Regel kürzeste Seite (720 p 0,67 · 1080 p 1 · 1440 p 1,33 · 2160 p 2); bei 21:9 wird die
+  Mittelspalte breiter (beim Bau prüfen).
