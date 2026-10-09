@@ -586,6 +586,11 @@ Berufsstufe herstellen, „meisterhaft“ nur mit einem gefundenen Bauplan.
 | gut | × 1,5 | × 1,2 | × 1,5 (aufgerundet) |
 | meisterhaft | × 2 | × 1,4 | × 2 |
 
+**Zum Testen:** im Spiel Konsole `ke * AshTestBeruf Holz 2` setzt den eigenen Beruf sofort auf eine Stufe und lernt alle
+Rezepte bis dahin (Berufe `Holz`, `Leder`, `Schmieden`; Stufe 1–5). Im Koop im Fenster des Gastgebers eingeben. Danach steht
+z. B. „Stein-Beil (gut)“ im Herstellen-Fenster. Zurücksetzen geht damit nicht (eine niedrigere Stufe vergisst keine Rezepte) –
+dafür Play neu starten. Prüfung: `Tools/run_check.sh Tools/check_test_beruf.py ASH-BERUFCHECK`.
+
 Welche Gegenstände Qualitätsstufen haben: `Tools/ash_tables/ash_quality.csv` (30 Werkzeuge, Waffen, Kleidung). Die Faktoren stehen in
 `Tools/ash_tables/apply_quality.py` (LEVELS); nach einer Änderung lässt Claude `apply_quality.py` laufen, dann entstehen alle
 Qualitätszeilen neu. Reparatur an der Werkbank: Abschnitt 16.
