@@ -74,11 +74,29 @@ def part(a, name):
 
 
 def basin_center():
-    # Marker auf der Wasseroberfläche in der Beckenmitte (tiefer Teil)
+    # Mitte des tiefen Teils auf Spiegelhöhe. Marker AshWaterTestCenter gibt Spiegel und Linie vor; S7even hat das Becken
+    # umgebaut (09.10.: unter dem Marker ist es flach) – darum entlang der Marker-Linie in X den Boden abtasten und die Mitte
+    # der Stellen nehmen, an denen er mindestens 2,5 m unter dem Spiegel liegt
+    if "center" in st["m"]:
+        return st["m"]["center"]
     found = unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshWaterTestCenter")
     if not found:
         raise RuntimeError("kein Testbecken (Marker mit Tag AshWaterTestCenter fehlt) – Tools/setup_water_test.py ausführen")
-    return found[0].get_actor_location()
+    m = found[0].get_actor_location()
+    o, e = water_actor().get_actor_bounds(False)
+    skip = water_actors() + list(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Character))
+    deep = []
+    for i in range(int(2 * e.x / 50.0)):
+        x = o.x - e.x + 50.0 + 50.0 * i
+        hit = unreal.SystemLibrary.line_trace_single(worlds()[0], unreal.Vector(x, m.y, m.z + 100.0), unreal.Vector(x, m.y, m.z - 1000.0),
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, skip, unreal.DrawDebugTrace.NONE, True)
+        if hit and m.z - hit.to_tuple()[4].z >= 250.0:
+            deep.append(x)
+    if not deep:
+        raise RuntimeError("Testbecken: keine Stelle mit 2,5 m Tiefe auf der Marker-Linie")
+    st["m"]["center"] = unreal.Vector(deep[len(deep) // 2], m.y, m.z)
+    print(f"{TAG} tiefer Teil: Mitte x {st['m']['center'].x:.0f} (Marker x {m.x:.0f}, {len(deep)} tiefe Stellen)")
+    return st["m"]["center"]
 
 
 def mode(ch):
@@ -1315,15 +1333,6 @@ def target(ch):
 
 def auf_start():
     to_shallow(host())
-    st["m"]["depth"] = 40.0
-
-
-def auf_dive():
-    # tiefer Teil (Boden 3 m unter dem Spiegel ab x -1800); ohne Tauch-Taste steigt die Figur auf – jedes Bild festhalten
-    st["hold"] = (st["t"] + 4.0, -150.0, -700.0)
-    put(host(), -700.0, -150.0)
-    st["m"]["depth"] = 200.0                         # Boden der Beckenmitte liegt rund 3 m unter dem Spiegel
-    st["m"]["dive"] = True
 
 
 def auf_aim():
@@ -1340,8 +1349,8 @@ def auf_water():
     ch = host()
     t = target(ch)
     cam, fwd = cam_ray()
-    # Stelle = wo der Blick depth cm unter dem Spiegel ankommt (Gegenstand schwebt dort, Physik aus)
-    z = shallow().z - st["m"]["depth"]
+    # Stelle = wo der Blick 40 cm unter dem Spiegel ankommt (Gegenstand schwebt dort, Physik aus)
+    z = shallow().z - 40.0
     k = (z - cam.z) / fwd.z if fwd.z < -0.05 else 0.0
     st["m"]["spot"] = cam + fwd * k
     o, e = water_actor().get_actor_bounds(False)
@@ -1350,7 +1359,7 @@ def auf_water():
     if not inside:
         raise RuntimeError("Blick-Stelle liegt nicht im Becken – Testaufbau anpassen")
     print(f"{TAG} Blick ins Wasser ohne Gegenstand: Ziel {t}")
-    if not st["m"].get("dive") and (not t or "AshWaterVolume" not in t):     # getaucht liegt kein Spiegel im Blick
+    if not t or "AshWaterVolume" not in t:
         err(f"ohne Gegenstand zielt E nicht aufs Wasser ({t})")
     # Gegenstand: einer der Test-Tisch-Gegenstände (BP_Item, liegt fest) wird an die Stelle versetzt – auf dem Host = Server
     items = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.load_asset(ITEM_CLS).generated_class())
@@ -1360,7 +1369,16 @@ def auf_water():
     st["m"]["row"] = str(it.get_editor_property("ItemHandle").get_editor_property("row_name"))
     st["m"]["amt"] = it.get_editor_property("Amount")
     it.set_actor_location(st["m"]["spot"], False, True)
+    st["m"]["item"] = it
     st["m"]["w0"] = count(ch, st["m"]["row"])
+
+
+def auf_look():
+    # genau auf die Mitte des Modells schauen (der Ursprung einer Fackel liegt neben dem dünnen Stiel)
+    mesh = st["m"]["item"].get_component_by_class(unreal.StaticMeshComponent)
+    c = unreal.SystemLibrary.get_component_bounds(mesh)[0]
+    cam, _ = cam_ray()
+    pc_of(host()).set_control_rotation(unreal.MathLibrary.find_look_at_rotation(cam, c))
 
 
 def auf_item():
@@ -1374,7 +1392,7 @@ def auf_item():
                                                  False, [ch, water_actor()], unreal.DrawDebugTrace.NONE, True)
     hp = hit.to_tuple() if hit else None
     print(f"{TAG} Messung: SeeHit {wc.get_editor_property('SeeHit')}, SeeThrough {wc.get_editor_property('SeeThrough')}, SeeWater {wc.get_editor_property('SeeWater')}, "
-          f"Reichweite {rng}, Strahl ohne Wasser trifft {hp[9].get_name() if hp and hp[9] else None}")
+          f"Reichweite {rng}, Strahl ohne Wasser trifft {hp[9].get_actor_label() if hp and hp[9] else None} bei {hp[4] if hp else None}, Kamera {cam}")
     if not t or not t.startswith("BP_Item"):
         err(f"Gegenstand unter Wasser wird nicht anvisiert ({t})")
         return
@@ -1388,15 +1406,14 @@ def auf_check():
     print(f"{TAG} nach E: {row} {st['m']['w0']} -> {w1} (erwartet +{amt}), Ziel danach {t} (erwartet wieder Wasser)")
     if w1 != st["m"]["w0"] + amt:
         err(f"aufgehoben: {row} {st['m']['w0']} -> {w1}, erwartet +{amt}")
-    if not st["m"].get("dive") and (not t or "AshWaterVolume" not in t):
+    if not t or "AshWaterVolume" not in t:
         err(f"nach dem Aufheben zielt E nicht wieder aufs Wasser ({t})")
 
 
 PARTS = {
     # Figur watet, schaut zur Beckenmitte auf eine Stelle 40 cm unter dem Spiegel: erst Wasser als Ziel, mit Gegenstand dort der Gegenstand;
     # E hebt ihn auf, danach ist wieder das Wasser das Ziel
-    "aufheben_tauchen": [(12.0, auf_dive), (12.5, auf_aim), (13.5, auf_water), (14.1, auf_item), (15.3, auf_check), (16.0, None)],
-    "aufheben": [(12.0, auf_start), (14.0, auf_aim), (15.0, auf_water), (15.6, auf_item), (16.8, auf_check),
+    "aufheben": [(12.0, auf_start), (14.0, auf_aim), (15.0, auf_water), (15.1, auf_look), (15.7, auf_item), (16.9, auf_check),
                  (17.0, None)],
     "tod": [(12.0, tod_start), (14.0, tod_a), (16.5, tod_b), (17.0, None)],
     "ausdauer": [(12.0, ausdauer_start), (16.0, ausdauer_a), (26.0, ausdauer_b), (32.0, ausdauer_c), (38.0, ausdauer_d), (39.0, None)],
@@ -1454,7 +1471,7 @@ def tick(dt):
     if hold and les.is_in_play_in_editor():
         if st["t"] < hold[0]:
             try:
-                put(host(), hold[2] if len(hold) > 2 else 0.0, hold[1])
+                put(host(), 0.0, hold[1])
             except Exception:
                 pass
         else:
