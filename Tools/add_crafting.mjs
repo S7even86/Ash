@@ -559,6 +559,49 @@ const PROF_C = `${PROF}_C`;
   await compile(PROF);
 }
 
+// ---------- 3c) Zutaten gemischt aus Werkbank-Fach und Inventar (S7even 09.10., Abnahme cf9) ----------
+// ESRPG BP_CraftingComponent.StartCrafting nimmt alle Zutaten aus dem Fach der Station ODER alle aus dem Inventar, nie gemischt.
+// MixIngredients läuft auf dem Server direkt davor (Aufruf in StartCrafting_Server, Abschnitt 4): reicht keiner der beiden allein,
+// aber beide zusammen, legt es je Zutat genau die fehlende Menge aus dem Inventar ins Fach – ESRPG findet dann alles im Fach.
+// ponytail: ist das Fach voll, fällt der Überschuss neben die Station (TryAddItemsOrDrop) und ESRPG startet nicht – selten, sichtbar.
+{
+  const OWNER = "(Components|GetOwner)";
+  const STR_BLUEPRINT = { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_Blueprint.STR_Blueprint" };
+  await writeFn(PROF, "MixIngredients", [["Craft", { class: CRAFT_C }], ["Blueprint", STR_BLUEPRINT], ["Amount", "int"]], `(fn MixIngredients (Craft Blueprint Amount)
+  ; Server, vor ESRPG StartCrafting an einer Station: fehlende Zutaten aus dem Inventar ins Fach legen (siehe Kopf Abschnitt 3c)
+  (bind owner (Components|GetOwner :self Craft))
+  (if (Utilities|ClassIsChildOf :TestClass (Utilities|GetClass owner) :ParentClass "/Script/Engine.Pawn")
+    (return))
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
+    (:then
+      (bind inv (Class|BPCharacterPlayer|GetInventoryContainer :self ch))
+      (bind station (Utilities|Casting|CastToBP_ContainerComponent :Object (Actor|GetComponentbyClass :self owner :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent.BP_ContainerComponent_C"))
+        (:then
+        (bind (id nm d ic res req rt xp tags) (Utilities|Struct|BreakSTRBlueprint Blueprint))
+        (Utilities|Array|Clear (Variables|Default|GetTempCost))
+        (for r req
+          (bind (h a c du de) (Utilities|Struct|BreakSTRItem r))
+          (Utilities|Array|Add (Variables|Default|GetTempCost) (Utilities|Struct|MakeSTRItem h (* a Amount) -1 -1.0 -1.0)))
+        (if (or (Container|Items|CheckRequiredItems :self station :RequiredItems (Variables|Default|GetTempCost))
+                (Container|Items|CheckRequiredItems :self inv :RequiredItems (Variables|Default|GetTempCost)))
+          (return))
+        (bind sl (Container|Items|GetItemList :self station))
+        (bind il (Container|Items|GetItemList :self inv))
+        (for r (Variables|Default|GetTempCost)
+          (bind (h2 need c2 du2 de2) (Utilities|Struct|BreakSTRItem r))
+          (bind (dt row) (Utilities|Struct|BreakDataTableRowHandle h2))
+          (bind (inStation f1) (Utilities|Map|Find sl row))
+          (bind (inInv f2) (Utilities|Map|Find il row))
+          (bind miss (- need inStation))
+          (if (and (> miss 0) (>= inInv miss))
+            (bind one (Utilities|Array|MakeArray (Utilities|Struct|MakeSTRItem h2 miss -1 -1.0 -1.0)))
+            (Container|Items|RemoveRequiredItems :self inv :RequiredItems one)
+            (Container|Items|TryAddItemsorDrop :self station :Items one))))
+        (:CastFailed)))
+    (:CastFailed)))`);
+  await compile(PROF);
+}
+
 // ---------- 4) ESRPG BP_PlayerManagerComponent: Starten/Abbrechen an Stationen meldet sich bei AC_AshProfessions ----------
 // Eingriff in ESRPG (docs/esrpg-changes.md, Sicherung Ash/Saved/VendorBackup/2026-10-06-crafting). Original (06.10. abgelesen):
 //   StartCrafting_Server = (Crafting|StartCrafting (GetCurrentCraftingComponent) Blueprint Amount (GetPlayerInventory))
@@ -575,6 +618,7 @@ const PROF_C = `${PROF}_C`;
   (bind ap ${AP}
     (:then
       (bind n (Class|ACAshProfessions|PreStation :self ap :Craft cc))
+      (Class|ACAshProfessions|MixIngredients :self ap :Craft cc :Blueprint Blueprint :Amount Amount)
       ${START}
       (Class|ACAshProfessions|PostStation :self ap :Craft cc :LenBefore n))
     (:CastFailed

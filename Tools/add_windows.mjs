@@ -2536,7 +2536,6 @@ if (step("hud")) {
   ; Rezept rechts (WBP_AshRecipePanel, Herstellen Fassung 2): Bild (Ergebnis), Name, Art · Qualität, Beschreibung, Zutaten „Vorrat /
   ; Bedarf“ (Inventar + Fach der Station, Bedarf × Menge, grün wenn genug; ReqIDs für die grünen Rucksack-Fächer), Menge, Dauer,
   ; Werte; Knopf Anheften/Lösen; Reparieren (Werkbank) mit Kosten-Tooltip; Warteschlange „Werkbank · 1 läuft“; Stationskasten
-  ; ponytail: Vorrat = Inventar + Fach zusammen (ESRPG nimmt je Behälter alles oder nichts, RecipeStatus prüft das genau)
   (bind p ${HV("RecipePanel")})
   (bind sbox ${HV("StationBox")})
   (Class|WBPAshStationBox|Refresh :self sbox)
@@ -2658,24 +2657,22 @@ if (step("hud")) {
           (Variables|Default|SetTmpFlag true))))))`);
   await writeFn(WBP, "RecipeStatus", `(fn RecipeStatus (Recipe)
   ; Statuszeile: „ab Holz Stufe 2“ (Berufsstufe aus AC_AshProfessions zu niedrig, Zeile gedimmt), sonst grün „Alle Teile da“, wenn
-  ; alle Zutaten im Inventar ODER alle im Fach der Station liegen (so nimmt Ash sie beim Herstellen: Fach vor Inventar, nie
-  ; gemischt – wie ESRPG CheckRequiredItems je Behälter), sonst rot „Leder fehlt 1“ (erste fehlende Zutat im Inventar)
+  ; Inventar und Fach der Station zusammen reichen (Ash mischt seit 09.10.: AC_AshProfessions.MixIngredients legt Fehlendes aus
+  ; dem Inventar ins Fach), sonst rot „Leder fehlt 1“ (erste fehlende Zutat, Inventar + Fach gezählt)
   (bind (rid rname rdesc ricon results required rtime rxp rtags) (Utilities|Struct|BreakSTRBlueprint Recipe))
   (Variables|Default|SetTmpText ${TXT('""')})
   (Variables|Default|SetTmpFlag true)
-  (Variables|Default|SetTmpFlag2 (> (Utilities|Map|Length ${HV("StationItems")}) 0))
   (for r required
     (bind (handle amount charges dur decay) (Utilities|Struct|BreakSTRItem r))
     (bind (table rowName) (Utilities|Struct|BreakDataTableRowHandle handle))
     (bind (have found) (Utilities|Map|Find ${HV("InvItems")} rowName))
     (bind (more found2) (Utilities|Map|Find ${HV("StationItems")} rowName))
-    (if (< more amount)
-      (Variables|Default|SetTmpFlag2 false))
-    (if (< have amount)
+    (bind total (+ have more))
+    (if (< total amount)
       (Variables|Default|SetTmpFlag false)
       (if (Utilities|Text|TextIsEmpty ${HV("TmpText")})
-        (Variables|Default|SetTmpText ${TXT(FMT("craft_missing", STR("(ItemsLibrary|Property|GetItemName :Item (ItemsLibrary|Utility|MakeItems|MakeItemByHandle :ItemHandle handle))"), "(Utilities|String|ToString(Integer) (- amount have))"))}))))
-  (bind ok (or ${HV("TmpFlag")} ${HV("TmpFlag2")}))
+        (Variables|Default|SetTmpText ${TXT(FMT("craft_missing", STR("(ItemsLibrary|Property|GetItemName :Item (ItemsLibrary|Utility|MakeItems|MakeItemByHandle :ItemHandle handle))"), "(Utilities|String|ToString(Integer) (- amount total))"))}))))
+  (bind ok ${HV("TmpFlag")})
   (bind prof (Utilities|Casting|CastToAC_AshProfessions :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass ${PROF_C}))
     (:then
       (bind ri (Utilities|Array|FindItem (Class|ACAshProfessions|GetRecipeNames :self prof) rid))

@@ -32,6 +32,8 @@ Teile:
 #   nachlernen_tod – Durchsicht 06.10.: Holz-Erfahrung 150 ohne Lernen (alter Spielstand), Tod, „Wiederbeleben“ -> neue Figur,
 #           Stufe 2, Bogen nachgelernt und an der Werkbank angeboten
 #   koop_merkliste – Durchsicht 06.10.: Host-Truhe wird fertig, der Mitspieler klickt, bevor der Abgleich läuft -> je +5
+#   mischen / mischen_zuwenig – 09.10. (cf9): Truhe aus 10 Holz im Werkbank-Fach + 5 im Inventar startet; mit nur 4 im Inventar
+#           startet nichts und nichts wandert ins Fach
 """
 import sys
 import unreal
@@ -800,7 +802,44 @@ def km_d():
         err(f"Erfahrung falsch verteilt: Host +{h1 - h0:.0f}, Mitspieler +{m1 - m0:.0f}, erwartet je +5")
 
 
+# ---------------------------------------------------------------- Teil mischen (cf9, 09.10.)
+def inv_wood(pawn):
+    return part(pawn, "AshWater").call_method("DebugCountItem", ("Component_Wood",))
+
+
+def mix_start(in_station, in_inv):
+    def f():
+        _, mate = controllers_server()
+        pawn, cc = mate.get_controlled_pawn(), crafting_comp(bench(0))
+        st["m"]["w0"] = inv_wood(pawn)
+        prof(pawn).call_method("DebugGiveToStation", (cc, "Component_Wood", in_station, -1.0))
+        give(pawn, "Component_Wood", in_inv)
+        prof(pawn).call_method("DebugSetStation", (cc,))
+        prof(pawn).call_method("DebugStationCraft", ("Character_Chest", 1))
+    return f
+
+
+def mix_check(started, station_left, inv_used, label):
+    def f():
+        _, mate = controllers_server()
+        pawn, cc = mate.get_controlled_pawn(), crafting_comp(bench(0))
+        q = len(cc.call_method("GetBlueprintsQueue"))
+        s = scount("Component_Wood")[0]
+        print(f"{TAG} {label}: Warteschlange {q}, Holz im Fach {s} (erwartet {station_left}), Inventar {st['m']['w0']} -> {inv_wood(pawn)}")
+        if (q > 0) != started:
+            err(f"{label}: Auftrag {'nicht ' if started else ''}gestartet")
+        if s != station_left:
+            err(f"{label}: {s} Holz im Fach, erwartet {station_left}")
+        if inv_wood(pawn) != st["m"]["w0"] + (0 if started else inv_used):
+            err(f"{label}: Inventar-Holz {inv_wood(pawn)}, erwartet {st['m']['w0'] + (0 if started else inv_used)}")
+        prof(pawn).call_method("DebugSetStation", (None,))
+    return f
+
+
 PARTS = {
+    # Truhe = 15 Holz: 10 im Fach + 5 im Inventar startet (Fach leer, Inventar-Holz weg); 10 + 4 startet nicht, nichts wandert
+    "mischen": [(12.0, mix_start(10, 5)), (13.0, mix_check(True, 0, 5, "10 Fach + 5 Inventar")), (14.0, None)],
+    "mischen_zuwenig": [(12.0, mix_start(10, 4)), (13.0, mix_check(False, 10, 4, "10 Fach + 4 Inventar")), (14.0, None)],
     "mehrstufig": [(12.0, mehr_a), (14.0, mehr_b), (15.0, None)],
     "nachlernen_tod": [(12.0, tod_a), (15.0, tod_b), (21.0, tod_c), (22.0, None)],
     "koop_merkliste": [(12.0, km_a), (12.5, km_b), (21.0, km_c), (31.0, km_d), (32.0, None)],

@@ -26,7 +26,7 @@ Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf
 
 - [ ] **cf7** Beute gibt Leinen: Die Holzkiste im Tal und die Test-Kiste Werkzeug geben Leinen statt Stoff.
 - [ ] **cf8** Stroh herstellen: An der Werkbank: 2 Faser → 1 Stroh (2 s). Stroh brennt im Lagerfeuer.
-- [ ] **cf9** Dach aus Stroh: Ein Dach kostet 5 Holz und 6 Stroh, ein halbes Dach 3 und 4. Ohne Stroh lässt es sich nicht bauen. Aussehen ist noch das ESRPG-Holzdach.
+- [ ] **cf9** Dach aus Stroh: Ein Dach kostet 5 Holz, 6 Stroh und 1 Faser. Ohne Stroh lässt es sich nicht herstellen. Neu 09.10.: Zutaten dürfen verteilt liegen, z. B. Holz und Stroh im Werkbank-Fach, Faser im Inventar – das Rezept wird grün und lässt sich herstellen. Aussehen ist noch das ESRPG-Holzdach.
 - [ ] **cf10** Puppe, Komposter, Ställe: Übungspuppe, Komposter, Hühner- und Schweinestall brauchen Stroh statt Palmblättern.
 - [ ] **cf11** Knochenwaffen: Knochenhammer und Knochen-Stangenwaffe brauchen Knochen (Test-Kiste Paket 5).
 
