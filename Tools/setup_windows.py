@@ -188,7 +188,8 @@ SPEC = {   # [Variablen], [(Funktion, rein?, Eingänge, Ausgänge)]
                             ("SetHeader", False, [("Weight", TEXT), ("Coins", TEXT), ("ProfName", TEXT), ("Level", INT), ("Fraction", FLOAT), ("Extra", TEXT)], []),
                             ("CloseClicked", False, [], []),
                             ("SetRing", False, [("Active", INT)], [])]),
-    "WBP_AshGroupHeader": ([], [("Setup", False, [("Title", TEXT)], [])]),
+    "WBP_AshGroupHeader": ([("Group", INT)], [("Setup", False, [("Title", TEXT)], []), ("SetOpen", False, [("On", BOOL)], []),
+                                               ("Clicked", False, [], [])]),
     "WBP_AshCharacterValues": ([("HealthMID", MID), ("StaminaMID", MID)], [("Refresh", False, [], []), ("RefreshArmor", False, [], []),
                                                                           ("RefreshProfession", False, [], [])]),
     "WBP_AshFigure": ([], []),
@@ -257,7 +258,7 @@ ensure_vars(hud, HUD_WBP, [
     # Herstellen Fassung 2 (08.10.)
     ("CraftFilter", MINE("WBP_AshInvFilter")), ("RecipePanel", MINE("WBP_AshRecipePanel")), ("BagBox", MINE("WBP_AshStationBox")),
     ("CraftInvHolder", W("SizeBox")), ("CraftCount", INT), ("LastRecipe", NAME), ("ReqIDs", array(NAME)), ("StationSlots", array(ITEM_SLOT)),
-    ("RepairButton", MINE("WBP_AshActionButton")), ("AtBench", BOOL),
+    ("RepairButton", MINE("WBP_AshActionButton")), ("AtBench", BOOL), ("CollapsedGroups", array(INT)),   # 09.10.: zugeklappte Rezeptgruppen
     ("LastStation", obj("/Script/Engine.Actor")), ("StationRing", BOOL), ("RingBack", BOOL),   # Fix-Runde 1: Rückweg Ring -> Herstellen an der Station
 ])
 ensure_functions(hud, HUD_WBP, [
@@ -277,6 +278,7 @@ ensure_functions(hud, HUD_WBP, [
     ("RefreshHeader", False, [], []),
     ("StyleInventorySlots", False, [], []),
     ("RegroupRecipes", False, [], []),
+    ("ToggleGroup", False, [("Index", INT)], []),
     ("GroupOf", False, [("Recipe", STR_BLUEPRINT)], [("Group", INT)]),
     ("StyleRecipe", False, [("Entry", BLUEPRINT_W)], []),
     ("RecipeStatus", False, [("Recipe", STR_BLUEPRINT)], [("Status", TEXT), ("Ok", BOOL), ("Locked", BOOL)]),

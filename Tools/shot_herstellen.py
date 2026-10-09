@@ -60,7 +60,7 @@ def station(word):
     return f
 
 
-STEPS = [(5.0, hand), (6.0, hand_craft), (7.5, shot("hand")), (8.0, close), (9.0, station("Workbench")), (11.0, shot("werkbank")),
+STEPS = [(5.0, hand), (6.0, shot("inventar")), (6.5, hand_craft), (7.5, shot("hand")), (8.0, close), (9.0, station("Workbench")), (11.0, shot("werkbank")),
          (11.5, close), (12.5, station("Campfire")), (14.5, shot("lagerfeuer")), (15.0, close), (16.0, None)]
 
 

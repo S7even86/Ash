@@ -302,8 +302,14 @@ if (step("designer")) {
     ["HorizontalBox", "Footer", "Body", NOHIT, PAD(0, 0, 28, 16, { horizontalAlignment: "HAlign_Right" }), true],
     corner("CornerTL", "Left", "Top", 1, 1), corner("CornerTR", "Right", "Top", -1, 1), corner("CornerBL", "Left", "Bottom", 1, -1),
     corner("CornerBR", "Right", "Bottom", -1, -1)]);
-  await build(BPP("WBP_AshGroupHeader"), [["VerticalBox", "Root", null, DECO],
-    ["TextBlock", "TitleText", "Root", { text: "GRUPPE", ...DECO }, PAD(0, 12, 0, 4), true],
+  // 09.10.: Gruppenkopf zum Zuklappen – Knopf (Pfeil + Titel) über der Linie; der alte Aufbau ohne Knopf wird einmal abgebaut
+  // Setup kann noch auf abgebaute Elemente zeigen: vor dem Kompilieren leeren (Schritt widgets schreibt es neu)
+  for (const nd of await call("find_nodes", { graph: { refPath: `${BPP("WBP_AshGroupHeader")}:Setup` }, title: "" })) if (!/FunctionEntry|FunctionResult/.test(nd.refPath)) await call("delete_node", { node: nd });
+  if (!(await tree(BPP("WBP_AshGroupHeader"))).some(w => w.widgetName === "Btn")) await drop(BPP("WBP_AshGroupHeader"), ["TitleText", "Line", "LineBox"]);
+  await build(BPP("WBP_AshGroupHeader"), [["VerticalBox", "Root", null, NOHIT],
+    ["Button", "Btn", "Root", null, PAD(0, 8, 0, 2), true], ["HorizontalBox", "Row", "Btn", DECO, { horizontalAlignment: "HAlign_Fill" }],
+    ["TextBlock", "Arrow", "Row", { text: "–", ...DECO }, PAD(0, 0, 8, 0, MID_V), true],
+    ["TextBlock", "TitleText", "Row", { text: "GRUPPE", ...DECO }, { ...MID_V, ...GROW }, true],
     ["SizeBox", "LineBox", "Root", { ...SIZE(null, 1), ...DECO }, PAD(0, 0, 0, 6)], ["Image", "Line", "LineBox", DECO, null, true]]);
   const VALUE_ROWS = (parent, n, prefix = "") => Array.from({ length: n }, (_, i) => [
     ["HorizontalBox", `${prefix}Row${i}`, parent, DECO, PAD(0, 3, 0, 3)],
@@ -359,11 +365,12 @@ if (step("designer")) {
     ["HorizontalBox", "Hints", "Col", NOHIT, PAD(28, 0, 28, 18, { horizontalAlignment: "HAlign_Center" }), true]]);
   // Filterzeile über dem Inventar-Raster: 8 Symbol-Knöpfe (Tooltip = Name) + Suchfeld
   await build(BPP("WBP_AshInvFilter"), [["HorizontalBox", "Root", null, NOHIT, null, true],
-    ...Array.from({ length: 8 }, (_, i) => [["Button", `FBtn${i}`, "Root", null, PAD(0, 0, 4, 0, MID_V), true],
+    // 09.10. (S7even: Suchfeld ragte in allen Fenstern über die linke Spalte): Knöpfe ohne Innenrand, Suchfeld füllt den Rest
+    ...Array.from({ length: 8 }, (_, i) => [["Button", `FBtn${i}`, "Root", { widgetStyle: { normalPadding: { left: 2, top: 2, right: 2, bottom: 2 }, pressedPadding: { left: 2, top: 2, right: 2, bottom: 2 } } }, PAD(0, 0, 4, 0, MID_V), true],
       ["SizeBox", `FIconBox${i}`, `FBtn${i}`, { ...SIZE(20, 20), ...DECO }, PAD(4, 4, 4, 4, CENTER)], ["Image", `FIcon${i}`, `FIconBox${i}`, DECO, null, true]]).flat(),
-    ["Spacer", "Gap", "Root", null, GROW],
-    ["Border", "SearchBack", "Root", { padding: { left: 8, top: 4, right: 8, bottom: 4 } }, MID_V, true],
-    ["SizeBox", "SearchSize", "SearchBack", SIZE(140, null)], ["HorizontalBox", "SearchRow", "SearchSize", NOHIT],
+    ["Spacer", "Gap", "Root", null, { size: { value: 1.0, sizeRule: "Automatic" } }],
+    ["Border", "SearchBack", "Root", { padding: { left: 8, top: 4, right: 8, bottom: 4 } }, { ...MID_V, ...GROW }, true],
+    ["SizeBox", "SearchSize", "SearchBack", { bOverride_WidthOverride: false, minDesiredWidth: 60, bOverride_MinDesiredWidth: true }], ["HorizontalBox", "SearchRow", "SearchSize", NOHIT],
     ["SizeBox", "SIconBox", "SearchRow", { ...SIZE(14, 14), ...DECO }, MID_V], ["Image", "SearchIcon", "SIconBox", DECO, null, true],
     ["EditableText", "SearchText", "SearchRow", { hintText: "Suchen …", widgetStyle: { font: { fontObject: "/Game/Ash/UI/Style/F_AshSourceSans.F_AshSourceSans", typefaceFontName: "Regular", size: 15 } } },
       { ...PAD(6, 0, 0, 0, MID_V), ...GROW }, true]]);
@@ -619,11 +626,21 @@ if (step("widgets")) {
   if (go("WBP_AshGroupHeader")) {
     const B = "WBP_AshGroupHeader", E = n => WV(B, n);
     await writeFn(BPP(B), "Setup", `(fn Setup (Title)
-  ; Gruppenkopf Gold in Versalien (Oswald 17) mit feiner Linie
+  ; Gruppenkopf Gold in Versalien (Oswald 17) mit feiner Linie; ganzer Kopf ist ein durchsichtiger Knopf (Klick klappt die Gruppe zu/auf)
   ${STYLE}
   (Widget|SetText(Text) :self ${E("TitleText")} :InText ${UP("Title")})
   ${STYLE_TEXT(E("TitleText"), "Titel", "17.0", "sGold")}
+  ${STYLE_TEXT(E("Arrow"), "Titel", "17.0", "sGold")}
+  (Class|BFLAshUI|RestyleButton :Button ${E("Btn")})
+  (Button|Appearance|SetBackgroundColor :self ${E("Btn")} :InBackgroundColor "(R=1.0,G=1.0,B=1.0,A=0.0)")
   ${TINT(E("Line"), "sLineSoft")})`);
+    await writeFn(BPP(B), "SetOpen", `(fn SetOpen (On)
+  ; Zeichen: – offen, + zugeklappt (Oswald hat keine Pfeile ▾/▸, 09.10.)
+  (Widget|SetText(Text) :self ${E("Arrow")} :InText ${TXT(`(select On "–" "+")`)}))`);
+    await writeFn(BPP(B), "Clicked", `(fn Clicked ()
+  ; Klick -> WBP_AshHUD.WindowAction(Grp<Gruppe>)
+  ${HUDCALL("WindowAction", `:Action (Utilities|String|StringToName (Utilities|String|Append "Grp" (Utilities|String|ToString(Integer) ${HV("Group")})))`)})`);
+    await bindClick(BPP(B), "Btn", "Clicked");
     await compile(BPP(B));
   }
   // Werte (Inventar rechts)
@@ -2087,6 +2104,7 @@ if (step("hud")) {
     (if (> ${HV("TmpInt")} 0)
       (Interfaces|BPIPlayer|ItemsAndResources|StartCraftingBPI(Message) :self ${OWNER} :Blueprint bp :Amount ${HV("TmpInt")}))))`);
   await ensureFn(WBP, "RepairAllAtBench");
+  await ensureFn(WBP, "ToggleGroup");
   await writeFn(WBP, "WindowAction", `(fn WindowAction (Action)
   ; Knöpfe der Fenster (WBP_AshActionButton, Kreuz, Reiter, Zeilen) und Fenster-Tasten
   (bind a (Utilities|String|ToString(Name) Action))
@@ -2102,6 +2120,8 @@ if (step("hud")) {
       (CallFunction|RepairPicked)
     (elif (Utilities|String|EqualExactly(String) a "RepairAll")
       (CallFunction|RepairAllAtBench)
+    (elif (Utilities|String|StartsWith :SourceString a :InPrefix "Grp")
+      (CallFunction|ToggleGroup :Index (Utilities|String|StringToInteger (Utilities|String|RightChop :SourceString a :Count 3)))
     (elif (Utilities|String|StartsWith :SourceString a :InPrefix "Amt")
       (Variables|Default|SetCraftCount (Math|Integer|Clamp(Integer) (+ ${HV("CraftCount")} (select (Utilities|String|EqualExactly(String) a "AmtUp") 1 -1)) 1 99))
     (elif (Utilities|String|EqualExactly(String) a "Sort")
@@ -2131,7 +2151,7 @@ if (step("hud")) {
                     (CallFunction|CraftAmount :Limit 10)
                     (elif (Utilities|String|EqualExactly(String) a "CraftClear")
                       (for i (range (Utilities|Array|Length (Class|UICraftingQueue|GetQueueBlueprintWidgets :self ${UIHUD("CraftingQueue")})))
-                        (Interfaces|BPIPlayer|ItemsAndResources|CancelCraftingBPI(Message) :self ${OWNER} :IndexInQueue 0))))))))))))))))))))`);
+                        (Interfaces|BPIPlayer|ItemsAndResources|CancelCraftingBPI(Message) :self ${OWNER} :IndexInQueue 0)))))))))))))))))))))`);
   await writeFn(WBP, "RepairAllAtBench", `(fn RepairAllAtBench ()
   ; Knopf „Alles reparieren“ im Stationskasten (Fassung 3): wie der frühere Werkbank-Knopf (WBP_AshWorkbenchContainer.AshRepairAllClicked)
   (bind wbc (Utilities|Casting|CastToWBP_AshWorkbenchContainer :Object (Variables|State|GetLootContainerWidget))
@@ -2691,6 +2711,7 @@ if (step("hud")) {
                 (Variables|Default|SetTmpFlag true)
                 (bind h (UserInterface|CreateWidget :Class "${CLS("WBP_AshGroupHeader")}" :OwningPlayer ${OWNER}))
                 (Class|WBPAshGroupHeader|Setup :self h :Title (Utilities|Array|Get(acopy) ${HV("Groups")} g))
+                (Class|WBPAshGroupHeader|SetGroup :self h :Group g)
                 (Utilities|Array|Add ${HV("Sorted")} h))
               (Utilities|Array|Add ${HV("Sorted")} e)))
           (:CastFailed))))
@@ -2703,11 +2724,31 @@ if (step("hud")) {
   (for i (range (Utilities|Array|Length all))
     (bind w (Utilities|Array|Get(acopy) all (- (- (Utilities|Array|Length all) 1) i)))
     (if (Utilities|ClassIsChildOf :TestClass (Utilities|GetClass w) :ParentClass "${CLS("WBP_AshGroupHeader")}")
-      ${VIS("w", `(select ${HV("TmpFlag")} "HitTestInvisible" "Collapsed")`)}
+      ${VIS("w", `(select ${HV("TmpFlag")} "Visible" "Collapsed")`)}
       (Variables|Default|SetTmpFlag false)
       (else
         (if (Widget|IsVisible :self w)
-          (Variables|Default|SetTmpFlag true))))))`);
+          (Variables|Default|SetTmpFlag true)))))
+  ; zugeklappte Gruppen (09.10.): vorwärts, jeder Kopf setzt den Zustand seiner Gruppe, Einträge darunter werden ausgeblendet
+  ; (der Filter oben macht sie bei jedem Durchlauf erst wieder sichtbar)
+  (Variables|Default|SetTmpFlag2 false)
+  (for w all
+    (bind hdr (Utilities|Casting|CastToWBP_AshGroupHeader :Object w)
+      (:then
+        (bind shut (Utilities|Array|ContainsItem ${HV("CollapsedGroups")} (Class|WBPAshGroupHeader|GetGroup :self hdr)))
+        (Variables|Default|SetTmpFlag2 shut)
+        (Class|WBPAshGroupHeader|SetOpen :self hdr :On (not shut)))
+      (:CastFailed
+        (if ${HV("TmpFlag2")}
+          ${VIS("w", "Collapsed")})))))`);
+  await ensureFn(WBP, "ToggleGroup");
+  await writeFn(WBP, "ToggleGroup", `(fn ToggleGroup (Index)
+  ; Rezeptgruppe zu- bzw. aufklappen (Klick auf den Gruppenkopf), Liste sofort neu
+  (if (Utilities|Array|ContainsItem ${HV("CollapsedGroups")} Index)
+    (Utilities|Array|RemoveItem ${HV("CollapsedGroups")} Index)
+    (else
+      (Utilities|Array|AddUnique ${HV("CollapsedGroups")} Index)))
+  (CallFunction|RefreshCrafting))`);
   await writeFn(WBP, "RecipeStatus", `(fn RecipeStatus (Recipe)
   ; Statuszeile: „ab Holz Stufe 2“ (Berufsstufe aus AC_AshProfessions zu niedrig, Zeile gedimmt), sonst grün „Alle Teile da“, wenn
   ; Inventar und Fach der Station zusammen reichen (Ash mischt seit 09.10.: AC_AshProfessions.MixIngredients legt Fehlendes aus
