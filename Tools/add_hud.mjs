@@ -305,6 +305,7 @@ if (step("widgets")) {
   await ensureVar(BPP("WBP_AshSleepHint"), "Sleepers", "int");
   await ensureVar(BPP("WBP_AshSleepHint"), "Total", "int");
   await ensureVar(BPP("WBP_AshHotbarLabels"), "LightGhost", null, "/Script/UMG.Image");
+  await ensureVar(BPP("WBP_AshStatusRing"), "FullIsBad", "bool");
   await ensureFn(BPP("WBP_AshKeyHints"), "FlushRow");
   // PinnedRow setzt Task 4 (PinRecipe); instanz-editierbar, damit die Prüfung es aus Python setzen kann
   await call("set_variable_instance_editable", { blueprint: { refPath: BPP("WBP_AshPinnedRecipe") }, variable_name: "PinnedRow", instance_editable: true });
@@ -329,8 +330,9 @@ if (step("widgets")) {
   ${SETTEX(WV(B, "Icon"), "Icon")}
   (Variables|Default|SetRefFill -1.0))`);
     await writeFn(BPP(B), "SetValue", `(fn SetValue (NewFill)
-  ; Füllstand 0–1 (voll = gut); kritisch unter 25 %; merkt Zeitpunkt jeder Änderung ab 5 % (Dichte „Schlank“)
-  (bind crit (< NewFill 0.25))
+  ; Füllstand 0–1 (voll = gut, bei FullIsBad voll = schlecht); kritisch unter 25 % bzw. über 75 %; merkt Zeitpunkt jeder Änderung
+  ; ab 5 % (Dichte „Schlank“)
+  (bind crit (or (and ${HV("FullIsBad")} (> NewFill 0.75)) (and (not ${HV("FullIsBad")}) (< NewFill 0.25))))
   (Variables|Default|SetFill NewFill)
   (Variables|Default|SetCritical crit)
   ${SCALAR(HV("MID"), "Fill", "NewFill")}
@@ -349,10 +351,12 @@ if (step("widgets")) {
     await writeEvents(BPP(B), `(event UserInterface|EventConstruct
   ; Reihenfolge fest: Hunger, Durst, Temperatur, Nässe, Müdigkeit (HUD-Vorgabe §1)
   ${STYLE}
-  ${RINGS.map(([r, c, i]) => `(Class|WBPAshStatusRing|Setup :self ${R(r)} :Color ${c} :Icon ${ICON(i)})`).join("\n  ")})`);
+  ${RINGS.map(([r, c, i]) => `(Class|WBPAshStatusRing|Setup :self ${R(r)} :Color ${c} :Icon ${ICON(i)})`).join("\n  ")}
+  ; Nässe: voll = nass (S7even 09.10., Abnahme hu4)
+  (Class|WBPAshStatusRing|SetFullIsBad :self ${R("RingWet")} :FullIsBad true))`);
     await writeFn(BPP(B), "Refresh", `(fn Refresh ()
-  ; alle 0,1 s (WBP_AshHUD.HudTick); Kreis voll = gut: Hunger, Durst, Wärme (AC_AshTemperature.GetWarmth01), Trockenheit
-  ; (1 − AC_AshWater.Wetness/100), ausgeruht (1 − AC_AshFatigue.Fatigue/100)
+  ; alle 0,1 s (WBP_AshHUD.HudTick); Kreis voll = gut: Hunger, Durst, Wärme (AC_AshTemperature.GetWarmth01), ausgeruht
+  ; (1 − AC_AshFatigue.Fatigue/100); Nässe umgekehrt: voll = nass (AC_AshWater.Wetness/100)
   (bind pc (Widget|GetOwningPlayer))
   (bind pawn (Player|GetOwningPlayerPawn))
   (bind temp (Actor|GetComponentbyClass :self pawn :ComponentClass ${TEMP_C}))
@@ -364,7 +368,7 @@ if (step("widgets")) {
     (Class|WBPAshStatusRing|SetValue :self ${R("RingHunger")} :NewFill ${RATIO("hunger", "hmax")})
     (Class|WBPAshStatusRing|SetValue :self ${R("RingThirst")} :NewFill ${RATIO("thirst", "tmax")})
     (Class|WBPAshStatusRing|SetValue :self ${R("RingTemp")} :NewFill (Class|ACAshTemperature|GetWarmth01 :self temp))
-    (Class|WBPAshStatusRing|SetValue :self ${R("RingWet")} :NewFill (- 1.0 ${CLAMP01("(/ (Class|ACAshWater|GetWetness :self water) 100.0)")}))
+    (Class|WBPAshStatusRing|SetValue :self ${R("RingWet")} :NewFill ${CLAMP01("(/ (Class|ACAshWater|GetWetness :self water) 100.0)")})
     (Class|WBPAshStatusRing|SetValue :self ${R("RingFatigue")} :NewFill (- 1.0 ${CLAMP01("(/ (Class|ACAshFatigue|GetFatigue :self fatigue) 100.0)")})))
   ${RINGS.map(([r]) => `(CallFunction|ShowRing :Ring ${R(r)})`).join("\n  ")})`);
     await writeFn(BPP(B), "ShowRing", `(fn ShowRing (Ring)

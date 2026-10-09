@@ -487,9 +487,12 @@ add({
     ${SETV("Done", "true")}
     (CallFunction|Cleanup)
     (Interfaces|BPIPlayer|CharacterAndAttributes|RespawnBPI(Message) :self (Widget|GetOwningPlayer))
+    ; nur das Menü entfernen: der Bildschirm hängt als Kind darin und muss beim nächsten Tod mit ihm zurückkommen (fz12).
+    ; ponytail: liegt der Bildschirm ausnahmsweise selbst im Viewport (Menü-Wurzel kein Canvas), fehlt er ab dem zweiten Tod
     (if (Utilities|IsValidClass (Utilities|GetClass ${V("Host")}))
       (Widget|RemovefromParent :self ${V("Host")}))
-    (Widget|RemovefromParent :self self)))`],
+    (if (not (Utilities|IsValidClass (Utilities|GetClass (Widget|GetParent :self self))))
+      (Widget|RemovefromParent :self self))))`],
     ["Cleanup", `(fn Cleanup ()
   ${UNTIMER("Step")}
   (if (Utilities|IsValidClass (Utilities|GetClass ${V("PP")}))
@@ -507,11 +510,14 @@ add({
   graphs: [["AshBuild", `(fn AshBuild ()
   ; Weg A (Entscheidung 0008): ESRPG-Elemente bleiben im Baum (Knöpfe, Animation), werden ausgeblendet; der Ash-Bildschirm liegt
   ; vollflächig im Wurzel-Canvas (ist die Wurzel kein Canvas: eigener Viewport-Eintrag, das ESRPG-Menü selbst wird eingeklappt,
-  ; damit seine Knöpfe Hauptmenü/Beenden nicht unsichtbar klickbar bleiben)
+  ; damit seine Knöpfe Hauptmenü/Beenden nicht unsichtbar klickbar bleiben). Nur einmal je Menü (OnInitialized): ESRPG
+  ; BP_HUD_Game.CreateDeathMenu legt beim nächsten Tod DASSELBE Menü wieder in den Viewport; der Bildschirm bleibt dann als Kind
+  ; im Canvas und startet über sein eigenes EventConstruct neu (Respawn entfernt nur das Menü, Abnahme fz12 09.10.). Wurzel über FindRoot(BtnRespawn): EntryOf kennt UI_DeathMenu nicht,
+  ; darum lief bis 09.10. immer der Viewport-Weg
   (bind scr (UserInterface|CreateWidget :Class "${CLS("WBP_AshDeathScreen")}" :OwningPlayer (Widget|GetOwningPlayer)))
   (Class|WBPAshDeathScreen|SetHost :self scr :Host self)
   ${SETV("Screen", "scr")}
-  (bind root (Utilities|Casting|CastToCanvasPanel :Object (Class|BFLAshUI|EntryOf :UserWidget self))
+  (bind root (Utilities|Casting|CastToCanvasPanel :Object (Class|BFLAshUI|FindRoot :Widget (Variables|UI_DeathMenu|GetBtnRespawn)))
     (:then
       (for c (Widget|Panel|GetAllChildren :self root)
         ${VIS("c", "Collapsed")})
@@ -560,7 +566,8 @@ add({
 
 // ======================================================================================================================
 // Setz-Hinweis (§10): nur während der ESRPG-Platzierung (BP_BuildingComponent.BuildingObject gültig): Name des Teils,
-// „noch n im Stapel“, Tasten Leer Setzen · R Drehen · Esc Abbrechen; Flaggen-Zeile rot nur mit CanBuildHere (Paket 8, Soft).
+// „noch n im Stapel“, Tasten Klick Setzen · Mausrad Drehen · Esc Abbrechen (ESRPG: HotbarMainAction = linke Maustaste,
+// BuildingInput = Mausrad; Abnahme fz7 09.10.); Flaggen-Zeile rot nur mit CanBuildHere (Paket 8, Soft).
 add({
   name: "WBP_AshPlaceHint", vars: [["FlagBlocked", BOOL]],
   funcs: [["Refresh", false, [], []], ["SetInfo", false, [["PartName", TEXT], ["Count", INT], ["Blocked", BOOL]], []]],
@@ -594,8 +601,8 @@ add({
   ${SETTEXT(V("FlagText"), ST("w2_place_flag"))}
   ${STYLE_TEXT(V("FlagText"), "Fliess", "15.0", "sRed")}
   (Widget|Panel|ClearChildren :self ${V("Keys")})
-  ${KEYHINT(V("Keys"), ST("key_name_space"), ST("key_place"))}
-  ${KEYHINT(V("Keys"), TXT('"R"'), ST("key_rotate"))}
+  ${KEYHINT(V("Keys"), ST("key_name_click"), ST("key_place"))}
+  ${KEYHINT(V("Keys"), ST("key_name_wheel"), ST("key_rotate"))}
   ${KEYHINT(V("Keys"), TXT('"Esc"'), ST("w2_key_cancel"))}
   ${VIS("self", "Collapsed")}
   ${TIMER("Refresh", "0.1")})`,

@@ -264,6 +264,8 @@ def branch(m, x, y, a, b, greater, less, a_out="", greater_out="", less_out=""):
 
 
 def mask(m, x, y, src, **channels):
+    # alle vier Kanäle ausdrücklich setzen: ein neuer ComponentMask hat R und G schon an (09.10.: der Glanz lag deshalb links statt oben)
+    channels = {c: channels.get(c, False) for c in ("r", "g", "b", "a")}
     e = node(m, unreal.MaterialExpressionComponentMask, x, y, **channels)
     link(src, "", e, "")
     return e
