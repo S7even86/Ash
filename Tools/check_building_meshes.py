@@ -134,14 +134,14 @@ def spawn_all():
         eas.destroy_actor(a)   # Reste eines abgebrochenen Laufs
     for i, (row, p) in enumerate(PLAN.items()):
         cls = unreal.load_asset(p["cls"]).generated_class() if p["cls"] else unreal.load_asset(rows[row]["Class"].split("'")[1].rsplit(".", 1)[0]).generated_class()
-        a = eas.spawn_actor_from_class(cls, unreal.Vector(600.0 + 350.0 * i, -900.0, 100.0), unreal.Rotator(0, 0, 0))
+        a = eas.spawn_actor_from_class(cls, unreal.Vector(2400.0 + 350.0 * i, 1800.0, 100.0), unreal.Rotator(0, 0, 0))
         a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=dt, row_name=row))
         a.set_editor_property("Built", True)
         a.set_actor_label(f"Pruef_{row}")
         a.tags = [unreal.Name("AshPruefBau"), unreal.Name(f"AshPruef_{row}")]
         st["actors"].append((row, a))
         if row in FREE:   # Vorschau (Built = False) auf dem Boden: ESRPG-Setzprüfung CheckBuildStatus muss „darf bauen“ sagen
-            s = unreal.Vector(600.0 + 350.0 * i, -1300.0, 200.0)
+            s = unreal.Vector(2400.0 + 350.0 * i, 3500.0, 200.0)   # Bau-Raum des Testgeländes, neben der Rampe
             hit = unreal.SystemLibrary.line_trace_single(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(),
                                                          s, s - unreal.Vector(0, 0, 700), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [],
                                                          unreal.DrawDebugTrace.NONE, True).to_tuple()
