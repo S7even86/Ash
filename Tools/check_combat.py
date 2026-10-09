@@ -680,7 +680,8 @@ def kc_check(want_roll):
             if 0.0 <= roll < 0.30:   # Sperre bis DodgeAttackCancel 0,35 s (Treffer ca. 0,28 s); ein Bild Spielraum
                 err(f"Rolle mitten im Ausholen des eigenen Schlags (bei {roll:.2f} s, vor dem Treffer) – sollte gesperrt sein")
             # Durchsicht 07.10. (Befund 1): eine abgelehnte Rolle darf die Bewegungseingabe nicht sperren (sonst 0,95 s Stillstand)
-            if any(r[5] for r in log if r[0] >= st["kc_sent"]):
+            # nur bis zur Rolle zählen: eine aufgehobene Rolle nach dem Treffer-Moment (z. B. bei 0,40 s) sperrt zu Recht (09.10.)
+            if any(r[5] for r in log if r[0] >= st["kc_sent"] and (roll < 0.0 or r[0] < roll)):
                 err("abgelehnte Rolle im Ausholen hat die Bewegungseingabe gesperrt (Figur stünde 0,95 s still)")
             return
         if roll < 0.0:
