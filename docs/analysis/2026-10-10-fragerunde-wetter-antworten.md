@@ -18,7 +18,7 @@ und sparsamer machen. Die Entscheidungen vom 03.10. (`2026-10-02-fragenkatalog-w
 | J8 Wetter im Slice | klar, bewölkt, Nebel, Regen (Sturm nur per Testbefehl) |
 | J9 Wichtig | Stimmung (Licht, Nebel, Himmel) und Bildrate |
 
-**Arbeitspaket Zwischenlösung (Vorschlag, braucht Editor, Start auf Zuruf):**
+**Arbeitspaket Zwischenlösung (Vorschlag, braucht Editor; Platz im Plan: kurz vor dem Slice-Ende, S7even 10.10. – „grade nicht so wichtig“):**
 1. Messen je Wetter (klar, bewölkt, Nebel, Regen, Sturm) × „niedrig/hoch“ mit `Tools/probe_perf.py` – Ausgangswerte.
 2. Regen: GPU-Regen auf einen Kasten um die Kamera begrenzen, weniger und größere, hellere Tropfen; Ferne über Höhennebel-Dichte
    und Farbe bei Regen.
