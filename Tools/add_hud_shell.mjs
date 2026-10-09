@@ -117,6 +117,8 @@ await writeFn(WBP, "AshAfterContainers", `(fn AshAfterContainers ()
   (Utilities|Array|Clear (Variables|Default|GetSeenWindow))
   (CallFunction|AshStyleHUD)
   (CallFunction|AshStyleWindows))`);
+// Achtung (09.10.): CurrentWindow und OpenWindowByKey sind hier nur die Grundfassung. Nach einem erneuten Lauf dieses Skripts
+// add_windows.mjs (alle Schritte) laufen lassen – es zieht add_windows2 --phaseB --hud --fix1 und den Schritt ring selbst nach.
 await writeFn(WBP, "CurrentWindow", `(fn CurrentWindow ()
   ; offenes Fenster aus den ESRPG-Zuständen (UI_HUD, Kategorie State), Vorrang: Gespräch, Handel, Behälter, Inventar, Tagebuch,
   ; Karte. Herstellen an Stationen und Bauen (Hammer-Menü) bekommen ihren Zustand mit Task 4/5.

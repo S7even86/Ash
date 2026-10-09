@@ -4,6 +4,8 @@
 // Ablauf (Editor offen, kein Play, Editor-Oberfläche Englisch):
 //   Tools/setup_windows.py -> MSYS_NO_PATHCONV=1 node Tools/add_windows.mjs [Schritte] -> (ruft setup_windows.py zum Speichern)
 //   Schritte (ohne Angabe alle): designer widgets bfl hud
+//   Schreibt ein Lauf CurrentWindow neu, folgen am Ende von selbst add_windows2.mjs --phaseB --hud --fix1 und der Schritt ring
+//   (sonst fehlen Berufe/Fertigkeiten im Ring; abschalten mit NOCHAIN=1).
 // Reihenfolge mit den älteren Skripten: add_hud_shell.mjs (Task 2) -> add_hud.mjs (Task 3) -> add_windows.mjs (schreibt AshBuild,
 // AshAfterContainers, AshStyleWindows, CurrentWindow, SetWindow, Sweep, NextTab und HandleKey von WBP_AshHUD neu).
 // Mehrfach ausführbar: jede Funktion wird geleert und neu geschrieben, Elemente nur angelegt, wenn sie fehlen, Klick-Ereignisse
@@ -65,6 +67,7 @@ function editorPy(code, name) {
   return execFileSync(PY, ["G:/Game/Tools/ue_remote.py", f, "--project", "Ash", "--timeout", "300"]).toString();
 }
 const SAVE = new Set();
+const WROTE = new Set();   // geschriebene WBP_AshHUD-Funktionen (Wiederaufbau-Folge am Ende)
 const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
 // ONLYFN=A,B (Umgebung): in WBP_AshHUD nur diese Funktionen neu schreiben (Fix-Runden; WBP_AshHUD teilen sich Task 4 und 5)
 const ONLYFN = process.env.ONLYFN ? process.env.ONLYFN.split(",") : null;
@@ -79,6 +82,7 @@ async function writeFn(bp, name, code) {
     writeFileSync(`${tmp}/${name}.dsl`, code);
     throw new Error(`${bp.split(".").pop()}.${name}: ${e.message.slice(0, 1500)} (DSL: ${tmp}/${name}.dsl)`);
   }
+  if (bp.endsWith("WBP_AshHUD")) WROTE.add(name);
   console.log(`${TAG} ${bp.split(".").pop()}.${name} geschrieben`);
 }
 async function writeEvents(bp, code) {
@@ -3143,3 +3147,12 @@ print("${TAG} E_AshWindow gespeichert:", unreal.EditorAssetLibrary.save_loaded_a
 console.log(`${TAG} fertig`);
 writeFileSync("G:/Game/Ash/Saved/ash_windows_save.txt", [...SAVE].join(";"));
 console.log(editorPy("exec(open('G:/Game/Tools/setup_windows.py', encoding='utf-8').read())", "save").trim().split(/\r?\n/).pop());
+
+// Wiederaufbau-Folge (09.10.): add_windows2 --fix1 überschreibt CurrentWindow/OpenWindowByKey mit der Fassung samt Fertigkeiten und
+// Berufen, der Schritt ring baut darauf auf. Wer hier CurrentWindow neu schreibt, verliert beides – also die Folge gleich nachziehen.
+if (WROTE.has("CurrentWindow") && !process.env.NOCHAIN) {
+  for (const args of [["Tools/add_windows2.mjs", "--phaseB", "--hud", "--fix1"], ["Tools/add_windows.mjs", "ring"]]) {
+    console.log(`${TAG} Folge: node ${args.join(" ")}`);
+    execFileSync("node", args, { cwd: "G:/Game", stdio: "inherit", env: { ...process.env, MSYS_NO_PATHCONV: "1", NOCHAIN: "1", ONLYFN: "" } });
+  }
+}
