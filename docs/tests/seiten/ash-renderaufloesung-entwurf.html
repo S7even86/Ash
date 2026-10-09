@@ -1,0 +1,172 @@
+<title>Ash Render-Auflösung</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+/* Entwurf (09.10.): neue Zeile „Render-Auflösung“ im Einstellungsreiter Grafik. Dunkel zuerst, wie die anderen Ash-Vorschauseiten. */
+:root{
+  --bg:#141518; --bg2:#1d1e23; --fg:#ebe6da; --mute:#a19c90; --line:rgba(255,255,255,.13);
+  --acc:#d08a44; --acc-ink:#1a1206; --ok:#7fb36a;
+  --f-ui:'Source Sans 3','Segoe UI',system-ui,sans-serif; --f-head:'Cormorant Garamond',Georgia,serif; --f-game:'Oswald','Arial Narrow',sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){--bg:#f2eee5;--bg2:#fff;--fg:#1f1d19;--mute:#6b665c;--line:rgba(0,0,0,.13);--acc:#a35f1c;--acc-ink:#fff7ea;--ok:#4f8a3d;color-scheme:light}
+}
+:root[data-theme="light"]{--bg:#f2eee5;--bg2:#fff;--fg:#1f1d19;--mute:#6b665c;--line:rgba(0,0,0,.13);--acc:#a35f1c;--acc-ink:#fff7ea;--ok:#4f8a3d;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:16px;line-height:1.5;margin:0}
+main{max-width:1100px;margin:0 auto;padding-block:28px 64px;padding-inline:16px;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--f-head);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.5vw,44px)} h2{font-size:clamp(22px,3vw,28px)}
+p{margin:0;max-width:72ch}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+header{display:flex;flex-direction:column;gap:10px}
+section{display:flex;flex-direction:column;gap:14px}
+.mute{color:var(--mute);font-size:15px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+td.n{text-align:right}
+tr.cur td{color:var(--acc);font-weight:600}
+.est{color:var(--mute);font-style:italic}
+ol.q{margin:0;padding-left:22px;display:grid;gap:8px;max-width:72ch}
+ol.q li::marker{color:var(--acc);font-weight:600}
+
+/* ===== Bühne: Einstellungen, Reiter Grafik ===== */
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;container-type:inline-size;overflow:hidden;border-radius:3px;font-size:1cqw;line-height:1.3;
+  font-family:'Source Sans 3','Segoe UI',sans-serif;color:#efe9dc;
+  background:radial-gradient(ellipse at 70% 30%,#3b4a3a 0%,#1d2620 45%,#0b0d0c 100%)}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.35) 25%,rgba(0,0,0,.35) 75%,rgba(0,0,0,.7))}
+.win{position:absolute;inset:0;display:grid;grid-template-rows:auto auto 1fr auto;padding:2.4em 3.2em;gap:1.2em}
+.wtitle{font-family:var(--f-game);font-size:2.4em;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.wtabs{display:flex;gap:2.4em;border-bottom:1px solid rgba(255,255,255,.14);font-family:var(--f-game);font-size:1.15em;letter-spacing:.08em;text-transform:uppercase;color:#bdb5a6}
+.wtabs span{padding-bottom:.5em}
+.wtabs .on{color:#efe9dc;box-shadow:inset 0 -.18em 0 #d9a84a}
+.body{display:grid;grid-template-columns:1fr 26%;gap:3em;min-height:0}
+.rows{display:flex;flex-direction:column;gap:.35em}
+.ghead{font-family:var(--f-game);font-size:.95em;letter-spacing:.14em;color:#d9a84a;margin:.6em 0 .3em}
+.row{display:grid;grid-template-columns:1fr 18%;align-items:center;padding:.55em .9em;border:1px solid transparent;font-size:1.15em;cursor:pointer}
+.row:hover{background:rgba(255,255,255,.04)}
+.row.sel{border-color:rgba(217,168,74,.75);background:rgba(217,168,74,.07)}
+.row.new .nm::after{content:"neu";font-family:var(--f-game);font-size:.65em;letter-spacing:.1em;text-transform:uppercase;color:#141518;background:#d9a84a;padding:.1em .45em;margin-left:.7em;vertical-align:.2em}
+.val{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-game);letter-spacing:.04em}
+.val button{all:unset;cursor:pointer;color:#d9a84a;font-size:1.2em;padding:0 .3em}
+.val button:focus-visible{outline:.12em solid #d9a84a}
+.dim{color:#8e877b}
+.explain{position:relative;padding:1.4em 1.5em;background:rgba(10,10,12,.74);align-self:start;display:flex;flex-direction:column;gap:.8em;font-size:1.05em}
+.explain::before,.explain::after{content:"";position:absolute;width:1.2em;height:1.2em;border:solid #d9a84a}
+.explain::before{top:-1px;left:-1px;border-width:.14em 0 0 .14em}
+.explain::after{bottom:-1px;right:-1px;border-width:0 .14em .14em 0}
+.explain h4{margin:0;font-family:var(--f-game);font-weight:500;font-size:1.25em;letter-spacing:.05em;text-transform:uppercase}
+.explain .std{color:#bdb5a6;font-size:.9em}
+.explain .fps{font-family:var(--f-game);font-size:1.1em;color:#8fc27a}
+.foot{font-family:var(--f-game);font-size:.95em;letter-spacing:.08em;color:#bdb5a6;text-transform:uppercase}
+.foot b{color:#efe9dc;font-weight:500}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Ash · Entwurf · 09.10.2026 · noch nicht gebaut</div>
+  <h1>Render-Auflösung</h1>
+  <p>Eine neue Zeile im Einstellungsreiter <strong>Grafik</strong>. Das Spiel rechnet das Bild kleiner und rechnet es dann
+  scharf auf deine Bildschirmauflösung hoch (Unreal-Verfahren TSR). Die Oberfläche (HUD, Fenster, Schrift) bleibt immer gestochen
+  scharf, nur die 3D-Welt wird etwas weicher. Laut Messung im Testgelände ist das der größte Hebel für mehr Bilder pro Sekunde.</p>
+  <p class="mute">Klick auf die Zeilen und auf ‹ › – der Erklärkasten rechts zeigt, was die Stufe bringt.</p>
+</header>
+
+<section aria-label="Vorschau Einstellungen Grafik">
+  <div class="stage">
+    <div class="win">
+      <div class="wtitle">Einstellungen</div>
+      <div class="wtabs"><span>Spiel</span><span>Anzeige</span><span class="on">Grafik</span><span>Ton</span><span>Steuerung</span><span>Barrierefreiheit</span></div>
+      <div class="body">
+        <div class="rows" id="rows"></div>
+        <div class="explain" id="explain"></div>
+      </div>
+      <div class="foot"><b>Q/E</b> Reiter · <b>‹ ›</b> Wert · <b>Esc</b> Zurück · <b>F</b> Standardwerte (nur diese Seite)</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Was die Stufen bringen</h2>
+  <p class="mute">Gemessen am 09.10. im Testgelände, ein Spieler, Editor-Fenster 3440 × 1392, RTX 5080. 100 % und 50 % sind gemessen,
+  85 % und 70 % daraus geschätzt (Bildzeit wächst ungefähr mit der Zahl der gerechneten Pixel). Ein eigenständig gestartetes Spiel ist schneller als der Editor.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Stufe</th><th class="n">gerechnet bei 3440 × 1440</th><th class="n">bei 1920 × 1080</th><th class="n">Bildzeit</th><th class="n">Bilder/s</th></tr></thead>
+    <tbody id="tbl"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Fragen an dich</h2>
+  <ol class="q">
+    <li><strong>Stufen:</strong> vier feste Stufen (100 · 85 · 70 · 50 %) wie im Entwurf, oder ein Schieber von 50 bis 100 % in 5er-Schritten?</li>
+    <li><strong>Standard:</strong> 100 % für alle, oder <em>Automatisch</em> – 85 % bei Bildschirmen breiter als 2560 Pixel (wie deiner), sonst 100 %?</li>
+    <li><strong>Gleich mit einbauen?</strong> Die Qualitätsstufen bündeln (Lumen, Schatten, Haar zusammen als Niedrig · Mittel · Hoch) – oder erst später?</li>
+  </ol>
+  <p class="mute">Bauaufwand nach deinem Ja: etwa eine Stunde. Die Einstellung wird über die Unreal-Spieleinstellungen gespeichert
+  (überlebt Neustarts) und wirkt sofort, wie heute schon der Lumen-Schalter.</p>
+</section>
+</main>
+
+<script>
+const STEPS = [
+  {p:100, ms:15.9, real:true},
+  {p:85,  ms:null},
+  {p:70,  ms:null},
+  {p:50,  ms:11.3, real:true},
+];
+// Schätzung: Bildzeit = fester Teil + Teil je Pixelfläche, aus den zwei Messungen (100 % → 15,9 ms, 50 % → 11,3 ms)
+const b = (15.9 - 11.3) / (1 - 0.25), a = 15.9 - b;
+STEPS.forEach(s => { if (s.ms == null) s.ms = a + b * (s.p / 100) ** 2; s.fps = Math.round(1000 / s.ms); });
+const px = (w, h, p) => `${Math.round(w * p / 100)} × ${Math.round(h * p / 100)}`;
+const de = n => n.toFixed(1).replace(".", ",");
+
+const ROWS = [
+  {g:"Qualität"},
+  {k:"q", nm:"Grafikqualität", vals:["Niedrig","Mittel","Hoch","Episch"], v:2, std:"Hoch", txt:"Die ESRPG-Qualitätsstufen (Schatten, Sichtweite, Effekte). Bleibt wie heute."},
+  {k:"r", nm:"Render-Auflösung", vals:STEPS.map(s => s.p + " %"), v:0, std:"100 %", isNew:true},
+  {k:"l", nm:"Lumen-Beleuchtung", vals:["Aus","An"], v:1, std:"An", txt:"Weiches Umgebungslicht. Aus spart Grafikleistung (gemessen etwa 3 Bilder/s)."},
+  {g:"Wetter"},
+  {k:"w", nm:"Wetter-Effekte", vals:["Niedrig","Hoch"], v:1, std:"Hoch", txt:"Niedrig halbiert die Regentropfen in der Luft. Wirkt ab dem Wetter-Umbau."},
+  {k:"d", nm:"Bildschirmtropfen", vals:["Aus","An"], v:1, std:"An", txt:"Regentropfen auf der Kamera. Wirkt ab dem Wetter-Umbau."},
+];
+let sel = "r";
+const rowsEl = document.getElementById("rows"), exEl = document.getElementById("explain");
+
+function explainFor(r) {
+  if (r.k !== "r") return `<h4>${r.nm}</h4><p>${r.txt}</p><p class="std">Standard: ${r.std}</p>`;
+  const s = STEPS[r.v];
+  return `<h4>Render-Auflösung</h4>
+    <p>Die Welt wird mit ${s.p} % der Bildschirmauflösung gerechnet und scharf hochgerechnet. HUD und Schrift bleiben immer scharf.</p>
+    <p>${s.p === 100 ? "Volle Schärfe." : s.p >= 85 ? "Kaum sichtbar weicher." : s.p >= 70 ? "Leicht weicher, vor allem Laub und Haare in der Ferne." : "Sichtbar weicher, für schwache Grafikkarten."}</p>
+    <p class="fps">≈ ${s.fps} Bilder/s${s.real ? "" : " (geschätzt)"}</p>
+    <p class="std">Standard: 100 %</p>`;
+}
+function render() {
+  rowsEl.innerHTML = ROWS.map(r => r.g ? `<div class="ghead">${r.g.toUpperCase()}</div>` :
+    `<div class="row${r.k === sel ? " sel" : ""}${r.isNew ? " new" : ""}" data-k="${r.k}">
+       <span class="nm">${r.nm}</span>
+       <span class="val"><button type="button" data-k="${r.k}" data-d="-1" aria-label="${r.nm} kleiner">‹</button><span>${r.vals[r.v]}</span><button type="button" data-k="${r.k}" data-d="1" aria-label="${r.nm} größer">›</button></span>
+     </div>`).join("");
+  exEl.innerHTML = explainFor(ROWS.find(r => r.k === sel));
+  const cur = ROWS.find(r => r.k === "r").v;
+  document.getElementById("tbl").innerHTML = STEPS.map((s, i) => `<tr class="${i === cur ? "cur" : ""}">
+    <td>${s.p} %</td><td class="n">${px(3440, 1440, s.p)}</td><td class="n">${px(1920, 1080, s.p)}</td>
+    <td class="n${s.real ? "" : " est"}">${de(s.ms)} ms</td><td class="n${s.real ? "" : " est"}">${s.fps}${s.real ? "" : " (geschätzt)"}</td></tr>`).join("");
+}
+rowsEl.addEventListener("click", e => {
+  const btn = e.target.closest("button"), row = e.target.closest(".row");
+  if (!row) return;
+  sel = row.dataset.k;
+  if (btn) {
+    const r = ROWS.find(x => x.k === btn.dataset.k);
+    // ‹ = weniger: bei der Auflösung heißt das kleinerer Prozentwert (Liste läuft absteigend)
+    const d = r.k === "r" ? -Number(btn.dataset.d) : Number(btn.dataset.d);
+    r.v = Math.min(r.vals.length - 1, Math.max(0, r.v + d));
+  }
+  render();
+});
+render();
+</script>
