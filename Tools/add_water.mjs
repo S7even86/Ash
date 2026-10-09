@@ -126,7 +126,9 @@ if (run(2)) {
     ["FillSeconds", "float", { category: "Ash|Tuning" }], ["DrinkReach", "float", { category: "Ash|Tuning" }],
     ["HoldToFill", "float", { category: "Ash|Tuning" }],
     ["ContainerIDs", "name", { container: "ARRAY", category: "Ash|Tuning" }], ["FillStations", "name", { container: "ARRAY", category: "Ash|Tuning" }],
-    ["TempCount", "int"], ["TempMin", "int"], ["TempMax", "int"], ["TempJars", "int"]]);
+    ["TempCount", "int"], ["TempMin", "int"], ["TempMax", "int"], ["TempJars", "int"],
+    // E tippen/halten (09.10.): Server merkt das Wasser des ESRPG-Tastendrucks vor, der Spieler entscheidet tippen/halten
+    ["PendingWater", { class: WATERVOL_C }], ["PendingTime", "float"], ["HoldOn", "bool"], ["HoldDone", "bool"], ["HoldStart", "float"]]);
   await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 120)));
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const V = n => `(Variables|Default|Get${n})`;
@@ -250,16 +252,16 @@ if (run(2)) {
     (CallFunction|FillNote :Count n)))`);
 
   await writeFn(ACWATER, "Interact", [WATERPARAM, ["bRelease", "bool"]], `(fn Interact (Water bRelease)
-  ; Server, von der Wasserfläche: Drücken merkt die Zeit, Loslassen entscheidet kurz = trinken / lang = Behälter füllen
+  ; Server, von der Wasserfläche. ESRPG schickt pro E-Druck genau EIN Signal (kein Loslassen, 09.10. gemessen). Darum:
+  ; erstes Signal = Wasser vormerken; zweites Signal binnen 2 s (vom Spieler bei kurzem Tippen, ClientHold) = trinken.
+  ; Halten füllt über ServerFill (FillAtStation nimmt das vorgemerkte Wasser).
   (bind now (Utilities|Time|GetGameTimeinSeconds))
-  (if bRelease
-    (bind held (- now (Variables|Default|GetPressTime)))
-    (if (and (>= held ${T("HoldToFill")}) (< held 10.0))
-      (CallFunction|FillContainers :Water Water)
-      (else
-        (CallFunction|Drink :Water Water)))
+  (if (and (== (Variables|Default|GetPendingWater) Water) (< (- now (Variables|Default|GetPendingTime)) 2.0))
+    (Variables|Default|SetPendingTime -100.0)
+    (CallFunction|Drink :Water Water)
     (else
-      (Variables|Default|SetPressTime now))))`);
+      (Variables|Default|SetPendingWater Water)
+      (Variables|Default|SetPendingTime now))))`);
 
   await writeFn(ACWATER, "DebugPrepareUse", [["ItemID", "name"], ["bFound", "bool", "out"]], `(fn DebugPrepareUse (ItemID)
   ; nur für Prüfungen (Server): ersten passenden Gegenstand im Inventar als „wird benutzt“ merken (Behälter + Platz), so wie
@@ -543,9 +545,15 @@ if (run(5)) {
 
   // ----- Brunnen und Wasserspeicher: Knopf „Behälter füllen“ (Abschnitt 7, Entscheidung S7even 06.10.) -----
   await writeFn(ACWATER, "FillAtStation", [], `(fn FillAtStation ()
-  ; Server: ist ein Stationsfenster offen, dessen Rezeptliste in FillStations steht (Brunnen, Wasserspeicher), alle getragenen
+  ; Server: E am Wasser gehalten (ClientHold, binnen 5 s nach dem vorgemerkten ESRPG-Tastendruck) -> an diesem Wasser füllen.
+  ; Sonst: ist ein Stationsfenster offen, dessen Rezeptliste in FillStations steht (Brunnen, Wasserspeicher), alle getragenen
   ; Behälter füllen
-  ${LOG('"ASH-FILL Server: Füllen an der Station angefragt"')}
+  ${LOG('"ASH-FILL Server: Füllen angefragt"')}
+  (bind pw (Variables|Default|GetPendingWater))
+  (if (and (Utilities|IsValidClass (Utilities|GetClass pw)) (< (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetPendingTime)) 5.0))
+    (Variables|Default|SetPendingTime -100.0)
+    (CallFunction|FillContainers :Water pw)
+    (return))
   (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
     (:then
       (bind mgr ${MGR}
@@ -680,9 +688,42 @@ if (run(5)) {
     (else
       (CallFunction|UnderwaterOff))))`);
 
+  await writeFn(ACWATER, "ClientHold", [], `(fn ClientHold ()
+  ; jedes Bild, nur beim steuernden Spieler (09.10., S7even: E halten füllt, Tippen trinkt): ESRPG schickt pro E-Druck nur EIN
+  ; Signal an den Server (dort vorgemerkt, Interact). Zielt die Interaktion aufs Wasser und ist E gedrückt, misst der Spieler:
+  ; HoldToFill s gehalten -> RequestFill (Server füllt am vorgemerkten Wasser); vorher losgelassen -> ESRPG TryInteract(Client)
+  ; ein zweites Mal (Server trinkt). Kosten: zwei Abfragen je Bild, nur beim eigenen Spieler.
+  (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (if (Pawn|IsLocallyControlled :self pawn)
+        (bind pc (Utilities|Casting|CastToBP_PlayerController :Object (Pawn|GetController :self pawn))
+          (:then
+            (bind ic (Class|BPPlayerController|GetInteractionComponent :self pc))
+            (bind tgt (Class|BPInteractionComponent|GetTargetActor :self ic))
+            (bind isWater (Utilities|ClassIsChildOf :TestClass (Utilities|GetClass tgt) :ParentClass "${WATERVOL_C}"))
+            (bind down (Game|Player|IsInputKeyDown :self pc :Key "E"))
+            (bind now (Utilities|Time|GetGameTimeinSeconds))
+            (if down
+              (if (Variables|Default|GetHoldOn)
+                (if (and (not (Variables|Default|GetHoldDone)) (>= (- now (Variables|Default|GetHoldStart)) ${T("HoldToFill")}))
+                  (Variables|Default|SetHoldDone true)
+                  (CallFunction|RequestFill))
+                (else
+                  (if isWater
+                    (Variables|Default|SetHoldOn true)
+                    (Variables|Default|SetHoldDone false)
+                    (Variables|Default|SetHoldStart now))))
+              (else
+                (if (Variables|Default|GetHoldOn)
+                  (Variables|Default|SetHoldOn false)
+                  (if (and (not (Variables|Default|GetHoldDone)) isWater)
+                    (Class|BPInteractionComponent|TryInteract(Client) :self ic :Release true))))))
+          (:CastFailed))))
+    (:CastFailed)))`);
   await writeFn(ACWATER, "ClientLook", [], `(fn ClientLook ()
   ; jedes Bild, nur beim steuernden Spieler: Strahl auf dem Kanal WaterTrace von 30 m über der Kamera bis zur Kamera.
   ; Trifft er eine Wasserfläche, liegt die Kamera darunter (die Fläche ist SurfaceTopOffset cm dick nach oben).
+  (CallFunction|ClientHold)
   (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
     (:then
       (if (Pawn|IsLocallyControlled :self pawn)

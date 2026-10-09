@@ -630,6 +630,12 @@ def wcomp(ch):
     return c
 
 
+def hold_fill(ch):
+    # E gehalten (09.10.): ESRPG schickt pro Druck nur ein Signal (interact(..., False) = vorgemerkt); beim Halten schickt der
+    # Spieler RequestFill -> Server ServerFill -> FillAtStation, das am vorgemerkten Wasser füllt. Hier direkt auf dem Server.
+    wcomp(ch).call_method("FillAtStation")
+
+
 def count(ch, item):
     return wcomp(ch).call_method("DebugCountItem", (item,))
 
@@ -718,7 +724,7 @@ def krug_press():
 
 
 def krug_release():
-    interact(host(), True)
+    hold_fill(host())
 
 
 def krug_check():
@@ -798,7 +804,7 @@ def beh_fill_prep():
 
 
 def beh_fill_release():
-    interact(host(), True)
+    hold_fill(host())
 
 
 def beh_fill_check():
@@ -813,6 +819,44 @@ def beh_fill_check():
         err(f"Füllen: noch {jars} leere Krüge")
     if abs(t - st["m"]["t3"]) > 1.0:
         err("Füllen hat auch getrunken")
+
+
+# ---------------------------------------------------------------- selbst hergestellte Behälter füllen (Abnahme cf14, 09.10.)
+def prof_of(ch):
+    cls = unreal.load_asset("/Game/Ash/Systems/Crafting/AC_AshProfessions").generated_class()
+    return ch.get_component_by_class(cls)
+
+
+def gc_start():
+    ch = host()
+    for it, n in (("Ash_Leather", 2), ("Ash_Sinew", 1), ("Ash_ClayJug_Raw", 1)):
+        wcomp(ch).call_method("DebugGiveItem", (it, n))
+    prof_of(ch).call_method("DebugCraft", (unreal.Name("Ash_Recipe_Waterskin"), 1))    # echter ESRPG-Weg, 10 s
+    prof_of(ch).call_method("DebugCraft", (unreal.Name("Ash_Recipe_ClayJug"), 1))      # danach, 20 s
+
+
+def gc_fill_prep():
+    ch = host()
+    st["m"]["gc_before"] = {it: charges(ch, it) for it in ("Ash_Waterskin", "Ash_ClayJug")}
+    print(f"{TAG} hergestellt: {st['m']['gc_before']}")
+    to_shallow(ch)
+
+
+def gc_press():
+    interact(host(), False)
+
+
+def gc_release():
+    hold_fill(host())
+
+
+def gc_check():
+    ch = host()
+    got = {it: charges(ch, it) for it in ("Ash_Waterskin", "Ash_ClayJug")}
+    print(f"{TAG} hergestellt und gefüllt: {got}")
+    for it, want in (("Ash_Waterskin", (1, 3, 3)), ("Ash_ClayJug", (1, 5, 5))):
+        if got[it] != want:
+            err(f"selbst hergestellt {it}: {got[it]}, erwartet {want}")
 
 
 # ---------------------------------------------------------------- Leck-Uhr des Trinkschlauchs (gemeinsamer Takt)
@@ -883,7 +927,7 @@ def leck_empty():
 
 
 def leck_fill_release():
-    interact(host(), True)
+    hold_fill(host())
 
 
 def leck_refill():
@@ -1263,6 +1307,7 @@ PARTS = {
     "krug": [(12.0, krug_start), (15.0, krug_press), (15.8, krug_release), (16.5, krug_check), (17.5, None)],
     "behaelter": [(12.0, beh_start), (13.0, beh_first), (24.0, beh_more), (36.0, beh_empty), (38.0, beh_fill_prep), (38.8, beh_fill_release),
                   (40.0, beh_fill_check), (41.0, None)],
+    "gecraftet": [(12.0, gc_start), (46.0, gc_fill_prep), (48.0, gc_press), (48.8, gc_release), (50.0, gc_check), (51.0, None)],
     "schlauch_leck": [(12.0, leck_start), (13.0, leck_before), (15.0, leck_one), (17.5, leck_many), (20.0, leck_empty), (20.8, leck_fill_release),
                       (22.0, leck_refill), (23.0, None)],
     "brunnen_knopf": brunnen(1),
