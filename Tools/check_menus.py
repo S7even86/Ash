@@ -6,7 +6,7 @@
 #     bash Tools/run_check.sh "Tools/check_menus.py --karte" ASH-MENUS
 #   (Modus auch über Ash/Saved/check_menus_args.json {"mode": "karte"}; ohne Angabe: widgets)
 # Lumen ist während des Laufs aus, danach zurück (auch im Fehlerpfad); die Prüfung speichert keine Assets.
-# --widgets: Hauptmenü-Widget (Band, Siegelbild mit Drift, 6 Einträge, Weiterspielen gedimmt ohne Spielstand), Figurwahl (2 Kacheln,
+# --widgets: Hauptmenü-Widget (Band, Siegelbild unverzerrt, 6 Einträge, Weiterspielen gedimmt ohne Spielstand), Figurwahl (2 Kacheln,
 #   Wahl „Frau“ setzt ESRPG ClassIndex 1, PlayerCharacterClasses = 2 Klassen), Einstellungen (12 Zeilen auf „Spiel“, FOV-Zeile
 #   schreibt den Slot AshSettings, „Standardwerte“ setzt nur die Seite zurück), Koop (ESRPG-Sitzungsliste im Kasten, Welt eröffnen:
 #   Tageslänge 60 -> 90 -> 30), Fehlerkasten, Pause beim Host (WBP_AshPauseMenu über BP_AshHUD, Spiel NICHT pausiert, Chip
@@ -148,14 +148,17 @@ def s_main_check():
     if save is None:
         check(dim and sub == "kein Spielstand", "ohne Spielstand: Weiterspielen gedimmt, „kein Spielstand“", f"Dim={dim}, „{sub}“")
     else:
-        check(not dim and sub == f"letzter Spielstand: {save.get_editor_property('SlotName')}", "mit Spielstand: Weiterspielen aktiv mit Slot-Namen",
-              f"Dim={dim}, „{sub}“")
+        nm = str(save.get_editor_property("SlotName"))
+        who = "automatisch gespeichert" if nm == "Autosave" else nm      # 09.10. (Abnahme me2): „<Name> · TT.MM. hh:mm“
+        check(not dim and re.fullmatch(re.escape(who) + r" · \d\d\.\d\d\. \d\d:\d\d", sub) is not None,
+              "mit Spielstand: Weiterspielen aktiv mit Name und Zeit", f"Dim={dim}, „{sub}“")
         note("Zweig ohne Spielstand", "in diesem Lauf nicht belegt (ESRPG-Spielstand vorhanden)")
     bg = band.get_editor_property("Bg")
     res = bg.get_editor_property("brush").get_editor_property("resource_object")
     check(res is not None and res.get_name() == "T_AshMenu_Siegel", "Hintergrund = Siegelbild", res.get_name() if res else None)
-    t0 = bg.get_editor_property("render_transform").get_editor_property("translation")
-    st["drift0"] = (float(t0.x), float(t0.y))   # Werte kopieren: Python liefert eine lebende Sicht auf die Struktur
+    # 09.10. (Abnahme me1): Bild steht still, ganz und unverzerrt (Seitenverhältnis 1672 : 941, mittig)
+    ds = bg.get_desired_size()
+    check(ds.x > 0 and abs(ds.x / ds.y - 1672.0 / 941.0) < 0.01, "Siegelbild unverzerrt (Seitenverhältnis wie das Original)", f"{ds.x:.0f} × {ds.y:.0f}")
     check(vis(band.get_editor_property("BandBox")) != "Collapsed", "Band links sichtbar")
     check(text(band.get_editor_property("TitleText")) == "ASH", "Titel ASH")
     band.set_editor_property("Hot", 0) if False else None
@@ -168,9 +171,6 @@ def s_main_check():
 
 def s_pick():
     w = st["main"]
-    t1 = w.get_editor_property("Band").get_editor_property("Bg").get_editor_property("render_transform").get_editor_property("translation")
-    t1 = (float(t1.x), float(t1.y))
-    check(abs(t1[0] - st["drift0"][0]) + abs(t1[1] - st["drift0"][1]) > 0.01, "Siegelbild driftet", f"{st['drift0']} -> {t1}")
     w.call_method("MenuChosen", (unreal.Name("New"),))
 
 

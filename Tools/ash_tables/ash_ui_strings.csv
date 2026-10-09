@@ -184,7 +184,8 @@ me_subtitle,Arbeitstitel · Slice 0.1,Working title · Slice 0.1
 me_version,Slice 0.1 · Unreal Engine 5.8,Slice 0.1 · Unreal Engine 5.8
 me_choose,Wählen,Select
 me_nosave,kein Spielstand,no saved game
-me_lastsave,letzter Spielstand: {0},last save: {0}
+me_lastsave,{0} · {1},{0} · {1}
+me_autosave,automatisch gespeichert,autosave
 me_quit_ask,Das Spiel beenden?,Quit the game?
 me_quit_host,Die Welt endet für alle.,The world ends for everyone.
 me_main_ask,Zurück ins Hauptmenü?,Back to the main menu?

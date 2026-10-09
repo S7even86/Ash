@@ -296,7 +296,7 @@ if (step("designer")) {
     ["TextBlock", "LabelText", "Col", { text: "EINTRAG", ...DECO }, null, true],
     ["TextBlock", "SubText", "Col", { text: "", ...DECO, visibility: "Collapsed" }, PAD(0, 2, 0, 0), true]]);
   await build(BPP("WBP_AshMenuBand"), [["Overlay", "Root", null, NOHIT],
-    ["Image", "Bg", "Root", DECO, FILL, true], ["Image", "Vignette", "Root", DECO, FILL, true],
+    ["Image", "Bg", "Root", DECO, CENTER, true], ["Image", "Vignette", "Root", DECO, FILL, true],
     ["SizeBox", "BandBox", "Root", { ...SIZE(518, null), ...NOHIT }, { horizontalAlignment: "HAlign_Left", verticalAlignment: "VAlign_Fill" }, true],
     ["Border", "Band", "BandBox", { padding: { left: 50, top: 46, right: 46, bottom: 40 }, ...NOHIT }, null, true],
     ["VerticalBox", "Col", "Band", NOHIT],
@@ -473,11 +473,13 @@ if (step("widgets")) {
   // Band (Hauptmenü und Pause): links 518 px, Siegelbild rechts mit langsamer Drift (90 s), Vignette
   {
     const B = "WBP_AshMenuBand", E = n => WV(B, n);
+    await ensureFn(BPP(B), "FitBg");
     await writeFn(BPP(B), "Setup", `(fn Setup (NewMenu Pause)
   ${STYLE}
   ${SETV("Menu", "NewMenu")}
   ${SETTEX(E("Bg"), SIEGEL)}
-  (Widget|Transform|SetRenderScale :self ${E("Bg")} :Scale ${V2(1.01, 1.01)})
+  (CallFunction|FitBg)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FitBg" :Time 0.25 :bLooping true)
   ${SETBRUSH(E("Vignette"), "Vignette")}
   (Appearance|SetBrush :self ${E("Band")} :InBrush ${BRUSH("Band")})
   ${SETBRUSH(E("Seal"), "Medallion")}
@@ -505,11 +507,19 @@ if (step("widgets")) {
   ${VIS(E("TitleText"), `(select Pause "Collapsed" "HitTestInvisible")`)}
   ${VIS(E("SubtitleText"), `(select Pause "Collapsed" "HitTestInvisible")`)}
   ${VIS(E("VersionText"), `(select Pause "Collapsed" "HitTestInvisible")`)}
-  ${VIS(E("ChipText"), `(select Pause "HitTestInvisible" "Collapsed")`)}
-  (if (not Pause)
-    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Drift" :Time 0.05 :bLooping true)))`);
+  ${VIS(E("ChipText"), `(select Pause "HitTestInvisible" "Collapsed")`)})`);
+    await ensureFn(BPP(B), "FitBg");
+    await writeFn(BPP(B), "FitBg", `(fn FitBg ()
+  ; Siegelbild unverzerrt und ganz (Abnahme me1 09.10.: „in der ursprünglichen Form“): Bild mittig im Root-Overlay (Slot zentriert,
+  ; Designer), Größe = Bildmaße 1672 × 941 so skaliert, dass es ganz ins Fenster passt; läuft alle 0,25 s (Fenstergröße kann sich
+  ; ändern). Keine Drift mehr (sie brauchte einen Zoom-Rand)
+  (bind sz (UserInterface|Geometry|GetLocalSize (Widget|GetCachedGeometry :self (Widget|GetParent :self ${E("Bg")}))))
+  (bind kx (/ (.x sz) 1672.0))
+  (bind ky (/ (.y sz) 941.0))
+  (bind k (select (< kx ky) kx ky))
+  (Appearance|SetDesiredSizeOverride :self ${E("Bg")} :DesiredSize ${V2("(* 1672.0 k)", "(* 941.0 k)")}))`);
     await writeFn(BPP(B), "Drift", `(fn Drift ()
-  ; langsame Drift des Siegelbilds: eine Runde in 90 s, höchstens ±8 px (Scale 1,01 deckt 9,6 px/5,4 px Rand: nie ein Rand, kein Zoom)
+  ; seit 09.10. nicht mehr aufgerufen (Bild steht still, siehe Setup). Früher: langsame Drift, eine Runde in 90 s, ±8 px
   ${SETV("T", `(+ ${HV("T")} 0.05)`)}
   (bind a (* ${HV("T")} 0.0698))
   (Widget|Transform|SetRenderTranslation :self ${E("Bg")} :Translation ${V2("(* (Math|Trig|Sin(Radians) a) 8.0)", "(* (Math|Trig|Cos(Radians) a) 5.0)")}))`);
@@ -804,7 +814,12 @@ if (step("menus")) {
       (Class|WBPAshMenuBand|Setup :self band :NewMenu self :Pause false)
       (bind save (Interfaces|BPIGameInstance|SaveandLoad|GetLastSingleplayerGameSaveBPI(Message) :self ${GI}))
       (if ${VALID("save")}
-        ${ITEM("Continue", ST("me_continue"), TXT(FMT("me_lastsave", "(Class|BPGameSaveSession|GetSlotName :self save)")))}
+        ; „Automatisch gespeichert · 09.10. 15:32“ bzw. „<Name> · …“ (Abnahme me2 09.10.: „letzter Spielstand: Autosave“ war unklar)
+        (bind (yy mo dd hh mi ss ms) (Math|DateTime|BreakDateTime :InDateTime (Class|BPGameSaveSession|GetDateTime :self save)))
+        (bind nm (Class|BPGameSaveSession|GetSlotName :self save))
+        (bind when ${CAT(STR("(Utilities|Text|ToText(Integer) :Value dd :MinimumIntegralDigits 2)"), '"."', STR("(Utilities|Text|ToText(Integer) :Value mo :MinimumIntegralDigits 2)"), '". "', STR("(Utilities|Text|ToText(Integer) :Value hh :MinimumIntegralDigits 2)"), '":"', STR("(Utilities|Text|ToText(Integer) :Value mi :MinimumIntegralDigits 2)"))})
+        (bind who (select (Utilities|String|EqualExactly(String) nm "Autosave") ${STR(ST("me_autosave"))} nm))
+        ${ITEM("Continue", ST("me_continue"), TXT(FMT("me_lastsave", "who", "when")))}
         (else
           ${ITEM("Continue", ST("me_continue"), ST("me_nosave"), "true")}))
       ${ITEM("New", ST("me_new"))}
@@ -813,6 +828,9 @@ if (step("menus")) {
       ${ITEM("Settings", ST("me_settings"))}
       ${ITEM("Quit", ST("me_quit"))}
       ${RESTYLE("self")}
+      ; Laden (Abnahme me5 09.10.): Titel „EASY SURVIVAL RPG“ des ESRPG-Kastens (erstes Kind von VerticalBox_0) ausblenden; der
+      ; Kasten bleibt rechts (Verschieben ins Band ließ ihn aus dem Bild rutschen), Ash-Schrift über RESTYLE beim Öffnen
+      ${VIS("(Widget|Panel|GetChildAt :self (Widget|GetParent :self " + MAINSW + ") :Index 0)", "Collapsed")}
       (Variables|Default|SetWasBlocked true)
       (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshWatch" :Time 0.2 :bLooping true)
       ${AGI(`(if (not (Utilities|Text|TextIsEmpty (Class|BPAshGameInstance|GetLastNetError :self agi)))
@@ -890,7 +908,10 @@ if (step("menus")) {
     (:Load
       (Switcher|SetActiveWidgetIndex :self ${MAINSW} :Index 1)
       (Switcher|SetActiveWidgetIndex :self (Variables|UI_MainMenu|GetSPMenuSwitcher) :Index 2)
-      (Class|UILoadGameMenu|UpdateGameSaves :self (Variables|UI_MainMenu|GetLoadGameMenuSP) :GameSaveNames (Interfaces|BPIGameInstance|SaveandLoad|GetSingleplayerGameSavesBPI(Message) :self ${GI})))
+      (Class|UILoadGameMenu|UpdateGameSaves :self (Variables|UI_MainMenu|GetLoadGameMenuSP) :GameSaveNames (Interfaces|BPIGameInstance|SaveandLoad|GetSingleplayerGameSavesBPI(Message) :self ${GI}))
+      (Class|BFLAshUI|RestyleUserWidget :UserWidget (Variables|UI_MainMenu|GetLoadGameMenuSP) :KnownChild (Class|UILoadGameMenu|GetGameSaves :self (Variables|UI_MainMenu|GetLoadGameMenuSP)) :Seen ${HV("Seen")} :Scope "${SCOPE_WIN}")
+      (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UILoadGameMenu|GetBtnLoad :self (Variables|UI_MainMenu|GetLoadGameMenuSP))) :InText ${UP(ST("me_load"))})
+      (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UILoadGameMenu|GetBtnBack :self (Variables|UI_MainMenu|GetLoadGameMenuSP))) :InText ${UP(ST("me_back"))}))
     (:Coop
       (bind c (UserInterface|CreateWidget :Class "${CLS("WBP_AshSessions")}" :OwningPlayer (Widget|GetOwningPlayer)))
       ${SETV("Coop", "c")}
@@ -1236,10 +1257,31 @@ if (step("menus") || step("loading")) {
   // Ladebildschirm: ESRPG-Kind mit den drei Ladebildern (Klassenwerte RandomImages/RandomTips aus setup_menus.py), Stil-Pass
   {
     const B = "WBP_AshLoadingScreen";
+    await ensureFn(BPP(B), "FitImage");
+    await writeFn(BPP(B), "FitImage", `(fn FitImage ()
+  ; Ladebild ganz und unverzerrt über den ganzen Schirm (Abnahme me4 09.10.: „wie das Original, nur auf die Auflösung skaliert“):
+  ; ESRPG zeigt es als Streifen zwischen zwei schwarzen Balken. Der Rahmen ImageBorder füllt jetzt den Canvas, das Bild steckt in
+  ; einer ScaleBox „ScaleToFit“, der obere Balken (UpperBarBorder, drittes Kind) entfällt; Tipp-Leiste unten bleibt
+  (bind img (Variables|Widget|GetLoadingScreenImage))
+  (bind ib (Utilities|Casting|CastToBorder :Object (Widget|GetParent :self img))
+    (:then
+      (bind sb (Utilities|Casting|CastToScaleBox :Object (Game|ConstructObjectfromClass :Class "/Script/UMG.ScaleBox" :self self))
+        (:then
+          (Class|ScaleBox|SetStretch :self sb :Stretch "ScaleToFit")
+          (Widget|RemovefromParent :self img)
+          (Widget|Panel|AddChild :self sb :Content img)
+          (Widget|Panel|AddChild :self ib :Content sb)
+          (bind s (Slot|SlotasCanvasSlot :Widget ib))
+          (Layout|CanvasSlot|SetAnchors :self s :InAnchors (Utilities|Struct|MakeAnchors :Minimum ${V2(0, 0)} :Maximum ${V2(1, 1)}))
+          (Layout|CanvasSlot|SetOffsets :self s :InOffset (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))
+          ${VIS("(Widget|Panel|GetChildAt :self (Widget|GetParent :self ib) :Index 2)", "Collapsed")})
+        (:CastFailed)))
+    (:CastFailed)))`);
     await writeEvents(BPP(B), `(event UserInterface|EventOnInitialized
   ; je Ladevorgang ein zufälliges Bild (Wald, Archiv, Gebirge) und ein Tipp aus ST_Ash_UI
   ${STYLE}
   (CallFunction|RandomizeWidget)
+  (CallFunction|FitImage)
   (Class|BFLAshUI|Restyle :Root (Class|BFLAshUI|FindRoot :Widget (Variables|Widget|GetTipTextLabel)) :Seen ${HV("Seen")} :Scope "${SCOPE_WIN}")
   ${STYLE_TEXT("(Variables|Widget|GetTipTextLabel)", "Fliess", "21.0", "sText")}
   ${VIS("(Widget|Panel|GetChildAt :self (Widget|GetParent :self (Variables|Widget|GetTipTextLabel)) :Index 0)", "Collapsed")}
