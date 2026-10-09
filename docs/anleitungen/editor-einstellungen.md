@@ -1,7 +1,8 @@
 # Ash – Einstellen im Editor
 
 Sammlung kurzer Anleitungen: Wo stelle ich was ein, und welcher Regler bewirkt was. Claude ergänzt diese Datei laufend,
-sobald etwas Neues einstellbar wird. Stand: 09.10.2026 (Abschnitte 17–24 aus der ESRPG-Doku ergänzt, 31 Testgelände).
+sobald etwas Neues einstellbar wird. Stand: 09.10.2026 abends (Abschnitte 17–24 aus der ESRPG-Doku ergänzt, 31 Testgelände,
+32 Speichern-Fenster, 33 Herstellen-Fenster; 14 und 30 aktualisiert).
 
 **Grundregeln**
 
@@ -48,6 +49,8 @@ sobald etwas Neues einstellbar wird. Stand: 09.10.2026 (Abschnitte 17–24 aus d
 29. [Schriften und UI-Pinsel (Interface)](#29-schriften-und-ui-pinsel-interface)
 30. [Menüs: Hauptmenü-Bild, Ladebilder, Einstellungs-Slot, Spielstart](#30-menüs-hauptmenü-bild-ladebilder-einstellungs-slot-spielstart-interface-task-6)
 31. [Testgelände: Räume und Test-Tische](#31-testgelände-räume-und-test-tische-karte-l_ashtests)
+32. [Speichern-Fenster nach Claudes Umbauten](#32-speichern-fenster-nach-claudes-umbauten)
+33. [Herstellen-Fenster: Kategorien, Spalten, Maßstab](#33-herstellen-fenster-kategorien-spalten-maßstab)
 
 ---
 
@@ -334,6 +337,19 @@ Werkzeug: `Tools/prepare_valley_streaming.py`.
   Blueprint öffnen › Komponente `MapSceneCapture` › Details › Show Flags. Messen: `Tools/check_capture_cost.py`.
 - **Nächste Hebel:** Streaming (Abschnitt 13) und Fernmodelle (HLOD) senken die 130.000 Instanzen; im fertigen Spiel fällt die
   Editor-Oberfläche weg.
+- **Testgelände (gemessen 09.10. abends, 1 Spieler, `Tools/probe_perf.py`):** 63 Bilder/s, die Grafikkarte begrenzt über die
+  Bildfläche. Selbst ausprobieren im Spiel mit `~` (gilt bis Play endet):
+
+  | Befehl | Wirkung | gemessen |
+  |---|---|---|
+  | `t.MaxFPS 0` und `r.VSync 0` | Bildbremse aus (sonst deckelt der Editor bei ~60) | – |
+  | `r.ScreenPercentage 50` | Welt mit halber Auflösung rechnen (100 = normal) | 63 → 88 |
+  | `r.HairStrands.Enable 0` | MetaHuman-Haar aus | 63 → 71 |
+  | `r.Shadow.Virtual.Enable 0` | virtuelle Schatten aus | 63 → 67 |
+  | `r.Lumen.DiffuseIndirect.Allow 0` | Lumen-Licht aus (wie der Schalter in den Einstellungen) | 63 → 66 |
+
+  Bericht: `docs/analysis/2026-10-09-leistung-messung.md`. Die Einstellung „Render-Auflösung“ ist als Entwurf vorbereitet
+  (`docs/tests/seiten/ash-renderaufloesung-entwurf.html`), noch nicht gebaut.
 - **Absturz beim Play-Start (05.10. 22:44):** Der Editor hing 17 s beim Einrichten des Tons (Audiogerät „SteelSeries Sonar“) und
   stürzte dann ab. Nach einem Absturz beim Neustart **Wiederherstellen** wählen, dann Strg+Umschalt+S.
 
@@ -645,7 +661,8 @@ auf die Textur › **Reimport**. Danach müssen in der Textur stehen: Texture Gr
 
 ## 30. Menüs: Hauptmenü-Bild, Ladebilder, Einstellungs-Slot, Spielstart (Interface Task 6)
 
-- **Hauptmenü-Bild:** Textur `Content/Ash/UI/Menus/T_AshMenu_Siegel` (links 35–40 % bewusst dunkel fürs Band). Austauschen: neue Textur gleichen Namens importieren (UI-Gruppe, keine Mips) – das Band (`WBP_AshMenuBand`, Element `Bg`) holt sie per Name. Drift: Funktion `Drift` in `WBP_AshMenuBand` (eine Runde 90 s, 9 × 5 px).
+- **Hauptmenü-Bild:** Textur `Content/Ash/UI/Menus/T_AshMenu_Siegel` (links 35–40 % bewusst dunkel fürs Band). Austauschen: neue Textur gleichen Namens importieren (UI-Gruppe, keine Mips) – das Band (`WBP_AshMenuBand`, Element `Bg`) holt sie per Name. Seit 09.10. zeigt es das ganze Bild ohne Zoom und ohne Wandern: Funktion `FitBg` passt die Bildgröße alle 0,25 s an die Fenstergröße an (Seitenverhältnis des Originals 1672 × 941 bleibt). Ein neues Bild mit anderem Seitenverhältnis: Claude die Maße nennen.
+- **Ladebilder:** werden seit 09.10. ganz gezeigt und nur auf die Fenstergröße skaliert (`WBP_AshLoadingScreen`, Funktion `FitImage`).
 - **Ladebilder und Tipps:** `Content/Ash/UI/Menus/WBP_AshLoadingScreen` → Class Defaults → `Random Images` (Wald, Archiv, Gebirge) und `Random Tips` (Texte aus `ST_Ash_UI`, Zeilen `tip_1`…`tip_7` in `Tools/ash_tables/ash_ui_strings.csv`). Angebunden über `BP_AshGameInstance` → Funktion `AddLoadingScreen`.
 - **Spielstart:** Project Settings → Maps & Modes: `Game Default Map = L_AshMainMenu`, `Game Instance Class = BP_AshGameInstance` (steht in `Ash/Config/DefaultEngine.ini`, wirkt nach Editor-Neustart). Die Hauptmenü-Karte (Kopie von `Demo_Menu`) hat in den World Settings den GameMode `BP_AshGameMode_MainMenu` (HUD `BP_AshHUD_MainMenu` → `WBP_AshMainMenu`).
 - **Figurwahl:** `BP_AshGameInstance` → Class Defaults → `Player Character Classes` (0 = Mann `BP_AshPlayerCharacter`, 1 = Frau `BP_AshPlayerCharacter_F`; die Frau trägt bis zur MetaHuman-Montage dieselbe Gestalt).
@@ -681,3 +698,32 @@ weiter im Osten. Über jedem Raum hängt ein Schild `Ash_Test_Schild_Raum_<Raum>
   aufstellen: `Tools/place_test_tisch.py`; Prüfung im Spiel: `Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK`.
 - Hinweis für Skripte: Die Höhe eines Gegenstands nach dem Modell messen, nicht nach den Actor-Grenzen – `BP_Item` hat eine
   unsichtbare Interaktionskugel von etwa 1,3 m.
+
+## 32. Speichern-Fenster nach Claudes Umbauten
+
+Nach einem Umbau-Lauf von Claude fragt der Editor beim Play-Start oder beim Schließen oft „Save Content“ mit einer langen Liste
+(z. B. `WBP_AshHUD`, `AC_AshBandit`, `BP_HUD_Game`, `UI_DeathMenu`, `MI_Siegelkette_*`).
+
+- Claudes Skripte **speichern selbst** und laden alles hoch. Was danach noch in der Liste steht, hat der Editor nur neu übersetzt
+  (abhängige ESRPG-Blueprints, Materialien) – inhaltlich ist nichts neu.
+- **So geht es am saubersten:** oben den Haken in der Kopfzeile heraus (alles abwählen), nur die Karte anhaken, an der du selbst
+  gebaut hast (meist `L_AshTests`), dann **Save Selected**. Hast du nichts selbst geändert: **Don't Save**.
+- Alles speichern macht nichts kaputt, aber ESRPG-Dateien erscheinen dann in Git als geändert. Das stört nur beim Nachverfolgen;
+  Claude rührt solche Dateien nicht an, wenn sie nicht zum eigenen Auftrag gehören.
+- Nie speichern oder kompilieren, während Play läuft (Grundregeln oben).
+
+## 33. Herstellen-Fenster: Kategorien, Spalten, Maßstab
+
+- **Kategorien zuklappen:** im Spiel auf eine Überschrift der Rezeptliste klicken („–“ offen, „+“ zu). Der Zustand gilt, bis das
+  Spiel endet (`WBP_AshHUD` › Variable `CollapsedGroups`); er wird nicht gespeichert.
+- **Welche Kategorie ein Rezept bekommt:** nach dem hergestellten Gegenstand (`WBP_AshHUD` › Funktion `GroupOf`). Werkzeug,
+  Waffen, Kleidung, Überleben und Material kommen aus der Gegenstandsart in `DT_Items`; Bauteile nach ihrem Zeilennamen:
+  `Door`/`Window` → Türen und Fenster, `Foundation`/`Ramp`/`Stairs` → Fundamente, `Wall`/`Fence` → Wände, `Ceiling`/`Roof` → Dächer,
+  Stationen (`Campfire`, `Workbench`, `Furnace`, `Chest`, `Bed` …) → Stationen, sonst Einrichtung. Ein neues Bauteil landet also
+  richtig, wenn sein Zeilenname eines dieser Wörter enthält. Die Namen der Kategorien stehen in
+  `Tools/ash_tables/ash_ui_strings.csv` (Zeilen `grp_*`).
+- **Spalten, Reihen, Maßstab der Fächer:** Vorgabe im Werkzeug (`Tools/add_windows.mjs`, Funktionen `LayoutCrafting`,
+  `FitStation`): von Hand 7 × 3 Fächer, an Werkbank und Lagerfeuer Rucksack 4 breit × 5 Reihen, Maßstab 0,86 bzw. 0,92,
+  Rezeptliste 470 breit. Wunschwerte Claude nennen – ein Neuaufbau würde Handänderungen im Widget überschreiben.
+- **Fenster skaliert mit der Auflösung:** alle Fenster hängen an der Bildschirmgröße (DPI-Skalierung der Engine, Project Settings
+  › User Interface › DPI Scale Rule „Shortest Side“ und DPI Curve: 1080 Pixel Höhe = Maßstab 1, 1440 = 1,33, 2160 = 2). Dort nichts ändern, ohne Claude Bescheid zu geben – die Fenster sind auf die heutige Kurve abgestimmt.
