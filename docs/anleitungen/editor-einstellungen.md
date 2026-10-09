@@ -127,6 +127,8 @@ Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 | Trinken | ebenda | `DrinkThirst` (Durst je Schluck), `DrinkSeconds` (Sperre danach), `HoldToFill` (E halten bis Krug füllen) | 25 / 2 s / 0,5 s |
 | Nässe und Trocknen | ebenda | `WadeWetnessMax` (Nässe beim Waten), `DrySeconds` (trocken an der Luft), `DrySecondsAtFire` (am Feuer) | 50 / 360 s / 60 s |
 
+**Zum Testen:** im Spiel Konsole `ke * SetSeasonIndex 3` stellt den Winter ein (0 Frühling, 1 Sommer, 2 Herbst, 3 Winter; Wasser im Winter 3 °C).
+
 **Vorgabe im Werkzeug:** Alle Werte in `AC_AshWater` setzt `Tools/setup_water.py` bei jedem Lauf zurück – Wunschwerte bitte Claude nennen.
 
 ## 4. Testbecken und Test-Kisten (Karte L_AshTests)

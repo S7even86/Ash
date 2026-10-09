@@ -128,7 +128,9 @@ if (run(2)) {
     ["ContainerIDs", "name", { container: "ARRAY", category: "Ash|Tuning" }], ["FillStations", "name", { container: "ARRAY", category: "Ash|Tuning" }],
     ["TempCount", "int"], ["TempMin", "int"], ["TempMax", "int"], ["TempJars", "int"],
     // E tippen/halten (09.10.): Server merkt das Wasser des ESRPG-Tastendrucks vor, der Spieler entscheidet tippen/halten
-    ["PendingWater", { class: WATERVOL_C }], ["PendingTime", "float"], ["HoldOn", "bool"], ["HoldDone", "bool"], ["HoldStart", "float"]]);
+    ["PendingWater", { class: WATERVOL_C }], ["PendingTime", "float"], ["HoldOn", "bool"], ["HoldDone", "bool"], ["HoldStart", "float"],
+    // Aufheben unter Wasser (09.10., wa31): diese Wasserfläche lässt beim eigenen Spieler gerade den Blick durch
+    ["SeeWater", { class: WATERVOL_C }], ["SeeThrough", "bool"], ["SeeHit", { class: "/Script/Engine.Actor" }]]);
   await call("compile_blueprint", { blueprint: { refPath: ACWATER }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshWater Zwischenstand:", String(e).slice(0, 120)));
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const V = n => `(Variables|Default|Get${n})`;
@@ -720,9 +722,53 @@ if (run(5)) {
                     (Class|BPInteractionComponent|TryInteract(Client) :self ic :Release true))))))
           (:CastFailed))))
     (:CastFailed)))`);
+  await writeFn(ACWATER, "ClientSeeWater", [["Target", { class: "/Script/Engine.Actor" }]], `(fn ClientSeeWater (Target)
+  ; Teil von ClientSeeThrough (eigene Funktion, weil eine Verzweigung im DSL die letzte Anweisung ihres Blocks sein muss):
+  ; zielt die ESRPG-Interaktion aufs Wasser und lässt gerade keine Fläche den Blick durch, diese Fläche merken
+  (if (and (not (Variables|Default|GetSeeThrough)) (Utilities|ClassIsChildOf :TestClass (Utilities|GetClass Target) :ParentClass "${WATERVOL_C}"))
+    (bind tw (Utilities|Casting|CastToBP_AshWaterVolume :Object Target)
+      (:then
+        (Variables|Default|SetSeeWater tw))
+      (:CastFailed))))`);
+  await writeFn(ACWATER, "ClientSeeThrough", [], `(fn ClientSeeThrough ()
+  ; jedes Bild, nur beim steuernden Spieler (09.10., Abnahme wa31): Die Wasserfläche blockt Visibility, damit ESRPG sie zum
+  ; Trinken anvisiert – ein Gegenstand darunter war so nie erreichbar. Zielt die Interaktion aufs Wasser, schaut ein zweiter
+  ; Strahl (ESRPG-Reichweite, Wasser und Figur ausgenommen) dahinter: liegt dort ein BP_Item, lässt die Fläche den Blick durch
+  ; (nur auf diesem Rechner), ESRPG findet den Gegenstand und E hebt ihn auf. Sonst blockt sie wieder.
+  ; ponytail: auf dem Host wirkt das Durchlassen kurz auch für Server-Strahlen (Sicht der Gegner), solange er so schaut.
+  (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (if (Pawn|IsLocallyControlled :self pawn)
+        (bind pc (Utilities|Casting|CastToBP_PlayerController :Object (Pawn|GetController :self pawn))
+          (:then
+            (bind ic (Class|BPPlayerController|GetInteractionComponent :self pc))
+            (bind tgt (Class|BPInteractionComponent|GetTargetActor :self ic))
+            (CallFunction|ClientSeeWater :Target tgt)
+            (bind w (Variables|Default|GetSeeWater))
+            (if (Utilities|IsValidClass (Utilities|GetClass w))
+              (bind cm (Game|GetPlayerCameraManager :PlayerIndex 0))
+              (bind cam (Camera|GetCameraLocation :self cm))
+              (bind (hit found) (Collision|LineTraceByChannel
+                :Start cam
+                :End (+ cam (* (Math|Vector|GetForwardVector (Camera|GetCameraRotation :self cm)) (Class|BPInteractionComponent|GetTraceRangefromCamera :self ic)))
+                :TraceChannel "TraceTypeQuery1"
+                :ActorsToIgnore (Utilities|Array|MakeArray w)))   ; die Figur nimmt bIgnoreSelf (Besitzer dieses Bauteils) aus
+              (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+              (Variables|Default|SetSeeHit actor)
+              (bind item (and found (Utilities|ClassIsChildOf :TestClass (Utilities|GetClass actor) :ParentClass "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C")))
+              (if (!= item (Variables|Default|GetSeeThrough))
+                (Variables|Default|SetSeeThrough item)
+                (bind surf (Class|BPAshWaterVolume|GetWaterSurface :self w))
+                (if item
+                  (Collision|SetCollisionResponseToChannel :self surf :Channel "ECC_Visibility" :NewResponse "ECR_Ignore")
+                  (else
+                    (Collision|SetCollisionResponseToChannel :self surf :Channel "ECC_Visibility" :NewResponse "ECR_Block"))))))
+          (:CastFailed))))
+    (:CastFailed)))`);
   await writeFn(ACWATER, "ClientLook", [], `(fn ClientLook ()
   ; jedes Bild, nur beim steuernden Spieler: Strahl auf dem Kanal WaterTrace von 30 m über der Kamera bis zur Kamera.
   ; Trifft er eine Wasserfläche, liegt die Kamera darunter (die Fläche ist SurfaceTopOffset cm dick nach oben).
+  (CallFunction|ClientSeeThrough)
   (CallFunction|ClientHold)
   (bind pawn (Utilities|Casting|CastToPawn :Object ${OWNER})
     (:then

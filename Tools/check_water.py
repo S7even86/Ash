@@ -21,6 +21,8 @@
 #   benutzen – Gegenstand benutzen läuft weiter über die Überschreibung ItemUsed_Server (Host und Mitspieler): Glasflasche ->
 #              Durst steigt, ein Schluck weniger (8 -> 7, auch im Fenster des Mitspielers), die Flasche bleibt, kein leerer Krug;
 #              Fleisch -> Hunger steigt, verbraucht
+#   aufheben – 09.10. (wa31): watend auf einen Gegenstand unter dem Spiegel schauen -> er ist das Ziel (nicht das Wasser), E hebt
+#              ihn auf; ohne Gegenstand und danach zielt E wieder aufs Wasser (Trinken)
 #   trinken_koop – Mitspieler trinkt: sein Durst steigt auf dem Server und in seinem Fenster, der des Hosts nicht
 #   tal_naht – Tal, Teststrecke am Fluss: längs durch alle Abschnitte bleibt die Figur im Schwimm-Modus (oben und getaucht)
 #   tal_ufer – Tal: vom Ufer ins Wasser laufen, Wassertiefe beim Umschalten auf Schwimmen 0,6–1,2 m
@@ -1295,7 +1297,107 @@ def tod_b():
         err(f"Nässe nach dem Tod {w:.1f}, erwartet 0")
 
 
+# ---------------------------------------------------------------- Teil aufheben (09.10., Abnahme wa31)
+ITEM_CLS = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item"
+
+
+def icomp(ch):
+    for c in pc_of(ch).get_components_by_class(unreal.ActorComponent):
+        if c.get_class().get_name().startswith("BP_InteractionComponent"):
+            return c
+    raise RuntimeError("kein BP_InteractionComponent am Controller")
+
+
+def target(ch):
+    t = icomp(ch).get_editor_property("TargetActor")
+    return t.get_class().get_name() if t else None
+
+
+def auf_start():
+    to_shallow(host())
+    st["m"]["depth"] = 40.0
+
+
+def auf_dive():
+    # tiefer Teil (Boden 3 m unter dem Spiegel ab x -1800); ohne Tauch-Taste steigt die Figur auf – jedes Bild festhalten
+    st["hold"] = (st["t"] + 4.0, -150.0, -700.0)
+    put(host(), -700.0, -150.0)
+    st["m"]["depth"] = 200.0                         # Boden der Beckenmitte liegt rund 3 m unter dem Spiegel
+    st["m"]["dive"] = True
+
+
+def auf_aim():
+    # Blick zur Beckenmitte (-X) und schräg nach unten; die Kamera der dritten Person steht hinter der Figur
+    pc_of(host()).set_control_rotation(unreal.Rotator(roll=0.0, pitch=-45.0, yaw=180.0))
+
+
+def cam_ray():
+    cm = unreal.GameplayStatics.get_player_camera_manager(worlds()[0], 0)
+    return cm.get_camera_location(), cm.get_camera_rotation().get_forward_vector()
+
+
+def auf_water():
+    ch = host()
+    t = target(ch)
+    cam, fwd = cam_ray()
+    # Stelle = wo der Blick depth cm unter dem Spiegel ankommt (Gegenstand schwebt dort, Physik aus)
+    z = shallow().z - st["m"]["depth"]
+    k = (z - cam.z) / fwd.z if fwd.z < -0.05 else 0.0
+    st["m"]["spot"] = cam + fwd * k
+    o, e = water_actor().get_actor_bounds(False)
+    inside = abs(st["m"]["spot"].x - o.x) < e.x - 50.0 and abs(st["m"]["spot"].y - o.y) < e.y - 50.0
+    print(f"{TAG} Kamera {cam.x:.0f}/{cam.y:.0f}/{cam.z:.0f}, Stelle {st['m']['spot'].x:.0f}/{st['m']['spot'].y:.0f}/{z:.0f} im Becken {inside}")
+    if not inside:
+        raise RuntimeError("Blick-Stelle liegt nicht im Becken – Testaufbau anpassen")
+    print(f"{TAG} Blick ins Wasser ohne Gegenstand: Ziel {t}")
+    if not st["m"].get("dive") and (not t or "AshWaterVolume" not in t):     # getaucht liegt kein Spiegel im Blick
+        err(f"ohne Gegenstand zielt E nicht aufs Wasser ({t})")
+    # Gegenstand: einer der Test-Tisch-Gegenstände (BP_Item, liegt fest) wird an die Stelle versetzt – auf dem Host = Server
+    items = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.load_asset(ITEM_CLS).generated_class())
+    if not items:
+        raise RuntimeError("kein BP_Item in der Karte (Test-Tisch fehlt?)")
+    it = items[0]
+    st["m"]["row"] = str(it.get_editor_property("ItemHandle").get_editor_property("row_name"))
+    st["m"]["amt"] = it.get_editor_property("Amount")
+    it.set_actor_location(st["m"]["spot"], False, True)
+    st["m"]["w0"] = count(ch, st["m"]["row"])
+
+
+def auf_item():
+    ch = host()
+    t = target(ch)
+    print(f"{TAG} Blick auf Gegenstand unter Wasser: Ziel {t}")
+    wc, ic = wcomp(ch), icomp(ch)
+    cam, fwd = cam_ray()
+    rng = ic.get_editor_property("TraceRangefromCamera")
+    hit = unreal.SystemLibrary.line_trace_single(worlds()[0], cam, cam + fwd * rng, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1,
+                                                 False, [ch, water_actor()], unreal.DrawDebugTrace.NONE, True)
+    hp = hit.to_tuple() if hit else None
+    print(f"{TAG} Messung: SeeHit {wc.get_editor_property('SeeHit')}, SeeThrough {wc.get_editor_property('SeeThrough')}, SeeWater {wc.get_editor_property('SeeWater')}, "
+          f"Reichweite {rng}, Strahl ohne Wasser trifft {hp[9].get_name() if hp and hp[9] else None}")
+    if not t or not t.startswith("BP_Item"):
+        err(f"Gegenstand unter Wasser wird nicht anvisiert ({t})")
+        return
+    # E: ESRPG schickt das Ziel des Spielers an den Server, der ruft dort TryInteract_BPI am Ziel (wie hier)
+    icomp(ch).get_editor_property("TargetActor").call_method("TryInteract_BPI", (True, pc_of(ch)))
+
+
+def auf_check():
+    ch = host()
+    w1, t, row, amt = count(ch, st["m"]["row"]), target(ch), st["m"]["row"], st["m"]["amt"]
+    print(f"{TAG} nach E: {row} {st['m']['w0']} -> {w1} (erwartet +{amt}), Ziel danach {t} (erwartet wieder Wasser)")
+    if w1 != st["m"]["w0"] + amt:
+        err(f"aufgehoben: {row} {st['m']['w0']} -> {w1}, erwartet +{amt}")
+    if not st["m"].get("dive") and (not t or "AshWaterVolume" not in t):
+        err(f"nach dem Aufheben zielt E nicht wieder aufs Wasser ({t})")
+
+
 PARTS = {
+    # Figur watet, schaut zur Beckenmitte auf eine Stelle 40 cm unter dem Spiegel: erst Wasser als Ziel, mit Gegenstand dort der Gegenstand;
+    # E hebt ihn auf, danach ist wieder das Wasser das Ziel
+    "aufheben_tauchen": [(12.0, auf_dive), (12.5, auf_aim), (13.5, auf_water), (14.1, auf_item), (15.3, auf_check), (16.0, None)],
+    "aufheben": [(12.0, auf_start), (14.0, auf_aim), (15.0, auf_water), (15.6, auf_item), (16.8, auf_check),
+                 (17.0, None)],
     "tod": [(12.0, tod_start), (14.0, tod_a), (16.5, tod_b), (17.0, None)],
     "ausdauer": [(12.0, ausdauer_start), (16.0, ausdauer_a), (26.0, ausdauer_b), (32.0, ausdauer_c), (38.0, ausdauer_d), (39.0, None)],
     "naesse": [(12.0, naesse_start), (19.0, naesse_wade), (22.0, naesse_swim), (24.0, naesse_out), (42.0, naesse_dry), (43.0, None)],
@@ -1352,7 +1454,7 @@ def tick(dt):
     if hold and les.is_in_play_in_editor():
         if st["t"] < hold[0]:
             try:
-                put(host(), 0.0, hold[1])
+                put(host(), hold[2] if len(hold) > 2 else 0.0, hold[1])
             except Exception:
                 pass
         else:
