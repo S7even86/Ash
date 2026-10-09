@@ -1,7 +1,7 @@
 # Ash – Einstellen im Editor
 
 Sammlung kurzer Anleitungen: Wo stelle ich was ein, und welcher Regler bewirkt was. Claude ergänzt diese Datei laufend,
-sobald etwas Neues einstellbar wird. Stand: 06.10.2026 (Abschnitte 17–24 aus der ESRPG-Doku ergänzt).
+sobald etwas Neues einstellbar wird. Stand: 09.10.2026 (Abschnitte 17–24 aus der ESRPG-Doku ergänzt, 31 Testgelände).
 
 **Grundregeln**
 
@@ -41,6 +41,13 @@ sobald etwas Neues einstellbar wird. Stand: 06.10.2026 (Abschnitte 17–24 aus d
 22. [Crafting-Station einstellen](#22-crafting-station-einstellen)
 23. [Items: Pflichtfelder für Meshes, Geräusche, Verweise](#23-items-pflichtfelder-für-meshes-geräusche-verweise)
 24. [Kampf und Werkzeuge im Wasser, Kombos](#24-kampf-und-werkzeuge-im-wasser-kombos)
+25. [Rezepte ändern: Zutaten tauschen, Mengen und Zeiten](#25-rezepte-ändern-zutaten-tauschen-mengen-und-zeiten)
+26. [Wasserbehälter: Schlucke, Leck-Uhr, Knopf am Brunnen](#26-wasserbehälter-schlucke-leck-uhr-knopf-am-brunnen)
+27. [Berufe und Qualität](#27-berufe-und-qualität)
+28. [ESRPG-Voraussetzungen im Tal](#28-esrpg-voraussetzungen-im-tal-geprüft-0610-toolscheck_valley_esrpg_setuppy)
+29. [Schriften und UI-Pinsel (Interface)](#29-schriften-und-ui-pinsel-interface)
+30. [Menüs: Hauptmenü-Bild, Ladebilder, Einstellungs-Slot, Spielstart](#30-menüs-hauptmenü-bild-ladebilder-einstellungs-slot-spielstart-interface-task-6)
+31. [Testgelände: Räume und Test-Tische](#31-testgelände-räume-und-test-tische-karte-l_ashtests)
 
 ---
 
@@ -639,3 +646,31 @@ auf die Textur › **Reimport**. Danach müssen in der Textur stehen: Texture Gr
 - **Einstellungs-Slot:** Spielstand-Slot `AshSettings` (`Ash/Saved/SaveGames/AshSettings.sav`), Felder in `Content/Ash/Core/BP_AshSettingsSave` (`AshFovFP`, `AshFovTP`, `AshTextSize`, …; Standardwerte = Class Defaults). Zeilen und Seiten des Einstellungsfensters: `Tools/add_menus.mjs` (Tabelle `SET`/`PAGES`), Texte `set_*` in `ash_ui_strings.csv`. Zum Zurücksetzen die Datei `AshSettings.sav` löschen.
 - **Pause:** `BP_AshHUD` → Class Defaults → `Pause Menu Widget Class = WBP_AshPauseMenu` (die Welt läuft weiter).
 - **Slice-Ende testen:** im Spiel Konsole `ke * AshTestSliceEnd`; die Rückmelde-Adresse steht in `BP_AshGameState` → Class Defaults → `Slice Feedback Url`.
+
+## 31. Testgelände: Räume und Test-Tische (Karte `L_AshTests`)
+
+Seit 09.10. ist die Testkarte ein Gelände mit Räumen: Start, Ausrüstung, Herstellen, Ernte, Kampf, Wasser, Klima, Schlafen,
+Bauen (mit 15°-Rampe) und vier leere Räume für später (Tiere, Tod/Grab, Dorf, Zauber). Übungsplatz und Kampfecke liegen
+weiter im Osten. Über jedem Raum hängt ein Schild `Ash_Test_Schild_Raum_<Raum>`. Bis zum Tal-Neubau wird hier getestet.
+
+- **Wände ändern:** einfach im Editor verschieben oder löschen. Das Rohbau-Skript `Tools/build_testgelaende.py` nicht mehr
+  laufen lassen – es stellt alle Wände wieder her und setzt umgezogene Teile zurück.
+- **Test-Kisten** (Rohstoffe, Werkzeug, Kleidung, Wasser, Bauteile, Pläne …) stehen im Raum Ausrüstung.
+
+**Test-Tisch einrichten** (Gegenstände liegen einfach auf dem Tisch, wie im alten Projekt):
+
+1. Einen Tisch ins Level stellen, z. B. `Content/Vendor/Brushify/DesignPacks/Medieval/Buildings/Geometry/Props/Furniture/Tables/S_TableWooden`.
+2. `BP_Item` aus `Content/EasySurvivalRPG/Blueprints/InteractionObjects/Items` auf den Tisch ziehen.
+3. Im Detail-Fenster des Gegenstands:
+   - **Item Handle** → Data Table `DT_Items`, Row Name = die Zeile (z. B. `Weapon_Torch`, `Tool_StoneHatchet`, `Ash_Knife`).
+   - **Amount** = Menge (meist 1).
+   - **Simulate Physics** ausschalten – sonst fällt oder rollt er beim Spielstart.
+4. Gegenstand mit dem Verschiebe-Pfeil (Z, blau) so hinstellen, dass er auf der Platte liegt. Tipp: `End` lässt ihn auf die
+   Fläche darunter fallen.
+5. Speichern.
+
+- Aufgehobenes ist weg, bis Play neu startet – jeder Start setzt die Karte zurück.
+- Beispiel: Tisch `Ash_Test_Tisch_Beispiel` im Raum Ausrüstung (Fackel, Stein-Beil, Messer, Bogen, Stein-Spitzhacke). Neu
+  aufstellen: `Tools/place_test_tisch.py`; Prüfung im Spiel: `Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK`.
+- Hinweis für Skripte: Die Höhe eines Gegenstands nach dem Modell messen, nicht nach den Actor-Grenzen – `BP_Item` hat eine
+  unsichtbare Interaktionskugel von etwa 1,3 m.
