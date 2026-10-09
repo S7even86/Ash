@@ -375,9 +375,12 @@ await writeFn(AB, "SpreadTick", [], `(fn SpreadTick ()
                 ; Baum pausieren (nur Merkzettel IsEnabledAI, der Schalter der Figur bleibt an – sonst zählt sie für die Ring-
                 ; Plätze der anderen nicht mit), ohne ESRPGs StopMovement (harter Stopp); Blick bleibt aufs Ziel
                 ; gerichtet -> seitlich gehen statt wegdrehen (Messung 03.10.: Drehungen bis 1050 °/s beim Umsetzen)
-                (AI|Components|Blackboard|SetValueasBool :self (AI|GetBlackboard :Target ch) :KeyName (Utilities|Name|MakeLiteralName "IsEnabledAI") :BoolValue false)
-                (AI|SetFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)) :NewFocus tgt)
-                (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal slot)))))))))
+                ; 09.10.: ohne KI-Steuerung (ruhender Bandit fern der Spieler) kein Blackboard – sonst „Accessed None“ bei jedem Takt
+                (bind bb (AI|GetBlackboard :Target ch))
+                (if (Utilities|IsValidClass (Utilities|GetClass bb))
+                  (AI|Components|Blackboard|SetValueasBool :self bb :KeyName (Utilities|Name|MakeLiteralName "IsEnabledAI") :BoolValue false)
+                  (AI|SetFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)) :NewFocus tgt)
+                  (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal slot))))))))))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 // Handtest 04.10. („Ausweichen kaum möglich“): ESRPG-Nahkampfbaum ruft TryAttack alle 0,1 s (Dienst Action_Attack, Abklingzeit
