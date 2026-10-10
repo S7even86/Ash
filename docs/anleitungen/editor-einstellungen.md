@@ -823,3 +823,11 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   bleibt vorerst so (S7even 10.10.).
 - **Texte** (Todesbildschirm, „Aufhelfen (E halten)“): `Tools/ash_tables/ash_ui_strings.csv` (Zeilen `w2_dead_*`, `w2_bed`, `w2_start`,
   `downed_revive`), dann `setup_ui_style.py`.
+
+## 38. Objekte auf den Boden setzen (Tastenkürzel, 10.10.)
+
+- Im Level-Viewport (vorher einmal hineinklicken) mit ausgewähltem Objekt: **Ende** = auf den Boden darunter; **Alt + Ende** =
+  Drehpunkt auf den Boden; **Shift + Ende** = Unterkante auf den Boden (für Modelle mit Drehpunkt in der Mitte).
+- Darunter muss etwas mit Kollision liegen. Gegner (Wolf, Bandit) einfach mit **Ende** setzen – die Kapsel stellt sie richtig hin.
+- Navigationsnetz: nach dem Setzen oder Verschieben von Gegnern ist **nichts** zu bauen („Build Paths“ unnötig) – das Projekt erzeugt
+  das Netz im Spiel selbst rund um die Figuren (Navigation Invoker).
