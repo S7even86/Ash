@@ -22,7 +22,9 @@ ESRPG_DT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Att
 ROWS = {"Ash_Bandit": {"MaxHealth": 90, "Damage": 0}, "Ash_BanditArcher": {"MaxHealth": 70, "Damage": 5},
         "Ash_BanditLeader": {"MaxHealth": 180, "Damage": 7},
         # Übungs-Angreifer auf L_AshTests (Handtest 04.10.: b5/t1–t4 allein nicht testbar): Schwert 18 + Grundschaden -14 = ca. 4
-        "Ash_BanditTraining": {"MaxHealth": 5000, "Damage": -14}}
+        "Ash_BanditTraining": {"MaxHealth": 5000, "Damage": -14},
+        # Paket 7d (Plan 2026-10-10): Wolf 80 Leben; Biss-Schaden kommt aus AC_AshWolf.BiteDamage, nicht von hier
+        "Ash_Wolf": {"MaxHealth": 80, "Damage": 0}}
 
 dt = unreal.load_asset(DT)
 if not dt:
