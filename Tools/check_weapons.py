@@ -236,6 +236,247 @@ NAHKAMPF = [(8.0, nk_give), (8.5, nk_bandit_sword),
             (23.8, nk_read("Tool_MetalHatchet", TREE_LABEL, "beil")),
             (24.5, None)]
 PARTS["nahkampf"] = NAHKAMPF
+
+# ---------------------------------------------------------------- Teil pfeil (1 Spieler, Task 4)
+# Übungsplatz, Prüfwand 8 m vor dem Spieler. Bruch wird nicht dem Zufall überlassen: Bruch-Wahrscheinlichkeit am Geschoss-Standard
+# für die Dauer des Laufs erst 0 (4 Schussversuche -> nur steckende Pfeile), dann 1 (2 Versuche -> nur Bruchstücke), danach zurück
+# (nie gespeichert). Der Testweg (ItemMainInteraction) verschluckt gelegentlich das Spannen – gezählt wird, was wirklich abging.
+# Steckender Pfeil = ESRPG BP_Item „Ammo_Arrow“ (Vorab-Test 7c): Physik aus, bewegt sich nicht, neues Modell, verschwindet nach
+# StuckLifetime (Lebensdauer gesetzt); 5 Pfeile verbraucht, Bogen −5 Haltbarkeit; Aufheben gibt +1 und entfernt ihn.
+PROJ = "/Game/Ash/Items/Arrow/BP_AshArrowProjectile"
+ARROW_BROKEN = "/Game/Ash/Items/Arrow/BP_AshArrowBroken"
+ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item"
+
+
+def actors(world, path):
+    return list(unreal.GameplayStatics.get_all_actors_of_class(world, unreal.load_asset(path).generated_class()))
+
+
+def stuck_arrows(world):
+    out = []
+    for a in actors(world, ITEM_C):
+        try:
+            row = re.search(r'RowName="([^"]*)"', a.get_editor_property("ItemData").export_text()).group(1)
+        except Exception:
+            continue
+        # Pfeil-Mitte liegt bis eine Pfeil-Länge vor der Wandmitte (Spitze steckt in der Wand)
+        if row == "Ammo_Arrow" and abs(a.get_actor_location().y - SPOT_WALL.y) < ARROW["length"] + 80 and abs(a.get_actor_location().x - SPOT_WALL.x) < 300:
+            out.append(a)
+    return out
+
+
+def proj_cdo():
+    return unreal.get_default_object(unreal.load_asset(PROJ).generated_class())
+
+
+def set_break(v):
+    def f():
+        st["m"].setdefault("break0", proj_cdo().get_editor_property("BreakChanceWorld"))
+        proj_cdo().set_editor_property("BreakChanceWorld", v)
+    return f
+
+
+def wall():
+    cube = unreal.load_asset("/Engine/BasicShapes/Cube")
+    a = eas.spawn_actor_from_object(cube, SPOT_WALL, unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+    a.set_actor_scale3d(unreal.Vector(4.0, 0.5, 3.0))
+    a.set_actor_label("AshPruefWand_7c")
+    return [a]
+
+
+def pf_start():
+    pc, pawn = host_pc(), host_pawn()
+    give(pawn, "Weapon_Bow", 1)
+    give(pawn, "Ammo_Arrow", 10)
+    st["m"]["bow_slot"] = equip(pc, "Weapon_Bow")
+    pawn.set_actor_location(SPOT_PLAYER, False, True)
+    face(pawn, SPOT_WALL)
+    st["m"]["a0"] = count(pawn, "Ammo_Arrow")
+    st["m"]["d0"] = durability(hotbar(pc), st["m"]["bow_slot"])
+
+
+def pf_aim():
+    face(host_pawn(), SPOT_WALL)
+    aim(host_pawn(), st["m"]["bow_slot"], True)
+
+
+def pf_state(label):
+    def f():
+        p = host_pawn()
+        am = p.mesh.get_anim_instance()
+        mont = am.get_current_active_montage() if am else None
+        v = {}
+        for k in ("ShouldAiming", "IsAiming", "ShouldCharging", "IsCharging", "IsCharged", "Stance"):
+            try:
+                v[k] = p.get_editor_property(k)
+            except Exception:
+                pass
+        hb = slot_rows(hotbar(host_pc()), 12)
+        v["Bildzeit"] = round(unreal.GameplayStatics.get_world_delta_seconds(worlds()[0]), 3)
+        print(f"{TAG}   Zustand {label}: {v}, Montage {mont.get_name() if mont else None}, Schnellleiste {hb[:4]}, Bogen-Fach {st['m'].get('bow_slot')}")
+    return f
+
+
+def pf_charge():
+    charge(host_pawn(), st["m"]["bow_slot"])
+
+
+def pf_recharge():
+    # ESRPG verschluckt das Drücken manchmal (Schuss-/Zielen-Übergang läuft noch) – dann loslassen und erneut drücken, wie ein Spieler
+    p = host_pawn()
+    if not p.get_editor_property("ShouldCharging"):
+        main(p, True, st["m"]["bow_slot"])
+        charge(p, st["m"]["bow_slot"])
+        print(f"{TAG}   Spannen nachgedrückt")
+
+
+def pf_release():
+    release(host_pawn(), st["m"]["bow_slot"])
+
+
+def pf_snap(key):
+    def f():
+        st["m"][key] = {a.get_name(): a.get_actor_location() for a in stuck_arrows(worlds()[0])}
+    return f
+
+
+def pf_shot_done():
+    # nach einem Schussversuch: verbraucht? (der Testweg über ItemMainInteraction verschluckt manchmal das Spannen – dann zählt er nicht)
+    used = st["m"]["a0"] - count(host_pawn(), "Ammo_Arrow")
+    st["m"]["used"] = used
+    print(f"{TAG}   Schussversuch: bisher {used} Pfeile verbraucht")
+
+
+def pf_check_shots():
+    w, pc, pawn = worlds()[0], host_pc(), host_pawn()
+    items, broken = stuck_arrows(w), actors(w, ARROW_BROKEN)
+    used = st["m"].get("used", 0)
+    d1 = durability(hotbar(pc), st["m"]["bow_slot"])
+    print(f"{TAG} Schüsse: {used} Pfeile verbraucht, {len(items)} stecken, {len(broken)} gebrochen, Bogen {st['m']['d0']} → {d1}")
+    if used < 1:
+        err("kein Schuss ging ab (Testweg) – Pfeil-Teil nicht prüfbar")
+        return
+    if len(items) + len(broken) != used:
+        allp = []
+        for a in actors(w, ITEM_C):
+            try:
+                if 'RowName="Ammo_Arrow"' in a.get_editor_property("ItemData").export_text():
+                    allp.append([round(x) for x in a.get_actor_location().to_tuple()])
+            except Exception:
+                pass
+        err(f"{used} Schüsse, aber {len(items)} steckende + {len(broken)} gebrochene Pfeile (alle Pfeil-Gegenstände: {allp[:8]}, Wand {SPOT_WALL})")
+    if broken:
+        err(f"Bruch 0 %: {len(broken)} Bruchstücke")
+    if st["m"]["d0"] is None or d1 is None or abs((st["m"]["d0"] - d1) - DUR_PER_SHOT * used) > 0.01:
+        err(f"Bogen-Haltbarkeit {st['m']['d0']} → {d1}, erwartet −{DUR_PER_SHOT * used}")
+    first = st["m"].get("snap1", {})
+    for a in items:
+        ms = [c.static_mesh.get_path_name().split(".")[0] for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.static_mesh and c.is_visible()]
+        moved = max(((a.get_actor_location() - p).length() for n, p in first.items() if n == a.get_name()), default=0.0)
+        life = a.get_life_span()
+        print(f"{TAG}   {a.get_name()}: Modell {[m.split('/')[-1] for m in ms]}, bewegt {moved:.1f} cm, Lebensdauer {life:.0f} s")
+        if ARROW["mesh"] not in ms:
+            err(f"{a.get_name()}: Modell {ms} statt {ARROW['mesh'].split('/')[-1]}")
+        if moved > 2.0:
+            err(f"{a.get_name()}: steckender Pfeil bewegt sich ({moved:.1f} cm)")
+        if not 0.0 < life <= 600.0:
+            err(f"{a.get_name()}: Lebensdauer {life:.0f} s, erwartet ≤ 600 (StuckLifetime)")
+    if items:
+        st["m"]["pick"] = (items[0].get_name(), count(pawn, "Ammo_Arrow"))
+        pickup(pawn, items[0])
+
+
+def pf_pick_check():
+    w, pawn = worlds()[0], host_pawn()
+    if "pick" not in st["m"]:
+        return
+    name, c0 = st["m"]["pick"]
+    if any(a.get_name() == name for a in stuck_arrows(w)):
+        err("aufgehobener Pfeil liegt noch da")
+    if count(pawn, "Ammo_Arrow") != c0 + 1:
+        err(f"Aufheben: Pfeile {c0} → {count(pawn, 'Ammo_Arrow')}, erwartet +1")
+
+
+FATE_AT = None
+
+
+def pf_fate(chance, key):
+    # Aufprall ohne Bogen: Pfeil-Gegenstand ohne Physik (wie ESRPG ihn an der Wand ablegt) und ein ruhendes Geschoss an dieselbe Stelle,
+    # dann DestroyProjectile – genau der Haken, an dem die Ash-Logik hängt
+    def f():
+        w = worlds()[0]
+        loc = SPOT_WALL + unreal.Vector(0.0, 60.0 + (40.0 if key == "bruch" else 0.0), 0.0) + unreal.Vector(-150.0 if key == "bruch" else 150.0, 0.0, 0.0)
+        tr = unreal.Transform(location=loc)
+        it = unreal.GameplayStatics.begin_deferred_actor_spawn_from_class(w, unreal.load_asset(ITEM_C).generated_class(), tr)
+        it.set_editor_property("ItemHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset(DT + "DT_Items"), row_name="Ammo_Arrow"))
+        it.set_editor_property("Amount", 1)
+        it.set_editor_property("SimulatePhysics", False)
+        unreal.GameplayStatics.finish_spawning_actor(it, tr)
+        proj_cdo().set_editor_property("BreakChanceWorld", chance)
+        pr = unreal.GameplayStatics.begin_deferred_actor_spawn_from_class(w, unreal.load_asset(PROJ).generated_class(), tr)
+        unreal.GameplayStatics.finish_spawning_actor(pr, tr)
+        st["m"][key] = (it, loc, len(actors(w, ARROW_BROKEN)))
+        pr.call_method("DestroyProjectile")
+    return f
+
+
+def pf_fate_check(key):
+    def f():
+        w = worlds()[0]
+        it, loc, nb0 = st["m"][key]
+        nb = len(actors(w, ARROW_BROKEN))
+        alive = unreal.SystemLibrary.is_valid(it)
+        life = it.get_life_span() if alive else None
+        print(f"{TAG} Aufprall {key}: Pfeil {'liegt' if alive else 'weg'} (Lebensdauer {life}), Bruchstücke {nb0} → {nb}")
+        if key == "bruch" and (alive or nb != nb0 + 1):
+            err(f"Bruch 100 %: Pfeil {'liegt noch' if alive else 'weg'}, Bruchstücke {nb0} → {nb} (erwartet weg und +1)")
+        if key == "stecken" and (not alive or nb != nb0 or not 0.0 < (life or 0) <= 600.0):
+            err(f"Bruch 0 %: Pfeil {'liegt' if alive else 'weg'}, Lebensdauer {life}, Bruchstücke {nb0} → {nb} (erwartet liegt, ≤ 600 s, +0)")
+    return f
+
+
+def pf_mark_break():
+    w = worlds()[0]
+    # Pfeile im Inventar jetzt (nach dem Aufheben) als Bezug
+    st["m"]["before_break"] = (count(host_pawn(), "Ammo_Arrow"), len(stuck_arrows(w)), len(actors(w, ARROW_BROKEN)))
+
+
+def pf_check_break():
+    w = worlds()[0]
+    c0, s0, b0 = st["m"]["before_break"]
+    shots, s1, b1 = c0 - count(host_pawn(), "Ammo_Arrow"), len(stuck_arrows(w)), len(actors(w, ARROW_BROKEN))
+    print(f"{TAG} Bruch 100 %: {shots} Schüsse, Bruchstücke {b0} → {b1}, steckende Pfeile {s0} → {s1}")
+    if shots < 1:
+        err("Bruch 100 %: kein Schuss ging ab (Testweg)")
+    elif b1 - b0 != shots or s1 > s0:
+        err(f"Bruch 100 %: {shots} Schüsse, aber {b1 - b0} Bruchstücke und {s1 - s0} neue steckende Pfeile")
+    for b in actors(w, ARROW_BROKEN):
+        if not 0.0 < b.get_life_span() <= 30.0:
+            err(f"Bruchstück-Lebensdauer {b.get_life_span():.0f} s, erwartet ≤ 30")
+
+
+def pf_restore():
+    if "break0" in st["m"]:
+        proj_cdo().set_editor_property("BreakChanceWorld", st["m"]["break0"])
+
+
+PREPARE["pfeil"] = wall
+PFEIL = [(8.0, pf_start), (8.5, set_break(0.0)), (10.3, pf_aim)]     # Zielen schaltet um – nur einmal
+t = 11.5                                   # bis zu 4 Schussversuche: zielen, 1,2 s später spannen, 3 s später loslassen
+for k in range(4):
+    PFEIL += [(t, pf_charge), (t + 2.9, pf_state(f"Versuch {k + 1}, vor Loslassen")), (t + 3.0, pf_release), (t + 5.5, pf_shot_done)]
+    if k == 0:
+        PFEIL += [(t + 5.0, pf_snap("snap1"))]
+    t += 7.0
+PFEIL += [(t, pf_check_shots), (t + 1.5, pf_pick_check), (t + 2.0, pf_mark_break), (t + 2.1, set_break(1.0))]
+t += 3.5
+for k in range(2):
+    PFEIL += [(t, pf_charge), (t + 3.0, pf_release), (t + 5.5, pf_shot_done)]
+    t += 7.0
+PFEIL += [(t, pf_check_break), (t + 0.5, pf_restore), (t + 0.8, None)]
+PFEIL.sort(key=lambda x: x[0])            # der Ablauf geht die Liste der Reihe nach durch
+PARTS["pfeil"] = PFEIL
+
 # ---------------------------------------------------------------- Ablauf
 TWO = {"koop"}      # Teile mit zwei Spielern (nur zum Paket-Abschluss)
 if PART == "tabelle":
@@ -256,6 +497,8 @@ else:
                 unreal.unregister_slate_post_tick_callback(h)
                 for a in SPAWNED:
                     eas.destroy_actor(a)
+                if "break0" in st["m"]:          # Bruch-Wahrscheinlichkeit auch nach einem Abbruch zurück
+                    pf_restore()
                 cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": before})))
                 print(f"{TAG} {'PASSED' if not st['errs'] else 'FAILED'} Teil {PART} ({len(st['errs'])} Fehler)")
             return

@@ -9,21 +9,21 @@ SWORD = dict(mesh="/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_Sword", 
 # Weapon_Pack SM_GreatAxe: Stiel nach +Z (−35…109), Kopf nach +X; ESRPG SM_Axe_001: +Z (−21…160), Kopf nach −X/−Y -> Gier 180.
 # ESRPG-Zeile Weapon_Metal_Axe hat schon die Haltung Polearm (MetaHuman-Animationen Attack/Jump/Hit/Block_Polearm vorhanden)
 AXE = dict(mesh="/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe", rot="0 0 180", offset="0 0 0", scale=1.0, stance="Polearm")
-# Brushify-Pfeil liegt längs Z (102 cm, Mitte am Ursprung); ESRPG SM_Arrow_Projectile längs X (79 cm, Spitze +X). Pitch −90 legt Z auf X;
-# welches Ende die Spitze ist, prüft Task 4 mit einem Bild (sonst Pitch +90). 0,85 -> 87 cm
-ARROW = dict(mesh="/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/S_Arrow_Arrow",
-             broken=["/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/S_ArrowBroken_01",
-                     "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/S_ArrowBroken_02"],
-             rot=dict(roll=0.0, pitch=-90.0, yaw=0.0), length=87.0)
+# Pfeil: gedrehte Kopien der Brushify-Modelle (Tools/make_arrow_meshes.py): längs +X, Spitze vorn, 87 cm, Mitte am Ursprung –
+# so steht ein von ESRPG mit der Geschoss-Drehung abgelegter Pfeil in Flugrichtung in der Wand (Original lag längs Z)
+ARROW = dict(mesh="/Game/Ash/Items/Arrow/SM_AshArrow",
+             broken=["/Game/Ash/Items/Arrow/SM_AshArrowBroken_01", "/Game/Ash/Items/Arrow/SM_AshArrowBroken_02"],
+             rot=dict(roll=0.0, pitch=0.0, yaw=0.0), length=87.0)
 # Pfeil auf der Sehne: Bauteil „Arrow“ (ESRPG SM_Arrow) in BP_UsableItem_Bow, von BP_AshBow geerbt, im Ruhezustand unsichtbar,
 # beim Spannen sichtbar -> bekommt das neue Modell (Regel: keine sichtbaren ESRPG-Modelle)
 NOCK = dict(bp="/Game/Ash/Items/BP_AshBow", component="Arrow")
 # Beutebehälter BP_LootContainer zeigt im Bauteil „Mesh“ ESRPG SM_InventorySack_001 -> Sack wie das Grab in 7e
 SACK_MESH = "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_BurlapBag_Dirty"
 LOOT_COMPONENT = "Mesh"
-# Übungsplatz (östlich, frei; Kampf-Raum hat wache Banditen): Spieler, Prüfwand 8 m in −Y, Prüfbaum 7 m in −X
-SPOT_PLAYER = unreal.Vector(6000.0, 400.0, 120.0)
-SPOT_WALL = unreal.Vector(6000.0, -400.0, 150.0)
+# südlich vom Übungsplatz (Kampf-Raum hat wache Banditen; der Übungs-Bandit bei (6600, 1100) greift innerhalb ~10 m an und bricht
+# das Spannen ab – 10.10.: Prüfplatz ~20 m von ihm weg): Spieler, Prüfwand 8 m in −Y; Prüfbaum am Übungsplatz
+SPOT_PLAYER = unreal.Vector(5600.0, -600.0, 120.0)
+SPOT_WALL = unreal.Vector(5600.0, -1400.0, 150.0)
 SPOT_TREE = unreal.Vector(5300.0, 400.0, 1.0)
 TREE_BP = "/Game/Ash/Items/Resources/BP_AshTree_Oak"
 DUMMY_LABEL = "Kampf_Puppe_A"
@@ -70,13 +70,14 @@ def tree_health(tree):
 
 
 def aim(pawn, slot, on=True):
-    # Zielen (rechte Maustaste): ItemSubInteraction(Release, Item)
+    # Zielen (rechte Maustaste): ItemSubInteraction(Release, Item). ACHTUNG: jedes Drücken schaltet um – nur einmal zielen
+    # (10.10.: erneutes Zielen vor jedem Schuss schaltete es jedes zweite Mal aus)
     pawn.call_method("ItemSubInteraction", (not on, _hotbar(pawn).call_method("GetItem", (slot,))))
 
 
 def charge(pawn, slot):
-    # Spannen: Zielen an, dann Maustaste drücken; gespannt nach ~2,1 s (Animation A_Jess_Combat_Bow_Shoot_Start_MH, Notify SetChargedState)
-    aim(pawn, slot, True)
+    # Spannen: Maustaste drücken (vorher aim(), mindestens 0,5 s früher – sonst spannt ESRPG nicht); gespannt nach ~2,1 s
+    # (Animation A_Jess_Combat_Bow_Shoot_Start_MH, Notify SetChargedState)
     main(pawn, False, slot)
 
 
@@ -95,7 +96,8 @@ def release_client(pawn, slot):
 
 
 def pickup(pawn, item_actor):
-    item_actor.call_method("TryInteract_BPI", (pawn,))   # Parameter laut BP_Item-Abzug in Task 4 bestätigen
+    # wie E (Interaktion beim Loslassen): ESRPG TryInteract_BPI(Release, PlayerController) auf dem Server
+    item_actor.call_method("TryInteract_BPI", (True, pawn.get_controller()))
 
 
 def pickup_client(pawn, item_actor):
