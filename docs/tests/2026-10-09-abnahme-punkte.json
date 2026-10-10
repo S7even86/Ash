@@ -1018,5 +1018,85 @@
   "notiz": "Vorher: ESRPG-Titel, -Schrift und englische Knöpfe.",
   "raum": "Hauptmenü (außerhalb L_AshTests)",
   "quelle": "Nachtest 09.10. abends"
+ },
+ {
+  "gruppe": "Nachtest 2",
+  "id": "feuer",
+  "text": "Lagerfeuer: Rahmen",
+  "erwartet": "Am Lagerfeuer umschließt der graue Rahmen alle Fächer und die Knöpfe ANZÜNDEN und ALLES NEHMEN – nichts ragt heraus.",
+  "status": "offen",
+  "notiz": "Vorher: Fächer und Knöpfe ragten heraus.",
+  "raum": "Herstellen",
+  "quelle": "Nachtest 10.10."
+ },
+ {
+  "gruppe": "Nachtest 2",
+  "id": "brunnen",
+  "text": "Brunnen-Fenster",
+  "erwartet": "Brunnen öffnen: Ash-Schrift überall, Knöpfe „Behälter füllen“ und „ALLES NEHMEN“.",
+  "status": "offen",
+  "notiz": "Vorher: alte Schrift, „Take all“.",
+  "raum": "Wasser",
+  "quelle": "Nachtest 10.10."
+ },
+ {
+  "gruppe": "Nachtest 2",
+  "id": "moerser",
+  "text": "Mörser",
+  "erwartet": "Am Mörser heißt der Knopf „ALLES NEHMEN“.",
+  "status": "offen",
+  "notiz": "Vorher: „Take all“.",
+  "raum": "Herstellen",
+  "quelle": "Nachtest 10.10."
+ },
+ {
+  "gruppe": "Nachtest 2",
+  "id": "tooltip",
+  "text": "Tooltip ohne Aufblitzen",
+  "erwartet": "Mit der Maus über Gegenstände im Inventar und an der Werkbank fahren: der Tooltip erscheint sofort in Ash-Optik, kein kurzes Aufblitzen der alten Optik.",
+  "status": "offen",
+  "notiz": "Vorher: alte Optik blitzte kurz auf.",
+  "raum": "Ausrüstung",
+  "quelle": "Nachtest 10.10."
+ },
+ {
+  "gruppe": "Nachtest 2",
+  "id": "rueckfrage",
+  "text": "Rückfragen",
+  "erwartet": "Esc → Hauptmenü und Esc → Beenden: Rückfrage in Ash-Schrift, dunkler deckender Kasten (nichts scheint durch).",
+  "status": "offen",
+  "notiz": "Vorher: alte Schrift, Kasten durchsichtig.",
+  "raum": "Start",
+  "quelle": "Nachtest 10.10."
+ },
+ {
+  "gruppe": "Nachtest 2",
+  "id": "staende",
+  "text": "Spielstand-Listen",
+  "erwartet": "Laden und Speichern im Pausemenü sowie Laden im Hauptmenü: Spielstände in Ash-Schrift.",
+  "status": "offen",
+  "notiz": "Vorher: alte Schrift.",
+  "raum": "Start",
+  "quelle": "Nachtest 10.10."
+ },
+ {
+  "gruppe": "Nachtest 2",
+  "id": "menubild",
+  "text": "Hauptmenü-Bild füllend",
+  "erwartet": "Das Siegelbild füllt den ganzen Schirm (oben/unten etwas abgeschnitten), keine ESRPG-Landschaft mehr dahinter.",
+  "status": "offen",
+  "notiz": "Vorher: nicht ganzer Schirm, alte Karte dahinter.",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "Nachtest 10.10."
+ },
+ {
+  "gruppe": "Nachtest 2",
+  "id": "ladebild",
+  "text": "Ladebild füllend",
+  "erwartet": "Nach „Ins Tal“: Ladebild über den ganzen Schirm, unten „Tipp“-Zeile und „Lädt …“ auf Deutsch, keine schwarze Leiste.",
+  "status": "offen",
+  "notiz": "Vorher: nicht ganzer Schirm, „Loading“.",
+  "raum": "Hauptmenü (außerhalb L_AshTests)",
+  "quelle": "Nachtest 10.10."
  }
 ]
