@@ -426,10 +426,20 @@ if unreal is not None:
         st.setdefault("home", pawn.get_actor_location())
         chests = sorted([a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor) if a.get_name().startswith("BP_Container_Crate")],
                         key=lambda a: a.get_name())
-        t = chests[0].get_actor_location()
-        st["hint_chest"] = chests[0].get_name()
-        pawn.set_actor_location(unreal.Vector(t.x - 220.0, t.y, t.z + 90.0), False, True)
-        pc(0).set_control_rotation(unreal.Rotator(roll=0.0, pitch=-25.0, yaw=0.0))
+        # 10.10.: auf dem umgebauten Testgelände stand vor der ersten Kiste ein Objekt (Ziel StaticMeshActor) – jetzt die erste
+        # Kiste und Seite, von der aus ein Strahl aus Augenhöhe frei auf die Kiste trifft
+        for c in chests:
+            t = c.get_actor_location()
+            for dx, dy, yaw in ((-220.0, 0.0, 0.0), (220.0, 0.0, 180.0), (0.0, -220.0, 90.0), (0.0, 220.0, -90.0)):
+                eye = unreal.Vector(t.x + dx, t.y + dy, t.z + 150.0)
+                hit = unreal.SystemLibrary.line_trace_single(worlds()[0], eye, unreal.Vector(t.x, t.y, t.z + 30.0), unreal.TraceTypeQuery.ECC_VISIBILITY,
+                                                             False, [pawn], unreal.DrawDebugTrace.NONE, True)
+                if hit and hit.to_tuple()[9] == c:
+                    st["hint_chest"] = c.get_name()
+                    pawn.set_actor_location(unreal.Vector(t.x + dx, t.y + dy, t.z + 90.0), False, True)
+                    pc(0).set_control_rotation(unreal.Rotator(roll=0.0, pitch=-25.0, yaw=yaw))
+                    return
+        st["hint_chest"] = "keine Kiste frei erreichbar"
 
     def hint_state():
         h, target = wid(0).get_editor_property("WBP_AshHint"), wid(0).get_editor_property("TargetActor")
