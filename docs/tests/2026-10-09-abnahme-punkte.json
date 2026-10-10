@@ -1133,7 +1133,7 @@
   "gruppe": "Genauer",
   "id": "hammer",
   "text": "Hammer-Menü per Klick",
-  "erwartet": "Erst nach Claudes Einbau testen. Hammer in die Hand, auf ein gebautes Holzfundament zielen, rechte Maustaste einmal klicken: das Menü (Aufheben · Zerstören · Aufwerten · Reparieren) geht auf und bleibt offen. Linksklick auf einen Eintrag führt ihn aus und schließt; nochmal Rechtsklick oder Esc schließt ohne Aktion.",
+  "erwartet": "Hammer in die Hand, auf ein gebautes Holzfundament zielen, rechte Maustaste einmal klicken: das Menü (Aufheben · Zerstören · Aufwerten · Drehen) geht auf und bleibt offen. Linksklick auf Zerstören oder Aufwerten führt es aus und schließt das Menü; Drehen bleibt offen (mehrmals drehen). Nochmal Rechtsklick schließt ohne Aktion. Wie fühlt sich Aufheben an – soll es danach zugehen?",
   "status": "offen",
   "notiz": "Deine Entscheidung 10.10.: Klick und offen bleiben statt halten.",
   "raum": "Bauen",
