@@ -1102,9 +1102,30 @@ def wet(ch):
 
 
 def to_slab(ch):
-    # trockene Stelle auf der Bodenplatte des Beckens, 11 m seitlich der Mitte (fern vom Lagerfeuer der Testkarte)
-    c = basin_center()
-    ch.set_actor_location(unreal.Vector(c.x, c.y + 1100.0, c.z - 300.0 + 110.0), False, True)
+    # trockene Stelle neben dem Becken (fern vom Lagerfeuer der Testkarte). 10.10.: nicht mehr fest 11 m seitlich und 3 m unter dem
+    # Spiegel – seit S7evens Becken-Umbau und der Suche nach dem tiefen Teil lag dieser Punkt im Wasser (Ausdauer/Nässe/Kälte rot).
+    # Gesucht wird ein Boden außerhalb aller Wasserflächen (Grenzen + 1 m), erst seitlich, dann längs der Beckenlinie
+    if "slab" not in st["m"]:
+        c = basin_center()
+        boxes = [w.get_actor_bounds(False) for w in water_actors()]
+        def wet_xy(x, y):
+            return any(abs(x - o.x) < e.x + 100.0 and abs(y - o.y) < e.y + 100.0 for o, e in boxes)
+        skip = water_actors() + list(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Character))
+        cands = [(0.0, dy) for dy in (1100.0, 1400.0, 1800.0, -1100.0, -1400.0, -1800.0)] + \
+                [(dx, 0.0) for dx in (1500.0, 2000.0, 2500.0, -1500.0, -2000.0, -2500.0)]
+        for dx, dy in cands:
+            x, y = c.x + dx, c.y + dy
+            if wet_xy(x, y):
+                continue
+            hit = unreal.SystemLibrary.line_trace_single(worlds()[0], unreal.Vector(x, y, c.z + 600.0), unreal.Vector(x, y, c.z - 800.0),
+                                                         unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, skip, unreal.DrawDebugTrace.NONE, True)
+            if hit:
+                st["m"]["slab"] = unreal.Vector(x, y, hit.to_tuple()[4].z + 110.0)
+                print(f"{TAG} trockene Stelle neben dem Becken: dx {dx:+.0f}, dy {dy:+.0f}, Boden {hit.to_tuple()[4].z - c.z:+.0f} cm zum Spiegel")
+                break
+        else:
+            raise RuntimeError("keine trockene Stelle neben dem Testbecken gefunden")
+    ch.set_actor_location(st["m"]["slab"], False, True)
 
 
 def naesse_start():
