@@ -50,6 +50,11 @@ for name, p in HAND.items():
     cdo = unreal.get_default_object(unreal.load_asset(p["bp"]).generated_class())
     if cdo.get_editor_property("DefaultStaticMesh") is not None:
         err(f"{name}: DefaultStaticMesh = {cdo.get_editor_property('DefaultStaticMesh').get_path_name()} (soll leer)")
+    if p.get("keep_skeleton"):
+        # Bogen: ESRPG-Skelett aktiv (Pfeil-Socket), aber nicht gezeichnet
+        sk = bp_comps(p["bp"]).get("SkeletalMeshComponent")
+        if sk is None or sk.hidden_in_game or sk.get_editor_property("render_in_main_pass") or sk.cast_shadow:
+            err(f"{name}: Skelett muss aktiv und ungezeichnet sein (hidden_in_game aus, render_in_main_pass aus, kein Schatten)")
     for row in p["rows"]:
         r = ut.get(row)
         if not r:
@@ -84,7 +89,7 @@ print(f"{TAG} Teil 1: {len(HAND)} Hand-Gegenstände, {len(STATIONS)} Stationen g
 _ew = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 _n = 0
 for row, p in STATIONS.items():
-    want = p["mesh"]
+    want = bp_mesh(p["bp"], "StaticMesh").get_path_name().split(".")[0]   # Quelle ist der BP
     for a in unreal.GameplayStatics.get_all_actors_of_class(_ew, unreal.load_asset(p["bp"]).generated_class()):
         _n += 1
         ms = [c.static_mesh.get_path_name().split(".")[0] for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.static_mesh]
@@ -135,6 +140,8 @@ if "--table" not in sys.argv:
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     bdt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
     spawned = []
+    for a in unreal.GameplayStatics.get_all_actors_with_tag(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), unreal.Name("AshPruefItemBP")):
+        eas.destroy_actor(a)   # Reste eines abgebrochenen Laufs
     for i, (row, p) in enumerate(list(STATIONS.items()) + [("Building_Workbench", STATIONS.get("Building_Workbench"))]):
         if p is None:
             continue
@@ -157,7 +164,8 @@ if "--table" not in sys.argv:
                     sm = [c for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.static_mesh and c.is_visible() and not c.hidden_in_game]
                     paths = [c.static_mesh.get_path_name().split(".")[0] for c in sm]
                     sks = [c.get_skeletal_mesh_asset().get_name() for c in a.get_components_by_class(unreal.SkeletalMeshComponent) if c.get_skeletal_mesh_asset()]
-                    if p["mesh"] not in paths or any("/EasySurvivalRPG/" in x for x in paths) or sks:
+                    want = bp_mesh(p["bp"], "StaticMesh").get_path_name().split(".")[0]
+                    if want not in paths or any("/EasySurvivalRPG/" in x for x in paths) or sks:
                         err(f"{row}{suffix} ({role}): Modelle {paths}, Skelett {sks}")
             print(f"{TAG} Stationen ({role}) geprüft")
 
@@ -233,7 +241,11 @@ if "--table" not in sys.argv:
                 print(f"{TAG} {n} Runde {k} geprüft")
         return f
 
-    STEPS = [(8.0, lambda: (check_hand("Torch", HAND["Torch"]), check_stations())), (8.5, give_all)]
+    def need_client():
+        if all(unreal.GameplayStatics.get_game_mode(w) for w in unreal.EditorLevelLibrary.get_pie_worlds(False)):
+            err("keine Mitspieler-Welt – Play muss als Listen-Server mit 2 Spielern laufen")
+
+    STEPS = [(8.0, lambda: (need_client(), check_hand("Torch", HAND["Torch"]), check_stations())), (8.5, give_all)]
     t = 9.5
     for b in range(0, len(TODO), 9):
         batch = TODO[b:b + 9]

@@ -7,8 +7,8 @@ _csv = {r["row"]: r for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_m
 NEUTRAL_UT = "(Rotation=(X=0.000000,Y=-0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000))"
 
 
-def _hand(name, row, parent=None, quality=True):
-    # parent None = Klasse der ESRPG-Vorlagezeile src_usable in DT_UsableItems (löst setup_item_bps.py auf)
+def _hand(name, row, parent=f"{_U}/Base/BP_UsableItem_Base", quality=True):
+    # parent = ESRPG-Klasse, von der der BP erbt – fest, nicht aus der Tabelle (die Vorlagezeilen zeigen inzwischen selbst auf Ash-BPs)
     r = _csv[row]
     rows = [f"Ash_U_{row}"] + ([f"Ash_U_{row}_Gut", f"Ash_U_{row}_Meister"] if quality else [])
     s = float(r["scale"] or 1)

@@ -4,6 +4,8 @@
 # und die Tabellen-Lage landet immer auf StaticMeshComponent. Darum: DefaultStaticMesh leer, unser Modell im eigenen Bauteil AshMesh
 # (Griff-Lage dort). Fackel: Feuer/Licht/Ton hängen bei ESRPG am StaticMeshComponent → an die Spitze unseres Modells gesetzt.
 # Aufruf: ue_remote.py "G:/Game/Tools/setup_item_bps.py [Name …] [--force]" --timeout 300   (Editor offen, kein Play)
+#   ohne --force: nur neue BPs bekommen Startwerte, Tabellenzeilen werden gesetzt. --force: Modell/Lage/Flamme vorhandener BPs aus
+#   ash_meshes.csv bzw. building_meshes_plan.py zurücksetzen (überschreibt Handarbeit im BP!).
 import csv, io, sys, time, unreal
 TAG = "ASH-ITEMBPS"
 exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read())
@@ -32,13 +34,6 @@ def own(bp, comps, name):
     if o.get_outer().get_name() != bp.generated_class().get_name():
         raise RuntimeError(f"{TAG} {bp.get_name()}: Vorlage {name} gehört {o.get_outer().get_name()} – abgebrochen")
     return o
-
-
-def src_class(src):
-    dt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems")
-    rows = {r["---"]: r for r in csv.DictReader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt)))}
-    ref = rows[src]["UsableItemClass"]            # /Script/Engine.BlueprintGeneratedClass'/Game/…/BP_X.BP_X_C'
-    return ref.split("'")[1].rsplit(".", 1)[0]    # -> /Game/…/BP_X
 
 
 def make_bp(path, parent):
@@ -103,7 +98,7 @@ ut_changes = {}
 for name, p in HAND.items():
     if args and name not in args:
         continue
-    bp, new = make_bp(p["bp"], p["parent"] or src_class(p["src"]))
+    bp, new = make_bp(p["bp"], p["parent"])
     comps = comps_of(bp)
     if new or FORCE:
         m = ash_mesh(bp, comps)
@@ -143,7 +138,7 @@ for row, p in STATIONS.items():
         continue
     bp = unreal.load_asset(p["bp"])
     comps = comps_of(bp)
-    if FORCE or "--stations" in sys.argv:
+    if FORCE:   # Modell/Lage im BP sind Handarbeit – nur auf ausdrücklichen Wunsch aus PLAN zurücksetzen
         place(own(bp, comps, "StaticMesh"), p)
         for n in ("SkeletalMesh", "SkeletalMeshComponent"):
             if n in comps:

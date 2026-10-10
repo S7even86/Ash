@@ -51,8 +51,8 @@ for row, p in PLAN.items():
                                          unreal.load_asset(STATIONS[row]["bp"]))
         rl, rr, rs = m.relative_location, m.relative_rotation, m.relative_scale3d
         got = ((rs.x, rs.y, rs.z), (rl.x, rl.y, rl.z), (rr.roll, rr.pitch, rr.yaw))
-        if not m.static_mesh or m.static_mesh.get_path_name().split(".")[0] != p["mesh"] or                 not all(abs(a - b) <= 0.01 for g, w in zip(got, (p["scale"], p["offset"], p["rot"])) for a, b in zip(g, w)):
-            err(f"{row}: BP-Modell {m.static_mesh.get_name() if m.static_mesh else None} {got} statt {p['mesh'].split('/')[-1]}")
+        if not m.static_mesh or "/EasySurvivalRPG/" in m.static_mesh.get_path_name():   # Modell/Lage sind Handarbeit im BP
+            err(f"{row}: BP-Modell {m.static_mesh.get_name() if m.static_mesh else None} {got}")
     elif mesh_ref(p["mesh"]) != r["StaticMesh"]:
         err(f"{row}: Modell {r['StaticMesh'].split('/')[-1][:40]} statt {p['mesh'].split('/')[-1]}")
     want = transform_text(p["scale"], p["offset"], p["rot"], unreal)
@@ -234,7 +234,10 @@ def verify_all():
         a = found[0]
         sm = comp(a, "StaticMesh", unreal.StaticMeshComponent)
         mesh = sm.static_mesh.get_path_name() if sm and sm.static_mesh else None
-        if mesh != p["mesh"] + "." + p["mesh"].split("/")[-1]:
+        if row in STATIONS:   # Modell ist Handarbeit im BP: nur kein ESRPG-Modell und vorhanden
+            if not mesh or "/EasySurvivalRPG/" in mesh:
+                err(f"{row}: im Play Modell {mesh}")
+        elif mesh != p["mesh"] + "." + p["mesh"].split("/")[-1]:
             err(f"{row}: im Play Modell {mesh} statt {p['mesh'].split('/')[-1]}")
         # S7even 07.10. morgens: Werkbank im Spiel unsichtbar – ESRPG versteckt nach dem Bauen das Standmodell und zeigt das
         # (bei uns leere) Skelett; das Standmodell muss im Play sichtbar sein
