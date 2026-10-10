@@ -310,6 +310,15 @@ def b_give_up():
     downed(cp).call_method("DebugGiveUp", (2.5,))
 
 
+def b_giving_up_bar():
+    # Handtest S7even 11.10.: beim Aufgeben ein Balken wie beim Aufhelfen (Fenster des Liegenden)
+    dw = unreal.load_asset("/Game/Ash/UI/Windows/WBP_AshDowned").generated_class()
+    ws = [x for x in unreal.ObjectIterator(unreal.UserWidget) if x.get_world() == cli() and x.get_class() == dw and x.is_visible()]
+    txt = str(ws[0].get_editor_property("TimeText").get_text()) if ws else ""
+    pct = ws[0].get_editor_property("HelpBar").get_editor_property("percent") if ws else 0.0
+    ok(txt.startswith("Aufgeben") and 0.0 < pct < 1.0, "Aufgeben zeigt Balken", f"{txt} {pct:.2f}")
+
+
 def b_gave_up():
     p = st["m"]["down"]
     ok(not p.get_editor_property("IsAlive") and not downed(p).get_editor_property("bDowned"), "Aufgeben: sofort tot (lange vor 30 s)")
@@ -500,7 +509,7 @@ PARTS = {
               (52.0, b_dead),                                                            # Fall 2: 30 s abgelaufen (Start 18.0)
               (63.0, b_fall("mate")), (63.5, b_is_down(True, "Mitspieler am Boden")),     # Host wacht bei ~61 s auf (Todesbildschirm)
               (64.0, b_swim_or_alone),                                                   # Fall 4
-              (65.0, b_give_up), (69.0, b_gave_up), (70.0, None)],                       # Aufgeben (Handtest 10.10.)
+              (65.0, b_give_up), (65.8, b_giving_up_bar), (69.0, b_gave_up), (70.0, None)],                       # Aufgeben (Handtest 10.10.)
     "eigenbeschuss": [(10.0, e_hit_mate), (11.0, e_check_mate), (12.0, e_hit_self_world), (13.0, e_check_world), (14.0, None)],
     "netz": [(10.0, n_far), (14.0, n_land_and_die), (46.0, n_guest_marker), (60.0, n_guest_woke), (61.0, n_take_all),
              (63.0, n_guest_marker_gone), (64.0, None)],

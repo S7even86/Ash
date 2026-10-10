@@ -599,6 +599,7 @@ if (STEPS.includes("anzeige")) {
   const dwg = graphsOf("WBP_AshDowned");
   await writeFn(DOWNED_W, "ShowDowned", [], dwg.ShowDowned);
   await writeFn(DOWNED_W, "ShowHelping", [["Progress", "float"]], dwg.ShowHelping);
+  await writeFn(DOWNED_W, "ShowGivingUp", [["Progress", "float"]], dwg.ShowGivingUp);
   await writeFn(DOWNED_W, "Watch", [], dwg.Watch);
   await setTimerPin(DOWNED_W, "Watch", 0.1);
   await compileWidget(DOWNED_W);

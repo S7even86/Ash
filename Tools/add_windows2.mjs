@@ -548,7 +548,7 @@ add({
 // Ohne AC_AshDowned (Komponente mit Tag AshDowned) nie sichtbar; 7e ruft ShowDowned(Seconds, Progress) / HideDowned.
 add({
   name: "WBP_AshDowned", vars: [["Active", BOOL], ["Found", BOOL]],
-  funcs: [["ShowDowned", false, [["Seconds", FLOAT], ["Progress", FLOAT]], []], ["ShowHelping", false, [["Progress", FLOAT]], []], ["HideDowned", false, [], []], ["Watch", false, [], []]],
+  funcs: [["ShowDowned", false, [["Seconds", FLOAT], ["Progress", FLOAT]], []], ["ShowHelping", false, [["Progress", FLOAT]], []], ["ShowGivingUp", false, [["Progress", FLOAT]], []], ["HideDowned", false, [], []], ["Watch", false, [], []]],
   tree: [["Overlay", "Root", null, DECO], ...BOX("Box", "Root", AT("Center", "Bottom", 0, 0, 0, 230), 18),
     T("TimeText", "BoxCol", "noch 24 s", HC, { justification: "Center" }), T("HelpText", "BoxCol", "", PAD(0, 6, 0, 8, HC), { justification: "Center" }),
     ["SizeBox", "HelpBarBox", "BoxCol", { ...SIZE(300, 8), ...DECO }, HC], ["ProgressBar", "HelpBar", "HelpBarBox", { ...DECO, percent: 0 }, null, true]],
@@ -566,6 +566,13 @@ add({
   ${SETTEXT(V("HelpText"), ST("w2_reviving_help"))}
   (Progress|SetPercent :self ${V("HelpBar")} :InPercent ${CLAMP01("Progress")})
   ${VIS("self", "HitTestInvisible")})`],
+    ["ShowGivingUp", `(fn ShowGivingUp (Progress)
+  ; Handtest S7even 11.10.: beim Aufgeben (Leertaste halten) derselbe Balken wie beim Aufhelfen
+  ${SETV("Active", "true")}
+  ${SETTEXT(V("TimeText"), ST("w2_giving_up"))}
+  ${SETTEXT(V("HelpText"), ST("w2_giving_up_help"))}
+  (Progress|SetPercent :self ${V("HelpBar")} :InPercent ${CLAMP01("Progress")})
+  ${VIS("self", "HitTestInvisible")})`],
     ["HideDowned", `(fn HideDowned () ${SETV("Active", "false")} ${VIS("self", "Collapsed")})`],
     // ACHTUNG: ab Paket 7e schreibt Tools/add_tod_grab.mjs anzeige Watch neu (aus diesem Text) und stellt den Takt auf 0,1 s –
     // nach einem Lauf hier add_tod_grab.mjs anzeige wiederholen
@@ -575,7 +582,11 @@ add({
     (:then
       (if (Class|ACAshDowned|GetDowned :self dn)
         (bind left (- (Class|ACAshDowned|GetDownedSeconds :self dn) (- (GameState|GetServerWorldTimeSeconds :self (Game|GetGameState)) (Class|ACAshDowned|GetDownedStart :self dn))))
-        (CallFunction|ShowDowned :Seconds left :Progress (Class|ACAshDowned|GetReviveProgress :self dn))
+        (bind held (Class|ACAshDowned|GetGiveUpHeld :self dn))
+        (if (and (> held 0.0) (< held 100.0))
+          (CallFunction|ShowGivingUp :Progress (/ held (Math|Float|Max(Float) (Class|ACAshDowned|GetGiveUpSeconds :self dn) 0.1)))
+          (else
+            (CallFunction|ShowDowned :Seconds left :Progress (Class|ACAshDowned|GetReviveProgress :self dn))))
         (else
           ; Helfer (Handtest 10.10.): hat die eigene Figur in den letzten 0,4 s einen Liegenden angestupst -> dessen Fortschritt zeigen
           (bind tgt (Class|ACAshDowned|GetHelpTarget :self dn))
