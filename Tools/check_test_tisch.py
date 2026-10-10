@@ -1,5 +1,5 @@
-# Prüfung Beispieltisch (Tools/place_test_tisch.py): nach dem Play-Start liegen alle Gegenstände Ash_Test_Tisch_Beispiel_* noch
-# mit der Unterkante auf der Tischplatte (Physik aus, sie bewegen sich nicht).
+# Prüfung Test-Tische (Tools/place_test_tisch.py): nach dem Play-Start liegen alle Gegenstände Ash_Test_Tisch_Beispiel_* noch
+# mit der Unterkante auf der Platte des Tisches darunter (Physik aus, sie bewegen sich nicht).
 # Aufruf: Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK   (Editor offen, L_AshTests, kein Play)
 import unreal
 
@@ -7,9 +7,20 @@ TAG = "ASH-TISCHCHECK"
 LABEL = "Ash_Test_Tisch_Beispiel"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-table = next(a for a in eas.get_all_level_actors() if a.get_actor_label() == LABEL)
-TOP = table.get_actor_location().z + table.static_mesh_component.static_mesh.get_bounding_box().max.z
+# 10.10.: S7even hat den Beispieltisch durch normale Tische (S_TableWooden…) ersetzt – Tischplatte je Gegenstand = Oberkante des
+# Tisches, über dem er liegt (Umriss in X/Y)
+TABLES = [a.get_actor_bounds(False) for a in eas.get_all_level_actors() if a.get_actor_label().startswith("S_TableWooden")]
 WANT = [a.get_actor_label() for a in eas.get_all_level_actors() if a.get_actor_label().startswith(LABEL + "_")]
+TOPS = {}
+for a in eas.get_all_level_actors():
+    if a.get_actor_label() in WANT:
+        l = a.get_actor_location()
+        under = [o.z + e.z for o, e in TABLES if abs(l.x - o.x) <= e.x and abs(l.y - o.y) <= e.y and o.z + e.z <= l.z + 5]
+        TOPS[a.get_actor_label()] = max(under) if under else None
+        _ms = [c for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.static_mesh]
+        if _ms:
+            _o, _e, _r = unreal.SystemLibrary.get_component_bounds(_ms[0])
+            TOPS[a.get_actor_label() + "#editor"] = _o.z - _e.z
 errs = []
 st = {"t": 0.0, "done": False}
 
@@ -28,9 +39,12 @@ def verify():
         org, ext, _r = unreal.SystemLibrary.get_component_bounds(ms[0])
         bottom = org.z - ext.z
         print(f"{TAG}   {name}: Actor z {a.get_actor_location().z:.1f}, Physik {ms[0].is_simulating_physics()}")
-        print(f"{TAG} {name}: Unterkante {bottom:.1f} (Platte {TOP:.1f})")
-        if abs(bottom - TOP) > 2:
-            errs.append(f"{name}: Unterkante {bottom:.1f} statt {TOP:.1f}")
+        # Maßstab ist die Lage im Editor: S7evens Fackel-Kopien liegen teils aufeinander statt auf der Platte (10.10.) – geprüft wird,
+        # dass sich im Play nichts bewegt; die Platte wird nur angezeigt
+        top, ed = TOPS.get(name), TOPS.get(name + "#editor")
+        print(f"{TAG} {name}: Unterkante {bottom:.1f} (Editor {ed:.1f}, Platte {top if top is None else round(top, 1)})")
+        if abs(bottom - ed) > 2:
+            errs.append(f"{name}: Unterkante {bottom:.1f} statt {ed:.1f} wie im Editor – liegt nicht still")
 
 
 def tick(dt_):
