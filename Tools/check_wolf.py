@@ -106,9 +106,9 @@ def guest():
     return [p for p in actors(C["PC"]) if not p.is_locally_controlled()][0]
 
 
-def ground(x, y):
+def ground(x, y, ignore=()):
     hit = unreal.SystemLibrary.line_trace_single(worlds()[0], unreal.Vector(x, y, 60000), unreal.Vector(x, y, -60000),
-                                                 unreal.TraceTypeQuery.ECC_VISIBILITY, True, [], unreal.DrawDebugTrace.NONE, True)
+                                                 unreal.TraceTypeQuery.ECC_VISIBILITY, True, list(ignore), unreal.DrawDebugTrace.NONE, True)
     return hit.to_tuple()[4].z
 
 
@@ -125,8 +125,9 @@ def lib(path, name, *args):
 
 
 def spawn(which, p):
-    """0 Wolf, 1 Banditen-Nahkämpfer, 2 ESRPG-Schwein – BFL_AshWorld.DebugSpawn (Task 3), mit KI-Controller."""
-    return v(lib("/Game/Ash/Core/BFL_AshWorld", "DebugSpawn", which, unreal.Vector(p.x, p.y, ground(p.x, p.y) + 100)))
+    """0 Wolf, 1 Banditen-Nahkämpfer, 2 ESRPG-Schwein – über den Prüf-Helfer BP_AshDebugSpawner (Ordner Wolfsrevier), mit KI-Controller."""
+    sp = actors(cls("/Game/Ash/Dev/BP_AshDebugSpawner"))[0]
+    return v(sp.call_method("DebugSpawn", (which, unreal.Vector(p.x, p.y, ground(p.x, p.y) + 100))))
 
 
 def hit(victim, causer, dmg=10.0):
@@ -136,11 +137,11 @@ def hit(victim, causer, dmg=10.0):
 
 
 def hp(a):
-    return v(a.call_method("GetHealth"))
+    return a.get_editor_property("Health")
 
 
 def maxhp(a):
-    return v(a.call_method("GetMaxHealth"))
+    return a.get_editor_property("MaxHealth")
 
 
 def heal(a):
@@ -210,6 +211,56 @@ def _tick(dt):
 
 
 # ---------- Teile (Task 3–8 tragen hier ihre Schritte ein) ----------
+# Teil aussehen (Task 3): Wolf-Modell statt Jess, ABP, Leben 80, Laufen bewegt die Beine (WalkAlpha/RunAlpha im ABP)
+def a_spawn():
+    hour(12)
+    put(host(), off(spot(), 0, -1800))          # 18 m daneben, außer Sicht (ESRPG 10 m)
+    st["w"] = spawn(0, spot())
+    st["alpha"] = 0.0
+
+
+def a_check():
+    w = st["w"]
+    m = w.get_editor_property("mesh")
+    if not m.skeletal_mesh_asset or m.skeletal_mesh_asset.get_name() != "SK_Wolf":
+        err(f"Hauptmodell {m.skeletal_mesh_asset and m.skeletal_mesh_asset.get_name()} statt SK_Wolf")
+    extra = [c.get_name() for c in w.get_components_by_class(unreal.SkeletalMeshComponent)
+             if c != m and c.skeletal_mesh_asset and c.is_visible()]
+    if extra:
+        err(f"sichtbare Zusatz-Modelle (Jess?) {extra}")
+    ai = m.get_anim_instance()
+    if not ai or not ai.get_class().get_name().startswith("ABP_AshWolf"):
+        err(f"Animations-Blueprint {ai and ai.get_class().get_name()} statt ABP_AshWolf")
+    if abs(maxhp(w) - 80.0) > 0.5 or abs(hp(w) - 80.0) > 0.5:
+        err(f"Leben {hp(w)}/{maxhp(w)} statt 80/80")
+    w.get_controller().move_to_location(off(spot(), 0, 1500), 50.0)
+
+    def watch():
+        a = m.get_anim_instance()
+        if a:
+            st["alpha"] = max(st["alpha"], a.get_editor_property("WalkAlpha") + a.get_editor_property("RunAlpha"))
+    st["watch"].append(watch)
+
+
+def a_walk():
+    # statt Kontrollbild: Kopf zeigt in Laufrichtung (vor der Figurenmitte), Pfoten auf dem Boden (tiefster Knochen ≈ Boden)
+    w, m = st["w"], st["w"].get_editor_property("mesh")
+    loc, fwd = w.get_actor_location(), w.get_actor_forward_vector()
+    head = m.get_socket_location("Wolf_-Head")
+    ahead = (head - loc).dot(fwd)
+    feet = min(m.get_socket_location(m.get_bone_name(i)).z for i in range(m.get_num_bones())) - ground(loc.x, loc.y, [w])   # tiefster Knochen
+    print(f"{TAG} aussehen: Kopf {ahead:.0f} cm vor der Mitte, tiefster Knochen {feet:.0f} cm über dem Boden")
+    if ahead < 30.0:
+        err(f"Kopf zeigt nicht nach vorn ({ahead:.0f} cm vor der Mitte)")
+    if abs(feet) > 15.0:
+        err(f"Wolf schwebt/versinkt: tiefster Knochen {feet:.0f} cm über dem Boden")
+    if st["alpha"] < 0.3:
+        err(f"Wolf läuft nicht sichtbar (WalkAlpha+RunAlpha höchstens {st['alpha']:.2f})")
+    print(f"{TAG} aussehen: Laufen-Anteil bis {st['alpha']:.2f}, Kapsel {st['w'].capsule_component.get_scaled_capsule_half_height():.0f} cm")
+
+
+PARTS["aussehen"] = [(6.0, a_spawn), (7.0, a_check), (11.0, a_walk), (11.5, None)]
+
 
 
 if PART == "daten":

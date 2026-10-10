@@ -1,0 +1,233 @@
+// Paket 7d (Plan docs/superpowers/plans/2026-10-10-paket-7d-wolf.md): Logik des Wolfs. Abschnitte (Argument):
+//   figur   (Task 3) Variablen der Figur, AC_AshWolf HideHumanParts/ApplyStats, ABP (Ereignisse + AnimGraph),
+//           BP_AshDebugSpawner.DebugSpawn (nur Prüfungen)
+//   kampf   (Task 4) Biss, Treffer-Richtung, Ziel nachtragen          rudel   (Task 5) Einkreisen, Flucht
+//   kadaver (Task 6) Tod -> Kadaver                                    revier  (Task 7) BP_AshWolfDen
+// Netz: Biss/Treffer/Tod setzt der Server als replizierte Serverzeit an der Figur; ABP_AshWolf liest sie auf jedem Rechner selbst.
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs <abschnitt|alle>   (Editor offen, kein Play)
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+const TAG = { refPath: "/Script/GameplayTags.GameplayTag" };
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const short = bp => bp.split(".").pop();
+
+// Funktion (neu) schreiben. params: [Name, Typ] = Eingang, [Name, Typ, "out"] = Rückgabe.
+// Vorhandene Funktion: Knoten bis auf Eingang/Rückgabe-Definition löschen – Entfernen und neu Anlegen in einer Sitzung
+// vergibt sonst den Namen <Name>_0.
+async function writeFn(bp, name, params, code) {
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else await ensureFn(bp, name, params);
+  await call("write_graph_dsl", { graph, code });
+  console.log(`ASH-WOLF Funktion ${short(bp)}.${name} geschrieben`);
+}
+const compile = async bp => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: true }); console.log(`ASH-WOLF ${short(bp)} kompiliert`); };
+
+// Variablen anlegen, falls sie fehlen. Eintrag: [Name, Typ, {container, rep, category}]; Typ = Grundtyp als Text
+// ('float', 'int', 'bool' …), {refPath: Struct} oder {class: Klassenpfad} für Objekt-Verweise.
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
+    if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
+  }
+  return have;
+}
+
+// Rückgabe/Eingang mit Struct- oder Objekt-Typ an einer schon angelegten Funktion ergänzen (writeFn kann nur Grundtypen)
+async function ensureFn(bp, name, params) {
+  if ((await graphNames(bp)).includes(name)) return;
+  const graph = await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+  for (const [pn, pt, dir] of params) {
+    const input_param = dir !== "out";
+    if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param });
+    else if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param });
+    else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param });
+  }
+}
+const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+const link = async (a, ao, an, b, bi, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ao.output_pins, an)), input_pin: pin(b, "in", idx(bi.input_pins, bn)) });
+const EN = "/Game/Ash/Characters/Enemies";
+const WOLF = `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf`;
+const WOLF_C = `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf_C`;
+const ABP = `${EN}/ABP_AshWolf.ABP_AshWolf`;
+const AW = "/Game/Ash/Systems/Combat/AC_AshWolf.AC_AshWolf";
+const SPAWNER = "/Game/Ash/Dev/BP_AshDebugSpawner.BP_AshDebugSpawner";   // Prüf-Helfer (Wolfsrevier-Ordner, Testkarte)
+const VEC = { refPath: "/Script/CoreUObject.Vector" };
+const ANIM = n => `/Game/Vendor/AnimalVarietyPack/Wolf/Animations/${n}.${n}`;
+const wolfCat = { category: "Ash|Wolf" };
+const ROW = { refPath: "/Script/Engine.DataTableRowHandle" };
+const W = n => `(Variables|Ash|Wolf|Get${n})`;       // eigene Variable der Kategorie Ash|Wolf
+const D = n => `(Variables|Default|Get${n})`;         // eigene Variable ohne Kategorie
+// Knoten-Kennungen im AnimGraph (nachgeschlagen 10.10. mit find_node_types): je Sequenz ein fertiger Abspiel-Knoten,
+// Mischen = TwoWayBlend (Pins A, B, Alpha)
+const T = { seq: a => `Animation|Sequences|Play'${a}'`, blend: "Animation|Blends|TwoWayBlend", slot: "Animation|Montage|Slot'DefaultSlot'",
+  bool: "Animation|Blends|BlendPosesbybool" };
+
+async function figur() {
+  // --- Figur: replizierte Zeitwerte (Serverzeit, 0 = nie) und Ash-Werte
+  await ensureVars(WOLF, [["AshAttributesRow", ROW, wolfCat], ["AshHitReactNone", ROW, wolfCat],
+    ["AshBiteStart", "float", { ...wolfCat, rep: "Replicated" }], ["AshHitStart", "float", { ...wolfCat, rep: "Replicated" }],
+    ["AshHitDir", "int", { ...wolfCat, rep: "Replicated" }], ["AshDeathStart", "float", { ...wolfCat, rep: "Replicated" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: WOLF }, warnings_as_errors: false });
+  // Construction Script bleibt: die Grundfigur setzt dort kein Modell (Vorab V2), nur die Zustands-Anzeige
+
+  // --- AC_AshWolf: Jess-Teile aus (jeder Rechner), Werte (Server)
+  await writeFn(AW, "HideHumanParts", [], `(fn HideHumanParts ()
+  ; jeder Rechner, BeginPlay: alle Skelett-Modelle der ESRPG-Grundfigur außer dem Hauptmodell (SK_Wolf) unsichtbar – die
+  ; Vorlage ist schon leer (create_wolf.py), das hier fängt Laufzeit-Setzungen von ESRPG ab
+  (Utilities|Casting|CastToCharacter :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToCharacter :Object (Components|GetOwner)))
+      (for c (Actor|GetComponentsByClass :self ch :ComponentClass "/Script/Engine.SkeletalMeshComponent")
+        (if (!= c (Class|Character|GetMesh :self ch))
+          (Rendering|SetVisibility :self c :bNewVisibility false :bPropagateToChildren false))))
+    (:CastFailed)))`);
+  await writeFn(AW, "ApplyStats", [], `(fn ApplyStats ()
+  ; Server, 0,1 s nach BeginPlay (nach dem ESRPG-Attribut-Bauteil): Vorlage Ash_Wolf (80 Leben), neu einlesen, Leben voll.
+  ; Bauteil über die Klasse holen (Getter GetAttributesComponent ist mehrdeutig – Lehre 7b)
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)
+    (:then
+      (bind wolf (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)))
+      (if (Networking|HasAuthority :self wolf)
+        (Utilities|Casting|CastToBP_AttributesComponent :Object (Actor|GetComponentByClass :self wolf :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesComponent.BP_AttributesComponent_C")
+          (:then
+            (bind attrs (Utilities|Casting|CastToBP_AttributesComponent :Object (Actor|GetComponentByClass :self wolf :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_AttributesComponent.BP_AttributesComponent_C")))
+            (Class|BPAttributesComponent|SetAttributesPreset :self attrs :AttributesPreset (Class|BPAshEnemyWolf|GetAshAttributesRow :self wolf))
+            (Class|BPAttributesComponent|InitComponent :self attrs)
+            (State|ChangeHealth :self wolf :Value 100000.0 :Percent false))
+          (:CastFailed))))
+    (:CastFailed)))`);
+
+  // --- ABP_AshWolf: Variablen, Ereignisse
+  await ensureVars(ABP, [["WalkAlpha", "float"], ["RunAlpha", "float"], ["Dead", "bool"], ["LastBiteSeen", "float"], ["LastHitSeen", "float"]]);
+  await call("compile_blueprint", { blueprint: { refPath: ABP }, warnings_as_errors: false });
+  const OWNER = "(Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Animation|TryGetPawnOwner))";
+  const MONT = a => `(bind m (Animation|Montage|PlaySlotAnimationasDynamicMontage :self self :Asset "${ANIM(a)}" :SlotNodeName "DefaultSlot" :BlendInTime 0.1 :BlendOutTime 0.2 :InPlayRate 1.0))`;
+  {
+    const graph = { refPath: `${ABP}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBlueprintInitializeAnimation
+  ; spät beigetretener Mitspieler: alte Bisse/Treffer nicht nachspielen
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Animation|TryGetPawnOwner)
+    (:then
+      (bind w ${OWNER})
+      (Variables|Default|SetLastBiteSeen (Class|BPAshEnemyWolf|GetAshBiteStart :self w))
+      (Variables|Default|SetLastHitSeen (Class|BPAshEnemyWolf|GetAshHitStart :self w)))
+    (:CastFailed)))
+(event EventBlueprintUpdateAnimation (DeltaTimeX)
+  ; jeder Rechner: Tempo -> Mischung Stehen/Gehen/Rennen; replizierte Serverzeiten der Figur -> Biss/Treffer einmal abspielen
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Animation|TryGetPawnOwner)
+    (:then
+      (bind w ${OWNER})
+      (bind speed (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self w)))
+      (Variables|Default|SetWalkAlpha (Math|Float|Clamp(Float) (/ speed 200.0) 0.0 1.0))
+      (Variables|Default|SetRunAlpha (Math|Float|Clamp(Float) (/ (- speed 200.0) 300.0) 0.0 1.0))
+      (Variables|Default|SetDead (> (Class|BPAshEnemyWolf|GetAshDeathStart :self w) 0.0))
+      (if (and (not ${D("Dead")}) (> (Class|BPAshEnemyWolf|GetAshBiteStart :self w) ${D("LastBiteSeen")}))
+        (Variables|Default|SetLastBiteSeen (Class|BPAshEnemyWolf|GetAshBiteStart :self w))
+        ${MONT("ANIM_Wolf_Bite")})
+      (if (and (not ${D("Dead")}) (> (Class|BPAshEnemyWolf|GetAshHitStart :self w) ${D("LastHitSeen")}))
+        (Variables|Default|SetLastHitSeen (Class|BPAshEnemyWolf|GetAshHitStart :self w))
+        (if (== (Class|BPAshEnemyWolf|GetAshHitDir :self w) 1)
+          ${MONT("ANIM_Wolf_GetHitLeft")}
+          (else
+            (if (== (Class|BPAshEnemyWolf|GetAshHitDir :self w) 2)
+              ${MONT("ANIM_Wolf_GetHitRight")}
+              (else
+                ${MONT("ANIM_Wolf_GetHitFront")}))))))
+    (:CastFailed)))` });
+  }
+  // --- AnimGraph: Stehen -Blend(WalkAlpha)- Gehen -Blend(RunAlpha)- Rennen -> Slot DefaultSlot -> Tod? (Todes-Pose) -> Ausgang
+  {
+    const graph = { refPath: `${ABP}:AnimGraph` };
+    // jedes Mal neu: alles außer dem Ausgang (AnimGraphNode_Root) löschen
+    const nodes = await call("find_nodes", { graph, title: "" });
+    const root = nodes.find(n => /AnimGraphNode_Root/.test(n.refPath));
+    for (const n of nodes) if (n !== root) await call("delete_node", { node: n });
+    {
+      const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+      // Sequenz-Knoten nach Höhe (y): Stehen, Gehen, Rennen, Tod – setup_wolf_anim.py setzt danach Schleife (Tod ohne)
+      const idle = await make(T.seq("ANIM_Wolf_IdleBreathe"), -1600, 0), walk = await make(T.seq("ANIM_Wolf_Walk"), -1600, 200),
+        run = await make(T.seq("ANIM_Wolf_Run"), -1600, 400), death = await make(T.seq("ANIM_Wolf_Death"), -1600, 600);
+      const b1 = await make(T.blend, -1200, 100), b2 = await make(T.blend, -900, 250), slot = await make(T.slot, -600, 250), pick = await make(T.bool, -300, 300);
+      const gW = await make("Variables|Default|GetWalkAlpha", -1400, 320), gR = await make("Variables|Default|GetRunAlpha", -1100, 420), gD = await make("Variables|Default|GetDead", -500, 520);
+      const [ri, ii, wi, rui, di, b1i, b2i, si, pi, gWi, gRi, gDi] = await Promise.all([root, idle, walk, run, death, b1, b2, slot, pick, gW, gR, gD].map(info));
+      const out = n => n.output_pins[0].name;
+      await link(idle, ii, out(ii), b1, b1i, "A"); await link(walk, wi, out(wi), b1, b1i, "B"); await link(gW, gWi, out(gWi), b1, b1i, "Alpha");
+      await link(b1, b1i, out(b1i), b2, b2i, "A"); await link(run, rui, out(rui), b2, b2i, "B"); await link(gR, gRi, out(gRi), b2, b2i, "Alpha");
+      await link(b2, b2i, out(b2i), slot, si, "Source");
+      await link(slot, si, out(si), pick, pi, "BlendPose_1"); await link(death, di, out(di), pick, pi, "BlendPose_0");   // 0 = wahr (tot)
+      await link(gD, gDi, out(gDi), pick, pi, "bActiveValue");
+      await link(pick, pi, out(pi), root, ri, "Result");
+      console.log("ASH-WOLF AnimGraph gebaut");
+    }
+  }
+  await call("compile_blueprint", { blueprint: { refPath: ABP }, warnings_as_errors: false });
+
+  // --- BP_AshDebugSpawner.DebugSpawn (nur Prüfskripte; Funktions-Bibliotheken dürfen nichts erzeugen, Python im Play auch nicht)
+  await writeFn(SPAWNER, "DebugSpawn", [["Which", "int"], ["Location", VEC], ["Spawned", { class: "/Script/Engine.Actor" }, "out"]], `(fn DebugSpawn (Which Location)
+  ; NUR für Prüfskripte (Tools/check_wolf.py): Wolf (0), Banditen-Nahkämpfer (1) oder ESRPG-Schwein (2) im laufenden Spiel
+  ; erzeugen, mit KI-Controller. Im Spiel ruft das niemand auf.
+  (bind tf (Math|Transform|MakeTransform :Location Location))
+  (if (== Which 1)
+    (bind b (Game|SpawnActorfromClass :Class "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Melee.BP_AshEnemy_Bandit_Melee_C" :SpawnTransform tf :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+    (Pawn|SpawnDefaultController :self b)
+    (return b)
+    (else
+      (if (== Which 2)
+        (bind p (Game|SpawnActorfromClass :Class "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Pig.BP_Character_Pig_C" :SpawnTransform tf :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+        (Pawn|SpawnDefaultController :self p)
+        (return p)
+        (else
+          (bind w (Game|SpawnActorfromClass :Class "${WOLF_C}" :SpawnTransform tf :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+          (Pawn|SpawnDefaultController :self w)
+          (return w))))))`);
+  await compile(SPAWNER);
+}
+
+// BeginPlay von AC_AshWolf: Takte für alle Funktionen, die es schon gibt (die Abschnitte kommen nacheinander, Task 3–6)
+const TIMERS = [["ApplyStats", 0.1, false], ["RefreshTarget", 0.3, false], ["BiteTick", 0.1, true], ["RingTick", 0.25, true],
+  ["FleeTick", 0.25, true], ["DeathTick", 0.2, true]];
+async function beginPlay() {
+  const have = await graphNames(AW);
+  const graph = { refPath: `${AW}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  const lines = TIMERS.filter(([f]) => have.includes(f))
+    .map(([f, t, loop]) => `  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "${f}" :Time ${t} :bLooping ${loop})`);
+  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (CallFunction|HideHumanParts)
+${lines.join("\n")})` });
+  await compile(AW);
+  await compile(WOLF);
+}
+
+const SECTIONS = { figur };
+const which = process.argv[2] ?? "alle";
+for (const [name, fn] of Object.entries(SECTIONS)) if (which === "alle" || which === name) await fn();
+await beginPlay();
+console.log("ASH-WOLF fertig");
