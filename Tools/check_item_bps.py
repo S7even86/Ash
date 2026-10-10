@@ -148,23 +148,113 @@ if "--table" not in sys.argv:
                         err(f"{row}{suffix} ({role}): Modelle {paths}, Skelett {sks}")
             print(f"{TAG} Stationen ({role}) geprüft")
 
+    # Ausrüsten (Gastgeber): Gegenstand geben (landet im Inventar), in die Schnellleiste legen (wie QuickEquipItem_Server:
+    # TryAddItemFromContainer), Platz wählen (TryToSelectHotbarSlot_Server). Jeder Gegenstand zweimal – dazwischen Platz 0 (Fackel).
+    import re
+
+    def srv():
+        return [w for w in unreal.EditorLevelLibrary.get_pie_worlds(False) if unreal.GameplayStatics.get_game_mode(w)][0]
+
+    def host_pm():
+        pc = unreal.GameplayStatics.get_player_controller(srv(), 0)
+        return pc, [c for c in pc.get_components_by_class(unreal.ActorComponent) if "PlayerManager" in c.get_class().get_name()][0]
+
+    def slot_rows(c, n=40):
+        out = []
+        for k in range(n):
+            try:
+                m = re.search(r'RowName="([^"]*)"', c.call_method("GetItem", (k,)).export_text())
+            except Exception:
+                break
+            out.append(m.group(1) if m and m.group(1) != "None" else "")
+        return out
+
+    def item_of(p):
+        return p["rows"][0][len("Ash_U_"):]
+
+    TODO = [n for n in HAND if n != "Torch"]
+
+    def give_all():
+        pc, pm = host_pm()
+        water = [c for c in pc.get_controlled_pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater"][0]
+        for n in TODO:
+            water.call_method("DebugGiveItem", (item_of(HAND[n]), 1))
+
+    def to_hotbar(batch):
+        # Schnellleiste hat 10 Plätze (Platz 0 = Fackel) -> in Durchgängen zu höchstens 9
+        def f():
+            pc, pm = host_pm()
+            inv, hb = pc.call_method("GetInventoryContainer_BPI"), pm.get_editor_property("PlayerHotbar")
+            for n in batch:
+                rows = slot_rows(inv)
+                if item_of(HAND[n]) in rows:
+                    hb.call_method("TryAddItemFromContainer", (inv, rows.index(item_of(HAND[n])), True))
+            hrows = slot_rows(hb, 12)
+            for n in batch:
+                if item_of(HAND[n]) in hrows:
+                    st["slot"][n] = hrows.index(item_of(HAND[n]))
+                else:
+                    err(f"{n}: nicht in die Schnellleiste gekommen (Schnellleiste {hrows})")
+            print(f"{TAG} Schnellleiste {hrows}")
+        return f
+
+    def back_to_inv(batch):
+        def f():
+            pc, pm = host_pm()
+            inv, hb = pc.call_method("GetInventoryContainer_BPI"), pm.get_editor_property("PlayerHotbar")
+            for n in batch:
+                if n in st["slot"]:
+                    inv.call_method("TryAddItemFromContainer", (hb, st["slot"].pop(n), True))
+        return f
+
+    def select(n):
+        def f():
+            if n is None or n in st["slot"]:
+                host_pm()[1].call_method("TryToSelectHotbarSlot_Server", (0 if n is None else st["slot"][n],))
+        return f
+
+    def check(n, k):
+        def f():
+            if n in st["slot"]:
+                check_hand(n, HAND[n])
+                print(f"{TAG} {n} Runde {k} geprüft")
+        return f
+
+    STEPS = [(8.0, lambda: (check_hand("Torch", HAND["Torch"]), check_stations())), (8.5, give_all)]
+    t = 9.5
+    for b in range(0, len(TODO), 9):
+        batch = TODO[b:b + 9]
+        STEPS += [(t, to_hotbar(batch))]
+        t += 0.5
+        for n in batch:
+            for k in (1, 2):
+                STEPS += [(t, select(n)), (t + 1.5, check(n, k)), (t + 1.7, select(None))]
+                t += 2.5
+        STEPS += [(t, back_to_inv(batch))]
+        t += 0.5
+    STEPS += [(t, None)]
+    st["i"], st["slot"] = 0, {}
+
     def tick(dt):
         st["t"] += dt
-        if not st["done"] and st["t"] >= 8.0:
-            st["done"] = True
-            try:
-                for name, p in HAND.items():
-                    check_hand(name, p)
-                check_stations()
-            except Exception as e:
-                err(f"Ausnahme {e}")
+        if st["i"] >= len(STEPS):
+            if not les.is_in_play_in_editor():
+                unreal.unregister_slate_post_tick_callback(h)
+                for a in spawned:
+                    eas.destroy_actor(a)
+                cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": before})))
+                print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
+            return
+        when, fn = STEPS[st["i"]]
+        if st["t"] < when:
+            return
+        st["i"] += 1
+        try:
+            fn() if fn else les.editor_request_end_play()
+        except Exception as e:
+            err(f"Ausnahme {e}")
+            st["i"] = len(STEPS)
             les.editor_request_end_play()
-        if st["done"] and not les.is_in_play_in_editor():
-            unreal.unregister_slate_post_tick_callback(h)
-            for a in spawned:
-                eas.destroy_actor(a)
-            cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": before})))
-            print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
 
     les.editor_request_begin_play()
     h = unreal.register_slate_post_tick_callback(tick)

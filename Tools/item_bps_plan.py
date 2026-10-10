@@ -19,6 +19,18 @@ def _hand(name, row, parent=None, quality=True):
 
 HAND = {
     "Torch": _hand("Torch", "Weapon_Torch", f"{_U}/Presets/Torch/BP_UsableItem_Torch", quality=False),
+    "Knife": _hand("Knife", "Ash_Knife"),
+    "SharpStone": _hand("SharpStone", "Tool_SharpStone", quality=False),
+    "StoneHatchet": _hand("StoneHatchet", "Tool_StoneHatchet"),
+    "StonePickaxe": _hand("StonePickaxe", "Tool_StonePickaxe"),
+    "StoneShovel": _hand("StoneShovel", "Tool_StoneShovel"),
+    "Mallet": _hand("Mallet", "Tool_Mallet"),
+    "MetalHatchet": _hand("MetalHatchet", "Tool_MetalHatchet"),
+    "MetalPickaxe": _hand("MetalPickaxe", "Tool_MetalPickaxe"),
+    "Shovel": _hand("Shovel", "Tool_Shovel"),
+    # Bogen: BP_AshBow gibt es seit 07.10. (setup_hand_classes.py: Skelett aktiv, nicht gezeichnet – der Pfeil startet dort)
+    "Bow": dict(_hand("Bow", "Weapon_Bow"), bp="/Game/Ash/Items/BP_AshBow"),
+    "WoodenSpear": dict(_hand("WoodenSpear", "Weapon_WoodenSpear"), bp="/Game/Ash/Items/Spear/BP_AshWoodenSpear"),   # Ordner Spear gibt es schon (Modell)
 }
 exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())   # liefert PLAN (Startwerte Block B)
 
