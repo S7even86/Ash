@@ -83,8 +83,10 @@ await writeFn(P, "AshArrowFate", [], `(fn AshArrowFate ()
     (:"Is Valid"
       (bind falls (Physics|IsSimulatingPhysics :self (Class|BPItem|GetStaticMesh :self item)))
       (if (<= (Math|Random|RandomFloat) (select falls (Variables|Ash|Pfeil|GetBreakChanceCharacter) (Variables|Ash|Pfeil|GetBreakChanceWorld)))
-        (Game|SpawnActorfromClass :Class "/Game/Ash/Items/Arrow/BP_AshArrowBroken.BP_AshArrowBroken_C" :SpawnTransform (Transformation|GetActorTransform :self item) :CollisionHandlingOverride "AlwaysSpawn")
+        ; erst den Pfeil entfernen, dann das Bruchstück: sonst trifft dessen Strahl zum Boden den Pfeil selbst (Review 7c)
+        (bind tf (Transformation|GetActorTransform :self item))
         (Actor|DestroyActor :self item)
+        (Game|SpawnActorfromClass :Class "/Game/Ash/Items/Arrow/BP_AshArrowBroken.BP_AshArrowBroken_C" :SpawnTransform tf :CollisionHandlingOverride "AlwaysSpawn")
         (else
           (if (not falls)
             (Actor|SetLifeSpan :self item :InLifespan (Variables|Ash|Pfeil|GetStuckLifetime))))))

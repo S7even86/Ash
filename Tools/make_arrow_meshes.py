@@ -7,7 +7,7 @@ import sys
 import unreal
 
 TAG = "ASH-ARROWMESH"
-FORCE = "--force" in sys.argv     # vorhandene Kopien neu erzeugen (löscht sie – nur, wenn nichts darauf verweist)
+FORCE = "--force" in sys.argv     # vorhandene Kopien neu berechnen (überschreibt sie an Ort und Stelle, Verweise bleiben)
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft")
 B = "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/"
@@ -57,9 +57,13 @@ for src, dst, axis, length in JOBS:
     MT.translate_mesh(dm, unreal.Vector(*[-(mn + mx) / 2.0 if c == a else 0.0 for c in "xyz"]))
     MT.transform_mesh(dm, unreal.Transform(location=unreal.Vector(0, 0, 0), rotation=rot, scale=unreal.Vector(s, s, s)))
     if unreal.EditorAssetLibrary.does_asset_exist(D + dst):
-        unreal.EditorAssetLibrary.delete_asset(D + dst)
-    opts = unreal.GeometryScriptCreateNewStaticMeshAssetOptions()
-    new, outcome = NA.create_new_static_mesh_asset_from_mesh(dm, D + dst, opts)
+        # an Ort und Stelle überschreiben (Review 7c): Löschen würde DT_Items/DT_Projectiles/Bogen/Bruchstück leeren
+        new = unreal.load_asset(D + dst)
+        _, outcome = AU.copy_mesh_to_static_mesh(dm, new, unreal.GeometryScriptCopyMeshToAssetOptions(), unreal.GeometryScriptMeshWriteLOD())
+    else:
+        new, outcome = NA.create_new_static_mesh_asset_from_mesh(dm, D + dst, unreal.GeometryScriptCreateNewStaticMeshAssetOptions())
+    if not new or outcome != unreal.GeometryScriptOutcomePins.SUCCESS:
+        raise RuntimeError(f"{TAG} {dst}: Modell nicht geschrieben ({outcome}) – nichts weiter geändert")
     mats = sm.get_editor_property("static_materials")
     new.set_editor_property("static_materials", mats)
     # einfache Kastenkollision: Aufheben (Interaktions-Strahl) und Geschoss-Kollision brauchen sie

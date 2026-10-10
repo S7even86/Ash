@@ -453,6 +453,14 @@ def pf_check_break():
     for b in actors(w, ARROW_BROKEN):
         if not 0.0 < b.get_life_span() <= 30.0:
             err(f"Bruchstück-Lebensdauer {b.get_life_span():.0f} s, erwartet ≤ 30")
+        # Review 7c: Bruchstück liegt am Boden, schwebt nicht am Trefferpunkt (Wand in 1,5 m Höhe, Figur)
+        p = b.get_actor_location()
+        hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(p.x, p.y, p.z + 30), unreal.Vector(p.x, p.y, p.z - 5000),
+                                                     unreal.TraceTypeQuery.ECC_VISIBILITY, True, [b], unreal.DrawDebugTrace.NONE, True)
+        above = p.z - hit.to_tuple()[4].z if hit else 9999.0
+        print(f"{TAG}   Bruchstück {b.get_name()}: {above:.0f} cm über dem Boden")
+        if above > 20.0:
+            err(f"Bruchstück {b.get_name()} schwebt {above:.0f} cm über dem Boden")
 
 
 def pf_restore():
@@ -623,8 +631,36 @@ def container_items(c):
     return out
 
 
+def loot_rows_durability():
+    """Beute-Liste selbst (unabhängig vom Würfeln im Play): je Rolle trägt jede Waffe den beschädigten Haltbarkeits-Bereich (Review 7c)."""
+    dt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists")
+    rows = {r["Name"]: r for r in json.loads(unreal.DataTableFunctionLibrary.export_data_table_to_json_string(dt))}
+
+    def entries(o):
+        if isinstance(o, dict):
+            if "MinDurability" in o:
+                yield o
+            for x in o.values():
+                yield from entries(x)
+        elif isinstance(o, list):
+            for x in o:
+                yield from entries(x)
+    for label, (row, _, dur) in LOOT.items():
+        got = {}
+        for e in entries(rows.get(row, {})):
+            m = re.search(r"Weapon_\w+|Ammo_\w+|Resource_\w+|Usable_\w+|Ash_\w+", json.dumps(e.get("ItemHandle")))
+            if m:
+                got[m.group(0)] = (float(e["MinDurability"]), float(e["MaxDurability"]))
+        for r, (lo, hi) in dur.items():
+            if got.get(r) != (float(lo), float(hi)):
+                err(f"{row}: {r} Haltbarkeit in der Liste {got.get(r)}, erwartet {lo}–{hi}")
+    print(f"{TAG} Beute-Liste: Haltbarkeits-Bereiche der Waffen geprüft")
+
+
 def bt_check():
+    loot_rows_durability()
     w = worlds()[0]
+    st["m"]["dur_checked"] = 0
     boxes = list(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.load_asset(LOOT_CLS).generated_class()))
     for label, (row, allowed, dur) in LOOT.items():
         # nächster Beutesack (Bogenschütze und Anführer stehen nur 3 m auseinander)
@@ -640,11 +676,13 @@ def bt_check():
         if rows - allowed:
             err(f"{label}: fremde Beute {rows - allowed} (Liste {row})")
         for r, d in items:
+            st["m"]["dur_checked"] += r in dur
             if r in dur and not (dur[r][0] - 0.5 <= (d or 0) <= dur[r][1] + 0.5):
                 err(f"{label}: {r} mit Haltbarkeit {d}, erwartet {dur[r][0]}–{dur[r][1]} (beschädigt)")
         ms = [m.static_mesh.get_path_name() for m in near[0].get_components_by_class(unreal.StaticMeshComponent) if m.static_mesh and m.is_visible()]
         if any("/EasySurvivalRPG/" in m for m in ms):
             err(f"{label}: Beutebehälter zeigt ESRPG-Modell {ms}")
+    print(f"{TAG} Beute: {st['m']['dur_checked']} gefallene Waffe(n) im Play auf Haltbarkeit geprüft (Würfelglück; Liste oben immer)")
 
 
 PARTS["beute"] = [(8.0, bt_kill), (12.0, bt_check), (12.5, None)]

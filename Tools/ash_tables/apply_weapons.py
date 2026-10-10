@@ -1,6 +1,7 @@
 # Paket 7c: Kampfwerte einzelner Waffen aus ash_weapons.csv in DT_Items (Schaden, Holz-/Erzschaden, Haltbarkeit; leere Zelle =
 # unverändert; add_tags = fehlende Gameplay-Kennzeichen ergänzen, durch ; getrennt). Nur die genannten Zeilen; Sicherung backup/DT_Items_Weapons_<Zeit>.csv; Table.commit prüft die übrigen Zeilen.
-# Danach apply_quality.py <Rezept> für die Stufen gut/meisterhaft. Aufruf: ue_remote.py G:/Game/Tools/ash_tables/apply_weapons.py
+# Danach IMMER in dieser Reihenfolge: apply_quality.py <Rezept> (kopiert die GANZE Grundzeile samt Rezept nach _Gut/_Meister,
+# auch Hand-Zeile, Symbol, Modell; ohne eigene Sicherung) -> apply_meshes.py -> apply_icons.py (stellen Modelle/Symbole wieder her). Aufruf: ue_remote.py G:/Game/Tools/ash_tables/apply_weapons.py
 import csv
 import os
 import time
