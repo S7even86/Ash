@@ -516,7 +516,8 @@ if (step("widgets")) {
   (bind sz (UserInterface|Geometry|GetLocalSize (Widget|GetCachedGeometry :self (Widget|GetParent :self ${E("Bg")}))))
   (bind kx (/ (.x sz) 1672.0))
   (bind ky (/ (.y sz) 941.0))
-  (bind k (select (< kx ky) kx ky))
+  ; 10.10. (Nachtest me1): Bildschirm ganz füllen, Überstand oben/unten (bzw. seitlich) abschneiden – größerer Faktor statt kleinerer
+  (bind k (select (> kx ky) kx ky))
   (Appearance|SetDesiredSizeOverride :self ${E("Bg")} :DesiredSize ${V2("(* 1672.0 k)", "(* 941.0 k)")}))`);
     await writeFn(BPP(B), "Drift", `(fn Drift ()
   ; seit 09.10. nicht mehr aufgerufen (Bild steht still, siehe Setup). Früher: langsame Drift, eine Runde in 90 s, ±8 px
@@ -1264,13 +1265,13 @@ if (step("menus") || step("loading")) {
     await writeFn(BPP(B), "FitImage", `(fn FitImage ()
   ; Ladebild ganz und unverzerrt über den ganzen Schirm (Abnahme me4 09.10.: „wie das Original, nur auf die Auflösung skaliert“):
   ; ESRPG zeigt es als Streifen zwischen zwei schwarzen Balken. Der Rahmen ImageBorder füllt jetzt den Canvas, das Bild steckt in
-  ; einer ScaleBox „ScaleToFit“, der obere Balken (UpperBarBorder, drittes Kind) entfällt; Tipp-Leiste unten bleibt
+  ; einer ScaleBox „ScaleToFill“ (10.10., Nachtest me4: ganzer Schirm, Überstand abgeschnitten), der obere Balken (UpperBarBorder, drittes Kind) entfällt; Tipp-Leiste unten bleibt
   (bind img (Variables|Widget|GetLoadingScreenImage))
   (bind ib (Utilities|Casting|CastToBorder :Object (Widget|GetParent :self img))
     (:then
       (bind sb (Utilities|Casting|CastToScaleBox :Object (Game|ConstructObjectfromClass :Class "/Script/UMG.ScaleBox" :self self))
         (:then
-          (Class|ScaleBox|SetStretch :self sb :Stretch "ScaleToFit")
+          (Class|ScaleBox|SetStretch :self sb :Stretch "ScaleToFill")
           (Widget|RemovefromParent :self img)
           (Widget|Panel|AddChild :self sb :Content img)
           (Widget|Panel|AddChild :self ib :Content sb)

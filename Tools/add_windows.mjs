@@ -1993,12 +1993,28 @@ if (step("hud")) {
           ; ESRPG-Knöpfe auf Deutsch (09.10.; ESRPG kann den Zünden-Text beim Umschalten wieder setzen)
           (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UIContainerCampfire|GetBtnIgnite :self fire)) :InText ${UP(ST("fire_ignite"))})
           (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UIContainerCampfire|GetBtnTakeAll :self fire)) :InText ${UP(ST("key_take_all"))})
-          (CallFunction|SizeRoot :Root froot :Width 420.0))
+          ; 10.10.: ohne feste Breite – 2 + 3 Fächer und die Knöpfe sind breiter als 420, der graue Rahmen wächst mit (S7even: ragte heraus)
+          (CallFunction|SizeRoot :Root froot :Width -1.0))
         (:CastFailed
-          (bind root (Class|BFLAshUI|FindRoot :Widget (Class|BFLAshUI|EntryOf :UserWidget Container)))
-          (CallFunction|HideFirstRow :Root root)
-          (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.86)
-          (CallFunction|SizeRoot :Root root :Width 0.0))))))`);
+          ; 10.10.: Brunnen (Ash-Kopie, EntryOf kennt sie nicht – Wurzel über das Fachraster; sonst blieb die ESRPG-Schrift) und
+          ; Mörser u. a. (UI_LootContainer): Knopf „Take all“ auf Deutsch
+          (bind well (Utilities|Casting|CastToWBP_AshWellContainer :Object Container)
+            (:then
+              (bind wellroot (Class|BFLAshUI|FindRoot :Widget (Class|WBPAshWellContainer|GetItemSlotsBox :self well)))
+              (CallFunction|HideFirstRow :Root wellroot)
+              (CallFunction|Restyle :Root wellroot :Scope "${SCOPE_WIN}")
+              (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|WBPAshWellContainer|GetBtnTakeAll :self well)) :InText ${UP(ST("key_take_all"))})
+              (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.86)
+              (CallFunction|SizeRoot :Root wellroot :Width -1.0))
+            (:CastFailed
+              (bind root (Class|BFLAshUI|FindRoot :Widget (Class|BFLAshUI|EntryOf :UserWidget Container)))
+              (CallFunction|HideFirstRow :Root root)
+              (Class|ScaleBox|SetUserSpecifiedScale :self (Class|WBPAshStationBox|GetSlotScale :self ${HV("StationBox")}) :UserSpecifiedScale 0.86)
+              (CallFunction|SizeRoot :Root root :Width 0.0)
+              (bind loot (Utilities|Casting|CastToUI_LootContainer :Object Container)
+                (:then
+                  (Widget|SetText(Text) :self (Class|UIButton|GetBtnLabel :self (Class|UILootContainer|GetBtnTakeAll :self loot)) :InText ${UP(ST("key_take_all"))}))
+                (:CastFailed)))))))))`);
   await writeFn(WBP, "PlaceWeight", `(fn PlaceWeight (Holder)
   ; Gewichtsleiste + Münzen (eine Zeile, EnsureFrames) wandert zwischen der Inventar-Spalte und dem Rucksack-Kasten im Herstellen
   (bind row (Widget|GetParent :self ${HV("WeightLine")}))
