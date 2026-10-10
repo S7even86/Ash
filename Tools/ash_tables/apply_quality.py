@@ -4,6 +4,7 @@
 # <Rezept>_Gut / _Meister in DT_Blueprints (Kopie; Zutaten ×1,5 / ×2 aufgerundet). Der einfache Gegenstand bleibt unverändert.
 # Erfahrung der Rezepte 0 (Berufs-Erfahrung steht in ash_recipe_info.csv). Übrige Zeilen bleiben unverändert (Helfer aus apply_slice.py).
 # Aufruf im laufenden Editor (kein Play): <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/ash_tables/apply_quality.py [Rezept,…]"
+# Überschreibt Modell/Symbol/Hand-Zeile der Stufen mit denen der Grundzeile -> danach apply_meshes.py und apply_icons.py laufen lassen.
 #   mit Rezepten (Paket 7c, 10.10.): nur diese – sonst setzt der Lauf Symbole/Hand-Zeilen aller übrigen Stufen-Gegenstände zurück
 import csv
 import sys
