@@ -475,7 +475,7 @@ async function revier() {
     ["ActivateRadius", "float", ed], ["DeactivateRadius", "float", ed], ["HuntRadius", "float", ed], ["CheckInterval", "float", ed],
     ["EmptySinceDay", "int", ed], ["DormantAlive", "int", ed], ["Active", "bool", ed],
     ["Spawned", { class: WOLF_C }, { container: "ARRAY" }], ["SaveVars", "string", { container: "ARRAY" }], ["AliveCount", "int"],
-    ["FightingCount", "int"], ["SpawnLeft", "int"], ["MinPlayerDist", "float"], ["NearestPlayer", { class: "/Script/Engine.Actor" }]]);
+    ["FightingCount", "int"], ["AwayCount", "int"], ["SpawnLeft", "int"], ["MinPlayerDist", "float"], ["NearestPlayer", { class: "/Script/Engine.Actor" }]]);
   for (const n of ["PackMin", "PackMax", "PackSpots", "DenRadius", "RespawnDays", "ActiveFromHour", "ActiveToHour", "ActivateRadius",
     "DeactivateRadius", "HuntRadius", "EmptySinceDay", "DormantAlive"])
     await call("set_variable_instance_editable", { blueprint: { refPath: DEN }, variable_name: n, instance_editable: true });
@@ -523,6 +523,32 @@ async function revier() {
       (Pawn|SpawnDefaultController :self w)
       (Utilities|Array|AddUnique ${D("Spawned")} w)
       (Variables|Default|SetSpawnLeft (- ${D("SpawnLeft")} 1)))))`);
+  await writeFn(DEN, "SendHome", [], `(fn SendHome ()
+  ; Server (S7even 10.10.: „er soll zurück gehen“): eigene Wölfe ohne Ziel, die nicht fliehen und weiter als DenRadius weg sind,
+  ; laufen zum Revier zurück – Baum dabei pausiert (Merkzettel IsEnabledAI, Muster RingTick), sonst überschreibt ESRPG den Laufbefehl.
+  ; Daheim oder wieder mit Ziel (und nicht beim Umstellen im Ring): Baum wieder an. AwayCount = noch unterwegs.
+  (Variables|Default|SetAwayCount 0)
+  (for a (Actor|GetAllActorsOfClass :ActorClass "${WOLF_C}")
+    (if (and (Class|BPCharacterBase|GetIsAlive :self a) (Utilities|Array|ContainsItem ${D("Spawned")} a))
+      (bind aw (Class|BPAshEnemyWolf|GetAshWolf :self a))
+      (bind bb (AI|GetBlackboard :Target a))
+      (bind away (> (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) (Transformation|GetActorLocation)) ${W("DenRadius")}))
+      (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self a)
+        (:"Is Valid"
+          (if (not (Class|ACAshWolf|GetRepositioning :self aw))
+            (AI|Components|Blackboard|SetValueasBool :self bb :KeyName (Utilities|Name|MakeLiteralName "IsEnabledAI") :BoolValue true)))
+        (:"Is Not Valid"
+          (if (and away (not (Class|ACAshWolf|GetFleeing :self aw)))
+            (Variables|Default|SetAwayCount (+ ${D("AwayCount")} 1))
+            (AI|Components|Blackboard|SetValueasBool :self bb :KeyName (Utilities|Name|MakeLiteralName "IsEnabledAI") :BoolValue false)
+            ; in 6-m-Etappen (Netz entsteht nur um Figuren herum – das Revier selbst liegt oft außerhalb, Muster FleeTick)
+            (bind to (- (Transformation|GetActorLocation) (Transformation|GetActorLocation :self a)))
+            (bind (step onnav) (AI|Navigation|ProjectPointtoNavigation
+              :Point (+ (Transformation|GetActorLocation :self a) (* (Math|Vector|Normalize2D(Vector) to) (Math|Float|Min(Float) (Math|Vector|VectorLengthXY to) 600.0)))
+              :QueryExtent (Math|Vector|MakeVector :X 300.0 :Y 300.0 :Z 300.0)))
+            (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self a) :Goal (select onnav step (Transformation|GetActorLocation)))
+            (else
+              (AI|Components|Blackboard|SetValueasBool :self bb :KeyName (Utilities|Name|MakeLiteralName "IsEnabledAI") :BoolValue true))))))))`);
   await writeFn(DEN, "SleepDen", [], `(fn SleepDen ()
   ; Server: lebende Wölfe des Reviers samt KI-Controller entfernen (Kadaver bleiben liegen)
   (for a (Actor|GetAllActorsOfClass :ActorClass "${WOLF_C}")
@@ -557,7 +583,12 @@ async function revier() {
       (bind dist (CallFunction|PlayerDistance))
       (bind alive (CallFunction|CountAlive))
       (if ${W("Active")}
-        (if (or (> dist ${W("DeactivateRadius")}) (and (not night) (== ${D("FightingCount")} 0)))
+        ; schlafen, wenn alle Spieler fern sind oder Tag ist – aber erst, wenn kein Wolf mehr jagt und alle daheim sind (S7even 10.10.);
+        ; Notbremse: Spieler weiter als 2 × DeactivateRadius -> sofort (ein festhängender Wolf hielte sonst das Revier ewig wach)
+        (CallFunction|SendHome)
+        (if (or (> dist (* 2.0 ${W("DeactivateRadius")}))
+                (and (or (> dist ${W("DeactivateRadius")}) (not night))
+                     (and (== ${D("FightingCount")} 0) (== ${D("AwayCount")} 0))))
           (Variables|Ash|Wolf|SetDormantAlive alive)
           (if (and (== alive 0) (< ${W("EmptySinceDay")} 0))
             (Variables|Ash|Wolf|SetEmptySinceDay day))

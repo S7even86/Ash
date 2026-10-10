@@ -253,6 +253,8 @@ def a_check():
     ai = m.get_anim_instance()
     if not ai or not ai.get_class().get_name().startswith("ABP_AshWolf"):
         err(f"Animations-Blueprint {ai and ai.get_class().get_name()} statt ABP_AshWolf")
+    if str(w.get_editor_property("CharacterName")) != "Wolf":      # Handtest S7even 10.10.: Wolf hatte keinen Namen
+        err(f"Name „{w.get_editor_property('CharacterName')}“ statt „Wolf“")
     if abs(maxhp(w) - 80.0) > 0.5 or abs(hp(w) - 80.0) > 0.5:
         err(f"Leben {hp(w)}/{maxhp(w)} statt 80/80")
     w.get_controller().move_to_location(off(spot(), 0, 1500), 50.0)
@@ -699,7 +701,7 @@ def r_end():
 
 PARTS["revier"] = [(6.0, r_start), (12.0, r_day_near), (17.0, r_night), (24.0, r_far), (30.0, r_back), (36.0, r_empty),
                    (36.5, skip_night(1)), (42.0, r_one_day), (42.5, skip_night(1)), (48.0, r_two_days), (54.0, r_morning),
-                   (62.0, r_hunt), (67.0, r_dawn_fight), (74.0, r_end), (74.5, None)]
+                   (62.0, r_hunt), (67.0, r_dawn_fight), (100.0, r_end), (100.5, None)]   # r_end: Wölfe laufen erst heim (S7even 10.10.)
 
 
 # Teil koop (Task 8, Play auf 2 Spieler): Mitspieler wird nachts gejagt und gebissen; in SEINER Welt kommen Biss, Treffer, Tod
@@ -835,6 +837,41 @@ def s_check_empty():
 
 
 PARTS["speichern"] = [(6.0, s_start), (12.0, s_check), (17.0, s_check_empty), (17.5, None)]
+
+
+# Teil heimweg (S7even 10.10.: „er soll zurück gehen“): Spieler läuft mitten in der Jagd weit weg (über DeactivateRadius) -> die
+# Wölfe verschwinden NICHT sofort, sie laufen zum Revier zurück; erst wenn alle daheim sind und keiner mehr jagt, schläft das Revier
+def h_start():
+    st["home"] = host().get_actor_location()
+    print(f"{TAG} heimweg: Start {den().get_distance_to(host()) / 100:.0f} m vom Revier")
+    hour(22)
+    quiet()
+    put(host(), at_den(-2400))                                   # 24 m: Jagd, Wölfe kommen weit aus dem Revier (DenRadius 12 m)
+
+
+def h_hunted():
+    st["n"] = len(pack())
+    if not st["n"] or not any(target(w) == host() for w in pack()):
+        err(f"kein jagendes Rudel ({st['n']} Wölfe)")
+    put(host(), st["home"])                                      # weit weg (> DeactivateRadius 80 m, < 160 m)
+
+
+def h_still():
+    r_state("Spieler weg, kurz danach")
+    print(f"{TAG} heimweg: Abstände zum Revier {[round(w.get_distance_to(den()) / 100) for w in pack()]} m")
+    if not pack():
+        err("Wölfe verschwinden sofort, statt zum Revier zurückzulaufen")
+
+
+def h_home():
+    r_state("Spieler weg, später")
+    if alive(C["WOLF"]):
+        err(f"{len(alive(C['WOLF']))} Wölfe noch wach, obwohl sie zurück sein müssten")
+    if den().get_editor_property("DormantAlive") != st["n"]:
+        err(f"Revier merkt {den().get_editor_property('DormantAlive')} statt {st['n']} Überlebende")
+
+
+PARTS["heimweg"] = [(6.0, h_start), (18.0, h_hunted), (21.0, h_still), (50.0, h_home), (50.5, None)]
 
 
 if PART == "daten":

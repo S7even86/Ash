@@ -27,7 +27,8 @@ BASE_VALUES = {   # Namen laut Vorab V2 (Grundfigur); die vier Ausrüstungs-Wert
     "MeleeDistance": 200.0, "ThreatDistance": 300.0, "AggressionDistance": 3000.0, "ChasingDistance": 4000.0,
     "AlarmRadius": 2000.0,          # Rudel-Alarm: ein angegriffener Wolf ruft die Rudelmitglieder im Umkreis 20 m
     "WalkSpeed": 200.0, "RunSpeed": 500.0, "DestroyCharacterTimer": 30.0,
-    "CanAttack": True}   # Grundfigur: aus -> ESRPG macht nie ein Ziel (UpdatePerceptionTarget verlangt CanAttack)
+    "CanAttack": True,
+    "CharacterName": unreal.Text("Wolf")}   # Handtest S7even 10.10.: Lebensbalken/Lock-on zeigten keinen Namen („Character“)   # Grundfigur: aus -> ESRPG macht nie ein Ziel (UpdatePerceptionTarget verlangt CanAttack)
 
 
 def bp_asset(path, parent_cls, factory=None):
