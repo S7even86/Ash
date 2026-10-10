@@ -155,7 +155,7 @@ if "boden" in PARTS:
                           ("DebugHoldRevive", [("Seconds", FLOAT)], [])])
     bel.compile_blueprint(dn)
     defaults(DOWNED, {"DownedSeconds": 30.0, "ReviveHoldSeconds": 3.0, "ReviveHealth": 0.25, "ReviveRange": 250.0,
-                      "PingInterval": 0.25, "PingTimeout": 0.5})
+                      "PingInterval": 0.25, "PingTimeout": 1.0})   # Review 7e: 1 s statt 0,5 s – ein verspäteter Ping setzt nicht gleich auf 0
     ch = unreal.load_asset(PLAYER)
     handles = sds.k2_gather_subobject_data_for_blueprint(ch)
     names = [sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(x)).get_name().replace("_GEN_VARIABLE", "")

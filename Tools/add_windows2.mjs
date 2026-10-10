@@ -427,7 +427,8 @@ add({
       ; select hat in dieser DSL nur zwei Zweige (wahr zuerst): 0 Startpunkt, 1 Bett, 2 Schlafrolle
       (bind what (select (== kind 0) ${STR(ST("w2_start"))} (select (== kind 1) ${STR(ST("w2_bed"))} ${STR(ST("w2_bedroll"))})))
       ${SETTEXT(V("WakeLine"), `(select (== kind 0) ${ST("w2_dead_wake_start")} (select (== kind 1) ${ST("w2_dead_wake_bed")} ${ST("w2_dead_wake")}))`)}
-      ${SETTEXT(V("WakeText"), `(select (> kind 0) ${TXT(FMT("w2_dead_btn", "what"))} ${TXT(FMT("w2_dead_btn_place", "what", STR("place")))})`)}
+      ; Review 7e: am Startpunkt kein Ortsname – AshWakeLocation zeigt dann noch auf den alten Schlafplatz
+      ${SETTEXT(V("WakeText"), TXT(FMT("w2_dead_btn", "what")))}
       ${SETTEXT(V("ElseLine"), TXT(FMT("w2_dead_else", STR(ST("w2_start")))))}
       ${VISIF(V("ElseLine"), "(> kind 0)", "HitTestInvisible")})
     (:CastFailed)))`],

@@ -146,6 +146,8 @@ def g_after1():
     inv, equip, hot = containers(p)
     ok("Ash_Cloth_Linen_Body" in rows(equip), "Ausrüstung nach dem Tod noch angelegt", str(rows(equip)))
     ok("Ash_Wood_Oak" not in rows(inv), "Inventar ohne die Grab-Sachen", str(rows(inv)))
+    # Handtest S7even 10.10.: Schnellleiste blieb nach dem Tod gefüllt -> Sachen doppelt (Leiste + Grab)
+    ok("Ash_Bandage" not in rows(hot), "Schnellleiste ohne die Grab-Sachen", str([r for r in rows(hot) if r]))
 
 
 def g_kill_empty():
@@ -240,6 +242,14 @@ def kind_is(k):
         ok(player_state(host()).get_editor_property("AshWakeKind") == k, f"AshWakeKind = {k}",
            str(player_state(host()).get_editor_property("AshWakeKind")))
     return f
+
+
+def screen_start():
+    # Review 7e: am Startpunkt nennt der Knopf nur „Startpunkt“ (kein veralteter Ortsname des alten Schlafplatzes)
+    cls_ = SCREEN_C
+    ws = [x for x in unreal.ObjectIterator(unreal.UserWidget) if x.get_world() == srv() and x.get_class() == cls_ and x.is_visible()]
+    btn = str(ws[0].get_editor_property("WakeText").get_text()) if ws else ""
+    ok(btn.strip() == "Aufwachen · Startpunkt", "Todesbildschirm am Startpunkt ohne alten Ort", btn)
 
 
 def remove_spot():
@@ -462,7 +472,7 @@ PARTS = {
                   (28.0, sleep_at("Ash_Test_P6_Bett")), (30.0, wake_up), (30.5, kind_is(1)), (31.0, kill_far),
                   (46.0, woke_near("bett", 300)),
                   (47.0, sleep_at("Ash_Test_P6_Schlafrolle")), (49.0, wake_up), (49.5, remove_spot), (50.0, kill_far),
-                  (51.0, kind_is(0)), (65.0, woke_near("start", 400)), (66.0, None)],
+                  (51.0, kind_is(0)), (53.0, screen_start), (65.0, woke_near("start", 400)), (66.0, None)],
     "boden": [(10.0, b_setup), (11.0, lambda: give(host(), "Ash_Wood_Oak", 1)), (12.0, b_fall("host")), (12.5, b_is_down(True, "Koop: am Boden statt Tod")),
               (13.0, b_hold(4.0)), (17.5, b_revived),                                     # Fall 1: aufheben
               (18.0, b_fall("host")), (18.5, b_hold(1.5)), (21.0, b_progress_zero),       # Fall 3: loslassen

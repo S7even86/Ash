@@ -136,7 +136,7 @@ for k, v in {"ChargeMinDist": 600.0, "ChargeMaxDist": 1200.0, "ChargeCooldown": 
     acdo.set_editor_property(k, v)
 unreal.BlueprintEditorLibrary.compile_blueprint(ab)
 print(TAG, "AC_AshBandit Abklingzeit", unreal.get_default_object(ab.generated_class()).get_editor_property("HitReactCooldown"))
-for p in ["/Game/Ash/Systems/Combat/AC_AshBandit", "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base", "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"]:
+for p in ["/Game/Ash/Systems/Combat/AC_AshBandit", "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base"]:   # Spielerfigur nicht: das Skript ändert sie nicht (Review 7e – sonst würden fremde Änderungen mitgespeichert)
     a = unreal.load_asset(p)
     a.modify()
     print(TAG, "gespeichert", p.split("/")[-1], eal.save_loaded_asset(a, only_if_is_dirty=False))

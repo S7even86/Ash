@@ -161,6 +161,8 @@ if (STEPS.includes("grab")) {
     (LootContainer|AddRealItemsToContainer grave (Variables|Default|GetAshDeathItems))
     (Bindings|UnbindallEventsfromOnEquipmentChanged (Variables|Default|GetEquipmentContainer))
     (Container|Items|ClearItems (Variables|Default|GetInventoryContainer))
+    ; Handtest 10.10.: auch die Schnellleiste leeren – sie liegt im Grab (ESRPG leerte nur das Inventar -> Sachen doppelt)
+    (Container|Items|ClearItems (Variables|Default|GetHotbarContainer))
     (Class|BPAshGrave|AshInit :self grave :Owner (Variables|Pawn|GetPlayerState))))`);
   await wireEvent(CH, "MakeDeathLoot", "AshMakeDeathLoot");
 
@@ -229,11 +231,13 @@ if (STEPS.includes("aufwachen")) {
   await compile(FATIGUE);
 
   await writeFn(CH, "AshMoveToWakeSpot", [], `(fn AshMoveToWakeSpot ()
-  ; Server: Schlafplatz gültig -> 1 m daneben aufwachen, sonst am Startpunkt (FindPlayerStart), egal wo ESRPG uns hingesetzt hat
+  ; Server: Schlafplatz gültig -> an dessen ESRPG-Aufwachpunkt (BPI_RespawnPoint, den das Bett selbst kennt – Review 7e: „1 m
+  ; daneben“ konnte in der Wand landen), sonst am Startpunkt (FindPlayerStart), egal wo ESRPG uns hingesetzt hat
   ${CAST_PS("(Variables|Pawn|GetPlayerState)", `(Class|BPAshPlayerState|CheckWakeSpot :self ps)
       (bind spot (Class|BPAshPlayerState|GetAshWakeSpot :self ps))
       (if (> (Class|BPAshPlayerState|GetAshWakeKind :self ps) 0)
-        (Transformation|SetActorLocation :self self :NewLocation (+ (+ (Transformation|GetActorLocation :self spot) (* (Transformation|GetActorRightVector :self spot) 100.0)) (Math|Vector|MakeVector 0.0 0.0 95.0)) :bSweep false :bTeleport true)
+        (bind (wloc wrot wscale) (Math|Transform|BreakTransform (Interfaces|BPIRespawnPoint|GetRespawnTransformBPI(Message) spot)))
+        (Transformation|SetActorLocation :self self :NewLocation wloc :bSweep false :bTeleport true)
         (else
           (bind start (Game|FindPlayerStart :self (Game|GetGameMode) :Player (Pawn|GetController) :IncomingName ""))
           (Transformation|SetActorLocation :self self :NewLocation (+ (Transformation|GetActorLocation :self start) (Math|Vector|MakeVector 0.0 0.0 95.0)) :bSweep false :bTeleport true)))`)})`);
@@ -335,16 +339,20 @@ if (STEPS.includes("boden")) {
   (if (>= (- now (Variables|Default|GetDownedStart)) ${T("DownedSeconds")})
     (CallFunction|Expire)
     (else
-      (bind hp (Pawn|GetControlledPawn :self (Variables|Default|GetHelper)))
-      (bind near (and (Utilities|IsValidClass (Utilities|GetClass hp))
-                      (<= (Transformation|GetDistanceTo :self hp :OtherActor ${OWNER}) ${T("ReviveRange")})))
-      (if (and near (<= (- now (Variables|Default|GetHelperLastPing)) ${T("PingTimeout")}))
-        (Variables|Default|SetReviveProgress (+ (Variables|Default|GetReviveProgress) (/ 0.1 (Math|Float|Max(Float) ${T("ReviveHoldSeconds")} 0.1))))
-        (if (>= (Variables|Default|GetReviveProgress) 1.0)
-          (CallFunction|Revive))
-        (else
-          (Variables|Default|SetReviveProgress 0.0)
-          (Variables|Default|SetHelper 0))))))`);
+      ; Review 7e: erst prüfen, ob es einen Helfer gibt (das UND wertet beide Seiten aus -> sonst „Accessed None“ alle 0,1 s)
+      (Utilities|IsValid (Variables|Default|GetHelper)
+        (:"Is Valid"
+          (bind hp (Pawn|GetControlledPawn :self (Variables|Default|GetHelper)))
+          (bind near (<= (Transformation|GetDistanceTo :self hp :OtherActor ${OWNER}) ${T("ReviveRange")}))
+          (if (and near (<= (- now (Variables|Default|GetHelperLastPing)) ${T("PingTimeout")}))
+            (Variables|Default|SetReviveProgress (+ (Variables|Default|GetReviveProgress) (/ 0.1 (Math|Float|Max(Float) ${T("ReviveHoldSeconds")} 0.1))))
+            (if (>= (Variables|Default|GetReviveProgress) 1.0)
+              (CallFunction|Revive))
+            (else
+              (Variables|Default|SetReviveProgress 0.0)
+              (Variables|Default|SetHelper 0))))
+        (:"Is Not Valid"
+          (Variables|Default|SetReviveProgress 0.0))))))`);
 
   await writeFn(DN, "Revive", [], `(fn Revive ()
   (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "ServerTick")
@@ -358,6 +366,8 @@ if (STEPS.includes("boden")) {
   ; Zeit abgelaufen: richtiger Tod (ESRPG Death -> Grab, Todesbildschirm). Die Figur liegt schon in der Schlaf-Haltung; ESRPG Death
   ; spielt bei IsSleep keine Tod-Animation, sie bleibt also liegen, bis ESRPG sie entfernt
   (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "ServerTick")
+  ; Review 7e: nur aus dem Liegen sterben (wer schon anders gestorben ist, stirbt nicht ein zweites Mal)
+  (if (not (Variables|Default|GetDowned)) (return))
   (Variables|Default|SetDowned false)
   (Variables|Default|SetReviveProgress 0.0)
   ${OWNCH(`(Interactions|Base|Death :self ch :KillerController (Variables|Default|GetLastInstigator))`)})`);
@@ -503,7 +513,9 @@ if (STEPS.includes("anzeige")) {
   // Template-Text nach `head` (endet mit Backtick) aus einer Quelldatei holen und mit den Hilfen in `scope` auswerten
   function fromSource(file, head, scope, after = "") {
     const src = readFileSync(file, "utf8");
-    const a = src.indexOf(head, after ? src.indexOf(after) : 0);
+    const from = after ? src.indexOf(after) : 0;
+    if (from < 0) throw new Error(`${file}: Anker „${after}“ fehlt`);
+    const a = src.indexOf(head, from);
     if (a < 0) throw new Error(`${file}: „${head}“ fehlt`);
     const start = a + head.length;
     let j = start;
