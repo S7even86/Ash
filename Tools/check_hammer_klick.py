@@ -1,6 +1,8 @@
 # Prüfung „Hammer-Menü per Klick“ (S7even 10.10., Tools/fix_mallet_toggle.mjs): im Play (Testkarte, 1 Spieler) steht ein gebautes
 # Holzfundament vor dem Spieler; der Blick wird darauf gerichtet. Erster Aufruf von TryOpenMalletMenu_Client (= Rechtsklick drücken)
 # öffnet das Hammer-Menü, es bleibt nach 1,5 s offen (Loslassen schließt nicht mehr); zweiter Aufruf schließt es.
+# 10.10. abends (Handtest S7even g8-hammer: „nochmal Rechtsklick schließt es nicht“): das offene Menü fängt die Maus ab; neu schließt
+# UI_MalletMenu.OnPreviewMouseButtonDown bei rechter Taste über CloseSubMenu_BPI – hier geprüft, dass dieser Aufruf das Menü schließt.
 # Aufruf: Tools/run_check.sh Tools/check_hammer_klick.py ASH-HAMMERCHECK   (Editor offen, kein Play, Karte L_AshTests)
 import json
 import unreal
@@ -84,6 +86,13 @@ def toggle(label):
     return f
 
 
+def close_by_menu():
+    # 10.10. abends: was der neue OnPreviewMouseButtonDown des offenen Menüs bei Rechtsklick tut (CloseSubMenu_BPI am Spieler);
+    # einen echten Mausklick kann SlateInspector nicht auslösen (nur Tasten) – den bestätigt der Handtest g8-hammer
+    pc().call_method("CloseSubMenu_BPI")
+    print(f"{TAG} Rechtsklick im offenen Menü (CloseSubMenu_BPI)")
+
+
 def expect(want, label):
     def f():
         got = is_open()
@@ -94,7 +103,8 @@ def expect(want, label):
 
 
 STEPS = [(4.0, aim), (4.5, expect(False, "vorher")), (5.0, toggle("Rechtsklick 1")), (6.5, expect(True, "nach Klick 1 (1,5 s später)")),
-         (7.0, toggle("Rechtsklick 2")), (8.0, expect(False, "nach Klick 2")), (8.5, None)]
+         (7.0, toggle("Rechtsklick 2")), (8.0, expect(False, "nach Klick 2")),
+         (8.5, toggle("Rechtsklick 3 (wieder auf)")), (9.5, close_by_menu), (10.5, expect(False, "nach Rechtsklick im Menü")), (11.0, None)]
 
 
 def tick(dt_):
