@@ -916,15 +916,6 @@ def pf_diag():
     focus = c.get_focus_actor() if c else None
     keys = brain_info(b)
     import os
-    if os.path.exists("G:/Game/Ash/Saved/spike_bow_visible.txt"):   # Versuch Task 1: Bogen-Skelett im Spiel sichtbar schalten
-        for x in b.get_attached_actors():
-            if x.get_class().get_name() == "BP_AshBow_C":
-                for sk in x.get_components_by_class(unreal.SkeletalMeshComponent):
-                    if sk.get_editor_property("hidden_in_game"):
-                        sk.set_hidden_in_game(False)
-                        sk.set_render_in_main_pass(False)
-                        sk.set_cast_shadow(False)
-                        print(f"{TAG} Versuch: Bogen-Skelett {sk.get_name()} aktiv, aber nicht gezeichnet")
     # neue Actor-Klassen seit dem Start (Geschoss unter anderem Namen?)
     counts = {}
     for x in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor):

@@ -42,7 +42,8 @@ def station_mesh(row, p):
     sds, sdl = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem), unreal.SubobjectDataBlueprintFunctionLibrary
     for h in sds.k2_gather_subobject_data_for_blueprint(bp):
         d = sds.k2_find_subobject_data_from_handle(h)
-        if sdl.get_associated_object(d).get_name().startswith("StaticMesh"):
+        o = sdl.get_associated_object(d)
+        if o is not None and o.get_name().startswith("StaticMesh"):
             m = sdl.get_object_for_blueprint(d, bp).static_mesh
             return m.get_path_name().split(".")[0] if m else p["mesh"]
     return p["mesh"]

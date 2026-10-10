@@ -47,7 +47,7 @@ for row, p in PLAN.items():
         if r["StaticMesh"] not in ("", "None") or r["CorrectMeshTransform"] != NEUTRAL_UT:
             err(f"{row}: Tabelle hat noch Modell/Lage (soll leer, Modell im BP)")
         m = sdl.get_object_for_blueprint(next(sds.k2_find_subobject_data_from_handle(h) for h in sds.k2_gather_subobject_data_for_blueprint(unreal.load_asset(STATIONS[row]["bp"]))
-                                              if sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h)).get_name().startswith("StaticMesh")),
+                                              if getattr(sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h)), "get_name", str)().startswith("StaticMesh")),
                                          unreal.load_asset(STATIONS[row]["bp"]))
         rl, rr, rs = m.relative_location, m.relative_rotation, m.relative_scale3d
         got = ((rs.x, rs.y, rs.z), (rl.x, rl.y, rl.z), (rr.roll, rr.pitch, rr.yaw))

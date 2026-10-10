@@ -81,6 +81,9 @@ def set_rows(path, changes_by_row):
     open(f"G:/Game/Tools/ash_tables/backup/{path.split('/')[-1]}_ItemBPs_{STAMP}.csv", "w", encoding="utf-8").write(s)
     rows = list(csv.reader(io.StringIO(s)))
     head, before = rows[0], {r[0]: list(r) for r in rows[1:]}
+    missing = [k for k in changes_by_row if k not in before]
+    if missing:   # neue Gegenstände brauchen erst ihre Ash_U_-Zeile (apply_meshes.py legt sie nur für Nicht-BP-Gegenstände an)
+        raise RuntimeError(f"{TAG} {path}: Zeilen fehlen {missing} – nichts geändert")
     for r in rows[1:]:
         for k, v in changes_by_row.get(r[0], {}).items():
             r[head.index(k)] = v
@@ -89,7 +92,9 @@ def set_rows(path, changes_by_row):
     after = {r[0]: r for r in csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt)))}
     for k, r in before.items():
         if k not in changes_by_row and after.get(k) != r:
-            raise RuntimeError(f"{TAG} {path}: fremde Zeile {k} verändert – Sicherung {STAMP} einspielen")
+            # Tabelle ungespeichert neu laden, damit ein späteres „Alles speichern“ die kaputte Fassung nicht schreibt
+            unreal.EditorLoadingAndSavingUtils.reload_packages([unreal.load_package(path)], unreal.ReloadPackagesInteractionMode.ASSUME_POSITIVE)
+            raise RuntimeError(f"{TAG} {path}: fremde Zeile {k} verändert – Tabelle neu geladen, nichts gespeichert")
     eal.save_asset(path, only_if_is_dirty=False)
     print(f"{TAG} {path.split('/')[-1]}: {len(changes_by_row)} Zeilen gesetzt, Sicherung {STAMP}")
 

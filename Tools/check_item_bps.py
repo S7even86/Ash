@@ -134,6 +134,10 @@ if "--table" not in sys.argv:
                     print(f"{TAG} {name} ({role}): Modell {paths[0].split('.')[-1]}, Flamme {d if d is None else round(d, 1)} cm von der Spitze")
                     if d is None or d > 8:
                         err(f"Torch: Flamme {d} cm von der Spitze ({role})")
+                    lights = [c for c in a.get_components_by_class(unreal.PointLightComponent) if c.is_visible()]
+                    dl = min((c.get_world_location().distance(top) for c in lights), default=None)
+                    if dl is None or dl > 20:
+                        err(f"Torch: Licht {dl} cm von der Spitze ({role})")
 
     # Stationen: vor dem Play aufgestellt (Handle muss vor BeginPlay stehen, Muster check_building_meshes), dazu eine Vorschau
     # der Werkbank (Built = False, so spawnt sie ESRPGs Aufstell-Weg); nach dem Play wieder entfernt
