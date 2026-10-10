@@ -74,7 +74,7 @@ async function ensureFn(bp, name, params) {
 const P = "/Game/Ash/Items/Arrow/BP_AshArrowProjectile.BP_AshArrowProjectile";
 const ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C";
 const arrow = { category: "Ash|Pfeil" };
-await ensureVars(P, [["BreakChanceWorld", "float", arrow], ["BreakChanceCharacter", "float", arrow], ["StuckLifetime", "float", arrow],
+await ensureVars(P, [["BreakChanceWorld", "float", arrow], ["BreakChanceCharacter", "float", arrow], ["StuckLifetime", "float", arrow], ["StuckDepth", "float", arrow],
   ["TmpItem", { class: ITEM_C.replace(/_C$/, "").replace(/\.BP_Item$/, ".BP_Item_C") }, arrow], ["TmpDist", "float", arrow]]);
 
 await writeFn(P, "AshArrowFate", [], `(fn AshArrowFate ()
@@ -89,7 +89,9 @@ await writeFn(P, "AshArrowFate", [], `(fn AshArrowFate ()
         (Game|SpawnActorfromClass :Class "/Game/Ash/Items/Arrow/BP_AshArrowBroken.BP_AshArrowBroken_C" :SpawnTransform tf :CollisionHandlingOverride "AlwaysSpawn")
         (else
           (if (not falls)
-            (Actor|SetLifeSpan :self item :InLifespan (Variables|Ash|Pfeil|GetStuckLifetime))))))
+            (Actor|SetLifeSpan :self item :InLifespan (Variables|Ash|Pfeil|GetStuckLifetime))
+            ; Handtest S7even 10.10.: „könnten tiefer stecken“ – ESRPG legt den Pfeil mit der Spitze an die Fläche; StuckDepth cm hinein
+            (Transformation|SetActorLocation :self item :NewLocation (+ (Transformation|GetActorLocation :self item) (* (Transformation|GetActorForwardVector :self item) (Variables|Ash|Pfeil|GetStuckDepth))) :bSweep false :bTeleport true)))))
     (:"Is Not Valid")))`);
 
 await writeFn(P, "AshArrowLanded", [], `(fn AshArrowLanded ()

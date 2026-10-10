@@ -381,9 +381,21 @@ def pf_check_shots():
             err(f"{a.get_name()}: steckender Pfeil bewegt sich ({moved:.1f} cm)")
         if not 0.0 < life <= 600.0:
             err(f"{a.get_name()}: Lebensdauer {life:.0f} s, erwartet ≤ 600 (StuckLifetime)")
+        # Handtest S7even 10.10.: „sie könnten ein wenig tiefer stecken“ – Spitze mindestens 12 cm in der Fläche
+        lo, fw = a.get_actor_location(), a.get_actor_forward_vector()
+        hit = unreal.SystemLibrary.line_trace_single(w, lo - fw * 150.0, lo + fw * 150.0, unreal.TraceTypeQuery.ECC_VISIBILITY, True,
+                                                     list(stuck_arrows(w)), unreal.DrawDebugTrace.NONE, True)
+        if hit:
+            depth = (lo + fw * ARROW_HALF - hit.to_tuple()[4]).dot(fw)
+            print(f"{TAG}   {a.get_name()}: Spitze {depth:.0f} cm in {hit.to_tuple()[9].get_actor_label() if hit.to_tuple()[9] else '?'}")
+            if depth < 12.0:
+                err(f"{a.get_name()}: steckt nur {depth:.0f} cm tief (erwartet ≥ 12)")
     if items:
         st["m"]["pick"] = (items[0].get_name(), count(pawn, "Ammo_Arrow"))
         pickup(pawn, items[0])
+
+
+ARROW_HALF = 43.5   # SM_AshArrow 87 cm, Mitte am Ursprung, Spitze nach +X (make_arrow_meshes.py)
 
 
 def pf_pick_check():

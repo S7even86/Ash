@@ -44,7 +44,7 @@ unreal.BlueprintEditorLibrary.compile_blueprint(nb)
 print(f"{TAG} {nb.get_name()} Sehnen-Pfeil gespeichert {eal.save_loaded_asset(nb, only_if_is_dirty=False)}")
 # Werte der Aufprall-Logik (Variablen legt Tools/add_arrow.mjs an; S7even 10.10.: Bruch 10 % Wand / 25 % Figur, steckt 10 min)
 pc = unreal.get_default_object(proj.generated_class())
-for k, v in (("BreakChanceWorld", 0.10), ("BreakChanceCharacter", 0.25), ("StuckLifetime", 600.0)):
+for k, v in (("BreakChanceWorld", 0.10), ("BreakChanceCharacter", 0.25), ("StuckLifetime", 600.0), ("StuckDepth", 16.0)):   # Tiefe: Handtest 10.10.
     try:
         pc.set_editor_property(k, v)
     except Exception:
