@@ -403,6 +403,87 @@ PARTS["biss"] = [(6.0, b_start), (20.0, b_check), (20.5, side(-1)), (21.0, hit_c
                  (21.6, hit_check(1, False)), (23.0, side(1)), (23.5, hit_check(2, True)), (24.0, None)]
 
 
+# Teil einkreisen (Task 5): drei Wölfe um den stehenden Spieler – Nachbarn ≥ 50° auseinander, mindestens 2 verschiedene beißen,
+# zwei Bisse des Rudels nie dichter als 0,7 s
+def e_start():
+    hour(12)
+    quiet()
+    p = host()
+    put(p, spot())
+    st["ws"] = [spawn(0, off(spot(), -500, 0)), spawn(0, off(spot(), -250, 430)), spawn(0, off(spot(), -250, -430))]   # alle westlich, Blick +X zum Spieler
+    st["last"] = {w.get_name(): 0.0 for w in st["ws"]}
+    st["bites"] = []
+    st["next_heal"] = 0.0
+
+    def watch():
+        for w in st["ws"]:
+            b = w.get_editor_property("AshBiteStart")
+            if b > st["last"][w.get_name()]:
+                st["last"][w.get_name()] = b
+                st["bites"].append((b, w.get_name()))
+        if st["t"] >= st["next_heal"]:
+            heal(host())
+            st["next_heal"] = st["t"] + 1.0
+    st["watch"].append(watch)
+
+
+def e_check():
+    st["watch"].clear()
+    p = host().get_actor_location()
+    near = [w for w in st["ws"] if w.get_editor_property("IsAlive") and w.get_distance_to(host()) < 400]
+    ang = sorted(math.degrees(math.atan2(w.get_actor_location().y - p.y, w.get_actor_location().x - p.x)) % 360 for w in near)
+    gaps = [(ang[(i + 1) % len(ang)] - ang[i]) % 360 for i in range(len(ang))] if len(ang) > 1 else []
+    bites = sorted(st["bites"])
+    pack_gaps = [bites[i + 1][0] - bites[i][0] for i in range(len(bites) - 1)]
+    print(f"{TAG} einkreisen: Winkel {[round(a) for a in ang]}, Abstände {[round(g) for g in gaps]}, Bisse {[(round(t, 1), n[-4:]) for t, n in bites]}")
+    if len(near) < 3:
+        err(f"nur {len(near)} Wölfe näher als 4 m am Spieler")
+    if gaps and min(gaps) < 50:
+        err(f"Wölfe stehen zu dicht nebeneinander ({min(gaps):.0f}°, erwartet ≥ 50°)")
+    if len({n for _, n in bites}) < 2:
+        err("weniger als zwei Wölfe haben gebissen")
+    if pack_gaps and min(pack_gaps) < 0.7:
+        err(f"zwei Rudel-Bisse in {min(pack_gaps):.2f} s (erwartet ≥ 0,7)")
+    if any(target(a) == b for a in st["ws"] for b in st["ws"]):
+        err("Wölfe greifen sich gegenseitig an")
+
+
+PARTS["einkreisen"] = [(6.0, e_start), (22.0, e_check), (22.5, None)]
+
+
+# Teil flucht (Task 5): Wolf unter 25 % Leben flieht (≥ 8 m mehr Abstand in 6 s) und beißt nicht mehr
+def f_start():
+    hour(12)
+    quiet()
+    p = host()
+    put(p, spot())
+    heal(p)
+    st["w"] = spawn(0, off(spot(), -400, 0))      # Wolf schaut nach +X (Drehung 0) -> Spieler 4 m vor ihm im Sichtkegel
+
+
+def f_wound():
+    w = st["w"]
+    if target(w) != host():
+        err("Wolf hat den Spieler vor der Verwundung nicht als Ziel")
+    w.call_method("ChangeHealth", (-65.0, False, None))      # 80 -> 15 (< 25 %)
+    st["d0"], st["b0"] = w.get_distance_to(host()), w.get_editor_property("AshBiteStart")
+
+
+def f_check():
+    w = st["w"]
+    d = w.get_distance_to(host())
+    print(f"{TAG} flucht: Abstand {st['d0'] / 100:.1f} -> {d / 100:.1f} m, flieht {w.get_editor_property('AshWolf').get_editor_property('Fleeing')}")
+    if not w.get_editor_property("AshWolf").get_editor_property("Fleeing"):
+        err("Wolf flieht nicht")
+    if d - st["d0"] < 800:
+        err(f"Abstand nur um {(d - st['d0']) / 100:.1f} m gewachsen (erwartet ≥ 8 m)")
+    if w.get_editor_property("AshBiteStart") > st["b0"] + 0.5:
+        err("Wolf beißt nach Fluchtbeginn")
+
+
+PARTS["flucht"] = [(6.0, f_start), (10.0, f_wound), (16.0, f_check), (16.5, None)]
+
+
 if PART == "daten":
     part_daten()
 else:

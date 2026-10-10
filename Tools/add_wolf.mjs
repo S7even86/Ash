@@ -335,7 +335,102 @@ async function kampf() {
   await compile(WOLF);
 }
 
-const SECTIONS = { figur, kampf };
+async function rudel() {
+  await ensureVars(AW, [["RingRadius", "float", wolfCat], ["RingSpin", "float", wolfCat], ["FleeBelowHealth", "float", wolfCat],
+    ["FleeDistance", "float", wolfCat], ["SlotIndex", "int"], ["SlotCount", "int"], ["Repositioning", "bool"], ["RepoStart", "float"],
+    ["RepoEnd", "float"], ["RepoGoal", VEC], ["FleeFrom", { class: "/Script/Engine.Actor" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: AW }, warnings_as_errors: false });
+  // Muster AC_AshBandit.SpreadTick (7b, geprüft): Plätze im Ring um das Ziel, Baum pausieren statt KI aus. Unterschied: der Ring
+  // dreht sich langsam (RingSpin °/s) -> das Rudel umkreist das Ziel; gebissen wird aus dem Ring (BiteTick).
+  // ponytail: Ring-Logik doppelt zu AC_AshBandit.SpreadTick – zusammenlegen, wenn eine dritte Gegnerart sie braucht.
+  await writeFn(AW, "RingTick", [], `(fn RingTick ()
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)))
+      (bind now (Utilities|Time|GetGameTimeinSeconds))
+      (if ${D("Repositioning")}
+        ; unterwegs zum Platz: angekommen (< 0,6 m waagrecht), 2 s um, Flucht oder tot -> Baum wieder an
+        (if (or (< (Math|Vector|VectorLengthXY (- (Transformation|GetActorLocation :self ch) ${D("RepoGoal")})) 60.0)
+                (or (> (- now ${D("RepoStart")}) 2.0) (or ${D("Fleeing")} (not (Class|BPCharacterBase|GetIsAlive :self ch)))))
+          (Variables|Default|SetRepositioning false)
+          (Variables|Default|SetRepoEnd now)
+          (AI|ClearFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)))
+          (if (and (Class|BPCharacterBase|GetIsAlive :self ch) (not ${D("Fleeing")}))
+            (AI|EnableAI :self ch)))
+        (else
+          (if (and (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch))
+                   (and (Class|BPCharacterBase|GetIsEnabledAI :self ch) (not ${D("Fleeing")})))
+            (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
+              (:"Is Valid"
+                (bind tgt (Class|BPCharacterBase|GetTargetActor :self ch))
+                ; Plätze: alle lebenden Wölfe mit demselben Ziel (KI an), Reihenfolge der Welt
+                (Variables|Default|SetSlotIndex -1)
+                (Variables|Default|SetSlotCount 0)
+                (for b (Actor|GetAllActorsOfClass :ActorClass "${WOLF_C}")
+                  (if (and (Class|BPCharacterBase|GetIsAlive :self b)
+                           (and (== (Class|BPCharacterBase|GetTargetActor :self b) tgt) (or (Class|BPCharacterBase|GetIsEnabledAI :self b) (== b ch))))
+                    (if (== b ch)
+                      (Variables|Default|SetSlotIndex ${D("SlotCount")}))
+                    (Variables|Default|SetSlotCount (+ ${D("SlotCount")} 1))))
+                (bind dist (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self tgt)))
+                ; nur nah am Ziel (≤ 4 m), nicht im Biss (0,8 s nach Biss-Beginn), höchstens alle 2 s neu
+                (if (and (and (<= dist 400.0) (and (>= ${D("SlotCount")} 2) (>= ${D("SlotIndex")} 0)))
+                         (and (> (- now (Class|BPAshEnemyWolf|GetAshBiteStart :self ch)) 0.8) (> (- now ${D("RepoEnd")}) 2.0)))
+                  (bind yaw (+ (/ (* 360.0 ${D("SlotIndex")}) ${D("SlotCount")}) (* now ${W("RingSpin")})))
+                  (bind (slot onnav) (AI|Navigation|ProjectPointtoNavigation
+                    :Point (+ (Transformation|GetActorLocation :self tgt) (Math|Vector|RotateVectorAroundAxis :InVect (Math|Vector|MakeVector :X ${W("RingRadius")} :Y 0.0 :Z 0.0) :AngleDeg yaw :Axis (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 1.0)))
+                    :QueryExtent (Math|Vector|MakeVector :X 100.0 :Y 100.0 :Z 200.0)))
+                  (if (and onnav (> (Math|Vector|VectorLengthXY (- (Transformation|GetActorLocation :self ch) slot)) 90.0))
+                    (bind bb (AI|GetBlackboard :Target ch))
+                    (if (Utilities|IsValidClass (Utilities|GetClass bb))
+                      (Variables|Default|SetRepoGoal slot)
+                      (Variables|Default|SetRepoStart now)
+                      (Variables|Default|SetRepositioning true)
+                      ; Baum pausieren (Merkzettel IsEnabledAI), Blick aufs Ziel -> seitlich laufen, nicht wegdrehen
+                      (AI|Components|Blackboard|SetValueasBool :self bb :KeyName (Utilities|Name|MakeLiteralName "IsEnabledAI") :BoolValue false)
+                      (AI|SetFocus :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)) :NewFocus tgt)
+                      (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal slot))))))))))
+    (:CastFailed)))`);
+  // Muster AC_AshBandit.FleeTick (7b, geprüft, Handtest 06.10.): KI und Wahrnehmung aus, Ziel löschen, in 8-m-Etappen weg,
+  // Blick in Laufrichtung; kein Zurück in den Kampf. ponytail: doppelt zu AC_AshBandit.FleeTick – zusammenlegen wie oben.
+  await writeFn(AW, "FleeTick", [], `(fn FleeTick ()
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (if (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch))
+        (if (and (not ${D("Fleeing")})
+                 (< (Class|BPCharacterBase|GetHealth :self ch) (* (Class|BPCharacterBase|GetMaxHealth :self ch) ${W("FleeBelowHealth")})))
+          (Variables|Default|SetFleeing true)
+          (AI|DisableAI :self ch)
+          (Animation|StopAnimMontage :self ch)
+          (Class|BPCharacterBase|SetShouldRun :self ch :ShouldRun true)
+          (Class|BPCharacterBase|SetIsEnabledPerception :self ch :IsEnabledPerception false)
+          (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
+            (:"Is Valid"
+              (Variables|Default|SetFleeFrom (Class|BPCharacterBase|GetTargetActor :self ch))
+              (AI|ClearTargetActor :self ch)
+              (AI|ClearThreatActor :self ch))
+            (:"Is Not Valid"
+              (Variables|Default|SetFleeFrom (Game|GetPlayerPawn :PlayerIndex 0))
+              (AI|ClearThreatActor :self ch)))
+          (else
+            (if ${D("Fleeing")}
+              (if (Class|BPCharacterBase|GetIsEnabledAI :self ch)
+                (AI|DisableAI :self ch))
+              (AI|ClearTargetActor :self ch)
+              (Utilities|IsValid ${D("FleeFrom")}
+                (:"Is Valid"
+                  (bind away (- (Transformation|GetActorLocation :self ch) (Transformation|GetActorLocation :self ${D("FleeFrom")})))
+                  (bind (navpoint onnav) (AI|Navigation|ProjectPointtoNavigation
+                    :Point (+ (Transformation|GetActorLocation :self ch) (* (Math|Vector|Normalize away) 800.0))
+                    :QueryExtent (Math|Vector|MakeVector :X 600.0 :Y 600.0 :Z 300.0)))
+                  (if (and onnav (< (Math|Vector|VectorLength away) ${W("FleeDistance")}))
+                    (AI|Navigation|SimpleMovetoLocation :Controller (Pawn|GetController :self ch) :Goal navpoint)
+                    (AI|SetFocalPoint :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)) :FP navpoint)))))))))
+    (:CastFailed)))`);
+}
+
+const SECTIONS = { figur, kampf, rudel };
 const which = process.argv[2] ?? "alle";
 for (const [name, fn] of Object.entries(SECTIONS)) if (which === "alle" || which === name) await fn();
 await beginPlay();
