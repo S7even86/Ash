@@ -574,7 +574,7 @@ SPREAD = ("Kampf_Bandit_A", "Kampf_Bandit_B", "Kampf_Bandit_C")   # drei einfach
 def sp_start():
     calm_all()
     hst = host()
-    center = unreal.Vector(1500.0, 0.0, 100.0)
+    center = unreal.Vector(1200.0, -1100.0, 100.0)   # 10.10.: Kampf-Raum, frei + Laufwege (alter Punkt: Testwand 015 im Weg)
     hst.set_actor_location(center, False, False)
     for i, lbl in enumerate(SPREAD):
         b = placed(lbl)
@@ -894,7 +894,8 @@ def ms_check():
 def pf_start():
     calm_all()
     b = placed("Kampf_Bandit_Bogen")
-    spot = unreal.Vector(1500.0, -400.0, 100.0)
+    # 10.10.: Stelle im Kampf-Raum des Testgeländes mit freier Sicht und Laufwegen (alter Punkt lag hinter Testwand 053)
+    spot = unreal.Vector(1400.0, -1700.0, 100.0)
     b.set_actor_location(spot, False, False)
     b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=90.0), False)
     host().set_actor_location(spot + unreal.Vector(0.0, 1200.0, 0.0), False, False)
