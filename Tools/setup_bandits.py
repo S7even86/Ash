@@ -53,7 +53,9 @@ cdo.set_editor_property("AlarmRadius", 3000.0)   # Task 6: Lager-Alarm 30 m (ESR
 cdo.set_editor_property("AshCanCharge", False)
 cdo.set_editor_property("AshSpread", True)        # Task 4c: Nahkämpfer verteilen sich ums Ziel (Bogenschütze: aus)
 cdo.set_editor_property("MeleeDistance", 260.0)   # Task 4c: ESRPG-Baum wartet innerhalb 2,6 m, Ring-Plätze (1,3 m) übernehmen dort allein (160 pendelte)
-for k in ("RandomizeEquipment", "DropEquipmentItemsOnDeath", "RandomizeMeshes", "UseEquipmentAttributes"):
+# DropWeaponItemOnDeath (Handtest S7even 10.10.): sonst fällt die Waffe aus der Hand UND kommt aus der Beuteliste -> doppelt;
+# Waffen kommen nur (beschädigt) aus der Beuteliste je Rolle (Paket 7c)
+for k in ("RandomizeEquipment", "DropEquipmentItemsOnDeath", "DropWeaponItemOnDeath", "RandomizeMeshes", "UseEquipmentAttributes"):
     cdo.set_editor_property(k, False)
 # Handtest 04.10. („Ausweichen kaum möglich, Animation kommt zu schnell“): ESRPG-Schwertschlag trifft 0,28 s nach Beginn
 # (A_Jess_Combat_OH_A1, Notify TraceDamage) -> eigene Zeile mit Tempo 0,55 (Treffer nach ca. 0,5 s, längeres Ausholen) und

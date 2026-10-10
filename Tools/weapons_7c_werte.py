@@ -18,7 +18,7 @@ ARROW = dict(mesh="/Game/Ash/Items/Arrow/SM_AshArrow",
 # beim Spannen sichtbar -> bekommt das neue Modell (Regel: keine sichtbaren ESRPG-Modelle)
 NOCK = dict(bp="/Game/Ash/Items/BP_AshBow", component="Arrow")
 # Beutebehälter BP_LootContainer zeigt im Bauteil „Mesh“ ESRPG SM_InventorySack_001 -> Sack wie das Grab in 7e
-SACK_MESH = "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_BurlapBag_Dirty"
+SACK_MESH = "/Game/Ash/Items/SM_AshLootSack"   # verkleinert (Tools/make_sack_mesh.py, Handtest 10.10.)
 LOOT_COMPONENT = "Mesh"
 # südlich vom Übungsplatz (Kampf-Raum hat wache Banditen; der Übungs-Bandit bei (6600, 1100) greift innerhalb ~10 m an und bricht
 # das Spannen ab – 10.10.: Prüfplatz ~20 m von ihm weg): Spieler, Prüfwand 8 m in −Y; Prüfbaum am Übungsplatz

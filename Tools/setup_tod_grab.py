@@ -19,7 +19,7 @@ GAMEMODE = "/Game/Ash/Core/BP_AshGameMode"
 # Vorabtest (a): Elternklasse des PlayerState; (d): Item-Struktur der Grab-Liste
 PSTATE_PARENT = "/Script/Engine.PlayerState"   # Vorabtest (a): ESRPG hat keinen eigenen PlayerState
 ITEM_STRUCT = "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_ItemData.STR_ItemData"   # LocalItems = Array of STR Item Data (10.10. gelesen)
-GRAVE_MESH = "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_BurlapBag_Dirty"   # Annahme 1
+GRAVE_MESH = "/Game/Ash/Items/SM_AshLootSack"   # Annahme 1: Jutesack, verkleinert (Tools/make_sack_mesh.py, Handtest 10.10.)
 
 
 # Pin-Typen wie Tools/setup_windows.py (Z. 41–59, dort erprobt)

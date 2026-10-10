@@ -608,7 +608,12 @@ def kill(victim, causer):
     bpl("ApplyAdvancedPointDamage", victim, data, causer.get_actor_location(), unreal.HitResult(), causer.get_controller(), causer)
 
 
+ITEM_CLS = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item").generated_class()
+
+
 def bt_kill():
+    # vorhandene Gegenstände merken (Waffenregal vor dem Kampfraum): nur beim Tod neu entstandene zählen als „lose fallen gelassen“
+    st["m"]["items_before"] = {i.get_name() for i in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], ITEM_CLS)}
     st["m"]["where"] = {}
     for label in LOOT:
         b = labeled(worlds()[0], label)
@@ -667,7 +672,8 @@ def bt_check():
         near = sorted([c for c in boxes if (c.get_actor_location() - st["m"]["where"][label]).length() < 300],
                       key=lambda c: (c.get_actor_location() - st["m"]["where"][label]).length())
         if not near:
-            err(f"{label}: kein Beutebehälter am Todesort ({row})"); continue
+            far = sorted(round((c.get_actor_location() - st["m"]["where"][label]).length()) for c in boxes)
+            err(f"{label}: kein Beutebehälter am Todesort ({row}); Säcke in {far} cm, Todesort z {st['m']['where'][label].z:.0f}"); continue
         items = container_items(near[0])
         print(f"{TAG} Beute {label}: {items}")
         rows = {r for r, _ in items}
@@ -679,6 +685,20 @@ def bt_check():
             st["m"]["dur_checked"] += r in dur
             if r in dur and not (dur[r][0] - 0.5 <= (d or 0) <= dur[r][1] + 0.5):
                 err(f"{label}: {r} mit Haltbarkeit {d}, erwartet {dur[r][0]}–{dur[r][1]} (beschädigt)")
+        # Handtest S7even 10.10.: Sack viel zu groß; Schwert lag zusätzlich lose daneben (aus der Hand gefallen)
+        sack = [m for m in near[0].get_components_by_class(unreal.StaticMeshComponent) if m.static_mesh and m.is_visible()]
+        if sack:
+            # Größe des Modells selbst × Skalierung (das Weltkästchen eines umgekippten Sacks ist größer als der Sack)
+            mb, sc = sack[0].static_mesh.get_bounds().box_extent, sack[0].get_world_scale()
+            se = unreal.Vector(mb.x * sc.x, mb.y * sc.y, mb.z * sc.z)
+            print(f"{TAG}   Sack-Modell {se.x * 2:.0f} × {se.y * 2:.0f} × {se.z * 2:.0f} cm")
+            if max(se.x, se.y, se.z) * 2 > 60.0:
+                err(f"{label}: Beutesack {se.x * 2:.0f} × {se.y * 2:.0f} × {se.z * 2:.0f} cm (zu groß, erwartet ≤ 60 cm)")
+        loose = [str(i.get_editor_property("ItemHandle").row_name) for i in unreal.GameplayStatics.get_all_actors_of_class(w, ITEM_CLS)
+                 if i.get_name() not in st["m"]["items_before"] and (i.get_actor_location() - st["m"]["where"][label]).length() < 400
+                 and str(i.get_editor_property("ItemHandle").row_name).startswith("Weapon_")]
+        if loose:
+            err(f"{label}: Waffe liegt zusätzlich lose am Boden {loose}")
         ms = [m.static_mesh.get_path_name() for m in near[0].get_components_by_class(unreal.StaticMeshComponent) if m.static_mesh and m.is_visible()]
         if any("/EasySurvivalRPG/" in m for m in ms):
             err(f"{label}: Beutebehälter zeigt ESRPG-Modell {ms}")
