@@ -322,8 +322,10 @@ def z_pig():
         err("Wölfe greifen sich gegenseitig an")
     if P.get_editor_property("IsAlive"):
         kill(P)
-    a, f = st["A"], st["A"].get_actor_forward_vector()      # Spieler 5 m VOR Wolf A (Sichtkegel), nicht seitlich
-    put(host(), off(a.get_actor_location(), f.x * 500, f.y * 500))
+    # Wolf A zurück auf den Prüfplatz, Blick +X, Spieler 5 m davor (Sichtkegel) – A kann nach dem Schwein am Feldrand stehen
+    put(st["A"], spot())
+    st["A"].set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0), True)
+    put(host(), off(spot(), 500, 0))
 
 
 def z_player():
@@ -482,6 +484,69 @@ def f_check():
 
 
 PARTS["flucht"] = [(6.0, f_start), (10.0, f_wound), (16.0, f_check), (16.5, None)]
+
+
+# Teil kadaver (Task 6): Wolf stirbt mitten im Biss -> kein Schaden danach; Todes-Pose (AshDeathStart, ABP Dead); danach genau
+# ein Kadaver mit Wolf-Modell, ohne sichtbaren Sack, Beute-Zeile Ash_Wolf_Carcass; der Wolf ist weg
+def kd_start():
+    hour(12)
+    quiet()
+    p = host()
+    put(p, spot())
+    heal(p)
+    st["w"] = spawn(0, off(spot(), -400, 0))      # Wolf schaut nach +X (Drehung 0) -> Spieler 4 m vor ihm im Sichtkegel
+    st["b0"], st["killed"] = 0.0, None
+
+    def watch():
+        w = st["w"]
+        if st["killed"] is None and w.get_editor_property("AshBiteStart") > st["b0"]:
+            st["killed"] = (st["t"], w.get_actor_location(), hp(host()))
+            kill(w)                                   # im Ausholen (vor BiteHitDelay 0,35 s)
+        elif st["killed"] and "dead_pose" not in st and st["t"] > st["killed"][0] + 0.3:
+            st["dead_pose"] = (w.get_editor_property("AshDeathStart") > 0.0,
+                               bool(w.get_editor_property("mesh").get_anim_instance().get_editor_property("Dead")))
+    st["watch"].append(watch)
+
+
+def kd_check1():
+    if not st["killed"]:
+        err("Wolf hat in 8 s nicht gebissen – Prüfung ungültig")
+        return
+    if hp(host()) < st["killed"][2] - 0.5:
+        err(f"Biss-Schaden nach dem Tod ({st['killed'][2]:.0f} -> {hp(host()):.0f})")
+    if st.get("dead_pose") != (True, True):
+        err(f"keine Todes-Pose (AshDeathStart gesetzt, ABP Dead) = {st.get('dead_pose')}")
+
+
+def kd_check2():
+    st["watch"].clear()
+    carc = cls("/Game/Ash/Items/BP_AshCarcass_Wolf")
+    if any(True for _ in actors(C["WOLF"])):
+        err("toter Wolf ist noch da")
+    loc = st["killed"][1]
+    cs = [c for c in actors(carc) if (c.get_actor_location() - loc).length() < 300]
+    if len(cs) != 1:
+        err(f"{len(cs)} Kadaver statt 1 am Todesort")
+        return
+    c = cs[0]
+    body = [m for m in c.get_components_by_class(unreal.SkeletalMeshComponent) if m.get_name().startswith("AshWolfBody")]
+    if not body or not body[0].skeletal_mesh_asset or body[0].skeletal_mesh_asset.get_name() != "SK_Wolf" or not body[0].is_visible():
+        err("Kadaver zeigt keinen Wolf")
+    else:   # statt Kontrollbild: tiefster Knochen der Todes-Pose am Boden, höchster nicht über Wolfshöhe (liegt, steht nicht)
+        m, l = body[0], c.get_actor_location()
+        zs = [m.get_socket_location(m.get_bone_name(i)).z for i in range(m.get_num_bones())]
+        g = ground(l.x, l.y, [c])
+        print(f"{TAG} kadaver: Knochen {min(zs) - g:.0f}–{max(zs) - g:.0f} cm über dem Boden")
+        if abs(min(zs) - g) > 15.0 or max(zs) - g > 70.0:
+            err(f"Kadaver liegt nicht am Boden (Knochen {min(zs) - g:.0f}–{max(zs) - g:.0f} cm)")
+    sack = [m.get_name() for m in c.get_components_by_class(unreal.StaticMeshComponent) if m.static_mesh and m.is_visible() and not m.get_editor_property("hidden_in_game")]
+    if sack:
+        err(f"ESRPG-Modell am Kadaver sichtbar: {sack}")
+    if str(c.get_editor_property("InitialLootHandle").row_name) != "Ash_Wolf_Carcass":
+        err(f"Beute-Zeile {c.get_editor_property('InitialLootHandle').row_name}")
+
+
+PARTS["kadaver"] = [(6.0, kd_start), (14.0, kd_check1), (17.0, kd_check2), (17.5, None)]
 
 
 if PART == "daten":

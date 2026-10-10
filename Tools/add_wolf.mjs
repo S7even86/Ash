@@ -430,7 +430,43 @@ async function rudel() {
     (:CastFailed)))`);
 }
 
-const SECTIONS = { figur, kampf, rudel };
+async function kadaver() {
+  await ensureVars(AW, [["CarcassDelay", "float", wolfCat]]);
+  await call("compile_blueprint", { blueprint: { refPath: AW }, warnings_as_errors: false });
+  await writeFn(WOLF, "MarkDeath", [], `(fn MarkDeath ()
+  ; Server: Tod jetzt – repliziert, ABP_AshWolf blendet auf jedem Rechner in die Todes-Pose
+  (Variables|Ash|Wolf|SetAshDeathStart (Utilities|Time|GetGameTimeinSeconds)))`);
+  await compile(WOLF);
+  await writeFn(AW, "DeathTick", [], `(fn DeathTick ()
+  ; Server, alle 0,2 s: ESRPG hat den Wolf getötet (IsAlive aus) und der Tod ist noch nicht vermerkt -> Zeitwert setzen, nach
+  ; CarcassDelay (Länge der Todes-Animation) Kadaver. Abfragen statt Ereignisverteiler: ein einziger, sicherer Weg.
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)
+    (:then
+      (bind w (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)))
+      (if (and (Networking|HasAuthority :self w)
+               (and (not (Class|BPCharacterBase|GetIsAlive :self w)) (<= (Class|BPAshEnemyWolf|GetAshDeathStart :self w) 0.0)))
+        (Class|BPAshEnemyWolf|MarkDeath :self w)
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "SpawnCarcass" :Time ${W("CarcassDelay")} :bLooping false)))
+    (:CastFailed)))`);
+  await writeFn(AW, "SpawnCarcass", [], `(fn SpawnCarcass ()
+  ; Server: Kadaver genau an Ort und Drehung des Wolf-Modells (Pose = letztes Bild der Todes-Animation), dann Wolf und
+  ; KI-Controller entfernen. Läuft je Wolf genau einmal (DeathTick setzt AshDeathStart vorher).
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)
+    (:then
+      (bind w (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)))
+      (if (Networking|HasAuthority :self w)
+        (bind m (Class|Character|GetMesh :self w))
+        (bind c (Game|SpawnActorfromClass :Class "/Game/Ash/Items/BP_AshCarcass_Wolf.BP_AshCarcass_Wolf_C"
+          :SpawnTransform (Math|Transform|MakeTransform :Location (Transformation|GetWorldLocation :self m) :Rotation (Transformation|GetWorldRotation :self m))
+          :CollisionHandlingOverride "AlwaysSpawn"))
+        (bind ctl (Pawn|GetController :self w))
+        (Utilities|IsValid ctl
+          (:"Is Valid" (Actor|DestroyActor :self ctl) (Actor|DestroyActor :self w))
+          (:"Is Not Valid" (Actor|DestroyActor :self w)))))
+    (:CastFailed)))`);
+}
+
+const SECTIONS = { figur, kampf, rudel, kadaver };
 const which = process.argv[2] ?? "alle";
 for (const [name, fn] of Object.entries(SECTIONS)) if (which === "alle" || which === name) await fn();
 await beginPlay();
