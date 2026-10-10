@@ -19,7 +19,7 @@ const DRY = process.argv.includes("--dry");
 const UI = "/Game/EasySurvivalRPG/Blueprints/UserInterface";
 const TEMPLATES = ["Elements/UI_ItemToolTip", "Elements/UI_DescriptionToolTip", "Elements/UI_ToolTip", "Elements/UI_SkillToolTip",
   "Elements/UI_AbilityItemToolTip", "Elements/UI_StatusEffectToolTip", "Elements/UI_Button", "Elements/UI_GameSave",
-  "Menus/UI_MessageBox", "Menus/UI_LoadGameMenu", "Menus/UI_SaveGameMenu", "HUD/UI_LoadingScreen"];
+  "Menus/UI_MessageBox", "Menus/UI_LoadGameMenu", "Menus/UI_SaveGameMenu", "Menus/UI_PauseMenu", "HUD/UI_LoadingScreen"];
 const FRAMES = ["T_UI_Button_001", "T_UI_Button_002", "T_UI_Button_LongFrame_001"];   // DT_AshUiStyle.EsrpgFrameTextures
 const FONT = { Titel: ["F_AshOswald", "Regular"], Fliess: ["F_AshSourceSans", "Regular"], FliessFett: ["F_AshSourceSans", "Bold"] };
 const MIN_PX = 15;
@@ -36,6 +36,11 @@ const brush = n => {   // wie BFL_AshUI.GetBrush: halbe Texturgröße, 9-Slice-R
 };
 const EXTRA = {
   "Menus/UI_MessageBox": { MessageBorder: { background: brush("WindowOpaque"), brushColor: { r: 1, g: 1, b: 1, a: 1 } } },
+  // Speichern/Laden im Pausemenü (S7even 10.10.: „MENU“, „SAVE GAME“, „BACK“ noch alt); der ESRPG-Titel des Pausemenüs ist unnötig,
+  // das Ash-Band daneben trägt den Titel
+  "Menus/UI_SaveGameMenu": { BtnSave: { text: "Speichern" }, BtnBack: { text: "Zurück" } },
+  "Menus/UI_LoadGameMenu": { BtnLoad: { text: "Laden" }, BtnBack: { text: "Zurück" } },
+  "Menus/UI_PauseMenu": { TextBlock_0: { visibility: "Collapsed" }, MenuBorder: { background: brush("WindowOpaque"), brushColor: { r: 1, g: 1, b: 1, a: 1 } } },
   "HUD/UI_LoadingScreen": { TextBlock_2: { text: "Tipp:" }, TextBlock_0: { text: "Lädt …" },
     // untere Leiste: Pinsel zeichnet nichts (ESRPGs Einblend-Animation setzt die Farbe zurück auf deckend), Bild läuft bis unten;
     // nur hinter der Textzeile ein leichter Schatten
@@ -101,6 +106,11 @@ for (const t of TEMPLATES) {
       const res = (await getp(ref, [key]))[key]?.resourceObject?.refPath ?? "";
       if (FRAMES.some(fr => res.includes(fr)))
         await setp(ref, { [key]: brush("Window"), [cls === "Border" ? "brushColor" : "colorAndOpacity"]: { r: 1, g: 1, b: 1, a: 1 } }, "ESRPG-Rahmen -> Window");
+    } else if (cls === "EditableTextBox") {
+      const st = (await getp(ref, ["widgetStyle"])).widgetStyle;
+      const f = st.textStyle?.font;
+      if (/F_ESRPG/.test(f?.fontObject?.refPath ?? ""))
+        await setp(ref, { widgetStyle: { ...st, textStyle: { ...st.textStyle, font: { ...f, fontObject: { refPath: "/Game/Ash/UI/Style/F_AshSourceSans.F_AshSourceSans" }, typefaceFontName: "Regular", size: Math.max(f.size || 0, MIN_PX) } } } }, "Eingabefeld -> Source Sans");
     } else if (cls === "Button") {
       const st = (await getp(ref, ["widgetStyle"])).widgetStyle;
       await setp(ref, { widgetStyle: { ...st, normal: brush("Btn"), hovered: brush("BtnHover"), pressed: brush("BtnPressed") } }, "Knopf -> Btn/BtnHover/BtnPressed");
