@@ -1,0 +1,194 @@
+// Paket 7e Tod, Grab, Wiederbeleben (Plan docs/superpowers/plans/2026-10-10-paket-7e-tod-grab.md): Blueprint-Logik per DSL.
+// Schritte (Argumente): grab aufwachen boden eigenbeschuss anzeige (ohne Argument: alle, in dieser Reihenfolge).
+// Editor offen, kein Play. Vorher Tools/setup_tod_grab.py (Assets, Variablen, Funktionsköpfe). Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_tod_grab.mjs grab
+// Überschreibungen von ESRPG-Funktionen sind vollständige Kopien (DSL kann keinen Eltern-Aufruf): bei ESRPG-Update abgleichen.
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+const TAG = { refPath: "/Script/GameplayTags.GameplayTag" };
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const short = bp => bp.split(".").pop();
+
+// Funktion (neu) schreiben. params: [Name, Typ] = Eingang, [Name, Typ, "out"] = Rückgabe.
+// Vorhandene Funktion: Knoten bis auf Eingang/Rückgabe-Definition löschen – Entfernen und neu Anlegen in einer Sitzung
+// vergibt sonst den Namen <Name>_0.
+async function writeFn(bp, name, params, code) {
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else await ensureFn(bp, name, params);
+  await call("write_graph_dsl", { graph, code });
+  console.log(`ASH-TODGRAB Funktion ${short(bp)}.${name} geschrieben`);
+}
+const compile = async bp => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: true }); console.log(`ASH-TODGRAB ${short(bp)} kompiliert`); };
+
+// Variablen anlegen, falls sie fehlen. Eintrag: [Name, Typ, {container, rep, category}]; Typ = Grundtyp als Text
+// ('float', 'int', 'bool' …), {refPath: Struct} oder {class: Klassenpfad} für Objekt-Verweise.
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
+    if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
+  }
+  return have;
+}
+
+// Rückgabe/Eingang mit Struct- oder Objekt-Typ an einer schon angelegten Funktion ergänzen (writeFn kann nur Grundtypen)
+async function ensureFn(bp, name, params) {
+  if ((await graphNames(bp)).includes(name)) return;
+  const graph = await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+  for (const [pn, pt, dir] of params) {
+    const input_param = dir !== "out";
+    if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param });
+    else if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param });
+    else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param });
+  }
+}
+
+const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+const link = async (a, ao, an, b, bi, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ao.output_pins, an)), input_pin: pin(b, "in", idx(bi.input_pins, bn)) });
+// Ereignis -> Funktion verdrahten (Muster wireInteract, Tools/add_paket6.mjs); Ereignis-Graphen nie per DSL neu schreiben
+async function wireEvent(bp, eventName, fnName) {
+  const graph = { refPath: `${bp}:EventGraph` };
+  if ((await call("find_nodes", { graph, title: fnName })).length) return;
+  const ev = await call("add_event", { blueprint: { refPath: bp }, event_name: eventName, position: { x: 0, y: 900 } });
+  const fn = await call("create_node", { graph, type_id: `CallFunction|${fnName}`, pos: { x: 450, y: 900 } });
+  const ei = await info(ev), fi = await info(fn);
+  await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+  console.log(`ASH-TODGRAB ${short(bp)}: ${eventName} -> ${fnName} verdrahtet`);
+}
+const STEPS = process.argv.slice(2).length ? process.argv.slice(2) : ["grab", "aufwachen", "boden", "eigenbeschuss", "anzeige"];
+const CH = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+const PS = "/Game/Ash/Core/BP_AshPlayerState.BP_AshPlayerState";
+const PS_C = `${PS}_C`;
+const GRAVE = "/Game/Ash/Items/BP_AshGrave.BP_AshGrave";
+const GRAVE_C = `${GRAVE}_C`;
+const CAST_PS = (x, body, fail = "") => `(bind ps (Utilities|Casting|CastToBP_AshPlayerState :Object ${x})
+    (:then
+      ${body})
+    (:CastFailed ${fail}))`;
+
+if (STEPS.includes("grab")) {
+  await ensureVars(PS, [["AshGraveLocation", "vector", { rep: "Replicated" }], ["bAshHasGrave", "bool", { rep: "Replicated" }]]);
+  await ensureVars(CH, [["AfterRespawnDelay", "float", { category: "Ash|Tuning" }]]);
+  // die Variablen legt setup_tod_grab.py an – Replikation und Kategorie hier ausdrücklich (ensureVars setzt sie nur beim Anlegen)
+  for (const n of ["AshGraveLocation", "bAshHasGrave"])
+    await call("set_variable_replication", { blueprint: { refPath: PS }, variable_name: n, replication: "Replicated" });
+  await call("set_variable_category", { blueprint: { refPath: CH }, variable_name: "AfterRespawnDelay", category: "Ash|Tuning" });
+
+  await writeFn(PS, "RefreshNewestGrave", [], `(fn RefreshNewestGrave ()
+  ; Server: Marke = neuestes noch vorhandenes Grab (letzter gültiger Eintrag); keins -> keine Marke
+  (Variables|Default|SetAshHasGrave false)
+  (for g (Variables|Default|GetAshGraves)
+    (if (Utilities|IsValidClass (Utilities|GetClass g))
+      (Variables|Default|SetAshGraveLocation (Transformation|GetActorLocation :self g))
+      (Variables|Default|SetAshHasGrave true))))`);
+  await writeFn(PS, "AddGrave", [], `(fn AddGrave (Grave)
+  (Utilities|Array|Add (Variables|Default|GetAshGraves) Grave)
+  (CallFunction|RefreshNewestGrave))`);
+  await writeFn(PS, "RemoveGrave", [], `(fn RemoveGrave (Grave)
+  (Utilities|Array|RemoveItem (Variables|Default|GetAshGraves) Grave)
+  (CallFunction|RefreshNewestGrave))`);
+  await writeFn(PS, "NoteDeath", [], `(fn NoteDeath (Items)
+  ; Server, beim Tod (MakeDeathLoot): Ausrüstung merken. Schritt aufwachen schreibt diese Funktion mit Schlafplatz-Prüfung neu.
+  (Variables|Default|SetAshKeptEquipment Items))`);
+  await ensureVars(PS, [["AshTmpItems", { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_ItemData.STR_ItemData" }, { container: "ARRAY" }]]);
+  await writeFn(PS, "TakeKeptEquipment", [], `(fn TakeKeptEquipment ()
+  ; einmal abholen: danach leer (zweiter Wiedereinstieg ohne Tod gibt nichts doppelt). Setzen kopiert das Array.
+  (Variables|Default|SetAshTmpItems (Variables|Default|GetAshKeptEquipment))
+  (Utilities|Array|Clear (Variables|Default|GetAshKeptEquipment))
+  (return (Variables|Default|GetAshTmpItems)))`);
+  await compile(PS);
+
+  await writeFn(GRAVE, "AshCheckEmpty", [], `(fn AshCheckEmpty ()
+  ; Server: Grab leer -> verschwinden; das Austragen beim Besitzer macht AshUnregister (Ereignis Destroyed, auch nach 3 Spieltagen)
+  (bind left (Container|Items|GetValidItems (Variables|Default|GetContainerComponent)))
+  (if (not (Utilities|Array|IsValidIndex left 0))
+    (Actor|DestroyActor :self self)))`);
+  await writeFn(GRAVE, "AshUnregister", [], `(fn AshUnregister ()
+  ; Server, Ereignis Destroyed (geleert oder DestroyTime = GraveDays abgelaufen): beim Besitzer austragen, Marke springt aufs ältere Grab
+  (if (Networking|HasAuthority)
+    ${CAST_PS("(Variables|Default|GetOwnerState)", "(Class|BPAshPlayerState|RemoveGrave :self ps :Grave self)")}))`);
+  await wireEvent(GRAVE, "ReceiveDestroyed", "AshUnregister");
+  await writeFn(GRAVE, "AshInit", [], `(fn AshInit (Owner)
+  ; Server, direkt nach dem Anlegen (MakeDeathLoot): Besitzer merken und eintragen. Leer geräumt zerstört ESRPG den Sack beim
+  ; Schließen selbst (BP_LootContainer OnClosed) -> Destroyed -> AshUnregister; AshCheckEmpty nur für Prüfungen/Sonderwege.
+  (Variables|Default|SetOwnerState Owner)
+  ${CAST_PS("Owner", "(Class|BPAshPlayerState|AddGrave :self ps :Grave self)")})`);
+  await compile(GRAVE);
+
+  // MakeDeathLoot ist ereignisförmig (keine Rückgabe) -> Ereignis MakeDeathLoot in der Figur ruft AshMakeDeathLoot (ersetzt ESRPG)
+  await ensureVars(CH, [["AshDeathItems", { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_ItemData.STR_ItemData" }, { container: "ARRAY" }]]);
+  await writeFn(CH, "AshMakeDeathLoot", [], `(fn AshMakeDeathLoot ()
+  ; Kopie ESRPG BP_Character_Player.MakeDeathLoot (Stand V5, 10.10.2026), bei ESRPG-Update abgleichen. Ash 7e: nur Inventar +
+  ; Schnellleiste ins Grab (BP_AshGrave statt BP_LootContainer), Ausrüstung bleibt: sie wandert an den PlayerState und kommt beim
+  ; Wiedereinstieg zurück (AshAfterRespawn). Leeres Inventar + leere Schnellleiste -> kein Grab.
+  ; Ash 7e: kein DropUsableItem – das Ding in der Hand liegt in der Schnellleiste und kommt so mit ins Grab
+  (CallFunction|AshNoteDeath)
+  (Variables|Default|SetAshDeathItems (Container|Items|GetValidItems (Variables|Default|GetInventoryContainer)))
+  (Utilities|Array|AppendArray (Variables|Default|GetAshDeathItems) (Container|Items|GetValidItems (Variables|Default|GetHotbarContainer)))
+  (if (Utilities|Array|IsValidIndex (Variables|Default|GetAshDeathItems) 0)
+    ; Grab auf den Boden unter der Figur (ohne Physik, setup_tod_grab.py), Blickrichtung wie die Figur
+    (bind loc (Transformation|GetActorLocation))
+    (bind (hit blocked) (Collision|LineTraceByChannel :Start loc :End (- loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 400.0))))
+    (bind (blk ovl tim dis hloc imp nrm impn physmat hitactor hitcomp hitbone bone hititem elem face tstart tend) (Collision|BreakHitResult hit))
+    (bind grave (Game|SpawnActorfromClass :Class "${GRAVE_C}"
+      :SpawnTransform (Math|Transform|MakeTransform :Location (select blocked hloc loc) :Rotation (Transformation|GetActorRotation))
+      :CollisionHandlingOverride "AlwaysSpawn"))
+    (LootContainer|AddRealItemsToContainer grave (Variables|Default|GetAshDeathItems))
+    (Bindings|UnbindallEventsfromOnEquipmentChanged (Variables|Default|GetEquipmentContainer))
+    (Container|Items|ClearItems (Variables|Default|GetInventoryContainer))
+    (Class|BPAshGrave|AshInit :self grave :Owner (Variables|Pawn|GetPlayerState))))`);
+  await wireEvent(CH, "MakeDeathLoot", "AshMakeDeathLoot");
+
+  await writeFn(CH, "AshNoteDeath", [], `(fn AshNoteDeath ()
+  ; Server, beim Tod: Ausrüstung (und ab Task 3 den Schlafplatz) am PlayerState festhalten – er überlebt den Tod
+  ${CAST_PS("(Variables|Pawn|GetPlayerState)", "(Class|BPAshPlayerState|NoteDeath :self ps :Items (Container|Items|GetValidItems (Variables|Default|GetEquipmentContainer)))")})`);
+
+  await writeFn(CH, "AddRespawnItems_BPI", [], `(fn AddRespawnItems_BPI ()
+  ; Kopie ESRPG BP_Character_Player.AddRespawnItems_BPI (Stand V5, 10.10.2026), bei ESRPG-Update abgleichen. Ash 7e: danach
+  ; AshAfterRespawn (Ausrüstung aus dem Tod zurück, Aufwachpunkt) nach AfterRespawnDelay.
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshAfterRespawn" :Time (Math|Float|Max(Float) (Variables|Ash|Tuning|GetAfterRespawnDelay) 0.01) :bLooping false)
+  (if (Variables|Settings|Customization|GetClearItemsonRespawn)
+    (Container|Items|ClearItems (Variables|Default|GetInventoryContainer))
+    (bind (_useinstance _inventoryitems _equipmentitems _hotbaritems) (Interfaces|BPIGameInstance|Game|GetCharacterRespawnItemsBPI(Message) (Game|GetGameInstance)))
+    (bind (kitInv kitEquip kitHot) (ItemsLibrary|Utility|MakeItems|MakeStartingEquipment (Variables|Settings|Customization|GetRespawnEquipmentHandle)))
+    (Container|Items|TryAddItems (Variables|Default|GetInventoryContainer) (select _useinstance _inventoryitems kitInv))
+    (Container|Items|TryAddItems (Variables|Default|GetEquipmentContainer) (select _useinstance _equipmentitems kitEquip))
+    (Container|Items|TryAddItems (Variables|Default|GetHotbarContainer) (select _useinstance _hotbaritems kitHot))
+    (return true)
+    (else
+      (return true))))`);
+
+  await writeFn(CH, "AshAfterRespawn", [], `(fn AshAfterRespawn ()
+  ; Server, kurz nach dem Wiedereinstieg: gemerkte Ausrüstung zurück (ersetzt die Grundausstattungs-Ausrüstung).
+  ; Task 3 hängt hier den Aufwachpunkt an (CallFunction|AshMoveToWakeSpot).
+  ${CAST_PS("(Variables|Pawn|GetPlayerState)", `(bind kept (Class|BPAshPlayerState|TakeKeptEquipment :self ps))
+      (if (Utilities|Array|IsValidIndex kept 0)
+        (Container|Items|ClearItems (Variables|Default|GetEquipmentContainer))
+        (for it kept
+          (Container|Items|TryAddItem :self (Variables|Default|GetEquipmentContainer) :Item it)))`)})`);
+  await compile(CH);
+}
