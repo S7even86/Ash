@@ -23,7 +23,7 @@ Entscheidungen vom 09./10.10. (Himmel und Wetter nach dem Slice, ESRPG ablösen 
 | Paket 8 (Bauen mit Flagge, Speichern im Koop) → Tag `slice-loop` | **nicht begonnen** |
 | Animations-Kapitel (GASP-Spike vorweg) | nicht begonnen |
 | Pakete 9–12 (Fertigkeiten, Weltzustand/Siegel, Ruine/General, Quests) | Plan Teil 2 ist Entwurf, nicht abgenommen |
-| Gegenstands-BPs (ESRPG-Abbau Teil 1) | Plan fertig, Start auf Zuruf |
+| Gegenstands-BPs (ESRPG-Abbau Teil 1) | **gebaut 10.10.** auf Zweig `item-bps` (12 Hand-Gegenstände, 7 Stationen, alle Prüfungen grün); Handtest Block 9 offen, dann Übernahme in `main` |
 | ESRPG ablösen (Widgets + Löschrunden) | Plan `2026-10-09-esrpg-widgets-abloesen.md` (Stufe 0–5); Zwischenschritt gebaut: ESRPG-Vorlagen fest in Ash-Optik |
 | Himmel + Wetter | Fragerunde 10.10. ausgewertet (`2026-10-10-fragerunde-wetter-antworten.md`), Bau nach dem Slice |
 
@@ -70,7 +70,7 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 | A | Sichern: Arbeitsbaum sortieren, ESRPG-Absturzreste zurück, Push | sauberer, gesicherter Stand | großteils erledigt |
 | B | Testkarte umbauen (`L_AshTests`) | Testkarte trägt alle weiteren Tests | erledigt |
 | C | Abnahme-Runde (Woche 6 → Kampf → Crafting → Wasser → Interface) + Fehlerbehebung | Tags `week-06`, `week-08` | fast fertig (Block 8) |
-| D | Gegenstands-BPs (Plan steht) | Fackel/Werkzeuge/Stationen sauber | wartet auf Zuruf |
+| D | Gegenstands-BPs | Fackel/Werkzeuge/Stationen sauber | gebaut 10.10., Handtest Block 9 offen |
 | E | Pakete 7c → 7d → 7e → 8 (Detailpläne zuerst), auf der Testkarte | Tag `slice-loop` | Entwürfe da |
 | F | Animations-Kapitel + eigene Figuren (MetaHuman-Stufen); ESRPG-Löschrunde | ein Skelett für alle Menschen | – |
 | G | Pakete 9–12 mit Interface-Resten, Orte als verschiebbare Bausteine | Slice-Inhalt komplett | – |
@@ -88,7 +88,8 @@ in einen neuen Strang.
 - Tags Interface und Wasser (nach Block 8).
 - Render-Auflösung als Einstellung (Entwurf https://claude.ai/artifact/Gf2BkRo1Q5JQoMdU9EkSvw).
 - ESRPG ablösen: Richtung, Zeitpunkt Stufe 1–2, Stufe 0 jetzt löschen?
-- Startzeichen Gegenstands-BPs.
+- Gegenstands-BPs: Handtest Block 9, dann Ja zur Übernahme in `main`.
+- Kern-Schleife: Fragerunde beantwortet 10.10. (`docs/analysis/2026-10-10-fragerunde-kernschleife-antworten.md`); offen: Testgelände-Speichern, Pfeil-Modell, Speer. Detailpläne 7c/7d/7e/8 in Arbeit.
 - Kern-Schleife: Wiedereinstieg am Bett oder Bett + Schlafrolle; Detailpläne 7c/7d/7e/8.
 - Wiedereinloggen (Abnahme cf27) genauer beschreiben.
 - Plan Teil 2 abnehmen (Namen Dorf/NPCs, Taste Mana-Sicht, Vision-Bilder, Ruined Crypt ja/nein); Ort der Ruine.
