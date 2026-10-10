@@ -31,6 +31,16 @@
 9. Text „Startpunkt“ statt „Dorf“, bis das Dorf steht (Tal am Schluss).
 10. Speichern/Laden von Grab, Aufwachpunkt und gemerkter Ausrüstung gehört zu Paket 8 (Schnittstelle: `BP_AshPlayerState`, `BP_AshGrave.OwnerState`).
 
+## Bestätigt / geändert (Annahmen-Seite https://claude.ai/artifact/KDWFV5hb3XQEuc5naqMkmw (S7even 10.10.)) – geht dem Text unten vor
+
+- Bestätigt wie vorgeschlagen: Grab = Jutesack, Aufwachpunkt zählt erst nach dem Schlafen, am Boden kein Schaden / Gegner lassen ab,
+  Sofort-Tod beim Schwimmen oder wenn kein Mitspieler steht, Aufheben: Loslassen fängt von vorn an.
+- **Grab verschwindet nach einigen Spieltagen** (statt „bleibt, bis es leer ist“): **3 Spieltage** (Tuning-Variable
+  `GraveDays` am `BP_AshGrave`, Standard 3). `DestroyTime` = `GraveDays` × Länge eines Spieltags in Sekunden (im Vorab-Test am
+  Zeit-Manager ablesen) statt 1 Jahr (Annahme 2, Task 2 `defaults`). Verschwindet ein Grab durch Zeitablauf, wird es wie beim Leeren
+  beim Besitzer ausgetragen (Marke springt aufs ältere Grab): `AshCheckEmpty`-Austragen zusätzlich im Ereignis `Destroyed` des Grabs.
+  Prüfteil `grab` ergänzen: Grab mit Inhalt, Zeit um 3 Spieltage vorstellen → Grab weg, `bAshHasGrave` falsch bzw. Marke aufs ältere.
+
 ## Global Constraints
 
 - Gebaut und getestet wird nur auf `L_AshTests` (Raum „Später: Tod / Grab“ x 3200–4400, y −3900…−1300; Raum „Schlafen“ mit `Ash_Test_P6_Bett` (700, −2700) und `Ash_Test_P6_Schlafrolle` (1100, −2700); Raum „Start“). Das Tal wird nicht angefasst. Karte **nie speichern** (S7even baut dort von Hand); Prüfungen bricht ab, wenn die Karte nicht geladen ist oder ungespeicherte Kartenänderungen hat.

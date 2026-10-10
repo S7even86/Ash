@@ -30,3 +30,9 @@ Grundlage für die vier Detailpläne von Schritt E (Entwürfe `docs/analysis/202
 ## Reihenfolge und Pläne
 - **Reihenfolge:** 7c Waffen → 7d Wolf → 7e Tod → 8 Bauen/Speichern.
 - **Detailpläne:** alle vier vorab schreiben, S7even liest sie in Ruhe.
+
+## Nachtrag: Annahmen der Detailpläne (Seite https://claude.ai/artifact/KDWFV5hb3XQEuc5naqMkmw, 10.10.)
+
+18 von 22 wie vorgeschlagen. Abweichend: **Speer** später auch werfen (mit Animation); **Kampfaxt** macht Holzschaden;
+**Pfeile** brechen seltener (10 % / 25 %); **Grab** verschwindet nach einigen Spieltagen (3). Testgelände-Speichern: Knopf im
+Hauptmenü, nur im Editor. Eingetragen in den vier Plänen (Abschnitt „Bestätigt / geändert“).

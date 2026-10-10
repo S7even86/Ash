@@ -26,6 +26,13 @@
 11. Testgelände: neues **Wolfsfeld** nördlich der Kampfecke (Rudel) und ein Ein-Wolf-Revier im Raum „Später: Tiere“. `L_AshTests` wird nur nach Rücksprache gespeichert.
 12. Speichern/Laden des Reviers (Leerstand-Tag, Überlebende) ist erst mit Paket 8 prüfbar (Testgelände startet heute nicht über das Hauptmenü); die Speicher-Funktionen werden gebaut, der Test steht in Paket 8.
 
+## Bestätigt (Annahmen-Seite https://claude.ai/artifact/KDWFV5hb3XQEuc5naqMkmw (S7even 10.10.))
+
+- Alle Annahmen der Seite wie vorgeschlagen bestätigt: Banditen/Dorfbewohner wehren sich, Hühner/Schweine fliehen; nachts 21–5 Uhr,
+  morgens verschwinden Wölfe außerhalb des Kampfs; neues Rudel 2 Spieltage nachdem alle tot sind; 80 Leben, Biss 20 alle 3 s, im
+  Rudel höchstens ein Biss je 0,8 s; der tote Wolf bleibt liegen (Fleisch 2–3, Fell 1–2, Knochen 2–3, Sehne 1–2); Wolfsfeld nördlich
+  der Kampfecke + Einzelwolf im Raum „Später: Tiere“. S7even 10.10.: voller Umfang (keine Schlank-Fassung).
+
 ## Global Constraints
 
 - Gebaut und getestet wird **nur auf `L_AshTests`**; das Tal wird nicht angefasst. Feste Orte (Wolfsrevier) sind verschiebbare Bausteine (`BP_AshWolfDen`).

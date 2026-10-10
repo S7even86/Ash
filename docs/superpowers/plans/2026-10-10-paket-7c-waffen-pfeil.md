@@ -28,6 +28,17 @@
 9. *Namen* bleiben wie alle ESRPG-Gegenstände englisch („Curved Sword“, „Metal Axe“), bis die offene Entscheidung „deutsche Namen“ (Roadmap §5) fällt.
 10. *Pfeil auf der Sehne beim Spannen:* ist heute einer sichtbar und ESRPG, bekommt er das neue Modell; ist keiner sichtbar (Bogen-Skelett wird nicht gezeichnet), bleibt das bis zum Animations-Kapitel.
 
+## Bestätigt / geändert (Annahmen-Seite https://claude.ai/artifact/KDWFV5hb3XQEuc5naqMkmw (S7even 10.10.)) – geht dem Text unten vor
+
+- Bestätigt wie vorgeschlagen: Pfeil-Modell (Brushify, sonst MGE, Blender zuletzt), Banditen-Beute beschädigt 20–60 %, Namen englisch.
+- **Speer:** im Slice nur stechen; **Werfen später** mit eigener Animation (Animations-Kapitel) – auf die Liste des Animations-Kapitels setzen.
+- **Kampfaxt macht Holzschaden** (S7even: „Holzschaden ja“): `WoodcuttingDamage` der Kampfaxt = Wert des Metallbeils
+  (`Tool_MetalHatchet`, im Vorab-Test ablesen), `MiningDamage` 0. Alles im Plan, was „fällt keine Bäume“/Holzschaden 0 prüft
+  (Annahme 3, Review Focus 4, Task 1 Punkt 1/6, Task 3 Teil `tabelle` und `nahkampf`, `ash_weapons.csv`), dreht sich um:
+  Prüfung = Kampfaxt beschädigt den Prüfbaum wie das Metallbeil, aber keinen Stein/Erz.
+- **Pfeile brechen seltener:** `BreakChanceWorld` **0.10**, `BreakChanceCharacter` **0.25** (statt 0.25 / 0.5). Prüf-Grenzen in Task 4
+  entsprechend: bei 20 Schüssen in die Wand 0–6 gebrochen (statt 1–11), Commit-Text „10 % brechen“.
+
 ## Global Constraints
 
 - Gebaut und getestet wird nur auf `L_AshTests` (Räume Ausrüstung, Herstellen, Kampf/Kampfecke). **`L_AshTests` nie speichern** (S7even baut dort von Hand), keine Kartenwechsel aus Skripten, das Tal nicht anfassen. Prüf-Hilfsobjekte (Prüfwand) werden vor dem Play in die Editor-Welt gesetzt und danach wieder entfernt (Muster `check_item_bps.py`).

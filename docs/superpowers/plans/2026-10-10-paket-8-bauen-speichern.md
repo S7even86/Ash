@@ -34,6 +34,13 @@ von Task 2 und 3), in Task 1 Punkt (n) gegen den gebauten Stand geprüft.** Sie 
 - `BP_AshGrave` (Kind von ESRPG `BP_LootContainer`): wird von ESRPG mit der Karte gespeichert und geladen.
 Weichen die Namen ab, stehen die echten Namen in den Konstanten `RESPAWN_VAR`, `GRAVE_VAR`, `HASGRAVE_VAR` oben in `Tools/add_paket8.mjs` (Task 7) – sonst nichts ändern.
 
+## Bestätigt (Annahmen-Seite https://claude.ai/artifact/KDWFV5hb3XQEuc5naqMkmw (S7even 10.10.))
+
+- Testgelände mit Speichern: eigener Knopf „Testgelände“ im Hauptmenü, nur im Editor sichtbar.
+- Speichern an jedem Bett und jeder Schlafrolle im Umkreis von 3 m, auch an fremden.
+- Flagge abgerissen: Hausteile bleiben stehen, nur Neubau geht nicht mehr.
+- Kompass zeigt alle Flaggen der Sitzung.
+
 ## Global Constraints
 
 - Gebaut und getestet wird nur auf dem Testgelände `L_AshTests`; das Tal (`L_AshValley`) wird nicht angefasst. `L_AshTests` **nie ohne Rücksprache speichern** (S7even baut dort von Hand); `Tools/build_testgelaende.py` nicht laufen lassen.
