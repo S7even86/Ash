@@ -1724,3 +1724,5 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 Danach: frischer Prüfer für den ganzen Zweig (Ledger „Final review“), Gedächtnis-Eintrag (Muster „Spieler-Daten über den Tod am BP_AshPlayerState, Anzeigen lesen replizierte Werte“), Paket 8 bekommt im Entwurf den Hinweis „Grab, Aufwachpunkt, gemerkte Ausrüstung am `BP_AshPlayerState` speichern/laden; Flaggen-Ort ebenso dort (`AshFlagLocation`)“.
+
+- **Erinnerung (S7even 10.10.):** Erfahrungsverlust beim Tod bleibt erstmal; beim Bau dieses Pakets (Task 1/2) S7even erneut fragen.

@@ -23,7 +23,7 @@ nicht gemacht (Rechner-Schonung nach vielen Play-Läufen).
   `BP_AshBed`/`BP_AshBedroll` `CheckPlayerIsOwner_BPI` überschreiben: wahr nur, wenn dieses Bett der `AshWakeSpot` des Spielers ist.
   Dann erzeugt ESRPG die Figur selbst am zuletzt benutzten Bett; ohne Bett → Spieler-Start (= „Startpunkt“). Prüfung in Task 3 bleibt gleich.
 - `Death_Server` setzt die Erfahrung auf den Anfang der aktuellen Stufe zurück (Fortschritt innerhalb der Stufe geht verloren) –
-  ESRPG-Verhalten, im Plan nicht erwähnt; bleibt, bis S7even etwas anderes sagt.
+  ESRPG-Verhalten, im Plan nicht erwähnt. **S7even 10.10.: bleibt erstmal – beim Bau von 7e und bei der Politur erneut fragen.**
 
 ## (d) `BP_LootContainer` (Grab-Eltern)
 - Bauteile: Modell **`Mesh`** (ESRPG `SM_InventorySack_001`), Behälter **`ContainerComponent`**.
