@@ -32,6 +32,10 @@ HAND = {
     # (10.10.: „hidden in game“ ließ den Pfeil neben den Schützen fallen)
     "Bow": dict(_hand("Bow", "Weapon_Bow", f"{_U}/Presets/Bow/BP_UsableItem_Bow"), bp="/Game/Ash/Items/BP_AshBow", keep_skeleton=True),
     "WoodenSpear": dict(_hand("WoodenSpear", "Weapon_WoodenSpear"), bp="/Game/Ash/Items/Spear/BP_AshWoodenSpear"),   # Ordner Spear gibt es schon (Modell)
+    # Paket 7c: Schwert und Kampfaxt (ESRPG-Zeile Weapon_Metal_Axe umgewidmet: Rezept, Qualitätsstufen und Bauplan gibt es schon;
+    # das Eisenbeil Tool_MetalHatchet bleibt Werkzeug). Startwerte aus ash_meshes.csv (Griff aus dem Vorab-Test 7c).
+    "Sword": _hand("Sword", "Weapon_Sword"),
+    "BattleAxe": _hand("BattleAxe", "Weapon_Metal_Axe"),
 }
 exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())   # liefert PLAN (Startwerte Block B)
 

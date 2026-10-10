@@ -134,7 +134,7 @@ for m in plan:
                       "SkeletalMesh": usables.before[m["src_usable"]]["SkeletalMesh"], "RelativeTransform": transform("0 0 0", "0 0 0", 1)})
         if m.get("stance"):   # Haltung (ESRPG EquipmentStance: Tool, Stone, Torch …), sonst wie die Vorlage
             u["EquipmentStance"] = m["stance"]
-        if uname in BP_ROWS:
+        if uname in BP_ROWS and uname in usables.before:
             print(f"ASH apply_meshes {m['row']}: Hand-Modell im BP – Ash_U_-Zeile bleibt")
         elif usables.before.get(uname) != {**u, "---": uname}:
             changed_usables.append(uname)

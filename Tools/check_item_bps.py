@@ -108,8 +108,9 @@ if "--table" not in sys.argv:
         raise RuntimeError(f"{TAG}: Play läuft schon")
     cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
     SEC = ("Editor", "LevelEditor", "PlayIn")
-    before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients"])))["PlayNumberOfClients"]
-    cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2})))
+    # Spielerzahl UND Netzmodus nur für den Lauf setzen (S7even stellt für Koop-Tests übers Hauptmenü auf Standalone, 10.10.)
+    before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
+    cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"})))
     st = {"t": 0.0, "done": False}
 
     def check_hand(name, p):
@@ -271,7 +272,7 @@ if "--table" not in sys.argv:
                 unreal.unregister_slate_post_tick_callback(h)
                 for a in spawned:
                     eas.destroy_actor(a)
-                cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": before})))
+                cfg.call_method("SetSectionProperties", (*SEC, json.dumps(before)))
                 print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
             return
         when, fn = STEPS[st["i"]]
