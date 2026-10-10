@@ -1,0 +1,394 @@
+<title>Ash Annahmen Schritt E</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+/* Annahmen Schritt E (10.10.): je Frage Auswahl-Knöpfe (⭐ = Vorschlag) + Notiz; Antworten in der Artifact-Datenbank, Sammlung "antworten". */
+:root{
+  --bg:#f2eee5; --bg2:#fff; --fg:#1f1d19; --mute:#6b665c; --line:rgba(0,0,0,.13);
+  --acc:#a35f1c; --acc-ink:#fff7ea; --ok:#4f8a3d; --soft:rgba(163,95,28,.08);
+  --f-ui:'Source Sans 3','Segoe UI',system-ui,sans-serif; --f-head:'Cormorant Garamond',Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#141518;--bg2:#1d1e23;--fg:#ebe6da;--mute:#a19c90;--line:rgba(255,255,255,.13);--acc:#d08a44;--acc-ink:#1a1206;--ok:#7fb36a;--soft:rgba(208,138,68,.1);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#141518;--bg2:#1d1e23;--fg:#ebe6da;--mute:#a19c90;--line:rgba(255,255,255,.13);--acc:#d08a44;--acc-ink:#1a1206;--ok:#7fb36a;--soft:rgba(208,138,68,.1);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:16px;line-height:1.5;margin:0}
+main{max-width:860px;margin:0 auto;padding-block:28px 72px;padding-inline:16px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-head);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.5vw,44px)} h2{font-size:clamp(23px,3vw,30px)}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+header{display:flex;flex-direction:column;gap:10px}
+.mute{color:var(--mute);font-size:15px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;font-size:14px}
+.bar b{font-variant-numeric:tabular-nums}
+.sync{color:var(--mute)}
+section{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}
+details.basis{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:15px}
+details.basis summary{cursor:pointer;font-weight:600}
+details.basis ul{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
+.q{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.q.done{border-left:3px solid var(--ok)}
+.qt{display:flex;gap:10px;align-items:baseline}
+.qn{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--acc);min-width:2.6em;font-variant-numeric:tabular-nums}
+.qt h3{margin:0;font-size:17px;font-weight:600;line-height:1.35}
+.why{color:var(--mute);font-size:14.5px;margin-left:calc(2.6em + 10px)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-left:calc(2.6em + 10px)}
+.opts button{font:15px var(--f-ui);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 12px;cursor:pointer;min-height:40px;text-align:left}
+.opts button:hover{border-color:var(--acc)}
+.opts button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.opts button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.opts .star{color:var(--acc);font-weight:600}
+.opts button[aria-pressed="true"] .star{color:inherit}
+.multi{font-size:12px;color:var(--mute);margin-left:calc(2.6em + 10px)}
+textarea{font:15px var(--f-ui);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:40px;width:calc(100% - 2.6em - 10px);margin-left:calc(2.6em + 10px);resize:vertical}
+@media (max-width:560px){.why,.opts,.multi{margin-left:0}textarea{margin-left:0;width:100%}}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Ash · Fragerunde · 10.10.2026</div>
+  <h1>Annahmen für Schritt E</h1>
+  <p>Die vier Baupläne für die Kern-Schleife sind geschrieben (zusammen rund 62–78 Stunden). Wo deine Antworten nicht reichten, steht
+  im Plan eine Annahme – hier die wichtigsten 22 zum Bestätigen. Was du hier änderst, trage ich in die Pläne ein, bevor gebaut wird.</p>
+  <p class="mute">Klick die passende Antwort an, ⭐ ist mein Vorschlag. Die Notiz ist freiwillig. Alles wird sofort gespeichert.</p>
+</header>
+
+<div class="bar"><span><b id="cnt">0</b> von <b id="tot">0</b> beantwortet</span><span class="sync" id="sync">Verbinde …</span></div>
+
+<section id="s1">
+  <div class="sec-head">
+    <div class="eyebrow">Paket 7c · 7 Schritte · 13–17 h</div>
+    <h2>Waffen und Pfeil</h2>
+    <p class="mute">Schwert und Kampfaxt bekommen eigene Blueprints wie die Werkzeuge. Pfeile stecken nach dem Schuss und lassen sich aufsammeln. Herstellen, Abnutzung und Reparatur an der Werkbank, Banditen lassen Waffen fallen. Plan: docs/superpowers/plans/2026-10-10-paket-7c-waffen-pfeil.md</p>
+  </div>
+</section>
+<section id="s2">
+  <div class="sec-head">
+    <div class="eyebrow">Paket 7d · 8 Schritte · 13–17 h</div>
+    <h2>Wolf</h2>
+    <p class="mute">Nachts Rudel aus 2–3 Wölfen, sie greifen Spieler, Banditen und Tiere an. Ein Rudel pro Ort, nach 2 Spieltagen neu. Kadaver mit dem Messer zerlegen. Plan: docs/superpowers/plans/2026-10-10-paket-7d-wolf.md</p>
+  </div>
+</section>
+<section id="s3">
+  <div class="sec-head">
+    <div class="eyebrow">Paket 7e · 7 Schritte · 14–18 h</div>
+    <h2>Tod, Grab, Wiederbeleben</h2>
+    <p class="mute">Inventar und Schnellleiste kommen ins Grab, die Ausrüstung bleibt. Aufwachen am zuletzt benutzten Bett oder an der Schlafrolle, sonst am Startpunkt. Im Koop 30 s am Boden, Mitspieler hebt mit E halten auf. Plan: docs/superpowers/plans/2026-10-10-paket-7e-tod-grab.md</p>
+  </div>
+</section>
+<section id="s4">
+  <div class="sec-head">
+    <div class="eyebrow">Paket 8 · 9 Schritte · 22–26 h</div>
+    <h2>Bauen mit Flagge und Speichern</h2>
+    <p class="mute">Bauen nur im 25-m-Gebiet einer Flagge (3 je Spieler, alle Mitspieler dürfen bauen), Speichern nur an Bett, Schlafrolle oder im Dorf, Koop-Laden, Werte je Spieler. Danach Spielschleifen-Test und Marke slice-loop. Plan: docs/superpowers/plans/2026-10-10-paket-8-bauen-speichern.md</p>
+  </div>
+</section>
+</main>
+
+<script>
+// [Nummer, Teil, Frage, Erklärung, Antworten (⭐ am Anfang = Vorschlag), mehrere erlaubt]
+const Q = [
+ [
+  "A1",
+  1,
+  "Woher kommt das Pfeil-Modell?",
+  "Du wusstest es nicht mehr – hier der Vorschlag aus dem Plan.",
+  [
+   "⭐ Brushify-Pfeil mit passenden Bruchstücken, sonst der Pfeil aus dem MGE-Paket, Blender nur als letzter Weg",
+   "eigener Pfeil in Blender",
+   "anders (bitte Notiz)"
+  ]
+ ],
+ [
+  "A2",
+  1,
+  "Speer",
+  "Werfen bräuchte eine eigene Animation (kommt erst im Animations-Kapitel).",
+  [
+   "⭐ nur stechen",
+   "auch werfen (später, mit Animation)"
+  ]
+ ],
+ [
+  "A3",
+  1,
+  "Kampfaxt",
+  "Deine Wahl: eigene Kampfaxt, fällt keine Bäume.",
+  [
+   "⭐ große Axt aus dem Waffen-Paket, beidhändig, Schaden 24 (Schwert-Niveau +), Holz- und Erzschaden 0",
+   "einhändig und kleiner",
+   "anders (bitte Notiz)"
+  ]
+ ],
+ [
+  "A4",
+  1,
+  "Wie oft bricht ein Pfeil?",
+  "Steckende Pfeile kann man aufsammeln (deine Wahl).",
+  [
+   "⭐ 25 % in Boden/Wand, 50 % in Figuren; sie liegen 10 Minuten und werden nicht gespeichert",
+   "seltener (10 % / 25 %)",
+   "anders (bitte Notiz)"
+  ]
+ ],
+ [
+  "A5",
+  1,
+  "Waffen als Banditen-Beute",
+  "",
+  [
+   "⭐ beschädigt (20–60 % Haltbarkeit) – Reparatur lohnt sich",
+   "heil"
+  ]
+ ],
+ [
+  "A6",
+  1,
+  "Namen der neuen Waffen",
+  "Die Spieltexte sind heute gemischt deutsch/englisch.",
+  [
+   "⭐ englisch, bis wir die Übersetzung entscheiden",
+   "gleich deutsch"
+  ]
+ ],
+ [
+  "W4",
+  2,
+  "Wer kämpft gegen Wölfe?",
+  "Wölfe greifen alle an (deine Wahl). Wie reagieren die anderen?",
+  [
+   "⭐ Banditen und Dorfbewohner wehren sich, Hühner und Schweine fliehen",
+   "alle fliehen außer Spielern",
+   "anders (bitte Notiz)"
+  ]
+ ],
+ [
+  "W5",
+  2,
+  "Wann sind Wölfe unterwegs?",
+  "",
+  [
+   "⭐ nachts 21–5 Uhr; morgens verschwinden Wölfe, die gerade nicht kämpfen",
+   "auch tagsüber, nur seltener",
+   "anders (bitte Notiz)"
+  ]
+ ],
+ [
+  "W6",
+  2,
+  "Wann kommt ein neues Rudel?",
+  "Deine Wahl: nach 2 Spieltagen.",
+  [
+   "⭐ 2 Spieltage, nachdem alle Wölfe des Rudels tot sind",
+   "alle 2 Spieltage, auch wenn noch welche leben"
+  ]
+ ],
+ [
+  "W7",
+  2,
+  "Wie stark ist ein Wolf?",
+  "Zum Vergleich: ein Bandit hat ähnlich viel Leben.",
+  [
+   "⭐ 80 Leben, Biss 20 alle 3 s; im Rudel höchstens ein Biss je 0,8 s",
+   "schwächer (Biss 12)",
+   "stärker (Biss 30)"
+  ]
+ ],
+ [
+  "W8",
+  2,
+  "Was bleibt vom Wolf?",
+  "Beute nach deiner Wahl: Fleisch, Fell, Knochen, Sehne.",
+  [
+   "⭐ der tote Wolf bleibt liegen: Fleisch 2–3, Fell 1–2, Knochen 2–3, Sehne 1–2",
+   "ein Beutesack statt des Körpers"
+  ]
+ ],
+ [
+  "W9",
+  2,
+  "Wo werden Wölfe auf dem Testgelände getestet?",
+  "Das Tal kommt erst am Schluss.",
+  [
+   "⭐ neues Wolfsfeld nördlich der Kampfecke + ein Einzelwolf im Raum „Später: Tiere“",
+   "anders (bitte Notiz)"
+  ]
+ ],
+ [
+  "T5",
+  3,
+  "Wie sieht ein Grab aus?",
+  "",
+  [
+   "⭐ Jutesack am Todesort",
+   "Grabhügel (Megascans)",
+   "anders (bitte Notiz)"
+  ]
+ ],
+ [
+  "T6",
+  3,
+  "Wie lange bleibt ein Grab?",
+  "",
+  [
+   "⭐ bis es leer ist",
+   "nach einigen Spieltagen verschwindet es"
+  ]
+ ],
+ [
+  "T7",
+  3,
+  "Ab wann zählt Bett oder Schlafrolle als Aufwachpunkt?",
+  "",
+  [
+   "⭐ erst, wenn man darin geschlafen hat",
+   "schon beim Aufstellen"
+  ]
+ ],
+ [
+  "T8",
+  3,
+  "Was passiert am Boden (Koop)?",
+  "",
+  [
+   "⭐ kein weiterer Schaden, Gegner lassen ab",
+   "Gegner können dich am Boden töten"
+  ]
+ ],
+ [
+  "T9",
+  3,
+  "Wann stirbt man sofort statt am Boden zu liegen?",
+  "",
+  [
+   "⭐ beim Schwimmen oder wenn kein Mitspieler mehr steht",
+   "nie – immer erst am Boden"
+  ]
+ ],
+ [
+  "T10",
+  3,
+  "Aufheben abgebrochen",
+  "Aufheben mit E halten (deine Wahl), Reichweite 2,5 m.",
+  [
+   "⭐ wer loslässt, fängt von vorn an",
+   "der Fortschritt bleibt kurz erhalten"
+  ]
+ ],
+ [
+  "B3",
+  4,
+  "Testgelände mit Speichern starten",
+  "ESRPG speichert nur, wenn die Welt über das Hauptmenü (Welt eröffnen) gestartet wurde – und das lädt immer das Tal. Drückst du auf der Testkarte Play, gibt es kein Speichern. Für Paket 8 (Speichern am Bett, Koop-Laden) müssen wir aber genau das auf der Testkarte testen.",
+  [
+   "⭐ eigener Knopf „Testgelände“ im Hauptmenü, nur im Editor sichtbar",
+   "Kartenwahl unter „Welt eröffnen“",
+   "Konsolenbefehl"
+  ]
+ ],
+ [
+  "B6",
+  4,
+  "An welchem Bett darf man speichern?",
+  "",
+  [
+   "⭐ an jedem Bett und jeder Schlafrolle im Umkreis von 3 m, auch an fremden",
+   "nur an eigenen"
+  ]
+ ],
+ [
+  "B7",
+  4,
+  "Flagge wird abgerissen – was passiert mit dem Haus?",
+  "",
+  [
+   "⭐ die Hausteile bleiben stehen (nur Neubau geht nicht mehr)",
+   "die Hausteile verfallen nach und nach"
+  ]
+ ],
+ [
+  "B8",
+  4,
+  "Flaggen auf dem Kompass",
+  "",
+  [
+   "⭐ alle Flaggen der Sitzung",
+   "nur die eigenen"
+  ]
+ ]
+];
+
+const state = {};               // id -> {wahl: [...], notiz}
+let db = null, col = null;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const label = o => o.startsWith("⭐") ? `<span class="star">⭐</span>${esc(o.slice(1))}` : esc(o);
+const clean = o => o.replace(/^⭐\s*/, "");
+
+function card([id, , title, why, opts, multi]) {
+  const el = document.createElement("div");
+  el.className = "q"; el.id = "q-" + id;
+  el.innerHTML = `<div class="qt"><span class="qn">${id}</span><h3>${esc(title)}</h3></div>
+    ${why ? `<p class="why">${esc(why)}</p>` : ""}
+    ${multi ? `<p class="multi">mehrere möglich</p>` : ""}
+    <div class="opts" role="group" aria-label="${esc(title)}">${opts.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="false">${label(o)}</button>`).join("")}</div>
+    <textarea rows="1" placeholder="Notiz (freiwillig)" aria-label="Notiz zu ${id}"></textarea>`;
+  el.querySelector(".opts").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const o = clean(opts[+b.dataset.i]);
+    const cur = state[id]?.wahl ?? [];
+    const wahl = multi ? (cur.includes(o) ? cur.filter(x => x !== o) : [...cur, o]) : (cur[0] === o ? [] : [o]);
+    save(id, { wahl, notiz: state[id]?.notiz ?? "" });
+  });
+  let t;
+  el.querySelector("textarea").addEventListener("input", e => {
+    clearTimeout(t);
+    t = setTimeout(() => save(id, { wahl: state[id]?.wahl ?? [], notiz: e.target.value }), 700);
+  });
+  return el;
+}
+Q.forEach(q => $("s" + q[1]).appendChild(card(q)));
+$("tot").textContent = Q.length;
+
+function paint() {
+  let n = 0;
+  for (const [id, , , , opts] of Q) {
+    const s = state[id], el = $("q-" + id);
+    const wahl = s?.wahl ?? [];
+    if (wahl.length) n++;
+    el.classList.toggle("done", wahl.length > 0);
+    el.querySelectorAll(".opts button").forEach(b => b.setAttribute("aria-pressed", wahl.includes(clean(opts[+b.dataset.i])) ? "true" : "false"));
+    const ta = el.querySelector("textarea");
+    if (document.activeElement !== ta) ta.value = s?.notiz ?? "";
+  }
+  $("cnt").textContent = n;
+}
+
+async function save(id, data) {
+  state[id] = data; paint();
+  try { localStorage.setItem("ash-kernschleife", JSON.stringify(state)); } catch {}
+  if (!col) { $("sync").textContent = "Nur in diesem Browser gespeichert"; return; }
+  try {
+    await col.doc(id).set({ ...data, frage: Q.find(q => q[0] === id)[2], zeit: new Date().toISOString() });
+    $("sync").textContent = "Gespeichert";
+  } catch (e) {
+    $("sync").textContent = "Speichern fehlgeschlagen – bitte neu laden";
+  }
+}
+
+try { Object.assign(state, JSON.parse(localStorage.getItem("ash-kernschleife") || "{}")); } catch {}
+paint();
+
+(async () => {
+  db = await window.claude?.use?.("db");
+  if (!db) { $("sync").textContent = "Nur in diesem Browser gespeichert"; return; }
+  col = db.collection("antworten");
+  col.onSnapshot(snap => {
+    for (const d of snap.docs) { const v = d.data(); if (v) state[d.id] = { wahl: v.wahl ?? [], notiz: v.notiz ?? "" }; }
+    paint();
+    $("sync").textContent = "Verbunden";
+  }, () => { $("sync").textContent = "Verbindung unterbrochen – bitte neu laden"; });
+})();
+</script>
