@@ -126,3 +126,23 @@ for name, p in HAND.items():
         ut_changes[row] = {"UsableItemClass": cls, "StaticMesh": "None", "RelativeTransform": NEUTRAL_UT}
 if ut_changes:
     set_rows("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems", ut_changes)
+
+# Stationen (Task 3): Modell und bisherigen CorrectMeshTransform der Tabelle als Lage des Bauteils StaticMesh in den BP, Skelett
+# leer; Tabelle: Modell-Spalte leer (Vorschau spawnt die Klasse, Vorab-Test), CorrectMeshTransform neutral. ESRPG setzt Modell und
+# Lage nur, wenn die Spalte ein Modell hat (UpdateBuildingVariables) – leer = BP-Werte bleiben, auf Server und Mitspieler.
+bt_changes = {}
+for row, p in STATIONS.items():
+    if args and row not in args:
+        continue
+    bp = unreal.load_asset(p["bp"])
+    comps = comps_of(bp)
+    if FORCE or "--stations" in sys.argv:
+        place(own(bp, comps, "StaticMesh"), p)
+        for n in ("SkeletalMesh", "SkeletalMeshComponent"):
+            if n in comps:
+                own(bp, comps, n).set_editor_property("skeletal_mesh_asset", None)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    print(f"{TAG} {row}: {bp.get_name()} gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}")
+    bt_changes[row] = {"StaticMesh": "None", "CorrectMeshTransform": NEUTRAL_UT}
+if bt_changes:
+    set_rows("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects", bt_changes)

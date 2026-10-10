@@ -31,6 +31,9 @@ def err(t):
 
 
 # --- Teil 1: Tabelle ---
+exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read())   # STATIONS: Zeilen mit eigenem Gegenstands-BP
+sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 dt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
 rows = {r["---"]: r for r in csv.DictReader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt)))}
 for row, p in PLAN.items():
@@ -39,10 +42,21 @@ for row, p in PLAN.items():
         err(f"{row}: Zeile fehlt"); continue
     if p["cls"] and class_ref(p["cls"]) != r["Class"]:
         err(f"{row}: Klasse {r['Class'].split('/')[-1]} statt {p['cls'].split('/')[-1]}")
-    if mesh_ref(p["mesh"]) != r["StaticMesh"]:
+    if row in STATIONS:
+        # Gegenstands-BPs (10.10.): Modell und Lage stehen im Ash-BP (Bauteil StaticMesh), Tabelle leer/neutral
+        if r["StaticMesh"] not in ("", "None") or r["CorrectMeshTransform"] != NEUTRAL_UT:
+            err(f"{row}: Tabelle hat noch Modell/Lage (soll leer, Modell im BP)")
+        m = sdl.get_object_for_blueprint(next(sds.k2_find_subobject_data_from_handle(h) for h in sds.k2_gather_subobject_data_for_blueprint(unreal.load_asset(STATIONS[row]["bp"]))
+                                              if sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h)).get_name().startswith("StaticMesh")),
+                                         unreal.load_asset(STATIONS[row]["bp"]))
+        rl, rr, rs = m.relative_location, m.relative_rotation, m.relative_scale3d
+        got = ((rs.x, rs.y, rs.z), (rl.x, rl.y, rl.z), (rr.roll, rr.pitch, rr.yaw))
+        if not m.static_mesh or m.static_mesh.get_path_name().split(".")[0] != p["mesh"] or                 not all(abs(a - b) <= 0.01 for g, w in zip(got, (p["scale"], p["offset"], p["rot"])) for a, b in zip(g, w)):
+            err(f"{row}: BP-Modell {m.static_mesh.get_name() if m.static_mesh else None} {got} statt {p['mesh'].split('/')[-1]}")
+    elif mesh_ref(p["mesh"]) != r["StaticMesh"]:
         err(f"{row}: Modell {r['StaticMesh'].split('/')[-1][:40]} statt {p['mesh'].split('/')[-1]}")
     want = transform_text(p["scale"], p["offset"], p["rot"], unreal)
-    if r["CorrectMeshTransform"] != want:
+    if row not in STATIONS and r["CorrectMeshTransform"] != want:
         err(f"{row}: CorrectMeshTransform {r['CorrectMeshTransform'][:90]} statt {want[:90]}")
     if p.get("name") and f'"{p["name"]}")' not in r["Name"]:
         err(f"{row}: Name {r['Name'][-30:]} statt {p['name']}")

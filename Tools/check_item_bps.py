@@ -22,15 +22,23 @@ def cls_ref(bp):
     return f"/Script/Engine.BlueprintGeneratedClass'{bp}.{n}_C'"
 
 
-def bp_mesh(bp):
-    # Bauteile aus dem Blueprint-Bauplan (stehen nicht am Klassen-Standardobjekt)
+def bp_comps(bp):
+    # Bauteile aus dem Blueprint-Bauplan (stehen nicht am Klassen-Standardobjekt); geerbte zuerst die des Kinds
     b = unreal.load_asset(bp)
     sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    out = {}
     for h in sds.k2_gather_subobject_data_for_blueprint(b):
-        o = unreal.SubobjectDataBlueprintFunctionLibrary.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
-        if o is not None and o.get_name().startswith("AshMesh") and o.static_mesh:
-            return o.static_mesh
-    return None
+        d = sds.k2_find_subobject_data_from_handle(h)
+        o = sdl.get_associated_object(d)
+        if o is not None:
+            out.setdefault(o.get_name().replace("_GEN_VARIABLE", ""), sdl.get_object_for_blueprint(d, b))
+    return out
+
+
+def bp_mesh(bp, comp="AshMesh"):
+    c = bp_comps(bp).get(comp)
+    return c.static_mesh if c is not None else None
 
 
 ut = table("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems")
@@ -52,6 +60,23 @@ for name, p in HAND.items():
             err(f"{row}: StaticMesh noch gesetzt ({r['StaticMesh']})")
         if r["RelativeTransform"] != NEUTRAL_UT:
             err(f"{row}: Versatz nicht neutral")
+bt = table("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
+for row, p in STATIONS.items():
+    r = bt.get(row)
+    if not r:
+        err(f"{row}: Zeile fehlt"); continue
+    if r["Class"] != cls_ref(p["bp"]):
+        err(f"{row}: Klasse {r['Class']}")
+    m = bp_mesh(p["bp"], "StaticMesh")
+    if m is None or "/EasySurvivalRPG/" in m.get_path_name():
+        err(f"{row}: BP-Modell {m.get_path_name() if m else None}")
+    if r["StaticMesh"] not in ("", "None"):
+        err(f"{row}: StaticMesh-Spalte {r['StaticMesh'].split('.')[-1]} (soll leer, Vorschau nutzt die Klasse)")
+    if r["CorrectMeshTransform"] != NEUTRAL_UT:
+        err(f"{row}: CorrectMeshTransform nicht neutral")
+    for n, c in bp_comps(p["bp"]).items():
+        if isinstance(c, unreal.SkeletalMeshComponent) and c.get_skeletal_mesh_asset():
+            err(f"{row}: Skelett-Modell im BP {n}={c.get_skeletal_mesh_asset().get_name()}")
 print(f"{TAG} Teil 1: {len(HAND)} Hand-Gegenstände, {len(STATIONS)} Stationen geprüft, {len(errs)} Fehler")
 if "--table" in sys.argv:
     print(f"{TAG} {'PASSED' if not errs else 'FAILED'} (nur Teil 1)")
@@ -92,6 +117,37 @@ if "--table" not in sys.argv:
                     if d is None or d > 8:
                         err(f"Torch: Flamme {d} cm von der Spitze ({role})")
 
+    # Stationen: vor dem Play aufgestellt (Handle muss vor BeginPlay stehen, Muster check_building_meshes), dazu eine Vorschau
+    # der Werkbank (Built = False, so spawnt sie ESRPGs Aufstell-Weg); nach dem Play wieder entfernt
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    bdt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
+    spawned = []
+    for i, (row, p) in enumerate(list(STATIONS.items()) + [("Building_Workbench", STATIONS.get("Building_Workbench"))]):
+        if p is None:
+            continue
+        a = eas.spawn_actor_from_class(unreal.load_asset(p["bp"]).generated_class(), unreal.Vector(2400.0 + 350.0 * i, 2600.0, 100.0), unreal.Rotator(0, 0, 0))
+        a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=bdt, row_name=row))
+        built = i < len(STATIONS)
+        a.set_editor_property("Built", built)
+        a.tags = [unreal.Name("AshPruefItemBP"), unreal.Name(f"AshPruefItemBP_{row}{'' if built else '#vorschau'}")]
+        spawned.append(a)
+
+    def check_stations():
+        for w in unreal.EditorLevelLibrary.get_pie_worlds(False):
+            role = "Server" if unreal.GameplayStatics.get_game_mode(w) else "Mitspieler"
+            for row, p in STATIONS.items():
+                for suffix in ("", "#vorschau") if row == "Building_Workbench" else ("",):
+                    found = list(unreal.GameplayStatics.get_all_actors_with_tag(w, unreal.Name(f"AshPruefItemBP_{row}{suffix}")))
+                    if not found:
+                        err(f"{row}{suffix}: kein Actor ({role})"); continue
+                    a = found[0]
+                    sm = [c for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.static_mesh and c.is_visible() and not c.hidden_in_game]
+                    paths = [c.static_mesh.get_path_name().split(".")[0] for c in sm]
+                    sks = [c.get_skeletal_mesh_asset().get_name() for c in a.get_components_by_class(unreal.SkeletalMeshComponent) if c.get_skeletal_mesh_asset()]
+                    if p["mesh"] not in paths or any("/EasySurvivalRPG/" in x for x in paths) or sks:
+                        err(f"{row}{suffix} ({role}): Modelle {paths}, Skelett {sks}")
+            print(f"{TAG} Stationen ({role}) geprüft")
+
     def tick(dt):
         st["t"] += dt
         if not st["done"] and st["t"] >= 8.0:
@@ -99,11 +155,14 @@ if "--table" not in sys.argv:
             try:
                 for name, p in HAND.items():
                     check_hand(name, p)
+                check_stations()
             except Exception as e:
                 err(f"Ausnahme {e}")
             les.editor_request_end_play()
         if st["done"] and not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
+            for a in spawned:
+                eas.destroy_actor(a)
             cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": before})))
             print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
 

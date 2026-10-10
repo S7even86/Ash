@@ -20,5 +20,23 @@ def _hand(name, row, parent=None, quality=True):
 HAND = {
     "Torch": _hand("Torch", "Weapon_Torch", f"{_U}/Presets/Torch/BP_UsableItem_Torch", quality=False),
 }
-STATIONS = {}
+exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())   # liefert PLAN (Startwerte Block B)
+
+
+def _station(row, bp):
+    # PLAN-Schlüssel: mesh, offset, rot (Roll Pitch Yaw), scale (3 Werte) = bisheriger CorrectMeshTransform der Tabelle
+    # (10.10. mit DT_BuildingObjects verglichen: alle 7 Zeilen gleich)
+    p = PLAN[row]
+    return dict(bp=f"/Game/Ash/Items/{bp}", mesh=p["mesh"], loc=list(p["offset"]), rot=list(p["rot"]), scale=list(p["scale"]))
+
+
+STATIONS = {
+    "Building_Workbench": _station("Building_Workbench", "BP_AshWorkbench"),
+    "Building_Chest": _station("Building_Chest", "BP_AshChest"),
+    "Building_Totem": _station("Building_Totem", "BP_AshFlag"),
+    "Building_Decoration_Wall_Torch": _station("Building_Decoration_Wall_Torch", "BP_AshWallTorch"),
+    "Building_Bed": _station("Building_Bed", "BP_AshBed"),
+    "Building_Campfire": _station("Building_Campfire", "BP_AshCampfire"),
+    "Ash_Bedroll": _station("Ash_Bedroll", "BP_AshBedroll"),
+}
 PREVIEW_FROM_TABLE = False   # Vorab-Test (Task 1): Aufstell-Vorschau spawnt die Klasse, Modell-Spalte bleibt leer
