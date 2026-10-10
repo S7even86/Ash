@@ -477,6 +477,103 @@ PFEIL += [(t, pf_check_break), (t + 0.5, pf_restore), (t + 0.8, None)]
 PFEIL.sort(key=lambda x: x[0])            # der Ablauf geht die Liste der Reihe nach durch
 PARTS["pfeil"] = PFEIL
 
+
+# ---------------------------------------------------------------- Teil werkbank (1 Spieler, Task 5)
+# Herstellen an der Werkbank (gelernt): Schwert, Kampfaxt mit voller Haltbarkeit (MaxDurability aus DT_Items). Reparatur: halb
+# kaputte Waffe + Material in der Werkbank -> volle Haltbarkeit, verbraucht je Zutat aufgerundet Menge × 0,5 (RepairShare) × fehlender
+# Anteil (Crafting-Regel 05.10.); Erwartung aus den Rezepten gerechnet, nicht fest eingetragen. Pfeile (keine Haltbarkeit) -> nichts.
+import math
+WORKBENCH = "/Game/Ash/Items/BP_AshWorkbench"
+REPAIR = [("Weapon_Sword", "Workbench_Sword"), ("Weapon_Metal_Axe", "Weapon_Metal_Axe"), ("Weapon_Bow", "Weapon_Bow")]
+
+
+def bench():
+    found = list(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.load_asset(WORKBENCH).generated_class()))
+    return found[0] if found else None
+
+
+def crafting(actor):
+    return next(c for c in actor.get_components_by_class(unreal.ActorComponent) if c.get_class().get_name().startswith("BP_CraftingComponent"))
+
+
+def prof():
+    return part(host_pawn(), "AshProfessions")
+
+
+def scount(item):
+    n, d = prof().call_method("DebugStationCount", (crafting(bench()), item))
+    return n, d
+
+
+def recipe_cost(rec):
+    r = table("DT_Blueprints")[rec]
+    return {m[0]: int(m[1]) for m in re.findall(r'RowName="([^"]+)"\),Amount=(\d+)', r["RequiredItems"])}
+
+
+def max_dur(item):
+    return float(table("DT_Items")[item]["MaxDurability"] or 0)
+
+
+def wb_craft():
+    p, cc = prof(), crafting(bench())
+    host_pawn().set_actor_location(bench().get_actor_location() + unreal.Vector(-150.0, 0.0, 50.0), False, True)
+    need = {}
+    for rec in ("Workbench_Sword", "Weapon_Metal_Axe"):
+        p.call_method("LearnRecipe", (rec,))
+        for it, n in recipe_cost(rec).items():
+            need[it] = need.get(it, 0) + n
+    for it, n in need.items():
+        p.call_method("DebugGiveToStation", (cc, it, n, -1.0))
+    p.call_method("DebugSetStation", (cc,))
+    p.call_method("DebugStationCraft", ("Workbench_Sword", 1))
+    p.call_method("DebugStationCraft", ("Weapon_Metal_Axe", 1))
+    print(f"{TAG} Herstellen gestartet, Material {need}")
+
+
+def wb_craft_check():
+    for it in ("Weapon_Sword", "Weapon_Metal_Axe"):
+        n, d = scount(it)
+        print(f"{TAG} hergestellt {it}: {n} Stück, Haltbarkeit {d} (voll {max_dur(it)})")
+        if n < 1 or abs(d - max_dur(it)) > 0.5:
+            err(f"{it}: {n} Stück mit Haltbarkeit {d}, erwartet ≥ 1 mit {max_dur(it)}")
+
+
+def wb_rep(item, rec):
+    def a():
+        p, cc = prof(), crafting(bench())
+        full = max_dur(item)
+        cost = recipe_cost(rec) if rec else {"Component_Wood": 2}
+        p.call_method("DebugGiveToStation", (cc, item, 1 if rec else 10, full * 0.5 if rec else -1.0))
+        for it, n in cost.items():
+            p.call_method("DebugGiveToStation", (cc, it, n, -1.0))
+        st["m"]["rep_" + item] = {it: scount(it)[0] for it in cost}
+        p.call_method("RepairAtStation")
+
+    def b():
+        before = st["m"]["rep_" + item]
+        after = {it: scount(it)[0] for it in before}
+        used = {it: before[it] - after[it] for it in before}
+        want = {it: math.ceil(n * 0.5 * 0.5) for it, n in recipe_cost(rec).items()} if rec else {"Component_Wood": 0}
+        n, d = scount(item)
+        print(f"{TAG} Reparatur {item}: verbraucht {used} (erwartet {want}), gemeldet '{prof().get_editor_property('LastRepairCost')}'")
+        if used != want:
+            err(f"{item}: Reparatur verbrauchte {used}, erwartet {want}")
+        if rec:
+            # das reparierte Stück: alle Stücke dieses Typs in der Werkbank sind jetzt voll (DebugStationCount meldet das erste)
+            if abs(d - max_dur(item)) > 0.5:
+                err(f"{item}: nach der Reparatur Haltbarkeit {d}, erwartet {max_dur(item)}")
+    return a, b
+
+
+WERKBANK = [(8.0, wb_craft), (30.0, wb_craft_check)]
+t = 31.0
+for item, rec in REPAIR + [("Ammo_Arrow", None)]:
+    a, b = wb_rep(item, rec)
+    WERKBANK += [(t, a), (t + 1.5, b)]
+    t += 2.0
+WERKBANK += [(t, None)]
+PARTS["werkbank"] = WERKBANK
+
 # ---------------------------------------------------------------- Ablauf
 TWO = {"koop"}      # Teile mit zwei Spielern (nur zum Paket-Abschluss)
 if PART == "tabelle":

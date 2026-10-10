@@ -1,5 +1,5 @@
 # Paket 7c: Kampfwerte einzelner Waffen aus ash_weapons.csv in DT_Items (Schaden, Holz-/Erzschaden, Haltbarkeit; leere Zelle =
-# unverändert). Nur die genannten Zeilen; Sicherung backup/DT_Items_Weapons_<Zeit>.csv; Table.commit prüft die übrigen Zeilen.
+# unverändert; add_tags = fehlende Gameplay-Kennzeichen ergänzen, durch ; getrennt). Nur die genannten Zeilen; Sicherung backup/DT_Items_Weapons_<Zeit>.csv; Table.commit prüft die übrigen Zeilen.
 # Danach apply_quality.py <Rezept> für die Stufen gut/meisterhaft. Aufruf: ue_remote.py G:/Game/Tools/ash_tables/apply_weapons.py
 import csv
 import os
@@ -30,6 +30,12 @@ for w in read_source("ash_weapons.csv"):
             row["EquipmentAttributes"] = set_attr(row["EquipmentAttributes"], tag, w[col])
     if w.get("max_durability"):
         row["MaxDurability"] = f"{float(w['max_durability']):.6f}"
+    for tag in [t for t in (w.get("add_tags") or "").split(";") if t]:
+        if f'TagName="{tag}"' not in row["ItemTags"]:
+            if "GameplayTags=()" in row["ItemTags"]:
+                row["ItemTags"] = row["ItemTags"].replace("GameplayTags=()", f'GameplayTags=((TagName="{tag}"))')
+            else:
+                row["ItemTags"] = row["ItemTags"].replace("GameplayTags=(", f'GameplayTags=((TagName="{tag}"),', 1)
     if row != items.before[w["row"]]:
         items.upsert(w["row"], row)
         changed.append(w["row"])

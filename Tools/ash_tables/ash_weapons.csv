@@ -1,2 +1,3 @@
-row,damage,woodcutting,mining,max_durability,note
-Weapon_Metal_Axe,24,25,0,,Kampfaxt (S7even 10.10.): mehr Schaden als das Schwert, Holzschaden wie das Eisenbeil (Holzschaden ja), kein Erzschaden
+row,damage,woodcutting,mining,max_durability,add_tags,note
+Weapon_Metal_Axe,24,25,0,,,Kampfaxt (S7even 10.10.): mehr Schaden als das Schwert, Holzschaden wie das Eisenbeil (Holzschaden ja), kein Erzschaden
+Weapon_Bow,,,,,EasyRPG.Items.Repairable,Bogen (Paket 7c Task 5): ESRPG-Zeile ohne Kennzeichen Repairable – an der Werkbank nicht reparierbar
