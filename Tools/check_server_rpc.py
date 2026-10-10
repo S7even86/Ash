@@ -1,4 +1,6 @@
 # Prüfung Server-Befehl (Paket 7a Task 1, Plan docs/superpowers/plans/2026-10-04-paket7a-bewegung.md): Ein vom Mitspieler
+# ARCHIV (10.10.): die Probe-Funktion AshRpcProbe war nur für den Spike und wurde danach wie geplant entfernt – die Prüfung läuft
+# nicht mehr in Tools/pruefrunde.sh. Server-Befehle prüfen heute die Paket-Prüfungen selbst (z. B. check_windows, check_crafting).
 # (Client) aufgerufenes Ereignis „Run on Server“ kommt beim Server an. Probe-Teile am Spieler: Funktion AshRpcProbe ruft das
 # Server-Ereignis AshServerRpcProbe, das den Zähler AshRpcCount erhöht (nur für den Spike, danach wieder entfernt).
 # Aufruf: Tools/run_check.sh Tools/check_server_rpc.py ASH-RPCCHECK   (Editor offen, kein Play)

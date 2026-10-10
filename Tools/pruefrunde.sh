@@ -76,7 +76,8 @@ run Tools/check_uebungsplatz.py ASH-UEBUNGCHECK
 run Tools/check_build_refund.py ASH-BUILDREFUNDCHECK
 run Tools/check_build_items.py ASH-BUILDITEMSCHECK
 run Tools/check_campfire_damage.py ASH-FIREDMGCHECK
-run Tools/check_server_rpc.py ASH-RPCCHECK
+# 10.10. Archiv: Spike-Prüfung, Probe-Funktion wurde nach Paket 7a Task 1 planmäßig entfernt
+# run Tools/check_server_rpc.py ASH-RPCCHECK
 run Tools/check_lumen_option.py ASH-LUMENCHECK
 run Tools/check_message_expire.py ASH-MSGEXPIRECHECK
 run Tools/check_sleep_fade.py ASH-SLEEPFADECHECK
@@ -89,7 +90,8 @@ run Tools/check_first_person.py ASH-FPCHECK
 run Tools/check_fp_holdpose.py ASH-HOLDCHECK
 run Tools/check_player_hair.py ASH-HAIRCHECK
 run Tools/check_hud.py ASH-HUD
-run Tools/check_hud_shell.py ASH-HUDSHELL
+# 10.10. Archiv: abgelöst durch check_windows.py
+# run Tools/check_hud_shell.py ASH-HUDSHELL
 run Tools/check_temperature.py ASH-TEMPCHECK
 if [ -z "$only" ] || echo "bandits" | grep -q "$only"; then
   echo "$(date +%H:%M) check_bandits_all" >> "$out.progress"
