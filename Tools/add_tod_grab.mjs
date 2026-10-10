@@ -269,7 +269,7 @@ if (STEPS.includes("boden")) {
   // Variablen legt setup_tod_grab.py an – Replikation und Kategorie hier ausdrücklich
   for (const [n, r] of [["bDowned", "RepNotify"], ["DownedStart", "Replicated"], ["ReviveProgress", "Replicated"]])
     await call("set_variable_replication", { blueprint: { refPath: DN }, variable_name: n, replication: r });
-  for (const n of ["DownedSeconds", "ReviveHoldSeconds", "ReviveHealth", "ReviveRange", "PingInterval", "PingTimeout"])
+  for (const n of ["DownedSeconds", "ReviveHoldSeconds", "ReviveHealth", "ReviveRange", "PingInterval", "PingTimeout", "GiveUpSeconds"])
     await call("set_variable_category", { blueprint: { refPath: DN }, variable_name: n, category: "Ash|Tuning" });
   const OWNER = "(Components|GetOwner)";
   const NOW = "(GameState|GetServerWorldTimeSeconds :self (Game|GetGameState))";
@@ -326,7 +326,11 @@ if (STEPS.includes("boden")) {
           (Pawn|Components|CharacterMovement|SetMovementMode :self (Class|Character|GetCharacterMovement :self ch) :NewMovementMode "MOVE_Walking")))`)})`);
 
   await writeFn(DN, "HelperPing", [], `(fn HelperPing (HelperPC)
-  ; Server: der Helfer hält E (kommt alle PingInterval s über die ESRPG-Interaktion). Neuer Helfer -> Fortschritt von vorn
+  ; Server: der Helfer hält E (kommt alle PingInterval s über die ESRPG-Interaktion). Neuer Helfer -> Fortschritt von vorn.
+  ; Kommt der „Ping“ vom eigenen Spieler, ist es Aufgeben (Leertaste halten, Handtest 10.10.) -> sofort sterben
+  (if (and (Variables|Default|GetDowned) (== HelperPC (Pawn|GetController :self (Utilities|Casting|CastToPawn :Object ${OWNER}))))
+    (CallFunction|Expire)
+    (return))
   (if (Variables|Default|GetDowned)
     (Variables|Default|SetHelperLastPing ${NOW})
     (if (!= HelperPC (Variables|Default|GetHelper))
@@ -376,6 +380,10 @@ if (STEPS.includes("boden")) {
   ; nur Prüfung: so tun, als hielte der eigene Spieler Seconds lang E (ClientTick schickt dann die Pings)
   (Variables|Default|SetDebugHoldUntil (+ (Utilities|Time|GetGameTimeinSeconds) Seconds)))`);
 
+  await writeFn(DN, "DebugGiveUp", [], `(fn DebugGiveUp (Seconds)
+  ; nur Prüfung: so tun, als hielte der eigene (liegende) Spieler Seconds lang die Leertaste
+  (Variables|Default|SetDebugGiveUpUntil (+ (Utilities|Time|GetGameTimeinSeconds) Seconds)))`);
+
   await writeFn(DN, "ClientTick", [], `(fn ClientTick ()
   ; eigener Rechner, alle 0,1 s: E gehalten (oder Prüf-Halten) und ein liegender Mitspieler in Reichweite -> alle PingInterval s
   ; die ESRPG-Interaktion mit ihm an den Server schicken (Transport wie AC_AshFatigue.RequestWake; geht ohne eigenen Server-Befehl)
@@ -383,6 +391,17 @@ if (STEPS.includes("boden")) {
         (bind pc (Utilities|Casting|CastToBP_PlayerController :Object (Pawn|GetController :self ch))
           (:then
             (bind now (Utilities|Time|GetGameTimeinSeconds))
+            ; Aufgeben (Handtest 10.10.): liegend die Leertaste GiveUpSeconds lang halten -> Interaktion mit sich selbst an den Server
+            (if (Variables|Default|GetDowned)
+              (if (or (Game|Player|IsInputKeyDown :self pc :Key "SpaceBar") (< now (Variables|Default|GetDebugGiveUpUntil)))
+                (Variables|Default|SetGiveUpHeld (+ (Variables|Default|GetGiveUpHeld) 0.1))
+                (if (and (>= (Variables|Default|GetGiveUpHeld) ${T("GiveUpSeconds")}) (< (Variables|Default|GetGiveUpHeld) 100.0))
+                  (Variables|Default|SetGiveUpHeld 1000.0)
+                  (Class|BPInteractionComponent|TryInteract(Server) :self (Class|BPPlayerController|GetInteractionComponent :self pc) :Release true :TargetActor ch))
+                (else
+                  (Variables|Default|SetGiveUpHeld 0.0)))
+              (else
+                (Variables|Default|SetGiveUpHeld 0.0)))
             (bind held (or (Game|Player|IsInputKeyDown :self pc :Key "E") (< now (Variables|Default|GetDebugHoldUntil))))
             (if (and held (and (not (Variables|Default|GetDowned)) (>= now (Variables|Default|GetNextPing))))
               (for a (Actor|GetAllActorsOfClass :ActorClass "${CHAR_C}")
@@ -390,6 +409,8 @@ if (STEPS.includes("boden")) {
                   (bind od (Class|BPAshPlayerCharacter|AshIsDowned :self a))
                   (if od
                     (Variables|Default|SetNextPing (+ now ${T("PingInterval")}))
+                    (Variables|Default|SetHelpTarget a)
+                    (Variables|Default|SetHelpSeen now)
                     (Class|BPInteractionComponent|TryInteract(Server) :self (Class|BPPlayerController|GetInteractionComponent :self pc) :Release true :TargetActor a))))))
           (:CastFailed)))`)})`);
 
@@ -575,7 +596,10 @@ if (STEPS.includes("anzeige")) {
   const plan = JSON.parse(readFileSync("G:/Game/Ash/Saved/ash_windows2_plan.json", "utf8"));
   const graphsOf = n => Object.fromEntries(plan.assets.find(x => x.name === n).graphs);
   const DOWNED_W = `${WIN}/WBP_AshDowned.WBP_AshDowned`;
-  await writeFn(DOWNED_W, "Watch", [], graphsOf("WBP_AshDowned").Watch);
+  const dwg = graphsOf("WBP_AshDowned");
+  await writeFn(DOWNED_W, "ShowDowned", [], dwg.ShowDowned);
+  await writeFn(DOWNED_W, "ShowHelping", [["Progress", "float"]], dwg.ShowHelping);
+  await writeFn(DOWNED_W, "Watch", [], dwg.Watch);
   await setTimerPin(DOWNED_W, "Watch", 0.1);
   await compileWidget(DOWNED_W);
 

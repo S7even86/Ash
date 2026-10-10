@@ -148,14 +148,15 @@ if "boden" in PARTS:
                      ("HelperLastPing", FLOAT), ("LastInstigator", CONTROLLER), ("bAnyStanding", BOOL),
                      ("NextPing", FLOAT), ("DebugHoldUntil", FLOAT),
                      ("DownedSeconds", FLOAT), ("ReviveHoldSeconds", FLOAT), ("ReviveHealth", FLOAT), ("ReviveRange", FLOAT),
-                     ("PingInterval", FLOAT), ("PingTimeout", FLOAT)])
+                     ("PingInterval", FLOAT), ("PingTimeout", FLOAT),
+                     ("HelpTarget", ACTOR), ("HelpSeen", FLOAT), ("GiveUpHeld", FLOAT), ("DebugGiveUpUntil", FLOAT), ("GiveUpSeconds", FLOAT)])
     ensure_functions(dn, [("CanGoDown", [], [("bCan", BOOL)]), ("EnterDowned", [("Instigator", CONTROLLER)], []),
                           ("HelperPing", [("HelperPC", PCON)], []), ("ServerTick", [], []), ("Revive", [], []), ("Expire", [], []),
                           ("OnRep_bDowned", [], []), ("ClientTick", [], []), ("AshStartClientTick", [], []),
-                          ("DebugHoldRevive", [("Seconds", FLOAT)], [])])
+                          ("DebugHoldRevive", [("Seconds", FLOAT)], []), ("DebugGiveUp", [("Seconds", FLOAT)], [])])
     bel.compile_blueprint(dn)
     defaults(DOWNED, {"DownedSeconds": 30.0, "ReviveHoldSeconds": 3.0, "ReviveHealth": 0.25, "ReviveRange": 250.0,
-                      "PingInterval": 0.25, "PingTimeout": 1.0})   # Review 7e: 1 s statt 0,5 s – ein verspäteter Ping setzt nicht gleich auf 0
+                      "PingInterval": 0.25, "PingTimeout": 1.0, "GiveUpSeconds": 1.5})   # Review 7e: 1 s statt 0,5 s – ein verspäteter Ping setzt nicht gleich auf 0
     ch = unreal.load_asset(PLAYER)
     handles = sds.k2_gather_subobject_data_for_blueprint(ch)
     names = [sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(x)).get_name().replace("_GEN_VARIABLE", "")

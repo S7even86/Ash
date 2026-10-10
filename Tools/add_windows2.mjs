@@ -548,7 +548,7 @@ add({
 // Ohne AC_AshDowned (Komponente mit Tag AshDowned) nie sichtbar; 7e ruft ShowDowned(Seconds, Progress) / HideDowned.
 add({
   name: "WBP_AshDowned", vars: [["Active", BOOL], ["Found", BOOL]],
-  funcs: [["ShowDowned", false, [["Seconds", FLOAT], ["Progress", FLOAT]], []], ["HideDowned", false, [], []], ["Watch", false, [], []]],
+  funcs: [["ShowDowned", false, [["Seconds", FLOAT], ["Progress", FLOAT]], []], ["ShowHelping", false, [["Progress", FLOAT]], []], ["HideDowned", false, [], []], ["Watch", false, [], []]],
   tree: [["Overlay", "Root", null, DECO], ...BOX("Box", "Root", AT("Center", "Bottom", 0, 0, 0, 230), 18),
     T("TimeText", "BoxCol", "noch 24 s", HC, { justification: "Center" }), T("HelpText", "BoxCol", "", PAD(0, 6, 0, 8, HC), { justification: "Center" }),
     ["SizeBox", "HelpBarBox", "BoxCol", { ...SIZE(300, 8), ...DECO }, HC], ["ProgressBar", "HelpBar", "HelpBarBox", { ...DECO, percent: 0 }, null, true]],
@@ -556,6 +556,14 @@ add({
     ["ShowDowned", `(fn ShowDowned (Seconds Progress)
   ${SETV("Active", "true")}
   ${SETTEXT(V("TimeText"), TXT(FMT("w2_vote_left", INT_S(MAX("Seconds", "0.0")))))}
+  ${SETTEXT(V("HelpText"), ST("w2_downed_help2"))}
+  (Progress|SetPercent :self ${V("HelpBar")} :InPercent ${CLAMP01("Progress")})
+  ${VIS("self", "HitTestInvisible")})`],
+    ["ShowHelping", `(fn ShowHelping (Progress)
+  ; Handtest S7even 10.10.: der Helfer sah nicht, dass er gerade aufhilft -> derselbe Kasten mit „Aufhelfen …“ und Balken
+  ${SETV("Active", "true")}
+  ${SETTEXT(V("TimeText"), ST("w2_reviving"))}
+  ${SETTEXT(V("HelpText"), ST("w2_reviving_help"))}
   (Progress|SetPercent :self ${V("HelpBar")} :InPercent ${CLAMP01("Progress")})
   ${VIS("self", "HitTestInvisible")})`],
     ["HideDowned", `(fn HideDowned () ${SETV("Active", "false")} ${VIS("self", "Collapsed")})`],
@@ -569,7 +577,18 @@ add({
         (bind left (- (Class|ACAshDowned|GetDownedSeconds :self dn) (- (GameState|GetServerWorldTimeSeconds :self (Game|GetGameState)) (Class|ACAshDowned|GetDownedStart :self dn))))
         (CallFunction|ShowDowned :Seconds left :Progress (Class|ACAshDowned|GetReviveProgress :self dn))
         (else
-          (CallFunction|HideDowned))))
+          ; Helfer (Handtest 10.10.): hat die eigene Figur in den letzten 0,4 s einen Liegenden angestupst -> dessen Fortschritt zeigen
+          (bind tgt (Class|ACAshDowned|GetHelpTarget :self dn))
+          (if (and (Utilities|IsValidClass (Utilities|GetClass tgt))
+                   (< (- (Utilities|Time|GetGameTimeinSeconds) (Class|ACAshDowned|GetHelpSeen :self dn)) 0.4))
+            (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self tgt :ComponentClass "/Game/Ash/Systems/Combat/AC_AshDowned.AC_AshDowned_C")
+              (:then
+                (bind tdn (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self tgt :ComponentClass "/Game/Ash/Systems/Combat/AC_AshDowned.AC_AshDowned_C")))
+                (CallFunction|ShowHelping :Progress (Class|ACAshDowned|GetReviveProgress :self tdn)))
+              (:CastFailed
+                (CallFunction|HideDowned)))
+            (else
+              (CallFunction|HideDowned))))))
     (:CastFailed
       (CallFunction|HideDowned))))`]],
   eventgraph: `(event UserInterface|EventConstruct

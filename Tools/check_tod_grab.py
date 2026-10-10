@@ -295,6 +295,26 @@ def b_hold(seconds):
     return f
 
 
+def b_helper_sees():
+    # Handtest S7even 10.10.: der Helfer (hier der Mitspieler, eigenes Fenster) sieht „Aufhelfen …“ mit Balken
+    cw = cli()
+    dw = unreal.load_asset("/Game/Ash/UI/Windows/WBP_AshDowned").generated_class()
+    ws = [x for x in unreal.ObjectIterator(unreal.UserWidget) if x.get_world() == cw and x.get_class() == dw and x.is_visible()]
+    txt = str(ws[0].get_editor_property("TimeText").get_text()) if ws else ""
+    ok(bool(ws) and txt.startswith("Aufhelfen"), "Helfer sieht „Aufhelfen …“", txt)
+
+
+def b_give_up():
+    # Handtest 10.10.: liegend Leertaste halten -> aufgeben (Prüf-Halten im Fenster des Liegenden; Netzweg über den Blueprint-Takt)
+    cp = unreal.GameplayStatics.get_player_controller(cli(), 0).get_controlled_pawn()
+    downed(cp).call_method("DebugGiveUp", (2.5,))
+
+
+def b_gave_up():
+    p = st["m"]["down"]
+    ok(not p.get_editor_property("IsAlive") and not downed(p).get_editor_property("bDowned"), "Aufgeben: sofort tot (lange vor 30 s)")
+
+
 def b_revived():
     p = st["m"]["down"]
     hp, mx = p.get_editor_property("Health"), p.get_editor_property("MaxHealth")
@@ -474,12 +494,13 @@ PARTS = {
                   (47.0, sleep_at("Ash_Test_P6_Schlafrolle")), (49.0, wake_up), (49.5, remove_spot), (50.0, kill_far),
                   (51.0, kind_is(0)), (53.0, screen_start), (65.0, woke_near("start", 400)), (66.0, None)],
     "boden": [(10.0, b_setup), (11.0, lambda: give(host(), "Ash_Wood_Oak", 1)), (12.0, b_fall("host")), (12.5, b_is_down(True, "Koop: am Boden statt Tod")),
-              (13.0, b_hold(4.0)), (17.5, b_revived),                                     # Fall 1: aufheben
+              (13.0, b_hold(4.0)), (14.5, b_helper_sees), (17.5, b_revived),                                     # Fall 1: aufheben
               (18.0, b_fall("host")), (18.5, b_hold(1.5)), (21.0, b_progress_zero),       # Fall 3: loslassen
               (21.5, b_is_down(True, "nach Loslassen weiter am Boden")),
               (52.0, b_dead),                                                            # Fall 2: 30 s abgelaufen (Start 18.0)
               (63.0, b_fall("mate")), (63.5, b_is_down(True, "Mitspieler am Boden")),     # Host wacht bei ~61 s auf (Todesbildschirm)
-              (64.0, b_swim_or_alone), (66.0, None)],                                     # Fall 4
+              (64.0, b_swim_or_alone),                                                   # Fall 4
+              (65.0, b_give_up), (69.0, b_gave_up), (70.0, None)],                       # Aufgeben (Handtest 10.10.)
     "eigenbeschuss": [(10.0, e_hit_mate), (11.0, e_check_mate), (12.0, e_hit_self_world), (13.0, e_check_world), (14.0, None)],
     "netz": [(10.0, n_far), (14.0, n_land_and_die), (46.0, n_guest_marker), (60.0, n_guest_woke), (61.0, n_take_all),
              (63.0, n_guest_marker_gone), (64.0, None)],
