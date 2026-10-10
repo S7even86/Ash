@@ -693,6 +693,7 @@ const BED = "/Game/Ash/Items/BP_AshBed.BP_AshBed";
         (:CastFailed)))
     (:CastFailed)))`);
 
+  // ACHTUNG: Tools/add_tod_grab.mjs aufwachen schreibt StartSleep neu – nach einem Lauf dieses Skripts add_tod_grab.mjs aufwachen wieder ausführen
   await writeFn(FATIGUE, "StartSleep", [["Bed", { class: "/Script/Engine.Actor" }], ["Quality", "float"]], `(fn StartSleep (Bed Quality)
   (Variables|Default|SetSleepQuality Quality)
   (Variables|Default|SetSleepBed Bed)

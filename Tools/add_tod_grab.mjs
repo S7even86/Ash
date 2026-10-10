@@ -102,9 +102,10 @@ if (STEPS.includes("grab")) {
   ; Server: Marke = neuestes noch vorhandenes Grab (letzter gültiger Eintrag); keins -> keine Marke
   (Variables|Default|SetAshHasGrave false)
   (for g (Variables|Default|GetAshGraves)
-    (if (Utilities|IsValidClass (Utilities|GetClass g))
-      (Variables|Default|SetAshGraveLocation (Transformation|GetActorLocation :self g))
-      (Variables|Default|SetAshHasGrave true))))`);
+    (Utilities|IsValid g
+      (:"Is Valid"
+        (Variables|Default|SetAshGraveLocation (Transformation|GetActorLocation :self g))
+        (Variables|Default|SetAshHasGrave true)))))`);
   await writeFn(PS, "AddGrave", [], `(fn AddGrave (Grave)
   (Utilities|Array|Add (Variables|Default|GetAshGraves) Grave)
   (CallFunction|RefreshNewestGrave))`);
@@ -190,5 +191,66 @@ if (STEPS.includes("grab")) {
         (Container|Items|ClearItems (Variables|Default|GetEquipmentContainer))
         (for it kept
           (Container|Items|TryAddItem :self (Variables|Default|GetEquipmentContainer) :Item it)))`)})`);
+  await compile(CH);
+}
+
+if (STEPS.includes("aufwachen")) {
+  const BEDROLL_C = "/Game/Ash/Items/BP_AshBedroll.BP_AshBedroll_C";
+  const FATIGUE = "/Game/Ash/Systems/Survival/AC_AshFatigue.AC_AshFatigue";
+  // Variablen legt setup_tod_grab.py an – Replikation hier ausdrücklich
+  for (const n of ["AshWakeLocation", "AshWakeKind"])
+    await call("set_variable_replication", { blueprint: { refPath: PS }, variable_name: n, replication: "Replicated" });
+  await writeFn(PS, "SetWakeSpot", [], `(fn SetWakeSpot (Spot)
+  ; Server: zuletzt benutzter Schlafplatz (beim Hinlegen). Art: 2 = Schlafrolle, 1 = Bett
+  (Variables|Default|SetAshWakeSpot Spot)
+  (Variables|Default|SetAshWakeLocation (Transformation|GetActorLocation :self Spot))
+  (Variables|Default|SetAshWakeKind (select (Utilities|ClassIsChildOf (Utilities|GetClass Spot) "${BEDROLL_C}") 2 1)))`);
+  await writeFn(PS, "CheckWakeSpot", [], `(fn CheckWakeSpot ()
+  ; Server: Schlafplatz abgebaut/aufgenommen -> Startpunkt (Art 0). Läuft beim Tod, damit der Todesbildschirm stimmt.
+  ; IsValid (nicht die Klasse prüfen: ein abgebauter Schlafplatz hat noch eine gültige Klasse)
+  (Utilities|IsValid (Variables|Default|GetAshWakeSpot)
+    (:"Is Not Valid" (Variables|Default|SetAshWakeKind 0))))`);
+  await compile(PS);
+
+  // AC_AshFatigue.StartSleep (Original: Tools/add_paket6.mjs) + Aufwachpunkt merken
+  await writeFn(FATIGUE, "StartSleep", [["Bed", { class: "/Script/Engine.Actor" }], ["Quality", "float"]], `(fn StartSleep (Bed Quality)
+  (Variables|Default|SetSleepQuality Quality)
+  (Variables|Default|SetSleepBed Bed)
+  (Variables|Default|SetSleeping true)
+  (Interfaces|BPIPlayerCharacter|Interactions|FallAsleepBPI(Message) :self (Components|GetOwner))
+  (CallFunction|NotifyGameState :bNowSleeping true)
+  ; Paket 7e: hier aufwachen nach dem Tod (zuletzt benutzter Schlafplatz)
+  (bind pawn (Utilities|Casting|CastToPawn :Object (Components|GetOwner))
+    (:then
+      ${CAST_PS("(Class|Pawn|GetPlayerState :self pawn)", "(Class|BPAshPlayerState|SetWakeSpot :self ps :Spot Bed)")})
+    (:CastFailed)))`);
+  await compile(FATIGUE);
+
+  await writeFn(CH, "AshMoveToWakeSpot", [], `(fn AshMoveToWakeSpot ()
+  ; Server: Schlafplatz gültig -> 1 m daneben aufwachen, sonst am Startpunkt (FindPlayerStart), egal wo ESRPG uns hingesetzt hat
+  ${CAST_PS("(Variables|Pawn|GetPlayerState)", `(Class|BPAshPlayerState|CheckWakeSpot :self ps)
+      (bind spot (Class|BPAshPlayerState|GetAshWakeSpot :self ps))
+      (if (> (Class|BPAshPlayerState|GetAshWakeKind :self ps) 0)
+        (Transformation|SetActorLocation :self self :NewLocation (+ (+ (Transformation|GetActorLocation :self spot) (* (Transformation|GetActorRightVector :self spot) 100.0)) (Math|Vector|MakeVector 0.0 0.0 95.0)) :bSweep false :bTeleport true)
+        (else
+          (bind start (Game|FindPlayerStart :self (Game|GetGameMode) :Player (Pawn|GetController) :IncomingName ""))
+          (Transformation|SetActorLocation :self self :NewLocation (+ (Transformation|GetActorLocation :self start) (Math|Vector|MakeVector 0.0 0.0 95.0)) :bSweep false :bTeleport true)))`)})`);
+
+  // AshAfterRespawn um den Aufwachpunkt ergänzen (ganze Funktion neu, wie in Schritt grab + eine Zeile)
+  await writeFn(CH, "AshAfterRespawn", [], `(fn AshAfterRespawn ()
+  ; Server, kurz nach dem Wiedereinstieg: gemerkte Ausrüstung zurück, dann an den Aufwachpunkt (Paket 7e Task 2+3)
+  ${CAST_PS("(Variables|Pawn|GetPlayerState)", `(bind kept (Class|BPAshPlayerState|TakeKeptEquipment :self ps))
+      (if (Utilities|Array|IsValidIndex kept 0)
+        (Container|Items|ClearItems (Variables|Default|GetEquipmentContainer))
+        (for it kept
+          (Container|Items|TryAddItem :self (Variables|Default|GetEquipmentContainer) :Item it)))
+      (CallFunction|AshMoveToWakeSpot)`, "(CallFunction|AshMoveToWakeSpot)")})`);
+
+  // beim Tod den Schlafplatz prüfen (Todesbildschirm liest AshWakeKind): NoteDeath aus Schritt grab um CheckWakeSpot erweitern
+  await writeFn(PS, "NoteDeath", [], `(fn NoteDeath (Items)
+  ; Server, beim Tod (MakeDeathLoot): Ausrüstung merken; Schlafplatz noch da? (sonst Startpunkt, Todesbildschirm liest AshWakeKind)
+  (Variables|Default|SetAshKeptEquipment Items)
+  (CallFunction|CheckWakeSpot))`);
+  await compile(PS);
   await compile(CH);
 }

@@ -195,12 +195,71 @@ def g_after_take():
        "neuestes Grab geleert -> Marke zeigt das ältere")
 
 
+FATIGUE_NAME = "AshFatigue"
+
+
+def label(name):
+    return [a for a in unreal.GameplayStatics.get_all_actors_of_class(srv(), unreal.Actor) if a.get_actor_label() == name][0]
+
+
+def sleep_at(name):
+    def f():
+        p, bed = host(), label(name)
+        p.set_actor_location(bed.get_actor_location() + unreal.Vector(0, 150, 100), False, True)
+        fat = comp(p, FATIGUE_NAME)
+        fat.call_method("ToggleSleep", (bed, 1.0))     # hinlegen (Server)
+        st["m"]["spot"] = bed
+    return f
+
+
+def wake_up():
+    comp(host(), FATIGUE_NAME).call_method("ToggleSleep", (st["m"]["spot"], 1.0))   # aufstehen
+
+
+def kill_far():
+    p = host()
+    p.set_actor_location(TOD_ROOM, False, True)
+    kill(p)
+
+
+def woke_near(what, max_cm):
+    def f():
+        p = host()
+        if what == "start":
+            starts = list(unreal.GameplayStatics.get_all_actors_of_class(srv(), unreal.PlayerStart))
+            d = min((p.get_actor_location() - s.get_actor_location()).length() for s in starts)
+        else:
+            d = (p.get_actor_location() - st["m"]["spot"].get_actor_location()).length()
+        kind = player_state(p).get_editor_property("AshWakeKind")
+        ok(d <= max_cm, f"aufgewacht bei {what}", f"({d:.0f} cm, AshWakeKind {kind})")
+    return f
+
+
+def kind_is(k):
+    def f():
+        ok(player_state(host()).get_editor_property("AshWakeKind") == k, f"AshWakeKind = {k}",
+           str(player_state(host()).get_editor_property("AshWakeKind")))
+    return f
+
+
+def remove_spot():
+    # Review Focus 1: Schlafrolle nach dem Schlafen weg (aufgenommen) -> Startpunkt
+    st["m"]["spot"].call_method("K2_DestroyActor")
+
+
 PARTS = {
     # Wiedereinstieg macht der Todesbildschirm nach 13 s selbst (kein Respawn von Hand: das Menü bliebe offen und weckte später
     # ein zweites Mal); darum je Tod mindestens 14 s warten
     "grab": [(8.0, g_prepare), (9.0, g_kill), (11.0, g_grave1), (24.0, g_after1),
              (25.0, g_kill_empty), (27.0, g_after_empty), (40.0, g_kill2), (42.0, g_grave2),
              (43.0, g_after_take), (44.0, None)],
+    "aufwachen": [(8.0, woke_near("start", 400)), (8.5, kind_is(0)),
+                  (9.0, sleep_at("Ash_Test_P6_Schlafrolle")), (11.0, wake_up), (11.5, kind_is(2)), (12.0, kill_far),
+                  (27.0, woke_near("schlafrolle", 300)),                                   # Todesbildschirm weckt nach 13 s
+                  (28.0, sleep_at("Ash_Test_P6_Bett")), (30.0, wake_up), (30.5, kind_is(1)), (31.0, kill_far),
+                  (46.0, woke_near("bett", 300)),
+                  (47.0, sleep_at("Ash_Test_P6_Schlafrolle")), (49.0, wake_up), (49.5, remove_spot), (50.0, kill_far),
+                  (51.0, kind_is(0)), (65.0, woke_near("start", 400)), (66.0, None)],
 }
 STEPS = PARTS[PART]
 
@@ -229,7 +288,7 @@ def tick(dt):
         les.editor_request_end_play()
 
 
-if PART in ("grab",) and GRAVE is None:
+if PART in ("grab", "aufwachen") and GRAVE is None:
     err("BP_AshGrave fehlt")
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps(BEFORE)))
     print(f"{TAG} FAILED")

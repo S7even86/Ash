@@ -127,6 +127,16 @@ if "grab" in PARTS:
     defaults(PLAYER, {"AfterRespawnDelay": 0.0})   # Vorabtest (b): PlayerState beim Aufruf gesetzt
     SAVE.append(PLAYER)
 
+if "aufwachen" in PARTS:
+    ps = unreal.load_asset(PSTATE)
+    ensure_vars(ps, [("AshWakeSpot", ACTOR), ("AshWakeLocation", VEC), ("AshWakeKind", INT)])
+    ensure_functions(ps, [("SetWakeSpot", [("Spot", ACTOR)], []), ("CheckWakeSpot", [], [])])
+    bel.compile_blueprint(ps)
+    ch = unreal.load_asset(PLAYER)
+    ensure_functions(ch, [("AshMoveToWakeSpot", [], [])])
+    bel.compile_blueprint(ch)
+    SAVE += [PSTATE, PLAYER, "/Game/Ash/Systems/Survival/AC_AshFatigue"]
+
 for path in dict.fromkeys(SAVE):
     a = unreal.load_asset(path)
     a.modify()
