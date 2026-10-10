@@ -78,8 +78,21 @@ for row, p in STATIONS.items():
         if isinstance(c, unreal.SkeletalMeshComponent) and c.get_skeletal_mesh_asset():
             err(f"{row}: Skelett-Modell im BP {n}={c.get_skeletal_mesh_asset().get_name()}")
 print(f"{TAG} Teil 1: {len(HAND)} Hand-Gegenstände, {len(STATIONS)} Stationen geprüft, {len(errs)} Fehler")
+# --- Teil 3: aufgestellte Stationen auf der geladenen Karte tragen kein eigenes (altes) Modell ---
+# Nur die gerade geladene Karte, kein Kartenwechsel, nichts speichern (L_AshTests hat ungespeicherte Arbeit von S7even; Tal wird
+# am Schluss neu gebaut). Fehlt ein Modell oder ist ein ESRPG-Modell eingetragen, steckt eine Karten-Überschreibung im Actor.
+_ew = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+_n = 0
+for row, p in STATIONS.items():
+    want = p["mesh"]
+    for a in unreal.GameplayStatics.get_all_actors_of_class(_ew, unreal.load_asset(p["bp"]).generated_class()):
+        _n += 1
+        ms = [c.static_mesh.get_path_name().split(".")[0] for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.static_mesh]
+        if want not in ms or any("/EasySurvivalRPG/" in m for m in ms):
+            err(f"{_ew.get_name()} {a.get_actor_label()}: Modelle {ms} statt {want.split('/')[-1]}")
+print(f"{TAG} Teil 3: {_n} aufgestellte Stationen auf {_ew.get_name()} geprüft")
 if "--table" in sys.argv:
-    print(f"{TAG} {'PASSED' if not errs else 'FAILED'} (nur Teil 1)")
+    print(f"{TAG} {'PASSED' if not errs else 'FAILED'} (nur Teil 1 + 3)")
 
 # --- Teil 2 (Play, 2 Spieler): Modell + Flamme der Hand-Gegenstände in Server- und Mitspieler-Welt ---
 # Ausrüsten unnötig: ESRPG legt für jeden Schnellleisten-Gegenstand (Fackel = Lichtplatz) schon beim Start den Actor an.

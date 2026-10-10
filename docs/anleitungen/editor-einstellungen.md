@@ -738,3 +738,28 @@ Nach einem Umbau-Lauf von Claude fragt der Editor beim Play-Start oder beim Schl
   Rezeptliste 470 breit. Wunschwerte Claude nennen – ein Neuaufbau würde Handänderungen im Widget überschreiben.
 - **Fenster skaliert mit der Auflösung:** alle Fenster hängen an der Bildschirmgröße (DPI-Skalierung der Engine, Project Settings
   › User Interface › DPI Scale Rule „Shortest Side“ und DPI Curve: 1080 Pixel Höhe = Maßstab 1, 1440 = 1,33, 2160 = 2). Dort nichts ändern, ohne Claude Bescheid zu geben – die Fenster sind auf die heutige Kurve abgestimmt.
+
+## 34. Gegenstand ändern: wo stelle ich was ein? (eigene Gegenstands-Blueprints, 10.10.)
+
+Seit 10.10. hat jeder Hand-Gegenstand und jede Station einen **eigenen Blueprint**. Modell und Lage stehen im Blueprint, die
+Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spieler, und die Vorschau beim Aufstellen zeigt es auch.
+
+- **Hand-Gegenstände** (Fackel, Messer, Schärfstein, Stein-/Metallbeil, Stein-/Metallspitzhacke, Stein-/Metallschaufel, Hammer,
+  Holzspeer): `/Game/Ash/Items/<Name>/BP_Ash<Name>` (Speer: `/Game/Ash/Items/Spear/BP_AshWoodenSpear`, Bogen:
+  `/Game/Ash/Items/BP_AshBow`).
+  - **Modell und Griff:** Bauteil **AshMesh** auswählen › Details › Static Mesh (Modell), Location/Rotation/Scale (Lage in der Hand).
+    Das geerbte `StaticMeshComponent` bleibt leer, sonst sieht der Mitspieler ein zweites Modell.
+  - **Fackel – Flamme, Licht, Ton:** Bauteile **ParticleSystem** (Flamme), **PointLight** (Licht: Intensity, Attenuation Radius,
+    Light Color), **Audio** (Ton). Sie sitzen auf der Spitze des Fackel-Modells; nach einem Modell-Tausch dort nachschieben.
+  - **Bogen:** das Bauteil **SkeletalMeshComponent** nicht ausschalten und nicht auf „Hidden in Game“ stellen. Es wird nur nicht
+    gezeichnet, aber der Pfeil startet an ihm. Sonst fällt der Pfeil neben den Schützen.
+- **Stationen** (Werkbank, Kiste, Fahne, Wandfackel, Bett, Lagerfeuer, Schlafrolle): `/Game/Ash/Items/BP_Ash<Station>` (Flagge =
+  `BP_AshFlag`). Modell und Größe im Bauteil **StaticMesh**. Baukollision und Stützpunkte sind eigene Bauteile, sie wachsen beim
+  Skalieren des Modells **nicht** mit; Claude passt sie an, wenn du die Größe stark änderst.
+- **Name, Werte, Stapel, Haltbarkeit, Rezept:** `DT_Items` / `DT_Blueprints`. Bitte über Claude (`Tools/ash_tables`), sonst
+  überschreibt der nächste Tabellen-Lauf deine Handänderung.
+- **Haltung und Hand-Sockel:** `DT_UsableItems`, Spalten `EquipmentStance` und `SocketName`. Die Spalten `StaticMesh` und
+  `RelativeTransform` bleiben leer bzw. neutral.
+- **Modell am Boden (fallengelassen):** `DT_Items` › `StaticMeshes` › Eintrag „Drop“.
+- **Neuer Gegenstand mit eigenem Blueprint:** Claude Bescheid geben. Er trägt ihn in `Tools/item_bps_plan.py` ein und legt ihn mit
+  `Tools/setup_item_bps.py <Name>` an. Prüfen kann man das mit `Tools/check_item_bps.py`.
