@@ -131,6 +131,16 @@ Gehen 250, Laufen 450 (Standard), Sprinten 600, Ducken 150. „Trapped“ setzt 
 - **Anzeige:** Lebensbalken über Figuren = Widget-Bauteil `StateWidget` (`UI_WorldCharacterState`) an `BP_Character_Base`, sichtbar bei `ShowCharacterState` und Spieleinstellung `ShowEnemyCharacterStates`. Schadenszahlen = `BP_FloatingText` über `CreateFloatingTextAtLocation_BPI`, Spieleinstellung `ShowFloatingText`, je Treffer `DamageData.ShowDamageText`.
 - **Kein Lock-on** in ESRPG. Nutzbar: `SetAimingMode`/`ShouldAiming`, `UpdateCharacterRotation` (Figur folgt der Kamera), `IsBlockRotation`.
 - **Tod:** `BP_Character_Player.Death` → Eltern-Tod (IsAlive false, bCanBeDamaged false), bei `ClearItemsOnRespawn` `MakeDeathLoot` (Inventar + Ausrüstung + Schnellleiste in `BP_LootContainer`). Respawn: erster eigener Actor mit `BPI_RespawnPoint` (nur `BP_Building_Bed`), sonst PlayerStart.
+- **Tod in Ash (Paket 7e, 10.10.2026):** `BP_AshPlayerCharacter` überschreibt `ChangeHealth`, `MakeDeathLoot` (ereignisförmig -> Ereignis ruft
+  `AshMakeDeathLoot`), `AddRespawnItems_BPI`, `TryInteract`, `CheckCanInteract_BPI`, `GetInteractionText_BPI` – vollständige Kopien Stand V5
+  10.10.2026 ohne Eltern-Aufruf (`Tools/add_tod_grab.mjs`), bei ESRPG-Update abgleichen. Ablauf: `ChangeHealth` bei 0 Leben -> `AshHealthZero`:
+  im Koop mit einem stehenden Mitspieler und nicht schwimmend am Boden (`AC_AshDowned`, 30 s, IsAlive aus = Weg A), sonst ESRPG `Death`.
+  `AshMakeDeathLoot`: Inventar + Schnellleiste in `BP_AshGrave` (Jutesack ohne Physik am Boden, 3 Spieltage), Ausrüstung bleibt am
+  `BP_AshPlayerState` (`AshKeptEquipment`) und kommt nach dem Wiedereinstieg über `AddRespawnItems_BPI` -> `AshAfterRespawn` zurück; dort auch
+  das Versetzen an den Aufwachpunkt (`AshWakeKind`/`AshWakeLocation`). Grab-Ort, Aufwachpunkt und Am-Boden-Zustand sind repliziert; die
+  Anzeigen lesen sie selbst. Schaden von einem anderen Spieler-Controller zählt nicht (`ChangeHealth`).
+- **Prüf-Falle Netz:** Netz-Nachrichten, die in einem aus Python angestoßenen Aufruf entstehen (z. B. `Death(Client)` nach `Death` per
+  `call_method`), kommen beim Mitspieler nie an. Prüfungen lösen Netzwege über Blueprint-Zeitgeber aus (`AC_AshDowned.ServerTick` -> `Expire`).
 - **Server-Befehle (RPC):** ESRPG-Ereignisse heißen „Name (Server)“ (Leerzeichen!). Eigene Server-Ereignisse: per MCP `add_event` anlegen, Kennzeichen „Run on Server“ + „Reliable“ über die Editor-Oberfläche setzen (`Tools/ash_rpc.mjs`; DSL und Python können das nicht). **Aus Python aufgerufene Server-/Multicast-Befehle kommen nie an** (Python läuft außerhalb des Netz-Zusammenhangs des Fensters) – in Prüfungen über einen Blueprint-Timer auslösen.
 
 ## 8. KI (gelesen 03.10.2026, für Paket 7b)

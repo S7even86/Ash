@@ -805,3 +805,21 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   `ABP_AshWolf`. Nach Änderungen an der Logik baut Claude ihn mit `Tools/add_wolf.mjs figur` neu – danach immer
   `Tools/setup_wolf_anim.py` (sonst laufen Stehen/Gehen/Rennen nicht mehr in Schleife).
 - **Wer mit wem kämpft:** ESRPG-Tabelle `DT_Relationships`, Zeile `Wolf` (Freund Wolf; Feind Spieler, Menschen, Banditen, Tiere).
+
+## 37. Tod und Grab: wo stelle ich was ein? (Paket 7e, 10.10.)
+
+- **Am Boden (Koop):** Bauteil `/Game/Ash/Systems/Combat/AC_AshDowned` → Class Defaults, Kategorie *Ash|Tuning*: `DownedSeconds` 30
+  (so lange liegt man, bevor man stirbt), `ReviveHoldSeconds` 3 (so lange muss der Helfer E halten), `ReviveHealth` 0,25 (Leben nach dem
+  Aufstehen, Anteil), `ReviveRange` 250 cm (so nah muss der Helfer sein). Allein, wenn niemand steht, oder beim Schwimmen stirbt man sofort.
+- **Grab:** `/Game/Ash/Items/BP_AshGrave` – Bauteil **Mesh** (Modell, Jutesack, ohne Physik), Class Defaults `ContainerName` („Grab“),
+  `GraveDays` (3 Spieltage). `DestroyTime` rechnet Claude mit `Tools/setup_tod_grab.py grab` aus `GraveDays` × Tageslänge
+  (`BP_AshWeatherManager` → `DayLengthMinutes`) – nach einer Änderung von Tagen oder Tageslänge das Skript laufen lassen.
+- **Was ins Grab geht:** Inventar und Schnellleiste; die Ausrüstung bleibt angezogen (fest in `Tools/add_tod_grab.mjs`, Funktion
+  `AshMakeDeathLoot`). Leeres Inventar und leere Schnellleiste → kein Grab.
+- **Aufwachen:** am zuletzt benutzten Bett oder an der Schlafrolle (gilt erst nach dem Hinlegen), sonst am Startpunkt (Player Start der
+  Karte). `AfterRespawnDelay` an `BP_AshPlayerCharacter` (Kategorie *Ash|Tuning*, 0 s) verzögert Ausrüstung-Zurückgeben und Versetzen.
+- **Grundausstattung nach dem Aufwachen:** ESRPG `RespawnEquipmentHandle` an der Spielfigur (Class Defaults, Kategorie Customization).
+- **Erfahrung beim Tod:** ESRPG setzt sie auf den Anfang der aktuellen Stufe zurück (`BP_PlayerManagerComponent.Death_Server`) –
+  bleibt vorerst so (S7even 10.10.).
+- **Texte** (Todesbildschirm, „Aufhelfen (E halten)“): `Tools/ash_tables/ash_ui_strings.csv` (Zeilen `w2_dead_*`, `w2_bed`, `w2_start`,
+  `downed_revive`), dann `setup_ui_style.py`.

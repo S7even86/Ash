@@ -1398,5 +1398,85 @@
   "status": "offen",
   "notiz": "",
   "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "t7e-1",
+  "text": "Allein sterben",
+  "raum": "Kampf",
+  "erwartet": "Von einem Banditen töten lassen: Todesbildschirm mit „GEFALLEN“, nach 13 s wachst du ohne Klick auf. Wird das Bild dabei grau? (Entsättigung ist noch nicht umgebaut – bitte nur sagen, ob ja oder nein.)",
+  "gruppe": "Tod (7e)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7e Tod/Grab 10.10."
+ },
+ {
+  "id": "t7e-2",
+  "text": "Grab am Todesort",
+  "raum": "Später: Tod / Grab",
+  "erwartet": "Mit ein paar Sachen im Inventar sterben: am Todesort liegt ein Jutesack. E öffnet das Fenster „Grab“ mit Inventar + Schnellleiste, „Alles nehmen“ holt alles zurück; danach verschwinden Sack und Marke auf Kompass/Karte.",
+  "gruppe": "Tod (7e)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7e Tod/Grab 10.10."
+ },
+ {
+  "id": "t7e-3",
+  "text": "Ausrüstung bleibt",
+  "raum": "Später: Tod / Grab",
+  "erwartet": "Leinenhemd anziehen, sterben: nach dem Aufwachen ist das Hemd noch angezogen, es liegt nicht im Grab.",
+  "gruppe": "Tod (7e)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7e Tod/Grab 10.10."
+ },
+ {
+  "id": "t7e-4",
+  "text": "Aufwachen an der Schlafrolle",
+  "raum": "Schlafen",
+  "erwartet": "In der Schlafrolle schlafen, aufstehen, sterben: du wachst neben der Schlafrolle auf, der Todesbildschirm nennt „Bettrolle“. Schlafrolle aufnehmen, sterben: Startpunkt, der Text sagt „Startpunkt“. Springt die Figur beim Aufwachen sichtbar?",
+  "gruppe": "Tod (7e)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7e Tod/Grab 10.10."
+ },
+ {
+  "id": "t7e-5",
+  "text": "Zu zweit: am Boden und aufhelfen",
+  "raum": "Später: Tod / Grab",
+  "erwartet": "Freund fällt: er liegt, sieht „noch 29 s“. Du gehst hin und hältst E: siehst du dabei den Hinweis „Aufhelfen (E halten)“? Bei ihm läuft der Balken, nach 3 s steht er mit wenig Leben auf. Nach 1 s loslassen: Balken springt zurück.",
+  "gruppe": "Tod (7e)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7e Tod/Grab 10.10."
+ },
+ {
+  "id": "t7e-6",
+  "text": "Zu zweit: kein Eigenbeschuss",
+  "raum": "Kampf",
+  "erwartet": "Schwerthieb auf den Freund: kein Schaden (Leben bleibt).",
+  "gruppe": "Tod (7e)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7e Tod/Grab 10.10."
+ },
+ {
+  "id": "t7e-7",
+  "text": "Zu zweit: zwei Gräber",
+  "raum": "Später: Tod / Grab",
+  "erwartet": "Zweimal sterben, ohne das erste Grab zu leeren: zwei Säcke, die Marke zeigt auf den neueren. Der Freund kann dein Grab öffnen.",
+  "gruppe": "Tod (7e)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7e Tod/Grab 10.10."
+ },
+ {
+  "id": "t7e-8",
+  "text": "Grab verschwindet nach 3 Spieltagen",
+  "raum": "Später: Tod / Grab",
+  "erwartet": "Freiwillig: ein Grab liegen lassen und 3 Spieltage vergehen lassen (Schlafen): der Sack ist weg, die Marke springt aufs ältere Grab oder verschwindet.",
+  "gruppe": "Tod (7e)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7e Tod/Grab 10.10."
  }
 ]

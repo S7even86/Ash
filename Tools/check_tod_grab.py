@@ -391,6 +391,65 @@ def a_screen_texts():
     ok("Bettrolle" in wake or "Schlafrolle" in wake or "Bettrolle" in btn, "Todesbildschirm nennt die Schlafrolle", f"{wake} | {btn}")
 
 
+def my_grave(pc, w):
+    o = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/BFL_AshUI.BFL_AshUI_C"))
+    try:
+        return o.call_method("GetMyGrave", (pc, w))
+    except TypeError:
+        return o.call_method("GetMyGrave", (w, pc))
+
+
+def n_far():
+    # Gast weit weg vom Host: Wolfsfeld 167 m östlich (bei 300 m gibt es auf L_AshTests keinen Boden; Netz-Sichtweite 150 m)
+    h, m = host(), mate()
+    h.set_actor_location(unreal.Vector(0, 0, 120), False, True)
+    m.set_actor_location(unreal.Vector(16500, 2700, 150), False, True)
+
+
+def n_land_and_die():
+    m = mate()
+    give(m, "Ash_Wood_Oak", 2)
+    st["m"]["pos"] = m.get_actor_location()
+    st["m"]["dead"] = m
+    # Gast fällt (Host steht -> erst am Boden); der Tod kommt nach DownedSeconds (30 s) aus dem Blueprint-Zeitgeber ServerTick ->
+    # Expire. NICHT Expire aus Python rufen: Netz-Nachrichten (Death(Client)) aus einem Python-Aufruf kommen beim Gast nie an (10.10.)
+    m.call_method("ChangeHealth", (-100000.0, False, None))
+
+
+def n_guest_marker():
+    cw = cli()
+    pc = unreal.GameplayStatics.get_player_controller(cw, 0)
+    bfl = unreal.load_class(None, "/Game/Ash/Core/BFL_AshUI.BFL_AshUI_C")
+    loc, found = my_grave(pc, cw)
+    ok(found and (loc - st["m"]["pos"]).length() < 300.0, "Gast: Grab-Marke 167 m vom Host", f"({found}, {loc})")
+    ws = [x for x in unreal.ObjectIterator(unreal.UserWidget) if x.get_world() == cw and x.get_class() == SCREEN_C and x.is_visible()]
+    ok(bool(ws), "Gast: Todesbildschirm sichtbar")
+
+
+def n_guest_woke():
+    cw = cli()
+    p = unreal.GameplayStatics.get_player_controller(cw, 0).get_controlled_pawn()
+    ok(p is not None and p.get_editor_property("IsAlive"), "Gast: nach 13 s ohne Klick aufgewacht")
+
+
+def n_take_all():
+    g = graves()[-1]
+    cont = [c for c in g.get_components_by_class(unreal.ActorComponent) if "Container" in c.get_class().get_name()][0]
+    cont.call_method("ClearItems")
+    try:
+        g.call_method("AshCheckEmpty")
+    except Exception:
+        pass   # schon über den Dispatcher verschwunden
+
+
+def n_guest_marker_gone():
+    cw = cli()
+    pc = unreal.GameplayStatics.get_player_controller(cw, 0)
+    bfl = unreal.load_class(None, "/Game/Ash/Core/BFL_AshUI.BFL_AshUI_C")
+    loc, found = my_grave(pc, cw)
+    ok(not found, "Gast: nach dem Leeren keine Grab-Marke")
+
+
 PARTS = {
     # Wiedereinstieg macht der Todesbildschirm nach 13 s selbst (kein Respawn von Hand: das Menü bliebe offen und weckte später
     # ein zweites Mal); darum je Tod mindestens 14 s warten
@@ -412,6 +471,8 @@ PARTS = {
               (63.0, b_fall("mate")), (63.5, b_is_down(True, "Mitspieler am Boden")),     # Host wacht bei ~61 s auf (Todesbildschirm)
               (64.0, b_swim_or_alone), (66.0, None)],                                     # Fall 4
     "eigenbeschuss": [(10.0, e_hit_mate), (11.0, e_check_mate), (12.0, e_hit_self_world), (13.0, e_check_world), (14.0, None)],
+    "netz": [(10.0, n_far), (14.0, n_land_and_die), (46.0, n_guest_marker), (60.0, n_guest_woke), (61.0, n_take_all),
+             (63.0, n_guest_marker_gone), (64.0, None)],
     "anzeige": [(8.0, a_marker_check(False)), (8.5, a_down_widget), (10.0, a_down_check), (10.5, a_down_end), (11.5, a_down_gone),
                 (12.0, sleep_at("Ash_Test_P6_Schlafrolle")), (14.0, wake_up), (14.5, lambda: give(host(), "Ash_Wood_Oak", 1)),
                 (15.0, kill_far), (19.5, a_screen_texts), (20.0, a_marker_check(True)), (21.0, None)],
@@ -443,7 +504,7 @@ def tick(dt):
         les.editor_request_end_play()
 
 
-if PART in ("grab", "aufwachen", "boden", "anzeige") and GRAVE is None:
+if GRAVE is None:
     err("BP_AshGrave fehlt")
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps(BEFORE)))
     print(f"{TAG} FAILED")

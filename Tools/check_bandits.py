@@ -774,6 +774,10 @@ def at_check():
     print(f"{TAG} Ausholen: Schlagbeginne {[round(e, 2) for e in edges]}, Treffer {[round(h, 2) for h in hits]}, "
           f"Zeit Schlagbeginn -> Treffer {winds}, Abstand der Treffer {gaps}")
     if len(hits) < 2:
+        b = placed("Kampf_Bandit_A")
+        t = b.get_editor_property("TargetActor")
+        print(f"{TAG} DIAG Ziel {t and t.get_name()}, Bedrohung {b.get_editor_property('ThreatActor')}, Spieler lebt {host().get_editor_property('IsAlive')} "
+              f"Leben {host().get_editor_property('Health')}, Abstand {(b.get_actor_location() - host().get_actor_location()).length():.0f}")
         err(f"Ausholen: zu wenig Treffer gemessen ({len(edges)} Schläge, {len(hits)} Treffer in 10 s)")
     if winds and min(winds) < 0.45:
         err(f"Ausholen: Treffer schon {min(winds):.2f} s nach Schlagbeginn (erwartet ≥ 0,45 s zum Ausweichen)")

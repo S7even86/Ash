@@ -1398,3 +1398,10 @@ git tag slice-loop
 ```
 
 Danach: frischer Prüfer für den ganzen Zweig (`vor-paket-8..HEAD`), Gedächtnis-Einträge („Flaggen-Regel: GameState-Listen statt Actor-Tags“, „Werte je Spieler in BP_AshPlayerValues“), Zweig mit S7even zusammenführen.
+
+## Hinweis aus Paket 7e (10.10.2026)
+
+Grab-Liste (`AshGraves`, Ort `AshGraveLocation`), Aufwachpunkt (`AshWakeSpot`/`AshWakeLocation`/`AshWakeKind`) und gemerkte Ausrüstung
+(`AshKeptEquipment`) stehen am `BP_AshPlayerState` und müssen in Paket 8 gespeichert/geladen werden; die Gräber selbst (`BP_AshGrave`,
+`OwnerState`) ebenso. Den Flaggen-Ort dort mit ablegen (`AshFlagLocation`, repliziert – Kompass/Karte lesen ihn wie das Grab über eine
+`BFL_AshUI`-Funktion statt über Actor-Tags). Netz-Falle für Prüfungen: Netz-Nachrichten aus Python-Aufrufen kommen beim Mitspieler nie an.
