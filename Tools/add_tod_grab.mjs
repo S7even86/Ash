@@ -254,3 +254,205 @@ if (STEPS.includes("aufwachen")) {
   await compile(PS);
   await compile(CH);
 }
+
+if (STEPS.includes("boden")) {
+  const DN = "/Game/Ash/Systems/Combat/AC_AshDowned.AC_AshDowned";
+  const DN_C = `${DN}_C`;
+  const CHAR_C = `${CH}_C`;
+  const tune = { category: "Ash|Tuning" };
+  // Variablen legt setup_tod_grab.py an – Replikation und Kategorie hier ausdrücklich
+  for (const [n, r] of [["bDowned", "RepNotify"], ["DownedStart", "Replicated"], ["ReviveProgress", "Replicated"]])
+    await call("set_variable_replication", { blueprint: { refPath: DN }, variable_name: n, replication: r });
+  for (const n of ["DownedSeconds", "ReviveHoldSeconds", "ReviveHealth", "ReviveRange", "PingInterval", "PingTimeout"])
+    await call("set_variable_category", { blueprint: { refPath: DN }, variable_name: n, category: "Ash|Tuning" });
+  const OWNER = "(Components|GetOwner)";
+  const NOW = "(GameState|GetServerWorldTimeSeconds :self (Game|GetGameState))";
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const OWNCH = body => `(bind ch (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${OWNER})
+    (:then
+      ${body})
+    (:CastFailed))`;
+  const DOWNED_OF = (x, body) => `(bind other (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self ${x} :ComponentClass "${DN_C}"))
+        (:then
+          ${body})
+        (:CastFailed))`;
+
+  await writeFn(DN, "CanGoDown", [], `(fn CanGoDown ()
+  ; Server: am Boden nur im Koop, wenn ein anderer Spieler steht (lebt, nicht am Boden) und man nicht schwimmt (Annahme 6)
+  (Variables|Default|SetAnyStanding false)
+  (bind ch (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${OWNER})
+    (:then
+      (for ps (Class|GameStateBase|GetPlayerArray :self (Game|GetGameState))
+        (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (PlayerState|GetPawn :self ps)
+          (:then
+            (bind p (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (PlayerState|GetPawn :self ps)))
+            (if (!= p ch)
+              (bind od (Class|BPAshPlayerCharacter|AshIsDowned :self p))
+              (if (and (Class|BPCharacterBase|GetIsAlive :self p) (not od))
+                (Variables|Default|SetAnyStanding true))))
+          (:CastFailed)))
+      (return (and (Variables|Default|GetAnyStanding)
+                   (not (AI|Components|NavMovement|IsSwimming (Class|Character|GetCharacterMovement :self ch))))))
+    (:CastFailed
+      (return false))))`);
+
+  await writeFn(DN, "EnterDowned", [], `(fn EnterDowned (Instigator)
+  ; Server: hinlegen statt sterben. Weg A (Vorabtest e): IsAlive aus -> Gegner lassen ab, kein weiterer Schaden, keine Aktionen
+  (Variables|Default|SetLastInstigator Instigator)
+  (Variables|Default|SetDownedStart ${NOW})
+  (Variables|Default|SetReviveProgress 0.0)
+  (Variables|Default|SetHelper 0)
+  ; RepNotify: Setzen auf dem Server ruft OnRep_bDowned dort selbst auf
+  (Variables|Default|SetDowned true)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ServerTick" :Time 0.1 :bLooping true)
+  ${OWNCH(`(Class|BPCharacterBase|SetIsAlive :self ch :IsAlive false)
+      (Interfaces|BPIPlayerCharacter|Interactions|FallAsleepBPI(Message) :self ch)`)})`);
+
+  await writeFn(DN, "OnRep_bDowned", [], `(fn OnRep_bDowned ()
+  ; jeder Rechner: liegend keine Bewegung. Nur falls der Vorabtest zeigt, dass der Kamerastrahl eine schlafende Figur NICHT trifft
+  ; (Schlaf schaltet die Kapsel ab), nach DisableMovement die Zeile
+  ;   (Collision|SetCollisionResponsetoChannel :self (Class|Character|GetMesh :self ch) :Channel "Visibility" :NewResponse "Block")
+  ; einfügen und im else-Zweig auf den gemessenen Ausgangswert zurückstellen. Für das Aufheben selbst ist der Strahl nicht nötig
+  ; (ClientTick sucht die Figur über den Abstand), nur für den Hinweis „Aufhelfen (E halten)“.
+  ${OWNCH(`(if (Variables|Default|GetDowned)
+        (Pawn|Components|CharacterMovement|DisableMovement :self (Class|Character|GetCharacterMovement :self ch))
+        (else
+          (Pawn|Components|CharacterMovement|SetMovementMode :self (Class|Character|GetCharacterMovement :self ch) :NewMovementMode "MOVE_Walking")))`)})`);
+
+  await writeFn(DN, "HelperPing", [], `(fn HelperPing (HelperPC)
+  ; Server: der Helfer hält E (kommt alle PingInterval s über die ESRPG-Interaktion). Neuer Helfer -> Fortschritt von vorn
+  (if (Variables|Default|GetDowned)
+    (Variables|Default|SetHelperLastPing ${NOW})
+    (if (!= HelperPC (Variables|Default|GetHelper))
+      (Variables|Default|SetReviveProgress 0.0)
+      (Variables|Default|SetHelper HelperPC))))`);
+
+  await writeFn(DN, "ServerTick", [], `(fn ServerTick ()
+  ; Server, alle 0,1 s solange am Boden: Ablauf -> Tod; Helfer nah und hält -> Fortschritt, sonst 0; voll -> aufstehen
+  (bind now ${NOW})
+  (if (>= (- now (Variables|Default|GetDownedStart)) ${T("DownedSeconds")})
+    (CallFunction|Expire)
+    (else
+      (bind hp (Pawn|GetControlledPawn :self (Variables|Default|GetHelper)))
+      (bind near (and (Utilities|IsValidClass (Utilities|GetClass hp))
+                      (<= (Transformation|GetDistanceTo :self hp :OtherActor ${OWNER}) ${T("ReviveRange")})))
+      (if (and near (<= (- now (Variables|Default|GetHelperLastPing)) ${T("PingTimeout")}))
+        (Variables|Default|SetReviveProgress (+ (Variables|Default|GetReviveProgress) (/ 0.1 (Math|Float|Max(Float) ${T("ReviveHoldSeconds")} 0.1))))
+        (if (>= (Variables|Default|GetReviveProgress) 1.0)
+          (CallFunction|Revive))
+        (else
+          (Variables|Default|SetReviveProgress 0.0)
+          (Variables|Default|SetHelper 0))))))`);
+
+  await writeFn(DN, "Revive", [], `(fn Revive ()
+  (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "ServerTick")
+  (Variables|Default|SetDowned false)
+  (Variables|Default|SetReviveProgress 0.0)
+  ${OWNCH(`(Class|BPCharacterBase|SetIsAlive :self ch :IsAlive true)
+      (State|ChangeHealth :self ch :Value ${T("ReviveHealth")} :Percent true :InstigatedBy 0)
+      (Interfaces|BPIPlayerCharacter|Interactions|WakeUpBPI(Message) :self ch)`)})`);
+
+  await writeFn(DN, "Expire", [], `(fn Expire ()
+  ; Zeit abgelaufen: richtiger Tod (ESRPG Death -> Grab, Todesbildschirm). Die Figur liegt schon in der Schlaf-Haltung; ESRPG Death
+  ; spielt bei IsSleep keine Tod-Animation, sie bleibt also liegen, bis ESRPG sie entfernt
+  (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "ServerTick")
+  (Variables|Default|SetDowned false)
+  (Variables|Default|SetReviveProgress 0.0)
+  ${OWNCH(`(Interactions|Base|Death :self ch :KillerController (Variables|Default|GetLastInstigator))`)})`);
+
+  await writeFn(DN, "DebugHoldRevive", [], `(fn DebugHoldRevive (Seconds)
+  ; nur Prüfung: so tun, als hielte der eigene Spieler Seconds lang E (ClientTick schickt dann die Pings)
+  (Variables|Default|SetDebugHoldUntil (+ (Utilities|Time|GetGameTimeinSeconds) Seconds)))`);
+
+  await writeFn(DN, "ClientTick", [], `(fn ClientTick ()
+  ; eigener Rechner, alle 0,1 s: E gehalten (oder Prüf-Halten) und ein liegender Mitspieler in Reichweite -> alle PingInterval s
+  ; die ESRPG-Interaktion mit ihm an den Server schicken (Transport wie AC_AshFatigue.RequestWake; geht ohne eigenen Server-Befehl)
+  ${OWNCH(`(if (Pawn|IsLocallyControlled :self ch)
+        (bind pc (Utilities|Casting|CastToBP_PlayerController :Object (Pawn|GetController :self ch))
+          (:then
+            (bind now (Utilities|Time|GetGameTimeinSeconds))
+            (bind held (or (Game|Player|IsInputKeyDown :self pc :Key "E") (< now (Variables|Default|GetDebugHoldUntil))))
+            (if (and held (and (not (Variables|Default|GetDowned)) (>= now (Variables|Default|GetNextPing))))
+              (for a (Actor|GetAllActorsOfClass :ActorClass "${CHAR_C}")
+                (if (and (!= a ch) (<= (Transformation|GetDistanceTo :self a :OtherActor ch) ${T("ReviveRange")}))
+                  (bind od (Class|BPAshPlayerCharacter|AshIsDowned :self a))
+                  (if od
+                    (Variables|Default|SetNextPing (+ now ${T("PingInterval")}))
+                    (Class|BPInteractionComponent|TryInteract(Server) :self (Class|BPPlayerController|GetInteractionComponent :self pc) :Release true :TargetActor a))))))
+          (:CastFailed)))`)})`);
+
+  // Ereignis-Graph des Bauteils: Takt auf jedem Rechner (Ereignis per add_event, nie per DSL neu schreiben)
+  await writeFn(DN, "AshStartClientTick", [], `(fn AshStartClientTick ()
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ClientTick" :Time 0.1 :bLooping true))`);
+  await wireEvent(DN, "ReceiveBeginPlay", "AshStartClientTick");
+  await compile(DN);
+
+  // --- Spielfigur ---
+  await writeFn(CH, "AshHealthZero", [], `(fn AshHealthZero (InstigatedBy)
+  ; Server, Leben auf 0: im Koop am Boden, sonst Tod (ESRPG Death)
+  (bind dn (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self self :ComponentClass "${DN_C}"))
+    (:then
+      (bind can (Class|ACAshDowned|CanGoDown :self dn))
+      (if can
+        (Class|ACAshDowned|EnterDowned :self dn :Instigator InstigatedBy)
+        (else
+          (Interactions|Base|Death :KillerController InstigatedBy))))
+    (:CastFailed
+      (Interactions|Base|Death :KillerController InstigatedBy))))`);
+
+  await writeFn(CH, "ChangeHealth", [], `(fn ChangeHealth (Value Percent InstigatedBy)
+  ; Kopie ESRPG BP_Character_Base.ChangeHealth (Stand V5, 10.10.2026), bei ESRPG-Update abgleichen.
+  ; Ash 7e: bei 0 Leben AshHealthZero statt Death (Koop: am Boden). Task 5 ergänzt: kein Schaden von Mitspielern.
+  (if (Variables|State|Interactions|GetIsAlive)
+    (bind h (Variables|Default|SetAshNewHealth (Math|Float|Clamp(Float) (+ (Variables|State|Health|GetHealth) (select Percent (* Value (Variables|State|Health|GetMaxHealth)) Value)) 0.0 (Variables|State|Health|GetMaxHealth))))
+    (if (!= h (Variables|State|Health|GetHealth))
+      (Variables|State|Health|SetHealth h)
+      (if (<= (Variables|Default|GetAshNewHealth) 0.0)
+        (CallFunction|AshHealthZero :InstigatedBy InstigatedBy)
+        (return true)
+        (else
+          (return true))))))`);
+
+  await writeFn(CH, "AshIsDowned", [], `(fn AshIsDowned ()
+  (bind dn (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self self :ComponentClass "${DN_C}"))
+    (:then
+      (return (Class|ACAshDowned|GetDowned :self dn)))
+    (:CastFailed
+      (return false))))`);
+
+  await writeFn(CH, "TryInteract", [], `(fn TryInteract (Release PlayerController)
+  ; Kopie ESRPG BP_Character_Base.TryInteract (Stand V5, 10.10.2026), bei ESRPG-Update abgleichen. Ash 7e: liegt diese Figur am
+  ; Boden, ist jede Interaktion eines anderen Spielers ein „E gehalten“-Ping zum Aufheben
+  (bind down (CallFunction|AshIsDowned))
+  (if down
+    (bind dn (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self self :ComponentClass "${DN_C}"))
+      (:then
+        (Class|ACAshDowned|HelperPing :self dn :HelperPC PlayerController)
+        (return true))
+      (:CastFailed
+        (return false)))
+    (else
+      (if Release
+        (bind _caninteract (Interfaces|BPIInteractionObject|CheckCanInteractBPI(Message) self PlayerController))
+        (if (and _caninteract (Interactions|Base|IsCanInteract))
+          (Interfaces|BPIPlayer|Interactions|TrytoStartDialogueBPI(Message) PlayerController (Variables|Settings|AI|GetDialogueHandle) self)
+          (return true)
+          (else
+            (return false)))
+        (else
+          (return false))))))`);
+
+  await writeFn(CH, "CheckCanInteract_BPI", [], `(fn CheckCanInteract_BPI (PlayerController)
+  ; Kopie ESRPG BP_Character_Base (Stand V5, 10.10.2026) + Ash 7e: am Boden darf jeder interagieren (Aufhelfen)
+  (bind down (CallFunction|AshIsDowned))
+  (return (or down (and (Variables|State|Interactions|GetIsAlive) (GameLibrary|Utility|HandleIsValid (Variables|Settings|AI|GetDialogueHandle))))))`);
+
+  await writeFn(CH, "GetInteractionText_BPI", [], `(fn GetInteractionText_BPI (PlayerController)
+  ; Kopie ESRPG BP_Character_Base (Stand V5, 10.10.2026) + Ash 7e: am Boden „Aufhelfen (E halten)“
+  (bind down (CallFunction|AshIsDowned))
+  (if down
+    (return (Utilities|Text|MakeTextfromStringTable(Advanced) :TableId "/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI" :Key "downed_revive"))
+    (else
+      (return (select (GameLibrary|Utility|HandleIsValid (Variables|Settings|AI|GetDialogueHandle)) "NSLOCTEXT(\\"[A0F7F3094D3AC1D3D83D6B96A7E2AECC]\\", \\"83955B604E8DABD8E7F42CAB1B8A3FCD\\", \\"Talk\\")" "")))))`);
+  await compile(CH);
+}

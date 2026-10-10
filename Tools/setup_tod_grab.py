@@ -137,6 +137,45 @@ if "aufwachen" in PARTS:
     bel.compile_blueprint(ch)
     SAVE += [PSTATE, PLAYER, "/Game/Ash/Systems/Survival/AC_AshFatigue"]
 
+if "boden" in PARTS:
+    DOWNED = "/Game/Ash/Systems/Combat/AC_AshDowned"
+    if not eal.does_asset_exist(DOWNED):
+        f = unreal.BlueprintFactory()
+        f.set_editor_property("parent_class", unreal.ActorComponent)
+        tools.create_asset("AC_AshDowned", "/Game/Ash/Systems/Combat", None, f)
+    dn = unreal.load_asset(DOWNED)
+    ensure_vars(dn, [("bDowned", BOOL), ("DownedStart", FLOAT), ("ReviveProgress", FLOAT), ("Helper", PCON),
+                     ("HelperLastPing", FLOAT), ("LastInstigator", CONTROLLER), ("bAnyStanding", BOOL),
+                     ("NextPing", FLOAT), ("DebugHoldUntil", FLOAT),
+                     ("DownedSeconds", FLOAT), ("ReviveHoldSeconds", FLOAT), ("ReviveHealth", FLOAT), ("ReviveRange", FLOAT),
+                     ("PingInterval", FLOAT), ("PingTimeout", FLOAT)])
+    ensure_functions(dn, [("CanGoDown", [], [("bCan", BOOL)]), ("EnterDowned", [("Instigator", CONTROLLER)], []),
+                          ("HelperPing", [("HelperPC", PCON)], []), ("ServerTick", [], []), ("Revive", [], []), ("Expire", [], []),
+                          ("OnRep_bDowned", [], []), ("ClientTick", [], []), ("AshStartClientTick", [], []),
+                          ("DebugHoldRevive", [("Seconds", FLOAT)], [])])
+    bel.compile_blueprint(dn)
+    defaults(DOWNED, {"DownedSeconds": 30.0, "ReviveHoldSeconds": 3.0, "ReviveHealth": 0.25, "ReviveRange": 250.0,
+                      "PingInterval": 0.25, "PingTimeout": 0.5})
+    ch = unreal.load_asset(PLAYER)
+    handles = sds.k2_gather_subobject_data_for_blueprint(ch)
+    names = [sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(x)).get_name().replace("_GEN_VARIABLE", "")
+             for x in handles if sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(x))]
+    if "AshDowned" not in names:
+        hnd, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=dn.generated_class(), blueprint_context=ch))
+        if not sdl.is_handle_valid(hnd):
+            raise RuntimeError(f"{TAG}: AshDowned nicht angehängt: {fail}")
+        sds.rename_subobject(hnd, unreal.Text("AshDowned"))
+    # Bauteil repliziert (sonst kommt bDowned beim Mitspieler nie an – 10.10. gemessen)
+    for x in sds.k2_gather_subobject_data_for_blueprint(ch):
+        o = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(x), ch)
+        if o and o.get_name().replace("_GEN_VARIABLE", "") == "AshDowned":
+            o.set_is_replicated(True)
+            print(f"{TAG} AshDowned repliziert: {o.get_editor_property('replicates')}")
+    ensure_vars(ch, [("AshNewHealth", FLOAT)])
+    ensure_functions(ch, [("AshHealthZero", [("InstigatedBy", CONTROLLER)], []), ("AshIsDowned", [], [("bDown", BOOL)])])
+    bel.compile_blueprint(ch)
+    SAVE += [DOWNED, PLAYER]
+
 for path in dict.fromkeys(SAVE):
     a = unreal.load_asset(path)
     a.modify()

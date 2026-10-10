@@ -247,6 +247,69 @@ def remove_spot():
     st["m"]["spot"].call_method("K2_DestroyActor")
 
 
+def downed(p):
+    return comp(p, "AshDowned")
+
+
+def b_setup():
+    host().set_actor_location(TOD_ROOM, False, True)
+    mate().set_actor_location(TOD_ROOM + unreal.Vector(150, 0, 0), False, True)
+
+
+def b_fall(who):
+    def f():
+        p = host() if who == "host" else mate()
+        st["m"]["down"] = p
+        p.call_method("ChangeHealth", (-100000.0, False, None))
+    return f
+
+
+def b_is_down(expect, label_):
+    def f():
+        p = st["m"]["down"]
+        d = downed(p)
+        ok(d.get_editor_property("bDowned") == expect, label_, f"(bDowned {d.get_editor_property('bDowned')})")
+    return f
+
+
+def b_hold(seconds):
+    # Helfer = der jeweils andere; DebugHoldRevive wirkt im Fenster des Helfers wie gehaltenes E (Blueprint-Timer -> Netzweg)
+    def f():
+        p = st["m"]["down"]
+        helper_srv = mate() if p == host() else host()
+        if helper_srv.is_locally_controlled():
+            downed(helper_srv).call_method("DebugHoldRevive", (seconds,))
+        else:
+            cp = unreal.GameplayStatics.get_player_controller(cli(), 0).get_controlled_pawn()
+            downed(cp).call_method("DebugHoldRevive", (seconds,))
+    return f
+
+
+def b_revived():
+    p = st["m"]["down"]
+    hp, mx = p.get_editor_property("Health"), p.get_editor_property("MaxHealth")
+    ok(not downed(p).get_editor_property("bDowned") and p.get_editor_property("IsAlive"), "aufgehoben: steht wieder")
+    ok(abs(hp - 0.25 * mx) < 1.0, "aufgehoben mit 25 % Leben", f"({hp:.0f}/{mx:.0f})")
+
+
+def b_progress_zero():
+    ok(downed(st["m"]["down"]).get_editor_property("ReviveProgress") == 0.0, "losgelassen: Fortschritt 0",
+       str(downed(st["m"]["down"]).get_editor_property("ReviveProgress")))
+
+
+def b_dead():
+    p = st["m"]["down"]
+    ok(not p.get_editor_property("IsAlive") and not downed(p).get_editor_property("bDowned"), "Zeit abgelaufen: tot")
+    ok(len(graves()) >= 1, "Tod nach Ablauf: Grab angelegt")
+
+
+def b_swim_or_alone():
+    # Review Focus 4: der andere liegt selbst am Boden -> wer jetzt fällt, stirbt sofort
+    p = mate() if st["m"]["down"] == host() else host()
+    p.call_method("ChangeHealth", (-100000.0, False, None))
+    ok(not downed(p).get_editor_property("bDowned") and not p.get_editor_property("IsAlive"), "niemand kann helfen: sofort Tod")
+
+
 PARTS = {
     # Wiedereinstieg macht der Todesbildschirm nach 13 s selbst (kein Respawn von Hand: das Menü bliebe offen und weckte später
     # ein zweites Mal); darum je Tod mindestens 14 s warten
@@ -260,6 +323,13 @@ PARTS = {
                   (46.0, woke_near("bett", 300)),
                   (47.0, sleep_at("Ash_Test_P6_Schlafrolle")), (49.0, wake_up), (49.5, remove_spot), (50.0, kill_far),
                   (51.0, kind_is(0)), (65.0, woke_near("start", 400)), (66.0, None)],
+    "boden": [(10.0, b_setup), (11.0, lambda: give(host(), "Ash_Wood_Oak", 1)), (12.0, b_fall("host")), (12.5, b_is_down(True, "Koop: am Boden statt Tod")),
+              (13.0, b_hold(4.0)), (17.5, b_revived),                                     # Fall 1: aufheben
+              (18.0, b_fall("host")), (18.5, b_hold(1.5)), (21.0, b_progress_zero),       # Fall 3: loslassen
+              (21.5, b_is_down(True, "nach Loslassen weiter am Boden")),
+              (52.0, b_dead),                                                            # Fall 2: 30 s abgelaufen (Start 18.0)
+              (63.0, b_fall("mate")), (63.5, b_is_down(True, "Mitspieler am Boden")),     # Host wacht bei ~61 s auf (Todesbildschirm)
+              (64.0, b_swim_or_alone), (66.0, None)],                                     # Fall 4
 }
 STEPS = PARTS[PART]
 
@@ -288,7 +358,7 @@ def tick(dt):
         les.editor_request_end_play()
 
 
-if PART in ("grab", "aufwachen") and GRAVE is None:
+if PART in ("grab", "aufwachen", "boden") and GRAVE is None:
     err("BP_AshGrave fehlt")
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps(BEFORE)))
     print(f"{TAG} FAILED")

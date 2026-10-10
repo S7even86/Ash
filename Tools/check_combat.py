@@ -12,6 +12,7 @@
 #   ohne Ausdauer keine Rolle (während eines Angriffs: Handtest); Mitspieler rollt über den Server-Befehl; Tod während der Rolle
 #   lässt die Figur unverwundbar-tot (bCanBeDamaged bleibt aus).
 # Teil „Richtung“ (Play, Task 7): Treffer von vorn/hinten/links/rechts spielen die passende Treffer-Animation (Host).
+import json
 import unreal
 
 TAG = "ASH-COMBATCHECK"
@@ -786,6 +787,7 @@ def tick(dt):
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
+            CFG.call_method("SetSectionProperties", (*SEC, json.dumps(BEFORE)))
             print(f"{TAG} grösstes Bild-Delta im Spiel {st.get('dmax', 0.0):.3f} s, im Schnitt {st.get('frames', 0) / max(st['t'], 1e-3):.0f} Bilder/s")
             print(f"{TAG} {'PASSED' if not st['errs'] else 'FAILED'} ({len(st['errs'])} Fehler)")
         return
@@ -804,6 +806,11 @@ def tick(dt):
 if st["errs"]:
     print(f"{TAG} FAILED ({len(st['errs'])} Fehler)")
 else:
+    # 2 verbundene Fenster nur für den Lauf (S7even stellt für Koop auf Standalone – dann fehlt der Mitspieler; 10.10.)
+    CFG = unreal.get_default_object(unreal.ConfigSettingsToolset)
+    SEC = ("Editor", "LevelEditor", "PlayIn")
+    BEFORE = json.loads(CFG.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
+    CFG.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"})))
     les.editor_request_begin_play()
     h = unreal.register_slate_post_tick_callback(tick)
     print(f"{TAG} gestartet")
