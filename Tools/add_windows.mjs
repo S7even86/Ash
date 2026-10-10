@@ -1436,7 +1436,16 @@ if (step("hud")) {
   (CallFunction|AshStyleWindows)
   (Variables|Interaction|SetIsFocusable true)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "WatchWindows" :Time 0.1 :bLooping true)
-  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "HotbarTint" :Time 0.5 :bLooping true))`);
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "HotbarTint" :Time 0.5 :bLooping true)
+  ; 10.10.: Host gibt die Spielerzahl der Welt („Welt eröffnen“) über den GameState an alle (Pausemenü „Gruppe · n von m“)
+  (bind gs (Utilities|Casting|CastToBP_AshGameState :Object (Game|GetGameState))
+    (:then
+      (if (Networking|HasAuthority :self gs)
+        (bind agi (Utilities|Casting|CastToBP_AshGameInstance :Object (Game|GetGameInstance))
+          (:then
+            (Class|BPAshGameState|SetAshMaxPlayers :self gs :AshMaxPlayers (Class|BPAshGameInstance|GetHostMaxPlayers :self agi)))
+          (:CastFailed))))
+    (:CastFailed)))`);
   await ensureFn(WBP, "HotbarTint");
   await writeFn(WBP, "HotbarTint", `(fn HotbarTint ()
   ; alle 0,5 s: Bauteile in der Schnellleiste getönt (BFL_AshUI.StyleSlot)
@@ -2114,13 +2123,20 @@ if (step("hud")) {
     (bind inv (Container|Items|GetItemList :self ${BPI("GetInventoryContainer", OWNER)}))
     (bind station (CallFunction|StationContainer))
     (Variables|Default|SetTmpInt Limit)
-    (for r required
-      (bind (handle amount charges dur decay) (Utilities|Struct|BreakSTRItem r))
-      (bind (table rowName) (Utilities|Struct|BreakDataTableRowHandle handle))
-      (bind (have found) (Utilities|Map|Find inv rowName))
-      (bind (more found2) (Utilities|Map|Find (select ${VALID("station")} (Container|Items|GetItemList :self station) inv) rowName))
-      (bind total (+ have (select ${VALID("station")} more 0)))
-      (Variables|Default|SetTmpInt (Math|Integer|Min(Integer) ${HV("TmpInt")} (/ total (Math|Integer|Max(Integer) amount 1)))))
+    ; 10.10.: ohne Station nur das Inventar – „select“ wertet beide Seiten aus, GetItemList auf leerem Fach warf „Accessed None“
+    (if ${VALID("station")}
+      (for r required
+        (bind (handle amount charges dur decay) (Utilities|Struct|BreakSTRItem r))
+        (bind (table rowName) (Utilities|Struct|BreakDataTableRowHandle handle))
+        (bind (have found) (Utilities|Map|Find inv rowName))
+        (bind (more found2) (Utilities|Map|Find (Container|Items|GetItemList :self station) rowName))
+        (Variables|Default|SetTmpInt (Math|Integer|Min(Integer) ${HV("TmpInt")} (/ (+ have more) (Math|Integer|Max(Integer) amount 1)))))
+      (else
+        (for r required
+          (bind (handle amount charges dur decay) (Utilities|Struct|BreakSTRItem r))
+          (bind (table rowName) (Utilities|Struct|BreakDataTableRowHandle handle))
+          (bind (have found) (Utilities|Map|Find inv rowName))
+          (Variables|Default|SetTmpInt (Math|Integer|Min(Integer) ${HV("TmpInt")} (/ have (Math|Integer|Max(Integer) amount 1)))))))
     (if (> ${HV("TmpInt")} 0)
       (Interfaces|BPIPlayer|ItemsAndResources|StartCraftingBPI(Message) :self ${OWNER} :Blueprint bp :Amount ${HV("TmpInt")}))))`);
   await ensureFn(WBP, "RepairAllAtBench");
@@ -2283,12 +2299,9 @@ if (step("hud")) {
           (bind handled (CallFunction|WindowKey :Action action))
           (return handled))))))))`);
   await writeFn(WBP, "Sweep", `(fn Sweep ()
-  ; alle 0,25 s bei offenem Fenster: dynamisch erzeugte ESRPG-Widgets (Tooltips, Meldungsfenster) in Ash-Optik, dann der
-  ; Fenster-Teil (SweepWindow); Läufe zählen
+  ; alle 0,25 s bei offenem Fenster: Fenster-Teil (SweepWindow); Läufe zählen. Tooltips und Meldungsfenster färbte der Sweep früher
+  ; um (GetAllWidgetsOfClass je Klasse) – seit 10.10. sind die ESRPG-Vorlagen selbst in Ash-Optik (Tools/restyle_esrpg_templates.mjs)
   (Variables|Default|SetSweepRuns (+ (Variables|Default|GetSweepRuns) 1))
-  ${["Elements/UI_ItemToolTip", "Elements/UI_DescriptionToolTip", "Elements/UI_ToolTip", "Elements/UI_SkillToolTip",
-    "Elements/UI_AbilityItemToolTip", "Elements/UI_StatusEffectToolTip", "Menus/UI_MessageBox"].map(p => `(for w (Widget|GetAllWidgetsOfClass :WidgetClass "${UIDIR}/${p}.${p.split("/")[1]}_C" :TopLevelOnly false)
-    (CallFunction|Restyle :Root w :Scope "${SCOPE_WIN}"))`).join("\n  ")}
   (CallFunction|SweepWindow))`);
   await writeFn(WBP, "SweepWindow", `(fn SweepWindow ()
   ; Fenster-Teil des Sweeps: Kopfzeile, Inventar (Tönung, markierter Platz, Werte), Tagebuch (Liste, Detail), Karte (Marken),

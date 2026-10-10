@@ -17,6 +17,7 @@ cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients"
 CRAFT_CLS = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_CraftingComponent").generated_class()
 CC_CLS = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent").generated_class()
 PROF_CLS = unreal.load_asset("/Game/Ash/Systems/Crafting/AC_AshProfessions").generated_class()
+BFL_UI = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BFL_AshUI").generated_class())
 BEUTE = 8
 errs, st = [], {"t": 0.0, "i": 0}
 
@@ -100,7 +101,11 @@ def check(label):
             ok = False
         else:
             par = loot.get_parent()
-            size = loot.get_cached_geometry().get_local_size()
+            # Größe über BFL_AshUI.ScreenRect (FGeometry ist aus Python nicht lesbar, Muster check_hud.py)
+            try:
+                _pos, size = BFL_UI.call_method("ScreenRect", (w(), loot))
+            except Exception:
+                _pos, size = BFL_UI.call_method("ScreenRect", (loot, w()))
             info.update({"Kistenfach": loot.get_class().get_name(), "sichtbar": vis(loot), "Eltern": par.get_name() if par else None,
                          "Größe": (round(size.x), round(size.y))})
             # hängt das Fach noch im Stationskasten (unsichtbar) oder ohne Eltern, ist es nicht zu sehen

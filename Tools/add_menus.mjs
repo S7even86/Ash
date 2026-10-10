@@ -798,6 +798,7 @@ const HUDCINE = on => `(bind hudActor (Utilities|Casting|CastToBP_HUD_Game :Obje
 
 if (step("menus")) {
   await ensureVar(BPP("WBP_AshPauseMenu"), "GroupText", "text", null, "Array");
+  await ensureVar(BPP("WBP_AshPauseMenu"), "TmpMax", "int");   // 10.10.: Spielerzahl der Welt (RefreshGroup)
   await ensureVar(BPP("WBP_AshPauseMenu"), "SubOpen", "bool");
   for (const b of ["WBP_AshMainMenu", "WBP_AshPauseMenu"]) await ensureVar(BPP(b), "Pending", "name");
   await ensureVar(BPP("WBP_AshMainMenu"), "WasBlocked", "bool");   // Fokus nur beim Übergang holen (09.10.)
@@ -1083,9 +1084,11 @@ if (step("menus")) {
   ${LIST_KEYS}
   (return (Widget|EventReply|Handled)))`);
     await writeFn(BPP(B), "RefreshGroup", `(fn RefreshGroup ()
-  ; Gruppe · n von 4: Name, Host-Zeichen, Ort (BFL_AshUI.GetPlaceName); freie Plätze
+  ; Gruppe · n von m: Name, Host-Zeichen, Ort (BFL_AshUI.GetPlaceName); freie Plätze bis zur Spielerzahl der Welt
+  ; (BP_AshGameState.AshMaxPlayers, vom Host gesetzt; 0 = unbekannt -> 4)
   (Utilities|Array|Clear ${HV("GroupText")})
   (bind players (Class|GameStateBase|GetPlayerArray :self (Game|GetGameState)))
+  (Variables|Default|SetTmpMax 4)
   (for i (range (Utilities|Array|Length players))
     (bind ps (Utilities|Array|Get(acopy) players i))
     (bind pawn (PlayerState|GetPawn :self ps))
@@ -1094,9 +1097,18 @@ if (step("menus")) {
       (Utilities|Array|Add ${HV("GroupText")} ${TXT(CAT("who", '"  —  "', STR("(Class|BFLAshUI|GetPlaceName :Location (Transformation|GetActorLocation :self pawn))")))})
       (else
         (Utilities|Array|Add ${HV("GroupText")} ${TXT("who")}))))
-  (for j (range (Utilities|Array|Length players) 4)
-    (Utilities|Array|Add ${HV("GroupText")} ${ST("me_free")}))
-  (Class|WBPAshMenuBand|SetGroup :self ${HV("Band")} :Rows ${HV("GroupText")} :Title ${TXT(FMT("me_group", ISTR("(Utilities|Array|Length players)")))}))`);
+  ; Spielerzahl zuletzt (der Typ-Test verzweigt; danach darf nichts mehr folgen)
+  (bind gs (Utilities|Casting|CastToBP_AshGameState :Object (Game|GetGameState))
+    (:then
+      (if (> (Class|BPAshGameState|GetAshMaxPlayers :self gs) 0)
+        (Variables|Default|SetTmpMax (Class|BPAshGameState|GetAshMaxPlayers :self gs)))
+      (for j (range (Utilities|Array|Length players) (Variables|Default|GetTmpMax))
+        (Utilities|Array|Add ${HV("GroupText")} ${ST("me_free")}))
+      (Class|WBPAshMenuBand|SetGroup :self ${HV("Band")} :Rows ${HV("GroupText")} :Title ${TXT(FMT("me_group_n", ISTR("(Utilities|Array|Length players)"), ISTR("(Variables|Default|GetTmpMax)")))}))
+    (:CastFailed
+      (for j (range (Utilities|Array|Length players) (Variables|Default|GetTmpMax))
+        (Utilities|Array|Add ${HV("GroupText")} ${ST("me_free")}))
+      (Class|WBPAshMenuBand|SetGroup :self ${HV("Band")} :Rows ${HV("GroupText")} :Title ${TXT(FMT("me_group_n", ISTR("(Utilities|Array|Length players)"), ISTR("(Variables|Default|GetTmpMax)")))}))))`);
     await writeFn(BPP(B), "AshToMainMenu", `(fn AshToMainMenu ()
   (Interfaces|BPIGameInstance|LevelTransitions|OpenMainMenuLevelBPI(Message) :self ${GI}))`);
     await writeFn(BPP(B), "AshQuitGame", `(fn AshQuitGame ()
@@ -1298,8 +1310,9 @@ if (step("menus") || step("loading")) {
 if (step("core")) {
   const AGIP = CORE("BP_AshGameInstance");
   // Override-Graph frisch anlegen: nach einem zweiten Schreiben mit mehreren return-Knoten ließ der DSL keine Variablen-Knoten
-  // mehr zu („GetLoadingScreen does not exist“, 08.10.)
-  editorPy(`import unreal
+  // mehr zu („GetLoadingScreen does not exist“, 08.10.). Nur wenn die Funktion in diesem Lauf auch geschrieben wird (10.10.: ein
+  // ONLYFN-Lauf für eine andere Funktion ließ sie leer zurück → ESRPG-Ladebildschirm)
+  if (!ONLYFN || ONLYFN.includes("BP_AshGameInstance.AddLoadingScreen")) editorPy(`import unreal
 bel = unreal.BlueprintEditorLibrary
 bp = unreal.load_asset("/Game/Ash/Core/BP_AshGameInstance")
 bel.remove_function_graph(bp, "AddLoadingScreen")
@@ -1404,6 +1417,8 @@ bel.add_function_override(bp, "AddLoadingScreen")
   for (const f of ["SliceEndStart", "AshTestSliceEnd"]) await ensureFn(GSP, f);
   // Weltzustand des Slice-Endes (Paket 12 setzt ihn; Prüfung setzt ihn an der Instanz)
   for (const v of ["LeaderSpared", "LeaderKilled"]) await call("set_variable_instance_editable", { blueprint: { refPath: GSP }, variable_name: v, instance_editable: true });
+  // 10.10.: Spielerzahl der Welt (Host-Wahl „Welt eröffnen“) an alle Mitspieler – setzt WBP_AshHUD.AshBuild auf dem Host
+  await call("set_variable_replication", { blueprint: { refPath: GSP }, variable_name: "AshMaxPlayers", replication: "Replicated" });
   await writeFn(GSP, "SliceEndStart", `(fn SliceEndStart ()
   ; Slice-Ende (Quest 8, Paket 12): WBP_AshSliceEnd beim lokalen Spieler. Multicast-Flag lässt sich weder per DSL noch per Python
   ; setzen (Tools/ash_rpc.mjs-Weg über die Editor-Oberfläche) – Paket 12 ruft es je Spieler (oder setzt das Flag), siehe Bericht

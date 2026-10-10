@@ -193,6 +193,7 @@ me_yes,Ja,Yes
 me_cancel,Abbrechen,Cancel
 me_running,Spiel läuft weiter,Game keeps running
 me_group,Gruppe · {0} von 4,Group · {0} of 4
+me_group_n,Gruppe · {0} von {1},Group · {0} of {1}
 me_free,Platz frei,Free slot
 me_invite,Einladen über die Steam-Freundesliste,Invite via the Steam friends list
 me_onlyhost,nur der Host,host only

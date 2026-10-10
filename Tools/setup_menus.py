@@ -189,7 +189,8 @@ ensure_functions(BFLS, f"{CORE}/BFL_AshSettings", [
     ("GetAshValue", False, [("Key", NAME)], [("Value", FLOAT)]), ("SetAshValue", False, [("Key", NAME), ("Value", FLOAT)], []),
     ("ApplyAshValues", False, [], []), ("TextScale", False, [], [("Scale", FLOAT)])])
 GS = unreal.load_asset(f"{CORE}/BP_AshGameState")
-ensure_vars(GS, f"{CORE}/BP_AshGameState", [("SliceFeedbackUrl", STRING), ("LeaderSpared", BOOL), ("LeaderKilled", BOOL)])
+ensure_vars(GS, f"{CORE}/BP_AshGameState", [("SliceFeedbackUrl", STRING), ("LeaderSpared", BOOL), ("LeaderKilled", BOOL),
+                                             ("AshMaxPlayers", INT)])   # 10.10.: Spielerzahl der Welt (Host setzt, repliziert; add_menus core)
 for bp in [MAIN, PAUSE, GI, SS, BFLS, GS] + [L(n) for n in W]:
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 cdo_set(f"{CORE}/BP_AshSettingsSave", {n: v for n, _, v in SETFIELDS})
