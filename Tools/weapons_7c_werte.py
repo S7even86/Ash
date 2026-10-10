@@ -87,22 +87,36 @@ def release(pawn, slot):
     pawn.call_method("CheckChargeRelease")
 
 
-def charge_client(pawn, slot):
-    raise RuntimeError("Client-Weg misst Task 4 im Zwei-Spieler-Lauf (Ruling Task 1)")
-
-
-def release_client(pawn, slot):
-    raise RuntimeError("Client-Weg misst Task 4 im Zwei-Spieler-Lauf (Ruling Task 1)")
-
-
 def pickup(pawn, item_actor):
     # wie E (Interaktion beim Loslassen): ESRPG TryInteract_BPI(Release, PlayerController) auf dem Server
     item_actor.call_method("TryInteract_BPI", (True, pawn.get_controller()))
 
 
-def pickup_client(pawn, item_actor):
-    raise RuntimeError("Client-Weg misst Task 4 im Zwei-Spieler-Lauf (Ruling Task 1)")
+def _mgr(pc):
+    return [x for x in pc.get_components_by_class(unreal.ActorComponent) if "PlayerManager" in x.get_class().get_name()][0]
 
 
-def take_all(pawn, container_actor):
-    raise RuntimeError("Beutebehälter-Aufruf misst Task 6 (Banditen haben heute keine Beute, kein Behälter zum Messen)")
+# Mitspieler-Wege (Task 7): was beim Server ankommt, wenn der Mitspieler klickt – Aufruf an der SERVER-Kopie seines Spieler-Controllers
+# (Rumpf der ESRPG-Netz-Ereignisse „… (Server)“ = Funktionen „…_Server“ des BP_PlayerManagerComponent). Den Netz-Befehl selbst kann
+# Python nicht als Mitspieler auslösen (10.10. gemessen: Aufrufe aus der Mitspieler-Welt kommen nicht an) – den prüft der Koop-Handtest.
+def aim_client(pc, slot):
+    _mgr(pc).call_method("TryHotbarSlotSubInteraction_Server", (False, slot))     # schaltet Zielen um
+
+
+def charge_client(pc, slot):
+    _mgr(pc).call_method("TryHotbarSlotMainInteraction_Server", (False, slot))
+
+
+def release_client(pc, slot):
+    _mgr(pc).call_method("TryHotbarSlotMainInteraction_Server", (True, slot))
+
+
+def pickup_client(pc, item_actor):
+    _mgr(pc).call_method("TryPickUpItem_Server", (item_actor,))
+
+
+def take_all(pc, container_actor):
+    # Beutebehälter öffnen und alles nehmen (ESRPG OpenContainer_Server + TakeAllFromContainer_Server)
+    cont = next(x for x in container_actor.get_components_by_class(unreal.ActorComponent) if "Container" in x.get_class().get_name())
+    _mgr(pc).call_method("OpenContainer_Server", (cont,))
+    _mgr(pc).call_method("TakeAllFromContainer_Server")

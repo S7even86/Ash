@@ -1208,5 +1208,95 @@
   "status": "offen",
   "notiz": "",
   "quelle": "Eigene Gegenstands-Blueprints 10.10."
+ },
+ {
+  "id": "w7-schwert",
+  "text": "Schwert in der Hand",
+  "raum": "Ausrüstung",
+  "erwartet": "Schwert (Weapon_Pack) in die Hand: Griff sitzt, Größe passt (Ich- und Schulter-Sicht), Schlag trifft die Puppe.",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7-axt",
+  "text": "Kampfaxt in der Hand",
+  "raum": "Ausrüstung",
+  "erwartet": "Kampfaxt (große Axt, beidhändig, Haltung wie eine Stangenwaffe): Modell und Haltung ok? Fühlt sie sich stärker an als das Schwert? Fällt auch Bäume (Holzschaden wie das Eisenbeil).",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7-pfeil",
+  "text": "Pfeil im Flug, am Boden, auf der Sehne",
+  "raum": "Kampf",
+  "erwartet": "Bogen spannen: auf der Sehne das neue Pfeil-Modell; im Flug und am Boden ebenfalls; Spitze zeigt nach vorn.",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7-stecken",
+  "text": "Pfeile stecken und lassen sich aufheben",
+  "raum": "Kampf",
+  "erwartet": "In Wand, Boden, Baum schießen: der Pfeil steckt mit der Spitze voran, mit E aufheben (+1 Pfeil); etwa jeder zehnte bricht in Stücke; steckende Pfeile verschwinden nach 10 Minuten.",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7-figur",
+  "text": "Pfeil in einen Banditen",
+  "raum": "Kampf",
+  "erwartet": "Pfeil in einen Banditen: er fällt zu Boden (aufhebbar) oder bricht (etwa jeder vierte), nichts schwebt.",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7-beute",
+  "text": "Banditen-Beute",
+  "raum": "Kampf",
+  "erwartet": "Banditen töten: Jutesack am Todesort; Nahkämpfer Münzen, manchmal Schwert/Essen/Leinen; Bogenschütze Münzen, Pfeile, manchmal Bogen; Anführer Münzen, oft Kampfaxt/Schwert – Waffen beschädigt.",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7-reparatur",
+  "text": "Beute-Waffe reparieren",
+  "raum": "Herstellen",
+  "erwartet": "Beschädigte Waffe aus der Beute in die Werkbank legen, Material dazu, reparieren: volle Haltbarkeit, Kosten im Hinweis. Auch der Bogen lässt sich jetzt reparieren.",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7-koop",
+  "text": "Mitspieler: Pfeile und Beute",
+  "raum": "Start",
+  "erwartet": "Mit zweitem Spieler: beide sehen steckende Pfeile am selben Ort; der Mitspieler kann schießen, Pfeile aufheben und einen Beutesack leeren.",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7-reparierbar",
+  "text": "Messer, Schärfstein, Fackel reparierbar?",
+  "raum": "Herstellen",
+  "erwartet": "Frage: Messer und Schärfstein (und die Fackel) lassen sich an der Werkbank NICHT reparieren (in ESRPG so eingestellt). Soll das so bleiben?",
+  "gruppe": "Waffen 7c",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7c Waffen und Pfeil 10.10."
  }
 ]

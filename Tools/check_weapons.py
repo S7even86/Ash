@@ -649,6 +649,134 @@ def bt_check():
 
 PARTS["beute"] = [(8.0, bt_kill), (12.0, bt_check), (12.5, None)]
 
+
+# ---------------------------------------------------------------- Teil koop (2 Spieler, nur zum Paket-Abschluss, Task 7)
+# Host und Mitspieler schießen je 2 Pfeile (Mitspieler: was beim Server ankommt, siehe weapons_7c_werte); steckende
+# Pfeile gibt es in beiden Welten an derselben Stelle (≤ 5 cm); der Mitspieler hebt einen Pfeil auf (+1, beim Server weg); er sieht
+# das Bandit-Schwert als BP_AshSword ohne ESRPG-Modell und nimmt die Beute eines getöteten Banditen (Münzen dazu).
+def mate_pc():
+    return [p for p in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.PlayerController) if p != host_pc()][0]
+
+
+def mate_client_pc():
+    # Server-Kopie des Mitspieler-Controllers (siehe weapons_7c_werte: Mitspieler-Wege); die Anzeige prüft worlds()[1]
+    return mate_pc()
+
+
+def co_start():
+    pf_start()
+    mpc = mate_pc()
+    mp = mpc.get_controlled_pawn()
+    give(mp, "Weapon_Bow", 1)
+    give(mp, "Ammo_Arrow", 5)
+    st["m"]["mate_slot"] = equip(mpc, "Weapon_Bow")
+    mp.set_actor_location(SPOT_PLAYER + unreal.Vector(150.0, 0.0, 0.0), False, True)
+    face(mp, SPOT_WALL + unreal.Vector(150.0, 0.0, 0.0))
+    # die Blickrichtung des Mitspielers bestimmt sein eigenes Fenster (Client) – dort ebenfalls setzen
+    cpc = unreal.GameplayStatics.get_player_controller(worlds()[1], 0)
+    cpc.set_control_rotation(unreal.MathLibrary.find_look_at_rotation(SPOT_PLAYER + unreal.Vector(150.0, 0.0, 0.0), SPOT_WALL + unreal.Vector(150.0, 0.0, 0.0)))
+    st["m"]["mate_a0"] = count(mp, "Ammo_Arrow")
+
+
+def co_aim():
+    pf_aim()
+    aim_client(mate_client_pc(), st["m"]["mate_slot"])
+
+
+def co_charge():
+    cpc = unreal.GameplayStatics.get_player_controller(worlds()[1], 0)
+    cpc.set_control_rotation(unreal.MathLibrary.find_look_at_rotation(SPOT_PLAYER + unreal.Vector(150.0, 0.0, 0.0), SPOT_WALL + unreal.Vector(150.0, 0.0, 0.0)))
+    charge_client(mate_client_pc(), st["m"]["mate_slot"])
+
+
+def co_release():
+    release_client(mate_client_pc(), st["m"]["mate_slot"])
+
+
+def co_compare():
+    sw, cw = worlds()[0], worlds()[1]
+    s = sorted((a.get_actor_location() for a in stuck_arrows(sw)), key=lambda v: (v.x, v.y, v.z))
+    c = sorted((a.get_actor_location() for a in stuck_arrows(cw)), key=lambda v: (v.x, v.y, v.z))
+    host_used = st["m"]["a0"] - count(host_pawn(), "Ammo_Arrow")
+    mate_used = st["m"]["mate_a0"] - count(mate_pc().get_controlled_pawn(), "Ammo_Arrow")
+    print(f"{TAG} Koop: Host {host_used}, Mitspieler {mate_used} Schüsse; steckende Pfeile Server {len(s)}, Mitspieler {len(c)}")
+    if mate_used < 1:
+        err("Mitspieler: kein Schuss ging ab (Client-Weg)")
+    if len(s) != host_used + mate_used:
+        err(f"Server: {len(s)} steckende Pfeile, erwartet {host_used + mate_used}")
+    if len(s) != len(c) or any((a - b).length() > 5.0 for a, b in zip(s, c)):
+        err(f"Mitspieler sieht {len(c)} steckende Pfeile statt {len(s)} oder an anderer Stelle")
+    items = stuck_arrows(sw)
+    if items:
+        st["m"]["co_pick"] = (items[0].get_name(), count(mate_pc().get_controlled_pawn(), "Ammo_Arrow"))
+        pickup_client(mate_client_pc(), items[0])
+
+
+def co_pick_check():
+    if "co_pick" not in st["m"]:
+        return
+    name, c0 = st["m"]["co_pick"]
+    c1 = count(mate_pc().get_controlled_pawn(), "Ammo_Arrow")
+    print(f"{TAG} Mitspieler hebt auf: Pfeile {c0} → {c1}")
+    if c1 != c0 + 1:
+        err(f"Mitspieler hebt auf: Pfeile {c0} → {c1}, erwartet +1")
+    if any(a.get_name() == name for a in stuck_arrows(worlds()[0])):
+        err("vom Mitspieler aufgehobener Pfeil liegt beim Server noch")
+
+
+def co_bandit():
+    cls = unreal.load_asset("/Game/Ash/Items/Sword/BP_AshSword").generated_class()
+    held = list(unreal.GameplayStatics.get_all_actors_of_class(worlds()[1], cls))
+    if not held:
+        err("Mitspieler sieht kein BP_AshSword (Bandit)")
+    for x in held:
+        ms = [c.static_mesh.get_path_name() for c in x.get_components_by_class(unreal.StaticMeshComponent) if c.static_mesh and c.is_visible()]
+        if not ms or any("/EasySurvivalRPG/" in m for m in ms):
+            err(f"Mitspieler: Bandit-Schwert zeigt {ms}")
+    b = labeled(worlds()[0], "Kampf_Bandit_A")
+    st["m"]["where"] = {"Kampf_Bandit_A": b.get_actor_location()}
+    kill(b, host_pawn())
+
+
+def co_loot():
+    mp = mate_pc().get_controlled_pawn()
+    mp.set_actor_location(st["m"]["where"]["Kampf_Bandit_A"] + unreal.Vector(-150.0, 0.0, 0.0), False, True)
+    if not [c for c in unreal.GameplayStatics.get_all_actors_of_class(worlds()[1], unreal.load_asset(LOOT_CLS).generated_class())
+            if (c.get_actor_location() - st["m"]["where"]["Kampf_Bandit_A"]).length() < 300]:
+        err("Mitspieler sieht keinen Beutebehälter")
+    boxes = sorted([c for c in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.load_asset(LOOT_CLS).generated_class())
+                    if (c.get_actor_location() - st["m"]["where"]["Kampf_Bandit_A"]).length() < 300],
+                   key=lambda c: (c.get_actor_location() - st["m"]["where"]["Kampf_Bandit_A"]).length())
+    if not boxes:
+        err("Server: kein Beutebehälter")
+        return
+    st["m"]["box"] = boxes[0]
+    st["m"]["box_items"] = container_items(boxes[0])
+    take_all(mate_client_pc(), boxes[0])
+
+
+def co_loot_check():
+    if "box" not in st["m"]:
+        return
+    # Münzen sind bei ESRPG eine Ressource (nicht im Inventar zählbar) – geprüft wird: der Beutesack ist danach leer (oder weg)
+    box = st["m"]["box"]
+    left = container_items(box) if unreal.SystemLibrary.is_valid(box) else []
+    print(f"{TAG} Mitspieler „Alles nehmen“: Sack vorher {st['m']['box_items']}, danach {left if unreal.SystemLibrary.is_valid(box) else 'weg'}")
+    if left:
+        err(f"Mitspieler „Alles nehmen“: im Sack bleibt {left}")
+
+
+PREPARE["koop"] = wall
+KOOP = [(8.0, co_start), (8.5, set_break(0.0)), (10.3, co_aim)]
+t = 11.5
+for k in range(2):
+    KOOP += [(t, pf_charge), (t + 3.0, pf_release), (t + 0.4, co_charge), (t + 3.4, co_release)]
+    t += 7.0
+KOOP += [(t, co_compare), (t + 2.0, co_pick_check), (t + 2.2, pf_restore), (t + 2.5, co_bandit), (t + 6.5, co_loot),
+         (t + 8.5, co_loot_check), (t + 9.0, None)]
+KOOP.sort(key=lambda x: x[0])
+PARTS["koop"] = KOOP
+
 # ---------------------------------------------------------------- Ablauf
 TWO = {"koop"}      # Teile mit zwei Spielern (nur zum Paket-Abschluss)
 if PART == "tabelle":
@@ -658,8 +786,10 @@ else:
     STEPS = PARTS[PART]
     cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
     SEC = ("Editor", "LevelEditor", "PlayIn")
-    before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients"])))["PlayNumberOfClients"]
-    cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2 if PART in TWO else 1})))
+    # Spielerzahl und (bei 2 Spielern) Netzmodus nur für den Lauf (S7even stellt für Koop übers Hauptmenü auf Standalone)
+    before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
+    want = {"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART in TWO else {"PlayNumberOfClients": 1}
+    cfg.call_method("SetSectionProperties", (*SEC, json.dumps(want)))
     SPAWNED = list(PREPARE.get(PART, lambda: [])())     # Prüf-Hilfsobjekte in der Editor-Welt (Prüfwand), nach dem Play entfernt
 
     def tick(dt):
@@ -671,7 +801,7 @@ else:
                     eas.destroy_actor(a)
                 if "break0" in st["m"]:          # Bruch-Wahrscheinlichkeit auch nach einem Abbruch zurück
                     pf_restore()
-                cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": before})))
+                cfg.call_method("SetSectionProperties", (*SEC, json.dumps(before)))
                 print(f"{TAG} {'PASSED' if not st['errs'] else 'FAILED'} Teil {PART} ({len(st['errs'])} Fehler)")
             return
         when, fn = STEPS[st["i"]]
