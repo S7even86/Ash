@@ -456,3 +456,24 @@ if (STEPS.includes("boden")) {
       (return (select (GameLibrary|Utility|HandleIsValid (Variables|Settings|AI|GetDialogueHandle)) "NSLOCTEXT(\\"[A0F7F3094D3AC1D3D83D6B96A7E2AECC]\\", \\"83955B604E8DABD8E7F42CAB1B8A3FCD\\", \\"Talk\\")" "")))))`);
   await compile(CH);
 }
+
+if (STEPS.includes("eigenbeschuss")) {
+  await writeFn(CH, "ChangeHealth", [], `(fn ChangeHealth (Value Percent InstigatedBy)
+  ; Kopie ESRPG BP_Character_Base.ChangeHealth (Stand V5, 10.10.2026), bei ESRPG-Update abgleichen.
+  ; Ash 7e: bei 0 Leben AshHealthZero statt Death (Koop: am Boden); Schaden von einem anderen Spieler zählt nicht (Spec: kein
+  ; Eigenbeschuss). ponytail: Treffer-Zucken und Haltbarkeitsverlust der Ausrüstung bleiben (laufen vor ChangeHealth); bei Bedarf
+  ; in CheckBlocking (Tools/add_combat.mjs) abfangen.
+  (bind friendly (and (< Value 0.0)
+                      (and (Utilities|ClassIsChildOf (Utilities|GetClass InstigatedBy) "/Script/Engine.PlayerController")
+                           (!= InstigatedBy (Pawn|GetController :self self)))))
+  (if (and (Variables|State|Interactions|GetIsAlive) (not friendly))
+    (bind h (Variables|Default|SetAshNewHealth (Math|Float|Clamp(Float) (+ (Variables|State|Health|GetHealth) (select Percent (* Value (Variables|State|Health|GetMaxHealth)) Value)) 0.0 (Variables|State|Health|GetMaxHealth))))
+    (if (!= h (Variables|State|Health|GetHealth))
+      (Variables|State|Health|SetHealth h)
+      (if (<= (Variables|Default|GetAshNewHealth) 0.0)
+        (CallFunction|AshHealthZero :InstigatedBy InstigatedBy)
+        (return true)
+        (else
+          (return true))))))`);
+  await compile(CH);
+}

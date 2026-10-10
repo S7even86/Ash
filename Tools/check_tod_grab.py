@@ -310,6 +310,32 @@ def b_swim_or_alone():
     ok(not downed(p).get_editor_property("bDowned") and not p.get_editor_property("IsAlive"), "niemand kann helfen: sofort Tod")
 
 
+def e_hit_mate():
+    h, m = host(), mate()
+    m.set_actor_location(h.get_actor_location() + unreal.Vector(120, 0, 0), False, True)
+    st["m"]["hp"] = m.get_editor_property("Health")
+    m.call_method("ChangeHealth", (-20.0, False, h.get_controller()))       # Weg aller Treffer (DamageTaken -> ChangeHealth)
+
+
+def e_check_mate():
+    m = mate()
+    ok(m.get_editor_property("Health") == st["m"]["hp"], "Mitspieler-Treffer: kein Schaden",
+       f"({st['m']['hp']} -> {m.get_editor_property('Health')})")
+
+
+def e_hit_self_world():
+    # Gegenprobe: Schaden ohne Spieler-Verursacher (Sturz, Bandit) wirkt weiter
+    m = mate()
+    st["m"]["hp"] = m.get_editor_property("Health")
+    m.call_method("ChangeHealth", (-20.0, False, None))
+
+
+def e_check_world():
+    m = mate()
+    ok(m.get_editor_property("Health") == st["m"]["hp"] - 20.0, "Schaden ohne Spieler-Verursacher wirkt",
+       f"({st['m']['hp']} -> {m.get_editor_property('Health')})")
+
+
 PARTS = {
     # Wiedereinstieg macht der Todesbildschirm nach 13 s selbst (kein Respawn von Hand: das Menü bliebe offen und weckte später
     # ein zweites Mal); darum je Tod mindestens 14 s warten
@@ -330,6 +356,7 @@ PARTS = {
               (52.0, b_dead),                                                            # Fall 2: 30 s abgelaufen (Start 18.0)
               (63.0, b_fall("mate")), (63.5, b_is_down(True, "Mitspieler am Boden")),     # Host wacht bei ~61 s auf (Todesbildschirm)
               (64.0, b_swim_or_alone), (66.0, None)],                                     # Fall 4
+    "eigenbeschuss": [(10.0, e_hit_mate), (11.0, e_check_mate), (12.0, e_hit_self_world), (13.0, e_check_world), (14.0, None)],
 }
 STEPS = PARTS[PART]
 
