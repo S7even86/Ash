@@ -374,3 +374,8 @@ key_name_wheel,Mausrad,Mouse wheel
 craft_repair_all,Alles reparieren,Repair all
 fire_ignite,Anzünden,Ignite
 downed_revive,Aufhelfen (E halten),Help up (hold E)
+w2_bed,Bett,Bed
+w2_start,Startpunkt,Starting point
+w2_dead_wake_bed,Du wachst an deinem Bett auf,You wake up at your bed
+w2_dead_wake_start,Du wachst am Startpunkt auf,You wake up at the starting point
+w2_dead_btn_place,Aufwachen · {0} {1},Wake up · {0} {1}

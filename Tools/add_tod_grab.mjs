@@ -201,10 +201,12 @@ if (STEPS.includes("aufwachen")) {
   for (const n of ["AshWakeLocation", "AshWakeKind"])
     await call("set_variable_replication", { blueprint: { refPath: PS }, variable_name: n, replication: "Replicated" });
   await writeFn(PS, "SetWakeSpot", [], `(fn SetWakeSpot (Spot)
-  ; Server: zuletzt benutzter Schlafplatz (beim Hinlegen). Art: 2 = Schlafrolle, 1 = Bett
-  (Variables|Default|SetAshWakeSpot Spot)
-  (Variables|Default|SetAshWakeLocation (Transformation|GetActorLocation :self Spot))
-  (Variables|Default|SetAshWakeKind (select (Utilities|ClassIsChildOf (Utilities|GetClass Spot) "${BEDROLL_C}") 2 1)))`);
+  ; Server: zuletzt benutzter Schlafplatz (beim Hinlegen). Art: 2 = Schlafrolle, 1 = Bett. Schlafen ohne Bett (Spot leer) ändert nichts
+  (Utilities|IsValid Spot
+    (:"Is Valid"
+      (Variables|Default|SetAshWakeSpot Spot)
+      (Variables|Default|SetAshWakeLocation (Transformation|GetActorLocation :self Spot))
+      (Variables|Default|SetAshWakeKind (select (Utilities|ClassIsChildOf (Utilities|GetClass Spot) "${BEDROLL_C}") 2 1)))))`);
   await writeFn(PS, "CheckWakeSpot", [], `(fn CheckWakeSpot ()
   ; Server: Schlafplatz abgebaut/aufgenommen -> Startpunkt (Art 0). Läuft beim Tod, damit der Todesbildschirm stimmt.
   ; IsValid (nicht die Klasse prüfen: ein abgebauter Schlafplatz hat noch eine gültige Klasse)
@@ -476,4 +478,107 @@ if (STEPS.includes("eigenbeschuss")) {
         (else
           (return true))))))`);
   await compile(CH);
+}
+
+// ---------- Schritt anzeige (Task 6): Anzeigen lesen replizierte Werte ----------
+// Die Funktionstexte stehen EINMAL in den Interface-Skripten (add_windows2.mjs: WBP_AshDowned.Watch, WBP_AshDeathScreen.AshWakeTexts/
+// Begin/Step; add_hud.mjs: BFL_AshUI.GetCompassMarkers; add_windows.mjs: WBP_AshMapView.Refresh) und werden hier gelesen – nur diese
+// Funktionen werden geschrieben (kein voller Lauf der Interface-Skripte, Tools/README-ui-skripte.md).
+if (STEPS.includes("anzeige")) {
+  const { readFileSync } = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const WIN = "/Game/Ash/UI/Windows";
+  const BFLUI = "/Game/Ash/Core/BFL_AshUI.BFL_AshUI";
+  const UMG = "UMGToolSet.UMGToolSet";
+  const compileWidget = async bp => { await call("CompileWidgetBlueprint", { widgetBlueprint: { refPath: bp } }, UMG); console.log(`ASH-TODGRAB ${bp.split(".").pop()} kompiliert`); };
+  // Takt eines vorhandenen „Set Timer by Function Name“ im EventGraph ändern (EventConstruct nie per DSL neu schreiben)
+  async function setTimerPin(bp, fnName, seconds) {
+    const graph = { refPath: `${bp}:EventGraph` };
+    const timers = await call("find_nodes", { graph, title: "Set Timer by Function Name" });
+    if (timers.length !== 1) throw new Error(`${bp}: ${timers.length} Zeitgeber statt 1 (${fnName})`);
+    const ti = await info(timers[0]);
+    await call("set_pin_value", { pin: pin(timers[0], "in", idx(ti.input_pins, "Time")), value: String(seconds) });
+    console.log(`ASH-TODGRAB ${bp.split(".").pop()}: Takt ${fnName} = ${seconds} s`);
+  }
+  // Template-Text nach `head` (endet mit Backtick) aus einer Quelldatei holen und mit den Hilfen in `scope` auswerten
+  function fromSource(file, head, scope, after = "") {
+    const src = readFileSync(file, "utf8");
+    const a = src.indexOf(head, after ? src.indexOf(after) : 0);
+    if (a < 0) throw new Error(`${file}: „${head}“ fehlt`);
+    const start = a + head.length;
+    let j = start;
+    const stack = ["t"];                                   // "t" = im Template, Zahl = Klammertiefe in ${ … }
+    while (stack.length) {
+      const c = src[j], top = stack[stack.length - 1];
+      if (top === "t") {
+        if (c === "\\") j += 2;
+        else if (c === "`") { stack.pop(); j++; }
+        else if (c === "$" && src[j + 1] === "{") { stack.push(1); j += 2; }
+        else j++;
+      } else if (c === "`") { stack.push("t"); j++; }
+      else if (c === "'" || c === '"') { j++; while (src[j] !== c) j += src[j] === "\\" ? 2 : 1; j++; }
+      else if (c === "{") { stack[stack.length - 1]++; j++; }
+      else if (c === "}") { if (top === 1) stack.pop(); else stack[stack.length - 1]--; j++; }
+      else j++;
+    }
+    return new Function(...Object.keys(scope), "return `" + src.slice(start, j - 1) + "`;")(...Object.values(scope));
+  }
+  // Hilfen wie in den Interface-Skripten
+  const ST_ID = "/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI";
+  const STYLE_FIELDS = ["Text", "TextDim", "Gold", "Health", "Stamina", "Hunger", "Thirst", "Warmth", "Cold", "XP", "GoodQuality", "Red", "Box",
+    "Window", "WindowOpaque", "Tooltip", "Line", "LineSoft", "BuildWood", "BuildStone", "BaseFontPx", "MinFontPx", "EsrpgFrameTextures", "Brushes", "BrushMarginPx"];
+  const STYLE = `(bind style (Class|BFLAshUI|GetStyle))
+  (bind (${STYLE_FIELDS.map(f => "s" + f).join(" ")}) (Utilities|Struct|BreakSAshUiStyle style))`;
+  const V2 = (x, y) => `(Math|Vector2D|MakeVector2D ${x} ${y})`;
+  const ST = key => `(Utilities|Text|MakeTextfromStringTable(Advanced) :TableId "${ST_ID}" :Key "${key}")`;
+  const TXT = s => `(Utilities|Text|ToText(String) ${s})`;
+  const STR = t => `(Utilities|String|ToString(Text) ${t})`;
+  const FMT = (key, ...args) => args.reduce((acc, x, i) => `(Utilities|String|Replace :SourceString ${acc} :From "{${i}}" :To ${x})`, STR(ST(key)));
+  const INT = f => `(Utilities|String|ToString(Integer) (Math|Float|Round ${f}))`;
+  const CAT = (...p) => p.reduce((x, y) => `(Utilities|String|Append ${x} ${y})`);
+  const UP = t => `(Utilities|Text|TexttoUpper ${t})`;
+  const VALID = x => `(Utilities|IsValidClass (Utilities|GetClass ${x}))`;
+  const VISLIT = v => `(Utilities|Enum|LiteralenumESlateVisibility "${v}")`;
+  const VIS = (w, v) => `(Widget|SetVisibility :self ${w} :InVisibility ${v.startsWith("(")
+    ? v.replace(/"(HitTestInvisible|SelfHitTestInvisible|Collapsed|Hidden|Visible)"/g, (_, n) => VISLIT(n)) : `"${v}"`})`;
+  const MARK = { Flagge: "NewEnumerator0", Mitspieler: "NewEnumerator1", Grab: "NewEnumerator2", Questziel: "NewEnumerator3", Ort: "NewEnumerator4" };
+  const MARKER = (type, label, color) => `(Utilities|Array|Add (Variables|Default|GetFound) (Utilities|Struct|MakeSAshCompassMarker (Transformation|GetActorLocation :self a)
+            "${MARK[type]}" ${label} ${color}))`;
+
+  // 1) Grab-Ort für Kompass und Karte (statt Actor-Tags AshGrave/AshGraveOf: Tags kommen beim Mitspieler nicht an)
+  await writeFn(BFLUI, "GetMyGrave", [["Player", { class: "/Script/Engine.PlayerController" }], ["Location", { refPath: "/Script/CoreUObject.Vector" }, "out"], ["bFound", "bool", "out"]], `(fn GetMyGrave (Player)
+  ; Paket 7e: neuestes eigenes Grab aus BP_AshPlayerState (repliziert, auch weit weg)
+  (Utilities|Casting|CastToBP_AshPlayerState :Object (Class|Controller|GetPlayerState :self Player)
+    (:then
+      (bind ps (Utilities|Casting|CastToBP_AshPlayerState :Object (Class|Controller|GetPlayerState :self Player)))
+      (return (Class|BPAshPlayerState|GetAshGraveLocation :self ps) (Class|BPAshPlayerState|GetAshHasGrave :self ps)))
+    (:CastFailed
+      (return (Math|Vector|MakeVector 0.0 0.0 0.0) false))))`);
+  await writeFn(BFLUI, "GetCompassMarkers", [], fromSource("G:/Game/Tools/add_hud.mjs", 'await writeFn(BFL, "GetCompassMarkers", `',
+    { STYLE, VALID, TXT, CAT, MARK, MARKER }));
+  await compile(BFLUI);
+
+  // 2) Am Boden: Watch zieht den Zustand selbst (Takt 0,1 s: der Balken des Helfers läuft in 3 s)
+  execFileSync("node", ["G:/Game/Tools/add_windows2.mjs", "WBP_AshDowned", "WBP_AshDeathScreen"], { env: { ...process.env, PLAN_ONLY: "1" } });
+  const plan = JSON.parse(readFileSync("G:/Game/Ash/Saved/ash_windows2_plan.json", "utf8"));
+  const graphsOf = n => Object.fromEntries(plan.assets.find(x => x.name === n).graphs);
+  const DOWNED_W = `${WIN}/WBP_AshDowned.WBP_AshDowned`;
+  await writeFn(DOWNED_W, "Watch", [], graphsOf("WBP_AshDowned").Watch);
+  await setTimerPin(DOWNED_W, "Watch", 0.1);
+  await compileWidget(DOWNED_W);
+
+  // 3) Karte: genau eine Grab-Marke aus GetMyGrave
+  const MAP = `${WIN}/WBP_AshMapView.WBP_AshMapView`;
+  await writeFn(MAP, "Refresh", [], fromSource("G:/Game/Tools/add_windows.mjs", 'await writeFn(BPP(B), "Refresh", `',
+    { STYLE, E: n => `(Variables|WBP_AshMapView|Get${n})`, HV: n => `(Variables|Default|Get${n})`, VALID, CLS: n => `${WIN}/${n}.${n}_C`, V2, ST, UP, TXT, STR, FMT, INT, CAT, VIS, VISLIT },
+    'if (go("WBP_AshMapView")) {'));
+  await compileWidget(MAP);
+
+  // 4) Todesbildschirm: Aufwach-Zeilen aus BP_AshPlayerState (AshWakeTexts), in Step die ersten 3 s nachgezogen
+  const SCREEN = `${WIN}/WBP_AshDeathScreen.WBP_AshDeathScreen`;
+  const ds = graphsOf("WBP_AshDeathScreen");
+  await writeFn(SCREEN, "AshWakeTexts", [], ds.AshWakeTexts);
+  await writeFn(SCREEN, "Begin", [], ds.Begin);
+  await writeFn(SCREEN, "Step", [], ds.Step);
+  await compileWidget(SCREEN);
 }

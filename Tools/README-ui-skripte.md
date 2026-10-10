@@ -14,8 +14,10 @@ Ergebnis des vorigen an. Ein früheres Skript voll laufen zu lassen, schreibt Fu
 | 5b Inventar Fassung 2 (nach 5) | `setup_windows.py` (Ring-Rahmen, `WBP_AshInvFilter`, `AC_AshInventory` an der Figur, Symbole) | `add_windows.mjs enum` (einmal, Editor-Oberfläche), dann `add_windows.mjs ring` (nutzt Task-5-Teile); `node Tools/ash_rpc.mjs /Game/Ash/Items/AC_AshInventory <ServerPickReset/ServerPickInc/ServerDestroyPick>` (je einmal) | `run_check.sh Tools/check_windows.py ASH-WINDOWS` |
 | 5c Herstellen Fassung 2 (nach 5b) | `setup_windows.py` (`WBP_AshRecipePanel`, Stationskasten-Funktionen, HUD-Variablen, `BFL_AshUI.ClearWidth/ClearHeight`) | `add_windows.mjs craft2` (nur die Herstellen-Widgets und die Herstellen-Funktionen von `WBP_AshHUD`; mit `ONLYFN` weiter eingrenzbar) | `run_check.sh Tools/check_windows.py ASH-WINDOWS` |
 | 6 Menüs | `setup_menus.py` (Hauptmenü, Figurwahl, Ladebildschirm, Pause, Einstellungen, Koop, Slice-Ende) | `add_menus.mjs` | `run_check.sh "Tools/check_menus.py --widgets" ASH-MENUS`, am Ende `--karte` |
+| 7 Tod/Grab (Paket 7e) | `setup_tod_grab.py` | `add_tod_grab.mjs anzeige` (liest die Texte aus add_windows2/add_hud/add_windows und schreibt nur WBP_AshDowned.Watch, WBP_AshDeathScreen.AshWakeTexts/Begin/Step, BFL_AshUI.GetMyGrave/GetCompassMarkers, WBP_AshMapView.Refresh) | `run_check.sh "Tools/check_tod_grab.py anzeige" ASH-TODGRAB` |
 
 ## Regeln
+- Nach einem vollen Lauf der Folge 2–6 immer `add_tod_grab.mjs anzeige` wiederholen (Paket 7e).
 - **Nacharbeit an `WBP_AshHUD` nie mit einem vollen Lauf** von `add_hud.mjs` oder `add_windows.mjs` (Schritt `hud`), sondern
   nur mit `ONLYFN=<Funktion>,<Funktion>` – sonst sind die Funktionen der späteren Schritte weg. `FROM=<Widget>` schreibt im
   Schritt `widgets` erst ab diesem Widget.

@@ -400,7 +400,7 @@ add({
 // 0,2) am Kameramanager, 0,5 s einblenden, beim Respawn/Schließen entfernt – AC_AshCameraMode bleibt unberührt.
 add({
   name: "WBP_AshDeathScreen", vars: [["Elapsed", FLOAT], ["StartTime", FLOAT], ["Host", W("UserWidget")], ["PP", obj("/Script/Engine.PostProcessComponent")], ["Done", BOOL]],
-  funcs: [["Begin", false, [], []], ["Step", false, [], []], ["Respawn", false, [], []], ["Cleanup", false, [], []], ["AddBlend", false, [["Weight", FLOAT]], []]],
+  funcs: [["AshWakeTexts", false, [], []], ["Begin", false, [], []], ["Step", false, [], []], ["Respawn", false, [], []], ["Cleanup", false, [], []], ["AddBlend", false, [["Weight", FLOAT]], []]],
   tree: [["Overlay", "Root", null, NOHIT],
     ["VerticalBox", "Col", "Root", NOHIT, FILL],
     ["Spacer", "TopSpace", "Col", null, FILLN(0.34)],
@@ -418,6 +418,21 @@ add({
     T("FootLine", "Root", "", AT("Left", "Bottom", 58, 0, 0, 42))],
   clicks: [["WakeBtn", "Respawn"]],
   graphs: [
+    ["AshWakeTexts", `(fn AshWakeTexts ()
+  ; Paket 7e: Aufwachpunkt aus BP_AshPlayerState (repliziert): 0 Startpunkt, 1 Bett, 2 Schlafrolle; Ort über DT_AshPlaces
+  (bind ps (Utilities|Casting|CastToBP_AshPlayerState :Object (Class|Controller|GetPlayerState :self (Widget|GetOwningPlayer)))
+    (:then
+      (bind kind (Class|BPAshPlayerState|GetAshWakeKind :self ps))
+      (bind place (Class|BFLAshUI|GetPlaceName :Location (Class|BPAshPlayerState|GetAshWakeLocation :self ps)))
+      ; select hat in dieser DSL nur zwei Zweige (wahr zuerst): 0 Startpunkt, 1 Bett, 2 Schlafrolle
+      (bind what (select (== kind 0) ${STR(ST("w2_start"))} (select (== kind 1) ${STR(ST("w2_bed"))} ${STR(ST("w2_bedroll"))})))
+      ${SETTEXT(V("WakeLine"), `(select (== kind 0) ${ST("w2_dead_wake_start")} (select (== kind 1) ${ST("w2_dead_wake_bed")} ${ST("w2_dead_wake")}))`)}
+      ${SETTEXT(V("WakeText"), `(select (> kind 0) ${TXT(FMT("w2_dead_btn", "what"))} ${TXT(FMT("w2_dead_btn_place", "what", STR("place")))})`)}
+      ${SETTEXT(V("ElseLine"), TXT(FMT("w2_dead_else", STR(ST("w2_start")))))}
+      ${VISIF(V("ElseLine"), "(> kind 0)", "HitTestInvisible")})
+    (:CastFailed)))`],
+    // ACHTUNG: ab Paket 7e schreibt Tools/add_tod_grab.mjs anzeige AshWakeTexts/Begin/Step dieses Widgets neu (aus diesem Text) –
+    // nach einem Lauf hier add_tod_grab.mjs anzeige wiederholen
     ["Begin", `(fn Begin ()
   ${STYLE}
   ${BORDERBRUSH(V("Band"), "Band")}
@@ -425,20 +440,15 @@ add({
   ${STYLE_TEXT(V("Title"), "Titel", "95.0", "sRed")}
   (Appearance|SetShadowColorandOpacity :self ${V("Title")} :InShadowColorAndOpacity sRed)
   (Appearance|SetShadowOffset :self ${V("Title")} :InShadowOffset (Math|Vector2D|MakeVector2D 0.0 0.0))
-  ; Ort des Todes (= Grab) über DT_AshPlaces; Aufwachen an der Bettrolle (ESRPG BPI_RespawnPoint), sonst Dorf
+  ; Ort des Todes (= Grab) über DT_AshPlaces; Aufwachen laut BP_AshPlayerState (Paket 7e, AshWakeTexts)
   (bind place (Class|BFLAshUI|GetPlaceName :Location (Transformation|GetActorLocation (Player|GetOwningPlayerPawn))))
   ${SETTEXT(V("GraveLine"), TXT(FMT("w2_dead_grave", STR("place"))))}
   ${STYLE_TEXT(V("GraveLine"), "Fliess", "21.0", "sText")}
-  (bind beds (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Items/BP_AshBedroll.BP_AshBedroll_C"))
-  (bind hasBed (> (Utilities|Array|Length beds) 0))
-  ${SETTEXT(V("WakeLine"), `(select hasBed ${ST("w2_dead_wake")} ${ST("w2_dead_wake_village")})`)}
+  (CallFunction|AshWakeTexts)
   ${STYLE_TEXT(V("WakeLine"), "Fliess", "19.0", "sTextDim")}
-  ${SETTEXT(V("WakeText"), TXT(FMT("w2_dead_btn", `(select hasBed ${STR(ST("w2_bedroll"))} ${STR(ST("w2_village"))})`)))}
   ${STYLE_TEXT(V("WakeText"), "Titel", "21.0", "sGold")}
   ${STYLE_TEXT(V("CountText"), "Fliess", "17.0", "sTextDim")}
   (Class|BFLAshUI|RestyleButton :Button ${V("WakeBtn")})
-  ${SETTEXT(V("ElseLine"), TXT(FMT("w2_dead_else", STR(ST("w2_village")))))}
-  ${VISIF(V("ElseLine"), "hasBed", "HitTestInvisible")}
   ${STYLE_TEXT(V("ElseLine"), "Fliess", "15.0", "sTextDim")}
   ${SETTEXT(V("FootLine"), ST("w2_dead_foot"))}
   ${STYLE_TEXT(V("FootLine"), "Fliess", "15.0", "sTextDim")}
@@ -472,6 +482,7 @@ add({
     ["Step", `(fn Step ()
   ${SETV("Elapsed", `(- (Utilities|Time|GetRealTimeSeconds) ${V("StartTime")})`)}
   (bind t ${V("Elapsed")})
+  (if (< t 3.0) (CallFunction|AshWakeTexts))
   ${OPACITY(V("Title"), CLAMP01("(/ (- t 0.5) 0.4)"))}
   ${OPACITY(V("GraveLine"), CLAMP01("(/ (- t 1.5) 0.4)"))}
   ${OPACITY(V("WakeLine"), CLAMP01("(/ (- t 1.5) 0.4)"))}
@@ -547,11 +558,19 @@ add({
   (Progress|SetPercent :self ${V("HelpBar")} :InPercent ${CLAMP01("Progress")})
   ${VIS("self", "HitTestInvisible")})`],
     ["HideDowned", `(fn HideDowned () ${SETV("Active", "false")} ${VIS("self", "Collapsed")})`],
+    // ACHTUNG: ab Paket 7e schreibt Tools/add_tod_grab.mjs anzeige Watch neu (aus diesem Text) und stellt den Takt auf 0,1 s –
+    // nach einem Lauf hier add_tod_grab.mjs anzeige wiederholen
     ["Watch", `(fn Watch ()
-  ; Soft-Prüfung: ohne AC_AshDowned am eigenen Pawn bleibt das Widget aus (Paket 7e liefert Restzeit/Fortschritt)
-  ${FINDCOMP("(Player|GetOwningPlayerPawn)", "AC_AshDowned", "Found")}
-  (if (not ${V("Found")})
-    (CallFunction|HideDowned)))`]],
+  ; Paket 7e: liest AC_AshDowned der eigenen Figur (repliziert: bDowned, DownedStart = Serverzeit, ReviveProgress)
+  (bind dn (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self (Player|GetOwningPlayerPawn) :ComponentClass "/Game/Ash/Systems/Combat/AC_AshDowned.AC_AshDowned_C"))
+    (:then
+      (if (Class|ACAshDowned|GetDowned :self dn)
+        (bind left (- (Class|ACAshDowned|GetDownedSeconds :self dn) (- (GameState|GetServerWorldTimeSeconds :self (Game|GetGameState)) (Class|ACAshDowned|GetDownedStart :self dn))))
+        (CallFunction|ShowDowned :Seconds left :Progress (Class|ACAshDowned|GetReviveProgress :self dn))
+        (else
+          (CallFunction|HideDowned))))
+    (:CastFailed
+      (CallFunction|HideDowned))))`]],
   eventgraph: `(event UserInterface|EventConstruct
   ${STYLE}
   ${BOX_STYLE("Box")}
@@ -561,7 +580,7 @@ add({
   (Class|BFLAshUI|RestyleBar :Bar ${V("HelpBar")})
   (Progress|SetFillColorandOpacity :self ${V("HelpBar")} :InColor sXP)
   (CallFunction|HideDowned)
-  ${TIMER("Watch", "0.5")})`,
+  ${TIMER("Watch", "0.1")})`,
 });
 
 // ======================================================================================================================

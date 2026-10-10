@@ -845,11 +845,13 @@ for fn, locals_ in (("GetCompassMarkers", [("Found", '(PinCategory="struct",PinS
   (return p0 (- p1 p0)))`);
   const MARKER = (type, label, color) => `(Utilities|Array|Add (Variables|Default|GetFound) (Utilities|Struct|MakeSAshCompassMarker (Transformation|GetActorLocation :self a)
             "${MARK[type]}" ${label} ${color}))`;
+  // ACHTUNG: ab Paket 7e schreibt Tools/add_tod_grab.mjs anzeige diese Funktion neu (aus diesem Text) und legt GetMyGrave an –
+  // nach einem Lauf hier add_tod_grab.mjs anzeige wiederholen
   await writeFn(BFL, "GetCompassMarkers", `(fn GetCompassMarkers (Player Tagged)
   ; Kompass-Marker (WBP_AshCompass): Mitspieler grün mit Name aus GameState.PlayerArray (ohne den eigenen Pawn); keine Gegner.
   ; Tagged = Actors mit Marker-Tag (der Kompass sucht sie alle 5 s): AshFlag -> Flagge (Gold; Paket 8 vergibt den Tag),
-  ; AshGrave -> Grab, nur mit zweitem Tag AshGraveOf:<eigener Spielername> (7e; Loot-Behälter des eigenen Spielers),
   ; AshQuestTarget -> Questziel, gestrichelter Kreis (Paket 12). Ohne getaggte Actors bleibt es bei den Mitspielern.
+  ; Grab (Paket 7e): neuestes eigenes Grab aus BP_AshPlayerState (repliziert, auch 300 m weit) über GetMyGrave.
   ${STYLE.replace("Class|BFLAshUI|GetStyle", "CallFunction|GetStyle")}
   (Utilities|Array|Clear (Variables|Default|GetFound))
   (Variables|Default|SetMyName "")
@@ -862,16 +864,15 @@ for fn, locals_ in (("GetCompassMarkers", [("Found", '(PinCategory="struct",PinS
           "${MARK.Mitspieler}" ${TXT("(PlayerState|GetPlayerName :self ps)")} sXP))
         (else
           (Variables|Default|SetMyName (PlayerState|GetPlayerName :self ps))))))
-  (bind graveTag (Utilities|String|StringToName ${CAT('"AshGraveOf:"', "(Variables|Default|GetMyName)")}))
+  (bind (gLoc gFound) (CallFunction|GetMyGrave :Player Player))
+  (if gFound
+    (Utilities|Array|Add (Variables|Default|GetFound) (Utilities|Struct|MakeSAshCompassMarker gLoc "${MARK.Grab}" ${TXT('""')} sText)))
   (for a Tagged
     (if ${VALID("a")}
       (if (Actor|ActorHasTag :self a :Tag "AshFlag")
         ${MARKER("Flagge", TXT('""'), "sGold")}
-        (elif (Actor|ActorHasTag :self a :Tag "AshGrave")
-          (if (Actor|ActorHasTag :self a :Tag graveTag)
-            ${MARKER("Grab", TXT('""'), "sText")})
-          (elif (Actor|ActorHasTag :self a :Tag "AshQuestTarget")
-            ${MARKER("Questziel", TXT('""'), "sGold")})))))
+        (elif (Actor|ActorHasTag :self a :Tag "AshQuestTarget")
+          ${MARKER("Questziel", TXT('""'), "sGold")}))))
   (return (Variables|Default|GetFound)))`);
   const ADD = (k, v) => `(Utilities|Array|Add (Variables|Default|GetOutKeys) ${k})
       (Utilities|Array|Add (Variables|Default|GetOutVerbs) ${v})`;

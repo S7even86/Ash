@@ -176,6 +176,10 @@ if "boden" in PARTS:
     bel.compile_blueprint(ch)
     SAVE += [DOWNED, PLAYER]
 
+if "anzeige" in PARTS:
+    SAVE += ["/Game/Ash/UI/Windows/WBP_AshDowned", "/Game/Ash/UI/Windows/WBP_AshDeathScreen", "/Game/Ash/Core/BFL_AshUI",
+             "/Game/Ash/UI/Windows/WBP_AshMapView"]
+
 for path in dict.fromkeys(SAVE):
     a = unreal.load_asset(path)
     a.modify()

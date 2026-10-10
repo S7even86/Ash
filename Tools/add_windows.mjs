@@ -1087,9 +1087,11 @@ if (step("widgets")) {
   (bind (pos inside) (CallFunction|Project :World World))
   (Layout|CanvasSlot|SetPosition :self (Slot|SlotasCanvasSlot :Widget Mark) :InPosition pos)
   ${VIS("Mark", `(select (and Show inside) "Visible" "Collapsed")`)})`);
+    // ACHTUNG: ab Paket 7e schreibt Tools/add_tod_grab.mjs anzeige diese Funktion neu (aus diesem Text) – nach einem Lauf hier
+    // add_tod_grab.mjs anzeige wiederholen
     await writeFn(BPP(B), "Refresh", `(fn Refresh ()
   ; alle 0,25 s bei offener Karte (Sweep von WBP_AshHUD): Aufnahme-Ausschnitt lesen, Orte (bekannt/unbekannt), Mitspieler grün
-  ; mit Name, Grab (AshGrave + AshGraveOf:<Name>), Questziel (AshQuestTarget, gestrichelter Kreis 77 px), Legende schaltet je Art,
+  ; mit Name, Grab (neuestes aus BP_AshPlayerState, Paket 7e), Questziel (AshQuestTarget, gestrichelter Kreis 77 px), Legende schaltet je Art,
   ; Infokasten beim Überfahren eines Ortes, Maßstab 500 Schritt = 350 m
   ${STYLE}
   (CallFunction|ReadCapture)
@@ -1125,21 +1127,20 @@ if (step("widgets")) {
       (Variables|Default|SetMateCount (+ ${HV("MateCount")} 1))))
   (for k (range ${HV("MateCount")} (Utilities|Array|Length ${HV("Mates")}))
     ${VIS(`(Utilities|Array|Get(acopy) ${HV("Mates")} k)`, "Collapsed")})
-  ; Grab (letzter Tod) und Questziel über Actor-Tags (Quellen: Paket 7e, Paket 12)
-  (bind myName ${CAT('"AshGraveOf:"', "(PlayerState|GetPlayerName :self (Class|Pawn|GetPlayerState :self own))")})
+  ; Grab (Paket 7e): genau eine Marke, neuestes eigenes Grab aus BP_AshPlayerState (statt Actor-Tags); Questziel über Tag (Paket 12)
+  (bind (gLoc gFound) (Class|BFLAshUI|GetMyGrave :Player (Widget|GetOwningPlayer)))
   (Variables|Default|SetGraveCount 0)
-  (for a (Actor|GetAllActorswithTag :Tag "AshGrave")
-    (if (Actor|ActorHasTag :self a :Tag (Utilities|String|StringToName myName))
-      (if (>= ${HV("GraveCount")} (Utilities|Array|Length ${HV("Graves")}))
-        (bind gm (UserInterface|CreateWidget :Class "${CLS("WBP_AshMapPlace")}" :OwningPlayer (Widget|GetOwningPlayer)))
-        (bind gs (CanvasPanel|AddChildtoCanvas :self ${E("Marks")} :Content gm))
-        (Layout|CanvasSlot|SetAutoSize :self gs :InbAutoSize true)
-        (Layout|CanvasSlot|SetAlignment :self gs :InAlignment ${V2(0.5, 1.0)})
-        (Utilities|Array|Add ${HV("Graves")} gm))
-      (bind grave (Utilities|Array|Get(acopy) ${HV("Graves")} ${HV("GraveCount")}))
-      (Class|WBPAshMapPlace|Show :self grave :Brush "Mark_Grave" :Icon "None" :NewLabel ${ST("map_grave")} :Tint sText :Dim false)
-      (CallFunction|PlaceMark :Mark grave :World (Transformation|GetActorLocation :self a) :Show (Widget|IsChecked :self ${E("Check2")}))
-      (Variables|Default|SetGraveCount (+ ${HV("GraveCount")} 1))))
+  (if gFound
+    (if (< (Utilities|Array|Length ${HV("Graves")}) 1)
+      (bind gm (UserInterface|CreateWidget :Class "${CLS("WBP_AshMapPlace")}" :OwningPlayer (Widget|GetOwningPlayer)))
+      (bind gs (CanvasPanel|AddChildtoCanvas :self ${E("Marks")} :Content gm))
+      (Layout|CanvasSlot|SetAutoSize :self gs :InbAutoSize true)
+      (Layout|CanvasSlot|SetAlignment :self gs :InAlignment ${V2(0.5, 1.0)})
+      (Utilities|Array|Add ${HV("Graves")} gm))
+    (bind grave (Utilities|Array|Get(acopy) ${HV("Graves")} 0))
+    (Class|WBPAshMapPlace|Show :self grave :Brush "Mark_Grave" :Icon "None" :NewLabel ${ST("map_grave")} :Tint sText :Dim false)
+    (CallFunction|PlaceMark :Mark grave :World gLoc :Show (Widget|IsChecked :self ${E("Check2")}))
+    (Variables|Default|SetGraveCount 1))
   (for k (range ${HV("GraveCount")} (Utilities|Array|Length ${HV("Graves")}))
     ${VIS(`(Utilities|Array|Get(acopy) ${HV("Graves")} k)`, "Collapsed")})
   (bind targets (Actor|GetAllActorswithTag :Tag "AshQuestTarget"))

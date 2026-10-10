@@ -336,6 +336,61 @@ def e_check_world():
        f"({st['m']['hp']} -> {m.get_editor_property('Health')})")
 
 
+SCREEN_PATH = "/Game/Ash/UI/Windows/WBP_AshDeathScreen"
+DOWNED_W = "/Game/Ash/UI/Windows/WBP_AshDowned"
+SCREEN_C = unreal.load_asset(SCREEN_PATH).generated_class()
+DOWNED_WC = unreal.load_asset(DOWNED_W).generated_class()
+
+
+def widgets(cls):
+    w = srv()
+    return [x for x in unreal.ObjectIterator(unreal.UserWidget) if x.get_world() == w and x.get_class() == cls]
+
+
+def a_down_widget():
+    # Am-Boden-Anzeige liest selbst: Zustand von Hand setzen geht nicht (Play-Actor), darum über den Server-Weg mit Prüf-Hilfe:
+    # ein Spieler allein kann nicht „am Boden“ -> EnterDowned direkt am Bauteil (Server-Funktion) aufrufen
+    d = comp(host(), "AshDowned")
+    d.call_method("EnterDowned", (None,))
+
+
+def a_down_check():
+    ws = [x for x in widgets(DOWNED_WC) if x.is_visible()]
+    txt = str(ws[0].get_editor_property("TimeText").get_text()) if ws else ""
+    ok(bool(ws), "Am-Boden-Anzeige sichtbar ohne ShowDowned-Aufruf")
+    ok(any(ch.isdigit() for ch in txt) and ("29" in txt or "28" in txt or "27" in txt), "Restzeit aus Serverzeit", txt)
+
+
+def a_down_end():
+    comp(host(), "AshDowned").call_method("Revive")
+
+
+def a_down_gone():
+    ok(not [x for x in widgets(DOWNED_WC) if x.is_visible()], "nach dem Aufstehen keine Am-Boden-Anzeige")
+
+
+def a_marker_check(expect):
+    def f():
+        bfl = unreal.load_class(None, "/Game/Ash/Core/BFL_AshUI.BFL_AshUI_C")
+        pc = unreal.GameplayStatics.get_player_controller(srv(), 0)
+        o = unreal.get_default_object(bfl)
+        try:
+            loc, found = o.call_method("GetMyGrave", (pc, srv()))
+        except TypeError:
+            loc, found = o.call_method("GetMyGrave", (srv(), pc))
+        ok(bool(found) == expect, f"GetMyGrave bFound = {expect}", f"({found}, {loc})")
+    return f
+
+
+def a_screen_texts():
+    ws = [x for x in widgets(SCREEN_C) if x.is_visible()]
+    if not ws:
+        err("kein Todesbildschirm")
+        return
+    wake, btn = str(ws[0].get_editor_property("WakeLine").get_text()), str(ws[0].get_editor_property("WakeText").get_text())
+    ok("Bettrolle" in wake or "Schlafrolle" in wake or "Bettrolle" in btn, "Todesbildschirm nennt die Schlafrolle", f"{wake} | {btn}")
+
+
 PARTS = {
     # Wiedereinstieg macht der Todesbildschirm nach 13 s selbst (kein Respawn von Hand: das Menü bliebe offen und weckte später
     # ein zweites Mal); darum je Tod mindestens 14 s warten
@@ -357,6 +412,9 @@ PARTS = {
               (63.0, b_fall("mate")), (63.5, b_is_down(True, "Mitspieler am Boden")),     # Host wacht bei ~61 s auf (Todesbildschirm)
               (64.0, b_swim_or_alone), (66.0, None)],                                     # Fall 4
     "eigenbeschuss": [(10.0, e_hit_mate), (11.0, e_check_mate), (12.0, e_hit_self_world), (13.0, e_check_world), (14.0, None)],
+    "anzeige": [(8.0, a_marker_check(False)), (8.5, a_down_widget), (10.0, a_down_check), (10.5, a_down_end), (11.5, a_down_gone),
+                (12.0, sleep_at("Ash_Test_P6_Schlafrolle")), (14.0, wake_up), (14.5, lambda: give(host(), "Ash_Wood_Oak", 1)),
+                (15.0, kill_far), (19.5, a_screen_texts), (20.0, a_marker_check(True)), (21.0, None)],
 }
 STEPS = PARTS[PART]
 
@@ -385,7 +443,7 @@ def tick(dt):
         les.editor_request_end_play()
 
 
-if PART in ("grab", "aufwachen", "boden") and GRAVE is None:
+if PART in ("grab", "aufwachen", "boden", "anzeige") and GRAVE is None:
     err("BP_AshGrave fehlt")
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps(BEFORE)))
     print(f"{TAG} FAILED")
