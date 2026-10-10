@@ -549,6 +549,149 @@ def kd_check2():
 PARTS["kadaver"] = [(6.0, kd_start), (14.0, kd_check1), (17.0, kd_check2), (17.5, None)]
 
 
+# Teil revier (Task 7, Wolfsrevier_Feld): Tag -> kein Rudel; Nacht + Spieler nah -> 2–3 Wölfe; Spieler fern -> weg (Überlebende
+# gemerkt); zurück -> dieselben; alle tot -> Leerstand-Tag; +1 Tag -> leer; +2 Tage -> neues Rudel; Morgen ohne Kampf -> weg;
+# Nacht + Spieler in HuntRadius -> Jagd; Morgen MITTEN im Kampf -> bleiben; Spieler fern -> weg. Nie mehr als PackMax am Revier.
+def den():
+    return [d for d in actors(cls("/Game/Ash/Systems/Combat/BP_AshWolfDen")) if d.get_actor_label() == "Wolfsrevier_Feld"][0]
+
+
+def at_den(dy):
+    return off(den().get_actor_location(), 0, dy)
+
+
+def pack():
+    d = den()
+    return [w for w in alive(C["WOLF"]) if w.get_distance_to(d) < 6000]
+
+
+def r_state(name):
+    d, m = den(), actors(C["MANAGER"])[0]
+    print(f"{TAG} {name}: Wölfe {len(pack())} (Karte {len(alive(C['WOLF']))}), aktiv {d.get_editor_property('Active')}, "
+          f"ruhend {d.get_editor_property('DormantAlive')}, leer seit {d.get_editor_property('EmptySinceDay')}, Tag {m.get_editor_property('DayCount')}")
+
+
+def r_start():
+    st["home"] = host().get_actor_location()
+    hour(12)
+    r_state("Start, Spieler fern, Tag")
+    if alive(C["WOLF"]) or den().get_editor_property("Active"):
+        err("Wölfe/Revier wach, obwohl Tag und kein Spieler nah")
+    put(host(), at_den(-3300))                                   # 33 m: nah (< 45), außer Jagd (> 25)
+    st["max"] = 0
+
+    def watch():
+        st["max"] = max(st["max"], len(pack()))
+        if hp(host()) < 50:
+            heal(host())
+    st["watch"].append(watch)
+
+
+def r_day_near():
+    r_state("Tag, Spieler nah")
+    if pack():
+        err("Rudel am Tag")
+    hour(22)
+
+
+def r_night():
+    r_state("Nacht, Spieler nah")
+    n = len(pack())
+    st["n"] = n
+    if not 2 <= n <= 3:
+        err(f"{n} Wölfe statt 2–3")
+    if not den().get_editor_property("Active"):
+        err("Revier nicht aktiv")
+    put(host(), st["home"])
+
+
+def r_far():
+    r_state("Spieler fern")
+    if alive(C["WOLF"]):
+        err(f"{len(alive(C['WOLF']))} Wölfe noch auf der Karte")
+    if den().get_editor_property("DormantAlive") != st["n"]:
+        err(f"Revier merkt {den().get_editor_property('DormantAlive')} statt {st['n']} Überlebende")
+    put(host(), at_den(-3300))
+
+
+def r_back():
+    r_state("Spieler zurück")
+    if len(pack()) != st["n"]:
+        err(f"{len(pack())} statt {st['n']} Wölfe zurück")
+    for w in pack():
+        kill(w)
+
+
+def r_empty():
+    r_state("alle tot")
+    if den().get_editor_property("EmptySinceDay") != actors(C["MANAGER"])[0].get_editor_property("DayCount"):
+        err("Revier hat den Tag des Leerwerdens nicht gemerkt")
+
+
+def skip_night(days):
+    def f():
+        m = actors(C["MANAGER"])[0]
+        for _ in range(days):      # SkipToMorning zählt den Tag nur weiter, wenn es schon nach dem Morgen ist (Muster check_bandit_camp)
+            m.call_method("SetTimeOfDay", (12.0,))
+            m.call_method("SkipToMorning")
+        hour(22)
+    return f
+
+
+def r_one_day():
+    r_state("1 Tag später, Nacht")
+    if pack():
+        err("Rudel vor Ablauf von RespawnDays neu")
+
+
+def r_two_days():
+    r_state("2 Tage später, Nacht")
+    n = len(pack())
+    st["n2"] = n
+    if not 2 <= n <= 3:
+        err(f"{n} Wölfe statt 2–3 nach 2 Tagen")
+    hour(7)
+
+
+def r_morning():
+    r_state("Morgen, kein Kampf")
+    if pack():
+        err("Wölfe bleiben am Morgen, obwohl sie nicht kämpfen")
+    if den().get_editor_property("DormantAlive") != st["n2"]:
+        err(f"Revier merkt {den().get_editor_property('DormantAlive')} statt {st['n2']}")
+    hour(22)
+    put(host(), at_den(-1500))                                   # 15 m: Jagd
+
+
+def r_hunt():
+    r_state("Nacht, Spieler in Jagdweite")
+    if len(pack()) != st["n2"]:
+        err(f"{len(pack())} statt {st['n2']} Wölfe in der Nacht danach")
+    if not any(target(w) == host() for w in pack()):
+        err("Rudel jagt den Spieler nicht")
+    hour(7)
+
+
+def r_dawn_fight():
+    r_state("Morgen mitten im Kampf")
+    if not pack():
+        err("Wölfe verschwinden mitten im Kampf")
+    put(host(), st["home"])
+
+
+def r_end():
+    r_state("Spieler fern, Morgen")
+    if alive(C["WOLF"]):
+        err("Wölfe bleiben, obwohl alle Spieler fern sind")
+    if st["max"] > 3:
+        err(f"bis zu {st['max']} Wölfe gleichzeitig am Revier (PackMax 3)")
+
+
+PARTS["revier"] = [(6.0, r_start), (12.0, r_day_near), (17.0, r_night), (24.0, r_far), (30.0, r_back), (36.0, r_empty),
+                   (36.5, skip_night(1)), (42.0, r_one_day), (42.5, skip_night(1)), (48.0, r_two_days), (54.0, r_morning),
+                   (62.0, r_hunt), (67.0, r_dawn_fight), (74.0, r_end), (74.5, None)]
+
+
 if PART == "daten":
     part_daten()
 else:

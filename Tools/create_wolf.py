@@ -138,3 +138,17 @@ for k, val in AW_VALUES.items():
     except Exception:
         print(TAG, "AC_AshWolf ohne", k, "(Abschnitt noch nicht gebaut)")
 unreal.EditorAssetLibrary.save_loaded_asset(unreal.load_asset(COMP), only_if_is_dirty=False)
+
+# Wolfsrevier (Task 7): Kind von BP_AshSaveActor, Logik add_wolf.mjs revier, Werte je Revier setzt place_wolfsrevier.py
+den_bp = bp_asset("/Game/Ash/Systems/Combat/BP_AshWolfDen", unreal.load_asset("/Game/Ash/Core/BP_AshSaveActor").generated_class())
+unreal.BlueprintEditorLibrary.compile_blueprint(den_bp)
+dcdo = unreal.get_default_object(den_bp.generated_class())
+DEN_VALUES = {"PackMin": 2, "PackMax": 3, "DenRadius": 1200.0, "RespawnDays": 2, "ActiveFromHour": 21.0, "ActiveToHour": 5.0,
+              "ActivateRadius": 4500.0, "DeactivateRadius": 8000.0, "HuntRadius": 2500.0, "CheckInterval": 2.0,
+              "EmptySinceDay": -1, "DormantAlive": -1, "Active": False}
+for k, val in DEN_VALUES.items():
+    try:
+        dcdo.set_editor_property(k, val)
+    except Exception:
+        print(TAG, "Revier ohne", k, "(erst add_wolf.mjs revier)")
+eal.save_loaded_asset(den_bp, only_if_is_dirty=False)

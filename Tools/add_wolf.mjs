@@ -466,7 +466,170 @@ async function kadaver() {
     (:CastFailed)))`);
 }
 
-const SECTIONS = { figur, kampf, rudel, kadaver };
+const DEN = "/Game/Ash/Systems/Combat/BP_AshWolfDen.BP_AshWolfDen";
+const PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter_C";
+async function revier() {
+  const ed = { ...wolfCat };
+  await ensureVars(DEN, [["PackMin", "int", ed], ["PackMax", "int", ed], ["PackSpots", VEC, { ...ed, container: "ARRAY" }],
+    ["DenRadius", "float", ed], ["RespawnDays", "int", ed], ["ActiveFromHour", "float", ed], ["ActiveToHour", "float", ed],
+    ["ActivateRadius", "float", ed], ["DeactivateRadius", "float", ed], ["HuntRadius", "float", ed], ["CheckInterval", "float", ed],
+    ["EmptySinceDay", "int", ed], ["DormantAlive", "int", ed], ["Active", "bool", ed],
+    ["Spawned", { class: WOLF_C }, { container: "ARRAY" }], ["SaveVars", "string", { container: "ARRAY" }], ["AliveCount", "int"],
+    ["FightingCount", "int"], ["SpawnLeft", "int"], ["MinPlayerDist", "float"], ["NearestPlayer", { class: "/Script/Engine.Actor" }]]);
+  for (const n of ["PackMin", "PackMax", "PackSpots", "DenRadius", "RespawnDays", "ActiveFromHour", "ActiveToHour", "ActivateRadius",
+    "DeactivateRadius", "HuntRadius", "EmptySinceDay", "DormantAlive"])
+    await call("set_variable_instance_editable", { blueprint: { refPath: DEN }, variable_name: n, instance_editable: true });
+  await call("compile_blueprint", { blueprint: { refPath: DEN }, warnings_as_errors: false });
+  const OWNED = a => `(or (Utilities|Array|ContainsItem ${D("Spawned")} ${a})
+                 (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self ${a}) (Transformation|GetActorLocation)) ${W("DenRadius")}))`;
+
+  await writeFn(DEN, "IsNight", [["Hour", "float"], ["Night", "bool", "out"]], `(fn IsNight (Hour)
+  ; Nacht = ActiveFromHour bis ActiveToHour (21–5 geht über Mitternacht)
+  (if (> ${W("ActiveFromHour")} ${W("ActiveToHour")})
+    (return (or (>= Hour ${W("ActiveFromHour")}) (< Hour ${W("ActiveToHour")})))
+    (else
+      (return (and (>= Hour ${W("ActiveFromHour")}) (< Hour ${W("ActiveToHour")}))))))`);
+  await writeFn(DEN, "CountAlive", [["Alive", "int", "out"]], `(fn CountAlive ()
+  ; lebende Wölfe des Reviers: selbst gesetzte (auch weit gelaufene) und alle im DenRadius (auch von ESRPG beim Laden neu
+  ; erzeugte, die das Revier nicht kennt); FightingCount = davon mit Ziel
+  (Variables|Default|SetAliveCount 0)
+  (Variables|Default|SetFightingCount 0)
+  (for a (Actor|GetAllActorsOfClass :ActorClass "${WOLF_C}")
+    (if (and (Class|BPCharacterBase|GetIsAlive :self a) ${OWNED("a")})
+      (Variables|Default|SetAliveCount (+ ${D("AliveCount")} 1))
+      ; IsValid als letzte Anweisung (danach ist im DSL kein Code mehr erreichbar)
+      (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self a)
+        (:"Is Valid" (Variables|Default|SetFightingCount (+ ${D("FightingCount")} 1))))))
+  (return ${D("AliveCount")}))`);
+  await writeFn(DEN, "PlayerDistance", [["Dist", "float", "out"]], `(fn PlayerDistance ()
+  ; Abstand des nächsten lebenden, gesteuerten Spielers (sehr groß, wenn keiner da ist); merkt ihn in NearestPlayer
+  (Variables|Default|SetMinPlayerDist 1000000000.0)
+  (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
+    (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) (Transformation|GetActorLocation)))
+    (if (and (and (Class|BPCharacterBase|GetIsAlive :self p) (Pawn|IsPlayerControlled :self p)) (< d ${D("MinPlayerDist")}))
+      (Variables|Default|SetMinPlayerDist d)
+      (Variables|Default|SetNearestPlayer p)))
+  (return ${D("MinPlayerDist")}))`);
+  await writeFn(DEN, "SpawnWolves", [["Count", "int"]], `(fn SpawnWolves (Count)
+  ; Server: Count Wölfe auf die ersten Plätze PackSpots (relativ zum Revier, aufs Navigationsnetz gelegt), mit KI-Controller
+  (Variables|Default|SetSpawnLeft Count)
+  (for o ${W("PackSpots")}
+    (if (> ${D("SpawnLeft")} 0)
+      (bind (p onnav) (AI|Navigation|ProjectPointtoNavigation :Point (+ (Transformation|GetActorLocation) o)
+        :QueryExtent (Math|Vector|MakeVector :X 300.0 :Y 300.0 :Z 500.0)))
+      (bind w (Game|SpawnActorfromClass :Class "${WOLF_C}"
+        :SpawnTransform (Math|Transform|MakeTransform :Location (+ (select onnav p (+ (Transformation|GetActorLocation) o)) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 80.0)))
+        :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+      (Pawn|SpawnDefaultController :self w)
+      (Utilities|Array|AddUnique ${D("Spawned")} w)
+      (Variables|Default|SetSpawnLeft (- ${D("SpawnLeft")} 1)))))`);
+  await writeFn(DEN, "SleepDen", [], `(fn SleepDen ()
+  ; Server: lebende Wölfe des Reviers samt KI-Controller entfernen (Kadaver bleiben liegen)
+  (for a (Actor|GetAllActorsOfClass :ActorClass "${WOLF_C}")
+    (if (and (Class|BPCharacterBase|GetIsAlive :self a) ${OWNED("a")})
+      (bind c (Pawn|GetController :self a))
+      (Utilities|IsValid c
+        (:"Is Valid" (Actor|DestroyActor :self c) (Actor|DestroyActor :self a))
+        (:"Is Not Valid" (Actor|DestroyActor :self a)))))
+  (Utilities|Array|Clear ${D("Spawned")}))`);
+  await writeFn(DEN, "Hunt", [], `(fn Hunt ()
+  ; Server, nachts und wach: Wölfe ohne Ziel (nicht fliehend) nehmen den nächsten Spieler im HuntRadius ins Ziel
+  ; (ESRPG: aggressiv gegen ihn + Ziel setzen, Override – Namen aus BP_Character_Base)
+  (Utilities|IsValid ${D("NearestPlayer")}
+    (:"Is Valid"
+      (if (<= ${D("MinPlayerDist")} ${W("HuntRadius")})
+        (for a (Actor|GetAllActorsOfClass :ActorClass "${WOLF_C}")
+          (if (and (and (Class|BPCharacterBase|GetIsAlive :self a) (Utilities|Array|ContainsItem ${D("Spawned")} a))
+                   (not (Class|ACAshWolf|GetFleeing :self (Class|BPAshEnemyWolf|GetAshWolf :self a))))
+            (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self a)
+              (:"Is Not Valid"
+                (AI|AddAggressiveActor :self a :Actor ${D("NearestPlayer")})
+                (AI|UpdateTargetActor :self a :TargetActor ${D("NearestPlayer")} :Override true)))))))))`);
+  await writeFn(DEN, "DenTick", [], `(fn DenTick ()
+  ; Server, alle CheckInterval s. Wach: alle Spieler fern ODER Tag ohne Kampf -> schlafen legen (Lebende zählen, entfernen);
+  ; sonst Leerstand merken, nachts jagen. Ruhend: von ESRPG beim Laden erzeugte Wölfe wieder schlafen legen; Nacht und ein
+  ; Spieler näher als ActivateRadius -> neues Rudel (PackMin–PackMax), Überlebende oder nach RespawnDays wieder ein Rudel.
+  (bind manager (Class|BFLAshWorld|GetWeatherManager))
+  (Utilities|IsValid manager
+    (:"Is Valid"
+      (bind day (Class|BPAshWeatherManager|GetDayCount :self manager))
+      (bind night (CallFunction|IsNight :Hour (Class|BPAshWeatherManager|GetTimeOfDay :self manager)))
+      (bind dist (CallFunction|PlayerDistance))
+      (bind alive (CallFunction|CountAlive))
+      (if ${W("Active")}
+        (if (or (> dist ${W("DeactivateRadius")}) (and (not night) (== ${D("FightingCount")} 0)))
+          (Variables|Ash|Wolf|SetDormantAlive alive)
+          (if (and (== alive 0) (< ${W("EmptySinceDay")} 0))
+            (Variables|Ash|Wolf|SetEmptySinceDay day))
+          (CallFunction|SleepDen)
+          (Variables|Ash|Wolf|SetActive false)
+          (else
+            ; wach geblieben (Spieler nah): leer geworden -> Tag merken; leer seit RespawnDays und Nacht -> neues Rudel
+            ; (Muster Banditenlager: auch ein waches Revier besetzt neu, sonst bliebe es bei einem Spieler daneben für immer leer)
+            (if (< ${W("EmptySinceDay")} 0)
+              (if (== alive 0)
+                (Variables|Ash|Wolf|SetEmptySinceDay day))
+              (else
+                (if (and night (>= (- day ${W("EmptySinceDay")}) ${W("RespawnDays")}))
+                  (Variables|Ash|Wolf|SetEmptySinceDay -1)
+                  (CallFunction|SpawnWolves :Count (Math|Random|RandomIntegerinRange :Min ${W("PackMin")} :Max ${W("PackMax")})))))
+            (if night
+              (CallFunction|Hunt))))
+        (else
+          (if (> alive 0)
+            (Variables|Ash|Wolf|SetDormantAlive (+ (Math|Integer|Max(Integer) ${W("DormantAlive")} 0) alive))
+            (CallFunction|SleepDen))
+          (if (and night (< dist ${W("ActivateRadius")}))
+            (if (< ${W("EmptySinceDay")} 0)
+              (if (< ${W("DormantAlive")} 0)
+                (CallFunction|SpawnWolves :Count (Math|Random|RandomIntegerinRange :Min ${W("PackMin")} :Max ${W("PackMax")}))
+                (Variables|Ash|Wolf|SetDormantAlive 0)
+                (Variables|Ash|Wolf|SetActive true)
+                (else
+                  (if (> ${W("DormantAlive")} 0)
+                    (CallFunction|SpawnWolves :Count ${W("DormantAlive")})
+                    (Variables|Ash|Wolf|SetDormantAlive 0)
+                    (Variables|Ash|Wolf|SetActive true))))
+              (else
+                (if (>= (- day ${W("EmptySinceDay")}) ${W("RespawnDays")})
+                  (Variables|Ash|Wolf|SetEmptySinceDay -1)
+                  (CallFunction|SpawnWolves :Count (Math|Random|RandomIntegerinRange :Min ${W("PackMin")} :Max ${W("PackMax")}))
+                  (Variables|Ash|Wolf|SetDormantAlive 0)
+                  (Variables|Ash|Wolf|SetActive true))))))))
+    (:"Is Not Valid")))`);
+  await writeFn(DEN, "StartDen", [], `(fn StartDen ()
+  (if (Networking|HasAuthority)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DenTick" :Time ${W("CheckInterval")} :bLooping true)))`);
+  // Speichern wie BP_AshBanditCamp (Weg 1 der ESRPG-Doku: formatierte Variablen); geladen = ruhend
+  await writeFn(DEN, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
+  (Utilities|Array|Clear ${D("SaveVars")})
+  (Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "EmptySinceDay" ${W("EmptySinceDay")}))
+  (Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "DormantAlive" ${W("DormantAlive")}))
+  (return ${D("SaveVars")}))`);
+  await writeFn(DEN, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
+  ; fehlt der Eintrag (neues Spiel), bleibt alles; immer true (ESRPG meldet false als Fehler)
+  (bind (found data) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) SaveData (Variables|SaveSystem|GetSaveID)))
+  (if found
+    (bind (cls transform vars) (Utilities|Struct|BreakSTRSaveDataActor data))
+    (bind (okEmpty empty) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "EmptySinceDay"))
+    (Variables|Ash|Wolf|SetEmptySinceDay (select okEmpty empty ${W("EmptySinceDay")}))
+    (bind (okDorm dorm) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "DormantAlive"))
+    (Variables|Ash|Wolf|SetDormantAlive (select okDorm dorm ${W("DormantAlive")}))
+    (Variables|Ash|Wolf|SetActive false)
+    (Utilities|Array|Clear ${D("Spawned")})
+    (return true)
+    (else
+      (return true))))`);
+  {
+    const graph = { refPath: `${DEN}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (CallFunction|StartDen))` });
+  }
+  await compile(DEN);
+}
+
+const SECTIONS = { figur, kampf, rudel, kadaver, revier };
 const which = process.argv[2] ?? "alle";
 for (const [name, fn] of Object.entries(SECTIONS)) if (which === "alle" || which === name) await fn();
 await beginPlay();
