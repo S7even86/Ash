@@ -157,10 +157,10 @@ def hud_check(_):
         felt = 15.0 + (body - 50.0) / 1.5
         nums = [int(n) for n in re.findall(r"-?\d+", texts["TempText"])]
         print(f"ASH-SURVIVALCHECK Anzeige Welt {i + 1}: {texts} (Körperwert {body:.1f} = gefühlt {felt:.1f} °C, Müdigkeit {tired})")
-        if not texts["ClockText"].startswith("Tag ") or "12:" not in texts["ClockText"] or "klar" not in texts["ClockText"]:
-            err(f"Welt {i + 1}: Uhr-Zeile '{texts['ClockText']}', erwartet 'Tag N, 12:MM – klar'")
-        if "°C" not in texts["TempText"] or len(nums) < 2 or abs(nums[0] - 12) > 1 or abs(nums[1] - felt) > 1 or str(tired) not in texts["FatigueText"]:
-            err(f"Welt {i + 1}: Anzeige {texts}, erwartet 'Luft 12 °C · gefühlt {felt:.0f} °C' und Müdigkeit {tired}")
+        # Seit dem HUD-Umbau (Interface Paket 13, add_hud.mjs): Zeit/Wetter-Pille „12:MM · klar“; Temperatur und Müdigkeit stehen
+        # nicht mehr als Text hier, sondern in den Statuskreisen (WBP_AshStatusRings, check_hud.py) – die Textzeilen sind eingeklappt
+        if not re.match(r"^12:\d\d · klar$", texts["ClockText"]):
+            err(f"Welt {i + 1}: Uhr-Pille '{texts['ClockText']}', erwartet '12:MM · klar'")
 
 
 def hud_count(w=None):
