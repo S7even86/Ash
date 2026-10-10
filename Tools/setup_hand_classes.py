@@ -36,7 +36,11 @@ for cls, r in rows.items():
     sk = sdl.get_object_for_blueprint(comps["SkeletalMeshComponent"][1], bp)
     if sk.get_outer().get_name() != bp.generated_class().get_name():
         raise RuntimeError(f"{TAG} {name}: Skelett-Vorlage gehört {sk.get_outer().get_name()} – abgebrochen")
-    sk.set_editor_property("hidden_in_game", True)
+    # 10.10.: nicht „hidden in game“ – damit schoss der Bogen nicht mehr (Pfeil fiel 3–6 m neben den Schützen, ESRPG startet den
+    # Pfeil über dieses Skelett). Stattdessen aktiv lassen und nur nicht zeichnen (kein Hauptdurchlauf, kein Schatten).
+    sk.set_editor_property("hidden_in_game", False)
+    sk.set_editor_property("render_in_main_pass", False)
+    sk.set_editor_property("cast_shadow", False)
     sk.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
     if "AshMesh" not in comps:
         params = unreal.AddNewSubobjectParams(parent_handle=comps["DefaultSceneRoot"][0], new_class=unreal.StaticMeshComponent, blueprint_context=bp)
@@ -53,4 +57,4 @@ for cls, r in rows.items():
     m.set_editor_property("relative_scale3d", unreal.Vector(*[float(r["scale"] or 1)] * 3))
     m.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
-    print(f"{TAG} {name}: gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}, Skelett unsichtbar (Knochen laufen), AshMesh {r['usable'].split('/')[-1]}")
+    print(f"{TAG} {name}: gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}, Skelett aktiv, nicht gezeichnet, AshMesh {r['usable'].split('/')[-1]}")

@@ -905,6 +905,53 @@ def pf_start():
     st["pf"], st["drops"], st["hp_last"], st["watch"] = {}, [], host().get_editor_property("Health"), True
 
 
+def pf_diag():
+    # Messwerte Bogenschütze (10.10., Befund: schießt nicht): Ziel/Fokus, Waffe in der Hand, laufende Montage, Abstand
+    b = placed("Kampf_Bandit_Bogen")
+    c = b.get_controller()
+    att = [a.get_class().get_name() for a in b.get_attached_actors()]
+    mesh = b.get_editor_property("mesh")
+    ai = mesh.get_anim_instance() if mesh else None
+    mont = ai.get_current_active_montage() if ai else None
+    focus = c.get_focus_actor() if c else None
+    keys = brain_info(b)
+    import os
+    if os.path.exists("G:/Game/Ash/Saved/spike_bow_visible.txt"):   # Versuch Task 1: Bogen-Skelett im Spiel sichtbar schalten
+        for x in b.get_attached_actors():
+            if x.get_class().get_name() == "BP_AshBow_C":
+                for sk in x.get_components_by_class(unreal.SkeletalMeshComponent):
+                    if sk.get_editor_property("hidden_in_game"):
+                        sk.set_hidden_in_game(False)
+                        sk.set_render_in_main_pass(False)
+                        sk.set_cast_shadow(False)
+                        print(f"{TAG} Versuch: Bogen-Skelett {sk.get_name()} aktiv, aber nicht gezeichnet")
+    # neue Actor-Klassen seit dem Start (Geschoss unter anderem Namen?)
+    counts = {}
+    for x in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor):
+        n = x.get_class().get_name()
+        counts[n] = counts.get(n, 0) + 1
+    if "pf_cls0" not in st:
+        st["pf_cls0"] = counts
+    new = {k: v - st["pf_cls0"].get(k, 0) for k, v in counts.items() if v != st["pf_cls0"].get(k, 0)}
+    print(f"{TAG} Bogen-Diagnose neue Actor-Klassen: {new}")
+    bl = b.get_actor_location()
+    for x in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor):
+        n = x.get_class().get_name()
+        if n in ("BP_Item_C", "BP_Ability_Launch_C") and x.get_name() not in st.setdefault("pf_seen", set()):
+            st["pf_seen"].add(x.get_name())
+            p = x.get_actor_location() - bl
+            row = ""
+            try:
+                row = str(x.get_editor_property("ItemHandle").get_editor_property("row_name"))
+            except Exception:
+                pass
+            own = x.get_owner().get_name() if x.get_owner() else None
+            print(f"{TAG} Bogen-Diagnose neu: {n} {x.get_name()} Zeile {row} relativ zum Schützen ({p.x:.0f}, {p.y:.0f}, {p.z:.0f}), Besitzer {own}")
+    d = (b.get_actor_location() - host().get_actor_location()).length()
+    print(f"{TAG} Bogen-Diagnose t={st['t']:.0f}: Controller {c.get_class().get_name() if c else None}, Fokus {focus.get_name() if focus else None}, "
+          f"Abstand {d:.0f}, angehängt {att}, Montage {mont.get_name() if mont else None}, Tafel {keys}")
+
+
 def pf_watch():
     if "pf" not in st or st.get("pf_done"):
         return
@@ -942,8 +989,10 @@ def pf_check():
     offs = [abs((unreal.MathLibrary.make_rot_from_x(r["pts"][0][2]).yaw - r["cy"] + 180.0) % 360.0 - 180.0) for r in st["pf"].values() if r["pts"][0][2].length() > 1 and r["cy"] is not None]
     unfocused = [r.get("focus") for r in st["pf"].values() if r.get("focus") != host().get_name()]
     print(f"{TAG} Pfeile: Abweichung vom Controller-Ziel {[round(o, 1) for o in offs]}°, ohne Fokus auf dem Spieler: {unfocused}")
-    if len(offs) < 2:
-        err(f"Pfeile: zu wenig Schüsse in 14 s ({len(offs)})")
+    # 10.10.: ein fliegender Pfeil genügt – an der Stelle im Kampf-Raum hält der Schütze erst Abstand und schießt in 18 s ein- bis
+    # viermal; geprüft wird das Zielen, nicht die Schussrate. Kein Pfeil = Fehler (so fiel der Bogen-Fehler vom 07.10. auf)
+    if len(offs) < 1:
+        err(f"Pfeile: kein fliegender Pfeil in 18 s")
     elif max(offs) > 5.5:
         err(f"Pfeile weichen vom Ziel-Blick ab ({max(offs):.1f}°, erwartet ≤ 5,5°: ESRPG-Streuung 5°)")
     if unfocused:
@@ -1019,7 +1068,7 @@ PARTS = {
     "fuesse_chef": [(0.0, ft_start("Kampf_Bandit_Chef")), (4.0, ft_check)],
     "fuesse_bogen": [(0.0, ft_start("Kampf_Bandit_Bogen", 2600.0)), (5.0, ft_check)],
     "masse": [(0.5, ms_check)],
-    "pfeile": [(0.0, pf_start), (14.0, pf_check)],
+    "pfeile": [(0.0, pf_start), (0.2, pf_diag), (0.5, pf_diag), (3.0, pf_diag), (5.0, pf_diag), (7.0, pf_diag), (9.0, pf_diag), (11.0, pf_diag), (18.0, pf_check)],   # 10.10.: 18 s – an der Stelle im Kampf-Raum weicht er erst zurück,
     "bogen": [(0.0, bow_start), (12.2, bow_check)],
     "taumeln": [(0.0, s_hit1), (0.5, s_hit2), (3.5, s_hit3), (4.0, p_start), (5.1, p_parry), (5.8, p_during), (7.3, p_after)],
     "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
