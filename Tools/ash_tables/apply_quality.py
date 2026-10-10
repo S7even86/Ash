@@ -3,8 +3,10 @@
 # Wirkung ×1,2 / ×1,4 für Schaden, Holz-/Erzschaden, Rüstung, Isolation, Hitzeschutz; Name „… (gut)“ / „… (meisterhaft)“) und Rezept
 # <Rezept>_Gut / _Meister in DT_Blueprints (Kopie; Zutaten ×1,5 / ×2 aufgerundet). Der einfache Gegenstand bleibt unverändert.
 # Erfahrung der Rezepte 0 (Berufs-Erfahrung steht in ash_recipe_info.csv). Übrige Zeilen bleiben unverändert (Helfer aus apply_slice.py).
-# Aufruf im laufenden Editor (kein Play): <Engine-Python> Tools/ue_remote.py G:/Game/Tools/ash_tables/apply_quality.py
+# Aufruf im laufenden Editor (kein Play): <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/ash_tables/apply_quality.py [Rezept,…]"
+#   mit Rezepten (Paket 7c, 10.10.): nur diese – sonst setzt der Lauf Symbole/Hand-Zeilen aller übrigen Stufen-Gegenstände zurück
 import csv
+import sys
 import math
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,7 +50,10 @@ def scale_amounts(cell, factor):
 items = Table("DT_Items")
 recipes = Table("DT_Blueprints")
 made = []
+ONLY = set(sys.argv[1].split(",")) if len(sys.argv) > 1 and sys.argv[1] else set()
 for q in csv.DictReader(open(os.path.join(HERE, "ash_quality.csv"), encoding="utf-8")):
+    if ONLY and q["recipe"] not in ONLY:
+        continue
     base = recipes.before[q["recipe"]]
     item = base["ResultItems"].split('RowName="')[1].split('"')[0]
     irow = items.before[item]
