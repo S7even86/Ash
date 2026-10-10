@@ -1,5 +1,7 @@
 # Gesamtüberblick und Vorschlag neue Reihenfolge (08.10.2026 abends)
 
+**Aktueller Stand:** siehe `2026-10-10-stand.md` (10.10. nachts).
+
 **Status:** Reihenfolge freigegeben von S7even am 08.10. (mit Testkarten-Umbau als Schritt B, Tal als Schritt H). Grundlage: Gedächtnis, offene Listen, Pläne, Nachtberichte, Git-Stand (nur gelesen).
 Abhak-Stände auf den Testseiten liegen in Artifact-Datenbanken und sind hier nicht ausgewertet.
 

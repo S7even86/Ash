@@ -121,5 +121,5 @@ for (const t of TEMPLATES) {
 }
 if (!DRY) console.log(editorPy(`import unreal
 for p in ${JSON.stringify(TEMPLATES.map(t => `${UI}/${t}`))}:
-    print("${TAG} gespeichert", p.rsplit("/", 1)[1], unreal.EditorAssetLibrary.save_asset(p, only_if_is_dirty=False))`, "save").trim());
+    print("${TAG} gespeichert", p.rsplit("/", 1)[1], unreal.EditorAssetLibrary.save_asset(p, only_if_is_dirty=True))`, "save").trim());
 console.log(`${TAG} fertig${DRY ? " (Probe, nichts geändert)" : ""}`);

@@ -2,7 +2,7 @@
 
 Sammlung kurzer Anleitungen: Wo stelle ich was ein, und welcher Regler bewirkt was. Claude ergänzt diese Datei laufend,
 sobald etwas Neues einstellbar wird. Stand: 09.10.2026 abends (Abschnitte 17–24 aus der ESRPG-Doku ergänzt, 31 Testgelände,
-32 Speichern-Fenster, 33 Herstellen-Fenster; 14 und 30 aktualisiert).
+32 Speichern-Fenster, 33 Herstellen-Fenster; 14 und 30 aktualisiert; 10.10.: Hammer-Menü vor §22, ESRPG-Vorlagen vor §30).
 
 **Grundregeln**
 
@@ -495,6 +495,11 @@ Bedrohungsradius (300) stehen im Angst-Baum. Für Wölfe, Hirsche, Plünderer je
 | Neues Bauteil | 1. Kind von `BP_Building_BaseObject`, 2. Zeile in `DT_BuildingObjects` (Mesh, Haltbarkeit, Reparatur), 3. Item in `DT_Items` mit Tag `Building` und Handle `Building` auf diese Zeile, 4. in die Bauliste (`DT_BuildingLists`), die das Baumenü lädt | Beim Tausch auf realistische Meshes danach `BuildCollision`, `CheckSupport` und Sockel an die neuen Maße anpassen |
 | Flagge als Baubedingung | noch nicht gebaut. ESRPG-Haken: Interface `BPI_Ownership` (Objekt, das Fremden das Bauen verwehrt) und die Prüfung `CheckBuildStatus` / `TryStartBuildObject` für „ohne Flagge nur Schlafmatte und Lagerfeuer“ | Radius und Ausnahmen werden an der Flagge einstellbar, sobald sie existiert |
 
+**Hammer-Menü (seit 10.10.):** Rechtsklick mit dem Hammer öffnet das Menü und lässt es offen, ein zweiter Rechtsklick schließt es
+(vorher nur offen, solange die Taste gehalten wurde). Geändert in ESRPG `BP_PlayerManagerComponent` (`TryHotbarSlotSubInteraction_Server`,
+`TryOpenMalletMenu_Client`) durch `Tools/fix_mallet_toggle.mjs`; zurück zum Halten: Sicherung aus `Ash/Saved/VendorBackup/2026-10-10-hammer/`
+zurückkopieren (Editor zu).
+
 ## 22. Crafting-Station einstellen
 
 Jede Station (Werkbank, Ofen, Mörser …) hat eine Komponente `CraftingComponent`. Dort stehen die Regler (Station-BP ›
@@ -658,6 +663,12 @@ auf die Textur › **Reimport**. Danach müssen in der Textur stehen: Texture Gr
 
 **Tabellen und Skript:** `setup_ui_style.py` füllt `DT_AshUiStyle` und `DT_AshPlaces` nur, wenn sie neu sind oder Zeilen fehlen
 (Saat: `Tools/ash_tables/ash_ui_style.csv`, `ash_places.csv`). Danach gilt, was im Editor steht – deine Änderungen bleiben.
+
+**ESRPG-Vorlagen fest in Ash-Optik (seit 10.10.):** Tooltips, Knopf `UI_Button`, Spielstand-Eintrag, Ja/Nein-Rückfrage, Laden/Speichern,
+Pausemenü und Ladebildschirm sind nicht mehr nur zur Laufzeit umgefärbt, sondern in der Vorlage selbst umgestellt
+(`Tools/restyle_esrpg_templates.mjs`, Probe mit `--dry`; Sicherung `Ash/Saved/VendorBackup/2026-10-10-vorlagen/`). Taucht irgendwo
+noch alte ESRPG-Schrift auf (orange, „Easy Survival RPG“-Optik), Claude den Fensternamen nennen – die Vorlage kommt in die Liste
+`TEMPLATES` des Skripts. Von Hand in diesen Vorlagen nichts ändern; ein neuer Skript-Lauf würde Schriften/Farben wieder setzen.
 
 ## 30. Menüs: Hauptmenü-Bild, Ladebilder, Einstellungs-Slot, Spielstart (Interface Task 6)
 

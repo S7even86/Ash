@@ -57,6 +57,12 @@ freigemacht hat (z. B. nach Stufe 2 `UI_CraftingList`/`UI_CraftingQueue`, nach S
 Löschrunde mit demselben Ablauf wie Runde 1 entfernt (Git-Tag vorher, Editor-Löschen mit Verweis-Prüfung, Kompilieren, Prüfungen,
 Eintrag in `docs/esrpg-changes.md`). Gelöscht wird jeweils erst nach S7evens Ja.
 
+**Zwischenschritt (10.10., gebaut):** Für Widgets, die ESRPG dynamisch erzeugt (Tooltips, Rückfrage, Spielstände, Ladebildschirm,
+Pausemenü-Teile), sind die ESRPG-Vorlagen selbst fest auf Ash-Optik umgestellt (`Tools/restyle_esrpg_templates.mjs`). Das beseitigt
+das Aufblitzen ohne neue Widgets. Folge für den Plan: In Stufe 1 (Menüs) ist die Optik schon erledigt; dort geht es nur noch um den
+Aufbau (eigene Listen statt ESRPG-Bäume). Die Tooltip-/Rückfrage-Klassen könnten aus dem 0,25-s-Sweep von `WBP_AshHUD` raus
+(kleine Entlastung, nach einem Probelauf).
+
 ## 4. Vorsichtsregeln
 
 - **Netz:** Ash-Widgets lesen nur, was beim eigenen Spieler ankommt (ESRPG repliziert Behälter an den Besitzer), und schicken
