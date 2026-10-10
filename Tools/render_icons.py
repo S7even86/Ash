@@ -30,7 +30,25 @@ rl = unreal.RenderingLibrary
 stage = unreal.Vector(0.0, -400000.0, 20000.0)
 
 jobs = [(r["row"], r["drop"]) for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_meshes.csv", encoding="utf-8"))]
-jobs += [(row, p["mesh"]) for row, p in PLAN.items()]
+_ns = {}
+exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read(), _ns)
+
+
+def station_mesh(row, p):
+    # Gegenstands-BPs (10.10.): Stationen tragen ihr Modell im BP (Bauteil StaticMesh) – PLAN ist dort nur Startwert
+    if row not in _ns["STATIONS"]:
+        return p["mesh"]
+    bp = unreal.load_asset(_ns["STATIONS"][row]["bp"])
+    sds, sdl = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem), unreal.SubobjectDataBlueprintFunctionLibrary
+    for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+        d = sds.k2_find_subobject_data_from_handle(h)
+        if sdl.get_associated_object(d).get_name().startswith("StaticMesh"):
+            m = sdl.get_object_for_blueprint(d, bp).static_mesh
+            return m.get_path_name().split(".")[0] if m else p["mesh"]
+    return p["mesh"]
+
+
+jobs += [(row, station_mesh(row, p)) for row, p in PLAN.items()]
 only = sys.argv[1].split(",") if len(sys.argv) > 1 and sys.argv[1] and not sys.argv[1].startswith("--") else None
 if only:
     jobs = [j for j in jobs if j[0] in only]

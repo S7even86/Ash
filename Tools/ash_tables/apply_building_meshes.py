@@ -13,6 +13,11 @@ exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH apply_building_meshes: Play läuft")
 dry = "--dry" in sys.argv
+# Gegenstands-BPs (10.10.): Zeilen aus Tools/item_bps_plan.py STATIONS tragen Modell und Lage im BP – hier Modell-Spalte leer und
+# CorrectMeshTransform neutral lassen (PLAN-Werte sind dort nur Startwerte von damals)
+_ns = {}
+exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read(), _ns)
+SKIP = set(_ns["STATIONS"])
 for row, p in PLAN.items():
     if not unreal.EditorAssetLibrary.does_asset_exist(p["mesh"]):
         raise RuntimeError(f"ASH apply_building_meshes: Modell fehlt {p['mesh']}")
@@ -25,8 +30,11 @@ for row, p in PLAN.items():
     new = dict(old)
     if p["cls"]:
         new["Class"] = class_ref(p["cls"])
-    new["StaticMesh"] = mesh_ref(p["mesh"])
-    new["CorrectMeshTransform"] = transform_text(p["scale"], p["offset"], p["rot"], unreal)
+    if row in SKIP:
+        print(f"ASH apply_building_meshes {row}: Modell im BP")
+    else:
+        new["StaticMesh"] = mesh_ref(p["mesh"])
+        new["CorrectMeshTransform"] = transform_text(p["scale"], p["offset"], p["rot"], unreal)
     if p.get("name"):
         new["Name"] = text(f"Build_{row}_Name", p["name"])
         new["Description"] = text(f"Build_{row}_Desc", p["description"])

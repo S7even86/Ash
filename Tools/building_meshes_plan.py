@@ -1,4 +1,6 @@
 # Asset-Leiter Stufe 1, Block B (docs/analysis/2026-10-06-asset-leiter-stufe1.md §16, Entscheidung S7even 06.10. 23:58):
+# 10.10. Gegenstands-BPs: für die Gegenstände in Tools/item_bps_plan.py (HAND, STATIONS) sind usable/rot/offset/scale bzw. mesh/Versatz
+# hier und in ash_meshes.csv nur Startwerte von damals – Quelle ist der BP (setup_item_bps.py, check_item_bps.py).
 # Planwerte für Bauobjekte – eine Quelle für Tools/setup_building_meshes.py (Kindklassen), Tools/ash_tables/apply_building_meshes.py
 # (Bautabelle) und Tools/check_building_meshes.py (Prüfung). Wird per exec() geladen (Editor-Python hat Tools nicht im Pfad).
 # Maße aus Ash/Saved/probe_rungs.json / probe_classes.json und der Sonde 07.10. (Bounds: origin/extent je Modell).

@@ -28,8 +28,9 @@ HAND = {
     "MetalHatchet": _hand("MetalHatchet", "Tool_MetalHatchet"),
     "MetalPickaxe": _hand("MetalPickaxe", "Tool_MetalPickaxe"),
     "Shovel": _hand("Shovel", "Tool_Shovel"),
-    # Bogen: BP_AshBow gibt es seit 07.10. (setup_hand_classes.py: Skelett aktiv, nicht gezeichnet – der Pfeil startet dort)
-    "Bow": dict(_hand("Bow", "Weapon_Bow"), bp="/Game/Ash/Items/BP_AshBow"),
+    # Bogen: BP_AshBow gibt es seit 07.10.; Skelett bleibt aktiv, wird nur nicht gezeichnet – der Pfeil startet an dessen Socket
+    # (10.10.: „hidden in game“ ließ den Pfeil neben den Schützen fallen)
+    "Bow": dict(_hand("Bow", "Weapon_Bow", f"{_U}/Presets/Bow/BP_UsableItem_Bow"), bp="/Game/Ash/Items/BP_AshBow", keep_skeleton=True),
     "WoodenSpear": dict(_hand("WoodenSpear", "Weapon_WoodenSpear"), bp="/Game/Ash/Items/Spear/BP_AshWoodenSpear"),   # Ordner Spear gibt es schon (Modell)
 }
 exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())   # liefert PLAN (Startwerte Block B)

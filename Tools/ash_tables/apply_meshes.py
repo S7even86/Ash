@@ -6,7 +6,7 @@
 #            aus rot (Roll Pitch Yaw in Grad), offset (cm) und scale), dazu in DT_Items.Handles der Eintrag "Usable" -> Ash_U_<row>.
 #            ESRPG-Zeilen in DT_UsableItems bleiben unverändert (Rückweg = Handle entfernen).
 #   cls    = (optional) Ash-Kindklasse für die Hand (z. B. BP_AshBow): sie trägt das Modell als eigenes Bauteil (rot/offset/scale
-#            liest Tools/setup_hand_classes.py), die Hand-Zeile behält SkeletalMesh der Vorlage, StaticMesh leer, Transform neutral.
+#            seit 10.10. Tools/setup_item_bps.py), die Hand-Zeile behält SkeletalMesh der Vorlage, StaticMesh leer, Transform neutral.
 #   leeres usable = nur Drop.
 # Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_meshes.py [--dry] [--check]"
 #   --dry: zeigt je Zeile, was sich ändern würde, spielt nichts ein.
@@ -65,6 +65,11 @@ def transform(rot, offset, scale):
 
 
 plan = read_source("ash_meshes.csv")
+# Gegenstands-BPs (10.10.): für Gegenstände in Tools/item_bps_plan.py sind usable/rot/offset/scale nur Startwerte von damals –
+# Modell und Griff stehen im BP, die Ash_U_-Zeile (Klasse = BP, Modell leer, Versatz neutral) setzt setup_item_bps.py
+_ns = {}
+exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read(), _ns)
+BP_ROWS = {row for p in _ns["HAND"].values() for row in p["rows"]}
 items, usables = Table("DT_Items"), Table("DT_UsableItems")
 errors = []
 for m in plan:
@@ -89,7 +94,9 @@ if check:
                 errors.append(f"{m['row']}: Usable zeigt nicht {m['usable'].split('/')[-1]}")
             if f'RowName="Ash_U_{m["row"]}"' not in it["Handles"]:
                 errors.append(f"{m['row']}: Handle Usable zeigt nicht auf Ash_U_{m['row']}")
-            if m.get("cls"):
+            if "Ash_U_" + m["row"] in BP_ROWS:
+                pass   # Hand-Zeile gehört dem BP (check_item_bps.py prüft sie)
+            elif m.get("cls"):
                 if not u or class_ref(m["cls"]) != u["UsableItemClass"] or u["StaticMesh"] != "None" or u["SkeletalMesh"] == "None":
                     errors.append(f"{m['row']}: Zeile Ash_U_{m['row']} fehlt oder zeigt nicht Klasse {m['cls'].split('/')[-1]} mit Skelett der Vorlage")
             elif not u or mesh_ref(m["usable"]) not in u["StaticMesh"] or u["RelativeTransform"] != transform(m["rot"], m["offset"], m["scale"]):
@@ -127,7 +134,9 @@ for m in plan:
                       "SkeletalMesh": usables.before[m["src_usable"]]["SkeletalMesh"], "RelativeTransform": transform("0 0 0", "0 0 0", 1)})
         if m.get("stance"):   # Haltung (ESRPG EquipmentStance: Tool, Stone, Torch …), sonst wie die Vorlage
             u["EquipmentStance"] = m["stance"]
-        if usables.before.get(uname) != {**u, "---": uname}:
+        if uname in BP_ROWS:
+            print(f"ASH apply_meshes {m['row']}: Hand-Modell im BP – Ash_U_-Zeile bleibt")
+        elif usables.before.get(uname) != {**u, "---": uname}:
             changed_usables.append(uname)
             if not dry:
                 usables.upsert(uname, u)

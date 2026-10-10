@@ -112,7 +112,14 @@ for name, p in HAND.items():
         unreal.get_default_object(bp.generated_class()).set_editor_property("DefaultStaticMesh", None)
         # Mitspieler: das Bau-Skript läuft nur auf dem Server, der Mitspieler behält die Vorgabe im geerbten Bauteil (ESRPG-Fackel)
         own(bp, comps, "StaticMeshComponent").set_editor_property("static_mesh", None)
-        if new and "SkeletalMeshComponent" in comps:
+        if p.get("keep_skeleton"):
+            # Bogen: Skelett der Vorlage aktiv lassen (Pfeil-Socket, Sehne), nur nicht zeichnen – nicht „hidden in game“
+            sk = own(bp, comps, "SkeletalMeshComponent")
+            sk.set_editor_property("hidden_in_game", False)
+            sk.set_editor_property("render_in_main_pass", False)
+            sk.set_editor_property("cast_shadow", False)
+            sk.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
+        elif new and "SkeletalMeshComponent" in comps:
             own(bp, comps, "SkeletalMeshComponent").set_editor_property("skeletal_mesh_asset", None)
         tip = tip_of(m)
         for c, dz in (("ParticleSystem", 0.0), ("PointLight", 10.0)):
