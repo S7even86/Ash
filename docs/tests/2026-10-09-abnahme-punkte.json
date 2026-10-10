@@ -1298,5 +1298,105 @@
   "status": "offen",
   "notiz": "",
   "quelle": "Paket 7c Waffen und Pfeil 10.10."
+ },
+ {
+  "id": "w7d-1",
+  "text": "Einzelner Wolf bei Nacht",
+  "raum": "Später: Tiere",
+  "erwartet": "Konsole (Taste ^): ke * SetTimeOfDay 22, dann in den Raum „Später: Tiere“ gehen: ein Wolf erscheint, sieht wie ein Wolf aus, läuft weich, greift an.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-2",
+  "text": "Rudel kreist ein",
+  "raum": "Wolfsfeld (nördlich der Kampfecke)",
+  "erwartet": "Nachts aufs Wolfsfeld: 2–3 Wölfe kommen, stellen sich rund um dich und beißen abwechselnd, nie alle gleichzeitig.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-3",
+  "text": "Verletzter Wolf flieht",
+  "raum": "Wolfsfeld",
+  "erwartet": "Einen Wolf auf wenig Leben bringen: er dreht ab, rennt weg (Kopf voraus), beißt nicht mehr.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-4",
+  "text": "Zerlegen",
+  "raum": "Wolfsfeld",
+  "erwartet": "Toter Wolf liegt als Kadaver (kein Sack). Ohne Messer: „Messer nötig“. Mit Messer: Fleisch, Fell, Knochen, Sehne.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-5",
+  "text": "Wölfe gegen Banditen",
+  "raum": "Kampfecke",
+  "erwartet": "Rudel zur Kampfecke locken: Wölfe und Banditen kämpfen gegeneinander.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-6",
+  "text": "Morgen",
+  "raum": "Wolfsfeld",
+  "erwartet": "Während keiner kämpft: ke * SetTimeOfDay 6 – die Wölfe verschwinden; in der nächsten Nacht kommen die Überlebenden wieder.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-7",
+  "text": "Koop",
+  "raum": "Wolfsfeld",
+  "erwartet": "Zu zweit: der Mitspieler sieht Laufen, Biss, Treffer-Zucken, Tod und Kadaver genauso.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-8",
+  "text": "Fordernd, aber fair?",
+  "raum": "Wolfsfeld",
+  "erwartet": "Rudel aus 3 Wölfen allein ohne Rüstung: schaffbar mit Ausweichen/Blocken? Leben 80 und Biss 20 passend?",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-9",
+  "text": "Lock-on und Lebensbalken",
+  "raum": "Wolfsfeld",
+  "erwartet": "Mittlere Maustaste schaltet auf den Wolf; der Lebensbalken sitzt über dem Wolf, nicht in der Luft.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
+ },
+ {
+  "id": "w7d-10",
+  "text": "Block und Rolle gegen Biss",
+  "raum": "Wolfsfeld",
+  "erwartet": "Biss von vorn blocken und durchrollen: kein bzw. weniger Schaden.",
+  "gruppe": "Wolf (7d)",
+  "status": "offen",
+  "notiz": "",
+  "quelle": "Paket 7d Wolf 10.10."
  }
 ]

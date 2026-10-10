@@ -19,7 +19,7 @@ Entscheidungen vom 09./10.10. (Himmel und Wetter nach dem Slice, ESRPG ablösen 
 | Asset-Leiter A+B, Fackel, Siegelkette | gebaut |
 | Paket 13 Interface (vorgezogen) | gebaut und nachgebessert; Abnahme bis auf **Block 8** (4 Punkte) durch; Englisch später (keine Übersetzung) |
 | Testgelände `L_AshTests` | fertig (Räume, Test-Tische), Prüfungen laufen dort |
-| Paket 7c/7d/7e (Waffen/Pfeil, Wolf, Tod/Grab/Wiederbeleben) | **nicht begonnen**; Entwürfe `2026-10-09-kern-schleife-entwuerfe.md` |
+| Paket 7c/7d/7e (Waffen/Pfeil, Wolf, Tod/Grab/Wiederbeleben) | 7c **gebaut** (Zweig paket-7c, Handtest Block „Waffen 7c“ offen); 7d **gebaut** (Zweig paket-7d, Handtest Block „Wolf (7d)“ offen); 7e nicht begonnen (Vorab Teil 1) |
 | Paket 8 (Bauen mit Flagge, Speichern im Koop) → Tag `slice-loop` | **nicht begonnen** |
 | Animations-Kapitel (GASP-Spike vorweg) | nicht begonnen |
 | Pakete 9–12 (Fertigkeiten, Weltzustand/Siegel, Ruine/General, Quests) | Plan Teil 2 ist Entwurf, nicht abgenommen |
@@ -89,7 +89,7 @@ in einen neuen Strang.
 - Render-Auflösung als Einstellung (Entwurf https://claude.ai/artifact/Gf2BkRo1Q5JQoMdU9EkSvw).
 - ESRPG ablösen: Richtung, Zeitpunkt Stufe 1–2, Stufe 0 jetzt löschen?
 - Gegenstands-BPs: Handtest Block 9, dann Ja zur Übernahme in `main`.
-- Kern-Schleife: Fragerunde beantwortet 10.10. (`docs/analysis/2026-10-10-fragerunde-kernschleife-antworten.md`); offen: Testgelände-Speichern, Pfeil-Modell, Speer. Detailpläne 7c/7d/7e/8 in Arbeit.
+- Kern-Schleife: Fragerunde beantwortet 10.10. (`docs/analysis/2026-10-10-fragerunde-kernschleife-antworten.md`); offen: Testgelände-Speichern, Pfeil-Modell, Speer. Detailpläne 7c/7d/7e/8 fertig; 7c und 7d gebaut (10.10.).
 - Kern-Schleife: Wiedereinstieg am Bett oder Bett + Schlafrolle; Detailpläne 7c/7d/7e/8.
 - Wiedereinloggen (Abnahme cf27) genauer beschreiben.
 - Plan Teil 2 abnehmen (Namen Dorf/NPCs, Taste Mana-Sicht, Vision-Bilder, Ruined Crypt ja/nein); Ort der Ruine.

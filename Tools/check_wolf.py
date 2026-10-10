@@ -184,12 +184,19 @@ C = {}
 PARTS = {}   # Teil -> Liste (Spielzeit s, Funktion|None); None = Play beenden
 
 
+def restore():
+    if "before" in C:
+        unreal.get_default_object(unreal.ConfigSettingsToolset).call_method(
+            "SetSectionProperties", ("Editor", "LevelEditor", "PlayIn", json.dumps(C.pop("before"))))
+
+
 def tick(dt):
     # Fehler im Takt nie stehen lassen: ein hängender Callback beendet sonst jedes spätere Play (05.10.)
     try:
         _tick(dt)
     except Exception as e:
         unreal.unregister_slate_post_tick_callback(h)
+        restore()
         print(f"{TAG} FAILED Ausnahme {e!r}")
         if les.is_in_play_in_editor():
             les.editor_request_end_play()
@@ -212,6 +219,7 @@ def _tick(dt):
     if st["i"] >= len(steps):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
+            restore()
             print(f"{TAG} {'PASSED' if not st['errs'] else 'FAILED'} ({len(st['errs'])} Fehler)")
         return
     t, fn = steps[st["i"]]
@@ -692,6 +700,97 @@ PARTS["revier"] = [(6.0, r_start), (12.0, r_day_near), (17.0, r_night), (24.0, r
                    (62.0, r_hunt), (67.0, r_dawn_fight), (74.0, r_end), (74.5, None)]
 
 
+# Teil koop (Task 8, Play auf 2 Spieler): Mitspieler wird nachts gejagt und gebissen; in SEINER Welt kommen Biss, Treffer, Tod
+# und Kadaver an (replizierte Zeitwerte gleich, sein ABP hat sie verarbeitet, Kadaver zeigt den Wolf)
+def k_start():
+    if len(worlds()) < 2:
+        err("Play läuft nicht mit 2 Spielern")
+        return
+    quiet()
+    den_loc = [d for d in actors(cls("/Game/Ash/Systems/Combat/BP_AshWolfDen")) if d.get_actor_label() == "Wolfsrevier_Feld"][0].get_actor_location()
+    hour(22)
+    put(host(), off(den_loc, 0, -3300))        # Host nah, außer Jagdweite
+    put(guest(), off(den_loc, 0, -1500))       # Mitspieler in Jagdweite -> nächster Spieler
+    st["gbites"] = 0
+    st["gb"] = {}
+
+    def watch():
+        for w in alive(C["WOLF"]):
+            b = w.get_editor_property("AshBiteStart")
+            if b > st["gb"].get(w.get_name(), 0.0) and target(w) == guest():
+                st["gbites"] += 1
+            st["gb"][w.get_name()] = b
+        for p in (host(), guest()):
+            if hp(p) < 50:
+                heal(p)
+    st["watch"].append(watch)
+
+
+def client_wolves():
+    return list(actors(C["WOLF"], 1))
+
+
+def k_hunt():
+    if not any(target(w) == guest() for w in alive(C["WOLF"])):
+        err("Rudel jagt den Mitspieler nicht")
+
+
+def k_bite():
+    if st["gbites"] < 1:
+        err("Mitspieler nicht gebissen")
+    sw = {w.get_name(): w for w in alive(C["WOLF"])}
+    cw = client_wolves()
+    if len(cw) != len(sw):
+        err(f"Mitspieler sieht {len(cw)} Wölfe, Server hat {len(sw)}")
+    seen = 0
+    for w in cw:
+        m = w.get_editor_property("mesh")
+        if not m.skeletal_mesh_asset or m.skeletal_mesh_asset.get_name() != "SK_Wolf":
+            err("Wolf beim Mitspieler ohne Wolf-Modell")
+        b = w.get_editor_property("AshBiteStart")
+        if b > 0 and abs(m.get_anim_instance().get_editor_property("LastBiteSeen") - b) < 0.01:
+            seen += 1
+    if seen < 1:
+        err("kein Biss im ABP des Mitspielers angekommen")
+    st["victim"] = alive(C["WOLF"])[0]
+    put(host(), off(st["victim"].get_actor_location(), -200, 0))
+    hit(st["victim"], host(), 10.0)
+
+
+def k_hit():
+    v_ = st["victim"]
+    hs = v_.get_editor_property("AshHitStart")
+    # Client-Kopie = nächster Wolf in der Client-Welt (Abstand über beide Welten, nur Zahlen; Laufen + Netz-Verzug < 2 m)
+    cw = sorted(client_wolves(), key=lambda w: w.get_distance_to(v_))
+    if not cw or cw[0].get_distance_to(v_) > 200:
+        err("getroffener Wolf beim Mitspieler nicht gefunden")
+        return
+    c = cw[0]
+    if abs(c.get_editor_property("AshHitStart") - hs) > 0.01 or hs <= 0:
+        err(f"Treffer-Zeit beim Mitspieler {c.get_editor_property('AshHitStart')} statt {hs}")
+    if abs(c.get_editor_property("mesh").get_anim_instance().get_editor_property("LastHitSeen") - hs) > 0.01:
+        err("Treffer im ABP des Mitspielers nicht verarbeitet")
+    st["vloc"] = v_.get_actor_location()
+    kill(v_)
+
+
+def k_dead():
+    st["watch"].clear()
+    carc = cls("/Game/Ash/Items/BP_AshCarcass_Wolf")
+    cs = [c for c in actors(carc, 1) if (c.get_actor_location() - st["vloc"]).length() < 300]
+    if len(cs) != 1:
+        err(f"Mitspieler sieht {len(cs)} Kadaver statt 1")
+        return
+    body = [m for m in cs[0].get_components_by_class(unreal.SkeletalMeshComponent) if m.get_name().startswith("AshWolfBody")]
+    if not body or not body[0].skeletal_mesh_asset or not body[0].is_visible():
+        err("Kadaver beim Mitspieler ohne Wolf-Modell")
+    if len(client_wolves()) != len(alive(C["WOLF"])):
+        err(f"Mitspieler sieht {len(client_wolves())} Wölfe, Server hat {len(alive(C['WOLF']))} lebende (toter Wolf noch da?)")
+
+
+PARTS["koop"] = [(6.0, k_start), (16.0, k_hunt), (26.0, k_bite), (27.0, k_hit), (31.0, k_dead), (31.5, None)]
+
+
 if PART == "daten":
     part_daten()
 else:
@@ -703,6 +802,12 @@ else:
              MANAGER=cls("/Game/Ash/Systems/Weather/BP_AshWeatherManager"))
     if PART not in PARTS:
         raise RuntimeError(f"{TAG}: Teil {PART} unbekannt ({sorted(PARTS)})")
+    # Spielerzahl und (bei koop) Netzmodus nur für den Lauf (Muster check_weapons 7c; S7even stellt für Koop auf Standalone)
+    cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
+    SEC = ("Editor", "LevelEditor", "PlayIn")
+    C["before"] = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
+    cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"}
+                                                             if PART == "koop" else {"PlayNumberOfClients": 1})))
     les.editor_request_begin_play()
     h = unreal.register_slate_post_tick_callback(tick)
     print(f"{TAG} gestartet ({PART})")

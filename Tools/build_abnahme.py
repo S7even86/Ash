@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_offene_punkte as bop  # noqa: E402  (Stil, Skript, Seitengerüst)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORDER = ["Woche 6", "Kampf", "Crafting", "Wasser", "Interface", "Nachtest", "Nachtest 2", "Genauer", "Gegenstände", "Waffen 7c"]
+ORDER = ["Woche 6", "Kampf", "Crafting", "Wasser", "Interface", "Nachtest", "Nachtest 2", "Genauer", "Gegenstände", "Waffen 7c", "Wolf (7d)"]
 TAGS = {"Woche 6": "week-06", "Kampf": "week-08"}
 items = json.load(open(sys.argv[1], encoding="utf-8"))
 
