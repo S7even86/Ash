@@ -1,5 +1,7 @@
 # Nacharbeit-Warteschlange (Controller, 08.10. 14:40) – immer nur EIN Bauer am Editor (Arbeitsspeicher!)
 
+> **Erledigt (Stand 10.10.2026):** die Warteschlange ist abgearbeitet; Restpunkte und Nachtests laufen über die Abnahme-Seite (https://claude.ai/artifact/JymP8Q1RJRocW6vEQ9q8et).
+
 **S7even 14:45: „erstmal nur Inventar und Herstellung“** → nur Nr. 0 und 1 werden jetzt gebaut; Nr. 2–9 warten auf sein Startzeichen.
 
 | Nr | Fenster | Notizen | Stand |

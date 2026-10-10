@@ -1,5 +1,7 @@
 # Testlauf Interface – HUD „Hexer-Grundriss“ (Paket 13)
 
+> **Stand 10.10.2026:** über die Abnahme-Seite (Blöcke 5–8) geprüft und nachgebessert; offen nur Block 8 (Koop mit zwei Fenstern, Host beendet Welt, Esc im Standalone, Hammer per Klick), danach Tag. Englisch später. Haken unten nicht nachgetragen.
+
 Klick-Seite: „Ash Testlauf Interface“ (baut der Controller). Karte L_AshTests, Play mit 2 Spielern als Listen Server.
 Vorlage: Skizze 19 „Hexer-Grundriss“ der Seite „Ash Interface Runde 3“ (https://claude.ai/artifact/RxBN5sQX6e3k8t2Q1Ci7Yr),
 Werte in `docs/proposals/2026-10-06-interface-vorgabe-hud.md`. Kontrollbilder (1920 × 1080, Task 3):

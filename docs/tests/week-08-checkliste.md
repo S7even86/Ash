@@ -1,5 +1,7 @@
 # Testlauf Woche 8 – Paket 7a Kampf-Bewegung
 
+> **Abgeschlossen 09.10.2026:** über die Abnahme-Seite (Block 2) abgenommen, Tag `week-08`. Rolle (Übergang, Kreis um Gegner) → Animations-Kapitel. Haken unten nicht nachgetragen.
+
 Stand: 04.10.2026 · Tester: S7even · Karte: `L_AshTests` (Kampf-Ecke am Südrand: Übungspuppen A und B) · Abhaken auf der Seite
 [Ash Testlauf Kampf 7a](https://claude.ai/artifact/7t3Auwk3TViQSWaQzDyQBr) (privat). Plan: `docs/superpowers/plans/2026-10-04-paket7a-bewegung.md`.
 

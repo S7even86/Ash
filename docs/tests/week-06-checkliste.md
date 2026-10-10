@@ -1,5 +1,7 @@
 # Test Woche 6 – Wetter, Temperatur, Müdigkeit, Schlafen (Paket 6)
 
+> **Abgeschlossen 09.10.2026:** über die gemeinsame Abnahme-Seite (https://claude.ai/artifact/JymP8Q1RJRocW6vEQ9q8et, Block 1) abgenommen, Tag `week-06`. Himmel gefällt noch nicht → eigenes Kapitel nach dem Slice. Die Haken unten sind nicht nachgetragen; maßgeblich ist die Abnahme-Datenbank.
+
 Stand: 30.09.2026 · Tester: S7even · Karten: `L_AshTests` (Testkarte), `L_AshValley` · Abhaken auf der Seite [Ash Testlauf Woche 6](https://claude.ai/artifact/Mdb9JPySvGgoQkXc6Apzdf) (privat)
 
 ## Vorbereitung

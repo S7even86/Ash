@@ -1,5 +1,7 @@
 # Testlauf Crafting – Rezepte, Berufe, Qualität, Stoff/Stroh/Knochen, Wasserbehälter
 
+> **Abgeschlossen 09.10.2026:** über die Abnahme-Seite (Block 3) abgenommen, Tag `week-09` (inkl. Mischen von Werkbank-Fach + Inventar). Haken unten nicht nachgetragen.
+
 Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf-crafting.html`, gebaut mit `Tools/build_crafting_testpage.py`). Karte L_AshTests, Play mit 2 Spielern als Listen Server. Neu am Knopf „Reparieren“: Kosten-Meldung und nur noch das Werkbank-Fach (cf28, cf29).
 
 ## Rezepte und Berufe (Figur und Werkbank)
