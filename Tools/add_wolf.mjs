@@ -601,11 +601,21 @@ async function revier() {
   (if (Networking|HasAuthority)
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DenTick" :Time ${W("CheckInterval")} :bLooping true)))`);
   // Speichern wie BP_AshBanditCamp (Weg 1 der ESRPG-Doku: formatierte Variablen); geladen = ruhend
+  // Review 7d: wach gespeichert -> die lebenden Wölfe als ruhend merken (höchstens PackMax), sonst wäre das Revier nach dem
+  // Laden ruhend mit 0 Überlebenden und ohne Leerstand-Tag – es käme nie wieder ein Rudel. Die Wölfe selbst speichert ESRPG
+  // nicht (DoesIgnoreSaveLoad_BPI am Wolf), das Revier setzt sie nach dem Laden neu.
   await writeFn(DEN, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
+  (bind dorm (select ${W("Active")} (Math|Integer|Min(Integer) (CallFunction|CountAlive) ${W("PackMax")}) ${W("DormantAlive")}))
   (Utilities|Array|Clear ${D("SaveVars")})
   (Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "EmptySinceDay" ${W("EmptySinceDay")}))
-  (Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "DormantAlive" ${W("DormantAlive")}))
+  (Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "DormantAlive" dorm))
   (return ${D("SaveVars")}))`);
+  // Wölfe nie einzeln speichern (Review 7d: geladene Wölfe außerhalb DenRadius blieben sonst für immer wach)
+  if (!(await graphNames(WOLF)).includes("DoesIgnoreSaveLoad_BPI")) await call("add_function_graph", { blueprint: { refPath: WOLF }, graph_name: "DoesIgnoreSaveLoad_BPI" });
+  await writeFn(WOLF, "DoesIgnoreSaveLoad_BPI", [], `(fn DoesIgnoreSaveLoad_BPI ()
+  ; Wölfe gehören dem Revier: es merkt die Zahl und setzt sie neu
+  (return true))`);
+  await compile(WOLF);
   await writeFn(DEN, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
   ; fehlt der Eintrag (neues Spiel), bleibt alles; immer true (ESRPG meldet false als Fehler)
   (bind (found data) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) SaveData (Variables|SaveSystem|GetSaveID)))

@@ -8,7 +8,7 @@ fail=0
 out=$("$py" G:/Game/Tools/ue_remote.py "G:/Game/Tools/check_wolf.py daten" --project Ash --timeout 120 2>&1 | grep -a "ASH-WOLFCHECK")
 echo "== daten: $(echo "$out" | tail -1)"
 echo "$out" | grep -q "ASH-WOLFCHECK PASSED" || fail=1
-for part in aussehen ziele biss einkreisen flucht kadaver revier; do
+for part in aussehen ziele biss einkreisen flucht kadaver revier speichern; do
   out=$(Tools/run_check.sh "Tools/check_wolf.py $part" ASH-WOLFCHECK "FEHLER" 2>&1 | tail -6)
   verdict=$(echo "$out" | grep -a "ASH-WOLFCHECK \(PASSED\|FAILED\)" | tail -1)
   echo "== $part: ${verdict:-KEIN URTEIL}"

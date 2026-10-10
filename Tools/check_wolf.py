@@ -8,6 +8,7 @@ einer eigenen Play-Sitzung (Muster check_bandits.py, Sammellauf Tools/check_wolf
   flucht     verletzter Wolf flieht und beißt nicht mehr                                                      (Task 5)
   kadaver    Tod im Biss -> kein Nachschaden; Todes-Pose; genau ein Kadaver mit Wolf-Modell und Beute-Zeile     (Task 6)
   revier     Nacht, Nähe, Rudelgröße, Schlafen, Überlebende, 2-Tage-Regel, Morgen, Jagd, Morgen im Kampf       (Task 7)
+  speichern  Revier-Speicherwerte wach/leer, Wölfe nicht einzeln gespeichert                       (Review)
   koop       zwei Spieler: Mitspieler wird gejagt und sieht Biss, Treffer, Tod, Kadaver                       (Task 8)
 Aufruf: Tools/run_check.sh "Tools/check_wolf.py <teil>" ASH-WOLFCHECK   (L_AshTests offen, kein Play; koop: Play auf 2 Spieler)
         daten ohne Play: <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/check_wolf.py daten" --project Ash --timeout 120"""
@@ -15,6 +16,7 @@ import csv
 import io
 import json
 import math
+import re
 import sys
 import unreal
 
@@ -789,6 +791,50 @@ def k_dead():
 
 
 PARTS["koop"] = [(6.0, k_start), (16.0, k_hunt), (26.0, k_bite), (27.0, k_hit), (31.0, k_dead), (31.5, None)]
+
+
+# Teil speichern (Review 7d): Wölfe werden nicht einzeln gespeichert; ein waches Revier speichert die Lebenden als ruhend
+# (sonst nach dem Laden nie wieder ein Rudel); leer gespeichert -> 0 und Leerstand-Tag
+def saved_vars():
+    txt = " ".join(str(x) for x in v(den().call_method("GetFormattedVariables_BPI")))
+    out = {}
+    for k in ("EmptySinceDay", "DormantAlive"):
+        m = re.search(k + r"\D*?(-?\d+)", txt)
+        out[k] = int(m.group(1)) if m else None
+    return out, txt
+
+
+def s_start():
+    hour(22)
+    quiet()
+    put(host(), at_den(-3300))
+
+
+def s_check():
+    ws = pack()
+    st["n"] = len(ws)
+    if not ws:
+        err("kein Rudel in der Nacht – Prüfung ungültig")
+        return
+    if not all(v(w.call_method("DoesIgnoreSaveLoad_BPI")) for w in ws):
+        err("Wolf wird einzeln gespeichert (DoesIgnoreSaveLoad_BPI nicht wahr)")
+    sv, txt = saved_vars()
+    print(f"{TAG} speichern: wach mit {len(ws)} Wölfen -> {sv}")
+    if sv["DormantAlive"] != len(ws):
+        err(f"wach gespeichert: DormantAlive {sv['DormantAlive']} statt {len(ws)} ({txt[:120]})")
+    for w in ws:
+        kill(w)
+
+
+def s_check_empty():
+    sv, txt = saved_vars()
+    day = actors(C["MANAGER"])[0].get_editor_property("DayCount")
+    print(f"{TAG} speichern: leer -> {sv}")
+    if sv["DormantAlive"] != 0 or sv["EmptySinceDay"] != day:
+        err(f"leer gespeichert: {sv} statt DormantAlive 0, EmptySinceDay {day}")
+
+
+PARTS["speichern"] = [(6.0, s_start), (12.0, s_check), (17.0, s_check_empty), (17.5, None)]
 
 
 if PART == "daten":

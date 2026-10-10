@@ -782,3 +782,26 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   (`ROLES[…]["loot"]`). Beutesack-Modell: ESRPG `BP_LootContainer`, Bauteil **Mesh** (Jutesack).
 - **Reparatur-Kosten:** Werkbank-Regel aus Crafting Stufe 1: je Zutat aufgerundet Rezept-Menge × 0,5 × fehlender Anteil der Haltbarkeit
   (`AC_AshProfessions` → `RepairShare`).
+
+## 36. Wolf: wo stelle ich was ein? (Paket 7d, 10.10.)
+
+- **Leben:** `/Game/Ash/Characters/Enemies/DT_AshEnemyAttributes`, Zeile `Ash_Wolf` (`MaxHealth` 80; setzt `Tools/setup_bandits.py`).
+- **Laufen, Abstände:** Blueprint `/Game/Ash/Characters/Enemies/BP_AshEnemy_Wolf` → Class Defaults: `WalkSpeed` 200, `RunSpeed` 500,
+  `AggressionDistance` (ab hier greift er an, 30 m), `ChasingDistance` (so weit verfolgt er, 40 m), `CanAttack` muss an sein.
+  Claude setzt sie mit `Tools/create_wolf.py` (Liste `BASE_VALUES`) – dort ändern, sonst überschreibt der nächste Lauf deine Werte.
+- **Biss, Rudel, Flucht, Kadaver:** Bauteil `/Game/Ash/Systems/Combat/AC_AshWolf` → Class Defaults, Kategorie *Ash|Wolf*:
+  `BiteDamage` 20, `BiteCooldown` 3 s (je Wolf), `PackBiteGap` 0,8 s (zwischen zwei Wölfen), `BiteRange` 190 cm, `BiteHitDelay` 0,35 s
+  (Zeit zum Blocken/Rollen), `HitReactCooldown` 1,5 s, `RingRadius` 170 cm und `RingSpin` 12 °/s (Einkreisen), `FleeBelowHealth` 0,25,
+  `CarcassDelay` 2,17 s. Dauerhaft: `Tools/create_wolf.py` (Liste `AW_VALUES`).
+- **Revier (wie viele, wann, wo):** auf der Karte das Revier-Objekt anklicken (`BP_AshWolfDen`, auf dem Testgelände `Wolfsrevier_Feld`
+  und `Wolfsrevier_Raum`) → Details, Kategorie *Ash|Wolf*: `PackMin`/`PackMax` (Rudelgröße), `PackSpots` (Startplätze relativ zum
+  Revier; so viele Plätze, so viele Wölfe höchstens), `ActiveFromHour`/`ActiveToHour` (21–5), `ActivateRadius` 45 m (Spieler so nah →
+  Rudel kommt), `DeactivateRadius` 80 m (alle Spieler weiter weg → Rudel schläft), `HuntRadius` 25 m (jagt den nächsten Spieler),
+  `RespawnDays` 2 (neues Rudel nach so vielen Spieltagen, wenn alle tot sind). Neues Revier: `BP_AshWolfDen` in die Karte ziehen,
+  Werte setzen, **SaveID negativ und eindeutig** (z. B. −920003). Auf dem Testgelände setzt Claude beide Reviere mit
+  `Tools/place_wolfsrevier.py`.
+- **Beute im Kadaver:** `Tools/ash_tables/ash_loot_slice.csv`, Zeile `Ash_Wolf_Carcass`, dann `apply_loot.py`.
+- **Aussehen:** Modell und Animationen aus dem Animal Variety Pack (`/Game/Vendor/AnimalVarietyPack/Wolf`); Animations-Blueprint
+  `ABP_AshWolf`. Nach Änderungen an der Logik baut Claude ihn mit `Tools/add_wolf.mjs figur` neu – danach immer
+  `Tools/setup_wolf_anim.py` (sonst laufen Stehen/Gehen/Rennen nicht mehr in Schleife).
+- **Wer mit wem kämpft:** ESRPG-Tabelle `DT_Relationships`, Zeile `Wolf` (Freund Wolf; Feind Spieler, Menschen, Banditen, Tiere).
