@@ -226,7 +226,116 @@ ${lines.join("\n")})` });
   await compile(WOLF);
 }
 
-const SECTIONS = { figur };
+async function kampf() {
+  await ensureVars(AW, [["BiteRange", "float", wolfCat], ["BiteMinDot", "float", wolfCat], ["BiteCooldown", "float", wolfCat],
+    ["BiteHitDelay", "float", wolfCat], ["BiteDamage", "float", wolfCat], ["PackBiteGap", "float", wolfCat],
+    ["HitReactCooldown", "float", wolfCat], ["BiteTarget", { class: "/Script/Engine.Actor" }], ["PackBlocked", "bool"],
+    ["LastHitReact", "float"], ["Fleeing", "bool"]]);
+  await call("compile_blueprint", { blueprint: { refPath: AW }, warnings_as_errors: false });
+  await writeFn(WOLF, "MarkBite", [], `(fn MarkBite ()
+  ; Server: Biss beginnt jetzt – repliziert, ABP_AshWolf spielt ANIM_Wolf_Bite auf jedem Rechner
+  (Variables|Ash|Wolf|SetAshBiteStart (Utilities|Time|GetGameTimeinSeconds)))`);
+  await compile(WOLF);
+  await writeFn(AW, "RefreshTarget", [], `(fn RefreshTarget ()
+  ; Server, 0,3 s nach BeginPlay (ESRPG-Rennen, Review 7b 06.10.): ein Ziel aus den ersten 0,1 s steht nur an der Figur, nicht im
+  ; Blackboard -> nachtragen (Threat + Target), sonst läuft der Wolf mit, greift aber nie an
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (if (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch))
+        (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch)
+          (:"Is Valid"
+            (bind bb (AI|GetBlackboard :Target ch))
+            (Utilities|IsValid (AI|Components|Blackboard|GetValueasObject :self bb :KeyName (Utilities|Name|MakeLiteralName "TargetActor"))
+              (:"Is Not Valid"
+                (AI|Components|Blackboard|SetValueasObject :self bb :KeyName (Utilities|Name|MakeLiteralName "ThreatActor") :ObjectValue (Class|BPCharacterBase|GetTargetActor :self ch))
+                (AI|Components|Blackboard|SetValueasObject :self bb :KeyName (Utilities|Name|MakeLiteralName "TargetActor") :ObjectValue (Class|BPCharacterBase|GetTargetActor :self ch))))))))
+    (:CastFailed)))`);
+  await writeFn(AW, "AllowHitReaction", [["Allowed", "bool", "out"]], `(fn AllowHitReaction ()
+  ; Server, bei jedem Treffer: Reaktion nur, wenn die letzte mindestens HitReactCooldown s her ist (kein Dauer-Zucken)
+  (bind now (Utilities|Time|GetGameTimeinSeconds))
+  (if (>= (- now ${D("LastHitReact")}) ${W("HitReactCooldown")})
+    (Variables|Default|SetLastHitReact now)
+    (return true)
+    (else
+      (return false))))`);
+  await writeFn(AW, "BiteTick", [], `(fn BiteTick ()
+  ; Server, alle 0,1 s: lebt, flieht nicht, Abklingzeit vorbei, Ziel lebt, in BiteRange und vor dem Maul (BiteMinDot) und im
+  ; Rudel hat in den letzten PackBiteGap s niemand dasselbe Ziel gebissen -> Biss beginnt (Zeitwert für die Animation),
+  ; Schaden folgt nach BiteHitDelay (BiteHit), damit Block und Rolle eine Chance haben
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)
+    (:then
+      (bind w (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)))
+      (bind now (Utilities|Time|GetGameTimeinSeconds))
+      (if (and (and (Networking|HasAuthority :self w) (Class|BPCharacterBase|GetIsAlive :self w))
+               (and (not ${D("Fleeing")}) (>= (- now (Class|BPAshEnemyWolf|GetAshBiteStart :self w)) ${W("BiteCooldown")})))
+        (Utilities|Casting|CastToBP_Character_Base :Object (Class|BPCharacterBase|GetTargetActor :self w)
+          (:then
+            (bind tgt (Utilities|Casting|CastToBP_Character_Base :Object (Class|BPCharacterBase|GetTargetActor :self w)))
+            (bind to (- (Transformation|GetActorLocation :self tgt) (Transformation|GetActorLocation :self w)))
+            (bind facing (Math|Vector|DotProduct (Math|Vector|Normalize2D(Vector) to) (Transformation|GetActorForwardVector :self w)))
+            (if (and (and (Class|BPCharacterBase|GetIsAlive :self tgt) (<= (Math|Vector|VectorLengthXY to) ${W("BiteRange")}))
+                     (>= facing ${W("BiteMinDot")}))
+              ; Rudel: hat ein anderer Wolf dasselbe Ziel gerade gebissen?
+              (Variables|Default|SetPackBlocked false)
+              (for b (Actor|GetAllActorsOfClass :ActorClass "${WOLF_C}")
+                (if (and (!= b w) (== (Class|BPCharacterBase|GetTargetActor :self b) tgt))
+                  (if (< (- now (Class|BPAshEnemyWolf|GetAshBiteStart :self b)) ${W("PackBiteGap")})
+                    (Variables|Default|SetPackBlocked true))))
+              (if (not ${D("PackBlocked")})
+                (Variables|Default|SetBiteTarget tgt)
+                (Class|BPAshEnemyWolf|MarkBite :self w)
+                (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "BiteHit" :Time ${W("BiteHitDelay")} :bLooping false))))
+          (:CastFailed))))
+    (:CastFailed)))`);
+  await writeFn(AW, "BiteHit", [], `(fn BiteHit ()
+  ; Server, BiteHitDelay s nach Biss-Beginn: lebt der Wolf noch, flieht nicht, und ist das Ziel noch nah (BiteRange + 60 cm)
+  ; und grob vorn -> Schaden über den ESRPG-Schadensweg (Block, Rolle, Rüstung wirken wie bei jedem Treffer)
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)
+    (:then
+      (bind w (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)))
+      (if (and (Class|BPCharacterBase|GetIsAlive :self w) (not ${D("Fleeing")}))
+        (Utilities|IsValid ${D("BiteTarget")}
+          (:"Is Valid"
+            (bind to (- (Transformation|GetActorLocation :self ${D("BiteTarget")}) (Transformation|GetActorLocation :self w)))
+            (if (and (<= (Math|Vector|VectorLengthXY to) (+ ${W("BiteRange")} 60.0))
+                     (>= (Math|Vector|DotProduct (Math|Vector|Normalize2D(Vector) to) (Transformation|GetActorForwardVector :self w)) 0.5))
+              (DamageSystemLibrary|ApplyDamage|ApplyAdvancedPointDamage :DamagedActor ${D("BiteTarget")}
+                :DamageData (DamageSystemLibrary|MakeDamageData|MakeCommonDamageData :Damage ${W("BiteDamage")} :DamageTypeClass "/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee.BP_DamageType_Melee_C")
+                :HitFromDirection (Transformation|GetActorLocation :self w) :EventInstigator (Pawn|GetController :self w) :DamageCauser w))))))
+    (:CastFailed)))`);
+  // Treffer am Wolf: nie ESRPG-Block, Freunde zählen nicht, Reaktion nach Richtung über AshHitStart/AshHitDir (ABP spielt sie)
+  if (!(await graphNames(WOLF)).includes("CheckBlocking")) await call("add_function_graph", { blueprint: { refPath: WOLF }, graph_name: "CheckBlocking" });
+  await writeFn(WOLF, "CheckBlocking", [], `(fn CheckBlocking (DamageData InstigatedBy DamageCauser HitInfo)
+  ; Wolfs-Reaktion spielt ABP_AshWolf aus AshHitStart/AshHitDir (die Grundfigur hat keine Treffer-Animationen – Vorab V2)
+  (if (AI|TargetIsFriendly DamageCauser)
+    (return true)
+    (else
+      ; erst prüfen, ob der Treffer überhaupt unterbricht, dann die Abklingzeit fragen (sie merkt sich die Zeit – Review 7b 06.10.)
+      (if (DamageSystemLibrary|DamageProperties|DoesDamageInterruptAnimations DamageData)
+        (bind allowed (Class|ACAshWolf|AllowHitReaction :self (Variables|Default|GetAshWolf)))
+        (if allowed
+          (Utilities|IsValid DamageCauser
+            (:"Is Valid"
+              ; Richtung des Angreifers: vorn (Kegel ±45°), sonst links/rechts nach Seite; erst Richtung, dann Zeit (ABP liest beide)
+              (bind to (Math|Vector|Normalize2D(Vector) (- (Transformation|GetActorLocation :self DamageCauser) (Transformation|GetActorLocation))))
+              (bind f (Math|Vector|DotProduct to (Transformation|GetActorForwardVector)))
+              (bind r (Math|Vector|DotProduct to (Transformation|GetActorRightVector)))
+              (Variables|Ash|Wolf|SetAshHitDir (select (>= f 0.7) 0 (select (< r 0.0) 1 2)))
+              (Variables|Ash|Wolf|SetAshHitStart (Utilities|Time|GetGameTimeinSeconds))
+              (return false))
+            (:"Is Not Valid"
+              (Variables|Ash|Wolf|SetAshHitDir 0)
+              (Variables|Ash|Wolf|SetAshHitStart (Utilities|Time|GetGameTimeinSeconds))
+              (return false)))
+          (else
+            (return false)))
+        (else
+          (return false))))))`);
+  await compile(WOLF);
+}
+
+const SECTIONS = { figur, kampf };
 const which = process.argv[2] ?? "alle";
 for (const [name, fn] of Object.entries(SECTIONS)) if (which === "alle" || which === name) await fn();
 await beginPlay();

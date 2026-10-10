@@ -109,6 +109,9 @@ def guest():
 def ground(x, y, ignore=()):
     hit = unreal.SystemLibrary.line_trace_single(worlds()[0], unreal.Vector(x, y, 60000), unreal.Vector(x, y, -60000),
                                                  unreal.TraceTypeQuery.ECC_VISIBILITY, True, list(ignore), unreal.DrawDebugTrace.NONE, True)
+    if not hit:                     # neben dem Boden (Rand des Felds): Höhe des Wolfsfelds
+        print(f"{TAG} Hinweis: kein Boden bei ({x:.0f}, {y:.0f})")
+        return 0.0
     return hit.to_tuple()[4].z
 
 
@@ -154,6 +157,14 @@ def kill(a):
 
 def target(a):
     return a.get_editor_property("TargetActor")
+
+
+def quiet():
+    """Banditen der Kampfecke (22 m südlich des Wolfsfelds) aus der Play-Kopie entfernen: Wölfe jagen sie sonst über 30 m Angriffs-
+    abstand und sterben dort (ziele 10.10.). Die Karte selbst bleibt unverändert."""
+    for a in actors(unreal.Character):
+        if a.get_actor_label().startswith("Kampfecke_Bandit"):
+            a.destroy_actor()
 
 
 def hour(hh):
@@ -214,6 +225,7 @@ def _tick(dt):
 # Teil aussehen (Task 3): Wolf-Modell statt Jess, ABP, Leben 80, Laufen bewegt die Beine (WalkAlpha/RunAlpha im ABP)
 def a_spawn():
     hour(12)
+    quiet()
     put(host(), off(spot(), 0, -1800))          # 18 m daneben, außer Sicht (ESRPG 10 m)
     st["w"] = spawn(0, spot())
     st["alpha"] = 0.0
@@ -261,6 +273,134 @@ def a_walk():
 
 PARTS["aussehen"] = [(6.0, a_spawn), (7.0, a_check), (11.0, a_walk), (11.5, None)]
 
+
+
+# Teil ziele (Task 4): Wolf greift Bandit an, Bandit wehrt sich; Bandit tot -> Wolf lässt ab; Schwein wird angegriffen;
+# zwei Wölfe nehmen sich nie gegenseitig; Spieler in 5 m wird Ziel
+def z_start():
+    hour(12)
+    quiet()
+    put(host(), off(spot(), 0, -1800))
+    st["A"] = spawn(0, spot())
+    st["B"] = spawn(1, off(spot(), 600, 0))
+
+
+def z_bandit():
+    A, B = st["A"], st["B"]
+    if target(A) != B:
+        err(f"Wolf greift den Banditen nicht an (Ziel {target(A) and target(A).get_name()})")
+    if target(B) != A:
+        err(f"Bandit wehrt sich nicht (Ziel {target(B) and target(B).get_name()})")
+
+
+def z_bandit_hurt():
+    A, B = st["A"], st["B"]
+    if hp(B) >= maxhp(B):
+        err(f"Bandit nicht gebissen ({hp(B)}/{maxhp(B)})")
+    print(f"{TAG} ziele: Bandit {hp(B):.0f}/{maxhp(B):.0f}, Wolf {hp(A):.0f}/{maxhp(A):.0f}")
+    heal(A)
+    kill(B)
+
+
+def z_next():
+    A = st["A"]
+    if not A.get_editor_property("IsAlive"):
+        err("Wolf ist im Kampf gegen den Banditen gestorben – Prüfung ungültig")
+    if target(A) == st["B"]:
+        err("Wolf hält am toten Banditen fest")
+    st["P"] = spawn(2, off(spot(), 600, 0))
+    st["C"] = spawn(0, off(spot(), -300, 0))
+
+
+def z_pig():
+    A, C, P = st["A"], st["C"], st["P"]
+    if st["P"] not in (target(A), target(C)) and P.get_editor_property("IsAlive"):
+        err("kein Wolf greift das Schwein an")
+    if P.get_editor_property("IsAlive") and hp(P) >= maxhp(P):
+        err("Schwein nicht gebissen")
+    if target(A) == C or target(C) == A:
+        err("Wölfe greifen sich gegenseitig an")
+    if P.get_editor_property("IsAlive"):
+        kill(P)
+    a, f = st["A"], st["A"].get_actor_forward_vector()      # Spieler 5 m VOR Wolf A (Sichtkegel), nicht seitlich
+    put(host(), off(a.get_actor_location(), f.x * 500, f.y * 500))
+
+
+def z_player():
+    A, C = st["A"], st["C"]
+    if host() not in (target(A), target(C)):
+        err("Spieler in 5 m ist kein Ziel")
+    if target(A) == C or target(C) == A:
+        err("Wölfe greifen sich gegenseitig an")
+
+
+PARTS["ziele"] = [(6.0, z_start), (14.0, z_bandit), (22.0, z_bandit_hurt), (28.0, z_next), (38.0, z_pig), (46.0, z_player), (46.5, None)]
+
+
+# Teil biss (Task 4): Bisse 12–28 Schaden, mindestens 2,7 s Abstand; Treffer von links/rechts -> AshHitDir 1/2, Abklingzeit 1,5 s
+def b_start():
+    hour(12)
+    quiet()
+    p = host()
+    put(p, spot())
+    heal(p)
+    st["w"] = spawn(0, off(spot(), -400, 0))      # Wolf schaut nach +X (Drehung 0) -> Spieler 4 m vor ihm im Sichtkegel
+    st["hp"], st["bites"] = hp(p), []
+
+    def watch():
+        now, cur = st["t"], hp(host())
+        if cur < st["hp"] - 0.5:
+            st["bites"].append((now, st["hp"] - cur))
+        st["hp"] = cur
+        if cur < 40:
+            heal(host())
+            st["hp"] = hp(host())
+    st["watch"].append(watch)
+
+
+def b_check():
+    st["watch"].clear()
+    b = st["bites"]
+    print(f"{TAG} biss: {[(round(t, 1), round(d, 1)) for t, d in b]}")
+    if len(b) < 3:
+        err(f"nur {len(b)} Bisse in 14 s (erwartet ≥ 3)")
+    for t, d in b:
+        if not 12.0 <= d <= 28.0:
+            err(f"Biss {d:.1f} Schaden (erwartet 12–28)")
+    gaps = [b[i + 1][0] - b[i][0] for i in range(len(b) - 1)]
+    if gaps and min(gaps) < 2.7:
+        err(f"Bisse zu dicht ({min(gaps):.2f} s, erwartet ≥ 2,7)")
+    if st["w"].get_editor_property("AshBiteStart") <= 0.0:
+        err("AshBiteStart nie gesetzt (Mitspieler sähe keinen Biss)")
+
+
+def side(sign):
+    """Spieler 2 m links (sign −1) bzw. rechts (+1) neben den Wolf stellen, dann treffen."""
+    def f():
+        w = st["w"]
+        r = w.get_actor_right_vector()
+        loc = w.get_actor_location()
+        put(host(), unreal.Vector(loc.x + r.x * 200 * sign, loc.y + r.y * 200 * sign, loc.z))
+        hit(w, host(), 10.0)
+    return f
+
+
+def hit_check(want_dir, changed):
+    def f():
+        w = st["w"]
+        hs, hd = w.get_editor_property("AshHitStart"), w.get_editor_property("AshHitDir")
+        if changed and hs <= st.get("hs", 0.0):
+            err(f"Treffer-Reaktion fehlt (AshHitStart {hs})")
+        if not changed and hs != st.get("hs", 0.0):
+            err("zweite Treffer-Reaktion innerhalb der Abklingzeit")
+        if changed and hd != want_dir:
+            err(f"Treffer-Richtung {hd} statt {want_dir}")
+        st["hs"] = hs
+    return f
+
+
+PARTS["biss"] = [(6.0, b_start), (20.0, b_check), (20.5, side(-1)), (21.0, hit_check(1, True)), (21.2, side(-1)),
+                 (21.6, hit_check(1, False)), (23.0, side(1)), (23.5, hit_check(2, True)), (24.0, None)]
 
 
 if PART == "daten":

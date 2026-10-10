@@ -26,7 +26,8 @@ JESS_PARTS = []   # Vorab V2: die Grundfigur hat keine Jess-Teile (die gehören 
 BASE_VALUES = {   # Namen laut Vorab V2 (Grundfigur); die vier Ausrüstungs-Werte gibt es nur an BP_Character_Human
     "MeleeDistance": 200.0, "ThreatDistance": 300.0, "AggressionDistance": 3000.0, "ChasingDistance": 4000.0,
     "AlarmRadius": 2000.0,          # Rudel-Alarm: ein angegriffener Wolf ruft die Rudelmitglieder im Umkreis 20 m
-    "WalkSpeed": 200.0, "RunSpeed": 500.0, "DestroyCharacterTimer": 30.0}
+    "WalkSpeed": 200.0, "RunSpeed": 500.0, "DestroyCharacterTimer": 30.0,
+    "CanAttack": True}   # Grundfigur: aus -> ESRPG macht nie ein Ziel (UpdatePerceptionTarget verlangt CanAttack)
 
 
 def bp_asset(path, parent_cls, factory=None):
@@ -125,3 +126,15 @@ try:
     print(TAG, "Ash-Werte gesetzt, gespeichert", eal.save_loaded_asset(wolf, only_if_is_dirty=False))
 except Exception as e:
     print(TAG, "Ash-Variablen noch nicht da (erst add_wolf.mjs figur):", e)
+
+# AC_AshWolf-Werte (Task 4–6; fehlende Variablen gibt es erst nach dem jeweiligen add_wolf.mjs-Abschnitt)
+AW_VALUES = {"BiteRange": 190.0, "BiteMinDot": 0.82, "BiteCooldown": 3.0, "BiteHitDelay": 0.35, "BiteDamage": 20.0,
+             "PackBiteGap": 0.8, "HitReactCooldown": 1.5, "RingRadius": 170.0, "RingSpin": 12.0,
+             "FleeBelowHealth": 0.25, "FleeDistance": 3000.0, "CarcassDelay": 2.17}   # CarcassDelay = Länge ANIM_Wolf_Death (2,07 s) + 0,1 (Vorab V1)
+acdo = unreal.get_default_object(unreal.load_asset(COMP).generated_class())
+for k, val in AW_VALUES.items():
+    try:
+        acdo.set_editor_property(k, val)
+    except Exception:
+        print(TAG, "AC_AshWolf ohne", k, "(Abschnitt noch nicht gebaut)")
+unreal.EditorAssetLibrary.save_loaded_asset(unreal.load_asset(COMP), only_if_is_dirty=False)
