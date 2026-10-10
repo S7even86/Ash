@@ -35,12 +35,15 @@ with open(os.path.join(HERE, "ash_loot_slice.csv"), encoding="utf-8") as f:
             continue
         entries = []
         for part in r["items"].split(";"):
-            row, chance, amounts = part.split(":")
+            # Zeile:Chance:Min-Max[:HaltbarkeitMin-HaltbarkeitMax] (Paket 7c: beschädigte Waffen als Banditen-Beute, absolute Werte)
+            bits = part.split(":")
+            row, chance, amounts = bits[:3]
+            dlo, dhi = (bits[3].split("-") if len(bits) > 3 else ("-1", "-1"))
             lo, hi = amounts.split("-")
             if row not in items:
                 raise RuntimeError(f"ASH Beute {row} in {r['row']} fehlt in DT_Items")
             entries.append(f"(ItemHandle={handle(ITEMS_REF, row)},LootChance={float(chance):.6f},MinAmount={lo},MaxAmount={hi},"
-                           "MinCharges=-1,MaxCharges=-1,MinDurability=-1.000000,MaxDurability=-1.000000,MinDecay=-1.000000,MaxDecay=-1.000000)")
+                           f"MinCharges=-1,MaxCharges=-1,MinDurability={float(dlo):.6f},MaxDurability={float(dhi):.6f},MinDecay=-1.000000,MaxDecay=-1.000000)")
         base = rows.get(r["row"]) or {h: "" for h in header}
         base.update({"---": r["row"], "LootHandle": handle(LOOT_REF, r["row"]), "LootItems": "(" + ",".join(entries) + ")"})
         rows[r["row"]] = base

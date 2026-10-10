@@ -574,6 +574,81 @@ for item, rec in REPAIR + [("Ammo_Arrow", None)]:
 WERKBANK += [(t, None)]
 PARTS["werkbank"] = WERKBANK
 
+
+# ---------------------------------------------------------------- Teil beute (1 Spieler)
+# Je Rolle einen Test-Banditen töten (Schaden über den ESRPG-Schadensweg) → Beutebehälter am Todesort; Inhalt nur aus der Beute-Liste
+# der Rolle, Münzen immer dabei, Waffen beschädigt (Haltbarkeit im Bereich der Liste); Behälter zeigt kein ESRPG-Modell.
+LOOT = {"Kampf_Bandit_A": ("Ash_Bandit_Melee", {"Resource_Coins", "Weapon_Sword", "Usable_CookedMeat", "Ash_Linen"}, {"Weapon_Sword": (23, 69)}),
+        "Kampf_Bandit_Bogen": ("Ash_Bandit_Archer", {"Resource_Coins", "Ammo_Arrow", "Weapon_Bow", "Usable_CookedMeat"}, {"Weapon_Bow": (30, 90)}),
+        "Kampf_Bandit_Chef": ("Ash_Bandit_Leader", {"Resource_Coins", "Weapon_Metal_Axe", "Weapon_Sword"}, {"Weapon_Metal_Axe": (36, 108), "Weapon_Sword": (23, 69)})}
+DMG_LIB = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSystemLibrary").generated_class()
+MELEE_TYPE = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee").generated_class()
+LOOT_CLS = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_LootContainer"
+
+
+def bpl(name, *args):
+    lib, w = unreal.get_default_object(DMG_LIB), worlds()[0]
+    try:
+        return lib.call_method(name, args + (w,))
+    except TypeError:
+        return lib.call_method(name, (w,) + args)
+
+
+def kill(victim, causer):
+    data = bpl("MakeCommonDamageData", 100000.0, MELEE_TYPE, False)
+    data = data[-1] if isinstance(data, tuple) else data
+    bpl("ApplyAdvancedPointDamage", victim, data, causer.get_actor_location(), unreal.HitResult(), causer.get_controller(), causer)
+
+
+def bt_kill():
+    st["m"]["where"] = {}
+    for label in LOOT:
+        b = labeled(worlds()[0], label)
+        st["m"]["where"][label] = b.get_actor_location()
+        kill(b, host_pawn())
+
+
+def container_items(c):
+    comp = next(x for x in c.get_components_by_class(unreal.ActorComponent) if "Container" in x.get_class().get_name())
+    out = []
+    for k in range(40):
+        try:
+            t = comp.call_method("GetItem", (k,)).export_text()
+        except Exception:
+            break
+        m = re.search(r'RowName="([^"]*)"', t)
+        if m and m.group(1) not in ("None", ""):           # leere Fächer auslassen
+            d = re.search(r'Durability[^=,]*=([-\d.]+)', t)
+            out.append((m.group(1), float(d.group(1)) if d else None))
+    return out
+
+
+def bt_check():
+    w = worlds()[0]
+    boxes = list(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.load_asset(LOOT_CLS).generated_class()))
+    for label, (row, allowed, dur) in LOOT.items():
+        # nächster Beutesack (Bogenschütze und Anführer stehen nur 3 m auseinander)
+        near = sorted([c for c in boxes if (c.get_actor_location() - st["m"]["where"][label]).length() < 300],
+                      key=lambda c: (c.get_actor_location() - st["m"]["where"][label]).length())
+        if not near:
+            err(f"{label}: kein Beutebehälter am Todesort ({row})"); continue
+        items = container_items(near[0])
+        print(f"{TAG} Beute {label}: {items}")
+        rows = {r for r, _ in items}
+        if "Resource_Coins" not in rows:
+            err(f"{label}: keine Münzen")
+        if rows - allowed:
+            err(f"{label}: fremde Beute {rows - allowed} (Liste {row})")
+        for r, d in items:
+            if r in dur and not (dur[r][0] - 0.5 <= (d or 0) <= dur[r][1] + 0.5):
+                err(f"{label}: {r} mit Haltbarkeit {d}, erwartet {dur[r][0]}–{dur[r][1]} (beschädigt)")
+        ms = [m.static_mesh.get_path_name() for m in near[0].get_components_by_class(unreal.StaticMeshComponent) if m.static_mesh and m.is_visible()]
+        if any("/EasySurvivalRPG/" in m for m in ms):
+            err(f"{label}: Beutebehälter zeigt ESRPG-Modell {ms}")
+
+
+PARTS["beute"] = [(8.0, bt_kill), (12.0, bt_check), (12.5, None)]
+
 # ---------------------------------------------------------------- Ablauf
 TWO = {"koop"}      # Teile mit zwei Spielern (nur zum Paket-Abschluss)
 if PART == "tabelle":

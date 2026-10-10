@@ -91,10 +91,10 @@ print(TAG, "Werte", cdo.get_editor_property("AshAttributesRow").row_name, {k: cd
 FP = "/Game/Vendor/Fantasy_Pack/Characters"
 ITEMS = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items")
 ROLES = {
-    "Melee": {"mesh": f"{FP}/Warrior/Mesh/SK_Warrior", "weapon": "Weapon_Sword", "row": "Ash_Bandit"},
-    "Archer": {"mesh": f"{FP}/Fantasy_Barbarian/Mesh/SK_Fantasy_Barbarian_Full", "weapon": "Weapon_Bow", "row": "Ash_BanditArcher", "AshAimArrows": True,
+    "Melee": {"mesh": f"{FP}/Warrior/Mesh/SK_Warrior", "weapon": "Weapon_Sword", "row": "Ash_Bandit", "loot": "Ash_Bandit_Melee"},
+    "Archer": {"mesh": f"{FP}/Fantasy_Barbarian/Mesh/SK_Fantasy_Barbarian_Full", "weapon": "Weapon_Bow", "row": "Ash_BanditArcher", "loot": "Ash_Bandit_Archer", "AshAimArrows": True,
                "RangeDistance": 2000.0, "ThreatDistance": 900.0, "AshSpread": False},
-    "Leader": {"mesh": f"{FP}/RPG_Knight/Mesh/SK_Knight_Full", "weapon": "Weapon_Sword", "row": "Ash_BanditLeader", "AshCanCharge": True},   # Axt: ca. 65 je Treffer (03.10.) – Schwert + Grundschaden 20 = ca. 40
+    "Leader": {"mesh": f"{FP}/RPG_Knight/Mesh/SK_Knight_Full", "weapon": "Weapon_Sword", "row": "Ash_BanditLeader", "loot": "Ash_Bandit_Leader", "AshCanCharge": True},   # Axt: ca. 65 je Treffer (03.10.) – Schwert + Grundschaden 20 = ca. 40
 }
 for role, v in ROLES.items():
     rbp = unreal.load_asset(f"{EN}/BP_AshEnemy_Bandit_{role}")
@@ -102,6 +102,8 @@ for role, v in ROLES.items():
     rc.set_editor_property("AshBanditMeshAsset", unreal.load_asset(v["mesh"]))
     rc.set_editor_property("AshAttributesRow", unreal.DataTableRowHandle(data_table=dt, row_name=v["row"]))
     rc.set_editor_property("RandomizeWeapon", False)
+    # Paket 7c Task 6: Beute je Rolle (DT_LootLists aus ash_loot_slice.csv: Münzen, beschädigte Waffen, Pfeile)
+    rc.set_editor_property("LootHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists"), row_name=v["loot"]))
     slow_attack(rc)
     w = rc.get_editor_property("WeaponItem")
     w.import_text(re.sub(r'RowName="[^"]*"', f'RowName="{v["weapon"]}"', w.export_text(), count=1))
