@@ -1,4 +1,7 @@
 # Prüfung Interface Task 2 (Paket 13), HUD-Gerüst und Umbauweg (Schritte 1–6).
+# ABGELÖST (10.10.): Fenster-Lage, Tasten (Q/E-Reiter, J/I/Tab/Esc), Ziehen und Schrift prüft seit dem Fenster-Umbau (Task 4)
+# Tools/check_windows.py (grün). Diese Prüfung bleibt als Archiv; Stand 10.10.: Gerüst, Schrift, Sweep, Mitspieler grün, rot nur
+# der alte Tastenablauf nach dem Ziehen (Fenster schon zu vor Q/E) und Messung Schritt 6b (NamedSlot, SizeBox statt CanvasSlot).
 # Aufruf: Tools/run_check.sh Tools/check_hud_shell.py ASH-HUDSHELL   (Editor offen, kein Play, Play-Einstellung 2 Spieler;
 #   die Prüfung startet Play selbst; mit 1 Spieler läuft sie als Entwicklungslauf ohne Mitspieler-Teil und endet FAILED)
 # Während des Laufs ist Lumen über Konsolenvariablen aus (Grafikspeicher bei 2 Fenstern, Absturz 07.10.); danach zurück.
@@ -131,15 +134,30 @@ def res_name(brush):
     return brush.resource_object.get_name() if brush.resource_object else None
 
 
+def shown(w):
+    # sichtbar, wenn weder der Block noch ein Elternteil (auch über Widget-Grenzen) eingeklappt/versteckt ist – 10.10.: seit dem
+    # Fenster-Umbau ist ESRPGs CharacterInformation „verstaut“ (nur die Ausrüstungsfächer wandern in WBP_AshFigure)
+    while w is not None:
+        if w.get_visibility() in (unreal.SlateVisibility.COLLAPSED, unreal.SlateVisibility.HIDDEN):
+            return False
+        p = w.get_parent()
+        if p is None:
+            tree = w.get_outer()
+            p = tree.get_outer() if tree else None
+            p = p if isinstance(p, unreal.Widget) else None
+        w = p
+    return True
+
+
 def check_fonts(i, label):
     world = worlds()[i]
     for name in ("InventoryContainer", "CharacterInformation"):
-        texts = under(world, wid(i).get_editor_property(name), unreal.TextBlock)
+        texts = [t for t in under(world, wid(i).get_editor_property(name), unreal.TextBlock) if shown(t)]
         esrpg = [t.get_name() for t in texts if (t.get_editor_property("font").font_object or t).get_name() == ESRPG_FONT]
         magenta = [t.get_name() for t in texts if t.get_editor_property("color_and_opacity").color_use_rule == unreal.SlateColorStylingMode.USE_COLOR_SPECIFIED
                    and (lambda c: c.r > 0.9 and c.g < 0.1 and c.b > 0.9)(t.get_editor_property("color_and_opacity").specified_color)]
         print(f"{TAG} Schrift {label} Welt {i + 1} {name}: {len(texts)} Textblöcke, ESRPG-Schrift {len(esrpg)}, Magenta {len(magenta)}")
-        if not texts or esrpg or magenta:
+        if (not texts and name == "InventoryContainer" and "offen" in label) or esrpg or magenta:
             err(f"Welt {i + 1} {name} ({label}): {len(texts)} Textblöcke, ESRPG-Schrift {esrpg[:5]}, Magenta {magenta[:5]}")
 
 
@@ -170,17 +188,35 @@ def open_window(i, name):
     return f
 
 
+# 10.10.: aus check_windows.py übernommen – die ESRPG-Überschrift „INVENTORY“ ist im Ash-Fenster aus
 def inventory_buttons():
-    """Knöpfe der Inventar-Fächer im Hauptfenster (Host) laut SlateInspector, in Fach-Reihenfolge"""
-    full = str(slate.call_method("Snapshot", ("", 60, False))).splitlines()
-    start = next(k for k, l in enumerate(full) if l.startswith('window "Ash - Unreal Editor"'))
-    stop = next((k for k, l in enumerate(full) if k > start and l.startswith("window")), len(full))
-    i = next(k for k in range(start, stop) if 'text "INVENTORY"' in full[k])
-    scroll = next(l for l in full[i:stop] if l.strip().startswith("scrollable"))
-    ref = re.search(r"\[ref=(\w+)\]", scroll).group(1)
-    slate.call_method("Observe", (ref, 40))
-    sub = str(slate.call_method("Snapshot", (ref, 40, False))).splitlines()
-    return [(re.search(r"\[ref=(\w+)\]", l).group(1), re.search(r"\[pos=[^\]]*\]", l).group(0)) for l in sub if l.strip().startswith("button")]
+    """Knöpfe der Inventar-Fächer im Hauptfenster (Host) laut SlateInspector, in Fach-Reihenfolge: Knöpfe 96 × 96 (Schnellleiste 81,
+    Ausrüstung 69) unter den Bildlauf-Feldern des Hauptfensters (die ESRPG-Überschrift „Inventory“ ist im Ash-Rahmen aus)"""
+    full = str(slate.call_method("Snapshot", ("", 160, False))).splitlines()
+    # Fenster des Hosts: Editor-Ansicht (2 Spieler) oder schwebendes „Ash Preview“-Fenster (1 Spieler); das Mitspieler-Fenster
+    # („… Client 1“) nicht
+    starts = [k for k, l in enumerate(full) if l.startswith("window") and ("Unreal Editor" in l or ("Preview" in l and "Client" not in l))]
+    lines = []
+    for start in starts:
+        stop = next((k for k, l in enumerate(full) if k > start and l.startswith("window")), len(full))
+        lines += full[start:stop]
+    seen = []
+    for line in [l for l in lines if l.strip().startswith("scrollable")]:
+        ref = re.search(r"\[ref=(\w+)\]", line).group(1)
+        slate.call_method("Observe", (ref, 40))
+        sub = str(slate.call_method("Snapshot", (ref, 40, False))).splitlines()
+        # quadratische Knöpfe gleicher Größe (Fachgröße hängt von der Ansichts-Skala ab: 96 px bei 1080p)
+        sizes = {}
+        for l in sub:
+            m = re.search(r"size=(\d+),(\d+)", l)
+            if l.strip().startswith("button") and m and m.group(1) == m.group(2):
+                sizes.setdefault(m.group(1), []).append((re.search(r"\[ref=(\w+)\]", l).group(1), re.search(r"\[pos=[^\]]*\]", l).group(0)))
+        n = len(inv(0).get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots"))
+        for btns in sizes.values():
+            if len(btns) == n:
+                return btns
+        seen.append({k: len(v) for k, v in sizes.items()})
+    raise RuntimeError(f"Inventar-Fächer im SlateInspector nicht gefunden (Fenster {[full[k][:60] for k in starts]}, Bildlauf-Felder {seen[:8]})")
 
 
 def drag(src, dst, label):
@@ -231,13 +267,11 @@ def s_shell():
         if not h or h.get_class() != HUD_CLS or not w or w.get_class() != WBP_CLS:
             err(f"Welt {i + 1}: HUD {h and h.get_class().get_name()}, Widget {w and w.get_class().get_name()}")
             continue
-        s = inv(i).get_editor_property("slot")
-        c = w.get_editor_property("CharacterInformation").get_editor_property("slot")
-        got = {"inv": (s.get_position().x, s.get_position().y, s.get_size().x, s.get_size().y, s.get_anchors().minimum.x, s.get_anchors().minimum.y),
-               "chr": (c.get_position().x, c.get_position().y, c.get_size().x, c.get_size().y, c.get_anchors().minimum.x, c.get_anchors().minimum.y),
-               "minimap": str(w.get_editor_property("Minimap").get_visibility())}
+        # 10.10.: Lage/Größe von Inventar und Figur prüft seit dem Fenster-Umbau (Interface Task 4) check_windows.py – das Inventar
+        # sitzt jetzt in einer SizeBox des Inventar-Fensters (Probe Weg A von Task 2 ist abgelöst); hier nur noch die Minikarte
+        got = {"minimap": str(w.get_editor_property("Minimap").get_visibility())}
         print(f"{TAG} Anordnung Welt {i + 1}: {got}")
-        if got["inv"] != (58.0, 128.0, 576.0, 820.0, 0.0, 0.0) or got["chr"] != (-192.0, 128.0, 690.0, 820.0, 0.5, 0.0) or "COLLAPSED" not in got["minimap"]:
+        if "COLLAPSED" not in got["minimap"]:
             err(f"Welt {i + 1}: Anordnung {got}")
         check_fonts(i, "nach dem Erzeugen")
         frames = [res_name(x.get_editor_property("brush")) for x in under(worlds()[i], w.get_editor_property("HotBar"), unreal.Image)]
@@ -644,7 +678,7 @@ def tick(dt):
         elif len(worlds()) > 1 or not mate:
             fn()
     except Exception as e:
-        err(f"Ausnahme in Schritt {st['step']}: {e}")
+        err(f"Ausnahme in Schritt {st['step']}: {e!r}")
         st["step"] = len(STEPS)
         les.editor_request_end_play()
 
