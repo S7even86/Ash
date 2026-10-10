@@ -777,6 +777,9 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - **Pfeil-Modell:** `/Game/Ash/Items/Arrow/SM_AshArrow` (gedrehte Kopie des Brushify-Pfeils, Spitze nach vorn). Im Flug:
   `DT_Projectiles` Zeile `Ammo_Bow_Arrow` (setzt `Tools/setup_arrow.py`), am Boden: `ash_meshes.csv` Zeile `Ammo_Arrow`, auf der Sehne:
   `BP_AshBow` Bauteil **Arrow**. Neues Modell: Claude `make_arrow_meshes.py --force` laufen lassen.
+- **Pfeil auf der Sehne ausrichten:** `/Game/Ash/Items/BP_AshBow` öffnen → links **Components** → **Arrow** → rechts **Details → Transform**:
+  Location (X = entlang des Pfeils), Rotation, Scale (z. B. X 0,9 = kürzer); Vorschau im Reiter **Viewport**, dann Compile + Save.
+  Ziel: hinteres Ende an der Sehne, Schaft auf der Bogenhand. Claudes Skripte setzen dort nur das Modell, Lage/Drehung bleiben deine.
 - **Banditen-Beute:** `Tools/ash_tables/ash_loot_slice.csv`, Format `Zeile:Chance:Min-Max[:Haltbarkeit von-bis]` (z. B.
   `Weapon_Sword:0.3:1-1:23-69` = 30 %, beschädigt 23–69), dann `apply_loot.py`. Welche Liste eine Rolle nutzt: `Tools/setup_bandits.py`
   (`ROLES[…]["loot"]`). Beutesack-Modell: ESRPG `BP_LootContainer`, Bauteil **Mesh** (Jutesack).
