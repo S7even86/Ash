@@ -84,3 +84,8 @@ neben der heutigen Ash-Haltung zeigen, endgültig wählen.
 als Variationen), Gehen, Joggen, Rennen, Ducken, Drehen, Start/Stopp. Keine Auswahl aus anderen Paketen mehr dafür; nur prüfen, ob es gut
 aussieht, und Lücken ergänzen (z. B. Schwimmen). Waffen, Werkzeuge und Aktionen bleiben eigene Schritte. Weg: Mischform (Kopie `ABP_Jess_MH`,
 darin GASP-Grundbewegung). Bedingung bleibt: Koop und Ich-Sicht bestehen.
+
+## 7. Nachtbau GASP-Mischform (12.10.)
+
+Gebaut und in der Spielfigur: [Nachtbericht](2026-10-12-gasp-mischform-nachtbericht.md). Offen: Koop-Prüfung mit 2 Fenstern, Handtest-Seite
+https://claude.ai/artifact/VW6jJMwgx7PcquhUnCCkym, Fragen Armbrust / Probe aufräumen.
