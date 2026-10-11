@@ -607,6 +607,26 @@ def steps_off():
         err("keine Fußschritte (kein Schritt-Effekt)")
 
 
+# ---- Task 6: Teil "tod_figur": tödlicher Schaden (Weg wie check_tod_grab), nach 2,5 s Becken über dem Boden
+def die():
+    pawn().call_method("ChangeHealth", (-100000.0, False, None))
+
+
+def dead_check():
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    hit = unreal.SystemLibrary.line_trace_single(world(), body.get_socket_location("pelvis") + unreal.Vector(0, 0, 50),
+                                                 body.get_socket_location("pelvis") - unreal.Vector(0, 0, 300),
+                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
+    pel = body.get_socket_location("pelvis").z - (hit.to_tuple()[4].z if hit else 0.0)
+    ai = body.get_anim_instance()
+    print(f"{TAG} Tod: Becken {pel:.0f} cm über dem Boden, ABP IsAlive {ai.get_editor_property('IsAlive')}, Figur {p.get_class().get_name()}")
+    if pel > 40.0:
+        err(f"nach dem Tod liegt die Figur nicht (Becken {pel:.0f} cm)")
+
+
+if PART == "tod_figur":
+    STEPS = [(6.0, setup), (7.0, die), (9.5, dead_check), (10.0, None)]
 if PART == "schritte_figur":
     STEPS = [(6.0, setup), (6.8, steps_on), (9.8, steps_off), (10.2, None)]
 if PART == "souls_figur":
