@@ -26,3 +26,29 @@ Probe davor: [2026-10-11-gasp-probe-bericht.md](../analysis/2026-10-11-gasp-prob
   CurveExpression, DrawDebugLibrary an; **Mover und MovieSceneAnimMixer stehen auf aus** (11.10.: GASPs ABP kompiliert ohne sie,
   Prüfung `grundlage` PASSED; beim Laden nur Linker-Warnungen „Failed to find script package … Mover/MovieSceneAnimMixer“).
 - Konsolenvariablen in `Config/DefaultEngine.ini` Abschnitt `[/Script/Engine.DataDrivenConsoleVariableSettings]` (GASPs `DDCvar.*`).
+
+## Aufbau der Mischform (Stand 12.10. nachts)
+
+- **Puppe:** Bauteil `GASPPuppet` (UEFN-Modell `SKM_UEFN_Mannequin`, ABP `SandboxCharacter_CMC_ABP`), versteckt, Tag `GASPPuppet`,
+  hängt am Körper `CharacterMesh0`. Anlegen: `Tools/gasp_setup.py puppe`.
+- **Umrechner:** `/Game/Ash/Characters/Animations/GASP/RTG_AshUEFN_To_MH` (Quelle `IK_AshUEFN`, Beinkette bis zum Fußballen; Ziel
+  `IK_MH_IKRig`, Root-Motion-Op auf `root`). Anlegen: `Tools/gasp_setup.py umrechner`.
+- **Körper-ABP `ABP_AshPlayer_MH`** = Kopie von `ABP_Jess_MH` (Original bleibt):
+  - Funktion `AshFindPuppet` (EventGraph ruft sie vor `UpdateVariables`) sucht die Puppe per Tag → Variable `Puppet`.
+  - AnimGraph: `RetargetPoseFromMesh` (Quelle `Puppet`, Umrechner oben) → Zwischenspeicher **`GASPPose`**.
+  - **Weiche** `BlendPosesByBool` (Schalter `IsSwimming`) zwischen `MainStateMachine` und `Slot_3`: schwimmt → alte Maschine
+    (Zustand `Swimming`), sonst `GASPPose`. Darüber unverändert: `StanceStateMachine` (Gegenstands-Oberkörper), `AimOffsetStateMachine`,
+    `DeathStateMachine`, alle Slots, Ich-Sicht-Kette (TwoBoneIK/ModifyBone).
+  - Bauen: `node Tools/gasp_bewegung.mjs abp1` → `ue_remote.py Tools/gasp_abp_props.py` → `node Tools/gasp_bewegung.mjs abp2`.
+  - Werkzeug-Grenze: In Zustandsgraphen (`MainStateMachine.<Zustand>`) lassen sich per MCP keine Knoten anlegen
+    („Cannot cast AnimStateNode to Blueprint“) → Umbau nur auf AnimGraph-Ebene.
+  - DSL-Grenze: Anweisungen **nach** einem `if`/`IsValid`-Makro werden nicht angehängt → Extra-Logik als eigene Funktion davor.
+- **Reihenfolge:** Körper rechnet nach der Puppe (`AddTickPrerequisiteComponent` in `AshGASPMove`), sonst 90°-Verdreher.
+- **Prüfungen:** `Tools/check_gasp_bewegung.py` Teile `grundlage`, `haltung(_normal)`, `kampf(_normal)`, `wasser_neu(_normal)`,
+  `lenken`, `souls_figur`, `laufen_figur`, `lenken_figur`; Vergleichswerte der alten Figur in `Ash/Saved/gasp_vergleich.json`.
+
+## Offene Fragen (für S7even)
+
+- Zustände `Bombs` (Bombe, Fernzünder, Sprengzünder) und `RangeWeapon` (Schusswaffen, **Armbrust**, leichte Armbrust) aus der Kopie
+  löschen? Armbrust behalten oder auch weg?
+- Wasser: Mischform tritt im Wasser 11° geneigt, alte Figur 1° – im Handtest ansehen.
