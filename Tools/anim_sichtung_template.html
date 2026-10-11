@@ -70,14 +70,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 <div class="wrap">
   <header style="display:flex;flex-direction:column;gap:8px">
     <h1>Ash Animations-Sichtung</h1>
-    <p class="lead">Jeder Platz ist eine Aktion einer Haltung, zum Beispiel „Schwert · Block“. Links steht, was Ash heute spielt, rechts stehen alle passenden Animationen aus deinen Quellen. Gib jedem Platz ein Urteil. Wir gehen das zusammen durch: Ich öffne dir zu jedem Platz die Animationen im Editor.</p>
+    <p class="lead">Jeder Platz ist eine Aktion einer Haltung, zum Beispiel „Schwert · Block“. Links steht, was Ash heute spielt, rechts stehen alle passenden Animationen aus deinen Quellen, jede mit ihrer <b>Nummer auf den Sichtungs-Karten</b> im Lager (Sichtung/L_Sichtung_1…4). Gib jedem Platz ein Urteil. Wir gehen das zusammen durch: Ich öffne dir zu jedem Platz die Animationen im Editor.</p>
     <p class="lead" id="srcnote"></p>
   </header>
   <div class="bar">
     <div class="progress"><b id="prog-txt">–</b><div class="meter"><i id="prog-bar"></i></div><span class="status" id="db-state">Speicher wird verbunden …</span></div>
     <div class="filters">
       <label for="f-h" class="status">Haltung</label><select id="f-h"><option value="">alle</option></select>
-      <input id="f-q" type="search" placeholder="Animation oder Platz suchen">
+      <input id="f-q" type="search" placeholder="Animation, Platz oder Kartennummer suchen">
       <label class="chk" for="f-open"><input type="checkbox" id="f-open"> nur offene</label>
     </div>
   </div>
@@ -104,11 +104,11 @@ $("#f-h").innerHTML += hs.map(h => `<option>${esc(h)}</option>`).join("");
 function placeHTML(p) {
   const u = urteile[sid(p.id)] || {};
   const packs = {};
-  p.cand.forEach(([pk, n]) => (packs[pk] ??= []).push(n));
+  p.cand.forEach(([pk, n, nr]) => (packs[pk] ??= []).push([n, nr]));
   const cur = p.cur.length ? `<div class="names">${p.cur.map(n => `<span class="nm">${esc(n)}</span>`).join("")}</div>` : `<span class="none">Ash hat hier heute nichts.</span>`;
   const cands = p.cand.length ? `<details class="cands"${u.urteil === "ersetzen" ? " open" : ""}><summary>${p.cand.length} Kandidaten aus ${Object.keys(packs).length} Paketen</summary><div class="packs">${
     Object.entries(packs).map(([pk, ns]) => `<div class="pack"><b>${esc(pk)}</b> <span class="status">${ns.length}</span><div class="names">${
-      ns.map(n => `<button class="cand" data-p="${esc(p.id)}" data-k="${esc(pk + " | " + n)}" aria-pressed="${u.kandidat === pk + " | " + n}">${esc(n)}</button>`).join("")}</div></div>`).join("")}</div></details>` : `<span class="none">Keine Quelle hat dafür etwas.</span>`;
+      ns.map(([n, nr]) => `<button class="cand" data-p="${esc(p.id)}" data-k="${esc(pk + " | " + n)}" aria-pressed="${u.kandidat === pk + " | " + n}">${nr ? `<b>${nr}</b> ` : ""}${esc(n)}</button>`).join("")}</div></div>`).join("")}</div></details>` : `<span class="none">Keine Quelle hat dafür etwas.</span>`;
   return `<div class="place" id="pl-${esc(sid(p.id))}">
     <div class="col"><h3>${esc(p.p)} <span class="pill ${u.urteil ? "done" : ""}">${u.urteil ? esc(V.find(v => v[0] === u.urteil)?.[1] || u.urteil) : "offen"}</span></h3>
       <span class="lbl">Heute in Ash</span>${cur}
@@ -127,7 +127,7 @@ function render() {
   DATA.places.forEach(p => {
     if (fh && p.h !== fh) return;
     if (onlyOpen && urteile[sid(p.id)]?.urteil) return;
-    if (q && !(p.p.toLowerCase().includes(q) || p.h.toLowerCase().includes(q) || p.cur.some(n => n.toLowerCase().includes(q)) || p.cand.some(c => c[1].toLowerCase().includes(q)))) return;
+    if (q && !(p.p.toLowerCase().includes(q) || p.h.toLowerCase().includes(q) || p.cur.some(n => n.toLowerCase().includes(q)) || p.cand.some(c => c[1].toLowerCase().includes(q) || String(c[2] || "") === q))) return;
     (groups[p.h] ??= []).push(p);
   });
   $("#list").innerHTML = Object.entries(groups).map(([h, ps]) => {

@@ -139,10 +139,15 @@ def sign(text, loc, size, label):
 
 
 STEP, ROW, PACKGAP, MAXCOL = 220.0, 420.0, 900.0, 40
-POSE_ORDER = [p for p, _ in POSES[::-1]] + ["Sonstiges"]   # Stehen zuerst
+# Feste Reihen-Reihenfolge in JEDEM Paket (S7even 11.10.: „immer die gleiche Reihenfolge Idle … usw.“), leere Reihen bleiben stehen
+POSE_ORDER = ["Stehen", "Gehen/Laufen", "Sprinten", "Drehen/Start/Stopp", "Ducken/Kriechen", "Springen/Fallen/Landen",
+              "Ausweichen/Rolle/Rutschen", "Angriff", "Block/Parieren", "Treffer", "Werfen", "Zielen/Schießen", "Zaubern",
+              "Arbeiten/Benutzen", "Sitzen/Liegen", "Reden/Gesten", "Tod", "Sonstiges"]
 index, missing, nr, done_packs = {}, [], 0, set()
 for mapname, sel in TEILE:
-    my = [(pk, ps) for pk, ps in packs.items() if pk not in done_packs and sel(pk)]
+    my = sorted([(pk, ps) for pk, ps in packs.items() if pk not in done_packs and sel(pk)], key=lambda t: t[0].lower())   # Pakete alphabetisch
+    # Bandbreite je Pose = so viele Reihen, wie das größte Paket dieser Karte braucht -> jede Pose liegt in jedem Paket an derselben Stelle
+    band = {pose: max(1, max((-(-len(ps.get(pose, [])) // MAXCOL) for _, ps in my), default=1)) for pose in POSE_ORDER}
     if not my:
         continue
     done_packs |= {pk for pk, _ in my}
@@ -165,12 +170,9 @@ for mapname, sel in TEILE:
             row = 0
             for pose in POSE_ORDER:
                 items = sorted(poses.get(pose, []), key=lambda p: p.split("/")[-1].lower())
-                if not items:
-                    continue
+                sign(f"{POSE_ORDER.index(pose) + 1}. {pose} · {len(items)}", unreal.Vector(x0 + row * ROW, -400, 120), 40.0, f"Karte_Pose_{pack}_{pose}")
                 for chunk in range(0, len(items), MAXCOL):
-                    x = x0 + row * ROW
-                    sign(f"{pose}" + (f" ({chunk // MAXCOL + 1})" if len(items) > MAXCOL else "") + f" · {len(items)}",
-                         unreal.Vector(x, -400, 120), 40.0, f"Karte_Pose_{pack}_{pose}_{chunk}")
+                    x = x0 + (row + chunk // MAXCOL) * ROW
                     for j, path in enumerate(items[chunk:chunk + MAXCOL]):
                         task.enter_progress_frame(1)
                         anim = unreal.load_asset(path)
@@ -192,7 +194,7 @@ for mapname, sel in TEILE:
                         sign(f"{nr}\n{name}", unreal.Vector(x, y - 60, 215), 9.0, f"Karte_{nr:04d}_Schild")
                         index[nr] = {"paket": pack, "pose": pose, "name": name, "pfad": path, "karte": mapname}
                         n_map += 1
-                    row += 1
+                row += band[pose]
             x0 += row * ROW + PACKGAP
     floor.set_actor_scale3d(unreal.Vector(x0 / 100.0 + 20, MAXCOL * STEP / 100.0 + 20, 1))
     floor.set_actor_location(unreal.Vector(x0 / 2 - 400, MAXCOL * STEP / 2 - 400, 0), False, False)

@@ -5,6 +5,9 @@ oder im Topf „nicht zugeordnet“ (eigene Prüfung am Ende: nichts fehlt).
 Eingaben: Ash/Saved/anim_inventory/liste.json (anim_inventory*.py), AshLager/Saved/anim_sources.json (lager_anim_sources.py)
 Ausgabe:  Ash/Saved/anim_inventory/sichtung.json      Aufruf: python Tools/anim_sichtung.py"""
 import collections
+import io
+import sys
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 import json
 import re
 
@@ -20,17 +23,29 @@ PACKNAME = {"/Game/Vendor/Animations": "GASP", "/Game/SpearAnimationsV2": "Mega 
             "/Game/CombatMagicAnims": "Combat Magic", "/Game/Vendor/Motifect_Locomotion": "Motifect Locomotion",
             "/Game/Vendor/Motifect_Magic": "Motifect Magic", "/Game/Vendor/Fantasy_Pack": "Fantasy Characters", "/Game/Bitpart-Medieval": "Bitpart",
             "/Game/RamsterZ_FreeAnims_Volume1": "RamsterZ", "/Game/MCO_Mocap_Basics": "MCO Mocap", "/Game/FreeAnimsMixPack": "Free Anims Mix",
-            "/Game/RIGIPOFreeAnims": "RIGIPO", "/Game/Vendor/AnimalVarietyPack": "Animal Variety", "/Game/Vendor/QuadrapedCreatures": "Quadraped Creatures"}
+            "/Game/RIGIPOFreeAnims": "RIGIPO", "/Game/Vendor/AnimalVarietyPack": "Animal Variety", "/Game/Vendor/QuadrapedCreatures": "Quadraped Creatures",
+            "/Game/Vendor/ArcherySystem": "Third Person Archery", "/Game/Vendor/ActorCore_Sample_Motions": "ActorCore",
+            "/Game/Vendor/CharacterEmotes": "Character Emotes", "/Game/Vendor/DeadBodies_Poses_nikoff": "Dead Bodies Poses",
+            "/Game/Vendor/DynamicFalling": "Dynamic Falling", "/Game/Vendor/Free_Crawl_Animation": "Free Crawl",
+            "/Game/Vendor/OpenWorldLocomotion": "Open World Locomotion (❓)", "/Game/Vendor/ArcherAnimsetPro": "Archer Animset Pro (❓)",
+            "/Game/Vendor/Bow_MocapAnimPack": "Bow MocapAnimPack (❓)", "/Game/Vendor/OrcaGamesFullAnimBundle": "Orca Games Bundle (❓)",
+            "/Game/Vendor/OpenWorldAnimset": "Open World Animset (❓)"}
 # Hilfsdateien ohne Bewegungswert (Posen-Knochen von Manny/Quinn, T-Posen, Testdateien) und reine Kulissen-Pakete
 HELPER = re.compile(r"^(Manny|Quinn)_\w+_anim$|TPose|T_Pose|^A_test$|_ORIGIN_|_orig$|Pose$")
 SKIP_PACKS = {"/Game/Mannequin", "/Game/Vendor/Dungeon", "/Game/ModularGothicFantasyEnvironment", "/Game/RuinedCrypt", "/Game/Sketchfab",
-              "/Game/Vendor/ParagonProps", "/Game/AnimatedWoodenCrateV1", "/Game/MedievalVillage", "/Game/Vendor/ROG_Modular_Armor", "/Game/ROG_Modular_Armor"}
+              "/Game/Vendor/ParagonProps", "/Game/AnimatedWoodenCrateV1", "/Game/CharacterEmotes", "/Game/Sichtung", "/Game/MedievalVillage", "/Game/Vendor/ROG_Modular_Armor", "/Game/ROG_Modular_Armor"}
+KARTE = json.load(open("G:/AshLager/AshLager/Saved/sichtung_karte.json", encoding="utf-8"))
+NR = {(v["paket"], v["name"]): int(k) for k, v in KARTE["index"].items()}
+WEG = {(v["paket"], v["name"]) for v in KARTE.get("entfernt", {}).values()}
 src = []
 for key, v in src_raw.items():
     if key in SKIP_PACKS:
         continue
     for n in v["names"]:
-        src.append({"pack": PACKNAME.get(key, key.split("/")[-1]), "n": n.split("/")[-1], "dir": "/".join(n.split("/")[:-1])})
+        pk = PACKNAME.get(key, key.split("/")[-1])
+        if (pk, n.split("/")[-1]) in WEG:
+            continue
+        src.append({"pack": pk, "n": n.split("/")[-1], "dir": "/".join(n.split("/")[:-1])})
 
 # ---- Haltungen: (Name, Regex aktuelle Ash-Animation, Regex Quell-Animation, Platz-Arten)
 WEAPON_SLOTS = ["Stehen", "Gehen/Laufen", "Sprinten", "Springen/Landen", "Angriffe", "Schwerer Angriff", "Block", "Block-Treffer",
@@ -140,7 +155,7 @@ def add(haltung, platz, cur_rx, src_rx, cur_filter=None, src_filter=None):
     for k in ks:
         used_src[(k["pack"], k["n"])] += 1
     pid = re.sub(r"\W+", "-", f"{haltung}-{platz}".lower()).strip("-")
-    places.append({"id": pid, "h": haltung, "p": platz, "cur": sorted(cs), "cand": [[k["pack"], k["n"]] for k in sorted(ks, key=lambda x: (x["pack"], x["n"]))]})
+    places.append({"id": pid, "h": haltung, "p": platz, "cur": sorted(cs), "cand": [[k["pack"], k["n"], NR.get((k["pack"], k["n"]))] for k in sorted(ks, key=lambda x: (x["pack"], x["n"]))]})
 
 
 for haltung, cur_h, src_h, slots in H:
@@ -158,7 +173,7 @@ for haltung, platz, cur_rx, src_rx in GENERAL:
     for k in ks:
         used_src[(k["pack"], k["n"])] += 1
     pid = re.sub(r"\W+", "-", f"{haltung}-{platz}".lower()).strip("-")
-    places.append({"id": pid, "h": haltung, "p": platz, "cur": sorted(cs), "cand": [[k["pack"], k["n"]] for k in ks]})
+    places.append({"id": pid, "h": haltung, "p": platz, "cur": sorted(cs), "cand": [[k["pack"], k["n"], NR.get((k["pack"], k["n"]))] for k in ks]})
 
 # Topf: was in keinem Platz vorkommt (GASP-Dateien gehören als Datenbank zum Bewegungs-Satz; Tiere = eigener Topf)
 rest = collections.defaultdict(list)
@@ -173,7 +188,8 @@ for s in src:
     if (s["pack"], s["n"]) in used_src:
         continue
     grp = s["pack"] + (" · " + s["dir"].split("/")[0] if s["pack"] in animals and s["dir"] else "")
-    rest[grp].append(s["n"])
+    nr = NR.get((s["pack"], s["n"]))
+    rest[grp].append(f'{s["n"]} · Nr. {nr}' if nr else s["n"])
 cur_rest = sorted(o["n"] for o in cur if o["n"] not in used_cur)
 if cur_rest:
     rest["Ash aktuell (keinem Platz zugeordnet)"] = cur_rest
