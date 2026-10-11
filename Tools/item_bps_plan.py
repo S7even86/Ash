@@ -31,6 +31,10 @@ HAND = {
     # Bogen: BP_AshBow gibt es seit 07.10.; Skelett bleibt aktiv, wird nur nicht gezeichnet – der Pfeil startet an dessen Socket
     # (10.10.: „hidden in game“ ließ den Pfeil neben den Schützen fallen)
     "Bow": dict(_hand("Bow", "Weapon_Bow", f"{_U}/Presets/Bow/BP_UsableItem_Bow"), bp="/Game/Ash/Items/BP_AshBow", keep_skeleton=True),
+    # Bogen-Notizen S7even 11.10.: Jagd-, Lang- und legendärer Bogen (Modelle aus Tools/make_bows.py), gleiches Muster wie BP_AshBow
+    "HunterBow": dict(_hand("HunterBow", "Ash_Bow_Hunter", f"{_U}/Presets/Bow/BP_UsableItem_Bow"), keep_skeleton=True),
+    "Longbow": dict(_hand("Longbow", "Ash_Bow_Long", f"{_U}/Presets/Bow/BP_UsableItem_Bow"), keep_skeleton=True),
+    "LegendBow": dict(_hand("LegendBow", "Ash_Bow_Legend", f"{_U}/Presets/Bow/BP_UsableItem_Bow", quality=False), keep_skeleton=True),
     "WoodenSpear": dict(_hand("WoodenSpear", "Weapon_WoodenSpear"), bp="/Game/Ash/Items/Spear/BP_AshWoodenSpear"),   # Ordner Spear gibt es schon (Modell)
     # Paket 7c: Schwert und Kampfaxt (ESRPG-Zeile Weapon_Metal_Axe umgewidmet: Rezept, Qualitätsstufen und Bauplan gibt es schon;
     # das Eisenbeil Tool_MetalHatchet bleibt Werkzeug). Startwerte aus ash_meshes.csv (Griff aus dem Vorab-Test 7c).

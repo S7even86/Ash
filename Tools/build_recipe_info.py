@@ -55,7 +55,7 @@ ONE = {
     "Ash_Recipe_CopperLump": (2, "Schmieden", "Start", 1), "Ash_Recipe_IronLump": (3, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperIngot": (2, "Schmieden", "Start", 1), "Ash_Recipe_IronIngot": (3, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperHatchet": (2, "Schmieden", "Start", 1), "Ash_Recipe_CopperPickaxe": (2, "Schmieden", "Start", 1),
-    "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2),
+    "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2), "Ash_Recipe_HunterBow": (1, "Holz", "Beruf", 2), "Ash_Recipe_Longbow": (1, "Holz", "Beruf", 3),
     # g15: die schweren Waffen eine Stufe später, goldener Degen raus
     "Weapon_Metal_Axe": (3, "Schmieden", "Beruf", 4), "Weapon_Metal_Hammer": (3, "Schmieden", "Beruf", 4),
     "Weapon_Metal_Polearm": (3, "Schmieden", "Beruf", 4), "Equipment_ElegantCutlass": (3, "Schmieden", "Beruf", 4),

@@ -45,7 +45,7 @@ def _append(value, entries):
 def set_mesh(cell, key, path):
     """Eintrag <key> der StaticMeshes-Liste setzen; andere Einträge bleiben"""
     entry = f'("{key}", "{mesh_ref(path)}")'
-    pat = re.compile(r'\("' + key + r'", "[^"]*"\)')
+    pat = re.compile(r'\("' + key + r'", (?:"[^"]*"|None)\)')   # None = Verweis auf ein gelöschtes Modell (11.10.)
     return pat.sub(lambda m: entry, cell, count=1) if pat.search(cell) else _append(cell, [entry])
 
 

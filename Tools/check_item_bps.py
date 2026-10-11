@@ -200,15 +200,18 @@ if "--table" not in sys.argv:
 
     TODO = [n for n in HAND if n != "Torch"]
 
-    def give_all():
+    def give(batch):
+        # je Durchgang geben (11.10.: alle auf einmal passten mit den Bögen nicht mehr ins Inventar)
         pc, pm = host_pm()
+        pc.call_method("GetInventoryContainer_BPI").call_method("ClearItems")   # vorige Durchgänge raus, sonst ist das Inventar voll
         water = [c for c in pc.get_controlled_pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater"][0]
-        for n in TODO:
+        for n in batch:
             water.call_method("DebugGiveItem", (item_of(HAND[n]), 1))
 
     def to_hotbar(batch):
         # Schnellleiste hat 10 Plätze (Platz 0 = Fackel) -> in Durchgängen zu höchstens 9
         def f():
+            give(batch)
             pc, pm = host_pm()
             inv, hb = pc.call_method("GetInventoryContainer_BPI"), pm.get_editor_property("PlayerHotbar")
             for n in batch:
@@ -250,7 +253,7 @@ if "--table" not in sys.argv:
         if all(unreal.GameplayStatics.get_game_mode(w) for w in unreal.EditorLevelLibrary.get_pie_worlds(False)):
             err("keine Mitspieler-Welt – Play muss als Listen-Server mit 2 Spielern laufen")
 
-    STEPS = [(8.0, lambda: (need_client(), check_hand("Torch", HAND["Torch"]), check_stations())), (8.5, give_all)]
+    STEPS = [(8.0, lambda: (need_client(), check_hand("Torch", HAND["Torch"]), check_stations()))]
     t = 9.5
     for b in range(0, len(TODO), 9):
         batch = TODO[b:b + 9]

@@ -67,6 +67,8 @@ Ammo_Arrow,1,Holz,1,Start,5.0,Einfach,Character/Workbench,g07
 Weapon_Crossbow,3,Holz,3,Beruf,30.0,Einfach,Workbench,g07
 Ammo_Bolt,3,Holz,3,Beruf,30.0,Einfach,Workbench,g07
 Weapon_Crossbow_002,1,,0,Raus,0.0,Einfach,,g07
+Ash_Recipe_HunterBow,1,Holz,2,Beruf,10.0,Einfach,Character/Workbench,g07
+Ash_Recipe_Longbow,1,Holz,3,Beruf,10.0,Einfach,Character/Workbench,g07
 Equipment_RopeShoes,1,Leder,1,Start,5.0,Einfach,Character,g08
 Equipment_RopeGloves,1,Leder,1,Start,5.0,Einfach,Character,g08
 Equipment_RopePants,1,Leder,1,Start,5.0,Einfach,Character,g08
@@ -327,6 +329,10 @@ Ash_Recipe_CopperPickaxe_Gut,2,Schmieden,2,Beruf,7.5,Gut,Anvil,g14
 Ash_Recipe_CopperPickaxe_Meister,2,Schmieden,0,Fund,10.0,Meister,Anvil,g14
 Ash_Recipe_CopperKnife_Gut,2,Schmieden,2,Beruf,7.5,Gut,Anvil,g14
 Ash_Recipe_CopperKnife_Meister,2,Schmieden,0,Fund,10.0,Meister,Anvil,g14
+Ash_Recipe_HunterBow_Gut,1,Holz,3,Beruf,15.0,Gut,Character/Workbench,g07
+Ash_Recipe_HunterBow_Meister,1,Holz,0,Fund,20.0,Meister,Character/Workbench,g07
+Ash_Recipe_Longbow_Gut,1,Holz,4,Beruf,15.0,Gut,Character/Workbench,g07
+Ash_Recipe_Longbow_Meister,1,Holz,0,Fund,20.0,Meister,Character/Workbench,g07
 Ash_Recipe_Build_Foundation,1,Holz,1,Start,2.0,Einfach,Character/Workbench,g04
 Ash_Recipe_Build_TriangleFoundation,1,Holz,1,Start,2.0,Einfach,Character/Workbench,g04
 Ash_Recipe_Build_Ramp,1,Holz,1,Start,2.0,Einfach,Character/Workbench,g04

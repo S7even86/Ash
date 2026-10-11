@@ -55,3 +55,5 @@ Ash_Recipe_CopperHatchet,Anvil,Tool_CopperHatchet,1,Component_Wood:5;Ash_Copper_
 Ash_Recipe_CopperPickaxe,Anvil,Tool_CopperPickaxe,1,Component_Wood:5;Ash_Copper_Ingot:3,6,20
 Ash_Recipe_CopperKnife,Anvil,Ash_Knife_Copper,1,Component_Wood:2;Ash_Copper_Ingot:2,5,15
 Ash_Recipe_Anvil,Workbench,Ash_Build_Anvil,1,Component_Stone:20;Ash_Copper_Lump:6;Component_Wood:10,12,20
+Ash_Recipe_HunterBow,Workbench,Ash_Bow_Hunter,1,Component_Wood:8;Ash_Sinew:3,30,12
+Ash_Recipe_Longbow,Workbench,Ash_Bow_Long,1,Ash_Wood_Oak:4;Component_Wood:6;Ash_Sinew:4,40,18
