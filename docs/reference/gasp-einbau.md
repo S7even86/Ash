@@ -9,8 +9,10 @@ Probe davor: [2026-10-11-gasp-probe-bericht.md](../analysis/2026-10-11-gasp-prob
   (nur im Spiel nutzen, nicht als KI-Trainingsmaterial).
 - Kopie zum Umziehen: `G:/UnrealProjects/GASP_Umzug` (unverändertes Original). Umzug headless mit
   `UnrealEditor-Cmd.exe G:/UnrealProjects/GASP_Umzug/<Projekt>.uproject -run=pythonscript -script="G:/Game/Tools/gasp_move_vendor.py" -unattended -nullrhi`
-  (Zweig `spike-gasp`), danach Ordner `Content/Vendor/GASP` nach `G:/Game/Ash/Content/Vendor/GASP` kopieren.
+  (`Tools/gasp_move_vendor.py`, seit 12.10. auch auf `phase0-fundament`), danach Ordner `Content/Vendor/GASP` nach `G:/Game/Ash/Content/Vendor/GASP` kopieren.
 - `Ash/Content/Vendor/` ist **git-ignoriert** – GASP liegt nicht im Repo. Alle Anpassungen daran sind Skripte (unten).
+- **Achtung:** `BP_AshPlayerCharacter` (Puppe, Puppen-ABP) und `ABP_AshPlayer_MH` verweisen fest auf `Vendor/GASP`. Ein frischer Klon
+  ohne wiederhergestelltes `Vendor/GASP` bricht die Spielfigur – erst GASP wiederherstellen und patchen, dann öffnen.
 
 ## Patches an Vendor/GASP (Reihenfolge, nach jedem Wiederherstellen)
 
@@ -22,6 +24,9 @@ Probe davor: [2026-10-11-gasp-probe-bericht.md](../analysis/2026-10-11-gasp-prob
 3. `node Tools/gasp_bewegung.mjs schritte` – GASPs Eltern-Fußmarke `BP_AnimNotify_FoleyEvent.Received_Notify` ruft ESRPGs
    `BP_FootstepComponent.TryToPlayFootstep` (Fuß links/rechts aus GASPs Seite, Schrittart nach Tempo: ≤300 Gehen, ≤520 Joggen, sonst Rennen).
    Vorher spielte die Marke ohne `AC_FoleyEvents` an der Figur einen **2D-Ton** (überall gleich laut, auch für fremde Figuren).
+   Keine doppelten Schritte: `TryToPlayFootstep` vergleicht den Sockel mit dem eigenen `FootSocket` (je Fuß eine Komponente) und
+   spielt nur beim passenden. Enum-Werte aus dem Editor gelesen: `E_FoleyEventSide` NONE 0 / LEFT 1 / RIGHT 2, `E_FootstepType`
+   DEFAULT 0 / WALK 1 / JOG 2 / RUN 3 / JUMP 4 / LAND 5. Offen: GASPs Sprung-/Lande-Marken (Seite NONE) spielen keinen Ton.
 
 ## Projekt-Einstellungen
 

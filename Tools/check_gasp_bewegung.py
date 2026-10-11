@@ -42,7 +42,8 @@ def err(t):
 
 
 def world():
-    return unreal.EditorLevelLibrary.get_pie_worlds(False)[0]
+    # Wirt zuerst (hat den Spielmodus) – bei 2 Spielern ist die Reihenfolge der Play-Welten sonst zufällig
+    return sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)[0]
 
 
 def pawn():
@@ -203,6 +204,7 @@ def watch(dt):
         lenk_watch(p, body, dt)
     hand_watch(body)
     steps_watch()
+    koop_watch()
     if "raus" in st:
         p.add_movement_input(unreal.Vector(st["raus"], 0.0, 0.0), 1.0, False)
         cap = p.get_editor_property("capsule_component")
@@ -625,21 +627,98 @@ def dead_check():
         err(f"nach dem Tod liegt die Figur nicht (Becken {pel:.0f} cm)")
 
 
+# ---- Task 6: Teil "koop_figur" (2 Spieler, Listen-Server; nur mit Bildschirm an): der Wirt geht 3 s seitwärts und lenkt dann;
+# im Fenster des Gastes wird die Figur des Wirts gemessen (Mitspieler-Kopie: Beschleunigung kommt dort nicht an).
+def guest_world():
+    ws = sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
+    return ws[1] if len(ws) > 1 else None
+
+
+def host_copy():
+    gw = guest_world()
+    if not gw:
+        return None
+    me = unreal.GameplayStatics.get_player_controller(gw, 0).get_controlled_pawn()
+    return next((c for c in unreal.GameplayStatics.get_all_actors_of_class(gw, NORMAL) if c != me), None)
+
+
+def koop_on():
+    st["koop"], st["koop_last"] = [], None
+    st["hold_right"] = True
+
+
+def koop_watch():
+    if "koop" not in st:
+        return
+    c = host_copy()
+    if not c:
+        return
+    body = c.get_editor_property("mesh")
+    pp = puppet(c)
+    base = c.get_actor_location().z
+    loc = c.get_actor_location()
+    jump = (loc - st["koop_last"]).length() if st["koop_last"] is not None else 0.0
+    st["koop_last"] = loc
+    st["koop"].append((body.get_socket_location("foot_l").z - base,
+                       (body.get_socket_location("foot_l") - pp.get_socket_location("foot_l")).length() if pp else None, jump))
+
+
+def koop_off():
+    st["hold_right"] = False
+    rows = st.pop("koop")
+    if not rows:
+        err("Mitspieler-Kopie des Wirts im Gast-Fenster nicht gefunden")
+        return
+    fz = [r[0] for r in rows]
+    gap = [r[1] for r in rows if r[1] is not None]
+    jumps = [r[2] for r in rows]
+    print(f"{TAG} koop: Gast sieht den Wirt {len(rows)} Bilder, Fuß schwingt {max(fz) - min(fz):.1f} cm, Fuß Körper-Puppe max "
+          f"{max(gap, default=0):.0f} cm, größter Sprung je Bild {max(jumps):.0f} cm")
+    if max(fz) - min(fz) < 5.0:
+        err("koop: Beine des Mitspielers bewegen sich nicht (gleitet)")
+    if gap and max(gap) > 25.0:
+        err(f"koop: Mitspieler-Körper bis {max(gap):.0f} cm neben seiner Puppe")
+    if max(jumps) > 50.0:
+        err(f"koop: Mitspieler springt {max(jumps):.0f} cm in einem Bild")
+
+
+if PART == "koop_figur":
+    STEPS = [(6.0, setup), (7.0, koop_on), (10.0, koop_off), (10.5, lenk_on("a_d")), (13.5, lenk_off), (14.0, None)]
 if PART == "tod_figur":
     STEPS = [(6.0, setup), (7.0, die), (9.5, dead_check), (10.0, None)]
 if PART == "schritte_figur":
     STEPS = [(6.0, setup), (6.8, steps_on), (9.8, steps_off), (10.2, None)]
+def lock_rot(on):
+    # ESRPG sperrt die Drehung über ShouldUpdateCharacterRotation (z. B. Sitzen/Schlafen) – dann darf sich die Figur nicht drehen
+    def fn():
+        p = pawn()
+        if on:
+            st["yaw_locked"] = p.get_actor_rotation().yaw
+        p.set_editor_property("ShouldUpdateCharacterRotation", not on)
+    return fn
+
+
+def lock_check():
+    st["hold_right"] = False
+    p = pawn()
+    d = abs((p.get_actor_rotation().yaw - st.pop("yaw_locked") + 180.0) % 360.0 - 180.0)
+    print(f"{TAG} souls gesperrt: Figur hat sich {d:.0f}° gedreht (soll 0)")
+    if d > 5.0:
+        err(f"souls gesperrt: Figur dreht trotz Sperre ({d:.0f}°)")
+
+
 if PART == "souls_figur":
-    STEPS = [(6.0, setup), (6.5, side_on), (8.0, side_check("frei", False)),
-             (8.5, aim(True)), (9.0, side_on), (10.5, side_check("zielen", True)), (10.6, aim(False)),
-             (11.0, fp(True)), (11.5, side_on), (13.0, side_check("ich-sicht", True)), (13.1, fp(False)),
-             (13.5, lock(True)), (14.0, side_on), (15.5, side_check("anvisieren", True)), (15.6, lock(False)), (16.0, None)]
-if PART in ("haltung", "haltung_normal"):
+    STEPS = [(6.0, setup), (6.2, lock_rot(True)), (6.3, side_on), (7.3, lock_check), (7.4, lock_rot(False)),
+             (7.6, side_on), (9.1, side_check("frei", False)),
+             (9.6, aim(True)), (10.1, side_on), (11.6, side_check("zielen", True)), (11.7, aim(False)),
+             (12.1, fp(True)), (12.6, side_on), (14.1, side_check("ich-sicht", True)), (14.2, fp(False)),
+             (14.6, lock(True)), (15.1, side_on), (16.6, side_check("anvisieren", True)), (16.7, lock(False)), (17.1, None)]
+if PART in ("haltung", "haltung_normal", "haltung_figur"):
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, hand_on), (8.5, walk_on), (11.5, walk_off), (11.6, hand_off("Fackel gehen")), (12.0, None)]
-if PART in ("kampf", "kampf_normal"):
+if PART in ("kampf", "kampf_normal", "kampf_figur"):
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, swing), (8.15, swing_release), (9.8, swing_end),
              (10.5, block_on), (12.0, block_check), (12.5, None)]
-if PART in ("wasser_neu", "wasser_neu_normal"):
+if PART in ("wasser_neu", "wasser_neu_normal", "wasser_neu_figur"):
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, swim_pose), (11.5, back_to_land),
              (14.0, lambda: stand_report("nachher")), (14.1, wasser_end), (14.5, None)]
 if PART in ("wasser", "wasser_normal"):
@@ -691,7 +770,7 @@ def tick(dt):
 cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
 SEC = ("Editor", "LevelEditor", "PlayIn")
 st["before"] = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
-cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 1})))
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART == "koop_figur" else {"PlayNumberOfClients": 1})))
 
 
 def restore():

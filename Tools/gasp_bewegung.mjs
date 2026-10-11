@@ -28,7 +28,7 @@ const GASPABP = "/Game/Vendor/GASP/Blueprints/SandboxCharacter_CMC_ABP.SandboxCh
 // GASPs Gehirn liest die Werte direkt aus der Figur statt über BPI_SandboxCharacter_Pawn (Schnittstelle lässt sich per Skript
 // nicht an BP_AshPlayerCharacter hängen). Werte wie GASPs SandboxCharacter_CMC.Get_PropertiesForAnimation.
 // Enum-Werte = Reihenfolge: MovementMode 0 OnGround, 1 InAir; Stance 0 Stand, 1 Crouch; RotationMode 0 OrientToMovement,
-// 1 Strafe, 2 Aim; Gait 0 Walk, 1 Run, 2 Sprint (Grenzen nach ESRPG-Tempi 250/450/600).
+// 1 Strafe, 2 Aim; Gait 0 Walk, 1 Run, 2 Sprint (Grenzen 300/520 zwischen ESRPGs Tempi 250/450/600).
 // RotationMode: "fest" = immer 0 (Task 1–3), "figur" = Variable AshGASPRotationMode der Ash-Figur (Task 4, Drehung wie Souls).
 // Die Chooser-Tabellen von GASP verlangen genau die Klasse SandboxCharacter_CMC_ABP -> das Original in Vendor/GASP wird angepasst.
 async function gehirn(mode = "fest") {
@@ -159,7 +159,8 @@ async function abp2() {
 
 // ---- Task 4: Drehung "wie Souls" an BP_AshPlayerCharacter (überschreibt ESRPGs UpdateCharacterRotation, läuft jedes Bild auf
 // allen Rechnern). ESRPG drehte nur auf dem Server weich zur Kamera (RInterpTo 5) außer bei IsBlockRotation.
-// Frei: in Laufrichtung (GASP). Zur Kamera (Controller-Drehung): Ich-Sicht, Anvisieren, Blocken, Zielen. IsBlockRotation -> Drehrate 0.
+// Frei: in Laufrichtung (GASP). Zur Kamera (Controller-Drehung): Ich-Sicht, Anvisieren, Blocken, Zielen. Drehrate 0 bei ESRPGs
+// Sperren IsBlockRotation, IsSleep oder ShouldUpdateCharacterRotation = aus (Review 12.10.).
 // AshGASPRotationMode für GASPs Gehirn: 0 Laufrichtung, 1 Strafe, 2 Zielen. Körper rechnet nach der Puppe (Messung 11.10.).
 const CHAR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
 async function drehung() {
@@ -180,7 +181,7 @@ async function drehung() {
   (Variables|Default|SetAshGASPRotationMode (select aim 2 (select strafe 1 0)))
   (Class|CharacterMovementComponent|SetUseControllerDesiredRotation strafe cmc)
   (Class|CharacterMovementComponent|SetOrientRotationtoMovement (not strafe) cmc)
-  (if (Variables|State|Interactions|GetIsBlockRotation)
+  (if (or (or (Variables|State|Interactions|GetIsBlockRotation) (Variables|State|Interactions|GetIsSleep)) (not (Variables|State|Interactions|GetShouldUpdateCharacterRotation)))
     (Class|CharacterMovementComponent|SetRotationRate "0.000000,0.000000,0.000000" cmc)
     (else
       (if (AI|Components|NavMovement|IsFalling cmc)
