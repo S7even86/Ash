@@ -19,6 +19,9 @@ Probe davor: [2026-10-11-gasp-probe-bericht.md](../analysis/2026-10-11-gasp-prob
 2. `node Tools/gasp_bewegung.mjs gehirn figur` – `SandboxCharacter_CMC_ABP.Update_PropertiesFromCharacter` liest die Werte direkt aus
    der Figur (Tempo, Beschleunigung, Boden/Luft, Ducken, Drehart aus `AshGASPRotationMode`). Die Chooser-Tabellen verlangen genau
    diese Klasse, eine Kopie geht nicht.
+3. `node Tools/gasp_bewegung.mjs schritte` – GASPs Eltern-Fußmarke `BP_AnimNotify_FoleyEvent.Received_Notify` ruft ESRPGs
+   `BP_FootstepComponent.TryToPlayFootstep` (Fuß links/rechts aus GASPs Seite, Schrittart nach Tempo: ≤300 Gehen, ≤520 Joggen, sonst Rennen).
+   Vorher spielte die Marke ohne `AC_FoleyEvents` an der Figur einen **2D-Ton** (überall gleich laut, auch für fremde Figuren).
 
 ## Projekt-Einstellungen
 
