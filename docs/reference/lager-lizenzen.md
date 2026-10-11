@@ -211,3 +211,26 @@ Quelle laut S7even: Sketchfab und CGTrader. 7-Zip und Blender 5.2 am 07.10. per 
 | – | „Baked Textures“ (Bogen/Pfeil/Feder) | ❓ CGTrader, kein Mesh dabei | nein | nur Bilder |
 | – | Historic Medieval Weapon Bow Wood 01 (Quixel) | ✅ gekauft 06.10. | schon in Ash | doppelt |
 | – | Sleepingbag.zip | eigenes Modell S7even | schon in Ash | doppelt |
+
+## Nachtrag 11.10.2026 (Animations-Kapitel, Sichtung)
+
+Fab-Pakete, von S7even über den Launcher ins Lager gelegt, dazu Pakete von den Platten F:/I: (S7even 11.10.: „hinzufügen“).
+Einsortiert headless als ganze Pakete nach `Vendor/<Paket>` (`Tools/lager_sort_many.py` → `lager_sort_pack.py`, danach ResavePackages, `scan_broken_mis`).
+
+| Ordner | Titel / Quelle | Lizenz | Zweck |
+|---|---|---|---|
+| `Vendor/ArcherySystem` | Third Person Archery (Fab, erworben 22.10.2024) | ✅ Standard/Professional | Bogen-System, Bogen-Animationen, Bogen mit Knochen? |
+| `Vendor/ActorCore_Sample_Motions` | ActorCore Sample Motions (Fab, 22.10.2024) | ✅ Standard/Professional | Stehen/Gehen/Sitzen, Tanz |
+| `Vendor/CharacterEmotes` | FREE Character Emote Pack (Fab, 28.09.2026) | ✅ P | Gesten |
+| `Vendor/DeadBodies_Poses_nikoff` | Dead Bodies Sitting & Lying Poses (Fab, 28.09.2026) | ✅ P | Liegen am Boden (7e) |
+| `Vendor/DynamicFalling` | Dynamic Falling & Rolling (Fab, 28.09.2026) | ✅ P | Fallen, Abrollen |
+| `Vendor/Free_Crawl_Animation` | Free Crawl Animation (Fab, 28.09.2026) | ✅ P | Kriechen |
+| `Vendor/OpenWorldLocomotion` | Open World Locomotion System (Platte F:, Stand 11.09.23) | ❓ **laut S7even vorhanden, kein Eintrag in der Fab-Bibliothek – vor Veröffentlichung Kaufnachweis klären** | Bewegung |
+| `Vendor/ArcherAnimsetPro` | Archer Animset Pro / Kubold (Platte F:) | ❓ wie oben | Bogen |
+| `Vendor/Bow_MocapAnimPack` | Bow MocapAnimPack (Platte F:) | ❓ wie oben | Bogen |
+| `Vendor/OrcaGamesFullAnimBundle` | Orca Games Full Animations Bundle (Platte F:) | ❓ wie oben | gemischt |
+| `Vendor/AdventureAnimset` | Adventure Game Animset (Platte I:) | ❓ wie oben | Abenteuer-Aktionen |
+| `Vendor/OpenWorldAnimset` | Open World Animset / Kubold (Platte I:) | ❓ wie oben | Klettern, Kriechen, Türen, Bewegung |
+
+**Release-Checkliste:** Nichts aus den ❓-Zeilen darf ohne Kaufnachweis in eine veröffentlichte Fassung von Ash. Nicht übernommen (ohne Nachweis, S7even nicht genannt): übrige Pakete in `F:/I:\UnrealAssets\Animations`, WeTransfer-Datei auf E: (Raubkopie-Hinweis).
+Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher hat sie nicht ins Projekt gelegt): Sit Squat & Kneel, FREE Dramatic Death, Zombie Animation Pack, MoCap Online Free, Various Attitudes, 10 Variety, MC Sample, Look Through Window, Zipline/Glide-Set, Free Animation Library/Pack/Set.

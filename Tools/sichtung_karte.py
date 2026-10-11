@@ -1,7 +1,7 @@
 """Sichtungs-Karte (S7even 11.10.): ALLE Animationen eines Projekts auf einer Karte – je Paket ein Feld mit großem Schild,
 im Feld Reihen nach Pose (Stehen, Gehen/Laufen, …), jede Figur mit eigenem Modell und Namensschild. Im Editor „Simulieren“
 (Alt+S); animiert wird nur, was im Bild ist (Standard-Option der Figuren), damit ~3400 Figuren gehen.
-Lager:  ue_remote.py "G:/Game/Tools/sichtung_karte.py" --project AshLager   -> /Game/Sichtung/L_Sichtung_Alle
+Lager:  ue_remote.py "G:/Game/Tools/sichtung_karte.py" --project AshLager   -> /Game/Sichtung/L_Sichtung_1_GASP ... _4_Tiere
 Ash:    ue_remote.py "G:/Game/Tools/sichtung_karte.py ash" --project Ash  -> /Game/Ash/Dev/Spike/Sichtung/L_Sichtung_Ash (Spike/ ist git-ignoriert)
 Daten: <Projekt>/Saved/anim_sources.json (lager_anim_sources.py). Schreibt <Projekt>/Saved/sichtung_karte.json (Nummer -> Animation)."""
 import collections
@@ -22,10 +22,16 @@ PACKNAME = {"/Game/Vendor/Animations": "GASP", "/Game/SpearAnimationsV2": "Mega 
             "/Game/Vendor/Motifect_Magic": "Motifect Magic", "/Game/Vendor/Fantasy_Pack": "Fantasy Characters", "/Game/Bitpart-Medieval": "Bitpart",
             "/Game/RamsterZ_FreeAnims_Volume1": "RamsterZ", "/Game/MCO_Mocap_Basics": "MCO Mocap", "/Game/FreeAnimsMixPack": "Free Anims Mix",
             "/Game/RIGIPOFreeAnims": "RIGIPO", "/Game/Vendor/AnimalVarietyPack": "Animal Variety", "/Game/Vendor/QuadrapedCreatures": "Quadraped Creatures",
-            "/Game/Ash": "Ash heute (MetaHuman)", "/Game/Vendor/GASP": "GASP (in Ash)"}
+            "/Game/Ash": "Ash heute (MetaHuman)", "/Game/Vendor/GASP": "GASP (in Ash)",
+            "/Game/Vendor/ArcherySystem": "Third Person Archery", "/Game/Vendor/ActorCore_Sample_Motions": "ActorCore",
+            "/Game/Vendor/CharacterEmotes": "Character Emotes", "/Game/Vendor/DeadBodies_Poses_nikoff": "Dead Bodies Poses",
+            "/Game/Vendor/DynamicFalling": "Dynamic Falling", "/Game/Vendor/Free_Crawl_Animation": "Free Crawl",
+            "/Game/Vendor/OpenWorldLocomotion": "Open World Locomotion (❓)", "/Game/Vendor/ArcherAnimsetPro": "Archer Animset Pro (❓)",
+            "/Game/Vendor/Bow_MocapAnimPack": "Bow MocapAnimPack (❓)", "/Game/Vendor/OrcaGamesFullAnimBundle": "Orca Games Bundle (❓)",
+            "/Game/Vendor/OpenWorldAnimset": "Open World Animset (❓)"}
 SKIP = {"/Game/Mannequin", "/Game/Vendor/Dungeon", "/Game/ModularGothicFantasyEnvironment", "/Game/RuinedCrypt", "/Game/Sketchfab",
         "/Game/Vendor/ParagonProps", "/Game/AnimatedWoodenCrateV1", "/Game/MedievalVillage", "/Game/Vendor/ROG_Modular_Armor", "/Game/ROG_Modular_Armor",
-        "/Game/EasySurvivalRPG", "/Game/Vendor/PN_WildBerries", "/Game/Vendor/MedievalGameEnvironment", "/Game/MetaHumans"}
+        "/Game/EasySurvivalRPG", "/Game/Vendor/PN_WildBerries", "/Game/CharacterEmotes", "/Game/Vendor/MedievalGameEnvironment", "/Game/MetaHumans"}
 if ASH:
     # in Ash nur die MetaHuman-Animationen von heute (Rest liegt im Lager)
     src = {k: v for k, v in src.items() if k == "/Game/Ash"}
@@ -88,22 +94,38 @@ for key in sorted(src, key=lambda k: (PACKNAME.get(k, k) != "Ash heute (MetaHuma
         label = n if PACKNAME.get(key) != "GASP" else rel.split("/")[0] + "_" + n
         packs.setdefault(PACKNAME.get(key, key.split("/")[-1]), collections.defaultdict(list))[pose_of(label)].append(f"{key}/{rel}")
 
+# ---- Filter beim Aufbau (S7even 11.10.): Schusswaffen raus, Doppelte (Variante neben normaler Fassung) raus; Liste wird geschrieben
+GUN = re.compile(r"Pistol|Rifle|Gun|_ADS|Shotgun|Grenade|Blunderbuss|Revolver|SMG|Machine|Assault")   # mit Groß-/Kleinschreibung (gUn-Lehre)
+VAR = re.compile(r"(_RM(?=[A-Z_])|_Root|_IPC|_IP\b|_IP$|_Loop)")
+removed = []   # (paket, pose, name, pfad, grund)
+for pack, poses in packs.items():
+    names = {p.split("/")[-1] for v in poses.values() for p in v}
+    for pose in list(poses):
+        keep = []
+        for path in poses[pose]:
+            n = path.split("/")[-1]
+            if GUN.search(n):
+                removed.append((pack, pose, n, path, "Schusswaffen"))
+                continue
+            if pack != "GASP" and VAR.search(n):
+                base = re.sub(r"(_Root|_IPC|_IP|_Loop)(?=_|$)", "", re.sub(r"_RM(?=[A-Z_])", "", n))
+                if base != n and base in names:
+                    removed.append((pack, pose, n, path, "Doppelte"))
+                    continue
+            keep.append(path)
+        poses[pose] = keep
+
+# ---- Aufteilung in Karten (eine Karte mit allem bräuchte ~28 GB) – Nummern laufen über alle Karten durch
+KAMPF = {"Mega Spear", "Archer Animset Pro", "Third Person Archery", "Bow MocapAnimPack", "Flexible Combat", "Close Combat",
+         "Fantasy Characters", "Combat Magic", "RamsterZ", "Free Anims Mix"}
+TEILE = [("L_Sichtung_1_GASP", lambda p: p.startswith("GASP")),
+         ("L_Sichtung_2_Kampf", lambda p: p.split(" (")[0] in KAMPF),
+         ("L_Sichtung_4_Tiere", lambda p: p in {"Animal Variety", "Quadraped Creatures"}),
+         ("L_Sichtung_3_Bewegung", lambda p: True)]   # alles Übrige
+if ASH:
+    TEILE = [("L_Sichtung_Ash", lambda p: True)]
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-MAP = "/Game/Ash/Dev/Spike/Sichtung/L_Sichtung_Ash" if ASH else "/Game/Sichtung/L_Sichtung_Alle"
-if unreal.EditorAssetLibrary.does_asset_exist(MAP):
-    les.load_level(MAP)
-else:
-    les.new_level(MAP)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-for a in eas.get_all_level_actors():
-    if a.get_actor_label().startswith(("Karte_", "Buehne_")):
-        eas.destroy_actor(a)
-floor = eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Plane"), unreal.Vector(0, 0, 0))
-floor.set_actor_label("Karte_Boden")
-sun = eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 800), unreal.Rotator(roll=0, pitch=-50, yaw=40))
-sun.set_actor_label("Karte_Licht")
-sky = eas.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 600))
-sky.set_actor_label("Karte_Himmel")
 
 
 def sign(text, loc, size, label):
@@ -117,48 +139,79 @@ def sign(text, loc, size, label):
 
 
 STEP, ROW, PACKGAP, MAXCOL = 220.0, 420.0, 900.0, 40
-index, missing, nr = {}, [], 0
-x0 = 0.0
 POSE_ORDER = [p for p, _ in POSES[::-1]] + ["Sonstiges"]   # Stehen zuerst
-with unreal.ScopedSlowTask(sum(len(v) for pk in packs.values() for v in pk.values()), "Sichtungs-Karte") as task:
-    for pack, poses in packs.items():
-        sign(pack, unreal.Vector(x0 - 350, -400, 40), 160.0, f"Karte_Paket_{pack}")
-        row = 0
-        for pose in POSE_ORDER:
-            items = sorted(poses.get(pose, []), key=lambda p: p.split("/")[-1].lower())
-            if not items:
-                continue
-            for chunk in range(0, len(items), MAXCOL):
-                x = x0 + row * ROW
-                sign(f"{pose}" + (f" ({chunk // MAXCOL + 1})" if len(items) > MAXCOL else "") + f" · {len(items)}",
-                     unreal.Vector(x, -400, 120), 40.0, f"Karte_Pose_{pack}_{pose}_{chunk}")
-                for j, path in enumerate(items[chunk:chunk + MAXCOL]):
-                    task.enter_progress_frame(1)
-                    anim = unreal.load_asset(path)
-                    mesh = mesh_for(anim) if isinstance(anim, unreal.AnimationAsset) else None
-                    nr += 1
-                    name = path.split("/")[-1]
-                    if not mesh:
-                        missing.append(f"{nr}|{pack}|{name}")
-                        continue
-                    y = j * STEP
-                    act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(x, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180))
-                    act.set_actor_label(f"Karte_{nr:04d}")
-                    comp = act.skeletal_mesh_component
-                    comp.set_editor_property("skeletal_mesh_asset", mesh)
-                    comp.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
-                    comp.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
-                    comp.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ONLY_TICK_POSE_WHEN_RENDERED)
-                    comp.set_editor_property("cast_shadow", False)
-                    sign(f"{nr}\n{name}", unreal.Vector(x, y - 60, 215), 9.0, f"Karte_{nr:04d}_Schild")
-                    index[nr] = {"paket": pack, "pose": pose, "name": name, "pfad": path}
-                row += 1
-        x0 += row * ROW + PACKGAP
-floor.set_actor_scale3d(unreal.Vector(x0 / 100.0 + 20, MAXCOL * STEP / 100.0 + 20, 1))
-floor.set_actor_location(unreal.Vector(x0 / 2 - 400, MAXCOL * STEP / 2 - 400, 0), False, False)
-unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(
-    unreal.Vector(-900, 1500, 600), unreal.Rotator(roll=0, pitch=-20, yaw=20))
-unreal.EditorLoadingAndSavingUtils.save_current_level()
-json.dump({"index": index, "fehlt": missing}, open(SAVED + "sichtung_karte.json", "w", encoding="utf-8"), ensure_ascii=False)
-print(f"{TAG} {len(index)} Figuren in {len(packs)} Paketen aufgestellt, ohne Modell {len(missing)} -> {MAP}")
-print(f"{TAG} Pakete: " + ", ".join(f"{p} {sum(len(v) for v in d.values())}" for p, d in packs.items()))
+index, missing, nr, done_packs = {}, [], 0, set()
+for mapname, sel in TEILE:
+    my = [(pk, ps) for pk, ps in packs.items() if pk not in done_packs and sel(pk)]
+    if not my:
+        continue
+    done_packs |= {pk for pk, _ in my}
+    MAP = ("/Game/Ash/Dev/Spike/Sichtung/" if ASH else "/Game/Sichtung/") + mapname
+    if unreal.EditorAssetLibrary.does_asset_exist(MAP):
+        les.load_level(MAP)
+    else:
+        les.new_level(MAP)
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label().startswith(("Karte_", "Buehne_")):
+            eas.destroy_actor(a)
+    floor = eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Plane"), unreal.Vector(0, 0, 0))
+    floor.set_actor_label("Karte_Boden")
+    eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 800), unreal.Rotator(roll=0, pitch=-50, yaw=40)).set_actor_label("Karte_Licht")
+    eas.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 600)).set_actor_label("Karte_Himmel")
+    x0, n_map = 0.0, 0
+    with unreal.ScopedSlowTask(sum(len(v) for _, pk in my for v in pk.values()), f"Sichtungs-Karte {mapname}") as task:
+        for pack, poses in my:
+            sign(pack, unreal.Vector(x0 - 350, -400, 40), 160.0, f"Karte_Paket_{pack}")
+            row = 0
+            for pose in POSE_ORDER:
+                items = sorted(poses.get(pose, []), key=lambda p: p.split("/")[-1].lower())
+                if not items:
+                    continue
+                for chunk in range(0, len(items), MAXCOL):
+                    x = x0 + row * ROW
+                    sign(f"{pose}" + (f" ({chunk // MAXCOL + 1})" if len(items) > MAXCOL else "") + f" · {len(items)}",
+                         unreal.Vector(x, -400, 120), 40.0, f"Karte_Pose_{pack}_{pose}_{chunk}")
+                    for j, path in enumerate(items[chunk:chunk + MAXCOL]):
+                        task.enter_progress_frame(1)
+                        anim = unreal.load_asset(path)
+                        mesh = mesh_for(anim) if isinstance(anim, unreal.AnimationAsset) else None
+                        nr += 1
+                        name = path.split("/")[-1]
+                        if not mesh:
+                            missing.append(f"{nr}|{pack}|{name}")
+                            continue
+                        y = j * STEP
+                        act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(x, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180))
+                        act.set_actor_label(f"Karte_{nr:04d}")
+                        comp = act.skeletal_mesh_component
+                        comp.set_editor_property("skeletal_mesh_asset", mesh)
+                        comp.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+                        comp.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
+                        comp.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ONLY_TICK_POSE_WHEN_RENDERED)
+                        comp.set_editor_property("cast_shadow", False)
+                        sign(f"{nr}\n{name}", unreal.Vector(x, y - 60, 215), 9.0, f"Karte_{nr:04d}_Schild")
+                        index[nr] = {"paket": pack, "pose": pose, "name": name, "pfad": path, "karte": mapname}
+                        n_map += 1
+                    row += 1
+            x0 += row * ROW + PACKGAP
+    floor.set_actor_scale3d(unreal.Vector(x0 / 100.0 + 20, MAXCOL * STEP / 100.0 + 20, 1))
+    floor.set_actor_location(unreal.Vector(x0 / 2 - 400, MAXCOL * STEP / 2 - 400, 0), False, False)
+    unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(
+        unreal.Vector(-900, 1500, 600), unreal.Rotator(roll=0, pitch=-20, yaw=20))
+    unreal.EditorLoadingAndSavingUtils.save_current_level()
+    unreal.log_warning(f"{TAG} {mapname}: {n_map} Figuren ({', '.join(pk for pk, _ in my)})")
+    unreal.SystemLibrary.collect_garbage()
+entf = {str(10000 + i): {"paket": r[0], "pose": r[1], "name": r[2], "pfad": r[3], "grund": r[4]} for i, r in enumerate(removed)}
+json.dump({"index": index, "fehlt": missing, "entfernt": entf}, open(SAVED + "sichtung_karte.json", "w", encoding="utf-8"), ensure_ascii=False)
+if not ASH:
+    lines = ["# Sichtungs-Karten: entfernte Animationen", "",
+             "Nicht auf die Sichtungs-Karten `/Game/Sichtung/L_Sichtung_1…4` gestellt. **Die Dateien selbst liegen weiter im Lager**; gelöscht",
+             "wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (Filter beim Aufbau).", ""]
+    for g in ("Schusswaffen", "Doppelte"):
+        rows = sorted(r for r in removed if r[4] == g)
+        lines += [f"## {g} ({len(rows)})", "", "| Paket | Pose | Animation | Pfad |", "|---|---|---|---|"]
+        lines += [f"| {r[0]} | {r[1]} | {r[2]} | `{r[3]}` |" for r in rows]
+        lines.append("")
+    open("G:/Game/docs/reference/animations-sichtung-entfernt.md", "w", encoding="utf-8").write("\n".join(lines))
+print(f"{TAG} {len(index)} Figuren, ohne Modell {len(missing)}, gefiltert {len(removed)} "
+      f"(Schusswaffen {sum(r[4] == 'Schusswaffen' for r in removed)}, Doppelte {sum(r[4] == 'Doppelte' for r in removed)})")
