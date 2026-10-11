@@ -837,7 +837,9 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 
 ## 39. Animationen sichten: Karten im Lager (Animations-Kapitel, 11.10.)
 
-- Im **Lager** (nicht Ash) liegen unter `Content/Sichtung` vier Karten: `L_Sichtung_1_GASP`, `_2_Kampf`, `_3_Bewegung`, `_4_Tiere`.
+- Im **Lager** (nicht Ash) liegen unter `Content/Sichtung` fünf Karten: `L_Sichtung_1_GASP`, `_2_Kampf`, `_3_Bewegung`, `_4_Tiere` und
+  `_5_Rest` (alles, was nicht auf 1–4 steht: aussortierte Pakete, Schusswaffen, Doppelte, Mischräume, Montagen, kleine Pakete,
+  Hilfsdateien – sortiert nach Grund → Paket → Pose; ohne Modell nur Schild).
   Doppelklick im Content Browser öffnet sie (Lager ~10–17 GB Arbeitsspeicher – Ash dabei besser zu).
 - **Alt + S** = Simulieren: alle Figuren im Bild spielen ihre Animation in Schleife (nur sichtbare werden animiert). **Esc** beendet.
 - Fliegen: rechte Maustaste halten + **W/A/S/D**, Mausrad dabei = Tempo.

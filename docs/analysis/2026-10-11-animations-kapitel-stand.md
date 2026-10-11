@@ -49,6 +49,7 @@ Nicht übernommen: Adventure Game Animset (Dateien verschlüsselt/unlesbar, Kopi
   | L_Sichtung_2_Kampf | 1804 |
   | L_Sichtung_3_Bewegung | 1277 |
   | L_Sichtung_4_Tiere | 330 |
+  | L_Sichtung_5_Rest (`Tools/sichtung_karte_rest.py`) | 1199 Einträge, 1047 Figuren: Pakete weg 216, Schusswaffen 127, Doppelte 146, Mischräume 244, Montagen 134, kleine Pakete 233, Hilfsdateien 97, ohne Modell 2 |
 
   Pakete alphabetisch, Reihen immer in derselben Reihenfolge (1 Stehen … 17 Tod, 18 Sonstiges), leere Reihen weg. Kontrolle `Tools/sichtung_karten_pruefen.py`: 0 Fehler.
 - **Von den Karten genommen** (Dateien bleiben im Lager): [animations-sichtung-entfernt.md](../reference/animations-sichtung-entfernt.md) – Pakete weg (S7even: Motifect Magic/Locomotion, Free Crawl, Character Emotes, Bitpart) 216, Schusswaffen 127, Doppelte nach Namen 146.
