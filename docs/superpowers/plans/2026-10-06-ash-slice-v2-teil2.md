@@ -59,6 +59,10 @@ Fälle, die keine Aufgabe von allein abdeckt; jede Zeile bekommt ihren Test in d
 
 ## Animations-Kapitel (zwischen Paket 8 und 9, Entscheidung S7even 07.10.)
 
+> **Stand 11.10.2026:** Kapitel vorgezogen (vor Paket 8, S7even 11.10.). GASP-Probe gebaut (Zweig `spike-gasp`, Bericht
+> `docs/analysis/2026-10-11-gasp-probe-bericht.md`), Bestandsaufnahme und Sichtung mit Karten im Lager laufen
+> (`docs/analysis/2026-10-11-animations-kapitel-stand.md`). Neu entschieden: Schusswaffen fallen ganz weg, Gießkanne bleibt (Farming).
+
 > Eigener Abschnitt, **nach** Tag `slice-loop` (Paket 8) und **vor** Paket 9. Ein eigener Detailplan (superpowers:writing-plans) entsteht zu Beginn. Davor der GASP-Spike (≤ 2 Tage, Memory „GASP“) als Entscheidungshilfe.
 
 - **Quelle:** Quaternius UAL 1+2 (CC0, im Lager `Vendor/QuaterniusUAL`, 4 × 43 Sequenzen, ein Skelett). Dazu die vorhandenen Close Combat / Flexible Combat Sets. Jede Animation erst am MetaHuman ansehen (stilisiert handanimiert).

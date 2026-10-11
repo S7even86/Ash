@@ -834,3 +834,16 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - Darunter muss etwas mit Kollision liegen. Gegner (Wolf, Bandit) einfach mit **Ende** setzen – die Kapsel stellt sie richtig hin.
 - Navigationsnetz: nach dem Setzen oder Verschieben von Gegnern ist **nichts** zu bauen („Build Paths“ unnötig) – das Projekt erzeugt
   das Netz im Spiel selbst rund um die Figuren (Navigation Invoker).
+
+## 39. Animationen sichten: Karten im Lager (Animations-Kapitel, 11.10.)
+
+- Im **Lager** (nicht Ash) liegen unter `Content/Sichtung` vier Karten: `L_Sichtung_1_GASP`, `_2_Kampf`, `_3_Bewegung`, `_4_Tiere`.
+  Doppelklick im Content Browser öffnet sie (Lager ~10–17 GB Arbeitsspeicher – Ash dabei besser zu).
+- **Alt + S** = Simulieren: alle Figuren im Bild spielen ihre Animation in Schleife (nur sichtbare werden animiert). **Esc** beendet.
+- Fliegen: rechte Maustaste halten + **W/A/S/D**, Mausrad dabei = Tempo.
+- Aufbau: je Paket ein großes Schild, dahinter Reihen nach Pose in fester Reihenfolge (1 Stehen, 2 Gehen/Laufen, 3 Sprinten …
+  17 Tod, 18 Sonstiges; leere Reihen fehlen). Jede Figur hat ein Schild mit **Nummer** und Name – Nummer an Claude nennen.
+- Die Sichtungs-Seite (Artifact „Ash Animations-Sichtung“) zeigt zu jedem Platz die passenden Kandidaten mit derselben Nummer.
+- Karten neu bauen / Pakete herunternehmen macht Claude per Skript (`Tools/sichtung_karte.py`, `sichtung_karten_pruefen.py`);
+  Figuren von Hand löschen geht auch – danach kurz Bescheid geben, damit Liste und Seite nachgezogen werden.
+

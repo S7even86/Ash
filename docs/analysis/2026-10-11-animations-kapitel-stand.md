@@ -1,0 +1,64 @@
+# Animations-Kapitel – Stand 11.10.2026
+
+S7even 11.10.: „lass uns zuerst animation machen“ – das Kapitel kommt **vor** Paket 8. Heute: GASP-Probe, Bestandsaufnahme
+aller Animationen, Sichtung mit Karten im Lager.
+
+## 1. GASP-Probe (Motion Matching für die Bewegung)
+
+Bericht: [2026-10-11-gasp-probe-bericht.md](2026-10-11-gasp-probe-bericht.md). Zweig `spike-gasp`.
+
+- Gebaut: Probe-Figur mit versteckter GASP-Puppe, Umrechner auf den MetaHuman, Ducken, GASP-Drehung.
+- Gemessen: Bildrate gleich (76–86 zu 78–88), Füße am Boden, Rolle/Hieb/Trinken laufen.
+- Handtest S7even: Einsinken/Fuß behoben, „Duck- und Schleich-Animation von GASP gut“, schief/rückwärts → Drehung umgebaut (noch nicht im Play geprüft).
+- Vorläufige Empfehlung: **GASP ja, als Mischform** (altes `ABP_Jess_MH` behalten, nur Beine/Grundbewegung von GASP), wenn Koop und Ich-Sicht bestehen.
+
+## 2. Bestandsaufnahme
+
+- Seite **Ash Animationen**: https://claude.ai/artifact/UGmH2MZuwK89GPKGnaNrEF (Benutzt / Quellen / Was fehlt / Bogen / Fragen).
+- 1065 Animationen erreichen Ash heute (Spieler 449, davon 201 in Nutzung; Banditen auf Jess 468; Tiere 64; Untote 39; Wolf 8).
+- Werkzeuge: `Tools/anim_inventory.py` (headless), `anim_inventory_sort.py`, `build_anim_overview.py`.
+- Entscheidungen S7even: **Schusswaffen fallen ganz weg** (auch ESRPG-Reste), **Gießkanne bleibt** (Farming).
+
+## 3. Neue Pakete im Lager (11.10.)
+
+Lizenzen: [lager-lizenzen.md](../reference/lager-lizenzen.md) „Nachtrag 11.10.2026“. Einsortiert headless (`Tools/lager_sort_many.py`), neu gespeichert, Material-Scan sauber.
+
+| Paket (Vendor/…) | Quelle | Animationen | Lizenz |
+|---|---|---|---|
+| ArcherySystem (Third Person Archery) | Fab | 265 (+5 Bogen) | ✅ |
+| ActorCore_Sample_Motions | Fab | 26 | ✅ |
+| CharacterEmotes | Fab | 68 | ✅ |
+| DeadBodies_Poses_nikoff | Fab | 30 | ✅ |
+| DynamicFalling | Fab | 10 | ✅ |
+| Free_Crawl_Animation | Fab | 10 | ✅ |
+| ArcherAnimsetPro | Platte F: | 657 (51 für Bogen mit Knochen) | ❓ Nachweis fehlt |
+| OpenWorldLocomotion | Platte F: | 432 | ❓ |
+| OpenWorldAnimset | Platte I: | 413 | ❓ |
+| OrcaGamesFullAnimBundle | Platte F: | 377 | ❓ |
+| Bow_MocapAnimPack | Platte F: | 236 | ❓ |
+
+Nicht übernommen: Adventure Game Animset (Dateien verschlüsselt/unlesbar, Kopie in `AshLager/Saved/Nicht_ladbar`), übrige Pakete auf F:/I: ohne Nachweis, WeTransfer-Datei (Raubkopie-Hinweis). 17 Fab-Pakete hat der Launcher nicht ins Projekt gelegt (Liste im Lizenz-Nachtrag).
+
+## 4. Sichtung
+
+- **Karten im Lager** (`/Game/Sichtung/`), gebaut von `Tools/sichtung_karte.py`, Index `AshLager/Saved/sichtung_karte.json` (Nummer → Paket/Pose/Name/Pfad):
+
+  | Karte | Figuren |
+  |---|---|
+  | L_Sichtung_1_GASP | 1872 |
+  | L_Sichtung_2_Kampf | 1804 |
+  | L_Sichtung_3_Bewegung | 1277 |
+  | L_Sichtung_4_Tiere | 330 |
+
+  Pakete alphabetisch, Reihen immer in derselben Reihenfolge (1 Stehen … 17 Tod, 18 Sonstiges), leere Reihen weg. Kontrolle `Tools/sichtung_karten_pruefen.py`: 0 Fehler.
+- **Von den Karten genommen** (Dateien bleiben im Lager): [animations-sichtung-entfernt.md](../reference/animations-sichtung-entfernt.md) – Pakete weg (S7even: Motifect Magic/Locomotion, Free Crawl, Character Emotes, Bitpart) 216, Schusswaffen 127, Doppelte nach Namen 146.
+- **Inhalts-Doppelte:** Vorschlag (655, vor allem „InPlace“-Kopien in Archer Animset Pro) liegt in `sichtung_karte.json` → `doppelt_vorschlag`, **nicht angewendet** (S7even filtert selbst). Lehre: Fingerabdruck braucht Wurzel + Wirbelsäule, sonst Falschtreffer.
+- **Sichtungsseite** mit 189 Plätzen je Haltung und Kartennummern: https://claude.ai/artifact/Nu47JhNtveDTYKsKt3tAzb (Urteile im Seiten-Speicher, Sammlungen `urteile`, `topf`). Bisher: Schwert · Stehen → Fantasy Characters „Warrior Idle“.
+
+## 5. Offen / nächste Schritte
+
+1. Sichtung weiter: S7even nennt Pakete „weg“ / Nummern je Platz; ich trage ein und ziehe Karten + Seite nach.
+2. Ash-Karte mit den heutigen MetaHuman-Animationen (`sichtung_karte.py ash`), ohne Schusswaffen.
+3. GASP-Probe zu Ende: Drehung + Ich-Sicht + Koop im Play, Mischform bauen, Fußschritt-Brücke, Bericht abschließen.
+4. Fragen an S7even: Herkunft/Lizenz der Motifect-Pakete (jetzt aus der Sichtung raus) und von MCO Mocap; Kaufnachweise für die ❓-Pakete; ob entfernte Pakete auch aus dem Lager gelöscht werden sollen (bisher nein).
+5. Danach: Detailplan für die Teilprojekte Bewegung, Waffen-Sätze, Einzel-Aktionen (Liegen, Trinken am Ufer), Gegner.

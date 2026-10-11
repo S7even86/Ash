@@ -21,7 +21,7 @@ Entscheidungen vom 09./10.10. (Himmel und Wetter nach dem Slice, ESRPG ablösen 
 | Testgelände `L_AshTests` | fertig (Räume, Test-Tische), Prüfungen laufen dort |
 | Paket 7c/7d/7e (Waffen/Pfeil, Wolf, Tod/Grab/Wiederbeleben) | 7c **gebaut** (Zweig paket-7c, Handtest Block „Waffen 7c“ offen); 7d **gebaut** (Zweig paket-7d, Handtest Block „Wolf (7d)“ offen); 7e nicht begonnen (Vorab Teil 1) |
 | Paket 8 (Bauen mit Flagge, Speichern im Koop) → Tag `slice-loop` | **nicht begonnen** |
-| Animations-Kapitel (GASP-Spike vorweg) | nicht begonnen |
+| Animations-Kapitel (GASP-Spike vorweg) | **begonnen 11.10.** (vor Paket 8, S7even): GASP-Probe gebaut (Zweig `spike-gasp`, Play-Prüfungen Drehung/Ich-Sicht/Koop offen), Bestandsaufnahme + Sichtungs-Karten im Lager, Sichtung läuft – Stand `docs/analysis/2026-10-11-animations-kapitel-stand.md` |
 | Pakete 9–12 (Fertigkeiten, Weltzustand/Siegel, Ruine/General, Quests) | Plan Teil 2 ist Entwurf, nicht abgenommen |
 | Gegenstands-BPs (ESRPG-Abbau Teil 1) | **gebaut 10.10.** auf Zweig `item-bps` (12 Hand-Gegenstände, 7 Stationen, alle Prüfungen grün); Handtest Block 9 offen, dann Übernahme in `main` |
 | ESRPG ablösen (Widgets + Löschrunden) | Plan `2026-10-09-esrpg-widgets-abloesen.md` (Stufe 0–5); Zwischenschritt gebaut: ESRPG-Vorlagen fest in Ash-Optik |
