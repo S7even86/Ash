@@ -77,10 +77,17 @@ const arrow = { category: "Ash|Pfeil" };
 await ensureVars(P, [["BreakChanceWorld", "float", arrow], ["BreakChanceCharacter", "float", arrow], ["StuckLifetime", "float", arrow], ["StuckDepth", "float", arrow],
   ["TmpItem", { class: ITEM_C.replace(/_C$/, "").replace(/\.BP_Item$/, ".BP_Item_C") }, arrow], ["TmpDist", "float", arrow]]);
 
+// Pfeilarten (Werkzeug-Leiter 11.10.): ESRPG legt immer „Ammo_Arrow“ ab und kennt nur den Schaden des Bogens. AmmoItem (aus dem
+// Aufbau-Skript, von BP_AshPlayerCharacter.AshLastAmmo) stellt den abgelegten Pfeil um und gibt den Schadens-Faktor der Art.
+await ensureVars(P, [["AmmoItem", "name", arrow], ["ArrowNames", "name", { container: "ARRAY", ...arrow }], ["ArrowFactors", "float", { container: "ARRAY", ...arrow }]]);
 await writeFn(P, "AshArrowFate", [], `(fn AshArrowFate ()
   (bind item (Variables|Ash|Pfeil|GetTmpItem))
   (Utilities|IsValid item
     (:"Is Valid"
+      ; andere Pfeilart als Feuerstein: abgelegten Gegenstand umstellen (ESRPG ConstructionInit liest ItemHandle neu)
+      (if (and (!= (Variables|Ash|Pfeil|GetAmmoItem) "None") (!= (Variables|Ash|Pfeil|GetAmmoItem) "Ammo_Arrow"))
+        (Class|BPItem|SetItemHandle :self item :ItemHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items" :RowName (Variables|Ash|Pfeil|GetAmmoItem)))
+        (Item|ConstructionInit :self item))
       (bind falls (Physics|IsSimulatingPhysics :self (Class|BPItem|GetStaticMesh :self item)))
       (if (<= (Math|Random|RandomFloat) (select falls (Variables|Ash|Pfeil|GetBreakChanceCharacter) (Variables|Ash|Pfeil|GetBreakChanceWorld)))
         ; erst den Pfeil entfernen, dann das Bruchstück: sonst trifft dessen Strahl zum Boden den Pfeil selbst (Review 7c)
@@ -117,3 +124,45 @@ console.log("ASH-ARROW EventGraph: DestroyProjectile");
 await call("compile_blueprint", { blueprint: { refPath: P }, warnings_as_errors: false });
 console.log("ASH-ARROW BP_AshArrowProjectile kompiliert");
 console.log(await call("read_graph_dsl", { graph: EG }));
+
+// ---- Pfeilarten (Werkzeug-Leiter 11.10., Plan docs/superpowers/plans/2026-10-11-werkzeug-leiter.md Task 3)
+// a) BP_AshPlayerCharacter überschreibt ESRPG CheckAmmo (Inhalt wie das Original, 11.10. abgelesen) und merkt sich in AshLastAmmo,
+//    welcher Pfeil gleich verbraucht wird (Shoot ruft CheckAmmo direkt vor ConsumeItem).
+const PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+await ensureVars(PLAYER, [["AshLastAmmo", "name", { category: "Ash|Pfeil" }]]);
+if (!(await graphNames(PLAYER)).includes("CheckAmmo")) await call("add_function_graph", { blueprint: { refPath: PLAYER }, graph_name: "CheckAmmo" });
+{
+  const graph = { refPath: `${PLAYER}:CheckAmmo` };
+  for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(fn CheckAmmo (AmmoType)
+  ; wie ESRPG: erst Schnellleiste, dann Inventar; dazu die ID des gefundenen Pfeils merken (AshLastAmmo)
+  (bind (h1 s1 a1) (Interactions|Combat|CheckAmmoInContainer :self self :AmmoType AmmoType :Container (Variables|Default|GetHotbarContainer)))
+  (if h1
+    (Variables|Ash|Pfeil|SetAshLastAmmo (ItemsLibrary|Property|GetItemID (Container|Items|GetItem (Variables|Default|GetHotbarContainer) s1)))
+    (return h1 (Variables|Default|GetHotbarContainer) s1 a1))
+  (bind (h2 s2 a2) (Interactions|Combat|CheckAmmoInContainer :self self :AmmoType AmmoType :Container (Variables|Default|GetInventoryContainer)))
+  (if h2
+    (Variables|Ash|Pfeil|SetAshLastAmmo (ItemsLibrary|Property|GetItemID (Container|Items|GetItem (Variables|Default|GetInventoryContainer) s2)))
+    (return h2 (Variables|Default|GetInventoryContainer) s2 a2))
+  (return false 0 0 0))` });
+  await compile(PLAYER);
+  console.log("ASH-ARROW CheckAmmo:\n" + await call("read_graph_dsl", { graph }));
+}
+// b) Aufbau-Skript des Geschosses: Pfeilart vom Schützen übernehmen, Schaden mit dem Faktor der Art (ArrowNames/ArrowFactors,
+//    Werte aus Tools/setup_arrow.py) – Eltern-Aufbau-Skripte (Arrow, Base) sind leer, darum ohne Eltern-Aufruf
+{
+  const graph = { refPath: `${P}:UserConstructionScript` };
+  for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(fn ConstructionScript ()
+  (bind pl (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Game|GetInstigator))
+    (:then
+      (Variables|Ash|Pfeil|SetAmmoItem (Class|BPAshPlayerCharacter|GetAshLastAmmo :self pl))
+      (bind i (Utilities|Array|FindItem (Variables|Ash|Pfeil|GetArrowNames) (Variables|Ash|Pfeil|GetAmmoItem)))
+      (if (>= i 0)
+        (bind f (Utilities|Array|Get(acopy) (Variables|Ash|Pfeil|GetArrowFactors) i))
+        (Variables|Settings|Damage|SetMinDamageMultiplier (* (Variables|Settings|Damage|GetMinDamageMultiplier) f))
+        (Variables|Settings|Damage|SetMaxDamageMultiplier (* (Variables|Settings|Damage|GetMaxDamageMultiplier) f))))
+    (:CastFailed)))` });
+  await compile(P);
+  console.log("ASH-ARROW Aufbau-Skript:\n" + await call("read_graph_dsl", { graph }));
+}

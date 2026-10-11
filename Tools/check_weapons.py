@@ -5,6 +5,7 @@
 #            Rezepte und Freischalt-Stufen der fünf Waffen-Rezepte
 #   nahkampf (1 Spieler): Schwert und Kampfaxt treffen die Puppe, Kampfaxt mehr; je Treffer sinkt die Haltbarkeit; Kampfaxt und
 #            Eisenbeil beschädigen den Baum; Bandit hält BP_AshSword ohne ESRPG-Modell
+#   pfeilarten (1 Spieler): Eisenpfeil wird gemerkt, fliegt mit Faktor 1,5, steckt als Eisenpfeil
 #   pfeil    (1 Spieler, Task 4) · werkbank (1 Spieler, Task 5) · beute (1 Spieler, Task 6) · koop (2 Spieler, Task 7)
 import csv, io, json, re, sys, unreal
 TAG = "ASH-WEAPONCHECK"
@@ -496,6 +497,59 @@ for k in range(2):
 PFEIL += [(t, pf_check_break), (t + 0.5, pf_restore), (t + 0.8, None)]
 PFEIL.sort(key=lambda x: x[0])            # der Ablauf geht die Liste der Reihe nach durch
 PARTS["pfeil"] = PFEIL
+
+# ---------------------------------------------------------------- Teil pfeilarten (1 Spieler, Werkzeug-Leiter 11.10.)
+# Nur Eisenpfeile im Inventar: Spieler merkt sich Ammo_Arrow_Iron (AshLastAmmo), das Geschoss trägt AmmoItem = Ammo_Arrow_Iron und
+# Schadens-Faktor 1,5 (MinDamageMultiplier/MaxDamageMultiplier ×1,5 gegenüber dem Geschoss-Standard), der steckende Pfeil ist ein
+# Eisenpfeil (BP_Item ItemData Ammo_Arrow_Iron). Bruch 0 für den Lauf.
+def pa_start():
+    pc, pawn = host_pc(), host_pawn()
+    give(pawn, "Weapon_Bow", 1)
+    give(pawn, "Ammo_Arrow_Iron", 6)
+    st["m"]["bow_slot"] = equip(pc, "Weapon_Bow")
+    pawn.set_actor_location(SPOT_PLAYER, False, True)
+    face(pawn, SPOT_WALL)
+
+
+def pa_watch():
+    # kurz nach dem Loslassen: fliegende Geschosse ablesen
+    for a in actors(worlds()[0], PROJ):
+        st["m"]["proj"] = (str(a.get_editor_property("AmmoItem")), a.get_editor_property("MinDamageMultiplier"), a.get_editor_property("MaxDamageMultiplier"))
+
+
+def pa_check():
+    cdo = proj_cdo()
+    base = (cdo.get_editor_property("MinDamageMultiplier"), cdo.get_editor_property("MaxDamageMultiplier"))
+    last = str(host_pawn().get_editor_property("AshLastAmmo"))
+    print(f"{TAG} Pfeilarten: AshLastAmmo {last}, Geschoss {st['m'].get('proj')}, Standard {base}")
+    if last != "Ammo_Arrow_Iron":
+        err(f"AshLastAmmo {last} statt Ammo_Arrow_Iron")
+    pr = st["m"].get("proj")
+    if not pr:
+        err("kein Geschoss im Flug gesehen (Testweg)")
+    else:
+        if pr[0] != "Ammo_Arrow_Iron":
+            err(f"Geschoss AmmoItem {pr[0]} statt Ammo_Arrow_Iron")
+        if abs(pr[2] - base[1] * 1.5) > 0.01:
+            err(f"Geschoss MaxDamageMultiplier {pr[2]} statt {base[1] * 1.5}")
+    rows = []
+    for a in actors(worlds()[0], ITEM_C):
+        m = re.search(r'RowName="([^"]*)"', a.get_editor_property("ItemData").export_text())
+        if m and m.group(1).startswith("Ammo_Arrow") and abs(a.get_actor_location().x - SPOT_WALL.x) < 300:
+            rows.append(m.group(1))
+    print(f"{TAG} Pfeilarten: abgelegte Pfeile {rows}")
+    if not rows or any(r != "Ammo_Arrow_Iron" for r in rows):
+        err(f"abgelegte Pfeile {rows}, erwartet nur Ammo_Arrow_Iron")
+
+
+PREPARE["pfeilarten"] = wall
+PFEILARTEN = [(8.0, pa_start), (8.5, set_break(0.0)), (10.3, pf_aim)]
+t = 11.5
+for k in range(2):
+    PFEILARTEN += [(t, pf_charge), (t + 3.0, pf_release), (t + 3.15, pa_watch), (t + 3.3, pa_watch)]
+    t += 7.0
+PFEILARTEN += [(t, pa_check), (t + 0.5, pf_restore), (t + 0.8, None)]
+PARTS["pfeilarten"] = PFEILARTEN
 
 
 # ---------------------------------------------------------------- Teil werkbank (1 Spieler, Task 5)
