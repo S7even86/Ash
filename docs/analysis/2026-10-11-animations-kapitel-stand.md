@@ -56,6 +56,11 @@ Nicht übernommen: Adventure Game Animset (Dateien verschlüsselt/unlesbar, Kopi
 - **Inhalts-Doppelte:** Vorschlag (655, vor allem „InPlace“-Kopien in Archer Animset Pro) liegt in `sichtung_karte.json` → `doppelt_vorschlag`, **nicht angewendet** (S7even filtert selbst). Lehre: Fingerabdruck braucht Wurzel + Wirbelsäule, sonst Falschtreffer.
 - **Sichtungsseite** mit 189 Plätzen je Haltung und Kartennummern: https://claude.ai/artifact/Nu47JhNtveDTYKsKt3tAzb (Urteile im Seiten-Speicher, Sammlungen `urteile`, `topf`). Bisher: Schwert · Stehen → Fantasy Characters „Warrior Idle“.
 
+## 4b. Kaufkandidaten auf Fab
+
+12 Angebote geprüft: [fab-animationspakete-2026-10-11.md](../reference/fab-animationspakete-2026-10-11.md).
+Empfehlung: erst Sichtung, dann RBStudio „100+ Survivors“ (15,92 €) als Test; MotionCapify, Scorpneo (Werkzeuge) und Open World Animset nicht kaufen.
+
 ## 5. Offen / nächste Schritte
 
 1. Sichtung weiter: S7even nennt Pakete „weg“ / Nummern je Platz; ich trage ein und ziehe Karten + Seite nach.
