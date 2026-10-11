@@ -103,3 +103,25 @@ Körper/Puppe (beim sofortigen 90°-Eindrehen).
 - **Lenken mit der Kamera: läuft an der eigenen Figur noch manchmal schief/rückwärts** → noch etwas dreht die Figur zur Kamera zurück
   (ESRPG beim Kämpfen/Zielen? Kamera-Logik `AC_AshCameraMode`?). Nächster Schritt: Messung je Bild (Gier der Figur, Steuer-Gier,
   Geschwindigkeits-Richtung, GASP RotationMode) beim Lenken, Verursacher finden.
+
+## Handtest 3 (S7even 11.10. spät) – Verzerren und Schief-Laufen behoben, Ich-Sicht + Koop ok
+
+Neue Messung `check_gasp_spike.py lenken` (W + Kamera lenken 90°/s, dann W + A/D alle 0,25 s), je Bild Gier von Kapsel, Laufrichtung,
+Kamera, Wurzelknochen von Puppe und Körper, Dreh-Schalter.
+- **Kein Zurückdrehen zur Kamera:** Dreh-Schalter blieben die ganze Zeit „zur Laufrichtung“ – ESRPG greift nicht ein.
+- **Verzerren = Reihenfolge:** Der Körper nahm die Puppen-Pose vom letzten Bild. Nach jedem A/D-Wechsel war er 1–2 Bilder um genau 90°
+  verdreht (GASP gleicht die sofortige Kapsel-Drehung in der Puppen-Wurzel aus, der Körper bekam den Ausgleich zu spät), Fuß bis 104 cm
+  neben dem Puppen-Fuß. **Fix:** Körper wartet auf die Puppe (`AddTickPrerequisiteComponent` in `AshSpikeGASPMove`) → max 7 cm.
+- **Schief/rückwärts:** sichtbare Figur bis 119° zur Laufrichtung, 11 Bilder rückwärts. **Fix:** Drehrate am Boden 540°/s statt sofort
+  → max 39°, 0 Bilder rückwärts.
+- Vergleich (sichtbare Figur zu Laufrichtung, Mittel): Kamera-Lenken Probe 37° / ESRPG 19°; A/D Probe 17° / ESRPG 30°. Rest beim
+  Kamera-Lenken = träge GASP-Beschleunigung (800), Laufrichtung hinkt nach.
+- **Handtest S7even:** Verzerren, Schief-Laufen, Ich-Sicht (V) und Koop (2 Fenster, Listen-Server) „ok“.
+- Neue Funde: Handhaltung nicht gut, kein Schwimmen (beides erwartet: Probe hat keine ESRPG-Gegenstands- und Schwimm-Zustände →
+  Mischform); „aus dem Wasser ans Land stand ich erhöht“ → Messung `wasser`: am Rand des Testbeckens wechselt die Figur
+  Gehen/Fallen/Schwimmen hin und her und bleibt im Schwimm-Modus über dem Rand hängen. **Die normale Figur macht dasselbe**
+  (`wasser_normal`) – kein GASP-Fehler, sondern Beckenrand/Wasserfläche; bei der Probe fällt es auf, weil sie dabei steht statt zu schwimmen.
+  Zurück an Land steht die Figur wie vorher (Becken/Fuß ±0,3 cm).
+
+**Ergebnis:** Probe bestanden. Nächster Schritt: Bauplan Mischform (Kopie `ABP_Jess_MH` + GASP-Grundbewegung, Reihenfolge Körper nach
+Puppe, Drehrate 540, ESRPG-Schwimmen/Haltungen/Slots bleiben, Fußschritt-Brücke, Enum-Konflikt, Plugins).
