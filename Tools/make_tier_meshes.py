@@ -18,7 +18,7 @@ sme = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 ART = "/Game/Vendor/ArtisanToolsPack"
 MASTER = "/Game/Ash/Items/Shared/Materials/M_AshTierTint"
 STEEL = dict(MetalTint=(0.82, 0.86, 0.92), MetalAmount=0.85, MetalBright=1.7, RoughMul=0.45)
-WOOD = {"Wood": (1.0, 1.0, 1.0), "Oak": (0.62, 0.46, 0.32), "Ash": (1.15, 1.1, 1.0)}
+WOOD = {"Wood": (1.0, 1.0, 1.0), "Oak": (0.42, 0.28, 0.17), "Ash": (1.3, 1.28, 1.2)}
 
 
 def master():
@@ -112,11 +112,10 @@ def copy_mesh(src, dst, mats, transform=None):
         new, outcome = NA.create_new_static_mesh_asset_from_mesh(dm, dst, unreal.GeometryScriptCreateNewStaticMeshAssetOptions())
     if not new or outcome != unreal.GeometryScriptOutcomePins.SUCCESS:
         raise RuntimeError(f"{TAG} {dst}: nicht geschrieben ({outcome})")
-    slots = s.get_editor_property("static_materials")
-    for i, slot in enumerate(slots):
-        if i < len(mats) and mats[i]:
-            slot.set_editor_property("material_interface", mats[i])
-    new.set_editor_property("static_materials", slots)
+    new.set_editor_property("static_materials", s.get_editor_property("static_materials"))   # Slots wie das Original
+    for i, m in enumerate(mats):   # set_material: Ändern der Slot-Structs in Python wirkt nicht (Kopien)
+        if m:
+            new.set_material(i, m)
     sme.remove_collisions(new)
     sme.add_simple_collisions(new, unreal.ScriptCollisionShapeType.BOX)
     eal.save_loaded_asset(new, only_if_is_dirty=False)

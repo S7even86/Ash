@@ -182,6 +182,14 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_Build_TopRoof"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_ArrowWood"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_HandleWood"
 			}
 		]
 	},
@@ -392,6 +400,14 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_Build_TopRoof"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_ArrowWood"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_HandleWood"
 			}
 		]
 	},
@@ -559,6 +575,14 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_CopperKnife"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_CopperHoe"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_CopperHammer"
 			}
 		]
 	}

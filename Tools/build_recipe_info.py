@@ -56,6 +56,18 @@ ONE = {
     "Ash_Recipe_CopperIngot": (2, "Schmieden", "Start", 1), "Ash_Recipe_IronIngot": (3, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperHatchet": (2, "Schmieden", "Start", 1), "Ash_Recipe_CopperPickaxe": (2, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2), "Ash_Recipe_HunterBow": (1, "Holz", "Beruf", 2), "Ash_Recipe_Longbow": (1, "Holz", "Beruf", 3),
+    # Werkzeug-Leiter 11.10. (docs/analysis/2026-10-05-crafting-leiter.md): Stiele je Stufe, Eisen an den Amboss, Stahl, Pfeile aus Stock
+    "Ash_Recipe_HandleWood": (2, "Holz", "Start", 1), "Ash_Recipe_HandleOak": (3, "Holz", "Beruf", 2), "Ash_Recipe_HandleAsh": (4, "Holz", "Beruf", 3),
+    "Ash_Recipe_ArrowWood": (1, "Holz", "Start", 1),
+    "Ash_Recipe_CopperHoe": (2, "Schmieden", "Start", 1), "Ash_Recipe_CopperHammer": (2, "Schmieden", "Start", 1),
+    "Workbench_MetalHatchet": (3, "", "Raus", 0), "Workbench_MetalPickaxe": (3, "", "Raus", 0), "Workbench_Shovel": (3, "", "Raus", 0),
+    "Ash_Recipe_IronHatchet": (3, "Schmieden", "Beruf", 2), "Ash_Recipe_IronPickaxe": (3, "Schmieden", "Beruf", 2),
+    "Ash_Recipe_IronShovel": (3, "Schmieden", "Beruf", 2), "Ash_Recipe_IronKnife": (3, "Schmieden", "Beruf", 2),
+    "Ash_Recipe_IronHoe": (3, "Schmieden", "Beruf", 2), "Ash_Recipe_IronHammer": (3, "Schmieden", "Beruf", 2), "Ash_Recipe_ArrowIron": (3, "Schmieden", "Beruf", 2),
+    "Ash_Recipe_SteelLump": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelIngot": (4, "Schmieden", "Beruf", 3),
+    "Ash_Recipe_SteelHatchet": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelPickaxe": (4, "Schmieden", "Beruf", 3),
+    "Ash_Recipe_SteelShovel": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelKnife": (4, "Schmieden", "Beruf", 3),
+    "Ash_Recipe_SteelHoe": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelHammer": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_ArrowSteel": (4, "Schmieden", "Beruf", 3),
     # g15: die schweren Waffen eine Stufe später, goldener Degen raus
     "Weapon_Metal_Axe": (3, "Schmieden", "Beruf", 4), "Weapon_Metal_Hammer": (3, "Schmieden", "Beruf", 4),
     "Weapon_Metal_Polearm": (3, "Schmieden", "Beruf", 4), "Equipment_ElegantCutlass": (3, "Schmieden", "Beruf", 4),
@@ -103,6 +115,9 @@ for g in groups:
 byrow = {r["Row"]: r for r in rows}
 for q in csv.DictReader(open(os.path.join(ROOT, "Tools/ash_tables/ash_quality.csv"), encoding="utf-8")):
     b = byrow[q["recipe"]]
+    if b["Unlock"] == "Raus":   # einfaches Rezept raus -> gut/meister auch (11.10., Eisenwerkzeuge an den Amboss)
+        rows += [dict(b, Row=b["Row"] + s, Quality=q) for s, q in (("_Gut", "Gut"), ("_Meister", "Meister"))]
+        continue
     xp = float(b["ProfessionXP"]) or 5.0
     rows.append(dict(b, Row=b["Row"] + "_Gut", ProfessionLevel=min(max(int(b["ProfessionLevel"]) + 1, 2), 5), Unlock="Beruf",
                      ProfessionXP=xp * 1.5, Quality="Gut"))

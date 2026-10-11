@@ -9529,7 +9529,7 @@
 	{
 		"Name": "Ammo_Arrow",
 		"ID": "Ammo_Arrow",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F9957F2141A0F0C8242414B0946C4A46\", \"A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ammo_Arrow.Desc\", \"A basic arrow with a flint arrowhead. If it doesn\\\\\\'t break, you can recover your ammo.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow.T_AshIcon_Ammo_Arrow'",
 		"ResultItems": [
 			{
@@ -9549,7 +9549,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Stick"
 				},
 				"Amount": 1,
 				"Charges": -1,
@@ -9562,7 +9562,7 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_Flint"
 				},
-				"Amount": 5,
+				"Amount": 1,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -23566,9 +23566,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 5,
+				"Amount": 1,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -23648,9 +23648,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 5,
+				"Amount": 1,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -23730,9 +23730,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 2,
+				"Amount": 1,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -23883,7 +23883,7 @@
 		"Name": "Ash_Recipe_CopperHatchet_Gut",
 		"ID": "Ash_Recipe_CopperHatchet_Gut",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHatchet.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet_Gut.T_AshIcon_Tool_CopperHatchet_Gut'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet.T_AshIcon_Tool_CopperHatchet'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -23902,9 +23902,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 8,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -23965,7 +23965,7 @@
 		"Name": "Ash_Recipe_CopperHatchet_Meister",
 		"ID": "Ash_Recipe_CopperHatchet_Meister",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHatchet.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet_Meister.T_AshIcon_Tool_CopperHatchet_Meister'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet.T_AshIcon_Tool_CopperHatchet'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -23984,9 +23984,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 10,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24047,7 +24047,7 @@
 		"Name": "Ash_Recipe_CopperPickaxe_Gut",
 		"ID": "Ash_Recipe_CopperPickaxe_Gut",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperPickaxe.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe_Gut.T_AshIcon_Tool_CopperPickaxe_Gut'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe.T_AshIcon_Tool_CopperPickaxe'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -24066,9 +24066,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 8,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24129,7 +24129,7 @@
 		"Name": "Ash_Recipe_CopperPickaxe_Meister",
 		"ID": "Ash_Recipe_CopperPickaxe_Meister",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperPickaxe.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe_Meister.T_AshIcon_Tool_CopperPickaxe_Meister'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe.T_AshIcon_Tool_CopperPickaxe'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -24148,9 +24148,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 10,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24211,7 +24211,7 @@
 		"Name": "Ash_Recipe_CopperKnife_Gut",
 		"ID": "Ash_Recipe_CopperKnife_Gut",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperKnife.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper_Gut.T_AshIcon_Ash_Knife_Copper_Gut'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper.T_AshIcon_Ash_Knife_Copper'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -24230,9 +24230,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 3,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24299,7 +24299,7 @@
 		"Name": "Ash_Recipe_CopperKnife_Meister",
 		"ID": "Ash_Recipe_CopperKnife_Meister",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperKnife.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper_Meister.T_AshIcon_Ash_Knife_Copper_Meister'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper.T_AshIcon_Ash_Knife_Copper'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -24318,9 +24318,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Handle_Wood"
 				},
-				"Amount": 4,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24940,6 +24940,3901 @@
 				},
 				{
 					"TagName": "EasyRPG.Items.Ammo"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HandleWood",
+		"ID": "Ash_Recipe_HandleWood",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HandleWood.Desc\", \"Geschnitzter Stiel für Werkzeuge der Kupfer-Stufe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Handle_Wood.T_AshIcon_Ash_Handle_Wood'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Wood"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel.Wood"
+				},
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HandleOak",
+		"ID": "Ash_Recipe_HandleOak",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HandleOak.Desc\", \"Harter Stiel aus Eichenholz für Werkzeuge der Eisen-Stufe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Handle_Oak.T_AshIcon_Ash_Handle_Oak'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Wood_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel.Wood"
+				},
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HandleAsh",
+		"ID": "Ash_Recipe_HandleAsh",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HandleAsh.Desc\", \"Zäher Stiel aus Eschenholz für Werkzeuge der Stahl-Stufe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Handle_Ash.T_AshIcon_Ash_Handle_Ash'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Wood_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel.Wood"
+				},
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ArrowWood",
+		"ID": "Ash_Recipe_ArrowWood",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ArrowWood.Desc\", \"Angespitzter Stock. Billig und schwach.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow_Wood.T_AshIcon_Ammo_Arrow_Wood'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ammo_Arrow_Wood"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Stick"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo.Arrow"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelLump",
+		"ID": "Ash_Recipe_SteelLump",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelLump.Desc\", \"Eisen mit Kohle geschmolzen. Am Amboss wird daraus ein Barren.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Steel_Lump.T_AshIcon_Ash_Steel_Lump'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Lump"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Iron_Lump"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Coal"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelIngot",
+		"ID": "Ash_Recipe_SteelIngot",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelIngot.Desc\", \"Harter Stahl für die besten Werkzeuge.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Steel_Ingot.T_AshIcon_Ash_Steel_Ingot'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Lump"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHoe",
+		"ID": "Ash_Recipe_CopperHoe",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHoe.Desc\", \"Hacke mit Kupferblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHoe.T_AshIcon_Tool_CopperHoe'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHoe"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Wood"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHammer",
+		"ID": "Ash_Recipe_CopperHammer",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHammer.Desc\", \"Hammer mit Kupferkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHammer.T_AshIcon_Tool_CopperHammer'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHammer"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Wood"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHatchet",
+		"ID": "Ash_Recipe_IronHatchet",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHatchet.Desc\", \"A sharp metal hatchet for harvesting wood from trees.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet.T_AshIcon_Tool_MetalHatchet'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalHatchet"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronPickaxe",
+		"ID": "Ash_Recipe_IronPickaxe",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronPickaxe.Desc\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe.T_AshIcon_Tool_MetalPickaxe'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalPickaxe"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronShovel",
+		"ID": "Ash_Recipe_IronShovel",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronShovel.Desc\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel.T_AshIcon_Tool_Shovel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_Shovel"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronKnife",
+		"ID": "Ash_Recipe_IronKnife",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronKnife.Desc\", \"Messer mit Eisenklinge.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Iron.T_AshIcon_Ash_Knife_Iron'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Iron"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHoe",
+		"ID": "Ash_Recipe_IronHoe",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHoe.Desc\", \"Hacke mit Eisenblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_IronHoe.T_AshIcon_Tool_IronHoe'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_IronHoe"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHammer",
+		"ID": "Ash_Recipe_IronHammer",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHammer.Desc\", \"Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_IronHammer.T_AshIcon_Tool_IronHammer'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_IronHammer"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ArrowIron",
+		"ID": "Ash_Recipe_ArrowIron",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ArrowIron.Desc\", \"Pfeil mit geschmiedeter Eisenspitze.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow_Iron.T_AshIcon_Ammo_Arrow_Iron'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ammo_Arrow_Iron"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Stick"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo.Arrow"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHatchet",
+		"ID": "Ash_Recipe_SteelHatchet",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHatchet.Desc\", \"Beil mit Stahlklinge. Fällt Bäume am schnellsten.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHatchet.T_AshIcon_Tool_SteelHatchet'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHatchet"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelPickaxe",
+		"ID": "Ash_Recipe_SteelPickaxe",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelPickaxe.Desc\", \"Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelPickaxe.T_AshIcon_Tool_SteelPickaxe'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelPickaxe"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelShovel",
+		"ID": "Ash_Recipe_SteelShovel",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelShovel.Desc\", \"Schaufel mit Stahlblatt.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelShovel.T_AshIcon_Tool_SteelShovel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelShovel"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelKnife",
+		"ID": "Ash_Recipe_SteelKnife",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelKnife.Desc\", \"Messer mit Stahlklinge. Scharf und kaum zu stumpfen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Steel.T_AshIcon_Ash_Knife_Steel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Steel"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHoe",
+		"ID": "Ash_Recipe_SteelHoe",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHoe.Desc\", \"Hacke mit Stahlblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHoe.T_AshIcon_Tool_SteelHoe'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHoe"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHammer",
+		"ID": "Ash_Recipe_SteelHammer",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHammer.Desc\", \"Hammer mit Stahlkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHammer.T_AshIcon_Tool_SteelHammer'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHammer"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ArrowSteel",
+		"ID": "Ash_Recipe_ArrowSteel",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ArrowSteel.Desc\", \"Pfeil mit gehärteter Stahlspitze. Durchschlägt fast alles.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow_Steel.T_AshIcon_Ammo_Arrow_Steel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ammo_Arrow_Steel"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Stick"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo.Arrow"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHoe_Gut",
+		"ID": "Ash_Recipe_CopperHoe_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHoe.Desc\", \"Hacke mit Kupferblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHoe_Gut.T_AshIcon_Tool_CopperHoe_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHoe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHoe_Meister",
+		"ID": "Ash_Recipe_CopperHoe_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHoe.Desc\", \"Hacke mit Kupferblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHoe_Meister.T_AshIcon_Tool_CopperHoe_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHoe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHammer_Gut",
+		"ID": "Ash_Recipe_CopperHammer_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHammer.Desc\", \"Hammer mit Kupferkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHammer_Gut.T_AshIcon_Tool_CopperHammer_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHammer_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHammer_Meister",
+		"ID": "Ash_Recipe_CopperHammer_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHammer.Desc\", \"Hammer mit Kupferkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHammer_Meister.T_AshIcon_Tool_CopperHammer_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHammer_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHatchet_Gut",
+		"ID": "Ash_Recipe_IronHatchet_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHatchet.Desc\", \"A sharp metal hatchet for harvesting wood from trees.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet_Gut.T_AshIcon_Tool_MetalHatchet_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalHatchet_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHatchet_Meister",
+		"ID": "Ash_Recipe_IronHatchet_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHatchet.Desc\", \"A sharp metal hatchet for harvesting wood from trees.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet_Meister.T_AshIcon_Tool_MetalHatchet_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalHatchet_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronPickaxe_Gut",
+		"ID": "Ash_Recipe_IronPickaxe_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronPickaxe.Desc\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe_Gut.T_AshIcon_Tool_MetalPickaxe_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalPickaxe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronPickaxe_Meister",
+		"ID": "Ash_Recipe_IronPickaxe_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronPickaxe.Desc\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe_Meister.T_AshIcon_Tool_MetalPickaxe_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_MetalPickaxe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronShovel_Gut",
+		"ID": "Ash_Recipe_IronShovel_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronShovel.Desc\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel_Gut.T_AshIcon_Tool_Shovel_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_Shovel_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronShovel_Meister",
+		"ID": "Ash_Recipe_IronShovel_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronShovel.Desc\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel_Meister.T_AshIcon_Tool_Shovel_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_Shovel_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronKnife_Gut",
+		"ID": "Ash_Recipe_IronKnife_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronKnife.Desc\", \"Messer mit Eisenklinge.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Iron_Gut.T_AshIcon_Ash_Knife_Iron_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Iron_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronKnife_Meister",
+		"ID": "Ash_Recipe_IronKnife_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronKnife.Desc\", \"Messer mit Eisenklinge.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Iron_Meister.T_AshIcon_Ash_Knife_Iron_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Iron_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHoe_Gut",
+		"ID": "Ash_Recipe_IronHoe_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHoe.Desc\", \"Hacke mit Eisenblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_IronHoe_Gut.T_AshIcon_Tool_IronHoe_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_IronHoe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHoe_Meister",
+		"ID": "Ash_Recipe_IronHoe_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHoe.Desc\", \"Hacke mit Eisenblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_IronHoe_Meister.T_AshIcon_Tool_IronHoe_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_IronHoe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHammer_Gut",
+		"ID": "Ash_Recipe_IronHammer_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHammer.Desc\", \"Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_IronHammer_Gut.T_AshIcon_Tool_IronHammer_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_IronHammer_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronHammer_Meister",
+		"ID": "Ash_Recipe_IronHammer_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronHammer.Desc\", \"Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_IronHammer_Meister.T_AshIcon_Tool_IronHammer_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_IronHammer_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 7,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHatchet_Gut",
+		"ID": "Ash_Recipe_SteelHatchet_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHatchet.Desc\", \"Beil mit Stahlklinge. Fällt Bäume am schnellsten.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHatchet_Gut.T_AshIcon_Tool_SteelHatchet_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHatchet_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHatchet_Meister",
+		"ID": "Ash_Recipe_SteelHatchet_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHatchet.Desc\", \"Beil mit Stahlklinge. Fällt Bäume am schnellsten.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHatchet_Meister.T_AshIcon_Tool_SteelHatchet_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHatchet_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelPickaxe_Gut",
+		"ID": "Ash_Recipe_SteelPickaxe_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelPickaxe.Desc\", \"Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelPickaxe_Gut.T_AshIcon_Tool_SteelPickaxe_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelPickaxe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelPickaxe_Meister",
+		"ID": "Ash_Recipe_SteelPickaxe_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelPickaxe.Desc\", \"Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelPickaxe_Meister.T_AshIcon_Tool_SteelPickaxe_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelPickaxe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelShovel_Gut",
+		"ID": "Ash_Recipe_SteelShovel_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelShovel.Desc\", \"Schaufel mit Stahlblatt.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelShovel_Gut.T_AshIcon_Tool_SteelShovel_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelShovel_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelShovel_Meister",
+		"ID": "Ash_Recipe_SteelShovel_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelShovel.Desc\", \"Schaufel mit Stahlblatt.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelShovel_Meister.T_AshIcon_Tool_SteelShovel_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelShovel_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelKnife_Gut",
+		"ID": "Ash_Recipe_SteelKnife_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelKnife.Desc\", \"Messer mit Stahlklinge. Scharf und kaum zu stumpfen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Steel_Gut.T_AshIcon_Ash_Knife_Steel_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Steel_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelKnife_Meister",
+		"ID": "Ash_Recipe_SteelKnife_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelKnife.Desc\", \"Messer mit Stahlklinge. Scharf und kaum zu stumpfen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Steel_Meister.T_AshIcon_Ash_Knife_Steel_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Steel_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHoe_Gut",
+		"ID": "Ash_Recipe_SteelHoe_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHoe.Desc\", \"Hacke mit Stahlblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHoe_Gut.T_AshIcon_Tool_SteelHoe_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHoe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHoe_Meister",
+		"ID": "Ash_Recipe_SteelHoe_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHoe.Desc\", \"Hacke mit Stahlblatt. Lockert den Boden.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHoe_Meister.T_AshIcon_Tool_SteelHoe_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHoe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Shovel"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHammer_Gut",
+		"ID": "Ash_Recipe_SteelHammer_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHammer.Desc\", \"Hammer mit Stahlkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHammer_Gut.T_AshIcon_Tool_SteelHammer_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHammer_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelHammer_Meister",
+		"ID": "Ash_Recipe_SteelHammer_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelHammer.Desc\", \"Hammer mit Stahlkopf zum Bauen und Ausbessern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHammer_Meister.T_AshIcon_Tool_SteelHammer_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_SteelHammer_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Ash"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 9,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Mallet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
 				}
 			]
 		}

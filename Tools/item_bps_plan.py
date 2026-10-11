@@ -44,6 +44,18 @@ HAND = {
     "CopperHatchet": _hand("CopperHatchet", "Tool_CopperHatchet"),
     "CopperPickaxe": _hand("CopperPickaxe", "Tool_CopperPickaxe"),
     "CopperKnife": _hand("CopperKnife", "Ash_Knife_Copper"),
+    # Werkzeug-Leiter 11.10. (Plan docs/superpowers/plans/2026-10-11-werkzeug-leiter.md)
+    "CopperHoe": _hand("CopperHoe", "Tool_CopperHoe"),
+    "CopperHammer": _hand("CopperHammer", "Tool_CopperHammer"),
+    "IronKnife": _hand("IronKnife", "Ash_Knife_Iron"),
+    "IronHoe": _hand("IronHoe", "Tool_IronHoe"),
+    "IronHammer": _hand("IronHammer", "Tool_IronHammer"),
+    "SteelHatchet": _hand("SteelHatchet", "Tool_SteelHatchet"),
+    "SteelPickaxe": _hand("SteelPickaxe", "Tool_SteelPickaxe"),
+    "SteelKnife": _hand("SteelKnife", "Ash_Knife_Steel"),
+    "SteelShovel": _hand("SteelShovel", "Tool_SteelShovel"),
+    "SteelHoe": _hand("SteelHoe", "Tool_SteelHoe"),
+    "SteelHammer": _hand("SteelHammer", "Tool_SteelHammer"),
 }
 exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())   # liefert PLAN (Startwerte Block B)
 

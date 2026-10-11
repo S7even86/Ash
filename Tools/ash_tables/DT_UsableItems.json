@@ -3718,5 +3718,995 @@
 				"Z": 1
 			}
 		}
+	},
+	{
+		"Name": "Ash_U_Tool_CopperHoe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/CopperHoe/BP_AshCopperHoe.BP_AshCopperHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_CopperHoe_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/CopperHoe/BP_AshCopperHoe.BP_AshCopperHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_CopperHoe_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/CopperHoe/BP_AshCopperHoe.BP_AshCopperHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_CopperHammer",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/CopperHammer/BP_AshCopperHammer.BP_AshCopperHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_CopperHammer_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/CopperHammer/BP_AshCopperHammer.BP_AshCopperHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_CopperHammer_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/CopperHammer/BP_AshCopperHammer.BP_AshCopperHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife_Iron",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronKnife/BP_AshIronKnife.BP_AshIronKnife_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife_Iron_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronKnife/BP_AshIronKnife.BP_AshIronKnife_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife_Iron_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronKnife/BP_AshIronKnife.BP_AshIronKnife_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_IronHoe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronHoe/BP_AshIronHoe.BP_AshIronHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_IronHoe_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronHoe/BP_AshIronHoe.BP_AshIronHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_IronHoe_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronHoe/BP_AshIronHoe.BP_AshIronHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_IronHammer",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronHammer/BP_AshIronHammer.BP_AshIronHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_IronHammer_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronHammer/BP_AshIronHammer.BP_AshIronHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_IronHammer_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/IronHammer/BP_AshIronHammer.BP_AshIronHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHatchet",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHatchet/BP_AshSteelHatchet.BP_AshSteelHatchet_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHatchet_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHatchet/BP_AshSteelHatchet.BP_AshSteelHatchet_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHatchet_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHatchet/BP_AshSteelHatchet.BP_AshSteelHatchet_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelPickaxe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelPickaxe/BP_AshSteelPickaxe.BP_AshSteelPickaxe_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelPickaxe_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelPickaxe/BP_AshSteelPickaxe.BP_AshSteelPickaxe_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelPickaxe_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelPickaxe/BP_AshSteelPickaxe.BP_AshSteelPickaxe_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife_Steel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelKnife/BP_AshSteelKnife.BP_AshSteelKnife_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife_Steel_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelKnife/BP_AshSteelKnife.BP_AshSteelKnife_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Ash_Knife_Steel_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelKnife/BP_AshSteelKnife.BP_AshSteelKnife_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelShovel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelShovel/BP_AshSteelShovel.BP_AshSteelShovel_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelShovel_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelShovel/BP_AshSteelShovel.BP_AshSteelShovel_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelShovel_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelShovel/BP_AshSteelShovel.BP_AshSteelShovel_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHoe",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHoe/BP_AshSteelHoe.BP_AshSteelHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHoe_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHoe/BP_AshSteelHoe.BP_AshSteelHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHoe_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHoe/BP_AshSteelHoe.BP_AshSteelHoe_C'",
+		"EquipmentStance": "Shovel",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHammer",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHammer/BP_AshSteelHammer.BP_AshSteelHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHammer_Gut",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHammer/BP_AshSteelHammer.BP_AshSteelHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Tool_SteelHammer_Meister",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/SteelHammer/BP_AshSteelHammer.BP_AshSteelHammer_C'",
+		"EquipmentStance": "Tool",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "None",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
 	}
 ]
