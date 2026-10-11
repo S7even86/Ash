@@ -1,0 +1,403 @@
+# GASP-Bewegung als Mischform (Plan 2026-10-11-gasp-bewegung-mischform), entstanden aus check_gasp_spike.py (Zweig spike-gasp).
+# Teil "grundlage" = Probe-Teil "laufen" mit BP_AshSpike_GASPChar (Task 1/2).
+# Teil "laufen" (1 Spieler): 3 s vorwärts gehen, stehen, Schwerthieb (UpperBody), Trinken (UpperBody), Rolle (AC_AshDodge).
+# Gemessen: Puppe (GASP, versteckt) bewegt sich, MetaHuman-Körper folgt ihr (Fußhöhe schwingt mit), Hieb/Trinken/Rolle
+# laufen über die Bewegung (Hand weicht von der Puppe ab), Bilder/s. Vergleich "normal": dieselbe Runde mit der normalen Figur.
+# Aufruf: Tools/run_check.sh "Tools/check_gasp_bewegung.py grundlage" ASH-GASPBEW   (Editor offen, kein Play, L_AshTests geladen)
+# Die Figurenwahl wird nur für den Lauf an BP_AshGameInstance umgestellt und sofort nach dem Start zurückgesetzt.
+import json
+import sys
+import unreal
+
+TAG = "ASH-GASPBEW"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+PART = sys.argv[1] if len(sys.argv) > 1 else "grundlage"
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft schon")
+if not ues.get_editor_world().get_path_name().startswith(MAP):
+    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        raise RuntimeError(f"{TAG}: ungespeicherte Karten-Änderungen")
+    les.load_level(MAP)
+SPIKE = unreal.load_asset("/Game/Ash/Dev/Spike/GASP/BP_AshSpike_GASPChar").generated_class()
+NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
+WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal") else SPIKE
+GI = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BP_AshGameInstance").generated_class())
+OLD_CLASS = GI.get_editor_property("PlayerCharacterClass")
+DODGE = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshDodge").generated_class()
+RET = "/Game/Ash/Characters/Animations/Retargeted"
+SPOT = unreal.Vector(600.0, -1300.0, 120.0)
+st = {"t": 0.0, "i": 0, "errs": [], "walk": False, "trace": [], "dts": []}
+
+
+def err(t):
+    st["errs"].append(t)
+    print(f"{TAG} FEHLER {t}")
+
+
+def world():
+    return unreal.EditorLevelLibrary.get_pie_worlds(False)[0]
+
+
+def pawn():
+    return unreal.GameplayStatics.get_player_controller(world(), 0).get_controlled_pawn()
+
+
+def puppet(p):
+    c = p.get_components_by_tag(unreal.SkeletalMeshComponent, "GASPPuppet")
+    return c[0] if c else None
+
+
+def setup():
+    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS)   # sofort zurück, die Figur ist schon erzeugt
+    p = pawn()
+    print(f"{TAG} Figur {p.get_class().get_name()}, Körper-ABP {p.get_editor_property('mesh').get_anim_instance().get_class().get_name()}")
+    if p.get_class() != WANT:
+        err(f"falsche Figur {p.get_class().get_name()}")
+    pp = puppet(p)
+    if WANT == SPIKE:
+        if not pp or not pp.get_anim_instance():
+            err("Puppe ohne Animation")
+        else:
+            bai = p.get_editor_property("mesh").get_anim_instance()
+            try:
+                print(f"{TAG} Körper-ABP findet Puppe: {bai.get_editor_property('Puppet')}")
+            except Exception as e:
+                print(f"{TAG} Körper-ABP Puppe nicht lesbar: {e}")
+            print(f"{TAG} Puppe {pp.get_skinned_asset().get_name()} ABP {pp.get_anim_instance().get_class().get_name()} sichtbar {pp.is_visible()} versteckt {pp.get_editor_property('hidden_in_game')}")
+    if PART == "lenken_reihe" and pp:   # Versuch: Puppe rechnet vor dem Körper (sonst nimmt der Körper die Pose vom letzten Bild)
+        p.get_editor_property("mesh").add_tick_prerequisite_component(pp)
+        print(f"{TAG} Reihenfolge: Körper wartet auf die Puppe")
+    p.set_actor_location(SPOT, False, True)
+    # Kamera schaut nach +X, gelaufen wird nach +Y: GASP-Art dreht die Figur in Laufrichtung (Gier ~90), ESRPG zur Kamera (~0)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+    p.call_method("ChangeEnergy", (1000.0, False))
+
+
+def pose():
+    # im Stand: Höhe von Becken und Fußballen über dem Boden (Kapsel-Unterkante), Fußneigung (Zehe tiefer als Knöchel = abgeknickt)
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    cap = p.get_editor_property("capsule_component")
+    ground = p.get_actor_location().z - cap.get_scaled_capsule_half_height()
+    pel = body.get_socket_location("pelvis").z - ground
+    ball = min(body.get_socket_location("ball_l").z, body.get_socket_location("ball_r").z) - ground
+    tilt = body.get_socket_location("foot_l").z - body.get_socket_location("ball_l").z
+    print(f"{TAG} Stand: Becken {pel:.1f} cm, Fußballen {ball:.1f} cm über dem Boden, Knöchel {tilt:.1f} cm über dem Ballen")
+    st["pose"] = (pel, ball, tilt)
+    if ball < -2.0:
+        err(f"Fuß steckt {-ball:.1f} cm im Boden")
+
+
+def duck():
+    pawn().crouch(False)
+
+
+def duck_end():
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    pel = body.get_socket_location("pelvis").z - (p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height())
+    print(f"{TAG} Ducken: Kapsel geduckt {p.get_editor_property('CharacterMovement').is_crouching()}, Becken {pel:.1f} cm (stehend {st['pose'][0]:.1f})")
+    p.un_crouch(False)
+    if st["pose"][0] - pel < 15.0:
+        err(f"Ducken wirkt nicht auf den Körper (Becken nur {st['pose'][0] - pel:.1f} cm tiefer)")
+
+
+def walk_on():
+    st["walk"] = True
+    st["start"] = pawn().get_actor_location()
+    st["trace"] = []
+    st["dts"] = []
+
+
+def walk_off():
+    st["walk"] = False
+    p = pawn()
+    d = (p.get_actor_location() - st["start"]).length()
+    fps = len(st["dts"]) / max(sum(st["dts"]), 1e-3)
+    tr = st["trace"]
+    bz = [x[0] for x in tr]
+    pz = [x[1] for x in tr if x[1] is not None]
+    gap = [x[2] for x in tr if x[2] is not None]
+    amp_b = (max(bz) - min(bz)) if bz else 0.0
+    amp_p = (max(pz) - min(pz)) if pz else 0.0
+    print(f"{TAG} gehen: {d:.0f} cm in 3 s, {fps:.0f} Bilder/s; Fußhöhe Körper schwingt {amp_b:.1f} cm, Puppe {amp_p:.1f} cm; "
+          f"Abstand Fuß Körper-Puppe Mittel {sum(gap) / len(gap) if gap else 0:.1f} cm, max {max(gap) if gap else 0:.1f} cm")
+    st["walk_fps"] = fps
+    yaw = p.get_actor_rotation().yaw
+    print(f"{TAG} Blickrichtung Figur nach dem Gehen: {yaw:.0f}° (Kamera 0°, Laufrichtung 90°)")
+    if WANT == SPIKE and abs(yaw - 90.0) > 20.0:
+        err(f"Probe-Figur dreht nicht in Laufrichtung ({yaw:.0f}°)")
+    if d < 300:
+        err(f"nur {d:.0f} cm gegangen")
+    if amp_b < 5.0:
+        err(f"Körper-Fuß hebt sich kaum ({amp_b:.1f} cm) – Beine bewegen sich nicht")
+    if WANT == SPIKE and gap and max(gap) > 25.0:
+        err(f"Körper-Fuß bis {max(gap):.0f} cm neben dem Puppen-Fuß – Umrechnung stimmt nicht")
+
+
+def montage(anim, slot):
+    def fn():
+        p = pawn()
+        ai = p.get_editor_property("mesh").get_anim_instance()
+        a = unreal.load_asset(f"{RET}/{anim}")
+        st["mont"] = ai.play_slot_animation_as_dynamic_montage(a, slot, 0.15, 0.15, 1.0, 1, -1.0, 0.0)
+        st["mont_name"] = f"{anim} in {slot}"
+        st["hand"] = []
+    return fn
+
+
+def montage_end():
+    m = st.pop("mont", None)
+    h = st.pop("hand", [])
+    moved = (max(h) - min(h)) if h else 0.0
+    print(f"{TAG} {st['mont_name']}: Montage gestartet {m is not None}, rechte Hand bewegt sich {moved:.0f} cm (im Körper-Raum)")
+    if m is None or moved < 15.0:
+        err(f"{st['mont_name']} wirkt nicht (Hand {moved:.0f} cm)")
+
+
+def roll():
+    # wie check_dodge_release: Richtungstaste (rechts) halten, dann rollen
+    pawn().get_component_by_class(DODGE).call_method("QueueDodge", (unreal.Vector2D(1.0, 0.0),))
+
+
+def roll_end():
+    st["hold_right"] = False
+    d = (pawn().get_actor_location() - st.pop("roll0")).length()
+    print(f"{TAG} Rolle: {d:.0f} cm")
+    if d < 250:   # gehalten ohne Rolle wären es ~110 cm in 1,5 s
+        err(f"Rolle nur {d:.0f} cm")
+
+
+def watch(dt):
+    p = pawn()
+    if not p:
+        return
+    body = p.get_editor_property("mesh")
+    if st["walk"]:
+        p.add_movement_input(unreal.Vector(0.0, 1.0, 0.0), 1.0, False)
+        st["dts"].append(dt)
+        base = p.get_actor_location().z
+        bf = body.get_socket_location("foot_l")
+        pp = puppet(p)
+        pf = pp.get_socket_location("foot_l") if pp else None
+        st["trace"].append((bf.z - base, (pf.z - base) if pf else None, ((bf - pf).length()) if pf else None))
+    if st.get("hold_right"):
+        yaw = p.get_control_rotation().yaw
+        p.add_movement_input(unreal.MathLibrary.get_right_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)), 1.0, False)
+    if "lenk" in st:
+        lenk_watch(p, body, dt)
+    if "raus" in st:
+        p.add_movement_input(unreal.Vector(st["raus"], 0.0, 0.0), 1.0, False)
+        cap = p.get_editor_property("capsule_component")
+        hit = unreal.SystemLibrary.line_trace_single(world(), p.get_actor_location(), p.get_actor_location() - unreal.Vector(0, 0, 600),
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
+        above = p.get_actor_location().z - cap.get_scaled_capsule_half_height() - (hit.to_tuple()[4].z if hit else 0.0)
+        st["raus_log"].append((st["t"], str(p.get_movement_component().get_editor_property("movement_mode")).split(".")[-1][:12], p.get_actor_location().x, above))
+    if "hand" in st:
+        # Hand relativ zum Becken: unabhängig vom Ort der Figur
+        st["hand"].append((body.get_socket_location("hand_r") - body.get_socket_location("pelvis")).length())
+
+
+def hold_right():
+    st["roll0"] = pawn().get_actor_location()
+    st["hold_right"] = True
+
+
+# ---- Teil "lenken" (Handtest 2, S7even 11.10.): W halten + mit der Kamera lenken, dann W + schnell A/D wechseln.
+# Je Bild: Gier Figur / Laufrichtung / Kamera, Dreh-Schalter der Figur, Fuß-Abstand Körper-Puppe -> wer dreht zur Kamera zurück?
+def lenk_on(mode):
+    def fn():
+        st["lenk"], st["lenk_t0"], st["lenk_log"], st["flags_seen"] = mode, st["t"], [], set()
+    return fn
+
+
+def lenk_off():
+    mode, rows = st.pop("lenk"), st.pop("lenk_log")
+    moving = [r for r in rows if r["speed"] > 150.0]
+    skew = [r["skew"] for r in moving]
+    gap = [r["gap"] for r in rows if r["gap"] is not None]
+    back = sum(1 for s in skew if s > 100.0)
+    print(f"{TAG} {mode}: {len(moving)} Bilder in Bewegung, Schiefe sichtbare Figur/Laufrichtung Mittel {sum(skew) / max(len(skew), 1):.0f}°, "
+          f"max {max(skew, default=0):.0f}°, rückwärts (>100°) {back} Bilder; Fuß Körper-Puppe Mittel {sum(gap) / max(len(gap), 1):.1f}, max {max(gap, default=0):.0f} cm")
+    print(f"{TAG} {mode}: Dreh-Schalter gesehen (zur Laufrichtung, Controller-Wunsch, Pawn-Gier, Drehrate): {sorted(st.pop('flags_seen'))}")
+    for r in sorted(moving, key=lambda r: -r["skew"])[:5]:
+        print(f"{TAG} {mode} schief t={r['t']:.2f}: Figur {r['ay']:.0f}° Lauf {r['vy']:.0f}° Kamera {r['cy']:.0f}° Schiefe {r['skew']:.0f}° Wurzel Puppe {r['pry']:.0f}° Körper {r['bry']:.0f}°")
+    for r in sorted([r for r in rows if r["gap"] is not None], key=lambda r: -r["gap"])[:4]:
+        print(f"{TAG} {mode} Fuß-Abstand t={r['t']:.2f}: {r['gap']:.0f} cm, Figur {r['ay']:.0f}° Wurzel Puppe {r['pry']:.0f}° Körper {r['bry']:.0f}° Tempo {r['speed']:.0f}")
+    if skew and sum(skew) / len(skew) > 25.0:
+        err(f"{mode}: Figur läuft im Mittel {sum(skew) / len(skew):.0f}° schief zur Laufrichtung")
+    if back:
+        err(f"{mode}: {back} Bilder rückwärts")
+    if gap and max(gap) > 25.0:
+        err(f"{mode}: Körper-Fuß bis {max(gap):.0f} cm neben dem Puppen-Fuß (verzerrt)")
+
+
+def lenk_watch(p, body, dt):
+    t = st["t"] - st["lenk_t0"]
+    ctrl = p.get_controller()
+    cy = ctrl.get_control_rotation().yaw
+    if st["lenk"] == "kamera":   # W halten, Kamera dreht 90°/s
+        cy += 90.0 * dt
+        ctrl.set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=cy))
+        side = 0.0
+    else:                        # W halten, alle 0,25 s zwischen A und D wechseln
+        side = 1.0 if int(t / 0.25) % 2 == 0 else -1.0
+    cr = unreal.Rotator(roll=0.0, pitch=0.0, yaw=cy)
+    p.add_movement_input(unreal.MathLibrary.get_forward_vector(cr), 1.0, False)
+    if side:
+        p.add_movement_input(unreal.MathLibrary.get_right_vector(cr), side, False)
+    cmc = p.get_editor_property("CharacterMovement")
+    flags = (cmc.get_editor_property("orient_rotation_to_movement"), cmc.get_editor_property("use_controller_desired_rotation"),
+             p.get_editor_property("use_controller_rotation_yaw"), round(cmc.get_editor_property("rotation_rate").yaw))
+    st["flags_seen"].add(flags)
+    v = p.get_velocity()
+    ay = p.get_actor_rotation().yaw
+    vy = unreal.MathLibrary.deg_atan2(v.y, v.x)
+    pp = puppet(p)
+    gap = (body.get_socket_location("foot_l") - pp.get_socket_location("foot_l")).length() if pp else None
+    pry = pp.get_socket_rotation("root").yaw if pp else 0.0   # Wurzel der Puppe (GASP dreht sie weich nach)
+    bry = body.get_socket_rotation("root").yaw
+    # sichtbare Blickrichtung = Körper-Wurzel (+90°, MetaHuman-Modell liegt um -90° gedreht); die Kapsel dreht GASP-Art sofort
+    skew = abs((bry + 90.0 - vy + 180.0) % 360.0 - 180.0)
+    st["lenk_log"].append({"t": t, "speed": (v.x ** 2 + v.y ** 2) ** 0.5, "ay": ay, "vy": vy, "cy": cy % 360.0, "skew": skew, "gap": gap,
+                           "flags": flags, "pry": pry, "bry": bry})
+
+
+STEPS = [(6.0, setup), (6.8, pose), (7.0, walk_on), (10.0, walk_off), (11.0, hold_right), (11.2, roll), (12.7, roll_end),
+         (13.5, montage("A_Jess_Combat_OH_A1_MH", "UpperBody")), (15.0, montage_end),
+         (15.5, montage("A_Jess_Drink_MH", "UpperBody")), (18.0, montage_end), (18.6, duck), (20.0, duck_end), (20.5, None)]
+
+# ---- Teil "wasser" (Handtest 3, S7even 11.10.: „aus dem Wasser ans Land … ich stand erhöht“): Stand an Land messen,
+# im tiefen Teil des Testbeckens schwimmen, zurück an Land, wieder messen (Becken/Fuß über dem Boden, Körper gegen Puppe, Modell-Versatz)
+def deep_spot():
+    w = world()
+    m = unreal.GameplayStatics.get_all_actors_with_tag(w, "AshWaterTestCenter")[0].get_actor_location()
+    water = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume").generated_class()
+    skip = list(unreal.GameplayStatics.get_all_actors_of_class(w, water)) + list(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Character))
+    deep = []
+    for i in range(60):
+        x = m.x - 1500.0 + 50.0 * i
+        hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, m.y, m.z + 100.0), unreal.Vector(x, m.y, m.z - 1000.0),
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, skip, unreal.DrawDebugTrace.NONE, True)
+        if hit and m.z - hit.to_tuple()[4].z >= 250.0:
+            deep.append(x)
+    return unreal.Vector(deep[len(deep) // 2], m.y, m.z + 150.0) if deep else None
+
+
+def stand_report(label):
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    cap = p.get_editor_property("capsule_component")
+    ground = p.get_actor_location().z - cap.get_scaled_capsule_half_height()
+    pp = puppet(p)
+    pel = body.get_socket_location("pelvis").z - ground
+    ball = min(body.get_socket_location("ball_l").z, body.get_socket_location("ball_r").z) - ground
+    pball = min(pp.get_socket_location("ball_l").z, pp.get_socket_location("ball_r").z) - ground if pp else 0.0
+    hit = unreal.SystemLibrary.line_trace_single(world(), p.get_actor_location(), p.get_actor_location() - unreal.Vector(0, 0, 400),
+                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
+    floor = (hit.to_tuple()[4].z if hit else ground)
+    print(f"{TAG} {label}: Modus {str(p.get_movement_component().get_editor_property('movement_mode'))[-12:]}, Kapsel halb "
+          f"{cap.get_scaled_capsule_half_height():.0f}, Kapsel-Unterkante über Boden {ground - floor:.1f} cm, Becken {pel:.1f}, Fußballen Körper {ball:.1f} / "
+          f"Puppe {pball:.1f} cm, Modell-Versatz z {body.get_editor_property('relative_location').z:.1f}, Puppe-Versatz z "
+          f"{pp.get_editor_property('relative_location').z if pp else 0:.1f}")
+    st.setdefault("stand", {})[label] = (pel, ball, ground - floor)
+
+
+def into_water():
+    s = deep_spot()
+    if not s:
+        err("kein tiefer Teil im Testbecken gefunden")
+        return
+    pawn().set_actor_location(s, False, True)
+
+
+def back_to_land():
+    pawn().set_actor_location(SPOT, False, True)
+
+
+def wasser_end():
+    a, b = st["stand"].get("vorher"), st["stand"].get("nachher")
+    if a and b:
+        print(f"{TAG} Unterschied nach dem Wasser: Becken {b[0] - a[0]:+.1f} cm, Fußballen {b[1] - a[1]:+.1f} cm, Kapsel {b[2] - a[2]:+.1f} cm")
+        if abs(b[1] - a[1]) > 4.0 or abs(b[2] - a[2]) > 4.0:
+            err("Figur steht nach dem Wasser anders als vorher")
+
+
+def swim_out(sign):
+    def fn():
+        st["raus"], st["raus_log"] = sign, []
+    return fn
+
+
+def swim_out_end():
+    sign, rows = st.pop("raus"), st.pop("raus_log")
+    changes = [r for i, r in enumerate(rows) if i == 0 or r[1] != rows[i - 1][1]]
+    print(f"{TAG} rausschwimmen Richtung {'+' if sign > 0 else '-'}X: Moduswechsel " +
+          ", ".join(f"t={r[0]:.1f} {r[1]} (x {r[2]:.0f}, Kapsel über Boden {r[3]:.0f})" for r in changes))
+    stand_report("am Rand")
+
+
+if PART in ("wasser", "wasser_normal"):
+    d = 1.0 if len(sys.argv) < 3 else float(sys.argv[2])
+    STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, lambda: stand_report("im Wasser")),
+             (11.2, swim_out(d)), (17.0, swim_out_end), (17.5, back_to_land), (19.5, lambda: stand_report("nachher")), (19.6, wasser_end),
+             (20.0, None)]
+if PART.startswith("lenken"):
+    STEPS = [(6.0, setup), (6.5, lenk_on("kamera")), (10.5, lenk_off), (11.0, lenk_on("a_d")), (14.0, lenk_off), (14.5, None)]
+
+
+def tick(dt):
+    if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
+        w = world()
+        gt = unreal.GameplayStatics.get_time_seconds(w)
+        if "gt0" not in st:
+            st["gt0"] = gt - st["t"]
+        st["t"] = gt - st["gt0"]
+        if st["i"] > 0:
+            try:
+                watch(unreal.GameplayStatics.get_world_delta_seconds(w))
+            except Exception as e:
+                err(f"Messung: {e}")
+                st["walk"] = False
+    elif "gt0" not in st:
+        return   # Play startet noch (Kartenwechsel davor dauert)
+    else:
+        st["t"] += dt
+    if st["i"] >= len(STEPS):
+        if not les.is_in_play_in_editor():
+            unreal.unregister_slate_post_tick_callback(h)
+            restore()
+            print(f"{TAG} {'PASSED' if not st['errs'] else 'FAILED'} {PART} ({len(st['errs'])} Fehler) Bilder/s gehen {st.get('walk_fps', 0):.0f}")
+        return
+    tt, fn = STEPS[st["i"]]
+    if st["t"] < tt:
+        return
+    st["i"] += 1
+    try:
+        fn() if fn else les.editor_request_end_play()
+    except Exception as e:
+        err(f"Ausnahme: {e}")
+        st["i"] = len(STEPS)
+        restore()
+        les.editor_request_end_play()
+
+
+# Spielerzahl nur für den Lauf (Muster check_wolf; S7even spielt sonst mit 2 Clients + Standalone)
+cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
+SEC = ("Editor", "LevelEditor", "PlayIn")
+st["before"] = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 1})))
+
+
+def restore():
+    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS)
+    if "before" in st:
+        cfg.call_method("SetSectionProperties", (*SEC, json.dumps(st.pop("before"))))
+
+
+GI.set_editor_property("PlayerCharacterClass", WANT)
+les.editor_request_begin_play()
+h = unreal.register_slate_post_tick_callback(tick)
+print(f"{TAG} gestartet {PART}")
