@@ -163,7 +163,8 @@ Bekannter Aufbau von `ABP_Jess_MH` (gelesen 11.10.): AnimGraph → `MainStateMac
 - [ ] **Schritt 4:** `haltung` erneut. Erwartet: PASSED.
 - [ ] **Schritt 5: Teil `kampf`.** Schwert ausrüsten, Angriff über das Spiel auslösen (`TryAttack` wie `check_combat_anims.py`), Hand ≥ 15 cm Bewegung; Block (`SetBlockingMode(true)` 1 s): Montage im Slot `Blocking` aktiv. Erwartet: PASSED mit `ABP_AshPlayer_MH`.
 - [ ] **Schritt 6: Teil `wasser`.** Wie Probe-Teil `wasser`; zusätzlich im Wasser prüfen, dass die Haupt-Zustandsmaschine im Zustand `Swimming` ist (`anim_instance.get_current_state_name(machine_index)` bzw. Becken-Neigung > 45°, je nachdem, was Python liefert – im Schritt ausprobieren und das Brauchbare festschreiben). Erwartet: PASSED.
-- [ ] **Schritt 7: Commit** ABP + Tools.
+- [ ] **Schritt 7: Unnötige ESRPG-Zustände aus der Kopie** (S7even 11.10.: weniger ESRPG-Ballast; Schusswaffen fallen ganz weg). In der `StanceStateMachine` der Kopie die Zustände `Bombs` (mit `BombStateMachine`/`RemoteStateMachine`) und `RangeWeapon` samt Übergängen löschen. **Bleiben:** `Magic` (Zauber sind eingeplant), `ThrowingKnife…` (Vorlage für Speerwurf), `BowAiming`, `Aiming`, alle übrigen. Vorher prüfen, dass keine Zeile in `DT_AshAnimations_Player`/`DT_PlayerStancePresets` eine Haltung nutzt, die nur in den gelöschten Zuständen vorkommt (Liste in `gasp-einbau.md`). Kompilieren, `haltung` + `kampf` erneut → PASSED.
+- [ ] **Schritt 8: Commit** ABP + Tools.
 
 ### Task 4: Spielfigur umstellen – Puppe, Reihenfolge, Drehung „wie Souls“
 
@@ -225,4 +226,5 @@ Bekannter Aufbau von `ABP_Jess_MH` (gelesen 11.10.): AnimGraph → `MainStateMac
 - [ ] **Schritt 2: Teil `tod`**: `Death` auslösen wie `check_tod`; Becken < 40 cm über dem Boden nach 2 s.
 - [ ] **Schritt 3: Alte Prüfungen** (≤ 5 am Stück): `check_combat_anims.py`, `check_first_person.py`, `check_fp_holdpose.py`, `check_dodge_release.py`, `check_water.py becken`. Erwartet: alle PASSED; Bildrate beim Gehen ≥ 90 % der alten Figur.
 - [ ] **Schritt 4: Handtest-Seite** für S7even: Stehen/Variationen, Gehen/Joggen/Sprinten mit Start/Stopp, Drehen, Ducken, Springen/Landen, Rolle, Fackel tragen, Schwert hauen/blocken, Anvisieren, Bogen zielen, Ich-Sicht, Koop, Schwimmen rein/raus, Schritte hören. Ergebnisse per ArtifactData lesen.
-- [ ] **Schritt 5: Aufräumen** erst nach bestandenem Handtest und S7evens Ja: Probe-Ordner `/Game/Ash/Dev/Spike/GASP` löschen, Zweig `spike-gasp` behalten oder löschen (fragen). Doku/Memory nachziehen, Commit.
+- [ ] **Schritt 5: ESRPG-Landkarte** (S7even 11.10.: unabhängiger von ESRPG werden). In `docs/reference/gasp-einbau.md` Abschnitt „Was noch an ESRPG hängt“: jede Variable/Funktion/Schnittstelle, die `ABP_AshPlayer_MH` und `AshGASPMove` von ESRPG lesen (aus `UpdateVariables`, `UpdateStateVariables`, `UpdateMovementVariables`, `UpdateAimOffset` per `read_graph_dsl`), mit Ersatz-Idee für das Kapitel „Eigene Figuren“. Dazu Liste der Jess-Bewegungsanimationen, die der Spieler nicht mehr erreicht (Referenz-Suche wie `anim_inventory.py`), als Kandidaten für den ESRPG-Abbau – nichts löschen.
+- [ ] **Schritt 6: Aufräumen** erst nach bestandenem Handtest und S7evens Ja: Probe-Ordner `/Game/Ash/Dev/Spike/GASP` löschen, Zweig `spike-gasp` behalten oder löschen (fragen). Doku/Memory nachziehen, Commit.
