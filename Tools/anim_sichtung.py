@@ -58,7 +58,7 @@ H = [
     ("Gießkanne (Farming)", r"WaterCan|WateringCan", r"Watering|WaterCan", ["Stehen", "Gehen/Laufen", "Sprinten", "Springen/Landen", "Gießen", "Zielen (Blickrichtung)", "Treffer"]),
 ]
 SLOT_RX = {
-    "Stehen": r"Idle|Breath|Stand(?!Up)|Wait",
+    "Stehen": r"Idle|Breath|Stand(?!Up|ard)|Wait",
     "Gehen/Laufen": r"Jog|Walk|Run(?!.*Hit)|Strafe|IdleRun",
     "Sprinten": r"Sprint",
     "Springen/Landen": r"Jump|Land|Fall",
