@@ -50967,7 +50967,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BlacksmithAnvilA/SM_BlacksmithAnvilA.SM_BlacksmithAnvilA'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
 			},
 			"Usable":
 			{
@@ -51070,7 +51070,7 @@
 			"RowName": "Tool_CopperHatchet_Gut"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Tool_CopperHatchet_Gut.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein. Qualität: gut.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet.T_AshIcon_Tool_CopperHatchet'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet_Gut.T_AshIcon_Tool_CopperHatchet_Gut'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -51245,7 +51245,7 @@
 			"RowName": "Tool_CopperHatchet_Meister"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Tool_CopperHatchet_Meister.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein. Qualität: meisterhaft.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet.T_AshIcon_Tool_CopperHatchet'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet_Meister.T_AshIcon_Tool_CopperHatchet_Meister'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -51420,7 +51420,7 @@
 			"RowName": "Tool_CopperPickaxe_Gut"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Tool_CopperPickaxe_Gut.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein. Qualität: gut.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe.T_AshIcon_Tool_CopperPickaxe'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe_Gut.T_AshIcon_Tool_CopperPickaxe_Gut'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -51595,7 +51595,7 @@
 			"RowName": "Tool_CopperPickaxe_Meister"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Tool_CopperPickaxe_Meister.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein. Qualität: meisterhaft.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe.T_AshIcon_Tool_CopperPickaxe'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe_Meister.T_AshIcon_Tool_CopperPickaxe_Meister'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -51770,7 +51770,7 @@
 			"RowName": "Ash_Knife_Copper_Gut"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Knife_Copper_Gut.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser. Qualität: gut.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper.T_AshIcon_Ash_Knife_Copper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper_Gut.T_AshIcon_Ash_Knife_Copper_Gut'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -51951,7 +51951,7 @@
 			"RowName": "Ash_Knife_Copper_Meister"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Knife_Copper_Meister.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser. Qualität: meisterhaft.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper.T_AshIcon_Ash_Knife_Copper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper_Meister.T_AshIcon_Ash_Knife_Copper_Meister'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -61286,5 +61286,453 @@
 		},
 		"Weight": 0.1,
 		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Crafting/BP_AshAbility_Plan.BP_AshAbility_Plan_C'"
+	},
+	{
+		"Name": "Ash_Build_QuenchTrough",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_QuenchTrough"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_QuenchTrough.Desc\", \"Zuber mit Wasser zum Abschrecken. Neben dem Amboss: Eisen-Stufe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_QuenchTrough.T_AshIcon_Ash_Build_QuenchTrough'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_QuenchTrough"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 8,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Bellows",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Bellows"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Bellows.Desc\", \"Facht das Feuer an. Neben dem Amboss: Stahl-Stufe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Bellows.T_AshIcon_Ash_Build_Bellows'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Bellows"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 8,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Forge",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Forge"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Forge.Desc\", \"Heiße Glut für Stahl. Neben dem Schmelzofen: Stahlklumpen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Forge.T_AshIcon_Ash_Build_Forge'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Forge"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 8,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Grindstone",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Grindstone"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Grindstone.Desc\", \"Schärft Klingen: +10 % Schaden für die nächsten 50 Treffer.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Grindstone.T_AshIcon_Ash_Build_Grindstone'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Grindstone"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 8,
+		"UseAbilityClass": "None"
 	}
 ]

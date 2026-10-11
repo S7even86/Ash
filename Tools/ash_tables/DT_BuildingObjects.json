@@ -8171,5 +8171,277 @@
 				"RowName": "Ash_Build_Anvil"
 			}
 		}
+	},
+	{
+		"Name": "Ash_QuenchTrough",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+			"RowName": "Ash_QuenchTrough"
+		},
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/QuenchTrough/BP_AshQuenchTrough.BP_AshQuenchTrough_C'",
+		"Icon": "None",
+		"Description": "",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Washtub.SM_Washtub'",
+		"DestructibleClass": "None",
+		"MaxDurability": 400,
+		"CanBeDamaged": true,
+		"UseMeshSockets": false,
+		"CorrectMeshTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		},
+		"BuildingBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"UpgradeObject":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"UpgradeBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairFactor": 1,
+		"RotateByNormal": true,
+		"Handles":
+		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_QuenchTrough"
+			}
+		}
+	},
+	{
+		"Name": "Ash_Bellows",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+			"RowName": "Ash_Bellows"
+		},
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/Bellows/BP_AshBellows.BP_AshBellows_C'",
+		"Icon": "None",
+		"Description": "",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldBellows/SM_OldBellows.SM_OldBellows'",
+		"DestructibleClass": "None",
+		"MaxDurability": 400,
+		"CanBeDamaged": true,
+		"UseMeshSockets": false,
+		"CorrectMeshTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		},
+		"BuildingBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"UpgradeObject":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"UpgradeBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairFactor": 1,
+		"RotateByNormal": true,
+		"Handles":
+		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Bellows"
+			}
+		}
+	},
+	{
+		"Name": "Ash_Forge",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+			"RowName": "Ash_Forge"
+		},
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/Forge/BP_AshForge.BP_AshForge_C'",
+		"Icon": "None",
+		"Description": "",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Meshes/Furnace/SM_Furnace_Low.SM_Furnace_Low'",
+		"DestructibleClass": "None",
+		"MaxDurability": 900,
+		"CanBeDamaged": true,
+		"UseMeshSockets": false,
+		"CorrectMeshTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		},
+		"BuildingBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"UpgradeObject":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"UpgradeBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairFactor": 1,
+		"RotateByNormal": true,
+		"Handles":
+		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Forge"
+			}
+		}
+	},
+	{
+		"Name": "Ash_Grindstone",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+			"RowName": "Ash_Grindstone"
+		},
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/Grindstone/BP_AshGrindstone.BP_AshGrindstone_C'",
+		"Icon": "None",
+		"Description": "",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/GrindWheel/S_GrindWheel.S_GrindWheel'",
+		"DestructibleClass": "None",
+		"MaxDurability": 600,
+		"CanBeDamaged": true,
+		"UseMeshSockets": false,
+		"CorrectMeshTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		},
+		"BuildingBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"UpgradeObject":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"UpgradeBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairFactor": 1,
+		"RotateByNormal": true,
+		"Handles":
+		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Grindstone"
+			}
+		}
 	}
 ]

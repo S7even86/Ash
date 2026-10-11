@@ -52,7 +52,8 @@ def station_mesh(row, p):
 jobs += [(row, station_mesh(row, p)) for row, p in PLAN.items()]
 only = sys.argv[1].split(",") if len(sys.argv) > 1 and sys.argv[1] and not sys.argv[1].startswith("--") else None
 if only:
-    jobs = [j for j in jobs if j[0] in only]
+    # Zeile=/Game/Modellpfad rendert ein Modell ohne Tabellen-Eintrag (z. B. Bau-Gegenstände der Schmiede-Erweiterungen, 11.10.)
+    jobs = [j for j in jobs if j[0] in only] + [tuple(o.split("=", 1)) for o in only if "=" in o]
 unreal.SystemLibrary.execute_console_command(world, "r.Streaming.FullyLoadUsedTextures 1")
 rt = rl.create_render_target2d(world, SIZE, SIZE, unreal.TextureRenderTargetFormat.RTF_RGBA8)
 

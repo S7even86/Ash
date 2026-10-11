@@ -113,6 +113,10 @@ Ash_Recipe_IronIngot,3,Schmieden,1,Start,5.0,Einfach,Anvil,g13
 Ash_Recipe_Anvil,2,Holz,2,Beruf,20.0,Einfach,Workbench,g13
 Ash_Recipe_SteelLump,4,Schmieden,3,Beruf,40.0,Einfach,Furnace,g13
 Ash_Recipe_SteelIngot,4,Schmieden,3,Beruf,40.0,Einfach,Anvil,g13
+Ash_Recipe_QuenchTrough,2,Schmieden,2,Beruf,20.0,Einfach,Character/Workbench,g13
+Ash_Recipe_Bellows,3,Schmieden,3,Beruf,30.0,Einfach,Character/Workbench,g13
+Ash_Recipe_Forge,3,Schmieden,3,Beruf,30.0,Einfach,Character/Workbench,g13
+Ash_Recipe_Grindstone,2,Schmieden,1,Start,5.0,Einfach,Character/Workbench,g13
 Workbench_MetalHatchet,3,,0,Raus,0.0,Einfach,,g14
 Workbench_MetalPickaxe,3,,0,Raus,0.0,Einfach,,g14
 Workbench_Shovel,3,,0,Raus,0.0,Einfach,,g14

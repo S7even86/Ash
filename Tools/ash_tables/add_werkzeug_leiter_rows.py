@@ -126,3 +126,21 @@ for r, m in (("Ash_Handle_Wood", H + "Wood"), ("Ash_Handle_Oak", H + "Oak"), ("A
              ("Ammo_Arrow_Iron", "/Game/Ash/Items/Arrow/SM_AshArrow_Iron"), ("Ammo_Arrow_Steel", "/Game/Ash/Items/Arrow/SM_AshArrow_Steel")):
     rows.append([r, m, "", "", "", "", "", "", "nur am Boden", ""])
 append("ash_meshes.csv", rows)
+
+# ---- Task 4: Erweiterungen + Schleifstein (Bauzeile, Bau-Gegenstand, Werkbank-Rezept)
+PARTS = [  # Teil, Name, Beschreibung, Modell (Objekt-Pfad), Kosten, Haltbarkeit
+    ("QuenchTrough", "Löschtrog", "Zuber mit Wasser zum Abschrecken. Neben dem Amboss: Eisen-Stufe.",
+     "/Game/Vendor/FantasyBundle/Meshes/SM_Washtub.SM_Washtub", "Component_Wood:10;Component_Plank:2;Ash_Copper_Ingot:2", 400),
+    ("Bellows", "Blasebalg", "Facht das Feuer an. Neben dem Amboss: Stahl-Stufe.",
+     "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldBellows/SM_OldBellows.SM_OldBellows", "Component_Wood:10;Ash_Leather:4;Component_IronIngot:2", 400),
+    ("Forge", "Esse", "Heiße Glut für Stahl. Neben dem Schmelzofen: Stahlklumpen.",
+     "/Game/Vendor/MedievalGameEnvironment/Meshes/Furnace/SM_Furnace_Low.SM_Furnace_Low", "Component_Stone:25;Component_IronIngot:4;Component_Coal:10", 900),
+    ("Grindstone", "Schleifstein", "Schärft Klingen: +10 % Schaden für die nächsten 50 Treffer.",
+     "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/GrindWheel/S_GrindWheel.S_GrindWheel", "Component_Stone:10;Component_Wood:5;Ash_Copper_Ingot:2", 600),
+]
+append("ash_building_slice.csv", [[f"Ash_{p}", "Building_Decoration_Pot_002", n, f"/Game/Ash/Items/{p}/BP_Ash{p}.BP_Ash{p}_C", m,
+                                   f"/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_{p}", dur, f"Ash_Build_{p}", 0, "1;1;1", "True"] for p, n, d, m, c, dur in PARTS])
+append("ash_items_slice.csv", [[f"Ash_Build_{p}", "Building_Campfire", n, d, "T_Icon_Ore", 1, 8, "", "", "", "", "", "", f"Ash_{p}", "",
+                                "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"] for p, n, d, m, c, dur in PARTS])
+append("ash_recipes_slice.csv", [[f"Ash_Recipe_{p}", "Workbench", f"Ash_Build_{p}", 1, c, 20, 15, ""] for p, n, d, m, c, dur in PARTS])
+append("ash_recipe_extra.csv", [[f"Ash_Recipe_{p}", "g13", "Character/Workbench"] for p, n, d, m, c, dur in PARTS])

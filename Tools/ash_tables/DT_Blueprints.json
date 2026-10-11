@@ -23883,7 +23883,7 @@
 		"Name": "Ash_Recipe_CopperHatchet_Gut",
 		"ID": "Ash_Recipe_CopperHatchet_Gut",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHatchet.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet.T_AshIcon_Tool_CopperHatchet'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet_Gut.T_AshIcon_Tool_CopperHatchet_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -23965,7 +23965,7 @@
 		"Name": "Ash_Recipe_CopperHatchet_Meister",
 		"ID": "Ash_Recipe_CopperHatchet_Meister",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHatchet.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet.T_AshIcon_Tool_CopperHatchet'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet_Meister.T_AshIcon_Tool_CopperHatchet_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -24047,7 +24047,7 @@
 		"Name": "Ash_Recipe_CopperPickaxe_Gut",
 		"ID": "Ash_Recipe_CopperPickaxe_Gut",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperPickaxe.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe.T_AshIcon_Tool_CopperPickaxe'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe_Gut.T_AshIcon_Tool_CopperPickaxe_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -24129,7 +24129,7 @@
 		"Name": "Ash_Recipe_CopperPickaxe_Meister",
 		"ID": "Ash_Recipe_CopperPickaxe_Meister",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperPickaxe.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe.T_AshIcon_Tool_CopperPickaxe'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe_Meister.T_AshIcon_Tool_CopperPickaxe_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -24211,7 +24211,7 @@
 		"Name": "Ash_Recipe_CopperKnife_Gut",
 		"ID": "Ash_Recipe_CopperKnife_Gut",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperKnife.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper.T_AshIcon_Ash_Knife_Copper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper_Gut.T_AshIcon_Ash_Knife_Copper_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -24299,7 +24299,7 @@
 		"Name": "Ash_Recipe_CopperKnife_Meister",
 		"ID": "Ash_Recipe_CopperKnife_Meister",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperKnife.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper.T_AshIcon_Ash_Knife_Copper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper_Meister.T_AshIcon_Ash_Knife_Copper_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -28827,6 +28827,342 @@
 				{
 					"TagName": "EasyRPG.Items.Tool"
 				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_QuenchTrough",
+		"ID": "Ash_Recipe_QuenchTrough",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_QuenchTrough.Desc\", \"Zuber mit Wasser zum Abschrecken. Neben dem Amboss: Eisen-Stufe.\")",
+		"Icon": "None",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_QuenchTrough"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Plank"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Bellows",
+		"ID": "Ash_Recipe_Bellows",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Bellows.Desc\", \"Facht das Feuer an. Neben dem Amboss: Stahl-Stufe.\")",
+		"Icon": "None",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Bellows"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Leather"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Forge",
+		"ID": "Ash_Recipe_Forge",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Forge.Desc\", \"Heiße Glut für Stahl. Neben dem Schmelzofen: Stahlklumpen.\")",
+		"Icon": "None",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Forge"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 25,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Coal"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Grindstone",
+		"ID": "Ash_Recipe_Grindstone",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Grindstone.Desc\", \"Schärft Klingen: +10 % Schaden für die nächsten 50 Treffer.\")",
+		"Icon": "None",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Grindstone"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
 				{
 					"TagName": "EasyRPG.Items"
 				},

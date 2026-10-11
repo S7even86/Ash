@@ -36,3 +36,7 @@ Ash_Recipe_SteelKnife,g14,Anvil
 Ash_Recipe_SteelHoe,g14,Anvil
 Ash_Recipe_SteelHammer,g14,Anvil
 Ash_Recipe_ArrowSteel,g07,Anvil
+Ash_Recipe_QuenchTrough,g13,Character/Workbench
+Ash_Recipe_Bellows,g13,Character/Workbench
+Ash_Recipe_Forge,g13,Character/Workbench
+Ash_Recipe_Grindstone,g13,Character/Workbench
