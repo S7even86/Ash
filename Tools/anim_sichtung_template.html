@@ -1,0 +1,198 @@
+<title>Ash Animations-Sichtung</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: Arbeitsliste – Kopf mit Fortschritt, Filterleiste, je Haltung aufklappbare Plätze mit Urteils-Knöpfen */
+:root {
+  --bg: #eef0ec; --panel: #f8f9f6; --ink: #1f2420; --muted: #5d665e; --line: #d3d8d0;
+  --moss: #3f6b34; --moss-soft: #dfe9d8; --ember: #b4481f; --ember-soft: #f4ddd2;
+  --sand: #8a6d1e; --sand-soft: #f1e8cc; --sky: #2f6fb3; --sky-soft: #dde8f4; --chip: #e4e8e1; --focus: #2f6fb3;
+  --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --bg: #161a17; --panel: #1f2420; --ink: #e7ebe4; --muted: #9aa597; --line: #333b34;
+  --moss: #8cc27a; --moss-soft: #263a22; --ember: #f08a5d; --ember-soft: #3d2419; --sand: #d9b85c; --sand-soft: #3a3118;
+  --sky: #7fb2ea; --sky-soft: #1d2b3a; --chip: #2a302b; --focus: #7fb2ea; } }
+:root[data-theme="dark"] {
+  color-scheme: dark; --bg: #161a17; --panel: #1f2420; --ink: #e7ebe4; --muted: #9aa597; --line: #333b34;
+  --moss: #8cc27a; --moss-soft: #263a22; --ember: #f08a5d; --ember-soft: #3d2419; --sand: #d9b85c; --sand-soft: #3a3118;
+  --sky: #7fb2ea; --sky-soft: #1d2b3a; --chip: #2a302b; --focus: #7fb2ea; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); margin: 0; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 48px; display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; font-weight: 700; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; background: var(--bg); padding-block: 8px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.progress { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.meter { flex: 1 1 200px; height: 8px; background: var(--chip); border-radius: 99px; overflow: hidden; min-width: 0; }
+.meter i { display: block; height: 100%; background: var(--moss); width: 0; transition: width .3s; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, input[type=search], input[type=text] { font: inherit; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; min-width: 0; }
+label.chk { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+.status { font-size: .85rem; color: var(--muted); }
+details.halt { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+details.halt > summary { cursor: pointer; padding: 10px 14px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; list-style: none; font: 600 1.15rem var(--display); }
+details.halt > summary::-webkit-details-marker { display: none; }
+details.halt > summary::before { content: "▸"; color: var(--muted); }
+details.halt[open] > summary::before { content: "▾"; }
+.halt .cnt { font: 400 .9rem var(--body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.place { border-top: 1px solid var(--line); padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 20px; }
+@media (max-width: 760px) { .place { grid-template-columns: minmax(0, 1fr); } }
+.place h3 { font-size: 1.05rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lbl { font: 600 .75rem var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.names { display: flex; flex-wrap: wrap; gap: 4px; }
+.nm { font: .8rem var(--mono); background: var(--chip); border-radius: 4px; padding: 1px 6px; word-break: break-all; }
+.none { color: var(--ember); font-size: .9rem; }
+details.cands > summary { cursor: pointer; color: var(--sky); font-size: .9rem; }
+.packs { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-height: 320px; overflow: auto; padding-right: 4px; }
+.pack b { font: 600 .85rem var(--display); }
+.cand { font: .8rem var(--mono); background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 4px; padding: 1px 6px; cursor: pointer; text-align: left; word-break: break-all; }
+.cand:hover { border-color: var(--sky); }
+.cand[aria-pressed="true"] { background: var(--sky-soft); border-color: var(--sky); color: var(--sky); }
+.verdict { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vb { font: 600 .85rem var(--display); letter-spacing: .03em; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.vb[aria-pressed="true"][data-v="behalten"] { background: var(--moss-soft); border-color: var(--moss); color: var(--moss); }
+.vb[aria-pressed="true"][data-v="ersetzen"] { background: var(--sky-soft); border-color: var(--sky); color: var(--sky); }
+.vb[aria-pressed="true"][data-v="weg"] { background: var(--chip); border-color: var(--muted); color: var(--muted); }
+.vb[aria-pressed="true"][data-v="luecke"] { background: var(--ember-soft); border-color: var(--ember); color: var(--ember); }
+.pill { display: inline-block; font: 600 .72rem var(--body); padding: 1px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); }
+.pill.done { background: var(--moss-soft); color: var(--moss); }
+.note { width: 100%; }
+.chosen { font-size: .85rem; color: var(--sky); }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.topf .place { grid-template-columns: minmax(0, 1fr); }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Ash Animations-Sichtung</h1>
+    <p class="lead">Jeder Platz ist eine Aktion einer Haltung, zum Beispiel „Schwert · Block“. Links steht, was Ash heute spielt, rechts stehen alle passenden Animationen aus deinen Quellen. Gib jedem Platz ein Urteil. Wir gehen das zusammen durch: Ich öffne dir zu jedem Platz die Animationen im Editor.</p>
+    <p class="lead" id="srcnote"></p>
+  </header>
+  <div class="bar">
+    <div class="progress"><b id="prog-txt">–</b><div class="meter"><i id="prog-bar"></i></div><span class="status" id="db-state">Speicher wird verbunden …</span></div>
+    <div class="filters">
+      <label for="f-h" class="status">Haltung</label><select id="f-h"><option value="">alle</option></select>
+      <input id="f-q" type="search" placeholder="Animation oder Platz suchen">
+      <label class="chk" for="f-open"><input type="checkbox" id="f-open"> nur offene</label>
+    </div>
+  </div>
+  <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+  <h2 style="margin-top:12px">Topf: noch keinem Platz zugeordnet</h2>
+  <p class="lead">Diese Quell-Animationen passen zu keinem Platz. Pro Gruppe: „brauchen wir nicht“ oder „neuer Platz“ (dann schreib in die Notiz, wofür).</p>
+  <div id="topf" class="topf" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sid = s => s.normalize("NFKD").replace(/[^A-Za-z0-9_\-]/g, "-").replace(/-+/g, "-").slice(0, 150);
+const V = [["behalten", "behalten"], ["ersetzen", "ersetzen durch …"], ["weg", "weg"], ["luecke", "Lücke (fehlt)"]];
+const TV = [["unnoetig", "brauchen wir nicht"], ["neu", "neuer Platz"], ["spaeter", "später"]];
+const urteile = {}, topfU = {};
+let db = null, writable = true;
+
+$("#srcnote").textContent = `${DATA.n_cur} aktuelle Ash-Animationen und ${DATA.n_src} Quell-Animationen sind eingeordnet. Davon gehören ${DATA.gasp_files} GASP-Dateien zur Bewegungs-Datenbank (ein Kandidat „GASP“ bei den Bewegungs-Plätzen).`;
+const hs = [...new Set(DATA.places.map(p => p.h))];
+$("#f-h").innerHTML += hs.map(h => `<option>${esc(h)}</option>`).join("");
+
+function placeHTML(p) {
+  const u = urteile[sid(p.id)] || {};
+  const packs = {};
+  p.cand.forEach(([pk, n]) => (packs[pk] ??= []).push(n));
+  const cur = p.cur.length ? `<div class="names">${p.cur.map(n => `<span class="nm">${esc(n)}</span>`).join("")}</div>` : `<span class="none">Ash hat hier heute nichts.</span>`;
+  const cands = p.cand.length ? `<details class="cands"${u.urteil === "ersetzen" ? " open" : ""}><summary>${p.cand.length} Kandidaten aus ${Object.keys(packs).length} Paketen</summary><div class="packs">${
+    Object.entries(packs).map(([pk, ns]) => `<div class="pack"><b>${esc(pk)}</b> <span class="status">${ns.length}</span><div class="names">${
+      ns.map(n => `<button class="cand" data-p="${esc(p.id)}" data-k="${esc(pk + " | " + n)}" aria-pressed="${u.kandidat === pk + " | " + n}">${esc(n)}</button>`).join("")}</div></div>`).join("")}</div></details>` : `<span class="none">Keine Quelle hat dafür etwas.</span>`;
+  return `<div class="place" id="pl-${esc(sid(p.id))}">
+    <div class="col"><h3>${esc(p.p)} <span class="pill ${u.urteil ? "done" : ""}">${u.urteil ? esc(V.find(v => v[0] === u.urteil)?.[1] || u.urteil) : "offen"}</span></h3>
+      <span class="lbl">Heute in Ash</span>${cur}
+      <div class="verdict">${V.map(([v, t]) => `<button class="vb" data-p="${esc(p.id)}" data-v="${v}" aria-pressed="${u.urteil === v}" ${writable ? "" : "disabled"}>${t}</button>`).join("")}</div>
+      ${u.kandidat ? `<span class="chosen">gewählt: ${esc(u.kandidat)}</span>` : ""}
+      <input class="note" type="text" id="n-${esc(sid(p.id))}" data-p="${esc(p.id)}" placeholder="Notiz (optional)" value="${esc(u.notiz || "")}" ${writable ? "" : "disabled"}>
+    </div>
+    <div class="col"><span class="lbl">Kandidaten aus deinen Quellen</span>${cands}</div>
+  </div>`;
+}
+
+function render() {
+  const fh = $("#f-h").value, q = $("#f-q").value.trim().toLowerCase(), onlyOpen = $("#f-open").checked;
+  const keepOpen = new Set([...document.querySelectorAll("details.halt[open]")].map(d => d.dataset.h));
+  const groups = {};
+  DATA.places.forEach(p => {
+    if (fh && p.h !== fh) return;
+    if (onlyOpen && urteile[sid(p.id)]?.urteil) return;
+    if (q && !(p.p.toLowerCase().includes(q) || p.h.toLowerCase().includes(q) || p.cur.some(n => n.toLowerCase().includes(q)) || p.cand.some(c => c[1].toLowerCase().includes(q)))) return;
+    (groups[p.h] ??= []).push(p);
+  });
+  $("#list").innerHTML = Object.entries(groups).map(([h, ps]) => {
+    const all = DATA.places.filter(p => p.h === h), done = all.filter(p => urteile[sid(p.id)]?.urteil).length;
+    return `<details class="halt" data-h="${esc(h)}"${keepOpen.has(h) || fh || q ? " open" : ""}><summary>${esc(h)} <span class="cnt">${done} von ${all.length} gesichtet</span></summary>${ps.map(placeHTML).join("")}</details>`;
+  }).join("") || `<p class="lead">Kein Platz passt zum Filter.</p>`;
+  $("#topf").innerHTML = Object.entries(DATA.rest).map(([g, ns]) => {
+    const u = topfU[sid(g)] || {};
+    return `<details class="halt"><summary>${esc(g)} <span class="cnt">${ns.length}</span> <span class="pill ${u.urteil ? "done" : ""}">${u.urteil ? esc(TV.find(v => v[0] === u.urteil)?.[1]) : "offen"}</span></summary>
+      <div class="place"><div class="col"><div class="names">${ns.map(n => `<span class="nm">${esc(n)}</span>`).join("")}</div>
+      <div class="verdict">${TV.map(([v, t]) => `<button class="vb tv" data-g="${esc(g)}" data-v="${v}" aria-pressed="${u.urteil === v}" ${writable ? "" : "disabled"}>${t}</button>`).join("")}</div>
+      <input class="note tn" type="text" id="tn-${esc(sid(g))}" data-g="${esc(g)}" placeholder="Notiz (optional)" value="${esc(u.notiz || "")}" ${writable ? "" : "disabled"}></div></div></details>`;
+  }).join("");
+  const total = DATA.places.length + Object.keys(DATA.rest).length;
+  const done = DATA.places.filter(p => urteile[sid(p.id)]?.urteil).length + Object.keys(DATA.rest).filter(g => topfU[sid(g)]?.urteil).length;
+  $("#prog-txt").textContent = `${done} von ${total} gesichtet`;
+  $("#prog-bar").style.width = `${Math.round(100 * done / total)}%`;
+}
+
+async function save(col, id, patch, store) {
+  const cur = { ...(store[id] || {}), ...patch, t: new Date().toISOString() };
+  store[id] = cur;
+  render();
+  if (!db) { $("#db-state").textContent = "Nicht gespeichert: der Speicher ist in dieser Ansicht nicht verfügbar."; return; }
+  try { await db.collection(col).doc(id).set(cur); $("#db-state").textContent = "gespeichert"; }
+  catch (e) {
+    if (e?.code === "invalid_argument") { writable = false; render(); }
+    $("#db-state").textContent = `Nicht gespeichert (${e?.code || "Fehler"}). Seite neu laden und nochmal klicken.`;
+  }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || !writable) return;
+  if (b.classList.contains("tv")) return save("topf", sid(b.dataset.g), { gruppe: b.dataset.g, urteil: b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.v }, topfU);
+  if (b.classList.contains("vb")) {
+    const id = sid(b.dataset.p), u = urteile[id] || {};
+    const v = u.urteil === b.dataset.v ? "" : b.dataset.v;
+    return save("urteile", id, { platz: b.dataset.p, urteil: v, kandidat: v === "ersetzen" ? (u.kandidat || "") : "" }, urteile);
+  }
+  if (b.classList.contains("cand")) {
+    const id = sid(b.dataset.p), u = urteile[id] || {};
+    const k = u.kandidat === b.dataset.k ? "" : b.dataset.k;
+    return save("urteile", id, { platz: b.dataset.p, urteil: k ? "ersetzen" : (u.urteil === "ersetzen" ? "" : u.urteil || ""), kandidat: k }, urteile);
+  }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.classList.contains("tn")) return save("topf", sid(el.dataset.g), { gruppe: el.dataset.g, notiz: el.value }, topfU);
+  if (el.classList.contains("note")) return save("urteile", sid(el.dataset.p), { platz: el.dataset.p, notiz: el.value }, urteile);
+});
+["#f-h", "#f-q", "#f-open"].forEach(s => $(s).addEventListener("input", render));
+render();
+
+(async () => {
+  try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+  if (!db) { $("#db-state").textContent = "Speicher nicht verfügbar: Urteile werden in dieser Ansicht nicht gespeichert."; return; }
+  $("#db-state").textContent = "verbunden";
+  const sub = (col, store) => db.collection(col).onSnapshot(snap => {
+    snap.docs.forEach(d => { store[d.id] = d.data(); });
+    snap.docChanges().filter(c => c.type === "removed").forEach(c => delete store[c.doc.id]);
+    // laufende Eingabe nicht überschreiben
+    if (!document.activeElement?.classList?.contains("note")) render();
+  }, err => { $("#db-state").textContent = `Speicher-Verbindung verloren (${err.code}). Seite neu laden.`; });
+  sub("urteile", urteile);
+  sub("topf", topfU);
+})();
+</script>

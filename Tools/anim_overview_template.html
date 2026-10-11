@@ -1,0 +1,221 @@
+<title>Ash Animationen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: Arbeitsseite wie die Abnahme-Seite – Kopf mit Zahlen, Reiter, darunter Listen/Tabellen in einer Spalte */
+:root {
+  --bg: #eef0ec; --panel: #f8f9f6; --ink: #1f2420; --muted: #5d665e; --line: #d3d8d0;
+  --moss: #3f6b34; --moss-soft: #dfe9d8; --ember: #b4481f; --ember-soft: #f4ddd2;
+  --sand: #8a6d1e; --sand-soft: #f1e8cc; --chip: #e4e8e1; --focus: #2f6fb3;
+  --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --bg: #161a17; --panel: #1f2420; --ink: #e7ebe4; --muted: #9aa597; --line: #333b34;
+  --moss: #8cc27a; --moss-soft: #263a22; --ember: #f08a5d; --ember-soft: #3d2419; --sand: #d9b85c; --sand-soft: #3a3118; --chip: #2a302b; --focus: #7fb2ea; } }
+:root[data-theme="dark"] {
+  color-scheme: dark; --bg: #161a17; --panel: #1f2420; --ink: #e7ebe4; --muted: #9aa597; --line: #333b34;
+  --moss: #8cc27a; --moss-soft: #263a22; --ember: #f08a5d; --ember-soft: #3d2419; --sand: #d9b85c; --sand-soft: #3a3118; --chip: #2a302b; --focus: #7fb2ea; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); margin: 0; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 48px; display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: .01em; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; max-width: 70ch; }
+.lead { color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.stat b { font-family: var(--display); font-size: 1.6rem; display: block; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .85rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 8px; z-index: 2; }
+.tabs button { font: 600 .95rem var(--display); letter-spacing: .03em; text-transform: uppercase; background: none; border: 1px solid transparent; color: var(--muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); background: var(--panel); border-color: var(--line); }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters select, .filters input { font: inherit; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+.filters input { flex: 1 1 200px; min-width: 0; }
+.count { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+details.grp { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+details.grp > summary { cursor: pointer; padding: 10px 14px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; list-style: none; }
+details.grp > summary::-webkit-details-marker { display: none; }
+details.grp > summary::before { content: "▸"; color: var(--muted); }
+details.grp[open] > summary::before { content: "▾"; }
+.grp-name { font: 600 1.05rem var(--display); }
+.kinds { color: var(--muted); font-size: .85rem; }
+.tbl { overflow-x: auto; border-top: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .78rem var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+td.name { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .82rem; word-break: break-all; }
+td.via { color: var(--muted); font-size: .82rem; }
+.pill { display: inline-block; font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+.st-ash { background: var(--moss-soft); color: var(--moss); }
+.st-geplant { background: var(--sand-soft); color: var(--sand); }
+.st-rest { background: var(--chip); color: var(--muted); }
+.st-ok { background: var(--moss-soft); color: var(--moss); }
+.st-teils { background: var(--sand-soft); color: var(--sand); }
+.st-fehlt { background: var(--ember-soft); color: var(--ember); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card ul, .card ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 75ch; }
+.note { border-left: 3px solid var(--ember); padding-left: 10px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.cols > * { min-width: 0; }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Ash Animationen</h1>
+    <p class="lead">Bestandsaufnahme für das Animations-Kapitel (11.10.2026): jede Animation, die eine Figur, ein Animations-Blueprint oder eine Animations-Tabelle in Ash erreicht, dazu die Quellen im Lager und bei Fab und was noch fehlt.</p>
+  </header>
+  <section class="stats" id="stats"></section>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="benutzt" aria-selected="true">Benutzt</button>
+    <button role="tab" data-tab="quellen" aria-selected="false">Quellen</button>
+    <button role="tab" data-tab="fehlt" aria-selected="false">Was fehlt</button>
+    <button role="tab" data-tab="bogen" aria-selected="false">Bogen</button>
+    <button role="tab" data-tab="fragen" aria-selected="false">Fragen</button>
+  </nav>
+
+  <section id="tab-benutzt" class="tabpane" style="display:flex;flex-direction:column;gap:12px">
+    <div class="filters">
+      <label for="f-who" class="count">Figur</label>
+      <select id="f-who"></select>
+      <label for="f-st" class="count">Status</label>
+      <select id="f-st">
+        <option value="">alle</option><option value="ash">Ash nutzt</option><option value="geplant">geplant</option><option value="rest">ESRPG-Rest</option>
+      </select>
+      <input id="f-q" type="search" placeholder="Name suchen, z. B. Sword, Jump, Hit">
+      <span class="count" id="f-count"></span>
+    </div>
+    <p class="count">„Ash nutzt“: Ash hat Gegenstände mit dieser Haltung oder die Aktion läuft im Spiel. „ESRPG-Rest“: Schusswaffen, Bomben usw. ohne Ash-Gegenstand. Der Weg zeigt, wer die Animation abspielt: Tabelle (Zeile), Animations-Blueprint oder Mischraum (Blendspace).</p>
+    <div id="groups" style="display:flex;flex-direction:column;gap:8px"></div>
+  </section>
+
+  <section id="tab-quellen" class="tabpane" hidden style="flex-direction:column;gap:12px">
+    <p class="lead">Alle Animationspakete, die du besitzt. Zahlen aus dem Lager und aus Ash, Fab-Liste vom 06.10. Jede Quelle muss vor der Nutzung auf den MetaHuman umgerechnet werden. Ausnahme ist GASP: Das bleibt auf der eigenen Puppe und wird live umgerechnet.</p>
+    <div class="tbl" style="border:1px solid var(--line);border-radius:8px;background:var(--panel)"><table id="src"></table></div>
+    <div class="card"><h3>Bei Fab gekauft, noch nicht im Lager</h3><ul id="fab"></ul></div>
+  </section>
+
+  <section id="tab-fehlt" class="tabpane" hidden style="flex-direction:column;gap:12px">
+    <p class="lead">Deine Wunschliste aus dem Plan (Animations-Kapitel) und den Handtests gegen die vorhandenen Quellen.</p>
+    <div class="tbl" style="border:1px solid var(--line);border-radius:8px;background:var(--panel)"><table id="gaps"></table></div>
+    <div class="card note"><h3>Wichtigste Lücken</h3>
+      <ul>
+        <li><b>Messer/Dolch:</b> kein eigener Kampf-Satz. Kauf oder ein Satz aus den Werkzeug-Schlägen.</li>
+        <li><b>Trinken kniend am Ufer, Liegen am Boden:</b> passende Pakete hast du bei Fab, sie sind aber noch nicht geladen („Sit, Squat &amp; Kneel“, „Dead Bodies Lying Poses“).</li>
+        <li><b>Bogen-Sehne:</b> eine Frage des Bogen-Modells, nicht der Figur, siehe Reiter Bogen.</li>
+        <li><b>Tauchen</b> und <b>Ziehen/Wegstecken</b> für Einhandschwert und Bogen: keine Quelle.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tab-bogen" class="tabpane" hidden style="flex-direction:column;gap:12px">
+    <p class="lead">Ein Bogen braucht drei Teile, die zusammen laufen: die Figur, die Sehne am Bogen und den Pfeil.</p>
+    <div class="cols">
+      <div class="card"><h3>1 · Figur</h3>
+        <ol>
+          <li>Pfeil aus dem Köcher ziehen</li>
+          <li>auf die Sehne legen</li>
+          <li>spannen und halten, mit Blick hoch und runter über eine Zielhaltung</li>
+          <li>loslassen, dann wieder von vorn</li>
+        </ol>
+        <p>Beim Zielen läuft nur der Oberkörper-Teil. Die Beine kommen von GASP im Modus „Zielen“, so kann man beim Spannen gehen. Quellen: ESRPG-Bogen (Spannen-Start, -Halten, Schuss, Zielhaltung, schon in Ash), Motifect (Anlegen + Spannen, Schnellschuss, Zielen im Gehen; Lizenz klären), „Third Person Archery“ (gekauft, noch nicht geladen).</p>
+      </div>
+      <div class="card"><h3>2 · Sehne und Bogenarme</h3>
+        <p>Dein Bogen ist ein starres Modell, die Sehne kann nicht mitgehen. Drei Wege:</p>
+        <ul>
+          <li><b>Sehne als Linie (schnell):</b> Die Sehne wird aus dem Modell genommen und als dünne Linie von der oberen Spitze über die Zughand zur unteren Spitze neu gezeichnet. Die Bogenarme bleiben gerade. Sieht in Bewegung gut aus und braucht kein Blender.</li>
+          <li><b>Bogen mit Knochen (schön):</b> Wir geben dem Bogen in Blender 3 bis 4 Knochen für Griff, oberen Arm, unteren Arm und Sehne. Ein kleines Bogen-Blueprint biegt die Arme nach einem Spann-Wert von 0 bis 1 und hängt die Sehne an die Zughand.</li>
+          <li><b>Fertiger Bogen:</b> „Third Person Archery“ bringt vermutlich einen Bogen mit Knochen mit. Erst laden und ansehen.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>3 · Pfeil und Takt</h3>
+        <ul>
+          <li>Der Pfeil sitzt beim Ziehen in der rechten Hand und beim Spannen auf der Sehne.</li>
+          <li>Beim Loslassen fliegt das vorhandene Geschoss los, das ist schon gebaut.</li>
+          <li>Zwei Marken in der Animation steuern das: „Pfeil anlegen“ und „Loslassen“. Dazu kommt eine Kurve „Spannen 0–1“, die Sehne und Bogenarme mitnimmt.</li>
+          <li>Ich-Sicht: Die Spann-Haltung muss vor der Kamera gut aussehen, das prüfen wir extra.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card note"><h3>Vorschlag</h3>
+      <p>Erst „Third Person Archery“ ins Lager laden und ansehen. Bringt es einen Bogen mit Knochen und gute Spann-Animationen mit, nehmen wir das. Sonst die schnelle Sehnen-Linie und die Animationen aus ESRPG oder Motifect. Der Speerwurf läuft nach demselben Muster: Ausholen, Loslassen-Marke, Geschoss.</p>
+    </div>
+  </section>
+
+  <section id="tab-fragen" class="tabpane" hidden style="flex-direction:column;gap:12px">
+    <div class="card"><h3>Offene Fragen an dich</h3><ol id="qs"></ol></div>
+    <div class="card"><h3>Nebenbefund aus der GASP-Probe</h3>
+      <p>ESRPG spielt Angriffe über einen eigenen Slot „Shooting“, Blocks über „Blocking“ und Sprünge über „StateSlot“. Für GASP heißt das: Wir behalten das alte Animations-Blueprint als Mischform und ersetzen darin nur die Beine und die Grundbewegung. Sonst müssten alle diese Slots, die 25 Gegenstands-Haltungen und Zustände wie Schlafen oder Angeln neu gebaut werden.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ST = { ash: "Ash nutzt", geplant: "geplant", rest: "ESRPG-Rest" };
+const items = DATA.items;
+
+// Kopfzahlen
+const byWho = {};
+items.forEach(o => { (byWho[o.who] ??= { n: 0, ash: 0 }).n++; if (o.st === "ash") byWho[o.who].ash++; });
+$("#stats").innerHTML = Object.entries(byWho).sort((a, b) => b[1].n - a[1].n)
+  .map(([w, v]) => `<div class="stat"><b>${v.n}</b><span>${esc(w)} · ${v.ash} in Nutzung</span></div>`).join("");
+
+// Reiter
+let tab = "benutzt";
+try { tab = localStorage.getItem("ashanim-tab") || tab; } catch (e) {}
+if (/^#\w+$/.test(location.hash)) tab = location.hash.slice(1);
+function showTab(t) {
+  document.querySelectorAll(".tabpane").forEach(p => { const on = p.id === "tab-" + t; p.hidden = !on; if (on) p.style.display = "flex"; });
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  try { localStorage.setItem("ashanim-tab", t); } catch (e) {}
+}
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+if (!document.getElementById("tab-" + tab)) tab = "benutzt";
+showTab(tab);
+
+// Benutzt
+const whoSel = $("#f-who");
+whoSel.innerHTML = Object.keys(byWho).map(w => `<option ${w.startsWith("Spieler") ? "selected" : ""}>${esc(w)}</option>`).join("") + `<option value="">alle Figuren</option>`;
+function render() {
+  const who = whoSel.value, st = $("#f-st").value, q = $("#f-q").value.trim().toLowerCase();
+  const list = items.filter(o => (!who || o.who === who) && (!st || o.st === st) && (!q || o.n.toLowerCase().includes(q) || o.g.toLowerCase().includes(q)));
+  $("#f-count").textContent = `${list.length} Animationen`;
+  const groups = {};
+  list.forEach(o => (groups[o.g] ??= []).push(o));
+  const order = Object.entries(groups).sort((a, b) => {
+    const ra = { ash: 0, geplant: 1, rest: 2 }[a[1][0].st], rb = { ash: 0, geplant: 1, rest: 2 }[b[1][0].st];
+    return ra - rb || b[1].length - a[1].length;
+  });
+  $("#groups").innerHTML = order.map(([g, arr]) => {
+    const kinds = {};
+    arr.forEach(o => kinds[o.k] = (kinds[o.k] || 0) + 1);
+    const s = arr[0].st;
+    arr.sort((a, b) => a.k.localeCompare(b.k) || a.n.localeCompare(b.n));
+    return `<details class="grp"${order.length <= 3 || q ? " open" : ""}><summary><span class="grp-name">${esc(g)}</span>
+      <span class="pill st-${s}">${ST[s]}</span><span class="count">${arr.length}</span>
+      <span class="kinds">${Object.entries(kinds).map(([k, n]) => `${esc(k)} ${n}`).join(" · ")}</span></summary>
+      <div class="tbl"><table><thead><tr><th>Art</th><th>Name</th><th>Länge s</th><th>Typ</th><th>Weg</th></tr></thead><tbody>
+      ${arr.map(o => `<tr><td>${esc(o.k)}</td><td class="name">${esc(o.n)}</td><td class="num">${esc(o.len)}</td><td>${esc(o.c.replace("AimOffsetBlendSpace", "Zielhaltung").replace("BlendSpace1D", "Mischraum 1D").replace("BlendSpace", "Mischraum").replace("AnimMontage", "Montage").replace("AnimSequence", "Sequenz"))}</td><td class="via">${esc(o.via)}</td></tr>`).join("")}
+      </tbody></table></div></details>`;
+  }).join("") || `<p class="lead">Keine Animation passt zum Filter.</p>`;
+}
+[whoSel, $("#f-st"), $("#f-q")].forEach(el => el.addEventListener("input", render));
+render();
+
+// Quellen
+$("#src").innerHTML = `<thead><tr><th>Quelle</th><th>Wo</th><th>Anzahl</th><th>Skelett</th><th>Lizenz</th><th>Inhalt</th><th>Taugt für</th></tr></thead><tbody>` +
+  DATA.sources.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[4].includes("unklar") || r[4].includes("❓") ? `<span class="pill st-fehlt">${esc(r[4])}</span>` : esc(r[4])}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td></tr>`).join("") + `</tbody>`;
+$("#fab").innerHTML = DATA.fab.map(f => `<li>${esc(f)}</li>`).join("");
+
+// Was fehlt
+$("#gaps").innerHTML = `<thead><tr><th>Bereich</th><th>Wunsch</th><th>Stand</th><th>Quelle / was fehlt</th></tr></thead><tbody>` +
+  DATA.gaps.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td><span class="pill st-${r[2]}">${esc(r[2])}</span></td><td>${esc(r[3])}</td></tr>`).join("") + `</tbody>`;
+$("#qs").innerHTML = DATA.questions.map(q => `<li>${esc(q)}</li>`).join("");
+</script>
