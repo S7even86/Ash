@@ -55,3 +55,32 @@ Probe davor: [2026-10-11-gasp-probe-bericht.md](../analysis/2026-10-11-gasp-prob
 - Zustände `Bombs` (Bombe, Fernzünder, Sprengzünder) und `RangeWeapon` (Schusswaffen, **Armbrust**, leichte Armbrust) aus der Kopie
   löschen? Armbrust behalten oder auch weg?
 - Wasser: Mischform tritt im Wasser 11° geneigt, alte Figur 1° – im Handtest ansehen.
+
+## Was noch an ESRPG hängt (Landkarte für das Kapitel „Eigene Figuren“, Stand 12.10.)
+
+`ABP_AshPlayer_MH` holt alle Spielzustände über ESRPG-Schnittstellen der Figur (`UpdateStateVariables`, `UpdateMovementVariables`,
+`UpdateAimOffset`, gelesen 12.10.):
+
+| ESRPG-Aufruf | liefert | Ersatz-Idee eigene Figur |
+|---|---|---|
+| `BPI_Character.IsAlive_BPI` | lebt (Tod-Zustandsmaschine) | Ash-Lebens-Bauteil, Ereignis „gestorben/am Boden“ |
+| `BPI_PlayerCharacter.GetSleepState_BPI` | schläft | Ash-Schlaf (`AC_AshFatigue`) |
+| `BPI_PlayerCharacter.GetFishingState_BPI` | angelt | später Angeln (aufgeschoben) |
+| `BPI_Character.GetInteractionState_BPI` (Oberkörper, Zustand 15) | Oberkörper-Sperre, Prozedur-Versätze | eigener Aktions-Zustand |
+| `BPI_Character.GetAnimCombatStates_BPI` | Haltung, Block, Zielen, Spannen, geladen, Kampfhaltung | Ash-Waffen-/Haltungs-Bauteil (aus `DT_UsableItems.EquipmentStance`) |
+| `BPI_PlayerCharacter.GetSprintingState_BPI` | sprintet | GASP-Gangart aus Tempo reicht |
+| `BPI_Character.GetAnimAimStates_BPI` | Figur-/Kamera-Drehung für Blick-Versatz | direkt aus Pawn/Controller |
+
+Dazu: `AshGASPMove` liest ESRPGs `ShouldBlocking`, `ShouldAiming`, `IsBlockRotation` (Figur) und überschreibt ESRPGs
+`UpdateCharacterRotation` (`BP_Character_Human`, drehte nur auf dem Server weich zur Kamera). Angriffe/Block/Sprünge kommen weiter als
+ESRPG-Montagen in den Slots `Shooting`, `Blocking`, `StateSlot`. Fußschritte über ESRPGs `BP_FootstepComponent` (links/rechts).
+
+## Jess-Animationen, die der Spieler nicht mehr abspielt (Kandidaten ESRPG-Abbau – nichts gelöscht)
+
+Nur noch in den abgeschalteten Zuständen der `MainStateMachine` von `ABP_AshPlayer_MH` (Liste `Ash/Saved/gasp_tote_anims.json`):
+- Stehen/Gehen: `BS_Jess_IdleRun_{Common,Combat,Bow,Pistol,Rifle,Blunderbuss}_MH`
+- Ducken: `BS_Jess_IdleRun_Crouch_MH`
+- Sprung: je 20 `…Jump_Cycle_MH` / `…Jump_End_MH` (alle Haltungen)
+
+**Achtung:** `ABP_Jess_MH` (Original) und damit evtl. Banditen auf Jess nutzen sie weiter – vor dem Löschen Verweise prüfen.
+Die Oberkörper-Mischräume `BS_Jess_IdleRun_Upper_*_MH` (Gegenstands-Haltungen) bleiben in Benutzung.
