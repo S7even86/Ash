@@ -1,0 +1,610 @@
+{
+ "Kohle": [
+  {
+   "label": "Ash: SM_AshArrow",
+   "name": "SM_AshArrow",
+   "pack": "/Game/Ash/Items/Arrow"
+  },
+  {
+   "label": "Ash: SM_AshArrowBroken_01",
+   "name": "SM_AshArrowBroken_01",
+   "pack": "/Game/Ash/Items/Arrow"
+  },
+  {
+   "label": "Ash: SM_AshArrowBroken_02",
+   "name": "SM_AshArrowBroken_02",
+   "pack": "/Game/Ash/Items/Arrow"
+  },
+  {
+   "label": "FantasyInterior01: SM_Ash_01",
+   "name": "SM_Ash_01",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  },
+  {
+   "label": "FantasyInterior01: SM_Ash_03",
+   "name": "SM_Ash_03",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_CoalA",
+   "name": "SM_CoalA",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/CoalA"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_CoalB",
+   "name": "SM_CoalB",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/CoalB"
+  },
+  {
+   "label": "Dungeon: SM_Charcoal_Pit",
+   "name": "SM_Charcoal_Pit",
+   "pack": "/Game/Vendor/Dungeon/Meshes/Props"
+  }
+ ],
+ "Stoff": [
+  {
+   "label": "FantasyInterior01: SM_Cloth_01_01",
+   "name": "SM_Cloth_01_01",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  },
+  {
+   "label": "FantasyInterior01: SM_Cloth_01_02",
+   "name": "SM_Cloth_01_02",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  },
+  {
+   "label": "FantasyInterior01: SM_Cloth_01_03",
+   "name": "SM_Cloth_01_03",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  },
+  {
+   "label": "UltimateFarming: SM_Cotton",
+   "name": "SM_Cotton",
+   "pack": "/Game/Vendor/UltimateFarming/Meshes"
+  },
+  {
+   "label": "UltimateFarming: SM_Cotton_A",
+   "name": "SM_Cotton_A",
+   "pack": "/Game/Vendor/UltimateFarming/Meshes"
+  },
+  {
+   "label": "UltimateFarming: SM_Cotton_A_Harvested",
+   "name": "SM_Cotton_A_Harvested",
+   "pack": "/Game/Vendor/UltimateFarming/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Fabric",
+   "name": "SM_Fabric",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Fabric01",
+   "name": "SM_Fabric01",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Fabric02",
+   "name": "SM_Fabric02",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "Brushify: S_PotatoSackLeaning_01",
+   "name": "S_PotatoSackLeaning_01",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/PotatoSack"
+  },
+  {
+   "label": "Brushify: S_PotatoSackOpen_01",
+   "name": "S_PotatoSackOpen_01",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/PotatoSack"
+  },
+  {
+   "label": "Modular_MedievalTown_WI: SM_BurlapBag_Clean",
+   "name": "SM_BurlapBag_Clean",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props"
+  },
+  {
+   "label": "Modular_MedievalTown_WI: SM_BurlapBag_Dirty",
+   "name": "SM_BurlapBag_Dirty",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props"
+  },
+  {
+   "label": "Ash: SM_AshLootSack",
+   "name": "SM_AshLootSack",
+   "pack": "/Game/Ash/Items"
+  }
+ ],
+ "Ton": [
+  {
+   "label": "Ash: SM_AshClay",
+   "name": "SM_AshClay",
+   "pack": "/Game/Ash/Items/Resources"
+  },
+  {
+   "label": "Ash: SM_AshClay_Mound",
+   "name": "SM_AshClay_Mound",
+   "pack": "/Game/Ash/Items/Resources"
+  }
+ ],
+ "Stein": [
+  {
+   "label": "ModularLostRuinKit: SM_Debris_Rocks_1",
+   "name": "SM_Debris_Rocks_1",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Nature/Rocks"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Debris_Rocks_2",
+   "name": "SM_Debris_Rocks_2",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Nature/Rocks"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Debris_Rocks_3",
+   "name": "SM_Debris_Rocks_3",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Nature/Rocks"
+  },
+  {
+   "label": "FantasyBundle: SM_EntranceRock",
+   "name": "SM_EntranceRock",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_HexagonRock01",
+   "name": "SM_HexagonRock01",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_HexagonRock02",
+   "name": "SM_HexagonRock02",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "ParagonProps: SM_Agelsjon_Rock_1",
+   "name": "SM_Agelsjon_Rock_1",
+   "pack": "/Game/Vendor/ParagonProps/Agora/Rocks/Meshes"
+  },
+  {
+   "label": "ParagonProps: SM_Agelsjon_Rock_2_WB",
+   "name": "SM_Agelsjon_Rock_2_WB",
+   "pack": "/Game/Vendor/ParagonProps/Agora/Rocks/Meshes"
+  },
+  {
+   "label": "ParagonProps: SM_Agelsjon_Rock_Boulder_1",
+   "name": "SM_Agelsjon_Rock_Boulder_1",
+   "pack": "/Game/Vendor/ParagonProps/Agora/Rocks/Meshes"
+  },
+  {
+   "label": "MAEOakForest: SM_Large_Rock_a",
+   "name": "SM_Large_Rock_a",
+   "pack": "/Game/Vendor/MAEOakForest/Meshes/Environments/Rocks"
+  },
+  {
+   "label": "MAEOakForest: SM_Mossy_Rock_a",
+   "name": "SM_Mossy_Rock_a",
+   "pack": "/Game/Vendor/MAEOakForest/Meshes/Environments/Rocks"
+  },
+  {
+   "label": "MAEOakForest: SM_Mossy_Rock_b",
+   "name": "SM_Mossy_Rock_b",
+   "pack": "/Game/Vendor/MAEOakForest/Meshes/Environments/Rocks"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_GraniteRockAssembly",
+   "name": "SM_GraniteRockAssembly",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/GraniteRockAssembly"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_HovsBeachRock",
+   "name": "SM_HovsBeachRock",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/HovsBeachRock"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_IcelandicBoulder",
+   "name": "SM_IcelandicBoulder",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/IcelandicBoulder"
+  },
+  {
+   "label": "Ash: SM_AshRock_Copper",
+   "name": "SM_AshRock_Copper",
+   "pack": "/Game/Ash/Items/Resources"
+  }
+ ],
+ "Eisenbarren": [
+  {
+   "label": "Ash: SM_AshSteelIngot",
+   "name": "SM_AshSteelIngot",
+   "pack": "/Game/Ash/Items/Steel"
+  },
+  {
+   "label": "Dungeon: SM_Bars",
+   "name": "SM_Bars",
+   "pack": "/Game/Vendor/Dungeon/Meshes/Props"
+  }
+ ],
+ "Holz": [
+  {
+   "label": "MedievalGameEnvironment: SM_BrokenPineStump",
+   "name": "SM_BrokenPineStump",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BrokenPineStump"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_BrokenTreeStump",
+   "name": "SM_BrokenTreeStump",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BrokenTreeStump"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_FirTreeStump",
+   "name": "SM_FirTreeStump",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/FirTreeStump"
+  },
+  {
+   "label": "Brushify: S_WoodLogsPile_01",
+   "name": "S_WoodLogsPile_01",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "Brushify: S_WoodLogsPile_02",
+   "name": "S_WoodLogsPile_02",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "Brushify: S_WoodLogsStacked",
+   "name": "S_WoodLogsStacked",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "MAEOakForest: SM_Mossy_Log_a",
+   "name": "SM_Mossy_Log_a",
+   "pack": "/Game/Vendor/MAEOakForest/Meshes/Environments/Logs"
+  },
+  {
+   "label": "MAEOakForest: SM_Oak_Log_b",
+   "name": "SM_Oak_Log_b",
+   "pack": "/Game/Vendor/MAEOakForest/Meshes/Environments/Logs"
+  },
+  {
+   "label": "MAEOakForest: SM_Oak_Log_c",
+   "name": "SM_Oak_Log_c",
+   "pack": "/Game/Vendor/MAEOakForest/Meshes/Environments/Logs"
+  },
+  {
+   "label": "Ash: S_WoodenLog_01_FoliageType",
+   "name": "S_WoodenLog_01_FoliageType",
+   "pack": "/Game/Ash/World/Regions/Valley"
+  },
+  {
+   "label": "Ash: S_WoodenLog_02_FoliageType",
+   "name": "S_WoodenLog_02_FoliageType",
+   "pack": "/Game/Ash/World/Regions/Valley"
+  },
+  {
+   "label": "Ash: S_WoodenLog_03_FoliageType",
+   "name": "S_WoodenLog_03_FoliageType",
+   "pack": "/Game/Ash/World/Regions/Valley"
+  },
+  {
+   "label": "FantasyInterior01: SM_Firewood_01",
+   "name": "SM_Firewood_01",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  },
+  {
+   "label": "FantasyInterior01: SM_Firewood_02",
+   "name": "SM_Firewood_02",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  },
+  {
+   "label": "FantasyInterior01: SM_Firewood_03",
+   "name": "SM_Firewood_03",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  },
+  {
+   "label": "ParagonProps: SM_TowerTrunk_Temp",
+   "name": "SM_TowerTrunk_Temp",
+   "pack": "/Game/Vendor/ParagonProps/Agora/Props/Meshes"
+  }
+ ],
+ "Brett": [
+  {
+   "label": "Medieval_Environment: SM_MH_02_Wood_Plank_01",
+   "name": "SM_MH_02_Wood_Plank_01",
+   "pack": "/Game/Vendor/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "Medieval_Environment: SM_MH_02_Wood_Plank_02",
+   "name": "SM_MH_02_Wood_Plank_02",
+   "pack": "/Game/Vendor/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "Medieval_Environment: SM_MH_02_Wood_Plank_03",
+   "name": "SM_MH_02_Wood_Plank_03",
+   "pack": "/Game/Vendor/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_Plank_Base1",
+   "name": "SM_Plank_Base1",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Meshes/Houses/House1/Plank/Var"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_WoodenBoard_03_SmallStrut1",
+   "name": "SM_WoodenBoard_03_SmallStrut1",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenBoards/Variations"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_WoodenBoard_03_SmallStrut3",
+   "name": "SM_WoodenBoard_03_SmallStrut3",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenBoards/Variations"
+  },
+  {
+   "label": "Windmills: SM_BarnBackBoards",
+   "name": "SM_BarnBackBoards",
+   "pack": "/Game/Vendor/Windmills/Meshes"
+  },
+  {
+   "label": "Windmills: SM_Barn_TopBoards",
+   "name": "SM_Barn_TopBoards",
+   "pack": "/Game/Vendor/Windmills/Meshes"
+  },
+  {
+   "label": "Windmills: SM_Board4m_01",
+   "name": "SM_Board4m_01",
+   "pack": "/Game/Vendor/Windmills/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Plank3m01",
+   "name": "SM_Plank3m01",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Plank3m02",
+   "name": "SM_Plank3m02",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Planks",
+   "name": "SM_Planks",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "Brushify: S_SignPost_Board_01",
+   "name": "S_SignPost_Board_01",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/SignPost"
+  },
+  {
+   "label": "Brushify: S_WoodPlank_Single_01",
+   "name": "S_WoodPlank_Single_01",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodPlanks"
+  },
+  {
+   "label": "Brushify: S_WoodPlank_Single_02",
+   "name": "S_WoodPlank_Single_02",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodPlanks"
+  }
+ ],
+ "Sand": [
+  {
+   "label": "Dungeon: SM_Skeleton_Pile_00",
+   "name": "SM_Skeleton_Pile_00",
+   "pack": "/Game/Vendor/Dungeon/Meshes/Skeletons"
+  },
+  {
+   "label": "Dungeon: SM_Skeleton_Pile_01",
+   "name": "SM_Skeleton_Pile_01",
+   "pack": "/Game/Vendor/Dungeon/Meshes/Skeletons"
+  },
+  {
+   "label": "Dungeon: SM_Skeleton_Pile_02",
+   "name": "SM_Skeleton_Pile_02",
+   "pack": "/Game/Vendor/Dungeon/Meshes/Skeletons"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Treasure_Pile_1",
+   "name": "SM_Treasure_Pile_1",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Treasure_Pile_2",
+   "name": "SM_Treasure_Pile_2",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Treasure_Pile_3",
+   "name": "SM_Treasure_Pile_3",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures"
+  },
+  {
+   "label": "LakeTown: SM_WoodPileA",
+   "name": "SM_WoodPileA",
+   "pack": "/Game/Vendor/LakeTown/Meshes"
+  },
+  {
+   "label": "LakeTown: SM_WoodPileB",
+   "name": "SM_WoodPileB",
+   "pack": "/Game/Vendor/LakeTown/Meshes"
+  },
+  {
+   "label": "LakeTown: SM_WoodPileC",
+   "name": "SM_WoodPileC",
+   "pack": "/Game/Vendor/LakeTown/Meshes"
+  },
+  {
+   "label": "Brushify: S_WoodLogsPile_01",
+   "name": "S_WoodLogsPile_01",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "Brushify: S_WoodLogsPile_02",
+   "name": "S_WoodLogsPile_02",
+   "pack": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_PileOfChains",
+   "name": "SM_PileOfChains",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/PileOfChains"
+  }
+ ],
+ "Harz": [
+  {
+   "label": "Dungeon: SM_Candle_01",
+   "name": "SM_Candle_01",
+   "pack": "/Game/Vendor/Dungeon/Candles/Meshes"
+  },
+  {
+   "label": "Dungeon: SM_Candle_02",
+   "name": "SM_Candle_02",
+   "pack": "/Game/Vendor/Dungeon/Candles/Meshes"
+  },
+  {
+   "label": "Dungeon: SM_Candle_03",
+   "name": "SM_Candle_03",
+   "pack": "/Game/Vendor/Dungeon/Candles/Meshes"
+  },
+  {
+   "label": "Modular_MedievalTown_WI: SM_Candle_Long",
+   "name": "SM_Candle_Long",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props"
+  },
+  {
+   "label": "Modular_MedievalTown_WI: SM_Candle_Short",
+   "name": "SM_Candle_Short",
+   "pack": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props"
+  },
+  {
+   "label": "FantasyInterior01: SM_CandleHolder_01",
+   "name": "SM_CandleHolder_01",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  }
+ ],
+ "Faser": [
+  {
+   "label": "UltimateFarming: SM_Flax",
+   "name": "SM_Flax",
+   "pack": "/Game/Vendor/UltimateFarming/Meshes"
+  },
+  {
+   "label": "UltimateFarming: SM_Flax_A",
+   "name": "SM_Flax_A",
+   "pack": "/Game/Vendor/UltimateFarming/Meshes"
+  },
+  {
+   "label": "UltimateFarming: SM_Flax_B",
+   "name": "SM_Flax_B",
+   "pack": "/Game/Vendor/UltimateFarming/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Rope",
+   "name": "SM_Rope",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Rope01",
+   "name": "SM_Rope01",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_Rope02",
+   "name": "SM_Rope02",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_RopeBase",
+   "name": "SM_RopeBase",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Meshes/Rope"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_RopeFreys",
+   "name": "SM_RopeFreys",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Meshes/Rope"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_RopeLoop",
+   "name": "SM_RopeLoop",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Meshes/Blockout"
+  },
+  {
+   "label": "Medieval_Environment: SM_MH_02_Rope_01",
+   "name": "SM_MH_02_Rope_01",
+   "pack": "/Game/Vendor/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "Medieval_Environment: SM_MH_02_Rope_02",
+   "name": "SM_MH_02_Rope_02",
+   "pack": "/Game/Vendor/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "Dungeon: SM_Torture_Devices_Rope_00",
+   "name": "SM_Torture_Devices_Rope_00",
+   "pack": "/Game/Vendor/Dungeon/Meshes/Props"
+  }
+ ],
+ "Eisenerz": [
+  {
+   "label": "FantasyBundle: SM_WoodChunks01",
+   "name": "SM_WoodChunks01",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_WoodChunks02",
+   "name": "SM_WoodChunks02",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  },
+  {
+   "label": "FantasyBundle: SM_WoodChunks03",
+   "name": "SM_WoodChunks03",
+   "pack": "/Game/Vendor/FantasyBundle/Meshes"
+  }
+ ],
+ "Federn": [
+  {
+   "label": "FantasyInterior01: SM_Quill_01",
+   "name": "SM_Quill_01",
+   "pack": "/Game/Vendor/FantasyInterior01/Meshes"
+  }
+ ],
+ "Stock": [
+  {
+   "label": "MedievalGameEnvironment: SM_BranchScatter_A",
+   "name": "SM_BranchScatter_A",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Meshes/Blockout"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_Branch_00",
+   "name": "SM_Branch_00",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/Branch"
+  },
+  {
+   "label": "MedievalGameEnvironment: SM_Branch_01",
+   "name": "SM_Branch_01",
+   "pack": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/Branch"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Fol_Stick_1",
+   "name": "SM_Fol_Stick_1",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Nature/Foliage"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Fol_Stick_2",
+   "name": "SM_Fol_Stick_2",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Nature/Foliage"
+  },
+  {
+   "label": "MAEOakForest: SM_Oak_Stick_a",
+   "name": "SM_Oak_Stick_a",
+   "pack": "/Game/Vendor/MAEOakForest/Meshes/Environments/Sticks"
+  }
+ ],
+ "Muenzen": [
+  {
+   "label": "ModularLostRuinKit: SM_Coin_1",
+   "name": "SM_Coin_1",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Coin_2",
+   "name": "SM_Coin_2",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures"
+  },
+  {
+   "label": "ModularLostRuinKit: SM_Coin_3",
+   "name": "SM_Coin_3",
+   "pack": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures"
+  }
+ ]
+}

@@ -1,0 +1,1357 @@
+{
+ "Holz/Baumstamm": {
+  "meshes": {
+   "Ash:Vendor/MAEOakForest": [
+    "SM_Mossy_Log_a",
+    "SM_Oak_Log_b",
+    "SM_Oak_Log_c",
+    "SM_Oak_Log_d",
+    "SM_Oak_Log_d_2",
+    "SMF_Mossy_Oak_Log",
+    "…+3"
+   ],
+   "Lager:InfinityBladeIceLands": [
+    "SM_Env_Ice_Deco2_Log",
+    "SM_Snow_Tree_Dead_Trunk",
+    "SM_Env_Ice_Tree_Trunk_POI",
+    "SM_EnvAssets_Log",
+    "SM_Log_Spikes_1",
+    "SM_Log_Spikes_2",
+    "…+3"
+   ],
+   "Lager:MAEOakForest": [
+    "SM_Mossy_Log_a",
+    "SM_Oak_Log_b",
+    "SM_Oak_Log_c",
+    "SM_Oak_Log_d",
+    "SM_Oak_Log_d_2",
+    "SMF_Mossy_Oak_Log",
+    "…+3"
+   ],
+   "Ash:Vendor/Brushify": [
+    "S_WoodenLog_01",
+    "S_WoodenLog_02",
+    "S_WoodenLog_03",
+    "S_WoodLogsPile_01",
+    "S_WoodLogsPile_02",
+    "S_WoodLogsStacked"
+   ],
+   "Lager:Brushify": [
+    "S_WoodenLog_01",
+    "S_WoodenLog_02",
+    "S_WoodenLog_03",
+    "S_WoodLogsPile_01",
+    "S_WoodLogsPile_02",
+    "S_WoodLogsStacked"
+   ],
+   "Lager:Vendor/Brushify": [
+    "S_WoodenLog_01",
+    "S_WoodenLog_02",
+    "S_WoodenLog_03",
+    "S_WoodLogsPile_01",
+    "S_WoodLogsPile_02",
+    "S_WoodLogsStacked"
+   ],
+   "Ash:Ash": [
+    "S_WoodenLog_01_FoliageType",
+    "S_WoodenLog_02_FoliageType",
+    "S_WoodenLog_03_FoliageType"
+   ],
+   "Ash:Vendor/FantasyInterior01": [
+    "SM_Firewood_01",
+    "SM_Firewood_02",
+    "SM_Firewood_03"
+   ],
+   "Ash:Vendor/LakeTown": [
+    "SM_WoodPileA",
+    "SM_WoodPileB",
+    "SM_WoodPileC"
+   ],
+   "Lager:Vendor/LakeTown": [
+    "SM_WoodPileA",
+    "SM_WoodPileB",
+    "SM_WoodPileC"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SM_MossyLog",
+    "SM_TreeLog"
+   ],
+   "Ash:Vendor/Modular_MedievalTown_WI": [
+    "SM_TimberColumn"
+   ],
+   "Ash:Vendor/ParagonProps": [
+    "SM_TowerTrunk_Temp"
+   ],
+   "Lager:Modular_MedievalTown_WI": [
+    "SM_TimberColumn"
+   ]
+  },
+  "fab_titel": [
+   "Megaplants: Wood Anemone",
+   "Animated Wooden Crate",
+   "Dialogue Tree and Quest System",
+   "Megaplants: Greasewood",
+   "Megascans - Forest Undergrowth",
+   "Megascans: Forest Floors Vol. 2",
+   "Megascans: Forest Floors Vol. 1",
+   "Megascans - Forest Path",
+   "Stylized Log Cabin",
+   "Stylized Spruce Forest",
+   "4K Materials: Wood Flooring Vol.02",
+   "4K Materials: Wood Flooring Vol.01",
+   "temperate Vegetation: Spruce Forest",
+   "Forest Landscape Materials Vol.I",
+   "Forest Landscape Materials Vol. II",
+   "Winter Forest",
+   "Stone Pine Forest",
+   "AI for NPC, MetaHuman - Dialog, actions and general intelligence - by Convai",
+   "Wet Flatwoods Habitat Brush",
+   "Scrubby Flatwoods Habitat Brush"
+  ]
+ },
+ "Brett/Planke": {
+  "meshes": {
+   "Ash:Vendor/Windmills": [
+    "SM_BarnBackBoards",
+    "SM_Barn_TopBoards",
+    "SM_Barn_TopBoardsWindowHole",
+    "SM_Board4m_01",
+    "SM_Board4m_02",
+    "SM_Board4m_03",
+    "…+14"
+   ],
+   "Lager:Vendor/Windmills": [
+    "SM_BarnBackBoards",
+    "SM_Barn_TopBoards",
+    "SM_Barn_TopBoardsWindowHole",
+    "SM_Board4m_01",
+    "SM_Board4m_02",
+    "SM_Board4m_03",
+    "…+14"
+   ],
+   "Lager:Windmills": [
+    "SM_BarnBackBoards",
+    "SM_Barn_TopBoards",
+    "SM_Barn_TopBoardsWindowHole",
+    "SM_Board4m_01",
+    "SM_Board4m_02",
+    "SM_Board4m_03",
+    "…+14"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SM_WoodenPlankBent2",
+    "SM_WoodenPlankCut",
+    "SM_WoodenPlankS_02",
+    "SM_WoodenPlankS_03",
+    "SM_WoodenPlank_01",
+    "SM_WoodenBoard_03_SmallStrut1",
+    "…+13"
+   ],
+   "Ash:Vendor/Medieval_Environment": [
+    "SM_MH_02_Wood_Plank_01",
+    "SM_MH_02_Wood_Plank_02",
+    "SM_MH_02_Wood_Plank_03",
+    "SM_MH_02_Wood_Plank_04",
+    "SM_MH_02_Wood_Plank_05",
+    "SM_MH_02_Wood_Plank_06",
+    "…+9"
+   ],
+   "Lager:Medieval_Environment": [
+    "SM_MH_02_Wood_Plank_01",
+    "SM_MH_02_Wood_Plank_02",
+    "SM_MH_02_Wood_Plank_03",
+    "SM_MH_02_Wood_Plank_04",
+    "SM_MH_02_Wood_Plank_05",
+    "SM_MH_02_Wood_Plank_06",
+    "…+9"
+   ],
+   "Lager:Vendor/Medieval_Environment": [
+    "SM_MH_02_Wood_Plank_01",
+    "SM_MH_02_Wood_Plank_02",
+    "SM_MH_02_Wood_Plank_03",
+    "SM_MH_02_Wood_Plank_04",
+    "SM_MH_02_Wood_Plank_05",
+    "SM_MH_02_Wood_Plank_06",
+    "…+9"
+   ],
+   "Ash:Vendor/FantasyBundle": [
+    "SM_Plank3m01",
+    "SM_Plank3m02",
+    "SM_Planks",
+    "SM_WoodPlank01",
+    "SM_WoodPlank02",
+    "SM_WoodPlank03",
+    "…+5"
+   ],
+   "Lager:Vendor/FantasyBundle": [
+    "SM_Plank3m01",
+    "SM_Plank3m02",
+    "SM_Planks",
+    "SM_WoodPlank01",
+    "SM_WoodPlank02",
+    "SM_WoodPlank03",
+    "…+5"
+   ],
+   "Ash:Vendor/Brushify": [
+    "S_SignPost_Board_01",
+    "S_WoodPlanks_01",
+    "S_WoodPlanks_02",
+    "S_WoodPlanks_03",
+    "S_WoodPlanks_04",
+    "S_WoodPlank_Single_01",
+    "…+4"
+   ],
+   "Lager:Brushify": [
+    "S_SignPost_Board_01",
+    "S_WoodPlanks_01",
+    "S_WoodPlanks_02",
+    "S_WoodPlanks_03",
+    "S_WoodPlanks_04",
+    "S_WoodPlank_Single_01",
+    "…+4"
+   ],
+   "Lager:Vendor/Brushify": [
+    "S_SignPost_Board_01",
+    "S_WoodPlanks_01",
+    "S_WoodPlanks_02",
+    "S_WoodPlanks_03",
+    "S_WoodPlanks_04",
+    "S_WoodPlank_Single_01",
+    "…+4"
+   ],
+   "Lager:DragonCave": [
+    "SM_OldWoodenPlank01",
+    "SM_OldWoodenPlank02",
+    "SM_OldWoodenPlank03",
+    "SM_OldWoodenPlank04",
+    "SM_OldWoodenPlank05"
+   ],
+   "Lager:InfinityBladeGrassLands": [
+    "SM_Exo_floor_wood_floorboard",
+    "SM_Exo_floor_wood_plank_A",
+    "SM_Exo_floor_wood_plank_D",
+    "SM_Exo_WoodPlanks01",
+    "SM_Exo_WoodPlanks02"
+   ]
+  },
+  "fab_titel": [
+   "Megaplants: Wood Anemone",
+   "Animated Wooden Crate",
+   "Megaplants: Greasewood",
+   "4K Materials: Wood Flooring Vol.02",
+   "4K Materials: Wood Flooring Vol.01",
+   "Wet Flatwoods Habitat Brush",
+   "Scrubby Flatwoods Habitat Brush",
+   "Mesic Flatwoods Habitat Brush",
+   "Historic Medieval Weapon Bow Wood 01"
+  ]
+ },
+ "Stock/Ast": {
+  "meshes": {
+   "Lager:Megaplant_Library": [
+    "SKM_Branch_Stinging_Nettle_Side_01",
+    "SKM_Branch_Stinging_Nettle_Top_01",
+    "SKM_Branch_Stinging_Nettle_Top_02",
+    "SK_Branch_Stinging_Nettle_Side_01",
+    "SK_Branch_Stinging_Nettle_Top_01",
+    "SK_Branch_Stinging_Nettle_Top_02",
+    "…+211"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SM_Branch_00",
+    "SM_Branch_01",
+    "SM_Branch_02",
+    "SM_WoodBranchA",
+    "SM_WoodBranchB",
+    "SM_WoodBranchC",
+    "…+8"
+   ],
+   "Lager:Medieval_Environment": [
+    "SM_Dead_Branch_01",
+    "SM_Dead_Branch_02",
+    "SM_Dead_Branch_03",
+    "SM_Dead_Branch_04",
+    "SM_Dead_Branch_05",
+    "SM_Dead_Branch_06",
+    "…+3"
+   ],
+   "Lager:Vendor/Medieval_Environment": [
+    "SM_Dead_Branch_01",
+    "SM_Dead_Branch_02",
+    "SM_Dead_Branch_03",
+    "SM_Dead_Branch_04",
+    "SM_Dead_Branch_05",
+    "SM_Dead_Branch_06",
+    "…+3"
+   ],
+   "Lager:Rocks": [
+    "SM_Sticks_Large_00",
+    "SM_Sticks_Large_01",
+    "SM_Sticks_Large_02",
+    "SM_Sticks_Large_03",
+    "SM_Sticks_Large_04",
+    "SM_Sticks_Large_05"
+   ],
+   "Ash:Vendor/ModularLostRuinKit": [
+    "SM_Fol_Stick_1",
+    "SM_Fol_Stick_2"
+   ],
+   "Lager:DragonCave": [
+    "SM_TreeBranch09",
+    "SM_TreeBranch10"
+   ],
+   "Lager:InfinityBladeGrassLands": [
+    "SM_Plains_Tree_Branch01",
+    "SM_Plains_Tree_Branch02"
+   ],
+   "Lager:KiteDemo": [
+    "ScotsPine_01_Branches_2_Mat",
+    "ScotsPine_01_Branches_Mat"
+   ],
+   "Ash:Vendor/MAEOakForest": [
+    "SM_Oak_Stick_a"
+   ],
+   "Lager:InfinityBladeFireLands": [
+    "SM_Env_Fire_DeadTreeBranch1"
+   ],
+   "Lager:MAEOakForest": [
+    "SM_Oak_Stick_a"
+   ],
+   "Lager:SoulCave": [
+    "SM_glowstick02"
+   ],
+   "Lager:Vendor/Motifect_Locomotion": [
+    "StickLine"
+   ]
+  },
+  "fab_titel": [
+   "ROG Creatures: Stickman",
+   "Megascans - Forest Undergrowth",
+   "Megascans: Forest Floors Vol. 2",
+   "Megascans: Forest Floors Vol. 1",
+   "Megascans - Forest Path",
+   "Stylized Spruce Forest",
+   "temperate Vegetation: Spruce Forest",
+   "Procedural Nature Pack Vol.1",
+   "Forest Landscape Materials Vol.I",
+   "Forest Landscape Materials Vol. II",
+   "Winter Forest",
+   "Stone Pine Forest",
+   "Stylized - Dynamic Nature",
+   "MAE Oak Forest",
+   "Watermills / Nature Environment ( Watermills Nature Environment Nature Ruin )",
+   "Stylized - Clay Forest Village Pack",
+   "Stylized Landscape 5 Biomes + Stylized + Low poly forest : Orasot Bundle",
+   "Low Poly Nature",
+   "Ready Map Vol 2 - Bridge Environment / Nature"
+  ]
+ },
+ "Faser/Garn/Seil": {
+  "meshes": {
+   "Lager:Megaplant_Library": [
+    "SK_European_Aspen_01_A",
+    "SK_European_Aspen_01_A_Skeleton",
+    "SK_European_Aspen_01_B",
+    "SK_European_Aspen_01_B_Skeleton",
+    "SK_European_Aspen_01_C",
+    "SK_European_Aspen_01_C_Skeleton",
+    "…+10"
+   ],
+   "Lager:Ship": [
+    "SM_Rope_00",
+    "SM_Rope_Circle_00",
+    "SM_Rope_Circle_01",
+    "SM_Rope_Circle_02",
+    "SM_Rope_Eight_00",
+    "SM_Rope_Gallow_00",
+    "…+5"
+   ],
+   "Ash:Vendor/FantasyBundle": [
+    "SM_Rope",
+    "SM_Rope01",
+    "SM_Rope02",
+    "SM_Rope03",
+    "SM_Rope04",
+    "SM_Rope05",
+    "…+1"
+   ],
+   "Lager:Vendor/FantasyBundle": [
+    "SM_Rope",
+    "SM_Rope01",
+    "SM_Rope02",
+    "SM_Rope03",
+    "SM_Rope04",
+    "SM_Rope05",
+    "…+1"
+   ],
+   "Ash:Vendor/Medieval_Environment": [
+    "SM_MH_02_Rope_01",
+    "SM_MH_02_Rope_02",
+    "SM_MH_02_Wood_Pillar_01_Rope_01",
+    "SM_MH_02_Wood_Pillar_01_Rope_02",
+    "SM_MH_02_Wood_Pillar_02_Rope_01",
+    "SM_MH_02_Wood_Pillar_03_Rope_01"
+   ],
+   "Lager:Medieval_Environment": [
+    "SM_MH_02_Rope_01",
+    "SM_MH_02_Rope_02",
+    "SM_MH_02_Wood_Pillar_01_Rope_01",
+    "SM_MH_02_Wood_Pillar_01_Rope_02",
+    "SM_MH_02_Wood_Pillar_02_Rope_01",
+    "SM_MH_02_Wood_Pillar_03_Rope_01"
+   ],
+   "Lager:Vendor/Medieval_Environment": [
+    "SM_MH_02_Rope_01",
+    "SM_MH_02_Rope_02",
+    "SM_MH_02_Wood_Pillar_01_Rope_01",
+    "SM_MH_02_Wood_Pillar_01_Rope_02",
+    "SM_MH_02_Wood_Pillar_02_Rope_01",
+    "SM_MH_02_Wood_Pillar_03_Rope_01"
+   ],
+   "Ash:Vendor/GASP": [
+    "S_CharacterPropertiesForAnimation",
+    "S_CharacterPropertiesForCamera",
+    "S_CharacterPropertiesForTraversal",
+    "S_DebugGraphLineProperties",
+    "S_RagdollProperties"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SM_RopeLoop",
+    "SM_RopeBase",
+    "SM_RopeFreys"
+   ],
+   "Lager:MedievalVillage": [
+    "SM_RopeStopper_01",
+    "SM_RopeStopper_02",
+    "SM_RopeStopper_03"
+   ],
+   "Ash:Vendor/UltimateFarming": [
+    "SM_GreenHouse_Rope",
+    "SM_GreenHouse_RopePost"
+   ],
+   "Lager:Vendor/UltimateFarming": [
+    "SM_GreenHouse_Rope",
+    "SM_GreenHouse_RopePost"
+   ],
+   "Ash:Vendor/Dungeon": [
+    "SM_Torture_Devices_Rope_00"
+   ],
+   "Lager:InfinityBladeIceLands": [
+    "SM_IceT3_RopeBridge_01"
+   ]
+  },
+  "fab_titel": [
+   "Megaplants: European Aspen Saplings",
+   "Megaplants: European Beech Saplings",
+   "Megaplants: European Beech",
+   "Megaplants: European Aspen",
+   "Megaplants: European Spindle",
+   "Megaplants: European Hornbeam",
+   "RPG - Crafting & Environment VFX",
+   "Craft Resources Icons",
+   "European Black Alder",
+   "European Hornbeam",
+   "LCAC  (Landing Craft, Air Cushion) (West)",
+   "European Beech"
+  ]
+ },
+ "Stein/Bruchstein": {
+  "meshes": {
+   "Ash:Vendor/ModularLostRuinKit": [
+    "SM_Debris_Rocks_1",
+    "SM_Debris_Rocks_2",
+    "SM_Debris_Rocks_3",
+    "SM_Medium_Rock_1",
+    "SM_Medium_Rock_2",
+    "SM_Medium_Rock_3",
+    "…+69"
+   ],
+   "Lager:SoulCave": [
+    "SM_Cave_Rock_Pillar01REDO",
+    "SM_Cave_Rock_Pillar03b",
+    "SM_Cave_Rock_PillarBottom",
+    "SM_Cave_Rock_PillarBroken01b",
+    "SM_Cave_Rock_PillarTop",
+    "SM_Cave_Rock_Pillar_Broken01a",
+    "…+64"
+   ],
+   "Lager:InfinityBladeIceLands": [
+    "SM_Snowy_Rocky_Ground",
+    "SM_snowy_rocky_terrain",
+    "SM_Snow_Rock_Wall_A",
+    "SM_Snow_Rock_Wall_B",
+    "SM_Stone_House_HI",
+    "SM_FlameDungeon_largeRocks",
+    "…+61"
+   ],
+   "Lager:DragonCave": [
+    "SM_BridgeStone01",
+    "SM_BridgeStone02",
+    "SM_BridgeStone03",
+    "SM_BridgeStone04",
+    "SM_BridgeStone05",
+    "SM_BridgeStone06",
+    "…+44"
+   ],
+   "Ash:Vendor/FantasyBundle": [
+    "SM_EntranceRock",
+    "SM_FloorStones01",
+    "SM_HexagonRock01",
+    "SM_HexagonRock02",
+    "SM_Rock01",
+    "SM_Rock01Cave",
+    "…+37"
+   ],
+   "Lager:Vendor/FantasyBundle": [
+    "SM_EntranceRock",
+    "SM_FloorStones01",
+    "SM_HexagonRock01",
+    "SM_HexagonRock02",
+    "SM_Rock01",
+    "SM_Rock01Cave",
+    "…+37"
+   ],
+   "Lager:Medieval_Environment": [
+    "SM_MH_02_Stone_Floor_01",
+    "SM_MH_02_Stone_Floor_02",
+    "SM_MH_02_Stone_Foundation_01",
+    "SM_MH_02_Stone_Foundation_Corner_01",
+    "SM_MH_02_Stone_Foundation_Middle_01",
+    "SM_MH_02_Stone_Foundation_Ramp_01",
+    "…+36"
+   ],
+   "Lager:Vendor/Medieval_Environment": [
+    "SM_MH_02_Stone_Floor_01",
+    "SM_MH_02_Stone_Floor_02",
+    "SM_MH_02_Stone_Foundation_01",
+    "SM_MH_02_Stone_Foundation_Corner_01",
+    "SM_MH_02_Stone_Foundation_Middle_01",
+    "SM_MH_02_Stone_Foundation_Ramp_01",
+    "…+36"
+   ],
+   "Ash:Vendor/Medieval_Environment": [
+    "SM_MH_02_Stone_Floor_01",
+    "SM_MH_02_Stone_Floor_02",
+    "SM_MH_02_Stone_Foundation_01",
+    "SM_MH_02_Stone_Foundation_Corner_01",
+    "SM_MH_02_Stone_Foundation_Middle_01",
+    "SM_MH_02_Stone_Foundation_Ramp_01",
+    "…+31"
+   ],
+   "Ash:Vendor/MAEOakForest": [
+    "SM_Large_Rock_a",
+    "SM_Mossy_Rock_a",
+    "SM_Mossy_Rock_b",
+    "SM_Mossy_Rock_c",
+    "SM_Mossy_Rock_d",
+    "SM_Mossy_Rock_e",
+    "…+28"
+   ],
+   "Lager:MAEOakForest": [
+    "SM_Large_Rock_a",
+    "SM_Mossy_Rock_a",
+    "SM_Mossy_Rock_b",
+    "SM_Mossy_Rock_c",
+    "SM_Mossy_Rock_d",
+    "SM_Mossy_Rock_e",
+    "…+28"
+   ],
+   "Lager:Rocks": [
+    "SM_Rocks_Large_00",
+    "SM_Rocks_Large_01",
+    "SM_Rocks_Large_02",
+    "SM_Rocks_Large_03",
+    "SM_Rocks_Large_04",
+    "SM_Rocks_Large_05",
+    "…+24"
+   ],
+   "Lager:MedievalVillage": [
+    "SM_Decorative_Stone_001",
+    "SM_Decorative_Stone_002",
+    "SM_Decorative_Stone_003",
+    "SM_Decorative_Stone_004",
+    "SM_Decorative_Stone_005",
+    "SM_Decorative_Stone_006",
+    "…+23"
+   ],
+   "Lager:ModularGothicFantasyEnvironment": [
+    "SM_StoneArchway-Half",
+    "SM_StoneArchway",
+    "SM_StoneColumn-1",
+    "SM_StonePillar1-Full",
+    "SM_StonePillar1-Half",
+    "SM_StonePillar2-Full",
+    "…+21"
+   ]
+  },
+  "fab_titel": [
+   "Free Dark Fantasy Stone Statue, Pedestal, and Sword",
+   "Megascans - Iceland Vol. 2",
+   "Megascans - Forest Undergrowth",
+   "Megascans - Meadow Pack",
+   "Megascans - Iceland Vol. 1",
+   "Megascans - Iceland Vol. 3",
+   "Megascans: Tropical",
+   "Megascans: Forest Floors Vol. 2",
+   "Megascans: Forest Floors Vol. 1",
+   "Megascans - Forest Path",
+   "Megascans: Aquatic",
+   "Medieval Village Megascans Sample",
+   "Goddess Temple Megascans Sample",
+   "Stone Pine Forest",
+   "Modular Sci-Fi Indoor/Outdoor environment pack - Rocky Swampy Planet",
+   "Rocket Thruster Exhaust FX"
+  ]
+ },
+ "Feuerstein": {
+  "meshes": {
+   "Lager:InfinityBladeIceLands": [
+    "SM_Ice_Shard_A",
+    "SM_Ice_Shard_B",
+    "SM_Ice_Shard_G",
+    "SM_Ice_Shards_Floor"
+   ],
+   "Lager:Vendor/ParagonProps": [
+    "SM_Heart_Shard_05",
+    "SM_Heart_Shard_10"
+   ]
+  },
+  "fab_titel": [
+   "Zombie Survival Bodycam Kit V1.1",
+   "Simple Multiplayer Survival Kit V1",
+   "Free Dark Fantasy Stone Statue, Pedestal, and Sword",
+   "Survival Character",
+   "Modular Container Houses - Survival Base Pack",
+   "Mechanic Character Sarah - Survival Survivor Action Shooter Adventure Woman Girl",
+   "Survival Hero",
+   "Stone Pine Forest",
+   "Ultimate Multiplayer Survival Pack V6",
+   "Easy Survival RPG V5",
+   "Modular Sci-Fi Indoor/Outdoor environment pack - Rocky Swampy Planet",
+   "Rocket Thruster Exhaust FX",
+   "Survival Kit - Bow"
+  ]
+ },
+ "Eisenerz": {
+  "meshes": {
+   "Lager:Megaplant_Library": [
+    "SK_English_Oak_Forest_01_A",
+    "SK_English_Oak_Forest_01_A_Skeleton",
+    "SK_English_Oak_Forest_01_B",
+    "SK_English_Oak_Forest_01_B_Skeleton",
+    "SK_English_Oak_Forest_01_C",
+    "SK_English_Oak_Forest_01_C_Skeleton",
+    "…+2"
+   ],
+   "Ash:Vendor/UltimateFarming": [
+    "SM_Jasmine_A",
+    "SM_Jasmine_A_Harvested",
+    "SM_Jasmine_B",
+    "SM_Jasmine_B_Harvested",
+    "SM_Jasmine_C",
+    "SM_Jasmine_C_Harvested",
+    "…+1"
+   ],
+   "Lager:Vendor/UltimateFarming": [
+    "SM_Jasmine_A",
+    "SM_Jasmine_A_Harvested",
+    "SM_Jasmine_B",
+    "SM_Jasmine_B_Harvested",
+    "SM_Jasmine_C",
+    "SM_Jasmine_C_Harvested",
+    "…+1"
+   ],
+   "Lager:InfinityBladeFireLands": [
+    "SM_Env_Fire_OddsnEnds_Minecart001",
+    "SM_Env_Fire_OddsnEnds_Minecart002",
+    "SM_Env_Fire_OddsnEnds_Minecart003",
+    "SM_Env_Fire_OddsnEnds_Minecart004",
+    "SM_Env_Fire_OddsnEnds_Minecart005",
+    "SM_Forge_Ingots_1"
+   ],
+   "Lager:Vendor/ParagonProps": [
+    "SM_MineralPoolTrim_R1",
+    "SM_Core_Shockwave_Edge",
+    "SM_Core_Surround",
+    "SM_Shockwave_CoreExplosion",
+    "SM_MuzzleCore_02"
+   ],
+   "Ash:Vendor/MAEOakForest": [
+    "SM_Green_Hellebore_a",
+    "SM_Green_Hellebore_b"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SM_ForestRootsA",
+    "SM_ForestRootsB"
+   ],
+   "Lager:InfinityBladeIceLands": [
+    "SM_Env_Ice_Deco2_MineCart",
+    "SM_EX_EnvAssets_MineCart"
+   ],
+   "Lager:MAEOakForest": [
+    "SM_Green_Hellebore_a",
+    "SM_Green_Hellebore_b"
+   ],
+   "Lager:RuinedCrypt": [
+    "S_Ambient_01_01_SwampForestNightLoop",
+    "S_Ambient_01_01_SwampForestNightLoop_Cue"
+   ],
+   "Lager:Vendor/ArcherySystem": [
+    "SM_Core_Surround",
+    "SM_MuzzleCore_02"
+   ],
+   "Ash:Ash": [
+    "SM_AshSteelIngot"
+   ],
+   "Ash:Vendor/ArtisanToolsPack": [
+    "StoneOre_Mesh"
+   ],
+   "Ash:Vendor/Dungeon": [
+    "SM_Medieval_Weapons_Claymore"
+   ]
+  },
+  "fab_titel": [
+   "Radioactive Metal Barrel — Game-Ready Prop",
+   "Paragon: Agora and Monolith Environment",
+   "Free Sample Dark Fantasy Gothic Environment Kitbash",
+   "Dungeon Environment / 135+ Assets",
+   "ElderBoom Hollow Massive Medieval Village Environment",
+   "Asian Canal Environment",
+   "RPG - Crafting & Environment VFX",
+   "Megascans - Forest Undergrowth",
+   "Megascans: Forest Floors Vol. 2",
+   "Megascans: Forest Floors Vol. 1",
+   "Megascans - Forest Path",
+   "Abandoned Lighthouse Island – Modular Environment Pack",
+   "Stylized Spruce Forest",
+   "Dwarven City Modular Environment",
+   "2 in 1 Nanite Environment Bundle 1",
+   "SciFi Dark Fantasy Environment — 'The Orb'",
+   "Conference / Meeting Room Environment ( Conference Meeting Room )",
+   "Warehouse Environment",
+   "City Park Environment Collection LITE",
+   "FPS Core (Legacy)"
+  ]
+ },
+ "Eisenbarren": {
+  "meshes": {
+   "Lager:Vendor/ROG_Modular_Armor": [
+    "SK_L_Bracer_Barb_T1",
+    "SK_L_Bracer_Barb_T5",
+    "SK_R_Bracer_Barb_T1",
+    "SK_R_Bracer_Barb_T5",
+    "SK_Shoulders_Barb_T1",
+    "SK_Shoulders_Barb_T2",
+    "…+117"
+   ],
+   "Lager:ROG_Modular_Armor": [
+    "SK_L_Bracer_Barb_T1",
+    "SK_L_Bracer_Barb_T5",
+    "SK_R_Bracer_Barb_T1",
+    "SK_R_Bracer_Barb_T5",
+    "SK_Shoulders_Barb_T1",
+    "SK_Shoulders_Barb_T2",
+    "…+66"
+   ],
+   "Ash:Vendor/Fantasy_Pack": [
+    "SK_Barbarian_Armor_01",
+    "SK_Barbarian_Armor_01_PhysicsAsset",
+    "SK_Barbarian_Armor_02",
+    "SK_Barbarian_Armor_02_PhysicsAsset",
+    "SK_Barbarian_Armor_03",
+    "SK_Barbarian_Armor_03_PhysicsAsset",
+    "…+56"
+   ],
+   "Lager:Vendor/Fantasy_Pack": [
+    "SK_Barbarian_Armor_01",
+    "SK_Barbarian_Armor_01_PhysicsAsset",
+    "SK_Barbarian_Armor_02",
+    "SK_Barbarian_Armor_02_PhysicsAsset",
+    "SK_Barbarian_Armor_03",
+    "SK_Barbarian_Armor_03_PhysicsAsset",
+    "…+56"
+   ],
+   "Lager:InfinityBladeIceLands": [
+    "SM_Env_Ice_Deco2_Barrel1",
+    "SM_Env_Ice_Deco2_Barrel2",
+    "SM_Mountain_Dig_Barrier",
+    "SM_Mountain_Dig_Barrier_Bend",
+    "SM_Mountain_Dig_Barrier_Pole",
+    "SM_WoodenBarrel_Intact_snowy",
+    "…+14"
+   ],
+   "Lager:Bitpart-Medieval": [
+    "SM_Bar_Bottle",
+    "SM_Bar_Broom",
+    "SM_Bar_Broom_Hook",
+    "SM_Bar_Counter",
+    "SM_Bar_Floor",
+    "SM_Bar_Glass_Lowball",
+    "…+13"
+   ],
+   "Ash:Vendor/ROG_Modular_Armor": [
+    "SK_L_Bracer_Barb_T1",
+    "SK_L_Bracer_Barb_T5",
+    "SK_R_Bracer_Barb_T1",
+    "SK_R_Bracer_Barb_T5",
+    "SK_Shoulders_Barb_T1",
+    "SK_Shoulders_Barb_T2",
+    "…+12"
+   ],
+   "Ash:Vendor/Windmills": [
+    "SM_BarnBackBeams",
+    "SM_BarnBackBoards",
+    "SM_BarnBackRoof",
+    "SM_BarnBackRoofSupport",
+    "SM_BarnBackRoof_Tiles",
+    "SM_BarnBackWindowDoor",
+    "…+10"
+   ],
+   "Lager:Vendor/Windmills": [
+    "SM_BarnBackBeams",
+    "SM_BarnBackBoards",
+    "SM_BarnBackRoof",
+    "SM_BarnBackRoofSupport",
+    "SM_BarnBackRoof_Tiles",
+    "SM_BarnBackWindowDoor",
+    "…+10"
+   ],
+   "Lager:Windmills": [
+    "SM_BarnBackBeams",
+    "SM_BarnBackBoards",
+    "SM_BarnBackRoof",
+    "SM_BarnBackRoofSupport",
+    "SM_BarnBackRoof_Tiles",
+    "SM_BarnBackWindowDoor",
+    "…+10"
+   ],
+   "Lager:Barrels": [
+    "SM_Barrel_00",
+    "SM_Barrel_01",
+    "SM_Barrel_02",
+    "SM_Barrel_03",
+    "SM_Barrel_04",
+    "SM_Barrel_05",
+    "…+7"
+   ],
+   "Ash:Vendor/ModularLostRuinKit": [
+    "SM_Barrel",
+    "SM_Barrel_Broken1",
+    "SM_Barrel_Broken2",
+    "SM_Barrel_Broken3",
+    "SM_Barrel_Broken4",
+    "SM_Barrel_Broken1_Fol",
+    "…+3"
+   ],
+   "Lager:InfinityBladeGrassLands": [
+    "SM_WoodenBarrel_Damaged",
+    "SM_WoodenBarrel_Destroyed",
+    "SM_WoodenBarrel_Intact",
+    "SM_Plains_CastleArch_Iron_01",
+    "SM_Plains_CastleArch_Iron_Gate_01",
+    "SM_Plains_CastleArch_Iron_Gate_01_Broken",
+    "…+3"
+   ],
+   "Lager:MedievalVillage": [
+    "SM_Barrel_001",
+    "SM_Barrel_002",
+    "SM_Bars_001",
+    "SM_Bars_001_DF",
+    "SM_Bars_002",
+    "SM_Bars_002_DF",
+    "…+2"
+   ]
+  },
+  "fab_titel": [
+   "Advanced Modular Blacksmith System",
+   "Radioactive Metal Barrel — Game-Ready Prop",
+   "Medieval Blacksmith Set",
+   "Paragon: Agora and Monolith Environment",
+   "Elf Blacksmith",
+   "Free Sample Dark Fantasy Gothic Environment Kitbash",
+   "Dungeon Environment / 135+ Assets",
+   "ElderBoom Hollow Massive Medieval Village Environment",
+   "Asian Canal Environment",
+   "RPG - Crafting & Environment VFX",
+   "Surface Forge v1.1.5",
+   "Abandoned Lighthouse Island – Modular Environment Pack",
+   "Dwarven City Modular Environment",
+   "2 in 1 Nanite Environment Bundle 1",
+   "SciFi Dark Fantasy Environment — 'The Orb'",
+   "Conference / Meeting Room Environment ( Conference Meeting Room )",
+   "Warehouse Environment",
+   "City Park Environment Collection LITE",
+   "Polar Facility | Modular Sci-Fi Environment Kit",
+   "City Park Environment Collection"
+  ]
+ },
+ "Kohle/Holzkohle": {
+  "meshes": {
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SM_CoalA",
+    "SM_CoalB"
+   ],
+   "Ash:Vendor/Dungeon": [
+    "SM_Charcoal_Pit"
+   ],
+   "Lager:InfinityBladeFireLands": [
+    "SM_Forge_Coal_Box"
+   ],
+   "Lager:Vendor/Dungeon": [
+    "SM_Charcoal_Pit"
+   ]
+  },
+  "fab_titel": [
+   "Zombie Survival Bodycam Kit V1.1",
+   "Simple Multiplayer Survival Kit V1",
+   "Survival Character",
+   "Surface Forge v1.1.5",
+   "Modular Container Houses - Survival Base Pack",
+   "Mechanic Character Sarah - Survival Survivor Action Shooter Adventure Woman Girl",
+   "Survival Hero",
+   "Ultimate Multiplayer Survival Pack V6",
+   "Easy Survival RPG V5",
+   "Survival Kit - Bow"
+  ]
+ },
+ "Ton/Lehm": {
+  "meshes": {
+   "Lager:InfinityBladeFireLands": [
+    "SM_Env_Fire_deco_ChainPot",
+    "SM_pot1broken",
+    "SM_pot2",
+    "SM_pot2broken",
+    "SM_pot3",
+    "SM_pot3broken",
+    "…+27"
+   ],
+   "Lager:SoulCave": [
+    "SM_Cave_Brick_01a",
+    "SM_Cave_Brick_01a2",
+    "SM_Cave_Brick_01b",
+    "SM_Cave_Brick_01b2",
+    "SM_Cave_Brick_01c",
+    "SM_Cave_Brick_01d",
+    "…+7"
+   ],
+   "Ash:Vendor/UltimateFarming": [
+    "SM_Potato",
+    "SM_Potato_A",
+    "SM_Potato_A_Flower",
+    "SM_Potato_A_Harvested",
+    "SM_Potato_B",
+    "SM_Potato_B_Flower",
+    "…+5"
+   ],
+   "Lager:Vendor/UltimateFarming": [
+    "SM_Potato",
+    "SM_Potato_A",
+    "SM_Potato_A_Flower",
+    "SM_Potato_A_Harvested",
+    "SM_Potato_B",
+    "SM_Potato_B_Flower",
+    "…+5"
+   ],
+   "Ash:Vendor/Brushify": [
+    "S_MetalPot",
+    "S_MetalPotHanging",
+    "S_MetalPotHangingOpen",
+    "S_MetalPotSingleClosed",
+    "S_MetalPotSingleOpen",
+    "S_PotatoSackLeaning_01",
+    "…+3"
+   ],
+   "Lager:Brushify": [
+    "S_MetalPot",
+    "S_MetalPotHanging",
+    "S_MetalPotHangingOpen",
+    "S_MetalPotSingleClosed",
+    "S_MetalPotSingleOpen",
+    "S_PotatoSackLeaning_01",
+    "…+3"
+   ],
+   "Lager:InfinityBladeIceLands": [
+    "SM_Env_Ice_Deco2_Pots",
+    "SM_Jam_Floor_Bricks",
+    "SM_Env_Ice_BrickArch001",
+    "SM_Env_Ice_BrickArch002",
+    "SM_Env_Ice_BrickArch003",
+    "S_EX_EnvAssets_Pots",
+    "…+3"
+   ],
+   "Lager:MedievalVillageProps": [
+    "SM_ClayPot_A",
+    "SM_ClayPot_B",
+    "SM_ClayPot_C",
+    "SM_ClayPot_D",
+    "SM_ClayPot_E",
+    "SM_ClayPot_F",
+    "…+3"
+   ],
+   "Lager:Vendor/Brushify": [
+    "S_MetalPot",
+    "S_MetalPotHanging",
+    "S_MetalPotHangingOpen",
+    "S_MetalPotSingleClosed",
+    "S_MetalPotSingleOpen",
+    "S_PotatoSackLeaning_01",
+    "…+3"
+   ],
+   "Ash:Vendor/Watermills": [
+    "SM_BrickWall02",
+    "SM_BrickWall03",
+    "SM_BrickWall04",
+    "SM_Brickwalls_003",
+    "SM_BrickWall_001",
+    "SM_BrickWall_002",
+    "…+1"
+   ],
+   "Lager:Vendor/Watermills": [
+    "SM_BrickWall02",
+    "SM_BrickWall03",
+    "SM_BrickWall04",
+    "SM_Brickwalls_003",
+    "SM_BrickWall_001",
+    "SM_BrickWall_002",
+    "…+1"
+   ],
+   "Lager:Watermills": [
+    "SM_BrickWall02",
+    "SM_BrickWall03",
+    "SM_BrickWall04",
+    "SM_Brickwalls_003",
+    "SM_BrickWall_001",
+    "SM_BrickWall_002",
+    "…+1"
+   ],
+   "Ash:Vendor/FantasyInterior01": [
+    "SM_CeramicPot_01",
+    "SM_Potato_01",
+    "SM_Pot_01",
+    "SM_Pot_02",
+    "SM_Teapot_01"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SM_OldMetalPotA",
+    "SM_OldMetalPotB",
+    "SM_PotatoA",
+    "SM_PotatoB"
+   ]
+  },
+  "fab_titel": [
+   "Old Brick House",
+   "Sunset - Modular Medieval Brick Buildings",
+   "Stylized - Clay Forest Village Pack"
+  ]
+ },
+ "Stoff/Tuch": {
+  "meshes": {
+   "Lager:InfinityBladeIceLands": [
+    "SM_Env_Ice_Deco2_LargeSack",
+    "SM_Env_Ice_Deco2_LargeSacks",
+    "SM_Env_Ice_Deco2_LargeSackStanding",
+    "SM_Env_Ice_Deco2_sacks",
+    "SM_EX_EnvAssets_LargeSack",
+    "SM_EX_EnvAssets_LargeSacks",
+    "…+7"
+   ],
+   "Ash:Vendor/FantasyInterior01": [
+    "SM_Cloth_01_01",
+    "SM_Cloth_01_02",
+    "SM_Cloth_01_03",
+    "SM_Cloth_02_01",
+    "SM_Cloth_02_02",
+    "SM_Cloth_02_03",
+    "…+5"
+   ],
+   "Ash:Vendor/UltimateFarming": [
+    "SM_Cotton",
+    "SM_Cotton_A",
+    "SM_Cotton_A_Harvested",
+    "SM_Cotton_B",
+    "SM_Cotton_B_Harvested",
+    "SM_Cotton_C",
+    "…+2"
+   ],
+   "Lager:Vendor/Fantasy_Pack": [
+    "SK_Barbarian_Cloth",
+    "SK_Barbarian_Cloth_PhysicsAsset",
+    "SK_Barbarian_Wool_1",
+    "SK_Barbarian_Wool_1_PhysicsAsset",
+    "SK_Barbarian_Wool_2",
+    "SK_Barbarian_Wool_2_PhysicsAsset",
+    "…+2"
+   ],
+   "Lager:Vendor/UltimateFarming": [
+    "SM_Cotton",
+    "SM_Cotton_A",
+    "SM_Cotton_A_Harvested",
+    "SM_Cotton_B",
+    "SM_Cotton_B_Harvested",
+    "SM_Cotton_C",
+    "…+2"
+   ],
+   "Ash:Vendor/FantasyBundle": [
+    "SM_Fabric",
+    "SM_Fabric01",
+    "SM_Fabric02",
+    "SM_Fabric03",
+    "SM_FabricCastle01",
+    "SM_FabricCastle02",
+    "…+1"
+   ],
+   "Lager:Vendor/FantasyBundle": [
+    "SM_Fabric",
+    "SM_Fabric01",
+    "SM_Fabric02",
+    "SM_Fabric03",
+    "SM_FabricCastle01",
+    "SM_FabricCastle02",
+    "…+1"
+   ],
+   "Ash:Vendor/Fantasy_Pack": [
+    "SK_Barbarian_Cloth",
+    "SK_Barbarian_Cloth_PhysicsAsset",
+    "SK_Barbarian_Wool_1",
+    "SK_Barbarian_Wool_1_PhysicsAsset",
+    "SK_Barbarian_Wool_2",
+    "SK_Barbarian_Wool_2_PhysicsAsset"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SKM_ClothStripA",
+    "SKM_ClothStripB",
+    "SK_ClothStripA",
+    "SK_ClothStripB"
+   ],
+   "Lager:MedievalVillage": [
+    "SM_Stall_Cloth_001",
+    "SM_Stall_Cloth_001_DF",
+    "SM_Stall_Cloth_002",
+    "SM_Stall_Cloth_002_DF"
+   ],
+   "Ash:Vendor/Windmills": [
+    "SK_TableCloth01",
+    "SK_TableCloth01_PhysicsAsset",
+    "SK_TableCloth01_Skeleton"
+   ],
+   "Lager:Vendor/Windmills": [
+    "SK_TableCloth01",
+    "SK_TableCloth01_PhysicsAsset",
+    "SK_TableCloth01_Skeleton"
+   ],
+   "Ash:Vendor/Brushify": [
+    "S_PotatoSackLeaning_01",
+    "S_PotatoSackOpen_01"
+   ],
+   "Ash:Vendor/Modular_MedievalTown_WI": [
+    "SM_BurlapBag_Clean",
+    "SM_BurlapBag_Dirty"
+   ]
+  },
+  "fab_titel": [
+   "Medieval Burlap Sack Pack",
+   "Stylized Cloth Casual_01 for \"KVINSI\""
+  ]
+ },
+ "Harz/Pech": {
+  "meshes": {
+   "Ash:Vendor/UltimateFarming": [
+    "SM_Arugula_Starter",
+    "SM_Beans_Starter",
+    "SM_Beet_Starter",
+    "SM_Berries_Starter",
+    "SM_Blueberries_Starter",
+    "SM_Broccoli_Starter",
+    "…+36"
+   ],
+   "Lager:Vendor/UltimateFarming": [
+    "SM_Arugula_Starter",
+    "SM_Beans_Starter",
+    "SM_Beet_Starter",
+    "SM_Berries_Starter",
+    "SM_Blueberries_Starter",
+    "SM_Broccoli_Starter",
+    "…+36"
+   ],
+   "Ash:Vendor/Dungeon": [
+    "SM_Candles_Holder_00",
+    "SM_Candles_Holder_01",
+    "SM_Candles_Holder_02",
+    "SM_Candles_Holder_03",
+    "SM_Candles_Holder_04",
+    "SM_Candles_Holder_05",
+    "…+22"
+   ],
+   "Lager:Vendor/Dungeon": [
+    "SM_Candles_Holder_00",
+    "SM_Candles_Holder_01",
+    "SM_Candles_Holder_02",
+    "SM_Candles_Holder_03",
+    "SM_Candles_Holder_04",
+    "SM_Candles_Holder_05",
+    "…+22"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SFX_Pitch",
+    "SetPlayerAsTarget",
+    "StartSequence",
+    "SM_Candles_01",
+    "SM_Candles_02",
+    "SM_Candles_03"
+   ],
+   "Lager:InfinityBladeFireLands": [
+    "SM_Env_Fire_deco_ChainCandle",
+    "SM_Env_Fire_Engines_tarps",
+    "SM_Env_Fire_Engines_tarps2",
+    "SM_Env_Fire_Engines_tarps3",
+    "SM_Forge_MapTable_Candles"
+   ],
+   "Ash:Vendor/Brushify": [
+    "S_ArcheryTarget_01",
+    "S_ArcheryTarget_02",
+    "S_ArcheryTarget_01"
+   ],
+   "Lager:Brushify": [
+    "S_ArcheryTarget_01",
+    "S_ArcheryTarget_02",
+    "S_ArcheryTarget_01"
+   ],
+   "Lager:MedievalVillage": [
+    "SM_Track_01_Start",
+    "SM_Track_02_Start",
+    "SM_Track_03_Start"
+   ],
+   "Lager:Vendor/ArcherySystem": [
+    "Sprint_Bwd_Start",
+    "Sprint_Fwd_Start",
+    "Stunned_Start"
+   ],
+   "Lager:Vendor/Brushify": [
+    "S_ArcheryTarget_01",
+    "S_ArcheryTarget_02",
+    "S_ArcheryTarget_01"
+   ],
+   "Ash:Vendor/FantasyInterior01": [
+    "SM_CandleHolder_01",
+    "SM_PestleAndMortar_01"
+   ],
+   "Ash:Vendor/Modular_MedievalTown_WI": [
+    "SM_Candle_Long",
+    "SM_Candle_Short"
+   ],
+   "Lager:MedievalVillageProps": [
+    "SM_Candle_A",
+    "SM_Candle_B"
+   ]
+  },
+  "fab_titel": [
+   "Free Game Sound Effects Starter Pack - 65 Free Sounds",
+   "RPG Music Pack: Starter Pack I",
+   "Lyra Starter Game",
+   "Animation Starter Pack",
+   "Military Weapons Silver",
+   "Military Weapons Dark",
+   "Action RPG Multiplayer Starter Template",
+   "Realistic Starter VFX Pack Vol 2",
+   "Horse Starter Kit",
+   "Modular Military Operation Urban Training Environment",
+   "Big Star Station"
+  ]
+ },
+ "Federn": {
+  "meshes": {
+   "Ash:Vendor/FantasyInterior01": [
+    "SM_Quill_01"
+   ]
+  },
+  "fab_titel": [
+   "Free Arrow Trail",
+   "Third Person Archery",
+   "Paragon: Sparrow"
+  ]
+ },
+ "Salz": {
+  "meshes": {
+   "Lager:InfinityBladeIceLands": [
+    "SM_Env_Ice_Crystals",
+    "SM_IceCrystals"
+   ],
+   "Lager:Ship": [
+    "SM_Pirate_Orb_00_Crystalball"
+   ]
+  },
+  "fab_titel": [
+   "Stylized Modular Crystal Mine"
+  ]
+ },
+ "Sand/Kalk": {
+  "meshes": {
+   "Ash:Vendor/GASP": [
+    "SandboxCharacter_CMC_ABP",
+    "SandboxAnimCurveCompressionSettings"
+   ],
+   "Ash:Vendor/MedievalGameEnvironment": [
+    "SM_StakesAndWedges_00"
+   ],
+   "Lager:Mediterranean_Coast": [
+    "SandLayer_LayerInfo"
+   ]
+  },
+  "fab_titel": [
+   "Megaplants: Beach Rose",
+   "Day by the Beach"
+  ]
+ },
+ "Münzen": {
+  "meshes": {
+   "Lager:Megaplant_Library": [
+    "Silver_Birch_Dead_Large_A",
+    "Silver_Birch_Dead_Large_B",
+    "Silver_Birch_Dead_Large_C",
+    "Silver_Birch_Dead_Large_D",
+    "Silver_Birch_Dead_Tertiary_A",
+    "Silver_Birch_Dead_Tertiary_B",
+    "…+117"
+   ],
+   "Ash:Vendor/FantasyInterior01": [
+    "SM_Silverware_Fork_01",
+    "SM_Silverware_Fork_02",
+    "SM_Silverware_Knife_01",
+    "SM_Silverware_SlottedSpoon_01",
+    "SM_Silverware_Spoon_01",
+    "SM_Silverware_Spoon_02",
+    "…+1"
+   ],
+   "Ash:Vendor/ModularLostRuinKit": [
+    "SM_Coin_1",
+    "SM_Coin_2",
+    "SM_Coin_3",
+    "SM_Coin_4",
+    "SM_Coin_Set_1",
+    "SM_Coin_Set_2",
+    "…+1"
+   ],
+   "Lager:DragonCave": [
+    "SM_GoldenCoin01",
+    "SM_GoldenCoin02",
+    "SM_GoldenCup01"
+   ],
+   "Lager:InfinityBladeGrassLands": [
+    "SM_TreasureChest_Gold",
+    "SM_Treasure_Coin"
+   ],
+   "Lager:AnimatedWoodenCrateV1": [
+    "SM_WoodenCrateGoldIngots"
+   ],
+   "Lager:Ship": [
+    "SM_Pirate_Coin_00"
+   ],
+   "Lager:Vendor/FlexibleCombatSystem": [
+    "SK_GoldenEnemy"
+   ]
+  },
+  "fab_titel": [
+   "Bank Building / Interior ( Bank Building Interior Bank Building Atm Cash Money )"
+  ]
+ }
+}

@@ -1,0 +1,727 @@
+{
+ "Stoff": [
+  {
+   "label": "Burlap_Sacks: SM_Sack_01",
+   "name": "SM_Sack_01",
+   "pack": "/Game/Burlap_Sacks/Static_Meshes/SM_Sack_01/Mesh"
+  },
+  {
+   "label": "Burlap_Sacks: SM_Sack_02",
+   "name": "SM_Sack_02",
+   "pack": "/Game/Burlap_Sacks/Static_Meshes/SM_Sack_02/Mesh"
+  },
+  {
+   "label": "Burlap_Sacks: SM_Sack_03",
+   "name": "SM_Sack_03",
+   "pack": "/Game/Burlap_Sacks/Static_Meshes/SM_Sack_03/Mesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_ClothTarps_01",
+   "name": "SM_ClothTarps_01",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Misc/Exo_Deco01/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_EX_EnvAssets_LargeSack",
+   "name": "SM_EX_EnvAssets_LargeSack",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_EX_EnvAssets_LargeSack",
+   "name": "SM_EX_EnvAssets_LargeSack",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_DecoDetailAssets/StaticMesh"
+  },
+  {
+   "label": "MedievalVillage: SM_Stall_Cloth_001",
+   "name": "SM_Stall_Cloth_001",
+   "pack": "/Game/MedievalVillage/Meshes/Mesh_Components"
+  },
+  {
+   "label": "MedievalVillage: SM_Stall_Cloth_001_DF",
+   "name": "SM_Stall_Cloth_001_DF",
+   "pack": "/Game/MedievalVillage/Meshes/Mesh_Components"
+  },
+  {
+   "label": "MedievalVillage: SM_Stall_Cloth_002",
+   "name": "SM_Stall_Cloth_002",
+   "pack": "/Game/MedievalVillage/Meshes/Mesh_Components"
+  },
+  {
+   "label": "Brushify: S_PotatoSackLeaning_01",
+   "name": "S_PotatoSackLeaning_01",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/PotatoSack"
+  },
+  {
+   "label": "Brushify: S_PotatoSackOpen_01",
+   "name": "S_PotatoSackOpen_01",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/PotatoSack"
+  },
+  {
+   "label": "Modular_MedievalTown_WI: SM_BurlapBag_Clean",
+   "name": "SM_BurlapBag_Clean",
+   "pack": "/Game/Modular_MedievalTown_WI/Meshes/Props"
+  },
+  {
+   "label": "Modular_MedievalTown_WI: SM_BurlapBag_Dirty",
+   "name": "SM_BurlapBag_Dirty",
+   "pack": "/Game/Modular_MedievalTown_WI/Meshes/Props"
+  },
+  {
+   "label": "AnimatedWoodenCrateV1: SM_WoodenCrateCloth",
+   "name": "SM_WoodenCrateCloth",
+   "pack": "/Game/AnimatedWoodenCrateV1/Meshes"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Forge_MapTable_Cloth",
+   "name": "SM_Forge_MapTable_Cloth",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_ClothTarps_01",
+   "name": "SM_ClothTarps_01",
+   "pack": "/Game/InfinityBladeGrassLands/Environments/Misc/Exo_Deco01/StaticMesh"
+  }
+ ],
+ "Eisenbarren": [
+  {
+   "label": "Bitpart-Medieval: SM_Bar_Bottle",
+   "name": "SM_Bar_Bottle",
+   "pack": "/Game/Bitpart-Medieval/Props/Meshes"
+  },
+  {
+   "label": "Bitpart-Medieval: SM_Bar_Broom",
+   "name": "SM_Bar_Broom",
+   "pack": "/Game/Bitpart-Medieval/Props/Meshes"
+  },
+  {
+   "label": "Bitpart-Medieval: SM_Bar_Broom_Hook",
+   "name": "SM_Bar_Broom_Hook",
+   "pack": "/Game/Bitpart-Medieval/Props/Meshes"
+  },
+  {
+   "label": "MedievalVillage: SM_Bars_001",
+   "name": "SM_Bars_001",
+   "pack": "/Game/MedievalVillage/Meshes/Structure_Components"
+  },
+  {
+   "label": "MedievalVillage: SM_Bars_001_DF",
+   "name": "SM_Bars_001_DF",
+   "pack": "/Game/MedievalVillage/Meshes/Structure_Components"
+  },
+  {
+   "label": "MedievalVillage: SM_Bars_002",
+   "name": "SM_Bars_002",
+   "pack": "/Game/MedievalVillage/Meshes/Structure_Components"
+  },
+  {
+   "label": "AnimatedWoodenCrateV1: SM_WoodenCrateGoldIngots",
+   "name": "SM_WoodenCrateGoldIngots",
+   "pack": "/Game/AnimatedWoodenCrateV1/Meshes"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Forge_Ingots_1",
+   "name": "SM_Forge_Ingots_1",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: S_EX_EnvAssets_TavernBar",
+   "name": "S_EX_EnvAssets_TavernBar",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes"
+  }
+ ],
+ "Muenzen": [
+  {
+   "label": "DragonCave: SM_GoldenCoin01",
+   "name": "SM_GoldenCoin01",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_GoldenCoin02",
+   "name": "SM_GoldenCoin02",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_TreasurePile01",
+   "name": "SM_TreasurePile01",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Rocky_TreasureChest2",
+   "name": "SM_Fire_Rocky_TreasureChest2",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Rocky_TreasureChest2Open",
+   "name": "SM_Fire_Rocky_TreasureChest2Open",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Treasure001",
+   "name": "SM_Fire_Treasure001",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_TreasureChest_Gold",
+   "name": "SM_TreasureChest_Gold",
+   "pack": "/Game/InfinityBladeGrassLands/Effects/FX_Meshes/Env"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_Treasure_Coin",
+   "name": "SM_Treasure_Coin",
+   "pack": "/Game/InfinityBladeGrassLands/Effects/FX_Meshes/Env"
+  },
+  {
+   "label": "AnimatedWoodenCrateV1: SM_WoodenCrateGoldIngots",
+   "name": "SM_WoodenCrateGoldIngots",
+   "pack": "/Game/AnimatedWoodenCrateV1/Meshes"
+  },
+  {
+   "label": "Ship: SM_Pirate_Coin_00",
+   "name": "SM_Pirate_Coin_00",
+   "pack": "/Game/Ship/Pirate/Meshes"
+  }
+ ],
+ "Brett": [
+  {
+   "label": "Medieval_Environment: SM_MH_02_Wood_Plank_01",
+   "name": "SM_MH_02_Wood_Plank_01",
+   "pack": "/Game/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "Medieval_Environment: SM_MH_02_Wood_Plank_02",
+   "name": "SM_MH_02_Wood_Plank_02",
+   "pack": "/Game/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "Medieval_Environment: SM_MH_02_Wood_Plank_03",
+   "name": "SM_MH_02_Wood_Plank_03",
+   "pack": "/Game/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "Windmills: SM_BarnBackBoards",
+   "name": "SM_BarnBackBoards",
+   "pack": "/Game/Windmills/Meshes"
+  },
+  {
+   "label": "Windmills: SM_Barn_TopBoards",
+   "name": "SM_Barn_TopBoards",
+   "pack": "/Game/Windmills/Meshes"
+  },
+  {
+   "label": "Windmills: SM_Board4m_01",
+   "name": "SM_Board4m_01",
+   "pack": "/Game/Windmills/Meshes"
+  },
+  {
+   "label": "Brushify: S_SignPost_Board_01",
+   "name": "S_SignPost_Board_01",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/SignPost"
+  },
+  {
+   "label": "Brushify: S_WoodPlank_Single_01",
+   "name": "S_WoodPlank_Single_01",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/WoodPlanks"
+  },
+  {
+   "label": "Brushify: S_WoodPlank_Single_02",
+   "name": "S_WoodPlank_Single_02",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/WoodPlanks"
+  },
+  {
+   "label": "DragonCave: SM_OldWoodenPlank01",
+   "name": "SM_OldWoodenPlank01",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_OldWoodenPlank02",
+   "name": "SM_OldWoodenPlank02",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_OldWoodenPlank03",
+   "name": "SM_OldWoodenPlank03",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_Exo_WoodPlanks01",
+   "name": "SM_Exo_WoodPlanks01",
+   "pack": "/Game/InfinityBladeGrassLands/Environments/Misc/Exo_Deco02/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_Exo_WoodPlanks02",
+   "name": "SM_Exo_WoodPlanks02",
+   "pack": "/Game/InfinityBladeGrassLands/Environments/Misc/Exo_Deco02/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Mountain_Straight_Dig_A_Planks",
+   "name": "SM_Mountain_Straight_Dig_A_Planks",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_MountainPaths/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Mountain_Straight_Dig_B_Planks",
+   "name": "SM_Mountain_Straight_Dig_B_Planks",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_MountainPaths/StaticMesh"
+  }
+ ],
+ "Stein": [
+  {
+   "label": "InfinityBladeIceLands: SM_EnvAssets_Rock1",
+   "name": "SM_EnvAssets_Rock1",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_EnvAssets_Rock2",
+   "name": "SM_EnvAssets_Rock2",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_EnvAssets_Rock3",
+   "name": "SM_EnvAssets_Rock3",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes"
+  },
+  {
+   "label": "Rocks: SM_Rocks_Large_00",
+   "name": "SM_Rocks_Large_00",
+   "pack": "/Game/Rocks/Meshes"
+  },
+  {
+   "label": "Rocks: SM_Rocks_Large_01",
+   "name": "SM_Rocks_Large_01",
+   "pack": "/Game/Rocks/Meshes"
+  },
+  {
+   "label": "Rocks: SM_Rocks_Large_02",
+   "name": "SM_Rocks_Large_02",
+   "pack": "/Game/Rocks/Meshes"
+  },
+  {
+   "label": "SoulCave: SM_LandinPlatformPebbles",
+   "name": "SM_LandinPlatformPebbles",
+   "pack": "/Game/SoulCave/Environment/Meshes/Merged"
+  },
+  {
+   "label": "SoulCave: SM_LandinPlatformRocks",
+   "name": "SM_LandinPlatformRocks",
+   "pack": "/Game/SoulCave/Environment/Meshes/Merged"
+  },
+  {
+   "label": "SoulCave: SM_RiverRocksBIG",
+   "name": "SM_RiverRocksBIG",
+   "pack": "/Game/SoulCave/Environment/Meshes/Merged"
+  },
+  {
+   "label": "MedievalVillage: SM_Decorative_Stone_001",
+   "name": "SM_Decorative_Stone_001",
+   "pack": "/Game/MedievalVillage/Meshes/Props"
+  },
+  {
+   "label": "MedievalVillage: SM_Decorative_Stone_002",
+   "name": "SM_Decorative_Stone_002",
+   "pack": "/Game/MedievalVillage/Meshes/Props"
+  },
+  {
+   "label": "MedievalVillage: SM_Decorative_Stone_003",
+   "name": "SM_Decorative_Stone_003",
+   "pack": "/Game/MedievalVillage/Meshes/Props"
+  },
+  {
+   "label": "DragonCave: SM_CoffinStone01",
+   "name": "SM_CoffinStone01",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_InfernoRock01",
+   "name": "SM_InfernoRock01",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_InfernoRock02",
+   "name": "SM_InfernoRock02",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "MAEOakForest: SM_Large_Rock_a",
+   "name": "SM_Large_Rock_a",
+   "pack": "/Game/MAEOakForest/Meshes/Environments/Rocks"
+  }
+ ],
+ "Holz": [
+  {
+   "label": "InfinityBladeIceLands: SM_EnvAssets_Log",
+   "name": "SM_EnvAssets_Log",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_EnvAssets_Stump",
+   "name": "SM_EnvAssets_Stump",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Env_Ice_Deco2_Log",
+   "name": "SM_Env_Ice_Deco2_Log",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_Deco2/StaticMesh"
+  },
+  {
+   "label": "Brushify: S_WoodLogsPile_01",
+   "name": "S_WoodLogsPile_01",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "Brushify: S_WoodLogsPile_02",
+   "name": "S_WoodLogsPile_02",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "Brushify: S_WoodLogsStacked",
+   "name": "S_WoodLogsStacked",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Stump_1",
+   "name": "SM_Fire_Stump_1",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Stump_2",
+   "name": "SM_Fire_Stump_2",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Tree_Stump_1",
+   "name": "SM_Fire_Tree_Stump_1",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "MAEOakForest: SM_Mossy_Log_a",
+   "name": "SM_Mossy_Log_a",
+   "pack": "/Game/MAEOakForest/Meshes/Environments/Logs"
+  },
+  {
+   "label": "MAEOakForest: SM_Oak_Log_b",
+   "name": "SM_Oak_Log_b",
+   "pack": "/Game/MAEOakForest/Meshes/Environments/Logs"
+  },
+  {
+   "label": "MAEOakForest: SM_Oak_Log_c",
+   "name": "SM_Oak_Log_c",
+   "pack": "/Game/MAEOakForest/Meshes/Environments/Logs"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_Plains_Tree_Stump01",
+   "name": "SM_Plains_Tree_Stump01",
+   "pack": "/Game/InfinityBladeGrassLands/Environments/Plains/Env_Plains_Flora/StaticMesh"
+  }
+ ],
+ "Sand": [
+  {
+   "label": "DragonCave: SM_LeafPile01",
+   "name": "SM_LeafPile01",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_LeafPile02",
+   "name": "SM_LeafPile02",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_TreasurePile01",
+   "name": "SM_TreasurePile01",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_EnvAssets_RockPile",
+   "name": "SM_EnvAssets_RockPile",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Env_Ice_Deco2_RockPile",
+   "name": "SM_Env_Ice_Deco2_RockPile",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_Deco2/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_SnowPile",
+   "name": "SM_SnowPile",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_MountainPaths/StaticMesh"
+  },
+  {
+   "label": "Brushify: S_WoodLogsPile_01",
+   "name": "S_WoodLogsPile_01",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "Brushify: S_WoodLogsPile_02",
+   "name": "S_WoodLogsPile_02",
+   "pack": "/Game/Brushify/DesignPacks/Fantasy/Props/WoodenLogs"
+  },
+  {
+   "label": "SoulCave: SM_RockFlatPile",
+   "name": "SM_RockFlatPile",
+   "pack": "/Game/SoulCave/Environment/Meshes/Rocks"
+  },
+  {
+   "label": "SoulCave: SM_RockPile",
+   "name": "SM_RockPile",
+   "pack": "/Game/SoulCave/Environment/Meshes/Rocks"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Env_Fire_deco_RockPile",
+   "name": "SM_Env_Fire_deco_RockPile",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_deco/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_Plains_LargeRock_Pile01",
+   "name": "SM_Plains_LargeRock_Pile01",
+   "pack": "/Game/InfinityBladeGrassLands/Environments/Plains/Env_Plains_Organic/StaticMesh"
+  },
+  {
+   "label": "Ship: SM_Skeleton_Pile_04",
+   "name": "SM_Skeleton_Pile_04",
+   "pack": "/Game/Ship/Torture_Devices/Meshes/Skeletons"
+  }
+ ],
+ "Stock": [
+  {
+   "label": "Medieval_Environment: SM_Dead_Branch_01",
+   "name": "SM_Dead_Branch_01",
+   "pack": "/Game/Medieval_Environment/Real_Landscape/Default/Meshes/Debris"
+  },
+  {
+   "label": "Medieval_Environment: SM_Dead_Branch_02",
+   "name": "SM_Dead_Branch_02",
+   "pack": "/Game/Medieval_Environment/Real_Landscape/Default/Meshes/Debris"
+  },
+  {
+   "label": "Medieval_Environment: SM_Dead_Branch_03",
+   "name": "SM_Dead_Branch_03",
+   "pack": "/Game/Medieval_Environment/Real_Landscape/Default/Meshes/Debris"
+  },
+  {
+   "label": "Rocks: SM_Sticks_Large_00",
+   "name": "SM_Sticks_Large_00",
+   "pack": "/Game/Rocks/Meshes"
+  },
+  {
+   "label": "Rocks: SM_Sticks_Large_01",
+   "name": "SM_Sticks_Large_01",
+   "pack": "/Game/Rocks/Meshes"
+  },
+  {
+   "label": "Rocks: SM_Sticks_Large_02",
+   "name": "SM_Sticks_Large_02",
+   "pack": "/Game/Rocks/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_TreeBranch09",
+   "name": "SM_TreeBranch09",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "DragonCave: SM_TreeBranch10",
+   "name": "SM_TreeBranch10",
+   "pack": "/Game/DragonCave/Meshes"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_Plains_Tree_Branch01",
+   "name": "SM_Plains_Tree_Branch01",
+   "pack": "/Game/InfinityBladeGrassLands/Environments/Plains/Env_Plains_Flora/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeGrassLands: SM_Plains_Tree_Branch02",
+   "name": "SM_Plains_Tree_Branch02",
+   "pack": "/Game/InfinityBladeGrassLands/Environments/Plains/Env_Plains_Flora/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Env_Fire_DeadTreeBranch1",
+   "name": "SM_Env_Fire_DeadTreeBranch1",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_OddsnEnds/StaticMesh"
+  },
+  {
+   "label": "MAEOakForest: SM_Oak_Stick_a",
+   "name": "SM_Oak_Stick_a",
+   "pack": "/Game/MAEOakForest/Meshes/Environments/Sticks"
+  }
+ ],
+ "Harz": [
+  {
+   "label": "MedievalVillageProps: SM_Candle_A",
+   "name": "SM_Candle_A",
+   "pack": "/Game/MedievalVillageProps/Clutter/Candle/Meshes"
+  },
+  {
+   "label": "MedievalVillageProps: SM_Candle_B",
+   "name": "SM_Candle_B",
+   "pack": "/Game/MedievalVillageProps/Clutter/Candle/Meshes"
+  },
+  {
+   "label": "Modular_MedievalTown_WI: SM_Candle_Long",
+   "name": "SM_Candle_Long",
+   "pack": "/Game/Modular_MedievalTown_WI/Meshes/Props"
+  },
+  {
+   "label": "Modular_MedievalTown_WI: SM_Candle_Short",
+   "name": "SM_Candle_Short",
+   "pack": "/Game/Modular_MedievalTown_WI/Meshes/Props"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Env_Fire_deco_ChainCandle",
+   "name": "SM_Env_Fire_deco_ChainCandle",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_deco/StaticMesh"
+  }
+ ],
+ "Ton": [
+  {
+   "label": "MedievalVillageProps: SM_ClayPot_A",
+   "name": "SM_ClayPot_A",
+   "pack": "/Game/MedievalVillageProps/Clutter/ClayPot/Meshes"
+  },
+  {
+   "label": "MedievalVillageProps: SM_ClayPot_B",
+   "name": "SM_ClayPot_B",
+   "pack": "/Game/MedievalVillageProps/Clutter/ClayPot/Meshes"
+  },
+  {
+   "label": "MedievalVillageProps: SM_ClayPot_C",
+   "name": "SM_ClayPot_C",
+   "pack": "/Game/MedievalVillageProps/Clutter/ClayPot/Meshes"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Fort_Bricks_1",
+   "name": "SM_Fire_Fort_Bricks_1",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Fort_Bricks_2",
+   "name": "SM_Fire_Fort_Bricks_2",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_Fort_Bricks_3",
+   "name": "SM_Fire_Fort_Bricks_3",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Fort_Bricks_1",
+   "name": "SM_Ice_Fort_Bricks_1",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Ice_Fortress/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Fort_Bricks_2",
+   "name": "SM_Ice_Fort_Bricks_2",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Ice_Fortress/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Fort_Bricks_3",
+   "name": "SM_Ice_Fort_Bricks_3",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Ice_Fortress/StaticMesh"
+  }
+ ],
+ "Eisenerz": [
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_T3_Rock_Chunk_01",
+   "name": "SM_Fire_T3_Rock_Chunk_01",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Fire_T3_Rock_Chunk_07",
+   "name": "SM_Fire_T3_Rock_Chunk_07",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Fire/Env_Fire_Rocky/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeFireLands: SM_Forge_FaceChunk1",
+   "name": "SM_Forge_FaceChunk1",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Chunk_1",
+   "name": "SM_Ice_Chunk_1",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Ice_Fortress/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Chunk_2",
+   "name": "SM_Ice_Chunk_2",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Ice_Fortress/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Chunk_3",
+   "name": "SM_Ice_Chunk_3",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Ice_Fortress/StaticMesh"
+  }
+ ],
+ "Kohle": [
+  {
+   "label": "InfinityBladeFireLands: SM_Forge_Coal_Box",
+   "name": "SM_Forge_Coal_Box",
+   "pack": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh"
+  }
+ ],
+ "Feuerstein": [
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Shard_A",
+   "name": "SM_Ice_Shard_A",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/DR_Ice_Mountain/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Shard_B",
+   "name": "SM_Ice_Shard_B",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/DR_Ice_Mountain/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_Ice_Shard_G",
+   "name": "SM_Ice_Shard_G",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/DR_Ice_Mountain/StaticMesh"
+  }
+ ],
+ "Salz": [
+  {
+   "label": "InfinityBladeIceLands: SM_Env_Ice_Crystals",
+   "name": "SM_Env_Ice_Crystals",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_Deco2/StaticMesh"
+  },
+  {
+   "label": "InfinityBladeIceLands: SM_IceCrystals",
+   "name": "SM_IceCrystals",
+   "pack": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_Ground/StaticMesh"
+  }
+ ],
+ "Faser": [
+  {
+   "label": "Ship: SM_RopeHolder_00",
+   "name": "SM_RopeHolder_00",
+   "pack": "/Game/Ship/Ship/Meshes"
+  },
+  {
+   "label": "Ship: SM_Rope_00",
+   "name": "SM_Rope_00",
+   "pack": "/Game/Ship/Ropes/Meshes"
+  },
+  {
+   "label": "Ship: SM_Rope_Circle_00",
+   "name": "SM_Rope_Circle_00",
+   "pack": "/Game/Ship/Ropes/Meshes"
+  },
+  {
+   "label": "MedievalVillage: SM_RopeStopper_01",
+   "name": "SM_RopeStopper_01",
+   "pack": "/Game/MedievalVillage/Meshes/Mesh_Components"
+  },
+  {
+   "label": "MedievalVillage: SM_RopeStopper_02",
+   "name": "SM_RopeStopper_02",
+   "pack": "/Game/MedievalVillage/Meshes/Mesh_Components"
+  },
+  {
+   "label": "MedievalVillage: SM_RopeStopper_03",
+   "name": "SM_RopeStopper_03",
+   "pack": "/Game/MedievalVillage/Meshes/Mesh_Components"
+  },
+  {
+   "label": "Medieval_Environment: SM_MH_02_Rope_01",
+   "name": "SM_MH_02_Rope_01",
+   "pack": "/Game/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  },
+  {
+   "label": "Medieval_Environment: SM_MH_02_Rope_02",
+   "name": "SM_MH_02_Rope_02",
+   "pack": "/Game/Medieval_Environment/Medieval_Houses_Vol2/Meshes"
+  }
+ ]
+}
