@@ -71,6 +71,94 @@ async function gehirn(mode = "fest") {
   console.log(await call("read_graph_dsl", { graph }));
 }
 
+// ---- Task 3: ABP_AshPlayer_MH (Kopie von ABP_Jess_MH) bekommt GASPs Grundbewegung.
+// abp1: Variable Puppet, Puppen-Suche im EventGraph (bei InitializeAnimation ist die Puppe noch nicht angemeldet -> im Update suchen,
+//       nur solange sie fehlt), Knoten RetargetPoseFromMesh -> SaveCachedPose (Name/Einstellungen danach per gasp_abp_props.py)
+// abp2: GetPuppet an den Quell-Pin (erst nach dem Neuladen sichtbar), Zustände der MainStateMachine geben 'GASPPose' aus
+const MYABP = "/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH.ABP_AshPlayer_MH";
+const SM = "AnimGraph.AnimGraphNode_StateMachine_1.MainStateMachine";
+
+async function abp1() {
+  const blueprint = { refPath: MYABP };
+  if (!(await call("list_variables", { blueprint })).includes("Puppet"))
+    await call("add_object_variable", { blueprint, name: "Puppet", object_class: { refPath: "/Script/Engine.SkeletalMeshComponent" }, container_type: null });
+  // Puppen-Suche als eigene Funktion (DSL: Anweisungen NACH einem if/IsValid-Makro werden nicht angehängt – 12.10. ging so
+  // UpdateVariables verloren). EventGraph = Original + ein Aufruf davor.
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  const fg = { refPath: `${MYABP}:AshFindPuppet` };
+  if (!graphs.includes("AshFindPuppet")) await call("add_function_graph", { blueprint, graph_name: "AshFindPuppet" });
+  else for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  // ponytail: sucht jedes Bild (ein Array je Figur und Bild); erst nötig zu cachen, wenn Bildrate leidet
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshFindPuppet ()
+  (bind list (Actor|GetComponentsbyTag :self (Animation|GetOwningActor) :ComponentClass "/Script/Engine.SkeletalMeshComponent" :Tag "GASPPuppet"))
+  (if (> (Utilities|Array|Length list) 0)
+    (Utilities|Casting|CastToSkeletalMeshComponent :Object (Utilities|Array|Get(acopy) list 0)
+      (:then
+        (Variables|Default|SetPuppet (Utilities|Casting|CastToSkeletalMeshComponent :Object (Utilities|Array|Get(acopy) list 0)))))))` });
+  const eg = { refPath: `${MYABP}:EventGraph` };
+  for (const n of await call("find_nodes", { graph: eg, title: "" })) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: eg, code: `(event EventBlueprintInitializeAnimation
+  (bind _ascharacter (Utilities|Casting|CastToCharacter (Animation|TryGetPawnOwner)))
+  (Variables|Default|SetCharacter _ascharacter))
+
+(event EventBlueprintUpdateAnimation (DeltaTimeX)
+  (CallFunction|AshFindPuppet)
+  (Utilities|IsValid (Variables|Default|GetCharacter)
+    (:"Is Valid"
+      (CallFunction|UpdateVariables))))` });
+  const graph = { refPath: `${MYABP}:AnimGraph` };
+  const have = await call("find_nodes", { graph, title: "" });
+  if (!have.some(n => /RetargetPoseFromMesh/.test(n.refPath))) {
+    const rt = await call("create_node", { graph, type_id: "Misc.|RetargetPoseFromMesh", pos: { x: -2600, y: -900 } });
+    const sv = await call("create_node", { graph, type_id: "Animation|CachedPoses|NewSavecachedpose...", pos: { x: -2200, y: -900 } });
+    const [rti, svi] = await Promise.all([rt, sv].map(info));
+    await link(rt, rti, rti.output_pins[0].name, sv, svi, svi.input_pins[0].name);
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-GASPBEW abp1: Puppen-Suche + Umrechnen -> Zwischenspeicher angelegt");
+  console.log(await call("read_graph_dsl", { graph: eg }));
+}
+
+async function abp2() {
+  const blueprint = { refPath: MYABP };
+  const graph = { refPath: `${MYABP}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const rt = nodes.find(n => /RetargetPoseFromMesh/.test(n.refPath));
+  const rti = await info(rt);
+  const src = rti.input_pins.find(p => p.name === "SourceMeshComponent");
+  if (!src) throw new Error(`Quell-Pin fehlt (gasp_abp_props.py zuerst): ${rti.input_pins.map(p => p.name)}`);
+  if (!src.connected_pins?.length) {
+    const gp = await call("create_node", { graph, type_id: "Variables|Default|GetPuppet", pos: { x: -2900, y: -800 } });
+    const gpi = await info(gp);
+    await link(gp, gpi, gpi.output_pins[0].name, rt, rti, "SourceMeshComponent");
+  }
+  // Weiche hinter der MainStateMachine (Zustandsgraphen lassen sich per Werkzeug nicht bestücken: create_node in einem
+  // Zustand -> "Cannot cast AnimStateNode to Blueprint", 12.10.): schwimmt die Figur -> alte Maschine (Zustand Swimming),
+  // sonst GASPs Pose. Stehen/Gehen/Ducken/Sprung der alten Maschine laufen dann ins Leere (nicht ausgewertet).
+  const smNode = nodes.find(n => /AnimGraphNode_StateMachine_1$/.test(n.refPath));
+  const slot = nodes.find(n => /AnimGraphNode_Slot_3$/.test(n.refPath));
+  const sli = await info(slot);
+  const fed = sli.input_pins.find(p => p.name === "Source").connected_pins?.[0]?.node?.refPath ?? "";
+  if (!/StateMachine_1$/.test(fed)) {
+    console.log("ASH-GASPBEW abp2: Weiche schon eingebaut (Slot_3 hängt an", fed.split(".").pop(), ")");
+  } else {
+    const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+    const sw = await make("Animation|Blends|BlendPosesbybool", -1500, -400);
+    const use = await make("Animation|CachedPoses|Usecachedpose'GASPPose'", -1900, -300);
+    const swim = await make("Variables|Default|GetIsSwimming", -1900, -500);
+    const [swi, ui, smi, swmi] = await Promise.all([sw, use, smNode, swim].map(info));
+    console.log("ASH-GASPBEW Weiche-Pins:", swi.input_pins.map(p => p.name).join(","));
+    await link(smNode, smi, smi.output_pins[0].name, sw, swi, "BlendPose_0");   // wahr = schwimmt
+    await link(use, ui, ui.output_pins[0].name, sw, swi, "BlendPose_1");
+    await link(swim, swmi, swmi.output_pins[0].name, sw, swi, "bActiveValue");
+    await link(sw, await info(sw), (await info(sw)).output_pins[0].name, slot, sli, "Source");
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-GASPBEW abp2: Weiche Schwimmen/GASP eingebaut, kompiliert");
+}
+
 const step = process.argv[2];
 if (step === "gehirn") await gehirn(process.argv[3] || "fest");
-else throw new Error("Schritt fehlt: gehirn [fest|figur]");
+else if (step === "abp1") await abp1();
+else if (step === "abp2") await abp2();
+else throw new Error("Schritt fehlt: gehirn [fest|figur] | abp1 | abp2");

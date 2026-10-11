@@ -22,7 +22,10 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
     les.load_level(MAP)
 SPIKE = unreal.load_asset("/Game/Ash/Dev/Spike/GASP/BP_AshSpike_GASPChar").generated_class()
 NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
-WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal") else SPIKE
+WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal") else SPIKE
+# Task 3: Probe-Figur, Körper aber mit der echten Kopie ABP_AshPlayer_MH (Klasse nur für den Lauf am Bauteil gesetzt)
+NEW_ABP_PARTS = ("haltung", "kampf", "wasser_neu")
+NEW_ABP = unreal.load_asset("/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH").generated_class()
 GI = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BP_AshGameInstance").generated_class())
 OLD_CLASS = GI.get_editor_property("PlayerCharacterClass")
 DODGE = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshDodge").generated_class()
@@ -66,6 +69,9 @@ def setup():
             except Exception as e:
                 print(f"{TAG} Körper-ABP Puppe nicht lesbar: {e}")
             print(f"{TAG} Puppe {pp.get_skinned_asset().get_name()} ABP {pp.get_anim_instance().get_class().get_name()} sichtbar {pp.is_visible()} versteckt {pp.get_editor_property('hidden_in_game')}")
+    if PART in NEW_ABP_PARTS:
+        p.get_editor_property("mesh").set_anim_instance_class(NEW_ABP)
+        print(f"{TAG} Körper-ABP für den Lauf: {p.get_editor_property('mesh').get_anim_instance().get_class().get_name()}")
     if PART == "lenken_reihe" and pp:   # Versuch: Puppe rechnet vor dem Körper (sonst nimmt der Körper die Pose vom letzten Bild)
         p.get_editor_property("mesh").add_tick_prerequisite_component(pp)
         print(f"{TAG} Reihenfolge: Körper wartet auf die Puppe")
@@ -188,6 +194,7 @@ def watch(dt):
         p.add_movement_input(unreal.MathLibrary.get_right_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)), 1.0, False)
     if "lenk" in st:
         lenk_watch(p, body, dt)
+    hand_watch(body)
     if "raus" in st:
         p.add_movement_input(unreal.Vector(st["raus"], 0.0, 0.0), 1.0, False)
         cap = p.get_editor_property("capsule_component")
@@ -339,6 +346,139 @@ def swim_out_end():
     stand_report("am Rand")
 
 
+# ---- Task 3: Teile "haltung" (Fackel tragen beim Gehen), "kampf" (Schwerthieb über Slot Shooting, Block), "wasser_neu"
+# Vergleichswerte der alten Figur (Teile *_normal) liegen in Saved/gasp_vergleich.json
+import re
+CMP = unreal.Paths.project_saved_dir() + "gasp_vergleich.json"
+
+
+def pcm():
+    pc = pawn().get_controller()
+    return pc, [c for c in pc.get_components_by_class(unreal.ActorComponent) if "PlayerManager" in c.get_class().get_name()][0]
+
+
+def slot_rows(c, n):
+    out = []
+    for k in range(n):
+        try:
+            m = re.search(r'RowName="([^"]*)"', c.call_method("GetItem", (k,)).export_text())
+        except Exception:
+            break
+        out.append(m.group(1) if m and m.group(1) != "None" else "")
+    return out
+
+
+def equip(item):
+    def fn():
+        # Muster check_weapons.py: geben, in die Schnellleiste legen, Platz wählen
+        p = pawn()
+        next(c for c in p.get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", (item, 1))
+        pc, man = pcm()
+        inv, hb = pc.call_method("GetInventoryContainer_BPI"), man.get_editor_property("PlayerHotbar")
+        if item not in slot_rows(hb, 12) and item in slot_rows(inv, 40):
+            hb.call_method("TryAddItemFromContainer", (inv, slot_rows(inv, 40).index(item), True))
+        hr = slot_rows(hb, 12)
+        if item not in hr:
+            err(f"{item} nicht in der Schnellleiste ({hr})")
+            return
+        st["slot"] = hr.index(item)
+        man.call_method("TryToSelectHotbarSlot_Server", (st["slot"],))
+    return fn
+
+
+def hand_on():
+    st["handrel"] = []
+
+
+def hand_watch(body):
+    # Hand relativ zum Becken in Figur-Richtung (vorne/seitlich/oben), damit auch eine andere Armhaltung bei gleichem Abstand auffällt
+    if "handrel" in st:
+        d = body.get_socket_location("hand_r") - body.get_socket_location("pelvis")
+        yaw = unreal.MathLibrary.degrees_to_radians(body.get_owner().get_actor_rotation().yaw)
+        c, s_ = unreal.MathLibrary.cos(yaw), unreal.MathLibrary.sin(yaw)
+        st["handrel"].append((d.x * c + d.y * s_, -d.x * s_ + d.y * c, d.z))
+
+
+def hand_off(label):
+    def fn():
+        h = st.pop("handrel")
+        n = max(len(h), 1)
+        mean = [sum(v[i] for v in h) / n for i in range(3)]
+        print(f"{TAG} {label}: Hand–Becken Mittel vorne {mean[0]:.1f} / seitlich {mean[1]:.1f} / oben {mean[2]:.1f} cm")
+        cmp = {}
+        try:
+            cmp = json.load(open(CMP))
+        except Exception:
+            pass
+        key = label
+        if PART.endswith("_normal"):
+            cmp[key] = mean
+            json.dump(cmp, open(CMP, "w"))
+        elif key in cmp:
+            dist = sum((mean[i] - cmp[key][i]) ** 2 for i in range(3)) ** 0.5
+            print(f"{TAG} {label}: alte Figur {[round(x, 1) for x in cmp[key]]}, Abstand {dist:.1f} cm")
+            if dist > 10.0:
+                err(f"{label}: Hand {dist:.0f} cm anders als bei der alten Figur")
+        else:
+            err(f"{label}: kein Vergleichswert – erst Teil {PART}_normal laufen lassen")
+    return fn
+
+
+def swing():
+    p = pawn()
+    _, man = pcm()
+    st["hand"] = []
+    p.call_method("ItemMainInteraction", (False, man.get_editor_property("PlayerHotbar"), st["slot"]))
+
+
+def swing_release():
+    _, man = pcm()
+    pawn().call_method("ItemMainInteraction", (True, man.get_editor_property("PlayerHotbar"), st["slot"]))
+
+
+def swing_end():
+    h = st.pop("hand", [])
+    moved = (max(h) - min(h)) if h else 0.0
+    print(f"{TAG} Schwerthieb (Spielweg): rechte Hand bewegt sich {moved:.0f} cm")
+    if moved < 15.0:
+        err(f"Schwerthieb wirkt nicht (Hand {moved:.0f} cm)")
+
+
+def block_on():
+    pawn().call_method("SetBlockingMode", (True,))
+
+
+def block_check():
+    p = pawn()
+    b = p.get_editor_property("IsBlocking")
+    print(f"{TAG} Block: ShouldBlocking {p.get_editor_property('ShouldBlocking')}, IsBlocking {b} (setzt erst die Block-Schleife)")
+    if not b:
+        err("Block-Animation läuft nicht (IsBlocking bleibt aus)")
+    p.call_method("SetBlockingMode", (False,))
+
+
+def lean_report(label):
+    # Schwimm-Pose liegt: Winkel Becken→Kopf zur Senkrechten
+    body = pawn().get_editor_property("mesh")
+    v = body.get_socket_location("head") - body.get_socket_location("pelvis")
+    ang = unreal.MathLibrary.radians_to_degrees(unreal.MathLibrary.acos(max(-1.0, min(1.0, v.z / max(v.length(), 1e-3)))))
+    print(f"{TAG} {label}: Oberkörper {ang:.0f}° aus der Senkrechten")
+    return ang
+
+
+def swim_pose():
+    if lean_report("im Wasser") < 35.0:
+        err("im Wasser keine Schwimm-Haltung (Oberkörper steht)")
+
+
+if PART in ("haltung", "haltung_normal"):
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, hand_on), (8.5, walk_on), (11.5, walk_off), (11.6, hand_off("Fackel gehen")), (12.0, None)]
+if PART in ("kampf", "kampf_normal"):
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, swing), (8.15, swing_release), (9.8, swing_end),
+             (10.5, block_on), (12.0, block_check), (12.5, None)]
+if PART == "wasser_neu":
+    STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, swim_pose), (11.5, back_to_land),
+             (14.0, lambda: stand_report("nachher")), (14.1, wasser_end), (14.5, None)]
 if PART in ("wasser", "wasser_normal"):
     d = 1.0 if len(sys.argv) < 3 else float(sys.argv[2])
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, lambda: stand_report("im Wasser")),
