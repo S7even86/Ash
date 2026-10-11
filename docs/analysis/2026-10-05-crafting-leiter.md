@@ -12,7 +12,7 @@ Zeichen: ✔ gibt es schon · ✚ muss neu angelegt werden · ✖ Rohstoff oder 
 |---|---|---|---|---|
 | 1 | Stein und Holz | Hand, Lagerfeuer, Werkbank, Mörser | Stein, Feuerstein, Holz, Faser, Stöcke, Knochen, Lehm | Holz und Bauhandwerk 1–2, Leder und Schneidern 1–2 |
 | 2 | Kupfer | Schmelzofen, Amboss ✚, Gerbgestell ✚, Steinmetzbank ✚ | Kupfererz, Kupferklumpen ✚, Kupferbarren ✚, Leder, dickes Leder ✚, Steinquader ✚ | Schmieden 1, Leder 3, Bau 3 |
-| 3 | Eisen | Amboss + Schleifstein ✚ (statt eigener Schmiede, 11.10.), Kessel, Mühlstein | Eisenerz, Eisenklumpen ✚, Eisenbarren, Kohle, Wolle, Sand/Glas | Schmieden 2–3, Schneidern 4, Bau 4 |
+| 3 | Eisen | Amboss + Löschtrog ✚ (statt eigener Schmiede, 11.10.), Kessel, Mühlstein | Eisenerz, Eisenklumpen ✚, Eisenbarren, Kohle, Wolle, Sand/Glas | Schmieden 2–3, Schneidern 4, Bau 4 |
 | 4 | Stahl | Amboss + Blasebalg ✚, Schmelzofen + Esse ✚, Rüstungsbank ✚ | Stahl ✚, gehärtetes Leder ✚, Mörtel ✚ | Schmieden 4–5, Bau 5 |
 | 5 | Endstufe (Name offen) | eine besondere Station ✚ | seltenes Material aus gefährlichen Gebieten ✚ | nur Baupläne aus Funden und Quests |
 
@@ -35,14 +35,16 @@ in die Nähe der Station setzt (Umkreis etwa 5 m). Die Schmiede-Ecke wird so sic
 | Schmelzofen | allein | 2 Kupfererz → Kupferklumpen · 2 Eisenerz → Eisenklumpen |
 | Schmelzofen | **+ Esse** | 2 Eisenklumpen + 2 Holzkohle → Stahlklumpen |
 | Amboss | 1 – allein | 2 Kupferklumpen → Kupferbarren · Kupferwerkzeuge |
-| Amboss | 2 – **+ Schleifstein** | 2 Eisenklumpen → Eisenbarren · Eisenwerkzeuge (ziehen von der Werkbank um) · Eisenpfeile |
+| Amboss | 2 – **+ Löschtrog** | 2 Eisenklumpen → Eisenbarren · Eisenwerkzeuge (ziehen von der Werkbank um) · Eisenpfeile |
 | Amboss | 3 – **+ Blasebalg** | 2 Stahlklumpen → Stahlbarren · Stahlwerkzeuge · Stahlpfeile |
 
 | Erweiterung | Modell (Vorschlag) | Kosten (Vorschlag) |
 |---|---|---|
-| Schleifstein | Brushify `S_GrindWheel` | 10 Stein, 5 Holz, 2 Kupferbarren |
+| Löschtrog | FantasyBundle `SM_Washtub` (Wasser-Zuber) | 10 Holz, 2 Bretter, 2 Kupferbarren |
 | Blasebalg | MGE `SM_OldBellows` (oder FantasyInterior `SM_FireBellows_01`) | 10 Holz, 4 Leder, 2 Eisenbarren |
 | Esse | MGE `SM_Furnace_Low` + `SM_Furnace_ChimneyAddon` | 25 Stein, 4 Eisenbarren, 10 Holzkohle |
+
+**Schleifstein = eigene kleine Station** (Brushify `S_GrindWheel`, Werkbank: 10 Stein, 5 Holz, 2 Kupferbarren, ab Kupfer): Waffe in der Hand schärfen → **+10 % Schaden für die nächsten 50 Treffer**, danach wieder stumpf. Kostenlos (S7even 11.10.). Erneutes Schärfen setzt auf 50 zurück, stapelt nicht. Schärfbar: Waffen/Werkzeuge mit Klinge oder Spitze (Schwert, Axt, Messer, Speer, Beil) – nicht Bogen, Keule, Hammer.
 
 **Stiele (Werkbank), je Werkzeug-Stufe ein eigenes Holz:** Stein-Werkzeuge brauchen keinen gefertigten Stiel (Stock). Kupfer: **Holzstiel**
 (2 Holz) · Eisen: **Eichenstiel** (2 Eichenholz) · Stahl: **Eschenstiel** (2 Eschenholz) · Endstufe: später, seltenes Holz. Modell für
