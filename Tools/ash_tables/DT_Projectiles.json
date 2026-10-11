@@ -6,9 +6,9 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.DT_Projectiles'",
 			"RowName": "Ammo_Bow_Arrow"
 		},
-		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Arrow.BP_Projectile_Arrow_C'",
-		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Arrow_Projectile.SM_Arrow_Projectile'",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Arrow_Projectile.SM_Arrow_Projectile'",
+		"ProjectileClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/Arrow/BP_AshArrowProjectile.BP_AshArrowProjectile_C'",
+		"CollisionMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Arrow/SM_AshArrow.SM_AshArrow'",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Arrow/SM_AshArrow.SM_AshArrow'",
 		"SkeletalMesh": "None",
 		"ParticleSystem": "None",
 		"RelativeRotation":

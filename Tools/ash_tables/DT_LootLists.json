@@ -6084,6 +6084,54 @@
 				"MaxDurability": -1,
 				"MinDecay": -1,
 				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Plan_Ash_Recipe_CopperHatchet_Meister"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Plan_Ash_Recipe_CopperPickaxe_Meister"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Plan_Ash_Recipe_CopperKnife_Meister"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
 			}
 		]
 	},
@@ -7476,6 +7524,414 @@
 				"LootChance": 1,
 				"MinAmount": 1,
 				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Metal_Axe"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Lump"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Iron_Lump"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHatchet"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperPickaxe"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Copper"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Anvil"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
+	},
+	{
+		"Name": "Ash_Bandit_Melee",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Bandit_Melee"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Resource_Coins"
+				},
+				"LootChance": 1,
+				"MinAmount": 5,
+				"MaxAmount": 20,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Sword"
+				},
+				"LootChance": 0.3,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": 23,
+				"MaxDurability": 69,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_CookedMeat"
+				},
+				"LootChance": 0.5,
+				"MinAmount": 1,
+				"MaxAmount": 2,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Linen"
+				},
+				"LootChance": 0.4,
+				"MinAmount": 1,
+				"MaxAmount": 3,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
+	},
+	{
+		"Name": "Ash_Bandit_Archer",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Bandit_Archer"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Resource_Coins"
+				},
+				"LootChance": 1,
+				"MinAmount": 5,
+				"MaxAmount": 15,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ammo_Arrow"
+				},
+				"LootChance": 1,
+				"MinAmount": 4,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Bow"
+				},
+				"LootChance": 0.25,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": 30,
+				"MaxDurability": 90,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_CookedMeat"
+				},
+				"LootChance": 0.4,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
+	},
+	{
+		"Name": "Ash_Bandit_Leader",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Bandit_Leader"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Resource_Coins"
+				},
+				"LootChance": 1,
+				"MinAmount": 30,
+				"MaxAmount": 60,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Metal_Axe"
+				},
+				"LootChance": 0.6,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": 36,
+				"MaxDurability": 108,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Sword"
+				},
+				"LootChance": 0.4,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": 23,
+				"MaxDurability": 69,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
+	},
+	{
+		"Name": "Ash_Wolf_Carcass",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Wolf_Carcass"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_RawMeat"
+				},
+				"LootChance": 1,
+				"MinAmount": 2,
+				"MaxAmount": 3,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Fur"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 2,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Bone"
+				},
+				"LootChance": 1,
+				"MinAmount": 2,
+				"MaxAmount": 3,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Sinew"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 2,
 				"MinCharges": -1,
 				"MaxCharges": -1,
 				"MinDurability": -1,

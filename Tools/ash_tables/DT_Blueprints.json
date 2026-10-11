@@ -4547,7 +4547,7 @@
 		"Name": "Workbench_Sword",
 		"ID": "Workbench_Sword",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"EA0DA3DC45242D6310507ABFCE33DCC3\", \"Curved metal sword. The undisputed ruler of short-range combat.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_002.T_Icon_Sword_002'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword.T_AshIcon_Weapon_Sword'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -8016,7 +8016,7 @@
 		"Name": "Weapon_Metal_Axe",
 		"ID": "Weapon_Metal_Axe",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B33ACC954AA26D32FE3499BE3D6DDF6D\", \"Reliable and very heavy metal boarding axe.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Axe_001.T_Icon_Axe_001'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Metal_Axe.T_AshIcon_Weapon_Metal_Axe'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -9530,7 +9530,7 @@
 		"Name": "Ammo_Arrow",
 		"ID": "Ammo_Arrow",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F9957F2141A0F0C8242414B0946C4A46\", \"A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Arrow.T_Icon_Arrow'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow.T_AshIcon_Ammo_Arrow'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -19225,7 +19225,7 @@
 		"Name": "Workbench_Sword_Gut",
 		"ID": "Workbench_Sword_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"EA0DA3DC45242D6310507ABFCE33DCC3\", \"Curved metal sword. The undisputed ruler of short-range combat.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_002.T_Icon_Sword_002'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Gut.T_AshIcon_Weapon_Sword_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -19298,7 +19298,7 @@
 		"Name": "Workbench_Sword_Meister",
 		"ID": "Workbench_Sword_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"EA0DA3DC45242D6310507ABFCE33DCC3\", \"Curved metal sword. The undisputed ruler of short-range combat.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_002.T_Icon_Sword_002'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Meister.T_AshIcon_Weapon_Sword_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -19539,7 +19539,7 @@
 		"Name": "Weapon_Metal_Axe_Gut",
 		"ID": "Weapon_Metal_Axe_Gut",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B33ACC954AA26D32FE3499BE3D6DDF6D\", \"Reliable and very heavy metal boarding axe.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Axe_001.T_Icon_Axe_001'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Metal_Axe_Gut.T_AshIcon_Weapon_Metal_Axe_Gut'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -19623,7 +19623,7 @@
 		"Name": "Weapon_Metal_Axe_Meister",
 		"ID": "Weapon_Metal_Axe_Meister",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B33ACC954AA26D32FE3499BE3D6DDF6D\", \"Reliable and very heavy metal boarding axe.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Axe_001.T_Icon_Axe_001'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Metal_Axe_Meister.T_AshIcon_Weapon_Metal_Axe_Meister'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -23339,6 +23339,1046 @@
 				},
 				{
 					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperLump",
+		"ID": "Ash_Recipe_CopperLump",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperLump.Desc\", \"Im Schmelzofen aus Kupfererz gewonnen. Am Amboss wird daraus ein Barren.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Copper_Lump.T_AshIcon_Ash_Copper_Lump'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Lump"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Ore_Copper"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronLump",
+		"ID": "Ash_Recipe_IronLump",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronLump.Desc\", \"Im Schmelzofen aus Eisenerz gewonnen. Am Amboss wird daraus ein Barren.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Iron_Lump.T_AshIcon_Ash_Iron_Lump'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Iron_Lump"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronOre"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperIngot",
+		"ID": "Ash_Recipe_CopperIngot",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperIngot.Desc\", \"Geschmiedetes Kupfer für Werkzeuge der Kupfer-Stufe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Copper_Ingot.T_AshIcon_Ash_Copper_Ingot'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Lump"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_IronIngot",
+		"ID": "Ash_Recipe_IronIngot",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_IronIngot.Desc\", \"Created by refining metal ore in a furnce.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_IronIngot.T_AshIcon_Component_IronIngot'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Iron_Lump"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHatchet",
+		"ID": "Ash_Recipe_CopperHatchet",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHatchet.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet.T_AshIcon_Tool_CopperHatchet'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHatchet"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperPickaxe",
+		"ID": "Ash_Recipe_CopperPickaxe",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperPickaxe.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe.T_AshIcon_Tool_CopperPickaxe'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperPickaxe"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperKnife",
+		"ID": "Ash_Recipe_CopperKnife",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperKnife.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper.T_AshIcon_Ash_Knife_Copper'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Copper"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Anvil",
+		"ID": "Ash_Recipe_Anvil",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Anvil.Desc\", \"Schwerer Eisenamboss. Hier werden Klumpen zu Barren und Barren zu Werkzeugen geschmiedet.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Anvil.T_AshIcon_Ash_Build_Anvil'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Anvil"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 20,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Lump"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHatchet_Gut",
+		"ID": "Ash_Recipe_CopperHatchet_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHatchet.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet_Gut.T_AshIcon_Tool_CopperHatchet_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHatchet_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperHatchet_Meister",
+		"ID": "Ash_Recipe_CopperHatchet_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperHatchet.Desc\", \"Beil mit Kupferklinge. Fällt Bäume schneller als Stein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet_Meister.T_AshIcon_Tool_CopperHatchet_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperHatchet_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Hatchet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperPickaxe_Gut",
+		"ID": "Ash_Recipe_CopperPickaxe_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperPickaxe.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe_Gut.T_AshIcon_Tool_CopperPickaxe_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperPickaxe_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperPickaxe_Meister",
+		"ID": "Ash_Recipe_CopperPickaxe_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperPickaxe.Desc\", \"Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe_Meister.T_AshIcon_Tool_CopperPickaxe_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Tool_CopperPickaxe_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Pickaxe"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperKnife_Gut",
+		"ID": "Ash_Recipe_CopperKnife_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperKnife.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper_Gut.T_AshIcon_Ash_Knife_Copper_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Copper_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CopperKnife_Meister",
+		"ID": "Ash_Recipe_CopperKnife_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CopperKnife.Desc\", \"Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper_Meister.T_AshIcon_Ash_Knife_Copper_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Knife_Copper_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 5,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Stone"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Continuable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "Ash.Tool.Knife"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Tool"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "Ash.Tool"
+				},
+				{
+					"TagName": "Ash"
 				}
 			]
 		}

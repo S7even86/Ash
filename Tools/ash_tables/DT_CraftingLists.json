@@ -423,15 +423,19 @@
 		"Blueprints": [
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Furnace_IronIngot"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Furnace_Glass"
 			},
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_ClayJug"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_CopperLump"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_IronLump"
 			}
 		]
 	},
@@ -529,6 +533,32 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "WaterStorage_WaterJar"
+			}
+		]
+	},
+	{
+		"Name": "Anvil",
+		"ID": "Anvil",
+		"Blueprints": [
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_CopperIngot"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_IronIngot"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_CopperHatchet"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_CopperPickaxe"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_CopperKnife"
 			}
 		]
 	}

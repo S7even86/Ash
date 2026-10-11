@@ -4,3 +4,11 @@ Ash_Recipe_Straw,g03,Workbench
 Ash_Recipe_Waterskin,g24,Workbench
 Ash_Recipe_ClayJugRaw,g24,Character
 Ash_Recipe_ClayJug,g24,Campfire/Furnace
+Ash_Recipe_CopperLump,g13,Furnace
+Ash_Recipe_IronLump,g13,Furnace
+Ash_Recipe_CopperIngot,g13,Anvil
+Ash_Recipe_IronIngot,g13,Anvil
+Ash_Recipe_CopperHatchet,g14,Anvil
+Ash_Recipe_CopperPickaxe,g14,Anvil
+Ash_Recipe_CopperKnife,g14,Anvil
+Ash_Recipe_Anvil,g13,Workbench

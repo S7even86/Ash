@@ -47,7 +47,15 @@ ONE = {
     # g12: großer Rucksack braucht künftig dickes Leder (Korrektur S7even 05.10.) – das gibt es erst mit Stufe 2 der Leiter
     "Equipment_Backpack_Backpack": (2, "", "Raus", 0),
     # g13: den Schmelzofen baut der Bauhandwerker (Holz 2) – sonst käme niemand ans erste Eisen; Barren schmelzen ist frei
-    "Character_Furnace": (3, "Holz", "Beruf", 2), "Furnace_IronIngot": (3, "Schmieden", "Start", 1), "Workbench_Piston": (3, "", "Raus", 0),
+    "Character_Furnace": (3, "Holz", "Beruf", 2), "Workbench_Piston": (3, "", "Raus", 0),
+    # Kupfer-Stufe 11.10. (S7even: Stein-Kupfer-Eisen-Stahl, Klumpen als Zwischenschritt, neuer Amboss): Erz -> Klumpen (Schmelzofen),
+    # Klumpen -> Barren (Amboss) frei; Kupferwerkzeuge Schmieden 1; Amboss baut der Bauhandwerker (Holz 2) wie den Schmelzofen.
+    # Das alte ESRPG-Rezept Erz -> Barren direkt fällt weg.
+    "Furnace_IronIngot": (3, "", "Raus", 0),
+    "Ash_Recipe_CopperLump": (2, "Schmieden", "Start", 1), "Ash_Recipe_IronLump": (3, "Schmieden", "Start", 1),
+    "Ash_Recipe_CopperIngot": (2, "Schmieden", "Start", 1), "Ash_Recipe_IronIngot": (3, "Schmieden", "Start", 1),
+    "Ash_Recipe_CopperHatchet": (2, "Schmieden", "Start", 1), "Ash_Recipe_CopperPickaxe": (2, "Schmieden", "Start", 1),
+    "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2),
     # g15: die schweren Waffen eine Stufe später, goldener Degen raus
     "Weapon_Metal_Axe": (3, "Schmieden", "Beruf", 4), "Weapon_Metal_Hammer": (3, "Schmieden", "Beruf", 4),
     "Weapon_Metal_Polearm": (3, "Schmieden", "Beruf", 4), "Equipment_ElegantCutlass": (3, "Schmieden", "Beruf", 4),

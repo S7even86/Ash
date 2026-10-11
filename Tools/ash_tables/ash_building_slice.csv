@@ -1,2 +1,3 @@
 row,template,name_de,class,static_mesh,icon,max_durability,pickup_item,mesh_offset_z,mesh_scale,rotate_by_normal
 Ash_Bedroll,Building_Bed,Schlafrolle,/Game/Ash/Items/BP_AshBedroll.BP_AshBedroll_C,/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Carpet_003.SM_Carpet_003,T_Icon_Bed,100,Ash_Bedroll,3,0.45;0.55;1.5,True
+Ash_Anvil,Building_Mortar,Amboss,/Game/Ash/Items/BP_AshAnvil.BP_AshAnvil_C,/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BlacksmithAnvilA/SM_BlacksmithAnvilA.SM_BlacksmithAnvilA,/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Anvil,950,Ash_Build_Anvil,0,1;1;1,True

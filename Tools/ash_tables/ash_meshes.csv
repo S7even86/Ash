@@ -44,8 +44,15 @@ Weapon_Metal_Axe_Gut,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatA
 Weapon_Metal_Axe_Meister,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe,Weapon_Metal_Axe,0 0 180,0 0 0,1,Polearm,wie Weapon_Metal_Axe,
 Ammo_Arrow,/Game/Ash/Items/Arrow/SM_AshArrow,,,0 0 0,0 0 0,1,,Paket 7c Pfeil am Boden (Brushify, gedreht: Tools/make_arrow_meshes.py); im Flug DT_Projectiles über setup_arrow.py,
 Tool_CopperHatchet,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
+Tool_CopperHatchet_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
+Tool_CopperHatchet_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
 Tool_CopperPickaxe,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
+Tool_CopperPickaxe_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
+Tool_CopperPickaxe_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
 Ash_Knife_Copper,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
+Ash_Knife_Copper_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
+Ash_Knife_Copper_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
 Ash_Copper_Lump,/Game/Vendor/ArtisanToolsPack/Meshes/CopperLump_Mesh,,,,,,,nur am Boden
 Ash_Copper_Ingot,/Game/Vendor/ArtisanToolsPack/Meshes/CopperIngot_Mesh,,,,,,,nur am Boden
 Ash_Iron_Lump,/Game/Vendor/ArtisanToolsPack/Meshes/IronLump_Mesh,,,,,,,nur am Boden
+Ash_Build_Anvil,/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BlacksmithAnvilA/SM_BlacksmithAnvilA,,,,,,,Amboss am Boden = Modell A (Kupfer-Stufe 11.10.)

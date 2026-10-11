@@ -145,7 +145,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshFlag.BP_AshFlag_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Totem.T_AshIcon_Building_Totem'",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Build_Building_Totem_Desc\", \"Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.\")",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Flag02.SM_Flag02'",
+		"StaticMesh": "None",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Totem.BP_Building_Chaos_Totem_C'",
 		"MaxDurability": 25000,
 		"CanBeDamaged": true,
@@ -167,9 +167,9 @@
 			},
 			"Scale3D":
 			{
-				"X": 0.34999999999999998,
-				"Y": 0.34999999999999998,
-				"Z": 0.34999999999999998
+				"X": 1,
+				"Y": 1,
+				"Z": 1
 			}
 		},
 		"BuildingBlueprint":
@@ -349,7 +349,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshCampfire.BP_AshCampfire_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Campfire.T_AshIcon_Building_Campfire'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Medieval_Campfire/Campfire.Campfire'",
+		"StaticMesh": "None",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Campfire.BP_Building_Chaos_Campfire_C'",
 		"MaxDurability": 100,
 		"CanBeDamaged": true,
@@ -485,7 +485,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshWorkbench.BP_AshWorkbench_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Workbench.T_AshIcon_Building_Workbench'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Garden_Potting_Bench/SM_Garden_Potting_Bench.SM_Garden_Potting_Bench'",
+		"StaticMesh": "None",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Workbench.BP_Building_Chaos_Workbench_C'",
 		"MaxDurability": 1600,
 		"CanBeDamaged": true,
@@ -507,9 +507,9 @@
 			},
 			"Scale3D":
 			{
-				"X": 1.8,
-				"Y": 1.8,
-				"Z": 1.8
+				"X": 1,
+				"Y": 1,
+				"Z": 1
 			}
 		},
 		"BuildingBlueprint":
@@ -689,7 +689,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshChest.BP_AshChest_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Chest.T_AshIcon_Building_Chest'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenChest/SM_OldWoodenChest.SM_OldWoodenChest'",
+		"StaticMesh": "None",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Chest.BP_Building_Chaos_Chest_C'",
 		"MaxDurability": 4500,
 		"CanBeDamaged": true,
@@ -1097,7 +1097,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshBed.BP_AshBed_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Bed.T_AshIcon_Building_Bed'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Sketchfab/bed_low/bed_low/StaticMeshes/bed_low.bed_low'",
+		"StaticMesh": "None",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Bed.BP_Building_Chaos_Bed_C'",
 		"MaxDurability": 3200,
 		"CanBeDamaged": true,
@@ -1119,9 +1119,9 @@
 			},
 			"Scale3D":
 			{
-				"X": 0.025000000000000001,
-				"Y": 0.025000000000000001,
-				"Z": 0.025000000000000001
+				"X": 1,
+				"Y": 1,
+				"Z": 1
 			}
 		},
 		"BuildingBlueprint":
@@ -4477,7 +4477,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshWallTorch.BP_AshWallTorch_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Decoration_Wall_Torch.T_AshIcon_Building_Decoration_Wall_Torch'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Torch02.SM_Torch02'",
+		"StaticMesh": "None",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_WallTorch.BP_Building_Chaos_WallTorch_C'",
 		"MaxDurability": 100,
 		"CanBeDamaged": true,
@@ -8046,7 +8046,7 @@
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshBedroll.BP_AshBedroll_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bedroll.T_AshIcon_Ash_Bedroll'",
 		"Description": "",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Bedroll/SM_AshBedroll_001.SM_AshBedroll_001'",
+		"StaticMesh": "None",
 		"DestructibleClass": "None",
 		"MaxDurability": 100,
 		"CanBeDamaged": true,
@@ -8057,14 +8057,14 @@
 			{
 				"X": 0,
 				"Y": -0,
-				"Z": 0.70710700000000004,
-				"W": 0.70710700000000004
+				"Z": 0,
+				"W": 1
 			},
 			"Translation":
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 11
+				"Z": 0
 			},
 			"Scale3D":
 			{
@@ -8101,6 +8101,74 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 				"RowName": "Ash_Bedroll"
+			}
+		}
+	},
+	{
+		"Name": "Ash_Anvil",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+			"RowName": "Ash_Anvil"
+		},
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshAnvil.BP_AshAnvil_C'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Anvil.T_AshIcon_Ash_Build_Anvil'",
+		"Description": "",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BlacksmithAnvilA/SM_BlacksmithAnvilA.SM_BlacksmithAnvilA'",
+		"DestructibleClass": "None",
+		"MaxDurability": 950,
+		"CanBeDamaged": true,
+		"UseMeshSockets": false,
+		"CorrectMeshTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		},
+		"BuildingBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"UpgradeObject":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"UpgradeBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairFactor": 1,
+		"RotateByNormal": true,
+		"Handles":
+		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_Anvil"
 			}
 		}
 	}

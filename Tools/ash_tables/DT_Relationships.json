@@ -6,7 +6,8 @@
 		],
 		"EnemyFactions": [
 			"Undead",
-			"Bandit"
+			"Bandit",
+			"Wolf"
 		]
 	},
 	{
@@ -54,7 +55,8 @@
 		],
 		"EnemyFactions": [
 			"Undead",
-			"Bandit"
+			"Bandit",
+			"Wolf"
 		]
 	},
 	{
@@ -86,7 +88,22 @@
 		],
 		"EnemyFactions": [
 			"Player",
-			"Human"
+			"Human",
+			"Wolf"
+		]
+	},
+	{
+		"Name": "Wolf",
+		"FriendlyFactions": [
+			"Wolf"
+		],
+		"EnemyFactions": [
+			"Player",
+			"Human",
+			"Bandit",
+			"SmallAnimals",
+			"Chickens",
+			"Pigs"
 		]
 	}
 ]
