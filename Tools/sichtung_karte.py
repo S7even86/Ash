@@ -98,6 +98,10 @@ for key in sorted(src, key=lambda k: (PACKNAME.get(k, k) != "Ash heute (MetaHuma
 GUN = re.compile(r"Pistol|Rifle|Gun|_ADS|Shotgun|Grenade|Blunderbuss|Revolver|SMG|Machine|Assault")   # mit Groß-/Kleinschreibung (gUn-Lehre)
 VAR = re.compile(r"(_RM(?=[A-Z_])|_Root|_IPC|_IP\b|_IP$|_Loop)")
 removed = []   # (paket, pose, name, pfad, grund)
+WEG_PAKETE = {"Motifect Magic", "Motifect Locomotion", "Free Crawl", "Character Emotes", "Bitpart"}   # S7even 11.10.: „kann weg“
+for pack in [p for p in packs if p in WEG_PAKETE]:
+    for pose, paths in packs.pop(pack).items():
+        removed += [(pack, pose, x.split("/")[-1], x, "Paket weg (S7even)") for x in paths]
 for pack, poses in packs.items():
     names = {p.split("/")[-1] for v in poses.values() for p in v}
     for pose in list(poses):
@@ -170,6 +174,8 @@ for mapname, sel in TEILE:
             row = 0
             for pose in POSE_ORDER:
                 items = sorted(poses.get(pose, []), key=lambda p: p.split("/")[-1].lower())
+                if not items:
+                    continue   # S7even 11.10.: „entferne Platzhalter“ – leere Reihen weg, Reihenfolge bleibt
                 sign(f"{POSE_ORDER.index(pose) + 1}. {pose} · {len(items)}", unreal.Vector(x0 + row * ROW, -400, 120), 40.0, f"Karte_Pose_{pack}_{pose}")
                 for chunk in range(0, len(items), MAXCOL):
                     x = x0 + (row + chunk // MAXCOL) * ROW
@@ -194,7 +200,7 @@ for mapname, sel in TEILE:
                         sign(f"{nr}\n{name}", unreal.Vector(x, y - 60, 215), 9.0, f"Karte_{nr:04d}_Schild")
                         index[nr] = {"paket": pack, "pose": pose, "name": name, "pfad": path, "karte": mapname}
                         n_map += 1
-                row += band[pose]
+                row += -(-len(items) // MAXCOL)
             x0 += row * ROW + PACKGAP
     floor.set_actor_scale3d(unreal.Vector(x0 / 100.0 + 20, MAXCOL * STEP / 100.0 + 20, 1))
     floor.set_actor_location(unreal.Vector(x0 / 2 - 400, MAXCOL * STEP / 2 - 400, 0), False, False)
@@ -209,7 +215,7 @@ if not ASH:
     lines = ["# Sichtungs-Karten: entfernte Animationen", "",
              "Nicht auf die Sichtungs-Karten `/Game/Sichtung/L_Sichtung_1…4` gestellt. **Die Dateien selbst liegen weiter im Lager**; gelöscht",
              "wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (Filter beim Aufbau).", ""]
-    for g in ("Schusswaffen", "Doppelte"):
+    for g in ("Paket weg (S7even)", "Schusswaffen", "Doppelte"):
         rows = sorted(r for r in removed if r[4] == g)
         lines += [f"## {g} ({len(rows)})", "", "| Paket | Pose | Animation | Pfad |", "|---|---|---|---|"]
         lines += [f"| {r[0]} | {r[1]} | {r[2]} | `{r[3]}` |" for r in rows]

@@ -1,14 +1,133 @@
 # Sichtungs-Karten: entfernte Animationen
 
-Nicht auf den Sichtungs-Karten `/Game/Sichtung/L_Sichtung_1…4`. **Die Dateien selbst liegen weiter im Lager**; gelöscht
-wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (Filter beim Aufbau) und
-`Tools/sichtung_karten_pruefen.py entfernen` (inhaltlich gleiche Animationen im selben Paket, Fingerabdruck `sichtung_doppelte.py`).
+Nicht auf die Sichtungs-Karten `/Game/Sichtung/L_Sichtung_1…4` gestellt. **Die Dateien selbst liegen weiter im Lager**; gelöscht
+wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (Filter beim Aufbau).
 
-## Paket weg (S7even) (95)
+## Paket weg (S7even) (216)
 
 | Paket | Pose | Animation | Pfad |
 |---|---|---|---|
-| Free Crawl | Stehen | anim_Idle | `/Game/Vendor/Free_Crawl_Animation/Animations/Idle/anim_Idle` |
+| Bitpart | Angriff | AS_MM_Townsperson_Stand_Fidget_SwingArms_001 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Stand_Fidget_SwingArms_001` |
+| Bitpart | Arbeiten/Benutzen | AS_BlackSmith_Grinder_Loop | `/Game/Bitpart-Medieval/Props/Animation/AS_BlackSmith_Grinder_Loop` |
+| Bitpart | Arbeiten/Benutzen | AS_Blacksmith_Grinder_Idle | `/Game/Bitpart-Medieval/Props/Animation/AS_Blacksmith_Grinder_Idle` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_BarPatron_Stand_01_Drink_01_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-BarPatron/Animation/AS_MM_BarPatron_Stand_01_Drink_01_HandR` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Barkeep_Broom_Sweep_01_Loop | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Broom_Sweep_01_Loop` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Barkeep_Grab_Broom_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Grab_Broom_HandR` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Barkeep_Pickup_Broom_HandL | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Pickup_Broom_HandL` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Barkeep_Pickup_Rag | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Pickup_Rag` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Barkeep_Use_Rag_To_Clean_Clounter_02 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Use_Rag_To_Clean_Clounter_02` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Blacksmith_Drop_Hammer_On_Anvil | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Drop_Hammer_On_Anvil` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Blacksmith_Grind_Trans_Stand_Hold_Sword_HandL | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Grind_Trans_Stand_Hold_Sword_HandL` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Blacksmith_Hammer_Sword | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Hammer_Sword` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Blacksmith_Hold_Hammer_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Hold_Hammer_HandR` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Blacksmith_Pickup_Hammer_From_Anvil | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Pickup_Hammer_From_Anvil` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Blacksmith_Pickup_Sword_From_Forge | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Pickup_Sword_From_Forge` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Blacksmith_Pickup_Sword_From_Table | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Pickup_Sword_From_Table` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Blacksmith_Stand_Hold_Sword_Trans_Grinder | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Stand_Hold_Sword_Trans_Grinder` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Cook_Stand_Pour_Bucket_Pot | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Cook/Animation/AS_MM_Cook_Stand_Pour_Bucket_Pot` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Drop_Hoe | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Drop_Hoe` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Farmer_Hold_Hoe_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Farmer_Hold_Hoe_HandR` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Hold_Bucket_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Hold_Bucket_HandR` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Hold_Hoe_Trans_Use | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Hold_Hoe_Trans_Use` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Pickup_Hoe | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Pickup_Hoe` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Seed_Loop | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Seed_Loop` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Seed_Trans_Stand_Hold_Bucket | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Seed_Trans_Stand_Hold_Bucket` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Stand_Drop_Bucket_Ground | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Stand_Drop_Bucket_Ground` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Stand_Hold_Bucket_Trans_Seed | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Stand_Hold_Bucket_Trans_Seed` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Stand_PickUp_Bucket_Ground | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Stand_PickUp_Bucket_Ground` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Stand_Trans_Weeding | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Stand_Trans_Weeding` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Use_Hoe_Loop | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Use_Hoe_Loop` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Use_Hoe_Trans_Hold | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Use_Hoe_Trans_Hold` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Weeding_Loop | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Weeding_Loop` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Farmer_Weeding_Trans_Stand | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Farmer/Animation/AS_MM_Farmer_Weeding_Trans_Stand` |
+| Bitpart | Arbeiten/Benutzen | AS_MM_Townsperson_Pickup_Sword_From_Stand | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Pickup_Sword_From_Stand` |
+| Bitpart | Block/Parieren | AS_MM_BarPatron_LeanOnCounter_FaceLeft_01_Hold_Glass_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-BarPatron/Animation/AS_MM_BarPatron_LeanOnCounter_FaceLeft_01_Hold_Glass_HandR` |
+| Bitpart | Block/Parieren | AS_MM_BarPatron_LeanOnCounter_FaceLeft_01_Idle | `/Game/Bitpart-Medieval/Archetypes/Bitpart-BarPatron/Animation/AS_MM_BarPatron_LeanOnCounter_FaceLeft_01_Idle` |
+| Bitpart | Block/Parieren | AS_MM_BarPatron_Trans_LeanOnCounter_FaceLeft_01_To_Stand | `/Game/Bitpart-Medieval/Archetypes/Bitpart-BarPatron/Animation/AS_MM_BarPatron_Trans_LeanOnCounter_FaceLeft_01_To_Stand` |
+| Bitpart | Block/Parieren | AS_MM_BarPatron_Trans_Stand_to_LeanOnCounter_FaceLeft_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-BarPatron/Animation/AS_MM_BarPatron_Trans_Stand_to_LeanOnCounter_FaceLeft_01` |
+| Bitpart | Block/Parieren | AS_MM_Barkeep_Drop_Bottle_Counter | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Drop_Bottle_Counter` |
+| Bitpart | Block/Parieren | AS_MM_Barkeep_Drop_Lowball_Across_Counter | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Drop_Lowball_Across_Counter` |
+| Bitpart | Block/Parieren | AS_MM_Barkeep_Drop_Lowball_Counter | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Drop_Lowball_Counter` |
+| Bitpart | Block/Parieren | AS_MM_Barkeep_Pickup_Bottle_Counter | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Pickup_Bottle_Counter` |
+| Bitpart | Block/Parieren | AS_MM_Barkeep_Pickup_Lowball_Counter | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Pickup_Lowball_Counter` |
+| Bitpart | Block/Parieren | AS_MM_Barkeep_Pour_Bottle_Into_Lowball_On_Counter | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Pour_Bottle_Into_Lowball_On_Counter` |
+| Bitpart | Block/Parieren | AS_MM_Barkeep_Use_Rag_To_Clean_Counter_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Use_Rag_To_Clean_Counter_01` |
+| Bitpart | Block/Parieren | AS_MM_Cook_Drop_CookingSpoon_Counter | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Cook/Animation/AS_MM_Cook_Drop_CookingSpoon_Counter` |
+| Bitpart | Block/Parieren | AS_MM_Cook_Pickup_CookingSpoon_Counter | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Cook/Animation/AS_MM_Cook_Pickup_CookingSpoon_Counter` |
+| Bitpart | Drehen/Start/Stopp | AS_MM_Townsperson_Trans_LeanWall_FaceRight_01_To_Stand | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Trans_LeanWall_FaceRight_01_To_Stand` |
+| Bitpart | Drehen/Start/Stopp | AS_MM_Townsperson_Trans_Stand_To_LeanWall_FaceRight_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Trans_Stand_To_LeanWall_FaceRight_01` |
+| Bitpart | Ducken/Kriechen | AS_MM_Cook_Crouch_Stir_Pot_CookingSpoon_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Cook/Animation/AS_MM_Cook_Crouch_Stir_Pot_CookingSpoon_HandR` |
+| Bitpart | Gehen/Laufen | AS_MM_BarPatron_Dance_Loop_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-BarPatron/Animation/AS_MM_BarPatron_Dance_Loop_01` |
+| Bitpart | Gehen/Laufen | AS_MM_Blacksmith_Sharpen_Sword_Loop | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Sharpen_Sword_Loop` |
+| Bitpart | Reden/Gesten | AS_MM_BarPatron_Dance_Intro_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-BarPatron/Animation/AS_MM_BarPatron_Dance_Intro_01` |
+| Bitpart | Reden/Gesten | AS_MM_BarPatron_Dance_Outro_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-BarPatron/Animation/AS_MM_BarPatron_Dance_Outro_01` |
+| Bitpart | Sonstiges | AS_MM_Barkeep_Drop_Broom_HandL | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Drop_Broom_HandL` |
+| Bitpart | Sonstiges | AS_MM_Barkeep_Drop_Rag_On_Shelf | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Drop_Rag_On_Shelf` |
+| Bitpart | Sonstiges | AS_MM_Barkeep_Hold_BarRag_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Hold_BarRag_HandR` |
+| Bitpart | Sonstiges | AS_MM_Barkeep_Hold_Bottle_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Hold_Bottle_HandR` |
+| Bitpart | Sonstiges | AS_MM_Barkeep_Hold_Broom_HandL | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Hold_Broom_HandL` |
+| Bitpart | Sonstiges | AS_MM_Barkeep_Hold_Lowball_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_Hold_Lowball_HandR` |
+| Bitpart | Sonstiges | AS_MM_Barkeep_LetGo_Broom_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Barkeep/Animation/AS_MM_Barkeep_LetGo_Broom_HandR` |
+| Bitpart | Sonstiges | AS_MM_Blacksmith_Drop_Sword_In_Forge | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Drop_Sword_In_Forge` |
+| Bitpart | Sonstiges | AS_MM_Blacksmith_Drop_Sword_On_Table | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Drop_Sword_On_Table` |
+| Bitpart | Sonstiges | AS_MM_Blacksmith_Hold_Sword_HandL | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Hold_Sword_HandL` |
+| Bitpart | Sonstiges | AS_MM_Blacksmith_Quench_Sword_HandL | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Quench_Sword_HandL` |
+| Bitpart | Sonstiges | AS_MM_Blacksmith_Sharpen_Sword_Fidget_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Blacksmith/Animation/AS_MM_Blacksmith_Sharpen_Sword_Fidget_01` |
+| Bitpart | Sonstiges | AS_MM_Cook_Hold_CookingSpoon_HandR | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Cook/Animation/AS_MM_Cook_Hold_CookingSpoon_HandR` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Browse_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Browse_01` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Browse_02 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Browse_02` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Browse_Low_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Browse_Low_01` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Examine_Prop_Base | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Examine_Prop_Base` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Examine_Prop_Sword_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Examine_Prop_Sword_01` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Examine_Prop_Sword_02 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Examine_Prop_Sword_02` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Fidget_Bored_001 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Fidget_Bored_001` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Fidget_Shift_001 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Fidget_Shift_001` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_Hold_Sword_HandL | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Hold_Sword_HandL` |
+| Bitpart | Sonstiges | AS_MM_Townsperson_LeanWall_FaceRight_01_Fidget_01 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_LeanWall_FaceRight_01_Fidget_01` |
+| Bitpart | Stehen | AS_MM_Cook_Stand_Dunk_Bucket_Well | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Cook/Animation/AS_MM_Cook_Stand_Dunk_Bucket_Well` |
+| Bitpart | Stehen | AS_MM_Townsperson_Drop_Sword_On_Stand | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Drop_Sword_On_Stand` |
+| Bitpart | Stehen | AS_MM_Townsperson_Idle_Default | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Idle_Default` |
+| Bitpart | Stehen | AS_MM_Townsperson_LeanWall_FaceRight_01_Idle | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_LeanWall_FaceRight_01_Idle` |
+| Bitpart | Stehen | AS_MM_Townsperson_Stand_Fidget_Long_Stretch_001 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Stand_Fidget_Long_Stretch_001` |
+| Bitpart | Stehen | AS_MM_Townsperson_Stand_Fidget_ScratchHead_HandR_001 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Stand_Fidget_ScratchHead_HandR_001` |
+| Bitpart | Stehen | AS_MM_Townsperson_Stand_Fidget_WipeBrow_HandL_001 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Stand_Fidget_WipeBrow_HandL_001` |
+| Bitpart | Stehen | AS_MM_Townsperson_Stand_Fidget_WipeBrow_HandR_001 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Stand_Fidget_WipeBrow_HandR_001` |
+| Bitpart | Stehen | AS_MM_Townsperson_Stand_Fidget_Yawn_001 | `/Game/Bitpart-Medieval/Archetypes/Bitpart-Townsperson/Animation/AS_MM_Townsperson_Stand_Fidget_Yawn_001` |
+| Character Emotes | Gehen/Laufen | Jog_Fwd | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequin_UE4/Animations/Jog_Fwd` |
+| Character Emotes | Gehen/Laufen | MF_Run_Fwd | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Quinn/MF_Run_Fwd` |
+| Character Emotes | Gehen/Laufen | MF_Walk_Fwd | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Quinn/MF_Walk_Fwd` |
+| Character Emotes | Gehen/Laufen | MM_Run_Fwd | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Manny/MM_Run_Fwd` |
+| Character Emotes | Gehen/Laufen | MM_Walk_Fwd | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Manny/MM_Walk_Fwd` |
+| Character Emotes | Gehen/Laufen | MM_Walk_InPlace | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Manny/MM_Walk_InPlace` |
+| Character Emotes | Reden/Gesten | Emote101_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote101_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote101_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote101_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote102_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote102_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote102_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote102_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote103_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote103_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote103_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote103_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote104_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote104_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote104_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote104_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote105_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote105_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote105_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote105_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote106_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote106_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote106_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote106_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote107_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote107_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote107_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote107_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote108_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote108_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote108_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote108_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote109_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote109_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote109_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote109_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote110_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote110_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote110_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote110_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote111_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote111_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote111_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote111_UE5Anim` |
+| Character Emotes | Reden/Gesten | Emote112_UE4Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE4/Emote112_UE4Anim` |
+| Character Emotes | Reden/Gesten | Emote112_UE5Anim | `/Game/Vendor/CharacterEmotes/Emotes/V11/UE5/Emote112_UE5Anim` |
+| Character Emotes | Springen/Fallen/Landen | MM_Fall_Loop | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Manny/MM_Fall_Loop` |
+| Character Emotes | Springen/Fallen/Landen | MM_Jump | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Manny/MM_Jump` |
+| Character Emotes | Springen/Fallen/Landen | MM_Land | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Manny/MM_Land` |
+| Character Emotes | Stehen | MF_Idle | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Quinn/MF_Idle` |
+| Character Emotes | Stehen | MM_Idle | `/Game/Vendor/CharacterEmotes/Demo/Characters/Mannequins/Animations/Manny/MM_Idle` |
 | Free Crawl | Ducken/Kriechen | anim_Prone_Fwd_Loop_L | `/Game/Vendor/Free_Crawl_Animation/Animations/Loop/anim_Prone_Fwd_Loop_L` |
 | Free Crawl | Ducken/Kriechen | anim_Prone_Fwd_Loop_R | `/Game/Vendor/Free_Crawl_Animation/Animations/Loop/anim_Prone_Fwd_Loop_R` |
 | Free Crawl | Ducken/Kriechen | anim_Prone_Fwd_Start_L | `/Game/Vendor/Free_Crawl_Animation/Animations/Start/anim_Prone_Fwd_Start_L` |
@@ -18,59 +137,75 @@ wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (
 | Free Crawl | Ducken/Kriechen | anim_Prone_Idle | `/Game/Vendor/Free_Crawl_Animation/Animations/Idle/anim_Prone_Idle` |
 | Free Crawl | Ducken/Kriechen | anim_Prone_To_Stand | `/Game/Vendor/Free_Crawl_Animation/Animations/TransitionToProne/anim_Prone_To_Stand` |
 | Free Crawl | Ducken/Kriechen | anim_Stand_To_Prone | `/Game/Vendor/Free_Crawl_Animation/Animations/TransitionToProne/anim_Stand_To_Prone` |
-| Motifect Locomotion | Ducken/Kriechen | army_crawl_Anim | `/Game/Vendor/Motifect_Locomotion/Alle/army_crawl_Anim` |
+| Free Crawl | Stehen | anim_Idle | `/Game/Vendor/Free_Crawl_Animation/Animations/Idle/anim_Idle` |
+| Motifect Locomotion | Angriff | walk_carrying_heavy | `/Game/Vendor/Motifect_Locomotion/Alle/walk_carrying_heavy` |
+| Motifect Locomotion | Ausweichen/Rolle/Rutschen | roll_forward | `/Game/Vendor/Motifect_Locomotion/Alle/roll_forward` |
+| Motifect Locomotion | Ausweichen/Rolle/Rutschen | sidestep_dodge | `/Game/Vendor/Motifect_Locomotion/Alle/sidestep_dodge` |
 | Motifect Locomotion | Drehen/Start/Stopp | back_to_wall | `/Game/Vendor/Motifect_Locomotion/Alle/back_to_wall` |
-| Motifect Locomotion | Springen/Fallen/Landen | climb_ledge | `/Game/Vendor/Motifect_Locomotion/Alle/climb_ledge` |
-| Motifect Locomotion | Springen/Fallen/Landen | climb_stairs_down | `/Game/Vendor/Motifect_Locomotion/Alle/climb_stairs_down` |
-| Motifect Locomotion | Springen/Fallen/Landen | climb_stairs_up | `/Game/Vendor/Motifect_Locomotion/Alle/climb_stairs_up` |
+| Motifect Locomotion | Drehen/Start/Stopp | direction_change_sharp | `/Game/Vendor/Motifect_Locomotion/Alle/direction_change_sharp` |
+| Motifect Locomotion | Drehen/Start/Stopp | stop_from_run | `/Game/Vendor/Motifect_Locomotion/Alle/stop_from_run` |
+| Motifect Locomotion | Drehen/Start/Stopp | turn_180 | `/Game/Vendor/Motifect_Locomotion/Alle/turn_180` |
+| Motifect Locomotion | Drehen/Start/Stopp | turn_left_90 | `/Game/Vendor/Motifect_Locomotion/Alle/turn_left_90` |
+| Motifect Locomotion | Drehen/Start/Stopp | turn_right_90 | `/Game/Vendor/Motifect_Locomotion/Alle/turn_right_90` |
+| Motifect Locomotion | Ducken/Kriechen | army_crawl_Anim | `/Game/Vendor/Motifect_Locomotion/Alle/army_crawl_Anim` |
 | Motifect Locomotion | Ducken/Kriechen | crawl_forward | `/Game/Vendor/Motifect_Locomotion/Alle/crawl_forward` |
 | Motifect Locomotion | Ducken/Kriechen | crouch_idle | `/Game/Vendor/Motifect_Locomotion/Alle/crouch_idle` |
 | Motifect Locomotion | Ducken/Kriechen | crouch_rise_up | `/Game/Vendor/Motifect_Locomotion/Alle/crouch_rise_up` |
 | Motifect Locomotion | Ducken/Kriechen | crouch_walk_backward | `/Game/Vendor/Motifect_Locomotion/Alle/crouch_walk_backward` |
 | Motifect Locomotion | Ducken/Kriechen | crouch_walk_forward | `/Game/Vendor/Motifect_Locomotion/Alle/crouch_walk_forward` |
-| Motifect Locomotion | Drehen/Start/Stopp | direction_change_sharp | `/Game/Vendor/Motifect_Locomotion/Alle/direction_change_sharp` |
-| Motifect Locomotion | Stehen | idle_alert | `/Game/Vendor/Motifect_Locomotion/Alle/idle_alert` |
-| Motifect Locomotion | Stehen | idle_looking_around | `/Game/Vendor/Motifect_Locomotion/Alle/idle_looking_around` |
-| Motifect Locomotion | Stehen | idle_neutral | `/Game/Vendor/Motifect_Locomotion/Alle/idle_neutral` |
-| Motifect Locomotion | Stehen | idle_relaxed_weight_shift | `/Game/Vendor/Motifect_Locomotion/Alle/idle_relaxed_weight_shift` |
-| Motifect Locomotion | Springen/Fallen/Landen | jump_long_distance | `/Game/Vendor/Motifect_Locomotion/Alle/jump_long_distance` |
-| Motifect Locomotion | Springen/Fallen/Landen | jump_running | `/Game/Vendor/Motifect_Locomotion/Alle/jump_running` |
-| Motifect Locomotion | Springen/Fallen/Landen | jump_standing | `/Game/Vendor/Motifect_Locomotion/Alle/jump_standing` |
-| Motifect Locomotion | Springen/Fallen/Landen | land_hard_roll | `/Game/Vendor/Motifect_Locomotion/Alle/land_hard_roll` |
-| Motifect Locomotion | Springen/Fallen/Landen | land_soft | `/Game/Vendor/Motifect_Locomotion/Alle/land_soft` |
-| Motifect Locomotion | Ausweichen/Rolle/Rutschen | roll_forward | `/Game/Vendor/Motifect_Locomotion/Alle/roll_forward` |
+| Motifect Locomotion | Ducken/Kriechen | tiptoe_walk | `/Game/Vendor/Motifect_Locomotion/Alle/tiptoe_walk` |
 | Motifect Locomotion | Gehen/Laufen | run_backward | `/Game/Vendor/Motifect_Locomotion/Alle/run_backward` |
 | Motifect Locomotion | Gehen/Laufen | run_jog | `/Game/Vendor/Motifect_Locomotion/Alle/run_jog` |
 | Motifect Locomotion | Gehen/Laufen | run_panic | `/Game/Vendor/Motifect_Locomotion/Alle/run_panic` |
-| Motifect Locomotion | Sprinten | run_sprint | `/Game/Vendor/Motifect_Locomotion/Alle/run_sprint` |
 | Motifect Locomotion | Gehen/Laufen | run_strafe_left | `/Game/Vendor/Motifect_Locomotion/Alle/run_strafe_left` |
 | Motifect Locomotion | Gehen/Laufen | run_strafe_right | `/Game/Vendor/Motifect_Locomotion/Alle/run_strafe_right` |
-| Motifect Locomotion | Ausweichen/Rolle/Rutschen | sidestep_dodge | `/Game/Vendor/Motifect_Locomotion/Alle/sidestep_dodge` |
-| Motifect Locomotion | Sprinten | start_sprint | `/Game/Vendor/Motifect_Locomotion/Alle/start_sprint` |
-| Motifect Locomotion | Springen/Fallen/Landen | step_over_obstacle | `/Game/Vendor/Motifect_Locomotion/Alle/step_over_obstacle` |
-| Motifect Locomotion | Drehen/Start/Stopp | stop_from_run | `/Game/Vendor/Motifect_Locomotion/Alle/stop_from_run` |
-| Motifect Locomotion | Sonstiges | stumble_recover | `/Game/Vendor/Motifect_Locomotion/Alle/stumble_recover` |
-| Motifect Locomotion | Ducken/Kriechen | tiptoe_walk | `/Game/Vendor/Motifect_Locomotion/Alle/tiptoe_walk` |
-| Motifect Locomotion | Drehen/Start/Stopp | turn_180 | `/Game/Vendor/Motifect_Locomotion/Alle/turn_180` |
-| Motifect Locomotion | Drehen/Start/Stopp | turn_left_90 | `/Game/Vendor/Motifect_Locomotion/Alle/turn_left_90` |
-| Motifect Locomotion | Drehen/Start/Stopp | turn_right_90 | `/Game/Vendor/Motifect_Locomotion/Alle/turn_right_90` |
-| Motifect Locomotion | Springen/Fallen/Landen | vault_obstacle | `/Game/Vendor/Motifect_Locomotion/Alle/vault_obstacle` |
 | Motifect Locomotion | Gehen/Laufen | walk_backward | `/Game/Vendor/Motifect_Locomotion/Alle/walk_backward` |
-| Motifect Locomotion | Angriff | walk_carrying_heavy | `/Game/Vendor/Motifect_Locomotion/Alle/walk_carrying_heavy` |
 | Motifect Locomotion | Gehen/Laufen | walk_cautious | `/Game/Vendor/Motifect_Locomotion/Alle/walk_cautious` |
 | Motifect Locomotion | Gehen/Laufen | walk_confident | `/Game/Vendor/Motifect_Locomotion/Alle/walk_confident` |
 | Motifect Locomotion | Gehen/Laufen | walk_forward | `/Game/Vendor/Motifect_Locomotion/Alle/walk_forward` |
 | Motifect Locomotion | Gehen/Laufen | walk_strafe_left | `/Game/Vendor/Motifect_Locomotion/Alle/walk_strafe_left` |
 | Motifect Locomotion | Gehen/Laufen | walk_strafe_right | `/Game/Vendor/Motifect_Locomotion/Alle/walk_strafe_right` |
 | Motifect Locomotion | Gehen/Laufen | walk_tired | `/Game/Vendor/Motifect_Locomotion/Alle/walk_tired` |
-| Motifect Magic | Zaubern | absorb_energy_Anim | `/Game/Vendor/Motifect_Magic/Alle/absorb_energy_Anim` |
+| Motifect Locomotion | Sonstiges | stumble_recover | `/Game/Vendor/Motifect_Locomotion/Alle/stumble_recover` |
+| Motifect Locomotion | Springen/Fallen/Landen | climb_ledge | `/Game/Vendor/Motifect_Locomotion/Alle/climb_ledge` |
+| Motifect Locomotion | Springen/Fallen/Landen | climb_stairs_down | `/Game/Vendor/Motifect_Locomotion/Alle/climb_stairs_down` |
+| Motifect Locomotion | Springen/Fallen/Landen | climb_stairs_up | `/Game/Vendor/Motifect_Locomotion/Alle/climb_stairs_up` |
+| Motifect Locomotion | Springen/Fallen/Landen | jump_long_distance | `/Game/Vendor/Motifect_Locomotion/Alle/jump_long_distance` |
+| Motifect Locomotion | Springen/Fallen/Landen | jump_running | `/Game/Vendor/Motifect_Locomotion/Alle/jump_running` |
+| Motifect Locomotion | Springen/Fallen/Landen | jump_standing | `/Game/Vendor/Motifect_Locomotion/Alle/jump_standing` |
+| Motifect Locomotion | Springen/Fallen/Landen | land_hard_roll | `/Game/Vendor/Motifect_Locomotion/Alle/land_hard_roll` |
+| Motifect Locomotion | Springen/Fallen/Landen | land_soft | `/Game/Vendor/Motifect_Locomotion/Alle/land_soft` |
+| Motifect Locomotion | Springen/Fallen/Landen | step_over_obstacle | `/Game/Vendor/Motifect_Locomotion/Alle/step_over_obstacle` |
+| Motifect Locomotion | Springen/Fallen/Landen | vault_obstacle | `/Game/Vendor/Motifect_Locomotion/Alle/vault_obstacle` |
+| Motifect Locomotion | Sprinten | run_sprint | `/Game/Vendor/Motifect_Locomotion/Alle/run_sprint` |
+| Motifect Locomotion | Sprinten | start_sprint | `/Game/Vendor/Motifect_Locomotion/Alle/start_sprint` |
+| Motifect Locomotion | Stehen | idle_alert | `/Game/Vendor/Motifect_Locomotion/Alle/idle_alert` |
+| Motifect Locomotion | Stehen | idle_looking_around | `/Game/Vendor/Motifect_Locomotion/Alle/idle_looking_around` |
+| Motifect Locomotion | Stehen | idle_neutral | `/Game/Vendor/Motifect_Locomotion/Alle/idle_neutral` |
+| Motifect Locomotion | Stehen | idle_relaxed_weight_shift | `/Game/Vendor/Motifect_Locomotion/Alle/idle_relaxed_weight_shift` |
+| Motifect Magic | Angriff | ground_slam_both_fists | `/Game/Vendor/Motifect_Magic/Alle/ground_slam_both_fists` |
+| Motifect Magic | Angriff | leap_attack_overhead | `/Game/Vendor/Motifect_Magic/Alle/leap_attack_overhead` |
+| Motifect Magic | Angriff | spin_attack_360 | `/Game/Vendor/Motifect_Magic/Alle/spin_attack_360` |
+| Motifect Magic | Ausweichen/Rolle/Rutschen | shadow_dash_left | `/Game/Vendor/Motifect_Magic/Alle/shadow_dash_left` |
+| Motifect Magic | Ausweichen/Rolle/Rutschen | shadow_dash_right | `/Game/Vendor/Motifect_Magic/Alle/shadow_dash_right` |
+| Motifect Magic | Block/Parieren | cast_shield_barrier | `/Game/Vendor/Motifect_Magic/Alle/cast_shield_barrier` |
+| Motifect Magic | Block/Parieren | shield_bash | `/Game/Vendor/Motifect_Magic/Alle/shield_bash` |
+| Motifect Magic | Block/Parieren | shield_block_heavy | `/Game/Vendor/Motifect_Magic/Alle/shield_block_heavy` |
+| Motifect Magic | Drehen/Start/Stopp | time_stop_pose | `/Game/Vendor/Motifect_Magic/Alle/time_stop_pose` |
 | Motifect Magic | Gehen/Laufen | activate_rune_stomp | `/Game/Vendor/Motifect_Magic/Alle/activate_rune_stomp` |
-| Motifect Magic | Zielen/Schießen | archery_aim_moving | `/Game/Vendor/Motifect_Magic/Alle/archery_aim_moving` |
-| Motifect Magic | Zielen/Schießen | archery_dodge_roll | `/Game/Vendor/Motifect_Magic/Alle/archery_dodge_roll` |
-| Motifect Magic | Zielen/Schießen | archery_nock_and_draw | `/Game/Vendor/Motifect_Magic/Alle/archery_nock_and_draw` |
-| Motifect Magic | Zielen/Schießen | archery_rapid_fire | `/Game/Vendor/Motifect_Magic/Alle/archery_rapid_fire` |
-| Motifect Magic | Zielen/Schießen | archery_release_fire | `/Game/Vendor/Motifect_Magic/Alle/archery_release_fire` |
 | Motifect Magic | Sonstiges | beast_pounce | `/Game/Vendor/Motifect_Magic/Alle/beast_pounce` |
+| Motifect Magic | Sonstiges | charge_forward_shoulder | `/Game/Vendor/Motifect_Magic/Alle/charge_forward_shoulder` |
+| Motifect Magic | Sonstiges | dragon_claw_swipe | `/Game/Vendor/Motifect_Magic/Alle/dragon_claw_swipe` |
+| Motifect Magic | Sonstiges | gravity_crush | `/Game/Vendor/Motifect_Magic/Alle/gravity_crush` |
+| Motifect Magic | Sonstiges | mount_horse_get_off | `/Game/Vendor/Motifect_Magic/Alle/mount_horse_get_off` |
+| Motifect Magic | Sonstiges | mount_horse_get_on | `/Game/Vendor/Motifect_Magic/Alle/mount_horse_get_on` |
+| Motifect Magic | Sonstiges | phantom_blink_forward | `/Game/Vendor/Motifect_Magic/Alle/phantom_blink_forward` |
+| Motifect Magic | Sonstiges | power_charge_buildup | `/Game/Vendor/Motifect_Magic/Alle/power_charge_buildup` |
+| Motifect Magic | Springen/Fallen/Landen | glide_forward | `/Game/Vendor/Motifect_Magic/Alle/glide_forward` |
+| Motifect Magic | Stehen | float_idle | `/Game/Vendor/Motifect_Magic/Alle/float_idle` |
+| Motifect Magic | Stehen | mount_horse_idle | `/Game/Vendor/Motifect_Magic/Alle/mount_horse_idle` |
+| Motifect Magic | Tod | raise_dead_gesture | `/Game/Vendor/Motifect_Magic/Alle/raise_dead_gesture` |
+| Motifect Magic | Zaubern | absorb_energy_Anim | `/Game/Vendor/Motifect_Magic/Alle/absorb_energy_Anim` |
 | Motifect Magic | Zaubern | cast_area_explosion | `/Game/Vendor/Motifect_Magic/Alle/cast_area_explosion` |
 | Motifect Magic | Zaubern | cast_dark_summon | `/Game/Vendor/Motifect_Magic/Alle/cast_dark_summon` |
 | Motifect Magic | Zaubern | cast_fireball | `/Game/Vendor/Motifect_Magic/Alle/cast_fireball` |
@@ -78,31 +213,16 @@ wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (
 | Motifect Magic | Zaubern | cast_ice_spike | `/Game/Vendor/Motifect_Magic/Alle/cast_ice_spike` |
 | Motifect Magic | Zaubern | cast_levitate_rising | `/Game/Vendor/Motifect_Magic/Alle/cast_levitate_rising` |
 | Motifect Magic | Zaubern | cast_lightning_bolt | `/Game/Vendor/Motifect_Magic/Alle/cast_lightning_bolt` |
-| Motifect Magic | Block/Parieren | cast_shield_barrier | `/Game/Vendor/Motifect_Magic/Alle/cast_shield_barrier` |
 | Motifect Magic | Zaubern | cast_teleport_vanish | `/Game/Vendor/Motifect_Magic/Alle/cast_teleport_vanish` |
 | Motifect Magic | Zaubern | cast_wind_blast | `/Game/Vendor/Motifect_Magic/Alle/cast_wind_blast` |
-| Motifect Magic | Sonstiges | charge_forward_shoulder | `/Game/Vendor/Motifect_Magic/Alle/charge_forward_shoulder` |
-| Motifect Magic | Sonstiges | dragon_claw_swipe | `/Game/Vendor/Motifect_Magic/Alle/dragon_claw_swipe` |
 | Motifect Magic | Zaubern | enchant_weapon | `/Game/Vendor/Motifect_Magic/Alle/enchant_weapon` |
-| Motifect Magic | Stehen | float_idle | `/Game/Vendor/Motifect_Magic/Alle/float_idle` |
-| Motifect Magic | Springen/Fallen/Landen | glide_forward | `/Game/Vendor/Motifect_Magic/Alle/glide_forward` |
-| Motifect Magic | Sonstiges | gravity_crush | `/Game/Vendor/Motifect_Magic/Alle/gravity_crush` |
-| Motifect Magic | Angriff | ground_slam_both_fists | `/Game/Vendor/Motifect_Magic/Alle/ground_slam_both_fists` |
-| Motifect Magic | Angriff | leap_attack_overhead | `/Game/Vendor/Motifect_Magic/Alle/leap_attack_overhead` |
 | Motifect Magic | Zaubern | magic_sword_slash | `/Game/Vendor/Motifect_Magic/Alle/magic_sword_slash` |
-| Motifect Magic | Sonstiges | mount_horse_get_off | `/Game/Vendor/Motifect_Magic/Alle/mount_horse_get_off` |
-| Motifect Magic | Sonstiges | mount_horse_get_on | `/Game/Vendor/Motifect_Magic/Alle/mount_horse_get_on` |
-| Motifect Magic | Stehen | mount_horse_idle | `/Game/Vendor/Motifect_Magic/Alle/mount_horse_idle` |
-| Motifect Magic | Sonstiges | phantom_blink_forward | `/Game/Vendor/Motifect_Magic/Alle/phantom_blink_forward` |
-| Motifect Magic | Sonstiges | power_charge_buildup | `/Game/Vendor/Motifect_Magic/Alle/power_charge_buildup` |
-| Motifect Magic | Tod | raise_dead_gesture | `/Game/Vendor/Motifect_Magic/Alle/raise_dead_gesture` |
 | Motifect Magic | Zaubern | ritual_dance_summon | `/Game/Vendor/Motifect_Magic/Alle/ritual_dance_summon` |
-| Motifect Magic | Ausweichen/Rolle/Rutschen | shadow_dash_left | `/Game/Vendor/Motifect_Magic/Alle/shadow_dash_left` |
-| Motifect Magic | Ausweichen/Rolle/Rutschen | shadow_dash_right | `/Game/Vendor/Motifect_Magic/Alle/shadow_dash_right` |
-| Motifect Magic | Block/Parieren | shield_bash | `/Game/Vendor/Motifect_Magic/Alle/shield_bash` |
-| Motifect Magic | Block/Parieren | shield_block_heavy | `/Game/Vendor/Motifect_Magic/Alle/shield_block_heavy` |
-| Motifect Magic | Angriff | spin_attack_360 | `/Game/Vendor/Motifect_Magic/Alle/spin_attack_360` |
-| Motifect Magic | Drehen/Start/Stopp | time_stop_pose | `/Game/Vendor/Motifect_Magic/Alle/time_stop_pose` |
+| Motifect Magic | Zielen/Schießen | archery_aim_moving | `/Game/Vendor/Motifect_Magic/Alle/archery_aim_moving` |
+| Motifect Magic | Zielen/Schießen | archery_dodge_roll | `/Game/Vendor/Motifect_Magic/Alle/archery_dodge_roll` |
+| Motifect Magic | Zielen/Schießen | archery_nock_and_draw | `/Game/Vendor/Motifect_Magic/Alle/archery_nock_and_draw` |
+| Motifect Magic | Zielen/Schießen | archery_rapid_fire | `/Game/Vendor/Motifect_Magic/Alle/archery_rapid_fire` |
+| Motifect Magic | Zielen/Schießen | archery_release_fire | `/Game/Vendor/Motifect_Magic/Alle/archery_release_fire` |
 
 ## Schusswaffen (127)
 
@@ -188,25 +308,25 @@ wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (
 | Open World Locomotion (❓) | Zielen/Schießen | Rifle_Relaxed_Run_Anim | `/Game/Vendor/OpenWorldLocomotion/Animations/UE5_Skeleton/Animations/AnimationOverlay/Rifle/Rifle_Relaxed_Run_Anim` |
 | Open World Locomotion (❓) | Zielen/Schießen | Rifle_Relaxed_Sprint_Anim | `/Game/Vendor/OpenWorldLocomotion/Animations/UE4_Skeleton/Animations/AnimationOverlay/Rifle/Rifle_Relaxed_Sprint_Anim` |
 | Open World Locomotion (❓) | Zielen/Schießen | Rifle_Relaxed_Sprint_Anim | `/Game/Vendor/OpenWorldLocomotion/Animations/UE5_Skeleton/Animations/AnimationOverlay/Rifle/Rifle_Relaxed_Sprint_Anim` |
+| Orca Games Bundle (❓) | Ducken/Kriechen | AS_WalkCycle_Crouch_WithGun9mm_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_Crouch_WithGun9mm_Anim` |
+| Orca Games Bundle (❓) | Ducken/Kriechen | AS_WalkCycle_Crouch_WithGun_AK47_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_Crouch_WithGun_AK47_Anim` |
+| Orca Games Bundle (❓) | Gehen/Laufen | AS_Run_WithGun_Assault_0001_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_Run_WithGun_Assault_0001_Anim` |
+| Orca Games Bundle (❓) | Gehen/Laufen | AS_WalkCycle_01_HoldGun_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_01_HoldGun_Anim` |
+| Orca Games Bundle (❓) | Gehen/Laufen | AS_WalkCycle_BAW_HoldGun_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_BAW_HoldGun_Anim` |
+| Orca Games Bundle (❓) | Gehen/Laufen | AS_WalkCycle_Left_SideWk_Assault_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_Left_SideWk_Assault_Anim` |
+| Orca Games Bundle (❓) | Gehen/Laufen | AS_WalkCycle_Right_SideWk_Assault_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_Right_SideWk_Assault_Anim` |
 | Orca Games Bundle (❓) | Sonstiges | AS_Idel_Check_Gun_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/GameAnimationColl/Animations/Animations_Idle/AS_Idel_Check_Gun_Anim` |
-| Orca Games Bundle (❓) | Zielen/Schießen | AS_Idle_Aim_Rifle_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/GameAnimationColl/Animations/Animations_Gun/AS_Idle_Aim_Rifle_Anim` |
+| Orca Games Bundle (❓) | Sonstiges | AS_Oblique_Twist_Machine_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/Cardio_Machines_Gym/Animations/AS_Oblique_Twist_Machine_Anim` |
+| Orca Games Bundle (❓) | Sonstiges | AS_Oblique_Twist_Machine_Fast_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/Cardio_Machines_Gym/Animations/AS_Oblique_Twist_Machine_Fast_Anim` |
+| Orca Games Bundle (❓) | Sonstiges | AS_Oblique_Twist_Machine_Strong_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/Cardio_Machines_Gym/Animations/AS_Oblique_Twist_Machine_Strong_Anim` |
 | Orca Games Bundle (❓) | Stehen | AS_Idle_Check_Gun_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_Idle_Check_Gun_Anim` |
+| Orca Games Bundle (❓) | Stehen | AS_Oblique_Twist_Machine_Idle_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/Cardio_Machines_Gym/Animations/AS_Oblique_Twist_Machine_Idle_Anim` |
+| Orca Games Bundle (❓) | Zielen/Schießen | AS_Idle_Aim_Rifle_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/GameAnimationColl/Animations/Animations_Gun/AS_Idle_Aim_Rifle_Anim` |
 | Orca Games Bundle (❓) | Zielen/Schießen | AS_Idle_To_AimGun_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/GameAnimationColl/Animations/Animations_Action/AS_Idle_To_AimGun_Anim` |
 | Orca Games Bundle (❓) | Zielen/Schießen | AS_Idle_To_AimGun_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_Idle_To_AimGun_Anim` |
 | Orca Games Bundle (❓) | Zielen/Schießen | AS_Idle_To_AimGun_Revers_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_Idle_To_AimGun_Revers_Anim` |
-| Orca Games Bundle (❓) | Sonstiges | AS_Oblique_Twist_Machine_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/Cardio_Machines_Gym/Animations/AS_Oblique_Twist_Machine_Anim` |
-| Orca Games Bundle (❓) | Sonstiges | AS_Oblique_Twist_Machine_Fast_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/Cardio_Machines_Gym/Animations/AS_Oblique_Twist_Machine_Fast_Anim` |
-| Orca Games Bundle (❓) | Stehen | AS_Oblique_Twist_Machine_Idle_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/Cardio_Machines_Gym/Animations/AS_Oblique_Twist_Machine_Idle_Anim` |
-| Orca Games Bundle (❓) | Sonstiges | AS_Oblique_Twist_Machine_Strong_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/Cardio_Machines_Gym/Animations/AS_Oblique_Twist_Machine_Strong_Anim` |
-| Orca Games Bundle (❓) | Gehen/Laufen | AS_Run_WithGun_Assault_0001_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_Run_WithGun_Assault_0001_Anim` |
 | Orca Games Bundle (❓) | Zielen/Schießen | AS_WalkCycle_01_HoldGun_Aim_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_01_HoldGun_Aim_Anim` |
-| Orca Games Bundle (❓) | Gehen/Laufen | AS_WalkCycle_01_HoldGun_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_01_HoldGun_Anim` |
 | Orca Games Bundle (❓) | Zielen/Schießen | AS_WalkCycle_BAW_HoldGunAim_9mm_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_BAW_HoldGunAim_9mm_Anim` |
-| Orca Games Bundle (❓) | Gehen/Laufen | AS_WalkCycle_BAW_HoldGun_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_BAW_HoldGun_Anim` |
-| Orca Games Bundle (❓) | Ducken/Kriechen | AS_WalkCycle_Crouch_WithGun9mm_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_Crouch_WithGun9mm_Anim` |
-| Orca Games Bundle (❓) | Ducken/Kriechen | AS_WalkCycle_Crouch_WithGun_AK47_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_Crouch_WithGun_AK47_Anim` |
-| Orca Games Bundle (❓) | Gehen/Laufen | AS_WalkCycle_Left_SideWk_Assault_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_Left_SideWk_Assault_Anim` |
-| Orca Games Bundle (❓) | Gehen/Laufen | AS_WalkCycle_Right_SideWk_Assault_Anim | `/Game/Vendor/OrcaGamesFullAnimBundle/UltimateAnimationSet_V2/Animations/AS_WalkCycle_Right_SideWk_Assault_Anim` |
 | Quaternius | Zielen/Schießen | UAL1_StandardPistol_Aim_Down | `/Game/Vendor/QuaterniusUAL/UAL1/UAL1_StandardPistol_Aim_Down` |
 | Quaternius | Zielen/Schießen | UAL1_StandardPistol_Aim_Neutral | `/Game/Vendor/QuaterniusUAL/UAL1/UAL1_StandardPistol_Aim_Neutral` |
 | Quaternius | Zielen/Schießen | UAL1_StandardPistol_Aim_Up | `/Game/Vendor/QuaterniusUAL/UAL1/UAL1_StandardPistol_Aim_Up` |
@@ -292,7 +412,6 @@ wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (
 | Fantasy Characters | Gehen/Laufen | Anim_Run_Left_Without_Weapon_Root | `/Game/Vendor/Fantasy_Pack/Animations/4Root_Without_Weapon/Anim_Run_Left_Without_Weapon_Root` |
 | Fantasy Characters | Gehen/Laufen | Anim_Run_Right_Without_Weapon_Root | `/Game/Vendor/Fantasy_Pack/Animations/4Root_Without_Weapon/Anim_Run_Right_Without_Weapon_Root` |
 | Fantasy Characters | Gehen/Laufen | Anim_Run_Without_Weapon_Root | `/Game/Vendor/Fantasy_Pack/Animations/4Root_Without_Weapon/Anim_Run_Without_Weapon_Root` |
-| Fantasy Characters | Sonstiges | Anim_Swim_Root | `/Game/Vendor/Fantasy_Pack/Animations/4Root_Without_Weapon/Anim_Swim_Root` |
 | Fantasy Characters | Gehen/Laufen | Anim_Walk_Back_Sit_Without_Weapon_Root | `/Game/Vendor/Fantasy_Pack/Animations/4Root_Without_Weapon/Anim_Walk_Back_Sit_Without_Weapon_Root` |
 | Fantasy Characters | Gehen/Laufen | Anim_Walk_Back_Without_Weapon_Root | `/Game/Vendor/Fantasy_Pack/Animations/4Root_Without_Weapon/Anim_Walk_Back_Without_Weapon_Root` |
 | Fantasy Characters | Gehen/Laufen | Anim_Walk_Left_Sit_Without_Weapon_Root | `/Game/Vendor/Fantasy_Pack/Animations/4Root_Without_Weapon/Anim_Walk_Left_Sit_Without_Weapon_Root` |
@@ -313,56 +432,23 @@ wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (
 | Fantasy Characters | Gehen/Laufen | Anim_Warrior_Walk_Root | `/Game/Vendor/Fantasy_Pack/Animations/3Root_With_Weapon/Anim_Warrior_Walk_Root` |
 | Fantasy Characters | Gehen/Laufen | Anim_Warrior_Walk_Sit_Right_Root | `/Game/Vendor/Fantasy_Pack/Animations/3Root_With_Weapon/Anim_Warrior_Walk_Sit_Right_Root` |
 | Fantasy Characters | Gehen/Laufen | Anim_Warrior_Walk_Sit_Root | `/Game/Vendor/Fantasy_Pack/Animations/3Root_With_Weapon/Anim_Warrior_Walk_Sit_Root` |
+| Fantasy Characters | Sonstiges | Anim_Swim_Root | `/Game/Vendor/Fantasy_Pack/Animations/4Root_Without_Weapon/Anim_Swim_Root` |
+| MCO Mocap | Drehen/Start/Stopp | MOB1_Jog_F_to_Stand_Relaxed_RU_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Jog_F_to_Stand_Relaxed_RU_IPC` |
+| MCO Mocap | Drehen/Start/Stopp | MOB1_Run_F_to_Stand_Relaxed_RU_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Run_F_to_Stand_Relaxed_RU_IPC` |
 | MCO Mocap | Ducken/Kriechen | MOB1_CrouchWalk_F_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_CrouchWalk_F_IPC` |
 | MCO Mocap | Ducken/Kriechen | MOB1_Crouch_Idle_V2_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Crouch_Idle_V2_IPC` |
 | MCO Mocap | Gehen/Laufen | MOB1_Jog_F_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Jog_F_IPC` |
-| MCO Mocap | Drehen/Start/Stopp | MOB1_Jog_F_to_Stand_Relaxed_RU_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Jog_F_to_Stand_Relaxed_RU_IPC` |
 | MCO Mocap | Gehen/Laufen | MOB1_Run_F_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Run_F_IPC` |
-| MCO Mocap | Drehen/Start/Stopp | MOB1_Run_F_to_Stand_Relaxed_RU_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Run_F_to_Stand_Relaxed_RU_IPC` |
-| MCO Mocap | Tod | MOB1_Stand_Relaxed_Death_B_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Stand_Relaxed_Death_B_IPC` |
+| MCO Mocap | Gehen/Laufen | MOB1_Walk_F_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Walk_F_IPC` |
 | MCO Mocap | Stehen | MOB1_Stand_Relaxed_Fgt_v1_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Stand_Relaxed_Fgt_v1_IPC` |
 | MCO Mocap | Stehen | MOB1_Stand_Relaxed_Fgt_v4_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Stand_Relaxed_Fgt_v4_IPC` |
 | MCO Mocap | Stehen | MOB1_Stand_Relaxed_Idle_v2_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Stand_Relaxed_Idle_v2_IPC` |
-| MCO Mocap | Gehen/Laufen | MOB1_Walk_F_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Walk_F_IPC` |
-| Quaternius | Tod | UAL1_Standard_RMDeath01 | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMDeath01` |
-| Quaternius | Arbeiten/Benutzen | UAL1_Standard_RMFixing_Kneeling | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMFixing_Kneeling` |
-| Quaternius | Treffer | UAL1_Standard_RMHit_Chest | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMHit_Chest` |
-| Quaternius | Treffer | UAL1_Standard_RMHit_Head | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMHit_Head` |
-| Quaternius | Arbeiten/Benutzen | UAL1_Standard_RMInteract | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMInteract` |
-| Quaternius | Springen/Fallen/Landen | UAL1_Standard_RMJump_Land | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMJump_Land` |
-| Quaternius | Springen/Fallen/Landen | UAL1_Standard_RMJump_Start | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMJump_Start` |
-| Quaternius | Arbeiten/Benutzen | UAL1_Standard_RMPickUp_Table | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMPickUp_Table` |
+| MCO Mocap | Tod | MOB1_Stand_Relaxed_Death_B_IPC | `/Game/MCO_Mocap_Basics/Animation/Mobility_Pro/In_Place/MOB1_Stand_Relaxed_Death_B_IPC` |
 | Quaternius | Angriff | UAL1_Standard_RMPunch_Cross | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMPunch_Cross` |
 | Quaternius | Angriff | UAL1_Standard_RMPunch_Jab | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMPunch_Jab` |
-| Quaternius | Ausweichen/Rolle/Rutschen | UAL1_Standard_RMRoll | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMRoll` |
-| Quaternius | Stehen | UAL1_Standard_RMSitting_Enter | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSitting_Enter` |
-| Quaternius | Stehen | UAL1_Standard_RMSitting_Exit | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSitting_Exit` |
-| Quaternius | Zaubern | UAL1_Standard_RMSpell_Simple_Enter | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSpell_Simple_Enter` |
-| Quaternius | Zaubern | UAL1_Standard_RMSpell_Simple_Exit | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSpell_Simple_Exit` |
-| Quaternius | Zaubern | UAL1_Standard_RMSpell_Simple_Shoot | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSpell_Simple_Shoot` |
 | Quaternius | Angriff | UAL1_Standard_RMSword_Attack | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSword_Attack` |
-| Quaternius | Stehen | UAL1_Standard_RMSword_Idle | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSword_Idle` |
-| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMChest_Open | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMChest_Open` |
-| Quaternius | Springen/Fallen/Landen | UAL2_Standard_RMClimbUp_1m | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMClimbUp_1m` |
-| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMConsume | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMConsume` |
-| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMFarm_Harvest | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMFarm_Harvest` |
-| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMFarm_PlantSeed | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMFarm_PlantSeed` |
-| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMFarm_Watering | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMFarm_Watering` |
-| Quaternius | Treffer | UAL2_Standard_RMHit_Knockback | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMHit_Knockback` |
-| Quaternius | Stehen | UAL2_Standard_RMIdle_Rail_Call | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMIdle_Rail_Call` |
-| Quaternius | Block/Parieren | UAL2_Standard_RMIdle_Shield_Break | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMIdle_Shield_Break` |
-| Quaternius | Sitzen/Liegen | UAL2_Standard_RMLayToIdle | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMLayToIdle` |
 | Quaternius | Angriff | UAL2_Standard_RMMelee_Hook | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMMelee_Hook` |
 | Quaternius | Angriff | UAL2_Standard_RMMelee_Hook_Rec | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMMelee_Hook_Rec` |
-| Quaternius | Springen/Fallen/Landen | UAL2_Standard_RMNinjaJump_Land | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMNinjaJump_Land` |
-| Quaternius | Springen/Fallen/Landen | UAL2_Standard_RMNinjaJump_Start | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMNinjaJump_Start` |
-| Quaternius | Werfen | UAL2_Standard_RMOverhandThrow | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMOverhandThrow` |
-| Quaternius | Block/Parieren | UAL2_Standard_RMShield_Dash | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMShield_Dash` |
-| Quaternius | Block/Parieren | UAL2_Standard_RMShield_OneShot | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMShield_OneShot` |
-| Quaternius | Ausweichen/Rolle/Rutschen | UAL2_Standard_RMSlide_Exit | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSlide_Exit` |
-| Quaternius | Ausweichen/Rolle/Rutschen | UAL2_Standard_RMSlide_Start | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSlide_Start` |
-| Quaternius | Block/Parieren | UAL2_Standard_RMSword_Block | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Block` |
-| Quaternius | Ausweichen/Rolle/Rutschen | UAL2_Standard_RMSword_Dash | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Dash` |
 | Quaternius | Angriff | UAL2_Standard_RMSword_Heavy_Combo | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Heavy_Combo` |
 | Quaternius | Angriff | UAL2_Standard_RMSword_Regular_A | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Regular_A` |
 | Quaternius | Angriff | UAL2_Standard_RMSword_Regular_A_Rec | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Regular_A_Rec` |
@@ -370,8 +456,42 @@ wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (
 | Quaternius | Angriff | UAL2_Standard_RMSword_Regular_B_Rec | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Regular_B_Rec` |
 | Quaternius | Angriff | UAL2_Standard_RMSword_Regular_C | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Regular_C` |
 | Quaternius | Angriff | UAL2_Standard_RMSword_Regular_Combo | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Regular_Combo` |
+| Quaternius | Arbeiten/Benutzen | UAL1_Standard_RMFixing_Kneeling | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMFixing_Kneeling` |
+| Quaternius | Arbeiten/Benutzen | UAL1_Standard_RMInteract | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMInteract` |
+| Quaternius | Arbeiten/Benutzen | UAL1_Standard_RMPickUp_Table | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMPickUp_Table` |
+| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMChest_Open | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMChest_Open` |
+| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMConsume | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMConsume` |
+| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMFarm_Harvest | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMFarm_Harvest` |
+| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMFarm_PlantSeed | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMFarm_PlantSeed` |
+| Quaternius | Arbeiten/Benutzen | UAL2_Standard_RMFarm_Watering | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMFarm_Watering` |
+| Quaternius | Ausweichen/Rolle/Rutschen | UAL1_Standard_RMRoll | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMRoll` |
+| Quaternius | Ausweichen/Rolle/Rutschen | UAL2_Standard_RMSlide_Exit | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSlide_Exit` |
+| Quaternius | Ausweichen/Rolle/Rutschen | UAL2_Standard_RMSlide_Start | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSlide_Start` |
+| Quaternius | Ausweichen/Rolle/Rutschen | UAL2_Standard_RMSword_Dash | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Dash` |
+| Quaternius | Block/Parieren | UAL2_Standard_RMIdle_Shield_Break | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMIdle_Shield_Break` |
+| Quaternius | Block/Parieren | UAL2_Standard_RMShield_Dash | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMShield_Dash` |
+| Quaternius | Block/Parieren | UAL2_Standard_RMShield_OneShot | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMShield_OneShot` |
+| Quaternius | Block/Parieren | UAL2_Standard_RMSword_Block | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMSword_Block` |
 | Quaternius | Reden/Gesten | UAL2_Standard_RMYes | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMYes` |
+| Quaternius | Sitzen/Liegen | UAL2_Standard_RMLayToIdle | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMLayToIdle` |
+| Quaternius | Springen/Fallen/Landen | UAL1_Standard_RMJump_Land | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMJump_Land` |
+| Quaternius | Springen/Fallen/Landen | UAL1_Standard_RMJump_Start | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMJump_Start` |
+| Quaternius | Springen/Fallen/Landen | UAL2_Standard_RMClimbUp_1m | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMClimbUp_1m` |
+| Quaternius | Springen/Fallen/Landen | UAL2_Standard_RMNinjaJump_Land | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMNinjaJump_Land` |
+| Quaternius | Springen/Fallen/Landen | UAL2_Standard_RMNinjaJump_Start | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMNinjaJump_Start` |
+| Quaternius | Stehen | UAL1_Standard_RMSitting_Enter | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSitting_Enter` |
+| Quaternius | Stehen | UAL1_Standard_RMSitting_Exit | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSitting_Exit` |
+| Quaternius | Stehen | UAL1_Standard_RMSword_Idle | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSword_Idle` |
+| Quaternius | Stehen | UAL2_Standard_RMIdle_Rail_Call | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMIdle_Rail_Call` |
 | Quaternius | Stehen | UAL2_Standard_RMZombie_Scratch | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMZombie_Scratch` |
+| Quaternius | Tod | UAL1_Standard_RMDeath01 | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMDeath01` |
+| Quaternius | Treffer | UAL1_Standard_RMHit_Chest | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMHit_Chest` |
+| Quaternius | Treffer | UAL1_Standard_RMHit_Head | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMHit_Head` |
+| Quaternius | Treffer | UAL2_Standard_RMHit_Knockback | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMHit_Knockback` |
+| Quaternius | Werfen | UAL2_Standard_RMOverhandThrow | `/Game/Vendor/QuaterniusUAL/UAL2_RM/UAL2_Standard_RMOverhandThrow` |
+| Quaternius | Zaubern | UAL1_Standard_RMSpell_Simple_Enter | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSpell_Simple_Enter` |
+| Quaternius | Zaubern | UAL1_Standard_RMSpell_Simple_Exit | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSpell_Simple_Exit` |
+| Quaternius | Zaubern | UAL1_Standard_RMSpell_Simple_Shoot | `/Game/Vendor/QuaterniusUAL/UAL1_RM/UAL1_Standard_RMSpell_Simple_Shoot` |
 | RIGIPO | Gehen/Laufen | AS_Female_Walks_Back_Loop | `/Game/RIGIPOFreeAnims/Anims/Female/AS_Female_Walks_Back_Loop` |
 | RIGIPO | Gehen/Laufen | AS_Female_Walks_FWD_Loop | `/Game/RIGIPOFreeAnims/Anims/Female/AS_Female_Walks_FWD_Loop` |
 | RIGIPO | Gehen/Laufen | AS_Female_Walks_Left_Loop | `/Game/RIGIPOFreeAnims/Anims/Female/AS_Female_Walks_Left_Loop` |
