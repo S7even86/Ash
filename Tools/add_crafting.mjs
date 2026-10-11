@@ -99,13 +99,13 @@ const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
 // Kennzeichen Ash.Profession.*) am Controller – dort wird sie an den Spieler übertragen und gespeichert und übersteht den Tod
 // (beim Tod entsteht eine neue Figur). Die Stufe ergibt sich aus der Erfahrung und LevelThresholds.
 // Rezept-Angaben (gleich lange Listen, gesetzt von Tools/setup_crafting.py aus ash_recipe_info.csv): RecipeNames,
-// RecipeProfession, RecipeLevel, RecipeXP, RecipeUnlock, RecipeList1/2 (Listen, in denen das Rezept angeboten wird).
+// RecipeProfession, RecipeLevel, RecipeXP, RecipeUnlock, RecipeList1/2/3 (Listen, in denen das Rezept angeboten wird).
 // Lernen = ESRPG AddBlueprintToList_BPI am Controller (je Spieler, übertragen, gespeichert; Versuch Task 1).
 {
   const A = { container: "ARRAY", category: "Ash|Tuning" };
   await ensureVars(PROF, [
     ["RecipeNames", "name", A], ["RecipeProfession", "name", A], ["RecipeLevel", "int", A], ["RecipeXP", "float", A],
-    ["RecipeUnlock", "name", A], ["RecipeList1", "name", A], ["RecipeList2", "name", A],
+    ["RecipeUnlock", "name", A], ["RecipeList1", "name", A], ["RecipeList2", "name", A], ["RecipeList3", "name", A],
     ["ProfessionNames", "name", A], ["ProfessionTags", TAGTYPE, A], ["LevelThresholds", "float", A],
     ["TempLevel", "int"], ["CatchUpTicks", "int"]]);
   await call("compile_blueprint", { blueprint: { refPath: PROF }, warnings_as_errors: false }).catch(e => console.log("ASH-CRAFT Zwischenstand:", String(e).slice(0, 120)));
@@ -166,7 +166,11 @@ const TAGTYPE = { refPath: "/Script/GameplayTags.GameplayTag" };
       (:then
         (bind bp ${HANDLE(RECIPES, "RecipeName")})
         (bind l2 ${GET("RecipeList2", "idx")})
+        (bind l3 ${GET("RecipeList3", "idx")})
         (Interfaces|BPIPlayer|ItemsAndResources|AddBlueprinttoListBPI(Message) :self ${CTRL} :TargetBlueprintList ${HANDLE(LISTS, GET("RecipeList1", "idx"))} :Blueprint bp)
+        ; Stationsstufen 11.10.: dritte Liste (Kupfer steht in Anvil, Anvil2 und Anvil3)
+        (if (!= l3 "None")
+          (Interfaces|BPIPlayer|ItemsAndResources|AddBlueprinttoListBPI(Message) :self ${CTRL} :TargetBlueprintList ${HANDLE(LISTS, "l3")} :Blueprint bp))
         (if (!= l2 "None")
           (Interfaces|BPIPlayer|ItemsAndResources|AddBlueprinttoListBPI(Message) :self ${CTRL} :TargetBlueprintList ${HANDLE(LISTS, "l2")} :Blueprint bp)
           (return true)

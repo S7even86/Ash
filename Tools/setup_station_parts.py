@@ -1,6 +1,7 @@
 # Werkzeug-Leiter Task 4 (Plan docs/superpowers/plans/2026-10-11-werkzeug-leiter.md): Erweiterungen der Schmiede + Schleifstein.
 #  Je Teil: BP /Game/Ash/Items/<Teil>/BP_Ash<Teil> = Kind der ESRPG-Deko BP_Building_Pot_2 (setzbar, ohne Herstellmenü),
-#  Modell aus Vendor, Baukollision/Stützpunkte auf das Modell, Actor-Tag (AC_AshStationLevel zählt danach, Task 5),
+#  Modell aus Vendor, Baukollision/Stützpunkte auf das Modell (AC_AshStationLevel erkennt die Teile am Klassennamen BP_Ash<Teil>;
+#  Actor-Tags gehen nicht – ESRPG überschreibt sie im Aufbau-Skript),
 #  Bauzeile Ash_<Teil> in DT_BuildingObjects aus ash_building_slice.csv (gleiche Abbildung wie setup_anvil.py).
 #  Gegenstände/Rezepte kommen über die CSV-Quellen und apply_items/apply_recipes (Tools/ash_tables/add_werkzeug_leiter_rows.py).
 # Wiederholbar. Aufruf (Ash-Editor offen, kein Play): ue_remote.py "G:/Game/Tools/setup_station_parts.py" --timeout 300
@@ -16,7 +17,7 @@ eal = unreal.EditorAssetLibrary
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 PARENT = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Decorations/Pots/BP_Building_Pot_2"
-PARTS = {   # Teil: (Modell, Actor-Tag)
+PARTS = {   # Teil: (Modell, Name für AC_AshStationLevel.Needs)
     "QuenchTrough": ("/Game/Vendor/FantasyBundle/Meshes/SM_Washtub", "QuenchTrough"),
     "Bellows": ("/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldBellows/SM_OldBellows", "Bellows"),
     "Forge": ("/Game/Vendor/MedievalGameEnvironment/Meshes/Furnace/SM_Furnace_Low", "Forge"),   # ponytail: ohne Kaminaufsatz (zweites Modell)
@@ -59,10 +60,7 @@ def setup(name, mesh_path, tag):
         if n in comps:
             tpl(n).set_editor_property("relative_location", unreal.Vector(loc[0], loc[1], 0))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
-    cdo = unreal.get_default_object(bp.generated_class())
-    tags = [t for t in cdo.get_editor_property("tags") if str(t) != tag] + [unreal.Name(tag)]
-    cdo.set_editor_property("tags", tags)
-    print(f"{TAG} {name}: BP gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}, Modell {[round(2 * v) for v in (ext.x, ext.y, ext.z)]} cm, Tag {tag}")
+    print(f"{TAG} {name}: BP gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}, Modell {[round(2 * v) for v in (ext.x, ext.y, ext.z)]} cm")
 
 
 for name, (mesh, tag) in PARTS.items():

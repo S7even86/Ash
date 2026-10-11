@@ -114,6 +114,7 @@ values = {
     "RecipeUnlock": [r["Unlock"] for r in rows],
     "RecipeList1": [l[0] for l in lists],
     "RecipeList2": [l[1] if len(l) > 1 else "None" for l in lists],
+    "RecipeList3": [l[2] if len(l) > 2 else "None" for l in lists],   # Stationsstufen 11.10.: Kupfer steht in Anvil/Anvil2/Anvil3
     "ProfessionNames": PROFESSIONS,
     "LevelThresholds": THRESHOLDS,
 }

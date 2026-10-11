@@ -108,5 +108,9 @@
  "Building_Trap_Mine": "Building_Trap_Mine",
  "Building_Trap_Remote": "Weapon_Bomb_Remote",
  "Ash_Bedroll": "Ash_Recipe_Bedroll",
- "Ash_Anvil": "Ash_Recipe_Anvil"
+ "Ash_Anvil": "Ash_Recipe_Anvil",
+ "Ash_QuenchTrough": "Ash_Recipe_QuenchTrough",
+ "Ash_Bellows": "Ash_Recipe_Bellows",
+ "Ash_Forge": "Ash_Recipe_Forge",
+ "Ash_Grindstone": "Ash_Recipe_Grindstone"
 }

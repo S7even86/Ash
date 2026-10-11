@@ -112,6 +112,26 @@ for g in groups:
                      "ProfessionXP": xp, "Quality": "Einfach", "List": "" if unlock == "Raus" else lst, "Group": g["id"]})
 # Qualität (Entscheidung 05.10.): je Rezept aus ash_quality.csv „gut“ (Beruf, eine Stufe über dem einfachen, mindestens 2,
 # Erfahrung ×1,5) und „meisterhaft“ (nur über Bauplan, Erfahrung ×2). Gegenstände und Rezepte legt apply_quality.py an.
+# Stationsstufen (Werkzeug-Leiter 11.10., wie Valheim): Amboss 1 allein, 2 + Löschtrog, 3 + Blasebalg; Schmelzofen 1 allein, 2 + Esse.
+# Je Stufe eine eigene Rezeptliste (Anvil, Anvil2, Anvil3 / Furnace, Furnace2), auf die AC_AshStationLevel die Station umschaltet.
+# Ein Rezept steht in allen Listen ab seiner Stufe (Kupfer auch auf Stufe 3). Ohne Eintrag: Stufe 1.
+STATION_LEVELS = {"Anvil": 3, "Furnace": 2}
+STATION_LEVEL = {**{f"Ash_Recipe_{n}": 2 for n in ("IronIngot", "IronHatchet", "IronPickaxe", "IronShovel", "IronKnife", "IronHoe", "IronHammer", "ArrowIron",
+                                                   "SteelLump")},
+                 **{f"Ash_Recipe_{n}": 3 for n in ("SteelIngot", "SteelHatchet", "SteelPickaxe", "SteelShovel", "SteelKnife", "SteelHoe", "SteelHammer",
+                                                   "ArrowSteel")}}
+
+
+def level_lists(lst, level):
+    out = []
+    for part in lst.split("/") if lst else []:
+        top = STATION_LEVELS.get(part)
+        out += [part if l == 1 else f"{part}{l}" for l in range(level, top + 1)] if top else [part]
+    return "/".join(out)
+
+
+for r in rows:
+    r["List"] = level_lists(r["List"], STATION_LEVEL.get(r["Row"], 1))
 byrow = {r["Row"]: r for r in rows}
 for q in csv.DictReader(open(os.path.join(ROOT, "Tools/ash_tables/ash_quality.csv"), encoding="utf-8")):
     b = byrow[q["recipe"]]
