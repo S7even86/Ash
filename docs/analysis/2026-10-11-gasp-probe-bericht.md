@@ -93,3 +93,13 @@ Gegen eine reine GASP-Figur: ESRPGs Haltungen/Zustände müssten alle neu gebaut
   Original in `Vendor/GASP` angepasst; `RetargetPoseFromMesh` findet die Puppe erst im Update (bei InitializeAnimation
   noch nicht angemeldet → T-Pose); Bein-Kette der Puppe bis zum Fußballen wie bei `IK_MH_IKRig` (sonst Einsinken/Fuß);
   `E_Stance` gibt es in ESRPG und GASP gleich benannt → Ducken über einen von Hand gesetzten Select-Knoten.
+
+## Handtest 2 (S7even 11.10. abends, Drehung GASP-Art)
+
+Automatische Prüfung vorher: Drehung in Laufrichtung wirkt (90°), Rolle 389 cm, Ducken 91→43 cm, 89 Bilder/s; ein Bild mit 37 cm Fuß-Abstand
+Körper/Puppe (beim sofortigen 90°-Eindrehen).
+- „ganz okay“, aber **W halten + schnell A/D wechseln verzerrt** → Ursache vermutlich sofortige Drehung (Drehrate −1) – Körper-Umrechnung hinkt
+  ein Bild nach. Nächster Schritt: begrenzte Drehrate (~540°/s) + Prüfung mit A/D-Wechsel.
+- **Lenken mit der Kamera: läuft an der eigenen Figur noch manchmal schief/rückwärts** → noch etwas dreht die Figur zur Kamera zurück
+  (ESRPG beim Kämpfen/Zielen? Kamera-Logik `AC_AshCameraMode`?). Nächster Schritt: Messung je Bild (Gier der Figur, Steuer-Gier,
+  Geschwindigkeits-Richtung, GASP RotationMode) beim Lenken, Verursacher finden.
