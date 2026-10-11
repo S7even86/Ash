@@ -78,6 +78,8 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 | I | Wetter-Zwischenlösung, Paket 14 Politur, Paket 15 Freundes-Test | Tag `slice-01` | – |
 | nach Slice | Himmel + Wetter neu | – | Fragerunde ausgewertet |
 
+**Für Schritt H (Ressourcen) vorgemerkt, S7even 11.10.:** neuer fällbarer **Eschenbaum** (Laubbaum, gibt **Eschenholz**) – Rohstoff für den Stahl-Werkzeugstiel (je Werkzeug-Stufe ein eigener Stiel: Kupfer Holz, Eisen Eiche, Stahl Esche). Bis dahin gibt es Eschenholz nur als Gegenstand in der Testkiste. Regel „alle Bäume fällbar“ gilt.
+
 Parallel, wo es passt: ESRPG ablösen (Stufe 0 jederzeit, Stufen 1–2 klein, Stufe 3 mit D).
 
 **Arbeitsregel:** höchstens ein Bau-Strang und ein Test-Strang gleichzeitig; neue Ideen wandern in die Brainstorming-Liste statt

@@ -12,8 +12,8 @@ Zeichen: ✔ gibt es schon · ✚ muss neu angelegt werden · ✖ Rohstoff oder 
 |---|---|---|---|---|
 | 1 | Stein und Holz | Hand, Lagerfeuer, Werkbank, Mörser | Stein, Feuerstein, Holz, Faser, Stöcke, Knochen, Lehm | Holz und Bauhandwerk 1–2, Leder und Schneidern 1–2 |
 | 2 | Kupfer | Schmelzofen, Amboss ✚, Gerbgestell ✚, Steinmetzbank ✚ | Kupfererz, Kupferklumpen ✚, Kupferbarren ✚, Leder, dickes Leder ✚, Steinquader ✚ | Schmieden 1, Leder 3, Bau 3 |
-| 3 | Eisen | Schmiede ✚ (heute Werkbank), Kessel, Mühlstein | Eisenerz, Eisenklumpen ✚, Eisenbarren, Kohle, Wolle, Sand/Glas | Schmieden 2–3, Schneidern 4, Bau 4 |
-| 4 | Stahl | Esse mit Blasebalg ✚, Rüstungsbank ✚ | Stahl ✚, gehärtetes Leder ✚, Mörtel ✚ | Schmieden 4–5, Bau 5 |
+| 3 | Eisen | Amboss + Schleifstein ✚ (statt eigener Schmiede, 11.10.), Kessel, Mühlstein | Eisenerz, Eisenklumpen ✚, Eisenbarren, Kohle, Wolle, Sand/Glas | Schmieden 2–3, Schneidern 4, Bau 4 |
+| 4 | Stahl | Amboss + Blasebalg ✚, Schmelzofen + Esse ✚, Rüstungsbank ✚ | Stahl ✚, gehärtetes Leder ✚, Mörtel ✚ | Schmieden 4–5, Bau 5 |
 | 5 | Endstufe (Name offen) | eine besondere Station ✚ | seltenes Material aus gefährlichen Gebieten ✚ | nur Baupläne aus Funden und Quests |
 
 **Werkzeug-Reihenfolge (S7even 11.10.):** Stein → Kupfer → Eisen → Stahl → Endstufe (Name offen). Bronze ist keine eigene Werkzeug-Stufe mehr.
@@ -21,6 +21,54 @@ Zeichen: ✔ gibt es schon · ✚ muss neu angelegt werden · ✖ Rohstoff oder 
 **Metall-Kette (S7even 11.10., Klumpen als Zwischenschritt):** Erz → Schmelzofen → Klumpen → Amboss (bis eine Schmiede da ist) → Barren → Werkzeuge. Gilt für Kupfer und Eisen; Modelle aus dem Artisan Tools Pack (Ore/Lump/Ingot).
 
 Bis Stufe 2 gebaut ist, springt man von Stein direkt zu Eisen. Das ist bekannt und so gewollt (erste Ausbaustufe).
+
+## Werkzeug- und Pfeil-Leiter (S7even 11.10., Brainstorming – gilt vor den Stufen-Abschnitten unten)
+
+**Metall-Kette:** Erz → Schmelzofen → Klumpen → Amboss → Barren. Der Klumpen-Schritt trennt das Erz vom Gestein. **Stahl = Eisen + Kohle:**
+2 Eisenklumpen + 2 Holzkohle → Stahlklumpen (Schmelzofen mit Esse) → Amboss → Stahlbarren. Kein eigenes Stahlerz.
+
+**Stationen wachsen wie in Valheim:** keine neue Schmiede je Stufe, sondern **Erweiterungen**, die man an der Werkbank herstellt und
+in die Nähe der Station setzt (Umkreis etwa 5 m). Die Schmiede-Ecke wird so sichtbar größer.
+
+| Station | Stufe / was daneben steht | Rezepte |
+|---|---|---|
+| Schmelzofen | allein | 2 Kupfererz → Kupferklumpen · 2 Eisenerz → Eisenklumpen |
+| Schmelzofen | **+ Esse** | 2 Eisenklumpen + 2 Holzkohle → Stahlklumpen |
+| Amboss | 1 – allein | 2 Kupferklumpen → Kupferbarren · Kupferwerkzeuge |
+| Amboss | 2 – **+ Schleifstein** | 2 Eisenklumpen → Eisenbarren · Eisenwerkzeuge (ziehen von der Werkbank um) · Eisenpfeile |
+| Amboss | 3 – **+ Blasebalg** | 2 Stahlklumpen → Stahlbarren · Stahlwerkzeuge · Stahlpfeile |
+
+| Erweiterung | Modell (Vorschlag) | Kosten (Vorschlag) |
+|---|---|---|
+| Schleifstein | Brushify `S_GrindWheel` | 10 Stein, 5 Holz, 2 Kupferbarren |
+| Blasebalg | MGE `SM_OldBellows` (oder FantasyInterior `SM_FireBellows_01`) | 10 Holz, 4 Leder, 2 Eisenbarren |
+| Esse | MGE `SM_Furnace_Low` + `SM_Furnace_ChimneyAddon` | 25 Stein, 4 Eisenbarren, 10 Holzkohle |
+
+**Stiele (Werkbank), je Werkzeug-Stufe ein eigenes Holz:** Stein-Werkzeuge brauchen keinen gefertigten Stiel (Stock). Kupfer: **Holzstiel**
+(2 Holz) · Eisen: **Eichenstiel** (2 Eichenholz) · Stahl: **Eschenstiel** (2 Eschenholz) · Endstufe: später, seltenes Holz. Modell für
+alle: Artisan `WoodenWoodenBranch_Mesh`, Farbe je Holz. **Eschenbaum** (fällbar, gibt Eschenholz) kommt erst im Ressourcen-Kapitel
+(Roadmap Schritt H); bis dahin Eschenholz nur in der Testkiste.
+
+**Werkzeuge = Stiel + Barren am Amboss**, je in einfach/gut/meister:
+
+| Werkzeug | Kupfer | Eisen | Stahl |
+|---|---|---|---|
+| Beil, Spitzhacke, Messer, Hacke | Artisan Copper* | Artisan Iron* | Iron-Modell mit heller, polierter Stahl-Oberfläche |
+| Hammer | Artisan CopperRoundedMallet | Artisan IronHammer | wie Eisen, Stahl-Oberfläche |
+| Schaufel | – (erst ab Eisen) | Artisan IronShovel | wie Eisen, Stahl-Oberfläche |
+
+Jede Stufe hält mehr aus und arbeitet schneller (Werte zwischen Stein und heutigem Eisen, darüber fortgeführt). Die Hacke hat bis zur
+Landwirtschaft noch keine Aufgabe; der Hammer ist der Bau-/Reparaturhammer der Stufe. Stahlklumpen/-barren: Eisen-Modelle mit Stahl-Oberfläche.
+
+**Pfeile = Stock + Spitze, je 5 Stück**
+
+| Pfeil | Rezept | Station | Modell |
+|---|---|---|---|
+| Holzpfeil (neu, schwächster) | 1 Stock | Werkbank | Primal hunter `Arrow_LOD0` |
+| Feuersteinpfeil (vorhanden) | 1 Stock + 1 Feuerstein (bisher Holz + Feuerstein) | Werkbank | wie heute |
+| Eisenpfeil | 1 Stock + 1 Eisenbarren | Amboss Stufe 2 | MGE `SM_Arrow` |
+| Stahlpfeil | 1 Stock + 1 Stahlbarren | Amboss Stufe 3 | MGE `SM_Arrow`, Stahlspitze |
+
 
 ## Stufe 1 – Stein und Holz (wird gebaut)
 
