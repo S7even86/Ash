@@ -176,7 +176,7 @@ async function drehung() {
   (bind cam (Variables|Default|GetAshCameraMode))
   (bind locked (Class|ACAshCameraMode|IsLockedOn :self cam))
   (bind aim (Variables|State|Interactions|GetShouldAiming))
-  (bind strafe (or (Class|ACAshCameraMode|GetFirstPerson :self cam) locked (Variables|State|Interactions|GetShouldBlocking) aim))
+  (bind strafe (or (or (Class|ACAshCameraMode|GetFirstPerson :self cam) locked) (or (Variables|State|Interactions|GetShouldBlocking) aim)))
   (Variables|Default|SetAshGASPRotationMode (select aim 2 (select strafe 1 0)))
   (Class|CharacterMovementComponent|SetUseControllerDesiredRotation strafe cmc)
   (Class|CharacterMovementComponent|SetOrientRotationtoMovement (not strafe) cmc)

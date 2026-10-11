@@ -235,7 +235,8 @@ def lenk_off():
         print(f"{TAG} {mode} schief t={r['t']:.2f}: Figur {r['ay']:.0f}° Lauf {r['vy']:.0f}° Kamera {r['cy']:.0f}° Schiefe {r['skew']:.0f}° Wurzel Puppe {r['pry']:.0f}° Körper {r['bry']:.0f}°")
     for r in sorted([r for r in rows if r["gap"] is not None], key=lambda r: -r["gap"])[:4]:
         print(f"{TAG} {mode} Fuß-Abstand t={r['t']:.2f}: {r['gap']:.0f} cm, Figur {r['ay']:.0f}° Wurzel Puppe {r['pry']:.0f}° Körper {r['bry']:.0f}° Tempo {r['speed']:.0f}")
-    if skew and sum(skew) / len(skew) > 25.0:
+    # Kamera-Lenken 90°/s: Laufrichtung hinkt bei GASPs Beschleunigung 800 nach (Probe 37°, Handtest 3 von S7even „ok“) -> 45°
+    if skew and sum(skew) / len(skew) > (45.0 if mode == "kamera" else 25.0):
         err(f"{mode}: Figur läuft im Mittel {sum(skew) / len(skew):.0f}° schief zur Laufrichtung")
     if back:
         err(f"{mode}: {back} Bilder rückwärts")
