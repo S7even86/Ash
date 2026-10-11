@@ -8180,7 +8180,7 @@
 			"RowName": "Ash_QuenchTrough"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/QuenchTrough/BP_AshQuenchTrough.BP_AshQuenchTrough_C'",
-		"Icon": "None",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_QuenchTrough.T_AshIcon_Ash_Build_QuenchTrough'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/FantasyBundle/Meshes/SM_Washtub.SM_Washtub'",
 		"DestructibleClass": "None",
@@ -8248,7 +8248,7 @@
 			"RowName": "Ash_Bellows"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/Bellows/BP_AshBellows.BP_AshBellows_C'",
-		"Icon": "None",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Bellows.T_AshIcon_Ash_Build_Bellows'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldBellows/SM_OldBellows.SM_OldBellows'",
 		"DestructibleClass": "None",
@@ -8316,7 +8316,7 @@
 			"RowName": "Ash_Forge"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/Forge/BP_AshForge.BP_AshForge_C'",
-		"Icon": "None",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Forge.T_AshIcon_Ash_Build_Forge'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Meshes/Furnace/SM_Furnace_Low.SM_Furnace_Low'",
 		"DestructibleClass": "None",
@@ -8384,7 +8384,7 @@
 			"RowName": "Ash_Grindstone"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/Grindstone/BP_AshGrindstone.BP_AshGrindstone_C'",
-		"Icon": "None",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Grindstone.T_AshIcon_Ash_Build_Grindstone'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/GrindWheel/S_GrindWheel.S_GrindWheel'",
 		"DestructibleClass": "None",

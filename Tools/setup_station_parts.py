@@ -17,6 +17,8 @@ eal = unreal.EditorAssetLibrary
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 PARENT = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Decorations/Pots/BP_Building_Pot_2"
+# Schleifstein braucht „Benutzen“ (E = schärfen, Tools/add_sharpen.mjs): Deko-Topf hat keine Interaktion -> Vorlage Mörser wie der Amboss
+PARENT_USE = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Mortar"
 PARTS = {   # Teil: (Modell, Name für AC_AshStationLevel.Needs)
     "QuenchTrough": ("/Game/Vendor/FantasyBundle/Meshes/SM_Washtub", "QuenchTrough"),
     "Bellows": ("/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldBellows/SM_OldBellows", "Bellows"),
@@ -27,9 +29,12 @@ PARTS = {   # Teil: (Modell, Name für AC_AshStationLevel.Needs)
 
 def setup(name, mesh_path, tag):
     bp_path = f"/Game/Ash/Items/{name}/BP_Ash{name}"
+    parent = unreal.load_asset(PARENT_USE if name == "Grindstone" else PARENT).generated_class()
+    if eal.does_asset_exist(bp_path) and parent.get_name() not in str(eal.find_asset_data(bp_path).get_tag_value("ParentClass")):
+        eal.delete_asset(bp_path)   # Vorlage gewechselt (Schleifstein 11.10.): neu anlegen, Bauzeile zeigt auf denselben Pfad
     if not eal.does_asset_exist(bp_path):
         f = unreal.BlueprintFactory()
-        f.set_editor_property("parent_class", unreal.load_asset(PARENT).generated_class())
+        f.set_editor_property("parent_class", parent)
         unreal.AssetToolsHelpers.get_asset_tools().create_asset(f"BP_Ash{name}", f"/Game/Ash/Items/{name}", None, f)
     bp = unreal.load_asset(bp_path)
     mesh = unreal.load_asset(mesh_path)
@@ -59,6 +64,8 @@ def setup(name, mesh_path, tag):
     for n, loc in (("SupportChecker", (dx, dy)), ("SupportChecker2", (dx, -dy)), ("SupportChecker3", (-dx, -dy)), ("SupportChecker4", (-dx, dy))):
         if n in comps:
             tpl(n).set_editor_property("relative_location", unreal.Vector(loc[0], loc[1], 0))
+    if "SkeletalMesh" in comps:   # Mörser-Vorlage: Skelett-Bauteil leer (wie BP_AshAnvil)
+        tpl("SkeletalMesh").set_editor_property("skeletal_mesh_asset", None)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     print(f"{TAG} {name}: BP gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}, Modell {[round(2 * v) for v in (ext.x, ext.y, ext.z)]} cm")
 

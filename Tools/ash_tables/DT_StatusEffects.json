@@ -585,5 +585,48 @@
 		"Handles":
 		{
 		}
+	},
+	{
+		"Name": "Effect_AshSharpened",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects'",
+			"RowName": "Effect_AshSharpened"
+		},
+		"EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_Base.BP_StatusEffect_Base_C'",
+		"EffectID": "None",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Effect_AshSharpened.Desc\", \"Frisch geschärfte Klinge: +10 % Nahkampfschaden für die nächsten 50 Treffer.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Grindstone.T_AshIcon_Ash_Build_Grindstone'",
+		"IsPositiveEffect": true,
+		"Duration": 86400,
+		"MaxStack": 1,
+		"EffectAttributes": [],
+		"EffectAttributesMapped":
+		{
+		},
+		"InstigatorDependencies": [],
+		"InstigatorDependenciesMapped":
+		{
+		},
+		"Options": "",
+		"CharacterAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.DamageSystem.Damage.Melee%"
+				},
+				"Value": 0.1
+			}
+		],
+		"CharacterAttributesMapped":
+		{
+		},
+		"EffectDependencies": [],
+		"EffectDependenciesMapped":
+		{
+		},
+		"Handles":
+		{
+		}
 	}
 ]

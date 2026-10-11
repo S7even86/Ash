@@ -4475,7 +4475,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_StoneHatchet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"24879CBF4C63DC1C182F9F93685132AB\", \"A sharp stone hatchet for harvesting wood from trees.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"4445E93B454606CFF64DD88522DB2005\", \"A sharp stone hatchet for harvesting wood from trees.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneHatchet.T_AshIcon_Tool_StoneHatchet'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -4650,7 +4650,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_StonePickaxe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"2720DC1D45EB03A1505C77805D01FEEF\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"E6F81631419B65DDDD53BFBB1FE03214\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StonePickaxe.T_AshIcon_Tool_StonePickaxe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -4825,7 +4825,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_MetalHatchet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"9DF0DFF6443EE42A19ADD6A546043616\", \"A sharp metal hatchet for harvesting wood from trees.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"3932F0AA4ED14AD1F19F2E954A2BD223\", \"A sharp metal hatchet for harvesting wood from trees.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet.T_AshIcon_Tool_MetalHatchet'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5000,7 +5000,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_MetalPickaxe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"CAC45FFD480B555FBEE532A577E33AE7\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"56AB31224224C151EFED3886D2A1BD78\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe.T_AshIcon_Tool_MetalPickaxe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5653,7 +5653,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Sword"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"939F98154A7EF9930482658D4CB8D29E\", \"Metal curved sword. The undisputed ruler of short-range combat.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"8E142FF54E9BED8E81C1599899023658\", \"Metal curved sword. The undisputed ruler of short-range combat.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword.T_AshIcon_Weapon_Sword'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5817,7 +5817,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Sword_003"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7F56142D461AB7C3C0E19E8CEE81100C\", \"Reliable metal sword adorned with gold. The undisputed ruler of short-range combat.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"367F827444FE75DCED0AE7BCEF5713C9\", \"Reliable metal sword adorned with gold. The undisputed ruler of short-range combat.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_001.T_Icon_Sword_001'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5976,7 +5976,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Sword_002"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"FE1C502849FA40882F51E1889A418AF6\", \"Rapier. The undisputed ruler of short-range combat.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"3C999D644533FE91E1D6C882F1F201F2\", \"Rapier. The undisputed ruler of short-range combat.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_003.T_Icon_Sword_003'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -6135,7 +6135,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Club_001"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"B124879A46BD44161E5F79AF073CEE17\", \"Simple wooden club.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"FF7DB51A4AC787552F93E982A03AAC67\", \"Simple wooden club.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Club.T_Icon_Club'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -6294,7 +6294,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_BoneWeapon_001"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A9A382E64234E60395F0D4B646075266\", \"This is someone\\'s bone leg. Why it did not fall apart? Could be used as a weapon.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"00FAC85A4971761BE445629B9F5902CC\", \"This is someone\\'s bone leg. Why it did not fall apart? Could be used as a weapon.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BoneWeapon_002.T_Icon_BoneWeapon_002'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -6453,7 +6453,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_BoneWeapon_002"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1FF0F8AB4A24FF740FC2B49981813753\", \"This is someone\\'s bone arm. Why it did not fall apart? Could be used as a weapon.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"076110DC4C377365380EFBA1F02A419E\", \"This is someone\\'s bone arm. Why it did not fall apart? Could be used as a weapon.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BoneWeapon_001.T_Icon_BoneWeapon_001'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -10298,7 +10298,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_WoodenSpear"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"59A5D91C4C8EF8217B0182B3AE65E689\", \"Simple wooden spear. An easily made melee weapon.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"E3E902F641A5D31E4C8D699609EC519E\", \"Simple wooden spear. An easily made melee weapon.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear.T_AshIcon_Weapon_WoodenSpear'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -10462,7 +10462,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_MetalSpear"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"5AE859EE42B40B561AB269927D6D37D8\", \"A powerful spear tipped with metal.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"F3535AD247BBB54F90549F8AFB331BA4\", \"A powerful spear tipped with metal.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_2.T_Icon_Spear_2'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17004,7 +17004,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Metal_Axe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"E9410F0D4CC14E459093EC8BAB184785\", \"Reliable and very heavy metal boarding axe.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"AFA5D020479D38A29720F6ABF992D8B2\", \"Reliable and very heavy metal boarding axe.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Metal_Axe.T_AshIcon_Weapon_Metal_Axe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17168,7 +17168,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Metal_Hammer"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"54C4B6284AB74D571F6546A7902F83AC\", \"Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"426271C742CE0E84664CF99673A6DC42\", \"Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_001.T_Icon_Hammer_001'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17327,7 +17327,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Metal_Polearm"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"D5CDFA3141AD60AC065A13BB7D8A0D8E\", \"A dangerous and sharp weapon. A rarity in the hands of a pirate.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"C2A2D65B44244AF7E54C8084C76F20A3\", \"A dangerous and sharp weapon. A rarity in the hands of a pirate.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_001.T_Icon_Polearm_001'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17486,7 +17486,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Starfish_Axe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"AAC65D7447F8091B94F7EDBC9BCFF8E9\", \"A dangerous and makeshift weapon made of wood, cloth and starfish.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"94D870B047BF482E29D2F6B2F4F957D9\", \"A dangerous and makeshift weapon made of wood, cloth and starfish.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Axe_002.T_Icon_Axe_002'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17645,7 +17645,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Bone_Hammer"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"EB86B8204D885412C239609659AC8426\", \"Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"B02C06C84DFF4099FF989B84F02A6035\", \"Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_002.T_Icon_Hammer_002'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17804,7 +17804,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Bone_Polearm"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"9B0DC5AB4905A5F913D56C99D14A011E\", \"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"041A20BC4353962CB9353B859E26CD48\", \"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_002.T_Icon_Polearm_002'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18157,7 +18157,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Torch"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"6BCA159142BE3DDDEA35CEA91D9C8860\", \"Your best friend in the dark. Handmade one. Provides light.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"8AC3488C46A22CCEE67313AA37CAF226\", \"Your best friend in the dark. Handmade one. Provides light.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Torch.T_AshIcon_Weapon_Torch'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18584,7 +18584,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Ammo_Bolt"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"478756FB4BD036DD56EC7F9474100A23\", \"A basic bolt with a metal arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"7FB450AB48BC72C5533823AE17397911\", \"A basic bolt with a metal arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bolt.T_Icon_Bolt'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -18681,7 +18681,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Crossbow"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"8C3CC152456C142E0108BDACEB991BB7\", \"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"A803AEE544AD9E8B719C19A2AA0A4FB8\", \"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Crossbow.T_Icon_Crossbow'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18827,7 +18827,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Crossbow_002"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"BADBFFFD48F8C08581E5CE973177FF57\", \"Light bone Crossbow. Can be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"545D7C17413E4DB72317AFAB6685656B\", \"Light bone Crossbow. Can be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CrossbowBone.T_Icon_CrossbowBone'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18973,7 +18973,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Bow"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A4643D524751394763A46D9BDF3AC952\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"B7776F80422801B8CB6873806080D515\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow.T_AshIcon_Weapon_Bow'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -19120,7 +19120,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Ammo_Arrow"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"146F6E8B46A56876036C9599916624D7\", \"A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"6516EA074317C19536F007A2F1DE8E94\", \"A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow.T_AshIcon_Ammo_Arrow'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -28759,7 +28759,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_ThrowingBlade"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"2FEA1A2546951C5C19EEF4B5284AAD41\", \"The taverns tell that the first such blade was brought from somewhere far away, from a land of high green mountains.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"C3A496B64FDEDBA09BE299AF21F405D2\", \"The taverns tell that the first such blade was brought from somewhere far away, from a land of high green mountains.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade.T_Icon_Throwing_Blade'",
 		"ItemClass": "None",
 		"MaxStack": 12,

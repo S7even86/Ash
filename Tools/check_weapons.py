@@ -5,6 +5,7 @@
 #            Rezepte und Freischalt-Stufen der fünf Waffen-Rezepte
 #   nahkampf (1 Spieler): Schwert und Kampfaxt treffen die Puppe, Kampfaxt mehr; je Treffer sinkt die Haltbarkeit; Kampfaxt und
 #            Eisenbeil beschädigen den Baum; Bandit hält BP_AshSword ohne ESRPG-Modell
+#   schaerfen (1 Spieler): Schleifstein gibt +10 % für 50 Treffer, zweimal = ein Effekt, Keule nicht
 #   pfeilarten (1 Spieler): Eisenpfeil wird gemerkt, fliegt mit Faktor 1,5, steckt als Eisenpfeil
 #   pfeil    (1 Spieler, Task 4) · werkbank (1 Spieler, Task 5) · beute (1 Spieler, Task 6) · koop (2 Spieler, Task 7)
 import csv, io, json, re, sys, unreal
@@ -550,6 +551,74 @@ for k in range(2):
     t += 7.0
 PFEILARTEN += [(t, pa_check), (t + 0.5, pf_restore), (t + 0.8, None)]
 PARTS["pfeilarten"] = PFEILARTEN
+
+# ---------------------------------------------------------------- Teil schaerfen (1 Spieler, Werkzeug-Leiter 11.10.)
+# Schleifstein vor dem Spieler (Editor, nach dem Play entfernt): E-Weg AshGrindInteract mit Schwert -> AshSharpen aktiv,
+# Effekt Effect_AshSharpened; zweites Schärfen -> weiter genau ein Effekt; 50 Treffer (ESRPG TryToChangeItemDurability, wie jeder
+# Nahkampf-Treffer) -> stumpf; Keule lässt sich nicht schärfen.
+SPOT_GRIND = unreal.Vector(SPOT_PLAYER.x + 150.0, SPOT_PLAYER.y, SPOT_PLAYER.z)
+
+
+def grindstone():
+    a = eas.spawn_actor_from_class(unreal.load_asset("/Game/Ash/Items/Grindstone/BP_AshGrindstone").generated_class(), SPOT_GRIND)
+    a.set_actor_label("AshPruefSchleifstein")
+    return [a]
+
+
+def sh_comp():
+    return part(host_pawn(), "AshSharpen")
+
+
+def sh_effects():
+    return [a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor) if "StatusEffect" in a.get_class().get_name()
+            and a.get_owner() == host_pawn()]
+
+
+def sh_grind():
+    g = [a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Actor) if "AshGrindstone" in a.get_class().get_name()]
+    if not g:
+        err("Schleifstein fehlt in der Play-Welt")
+        return
+    g[0].call_method("AshGrindInteract", (host_pc(),))
+
+
+def sh_start():
+    pc, pawn = host_pc(), host_pawn()
+    give(pawn, "Weapon_Sword", 1)
+    give(pawn, "Weapon_Club_001", 1)
+    st["m"]["slot"] = equip(pc, "Weapon_Sword")
+
+
+def sh_check(active, label):
+    def f():
+        c = sh_comp()
+        a, item = c.get_editor_property("Active"), str(c.get_editor_property("SharpItem"))
+        n = len(sh_effects())
+        print(f"{TAG} Schärfen {label}: aktiv {a}, Waffe {item}, Effekte {n}, Haltbarkeit {durability(hotbar(host_pc()), st['m']['slot'])}")
+        if a != active:
+            err(f"{label}: aktiv {a}, erwartet {active}")
+        if n != (1 if active else 0):
+            err(f"{label}: {n} Effekt-Actors, erwartet {1 if active else 0}")
+    return f
+
+
+def sh_hits(n):
+    def f():
+        pc, pawn = host_pc(), host_pawn()
+        for _ in range(n):
+            pawn.call_method("TryToChangeItemDurability", (hotbar(pc), st["m"]["slot"]))
+    return f
+
+
+def sh_club():
+    st["m"]["slot"] = equip(host_pc(), "Weapon_Club_001")
+
+
+SCHAERFEN = [(8.0, sh_start), (9.0, sh_grind), (10.0, sh_check(True, "nach Schärfen")), (10.2, sh_grind), (11.0, sh_check(True, "zweimal geschärft")),
+             (11.2, sh_hits(30)), (12.5, sh_check(True, "nach 30 Treffern")), (12.7, sh_hits(25)), (14.0, sh_check(False, "nach 55 Treffern")),
+             (14.2, sh_club), (14.8, sh_grind), (15.6, sh_check(False, "Keule")), (16.0, None)]
+PREPARE["schaerfen"] = grindstone
+PARTS["schaerfen"] = SCHAERFEN
 
 
 # ---------------------------------------------------------------- Teil werkbank (1 Spieler, Task 5)
