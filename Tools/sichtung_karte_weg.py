@@ -11,7 +11,21 @@ if unreal.EditorLevelLibrary.get_pie_worlds(False):
 rx, grund = re.compile(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "weg"
 f = unreal.Paths.project_saved_dir() + "sichtung_karte.json"
 d = json.load(open(f, encoding="utf-8"))
-hit = {int(k) for k, v in d["index"].items() if rx.search(v["name"])}
+if sys.argv[1] == "doppelte":
+    # gleiche Animation als Variante (Wurzelbewegung _RM/_Root, auf der Stelle _IPC/_IP, _Loop) neben der normalen im selben Paket
+    # (GASP ausgenommen: Datenbank) -> Variante raus, normale bleibt
+    VAR = re.compile(r"(_RM(?=[A-Z_])|_Root|_IPC|_IP|_IP$|_Loop)")
+    names = {(v["paket"], v["name"]) for v in d["index"].values()}
+    hit = set()
+    for k, v in d["index"].items():
+        if v["paket"] == "GASP" or not VAR.search(v["name"]):
+            continue
+        base = re.sub(r"_RM(?=[A-Z_])", "", v["name"])
+        base = re.sub(r"(_Root|_IPC|_IP|_Loop)(?=_|$)", "", base)
+        if base != v["name"] and (v["paket"], base) in names:
+            hit.add(int(k))
+else:
+    hit = {int(k) for k, v in d["index"].items() if rx.search(v["name"])}
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 n = 0
 for a in eas.get_all_level_actors():
