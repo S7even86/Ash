@@ -113,3 +113,15 @@ Bauteil `AC_AshStationLevel` (zählt Erweiterungen im Umkreis, liefert Stufe), R
 
 - [ ] `export_tables.py`, `check_item_bps` (Play 2 Spieler), Handtest-Liste für S7even (Werkbank-Stiele, Schmiede-Ecke aufbauen,
   Stufen sehen, Pfeile schießen, Schärfen), Leiter-Stand + Memory, Commit, Push nach Absprache.
+
+## Stand 11.10. abends
+
+- **Task 1 ✔** (077b424cf, Materialfix in 415a8bf9d), **Task 2 ✔** (415a8bf9d), **Task 4 ✔** (a8f6785ab), **Task 5 ✔** (d04e4f946, `check_station_level` PASSED).
+- **Task 3 offen – Befund:** In ESRPG bestimmt der Bogen (Fähigkeit `Item_Launch_Ammo_Arrow` → `DT_Projectiles.Ammo_Bow_Arrow`) Flugkörper und
+  Schaden; welche Munition verbraucht wurde, merkt sich niemand (`BP_Character_Player.CheckAmmo*`), und `BP_Projectile_Arrow` legt beim
+  Stecken fest `Ammo_Arrow` ab. Eigene Pfeilarten brauchen also: verbrauchte Munition am Spieler merken (BP_Character_Player – hat gerade
+  ein anderer Chat ungespeichert offen) → Geschoss liest sie (Schaden-Faktor, abgelegter Gegenstand). Bis dahin: alle Pfeile fliegen wie
+  der Feuersteinpfeil und werden beim Aufheben zu Feuersteinpfeilen.
+- **Task 6 offen – Befund:** Bonus geht über `Effect_AshSharpened` (`Damage.Melee%`) + `AbylitySystemLibrary|StatusEffects|ApplyStatusEffecttoActor`;
+  Schleifstein-Interaktion wie die Schlafplätze (`add_paket6.mjs` wireInteract). Offen ist der Trefferzähler: Spieler-Treffer laufen über
+  ESRPG `BP_Ability_Trace`-Kinder (CheckHit) – Ash-Kind der Nahkampf-Fähigkeit nötig.
