@@ -22,7 +22,9 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
     les.load_level(MAP)
 SPIKE = unreal.load_asset("/Game/Ash/Dev/Spike/GASP/BP_AshSpike_GASPChar").generated_class()
 NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
-WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal") else SPIKE
+WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal", "wasser_neu_normal") or PART.endswith("_figur") else SPIKE
+# Teile *_figur (Task 4+): echte Spielfigur mit Mischform -> dieselben GASP-Erwartungen wie bei der Probe-Figur
+GASP_FIG = WANT == SPIKE or PART.endswith("_figur")
 # Task 3: Probe-Figur, Körper aber mit der echten Kopie ABP_AshPlayer_MH (Klasse nur für den Lauf am Bauteil gesetzt)
 NEW_ABP_PARTS = ("haltung", "kampf", "wasser_neu")
 NEW_ABP = unreal.load_asset("/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH").generated_class()
@@ -59,7 +61,7 @@ def setup():
     if p.get_class() != WANT:
         err(f"falsche Figur {p.get_class().get_name()}")
     pp = puppet(p)
-    if WANT == SPIKE:
+    if GASP_FIG:
         if not pp or not pp.get_anim_instance():
             err("Puppe ohne Animation")
         else:
@@ -133,13 +135,13 @@ def walk_off():
     st["walk_fps"] = fps
     yaw = p.get_actor_rotation().yaw
     print(f"{TAG} Blickrichtung Figur nach dem Gehen: {yaw:.0f}° (Kamera 0°, Laufrichtung 90°)")
-    if WANT == SPIKE and abs(yaw - 90.0) > 20.0:
+    if GASP_FIG and abs(yaw - 90.0) > 20.0:
         err(f"Probe-Figur dreht nicht in Laufrichtung ({yaw:.0f}°)")
     if d < 300:
         err(f"nur {d:.0f} cm gegangen")
     if amp_b < 5.0:
         err(f"Körper-Fuß hebt sich kaum ({amp_b:.1f} cm) – Beine bewegen sich nicht")
-    if WANT == SPIKE and gap and max(gap) > 25.0:
+    if GASP_FIG and gap and max(gap) > 25.0:
         err(f"Körper-Fuß bis {max(gap):.0f} cm neben dem Puppen-Fuß – Umrechnung stimmt nicht")
 
 
@@ -467,16 +469,100 @@ def lean_report(label):
 
 
 def swim_pose():
-    if lean_report("im Wasser") < 35.0:
-        err("im Wasser keine Schwimm-Haltung (Oberkörper steht)")
+    # stillstehend tritt auch die alte Figur aufrecht Wasser -> Vergleich mit der alten Figur (Teil wasser_neu_normal) + ABP-Schalter
+    ang = lean_report("im Wasser")
+    ai = pawn().get_editor_property("mesh").get_anim_instance()
+    sw = ai.get_editor_property("IsSwimming")
+    print(f"{TAG} im Wasser: ABP IsSwimming {sw}")
+    if not sw:
+        err("ABP meldet im Wasser kein Schwimmen")
+    cmp = {}
+    try:
+        cmp = json.load(open(CMP))
+    except Exception:
+        pass
+    if PART.endswith("_normal"):
+        cmp["schwimmen"] = ang
+        json.dump(cmp, open(CMP, "w"))
+    elif "schwimmen" in cmp:
+        print(f"{TAG} im Wasser: alte Figur {cmp['schwimmen']:.0f}°")
+        if abs(ang - cmp["schwimmen"]) > 15.0:   # 12.10.: Mischform 11°, alte Figur 1° (Handtest S7even)
+            err(f"Schwimm-Haltung {abs(ang - cmp['schwimmen']):.0f}° anders als bei der alten Figur")
+    else:
+        err("kein Vergleichswert – erst Teil wasser_neu_normal")
 
 
+# ---- Task 4: Teil "souls" (BP_AshPlayerCharacter mit Mischform): je Fall 1,5 s seitlich gehen (D), Kamera fest.
+# Frei -> Figur dreht in Laufrichtung (Gier ~90° neben der Kamera); Ich-Sicht, Zielen, Anvisieren -> Figur schaut zur Kamera.
+CAMMODE = unreal.load_asset("/Game/Ash/Systems/Camera/AC_AshCameraMode").generated_class()
+LOCKON = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshLockOn").generated_class()
+
+
+def side_on():
+    p = pawn()
+    if not st.get("souls_keep_cam"):
+        p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+    st["roll0"] = p.get_actor_location()
+    st["hold_right"] = True
+
+
+def side_check(label, strafe):
+    def fn():
+        st["hold_right"] = False
+        p = pawn()
+        d = abs((p.get_actor_rotation().yaw - p.get_controller().get_control_rotation().yaw + 180.0) % 360.0 - 180.0)
+        print(f"{TAG} souls {label}: Figur {d:.0f}° neben der Kamera ({'soll zur Kamera' if strafe else 'soll in Laufrichtung'}), "
+              f"Drehart {p.get_editor_property('AshGASPRotationMode')}")
+        if strafe and d > 15.0:
+            err(f"souls {label}: Figur schaut nicht zur Kamera ({d:.0f}°)")
+        if not strafe and d < 60.0:
+            err(f"souls {label}: Figur dreht nicht in Laufrichtung ({d:.0f}°)")
+    return fn
+
+
+def aim(on):
+    def fn():
+        pawn().call_method("SetAimingMode", (on,))
+    return fn
+
+
+def fp(on):
+    def fn():
+        pawn().get_component_by_class(CAMMODE).call_method("SetFirstPerson", (on, False))
+    return fn
+
+
+def lock(on):
+    def fn():
+        p = pawn()
+        lo = p.get_component_by_class(LOCKON)
+        if on:
+            target = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character) if a.get_actor_label() == "Kampf_Puppe_A"), None)
+            if not target:
+                err("Kampf_Puppe_A fehlt auf der Testkarte")
+                return
+            tl = target.get_actor_location()
+            p.set_actor_location(unreal.Vector(tl.x - 400.0, tl.y, p.get_actor_location().z), False, True)
+            p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+            st["souls_keep_cam"] = True
+        lo.call_method("ToggleLockOn")
+        print(f"{TAG} souls Anvisieren {'an' if on else 'aus'}: Ziel {lo.get_editor_property('LockedTarget')}")
+        if not on:
+            st["souls_keep_cam"] = False
+    return fn
+
+
+if PART == "souls_figur":
+    STEPS = [(6.0, setup), (6.5, side_on), (8.0, side_check("frei", False)),
+             (8.5, aim(True)), (9.0, side_on), (10.5, side_check("zielen", True)), (10.6, aim(False)),
+             (11.0, fp(True)), (11.5, side_on), (13.0, side_check("ich-sicht", True)), (13.1, fp(False)),
+             (13.5, lock(True)), (14.0, side_on), (15.5, side_check("anvisieren", True)), (15.6, lock(False)), (16.0, None)]
 if PART in ("haltung", "haltung_normal"):
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, hand_on), (8.5, walk_on), (11.5, walk_off), (11.6, hand_off("Fackel gehen")), (12.0, None)]
 if PART in ("kampf", "kampf_normal"):
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, swing), (8.15, swing_release), (9.8, swing_end),
              (10.5, block_on), (12.0, block_check), (12.5, None)]
-if PART == "wasser_neu":
+if PART in ("wasser_neu", "wasser_neu_normal"):
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, swim_pose), (11.5, back_to_land),
              (14.0, lambda: stand_report("nachher")), (14.1, wasser_end), (14.5, None)]
 if PART in ("wasser", "wasser_normal"):

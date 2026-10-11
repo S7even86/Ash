@@ -157,8 +157,54 @@ async function abp2() {
   console.log("ASH-GASPBEW abp2: Weiche Schwimmen/GASP eingebaut, kompiliert");
 }
 
+// ---- Task 4: Drehung "wie Souls" an BP_AshPlayerCharacter (überschreibt ESRPGs UpdateCharacterRotation, läuft jedes Bild auf
+// allen Rechnern). ESRPG drehte nur auf dem Server weich zur Kamera (RInterpTo 5) außer bei IsBlockRotation.
+// Frei: in Laufrichtung (GASP). Zur Kamera (Controller-Drehung): Ich-Sicht, Anvisieren, Blocken, Zielen. IsBlockRotation -> Drehrate 0.
+// AshGASPRotationMode für GASPs Gehirn: 0 Laufrichtung, 1 Strafe, 2 Zielen. Körper rechnet nach der Puppe (Messung 11.10.).
+const CHAR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+async function drehung() {
+  const blueprint = { refPath: CHAR };
+  if (!(await call("list_variables", { blueprint })).includes("AshGASPRotationMode"))
+    await call("add_variable", { blueprint, name: "AshGASPRotationMode", type_name: "byte" });
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  const fgraph = { refPath: `${CHAR}:AshGASPMove` };
+  if (!graphs.includes("AshGASPMove")) await call("add_function_graph", { blueprint, graph_name: "AshGASPMove" });
+  else for (const n of await call("find_nodes", { graph: fgraph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fgraph, code: `(fn AshGASPMove ()
+  (Components|Tick|AddTickPrerequisiteComponent :self (Variables|Character|GetMesh) :PrerequisiteComponent (Variables|Default|GetGASPPuppet))
+  (bind cmc (Variables|Character|GetCharacterMovement))
+  (bind cam (Variables|Default|GetAshCameraMode))
+  (bind locked (Class|ACAshCameraMode|IsLockedOn :self cam))
+  (bind aim (Variables|State|Interactions|GetShouldAiming))
+  (bind strafe (or (Class|ACAshCameraMode|GetFirstPerson :self cam) locked (Variables|State|Interactions|GetShouldBlocking) aim))
+  (Variables|Default|SetAshGASPRotationMode (select aim 2 (select strafe 1 0)))
+  (Class|CharacterMovementComponent|SetUseControllerDesiredRotation strafe cmc)
+  (Class|CharacterMovementComponent|SetOrientRotationtoMovement (not strafe) cmc)
+  (if (Variables|State|Interactions|GetIsBlockRotation)
+    (Class|CharacterMovementComponent|SetRotationRate "0.000000,0.000000,0.000000" cmc)
+    (else
+      (if (AI|Components|NavMovement|IsFalling cmc)
+        (Class|CharacterMovementComponent|SetRotationRate "0.000000,200.000000,0.000000" cmc)
+        (else
+          (Class|CharacterMovementComponent|SetRotationRate "0.000000,540.000000,0.000000" cmc)))))
+  (Class|CharacterMovementComponent|SetMaxAcceleration 800.0 cmc)
+  (Class|CharacterMovementComponent|SetGroundFriction 5.0 cmc)
+  (Class|CharacterMovementComponent|SetBrakingDecelerationWalking (select (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cmc)) 0.0) 500.0 2000.0) cmc))` });
+  const graph = { refPath: `${CHAR}:EventGraph` };
+  if (!(await call("find_nodes", { graph, title: "AshGASPMove" })).length) {
+    const ev = await call("add_event", { blueprint, event_name: "UpdateCharacterRotation", position: { x: 0, y: 2400 } });
+    const fn = await call("create_node", { graph, type_id: "CallFunction|AshGASPMove", pos: { x: 450, y: 2400 } });
+    const ei = await info(ev), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(ev, "out", idx(ei.output_pins, "then")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-GASPBEW drehung: Souls-Regel an BP_AshPlayerCharacter, kompiliert");
+  console.log(await call("read_graph_dsl", { graph: fgraph }));
+}
+
 const step = process.argv[2];
 if (step === "gehirn") await gehirn(process.argv[3] || "fest");
 else if (step === "abp1") await abp1();
 else if (step === "abp2") await abp2();
+else if (step === "drehung") await drehung();
 else throw new Error("Schritt fehlt: gehirn [fest|figur] | abp1 | abp2");
