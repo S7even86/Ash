@@ -96,7 +96,7 @@ Equipment_DarkLeatherPants,3,,0,Raus,0.0,Einfach,,g11
 Equipment_Backpack_Bag,1,Leder,2,Beruf,10.0,Einfach,Character/Workbench,g12
 Equipment_Backpack_Backpack,2,,0,Raus,0.0,Einfach,,g12
 Character_Furnace,3,Holz,2,Beruf,30.0,Einfach,Character/Workbench,g13
-Furnace_IronIngot,3,Schmieden,1,Start,5.0,Einfach,Furnace,g13
+Furnace_IronIngot,3,,0,Raus,0.0,Einfach,,g13
 Character_Key,3,Schmieden,2,Beruf,30.0,Einfach,Character/Workbench,g13
 Workbench_LockPick,3,Schmieden,2,Beruf,30.0,Einfach,Workbench,g13
 Workbench_MetalLock,3,Schmieden,2,Beruf,30.0,Einfach,Workbench,g13
@@ -343,3 +343,11 @@ Ash_Recipe_Build_Stone_Stairs,2,Holz,2,Beruf,10.0,Einfach,Workbench,g06
 Ash_Recipe_Build_Stone_Roof,2,Holz,2,Beruf,10.0,Einfach,Workbench,g06
 Ash_Recipe_Build_Stone_RoofWall,2,Holz,2,Beruf,10.0,Einfach,Workbench,g06
 Ash_Recipe_Build_Stone_TopRoof,2,Holz,2,Beruf,10.0,Einfach,Workbench,g06
+Ash_Recipe_CopperLump,2,Schmieden,1,Start,5.0,Einfach,Furnace,g13
+Ash_Recipe_IronLump,3,Schmieden,1,Start,5.0,Einfach,Furnace,g13
+Ash_Recipe_CopperIngot,2,Schmieden,1,Start,6.0,Einfach,Anvil,g13
+Ash_Recipe_IronIngot,3,Schmieden,1,Start,6.0,Einfach,Anvil,g13
+Ash_Recipe_CopperHatchet,2,Schmieden,1,Beruf,20.0,Einfach,Anvil,g14
+Ash_Recipe_CopperPickaxe,2,Schmieden,1,Beruf,20.0,Einfach,Anvil,g14
+Ash_Recipe_CopperKnife,2,Schmieden,1,Beruf,15.0,Einfach,Anvil,g14
+Ash_Recipe_Anvil,2,Schmieden,1,Beruf,20.0,Einfach,Workbench,g13

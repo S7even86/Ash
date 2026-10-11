@@ -34,3 +34,17 @@ Freischalten: Schmieden 1 (Kupfer), Eisen bleibt Schmieden 2–3.
 
 Vor jedem Editor-Lauf: Absprache mit dem Chat, der gerade den Editor nutzt; Play-Check vorher prüfen. Commits nur auf
 `phase0-fundament` (Arbeitsordner stand 11.10. auf `spike-gasp` eines anderen Chats).
+
+## Stand 11.10. nachts
+
+Vorbereitet (nur Quellen, NICHT eingespielt – Ash-Editor wartet auf S7even, Dialog „Restore Packages“; laut ESRPG-Chat „nicht wiederherstellen“):
+- `ash_items_slice.csv`: Ash_Copper_Lump, Ash_Copper_Ingot, Ash_Iron_Lump, Tool_CopperHatchet (Schaden 12, Holz 20, Erz 8, 75 Haltbarkeit, 1,25 kg),
+  Tool_CopperPickaxe (12/8/20), Ash_Knife_Copper (Schaden 7, 350), Ash_Build_Anvil (Bau-Gegenstand → Bauzeile Ash_Anvil).
+- `ash_recipes_slice.csv`: Schmelzofen Erz×2 → Klumpen (Kupfer, Eisen); Amboss Klumpen×2 → Barren; Amboss Kupferwerkzeuge (Holz + 2–3 Barren);
+  Werkbank Amboss (Stein 20, Kupferklumpen 6, Holz 10). `ash_quality.csv`: gut/meister für die drei Kupferwerkzeuge.
+- `ash_recipe_info.csv`: Stufe 2, Schmieden 1; ESRPG-Rezept Furnace_IronIngot (Erz → Barren direkt) auf „Raus“.
+- `ash_meshes.csv` + `item_bps_plan.py`: Startwerte und BPs CopperHatchet/CopperPickaxe/CopperKnife.
+- `apply_slice.py`: Ausrüstungswerte der Vorlage dürfen jetzt ersetzt werden (vorher Fehler).
+
+Offen (Editor): Amboss-Modell wählen (MGE A/C/E), Bauzeile Ash_Anvil + BP_AshAnvil (Kind von BP_Building_Mortar, Rezeptliste „Anvil“ neu in DT_CraftingLists),
+einspielen (apply_items/apply_recipes/apply_quality/apply_recipe_info/setup_item_bps), Symbole, Testkiste 5, Prüfungen ohne Play-Kette.

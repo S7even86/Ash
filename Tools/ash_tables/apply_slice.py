@@ -160,8 +160,10 @@ def item_row(before, i):
     # Ausrüstungswerte (z. B. Ash.Attributes.Insulation:5): ESRPG summiert sie über alle angelegten Teile
     for pair in g("equip_attrs").split(";") if g("equip_attrs") else []:
         tag, value = pair.split(":")
-        if f'"{tag}"' in row["EquipmentAttributes"]:
-            raise RuntimeError(f"ASH {i['row']}: {tag} steht schon in der Vorlage")
+        if f'"{tag}"' in row["EquipmentAttributes"]:   # Kupfer-Stufe 11.10.: Wert der Vorlage ersetzen (z. B. Eisenbeil -> Kupferbeil)
+            row["EquipmentAttributes"] = re.sub(r'(TagName="' + re.escape(tag) + r'"\),Value=)[-\d.]+', lambda m: m.group(1) + f"{float(value):.6f}",
+                                                row["EquipmentAttributes"])
+            continue
         row["EquipmentAttributes"] = append_to_list(
             row["EquipmentAttributes"], [f'(GameplayTag=(TagName="{tag}"),Value={float(value):.6f})'])
     if g("building"):  # Bau-Gegenstand: platziert die DT_BuildingObjects-Zeile

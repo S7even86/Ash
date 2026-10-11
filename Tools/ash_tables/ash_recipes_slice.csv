@@ -47,3 +47,11 @@ Ash_Recipe_Build_Stone_Stairs,Workbench,Ash_Build_Stone_Stairs,1,Component_Stone
 Ash_Recipe_Build_Stone_Roof,Workbench,Ash_Build_Stone_Roof,1,Component_Stone:5;Component_Wood:3;Ash_Straw:6,6,0,
 Ash_Recipe_Build_Stone_RoofWall,Workbench,Ash_Build_Stone_RoofWall,1,Component_Stone:3;Component_Wood:2;Ash_Straw:1,4,0,
 Ash_Recipe_Build_Stone_TopRoof,Workbench,Ash_Build_Stone_TopRoof,1,Component_Stone:3;Component_Wood:2;Ash_Straw:4,5,0,
+Ash_Recipe_CopperLump,Furnace,Ash_Copper_Lump,1,Ash_Ore_Copper:2,5,5
+Ash_Recipe_IronLump,Furnace,Ash_Iron_Lump,1,Component_IronOre:2,5,5
+Ash_Recipe_CopperIngot,Anvil,Ash_Copper_Ingot,1,Ash_Copper_Lump:2,6,6
+Ash_Recipe_IronIngot,Anvil,Component_IronIngot,1,Ash_Iron_Lump:2,6,6
+Ash_Recipe_CopperHatchet,Anvil,Tool_CopperHatchet,1,Component_Wood:5;Ash_Copper_Ingot:3,6,20
+Ash_Recipe_CopperPickaxe,Anvil,Tool_CopperPickaxe,1,Component_Wood:5;Ash_Copper_Ingot:3,6,20
+Ash_Recipe_CopperKnife,Anvil,Ash_Knife_Copper,1,Component_Wood:2;Ash_Copper_Ingot:2,5,15
+Ash_Recipe_Anvil,Workbench,Ash_Build_Anvil,1,Component_Stone:20;Ash_Copper_Lump:6;Component_Wood:10,12,20

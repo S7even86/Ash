@@ -36,6 +36,10 @@ HAND = {
     # das Eisenbeil Tool_MetalHatchet bleibt Werkzeug). Startwerte aus ash_meshes.csv (Griff aus dem Vorab-Test 7c).
     "Sword": _hand("Sword", "Weapon_Sword"),
     "BattleAxe": _hand("BattleAxe", "Weapon_Metal_Axe"),
+    # Kupfer-Stufe 11.10. (Plan docs/superpowers/plans/2026-10-11-kupfer-stufe.md): Startwerte aus ash_meshes.csv
+    "CopperHatchet": _hand("CopperHatchet", "Tool_CopperHatchet"),
+    "CopperPickaxe": _hand("CopperPickaxe", "Tool_CopperPickaxe"),
+    "CopperKnife": _hand("CopperKnife", "Ash_Knife_Copper"),
 }
 exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())   # liefert PLAN (Startwerte Block B)
 
