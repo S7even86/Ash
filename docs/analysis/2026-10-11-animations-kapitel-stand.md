@@ -79,3 +79,8 @@ eine Haupt-Haltung, nach ein paar Sekunden Stillstand gelegentlich eine Variatio
 Auswahl in zwei Runden: (1) Lager-Karte `/Game/Sichtung/L_Sichtung_Stehen` (`Tools/sichtung_auswahl.py`, gleiche Nummern wie
 die großen Karten): 21 Haupt-Haltungen + 13 Variationen, S7even nennt Favoriten; (2) nur Favoriten auf den MetaHuman umrechnen,
 neben der heutigen Ash-Haltung zeigen, endgültig wählen.
+
+**Entschieden 11.10. spät (S7even: „mach alles gasp“):** Die ganze Bewegung kommt von GASP – Stehen (GASP Nr. 10, Unterbrechungen Nr. 4–9
+als Variationen), Gehen, Joggen, Rennen, Ducken, Drehen, Start/Stopp. Keine Auswahl aus anderen Paketen mehr dafür; nur prüfen, ob es gut
+aussieht, und Lücken ergänzen (z. B. Schwimmen). Waffen, Werkzeuge und Aktionen bleiben eigene Schritte. Weg: Mischform (Kopie `ABP_Jess_MH`,
+darin GASP-Grundbewegung). Bedingung bleibt: Koop und Ich-Sicht bestehen.
