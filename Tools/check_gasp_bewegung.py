@@ -107,6 +107,11 @@ def duck_end():
     body = p.get_editor_property("mesh")
     pel = body.get_socket_location("pelvis").z - (p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height())
     print(f"{TAG} Ducken: Kapsel geduckt {p.get_editor_property('CharacterMovement').is_crouching()}, Becken {pel:.1f} cm (stehend {st['pose'][0]:.1f})")
+    pp = puppet(p)
+    if pp:
+        g = p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height()
+        print(f"{TAG} Ducken: Puppe Becken {pp.get_socket_location('pelvis').z - g:.1f} cm, Fuß Körper-Puppe "
+              f"{(body.get_socket_location('foot_l') - pp.get_socket_location('foot_l')).length():.1f} cm")
     p.un_crouch(False)
     if st["pose"][0] - pel < 15.0:
         err(f"Ducken wirkt nicht auf den Körper (Becken nur {st['pose'][0] - pel:.1f} cm tiefer)")
@@ -197,6 +202,7 @@ def watch(dt):
     if "lenk" in st:
         lenk_watch(p, body, dt)
     hand_watch(body)
+    steps_watch()
     if "raus" in st:
         p.add_movement_input(unreal.Vector(st["raus"], 0.0, 0.0), 1.0, False)
         cap = p.get_editor_property("capsule_component")
@@ -553,6 +559,54 @@ def lock(on):
     return fn
 
 
+# ---- Task 5: Teil "schritte_figur": ESRPG-Fußschritte beim Gehen. Ein gelungener Schritt (BP_FootstepComponent.TryToPlayFootstep)
+# setzt je nach Untergrund einen Abdruck (SpawnDecalAtLocation) oder Partikel (SpawnEmitterAtLocation) -> neue Decal-/Partikel-
+# Bauteile in der Play-Welt zählen (OnFootstepPlayed lässt sich aus Python nicht abhören, LocalLocation ist funktions-lokal).
+def fx_now():
+    # aktive Abdrücke/Partikel dieser Welt mit Ort (Partikel kommen aus einem Pool -> gleiche Namen, neuer Ort je Schritt)
+    w = world()
+    out = {}
+    for cls in (unreal.DecalComponent, unreal.ParticleSystemComponent):
+        for c in unreal.ObjectIterator(cls):
+            try:
+                # nur frei gesetzte Effekte (SpawnEmitter/DecalAtLocation hängen an nichts) – nicht die Fackelflamme an der Hand
+                if c.get_world() == w and c.is_active() and c.get_attach_parent() is None:
+                    out[c.get_path_name()] = c.get_world_location()
+            except Exception:
+                pass
+    return out
+
+
+def steps_on():
+    st["fx_last"], st["fx_hits"] = fx_now(), []
+    walk_on()
+
+
+def steps_watch():
+    if "fx_hits" not in st:
+        return
+    st["fx_n"] = st.get("fx_n", 0) + 1
+    if st["fx_n"] % 3:
+        return   # jedes 3. Bild reicht (Schritte ~0,3 s auseinander); ObjectIterator je Bild drückt die Bildrate
+    now = fx_now()
+    for k, loc in now.items():
+        old = st["fx_last"].get(k)
+        if old is None or (loc - old).length() > 5.0:
+            st["fx_hits"].append(loc)
+    st["fx_last"] = now
+
+
+def steps_off():
+    walk_off()
+    hits = st.pop("fx_hits")
+    st.pop("fx_last")
+    print(f"{TAG} Schritte in 3 s: {len(hits)} neue Abdrücke/Partikel")
+    if len(hits) < 4:
+        err(f"zu wenige Fußschritte ({len(hits)})")
+
+
+if PART == "schritte_figur":
+    STEPS = [(6.0, setup), (6.8, steps_on), (9.8, steps_off), (10.2, None)]
 if PART == "souls_figur":
     STEPS = [(6.0, setup), (6.5, side_on), (8.0, side_check("frei", False)),
              (8.5, aim(True)), (9.0, side_on), (10.5, side_check("zielen", True)), (10.6, aim(False)),

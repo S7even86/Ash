@@ -202,9 +202,34 @@ async function drehung() {
   console.log(await call("read_graph_dsl", { graph: fgraph }));
 }
 
+// ---- Task 5: Fußschritt-Brücke. GASPs Eltern-Marke BP_AnimNotify_FoleyEvent (alle GASP-Fußmarken erben) ruft jetzt ESRPGs
+// BP_FootstepComponent.TryToPlayFootstep (Untergrund, 3D-Ton, Abdruck, Partikel) statt GASPs Foley. Vorher spielte sie ohne
+// AC_FoleyEvents an der Figur einen 2D-Ton (überall gleich laut, auch für fremde Figuren). Seite NONE (Sprung/Landung) -> kein Schritt.
+// ponytail: Handplant-Marken haben auch eine Seite und lösen einen Schritt aus; erst trennen, wenn Klettern/Traversal kommt.
+const FOLEY = "/Game/Vendor/GASP/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent.BP_AnimNotify_FoleyEvent";
+async function schritte() {
+  const graph = { refPath: `${FOLEY}:Received_Notify` };
+  for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(fn Received_Notify (MeshComp Animation EventReference)
+  (bind owner (Components|GetOwner MeshComp))
+  (bind side (Variables|Default|GetSide))
+  (bind speed (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self owner)))
+  (if (and (not (Utilities|Animation|Notifies|IsBlendingOut EventReference)) (Utilities|Enum|NotEqual(Enum) side (Utilities|Enum|BytetoEnumE_FoleyEventSide 0)))
+    (for c (Actor|GetComponentsByClass owner "/Game/EasySurvivalRPG/Blueprints/Components/BP_FootstepComponent.BP_FootstepComponent_C")
+      (FootstepComponent|Footsteps|TrytoPlayFootstep c
+        (select (Utilities|Enum|Equal(Enum) side (Utilities|Enum|BytetoEnumE_FoleyEventSide 1)) "foot_l" "foot_r")
+        (Utilities|Enum|BytetoEnumE_FootstepType (select (> speed 520.0) 3 (select (> speed 300.0) 2 1)))
+        true true)))
+  (return true))` });
+  await call("compile_blueprint", { blueprint: { refPath: FOLEY }, warnings_as_errors: false });
+  console.log("ASH-GASPBEW schritte: GASP-Fußmarken -> ESRPG-Fußschritte, kompiliert");
+  console.log(await call("read_graph_dsl", { graph }));
+}
+
 const step = process.argv[2];
 if (step === "gehirn") await gehirn(process.argv[3] || "fest");
 else if (step === "abp1") await abp1();
 else if (step === "abp2") await abp2();
 else if (step === "drehung") await drehung();
+else if (step === "schritte") await schritte();
 else throw new Error("Schritt fehlt: gehirn [fest|figur] | abp1 | abp2");
