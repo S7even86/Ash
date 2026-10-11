@@ -68,3 +68,14 @@ Empfehlung: erst Sichtung, dann RBStudio „100+ Survivors“ (15,92 €) als Te
 3. GASP-Probe zu Ende: Drehung + Ich-Sicht + Koop im Play, Mischform bauen, Fußschritt-Brücke, Bericht abschließen.
 4. Fragen an S7even: Herkunft/Lizenz der Motifect-Pakete (jetzt aus der Sichtung raus) und von MCO Mocap; Kaufnachweise für die ❓-Pakete; ob entfernte Pakete auch aus dem Lager gelöscht werden sollen (bisher nein).
 5. Danach: Detailplan für die Teilprojekte Bewegung, Waffen-Sätze, Einzel-Aktionen (Liegen, Trinken am Ufer), Gegner.
+
+## 6. Vorgehen Schritt für Schritt (S7even 11.10. spät)
+
+Eins nach dem anderen: erst **Stehen**, dann Bewegen (was die Steuerung braucht), dann Joggen/Rennen, Ducken usw.
+Vor dem Bewegen die GASP-Frage klären (GASP bringt einen ganzen Satz Gehen/Joggen/Ducken mit).
+
+**Schritt 1 – Stehen** (entschieden): nur Grundhaltung ohne Gegenstand (Gegenstands-Haltungen später bei den Waffen-/Werkzeug-Sätzen);
+eine Haupt-Haltung, nach ein paar Sekunden Stillstand gelegentlich eine Variation; Stil ruhig, leicht wachsam.
+Auswahl in zwei Runden: (1) Lager-Karte `/Game/Sichtung/L_Sichtung_Stehen` (`Tools/sichtung_auswahl.py`, gleiche Nummern wie
+die großen Karten): 21 Haupt-Haltungen + 13 Variationen, S7even nennt Favoriten; (2) nur Favoriten auf den MetaHuman umrechnen,
+neben der heutigen Ash-Haltung zeigen, endgültig wählen.
