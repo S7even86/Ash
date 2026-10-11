@@ -538,6 +538,8 @@ def pa_check():
         m = re.search(r'RowName="([^"]*)"', a.get_editor_property("ItemData").export_text())
         if m and m.group(1).startswith("Ammo_Arrow") and abs(a.get_actor_location().x - SPOT_WALL.x) < 300:
             rows.append(m.group(1))
+            lc = a.get_actor_location()
+            print(f"{TAG} Pfeilarten: {m.group(1)} liegt bei y {lc.y:.0f}, z {lc.z:.0f} (Figur y {SPOT_PLAYER.y:.0f}, Wand y {SPOT_WALL.y:.0f})")
     print(f"{TAG} Pfeilarten: abgelegte Pfeile {rows}")
     if not rows or any(r != "Ammo_Arrow_Iron" for r in rows):
         err(f"abgelegte Pfeile {rows}, erwartet nur Ammo_Arrow_Iron")
@@ -547,7 +549,8 @@ PREPARE["pfeilarten"] = wall
 PFEILARTEN = [(8.0, pa_start), (8.5, set_break(0.0)), (10.3, pf_aim)]
 t = 11.5
 for k in range(2):
-    PFEILARTEN += [(t, pf_charge), (t + 3.0, pf_release), (t + 3.15, pa_watch), (t + 3.3, pa_watch)]
+    # Flug lückenlos ablesen (12.10.: mit der GASP-Mischform erreichte der Pfeil die Wand vor dem alten Messpunkt 0,15 s)
+    PFEILARTEN += [(t, pf_charge), (t + 3.0, pf_release)] + [(t + 3.0 + 0.02 * i, pa_watch) for i in range(1, 26)]
     t += 7.0
 PFEILARTEN += [(t, pa_check), (t + 0.5, pf_restore), (t + 0.8, None)]
 PARTS["pfeilarten"] = PFEILARTEN
