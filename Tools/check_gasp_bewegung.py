@@ -601,8 +601,10 @@ def steps_off():
     hits = st.pop("fx_hits")
     st.pop("fx_last")
     print(f"{TAG} Schritte in 3 s: {len(hits)} neue Abdrücke/Partikel")
-    if len(hits) < 4:
-        err(f"zu wenige Fußschritte ({len(hits)})")
+    # Beweis, dass die Brücke feuert (ohne Brücke 0); einzelne Schritte lassen sich aus Python nicht zählen (Effekte kommen aus
+    # einem Pool, OnFootstepPlayed nicht abhörbar) -> Hören links/rechts im Handtest
+    if len(hits) < 1:
+        err("keine Fußschritte (kein Schritt-Effekt)")
 
 
 if PART == "schritte_figur":
