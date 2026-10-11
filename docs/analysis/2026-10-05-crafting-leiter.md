@@ -11,10 +11,14 @@ Zeichen: ✔ gibt es schon · ✚ muss neu angelegt werden · ✖ Rohstoff oder 
 | Stufe | Name | Stationen | Schlüssel-Material | Berufe, die hier wachsen |
 |---|---|---|---|---|
 | 1 | Stein und Holz | Hand, Lagerfeuer, Werkbank, Mörser | Stein, Feuerstein, Holz, Faser, Stöcke, Knochen, Lehm | Holz und Bauhandwerk 1–2, Leder und Schneidern 1–2 |
-| 2 | Kupfer und Bronze | Schmelzofen, Gerbgestell ✚, Steinmetzbank ✚ | Kupfererz, Zinn ✚, Leder, dickes Leder ✚, Steinquader ✚ | Schmieden 1, Leder 3, Bau 3 |
-| 3 | Eisen | Schmiede ✚ (heute Werkbank), Kessel, Mühlstein | Eisenerz, Kohle, Wolle, Sand/Glas | Schmieden 2–3, Schneidern 4, Bau 4 |
+| 2 | Kupfer | Schmelzofen, Amboss ✚, Gerbgestell ✚, Steinmetzbank ✚ | Kupfererz, Kupferklumpen ✚, Kupferbarren ✚, Leder, dickes Leder ✚, Steinquader ✚ | Schmieden 1, Leder 3, Bau 3 |
+| 3 | Eisen | Schmiede ✚ (heute Werkbank), Kessel, Mühlstein | Eisenerz, Eisenklumpen ✚, Eisenbarren, Kohle, Wolle, Sand/Glas | Schmieden 2–3, Schneidern 4, Bau 4 |
 | 4 | Stahl | Esse mit Blasebalg ✚, Rüstungsbank ✚ | Stahl ✚, gehärtetes Leder ✚, Mörtel ✚ | Schmieden 4–5, Bau 5 |
 | 5 | Endstufe (Name offen) | eine besondere Station ✚ | seltenes Material aus gefährlichen Gebieten ✚ | nur Baupläne aus Funden und Quests |
+
+**Werkzeug-Reihenfolge (S7even 11.10.):** Stein → Kupfer → Eisen → Stahl → Endstufe (Name offen). Bronze ist keine eigene Werkzeug-Stufe mehr.
+
+**Metall-Kette (S7even 11.10., Klumpen als Zwischenschritt):** Erz → Schmelzofen → Klumpen → Amboss (bis eine Schmiede da ist) → Barren → Werkzeuge. Gilt für Kupfer und Eisen; Modelle aus dem Artisan Tools Pack (Ore/Lump/Ingot).
 
 Bis Stufe 2 gebaut ist, springt man von Stein direkt zu Eisen. Das ist bekannt und so gewollt (erste Ausbaustufe).
 
@@ -55,13 +59,13 @@ Bis Stufe 2 gebaut ist, springt man von Stein direkt zu Eisen. Das ist bekannt u
 **Qualität in Stufe 1:** Werkzeuge, Waffen und Kleidung gibt es als einfach und gut. „Gut“ kommt mit der Berufsstufe 2.
 Meisterhafte Stücke gibt es in Stufe 1 nur wenige (z. B. Bogen, Messer, Leinen-Hemd) und nur über gefundene Baupläne.
 
-## Stufe 2 – Kupfer und Bronze (Plan)
+## Stufe 2 – Kupfer (Plan, Umsetzung beauftragt 11.10.; früher „Kupfer und Bronze“)
 
 - **Stationen:** Schmelzofen ✔ (erstes Rezept, das man sich erarbeiten muss), Gerbgestell ✚ (löst das Gerben am Lagerfeuer ab),
   **Steinmetzbank** ✚ (Wunsch 05.10.: eigene Bank für Stein – sie macht aus Stein Steinquader ✚, die der Steinbau verbraucht;
   so braucht der Steinbau keine eigene Sperre).
-- **Material:** Kupfererz ✔ (14 Vorkommen, heute ohne Zweck), Zinn ✚, Bronze ✚, Leder ✔ (Quelle Fell fehlt), dickes Leder ✚.
-- **Schmieden 1:** Bronzebeil, Bronzehacke, Bronzemesser, Bronzespeer, Bronzeschwert, Nägel und Beschläge ✚ – alles neu.
+- **Material:** Kupfererz ✔ (14 Vorkommen, heute ohne Zweck), Kupferklumpen ✚, Kupferbarren ✚ (Artisan CopperOre/Lump/Ingot), Leder ✔ (Quelle Fell fehlt), dickes Leder ✚. Zinn/Bronze entfallen.
+- **Schmieden 1:** Kupferbeil, Kupferspitzhacke, Kupfermesser ✚ (Artisan CopperAxe/PickAxe/CarvingKnife; je einfach/gut/meister wie Stein), Nägel und Beschläge ✚. Kupfermeißel und Kupferhämmer (Artisan) später für Steinmetzbank/Schmiede, Kupferhacke mit Landwirtschaft.
 - **Leder und Schneidern 3:** Woll-Hemd/-Hose ✔ (Quelle Wolle fehlt), Leder-Hemd/-Hose ✔, Schlafrolle ✔, Lederrüstung ✚ (ersetzt die
   gestrichenen ESRPG-Lederteile), **großer Rucksack aus dickem Leder** (Korrektur 05.10.: besseres Leder statt Eisen).
 - **Bau 3:** Steinbau ✔ (15 Bauteile, künftig aus Steinquadern), große Lagertruhe (Beschläge vom Schmied).
@@ -69,7 +73,7 @@ Meisterhafte Stücke gibt es in Stufe 1 nur wenige (z. B. Bogen, Messer, Leinen-
 ## Stufe 3 – Eisen (Rezepte vorhanden, werden jetzt dem Schmieden zugeordnet)
 
 - **Stationen:** heute Werkbank; später eigene Schmiede ✚. Kessel, Mühlstein, Wasserspeicher ✔.
-- **Schmelzen:** Eisenbarren, Schlüssel, Dietrich, Metallschloss ✔; Glas ✔ (✖ Sand fehlt) → **Glasflasche** als dritter Wasserbehälter.
+- **Schmelzen:** Eisenerz → Eisenklumpen ✚ (Schmelzofen) → Eisenbarren (Amboss/Schmiede; Artisan IronLump/IronIngot), Schlüssel, Dietrich, Metallschloss ✔; Glas ✔ (✖ Sand fehlt) → **Glasflasche** als dritter Wasserbehälter.
 - **Schmieden 2:** Eisenbeil, Eisenhacke, Schaufel, Angel, Gießkanne, leichtes Reparatur-Kit ✔.
 - **Schmieden 3:** Schwert, Eisenspeer, Axt, Hammer, Stangenwaffe, grobes Eisenschwert, Säbel (umbenannt), Wurfklinge, Falle ✔;
   Eisenjacke, Eisenhelm ✔ – **es fehlen Hose, Handschuhe, Stiefel** ✚ (Anmerkung 05.10. „Rest fehlt“).
