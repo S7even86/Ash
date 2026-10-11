@@ -125,3 +125,16 @@ Bauteil `AC_AshStationLevel` (zählt Erweiterungen im Umkreis, liefert Stufe), R
 - **Task 6 offen – Befund:** Bonus geht über `Effect_AshSharpened` (`Damage.Melee%`) + `AbylitySystemLibrary|StatusEffects|ApplyStatusEffecttoActor`;
   Schleifstein-Interaktion wie die Schlafplätze (`add_paket6.mjs` wireInteract). Offen ist der Trefferzähler: Spieler-Treffer laufen über
   ESRPG `BP_Ability_Trace`-Kinder (CheckHit) – Ash-Kind der Nahkampf-Fähigkeit nötig.
+
+## Abschluss 11.10. nachts
+
+- **Task 3 ✔** (6d82ce6e6): `BP_AshPlayerCharacter.CheckAmmo` (Überschreibung, ESRPG-Figur unverändert) merkt `AshLastAmmo`; `BP_AshArrowProjectile`
+  übernimmt die Art im Aufbau-Skript (Faktor Holz 0,67 / Feuerstein 1 / Eisen 1,5 / Stahl 2 auf Min-/MaxDamageMultiplier) und stellt den
+  steckenden Pfeil über ESRPG `ConstructionInit` um. Im Flug sehen alle Pfeile gleich aus (Geschoss-Modell aus `DT_Projectiles`).
+- **Task 6 ✔** (bfa09a218): Schleifstein auf Mörser-Vorlage (Deko-Topf hat keine Interaktion), `AC_AshSharpen` am Spieler; „50 Treffer“ =
+  50 verbrauchte Haltbarkeitspunkte der geschärften Waffe (jeder Nahkampf-Treffer kostet ESRPG 1 Punkt; ein direkter Treffer-Haken geht
+  nicht, `TryToChangeItemDurability` ist ein Ereignis ohne DSL-Eltern-Aufruf). Waffenwechsel/anderer Platz beendet den Bonus.
+- **Task 7 ✔**: `check_item_bps` (2 Spieler), `check_weapons pfeilarten` + `pfeil` + `schaerfen`, `check_station_level` PASSED; ESRPG-Figuren
+  danach auf HEAD zurückgesetzt (anderer Chat, S7even) und erneut geprüft.
+- Handtest S7even offen: Stiele/Werkzeuge in der Hand (Drehungen der Hacken/Hämmer geschätzt), Schmiede-Ecke aufbauen und Herstellmenü
+  je Stufe ansehen (neuer Schmelzofen nötig), Pfeile schießen und aufheben, Schleifstein E.
