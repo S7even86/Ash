@@ -13,9 +13,29 @@ Anlass: S7even will statt GASP ein eigenes Bewegungssystem aus fertigen Animatio
 | The Locomotion Animation Pack | ByteSumPi | – | 4,8 (17) | 581 Animationen, vor allem Schusswaffen, Ich- und Schulter-Sicht, Klettern, Pivots | nein: Schusswaffen-Fokus (fallen bei Ash weg), keine Logik |
 | Smart Locomotion | Sousou | 53,08 € | 4,7 (216) | fertiges System (Gehen/Rennen/Ducken/Schwimmen, Parkour, Leitern, Fuß-IK), nur 50+ Animationen | eher System als Animations-Sammlung; Integration in ESRPG wäre ein Umbau |
 
-## Empfehlung
+## Zweite, gründlichere Runde (12.10. mittags)
+
+50 Suchbegriffe, rund 900 Angebote; davon 37 reine Bewegungs-Animationspakete ohne Schusswaffen (Kategorie Animation,
+Beschreibung mit Gehen und Rennen). Neu genauer geprüft (Preise inkl. 19 % Steuer):
+
+| Paket | Hersteller | Preis | Bewertung | Inhalt | Urteil |
+|---|---|---|---|---|---|
+| **MC Core Motion Animation Pack** | MoCap Central | 53,09 € | 4,7 (27) | 659 Mocap, männlich + weiblich, UE5-Mannequin, zwei Bewegungs-Sätze (V1 Schleifen in alle Richtungen, V2 mit Anlauf/Stopp/Drehung/Pivot), Blend Spaces + Demo dabei | **starke Zweitwahl**. Rezensionen: sehr sauber, gute Fußstellung, MetaHuman-Umrechnung problemlos, Unterstützung schnell; Kritik: Anlauf/Stopp/Pivot nur mit Root Motion, ein V2-Gang „wirkt kraftprotzig“, ältere Fassung hatte nur ein Rennen (eher schnelles Joggen) |
+| **Simple Survival Animation Pack** | CG When Free | 35,03 € | 5,0 (1) | 681 Animationen für UE5-Manny: Gehen/Joggen/Ducken in 8 Richtungen mit Anlauf und Stopp, Rennen, Springen/Fallen, Ausweichen + Rolle 8 Richtungen, Drehen auf der Stelle, Treffer, Tode, Betäubung, **Holz hacken, Abbauen, Häuten, Essen, Schlafen, Heilen, Sitzen, Aufheben, Werfen**, 219 Zweihand-Haltungen; spielbare Demo | **passt inhaltlich am besten zu Ash** (Überleben). Stil unklar (vermutlich handanimiert), kaum Rezensionen → erst Demo/Video anschauen |
+| Movement Animation \| Vicon Mocap | Gamma Studio | 42,46 € | keine | 195 Mocap (120 FPS), Gehen/Joggen/Rennen 8 Richtungen je mit Anlauf/Schleife/Stopp, Fuß links/rechts, Drehen 45–180°, spielbare Demo | gut ausgestattet, aber ohne Rezensionen → nur nach Demo |
+| Animated Male Locomotion Set | AAA Motion | 69,02 € | 5,0 (1) | Gehen/Joggen/Rennen/Sprinten, Ducken, Springen, Drehungen, Pivots, Demo 8 Richtungen | Rezension lobt „viele kleine Bewegungen, wirkt lebendig“; teuer für die Datenlage |
+| Make Movement Feel Real | Quantum Stage (Swiss Mocap) | 106,18 € | 5,0 (1) | 139 Animationen für Motion Matching, Rohdaten, kostenlose Probe | für Motion Matching gedacht (das wollen wir nicht mehr) → nein |
+| Common Male Movement AnimSet | scabbard | 21,23 € | 4,3 (3) | handanimiert 60 FPS: 8 Richtungen Gehen/Rennen mit Übergängen, Sprint mit Wenden, Sprünge, Ausweichen | günstig, aber handanimiert → Stil prüfen |
+| Male Locomotion Set | VanillaLoop | 39,28 € | 4,3 (39) | Gehen bis Kriechen, mit Quelldateien | **nein**: neue Rezensionen 2026 mit 1★ (Ruhehaltung 45° schräg, Rennen driftet nach links, Schleifen werden schneller, Stopps falscher Fuß) |
+| MoCap Online Free Animation Pack | MoCap Online | **kostenlos** | 4,6 (210) | Auswahl aus deren Paketen: Ruhehaltungen, Gehen, Reden, Tode | **kostenlos zum Stil-Testen** (gleicher Hersteller wie Mobility Pro) |
+
 
 1. **Open World Locomotion System kaufen (69,02 €).** Es ist das Paket, dessen Animationen S7even schon gefallen haben, mit den
    besten Bewertungen und dem vollständigsten Satz (inkl. Schwimmen und Klettern für später). Danach sind die ❓-Animationen im Lager
    lizenziert. Wir nehmen die **Animationen** (und dürfen uns an seinen Blend Spaces orientieren), nicht unbedingt sein System.
-2. Fehlt danach etwas (z. B. Starts/Stops), Kubold Movement Animset Pro als Ergänzung prüfen.
+2. Fehlen danach Anlauf/Stopp oder gefällt ein Rennen nicht: **MC Core Motion** (53,09 €) als Ergänzung – Mocap, gut bewertet,
+   MetaHuman-tauglich.
+3. Für die Überlebens-Handlungen (Holz hacken, Abbauen, Häuten, Essen, Schlafen) später **Simple Survival Animation Pack**
+   (35,03 €) – vorher Demo/Video anschauen, Stil ist unbekannt.
+4. Kostenlos sofort holbar: MoCap Online Free Animation Pack (Stil-Probe).
+5. Nicht kaufen: VanillaLoop Male Locomotion Set, Locomotion Pack Pro, Make Movement Feel Real.
