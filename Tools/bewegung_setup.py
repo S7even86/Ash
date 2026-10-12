@@ -1,5 +1,6 @@
 """Eigene Bewegung (Plan docs/superpowers/plans/2026-10-12-eigene-bewegung-survival-pack.md), Python-Schritte im Ash-Editor.
 Aufruf: ue_remote.py "G:/Game/Tools/bewegung_setup.py <teil>" --project Ash   (kein Play)"""
+import re
 import sys
 import unreal
 sys.stdout.reconfigure(encoding="utf-8")
@@ -310,3 +311,50 @@ if PART == "schritte":
         if hits < 1:
             print(TAG, "keine Schritte gefunden:", name)
     print(TAG, "schritte", files, "Animationen, Marken je Typ (1 Gehen, 2 Joggen, 3 Rennen)", total)
+
+if PART == "tempo":
+    # Demo-Karte des Pakets (gelesen 12.10.): Joggen 500, Rennen 800, Beschleunigung 1500, Bremsen 2000, Reibung 8, Sprung 700,
+    # Luftsteuerung 0,35, Schwerkraft 1,75; Kamera-Arm 8,5 cm über Kapselmitte, 300 lang, kein Versatz, kein Nachlauf.
+    # ESRPG 5: Kamera aus DT_StanceCameraSettings (CameraSettings je Haltung; Ziel-/Ich-Sicht-Werte bleiben) + DefaultCameraBoomOffset.
+    # Aufruf: tempo pruefen | tempo setzen
+    import csv, io
+    DT = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings"
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    dt = unreal.load_asset(DT)
+    WANT_V = {"RunSpeed": 500.0, "SprintSpeed": 800.0}
+    WANT_C = {"max_acceleration": 1500.0, "braking_deceleration_walking": 2000.0, "ground_friction": 8.0, "jump_z_velocity": 700.0,
+              "air_control": 0.35, "gravity_scale": 1.75}
+    BOOM_Z = 8.5
+    if len(sys.argv) > 2 and sys.argv[2] == "setzen":
+        cdo = unreal.get_default_object(bp.generated_class())
+        for k, v in WANT_V.items():
+            cdo.set_editor_property(k, v)
+        cdo.set_editor_property("DefaultCameraBoomOffset", unreal.Vector(0, 0, BOOM_Z))
+        cmc = cdo.get_editor_property("character_movement")
+        for k, v in WANT_C.items():
+            cmc.set_editor_property(k, v)
+        bp.modify()
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+        rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+        for r in rows[1:]:
+            if r[0] != "Player_FirstPerson":
+                r[1] = re.sub(r"CameraOffset=\([^)]*\)", "CameraOffset=(X=0.000000,Y=0.000000,Z=0.000000)", r[1])
+                r[1] = re.sub(r"CameraLag=[\d.]+", "CameraLag=0.000000", r[1])
+        out = io.StringIO()
+        csv.writer(out, lineterminator=chr(10)).writerows(rows)
+        unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+        eal.save_loaded_asset(dt, only_if_is_dirty=False)
+        open("G:/Game/Tools/ash_tables/DT_StanceCameraSettings.csv", "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
+    cdo = unreal.get_default_object(bp.generated_class())
+    cmc = cdo.get_editor_property("character_movement")
+    ist = {k: cdo.get_editor_property(k) for k in ("WalkSpeed", *WANT_V)}
+    ist.update({k: round(cmc.get_editor_property(k), 2) for k in WANT_C})
+    ist["Boom"] = cdo.get_editor_property("DefaultCameraBoomOffset").z
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    cam_bad = [r[0] for r in rows[1:] if r[0] != "Player_FirstPerson" and ("CameraOffset=(X=0.000000,Y=0.000000,Z=0.000000)" not in r[1] or "CameraLag=0.000000" not in r[1])]
+    print(TAG, "Ist", ist, "Kamera-Zeilen mit Versatz/Nachlauf", cam_bad)
+    bad = [k for k, v in {**WANT_V, **WANT_C}.items() if abs(float(ist[k]) - float(v)) > 0.01] + (["Boom"] if abs(ist["Boom"] - BOOM_Z) > 0.01 else []) + cam_bad
+    if bad:
+        fail(f"Tempo/Kamera noch nicht wie Demo: {bad}")
+    print(TAG, "tempo OK")
