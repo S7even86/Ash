@@ -39,3 +39,10 @@ Beschreibung mit Gehen und Rennen). Neu genauer geprüft (Preise inkl. 19 % Steu
    (35,03 €) – vorher Demo/Video anschauen, Stil ist unbekannt.
 4. Kostenlos sofort holbar: MoCap Online Free Animation Pack (Stil-Probe).
 5. Nicht kaufen: VanillaLoop Male Locomotion Set, Locomotion Pack Pro, Make Movement Feel Real.
+
+## Entscheidung (S7even 12.10.)
+
+**Open World Locomotion System (Revilian) wird gekauft.** S7even kauft selbst (Lizenz „Professionell“ kostet gleich viel wie
+„Privat“, 58 € netto). Dazu gehört das kostenlose Plugin **Capsule Trace Rotation** (Revilian), das laut Hersteller vor dem
+Migrieren im Projekt aktiv sein muss. Danach: ins Lager, Skelett als kompatibel eintragen, Animationen in den Test-Blend-Space,
+Alive_Survive-Kopie (❓) im Lager durch das Fab-Original ersetzen und in `lager-lizenzen.md` als ✅ führen.
