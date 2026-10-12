@@ -592,6 +592,23 @@ if (step === "wegstecken") {
       console.log("ASH-BEW wegstecken: HUD abgesichert");
     }
   }
+  {   // BlockHotbarSlot (Feld sperren) bei Platz -1: ebenfalls nur gültige Felder (Fehler „Accessed None … SetBlocked“, 12.10.)
+    const graph = { refPath: `${HUD}:BlockHotbarSlot` };
+    const all = await nodesOf(graph);
+    if (all.some(([, i]) => /Utilities\|IsValid$/.test(i.type_id))) console.log("ASH-BEW wegstecken: Sperren schon");
+    else {
+      const [en, eni] = all.find(([n]) => /FunctionEntry/.test(n.refPath));
+      const [ga, gai] = all.find(([, i]) => /Array\|Get/.test(i.type_id));
+      const [sb, sbi] = all.find(([, i]) => /SetBlocked/.test(i.type_id));
+      const iv = await call("create_node", { graph, type_id: "Utilities|IsValid", pos: { x: 300, y: 200 } });
+      const ivi = await info(iv);
+      await link(ga, gai, gai.output_pins[0].name, iv, ivi, ivi.input_pins.find(p => !/exec/i.test(p.type_id)).name);
+      await link(en, eni, "then", iv, ivi, ivi.input_pins.find(p => /exec/i.test(p.type_id)).name);
+      await call("connect_pins", { output_pin: pin(iv, "out", ivi.output_pins.findIndex(p => /^Is ?Valid$/i.test(p.name))), input_pin: pin(sb, "in", idx(sbi.input_pins, "execute")) });
+      await call("compile_blueprint", { blueprint: { refPath: HUD }, warnings_as_errors: false });
+      console.log("ASH-BEW wegstecken: Sperren abgesichert");
+    }
+  }
 }
 // R halten = wegstecken (Handtest 2 Punkt 10): BP_AshPlayerCharacter.AshRHalten wählt über den Server-Weg Platz -1; ESRPG
 // BP_Character_Player Graph Inputs: Reload gedrückt -> (Nachladen wie bisher, danach) Zeitgeber 0,5 s auf AshRHalten, losgelassen -> Zeitgeber weg
