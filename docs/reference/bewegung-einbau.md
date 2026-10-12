@@ -132,3 +132,26 @@ Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfol
 - Fuß-Ausgleich für Hänge (für den MetaHuman).
 - GASP-Abbau: `Vendor/GASP`, Plugins, `AshGASPRotationMode`, Variable `Puppet`.
 - Koop-Prüfung (`koop_bew`) und Handtest: https://claude.ai/artifact/HJKFGoWNsSfuGe1w1PyG9u (Sammlung `punkte`).
+
+## Waffen-Halterungen (13.10.; Plan `docs/superpowers/plans/2026-10-13-halterungen.md`, Entwurf `…/specs/2026-10-13-halterungen-design.md`)
+
+- **`AC_AshHolster`** (Bauteil `AshHolster`, `Tools/add_holster.mjs` Schritte `vars server anzeige einstellung ereignisse`, Daten
+  `Tools/bewegung_setup.py halterung_daten`, IK `Tools/bewegung_abp.mjs halter_ik` + `bewegung_setup.py halter_ik`).
+- **Server (`ServerTakt`):** Wechsel an der Gegenstands-Zeile (`UsableItem.ItemHandle`) erkennen – der ESRPG-Verweis auf den
+  Hand-Akteur bleibt nach dem Wegstecken stehen. `Belegen`: erst Platz der neuen Waffe frei (`NeuVon`), dann alte einhängen
+  (Hüfte links, bisherige links → rechts; Rücken eine; Fackel nie). `HandMerken`: Modell + Lage zum Knochen des Anhänge-Sockels.
+  `Abgleich` alle 0,5 s mit der Schnellleiste (`GetItemList`).
+- **Jeder Rechner (`Takt`):** bei neuem `Wechsel` → `Start`: Wegsteck-Montage der alten Waffe im Kanal `UpperBody` (Rate `ZiehRate`,
+  beim Wechsel `(L_alt+L_neu)/WechselDauer`), Hand-Kopie bis zur Ablage, danach Zieh-Montage der neuen; Hand-Gegenstand bis zum
+  Griff-Moment versteckt (`SetHiddenInGame` am Wurzel-Bauteil, nicht übertragen). Plätze = 4 eigene StaticMesh-Bauteile (`Teile`,
+  zur Laufzeit angelegt, am `pelvis` bzw. Hand-Knochen).
+- **Griff-Zeiten:** langsamste rechte Hand zwischen 15–85 % nahe am Rücken. Das Paket greift einhändig über die Schulter an den
+  **oberen Rücken**, zweihändig hinter den **unteren Rücken**. Deshalb: Rücken-Platz = Hand im Zweihand-Griff, Hüften per
+  **Two Bone IK** (`ABP_AshFigur` vor dem Ausgang: LocalToComponent → TwoBoneIK `hand_r`, Ziel Welt `AshIKZiel`, Alpha `AshIKAlpha`,
+  Gelenk-Ziel `lowerarm_r` → ComponentToLocal).
+- **Zustandsmaschine:** Zieh-Zustände `BH-To-1H/2H`, `1H/2H-To-BH` laufen mit Rate 50 (`ZUSTAND_RATE`) – sie schalten nur die
+  Haltung um, sichtbar ist die Montage. Die 8 Zieh-Animationen: Wurzelbewegung aus, Wurzel fest (sonst schöbe die Montage die Figur).
+- **Prüfungen:** `check_gasp_bewegung.py` Teile `halter_belegung_bew`, `halter_ziehen_bew`, `halter_wechsel_bew`, `halter_werkzeug_bew`,
+  `halter_doppelt_bew`, `halter_rechts_bew`, `halter_einstellung_bew`; Hilfe `zieh_aktiv(ai)` (Montage oder alte Marke).
+- **Offen:** Menüzeile der Einstellung; Koop-Test mit zwei Fenstern; Wechsel zwischen zwei Gegenständen derselben Zeile ohne Bewegung;
+  Bogen hängt mit der Lage zur linken Hand an der gedachten rechten Hand (ggf. `SlotPose`/eigene Lage nachjustieren).

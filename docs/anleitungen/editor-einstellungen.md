@@ -888,3 +888,26 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   (100/90/80 cm), Suchweite 1,7 m und Blickwinkel in `Tools/bewegung_abp.mjs` Schritt `hinrichtung`; Animationen tauschen: Spieler über
   `AKTIONEN` (Zeilen `Attack_<Waffe>_ExecVorn/_ExecHinten/_Schleich`), Gegner in `bewegung_setup.py` `GEGNER_ZEILEN` → `bandit_zeilen`.
 
+
+## 41. Waffen-Halterungen: wo stelle ich was ein? (13.10.)
+
+Weggesteckte Waffen hängen an der Hüfte links (zuletzt benutzt), Hüfte rechts (davor) und auf dem Rücken (lange Waffen). Gebaut in
+`/Game/Ash/Systems/Combat/AC_AshHolster` (Bauteil **AshHolster** an `BP_AshPlayerCharacter`).
+
+| Was | Wo | Wert |
+|---|---|---|
+| Wie schnell Ziehen/Wegstecken läuft | `AC_AshHolster` → Details → Kategorie **Ash › Halterung** → `ZiehRate` | 1,2 (1,0 = Paket) |
+| Wie lange ein Wechsel A → B dauert | dort `WechselDauer` | 1,2 s |
+| Wie stark die Hand zur Hüft-Halterung gezogen wird | dort `HueftIK` | 1,0 (0 = aus, dann greift die Hand an den Rücken wie im Paket) |
+| Wo die Waffe an der Halterung hängt | dort `SlotPose` (Eintrag 0 Hüfte links, 1 Hüfte rechts, 2 Rücken; Lage zur „gedachten rechten Hand“ relativ zum Becken) | aus `Tools/bewegung_setup.py halterung_daten` |
+| Welcher Gegenstand wohin kommt | `ArtNamen`/`ArtWerte` (1 Hüfte, 2 Rücken, 3 Fackel = nie am Körper) – Quelle: Liste `ART` in `Tools/bewegung_setup.py` | |
+
+**Hüft-Lage ändern:** In `Tools/bewegung_setup.py` die Werte `HUEFTE_L` / `HUEFTE_R` (cm, +X = links, +Y = vorn, Z = hoch) ändern,
+dann ausführen: `Tools/ue_remote.py "G:/Game/Tools/bewegung_setup.py halterung_daten"` (Editor offen, kein Play). Direkt im Editor
+geht auch: `SlotPose` aufklappen und Lage/Drehung ändern, dann speichern (beim nächsten `halterung_daten` überschrieben).
+
+**Neuer Gegenstand soll an den Körper:** Er braucht einen eigenen Gegenstands-Blueprint (Muster „Gegenstands-BPs“). Dann den Namen in
+`ART` eintragen bzw. die Regel dort anpassen und `halterung_daten` laufen lassen.
+
+**Einstellung „Waffen am Körper zeigen“:** wird im Einstellungs-Spielstand gespeichert (Feld `AshShowHolster`, nur dieser Rechner).
+Die Zeile im Einstellungsfenster fehlt noch (Menü-Chat). Bis dahin über `BFL_AshSettings.SetShowHolster` schaltbar.
