@@ -13,6 +13,8 @@
 //     gelöscht und Wahrnehmung aus (06.10. ng7b: sonst läuft er rückwärts mit Gesicht zum Spieler), rennt weg vom
 //     Gegner (TargetActor, sonst Spieler 0) bis FleeDistance; kommt der Gegner wieder näher, erneut weg. Kein Zurück in den
 //     Kampf (Review-Fokus 7b: keine Schleife). ESRPG kennt keine Lebens-Schwelle zum Fliehen (esrpg-intern §8).
+//   WehrlosPruefen (Server, aus FleeTick): unter 25 % Leben einmal 4 s betäubt (KI aus, Paket-Betäubung Ash_Betaeubt_* aus
+//     DT_AshAnimations_Bandit über SpieleZeile); in der Zeit von vorn hinrichtbar (BP_AshPlayerCharacter, Handtest 2 Task 9). Danach Flucht.
 //   ChargeTick (Server, alle 0,1 s, nur AshCanCharge der Figur = Anführer): Ansturm (Plan 7b Task 6, Fragerunde B3). Ziel in ChargeMinDist–
 //     ChargeMaxDist, in Sicht, Abklingzeit vorbei -> 1 Ausholen (KI aus, steht ChargeWindup s zum Ziel gedreht = Ausweich-
 //     Fenster) -> 2 Sturm (Tempo ChargeSpeed, läuft durch das Ziel) -> Treffer ChargeDamage über den ESRPG-Schadensweg
@@ -175,7 +177,10 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
   (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
     (:then
       (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
-      (if (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch))
+      ; Handtest 2 Task 9: erst betäuben (unter 25 %), solange betäubt/hingerichtet keine Flucht
+      (CallFunction|WehrlosPruefen)
+      (if (and (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch))
+               (and (not (Variables|Default|GetWehrlos)) (not (Variables|Default|GetWirdHingerichtet))))
         (if (and (not (Variables|Default|GetFleeing))
                  (< (Class|BPCharacterBase|GetHealth :self ch) (* (Class|BPCharacterBase|GetMaxHealth :self ch) (Variables|Ash|Combat|GetFleeBelowHealth))))
           (Variables|Default|SetFleeing true)
@@ -222,6 +227,51 @@ await writeFn(AB, "FleeTick", [], `(fn FleeTick ()
                     ; Figur rennt rückwärts -> Fokuspunkt = Etappenziel, dann schaut sie in Laufrichtung
                     (AI|SetFocalPoint :self (Utilities|Casting|CastToAIController :Object (Pawn|GetController :self ch)) :FP navpoint)))))))))
     (:CastFailed)))`);
+// Handtest 2 Task 9 (S7even 12.10.): wehrlos unter 25 % (einmal 4 s), Zeilen-Abspieler für Betäubung und Hinrichtung
+// Teil-Lauf ohne den Rest dieses Skripts: MSYS_NO_PATHCONV=1 node Tools/bewegung_abp.mjs bandit_wehrlos (liest die Funktionen hier)
+await ensureVars(AB, [["Wehrlos", "bool"], ["WarWehrlos", "bool"], ["WirdHingerichtet", "bool"]]);
+await ensureFn(AB, "SpieleZeile", [["Zeile", "name"]]);
+await writeFn(AB, "SpieleZeile", [["Zeile", "name"]], `(fn SpieleZeile (Zeile)
+  ; Server: Zeile aus DT_AshAnimations_Bandit sofort abspielen (ESRPG-Weg mit Multicast; ohne IsCanInteract – nach Treffern sonst gesperrt)
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (bind (found pd) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "/Game/Ash/Characters/Enemies/DT_AshAnimations_Bandit.DT_AshAnimations_Bandit" :RowName Zeile)))
+      (if found
+        (bind (mp ap) (Utilities|Struct|BreakSTRInteractionPlayData pd))
+        (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData mp :AnimationPlayData ap)))
+    (:CastFailed)))`);
+await writeFn(AB, "WehrlosPruefen", [], `(fn WehrlosPruefen ()
+  ; Server: einmal unter 25 % Leben (Stellknopf hier) -> 4 s betäubt: Ansturm ab, KI aus, Schlag ab, Betäubung Start -> Schleife -> Ende
+  (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+      (if (and (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch))
+               (and (not (Variables|Default|GetWarWehrlos)) (< (Class|BPCharacterBase|GetHealth :self ch) (* (Class|BPCharacterBase|GetMaxHealth :self ch) 0.25))))
+        (Variables|Default|SetWarWehrlos true)
+        (Variables|Default|SetWehrlos true)
+        (if (!= (Variables|Default|GetChargeState) 0)
+          (CallFunction|EndCharge))
+        (AI|DisableAI :self ch)
+        (Animation|StopAnimMontage :self ch)
+        (CallFunction|SpieleZeile :Zeile "Ash_Betaeubt_Start")
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "WehrlosSchleife" :Time 0.8 :bLooping false)
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "WehrlosEnde" :Time 4.0 :bLooping false)))
+    (:CastFailed)))`);
+await ensureFn(AB, "HinrichtbarInfo", [["Lebt", "bool", "out"], ["Ahnungslos", "bool", "out"], ["Leben", "float", "out"]]);
+await writeFn(AB, "HinrichtbarInfo", [], `(fn HinrichtbarInfo ()
+  ; für BP_AshPlayerCharacter AshHinrichtungSuchen (fremde ESRPG-Werte sind dort nicht lesbar): lebt, ahnungslos (kein TargetActor), Leben
+  (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+  (return (Class|BPCharacterBase|GetIsAlive :self ch) (not (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch))) (Class|BPCharacterBase|GetHealth :self ch)))`);
+await writeFn(AB, "WehrlosSchleife", [], `(fn WehrlosSchleife ()
+  (if (and (Variables|Default|GetWehrlos) (not (Variables|Default|GetWirdHingerichtet)))
+    (CallFunction|SpieleZeile :Zeile "Ash_Betaeubt_Schleife")))`);
+await writeFn(AB, "WehrlosEnde", [], `(fn WehrlosEnde ()
+  ; Server: Betäubung vorbei (nicht, wenn er gerade hingerichtet wird) -> aufstehen, KI nach dem Aufstehen wieder an (EndStagger-Regeln)
+  (if (and (Variables|Default|GetWehrlos) (not (Variables|Default|GetWirdHingerichtet)))
+    (Variables|Default|SetWehrlos false)
+    (CallFunction|SpieleZeile :Zeile "Ash_Betaeubt_Ende")
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndStagger" :Time 0.85 :bLooping false)))`);
 await ensureVars(BB, [["AshCanCharge", "bool", combat]]);   // je Rolle (Anführer an) – an der Figur, nicht am geerbten Bauteil
 await call("compile_blueprint", { blueprint: { refPath: BB }, warnings_as_errors: false });
 await ensureVars(AB, [["ChargeMinDist", "float", combat], ["ChargeMaxDist", "float", combat],

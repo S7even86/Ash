@@ -24,3 +24,18 @@ Spieler-Animationen über `DT_AshAnimations_Player`). Jede Änderung mit Prüfun
 | 9 | 6 | Executions: wehrlos von vorn + angeschlichen von hinten; Paket `AS_*_Execution_0x` + `AS_*_Enemy_Execution_0x` | Play: Puppe/Bandit wehrlos → Taste → beide Animationen, Gegner tot |
 
 Ledger: `.superpowers/sdd/2026-10-12-ash-figur-handtest2/progress.md`. Teilprojekt B (Werkzeuge, Essen, Trinken …) danach.
+
+## Task 9 im Detail (Antworten S7even 12.10.)
+
+Wehrlos = unter 25 % Leben einmal 4 s betäubt (Paket-Betäubung); Auslöser = normaler Angriffsklick; zweihändig: Gegner nutzt die
+Bloße-Hand-Gegner-Animationen; dazu **Schleichangriff** (Klick im Ducken, nur gegen ahnungslose Gegner = ohne `TargetActor`, doppelter
+Schaden). Gegner-Kopien in `/Game/Ash/Characters/Animations/Bewegung/Jess/`, Umrechner `Bewegung/RTG_AshManny_To_Jess` (Ablage bestätigt).
+Paare laut Paket-Demo: hinten = `Execution_01` + `Enemy_Execution_01` (Gegner 80–100 cm vor ihr, gleiche Blickrichtung), vorn =
+1H `Execution_02` + `Enemy_Execution_02` bzw. BH/2H `Execution_01` + BH `Enemy_Execution_02` (Gegner schaut sie an).
+
+| Schritt | Inhalt | Prüfung |
+|---|---|---|
+| 9a | Umrechner Manny→Jess, Gegner- und Betäubungs-Animationen nach `Bewegung/Jess` | Python: Kopien da, Skelett Jess, Längen gleich |
+| 9b | Banditen: Zeilen in `DT_AshAnimations_Bandit` + Emote-Namen; `AC_AshBandit` betäubt unter 25 % (einmal, 4 s, KI aus) | Play: Bandit auf 20 % → betäubt, KI aus, nach 4 s wieder an |
+| 9c | Spielerin: Zeilen `Attack_<W>_ExecVorn/_ExecHinten/_Schleich` (eigene Kopien, ohne Kombo-Weiter bei Hinrichtungen) | `aktionen_pruefen` |
+| 9d | Spielerin (Server): Ziel suchen, Zeile wählen (Vorrang Hinrichtung > Sprint > Schleich > normal), Gegner ausrichten + Gegner-Animation, am Ende tot; Schleichangriff doppelter Schaden | Play: vorn/hinten → beide Animationen, Gegner tot, Animationen verschieden; Schleich: doppelter Schaden nur ahnungslos |

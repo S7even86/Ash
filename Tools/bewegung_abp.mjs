@@ -413,7 +413,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -449,6 +449,8 @@ if (step === "fackel_winkel") {
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
 }
+// (Handtest 2 Task 9: dieselbe Funktion wählt auch Hinrichtung vorn/hinten und Schleichangriff über AshHinrichtungArt, gesetzt von
+// AshHinrichtungSuchen; Vorrang Hinrichtung > Sprint > Schleich > normal)
 // Sprint-Angriff (Handtest 12.10.): eigene Funktion AshLaufAngriff stellt jedes Bild den Eintrag der AKTUELLEN Haltung in ESRPG
 // FirstAttackAnims um: im Sprint Attack_<Waffe>_A1 -> _Run (Paket Run-To-Attack), sonst zurück; nur wenn die Zeile existiert (Wurfklinge,
 // Bogen ... bleiben). Feste Haltungs-Namen gehen nicht: E_Stance-interne Namen passen nicht zu den Werten. Aufruf am Ende von AshKomboLenken.
@@ -460,13 +462,18 @@ if (step === "lauf_angriff") {
     await call("remove_variable", { blueprint, name: "AshLaufAktiv" });
   const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
   if (!graphs.includes("AshLaufAngriff")) await call("add_function_graph", { blueprint, graph_name: "AshLaufAngriff" });
+  if (!(await call("list_variables", { blueprint })).includes("AshHinrichtungArt")) await call("add_variable", { blueprint, name: "AshHinrichtungArt", type_name: "int" });
   const fg = { refPath: `${CHARB}:AshLaufAngriff` };
   for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   await call("write_graph_dsl", { graph: fg, code: `(fn AshLaufAngriff ()
   (bind stance (Variables|State|Interactions|GetStance))
   (bind (_tab zeile) (Utilities|Struct|BreakDataTableRowHandle (Utilities|Map|Find (Variables|Settings|Anims|GetFirstAttackAnims) stance)))
   (bind jetzt (Utilities|String|ToString(Name) zeile))
-  (bind soll (select (Variables|State|Interactions|GetIsSprinting) (Utilities|String|Replace jetzt "_A1" "_Run") (Utilities|String|Replace jetzt "_Run" "_A1")))
+  (bind art (Variables|Default|GetAshHinrichtungArt))
+  (bind grund (Utilities|String|LeftChop jetzt (- (Utilities|String|Len jetzt) (Utilities|String|FindSubstring jetzt "_" :bSearchFromEnd true))))
+  (bind endung (select (== art 1) "_ExecVorn" (select (== art 2) "_ExecHinten" (select (Variables|State|Interactions|GetIsSprinting) "_Run" (select (== art 3) "_Schleich" "_A1")))))
+  (bind wunsch (Utilities|String|Append grund endung))
+  (bind soll (select (DataTable|DoesDataTableRowExist "${DT}" (Utilities|String|StringToName wunsch)) wunsch (Utilities|String|Append grund "_A1")))
   (if (and (Utilities|String|NotEqualExactly(String) soll jetzt) (DataTable|DoesDataTableRowExist "${DT}" (Utilities|String|StringToName soll)))
     (Utilities|Map|Add (Variables|Settings|Anims|GetFirstAttackAnims) stance (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT}" :RowName (Utilities|String|StringToName soll)))))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
@@ -744,6 +751,137 @@ if (step === "sitzen_abp") {
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
   console.log("ASH-BEW sitzen_abp: Weichen eingebaut");
 }
+// Banditen wehrlos (Handtest 2 Task 9b): schreibt NUR SpieleZeile, WehrlosPruefen/-Schleife/-Ende und FleeTick in AC_AshBandit – die Texte
+// stehen in Tools/add_bandit.mjs (Quelle; ein kompletter Lauf dort würde spätere Änderungen an der Komponente überschreiben)
+if (step === "bandit_wehrlos") {
+  const AB = "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit";
+  const src = (await import("node:fs")).readFileSync("G:/Game/Tools/add_bandit.mjs", "utf-8");
+  const fnCode = name => { const m = src.match(new RegExp("writeFn\\(AB, \"" + name + "\", [^`]*`([\\s\\S]*?)`\\);")); if (!m) throw new Error(name + " fehlt"); return m[1]; };
+  const blueprint = { refPath: AB };
+  const have = await call("list_variables", { blueprint });
+  for (const v of ["Wehrlos", "WarWehrlos", "WirdHingerichtet"]) if (!have.includes(v)) await call("add_variable", { blueprint, name: v, type_name: "bool" });
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("SpieleZeile")) {
+    const graph = await call("add_function_graph", { blueprint, graph_name: "SpieleZeile" });
+    await call("add_function_param", { graph, param_name: "Zeile", param_type: "name", input_param: true });
+  }
+  for (const n of ["WehrlosPruefen", "WehrlosSchleife", "WehrlosEnde"]) if (!graphs.includes(n)) await call("add_function_graph", { blueprint, graph_name: n });
+  if (!graphs.includes("HinrichtbarInfo")) {
+    const graph = await call("add_function_graph", { blueprint, graph_name: "HinrichtbarInfo" });
+    for (const [pn, pt] of [["Lebt", "bool"], ["Ahnungslos", "bool"], ["Leben", "float"]]) await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param: false });
+  }
+  for (const name of ["SpieleZeile", "WehrlosPruefen", "WehrlosSchleife", "WehrlosEnde", "HinrichtbarInfo", "FleeTick"]) {
+    const fg = { refPath: `${AB}:${name}` };
+    for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph: fg, code: fnCode(name) });
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW bandit_wehrlos geschrieben");
+}
+// Hinrichtungen + Schleichangriff (Handtest 2 Task 9, S7even 12.10.). Server, jedes Bild (aus AshKomboLenken):
+//   AshHinrichtungSuchen: greift sie nicht an, Banditen bis 1,7 m vor ihr (Blick ±53°) prüfen: wehrlos -> Art 1 (vorn); sie geduckt und er
+//     ahnungslos (kein TargetActor): hinter ihm (gleiche Blickrichtung) -> Art 2 (hinten), sonst Art 3 (Schleichangriff). AshLaufAngriff wählt
+//     damit die Zeile; der normale Klick startet sie. Beginnt der Angriff (IsAttacking) -> AshHinrichtungStart (einmal je Angriff).
+//   AshHinrichtungStart: Art 1/2 -> Bandit vor sie gestellt (vorn: schaut sie an, hinten: gleiche Richtung; 1H 100 cm, sonst 90/80 – Paket-Demo),
+//     KI aus, Gegner-Zeile (DT_AshAnimations_Bandit Ash_Hinrichtung_*; 1H-Waffe -> 1H-Gegner, sonst Bloße-Hand-Gegner), nach der Animation tot.
+//     Art 3 -> Leben merken, nach dem Schlag denselben Schaden nochmal (doppelt).
+if (step === "hinrichtung") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const blueprint = { refPath: CHARB };
+  const BANDIT = "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base_C";
+  const ABC = "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C";
+  const have = await call("list_variables", { blueprint });
+  for (const [v, t] of [["AshHinrichtungArt", "int"], ["AshHinrichtungLaeuft", "bool"], ["AshSchleichH0", "float"]])
+    if (!have.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
+  for (const v of ["AshHinrichtungZiel", "AshHinrichtungOpfer"])
+    if (!have.includes(v)) await call("add_object_variable", { blueprint, name: v, object_class: { refPath: "/Script/Engine.Actor" } });
+  const AB = e => `(Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentbyClass :self ${e} :ComponentClass "${ABC}"))`;
+  const CH = e => `(Utilities|Casting|CastToBP_Character_Base :Object ${e})`;
+  const fns = {
+    AshHinrichtungSuchen: `(fn AshHinrichtungSuchen ()
+  (if (Networking|HasAuthority)
+    (if (Variables|State|Interactions|GetIsAttacking)
+      (if (not (Variables|Default|GetAshHinrichtungLaeuft))
+        (Variables|Default|SetAshHinrichtungLaeuft true)
+        (CallFunction|AshHinrichtungStart))
+      (else
+        (Variables|Default|SetAshHinrichtungLaeuft false)
+        (Variables|Default|SetAshHinrichtungArt 0)
+        (bind fwd (Transformation|GetActorForwardVector))
+        (bind me (Transformation|GetActorLocation))
+        (bind geduckt (AI|Components|NavMovement|IsCrouching (Variables|Character|GetCharacterMovement)))
+        ; ponytail: alle Banditen je Bild (wenige je Karte); bei vielen Gegnern Kugel-Abfrage vor ihr
+        (bind gegner (Actor|GetAllActorsOfClass :ActorClass "${BANDIT}"))
+        (for e gegner
+          (bind d (- (Transformation|GetActorLocation :self e) me))
+          (bind ab ${AB("e")})
+          (bind (lebt ahnungslos _leben) (Class|ACAshBandit|HinrichtbarInfo :self ab))
+          (if (and (and (== (Variables|Default|GetAshHinrichtungArt) 0) (< (Math|Vector|VectorLengthXY d) 170.0))
+                   (and (> (Math|Vector|DotProduct fwd (Math|Vector|Normalize d)) 0.6)
+                        (and lebt (not (Class|ACAshBandit|GetWirdHingerichtet :self ab)))))
+            (Variables|Default|SetAshHinrichtungZiel e)
+            (Variables|Default|SetAshHinrichtungArt (select (Class|ACAshBandit|GetWehrlos :self ab) 1
+              (select (and geduckt ahnungslos) (select (> (Math|Vector|DotProduct (Transformation|GetActorForwardVector :self e) fwd) 0.5) 2 3) 0)))))))))`,
+    AshHinrichtungStart: `(fn AshHinrichtungStart ()
+  (bind art (Variables|Default|GetAshHinrichtungArt))
+  (bind e (Variables|Default|GetAshHinrichtungZiel))
+  (bind ch ${CH("e")})
+  (bind ab ${AB("e")})
+  (Variables|Default|SetAshHinrichtungOpfer e)
+  (if (or (== art 1) (== art 2))
+    (bind ein (Class|ABPAshFigur|GetIsOneHanded :self (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance (Variables|Character|GetMesh)))))
+    (bind fwd (Transformation|GetActorForwardVector))
+    (bind ziel (+ (Transformation|GetActorLocation) (* fwd (select ein 100.0 (select (== art 1) 90.0 80.0)))))
+    (bind (zx zy _zz) (Math|Vector|BreakVector ziel))
+    (bind (_ex _ey ez) (Math|Vector|BreakVector (Transformation|GetActorLocation :self e)))
+    (bind (_r _p yaw) (Math|Rotator|BreakRotator (Transformation|GetActorRotation)))
+    (Class|ACAshBandit|SetWirdHingerichtet :self ab :WirdHingerichtet true)
+    (AI|DisableAI :self ch)
+    (Animation|StopAnimMontage :self ch)
+    (Transformation|SetActorLocationAndRotation :self e
+      :NewLocation (Math|Vector|MakeVector :X zx :Y zy :Z ez)
+      :NewRotation (Math|Rotator|MakeRotator :Yaw (select (== art 1) (+ yaw 180.0) yaw))
+      :bTeleport true)
+    (Class|ACAshBandit|SpieleZeile :self ab :Zeile (Utilities|String|StringToName (Utilities|String|Append (select (== art 1) "Ash_Hinrichtung_Vorn_" "Ash_Hinrichtung_Hinten_") (select ein "1H" "BH"))))
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshHinrichtungTot" :Time (select ein 1.9 2.4) :bLooping false)
+    (elif (== art 3)
+      (bind (_l _a leben) (Class|ACAshBandit|HinrichtbarInfo :self ab))
+      (Variables|Default|SetAshSchleichH0 leben)
+      (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshSchleichBonus" :Time 0.9 :bLooping false))))`,
+    AshHinrichtungTot: `(fn AshHinrichtungTot ()
+  ; Server: Opfer tot über den ESRPG-Schadensweg (Tod, Beute, Erfahrung wie sonst; Verursacher = ihr Controller), Schaden = Restleben + 1
+  (bind opfer (Variables|Default|GetAshHinrichtungOpfer))
+  (bind (_l _a leben) (Class|ACAshBandit|HinrichtbarInfo :self ${AB("opfer")}))
+  (CallFunction|AshSchaden :Ziel opfer :Schaden (+ leben 1.0)))`,
+    AshSchleichBonus: `(fn AshSchleichBonus ()
+  ; Server: Schleichangriff – der Schlag hat (H0 - jetzt) Schaden gemacht, derselbe Schaden noch einmal (doppelt)
+  (bind opfer (Variables|Default|GetAshHinrichtungOpfer))
+  (bind (_l _a leben) (Class|ACAshBandit|HinrichtbarInfo :self ${AB("opfer")}))
+  (bind schaden (- (Variables|Default|GetAshSchleichH0) leben))
+  (if (> schaden 0.0)
+    (CallFunction|AshSchaden :Ziel opfer :Schaden schaden)))`,
+    AshSchaden: `(fn AshSchaden (Ziel Schaden)
+  ; ESRPG-Schadensweg wie der Banditen-Ansturm (add_bandit.mjs ChargeTick), Verursacher sie
+  (DamageSystemLibrary|ApplyDamage|ApplyAdvancedPointDamage :DamagedActor Ziel
+    :DamageData (DamageSystemLibrary|MakeDamageData|MakeCommonDamageData :Damage Schaden :DamageTypeClass "/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee.BP_DamageType_Melee_C")
+    :HitFromDirection (Transformation|GetActorLocation) :EventInstigator (Pawn|GetController) :DamageCauser self))`,
+  };
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  for (const name of Object.keys(fns)) if (!graphs.includes(name)) {
+    const graph = await call("add_function_graph", { blueprint, graph_name: name });
+    if (name === "AshSchaden") {
+      await call("add_object_function_param", { graph, param_name: "Ziel", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+      await call("add_function_param", { graph, param_name: "Schaden", param_type: "float", input_param: true });
+    }
+  }
+  for (const [name, code] of Object.entries(fns)) {
+    const fg = { refPath: `${CHARB}:${name}` };
+    for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph: fg, code });
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW hinrichtung eingebaut; danach lauf_angriff + kombo_lenken");
+}
 // Kombo lenkbar (Handtest 12.10.): eigene Funktion AshKomboLenken (greift an -> Drehrate 240 statt ESRPG-Sperre 0), aufgerufen am
 // Ende von AshGASPMove (das Rücklesen von AshGASPMove lässt sich nicht wieder schreiben – nichts daran umschreiben!)
 if (step === "kombo_lenken") {
@@ -756,6 +894,7 @@ if (step === "kombo_lenken") {
   await call("write_graph_dsl", { graph: fg, code: `(fn AshKomboLenken ()
   (if (and (Variables|State|Interactions|GetIsAttacking) (not (Variables|State|Interactions|GetIsSleep)))
     (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement)))
+  (CallFunction|AshHinrichtungSuchen)
   (CallFunction|AshLaufAngriff)
   (CallFunction|AshSitzBewegt))` });
   const graph = { refPath: `${CHARB}:AshGASPMove` };

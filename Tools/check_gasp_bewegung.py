@@ -1195,6 +1195,144 @@ if PART == "sitzen_bew":   # Handtest 12.10. Punkt 8: X setzt hin (Sitz-Schleife
              (23.6, sitz_end), (24.0, None)]
 
 
+def bandit(label="Kampf_Bandit_A"):
+    return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if a.get_actor_label() == label), None)
+
+
+def bandit_comp(b):
+    return next(c for c in b.get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshBandit")
+
+
+def bandit_anim(b):
+    m = b.get_editor_property("mesh").get_anim_instance().get_current_active_montage()
+    if not m:
+        return "-"
+    try:
+        return m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name()
+    except Exception:
+        return m.get_name()
+
+
+def wehrlos_log(label):
+    def fn():
+        b = bandit()
+        c = bandit_comp(b)
+        st.setdefault("wl", []).append((label, c.get_editor_property("Wehrlos"), b.get_editor_property("IsEnabledAI"), bandit_anim(b),
+                                        round(b.get_editor_property("Health") / max(b.get_editor_property("MaxHealth"), 1) * 100)))
+    return fn
+
+
+def wehrlos_treffer():
+    # Bandit auf 20 % (ESRPG-Lebensweg, Server = Ein-Spieler-Play)
+    b = bandit()
+    st["wl_b"] = b
+    h, mx = b.get_editor_property("Health"), b.get_editor_property("MaxHealth")
+    b.call_method("ChangeHealth", (mx * 0.20 - h, False, None))
+    ctrl = b.get_controller()
+    st["wl_ki"] = bool(ctrl and unreal.AIBlueprintHelperLibrary.get_blackboard(b))
+
+
+def wehrlos_end():
+    log = st.pop("wl", [])
+    print(f"{TAG} Wehrlos (Schritt, wehrlos, KI an, Animation, Leben %): {log}, KI-Gedächtnis {st.get('wl_ki')}")
+    d = {x[0]: x for x in log}
+    if d["vorher"][1] or not d["vorher"][2]:
+        err(f"Bandit vorher schon wehrlos/ohne KI ({d['vorher']})")
+    # KI-Schalter nur bei Banditen mit KI-Gedächtnis (ESRPG DisableAI wirkt sonst nicht; Kampf_Bandit_A ruht ohne KI-Steuerung)
+    if not d["betaeubt"][1] or (d["betaeubt"][2] and st.get("wl_ki")) or "Stun" not in d["betaeubt"][3]:
+        err(f"unter 25 %: nicht betäubt ({d['betaeubt']})")
+    if "Stun_Loop" not in d["schleife"][3]:
+        err(f"keine Betäubungs-Schleife ({d['schleife']})")
+    if d["danach"][1] or not d["danach"][2]:
+        err(f"nach 4 s nicht wieder bei sich ({d['danach']})")
+
+
+def vor_bandit(abstand, hinten=False, seitlich=0.0):
+    # Figur vor/hinter/neben Kampf_Bandit_A stellen und zu ihm drehen (hinten: gleiche Blickrichtung wie er)
+    def fn():
+        b, p = bandit(), pawn()
+        bf = b.get_actor_forward_vector()
+        right = unreal.Vector(-bf.y, bf.x, 0.0)
+        loc = b.get_actor_location() + (bf * (-abstand if hinten else abstand)) + right * seitlich
+        loc.z = p.get_actor_location().z
+        to = b.get_actor_location() - loc
+        yaw = unreal.MathLibrary.make_rot_from_x(unreal.Vector(to.x, to.y, 0.0)).yaw
+        p.set_actor_location_and_rotation(loc, unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw), False, True)
+        p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw))
+        st["hr_h0"] = b.get_editor_property("Health")
+    return fn
+
+
+def hr_log(label):
+    def fn():
+        b = bandit()
+        st.setdefault("hr", []).append((label, (anim_log() or "-").split("@")[0], bandit_anim(b), b.get_editor_property("IsAlive"),
+                                        round(b.get_editor_property("Health")), pawn().get_editor_property("AshHinrichtungArt")))
+        if label == "bereit":
+            p = pawn()
+            d = b.get_actor_location() - p.get_actor_location()
+            print(f"{TAG} Hinrichtung bereit: Ziel {b.get_editor_property('TargetActor')}, geduckt {p.get_movement_component().is_crouching()}, "
+                  f"Abstand {d.length():.0f}, vor ihr {p.get_actor_forward_vector().dot(d.normal()):.2f}, gleiche Richtung {p.get_actor_forward_vector().dot(b.get_actor_forward_vector()):.2f}, "
+                  f"Modus {p.get_movement_component().get_editor_property('movement_mode')}, will ducken {p.get_movement_component().get_editor_property('wants_to_crouch') if 0 else '?'}, z Figur {p.get_actor_location().z:.0f} Bandit {b.get_actor_location().z:.0f}")
+    return fn
+
+
+def hr_end(art, spieler, gegner):
+    def fn():
+        log = st.pop("hr", [])
+        print(f"{TAG} Hinrichtung {art} (Schritt, Spieler-Animation, Bandit-Animation, lebt, Leben, Art): {log}")
+        d = {x[0]: x for x in log}
+        if d["bereit"][5] != {"vorn": 1, "hinten": 2}[art]:
+            err(f"Hinrichtung {art}: Ziel nicht erkannt (Art {d['bereit'][5]})")
+        if spieler not in d["spielt"][1]:
+            err(f"Hinrichtung {art}: Spieler spielt {d['spielt'][1]} statt {spieler}")
+        if gegner not in d["spielt"][2]:
+            err(f"Hinrichtung {art}: Bandit spielt {d['spielt'][2]} statt {gegner}")
+        if d["ende"][3]:
+            err(f"Hinrichtung {art}: Bandit lebt noch ({d['ende']})")
+    return fn
+
+
+def schleich_end():
+    log = st.pop("hr", [])
+    print(f"{TAG} Schleichangriff (Schritt, Spieler-Animation, Bandit-Animation, lebt, Leben, Art): {log}")
+    d = {x[0]: x for x in log}
+    schleich = st["hr_h0"] - d["nach_schleich"][4]
+    normal = d["nach_schleich"][4] - d["nach_normal"][4]
+    print(f"{TAG} Schleichangriff: Schaden {schleich}, danach normal {normal}")
+    if d["bereit"][5] != 3 or "Crouch_Attack" not in d["schleicht"][1]:
+        err(f"Schleichangriff nicht gewählt (Art {d['bereit'][5]}, Animation {d['schleicht'][1]})")
+    if normal <= 0 or schleich < normal * 1.6:
+        err(f"Schleichangriff nicht doppelt ({schleich} gegen {normal})")
+    if d["normal_bereit"][5] == 3:
+        err("bemerkter Bandit: trotzdem Schleichangriff")
+
+
+if PART == "hinrichtung_vorn_bew":   # Handtest 2 Task 9: wehrlosen Banditen von vorn hinrichten (Schwert)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
+             (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.0, hr_log("ende")),
+             (12.1, hr_end("vorn", "AS_1H_Execution_02", "AS_1H_Enemy_Execution_02")), (12.4, None)]
+if PART == "hinrichtung_speer_bew":   # zweihändig: 2H-Spieler-Animation, Gegner mit Bloße-Hand-Animation (S7even 12.10.)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
+             (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.4, hr_log("ende")),
+             (12.5, hr_end("vorn", "AS_2H_Execution_01", "AS_BH_Enemy_Execution_02")), (12.8, None)]
+if PART == "hinrichtung_hinten_bew":   # angeschlichen von hinten (geduckt, Bandit ahnungslos)
+    # ducken VOR dem Versetzen (direkt danach griff crouch() mit Schwert nicht, Test 12.10.)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.0, duck), (8.0, vor_bandit(110, hinten=True)), (8.9, hr_log("bereit")),
+             (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.0, hr_log("ende")),
+             (12.1, hr_end("hinten", "AS_1H_Execution_01", "AS_1H_Enemy_Execution_01")), (12.4, None)]
+if PART == "schleich_bew":   # Schleichangriff: geduckt neben ahnungslosem Banditen -> Ducken-Angriff, doppelter Schaden; danach bemerkt -> normal
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.0, duck), (8.0, vor_bandit(110, seitlich=0.0)), (8.9, hr_log("bereit")),
+             (9.0, swing), (9.12, swing_release), (9.3, hr_log("schleicht")), (10.8, hr_log("nach_schleich")),
+             (11.0, lambda: pawn().un_crouch(False)), (11.5, hr_log("normal_bereit")), (11.6, swing), (11.72, swing_release),
+             (13.4, hr_log("nach_normal")), (13.5, schleich_end), (13.8, None)]
+
+
+if PART == "wehrlos_bew":   # Handtest 2 Task 9b: Bandit unter 25 % Leben einmal 4 s betäubt, danach KI wieder an (und Flucht wie bisher)
+    STEPS = [(6.0, setup), (7.0, wehrlos_log("vorher")), (7.1, wehrlos_treffer), (7.6, wehrlos_log("betaeubt")), (9.0, wehrlos_log("schleife")),
+             (12.6, wehrlos_log("danach")), (12.7, wehrlos_end), (13.0, None)]
+
+
 if PART == "wegstecken_bew":   # Handtest 12.10. Punkt 10: gleiche Schnellleisten-Taste nochmal -> Waffe weg, nochmal -> wieder da
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, haltung_merken("gezogen")), (8.1, reselect("Weapon_Sword")), (9.6, haltung_merken("nochmal")),
              (9.7, reselect("Weapon_Sword")), (11.2, haltung_merken("wieder")), (11.3, wegstecken_end), (11.6, None)]

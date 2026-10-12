@@ -37,6 +37,16 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
   (`AshSitzPhase` 1 Hinsetzen, 2 aus der Hocke, 3 Schleife, 4 Aufstehen) und spielt die 4 Paket-Animationen mit fester Zeit vor dem
   Montage-Kanal `DefaultSlot` (Weichen-Kette). Bauen: `bewegung_abp.mjs sitzen` → `ash_rpc.mjs` je Ereignis → `kombo_lenken` →
   `figur2` → `sitzen_abp` → `bewegung_setup.py sitzen_abp`.
+- **Hinrichtungen + Schleichangriff** (Handtest 2 Task 9, S7even 12.10.): `BP_AshPlayerCharacter.AshHinrichtungSuchen` (Server, jedes Bild
+  aus `AshKomboLenken`) sucht Banditen bis 1,7 m vor ihr: **wehrlos** (`AC_AshBandit.Wehrlos`, einmal 4 s unter 25 % Leben,
+  `WehrlosPruefen` aus `FleeTick`, Flucht erst danach) → Art 1 vorn; **sie geduckt + er ahnungslos** (kein `TargetActor`): hinter ihm → Art 2
+  hinten, sonst Art 3 Schleichangriff. `AshLaufAngriff` wählt damit die Zeile `Attack_<Waffe>_ExecVorn/_ExecHinten/_Schleich` (Vorrang
+  Hinrichtung > Sprint > Schleich > normal), der normale Klick startet sie. Beim Angriffsbeginn `AshHinrichtungStart`: Bandit vor sie gestellt
+  (vorn schaut er sie an, hinten gleiche Richtung; 1H 100 cm, sonst 90/80 – Paket-Demo), KI aus, Gegner-Zeile über
+  `AC_AshBandit.SpieleZeile` (`DT_AshAnimations_Bandit` `Ash_Hinrichtung_Vorn/Hinten_1H|BH`, Jess-Kopien in `Bewegung/Jess`, Umrechner
+  `RTG_AshManny_To_Jess`), am Ende `AshHinrichtungTot` (ESRPG-Schadensweg, Verursacher sie). Schleich: nach dem Schlag derselbe Schaden noch
+  einmal (`AshSchleichBonus`). Hinrichtungs-Kopien ohne Treffer-/Kombo-Marke. Paare: hinten `Execution_01`+`Enemy_Execution_01`, vorn 1H
+  `Execution_02`+`Enemy_Execution_02`, BH/2H `Execution_01`+BH `Enemy_Execution_02`. Nur Banditen (Wolf: keine Animationen).
 - **Rolle** (Handtest 2): eigene Kopie `AS_BH_Roll_F_Seq_Ash_MH`, Wurzelweg × `ROLLE_WEITE` 1,5 (im Spiel ~3,6 m), Rate `ROLLE_RATE` 1,05.
 - **Fackel vor sich** (Handtest 2): `ABP_AshFigur` dreht mit Fackel und ohne Aktion Ober-/Unterarm rechts (Gier 40/60, Stellknopf
   `bewegung_abp.mjs fackel_winkel <Ober> <Unter>`). Die Jess-Schicht reicht bei Paket-Haltung ohne ESRPG-Aufgabe die Pose hinter

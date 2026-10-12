@@ -636,6 +636,19 @@ LAUF_VORLAGE = {}
 for w, h, a in (("Common", "BH", "_01"), ("Sword", "1H", "_01"), ("Torch", "1H", "_01"), ("Spear", "2H", ""), ("TwoHanded", "2H", ""), ("Polearm", "2H", "")):
     AKTIONEN[f"Attack_{w}_Run"] = (f"AS_{h}_Run-To-Attack{a}_Seq_{w}_MH", "StateSlot")
     LAUF_VORLAGE[f"Attack_{w}_Run"] = f"Attack_{w}_A1"
+# Hinrichtungen und Schleichangriff (Handtest 2 Task 9, S7even 12.10.): Zeilen Attack_<Waffe>_ExecVorn/_ExecHinten/_Schleich, gewählt von
+# BP_AshPlayerCharacter AshLaufAngriff (Ziel davor: wehrlos -> vorn, geduckt hinter Ahnungslosem -> hinten, geduckt + ahnungslos -> Schleich).
+# Paare laut Paket-Demo: hinten = Execution_01, vorn = 1H Execution_02 bzw. BH/2H Execution_01 (zweihändig ohne eigene Gegner-Animation)
+HINRICHTUNG = set()
+for w, h in (("Common", "BH"), ("Sword", "1H"), ("Torch", "1H"), ("Spear", "2H"), ("TwoHanded", "2H"), ("Polearm", "2H")):
+    vorn = f"AS_1H_Execution_02_Seq_{w}_MH" if h == "1H" else f"AS_{h}_Execution_01_Seq_{w}Vorn_MH"
+    hinten = f"AS_1H_Execution_01_Seq_{w}_MH" if h == "1H" else f"AS_{h}_Execution_01_Seq_{w}Hinten_MH"
+    schleich = f"AS_2H_Crouch_Attack_Seq_{w}_MH" if h == "2H" else f"AS_{h}_Crouch_Attack_01_Seq_{w}_MH"
+    for suf, anim in (("ExecVorn", vorn), ("ExecHinten", hinten), ("Schleich", schleich)):
+        AKTIONEN[f"Attack_{w}_{suf}"] = (anim, "StateSlot")
+        LAUF_VORLAGE[f"Attack_{w}_{suf}"] = f"Attack_{w}_A1"
+        if suf != "Schleich":
+            HINRICHTUNG.add(f"Attack_{w}_{suf}")
 AKTIONEN["Ash_Dodge_Roll"] = ("AS_BH_Roll_F_Seq_Ash_MH", "DefaultSlot")   # eigene Kopie, Wurzelweg ×ROLLE_WEITE (Handtest 12.10.)
 ROLLE_WEITE, ROLLE_RATE = 1.5, 1.05   # Stellknöpfe: Wurzelweg der Rollen-Kopie ×1,25 (≈3,75 m), Rate 1,05 (≈1,22 s); nach Änderung Editor neu starten (komprimierte Daten)
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
@@ -714,6 +727,9 @@ if PART == "marken":
         for obj, t, d, nm, is_state in items:
             if "Footstep" in obj.get_class().get_name():
                 continue
+            # Hinrichtung: kein Treffer (die Gegner-Treffer-Reaktion bräche dessen Hinrichtungs-Animation ab) und keine Kombo danach
+            if row in HINRICHTUNG and any(k in obj.get_class().get_name() for k in ("TraceDamage", "ContinueAttack")):
+                continue
             if hit_old is not None and t >= hit_old - 1e-3 and d < Lo - 1e-3:
                 t2 = hit_new + (t - hit_old) * k   # Treffer und alles danach am Schwung-Moment ausrichten
             else:
@@ -747,6 +763,11 @@ if PART == "aktionen":
     for new, slot in AKTIONEN.values():
         if not eal.does_asset_exist(f"{MH}/{new}"):
             eal.duplicate_asset(f"{MH}/{base_anim(new)}", f"{MH}/{new}")
+        if "Execution" in new or "Crouch_Attack" in new:   # Hinrichtung/Schleichangriff: Figur steht fest (Wurzelbewegung der Montage)
+            seq = unreal.load_asset(f"{MH}/{new}")
+            if not seq.get_editor_property("enable_root_motion"):
+                seq.set_editor_property("enable_root_motion", True)
+                eal.save_loaded_asset(seq, only_if_is_dirty=False)
         if slot == "UpperBody":   # Oberkörper-Reaktion ohne Wurzelbewegung, sonst rutschen die Füße (Review 12.10.)
             seq = unreal.load_asset(f"{MH}/{new}")
             if seq.get_editor_property("enable_root_motion"):
@@ -825,7 +846,7 @@ if PART == "aktionen_pruefen":
                 bad.append(f"{r[0]}: Wurzelbewegung an (Füße rutschen)")
     have = {r[0] for r in rows}
     bad += [f"{k}: Zeile fehlt" for k in LAUF_VORLAGE if k not in have]
-    for k in LAUF_VORLAGE:   # Sprint-Angriff braucht Treffer-Marke
+    for k in [x for x in LAUF_VORLAGE if x not in HINRICHTUNG]:   # Sprint-/Schleichangriff braucht Treffer-Marke (Hinrichtung bewusst ohne)
         seq = unreal.load_asset(f"{MH}/{AKTIONEN[k][0]}")
         kinds = [((e.get_editor_property("notify") or e.get_editor_property("notify_state_class")).get_class().get_name()) for e in unreal.AnimationLibrary.get_animation_notify_events(seq)
                  if (e.get_editor_property("notify") or e.get_editor_property("notify_state_class"))] if seq else []
@@ -979,3 +1000,88 @@ if PART == "sitzen_abp":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "sitzen_abp", sorted({(n.get_node_pos().y, n.get_editor_property("node").get_editor_property("sequence").get_name()) for n in evs}))
+
+
+JESS = B + "/Jess"   # Gegner-Kopien (Banditen laufen auf dem ESRPG-Skelett; Ablage S7even 12.10.)
+GEGNER_ANIMS = ["AS_1H_Enemy_Execution_01_Seq", "AS_1H_Enemy_Execution_02_Seq", "AS_BH_Enemy_Execution_01_Seq", "AS_BH_Enemy_Execution_02_Seq",
+                "AS_BH_Stun_Start_01_Seq", "AS_BH_Stun_Loop_01_Seq", "AS_BH_Stun_End_01_Seq"]
+if PART == "umrechner_jess":
+    # Handtest 2 Task 9a: wie "umrechner", Ziel = IK_Jess (Vorschau-Modell aus RTG_Jess_To_MH), dann die Gegner-Animationen nach Bewegung/Jess
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    SRC, TGT = unreal.RetargetSourceOrTarget.SOURCE, unreal.RetargetSourceOrTarget.TARGET
+    manny = unreal.load_asset(V + "/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple")
+    ik, ik_j = unreal.load_asset(B + "/IK_AshManny"), unreal.load_asset("/Game/Ash/Characters/Animations/IK_Jess")
+    jess_mesh = unreal.IKRetargeterController.get_controller(unreal.load_asset("/Game/Ash/Characters/Animations/RTG_Jess_To_MH")).get_preview_mesh(SRC)
+    rtg = unreal.load_asset(B + "/RTG_AshManny_To_Jess") or at.create_asset("RTG_AshManny_To_Jess", B, unreal.IKRetargeter, unreal.IKRetargetFactory())
+    rc = unreal.IKRetargeterController.get_controller(rtg)
+    rc.set_ik_rig(SRC, ik)
+    rc.set_ik_rig(TGT, ik_j)
+    rc.set_preview_mesh(SRC, manny)
+    rc.set_preview_mesh(TGT, jess_mesh)
+    if rc.get_num_retarget_ops() == 0:
+        rc.add_default_ops()
+    rc.assign_ik_rig_to_all_ops(SRC, ik)
+    rc.assign_ik_rig_to_all_ops(TGT, ik_j)
+    root_op = rc.get_op_controller(rc.get_index_of_op_by_name("Root Motion"))
+    root_op.set_source_root_bone("root")
+    root_op.set_target_root_bone("root")
+    root_op.set_target_pelvis_bone("pelvis")
+    rc.auto_map_chains(unreal.AutoMapChainType.FUZZY, True)
+    tc = unreal.IKRigController.get_controller(ik_j)
+    print(TAG, "Jess-Zuordnung", [f"{c.get_editor_property('chain_name')}<-{rc.get_source_chain(c.get_editor_property('chain_name'))}" for c in tc.get_retarget_chains()])
+    rtg.modify()
+    eal.save_loaded_asset(rtg, only_if_is_dirty=False)
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    data = []
+    for n in GEGNER_ANIMS:
+        hit = [a for a in reg.get_assets_by_path(V + "/Animation", True) if str(a.asset_name) == n]
+        if not hit:
+            fail(f"Paket-Animation {n} fehlt")
+        data.append(hit[0])
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, manny, jess_mesh, rtg, "", "", "", "_Jess", JESS, False, False, True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    out = []
+    for n in GEGNER_ANIMS:
+        s = unreal.load_asset(f"{JESS}/{n}_Jess")
+        o = [a for a in data if str(a.asset_name) == n][0].get_asset()
+        out.append((n, s.get_editor_property("skeleton").get_name() if s else None, round(s.get_play_length(), 2) if s else None, round(o.get_play_length(), 2)))
+    print(TAG, "umrechner_jess", out)
+    if any(o[1] is None or "Jess" not in o[1] or abs(o[2] - o[3]) > 0.02 for o in out):
+        fail("Jess-Kopien fehlen oder falsch")
+
+
+# Gegner-Seite der Hinrichtungen/Betäubung (Task 9b): Zeile -> (Jess-Kopie, Wiederholungen); Kanal DefaultSlot, Wurzelbewegung an
+# (Betäubung: steht fest; Hinrichtung: fällt mit der Animation)
+GEGNER_ZEILEN = {"Ash_Betaeubt_Start": ("AS_BH_Stun_Start_01_Seq_Jess", 1), "Ash_Betaeubt_Schleife": ("AS_BH_Stun_Loop_01_Seq_Jess", 100),
+                 "Ash_Betaeubt_Ende": ("AS_BH_Stun_End_01_Seq_Jess", 1),
+                 "Ash_Hinrichtung_Vorn_1H": ("AS_1H_Enemy_Execution_02_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_1H": ("AS_1H_Enemy_Execution_01_Seq_Jess", 1),
+                 "Ash_Hinrichtung_Vorn_BH": ("AS_BH_Enemy_Execution_02_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_BH": ("AS_BH_Enemy_Execution_01_Seq_Jess", 1)}
+if PART == "bandit_zeilen":
+    import csv as _csv, io as _io
+    dt = unreal.load_asset("/Game/Ash/Characters/Enemies/DT_AshAnimations_Bandit")
+    rows = list(_csv.reader(_io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    tpl = next(r for r in rows[1:] if "Anim=" in r[2])
+    names = [r[0] for r in rows]
+    for row, (anim, loops) in GEGNER_ZEILEN.items():
+        seq = unreal.load_asset(f"{JESS}/{anim}")
+        if not seq.get_editor_property("enable_root_motion"):
+            seq.set_editor_property("enable_root_motion", True)
+            eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        r = next((x for x in rows if x[0] == row), None)
+        if r is None:
+            r = [row] + list(tpl[1:])
+            rows.append(r)
+        ref = f"/Script/Engine.AnimSequence'{JESS}/{anim}.{anim}'"
+        r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+        r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f'Anim="{ref}"', r[2])
+        r[2] = re.sub(r"SlotName=\"[^\"]*\"", 'SlotName="DefaultSlot"', r[2])
+        r[2] = re.sub(r"LoopCount=\d+", f"LoopCount={loops}", r[2])
+        r[2] = re.sub(r"InPlayRate=[\d.]+", "InPlayRate=1.000000", r[2])
+    out = _io.StringIO()
+    _csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    got = [str(n) for n in unreal.DataTableFunctionLibrary.get_data_table_row_names(dt)]
+    print(TAG, "bandit_zeilen", [r for r in GEGNER_ZEILEN if r in got], "Vorlage", tpl[0])
+    if any(r not in got for r in GEGNER_ZEILEN):
+        fail("Banditen-Zeilen fehlen")
