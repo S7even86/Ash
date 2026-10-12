@@ -1373,6 +1373,20 @@ if PART == "hinrichtung_vorn_bew":   # Handtest 2 Task 9: wehrlosen Banditen von
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.0, hr_log("ende")),
              (12.1, hr_end("vorn", "AS_1H_Execution_02", "AS_1H_Enemy_Execution_02")), (12.4, None)]
+def hr_keine(label):
+    # Review 13.10.: Waffe ohne Hinrichtungs-Zeile (Werkzeug) -> normaler Schlag, kein Hinrichtungs-Ablauf beim Gegner
+    def fn():
+        log = st.pop("hr", [])
+        print(f"{TAG} {label}: {log}")
+        d = {x[0]: x for x in log}
+        if "Execution" in d["spielt"][1] or "Execution" in d["spielt"][2]:
+            err(f"{label}: Hinrichtung lief ohne passende Zeile ({d['spielt'][1]} / {d['spielt'][2]})")
+    return fn
+
+
+if PART == "hinrichtung_werkzeug_bew":   # Review 13.10.: Steinbeil am wehrlosen Banditen -> normaler Schlag
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
+             (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (10.0, hr_keine("Werkzeug am wehrlosen Banditen")), (10.2, None)]
 if PART == "hinrichtung_speer_bew":   # zweihändig: 2H-Spieler-Animation, Gegner mit Bloße-Hand-Animation (S7even 12.10.)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.4, hr_log("ende")),

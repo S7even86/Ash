@@ -855,8 +855,9 @@ if (step === "hinrichtung") {
   (bind e (Variables|Default|GetAshHinrichtungZiel))
   (bind ch ${CH("e")})
   (bind ab ${AB("e")})
-  (Variables|Default|SetAshHinrichtungOpfer e)
+  ; Opfer nur bei Hinrichtung/Schleichangriff merken (Review 13.10.: sonst traf der Todes-Timer einen anderen Gegner aus einem normalen Schlag)
   (if (or (== art 1) (== art 2))
+    (Variables|Default|SetAshHinrichtungOpfer e)
     (bind ein (Class|ABPAshFigur|GetIsOneHanded :self (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance (Variables|Character|GetMesh)))))
     (bind fwd (Transformation|GetActorForwardVector))
     (bind zwei (Class|ABPAshFigur|GetIsTwoHanded :self (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance (Variables|Character|GetMesh)))))
@@ -876,6 +877,7 @@ if (step === "hinrichtung") {
     ; tot erst nach der Gegner-Animation (Halte-Montage hält die liegende End-Pose; 1H 2,07–2,1 s, 2H 1,83 s, bloße Hand 2,6 s)
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshHinrichtungTot" :Time (select ein 2.15 (select zwei 1.9 2.65)) :bLooping false)
     (elif (== art 3)
+      (Variables|Default|SetAshHinrichtungOpfer e)
       (bind (_l _a leben) (Class|ACAshBandit|HinrichtbarInfo :self ab))
       (Variables|Default|SetAshSchleichH0 leben)
       (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshSchleichBonus" :Time 0.9 :bLooping false))))`,
@@ -883,7 +885,8 @@ if (step === "hinrichtung") {
   ; Server: Opfer tot über den ESRPG-Schadensweg (Tod, Beute, Erfahrung wie sonst; Verursacher = ihr Controller), Schaden = Restleben + 1
   (bind opfer (Variables|Default|GetAshHinrichtungOpfer))
   (bind (_l _a leben) (Class|ACAshBandit|HinrichtbarInfo :self ${AB("opfer")}))
-  (CallFunction|AshSchaden :Ziel opfer :Schaden (+ leben 1.0)))`,
+  ; Review 13.10.: weit über dem Restleben, damit Rüstung den Todesstoß nicht abfängt (sonst bliebe er liegen, KI aus, WirdHingerichtet an)
+  (CallFunction|AshSchaden :Ziel opfer :Schaden (+ (* leben 10.0) 10000.0)))`,
     AshSchleichBonus: `(fn AshSchleichBonus ()
   ; Server: Schleichangriff – der Schlag hat (H0 - jetzt) Schaden gemacht, derselbe Schaden noch einmal (doppelt)
   (bind opfer (Variables|Default|GetAshHinrichtungOpfer))
