@@ -210,13 +210,127 @@ if (step("server")) {
   await compile(H);
 }
 
+const CH = "(Utilities|Casting|CastToCharacter :Object (Components|GetOwner))";
+const MESH = `(Class|Character|GetMesh :self ${CH})`;
+const AI = `(Components|SkeletalMesh|GetAnimInstance :self ${MESH})`;
+const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
+const MONTAGE = (idx) => `(Animation|Montage|PlaySlotAnimationasDynamicMontage :self ${AI} :Asset (Utilities|Array|Get(acopy) ${D("ZiehAnims")} ${idx}) :SlotNodeName "UpperBody" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate ${V("Rate")} :LoopCount 1 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)`;
+const DUCK = `(AI|Components|NavMovement|IsCrouching :self (Class|Character|GetCharacterMovement :self ${CH}))`;
+
+if (step("anzeige")) {
+  // jeder Rechner: Modelle an den Plätzen (Teile 0–2) und Hand-Kopie (Teil 3), Zieh-Montagen, Griff-Moment
+  await writeFn(H, "TeilNeu", [["Bone", "name"]], `(fn TeilNeu (Bone)
+  ; nicht übertragenes StaticMesh-Bauteil am Körper (jeder Rechner legt seine eigenen an)
+  (bind c (Utilities|Casting|CastToStaticMeshComponent :Object (Game|AddComponentbyClass :self (Components|GetOwner) :Class "/Script/Engine.StaticMeshComponent")))
+  (Transformation|AttachComponentToComponent :self c :Parent ${MESH} :SocketName Bone)
+  (Collision|SetCollisionEnabled :self c :NewType "NoCollision")
+  (Rendering|SetVisibility :self c :bNewVisibility false)
+  (Utilities|Array|Add ${V("Teile")} c))`);
+  await writeFn(H, "TeileAnlegen", [], `(fn TeileAnlegen ()
+  (CallFunction|TeilNeu :Bone "pelvis")
+  (CallFunction|TeilNeu :Bone "pelvis")
+  (CallFunction|TeilNeu :Bone "pelvis")
+  (CallFunction|TeilNeu :Bone "hand_r")
+  (Variables|Default|SetZeigen true))`);
+  await writeFn(H, "Start", [], `(fn Start ()
+  ; neuer Wechsel (übertragen): Rate, Zeiten, Wegsteck-Montage der alten Waffe, Hand-Kopie. Bis zur Ablage bleibt die Anzeige stehen.
+  (bind now ${NOW})
+  (bind duck ${DUCK})
+  (bind aa ${V("AltArt")})
+  (bind na ${V("NeuArt")})
+  (bind iu (+ (+ 4 (select duck 2 0)) (select (== aa 2) 1 0)))
+  (bind ie (+ (select duck 2 0) (select (== na 2) 1 0)))
+  (bind lu (select (> aa 0) (Utilities|Array|Get(acopy) ${D("ZiehLaenge")} iu) 0.0))
+  (bind le (select (> na 0) (Utilities|Array|Get(acopy) ${D("ZiehLaenge")} ie) 0.0))
+  (Variables|Default|SetRate (select (and (> aa 0) (> na 0)) (/ (+ lu le) ${D("WechselDauer")}) ${D("ZiehRate")}))
+  (Variables|Default|SetLetzterWechsel ${V("Wechsel")})
+  (Variables|Default|SetT0 now)
+  (if (> aa 0)
+    ${MONTAGE("iu")}
+    (Variables|Default|SetTAblage (+ now (/ (Utilities|Array|Get(acopy) ${D("ZiehGriff")} iu) ${V("Rate")})))
+    (Variables|Default|SetTZiehStart (+ now (- (/ lu ${V("Rate")}) 0.1)))
+    (else
+      (Variables|Default|SetTAblage now)
+      (Variables|Default|SetTZiehStart now)))
+  (Variables|Default|SetTGriff (+ ${V("TZiehStart")} (select (> na 0) (/ (Utilities|Array|Get(acopy) ${D("ZiehGriff")} ie) ${V("Rate")}) 0.0)))
+  (Variables|Default|SetZiehOffen (> na 0))
+  (bind kopie (Utilities|Array|Get(acopy) ${V("Teile")} 3))
+  (Transformation|AttachComponentToComponent :self kopie :Parent ${MESH} :SocketName ${V("AltBone")})
+  (Transformation|SetRelativeTransform :self kopie :NewTransform ${V("AltRel")})
+  (Components|StaticMesh|SetStaticMesh :self kopie :NewMesh ${V("AltMesh")}))`);
+  await writeFn(H, "ZiehStarten", [], `(fn ZiehStarten ()
+  (bind ie (+ (select ${DUCK} 2 0) (select (== ${V("NeuArt")} 2) 1 0)))
+  ${MONTAGE("ie")})`);
+  await writeFn(H, "ZeigeUebernehmen", [["I", "int"], ["Halten", "bool"]], `(fn ZeigeUebernehmen (I Halten)
+  ; übertragenen Platz anzeigen – außer dem Platz, aus dem gerade gezogen wird (zeigt die Waffe bis zum Griff)
+  (if (and (not Halten) (> (Utilities|Array|Length ${V("SlotMesh")}) I))
+    (Utilities|Array|SetArrayElem ${V("ZeigeMesh")} I ${AT("SlotMesh", "I")} true)
+    (Utilities|Array|SetArrayElem ${V("ZeigeRel")} I ${AT("SlotRel", "I")} true)
+    (Utilities|Array|SetArrayElem ${V("ZeigeBone")} I ${AT("SlotBone", "I")} true)))`);
+  await writeFn(H, "TeilZeigen", [["I", "int"]], `(fn TeilZeigen (I)
+  ; Modell an der gedachten Hand des Platzes: Lage zum Hand-Knochen (wie in der Hand) × Platz-Pose (zum Becken)
+  (bind c (Utilities|Array|Get(acopy) ${V("Teile")} I))
+  (bind m (Utilities|Array|Get(acopy) ${V("ZeigeMesh")} I))
+  (Components|StaticMesh|SetStaticMesh :self c :NewMesh m)
+  (Transformation|SetRelativeTransform :self c :NewTransform (Math|Transform|ComposeTransforms (Utilities|Array|Get(acopy) ${V("ZeigeRel")} I) (Utilities|Array|Get(acopy) ${D("SlotPose")} I)))
+  (Rendering|SetVisibility :self c :bNewVisibility (and ${V("Zeigen")} ${OK("m")})))`);
+  await writeFn(H, "Anzeigen", [], `(fn Anzeigen ()
+  (bind now ${NOW})
+  (if (>= now ${V("TAblage")})
+    (CallFunction|ZeigeUebernehmen :I 0 :Halten (and (< now ${V("TGriff")}) (== ${V("NeuVon")} 0)))
+    (CallFunction|ZeigeUebernehmen :I 1 :Halten (and (< now ${V("TGriff")}) (== ${V("NeuVon")} 1)))
+    (CallFunction|ZeigeUebernehmen :I 2 :Halten (and (< now ${V("TGriff")}) (== ${V("NeuVon")} 2))))
+  (CallFunction|TeilZeigen :I 0)
+  (CallFunction|TeilZeigen :I 1)
+  (CallFunction|TeilZeigen :I 2)
+  (Rendering|SetVisibility :self (Utilities|Array|Get(acopy) ${V("Teile")} 3) :bNewVisibility (and (> ${V("AltArt")} 0) (< now ${V("TAblage")}))))`);
+  await writeFn(H, "HandSicht", [], `(fn HandSicht ()
+  ; neue Waffe erst im Griff-Moment sichtbar (nur auf diesem Rechner: Wurzel-Bauteil samt Kindern, z. B. Fackel-Licht)
+  (bind a (Class|BPCharacterPlayer|GetUsableItemActor :self ${OWNER}))
+  (bind weg (and (> ${V("NeuArt")} 0) (< ${NOW} ${V("TGriff")})))
+  (if (and weg ${OK("a")})
+    (Development|SetHiddeninGame :self (Class|Actor|GetRootComponent :self a) :NewHidden true :bPropagateToChildren true)
+    (Variables|Default|SetVersteckt a))
+  (if (and (not weg) ${OK(V("Versteckt"))})
+    (Development|SetHiddeninGame :self (Class|Actor|GetRootComponent :self ${V("Versteckt")}) :NewHidden false :bPropagateToChildren true)
+    (Variables|Default|SetVersteckt)))`);
+  await writeFn(H, "IKRechnen", [], `(fn IKRechnen ()
+  ; Hand-Ziel für Hüft-Plätze (ABP_AshFigur Two Bone IK): Glocke um den Griff- (Ziehen) bzw. Ablege-Moment (Wegstecken),
+  ; 0,3 s davor ansteigend, 0,25 s danach abfallend; Ziel = gedachte Hand des Platzes (Becken × SlotPose)
+  (bind now ${NOW})
+  (bind tg ${V("TGriff")})
+  (bind ta ${V("TAblage")})
+  (bind bz (select (< now tg) (Math|Float|Clamp(Float) (- 1.0 (/ (- tg now) 0.3)) 0.0 1.0) (Math|Float|Clamp(Float) (- 1.0 (/ (- now tg) 0.25)) 0.0 1.0)))
+  (bind bw (select (< now ta) (Math|Float|Clamp(Float) (- 1.0 (/ (- ta now) 0.3)) 0.0 1.0) (Math|Float|Clamp(Float) (- 1.0 (/ (- now ta) 0.25)) 0.0 1.0)))
+  (bind nv ${V("NeuVon")})
+  (bind an (select (== ${V("NeuArt")} 1) bz 0.0))
+  (bind aw (select (and (== ${V("AltArt")} 1) (and (>= ${V("AltNach")} 0) (< ${V("AltNach")} 2))) bw 0.0))
+  (bind p (select (> an aw) (select (and (>= nv 0) (< nv 2)) nv 0) (select (== ${V("AltNach")} 1) 1 0)))
+  (bind ziel (Math|Transform|TransformLocation (Transformation|GetSocketTransform :self ${MESH} :InSocketName "pelvis") (.location (Utilities|Array|Get(acopy) ${D("SlotPose")} p))))
+  (bind abp (Utilities|Casting|CastToABP_AshFigur :Object ${AI}))
+  (Class|ABPAshFigur|SetAshIKZiel :self abp :AshIKZiel ziel)
+  (Class|ABPAshFigur|SetAshIKAlpha :self abp :AshIKAlpha (* ${D("HueftIK")} (select (> an aw) an aw))))`);
+  await writeFn(H, "Takt", [], `(fn Takt ()
+  (if (== (Utilities|Array|Length ${V("Teile")}) 4)
+    (if (!= ${V("Wechsel")} ${V("LetzterWechsel")})
+      (CallFunction|Start))
+    (if (and ${V("ZiehOffen")} (>= ${NOW} ${V("TZiehStart")}))
+      (Variables|Default|SetZiehOffen false)
+      (CallFunction|ZiehStarten))
+    (CallFunction|Anzeigen)
+    (CallFunction|HandSicht)
+    (CallFunction|IKRechnen)))`);
+  await compile(H);
+}
+
 if (step("ereignisse")) {
   // Ereignis-Graph: Bauteil repliziert, Plätze auf 3 (Server), Takt (Server-Teil nur mit Autorität; lokaler Teil ab Task 3)
   const graph = { refPath: `${H}:EventGraph` };
   for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
-  const lokal = (await graphNames(H)).includes("Takt") ? "\n  (CallFunction|Takt)" : "";
+  const gn = await graphNames(H);
+  const lokal = gn.includes("Takt") ? "\n  (CallFunction|Takt)" : "";
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
-  (Components|SetIsReplicated :ShouldReplicate true)
+  (Components|SetIsReplicated :ShouldReplicate true)${gn.includes("TeileAnlegen") ? "\n  (CallFunction|TeileAnlegen)" : ""}
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|SlotLeeren :I 2)
     (CallFunction|SlotLeeren :I 1)

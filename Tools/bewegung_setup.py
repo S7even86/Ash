@@ -958,7 +958,8 @@ if PART == "zieh_marken":
     print(TAG, "zieh_marken", len(ZIEH_ANIMS))
 
 
-ZIEH_RATE = 1.2   # Stellknopf: Abspielrate der Zieh-/Wegsteck-Animation (1,0 = Paket)
+ZIEH_RATE = 1.2   # Stellknopf: Abspielrate der Zieh-/Wegsteck-Animation (1,0 = Paket) – seit 13.10. als Montage der Halterung (AC_AshHolster.ZiehRate)
+ZUSTAND_RATE = 50.0   # Halterungen 13.10.: die Zieh-Zustände der Zustandsmaschine laufen fast sofort durch; sichtbar ist die Montage im Kanal UpperBody
 if PART == "ziehen_oben":
     # nach bewegung_abp.mjs ziehen_oben: Oberkörper-Filter ab spine_01 (Modell-Raum-Drehung) in den Zieh-Zuständen, Abspielrate normal
     # (ersetzt die Rate 50 aus "ausruesten", die das Ziehen übersprang, weil es den ganzen Körper spielte)
@@ -980,7 +981,7 @@ if PART == "ziehen_oben":
                 txt = _re.sub(r"LayerSetup=\(.*?\)(?=,BlendWeights)", 'LayerSetup=((BranchFilters=((BoneName="spine_01",BlendDepth=0))))', node.export_text()).replace("bMeshSpaceRotationBlend=False", "bMeshSpaceRotationBlend=True")
                 node.import_text(txt)
             else:
-                node.set_editor_property("play_rate", ZIEH_RATE)
+                node.set_editor_property("play_rate", ZUSTAND_RATE)
             n.set_editor_property("node", node)
             done.append((n.get_outer().get_name(), cls.__name__[13:]))
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
@@ -1290,3 +1291,23 @@ if PART == "halterung_pruefen":
     if len(cdo.get_editor_property("SlotPose")) != 3:
         fail("SlotPose braucht 3 Plätze")
     print(TAG, "halterung_pruefen OK", [round(g, 2) for g in griff])
+
+if PART == "halter_ik":
+    # nach bewegung_abp.mjs halter_ik: Two Bone IK auf hand_r, Ziel in Weltkoordinaten (AshIKZiel), Ellbogen-Richtung aus der Animation
+    # (Gelenk-Ziel = lowerarm_r selbst); ohne Strecken
+    abp = unreal.load_asset(FIGUR)
+    done = []
+    for n in anim_nodes(abp, unreal.AnimGraphNode_TwoBoneIK):
+        node = n.get_editor_property("node")
+        txt = node.export_text()
+        txt = re.sub(r"IKBone=\(BoneName=\"[^\"]*\"\)", 'IKBone=(BoneName="hand_r")', txt)
+        txt = re.sub(r"EffectorLocationSpace=\w+", "EffectorLocationSpace=BCS_WorldSpace", txt)
+        txt = re.sub(r"JointTargetLocationSpace=\w+", "JointTargetLocationSpace=BCS_BoneSpace", txt)
+        txt = re.sub(r"JointTarget=\(bUseSocket=False,BoneReference=\(BoneName=\"[^\"]*\"\)", 'JointTarget=(bUseSocket=False,BoneReference=(BoneName="lowerarm_r")', txt)
+        txt = txt.replace("bAllowStretching=True", "bAllowStretching=False")
+        node.import_text(txt)
+        n.set_editor_property("node", node)
+        done.append(re.findall(r"IKBone=\([^)]*\)|EffectorLocationSpace=\w+|JointTargetLocationSpace=\w+|JointTarget=\(BoneReference=\([^)]*\)", n.get_editor_property("node").export_text()))
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "halter_ik", done)

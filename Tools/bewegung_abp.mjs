@@ -424,7 +424,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -978,4 +978,42 @@ if (step === "kombo_lenken") {
   }
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   console.log("ASH-BEW kombo_lenken:", has ? "schon eingebaut" : "eingebaut");
+}
+
+// Waffen-Halterungen Task 4 (Plan docs/superpowers/plans/2026-10-13-halterungen.md): rechte Hand zur Hüft-Halterung (Zwei-Knochen-IK)
+// oberste AnimGraph-Ebene vor dem Ausgang: Jess-Schicht -> (Umwandlung) -> Two Bone IK hand_r (Ziel Welt AshIKZiel, Alpha AshIKAlpha)
+// -> (Umwandlung) -> Ausgang. AC_AshHolster.Takt setzt beide Werte; Einstellungen des Knotens: bewegung_setup.py halter_ik
+if (step === "halter_ik") {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const vars = await call("list_variables", { blueprint });
+  if (!vars.includes("AshIKZiel")) await call("add_struct_variable", { blueprint, name: "AshIKZiel", struct_type: { refPath: "/Script/CoreUObject.Vector" } });
+  if (!vars.includes("AshIKAlpha")) await call("add_variable", { blueprint, name: "AshIKAlpha", type_name: "float" });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const nodes = await call("find_nodes", { graph, title: "" });
+  for (const n of nodes.filter(n => /TwoBoneIK|VariableGet/.test(n.refPath))) {
+    const i = await info(n);
+    if (/TwoBoneIK/.test(n.refPath) && i.input_pins.some(p => /Pose/.test(p.name) && p.connected_pins?.length)) { console.log("ASH-BEW halter_ik: schon eingebaut"); process.exit(0); }
+    // Reste eines abgebrochenen Laufs (IK ohne Eingang, lose Abgriffe der IK-Werte) weg
+    if (/TwoBoneIK/.test(n.refPath) || (/GetAshIK/.test(i.type_id) && !i.output_pins.some(p => p.connected_pins?.length))) await call("delete_node", { node: n });
+  }
+  const root = nodes.find(n => /AnimGraphNode_Root_0$/.test(n.refPath));
+  const ri = await info(root);
+  const fed = ri.input_pins[0].connected_pins[0];
+  const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  const l2c = await make("Animation|ConvertSpaces|LocalToComponent", 1350, 0);
+  const ik = await make("Animation|SkeletalControls|TwoBoneIK", 1500, 0);
+  const c2l = await make("Animation|ConvertSpaces|ComponentToLocal", 1700, 0);
+  const gz = await make("Variables|Default|GetAshIKZiel", 1300, 200);
+  const ga = await make("Variables|Default|GetAshIKAlpha", 1300, 260);
+  const [iki, gzi, gai] = await Promise.all([ik, gz, ga].map(info));
+  console.log("ASH-BEW halter_ik Pins", iki.input_pins.map(p => p.name + ":" + p.type_id).join(", "));
+  await call("connect_pins", { output_pin: { direction: "EGPD_Output", index_id: fed.index_id ?? 0, node: fed.node }, input_pin: pin(l2c, "in", 0) });
+  await call("connect_pins", { output_pin: pin(l2c, "out", 0), input_pin: pin(ik, "in", iki.input_pins.findIndex(p => /Pose/.test(p.name))) });
+  await link(gz, gzi, gzi.output_pins[0].name, ik, iki, iki.input_pins.find(p => /EffectorLocation/.test(p.name)).name);
+  await link(ga, gai, gai.output_pins[0].name, ik, iki, iki.input_pins.find(p => /Alpha/.test(p.name)).name);
+  await call("connect_pins", { output_pin: pin(ik, "out", 0), input_pin: pin(c2l, "in", 0) });
+  await call("connect_pins", { output_pin: pin(c2l, "out", 0), input_pin: pin(root, "in", 0) });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW halter_ik: eingebaut");
 }

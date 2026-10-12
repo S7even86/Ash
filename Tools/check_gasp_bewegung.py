@@ -58,6 +58,23 @@ def schicht_ai(mesh):
     li = ai.get_linked_anim_graph_instance_by_tag("AshJessSchicht") if ai else None
     return li or ai
 
+def zieh_montage(ai):
+    # Halterungen (13.10.): Zieh-/Wegsteck-Animation läuft als Montage (AC_AshHolster) -> Name der Paket-Animation oder None
+    m = ai.get_current_active_montage() if ai else None
+    if not m:
+        return None
+    try:
+        a = m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference")
+    except Exception:
+        return None
+    return a.get_name() if a and "quip" in a.get_name() else None
+
+
+def zieh_aktiv(ai):
+    # Zieh-Animation aktiv: Montage der Halterung oder (früher) Zustand mit Prüf-Marke AshZiehen
+    return bool(zieh_montage(ai)) or ai.was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect)
+
+
 
 def puppet(p):
     c = p.get_components_by_tag(unreal.SkeletalMeshComponent, "GASPPuppet")
@@ -1054,7 +1071,7 @@ def ziehen_probe(phase):
         fwd = p.get_actor_forward_vector()
         f = body.get_socket_location("foot_l") - body.get_socket_location("pelvis")
         # Zieh-Animation aktiv? (Prüf-Marke AshZiehen aus bewegung_setup.py zieh_marken; Python sieht keine ABP-Zustände)
-        zieh = body.get_anim_instance().was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect)
+        zieh = zieh_aktiv(body.get_anim_instance())
         st.setdefault("zp", {}).setdefault(phase, []).append((f.x * fwd.x + f.y * fwd.y, int(zieh), round(p.get_velocity().length())))
     return fn
 
@@ -1364,7 +1381,7 @@ def diag(label):
         f = body.get_socket_location("foot_l") - body.get_socket_location("pelvis")
         fwd = p.get_actor_forward_vector()
         st.setdefault("dg", []).append((label, str(p.get_editor_property("Stance")).split(".")[-1][:14], sa.get_editor_property("AshHaltung"),
-                                        ai.get_editor_property("Current Weapon"), int(ai.was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect)),
+                                        ai.get_editor_property("Current Weapon"), int(zieh_aktiv(ai)),
                                         (anim_log() or "-").split("@")[0][:28], round(p.get_velocity().length()), round(f.x * fwd.x + f.y * fwd.y),
                                         int(p.get_movement_component().is_crouching()), sa.get_editor_property("AshUseStanceLayer"), sa.get_editor_property("AshPaketDirekt")))
     return fn
@@ -1380,7 +1397,7 @@ def h3_probe(label):
     def fn():
         p = pawn()
         ai = p.get_editor_property("mesh").get_anim_instance()
-        st.setdefault("h3", []).append((label, int(ai.was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect)),
+        st.setdefault("h3", []).append((label, int(zieh_aktiv(ai)),
                                         round(p.get_velocity().length()), round(ai.get_editor_property("AshFackelAlpha"), 2), st.get("t", 0)))
     return fn
 
@@ -1472,7 +1489,7 @@ def fein(label):
         sa = schicht_ai(p.get_editor_property("mesh"))
         st.setdefault("fein", []).append((label, int(ai.get_editor_property("Is One Handed")), ai.get_editor_property("Current Weapon"), round(ai.get_editor_property("AshWechselZeit"), 2),
                                           int(ai.get_editor_property("Is In Air")), int(ai.get_editor_property("Is Roll")), sa.get_editor_property("AshHaltung"), int(sa.get_editor_property("AshFackel")),
-                                          int(ai.was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect))))
+                                          int(zieh_aktiv(ai))))
     return fn
 
 
@@ -1702,6 +1719,163 @@ if PART == "halter_belegung_bew":   # Task 2: Belegung auf dem Server (Hüfte li
              (12.9, equip("Weapon_WoodenSpear")), (14.3, hand_mesh("speer")), (14.4, reselect("Weapon_WoodenSpear")), (16.0, slots_sind("Speer weg", ["beil", "schwert", "speer"])),
              (16.1, equip("Weapon_Torch")), (17.6, reselect("Weapon_Torch")), (19.2, slots_sind("Fackel weg", ["beil", "schwert", "speer"])),
              (19.3, aus_leiste("Weapon_Sword")), (20.3, slots_sind("Schwert aus der Leiste", ["beil", None, "speer"])), (20.5, None)]
+
+def halter_probe():
+    # je Bild: Zieh-Montage, Hand-Gegenstand versteckt?, sichtbare Modelle an den Plätzen (0–2) und Hand-Kopie (3)
+    p = pawn()
+    h = holster()
+    ai = p.get_editor_property("mesh").get_anim_instance()
+    a = p.get_editor_property("UsableItemActor")
+    rc = a.get_editor_property("root_component") if a else None
+    teile = list(h.get_editor_property("Teile")) if h else []
+    vis = [(c.get_editor_property("static_mesh").get_name() if c and c.is_visible() and c.get_editor_property("static_mesh") else None) for c in teile] + [None] * 4
+    st.setdefault("hp", []).append((round(st["t"] - st.get("ht0", 0), 3), zieh_montage(ai), bool(rc and rc.get_editor_property("hidden_in_game")),
+                                   a.get_class().get_name() if a and rc else None, vis[:4], ai.is_any_montage_playing()))
+
+
+def halter_start(label):
+    def fn():
+        st["hp"] = []
+        st["ht0"] = st["t"]
+        st["hl"] = label
+    return fn
+
+
+def halter_auswerten(fn_check):
+    def fn():
+        hp = st.pop("hp", [])
+        print(f"{TAG} {st['hl']}: " + " | ".join(f"{x[0]:.2f} {x[1] and x[1][3:-7]} {'v' if x[2] else 's'} {x[4]}" for x in hp[::3]))
+        fn_check(hp, st["hl"])
+    return fn
+
+
+def erste(hp, cond):
+    return next((x[0] for x in hp if cond(x)), None)
+
+
+def chk_ziehen(anim, mesh_key, slot):
+    def c(hp, label):
+        mesh = st.get("hm", {}).get(mesh_key)
+        anims = {x[1] for x in hp if x[1]}
+        if anim not in anims:
+            err(f"{label}: Zieh-Montage {anim} lief nicht ({anims})")
+        sichtbar = erste(hp, lambda x: not x[2] and x[3])
+        if sichtbar is None or not 0.25 <= sichtbar <= 0.7:
+            err(f"{label}: Waffe erst nach {sichtbar} s in der Hand sichtbar (Griff-Moment ~0,42 s)")
+            return
+        vor = [x for x in hp if x[0] < sichtbar - 0.05]
+        nach = [x for x in hp if x[0] > sichtbar + 0.1]
+        if any(x[4][slot] != mesh for x in vor):
+            err(f"{label}: vor dem Griff hängt die Waffe nicht an Platz {slot} ({[x[4] for x in vor][:3]})")
+        if any(x[4][slot] == mesh for x in nach):
+            err(f"{label}: nach dem Griff hängt die Waffe noch an Platz {slot}")
+    return c
+
+
+def chk_weg(anim, mesh_key, slot):
+    def c(hp, label):
+        mesh = st.get("hm", {}).get(mesh_key)
+        anims = {x[1] for x in hp if x[1]}
+        if anim not in anims:
+            err(f"{label}: Wegsteck-Montage {anim} lief nicht ({anims})")
+        an = erste(hp, lambda x: x[4][slot] == mesh)
+        if an is None or not 0.4 <= an <= 0.85:
+            err(f"{label}: Waffe erst nach {an} s an Platz {slot} (Ablege-Moment ~0,62 s)")
+        if not any(x[4][3] == mesh for x in hp if x[0] < 0.3):
+            err(f"{label}: Hand-Kopie fehlt beim Wegstecken")
+    return c
+
+
+def chk_wechsel(hp, label):
+    anims = [x[1] for x in hp if x[1]]
+    if not anims or "Unequip_1H" not in anims[0] or not any("Equip_BH-To-2H" in a for a in anims):
+        err(f"{label}: Reihenfolge der Montagen {sorted(set(anims), key=anims.index)}")
+    sichtbar = erste(hp, lambda x: not x[2] and x[3] == "BP_AshWoodenSpear_C")
+    ende = max((x[0] for x in hp if x[5]), default=None)   # inkl. Ausblenden (aktive Montage zählt das nicht)
+    print(f"{TAG} {label}: Speer sichtbar nach {sichtbar} s, Montagen bis {ende} s")
+    if sichtbar is None or not 0.45 <= sichtbar <= 0.95:
+        err(f"{label}: Speer nach {sichtbar} s sichtbar (erwartet ~0,66 s)")
+    if ende is None or not 0.95 <= ende <= 1.45:
+        err(f"{label}: Wechsel dauert {ende} s statt ~1,2 s")
+    if hp[-1][4][0] != st.get("hm", {}).get("schwert"):
+        err(f"{label}: Schwert hängt danach nicht an der linken Hüfte ({hp[-1][4]})")
+
+
+def chk_montage(anim):
+    def c(hp, label):
+        anims = {x[1] for x in hp if x[1]}
+        if anim not in anims:
+            err(f"{label}: Zieh-Montage {anim} lief nicht ({anims})")
+        if hp and hp[-1][2]:
+            err(f"{label}: Gegenstand am Ende versteckt")
+    return c
+
+
+def chk_ende_sichtbar(klasse):
+    def c(hp, label):
+        last = hp[-1] if hp else None
+        if not last or last[2] or last[3] != klasse:
+            err(f"{label}: am Ende nicht {klasse} sichtbar in der Hand ({last})")
+    return c
+
+
+def probes(t0, dauer):
+    return [(t0 + i / 30.0, halter_probe) for i in range(int(dauer * 30))]
+
+
+if PART == "halter_ziehen_bew":   # Task 3: Wegstecken mit Hand-Kopie, Ziehen von der Hüfte im Griff-Moment; geduckt
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, hand_mesh("schwert")),
+             (8.1, halter_start("Wegstecken")), (8.1, reselect("Weapon_Sword"))] + probes(8.1, 1.6) + [(9.75, halter_auswerten(chk_weg("AS_Unequip_1H-To-BH_Seq_MH", "schwert", 0))),
+             (9.8, halter_start("Ziehen")), (9.8, reselect("Weapon_Sword"))] + probes(9.8, 1.6) + [(11.45, halter_auswerten(chk_ziehen("AS_Equip_BH-To-1H_Seq_MH", "schwert", 0))),
+             (11.5, reselect("Weapon_Sword")), (13.0, duck), (13.8, halter_start("Ziehen geduckt")), (13.8, reselect("Weapon_Sword"))] + probes(13.8, 1.6) + \
+            [(15.45, halter_auswerten(chk_ziehen("AS_Equip_Crouch_BH-To-1H_Seq_MH", "schwert", 0))), (15.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+if PART == "halter_wechsel_bew":   # Task 3: Schwert -> Speer: wegstecken, dann ziehen, flott (~1,2 s)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, reselect("Weapon_WoodenSpear")), (9.6, equip("Weapon_Sword")), (11.2, hand_mesh("schwert")),
+             (11.3, halter_start("Schwert->Speer")), (11.3, reselect("Weapon_WoodenSpear"))] + probes(11.3, 1.9) + [(13.25, halter_auswerten(chk_wechsel)), (13.4, None)]
+    STEPS.sort(key=lambda x: x[0])
+if PART == "halter_werkzeug_bew":   # Task 3: Beil (Hüfte) und Bogen (Rücken) bekommen die Zieh-Bewegung
+    STEPS = [(6.0, setup), (6.2, halter_start("Beil ziehen")), (6.2, equip("Tool_StoneHatchet"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
+             (7.8, reselect("Tool_StoneHatchet")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \
+            [(10.95, halter_auswerten(chk_montage("AS_Equip_BH-To-2H_Seq_MH"))), (11.1, None)]
+    STEPS.sort(key=lambda x: x[0])
+if PART == "halter_doppelt_bew":   # Review Focus: Wechsel während eines Wechsels; Rolle mitten im Ziehen -> Waffe am Ende sichtbar
+    STEPS = [(6.0, setup), (6.2, equip("Weapon_WoodenSpear")), (6.3, equip("Tool_StoneHatchet")), (6.5, equip("Weapon_Sword")), (8.0, halter_start("schnell hintereinander")),
+             (8.0, reselect("Weapon_WoodenSpear")), (8.3, reselect("Tool_StoneHatchet"))] + probes(8.0, 2.6) + [(10.65, halter_auswerten(chk_ende_sichtbar("BP_AshStoneHatchet_C"))),
+             (10.7, reselect("Tool_StoneHatchet")), (12.3, halter_start("Rolle beim Ziehen")), (12.3, reselect("Weapon_Sword")), (12.5, roll)] + probes(12.3, 2.4) + \
+            [(14.75, halter_auswerten(chk_ende_sichtbar("BP_AshSword_C"))), (14.9, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+def ik_probe(slot):
+    # Abstand rechte Hand -> gedachte Hand des Platzes (Becken × SlotPose) und IK-Alpha im ABP
+    def fn():
+        p = pawn()
+        m = p.get_editor_property("mesh")
+        pose = list(holster().get_editor_property("SlotPose"))[slot]
+        pel = m.get_socket_transform("pelvis", unreal.RelativeTransformSpace.RTS_WORLD)
+        ziel = unreal.MathLibrary.transform_location(pel, pose.translation)
+        st.setdefault("ik", []).append((round(st["t"] - st.get("ht0", 0), 3), round((m.get_socket_location("hand_r") - ziel).length(), 1),
+                                       round(m.get_anim_instance().get_editor_property("AshIKAlpha"), 2)))
+    return fn
+
+
+def ik_end(label):
+    def fn():
+        ik = st.pop("ik", [])
+        win = [x for x in ik if 0.25 <= x[0] <= 0.6]
+        dmin = min((x[1] for x in win), default=999)
+        print(f"{TAG} {label}: Hand–Halterung min {dmin} cm, Alpha max {max((x[2] for x in ik), default=0)} | " + " ".join(f"{x[0]:.2f}:{x[1]:.0f}/{x[2]}" for x in ik[::4]))
+        if dmin > 15:
+            err(f"{label}: Hand {dmin} cm von der Halterung im Griff-Moment (höchstens 15)")
+    return fn
+
+
+if PART == "halter_rechts_bew":   # Task 4: Ziehen von der rechten und linken Hüfte -> Hand per IK an der Halterung
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Tool_StoneHatchet")), (11.1, reselect("Tool_StoneHatchet")),
+             (12.7, halter_start("rechts")), (12.7, reselect("Weapon_Sword"))] + [(12.7 + i / 30.0, ik_probe(1)) for i in range(30)] + [(13.75, ik_end("Ziehen rechte Hüfte")),
+             (14.2, reselect("Weapon_Sword")), (15.8, halter_start("links")), (15.8, reselect("Weapon_Sword"))] + [(15.8 + i / 30.0, ik_probe(0)) for i in range(30)] + \
+            [(16.85, ik_end("Ziehen linke Hüfte")), (17.0, None)]
+    STEPS.sort(key=lambda x: x[0])
 
 
 def tick(dt):
