@@ -102,7 +102,7 @@ def retarget(paths, refs):
     rtg = unreal.load_asset(B + "/RTG_AshManny_To_MH")
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
     data = [reg.get_assets_by_package_name(p)[0] for p in paths]
-    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, manny, mh_mesh, rtg, "", "", "", "_MH", MH, refs, False, True)
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, manny, mh_mesh, rtg, "", "", "", "_MH", MH, False, refs, False)   # target_path, use_source_path, include_referenced, overwrite
     unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
     return res
 
@@ -110,3 +110,57 @@ def retarget(paths, refs):
 if PART == "probe_umrechnen":
     r = retarget([V + "/Animation/Sequence/BH/Idle/AS_BH_Idle_Seq"], False)
     print(TAG, "probe_umrechnen", [str(x.package_name) for x in r])
+
+
+ANIM = ("AnimSequence", "BlendSpace", "BlendSpace1D")
+if PART == "alles_pruefen":
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+
+    def cls_count(path):
+        c = {}
+        for a in reg.get_assets_by_path(path, recursive=True):
+            k = str(a.asset_class_path.asset_name)
+            c[k] = c.get(k, 0) + 1
+        return c
+    src, dst = cls_count(V + "/Animation"), cls_count(MH)
+    print(TAG, "Original", src, "umgerechnet", dst)
+    if any(str(a.asset_name).endswith("_MH1") for a in reg.get_assets_by_path(MH, recursive=True)):
+        fail("_MH1-Kopien (Überschreib-Fehler 29.09.)")
+    if any(dst.get(k, 0) < src.get(k, 0) for k in ANIM) or not eal.does_asset_exist(MH + "/ABP_SimpleSurvivalAnim_MH"):
+        fail("nicht alles umgerechnet")
+    bad = set()
+    for a in reg.get_assets_by_path(MH, recursive=True):
+        if str(a.asset_class_path.asset_name) in ("BlendSpace", "BlendSpace1D"):
+            for s in a.get_asset().get_editor_property("sample_data"):
+                if not s.get_editor_property("animation").get_path_name().startswith(MH):
+                    bad.add(str(a.asset_name))
+    if bad:
+        fail(f"Blend Spaces zeigen auf Originale: {sorted(bad)}")
+    for n in ["AS_BH_Jog_F_Seq_MH", "AS_1H_Walk_F_Seq_MH", "AS_2H_Run_F_Seq_MH", "AS_BH_Crouch_F_Seq_MH", "AS_BH_Wood-Chopping_Loop_Seq_MH"]:
+        pel, ball = measure(unreal.load_asset(MH + "/" + n))
+        print(TAG, f"{n}: Becken {pel:.1f}, Fußballen min {ball:.1f}")
+        if ball < -3.0:
+            fail(f"{n}: Fuß im Boden")
+    print(TAG, "alles_pruefen OK")
+
+if PART == "alles":
+    if eal.does_asset_exist(MH + "/ABP_SimpleSurvivalAnim_MH"):
+        fail("schon umgerechnet – Behälter nie erneut umrechnen (nur Sequenzen, include_referenced=False)")
+    eal.delete_asset(MH + "/AS_BH_Idle_Seq_MH")   # Probe aus Task 2, entsteht im Stapel neu (vermeidet _MH1)
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    paths = [str(a.package_name) for a in reg.get_assets_by_path(V + "/Animation", recursive=True) if str(a.asset_class_path.asset_name) in ANIM]
+    paths.append(V + "/Blueprints/ABP_SimpleSurvivalAnim")
+    res = retarget(paths, True)
+    print(TAG, "alles umgerechnet", len(res))
+
+if PART == "einsammeln":
+    # 12.10.: erster Lauf hatte use_source_path=True -> _MH-Kopien neben den Originalen in Vendor; in einem Aufruf nach MH
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    found = sorted({x.split(".")[0] for x in eal.list_assets(V, recursive=True, include_folder=False) if x.split(".")[0].endswith("_MH")})
+    data = [unreal.AssetRenameData(eal.load_asset(p), MH, p.rsplit("/", 1)[1]) for p in found]
+    print(TAG, "einsammeln", len(data), unreal.AssetToolsHelpers.get_asset_tools().rename_assets(data))
+    eal.save_directory(MH, only_if_is_dirty=False, recursive=True)
+    reds = [a.get_asset() for a in reg.get_assets_by_path(V, recursive=True) if str(a.asset_class_path.asset_name) == "ObjectRedirector"]
+    if reds:
+        unreal.AssetToolsHelpers.get_asset_tools().fixup_referencers(reds)
+    print(TAG, "in Vendor übrig", len([x for x in eal.list_assets(V, recursive=True, include_folder=False) if x.split(".")[0].endswith("_MH")]), "in MH", len(eal.list_assets(MH, recursive=False, include_folder=False)))
