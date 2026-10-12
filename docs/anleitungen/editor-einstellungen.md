@@ -856,6 +856,8 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   `CrouchSpeed` (150). Beschleunigung, Bremsen, Reibung, Sprung, Luftsteuerung und Schwerkraft stehen im Bauteil
   **Character Movement** (Demo-Werte 1500 / 2000 / 8 / 700 / 0,35 / 1,75). Ändert sich `CrouchSpeed`, danach
   `Tools/bewegung_setup.py ducken` laufen lassen (Ducken-Blend-Spaces haben das Tempo eingebaut).
+- **Waffe ziehen/wegstecken:** die Ausrüsten-Zustände des Pakets laufen sofort durch (`Tools/bewegung_setup.py ausruesten [Rate]`, Rate 50),
+  sonst spielt das Paket eine Ganzkörper-Animation ohne Beine und die Figur gleitet. Ziehen der Waffe hält ESRPG kurz an.
 - **Sprung-Animation:** kommt nur aus dem Paket. An `BP_AshPlayerCharacter` sind ESRPGs `JumpAnims` leer und `DefaultJumpAnim` ohne
   Zeile, sonst spielt ESRPG eine zweite Sprung-Animation darüber.
 - **Kamera:** wie ESRPG (Handtest 12.10.: die Demo-Kamera war schlechter, auch wegen des Fadenkreuzes). Werte in der Tabelle

@@ -184,7 +184,7 @@ def walk_off():
         err(f"Probe-Figur dreht nicht in Laufrichtung ({yaw:.0f}°)")
     if d < st.get("walk_min", 300):
         err(f"nur {d:.0f} cm gegangen")
-    if amp_b < 5.0:
+    if amp_b < st.get("swing_min", 5.0):
         err(f"Körper-Fuß hebt sich kaum ({amp_b:.1f} cm) – Beine bewegen sich nicht")
     if GASP_FIG and gap and max(gap) > 25.0:
         err(f"Körper-Fuß bis {max(gap):.0f} cm neben dem Puppen-Fuß – Umrechnung stimmt nicht")
@@ -895,6 +895,20 @@ def after_roll_off():
 
 if PART == "rolle_bew":   # Handtest 12.10.: nach der Rolle spielt die Paket-Ausrüsten-Animation (ganzer Körper) -> Gleiten
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, walk_on), (8.5, roll_go)] +             [(8.6 + i * 0.2, stance_log()) for i in range(8)] +             [(10.3, walk_on), (10.31, lambda: st.update(walk_min=400)), (11.3, after_roll_off), (11.7, None)]   # 1 s nach der Rolle, vor der Wand
+def reselect(slot_name):
+    # Schnellleisten-Platz wählen, während die Figur läuft (Platz des Gegenstands oder ein leerer)
+    def fn():
+        pc, man = pcm()
+        hr = slot_rows(man.get_editor_property("PlayerHotbar"), 12)
+        i = hr.index(slot_name) if slot_name in hr else next(i for i, r in enumerate(hr) if not r or r == "None")
+        man.call_method("TryToSelectHotbarSlot_Server", (i,))
+    return fn
+
+
+if PART == "wechsel_bew":   # Handtest 12.10. (Fackel): Haltungswechsel im Laufen -> Paket-Ausrüsten-Zustand ohne Beine -> Gleiten
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, walk_on), (8.5, reselect("")), (8.6, lambda: st.update(walk_min=150, swing_min=20.0)),
+             (8.61, walk_on), (9.6, walk_off), (9.7, lambda: print(f"{TAG} Wechsel: {st.get('haltungen')}")), (10.0, None)]
+# (Wieder-Ziehen hält ESRPG die Figur ganz an -> kein Gleiten, nicht Teil der Prüfung)
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)

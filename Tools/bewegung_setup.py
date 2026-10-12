@@ -476,3 +476,22 @@ if PART == "neu_umrechnen":
     unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
     stray = [str(r.asset_name) for r in res if not str(r.asset_name).endswith("_MH")]
     print(TAG, "neu umgerechnet", len(res), "von", len(seqs), "unerwartete Namen", stray[:5])
+
+if PART == "ausruesten":
+    # Handtest 12.10. (Fackel): Haltungswechsel im Laufen spielte die Paket-Ausrüsten-Animation (ganzer Körper, keine Beine) -> Gleiten.
+    # Die Zustände BH-To-1H usw. laufen jetzt sofort durch (Abspielrate 50); ESRPG zeigt das Hantieren selbst. ausruesten [rate]
+    rate = float(sys.argv[2]) if len(sys.argv) > 2 else 50.0
+    abp = unreal.load_asset(B + "/ABP_AshBewegung")
+    done = []
+    for n in unreal.ObjectIterator(unreal.AnimGraphNode_SequencePlayer):
+        if n.get_outermost() != abp.get_outermost() or "TRASH" in n.get_path_name():
+            continue
+        node = n.get_editor_property("node")
+        seq = node.get_editor_property("sequence")
+        if seq and "quip_" in seq.get_name():   # Equip_ und Unequip_
+            node.set_editor_property("play_rate", rate)
+            n.set_editor_property("node", node)
+            done.append((n.get_outer().get_name(), seq.get_name(), n.get_editor_property("node").get_editor_property("play_rate")))
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "ausruesten", len(done), done)
