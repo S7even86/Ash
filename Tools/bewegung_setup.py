@@ -56,3 +56,57 @@ if PART == "probe":
     if abs(pn - pj) > 6.0 or bn < -2.0 or bn > 6.0:
         fail("Umrechnung: Becken oder Fuß falsch (Gewand/Zehenspitzen-Fehler wie 29.09.)")
     print(TAG, "probe OK")
+
+
+if PART == "umrechner":
+    # Muster create_retarget.py; Quelle = Kopie des Paket-IK-Rigs (UE5-Mannequin), Ziel = Epics IK_MH_IKRig
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    SRC, TGT = unreal.RetargetSourceOrTarget.SOURCE, unreal.RetargetSourceOrTarget.TARGET
+    manny = unreal.load_asset(V + "/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple")
+    mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    ik_mh = unreal.load_asset("/MetaHumanCharacter/Animation/Retargeting/IK_MH_IKRig")
+    if not eal.does_asset_exist(B + "/IK_AshManny"):
+        eal.duplicate_asset(V + "/Demo/Characters/Mannequins/Rigs/IK_Mannequin", B + "/IK_AshManny")
+    ik = unreal.load_asset(B + "/IK_AshManny")
+    rtg = unreal.load_asset(B + "/RTG_AshManny_To_MH") or at.create_asset("RTG_AshManny_To_MH", B, unreal.IKRetargeter, unreal.IKRetargetFactory())
+    rc = unreal.IKRetargeterController.get_controller(rtg)
+    rc.set_ik_rig(SRC, ik)
+    rc.set_ik_rig(TGT, ik_mh)
+    rc.set_preview_mesh(SRC, manny)
+    rc.set_preview_mesh(TGT, mh_mesh)
+    if rc.get_num_retarget_ops() == 0:
+        rc.add_default_ops()
+    rc.assign_ik_rig_to_all_ops(SRC, ik)
+    rc.assign_ik_rig_to_all_ops(TGT, ik_mh)
+    # Root Motion: Ziel-Wurzel root, sonst Becken auf Bodenhöhe (Gewand-Fehler 29.09.)
+    root_op = rc.get_op_controller(rc.get_index_of_op_by_name("Root Motion"))
+    root_op.set_source_root_bone("root")
+    root_op.set_target_root_bone("root")
+    root_op.set_target_pelvis_bone("pelvis")
+    rc.auto_map_chains(unreal.AutoMapChainType.FUZZY, True)
+    tc = unreal.IKRigController.get_controller(ik_mh)
+    for c in tc.get_retarget_chains():
+        if str(c.get_editor_property("chain_name")) == "Root":
+            rc.set_source_chain("None", "Root")
+    print(TAG, "Zuordnung", [f"{c.get_editor_property('chain_name')}<-{rc.get_source_chain(c.get_editor_property('chain_name'))}" for c in tc.get_retarget_chains()])
+    ik.modify()
+    rtg.modify()
+    eal.save_loaded_asset(ik, only_if_is_dirty=False)
+    eal.save_loaded_asset(rtg, only_if_is_dirty=False)
+    print(TAG, "umrechner OK")
+
+
+def retarget(paths, refs):
+    manny = unreal.load_asset(V + "/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple")
+    mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    rtg = unreal.load_asset(B + "/RTG_AshManny_To_MH")
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    data = [reg.get_assets_by_package_name(p)[0] for p in paths]
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, manny, mh_mesh, rtg, "", "", "", "_MH", MH, refs, False, True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    return res
+
+
+if PART == "probe_umrechnen":
+    r = retarget([V + "/Animation/Sequence/BH/Idle/AS_BH_Idle_Seq"], False)
+    print(TAG, "probe_umrechnen", [str(x.package_name) for x in r])
