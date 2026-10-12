@@ -67,4 +67,4 @@ Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfol
 - Überlebens-Handlungen (Holz hacken, Abbauen, Häuten, Essen, Schlafen) als Montagen in `DT_AshAnimations_Player`.
 - Fuß-Ausgleich für Hänge (für den MetaHuman).
 - GASP-Abbau: `Vendor/GASP`, Plugins, `AshGASPRotationMode`, Variable `Puppet`.
-- Koop-Prüfung (`koop_bew`) und Handtest.
+- Koop-Prüfung (`koop_bew`) und Handtest: https://claude.ai/artifact/HJKFGoWNsSfuGe1w1PyG9u (Sammlung `punkte`).
