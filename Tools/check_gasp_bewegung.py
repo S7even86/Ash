@@ -1652,6 +1652,58 @@ if PART.startswith("lenken"):
     STEPS = [(6.0, setup), (6.5, lenk_on("kamera")), (10.5, lenk_off), (11.0, lenk_on("a_d")), (14.0, lenk_off), (14.5, None)]
 
 
+# ---------- Waffen-Halterungen (Plan docs/superpowers/plans/2026-10-13-halterungen.md) ----------
+def holster():
+    return next((c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshHolster"), None)
+
+
+def hand_mesh(label):
+    # Modell des Hand-Gegenstands merken (erstes StaticMesh-Bauteil mit Modell) – Vergleichswert für die Halterung
+    def fn():
+        a = pawn().get_editor_property("UsableItemActor")
+        ms = [c.get_editor_property("static_mesh") for c in (a.get_components_by_class(unreal.StaticMeshComponent) if a else [])]
+        st.setdefault("hm", {})[label] = next((m.get_name() for m in ms if m), None)
+        if st["hm"][label] is None:
+            err(f"{label}: kein Modell in der Hand ({a.get_class().get_name() if a else 'nichts in der Hand'}, Leiste {slot_rows(pcm()[1].get_editor_property('PlayerHotbar'), 12)})")
+    return fn
+
+
+def slots_sind(label, want):
+    # want: je Platz Schlüssel aus hand_mesh, None = leer, "*" = egal
+    def fn():
+        h = holster()
+        if h is None:
+            err(f"{label}: kein Bauteil AshHolster an der Figur")
+            return
+        have = [m.get_name() if m else None for m in (list(h.get_editor_property("SlotMesh")) + [None] * 3)[:3]]
+        exp = [None if w is None else "*" if w == "*" else st.get("hm", {}).get(w) for w in want]
+        print(f"{TAG} {label}: Plätze {have} erwartet {exp} Wechsel {h.get_editor_property('Wechsel')} Hand {h.get_editor_property('HandKlasse')} Art {h.get_editor_property('HandArt')} ID {h.get_editor_property('HandID')} HM {h.get_editor_property('HandMesh')} IDs {list(h.get_editor_property('SlotID'))} AltNach {h.get_editor_property('AltNach')} AltArt {h.get_editor_property('AltArt')} Sel {pcm()[1].get_editor_property('SelectedHotbarSlot') if False else ''}")
+        if any(e != "*" and e != v for e, v in zip(exp, have)):
+            err(f"{label}: Plätze {have} statt {exp}")
+    return fn
+
+
+def aus_leiste(item):
+    # Gegenstand aus der Schnellleiste zurück ins Inventar
+    def fn():
+        pc, man = pcm()
+        inv, hb = pc.call_method("GetInventoryContainer_BPI"), man.get_editor_property("PlayerHotbar")
+        hb_rows = slot_rows(hb, 12)
+        if item in hb_rows:
+            inv.call_method("TryAddItemFromContainer", (hb, hb_rows.index(item), True))
+        if item in slot_rows(hb, 12):
+            err(f"{item} nicht aus der Schnellleiste genommen")
+    return fn
+
+
+if PART == "halter_belegung_bew":   # Task 2: Belegung auf dem Server (Hüfte links = zuletzt, bisherige nach rechts, Rücken, Fackel nie, Abgleich)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.9, hand_mesh("schwert")), (8.0, reselect("Weapon_Sword")), (9.6, slots_sind("Schwert weg", ["schwert", None, None])),
+             (9.7, equip("Tool_StoneHatchet")), (11.1, hand_mesh("beil")), (11.2, reselect("Tool_StoneHatchet")), (12.8, slots_sind("Beil weg", ["beil", "schwert", None])),
+             (12.9, equip("Weapon_WoodenSpear")), (14.3, hand_mesh("speer")), (14.4, reselect("Weapon_WoodenSpear")), (16.0, slots_sind("Speer weg", ["beil", "schwert", "speer"])),
+             (16.1, equip("Weapon_Torch")), (17.6, reselect("Weapon_Torch")), (19.2, slots_sind("Fackel weg", ["beil", "schwert", "speer"])),
+             (19.3, aus_leiste("Weapon_Sword")), (20.3, slots_sind("Schwert aus der Leiste", ["beil", None, "speer"])), (20.5, None)]
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()

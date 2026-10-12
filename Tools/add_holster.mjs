@@ -102,3 +102,129 @@ if (step("vars")) {
   await call("compile_blueprint", { blueprint: { refPath: H }, warnings_as_errors: false });
   console.log("ASH-HOLSTER vars", (await call("list_variables", { blueprint: { refPath: H } })).length);
 }
+
+const V = n => `(Variables|Default|Get${n})`;
+const D = n => `(Variables|Ash|Halterung|Get${n})`;
+const AT = (arr, i) => `(Utilities|Array|Get(acopy) ${V(arr)} ${i})`;
+const OK = x => `(Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName ${x}) "None")`;   // IsValid wird im Ablauf zum Verzweigungs-Makro (beendet den Ablauf)
+const OWNER = "(Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))";
+
+if (step("server")) {
+  await ensureVars(H, [["Gefunden", "bool"]]);
+  await writeFn(H, "ArtVon", [["Klasse", "string"], ["Art", "int", "out"]], `(fn ArtVon (Klasse)
+  ; Art je Klasse des Hand-Gegenstands (Liste aus bewegung_setup.py halterung_daten): 1 Hüfte, 2 Rücken, 3 Fackel, 0 keine
+  (bind i (Utilities|Array|FindItem ${D("ArtNamen")} Klasse))
+  (if (>= i 0)
+    (return (Utilities|Array|Get(acopy) ${D("ArtWerte")} i))
+    (else
+      (return 0))))`);
+  await writeFn(H, "SlotSetzen", [["I", "int"], ["Mesh", SM], ["Rel", XF], ["Bone", "name"], ["ID", "name"]], `(fn SlotSetzen (I Mesh Rel Bone ID)
+  (Utilities|Array|SetArrayElem ${V("SlotMesh")} I Mesh true)
+  (Utilities|Array|SetArrayElem ${V("SlotRel")} I Rel true)
+  (Utilities|Array|SetArrayElem ${V("SlotBone")} I Bone true)
+  (Utilities|Array|SetArrayElem ${V("SlotID")} I ID true))`);
+  await writeFn(H, "SlotLeeren", [["I", "int"]], `(fn SlotLeeren (I)
+  (CallFunction|SlotSetzen :I I))`);
+  await writeFn(H, "SlotKopie", [["Von", "int"], ["Nach", "int"]], `(fn SlotKopie (Von Nach)
+  (CallFunction|SlotSetzen :I Nach :Mesh ${AT("SlotMesh", "Von")} :Rel ${AT("SlotRel", "Von")} :Bone ${AT("SlotBone", "Von")} :ID ${AT("SlotID", "Von")}))`);
+  await call("compile_blueprint", { blueprint: { refPath: H }, warnings_as_errors: false });
+  await writeFn(H, "Belegen", [["Klasse", "string"], ["ID", "name"]], `(fn Belegen (Klasse ID)
+  ; Server, Hand-Gegenstand gewechselt: erst den Platz der neuen Waffe frei machen (NeuVon), dann die alte einhängen
+  ; (Hüfte: links = zuletzt, bisherige links wandert nach rechts; Rücken: eine). Fackel/sonstiges: nicht an den Körper.
+  (Variables|Default|SetNeuVon -1)
+  (if (and (!= ID "None") (== ${AT("SlotID", 2)} ID))
+    (Variables|Default|SetNeuVon 2)
+    (CallFunction|SlotLeeren :I 2))
+  (if (and (!= ID "None") (== ${AT("SlotID", 1)} ID))
+    (Variables|Default|SetNeuVon 1)
+    (CallFunction|SlotLeeren :I 1))
+  (if (and (!= ID "None") (== ${AT("SlotID", 0)} ID))
+    (Variables|Default|SetNeuVon 0)
+    (CallFunction|SlotLeeren :I 0))
+  (bind aa ${V("HandArt")})
+  (Variables|Default|SetAltNach -1)
+  (if (== aa 1)
+    (if (!= ${AT("SlotID", 0)} "None")
+      (CallFunction|SlotKopie :Von 0 :Nach 1))
+    (CallFunction|SlotSetzen :I 0 :Mesh ${V("HandMesh")} :Rel ${V("HandRel")} :Bone ${V("HandBone")} :ID ${V("HandID")})
+    (Variables|Default|SetAltNach 0))
+  (if (== aa 2)
+    (CallFunction|SlotSetzen :I 2 :Mesh ${V("HandMesh")} :Rel ${V("HandRel")} :Bone ${V("HandBone")} :ID ${V("HandID")})
+    (Variables|Default|SetAltNach 2))
+  (Variables|Default|SetAltMesh ${V("HandMesh")})
+  (Variables|Default|SetAltRel ${V("HandRel")})
+  (Variables|Default|SetAltBone ${V("HandBone")})
+  (Variables|Default|SetAltArt aa)
+  (bind art (CallFunction|ArtVon :Klasse Klasse))
+  (Variables|Default|SetNeuArt art)
+  (Variables|Default|SetHandArt art)
+  (Variables|Default|SetHandKlasse Klasse)
+  (Variables|Default|SetHandID ID)
+  (Variables|Default|SetHandMesh)
+  (Variables|Default|SetWechsel (+ ${V("Wechsel")} 1)))`);
+  await writeFn(H, "HandMerken", [["A", { class: "/Script/Engine.Actor" }], ["Mesh", { class: "/Script/Engine.SkeletalMeshComponent" }]], `(fn HandMerken (A Mesh)
+  ; Server: Modell (erstes StaticMesh-Bauteil mit Modell) und Lage zum Knochen des Anhänge-Sockels merken, solange der Gegenstand in der Hand ist
+  (bind bone (Components|SkinnedMesh|GetSocketBoneName :self Mesh :InSocketName (Actor|GetAttachParentSocketName :self A)))
+  (bind handxf (Transformation|GetSocketTransform :self Mesh :InSocketName bone))
+  (Variables|Default|SetGefunden false)
+  (for c (Actor|GetComponentsByClass :self A :ComponentClass "/Script/Engine.StaticMeshComponent")
+    (bind smc (Utilities|Casting|CastToStaticMeshComponent :Object c))
+    (bind m (Class|StaticMeshComponent|GetStaticMesh :self smc))
+    (if (and (not ${V("Gefunden")}) ${OK("m")})
+      (Variables|Default|SetGefunden true)
+      (Variables|Default|SetHandMesh m)
+      (Variables|Default|SetHandBone bone)
+      (Variables|Default|SetHandRel (Math|Transform|MakeRelativeTransform (Transformation|GetWorldTransform :self smc) handxf)))))`);
+  await writeFn(H, "Abgleich", [], `(fn Abgleich ()
+  ; Server: am Körper nur, was noch in der Schnellleiste liegt
+  (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)
+    (:then
+      (bind liste (Container|Items|GetItemList :self (Class|BPCharacterPlayer|GetHotbarContainer :self ${OWNER})))
+      (if (and (!= ${AT("SlotID", 0)} "None") (not (Utilities|Map|Contains liste ${AT("SlotID", 0)})))
+        (CallFunction|SlotLeeren :I 0))
+      (if (and (!= ${AT("SlotID", 1)} "None") (not (Utilities|Map|Contains liste ${AT("SlotID", 1)})))
+        (CallFunction|SlotLeeren :I 1))
+      (if (and (!= ${AT("SlotID", 2)} "None") (not (Utilities|Map|Contains liste ${AT("SlotID", 2)})))
+        (CallFunction|SlotLeeren :I 2)))
+    (:CastFailed)))`);
+  await writeFn(H, "ServerTakt", [], `(fn ServerTakt ()
+  (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)
+    (:then
+      (bind ch ${OWNER})
+      (bind a (Class|BPCharacterPlayer|GetUsableItemActor :self ch))
+      (bind klasse (Utilities|GetClassDisplayName :Class (Utilities|GetClass :Object a)))
+      (bind (ih) (Utilities|Struct|BreakSTRItemData (Class|BPCharacterPlayer|GetUsableItem :self ch)))
+      (bind (dt rn) (Utilities|Struct|BreakDataTableRowHandle ih))
+      ; Wechsel an der Gegenstands-Zeile erkennen: nach dem Wegstecken bleibt der (zerstörte) Hand-Akteur im ESRPG-Verweis
+      ; stehen, seine Klasse also auch – die Zeile ist dann None
+      (bind leer (== rn "None"))
+      (if (!= rn ${V("HandID")})
+        (CallFunction|Belegen :Klasse (select leer "None" klasse) :ID rn))
+      (if (not leer)
+        (CallFunction|HandMerken :A a :Mesh (Class|Character|GetMesh :self ch)))
+      (bind now (Utilities|Time|GetGameTimeinSeconds))
+      (if (> (- now ${V("AbgleichZeit")}) 0.5)
+        (Variables|Default|SetAbgleichZeit now)
+        (CallFunction|Abgleich)))
+    (:CastFailed)))`);
+  await compile(H);
+}
+
+if (step("ereignisse")) {
+  // Ereignis-Graph: Bauteil repliziert, Plätze auf 3 (Server), Takt (Server-Teil nur mit Autorität; lokaler Teil ab Task 3)
+  const graph = { refPath: `${H}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  const lokal = (await graphNames(H)).includes("Takt") ? "\n  (CallFunction|Takt)" : "";
+  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (Components|SetIsReplicated :ShouldReplicate true)
+  (if (Networking|HasAuthority :self (Components|GetOwner))
+    (CallFunction|SlotLeeren :I 2)
+    (CallFunction|SlotLeeren :I 1)
+    (CallFunction|SlotLeeren :I 0)
+    (Variables|Default|SetHandKlasse "None")))
+
+(event EventTick (DeltaSeconds)
+  (if (Networking|HasAuthority :self (Components|GetOwner))
+    (CallFunction|ServerTakt))${lokal})` });
+  await compile(H);
+}
