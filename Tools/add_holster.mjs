@@ -323,6 +323,40 @@ if (step("anzeige")) {
   await compile(H);
 }
 
+if (step("einstellung")) {
+  // „Waffen am Körper zeigen“ (nur dieser Rechner): Feld AshShowHolster in BP_AshSettingsSave (Slot AshSettings), jede Sekunde gelesen.
+  // ponytail: Lesen von der Platte 1×/s; besser später über BFL_AshSettings.ApplyAshValues an die Figuren schieben.
+  const SAVE = "/Game/Ash/Core/BP_AshSettingsSave.BP_AshSettingsSave";
+  if (!(await call("list_variables", { blueprint: { refPath: SAVE } })).includes("AshShowHolster"))
+    await call("add_variable", { blueprint: { refPath: SAVE }, name: "AshShowHolster", type_name: "bool" });
+  await call("compile_blueprint", { blueprint: { refPath: SAVE }, warnings_as_errors: false });
+  // Setzen für Menüzeile/Prüfung: BFL_AshSettings.SetShowHolster(bOn) merkt den Wert im Slot AshSettings
+  const BFL = "/Game/Ash/Core/BFL_AshSettings.BFL_AshSettings";
+  await writeFn(BFL, "SetShowHolster", [["bOn", "bool"]], `(fn SetShowHolster (bOn)
+  (bind s (CallFunction|LoadSettings))
+  (Class|BPAshSettingsSave|SetAshShowHolster :self s :AshShowHolster bOn)
+  (SaveGame|SaveGameToSlot s "AshSettings"))`);
+  await compile(BFL);
+  await writeFn(H, "EinstellungLesen", [], `(fn EinstellungLesen ()
+  (bind now ${NOW})
+  (if (> (- now ${V("ZeigenZeit")}) 1.0)
+    (Variables|Default|SetZeigenZeit now)
+    (bind s (Class|BFLAshSettings|LoadSettings))
+    (Variables|Default|SetZeigen (Class|BPAshSettingsSave|GetAshShowHolster :self s))))`);
+  await writeFn(H, "Takt", [], `(fn Takt ()
+  (if (== (Utilities|Array|Length ${V("Teile")}) 4)
+    (if (!= ${V("Wechsel")} ${V("LetzterWechsel")})
+      (CallFunction|Start))
+    (if (and ${V("ZiehOffen")} (>= ${NOW} ${V("TZiehStart")}))
+      (Variables|Default|SetZiehOffen false)
+      (CallFunction|ZiehStarten))
+    (CallFunction|EinstellungLesen)
+    (CallFunction|Anzeigen)
+    (CallFunction|HandSicht)
+    (CallFunction|IKRechnen)))`);
+  await compile(H);
+}
+
 if (step("ereignisse")) {
   // Ereignis-Graph: Bauteil repliziert, Plätze auf 3 (Server), Takt (Server-Teil nur mit Autorität; lokaler Teil ab Task 3)
   const graph = { refPath: `${H}:EventGraph` };

@@ -1877,6 +1877,36 @@ if PART == "halter_rechts_bew":   # Task 4: Ziehen von der rechten und linken H�
             [(16.85, ik_end("Ziehen linke Hüfte")), (17.0, None)]
     STEPS.sort(key=lambda x: x[0])
 
+def holster_einstellung(on):
+    # Einstellung „Waffen am Körper zeigen“ über BFL_AshSettings.SetShowHolster (wie die Menüzeile); ursprünglichen Wert merken
+    def fn():
+        GS = unreal.GameplayStatics
+        s = GS.load_game_from_slot("AshSettings", 0)
+        st.setdefault("holster_alt", s.get_editor_property("AshShowHolster") if s else True)
+        bfl = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BFL_AshSettings").generated_class())
+        bfl.call_method("SetShowHolster", (world(), st["holster_alt"] if on is None else on))
+    return fn
+
+
+def chk_aus(hp, label):
+    if any(any(v for v in x[4][:3]) for x in hp):
+        err(f"{label}: Modelle am Körper trotz Einstellung aus ({[x[4] for x in hp if any(x[4][:3])][:2]})")
+    if not any(x[1] and "Equip_BH-To-1H" in x[1] for x in hp):
+        err(f"{label}: Zieh-Bewegung fehlt bei Einstellung aus")
+
+
+def chk_an(hp, label):
+    if not any(x[4][0] == st.get("hm", {}).get("schwert") for x in hp):
+        err(f"{label}: Schwert hängt nach Einstellung an nicht wieder an der Hüfte ({hp[-1][4] if hp else None})")
+
+
+if PART == "halter_einstellung_bew":   # Task 5: Einstellung aus -> nichts am Körper, Bewegung bleibt; wieder an -> sichtbar
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, hand_mesh("schwert")), (8.1, reselect("Weapon_Sword")), (9.8, holster_einstellung(False)),
+             (11.4, halter_start("Einstellung aus")), (11.4, reselect("Weapon_Sword"))] + probes(11.4, 1.5) + [(12.95, halter_auswerten(chk_aus)),
+             (13.0, reselect("Weapon_Sword")), (14.6, holster_einstellung(None)), (16.2, halter_start("Einstellung wieder an"))] + probes(16.2, 0.3) + \
+            [(16.55, halter_auswerten(chk_an)), (16.7, None)]
+    STEPS.sort(key=lambda x: x[0])
+
 
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
