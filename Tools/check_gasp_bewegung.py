@@ -1019,6 +1019,21 @@ if PART == "kombo_bew":   # Teilprojekt A: drei Klicks -> Paket-Angriffe 1, 2, 3
         clicks += [(t - 0.01, kombo_flags(f"vor Klick {i + 1}")), (t, swing), (t + 0.05, kombo_flags(f"nach Klick {i + 1}")), (t + 0.12, swing_release)]
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.9, lambda: st.update(kombo=[]))] + clicks +             [(t / 10.0, kombo_watch) for t in range(80, 115)] + [(11.6, kombo_end), (12.0, None)]
     STEPS.sort(key=lambda x: x[0])
+def kombo_frueh_end():
+    # A+ „Eingabe merken“ (Fahrplan §11): Klick VOR dem Weiter-Fenster -> ESRPG merkt ihn (TryContinueAttack) und spielt Angriff 2
+    k = st.pop("kombo")
+    names = [x.split("@")[0] for x in k]
+    print(f"{TAG} Kombo früh geklickt: {names}")
+    if names[:2] != ["AS_1H_Attack_01_Seq_MH", "AS_1H_Attack_02_Seq_MH"]:
+        err(f"Früher Klick wird nicht gemerkt (gesehen {names})")
+
+
+if PART == "kombo_frueh_bew":   # A+: zweiter Klick 0,2 s nach dem ersten (vor dem Weiter-Fenster), keiner danach
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.9, lambda: st.update(kombo=[])), (8.0, swing), (8.08, swing_release), (8.2, swing), (8.28, swing_release)] + \
+            [(t / 10.0, kombo_watch) for t in range(80, 105)] + [(10.6, kombo_frueh_end), (10.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 def frei_on():
     # in die freieste Richtung laufen (Testgelände: Wände/Tische), Blick dorthin (ESRPG sprintet nur vorwärts)
     st["sprint"] = True   # ESRPG sprintet nur vorwärts -> in Blickrichtung (watch)
