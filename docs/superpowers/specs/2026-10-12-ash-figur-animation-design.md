@@ -37,9 +37,12 @@ Reihenfolge der Pose im AnimGraph:
 7. **Tod**: lebt nicht → Paket-Tod-Animation, letzte Pose halten
 8. **Ich-Sicht-Kette** (Hand-IK/Drehung wie bisher), Funktionen `SetFPHand`/`SetFPHandRot` ziehen um
 
-**Bauweg:** Unser Werkzeug (Unreal MCP) kann in ABPs keine neuen Zustände anlegen oder kopieren. Schritte 3–8 werden daher
-**auf der obersten AnimGraph-Ebene** gebaut (Weichen nach Haltung/Zustand, Blend-Space-, Sequenz- und Aim-Offset-Knoten, Slots,
-Layered Blend), wie schon das Ducken. Übergänge sind Überblendzeiten statt Zustände.
+**Bauweg (Nachtrag, S7even 12.10. bestätigt):** Unser Werkzeug kann in ABPs keine Zustände anlegen oder kopieren, und ESRPGs
+Haltungs-Teil ist tief verschachtelt (eigene Zustandsmaschine je Gegenstand). Schritte 3–8 laufen darum **vorübergehend als
+„Jess-Schicht“**: `ABP_AshJessSchicht` = abgespeckte Kopie von `ABP_AshPlayer_MH`, als Linked Anim Graph **hinter** der
+Paket-Pose (Eingang = Paket-Pose, Ausgang = Pose mit Schwimmen, Haltung 3/Block/Zielen, Blick-Versatz, Tod). Sie löst keine
+Animationen aus und wird in Teilprojekt C Teil für Teil durch Paket-Animationen ersetzt, bis sie wegfällt. Chef ist
+`ABP_AshFigur`. Die Ich-Sicht-Hände (`SetFPHand`) sind seit 02.10. ohne Wirkung (schlichte Ich-Sicht) und ziehen nicht um.
 
 **Daten:** Eine Funktion je Bild (`AshUpdate`) liest Tempo, Richtung, Luft, Ducken, Schwimmen, Haltung (`AshHaltung` 0/1/2/3),
 Zielen, Blocken, Leben, Ich-Sicht und Blickwinkel. Quellen: Ash-Figur, Bewegungs-Komponente, ESRPG-Zustände über dieselben
