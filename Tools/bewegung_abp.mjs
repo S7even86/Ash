@@ -21,7 +21,9 @@ const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if
 const link = async (a, ao, an, b, bi, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ao.output_pins, an)), input_pin: pin(b, "in", idx(bi.input_pins, bn)) });
 
 // Eigene Bewegung (Plan docs/superpowers/plans/2026-10-12-eigene-bewegung-survival-pack.md), Blueprint-Schritte per DSL.
-// Aufruf (Ash-Editor offen, kein Play): node Tools/bewegung_abp.mjs lesen|bewegung|ducken_weiche|haltung|einbau|puppe_raus
+// Aufruf (Ash-Editor offen, kein Play): node Tools/bewegung_abp.mjs <schritt>
+// Bau-Reihenfolge: haltung_var, bewegung, ducken_weiche, fussik_aus (ABP_AshBewegung); haltung, einbau, reihenfolge_raus (Körper/Figur)
+// Hilfen: lesen [bp], typen <filter> (G=Graph), dsl <graph-pfad>, wege <regex>, suche <bp> <titel>
 const ABP = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshBewegung.ABP_AshBewegung";
 const BODY = "/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH.ABP_AshPlayer_MH";
 const step = process.argv[2];
@@ -131,10 +133,97 @@ async function ducken_weiche() {
   console.log("ASH-BEW ducken_weiche: eingebaut, kompiliert");
 }
 
+// Körper-ABP: AshHaltung jedes Bild aus ESRPGs Stance (Werte gelesen 12.10.: COMMON 0, SWORD 1, TOOL 2, STONE 7, SPEAR 8,
+// TWO_HANDED 9, POLEARM 10, TORCH 16). 0 bloß, 1 einhändig, 2 zweihändig, 3 = ESRPG-Arme (Bogen, Schaufel, Essen, ...).
+// AshFindPuppet behält Namen und Aufrufstelle, sucht aber keine Puppe mehr. Blocken/Zielen laufen in ESRPGs Haltungsschicht
+// (Block-Schleife setzt IsBlocking) -> dann auch bei Haltung 1/2 die ESRPG-Arme (kampf_bew 12.10.).
+const ONE = [1, 2, 7, 16], TWO = [8, 9, 10];
+async function haltung() {
+  const fg = { refPath: `${BODY}:AshFindPuppet` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  const eq = n => `(Utilities|Enum|Equal(Enum) (Variables|Default|GetStance) (Utilities|Enum|BytetoEnumE_Stance ${n}))`;
+  const any = ns => ns.map(eq).reduce((a, b) => `(or ${a} ${b})`);   // DSL-or nimmt genau 2 Argumente
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshFindPuppet ()
+  (Variables|Default|SetAshUseStanceLayer (Variables|Default|GetIsMontagePlaying))
+  (Variables|Default|SetAshHaltung (select ${eq(0)} 0 (select ${any(ONE)} 1 (select ${any(TWO)} 2 3))))
+  (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (Variables|Default|GetShouldBlocking) (Variables|Default|GetShouldAiming)))))` });
+  await call("compile_blueprint", { blueprint: { refPath: BODY }, warnings_as_errors: false });
+  console.log(await call("read_graph_dsl", { graph: fg }));
+}
+
+// Körper-ABP: RetargetPoseFromMesh (GASP-Puppe) raus, Linked Anim Graph ABP_AshBewegung speist den Zwischenspeicher
+// 'GASPPose' (Name bleibt, damit Schwimm-Weiche/Arm-Schicht unverändert bleiben). Tag 'AshBewegung' setzt bewegung_setup.py tag.
+async function einbau() {
+  const graph = { refPath: `${BODY}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const rt = nodes.find(n => /RetargetPoseFromMesh/.test(n.refPath));
+  if (!rt) { console.log("ASH-BEW einbau: schon eingebaut"); return; }
+  const rti = await info(rt);
+  const target = rti.output_pins[0].connected_pins[0].node;      // SaveCachedPose 'GASPPose'
+  const ti = await info(target);
+  for (const p of rti.input_pins) for (const c of p.connected_pins || []) if (!/AnimGraphNode/.test(c.node.refPath)) await call("delete_node", { node: c.node });
+  await call("delete_node", { node: rt });
+  const lag = await call("create_node", { graph, type_id: "Animation|LinkedAnimGraphs|ABP_AshBewegung-LinkedAnimGraph", pos: rti.position });
+  const li = await info(lag);
+  console.log("ASH-BEW Linked-Pins", li.input_pins.map(p => p.name).join(","), "->", target.refPath.split(".").pop());
+  await link(lag, li, li.output_pins[0].name, target, ti, ti.input_pins[0].name);
+  await call("compile_blueprint", { blueprint: { refPath: BODY }, warnings_as_errors: false });
+  console.log("ASH-BEW einbau: Linked Anim Graph statt Puppe, kompiliert");
+}
+
+// AshGASPMove (Figur): nur den Puppen-Reihenfolge-Aufruf entfernen, Ausführungs-Kette dahinter schließen; Souls-Drehung bleibt.
+const CHAR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+async function reihenfolge_raus() {
+  const graph = { refPath: `${CHAR}:AshGASPMove` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  let tick = null;
+  for (const n of nodes) { const i = await info(n); if (/AddTickPrerequisiteComponent/.test(i.type_id)) tick = [n, i]; }
+  if (!tick) { console.log("ASH-BEW reihenfolge_raus: schon entfernt"); return; }
+  const [tn, ti] = tick;
+  const execIn = ti.input_pins.find(p => p.type_id === "exec" || p.name === "execute").connected_pins?.[0];
+  const execOut = ti.output_pins.find(p => p.type_id === "exec" || p.name === "then").connected_pins?.[0];
+  for (const p of ti.input_pins) for (const c of p.connected_pins || []) {
+    const ci = await info(c.node);
+    if (/GASPPuppet/.test(ci.type_id)) await call("delete_node", { node: c.node });
+  }
+  await call("delete_node", { node: tn });
+  if (execIn && execOut) await call("connect_pins", { output_pin: execIn, input_pin: execOut });
+  await call("compile_blueprint", { blueprint: { refPath: CHAR }, warnings_as_errors: false });
+  console.log("ASH-BEW reihenfolge_raus: entfernt, Kette", !!execIn, !!execOut);
+}
+
+// Fuß-Ausgleich des Pakets (Control Rig, tastet den Boden ab) überbrücken: Slot -> Ausgang direkt; Knoten bleibt liegen
+async function fussik_aus() {
+  const graph = { refPath: `${ABP}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const root = nodes.find(n => /AnimGraphNode_Root_0$/.test(n.refPath));
+  const slot = nodes.find(n => /AnimGraphNode_Slot_0$/.test(n.refPath));
+  const [ri, si] = await Promise.all([root, slot].map(info));
+  if (/Slot_0$/.test(ri.input_pins[0].connected_pins?.[0]?.node?.refPath ?? "")) { console.log("ASH-BEW fussik_aus: schon überbrückt"); return; }
+  await link(slot, si, si.output_pins[0].name, root, ri, ri.input_pins[0].name);
+  await call("compile_blueprint", { blueprint: { refPath: ABP }, warnings_as_errors: false });
+  console.log("ASH-BEW fussik_aus: Control Rig überbrückt");
+}
+
 if (step === "bewegung") await bewegung();
+else if (step === "fussik_aus") await fussik_aus();
+else if (step === "reihenfolge_raus") await reihenfolge_raus();
+else if (step === "einbau") await einbau();
+else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (step === "knoten") for (const n of process.argv.slice(3)) console.log(JSON.stringify(await info({ refPath: `${ABP}:${n}` })).slice(0, 1500));
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche"].includes(step)) throw new Error("Schritt fehlt");
-if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus"].includes(step)) throw new Error("Schritt fehlt");
+if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
+if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));
+if (step === "suche") { for (const g of (await call("list_graphs", { blueprint: { refPath: process.argv[3] } }))) { const ns = await call("find_nodes", { graph: g, title: process.argv[4] }); if (ns.length) console.log(g.refPath.split(":").pop(), ns.length); } }
+if (step === "wege") {
+  const graph = { refPath: `${BODY}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  for (const n of nodes) {
+    const name = n.refPath.split(".").pop();
+    if (!new RegExp(process.argv[3]).test(name)) continue;
+    const i = await info(n);
+    console.log(name, i.type_id, "| IN", i.input_pins.map(p => p.name + "<-" + (p.connected_pins || []).map(c => c.node.refPath.split(".").pop()).join("+")).filter(x => !x.endsWith("<-")).join(" "), "| OUT", i.output_pins.map(p => p.name + "->" + (p.connected_pins || []).map(c => c.node.refPath.split(".").pop()).join("+")).join(" "));
+  }
+}

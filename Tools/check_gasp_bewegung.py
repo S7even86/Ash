@@ -22,7 +22,9 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
     les.load_level(MAP)
 SPIKE = unreal.load_asset("/Game/Ash/Dev/Spike/GASP/BP_AshSpike_GASPChar").generated_class()
 NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
-WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal", "wasser_neu_normal") or PART.endswith("_figur") else SPIKE
+# Teile *_bew (Plan 2026-10-12-eigene-bewegung): echte Figur ohne GASP-Puppe, Bewegung aus ABP_AshBewegung (Linked Anim Graph)
+BEW = PART.endswith("_bew")
+WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal", "wasser_neu_normal") or PART.endswith("_figur") or BEW else SPIKE
 # Teile *_figur (Task 4+): echte Spielfigur mit Mischform -> dieselben GASP-Erwartungen wie bei der Probe-Figur
 GASP_FIG = WANT == SPIKE or PART.endswith("_figur")
 # Task 3: Probe-Figur, Körper aber mit der echten Kopie ABP_AshPlayer_MH (Klasse nur für den Lauf am Bauteil gesetzt)
@@ -72,6 +74,14 @@ def setup():
             except Exception as e:
                 print(f"{TAG} Körper-ABP Puppe nicht lesbar: {e}")
             print(f"{TAG} Puppe {pp.get_skinned_asset().get_name()} ABP {pp.get_anim_instance().get_class().get_name()} sichtbar {pp.is_visible()} versteckt {pp.get_editor_property('hidden_in_game')}")
+    if BEW:
+        if pp:
+            err("GASP-Puppe noch an der Figur")
+        bai = p.get_editor_property("mesh").get_anim_instance()
+        linked = bai.get_linked_anim_graph_instance_by_tag("AshBewegung")
+        print(f"{TAG} Bewegung: Haltung {bai.get_editor_property('AshHaltung')}, verknüpftes ABP {linked.get_class().get_name() if linked else None}")
+        if not linked or "ABP_AshBewegung" not in linked.get_class().get_name():
+            err("ABP_AshBewegung nicht verknüpft")
     if PART in NEW_ABP_PARTS:
         p.get_editor_property("mesh").set_anim_instance_class(NEW_ABP)
         print(f"{TAG} Körper-ABP für den Lauf: {p.get_editor_property('mesh').get_anim_instance().get_class().get_name()}")
@@ -94,6 +104,29 @@ def pose():
     ball = min(body.get_socket_location("ball_l").z, body.get_socket_location("ball_r").z) - ground
     tilt = body.get_socket_location("foot_l").z - body.get_socket_location("ball_l").z
     print(f"{TAG} Stand: Becken {pel:.1f} cm, Fußballen {ball:.1f} cm über dem Boden, Knöchel {tilt:.1f} cm über dem Ballen")
+    root = body.get_socket_location("root").z - ground
+    print(f"{TAG} Stand: Wurzel {root:.1f} cm, Knie l {body.get_socket_location('calf_l').z - ground:.1f}, Fuß l {body.get_socket_location('foot_l').z - ground:.1f}, "
+          f"Ballen l/r {body.get_socket_location('ball_l').z - ground:.1f}/{body.get_socket_location('ball_r').z - ground:.1f}")
+    if BEW:
+        h = body.get_anim_instance().get_editor_property("AshHaltung")
+        seq = unreal.load_asset(f"/Game/Ash/Characters/Animations/Bewegung/MH/AS_{ {1: '1H', 2: '2H'}.get(h, 'BH') }_Idle_Seq_MH")
+        li = body.get_anim_instance().get_linked_anim_graph_instance_by_tag("AshBewegung")
+        vals = {}
+        for v in ("GroundSpeed(Length)", "Is In Air", "Should Move", "Is Locomotion", "Current Weapon", "AshIsCrouching", "Velocity"):
+            try:
+                vals[v] = li.get_editor_property(v)
+            except Exception as e:
+                vals[v] = f"? {e}"[:60]
+        print(f"{TAG} Bewegungs-ABP Werte {vals}, Schwimmen {body.get_anim_instance().get_editor_property('IsSwimming')}")
+        print(f"{TAG} Haltung {h}, Stance {body.get_anim_instance().get_editor_property('Stance')}, Vergleich mit {seq.get_name()}")
+        def cz(bone):
+            xf = unreal.Transform()
+            for n in reversed(list(unreal.AnimationLibrary.find_bone_path_to_root(seq, bone))):
+                xf = unreal.MathLibrary.compose_transforms(unreal.AnimationLibrary.get_bone_pose_for_time(seq, n, 0.0, False), xf)
+            return xf.translation.z
+        comp = {b: body.get_socket_transform(b, unreal.RelativeTransformSpace.RTS_COMPONENT).translation.z for b in ("pelvis", "thigh_l", "calf_l", "foot_l", "ball_l")}
+        print(f"{TAG} Vergleich Komponente/Animation: " + ", ".join(f"{b} {comp[b]:.1f}/{cz(b):.1f}" for b in comp) +
+              f"; Körper-Mesh z {body.get_editor_property('relative_location').z:.1f}, Maßstab {body.get_editor_property('relative_scale3d').z:.2f}")
     st["pose"] = (pel, ball, tilt)
     if ball < -2.0:
         err(f"Fuß steckt {-ball:.1f} cm im Boden")
@@ -147,7 +180,7 @@ def walk_off():
     st["walk_fps"] = fps
     yaw = p.get_actor_rotation().yaw
     print(f"{TAG} Blickrichtung Figur nach dem Gehen: {yaw:.0f}° (Kamera 0°, Laufrichtung 90°)")
-    if GASP_FIG and abs(yaw - 90.0) > 20.0:
+    if (GASP_FIG or BEW) and abs(yaw - 90.0) > 20.0:
         err(f"Probe-Figur dreht nicht in Laufrichtung ({yaw:.0f}°)")
     if d < 300:
         err(f"nur {d:.0f} cm gegangen")
@@ -209,6 +242,7 @@ def watch(dt):
     if "lenk" in st:
         lenk_watch(p, body, dt)
     hand_watch(body)
+    run_watch(p, body)
     steps_watch()
     koop_watch()
     if "raus" in st:
@@ -428,6 +462,13 @@ def hand_off(label):
         except Exception:
             pass
         key = label
+        if BEW:
+            ai = pawn().get_editor_property("mesh").get_anim_instance()
+            h, has = ai.get_editor_property("AshHaltung"), ai.get_editor_property("AshHasItem")
+            print(f"{TAG} {label}: Haltung {h}, ESRPG-Arme {has}")
+            if h != 3 or not has:
+                err(f"{label}: erwartet Haltung 3 mit ESRPG-Armen")
+            return
         if PART.endswith("_normal"):
             cmp[key] = mean
             json.dump(cmp, open(CMP, "w"))
@@ -688,11 +729,58 @@ def koop_off():
         err(f"koop: Mitspieler springt {max(jumps):.0f} cm in einem Bild")
 
 
-if PART == "koop_figur":
+if PART in ("koop_figur", "koop_bew"):
     STEPS = [(6.0, setup), (7.0, koop_on), (10.0, koop_off), (10.5, lenk_on("a_d")), (13.5, lenk_off), (14.0, None)]
-if PART == "tod_figur":
+# ---- Teil "rennen_figur" (Handtest 12.10.: „zu viel Schwung, zu weit vorgelehnt, Arme übertrieben“): 3 s rennen (ESRPG-Lauftempo),
+# je Bild Vorlage des Oberkörpers (Becken -> Hals, Grad aus der Senkrechten in Laufrichtung) und Armschwung (Hand vor/zurück zum Becken)
+# für MetaHuman-Körper und GASP-Puppe -> verstärkt die Umrechnung GASPs Stil?
+def run_on():
+    st["runm"] = []
+    walk_on()
+
+
+def run_watch(p, body):
+    if "runm" not in st or not st.get("walk"):
+        return
+    pp = puppet(p)
+    if not pp:
+        return
+    fwd = p.get_velocity()
+    fl = (fwd.x ** 2 + fwd.y ** 2) ** 0.5
+    if fl < 100:
+        return
+    fx, fy = fwd.x / fl, fwd.y / fl
+
+    def m(c, neck, hand, pel):
+        v = c.get_socket_location(neck) - c.get_socket_location(pel)
+        lean = unreal.MathLibrary.radians_to_degrees(unreal.MathLibrary.atan2(v.x * fx + v.y * fy, v.z))
+        h = c.get_socket_location(hand) - c.get_socket_location(pel)
+        return lean, h.x * fx + h.y * fy, c.get_socket_location(neck).z - c.get_socket_location(pel).z
+    st["runm"].append((m(body, "neck_01", "hand_r", "pelvis"), m(pp, "neck_01", "hand_r", "pelvis"), (fl)))
+
+
+def run_off():
+    walk_off()
+    r = st.pop("runm")
+    if not r:
+        err("rennen: keine Messwerte")
+        return
+    def stats(i):
+        lean = [x[i][0] for x in r]
+        arm = [x[i][1] for x in r]
+        tor = [x[i][2] for x in r]
+        return sum(lean) / len(lean), max(arm) - min(arm), sum(tor) / len(tor)
+    b, g = stats(0), stats(1)
+    sp = sum(x[2] for x in r) / len(r)
+    print(f"{TAG} rennen ({sp:.0f} cm/s): Vorlage Körper {b[0]:.1f}° / Puppe {g[0]:.1f}°, Armschwung Körper {b[1]:.0f} cm / Puppe {g[1]:.0f} cm "
+          f"(Oberkörperlänge Körper {b[2]:.0f} / Puppe {g[2]:.0f} cm)")
+
+
+if PART in ("rennen_figur", "rennen_bew"):
+    STEPS = [(6.0, setup), (6.5, run_on), (9.5, run_off), (10.0, None)]
+if PART in ("tod_figur", "tod_bew"):
     STEPS = [(6.0, setup), (7.0, die), (9.5, dead_check), (10.0, None)]
-if PART == "schritte_figur":
+if PART in ("schritte_figur", "schritte_bew"):
     STEPS = [(6.0, setup), (6.8, steps_on), (9.8, steps_off), (10.2, None)]
 def lock_rot(on):
     # ESRPG sperrt die Drehung über ShouldUpdateCharacterRotation (z. B. Sitzen/Schlafen) – dann darf sich die Figur nicht drehen
@@ -713,7 +801,7 @@ def lock_check():
         err(f"souls gesperrt: Figur dreht trotz Sperre ({d:.0f}°)")
 
 
-if PART == "souls_figur":
+if PART in ("souls_figur", "souls_bew"):
     STEPS = [(6.0, setup), (6.2, lock_rot(True)), (6.3, side_on), (7.3, lock_check), (7.4, lock_rot(False)),
              (7.6, side_on), (9.1, side_check("frei", False)),
              (9.6, aim(True)), (10.1, side_on), (11.6, side_check("zielen", True)), (11.7, aim(False)),
@@ -721,10 +809,10 @@ if PART == "souls_figur":
              (14.6, lock(True)), (15.1, side_on), (16.6, side_check("anvisieren", True)), (16.7, lock(False)), (17.1, None)]
 if PART in ("haltung", "haltung_normal", "haltung_figur"):
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, hand_on), (8.5, walk_on), (11.5, walk_off), (11.6, hand_off("Fackel gehen")), (12.0, None)]
-if PART in ("kampf", "kampf_normal", "kampf_figur"):
+if PART in ("kampf", "kampf_normal", "kampf_figur", "kampf_bew"):
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, swing), (8.15, swing_release), (9.8, swing_end),
              (10.5, block_on), (12.0, block_check), (12.5, None)]
-if PART in ("wasser_neu", "wasser_neu_normal", "wasser_neu_figur"):
+if PART in ("wasser_neu", "wasser_neu_normal", "wasser_neu_figur", "wasser_neu_bew"):
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, swim_pose), (11.5, back_to_land),
              (14.0, lambda: stand_report("nachher")), (14.1, wasser_end), (14.5, None)]
 if PART in ("wasser", "wasser_normal"):
@@ -732,6 +820,22 @@ if PART in ("wasser", "wasser_normal"):
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, lambda: stand_report("im Wasser")),
              (11.2, swim_out(d)), (17.0, swim_out_end), (17.5, back_to_land), (19.5, lambda: stand_report("nachher")), (19.6, wasser_end),
              (20.0, None)]
+def unequip():
+    # leere Hände: einen leeren Schnellleisten-Platz wählen
+    pc, man = pcm()
+    hr = slot_rows(man.get_editor_property("PlayerHotbar"), 12)
+    free = next((i for i, r in enumerate(hr) if not r or r == "None"), None)
+    print(f"{TAG} Schnellleiste {hr}, leerer Platz {free}")
+    if free is not None:
+        man.call_method("TryToSelectHotbarSlot_Server", (free,))
+
+
+if PART == "stehen_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (8.0, pose), (8.5, None)]
+if PART == "ducken_bew":
+    STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
+if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, hand_on), (8.5, walk_on), (11.5, walk_off), (11.6, hand_off("Bogen gehen")), (12.0, None)]
 if PART.startswith("lenken"):
     STEPS = [(6.0, setup), (6.5, lenk_on("kamera")), (10.5, lenk_off), (11.0, lenk_on("a_d")), (14.0, lenk_off), (14.5, None)]
 
@@ -776,7 +880,7 @@ def tick(dt):
 cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
 SEC = ("Editor", "LevelEditor", "PlayIn")
 st["before"] = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
-cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART == "koop_figur" else {"PlayNumberOfClients": 1})))
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART in ("koop_figur", "koop_bew") else {"PlayNumberOfClients": 1})))
 
 
 def restore():

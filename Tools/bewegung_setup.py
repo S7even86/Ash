@@ -215,3 +215,55 @@ if PART == "ducken":
         bs.modify()
         eal.save_loaded_asset(bs, only_if_is_dirty=False)
         print(TAG, dst, len(samples), "Proben, Ducken-Tempo", cs)
+
+if PART == "tag":
+    # Tag am Linked-Anim-Graph-Knoten im Körper-ABP -> GetLinkedAnimGraphInstanceByTag("AshBewegung") in den Prüfungen
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH")
+    ns = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_LinkedAnimGraph)
+          if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name() and n.get_outer().get_name() == "AnimGraph"]
+    if len(ns) != 1:
+        fail(f"Linked Anim Graph nicht eindeutig: {[n.get_name() for n in ns]}")
+    ns[0].set_editor_property("tag", "AshBewegung")
+    print(TAG, ns[0].get_name(), "Tag", ns[0].get_editor_property("tag"), "Klasse", ns[0].get_editor_property("node").export_text()[:200])
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+
+if PART == "puppe_raus":
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    handles = sub.k2_gather_subobject_data_for_blueprint(bp)
+    for h in handles:
+        o = unreal.SubobjectDataBlueprintFunctionLibrary.get_object(unreal.SubobjectDataBlueprintFunctionLibrary.get_data(h))
+        if o and o.get_name().startswith("GASPPuppet"):
+            n = sub.delete_subobject(handles[0], h, bp)
+            print(TAG, "GASPPuppet entfernt", n)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    left = [unreal.SubobjectDataBlueprintFunctionLibrary.get_object(unreal.SubobjectDataBlueprintFunctionLibrary.get_data(h)) for h in sub.k2_gather_subobject_data_for_blueprint(bp)]
+    print(TAG, "Bauteile", [o.get_name() for o in left if o])
+
+if PART == "messen":
+    for n in sys.argv[2:]:
+        pel, ball = measure(unreal.load_asset(MH + "/" + n))
+        print(TAG, f"{n}: Becken {pel:.1f}, Fußballen min {ball:.1f}")
+
+if PART == "koerperhoehe":
+    # Stellknopf Fußhöhe: Körper-Mesh relativ zur Kapsel (ESRPG -97). Paket-Füße sanken mit -97 ~2,5 cm ein (12.10.).
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    cdo = unreal.get_default_object(bp.generated_class())
+    m = cdo.get_editor_property("mesh")
+    loc = m.get_editor_property("relative_location")
+    if len(sys.argv) > 2:
+        loc.z = float(sys.argv[2])
+        m.set_editor_property("relative_location", loc)
+        bp.modify()
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "Körper-Mesh z", unreal.get_default_object(bp.generated_class()).get_editor_property("mesh").get_editor_property("relative_location").z)
+
+if PART == "fusshub":
+    for n in sys.argv[2:]:
+        seq = unreal.load_asset(MH + "/" + n)
+        L = seq.get_play_length()
+        zs = [component_z(seq, "foot_l", L * i / 20.0) for i in range(21)]
+        print(TAG, f"{n}: Fuß l {min(zs):.1f}..{max(zs):.1f} cm, Länge {L:.2f} s")
