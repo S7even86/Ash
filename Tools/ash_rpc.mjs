@@ -25,6 +25,7 @@ function mcp(toolset, tool, args) {
 }
 
 function snapshot() {
+  execFileSync("node", ["-e", "setTimeout(()=>0,400)"]);   // Oberflächen-Baum frischt alle ~100 ms auf (12.10.: sonst veraltete Zeilen)
   mcp(SLATE, "Observe", { ref: "", maxDepth: 120 });
   return String(mcp(SLATE, "Snapshot", { ref: "", maxDepth: 120 })).split(/\r?\n/);
 }
@@ -50,7 +51,20 @@ unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets(
   if (!nodes?.length) throw new Error(`ASH-RPC: Ereignis ${eventName} nicht im EventGraph`);
   let lines = snapshot();
   const refOf = l => (l.match(/\[ref=([a-z]+\d+)\]/) || [])[1];
-  const titles = lines.filter(l => l.includes(`text "${eventName}"`));
+  let titles = lines.filter(l => l.includes(`text "${eventName}"`));
+  if (!titles.length) {   // Knoten nicht im Bild (z. B. weit unten im Graphen): Namen in die Suche von „My Blueprint“ tippen (12.10.)
+    const mb = lines.findIndex(l => l.includes('text "My Blueprint"'));
+    const search = lines.slice(mb).find(l => /textbox "(Search|AshServer[^"]*)"/.test(l));
+    if (mb >= 0 && search) {
+      mcp(SLATE, "Click", { ref: refOf(search) });
+      mcp(SLATE, "PressKey", { key: "Ctrl+A" });   // alten Suchtext ersetzen
+      mcp(SLATE, "Type", { ref: refOf(search), text: eventName });
+      for (let k = 0; k < 30 && !mcp(SLATE, "WaitFor", { text: eventName, textGone: "" }); k++) execFileSync("node", ["-e", "setTimeout(()=>0,200)"]);
+      execFileSync("node", ["-e", "setTimeout(()=>0,400)"]);   // Baum der Oberfläche frischt alle ~100 ms auf
+      lines = snapshot();
+      titles = lines.filter(l => l.includes(`text "${eventName}"`));
+    }
+  }
   if (!titles.length) throw new Error(`ASH-RPC: ${eventName} in der Oberfläche nicht sichtbar – Blueprint-Editor offen? Knoten im Graphen sichtbar?`);
   mcp(SLATE, "Click", { ref: refOf(titles[titles.length - 1]) });
   lines = snapshot();

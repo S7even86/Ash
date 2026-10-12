@@ -1152,6 +1152,49 @@ def licht_check():
 
 if PART == "lichtplatz_bew":   # Handtest 12.10. Punkt 7: Fackel nur in den Lichtplatz (10. Feld), nicht in 1–9
     STEPS = [(6.0, setup), (6.5, lambda: equip("Weapon_Torch")()), (7.0, lambda: equip("Weapon_Sword")()), (7.5, licht_check), (8.0, None)]
+def sitz_log(label):
+    # Sitz-Phase im Paket-ABP (0 nichts, 1 Hinsetzen, 2 Hinsetzen aus der Hocke, 3 Sitzen, 4 Aufstehen), Tempo, Ort
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        ph = body.get_anim_instance().get_editor_property("AshSitzPhase")
+        boden = p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height()
+        st.setdefault("sitz", []).append((label, ph, round(p.get_velocity().length()), round(p.get_actor_location().x), round(p.get_actor_location().y),
+                                          round(body.get_socket_location("pelvis").z - boden)))
+    return fn
+
+
+def sitz_x():
+    pawn().call_method("AshSitzenTaste")
+
+
+def sitz_end():
+    log = st.pop("sitz", [])
+    print(f"{TAG} Sitzen (Schritt, Phase, Tempo, x, y, Becken cm): {log}")
+    d = {x[0]: x for x in log}
+    want = {"setzen": 1, "sitzt": 3, "aufstehen": 4, "geht": 0, "x_auf": 4, "geduckt": 2, "geduckt_sitzt": 3}
+    for k, v in want.items():
+        if k in d and d[k][1] != v:
+            err(f"Sitzen {k}: Phase {d[k][1]} statt {v}")
+    weg = abs(d["aufstehen"][3] - d["setzen"][3]) + abs(d["aufstehen"][4] - d["setzen"][4])
+    if weg > 30:
+        err(f"Figur rutscht beim Sitzen/Aufstehen ({weg} cm)")
+    if d["sitzt"][5] > 60 or d["sitzt"][5] > d["geht"][5] - 30:   # sichtbar sitzen: Becken tief (Stand ~95 cm)
+        err(f"Sitzen nicht sichtbar: Becken {d['sitzt'][5]} cm über dem Boden (Stand {d['geht'][5]} cm)")
+    if d["geht"][2] < 300:
+        err(f"nach dem Aufstehen läuft die Figur nicht ({d['geht'][2]} cm/s)")
+
+
+if PART == "sitzen_bew":   # Handtest 12.10. Punkt 8: X setzt hin (Sitz-Schleife), Bewegen bzw. X steht auf; geduckt: Hinsetzen aus der Hocke
+    # Laufbefehle im Sitzen bewegen nichts (Eingabe gesperrt); „Bewegen steht auf“ hängt an der Laufachse (W/A/S/D), die Python nicht drücken
+    # kann -> hier AshAufstehen direkt (wie AshSitzBewegt), danach läuft die Figur wieder (Sperre nach 1,6 s frei)
+    STEPS = [(6.0, setup), (7.0, sitz_x), (7.4, sitz_log("setzen")), (9.3, frei_on), (9.5, sitz_log("sitzt")),
+             (9.6, lambda: pawn().call_method("AshAufstehen")), (10.0, sitz_log("aufstehen")),
+             (12.4, sitz_log("geht")), (12.5, lambda: st.update(sprint=False)), (13.5, sitz_x), (16.0, sitz_x), (16.4, sitz_log("x_auf")),
+             (18.5, duck), (19.0, sitz_x), (19.4, sitz_log("geduckt")), (21.5, sitz_log("geduckt_sitzt")), (21.6, sitz_x),
+             (23.6, sitz_end), (24.0, None)]
+
+
 if PART == "wegstecken_bew":   # Handtest 12.10. Punkt 10: gleiche Schnellleisten-Taste nochmal -> Waffe weg, nochmal -> wieder da
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, haltung_merken("gezogen")), (8.1, reselect("Weapon_Sword")), (9.6, haltung_merken("nochmal")),
              (9.7, reselect("Weapon_Sword")), (11.2, haltung_merken("wieder")), (11.3, wegstecken_end), (11.6, None)]

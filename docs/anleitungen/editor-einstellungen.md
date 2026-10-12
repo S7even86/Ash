@@ -881,3 +881,6 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - **Fackel nur im Lichtplatz:** `BP_AshPlayerCharacter` → Komponente `HotbarContainer` → `Container Slot Settings` (10 Einträge:
   Platz 1–9 „Restriction Disabled Items“ = Weapon_Torch, Lichtplatz „Restriction Enabled Items“ = Weapon_Torch). Neu setzen mit
   `Tools/hotbar_lichtplatz.py` (Liste `LICHT`, z. B. später die Laterne dazu).
+- **Sitzen:** Taste X = Tastatur-Knoten „X“ im EventGraph von `BP_AshPlayerCharacter` (dort umstecken). Animationen: `ABP_AshFigur`
+  AnimGraph, die vier „Sequence Evaluator“-Knoten vor dem Kanal `DefaultSlot` (oben nach unten: Hinsetzen, aus der Hocke, Sitzen,
+  Aufstehen); Längen 1,4 / 1,4 / 2,17 / 1,75 s stehen in `AshUpdate` (bei anderer Animation dort mit anpassen).

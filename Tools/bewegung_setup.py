@@ -960,3 +960,22 @@ if PART == "ziehen_oben":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "ziehen_oben", len(done), sorted(done))
+
+
+SITZ_ANIMS = ["AS_BH_Sit_Start_Seq_MH", "AS_BH_Crouch_Sit_Start_Seq_MH", "AS_BH_Sit_Loop_Seq_MH", "AS_BH_Sit_End_Seq_MH"]   # Phase 1–4
+if PART == "sitzen_abp":
+    # nach bewegung_abp.mjs sitzen + sitzen_abp: Animationen der 4 Abspieler (nach Höhe im Graphen = Phase 1–4)
+    abp = unreal.load_asset(FIGUR)
+    # nach Höhe im Graphen = Phase 1–4; gelöschte Knoten sieht Python noch (Rückgängig-Speicher) – sie liegen auf denselben Höhen und
+    # bekommen dieselbe Animation (wirkungslos)
+    evs = anim_nodes(abp, unreal.AnimGraphNode_SequenceEvaluator)
+    ys = sorted({n.get_node_pos().y for n in evs})
+    if len(ys) != 4:
+        fail(f"Sitzen: {len(ys)} Abspieler-Höhen statt 4")
+    for n in evs:
+        node = n.get_editor_property("node")
+        node.set_editor_property("sequence", unreal.load_asset(f"{MH}/{SITZ_ANIMS[ys.index(n.get_node_pos().y)]}"))
+        n.set_editor_property("node", node)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "sitzen_abp", sorted({(n.get_node_pos().y, n.get_editor_property("node").get_editor_property("sequence").get_name()) for n in evs}))

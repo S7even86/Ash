@@ -30,6 +30,13 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
   `bewegung_setup.py ziehen_oben` → `ziehen_oben b` → `ziehen_rennen`.
 - **Wegstecken:** gleiche Schnellleisten-Taste nochmal oder R halten (0,5 s) → Platz −1, Hände leer (ESRPG-Änderungen 12.10.).
   Die Waffe verschwindet; eine Halterung am Körper kommt später.
+- **Sitzen** (Handtest 2, S7even 12.10.: „wie das Paket, ohne ESRPG“): Taste X (Tastatur-Knoten in `BP_AshPlayerCharacter`) →
+  `AshSitzenTaste` setzt `AshSitzt`/`AshSitzGeduckt` (repliziert, über die Server-Ereignisse `AshServerHinsetzen(Geduckt)`/
+  `AshServerAufstehen`, „Run on Server“ mit `Tools/ash_rpc.mjs`) und sperrt die Laufeingabe; X oder Laufachse (W/A/S/D, `AshSitzBewegt`
+  aus `AshKomboLenken`) → `AshAufstehen`, Laufen nach 1,6 s wieder frei. `ABP_AshFigur` rechnet in `AshUpdate` die Phase
+  (`AshSitzPhase` 1 Hinsetzen, 2 aus der Hocke, 3 Schleife, 4 Aufstehen) und spielt die 4 Paket-Animationen mit fester Zeit vor dem
+  Montage-Kanal `DefaultSlot` (Weichen-Kette). Bauen: `bewegung_abp.mjs sitzen` → `ash_rpc.mjs` je Ereignis → `kombo_lenken` →
+  `figur2` → `sitzen_abp` → `bewegung_setup.py sitzen_abp`.
 - **Rolle** (Handtest 2): eigene Kopie `AS_BH_Roll_F_Seq_Ash_MH`, Wurzelweg × `ROLLE_WEITE` 1,5 (im Spiel ~3,6 m), Rate `ROLLE_RATE` 1,05.
 - **Fackel vor sich** (Handtest 2): `ABP_AshFigur` dreht mit Fackel und ohne Aktion Ober-/Unterarm rechts (Gier 40/60, Stellknopf
   `bewegung_abp.mjs fackel_winkel <Ober> <Unter>`). Die Jess-Schicht reicht bei Paket-Haltung ohne ESRPG-Aufgabe die Pose hinter

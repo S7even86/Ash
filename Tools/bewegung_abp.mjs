@@ -322,18 +322,37 @@ async function figur2() {
   // Haltung aus der Jess-Schicht (eine Quelle: deren AshFindPuppet)
   const graphU = { refPath: `${FIGUR}:AshUpdate` };
   const code = await call("read_graph_dsl", { graph: graphU });
-  if (/ABPAshPlayerMH/.test(code) || !/SetAshZiehen/.test(code)) {
+  if (/ABPAshPlayerMH/.test(code) || !/SetAshSitzEnde/.test(code)) {
     for (const n of await call("find_nodes", { graph: graphU, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
     const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
     if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("AshFackelAlpha"))
       await call("add_variable", { blueprint: { refPath: FIGUR }, name: "AshFackelAlpha", type_name: "float" });
     // Fackel vor sich halten (Handtest 12.10.): Armdrehung nur mit Fackel und ohne laufende Aktion
-    const fackel = `(Variables|Default|SetAshFackelAlpha (select (and (Class|ABPAshJessSchicht|GetAshFackel :self ${schicht}) (not (Animation|Montage|IsAnyMontagePlaying))) 1.0 0.0))`;
+    const fackel = `(Variables|Default|SetAshFackelAlpha (select (and (Class|ABPAshJessSchicht|GetAshFackel :self ${schicht}) (and (not (Animation|Montage|IsAnyMontagePlaying)) (== (Variables|Default|GetAshSitzPhase) 0))) 1.0 0.0))`;
     if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("AshZiehen"))
       await call("add_variable", { blueprint: { refPath: FIGUR }, name: "AshZiehen", type_name: "bool" });
     // Ziehen/Wegstecken läuft (Marke AshZiehen in den Paket-Zieh-Animationen, bewegung_setup.py zieh_marken) -> Beine aus dem Laufen (ziehen_oben)
     const zieh = `(Variables|Default|SetAshZiehen (Animation|StateMachines|WasAnimNotifyStateActiveinAnyState "/Script/Engine.AnimNotifyState_TimedParticleEffect"))`;
-    await call("write_graph_dsl", { graph: graphU, code: AshUpdateCode(`(Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht})`, fackel + " " + zieh) });
+    for (const [v, t] of [["AshSitzPhase", "int"], ["AshSitzZeit", "float"], ["AshAufZeit", "float"], ["AshSitzAnimZeit", "float"], ["AshWarSitzend", "bool"],
+                          ["AshSitzAn", "bool"], ["AshSitzHocke", "bool"], ["AshSitzSchleife", "bool"], ["AshSitzEnde", "bool"]])
+      if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes(v)) await call("add_variable", { blueprint: { refPath: FIGUR }, name: v, type_name: t });
+    // Sitzen (Handtest 2 Punkt 8): Phase 0 nichts, 1 Hinsetzen, 2 Hinsetzen aus der Hocke (je 1,4 s), 3 Sitz-Schleife (2,17 s), 4 Aufstehen (1,75 s)
+    const ash = `(Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Animation|TryGetPawnOwner))`;
+    const sitz = `(bind sitzt (Class|BPAshPlayerCharacter|GetAshSitzt :self ${ash}))
+      (bind sz (Variables|Default|GetAshSitzZeit))
+      (bind az (Variables|Default|GetAshAufZeit))
+      (bind war (and (Variables|Default|GetAshWarSitzend) (< az 1.75)))
+      (Variables|Default|SetAshSitzPhase (select sitzt (select (< sz 1.4) (select (Class|BPAshPlayerCharacter|GetAshSitzGeduckt :self ${ash}) 2 1) 3) (select war 4 0)))
+      (bind phase (Variables|Default|GetAshSitzPhase))
+      (Variables|Default|SetAshSitzAn (> phase 0))
+      (Variables|Default|SetAshSitzHocke (== phase 2))
+      (Variables|Default|SetAshSitzSchleife (== phase 3))
+      (Variables|Default|SetAshSitzEnde (== phase 4))
+      (Variables|Default|SetAshSitzAnimZeit (select sitzt (select (< sz 1.4) sz (Math|Float|%(Float) (- sz 1.4) 2.17)) az))
+      (Variables|Default|SetAshWarSitzend (or sitzt war))
+      (Variables|Default|SetAshSitzZeit (select sitzt (+ sz (Utilities|Time|GetWorldDeltaSeconds)) 0.0))
+      (Variables|Default|SetAshAufZeit (select sitzt 0.0 (+ az (Utilities|Time|GetWorldDeltaSeconds))))`;
+    await call("write_graph_dsl", { graph: graphU, code: AshUpdateCode(`(Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht})`, fackel + " " + zieh + " " + sitz) });
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
   console.log(await call("read_graph_dsl", { graph: graphU }));
@@ -394,7 +413,8 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten"].includes(step)) throw new Error("Schritt fehlt");
+if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
 if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));
@@ -600,6 +620,130 @@ if (step === "r_halten") {
     console.log("ASH-BEW r_halten: Taste eingebaut");
   }
 }
+// Sitzen wie das Simple Survival Pack (Handtest 2 Punkt 8, S7even 12.10.: ohne ESRPG): Figur hält AshSitzt/AshSitzGeduckt (repliziert,
+// gesetzt über die Server-Ereignisse AshServerHinsetzen/AshServerHinsetzenGeduckt/AshServerAufstehen – „Run on Server“ danach mit
+// Tools/ash_rpc.mjs), ABP_AshFigur spielt daraus die 4 Paket-Animationen (sitzen_abp). Taste X -> AshSitzenTaste;
+// Laufachse MoveForward/MoveRight beim Sitzen -> AshAufstehen (AshKomboLenken, jedes Bild); beim Sitzen ist die Laufeingabe gesperrt.
+if (step === "sitzen") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const blueprint = { refPath: CHARB };
+  for (const v of ["AshSitzt", "AshSitzGeduckt"]) {
+    if (!(await call("list_variables", { blueprint })).includes(v)) await call("add_variable", { blueprint, name: v, type_name: "bool" });
+    await call("set_variable_replication", { blueprint, variable_name: v, replication: "Replicated" });
+  }
+  const eg = { refPath: `${CHARB}:EventGraph` };
+  const events = { AshServerHinsetzen: [true, false], AshServerHinsetzenGeduckt: [true, true], AshServerAufstehen: [false, null] };
+  let y = 5000;
+  for (const [ev, [sitzt, geduckt]] of Object.entries(events)) {
+    const e = await call("add_event", { blueprint, event_name: ev, position: { x: 0, y } });
+    const node = e?.refPath ? e : (await call("find_nodes", { graph: eg, title: ev })).find(n => /CustomEvent/.test(n.refPath));
+    const ei = await info(node);
+    const thenPin = ei.output_pins.find(p => p.name === "then");
+    if ((thenPin.connected_pins || []).length) { console.log("ASH-BEW sitzen:", ev, "schon verdrahtet"); y += 250; continue; }
+    let prev = [node, ei];
+    for (const [v, val] of [["AshSitzt", sitzt], ["AshSitzGeduckt", geduckt]]) {
+      if (val === null) continue;
+      const set = await call("create_node", { graph: eg, type_id: `Variables|Default|Set${v}`, pos: { x: 300 + (v === "AshSitzt" ? 0 : 250), y } });
+      const si = await info(set);
+      await call("set_pin_value", { pin: pin(set, "in", si.input_pins.findIndex(p => p.name === v)), value: String(val) });
+      await link(prev[0], prev[1], "then", set, si, "execute");
+      prev = [set, si];
+    }
+    y += 250;
+  }
+  const MOVE = `(or (!= (Input|AxisValues|MoveForward) 0.0) (!= (Input|AxisValues|MoveRight) 0.0))`;
+  const CTRL = `(Pawn|GetController)`;
+  const fns = {
+    AshSitzenTaste: `(fn AshSitzenTaste ()
+  (if (Variables|Default|GetAshSitzt)
+    (CallFunction|AshAufstehen)
+    (elif (and (not (AI|Components|NavMovement|IsFalling (Variables|Character|GetCharacterMovement))) (not (Variables|State|Interactions|GetIsAttacking)))
+      (bind geduckt (AI|Components|NavMovement|IsCrouching (Variables|Character|GetCharacterMovement)))
+      (Variables|Default|SetAshSitzt true)
+      (Variables|Default|SetAshSitzGeduckt geduckt)
+      (Input|SetIgnoreMoveInput :self ${CTRL} :bNewMoveInput true)
+      (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "AshSitzFrei")
+      (if geduckt
+        (CallFunction|AshServerHinsetzenGeduckt)
+        (else
+          (CallFunction|AshServerHinsetzen))))))`,
+    AshAufstehen: `(fn AshAufstehen ()
+  (Variables|Default|SetAshSitzt false)
+  (CallFunction|AshServerAufstehen)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshSitzFrei" :Time 1.6 :bLooping false))`,
+    AshSitzFrei: `(fn AshSitzFrei ()
+  (Input|ResetIgnoreMoveInput :self ${CTRL}))`,
+    AshSitzBewegt: `(fn AshSitzBewegt ()
+  (if (and (Variables|Default|GetAshSitzt) (and (Pawn|IsLocallyControlled) ${MOVE}))
+    (CallFunction|AshAufstehen)))`,
+  };
+  const have = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  for (const name of Object.keys(fns)) if (!have.includes(name)) await call("add_function_graph", { blueprint, graph_name: name });   // erst alle anlegen (rufen sich gegenseitig)
+  for (const [name, code] of Object.entries(fns)) {
+    const fg = { refPath: `${CHARB}:${name}` };
+    for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph: fg, code });
+  }
+  // Taste X als Tastatur-Ereignis (eine neue Eingabe-Action kennt der Knoten-Katalog erst nach einem Editor-Neustart, und der Aktions-Name
+  // eines Tasten-Knotens ist für Python gesperrt). ponytail: feste Taste; als Action (umbelegbar) bauen, sobald es eine Tastenbelegung gibt
+  const evs = [];
+  for (const n of await call("find_nodes", { graph: eg, title: "" })) if (/InputAction|InputKey/.test(n.refPath)) evs.push([n, await info(n)]);
+  for (const [n, i] of evs) if (/InputActionAshLight$/.test(i.type_id)) {   // Platzhalter des ersten Versuchs (lag auf F) samt Aufruf
+    for (const c of i.output_pins.find(p => p.name === "Pressed").connected_pins || []) await call("delete_node", { node: c.node });
+    await call("delete_node", { node: n });
+  }   // Platzhalter des ersten Versuchs (lag auf F)
+  if (!evs.some(([, i]) => /KeyboardEvents\|X$/.test(i.type_id))) {
+    const ev = await call("create_node", { graph: eg, type_id: "Input|KeyboardEvents|X", pos: { x: 0, y: 4600 } });
+    const c = await call("create_node", { graph: eg, type_id: "CallFunction|AshSitzenTaste", pos: { x: 300, y: 4600 } });
+    const evi = await info(ev), ci = await info(c);
+    await link(ev, evi, "Pressed", c, ci, "execute");
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW sitzen (Figur) eingebaut; jetzt kombo_lenken (ruft AshSitzBewegt), ash_rpc für die 3 Server-Ereignisse, sitzen_abp");
+}
+// Sitzen im Paket-ABP: vor dem Montage-Kanal DefaultSlot eine Weiche nach AshSitzPhase (0 = bisherige Pose, 1–4 = Sitz-Animationen
+// als Abspieler mit fester Zeit AshSitzAnimZeit; welche Animation setzt bewegung_setup.py sitzen_abp). Montagen (Treffer …) liegen darüber.
+if (step === "sitzen_abp") {
+  // Weichen-Kette (BlendPosesByInt nimmt keine weiteren Eingänge): an ? (Ende ? E4 : (Schleife ? E3 : (Hocke ? E2 : E1))) : bisherige Pose
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const all = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
+  for (const [n, i] of all)   // Reste abgebrochener Läufe: Abspieler/Weichen ohne Ausgang (samt ihrem Zeit-Abgriff), lose Abgriffe
+    if (/BlendListBy|SequenceEvaluator/.test(n.refPath) && !i.output_pins.some(p => (p.connected_pins || []).length)) {
+      for (const p of i.input_pins) for (const c of p.connected_pins || []) if (/VariableGet/.test(c.node.refPath)) await call("delete_node", { node: c.node });
+      await call("delete_node", { node: n }); i.type_id = "weg";
+    }
+  if (all.some(([, i]) => /GetAshSitzAn$/.test(i.type_id))) { await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false }).catch(() => 0); console.log("ASH-BEW sitzen_abp: schon (Reste geräumt)"); process.exit(0); }
+  const [slot, sli] = all.find(([n, i]) => /AnimGraphNode_Slot/.test(n.refPath) && /'DefaultSlot'/.test(i.type_id));
+  const src = sli.input_pins.find(p => p.name === "Source").connected_pins[0];
+  const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  const ev = [];
+  for (let k = 1; k <= 4; k++) {
+    const e = await make("Animation|Sequences|SequenceEvaluator", -700, 500 + k * 150);
+    const g = await make("Variables|Default|GetAshSitzAnimZeit", -950, 500 + k * 150);
+    const ei = await info(e), gi = await info(g);
+    await link(g, gi, gi.output_pins[0].name, e, ei, ei.input_pins.find(p => /ExplicitTime/.test(p.name)).name);
+    ev.push([e, ei]);
+  }
+  const weiche = async (flag, an, aus, x, y) => {   // an/aus: [node, info] oder Ausgangs-Pin-Kennung (src)
+    const w = await make("Animation|Blends|BlendPosesbybool", x, y);
+    const g = await make(`Variables|Default|Get${flag}`, x - 150, y - 80);
+    const wi = await info(w), gi = await info(g);
+    await link(g, gi, gi.output_pins[0].name, w, wi, "bActiveValue");
+    for (const [p, v] of [["BlendPose_0", an], ["BlendPose_1", aus]]) {
+      if (v.direction) await call("connect_pins", { output_pin: v, input_pin: pin(w, "in", idx(wi.input_pins, p)) });
+      else await link(v[0], v[1], v[1].output_pins[0].name, w, wi, p);
+    }
+    return [w, await info(w)];
+  }
+  const h = await weiche("AshSitzHocke", ev[1], ev[0], -500, 700);
+  const sch = await weiche("AshSitzSchleife", ev[2], h, -400, 750);
+  const end = await weiche("AshSitzEnde", ev[3], sch, -300, 800);
+  const an = await weiche("AshSitzAn", end, src, -150, 600);
+  await link(an[0], an[1], an[1].output_pins[0].name, slot, sli, "Source");
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+  console.log("ASH-BEW sitzen_abp: Weichen eingebaut");
+}
 // Kombo lenkbar (Handtest 12.10.): eigene Funktion AshKomboLenken (greift an -> Drehrate 240 statt ESRPG-Sperre 0), aufgerufen am
 // Ende von AshGASPMove (das Rücklesen von AshGASPMove lässt sich nicht wieder schreiben – nichts daran umschreiben!)
 if (step === "kombo_lenken") {
@@ -612,7 +756,8 @@ if (step === "kombo_lenken") {
   await call("write_graph_dsl", { graph: fg, code: `(fn AshKomboLenken ()
   (if (and (Variables|State|Interactions|GetIsAttacking) (not (Variables|State|Interactions|GetIsSleep)))
     (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement)))
-  (CallFunction|AshLaufAngriff))` });
+  (CallFunction|AshLaufAngriff)
+  (CallFunction|AshSitzBewegt))` });
   const graph = { refPath: `${CHARB}:AshGASPMove` };
   const nodes = await call("find_nodes", { graph, title: "" });
   let last = null, has = false;
