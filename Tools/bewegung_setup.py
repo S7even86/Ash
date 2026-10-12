@@ -630,7 +630,8 @@ for row, h in (("HitReaction_Default", "BH"), ("HitReaction_Torch", "1H"), ("Hit
     AKTIONEN[row] = (f"AS_{h}_Hurt_Light_F_Seq_MH", "UpperBody")
 for d in "FBLR":
     AKTIONEN[f"Ash_HitReact_{d}"] = (f"AS_BH_Hurt_Light_{d}_Seq_MH", "UpperBody")
-AKTIONEN["Ash_Dodge_Roll"] = ("AS_BH_Roll_F_Seq_MH", "DefaultSlot")
+AKTIONEN["Ash_Dodge_Roll"] = ("AS_BH_Roll_F_Seq_Ash_MH", "DefaultSlot")   # eigene Kopie, Wurzelweg ×ROLLE_WEITE (Handtest 12.10.)
+ROLLE_WEITE, ROLLE_RATE = 1.5, 1.05   # Stellknöpfe: Wurzelweg der Rollen-Kopie ×1,25 (≈3,75 m), Rate 1,05 (≈1,22 s); nach Änderung Editor neu starten (komprimierte Daten)
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 
 
@@ -742,6 +743,17 @@ if PART == "aktionen":
             if seq.get_editor_property("enable_root_motion"):
                 seq.set_editor_property("enable_root_motion", False)
                 eal.save_loaded_asset(seq, only_if_is_dirty=False)
+    # Rolle: Wurzelweg der eigenen Kopie = Original × ROLLE_WEITE (aus dem Original gerechnet -> wiederholbar)
+    rb, rn = unreal.load_asset(f"{MH}/AS_BH_Roll_F_Seq_MH"), unreal.load_asset(f"{MH}/{AKTIONEN['Ash_Dodge_Roll'][0]}")
+    nf = unreal.AnimationLibrary.get_num_frames(rb)
+    keys = [unreal.AnimationLibrary.get_bone_pose_for_frame(rb, "root", f, False) for f in range(nf + 1)]
+    rn.get_editor_property("controller").set_bone_track_keys("root", [k.translation * ROLLE_WEITE for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
+    # neu komprimieren lassen (sonst spielt das Spiel die alten Daten): Kompressions-Einstellung neu setzen
+    unreal.AnimationLibrary.set_bone_compression_settings(rn, unreal.AnimationLibrary.get_bone_compression_settings(rn))
+    rn.modify()
+    eal.save_loaded_asset(rn, only_if_is_dirty=False)
+    print(TAG, "Rolle: Wurzelweg", round((keys[-1].translation - keys[0].translation).length()), "->",
+          round((unreal.AnimationLibrary.get_bone_pose_for_frame(rn, "root", nf, False).translation - unreal.AnimationLibrary.get_bone_pose_for_frame(rn, "root", 0, False).translation).length()), "cm")
     for r in rows[1:]:
         if r[0] in AKTIONEN:
             new, slot = AKTIONEN[r[0]]
@@ -749,8 +761,8 @@ if PART == "aktionen":
             r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f'Anim="{ref}"', r[2])
             r[2] = re.sub(r"SlotName=\"[^\"]*\"", f'SlotName="{slot}"', r[2])
             r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
-            if r[0] == "Ash_Dodge_Roll":   # Paket-Rolle 1,28 s / 3 m (Jess 0,91 s / 4 m) -> ungefähr gleiche Dauer wie bisher
-                r[2] = re.sub(r"InPlayRate=[\d.]+", "InPlayRate=1.250000", r[2])
+            if r[0] == "Ash_Dodge_Roll":   # Handtest 12.10.: langsamer und weiter als die erste Fassung (Rate 1,25)
+                r[2] = re.sub(r"InPlayRate=[\d.]+", f"InPlayRate={ROLLE_RATE:.6f}", r[2])
             changed.append(r[0])
     # Tod: Montage aus der Paket-Animation, bleibt am Ende stehen
     tod = B + "/AM_AshTod"

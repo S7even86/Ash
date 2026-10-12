@@ -227,7 +227,7 @@ def roll_end():
     st["hold_right"] = False
     d = (pawn().get_actor_location() - st.pop("roll0")).length()
     print(f"{TAG} Rolle: {d:.0f} cm")
-    if d < 250:   # gehalten ohne Rolle wären es ~110 cm in 1,5 s
+    if d < st.get("roll_min", 350):   # Handtest 12.10.: Rolle weiter (vorher 250; gehalten ohne Rolle ~110 cm in 1,5 s)
         err(f"Rolle nur {d:.0f} cm")
 
 
