@@ -1034,6 +1034,35 @@ if PART == "kombo_frueh_bew":   # A+: zweiter Klick 0,2 s nach dem ersten (vor d
     STEPS.sort(key=lambda x: x[0])
 
 
+def dodge_merk(label):
+    def fn():
+        st.setdefault("dg", {})[label] = pawn().get_component_by_class(DODGE).get_editor_property("LastDodge")
+    return fn
+
+
+def rolle_schlag_end():
+    # Fahrplan §11 C/3: aus dem eigenen Paket-Schlag erst nach DodgeAttackCancel rollen (vorher gesperrt), danach erlaubt;
+    # Vergleich mit dem Treffer-Moment (TraceDamage) von Paket-Angriff 1
+    dg = st.pop("dg", {})
+    seq = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/MH/AS_1H_Attack_01_Seq_MH")
+    hits = [round(unreal.AnimationLibrary.get_anim_notify_event_trigger_time(e), 2) for e in unreal.AnimationLibrary.get_animation_notify_events(seq)
+            if "TraceDamage" in str(e.get_editor_property("notify").get_class().get_name() if e.get_editor_property("notify") else "")]
+    cancel = unreal.get_default_object(DODGE).get_editor_property("DodgeAttackCancel")
+    print(f"{TAG} Rolle aus dem Schlag: {dg}, Treffer Angriff 1 bei {hits} s, Abbruch ab {cancel} s")
+    if dg.get("frueh_nach") != dg.get("frueh_vor"):
+        err("Rolle 0,2 s nach dem Schlag (vor dem Treffer) war möglich")
+    if dg.get("spaet_nach") == dg.get("spaet_vor"):
+        err("Rolle 0,45 s nach dem Schlag (nach dem Treffer) war nicht möglich")
+    if hits and min(hits) > cancel:
+        err(f"Treffer von Angriff 1 ({min(hits)} s) liegt nach dem Abbruch-Zeitpunkt ({cancel} s): Rolle bricht den Schlag vor dem Treffer ab")
+
+
+if PART == "rolle_schlag_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, swing), (8.08, swing_release), (8.15, dodge_merk("frueh_vor")), (8.2, roll),
+             (8.6, dodge_merk("frueh_nach")), (10.0, swing), (10.08, swing_release), (10.4, dodge_merk("spaet_vor")), (10.45, roll), (10.9, dodge_merk("spaet_nach")),
+             (11.0, rolle_schlag_end), (11.2, None)]
+
+
 def frei_on():
     # in die freieste Richtung laufen (Testgelände: Wände/Tische), Blick dorthin (ESRPG sprintet nur vorwärts)
     st["sprint"] = True   # ESRPG sprintet nur vorwärts -> in Blickrichtung (watch)
