@@ -141,7 +141,8 @@ if (step("server")) {
   (if (and (!= ID "None") (== ${AT("SlotID", 0)} ID))
     (Variables|Default|SetNeuVon 0)
     (CallFunction|SlotLeeren :I 0))
-  (bind aa ${V("HandArt")})
+  ; Waffe, die schon aus der Schnellleiste genommen ist, kommt nicht mehr an den Körper (sonst schöbe sie eine gültige herunter)
+  (bind aa (select (Utilities|Map|Contains (Container|Items|GetItemList :self (Class|BPCharacterPlayer|GetHotbarContainer :self ${OWNER})) ${V("HandID")}) ${V("HandArt")} 0))
   (Variables|Default|SetAltNach -1)
   (if (== aa 1)
     (if (!= ${AT("SlotID", 0)} "None")
@@ -231,6 +232,10 @@ if (step("anzeige")) {
   (CallFunction|TeilNeu :Bone "pelvis")
   (CallFunction|TeilNeu :Bone "pelvis")
   (CallFunction|TeilNeu :Bone "hand_r")
+  ; Anzeige-Listen gleich mit 3 Einträgen (Clients lesen sie, bevor die erste Übertragung kommt)
+  (Utilities|Array|SetArrayElem ${V("ZeigeMesh")} 2 ${V("HandMesh")} true)
+  (Utilities|Array|SetArrayElem ${V("ZeigeRel")} 2 ${V("AltRel")} true)
+  (Utilities|Array|SetArrayElem ${V("ZeigeBone")} 2 "None" true)
   (Variables|Default|SetZeigen true))`);
   await writeFn(H, "Start", [], `(fn Start ()
   ; neuer Wechsel (übertragen): Rate, Zeiten, Wegsteck-Montage der alten Waffe, Hand-Kopie. Bis zur Ablage bleibt die Anzeige stehen.
@@ -272,7 +277,9 @@ if (step("anzeige")) {
   (bind c (Utilities|Array|Get(acopy) ${V("Teile")} I))
   (bind m (Utilities|Array|Get(acopy) ${V("ZeigeMesh")} I))
   (Components|StaticMesh|SetStaticMesh :self c :NewMesh m)
-  (Transformation|SetRelativeTransform :self c :NewTransform (Math|Transform|ComposeTransforms (Utilities|Array|Get(acopy) ${V("ZeigeRel")} I) (Utilities|Array|Get(acopy) ${D("SlotPose")} I)))
+  ; Rücken + Gegenstand an der linken Hand (Bogen): Pose 3 (linke Hand im Zweihand-Griff)
+  (bind pi (select (and (== I 2) (== (Utilities|Array|Get(acopy) ${V("ZeigeBone")} I) "hand_l")) 3 I))
+  (Transformation|SetRelativeTransform :self c :NewTransform (Math|Transform|ComposeTransforms (Utilities|Array|Get(acopy) ${V("ZeigeRel")} I) (Utilities|Array|Get(acopy) ${D("SlotPose")} pi)))
   (Rendering|SetVisibility :self c :bNewVisibility (and ${V("Zeigen")} ${OK("m")})))`);
   await writeFn(H, "Anzeigen", [], `(fn Anzeigen ()
   (bind now ${NOW})

@@ -1762,7 +1762,10 @@ if PART == "halter_belegung_bew":   # Task 2: Belegung auf dem Server (Hüfte li
              (9.7, equip("Tool_StoneHatchet")), (11.1, hand_mesh("beil")), (11.2, reselect("Tool_StoneHatchet")), (12.8, slots_sind("Beil weg", ["beil", "schwert", None])),
              (12.9, equip("Weapon_WoodenSpear")), (14.3, hand_mesh("speer")), (14.4, reselect("Weapon_WoodenSpear")), (16.0, slots_sind("Speer weg", ["beil", "schwert", "speer"])),
              (16.1, equip("Weapon_Torch")), (17.6, reselect("Weapon_Torch")), (19.2, slots_sind("Fackel weg", ["beil", "schwert", "speer"])),
-             (19.3, aus_leiste("Weapon_Sword")), (20.3, slots_sind("Schwert aus der Leiste", ["beil", None, "speer"])), (20.5, None)]
+             (19.3, aus_leiste("Weapon_Sword")), (20.3, slots_sind("Schwert aus der Leiste", ["beil", None, "speer"])),
+             # Review 13.10.: Waffe IN DER HAND aus der Leiste nehmen, dann wegstecken -> sie kommt nicht an den Körper und schiebt nichts herunter
+             (20.4, equip("Weapon_Sword")), (22.0, aus_leiste("Weapon_Sword")), (22.4, reselect("")), (24.0, slots_sind("Schwert in der Hand aus der Leiste", ["beil", None, "speer"])),
+             (24.2, None)]
 
 def halter_probe():
     # je Bild: Zieh-Montage, Hand-Gegenstand versteckt?, sichtbare Modelle an den Plätzen (0–2) und Hand-Kopie (3)

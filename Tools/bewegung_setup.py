@@ -1214,7 +1214,7 @@ ART = {}
 exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read().split("exec(open(")[0])   # liefert HAND (ohne Bau-Plan)
 for _n, _h in HAND.items():
     _k = _h["bp"].split("/")[-1] + "_C"
-    ART[_k] = 3 if _n == "Torch" else 2 if any(w in _n for w in ("Bow", "Spear", "Shovel", "Hoe")) else 1
+    ART[_k] = 3 if _n == "Torch" else 2 if any(w in _n.lower() for w in ("bow", "spear", "shovel", "hoe")) else 1   # klein: „Longbow“
 # Stellknopf: Lage der Hüft-Halterungen (gedachte rechte Hand) im Komponenten-Raum relativ zum Becken, cm; +X = links, +Y = vorn
 HUEFTE_L, HUEFTE_R = unreal.Vector(17.0, -2.0, -4.0), unreal.Vector(-17.0, -2.0, -4.0)
 
@@ -1254,6 +1254,8 @@ if PART == "halterung_daten":
         want = unreal.Transform(pel0.translation + off, hand1.rotation.rotator(), unreal.Vector(1, 1, 1))
         pose.append(MM.make_relative_transform(want, pel0))
     pose.append(MM.make_relative_transform(cs_xf(e2, "hand_r", griff[1]), cs_xf(e2, "pelvis", griff[1])))   # Rücken = Hand im Zweihand-Griff
+    # Bögen hängen an hand_l: eigene Rücken-Pose aus der linken Hand im selben Moment (sonst gespiegelt/verdreht)
+    pose.append(MM.make_relative_transform(cs_xf(e2, "hand_l", griff[1]), cs_xf(e2, "pelvis", griff[1])))
     bp = unreal.load_asset(HOLSTER)
     cdo = unreal.get_default_object(bp.generated_class())
     cdo.set_editor_property("ZiehAnims", seqs)
@@ -1285,11 +1287,14 @@ if PART == "halterung_pruefen":
         if d > 45:
             fail(f"{s.get_name()}: Hand im Griff-Moment {d:.0f} cm vom oberen Rücken (Halterung nicht erreicht)")
     art = dict(zip(cdo.get_editor_property("ArtNamen"), cdo.get_editor_property("ArtWerte")))
-    for k, v in (("BP_AshSword_C", 1), ("BP_AshWoodenSpear_C", 2), ("BP_AshTorch_C", 3), ("BP_AshBow_C", 2), ("BP_AshStoneHatchet_C", 1)):
+    for k, v in (("BP_AshSword_C", 1), ("BP_AshWoodenSpear_C", 2), ("BP_AshTorch_C", 3), ("BP_AshBow_C", 2), ("BP_AshStoneHatchet_C", 1),
+                 ("BP_AshLongbow_C", 2), ("BP_AshHunterBow_C", 2), ("BP_AshSteelHoe_C", 2), ("BP_AshIronKnife_C", 1)):
         if art.get(k) != v:
             fail(f"Art {k} = {art.get(k)} statt {v}")
-    if len(cdo.get_editor_property("SlotPose")) != 3:
-        fail("SlotPose braucht 3 Plätze")
+    if len(cdo.get_editor_property("SlotPose")) != 4:
+        fail("SlotPose braucht 4 Posen (Hüfte L, Hüfte R, Rücken rechte Hand, Rücken linke Hand für Bögen)")
+    if not unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BP_AshSettingsSave").generated_class()).get_editor_property("AshShowHolster"):
+        fail("Einstellung Waffen am Körper zeigen steht im Standard auf aus")
     print(TAG, "halterung_pruefen OK", [round(g, 2) for g in griff])
 
 if PART == "halter_ik":
