@@ -107,3 +107,11 @@ als Linked Anim Graph im Körper. Dazu kommen Ducken je Haltung, Haltung je Gege
 Play-Prüfungen bestanden: stehen, ducken, laufen, Bogen-Haltung, Kampf, Wasser, Souls-Drehung, Tod, Schritte, Ich-Sicht.
 Aufbau und Lehren: [bewegung-einbau.md](../reference/bewegung-einbau.md). Offen: Koop-Prüfung, Handtest, Anlaufen/Stoppen/Drehen,
 Fuß-Ausgleich an Hängen.
+
+## 10. Teilprojekt A „Ash-Figur“ gebaut (12.10. nachmittags)
+
+S7even: „komplett weg von ESRPG, alle Animationen tauschen“. Brainstorming → Entwurf `docs/superpowers/specs/2026-10-12-ash-figur-animation-design.md`,
+Plan `docs/superpowers/plans/2026-10-12-ash-figur-animation.md`. Paket-ABP `ABP_AshFigur` ist Chef, Jess-Schicht vorübergehend; Angriffe
+(Kombo 1–3), Treffer-Reaktionen, Rolle, Tod aus dem Paket. Prüfungen grün (Kombo, Nahkampf-Schaden, Bogen-Schuss, Laufen, Ducken, Sprung,
+Rolle, Wechsel, Bogen-Haltung, Block, Wasser, Souls-Drehung, Tod, Schritte, Kamera, Ich-Sicht). Weiter: B Überlebens-Handlungen, C Ersatz
+Bogen/Block/Schwimmen, D Feinschliff.

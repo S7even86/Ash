@@ -869,3 +869,7 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - **Animationen tauschen:** die Blend Spaces in `/Game/Ash/Characters/Animations/Bewegung/MH` (Gehen, Joggen, Rennen) und
   `Bewegung/BS_AshDucken_BH/1H/2H` (Ducken) öffnen und Animationen hineinziehen. Achsen: Richtung −180…180 Grad, Tempo 0…800.
 - **Füße zu hoch oder zu tief:** Stellknopf `Tools/bewegung_setup.py koerperhoehe <z>` (Körper-Mesh, Standard −97).
+- **Angriffe, Treffer-Reaktion, Rolle, Tod tauschen:** Tabelle `Ash/Characters/Animations/DT_AshAnimations_Player`, Spalte
+  `AnimationToPlay` (Animation + Kanal: `StateSlot` = ganzer Körper, `UpperBody` = Oberkörper, `DefaultSlot` = Rolle). Danach
+  `Tools/bewegung_setup.py marken`, damit Treffer- und Kombo-Marken in der neuen Animation stecken. Kombo-Ablauf: Gedächtnis „Kombo-System“.
+- **Haupt-Blueprint der Figur:** `Bewegung/ABP_AshFigur` (Paket); `Bewegung/ABP_AshJessSchicht` nur vorübergehend für Bogen/Block/Schwimmen.

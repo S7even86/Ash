@@ -3,6 +3,21 @@
 Bauplan: [2026-10-12-eigene-bewegung-survival-pack.md](../superpowers/plans/2026-10-12-eigene-bewegung-survival-pack.md).
 Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor-eigene-bewegung`).
 
+## Stand ab 12.10. nachmittags: Teilprojekt A „Ash-Figur“ (Entwurf `docs/superpowers/specs/2026-10-12-ash-figur-animation-design.md`)
+
+- **Chef ist `Bewegung/ABP_AshFigur`** (Kopie von `ABP_AshBewegung`) = Animations-Klasse von `CharacterMesh0`. Kette: Paket-Zustände →
+  Ducken → Zwischenspeicher `AshVorOberkoerper` → Kanal **`UpperBody`** (ab `spine_01`) → Linked Anim Graph **`ABP_AshJessSchicht`**
+  (Tag `AshJessSchicht`) → Ausgang. Wurzelbewegung nur aus Montagen (sonst blockiert ESRPG `IsCanInteract`).
+- **Jess-Schicht** (vorübergehend, Kopie von `ABP_AshPlayer_MH`): Eingang = Paket-Pose; Schwimmen, Haltung 3 (Bogen …), Blocken, Zielen,
+  Blick-Versatz, Tod-Zustand, Kanäle `StateSlot`/`Shooting`/`Blocking`. „Montage-Daten des Haupt-ABP nutzen“ an. ESRPGs Oberkörper-Weg
+  nur bei Montage im Haupt-ABP und (Haltung 3 oder kein Paket-Kanal aktiv).
+- **Aktionen** (`DT_AshAnimations_Player`, Sicherung `Tools/ash_tables/backup/DT_AshAnimations_Player_vor_paket.csv`): Angriffe 1–3 je
+  Haltung → `AS_*_Attack_0x` (`StateSlot`), Treffer-Reaktionen → `AS_*_Hurt_Light_*` (`UpperBody`), Rolle → `AS_BH_Roll_F` (`DefaultSlot`,
+  Rate 1,25), Tod → `Bewegung/AM_AshTod`. ESRPG-Marken übertragen (`bewegung_setup.py marken`, siehe Gedächtnis „Kombo-System“).
+- Werkzeuge, Essen, Trinken, Bogen-Schüsse, Block bleiben vorerst Jess (Teilprojekte B/C). Rückweg: Tag `vor-ash-figur`,
+  `bewegung_setup.py umschalten alt`.
+- Prüfungen: `check_gasp_bewegung.py` `*_bew` (+ `kombo_bew`, `schicht_bew`), `check_weapons.py nahkampf` und `pfeil`.
+
 ## Herkunft
 
 - **Simple Survival Animation Pack** (CG When Free), Fab `bb02b540-c806-40a9-90bf-49bfd7c4f9a4`, von S7even gekauft 12.10.2026.
