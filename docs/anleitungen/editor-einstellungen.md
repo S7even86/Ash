@@ -875,3 +875,9 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   Kombo-Marken aus der bisherigen Jess-Animation übertragen) laufen lassen, dann `aktionen_pruefen`. Jede Angriffs-Zeile braucht eine
   eigene Animation, weil das Kombo-Ziel (nächste Zeile) in der Animation steckt. Ablauf der Kombo: `docs/reference/bewegung-einbau.md`.
 - **Haupt-Blueprint der Figur:** `Bewegung/ABP_AshFigur` (Paket); `Bewegung/ABP_AshJessSchicht` nur vorübergehend für Bogen/Block/Schwimmen.
+- **Rolle weiter/langsamer:** `Tools/bewegung_setup.py` oben `ROLLE_WEITE` (Wurzelweg-Faktor, 1,5 ≈ 3,6 m) und `ROLLE_RATE` (1,05), dann `aktionen`.
+- **Sprint-Angriff:** Zeilen `Attack_<Waffe>_Run` in `DT_AshAnimations_Player` (Animation tauschen wie oben über `AKTIONEN`).
+- **Ziehen/Wegstecken-Tempo:** `ZIEH_RATE` in `bewegung_setup.py` (1,2), dann `bewegung_setup.py ziehen_oben`.
+- **Fackel nur im Lichtplatz:** `BP_AshPlayerCharacter` → Komponente `HotbarContainer` → `Container Slot Settings` (10 Einträge:
+  Platz 1–9 „Restriction Disabled Items“ = Weapon_Torch, Lichtplatz „Restriction Enabled Items“ = Weapon_Torch). Neu setzen mit
+  `Tools/hotbar_lichtplatz.py` (Liste `LICHT`, z. B. später die Laterne dazu).

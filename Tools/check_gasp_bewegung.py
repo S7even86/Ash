@@ -1119,6 +1119,39 @@ if PART == "platz_probe_bew":   # Probe: versteht ESRPG Platz -1 als "nichts in 
 if PART == "r_halten_bew":   # Punkt 10: R halten -> AshRHalten steckt weg (der Zeitgeber an der Taste ist Handtest)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, haltung_merken("gezogen")), (8.1, lambda: pawn().call_method("AshRHalten")), (9.6, haltung_merken("nochmal")),
              (9.7, reselect("Weapon_Sword")), (11.2, haltung_merken("wieder")), (11.3, wegstecken_end), (11.6, None)]
+def licht_check():
+    # Fackel gegeben (equip legt sie in die Schnellleiste): sie muss im Lichtplatz (Index 9) liegen, nicht in 1–9;
+    # danach Verschieben in Platz 1 versuchen -> muss abgelehnt werden
+    pc, man = pcm()
+    hb = man.get_editor_property("PlayerHotbar")
+    hr = slot_rows(hb, 10)
+    print(f"{TAG} Lichtplatz: Schnellleiste {hr}")
+    if "Weapon_Torch" not in hr or hr.index("Weapon_Torch") != 9:
+        err(f"Fackel nicht im Lichtplatz ({hr})")
+        return
+    try:
+        r = hb.call_method("TryMoveItemToContainerSlot", (9, hb, 0, 1))
+        print(f"{TAG} Lichtplatz: Verschieben in Platz 1 -> {r}")
+    except Exception as e:
+        err(f"Lichtplatz: Verschieben-Aufruf {e}")
+    hr2 = slot_rows(hb, 10)
+    print(f"{TAG} Lichtplatz: nach Verschieben in Platz 1 {hr2}")
+    if hr2[0] == "Weapon_Torch":
+        err("Fackel ließ sich in Platz 1 legen")
+    # Gegenprobe: Schwert (liegt in Platz 1) lässt sich nach Platz 2 schieben -> der Aufruf wirkt wirklich
+    hr3 = slot_rows(hb, 10)
+    if hr3[0] == "Weapon_Sword":
+        hb.call_method("TryMoveItemToContainerSlot", (0, hb, 1, 1))
+        hr4 = slot_rows(hb, 10)
+        print(f"{TAG} Lichtplatz: Gegenprobe Schwert Platz 1 -> 2: {hr4}")
+        if hr4[1] != "Weapon_Sword":
+            err("Gegenprobe: Schwert ließ sich nicht verschieben (Prüfung wirkungslos)")
+    else:
+        err(f"Gegenprobe: Schwert nicht in Platz 1 ({hr3})")
+
+
+if PART == "lichtplatz_bew":   # Handtest 12.10. Punkt 7: Fackel nur in den Lichtplatz (10. Feld), nicht in 1–9
+    STEPS = [(6.0, setup), (6.5, lambda: equip("Weapon_Torch")()), (7.0, lambda: equip("Weapon_Sword")()), (7.5, licht_check), (8.0, None)]
 if PART == "wegstecken_bew":   # Handtest 12.10. Punkt 10: gleiche Schnellleisten-Taste nochmal -> Waffe weg, nochmal -> wieder da
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, haltung_merken("gezogen")), (8.1, reselect("Weapon_Sword")), (9.6, haltung_merken("nochmal")),
              (9.7, reselect("Weapon_Sword")), (11.2, haltung_merken("wieder")), (11.3, wegstecken_end), (11.6, None)]
