@@ -495,3 +495,33 @@ if PART == "ausruesten":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "ausruesten", len(done), done)
+
+# ---- Teilprojekt A (Plan docs/superpowers/plans/2026-10-12-ash-figur-animation.md)
+SCHICHT = B + "/ABP_AshJessSchicht"
+FIGUR = B + "/ABP_AshFigur"
+
+
+def anim_nodes(abp, cls, graph="AnimGraph"):
+    unreal.SystemLibrary.collect_garbage()   # gelöschte Knoten bleiben sonst bis zur Bereinigung als Objekte im Graphen
+    return [n for n in unreal.ObjectIterator(cls) if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()
+            and (graph is None or n.get_outer().get_name() == graph)]
+
+
+if PART == "schicht_kopie":
+    if not eal.does_asset_exist(SCHICHT):
+        eal.duplicate_asset("/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH", SCHICHT)
+        eal.save_asset(SCHICHT, only_if_is_dirty=False)
+    print(TAG, "schicht_kopie", eal.does_asset_exist(SCHICHT))
+
+if PART == "schicht_pruefen":
+    abp = unreal.load_asset(SCHICHT)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    # gelöschte Knoten bleiben als Objekte im Speicher (Rückgängig-Puffer) -> Verknüpfung über die gespeicherten Abhängigkeiten prüfen
+    deps = [str(d) for d in unreal.AssetRegistryHelpers.get_asset_registry().get_dependencies(SCHICHT, unreal.AssetRegistryDependencyOptions(include_hard_package_references=True)) or []]
+    lag = [d for d in deps if d.endswith("/ABP_AshBewegung")]
+    inp = anim_nodes(abp, unreal.AnimGraphNode_LinkedInputPose)
+    print(TAG, "Jess-Schicht: verlinkt ABP_AshBewegung", bool(lag), "Eingänge", len(inp), "Status", abp.get_editor_property("status"))
+    if lag or len(inp) != 1 or "UP_TO_DATE" not in str(abp.get_editor_property("status")):
+        fail("Jess-Schicht noch nicht umgebaut")
+    print(TAG, "schicht_pruefen OK")
