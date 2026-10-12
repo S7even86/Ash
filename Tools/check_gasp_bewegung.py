@@ -832,6 +832,21 @@ def unequip():
 
 if PART == "stehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (8.0, pose), (8.5, None)]
+def cam_height(label, need=None, most=None):
+    def fn():
+        p = pawn()
+        ground = p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height()
+        z = unreal.GameplayStatics.get_player_camera_manager(world(), 0).get_camera_location().z - ground
+        print(f"{TAG} Kamera {label}: {z:.0f} cm über dem Boden")
+        if need and z < need:
+            err(f"Kamera {label} nur {z:.0f} cm hoch (erwartet mindestens {need} cm, Schulterhöhe wie vor dem Umbau)")
+        if most and z > most:
+            err(f"Kamera {label} {z:.0f} cm hoch (Demo-Karte: höchstens {most} cm, Arm 8,5 cm über Kapselmitte)")
+    return fn
+
+
+if PART == "zielkamera_bew":   # Review 12.10.: Kamera-Arm 60 -> 8,5 senkte auch die Ziel-Kamera (Bogen)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, cam_height("normal", most=115)), (8.2, aim(True)), (9.7, cam_height("zielen", 140)), (9.8, aim(False)), (10.2, None)]
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)

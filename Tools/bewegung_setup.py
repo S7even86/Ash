@@ -194,9 +194,8 @@ if PART == "ducken":
     DIRS = [("F", 0), ("B", 180), ("B", -180), ("L", -90), ("R", 90), ("BL", -135), ("BR", 135)]
     for h in ("BH", "1H", "2H"):
         dst = f"{B}/BS_AshDucken_{h}"
-        if eal.does_asset_exist(dst):
-            eal.delete_asset(dst)
-        bs = eal.duplicate_asset(f"{MH}/BS_{h}_Jog_Forward_MH", dst)
+        # an Ort und Stelle ändern: Löschen würde die Ducken-Spieler in ABP_AshBewegung leeren (Review 12.10.)
+        bs = unreal.load_asset(dst) or eal.duplicate_asset(f"{MH}/BS_{h}_Jog_Forward_MH", dst)
         samples = []
 
         def add(name, deg, spd):
@@ -216,6 +215,24 @@ if PART == "ducken":
         bs.modify()
         eal.save_loaded_asset(bs, only_if_is_dirty=False)
         print(TAG, dst, len(samples), "Proben, Ducken-Tempo", cs)
+    # leere Ducken-Spieler (nach altem Lösch-Lauf) wieder füllen; ducken_weiche legt sie in der Reihenfolge 2H, 1H, BH an
+    # (Knoten _0/_1/_2, Höhe 300/500/700 – geprüft mit bewegung_abp.mjs positionen)
+    abp = unreal.load_asset(B + "/ABP_AshBewegung")
+    fixed = []
+    for n in unreal.ObjectIterator(unreal.AnimGraphNode_BlendSpacePlayer):
+        if n.get_outermost() != abp.get_outermost() or "TRASH" in n.get_path_name() or n.get_outer().get_name() != "AnimGraph":
+            continue
+        node = n.get_editor_property("node")
+        if node.get_editor_property("blend_space") is None:
+            h = {"AnimGraphNode_BlendSpacePlayer_0": "2H", "AnimGraphNode_BlendSpacePlayer_1": "1H", "AnimGraphNode_BlendSpacePlayer_2": "BH"}.get(n.get_name())
+            if h:
+                node.set_editor_property("blend_space", unreal.load_asset(f"{B}/BS_AshDucken_{h}"))
+                n.set_editor_property("node", node)
+                fixed.append((n.get_name(), h))
+    if fixed:
+        unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+        eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "Ducken-Spieler neu gefüllt", fixed)
 
 if PART == "tag":
     # Tag am Linked-Anim-Graph-Knoten im Körper-ABP -> GetLinkedAnimGraphInstanceByTag("AshBewegung") in den Prüfungen
@@ -312,6 +329,16 @@ if PART == "schritte":
             print(TAG, "keine Schritte gefunden:", name)
     print(TAG, "schritte", files, "Animationen, Marken je Typ (1 Gehen, 2 Joggen, 3 Rennen)", total)
 
+def boom_template(bp):
+    # Kamera-Arm (geerbtes Bauteil aus ESRPG) als Vorlage dieser Figur
+    sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    for h in sub.k2_gather_subobject_data_for_blueprint(bp):
+        o = unreal.SubobjectDataBlueprintFunctionLibrary.get_object(unreal.SubobjectDataBlueprintFunctionLibrary.get_data(h))
+        if isinstance(o, unreal.SpringArmComponent):
+            return o
+    fail("Kamera-Arm nicht gefunden")
+
+
 if PART == "tempo":
     # Demo-Karte des Pakets (gelesen 12.10.): Joggen 500, Rennen 800, Beschleunigung 1500, Bremsen 2000, Reibung 8, Sprung 700,
     # Luftsteuerung 0,35, Schwerkraft 1,75; Kamera-Arm 8,5 cm über Kapselmitte, 300 lang, kein Versatz, kein Nachlauf.
@@ -329,6 +356,10 @@ if PART == "tempo":
         cdo = unreal.get_default_object(bp.generated_class())
         for k, v in WANT_V.items():
             cdo.set_editor_property(k, v)
+        # ESRPG übernimmt DefaultCameraBoomOffset im Aufbau-Skript aus dem Kamera-Arm -> Arm-Bauteil selbst setzen (Review 12.10.)
+        arm = boom_template(bp)
+        loc = arm.get_editor_property("relative_location")
+        arm.set_editor_property("relative_location", unreal.Vector(loc.x, loc.y, BOOM_Z))
         cdo.set_editor_property("DefaultCameraBoomOffset", unreal.Vector(0, 0, BOOM_Z))
         cmc = cdo.get_editor_property("character_movement")
         for k, v in WANT_C.items():
@@ -341,6 +372,8 @@ if PART == "tempo":
             if r[0] != "Player_FirstPerson":
                 r[1] = re.sub(r"CameraOffset=\([^)]*\)", "CameraOffset=(X=0.000000,Y=0.000000,Z=0.000000)", r[1])
                 r[1] = re.sub(r"CameraLag=[\d.]+", "CameraLag=0.000000", r[1])
+                # Ziel-Kamera bleibt auf Schulterhöhe: alter Arm 60 - neuer Arm 8,5 = 51,5 cm Versatz nach oben (vorher Z 0)
+                r[2] = re.sub(r"(CameraOffset=\(X=[-\d.]+,Y=[-\d.]+,Z=)[-\d.]+", r"\g<1>51.500000", r[2])
         out = io.StringIO()
         csv.writer(out, lineterminator=chr(10)).writerows(rows)
         unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
@@ -350,11 +383,32 @@ if PART == "tempo":
     cmc = cdo.get_editor_property("character_movement")
     ist = {k: cdo.get_editor_property(k) for k in ("WalkSpeed", *WANT_V)}
     ist.update({k: round(cmc.get_editor_property(k), 2) for k in WANT_C})
-    ist["Boom"] = cdo.get_editor_property("DefaultCameraBoomOffset").z
+    ist["Boom"] = boom_template(bp).get_editor_property("relative_location").z
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
-    cam_bad = [r[0] for r in rows[1:] if r[0] != "Player_FirstPerson" and ("CameraOffset=(X=0.000000,Y=0.000000,Z=0.000000)" not in r[1] or "CameraLag=0.000000" not in r[1])]
+    cam_bad = [r[0] for r in rows[1:] if r[0] != "Player_FirstPerson" and ("CameraOffset=(X=0.000000,Y=0.000000,Z=0.000000)" not in r[1] or "CameraLag=0.000000" not in r[1] or ",Z=51.500000)" not in r[2])]
     print(TAG, "Ist", ist, "Kamera-Zeilen mit Versatz/Nachlauf", cam_bad)
     bad = [k for k, v in {**WANT_V, **WANT_C}.items() if abs(float(ist[k]) - float(v)) > 0.01] + (["Boom"] if abs(ist["Boom"] - BOOM_Z) > 0.01 else []) + cam_bad
     if bad:
         fail(f"Tempo/Kamera noch nicht wie Demo: {bad}")
     print(TAG, "tempo OK")
+
+if PART == "review_pruefen":
+    # Abschluss-Review 12.10.: (1) Ducken-Spieler im ABP zeigen auf gültige Blend Spaces, (6) alle eigenen Blend Spaces lösen
+    # Marken nur von der stärksten Animation aus (sonst doppelte Schritte in Mischungen)
+    abp = unreal.load_asset(B + "/ABP_AshBewegung")
+    players = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_BlendSpacePlayer)
+               if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name() and n.get_outer().get_name() == "AnimGraph"]
+    bad = [n.get_name() for n in players if "BS_AshDucken" in n.get_editor_property("node").export_text() and n.get_editor_property("node").get_editor_property("blend_space") is None]
+    nulls = [n.get_name() for n in players if n.get_editor_property("node").get_editor_property("blend_space") is None]
+    print(TAG, "Ducken-Spieler", len(players), "ohne Blend Space", nulls)
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    modes = {}
+    for path in (MH, B):
+        for a in reg.get_assets_by_path(path, recursive=False):
+            if str(a.asset_class_path.asset_name) in ("BlendSpace", "BlendSpace1D"):
+                modes[str(a.asset_name)] = str(a.get_asset().get_editor_property("notify_trigger_mode"))
+    wrong = sorted(k for k, v in modes.items() if "HIGHEST_WEIGHTED" not in v.upper())
+    print(TAG, "Blend Spaces", len(modes), "ohne 'stärkste Animation'", wrong[:6], len(wrong))
+    if nulls or wrong or len(players) < 3:
+        fail("Review-Punkte offen")
+    print(TAG, "review_pruefen OK")

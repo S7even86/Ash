@@ -212,7 +212,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
 if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));
@@ -227,3 +227,4 @@ if (step === "wege") {
     console.log(name, i.type_id, "| IN", i.input_pins.map(p => p.name + "<-" + (p.connected_pins || []).map(c => c.node.refPath.split(".").pop()).join("+")).filter(x => !x.endsWith("<-")).join(" "), "| OUT", i.output_pins.map(p => p.name + "->" + (p.connected_pins || []).map(c => c.node.refPath.split(".").pop()).join("+")).join(" "));
   }
 }
+if (step === "positionen") for (const n of await call("find_nodes", { graph: { refPath: `${ABP}:AnimGraph` }, title: "" })) if (/BlendSpacePlayer/.test(n.refPath)) console.log("POS", n.refPath.split(".").pop(), (await info(n)).position.y);

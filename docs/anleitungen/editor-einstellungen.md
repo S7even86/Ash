@@ -856,8 +856,9 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   `CrouchSpeed` (150). Beschleunigung, Bremsen, Sprung und Schwerkraft stehen im Bauteil **Character Movement** (Demo-Werte 1500 /
   2000 / 700 / 1,75).
 - **Kamera:** Tabelle `EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings`, Spalte `CameraSettings` je Haltung
-  (Abstand, Versatz, Nachlauf). Die Spalte `AimingCameraSettings` gilt beim Zielen. Die Höhe des Kamera-Arms steht an
-  `BP_AshPlayerCharacter` unter `DefaultCameraBoomOffset` (Z 8,5 wie in der Demo).
+  (Abstand, Versatz, Nachlauf). Die Spalte `AimingCameraSettings` gilt beim Zielen. Die Höhe des Kamera-Arms ist die Position des Bauteils
+  **SpringArmComponent** an `BP_AshPlayerCharacter` (Z 8,5 wie in der Demo; ESRPG übernimmt sie beim Start in `DefaultCameraBoomOffset`).
+  Die Ziel-Kameras haben dafür 51,5 cm Versatz nach oben, damit sie auf Schulterhöhe bleiben. Neu setzen: `Tools/bewegung_setup.py tempo setzen`.
 - **Welche Haltung ein Gegenstand bekommt:** in `ABP_AshPlayer_MH` die Funktion `AshFindPuppet`. Einhändig: Schwert, Werkzeug, Stein,
   Fackel. Zweihändig: Speer, Zweihänder, Stangenwaffe. Alles andere: Beine aus dem Paket, Arme wie bei ESRPG. Ändern am besten per
   Werkzeug (`Tools/bewegung_abp.mjs haltung`, Listen `ONE`/`TWO`).
