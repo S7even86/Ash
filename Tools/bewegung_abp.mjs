@@ -212,7 +212,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
 if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));
@@ -228,3 +228,6 @@ if (step === "wege") {
   }
 }
 if (step === "positionen") for (const n of await call("find_nodes", { graph: { refPath: `${ABP}:AnimGraph` }, title: "" })) if (/BlendSpacePlayer/.test(n.refPath)) console.log("POS", n.refPath.split(".").pop(), (await info(n)).position.y);
+if (step === "graphen") { const gs = await call("list_graphs", { blueprint: { refPath: ABP } }); for (const g of gs) { const name = g.refPath.split(":").pop(); if (!new RegExp(process.argv[3] || ".").test(name)) continue; try { console.log("=== " + name + "\n" + (await call("read_graph_dsl", { graph: g })).slice(0, 700)); } catch (e) { console.log("=== " + name + " ?", e.message.slice(0, 120)); } } }
+if (step === "knotenliste") { const gs = await call("list_graphs", { blueprint: { refPath: ABP } }); for (const g of gs) { const name = g.refPath.split(":").pop(); if (!new RegExp(process.argv[3]).test(name)) continue; const ns = await call("find_nodes", { graph: g, title: "" }); const ts = []; for (const n of ns) { const i = await info(n); ts.push(i.type_id + (i.input_pins.filter(p => p.value && !p.connected_pins?.length).map(p => `[${p.name}=${p.value}]`).join("").slice(0, 80))); } console.log(name.split(".").slice(-2).join("."), "::", ts.join(" | ").slice(0, 600)); } }
+if (step === "graphliste") { const gs = await call("list_graphs", { blueprint: { refPath: process.argv[3] } }); console.log(gs.map(g => g.refPath.split(":").pop()).filter(n => new RegExp(process.argv[4], "i").test(n)).join(" | ")); }

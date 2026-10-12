@@ -845,8 +845,48 @@ def cam_height(label, need=None, most=None):
     return fn
 
 
-if PART == "zielkamera_bew":   # Review 12.10.: Kamera-Arm 60 -> 8,5 senkte auch die Ziel-Kamera (Bogen)
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, cam_height("normal", most=115)), (8.2, aim(True)), (9.7, cam_height("zielen", 140)), (9.8, aim(False)), (10.2, None)]
+if PART == "zielkamera_bew":   # Handtest 12.10.: Kamera wieder wie vor dem Umbau (Arm 60 + Versatz 45 -> ~156 cm), Fadenkreuz
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, cam_height("normal", 140)), (8.2, aim(True)), (9.7, cam_height("zielen", 140)), (9.8, aim(False)), (10.2, None)]
+def jump_press():
+    pawn().call_method("TryJump")   # ESRPG-Weg (Taste Leertaste): Sprung + Jump_Server mit Haltungs-Sprunganimation
+
+
+def jump_check(label):
+    def fn():
+        p = pawn()
+        ai = p.get_editor_property("mesh").get_anim_instance()
+        slot, mont = ai.is_slot_active("StateSlot"), ai.is_any_montage_playing()
+        print(f"{TAG} Sprung {label}: in der Luft {p.get_movement_component().is_falling()}, ESRPG-Ganzkörper-Kanal {slot}, Montage {mont}")
+        if slot:
+            err(f"Sprung {label}: ESRPG spielt eine Ganzkörper-Animation zusätzlich zum Paket-Sprung")
+    return fn
+
+
+if PART == "sprung_bew":   # Handtest 12.10.: doppelte Animation beim Springen und beim Leertaste-Drücken in der Luft
+    STEPS = [(6.0, setup), (7.0, jump_press), (7.2, jump_check("Absprung")), (7.45, jump_press), (7.6, jump_check("zweite Leertaste")),
+             (9.0, jump_check("Landung")), (9.5, None)]
+def stance_log():
+    st.setdefault("haltungen", [])
+    def fn():
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        m = ai.get_current_active_montage()
+        slots = [n for n in ("StateSlot", "UpperBody", "DefaultSlot", "Shooting", "Blocking", "FullBody") if ai.is_slot_active(n)]
+        st["haltungen"].append((ai.get_editor_property("AshHaltung"), m.get_name() if m else "-", ",".join(slots)))
+    return fn
+
+
+def roll_go():
+    st["roll0"] = pawn().get_actor_location()
+    roll()
+
+
+def after_roll_off():
+    walk_off()
+    print(f"{TAG} Haltung während der Rolle: {st.get('haltungen')}")
+
+
+if PART == "rolle_bew":   # Handtest 12.10.: nach der Rolle spielt die Paket-Ausrüsten-Animation (ganzer Körper) -> Gleiten
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, walk_on), (8.5, roll_go)] +             [(8.6 + i * 0.15, stance_log()) for i in range(16)] +             [(11.1, walk_on), (14.1, after_roll_off), (14.5, None)]
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)

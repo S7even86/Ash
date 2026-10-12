@@ -341,56 +341,48 @@ def boom_template(bp):
 
 if PART == "tempo":
     # Demo-Karte des Pakets (gelesen 12.10.): Joggen 500, Rennen 800, Beschleunigung 1500, Bremsen 2000, Reibung 8, Sprung 700,
-    # Luftsteuerung 0,35, Schwerkraft 1,75; Kamera-Arm 8,5 cm über Kapselmitte, 300 lang, kein Versatz, kein Nachlauf.
-    # ESRPG 5: Kamera aus DT_StanceCameraSettings (CameraSettings je Haltung; Ziel-/Ich-Sicht-Werte bleiben) + DefaultCameraBoomOffset.
+    # Luftsteuerung 0,35, Schwerkraft 1,75. Kamera bleibt ESRPG (Handtest 12.10.: vorher besser, Fadenkreuz) -> Teil kamera_alt.
     # Aufruf: tempo pruefen | tempo setzen
-    import csv, io
-    DT = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings"
     bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
-    dt = unreal.load_asset(DT)
     WANT_V = {"RunSpeed": 500.0, "SprintSpeed": 800.0}
     WANT_C = {"max_acceleration": 1500.0, "braking_deceleration_walking": 2000.0, "ground_friction": 8.0, "jump_z_velocity": 700.0,
               "air_control": 0.35, "gravity_scale": 1.75}
-    BOOM_Z = 8.5
     if len(sys.argv) > 2 and sys.argv[2] == "setzen":
         cdo = unreal.get_default_object(bp.generated_class())
         for k, v in WANT_V.items():
             cdo.set_editor_property(k, v)
-        # ESRPG übernimmt DefaultCameraBoomOffset im Aufbau-Skript aus dem Kamera-Arm -> Arm-Bauteil selbst setzen (Review 12.10.)
-        arm = boom_template(bp)
-        loc = arm.get_editor_property("relative_location")
-        arm.set_editor_property("relative_location", unreal.Vector(loc.x, loc.y, BOOM_Z))
-        cdo.set_editor_property("DefaultCameraBoomOffset", unreal.Vector(0, 0, BOOM_Z))
         cmc = cdo.get_editor_property("character_movement")
         for k, v in WANT_C.items():
             cmc.set_editor_property(k, v)
         bp.modify()
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)
         eal.save_loaded_asset(bp, only_if_is_dirty=False)
-        rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
-        for r in rows[1:]:
-            if r[0] != "Player_FirstPerson":
-                r[1] = re.sub(r"CameraOffset=\([^)]*\)", "CameraOffset=(X=0.000000,Y=0.000000,Z=0.000000)", r[1])
-                r[1] = re.sub(r"CameraLag=[\d.]+", "CameraLag=0.000000", r[1])
-                # Ziel-Kamera bleibt auf Schulterhöhe: alter Arm 60 - neuer Arm 8,5 = 51,5 cm Versatz nach oben (vorher Z 0)
-                r[2] = re.sub(r"(CameraOffset=\(X=[-\d.]+,Y=[-\d.]+,Z=)[-\d.]+", r"\g<1>51.500000", r[2])
-        out = io.StringIO()
-        csv.writer(out, lineterminator=chr(10)).writerows(rows)
-        unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
-        eal.save_loaded_asset(dt, only_if_is_dirty=False)
-        open("G:/Game/Tools/ash_tables/DT_StanceCameraSettings.csv", "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
     cdo = unreal.get_default_object(bp.generated_class())
     cmc = cdo.get_editor_property("character_movement")
     ist = {k: cdo.get_editor_property(k) for k in ("WalkSpeed", *WANT_V)}
     ist.update({k: round(cmc.get_editor_property(k), 2) for k in WANT_C})
-    ist["Boom"] = boom_template(bp).get_editor_property("relative_location").z
-    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
-    cam_bad = [r[0] for r in rows[1:] if r[0] != "Player_FirstPerson" and ("CameraOffset=(X=0.000000,Y=0.000000,Z=0.000000)" not in r[1] or "CameraLag=0.000000" not in r[1] or ",Z=51.500000)" not in r[2])]
-    print(TAG, "Ist", ist, "Kamera-Zeilen mit Versatz/Nachlauf", cam_bad)
-    bad = [k for k, v in {**WANT_V, **WANT_C}.items() if abs(float(ist[k]) - float(v)) > 0.01] + (["Boom"] if abs(ist["Boom"] - BOOM_Z) > 0.01 else []) + cam_bad
+    print(TAG, "Ist", ist)
+    bad = [k for k, v in {**WANT_V, **WANT_C}.items() if abs(float(ist[k]) - float(v)) > 0.01]
     if bad:
-        fail(f"Tempo/Kamera noch nicht wie Demo: {bad}")
+        fail(f"Tempo noch nicht wie Demo: {bad}")
     print(TAG, "tempo OK")
+
+if PART == "kamera_alt":
+    # Kamera wie vor dem Umbau (Commit edcee26): DT_StanceCameraSettings aus der alten CSV, Kamera-Arm Z 60
+    src = sys.argv[2]
+    dt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings")
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, open(src, encoding="utf-8").read())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    open("G:/Game/Tools/ash_tables/DT_StanceCameraSettings.csv", "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    arm = boom_template(bp)
+    loc = arm.get_editor_property("relative_location")
+    arm.set_editor_property("relative_location", unreal.Vector(loc.x, loc.y, 60.0))
+    unreal.get_default_object(bp.generated_class()).set_editor_property("DefaultCameraBoomOffset", unreal.Vector(0, 0, 60.0))
+    bp.modify()
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "kamera_alt: Arm", boom_template(bp).get_editor_property("relative_location").z)
 
 if PART == "review_pruefen":
     # Abschluss-Review 12.10.: (1) Ducken-Spieler im ABP zeigen auf gültige Blend Spaces, (6) alle eigenen Blend Spaces lösen
@@ -412,3 +404,42 @@ if PART == "review_pruefen":
     if nulls or wrong or len(players) < 3:
         fail("Review-Punkte offen")
     print(TAG, "review_pruefen OK")
+
+KOPF_FEHLER = []
+if PART == "kopf":
+    # Kopf-Wackeln: Gier des Kopfes gegenüber spine_05 (Komponenten-Raum) über eine Schleife, Original gegen Umrechnung
+    APE = unreal.AnimPoseExtensions
+    W = unreal.AnimPoseSpaces.WORLD
+    for n in sys.argv[2:]:
+        out = []
+        for path in (f"{MH}/{n}_MH", next(str(a.package_name) for a in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path(V + "/Animation", recursive=True) if str(a.asset_name) == n)):
+            seq = unreal.load_asset(path)
+            L = seq.get_play_length()
+            rel = []
+            for i in range(24):
+                pz = APE.get_anim_pose_at_time(seq, L * i / 24.0, unreal.AnimPoseEvaluationOptions())
+                rel.append(unreal.MathLibrary.make_relative_transform(APE.get_bone_pose(pz, "head", W), APE.get_bone_pose(pz, "spine_05", W)))   # Kopf relativ zur Brust
+            ang = [unreal.MathLibrary.radians_to_degrees(2.0 * unreal.MathLibrary.acos(min(1.0, abs(unreal.MathLibrary.make_relative_transform(t, rel[0]).rotation.w)))) for t in rel]
+            out.append(max(ang))
+        print(TAG, n, f"Kopf schwenkt gegenüber der Brust: umgerechnet {out[0]:.1f}°, Original {out[1]:.1f}°")
+        if out[0] > 1.25 * out[1] + 1.0:
+            KOPF_FEHLER.append(n)
+    if KOPF_FEHLER:
+        fail(f"Kopf dreht in der Umrechnung zu weit (Nacken-Zuordnung): {KOPF_FEHLER}")
+    print(TAG, "kopf OK")
+
+if PART == "sprung":
+    # Handtest 12.10.: ESRPGs Jump_Server spielt je Haltung eine Ganzkörper-Sprunganimation (StateSlot) über den Paket-Sprung.
+    # An der Ash-Figur leeren: JumpAnims (Haltung -> Tabellenzeile) und DefaultJumpAnim ohne Zeile -> FindInteractionPlayData findet nichts
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    cdo = unreal.get_default_object(bp.generated_class())
+    print(TAG, "vorher", len(cdo.get_editor_property("JumpAnims")), cdo.get_editor_property("DefaultJumpAnim"))
+    cdo.set_editor_property("JumpAnims", {})
+    h = cdo.get_editor_property("DefaultJumpAnim")
+    h.set_editor_property("row_name", "None")
+    cdo.set_editor_property("DefaultJumpAnim", h)
+    bp.modify()
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    cdo = unreal.get_default_object(bp.generated_class())
+    print(TAG, "nachher", len(cdo.get_editor_property("JumpAnims")), cdo.get_editor_property("DefaultJumpAnim"))
