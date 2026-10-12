@@ -944,6 +944,55 @@ def schicht_log(label):
 if PART == "schicht_bew":
     STEPS = [(6.0, setup), (6.2, schicht_log("Start")), (6.5, equip("Weapon_Bow")), (7.5, schicht_log("Bogen")), (8.0, walk_on), (8.5, schicht_log("Bogen gehen")),
              (9.0, walk_off), (9.5, block_on), (10.5, schicht_log("Block")), (11.0, None)]
+def anim_log():
+    # aktive Montage -> Name der abgespielten Animation (dynamische Montagen aus der Aktions-Tabelle)
+    ai = pawn().get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage()
+    if not m:
+        return None
+    try:
+        tr = m.get_editor_property("slot_anim_tracks")[0]
+        return tr.get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name() + "@" + str(tr.get_editor_property("slot_name"))
+    except Exception:
+        return m.get_name()
+
+
+def kombo_flags(label):
+    def fn():
+        p = pawn()
+        vals = {}
+        for k in ("IsAttacking", "TryContinueAttack", "IsInteracting"):
+            try:
+                vals[k] = p.get_editor_property(k)
+            except Exception:
+                vals[k] = "?"
+        print(f"{TAG} Kombo {label}: {vals}, Animation {anim_log()}")
+    return fn
+
+
+def kombo_watch():
+    p = pawn()
+    st.setdefault("atk", []).append(int(bool(p.get_editor_property("IsAttacking"))))
+    n = anim_log()
+    if n and (not st["kombo"] or st["kombo"][-1] != n):
+        st["kombo"].append(n)
+
+
+def kombo_end():
+    k = st.pop("kombo")
+    print(f"{TAG} Kombo: {k}, IsAttacking je 0,1 s: {''.join(map(str, st.pop('atk', [])))}")
+    names = [x.split("@")[0] for x in k]
+    want = ["AS_1H_Attack_01_Seq_MH", "AS_1H_Attack_02_Seq_MH", "AS_1H_Attack_03_Seq_MH"]
+    if [n for n in names if n in want] != want:
+        err(f"Kombo nicht Paket-Angriff 1-2-3 (gesehen {names})")
+
+
+if PART == "kombo_bew":   # Teilprojekt A: drei Klicks -> Paket-Angriffe 1, 2, 3 (einhändig)
+    clicks = []
+    for i, t in enumerate((8.0, 8.7, 9.4)):
+        clicks += [(t - 0.01, kombo_flags(f"vor Klick {i + 1}")), (t, swing), (t + 0.05, kombo_flags(f"nach Klick {i + 1}")), (t + 0.12, swing_release)]
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.9, lambda: st.update(kombo=[]))] + clicks +             [(t / 10.0, kombo_watch) for t in range(80, 115)] + [(11.6, kombo_end), (12.0, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)

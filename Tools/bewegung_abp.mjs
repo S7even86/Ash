@@ -207,7 +207,8 @@ async function fussik_aus() {
 }
 
 // ---- Teilprojekt A: Jess-Schicht (Kopie von ABP_AshPlayer_MH): Eingang = Paket-Pose statt Linked Anim Graph;
-// ESRPGs Haltungs-Schicht bei Montagen nur noch für Haltung 3 (Paket-Aktionen im StateSlot sollen nicht überdeckt werden)
+// ESRPGs Haltungs-Schicht bei Montagen nur für Haltung 3 oder Montagen außerhalb der Paket-Kanäle (StateSlot/DefaultSlot/UpperBody),
+// z. B. Jess-Werkzeuge im Kanal Shooting bis Teilprojekt B (sonst kein Treffer am Baum, 12.10.)
 const SCHICHT = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshJessSchicht.ABP_AshJessSchicht";
 async function schicht() {
   const graph = { refPath: `${SCHICHT}:AnimGraph` };
@@ -229,7 +230,9 @@ async function schicht() {
   const any = ns => ns.map(eq).reduce((a, b) => `(or ${a} ${b})`);
   await call("write_graph_dsl", { graph: fg, code: `(fn AshFindPuppet ()
   (Variables|Default|SetAshHaltung (select ${eq(0)} 0 (select ${any(ONE)} 1 (select ${any(TWO)} 2 3))))
-  (Variables|Default|SetAshUseStanceLayer (and (Variables|Default|GetIsMontagePlaying) (== (Variables|Default|GetAshHaltung) 3)))
+  (bind main (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent)))
+  (bind paket (or (or (Animation|Montage|IsSlotActive :self main :SlotNodeName "StateSlot") (Animation|Montage|IsSlotActive :self main :SlotNodeName "DefaultSlot")) (Animation|Montage|IsSlotActive :self main :SlotNodeName "UpperBody")))
+  (Variables|Default|SetAshUseStanceLayer (and (Animation|Montage|IsAnyMontagePlaying :self main) (or (== (Variables|Default|GetAshHaltung) 3) (not paket))))
   (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (Variables|Default|GetShouldBlocking) (Variables|Default|GetShouldAiming)))))` });
   await call("compile_blueprint", { blueprint: { refPath: SCHICHT }, warnings_as_errors: false });
   console.log(await call("read_graph_dsl", { graph: fg }));

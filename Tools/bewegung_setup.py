@@ -603,3 +603,180 @@ if PART == "wurzel":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "wurzel", unreal.get_default_object(abp.generated_class()).get_editor_property("root_motion_mode"))
+
+# ---- Teilprojekt A Task 4: Aktionen auf Paket-Animationen (Zeile -> Animation in MH, Kanal)
+AKTIONEN = {}
+for i in (1, 2, 3):
+    AKTIONEN[f"Attack_Common_A{i}"] = (f"AS_BH_Attack_0{i}_Seq_MH", "StateSlot")
+    AKTIONEN[f"Attack_Sword_A{i}"] = (f"AS_1H_Attack_0{i}_Seq_MH", "StateSlot")
+    for w in ("Spear", "TwoHanded", "Polearm"):
+        AKTIONEN[f"Attack_{w}_A{i}"] = (f"AS_2H_Attack_0{i}_Seq_MH", "StateSlot")
+AKTIONEN["Attack_Torch_A1"] = ("AS_1H_Attack_01_Seq_MH", "StateSlot")
+for row, h in (("HitReaction_Default", "BH"), ("HitReaction_Torch", "1H"), ("HitReaction_Spear", "2H"), ("HitReaction_TwoHanded", "2H"), ("HitReaction_Polearm", "2H")):
+    AKTIONEN[row] = (f"AS_{h}_Hurt_Light_F_Seq_MH", "UpperBody")
+for d in "FBLR":
+    AKTIONEN[f"Ash_HitReact_{d}"] = (f"AS_BH_Hurt_Light_{d}_Seq_MH", "UpperBody")
+AKTIONEN["Ash_Dodge_Roll"] = ("AS_BH_Roll_F_Seq_MH", "DefaultSlot")
+DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
+
+
+def dt_rows():
+    import csv, io
+    dt = unreal.load_asset(DT_PLAYER)
+    return dt, list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+
+
+def row_anim(cell):
+    m = re.search(r"Anim=\"/Script/Engine\.AnimSequence'([^'.]+)\.", cell)
+    return m.group(1) if m else None
+
+
+def peak_hand_time(seq):
+    # Zeitpunkt der schnellsten rechten Hand (Komponenten-Raum) = Schwung-Moment
+    L = seq.get_play_length()
+    n = max(int(L * 60), 4)
+    pos = []
+    for i in range(n + 1):
+        xf = unreal.Transform()
+        for b in reversed(list(unreal.AnimationLibrary.find_bone_path_to_root(seq, "hand_r"))):
+            xf = unreal.MathLibrary.compose_transforms(unreal.AnimationLibrary.get_bone_pose_for_time(seq, b, L * i / n, False), xf)
+        pos.append(xf.translation)
+    speeds = [(pos[i + 1] - pos[i]).length() for i in range(n)]
+    i = max(range(n), key=lambda k: speeds[k])
+    return L * (i + 0.5) / n
+
+
+if PART == "marken":
+    # ESRPG-Marken der bisherigen Jess-Animation jeder Zeile anteilig auf die Paket-Animation (Spur AshKampf, wiederholbar);
+    # TraceDamage auf den Schwung-Moment (schnellste Hand), ContinueAttack beginnt dort, wo es bei Jess relativ zum Treffer begann
+    AL = unreal.AnimationLibrary
+    import csv as _csv
+    backup = {}
+    try:
+        backup = {r[0]: r for r in _csv.reader(open("G:/Game/Tools/ash_tables/backup/DT_AshAnimations_Player_vor_paket.csv", encoding="utf-8"))}
+    except Exception:
+        pass
+    _, rows = dt_rows()
+    src_of = {r[0]: row_anim(r[2]) for r in rows}
+    src_of.update({k: row_anim(v[2]) for k, v in backup.items() if row_anim(v[2]) and "/Retargeted/" in row_anim(v[2])})
+    done = {}
+    for row, (new, _slot) in AKTIONEN.items():
+        old_path = src_of.get(row)
+        if not old_path or "/Retargeted/" not in old_path or new in done:
+            continue
+        o, n = unreal.load_asset(old_path), unreal.load_asset(f"{MH}/{new}")
+        if not o or not n:
+            fail(f"{row}: Animation fehlt ({old_path} / {new})")
+        # Python kommt nicht an die Einstellungen der ESRPG-Marken -> Unreal kopiert sie (echte Objekte in der Ziel-Animation),
+        # danach werden die Kopien entfernt und dieselben Objekte zeitlich angepasst in die Spur AshKampf gesetzt (wiederholbar)
+        def ev_obj(e):
+            return e.get_editor_property("notify") or e.get_editor_property("notify_state_class")
+        if "AshKampf" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
+            AL.remove_animation_notify_events_by_track(n, "AshKampf")
+        else:
+            AL.add_animation_notify_track(n, "AshKampf")
+        before = {ev_obj(e).get_path_name() for e in AL.get_animation_notify_events(n) if ev_obj(e)}
+        AL.copy_anim_notifies_from_sequence(o, n, False)
+        fresh = [e for e in AL.get_animation_notify_events(n) if ev_obj(e) and ev_obj(e).get_path_name() not in before]
+        Lo, Ln = o.get_play_length(), n.get_play_length()
+        k = Ln / Lo
+        items = [(ev_obj(e), AL.get_anim_notify_event_trigger_time(e), AL.get_anim_notify_event_duration(e), str(e.get_editor_property("notify_name")),
+                  e.get_editor_property("notify_state_class") is not None) for e in fresh]
+        for name in {it[3] for it in items}:
+            AL.remove_animation_notify_events_by_name(n, name)
+        hit_old = next((t for obj, t, d, nm, st_ in items if "TraceDamage" in obj.get_class().get_name()), None)
+        hit_new = peak_hand_time(n) if hit_old is not None else None
+        copied = []
+        for obj, t, d, nm, is_state in items:
+            if "Footstep" in obj.get_class().get_name():
+                continue
+            if hit_old is not None and t >= hit_old - 1e-3 and d < Lo - 1e-3:
+                t2 = hit_new + (t - hit_old) * k   # Treffer und alles danach am Schwung-Moment ausrichten
+            else:
+                t2 = t * k
+            t2 = max(0.0, min(t2, Ln - 0.01))
+            if is_state:
+                AL.add_animation_notify_state_event_object(n, t2, min(max(d * k, 0.01), Ln - t2), obj, "AshKampf")
+            else:
+                AL.add_animation_notify_event_object(n, t2, obj, "AshKampf")
+            copied.append((obj.get_class().get_name().replace("BP_Notify", "").replace("_C", ""), round(t2, 2)))
+        n.modify()
+        eal.save_loaded_asset(n, only_if_is_dirty=False)
+        done[new] = (row, round(Lo, 2), round(Ln, 2), round(hit_old, 2) if hit_old is not None else None, round(hit_new, 2) if hit_new else None, copied)
+    for new, v in done.items():
+        print(TAG, "marken", new, v)
+
+if PART == "aktionen":
+    # Zeilen auf Paket-Animationen umschreiben (Sicherung der alten Tabelle einmalig), Tod als eigene Montage ohne Ausblenden
+    import csv as _csv, io as _io, os as _os
+    dt, rows = dt_rows()
+    bk = "G:/Game/Tools/ash_tables/backup/DT_AshAnimations_Player_vor_paket.csv"
+    if not _os.path.exists(bk):
+        _os.makedirs(_os.path.dirname(bk), exist_ok=True)
+        open(bk, "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
+    changed = []
+    for r in rows[1:]:
+        if r[0] in AKTIONEN:
+            new, slot = AKTIONEN[r[0]]
+            ref = f"/Script/Engine.AnimSequence'{MH}/{new}.{new}'"
+            r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f'Anim="{ref}"', r[2])
+            r[2] = re.sub(r"SlotName=\"[^\"]*\"", f'SlotName="{slot}"', r[2])
+            r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+            if r[0] == "Ash_Dodge_Roll":   # Paket-Rolle 1,28 s / 3 m (Jess 0,91 s / 4 m) -> ungefähr gleiche Dauer wie bisher
+                r[2] = re.sub(r"InPlayRate=[\d.]+", "InPlayRate=1.250000", r[2])
+            changed.append(r[0])
+    # Tod: Montage aus der Paket-Animation, bleibt am Ende stehen
+    tod = B + "/AM_AshTod"
+    if not eal.does_asset_exist(tod):
+        f = unreal.AnimMontageFactory()
+        f.set_editor_property("source_animation", unreal.load_asset(f"{MH}/AS_BH_Die_01_Seq_MH"))
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("AM_AshTod", B, unreal.AnimMontage, f)
+    m = unreal.load_asset(tod)
+    m.set_editor_property("enable_auto_blend_out", False)
+    eal.save_loaded_asset(m, only_if_is_dirty=False)
+    for r in rows[1:]:
+        if r[0] == "Death_Default":
+            r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", f"Montage=\"/Script/Engine.AnimMontage'{tod}.AM_AshTod'\"", r[1])
+            changed.append(r[0])
+    out = _io.StringIO()
+    _csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    print(TAG, "aktionen", len(changed), changed)
+
+if PART == "aktionen_pruefen":
+    _, rows = dt_rows()
+    bad = []
+    for r in rows[1:]:
+        if r[0] in AKTIONEN and (B + "/MH/") not in r[2]:
+            bad.append(r[0])
+        if r[0] == "Death_Default" and "AM_AshTod" not in r[1]:
+            bad.append(r[0])
+    for i in (1, 2, 3):
+        for h in ("BH", "1H", "2H"):
+            seq = unreal.load_asset(f"{MH}/AS_{h}_Attack_0{i}_Seq_MH")
+            kinds = [((e.get_editor_property("notify") or e.get_editor_property("notify_state_class")).get_class().get_name()) for e in unreal.AnimationLibrary.get_animation_notify_events(seq)
+                     if (e.get_editor_property("notify") or e.get_editor_property("notify_state_class"))]
+            if not any("TraceDamage" in k for k in kinds) or (i < 3 and not any("ContinueAttack" in k for k in kinds)):
+                bad.append(f"AS_{h}_Attack_0{i}: Marken {len(kinds)}")
+    print(TAG, "aktionen_pruefen: nicht umgestellt", bad)
+    if bad:
+        fail("Aktionen noch nicht auf Paket-Animationen")
+    print(TAG, "aktionen_pruefen OK")
+
+if PART == "montagen_teilen":
+    # Montagen laufen im Haupt-ABP (ABP_AshFigur); die Kanäle StateSlot/Shooting/... liegen in der verlinkten Jess-Schicht.
+    # Schalter: die Jess-Schicht nutzt die Montage-Daten des Haupt-ABP (sonst keine Pose und keine Marken aus Montagen)
+    for path, props in ((SCHICHT, {"use_main_instance_montage_evaluation_data": True}),
+                        (FIGUR, {"propagate_notifies_to_linked_instances": True, "receive_notifies_from_linked_instances": True})):
+        abp = unreal.load_asset(path)
+        cdo = unreal.get_default_object(abp.generated_class())
+        for k, v in props.items():
+            try:
+                cdo.set_editor_property(k, v)
+                print(TAG, path.rsplit("/", 1)[1], k, cdo.get_editor_property(k))
+            except Exception as e:
+                print(TAG, path.rsplit("/", 1)[1], k, "?", str(e)[:120])
+        abp.modify()
+        unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+        eal.save_loaded_asset(abp, only_if_is_dirty=False)
