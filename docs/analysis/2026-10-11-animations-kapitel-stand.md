@@ -98,3 +98,12 @@ verstärkt nichts), Arme übertrieben, Fußstil gefällt nicht. Nach dem Oberkö
 Matching. GASP-Animationen dürfen als einzelne Animationen weiter benutzt werden (z. B. Ducken, das ihm gefiel). Die GASP-Mischform
 bleibt im Spiel, bis das eigene System steht; Rückweg Tag `vor-gasp-mischform`.
 Erste Auswahl-Karte: `/Game/Sichtung/L_Sichtung_Rennen` (23 Kandidaten Joggen/Rennen + Sprinten).
+
+## 9. Eigene Bewegung gebaut (12.10. mittags)
+
+S7even kaufte das **Simple Survival Animation Pack** (Demo-Karte „gutes Gefühl, Kamera gut“) und wählte **Weg 2**: alle 681
+Animationen auf den MetaHuman umgerechnet, keine Puppe mehr. Die Demo-Steuerung des Pakets ist jetzt `ABP_AshBewegung` und läuft
+als Linked Anim Graph im Körper. Dazu kommen Ducken je Haltung, Haltung je Gegenstand, Fußschritte, Tempo und Kamera wie in der Demo.
+Play-Prüfungen bestanden: stehen, ducken, laufen, Bogen-Haltung, Kampf, Wasser, Souls-Drehung, Tod, Schritte, Ich-Sicht.
+Aufbau und Lehren: [bewegung-einbau.md](../reference/bewegung-einbau.md). Offen: Koop-Prüfung, Handtest, Anlaufen/Stoppen/Drehen,
+Fuß-Ausgleich an Hängen.

@@ -849,3 +849,18 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - Karten neu bauen / Pakete herunternehmen macht Claude per Skript (`Tools/sichtung_karte.py`, `sichtung_karten_pruefen.py`);
   Figuren von Hand löschen geht auch – danach kurz Bescheid geben, damit Liste und Seite nachgezogen werden.
 
+
+## 40. Bewegung: wo stelle ich was ein? (eigene Bewegung, 12.10.)
+
+- **Tempo:** `BP_AshPlayerCharacter` → Klassen-Standards → `WalkSpeed` (250), `RunSpeed` (Joggen, 500), `SprintSpeed` (Rennen, 800),
+  `CrouchSpeed` (150). Beschleunigung, Bremsen, Sprung und Schwerkraft stehen im Bauteil **Character Movement** (Demo-Werte 1500 /
+  2000 / 700 / 1,75).
+- **Kamera:** Tabelle `EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings`, Spalte `CameraSettings` je Haltung
+  (Abstand, Versatz, Nachlauf). Die Spalte `AimingCameraSettings` gilt beim Zielen. Die Höhe des Kamera-Arms steht an
+  `BP_AshPlayerCharacter` unter `DefaultCameraBoomOffset` (Z 8,5 wie in der Demo).
+- **Welche Haltung ein Gegenstand bekommt:** in `ABP_AshPlayer_MH` die Funktion `AshFindPuppet`. Einhändig: Schwert, Werkzeug, Stein,
+  Fackel. Zweihändig: Speer, Zweihänder, Stangenwaffe. Alles andere: Beine aus dem Paket, Arme wie bei ESRPG. Ändern am besten per
+  Werkzeug (`Tools/bewegung_abp.mjs haltung`, Listen `ONE`/`TWO`).
+- **Animationen tauschen:** die Blend Spaces in `/Game/Ash/Characters/Animations/Bewegung/MH` (Gehen, Joggen, Rennen) und
+  `Bewegung/BS_AshDucken_BH/1H/2H` (Ducken) öffnen und Animationen hineinziehen. Achsen: Richtung −180…180 Grad, Tempo 0…800.
+- **Füße zu hoch oder zu tief:** Stellknopf `Tools/bewegung_setup.py koerperhoehe <z>` (Körper-Mesh, Standard −97).

@@ -1,0 +1,70 @@
+# Eigene Bewegung (Simple Survival Animation Pack) – Aufbau und Wiederherstellung
+
+Bauplan: [2026-10-12-eigene-bewegung-survival-pack.md](../superpowers/plans/2026-10-12-eigene-bewegung-survival-pack.md).
+Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor-eigene-bewegung`).
+
+## Herkunft
+
+- **Simple Survival Animation Pack** (CG When Free), Fab `bb02b540-c806-40a9-90bf-49bfd7c4f9a4`, von S7even gekauft 12.10.2026.
+  681 Animationen in drei Haltungen (BH bloße Hände, 1H einhändig, 2H zweihändig), UE5-Mannequin.
+- Original unverändert in `Ash/Content/Vendor/SimpleSurvivalAnimationPack` (**git-ignoriert**).
+- Alles Ash-Eigene liegt im Repo unter `/Game/Ash/Characters/Animations/Bewegung/`.
+
+## Wiederherstellen (frischer Klon)
+
+1. Paket über Fab dem Lager-Projekt hinzufügen. Im Lager `/Game/SimpleSurvivalAnimationPack` nach `/Game/Vendor/SimpleSurvivalAnimationPack`
+   verschieben, mit einem einzigen `rename_assets`-Aufruf (Skript-Muster in Plan Task 1).
+2. Ordner nach `Ash/Content/Vendor/SimpleSurvivalAnimationPack` kopieren (Ash-Editor zu).
+3. Prüfen: `ue_remote.py "G:/Game/Tools/bewegung_setup.py vendor_pruefen" --project Ash`.
+
+Die umgerechneten Dateien stehen im Repo und müssen nicht neu erzeugt werden. Sie brauchen das Vendor-Paket nur für den
+Fuß-Ausgleich-Knoten (überbrückt) und als Quelle für spätere Umrechnungen.
+
+## Aufbau
+
+| Teil | Wo | Was |
+|---|---|---|
+| Umrechner | `Bewegung/IK_AshManny` (Kopie Paket-IK-Rig), `Bewegung/RTG_AshManny_To_MH` | Mannequin → MetaHuman, Root-Motion-Ziel `root` |
+| Umgerechnet | `Bewegung/MH/*_MH` | 681 Sequenzen, 15 Blend Spaces, `ABP_SimpleSurvivalAnim_MH` (unverändert lassen) |
+| Bewegungs-ABP | `Bewegung/ABP_AshBewegung` | Kopie des Paket-ABP: Funktion `AshUpdate` liest die Ash-Figur (Tempo, Richtung, Luft, Ducken) und `AshHaltung` aus dem Körper-ABP; Ducken-Weiche mit `BS_AshDucken_BH/1H/2H`; Fuß-Ausgleich des Pakets überbrückt |
+| Körper | `GASP/ABP_AshPlayer_MH` | Linked Anim Graph `ABP_AshBewegung` (Tag `AshBewegung`) speist den Zwischenspeicher `GASPPose` (Name aus GASP-Zeit) |
+| Haltung | `ABP_AshPlayer_MH.AshFindPuppet` | `AshHaltung` 0 bloß / 1 einhändig (Schwert, Werkzeug, Stein, Fackel) / 2 zweihändig (Speer, Zweihänder, Stangenwaffe) / 3 ESRPG-Arme (alles andere); `AshHasItem` = Haltung 3 oder Blocken oder Zielen |
+| Fußschritte | Spur `AshSchritte` auf den `_MH`-Gang-Animationen | ESRPG-Marke `BP_Notify_Footstep` (foot_l/foot_r, Gehen/Joggen/Rennen) |
+| Tempo/Kamera | `BP_AshPlayerCharacter`, ESRPG `DT_StanceCameraSettings` | wie Demo-Karte, siehe Anleitung |
+
+Unverändert aus ESRPG/Jess: Schwimmen (alte Zustands-Maschine), Montagen (Angriff, Block, Ausweichen, Trinken), Tod, Blick-Versatz,
+Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfolge.
+
+## Werkzeuge
+
+- `Tools/bewegung_setup.py` (Python im Ash-Editor), Teile:
+  - Prüfen: `vendor_pruefen`, `probe`, `alles_pruefen`, `abp_pruefen`, `tempo pruefen`
+  - Bauen: `umrechner`, `alles`, `aufraeumen`, `ducken`, `tag`, `puppe_raus`, `schritte`, `tempo setzen`
+  - Messen: `messen <Namen>`, `fusshub <Namen>`, Stellknopf `koerperhoehe [z]`
+- `Tools/bewegung_abp.mjs` (Blueprint-DSL):
+  - Bau-Reihenfolge `haltung_var`, `bewegung`, `ducken_weiche`, `fussik_aus`, `haltung`, `einbau`, `reihenfolge_raus`
+  - Hilfen `lesen`, `typen`, `dsl`, `wege`, `suche`
+- Play-Prüfungen: `Tools/run_check.sh "Tools/check_gasp_bewegung.py <teil>_bew" ASH-GASPBEW` mit den Teilen `stehen`, `ducken`,
+  `laufen`, `haltung` (Bogen), `kampf`, `wasser_neu`, `souls`, `tod`, `schritte`. `koop_bew` braucht 2 Fenster und Bildschirm an.
+
+## Lehren
+
+- `duplicate_and_retarget(..., target_path, use_source_path, include_referenced_assets, overwrite)`: Reihenfolge beachten.
+  `use_source_path=True` legt die Kopien neben die Originale.
+- Der Fuß-Ausgleich des Pakets (`CR_Mannequin_BasicFootIK`) tastet den Boden ab und zieht MetaHuman-Füße 2–3 cm in den Boden
+  (Fußhöhen des Mannequins). Darum ist er überbrückt. An Hängen passen sich die Füße damit nicht an (später eigener Ausgleich).
+- `Transform (Modify) Bone` im Komponenten-Raum verschiebt nur den Knochen selbst, nicht seine Kinder. Für einen Höhen-Versatz
+  ist er ungeeignet.
+- Beim Messen den Ash-Körper nehmen, nicht die Skelett-Vorlage: Der Körper hat längere Beine (Becken 96 cm in der Grundpose,
+  Vorlage 87 cm).
+- Skript-Suchen nach Knoten immer auf den eigenen Knoten eingrenzen (12.10. versehentlich einen ESRPG-Knoten verstellt,
+  Körper-ABP aus Git zurückgeholt).
+
+## Offen
+
+- Anlaufen, Stoppen und Drehen auf der Stelle als eigene Zustände: Das Paket hat die Animationen, das Demo-ABP nutzt sie nicht.
+- Kein Schräg-vorwärts im Paket; Rennen nur vorwärts, links und rechts.
+- Überlebens-Handlungen (Holz hacken, Abbauen, Häuten, Essen, Schlafen) als Montagen in `DT_AshAnimations_Player`.
+- Fuß-Ausgleich für Hänge (für den MetaHuman).
+- GASP-Abbau: `Vendor/GASP`, Plugins, `AshGASPRotationMode`, Variable `Puppet`.
+- Koop-Prüfung (`koop_bew`) und Handtest.
