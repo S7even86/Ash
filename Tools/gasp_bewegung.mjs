@@ -227,10 +227,103 @@ async function schritte() {
   console.log(await call("read_graph_dsl", { graph }));
 }
 
+// ---- Handtest 12.10. (S7even: „Rennen sieht aus wie ein Kind, Oberkörper passt nicht, steif“): ESRPGs Haltungsschicht
+// (LayeredBoneBlend_0/_3, ab pelvis Tiefe 4) legte auch ohne Gegenstand die Jess-Oberkörper-Mischräume über GASPs Beine.
+// abp3: Weiche hinter BlendListByBool_0: AshUseStanceLayer = Gegenstand in der Hand (Stance != COMMON) oder Montage läuft
+// (Angriff/Benutzen) -> ESRPG wie bisher, sonst ganzer Körper aus MainPose (= GASP). Wert setzt AshFindPuppet jedes Bild.
+async function abp3() {
+  const blueprint = { refPath: MYABP };
+  if (!(await call("list_variables", { blueprint })).includes("AshUseStanceLayer"))
+    await call("add_variable", { blueprint, name: "AshUseStanceLayer", type_name: "bool" });
+  const fg = { refPath: `${MYABP}:AshFindPuppet` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshFindPuppet ()
+  (Variables|Default|SetAshUseStanceLayer (or (Variables|Default|GetIsMontagePlaying) (Utilities|Enum|NotEqual(Enum) (Variables|Default|GetStance) (Utilities|Enum|BytetoEnumE_Stance 0))))
+  (bind list (Actor|GetComponentsbyTag :self (Animation|GetOwningActor) :ComponentClass "/Script/Engine.SkeletalMeshComponent" :Tag "GASPPuppet"))
+  (if (> (Utilities|Array|Length list) 0)
+    (Utilities|Casting|CastToSkeletalMeshComponent :Object (Utilities|Array|Get(acopy) list 0)
+      (:then
+        (Variables|Default|SetPuppet (Utilities|Casting|CastToSkeletalMeshComponent :Object (Utilities|Array|Get(acopy) list 0)))))))` });
+  const graph = { refPath: `${MYABP}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const blb0 = nodes.find(n => /AnimGraphNode_BlendListByBool_0$/.test(n.refPath));
+  const knot = nodes.find(n => /K2Node_Knot_3$/.test(n.refPath));
+  const ki = await info(knot);
+  const fed = ki.input_pins[0].connected_pins?.[0]?.node?.refPath ?? "";
+  if (!/BlendListByBool_0$/.test(fed)) {
+    console.log("ASH-GASPBEW abp3: Weiche schon eingebaut (Knot_3 hängt an", fed.split(".").pop(), ")");
+  } else {
+    const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+    const sw = await make("Animation|Blends|BlendPosesbybool", -900, -1400);
+    const main = await make("Animation|CachedPoses|Usecachedpose'MainPose'", -1300, -1300);
+    const v = await make("Variables|Default|GetAshUseStanceLayer", -1300, -1500);
+    const [swi, bi, mi, vi] = await Promise.all([sw, blb0, main, v].map(info));
+    await link(blb0, bi, bi.output_pins[0].name, sw, swi, "BlendPose_0");   // wahr = ESRPG-Haltungsschicht
+    await link(main, mi, mi.output_pins[0].name, sw, swi, "BlendPose_1");
+    await link(v, vi, vi.output_pins[0].name, sw, swi, "bActiveValue");
+    const swi2 = await info(sw);
+    await call("connect_pins", { output_pin: pin(sw, "out", 0), input_pin: pin(knot, "in", 0) });
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-GASPBEW abp3: ohne Gegenstand ganzer Körper GASP, kompiliert");
+}
+
+// abp4 (nach abp3; Handtest 12.10.: Prüffigur trägt standardmäßig die Fackel -> ESRPG-Oberkörper blieb): drei Fälle
+//   Montage läuft (Angriff/Benutzen)      -> ESRPG-Haltungsschicht wie bisher (BlendListByBool_0, ab Becken)
+//   Gegenstand in der Hand, keine Montage -> GASP-Körper, nur die Arme (ab Schlüsselbein) aus ESRPGs Haltungspose
+//   nichts in der Hand                    -> ganzer Körper GASP
+// AshUseStanceLayer = Montage läuft; AshHasItem = Stance != COMMON (beide setzt AshFindPuppet jedes Bild).
+// Die Arm-Schicht nimmt dieselbe Haltungspose wie LayeredBoneBlend_0 (Ausgang von dessen BlendPoses_0-Quelle);
+// Knochenfilter setzt gasp_abp_props.py arme.
+async function abp4() {
+  const blueprint = { refPath: MYABP };
+  if (!(await call("list_variables", { blueprint })).includes("AshHasItem"))
+    await call("add_variable", { blueprint, name: "AshHasItem", type_name: "bool" });
+  const fg = { refPath: `${MYABP}:AshFindPuppet` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshFindPuppet ()
+  (Variables|Default|SetAshUseStanceLayer (Variables|Default|GetIsMontagePlaying))
+  (Variables|Default|SetAshHasItem (Utilities|Enum|NotEqual(Enum) (Variables|Default|GetStance) (Utilities|Enum|BytetoEnumE_Stance 0)))
+  (bind list (Actor|GetComponentsbyTag :self (Animation|GetOwningActor) :ComponentClass "/Script/Engine.SkeletalMeshComponent" :Tag "GASPPuppet"))
+  (if (> (Utilities|Array|Length list) 0)
+    (Utilities|Casting|CastToSkeletalMeshComponent :Object (Utilities|Array|Get(acopy) list 0)
+      (:then
+        (Variables|Default|SetPuppet (Utilities|Casting|CastToSkeletalMeshComponent :Object (Utilities|Array|Get(acopy) list 0)))))))` });
+  const graph = { refPath: `${MYABP}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const lb0 = nodes.find(n => /AnimGraphNode_LayeredBoneBlend_0$/.test(n.refPath));
+  const sw3 = nodes.find(n => /AnimGraphNode_BlendListByBool_3$/.test(n.refPath));
+  const [lb0i, sw3i] = await Promise.all([lb0, sw3].map(info));
+  const stanceSrc = lb0i.input_pins.find(p => p.name === "BlendPoses_0").connected_pins[0];
+  const fed = sw3i.input_pins.find(p => p.name === "BlendPose_1").connected_pins?.[0]?.node?.refPath ?? "";
+  if (/BlendListByBool_/.test(fed)) {
+    console.log("ASH-GASPBEW abp4: schon eingebaut (BlendListByBool_3 falsch-Zweig hängt an", fed.split(".").pop(), ")");
+  } else {
+    const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+    const arms = await make("Animation|Blends|Layeredblendperbone", -1300, -1100);
+    const base = await make("Animation|CachedPoses|Usecachedpose'MainPose'", -1700, -1150);
+    const sw = await make("Animation|Blends|BlendPosesbybool", -900, -1100);
+    const main2 = await make("Animation|CachedPoses|Usecachedpose'MainPose'", -1300, -900);
+    const v = await make("Variables|Default|GetAshHasItem", -1300, -1250);
+    const [ai, bi, swi, m2i, vi] = await Promise.all([arms, base, sw, main2, v].map(info));
+    console.log("ASH-GASPBEW Arm-Schicht Pins:", ai.input_pins.map(p => p.name).join(","));
+    await link(base, bi, bi.output_pins[0].name, arms, ai, "BasePose");
+    await call("connect_pins", { output_pin: { direction: "EGPD_Output", index_id: 0, node: stanceSrc.node }, input_pin: pin(arms, "in", idx(ai.input_pins, ai.input_pins.find(p => /BlendPoses/.test(p.name)).name)) });
+    await link(arms, ai, ai.output_pins[0].name, sw, swi, "BlendPose_0");   // wahr = Gegenstand in der Hand
+    await link(main2, m2i, m2i.output_pins[0].name, sw, swi, "BlendPose_1");
+    await link(v, vi, vi.output_pins[0].name, sw, swi, "bActiveValue");
+    await link(sw, await info(sw), (await info(sw)).output_pins[0].name, sw3, sw3i, "BlendPose_1");
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-GASPBEW abp4: Montage -> ESRPG, Gegenstand -> nur Arme ESRPG, sonst GASP; kompiliert");
+}
+
 const step = process.argv[2];
 if (step === "gehirn") await gehirn(process.argv[3] || "fest");
 else if (step === "abp1") await abp1();
 else if (step === "abp2") await abp2();
+else if (step === "abp3") await abp3();
+else if (step === "abp4") await abp4();
 else if (step === "drehung") await drehung();
 else if (step === "schritte") await schritte();
 else throw new Error("Schritt fehlt: gehirn [fest|figur] | abp1 | abp2");

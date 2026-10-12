@@ -108,6 +108,12 @@ def duck_end():
     body = p.get_editor_property("mesh")
     pel = body.get_socket_location("pelvis").z - (p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height())
     print(f"{TAG} Ducken: Kapsel geduckt {p.get_editor_property('CharacterMovement').is_crouching()}, Becken {pel:.1f} cm (stehend {st['pose'][0]:.1f})")
+    ai = body.get_anim_instance()
+    try:
+        print(f"{TAG} Ducken: Haltung {ai.get_editor_property('Stance')}, ESRPG-Haltungsschicht {ai.get_editor_property('AshUseStanceLayer')}, "
+              f"Montage {ai.get_editor_property('IsMontagePlaying')}")
+    except Exception:
+        pass
     pp = puppet(p)
     if pp:
         g = p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height()
