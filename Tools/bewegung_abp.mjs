@@ -390,7 +390,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
 if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));
@@ -424,4 +424,29 @@ if (step === "fackel_winkel") {
     console.log("ASH-BEW Pin nachher", bone, JSON.stringify(await call("get_pin_value", { pin: pin(n, "in", ri) })));
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+}
+// Kombo lenkbar (Handtest 12.10.): eigene Funktion AshKomboLenken (greift an -> Drehrate 240 statt ESRPG-Sperre 0), aufgerufen am
+// Ende von AshGASPMove (das Rücklesen von AshGASPMove lässt sich nicht wieder schreiben – nichts daran umschreiben!)
+if (step === "kombo_lenken") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const blueprint = { refPath: CHARB };
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshKomboLenken")) await call("add_function_graph", { blueprint, graph_name: "AshKomboLenken" });
+  const fg = { refPath: `${CHARB}:AshKomboLenken` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshKomboLenken ()
+  (if (and (Variables|State|Interactions|GetIsAttacking) (not (Variables|State|Interactions|GetIsSleep)))
+    (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement))))` });
+  const graph = { refPath: `${CHARB}:AshGASPMove` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  let last = null, has = false;
+  for (const n of nodes) { const i = await info(n); if (/SetBrakingDecelerationWalking/.test(i.type_id)) last = [n, i]; if (/AshKomboLenken/.test(i.type_id)) has = true; }
+  if (!has) {
+    if (!last) throw new Error("Ende von AshGASPMove nicht gefunden");
+    const c = await call("create_node", { graph, type_id: "CallFunction|AshKomboLenken", pos: { x: 3000, y: 0 } });
+    const ci = await info(c);
+    await link(last[0], last[1], last[1].output_pins.find(p => p.type_id === "exec" || p.name === "then").name, c, ci, ci.input_pins.find(p => p.type_id === "exec" || p.name === "execute").name);
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW kombo_lenken:", has ? "schon eingebaut" : "eingebaut");
 }

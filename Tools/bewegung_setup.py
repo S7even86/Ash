@@ -870,3 +870,13 @@ if PART == "fackel_arm":
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "fackel_arm", [(n.get_name(), str(n.get_editor_property("node").get_editor_property("bone_to_modify").get_editor_property("bone_name")),
                                n.get_editor_property("node").get_editor_property("rotation").yaw) for n in mods])
+
+if PART == "lenken":
+    # Kombo lenkbar (Handtest 12.10.): Drehen während Montagen mit Wurzelbewegung erlauben (Standard aus); Drehrate setzt AshKomboLenken
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    cmc = unreal.get_default_object(bp.generated_class()).get_editor_property("character_movement")
+    cmc.set_editor_property("allow_physics_rotation_during_anim_root_motion", True)
+    bp.modify()
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "lenken", unreal.get_default_object(bp.generated_class()).get_editor_property("character_movement").get_editor_property("allow_physics_rotation_during_anim_root_motion"))

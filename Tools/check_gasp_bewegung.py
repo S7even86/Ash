@@ -1039,6 +1039,32 @@ def fackel_hand(label, need_up=None):
 if PART == "fackel_bew":   # Handtest 12.10.: Fackel vor sich halten (auch geduckt)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, fackel_hand("Stand", 15.0)), (8.2, walk_on), (9.5, fackel_hand("Gehen", 15.0)),
              (9.6, walk_off), (9.8, duck), (11.0, fackel_hand("geduckt", 0.0)), (11.2, None)]
+def yaw_mark(key):
+    def fn():
+        st[key] = pawn().get_actor_rotation().yaw
+    return fn
+
+
+def lenken_log():
+    p = pawn()
+    cmc = p.get_movement_component()
+    st.setdefault("ll", []).append((round(p.get_actor_rotation().yaw), round(cmc.get_editor_property("rotation_rate").yaw), round(cmc.get_current_acceleration().length()),
+                                    cmc.get_editor_property("orient_rotation_to_movement"), cmc.get_editor_property("use_controller_desired_rotation"),
+                                    bool(p.get_editor_property("IsAttacking")), round(cmc.get_editor_property("max_walk_speed"))))
+
+
+def lenken_check():
+    print(f"{TAG} Kombo lenken Verlauf (Gier, Drehrate, Beschl., zur Laufrichtung, Controller, greift an, Tempo): {st.pop('ll', [])}")
+    st["hold_right"] = False
+    d = abs(((pawn().get_actor_rotation().yaw - st["y0"]) + 180.0) % 360.0 - 180.0)
+    print(f"{TAG} Kombo lenken: Figur dreht sich während des Angriffs um {d:.0f}° (Eingabe rechts)")
+    if d < 30.0:
+        err(f"Angriff lässt sich nicht lenken (nur {d:.0f}°)")
+
+
+if PART == "kombo_lenken_bew":   # Handtest 12.10.: Kombo nicht nur stur geradeaus
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.8, yaw_mark("y0")), (8.0, swing), (8.12, swing_release),
+             (8.2, lambda: st.update(hold_right=True))] + [(8.25 + i * 0.1, lenken_log) for i in range(7)] + [(9.0, lenken_check), (9.5, None)]
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)
