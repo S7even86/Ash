@@ -13,9 +13,14 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
   nur bei Montage im Haupt-ABP und (Haltung 3 oder kein Paket-Kanal aktiv).
 - **Aktionen** (`DT_AshAnimations_Player`, Sicherung `Tools/ash_tables/backup/DT_AshAnimations_Player_vor_paket.csv`): Angriffe 1–3 je
   Haltung → `AS_*_Attack_0x` (`StateSlot`), Treffer-Reaktionen → `AS_*_Hurt_Light_*` (`UpperBody`), Rolle → `AS_BH_Roll_F` (`DefaultSlot`,
-  Rate 1,25), Tod → `Bewegung/AM_AshTod`. ESRPG-Marken übertragen (`bewegung_setup.py marken`, siehe Gedächtnis „Kombo-System“).
-- Werkzeuge, Essen, Trinken, Bogen-Schüsse, Block bleiben vorerst Jess (Teilprojekte B/C). Rückweg: Tag `vor-ash-figur`,
-  `bewegung_setup.py umschalten alt`.
+  Rate 1,25), Tod → `Bewegung/AM_AshTod`. Jede Angriffs-Zeile hat eine eigene Animation (Kopie, z. B. `AS_2H_Attack_01_Seq_TwoHanded_MH`),
+  weil das Kombo-Ziel in der Animation steckt; Oberkörper-Reaktionen ohne Wurzelbewegung.
+- **Kombo:** Klick → ESRPG `TryAttack`; läuft ein Angriff (`IsAttacking`, gesetzt von `BP_NotifyState_InteractionState`), merkt sich
+  ESRPG `TryContinueAttack`; die Marke `BP_NotifyState_ContinueAttack` (NextAnim = Folgezeile) startet den nächsten Angriff, Treffer
+  über `BP_Notify_TraceDamage`. `marken` kopiert die Marken der alten Jess-Animation (Quelle: Sicherungs-CSV) und setzt den Treffer auf
+  den Schwung-Moment (schnellste Hand).
+- Werkzeuge, Essen, Trinken, Bogen-Schüsse, Block bleiben vorerst Jess (Teilprojekte B/C). Rückweg: Tag `vor-ash-figur` (nur `umschalten alt` reicht nicht, die Tabelle zeigt
+  dann weiter auf Paket-Animationen).
 - Prüfungen: `check_gasp_bewegung.py` `*_bew` (+ `kombo_bew`, `schicht_bew`), `check_weapons.py nahkampf` und `pfeil`.
 
 ## Herkunft

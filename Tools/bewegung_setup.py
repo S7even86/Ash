@@ -609,9 +609,10 @@ AKTIONEN = {}
 for i in (1, 2, 3):
     AKTIONEN[f"Attack_Common_A{i}"] = (f"AS_BH_Attack_0{i}_Seq_MH", "StateSlot")
     AKTIONEN[f"Attack_Sword_A{i}"] = (f"AS_1H_Attack_0{i}_Seq_MH", "StateSlot")
-    for w in ("Spear", "TwoHanded", "Polearm"):
-        AKTIONEN[f"Attack_{w}_A{i}"] = (f"AS_2H_Attack_0{i}_Seq_MH", "StateSlot")
-AKTIONEN["Attack_Torch_A1"] = ("AS_1H_Attack_01_Seq_MH", "StateSlot")
+    AKTIONEN[f"Attack_Spear_A{i}"] = (f"AS_2H_Attack_0{i}_Seq_MH", "StateSlot")
+    for w in ("TwoHanded", "Polearm"):   # eigene Kopie je Waffe: sonst führte die Kombo in die Speer-Zeilen (Review 12.10.)
+        AKTIONEN[f"Attack_{w}_A{i}"] = (f"AS_2H_Attack_0{i}_Seq_{w}_MH", "StateSlot")
+AKTIONEN["Attack_Torch_A1"] = ("AS_1H_Attack_01_Seq_Torch_MH", "StateSlot")   # eigene Kopie: Fackel bleibt bei einem Schlag
 for row, h in (("HitReaction_Default", "BH"), ("HitReaction_Torch", "1H"), ("HitReaction_Spear", "2H"), ("HitReaction_TwoHanded", "2H"), ("HitReaction_Polearm", "2H")):
     AKTIONEN[row] = (f"AS_{h}_Hurt_Light_F_Seq_MH", "UpperBody")
 for d in "FBLR":
@@ -706,6 +707,11 @@ if PART == "marken":
     for new, v in done.items():
         print(TAG, "marken", new, v)
 
+def base_anim(new):
+    # Kopie-Name -> Paket-Animation: AS_2H_Attack_01_Seq_TwoHanded_MH -> AS_2H_Attack_01_Seq_MH
+    return re.sub(r"_Seq_[A-Za-z]+_MH$", "_Seq_MH", new)
+
+
 if PART == "aktionen":
     # Zeilen auf Paket-Animationen umschreiben (Sicherung der alten Tabelle einmalig), Tod als eigene Montage ohne Ausblenden
     import csv as _csv, io as _io, os as _os
@@ -715,6 +721,14 @@ if PART == "aktionen":
         _os.makedirs(_os.path.dirname(bk), exist_ok=True)
         open(bk, "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
     changed = []
+    for new, slot in AKTIONEN.values():
+        if not eal.does_asset_exist(f"{MH}/{new}"):
+            eal.duplicate_asset(f"{MH}/{base_anim(new)}", f"{MH}/{new}")
+        if slot == "UpperBody":   # Oberkörper-Reaktion ohne Wurzelbewegung, sonst rutschen die Füße (Review 12.10.)
+            seq = unreal.load_asset(f"{MH}/{new}")
+            if seq.get_editor_property("enable_root_motion"):
+                seq.set_editor_property("enable_root_motion", False)
+                eal.save_loaded_asset(seq, only_if_is_dirty=False)
     for r in rows[1:]:
         if r[0] in AKTIONEN:
             new, slot = AKTIONEN[r[0]]
@@ -759,6 +773,18 @@ if PART == "aktionen_pruefen":
                      if (e.get_editor_property("notify") or e.get_editor_property("notify_state_class"))]
             if not any("TraceDamage" in k for k in kinds) or (i < 3 and not any("ContinueAttack" in k for k in kinds)):
                 bad.append(f"AS_{h}_Attack_0{i}: Marken {len(kinds)}")
+    # Review 12.10.: jede Angriffs-Zeile eigene Animation (Kombo-Ziel NextAnim steckt in der Animation); Oberkörper-Reaktionen ohne Wurzelbewegung
+    used = {}
+    for r in rows[1:]:
+        if r[0] in AKTIONEN and r[0].startswith("Attack_"):
+            a = row_anim(r[2])
+            if a in used:
+                bad.append(f"{r[0]} teilt Animation mit {used[a]}")
+            used[a] = r[0]
+        if r[0] in AKTIONEN and AKTIONEN[r[0]][1] == "UpperBody":
+            seq = unreal.load_asset(row_anim(r[2]))
+            if seq and seq.get_editor_property("enable_root_motion"):
+                bad.append(f"{r[0]}: Wurzelbewegung an (Füße rutschen)")
     print(TAG, "aktionen_pruefen: nicht umgestellt", bad)
     if bad:
         fail("Aktionen noch nicht auf Paket-Animationen")

@@ -680,6 +680,11 @@ def dead_check():
     print(f"{TAG} Tod: Becken {pel:.0f} cm über dem Boden, ABP IsAlive {ai.get_editor_property('IsAlive')}, Figur {p.get_class().get_name()}")
     if pel > 40.0:
         err(f"nach dem Tod liegt die Figur nicht (Becken {pel:.0f} cm)")
+    g = hit.to_tuple()[4].z if hit else 0.0
+    head, hand = body.get_socket_location("head").z - g, body.get_socket_location("hand_r").z - g
+    print(f"{TAG} Tod: Kopf {head:.0f} cm, rechte Hand {hand:.0f} cm über dem Boden, Haltung {ai.get_editor_property('AshHaltung')}")
+    if head > 45.0 or hand > 60.0:   # Review 12.10.: mit Haltung 3 darf ESRPGs Oberkörper-Schicht nicht über der liegenden Pose stehen
+        err(f"Oberkörper steht nach dem Tod auf (Kopf {head:.0f} cm, Hand {hand:.0f} cm)")
 
 
 # ---- Task 6: Teil "koop_figur" (2 Spieler, Listen-Server; nur mit Bildschirm an): der Wirt geht 3 s seitwärts und lenkt dann;
@@ -786,6 +791,8 @@ def run_off():
 
 if PART in ("rennen_figur", "rennen_bew"):
     STEPS = [(6.0, setup), (6.5, run_on), (9.5, run_off), (10.0, None)]
+if PART == "tod_bogen_bew":   # Review 12.10.: Tod mit Bogen (Haltung 3)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, die), (10.5, dead_check), (11.0, None)]
 if PART in ("tod_figur", "tod_bew"):
     STEPS = [(6.0, setup), (7.0, die), (9.5, dead_check), (10.0, None)]
 if PART in ("schritte_figur", "schritte_bew"):
