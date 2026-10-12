@@ -234,3 +234,15 @@ Einsortiert headless als ganze Pakete nach `Vendor/<Paket>` (`Tools/lager_sort_m
 
 **Release-Checkliste:** Nichts aus den ❓-Zeilen darf ohne Kaufnachweis in eine veröffentlichte Fassung von Ash. Nicht übernommen (ohne Nachweis, S7even nicht genannt): übrige Pakete in `F:/I:\UnrealAssets\Animations`, WeTransfer-Datei auf E: (Raubkopie-Hinweis).
 Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher hat sie nicht ins Projekt gelegt): Sit Squat & Kneel, FREE Dramatic Death, Zombie Animation Pack, MoCap Online Free, Various Attitudes, 10 Variety, MC Sample, Look Through Window, Zipline/Glide-Set, Free Animation Library/Pack/Set.
+
+### Nachtrag 12.10.2026 – Alive_Survive-Blend-Space und Fab-Abgleich
+
+- Ins Lager kopiert (Datei-Ebene, 32 Dateien, Liste `AshLager/Saved/alive_survive_import.txt`): `BS_AS_Unarmed_Loco` aus S7evens
+  altem Projekt Alive_Survive (UE 5.2) mit 9 Animationen (`/Game/0_Alpha/Animations/Human`, `/Game/0_Import/OpenWorldLocomotion`),
+  Skelett `SK_AS_Player` (UE4-Mannequin-Knochen) und Modell aus `UltimateSurvivalPack/Demo/Character` (USP V5.5/V6 ✅ in Fab).
+- S7even 12.10.: „damals alles gekauft oder selbst gemacht“. **Fab-Abgleich** (`docs/fab-library/fab_library_2026-10-06.csv`): Open World
+  Locomotion, Open World Animset, Orca Games Bundle, Ultimate Traversal **nicht** in der Fab-Bibliothek dieses Kontos → weiter ❓
+  (Kauf auf anderem Konto/Shop nachweisen, sonst nur zum Testen). Die `A_Unarmed_…`-Animationen: Herkunft unbekannt (❓).
+- Lizenziert vorhanden, aber noch nicht im Lager: **Advanced Locomotion System V4** (liegt in Alive_Survive) und **Animation Starter Pack**.
+- WeTransfer-Ordner `E:\wetransfer_animations-zip_2024-01-09_2209\Drop` (u. a. Ultimate Traversal, Brutal Axe Shield, Essential Sword &
+  Shield, FPP Melee): bleibt draußen (Raubkopie-Hinweis); bei Fab-Kauf sauber aus der Bibliothek holen.
