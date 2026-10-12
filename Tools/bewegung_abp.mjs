@@ -40,22 +40,14 @@ async function lesen(bp = ABP) {
 
 // Werte wie das Demo-ABP, Quelle Ash-Figur; Haltung aus dem Körper-ABP (eine Quelle: AshHaltung 0 bloß, 1 einhändig,
 // 2 zweihändig, 3 ESRPG-Arme -> Beine wie bloß). Angriff/Rolle bleiben false (kommen als ESRPG-Montagen im Körper-ABP).
-async function bewegung() {
-  const blueprint = { refPath: ABP };
-  const vars = await call("list_variables", { blueprint });
-  if (!vars.includes("AshIsCrouching")) await call("add_variable", { blueprint, name: "AshIsCrouching", type_name: "bool" });
-  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
-  if (!graphs.includes("AshUpdate")) await call("add_function_graph", { blueprint, graph_name: "AshUpdate" });
-  const graph = { refPath: `${ABP}:AshUpdate` };
-  for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
-  await call("write_graph_dsl", { graph, code: `(fn AshUpdate ()
+const AshUpdateCode = haltung => `(fn AshUpdate ()
   (Utilities|Casting|CastToCharacter :Object (Animation|TryGetPawnOwner)
     (:then
       (bind ch (Utilities|Casting|CastToCharacter :Object (Animation|TryGetPawnOwner)))
       (bind cmc (Class|Character|GetCharacterMovement :self ch))
       (bind vel (Transformation|GetVelocity :self ch))
       (bind speed (Math|Vector|VectorLengthXY vel))
-      (bind haltung (Class|ABPAshPlayerMH|GetAshHaltung :self (Utilities|Casting|CastToABP_AshPlayer_MH :Object (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent)))))
+      (bind haltung ${haltung})
       (Variables|Default|SetVelocity vel)
       (Variables|Default|SetGroundSpeed(Length) speed)
       (Variables|Default|SetShouldMove (and (> speed 3.0) (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cmc)) 0.0)))
@@ -65,7 +57,16 @@ async function bewegung() {
       (Variables|Default|SetIsOneHanded (== haltung 1))
       (Variables|Default|SetIsTwoHanded (== haltung 2))
       (Variables|Default|SetCurrentWeapon (select (== haltung 3) 0 haltung))
-      (Variables|Default|SetAshIsCrouching (AI|Components|NavMovement|IsCrouching :self cmc)))))` });
+      (Variables|Default|SetAshIsCrouching (AI|Components|NavMovement|IsCrouching :self cmc)))))`;
+async function bewegung() {
+  const blueprint = { refPath: ABP };
+  const vars = await call("list_variables", { blueprint });
+  if (!vars.includes("AshIsCrouching")) await call("add_variable", { blueprint, name: "AshIsCrouching", type_name: "bool" });
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshUpdate")) await call("add_function_graph", { blueprint, graph_name: "AshUpdate" });
+  const graph = { refPath: `${ABP}:AshUpdate` };
+  for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: AshUpdateCode(`(Class|ABPAshPlayerMH|GetAshHaltung :self (Utilities|Casting|CastToABP_AshPlayer_MH :Object (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent))))`) });
   // EventGraph: Demo-Logik weg; die Locomotion-Marken (setzen Is Locomotion für die Übergänge) bleiben
   const eg = { refPath: `${ABP}:EventGraph` };
   for (const n of await call("find_nodes", { graph: eg, title: "" })) await call("delete_node", { node: n });
@@ -234,7 +235,74 @@ async function schicht() {
   console.log(await call("read_graph_dsl", { graph: fg }));
 }
 
+// ---- Teilprojekt A: ABP_AshFigur (Kopie von ABP_AshBewegung) wird Chef.
+// figur1: Paket-Kette -> Zwischenspeicher -> Oberkörper-Kanal (LayeredBoneBlend, Kanal UpperBody) -> Jess-Schicht (Linked) -> Ausgang
+// (Namen/Filter/Tag danach per Python figur_namen), figur2: beide Abgriffe des Zwischenspeichers + AshUpdate liest die Haltung aus der Schicht
+const FIGUR = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+async function figur1() {
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  if (nodes.some(n => /LinkedAnimGraph/.test(n.refPath))) { console.log("ASH-BEW figur1: schon eingebaut"); return; }
+  const root = nodes.find(n => /AnimGraphNode_Root_0$/.test(n.refPath));
+  const ri = await info(root);
+  const fed = ri.input_pins[0].connected_pins[0].node;
+  const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  const save = await make("Animation|CachedPoses|NewSavecachedpose...", 300, 0);
+  const lbb = await make("Animation|Blends|Layeredblendperbone", 900, 0);
+  const slot = await make("Animation|Montage|Slot'DefaultSlot'", 650, 200);
+  const lag = await make("Animation|LinkedAnimGraphs|ABP_AshJessSchicht-LinkedAnimGraph", 1200, 0);
+  const [fi, si, bi, sli, li] = await Promise.all([fed, save, lbb, slot, lag].map(info));
+  console.log("ASH-BEW Pins Linked", li.input_pins.map(p => p.name).join(","), "| LBB", bi.input_pins.map(p => p.name).join(","));
+  await link(fed, fi, fi.output_pins[0].name, save, si, si.input_pins[0].name);
+  await link(slot, sli, sli.output_pins[0].name, lbb, bi, bi.input_pins.find(p => /BlendPoses/.test(p.name)).name);
+  await link(lbb, bi, bi.output_pins[0].name, lag, li, li.input_pins.find(p => p.type_id !== "float" && !/Alpha/i.test(p.name)).name);
+  await link(lag, li, li.output_pins[0].name, root, ri, ri.input_pins[0].name);
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+  console.log("ASH-BEW figur1: eingebaut");
+}
+async function figur2() {
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const lbb = nodes.find(n => /LayeredBoneBlend/.test(n.refPath));
+  const slot = (await Promise.all(nodes.filter(n => /AnimGraphNode_Slot/.test(n.refPath)).map(async n => [n, await info(n)]))).find(([, i]) => /UpperBody/.test(i.type_id))?.[0];
+  if (!slot) throw new Error("Kanal UpperBody fehlt (erst figur_namen)");
+  const [bi, sli] = await Promise.all([lbb, slot].map(info));
+  if (!bi.input_pins.find(p => p.name === "BasePose").connected_pins?.length) {
+    const use1 = await call("create_node", { graph, type_id: "Animation|CachedPoses|Usecachedpose'AshVorOberkoerper'", pos: { x: 600, y: -100 } });
+    const use2 = await call("create_node", { graph, type_id: "Animation|CachedPoses|Usecachedpose'AshVorOberkoerper'", pos: { x: 400, y: 200 } });
+    const [u1, u2] = await Promise.all([use1, use2].map(info));
+    await link(use1, u1, u1.output_pins[0].name, lbb, bi, "BasePose");
+    await link(use2, u2, u2.output_pins[0].name, slot, sli, sli.input_pins[0].name);
+  }
+  // Haltung aus der Jess-Schicht (eine Quelle: deren AshFindPuppet)
+  const graphU = { refPath: `${FIGUR}:AshUpdate` };
+  const code = await call("read_graph_dsl", { graph: graphU });
+  if (/ABPAshPlayerMH/.test(code)) {
+    for (const n of await call("find_nodes", { graph: graphU, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph: graphU, code: AshUpdateCode(`(Class|ABPAshJessSchicht|GetAshHaltung :self (Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht")))`) });
+  }
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+  console.log(await call("read_graph_dsl", { graph: graphU }));
+}
+
+// Kopierte Blueprints behalten in Knoten die Klasse des Originals -> in allen Graphen umstellen (Werkzeug retarget_node_class)
+async function umziehen(bp, pairs) {
+  let n = 0;
+  for (const g of await call("list_graphs", { blueprint: { refPath: bp } }))
+    for (const node of await call("find_nodes", { graph: g, title: "" }))
+      for (const [o, nw] of pairs) {
+        try { await call("retarget_node_class", { node, old_class: { refPath: o }, new_class: { refPath: nw } }); n++; } catch (e) { /* passt nicht zu diesem Knoten */ }
+      }
+  await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
+  console.log("ASH-BEW umziehen", bp.split(".").pop(), "Aufrufe", n);
+}
+const C = p => `${p}_C`;
+const OLD_BODY = "/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH.ABP_AshPlayer_MH", BEWEG = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshBewegung.ABP_AshBewegung";
+
 if (step === "bewegung") await bewegung();
+else if (step === "umziehen") { await umziehen(SCHICHT, [[C(OLD_BODY), C(SCHICHT)]]); await umziehen(FIGUR, [[C(OLD_BODY), C(SCHICHT)], [C(BEWEG), C(FIGUR)]]); }
+else if (step === "figur1") await figur1();
+else if (step === "figur2") await figur2();
 else if (step === "schicht") await schicht();
 else if (step === "fussik_aus") await fussik_aus();
 else if (step === "reihenfolge_raus") await reihenfolge_raus();
@@ -242,7 +310,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
 if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));

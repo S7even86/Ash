@@ -522,6 +522,63 @@ if PART == "schicht_pruefen":
     lag = [d for d in deps if d.endswith("/ABP_AshBewegung")]
     inp = anim_nodes(abp, unreal.AnimGraphNode_LinkedInputPose)
     print(TAG, "Jess-Schicht: verlinkt ABP_AshBewegung", bool(lag), "Eingänge", len(inp), "Status", abp.get_editor_property("status"))
-    if lag or len(inp) != 1 or "UP_TO_DATE" not in str(abp.get_editor_property("status")):
+    alt = [d for d in deps if d.endswith("/ABP_AshPlayer_MH")]
+    print(TAG, "Jess-Schicht hängt am alten Körper", bool(alt))
+    if lag or alt or len(inp) != 1 or "UP_TO_DATE" not in str(abp.get_editor_property("status")):
         fail("Jess-Schicht noch nicht umgebaut")
     print(TAG, "schicht_pruefen OK")
+
+if PART == "figur_kopie":
+    if not eal.does_asset_exist(FIGUR):
+        eal.duplicate_asset(B + "/ABP_AshBewegung", FIGUR)
+        eal.save_asset(FIGUR, only_if_is_dirty=False)
+    print(TAG, "figur_kopie", eal.does_asset_exist(FIGUR))
+
+if PART == "figur_pruefen":
+    abp = unreal.load_asset(FIGUR)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    deps = [str(d) for d in unreal.AssetRegistryHelpers.get_asset_registry().get_dependencies(FIGUR, unreal.AssetRegistryDependencyOptions(include_hard_package_references=True)) or []]
+    lags = [n for n in anim_nodes(abp, unreal.AnimGraphNode_LinkedAnimGraph) if "ABP_AshJessSchicht" in n.get_editor_property("node").export_text()]
+    slots = [n.get_editor_property("node").get_editor_property("slot_name") for n in anim_nodes(abp, unreal.AnimGraphNode_Slot)]
+    tag = str(lags[0].get_editor_property("tag")) if lags else None
+    print(TAG, "Figur: Jess-Schicht", any(d.endswith("/ABP_AshJessSchicht") for d in deps), "alter Körper/Bewegung", [d for d in deps if d.endswith(("/ABP_AshPlayer_MH", "/ABP_AshBewegung"))],
+          "Tag", tag, "Kanäle", [str(x) for x in slots], "Status", abp.get_editor_property("status"))
+    if not any(d.endswith("/ABP_AshJessSchicht") for d in deps) or any(d.endswith(("/ABP_AshPlayer_MH", "/ABP_AshBewegung")) for d in deps) or tag != "AshJessSchicht" \
+            or "UpperBody" not in [str(x) for x in slots] or "UP_TO_DATE" not in str(abp.get_editor_property("status")):
+        fail("ABP_AshFigur noch nicht fertig")
+    print(TAG, "figur_pruefen OK")
+
+if PART == "tag_setzen":
+    # tag_setzen <ABP-Pfad> <Klassen-Teil> <Tag>: Tag am Linked-Anim-Graph-Knoten, dessen Klasse den Teil enthält
+    abp = unreal.load_asset(sys.argv[2])
+    ns = [n for n in anim_nodes(abp, unreal.AnimGraphNode_LinkedAnimGraph) if sys.argv[3] in n.get_editor_property("node").export_text()]
+    for n in ns:
+        n.set_editor_property("tag", sys.argv[4])
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "tag_setzen", [n.get_name() for n in ns], sys.argv[4])
+
+if PART == "figur_namen":
+    # nach bewegung_abp.mjs figur1: Zwischenspeicher-Name, Kanal UpperBody, Oberkörper-Filter ab spine_01 (Drehung im Modell-Raum)
+    import re as _re
+    abp = unreal.load_asset(FIGUR)
+    for n in anim_nodes(abp, unreal.AnimGraphNode_SaveCachedPose):
+        if n.get_editor_property("cache_name") in ("", "None") or str(n.get_editor_property("cache_name")).startswith("SavedPose"):
+            n.set_editor_property("cache_name", "AshVorOberkoerper")
+    for n in anim_nodes(abp, unreal.AnimGraphNode_Slot):
+        node = n.get_editor_property("node")
+        if str(node.get_editor_property("slot_name")) == "DefaultSlot" and "Slot_0" not in n.get_name():
+            node.set_editor_property("slot_name", "UpperBody")
+            n.set_editor_property("node", node)
+    for n in anim_nodes(abp, unreal.AnimGraphNode_LayeredBoneBlend):
+        node = n.get_editor_property("node")
+        txt = _re.sub(r"LayerSetup=\(.*?\)(?=,BlendWeights)", 'LayerSetup=((BranchFilters=((BoneName="spine_01",BlendDepth=0))))', node.export_text()).replace("bMeshSpaceRotationBlend=False", "bMeshSpaceRotationBlend=True")
+        node.import_text(txt)
+        n.set_editor_property("node", node)
+    for n in anim_nodes(abp, unreal.AnimGraphNode_LinkedAnimGraph):
+        n.set_editor_property("tag", "AshJessSchicht")
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "figur_namen", [str(n.get_editor_property("cache_name")) for n in anim_nodes(abp, unreal.AnimGraphNode_SaveCachedPose)],
+          [str(n.get_editor_property("node").get_editor_property("slot_name")) for n in anim_nodes(abp, unreal.AnimGraphNode_Slot)])
