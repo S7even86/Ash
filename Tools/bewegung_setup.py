@@ -164,3 +164,54 @@ if PART == "einsammeln":
     if reds:
         unreal.AssetToolsHelpers.get_asset_tools().fixup_referencers(reds)
     print(TAG, "in Vendor übrig", len([x for x in eal.list_assets(V, recursive=True, include_folder=False) if x.split(".")[0].endswith("_MH")]), "in MH", len(eal.list_assets(MH, recursive=False, include_folder=False)))
+
+if PART == "abp_pruefen":
+    abp = unreal.load_asset(B + "/ABP_AshBewegung")
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    deps = [str(d) for d in unreal.AssetRegistryHelpers.get_asset_registry().get_dependencies(B + "/ABP_AshBewegung",
+            unreal.AssetRegistryDependencyOptions(include_soft_package_references=True, include_hard_package_references=True)) or []]
+    demo = [d for d in deps if "/Blueprints/BP_ThirdPersonCharacter" in d or (d.startswith(V) and "/Animation/" in d)]
+    print(TAG, "Abhängigkeiten Demo/Original", demo)
+    if demo:
+        fail("ABP_AshBewegung hängt noch an der Demo-Figur oder an Original-Animationen")
+    for n in ("BS_AshDucken_BH", "BS_AshDucken_1H", "BS_AshDucken_2H"):
+        if not eal.does_asset_exist(B + "/" + n):
+            fail(f"{n} fehlt")
+    print(TAG, "abp_pruefen OK")
+
+if PART == "aufraeumen":
+    # Demo-Variablen ohne Verwendung (u. a. BP Third Person Character) entfernen -> keine Abhängigkeit zur Demo-Figur
+    abp = unreal.load_asset(B + "/ABP_AshBewegung")
+    print(TAG, "entfernt", unreal.BlueprintEditorLibrary.remove_unused_variables(abp))
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+
+if PART == "ducken":
+    # Achsen wie die Paket-Blend-Spaces (Grad -180..180, Tempo 0..800); Crouch bei Ash-Ducktempo, Crouch_Slow bei einem Drittel
+    cdo = unreal.get_default_object(unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class())
+    cs = cdo.get_editor_property("character_movement").get_editor_property("max_walk_speed_crouched")
+    DIRS = [("F", 0), ("B", 180), ("B", -180), ("L", -90), ("R", 90), ("BL", -135), ("BR", 135)]
+    for h in ("BH", "1H", "2H"):
+        dst = f"{B}/BS_AshDucken_{h}"
+        if eal.does_asset_exist(dst):
+            eal.delete_asset(dst)
+        bs = eal.duplicate_asset(f"{MH}/BS_{h}_Jog_Forward_MH", dst)
+        samples = []
+
+        def add(name, deg, spd):
+            s = unreal.BlendSample()
+            s.set_editor_property("animation", unreal.load_asset(f"{MH}/{name}"))
+            s.set_editor_property("sample_value", unreal.Vector(deg, spd, 0.0))
+            s.set_editor_property("rate_scale", 1.0)
+            samples.append(s)
+        for deg in (-180, -90, 0, 90, 180):
+            add(f"AS_{h}_Crouch_Idle_Seq_MH", deg, 0)
+        for d, deg in DIRS:
+            add(f"AS_{h}_Crouch_Slow_{d}_Seq_MH", deg, cs / 3.0)
+            add(f"AS_{h}_Crouch_{d}_Seq_MH", deg, cs)
+        if any(s.get_editor_property("animation") is None for s in samples):
+            fail(f"{h}: Ducken-Animation fehlt")
+        bs.set_editor_property("sample_data", samples)
+        bs.modify()
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        print(TAG, dst, len(samples), "Proben, Ducken-Tempo", cs)

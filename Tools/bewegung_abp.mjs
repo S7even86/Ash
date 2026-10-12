@@ -1,0 +1,140 @@
+// Kopf (rpc/call/info/pin/idx/link) aus gasp_bewegung.mjs.
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+const link = async (a, ao, an, b, bi, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ao.output_pins, an)), input_pin: pin(b, "in", idx(bi.input_pins, bn)) });
+
+// Eigene Bewegung (Plan docs/superpowers/plans/2026-10-12-eigene-bewegung-survival-pack.md), Blueprint-Schritte per DSL.
+// Aufruf (Ash-Editor offen, kein Play): node Tools/bewegung_abp.mjs lesen|bewegung|ducken_weiche|haltung|einbau|puppe_raus
+const ABP = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshBewegung.ABP_AshBewegung";
+const BODY = "/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH.ABP_AshPlayer_MH";
+const step = process.argv[2];
+
+async function lesen(bp = ABP) {
+  const blueprint = { refPath: bp };
+  console.log("VARS", JSON.stringify(await call("list_variables", { blueprint })));
+  for (const g of ["EventGraph", "AnimGraph"]) {
+    const nodes = await call("find_nodes", { graph: { refPath: `${bp}:${g}` }, title: "" });
+    console.log(g, nodes.length, nodes.map(n => n.refPath.split(".").pop()).join(" "));
+  }
+  try { console.log(await call("read_graph_dsl", { graph: { refPath: `${bp}:EventGraph` } })); } catch (e) { console.log("DSL", e.message.slice(0, 300)); }
+}
+
+// Werte wie das Demo-ABP, Quelle Ash-Figur; Haltung aus dem Körper-ABP (eine Quelle: AshHaltung 0 bloß, 1 einhändig,
+// 2 zweihändig, 3 ESRPG-Arme -> Beine wie bloß). Angriff/Rolle bleiben false (kommen als ESRPG-Montagen im Körper-ABP).
+async function bewegung() {
+  const blueprint = { refPath: ABP };
+  const vars = await call("list_variables", { blueprint });
+  if (!vars.includes("AshIsCrouching")) await call("add_variable", { blueprint, name: "AshIsCrouching", type_name: "bool" });
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshUpdate")) await call("add_function_graph", { blueprint, graph_name: "AshUpdate" });
+  const graph = { refPath: `${ABP}:AshUpdate` };
+  for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(fn AshUpdate ()
+  (Utilities|Casting|CastToCharacter :Object (Animation|TryGetPawnOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToCharacter :Object (Animation|TryGetPawnOwner)))
+      (bind cmc (Class|Character|GetCharacterMovement :self ch))
+      (bind vel (Transformation|GetVelocity :self ch))
+      (bind speed (Math|Vector|VectorLengthXY vel))
+      (bind haltung (Class|ABPAshPlayerMH|GetAshHaltung :self (Utilities|Casting|CastToABP_AshPlayer_MH :Object (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent)))))
+      (Variables|Default|SetVelocity vel)
+      (Variables|Default|SetGroundSpeed(Length) speed)
+      (Variables|Default|SetShouldMove (and (> speed 3.0) (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cmc)) 0.0)))
+      (Variables|Default|SetDirection(Degree) (Animation|CalculateDirection :Velocity vel :BaseRotation (Transformation|GetActorRotation :self ch)))
+      (Variables|Default|SetIsinAir (AI|Components|NavMovement|IsFalling :self cmc))
+      (Variables|Default|SetIsRun (> speed 550.0))
+      (Variables|Default|SetIsOneHanded (== haltung 1))
+      (Variables|Default|SetIsTwoHanded (== haltung 2))
+      (Variables|Default|SetCurrentWeapon (select (== haltung 3) 0 haltung))
+      (Variables|Default|SetAshIsCrouching (AI|Components|NavMovement|IsCrouching :self cmc)))))` });
+  // EventGraph: Demo-Logik weg; die Locomotion-Marken (setzen Is Locomotion für die Übergänge) bleiben
+  const eg = { refPath: `${ABP}:EventGraph` };
+  for (const n of await call("find_nodes", { graph: eg, title: "" })) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: eg, code: `(event EventBlueprintUpdateAnimation (DeltaTimeX)
+  (CallFunction|AshUpdate))
+
+` });
+  // Marken-Ereignisse kennt die DSL nur über die volle Kennung -> erst anlegen, dann Rumpf per DSL in Hilfsfunktionen
+  for (const [ev, val] of [["LocomotionTrue", "true"], ["LocomotionFalse", "false"]]) {
+    const g = `Ash${ev}`;
+    if (!(await call("list_graphs", { blueprint })).map(x => x.refPath.split(":").pop()).includes(g)) await call("add_function_graph", { blueprint, graph_name: g });
+    const fg = { refPath: `${ABP}:${g}` };
+    for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph: fg, code: `(fn ${g} ()
+  (Variables|Default|SetIsLocomotion ${val}))` });
+    const e = await call("create_node", { graph: eg, type_id: `AddAnimNotifyEvent|EventAnimNotify_${ev}`, pos: { x: 0, y: ev.endsWith("True") ? 300 : 500 } });
+    const c = await call("create_node", { graph: eg, type_id: `CallFunction|${g}`, pos: { x: 400, y: ev.endsWith("True") ? 300 : 500 } });
+    const [ei, ci] = await Promise.all([e, c].map(info));
+    await link(e, ei, ei.output_pins.find(p => p.type_id === "exec" || /then/i.test(p.name)).name, c, ci, ci.input_pins.find(p => p.type_id === "exec" || /execute/i.test(p.name)).name);
+  }
+  for (const v of ["BP Third Person Character"]) if (vars.includes(v)) await call("delete_variable", { blueprint, name: v }).catch(e => console.log("delete_variable:", e.message.slice(0, 200)));
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW bewegung: EventGraph liest die Ash-Figur, kompiliert");
+  console.log(await call("read_graph_dsl", { graph }));
+  console.log(await call("read_graph_dsl", { graph: eg }));
+}
+
+// Ducken: zwischen Zustands-Maschine und Slot (Montagen + Fuß-Ausgleich wirken auch geduckt).
+// Haltung über zwei Bool-Weichen (Is Two Handed / Is One Handed) statt BlendPosesByInt (bräuchte einen dritten Eingang).
+async function ducken_weiche() {
+  const blueprint = { refPath: ABP };
+  const graph = { refPath: `${ABP}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const slot = nodes.find(n => /AnimGraphNode_Slot_0$/.test(n.refPath));
+  const si = await info(slot);
+  const fed = si.input_pins.find(p => p.name === "Source").connected_pins[0].node;
+  if (/BlendListByBool/.test(fed.refPath)) { console.log("ASH-BEW ducken_weiche: schon eingebaut"); return; }
+  const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  const crouch = await make("Animation|Blends|BlendPosesbybool", -500, 400);
+  const two = await make("Animation|Blends|BlendPosesbybool", -900, 400);
+  const one = await make("Animation|Blends|BlendPosesbybool", -1300, 500);
+  const bs = {};
+  for (const [h, y] of [["2H", 300], ["1H", 500], ["BH", 700]]) bs[h] = await make(`Animation|BlendSpaces|BlendspacePlayer'BS_AshDucken_${h}'`, -1800, y);
+  const g = {};
+  for (const v of ["AshIsCrouching", "IsTwoHanded", "IsOneHanded"]) g[v] = await make(`Variables|Default|Get${v}`, -1100, 200);
+  const [ci, ti, oi] = await Promise.all([crouch, two, one].map(info));
+  await link(fed, await info(fed), (await info(fed)).output_pins[0].name, crouch, ci, "BlendPose_1");   // falsch = stehend
+  await link(two, ti, ti.output_pins[0].name, crouch, ci, "BlendPose_0");                               // wahr = geduckt
+  await link(crouch, ci, ci.output_pins[0].name, slot, si, "Source");
+  await link(bs["2H"], await info(bs["2H"]), (await info(bs["2H"])).output_pins[0].name, two, ti, "BlendPose_0");
+  await link(one, oi, oi.output_pins[0].name, two, ti, "BlendPose_1");
+  await link(bs["1H"], await info(bs["1H"]), (await info(bs["1H"])).output_pins[0].name, one, oi, "BlendPose_0");
+  await link(bs["BH"], await info(bs["BH"]), (await info(bs["BH"])).output_pins[0].name, one, oi, "BlendPose_1");
+  for (const [v, n, ni] of [["AshIsCrouching", crouch, ci], ["IsTwoHanded", two, ti], ["IsOneHanded", one, oi]])
+    await link(g[v], await info(g[v]), (await info(g[v])).output_pins[0].name, n, ni, "bActiveValue");
+  for (const h of ["2H", "1H", "BH"]) {
+    const bi = await info(bs[h]);
+    console.log("ASH-BEW BS-Pins", h, bi.input_pins.map(p => p.name).join(","));
+    const dir = await make("Variables|Default|GetDirection(Degree)", -2200, 0);
+    const spd = await make("Variables|Default|GetGroundSpeed(Length)", -2200, 100);
+    await link(dir, await info(dir), (await info(dir)).output_pins[0].name, bs[h], bi, "X");
+    await link(spd, await info(spd), (await info(spd)).output_pins[0].name, bs[h], bi, "Y");
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW ducken_weiche: eingebaut, kompiliert");
+}
+
+if (step === "bewegung") await bewegung();
+else if (step === "ducken_weiche") await ducken_weiche();
+else if (step === "lesen") await lesen(process.argv[3] || ABP);
+else if (step === "knoten") for (const n of process.argv.slice(3)) console.log(JSON.stringify(await info({ refPath: `${ABP}:${n}` })).slice(0, 1500));
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche"].includes(step)) throw new Error("Schritt fehlt");
+if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
+if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
