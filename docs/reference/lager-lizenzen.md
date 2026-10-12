@@ -246,3 +246,7 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 - Lizenziert vorhanden, aber noch nicht im Lager: **Advanced Locomotion System V4** (liegt in Alive_Survive) und **Animation Starter Pack**.
 - WeTransfer-Ordner `E:\wetransfer_animations-zip_2024-01-09_2209\Drop` (u. a. Ultimate Traversal, Brutal Axe Shield, Essential Sword &
   Shield, FPP Melee): bleibt draußen (Raubkopie-Hinweis); bei Fab-Kauf sauber aus der Bibliothek holen.
+- 12.10.: **ALS V4** (`/Game/AdvancedLocomotionV4`, 346 Dateien, aus Alive_Survive, Fab ✅) ins Lager kopiert; `ALS_Mannequin_Skeleton` mit
+  `SK_AS_Player` als kompatibel verknüpft (wie die 12 UE4/UE5-Mannequin-Skelette der Bewegungs-Pakete) → alle in
+  `/Game/Sichtung/BS_Test_Bewegung` ziehbar. Animation-Starter-Pack-Kopie aus `E:\Projekte Clean Saves\EasySurvivalRPG\7. v4.0 - Jess`
+  ist auf das Jess-Skelett umgehängt → nicht genommen; Original über Fab nachholen.
