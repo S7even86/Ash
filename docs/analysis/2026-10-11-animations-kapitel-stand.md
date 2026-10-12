@@ -115,3 +115,22 @@ Plan `docs/superpowers/plans/2026-10-12-ash-figur-animation.md`. Paket-ABP `ABP_
 (Kombo 1–3), Treffer-Reaktionen, Rolle, Tod aus dem Paket. Prüfungen grün (Kombo, Nahkampf-Schaden, Bogen-Schuss, Laufen, Ducken, Sprung,
 Rolle, Wechsel, Bogen-Haltung, Block, Wasser, Souls-Drehung, Tod, Schritte, Kamera, Ich-Sicht). Weiter: B Überlebens-Handlungen, C Ersatz
 Bogen/Block/Schwimmen, D Feinschliff.
+
+## 11. Fahrplan ab 13.10. (nach Handtest 2 + 3)
+
+Reihenfolge wie im Entwurf A → B → C → D, dazwischen die Halterungen. Der 4-Schritte-Plan „Kampfgefühl“
+(`docs/reference/fremde-spiele-analyse.md` §4) ist eingeordnet, nichts davon ist eine neue Entscheidung.
+
+| Schritt | Inhalt | Kampfgefühl-Schritt (fremde-spiele-analyse §4) | Stand |
+|---|---|---|---|
+| **A** Ash-Figur | Paket-ABP als Chef, Kombos, Sprint-/Schleich-Angriff, Hinrichtungen, Sitzen, Ziehen im Laufen | **4 Drehen am Schlaganfang** – gebaut als „Kombo lenkbar“ (Handtest 2 Task 3, Drehrate 240 °/s beim Angriff) | fertig; Handtest 3 fertig (`02129af34`, `8f14e8af6`) |
+| **A+** Prüf-Nachtrag | Nachweis per Test | **2 Eingabe merken** – ESRPG merkt einen Klick während des Angriffs (`TryContinueAttack`) und löst ihn am Weiter-Fenster ein; Test „Klick vor dem Fenster“ schreiben, nur wenn er fehlschlägt bauen | offen |
+| **H** Halterungen | Ziehen/Wegstecken/Wechsel an Hüfte und Rücken, Einstellung | – | Entwurf `docs/superpowers/specs/2026-10-13-halterungen-design.md`, Plan folgt |
+| **B** Überlebens-Handlungen | Holz hacken, Abbauen, Häuten, Essen, Trinken, Schlafen als Paket-Montagen | – | offen |
+| **C** Ersatz für die Jess-Schicht | Bogen, **Block**, Werfen, Schwimmen aus Paketen | **3 Abbrechen** – Ausweichen aus dem eigenen Schlag gibt es (`DodgeAttackCancel` 0,35 s, mit den Paket-Angriffen nachprüfen); **Abbruch in den Block** kommt mit dem neuen Block, dazu aus Crimson Desert: perfektes Blocken/Ausweichen mit Fenster je Schwierigkeit, Block bricht bei leerer Ausdauer, nicht blockbare Angriffe | offen |
+| **D** Feinschliff | Anlaufen/Stoppen/Drehen auf der Stelle, Fuß-Ausgleich am Hang, weichere Hände | **1 Wumms bei Treffern** (Treffer-Stocken 0,05–0,1 s, Kamerawackeln, Zucken – mit Schalter Vorher/Nachher) als **erster** Teil von D; **4 Feinschliff** (stärker drehen in den ersten ~0,2 s); Kombo-Zeitleiste im HUD gehört zum Interface | offen |
+| **K** Koop-Prüfung | ganze neue Figur mit zwei Fenstern (Bildschirm an) | – | offen, vor dem nächsten Push sinnvoll |
+
+Messmethode für 1–4 (fremde-spiele-analyse §4): kurze Kampfszenen (≥ 60 fps) aus Crimson Desert / Where Winds Meet und Ash
+aufnehmen, Claude zerlegt sie Bild für Bild (Treffer-Stocken, Kamerawackeln, Abbruch-Zeitpunkt, Kombo-Abstand, Block-Fenster).
+Szenenliste offen.

@@ -125,6 +125,9 @@ Block bricht bei leerer Ausdauer, nicht blockbare Angriffe, Kombo-Zeitleiste im 
 Where Winds Meet und Ash aufnehmen; Claude zerlegt sie Bild für Bild: Treffer-Stocken,
 Kamerawackeln, Abbruch-Zeitpunkt, Kombo-Abstand, Block-Fenster → Zahlenvergleich.
 
+**Eingeordnet 13.10.** in den Fahrplan des Animations-Kapitels: `docs/analysis/2026-10-11-animations-kapitel-stand.md` §11
+(4 = gebaut als „Kombo lenkbar“, 2 = Nachweis-Test, 3 = mit dem neuen Block in Teilprojekt C, 1 = erster Teil von D).
+
 Offen: S7evens Entscheidung, ob mit Schritt 1 (Wumms) oder Schärfe begonnen wird,
 DevKit-Installation, Szenenliste für die Video-Analyse.
 
