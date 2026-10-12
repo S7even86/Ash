@@ -52,6 +52,13 @@ def pawn():
     return unreal.GameplayStatics.get_player_controller(world(), 0).get_controlled_pawn()
 
 
+def schicht_ai(mesh):
+    # Teilprojekt A: Haltung/Schwimmen/ESRPG-Zustände liegen in der Jess-Schicht (Linked Anim Graph, Tag AshJessSchicht)
+    ai = mesh.get_anim_instance()
+    li = ai.get_linked_anim_graph_instance_by_tag("AshJessSchicht") if ai else None
+    return li or ai
+
+
 def puppet(p):
     c = p.get_components_by_tag(unreal.SkeletalMeshComponent, "GASPPuppet")
     return c[0] if c else None
@@ -78,10 +85,11 @@ def setup():
         if pp:
             err("GASP-Puppe noch an der Figur")
         bai = p.get_editor_property("mesh").get_anim_instance()
-        linked = bai.get_linked_anim_graph_instance_by_tag("AshBewegung")
-        print(f"{TAG} Bewegung: Haltung {bai.get_editor_property('AshHaltung')}, verknüpftes ABP {linked.get_class().get_name() if linked else None}")
-        if not linked or "ABP_AshBewegung" not in linked.get_class().get_name():
-            err("ABP_AshBewegung nicht verknüpft")
+        linked = bai.get_linked_anim_graph_instance_by_tag("AshJessSchicht")
+        print(f"{TAG} Figur-ABP {bai.get_class().get_name()}, Jess-Schicht {linked.get_class().get_name() if linked else None}, "
+              f"Haltung {schicht_ai(p.get_editor_property('mesh')).get_editor_property('AshHaltung')}, Paket einhändig {bai.get_editor_property('Is One Handed') if 'Figur' in bai.get_class().get_name() else '-'}")
+        if "ABP_AshFigur" not in bai.get_class().get_name() or not linked or "ABP_AshJessSchicht" not in linked.get_class().get_name():
+            err("Figur läuft nicht mit ABP_AshFigur + Jess-Schicht")
     if PART in NEW_ABP_PARTS:
         p.get_editor_property("mesh").set_anim_instance_class(NEW_ABP)
         print(f"{TAG} Körper-ABP für den Lauf: {p.get_editor_property('mesh').get_anim_instance().get_class().get_name()}")
@@ -108,17 +116,17 @@ def pose():
     print(f"{TAG} Stand: Wurzel {root:.1f} cm, Knie l {body.get_socket_location('calf_l').z - ground:.1f}, Fuß l {body.get_socket_location('foot_l').z - ground:.1f}, "
           f"Ballen l/r {body.get_socket_location('ball_l').z - ground:.1f}/{body.get_socket_location('ball_r').z - ground:.1f}")
     if BEW:
-        h = body.get_anim_instance().get_editor_property("AshHaltung")
+        h = schicht_ai(body).get_editor_property("AshHaltung")
         seq = unreal.load_asset(f"/Game/Ash/Characters/Animations/Bewegung/MH/AS_{ {1: '1H', 2: '2H'}.get(h, 'BH') }_Idle_Seq_MH")
-        li = body.get_anim_instance().get_linked_anim_graph_instance_by_tag("AshBewegung")
+        li = body.get_anim_instance()   # Teilprojekt A: das Paket-ABP ist der Körper selbst
         vals = {}
         for v in ("GroundSpeed(Length)", "Is In Air", "Should Move", "Is Locomotion", "Current Weapon", "AshIsCrouching", "Velocity"):
             try:
                 vals[v] = li.get_editor_property(v)
             except Exception as e:
                 vals[v] = f"? {e}"[:60]
-        print(f"{TAG} Bewegungs-ABP Werte {vals}, Schwimmen {body.get_anim_instance().get_editor_property('IsSwimming')}")
-        print(f"{TAG} Haltung {h}, Stance {body.get_anim_instance().get_editor_property('Stance')}, Vergleich mit {seq.get_name()}")
+        print(f"{TAG} Bewegungs-ABP Werte {vals}, Schwimmen {schicht_ai(body).get_editor_property('IsSwimming')}")
+        print(f"{TAG} Haltung {h}, Stance {schicht_ai(body).get_editor_property('Stance')}, Vergleich mit {seq.get_name()}")
         def cz(bone):
             xf = unreal.Transform()
             for n in reversed(list(unreal.AnimationLibrary.find_bone_path_to_root(seq, bone))):
@@ -141,7 +149,7 @@ def duck_end():
     body = p.get_editor_property("mesh")
     pel = body.get_socket_location("pelvis").z - (p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height())
     print(f"{TAG} Ducken: Kapsel geduckt {p.get_editor_property('CharacterMovement').is_crouching()}, Becken {pel:.1f} cm (stehend {st['pose'][0]:.1f})")
-    ai = body.get_anim_instance()
+    ai = schicht_ai(body)
     try:
         print(f"{TAG} Ducken: Haltung {ai.get_editor_property('Stance')}, ESRPG-Haltungsschicht {ai.get_editor_property('AshUseStanceLayer')}, "
               f"Montage {ai.get_editor_property('IsMontagePlaying')}")
@@ -463,7 +471,7 @@ def hand_off(label):
             pass
         key = label
         if BEW:
-            ai = pawn().get_editor_property("mesh").get_anim_instance()
+            ai = schicht_ai(pawn().get_editor_property("mesh"))
             h, has = ai.get_editor_property("AshHaltung"), ai.get_editor_property("AshHasItem")
             print(f"{TAG} {label}: Haltung {h}, ESRPG-Arme {has}")
             if h != 3 or not has:
@@ -527,7 +535,7 @@ def lean_report(label):
 def swim_pose():
     # stillstehend tritt auch die alte Figur aufrecht Wasser -> Vergleich mit der alten Figur (Teil wasser_neu_normal) + ABP-Schalter
     ang = lean_report("im Wasser")
-    ai = pawn().get_editor_property("mesh").get_anim_instance()
+    ai = schicht_ai(pawn().get_editor_property("mesh"))
     sw = ai.get_editor_property("IsSwimming")
     print(f"{TAG} im Wasser: ABP IsSwimming {sw}")
     if not sw:
@@ -668,7 +676,7 @@ def dead_check():
                                                  body.get_socket_location("pelvis") - unreal.Vector(0, 0, 300),
                                                  unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
     pel = body.get_socket_location("pelvis").z - (hit.to_tuple()[4].z if hit else 0.0)
-    ai = body.get_anim_instance()
+    ai = schicht_ai(body)
     print(f"{TAG} Tod: Becken {pel:.0f} cm über dem Boden, ABP IsAlive {ai.get_editor_property('IsAlive')}, Figur {p.get_class().get_name()}")
     if pel > 40.0:
         err(f"nach dem Tod liegt die Figur nicht (Becken {pel:.0f} cm)")
@@ -868,7 +876,8 @@ if PART == "sprung_bew":   # Handtest 12.10.: doppelte Animation beim Springen u
 def stance_log():
     st.setdefault("haltungen", [])
     def fn():
-        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        ai = pawn().get_editor_property("mesh").get_anim_instance()   # Montagen laufen auf dem Haupt-ABP
+        hl = schicht_ai(pawn().get_editor_property("mesh")).get_editor_property("AshHaltung")
         m = ai.get_current_active_montage()
         if m:
             try:
@@ -879,7 +888,7 @@ def stance_log():
                 pass
         slots = [n for n in ("StateSlot", "UpperBody", "DefaultSlot", "Shooting", "Blocking", "FullBody") if ai.is_slot_active(n)]
         cmc = pawn().get_movement_component()
-        st["haltungen"].append((ai.get_editor_property("AshHaltung"), m.get_name() if m else "-", ",".join(slots), round(cmc.get_editor_property("max_walk_speed")), round(pawn().get_velocity().length())))
+        st["haltungen"].append((hl, m.get_name() if m else "-", ",".join(slots), round(cmc.get_editor_property("max_walk_speed")), round(pawn().get_velocity().length())))
     return fn
 
 
@@ -909,6 +918,32 @@ if PART == "wechsel_bew":   # Handtest 12.10. (Fackel): Haltungswechsel im Laufe
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, walk_on), (8.5, reselect("")), (8.6, lambda: st.update(walk_min=150, swing_min=20.0)),
              (8.61, walk_on), (9.6, walk_off), (9.7, lambda: print(f"{TAG} Wechsel: {st.get('haltungen')}")), (10.0, None)]
 # (Wieder-Ziehen hält ESRPG die Figur ganz an -> kein Gleiten, nicht Teil der Prüfung)
+def schicht_log(label):
+    def fn():
+        p = pawn()
+        sa = schicht_ai(p.get_editor_property("mesh"))
+        vals = {}
+        for k in ("Stance", "AshHaltung", "AshHasItem", "ShouldBlocking", "IsAlive", "Speed"):
+            try:
+                vals[k] = sa.get_editor_property(k)
+            except Exception as e:
+                vals[k] = "?"
+        ai = p.get_editor_property("mesh").get_anim_instance()
+        m = ai.get_current_active_montage()
+        try:
+            can = p.call_method("IsCanInteract")
+        except Exception as e:
+            can = f"? {str(e)[:60]}"
+        cmc = p.get_movement_component()
+        print(f"{TAG} Schicht {label}: {vals}, Figur Stance {p.get_editor_property('Stance')}, Montage {m.get_name() if m else '-'}, kann handeln {can}, "
+              f"Modus {str(cmc.get_editor_property('movement_mode')).split('.')[-1][:14]} fällt {cmc.is_falling()} schwimmt {cmc.is_swimming()} z {p.get_actor_location().z:.0f} vz {p.get_velocity().z:.0f} "
+              f"Wurzelbewegung {ai.get_editor_property('root_motion_mode')}")
+    return fn
+
+
+if PART == "schicht_bew":
+    STEPS = [(6.0, setup), (6.2, schicht_log("Start")), (6.5, equip("Weapon_Bow")), (7.5, schicht_log("Bogen")), (8.0, walk_on), (8.5, schicht_log("Bogen gehen")),
+             (9.0, walk_off), (9.5, block_on), (10.5, schicht_log("Block")), (11.0, None)]
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)

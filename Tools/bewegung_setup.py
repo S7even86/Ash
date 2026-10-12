@@ -582,3 +582,24 @@ if PART == "figur_namen":
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "figur_namen", [str(n.get_editor_property("cache_name")) for n in anim_nodes(abp, unreal.AnimGraphNode_SaveCachedPose)],
           [str(n.get_editor_property("node").get_editor_property("slot_name")) for n in anim_nodes(abp, unreal.AnimGraphNode_Slot)])
+
+if PART == "umschalten":
+    # umschalten [figur|alt]: Animations-Klasse des Körpers der Spielfigur (Rückweg: alt = ABP_AshPlayer_MH)
+    ziel = FIGUR if (len(sys.argv) < 3 or sys.argv[2] == "figur") else "/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH"
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    m = unreal.get_default_object(bp.generated_class()).get_editor_property("mesh")
+    m.set_editor_property("anim_class", unreal.load_asset(ziel).generated_class())
+    bp.modify()
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "umschalten", unreal.get_default_object(bp.generated_class()).get_editor_property("mesh").get_editor_property("anim_class").get_name())
+
+if PART == "wurzel":
+    # ESRPG erwartet Wurzelbewegung nur aus Montagen (wie ABP_AshPlayer_MH); das Paket-ABP steht auf 'aus allem'
+    abp = unreal.load_asset(FIGUR)
+    cdo = unreal.get_default_object(abp.generated_class())
+    cdo.set_editor_property("root_motion_mode", unreal.RootMotionMode.ROOT_MOTION_FROM_MONTAGES_ONLY)
+    abp.modify()
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "wurzel", unreal.get_default_object(abp.generated_class()).get_editor_property("root_motion_mode"))
