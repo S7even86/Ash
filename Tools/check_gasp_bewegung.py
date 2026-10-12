@@ -1002,9 +1002,8 @@ if PART == "kombo_bew":   # Teilprojekt A: drei Klicks -> Paket-Angriffe 1, 2, 3
         clicks += [(t - 0.01, kombo_flags(f"vor Klick {i + 1}")), (t, swing), (t + 0.05, kombo_flags(f"nach Klick {i + 1}")), (t + 0.12, swing_release)]
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.9, lambda: st.update(kombo=[]))] + clicks +             [(t / 10.0, kombo_watch) for t in range(80, 115)] + [(11.6, kombo_end), (12.0, None)]
     STEPS.sort(key=lambda x: x[0])
-def sprint_on():
-    # wie die Sprint-Taste: ESRPG ShouldSprint (Server-Aufruf, im Ein-Spieler-Play sofort)
-    pawn().call_method("SetShouldSprint_BPI", (True,))
+def frei_on():
+    # in die freieste Richtung laufen (Testgelände: Wände/Tische), Blick dorthin (ESRPG sprintet nur vorwärts)
     st["sprint"] = True   # ESRPG sprintet nur vorwärts -> in Blickrichtung (watch)
     p = pawn()
     free = []
@@ -1016,6 +1015,12 @@ def sprint_on():
     best = max(free, key=lambda x: x[1])[0]   # freieste Richtung (Testgelände: Wände/Tische)
     p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=float(best)))
     print(f"{TAG} Sprint frei je Gier: {free} -> Blick {best}")
+
+
+def sprint_on():
+    # wie die Sprint-Taste: ESRPG ShouldSprint (Server-Aufruf, im Ein-Spieler-Play sofort)
+    pawn().call_method("SetShouldSprint_BPI", (True,))
+    frei_on()
     st["start"] = pawn().get_actor_location()
 
 
@@ -1041,6 +1046,85 @@ def sprint_end():
 if PART in ("sprint_angriff_bew", "sprint_speer_bew"):   # Handtest 12.10.: im Sprint klicken -> Paket-Angriff aus dem Lauf
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear" if "speer" in PART else "Weapon_Sword")), (8.5, sprint_on), (9.5, sprint_klick), (9.62, swing_release)] +             [(9.5 + t / 10.0, kombo_watch) for t in range(1, 16)] + [(11.2, lambda: st.update(sprint=False)), (11.3, sprint_end), (11.6, None)]
     STEPS.sort(key=lambda x: x[0])
+def ziehen_probe(phase):
+    # Fuß-Schwung (Fuß zum Becken, waagrecht in Laufrichtung) und Handhöhe (Hand über Becken) je Bild-Probe
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        fwd = p.get_actor_forward_vector()
+        f = body.get_socket_location("foot_l") - body.get_socket_location("pelvis")
+        # Zieh-Animation aktiv? (Prüf-Marke AshZiehen aus bewegung_setup.py zieh_marken; Python sieht keine ABP-Zustände)
+        zieh = body.get_anim_instance().was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect)
+        st.setdefault("zp", {}).setdefault(phase, []).append((f.x * fwd.x + f.y * fwd.y, int(zieh), round(p.get_velocity().length())))
+    return fn
+
+
+def ziehen_end():
+    zp = st.pop("zp", {})
+    res = {}
+    for ph, v in zp.items():
+        on = [x for x in v if x[1]] if ph != "laufen" else v   # Fußschwung nur während der Zieh-Animation (Laufen: gleich lange Strecke)
+        res[ph] = (round(max(x[0] for x in on) - min(x[0] for x in on)) if on else 0, len([x for x in v if x[1]]), min(x[2] for x in v))
+    print(f"{TAG} Ziehen/Wegstecken im Laufen (Fußschwung cm, Proben mit Zieh-Animation, Tempo min): {res}")
+    print(f"{TAG} Zieh-Marke je Probe: " + " | ".join(f"{ph} " + "".join(str(x[1]) for x in v) for ph, v in zp.items()))
+    if res["laufen"][1]:
+        err("Zieh-Marke schon beim normalen Laufen aktiv (Prüfung kaputt)")
+    for ph in [x for x in ("ziehen", "wegstecken") if x in res]:
+        schwung, hand, tempo = res[ph]
+        if schwung < res["laufen"][0] * 0.7:
+            err(f"{ph}: Beine laufen nicht (Fußschwung {schwung} cm) -> Gleiten")
+        if tempo < (600 if "sprint" in PART else 300):   # Sprint: Figur läuft noch an; ESRPG-Halt ginge gegen 0
+            err(f"{ph}: Figur bremst auf {tempo} cm/s")
+        if hand < 32:   # 40 Proben/s: Zieh-Animation (1,25–1,43 s) mindestens 0,8 s sichtbar (vorher Rate 50 = übersprungen)
+            err(f"{ph}: Zieh-Animation nur {hand / 40:.2f} s sichtbar")
+
+
+if PART == "ziehen_stand_bew":   # Vergleich: Ziehen im Stand (Paket-Zustand BH-To-1H, ganzer Körper)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.5, reselect(""))] + [(8.6 + i / 20.0, ziehen_probe("laufen")) for i in range(14)] +             [(9.3, reselect("Weapon_Sword"))] + [(9.3 + i / 20.0, ziehen_probe("ziehen")) for i in range(1, 20)] + [(10.4, reselect(""))] +             [(10.4 + i / 20.0, ziehen_probe("wegstecken")) for i in range(1, 20)] + [(11.6, lambda: print(TAG, "Stand (Proben mit Zieh-Animation)", {k: sum(x[1] for x in v) for k, v in st.pop("zp").items()})), (11.9, None)]
+    STEPS.sort(key=lambda x: x[0])
+if PART in ("ziehen_sprint_bew", "ziehen_sprintweg_bew"):   # dasselbe im Sprint, je nur ein Wechsel (nach ~23 m Sprint fällt die Figur im Testgelände über eine Kante)
+    weg = "weg" in PART
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword"))] + ([] if weg else [(7.0, reselect(""))]) + [(9.0, sprint_on)] + [(9.4 + i / 40.0, ziehen_probe("laufen")) for i in range(16)] + [(9.8, reselect("" if weg else "Weapon_Sword"))] + [(9.8 + i / 40.0, ziehen_probe("wegstecken" if weg else "ziehen")) for i in range(1, 68)] + [(11.5, lambda: st.update(sprint=False)), (11.6, ziehen_end), (11.9, None)]
+    STEPS.sort(key=lambda x: x[0])
+def haltung_merken(label):
+    def fn():
+        p = pawn()
+        _, man = pcm()
+        st.setdefault("hl", []).append((label, schicht_ai(p.get_editor_property("mesh")).get_editor_property("AshHaltung"),
+                                        man.get_editor_property("SelectedHotbarSlot") if hasattr(man, "get_editor_property") else "?"))
+    return fn
+
+
+def wegstecken_end():
+    h = st.pop("hl", [])
+    print(f"{TAG} Wegstecken (Schritt, Haltung, gewählter Platz): {h}")
+    d = dict((x[0], x[1]) for x in h)
+    if d.get("gezogen") != 1:
+        err(f"Schwert nicht gezogen ({h})")
+    if d.get("nochmal") != 0:
+        err(f"gleiche Taste nochmal steckt nicht weg ({h})")
+    if d.get("wieder") != 1:
+        err(f"danach gleiche Taste zieht nicht wieder ({h})")
+
+
+def platz(i):
+    def fn():
+        pcm()[1].call_method("TryToSelectHotbarSlot_Server", (i,))
+    return fn
+
+
+if PART == "platz_probe_bew":   # Probe: versteht ESRPG Platz -1 als "nichts in der Hand"?
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, haltung_merken("gezogen")), (8.1, platz(-1)), (9.6, haltung_merken("minus1")),
+             (9.7, reselect("Weapon_Sword")), (11.2, haltung_merken("wieder")), (11.3, lambda: print(TAG, "Probe", st.pop("hl"))), (11.6, None)]
+if PART == "r_halten_bew":   # Punkt 10: R halten -> AshRHalten steckt weg (der Zeitgeber an der Taste ist Handtest)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, haltung_merken("gezogen")), (8.1, lambda: pawn().call_method("AshRHalten")), (9.6, haltung_merken("nochmal")),
+             (9.7, reselect("Weapon_Sword")), (11.2, haltung_merken("wieder")), (11.3, wegstecken_end), (11.6, None)]
+if PART == "wegstecken_bew":   # Handtest 12.10. Punkt 10: gleiche Schnellleisten-Taste nochmal -> Waffe weg, nochmal -> wieder da
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, haltung_merken("gezogen")), (8.1, reselect("Weapon_Sword")), (9.6, haltung_merken("nochmal")),
+             (9.7, reselect("Weapon_Sword")), (11.2, haltung_merken("wieder")), (11.3, wegstecken_end), (11.6, None)]
+if PART == "ziehen_bew":   # Handtest 12.10. Punkt 11: Ziehen/Wegstecken im Laufen/Sprint -> Paket-Animation im Oberkörper, Beine laufen weiter
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.0, reselect("")), (8.5, frei_on)] + [(9.4 + i / 40.0, ziehen_probe("laufen")) for i in range(16)] + [(9.8, reselect("Weapon_Sword"))] + [(9.8 + i / 40.0, ziehen_probe("ziehen")) for i in range(1, 68)] + [(11.5, reselect(""))] + [(11.5 + i / 40.0, ziehen_probe("wegstecken")) for i in range(1, 68)] + [(13.2, lambda: st.update(sprint=False)), (13.3, ziehen_end), (13.6, None)]
+    STEPS.sort(key=lambda x: x[0])
 def figur_werte(label):
     def fn():
         ai = pawn().get_editor_property("mesh").get_anim_instance()
@@ -1061,6 +1145,7 @@ def fwd_on():
 
 
 if PART == "ducken_fackel_bew":   # Handtest 12.10.: Ducken mit Fackel – im Stand Rückwärts-Schleichen, vorwärts wie Gleiten
+    st["walk_min"] = 200   # geduckt 150 cm/s × 1,7 s
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (7.5, duck)] + [(8.5 + i * 0.25, figur_werte(f"Stand {i}")) for i in range(4)] +             [(9.6, walk_on)] + [(10.2 + i * 0.25, figur_werte(f"vorwärts {i}")) for i in range(4)] + [(11.3, walk_off), (11.4, figur_werte_end), (11.6, None)]
 def fackel_hand(label, need_up=None):
     def fn():

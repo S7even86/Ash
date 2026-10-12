@@ -322,14 +322,18 @@ async function figur2() {
   // Haltung aus der Jess-Schicht (eine Quelle: deren AshFindPuppet)
   const graphU = { refPath: `${FIGUR}:AshUpdate` };
   const code = await call("read_graph_dsl", { graph: graphU });
-  if (/ABPAshPlayerMH/.test(code)) {
+  if (/ABPAshPlayerMH/.test(code) || !/SetAshZiehen/.test(code)) {
     for (const n of await call("find_nodes", { graph: graphU, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
     const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
     if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("AshFackelAlpha"))
       await call("add_variable", { blueprint: { refPath: FIGUR }, name: "AshFackelAlpha", type_name: "float" });
     // Fackel vor sich halten (Handtest 12.10.): Armdrehung nur mit Fackel und ohne laufende Aktion
     const fackel = `(Variables|Default|SetAshFackelAlpha (select (and (Class|ABPAshJessSchicht|GetAshFackel :self ${schicht}) (not (Animation|Montage|IsAnyMontagePlaying))) 1.0 0.0))`;
-    await call("write_graph_dsl", { graph: graphU, code: AshUpdateCode(`(Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht})`, fackel) });
+    if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("AshZiehen"))
+      await call("add_variable", { blueprint: { refPath: FIGUR }, name: "AshZiehen", type_name: "bool" });
+    // Ziehen/Wegstecken läuft (Marke AshZiehen in den Paket-Zieh-Animationen, bewegung_setup.py zieh_marken) -> Beine aus dem Laufen (ziehen_oben)
+    const zieh = `(Variables|Default|SetAshZiehen (Animation|StateMachines|WasAnimNotifyStateActiveinAnyState "/Script/Engine.AnimNotifyState_TimedParticleEffect"))`;
+    await call("write_graph_dsl", { graph: graphU, code: AshUpdateCode(`(Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht})`, fackel + " " + zieh) });
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
   console.log(await call("read_graph_dsl", { graph: graphU }));
@@ -390,13 +394,13 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "lauf_angriff"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
 if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));
 if (step === "suche") { for (const g of (await call("list_graphs", { blueprint: { refPath: process.argv[3] } }))) { const ns = await call("find_nodes", { graph: g, title: process.argv[4] }); if (ns.length) console.log(g.refPath.split(":").pop(), ns.length); } }
 if (step === "wege") {
-  const graph = { refPath: `${process.env.BP || BODY}:AnimGraph` };
+  const graph = { refPath: process.env.GRAPH || `${process.env.BP || BODY}:AnimGraph` };
   const nodes = await call("find_nodes", { graph, title: "" });
   for (const n of nodes) {
     const name = n.refPath.split(".").pop();
@@ -447,6 +451,154 @@ if (step === "lauf_angriff") {
     (Utilities|Map|Add (Variables|Settings|Anims|GetFirstAttackAnims) stance (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT}" :RowName (Utilities|String|StringToName soll)))))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   console.log("ASH-BEW lauf_angriff eingebaut, Variablen:", (await call("list_variables", { blueprint })).filter(v => /^Ash/.test(v)).join(" "));
+}
+// Ziehen/Wegstecken im Laufen (Handtest 2 Punkt 11): Haupt-Zustandsmaschine -> Zwischenspeicher AshHauptZustand; Weiche AshZiehen:
+// an = LayeredBoneBlend (Beine: Laufen der aktuellen Haltung BareHanded/OneHanded/TwoHanded, Oberkörper ab spine_01: Haupt-Zustand mit der
+// Zieh-Animation), aus = Haupt-Zustand. (Knoten IN den Zuständen kann das Werkzeug nicht anlegen.) Ablauf: ziehen_oben a -> Python
+// bewegung_setup.py ziehen_oben (Name, Filter, Rate) -> ziehen_oben b
+if (step === "ziehen_oben") {
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const all = [];
+  for (const n of nodes) all.push([n, await info(n)]);   // nacheinander: ~60 gleichzeitige Abfragen brachten den Editor-Server zum Abbruch
+  const sm = all.find(([n, i]) => /StateMachine/.test(n.refPath) && /MainStates/.test(i.type_id));
+  const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  if (process.argv[3] === "a") {
+    if (all.some(([, i]) => /Savecachedpose'AshHauptZustand'/.test(i.type_id))) { console.log("ASH-BEW ziehen_oben a: schon"); process.exit(0); }
+    const dest = sm[1].output_pins[0].connected_pins[0];
+    const save = await make("Animation|CachedPoses|NewSavecachedpose...", -600, -600);
+    const si = await info(save);
+    await call("connect_pins", { output_pin: pin(sm[0], "out", 0), input_pin: pin(save, "in", 0) });
+    console.log("ASH-BEW ziehen_oben a: Zwischenspeicher angelegt (Ziel war", dest.node.refPath.split(".").pop(), dest.index_id ?? dest.name, ")");
+  } else {
+    if (all.some(([, i]) => /GetAshZiehen/.test(i.type_id))) { console.log("ASH-BEW ziehen_oben b: schon"); process.exit(0); }
+    // Reste abgebrochener Läufe: ganz unverbundene Weichen/Mischer/Zwischenspeicher-Abgriffe/Variablen weg
+    for (const [n, i] of all)
+      if (/BlendListByBool|LayeredBoneBlend|UseCachedPose|VariableGet/.test(n.refPath) &&
+          ![...i.input_pins, ...i.output_pins].some(p => (p.connected_pins || []).length)) await call("delete_node", { node: n });
+    const dest = all.find(([n, i]) => /BlendListByBool_0$/.test(n.refPath));   // Ducken-Weiche (aus = Haupt-Zustand)
+    const di = dest[1];
+    const weiche = await make("Animation|Blends|BlendPosesbybool", -300, -500);
+    const lbb = await make("Animation|Blends|Layeredblendperbone", -500, -450);
+    const h1 = await make("Animation|CachedPoses|Usecachedpose'AshHauptZustand'", -800, -350);
+    const h2 = await make("Animation|CachedPoses|Usecachedpose'AshHauptZustand'", -800, -550);
+    const b2 = await make("Animation|Blends|BlendPosesbybool", -700, -450);
+    const b1 = await make("Animation|Blends|BlendPosesbybool", -900, -450);
+    const [cT, cO, cB] = await Promise.all(["TwoHanded", "OneHanded", "BareHanded"].map((c, k) => make(`Animation|CachedPoses|Usecachedpose'${c}'`, -1100, -500 + k * 80)));
+    const [gZ, g2, g1] = await Promise.all(["GetAshZiehen", "GetIsTwoHanded", "GetIsOneHanded"].map((v, k) => make(`Variables|Default|${v}`, -1100, -700 + k * 60)));
+    const I = {};
+    for (const [k, n] of Object.entries({ weiche, lbb, h1, h2, b2, b1, cT, cO, cB, gZ, g2, g1 })) I[k] = await info(n);
+    const N = { weiche, lbb, h1, h2, b2, b1, cT, cO, cB, gZ, g2, g1 };
+    const out = k => [N[k], I[k], I[k].output_pins[0].name];
+    // Beine: zweihändig ? TwoHanded : (einhändig ? OneHanded : BareHanded)   (BlendPose_0 = an, BlendPose_1 = aus)
+    await link(...out("cO"), b1, I.b1, "BlendPose_0"); await link(...out("cB"), b1, I.b1, "BlendPose_1"); await link(...out("g1"), b1, I.b1, "bActiveValue");
+    await link(...out("cT"), b2, I.b2, "BlendPose_0"); await link(...out("b1"), b2, I.b2, "BlendPose_1"); await link(...out("g2"), b2, I.b2, "bActiveValue");
+    await link(...out("b2"), lbb, I.lbb, "BasePose"); await link(...out("h1"), lbb, I.lbb, I.lbb.input_pins.find(p => /BlendPoses/.test(p.name)).name);
+    await link(...out("lbb"), weiche, I.weiche, "BlendPose_0"); await link(...out("h2"), weiche, I.weiche, "BlendPose_1"); await link(...out("gZ"), weiche, I.weiche, "bActiveValue");
+    await link(...out("weiche"), dest[0], di, "BlendPose_1");
+    console.log("ASH-BEW ziehen_oben b: Weiche AshZiehen eingebaut");
+  }
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+}
+// Ziehen auch im Rennen/Sprint (Handtest 2 Punkt 11): in den Übergängen in die Zieh-Zustände die Bedingung "nicht IsRun" lösen
+// (Variablen-Abgriff IsRun weg -> NOT(false) = wahr)
+if (step === "ziehen_rennen") {
+  const gs = await call("list_graphs", { blueprint: { refPath: FIGUR } });
+  let n = 0;
+  for (const g of gs.filter(x => /Main States\.AnimStateTransitionNode_\d+\.Transition$/.test(x.refPath)))
+    for (const node of await call("find_nodes", { graph: g, title: "" }))
+      if (/VariableGet/.test(node.refPath) && /GetIsRun$/.test((await info(node)).type_id)) { await call("delete_node", { node }); n++; }
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+  console.log("ASH-BEW ziehen_rennen: IsRun-Abgriffe entfernt", n);
+}
+// Wegstecken mit derselben Taste (Handtest 2 Punkt 10, docs/esrpg-changes.md): ESRPG BP_Character_Player.TryToSelectHotbarSlot
+// Ziel = (Ziel == gewählter Platz) ? -1 : Ziel (-1 = nichts in der Hand); UI_HUD.HotbarSlotSelected markiert nur ein gültiges Feld
+if (step === "wegstecken") {
+  const PL = "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player";
+  const HUD = "/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_HUD.UI_HUD";
+  const nodesOf = async graph => { const r = []; for (const n of await call("find_nodes", { graph, title: "" })) r.push([n, await info(n)]); return r; };
+  {
+    const graph = { refPath: `${PL}:TryToSelectHotbarSlot` };
+    const all = await nodesOf(graph);
+    for (const [n, i] of all)   // Reste abgebrochener Läufe
+      if (/SelectInt|NOTBoolean/.test(i.type_id) && ![...i.input_pins, ...i.output_pins].some(p => (p.connected_pins || []).length)) { await call("delete_node", { node: n }); i.type_id = "weg"; }
+    if (all.some(([, i]) => /SelectInt/.test(i.type_id))) console.log("ASH-BEW wegstecken: Platzwahl schon");
+    else {
+      const [entry, ei] = all.find(([n]) => /FunctionEntry/.test(n.refPath));
+      const [ne, nei] = all.find(([, i]) => /NotEqual\(Integer\)/.test(i.type_id));
+      const [vs, vsi] = all.find(([, i]) => /SetTargetHotbarSlot/.test(i.type_id));
+      const [sg, sgi] = all.find(([, i]) => /GetSelectedItemSlot/.test(i.type_id));
+      const [br, bri] = all.find(([, i]) => /Branch/.test(i.type_id) && i.input_pins.some(p => p.name === "Condition" && (p.connected_pins || []).some(c => c.node.refPath === ne.refPath)));
+      // gleich = NICHT(vorhandenes Ziel != gewählt) -> Wahl -1; die Weiche läuft immer durch (Tasten liefern nie -1, die ESRPG-Prüfung
+      // in TryToChangeHotbarSlot vergleicht Wahl und gewählten Platz selbst)
+      const nt = await call("create_node", { graph, type_id: "Math|Boolean|NOTBoolean", pos: { x: -200, y: 300 } });
+      const sel = await call("create_node", { graph, type_id: "Math|Integer|SelectInt", pos: { x: 0, y: 300 } });
+      const nti = await info(nt), seli = await info(sel);
+      await link(ne, nei, nei.output_pins[0].name, nt, nti, nti.input_pins[0].name);
+      await call("set_pin_value", { pin: pin(sel, "in", idx(seli.input_pins, "A")), value: "-1" });
+      await link(entry, ei, "TargetSlot", sel, seli, "B");
+      await link(nt, nti, nti.output_pins[0].name, sel, seli, "bPickA");
+      await call("break_pins", { output_pin: pin(ne, "out", 0), input_pin: pin(br, "in", idx(bri.input_pins, "Condition")) });
+      await call("set_pin_value", { pin: pin(br, "in", idx(bri.input_pins, "Condition")), value: "true" });
+      await link(sel, seli, seli.output_pins[0].name, vs, vsi, "TargetHotbarSlot");
+      await call("compile_blueprint", { blueprint: { refPath: PL }, warnings_as_errors: false });
+      console.log("ASH-BEW wegstecken: Platzwahl eingebaut");
+    }
+  }
+  {
+    const graph = { refPath: `${HUD}:HotbarSlotSelected` };
+    const all = await nodesOf(graph);
+    for (const [n, i] of all)   // Reste abgebrochener Läufe
+      if (/Branch|IsValid/.test(i.type_id) && ![...i.input_pins, ...i.output_pins].some(p => (p.connected_pins || []).length)) { await call("delete_node", { node: n }); i.type_id = "weg"; }
+    if (all.some(([, i]) => /Utilities\|IsValid$/.test(i.type_id))) console.log("ASH-BEW wegstecken: HUD schon");
+    else {
+      const [vs, vsi] = all.find(([, i]) => /SetSelectedHotbarSlot/.test(i.type_id));
+      const sel2 = vsi.output_pins.find(p => p.name === "then").connected_pins[0];
+      const iv = await call("create_node", { graph, type_id: "Utilities|IsValid", pos: { x: 500, y: 250 } });   // Makro: exec + Is Valid / Is Not Valid
+      const ivi = await info(iv);
+      console.log("ASH-BEW IsValid-Pins", ivi.input_pins.map(p => p.name + ":" + p.type_id).join(" "), "|", ivi.output_pins.map(p => p.name).join(" "));
+      const exIn = ivi.input_pins.find(p => /exec/i.test(p.type_id)), obj = ivi.input_pins.find(p => !/exec/i.test(p.type_id));
+      await link(vs, vsi, "Output_Get", iv, ivi, obj.name);
+      await link(vs, vsi, "then", iv, ivi, exIn.name);
+      await call("connect_pins", { output_pin: pin(iv, "out", ivi.output_pins.findIndex(p => /^Is ?Valid$/i.test(p.name))), input_pin: sel2 });
+      await call("compile_blueprint", { blueprint: { refPath: HUD }, warnings_as_errors: false });
+      console.log("ASH-BEW wegstecken: HUD abgesichert");
+    }
+  }
+}
+// R halten = wegstecken (Handtest 2 Punkt 10): BP_AshPlayerCharacter.AshRHalten wählt über den Server-Weg Platz -1; ESRPG
+// BP_Character_Player Graph Inputs: Reload gedrückt -> (Nachladen wie bisher, danach) Zeitgeber 0,5 s auf AshRHalten, losgelassen -> Zeitgeber weg
+if (step === "r_halten") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const PL = "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player";
+  const blueprint = { refPath: CHARB };
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshRHalten")) await call("add_function_graph", { blueprint, graph_name: "AshRHalten" });
+  const fg = { refPath: `${CHARB}:AshRHalten` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshRHalten ()
+  (Hotbar|TrytoSelectHotbarSlotServer (Class|BPPlayerController|GetManagerComponent (Utilities|Casting|CastToBP_PlayerController (Pawn|GetController))) -1))` });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW r_halten:", (await call("read_graph_dsl", { graph: fg })).replace(/\s+/g, " ").slice(0, 300));
+  const graph = { refPath: `${PL}:Inputs` };
+  const all = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
+  if (all.some(([, i]) => /SetTimerbyFunctionName/.test(i.type_id) && i.input_pins.some(p => p.value === "AshRHalten"))) { console.log("ASH-BEW r_halten: Taste schon"); }
+  else {
+    const [ev, evi] = all.find(([, i]) => /InputActionReload/.test(i.type_id));
+    const tr = evi.output_pins.find(p => p.name === "Pressed").connected_pins[0];
+    const [trn, tri] = all.find(([n]) => n.refPath === tr.node.refPath);
+    const set = await call("create_node", { graph, type_id: "Utilities|Time|SetTimerbyFunctionName", pos: { x: 600, y: 2000 } });
+    const clr = await call("create_node", { graph, type_id: "Utilities|Time|ClearTimerbyFunctionName", pos: { x: 600, y: 2200 } });
+    const si = await info(set), ci = await info(clr);
+    for (const [n, i] of [[set, si], [clr, ci]])
+      await call("set_pin_value", { pin: pin(n, "in", idx(i.input_pins, "FunctionName")), value: "AshRHalten" });
+    await call("set_pin_value", { pin: pin(set, "in", idx(si.input_pins, "Time")), value: "0.5" });
+    await link(trn, tri, "then", set, si, "execute");
+    await link(ev, evi, "Released", clr, ci, "execute");
+    await call("compile_blueprint", { blueprint: { refPath: PL }, warnings_as_errors: false });
+    console.log("ASH-BEW r_halten: Taste eingebaut");
+  }
 }
 // Kombo lenkbar (Handtest 12.10.): eigene Funktion AshKomboLenken (greift an -> Drehrate 240 statt ESRPG-Sperre 0), aufgerufen am
 // Ende von AshGASPMove (das Rücklesen von AshGASPMove lässt sich nicht wieder schreiben – nichts daran umschreiben!)

@@ -22,6 +22,14 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
 - **Sprint-Angriff** (Handtest 2): Zeilen `Attack_<Waffe>_Run` (Paket `Run-To-Attack`, Marken wie Angriff 1 → Kombo geht mit
   Angriff 2 weiter). `BP_AshPlayerCharacter` `AshLaufAngriff` (jedes Bild, aus `AshKomboLenken`) tauscht im Sprint den ESRPG-Eintrag
   `FirstAttackAnims` der aktuellen Haltung `_A1` ↔ `_Run`, nur wenn die Zeile existiert. Schwung-Moment ohne Wurzelknochen gemessen.
+- **Ziehen/Wegstecken im Laufen** (Handtest 2): Die Paket-Zustände `BH-To-1H`, `1H-To-BH`, `BH-To-2H`, `2H-To-BH` laufen mit Rate
+  `ZIEH_RATE` 1,2 (vorher 50 = übersprungen). Oben in `ABP_AshFigur`: Haupt-Zustandsmaschine → Zwischenspeicher `AshHauptZustand`;
+  Weiche `AshZiehen` mischt dann Beine aus dem Laufen der aktuellen Haltung (`BareHanded/OneHanded/TwoHanded`) mit dem Oberkörper ab
+  `spine_01`. `AshZiehen` = Marke (Zeit-Partikel ohne Effekt, Spur `AshZiehen`) in den 8 Zieh-Animationen aktiv (`bewegung_setup.py
+  zieh_marken`). Die Sperre „nicht rennen“ der Übergänge ist weg (auch im Sprint). Bauen: `bewegung_abp.mjs ziehen_oben a` →
+  `bewegung_setup.py ziehen_oben` → `ziehen_oben b` → `ziehen_rennen`.
+- **Wegstecken:** gleiche Schnellleisten-Taste nochmal oder R halten (0,5 s) → Platz −1, Hände leer (ESRPG-Änderungen 12.10.).
+  Die Waffe verschwindet; eine Halterung am Körper kommt später.
 - **Rolle** (Handtest 2): eigene Kopie `AS_BH_Roll_F_Seq_Ash_MH`, Wurzelweg × `ROLLE_WEITE` 1,5 (im Spiel ~3,6 m), Rate `ROLLE_RATE` 1,05.
 - **Fackel vor sich** (Handtest 2): `ABP_AshFigur` dreht mit Fackel und ohne Aktion Ober-/Unterarm rechts (Gier 40/60, Stellknopf
   `bewegung_abp.mjs fackel_winkel <Ober> <Unter>`). Die Jess-Schicht reicht bei Paket-Haltung ohne ESRPG-Aufgabe die Pose hinter

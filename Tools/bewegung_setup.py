@@ -913,3 +913,50 @@ if PART == "lenken":
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     print(TAG, "lenken", unreal.get_default_object(bp.generated_class()).get_editor_property("character_movement").get_editor_property("allow_physics_rotation_during_anim_root_motion"))
+
+
+ZIEH_ANIMS = [f"AS_{a}_Seq_MH" for a in ("Equip_BH-To-1H", "Equip_BH-To-2H", "Equip_Crouch_BH-To-1H", "Equip_Crouch_BH-To-2H",
+                                        "Unequip_1H-To-BH", "Unequip_2H-To-BH", "Unequip_Crouch_1H-To-BH", "Unequip_Crouch_2H-To-BH")]
+if PART == "zieh_marken":
+    # Prüf-Marke (Handtest 2 Punkt 11): Zeit-Partikel-Marke ohne Effekt (wirkungslos; AnimNotifyState selbst ist abstrakt) über die ganze Zieh-/Wegsteck-Animation (Spur AshZiehen, wiederholbar);
+    # check_gasp_bewegung.py ziehen_bew fragt sie mit was_anim_notify_state_active_in_any_state ab (Python sieht keine ABP-Zustände)
+    AL = unreal.AnimationLibrary
+    for a in ZIEH_ANIMS:
+        seq = unreal.load_asset(f"{MH}/{a}")
+        if "AshZiehen" in [str(t) for t in AL.get_animation_notify_track_names(seq)]:
+            AL.remove_animation_notify_events_by_track(seq, "AshZiehen")
+        else:
+            AL.add_animation_notify_track(seq, "AshZiehen")
+        AL.add_animation_notify_state_event(seq, "AshZiehen", 0.0, seq.get_play_length(), unreal.AnimNotifyState_TimedParticleEffect)
+        eal.save_loaded_asset(seq, only_if_is_dirty=False)
+    print(TAG, "zieh_marken", len(ZIEH_ANIMS))
+
+
+ZIEH_RATE = 1.2   # Stellknopf: Abspielrate der Zieh-/Wegsteck-Animation (1,0 = Paket)
+if PART == "ziehen_oben":
+    # nach bewegung_abp.mjs ziehen_oben: Oberkörper-Filter ab spine_01 (Modell-Raum-Drehung) in den Zieh-Zuständen, Abspielrate normal
+    # (ersetzt die Rate 50 aus "ausruesten", die das Ziehen übersprang, weil es den ganzen Körper spielte)
+    import re as _re
+    abp = unreal.load_asset(FIGUR)
+    unreal.SystemLibrary.collect_garbage()
+    done = []
+    for n in anim_nodes(abp, unreal.AnimGraphNode_SaveCachedPose):
+        if str(n.get_editor_property("cache_name")).startswith("SavedPose"):
+            n.set_editor_property("cache_name", "AshHauptZustand")
+            done.append(("Zwischenspeicher", "AshHauptZustand"))
+    for cls in (unreal.AnimGraphNode_LayeredBoneBlend, unreal.AnimGraphNode_SequencePlayer):
+        for n in unreal.ObjectIterator(cls):
+            if n.get_outermost() != abp.get_outermost() or "TRASH" in n.get_path_name() or not ("-To-" in n.get_outer().get_name() or (
+                    cls is unreal.AnimGraphNode_LayeredBoneBlend and n.get_outer().get_name() == "AnimGraph")):
+                continue
+            node = n.get_editor_property("node")
+            if cls is unreal.AnimGraphNode_LayeredBoneBlend:
+                txt = _re.sub(r"LayerSetup=\(.*?\)(?=,BlendWeights)", 'LayerSetup=((BranchFilters=((BoneName="spine_01",BlendDepth=0))))', node.export_text()).replace("bMeshSpaceRotationBlend=False", "bMeshSpaceRotationBlend=True")
+                node.import_text(txt)
+            else:
+                node.set_editor_property("play_rate", ZIEH_RATE)
+            n.set_editor_property("node", node)
+            done.append((n.get_outer().get_name(), cls.__name__[13:]))
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "ziehen_oben", len(done), sorted(done))
