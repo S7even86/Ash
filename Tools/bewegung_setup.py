@@ -196,6 +196,12 @@ if PART == "ducken":
         dst = f"{B}/BS_AshDucken_{h}"
         # an Ort und Stelle ändern: Löschen würde die Ducken-Spieler in ABP_AshBewegung leeren (Review 12.10.)
         bs = unreal.load_asset(dst) or eal.duplicate_asset(f"{MH}/BS_{h}_Jog_Forward_MH", dst)
+        # Tempo-Raster in 50er-Schritten (Kopie hatte 100er -> 50/150 rutschten auf 0/100/200, Handtest 12.10.)
+        params = bs.get_editor_property("blend_parameters")
+        sp = params[1]
+        sp.set_editor_property("grid_num", 16)
+        params[1] = sp
+        bs.set_editor_property("blend_parameters", params)
         samples = []
 
         def add(name, deg, spd):
@@ -401,7 +407,14 @@ if PART == "review_pruefen":
                 modes[str(a.asset_name)] = str(a.get_asset().get_editor_property("notify_trigger_mode"))
     wrong = sorted(k for k, v in modes.items() if "HIGHEST_WEIGHTED" not in v.upper())
     print(TAG, "Blend Spaces", len(modes), "ohne 'stärkste Animation'", wrong[:6], len(wrong))
-    if nulls or wrong or len(players) < 3:
+    # Handtest 12.10.: Raster schob Schleich-Proben auf Tempo 0 -> im Stand nur die Ruhe-Animation
+    bad_bs = []
+    for h in ("BH", "1H", "2H"):
+        for x in unreal.load_asset(f"{B}/BS_AshDucken_{h}").get_editor_property("sample_data"):
+            if x.get_editor_property("sample_value").y < 1.0 and "Idle" not in x.get_editor_property("animation").get_name():
+                bad_bs.append(f"{h}:{x.get_editor_property('animation').get_name()}")
+    print(TAG, "Ducken: Bewegungs-Animationen im Stand", bad_bs)
+    if nulls or wrong or len(players) < 3 or bad_bs:
         fail("Review-Punkte offen")
     print(TAG, "review_pruefen OK")
 
@@ -806,3 +819,28 @@ if PART == "montagen_teilen":
         abp.modify()
         unreal.BlueprintEditorLibrary.compile_blueprint(abp)
         eal.save_loaded_asset(abp, only_if_is_dirty=False)
+
+def foot_speed(seq):
+    # natürliches Tempo einer In-Place-Schleife: wie schnell der aufgesetzte Fuß nach hinten wandert (cm/s), + Fußhub
+    L = seq.get_play_length()
+    n = max(int(L * 60), 8)
+    out = {}
+    for side in ("l", "r"):
+        pts = []
+        for i in range(n + 1):
+            xf = unreal.Transform()
+            for b in reversed(list(unreal.AnimationLibrary.find_bone_path_to_root(seq, f"foot_{side}"))):
+                xf = unreal.MathLibrary.compose_transforms(unreal.AnimationLibrary.get_bone_pose_for_time(seq, b, L * i / n, False), xf)
+            pts.append(xf.translation)
+        lo = min(p.z for p in pts)
+        planted = [i for i in range(n) if pts[i].z < lo + 2.0 and pts[i + 1].z < lo + 2.0]
+        v = [((pts[i + 1] - pts[i]) * (n / L)) for i in planted]
+        sp = sum((x.x ** 2 + x.y ** 2) ** 0.5 for x in v) / len(v) if v else 0.0
+        out[side] = (round(sp), round(max(p.z for p in pts) - lo, 1))
+    return out
+
+
+if PART == "tempo_messen":
+    for n in sys.argv[2:]:
+        seq = unreal.load_asset(f"{MH}/{n}")
+        print(TAG, n, "Länge", round(seq.get_play_length(), 2), "Fuß (Tempo cm/s, Hub cm)", foot_speed(seq))

@@ -1000,6 +1000,27 @@ if PART == "kombo_bew":   # Teilprojekt A: drei Klicks -> Paket-Angriffe 1, 2, 3
         clicks += [(t - 0.01, kombo_flags(f"vor Klick {i + 1}")), (t, swing), (t + 0.05, kombo_flags(f"nach Klick {i + 1}")), (t + 0.12, swing_release)]
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.9, lambda: st.update(kombo=[]))] + clicks +             [(t / 10.0, kombo_watch) for t in range(80, 115)] + [(11.6, kombo_end), (12.0, None)]
     STEPS.sort(key=lambda x: x[0])
+def figur_werte(label):
+    def fn():
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        vals = {k: ai.get_editor_property(k) for k in ("GroundSpeed(Length)", "Direction(Degree)", "AshIsCrouching", "Is One Handed", "Should Move")}
+        vals = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in vals.items()}
+        st.setdefault("fw", []).append((label, vals))
+    return fn
+
+
+def figur_werte_end():
+    for label, v in st.pop("fw", []):
+        print(f"{TAG} Ducken {label}: {v}")
+
+
+def fwd_on():
+    st["walk"] = True
+    st["walk_dir"] = unreal.Vector(1.0, 0.0, 0.0)
+
+
+if PART == "ducken_fackel_bew":   # Handtest 12.10.: Ducken mit Fackel – im Stand Rückwärts-Schleichen, vorwärts wie Gleiten
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (7.5, duck)] + [(8.5 + i * 0.25, figur_werte(f"Stand {i}")) for i in range(4)] +             [(9.6, walk_on)] + [(10.2 + i * 0.25, figur_werte(f"vorwärts {i}")) for i in range(4)] + [(11.3, walk_off), (11.4, figur_werte_end), (11.6, None)]
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)
