@@ -28,7 +28,10 @@ PACKNAME = {"/Game/Vendor/Animations": "GASP", "/Game/SpearAnimationsV2": "Mega 
             "/Game/Vendor/DynamicFalling": "Dynamic Falling", "/Game/Vendor/Free_Crawl_Animation": "Free Crawl",
             "/Game/Vendor/OpenWorldLocomotion": "Open World Locomotion (❓)", "/Game/Vendor/ArcherAnimsetPro": "Archer Animset Pro (❓)",
             "/Game/Vendor/Bow_MocapAnimPack": "Bow MocapAnimPack (❓)", "/Game/Vendor/OrcaGamesFullAnimBundle": "Orca Games Bundle (❓)",
-            "/Game/Vendor/OpenWorldAnimset": "Open World Animset (❓)"}
+            "/Game/Vendor/OpenWorldAnimset": "Open World Animset (❓)",
+            # 12.10.: ALS V4 (aus Alive_Survive), Animation Starter Pack (Fab), S7evens Alive_Survive-Bewegung (Blend Space)
+            "/Game/AdvancedLocomotionV4": "ALS V4", "/Game/AnimStarterPack": "Animation Starter Pack",
+            "/Game/0_Alpha": "Alive_Survive (❓ Unarmed)", "/Game/0_Import": "Alive_Survive (❓ OW Locomotion)"}
 SKIP = {"/Game/Mannequin", "/Game/Vendor/Dungeon", "/Game/ModularGothicFantasyEnvironment", "/Game/RuinedCrypt", "/Game/Sketchfab",
         "/Game/Vendor/ParagonProps", "/Game/AnimatedWoodenCrateV1", "/Game/MedievalVillage", "/Game/Vendor/ROG_Modular_Armor", "/Game/ROG_Modular_Armor",
         "/Game/EasySurvivalRPG", "/Game/Vendor/PN_WildBerries", "/Game/CharacterEmotes", "/Game/Vendor/MedievalGameEnvironment", "/Game/MetaHumans"}
