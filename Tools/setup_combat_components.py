@@ -13,7 +13,7 @@ sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 FOLDER = "/Game/Ash/Systems/Combat"
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
-NAMES = {"AC_AshLockOn": "AshLockOn", "AC_AshDodge": "AshDodge"}
+NAMES = {"AC_AshLockOn": "AshLockOn", "AC_AshDodge": "AshDodge", "AC_AshHolster": "AshHolster"}   # Halterungen 13.10.: Tools/add_holster.mjs
 wanted = [a for a in sys.argv[1:] if a in NAMES] or list(NAMES)
 for asset in wanted:
     path = f"{FOLDER}/{asset}"

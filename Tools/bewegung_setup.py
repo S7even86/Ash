@@ -1204,3 +1204,89 @@ if PART == "ducken_tempo":
         aes.close_all_editors_for_asset(bs)
         out.append((n, sorted({round(s_.get_editor_property("sample_value").y) for s_ in unreal.load_asset(f"{B}/{n}").get_editor_property("sample_data")})))
     print(TAG, "ducken_tempo", out)
+
+
+# ---------- Waffen-Halterungen (Plan docs/superpowers/plans/2026-10-13-halterungen.md) ----------
+HOLSTER = "/Game/Ash/Systems/Combat/AC_AshHolster"
+# Stellknopf: Art je Hand-Gegenstand (Klasse) – 1 Hüfte, 2 Rücken, 3 Fackel (Hüft-Bewegung, nie am Körper); fehlt = 0 (keine Bewegung)
+ART = {}
+exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read().split("exec(open(")[0])   # liefert HAND (ohne Bau-Plan)
+for _n, _h in HAND.items():
+    _k = _h["bp"].split("/")[-1] + "_C"
+    ART[_k] = 3 if _n == "Torch" else 2 if any(w in _n for w in ("Bow", "Spear", "Shovel", "Hoe")) else 1
+# Stellknopf: Lage der Hüft-Halterungen (gedachte rechte Hand) im Komponenten-Raum relativ zum Becken, cm; +X = links, +Y = vorn
+HUEFTE_L, HUEFTE_R = unreal.Vector(17.0, -2.0, -4.0), unreal.Vector(-17.0, -2.0, -4.0)
+
+
+def cs_xf(seq, bone, t):
+    # Komponenten-Raum ohne Wurzelknochen (wie peak_hand_time)
+    xf = unreal.Transform()
+    for b in [b for b in reversed(list(unreal.AnimationLibrary.find_bone_path_to_root(seq, bone))) if str(b) != "root"]:
+        xf = unreal.MathLibrary.compose_transforms(unreal.AnimationLibrary.get_bone_pose_for_time(seq, b, t, False), xf)
+    return xf
+
+
+def griff_zeit(seq):
+    # Griff-/Ablege-Moment = langsamste rechte Hand zwischen 15 % und 85 %, nahe am Rücken (≤ 42 cm von spine_05; sie hält an der
+    # Halterung kurz an – Zweihand-Ziehen hält vorn ein zweites Mal an, 55 cm vom Rücken)
+    L = seq.get_play_length()
+    n = max(int(L * 60), 8)
+    pos = [cs_xf(seq, "hand_r", L * i / n).translation for i in range(n + 1)]
+    cand = [i for i in range(n) if 0.15 <= (i + 0.5) / n <= 0.85 and (pos[i] - cs_xf(seq, "spine_05", L * i / n).translation).length() <= 42]
+    i = min(cand, key=lambda k: (pos[k + 1] - pos[k]).length())
+    return L * (i + 0.5) / n
+
+
+if PART == "halterung_daten":
+    MM = unreal.MathLibrary
+    seqs = [unreal.load_asset(f"{MH}/{a}") for a in ZIEH_ANIMS]
+    for s in seqs:   # als Montage abgespielt: keine Wurzelbewegung, Wurzel fest (sonst schöbe die Montage die Figur)
+        s.set_editor_property("enable_root_motion", False)
+        s.set_editor_property("force_root_lock", True)
+        eal.save_loaded_asset(s, only_if_is_dirty=False)
+    griff = [griff_zeit(s) for s in seqs]
+    e1, e2 = seqs[0], seqs[1]
+    hand1 = cs_xf(e1, "hand_r", griff[0])
+    pel0 = cs_xf(e1, "pelvis", 0.0)
+    pose = []
+    for off in (HUEFTE_L, HUEFTE_R):
+        want = unreal.Transform(pel0.translation + off, hand1.rotation.rotator(), unreal.Vector(1, 1, 1))
+        pose.append(MM.make_relative_transform(want, pel0))
+    pose.append(MM.make_relative_transform(cs_xf(e2, "hand_r", griff[1]), cs_xf(e2, "pelvis", griff[1])))   # Rücken = Hand im Zweihand-Griff
+    bp = unreal.load_asset(HOLSTER)
+    cdo = unreal.get_default_object(bp.generated_class())
+    cdo.set_editor_property("ZiehAnims", seqs)
+    cdo.set_editor_property("ZiehGriff", griff)
+    cdo.set_editor_property("ZiehLaenge", [s.get_play_length() for s in seqs])
+    cdo.set_editor_property("SlotPose", pose)
+    cdo.set_editor_property("ArtNamen", list(ART))
+    cdo.set_editor_property("ArtWerte", list(ART.values()))
+    for k, v in (("ZiehRate", ZIEH_RATE), ("WechselDauer", 1.2), ("HueftIK", 1.0)):
+        cdo.set_editor_property(k, v)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "halterung_daten gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False), [round(g, 2) for g in griff],
+          [(round(p.translation.x), round(p.translation.y), round(p.translation.z)) for p in pose], len(ART))
+
+if PART == "halterung_pruefen":
+    if not eal.does_asset_exist(HOLSTER):
+        fail("Komponente fehlt (AC_AshHolster)")
+    cdo = unreal.get_default_object(unreal.load_asset(HOLSTER).generated_class())
+    seqs, griff, laenge = list(cdo.get_editor_property("ZiehAnims")), list(cdo.get_editor_property("ZiehGriff")), list(cdo.get_editor_property("ZiehLaenge"))
+    if [s.get_name() if s else None for s in seqs] != ZIEH_ANIMS:
+        fail(f"ZiehAnims falsch: {[s.get_name() if s else None for s in seqs]}")
+    for s, g, L in zip(seqs, griff, laenge):
+        if s.get_editor_property("enable_root_motion") or not s.get_editor_property("force_root_lock"):
+            fail(f"{s.get_name()}: Wurzelbewegung noch an")
+        if not 0.15 * L <= g <= 0.85 * L or abs(L - s.get_play_length()) > 0.01:
+            fail(f"{s.get_name()}: Griff {g:.2f} s / Länge {L:.2f} unplausibel")
+        d = (cs_xf(s, "hand_r", g).translation - cs_xf(s, "spine_05", g).translation).length()
+        if d > 45:
+            fail(f"{s.get_name()}: Hand im Griff-Moment {d:.0f} cm vom oberen Rücken (Halterung nicht erreicht)")
+    art = dict(zip(cdo.get_editor_property("ArtNamen"), cdo.get_editor_property("ArtWerte")))
+    for k, v in (("BP_AshSword_C", 1), ("BP_AshWoodenSpear_C", 2), ("BP_AshTorch_C", 3), ("BP_AshBow_C", 2), ("BP_AshStoneHatchet_C", 1)):
+        if art.get(k) != v:
+            fail(f"Art {k} = {art.get(k)} statt {v}")
+    if len(cdo.get_editor_property("SlotPose")) != 3:
+        fail("SlotPose braucht 3 Plätze")
+    print(TAG, "halterung_pruefen OK", [round(g, 2) for g in griff])
