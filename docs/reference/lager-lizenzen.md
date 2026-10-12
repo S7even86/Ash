@@ -250,3 +250,7 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
   `SK_AS_Player` als kompatibel verknüpft (wie die 12 UE4/UE5-Mannequin-Skelette der Bewegungs-Pakete) → alle in
   `/Game/Sichtung/BS_Test_Bewegung` ziehbar. Animation-Starter-Pack-Kopie aus `E:\Projekte Clean Saves\EasySurvivalRPG\7. v4.0 - Jess`
   ist auf das Jess-Skelett umgehängt → nicht genommen; Original über Fab nachholen.
+- 12.10.: **Simple Survival Animation Pack** (CG When Free, Fab ✅ von S7even gekauft) über Fab ins Lager: `/Game/SimpleSurvivalAnimationPack`,
+  839 Dateien, 681 Animationen in drei Haltungen (BH = bloße Hände, 1H = einhändig, 2H = zweihändig) + Ausrüsten. Eigenes UE5-Skelett
+  `Demo/Characters/Mannequins/Meshes/SK_Mannequin` ↔ `SK_AS_Player` kompatibel verknüpft. Test-Blend-Space
+  `/Game/Sichtung/BS_Test_Survival` (Kopie von `BS_BH_Jog_Forward`, Richtung −180…180 / Tempo 0…800, plus schräg hinten).
