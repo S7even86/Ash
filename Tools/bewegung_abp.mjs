@@ -40,7 +40,7 @@ async function lesen(bp = ABP) {
 
 // Werte wie das Demo-ABP, Quelle Ash-Figur; Haltung aus dem Körper-ABP (eine Quelle: AshHaltung 0 bloß, 1 einhändig,
 // 2 zweihändig, 3 ESRPG-Arme -> Beine wie bloß). Angriff/Rolle bleiben false (kommen als ESRPG-Montagen im Körper-ABP).
-const AshUpdateCode = haltung => `(fn AshUpdate ()
+const AshUpdateCode = (haltung, extra = "") => `(fn AshUpdate ()
   (Utilities|Casting|CastToCharacter :Object (Animation|TryGetPawnOwner)
     (:then
       (bind ch (Utilities|Casting|CastToCharacter :Object (Animation|TryGetPawnOwner)))
@@ -57,6 +57,7 @@ const AshUpdateCode = haltung => `(fn AshUpdate ()
       (Variables|Default|SetIsOneHanded (== haltung 1))
       (Variables|Default|SetIsTwoHanded (== haltung 2))
       (Variables|Default|SetCurrentWeapon (select (== haltung 3) 0 haltung))
+      ${extra}
       (Variables|Default|SetAshIsCrouching (AI|Components|NavMovement|IsCrouching :self cmc)))))`;
 async function bewegung() {
   const blueprint = { refPath: ABP };
@@ -210,6 +211,41 @@ async function fussik_aus() {
 // ESRPGs Haltungs-Schicht bei Montagen nur für Haltung 3 oder Montagen außerhalb der Paket-Kanäle (StateSlot/DefaultSlot/UpperBody),
 // z. B. Jess-Werkzeuge im Kanal Shooting bis Teilprojekt B (sonst kein Treffer am Baum, 12.10.)
 const SCHICHT = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshJessSchicht.ABP_AshJessSchicht";
+// Paket-Haltung ohne ESRPG-Aufgabe: Ausgang = Paket-Pose (Eingang) unverändert; sonst legte der Blick-Versatz-Teil ESRPGs Haltungs-
+// pose über die Arme (Fackel hing, Armdrehung wirkungslos, Handtest 12.10.)
+async function schicht_direkt() {
+  const graph = { refPath: `${SCHICHT}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const root = nodes.find(n => /AnimGraphNode_Root_0$/.test(n.refPath));
+  const ri = await info(root);
+  const src = ri.input_pins[0].connected_pins[0];
+  const si = await info(src.node);
+  if (/BlendListByBool/.test(src.node.refPath) && si.input_pins.some(p => p.name === "bActiveValue" && (p.connected_pins || []).length)) {
+    const gv = await info(si.input_pins.find(p => p.name === "bActiveValue").connected_pins[0].node);
+    if (/AshPaketDirekt/.test(gv.type_id)) {
+      // Quelle muss 'MainPose' sein (hinter dem Kanal StateSlot), nicht 'GASPPose' (davor) – sonst fehlen Paket-Angriffe (12.10.)
+      const cur = si.input_pins.find(p => p.name === "BlendPose_0").connected_pins[0].node;
+      if (/GASPPose/.test((await info(cur)).type_id)) {
+        await call("delete_node", { node: cur });
+        const use = await call("create_node", { graph, type_id: "Animation|CachedPoses|Usecachedpose'MainPose'", pos: { x: 100, y: -300 } });
+        const ui = await info(use);
+        await link(use, ui, ui.output_pins[0].name, src.node, si, "BlendPose_0");
+        console.log("ASH-BEW schicht_direkt: Quelle auf MainPose umgestellt");
+      } else console.log("ASH-BEW schicht_direkt: schon eingebaut");
+      return;
+    }
+  }
+  const sw = await call("create_node", { graph, type_id: "Animation|Blends|BlendPosesbybool", pos: { x: 400, y: -200 } });
+  const use = await call("create_node", { graph, type_id: "Animation|CachedPoses|Usecachedpose'MainPose'", pos: { x: 100, y: -300 } });
+  const g = await call("create_node", { graph, type_id: "Variables|Default|GetAshPaketDirekt", pos: { x: 100, y: -400 } });
+  const [swi, ui, gi] = await Promise.all([sw, use, g].map(info));
+  await call("connect_pins", { output_pin: src, input_pin: pin(sw, "in", idx(swi.input_pins, "BlendPose_1")) });
+  await link(use, ui, ui.output_pins[0].name, sw, swi, "BlendPose_0");
+  await link(g, gi, gi.output_pins[0].name, sw, swi, "bActiveValue");
+  await link(sw, swi, swi.output_pins[0].name, root, ri, ri.input_pins[0].name);
+  console.log("ASH-BEW schicht_direkt: eingebaut vor dem Ausgang");
+}
+
 async function schicht() {
   const graph = { refPath: `${SCHICHT}:AnimGraph` };
   const nodes = await call("find_nodes", { graph, title: "" });
@@ -224,16 +260,22 @@ async function schicht() {
     await link(inp, ii, ii.output_pins[0].name, target, ti, ti.input_pins[0].name);
     console.log("ASH-BEW schicht: Eingang statt Linked Anim Graph ->", target.refPath.split(".").pop());
   }
+  for (const v of ["AshFackel", "AshPaketDirekt"])
+    if (!(await call("list_variables", { blueprint: { refPath: SCHICHT } })).includes(v))
+      await call("add_variable", { blueprint: { refPath: SCHICHT }, name: v, type_name: "bool" });
   const fg = { refPath: `${SCHICHT}:AshFindPuppet` };
   for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   const eq = n => `(Utilities|Enum|Equal(Enum) (Variables|Default|GetStance) (Utilities|Enum|BytetoEnumE_Stance ${n}))`;
   const any = ns => ns.map(eq).reduce((a, b) => `(or ${a} ${b})`);
   await call("write_graph_dsl", { graph: fg, code: `(fn AshFindPuppet ()
   (Variables|Default|SetAshHaltung (select ${eq(0)} 0 (select ${any(ONE)} 1 (select ${any(TWO)} 2 3))))
+  (Variables|Default|SetAshFackel ${eq(16)})
   (bind main (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent)))
   (bind paket (or (or (Animation|Montage|IsSlotActive :self main :SlotNodeName "StateSlot") (Animation|Montage|IsSlotActive :self main :SlotNodeName "DefaultSlot")) (Animation|Montage|IsSlotActive :self main :SlotNodeName "UpperBody")))
   (Variables|Default|SetAshUseStanceLayer (and (Animation|Montage|IsAnyMontagePlaying :self main) (or (== (Variables|Default|GetAshHaltung) 3) (not paket))))
-  (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (Variables|Default|GetShouldBlocking) (Variables|Default|GetShouldAiming)))))` });
+  (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (Variables|Default|GetShouldBlocking) (Variables|Default|GetShouldAiming))))
+  (Variables|Default|SetAshPaketDirekt (and (and (< (Variables|Default|GetAshHaltung) 3) (not (Variables|Default|GetAshHasItem))) (and (and (not (Variables|Default|GetAshUseStanceLayer)) (not (Variables|Default|GetIsSwimming))) (Variables|Default|GetIsAlive)))))` });
+  await schicht_direkt();
   await call("compile_blueprint", { blueprint: { refPath: SCHICHT }, warnings_as_errors: false });
   console.log(await call("read_graph_dsl", { graph: fg }));
 }
@@ -282,7 +324,12 @@ async function figur2() {
   const code = await call("read_graph_dsl", { graph: graphU });
   if (/ABPAshPlayerMH/.test(code)) {
     for (const n of await call("find_nodes", { graph: graphU, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
-    await call("write_graph_dsl", { graph: graphU, code: AshUpdateCode(`(Class|ABPAshJessSchicht|GetAshHaltung :self (Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht")))`) });
+    const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
+    if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("AshFackelAlpha"))
+      await call("add_variable", { blueprint: { refPath: FIGUR }, name: "AshFackelAlpha", type_name: "float" });
+    // Fackel vor sich halten (Handtest 12.10.): Armdrehung nur mit Fackel und ohne laufende Aktion
+    const fackel = `(Variables|Default|SetAshFackelAlpha (select (and (Class|ABPAshJessSchicht|GetAshFackel :self ${schicht}) (not (Animation|Montage|IsAnyMontagePlaying))) 1.0 0.0))`;
+    await call("write_graph_dsl", { graph: graphU, code: AshUpdateCode(`(Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht})`, fackel) });
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
   console.log(await call("read_graph_dsl", { graph: graphU }));
@@ -302,7 +349,37 @@ async function umziehen(bp, pairs) {
 const C = p => `${p}_C`;
 const OLD_BODY = "/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH.ABP_AshPlayer_MH", BEWEG = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshBewegung.ABP_AshBewegung";
 
+// Fackel-Arm: LayeredBlend (UpperBody) -> LocalToComponent -> Modify upperarm_r -> Modify lowerarm_r -> ComponentToLocal -> Jess-Schicht
+// (Knochen/Drehung setzt bewegung_setup.py fackel_arm; Alpha = AshFackelAlpha)
+async function fackel_kette() {
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const lag = nodes.find(n => /LinkedAnimGraph/.test(n.refPath));
+  const lagi = await info(lag);
+  const src = lagi.input_pins.find(p => p.name === "InPose").connected_pins[0];
+  if (/ComponentToLocal/.test(src.node.refPath)) { console.log("ASH-BEW fackel_kette: schon eingebaut"); return; }
+  const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  const l2c = await make("Animation|ConvertSpaces|LocalToComponent", 1000, 300);
+  const m1 = await make("Animation|SkeletalControls|Transform(Modify)Bone", 1200, 300);
+  const m2 = await make("Animation|SkeletalControls|Transform(Modify)Bone", 1400, 300);
+  const c2l = await make("Animation|ConvertSpaces|ComponentToLocal", 1600, 300);
+  const [li, m1i, m2i, ci] = await Promise.all([l2c, m1, m2, c2l].map(info));
+  await call("connect_pins", { output_pin: src, input_pin: pin(l2c, "in", 0) });
+  await link(l2c, li, li.output_pins[0].name, m1, m1i, "ComponentPose");
+  await link(m1, m1i, m1i.output_pins[0].name, m2, m2i, "ComponentPose");
+  await link(m2, m2i, m2i.output_pins[0].name, c2l, ci, ci.input_pins[0].name);
+  await link(c2l, ci, ci.output_pins[0].name, lag, lagi, "InPose");
+  for (const m of [m1, m2]) {
+    const g = await make("Variables|Default|GetAshFackelAlpha", 1100, 500);
+    const gi = await info(g), mi = await info(m);
+    await link(g, gi, gi.output_pins[0].name, m, mi, "Alpha");
+  }
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+  console.log("ASH-BEW fackel_kette: eingebaut");
+}
+
 if (step === "bewegung") await bewegung();
+else if (step === "fackel_kette") await fackel_kette();
 else if (step === "umziehen") { await umziehen(SCHICHT, [[C(OLD_BODY), C(SCHICHT)]]); await umziehen(FIGUR, [[C(OLD_BODY), C(SCHICHT)], [C(BEWEG), C(FIGUR)]]); }
 else if (step === "figur1") await figur1();
 else if (step === "figur2") await figur2();
@@ -313,7 +390,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
 if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));
@@ -332,3 +409,19 @@ if (step === "positionen") for (const n of await call("find_nodes", { graph: { r
 if (step === "graphen") { const gs = await call("list_graphs", { blueprint: { refPath: ABP } }); for (const g of gs) { const name = g.refPath.split(":").pop(); if (!new RegExp(process.argv[3] || ".").test(name)) continue; try { console.log("=== " + name + "\n" + (await call("read_graph_dsl", { graph: g })).slice(0, 700)); } catch (e) { console.log("=== " + name + " ?", e.message.slice(0, 120)); } } }
 if (step === "knotenliste") { const gs = await call("list_graphs", { blueprint: { refPath: process.env.BP || ABP } }); for (const g of gs) { const name = g.refPath.split(":").pop(); if (!new RegExp(process.argv[3]).test(name)) continue; const ns = await call("find_nodes", { graph: g, title: "" }); const ts = []; for (const n of ns) { const i = await info(n); ts.push(i.type_id + (i.input_pins.filter(p => p.value && !p.connected_pins?.length).map(p => `[${p.name}=${p.value}]`).join("").slice(0, 80))); } console.log(name.split(".").slice(-2).join("."), "::", ts.join(" | ").slice(0, 600)); } }
 if (step === "graphliste") { const gs = await call("list_graphs", { blueprint: { refPath: process.argv[3] } }); console.log(gs.map(g => g.refPath.split(":").pop()).filter(n => new RegExp(process.argv[4], "i").test(n)).join(" | ")); }
+// Fackel-Arm-Winkel am Pin Rotation (der Pin-Wert überschreibt die Knoten-Einstellung!): node bewegung_abp.mjs fackel_winkel <Ober> <Unter>
+if (step === "fackel_winkel") {
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const yaws = { upperarm_r: process.argv[3] || "40", lowerarm_r: process.argv[4] || "60" };
+  for (const n of await call("find_nodes", { graph, title: "" })) {
+    if (!/ModifyBone/.test(n.refPath)) continue;
+    const i = await info(n);
+    const bone = /upperarm_r/.test(i.type_id) ? "upperarm_r" : /lowerarm_r/.test(i.type_id) ? "lowerarm_r" : null;
+    if (!bone) continue;
+    const ri = i.input_pins.findIndex(p => p.name === "Rotation");
+    console.log("ASH-BEW Pin vorher", bone, JSON.stringify(await call("get_pin_value", { pin: pin(n, "in", ri) })));
+    await call("set_pin_value", { pin: pin(n, "in", ri), value: `0.000000,${yaws[bone]}.000000,0.000000` });
+    console.log("ASH-BEW Pin nachher", bone, JSON.stringify(await call("get_pin_value", { pin: pin(n, "in", ri) })));
+  }
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+}

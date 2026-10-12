@@ -1021,6 +1021,24 @@ def fwd_on():
 
 if PART == "ducken_fackel_bew":   # Handtest 12.10.: Ducken mit Fackel – im Stand Rückwärts-Schleichen, vorwärts wie Gleiten
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (7.5, duck)] + [(8.5 + i * 0.25, figur_werte(f"Stand {i}")) for i in range(4)] +             [(9.6, walk_on)] + [(10.2 + i * 0.25, figur_werte(f"vorwärts {i}")) for i in range(4)] + [(11.3, walk_off), (11.4, figur_werte_end), (11.6, None)]
+def fackel_hand(label, need_up=None):
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        fwd = p.get_actor_forward_vector()
+        d = body.get_socket_location("hand_r") - body.get_socket_location("pelvis")
+        vorn, oben = d.x * fwd.x + d.y * fwd.y, d.z
+        ai = body.get_anim_instance()
+        print(f"{TAG} Fackel {label}: Hand {vorn:.0f} cm vor, {oben:.0f} cm über dem Becken; Alpha {ai.get_editor_property('AshFackelAlpha')}, "
+              f"Schicht Fackel {schicht_ai(body).get_editor_property('AshFackel')}, direkt {schicht_ai(body).get_editor_property('AshPaketDirekt')}, Montage {ai.is_any_montage_playing()}")
+        if need_up is not None and (oben < need_up or vorn < 5.0):
+            err(f"Fackel {label}: Hand nicht vor dem Körper (vorn {vorn:.0f}, oben {oben:.0f})")
+    return fn
+
+
+if PART == "fackel_bew":   # Handtest 12.10.: Fackel vor sich halten (auch geduckt)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, fackel_hand("Stand", 15.0)), (8.2, walk_on), (9.5, fackel_hand("Gehen", 15.0)),
+             (9.6, walk_off), (9.8, duck), (11.0, fackel_hand("geduckt", 0.0)), (11.2, None)]
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)

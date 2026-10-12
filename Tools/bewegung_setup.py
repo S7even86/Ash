@@ -844,3 +844,29 @@ if PART == "tempo_messen":
     for n in sys.argv[2:]:
         seq = unreal.load_asset(f"{MH}/{n}")
         print(TAG, n, "Länge", round(seq.get_play_length(), 2), "Fuß (Tempo cm/s, Hub cm)", foot_speed(seq))
+
+
+if PART == "fackel_arm":
+    # Fackel vor sich halten (Handtest 12.10.), Stellknopf: fackel_arm [Oberarm-Gier] [Unterarm-Gier] (Grad, Knochenraum, additiv)
+    # Werte aus der Pose gerechnet: 40/60 -> Hand ~21 cm vor, ~31 cm über dem Becken (vorher -10/-3)
+    ua, la = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else (40.0, 60.0)
+    abp = unreal.load_asset(FIGUR)
+    mods = [n for n in anim_nodes(abp, unreal.AnimGraphNode_ModifyBone)]
+    mods.sort(key=lambda n: n.get_name())
+    if len(mods) != 2:
+        fail(f"Fackel-Arm: {len(mods)} Transform-Knoten statt 2 (erst bewegung_abp.mjs fackel_kette)")
+    for n, bone, yaw in ((mods[0], "upperarm_r", ua), (mods[1], "lowerarm_r", la)):
+        node = n.get_editor_property("node")
+        bref = node.get_editor_property("bone_to_modify")
+        bref.set_editor_property("bone_name", bone)
+        node.set_editor_property("bone_to_modify", bref)
+        node.set_editor_property("rotation_mode", unreal.BoneModificationMode.BMM_ADDITIVE)
+        node.set_editor_property("rotation_space", unreal.BoneControlSpace.BCS_BONE_SPACE)
+        node.set_editor_property("translation_mode", unreal.BoneModificationMode.BMM_IGNORE)
+        node.set_editor_property("scale_mode", unreal.BoneModificationMode.BMM_IGNORE)
+        node.set_editor_property("rotation", unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw))
+        n.set_editor_property("node", node)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "fackel_arm", [(n.get_name(), str(n.get_editor_property("node").get_editor_property("bone_to_modify").get_editor_property("bone_name")),
+                               n.get_editor_property("node").get_editor_property("rotation").yaw) for n in mods])

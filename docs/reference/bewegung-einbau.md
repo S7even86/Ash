@@ -19,6 +19,9 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
   ESRPG `TryContinueAttack`; die Marke `BP_NotifyState_ContinueAttack` (NextAnim = Folgezeile) startet den nächsten Angriff, Treffer
   über `BP_Notify_TraceDamage`. `marken` kopiert die Marken der alten Jess-Animation (Quelle: Sicherungs-CSV) und setzt den Treffer auf
   den Schwung-Moment (schnellste Hand).
+- **Fackel vor sich** (Handtest 2): `ABP_AshFigur` dreht mit Fackel und ohne Aktion Ober-/Unterarm rechts (Gier 40/60, Stellknopf
+  `bewegung_abp.mjs fackel_winkel <Ober> <Unter>`). Die Jess-Schicht reicht bei Paket-Haltung ohne ESRPG-Aufgabe die Pose hinter
+  `StateSlot` (`MainPose`) unverändert durch (`AshPaketDirekt`), sonst legte ihr Blick-Versatz ESRPGs Haltungspose über die Arme.
 - Werkzeuge, Essen, Trinken, Bogen-Schüsse, Block bleiben vorerst Jess (Teilprojekte B/C). Rückweg: Tag `vor-ash-figur` (nur `umschalten alt` reicht nicht, die Tabelle zeigt
   dann weiter auf Paket-Animationen).
 - Prüfungen: `check_gasp_bewegung.py` `*_bew` (+ `kombo_bew`, `schicht_bew`), `check_weapons.py nahkampf` und `pfeil`.
@@ -77,8 +80,9 @@ Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfol
   `use_source_path=True` legt die Kopien neben die Originale.
 - Der Fuß-Ausgleich des Pakets (`CR_Mannequin_BasicFootIK`) tastet den Boden ab und zieht MetaHuman-Füße 2–3 cm in den Boden
   (Fußhöhen des Mannequins). Darum ist er überbrückt. An Hängen passen sich die Füße damit nicht an (später eigener Ausgleich).
-- `Transform (Modify) Bone` im Komponenten-Raum verschiebt nur den Knochen selbst, nicht seine Kinder. Für einen Höhen-Versatz
-  ist er ungeeignet.
+- `Transform (Modify) Bone`: Translation/Rotation/Scale sind standardmäßig **Pins** – deren Wert überschreibt die Knoten-Einstellung.
+  Werte per `set_pin_value` setzen (Format `Pitch,Yaw,Roll`, Werkzeug `bewegung_abp.mjs fackel_winkel`), sonst wirkt der Knoten nicht
+  (12.10. zweimal darauf hereingefallen).
 - Beim Messen den Ash-Körper nehmen, nicht die Skelett-Vorlage: Der Körper hat längere Beine (Becken 96 cm in der Grundpose,
   Vorlage 87 cm).
 - Skript-Suchen nach Knoten immer auf den eigenen Knoten eingrenzen (12.10. versehentlich einen ESRPG-Knoten verstellt,
