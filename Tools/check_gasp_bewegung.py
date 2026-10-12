@@ -182,7 +182,7 @@ def walk_off():
     print(f"{TAG} Blickrichtung Figur nach dem Gehen: {yaw:.0f}° (Kamera 0°, Laufrichtung 90°)")
     if (GASP_FIG or BEW) and abs(yaw - 90.0) > 20.0:
         err(f"Probe-Figur dreht nicht in Laufrichtung ({yaw:.0f}°)")
-    if d < 300:
+    if d < st.get("walk_min", 300):
         err(f"nur {d:.0f} cm gegangen")
     if amp_b < 5.0:
         err(f"Körper-Fuß hebt sich kaum ({amp_b:.1f} cm) – Beine bewegen sich nicht")
@@ -870,8 +870,16 @@ def stance_log():
     def fn():
         ai = pawn().get_editor_property("mesh").get_anim_instance()
         m = ai.get_current_active_montage()
+        if m:
+            try:
+                tr = m.get_editor_property("slot_anim_tracks")[0]
+                seg = tr.get_editor_property("anim_track").get_editor_property("anim_segments")[0]
+                m = type("M", (), {"get_name": lambda self, n=f"{seg.get_editor_property('anim_reference').get_name()}@{tr.get_editor_property('slot_name')}": n})()
+            except Exception:
+                pass
         slots = [n for n in ("StateSlot", "UpperBody", "DefaultSlot", "Shooting", "Blocking", "FullBody") if ai.is_slot_active(n)]
-        st["haltungen"].append((ai.get_editor_property("AshHaltung"), m.get_name() if m else "-", ",".join(slots)))
+        cmc = pawn().get_movement_component()
+        st["haltungen"].append((ai.get_editor_property("AshHaltung"), m.get_name() if m else "-", ",".join(slots), round(cmc.get_editor_property("max_walk_speed")), round(pawn().get_velocity().length())))
     return fn
 
 
@@ -886,7 +894,7 @@ def after_roll_off():
 
 
 if PART == "rolle_bew":   # Handtest 12.10.: nach der Rolle spielt die Paket-Ausrüsten-Animation (ganzer Körper) -> Gleiten
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, walk_on), (8.5, roll_go)] +             [(8.6 + i * 0.15, stance_log()) for i in range(16)] +             [(11.1, walk_on), (14.1, after_roll_off), (14.5, None)]
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, walk_on), (8.5, roll_go)] +             [(8.6 + i * 0.2, stance_log()) for i in range(8)] +             [(10.3, walk_on), (10.31, lambda: st.update(walk_min=400)), (11.3, after_roll_off), (11.7, None)]   # 1 s nach der Rolle, vor der Wand
 if PART == "ducken_bew":
     STEPS = [(6.0, setup), (7.0, pose), (7.2, duck), (8.5, duck_end), (9.0, None)]
 if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine aus dem Paket (Review Focus 1)

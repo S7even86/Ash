@@ -853,12 +853,14 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 ## 40. Bewegung: wo stelle ich was ein? (eigene Bewegung, 12.10.)
 
 - **Tempo:** `BP_AshPlayerCharacter` → Klassen-Standards → `WalkSpeed` (250), `RunSpeed` (Joggen, 500), `SprintSpeed` (Rennen, 800),
-  `CrouchSpeed` (150). Beschleunigung, Bremsen, Sprung und Schwerkraft stehen im Bauteil **Character Movement** (Demo-Werte 1500 /
-  2000 / 700 / 1,75).
-- **Kamera:** Tabelle `EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings`, Spalte `CameraSettings` je Haltung
-  (Abstand, Versatz, Nachlauf). Die Spalte `AimingCameraSettings` gilt beim Zielen. Die Höhe des Kamera-Arms ist die Position des Bauteils
-  **SpringArmComponent** an `BP_AshPlayerCharacter` (Z 8,5 wie in der Demo; ESRPG übernimmt sie beim Start in `DefaultCameraBoomOffset`).
-  Die Ziel-Kameras haben dafür 51,5 cm Versatz nach oben, damit sie auf Schulterhöhe bleiben. Neu setzen: `Tools/bewegung_setup.py tempo setzen`.
+  `CrouchSpeed` (150). Beschleunigung, Bremsen, Reibung, Sprung, Luftsteuerung und Schwerkraft stehen im Bauteil
+  **Character Movement** (Demo-Werte 1500 / 2000 / 8 / 700 / 0,35 / 1,75). Ändert sich `CrouchSpeed`, danach
+  `Tools/bewegung_setup.py ducken` laufen lassen (Ducken-Blend-Spaces haben das Tempo eingebaut).
+- **Sprung-Animation:** kommt nur aus dem Paket. An `BP_AshPlayerCharacter` sind ESRPGs `JumpAnims` leer und `DefaultJumpAnim` ohne
+  Zeile, sonst spielt ESRPG eine zweite Sprung-Animation darüber.
+- **Kamera:** wie ESRPG (Handtest 12.10.: die Demo-Kamera war schlechter, auch wegen des Fadenkreuzes). Werte in der Tabelle
+  `EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings`, Spalte `CameraSettings` je Haltung (Abstand, Versatz,
+  Nachlauf), `AimingCameraSettings` beim Zielen; Höhe des Kamera-Arms = Position des Bauteils SpringArmComponent (Z 60).
 - **Welche Haltung ein Gegenstand bekommt:** in `ABP_AshPlayer_MH` die Funktion `AshFindPuppet`. Einhändig: Schwert, Werkzeug, Stein,
   Fackel. Zweihändig: Speer, Zweihänder, Stangenwaffe. Alles andere: Beine aus dem Paket, Arme wie bei ESRPG. Ändern am besten per
   Werkzeug (`Tools/bewegung_abp.mjs haltung`, Listen `ONE`/`TWO`).

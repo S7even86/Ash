@@ -443,3 +443,36 @@ if PART == "sprung":
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     cdo = unreal.get_default_object(bp.generated_class())
     print(TAG, "nachher", len(cdo.get_editor_property("JumpAnims")), cdo.get_editor_property("DefaultJumpAnim"))
+
+if PART == "nacken":
+    # Handtest 12.10.: Kopf schwenkte doppelt (Mannequin-Kette Head = neck_01..head trieb beim MetaHuman Neck UND Head).
+    # Paket-IK-Rig-Kopie: Kette Head nur noch 'head', neue Kette Neck = neck_01; Zuordnung Neck<-Neck, Head<-Head.
+    ik = unreal.load_asset(B + "/IK_AshManny")
+    ikc = unreal.IKRigController.get_controller(ik)
+    names = [str(c.get_editor_property("chain_name")) for c in ikc.get_retarget_chains()]
+    ikc.set_retarget_chain_start_bone("Head", "head")
+    if "Neck" not in names:
+        ikc.add_retarget_chain("Neck", "neck_01", "neck_01", "")
+    ik.modify()
+    eal.save_loaded_asset(ik, only_if_is_dirty=False)
+    rtg = unreal.load_asset(B + "/RTG_AshManny_To_MH")
+    rc = unreal.IKRetargeterController.get_controller(rtg)
+    rc.set_source_chain("Neck", "Neck")
+    rc.set_source_chain("Head", "Head")
+    rtg.modify()
+    eal.save_loaded_asset(rtg, only_if_is_dirty=False)
+    print(TAG, "Ketten", [(str(c.get_editor_property("chain_name")), str(c.get_editor_property("start_bone").get_editor_property("bone_name")), str(c.get_editor_property("end_bone").get_editor_property("bone_name"))) for c in ikc.get_retarget_chains() if str(c.get_editor_property("chain_name")) in ("Neck", "Head")],
+          "Zuordnung Neck<-", rc.get_source_chain("Neck"), "Head<-", rc.get_source_chain("Head"))
+
+if PART == "neu_umrechnen":
+    # nur Sequenzen neu (Behälter zeigen per Pfad auf <Name>_MH; Lehre 29.09.: Behälter nie mit Überschreiben umrechnen).
+    # DANACH: Editor OHNE Speichern neu starten (Überschreiben leert die Verweise geladener Behälter nur im Speicher), dann schritte.
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    seqs = [a for a in reg.get_assets_by_path(V + "/Animation", recursive=True) if str(a.asset_class_path.asset_name) == "AnimSequence"]
+    manny = unreal.load_asset(V + "/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple")
+    mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    rtg = unreal.load_asset(B + "/RTG_AshManny_To_MH")
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(seqs, manny, mh_mesh, rtg, "", "", "", "_MH", MH, False, False, True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    stray = [str(r.asset_name) for r in res if not str(r.asset_name).endswith("_MH")]
+    print(TAG, "neu umgerechnet", len(res), "von", len(seqs), "unerwartete Namen", stray[:5])

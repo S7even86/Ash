@@ -24,13 +24,13 @@ Fuß-Ausgleich-Knoten (überbrückt) und als Quelle für spätere Umrechnungen.
 
 | Teil | Wo | Was |
 |---|---|---|
-| Umrechner | `Bewegung/IK_AshManny` (Kopie Paket-IK-Rig), `Bewegung/RTG_AshManny_To_MH` | Mannequin → MetaHuman, Root-Motion-Ziel `root` |
+| Umrechner | `Bewegung/IK_AshManny` (Kopie Paket-IK-Rig), `Bewegung/RTG_AshManny_To_MH` | Mannequin → MetaHuman, Root-Motion-Ziel `root`; Ketten `Neck` (neck_01) und `Head` (head) getrennt, Zuordnung Neck←Neck, Head←Head |
 | Umgerechnet | `Bewegung/MH/*_MH` | 681 Sequenzen, 15 Blend Spaces, `ABP_SimpleSurvivalAnim_MH` (unverändert lassen) |
 | Bewegungs-ABP | `Bewegung/ABP_AshBewegung` | Kopie des Paket-ABP: Funktion `AshUpdate` liest die Ash-Figur (Tempo, Richtung, Luft, Ducken) und `AshHaltung` aus dem Körper-ABP; Ducken-Weiche mit `BS_AshDucken_BH/1H/2H`; Fuß-Ausgleich des Pakets überbrückt |
 | Körper | `GASP/ABP_AshPlayer_MH` | Linked Anim Graph `ABP_AshBewegung` (Tag `AshBewegung`) speist den Zwischenspeicher `GASPPose` (Name aus GASP-Zeit) |
 | Haltung | `ABP_AshPlayer_MH.AshFindPuppet` | `AshHaltung` 0 bloß / 1 einhändig (Schwert, Werkzeug, Stein, Fackel) / 2 zweihändig (Speer, Zweihänder, Stangenwaffe) / 3 ESRPG-Arme (alles andere); `AshHasItem` = Haltung 3 oder Blocken oder Zielen |
 | Fußschritte | Spur `AshSchritte` auf den `_MH`-Gang-Animationen | ESRPG-Marke `BP_Notify_Footstep` (foot_l/foot_r, Gehen/Joggen/Rennen) |
-| Tempo/Kamera | `BP_AshPlayerCharacter`, ESRPG `DT_StanceCameraSettings` | wie Demo-Karte, siehe Anleitung |
+| Tempo | `BP_AshPlayerCharacter` | wie Demo-Karte (Kamera blieb ESRPG, Handtest), ESRPG-Sprunganimation aus (`JumpAnims` leer) |
 
 Unverändert aus ESRPG/Jess: Schwimmen (alte Zustands-Maschine), Montagen (Angriff, Block, Ausweichen, Trinken), Tod, Blick-Versatz,
 Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfolge.
@@ -48,6 +48,10 @@ Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfol
   `laufen`, `haltung` (Bogen), `kampf`, `wasser_neu`, `souls`, `tod`, `schritte`. `koop_bew` braucht 2 Fenster und Bildschirm an.
 
 ## Lehren
+
+- Mannequin-Kette `Head` reicht von neck_01 bis head. Beim MetaHuman (eigene Ketten Neck + Head) drehte der Kopf dadurch doppelt
+  (Joggen 54,9° statt 27,6°). Darum Ketten trennen; Prüfung `bewegung_setup.py kopf <Namen>`. Neu umrechnen nur Sequenzen
+  (`neu_umrechnen`, ~9 s je Animation), danach Editor ohne Speichern neu starten („Skip Restore“) und `schritte` erneut.
 
 - `duplicate_and_retarget(..., target_path, use_source_path, include_referenced_assets, overwrite)`: Reihenfolge beachten.
   `use_source_path=True` legt die Kopien neben die Originale.
