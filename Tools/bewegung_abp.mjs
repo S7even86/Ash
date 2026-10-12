@@ -390,7 +390,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "lauf_angriff"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
 if (step === "dsl") console.log(await call("read_graph_dsl", { graph: { refPath: process.argv[3] } }));
@@ -425,6 +425,29 @@ if (step === "fackel_winkel") {
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
 }
+// Sprint-Angriff (Handtest 12.10.): eigene Funktion AshLaufAngriff stellt jedes Bild den Eintrag der AKTUELLEN Haltung in ESRPG
+// FirstAttackAnims um: im Sprint Attack_<Waffe>_A1 -> _Run (Paket Run-To-Attack), sonst zurück; nur wenn die Zeile existiert (Wurfklinge,
+// Bogen ... bleiben). Feste Haltungs-Namen gehen nicht: E_Stance-interne Namen passen nicht zu den Werten. Aufruf am Ende von AshKomboLenken.
+if (step === "lauf_angriff") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const DT = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player.DT_AshAnimations_Player";
+  const blueprint = { refPath: CHARB };
+  if ((await call("list_variables", { blueprint })).includes("AshLaufAktiv"))   // Rest des ersten Versuchs
+    await call("remove_variable", { blueprint, name: "AshLaufAktiv" });
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshLaufAngriff")) await call("add_function_graph", { blueprint, graph_name: "AshLaufAngriff" });
+  const fg = { refPath: `${CHARB}:AshLaufAngriff` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshLaufAngriff ()
+  (bind stance (Variables|State|Interactions|GetStance))
+  (bind (_tab zeile) (Utilities|Struct|BreakDataTableRowHandle (Utilities|Map|Find (Variables|Settings|Anims|GetFirstAttackAnims) stance)))
+  (bind jetzt (Utilities|String|ToString(Name) zeile))
+  (bind soll (select (Variables|State|Interactions|GetIsSprinting) (Utilities|String|Replace jetzt "_A1" "_Run") (Utilities|String|Replace jetzt "_Run" "_A1")))
+  (if (and (Utilities|String|NotEqualExactly(String) soll jetzt) (DataTable|DoesDataTableRowExist "${DT}" (Utilities|String|StringToName soll)))
+    (Utilities|Map|Add (Variables|Settings|Anims|GetFirstAttackAnims) stance (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT}" :RowName (Utilities|String|StringToName soll)))))` });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW lauf_angriff eingebaut, Variablen:", (await call("list_variables", { blueprint })).filter(v => /^Ash/.test(v)).join(" "));
+}
 // Kombo lenkbar (Handtest 12.10.): eigene Funktion AshKomboLenken (greift an -> Drehrate 240 statt ESRPG-Sperre 0), aufgerufen am
 // Ende von AshGASPMove (das Rücklesen von AshGASPMove lässt sich nicht wieder schreiben – nichts daran umschreiben!)
 if (step === "kombo_lenken") {
@@ -436,7 +459,8 @@ if (step === "kombo_lenken") {
   for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   await call("write_graph_dsl", { graph: fg, code: `(fn AshKomboLenken ()
   (if (and (Variables|State|Interactions|GetIsAttacking) (not (Variables|State|Interactions|GetIsSleep)))
-    (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement))))` });
+    (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement)))
+  (CallFunction|AshLaufAngriff))` });
   const graph = { refPath: `${CHARB}:AshGASPMove` };
   const nodes = await call("find_nodes", { graph, title: "" });
   let last = null, has = false;

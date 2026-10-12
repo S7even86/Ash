@@ -630,6 +630,12 @@ for row, h in (("HitReaction_Default", "BH"), ("HitReaction_Torch", "1H"), ("Hit
     AKTIONEN[row] = (f"AS_{h}_Hurt_Light_F_Seq_MH", "UpperBody")
 for d in "FBLR":
     AKTIONEN[f"Ash_HitReact_{d}"] = (f"AS_BH_Hurt_Light_{d}_Seq_MH", "UpperBody")
+# Sprint-Angriff (Handtest 12.10.): neue Zeilen Attack_<Waffe>_Run (Vorlage = erste Angriffs-Zeile, Marken wie Angriff 1 -> Kombo geht
+# mit Angriff 2 weiter); umgestellt im Sprint von BP_AshPlayerCharacter AshLaufAngriff
+LAUF_VORLAGE = {}
+for w, h, a in (("Common", "BH", "_01"), ("Sword", "1H", "_01"), ("Torch", "1H", "_01"), ("Spear", "2H", ""), ("TwoHanded", "2H", ""), ("Polearm", "2H", "")):
+    AKTIONEN[f"Attack_{w}_Run"] = (f"AS_{h}_Run-To-Attack{a}_Seq_{w}_MH", "StateSlot")
+    LAUF_VORLAGE[f"Attack_{w}_Run"] = f"Attack_{w}_A1"
 AKTIONEN["Ash_Dodge_Roll"] = ("AS_BH_Roll_F_Seq_Ash_MH", "DefaultSlot")   # eigene Kopie, Wurzelweg ×ROLLE_WEITE (Handtest 12.10.)
 ROLLE_WEITE, ROLLE_RATE = 1.5, 1.05   # Stellknöpfe: Wurzelweg der Rollen-Kopie ×1,25 (≈3,75 m), Rate 1,05 (≈1,22 s); nach Änderung Editor neu starten (komprimierte Daten)
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
@@ -651,9 +657,11 @@ def peak_hand_time(seq):
     L = seq.get_play_length()
     n = max(int(L * 60), 4)
     pos = []
+    # ohne Wurzelknochen: bei Lauf-Angriffen (Wurzelbewegung) gewann sonst der Lauf, nicht der Schlag (2H-Treffer bei 0,18 statt 0,38 s)
+    path = [b for b in reversed(list(unreal.AnimationLibrary.find_bone_path_to_root(seq, "hand_r"))) if str(b) != "root"]
     for i in range(n + 1):
         xf = unreal.Transform()
-        for b in reversed(list(unreal.AnimationLibrary.find_bone_path_to_root(seq, "hand_r"))):
+        for b in path:
             xf = unreal.MathLibrary.compose_transforms(unreal.AnimationLibrary.get_bone_pose_for_time(seq, b, L * i / n, False), xf)
         pos.append(xf.translation)
     speeds = [(pos[i + 1] - pos[i]).length() for i in range(n)]
@@ -674,6 +682,7 @@ if PART == "marken":
     _, rows = dt_rows()
     src_of = {r[0]: row_anim(r[2]) for r in rows}
     src_of.update({k: row_anim(v[2]) for k, v in backup.items() if row_anim(v[2]) and "/Retargeted/" in row_anim(v[2])})
+    src_of.update({row: src_of.get(tpl) for row, tpl in LAUF_VORLAGE.items()})   # Sprint-Angriff: Marken wie Angriff 1
     done = {}
     for row, (new, _slot) in AKTIONEN.items():
         old_path = src_of.get(row)
@@ -754,6 +763,10 @@ if PART == "aktionen":
     eal.save_loaded_asset(rn, only_if_is_dirty=False)
     print(TAG, "Rolle: Wurzelweg", round((keys[-1].translation - keys[0].translation).length()), "->",
           round((unreal.AnimationLibrary.get_bone_pose_for_frame(rn, "root", nf, False).translation - unreal.AnimationLibrary.get_bone_pose_for_frame(rn, "root", 0, False).translation).length()), "cm")
+    names = [r[0] for r in rows]
+    for row, tpl in LAUF_VORLAGE.items():
+        if row not in names:
+            rows.append([row] + list(next(r for r in rows if r[0] == tpl)[1:]))
     for r in rows[1:]:
         if r[0] in AKTIONEN:
             new, slot = AKTIONEN[r[0]]
@@ -810,6 +823,14 @@ if PART == "aktionen_pruefen":
             seq = unreal.load_asset(row_anim(r[2]))
             if seq and seq.get_editor_property("enable_root_motion"):
                 bad.append(f"{r[0]}: Wurzelbewegung an (Füße rutschen)")
+    have = {r[0] for r in rows}
+    bad += [f"{k}: Zeile fehlt" for k in LAUF_VORLAGE if k not in have]
+    for k in LAUF_VORLAGE:   # Sprint-Angriff braucht Treffer-Marke
+        seq = unreal.load_asset(f"{MH}/{AKTIONEN[k][0]}")
+        kinds = [((e.get_editor_property("notify") or e.get_editor_property("notify_state_class")).get_class().get_name()) for e in unreal.AnimationLibrary.get_animation_notify_events(seq)
+                 if (e.get_editor_property("notify") or e.get_editor_property("notify_state_class"))] if seq else []
+        if not any("TraceDamage" in x for x in kinds):
+            bad.append(f"{k}: keine Treffer-Marke")
     print(TAG, "aktionen_pruefen: nicht umgestellt", bad)
     if bad:
         fail("Aktionen noch nicht auf Paket-Animationen")

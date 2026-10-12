@@ -19,6 +19,10 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
   ESRPG `TryContinueAttack`; die Marke `BP_NotifyState_ContinueAttack` (NextAnim = Folgezeile) startet den nächsten Angriff, Treffer
   über `BP_Notify_TraceDamage`. `marken` kopiert die Marken der alten Jess-Animation (Quelle: Sicherungs-CSV) und setzt den Treffer auf
   den Schwung-Moment (schnellste Hand).
+- **Sprint-Angriff** (Handtest 2): Zeilen `Attack_<Waffe>_Run` (Paket `Run-To-Attack`, Marken wie Angriff 1 → Kombo geht mit
+  Angriff 2 weiter). `BP_AshPlayerCharacter` `AshLaufAngriff` (jedes Bild, aus `AshKomboLenken`) tauscht im Sprint den ESRPG-Eintrag
+  `FirstAttackAnims` der aktuellen Haltung `_A1` ↔ `_Run`, nur wenn die Zeile existiert. Schwung-Moment ohne Wurzelknochen gemessen.
+- **Rolle** (Handtest 2): eigene Kopie `AS_BH_Roll_F_Seq_Ash_MH`, Wurzelweg × `ROLLE_WEITE` 1,5 (im Spiel ~3,6 m), Rate `ROLLE_RATE` 1,05.
 - **Fackel vor sich** (Handtest 2): `ABP_AshFigur` dreht mit Fackel und ohne Aktion Ober-/Unterarm rechts (Gier 40/60, Stellknopf
   `bewegung_abp.mjs fackel_winkel <Ober> <Unter>`). Die Jess-Schicht reicht bei Paket-Haltung ohne ESRPG-Aufgabe die Pose hinter
   `StateSlot` (`MainPose`) unverändert durch (`AshPaketDirekt`), sonst legte ihr Blick-Versatz ESRPGs Haltungspose über die Arme.

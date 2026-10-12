@@ -244,6 +244,8 @@ def watch(dt):
         pp = puppet(p)
         pf = pp.get_socket_location("foot_l") if pp else None
         st["trace"].append((bf.z - base, (pf.z - base) if pf else None, ((bf - pf).length()) if pf else None))
+    if st.get("sprint"):
+        p.add_movement_input(unreal.MathLibrary.get_forward_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=p.get_control_rotation().yaw)), 1.0, False)
     if st.get("hold_right"):
         yaw = p.get_control_rotation().yaw
         p.add_movement_input(unreal.MathLibrary.get_right_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)), 1.0, False)
@@ -999,6 +1001,45 @@ if PART == "kombo_bew":   # Teilprojekt A: drei Klicks -> Paket-Angriffe 1, 2, 3
     for i, t in enumerate((8.0, 8.7, 9.4)):
         clicks += [(t - 0.01, kombo_flags(f"vor Klick {i + 1}")), (t, swing), (t + 0.05, kombo_flags(f"nach Klick {i + 1}")), (t + 0.12, swing_release)]
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.9, lambda: st.update(kombo=[]))] + clicks +             [(t / 10.0, kombo_watch) for t in range(80, 115)] + [(11.6, kombo_end), (12.0, None)]
+    STEPS.sort(key=lambda x: x[0])
+def sprint_on():
+    # wie die Sprint-Taste: ESRPG ShouldSprint (Server-Aufruf, im Ein-Spieler-Play sofort)
+    pawn().call_method("SetShouldSprint_BPI", (True,))
+    st["sprint"] = True   # ESRPG sprintet nur vorwärts -> in Blickrichtung (watch)
+    p = pawn()
+    free = []
+    for yaw in range(0, 360, 45):
+        d = unreal.MathLibrary.get_forward_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=float(yaw)))
+        hit = unreal.SystemLibrary.line_trace_single(world(), p.get_actor_location(), p.get_actor_location() + d * 3000.0,
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
+        free.append((yaw, round((hit.to_tuple()[4] - p.get_actor_location()).length()) if hit else 3000))
+    best = max(free, key=lambda x: x[1])[0]   # freieste Richtung (Testgelände: Wände/Tische)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=float(best)))
+    print(f"{TAG} Sprint frei je Gier: {free} -> Blick {best}")
+    st["start"] = pawn().get_actor_location()
+
+
+def sprint_klick():
+    p = pawn()
+    st["sprint_tempo"] = round(p.get_velocity().length())
+    print(f"{TAG} Sprint vor Klick: Weg {(p.get_actor_location() - st['start']).length():.0f} cm, Höchsttempo {p.get_movement_component().get_editor_property('max_walk_speed'):.0f}, "
+          f"Sprint {p.get_editor_property('IsSprinting')}/{p.get_editor_property('ShouldSprint')}, "
+          f"erste Zeilen {[(str(k).split('.')[-1][:8], str(v.row_name)) for k, v in p.get_editor_property('FirstAttackAnims').items()]}")
+    st["kombo"] = []
+    swing()
+
+
+def sprint_end():
+    k = [x.split("@")[0] for x in st.pop("kombo")]
+    print(f"{TAG} Sprint-Angriff: Tempo beim Klick {st['sprint_tempo']} cm/s, Animationen {k}")
+    if st["sprint_tempo"] < 600:
+        err(f"Sprint-Angriff: kein Sprint beim Klick ({st['sprint_tempo']} cm/s)")
+    if not k or "Run-To-Attack" not in k[0]:
+        err(f"Sprint-Angriff: erste Animation nicht Run-To-Attack ({k})")
+
+
+if PART in ("sprint_angriff_bew", "sprint_speer_bew"):   # Handtest 12.10.: im Sprint klicken -> Paket-Angriff aus dem Lauf
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear" if "speer" in PART else "Weapon_Sword")), (8.5, sprint_on), (9.5, sprint_klick), (9.62, swing_release)] +             [(9.5 + t / 10.0, kombo_watch) for t in range(1, 16)] + [(11.2, lambda: st.update(sprint=False)), (11.3, sprint_end), (11.6, None)]
     STEPS.sort(key=lambda x: x[0])
 def figur_werte(label):
     def fn():
