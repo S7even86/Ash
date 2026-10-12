@@ -42,7 +42,8 @@ Beschreibung mit Gehen und Rennen). Neu genauer geprüft (Preise inkl. 19 % Steu
 
 ## Entscheidung (S7even 12.10.)
 
-**Open World Locomotion System (Revilian) wird gekauft.** S7even kauft selbst (Lizenz „Professionell“ kostet gleich viel wie
-„Privat“, 58 € netto). Dazu gehört das kostenlose Plugin **Capsule Trace Rotation** (Revilian), das laut Hersteller vor dem
-Migrieren im Projekt aktiv sein muss. Danach: ins Lager, Skelett als kompatibel eintragen, Animationen in den Test-Blend-Space,
-Alive_Survive-Kopie (❓) im Lager durch das Fab-Original ersetzen und in `lager-lizenzen.md` als ✅ führen.
+Erst Open World Locomotion System, dann umentschieden: **S7even kauft das Simple Survival Animation Pack (CG When Free,
+29,44 € netto / 35,03 € brutto, Fab bb02b540-c806-40a9-90bf-49bfd7c4f9a4).** Nur für UE5-Manny-Skelett. Vorschau-Videos
+https://youtu.be/isV3mz_RWs8 und https://www.youtube.com/watch?v=wp97OZJT-gM, Demo als Google-Drive-Link auf der Fab-Seite.
+Danach: ins Lager, Skelett als kompatibel eintragen, Animationen in den Test-Blend-Space. Die Open-World-Kopien (❓) bleiben
+reine Test-Ware.
