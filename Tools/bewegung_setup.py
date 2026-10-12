@@ -267,3 +267,46 @@ if PART == "fusshub":
         L = seq.get_play_length()
         zs = [component_z(seq, "foot_l", L * i / 20.0) for i in range(21)]
         print(TAG, f"{n}: Fuß l {min(zs):.1f}..{max(zs):.1f} cm, Länge {L:.2f} s")
+
+if PART == "schritte":
+    # ESRPG-Fußschritt-Marke an jeden Bodenkontakt (lokaler Tiefpunkt der Fußhöhe, höchstens 3 cm über dem tiefsten Punkt)
+    # eigene Marken-Spur 'AshSchritte' -> wiederholbar (Spur wird vorher geleert). Werte wie Jess (foot_l/foot_r, Typ nach Gangart).
+    AL = unreal.AnimationLibrary
+    NOTE = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/AnimNotifyes/BP_Notify_Footstep").generated_class()
+    ref = unreal.load_asset("/Game/Ash/Characters/Animations/Retargeted/A_Jess_Jog_F_MH")
+    FT = type(AL.get_animation_notify_events(ref)[0].get_editor_property("notify").get_editor_property("FootstepType"))
+    KINDS = [("_Run_", 3), ("_Jog_", 2), ("_Walk_", 1), ("_Crouch_", 1)]
+    SKIP = ("Roll", "Dodge", "Attack", "Jump", "Idle", "To-", "_To_", "Hurt", "Stun", "Die")
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    total, files = {}, 0
+    for a in reg.get_assets_by_path(MH, recursive=False):
+        name = str(a.asset_name)
+        if str(a.asset_class_path.asset_name) != "AnimSequence" or any(k in name for k in SKIP):
+            continue
+        kind = next((v for k, v in KINDS if k in name), None)
+        if kind is None:
+            continue
+        seq = a.get_asset()
+        if "AshSchritte" in [str(t) for t in AL.get_animation_notify_track_names(seq)]:
+            AL.remove_animation_notify_events_by_track(seq, "AshSchritte")
+        else:
+            AL.add_animation_notify_track(seq, "AshSchritte")
+        L = seq.get_play_length()
+        n = max(int(L * 30), 2)
+        ts = [L * i / n for i in range(n)]
+        hits = 0
+        for side in ("l", "r"):
+            z = [component_z(seq, f"foot_{side}", t) for t in ts]
+            lo = min(z)
+            for i in range(n):
+                if z[i] <= z[i - 1] and z[i] < z[(i + 1) % n] and z[i] < lo + 3.0:   # Schleife: Nachbarn zyklisch
+                    ev = AL.add_animation_notify_event(seq, "AshSchritte", ts[i], NOTE)
+                    ev.set_editor_property("FootSocket", f"foot_{side}")
+                    ev.set_editor_property("FootstepType", next(m for m in FT if m.value == kind))
+                    hits += 1
+        total[kind] = total.get(kind, 0) + hits
+        files += 1
+        eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        if hits < 1:
+            print(TAG, "keine Schritte gefunden:", name)
+    print(TAG, "schritte", files, "Animationen, Marken je Typ (1 Gehen, 2 Joggen, 3 Rennen)", total)
