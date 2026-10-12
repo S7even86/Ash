@@ -127,3 +127,49 @@ Kamerawackeln, Abbruch-Zeitpunkt, Kombo-Abstand, Block-Fenster → Zahlenverglei
 
 Offen: S7evens Entscheidung, ob mit Schritt 1 (Wumms) oder Schärfe begonnen wird,
 DevKit-Installation, Szenenliste für die Video-Analyse.
+
+## 5. Ergänzung aus dem Chat „Was ist da?“ (03.–11.10., zusammengeführt am 13.10.)
+
+Hier steht nur das Wichtigste mit Verweis auf die ausführlichen Dateien. Nichts davon wird doppelt gepflegt.
+
+### 5.1 Kampfgefühl: was die ESRPG-Community dazu schon weiß
+Ausführlich in [esrpg-community-wissen.md](esrpg-community-wissen.md) §1 und §10.
+- **Oberkörper folgt dem Blick** (§1.4): Den Pitch der Kamera durch 8 teilen und auf `spine_01–03` legen. Dann gehen Schläge nach oben oder unten. Das ist billig zu haben und passt zu Schritt 1 und 4 in §4.
+- **Stunlock-Falle** (§1.3): Treffer-Reaktion nur mit Abklingzeit, auch bei Gegnern. Das muss vor dem „Wumms“ (§4, Schritt 1) feststehen, sonst wird das Zucken zum Dauerfesthalten.
+- **I-Frames** (§1.2) über einen NotifyState, der `Can Be Damaged` umschaltet. Das ist der Ansatzpunkt für perfektes Ausweichen und Blocken aus Crimson Desert (§4).
+- **Notifies laufen auf Client und Server** (§1.1). Jedes eigene Notify, das Ausdauer oder Schaden ändert, braucht eine Autoritäts-Prüfung. Sonst wird doppelt abgezogen.
+- **Treffer-Effekte und Partikel** über ein repliziertes Event, damit sie im Koop alle sehen (§1.3).
+- **Kombo-Folgeanimationen ducken nach dem Retarget** wegen der Fuß-IK. Additive Animationen brauchen die retargetete Basis-Pose (§1.4).
+
+### 5.2 Animationen und Bewegung
+Plan in [2026-10-06-ash-slice-v2-teil2.md](../superpowers/plans/2026-10-06-ash-slice-v2-teil2.md), Abschnitt „Animations-Kapitel“. Seit 11.10. gehört das Thema dem Chat „Animationen“.
+- Ein eigenes Kapitel zwischen Paket 8 und 9 (Entscheidung 07.10.).
+- **Wunschliste:**
+  - Alle Waffenklassen, jede mit vollem Satz: unbewaffnet, Messer, Einhandschwert, Axt, Speer, Zweihänder, Bogen, Werkzeuge.
+  - Die gesamte Bewegung überarbeiten (Start, Stopp, Drehen, Hang, Sprung, Rolle, Schwimmen, Klettern). Ob die Epic-Bewegungs-Animationen (GASP) passen, entscheidet ein Probelauf. Die ESRPG-Kopplungen (Schritte, Sprint-Ausdauer, Zielen, Haltungen) müssen bleiben.
+- **Quelle:** Quaternius Universal Animation Library 1+2 (CC0) liegt im Lager unter `/Game/Vendor/QuaterniusUAL` (4×43 Animationen, ein gemeinsames Skelett, 30 Bilder pro Sekunde; Werkzeuge `Tools/lager_import_ual.py` und `lager_check_ual.py`). **Es fehlen** Speer, Zweihänder und Axt-Kampf.
+- Für die Video-Messung in §4 passen die Quaternius-Schwert-Kombos als „Ash vorher“-Szene.
+
+### 5.3 Lizenzierte Vorlagen für Kampf und Systeme (Cosmos)
+Ausführlich in [cosmos-leartes-inventar.md](cosmos-leartes-inventar.md).
+- **Hyper Combat Framework v4** besitzt S7even mit Studio License. Die Logik (Kombos, Treffer, Block) dürfen wir legal nachlesen. Anders als beim ARK-DevKit sind auch einzelne Animationen und Sounds übernehmbar, über das Lager und mit Lizenz-Eintrag. Nicht komplett einbauen, weil es eigene Bewegung, Attribute und Trace-Kanäle mitbringt.
+- Läuft nur unter UE 5.7, also im Lager öffnen. Ein guter Vergleich neben dem ARK-DevKit (§3.4), ganz ohne 500 GB.
+
+### 5.4 Leistung: Landschaft und Gras (Brushify)
+Ausführlich in [brushify-doku.md](brushify-doku.md). Erst wichtig, wenn das Tal neu gebaut wird.
+- **Stellschrauben, die wir haben:**
+  - Grasschatten unter Virtual Shadow Maps
+  - `grass.DensityScale` und `grass.CullDistanceScale`
+  - 13 Grassorten an, auch ungenutzte
+  - Hardware-Raytracing macht Gras teuer
+  - fertige HLOD-Ebenen der Demo-Karte
+  - RVT
+- Regen und Schnee auf Boden und Pflanzen sind schon über DVS angeschlossen. Es fehlt die Windrichtung bzw. Sturmstärke in `MPC_Wind`. Das Wetter kommt aber erst am Schluss.
+
+### 5.5 Weitere Entscheidungen aus dem Chat
+- **Wasser** (04.10.):
+  - Fluss mit dem Water-Plugin, See als Wasserfläche.
+  - Flusswasser kann man roh trinken. Später kommen Salz-, Moor- und verdorbenes Wasser dazu.
+  - Tauchen: 45 s Luft.
+- **Git:** Keinen Pull Request nach `main` anlegen. Wurde am 11.10. versehentlich angelegt und geschlossen.
+- **Fremde Modelle** (CGTrader und ähnliche): Lizenz prüfen und in `lager-lizenzen.md` eintragen. Kleidung ohne Knochen ist nur Deko, bis sie an das MetaHuman-Skelett gebunden ist.
