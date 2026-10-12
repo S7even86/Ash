@@ -89,3 +89,12 @@ darin GASP-Grundbewegung). Bedingung bleibt: Koop und Ich-Sicht bestehen.
 
 Gebaut und in der Spielfigur: [Nachtbericht](2026-10-12-gasp-mischform-nachtbericht.md). Offen: Koop-Prüfung mit 2 Fenstern, Handtest-Seite
 https://claude.ai/artifact/VW6jJMwgx7PcquhUnCCkym, Fragen Armbrust / Probe aufräumen.
+
+## 8. Kurswechsel 12.10. morgens: eigenes Bewegungssystem statt GASP
+
+Handtest der Mischform (S7even): Rennen „wie ein Kinderspiel“ – zu viel Schwung, 20° Vorlage (gemessen: GASP selbst 19°, Umrechnung
+verstärkt nichts), Arme übertrieben, Fußstil gefällt nicht. Nach dem Oberkörper-Fix (nur Arme aus ESRPG) bleibt es GASPs Stil.
+**Entscheidung S7even: eigenes Bewegungssystem** – klassische Mischräume mit selbst ausgesuchten Animationen (Sichtung), kein Motion
+Matching. GASP-Animationen dürfen als einzelne Animationen weiter benutzt werden (z. B. Ducken, das ihm gefiel). Die GASP-Mischform
+bleibt im Spiel, bis das eigene System steht; Rückweg Tag `vor-gasp-mischform`.
+Erste Auswahl-Karte: `/Game/Sichtung/L_Sichtung_Rennen` (23 Kandidaten Joggen/Rennen + Sprinten).
