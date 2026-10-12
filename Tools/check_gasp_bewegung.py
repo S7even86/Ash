@@ -1476,8 +1476,63 @@ def fein(label):
     return fn
 
 
+def ende_probe():
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    sa = schicht_ai(body)
+    h = body.get_socket_location("hand_r") - body.get_socket_location("pelvis")
+    st.setdefault("ep", []).append((round(st.get("t", 0), 3), (anim_log() or "-").split("@")[0][:22], int(sa.get_editor_property("AshUseStanceLayer")), int(sa.get_editor_property("AshPaketDirekt")), h))
+
+
+def ende_end():
+    ep = st.pop("ep")
+    sprung = []
+    for a, b in zip(ep, ep[1:]):
+        d = (b[4] - a[4]).length()
+        sprung.append((round(d), a[0], a[1], a[2], a[3]))
+    print(TAG, "Schlag-Ende: größte Handsprünge (cm/Bild, t, Montage, ESRPG-Schicht, Paket direkt):", sorted(sprung, reverse=True)[:6])
+    print(TAG, "Schlag-Ende: Schicht-Wechsel:", [(x[0], x[1], x[2], x[3]) for a_, x in zip(ep, ep[1:]) if (a_[2], a_[3]) != (x[2], x[3])])
+
+
+if PART == "schlag_ende_bew":   # S7even 12.10.: nach dem Schwert-Angriff zu schneller, ruckartiger Wechsel in den Stand
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (9.0, swing), (9.12, swing_release)] + [(9.8 + i / 60.0, ende_probe) for i in range(90)] + [(11.4, ende_end), (11.7, None)]
 if PART == "fein_schlag_bew":
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (9.0, swing), (9.12, swing_release)] + [(9.0 + i / 20.0, fein(f"{i / 20.0:.2f}")) for i in range(60)] +             [(12.1, lambda: [print(TAG, "fein (t, einh, Waffe, WechselZeit, Luft, Rolle, Haltung, Fackel, Zieh)", x) for x in st.pop("fein")]), (12.4, None)]
+def schritt_probe():
+    # Standfuß-Rutschen beim geduckten Gehen: Fuß in Bodennähe (tiefster Fuß) -> seine waagrechte Weltgeschwindigkeit; passt die Animation
+    # zum Tempo, steht der Standfuß fast still (Rutschen klein im Verhältnis zum Lauftempo)
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    fl, fr = body.get_socket_location("foot_l"), body.get_socket_location("foot_r")
+    tief = fl if fl.z < fr.z else fr
+    seite = "l" if fl.z < fr.z else "r"
+    st.setdefault("sp", []).append((st.get("t", 0), seite, tief, round(p.get_velocity().length())))
+
+
+def schritt_end(name):
+    def fn():
+        sp = st.pop("sp", [])
+        rutsch = []
+        for (t0, s0, a, v0), (t1, s1, b_, v1) in zip(sp, sp[1:]):
+            if s0 == s1 and t1 > t0:
+                rutsch.append(((b_ - a) * unreal.Vector(1, 1, 0)).length() / (t1 - t0))
+        tempo = sum(x[3] for x in sp) / max(len(sp), 1)
+        mittel = sum(rutsch) / max(len(rutsch), 1)
+        print(f"{TAG} Schleichen {name}: Tempo {tempo:.0f} cm/s, Standfuß rutscht im Mittel {mittel:.0f} cm/s ({mittel / max(tempo, 1) * 100:.0f} %)")
+        if tempo > 50 and mittel > tempo * 0.35:
+            err(f"Schleichen {name}: Standfuß rutscht {mittel:.0f} cm/s bei {tempo:.0f} cm/s (Schritte passen nicht zum Tempo)")
+    return fn
+
+
+if PART == "geh_schritte_bew":   # Vergleich der Messung: normales Gehen (sollte gut passen)
+    STEPS = [(6.0, setup), (7.0, frei_on)] + [(7.8 + i / 30.0, schritt_probe) for i in range(45)] + [(9.4, lambda: st.update(sprint=False)), (9.5, schritt_end("Gehen")), (9.8, None)]
+if PART == "schleich_schritte_bew":   # S7even 12.10.: Schleichen „zu große Schritte“ – Standfuß-Rutschen bloß / mit Schwert
+    STEPS = [(6.0, setup), (6.5, duck), (7.0, frei_on)] + [(7.8 + i / 30.0, schritt_probe) for i in range(45)] + [(9.4, lambda: st.update(sprint=False)), (9.5, schritt_end("bloß")),
+             (9.7, equip("Weapon_Sword")), (11.2, frei_on)] + [(12.0 + i / 30.0, schritt_probe) for i in range(45)] + \
+            [(13.6, lambda: st.update(sprint=False)), (13.7, schritt_end("Schwert")), (14.0, None)]
+    st["walk_min"] = 50
+
+
 if PART == "h3_schlag_bew":   # Handtest 3 Punkt 5: nach einem Schlag keine Wegsteck-/Zieh-Animation (Ausrüsten im Stand zeigt sie gleich)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword"))] + [(6.5 + i / 10.0, h3_probe("aus")) for i in range(1, 20)] + \
             [(9.0, swing), (9.12, swing_release)] + [(10.4 + i / 10.0, h3_probe("nach")) for i in range(20)] + [(12.5, h3_end_schlag), (12.8, None)]

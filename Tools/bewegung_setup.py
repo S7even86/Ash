@@ -651,6 +651,7 @@ for w, h in (("Common", "BH"), ("Sword", "1H"), ("Torch", "1H"), ("Spear", "2H")
             HINRICHTUNG.add(f"Attack_{w}_{suf}")
 AKTIONEN["Ash_Dodge_Roll"] = ("AS_BH_Roll_F_Seq_Ash_MH", "DefaultSlot")   # eigene Kopie, Wurzelweg ×ROLLE_WEITE (Handtest 12.10.)
 ROLLE_WEITE, ROLLE_RATE = 1.5, 1.05
+ANGRIFF_AUSBLENDEN = 0.5   # S7even 12.10.: nach dem Schwert-Angriff zu schnell/ruckartig in den Stand (0,25 s)
 ROLLE_AUSBLENDEN = 0.5   # Handtest 3 Punkt 6: Rolle so viele s vor ihrem Ende ausblenden (Wurzelweg endet ~0,85 s, danach stand sie fest)   # Stellknöpfe: Wurzelweg der Rollen-Kopie ×1,25 (≈3,75 m), Rate 1,05 (≈1,22 s); nach Änderung Editor neu starten (komprimierte Daten)
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 
@@ -796,6 +797,8 @@ if PART == "aktionen":
             r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f'Anim="{ref}"', r[2])
             r[2] = re.sub(r"SlotName=\"[^\"]*\"", f'SlotName="{slot}"', r[2])
             r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+            if r[0].startswith("Attack_") and r[0] not in HINRICHTUNG:
+                r[2] = re.sub(r"BlendOutTime=[\d.]+", f"BlendOutTime={ANGRIFF_AUSBLENDEN:.6f}", r[2])
             if r[0] == "Ash_Dodge_Roll":   # Handtest 12.10.: langsamer und weiter als die erste Fassung (Rate 1,25)
                 r[2] = re.sub(r"InPlayRate=[\d.]+", f"InPlayRate={ROLLE_RATE:.6f}", r[2])
                 r[2] = re.sub(r"BlendOutTriggerTime=-?[\d.]+", f"BlendOutTriggerTime={ROLLE_AUSBLENDEN:.6f}", r[2])
@@ -1178,3 +1181,26 @@ if PART == "ducken_neu":
     used = sorted({n.get_editor_property("node").get_editor_property("blend_space").get_path_name() for n in anim_nodes(abp, unreal.AnimGraphNode_BlendSpacePlayer)
                    if n.get_editor_property("node").get_editor_property("blend_space")})
     print(TAG, "ducken_neu", out, "ABP nutzt", used)
+
+
+DUCKEN_TEMPO = {50: 142.0, 150: 326.0}   # Proben-Tempo = echtes Tempo der Animation (langsam 142, normal 326 cm/s); vorher 50/150 -> zu große Schritte
+if PART == "ducken_tempo":
+    # S7even 12.10. abends: Schleichen „zu große Schritte“ – bei 150 cm/s lag die schnelle Ducken-Animation (326 cm/s) voll an
+    out = []
+    for n in ("BS_AshDucken_BH", "BS_AshDucken_1H", "BS_AshDucken_2H"):
+        bs = unreal.load_asset(f"{B}/{n}")
+        smp = list(bs.get_editor_property("sample_data"))
+        for s_ in smp:
+            v = s_.get_editor_property("sample_value")
+            y = round(v.y)
+            if y in DUCKEN_TEMPO:
+                s_.set_editor_property("sample_value", unreal.Vector(v.x, DUCKEN_TEMPO[y], v.z))
+        bs.modify()
+        bs.set_editor_property("sample_data", smp)
+        # Lehre 12.10.: per Python geänderte Proben wirken im Spiel erst, wenn der Blend-Space-Editor einmal offen war (rechnet die Tabelle neu)
+        aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+        aes.open_editor_for_assets([bs])
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        aes.close_all_editors_for_asset(bs)
+        out.append((n, sorted({round(s_.get_editor_property("sample_value").y) for s_ in unreal.load_asset(f"{B}/{n}").get_editor_property("sample_data")})))
+    print(TAG, "ducken_tempo", out)

@@ -272,7 +272,9 @@ async function schicht() {
   (Variables|Default|SetAshFackel ${eq(16)})
   (bind main (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent)))
   (bind paket (or (or (Animation|Montage|IsSlotActive :self main :SlotNodeName "StateSlot") (Animation|Montage|IsSlotActive :self main :SlotNodeName "DefaultSlot")) (Animation|Montage|IsSlotActive :self main :SlotNodeName "UpperBody")))
-  (Variables|Default|SetAshUseStanceLayer (and (Animation|Montage|IsAnyMontagePlaying :self main) (or (== (Variables|Default|GetAshHaltung) 3) (not paket))))
+  ; S7even 12.10. abends: aktive Montage statt „irgendeine spielt“ – beim Ausblenden eines Paket-Angriffs ist kein Kanal mehr aktiv, die
+  ; Schicht schaltete 0,24 s auf ESRPGs Haltungspose (Ruck nach dem Schlag)
+  (Variables|Default|SetAshUseStanceLayer (and (Animation|Montage|MontageIsActive :self main :Montage (Animation|Montage|GetCurrentActiveMontage :self main)) (or (== (Variables|Default|GetAshHaltung) 3) (not paket))))
   (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (Variables|Default|GetShouldBlocking) (Variables|Default|GetShouldAiming))))
   (Variables|Default|SetAshPaketDirekt (and (and (< (Variables|Default|GetAshHaltung) 3) (not (Variables|Default|GetAshHasItem))) (and (and (not (Variables|Default|GetAshUseStanceLayer)) (not (Variables|Default|GetIsSwimming))) (Variables|Default|GetIsAlive)))))` });
   await schicht_direkt();
