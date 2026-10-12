@@ -322,18 +322,27 @@ async function figur2() {
   // Haltung aus der Jess-Schicht (eine Quelle: deren AshFindPuppet)
   const graphU = { refPath: `${FIGUR}:AshUpdate` };
   const code = await call("read_graph_dsl", { graph: graphU });
-  if (/ABPAshPlayerMH/.test(code) || !/SetAshSitzEnde/.test(code)) {
+  if (/ABPAshPlayerMH/.test(code) || !/SetAshWechselZeit/.test(code)) {
     for (const n of await call("find_nodes", { graph: graphU, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
     const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
     if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("AshFackelAlpha"))
       await call("add_variable", { blueprint: { refPath: FIGUR }, name: "AshFackelAlpha", type_name: "float" });
     // Fackel vor sich halten (Handtest 12.10.): Armdrehung nur mit Fackel und ohne laufende Aktion
-    const fackel = `(Variables|Default|SetAshFackelAlpha (select (and (Class|ABPAshJessSchicht|GetAshFackel :self ${schicht}) (and (not (Animation|Montage|IsAnyMontagePlaying)) (== (Variables|Default|GetAshSitzPhase) 0))) 1.0 0.0))`;
+    const fackel = `(bind istfackel (Class|ABPAshJessSchicht|GetAshFackel :self ${schicht}))
+      (Variables|Default|SetAshFackelAlpha (Math|Interpolation|FInterpTo (Variables|Default|GetAshFackelAlpha)
+        (select (and istfackel (and (and (not (Animation|Montage|IsAnyMontagePlaying)) (== (Variables|Default|GetAshSitzPhase) 0)) (not (Variables|Default|GetAshZiehen)))) 1.0 0.0)
+        (Utilities|Time|GetWorldDeltaSeconds) 6.0))
+      (if (and (== haltung (Variables|Default|GetAshAlteHaltung)) (!= istfackel (Variables|Default|GetAshAlteFackel)))
+        (Variables|Default|SetAshWechselZeit 0.0))
+      (Variables|Default|SetAshWechselZeit (+ (Variables|Default|GetAshWechselZeit) (Utilities|Time|GetWorldDeltaSeconds)))
+      (Variables|Default|SetIsOneHanded (and (== haltung 1) (> (Variables|Default|GetAshWechselZeit) 0.15)))
+      (Variables|Default|SetAshAlteHaltung haltung)
+      (Variables|Default|SetAshAlteFackel istfackel)`;
     if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("AshZiehen"))
       await call("add_variable", { blueprint: { refPath: FIGUR }, name: "AshZiehen", type_name: "bool" });
     // Ziehen/Wegstecken läuft (Marke AshZiehen in den Paket-Zieh-Animationen, bewegung_setup.py zieh_marken) -> Beine aus dem Laufen (ziehen_oben)
     const zieh = `(Variables|Default|SetAshZiehen (Animation|StateMachines|WasAnimNotifyStateActiveinAnyState "/Script/Engine.AnimNotifyState_TimedParticleEffect"))`;
-    for (const [v, t] of [["AshSitzPhase", "int"], ["AshSitzZeit", "float"], ["AshAufZeit", "float"], ["AshSitzAnimZeit", "float"], ["AshWarSitzend", "bool"],
+    for (const [v, t] of [["AshAlteHaltung", "int"], ["AshAlteFackel", "bool"], ["AshWechselZeit", "float"], ["AshSitzPhase", "int"], ["AshSitzZeit", "float"], ["AshAufZeit", "float"], ["AshSitzAnimZeit", "float"], ["AshWarSitzend", "bool"],
                           ["AshSitzAn", "bool"], ["AshSitzHocke", "bool"], ["AshSitzSchleife", "bool"], ["AshSitzEnde", "bool"]])
       if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes(v)) await call("add_variable", { blueprint: { refPath: FIGUR }, name: v, type_name: t });
     // Sitzen (Handtest 2 Punkt 8): Phase 0 nichts, 1 Hinsetzen, 2 Hinsetzen aus der Hocke (je 1,4 s), 3 Sitz-Schleife (2,17 s), 4 Aufstehen (1,75 s)
@@ -413,7 +422,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -848,7 +857,9 @@ if (step === "hinrichtung") {
   (if (or (== art 1) (== art 2))
     (bind ein (Class|ABPAshFigur|GetIsOneHanded :self (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance (Variables|Character|GetMesh)))))
     (bind fwd (Transformation|GetActorForwardVector))
-    (bind ziel (+ (Transformation|GetActorLocation) (* fwd (select ein 100.0 (select (== art 1) 90.0 80.0)))))
+    (bind zwei (Class|ABPAshFigur|GetIsTwoHanded :self (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance (Variables|Character|GetMesh)))))
+    ; Abstände wie die Paket-Demo: 1H 100/100, 2H vorn 180 / hinten 140, bloße Hand 90/80
+    (bind ziel (+ (Transformation|GetActorLocation) (* fwd (select ein 100.0 (select zwei (select (== art 1) 180.0 140.0) (select (== art 1) 90.0 80.0))))))
     (bind (zx zy _zz) (Math|Vector|BreakVector ziel))
     (bind (_ex _ey ez) (Math|Vector|BreakVector (Transformation|GetActorLocation :self e)))
     (bind (_r _p yaw) (Math|Rotator|BreakRotator (Transformation|GetActorRotation)))
@@ -859,8 +870,9 @@ if (step === "hinrichtung") {
       :NewLocation (Math|Vector|MakeVector :X zx :Y zy :Z ez)
       :NewRotation (Math|Rotator|MakeRotator :Yaw (select (== art 1) (+ yaw 180.0) yaw))
       :bTeleport true)
-    (Class|ACAshBandit|SpieleZeile :self ab :Zeile (Utilities|String|StringToName (Utilities|String|Append (select (== art 1) "Ash_Hinrichtung_Vorn_" "Ash_Hinrichtung_Hinten_") (select ein "1H" "BH"))))
-    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshHinrichtungTot" :Time (select ein 1.9 2.4) :bLooping false)
+    (Class|ACAshBandit|SpieleZeile :self ab :Zeile (Utilities|String|StringToName (Utilities|String|Append (select (== art 1) "Ash_Hinrichtung_Vorn_" "Ash_Hinrichtung_Hinten_") (select ein "1H" (select zwei "2H" "BH")))))
+    ; tot erst nach der Gegner-Animation (Halte-Montage hält die liegende End-Pose; 1H 2,07–2,1 s, 2H 1,83 s, bloße Hand 2,6 s)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshHinrichtungTot" :Time (select ein 2.15 (select zwei 1.9 2.65)) :bLooping false)
     (elif (== art 3)
       (bind (_l _a leben) (Class|ACAshBandit|HinrichtbarInfo :self ab))
       (Variables|Default|SetAshSchleichH0 leben)
@@ -898,6 +910,44 @@ if (step === "hinrichtung") {
   }
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   console.log("ASH-BEW hinrichtung eingebaut; danach lauf_angriff + kombo_lenken");
+}
+// Handtest 3 (12.10. abends) Punkte 3+5: Zieh-Übergänge der Paket-Haupt-Zustandsmaschine
+//   alle 4: Bedingung „Is Locomotion“ raus (Paket-Merker; nach Ausrüsten im Stand kam das Ziehen erst nach dem nächsten Schlag)
+//   Wegstecken 1H/2H (T2/T6): „Current Weapon == 0“ raus -> verlässt die Haltung, sobald die Waffe nicht mehr 1H/2H ist (Schwert -> Speer)
+//   (Abgriff löschen und den UND-Eingang auf wahr setzen; „nicht einhändig/zweihändig“ bleibt)
+if (step === "zieh_bedingungen") {
+  // NUR Abgriffe löschen (Knoten anlegen geht in Übergängen nicht – Werkzeug kann nur oberste Graph-Ebene):
+  //   „Is Locomotion“ hängt direkt am UND -> Abgriff weg, UND-Eingang auf wahr;
+  //   T2/T6 „Current Weapon == 0“ -> Verbindung zum UND trennen, Eingang wahr (Abgriff löschen ließ den Vergleich ohne Zahlentyp)
+  const gs = await call("list_graphs", { blueprint: { refPath: FIGUR } });
+  const tr = n => gs.find(x => new RegExp(`Main States\\.AnimStateTransitionNode_${n}\\.Transition$`).test(x.refPath));
+  let n = 0;
+  for (const [t, weg] of [[0, ["IsLocomotion"]], [2, ["IsLocomotion", "CurrentWeapon"]], [4, ["IsLocomotion"]], [6, ["IsLocomotion", "CurrentWeapon"]]]) {
+    const graph = tr(t);
+    const all = [];
+    for (const nd of await call("find_nodes", { graph, title: "" })) all.push([nd, await info(nd)]);
+    const andE = all.find(([, i]) => /ANDBoolean/.test(i.type_id));
+    if (!andE) throw new Error(`Übergang ${t}: UND fehlt – ABP aus git holen`);
+    const [and, andi] = andE;
+    for (const v of weg) {
+      const g = all.find(([, i]) => i.type_id.endsWith(`Get${v}`));
+      if (!g) continue;
+      if (v === "CurrentWeapon" && !andi.input_pins.some(p => (p.connected_pins || []).some(c => /PromotableOperator/.test(c.node.refPath)))) continue;   // schon getrennt
+      if (v === "IsLocomotion") {
+        const k = andi.input_pins.findIndex(p => (p.connected_pins || []).some(c => c.node.refPath === g[0].refPath));
+        await call("delete_node", { node: g[0] });
+        await call("set_pin_value", { pin: pin(and, "in", k), value: "true" });
+      } else {   // Vergleich bleibt (ohne Eingang verlöre er den Zahlentyp), nur seine Verbindung zum UND trennen, Eingang wahr
+        const [eq, eqi] = all.find(([, i]) => /Equal\(Integer\)/.test(i.type_id));
+        const k = andi.input_pins.findIndex(p => (p.connected_pins || []).some(c => c.node.refPath === eq.refPath));
+        await call("break_pins", { output_pin: pin(eq, "out", 0), input_pin: pin(and, "in", k) });
+        await call("set_pin_value", { pin: pin(and, "in", k), value: "true" });
+      }
+      n++;
+    }
+  }
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+  console.log("ASH-BEW zieh_bedingungen: gelöst", n);
 }
 // Kombo lenkbar (Handtest 12.10.): eigene Funktion AshKomboLenken (greift an -> Drehrate 240 statt ESRPG-Sperre 0), aufgerufen am
 // Ende von AshGASPMove (das Rücklesen von AshGASPMove lässt sich nicht wieder schreiben – nichts daran umschreiben!)

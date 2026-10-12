@@ -650,7 +650,8 @@ for w, h in (("Common", "BH"), ("Sword", "1H"), ("Torch", "1H"), ("Spear", "2H")
         if suf != "Schleich":
             HINRICHTUNG.add(f"Attack_{w}_{suf}")
 AKTIONEN["Ash_Dodge_Roll"] = ("AS_BH_Roll_F_Seq_Ash_MH", "DefaultSlot")   # eigene Kopie, Wurzelweg ×ROLLE_WEITE (Handtest 12.10.)
-ROLLE_WEITE, ROLLE_RATE = 1.5, 1.05   # Stellknöpfe: Wurzelweg der Rollen-Kopie ×1,25 (≈3,75 m), Rate 1,05 (≈1,22 s); nach Änderung Editor neu starten (komprimierte Daten)
+ROLLE_WEITE, ROLLE_RATE = 1.5, 1.05
+ROLLE_AUSBLENDEN = 0.5   # Handtest 3 Punkt 6: Rolle so viele s vor ihrem Ende ausblenden (Wurzelweg endet ~0,85 s, danach stand sie fest)   # Stellknöpfe: Wurzelweg der Rollen-Kopie ×1,25 (≈3,75 m), Rate 1,05 (≈1,22 s); nach Änderung Editor neu starten (komprimierte Daten)
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 
 
@@ -797,6 +798,7 @@ if PART == "aktionen":
             r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
             if r[0] == "Ash_Dodge_Roll":   # Handtest 12.10.: langsamer und weiter als die erste Fassung (Rate 1,25)
                 r[2] = re.sub(r"InPlayRate=[\d.]+", f"InPlayRate={ROLLE_RATE:.6f}", r[2])
+                r[2] = re.sub(r"BlendOutTriggerTime=-?[\d.]+", f"BlendOutTriggerTime={ROLLE_AUSBLENDEN:.6f}", r[2])
             changed.append(r[0])
     # Tod: Montage aus der Paket-Animation, bleibt am Ende stehen
     tod = B + "/AM_AshTod"
@@ -1004,7 +1006,8 @@ if PART == "sitzen_abp":
 
 JESS = B + "/Jess"   # Gegner-Kopien (Banditen laufen auf dem ESRPG-Skelett; Ablage S7even 12.10.)
 GEGNER_ANIMS = ["AS_1H_Enemy_Execution_01_Seq", "AS_1H_Enemy_Execution_02_Seq", "AS_BH_Enemy_Execution_01_Seq", "AS_BH_Enemy_Execution_02_Seq",
-                "AS_BH_Stun_Start_01_Seq", "AS_BH_Stun_Loop_01_Seq", "AS_BH_Stun_End_01_Seq"]
+                "AS_BH_Stun_Start_01_Seq", "AS_BH_Stun_Loop_01_Seq", "AS_BH_Stun_End_01_Seq",
+                "AS_2H_Enemy_01_Seq", "AS_2H_Enemy_02_Seq"]   # 2H-Gegner heißen im Paket ohne „Execution“ (S7even 12.10.: „die 2 Hand nicht vergessen“)
 if PART == "umrechner_jess":
     # Handtest 2 Task 9a: wie "umrechner", Ziel = IK_Jess (Vorschau-Modell aus RTG_Jess_To_MH), dann die Gegner-Animationen nach Bewegung/Jess
     at = unreal.AssetToolsHelpers.get_asset_tools()
@@ -1055,7 +1058,9 @@ if PART == "umrechner_jess":
 GEGNER_ZEILEN = {"Ash_Betaeubt_Start": ("AS_BH_Stun_Start_01_Seq_Jess", 1), "Ash_Betaeubt_Schleife": ("AS_BH_Stun_Loop_01_Seq_Jess", 100),
                  "Ash_Betaeubt_Ende": ("AS_BH_Stun_End_01_Seq_Jess", 1),
                  "Ash_Hinrichtung_Vorn_1H": ("AS_1H_Enemy_Execution_02_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_1H": ("AS_1H_Enemy_Execution_01_Seq_Jess", 1),
-                 "Ash_Hinrichtung_Vorn_BH": ("AS_BH_Enemy_Execution_02_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_BH": ("AS_BH_Enemy_Execution_01_Seq_Jess", 1)}
+                 "Ash_Hinrichtung_Vorn_BH": ("AS_BH_Enemy_Execution_02_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_BH": ("AS_BH_Enemy_Execution_01_Seq_Jess", 1),
+                 "Ash_Hinrichtung_Vorn_2H": ("AS_2H_Enemy_01_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_2H": ("AS_2H_Enemy_02_Seq_Jess", 1)}
+# Paket-Demo-Paare 2H: vorn Enemy_01 (180 cm, schaut sie an), hinten Enemy_02 (140 cm, gleiche Richtung)
 if PART == "bandit_zeilen":
     import csv as _csv, io as _io
     dt = unreal.load_asset("/Game/Ash/Characters/Enemies/DT_AshAnimations_Bandit")
@@ -1072,7 +1077,18 @@ if PART == "bandit_zeilen":
             r = [row] + list(tpl[1:])
             rows.append(r)
         ref = f"/Script/Engine.AnimSequence'{JESS}/{anim}.{anim}'"
-        r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+        mont = "None"
+        if row.startswith("Ash_Hinrichtung_"):   # Halte-Montage: am Ende kein Ausblenden -> bleibt liegen (sonst stand er auf und die Ragdoll warf ihn nochmal)
+            am = "AM_" + anim.replace("_Seq_Jess", "_Jess")
+            if not eal.does_asset_exist(f"{JESS}/{am}"):
+                fac = unreal.AnimMontageFactory()
+                fac.set_editor_property("source_animation", seq)
+                unreal.AssetToolsHelpers.get_asset_tools().create_asset(am, JESS, unreal.AnimMontage, fac)
+            mo = unreal.load_asset(f"{JESS}/{am}")
+            mo.set_editor_property("enable_auto_blend_out", False)
+            eal.save_loaded_asset(mo, only_if_is_dirty=False)
+            mont = f"\"/Script/Engine.AnimMontage'{JESS}/{am}.{am}'\""
+        r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", f"Montage={mont}", r[1])
         r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f'Anim="{ref}"', r[2])
         r[2] = re.sub(r"SlotName=\"[^\"]*\"", 'SlotName="DefaultSlot"', r[2])
         r[2] = re.sub(r"LoopCount=\d+", f"LoopCount={loops}", r[2])
@@ -1085,3 +1101,80 @@ if PART == "bandit_zeilen":
     print(TAG, "bandit_zeilen", [r for r in GEGNER_ZEILEN if r in got], "Vorlage", tpl[0])
     if any(r not in got for r in GEGNER_ZEILEN):
         fail("Banditen-Zeilen fehlen")
+
+
+if PART == "handtest3":
+    # Handtest 3 (12.10. abends): Haupt-Zustandsmaschine des Paket-ABP nicht neu starten, wenn sie wieder gebraucht wird (während Montagen
+    # wird der Paket-Teil nicht ausgewertet; danach startete sie in „bloße Hand“ und zog die Waffe neu = „Wegsteck-Animation nach dem Schlag“);
+    # Laufsperre der Rolle 0,75 s (Wert-Quelle Tools/setup_combat.py)
+    abp = unreal.load_asset(FIGUR)
+    sms = [n for n in anim_nodes(abp, unreal.AnimGraphNode_StateMachine)]
+    done = []
+    for n in sms:
+        node = n.get_editor_property("node")
+        node.set_editor_property("reinitialize_on_becoming_relevant", False)
+        n.set_editor_property("node", node)
+        done.append(n.get_name())
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    dg = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshDodge")
+    cdo = unreal.get_default_object(dg.generated_class())
+    cdo.set_editor_property("DodgeRollSeconds", 0.7)
+    unreal.BlueprintEditorLibrary.compile_blueprint(dg)
+    eal.save_loaded_asset(dg, only_if_is_dirty=False)
+    print(TAG, "handtest3: Zustandsmaschinen ohne Neustart", done, "| Rolle", unreal.get_default_object(dg.generated_class()).get_editor_property("DodgeRollSeconds"))
+
+
+if PART == "ducken_raster":
+    # Handtest 3 Punkt 1: BS_AshDucken_1H/_2H hatten „Am Raster einrasten“ an (BH aus); im Stand geduckt spielte mit Waffe das langsame
+    # Rückwärts-Schleichen (Fußtakt = AS_*_Crouch_Slow_B). Einrasten aus, Achsen neu setzen -> Blend-Space rechnet seine Proben-Lage neu
+    out = []
+    for n in ("BS_AshDucken_BH", "BS_AshDucken_1H", "BS_AshDucken_2H"):
+        bs = unreal.load_asset(f"{B}/{n}")
+        ps = list(bs.get_editor_property("blend_parameters"))
+        for p in ps:
+            p.set_editor_property("snap_to_grid", False)
+        bs.modify()
+        bs.set_editor_property("blend_parameters", ps)
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        out.append((n, [p.get_editor_property("snap_to_grid") for p in list(unreal.load_asset(f"{B}/{n}").get_editor_property("blend_parameters"))[:2]]))
+    print(TAG, "ducken_raster", out)
+
+
+if PART == "ducken_neu":
+    # Handtest 3 Punkt 1: BS_AshDucken_1H/_2H gaben im Stand das Rückwärts-Schleichen aus (alte, eingerastete Raster-Tabelle aus der Zeit vor der
+    # 50er-Korrektur; sichtbare Werte gleich, Neuberechnung per Python wirkt nicht). Neu aufbauen als Kopie des funktionierenden BS_AshDucken_BH
+    # mit den Waffen-Animationen (Proben-Lage gleich -> Raster passt), dann die alte Datei damit ersetzen (Verweise wandern mit, Name bleibt)
+    out = []
+    for w in ("1H", "2H"):
+        alt, neu = f"{B}/BS_AshDucken_{w}", f"{B}/BS_AshDucken_{w}_Neu"
+        if eal.does_asset_exist(neu):
+            eal.delete_asset(neu)
+        eal.duplicate_asset(f"{B}/BS_AshDucken_BH", neu)
+        bs = unreal.load_asset(neu)
+        smp = list(bs.get_editor_property("sample_data"))
+        for s_ in smp:
+            a = s_.get_editor_property("animation")
+            na = unreal.load_asset(f"{MH}/{a.get_name().replace('AS_BH_', f'AS_{w}_')}")
+            if not na:
+                fail(f"{w}: Animation fehlt für {a.get_name()}")
+            s_.set_editor_property("animation", na)
+        bs.modify()
+        bs.set_editor_property("sample_data", smp)
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        eal.consolidate_assets(bs, [unreal.load_asset(alt)])   # Verweise (ABP) auf die neue; alte wird Weiterleitung
+        eal.delete_asset(alt)                                   # Weiterleitung ohne Verweise weg, dann Name zurück
+        eal.rename_asset(neu, alt)
+        b2 = unreal.load_asset(alt)
+        eal.save_loaded_asset(b2, only_if_is_dirty=False)
+        out.append((w, sorted({s_.get_editor_property("animation").get_name()[:18] for s_ in b2.get_editor_property("sample_data")})[:3]))
+    for x in (unreal.load_asset(B + "/ABP_AshBewegung"), unreal.load_asset(FIGUR)):   # Verweise auf den alten Namen speichern
+        unreal.BlueprintEditorLibrary.compile_blueprint(x)
+        eal.save_loaded_asset(x, only_if_is_dirty=False)
+    for w in ("1H", "2H"):   # übrig gebliebene _Neu-Weiterleitungen
+        if eal.does_asset_exist(f"{B}/BS_AshDucken_{w}_Neu"):
+            eal.delete_asset(f"{B}/BS_AshDucken_{w}_Neu")
+    abp = unreal.load_asset(FIGUR)
+    used = sorted({n.get_editor_property("node").get_editor_property("blend_space").get_path_name() for n in anim_nodes(abp, unreal.AnimGraphNode_BlendSpacePlayer)
+                   if n.get_editor_property("node").get_editor_property("blend_space")})
+    print(TAG, "ducken_neu", out, "ABP nutzt", used)

@@ -47,6 +47,13 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
   `RTG_AshManny_To_Jess`), am Ende `AshHinrichtungTot` (ESRPG-Schadensweg, Verursacher sie). Schleich: nach dem Schlag derselbe Schaden noch
   einmal (`AshSchleichBonus`). Hinrichtungs-Kopien ohne Treffer-/Kombo-Marke. Paare: hinten `Execution_01`+`Enemy_Execution_01`, vorn 1H
   `Execution_02`+`Enemy_Execution_02`, BH/2H `Execution_01`+BH `Enemy_Execution_02`. Nur Banditen (Wolf: keine Animationen).
+- **Handtest 3 (12.10. abends):** Zieh-Übergänge ohne „Is Locomotion“, Wegstecken 1H/2H sobald die Waffe nicht mehr diese Art ist
+  (Schwert → Speer zeigt Wegstecken + Ziehen; Fackel ↔ Schwert über kurzen „nicht einhändig“-Impuls in `AshUpdate`); Zustandsmaschinen
+  des Paket-ABP ohne „Neustart beim Wieder-Aktivieren“ (sonst nach jeder Montage Ziehen aus „bloße Hand“); Fackel-Arm aus beim Ziehen,
+  weich eingeblendet; `BS_AshDucken_1H/2H` als Kopie von `_BH` neu aufgebaut (alte Raster-Tabelle gab im Stand Rückwärts-Schleichen,
+  `bewegung_setup.py ducken_neu`); Rolle blendet 0,5 s vor Ende aus, Laufsperre `DodgeRollSeconds` 0,7; Gegner-Hinrichtungen als
+  Halte-Montagen `Bewegung/Jess/AM_*` (bleibt liegen, Ragdoll aus der Endpose), 2H-Gegner `AS_2H_Enemy_01/02` (vorn 180, hinten 140 cm).
+  Paket-Zuordnung: Stich = vorn (`Execution_02`), Hieb = hinten (`Execution_01`), 2H eigene.
 - **Rolle** (Handtest 2): eigene Kopie `AS_BH_Roll_F_Seq_Ash_MH`, Wurzelweg × `ROLLE_WEITE` 1,5 (im Spiel ~3,6 m), Rate `ROLLE_RATE` 1,05.
 - **Fackel vor sich** (Handtest 2): `ABP_AshFigur` dreht mit Fackel und ohne Aktion Ober-/Unterarm rechts (Gier 40/60, Stellknopf
   `bewegung_abp.mjs fackel_winkel <Ober> <Unter>`). Die Jess-Schicht reicht bei Paket-Haltung ohne ESRPG-Aufgabe die Pose hinter

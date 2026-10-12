@@ -1315,7 +1315,33 @@ if PART == "hinrichtung_vorn_bew":   # Handtest 2 Task 9: wehrlosen Banditen von
 if PART == "hinrichtung_speer_bew":   # zweihändig: 2H-Spieler-Animation, Gegner mit Bloße-Hand-Animation (S7even 12.10.)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.4, hr_log("ende")),
-             (12.5, hr_end("vorn", "AS_2H_Execution_01", "AS_BH_Enemy_Execution_02")), (12.8, None)]
+             (12.5, hr_end("vorn", "AS_2H_Execution_01", "AS_2H_Enemy_01")), (12.8, None)]
+def tod_probe(label):
+    def fn():
+        b = bandit()
+        m = b.get_editor_property("mesh")
+        boden = b.get_actor_location().z - b.get_editor_property("capsule_component").get_scaled_capsule_half_height()
+        st.setdefault("tp", []).append((label, round(m.get_socket_location("pelvis").z - boden), int(m.is_simulating_physics("pelvis")), bandit_anim(b)[:34], int(b.get_editor_property("IsAlive"))))
+    return fn
+
+
+def tod_pose_end():
+    tp = st.pop("tp")
+    for x in tp:
+        print(TAG, "Tod-Pose (t, Becken cm, Ragdoll, Animation, lebt)", x)
+    k = next((i for i, x in enumerate(tp) if x[1] < 30), None)   # liegt
+    if k is None:
+        err("Bandit liegt nach der Hinrichtung nicht")
+        return
+    hoch = max(x[1] for x in tp[k:])
+    if hoch > 60:
+        err(f"Bandit steht nach dem Hinlegen wieder auf / fällt neu (Becken bis {hoch} cm)")
+    if tp[-1][4]:
+        err("Bandit lebt noch")
+
+
+if PART == "tod_pose_bew":   # Punkt 4: was passiert mit dem Banditen nach der Hinrichtung (bleibt er liegen?)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (9.0, swing), (9.12, swing_release)] +             [(9.2 + i / 5.0, tod_probe(f"{i / 5.0:.1f}")) for i in range(25)] + [(14.3, tod_pose_end), (14.6, None)]
 if PART == "hinrichtung_hinten_bew":   # angeschlichen von hinten (geduckt, Bandit ahnungslos)
     # ducken VOR dem Versetzen (direkt danach griff crouch() mit Schwert nicht, Test 12.10.)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.0, duck), (8.0, vor_bandit(110, hinten=True)), (8.9, hr_log("bereit")),
@@ -1326,6 +1352,164 @@ if PART == "schleich_bew":   # Schleichangriff: geduckt neben ahnungslosem Bandi
              (9.0, swing), (9.12, swing_release), (9.3, hr_log("schleicht")), (10.8, hr_log("nach_schleich")),
              (11.0, lambda: pawn().un_crouch(False)), (11.5, hr_log("normal_bereit")), (11.6, swing), (11.72, swing_release),
              (13.4, hr_log("nach_normal")), (13.5, schleich_end), (13.8, None)]
+
+
+def diag(label):
+    # Mess-Runde Handtest 3 (12.10. abends): Haltung/Stance/CurrentWeapon, Zieh-Marke, Montage, Tempo, Fußschwung-Rohwert
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        ai = body.get_anim_instance()
+        sa = schicht_ai(body)
+        f = body.get_socket_location("foot_l") - body.get_socket_location("pelvis")
+        fwd = p.get_actor_forward_vector()
+        st.setdefault("dg", []).append((label, str(p.get_editor_property("Stance")).split(".")[-1][:14], sa.get_editor_property("AshHaltung"),
+                                        ai.get_editor_property("Current Weapon"), int(ai.was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect)),
+                                        (anim_log() or "-").split("@")[0][:28], round(p.get_velocity().length()), round(f.x * fwd.x + f.y * fwd.y),
+                                        int(p.get_movement_component().is_crouching()), sa.get_editor_property("AshUseStanceLayer"), sa.get_editor_property("AshPaketDirekt")))
+    return fn
+
+
+def diag_end():
+    print(f"{TAG} Diagnose (Schritt, Stance, Haltung, Waffe, Zieh, Montage, Tempo, Fuß, geduckt, ESRPG-Schicht, Paket direkt):")
+    for x in st.pop("dg", []):
+        print(f"{TAG}   {x}")
+
+
+def h3_probe(label):
+    def fn():
+        p = pawn()
+        ai = p.get_editor_property("mesh").get_anim_instance()
+        st.setdefault("h3", []).append((label, int(ai.was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect)),
+                                        round(p.get_velocity().length()), round(ai.get_editor_property("AshFackelAlpha"), 2), st.get("t", 0)))
+    return fn
+
+
+def h3_zieh(prefix):
+    return sum(x[1] for x in st.get("h3", []) if x[0].startswith(prefix))
+
+
+def h3_end_schlag():
+    n = h3_zieh("nach")
+    print(f"{TAG} Schlag: Zieh-Proben nach dem Schlag {n}, beim Ausrüsten {h3_zieh('aus')}")
+    if n:
+        err(f"nach dem Schlag spielt eine Zieh-/Wegsteck-Animation ({n} Proben)")
+    if h3_zieh("aus") < 5:
+        err("beim Ausrüsten im Stand keine Zieh-Animation")
+
+
+def h3_end_wechsel():
+    sp, fa = h3_zieh("speer"), h3_zieh("fackel")
+    print(f"{TAG} Waffenwechsel: Zieh-Proben Schwert->Speer {sp}, Speer->Fackel {fa}, Fackel->Schwert {h3_zieh('schwert')}")
+    for name, n in (("Schwert->Speer", sp), ("Speer->Fackel", fa), ("Fackel->Schwert", h3_zieh("schwert"))):
+        if n < 8:
+            err(f"Wechsel {name}: keine Wechsel-Animation ({n} Proben)")
+
+
+def h3_end_rolle():
+    log = st.pop("h3", [])
+    t0 = st["rolle_t0"]
+    # erst nach dem Rollen-Ende zählen: erste Probe nach dem langsamsten Moment (Rolle steht/blendet aus), die wieder >= 300 cm/s hat
+    r = [x for x in log if x[0].startswith("rolle")]
+    tief = min(range(len(r)), key=lambda k: r[k][2] if 0.5 < r[k][4] - t0 < 1.3 else 1e9)
+    frei = next((x[4] - t0 for x in r[tief:] if x[2] >= 300), None)
+    print(f"{TAG} Rolle: wieder 3 m/s nach {frei} s; Tempi {[x[2] for x in log]}")
+    if frei is None or frei > 1.2:   # Rolle ~0,75 s + normales Anlaufen bis 3 m/s
+        err(f"nach der Rolle zu lange unbeweglich ({frei} s)")
+
+
+def h3_end_fackel():
+    an = [x[3] for x in st.get("h3", []) if x[0].startswith("zieh") and x[1]]
+    print(f"{TAG} Fackel ziehen: Arm-Drehung während der Zieh-Animation {an}")
+    if not an:
+        err("keine Zieh-Animation beim Fackel-Ziehen")
+    elif max(an) > 0.25:
+        err(f"Fackel-Armdrehung beim Ziehen aktiv (bis {max(an)})")
+
+
+def idle_probe(label):
+    # Ducken im Stand: Fuß links/rechts zum Becken (Figur-Raum vorn/seitlich), Blend-Space-Eingaben
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        ai = body.get_anim_instance()
+        fwd = p.get_actor_forward_vector()
+        right = unreal.Vector(-fwd.y, fwd.x, 0.0)
+        out = []
+        for f in ("foot_l", "foot_r"):
+            d = body.get_socket_location(f) - body.get_socket_location("pelvis")
+            out.append((round(d.x * fwd.x + d.y * fwd.y), round(d.x * right.x + d.y * right.y)))
+        st.setdefault("idle", []).append((label, out, round(ai.get_editor_property("GroundSpeed(Length)"), 1), round(ai.get_editor_property("Direction(Degree)")),
+                                          ai.get_editor_property("Should Move"), round(p.get_velocity().length(), 1)))
+    return fn
+
+
+def idle_end():
+    log = st.pop("idle", [])
+    print(f"{TAG} Ducken im Stand (Schritt, Füße [vorn, seitlich], Tempo, Richtung, soll laufen, echt):")
+    for x in log:
+        print(f"{TAG}   {x}")
+    for ph in ("bloss", "schwert", "schwert_stopp"):
+        v = [x for x in log if x[0].startswith(ph)]
+        if v:
+            span = max(max(abs(a[1][0][0] - b[1][0][0]) for a in v for b in v), max(abs(a[1][1][0] - b[1][1][0]) for a in v for b in v))
+            print(f"{TAG} {ph}: Fuß-Bewegung im Stand {span} cm")
+            if span > 12:
+                err(f"Ducken im Stand ({ph}): Füße laufen ({span} cm), Rückwärts-Schleichen")
+
+
+if PART == "p1_ducken_idle_bew":   # Handtest 3 Punkt 1: geduckt stehen mit Waffe -> lief rückwärts
+    STEPS = [(6.0, setup), (6.5, duck)] + [(7.5 + i / 10.0, idle_probe(f"bloss+{i}")) for i in range(12)] + [(8.8, equip("Weapon_Sword"))] + \
+            [(10.5 + i / 10.0, idle_probe(f"schwert+{i}")) for i in range(12)] + [(11.8, walk_on), (12.8, walk_off)] + \
+            [(13.0 + i / 10.0, idle_probe(f"schwert_stopp+{i}")) for i in range(15)] + [(14.6, idle_end), (14.9, None)]
+    st["walk_min"] = 50
+
+
+def fein(label):
+    def fn():
+        p = pawn()
+        ai = p.get_editor_property("mesh").get_anim_instance()
+        sa = schicht_ai(p.get_editor_property("mesh"))
+        st.setdefault("fein", []).append((label, int(ai.get_editor_property("Is One Handed")), ai.get_editor_property("Current Weapon"), round(ai.get_editor_property("AshWechselZeit"), 2),
+                                          int(ai.get_editor_property("Is In Air")), int(ai.get_editor_property("Is Roll")), sa.get_editor_property("AshHaltung"), int(sa.get_editor_property("AshFackel")),
+                                          int(ai.was_anim_notify_state_active_in_any_state(unreal.AnimNotifyState_TimedParticleEffect))))
+    return fn
+
+
+if PART == "fein_schlag_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (9.0, swing), (9.12, swing_release)] + [(9.0 + i / 20.0, fein(f"{i / 20.0:.2f}")) for i in range(60)] +             [(12.1, lambda: [print(TAG, "fein (t, einh, Waffe, WechselZeit, Luft, Rolle, Haltung, Fackel, Zieh)", x) for x in st.pop("fein")]), (12.4, None)]
+if PART == "h3_schlag_bew":   # Handtest 3 Punkt 5: nach einem Schlag keine Wegsteck-/Zieh-Animation (Ausrüsten im Stand zeigt sie gleich)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword"))] + [(6.5 + i / 10.0, h3_probe("aus")) for i in range(1, 20)] + \
+            [(9.0, swing), (9.12, swing_release)] + [(10.4 + i / 10.0, h3_probe("nach")) for i in range(20)] + [(12.5, h3_end_schlag), (12.8, None)]
+if PART == "h3_wechsel_bew":   # Punkt 3: Wechsel zwischen Waffen zeigt Wegstecken/Ziehen
+    STEPS = [(6.0, setup), (6.1, equip("Weapon_WoodenSpear")), (6.2, equip("Weapon_Torch")), (6.3, equip("Weapon_Sword")),
+             (9.0, reselect("Weapon_WoodenSpear"))] + [(9.0 + i / 10.0, h3_probe("speer")) for i in range(1, 30)] + \
+            [(12.2, lambda: pcm()[1].call_method("TryToSelectHotbarSlot_Server", (9,)))] + [(12.2 + i / 10.0, h3_probe("fackel")) for i in range(1, 30)] + \
+            [(15.4, reselect("Weapon_Sword"))] + [(15.4 + i / 10.0, h3_probe("schwert")) for i in range(1, 30)] + [(18.6, h3_end_wechsel), (18.9, None)]
+if PART == "h3_rolle_bew":   # Punkt 6: nach der Rolle sofort weiterlaufen
+    STEPS = [(6.0, setup), (7.0, lambda: st.update(hold_right=True)), (8.0, lambda: (st.update(rolle_t0=st["t"]), roll())),] + \
+            [(8.0 + i / 20.0, h3_probe("rolle")) for i in range(1, 50)] + [(10.6, lambda: st.update(hold_right=False)), (10.7, h3_end_rolle), (11.0, None)]
+if PART == "h3_fackel_bew":   # Punkt 2: beim Ziehen der Fackel keine Armdrehung (Hand griff durch die Brust)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (7.0, reselect(""))] + \
+            [(9.5, lambda: pcm()[1].call_method("TryToSelectHotbarSlot_Server", (9,)))] + [(9.5 + i / 20.0, h3_probe("zieh")) for i in range(1, 40)] + \
+            [(11.6, h3_end_fackel), (11.9, None)]
+
+
+if PART == "diag_schlag_bew":   # 5: nach einem Schlag Wegsteck-Animation?
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.5, diag("stehen")), (8.6, swing), (8.72, swing_release)] + \
+            [(8.6 + i / 5.0, diag(f"schlag+{i / 5.0:.1f}")) for i in range(1, 16)] + [(11.9, diag_end), (12.2, None)]
+if PART == "diag_wechsel_bew":   # 3: Schwert -> Speer -> Fackel im Stand
+    STEPS = [(6.0, setup), (6.2, equip("Weapon_WoodenSpear")), (6.4, equip("Weapon_Torch")), (6.6, equip("Weapon_Sword")), (8.5, diag("schwert")),
+             (8.6, reselect("Weapon_WoodenSpear"))] + [(8.6 + i / 5.0, diag(f"speer+{i / 5.0:.1f}")) for i in range(1, 13)] + \
+            [(11.2, reselect("Weapon_Sword"))] + [(11.2 + i / 5.0, diag(f"schwert+{i / 5.0:.1f}")) for i in range(1, 13)] + [(13.9, diag_end), (14.2, None)]
+if PART == "diag_rolle_bew":   # 6: nach der Rolle kurz unbeweglich? (rechts halten, rollen, weiter rechts halten)
+    STEPS = [(6.0, setup), (7.0, lambda: st.update(hold_right=True)), (8.0, roll)] + [(8.0 + i / 10.0, diag(f"rolle+{i / 10.0:.1f}")) for i in range(1, 26)] + \
+            [(10.7, lambda: st.update(hold_right=False)), (10.8, diag_end), (11.0, None)]
+if PART == "diag_ducken_bew":   # 1: geduckt gehen ohne/mit Schwert
+    STEPS = [(6.0, setup), (6.5, duck), (7.0, walk_on)] + [(7.6 + i / 10.0, diag(f"bloss+{i / 10.0:.1f}")) for i in range(6)] + [(8.3, walk_off),
+             (8.5, equip("Weapon_Sword")), (10.0, walk_on)] + [(10.6 + i / 10.0, diag(f"schwert+{i / 10.0:.1f}")) for i in range(6)] + \
+            [(11.3, walk_off), (11.4, diag_end), (11.7, None)]
+    st["walk_min"] = 100
 
 
 if PART == "wehrlos_bew":   # Handtest 2 Task 9b: Bandit unter 25 % Leben einmal 4 s betäubt, danach KI wieder an (und Flucht wie bisher)
@@ -1377,8 +1561,8 @@ def fackel_hand(label, need_up=None):
 
 
 if PART == "fackel_bew":   # Handtest 12.10.: Fackel vor sich halten (auch geduckt)
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.0, fackel_hand("Stand", 15.0)), (8.2, walk_on), (9.5, fackel_hand("Gehen", 15.0)),
-             (9.6, walk_off), (9.8, duck), (11.0, fackel_hand("geduckt", 0.0)), (11.2, None)]
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Torch")), (8.8, fackel_hand("Stand", 15.0)), (9.0, walk_on), (10.3, fackel_hand("Gehen", 15.0)),
+             (10.4, walk_off), (10.6, duck), (11.8, fackel_hand("geduckt", 0.0)), (12.0, None)]   # Ziehen ~1,2 s + weiches Einblenden des Arms
 def yaw_mark(key):
     def fn():
         st[key] = pawn().get_actor_rotation().yaw
