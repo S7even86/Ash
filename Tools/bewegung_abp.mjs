@@ -308,7 +308,8 @@ async function bogen_abp() {
   const svi = await info(save);
   const fed = svi.input_pins[0].connected_pins[0].node;
   const fi = await info(fed);
-  if (/BlendListByBool/.test(fed.refPath) && (await call("find_nodes", { graph, title: "Bow_Sprint_MH" })).length) { console.log("ASH-BEW bogen_abp: schon eingebaut"); return; }
+  const fertig = /BlendListByBool/.test(fed.refPath) && (await call("find_nodes", { graph, title: "Bow_Sprint_MH" })).length > 0;
+  if (!fertig) {
   let y = -3000;
   const make = async (type_id) => call("create_node", { graph, type_id, pos: { x: -2600, y: (y += 160) } });
   const out = async n => (await info(n)).output_pins[0].name;
@@ -362,6 +363,22 @@ async function bogen_abp() {
   const gb = await get("AshBogen");
   await link(gb, await info(gb), await out(gb), haupt, hi, "bActiveValue");
   await link(haupt, hi, hi.output_pins[0].name, save, svi, svi.input_pins[0].name);
+  }
+  // Review 13.10. (kritisch): der Bogen-Zweig umging den Montage-Kanal DefaultSlot (Slot_0 speist sonst den Zwischenspeicher) -> Rolle,
+  // Sitzen usw. waren mit Bogen unsichtbar. Eigener DefaultSlot zwischen Bogen-Zweig und Haupt-Weiche (wiederholbar).
+  {
+    const sv = await info(save);
+    const haupt = sv.input_pins[0].connected_pins[0].node;
+    const hi = await info(haupt);
+    const p0 = hi.input_pins.find(p => p.name === "BlendPose_0").connected_pins[0].node;
+    if (!/AnimGraphNode_Slot/.test(p0.refPath)) {
+      const slot = await call("create_node", { graph, type_id: "Animation|Montage|Slot'DefaultSlot'", pos: { x: -2300, y: -3200 } });
+      const sli = await info(slot);
+      await link(p0, await info(p0), (await info(p0)).output_pins[0].name, slot, sli, sli.input_pins[0].name);
+      await link(slot, sli, sli.output_pins[0].name, haupt, await info(haupt), "BlendPose_0");
+      console.log("ASH-BEW bogen_abp: DefaultSlot im Bogen-Zweig eingefügt");
+    }
+  }
   // Werte jedes Bild (eigene Funktion, EventGraph ruft sie nach AshUpdate)
   const fn = { refPath: `${FIGUR}:AshBogenUpdate` };
   if (!(await call("list_graphs", { blueprint })).some(g => g.refPath.endsWith(":AshBogenUpdate"))) await call("add_function_graph", { blueprint, graph_name: "AshBogenUpdate" });
@@ -369,7 +386,8 @@ async function bogen_abp() {
   const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
   await call("write_graph_dsl", { graph: fn, code: `(fn AshBogenUpdate ()
   (bind js ${schicht})
-  (Variables|Default|SetAshBogen (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 4))
+  ; Review 13.10.: in der Luft (Sprung/Fallen) gelten die Paket-Zustände, nicht der Bogen-Satz
+  (Variables|Default|SetAshBogen (and (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 4) (not (Variables|Default|GetIsInAir))))
   (Variables|Default|SetAshBogenZiel (Class|ABPAshJessSchicht|GetShouldAiming :self js))
   (Variables|Default|SetAshBogenSprint (Class|ABPAshJessSchicht|GetIsSprinting :self js))
   (bind d (Math|Rotator|Delta(Rotator) (Pawn|GetBaseAimRotation :self (Animation|TryGetPawnOwner)) (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
@@ -1155,12 +1173,13 @@ if (step === "bogen_drehen") {
   for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   const cm = "(Variables|Character|GetCharacterMovement)";
   await call("write_graph_dsl", { graph: fg, code: `(fn AshBogenDrehen ()
-  (bind bogen (and (Utilities|String|Contains (Utilities|GetObjectName (Variables|State|Interactions|GetUsableItemActor)) "bow") (not (Variables|State|Interactions|GetIsSprinting))))
+  ; Review 13.10.: Drehsperren von AshGASPMove (Drehrate 0: Schlafen, Interaktion, Sperre) gelten auch mit Bogen
+  (bind bogen (and (and (Utilities|String|Contains (Utilities|GetObjectName (Variables|State|Interactions|GetUsableItemActor)) "bow") (not (Variables|State|Interactions|GetIsSprinting)))
+    (> (.yaw (Class|CharacterMovementComponent|GetRotationRate ${cm})) 0.0)))
   (if bogen
     (if (not (Variables|Default|GetAshBogenDreht))
       (Variables|Default|SetAshDrehAltOrient (Class|CharacterMovementComponent|GetOrientRotationtoMovement ${cm}))
       (Variables|Default|SetAshDrehAltWunsch (Class|CharacterMovementComponent|GetUseControllerDesiredRotation ${cm}))
-      (Variables|Default|SetAshTempoAlt (Class|CharacterMovementComponent|GetMaxWalkSpeed ${cm}))
       (Variables|Default|SetAshBogenDreht true)))
   ; Tempo mit Bogen (bogen_lauf_bew 13.10.: 500 cm/s ließ den Fuß 150 % rutschen, Bogen-Laufen ist ~200): Stellknopf AshBogenTempo
   (bind tempo (select (> (Variables|Default|GetAshBogenTempo) 0.0) (Variables|Default|GetAshBogenTempo) 200.0))
@@ -1172,9 +1191,10 @@ if (step === "bogen_drehen") {
   (if (and (not bogen) (Variables|Default|GetAshBogenDreht))
     (Class|CharacterMovementComponent|SetOrientRotationtoMovement (Variables|Default|GetAshDrehAltOrient) ${cm})
     (Class|CharacterMovementComponent|SetUseControllerDesiredRotation (Variables|Default|GetAshDrehAltWunsch) ${cm})
-    ; nur zurücksetzen, wenn noch unser Wert drin steht (Sprint-Beginn setzt ESRPG schon das Sprint-Tempo)
+    ; nur zurücksetzen, wenn noch unser Wert drin steht (Sprint-Beginn setzt ESRPG schon das Sprint-Tempo); Ziel = ESRPGs RunSpeed
+    ; (Review 13.10.: kein gemerkter Wert – der konnte das Sprint-Tempo vom Bild davor sein)
     (if (Math|Float|NearlyEqual(Float) (Class|CharacterMovementComponent|GetMaxWalkSpeed ${cm}) tempo)
-      (Class|CharacterMovementComponent|SetMaxWalkSpeed (Variables|Default|GetAshTempoAlt) ${cm}))
+      (Class|CharacterMovementComponent|SetMaxWalkSpeed (Variables|Settings|Base|GetRunSpeed) ${cm}))
     (Variables|Default|SetAshBogenDreht false)))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log(await call("read_graph_dsl", { graph: fg }));

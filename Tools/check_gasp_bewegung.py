@@ -2089,6 +2089,25 @@ def bogen_figur(label):
     return fn
 
 
+def tempo_ist(label, mindest=None, hoechst=None):
+    def fn():
+        v = pawn().get_editor_property("character_movement").get_editor_property("max_walk_speed")
+        print(f"{TAG} Tempo {label}: MaxWalkSpeed {v:.0f}, AshBogenDreht {pawn().get_editor_property('AshBogenDreht')}")
+        if mindest is not None and v < mindest:
+            err(f"Tempo {label}: {v:.0f} < {mindest}")
+        if hoechst is not None and v > hoechst:
+            err(f"Tempo {label}: {v:.0f} > {hoechst}")
+    return fn
+
+
+def dreht_ist(label, want):
+    def fn():
+        d = pawn().get_editor_property("AshBogenDreht")
+        if d != want:
+            err(f"{label}: AshBogenDreht {d}, erwartet {want}")
+    return fn
+
+
 def seit_frei():
     # seitwärts (rechts) in die freieste Richtung: Blick 90° links davon (13.10.: side_on lief in einen Banditen)
     frei_on()
@@ -2128,8 +2147,12 @@ def gier_pruefen(label, folgen):
 
 
 if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera (≤ 0,6 s), Schwert -> nicht (Review Focus 1)
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (8.8, gier_pruefen("Bogen", True)),
-             (9.0, equip("Weapon_Sword")), (10.6, gier_merken("gier0")), (10.7, kamera_drehen(90.0)), (11.3, gier_pruefen("Schwert", False)), (11.5, None)]
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (8.8, gier_pruefen("Bogen", True)), (8.85, tempo_ist("Bogen", hoechst=250)),
+             (8.9, frei_on), (9.0, sprint_on), (9.9, dreht_ist("Sprint mit Bogen", False)), (9.95, tempo_ist("Sprint mit Bogen", mindest=450)),
+             (10.0, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.05, lambda: st.update(sprint=False)), (10.8, dreht_ist("nach dem Sprint", True)),
+             (10.85, tempo_ist("nach dem Sprint", hoechst=250)),
+             (11.0, equip("Weapon_Sword")), (12.6, gier_merken("gier0")), (12.7, kamera_drehen(90.0)), (13.3, gier_pruefen("Schwert", False)),
+             (13.35, tempo_ist("Schwert", mindest=450)), (13.5, None)]
 def rechte_taste(release):
     # wie die rechte Maustaste: Manager-Server-Weg TryHotbarSlotSubInteraction_Server(Release, Slot des gewählten Platzes)
     def fn():
@@ -2162,7 +2185,9 @@ if PART == "bogen_ziel_bew":   # Task 5: rechte Taste halten = zielen, loslassen
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, ziel_ist("vorher", False)), (8.3, rechte_taste(False)), (9.3, ziel_ist("gedrückt", True)),
              (9.4, arm_kuerzer("vorher", "gedrückt")), (9.5, rechte_taste(True)), (10.0, ziel_ist("losgelassen", False)), (10.1, rechte_taste(True)),
              (10.5, ziel_ist("2x losgelassen", False)), (10.6, duck), (11.4, rechte_taste(False)), (12.2, ziel_ist("geduckt gedrückt", True)),
-             (12.2, bogen_figur("geduckt zielen")), (12.3, rechte_taste(True)), (12.8, ziel_ist("geduckt losgelassen", False)), (13.0, None)]
+             (12.2, bogen_figur("geduckt zielen")), (12.25, arm_kuerzer("vorher", "geduckt gedrückt")),
+             (12.26, lambda: None if pawn().get_editor_property("mesh").get_anim_instance().get_editor_property("AshBogenZiel") else err("geduckt: AshBogenZiel aus")),
+             (12.3, rechte_taste(True)), (12.8, ziel_ist("geduckt losgelassen", False)), (13.0, None)]
 def montage_anim():
     ai = pawn().get_editor_property("mesh").get_anim_instance()
     m = ai.get_current_active_montage() if ai else None
@@ -2214,6 +2239,27 @@ if PART == "bogen_schuss_bew":   # Task 6: zielen, spannen (Bow_St_Spannen_MH), 
              (6.5, equip("Weapon_Bow")), (8.2, frei_on), (8.25, lambda: st.update(sprint=False)), (8.3, rechte_taste(False)), (9.0, pfeile_zaehlen("pf0")),
              (9.1, links(False)), (9.6, montage_ist("spannen", "Bow_St_Spannen_MH")), (11.8, links(True)), (12.0, montage_ist("loslassen", "Bow_St_Shoot_Light_MH")),
              (12.05, pfeil_geflogen), (12.5, rechte_taste(True)), (12.8, None)]
+def becken_hoehe(key):
+    # Becken über dem Fuß der Kapsel (Welt): Rolle mit Bogen muss tief gehen (Review 13.10.: Bogen-Weiche umging DefaultSlot)
+    def fn():
+        p = pawn()
+        z = p.get_editor_property("mesh").get_socket_location("pelvis").z - (p.get_actor_location().z - p.capsule_component.get_scaled_capsule_half_height())
+        st.setdefault(key, []).append(z)
+    return fn
+
+
+def rolle_tief():
+    ruhe, rolle = min(st["b_ruhe"]), min(st["b_rolle"])
+    print(f"{TAG} Rolle mit Bogen: Becken in Ruhe {ruhe:.0f} cm, tiefste in der Rolle {rolle:.0f} cm")
+    if rolle > ruhe - 25.0:
+        err(f"Rolle mit Bogen nicht sichtbar (Becken {rolle:.0f} statt deutlich unter {ruhe:.0f} cm)")
+
+
+if PART == "bogen_rolle_bew":   # Review 13.10. kritisch: Ganzkörper-Montagen (DefaultSlot) auch mit Bogen in der Hand
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, frei_on), (8.05, lambda: st.update(sprint=False))] + [(8.2 + i * 0.05, becken_hoehe("b_ruhe")) for i in range(4)] + \
+            [(8.5, roll)] + [(8.55 + i / 30.0, becken_hoehe("b_rolle")) for i in range(25)] + [(9.5, rolle_tief), (9.8, None)]
+
+
 if PART == "bogen_lauf_bew":   # Task 3: mit Bogen seitwärts gehen -> Bogen-Satz aktiv, Standfuß rutscht wenig
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, seit_frei)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
 if PART == "bogen_bild_bew":   # Kontrollbilder: Bogen bereit im Stand und seitwärts gehend (Kamera von vorn-links)
