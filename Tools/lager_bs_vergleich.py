@@ -10,7 +10,7 @@ import unreal
 
 TAG = "[BSV]"
 ZIEL = "/Game/Sichtung/Bewegung_Vergleich"
-TEMPO = {"Idle": 0, "Walk": 150, "Jog": 300, "Run": 450, "Sprint": 650}
+TEMPO = {"Idle": 0, "Walk": 150, "Jog": 300, "Run": 450, "Sprint": 650, "Crouch": 150}
 GRAD = {"F": 0, "FL": -45, "FR": 45, "L": -90, "R": 90, "BL": -135, "BR": 135, "B": 180}
 
 G = "/Game/Vendor/Animations"
@@ -48,7 +48,14 @@ PAKETE = {
     "OpenWorldAnimset": {"Idle": {"F": f"{A}/Idles/Anim_Idle"}, "Walk": {"F": f"{A}/Walk/Anim_WalkFwd"},
                          "Jog": {"F": f"{A}/Jog/Anim_Jog"}, "Sprint": {"F": f"{A}/Sprint/Anim_Sprint"}},
 }
-ORDNER = {"GASP": G, "MCO_Mocap_Basics": C}
+# Test-Blend-Spaces GASP (13.10.): Tempo je Gangart = gemessener Wurzelweg der Vorwärts-Animation
+PAKETE["GASP_Bewegung"] = {"Idle": {"F": "M_Neutral_Stand_Idle_Loop"}, "Walk": gasp("Walk"), "Run": gasp("Run"),
+                           "Sprint": {"F": "M_Neutral_Sprint_Loop_F", "FL": "M_Neutral_Sprint_Loop_FL", "FR": "M_Neutral_Sprint_Loop_FR"}}
+PAKETE["GASP_Schleichen"] = {"Idle": {"F": "M_Neutral_Crouch_Idle_Loop"}, "Crouch": gasp("Crouch")}
+MESSEN = {"GASP_Bewegung", "GASP_Schleichen"}
+if len(__import__("sys").argv) > 1:
+    PAKETE = {k: v for k, v in PAKETE.items() if k in __import__("sys").argv[1:]}
+ORDNER = {"GASP": G, "GASP_Bewegung": G, "GASP_Schleichen": G, "MCO_Mocap_Basics": C}
 
 ar = unreal.AssetRegistryHelpers.get_asset_registry()
 eal = unreal.EditorAssetLibrary
@@ -64,6 +71,11 @@ def finde(name, ordner):
     return None
 
 
+def tempo(seq):
+    # cm/s aus dem Wurzelweg (Rohdaten, Force Root Lock wirkt hier nicht)
+    return wurzelweg(seq) / unreal.AnimationLibrary.get_sequence_length(seq)
+
+
 def wurzelweg(seq):
     t = unreal.AnimationLibrary.get_sequence_length(seq)
     a = unreal.AnimationLibrary.get_bone_pose_for_time(seq, "root", 0.0, False).translation
@@ -74,15 +86,22 @@ def wurzelweg(seq):
 bericht = []
 for paket, art in PAKETE.items():
     proben = []   # (seq, grad, tempo)
+    tp = dict(TEMPO)
+    if paket in MESSEN:
+        for gang, richtungen in art.items():
+            f = finde(richtungen["F"], ORDNER[paket]) if gang != "Idle" else None
+            if f and tempo(f) > 20:   # sonst Nennwert behalten
+                tp[gang] = round(tempo(f))
+        bericht.append(f"{paket} Tempo {tp}")
     for gang, richtungen in art.items():
         for r, name in richtungen.items():
             s = finde(name, ORDNER.get(paket, "/Game"))
             if not s:
                 bericht.append(f"{paket}: fehlt {name}")
                 continue
-            proben.append((s, GRAD[r], TEMPO[gang]))
+            proben.append((s, GRAD[r], tp[gang]))
             if r == "B":
-                proben.append((s, -180, TEMPO[gang]))
+                proben.append((s, -180, tp[gang]))
     # Stehen über die ganze Richtungsbreite
     idle = [p for p in proben if p[2] == 0]
     if idle:
@@ -107,7 +126,8 @@ for paket, art in PAKETE.items():
         f.set_editor_property("target_skeleton", sk)
         bs = unreal.AssetToolsHelpers.get_asset_tools().create_asset(f"BS_Vergleich_{paket}", ZIEL, unreal.BlendSpace, f)
     ps = list(bs.get_editor_property("blend_parameters"))
-    for i, (n, lo, hi, g) in enumerate((("Richtung", -180.0, 180.0, 8), ("Tempo", 0.0, 650.0, 13))):
+    hoch = float(max(650, max(p[2] for p in proben) + 50)) if paket not in MESSEN else float(-(-max(p[2] for p in proben) * 1.1 // 50) * 50)
+    for i, (n, lo, hi, g) in enumerate((("Richtung", -180.0, 180.0, 8), ("Tempo", 0.0, hoch, int(hoch // 50)))):
         ps[i].set_editor_property("display_name", n)
         ps[i].set_editor_property("min", lo)
         ps[i].set_editor_property("max", hi)
