@@ -265,3 +265,4 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 | `Vendor/ModernRPG` (nur Sword-Aktionen + UE5-Skelett) | Modern RPG Bundle v6.1, `F:/UnrealAssets/Templates/` | ❓ kein Kaufnachweis | Sichtung Ziehen (`MM_Sword_Equip/Unequip`, auch additiv) |
 | `Vendor/SurvivalGameKitV2` (nur `A_Equip_*` + Skelett) | Survival Game Kit V2, `F:/UnrealAssets/Templates/` | ❓ kein Kaufnachweis | Sichtung Ziehen (Axt, Gegenstand) |
 | `Vendor/SmartAI` (nur Equip + Skelett) | SGK-Kit SmartAI, `I:/Templates/SGKkit` | ❓ kein Kaufnachweis | Sichtung Ziehen (`A_Equip_01`, Hammer-Montagen) |
+| `MovementAnimsetPro` (Lager-Wurzel, nicht `Vendor`) | Kubold Movement Animset Pro, Platte `I:/UnrealAssets/Animations/MovementAnimsetPro` (385 Animationen + 2 Blend Spaces; Skelett fehlte -> Kopie des UE4-Mannequin-Skeletts, kompatibel mit `SK_AS_Player`) | ❓ kein Kaufnachweis (Fab-Prüfung 12.10.: 69,02 €) | Sichtung Grundbewegung „wie Crimson Desert“ (13.10.) |
