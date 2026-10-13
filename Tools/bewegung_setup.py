@@ -1211,6 +1211,7 @@ if PART == "ducken_tempo":
 # das Rutschen wurde schlimmer (82 %); gemessen bleibt das Standfuß-Rutschen der normalen Ducken-Animation bis 326 cm/s fast gleich
 # (190: 133, 326: 130 cm/s) -> „echtes Tempo 190“ war ein Messfehler. Stand: normale Probe 326, keine schnellen Kopien (DUCK_SCHNELL ==
 # DUCK_NATUR). Schnelle Kopien nur, wenn DUCK_SCHNELL > DUCK_NATUR. Tempo der Figur: BP_AshPlayerCharacter.AshDuckSprintTempo = DUCK_SCHNELL
+KOPF_OBEN = False   # Stellknopf: True = Werkzeuge mit dem Kopf oben in der Gürtelschlaufe
 DUCK_NATUR, DUCK_SCHNELL = 326.0, 326.0   # Stellknöpfe
 if PART == "ducken_schnell":
     out = []
@@ -1431,7 +1432,8 @@ if PART == "halter_lage":
         if mitte.dot(achse) < 0:
             achse = achse * -1.0
         lage = MM.compose_transforms(t, MM.invert_transform(unreal.Transform(unreal.Vector(0, 0, 0), MM.make_rot_from_x(achse), unreal.Vector(1, 1, 1))))
-        if any(w in n for w in ("Hatchet", "Pickaxe", "Hammer", "Mallet")) and ART.get(k) == 1:
+        # S7even 13.10.: Werkzeuge mit dem Stiel nach oben (Griff an der Hüfte, Kopf unten) -> Kopf-oben-Regel aus
+        if KOPF_OBEN and any(w in n for w in ("Hatchet", "Pickaxe", "Hammer", "Mallet")) and ART.get(k) == 1:
             # Werkzeug in der Gürtelschlaufe (13.10.): Kopf oben am Sockel, Stiel hängt nach unten -> lange Seite gegen den Pfeil (−X),
             # dann um die Länge Griff→Kopf entlang +X schieben, damit der Kopf am Sockel sitzt
             ecken = [MM.transform_location(t, unreal.Vector(x, y, z)) for x in (box.min.x, box.max.x) for y in (box.min.y, box.max.y) for z in (box.min.z, box.max.z)]
