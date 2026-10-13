@@ -1721,3 +1721,97 @@ if PART == "bogen_pruefen":
     if abs(pn - pj) > 12.0 or bn < -2.0 or bn > 6.0:   # Bogen-Stand ist leicht gebeugt -> 12 cm Spiel
         fail("Umrechnung: Becken oder Fuß falsch")
     print(TAG, "bogen_pruefen OK", len(BOGEN_ANIMS))
+_RICHTUNG = {"F": 0.0, "45R": 45.0, "90R": 90.0, "135R": 135.0, "B": 180.0, "45L": -45.0, "90L": -90.0, "135L": -135.0}
+_AIMPOS = {"CC": (0, 0), "45U": (0, 45), "90U": (0, 90), "45D": (0, -45), "90D": (0, -90), "45L": (-45, 0), "90L": (-90, 0), "45R": (45, 0), "90R": (90, 0),
+           "90L45U": (-90, 45), "90L90U": (-90, 90), "90L45D": (-90, -45), "90L90D": (-90, -90),
+           "90R45U": (90, 45), "90R90U": (90, 90), "90R45D": (90, -45), "90R90D": (90, -90)}
+
+
+def fuss_tempo(seq):
+    # Bodentempo einer Animation ohne Wurzelbewegung: Standfuß (tieferer Fußballen) gleitet im Komponenten-Raum rückwärts -> Median seiner
+    # waagerechten Geschwindigkeit (cm/s)
+    L, n = seq.get_play_length(), 60
+    v = []
+    for i in range(n):
+        t0, t1 = L * i / n, L * (i + 1) / n
+        f = min(("ball_l", "ball_r"), key=lambda b: component_z(seq, b, t0))
+        a, b = cs_xf(seq, f, t0).translation, cs_xf(seq, f, t1).translation
+        v.append(((b.x - a.x) ** 2 + (b.y - a.y) ** 2) ** 0.5 / (t1 - t0))
+    v.sort()
+    return v[len(v) // 2]
+
+
+if PART == "bogen_misch":
+    # BS_AshBogen_St/Cr: Kopie von BS_AshDucken_BH (Achsen Richtung/Tempo, Raster), Proben neu: Stehen bei -180/-90/0/90/180, Gehen/Laufen je
+    # 8 Richtungen (B auch bei -180). AO_AshBogen_St/Cr: Aim Offset (Gier/Neigung ±90) aus den 17 Ziel-Posen, additiv (Mesh Space) zu Aim_CC.
+    # Danach jeden Mischraum einmal im Editor öffnen und speichern (Blend-Space-Python-Falle).
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    out = []
+    for h in ("St", "Cr"):
+        a = lambda n: unreal.load_asset(f"{BOGEN}/Bow_{h}_{n}_MH")
+        tempo = {g: round(sum(fuss_tempo(a(f"{g}_{r}")) for r in ("F", "B", "90L", "90R")) / 4.0) for g in ("Walk", "Run")}
+        ziel = f"{B}/BS_AshBogen_{h}"
+        if eal.does_asset_exist(ziel):
+            eal.delete_asset(ziel)
+        eal.duplicate_asset(f"{B}/BS_AshDucken_BH", ziel)
+        bs = unreal.load_asset(ziel)
+        smp = []
+        def probe(anim, x, y):
+            s_ = unreal.BlendSample()
+            s_.set_editor_property("animation", anim)
+            s_.set_editor_property("sample_value", unreal.Vector(x, y, 0))
+            s_.set_editor_property("rate_scale", 1.0)
+            smp.append(s_)
+        for x in (-180.0, -90.0, 0.0, 90.0, 180.0):
+            probe(a("Idle01"), x, 0.0)
+        for g in ("Walk", "Run"):
+            for r, x in _RICHTUNG.items():
+                probe(a(f"{g}_{r}"), x, tempo[g])
+            probe(a(f"{g}_B"), -180.0, tempo[g])
+        bs.modify()
+        bs.set_editor_property("sample_data", smp)
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        # Aim Offset
+        cc = a("Aim_CC")
+        for k in _AIMPOS:
+            s = a(f"Aim_{k}")
+            s.set_editor_property("additive_anim_type", unreal.AdditiveAnimationType.AAT_ROTATION_OFFSET_MESH_SPACE)
+            s.set_editor_property("ref_pose_type", unreal.AdditiveBasePoseType.ABPT_ANIM_FRAME)
+            s.set_editor_property("ref_pose_seq", cc)
+            s.set_editor_property("ref_frame_index", 0)
+            eal.save_loaded_asset(s, only_if_is_dirty=False)
+        ao_p = f"{B}/AO_AshBogen_{h}"
+        if eal.does_asset_exist(ao_p):
+            eal.delete_asset(ao_p)
+        fac = unreal.AimOffsetBlendSpaceFactoryNew()
+        fac.set_editor_property("target_skeleton", cc.get_editor_property("skeleton"))
+        ao = at.create_asset(f"AO_AshBogen_{h}", B, unreal.AimOffsetBlendSpace, fac)
+        par = list(ao.get_editor_property("blend_parameters"))
+        for i, nm in ((0, "Yaw"), (1, "Pitch")):
+            par[i].set_editor_property("display_name", nm)
+            par[i].set_editor_property("min", -90.0)
+            par[i].set_editor_property("max", 90.0)
+            par[i].set_editor_property("grid_num", 4)
+        ao.set_editor_property("blend_parameters", par)
+        smp = []
+        for k, (x, y) in _AIMPOS.items():
+            probe(a(f"Aim_{k}"), float(x), float(y))
+        ao.modify()
+        ao.set_editor_property("sample_data", smp)
+        eal.save_loaded_asset(ao, only_if_is_dirty=False)
+        out.append((h, tempo, len(bs.get_editor_property("sample_data")), len(ao.get_editor_property("sample_data"))))
+    print(TAG, "bogen_misch", out)
+if PART == "bogen_misch_pruefen":
+    for h in ("St", "Cr"):
+        for n, want in ((f"BS_AshBogen_{h}", 23), (f"AO_AshBogen_{h}", 17)):
+            x = unreal.load_asset(f"{B}/{n}")
+            if not x or len(x.get_editor_property("sample_data")) != want:
+                fail(f"FEHLT/falsch {n}: {len(x.get_editor_property('sample_data')) if x else 'fehlt'} statt {want} Proben")
+    print(TAG, "bogen_misch_pruefen OK")
+if PART == "bogen_tempo_probe":   # Gegenprobe der Fuß-Messung an einer Animation mit bekanntem Tempo (Paket-Ducken vorwärts, Probe 326)
+    print(TAG, "Gegenprobe Crouch_F", round(fuss_tempo(unreal.load_asset(f"{MH}/AS_BH_Crouch_F_Seq_MH"))), "Jog_F",
+          round(fuss_tempo(unreal.load_asset(f"{MH}/AS_BH_Jog_F_Seq_MH"))) if eal.does_asset_exist(f"{MH}/AS_BH_Jog_F_Seq_MH") else "-")
+    for h in ("St", "Cr"):   # oberhalb der Lauf-Probe schneller abspielen statt rutschen
+        bs = unreal.load_asset(f"{B}/BS_AshBogen_{h}")
+        bs.set_editor_property("axis_to_scale_animation", unreal.BlendSpaceAxis.BSA_Y)
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
