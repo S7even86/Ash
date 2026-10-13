@@ -134,3 +134,23 @@ Reihenfolge wie im Entwurf A → B → C → D, dazwischen die Halterungen. Der 
 Messmethode für 1–4 (fremde-spiele-analyse §4): kurze Kampfszenen (≥ 60 fps) aus Crimson Desert / Where Winds Meet und Ash
 aufnehmen, Claude zerlegt sie Bild für Bild (Treffer-Stocken, Kamerawackeln, Abbruch-Zeitpunkt, Kombo-Abstand, Block-Fenster).
 Szenenliste offen.
+
+**Abgleich 13.10. vormittags** (Vormerkungen S7even in `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md` + offene Punkte aus dem
+Chat „Offen“, Handtests 07.10. / `week-08-checkliste.md`):
+
+| Punkt | Herkunft | Stand / Schritt |
+|---|---|---|
+| Holster und Rückenslot | Vormerkung 1 | **gebaut** 13.10. nachts (H) |
+| Geduckt sprinten = schneller schleichen (Paket-Animationen) | Vormerkung 2 | offen → A-Nachtrag (Paket hat `Crouch` + `Crouch_Slow`) |
+| Anleitung Animationen bearbeiten/austauschen inkl. Notifies | Vormerkung 3 | **geschrieben**: `docs/anleitungen/editor-einstellungen.md` §42 (42.1–42.7) |
+| Eigene Ernte-Animationen Axt/Spitzhacke | Vormerkung 4 | **B** (Vorschlag `2026-10-13-teilprojekt-b-vorschlag.md`: Wood-Chopping, Mining) |
+| Kampf flüssiger (Übergänge, Blenden, Kombo-Fluss, Trefferpausen) | Vormerkung 5 | teils (Ausblenden 0,5 s, Eingabe merken grün); Rest **D** (Wumms zuerst) |
+| Messer- und Stein-Haltung in der Hand | Offen, Handtest 07.10. | offen → C (Haltung 3 / ESRPG-Arme ersetzen) |
+| Eigene Messer-Hieb-Animation | Offen | offen → C/D (Paket hat keine eigene Messer-Reihe; 1H-Angriffe prüfen) |
+| Seitrolle mit Lock-on verändert den Abstand | Offen, Kampf-Seite Gruppe 5 „nok“ | offen → C (Messung `Tools/check_dodge_release.py`) |
+| Banditen-Ausholen mit Ton/Animation | Offen (g5) | offen → D |
+| Bogensehne bewegt sich nicht | Offen | offen → C (Bogen aus Paketen) |
+| Rollen-Feinschliff (Ausblenden/Länge) | Offen + Schlussprüfung Handtest 2/3 | Handtest; Prüfung misst Rolle + Gehen zusammen |
+
+Überschneidung gefunden: `Tools/ash_tables/apply_combat_anims.py` (Offen, 07.10.) hätte Rolle und Treffer-Reaktionen auf die alten
+Animationen zurückgesetzt – seit 13.10. gesperrt (Hinweis im Skript), Quelle ist `bewegung_setup.py aktionen`.

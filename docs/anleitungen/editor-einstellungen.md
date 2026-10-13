@@ -1022,7 +1022,7 @@ Erst überlegen, **was** sich verschieben soll. Oft ist der Sockel gar nicht die
 - Auch die Lage an den Halterungen ändert sich mit, denn sie wird aus der Lage in der Hand berechnet.
 - Nach dem Ändern deshalb kurz alle Waffen in der Hand ansehen.
 
-### 42.7 Animation austauschen: umrechnen und in die Tabelle einhängen
+### 42.6 Animation austauschen: umrechnen und in die Tabelle einhängen
 
 Paket-Animationen gehören zum Paket-Skelett (Mannequin). Auf der Figur spielen sie erst, wenn sie auf das MetaHuman **umgerechnet** sind.
 
@@ -1064,7 +1064,7 @@ Schwung-Moment.
 einem Austausch deshalb Claude sagen „Zeile X spielt jetzt Datei Y“. Er trägt es in die Liste ein und lässt die Prüfungen laufen
 (Kombo, Treffer, Rolle).
 
-### 42.6 Was du besser Claude machen lässt
+### 42.7 Was du besser Claude machen lässt
 
 - Viele Animationen auf einmal umrechnen oder eine neue Handlung anlegen (neue Tabellenzeile, neue Logik).
 - Tempo oder Ausblenden einer Tabellenzeile ändern. Das setzen Skripte, z. B. 0,5 s Ausblenden bei Angriffen oder eine eigene Kopie der

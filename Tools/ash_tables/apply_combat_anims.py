@@ -9,6 +9,9 @@ import csv
 import io
 import unreal
 
+# 13.10.: ABGELÖST. Ash_Dodge_Roll und Ash_HitReact_F/B/L/R schreibt seit Teilprojekt A / Handtest 2 Tools/bewegung_setup.py aktionen
+# (Paket-Animationen aus Bewegung/MH, eigene Rollen-Kopie). Ein Lauf hier setzte sie auf die alten Animationen (Roll_MH, Ninja…) zurück.
+raise RuntimeError("ASH-ANIMTAB: veraltet – Rolle und Treffer-Reaktionen setzt Tools/bewegung_setup.py aktionen")
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH-ANIMTAB: Play läuft – erst beenden")
 LIB = unreal.DataTableFunctionLibrary
