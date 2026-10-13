@@ -933,13 +933,31 @@ Die Platz-Sockel `AshHalter_HuefteL`, `AshHalter_HuefteR` und `AshHalter_Ruecken
 | Wie stark die Hand zur Hüft-Halterung gezogen wird | dort `HueftIK` | 1,0 (0 = aus, dann greift die Hand an den Rücken wie im Paket) |
 | Welcher Gegenstand wohin kommt | `ArtNamen`/`ArtWerte` (1 Hüfte, 2 Rücken, 3 Fackel = nie am Körper), Quelle: Liste `ART` in `Tools/bewegung_setup.py` | |
 
-**Neuer Gegenstand soll an den Körper:**
-1. Er braucht einen eigenen Gegenstands-Blueprint mit dem Bauteil **AshMesh** (Muster „Gegenstands-BPs“, §34).
-2. Claude trägt ihn in `ART` ein und lässt `halterung_daten`, `halter_lage` und `halter_item_sockel` laufen (legt seine Sockel an).
+**Neuer Gegenstand soll an den Körper:** siehe 41.3.
 
 **Einstellung „Waffen am Körper zeigen“:**
 - Sie wird im Einstellungs-Spielstand gespeichert (Feld `AshShowHolster`) und gilt nur für diesen Rechner.
 - Die Zeile im Einstellungsfenster fehlt noch, die baut der Menü-Chat. Bis dahin ist sie über `BFL_AshSettings.SetShowHolster` schaltbar.
+
+### 41.3 Neue Waffe einführen: fester Ablauf (S7even 13.10.)
+
+Jede neue Waffe und jedes neue Werkzeug geht durch diese Schritte. Claude erledigt die Bau-Schritte von sich aus und fragt dich nur
+nach Schritt 3 und 6.
+
+1. **Gegenstands-Blueprint** mit dem Bauteil **AshMesh**: Modell und Griff in der Hand (§34). Claude: `Tools/item_bps_plan.py` +
+   `setup_item_bps.py`.
+2. **Halterung festlegen:** Hüfte, Rücken oder nie am Körper (Liste `ART`). Claude lässt laufen: `halterung_daten`, `halter_lage`,
+   `halter_item_sockel`. Damit entstehen die neuen Sockel `AshHalter_L_/R_<Name>` bzw. `AshHalter_Ruecken_<Name>`.
+3. **Du: Sockel ausrichten** (§41.1). Claude nennt dir dafür die Sockel-Namen und das Modell für *Add Preview Asset*.
+4. **Animationen** (Claude):
+   - Haltung einhändig/zweihändig.
+   - Angriffs-Zeilen (Kombo 1–3, aus dem Lauf, Hinrichtung vorn/hinten, Schleichangriff), wenn nötig mit eigener Kopie.
+   - Marken übertragen (Treffer, Kombo-Fenster, Zustände).
+   - Zieh- und Wegsteck-Bewegung und den Griff in der Hand prüfen.
+5. **Werte, Symbol, Rezept** (Claude): Waffenwerte, Bild, Herstellung.
+6. **Prüfen:** Claude lässt die Halterungs- und Kombo-Prüfungen mit der neuen Waffe laufen. Du bekommst Punkte für den nächsten Handtest.
+
+Nach dem Slice ändert sich Schritt 2/3: Dann gibt es nur noch drei Platz-Sockel am Körper und einen Sockel „Halter“ am Modell der Waffe.
 
 ## 42. Animationen anpassen, Sockel verschieben, Notifies bearbeiten (Schaden, Geräusche …) (13.10.)
 
