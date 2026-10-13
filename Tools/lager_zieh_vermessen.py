@@ -4,7 +4,7 @@
 #   -script="G:/Game/Tools/lager_zieh_vermessen.py" -unattended -nullrhi
 import unreal
 
-PFADE = ["/Game/EssentialSwordShieldAnimationPack", "/Game/Vendor/FlexibleCombatSystem", "/Game/Vendor/OpenWorldLocomotion", "/Game/Vendor/SimpleSurvivalAnimationPack"]
+PFADE = ["/Game/Vendor/SwordAnimsetPro", "/Game/Vendor/SnSAnimsetPro", "/Game/Vendor/ModernRPG", "/Game/Vendor/SurvivalGameKitV2", "/Game/Vendor/SmartAI", "/Game/Vendor/EssentialSwordShieldAnimationPack", "/Game/Vendor/FlexibleCombatSystem", "/Game/Vendor/OpenWorldLocomotion", "/Game/Vendor/SimpleSurvivalAnimationPack"]
 WORTE = ("draw", "sheath", "pullout", "putaway", "equip", "holster")
 AL, MM = unreal.AnimationLibrary, unreal.MathLibrary
 out = []
@@ -21,7 +21,7 @@ reg = unreal.AssetRegistryHelpers.get_asset_registry()
 for pfad in PFADE:
     for ad in reg.get_assets_by_path(pfad, recursive=True):
         n = str(ad.asset_name)
-        if str(ad.asset_class_path.asset_name) != "AnimSequence" or not any(w in n.lower().replace("_", "") for w in WORTE):
+        if str(ad.asset_class_path.asset_name) != "AnimSequence" or "Additive" in n or not any(w in n.lower().replace("_", "") for w in WORTE):
             continue
         seq = unreal.load_asset(str(ad.package_name))
         L = seq.get_play_length()

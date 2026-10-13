@@ -260,3 +260,8 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 | Lager-Ordner | Quelle | Stand | Verwendet für |
 |---|---|---|---|
 | `Vendor/EssentialSwordShieldAnimationPack` | Essential Sword & Shield Animations v1.05.1, Platte `F:/UnrealAssets/Animations/` (gleiches Paket wie im WeTransfer-Archiv mit Raubkopie-Marke) | ❓ kein Kaufnachweis – vor Release kaufen oder ersetzen | Ziehen/Wegstecken Hüfte + Rücken (`SSH_Sword_Unsheathe_Hip` u. a.) |
+| `Vendor/SwordAnimsetPro` | Kubold Sword Animset Pro, Platte `F:/UnrealAssets/Animations/SwordAnimsetPro` | ❓ kein Kaufnachweis | Sichtung Ziehen (`Sword1h_Equip/Holster`) |
+| `Vendor/SnSAnimsetPro` | Kubold Sword & Shield Animset Pro, Platte `F:/UnrealAssets/Sword _amp; Shield Animset Pro` | ❓ kein Kaufnachweis | Sichtung Ziehen (`Sword_Equip/Holster`) |
+| `Vendor/ModernRPG` (nur Sword-Aktionen + UE5-Skelett) | Modern RPG Bundle v6.1, `F:/UnrealAssets/Templates/` | ❓ kein Kaufnachweis | Sichtung Ziehen (`MM_Sword_Equip/Unequip`, auch additiv) |
+| `Vendor/SurvivalGameKitV2` (nur `A_Equip_*` + Skelett) | Survival Game Kit V2, `F:/UnrealAssets/Templates/` | ❓ kein Kaufnachweis | Sichtung Ziehen (Axt, Gegenstand) |
+| `Vendor/SmartAI` (nur Equip + Skelett) | SGK-Kit SmartAI, `I:/Templates/SGKkit` | ❓ kein Kaufnachweis | Sichtung Ziehen (`A_Equip_01`, Hammer-Montagen) |
