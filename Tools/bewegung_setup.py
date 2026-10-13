@@ -1725,10 +1725,24 @@ if PART == "bogen_umrechnen":
     res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, bmesh, mh_mesh, unreal.load_asset(B + "/RTG_AshBogen_To_MH"), "", "", "", "_MH", BOGEN, False, False, True)
     unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
     print(TAG, "bogen_umrechnen", len(res), "von", len(BOGEN_ANIMS))
+def wurzel_weg(seq):
+    # Weg des Wurzelknochens über die ganze Animation (cm); Bogen-Lauf-Animationen sind nicht in place
+    AL = unreal.AnimationLibrary
+    a = AL.get_bone_pose_for_time(seq, "root", 0.0, False).translation
+    b = AL.get_bone_pose_for_time(seq, "root", seq.get_play_length(), False).translation
+    return (b - a).length()
+
+
 if PART == "bogen_pruefen":
     fehlt = [p.split("/")[-1] for p in BOGEN_ANIMS if not eal.does_asset_exist(f"{BOGEN}/{p.split('/')[-1]}_MH")]
     if fehlt:
         fail(f"FEHLT {len(fehlt)}: {fehlt[:6]}")
+    # S7even 13.10. (Video): Lauf-Animationen des Pakets wandern mit dem Wurzelknochen (nicht in place) -> ohne Root Lock lief das Modell
+    # aus der Kapsel und sprang zurück. Alle Animationen mit Wurzelweg brauchen force_root_lock.
+    los = [p.split("/")[-1] for p in BOGEN_ANIMS if not unreal.load_asset(f"{BOGEN}/{p.split('/')[-1]}_MH").get_editor_property("force_root_lock")
+           and wurzel_weg(unreal.load_asset(f"{BOGEN}/{p.split('/')[-1]}_MH")) > 5.0]
+    if los:
+        fail(f"Wurzel wandert ohne Root Lock: {len(los)} {los[:5]}")
     jess = unreal.load_asset("/Game/Ash/Characters/Animations/Retargeted/A_Jess_Idle_MH")
     (pj, _bj), (pn, bn) = measure(jess), measure(unreal.load_asset(f"{BOGEN}/Bow_St_Idle01_MH"))
     print(TAG, f"Bogen-Stand: Becken Jess {pj:.1f} / Bogen {pn:.1f} cm, Fußballen {bn:.1f} cm")
@@ -1945,3 +1959,31 @@ if PART == "bogen_additiv":   # nach neuem Umrechnen: Ziel-Posen wieder additiv 
             eal.save_loaded_asset(s, only_if_is_dirty=False)
             n += 1
     print(TAG, "bogen_additiv", n)
+
+
+if PART == "bogen_wurzel":
+    # Root Lock für alle Bogen-Animationen mit Wurzelweg; Mischraum-Proben auf das echte Tempo (Wurzelweg / Länge, Mittel aus F/B/90L/90R)
+    n = 0
+    for p in BOGEN_ANIMS:
+        s = unreal.load_asset(f"{BOGEN}/{p.split('/')[-1]}_MH")
+        if wurzel_weg(s) > 5.0 and not s.get_editor_property("force_root_lock"):
+            s.set_editor_property("force_root_lock", True)
+            eal.save_loaded_asset(s, only_if_is_dirty=False)
+            n += 1
+    out = []
+    for h in ("St", "Cr"):
+        tempo = {g: round(sum(wurzel_weg(unreal.load_asset(f"{BOGEN}/Bow_{h}_{g}_{r}_MH")) / unreal.load_asset(f"{BOGEN}/Bow_{h}_{g}_{r}_MH").get_play_length()
+                              for r in ("F", "B", "90L", "90R")) / 4.0) for g in ("Walk", "Run")}
+        bs = unreal.load_asset(f"{B}/BS_AshBogen_{h}")
+        smp = list(bs.get_editor_property("sample_data"))
+        for s_ in smp:
+            nm = s_.get_editor_property("animation").get_name()
+            v = s_.get_editor_property("sample_value")
+            g = "Walk" if "_Walk_" in nm else "Run" if "_Run_" in nm else None
+            if g:
+                s_.set_editor_property("sample_value", unreal.Vector(v.x, float(tempo[g]), 0.0))
+        bs.modify()
+        bs.set_editor_property("sample_data", smp)
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        out.append((h, tempo))
+    print(TAG, "bogen_wurzel Root Lock gesetzt", n, "Tempo", out)

@@ -560,7 +560,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1104,7 +1104,7 @@ if (step === "kombo_lenken") {
     (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement)))
   (CallFunction|AshHinrichtungSuchen)
   (CallFunction|AshLaufAngriff)
-  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""}${graphs.includes("AshBogenDrehen") ? "\n  (CallFunction|AshBogenDrehen)" : ""})` });
+  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""}${graphs.includes("AshBogenDrehen") ? "\n  (CallFunction|AshBogenDrehen)" : ""}${graphs.includes("AshBogenPfeil") ? "\n  (CallFunction|AshBogenPfeil)" : ""})` });
   const graph = { refPath: `${CHARB}:AshGASPMove` };
   const nodes = await call("find_nodes", { graph, title: "" });
   let last = null, has = false;
@@ -1199,6 +1199,35 @@ if (step === "bogen_drehen") {
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log(await call("read_graph_dsl", { graph: fg }));
   console.log("ASH-BEW bogen_drehen eingebaut");
+}
+
+// Bogen: Pfeil beim Laden (Fehlersuche Video S7even 13.10.): ESRPG hängt den Pfeil an den Knochen Bow_Arrow des unsichtbaren SK_Bow,
+// dessen eigene Spann-Animation zum alten Jess-Ziehen passt (Kerbe bis 79 cm neben der Sehnenhand, verkehrt herum). Solange der Pfeil
+// sichtbar ist: jedes Bild Kerbe (hinteres Ende, Modell 87 cm, Drehpunkt Mitte) an die Sehnenhand, Spitze Richtung Bogenhand.
+if (step === "bogen_pfeil") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const blueprint = { refPath: CHARB };
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshBogenPfeil")) await call("add_function_graph", { blueprint, graph_name: "AshBogenPfeil" });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const fg = { refPath: `${CHARB}:AshBogenPfeil` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  const sock = s => `(Transformation|GetSocketLocation :self (Variables|Character|GetMesh) :InSocketName "${s}")`;
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshBogenPfeil ()
+  (bind it (Variables|State|Interactions|GetUsableItemActor))
+  (if (Utilities|String|Contains (Utilities|GetObjectName it) "bow")
+    (for c (Actor|GetComponentsByClass :self it :ComponentClass "/Script/Engine.StaticMeshComponent")
+      (bind smc (Utilities|Casting|CastToStaticMeshComponent :Object c))
+      (if (and (Utilities|String|EqualExactly(String) (Utilities|GetObjectName smc) "Arrow") (Rendering|IsVisible :self smc))
+        ; ohne Vektor-Rechnung (DSL wählte Zahl statt Vektor): Blick von der Sehnen- zur Bogenhand, Mitte 41,5 cm davor
+        (bind hr ${sock("hand_r")})
+        (bind rot (Math|Rotator|FindLookatRotation hr ${sock("hand_l")}))
+        (Transformation|SetWorldLocationAndRotation :self smc
+          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector 41.5 0.0 0.0))
+          :NewRotation rot)))))` });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: true });
+  console.log(await call("read_graph_dsl", { graph: fg }));
+  console.log("ASH-BEW bogen_pfeil eingebaut");
 }
 
 // Geduckt sprinten (Vormerkung S7even 13.10., Entwurf im Chat freigegeben, Ausdauer wie Sprinten): ESRPG BP_Character_Player.Inputs

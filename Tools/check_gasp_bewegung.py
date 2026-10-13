@@ -2286,8 +2286,100 @@ if PART == "bogen_griff_bew":   # Abstimmung 13.10.: sitzt der Bogen in der Boge
     STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
              (6.5, equip("Weapon_Bow")), (8.5, bogen_griff_mess("bereit")), (8.6, rechte_taste(False)), (9.8, bogen_griff_mess("zielen")),
              (9.9, links(False)), (11.9, bogen_griff_mess("gespannt")), (12.0, links(True)), (12.6, rechte_taste(True)), (13.0, None)]
+def bogen_teile(label):
+    # Messung (Fehlersuche Video 13.10.): alle Bauteile des Hand-Bogens + Halterungs-Teile – sichtbar, Ort, Abstand zur linken/rechten Hand
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        hl, hr = body.get_socket_location("hand_l"), body.get_socket_location("hand_r")
+        a = p.get_editor_property("UsableItemActor")
+        zeilen = []
+        for c in (a.get_components_by_class(unreal.SceneComponent) if a else []):
+            if not isinstance(c, unreal.PrimitiveComponent):
+                continue
+            o = c.get_world_location()
+            zeilen.append(f"{c.get_name()}[{c.get_class().get_name()[:14]}] sichtbar={c.is_visible() and not c.get_editor_property('hidden_in_game')} L{(o - hl).length():.0f} R{(o - hr).length():.0f}")
+        # weitere Akteure an der Figur (Pfeil beim Laden?)
+        for x in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor):
+            if x is a or x is p:
+                continue
+            par = x.get_attach_parent_actor()
+            if par in (p, a):
+                o = x.get_actor_location()
+                zeilen.append(f"ANGEHÄNGT {x.get_class().get_name()} Sockel {x.get_attach_parent_socket_name()} L{(o - hl).length():.0f} R{(o - hr).length():.0f}")
+        h = holster()
+        teile = h.get_editor_property("Teile") if h else []
+        sicht = [(t.get_name()[-12:], bool(t.is_visible()), t.get_editor_property("static_mesh").get_name()[:18] if t.get_editor_property("static_mesh") else None) for t in teile]
+        print(f"{TAG} Teile {label}: " + " | ".join(zeilen) + f" || Halterung {sicht}")
+    return fn
+
+
+def lauf_log(label):
+    def fn():
+        p = pawn()
+        ai = p.get_editor_property("mesh").get_anim_instance()
+        v = p.get_velocity()
+        vy = unreal.MathLibrary.make_rot_from_x(v).yaw if v.length() > 5 else 0.0
+        st.setdefault("ll", []).append(f"{label}:{p.get_actor_rotation().yaw:.0f}/{p.get_controller().get_control_rotation().yaw:.0f}/v{vy:.0f}/{v.length():.0f}/D{ai.get_editor_property('Direction(Degree)'):.0f}/B{int(ai.get_editor_property('AshBogen'))}")
+    return fn
+
+
+def pfeil_mess(label):
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        hl, hr = body.get_socket_location("hand_l"), body.get_socket_location("hand_r")
+        a = p.get_editor_property("UsableItemActor")
+        out = []
+        for c in a.get_components_by_class(unreal.SceneComponent):
+            if not isinstance(c, unreal.PrimitiveComponent):
+                continue
+            m = c.get_editor_property("static_mesh") if isinstance(c, unreal.StaticMeshComponent) else c.get_editor_property("skeletal_mesh_asset") if isinstance(c, unreal.SkeletalMeshComponent) else None
+            par = c.get_attach_parent()
+            fw = c.get_forward_vector()
+            d = (hl - hr)
+            d = d * (1.0 / max(d.length(), 1e-3))
+            out.append(f"{c.get_name()} Modell={m.get_name() if m else None} an={par.get_name() if par else None}/{c.get_attach_socket_name()} "
+                       f"Hauptbild={c.get_editor_property('render_in_main_pass')} Schatten={c.get_editor_property('cast_shadow')} Vorwärts·(R->L)={fw.dot(d):+.2f}")
+        print(f"{TAG} Pfeil {label}: " + " | ".join(out))
+    return fn
+
+
+def pfeil_lage(label):
+    # Pfeil beim Laden: Kerbe (hinteres Ende, Modell 87 cm, Mitte = Drehpunkt) an der Sehnenhand, Spitze zur Bogenhand
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        hl, hr = body.get_socket_location("hand_l"), body.get_socket_location("hand_r")
+        arr = next(c for c in p.get_editor_property("UsableItemActor").get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "Arrow")
+        fw = arr.get_forward_vector()
+        kerbe = arr.get_world_location() - fw * 43.5
+        d = (hl - hr) * (1.0 / max((hl - hr).length(), 1e-3))
+        print(f"{TAG} Pfeil-Lage {label}: Kerbe {(kerbe - hr).length():.0f} cm von der Sehnenhand, Richtung {fw.dot(d):+.2f}")
+        if (kerbe - hr).length() > 10.0 or fw.dot(d) < 0.95:
+            err(f"Pfeil {label}: Kerbe {(kerbe - hr).length():.0f} cm von der Sehnenhand, Richtung {fw.dot(d):+.2f}")
+    return fn
+
+
+if PART == "bogen_pfeil_bew":   # Fehlersuche: woran hängt der Pfeil, welche Bogen-Modelle werden gezeichnet
+    STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
+             (6.5, equip("Weapon_Bow")), (8.0, pfeil_mess("bereit")), (8.1, rechte_taste(False)), (8.9, links(False)), (9.4, pfeil_lage("laden 0,5")), (10.6, pfeil_lage("laden 1,7")),
+             (10.7, links(True)), (11.2, rechte_taste(True)), (11.5, None)]
+
+
+if PART == "bogen_debug_bew":   # Fehlersuche Video S7even 13.10.: Ziehen (doppelter Bogen?), Pfeil beim Laden, Gehen/Schleichen mit Bogen
+    STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
+             (6.5, equip("Weapon_Bow")), (8.0, reselect("Weapon_Bow")), (9.8, reselect("Weapon_Bow"))] + \
+            [(9.8 + i * 0.15, bogen_teile(f"ziehen {i * 0.15:.2f}")) for i in range(12)] + \
+            [(12.0, rechte_taste(False)), (12.8, bogen_teile("zielen")), (12.9, links(False)), (13.4, bogen_teile("laden 0,5")), (14.4, bogen_teile("laden 1,5")),
+             (14.5, nah_bild("dbg_laden", -40.0, dist=120.0, hoehe=10.0, ziel="hand_r")), (14.9, nah_schuss), (15.0, nah_zurueck),
+             (15.1, links(True)), (15.6, rechte_taste(True)), (16.0, frei_on), (16.05, lambda: st.update(sprint=False)), (16.06, walk_on)] + \
+            [(16.3 + i * 0.1, lauf_log("gehen")) for i in range(12)] + [(17.6, lambda: st.update(walk=False)), (17.8, duck), (18.4, walk_on)] + \
+            [(18.7 + i * 0.1, lauf_log("schleichen")) for i in range(12)] + \
+            [(19.9, lambda: (st.update(walk=False), print(f"{TAG} Lauf (Figur/Kamera/Bewegung/Tempo/Richtung/Bogen): " + " ".join(st.pop("ll", []))))), (20.2, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "bogen_lauf_bew":   # Task 3: mit Bogen seitwärts gehen -> Bogen-Satz aktiv, Standfuß rutscht wenig
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, seit_frei)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, seit_frei)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts", grenze=0.6)), (11.0, None)]
 if PART == "bogen_bild_bew":   # Kontrollbilder: Bogen bereit im Stand und seitwärts gehend (Kamera von vorn-links)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, nah_bild("bogen_stand", 30.0, dist=260.0, hoehe=10.0)), (8.7, nah_schuss), (8.9, nah_zurueck),
              (9.0, seit_frei)] + [(9.8 + k * 0.2, nah_bild(f"bogen_seit_{k}", 0.0, dist=300.0, hoehe=-20.0)) for k in range(4)] +             [(9.8 + k * 0.2 + 0.1, nah_schuss) for k in range(4)] + [(11.4, nah_zurueck), (11.5, lambda: st.update(hold_right=False)), (11.7, None)]
