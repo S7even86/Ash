@@ -1644,3 +1644,80 @@ if PART == "halter_kamera_setzen":
         c2.set_actor_label("_Halter_Cam")
         c2.camera_component.set_editor_property("field_of_view", 60.0)
     print(TAG, "halter_kamera_setzen", "schon da" if have else "neu")
+
+
+# ---------- Bogen (Plan docs/superpowers/plans/2026-10-13-bogen-animationen.md) ----------
+BOW = "/Game/Vendor/Bow_MocapAnimPack"
+BOGEN = MH + "/Bogen"
+_R8 = ("F", "B", "45L", "45R", "90L", "90R", "135L", "135R")
+_AIM = ("CC", "45U", "90U", "45D", "90D", "45L", "90L", "45R", "90R", "90L45U", "90L90U", "90L45D", "90L90D", "90R45U", "90R90U", "90R45D", "90R90D")
+BOGEN_ANIMS = []
+for _h in ("St", "Cr"):
+    _s = f"Animations/Bow_{_h}/Bow_{_h}_"
+    BOGEN_ANIMS += [f"{_s}IdleSet/Bow_{_h}_Idle01"] + [f"{_s}LocomotionSet/Bow_{_h}_{g}_{r}" for g in ("Walk", "Run") for r in _R8]
+    BOGEN_ANIMS += [f"Animations/Bow_AimOffsets/{_h}/Bow_{_h}_Aim_{a}" for a in _AIM]
+    BOGEN_ANIMS += [f"Animations/Bow_Shooting/Bow_{_h}_Shoot_{k}" for k in ("Light", "Hard")]
+    BOGEN_ANIMS += [f"Animations/Bow_TakeHide/Bow_{_h}_{k}" for k in ("TakeUp", "TakeDown", "HideUp", "HideDown")]
+BOGEN_ANIMS += ["Animations/Bow_Patrol/Act/Bow_Patrol_Act_Idle01", "Animations/Bow_St/Bow_Sprint"]
+if PART == "bogen_umrechner":
+    # IK-Rig des Bogen-Skeletts automatisch (UE4-Knotennamen), Ziel Epics IK_MH_IKRig, Wurzel-Regel wie "umrechner"
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    SRC, TGT = unreal.RetargetSourceOrTarget.SOURCE, unreal.RetargetSourceOrTarget.TARGET
+    bmesh = unreal.load_asset(BOW + "/Demo/Model/Mesh/Bow_Mannequin_A")
+    mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    ik_mh = unreal.load_asset("/MetaHumanCharacter/Animation/Retargeting/IK_MH_IKRig")
+    ik = unreal.load_asset(B + "/IK_AshBogen") or at.create_asset("IK_AshBogen", B, unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
+    ic = unreal.IKRigController.get_controller(ik)
+    ic.set_skeletal_mesh(bmesh)
+    if not ic.get_retarget_chains():
+        ic.apply_auto_generated_retarget_definition()
+    ic.set_retarget_root("pelvis")
+    rtg = unreal.load_asset(B + "/RTG_AshBogen_To_MH") or at.create_asset("RTG_AshBogen_To_MH", B, unreal.IKRetargeter, unreal.IKRetargetFactory())
+    rc = unreal.IKRetargeterController.get_controller(rtg)
+    rc.set_ik_rig(SRC, ik)
+    rc.set_ik_rig(TGT, ik_mh)
+    rc.set_preview_mesh(SRC, bmesh)
+    rc.set_preview_mesh(TGT, mh_mesh)
+    if rc.get_num_retarget_ops() == 0:
+        rc.add_default_ops()
+    rc.assign_ik_rig_to_all_ops(SRC, ik)
+    rc.assign_ik_rig_to_all_ops(TGT, ik_mh)
+    root_op = rc.get_op_controller(rc.get_index_of_op_by_name("Root Motion"))
+    root_op.set_source_root_bone("root")
+    root_op.set_target_root_bone("root")
+    root_op.set_target_pelvis_bone("pelvis")
+    rc.auto_map_chains(unreal.AutoMapChainType.FUZZY, True)
+    tc = unreal.IKRigController.get_controller(ik_mh)
+    for c in tc.get_retarget_chains():
+        if str(c.get_editor_property("chain_name")) == "Root":
+            rc.set_source_chain("None", "Root")
+    print(TAG, "Bogen-Ketten", [str(c.get_editor_property("chain_name")) for c in ic.get_retarget_chains()])
+    print(TAG, "Bogen-Zuordnung", [f"{c.get_editor_property('chain_name')}<-{rc.get_source_chain(c.get_editor_property('chain_name'))}" for c in tc.get_retarget_chains()])
+    ik.modify()
+    rtg.modify()
+    eal.save_loaded_asset(ik, only_if_is_dirty=False)
+    eal.save_loaded_asset(rtg, only_if_is_dirty=False)
+    print(TAG, "bogen_umrechner OK")
+if PART == "bogen_umrechnen":
+    bmesh = unreal.load_asset(BOW + "/Demo/Model/Mesh/Bow_Mannequin_A")
+    mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    data = []
+    for p in BOGEN_ANIMS:
+        hit = reg.get_assets_by_package_name(f"{BOW}/{p}")
+        if not hit:
+            fail(f"Paket-Animation {p} fehlt")
+        data.append(hit[0])
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, bmesh, mh_mesh, unreal.load_asset(B + "/RTG_AshBogen_To_MH"), "", "", "", "_MH", BOGEN, False, False, True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    print(TAG, "bogen_umrechnen", len(res), "von", len(BOGEN_ANIMS))
+if PART == "bogen_pruefen":
+    fehlt = [p.split("/")[-1] for p in BOGEN_ANIMS if not eal.does_asset_exist(f"{BOGEN}/{p.split('/')[-1]}_MH")]
+    if fehlt:
+        fail(f"FEHLT {len(fehlt)}: {fehlt[:6]}")
+    jess = unreal.load_asset("/Game/Ash/Characters/Animations/Retargeted/A_Jess_Idle_MH")
+    (pj, _bj), (pn, bn) = measure(jess), measure(unreal.load_asset(f"{BOGEN}/Bow_St_Idle01_MH"))
+    print(TAG, f"Bogen-Stand: Becken Jess {pj:.1f} / Bogen {pn:.1f} cm, Fußballen {bn:.1f} cm")
+    if abs(pn - pj) > 12.0 or bn < -2.0 or bn > 6.0:   # Bogen-Stand ist leicht gebeugt -> 12 cm Spiel
+        fail("Umrechnung: Becken oder Fuß falsch")
+    print(TAG, "bogen_pruefen OK", len(BOGEN_ANIMS))
