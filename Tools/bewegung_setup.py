@@ -350,7 +350,9 @@ if PART == "tempo":
     # Luftsteuerung 0,35, Schwerkraft 1,75. Kamera bleibt ESRPG (Handtest 12.10.: vorher besser, Fadenkreuz) -> Teil kamera_alt.
     # Aufruf: tempo pruefen | tempo setzen
     bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
-    WANT_V = {"RunSpeed": 500.0, "SprintSpeed": 800.0}
+    # 14.10. Grundbewegung GASP (Plan 2026-10-13-grundbewegung-gasp Task 3): Tempo = Wurzeltempo der GASP-Läufe (Gehen 206, Rennen 515,
+    # Sprinten 721); Beschleunigung/Bremsen/Sprung bleiben wie Demo-Karte
+    WANT_V = {"WalkSpeed": 206.0, "RunSpeed": 515.0, "SprintSpeed": 721.0}
     WANT_C = {"max_acceleration": 1500.0, "braking_deceleration_walking": 2000.0, "ground_friction": 8.0, "jump_z_velocity": 700.0,
               "air_control": 0.35, "gravity_scale": 1.75}
     if len(sys.argv) > 2 and sys.argv[2] == "setzen":

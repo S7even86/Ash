@@ -911,6 +911,26 @@ def g_soll(name, want):
     return fn
 
 
+def g_tempo_end(name, want):
+    # Standfuß-Rutschen (schritt_end, Grenze 25 %) + Tempo ±5 % + GASP-Zweig aktiv
+    def fn():
+        sp = st.get("sp", [])
+        tempo = sum(x[3] for x in sp) / max(len(sp), 1)
+        print(f"{TAG} {name}: GASP-Zweig {g_val('AshGASP')}, Tempo {tempo:.0f} (soll {want})")
+        if abs(tempo - want) > want * 0.05:
+            err(f"{name}: Tempo {tempo:.0f} statt {want}")
+        if not g_val("AshGASP"):
+            err(f"{name}: GASP-Zweig nicht aktiv")
+        schritt_end(name, 0.25)()
+    return fn
+
+
+if PART == "glaufen_bew":   # Task 3: Rennen 515 / Sprinten 721 mit GASP, Standfuß < 25 %, Hieb im Lauf sichtbar, Rolle
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, frei_on), (7.1, lambda: st.update(sprint=False))] +             [(8.0 + i / 30.0, schritt_probe) for i in range(45)] + [(9.6, g_tempo_end("Rennen", 515)),
+             (9.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (9.8, lambda: st.update(sprint=True))] +             [(10.8 + i / 30.0, schritt_probe) for i in range(45)] + [(12.4, g_tempo_end("Sprinten", 721)),
+             (12.5, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (12.6, lambda: st.update(sprint=False)), (13.5, None)]
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),
