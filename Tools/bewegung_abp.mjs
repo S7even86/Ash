@@ -292,6 +292,106 @@ async function schicht_haltung() {
   console.log(await call("read_graph_dsl", { graph: fg }));
 }
 
+
+// ---- Bogen (Plan docs/superpowers/plans/2026-10-13-bogen-animationen.md, Task 3) ----
+// Weiche vor dem Zwischenspeicher 'AshVorOberkoerper': AshBogen -> eigener Bogen-Satz, sonst wie bisher.
+// bereit: Beine BS_AshBogen_St/Cr, Oberkörper ab spine_01 Bow_Patrol_Act_Idle01 (Filter per bewegung_setup.py bogen_abp_namen);
+// zielen: BS + AO_AshBogen_St (Zusatz im Mesh-Raum, Gier/Neigung aus AshBogenUpdate); Sprint: Bow_Sprint.
+// ponytail: geduckt zielt mit AO_AshBogen_St (Zusatz ist Drehung, nahezu gleich) – AO_AshBogen_Cr einhängen, wenn es geduckt schief aussieht
+async function bogen_abp() {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const vars = await call("list_variables", { blueprint });
+  for (const [v, t] of [["AshBogen", "bool"], ["AshBogenZiel", "bool"], ["AshBogenSprint", "bool"], ["AshBogenYaw", "float"], ["AshBogenPitch", "float"]])
+    if (!vars.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
+  const save = (await call("find_nodes", { graph, title: "AshVorOberkoerper" })).find(n => /SaveCachedPose/.test(n.refPath));
+  const svi = await info(save);
+  const fed = svi.input_pins[0].connected_pins[0].node;
+  const fi = await info(fed);
+  if (/BlendListByBool/.test(fed.refPath) && (await call("find_nodes", { graph, title: "Bow_Sprint_MH" })).length) { console.log("ASH-BEW bogen_abp: schon eingebaut"); return; }
+  let y = -3000;
+  const make = async (type_id) => call("create_node", { graph, type_id, pos: { x: -2600, y: (y += 160) } });
+  const out = async n => (await info(n)).output_pins[0].name;
+  const get = async v => make(`Variables|Default|Get${v}`);
+  const beine = async () => {   // geduckt/stehend
+    const w = await make("Animation|Blends|BlendPosesbybool");
+    for (const [h, p] of [["Cr", "BlendPose_0"], ["St", "BlendPose_1"]]) {
+      const bs = await make(`Animation|BlendSpaces|BlendspacePlayer'BS_AshBogen_${h}'`);
+      const bi = await info(bs);
+      for (const [v, pinn] of [["Direction(Degree)", "X"], ["GroundSpeed(Length)", "Y"]]) { const g = await get(v); await link(g, await info(g), await out(g), bs, bi, pinn); }
+      await link(bs, bi, bi.output_pins[0].name, w, await info(w), p);
+    }
+    const c = await get("AshIsCrouching");
+    await link(c, await info(c), await out(c), w, await info(w), "bActiveValue");
+    return w;
+  };
+  const bool = async (v, an, aus) => {   // wahr -> an, falsch -> aus
+    const w = await make("Animation|Blends|BlendPosesbybool");
+    const wi = await info(w);
+    await link(an, await info(an), await out(an), w, wi, "BlendPose_0");
+    await link(aus, await info(aus), await out(aus), w, wi, "BlendPose_1");
+    const g = await get(v);
+    await link(g, await info(g), await out(g), w, wi, "bActiveValue");
+    return w;
+  };
+  // bereit
+  const lbb = await make("Animation|Blends|Layeredblendperbone");
+  const lbi = await info(lbb);
+  const b1 = await beine();
+  await link(b1, await info(b1), await out(b1), lbb, lbi, "BasePose");
+  const act = await make("Animation|Sequences|Play'Bow_Patrol_Act_Idle01_MH'");
+  await link(act, await info(act), await out(act), lbb, lbi, lbi.input_pins.find(p => /BlendPoses/.test(p.name)).name);
+  // zielen
+  const add = await make("Animation|Blends|ApplyMeshSpaceAdditive");
+  const ai = await info(add);
+  console.log("ASH-BEW Zusatz-Pins", ai.input_pins.map(p => p.name).join(","));
+  const b2 = await beine();
+  await link(b2, await info(b2), await out(b2), add, ai, "Base");
+  const ao = await make("Animation|BlendSpaces|BlendspacePlayer'AO_AshBogen_St'");
+  const aoi = await info(ao);
+  for (const [v, pinn] of [["AshBogenYaw", "X"], ["AshBogenPitch", "Y"]]) { const g = await get(v); await link(g, await info(g), await out(g), ao, aoi, pinn); }
+  await link(ao, aoi, aoi.output_pins[0].name, add, ai, "Additive");
+  const ziel = await bool("AshBogenZiel", add, lbb);
+  const spr = await make("Animation|Sequences|Play'Bow_Sprint_MH'");
+  const sprint = await bool("AshBogenSprint", spr, ziel);
+  // alter Weg bleibt der falsch-Eingang
+  const haupt = await make("Animation|Blends|BlendPosesbybool");
+  const hi = await info(haupt);
+  await link(sprint, await info(sprint), await out(sprint), haupt, hi, "BlendPose_0");
+  await link(fed, fi, fi.output_pins[0].name, haupt, hi, "BlendPose_1");
+  const gb = await get("AshBogen");
+  await link(gb, await info(gb), await out(gb), haupt, hi, "bActiveValue");
+  await link(haupt, hi, hi.output_pins[0].name, save, svi, svi.input_pins[0].name);
+  // Werte jedes Bild (eigene Funktion, EventGraph ruft sie nach AshUpdate)
+  const fn = { refPath: `${FIGUR}:AshBogenUpdate` };
+  if (!(await call("list_graphs", { blueprint })).some(g => g.refPath.endsWith(":AshBogenUpdate"))) await call("add_function_graph", { blueprint, graph_name: "AshBogenUpdate" });
+  for (const n of await call("find_nodes", { graph: fn, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
+  await call("write_graph_dsl", { graph: fn, code: `(fn AshBogenUpdate ()
+  (bind js ${schicht})
+  (Variables|Default|SetAshBogen (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 4))
+  (Variables|Default|SetAshBogenZiel (Class|ABPAshJessSchicht|GetShouldAiming :self js))
+  (Variables|Default|SetAshBogenSprint (Class|ABPAshJessSchicht|GetIsSprinting :self js))
+  (bind d (Math|Rotator|Delta(Rotator) (Pawn|GetBaseAimRotation :self (Animation|TryGetPawnOwner)) (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
+  (bind (rr pp yy) (Math|Rotator|BreakRotator d))
+  (Variables|Default|SetAshBogenPitch (Math|Float|ClampAngle pp -90.0 90.0))
+  (Variables|Default|SetAshBogenYaw (Math|Float|ClampAngle yy -90.0 90.0)))` });
+  const eg = { refPath: `${FIGUR}:EventGraph` };
+  const egc = await call("read_graph_dsl", { graph: eg });
+  if (!/AshBogenUpdate/.test(egc)) {
+    // nur anhängen: Neuschreiben des EventGraph scheitert an den Animations-Ereignissen AnimNotify_Locomotion* (13.10.)
+    const upd = (await call("find_nodes", { graph: eg, title: "AshUpdate" })).find(n => /CallFunction/.test(n.refPath));
+    const ui = await info(upd);
+    const tid = (await call("find_node_types", { graph: eg, type_id_filter: "AshBogenUpdate", context_pins: [] })).find(t => /AshBogenUpdate$/.test(t));
+    const cb = await call("create_node", { graph: eg, type_id: tid, pos: { x: 600, y: 0 } });
+    const cbi = await info(cb);
+    await link(upd, ui, ui.output_pins.find(p => /then/i.test(p.name)).name, cb, cbi, cbi.input_pins.find(p => /execute/i.test(p.name)).name);
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log(await call("read_graph_dsl", { graph: eg }));
+  console.log(await call("read_graph_dsl", { graph: fn }));
+}
+
 // ---- Teilprojekt A: ABP_AshFigur (Kopie von ABP_AshBewegung) wird Chef.
 // figur1: Paket-Kette -> Zwischenspeicher -> Oberkörper-Kanal (LayeredBoneBlend, Kanal UpperBody) -> Jess-Schicht (Linked) -> Ausgang
 // (Namen/Filter/Tag danach per Python figur_namen), figur2: beide Abgriffe des Zwischenspeichers + AshUpdate liest die Haltung aus der Schicht
@@ -429,6 +529,13 @@ else if (step === "figur1") await figur1();
 else if (step === "figur2") await figur2();
 else if (step === "schicht") await schicht();
 else if (step === "schicht_haltung") await schicht_haltung();
+else if (step === "bogen_abp") await bogen_abp();
+else if (step === "bogen_knoten") {   // Namen der Bogen-Knoten (x = -2600) -> bewegung_setup.py "bogen_abp_namen <Namen>" (Python sieht keine Knoten-Lage)
+  const graph = { refPath: `${FIGUR}:AnimGraph` }, out = [];
+  for (const n of await call("find_nodes", { graph, title: "" }))
+    if (/BlendListByBool|LayeredBoneBlend/.test(n.refPath) && (await info(n)).position?.x === -2600) out.push(n.refPath.split(".").pop());
+  console.log("ASH-KNOTEN " + out.join(" "));
+}
 else if (step === "fussik_aus") await fussik_aus();
 else if (step === "reihenfolge_raus") await reihenfolge_raus();
 else if (step === "einbau") await einbau();

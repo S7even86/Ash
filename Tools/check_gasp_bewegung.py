@@ -2076,6 +2076,22 @@ def haltung_ist(label, want):
 if PART == "bogen_haltung_bew":   # Task 3: Bogen -> Haltung 4, Schwert -> 1 (Review Focus 1: Wechsel springt sauber zurück)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, haltung_ist("Bogen", 4)), (8.5, equip("Weapon_Sword")), (10.2, haltung_ist("Schwert", 1)),
              (10.5, equip("Ash_Bow_Long")), (12.2, haltung_ist("Langbogen", 4)), (12.5, None)]
+def bogen_figur(label):
+    def fn():
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        w = {k: ai.get_editor_property(k) for k in ("AshBogen", "AshBogenZiel", "AshBogenSprint", "AshBogenPitch", "AshBogenYaw")}
+        print(f"{TAG} Bogen-Werte {label}: {w}")
+        if not w["AshBogen"]:
+            err(f"{label}: AshBogen aus (Bogen-Satz nicht aktiv)")
+    return fn
+
+
+if PART == "bogen_lauf_bew":   # Task 3: mit Bogen seitwärts gehen -> Bogen-Satz aktiv, Standfuß rutscht wenig
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, side_on)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
+if PART == "bogen_bild_bew":   # Kontrollbilder: Bogen bereit im Stand und seitwärts gehend (Kamera von vorn-links)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, nah_bild("bogen_stand", 30.0, dist=260.0, hoehe=10.0)), (8.7, nah_schuss), (8.9, nah_zurueck),
+             (9.0, side_on)] + [(9.8 + k * 0.35, nah_bild(f"bogen_seit_{k}", 30.0, dist=260.0, hoehe=10.0)) for k in range(4)] +             [(9.8 + k * 0.35 + 0.25, nah_schuss) for k in range(4)] + [(11.4, nah_zurueck), (11.5, lambda: st.update(hold_right=False)), (11.7, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "halter_haltung_bew":   # Referenz waffen-am-koerper-ohne-durchdringen.md: alle drei Plätze belegt in Stehen/Ducken/Sitzen/Rolle
     STEPS = [(6.0, setup)] + halter_drei() + bilder(15.8, "stehen") + [(17.4, duck)] + bilder(18.6, "geduckt") + \
             [(20.2, lambda: pawn().un_crouch(False)), (21.0, sitz_x)] + bilder(23.4, "sitzen") + \

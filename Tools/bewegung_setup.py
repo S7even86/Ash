@@ -1815,3 +1815,25 @@ if PART == "bogen_tempo_probe":   # Gegenprobe der Fuß-Messung an einer Animati
         bs = unreal.load_asset(f"{B}/BS_AshBogen_{h}")
         bs.set_editor_property("axis_to_scale_animation", unreal.BlendSpaceAxis.BSA_Y)
         eal.save_loaded_asset(bs, only_if_is_dirty=False)
+if PART == "bogen_abp_namen":   # nach bewegung_abp.mjs bogen_abp + bogen_knoten: Oberkörper-Filter + Überblendzeit 0,2 s der Bogen-Knoten (Namen als Argumente)
+    import re as _re
+    abp = unreal.load_asset(FIGUR)
+    n_lbb, n_bool = 0, 0
+    for n in anim_nodes(abp, unreal.AnimGraphNode_LayeredBoneBlend):
+        if n.get_name() not in sys.argv[2:]:
+            continue
+        node = n.get_editor_property("node")
+        txt = _re.sub(r"LayerSetup=\(.*?\)(?=,BlendWeights)", 'LayerSetup=((BranchFilters=((BoneName="spine_01",BlendDepth=0))))', node.export_text()).replace("bMeshSpaceRotationBlend=False", "bMeshSpaceRotationBlend=True")
+        node.import_text(txt)
+        n.set_editor_property("node", node)
+        n_lbb += 1
+    for n in anim_nodes(abp, unreal.AnimGraphNode_BlendListByBool):
+        if n.get_name() not in sys.argv[2:]:
+            continue
+        node = n.get_editor_property("node")
+        node.set_editor_property("blend_time", [0.2, 0.2])
+        n.set_editor_property("node", node)
+        n_bool += 1
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "bogen_abp_namen", n_lbb, "Schicht-Filter,", n_bool, "Weichen 0,2 s")
