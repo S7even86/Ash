@@ -1022,9 +1022,51 @@ Erst überlegen, **was** sich verschieben soll. Oft ist der Sockel gar nicht die
 - Auch die Lage an den Halterungen ändert sich mit, denn sie wird aus der Lage in der Hand berechnet.
 - Nach dem Ändern deshalb kurz alle Waffen in der Hand ansehen.
 
+### 42.7 Animation austauschen: umrechnen und in die Tabelle einhängen
+
+Paket-Animationen gehören zum Paket-Skelett (Mannequin). Auf der Figur spielen sie erst, wenn sie auf das MetaHuman **umgerechnet** sind.
+
+**Umrechnen (Paket → MetaHuman):**
+1. Im Content Browser die Paket-Animation suchen, z. B. unter `/Game/Vendor/SimpleSurvivalAnimationPack/Animation/Sequence/1H/Attack/`.
+2. Rechtsklick → **Retarget Animations…**
+3. Im Fenster einstellen:
+   - **Source**: bleibt das Paket-Modell.
+   - **Target**: `SKM_MH_Ash_M_BodyMesh`.
+   - **IK Retargeter**: `Bewegung/RTG_AshManny_To_MH`. Für Banditen stattdessen `RTG_AshManny_To_Jess`.
+4. Unten den **Ausgabe-Ordner** `/Game/Ash/Characters/Animations/Bewegung/MH` und als Endung (Suffix) **`_MH`** wählen. Bei Banditen
+   ist es der Ordner `…/Bewegung/Jess` mit der Endung `_Jess`.
+5. **Export Animations** klicken. Die neue Datei heißt dann z. B. `AS_1H_Attack_01_Seq_MH`.
+6. **Nie eine vorhandene `_MH`-Datei überschreiben lassen.** Der Editor legt sonst eine `…_MH1`-Kopie an, und Montagen, die auf die alte
+   Datei zeigen, gehen kaputt. Lieber einen neuen Namen wählen (z. B. `…_MH_neu`) und danach in der Tabelle umhängen.
+7. Kurz prüfen: die neue Datei öffnen und abspielen. Steht die Figur zu tief, oder schwebt die Kleidung wie ein Kleid? Dann Claude
+   Bescheid geben, der Umrechner braucht dafür eine bestimmte Einstellung.
+
+**Einhängen in die Tabelle:**
+1. `DT_AshAnimations_Player` öffnen und die Zeile der Handlung suchen, z. B. `Attack_Sword_A2` = zweiter Schwerthieb.
+2. Im Eintrag **Animation** die neue Datei auswählen. **Montage** bleibt leer, außer die Zeile hatte schon eine.
+3. Den Kanal (**Slot**) so lassen, wie er war:
+   - `StateSlot` = Angriffe (ganzer Körper, mit Wurzelbewegung).
+   - `UpperBody` = nur Oberkörper (Treffer-Reaktion, Trinken).
+   - `DefaultSlot` = ganzer Körper (Rolle).
+4. Speichern.
+
+**Notifies in die neue Datei übernehmen** (42.4). Die alte Datei zum Vergleich daneben öffnen:
+- **Angriff:** `TraceDamage` (Treffer-Moment), `ContinueAttack` mit **NextAnim** auf die Zeile des nächsten Schlags (beim letzten
+  Schlag der Kombo keine), `InteractionState` „Attacking“ und `BlockUsedSlot` über die ganze Bewegung.
+- **Gehen/Laufen/Ducken:** `BP_Notify_Footstep` an jedem Fuß-Aufsetzen (`IsLeftFoot` richtig setzen).
+- **Essen/Trinken/Benutzen:** `BP_Notify_ItemUsed` an der Stelle, an der es wirkt.
+- **Geräusche/Effekte:** nach Wunsch, in einer eigenen Spur (z. B. „S7even“).
+
+Für Angriffe kann das auch Claude erledigen: Das Skript überträgt die Kampf-Marken und setzt den Treffer auf den schnellsten
+Schwung-Moment.
+
+**Damit es bleibt:** Claudes Skript (`Tools/bewegung_setup.py`, Liste `AKTIONEN`) schreibt die Spieler-Zeilen bei jedem Lauf neu. Nach
+einem Austausch deshalb Claude sagen „Zeile X spielt jetzt Datei Y“. Er trägt es in die Liste ein und lässt die Prüfungen laufen
+(Kombo, Treffer, Rolle).
+
 ### 42.6 Was du besser Claude machen lässt
 
-- Eine neue Animation einbauen (Kopie fürs MetaHuman, Tabellenzeile, Kampf-Marken übertragen).
+- Viele Animationen auf einmal umrechnen oder eine neue Handlung anlegen (neue Tabellenzeile, neue Logik).
 - Tempo oder Ausblenden einer Tabellenzeile ändern. Das setzen Skripte, z. B. 0,5 s Ausblenden bei Angriffen oder eine eigene Kopie der
   Rolle mit weiterem Wurzelweg.
 - Die Pose einer Animation korrigieren (Arm höher, Hand anders).
