@@ -1997,6 +1997,44 @@ def bilder(t, name):
             (t + 1.0, halter_bild(f"{name} rechts", -90.0)), (t + 1.4, halter_schuss)]
 
 
+def nah_bild(label, yaw_off, dist=170.0, hoehe=0.0, ziel="pelvis"):
+    # Nahaufnahme ohne Spielkamera: Szenen-Kamera „_Halter_Kamera“ (vorher per halter_kamera_setzen in die Editor-Karte gestellt,
+    # nicht gespeichert) um die Figur stellen, aufs Becken richten, Bild nach Saved/HalterBilder/<label>.png
+    def fn():
+        import math
+        w = world()
+        cap = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.SceneCapture2D) if a.get_actor_label() == "_Halter_Kamera"), None)
+        if cap is None:
+            err("Nahaufnahme: _Halter_Kamera fehlt (bewegung_setup.py halter_kamera_setzen)")
+            return
+        if "rt" not in st:
+            st["rt"] = unreal.RenderingLibrary.create_render_target2d(w, 1280, 960, unreal.TextureRenderTargetFormat.RTF_RGBA8)
+        p = pawn()
+        m = p.get_editor_property("mesh")
+        z = m.get_socket_location(ziel) + unreal.Vector(0, 0, hoehe)
+        y = math.radians(p.get_actor_rotation().yaw + yaw_off)
+        pos = z + unreal.Vector(math.cos(y) * dist, math.sin(y) * dist, 25.0)
+        v = z - pos
+        cap.set_actor_location_and_rotation(pos, unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(v.z, math.hypot(v.x, v.y))), yaw=math.degrees(math.atan2(v.y, v.x))), False, False)
+        cc = cap.capture_component2d
+        cc.texture_target = st["rt"]
+        cc.fov_angle = 70.0
+        cc.capture_scene()
+        unreal.RenderingLibrary.export_render_target(w, st["rt"], unreal.Paths.project_saved_dir() + "HalterBilder", f"{label}.png")
+        print(f"{TAG} Nahbild {label}")
+    return fn
+
+
+def nah_runde(t, name, ziel="pelvis"):
+    # vier Seiten: links (90), hinten (180), rechts (-90), vorn (0) – Kamera schaut auf die Figur
+    return [(t, nah_bild(f"{name}_links", 90.0, ziel=ziel)), (t + 0.3, nah_bild(f"{name}_hinten", 180.0, ziel=ziel)),
+            (t + 0.6, nah_bild(f"{name}_rechts", -90.0, ziel=ziel)), (t + 0.9, nah_bild(f"{name}_vorn", 0.0, ziel=ziel))]
+
+
+if PART == "halter_nah_bew":   # Nahaufnahmen zum Einstellen: Schwert R + Steinbeil L + Speer Rücken; dann Bogen Rücken; geduckt
+    STEPS = [(6.0, setup)] + halter_drei() + nah_runde(15.8, "stehen") + [(17.0, equip("Weapon_Bow")), (18.5, reselect("Weapon_Bow"))] + \
+            nah_runde(20.1, "bogen", "spine_03") + [(21.3, duck)] + nah_runde(22.8, "geduckt") + [(24.0, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "halter_haltung_bew":   # Referenz waffen-am-koerper-ohne-durchdringen.md: alle drei Plätze belegt in Stehen/Ducken/Sitzen/Rolle
     STEPS = [(6.0, setup)] + halter_drei() + bilder(15.8, "stehen") + [(17.4, duck)] + bilder(18.6, "geduckt") + \
             [(20.2, lambda: pawn().un_crouch(False)), (21.0, sitz_x)] + bilder(23.4, "sitzen") + \

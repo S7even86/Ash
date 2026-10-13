@@ -227,7 +227,7 @@ Einsortiert headless als ganze Pakete nach `Vendor/<Paket>` (`Tools/lager_sort_m
 | `Vendor/Free_Crawl_Animation` | Free Crawl Animation (Fab, 28.09.2026) | ✅ P | Kriechen |
 | `Vendor/OpenWorldLocomotion` | Open World Locomotion System (Platte F:, Stand 11.09.23) | ❓ **laut S7even vorhanden, kein Eintrag in der Fab-Bibliothek – vor Veröffentlichung Kaufnachweis klären** | Bewegung |
 | `Vendor/ArcherAnimsetPro` | Archer Animset Pro / Kubold (Platte F:) | ❓ wie oben | Bogen |
-| `Vendor/Bow_MocapAnimPack` | Bow MocapAnimPack (Platte F:) | ❓ wie oben | Bogen |
+| `Vendor/Bow_MocapAnimPack` | Bow MocapAnimPack (Platte F:) | ✅ **laut S7even 13.10. über Patreon bezogen** – Ersteller und Patreon-Bedingungen noch eintragen, Beleg aufheben | Bogen (gewählt 13.10. für den eigenen Bogen-Satz) |
 | `Vendor/OrcaGamesFullAnimBundle` | Orca Games Full Animations Bundle (Platte F:) | ❓ wie oben | gemischt |
 | `Vendor/AdventureAnimset` | Adventure Game Animset (Platte I:) | ❓ wie oben | Abenteuer-Aktionen |
 | `Vendor/OpenWorldAnimset` | Open World Animset / Kubold (Platte I:) | ❓ wie oben | Klettern, Kriechen, Türen, Bewegung |

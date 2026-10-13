@@ -1252,7 +1252,7 @@ ART = {}
 exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read().split("exec(open(")[0])   # liefert HAND (ohne Bau-Plan)
 for _n, _h in HAND.items():
     _k = _h["bp"].split("/")[-1] + "_C"
-    ART[_k] = 3 if _n == "Torch" else 2 if any(w in _n.lower() for w in ("bow", "spear", "shovel", "hoe")) else 1   # klein: „Longbow“
+    ART[_k] = 3 if _n == "Torch" else 2 if any(w in _n.lower() for w in ("bow", "spear", "shovel", "hoe", "battleaxe")) else 1   # klein: „Longbow“; Kampfaxt ~1,5 m -> Rücken
 # Stellknopf: Lage der Hüft-Halterungen (gedachte rechte Hand) im Komponenten-Raum relativ zum Becken, cm; +X = links, +Y = vorn
 HUEFTE_L, HUEFTE_R = unreal.Vector(17.0, -2.0, -4.0), unreal.Vector(-17.0, -2.0, -4.0)
 
@@ -1430,6 +1430,13 @@ if PART == "halter_lage":
         if mitte.dot(achse) < 0:
             achse = achse * -1.0
         lage = MM.compose_transforms(t, MM.invert_transform(unreal.Transform(unreal.Vector(0, 0, 0), MM.make_rot_from_x(achse), unreal.Vector(1, 1, 1))))
+        if any(w in n for w in ("Hatchet", "Pickaxe", "Hammer", "Mallet")) and ART.get(k) == 1:
+            # Werkzeug in der Gürtelschlaufe (13.10.): Kopf oben am Sockel, Stiel hängt nach unten -> lange Seite gegen den Pfeil (−X),
+            # dann um die Länge Griff→Kopf entlang +X schieben, damit der Kopf am Sockel sitzt
+            ecken = [MM.transform_location(t, unreal.Vector(x, y, z)) for x in (box.min.x, box.max.x) for y in (box.min.y, box.max.y) for z in (box.min.z, box.max.z)]
+            laenge = max(e_.dot(achse) for e_ in ecken)
+            dreh = MM.invert_transform(unreal.Transform(unreal.Vector(0, 0, 0), MM.make_rot_from_x(achse * -1.0), unreal.Vector(1, 1, 1)))
+            lage = MM.compose_transforms(MM.compose_transforms(t, dreh), unreal.Transform(unreal.Vector(laenge * 0.85, 0, 0), unreal.Rotator(), unreal.Vector(1, 1, 1)))
         if sm in meshes:
             continue
         meshes.append(sm)
@@ -1607,3 +1614,26 @@ if PART == "halter_item_sockel":
         player.modify()
         eal.save_loaded_asset(player, only_if_is_dirty=False)
     print(TAG, "halter_item_sockel", len(out), ok_mesh, ok_h, "Vorschau weg" if vors else "", out[:60])
+
+if PART == "halter_kamera_setzen":
+    # Szenen-Kamera für Nahaufnahmen der Halterungen (check_gasp_bewegung.py halter_nah_bew) in die geladene Karte stellen – NICHT speichern
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    have = [a for a in eas.get_all_level_actors() if a.get_actor_label() == "_Halter_Kamera"]
+    if not have:
+        cap = eas.spawn_actor_from_class(unreal.SceneCapture2D, unreal.Vector(0, 0, 200), unreal.Rotator())
+        cap.set_actor_label("_Halter_Kamera")
+        cc = cap.capture_component2d
+        cc.set_editor_property("capture_every_frame", False)
+        cc.set_editor_property("capture_on_movement", False)
+        cc.set_editor_property("capture_source", unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR)
+    # feste Belichtung (die Szenen-Kamera hat keine Augen-Anpassung -> Bilder waren schwarz); Stellknopf ASH_HALTER_BELICHTUNG
+    import os
+    for cap in [a for a in eas.get_all_level_actors() if a.get_actor_label() == "_Halter_Kamera"]:
+        cc = cap.capture_component2d
+        pp = cc.get_editor_property("post_process_settings")
+        pp.set_editor_property("override_auto_exposure_method", True)
+        pp.set_editor_property("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL)
+        pp.set_editor_property("override_auto_exposure_bias", True)
+        pp.set_editor_property("auto_exposure_bias", float(os.environ.get("ASH_HALTER_BELICHTUNG", "11.0")))
+        cc.set_editor_property("post_process_settings", pp)
+    print(TAG, "halter_kamera_setzen", "schon da" if have else "neu")
