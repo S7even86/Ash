@@ -45,3 +45,6 @@ Bogen sichtbar, Finger nicht mehr „gebrochen“, Laufen mit Root Lock (Rutsche
   (AnimNotify-Ereignisse) → nur anhängen; Python-Fehlercast behält alten Wert; `==` in der DSL ist Zahlvergleich (Text: `EqualExactly(String)`).
 - Prüfungen: Bildserien in Zeitlupe (`zieh_serie_bew`, `slomo` über den Spieler-Controller, Abstand in Spielzeit), Nahaufnahmen über
   `_Halter_Cam`, freie Bahn mit `frei_on`/`seit_frei` (sonst läuft die Figur in Banditen).
+
+## Nachtrag
+S7even: Epic liefert einen eigenen MetaHuman-Umrechner: `/MetaHumanCharacter/Animation/Retargeting/RTG_MH_IKRig` (neben `IK_MH_IKRig`, das wir nur als Ziel benutzt haben). Im neuen Chat zuerst diesen prüfen und nach Möglichkeit statt der eigenen Umrechner (`RTG_AshManny_To_MH`, `RTG_AshBogen_To_MH`) verwenden.
