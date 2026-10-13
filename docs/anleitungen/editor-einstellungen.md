@@ -853,7 +853,8 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 ## 40. Bewegung: wo stelle ich was ein? (eigene Bewegung, 12.10.)
 
 - **Tempo:** `BP_AshPlayerCharacter` → Klassen-Standards → `WalkSpeed` (250), `RunSpeed` (Joggen, 500), `SprintSpeed` (Rennen, 800),
-  `CrouchSpeed` (150). Beschleunigung, Bremsen, Reibung, Sprung, Luftsteuerung und Schwerkraft stehen im Bauteil
+  `CrouchSpeed` (150). **Geduckt sprinten** (Sprint-Taste im Ducken, kostet Ausdauer wie Sprinten): `AshDuckSprintTempo` (326 =
+  Tempo der normalen Paket-Ducken-Animation); das normale Ducktempo bleibt `CrouchSpeed`. Beschleunigung, Bremsen, Reibung, Sprung, Luftsteuerung und Schwerkraft stehen im Bauteil
   **Character Movement** (Demo-Werte 1500 / 2000 / 8 / 700 / 0,35 / 1,75). Ändert sich `CrouchSpeed`, danach
   `Tools/bewegung_setup.py ducken` laufen lassen (Ducken-Blend-Spaces haben das Tempo eingebaut).
 - **Waffe ziehen/wegstecken:** seit 13.10. über die Waffen-Halterungen (§41): die Zieh-Bewegung läuft als Montage im Oberkörper,

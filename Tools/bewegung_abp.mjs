@@ -424,7 +424,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -968,7 +968,7 @@ if (step === "kombo_lenken") {
     (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement)))
   (CallFunction|AshHinrichtungSuchen)
   (CallFunction|AshLaufAngriff)
-  (CallFunction|AshSitzBewegt))` });
+  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""})` });
   const graph = { refPath: `${CHARB}:AshGASPMove` };
   const nodes = await call("find_nodes", { graph, title: "" });
   let last = null, has = false;
@@ -1019,4 +1019,28 @@ if (step === "halter_ik") {
   await call("connect_pins", { output_pin: pin(c2l, "out", 0), input_pin: pin(root, "in", 0) });
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   console.log("ASH-BEW halter_ik: eingebaut");
+}
+
+// Geduckt sprinten (Vormerkung S7even 13.10., Entwurf im Chat freigegeben, Ausdauer wie Sprinten): ESRPG BP_Character_Player.Inputs
+// ruft nach SetShouldSprint kein TryUnCrouch mehr (Knoten gelöscht, docs/esrpg-changes.md). Hier: Server setzt das Ducktempo
+// (ESRPG CrouchSpeed) auf AshDuckSprintTempo, solange geduckt + IsSprinting (ESRPG CheckSprint: vorwärts, nicht erschöpft/beladen;
+// zieht dann Sprint-Ausdauer ab), sonst auf AshDuckTempo (beim ersten Takt = bisheriges CrouchSpeed). Danach kombo_lenken (ruft es je Takt).
+if (step === "duck_sprint") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const blueprint = { refPath: CHARB };
+  const have = await call("list_variables", { blueprint });
+  for (const v of ["AshDuckTempo", "AshDuckSprintTempo"]) if (!have.includes(v)) await call("add_variable", { blueprint, name: v, type_name: "float" });
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshDuckSprint")) await call("add_function_graph", { blueprint, graph_name: "AshDuckSprint" });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const fg = { refPath: `${CHARB}:AshDuckSprint` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshDuckSprint ()
+  (if (Networking|HasAuthority)
+    (if (<= (Variables|Default|GetAshDuckTempo) 0.0)
+      (Variables|Default|SetAshDuckTempo (Variables|Settings|Base|GetCrouchSpeed)))
+    (Variables|Settings|Base|SetCrouchSpeed (select (and (Variables|State|Interactions|GetIsSprinting) (AI|Components|NavMovement|IsCrouching (Variables|Character|GetCharacterMovement)))
+      (Variables|Default|GetAshDuckSprintTempo) (Variables|Default|GetAshDuckTempo)))))` });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: true });
+  console.log("ASH-BEW duck_sprint eingebaut");
 }

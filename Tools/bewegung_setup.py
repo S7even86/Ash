@@ -1184,7 +1184,7 @@ if PART == "ducken_neu":
     print(TAG, "ducken_neu", out, "ABP nutzt", used)
 
 
-DUCKEN_TEMPO = {50: 142.0, 150: 326.0}   # Proben-Tempo = echtes Tempo der Animation (langsam 142, normal 326 cm/s); vorher 50/150 -> zu große Schritte
+DUCKEN_TEMPO = {50: 142.0, 150: 326.0}   # Proben-Tempo der Animation (langsam 142; normal 326 war falsch gemessen, seit 13.10. 190 über ducken_schnell); vorher 50/150 -> zu große Schritte
 if PART == "ducken_tempo":
     # S7even 12.10. abends: Schleichen „zu große Schritte“ – bei 150 cm/s lag die schnelle Ducken-Animation (326 cm/s) voll an
     out = []
@@ -1205,6 +1205,44 @@ if PART == "ducken_tempo":
         aes.close_all_editors_for_asset(bs)
         out.append((n, sorted({round(s_.get_editor_property("sample_value").y) for s_ in unreal.load_asset(f"{B}/{n}").get_editor_property("sample_data")})))
     print(TAG, "ducken_tempo", out)
+
+
+# Geduckt sprinten (S7even 13.10.: „schneller + Schritte schneller“). Versuch 13.10.: Probe auf 190 + Kopien bei 300 mit Rate 1,58 –
+# das Rutschen wurde schlimmer (82 %); gemessen bleibt das Standfuß-Rutschen der normalen Ducken-Animation bis 326 cm/s fast gleich
+# (190: 133, 326: 130 cm/s) -> „echtes Tempo 190“ war ein Messfehler. Stand: normale Probe 326, keine schnellen Kopien (DUCK_SCHNELL ==
+# DUCK_NATUR). Schnelle Kopien nur, wenn DUCK_SCHNELL > DUCK_NATUR. Tempo der Figur: BP_AshPlayerCharacter.AshDuckSprintTempo = DUCK_SCHNELL
+DUCK_NATUR, DUCK_SCHNELL = 326.0, 326.0   # Stellknöpfe
+if PART == "ducken_schnell":
+    out = []
+    for n in ("BS_AshDucken_BH", "BS_AshDucken_1H", "BS_AshDucken_2H"):
+        bs = unreal.load_asset(f"{B}/{n}")
+        smp = [s_ for s_ in bs.get_editor_property("sample_data") if abs(s_.get_editor_property("rate_scale") - 1.0) < 0.01]   # alte schnelle Kopien weg
+        neu = []
+        for s_ in smp:
+            v = s_.get_editor_property("sample_value")
+            if v.y > 150.0:   # normale Ducken-Probe (190/326)
+                s_.set_editor_property("sample_value", unreal.Vector(v.x, DUCK_NATUR, v.z))
+                if DUCK_SCHNELL <= DUCK_NATUR + 1.0:
+                    continue
+                k = unreal.BlendSample()
+                k.set_editor_property("animation", s_.get_editor_property("animation"))
+                k.set_editor_property("sample_value", unreal.Vector(v.x, DUCK_SCHNELL, v.z))
+                k.set_editor_property("rate_scale", DUCK_SCHNELL / DUCK_NATUR)
+                neu.append(k)
+        smp += neu
+        bs.modify()
+        bs.set_editor_property("sample_data", smp)
+        aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)   # Blend-Space-Python-Falle: Editor einmal öffnen
+        aes.open_editor_for_assets([bs])
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        aes.close_all_editors_for_asset(bs)
+        chk = unreal.load_asset(f"{B}/{n}").get_editor_property("sample_data")
+        out.append((n, sorted({(round(s_.get_editor_property("sample_value").y), round(s_.get_editor_property("rate_scale"), 2)) for s_ in chk})))
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    unreal.get_default_object(bp.generated_class()).set_editor_property("AshDuckSprintTempo", DUCK_SCHNELL)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "ducken_schnell", out, eal.save_loaded_asset(bp, only_if_is_dirty=False))
 
 
 # ---------- Waffen-Halterungen (Plan docs/superpowers/plans/2026-10-13-halterungen.md) ----------
