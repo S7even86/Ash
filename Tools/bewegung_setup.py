@@ -2034,7 +2034,7 @@ if PART == "bogen_ruecken":
 GV = "/Game/Vendor/GASP/Characters/UEFN_Mannequin"
 GA = GV + "/Animations"
 GMH = B + "/GASP_MH"
-GRTG = "/Game/Ash/Characters/Animations/GASP/RTG_AshUEFN_To_MH"
+GRTG = "/Game/Ash/Characters/Animations/GASP/RTG_AshAuto_UEFN_To_MH"   # Standard seit 14.10. (Umrechner-Vergleich); alt: RTG_AshUEFN_To_MH
 D8 = {"F": 0, "FL": -45, "FR": 45, "LL": -90, "RR": 90, "BL": -135, "BR": 135, "B": 180}
 GASP_SET = {
     "Idle": ["M_Neutral_Stand_Idle_Loop"] + [f"M_Neutral_Stand_Idle_Break_v0{i}" for i in range(1, 7)],
@@ -2066,7 +2066,7 @@ if PART == "gasp_pruefen":
         if len(smp) != want or any(not x.get_editor_property("animation") for x in smp):
             bad.append(f"{bsn}: {len(smp)} Proben")
     rc = unreal.IKRetargeterController.get_controller(unreal.load_asset(GRTG))
-    tc = unreal.IKRigController.get_controller(unreal.load_asset("/MetaHumanCharacter/Animation/Retargeting/IK_MH_IKRig"))
+    tc = unreal.IKRigController.get_controller(rc.get_ik_rig(unreal.RetargetSourceOrTarget.TARGET))
     for c in tc.get_retarget_chains():
         n = str(c.get_editor_property("chain_name"))
         src = str(rc.get_source_chain(n))
@@ -2080,20 +2080,48 @@ if PART == "gasp_pruefen":
         fail("; ".join(bad))
     print(TAG, "gasp_pruefen OK")
 if PART == "gasp_umrechner":
-    # RTG aus der Mischform (12.10.) wiederverwenden; Zuordnung neu (Fuzzy) mit den Bogen-Regeln: Root ohne Quelle,
-    # MH-Mittelhand nur aus einer Mittelhand-Kette, sonst ohne Quelle
-    rtg = unreal.load_asset(GRTG)
+    # Standard seit Umrechner-Vergleich 14.10. (docs/reference/umrechner-vergleich.md, S7even): automatisch erzeugte IK-Rigs für Quelle und
+    # MetaHuman (Auto-Ketten + Auto-Ganzkörper-IK), Ketten Fuzzy, Retarget-Pose des Ziels angeglichen; dazu unsere Regeln:
+    # Wurzelbewegung root->root (Becken pelvis), Root ohne Quelle, MH-Mittelhand nur aus Mittelhand-Ketten („gebrochene“ Finger, Bogen 13.10.)
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    SRC, TGT = unreal.RetargetSourceOrTarget.SOURCE, unreal.RetargetSourceOrTarget.TARGET
+    G_DIR = GRTG.rsplit("/", 1)[0]
+    uefn = unreal.load_asset(GV + "/Meshes/SKM_UEFN_Mannequin")
+    mh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    rigs = []
+    for name, mesh in (("IK_AshAuto_UEFN", uefn), ("IK_AshAuto_MH", mh)):
+        ik = unreal.load_asset(f"{G_DIR}/{name}") or at.create_asset(name, G_DIR, unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
+        ic = unreal.IKRigController.get_controller(ik)
+        ic.set_skeletal_mesh(mesh)
+        if not ic.get_retarget_chains():
+            ic.apply_auto_generated_retarget_definition()
+        if ic.get_num_solvers() == 0:
+            ic.apply_auto_fbik()
+        eal.save_loaded_asset(ik, only_if_is_dirty=False)
+        rigs.append(ik)
+    rtg = unreal.load_asset(GRTG) or at.create_asset(GRTG.rsplit("/", 1)[1], G_DIR, unreal.IKRetargeter, unreal.IKRetargetFactory())
     rc = unreal.IKRetargeterController.get_controller(rtg)
-    src_ik = rc.get_ik_rig(unreal.RetargetSourceOrTarget.SOURCE)
-    sc = unreal.IKRigController.get_controller(src_ik)
-    tc = unreal.IKRigController.get_controller(unreal.load_asset("/MetaHumanCharacter/Animation/Retargeting/IK_MH_IKRig"))
+    rc.set_ik_rig(SRC, rigs[0])
+    rc.set_ik_rig(TGT, rigs[1])
+    rc.set_preview_mesh(SRC, uefn)
+    rc.set_preview_mesh(TGT, mh)
+    if rc.get_num_retarget_ops() == 0:
+        rc.add_default_ops()
+    rc.assign_ik_rig_to_all_ops(SRC, rigs[0])
+    rc.assign_ik_rig_to_all_ops(TGT, rigs[1])
     rc.auto_map_chains(unreal.AutoMapChainType.FUZZY, True)
+    root_op = rc.get_op_controller(rc.get_index_of_op_by_name("Root Motion"))
+    root_op.set_source_root_bone("root")
+    root_op.set_target_root_bone("root")
+    root_op.set_target_pelvis_bone("pelvis")
+    tc = unreal.IKRigController.get_controller(rigs[1])
     for c in tc.get_retarget_chains():
         cn = str(c.get_editor_property("chain_name"))
-        src = str(rc.get_source_chain(cn))
-        if cn == "Root" or ("Metacarpal" in cn and "Metacarpal" not in src):
+        if cn == "Root" or ("Metacarpal" in cn and "Metacarpal" not in str(rc.get_source_chain(cn))):
             rc.set_source_chain("None", cn)
-    print(TAG, "Quell-Ketten", [f"{c.get_editor_property('chain_name')}:{c.get_editor_property('start_bone').get_editor_property('bone_name')}-{c.get_editor_property('end_bone').get_editor_property('bone_name')}" for c in sc.get_retarget_chains()])
+    if "AshAngeglichen" not in [str(x) for x in rc.get_retarget_poses(TGT)]:
+        rc.create_retarget_pose("AshAngeglichen", TGT)
+        rc.auto_align_all_bones(TGT)
     print(TAG, "Zuordnung", [f"{c.get_editor_property('chain_name')}<-{rc.get_source_chain(c.get_editor_property('chain_name'))}" for c in tc.get_retarget_chains()])
     rtg.modify()
     eal.save_loaded_asset(rtg, only_if_is_dirty=False)
