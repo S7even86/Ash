@@ -155,3 +155,24 @@ Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfol
   `halter_doppelt_bew`, `halter_rechts_bew`, `halter_einstellung_bew`; Hilfe `zieh_aktiv(ai)` (Montage oder alte Marke).
 - **Offen:** Menüzeile der Einstellung; Koop-Test mit zwei Fenstern; Wechsel zwischen zwei Gegenständen derselben Zeile ohne Bewegung;
   Bogen hängt mit der Lage zur linken Hand an der gedachten rechten Hand (ggf. `SlotPose`/eigene Lage nachjustieren).
+
+## Bogen (13.10., Plan `docs/superpowers/plans/2026-10-13-bogen-animationen.md`, Entwurf `…/specs/2026-10-13-bogen-animationen-design.md`)
+
+- **Quelle:** `Vendor/Bow_MocapAnimPack` (Lager → Ash, nicht im Git), Umrechner `Bewegung/IK_AshBogen` + `RTG_AshBogen_To_MH`, 82 Kopien in
+  `Bewegung/MH/Bogen` (`bewegung_setup.py bogen_umrechner/bogen_umrechnen/bogen_pruefen`, headless möglich).
+- **Mischräume:** `BS_AshBogen_St/Cr` (Richtung × Tempo, 23 Proben, Tempo aus dem Standfuß gemessen, Wiedergabe skaliert über Tempo),
+  `AO_AshBogen_St/Cr` (17 Ziel-Posen additiv zu `Aim_CC`). `bewegung_setup.py bogen_misch` → danach einmal im Editor öffnen.
+- **Haltung 4:** Jess-Schicht `AshFindPuppet`: Name des Hand-Gegenstands enthält „bow“ → 4 (`bewegung_abp.mjs schicht_haltung`); Jess
+  reicht die Pose durch, ESRPG-Ziel-Arme nur noch bei Haltung 3.
+- **ABP_AshFigur:** Weiche vor `AshVorOberkoerper` (`bewegung_abp.mjs bogen_abp` → `bogen_knoten` → `bewegung_setup.py bogen_abp_namen <Knoten>`):
+  bereit = Beine `BS_AshBogen_*` + Oberkörper ab `spine_01` `Bow_Patrol_Act_Idle01`; zielen (`ShouldAiming`) = BS + `AO_AshBogen_St` über
+  `ApplyMeshSpaceAdditive` (Gier/Neigung aus `AshBogenUpdate`, nach `AshUpdate` im EventGraph angehängt); Sprint = `Bow_Sprint`. Weichen 0,2 s.
+- **Drehung + Tempo:** `BP_AshPlayerCharacter.AshBogenDrehen` (aus `AshKomboLenken`): Bogen ohne Sprint → zur Kamera (Drehrate
+  `AshBogenDrehTempo` 540), Gehtempo `AshBogenTempo` 200 cm/s; beim Ablegen alte Werte zurück (Tempo nur, wenn unser Wert noch drin steht).
+- **Zielen:** ESRPG `ItemSubInteraction` schaltet beim Loslassen schon aus = Halten; Zielkamera ESRPG (Arm 300 → 76 cm).
+- **Schießen:** `Charge_Start_Bow` → `Bow_St_Spannen_MH` (Kopie Idle01, Jess-Marken absolut), `Charge_Release_Bow` → `Bow_St_Shoot_Light_MH`
+  (Schuss-Marke am Loslass-Moment 0,06 s), Kanal `UpperBody` (`bewegung_setup.py bogen_schuss`). Offen: starker Schuss, geduckter Schuss.
+- **Halterung:** Bögen Art 4 (abgelegt wie Rücken), Zieh-Animationen 8–11 `Bow_St/Cr_TakeUp/HideUp` (Hand über die Schulter; Take/HideDown
+  greifen unten), Griff = linke Hand am höchsten.
+- **Prüfungen:** `bogen_haltung_bew`, `bogen_dreh_bew`, `bogen_ziel_bew`, `bogen_schuss_bew`, `zieh_serie_bogen_bew`, `bogen_bild_bew` (Bilder);
+  `bogen_lauf_bew` misst Fußrutschen (Messung bei Lauftempo grob: normales Laufen 59 %, Bogen seitwärts ~200 % → Handtest).

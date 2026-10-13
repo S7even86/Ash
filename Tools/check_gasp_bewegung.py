@@ -2051,14 +2051,17 @@ def serie_schuss(name, k):
     return fn
 
 
-def zieh_serie(t, name, item, n=18, takt=0.06):
+def zieh_serie(t, name, item, n=18, takt=0.06, yaw=45.0):
     # Zeitlupe 0,25 (die Prüf-Uhr läuft in Spielzeit mit): alle 0,06 s Spielzeit ein Bild = alle 0,24 s echt; Kamera schräg vorn links (Schwert an der linken Hüfte, rechte Hand greift quer)
     # slomo ist ein Schummel-Befehl: nur über den Spieler-Controller (ohne ihn und mit set_global_time_dilation lief die Montage in Echtzeit)
     slomo = lambda f: (lambda: unreal.SystemLibrary.execute_console_command(world(), f"slomo {f}", unreal.GameplayStatics.get_player_controller(world(), 0)))
-    return [(t, nah_bild(name, 45.0, dist=190.0, hoehe=20.0)), (t + 0.3, slomo(0.25)), (t + 0.4, reselect(item))] + \
+    return [(t, nah_bild(name, yaw, dist=190.0, hoehe=20.0)), (t + 0.3, slomo(0.25)), (t + 0.4, reselect(item))] + \
            [(t + 0.4 + k * takt, serie_schuss(name, k)) for k in range(n)] + [(t + 0.5 + n * takt, slomo(1.0))]
 
 
+if PART == "zieh_serie_bogen_bew":   # Bogen Task 7: Ziehen/Wegstecken vom Rücken (TakeUp/HideUp), Kamera schräg hinten rechts
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, reselect("Weapon_Bow"))] + zieh_serie(10.0, "bogen_ziehen", "Weapon_Bow", n=24, yaw=140.0) +             zieh_serie(16.0, "bogen_wegstecken", "Weapon_Bow", n=30, yaw=140.0) + [(22.0, nah_zurueck), (22.5, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "zieh_serie_bew":   # Schritt 2 Halterungen: Ziehen und Wegstecken des Schwerts (linke Hüfte) als Bildserie
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword"))] + zieh_serie(10.0, "ziehen", "Weapon_Sword") + \
             zieh_serie(16.0, "wegstecken", "Weapon_Sword") + [(22.0, nah_zurueck), (22.5, None)]
@@ -2215,7 +2218,7 @@ if PART == "bogen_lauf_bew":   # Task 3: mit Bogen seitwärts gehen -> Bogen-Sat
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, seit_frei)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
 if PART == "bogen_bild_bew":   # Kontrollbilder: Bogen bereit im Stand und seitwärts gehend (Kamera von vorn-links)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, nah_bild("bogen_stand", 30.0, dist=260.0, hoehe=10.0)), (8.7, nah_schuss), (8.9, nah_zurueck),
-             (9.0, side_on)] + [(9.8 + k * 0.35, nah_bild(f"bogen_seit_{k}", 30.0, dist=260.0, hoehe=10.0)) for k in range(4)] +             [(9.8 + k * 0.35 + 0.25, nah_schuss) for k in range(4)] + [(11.4, nah_zurueck), (11.5, lambda: st.update(hold_right=False)), (11.7, None)]
+             (9.0, seit_frei)] + [(9.8 + k * 0.2, nah_bild(f"bogen_seit_{k}", 0.0, dist=300.0, hoehe=-20.0)) for k in range(4)] +             [(9.8 + k * 0.2 + 0.1, nah_schuss) for k in range(4)] + [(11.4, nah_zurueck), (11.5, lambda: st.update(hold_right=False)), (11.7, None)]
     STEPS.sort(key=lambda x: x[0])
 if PART == "halter_haltung_bew":   # Referenz waffen-am-koerper-ohne-durchdringen.md: alle drei Plätze belegt in Stehen/Ducken/Sitzen/Rolle
     STEPS = [(6.0, setup)] + halter_drei() + bilder(15.8, "stehen") + [(17.4, duck)] + bilder(18.6, "geduckt") + \
