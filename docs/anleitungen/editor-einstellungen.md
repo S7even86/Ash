@@ -856,8 +856,8 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   `CrouchSpeed` (150). Beschleunigung, Bremsen, Reibung, Sprung, Luftsteuerung und Schwerkraft stehen im Bauteil
   **Character Movement** (Demo-Werte 1500 / 2000 / 8 / 700 / 0,35 / 1,75). Ändert sich `CrouchSpeed`, danach
   `Tools/bewegung_setup.py ducken` laufen lassen (Ducken-Blend-Spaces haben das Tempo eingebaut).
-- **Waffe ziehen/wegstecken:** die Ausrüsten-Zustände des Pakets laufen sofort durch (`Tools/bewegung_setup.py ausruesten [Rate]`, Rate 50),
-  sonst spielt das Paket eine Ganzkörper-Animation ohne Beine und die Figur gleitet. Ziehen der Waffe hält ESRPG kurz an.
+- **Waffe ziehen/wegstecken:** seit 13.10. über die Waffen-Halterungen (§41): die Zieh-Bewegung läuft als Montage im Oberkörper,
+  die Ausrüsten-Zustände des Pakets laufen nur noch sofort durch (Rate 50). Tempo: `AC_AshHolster` → `ZiehRate` / `WechselDauer`.
 - **Sprung-Animation:** kommt nur aus dem Paket. An `BP_AshPlayerCharacter` sind ESRPGs `JumpAnims` leer und `DefaultJumpAnim` ohne
   Zeile, sonst spielt ESRPG eine zweite Sprung-Animation darüber.
 - **Kamera:** wie ESRPG (Handtest 12.10.: die Demo-Kamera war schlechter, auch wegen des Fadenkreuzes). Werte in der Tabelle
@@ -911,3 +911,126 @@ geht auch: `SlotPose` aufklappen und Lage/Drehung ändern, dann speichern (beim 
 
 **Einstellung „Waffen am Körper zeigen“:** wird im Einstellungs-Spielstand gespeichert (Feld `AshShowHolster`, nur dieser Rechner).
 Die Zeile im Einstellungsfenster fehlt noch (Menü-Chat). Bis dahin über `BFL_AshSettings.SetShowHolster` schaltbar.
+
+## 42. Animationen anpassen, Sockel verschieben, Notifies bearbeiten (Schaden, Geräusche …) (13.10.)
+
+### 42.1 Welche Datei spielt wirklich?
+
+- **Spieler:** Es spielen die MetaHuman-Kopien in `/Game/Ash/Characters/Animations/Bewegung/MH/` (Namen `AS_…_Seq_MH`).
+  - Die Originale im Paket (`/Game/Vendor/SimpleSurvivalAnimationPack/…`) **nicht** bearbeiten.
+  - Sie spielen nicht im Spiel, sondern dienen als Quelle für neue Kopien.
+- **Banditen** (Gegner-Teil der Hinrichtungen, Betäubung): `/Game/Ash/Characters/Animations/Bewegung/Jess/`.
+  Dort liegen die Animationen (`…_Seq_Jess`) und die Halte-Montagen (`AM_…`).
+- **Welche Animation zu welcher Handlung gehört:** Tabelle `/Game/Ash/Characters/Animations/DT_AshAnimations_Player` (Spieler) bzw.
+  `DT_AshAnimations_Bandit` (Banditen).
+  - Der Zeilenname ist die Handlung, z. B. `Attack_Sword_A1` = erster Schwerthieb.
+  - In der Zeile steht die Animation oder Montage, die dafür spielt.
+- **Wichtig:** Viele Angriffe haben **je Waffe eine eigene Kopie**, z. B. `AS_2H_Attack_01_Seq_Spear_MH`, `…_Polearm_MH` oder
+  `AS_1H_Attack_01_Seq_Torch_MH`.
+  - Was du in einer Kopie änderst, gilt nur für diese Waffe.
+  - Welche Datei eine Zeile benutzt: Zeile in der Tabelle anklicken → Spalte Animation/Montage → Doppelklick öffnet die Datei.
+
+### 42.2 Animation öffnen und ansehen
+
+1. Im Content Browser die Datei doppelklicken. Der **Animations-Editor** öffnet sich.
+2. Unten liegt die **Zeitleiste**:
+   - Leertaste = abspielen/anhalten.
+   - Pfeiltasten = Bild für Bild.
+   - Mit dem roten Strich springst du an eine Stelle.
+3. Rechts unter **Asset Details** stehen die wichtigen Felder:
+   - **Rate Scale** – Tempo nur dieser Animation (1 = normal, 1,2 = 20 % schneller). Wirkt überall, wo die Datei spielt.
+   - **Enable Root Motion** / **Force Root Lock** – legt fest, ob die Animation die Figur bewegt (Rolle, Lauf-Angriff: an) oder an der
+     Stelle lässt (Zieh-Bewegungen: aus, Root Lock an). Nur ändern, wenn du den Grund kennst, sonst rutscht oder springt die Figur.
+4. Speichern mit **Strg+S** (oder oben Save). Ohne Speichern ist die Änderung beim Neustart weg.
+
+### 42.3 Notifies: was ist das, welche gibt es?
+
+Ein **Notify** ist eine Markierung auf der Zeitleiste: „An dieser Stelle passiert etwas.“ Es gibt zwei Arten:
+- **Einzel-Notify** (ein Punkt), z. B. Treffer auslösen oder Schritt-Geräusch.
+- **Zeitraum-Notify** (ein Balken von–bis), z. B. „Kombo-Fenster offen“ oder „greift gerade an“.
+
+Die wichtigsten bei uns:
+
+| Notify | Art | Wozu | Wo setzen |
+|---|---|---|---|
+| `BP_Notify_TraceDamage` | Punkt | **Schaden austeilen** | genau in dem Bild, in dem die Waffe treffen soll |
+| `BP_NotifyState_ContinueAttack` | Balken | Kombo-Fenster: ein Klick in diesem Zeitraum löst den nächsten Schlag aus. Feld **NextAnim** = Zeile des nächsten Schlags | kurz nach dem Treffer bis kurz vor dem Ende |
+| `BP_NotifyState_InteractionState` | Balken | Zustand setzen (z. B. „Attacking“, „UpperBody“); sperrt Laufen und andere Aktionen | über die ganze Angriffs-Bewegung |
+| `BP_NotifyState_BlockUsedSlot` | Balken | Schnellleiste gesperrt, kein Waffenwechsel mitten im Schlag | wie InteractionState |
+| `BP_Notify_Footstep` | Punkt | **Schritt-Geräusch und Staub** je Untergrund. Felder `FootstepType` (Gehen/Rennen/Landen …), `IsLeftFoot`, `PlaySound` | in dem Bild, in dem der Fuß aufsetzt |
+| `BP_Notify_PlayItemSound` | Punkt | Geräusch des Gegenstands in der Hand, nach Name (`SoundName`), z. B. Schwung | wo es klingen soll |
+| **Play Sound** (Engine) | Punkt | **beliebiges Geräusch** (Sound-Datei auswählen), z. B. Schnaufen, Klirren | wo es klingen soll |
+| **Play Particle Effect / Play Niagara Effect** (Engine) | Punkt | Effekt (Funken, Staub) an einem Knochen oder Sockel | wo er erscheinen soll |
+| `BP_Notify_ItemUsed` | Punkt | Essen/Trinken wirkt jetzt, der Gegenstand wird verbraucht | am Ende des Schluckens/Beißens |
+
+**Wie viel Schaden** ein Treffer macht, steht **nicht** in der Animation. Das legen die Waffenwerte fest (`Tools/ash_tables/ash_weapons.csv`,
+siehe §35). Die Animation sagt nur, **wann** getroffen wird.
+
+### 42.4 Notify bearbeiten, verschieben, neu setzen
+
+1. Animation öffnen (42.2). Die Notifies stehen unter der Zeitleiste in **Spuren** (Zeilen mit Namen).
+2. **Verschieben:** Notify anklicken und nach links oder rechts ziehen. Tipp: erst mit den Pfeiltasten das richtige Bild suchen, dann das
+   Notify an den roten Strich ziehen.
+3. **Einstellungen ändern:** Notify anklicken, rechts unter **Details** die Werte ändern, z. B. `FootstepType` oder `NextAnim`. Bei Play
+   Sound sind das die Sound-Datei, die Lautstärke (`Volume Multiplier`) und die Tonhöhe (`Pitch Multiplier`).
+4. **Neues Notify:**
+   - Rechtsklick in eine Spur an der gewünschten Stelle → **Add Notify…** (Punkt) oder **Add Notify State…** (Balken).
+   - Aus der Liste wählen. Engine-Notifies wie *Play Sound* stehen direkt dort; ESRPG-Notifies heißen `BP_Notify_…` bzw. `BP_NotifyState_…`.
+5. **Löschen:** Notify anklicken, dann Entf.
+6. **Neue Spur für deine eigenen Notifies:** links bei den Spuren auf **+** klicken (oder Rechtsklick → *Add Track*) und einen Namen
+   geben, z. B. **S7even**.
+7. Speichern (Strg+S). Zum Prüfen Play starten und die Handlung ausführen.
+
+**Achtung, damit deine Arbeit nicht überschrieben wird:**
+- **Fremde Spuren:** Claudes Skripte schreiben die Spuren **`AshKampf`** (Kampf-Marken: Treffer, Kombo, Zustände) und **`AshZiehen`** bei
+  jedem Lauf **neu** (`Tools/bewegung_setup.py marken` bzw. `zieh_marken`).
+  - Änderst du dort etwas von Hand, sag Claude Bescheid: welche Datei, welches Notify, welche Zeit. Dann übernimmt er es ins Skript.
+  - **Eigene Geräusche und Effekte** gehören in eine eigene Spur (z. B. „S7even“). Die fasst kein Skript an.
+- **Koop:** Notifies laufen auf jedem Rechner. Für Geräusche und Effekte ist das richtig. Ein eigenes Notify, das Ausdauer, Leben oder
+  Gegenstände ändert, würde im Koop aber doppelt wirken. Dafür immer Claude fragen, es braucht eine Server-Prüfung.
+- **Treffer-Zeitpunkt:** Die Rolle aus dem eigenen Schlag ist ab 0,35 s erlaubt (`AC_AshDodge` → `DodgeAttackCancel`). Liegt das
+  Treffer-Notify später, kann die Rolle den Schlag vor dem Treffer abbrechen. Faustregel: `TraceDamage` vor 0,35 s setzen, sonst
+  `DodgeAttackCancel` mit anpassen.
+
+### 42.5 Sockel anpassen (wo Gegenstände an der Figur hängen)
+
+Erst überlegen, **was** sich verschieben soll. Oft ist der Sockel gar nicht die richtige Stelle:
+
+| Du willst … | richtige Stelle |
+|---|---|
+| **ein** Gegenstand sitzt schief in der Hand | sein Blueprint, Bauteil **AshMesh** → Location/Rotation (§34). Betrifft nur diesen Gegenstand. |
+| **alle** Gegenstände einer Hand sitzen gleich falsch | der Hand-Sockel am Skelett (siehe unten) |
+| eine Waffe an Hüfte oder Rücken hängt falsch | `AC_AshHolster` → `SlotPose` (§41), nicht der Sockel |
+| welchen Sockel ein Gegenstand benutzt | `DT_UsableItems` → Spalte `SocketName` (Waffen/Werkzeuge `socket_weapon_r`, Fackel `hand_r_torch`, Bögen `hand_l`) |
+
+**Sockel am Skelett verschieben:**
+1. `/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` öffnen und oben auf den Reiter **Skeleton** wechseln.
+2. Links im **Skeleton Tree** den Sockel suchen, z. B. `socket_weapon_r` ins Suchfeld eingeben. Sockel hängen unter ihrem Knochen
+   (z. B. `hand_r`).
+3. **Vorschau mit Gegenstand:** Rechtsklick auf den Sockel → **Add Preview Asset** → das Modell wählen (z. B. `SM_Sword`). Jetzt siehst
+   du die Waffe in der Hand.
+4. Den Sockel anklicken:
+   - Im Fenster mit den Pfeilen verschieben (Taste W) und mit den Ringen drehen (Taste E).
+   - Für genaue Werte rechts unter **Details** → Relative Location / Relative Rotation eintragen.
+5. **In Bewegung prüfen:** rechts oben **Preview Scene Settings** → eine Animation wählen (z. B. einen Schwerthieb) und abspielen.
+6. Speichern (Strg+S). Das Vorschau-Modell dient nur zum Ansehen und kommt nicht ins Spiel.
+7. **Neuer Sockel:** Rechtsklick auf einen Knochen → **Add Socket** → umbenennen. Damit ein Gegenstand ihn benutzt, muss der Name in
+   `DT_UsableItems` → `SocketName` stehen. Das trägt Claude ein, weil Skripte die Tabelle schreiben.
+
+**Vorsicht:** Ein Hand-Sockel gilt für **alle** Gegenstände, die ihn benutzen.
+- Ein verschobener `socket_weapon_r` verschiebt Schwert, Beil, Messer, Speer usw. gleichzeitig.
+- Auch die Lage an den Halterungen ändert sich mit, denn sie wird aus der Lage in der Hand berechnet.
+- Nach dem Ändern deshalb kurz alle Waffen in der Hand ansehen.
+
+### 42.6 Was du besser Claude machen lässt
+
+- Eine neue Animation einbauen (Kopie fürs MetaHuman, Tabellenzeile, Kampf-Marken übertragen).
+- Tempo oder Ausblenden einer Tabellenzeile ändern. Das setzen Skripte, z. B. 0,5 s Ausblenden bei Angriffen oder eine eigene Kopie der
+  Rolle mit weiterem Wurzelweg.
+- Die Pose einer Animation korrigieren (Arm höher, Hand anders).
+  - Im Editor geht das über *Edit in Sequencer → Bake to Control Rig*, ist aber fehleranfällig.
+  - Deshalb vorher eine **Kopie** der Datei anlegen (Rechtsklick → Duplicate) und Claude die Kopie zuordnen lassen.
+- Alles, was im Koop wirkt (Schaden, Ausdauer, Gegenstände).
+
+Wenn du etwas von Hand geändert hast, sag kurz **welche Datei** und **was**. Dann prüft Claude es mit den Play-Prüfungen und übernimmt es
+in die Skripte, damit es beim nächsten Lauf nicht verloren geht.
