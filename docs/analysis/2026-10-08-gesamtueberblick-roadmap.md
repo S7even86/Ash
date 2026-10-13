@@ -80,6 +80,13 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 
 **Für Schritt H (Ressourcen) vorgemerkt, S7even 11.10.:** neuer fällbarer **Eschenbaum** (Laubbaum, gibt **Eschenholz**) – Rohstoff für den Stahl-Werkzeugstiel (je Werkzeug-Stufe ein eigener Stiel: Kupfer Holz, Eisen Eiche, Stahl Esche). Bis dahin gibt es Eschenholz nur als Gegenstand in der Testkiste. Regel „alle Bäume fällbar“ gilt.
 
+**Für Schritt F (Animations-Kapitel) vorgemerkt, S7even 13.10.:**
+1. **Holster und Rückenslot** für Waffen (Ziehen/Wegstecken an Hüfte und Rücken; Notiz des Animationen-Chats `docs/superpowers/specs/2026-10-13-halterungen-notizen.md`).
+2. **Sprinten unterbricht das Schleichen nicht mehr** – geduckt sprinten = schneller schleichen; Animationen dafür aus dem Simple Survival Animation Pack.
+3. **Genaue Anleitung** (in `docs/anleitungen/`), wie S7even Animationen selbst bearbeitet oder austauscht: Umrechnen, Einhängen in die Tabellen, welche Notifies hineingehören (Schaden/Treffer-Moment, Schritte, Zustände wie IsAttacking, Slot-Sperre) und was sonst in eine Animation gehört.
+4. **Eigene Ernte-Animationen** für Axt (Holz) und Spitzhacke (Stein/Erz) statt der Schlag-Animation (schon einmal gewünscht).
+5. **Kampf viel flüssiger**: aktuell wirken Angriffe wie aneinandergereihte Einzel-Animationen – Übergänge, Blenden, Kombo-Fluss (siehe Kombo-System), Trefferpausen.
+
 Parallel, wo es passt: ESRPG ablösen (Stufe 0 jederzeit, Stufen 1–2 klein, Stufe 3 mit D).
 
 **Arbeitsregel:** höchstens ein Bau-Strang und ein Test-Strang gleichzeitig; neue Ideen wandern in die Brainstorming-Liste statt
