@@ -542,7 +542,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1086,7 +1086,7 @@ if (step === "kombo_lenken") {
     (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement)))
   (CallFunction|AshHinrichtungSuchen)
   (CallFunction|AshLaufAngriff)
-  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""})` });
+  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""}${graphs.includes("AshBogenDrehen") ? "\n  (CallFunction|AshBogenDrehen)" : ""})` });
   const graph = { refPath: `${CHARB}:AshGASPMove` };
   const nodes = await call("find_nodes", { graph, title: "" });
   let last = null, has = false;
@@ -1137,6 +1137,41 @@ if (step === "halter_ik") {
   await call("connect_pins", { output_pin: pin(c2l, "out", 0), input_pin: pin(root, "in", 0) });
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   console.log("ASH-BEW halter_ik: eingebaut");
+}
+
+// Bogen Task 4 (Plan 2026-10-13-bogen-animationen.md): mit Bogen in der Hand (Name des Hand-Gegenstands enthält „bow“, wie
+// schicht_haltung) und ohne Sprint dreht die Figur weich zur Steuer-Gier (OrientRotationToMovement aus, UseControllerDesiredRotation an,
+// Gier-Drehrate AshBogenDrehTempo, Stellknopf 540). Beim Einschalten die alten Werte merken, beim Ausschalten zurück. Danach kombo_lenken.
+if (step === "bogen_drehen") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const blueprint = { refPath: CHARB };
+  const have = await call("list_variables", { blueprint });
+  for (const [v, t] of [["AshBogenDreht", "bool"], ["AshDrehAltOrient", "bool"], ["AshDrehAltWunsch", "bool"], ["AshBogenDrehTempo", "float"]])
+    if (!have.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshBogenDrehen")) await call("add_function_graph", { blueprint, graph_name: "AshBogenDrehen" });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const fg = { refPath: `${CHARB}:AshBogenDrehen` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  const cm = "(Variables|Character|GetCharacterMovement)";
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshBogenDrehen ()
+  (bind bogen (and (Utilities|String|Contains (Utilities|GetObjectName (Variables|State|Interactions|GetUsableItemActor)) "bow") (not (Variables|State|Interactions|GetIsSprinting))))
+  (if bogen
+    (if (not (Variables|Default|GetAshBogenDreht))
+      (Variables|Default|SetAshDrehAltOrient (Class|CharacterMovementComponent|GetOrientRotationtoMovement ${cm}))
+      (Variables|Default|SetAshDrehAltWunsch (Class|CharacterMovementComponent|GetUseControllerDesiredRotation ${cm}))
+      (Variables|Default|SetAshBogenDreht true)))
+  (if bogen
+    (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
+    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation true ${cm})
+    (Class|CharacterMovementComponent|SetRotationRate (Math|Rotator|MakeRotator 0.0 0.0 (select (> (Variables|Default|GetAshBogenDrehTempo) 0.0) (Variables|Default|GetAshBogenDrehTempo) 540.0)) ${cm}))
+  (if (and (not bogen) (Variables|Default|GetAshBogenDreht))
+    (Class|CharacterMovementComponent|SetOrientRotationtoMovement (Variables|Default|GetAshDrehAltOrient) ${cm})
+    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation (Variables|Default|GetAshDrehAltWunsch) ${cm})
+    (Variables|Default|SetAshBogenDreht false)))` });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: true });
+  console.log(await call("read_graph_dsl", { graph: fg }));
+  console.log("ASH-BEW bogen_drehen eingebaut");
 }
 
 // Geduckt sprinten (Vormerkung S7even 13.10., Entwurf im Chat freigegeben, Ausdauer wie Sprinten): ESRPG BP_Character_Player.Inputs

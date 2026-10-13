@@ -2086,8 +2086,49 @@ def bogen_figur(label):
     return fn
 
 
+def seit_frei():
+    # seitwärts (rechts) in die freieste Richtung: Blick 90° links davon (13.10.: side_on lief in einen Banditen)
+    frei_on()
+    st["sprint"] = False
+    p = pawn()
+    c = p.get_controller()
+    r = c.get_control_rotation()
+    c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=r.yaw - 90.0))
+    st["souls_keep_cam"] = True
+    side_on()
+
+
+def gier_merken(key):
+    def fn():
+        st[key] = pawn().get_actor_rotation().yaw
+    return fn
+
+
+def kamera_drehen(grad):
+    def fn():
+        c = pawn().get_controller()
+        st["ziel_gier"] = c.get_control_rotation().yaw + grad
+        c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=st["ziel_gier"]))
+    return fn
+
+
+def gier_pruefen(label, folgen):
+    # folgen=True: Figur muss zur Kamera gedreht sein (≤ 10°); False: Figur bleibt stehen wie gemerkt (≤ 10°)
+    def fn():
+        y = pawn().get_actor_rotation().yaw
+        soll = st["ziel_gier"] if folgen else st["gier0"]
+        d = abs((y - soll + 180.0) % 360.0 - 180.0)
+        print(f"{TAG} Drehung {label}: Figur {y:.0f}, Soll {soll:.0f}, Abstand {d:.0f}°, AshBogenDreht {pawn().get_editor_property('AshBogenDreht')}")
+        if d > 10.0:
+            err(f"Drehung {label}: {d:.0f}° daneben")
+    return fn
+
+
+if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera (≤ 0,6 s), Schwert -> nicht (Review Focus 1)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (8.8, gier_pruefen("Bogen", True)),
+             (9.0, equip("Weapon_Sword")), (10.6, gier_merken("gier0")), (10.7, kamera_drehen(90.0)), (11.3, gier_pruefen("Schwert", False)), (11.5, None)]
 if PART == "bogen_lauf_bew":   # Task 3: mit Bogen seitwärts gehen -> Bogen-Satz aktiv, Standfuß rutscht wenig
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, side_on)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, seit_frei)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
 if PART == "bogen_bild_bew":   # Kontrollbilder: Bogen bereit im Stand und seitwärts gehend (Kamera von vorn-links)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, nah_bild("bogen_stand", 30.0, dist=260.0, hoehe=10.0)), (8.7, nah_schuss), (8.9, nah_zurueck),
              (9.0, side_on)] + [(9.8 + k * 0.35, nah_bild(f"bogen_seit_{k}", 30.0, dist=260.0, hoehe=10.0)) for k in range(4)] +             [(9.8 + k * 0.35 + 0.25, nah_schuss) for k in range(4)] + [(11.4, nah_zurueck), (11.5, lambda: st.update(hold_right=False)), (11.7, None)]
