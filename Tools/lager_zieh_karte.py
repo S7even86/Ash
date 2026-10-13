@@ -3,6 +3,7 @@
 lager_zieh_vermessen.py (Ash/Saved/lager_zieh.txt; ohne Gewehr, ohne RootMotion-/UE4-Doppel).
 Lager:  ue_remote.py G:/Game/Tools/lager_zieh_karte.py --project AshLager --timeout 600   (Lager offen, kein Play)"""
 import os
+import sys
 import unreal
 
 TAG = "ASH-ZIEHKARTE"
@@ -83,12 +84,25 @@ for r, (pfad, ziel) in enumerate(liste):
         c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=False, saved_playing=False, saved_position=t))
         c.set_editor_property("cast_shadow", False)
         sign(f"{t:.2f} s", unreal.Vector(-70, y, 3), 9.0, f"Ziehen_{nr}_{k}_Zeit")
+    # S7even 13.10.: „nicht animiert“ -> links vor jedem Streifen eine Figur in Dauerschleife (läuft auch ohne Play im Editor)
+    y = y0 - ((BILDER - 1) / 2 + 1.8) * ABSTAND
+    act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=90.0 + DREH))
+    act.set_actor_label(f"Ziehen_{nr}_Schleife")
+    c = act.skeletal_mesh_component
+    c.set_editor_property("skeletal_mesh_asset", mesh)
+    c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+    c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
+    c.set_update_animation_in_editor(True)   # Eigenschaft selbst ist nur über die Funktion setzbar
+    c.set_editor_property("cast_shadow", False)
+    sign("Schleife", unreal.Vector(-70, y, 3), 9.0, f"Ziehen_{nr}_Schleife_Schild")
     paket = pfad.replace("/Game/Vendor/", "").replace("/Game/", "").split("/")[0]
     sign(f"{nr}  {name}   ({paket}, {L:.2f} s)", unreal.Vector(-30, y0, 215), 12.0, f"Ziehen_{nr}_Schild")
     reihen.append((nr, name, y0))
 unreal.EditorLoadingAndSavingUtils.save_current_level()
 print(f"{TAG} {MAP}: {len(reihen)} Streifen, ohne Modell: {fehlt}")
 
+if "--ohne_fotos" in sys.argv:
+    raise SystemExit
 # Fotos: je Reihe Kamera davor stellen, ein Bild pro Tick (Aufnahme braucht ein gezeichnetes Bild)
 os.makedirs(OUT, exist_ok=True)
 st = {"i": 0, "warte": 0}
