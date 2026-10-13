@@ -2079,7 +2079,7 @@ if PART == "bogen_haltung_bew":   # Task 3: Bogen -> Haltung 4, Schwert -> 1 (Re
 def bogen_figur(label):
     def fn():
         ai = pawn().get_editor_property("mesh").get_anim_instance()
-        w = {k: ai.get_editor_property(k) for k in ("AshBogen", "AshBogenZiel", "AshBogenSprint", "AshBogenPitch", "AshBogenYaw")}
+        w = {k: ai.get_editor_property(k) for k in ("AshBogen", "AshBogenZiel", "AshBogenSprint", "AshBogenPitch", "AshBogenYaw", "Direction(Degree)", "GroundSpeed(Length)")}
         print(f"{TAG} Bogen-Werte {label}: {w}")
         if not w["AshBogen"]:
             err(f"{label}: AshBogen aus (Bogen-Satz nicht aktiv)")
@@ -2131,8 +2131,8 @@ def rechte_taste(release):
     # wie die rechte Maustaste: Manager-Server-Weg TryHotbarSlotSubInteraction_Server(Release, Slot des gewählten Platzes)
     def fn():
         pc, man = pcm()
-        hb = man.get_editor_property("PlayerHotbar")
-        man.call_method("TryHotbarSlotSubInteraction_Server", (release, hb.call_method("GetSelectedItemSlot")))
+        hr = slot_rows(man.get_editor_property("PlayerHotbar"), 12)
+        man.call_method("TryHotbarSlotSubInteraction_Server", (release, next(i for i, r in enumerate(hr) if "Bow" in str(r))))
     return fn
 
 
@@ -2141,10 +2141,10 @@ def ziel_ist(label, want):
         p = pawn()
         arm = p.get_components_by_class(unreal.SpringArmComponent)[0]
         st.setdefault("arm", {})[label] = arm.get_editor_property("target_arm_length")
-        z = p.get_editor_property("IsAiming")
-        print(f"{TAG} Zielen {label}: IsAiming {z}, Kamera-Arm {st['arm'][label]:.0f} cm, geduckt {p.is_crouched}")
+        z = p.get_editor_property("ShouldAiming")   # 13.10.: IsAiming bleibt beim Bogen aus, ESRPG zielt über ShouldAiming
+        print(f"{TAG} Zielen {label}: ShouldAiming {z}, Kamera-Arm {st['arm'][label]:.0f} cm, geduckt {p.is_crouched}")
         if z != want:
-            err(f"Zielen {label}: IsAiming {z}, erwartet {want}")
+            err(f"Zielen {label}: ShouldAiming {z}, erwartet {want}")
     return fn
 
 

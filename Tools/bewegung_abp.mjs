@@ -1146,7 +1146,7 @@ if (step === "bogen_drehen") {
   const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
   const blueprint = { refPath: CHARB };
   const have = await call("list_variables", { blueprint });
-  for (const [v, t] of [["AshBogenDreht", "bool"], ["AshDrehAltOrient", "bool"], ["AshDrehAltWunsch", "bool"], ["AshBogenDrehTempo", "float"]])
+  for (const [v, t] of [["AshBogenDreht", "bool"], ["AshDrehAltOrient", "bool"], ["AshDrehAltWunsch", "bool"], ["AshBogenDrehTempo", "float"], ["AshBogenTempo", "float"], ["AshTempoAlt", "float"]])
     if (!have.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
   const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
   if (!graphs.includes("AshBogenDrehen")) await call("add_function_graph", { blueprint, graph_name: "AshBogenDrehen" });
@@ -1160,14 +1160,21 @@ if (step === "bogen_drehen") {
     (if (not (Variables|Default|GetAshBogenDreht))
       (Variables|Default|SetAshDrehAltOrient (Class|CharacterMovementComponent|GetOrientRotationtoMovement ${cm}))
       (Variables|Default|SetAshDrehAltWunsch (Class|CharacterMovementComponent|GetUseControllerDesiredRotation ${cm}))
+      (Variables|Default|SetAshTempoAlt (Class|CharacterMovementComponent|GetMaxWalkSpeed ${cm}))
       (Variables|Default|SetAshBogenDreht true)))
+  ; Tempo mit Bogen (bogen_lauf_bew 13.10.: 500 cm/s ließ den Fuß 150 % rutschen, Bogen-Laufen ist ~200): Stellknopf AshBogenTempo
+  (bind tempo (select (> (Variables|Default|GetAshBogenTempo) 0.0) (Variables|Default|GetAshBogenTempo) 200.0))
   (if bogen
+    (Class|CharacterMovementComponent|SetMaxWalkSpeed tempo ${cm})
     (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
     (Class|CharacterMovementComponent|SetUseControllerDesiredRotation true ${cm})
     (Class|CharacterMovementComponent|SetRotationRate (Math|Rotator|MakeRotator 0.0 0.0 (select (> (Variables|Default|GetAshBogenDrehTempo) 0.0) (Variables|Default|GetAshBogenDrehTempo) 540.0)) ${cm}))
   (if (and (not bogen) (Variables|Default|GetAshBogenDreht))
     (Class|CharacterMovementComponent|SetOrientRotationtoMovement (Variables|Default|GetAshDrehAltOrient) ${cm})
     (Class|CharacterMovementComponent|SetUseControllerDesiredRotation (Variables|Default|GetAshDrehAltWunsch) ${cm})
+    ; nur zurücksetzen, wenn noch unser Wert drin steht (Sprint-Beginn setzt ESRPG schon das Sprint-Tempo)
+    (if (Math|Float|NearlyEqual(Float) (Class|CharacterMovementComponent|GetMaxWalkSpeed ${cm}) tempo)
+      (Class|CharacterMovementComponent|SetMaxWalkSpeed (Variables|Default|GetAshTempoAlt) ${cm}))
     (Variables|Default|SetAshBogenDreht false)))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log(await call("read_graph_dsl", { graph: fg }));
