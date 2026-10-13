@@ -152,6 +152,8 @@ Chat „Offen“, Handtests 07.10. / `week-08-checkliste.md`):
 | Bogensehne bewegt sich nicht | Offen | offen → C (Bogen aus Paketen) |
 | Rollen-Feinschliff (Ausblenden/Länge) | Offen + Schlussprüfung Handtest 2/3 | Handtest; Prüfung misst Rolle + Gehen zusammen |
 
+**Übergabe 13.10. aus Chat „Spielkonzept“:** Schritt D1 „Wumms“ neu geplant nach Crimson-Desert-Videomessung – `docs/superpowers/plans/2026-10-13-kampf-wumms.md` (5 Tasks: Rückstoß + Taumeln, Kamera-Schub, Treffer-Ton/Partikel, Stocken nur als Schalter `AshHitStop` (Standard aus), Handtest). Ersetzt das alte „Treffer-Stocken 0,05–0,1 s“. Grundlage `docs/analysis/2026-10-13-cd-videoanalyse.md`. Bau erst nach S7evens Ja zum Plan und Wahl der Ausführung; nach der Sockel-Runde.
+
 **Vorgemerkt nach dem Slice (S7even 13.10.):** Halterungen bleiben nach dem Ausloggen erhalten – Belegung (Plätze, Modelle) je Spieler im Spielstand speichern und beim Einloggen wiederherstellen, wie n00dHolster es macht (Speichern je Spieler-Name). Heute ist der Körper nach dem Neu-Einloggen leer, bis die Waffen einmal gezogen wurden.
 
 **Entscheidung S7even 13.10.:** Halterungs-Sockel für den Slice **je Waffe am Körper** (49 Sockel `AshHalter_L_/R_/Ruecken_<Name>`, sichtbar einstellbar). **Nach dem Slice** auf „beides“ umstellen: 3 Platz-Sockel am Körper (je Körper/Rüstung) + ein Sockel „Halter“ je Waffen-Modell (Vendor-Modelle: Regel gegen Überschreiben beim Fab-Import nötig); S7evens Lagen werden dabei automatisch umgerechnet.
