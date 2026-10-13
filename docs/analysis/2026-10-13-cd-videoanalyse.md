@@ -27,3 +27,16 @@ Quelle: 7 ShadowPlay-Aufnahmen von S7even (`C:\Users\s7eve\Videos\NVIDIA\Crimson
 Je 10–15 s, **ein** Gegner, Kamera ruhig, volles Leben, Spiel auf stabile 60 fps (oder ShadowPlay 120 fps):
 1. Kombo 3–4 leichte Schläge, dann Pause. 2. Ein schwerer Schlag. 3. Block normal + perfekt. 4. Ausweichen normal + perfekt. 5. Einen Treffer einstecken. 6. Schlag mitten im Schwung in Ausweichen abbrechen.
 Dann messbar: Stocken je Treffer (Bilder), Kombo-Abstand, Block-/Ausweichfenster, Abbruch-Zeitpunkt.
+
+## Runde 2 (14.18.42 Plündern, 14.22.57 Übungsgegner, 20 s, 58 fps)
+- **Kein Treffer-Stocken.** Im ganzen Puppen-Kampf (11–20 s) gibt es keinen einzigen Stillstand von ≥ 2 Bildern; Bewegung bleibt bei jedem Schlag durchgehend. Crimson Desert erzeugt „Wumms“ **nicht** über eingefrorene Bilder, sondern über Animation (Ausholen/Durchschwung mit Nachlauf), Reaktion des Gegners (Rückstoß, Wegstoßen 0,3–0,5 s) und Kamerabewegung.
+- **Kamera:** Bewegungsschübe von 0,2–0,6 s bei Angriffen/Ausweichen (Kamera zieht mit, kein hartes Wackeln), bei schnellen Drehungen bis 1,1 s.
+- **Gegner-Ausweichen:** der Übungsgegner weicht mit Sprung/Hechtrolle in ca. 0,3 s aus, der Spieler setzt sofort nach (kein Leerlauf).
+- **Fähigkeiten:** wieder grünes Leuchten am Spieler bei Spezialangriffen (Grau-Effekt hier nicht, Szene war sonnig und bunt – Schwelle 45 % Sättigung nicht erreicht; Ereignis sichtbar als grüner Schub ~0,2 s).
+- **Messgrenze:** Block-/Ausweichfenster sind aus dieser Kameradistanz nicht bildgenau bestimmbar. Dafür bräuchte es einen Clip mit Zielerfassung, näherer Kamera, und erkennbar getrenntem „perfekt“-Hinweis im HUD.
+
+## Folgerung für Ash (Schritt 1 „Wumms“ anpassen)
+1. **Statt Bild-Stocken:** Trefferreaktion des Gegners (Rückstoß 0,3–0,5 s, Taumeln), kurzer Kamera-Schub in Schlagrichtung (0,15–0,25 s, weich), Treffer-Ton + Partikel. Ein winziges Stocken (2–3 Bilder) höchstens bei schweren Treffern – als Schalter zum Vergleich.
+2. **Spezial/Zauber:** 0,3–0,5 s Zeitlupe + Entsättigung + Farbakzent (Runde 1).
+3. **Gegner weichen aktiv aus** (0,3 s) und der Spieler kann sofort nachsetzen – kein Erholungs-Leerlauf nach dem Schlag (Abbruch in Bewegung/Schlag erlauben).
+4. Kamera zieht bei Angriffen weich mit (Lock-on-Kamera mit Nachlauf statt starrer Schulterkamera).
