@@ -2040,6 +2040,29 @@ if PART == "halter_nah_bew":   # Nahaufnahmen zum Einstellen: Schwert R + Steinb
     STEPS = [(6.0, setup)] + halter_drei() + nah_runde(15.8, "stehen") + [(17.0, equip("Weapon_Bow")), (18.5, reselect("Weapon_Bow"))] + \
             nah_runde(20.1, "bogen", "spine_03") + [(21.3, duck)] + nah_runde(22.8, "geduckt") + [(24.0, None)]
     STEPS.sort(key=lambda x: x[0])
+def serie_schuss(name, k):
+    # Bild k einer Zieh-Serie + Montage-Zeit (welches Bild zu welchem Moment der Animation gehört)
+    def fn():
+        mesh = pawn().get_editor_property("mesh")
+        ai = mesh.get_anim_instance()
+        m = ai.get_current_active_montage() if ai else None
+        print(f"{TAG} Serie {name} {k:02d}: {zieh_montage(ai)} t={ai.montage_get_position(m) if m else -1:.2f} Zeitlupe {unreal.GameplayStatics.get_global_time_dilation(world()):.2f}")
+        unreal.SystemLibrary.execute_console_command(world(), "HighResShot 960x720")
+    return fn
+
+
+def zieh_serie(t, name, item, n=18, takt=0.06):
+    # Zeitlupe 0,25 (die Prüf-Uhr läuft in Spielzeit mit): alle 0,06 s Spielzeit ein Bild = alle 0,24 s echt; Kamera schräg vorn links (Schwert an der linken Hüfte, rechte Hand greift quer)
+    # slomo ist ein Schummel-Befehl: nur über den Spieler-Controller (ohne ihn und mit set_global_time_dilation lief die Montage in Echtzeit)
+    slomo = lambda f: (lambda: unreal.SystemLibrary.execute_console_command(world(), f"slomo {f}", unreal.GameplayStatics.get_player_controller(world(), 0)))
+    return [(t, nah_bild(name, 45.0, dist=190.0, hoehe=20.0)), (t + 0.3, slomo(0.25)), (t + 0.4, reselect(item))] + \
+           [(t + 0.4 + k * takt, serie_schuss(name, k)) for k in range(n)] + [(t + 0.5 + n * takt, slomo(1.0))]
+
+
+if PART == "zieh_serie_bew":   # Schritt 2 Halterungen: Ziehen und Wegstecken des Schwerts (linke Hüfte) als Bildserie
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword"))] + zieh_serie(10.0, "ziehen", "Weapon_Sword") + \
+            zieh_serie(16.0, "wegstecken", "Weapon_Sword") + [(22.0, nah_zurueck), (22.5, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "halter_haltung_bew":   # Referenz waffen-am-koerper-ohne-durchdringen.md: alle drei Plätze belegt in Stehen/Ducken/Sitzen/Rolle
     STEPS = [(6.0, setup)] + halter_drei() + bilder(15.8, "stehen") + [(17.4, duck)] + bilder(18.6, "geduckt") + \
             [(20.2, lambda: pawn().un_crouch(False)), (21.0, sitz_x)] + bilder(23.4, "sitzen") + \
