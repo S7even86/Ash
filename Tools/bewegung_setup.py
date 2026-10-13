@@ -1700,8 +1700,11 @@ if PART == "bogen_umrechner":
     rc.auto_map_chains(unreal.AutoMapChainType.FUZZY, True)
     tc = unreal.IKRigController.get_controller(ik_mh)
     for c in tc.get_retarget_chains():
-        if str(c.get_editor_property("chain_name")) == "Root":
-            rc.set_source_chain("None", "Root")
+        cn = str(c.get_editor_property("chain_name"))
+        # Bogen-Skelett (UE4) hat keine Mittelhand-Ketten: die Fuzzy-Zuordnung legte die Finger-Kette zusätzlich auf die MetaHuman-
+        # Mittelhand -> Finger doppelt gekrümmt („gebrochen“, S7even 13.10.). Mittelhand bleibt in der Grundhaltung.
+        if cn == "Root" or "Metacarpal" in cn:
+            rc.set_source_chain("None", cn)
     print(TAG, "Bogen-Ketten", [str(c.get_editor_property("chain_name")) for c in ic.get_retarget_chains()])
     print(TAG, "Bogen-Zuordnung", [f"{c.get_editor_property('chain_name')}<-{rc.get_source_chain(c.get_editor_property('chain_name'))}" for c in tc.get_retarget_chains()])
     ik.modify()
@@ -1866,6 +1869,12 @@ if PART == "bogen_schuss":
     AL = unreal.AnimationLibrary
     import csv as _csv, io as _io
     spann = f"{BOGEN}/Bow_St_Spannen_MH"
+    if "--neu" in sys.argv:   # nach neuem Umrechnen: Spann-Kopie an Ort und Stelle aus der Paket-Idle01 neu umrechnen (Löschen hängte den Editor 13.10.)
+        src = unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_package_name(f"{BOW}/Animations/Bow_St/Bow_St_IdleSet/Bow_St_Idle01")
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(src, unreal.load_asset(BOW + "/Demo/Model/Mesh/Bow_Mannequin_A"),
+            unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(B + "/RTG_AshBogen_To_MH"), "Idle01", "Spannen", "", "_MH", BOGEN, False, False, True)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+        print(TAG, "Spann-Kopie neu umgerechnet", [str(r.package_name) for r in res])
     if not eal.does_asset_exist(spann):
         eal.duplicate_asset(f"{BOGEN}/Bow_St_Idle01_MH", spann)
     schuss = f"{BOGEN}/Bow_St_Shoot_Light_MH"
@@ -1923,3 +1932,16 @@ if PART == "bogen_schuss":
     for x in out:
         print(TAG, "bogen_schuss", x)
     print(TAG, "bogen_schuss Zeilen", [r[0] + ":" + (row_anim(r[2]) or "").split("/")[-1] for r in rows[1:] if r[0] in neu])
+if PART == "bogen_additiv":   # nach neuem Umrechnen: Ziel-Posen wieder additiv (Mesh Space) zu Aim_CC, ohne die Mischräume neu anzulegen
+    n = 0
+    for h in ("St", "Cr"):
+        cc = unreal.load_asset(f"{BOGEN}/Bow_{h}_Aim_CC_MH")
+        for k in _AIMPOS:
+            s = unreal.load_asset(f"{BOGEN}/Bow_{h}_Aim_{k}_MH")
+            s.set_editor_property("additive_anim_type", unreal.AdditiveAnimationType.AAT_ROTATION_OFFSET_MESH_SPACE)
+            s.set_editor_property("ref_pose_type", unreal.AdditiveBasePoseType.ABPT_ANIM_FRAME)
+            s.set_editor_property("ref_pose_seq", cc)
+            s.set_editor_property("ref_frame_index", 0)
+            eal.save_loaded_asset(s, only_if_is_dirty=False)
+            n += 1
+    print(TAG, "bogen_additiv", n)

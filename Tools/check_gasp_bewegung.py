@@ -2260,6 +2260,32 @@ if PART == "bogen_rolle_bew":   # Review 13.10. kritisch: Ganzkörper-Montagen (
             [(8.5, roll)] + [(8.55 + i / 30.0, becken_hoehe("b_rolle")) for i in range(25)] + [(9.5, rolle_tief), (9.8, None)]
 
 
+def nah(t, label, yaw, dist, hoehe, ziel):
+    # eine Nahaufnahme: Kamera stellen, 0,4 s später Bild
+    return [(t, nah_bild(label, yaw, dist=dist, hoehe=hoehe, ziel=ziel)), (t + 0.4, nah_schuss)]
+
+
+if PART == "bogen_kette_bew":   # S7even 13.10.: Bogen von der Sockelposition bis zur Fingerhaltung aufeinander abstimmen – Nahaufnahmen
+    STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
+             (6.5, equip("Weapon_Bow")), (8.0, reselect("Weapon_Bow"))] +             nah(10.0, "k1_ruecken_hinten", 180.0, 140.0, 0.0, "spine_03") + nah(10.6, "k1_ruecken_seite", 110.0, 140.0, 0.0, "spine_03") +             [(11.2, nah_zurueck), (11.3, reselect("Weapon_Bow"))] +             nah(13.5, "k3_bereit_vorn", 20.0, 110.0, 0.0, "hand_l") + nah(14.1, "k3_bereit_aussen", 80.0, 90.0, 0.0, "hand_l") +             [(14.7, nah_zurueck), (14.8, rechte_taste(False))] +             nah(16.0, "k4_ziel_bogenhand", 60.0, 90.0, 0.0, "hand_l") + nah(16.6, "k4_ziel_sehnenhand", -60.0, 80.0, 0.0, "hand_r") + nah(17.2, "k4_ziel_seite", 90.0, 220.0, 20.0, "spine_03") +             [(17.8, nah_zurueck), (17.9, links(False))] + nah(19.6, "k5_gespannt", -40.0, 120.0, 10.0, "hand_r") +             [(20.2, nah_zurueck), (20.3, links(True))] + nah(20.35, "k5_schuss", -40.0, 160.0, 10.0, "hand_r") +             [(20.9, nah_zurueck), (21.4, rechte_taste(True)), (22.4, reselect("Weapon_Bow"))] + nah(24.5, "k6_wieder_ruecken", 160.0, 150.0, 0.0, "spine_03") +             [(25.1, nah_zurueck), (25.3, None)]
+    STEPS.sort(key=lambda x: x[0])
+def bogen_griff_mess(label):
+    # Bogenmitte (Mitte der Modellgrenzen = Griff) gegen linke/rechte Handfläche; Anhänge-Sockel des Hand-Gegenstands
+    def fn():
+        p = pawn()
+        a = p.get_editor_property("UsableItemActor")
+        body = p.get_editor_property("mesh")
+        sm = next((c for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "AshMesh"), None)
+        o, e, _r = unreal.SystemLibrary.get_component_bounds(sm)
+        hl, hr = body.get_socket_location("hand_l"), body.get_socket_location("hand_r")
+        print(f"{TAG} Griff {label}: Sockel {a.get_attach_parent_socket_name()}, Bogenmitte zu linker Hand {(o - hl).length():.0f} cm, zu rechter Hand {(o - hr).length():.0f} cm, Hände {(hl - hr).length():.0f} cm")
+    return fn
+
+
+if PART == "bogen_griff_bew":   # Abstimmung 13.10.: sitzt der Bogen in der Bogenhand – bereit, zielen, gespannt
+    STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
+             (6.5, equip("Weapon_Bow")), (8.5, bogen_griff_mess("bereit")), (8.6, rechte_taste(False)), (9.8, bogen_griff_mess("zielen")),
+             (9.9, links(False)), (11.9, bogen_griff_mess("gespannt")), (12.0, links(True)), (12.6, rechte_taste(True)), (13.0, None)]
 if PART == "bogen_lauf_bew":   # Task 3: mit Bogen seitwärts gehen -> Bogen-Satz aktiv, Standfuß rutscht wenig
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, seit_frei)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
 if PART == "bogen_bild_bew":   # Kontrollbilder: Bogen bereit im Stand und seitwärts gehend (Kamera von vorn-links)
