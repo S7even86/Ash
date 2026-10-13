@@ -1837,3 +1837,78 @@ if PART == "bogen_abp_namen":   # nach bewegung_abp.mjs bogen_abp + bogen_knoten
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "bogen_abp_namen", n_lbb, "Schicht-Filter,", n_bool, "Weichen 0,2 s")
+
+
+def oeffnen_zeit(seq):
+    # Loslass-Moment im Schuss: Abstand der Hände wächst am schnellsten (Sehne schnellt vor, die Zughand geht nach hinten)
+    L = seq.get_play_length()
+    n = max(int(L * 60), 8)
+    d = [(cs_xf(seq, "hand_r", L * i / n).translation - cs_xf(seq, "hand_l", L * i / n).translation).length() for i in range(n + 1)]
+    i = max(range(n // 4), key=lambda k: d[k + 1] - d[k])   # nur erstes Viertel: danach spannt die Figur neu (Hände gehen wieder auseinander)
+    return L * (i + 0.5) / n
+
+
+if PART == "bogen_schuss":
+    # Task 6: Charge_Start_Bow -> Bow_St_Spannen_MH (Kopie von Bow_St_Idle01_MH: gespannt halten, Marken absolut wie Jess, Lade-Prüfung bis
+    # zum Ende), Charge_Release_Bow -> Bow_St_Shoot_Light_MH (Schuss + SetChargedState am Loslass-Moment, Rest anteilig), Kanal UpperBody.
+    # ponytail: nur der leichte Schuss und nur stehend; stark (Hard) und geduckt (Cr) brauchen eine ESRPG-Zeilenwahl nach Ladezeit
+    AL = unreal.AnimationLibrary
+    import csv as _csv, io as _io
+    spann = f"{BOGEN}/Bow_St_Spannen_MH"
+    if not eal.does_asset_exist(spann):
+        eal.duplicate_asset(f"{BOGEN}/Bow_St_Idle01_MH", spann)
+    schuss = f"{BOGEN}/Bow_St_Shoot_Light_MH"
+    R = "/Game/Ash/Characters/Animations/Retargeted/"
+    out = []
+    for quelle, ziel, art in ((R + "A_Jess_Combat_Bow_Shoot_Start_MH", spann, "start"), (R + "A_Jess_Combat_Bow_Shoot_MH", schuss, "schuss")):
+        o, n = unreal.load_asset(quelle), unreal.load_asset(ziel)
+        def ev_obj(e):
+            return e.get_editor_property("notify") or e.get_editor_property("notify_state_class")
+        if "AshBogen" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
+            AL.remove_animation_notify_events_by_track(n, "AshBogen")
+        else:
+            AL.add_animation_notify_track(n, "AshBogen")
+        before = {ev_obj(e).get_path_name() for e in AL.get_animation_notify_events(n) if ev_obj(e)}
+        AL.copy_anim_notifies_from_sequence(o, n, False)
+        fresh = [e for e in AL.get_animation_notify_events(n) if ev_obj(e) and ev_obj(e).get_path_name() not in before]
+        items = [(ev_obj(e), AL.get_anim_notify_event_trigger_time(e), AL.get_anim_notify_event_duration(e), str(e.get_editor_property("notify_name")),
+                  e.get_editor_property("notify_state_class") is not None) for e in fresh]
+        for name in {it[3] for it in items}:
+            AL.remove_animation_notify_events_by_name(n, name)
+        Lo, Ln = o.get_play_length(), n.get_play_length()
+        los_alt = next((t for obj, t, d, nm, s_ in items if "Shoot" in obj.get_class().get_name()), 0.1)
+        los_neu = oeffnen_zeit(n) if art == "schuss" else None
+        kopiert = []
+        for obj, t, d, nm, is_state in items:
+            cname = obj.get_class().get_name()
+            if art == "start":   # gespannt halten: Zeiten absolut, Lade-Prüfung und Zustände bis zum Ende der langen Halte-Animation
+                t2 = t
+                d2 = (Ln - t2) if ("CheckChargeReleasing" in cname or "InteractionState" in cname) else d
+            else:                # Schuss: Loslassen auf den gemessenen Moment, der Rest anteilig
+                t2 = los_neu + (t - los_alt) if t >= los_alt - 1e-3 else t * (los_neu / max(los_alt, 1e-3))
+                d2 = d * (Ln / Lo)
+            t2 = max(0.0, min(t2, Ln - 0.01))
+            if is_state:
+                AL.add_animation_notify_state_event_object(n, t2, min(max(d2, 0.01), Ln - t2), obj, "AshBogen")
+            else:
+                AL.add_animation_notify_event_object(n, t2, obj, "AshBogen")
+            kopiert.append((cname.replace("BP_Notify", "").replace("_C", ""), round(t2, 2)))
+        n.modify()
+        eal.save_loaded_asset(n, only_if_is_dirty=False)
+        out.append((n.get_name(), round(Ln, 2), round(los_neu, 2) if los_neu else None, kopiert))
+    dt, rows = dt_rows()
+    neu = {"Charge_Start_Bow": (spann, 0.25), "Charge_Release_Bow": (schuss, 0.05)}
+    for r in rows[1:]:
+        if r[0] in neu:
+            pfad, bin_ = neu[r[0]]
+            nm = pfad.split("/")[-1]
+            r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{pfad}.{nm}'\"", r[2])
+            r[2] = re.sub(r"SlotName=\"[^\"]*\"", 'SlotName="UpperBody"', r[2])
+            r[2] = re.sub(r"BlendInTime=[\d.]+", f"BlendInTime={bin_:.6f}", r[2])
+    buf = _io.StringIO()
+    _csv.writer(buf, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    for x in out:
+        print(TAG, "bogen_schuss", x)
+    print(TAG, "bogen_schuss Zeilen", [r[0] + ":" + (row_anim(r[2]) or "").split("/")[-1] for r in rows[1:] if r[0] in neu])

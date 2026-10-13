@@ -2160,6 +2160,57 @@ if PART == "bogen_ziel_bew":   # Task 5: rechte Taste halten = zielen, loslassen
              (9.4, arm_kuerzer("vorher", "gedrückt")), (9.5, rechte_taste(True)), (10.0, ziel_ist("losgelassen", False)), (10.1, rechte_taste(True)),
              (10.5, ziel_ist("2x losgelassen", False)), (10.6, duck), (11.4, rechte_taste(False)), (12.2, ziel_ist("geduckt gedrückt", True)),
              (12.2, bogen_figur("geduckt zielen")), (12.3, rechte_taste(True)), (12.8, ziel_ist("geduckt losgelassen", False)), (13.0, None)]
+def montage_anim():
+    ai = pawn().get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    try:
+        return m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name()
+    except Exception:
+        return None
+
+
+def links(release):
+    # wie die linke Maustaste (Muster weapons_7c_werte.py): drücken = ItemMainInteraction(False), loslassen = Lade-Ende wie ESRPG
+    def fn():
+        p = pawn()
+        if release:
+            p.call_method("SetChargingMode", (False,))
+            p.call_method("CheckChargeRelease")
+            return
+        pc, man = pcm()
+        hb = man.get_editor_property("PlayerHotbar")
+        p.call_method("ItemMainInteraction", (False, hb, st["slot"]))
+    return fn
+
+
+def montage_ist(label, want):
+    def fn():
+        a = montage_anim()
+        print(f"{TAG} Schuss {label}: Montage {a}")
+        if a != want:
+            err(f"Schuss {label}: Montage {a}, erwartet {want}")
+    return fn
+
+
+def pfeile_zaehlen(key):
+    def fn():
+        cls = unreal.load_asset("/Game/Ash/Items/Arrow/BP_AshArrowProjectile").generated_class()
+        st[key] = len(unreal.GameplayStatics.get_all_actors_of_class(world(), cls))
+    return fn
+
+
+def pfeil_geflogen():
+    pfeile_zaehlen("pf1")()
+    print(f"{TAG} Schuss: Pfeile vorher {st['pf0']}, nachher {st['pf1']}")
+    if st["pf1"] <= st["pf0"]:
+        err("Schuss: kein Pfeil abgeschossen")
+
+
+if PART == "bogen_schuss_bew":   # Task 6: zielen, spannen (Bow_St_Spannen_MH), loslassen -> Bow_St_Shoot_Light_MH + Pfeil fliegt
+    STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
+             (6.5, equip("Weapon_Bow")), (8.2, frei_on), (8.25, lambda: st.update(sprint=False)), (8.3, rechte_taste(False)), (9.0, pfeile_zaehlen("pf0")),
+             (9.1, links(False)), (9.6, montage_ist("spannen", "Bow_St_Spannen_MH")), (11.8, links(True)), (12.0, montage_ist("loslassen", "Bow_St_Shoot_Light_MH")),
+             (12.05, pfeil_geflogen), (12.5, rechte_taste(True)), (12.8, None)]
 if PART == "bogen_lauf_bew":   # Task 3: mit Bogen seitwärts gehen -> Bogen-Satz aktiv, Standfuß rutscht wenig
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, seit_frei)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
 if PART == "bogen_bild_bew":   # Kontrollbilder: Bogen bereit im Stand und seitwärts gehend (Kamera von vorn-links)
