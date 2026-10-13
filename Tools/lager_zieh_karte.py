@@ -10,7 +10,7 @@ if unreal.EditorLevelLibrary.get_pie_worlds(False):
     raise RuntimeError("Play/Simulieren läuft – erst beenden")
 MAP = "/Game/Sichtung/L_Sichtung_Ziehen"
 OUT = "G:/Game/Ash/Saved/Screenshots/ziehen/"
-BILDER, ABSTAND, REIHE = 8, 85.0, 1400.0   # Figuren je Streifen, cm zwischen Figuren, cm zwischen Reihen
+BILDER, ABSTAND, REIHE = 8, 115.0, 1600.0   # Figuren je Streifen, cm zwischen Figuren, cm zwischen Reihen
 DREH = 35.0        # Stellknopf: Figuren um so viel nach rechts gedreht -> Kamera sieht schräg auf die linke Hüfte
 ar = unreal.AssetRegistryHelpers.get_asset_registry()
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -82,9 +82,9 @@ for r, (pfad, ziel) in enumerate(liste):
         c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
         c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=False, saved_playing=False, saved_position=t))
         c.set_editor_property("cast_shadow", False)
-        sign(f"{t:.2f} s", unreal.Vector(-30, y, -12), 7.0, f"Ziehen_{nr}_{k}_Zeit")
+        sign(f"{t:.2f} s", unreal.Vector(-70, y, 3), 9.0, f"Ziehen_{nr}_{k}_Zeit")
     paket = pfad.replace("/Game/Vendor/", "").replace("/Game/", "").split("/")[0]
-    sign(f"{nr}  {name}   ({paket}, {L:.2f} s, Hand: {ziel})", unreal.Vector(-30, y0, 215), 12.0, f"Ziehen_{nr}_Schild")
+    sign(f"{nr}  {name}   ({paket}, {L:.2f} s)", unreal.Vector(-30, y0, 215), 12.0, f"Ziehen_{nr}_Schild")
     reihen.append((nr, name, y0))
 unreal.EditorLoadingAndSavingUtils.save_current_level()
 print(f"{TAG} {MAP}: {len(reihen)} Streifen, ohne Modell: {fehlt}")
@@ -104,12 +104,20 @@ def tick(dt):
         return
     nr, name, y0 = reihen[st["i"]]
     if not st.get("kamera"):   # erst Kamera setzen, ein paar Bilder später aufnehmen
-        ues.set_level_viewport_camera_info(unreal.Vector(-430, y0, 120), unreal.Rotator(roll=0, pitch=-6, yaw=0))
+        ues.set_level_viewport_camera_info(unreal.Vector(-560, y0, 120), unreal.Rotator(roll=0, pitch=-6, yaw=0))
         st["kamera"], st["warte"] = True, 3
         return
-    unreal.AutomationLibrary.take_high_res_screenshot(1600, 700, f"{OUT}{nr}_{name}.png")
+    datei = f"{OUT}{nr}_{name}.png"
+    if not st.get("auftrag"):
+        unreal.AutomationLibrary.take_high_res_screenshot(1600, 700, datei)
+        st["auftrag"], st["warte_datei"] = True, 0
+        return
+    # 13.10.: ohne Warten auf die Datei gingen 35 von 40 Aufnahmen verloren (neuer Auftrag ersetzt den alten)
+    st["warte_datei"] += 1
+    if not os.path.exists(datei) and st["warte_datei"] < 600:
+        return
     st["i"] += 1
-    st["kamera"], st["warte"] = False, 20   # Bilder abwarten, bis die Aufnahme geschrieben ist
+    st["kamera"], st["auftrag"], st["warte"] = False, False, 5
 
 
 st["h"] = unreal.register_slate_post_tick_callback(tick)
