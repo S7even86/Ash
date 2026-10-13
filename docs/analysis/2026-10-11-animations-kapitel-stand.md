@@ -152,5 +152,7 @@ Chat „Offen“, Handtests 07.10. / `week-08-checkliste.md`):
 | Bogensehne bewegt sich nicht | Offen | offen → C (Bogen aus Paketen) |
 | Rollen-Feinschliff (Ausblenden/Länge) | Offen + Schlussprüfung Handtest 2/3 | Handtest; Prüfung misst Rolle + Gehen zusammen |
 
+**Entscheidung S7even 13.10.:** Halterungs-Sockel für den Slice **je Waffe am Körper** (49 Sockel `AshHalter_L_/R_/Ruecken_<Name>`, sichtbar einstellbar). **Nach dem Slice** auf „beides“ umstellen: 3 Platz-Sockel am Körper (je Körper/Rüstung) + ein Sockel „Halter“ je Waffen-Modell (Vendor-Modelle: Regel gegen Überschreiben beim Fab-Import nötig); S7evens Lagen werden dabei automatisch umgerechnet.
+
 Überschneidung gefunden: `Tools/ash_tables/apply_combat_anims.py` (Offen, 07.10.) hätte Rolle und Treffer-Reaktionen auf die alten
 Animationen zurückgesetzt – seit 13.10. gesperrt (Hinweis im Skript), Quelle ist `bewegung_setup.py aktionen`.
