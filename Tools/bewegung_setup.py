@@ -1987,3 +1987,42 @@ if PART == "bogen_wurzel":
         eal.save_loaded_asset(bs, only_if_is_dirty=False)
         out.append((h, tempo))
     print(TAG, "bogen_wurzel Root Lock gesetzt", n, "Tempo", out)
+
+
+BOEGEN = ("Bow", "HunterBow", "Longbow", "LegendBow")
+if PART == "bogen_ruecken":
+    # „greift falsch“ (S7even 13.10.): Bogen-Rücken-Sockel so legen, dass der Bogen am Rücken genau dort hängt, wo er im Griff-Moment
+    # der Ziehanimation (Bow_St_TakeUp, Griff = ZiehGriff[8]) in der linken Hand ist -> Hand greift ihn, kein Sprung beim Wechsel.
+    # Ohne --setzen nur messen. Bogen in der Hand = AshMesh-Lage im Gegenstands-BP relativ zum Hand-Sockel hand_l.
+    MM = unreal.MathLibrary
+    skm = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    cdo = unreal.get_default_object(unreal.load_asset(HOLSTER).generated_class())
+    seq = unreal.load_asset(f"{BOGEN}/Bow_St_TakeUp_MH")
+    tg = list(cdo.get_editor_property("ZiehGriff"))[8]
+    hs = skm.find_socket("hand_l")
+    hand_cs = cs_xf(seq, "hand_l", tg)
+    if hs:   # Sockel hand_l mit eigener Lage am Knochen
+        hand_cs = MM.compose_transforms(hs.get_socket_local_transform(), hand_cs)
+    out = []
+    for n in BOEGEN:
+        bp = unreal.load_asset(HAND[n]["bp"])
+        c = bp_comps(bp).get("AshMesh")
+        rel = unreal.SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(c[1], bp).get_relative_transform()
+        mesh_cs = MM.compose_transforms(rel, hand_cs)
+        sn = f"AshHalter_Ruecken_{n}"
+        s = skm.find_socket(sn)
+        if not s:
+            out.append(f"{n}: Sockel fehlt")
+            continue
+        bone = str(s.get_editor_property("bone_name"))
+        bone_cs = cs_xf(seq, bone, tg)
+        jetzt = MM.compose_transforms(s.get_socket_local_transform(), bone_cs)
+        d = (jetzt.translation - mesh_cs.translation).length()
+        w = unreal.MathLibrary.normalized_delta_rotator(jetzt.rotation.rotator(), mesh_cs.rotation.rotator())
+        out.append(f"{n}: Sockel {bone} {d:.0f} cm / {abs(w.roll):.0f},{abs(w.pitch):.0f},{abs(w.yaw):.0f}° neben der Griff-Lage (Griff {tg:.2f} s)")
+        if "--setzen" in sys.argv:
+            s.set_socket_local_transform(MM.make_relative_transform(mesh_cs, bone_cs))
+    if "--setzen" in sys.argv:
+        skm.modify()
+        out.append(f"gespeichert {eal.save_loaded_asset(skm, only_if_is_dirty=False)}")
+    print(TAG, "bogen_ruecken", " | ".join(out))
