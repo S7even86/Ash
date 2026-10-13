@@ -141,7 +141,7 @@ Chat „Offen“, Handtests 07.10. / `week-08-checkliste.md`):
 | Punkt | Herkunft | Stand / Schritt |
 |---|---|---|
 | Holster und Rückenslot | Vormerkung 1 | **gebaut** 13.10. nachts (H) |
-| Geduckt sprinten = schneller schleichen (Paket-Animationen) | Vormerkung 2 | offen → A-Nachtrag (Paket hat `Crouch` + `Crouch_Slow`) |
+| Geduckt sprinten = schneller schleichen (Paket-Animationen) | Vormerkung 2 | **gebaut 13.10.** (326 cm/s, Ausdauer wie Sprinten); Handtest: Schritte beim schnellen Schleichen |
 | Anleitung Animationen bearbeiten/austauschen inkl. Notifies | Vormerkung 3 | **geschrieben**: `docs/anleitungen/editor-einstellungen.md` §42 (42.1–42.7) |
 | Eigene Ernte-Animationen Axt/Spitzhacke | Vormerkung 4 | **B** (Vorschlag `2026-10-13-teilprojekt-b-vorschlag.md`: Wood-Chopping, Mining) |
 | Kampf flüssiger (Übergänge, Blenden, Kombo-Fluss, Trefferpausen) | Vormerkung 5 | teils (Ausblenden 0,5 s, Eingabe merken grün); Rest **D** (Wumms zuerst) |
