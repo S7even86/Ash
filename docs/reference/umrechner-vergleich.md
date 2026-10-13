@@ -42,3 +42,21 @@ Community-Anleitung ICVR „Animation Retargeting in UE: From Mixamo to Metahuma
 - Jeder Quell-Rig bekommt die 4 IK-Ziele + Full-Body-IK (wie die Anleitung), Retarget-Pose wird angeglichen.
 - Epics MetaHuman-Vorlage-Animationen (`/MetaHumanCharacter/Optional/Animation/TemplateAnimations`) mit `RTG_MH_IKRig` als Grundlage für die
   Grundbewegungen prüfen (falls installiert).
+
+## Ergebnis Vergleich 14.10. (Chat „Grundbewegungen“, `Tools/umrechner_vergleich.py`)
+
+GASP-Läufe (UEFN) → MetaHuman, gemessen ohne Root Lock: Gleiten des Standfußes (cm/s, 0 = klebt), Wurzeltempo.
+
+| Animation | Quelle | V1 jetzt (`RTG_AshUEFN_To_MH`) | V2 automatisch + Pose | V3 V1 + Epic-Schritte + Pose | V4 V1 + Wurzel aus MH-Becken |
+|---|---|---|---|---|---|
+| Gehen vorwärts (Tempo 206) | 6/13 | 22/24 | **19/21** | 22/24 | 22/24 |
+| Rennen vorwärts (516) | 14/13 | 49/49 | **44/44** | 49/49 | 49/49 |
+| Gehen seitwärts (186) | 14/9 | 26/22 | **23/19** | 26/22 | 26/22 |
+
+- **Epics Schritte wirken bei GASP nicht:** Speed Planting braucht Fuß-Tempo-Kurven in der Quelle (GASP-Läufe haben keine), Stride Warping
+  steht ohne eigene Einstellung auf 1, Pole Vector ändert die Fußlage nicht. Pose-Angleich allein ändert nichts (V3 = V1).
+  Achtung: `run_op_initial_setup` setzt die Wurzel-Knochen der Root-Motion-Op zurück (Wurzeltempo 0) – danach neu setzen.
+- **Wurzel aus dem Becken (V4)** ändert nichts: das Becken läuft horizontal im Quell-Tempo (×1,03).
+- **Automatisch (V2)** gleitet ~10 % weniger und hält den Fußhub beim Rennen näher an der Quelle (63 statt 60 cm).
+- Alle Umrechnungen gleiten etwa doppelt so stark wie die Quelle. Im Spiel (Root Lock, Blend-Space-Tempo = Wurzeltempo) sind das
+  ~11 % (Gehen) bzw. ~9 % (Rennen) des Tempos – unter der Plan-Grenze 25 %.
