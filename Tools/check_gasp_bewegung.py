@@ -866,6 +866,55 @@ def unequip():
 
 if PART == "stehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (8.0, pose), (8.5, None)]
+
+
+# ---- Grundbewegung GASP Task 2 (Plan 2026-10-13-grundbewegung-gasp): Stehen mit Unterbrechungen
+def g_ai():
+    return pawn().get_editor_property("mesh").get_anim_instance()
+
+
+def g_val(v):
+    return g_ai().get_editor_property(v)
+
+
+def g_sample():
+    st.setdefault("gp", []).append(g_val("AshGASPPause"))
+
+
+def g_start():
+    if not g_val("AshGASP"):
+        err("GASP-Zweig nicht aktiv (Haltung 0, Stand)")
+    if g_val("AshGASPPause") != 0:
+        err("Unterbrechung schon beim Start")
+
+
+def g_pausen_check():
+    seq = [v for i, v in enumerate(st.get("gp", [])) if v and (i == 0 or st["gp"][i - 1] != v)]
+    print(f"{TAG} Unterbrechungen in 21 s: {seq}")
+    if not seq:
+        err("keine Unterbrechung nach 21 s Stillstand")
+    runs = [v for i, v in enumerate(st.get("gp", [])) if i > 0 and v and st["gp"][i - 1] == 0]
+    if any(a == b for a, b in zip(runs, runs[1:])):
+        err(f"gleiche Unterbrechung zweimal hintereinander {runs}")
+
+
+def g_erzwingen():
+    g_ai().set_editor_property("AshGASPRuhe", 100.0)   # Wartezeit überspringen
+
+
+def g_soll(name, want):
+    def fn():
+        v = g_val(name)
+        print(f"{TAG} {name} = {v}")
+        if (v > 0 if want == ">0" else v == want) is False:
+            err(f"{name} = {v}, erwartet {want}")
+    return fn
+
+
+if PART == "gstehen_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
+             (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),
+             (35.5, hold_right), (35.7, roll), (37.2, roll_end), (37.5, None)]
 def cam_height(label, need=None, most=None):
     def fn():
         p = pawn()
