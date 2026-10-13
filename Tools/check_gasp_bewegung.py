@@ -2127,6 +2127,39 @@ def gier_pruefen(label, folgen):
 if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera (≤ 0,6 s), Schwert -> nicht (Review Focus 1)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (8.8, gier_pruefen("Bogen", True)),
              (9.0, equip("Weapon_Sword")), (10.6, gier_merken("gier0")), (10.7, kamera_drehen(90.0)), (11.3, gier_pruefen("Schwert", False)), (11.5, None)]
+def rechte_taste(release):
+    # wie die rechte Maustaste: Manager-Server-Weg TryHotbarSlotSubInteraction_Server(Release, Slot des gewählten Platzes)
+    def fn():
+        pc, man = pcm()
+        hb = man.get_editor_property("PlayerHotbar")
+        man.call_method("TryHotbarSlotSubInteraction_Server", (release, hb.call_method("GetSelectedItemSlot")))
+    return fn
+
+
+def ziel_ist(label, want):
+    def fn():
+        p = pawn()
+        arm = p.get_components_by_class(unreal.SpringArmComponent)[0]
+        st.setdefault("arm", {})[label] = arm.get_editor_property("target_arm_length")
+        z = p.get_editor_property("IsAiming")
+        print(f"{TAG} Zielen {label}: IsAiming {z}, Kamera-Arm {st['arm'][label]:.0f} cm, geduckt {p.is_crouched}")
+        if z != want:
+            err(f"Zielen {label}: IsAiming {z}, erwartet {want}")
+    return fn
+
+
+def arm_kuerzer(a, b):
+    def fn():
+        if not st["arm"][b] < st["arm"][a] - 20.0:
+            err(f"Kamera kommt beim Zielen nicht näher ({st['arm'][a]:.0f} -> {st['arm'][b]:.0f} cm)")
+    return fn
+
+
+if PART == "bogen_ziel_bew":   # Task 5: rechte Taste halten = zielen, loslassen = aus (2x loslassen bleibt aus), geduckt genauso, Kamera näher
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, ziel_ist("vorher", False)), (8.3, rechte_taste(False)), (9.3, ziel_ist("gedrückt", True)),
+             (9.4, arm_kuerzer("vorher", "gedrückt")), (9.5, rechte_taste(True)), (10.0, ziel_ist("losgelassen", False)), (10.1, rechte_taste(True)),
+             (10.5, ziel_ist("2x losgelassen", False)), (10.6, duck), (11.4, rechte_taste(False)), (12.2, ziel_ist("geduckt gedrückt", True)),
+             (12.2, bogen_figur("geduckt zielen")), (12.3, rechte_taste(True)), (12.8, ziel_ist("geduckt losgelassen", False)), (13.0, None)]
 if PART == "bogen_lauf_bew":   # Task 3: mit Bogen seitwärts gehen -> Bogen-Satz aktiv, Standfuß rutscht wenig
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, bogen_figur("Stand")), (8.3, seit_frei)] + [(9.0 + i / 30.0, schritt_probe) for i in range(45)] +             [(10.5, bogen_figur("seitwärts")), (10.6, lambda: st.update(hold_right=False)), (10.7, schritt_end("Bogen seitwärts")), (11.0, None)]
 if PART == "bogen_bild_bew":   # Kontrollbilder: Bogen bereit im Stand und seitwärts gehend (Kamera von vorn-links)
