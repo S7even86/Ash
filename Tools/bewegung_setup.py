@@ -2194,3 +2194,13 @@ if PART == "gasp_bs":
         eal.save_loaded_asset(bs, only_if_is_dirty=False)
         aes.close_all_editors_for_asset(bs)
         print(TAG, name, len(bs.get_editor_property("sample_data")), "Proben")
+if PART == "gasp_uebergang":
+    # Vorarbeit Task 7/8: Drehen auf der Stelle (stehend/geduckt), Anlaufen/Abbremsen je Richtung und Fuß, Reface-Starts -> GASP_MH.
+    # Kein Root Lock: ob Montage mit Wurzelbewegung oder Zustand, entscheidet Task 7/8.
+    rx = re.compile(r"^M_Neutral_(Stand_Turn|Crouch_Idle_Turn|Walk_Start|Walk_Stop|Run_Start|Run_Stop|Walk_Reface|Run_Reface)")
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    data = [a for a in reg.get_assets_by_path(GA, recursive=True) if rx.match(str(a.asset_name)) and str(a.asset_class_path.asset_name) == "AnimSequence"]
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(GV + "/Meshes/SKM_UEFN_Mannequin"),
+        unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(GRTG), "", "", "", "_MH", GMH, False, False, True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    print(TAG, "gasp_uebergang", len(res), "von", len(data))
