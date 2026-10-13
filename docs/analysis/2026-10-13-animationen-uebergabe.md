@@ -48,3 +48,4 @@ Bogen sichtbar, Finger nicht mehr „gebrochen“, Laufen mit Root Lock (Rutsche
 
 ## Nachtrag
 S7even: Epic liefert einen eigenen MetaHuman-Umrechner: `/MetaHumanCharacter/Animation/Retargeting/RTG_MH_IKRig` (neben `IK_MH_IKRig`, das wir nur als Ziel benutzt haben). Im neuen Chat zuerst diesen prüfen und nach Möglichkeit statt der eigenen Umrechner (`RTG_AshManny_To_MH`, `RTG_AshBogen_To_MH`) verwenden.
+- Vergleich Umrechner (Epic/Anleitung gegen unseren): docs/reference/umrechner-vergleich.md – RTG_MH_IKRig ist MetaHuman→MetaHuman; unserem Bogen-Quell-Rig fehlen die 4 IK-Ziele; Epics Schritte Speed Planting/Stride Warping/Pole Vector fehlen uns; Retarget-Pose nie verglichen; automatischen Umrechner im neuen Chat gegentesten.
