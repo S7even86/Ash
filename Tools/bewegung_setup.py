@@ -1402,6 +1402,8 @@ if PART == "halter_lage":
     # vorhandene Einträge bleiben (S7evens Feinjustierung), nur neue Modelle werden berechnet; --neu rechnet alle neu
     cdo0 = unreal.get_default_object(unreal.load_asset(HOLSTER).generated_class())
     alt = {} if "--neu" in sys.argv else dict(zip(list(cdo0.get_editor_property("LageMesh")), list(cdo0.get_editor_property("LageXF"))))
+    altr = {} if "--neu" in sys.argv else dict(zip(list(cdo0.get_editor_property("LageMesh")), list(cdo0.get_editor_property("LageXFR"))))
+    xfr = []
     meshes, xfs, out = [], [], []
     for n, h in HAND.items():
         k = h["bp"].split("/")[-1] + "_C"
@@ -1432,11 +1434,176 @@ if PART == "halter_lage":
             continue
         meshes.append(sm)
         xfs.append(alt.get(sm, lage))
+        xfr.append(altr.get(sm, alt.get(sm, lage)))
         out.append((n, sm.get_name(), round(ext.x), round(ext.y), round(ext.z)))
     bp = unreal.load_asset(HOLSTER)
     cdo = unreal.get_default_object(bp.generated_class())
     cdo.set_editor_property("LageMesh", meshes)
     cdo.set_editor_property("LageXF", xfs)
+    cdo.set_editor_property("LageXFR", xfr)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     print(TAG, "halter_lage", len(meshes), eal.save_loaded_asset(bp, only_if_is_dirty=False), out)
+
+# Vorschau zum Einstellen (S7even 13.10.: „ich sehe nicht, wie es mit dem Gegenstand aussieht“): echte Waffen-Modelle als Bauteile
+# „Vorschau_<Name>“ im BP_AshPlayerCharacter (Viewport), Lage = LageXF; S7even setzt im Details-Feld „Parent Socket“ den Sockel und
+# schiebt sie zurecht; halter_vorschau_holen schreibt ihre Lage zurück nach LageXF und löscht die Bauteile wieder.
+VORSCHAU = {"Sword_L": "AshHalter_HuefteL", "Sword_R": "AshHalter_HuefteR", "StoneHatchet_L": "AshHalter_HuefteL", "StoneHatchet_R": "AshHalter_HuefteR",
+            "WoodenSpear_Ruecken": "AshHalter_Ruecken", "Bow_Ruecken": "AshHalter_Ruecken"}   # Endung = Platz (_R -> LageXFR)
+PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
+
+
+def bp_comps(bp):
+    sds_ = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    out = {}
+    for hd in sds_.k2_gather_subobject_data_for_blueprint(bp):
+        d_ = sds_.k2_find_subobject_data_from_handle(hd)
+        o = unreal.SubobjectDataBlueprintFunctionLibrary.get_associated_object(d_)
+        if o is not None:
+            out.setdefault(o.get_name().replace("_GEN_VARIABLE", ""), (hd, d_))
+    return out
+
+
+def ash_mesh(name):
+    bp = unreal.load_asset(HAND[name]["bp"])
+    c = bp_comps(bp).get("AshMesh")
+    return unreal.SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(c[1], bp).get_editor_property("static_mesh") if c else None
+
+
+if PART == "halter_vorschau":
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    bp = unreal.load_asset(PLAYER)
+    cdo = unreal.get_default_object(unreal.load_asset(HOLSTER).generated_class())
+    lage = dict(zip(list(cdo.get_editor_property("LageMesh")), list(cdo.get_editor_property("LageXF"))))
+    lager = dict(zip(list(cdo.get_editor_property("LageMesh")), list(cdo.get_editor_property("LageXFR"))))
+    # alte Vorschau ohne Seiten-Endung (13.10. vormittags) behalten: umbenennen auf die Seite, an der S7even sie zuletzt eingestellt hat
+    umbenannt = []
+    for alt_n, neu_n in (("Vorschau_Sword", "Vorschau_Sword_R"), ("Vorschau_StoneHatchet", "Vorschau_StoneHatchet_R"),
+                         ("Vorschau_WoodenSpear", "Vorschau_WoodenSpear_Ruecken"), ("Vorschau_Bow", "Vorschau_Bow_Ruecken")):
+        c0 = bp_comps(bp)
+        if alt_n in c0 and neu_n not in c0:
+            sds.rename_subobject(c0[alt_n][0], unreal.Text(neu_n))
+            umbenannt.append(neu_n)
+    out = []
+    for name, sock in VORSCHAU.items():
+        comps = bp_comps(bp)
+        cn = f"Vorschau_{name}"
+        if cn in comps:
+            out.append((cn, "schon da"))
+            continue
+        sm = ash_mesh(name.rsplit("_", 1)[0])
+        params = unreal.AddNewSubobjectParams(parent_handle=comps["CharacterMesh0"][0], new_class=unreal.StaticMeshComponent, blueprint_context=bp)
+        h, fail = sds.add_new_subobject(params)
+        sds.rename_subobject(h, unreal.Text(cn))
+        t = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(h), bp)
+        t.set_editor_property("static_mesh", sm)
+        xf = (lager if name.endswith("_R") else lage).get(sm, unreal.Transform())
+        t.set_editor_property("relative_location", xf.translation)
+        t.set_editor_property("relative_rotation", xf.rotation.rotator())
+        t.set_editor_property("relative_scale3d", xf.scale3d)
+        t.set_editor_property("hidden_in_game", True)   # nur im Editor-Viewport sichtbar
+        t.set_collision_profile_name("NoCollision")
+        out.append((cn, sm.get_name() if sm else None, sock))
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "halter_vorschau", "umbenannt", umbenannt, out, eal.save_loaded_asset(bp, only_if_is_dirty=False))
+
+if PART == "halter_vorschau_holen":
+    # Lage der Vorschau-Bauteile (relativ zu ihrem Sockel) -> LageXF des Modells; danach Bauteile löschen (--behalten: stehen lassen)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    bp = unreal.load_asset(PLAYER)
+    hb = unreal.load_asset(HOLSTER)
+    cdo = unreal.get_default_object(hb.generated_class())
+    meshes, xfs, xfr = list(cdo.get_editor_property("LageMesh")), list(cdo.get_editor_property("LageXF")), list(cdo.get_editor_property("LageXFR"))
+    xfr += xfs[len(xfr):]
+    out, weg = [], []
+    for cn, (h, d_) in bp_comps(bp).items():
+        if not cn.startswith("Vorschau_"):
+            continue
+        t = sdl.get_object_for_blueprint(d_, bp)
+        sm = t.get_editor_property("static_mesh")
+        sock = "rechts" if cn.endswith("_R") else ("Rücken" if cn.endswith("_Ruecken") else "links")
+        xf = t.get_relative_transform()
+        ziel = xfr if cn.endswith("_R") else xfs
+        if sm not in meshes:
+            meshes.append(sm)
+            xfs.append(xf)
+            xfr.append(xf)
+        ziel[meshes.index(sm)] = xf
+        out.append((cn, sm.get_name() if sm else None, sock, [round(v, 1) for v in (xf.translation.x, xf.translation.y, xf.translation.z)]))
+        weg.append(h)
+    cdo.set_editor_property("LageMesh", meshes)
+    cdo.set_editor_property("LageXF", xfs)
+    cdo.set_editor_property("LageXFR", xfr)
+    unreal.BlueprintEditorLibrary.compile_blueprint(hb)
+    hb.modify()
+    saved = eal.save_loaded_asset(hb, only_if_is_dirty=False)
+    if "--behalten" not in sys.argv:
+        for h in weg:
+            sds.delete_subobject(bp_comps(bp)["CharacterMesh0"][0], h, bp)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        bp.modify()
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "halter_vorschau_holen", saved, out)
+
+# Ein Sockel je Waffe und Platz (S7even 13.10.: „pro Gegenstand einen Sockel – fürs einzelne Anpassen besser“):
+# AshHalter_L_<Name> / AshHalter_R_<Name> (pelvis) bzw. AshHalter_Ruecken_<Name> (spine_03); das Modell hängt OHNE Versatz daran ->
+# im Skelett-Editor zeigt „Add Preview Asset“ genau die Lage im Spiel. Start-Lage = Platz-Sockel × bisherige Lage (bzw. die im
+# Vorschau-Bauteil eingestellte). Vorhandene Sockel bleiben (S7evens Einstellung); --neu setzt sie zurück. Danach Vorschau-Bauteile weg.
+if PART == "halter_item_sockel":
+    MM = unreal.MathLibrary
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    skm = unreal.load_asset(BODY)
+    hb = unreal.load_asset(HOLSTER)
+    cdo = unreal.get_default_object(hb.generated_class())
+    meshes, xfs, xfr = list(cdo.get_editor_property("LageMesh")), list(cdo.get_editor_property("LageXF")), list(cdo.get_editor_property("LageXFR"))
+    xfr += xfs[len(xfr):]
+    player = unreal.load_asset(PLAYER)
+    vors = {}
+    for cn, (h, d_) in bp_comps(player).items():
+        if cn.startswith("Vorschau_"):
+            vors[cn[len("Vorschau_"):]] = (h, sdl.get_object_for_blueprint(d_, player).get_relative_transform())
+    neu = "--neu" in sys.argv
+    namen = [""] * len(meshes)
+    out = []
+    for n, h in HAND.items():
+        art = ART.get(h["bp"].split("/")[-1] + "_C")
+        if art not in (1, 2):
+            continue
+        sm = ash_mesh(n)
+        if sm not in meshes:
+            continue
+        i = meshes.index(sm)
+        namen[i] = n
+        for seite, platz, basis in ((("L", "HuefteL", xfs[i]), ("R", "HuefteR", xfr[i])) if art == 1 else (("Ruecken", "Ruecken", xfs[i]),)):
+            sn = f"AshHalter_{seite}_{n}"
+            if skm.find_socket(sn):
+                if not neu:
+                    continue
+                skm.remove_socket(sn)
+            slot = skm.find_socket(f"AshHalter_{platz}")
+            v = vors.get(f"{n}_{seite}") or (vors.get(n) if seite in ("R", "Ruecken") else None)
+            rel = v[1] if v else basis
+            local = MM.compose_transforms(rel, slot.get_socket_local_transform())
+            s = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
+            s.set_socket_parent(skm, str(slot.get_editor_property("bone_name")))
+            s.set_socket_local_transform(local)
+            skm.add_socket(s, False)
+            skm.rename_socket(s.get_editor_property("socket_name"), sn)
+            out.append(sn + (" (Vorschau)" if v else ""))
+    skm.modify()
+    ok_mesh = eal.save_loaded_asset(skm, only_if_is_dirty=False)
+    cdo.set_editor_property("LageName", namen)
+    unreal.BlueprintEditorLibrary.compile_blueprint(hb)
+    hb.modify()
+    ok_h = eal.save_loaded_asset(hb, only_if_is_dirty=False)
+    if "--vorschau_behalten" not in sys.argv:
+        for k, (h, _x) in vors.items():
+            sds.delete_subobject(bp_comps(player)["CharacterMesh0"][0], h, player)
+        unreal.BlueprintEditorLibrary.compile_blueprint(player)
+        player.modify()
+        eal.save_loaded_asset(player, only_if_is_dirty=False)
+    print(TAG, "halter_item_sockel", len(out), ok_mesh, ok_h, "Vorschau weg" if vors else "", out[:60])

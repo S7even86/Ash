@@ -899,49 +899,32 @@ Weggesteckte Waffen hängen an drei Stellen:
 
 Gebaut ist das in `/Game/Ash/Systems/Combat/AC_AshHolster` (Bauteil **AshHolster** an `BP_AshPlayerCharacter`).
 
-**So hängt eine Waffe:** Jeder Platz ist ein **Sockel am Körper**: `AshHalter_HuefteL`, `AshHalter_HuefteR`, `AshHalter_Ruecken`.
-- Die Waffe sitzt mit ihrem **Griff** (die Stelle, an der sie in der Hand liegt) genau auf dem Sockel.
-- Ihre **lange Seite** zeigt vom Griff aus in Richtung des **roten Pfeils (X)** des Sockels. Beim Schwert zeigt die Klinge also dorthin, wohin der rote Pfeil zeigt.
-- Diese Ausrichtung je Waffe rechnet Claude einmal aus dem Modell aus (`Tools/bewegung_setup.py halter_lage`).
+### 41.1 Feinjustierung: jede Waffe hat ihren eigenen Sockel
 
-Du stellst also hauptsächlich **drei Sockel** ein. Nur wenn eine einzelne Waffe dann noch schief sitzt, korrigierst du diese eine.
+Jede Waffe hat für jeden Platz einen **eigenen Sockel** am Körper:
+- **Hüft-Waffen** (Schwert, Beile, Messer, Spitzhacken, Hämmer …): `AshHalter_L_<Name>` und `AshHalter_R_<Name>`, z. B. `AshHalter_L_Sword` und `AshHalter_R_Sword`.
+- **Rücken-Waffen** (Speer, Bögen, Schaufeln, Hacken): `AshHalter_Ruecken_<Name>`, z. B. `AshHalter_Ruecken_Bow`.
 
-### 41.1 Feinjustierung Schritt 1: Sockel verschieben (gilt für alle Waffen an diesem Platz)
+Die Waffe hängt **ohne Versatz** direkt am Sockel. Darum zeigt die Vorschau im Skelett-Editor genau das, was du im Spiel siehst.
 
 1. Content Browser → `/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` doppelklicken → oben den Reiter **Skeleton** wählen.
-2. Links im **Skeleton Tree** ins Suchfeld `AshHalter` eingeben. Die Hüft-Sockel hängen unter `pelvis`, der Rücken-Sockel unter
-   `spine_03`. Siehst du sie nicht: im Skeleton Tree auf das Zahnrad (Einstellungen) → bei *Sockets* „Show All Sockets“ wählen.
-3. Sockel anklicken. Im Vorschaufenster erscheint das Werkzeug zum Verschieben:
-   - **W** = verschieben (Pfeile), **E** = drehen (Ringe).
-   - Der **rote** Pfeil ist die Richtung, in die die Waffe hängt.
-   - Zum genauen Eintippen rechts **Details → Socket Parameters**: *Relative Location* (cm), *Relative Rotation* (Grad).
-   - Tipp: oben in der Vorschau-Leiste auf **Local** stellen, dann drehen die Ringe um die eigenen Achsen des Sockels.
-4. **Wohin mit dem Sockel?**
-   - **Hüfte:** an die Seite des Beckens, etwa auf Gürtelhöhe. Der rote Pfeil zeigt nach unten und etwas nach hinten, wie eine Scheide.
-   - **Rücken:** unten links am Rücken. Der rote Pfeil zeigt schräg nach rechts oben über die Schulter.
-5. **Speichern** (Strg+S).
-6. **Ansehen:** Ash → Play → Waffe ziehen und wegstecken → Kamera um die Figur drehen. Passt es noch nicht: Play beenden, Schritt 3 wiederholen.
+2. Links im **Skeleton Tree** ins Suchfeld den Sockel eingeben, z. B. `AshHalter_L_Sword`.
+   - Hüft-Sockel hängen unter `pelvis`, Rücken-Sockel unter `spine_03`.
+   - Siehst du keine Sockel: im Skeleton Tree auf das Zahnrad → bei *Sockets* „Show All Sockets“ wählen.
+3. **Rechtsklick auf den Sockel → Add Preview Asset** → das Modell der Waffe wählen. Im Suchfeld den Namen eingeben, z. B. `SM_Sword`, `StoneAxe_Mesh`, `SM_AshSpear_Wood_001`. Welches Modell zu welcher Waffe gehört, steht in `AC_AshHolster` → Class Defaults → **LageMesh** neben **LageName**.
+4. Sockel anklicken und zurechtschieben:
+   - **W** = verschieben, **E** = drehen.
+   - Für genaue Werte rechts **Details → Socket Parameters**: *Relative Location*, *Relative Rotation*.
+5. Die Vorschau-Waffe kannst du am Sockel lassen; sie kommt nicht ins Spiel. Dann **Speichern** (Strg+S).
+6. Ansehen: Ash → Play → Waffe wegstecken, Kamera drehen. Links und rechts stellst du getrennt ein, jede Seite hat ihren eigenen Sockel.
 
-Hinweis zur Vorschau: Mit Rechtsklick auf den Sockel → *Add Preview Asset* kannst du ein Modell an den Sockel hängen. Die Vorschau
-zeigt das rohe Modell **ohne** die Ausrichtung je Waffe, es liegt also anders als im Spiel. Zum Orientieren taugt es: Die Position des
-Griffs stimmt, die Richtung gibt der rote Pfeil vor. Die richtige Lage zeigt nur Play.
+**Vorsicht:** Die Sockel gehören jetzt dir; meine Werkzeuge setzen sie nicht zurück. Nur `halter_item_sockel --neu` würde alle wieder auf die Startlage setzen; das mache ich nur auf deinen Wunsch.
 
-### 41.2 Feinjustierung Schritt 2: eine einzelne Waffe korrigieren
+**Tipp:** Die Figur steht im Skelett-Editor in der Grundhaltung. Im Spiel bewegt sich das Becken etwas mit, die Waffe folgt ihm.
 
-Erst machen, wenn die Sockel passen und nur eine Waffe noch anders sitzt (z. B. das Beil soll mit dem Kopf nach oben hängen).
+Die Platz-Sockel `AshHalter_HuefteL`, `AshHalter_HuefteR` und `AshHalter_Ruecken` braucht nur noch eine Waffe ohne eigenen Sockel, außerdem das Hand-Ziel beim Ziehen (wohin die Hand greift).
 
-1. `/Game/Ash/Systems/Combat/AC_AshHolster` öffnen → oben **Class Defaults** → rechts Kategorie **Ash › Halterung**.
-2. Dort stehen zwei Listen mit gleicher Reihenfolge:
-   - **LageMesh** – das Modell (z. B. `StoneAxe_Mesh`),
-   - **LageXF** – seine Lage am Sockel.
-   Eintrag 5 in LageMesh gehört zu Eintrag 5 in LageXF.
-3. In **LageXF** den passenden Eintrag aufklappen:
-   - *Location*: verschiebt die Waffe am Sockel (X = entlang des roten Pfeils).
-   - *Rotation*: dreht sie. Beispiel: Beil-Kopf nach oben = 180° um die Achse, die quer zur langen Seite liegt; einfach ausprobieren.
-4. **Compile**, **Save**, dann Play zum Ansehen.
-5. Claudes Werkzeug überschreibt diese Einträge nicht mehr (`halter_lage` rechnet nur neue Modelle; erst mit `--neu` alle wieder neu).
-
-### 41.3 Weitere Stellknöpfe
+### 41.2 Weitere Stellknöpfe
 
 | Was | Wo | Wert |
 |---|---|---|
@@ -952,7 +935,7 @@ Erst machen, wenn die Sockel passen und nur eine Waffe noch anders sitzt (z. B. 
 
 **Neuer Gegenstand soll an den Körper:**
 1. Er braucht einen eigenen Gegenstands-Blueprint mit dem Bauteil **AshMesh** (Muster „Gegenstands-BPs“, §34).
-2. Claude trägt ihn in `ART` ein und lässt `halterung_daten` und `halter_lage` laufen.
+2. Claude trägt ihn in `ART` ein und lässt `halterung_daten`, `halter_lage` und `halter_item_sockel` laufen (legt seine Sockel an).
 
 **Einstellung „Waffen am Körper zeigen“:**
 - Sie wird im Einstellungs-Spielstand gespeichert (Feld `AshShowHolster`) und gilt nur für diesen Rechner.
@@ -1046,7 +1029,7 @@ Erst überlegen, **was** sich verschieben soll. Oft ist der Sockel gar nicht die
 |---|---|
 | **ein** Gegenstand sitzt schief in der Hand | sein Blueprint, Bauteil **AshMesh** → Location/Rotation (§34). Betrifft nur diesen Gegenstand. |
 | **alle** Gegenstände einer Hand sitzen gleich falsch | der Hand-Sockel am Skelett (siehe unten) |
-| eine Waffe an Hüfte oder Rücken hängt falsch | die Sockel `AshHalter_*` am Körper bzw. `AC_AshHolster` → `LageXF` (§41) |
+| eine Waffe an Hüfte oder Rücken hängt falsch | ihr eigener Sockel `AshHalter_L_/R_/Ruecken_<Name>` am Körper (§41) |
 | welchen Sockel ein Gegenstand benutzt | `DT_UsableItems` → Spalte `SocketName` (Waffen/Werkzeuge `socket_weapon_r`, Fackel `hand_r_torch`, Bögen `hand_l`) |
 
 **Sockel am Skelett verschieben:**

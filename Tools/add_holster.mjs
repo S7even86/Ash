@@ -87,7 +87,7 @@ if (step("vars")) {
     // Daten (bewegung_setup.py halterung_daten)
     ["ZiehAnims", { class: "/Script/Engine.AnimSequence" }, AR(daten)], ["ZiehGriff", "float", AR(daten)], ["ZiehLaenge", "float", AR(daten)],
     ["SlotPose", XF, AR(daten)], ["ArtNamen", "string", AR(daten)], ["ArtWerte", "int", AR(daten)],
-    ["LageMesh", SM, AR(daten)], ["LageXF", XF, AR(daten)],
+    ["LageMesh", SM, AR(daten)], ["LageXF", XF, AR(daten)], ["LageXFR", XF, AR(daten)], ["LageName", "string", AR(daten)], ["ZeigeSock", "string", AR({})],
     ["ZiehRate", "float", daten], ["WechselDauer", "float", daten], ["HueftIK", "float", daten],
     // übertragen (Server setzt)
     ["SlotMesh", SM, AR(rep)], ["SlotRel", XF, AR(rep)], ["SlotBone", "name", AR(rep)], ["Wechsel", "int", rep],
@@ -275,14 +275,23 @@ if (step("anzeige")) {
     (Utilities|Array|SetArrayElem ${V("ZeigeRel")} I ${AT("SlotRel", "I")} true)
     (Utilities|Array|SetArrayElem ${V("ZeigeBone")} I ${AT("SlotBone", "I")} true)))`);
   await writeFn(H, "TeilZeigen", [["I", "int"]], `(fn TeilZeigen (I)
-  ; 13.10.: Bauteil hängt am Sockel AshHalter_* des Körpers; Lage je Modell aus LageMesh/LageXF (Griff am Sockel, lange Seite
-  ; entlang seines roten Pfeils; bewegung_setup.py halter_lage); Modell ohne Eintrag: ohne Versatz
+  ; 13.10. mittags: eigener Sockel je Waffe und Platz (AshHalter_L_/R_/Ruecken_<Name>, bewegung_setup.py halter_item_sockel) –
+  ; das Modell hängt ohne Versatz daran (Skelett-Editor-Vorschau = Spiel). Ohne eigenen Sockel: Platz-Sockel + LageXF/LageXFR.
   (bind c (Utilities|Array|Get(acopy) ${V("Teile")} I))
   (bind m (Utilities|Array|Get(acopy) ${V("ZeigeMesh")} I))
-  (Components|StaticMesh|SetStaticMesh :self c :NewMesh m)
   (bind li (Utilities|Array|FindItem ${D("LageMesh")} m))
-  (if (>= li 0)
-    (Transformation|SetRelativeTransform :self c :NewTransform (Utilities|Array|Get(acopy) ${D("LageXF")} li)))
+  (bind nm (select (and (>= li 0) (> (Utilities|Array|Length ${D("LageName")}) li)) (Utilities|Array|Get(acopy) ${D("LageName")} (select (>= li 0) li 0)) ""))
+  (bind eigen (Utilities|String|Append (Utilities|String|Append "AshHalter_" (select (== I 0) "L_" (select (== I 1) "R_" "Ruecken_"))) nm))
+  (bind hat (and (Utilities|String|NotEqualExactly(String) nm "") (Transformation|DoesSocketExist :self ${MESH} :InSocketName (Utilities|String|StringToName eigen))))
+  (bind sock (select hat eigen (select (== I 0) "AshHalter_HuefteL" (select (== I 1) "AshHalter_HuefteR" "AshHalter_Ruecken"))))
+  (if (or (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName (Class|StaticMeshComponent|GetStaticMesh :self c)) (Utilities|GetObjectName m))
+          (Utilities|String|NotEqualExactly(String) sock (select (> (Utilities|Array|Length ${V("ZeigeSock")}) I) (Utilities|Array|Get(acopy) ${V("ZeigeSock")} I) "")))
+    (Components|StaticMesh|SetStaticMesh :self c :NewMesh m)
+    (Transformation|AttachComponentToComponent :self c :Parent ${MESH} :SocketName (Utilities|String|StringToName sock))
+    (Transformation|SetRelativeTransform :self c :NewTransform (select hat (Math|Transform|MakeTransform)
+      (select (< li 0) (Math|Transform|MakeTransform) (select (and (== I 1) (> (Utilities|Array|Length ${D("LageXFR")}) li))
+        (Utilities|Array|Get(acopy) ${D("LageXFR")} (select (>= li 0) li 0)) (Utilities|Array|Get(acopy) ${D("LageXF")} (select (>= li 0) li 0))))))
+    (Utilities|Array|SetArrayElem ${V("ZeigeSock")} I sock true))
   (Rendering|SetVisibility :self c :bNewVisibility (and ${V("Zeigen")} ${OK("m")})))`);
   await writeFn(H, "Anzeigen", [], `(fn Anzeigen ()
   (bind now ${NOW})
