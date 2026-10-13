@@ -1361,8 +1361,9 @@ if PART == "halter_ik":
 BODY = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"
 # Stellknöpfe Start-Lage (Komponenten-Raum der Figur, cm; +X links, +Y vorn, +Z hoch; Richtung = wohin die Waffe vom Griff aus zeigt)
 SOCKEL = {
-    "AshHalter_HuefteL": ("pelvis", unreal.Vector(19.0, 6.0, 2.0), unreal.Vector(0.25, -0.45, -1.0)),
-    "AshHalter_HuefteR": ("pelvis", unreal.Vector(-19.0, 6.0, 2.0), unreal.Vector(-0.25, -0.45, -1.0)),
+    # 13.10. Nahaufnahmen: Schwert hing vor dem Oberschenkel, Hand ging durch die Parierstange -> seitlich etwas hinter die Hüfte, steiler nach hinten
+    "AshHalter_HuefteL": ("pelvis", unreal.Vector(21.0, -6.0, 4.0), unreal.Vector(0.2, -0.65, -1.0)),
+    "AshHalter_HuefteR": ("pelvis", unreal.Vector(-21.0, -6.0, 4.0), unreal.Vector(-0.2, -0.65, -1.0)),
     "AshHalter_Ruecken": ("spine_03", unreal.Vector(10.0, -18.0, -12.0), unreal.Vector(-0.55, -0.1, 1.0)),
 }
 if PART == "halter_sockel":
@@ -1636,4 +1637,8 @@ if PART == "halter_kamera_setzen":
         pp.set_editor_property("override_auto_exposure_bias", True)
         pp.set_editor_property("auto_exposure_bias", float(os.environ.get("ASH_HALTER_BELICHTUNG", "11.0")))
         cc.set_editor_property("post_process_settings", pp)
+    if not [a for a in eas.get_all_level_actors() if a.get_actor_label() == "_Halter_Cam"]:
+        c2 = eas.spawn_actor_from_class(unreal.CameraActor, unreal.Vector(0, 0, 200), unreal.Rotator())
+        c2.set_actor_label("_Halter_Cam")
+        c2.camera_component.set_editor_property("field_of_view", 60.0)
     print(TAG, "halter_kamera_setzen", "schon da" if have else "neu")

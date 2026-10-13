@@ -1997,38 +1997,43 @@ def bilder(t, name):
             (t + 1.0, halter_bild(f"{name} rechts", -90.0)), (t + 1.4, halter_schuss)]
 
 
-def nah_bild(label, yaw_off, dist=170.0, hoehe=0.0, ziel="pelvis"):
-    # Nahaufnahme ohne Spielkamera: Szenen-Kamera „_Halter_Kamera“ (vorher per halter_kamera_setzen in die Editor-Karte gestellt,
-    # nicht gespeichert) um die Figur stellen, aufs Becken richten, Bild nach Saved/HalterBilder/<label>.png
+def nah_bild(label, yaw_off, dist=150.0, hoehe=0.0, ziel="pelvis"):
+    # Nahaufnahme: Kamera „_Halter_Cam“ (CameraActor, per bewegung_setup.py halter_kamera_setzen in die Editor-Karte gestellt, nicht
+    # gespeichert) um die Figur stellen, Spielansicht kurz auf sie umschalten (gleiche Belichtung wie im Spiel), HighResShot
     def fn():
         import math
         w = world()
-        cap = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.SceneCapture2D) if a.get_actor_label() == "_Halter_Kamera"), None)
-        if cap is None:
-            err("Nahaufnahme: _Halter_Kamera fehlt (bewegung_setup.py halter_kamera_setzen)")
+        cam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if a.get_actor_label() == "_Halter_Cam"), None)
+        if cam is None:
+            err("Nahaufnahme: _Halter_Cam fehlt (bewegung_setup.py halter_kamera_setzen)")
             return
-        if "rt" not in st:
-            st["rt"] = unreal.RenderingLibrary.create_render_target2d(w, 1280, 960, unreal.TextureRenderTargetFormat.RTF_RGBA8)
         p = pawn()
-        m = p.get_editor_property("mesh")
-        z = m.get_socket_location(ziel) + unreal.Vector(0, 0, hoehe)
+        z = p.get_editor_property("mesh").get_socket_location(ziel) + unreal.Vector(0, 0, hoehe)
         y = math.radians(p.get_actor_rotation().yaw + yaw_off)
-        pos = z + unreal.Vector(math.cos(y) * dist, math.sin(y) * dist, 25.0)
+        pos = z + unreal.Vector(math.cos(y) * dist, math.sin(y) * dist, 30.0)
         v = z - pos
-        cap.set_actor_location_and_rotation(pos, unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(v.z, math.hypot(v.x, v.y))), yaw=math.degrees(math.atan2(v.y, v.x))), False, False)
-        cc = cap.capture_component2d
-        cc.texture_target = st["rt"]
-        cc.fov_angle = 70.0
-        cc.capture_scene()
-        unreal.RenderingLibrary.export_render_target(w, st["rt"], unreal.Paths.project_saved_dir() + "HalterBilder", f"{label}.png")
-        print(f"{TAG} Nahbild {label}")
+        cam.set_actor_location_and_rotation(pos, unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(v.z, math.hypot(v.x, v.y))), yaw=math.degrees(math.atan2(v.y, v.x))), False, False)
+        p.get_controller().set_view_target_with_blend(cam, 0.0)
+        st["nah_label"] = label
     return fn
 
 
+def nah_schuss():
+    unreal.SystemLibrary.execute_console_command(world(), "HighResShot 1280x960")
+    print(f"{TAG} Nahbild {st.get('nah_label')}")
+
+
+def nah_zurueck():
+    p = pawn()
+    p.get_controller().set_view_target_with_blend(p, 0.0)
+
+
 def nah_runde(t, name, ziel="pelvis"):
-    # vier Seiten: links (90), hinten (180), rechts (-90), vorn (0) – Kamera schaut auf die Figur
-    return [(t, nah_bild(f"{name}_links", 90.0, ziel=ziel)), (t + 0.3, nah_bild(f"{name}_hinten", 180.0, ziel=ziel)),
-            (t + 0.6, nah_bild(f"{name}_rechts", -90.0, ziel=ziel)), (t + 0.9, nah_bild(f"{name}_vorn", 0.0, ziel=ziel))]
+    # vier Seiten: links (90), hinten (180), rechts (-90), vorn (0); je Bild 0,5 s Zeit für Belichtung und Aufnahme
+    out = []
+    for k, (seite, yaw) in enumerate((("links", 90.0), ("hinten", 180.0), ("rechts", -90.0), ("vorn", 0.0))):
+        out += [(t + k * 0.7, nah_bild(f"{name}_{seite}", yaw, ziel=ziel)), (t + k * 0.7 + 0.5, nah_schuss)]
+    return out + [(t + 2.9, nah_zurueck)]
 
 
 if PART == "halter_nah_bew":   # Nahaufnahmen zum Einstellen: Schwert R + Steinbeil L + Speer Rücken; dann Bogen Rücken; geduckt
