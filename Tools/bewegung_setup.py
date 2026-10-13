@@ -299,11 +299,11 @@ if PART == "schritte":
     NOTE = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/AnimNotifyes/BP_Notify_Footstep").generated_class()
     ref = unreal.load_asset("/Game/Ash/Characters/Animations/Retargeted/A_Jess_Jog_F_MH")
     FT = type(AL.get_animation_notify_events(ref)[0].get_editor_property("notify").get_editor_property("FootstepType"))
-    KINDS = [("_Run_", 3), ("_Jog_", 2), ("_Walk_", 1), ("_Crouch_", 1)]
+    KINDS = [("_Sprint_", 3), ("_Run_", 3), ("_Jog_", 2), ("_Walk_", 1), ("_Crouch_", 1)]
     SKIP = ("Roll", "Dodge", "Attack", "Jump", "Idle", "To-", "_To_", "Hurt", "Stun", "Die")
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
     total, files = {}, 0
-    for a in reg.get_assets_by_path(MH, recursive=False):
+    for a in reg.get_assets_by_path(sys.argv[2] if len(sys.argv) > 2 else MH, recursive=False):   # Ordner optional (GASP_MH)
         name = str(a.asset_name)
         if str(a.asset_class_path.asset_name) != "AnimSequence" or any(k in name for k in SKIP):
             continue
@@ -425,7 +425,9 @@ if PART == "kopf":
     W = unreal.AnimPoseSpaces.WORLD
     for n in sys.argv[2:]:
         out = []
-        for path in (f"{MH}/{n}_MH", next(str(a.package_name) for a in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path(V + "/Animation", recursive=True) if str(a.asset_name) == n)):
+        gasp = n.startswith("M_Neutral_")   # GASP-Grundbewegung (13.10.)
+        quelle = "/Game/Vendor/GASP/Characters/UEFN_Mannequin/Animations" if gasp else V + "/Animation"
+        for path in (f"{B + '/GASP_MH' if gasp else MH}/{n}_MH", next(str(a.package_name) for a in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path(quelle, recursive=True) if str(a.asset_name) == n)):
             seq = unreal.load_asset(path)
             L = seq.get_play_length()
             rel = []
@@ -2026,3 +2028,139 @@ if PART == "bogen_ruecken":
         skm.modify()
         out.append(f"gespeichert {eal.save_loaded_asset(skm, only_if_is_dirty=False)}")
     print(TAG, "bogen_ruecken", " | ".join(out))
+
+
+# ---- Grundbewegung GASP (Plan docs/superpowers/plans/2026-10-13-grundbewegung-gasp.md)
+GV = "/Game/Vendor/GASP/Characters/UEFN_Mannequin"
+GA = GV + "/Animations"
+GMH = B + "/GASP_MH"
+GRTG = "/Game/Ash/Characters/Animations/GASP/RTG_AshUEFN_To_MH"
+D8 = {"F": 0, "FL": -45, "FR": 45, "LL": -90, "RR": 90, "BL": -135, "BR": 135, "B": 180}
+GASP_SET = {
+    "Idle": ["M_Neutral_Stand_Idle_Loop"] + [f"M_Neutral_Stand_Idle_Break_v0{i}" for i in range(1, 7)],
+    "Walk": [f"M_Neutral_Walk_Loop_{d}" for d in D8], "Run": [f"M_Neutral_Run_Loop_{d}" for d in D8],
+    "Sprint": ["M_Neutral_Sprint_Loop_F", "M_Neutral_Sprint_Loop_FL", "M_Neutral_Sprint_Loop_FR"],
+    "Crouch": ["M_Neutral_Crouch_Idle_Loop"] + [f"M_Neutral_Crouch_Loop_{d}" for d in D8],
+}
+GTEMPO = {"Walk": 206, "Run": 515, "Sprint": 721, "Crouch": 232}
+GSCHNELL = (325, 1.4)   # schnelles Schleichen: Crouch-Schleifen bei 325 mit Rate 1,4
+
+
+def gasp_neck_head(rc, tc):
+    return {n: str(rc.get_source_chain(n)) for n in ("Neck", "Head")} if any(str(c.get_editor_property("chain_name")) == "Neck" for c in tc.get_retarget_chains()) else {}
+
+
+if PART == "gasp_pruefen":
+    bad = []
+    for k, names in GASP_SET.items():
+        for n in names:
+            s = unreal.load_asset(f"{GMH}/{n}_MH")
+            if not s:
+                bad.append(f"fehlt {n}_MH")
+                continue
+            if "Idle" not in n and not s.get_editor_property("force_root_lock"):
+                bad.append(f"kein Root Lock {n}")
+    for bsn, want in (("BS_AshGASP_Bewegung", 26), ("BS_AshGASP_Schleichen", 23)):
+        a = unreal.load_asset(f"{B}/{bsn}")
+        smp = list(a.get_editor_property("sample_data")) if a else []
+        if len(smp) != want or any(not x.get_editor_property("animation") for x in smp):
+            bad.append(f"{bsn}: {len(smp)} Proben")
+    rc = unreal.IKRetargeterController.get_controller(unreal.load_asset(GRTG))
+    tc = unreal.IKRigController.get_controller(unreal.load_asset("/MetaHumanCharacter/Animation/Retargeting/IK_MH_IKRig"))
+    for c in tc.get_retarget_chains():
+        n = str(c.get_editor_property("chain_name"))
+        src = str(rc.get_source_chain(n))
+        # Finger-Kette doppelt auf der MH-Mittelhand = „gebrochene“ Finger (Bogen 13.10.)
+        if "Metacarpal" in n and src != "None" and "Metacarpal" not in src:
+            bad.append(f"Kette {n}<-{src}")
+    nh = gasp_neck_head(rc, tc)
+    if nh and (nh["Neck"] == nh["Head"] or nh["Head"] == "None"):
+        bad.append(f"Nacken/Kopf nicht getrennt {nh}")
+    if bad:
+        fail("; ".join(bad))
+    print(TAG, "gasp_pruefen OK")
+if PART == "gasp_umrechner":
+    # RTG aus der Mischform (12.10.) wiederverwenden; Zuordnung neu (Fuzzy) mit den Bogen-Regeln: Root ohne Quelle,
+    # MH-Mittelhand nur aus einer Mittelhand-Kette, sonst ohne Quelle
+    rtg = unreal.load_asset(GRTG)
+    rc = unreal.IKRetargeterController.get_controller(rtg)
+    src_ik = rc.get_ik_rig(unreal.RetargetSourceOrTarget.SOURCE)
+    sc = unreal.IKRigController.get_controller(src_ik)
+    tc = unreal.IKRigController.get_controller(unreal.load_asset("/MetaHumanCharacter/Animation/Retargeting/IK_MH_IKRig"))
+    rc.auto_map_chains(unreal.AutoMapChainType.FUZZY, True)
+    for c in tc.get_retarget_chains():
+        cn = str(c.get_editor_property("chain_name"))
+        src = str(rc.get_source_chain(cn))
+        if cn == "Root" or ("Metacarpal" in cn and "Metacarpal" not in src):
+            rc.set_source_chain("None", cn)
+    print(TAG, "Quell-Ketten", [f"{c.get_editor_property('chain_name')}:{c.get_editor_property('start_bone').get_editor_property('bone_name')}-{c.get_editor_property('end_bone').get_editor_property('bone_name')}" for c in sc.get_retarget_chains()])
+    print(TAG, "Zuordnung", [f"{c.get_editor_property('chain_name')}<-{rc.get_source_chain(c.get_editor_property('chain_name'))}" for c in tc.get_retarget_chains()])
+    rtg.modify()
+    eal.save_loaded_asset(rtg, only_if_is_dirty=False)
+    print(TAG, "gasp_umrechner OK")
+if PART == "gasp_umrechnen":
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    names = [n for v in GASP_SET.values() for n in v]
+    data = []
+    for n in names:
+        hit = [a for a in reg.get_assets_by_path(GA, recursive=True) if str(a.asset_name) == n]
+        if not hit:
+            fail(f"GASP-Animation {n} fehlt")
+        data.append(hit[0])
+    # overwrite statt löschen (delete_asset auf referenzierte Assets hängte Ash, 13.10.)
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(GV + "/Meshes/SKM_UEFN_Mannequin"),
+        unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(GRTG), "", "", "", "_MH", GMH, False, False, True)
+    for n in names:
+        s = unreal.load_asset(f"{GMH}/{n}_MH")
+        if s and "Idle" not in n:
+            s.set_editor_property("force_root_lock", True)   # GASP ist nicht an Ort und Stelle
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    print(TAG, "gasp_umrechnen", len(res), "von", len(names))
+if PART == "gasp_bs":
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+    sk = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh").get_editor_property("skeleton")
+
+    def probe(n, x, y, rate=1.0):
+        s = unreal.BlendSample()
+        s.set_editor_property("animation", unreal.load_asset(f"{GMH}/{n}_MH"))
+        s.set_editor_property("sample_value", unreal.Vector(x, y, 0.0))
+        s.set_editor_property("rate_scale", rate)
+        return s
+
+    def ring(gang, y, rate=1.0, nur=None):
+        out = []
+        for d, x in D8.items():
+            if nur and d not in nur:
+                continue
+            n = f"M_Neutral_{gang}_Loop_{d}"
+            out.append(probe(n, x, y, rate))
+            if d == "B":
+                out.append(probe(n, -180, y, rate))
+        return out
+
+    BAU = {
+        "BS_AshGASP_Bewegung": (800.0, "M_Neutral_Stand_Idle_Loop",
+                                ring("Walk", GTEMPO["Walk"]) + ring("Run", GTEMPO["Run"]) + ring("Sprint", GTEMPO["Sprint"], nur=("F", "FL", "FR"))),
+        "BS_AshGASP_Schleichen": (400.0, "M_Neutral_Crouch_Idle_Loop",
+                                  ring("Crouch", GTEMPO["Crouch"]) + ring("Crouch", GSCHNELL[0], GSCHNELL[1])),
+    }
+    for name, (hoch, idle, smp) in BAU.items():
+        bs = unreal.load_asset(f"{B}/{name}")
+        if not bs:
+            f = unreal.BlendSpaceFactoryNew()
+            f.set_editor_property("target_skeleton", sk)
+            bs = at.create_asset(name, B, unreal.BlendSpace, f)
+        ps = list(bs.get_editor_property("blend_parameters"))
+        for i, (dn, lo, hi, g) in enumerate((("Direction", -180.0, 180.0, 8), ("Speed", 0.0, hoch, int(hoch // 50)))):
+            ps[i].set_editor_property("display_name", dn)
+            ps[i].set_editor_property("min", lo)
+            ps[i].set_editor_property("max", hi)
+            ps[i].set_editor_property("grid_num", g)
+        bs.set_editor_property("blend_parameters", ps)
+        bs.set_editor_property("sample_data", [probe(idle, x, 0.0) for x in (-180, -90, 0, 90, 180)] + smp)
+        bs.modify()
+        aes.open_editor_for_assets([bs])   # Raster-Tabelle rechnet nur der Blend-Space-Editor (Falle 12.10.)
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        aes.close_all_editors_for_asset(bs)
+        print(TAG, name, len(bs.get_editor_property("sample_data")), "Proben")
