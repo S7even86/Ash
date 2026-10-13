@@ -254,3 +254,9 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
   839 Dateien, 681 Animationen in drei Haltungen (BH = bloße Hände, 1H = einhändig, 2H = zweihändig) + Ausrüsten. Eigenes UE5-Skelett
   `Demo/Characters/Mannequins/Meshes/SK_Mannequin` ↔ `SK_AS_Player` kompatibel verknüpft. Test-Blend-Space
   `/Game/Sichtung/BS_Test_Survival` (Kopie von `BS_BH_Jog_Forward`, Richtung −180…180 / Tempo 0…800, plus schräg hinten).
+
+## Vor Release klären (S7even 13.10.: Fab/Festplatte jetzt nutzen, Lizenzen gesammelt vor dem Release)
+
+| Lager-Ordner | Quelle | Stand | Verwendet für |
+|---|---|---|---|
+| `Vendor/EssentialSwordShieldAnimationPack` | Essential Sword & Shield Animations v1.05.1, Platte `F:/UnrealAssets/Animations/` (gleiches Paket wie im WeTransfer-Archiv mit Raubkopie-Marke) | ❓ kein Kaufnachweis – vor Release kaufen oder ersetzen | Ziehen/Wegstecken Hüfte + Rücken (`SSH_Sword_Unsheathe_Hip` u. a.) |

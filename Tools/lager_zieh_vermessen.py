@@ -4,7 +4,7 @@
 #   -script="G:/Game/Tools/lager_zieh_vermessen.py" -unattended -nullrhi
 import unreal
 
-PFADE = ["/Game/Vendor/FlexibleCombatSystem", "/Game/Vendor/OpenWorldLocomotion", "/Game/Vendor/SimpleSurvivalAnimationPack"]
+PFADE = ["/Game/EssentialSwordShieldAnimationPack", "/Game/Vendor/FlexibleCombatSystem", "/Game/Vendor/OpenWorldLocomotion", "/Game/Vendor/SimpleSurvivalAnimationPack"]
 WORTE = ("draw", "sheath", "pullout", "putaway", "equip", "holster")
 AL, MM = unreal.AnimationLibrary, unreal.MathLibrary
 out = []
