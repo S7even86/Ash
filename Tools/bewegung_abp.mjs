@@ -263,21 +263,31 @@ async function schicht() {
   for (const v of ["AshFackel", "AshPaketDirekt"])
     if (!(await call("list_variables", { blueprint: { refPath: SCHICHT } })).includes(v))
       await call("add_variable", { blueprint: { refPath: SCHICHT }, name: v, type_name: "bool" });
+  await schicht_haltung();
+  await schicht_direkt();
+  await call("compile_blueprint", { blueprint: { refPath: SCHICHT }, warnings_as_errors: false });
+}
+
+// Haltung der Jess-Schicht (eine Quelle für ABP_AshFigur). Bogen-Plan 13.10.: 4 = Bogen (Hand-Gegenstand ist ein BP_UsableItem_Bow) ->
+// eigener Bogen-Satz in ABP_AshFigur, Jess reicht die Pose durch (auch beim Zielen; ESRPG-Ziel-Arme nur noch für Haltung 3).
+async function schicht_haltung() {
   const fg = { refPath: `${SCHICHT}:AshFindPuppet` };
   for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   const eq = n => `(Utilities|Enum|Equal(Enum) (Variables|Default|GetStance) (Utilities|Enum|BytetoEnumE_Stance ${n}))`;
   const any = ns => ns.map(eq).reduce((a, b) => `(or ${a} ${b})`);
+  // Typprüfung (Cast) behielt nach dem Wechsel aufs Schwert den alten Bogen (bogen_haltung_bew 13.10.) -> Name des Hand-Gegenstands
+  // ponytail: Namensprüfung „Bow“ (BP_AshBow, BP_AshHunterBow, BP_AshLongbow, BP_AshLegendBow); neuer Bogen ohne „bow“ im Namen -> Liste/Klasse
+  const bogen = `(Utilities|String|Contains (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self (Utilities|Casting|CastToBP_Character_Player :Object (Animation|TryGetPawnOwner)))) "bow")`;
   await call("write_graph_dsl", { graph: fg, code: `(fn AshFindPuppet ()
-  (Variables|Default|SetAshHaltung (select ${eq(0)} 0 (select ${any(ONE)} 1 (select ${any(TWO)} 2 3))))
+  (Variables|Default|SetAshHaltung (select ${bogen} 4 (select ${eq(0)} 0 (select ${any(ONE)} 1 (select ${any(TWO)} 2 3)))))
   (Variables|Default|SetAshFackel ${eq(16)})
   (bind main (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent)))
   (bind paket (or (or (Animation|Montage|IsSlotActive :self main :SlotNodeName "StateSlot") (Animation|Montage|IsSlotActive :self main :SlotNodeName "DefaultSlot")) (Animation|Montage|IsSlotActive :self main :SlotNodeName "UpperBody")))
   ; S7even 12.10. abends: aktive Montage statt „irgendeine spielt“ – beim Ausblenden eines Paket-Angriffs ist kein Kanal mehr aktiv, die
   ; Schicht schaltete 0,24 s auf ESRPGs Haltungspose (Ruck nach dem Schlag)
   (Variables|Default|SetAshUseStanceLayer (and (Animation|Montage|MontageIsActive :self main :Montage (Animation|Montage|GetCurrentActiveMontage :self main)) (or (== (Variables|Default|GetAshHaltung) 3) (not paket))))
-  (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (Variables|Default|GetShouldBlocking) (Variables|Default|GetShouldAiming))))
-  (Variables|Default|SetAshPaketDirekt (and (and (< (Variables|Default|GetAshHaltung) 3) (not (Variables|Default|GetAshHasItem))) (and (and (not (Variables|Default|GetAshUseStanceLayer)) (not (Variables|Default|GetIsSwimming))) (Variables|Default|GetIsAlive)))))` });
-  await schicht_direkt();
+  (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (Variables|Default|GetShouldBlocking) (and (Variables|Default|GetShouldAiming) (!= (Variables|Default|GetAshHaltung) 4)))))
+  (Variables|Default|SetAshPaketDirekt (and (and (!= (Variables|Default|GetAshHaltung) 3) (not (Variables|Default|GetAshHasItem))) (and (and (not (Variables|Default|GetAshUseStanceLayer)) (not (Variables|Default|GetIsSwimming))) (Variables|Default|GetIsAlive)))))` });
   await call("compile_blueprint", { blueprint: { refPath: SCHICHT }, warnings_as_errors: false });
   console.log(await call("read_graph_dsl", { graph: fg }));
 }
@@ -418,6 +428,7 @@ else if (step === "umziehen") { await umziehen(SCHICHT, [[C(OLD_BODY), C(SCHICHT
 else if (step === "figur1") await figur1();
 else if (step === "figur2") await figur2();
 else if (step === "schicht") await schicht();
+else if (step === "schicht_haltung") await schicht_haltung();
 else if (step === "fussik_aus") await fussik_aus();
 else if (step === "reihenfolge_raus") await reihenfolge_raus();
 else if (step === "einbau") await einbau();

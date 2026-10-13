@@ -2063,6 +2063,19 @@ if PART == "zieh_serie_bew":   # Schritt 2 Halterungen: Ziehen und Wegstecken de
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword"))] + zieh_serie(10.0, "ziehen", "Weapon_Sword") + \
             zieh_serie(16.0, "wegstecken", "Weapon_Sword") + [(22.0, nah_zurueck), (22.5, None)]
     STEPS.sort(key=lambda x: x[0])
+# ---------- Bogen (Plan docs/superpowers/plans/2026-10-13-bogen-animationen.md) ----------
+def haltung_ist(label, want):
+    def fn():
+        h = schicht_ai(pawn().get_editor_property("mesh")).get_editor_property("AshHaltung")
+        print(f"{TAG} Haltung {label}: {h}")
+        if h != want:
+            err(f"Haltung {label} = {h}, erwartet {want}")
+    return fn
+
+
+if PART == "bogen_haltung_bew":   # Task 3: Bogen -> Haltung 4, Schwert -> 1 (Review Focus 1: Wechsel springt sauber zurück)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, haltung_ist("Bogen", 4)), (8.5, equip("Weapon_Sword")), (10.2, haltung_ist("Schwert", 1)),
+             (10.5, equip("Ash_Bow_Long")), (12.2, haltung_ist("Langbogen", 4)), (12.5, None)]
 if PART == "halter_haltung_bew":   # Referenz waffen-am-koerper-ohne-durchdringen.md: alle drei Plätze belegt in Stehen/Ducken/Sitzen/Rolle
     STEPS = [(6.0, setup)] + halter_drei() + bilder(15.8, "stehen") + [(17.4, duck)] + bilder(18.6, "geduckt") + \
             [(20.2, lambda: pawn().un_crouch(False)), (21.0, sitz_x)] + bilder(23.4, "sitzen") + \
