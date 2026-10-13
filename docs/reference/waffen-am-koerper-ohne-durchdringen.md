@@ -48,3 +48,12 @@ kein Versatz vorhergesehen hat (Rüstung dicker, MetaHuman-Körperform anders).
   Versätze für Weg 2.
 - Prüfung: Für jede Haltung ein Standbild aus Play (seitlich und von hinten) mit allen drei Plätzen belegt, Kugel-Überlappung am
   Platz muss leer sein.
+
+## Umgesetzt 13.10. (Chat Animationen)
+
+- Kontrollbilder (`check_gasp_bewegung.py halter_haltung_bew`, alle drei Plätze belegt): Stehen ok, Rücken in allen Haltungen ok;
+  **Ducken/Sitzen**: Hüft-Waffen gingen durch Oberschenkel und Boden, Rolle unauffällig (zu kurz).
+- **Weg 1 (Oberschenkel) nicht genommen:** im Ducken liegt der Oberschenkel waagerecht, ein Schwert daran ragte nach vorn übers Knie.
+- **Weg 2 gebaut:** `AC_AshHolster.HaltungKippen` kippt die Hüft-Waffen im Ducken um `KippDuck` (40°) und im Sitzen um `KippSitz`
+  (80°) nach hinten (Drehung um die Rechts-Achse der Figur am Sockel, weich über ~0,2 s). Danach frei von Bein und Boden.
+- Offen: Körperhülle-Test, Physik (Baumeln), Rolle.

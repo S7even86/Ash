@@ -931,6 +931,8 @@ Die Platz-Sockel `AshHalter_HuefteL`, `AshHalter_HuefteR` und `AshHalter_Ruecken
 | Wie schnell Ziehen/Wegstecken läuft | `AC_AshHolster` → Class Defaults → **Ash › Halterung** → `ZiehRate` | 1,2 (1,0 = Paket) |
 | Wie lange ein Wechsel A → B dauert | dort `WechselDauer` | 1,2 s |
 | Wie stark die Hand zur Hüft-Halterung gezogen wird | dort `HueftIK` | 1,0 (0 = aus, dann greift die Hand an den Rücken wie im Paket) |
+| Wie weit Hüft-Waffen im **Ducken** nach hinten kippen (damit sie nicht durch Bein und Boden gehen) | `AC_AshHolster` → `KippDuck` | 40° |
+| … und im **Sitzen** | dort `KippSitz` | 80° (liegen flach hinter der Figur) |
 | Welcher Gegenstand wohin kommt | `ArtNamen`/`ArtWerte` (1 Hüfte, 2 Rücken, 3 Fackel = nie am Körper), Quelle: Liste `ART` in `Tools/bewegung_setup.py` | |
 
 **Neuer Gegenstand soll an den Körper:** siehe 41.3.

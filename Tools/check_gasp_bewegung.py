@@ -1985,6 +1985,23 @@ if PART == "halter_bild_bew":   # 13.10.: wie hängen Schwert/Beil (Hüfte) und 
              (17.8, halter_bild("vorn", 180.0)), (18.4, halter_schuss), (18.8, halter_bild("rechts", -90.0)), (19.4, halter_schuss),
              (19.8, equip("Weapon_Bow")), (21.3, reselect("Weapon_Bow")), (22.9, halter_bild("bogen hinten", 0.0)), (23.5, halter_schuss),
              (23.9, halter_bild("bogen links", 90.0)), (24.5, halter_schuss), (25.0, None)]
+def halter_drei():
+    # alle drei Plätze belegen: Schwert (wandert nach rechts), Steinbeil (links), Speer (Rücken)
+    return [(6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Tool_StoneHatchet")), (11.1, reselect("Tool_StoneHatchet")),
+            (12.7, equip("Weapon_WoodenSpear")), (14.2, reselect("Weapon_WoodenSpear"))]
+
+
+def bilder(t, name):
+    # Seite (links), hinten, Seite (rechts) – je Haltung
+    return [(t, halter_bild(f"{name} links", 90.0)), (t + 0.4, halter_schuss), (t + 0.5, halter_bild(f"{name} hinten", 0.0)), (t + 0.9, halter_schuss),
+            (t + 1.0, halter_bild(f"{name} rechts", -90.0)), (t + 1.4, halter_schuss)]
+
+
+if PART == "halter_haltung_bew":   # Referenz waffen-am-koerper-ohne-durchdringen.md: alle drei Plätze belegt in Stehen/Ducken/Sitzen/Rolle
+    STEPS = [(6.0, setup)] + halter_drei() + bilder(15.8, "stehen") + [(17.4, duck)] + bilder(18.6, "geduckt") + \
+            [(20.2, lambda: pawn().un_crouch(False)), (21.0, sitz_x)] + bilder(23.4, "sitzen") + \
+            [(25.0, lambda: pawn().call_method("AshAufstehen")), (27.0, halter_bild("rolle links", 90.0)), (27.3, roll), (27.75, halter_schuss), (28.5, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "halter_rechts_bew":   # Task 4: Ziehen von der rechten und linken Hüfte -> Hand per IK an der Halterung
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Tool_StoneHatchet")), (11.1, reselect("Tool_StoneHatchet")),
              (12.7, halter_start("rechts")), (12.7, reselect("Weapon_Sword"))] + [(12.7 + i / 30.0, ik_probe(1)) for i in range(30)] + [(13.75, ik_end("Ziehen rechte Hüfte")),

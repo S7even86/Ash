@@ -88,6 +88,7 @@ if (step("vars")) {
     ["ZiehAnims", { class: "/Script/Engine.AnimSequence" }, AR(daten)], ["ZiehGriff", "float", AR(daten)], ["ZiehLaenge", "float", AR(daten)],
     ["SlotPose", XF, AR(daten)], ["ArtNamen", "string", AR(daten)], ["ArtWerte", "int", AR(daten)],
     ["LageMesh", SM, AR(daten)], ["LageXF", XF, AR(daten)], ["LageXFR", XF, AR(daten)], ["LageName", "string", AR(daten)], ["ZeigeSock", "string", AR({})],
+    ["KippDuck", "float", daten], ["KippSitz", "float", daten], ["KippWinkel", "float"],
     ["ZiehRate", "float", daten], ["WechselDauer", "float", daten], ["HueftIK", "float", daten],
     // übertragen (Server setzt)
     ["SlotMesh", SM, AR(rep)], ["SlotRel", XF, AR(rep)], ["SlotBone", "name", AR(rep)], ["Wechsel", "int", rep],
@@ -293,6 +294,18 @@ if (step("anzeige")) {
         (Utilities|Array|Get(acopy) ${D("LageXFR")} (select (>= li 0) li 0)) (Utilities|Array|Get(acopy) ${D("LageXF")} (select (>= li 0) li 0))))))
     (Utilities|Array|SetArrayElem ${V("ZeigeSock")} I sock true))
   (Rendering|SetVisibility :self c :bNewVisibility (and ${V("Zeigen")} ${OK("m")})))`);
+  await writeFn(H, "HaltungKippen", [], `(fn HaltungKippen ()
+  ; Referenz waffen-am-koerper-ohne-durchdringen.md Weg 2: im Ducken/Sitzen kippen die Hüft-Waffen weich nach hinten (Becken kippt dort
+  ; nach vorn, die Waffen gingen sonst durch Oberschenkel und Boden). Drehung um die Rechts-Achse der Figur am Sockel; Stellknöpfe KippDuck/KippSitz (Grad)
+  (bind ziel (select (Class|BPAshPlayerCharacter|GetAshSitzt :self (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Components|GetOwner))) ${D("KippSitz")}
+    (select ${DUCK} ${D("KippDuck")} 0.0)))
+  (Variables|Default|SetKippWinkel (Math|Interpolation|FInterpTo ${V("KippWinkel")} ziel (Utilities|Time|GetWorldDeltaSeconds) 6.0))
+  (bind achse (Transformation|GetActorRightVector :self (Components|GetOwner)))
+  (bind dreh (Math|Vector|RotatorfromAxisandAngle achse ${V("KippWinkel")}))
+  (bind c0 (Utilities|Array|Get(acopy) ${V("Teile")} 0))
+  (bind c1 (Utilities|Array|Get(acopy) ${V("Teile")} 1))
+  (Transformation|SetWorldRotation :self c0 :NewRotation (Math|Rotator|CombineRotators (Transformation|GetSocketRotation :self ${MESH} :InSocketName (Utilities|String|StringToName (select (> (Utilities|Array|Length ${V("ZeigeSock")}) 0) (Utilities|Array|Get(acopy) ${V("ZeigeSock")} 0) "AshHalter_HuefteL"))) dreh))
+  (Transformation|SetWorldRotation :self c1 :NewRotation (Math|Rotator|CombineRotators (Transformation|GetSocketRotation :self ${MESH} :InSocketName (Utilities|String|StringToName (select (> (Utilities|Array|Length ${V("ZeigeSock")}) 1) (Utilities|Array|Get(acopy) ${V("ZeigeSock")} 1) "AshHalter_HuefteR"))) dreh)))`);
   await writeFn(H, "Anzeigen", [], `(fn Anzeigen ()
   (bind now ${NOW})
   (if (>= now ${V("TAblage")})
@@ -371,6 +384,7 @@ if (step("einstellung")) {
       (CallFunction|ZiehStarten))
     (CallFunction|EinstellungLesen)
     (CallFunction|Anzeigen)
+    (CallFunction|HaltungKippen)
     (CallFunction|HandSicht)
     (CallFunction|IKRechnen)))`);
   await compile(H);
