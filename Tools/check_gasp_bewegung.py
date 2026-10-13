@@ -926,8 +926,8 @@ def g_tempo_end(name, want):
 
 
 if PART == "glaufen_bew":   # Task 3: Rennen 515 / Sprinten 721 mit GASP, Standfuß < 25 %, Hieb im Lauf sichtbar, Rolle
-    STEPS = [(6.0, setup), (6.5, unequip), (7.0, frei_on), (7.1, lambda: st.update(sprint=False))] +             [(8.0 + i / 30.0, schritt_probe) for i in range(45)] + [(9.6, g_tempo_end("Rennen", 515)),
-             (9.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (9.8, lambda: st.update(sprint=True))] +             [(10.8 + i / 30.0, schritt_probe) for i in range(45)] + [(12.4, g_tempo_end("Sprinten", 721)),
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on()), (7.1, lambda: st.update(sprint=False))] +             [(8.0 + i / 30.0, lambda: schritt_probe()) for i in range(45)] + [(9.6, g_tempo_end("Rennen", 515)),
+             (9.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (9.8, lambda: st.update(sprint=True))] +             [(10.8 + i / 30.0, lambda: schritt_probe()) for i in range(45)] + [(12.4, g_tempo_end("Sprinten", 721)),
              (12.5, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (12.6, lambda: st.update(sprint=False)), (13.5, None)]
 
 
