@@ -943,6 +943,9 @@ if PART == "lenken":
 
 ZIEH_ANIMS = [f"AS_{a}_Seq_MH" for a in ("Equip_BH-To-1H", "Equip_BH-To-2H", "Equip_Crouch_BH-To-1H", "Equip_Crouch_BH-To-2H",
                                         "Unequip_1H-To-BH", "Unequip_2H-To-BH", "Unequip_Crouch_1H-To-BH", "Unequip_Crouch_2H-To-BH")]
+# Bogen-Plan Task 7 (13.10.): Bögen (Art 4 in der Halterung) ziehen vom Rücken über die Schulter: TakeUp/HideUp (Hand hoch zum Rücken;
+# TakeDown/HideDown greifen unten an die Hüfte). Index 8 St ziehen, 9 St wegstecken, 10 Cr ziehen, 11 Cr wegstecken
+ZIEH_ANIMS += [f"Bogen/Bow_{h}_{k}_MH" for h in ("St", "Cr") for k in ("TakeUp", "HideUp")]
 if PART == "zieh_marken":
     # Prüf-Marke (Handtest 2 Punkt 11): Zeit-Partikel-Marke ohne Effekt (wirkungslos; AnimNotifyState selbst ist abstrakt) über die ganze Zieh-/Wegsteck-Animation (Spur AshZiehen, wiederholbar);
     # check_gasp_bewegung.py ziehen_bew fragt sie mit was_anim_notify_state_active_in_any_state ab (Python sieht keine ABP-Zustände)
@@ -1277,6 +1280,14 @@ def griff_zeit(seq):
     return L * (i + 0.5) / n
 
 
+def bogen_griff(seq):
+    # Bogen: Griff-/Ablege-Moment = linke Hand am höchsten über dem Becken zwischen 15 % und 85 % (greift über die Schulter zum Rücken)
+    L = seq.get_play_length()
+    n = max(int(L * 30), 8)
+    ts = [L * i / n for i in range(n + 1) if 0.15 <= i / n <= 0.85]
+    return max(ts, key=lambda t: cs_xf(seq, "hand_l", t).translation.z - cs_xf(seq, "pelvis", t).translation.z)
+
+
 if PART == "halterung_daten":
     MM = unreal.MathLibrary
     seqs = [unreal.load_asset(f"{MH}/{a}") for a in ZIEH_ANIMS]
@@ -1284,7 +1295,7 @@ if PART == "halterung_daten":
         s.set_editor_property("enable_root_motion", False)
         s.set_editor_property("force_root_lock", True)
         eal.save_loaded_asset(s, only_if_is_dirty=False)
-    griff = [griff_zeit(s) for s in seqs]
+    griff = [bogen_griff(s) if s.get_name().startswith("Bow_") else griff_zeit(s) for s in seqs]
     e1, e2 = seqs[0], seqs[1]
     hand1 = cs_xf(e1, "hand_r", griff[0])
     pel0 = cs_xf(e1, "pelvis", 0.0)
@@ -1302,7 +1313,7 @@ if PART == "halterung_daten":
     cdo.set_editor_property("ZiehLaenge", [s.get_play_length() for s in seqs])
     cdo.set_editor_property("SlotPose", pose)
     cdo.set_editor_property("ArtNamen", list(ART))
-    cdo.set_editor_property("ArtWerte", list(ART.values()))
+    cdo.set_editor_property("ArtWerte", [4 if "bow" in k.lower() else v for k, v in ART.items()])
     for k, v in (("ZiehRate", ZIEH_RATE), ("WechselDauer", 1.2), ("HueftIK", 1.0)):
         cdo.set_editor_property(k, v)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
@@ -1315,19 +1326,19 @@ if PART == "halterung_pruefen":
         fail("Komponente fehlt (AC_AshHolster)")
     cdo = unreal.get_default_object(unreal.load_asset(HOLSTER).generated_class())
     seqs, griff, laenge = list(cdo.get_editor_property("ZiehAnims")), list(cdo.get_editor_property("ZiehGriff")), list(cdo.get_editor_property("ZiehLaenge"))
-    if [s.get_name() if s else None for s in seqs] != ZIEH_ANIMS:
+    if [s.get_name() if s else None for s in seqs] != [a.split("/")[-1] for a in ZIEH_ANIMS]:
         fail(f"ZiehAnims falsch: {[s.get_name() if s else None for s in seqs]}")
     for s, g, L in zip(seqs, griff, laenge):
         if s.get_editor_property("enable_root_motion") or not s.get_editor_property("force_root_lock"):
             fail(f"{s.get_name()}: Wurzelbewegung noch an")
         if not 0.15 * L <= g <= 0.85 * L or abs(L - s.get_play_length()) > 0.01:
             fail(f"{s.get_name()}: Griff {g:.2f} s / Länge {L:.2f} unplausibel")
-        d = (cs_xf(s, "hand_r", g).translation - cs_xf(s, "spine_05", g).translation).length()
-        if d > 45:
+        d = (cs_xf(s, "hand_l" if s.get_name().startswith("Bow_") else "hand_r", g).translation - cs_xf(s, "spine_05", g).translation).length()
+        if d > (60 if s.get_name().startswith("Bow_") else 45):   # Bogen: Hand über der Schulter, Bogenmitte hängt tiefer
             fail(f"{s.get_name()}: Hand im Griff-Moment {d:.0f} cm vom oberen Rücken (Halterung nicht erreicht)")
     art = dict(zip(cdo.get_editor_property("ArtNamen"), cdo.get_editor_property("ArtWerte")))
-    for k, v in (("BP_AshSword_C", 1), ("BP_AshWoodenSpear_C", 2), ("BP_AshTorch_C", 3), ("BP_AshBow_C", 2), ("BP_AshStoneHatchet_C", 1),
-                 ("BP_AshLongbow_C", 2), ("BP_AshHunterBow_C", 2), ("BP_AshSteelHoe_C", 2), ("BP_AshIronKnife_C", 1)):
+    for k, v in (("BP_AshSword_C", 1), ("BP_AshWoodenSpear_C", 2), ("BP_AshTorch_C", 3), ("BP_AshBow_C", 4), ("BP_AshStoneHatchet_C", 1),
+                 ("BP_AshLongbow_C", 4), ("BP_AshHunterBow_C", 4), ("BP_AshSteelHoe_C", 2), ("BP_AshIronKnife_C", 1)):
         if art.get(k) != v:
             fail(f"Art {k} = {art.get(k)} statt {v}")
     if len(cdo.get_editor_property("SlotPose")) != 4:
