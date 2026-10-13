@@ -2361,6 +2361,22 @@ def pfeil_lage(label):
     return fn
 
 
+def arm_ist(label, mindest):
+    def fn():
+        a = pawn().get_components_by_class(unreal.SpringArmComponent)[0].get_editor_property("target_arm_length")
+        print(f"{TAG} Zoom {label}: Kamera-Arm {a:.0f} cm")
+        if a < mindest:
+            err(f"Zoom {label}: Kamera-Arm {a:.0f} cm (zoomt, soll mindestens {mindest})")
+    return fn
+
+
+if PART == "bogen_zoom_bew":   # S7even 13.10.: nur Linksklick (spannen ohne rechte Taste) zoomt nicht; rechte Taste zoomt weiter
+    STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
+             (6.5, equip("Weapon_Bow")), (8.0, frei_on), (8.05, lambda: st.update(sprint=False)), (8.2, links(False)), (9.5, arm_ist("nur links", 250.0)), (9.6, links(True)),
+             (10.5, rechte_taste(False)), (11.5, lambda: None if pawn().get_components_by_class(unreal.SpringArmComponent)[0].get_editor_property("target_arm_length") < 150 else err("rechte Taste zoomt nicht mehr")),
+             (11.6, rechte_taste(True)), (12.0, None)]
+
+
 if PART == "bogen_pfeil_bew":   # Fehlersuche: woran hängt der Pfeil, welche Bogen-Modelle werden gezeichnet
     STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
              (6.5, equip("Weapon_Bow")), (8.0, pfeil_mess("bereit")), (8.1, rechte_taste(False)), (8.9, links(False)), (9.4, pfeil_lage("laden 0,5")), (10.6, pfeil_lage("laden 1,7")),

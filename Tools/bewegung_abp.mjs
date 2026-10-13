@@ -560,7 +560,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1228,6 +1228,29 @@ if (step === "bogen_pfeil") {
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log(await call("read_graph_dsl", { graph: fg }));
   console.log("ASH-BEW bogen_pfeil eingebaut");
+}
+
+// S7even 13.10.: nur Linksklick (Spannen ohne rechte Taste) soll nicht zoomen. ESRPG BP_Character_Player.UpdateCamera: Zielkamera =
+// ShouldAiming ODER OverriddenAiming (Spannen setzt OverriddenAiming). Verbindung OverriddenAiming -> ODER trennen, Eingang falsch.
+// Sicherung Ash/Saved/VendorBackup/2026-10-13-zoom, docs/esrpg-changes.md.
+if (step === "zoom_nur_rechts") {
+  const PL = "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player";
+  const graph = { refPath: `${PL}:UpdateCamera` };
+  let n = 0;
+  for (const g of await call("find_nodes", { graph, title: "Overridden" })) {
+    const gi = await info(g);
+    for (const c of gi.output_pins[0].connected_pins || []) {
+      const ti = await info(c.node);
+      if (!/CommutativeAssociative|OR\(Boolean\)|BooleanOR/.test(c.node.refPath + " " + ti.type_id)) continue;
+      const k = ti.input_pins.findIndex(p => (p.connected_pins || []).some(x => x.node.refPath === g.refPath));
+      await call("break_pins", { output_pin: pin(g, "out", 0), input_pin: pin(c.node, "in", k) });
+      await call("set_pin_value", { pin: pin(c.node, "in", k), value: "false" });
+      n++;
+    }
+  }
+  await call("compile_blueprint", { blueprint: { refPath: PL }, warnings_as_errors: false });
+  console.log("ASH-BEW zoom_nur_rechts: getrennt", n);
+  console.log(await call("read_graph_dsl", { graph }).then(t => t.split("\n").slice(0, 8).join("\n")));
 }
 
 // Geduckt sprinten (Vormerkung S7even 13.10., Entwurf im Chat freigegeben, Ausdauer wie Sprinten): ESRPG BP_Character_Player.Inputs
