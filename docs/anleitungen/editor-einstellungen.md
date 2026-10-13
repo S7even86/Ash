@@ -890,28 +890,73 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   `AKTIONEN` (Zeilen `Attack_<Waffe>_ExecVorn/_ExecHinten/_Schleich`), Gegner in `bewegung_setup.py` `GEGNER_ZEILEN` → `bandit_zeilen`.
 
 
-## 41. Waffen-Halterungen: wo stelle ich was ein? (13.10.)
+## 41. Waffen-Halterungen: wo stelle ich was ein? (13.10., neu aufgebaut 13.10. mittags)
 
-Weggesteckte Waffen hängen an der Hüfte links (zuletzt benutzt), Hüfte rechts (davor) und auf dem Rücken (lange Waffen). Gebaut in
-`/Game/Ash/Systems/Combat/AC_AshHolster` (Bauteil **AshHolster** an `BP_AshPlayerCharacter`).
+Weggesteckte Waffen hängen an drei Stellen:
+- **Hüfte links**: die zuletzt benutzte Einhand-Waffe.
+- **Hüfte rechts**: die davor benutzte.
+- **Rücken**: lange Waffen (Speer, Bögen, Schaufeln, Hacken).
+
+Gebaut ist das in `/Game/Ash/Systems/Combat/AC_AshHolster` (Bauteil **AshHolster** an `BP_AshPlayerCharacter`).
+
+**So hängt eine Waffe:** Jeder Platz ist ein **Sockel am Körper**: `AshHalter_HuefteL`, `AshHalter_HuefteR`, `AshHalter_Ruecken`.
+- Die Waffe sitzt mit ihrem **Griff** (die Stelle, an der sie in der Hand liegt) genau auf dem Sockel.
+- Ihre **lange Seite** zeigt vom Griff aus in Richtung des **roten Pfeils (X)** des Sockels. Beim Schwert zeigt die Klinge also dorthin, wohin der rote Pfeil zeigt.
+- Diese Ausrichtung je Waffe rechnet Claude einmal aus dem Modell aus (`Tools/bewegung_setup.py halter_lage`).
+
+Du stellst also hauptsächlich **drei Sockel** ein. Nur wenn eine einzelne Waffe dann noch schief sitzt, korrigierst du diese eine.
+
+### 41.1 Feinjustierung Schritt 1: Sockel verschieben (gilt für alle Waffen an diesem Platz)
+
+1. Content Browser → `/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` doppelklicken → oben den Reiter **Skeleton** wählen.
+2. Links im **Skeleton Tree** ins Suchfeld `AshHalter` eingeben. Die Hüft-Sockel hängen unter `pelvis`, der Rücken-Sockel unter
+   `spine_03`. Siehst du sie nicht: im Skeleton Tree auf das Zahnrad (Einstellungen) → bei *Sockets* „Show All Sockets“ wählen.
+3. Sockel anklicken. Im Vorschaufenster erscheint das Werkzeug zum Verschieben:
+   - **W** = verschieben (Pfeile), **E** = drehen (Ringe).
+   - Der **rote** Pfeil ist die Richtung, in die die Waffe hängt.
+   - Zum genauen Eintippen rechts **Details → Socket Parameters**: *Relative Location* (cm), *Relative Rotation* (Grad).
+   - Tipp: oben in der Vorschau-Leiste auf **Local** stellen, dann drehen die Ringe um die eigenen Achsen des Sockels.
+4. **Wohin mit dem Sockel?**
+   - **Hüfte:** an die Seite des Beckens, etwa auf Gürtelhöhe. Der rote Pfeil zeigt nach unten und etwas nach hinten, wie eine Scheide.
+   - **Rücken:** unten links am Rücken. Der rote Pfeil zeigt schräg nach rechts oben über die Schulter.
+5. **Speichern** (Strg+S).
+6. **Ansehen:** Ash → Play → Waffe ziehen und wegstecken → Kamera um die Figur drehen. Passt es noch nicht: Play beenden, Schritt 3 wiederholen.
+
+Hinweis zur Vorschau: Mit Rechtsklick auf den Sockel → *Add Preview Asset* kannst du ein Modell an den Sockel hängen. Die Vorschau
+zeigt das rohe Modell **ohne** die Ausrichtung je Waffe, es liegt also anders als im Spiel. Zum Orientieren taugt es: Die Position des
+Griffs stimmt, die Richtung gibt der rote Pfeil vor. Die richtige Lage zeigt nur Play.
+
+### 41.2 Feinjustierung Schritt 2: eine einzelne Waffe korrigieren
+
+Erst machen, wenn die Sockel passen und nur eine Waffe noch anders sitzt (z. B. das Beil soll mit dem Kopf nach oben hängen).
+
+1. `/Game/Ash/Systems/Combat/AC_AshHolster` öffnen → oben **Class Defaults** → rechts Kategorie **Ash › Halterung**.
+2. Dort stehen zwei Listen mit gleicher Reihenfolge:
+   - **LageMesh** – das Modell (z. B. `StoneAxe_Mesh`),
+   - **LageXF** – seine Lage am Sockel.
+   Eintrag 5 in LageMesh gehört zu Eintrag 5 in LageXF.
+3. In **LageXF** den passenden Eintrag aufklappen:
+   - *Location*: verschiebt die Waffe am Sockel (X = entlang des roten Pfeils).
+   - *Rotation*: dreht sie. Beispiel: Beil-Kopf nach oben = 180° um die Achse, die quer zur langen Seite liegt; einfach ausprobieren.
+4. **Compile**, **Save**, dann Play zum Ansehen.
+5. Claudes Werkzeug überschreibt diese Einträge nicht mehr (`halter_lage` rechnet nur neue Modelle; erst mit `--neu` alle wieder neu).
+
+### 41.3 Weitere Stellknöpfe
 
 | Was | Wo | Wert |
 |---|---|---|
-| Wie schnell Ziehen/Wegstecken läuft | `AC_AshHolster` → Details → Kategorie **Ash › Halterung** → `ZiehRate` | 1,2 (1,0 = Paket) |
+| Wie schnell Ziehen/Wegstecken läuft | `AC_AshHolster` → Class Defaults → **Ash › Halterung** → `ZiehRate` | 1,2 (1,0 = Paket) |
 | Wie lange ein Wechsel A → B dauert | dort `WechselDauer` | 1,2 s |
 | Wie stark die Hand zur Hüft-Halterung gezogen wird | dort `HueftIK` | 1,0 (0 = aus, dann greift die Hand an den Rücken wie im Paket) |
-| Wo die Waffe an der Halterung hängt | dort `SlotPose` (Eintrag 0 Hüfte links, 1 Hüfte rechts, 2 Rücken; Lage zur „gedachten rechten Hand“ relativ zum Becken) | aus `Tools/bewegung_setup.py halterung_daten` |
-| Welcher Gegenstand wohin kommt | `ArtNamen`/`ArtWerte` (1 Hüfte, 2 Rücken, 3 Fackel = nie am Körper) – Quelle: Liste `ART` in `Tools/bewegung_setup.py` | |
+| Welcher Gegenstand wohin kommt | `ArtNamen`/`ArtWerte` (1 Hüfte, 2 Rücken, 3 Fackel = nie am Körper), Quelle: Liste `ART` in `Tools/bewegung_setup.py` | |
 
-**Hüft-Lage ändern:** In `Tools/bewegung_setup.py` die Werte `HUEFTE_L` / `HUEFTE_R` (cm, +X = links, +Y = vorn, Z = hoch) ändern,
-dann ausführen: `Tools/ue_remote.py "G:/Game/Tools/bewegung_setup.py halterung_daten"` (Editor offen, kein Play). Direkt im Editor
-geht auch: `SlotPose` aufklappen und Lage/Drehung ändern, dann speichern (beim nächsten `halterung_daten` überschrieben).
+**Neuer Gegenstand soll an den Körper:**
+1. Er braucht einen eigenen Gegenstands-Blueprint mit dem Bauteil **AshMesh** (Muster „Gegenstands-BPs“, §34).
+2. Claude trägt ihn in `ART` ein und lässt `halterung_daten` und `halter_lage` laufen.
 
-**Neuer Gegenstand soll an den Körper:** Er braucht einen eigenen Gegenstands-Blueprint (Muster „Gegenstands-BPs“). Dann den Namen in
-`ART` eintragen bzw. die Regel dort anpassen und `halterung_daten` laufen lassen.
-
-**Einstellung „Waffen am Körper zeigen“:** wird im Einstellungs-Spielstand gespeichert (Feld `AshShowHolster`, nur dieser Rechner).
-Die Zeile im Einstellungsfenster fehlt noch (Menü-Chat). Bis dahin über `BFL_AshSettings.SetShowHolster` schaltbar.
+**Einstellung „Waffen am Körper zeigen“:**
+- Sie wird im Einstellungs-Spielstand gespeichert (Feld `AshShowHolster`) und gilt nur für diesen Rechner.
+- Die Zeile im Einstellungsfenster fehlt noch, die baut der Menü-Chat. Bis dahin ist sie über `BFL_AshSettings.SetShowHolster` schaltbar.
 
 ## 42. Animationen anpassen, Sockel verschieben, Notifies bearbeiten (Schaden, Geräusche …) (13.10.)
 
@@ -1001,7 +1046,7 @@ Erst überlegen, **was** sich verschieben soll. Oft ist der Sockel gar nicht die
 |---|---|
 | **ein** Gegenstand sitzt schief in der Hand | sein Blueprint, Bauteil **AshMesh** → Location/Rotation (§34). Betrifft nur diesen Gegenstand. |
 | **alle** Gegenstände einer Hand sitzen gleich falsch | der Hand-Sockel am Skelett (siehe unten) |
-| eine Waffe an Hüfte oder Rücken hängt falsch | `AC_AshHolster` → `SlotPose` (§41), nicht der Sockel |
+| eine Waffe an Hüfte oder Rücken hängt falsch | die Sockel `AshHalter_*` am Körper bzw. `AC_AshHolster` → `LageXF` (§41) |
 | welchen Sockel ein Gegenstand benutzt | `DT_UsableItems` → Spalte `SocketName` (Waffen/Werkzeuge `socket_weapon_r`, Fackel `hand_r_torch`, Bögen `hand_l`) |
 
 **Sockel am Skelett verschieben:**
@@ -1020,7 +1065,6 @@ Erst überlegen, **was** sich verschieben soll. Oft ist der Sockel gar nicht die
 
 **Vorsicht:** Ein Hand-Sockel gilt für **alle** Gegenstände, die ihn benutzen.
 - Ein verschobener `socket_weapon_r` verschiebt Schwert, Beil, Messer, Speer usw. gleichzeitig.
-- Auch die Lage an den Halterungen ändert sich mit, denn sie wird aus der Lage in der Hand berechnet.
 - Nach dem Ändern deshalb kurz alle Waffen in der Hand ansehen.
 
 ### 42.6 Animation austauschen: umrechnen und in die Tabelle einhängen

@@ -1354,3 +1354,89 @@ if PART == "halter_ik":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "halter_ik", done)
+
+# ---------- Halterungen neu (13.10. mittags, S7even: „Position passt nicht, Bogen hinterlässt nur Pfeil“) ----------
+# Statt berechneter Hand-Posen: 3 Sockel am MetaHuman-Körper (zum Selbst-Verschieben im Skelett-Editor, Reiter Skeleton, Mesh-Sockel)
+# und je Waffe eine Lage, die den Griff (Hand-Sockel-Punkt) an den Sockel und die lange Seite der Waffe entlang dessen roten Pfeil (X) legt.
+BODY = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"
+# Stellknöpfe Start-Lage (Komponenten-Raum der Figur, cm; +X links, +Y vorn, +Z hoch; Richtung = wohin die Waffe vom Griff aus zeigt)
+SOCKEL = {
+    "AshHalter_HuefteL": ("pelvis", unreal.Vector(19.0, 6.0, 2.0), unreal.Vector(0.25, -0.45, -1.0)),
+    "AshHalter_HuefteR": ("pelvis", unreal.Vector(-19.0, 6.0, 2.0), unreal.Vector(-0.25, -0.45, -1.0)),
+    "AshHalter_Ruecken": ("spine_03", unreal.Vector(10.0, -18.0, -12.0), unreal.Vector(-0.55, -0.1, 1.0)),
+}
+if PART == "halter_sockel":
+    # nur anlegen, wenn sie fehlen (danach gehören die Sockel S7even: Lage im Editor einstellen; --neu setzt sie zurück)
+    MM = unreal.MathLibrary
+    skm = unreal.load_asset(BODY)
+    ref = unreal.load_asset(f"{MH}/AS_Equip_BH-To-1H_Seq_MH")   # Bild 0 = Stand mit bloßen Händen
+    neu = "--neu" in sys.argv
+    out = []
+    for name, (bone, off, d) in SOCKEL.items():
+        if skm.find_socket(name) and not neu:
+            out.append((name, "schon da"))
+            continue
+        if skm.find_socket(name):
+            skm.remove_socket(name)
+        bcs = cs_xf(ref, bone, 0.0)
+        pel = cs_xf(ref, "pelvis", 0.0)
+        want = unreal.Transform(pel.translation + off, MM.make_rot_from_x(d.normal()), unreal.Vector(1, 1, 1))
+        rel = MM.make_relative_transform(want, bcs)
+        # Name/Knochen sind in Python schreibgeschützt -> Knochen über set_socket_parent, Lage über set_socket_local_transform,
+        # Name nach dem Anhängen über rename_socket
+        s = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
+        s.set_socket_parent(skm, bone)
+        s.set_socket_local_transform(rel)
+        skm.add_socket(s, False)
+        skm.rename_socket(s.get_editor_property("socket_name"), name)
+        out.append((name, bone, [round(v) for v in (rel.translation.x, rel.translation.y, rel.translation.z)]))
+    skm.modify()
+    print(TAG, "halter_sockel", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
+
+if PART == "halter_lage":
+    # je Gegenstand mit Art 1/2: Modell aus dem Bauteil AshMesh, Lage = AshMesh-Lage (zum Hand-Sockel) gedreht, bis die lange Seite
+    # (vom Griff zur Modell-Mitte) auf +X zeigt -> AC_AshHolster LageMesh/LageXF (S7even kann einzelne Einträge dort nachstellen)
+    MM = unreal.MathLibrary
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    # vorhandene Einträge bleiben (S7evens Feinjustierung), nur neue Modelle werden berechnet; --neu rechnet alle neu
+    cdo0 = unreal.get_default_object(unreal.load_asset(HOLSTER).generated_class())
+    alt = {} if "--neu" in sys.argv else dict(zip(list(cdo0.get_editor_property("LageMesh")), list(cdo0.get_editor_property("LageXF"))))
+    meshes, xfs, out = [], [], []
+    for n, h in HAND.items():
+        k = h["bp"].split("/")[-1] + "_C"
+        if ART.get(k) not in (1, 2):
+            continue
+        bp = unreal.load_asset(h["bp"])
+        comp = None
+        for hd in sds.k2_gather_subobject_data_for_blueprint(bp):
+            d_ = sds.k2_find_subobject_data_from_handle(hd)
+            o = sdl.get_associated_object(d_)
+            if o and o.get_name().replace("_GEN_VARIABLE", "") == "AshMesh":
+                comp = sdl.get_object_for_blueprint(d_, bp)
+        sm = comp.get_editor_property("static_mesh") if comp else None
+        if not sm:
+            out.append((n, "kein AshMesh"))
+            continue
+        t = comp.get_relative_transform()
+        box = sm.get_bounding_box()
+        ext = box.max - box.min
+        ax = max(range(3), key=lambda i: [ext.x, ext.y, ext.z][i])
+        e = [unreal.Vector(1, 0, 0), unreal.Vector(0, 1, 0), unreal.Vector(0, 0, 1)][ax]
+        mitte = MM.transform_location(t, (box.min + box.max) * 0.5)
+        achse = MM.transform_direction(t, e).normal()
+        if mitte.dot(achse) < 0:
+            achse = achse * -1.0
+        lage = MM.compose_transforms(t, MM.invert_transform(unreal.Transform(unreal.Vector(0, 0, 0), MM.make_rot_from_x(achse), unreal.Vector(1, 1, 1))))
+        if sm in meshes:
+            continue
+        meshes.append(sm)
+        xfs.append(alt.get(sm, lage))
+        out.append((n, sm.get_name(), round(ext.x), round(ext.y), round(ext.z)))
+    bp = unreal.load_asset(HOLSTER)
+    cdo = unreal.get_default_object(bp.generated_class())
+    cdo.set_editor_property("LageMesh", meshes)
+    cdo.set_editor_property("LageXF", xfs)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "halter_lage", len(meshes), eal.save_loaded_asset(bp, only_if_is_dirty=False), out)

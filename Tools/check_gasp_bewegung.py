@@ -1946,9 +1946,7 @@ def ik_probe(slot):
     def fn():
         p = pawn()
         m = p.get_editor_property("mesh")
-        pose = list(holster().get_editor_property("SlotPose"))[slot]
-        pel = m.get_socket_transform("pelvis", unreal.RelativeTransformSpace.RTS_WORLD)
-        ziel = unreal.MathLibrary.transform_location(pel, pose.translation)
+        ziel = m.get_socket_location(["AshHalter_HuefteL", "AshHalter_HuefteR"][slot])   # 13.10.: Sockel statt berechneter Pose
         st.setdefault("ik", []).append((round(st["t"] - st.get("ht0", 0), 3), round((m.get_socket_location("hand_r") - ziel).length(), 1),
                                        round(m.get_anim_instance().get_editor_property("AshIKAlpha"), 2)))
     return fn
@@ -1965,6 +1963,28 @@ def ik_end(label):
     return fn
 
 
+def halter_bild(label, yaw):
+    # Kontrollbild der Halterungen: Kamera um die Figur drehen (Steuer-Drehung), Bild Saved/Screenshots/WindowsEditor/
+    def fn():
+        pc = pawn().get_controller()
+        y = pawn().get_actor_rotation().yaw + yaw
+        pc.set_control_rotation(unreal.Rotator(roll=0.0, pitch=-10.0, yaw=y))
+        st["bild_label"] = label
+    return fn
+
+
+def halter_schuss():
+    unreal.SystemLibrary.execute_console_command(world(), "HighResShot 1280x720")
+    print(f"{TAG} Bild {st.get('bild_label')}")
+
+
+if PART == "halter_bild_bew":   # 13.10.: wie hängen Schwert/Beil (Hüfte) und Speer/Bogen (Rücken) – Kontrollbilder
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Tool_StoneHatchet")), (11.1, reselect("Tool_StoneHatchet")),
+             (12.7, equip("Weapon_WoodenSpear")), (14.2, reselect("Weapon_WoodenSpear")),
+             (15.8, halter_bild("hinten", 0.0)), (16.4, halter_schuss), (16.8, halter_bild("links", 90.0)), (17.4, halter_schuss),
+             (17.8, halter_bild("vorn", 180.0)), (18.4, halter_schuss), (18.8, halter_bild("rechts", -90.0)), (19.4, halter_schuss),
+             (19.8, equip("Weapon_Bow")), (21.3, reselect("Weapon_Bow")), (22.9, halter_bild("bogen hinten", 0.0)), (23.5, halter_schuss),
+             (23.9, halter_bild("bogen links", 90.0)), (24.5, halter_schuss), (25.0, None)]
 if PART == "halter_rechts_bew":   # Task 4: Ziehen von der rechten und linken Hüfte -> Hand per IK an der Halterung
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Tool_StoneHatchet")), (11.1, reselect("Tool_StoneHatchet")),
              (12.7, halter_start("rechts")), (12.7, reselect("Weapon_Sword"))] + [(12.7 + i / 30.0, ik_probe(1)) for i in range(30)] + [(13.75, ik_end("Ziehen rechte Hüfte")),

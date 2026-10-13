@@ -87,6 +87,7 @@ if (step("vars")) {
     // Daten (bewegung_setup.py halterung_daten)
     ["ZiehAnims", { class: "/Script/Engine.AnimSequence" }, AR(daten)], ["ZiehGriff", "float", AR(daten)], ["ZiehLaenge", "float", AR(daten)],
     ["SlotPose", XF, AR(daten)], ["ArtNamen", "string", AR(daten)], ["ArtWerte", "int", AR(daten)],
+    ["LageMesh", SM, AR(daten)], ["LageXF", XF, AR(daten)],
     ["ZiehRate", "float", daten], ["WechselDauer", "float", daten], ["HueftIK", "float", daten],
     // übertragen (Server setzt)
     ["SlotMesh", SM, AR(rep)], ["SlotRel", XF, AR(rep)], ["SlotBone", "name", AR(rep)], ["Wechsel", "int", rep],
@@ -171,7 +172,8 @@ if (step("server")) {
   (for c (Actor|GetComponentsByClass :self A :ComponentClass "/Script/Engine.StaticMeshComponent")
     (bind smc (Utilities|Casting|CastToStaticMeshComponent :Object c))
     (bind m (Class|StaticMeshComponent|GetStaticMesh :self smc))
-    (if (and (not ${V("Gefunden")}) ${OK("m")})
+    ; nur das Bauteil AshMesh (13.10.: der Bogen hat davor das Pfeil-Bauteil – am Körper hing nur ein Pfeil)
+    (if (and (and (not ${V("Gefunden")}) ${OK("m")}) (Utilities|String|EqualExactly(String) (Utilities|GetObjectName smc) "AshMesh"))
       (Variables|Default|SetGefunden true)
       (Variables|Default|SetHandMesh m)
       (Variables|Default|SetHandBone bone)
@@ -228,9 +230,9 @@ if (step("anzeige")) {
   (Rendering|SetVisibility :self c :bNewVisibility false)
   (Utilities|Array|Add ${V("Teile")} c))`);
   await writeFn(H, "TeileAnlegen", [], `(fn TeileAnlegen ()
-  (CallFunction|TeilNeu :Bone "pelvis")
-  (CallFunction|TeilNeu :Bone "pelvis")
-  (CallFunction|TeilNeu :Bone "pelvis")
+  (CallFunction|TeilNeu :Bone "AshHalter_HuefteL")
+  (CallFunction|TeilNeu :Bone "AshHalter_HuefteR")
+  (CallFunction|TeilNeu :Bone "AshHalter_Ruecken")
   (CallFunction|TeilNeu :Bone "hand_r")
   ; Anzeige-Listen gleich mit 3 Einträgen (Clients lesen sie, bevor die erste Übertragung kommt)
   (Utilities|Array|SetArrayElem ${V("ZeigeMesh")} 2 ${V("HandMesh")} true)
@@ -273,13 +275,14 @@ if (step("anzeige")) {
     (Utilities|Array|SetArrayElem ${V("ZeigeRel")} I ${AT("SlotRel", "I")} true)
     (Utilities|Array|SetArrayElem ${V("ZeigeBone")} I ${AT("SlotBone", "I")} true)))`);
   await writeFn(H, "TeilZeigen", [["I", "int"]], `(fn TeilZeigen (I)
-  ; Modell an der gedachten Hand des Platzes: Lage zum Hand-Knochen (wie in der Hand) × Platz-Pose (zum Becken)
+  ; 13.10.: Bauteil hängt am Sockel AshHalter_* des Körpers; Lage je Modell aus LageMesh/LageXF (Griff am Sockel, lange Seite
+  ; entlang seines roten Pfeils; bewegung_setup.py halter_lage); Modell ohne Eintrag: ohne Versatz
   (bind c (Utilities|Array|Get(acopy) ${V("Teile")} I))
   (bind m (Utilities|Array|Get(acopy) ${V("ZeigeMesh")} I))
   (Components|StaticMesh|SetStaticMesh :self c :NewMesh m)
-  ; Rücken + Gegenstand an der linken Hand (Bogen): Pose 3 (linke Hand im Zweihand-Griff)
-  (bind pi (select (and (== I 2) (== (Utilities|Array|Get(acopy) ${V("ZeigeBone")} I) "hand_l")) 3 I))
-  (Transformation|SetRelativeTransform :self c :NewTransform (Math|Transform|ComposeTransforms (Utilities|Array|Get(acopy) ${V("ZeigeRel")} I) (Utilities|Array|Get(acopy) ${D("SlotPose")} pi)))
+  (bind li (Utilities|Array|FindItem ${D("LageMesh")} m))
+  (if (>= li 0)
+    (Transformation|SetRelativeTransform :self c :NewTransform (Utilities|Array|Get(acopy) ${D("LageXF")} li)))
   (Rendering|SetVisibility :self c :bNewVisibility (and ${V("Zeigen")} ${OK("m")})))`);
   await writeFn(H, "Anzeigen", [], `(fn Anzeigen ()
   (bind now ${NOW})
@@ -313,7 +316,7 @@ if (step("anzeige")) {
   (bind an (select (== ${V("NeuArt")} 1) bz 0.0))
   (bind aw (select (and (== ${V("AltArt")} 1) (and (>= ${V("AltNach")} 0) (< ${V("AltNach")} 2))) bw 0.0))
   (bind p (select (> an aw) (select (and (>= nv 0) (< nv 2)) nv 0) (select (== ${V("AltNach")} 1) 1 0)))
-  (bind ziel (Math|Transform|TransformLocation (Transformation|GetSocketTransform :self ${MESH} :InSocketName "pelvis") (.location (Utilities|Array|Get(acopy) ${D("SlotPose")} p))))
+  (bind ziel (Transformation|GetSocketLocation :self ${MESH} :InSocketName (select (== p 1) "AshHalter_HuefteR" "AshHalter_HuefteL")))
   (bind abp (Utilities|Casting|CastToABP_AshFigur :Object ${AI}))
   (Class|ABPAshFigur|SetAshIKZiel :self abp :AshIKZiel ziel)
   (Class|ABPAshFigur|SetAshIKAlpha :self abp :AshIKAlpha (* ${D("HueftIK")} (select (> an aw) an aw))))`);
