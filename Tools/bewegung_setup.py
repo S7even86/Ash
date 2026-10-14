@@ -2204,3 +2204,25 @@ if PART == "gasp_uebergang":
         unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(GRTG), "", "", "", "_MH", GMH, False, False, True)
     unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
     print(TAG, "gasp_uebergang", len(res), "von", len(data))
+
+if PART == "gasp_beine":
+    # nach bewegung_abp.mjs gasp_beine a: Zwischenspeicher-Name AshGASPAlt, Oberkörper-Filter ab spine_01 (Modell-Raum-Drehung, wie ziehen_oben)
+    import json
+    import re as _re
+    k = json.load(open(unreal.Paths.project_saved_dir() + "gasp_beine.json"))
+    abp = unreal.load_asset(FIGUR)
+    done = []
+    for n in anim_nodes(abp, unreal.AnimGraphNode_SaveCachedPose):
+        if n.get_name() == k["save"]:
+            n.set_editor_property("cache_name", "AshGASPAlt")
+            done.append("AshGASPAlt")
+    for n in anim_nodes(abp, unreal.AnimGraphNode_LayeredBoneBlend):
+        if n.get_name() == k["lbb"]:
+            node = n.get_editor_property("node")
+            txt = _re.sub(r"LayerSetup=\(.*?\)(?=,BlendWeights)", 'LayerSetup=((BranchFilters=((BoneName="spine_01",BlendDepth=0))))', node.export_text()).replace("bMeshSpaceRotationBlend=False", "bMeshSpaceRotationBlend=True")
+            node.import_text(txt)
+            n.set_editor_property("node", node)
+            done.append("Filter spine_01")
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "gasp_beine", done)

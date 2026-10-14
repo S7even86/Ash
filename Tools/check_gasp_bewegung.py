@@ -947,6 +947,20 @@ if PART == "glaufen_bew":   # Task 3: Rennen 515 / Sprinten 721 mit GASP, Standf
              (11.2, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (11.3, lambda: st.update(sprint=False)), (12.0, None)]
 
 
+def g_oben(name, want):
+    def fn():
+        v = g_val("AshGASPOben")
+        print(f"{TAG} {name}: GASP-Zweig {g_val('AshGASP')}, Oberkörper aus Waffen-Haltung {v}")
+        if not g_val("AshGASP") or abs(v - want) > 0.01:
+            err(f"{name}: GASP-Beine/Oberkörper falsch (AshGASP {g_val('AshGASP')}, Oben {v})")
+    return fn
+
+
+if PART == "gbeine_bew":   # Task 4: mit Schwert (1) und Speer (2) GASP-Beine, Oberkörper aus der Paket-Haltung, Standfuß < 25 %
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.5, g_oben("Schwert Stand", 1.0)), (8.6, lambda: frei_on())] +             [(9.6 + i / 30.0, lambda: g_probe()) for i in range(45)] + [(11.2, g_tempo_end("Schwert Rennen", 515)), (11.3, g_oben("Schwert Lauf", 1.0)),
+             (11.4, lambda: st.update(sprint=False)), (12.0, unequip), (13.0, g_oben("ohne Waffe", 0.0)), (13.5, None)]
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),
