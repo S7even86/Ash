@@ -1124,3 +1124,15 @@ einem Austausch deshalb Claude sagen „Zeile X spielt jetzt Datei Y“. Er trä
 
 Wenn du etwas von Hand geändert hast, sag kurz **welche Datei** und **was**. Dann prüft Claude es mit den Play-Prüfungen und übernimmt es
 in die Skripte, damit es beim nächsten Lauf nicht verloren geht.
+
+## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
+
+Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.
+Das Werkzeug `Tools/ash_rpc.mjs` schaffte es am 14.10. nicht (veralteter Kamera-Baustein im Details-Fenster) – von Hand:
+
+1. Im Inhaltsbrowser `Content/Ash/Characters/Player/BP_AshPlayerCharacter` doppelklicken.
+2. Links im Bereich **My Blueprint** ins Suchfeld `AshServerGehen` tippen, den Eintrag unter *Event Graph* doppelklicken
+   (der Graph springt zum roten Ereignis-Knoten) und den Knoten einmal anklicken.
+3. Rechts im **Details**-Bereich unter *Graph*: **Replicates** auf **Run on Server** stellen, Haken bei **Reliable** setzen.
+4. Dasselbe für `AshServerJoggen`.
+5. Oben **Compile**, dann **Save**.
