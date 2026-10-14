@@ -150,16 +150,17 @@ if (STEPS.includes("bauteil")) {
   (CallFunction|Eingabe :Schwer true))`);
 
   await writeFn(K, "BlockOptik", [], `(fn BlockOptik ()
-  ; jeder Rechner, nur Optik (Task 4): Faust-Block-Schleife auf dem Oberkörper (Kanal UpperBody wie die Zieh-Animationen),
+  ; jeder Rechner, nur Optik (Task 4): Faust-Block-Schleife nur auf Armen + Kopf (Kanal KampfArme, Handtest 14.10. Variante B
+  ; „aufrecht“ – mit dem ganzen Oberkörper machte die Boxer-Deckung einen Buckel über geraden Beinen),
   ; solange Blockt (repliziert) und kein Schlag läuft (Konter aus dem Block zeigt den Schlag)
   (bind will (and ${V("Blockt")} (== ${V("Schlag")} 0)))
   (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
   (if (and will (not ${V("BlockSpielt")}))
     (Variables|Default|SetBlockSpielt true)
-    (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (Variables|Ash|Kampf|GetBlockAnim) :SlotNodeName "UpperBody" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)
+    (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (Variables|Ash|Kampf|GetBlockAnim) :SlotNodeName "KampfArme" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)
     (elif (and (not will) ${V("BlockSpielt")})
       (Variables|Default|SetBlockSpielt false)
-      (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "UpperBody"))))`);
+      (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "KampfArme"))))`);
 
   await writeFn(K, "KampfTick", [["Dt", "float"]], `(fn KampfTick (Dt)
   ; Server, jedes Bild: Rolle beendet den Schlag; Puffer ab dem Weiter-Fenster; ohne Puffer Ende am Schlag-Ende

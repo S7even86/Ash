@@ -1144,7 +1144,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1255,6 +1255,44 @@ if (step === "ziehen_oben") {
     await link(...out("lbb"), weiche, I.weiche, "BlendPose_0"); await link(...out("h2"), weiche, I.weiche, "BlendPose_1"); await link(...out("gZ"), weiche, I.weiche, "bActiveValue");
     await link(...out("weiche"), dest[0], di, "BlendPose_1");
     console.log("ASH-BEW ziehen_oben b: Weiche AshZiehen eingebaut");
+  }
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+}
+// Faust-Block (Handtest 14.10., S7even Variante B „aufrecht“): eigene Arm-Schicht hinter der UpperBody-Schicht – Kanal „KampfArme“,
+// Filter Schlüsselbeine + Hals (Rücken bleibt aus der Bewegung, kein Buckel). Ablauf: kampf_arme a -> Python bewegung_setup.py
+// kampf_arme name -> kampf_arme b -> Python bewegung_setup.py kampf_arme filter (Kanal-Name, Filter, Modell-Raum, Speichern)
+if (step === "kampf_arme") {
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const all = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
+  const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  // UpperBody-Schicht: Layered Blend, dessen BlendPoses_0 aus dem Slot 'UpperBody' kommt
+  const ob = all.find(([n, i]) => /LayeredBoneBlend/.test(n.refPath) && i.input_pins.some(p => /BlendPoses/.test(p.name) &&
+    (p.connected_pins || []).some(c => all.some(([m, mi]) => m.refPath === c.node.refPath && /Slot'UpperBody'/.test(mi.type_id)))));
+  if (!ob) throw new Error("UpperBody-Schicht nicht gefunden");
+  if (process.argv[3] === "a") {
+    if (all.some(([, i]) => /Savecachedpose'AshVorArme'/.test(i.type_id))) { console.log("ASH-BEW kampf_arme a: schon"); process.exit(0); }
+    const save = await make("Animation|CachedPoses|NewSavecachedpose...", 900, -300);
+    const ziel = ob[1].output_pins[0].connected_pins[0];
+    await call("break_pins", { output_pin: pin(ob[0], "out", 0), input_pin: { direction: "EGPD_Input", index_id: ziel.index_id ?? 0, node: ziel.node } });
+    await call("connect_pins", { output_pin: pin(ob[0], "out", 0), input_pin: pin(save, "in", 0) });
+    (await import("node:fs")).writeFileSync("G:/Game/Ash/Saved/kampf_arme.json", JSON.stringify({ ziel: ziel.node.refPath, index: ziel.index_id ?? 0 }));
+    console.log("ASH-BEW kampf_arme a: Zwischenspeicher hinter", ob[0].refPath.split(".").pop(), "-> vorher an", ziel.node.refPath.split(".").pop());
+  } else {
+    if (all.some(([, i]) => /Slot'KampfArme'/.test(i.type_id))) { console.log("ASH-BEW kampf_arme b: schon"); process.exit(0); }
+    const z = JSON.parse((await import("node:fs")).readFileSync("G:/Game/Ash/Saved/kampf_arme.json", "utf8"));
+    const u1 = await make("Animation|CachedPoses|Usecachedpose'AshVorArme'", 1200, -350);
+    const u2 = await make("Animation|CachedPoses|Usecachedpose'AshVorArme'", 1200, -200);
+    const slot = await make("Animation|Montage|Slot'DefaultSlot'", 1450, -200);
+    const lbb = await make("Animation|Blends|Layeredblendperbone", 1700, -300);
+    const I = {};
+    for (const [k, n] of Object.entries({ u1, u2, slot, lbb })) I[k] = await info(n);
+    await link(u1, I.u1, I.u1.output_pins[0].name, lbb, I.lbb, "BasePose");
+    await link(u2, I.u2, I.u2.output_pins[0].name, slot, I.slot, I.slot.input_pins[0].name);
+    await link(slot, I.slot, I.slot.output_pins[0].name, lbb, I.lbb, I.lbb.input_pins.find(p => /BlendPoses/.test(p.name)).name);
+    await call("connect_pins", { output_pin: pin(lbb, "out", 0), input_pin: { direction: "EGPD_Input", index_id: z.index, node: { refPath: z.ziel } } });
+    (await import("node:fs")).writeFileSync("G:/Game/Ash/Saved/kampf_arme.json", JSON.stringify({ ...z, slot: slot.refPath.split(".").pop(), lbb: lbb.refPath.split(".").pop() }));
+    console.log("ASH-BEW kampf_arme b: Arm-Schicht verdrahtet ->", z.ziel.split(".").pop(), slot.refPath.split(".").pop(), lbb.refPath.split(".").pop());
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
 }

@@ -997,6 +997,41 @@ if PART == "ziehen_oben":
     print(TAG, "ziehen_oben", len(done), sorted(done))
 
 
+if PART == "kampf_arme":
+    # Faust-Block (Handtest 14.10., Variante B): nach bewegung_abp.mjs kampf_arme a -> „name“ (Zwischenspeicher AshVorArme), nach b ->
+    # „filter“ (Slot KampfArme, Filter Schlüsselbeine + Hals, Modell-Raum-Drehung wie die UpperBody-Schicht, Speichern)
+    import re as _re
+    abp = unreal.load_asset(FIGUR)
+    unreal.SystemLibrary.collect_garbage()
+    modus = sys.argv[2] if len(sys.argv) > 2 else "name"
+    done = []
+    if modus == "name":
+        for n in anim_nodes(abp, unreal.AnimGraphNode_SaveCachedPose):
+            if str(n.get_editor_property("cache_name")).startswith("SavedPose"):
+                n.set_editor_property("cache_name", "AshVorArme")
+                done.append("AshVorArme")
+    else:
+        import json
+        z = json.load(open("G:/Game/Ash/Saved/kampf_arme.json"))   # Namen der in Schritt b angelegten Knoten
+        for cls in (unreal.AnimGraphNode_Slot, unreal.AnimGraphNode_LayeredBoneBlend):
+            for n in unreal.ObjectIterator(cls):
+                if n.get_outermost() != abp.get_outermost() or "TRASH" in n.get_path_name() or n.get_name() not in (z["slot"], z["lbb"]):
+                    continue
+                node = n.get_editor_property("node")
+                if cls is unreal.AnimGraphNode_Slot:
+                    node.set_editor_property("slot_name", "KampfArme")
+                else:
+                    txt = _re.sub(r"LayerSetup=\(.*?\)(?=,BlendWeights)",
+                                  'LayerSetup=((BranchFilters=((BoneName="clavicle_l",BlendDepth=0),(BoneName="clavicle_r",BlendDepth=0),(BoneName="neck_01",BlendDepth=0))))',
+                                  node.export_text()).replace("bMeshSpaceRotationBlend=False", "bMeshSpaceRotationBlend=True")
+                    node.import_text(txt)
+                n.set_editor_property("node", node)
+                done.append((cls.__name__[13:], n.get_name()))
+        unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+        eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "kampf_arme", modus, done)
+
+
 SITZ_ANIMS = ["AS_BH_Sit_Start_Seq_MH", "AS_BH_Crouch_Sit_Start_Seq_MH", "AS_BH_Sit_Loop_Seq_MH", "AS_BH_Sit_End_Seq_MH"]   # Phase 1–4
 if PART == "sitzen_abp":
     # nach bewegung_abp.mjs sitzen + sitzen_abp: Animationen der 4 Abspieler (nach Höhe im Graphen = Phase 1–4)

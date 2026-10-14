@@ -3098,6 +3098,21 @@ if PART == "halter_einstellung_bew":   # Task 5: Einstellung aus -> nichts am K�
     STEPS.sort(key=lambda x: x[0])
 
 
+
+if PART == "faust_block_bild_bew":   # Handtest 14.10. („Blocken sieht nicht so gut aus“): Faust-Block von vier Seiten, Schwert-Block zum Vergleich
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_block(True))] + nah_runde(8.0, "faustblock", ziel="spine_03") +             [(11.2, k_block(False)), (11.5, equip("Weapon_Sword")), (13.0, block_on)] + nah_runde(14.5, "schwertblock", ziel="spine_03") +             [(17.6, lambda: pawn().call_method("SetBlockingMode", (False,))), (18.0, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+
+if PART == "faust_block_voll_bild_bew":   # Vergleich: Block-Schleife als Ganzkörper (Kanal Shooting, Beine aus der Animation) statt Oberkörper
+    def k_voll():
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        ai.play_slot_animation_as_dynamic_montage(unreal.load_asset("/Game/Ash/Characters/Animations/Kampf/Faust/A_Block_Idle_MH"), "Shooting", 0.15, 0.2, 1.0, 100)
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_voll)] + nah_runde(8.0, "faustblock_voll", ziel="spine_03") + [(11.2, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()
