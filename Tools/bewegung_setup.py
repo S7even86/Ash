@@ -2337,3 +2337,38 @@ if PART == "gasp_start_werte":
             s.set_editor_property("force_root_lock", True)
             eal.save_loaded_asset(s, only_if_is_dirty=False)
     print(TAG, "gasp_start_werte", dict(zip(GSTART, ende)))
+if PART == "gasp_neigung":
+    # Stufe 3: Neigung in Kurven. GASP-Neige-Posen (vorher: gasp_uebergang "^M_Neutral_Run_Lean_Pose_(Base|Left|Right)$") additiv
+    # (lokal) zur Base-Pose, 1D-Mischer BS1D_AshGASP_Neigung (-1 links, 0 gerade, +1 rechts) – ABP legt ihn über das Laufen.
+    base = unreal.load_asset(f"{GMH}/M_Neutral_Run_Lean_Pose_Base_MH")
+    smp = []
+    for name, x in (("Left", -1.0), ("Base", 0.0), ("Right", 1.0)):
+        s = unreal.load_asset(f"{GMH}/M_Neutral_Run_Lean_Pose_{name}_MH")
+        s.set_editor_property("additive_anim_type", unreal.AdditiveAnimationType.AAT_LOCAL_SPACE_BASE)
+        s.set_editor_property("ref_pose_type", unreal.AdditiveBasePoseType.ABPT_ANIM_FRAME)
+        s.set_editor_property("ref_pose_seq", base)
+        s.set_editor_property("ref_frame_index", 0)
+        eal.save_loaded_asset(s, only_if_is_dirty=False)
+        b = unreal.BlendSample()
+        b.set_editor_property("animation", s)
+        b.set_editor_property("sample_value", unreal.Vector(x, 0.0, 0.0))
+        smp.append(b)
+    pfad = f"{B}/BS1D_AshGASP_Neigung"
+    bs = unreal.load_asset(pfad)
+    if not bs:
+        f = unreal.BlendSpaceFactory1D()
+        f.set_editor_property("target_skeleton", base.get_editor_property("skeleton"))
+        bs = unreal.AssetToolsHelpers.get_asset_tools().create_asset("BS1D_AshGASP_Neigung", B, unreal.BlendSpace1D, f)
+    ps = list(bs.get_editor_property("blend_parameters"))
+    ps[0].set_editor_property("display_name", "Neigung")
+    ps[0].set_editor_property("min", -1.0)
+    ps[0].set_editor_property("max", 1.0)
+    ps[0].set_editor_property("grid_num", 4)
+    bs.set_editor_property("blend_parameters", ps)
+    bs.set_editor_property("sample_data", smp)
+    bs.modify()
+    aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+    aes.open_editor_for_assets([bs])   # Raster-Tabelle (Falle 12.10.)
+    eal.save_loaded_asset(bs, only_if_is_dirty=False)
+    aes.close_all_editors_for_asset(bs)
+    print(TAG, "gasp_neigung", len(bs.get_editor_property("sample_data")), "Proben, additiv:", bs.get_editor_property("sample_data")[0].get_editor_property("animation").get_editor_property("additive_anim_type"))

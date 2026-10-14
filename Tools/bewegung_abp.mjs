@@ -421,6 +421,8 @@ const GSTART = ["Run_Start_F_Lfoot", "Run_Reface_Start_F_L_090", "Run_Reface_Sta
 const GSTART_ENDE = [0.67, 0.44, 0.47, 0.70, 0.68, 0.32, 0.42, 0.42, 0.54, 0.54];
 // Einsatzpunkt je Start (S7even 14.10.: beim Joggen zu übertrieben -> Ausholen überspringen; Gehen von vorn)
 const GSTART_ANFANG = [0.40, 0.25, 0.25, 0.40, 0.40, 0, 0, 0, 0, 0];   // 2. Runde: noch kürzer (S7even: „zu viel Animation“)
+// Stufe 3 Neigung in Kurven (Stellknöpfe): volle Neigung ab GNEIG_RATE °/s Drehung bei Jogg-Tempo, weich mit GNEIG_TEMPO (FInterpTo)
+const GNEIG_RATE = 300.0, GNEIG_TEMPO = 6.0;
 const GASP_LAENGE = [4.73, 5.30, 5.03, 7.80, 7.80, 6.93];   // M_Neutral_Stand_Idle_Break_v01..v06_MH (gemessen 13.10.)
 async function gasp_abp() {
   const blueprint = { refPath: FIGUR };
@@ -430,7 +432,7 @@ async function gasp_abp() {
                         ["AshGASPZiel", "float"], ["AshGASPPauseZeit", "float"], ["AshGASPR", "int"], ["AshGASPWurf", "int"],
                         ["AshGASPRuhig", "bool"], ["AshGASPNeu", "bool"], ["AshGASPEnde", "bool"], ["AshGASPOben", "float"], ["AshGASPStopp", "bool"], ["AshGASPStoppNeu", "bool"], ["AshGASPStoppAus", "bool"], ["AshGASPStoppLauf", "bool"],
                         ["AshGASPStoppZeit", "float"], ["AshGASPLetztTempo", "float"], ["AshGASPStoppSprint", "bool"], ["AshGASPStart", "bool"], ["AshGASPStartNeu", "bool"], ["AshGASPWarStand", "bool"],
-                        ["AshGASPStartWahl", "int"], ["AshGASPStartWinkel", "float"], ["AshGASPStartZeit", "float"],
+                        ["AshGASPStartWahl", "int"], ["AshGASPStartWinkel", "float"], ["AshGASPStartZeit", "float"], ["AshGASPNeigung", "float"], ["AshGASPGierRate", "float"], ["AshGASPAltGier", "float"],
                         ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => [`AshGASPS${k}`, "bool"]), ...[1, 2, 3, 4, 5, 6].map(k => [`AshGASPP${k}`, "bool"])])
     if (!vars.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
   // Wartezeit von außen setzbar (Prüfung gstehen_bew überspringt die 8–15 s; S7even kann im Editor zusehen)
@@ -524,7 +526,16 @@ async function gasp_abp() {
   (Variables|Default|SetAshGASPStartZeit (select (Variables|Default|GetAshGASPStartNeu) ${startAnfang} (+ (Variables|Default|GetAshGASPStartZeit) (Utilities|Time|GetWorldDeltaSeconds))))
   (Variables|Default|SetAshGASPStart (and (and (or (Variables|Default|GetAshGASPStart) (Variables|Default|GetAshGASPStartNeu)) (Variables|Default|GetShouldMove)) (and (not (Variables|Default|GetIsinAir)) (and (not (Variables|Default|GetAshIsCrouching)) (< (Variables|Default|GetAshGASPStartZeit) ${startEnde})))))
   ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => `(Variables|Default|SetAshGASPS${k} (and (Variables|Default|GetAshGASPStart) (== (Variables|Default|GetAshGASPStartWahl) ${k})))`).join("\n  ")}
-  (Variables|Default|SetAshGASPWarStand (Variables|Default|GetAshGASPSteht)))` });
+  (Variables|Default|SetAshGASPWarStand (Variables|Default|GetAshGASPSteht))
+  ; Stufe 3 Neigung in Kurven: Drehgeschwindigkeit der Figur (°/s) -> -1..1, nur normales Laufen (Drehart 0, nicht Anvisieren/Zielen/Blocken)
+  (bind (gr gp gy) (Math|Rotator|BreakRotator (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
+  (Variables|Default|SetAshGASPGierRate (select (> (Utilities|Time|GetWorldDeltaSeconds) 0.0001) (/ (Math|Rotator|NormalizeAxis (- gy (Variables|Default|GetAshGASPAltGier))) (Utilities|Time|GetWorldDeltaSeconds)) 0.0))
+  (Variables|Default|SetAshGASPAltGier gy)
+  (Variables|Default|SetAshGASPNeigung (Math|Interpolation|FInterpTo (Variables|Default|GetAshGASPNeigung)
+    (select (and (and (Variables|Default|GetAshGASP) (== (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0)) (> (Variables|Default|GetGroundSpeed(Length)) 100.0))
+      (Math|Float|Clamp(Float) (* (/ (Variables|Default|GetAshGASPGierRate) ${GNEIG_RATE}) (Math|Float|Clamp(Float) (/ (Variables|Default|GetGroundSpeed(Length)) 515.0) 0.0 1.4)) -1.0 1.0)
+      0.0)
+    (Utilities|Time|GetWorldDeltaSeconds) ${GNEIG_TEMPO})))` });
   const eg = { refPath: `${FIGUR}:EventGraph` };
   if (!/AshGASPUpdate/.test(await call("read_graph_dsl", { graph: eg }))) {
     // nur anhängen (EventGraph nicht neu schreiben): hinter AshBogenUpdate
@@ -835,6 +846,35 @@ async function gehen() {
   console.log("ASH-BEW gehen: jetzt node Tools/ash_rpc.mjs /Game/Ash/Characters/Player/BP_AshPlayerCharacter AshServerGehen (und AshServerJoggen)");
 }
 
+// Stufe 3: Neigung als Zusatz über das Laufen: Lauf-Blend-Space -> ApplyAdditive(Zusatz = BS1D_AshGASP_Neigung, X = AshGASPNeigung) -> Steh/Lauf-Weiche
+async function gasp_neigung() {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  if ((await call("find_nodes", { graph, title: "BS1D_AshGASP_Neigung" })).length) { console.log("ASH-BEW gasp_neigung: schon"); return; }
+  let steht, si;
+  for (const n of await call("find_nodes", { graph, title: "" })) {
+    if (!/BlendListByBool/.test(n.refPath)) continue;
+    const i = await info(n);
+    const sw = i.input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+    if (sw && /GetAshGASPSteht$/.test((await info(sw)).type_id)) { steht = n; si = i; }
+  }
+  if (!steht) throw new Error("Steh/Lauf-Weiche fehlt");
+  const lauf = si.input_pins.find(p => p.name === "BlendPose_1").connected_pins[0].node;
+  if (!/BlendSpacePlayer/.test(lauf.refPath)) throw new Error("Eingang Laufen ist kein Blend Space: " + lauf.refPath);
+  const pos = { x: -3600, y: -5000 };
+  const add = await call("create_node", { graph, type_id: "Animation|Blends|ApplyAdditive", pos });
+  const ai = await info(add);
+  console.log("ASH-BEW ApplyAdditive-Pins", ai.input_pins.map(p => p.name).join(","));
+  const bs = await call("create_node", { graph, type_id: "Animation|BlendSpaces|BlendspacePlayer'BS1D_AshGASP_Neigung'", pos: { x: pos.x - 300, y: pos.y + 150 } });
+  const bi = await info(bs);
+  const g = await call("create_node", { graph, type_id: "Variables|Default|GetAshGASPNeigung", pos: { x: pos.x - 500, y: pos.y + 150 } });
+  await link(g, await info(g), (await info(g)).output_pins[0].name, bs, bi, "X");
+  await link(lauf, await info(lauf), (await info(lauf)).output_pins[0].name, add, ai, ai.input_pins.find(p => /Base/.test(p.name)).name);
+  await link(bs, bi, bi.output_pins[0].name, add, ai, ai.input_pins.find(p => /Additive/.test(p.name)).name);
+  await link(add, ai, ai.output_pins[0].name, steht, si, "BlendPose_1");
+  console.log("ASH-BEW gasp_neigung", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
+}
+
 // ---- Teilprojekt A: ABP_AshFigur (Kopie von ABP_AshBewegung) wird Chef.
 // figur1: Paket-Kette -> Zwischenspeicher -> Oberkörper-Kanal (LayeredBoneBlend, Kanal UpperBody) -> Jess-Schicht (Linked) -> Ausgang
 // (Namen/Filter/Tag danach per Python figur_namen), figur2: beide Abgriffe des Zwischenspeichers + AshUpdate liest die Haltung aus der Schicht
@@ -980,6 +1020,7 @@ else if (step === "gasp_stopp") await gasp_stopp();
 else if (step === "gasp_stopp_sprint") await gasp_stopp_sprint();
 else if (step === "gasp_start") await gasp_start();
 else if (step === "gehen") await gehen();
+else if (step === "gasp_neigung") await gasp_neigung();
 else if (step === "bogen_knoten") {   // Namen der Bogen-Knoten (x = -2600) -> bewegung_setup.py "bogen_abp_namen <Namen>" (Python sieht keine Knoten-Lage)
   const graph = { refPath: `${FIGUR}:AnimGraph` }, out = [];
   for (const n of await call("find_nodes", { graph, title: "" }))
@@ -992,7 +1033,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }

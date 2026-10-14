@@ -1038,6 +1038,34 @@ if PART == "ggeh_bew":   # Geh-Taste Y (S7even 14.10.): umschalten -> Gehen 206,
             [(11.7, g_tempo_end("Joggen (Y aus)", 515)), (11.8, lambda: st.update(sprint=False)), (12.3, None)]
 
 
+def g_lenk(grad_s):
+    # Kamera (= Laufrichtung) je Aufruf um grad_s/30 drehen (Aufrufe alle 1/30 s) und Neigung mitschreiben
+    def fn():
+        c = pawn().get_controller()
+        r = c.get_control_rotation()
+        c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=r.pitch, yaw=r.yaw + grad_s / 30.0))
+        st.setdefault("neig", []).append((grad_s, g_val("AshGASPNeigung")))
+    return fn
+
+
+def g_neig_end():
+    n = st.pop("neig", [])
+    gerade = [v for g, v in n if g == 0]
+    rechts = [v for g, v in n if g > 0]
+    links = [v for g, v in n if g < 0]
+    print(f"{TAG} Neigung: gerade max {max(map(abs, gerade), default=0):.2f}, Rechtskurve max {max(rechts, default=0):.2f}, Linkskurve min {min(links, default=0):.2f}")
+    if max(map(abs, gerade), default=0) > 0.15:
+        err("Neigung beim Geradeauslaufen")
+    if max(rechts, default=0) < 0.3 or min(links, default=0) > -0.3:
+        err("keine deutliche Neigung in die Kurve")
+
+
+if PART == "gkurve_bew":   # Stufe 3: Joggen, Rechtskurve 150°/s, Linkskurve 150°/s -> Neigung > 0,3 zur Innenseite, geradeaus ~0
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on())] + [(7.6 + i / 30.0, g_lenk(0)) for i in range(12)] + \
+            [(8.0 + i / 30.0, g_lenk(150)) for i in range(30)] + [(9.1 + i / 30.0, g_lenk(-150)) for i in range(30)] + \
+            [(10.2, g_neig_end), (10.3, lambda: st.update(sprint=False)), (11.0, None)]
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),
