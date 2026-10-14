@@ -2198,7 +2198,7 @@ if PART == "gasp_bs":
 if PART == "gasp_uebergang":
     # Vorarbeit Task 7/8: Drehen auf der Stelle (stehend/geduckt), Anlaufen/Abbremsen je Richtung und Fuß, Reface-Starts -> GASP_MH.
     # Kein Root Lock: ob Montage mit Wurzelbewegung oder Zustand, entscheidet Task 7/8.
-    rx = re.compile(r"^M_Neutral_(Stand_Turn|Crouch_Idle_Turn|Walk_Start|Walk_Stop|Run_Start|Run_Stop|Walk_Reface|Run_Reface)")
+    rx = re.compile(sys.argv[2] if len(sys.argv) > 2 else r"^M_Neutral_(Stand_Turn|Crouch_Idle_Turn|Walk_Start|Walk_Stop|Run_Start|Run_Stop|Walk_Reface|Run_Reface)")   # 2. Argument = eigenes Muster
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
     data = [a for a in reg.get_assets_by_path(GA, recursive=True) if rx.match(str(a.asset_name)) and str(a.asset_class_path.asset_name) == "AnimSequence"]
     res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(GV + "/Meshes/SKM_UEFN_Mannequin"),
@@ -2296,7 +2296,8 @@ if PART == "gasp_stopp_werte":
     # Ergebnis = Konstanten für bewegung_abp.mjs gasp_stopp (GSTOPP). Stopp-Animationen bekommen Root Lock (Weg kommt von der Kapsel).
     AL = unreal.AnimationLibrary
     out = {}
-    for name, v in (("M_Neutral_Run_Stop_F_Lfoot_MH", GTEMPO["Run"]), ("M_Neutral_Walk_Stop_F_Lfoot_MH", GTEMPO["Walk"])):
+    for name, v in (("M_Neutral_Run_Stop_F_Lfoot_MH", GTEMPO["Run"]), ("M_Neutral_Walk_Stop_F_Lfoot_MH", GTEMPO["Walk"]),
+                    ("M_Neutral_Sprint_Stop_F_Lfoot_MH", GTEMPO["Sprint"])):
         s = unreal.load_asset(f"{GMH}/{name}")
         L, n = s.get_play_length(), 120
         p = [AL.get_bone_pose_for_time(s, "root", L * i / n, False).translation for i in range(n + 1)]
