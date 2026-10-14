@@ -1250,7 +1250,9 @@ Gut zu wissen:
 
 ### 43.6 Einmal von Hand: Server-Häkchen für „Block an“ (Koop)
 
-`ServerBlockAus` und `ServerHaltung` hat Claude gesetzt; bei `ServerBlockAn` fand das Werkzeug das Feld nicht. So setzt du es:
+Stand 14.10. abends: alle drei Ereignisse (`ServerBlockAn`, `ServerBlockAus`, `ServerHaltung`) hat Claude gesetzt. Falls du eines von Hand
+prüfen oder neu setzen musst (z. B. nachdem ein Skript das Bauteil neu gebaut hat), so geht es. Tipp, wenn du den Knoten nicht findest:
+im Blueprint **Ctrl+F**, Namen eintippen, in der Ergebnisliste doppelklicken – der Knoten wird angesprungen.
 1. Im Content Browser **`/Game/Ash/Systems/Combat/AC_AshKampf`** doppelt anklicken.
 2. Im Graphen **Event Graph** den roten Ereignis-Knoten **`ServerBlockAn`** anklicken. Falls du ihn nicht siehst: links unter **My Blueprint**
    bei **Graphs → EventGraph** auf `ServerBlockAn` doppelklicken.
