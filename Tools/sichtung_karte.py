@@ -3,6 +3,8 @@ im Feld Reihen nach Pose (Stehen, Gehen/Laufen, …), jede Figur mit eigenem Mod
 (Alt+S); animiert wird nur, was im Bild ist (Standard-Option der Figuren), damit ~3400 Figuren gehen.
 Lager:  ue_remote.py "G:/Game/Tools/sichtung_karte.py" --project AshLager   -> /Game/Sichtung/L_Sichtung_1_GASP ... _4_Tiere
 Ash:    ue_remote.py "G:/Game/Tools/sichtung_karte.py ash" --project Ash  -> /Game/Ash/Dev/Spike/Sichtung/L_Sichtung_Ash (Spike/ ist git-ignoriert)
+Schwimmen (S7even 15.10.): „sichtung_karte.py schwimmen“ im Lager -> /Game/Sichtung/L_Sichtung_5_Schwimmen, nur Schwimm-Animationen,
+        Reihen Ein-/Ausstieg, Tauchen, Treiben, Schwimmen; Nummern S1, S2 … (eigener Index Saved/sichtung_schwimmen.json).
 Daten: <Projekt>/Saved/anim_sources.json (lager_anim_sources.py). Schreibt <Projekt>/Saved/sichtung_karte.json (Nummer -> Animation)."""
 import collections
 import json
@@ -14,6 +16,7 @@ TAG = "ASH-KARTE"
 if unreal.EditorLevelLibrary.get_pie_worlds(False):
     raise RuntimeError("Play/Simulieren läuft – erst beenden")
 ASH = len(sys.argv) > 1 and sys.argv[1] == "ash"
+SCHWIMM = len(sys.argv) > 1 and sys.argv[1] == "schwimmen"
 SAVED = unreal.Paths.project_saved_dir()
 src = json.load(open(SAVED + "anim_sources.json", encoding="utf-8"))
 PACKNAME = {"/Game/Vendor/Animations": "GASP", "/Game/SpearAnimationsV2": "Mega Spear", "/Game/Vendor/QuaterniusUAL": "Quaternius",
@@ -122,6 +125,21 @@ for pack, poses in packs.items():
             keep.append(path)
         poses[pose] = keep
 
+# ---- Schwimm-Karte: nur Schwimm-Animationen, eigene Reihen (Reihenfolge = Priorität beim Einsortieren)
+SWIM = re.compile(r"Swim|Tread|Dive|Diving|Underwater|Paddl|Stroke|Drown|Wading", re.I)
+SWIM_POSES = [("Ein-/Ausstieg", r"Enter|Exit|_Out|_In\b|_In_|Jump|Start|Stop|Climb|Get|To_|_to_"), ("Tauchen", r"Dive|Diving|Underwater|Sink|Drown"),
+              ("Treiben", r"Idle|Tread|Float"), ("Schwimmen", r".")]
+if SCHWIMM:
+    for pack in list(packs):
+        alle = [x for v in packs[pack].values() for x in v if SWIM.search(x.split("/")[-1])]
+        neu = collections.defaultdict(list)
+        for x in alle:
+            neu[next(pz for pz, rx in SWIM_POSES if re.search(rx, x.split("/")[-1], re.I))].append(x)
+        if neu:
+            packs[pack] = neu
+        else:
+            del packs[pack]
+
 # ---- Aufteilung in Karten (eine Karte mit allem bräuchte ~28 GB) – Nummern laufen über alle Karten durch
 KAMPF = {"Mega Spear", "Archer Animset Pro", "Third Person Archery", "Bow MocapAnimPack", "Flexible Combat", "Close Combat",
          "Fantasy Characters", "Combat Magic", "RamsterZ", "Free Anims Mix"}
@@ -131,6 +149,8 @@ TEILE = [("L_Sichtung_1_GASP", lambda p: p.startswith("GASP")),
          ("L_Sichtung_3_Bewegung", lambda p: True)]   # alles Übrige
 if ASH:
     TEILE = [("L_Sichtung_Ash", lambda p: True)]
+if SCHWIMM:
+    TEILE = [("L_Sichtung_5_Schwimmen", lambda p: True)]
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 
@@ -150,6 +170,9 @@ STEP, ROW, PACKGAP, MAXCOL = 220.0, 420.0, 900.0, 40
 POSE_ORDER = ["Stehen", "Gehen/Laufen", "Sprinten", "Drehen/Start/Stopp", "Ducken/Kriechen", "Springen/Fallen/Landen",
               "Ausweichen/Rolle/Rutschen", "Angriff", "Block/Parieren", "Treffer", "Werfen", "Zielen/Schießen", "Zaubern",
               "Arbeiten/Benutzen", "Sitzen/Liegen", "Reden/Gesten", "Tod", "Sonstiges"]
+if SCHWIMM:
+    POSE_ORDER = [pz for pz, _ in SWIM_POSES]
+PRE = "S" if SCHWIMM else ""
 index, missing, nr, done_packs = {}, [], 0, set()
 for mapname, sel in TEILE:
     my = sorted([(pk, ps) for pk, ps in packs.items() if pk not in done_packs and sel(pk)], key=lambda t: t[0].lower())   # Pakete alphabetisch
@@ -193,14 +216,14 @@ for mapname, sel in TEILE:
                             continue
                         y = j * STEP
                         act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(x, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180))
-                        act.set_actor_label(f"Karte_{nr:04d}")
+                        act.set_actor_label(f"Karte_{PRE}{nr:04d}")
                         comp = act.skeletal_mesh_component
                         comp.set_editor_property("skeletal_mesh_asset", mesh)
                         comp.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
                         comp.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
                         comp.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ONLY_TICK_POSE_WHEN_RENDERED)
                         comp.set_editor_property("cast_shadow", False)
-                        sign(f"{nr}\n{name}", unreal.Vector(x, y - 60, 215), 9.0, f"Karte_{nr:04d}_Schild")
+                        sign(f"{PRE}{nr}\n{name}", unreal.Vector(x, y - 60, 215), 9.0, f"Karte_{PRE}{nr:04d}_Schild")
                         index[nr] = {"paket": pack, "pose": pose, "name": name, "pfad": path, "karte": mapname}
                         n_map += 1
                 row += -(-len(items) // MAXCOL)
@@ -213,8 +236,8 @@ for mapname, sel in TEILE:
     unreal.log_warning(f"{TAG} {mapname}: {n_map} Figuren ({', '.join(pk for pk, _ in my)})")
     unreal.SystemLibrary.collect_garbage()
 entf = {str(10000 + i): {"paket": r[0], "pose": r[1], "name": r[2], "pfad": r[3], "grund": r[4]} for i, r in enumerate(removed)}
-json.dump({"index": index, "fehlt": missing, "entfernt": entf}, open(SAVED + "sichtung_karte.json", "w", encoding="utf-8"), ensure_ascii=False)
-if not ASH:
+json.dump({"index": index, "fehlt": missing, "entfernt": entf}, open(SAVED + ("sichtung_schwimmen.json" if SCHWIMM else "sichtung_karte.json"), "w", encoding="utf-8"), ensure_ascii=False)
+if not ASH and not SCHWIMM:
     lines = ["# Sichtungs-Karten: entfernte Animationen", "",
              "Nicht auf die Sichtungs-Karten `/Game/Sichtung/L_Sichtung_1…4` gestellt. **Die Dateien selbst liegen weiter im Lager**; gelöscht",
              "wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (Filter beim Aufbau).", ""]
