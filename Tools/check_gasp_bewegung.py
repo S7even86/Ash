@@ -20,7 +20,8 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
     if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
         raise RuntimeError(f"{TAG}: ungespeicherte Karten-Änderungen")
     les.load_level(MAP)
-SPIKE = unreal.load_asset("/Game/Ash/Dev/Spike/GASP/BP_AshSpike_GASPChar").generated_class()
+_spike = unreal.load_asset("/Game/Ash/Dev/Spike/GASP/BP_AshSpike_GASPChar")   # Probe-Figur am 14.10. gelöscht (Git-Verlauf); nur alte Teile brauchten sie
+SPIKE = _spike.generated_class() if _spike else None
 NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
 # Teile *_bew (Plan 2026-10-12-eigene-bewegung): echte Figur ohne GASP-Puppe, Bewegung aus ABP_AshBewegung (Linked Anim Graph)
 BEW = PART.endswith("_bew")
