@@ -292,6 +292,8 @@ if PART == "werte":
     cdo.set_editor_property("ZeilenOben", [unreal.DataTableRowHandle(data_table=dt, row_name=(f"Faust_{r}_Oben" if r in OBEN else f"Faust_{r}") if r else "None") for r in ROLLEN])
     cdo.set_editor_property("ObenTempo", 150.0)
     cdo.set_editor_property("BlockAnim", unreal.load_asset(mh(A["Block"])))   # Task 4: Oberkörper-Schleife beim Faust-Block
+    cdo.set_editor_property("HaltungAnim", unreal.load_asset(mh(A["Haltung"])))   # Task 5: Kampfhaltung (nur Arme, Variante 4 vom 14.10.)
+    cdo.set_editor_property("HaltungDauer", 8.0)   # Task 5: so lange nach dem letzten Schlag/Block bleibt die Kampfhaltung (s)
     # Task 4: Block-Treffer ohne Waffe (ESRPG HitBlocked spielt BlockHitReactionAnims[Stance]; COMMON fehlte)
     fig = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
     fcdo = unreal.get_default_object(fig.generated_class())
@@ -328,7 +330,8 @@ if PART == "speichern":
     # nur speichern, wenn alle drei fehlerfrei kompilieren (add_kampf/add_dodge übergehen die harmlosen TRASH-Meldungen)
     bps = [unreal.load_asset(a) for a in (KAMPF, "/Game/Ash/Systems/Combat/AC_AshDodge", "/Game/Ash/Characters/Player/BP_AshPlayerCharacter",
                                           "/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH",
-                                          "/Game/Ash/Characters/Animations/Bewegung/ABP_AshJessSchicht")]   # Task 4: Jess-Schicht (AshHasItem)
+                                          "/Game/Ash/Characters/Animations/Bewegung/ABP_AshJessSchicht",   # Task 4: Jess-Schicht (AshHasItem)
+                                          "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player")]   # Task 5: R antippen (Inputs)
     for bp in bps:
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     status = {bp.get_name(): str(bp.get_editor_property("status")) for bp in bps}

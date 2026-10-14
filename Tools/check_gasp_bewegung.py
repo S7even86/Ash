@@ -1389,7 +1389,7 @@ def k_treffer_soll(name, leben_weg, ausdauer_weg, konter):
 
 def k_blockt_soll(soll):
     def fn():
-        b, spielt = k_bt().get_editor_property("Blockt"), k_bt().get_editor_property("BlockSpielt")
+        b, spielt = k_bt().get_editor_property("Blockt"), k_bt().get_editor_property("OptikSpielt") == 1
         arme = schicht_ai(pawn().get_editor_property("mesh")).get_editor_property("AshHasItem")
         print(f"{TAG} Blockt {b}, ShouldBlocking {pawn().get_editor_property('ShouldBlocking')}, Block-Schleife {spielt}, ESRPG-Arme {arme}")
         if b != soll or spielt != soll:
@@ -1498,6 +1498,36 @@ if PART == "faust_lauf_ruck_bew":   # Joggen ohne Schlag, Joggen + Jab (Tempo bl
              (12.0, k_ruck_start("Fronttritt aus dem Joggen")), (12.05, k_ruf("Schwer"))] + [(12.0 + i / 60.0, k_ruck_probe) for i in range(1, 90)] +             [(13.55, k_ruck_end()), (13.6, lambda: st.update(sprint=False)), (14.0, None)]
     # wurden die Schläge wirklich gespielt? (Rolle mitschreiben)
     STEPS += k_proben(9.35, 10.5) + [(10.52, k_soll("Jab aus dem Joggen", ["L1"]))] + k_proben(12.05, 13.5) + [(13.52, k_soll("Fronttritt aus dem Joggen", ["H0"]))]
+    STEPS.sort(key=lambda x: x[0])
+
+
+# ---- Kampf Task 5: Kampfhaltung (R antippen ohne Waffe; automatisch bei Schlag/Block; Ende nach HaltungDauer ohne Kampf oder mit Waffe)
+def k_r_tippen():
+    pawn().call_method("AshRTippen")
+
+
+def k_haltung_soll(name, soll, optik=None):
+    def fn():
+        bt = k_bt()
+        h, o = bt.get_editor_property("Haltung"), bt.get_editor_property("OptikSpielt")
+        print(f"{TAG} {name}: Kampfhaltung {h}, Arm-Schicht spielt {['nichts', 'Block', 'Haltung'][o] if 0 <= o <= 2 else o}, Schlag {k_schlag()}")
+        if h != soll:
+            err(f"{name}: Kampfhaltung {h} statt {soll}")
+        if optik is not None and o != optik:
+            err(f"{name}: Arm-Schicht {o} statt {optik}")
+    return fn
+
+
+if PART == "faust_haltung_bew":   # R an/aus, Schlag startet sie, hält bis 8 s nach dem letzten Schlag, Block startet sie, Waffe beendet Haltung + Kombo
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_r_tippen), (7.3, k_haltung_soll("R antippen", True, 2)),
+             (7.5, k_r_tippen), (7.8, k_haltung_soll("R nochmal", False, 0)),
+             (8.0, k_ruf("Leicht")), (8.1, k_haltung_soll("Schlag startet sie", True)),
+             (16.0, k_haltung_soll("7 s nach dem Schlag", True, 2)), (17.3, k_haltung_soll("8,5 s nach dem Schlag", False, 0)),
+             (17.5, k_block(True)), (17.8, k_haltung_soll("Block startet sie", True, 1)), (18.0, k_block(False)),
+             # L1 liefe ohne Waffe bis 19,13 s -> kurz nach dem Wählen des Schwerts muss der Schlag schon beendet sein
+             (18.4, k_ruf("Leicht")), (18.6, k_schlag_soll("vor dem Ziehen läuft der Schlag", "L1")), (18.65, equip("Weapon_Sword")),
+             (19.0, k_schlag_soll("Waffe gewählt: Schlag sofort zu Ende", "None")),
+             (20.2, k_haltung_soll("Waffe gezogen mitten in der Kombo", False, 0)), (20.3, k_schlag_soll("Kombo endet mit Waffe", "None")), (20.6, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

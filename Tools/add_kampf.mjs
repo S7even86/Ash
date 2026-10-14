@@ -73,7 +73,9 @@ if (STEPS.includes("bauteil")) {
     ["Abbruch", "float", liste], ["Faktor", "float", liste], ["Ausdauer", "float", liste], ["SprintTempo", "float", werte],
     ["Schlag", "int", { rep: "Replicated" }], ["SchlagZeit", "float"], ["Puffer", "int"], ["Naechster", "int"], ["KonterBis", "float"],
     ["AshSchadenFaktor", "float", { rep: "Replicated" }], ["Blockt", "bool", { rep: "Replicated" }], ["BlockWunsch", "bool"],
-    ["KonterDauer", "float", werte], ["ZeilenOben", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["ObenTempo", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["BlockSpielt", "bool"],
+    ["KonterDauer", "float", werte], ["ZeilenOben", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["ObenTempo", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["OptikSpielt", "int"],
+    ["Haltung", "bool", { rep: "Replicated" }], ["HaltungBis", "float"], ["HaltungDauer", "float", werte],
+    ["HaltungAnim", { class: "/Script/Engine.AnimSequence" }, werte],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }],
     // Task 4: Ash-Figur für AshSetBlockingMode (ESRPG SetBlockingMode verwechselt der DSL mit BP_Character_Human)
@@ -132,6 +134,8 @@ if (STEPS.includes("bauteil")) {
       (Variables|Default|SetSchlagZeit 0.0)
       ; ein Konter pro Parade
       (Variables|Default|SetKonterBis (select (== Rolle 10) 0.0 ${V("KonterBis")}))
+      ; Task 5: ein Schlag startet die Kampfhaltung
+      (Variables|Default|SetHaltung true)
       (Variables|Default|SetAshSchadenFaktor ${W("Faktor", "Rolle")})
       (State|ChangeEnergy :self ch :Value (* -1.0 ${W("Ausdauer", "Rolle")}) :Percent false)
       (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")})))))`);
@@ -149,21 +153,34 @@ if (STEPS.includes("bauteil")) {
   await writeFn(K, "Schwer", [], `(fn Schwer ()
   (CallFunction|Eingabe :Schwer true))`);
 
-  await writeFn(K, "BlockOptik", [], `(fn BlockOptik ()
-  ; jeder Rechner, nur Optik (Task 4): Faust-Block-Schleife nur auf Armen + Kopf (Kanal KampfArme, Handtest 14.10. Variante B
-  ; „aufrecht“ – mit dem ganzen Oberkörper machte die Boxer-Deckung einen Buckel über geraden Beinen),
-  ; solange Blockt (repliziert) und kein Schlag läuft (Konter aus dem Block zeigt den Schlag)
-  (bind will (and ${V("Blockt")} (== ${V("Schlag")} 0)))
+  await writeFn(K, "ArmWechsel", [["Neu", "int"]], `(fn ArmWechsel (Neu)
+  ; Arm-Schicht (Kanal KampfArme, nur Schlüsselbeine + Hals – Handtest 14.10. Variante B „aufrecht“) auf 0 nichts / 1 Block / 2 Haltung
   (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
-  (if (and will (not ${V("BlockSpielt")}))
-    (Variables|Default|SetBlockSpielt true)
-    (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (Variables|Ash|Kampf|GetBlockAnim) :SlotNodeName "KampfArme" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)
-    (elif (and (not will) ${V("BlockSpielt")})
-      (Variables|Default|SetBlockSpielt false)
-      (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "KampfArme"))))`);
+  (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "KampfArme")
+  (Variables|Default|SetOptikSpielt Neu)
+  (if (> Neu 0)
+    (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (select (== Neu 1) (Variables|Ash|Kampf|GetBlockAnim) (Variables|Ash|Kampf|GetHaltungAnim)) :SlotNodeName "KampfArme" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)))`);
+  await writeFn(K, "ArmOptik", [], `(fn ArmOptik ()
+  ; jeder Rechner, nur Optik: Block-Deckung vor Kampfhaltung; während eines Schlags nichts (der Schlag zeigt sich selbst)
+  (bind will (select (> ${V("Schlag")} 0) 0 (select ${V("Blockt")} 1 (select ${V("Haltung")} 2 0))))
+  (if (!= will ${V("OptikSpielt")})
+    (CallFunction|ArmWechsel :Neu will)))`);
+  // Task 5: Kampfhaltung pflegen (Server, jedes Bild)
+  await writeFn(K, "WaffeGezogen", [], `(fn WaffeGezogen ()
+  ; Waffe in der Hand: Faust-Block und Faust-Kombo enden (beide nur mit leeren Händen)
+  (CallFunction|BlockAus)
+  (CallFunction|Ende))`);
+  await writeFn(K, "HaltungTick", [], `(fn HaltungTick ()
+  ; Server: im Kampf (Schlag/Block) bleibt die Haltung HaltungDauer s über das Ende hinaus; Waffe in der Hand beendet sie
+  (bind waffe (not (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 0))))
+  (Variables|Default|SetHaltungBis (select (or (> ${V("Schlag")} 0) ${V("Blockt")}) (+ ${NOW} (Variables|Ash|Kampf|GetHaltungDauer)) ${V("HaltungBis")}))
+  (Variables|Default|SetHaltung (and ${V("Haltung")} (not (or waffe (> ${NOW} ${V("HaltungBis")})))))
+  (if (and waffe (or (> ${V("Schlag")} 0) ${V("Blockt")}))
+    (CallFunction|WaffeGezogen)))`);
 
   await writeFn(K, "KampfTick", [["Dt", "float"]], `(fn KampfTick (Dt)
   ; Server, jedes Bild: Rolle beendet den Schlag; Puffer ab dem Weiter-Fenster; ohne Puffer Ende am Schlag-Ende
+  (CallFunction|HaltungTick)
   (if (> ${V("Schlag")} 0)
     (Variables|Default|SetSchlagZeit (+ ${V("SchlagZeit")} Dt))
     (if ${ROLLT}
@@ -180,14 +197,14 @@ if (STEPS.includes("bauteil")) {
   // Server-Ereignisse (Run on Server von Hand/ash_rpc) und ihre Aufrufe bleiben stehen – nur BeginPlay/Tick neu
   for (const n of await call("find_nodes", { graph, title: "" })) {
     const t = (await call("get_node_infos", { nodes: [n] }))[0].type_id ?? "";
-    if (!/ServerBlock|BlockAn|BlockAus/.test(t)) await call("delete_node", { node: n });
+    if (!/ServerBlock|BlockAn|BlockAus|ServerHaltung|HaltungUmschalten/.test(t)) await call("delete_node", { node: n });
   }
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (Components|SetIsReplicated :ShouldReplicate true)
   (CallFunction|Verbinden))
 
 (event EventTick (DeltaSeconds)
-  (CallFunction|BlockOptik)
+  (CallFunction|ArmOptik)
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|KampfTick :Dt DeltaSeconds)))` });
   await compile(K);
@@ -292,6 +309,7 @@ if (STEPS.includes("block")) {
   (if (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm)))
            (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ch) (Utilities|Enum|BytetoEnumE_Stance 0)))
     (Variables|Default|SetBlockt true)
+    (Variables|Default|SetHaltung true)
     (Class|BPAshPlayerCharacter|AshSetBlockingMode :self ${V("AshFigur")} :NewBlocking true)))`);
   await writeFn(K, "BlockAus", [], `(fn BlockAus ()
   ; Server: nur den eigenen Block lösen (Waffen-Block über Rechtsklick bleibt unberührt)
@@ -359,4 +377,72 @@ if (STEPS.includes("block")) {
     console.log("ASH-KAMPF CheckBlocking: AshStagger -> AshPariert -> Rückgabe");
   }
   await compile(CH, false);
+}
+
+if (STEPS.includes("haltung")) {
+  // Kampf Task 5: R antippen (ohne Waffe) schaltet die Kampfhaltung. ESRPG Inputs (BP_Character_Player): Loslassen von R, solange
+  // der Halte-Zeitgeber AshRHalten (0,5 s, Wegstecken) noch läuft = Antippen -> Zeitgeber AshRTippen (Ash-Figur) -> AshKampf.HaltungTaste
+  // -> ServerHaltung -> HaltungUmschalten. Automatisch an bei Schlag/Block, aus nach HaltungDauer ohne Kampf oder mit Waffe (HaltungTick).
+  const blueprint = { refPath: K };
+  const eg = { refPath: `${K}:EventGraph` };
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+  const link = async (a, an, b, bn) => { const ai = await info(a), bi = await info(b); await call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, an)), input_pin: pin(b, "in", idx(bi.input_pins, bn)) }); };
+
+  await writeFn(K, "HaltungUmschalten", [], `(fn HaltungUmschalten ()
+  ; Server: nur mit leeren Händen und nicht im Wasser
+  (bind ch ${FIG})
+  (if (and (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ch) (Utilities|Enum|BytetoEnumE_Stance 0))
+           (not (Movement|IsSwimming :self (Class|Character|GetCharacterMovement :self ch))))
+    (Variables|Default|SetHaltungBis (+ ${NOW} (Variables|Ash|Kampf|GetHaltungDauer)))
+    (Variables|Default|SetHaltung (not ${V("Haltung")}))))`);
+  await compile(K, false);
+  if (!(await call("find_nodes", { graph: eg, title: "ServerHaltung" })).length) {
+    const e = await call("add_event", { blueprint, event_name: "ServerHaltung", position: { x: 0, y: 1000 } });
+    const f = await call("create_node", { graph: eg, type_id: "CallFunction|HaltungUmschalten", pos: { x: 350, y: 1000 } });
+    await link(e, "then", f, "execute");
+    console.log("ASH-KAMPF Ereignis ServerHaltung -> HaltungUmschalten");
+  }
+  await compile(K, false);
+  await writeFn(K, "HaltungSenden", [], `(fn HaltungSenden ()
+  (CallFunction|ServerHaltung))`);
+  await writeFn(K, "HaltungTaste", [], `(fn HaltungTaste ()
+  ; eigener Rechner (R antippen): einen Takt später an den Server (Muster BlockTaste)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "HaltungSenden" :Time 0.01 :bLooping false))`);
+  await compile(K);
+
+  await writeFn(CH, "AshRTippen", [], `(fn AshRTippen ()
+  ; R kurz angetippt (ESRPG Inputs, Zeitgeber aus dem Loslassen): Kampfhaltung umschalten
+  (Class|ACAshKampf|HaltungTaste :self (Variables|Default|GetAshKampf)))`);
+  await compile(CH, false);
+
+  // ESRPG Inputs: InputActionReload „Released“ -> [Zeitgeber AshRHalten läuft noch?] -> ja: Zeitgeber AshRTippen (0,01 s) -> Löschen
+  const PL = "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player";
+  const ig = { refPath: `${PL}:Inputs` };
+  const all = [];
+  for (const n of await call("find_nodes", { graph: ig, title: "" })) all.push([n, await info(n)]);
+  if (all.some(([, i]) => /SetTimerbyFunctionName/.test(i.type_id) && i.input_pins.some(p => p.value === "AshRTippen"))) console.log("ASH-KAMPF R antippen: schon");
+  else {
+    const [ev, evi] = all.find(([, i]) => /InputActionReload/.test(i.type_id));
+    const clr = evi.output_pins.find(p => p.name === "Released").connected_pins[0].node;
+    const ci = await info(clr);
+    if (!ci.input_pins.some(p => p.value === "AshRHalten")) throw new Error("R loslassen: erwarteter Löschen-Knoten AshRHalten fehlt");
+    const mk = (type_id, x, y) => call("create_node", { graph: ig, type_id, pos: { x, y } });
+    const br = await mk("Utilities|FlowControl|Branch", 400, 2350);
+    const akt = await mk("Utilities|Time|IsTimerActivebyFunctionName", 150, 2450);
+    const tip = await mk("Utilities|Time|SetTimerbyFunctionName", 650, 2300);
+    const ai = await info(akt), ti = await info(tip);
+    await call("set_pin_value", { pin: pin(akt, "in", idx(ai.input_pins, "FunctionName")), value: "AshRHalten" });
+    await call("set_pin_value", { pin: pin(tip, "in", idx(ti.input_pins, "FunctionName")), value: "AshRTippen" });
+    await call("set_pin_value", { pin: pin(tip, "in", idx(ti.input_pins, "Time")), value: "0.01" });
+    await call("break_pins", { output_pin: pin(ev, "out", idx(evi.output_pins, "Released")), input_pin: pin(clr, "in", idx(ci.input_pins, "execute")) });
+    await link(ev, "Released", br, "execute");
+    await link(akt, (await info(akt)).output_pins.find(p => p.name !== "then").name, br, "Condition");
+    await link(br, "then", tip, "execute");
+    await link(tip, "then", clr, "execute");
+    await link(br, "else", clr, "execute");
+    console.log("ASH-KAMPF R antippen: Abzweig beim Loslassen eingebaut");
+  }
+  await call("compile_blueprint", { blueprint: { refPath: PL }, warnings_as_errors: false });
 }
