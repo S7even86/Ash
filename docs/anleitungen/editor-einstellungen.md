@@ -1284,7 +1284,9 @@ Die Proben im Bewegungssatz laufen bei Tempo 206 (Gehen) und 515 (Joggen), passe
 
 ### 43.8 Kampf-Stand-Animation (Idle in der Kampfhaltung) anpassen
 
-Die Stand-Animation der Kampfhaltung ist **`A_Idle_Active_MH`** (Ordner `/Game/Ash/Characters/Animations/Kampf/Faust`). Sie steckt im
+Die Stand-Animation der Kampfhaltung ist **`A_Idle_Active_Aufrecht_MH`** (Ordner `/Game/Ash/Characters/Animations/Kampf/Faust`): eine Kopie
+von `A_Idle_Active_MH` mit 10° aufrechterem Rücken (S7even 14.10., Rate 0,8 aus dem Original übernommen). Neu rechnen mit anderem
+Winkel: `Tools/kampf_setup.py idle_aufrecht -15` (negativ = aufrechter; der Hals gleicht 80 % aus, damit der Blick vorn bleibt). Sie steckt im
 Bewegungssatz **`BS_AshFaust_Kampf`** als **unterste Reihe** (Speed 0): fünf Punkte nebeneinander (Direction −180, −90, 0, 90, 180), alle
 mit derselben Animation – so steht die Figur in jeder Richtung gleich.
 

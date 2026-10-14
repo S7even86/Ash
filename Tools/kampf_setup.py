@@ -418,7 +418,8 @@ if PART == "bewegung_bs":
         ps[i].set_editor_property("max", hi)
         ps[i].set_editor_property("grid_num", g)
     bs.set_editor_property("blend_parameters", ps)
-    idle = unreal.load_asset(mh(A["Haltung"]))
+    # Stand: aufrechte Fassung (idle_aufrecht, S7even 14.10.), sonst das Original
+    idle = unreal.load_asset(f"{ZIEL}/A_Idle_Active_Aufrecht_MH") or unreal.load_asset(mh(A["Haltung"]))
     smp = [probe(idle, x, 0.0) for x in (-180.0, -90.0, 0.0, 90.0, 180.0)]
     raten = []
     for g in BEW_QUELLE:
@@ -470,4 +471,57 @@ if PART == "drehen_umrechnen":
         out.append((n, round(s_.get_play_length(), 2), "MH", round(wurzel_dreh(s_)), "Quelle", round(wurzel_dreh(q)),
                     "Weg", round(wurzel_weg(s_)[0] * s_.get_play_length())))
     print(TAG, "drehen_umrechnen (Name, Länge, Gier MH, Gier Quelle, Wurzelweg cm)", out)
+
+# ---- Kampf-Stand aufrechter (S7even 14.10.: „kannst du ihn etwas aufrechter machen?“): Kopie A_Idle_Active_Aufrecht_MH, Wirbelsäule ab
+# spine_01 um GRAD nach hinten (über alle Bilder gleich), Hals gleicht 80 % aus (Blick bleibt vorn). Immer vom Original gerechnet.
+IDLE_AUFRECHT = f"{ZIEL}/A_Idle_Active_Aufrecht_MH"
+
+
+def kette_rot(seq, bone, f):
+    # Drehung des Knochens im Komponenten-Raum (Wurzel -> Knochen)
+    xf = unreal.Transform()
+    for b_ in [b for b in reversed(list(AL.find_bone_path_to_root(seq, bone)))]:
+        xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_frame(seq, b_, f, False), xf)
+    return xf
+
+
+if PART == "idle_aufrecht":
+    grad = float(sys.argv[2]) if len(sys.argv) > 2 else 10.0
+    quelle = unreal.load_asset(mh(A["Haltung"]))
+    if not eal.does_asset_exist(IDLE_AUFRECHT):
+        eal.duplicate_asset(mh(A["Haltung"]), IDLE_AUFRECHT)
+    ziel = unreal.load_asset(IDLE_AUFRECHT)
+    ziel.set_editor_property("rate_scale", quelle.get_editor_property("rate_scale"))
+    nf = AL.get_num_frames(quelle)
+    R = unreal.Rotator(roll=grad, pitch=0.0, yaw=0.0).quaternion()          # um die Querachse (X) – Vorzeichen per Kopf-Messung geprüft
+    R2 = unreal.Rotator(roll=-0.8 * grad, pitch=0.0, yaw=0.0).quaternion()
+    neu = {"spine_01": [], "neck_01": []}
+    for f in range(nf + 1):
+        Ls = AL.get_bone_pose_for_frame(quelle, "spine_01", f, False)
+        Ps = kette_rot(quelle, "pelvis", f).rotation
+        Ln = AL.get_bone_pose_for_frame(quelle, "neck_01", f, False)
+        Pn = kette_rot(quelle, "spine_05", f).rotation
+        # neu lokal = Eltern^-1 * R * Eltern * lokal (Drehung im Komponenten-Raum um den eigenen Gelenkpunkt)
+        neu["spine_01"].append(Ps.inversed() * R * Ps * Ls.rotation)
+        Pn2 = R * Pn   # Eltern des Halses haben sich mitgedreht
+        neu["neck_01"].append(Pn2.inversed() * R2 * Pn2 * Ln.rotation)
+    for k, rots in neu.items():
+        keys = [AL.get_bone_pose_for_frame(quelle, k, f, False) for f in range(nf + 1)]
+        ziel.get_editor_property("controller").set_bone_track_keys(k, [x.translation for x in keys], rots, [x.scale3d for x in keys], True)
+    AL.set_bone_compression_settings(ziel, AL.get_bone_compression_settings(ziel))
+    ziel.modify()
+    eal.save_loaded_asset(ziel, only_if_is_dirty=False)
+    k0, k1 = kette_rot(quelle, "head", 0).translation, kette_rot(ziel, "head", 0).translation
+    print(TAG, f"idle_aufrecht {grad}°: Kopf vorher y {k0.y:.1f} z {k0.z:.1f} -> nachher y {k1.y:.1f} z {k1.z:.1f} (vorn = +y)")
+    # in die fünf Stand-Punkte des Bewegungssatzes eintragen (Raten der Punkte bleiben)
+    bs = unreal.load_asset(BS_KAMPF)
+    smp = list(bs.get_editor_property("sample_data"))
+    for x in smp:
+        if x.get_editor_property("sample_value").y < 1.0:
+            x.set_editor_property("animation", ziel)
+    bs.set_editor_property("sample_data", smp)
+    bs.modify()
+    unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])
+    eal.save_loaded_asset(bs, only_if_is_dirty=False)
+    print(TAG, "idle_aufrecht: Stand-Punkte ->", ziel.get_name())
 

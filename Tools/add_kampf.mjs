@@ -201,7 +201,7 @@ if (STEPS.includes("bauteil")) {
   await writeFn(K, "DrehTick", [], `(fn DrehTick ()
   ; Server: Kampfhaltung, steht (keine Laufeingabe), kein Schlag/Block, kein Dreh-Schritt läuft, Kamera > DrehAb Grad daneben
   (bind ch ${FIG})
-  (bind diff (Math|Rotator|NormalizeAxis (- (.yaw (Pawn|GetBaseAimRotation :self ch)) (.yaw (Transformation|GetActorRotation :self ch)))))
+  (bind diff (Math|Rotator|NormalizeAxis (- (.yaw (Pawn|GetControlRotation :self (Pawn|GetController :self ch))) (.yaw (Transformation|GetActorRotation :self ch)))))
   (bind weit (Math|Float|Absolute(Float) diff))
   (bind steht (< (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self (Class|Character|GetCharacterMovement :self ch))) 1.0))
   (Variables|Default|SetDreht (and ${V("Dreht")} (< ${NOW} ${V("DrehBis")})))
