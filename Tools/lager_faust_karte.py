@@ -65,8 +65,9 @@ if len(sys.argv) > 1:
     nummern = {l.split(" | ")[0]: l.rstrip().split(" | ")[3] for l in open("G:/Game/Ash/Saved/faust_sichtung.txt", encoding="utf-8") if " | " in l}
     AUSWAHL = []
     for arg in sys.argv[1:]:
-        rolle, wert = arg.split("=", 1)
-        AUSWAHL.append((rolle, nummern.get(wert, wert)))
+        rolle, werte = arg.split("=", 1)
+        for j, wert in enumerate(werte.split(",")):
+            AUSWAHL.append((rolle if j == 0 else f"{rolle} Alt {j}", nummern.get(wert, wert), wert))
 if unreal.EditorAssetLibrary.does_asset_exist(MAP):
     les.load_level(MAP)
 else:
@@ -76,19 +77,24 @@ for a in eas.get_all_level_actors():
         eas.destroy_actor(a)
 nr, zeilen, ohne = 0, [], []
 if len(sys.argv) > 1:   # Vorschlag: eine Reihe, Schild = Rolle + Name
-    for i, (rolle, pfad) in enumerate(AUSWAHL):
+    y, vorher = 0.0, None
+    for i, (rolle, pfad, wert) in enumerate(AUSWAHL):
+        gruppe = rolle.split(" Alt ")[0]
+        if vorher is not None:
+            y += STEP if gruppe == vorher else STEP * 3   # Lücke zwischen Rollen-Gruppen
+        vorher = gruppe
         anim = unreal.load_asset(pfad)
         mesh = mesh_for(anim) if anim else None
         if not mesh:
             ohne.append(pfad)
             continue
-        act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, i * STEP, 0), unreal.Rotator(roll=0, pitch=0, yaw=180))
+        act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180))
         act.set_actor_label(f"Faust_V_{rolle}")
         comp = act.skeletal_mesh_component
         comp.set_editor_property("skeletal_mesh_asset", mesh)
         comp.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
         comp.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
-        sign(f"{rolle}\n{pfad.split('/')[-1]}", unreal.Vector(-40, i * STEP, 215), 10.0, f"Faust_V_{rolle}_Schild")
+        sign(f"{rolle}\n{'Nr ' + wert if wert.isdigit() else ''} {pfad.split('/')[-1]}", unreal.Vector(-40, y, 215), 10.0, f"Faust_V_{rolle}_Schild")
         nr += 1
     PAKETE = []
 
@@ -133,5 +139,6 @@ if not any(a.get_actor_label() == "Faust_Licht" for a in eas.get_all_level_actor
 unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(
     unreal.Vector(-700, -400, 300), unreal.Rotator(roll=0, pitch=-10, yaw=30))
 unreal.EditorLoadingAndSavingUtils.save_current_level()
-open("G:/Game/Ash/Saved/faust_sichtung.txt", "w", encoding="utf-8").write("\n".join(zeilen) + "\n")
+if len(sys.argv) <= 1:   # nur die große Karte schreibt die Nummern-Liste (Vorschlag hat sie 14.10. überschrieben)
+    open("G:/Game/Ash/Saved/faust_sichtung.txt", "w", encoding="utf-8").write("\n".join(zeilen) + "\n")
 print(TAG, MAP, nr, "Figuren; ohne Modell/leer:", ohne)
