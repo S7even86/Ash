@@ -1,0 +1,103 @@
+"""Lager (14.10., Kapitel 2 unbewaffneter Kampf): Sichtungs-Karte /Game/Sichtung/L_Sichtung_Faust – Faustkampf-Kandidaten (Schläge, Tritte,
+Block, Parade, Kampf-Haltung) je Paket in einer Reihe, nummeriert, alle in Schleife (Simulieren Alt+S = alle laufen).
+Liste mit Nummern -> G:/Game/Ash/Saved/faust_sichtung.txt (Nr | Paket | Name | Pfad).
+Aufruf: ue_remote.py G:/Game/Tools/lager_faust_karte.py --project AshLager --timeout 600   (Lager offen, kein Play)"""
+import re
+import unreal
+
+TAG = "ASH-FAUSTKARTE"
+if unreal.EditorLevelLibrary.get_pie_worlds(False):
+    raise RuntimeError("Play/Simulieren läuft – erst beenden")
+MAP = "/Game/Sichtung/L_Sichtung_Faust"
+STEP, REIHE = 170.0, 650.0   # cm zwischen Figuren, cm zwischen Paket-Reihen
+# Paket -> (Ordner, Ausschluss-Muster); Kandidaten = AnimSequence mit Faustkampf-Wort im Namen
+PAKETE = [
+    ("Survival (heute)", "/Game/Vendor/SimpleSurvivalAnimationPack/Animation/Sequence/BH", r"Attack|Block|Kick"),
+    ("Close Combat", "/Game/Vendor/CloseCombatAnimSet", None),
+    ("Flexible Combat", "/Game/Vendor/FlexibleCombatSystem", None),
+    ("Movement Animset Pro", "/Game/MovementAnimsetPro/Animations/InPlace", None),
+    ("RamsterZ", "/Game/RamsterZ_FreeAnims_Volume1", None),
+    ("Quaternius", "/Game/Vendor/QuaterniusUAL", r"_RM"),
+    ("Combat Magic", "/Game/CombatMagicAnims", None),
+    ("Orca", "/Game/Vendor/OrcaGamesFullAnimBundle", None),
+]
+WORT = re.compile(r"punch|fist|jab|hook|uppercut|kick|boxing|unarmed|brawl|block|parry|guard|backfist|evade|attack|charged", re.I)
+WEG = re.compile(r"rifle|pistol|gun|sword|shield|spear|axe|bow|2h|1h|dualwield|walk|jog|run|fall|jump|land|dash|trashcan|door|_vic$|ninjacutdown", re.I)
+ar = unreal.AssetRegistryHelpers.get_asset_registry()
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+mesh_cache = {}
+
+
+def mesh_for(anim):   # wie sichtung_auswahl.py: Vorschau-Modell des Skeletts, sonst erstes passende Modell
+    skel = anim.get_editor_property("skeleton")
+    if skel is None:
+        return None
+    sp = skel.get_path_name()
+    if sp not in mesh_cache:
+        m = skel.get_skeleton_preview_mesh() if hasattr(skel, "get_skeleton_preview_mesh") else None   # 14.10.: MovementAnimsetPro hat nur die Vorschau (fremdes Skelett)
+        if not m:
+            flt = unreal.ARFilter(class_paths=[unreal.TopLevelAssetPath("/Script/Engine", "SkeletalMesh")], recursive_classes=True)
+            m = next((ad.get_asset() for ad in ar.get_assets(flt)
+                      if skel.get_name() in str(ad.get_tag_value("Skeleton") or "") and skel.get_outermost().get_name() in str(ad.get_tag_value("Skeleton") or "")), None)
+        mesh_cache[sp] = m
+    return mesh_cache[sp]
+
+
+def sign(text, loc, size, label):
+    t = eas.spawn_actor_from_class(unreal.TextRenderActor, loc, unreal.Rotator(roll=0, pitch=0, yaw=180))
+    t.set_actor_label(label)
+    t.text_render.set_editor_property("text", text)
+    t.text_render.set_editor_property("world_size", size)
+    t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+
+
+if unreal.EditorAssetLibrary.does_asset_exist(MAP):
+    les.load_level(MAP)
+else:
+    les.new_level(MAP)
+for a in eas.get_all_level_actors():
+    if a.get_actor_label().startswith("Faust_"):
+        eas.destroy_actor(a)
+nr, zeilen, ohne = 0, [], []
+x = 0.0
+for paket, ordner, weg in PAKETE:
+    kand = sorted({str(d.package_name) for d in ar.get_assets_by_path(ordner, recursive=True)
+                   if str(d.asset_class_path.asset_name) == "AnimSequence" and WORT.search(str(d.asset_name))
+                   and not WEG.search(str(d.asset_name)) and not (weg and re.search(weg, str(d.asset_name)) is None and paket.startswith("Survival"))
+                   and not (weg and not paket.startswith("Survival") and re.search(weg, str(d.asset_name)))})
+    if not kand:
+        ohne.append(paket)
+        continue
+    sign(paket, unreal.Vector(x, -250, 260), 40.0, f"Faust_Paket_{paket}")
+    y = 0.0
+    for pfad in kand:
+        anim = unreal.load_asset(pfad)
+        mesh = mesh_for(anim) if anim else None
+        if not mesh:
+            ohne.append(pfad)
+            continue
+        nr += 1
+        act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(x, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180))
+        act.set_actor_label(f"Faust_{nr}")
+        comp = act.skeletal_mesh_component
+        comp.set_editor_property("skeletal_mesh_asset", mesh)
+        comp.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+        comp.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
+        comp.set_editor_property("cast_shadow", False)
+        name = pfad.split("/")[-1]
+        sign(f"{nr}\n{name}", unreal.Vector(x - 40, y, 215), 9.0, f"Faust_{nr}_Schild")
+        zeilen.append(f"{nr} | {paket} | {name} | {pfad}")
+        y += STEP
+    x += REIHE
+floor = eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Plane"), unreal.Vector(x / 2, 2000, 0))
+floor.set_actor_label("Faust_Boden")
+floor.set_actor_scale3d(unreal.Vector(x / 100 + 10, 60, 1))
+if not any(a.get_actor_label() == "Faust_Licht" for a in eas.get_all_level_actors()):
+    eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 800), unreal.Rotator(roll=0, pitch=-50, yaw=200)).set_actor_label("Faust_Licht")
+    eas.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 600)).set_actor_label("Faust_Himmel")
+unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(
+    unreal.Vector(-700, -400, 300), unreal.Rotator(roll=0, pitch=-10, yaw=30))
+unreal.EditorLoadingAndSavingUtils.save_current_level()
+open("G:/Game/Ash/Saved/faust_sichtung.txt", "w", encoding="utf-8").write("\n".join(zeilen) + "\n")
+print(TAG, MAP, nr, "Figuren; ohne Modell/leer:", ohne)
