@@ -1212,6 +1212,9 @@ Was du dabei wissen musst:
 **Achtung:** `Tools/kampf_setup.py werte` setzt alle Listen neu (aus den Animationslängen). Hast du Werte von Hand geändert, sag Claude
 Bescheid, damit er sie ins Skript übernimmt.
 
+**Tempo aller Schläge und Tritte (S7even 14.10.: 80 %):** `Tools/kampf_setup.py` → `SCHLAG_RATE = 0.8`, dann `zeilen` und `werte` laufen
+lassen (die Kombo-Fenster und der Abbruch-Punkt rechnen sich mit). Einzelne Schläge: `InPlayRate` in der Zeile (43.4), danach `werte`.
+
 ### 43.4 Animation eines Schlags austauschen oder schneller machen
 
 1. In **`/Game/Ash/Characters/Animations/DT_AshAnimations_Player`** die Zeile `Faust_L1` … `Faust_Konter` öffnen.

@@ -1238,11 +1238,12 @@ def k_abbruch_probe():
 
 
 def k_abbruch_end():
-    # Rolle 0,1 s nach L1: L1 endet erst am Abbruch-Punkt (60 % von 0,73 s = 0,44 s), nicht sofort und nicht erst am Ende
+    # Rolle 0,1 s nach L1: L1 endet erst am Abbruch-Punkt (60 % der Spieldauer: 0,73 s / Tempo 0,8 = 0,91 s -> 0,55 s), nicht sofort, nicht am Ende
     t = st.pop("kab")
-    print(f"{TAG} Rolle in L1: Schlag endet nach {t}")
-    if t is None or not 0.38 <= t <= 0.6:
-        err(f"Abbruch-Punkt: Schlag endet nach {t} statt ~0,44 s")
+    soll = k_bt().get_editor_property("Abbruch")[1]
+    print(f"{TAG} Rolle in L1: Schlag endet nach {t} (Abbruch-Punkt {soll:.2f} s)")
+    if t is None or not soll - 0.06 <= t <= soll + 0.16:
+        err(f"Abbruch-Punkt: Schlag endet nach {t} statt ~{soll:.2f} s")
 
 
 def k_strg():

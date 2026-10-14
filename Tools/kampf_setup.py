@@ -21,6 +21,7 @@ IK_MH = "/Game/Ash/Characters/Animations/GASP/IK_AshAuto_MH"   # automatischer M
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
 SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeile, Root Lock
+SCHLAG_RATE = 0.8   # S7even 14.10.: „Schlag- und Tritt-Animationen zu schnell“ -> alle Faust-Schläge/Tritte mit 80 % Tempo (Zeilen InPlayRate)   # Handtest 14.10.: echter Schritt, gekürzt auf etwa so viele cm
 OBEN = ["L1", "L2", "L3", "L4", "Konter"]
 DREH_ZEILEN = {"L45": "A_Rotate45_L", "R45": "A_Rotate45_R", "L90": "A_Rotate90_L", "R90": "A_Rotate90_R", "180": "A_Rotate180_R"}   # Reihenfolge = AC_AshKampf.DrehZeilen   # Handtest 14.10.: im Laufen nur Oberkörper (Beine joggen weiter) – Kopien <Datei>_Oben
 VORLAGE = {"BlockTreffer": "Block_HitReaction_Sword"}   # sonst Attack_Common_A1 (Kanal/Blendzeiten wie der heutige Faustschlag)
@@ -192,6 +193,7 @@ if PART == "zeilen":
             # Handtest 14.10.: kurz einblenden – sonst wirkt der Wurzelschritt (Root Motion) im Einblenden nur anteilig und das Modell
             # läuft der Kapsel davon; knackiger Schlagbeginn
             r[2] = re.sub(r"BlendInTime=[0-9.]+", "BlendInTime=0.100000", r[2])
+            r[2] = re.sub(r"InPlayRate=[0-9.]+", f"InPlayRate={SCHLAG_RATE:.6f}", r[2])
             r[2] = re.sub(r"BlendOutTime=[0-9.]+", "BlendOutTime=0.200000", r[2])
         if zeile in namen:
             rows[namen.index(zeile)] = r
@@ -251,7 +253,7 @@ ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
 FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0}     # Schadens-Faktor (Task 3)
 AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
-SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 120.0, "Konter": 30.0}   # Handtest 14.10.: echter Schritt, gekürzt auf etwa so viele cm
+SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 120.0, "Konter": 30.0}
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 
 
@@ -263,7 +265,8 @@ if PART == "werte":
     dt = unreal.load_asset(DT_PLAYER)
     bp = unreal.load_asset(KAMPF)
     cdo = unreal.get_default_object(bp.generated_class())
-    laenge = [0.0] + [unreal.load_asset(mh(A[r])).get_play_length() for r in ROLLEN[1:]]
+    # Spieldauer = Animationslänge / SCHLAG_RATE (die Zeilen spielen langsamer; Fenster und Abbruch-Punkt in echten Sekunden)
+    laenge = [0.0] + [unreal.load_asset(mh(A[r])).get_play_length() / SCHLAG_RATE for r in ROLLEN[1:]]
     cdo.set_editor_property("Zeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_{r}" if r else "None") for r in ROLLEN])
     cdo.set_editor_property("WeiterVon", [L * WEITER_AB for L in laenge])
     cdo.set_editor_property("WeiterBis", laenge)
