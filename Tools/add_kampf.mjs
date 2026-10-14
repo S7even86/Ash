@@ -1,0 +1,211 @@
+// Unbewaffneter Kampf (Plan docs/superpowers/plans/2026-10-14-unbewaffneter-kampf.md, Task 2+): AC_AshKampf (Bauteil „AshKampf“
+// an BP_AshPlayerCharacter, angelegt mit Tools/setup_combat_components.py AC_AshKampf). Alles läuft auf dem Server: ESRPG ruft
+// Links-/Rechtsklick schon auf dem Server auf (ItemMainInteraction -> TryAttack) -> kein eigener Server-Befehl nötig.
+//   Rollen 1..10 = L1 L2 L3 L4 H0 H1 H2 H3 Lauf Konter (0 = frei). Klick frei -> Schlag startet; Klick während eines Schlags ->
+//   Puffer, startet am Weiter-Fenster (WeiterVon); ohne Puffer endet die Kombo am Schlag-Ende (WeiterBis). Rolle beendet den
+//   Schlag; eine zu früh gedrückte Rolle wartet bis zum Abbruch-Punkt (AC_AshDodge.AbbruchAb, Tools/add_dodge.mjs).
+// Werte (Zeilen, Fenster, Faktor, Ausdauer je Rolle): Tools/kampf_setup.py werte.
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_kampf.mjs <bauteil|eingabe ...>   (Editor offen, kein Play; Figur-BP zuletzt)
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  // 14.10.: nach dem Kompilieren der Figur meldet der Vorschaubild-Szene-Darsteller (versteckte Editor-Welt) beim Neu-Instanziieren
+  // von AC_AshCameraMode „Attempted to access TRASH_AC_AshCameraMode…“ – harmlos, Kompilieren läuft durch (Status prüft kampf_setup.py speichern)
+  const nurTrash = c.split("\n").filter(Boolean).every(z => /TRASH_AC_AshCameraMode|property AshCameraMode in .*BP_AshPlayerCharacter/.test(z));
+  if (nurTrash && res.json.result?.isError) { console.log(`ASH ${tool}: nur TRASH_AC_AshCameraMode-Meldungen – ignoriert`); return null; }
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const short = bp => bp.split(".").pop();
+async function writeFn(bp, name, params, code) {
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else {
+    const g = await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+    for (const [pn, pt, dir] of params) await call("add_function_param", { graph: g, param_name: pn, param_type: pt, input_param: dir !== "out" });
+  }
+  await call("write_graph_dsl", { graph, code });
+  console.log(`ASH-KAMPF Funktion ${short(bp)}.${name} geschrieben`);
+}
+const compile = async (bp, strict = true) => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: strict }); console.log(`ASH-KAMPF ${short(bp)} kompiliert`); };
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
+    if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
+  }
+}
+
+const K = "/Game/Ash/Systems/Combat/AC_AshKampf.AC_AshKampf";
+const CH = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+const DODGE_C = "/Game/Ash/Systems/Combat/AC_AshDodge.AC_AshDodge_C";
+const STEPS = process.argv.slice(2);
+const werte = { category: "Ash|Kampf" }, liste = { container: "ARRAY", category: "Ash|Kampf" };
+const V = n => `(Variables|Default|Get${n})`;
+const W = (arr, i) => `(Utilities|Array|Get(acopy) (Variables|Ash|Kampf|Get${arr}) ${i})`;
+const FIG = V("Figur"), DG = V("Dodge");
+const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
+// rollt gerade (Server-Wert LastDodge von AC_AshDodge)
+const ROLLT = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (Class|ACAshDodge|GetDodgeRollSeconds :self ${DG}))`;
+
+if (STEPS.includes("bauteil")) {
+  await ensureVars(K, [
+    ["Zeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["WeiterVon", "float", liste], ["WeiterBis", "float", liste],
+    ["Abbruch", "float", liste], ["Faktor", "float", liste], ["Ausdauer", "float", liste], ["SprintTempo", "float", werte],
+    ["Schlag", "int", { rep: "Replicated" }], ["SchlagZeit", "float"], ["Puffer", "int"], ["Naechster", "int"], ["KonterBis", "float"],
+    ["AshSchadenFaktor", "float", { rep: "Replicated" }],
+    ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
+    ["Dodge", { class: DODGE_C }]]);
+  await compile(K, false);
+
+  await writeFn(K, "Verbinden", [], `(fn Verbinden ()
+  ; Figur und Ausweich-Bauteil einmal merken (danach reine Abfragen ohne Umwandeln)
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
+    (:then
+      (Variables|Default|SetFigur ch)
+      (bind d (Utilities|Casting|CastToAC_AshDodge :Object (Actor|GetComponentbyClass :self ch :ComponentClass "${DODGE_C}"))
+        (:then
+          (Variables|Default|SetDodge d))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
+  await writeFn(K, "NaechsteRolle", [["Schwer", "bool"], ["Rolle", "int", "out"]], `(fn NaechsteRolle (Schwer)
+  ; frei: Schwer H0, im Sprint Lauf, sonst L1; L1/Lauf -> L2/H1; L2 -> L3/H2; L3 -> L4/H3; danach von vorn; offenes Konter-Fenster -> Konter
+  (bind s ${V("Schlag")})
+  (bind konter (and (not Schwer) (< ${NOW} ${V("KonterBis")})))
+  (bind sprint (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ${FIG})) (Variables|Ash|Kampf|GetSprintTempo)))
+  (return (select konter 10
+    (select (== s 0) (select Schwer 5 (select sprint 9 1))
+      (select (or (== s 1) (== s 9)) (select Schwer 6 2)
+        (select (== s 2) (select Schwer 7 3)
+          (select (== s 3) (select Schwer 8 4)
+            (select Schwer 5 1))))))))`);
+
+  await writeFn(K, "Ende", [], `(fn Ende ()
+  (Variables|Default|SetSchlag 0)
+  (Variables|Default|SetPuffer 0)
+  (Variables|Default|SetSchlagZeit 0.0)
+  (Variables|Default|SetAshSchadenFaktor 1.0)
+  (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb 0.0))`);
+
+  await writeFn(K, "Starte", [["Rolle", "int"]], `(fn Starte (Rolle)
+  ; Server: lebt, genug Ausdauer, am Boden, nicht im Wasser, rollt nicht -> Zeile der Rolle spielen (ESRPG, an alle Rechner)
+  (bind ch ${FIG})
+  (bind cm (Class|Character|GetCharacterMovement :self ch))
+  (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${W("Ausdauer", "Rolle")}))
+                (and (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))) (not ${ROLLT}))))
+  (if ok
+    (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle ${W("Zeilen", "Rolle")}))
+    (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+    (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
+    (if played
+      (Variables|Default|SetSchlag Rolle)
+      (Variables|Default|SetSchlagZeit 0.0)
+      (Variables|Default|SetAshSchadenFaktor ${W("Faktor", "Rolle")})
+      (State|ChangeEnergy :self ch :Value (* -1.0 ${W("Ausdauer", "Rolle")}) :Percent false)
+      (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")})))))`);
+
+  await writeFn(K, "Eingabe", [["Schwer", "bool"]], `(fn Eingabe (Schwer)
+  ; Server: frei -> sofort; sonst merken (Puffer), KampfTick startet ihn am Weiter-Fenster
+  (bind r (CallFunction|NaechsteRolle :Schwer Schwer))
+  (Variables|Default|SetNaechster r)
+  (if (== ${V("Schlag")} 0)
+    (CallFunction|Starte :Rolle ${V("Naechster")})
+    (else
+      (Variables|Default|SetPuffer ${V("Naechster")}))))`);
+  await writeFn(K, "Leicht", [], `(fn Leicht ()
+  (CallFunction|Eingabe :Schwer false))`);
+  await writeFn(K, "Schwer", [], `(fn Schwer ()
+  (CallFunction|Eingabe :Schwer true))`);
+
+  await writeFn(K, "KampfTick", [["Dt", "float"]], `(fn KampfTick (Dt)
+  ; Server, jedes Bild: Rolle beendet den Schlag; Puffer ab dem Weiter-Fenster; ohne Puffer Ende am Schlag-Ende
+  (if (> ${V("Schlag")} 0)
+    (Variables|Default|SetSchlagZeit (+ ${V("SchlagZeit")} Dt))
+    (if ${ROLLT}
+      (CallFunction|Ende)
+      (elif (and (> ${V("Puffer")} 0) (>= ${V("SchlagZeit")} ${W("WeiterVon", V("Schlag"))}))
+        (Variables|Default|SetNaechster ${V("Puffer")})
+        (Variables|Default|SetPuffer 0)
+        (CallFunction|Starte :Rolle ${V("Naechster")})
+        (elif (>= ${V("SchlagZeit")} ${W("WeiterBis", V("Schlag"))})
+          (CallFunction|Ende))))))`);
+  await compile(K, false);
+
+  const graph = { refPath: `${K}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (Components|SetIsReplicated :ShouldReplicate true)
+  (CallFunction|Verbinden))
+
+(event EventTick (DeltaSeconds)
+  (if (Networking|HasAuthority :self (Components|GetOwner))
+    (CallFunction|KampfTick :Dt DeltaSeconds)))` });
+  await compile(K);
+}
+
+if (STEPS.includes("eingabe")) {
+  // Linksklick: ESRPG ItemMainInteraction -> TryAttack (Server). Ash-Kind überschreibt TryAttack: erst AshFaustAngriff (ohne
+  // Waffe = Stance COMMON -> AshKampf.Leicht, erledigt), sonst ESRPG-Original über den Parent:-Knoten. Den Parent:-Knoten legt
+  // add_function_graph beim Überschreiben selbst an; der DSL kann ihn nicht schreiben -> TryAttack nur umverdrahten, nie per DSL
+  // (14.10.: eine DSL-Abschrift des ESRPG-Originals verlor Teile – Lesen zeigt nicht darstellbare Knoten als „_“ –, Schwert schlug nicht mehr).
+  await writeFn(CH, "AshFaustAngriff", [["Erledigt", "bool", "out"]], `(fn AshFaustAngriff ()
+  (if (Utilities|Enum|Equal(Enum) (Variables|State|Interactions|GetStance) (Utilities|Enum|BytetoEnumE_Stance 0))
+    (Class|ACAshKampf|Leicht :self (Variables|Default|GetAshKampf))
+    (return true)
+    (else
+      (return false))))`);
+  await compile(CH, false);
+  if (!(await graphNames(CH)).includes("TryAttack")) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "TryAttack" });
+  const graph = { refPath: `${CH}:TryAttack` };
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+  const find = rx => nodes.find(([, i]) => rx.test(i.type_id ?? ""));
+  if (find(/AshFaustAngriff/)) console.log("ASH-KAMPF TryAttack schon umverdrahtet");
+  else {
+    const [entry, ei] = find(/^\|TryAttack$/) ?? nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
+    const [par, pi] = find(/Parent:TryAttack/);
+    const [ret, ri] = find(/ReturnNode/);
+    const mk = async (type_id, x, y) => { const n = await call("create_node", { graph, type_id, pos: { x, y } }); return [n, await info(n)]; };
+    const [fa, fi] = await mk("CallFunction|AshFaustAngriff", 250, -200);
+    const [br, bi] = await mk("Utilities|FlowControl|Branch", 550, -200);
+    const [or, oi] = await mk("Math|Boolean|ORBoolean", 850, 150);
+    const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+    const idx = (pins, names) => { const i = pins.findIndex(p => names.includes(p.name)); if (i < 0) throw new Error(`Pin ${names} fehlt: ${pins.map(p => p.name)}`); return i; };
+    const link = (a, ai, an, b, bi2, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, an)), input_pin: pin(b, "in", idx(bi2.input_pins, bn)) });
+    const parOut = pi.output_pins.find(p => p.name !== "then").name;
+    await call("break_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, ["then"])), input_pin: pin(par, "in", idx(pi.input_pins, ["execute"])) });
+    await call("break_pins", { output_pin: pin(par, "out", idx(pi.output_pins, [parOut])), input_pin: pin(ret, "in", idx(ri.input_pins, ["Success"])) });
+    await link(entry, ei, ["then"], fa, fi, ["execute"]);
+    await link(fa, fi, ["then"], br, bi, ["execute"]);
+    await link(fa, fi, ["Erledigt"], br, bi, ["Condition"]);
+    await link(br, bi, ["then"], ret, ri, ["execute"]);
+    await link(br, bi, ["else"], par, pi, ["execute"]);
+    await link(fa, fi, ["Erledigt"], or, oi, ["A"]);
+    await link(par, pi, [parOut], or, oi, ["B"]);
+    await link(or, oi, ["ReturnValue"], ret, ri, ["Success"]);
+    console.log("ASH-KAMPF TryAttack umverdrahtet: AshFaustAngriff, sonst Parent:TryAttack");
+  }
+  await compile(CH, false);
+  console.log(await call("read_graph_dsl", { graph }));
+}

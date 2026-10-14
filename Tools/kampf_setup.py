@@ -1,7 +1,7 @@
 """Unbewaffneter Kampf (Plan docs/superpowers/plans/2026-10-14-unbewaffneter-kampf.md, Task 1): Faust-Animationen aus dem Fight Animations
 Pack (Ash/Content/Vendor/FightAnimations, git-ignoriert; Auswahl Tools/kampf_auswahl.txt) auf den MetaHuman, Zeilen, Treffer-Marken.
 Aufruf: ue_remote.py "G:/Game/Tools/kampf_setup.py <teil>" --project Ash   (kein Play)
-Teile: pruefen | umrechner | umrechnen | zeilen | marken"""
+Teile: pruefen | umrechner | umrechnen | zeilen | marken | werte (AC_AshKampf, Task 2) | strg (Strg duckt nicht mehr) | speichern"""
 import csv
 import io
 import re
@@ -223,3 +223,60 @@ if PART == "marken":
         eal.save_loaded_asset(n, only_if_is_dirty=False)
         fertig.append((rolle, round(Ln, 2), round(treffer, 2), len(gesetzt)))
     print(TAG, "marken (Rolle, Länge, Treffer, Marken)", fertig)
+
+# ---- Task 2: Werte von AC_AshKampf (Rollen 1..10, Index 0 = frei) – Fenster aus der Länge der Schlag-Animation
+ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
+FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0}     # Schadens-Faktor (Task 3)
+AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0}
+WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
+KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
+
+
+def art(rolle):
+    return rolle if rolle in FAKTOR else rolle[0]
+
+
+if PART == "werte":
+    dt = unreal.load_asset(DT_PLAYER)
+    bp = unreal.load_asset(KAMPF)
+    cdo = unreal.get_default_object(bp.generated_class())
+    laenge = [0.0] + [unreal.load_asset(mh(A[r])).get_play_length() for r in ROLLEN[1:]]
+    cdo.set_editor_property("Zeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_{r}" if r else "None") for r in ROLLEN])
+    cdo.set_editor_property("WeiterVon", [L * WEITER_AB for L in laenge])
+    cdo.set_editor_property("WeiterBis", laenge)
+    cdo.set_editor_property("Abbruch", [L * ABBRUCH_AB for L in laenge])
+    cdo.set_editor_property("Faktor", [1.0] + [FAKTOR[art(r)] for r in ROLLEN[1:]])
+    cdo.set_editor_property("Ausdauer", [0.0] + [AUSDAUER[art(r)] for r in ROLLEN[1:]])
+    cdo.set_editor_property("SprintTempo", 560.0)   # Joggen 515 (Obergrenze), Sprint 721 – Lauf-Angriff schon beim Beschleunigen
+    cdo.set_editor_property("AshSchadenFaktor", 1.0)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    gespeichert = [eal.save_loaded_asset(unreal.load_asset(a), only_if_is_dirty=False) for a in (KAMPF, "/Game/Ash/Systems/Combat/AC_AshDodge")]
+    cdo = unreal.get_default_object(bp.generated_class())
+    print(TAG, "werte", gespeichert, [(r, round(L, 2)) for r, L in zip(ROLLEN[1:], laenge[1:])],
+          "Zeilen", [str(h.row_name) for h in cdo.get_editor_property("Zeilen")][1:3], "Faktor", list(cdo.get_editor_property("Faktor")))
+
+if PART == "strg":
+    # Strg = Blocken (Task 4): Ducken nur noch auf C; Tauchen (Dive) bleibt auf Strg
+    s_ = unreal.InputSettings.get_input_settings()
+    weg = [m for m in s_.get_editor_property("action_mappings")
+           if str(m.get_editor_property("action_name")) == "Crouch" and str(m.get_editor_property("key").get_editor_property("key_name")) == "LeftControl"]
+    for m in weg:
+        s_.remove_action_mapping(m, True)
+    s_.save_key_mappings()   # schreibt nur Saved/Config – DefaultInput.ini (Projekt, git) selbst anpassen
+    ini = "G:/Game/Ash/Config/DefaultInput.ini"
+    zeilen = open(ini, encoding="utf-8").read().split("\n")
+    open(ini, "w", encoding="utf-8").write("\n".join(z for z in zeilen if not ('ActionName="Crouch"' in z and "Key=LeftControl)" in z)))
+    print(TAG, "strg: entfernt", len(weg), "Ducken-Tasten jetzt",
+          [str(m.get_editor_property("key").get_editor_property("key_name")) for m in s_.get_editor_property("action_mappings") if str(m.get_editor_property("action_name")) == "Crouch"])
+
+if PART == "speichern":
+    # nur speichern, wenn alle drei fehlerfrei kompilieren (add_kampf/add_dodge übergehen die harmlosen TRASH-Meldungen)
+    bps = [unreal.load_asset(a) for a in (KAMPF, "/Game/Ash/Systems/Combat/AC_AshDodge", "/Game/Ash/Characters/Player/BP_AshPlayerCharacter")]
+    for bp in bps:
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    status = {bp.get_name(): str(bp.get_editor_property("status")) for bp in bps}
+    if any("ERROR" in v for v in status.values()):
+        fail(f"Kompilierfehler, nicht gespeichert: {status}")
+    for bp in bps:
+        print(TAG, "gespeichert", bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=False))

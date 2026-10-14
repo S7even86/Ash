@@ -1172,6 +1172,100 @@ if PART == "gseitstart_bew":
             [(9.9, g_nie_end("AshGASPStopp", "Loslassen nach Rückwärts (Ich-Sicht)", 0.0)), (10.0, lambda: g_y()), (10.1, fp(False)), (10.6, None)]
 
 
+# ---- Unbewaffneter Kampf Task 2 (Plan 2026-10-14-unbewaffneter-kampf): AC_AshKampf
+def k_bt():
+    cls = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshKampf").generated_class()
+    return pawn().get_component_by_class(cls)
+
+
+K_ROLLEN = ["None", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]   # AC_AshKampf.Schlag 0..10
+
+
+def k_schlag():
+    return K_ROLLEN[k_bt().get_editor_property("Schlag")]
+
+
+def k_ruf(fn):
+    def f():
+        if "tempo" in fn:
+            print(f"{TAG} Tempo beim Klick {pawn().get_velocity().length():.0f}")
+        k_bt().call_method(fn.split()[0])
+    return f
+
+
+def k_probe():
+    s_ = k_schlag()
+    seq = st.setdefault("ks", [])
+    if not seq or seq[-1] != s_:
+        seq.append(s_)
+
+
+def k_soll(name, folge):
+    # folge = erwartete Schlag-Folge ab dem letzten Zurücksetzen (None-Einträge ignoriert); danach wieder frei
+    def fn():
+        seq = [x for x in st.pop("ks", []) if x != "None"]
+        jetzt = k_schlag()
+        print(f"{TAG} {name}: Folge {seq}, jetzt {jetzt}")
+        if seq != folge:
+            err(f"{name}: Folge {seq} statt {folge}")
+        if jetzt != "None" and folge:
+            err(f"{name}: Kombo endet nicht ({jetzt})")
+    return fn
+
+
+def k_proben(t0, t1):
+    return [(t0 + i / 30.0, k_probe) for i in range(int((t1 - t0) * 30))]
+
+
+def k_ausdauer(wert):
+    def fn():
+        p = pawn()
+        p.call_method("ChangeEnergy", (-10000.0, False))
+        p.call_method("ChangeEnergy", (float(wert), False))
+    return fn
+
+
+def k_abbruch_start():
+    st["kab"] = None
+    st["kab0"] = st["t"]
+
+
+def k_abbruch_probe():
+    if st.get("kab") is None and st["t"] > st["kab0"] + 0.05 and k_schlag() == "None":
+        st["kab"] = st["t"] - st["kab0"]
+
+
+def k_abbruch_end():
+    # Rolle 0,1 s nach L1: L1 endet erst am Abbruch-Punkt (60 % von 0,73 s = 0,44 s), nicht sofort und nicht erst am Ende
+    t = st.pop("kab")
+    print(f"{TAG} Rolle in L1: Schlag endet nach {t}")
+    if t is None or not 0.38 <= t <= 0.6:
+        err(f"Abbruch-Punkt: Schlag endet nach {t} statt ~0,44 s")
+
+
+def k_strg():
+    keys = [str(m.get_editor_property("key").get_editor_property("key_name")) for m in unreal.InputSettings.get_input_settings().get_editor_property("action_mappings") if str(m.get_editor_property("action_name")) == "Crouch"]
+    print(f"{TAG} Ducken-Tasten {keys}")
+    if "LeftControl" in keys or "C" not in keys:
+        err(f"Ducken-Tasten falsch: {keys}")
+
+
+if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
+    STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)
+    STEPS += [(12.5, k_soll("Einzelschlag", ["L1"])), (12.6, hold_right), (12.7, roll), (12.75, k_ruf("Leicht"))] + k_proben(12.75, 13.6)
+    STEPS += [(13.7, k_soll("Klick in der Rolle", [])), (13.8, lambda: st.update(hold_right=False)), (14.2, k_ausdauer(5)), (14.3, k_ruf("Leicht"))]
+    STEPS += k_proben(14.3, 14.9) + [(15.0, k_soll("ohne Ausdauer", [])), (15.1, k_ausdauer(100)), (15.2, lambda: frei_on())]
+    # Lauf-Angriff: die Figur dreht sich erst zur freien Richtung und beschleunigt -> Klick 1,7 s nach dem Sprint-Start
+    STEPS += [(15.3, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (17.0, k_ruf("Leicht tempo")), (17.4, k_ruf("Leicht"))]
+    STEPS += k_proben(17.0, 19.2) + [(19.3, k_soll("Lauf-Angriff", ["Lauf", "L2"])), (19.4, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))),
+                                     (19.5, lambda: st.update(sprint=False))]
+    # Rolle 0,1 s nach L1 -> L1 endet erst am Abbruch-Punkt
+    STEPS += [(20.3, k_abbruch_start), (20.3, k_ruf("Leicht")), (20.4, hold_right), (20.4, roll)] + [(20.3 + i / 60.0, k_abbruch_probe) for i in range(1, 60)]
+    STEPS += [(21.4, k_abbruch_end), (21.5, lambda: st.update(hold_right=False)), (22.3, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),

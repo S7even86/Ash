@@ -1,6 +1,7 @@
 # Bauteile für Paket 7a (Kampf) anlegen und an die Spielfigur hängen: AC_AshLockOn (Task 4), AC_AshDodge (Task 6).
 # Ordner /Game/Ash/Systems/Combat (Spec §3.1 / Plan Task 7). Logik schreiben Tools/add_lockon.mjs bzw. Tools/add_dodge.mjs,
 # Werte Tools/setup_combat.py. Mehrfach ausführbar (vorhandene bleiben). Aufruf mit den gewünschten Namen:
+#   (AC_AshKampf: Tools/add_kampf.mjs, Kampf 14.10.)
 #   Tools/ue_remote.py "G:/Game/Tools/setup_combat_components.py AC_AshLockOn" --timeout 120   (Editor offen, kein Play)
 import sys
 import unreal
@@ -13,7 +14,7 @@ sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 FOLDER = "/Game/Ash/Systems/Combat"
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
-NAMES = {"AC_AshLockOn": "AshLockOn", "AC_AshDodge": "AshDodge", "AC_AshHolster": "AshHolster"}   # Halterungen 13.10.: Tools/add_holster.mjs
+NAMES = {"AC_AshLockOn": "AshLockOn", "AC_AshDodge": "AshDodge", "AC_AshHolster": "AshHolster", "AC_AshKampf": "AshKampf"}   # Halterungen 13.10.: Tools/add_holster.mjs
 wanted = [a for a in sys.argv[1:] if a in NAMES] or list(NAMES)
 for asset in wanted:
     path = f"{FOLDER}/{asset}"

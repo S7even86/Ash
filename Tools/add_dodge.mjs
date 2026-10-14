@@ -21,6 +21,10 @@ let id = 10;
 async function call(tool, args, toolset = BT) {
   const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
   const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  // 14.10.: nach dem Kompilieren der Figur meldet der Vorschaubild-Szene-Darsteller (versteckte Editor-Welt) beim Neu-Instanziieren
+  // von AC_AshCameraMode „Attempted to access TRASH_AC_AshCameraMode…“ – harmlos, Kompilieren läuft durch (Status prüft kampf_setup.py speichern)
+  const nurTrash = c.split("\n").filter(Boolean).every(z => /TRASH_AC_AshCameraMode|property AshCameraMode in .*BP_AshPlayerCharacter/.test(z));
+  if (nurTrash && res.json.result?.isError) { console.log(`ASH ${tool}: nur TRASH_AC_AshCameraMode-Meldungen – ignoriert`); return null; }
   if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
   try { return JSON.parse(c).returnValue; } catch { return c; }
 }
@@ -81,7 +85,11 @@ const combat = { category: "Ash|Combat" };
 await ensureVars(DG, [
   ["DodgeStaminaCost", "float", combat], ["DodgeCooldown", "float", combat], ["DodgeIFrames", "float", combat],
   ["DodgeRollSeconds", "float", combat], ["DodgeAnim", { refPath: "/Script/Engine.DataTableRowHandle" }, combat],
-  ["LastDodge", "float"], ["PendingDir", { refPath: "/Script/CoreUObject.Vector2D" }], ["DodgeAttackCancel", "float", combat]]);
+  ["LastDodge", "float"], ["PendingDir", { refPath: "/Script/CoreUObject.Vector2D" }], ["DodgeAttackCancel", "float", combat],
+  ["AbbruchAb", "float"], ["WartetDir", { refPath: "/Script/CoreUObject.Vector" }]]);
+// Abbruch-Punkt des laufenden Schlags: AshKampf setzt AbbruchAb = Spielzeit, ab der ein Faust-Schlag abgebrochen werden darf
+// (Kampf Task 2; die Faust-Montage meldet ab ~0,2 s keine Position mehr). 0 = Waffen: Montage-Position ab DodgeAttackCancel.
+const FAUST = `(> ${V("AbbruchAb")} 0.0)`;
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 
 // Server: eigentliche Rolle. Prüfungen, Ausdauer, Blickrichtung, Unverwundbarkeit, Animation, Timer.
@@ -98,7 +106,8 @@ await writeFn(DG, "DoDodge", [["WorldDir", { refPath: "/Script/CoreUObject.Vecto
       ; weiter als DodgeAttackCancel s) – davor gesperrt (kein Schlagen und Ausweichen zugleich)
       (bind animi (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
       (bind attacking (Class|BPCharacterBase|GetIsAttacking :self ch))
-      (bind cancel (and attacking (>= (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) ${T("DodgeAttackCancel")})))
+      (bind pos (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)))
+      (bind cancel (and attacking (select ${FAUST} (>= now ${V("AbbruchAb")}) (>= pos ${T("DodgeAttackCancel")}))))
       (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")}))
                          (and grounded (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
                     (and (>= (- now ${V("LastDodge")}) ${T("DodgeCooldown")})
@@ -116,8 +125,17 @@ await writeFn(DG, "DoDodge", [["WorldDir", { refPath: "/Script/CoreUObject.Vecto
         (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
         (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndIFrames" :Time ${T("DodgeIFrames")} :bLooping false)
-        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndRoll" :Time ${T("DodgeRollSeconds")} :bLooping false)))
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndRoll" :Time ${T("DodgeRollSeconds")} :bLooping false)
+        (else
+          ; Kampf Task 2: Rolle vor dem Abbruch-Punkt des eigenen Schlags -> merken und am Abbruch-Punkt nachholen
+          ; ponytail: der eigene Rechner sperrt die Bewegungseingabe für die nachgeholte Rolle nicht (LockMoveInput kennt AbbruchAb nicht)
+          (if (and attacking (not cancel))
+            (Variables|Default|SetWartetDir WorldDir)
+            (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (select ${FAUST} (- ${V("AbbruchAb")} now) (- ${T("DodgeAttackCancel")} pos))) :bLooping false)))))
     (:CastFailed)))`);
+
+await writeFn(DG, "DodgeNachholen", [], `(fn DodgeNachholen ()
+  (CallFunction|DoDodge :WorldDir ${V("WartetDir")}))`);
 
 await writeFn(DG, "EndIFrames", [], `(fn EndIFrames ()
   ; Server: wieder verwundbar - aber nur, wenn die Figur noch lebt (Tod setzt bCanBeDamaged selbst auf aus)
@@ -262,6 +280,7 @@ await writeFn(DG, "QueueDodge", [["Direction", { refPath: "/Script/CoreUObject.V
 await compile(DG);
 
 // Spielfigur: linke Alt-Taste -> Bewegungsrichtung relativ zur Figur -> AshDodge.QueueDodge
+if (!ONLY || ONLY.includes("AshDodgePressed")) {
 await writeFn(CH, "AshDodgePressed", [], `(fn AshDodgePressed ()
   ; linke Alt-Taste (Paket 7a): Ausweichen in Bewegungsrichtung, ohne Bewegung nach hinten
   (bind input (Pawn|Input|GetLastMovementInputVector))
@@ -283,4 +302,5 @@ await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors
   }
 }
 await compile(CH);
+}
 console.log("ASH-DODGE fertig - jetzt node Tools/ash_rpc.mjs .../AC_AshDodge ServerDodge, dann Tools/setup_combat.py");
