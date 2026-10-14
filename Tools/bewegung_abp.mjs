@@ -422,7 +422,7 @@ const GSTART_ENDE = [0.67, 0.44, 0.47, 0.70, 0.68, 0.32, 0.42, 0.42, 0.54, 0.54]
 // Einsatzpunkt je Start (S7even 14.10.: beim Joggen zu übertrieben -> Ausholen überspringen; Gehen von vorn)
 const GSTART_ANFANG = [0.40, 0.25, 0.25, 0.40, 0.40, 0, 0, 0, 0, 0];   // 2. Runde: noch kürzer (S7even: „zu viel Animation“)
 // Stufe 3 Neigung in Kurven (Stellknöpfe): volle Neigung ab GNEIG_RATE °/s Drehung bei Jogg-Tempo, weich mit GNEIG_TEMPO (FInterpTo)
-const GNEIG_RATE = 300.0, GNEIG_TEMPO = 6.0;
+const GNEIG_RATE = 300.0, GNEIG_TEMPO = 6.0;   // 14.10. S7even: 120/8 probiert -> „vorher war es besser“, zurück auf 300/6
 const GASP_LAENGE = [4.73, 5.30, 5.03, 7.80, 7.80, 6.93];   // M_Neutral_Stand_Idle_Break_v01..v06_MH (gemessen 13.10.)
 async function gasp_abp() {
   const blueprint = { refPath: FIGUR };
