@@ -267,6 +267,8 @@ def watch(dt):
     if st.get("hold_right"):
         yaw = p.get_control_rotation().yaw
         p.add_movement_input(unreal.MathLibrary.get_right_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)), 1.0, False)
+    if "zug" in st:   # Laufen relativ zur Kamera (Grad, 90 = rechts) – Pivot-Prüfung
+        p.add_movement_input(unreal.MathLibrary.get_forward_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=p.get_control_rotation().yaw + st["zug"])), 1.0, False)
     if "lenk" in st:
         lenk_watch(p, body, dt)
     hand_watch(body)
@@ -1077,6 +1079,41 @@ def g_umkehr():
 if PART == "gwende_bew":   # Stufe 3 Wenden: im Joggen Eingabe um 180° umkehren -> Run-Reface 180 (Wahl 4/5), danach Blick = Laufrichtung
     STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on()), (8.5, g_umkehr)] + [(8.5 + i / 30.0, g_start_probe) for i in range(1, 30)] + \
             [(10.0, g_start_end("Wende im Joggen", [4, 5])), (10.1, lambda: st.update(sprint=False)), (10.8, None)]
+
+
+def g_pivot_probe():
+    if st.setdefault("piv_n", 0) < 8:   # Werte vor und direkt nach der Umkehr
+        st["piv_n"] += 1
+        print(f"{TAG} Pivot-Werte: Tempo {g_val('GroundSpeed(Length)'):.0f}, Richtung {g_val('Direction(Degree)'):.0f}, Eingabe {g_val('AshGASPAccWinkel'):.0f}, "
+              f"Drehart {pawn().get_editor_property('AshGASPRotationMode')}, bewegt {g_val('Should Move')}, GASP {g_val('AshGASP')}, "
+              f"vorher Richtung {g_val('AshGASPAltRichtung'):.0f} Tempo {g_val('AshGASPAltTempo'):.0f}, Pivot {g_val('AshGASPPivot')} Wahl {g_val('AshGASPPivotWahl')} Zeit {g_val('AshGASPPivotZeit'):.2f}")
+    if g_val("AshGASPPivot"):
+        st.setdefault("piv", set()).add(g_val("AshGASPPivotWahl"))
+
+
+def g_pivot_end(erlaubt):
+    def fn():
+        w = st.pop("piv", set())
+        print(f"{TAG} Pivot: Animationen {sorted(w)} (erlaubt {erlaubt}), jetzt {g_val('AshGASPPivot')}")
+        if not w or not w <= set(erlaubt):
+            err(f"Pivot falsch/fehlt {sorted(w)}")
+        if g_val("AshGASPPivot"):
+            err("Pivot endet nicht")
+    return fn
+
+
+def g_frei_rechts():
+    # freie Richtung suchen (frei_on), Kamera 90° nach links drehen -> die freie Richtung liegt rechts; nicht vorwärts laufen
+    frei_on()
+    st["sprint"] = False
+    c = pawn().get_controller()
+    r = c.get_control_rotation()
+    c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=r.pitch, yaw=r.yaw - 90.0))
+
+
+if PART == "gpivot_bew":   # Stufe 3 Pivots: Seitwärts-Laufen (Ich-Sicht = Drehart wie Blocken) rechts -> links: Run_Pivot_RR_LR (Wahl 4)
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, fp(True)), (7.0, g_frei_rechts), (7.2, lambda: st.update(zug=90.0)), (8.7, lambda: st.update(zug=-90.0))] + \
+            [(8.4, g_pivot_probe), (8.6, g_pivot_probe)] + [(8.7 + i / 60.0, g_pivot_probe) for i in range(1, 60)] + [(9.8, g_pivot_end([4])), (9.9, lambda: st.pop("zug", None)), (10.0, fp(False)), (10.6, None)]
 
 
 if PART == "gstehen_bew":

@@ -2372,3 +2372,26 @@ if PART == "gasp_neigung":
     eal.save_loaded_asset(bs, only_if_is_dirty=False)
     aes.close_all_editors_for_asset(bs)
     print(TAG, "gasp_neigung", len(bs.get_editor_property("sample_data")), "Proben, additiv:", bs.get_editor_property("sample_data")[0].get_editor_property("animation").get_editor_property("additive_anim_type"))
+GPIVOT = ["F_B", "B_F", "LL_RL", "RR_LR", "FL_BR", "FR_BL", "BL_FR", "BR_FL"]   # Wahl 1..8 Rennen, 9..16 Gehen (Bewegungsrichtung vor der Umkehr)
+if PART == "gasp_pivot_werte":
+    # Stufe 3 Pivots (Anvisieren/Blocken = Seitwärts-Laufen): Umkehrpunkt (Wurzeltempo längs der Anfangsrichtung kreuzt 0), Einsatz =
+    # Umkehr minus Bremszeit der Figur (Tempo / 1500), Ende = Umkehr plus Beschleunigungszeit + 0,15 s (90 %-Tempo erreichen die GASP-Pivots oft nicht). Root Lock. Ergebnis -> GPIVOT_ZEIT in bewegung_abp.mjs
+    AL = unreal.AnimationLibrary
+    out = []
+    for gang, v in (("Run", GTEMPO["Run"]), ("Walk", GTEMPO["Walk"])):
+        for d in GPIVOT:
+            s = unreal.load_asset(f"{GMH}/M_Neutral_{gang}_Pivot_{d}_Lfoot_MH")
+            L, k = s.get_play_length(), 120
+            p = [AL.get_bone_pose_for_time(s, "root", L * i / k, False).translation for i in range(k + 1)]
+            vel = [((b - a) * (k / L)) for a, b in zip(p, p[1:])]
+            d0 = vel[2] * unreal.Vector(1, 1, 0)
+            d0 = d0 * (1.0 / max(d0.length(), 1e-3))
+            along = [x.x * d0.x + x.y * d0.y for x in vel]
+            um = next((i for i in range(3, k) if along[i] <= 0), k // 2)
+            ein = max(0.0, L * um / k - v / 1500.0)
+            ende = min(L, L * um / k + v / 1500.0 + 0.15)   # symmetrisch: Bremszeit vor, Beschleunigungszeit (+0,15) nach der Umkehr
+            out.append([round(ein, 2), round(ende, 2)])
+            if not s.get_editor_property("force_root_lock"):
+                s.set_editor_property("force_root_lock", True)
+                eal.save_loaded_asset(s, only_if_is_dirty=False)
+    print(TAG, "gasp_pivot_werte", out)
