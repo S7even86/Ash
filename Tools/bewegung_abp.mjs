@@ -422,6 +422,8 @@ const GSTART_ENDE = [0.67, 0.44, 0.47, 0.70, 0.68, 0.32, 0.42, 0.42, 0.54, 0.54]
 // Einsatzpunkt je Start (S7even 14.10.: beim Joggen zu übertrieben -> Ausholen überspringen; Gehen von vorn)
 const GSTART_ANFANG = [0.40, 0.25, 0.25, 0.40, 0.40, 0, 0, 0, 0, 0];   // 2. Runde: noch kürzer (S7even: „zu viel Animation“)
 // Stufe 3 Neigung in Kurven (Stellknöpfe): volle Neigung ab GNEIG_RATE °/s Drehung bei Jogg-Tempo, weich mit GNEIG_TEMPO (FInterpTo)
+// Stufe 3 Wenden: Einsatzpunkt im Run-Reface 180 (nur das Herumdrehen mit Abstoßen, Ende = GSTART_ENDE 4/5)
+const GWENDE_ANFANG = 0.40;
 const GNEIG_RATE = 300.0, GNEIG_TEMPO = 6.0;   // 14.10. S7even: 120/8 probiert -> „vorher war es besser“, zurück auf 300/6
 const GASP_LAENGE = [4.73, 5.30, 5.03, 7.80, 7.80, 6.93];   // M_Neutral_Stand_Idle_Break_v01..v06_MH (gemessen 13.10.)
 async function gasp_abp() {
@@ -432,7 +434,7 @@ async function gasp_abp() {
                         ["AshGASPZiel", "float"], ["AshGASPPauseZeit", "float"], ["AshGASPR", "int"], ["AshGASPWurf", "int"],
                         ["AshGASPRuhig", "bool"], ["AshGASPNeu", "bool"], ["AshGASPEnde", "bool"], ["AshGASPOben", "float"], ["AshGASPStopp", "bool"], ["AshGASPStoppNeu", "bool"], ["AshGASPStoppAus", "bool"], ["AshGASPStoppLauf", "bool"],
                         ["AshGASPStoppZeit", "float"], ["AshGASPLetztTempo", "float"], ["AshGASPStoppSprint", "bool"], ["AshGASPStart", "bool"], ["AshGASPStartNeu", "bool"], ["AshGASPWarStand", "bool"],
-                        ["AshGASPStartWahl", "int"], ["AshGASPStartWinkel", "float"], ["AshGASPStartZeit", "float"], ["AshGASPNeigung", "float"], ["AshGASPGierRate", "float"], ["AshGASPAltGier", "float"],
+                        ["AshGASPStartWahl", "int"], ["AshGASPStartWinkel", "float"], ["AshGASPStartZeit", "float"], ["AshGASPNeigung", "float"], ["AshGASPWendeNeu", "bool"], ["AshGASPAccWinkel", "float"], ["AshGASPGierRate", "float"], ["AshGASPAltGier", "float"],
                         ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => [`AshGASPS${k}`, "bool"]), ...[1, 2, 3, 4, 5, 6].map(k => [`AshGASPP${k}`, "bool"])])
     if (!vars.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
   // Wartezeit von außen setzbar (Prüfung gstehen_bew überspringt die 8–15 s; S7even kann im Editor zusehen)
@@ -516,14 +518,19 @@ async function gasp_abp() {
   (Variables|Default|SetAshGASPLetztTempo (select (Variables|Default|GetShouldMove) (Variables|Default|GetGroundSpeed(Length)) 0.0))
   ; Task 8b Anlaufen: aus dem Stand losgehen -> Start-Animation je Winkel (Eingabe gegen Blickrichtung) und Gehen/Rennen
   ; nur beim Gehen (S7even 14.10.: beim Joggen auch gekürzt noch zu viel -> Joggen/Sprinten ohne Start-Animation)
-  (Variables|Default|SetAshGASPStartNeu (and (and (and (Variables|Default|GetShouldMove) (Variables|Default|GetAshGASPWarStand)) (< (Class|CharacterMovementComponent|GetMaxWalkSpeed :self ${cmc}) 300.0)) (and (not (Variables|Default|GetAshGASPStart)) (and (Variables|Default|GetAshGASP) (not (Variables|Default|GetAshIsCrouching))))))
-  (Variables|Default|SetAshGASPStartWinkel (select (Variables|Default|GetAshGASPStartNeu) (Animation|CalculateDirection :Velocity (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self ${cmc}) :BaseRotation (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))) (Variables|Default|GetAshGASPStartWinkel)))
+  (Variables|Default|SetAshGASPAccWinkel (Animation|CalculateDirection :Velocity (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self ${cmc}) :BaseRotation (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
+  ; Stufe 3 Wenden: im Joggen/Sprinten (normales Laufen, Drehart 0) Eingabe > 135° gegen die Blickrichtung -> Ende des Run-Reface 180
+  (Variables|Default|SetAshGASPWendeNeu (and (and (and (Variables|Default|GetShouldMove) (> (Variables|Default|GetGroundSpeed(Length)) 300.0)) (> (Math|Float|Absolute(Float) (Variables|Default|GetAshGASPAccWinkel)) 135.0))
+    (and (and (not (Variables|Default|GetAshGASPStart)) (Variables|Default|GetAshGASP)) (and (not (Variables|Default|GetAshIsCrouching)) (== (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0)))))
+  (Variables|Default|SetAshGASPStartNeu (or (Variables|Default|GetAshGASPWendeNeu) (and (and (and (Variables|Default|GetShouldMove) (Variables|Default|GetAshGASPWarStand)) (< (Class|CharacterMovementComponent|GetMaxWalkSpeed :self ${cmc}) 300.0)) (and (not (Variables|Default|GetAshGASPStart)) (and (Variables|Default|GetAshGASP) (not (Variables|Default|GetAshIsCrouching)))))))
+  (Variables|Default|SetAshGASPStartWinkel (select (Variables|Default|GetAshGASPStartNeu) (Variables|Default|GetAshGASPAccWinkel) (Variables|Default|GetAshGASPStartWinkel)))
   (Variables|Default|SetAshGASPStartWahl (select (Variables|Default|GetAshGASPStartNeu)
+    (select (Variables|Default|GetAshGASPWendeNeu) (select (< (Variables|Default|GetAshGASPStartWinkel) 0.0) 4 5)
     (+ (select (< (Class|CharacterMovementComponent|GetMaxWalkSpeed :self ${cmc}) 300.0) 5 0)
        (select (< (Math|Float|Absolute(Float) (Variables|Default|GetAshGASPStartWinkel)) 45.0) 1
-         (select (< (Math|Float|Absolute(Float) (Variables|Default|GetAshGASPStartWinkel)) 135.0) (select (< (Variables|Default|GetAshGASPStartWinkel) 0.0) 2 3) (select (< (Variables|Default|GetAshGASPStartWinkel) 0.0) 4 5))))
+         (select (< (Math|Float|Absolute(Float) (Variables|Default|GetAshGASPStartWinkel)) 135.0) (select (< (Variables|Default|GetAshGASPStartWinkel) 0.0) 2 3) (select (< (Variables|Default|GetAshGASPStartWinkel) 0.0) 4 5)))))
     (Variables|Default|GetAshGASPStartWahl)))
-  (Variables|Default|SetAshGASPStartZeit (select (Variables|Default|GetAshGASPStartNeu) ${startAnfang} (+ (Variables|Default|GetAshGASPStartZeit) (Utilities|Time|GetWorldDeltaSeconds))))
+  (Variables|Default|SetAshGASPStartZeit (select (Variables|Default|GetAshGASPStartNeu) (select (Variables|Default|GetAshGASPWendeNeu) ${GWENDE_ANFANG} ${startAnfang}) (+ (Variables|Default|GetAshGASPStartZeit) (Utilities|Time|GetWorldDeltaSeconds))))
   (Variables|Default|SetAshGASPStart (and (and (or (Variables|Default|GetAshGASPStart) (Variables|Default|GetAshGASPStartNeu)) (Variables|Default|GetShouldMove)) (and (not (Variables|Default|GetIsinAir)) (and (not (Variables|Default|GetAshIsCrouching)) (< (Variables|Default|GetAshGASPStartZeit) ${startEnde})))))
   ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => `(Variables|Default|SetAshGASPS${k} (and (Variables|Default|GetAshGASPStart) (== (Variables|Default|GetAshGASPStartWahl) ${k})))`).join("\n  ")}
   (Variables|Default|SetAshGASPWarStand (Variables|Default|GetAshGASPSteht))

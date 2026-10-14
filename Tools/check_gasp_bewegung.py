@@ -1066,6 +1066,19 @@ if PART == "gkurve_bew":   # Stufe 3: Joggen, Rechtskurve 150°/s, Linkskurve 15
             [(10.2, g_neig_end), (10.3, lambda: st.update(sprint=False)), (11.0, None)]
 
 
+def g_umkehr():
+    # Laufrichtung (= Kamera) schlagartig um 180° drehen, Herumdreh-Animation erwartet
+    c = pawn().get_controller()
+    r = c.get_control_rotation()
+    c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=r.pitch, yaw=r.yaw + 180.0))
+    st["start_wahl"] = set()
+
+
+if PART == "gwende_bew":   # Stufe 3 Wenden: im Joggen Eingabe um 180° umkehren -> Run-Reface 180 (Wahl 4/5), danach Blick = Laufrichtung
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on()), (8.5, g_umkehr)] + [(8.5 + i / 30.0, g_start_probe) for i in range(1, 30)] + \
+            [(10.0, g_start_end("Wende im Joggen", [4, 5])), (10.1, lambda: st.update(sprint=False)), (10.8, None)]
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),
