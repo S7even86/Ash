@@ -124,3 +124,15 @@ Aufräumen der Mischform-Reste (`Dev/Spike/GASP`, `ABP_AshPlayer_MH`, Puppen-Var
 - Beine GASP + Oberkörper Paket: Hüftbewegung beider Quellen kann sich beißen – im Handtest mit Einhand/Zweihand prüfen.
 - Vendor/GASP ist nicht im Repo: frischer Klon braucht die Wiederherstellung (gasp-einbau.md), die umgerechneten `_MH`-Dateien
   dagegen liegen im Repo und reichen zum Spielen.
+
+## 8. Reihenfolge der Animations-Kapitel (S7even 14.10.)
+
+1. **Normales Movement** (dieser Entwurf, GASP ohne Waffe) – fertig bis auf Koop-Häkchen Geh-Taste
+2. **Unbewaffneter Kampf**
+3. **Werkzeuge**
+4. **Einhand-Waffen**
+5. **Bogen**
+6. **Zweihand-Waffen**
+
+Jede Waffengruppe bekommt einen eigenen vollständigen Satz, auch Laufen/Stehen/Drehen (Entscheidung 14.10.). Bis dahin: mit Waffe normales
+Laufen = GASP-Beine + Paket-Oberkörper, Blocken/Anvisieren = Paket komplett. Drehen auf der Stelle (Schritt 7) gehört in die Waffen-Sätze.
