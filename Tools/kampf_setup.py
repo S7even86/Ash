@@ -253,7 +253,7 @@ ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
 FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0}     # Schadens-Faktor (Task 3)
 AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
-SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 120.0, "Konter": 30.0}
+SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 270.0, "Konter": 30.0}   # Lauf 120 -> 270: S7even 14.10. „im Sprint 1 bis 2 m weiter, mehr Wumms“
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 
 
@@ -283,8 +283,8 @@ if PART == "werte":
         keys = [AL.get_bone_pose_for_frame(s_, "root", f, False) for f in range(nf + 1)]
         t0 = keys[0].translation
         weit = max(k.translation.y - t0.y for k in keys)
-        f = min(1.0, SCHRITT_CM[art(r)] / weit) if weit > 5.0 else 1.0
-        if f < 0.999:
+        f = SCHRITT_CM[art(r)] / weit if weit > 5.0 else 1.0   # stauchen oder strecken (Lauf-Angriff 14.10. länger)
+        if abs(f - 1.0) > 0.001:
             s_.get_editor_property("controller").set_bone_track_keys(
                 "root", [t0 + (k.translation - t0) * f for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
             AL.set_bone_compression_settings(s_, AL.get_bone_compression_settings(s_))   # neu komprimieren, sonst spielt das Spiel die alten Daten

@@ -1225,8 +1225,8 @@ lassen (die Kombo-Fenster und der Abbruch-Punkt rechnen sich mit). Einzelne Schl
 3. Speichern.
 
 **Schritt nach vorn (S7even 14.10.: „echter Schritt, gekürzt“):** Im Stand machen die Schläge einen echten Schritt (Root Motion an),
-auf etwa 30 cm (leichte Schläge, Konter), 70 cm (Tritte) und 120 cm (Lauf-Schlag) gekürzt. Die Weiten stehen in `Tools/kampf_setup.py`
-(`SCHRITT_CM`); `werte` staucht den Wurzelweg der Animation darauf. Im Laufen spielen die leichten Schläge die Oberkörper-Kopien
+auf etwa 30 cm (leichte Schläge, Konter), 70 cm (Tritte) und 270 cm (Lauf-Schlag im Sprint, verlängert 14.10. für mehr Wucht – gemessen 2,9 m) gebracht. Die Weiten stehen in `Tools/kampf_setup.py`
+(`SCHRITT_CM`); `werte` staucht oder streckt den Wurzelweg der Animation darauf. Im Laufen spielen die leichten Schläge die Oberkörper-Kopien
 `<Datei>_Oben` (ohne Root Motion, Kanal *UpperBody*).
 
 Eine neue Animation muss erst auf den MetaHuman umgerechnet sein (§42.6) und braucht ihren Schadens-Marker (43.2). Ändert sich die Länge

@@ -1756,6 +1756,41 @@ if PART == "ausholen_bew":
     STEPS += [(16.5 + i / 60.0, a_probe) for i in range(1, 50)] + [(17.5, a_soll), (18.0, None)]
 
 
+# ---- Lauf-Angriff-Weg (S7even 14.10.: „im Sprint 1 bis 2 m weiter, mehr Wumms“ -> SCHRITT_CM Lauf 270): ein Klick im Sprint
+def k_lauf_start():
+    st["lw"] = {"an": None, "ende": None}
+    k_bt().call_method("Leicht")
+
+
+def k_lauf_probe():
+    lw = st.get("lw")
+    if not lw:
+        return
+    s_, ort = k_schlag(), pawn().get_actor_location()
+    if s_ == "Lauf" and lw["an"] is None:
+        lw["an"] = ort
+    elif lw["an"] is not None and s_ != "Lauf" and lw["ende"] is None:
+        lw["ende"] = ort
+
+
+def k_lauf_soll():
+    lw = st.pop("lw")
+    if lw["an"] is None or lw["ende"] is None:
+        err(f"Lauf-Angriff: kein vollständiger Lauf-Angriff gemessen ({lw})")
+        return
+    d = lw["ende"] - lw["an"]
+    weit = (d.x * d.x + d.y * d.y) ** 0.5
+    print(f"{TAG} Lauf-Angriff: Weg während des Schlags {weit:.0f} cm (Wurzelweg 270)")
+    if not 220.0 <= weit <= 330.0:
+        err(f"Lauf-Angriff: {weit:.0f} cm statt ca. 270")
+
+
+if PART == "faust_lauf_weit_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on()), (7.1, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))),
+             (8.8, k_lauf_start)] + [(8.8 + i / 60.0, k_lauf_probe) for i in range(1, 96)]
+    STEPS += [(10.45, k_lauf_soll), (10.5, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.6, lambda: st.update(sprint=False)), (11.0, None)]
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)
