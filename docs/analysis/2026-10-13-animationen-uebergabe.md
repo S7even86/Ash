@@ -52,3 +52,6 @@ S7even: Epic liefert einen eigenen MetaHuman-Umrechner: `/MetaHumanCharacter/Ani
 
 ## ERSTER SCHRITT im neuen Chat (mit S7even vereinbart 13.10.)
 Bevor an Grundbewegungen gebaut wird: dieselbe Gehen-Animation dreimal umrechnen – (1) jetziger Umrechner, (2) automatisch erzeugter (Retarget Animations), (3) unserer + Epics Schritte (Speed Planting, Stride Warping, Align Pole Vector) + 4 IK-Ziele + angeglichene Pose – Fußrutschen und Nahaufnahmen vergleichen, Gewinner wird Standard. Details: docs/reference/umrechner-vergleich.md.
+
+## Nachtrag 14.10.: Free100Animations
+S7even hat `Free100Animations` (105 Handlungs-Animationen auf dem UE5-Mannequin: Feuer anzünden, Kochen, Werkbank, Schärfen, Pflücken, Säen, Graben, Abbauen, Holz sägen, Angeln, Essen/Trinken, Aufheben, Truhe/Tür, Magie …) ins Lager geben lassen: `AshLager /Game/Vendor/Free100Animations`. Entscheidung S7even: „wir nehmen die, die sind gut“ → Quelle für die Überlebens-Handlungen (Teilprojekt B) und Magie; vor dem Einbau Root Lock prüfen und mit dem Standard-Umrechner auf den MetaHuman bringen.
