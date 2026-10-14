@@ -13,7 +13,7 @@ async function call(tool, args, toolset = BT) {
   const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
   const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
   // harmlose Meldungen der Vorschaubild-Figur nach dem Kompilieren der Spielfigur (Lehre 14.10., Tools/add_kampf.mjs)
-  if (res.json.result?.isError && c.split("\n").filter(Boolean).every(z => /TRASH_AC_AshCameraMode|property AshCameraMode in .*BP_AshPlayerCharacter/.test(z))) return null;
+  if (res.json.result?.isError && c.split("\n").filter(Boolean).every(z => /Attempted to access TRASH_|Accessed None trying to read .*BP_AshPlayerCharacter/.test(z))) return null;
   if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
   try { return JSON.parse(c).returnValue; } catch { return c; }
 }

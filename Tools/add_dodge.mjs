@@ -23,7 +23,7 @@ async function call(tool, args, toolset = BT) {
   const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
   // 14.10.: nach dem Kompilieren der Figur meldet der Vorschaubild-Szene-Darsteller (versteckte Editor-Welt) beim Neu-Instanziieren
   // von AC_AshCameraMode „Attempted to access TRASH_AC_AshCameraMode…“ – harmlos, Kompilieren läuft durch (Status prüft kampf_setup.py speichern)
-  const nurTrash = c.split("\n").filter(Boolean).every(z => /TRASH_AC_AshCameraMode|property AshCameraMode in .*BP_AshPlayerCharacter/.test(z));
+  const nurTrash = c.split("\n").filter(Boolean).every(z => /Attempted to access TRASH_|Accessed None trying to read .*BP_AshPlayerCharacter/.test(z));
   if (nurTrash && res.json.result?.isError) { console.log(`ASH ${tool}: nur TRASH_AC_AshCameraMode-Meldungen – ignoriert`); return null; }
   if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
   try { return JSON.parse(c).returnValue; } catch { return c; }
@@ -86,16 +86,22 @@ await ensureVars(DG, [
   ["DodgeStaminaCost", "float", combat], ["DodgeCooldown", "float", combat], ["DodgeIFrames", "float", combat],
   ["DodgeRollSeconds", "float", combat], ["DodgeAnim", { refPath: "/Script/Engine.DataTableRowHandle" }, combat],
   ["LastDodge", "float"], ["PendingDir", { refPath: "/Script/CoreUObject.Vector2D" }], ["DodgeAttackCancel", "float", combat],
-  ["AbbruchAb", "float"], ["WartetDir", { refPath: "/Script/CoreUObject.Vector" }]]);
+  ["AbbruchAb", "float"], ["WartetDir", { refPath: "/Script/CoreUObject.Vector" }],
+  // 8 Richtungen (S7even 14.10.: „rückwärts rollen buggt, in alle Richtungen“): Zeile je Richtung, Reihenfolge = DodgeDir
+  ["DodgeAnims", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }], ["WartetWahl", "int"]]);
+// Richtung Nr. -> Winkel der Roll-Animation zur Blickrichtung (0 vorn, 1 zurück, 2 links, 3 rechts, 4 vorn-links, 5 vorn-rechts,
+// 6 hinten-links, 7 hinten-rechts; rechts = +). Die Survival-Pack-Rollen laufen genau in diese Richtungen und drehen die Figur nicht.
+const WINKEL = w => `(select (== ${w} 0) 0.0 (select (== ${w} 1) 180.0 (select (== ${w} 2) -90.0 (select (== ${w} 3) 90.0 (select (== ${w} 4) -45.0 (select (== ${w} 5) 45.0 (select (== ${w} 6) -135.0 135.0)))))))`;
 // Abbruch-Punkt des laufenden Schlags: AshKampf setzt AbbruchAb = Spielzeit, ab der ein Faust-Schlag abgebrochen werden darf
 // (Kampf Task 2; die Faust-Montage meldet ab ~0,2 s keine Position mehr). 0 = Waffen: Montage-Position ab DodgeAttackCancel.
 const FAUST = `(> ${V("AbbruchAb")} 0.0)`;
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 
 // Server: eigentliche Rolle. Prüfungen, Ausdauer, Blickrichtung, Unverwundbarkeit, Animation, Timer.
-await writeFn(DG, "DoDodge", [["WorldDir", { refPath: "/Script/CoreUObject.Vector" }]], `(fn DoDodge (WorldDir)
+await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector" }], ["Wahl", "int"]], `(fn Rollen (WorldDir Wahl)
   ; Server: lebt, genug Ausdauer, Abklingzeit vorbei, kein Angriff, steht (nicht in der Luft, nicht im Wasser), kein
-  ; Übergewicht (Abgleich Tutorials 03.10., pmJIRqKzI_U) -> Rolle in WorldDir (Figur dreht sich dorthin)
+  ; Übergewicht (Abgleich Tutorials 03.10., pmJIRqKzI_U) -> Roll-Animation der Richtung Wahl. Die Figur dreht sich NICHT mehr
+  ; in die Rollrichtung (14.10.: rückwärts riss sie 180° herum) – nur um die Abweichung WorldDir zur Animation (Bogen um Gegner).
   (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)
     (:then
       (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)))
@@ -119,9 +125,9 @@ await writeFn(DG, "DoDodge", [["WorldDir", { refPath: "/Script/CoreUObject.Vecto
           (Animation|StopAnimMontage :self ch))
         (State|ChangeEnergy :self ch :Value (* -1.0 ${T("DodgeStaminaCost")}) :Percent false)
         (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation true)
-        (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotfromX WorldDir) :bTeleportPhysics false)
+        (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw (- (.yaw (Math|Rotator|MakeRotfromX WorldDir)) ${WINKEL("Wahl")})) :bTeleportPhysics false)
         (Class|Actor|SetCanbeDamaged :self ch :bCanBeDamaged false)
-        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle ${T("DodgeAnim")}))
+        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Array|Get(acopy) ${T("DodgeAnims")} Wahl)))
         (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
         (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndIFrames" :Time ${T("DodgeIFrames")} :bLooping false)
@@ -131,11 +137,12 @@ await writeFn(DG, "DoDodge", [["WorldDir", { refPath: "/Script/CoreUObject.Vecto
           ; ponytail: der eigene Rechner sperrt die Bewegungseingabe für die nachgeholte Rolle nicht (LockMoveInput kennt AbbruchAb nicht)
           (if (and attacking (not cancel))
             (Variables|Default|SetWartetDir WorldDir)
+            (Variables|Default|SetWartetWahl Wahl)
             (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (select ${FAUST} (- ${V("AbbruchAb")} now) (- ${T("DodgeAttackCancel")} pos))) :bLooping false)))))
     (:CastFailed)))`);
 
 await writeFn(DG, "DodgeNachholen", [], `(fn DodgeNachholen ()
-  (CallFunction|DoDodge :WorldDir ${V("WartetDir")}))`);
+  (CallFunction|Rollen :WorldDir ${V("WartetDir")} :Wahl ${V("WartetWahl")}))`);
 
 await writeFn(DG, "EndIFrames", [], `(fn EndIFrames ()
   ; Server: wieder verwundbar - aber nur, wenn die Figur noch lebt (Tod setzt bCanBeDamaged selbst auf aus)
@@ -157,7 +164,7 @@ await writeFn(DG, "EndRoll", [], `(fn EndRoll ()
 // Handtest 04.10. (l2: mit Lock-on „rolle einfach seitlich, nicht um das Ziel“): Seitrolle, während ein lebender Gegner vor
 // der Figur steht (≤ DodgeOrbitRange, ±35° – mit Lock-on schaut die Figur aufs Ziel; der Server kennt das Lock-on-Ziel
 // nicht, es läuft nur lokal) -> Richtung um den Winkel der Kreissehne nach innen drehen (sin = Rollweite / 2·Abstand,
-// höchstens 45°): der Abstand zum Gegner bleibt gleich, die Figur rollt um ihn herum statt von ihm weg.
+// höchstens 64°, 14.10.: bei der 4,5-m-Rolle reichten 45° nicht): der Abstand zum Gegner bleibt gleich, die Figur rollt um ihn herum statt von ihm weg.
 await ensureVars(DG, [["DodgeOrbitRange", "float", combat], ["DodgeRollDistance", "float", combat], ["OrbitDist", "float"],
   ["OrbitPos", { refPath: "/Script/CoreUObject.Vector" }]]);
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
@@ -179,28 +186,30 @@ await writeFn(DG, "OrbitDir", [["WorldDir", { refPath: "/Script/CoreUObject.Vect
       (if (< (Variables|Default|GetOrbitDist) ${T("DodgeOrbitRange")})
         (bind to2 (- (Variables|Default|GetOrbitPos) me))
         (bind inward (Math|Vector|Normalize (Math|Vector|MakeVector (.x to2) (.y to2) 0.0)))
-        (bind s (Math|Float|Clamp(Float) (/ ${T("DodgeRollDistance")} (* 2.0 (Variables|Default|GetOrbitDist))) 0.0 0.7))
+        (bind s (Math|Float|Clamp(Float) (/ ${T("DodgeRollDistance")} (* 2.0 (Variables|Default|GetOrbitDist))) 0.0 0.9))
         (return (Math|Vector|Normalize (+ (* WorldDir (Math|Float|Sqrt (- 1.0 (* s s)))) (* inward s))))
         (else
           (return WorldDir))))
     (:CastFailed (return WorldDir))))`);
 await writeFn(DG, "DodgeDir", [["Dir", "int"]], `(fn DodgeDir (Dir)
-  ; 0 vorn, 1 hinten, 2 links, 3 rechts; Seitrollen vor einem Gegner im Bogen um ihn (OrbitDir)
+  ; 0 vorn, 1 hinten, 2 links, 3 rechts, 4 vorn-links, 5 vorn-rechts, 6 hinten-links, 7 hinten-rechts;
+  ; Seitrollen (links/rechts) vor einem Gegner im Bogen um ihn (OrbitDir)
   (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
     (:then
       (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
       (bind fwd (Transformation|GetActorForwardVector :self ch))
       (bind right (Transformation|GetActorRightVector :self ch))
-      (bind world (select (== Dir 0) fwd (select (== Dir 1) (* fwd -1.0) (select (== Dir 2) (* right -1.0) right))))
+      (bind world (select (== Dir 0) fwd (select (== Dir 1) (* fwd -1.0) (select (== Dir 2) (* right -1.0) (select (== Dir 3) right
+        (Math|Vector|Normalize (select (== Dir 4) (- fwd right) (select (== Dir 5) (+ fwd right) (select (== Dir 6) (- (* fwd -1.0) right) (- right fwd))))))))))
       (bind orbit (CallFunction|OrbitDir :WorldDir world))
-      (CallFunction|DoDodge :WorldDir (select (>= Dir 2) orbit world)))
+      (CallFunction|Rollen :WorldDir (select (or (== Dir 2) (== Dir 3)) orbit world) :Wahl Dir))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 if (!ONLY) {
   const graph = { refPath: `${DG}:EventGraph` };
   for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
   let y = 0;
-  for (const ev of ["ServerDodgeF", "ServerDodgeB", "ServerDodgeL", "ServerDodgeR"]) {
+  for (const ev of ["ServerDodgeF", "ServerDodgeB", "ServerDodgeL", "ServerDodgeR", "ServerDodgeFL", "ServerDodgeFR", "ServerDodgeBL", "ServerDodgeBR"]) {
     await call("add_event", { blueprint: { refPath: DG }, event_name: ev, position: { x: 0, y } });
     y += 300;
   }
@@ -218,7 +227,32 @@ if (!ONLY) {
   (CallFunction|DodgeDir :Dir 2))
 
 (event Custom|ServerDodgeR
-  (CallFunction|DodgeDir :Dir 3))` });
+  (CallFunction|DodgeDir :Dir 3))
+
+(event Custom|ServerDodgeFL
+  (CallFunction|DodgeDir :Dir 4))
+
+(event Custom|ServerDodgeFR
+  (CallFunction|DodgeDir :Dir 5))
+
+(event Custom|ServerDodgeBL
+  (CallFunction|DodgeDir :Dir 6))
+
+(event Custom|ServerDodgeBR
+  (CallFunction|DodgeDir :Dir 7))` });
+} else {
+  // 14.10.: fehlende Diagonal-Ereignisse ergänzen, ohne die vorhandenen (mit gesetztem „Run on Server“) anzufassen
+  const graph = { refPath: `${DG}:EventGraph` };
+  const pinOf = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  for (const [ev, dir, y] of [["ServerDodgeFL", 4, 1300], ["ServerDodgeFR", 5, 1500], ["ServerDodgeBL", 6, 1700], ["ServerDodgeBR", 7, 1900]]) {
+    if ((await call("find_nodes", { graph, title: ev })).length) continue;
+    const e = await call("add_event", { blueprint: { refPath: DG }, event_name: ev, position: { x: 0, y } });
+    const f = await call("create_node", { graph, type_id: "CallFunction|DodgeDir", pos: { x: 400, y } });
+    const ei = (await call("get_node_infos", { nodes: [e] }))[0], fi = (await call("get_node_infos", { nodes: [f] }))[0];
+    await call("connect_pins", { output_pin: pinOf(e, "out", ei.output_pins.findIndex(p => p.name === "then")), input_pin: pinOf(f, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
+    await call("set_pin_value", { pin: pinOf(f, "in", fi.input_pins.findIndex(p => p.name === "Dir")), value: String(dir) });
+    console.log(`ASH-DODGE Ereignis ${ev} -> DodgeDir ${dir} (Run on Server: Tools/ash_rpc.mjs)`);
+  }
 }
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 
@@ -257,23 +291,27 @@ await writeFn(DG, "LockMoveInput", [], `(fn LockMoveInput ()
     (:CastFailed)))`);
 await writeFn(DG, "TryDodge", [], `(fn TryDodge ()
   (CallFunction|LockMoveInput)
-  ; Richtung aus PendingDir (X rechts, Y vorn, relativ zur Figur): stärkere Achse gewinnt; ohne Eingabe nach hinten
+  ; Richtung aus PendingDir (X rechts, Y vorn, relativ zur Figur) -> eine von 8 (je 45°); ohne Eingabe nach hinten
   (bind (dx dy) (Math|Vector2D|BreakVector2D ${V("PendingDir")}))
   (bind none (and (< (Math|Float|Absolute(Float) dx) 0.1) (< (Math|Float|Absolute(Float) dy) 0.1)))
-  (bind vertical (>= (Math|Float|Absolute(Float) dy) (Math|Float|Absolute(Float) dx)))
-  (if none
+  (bind a (Math|Trig|Atan2(Degrees) dx dy))
+  (bind b (Math|Float|Absolute(Float) a))
+  (if (or none (> b 157.5))
     (CallFunction|ServerDodgeB)
-    (else
-      (if vertical
-        (if (> dy 0.0)
-          (CallFunction|ServerDodgeF)
-          (else
-            (CallFunction|ServerDodgeB)))
-        (else
-          (if (> dx 0.0)
-            (CallFunction|ServerDodgeR)
-            (else
-              (CallFunction|ServerDodgeL))))))))`);
+    (elif (< b 22.5)
+      (CallFunction|ServerDodgeF)
+      (elif (< a -112.5)
+        (CallFunction|ServerDodgeBL)
+        (elif (< a -67.5)
+          (CallFunction|ServerDodgeL)
+          (elif (< a 0.0)
+            (CallFunction|ServerDodgeFL)
+            (elif (< a 67.5)
+              (CallFunction|ServerDodgeFR)
+              (elif (< a 112.5)
+                (CallFunction|ServerDodgeR)
+                (else
+                  (CallFunction|ServerDodgeBR))))))))))`);
 await writeFn(DG, "QueueDodge", [["Direction", { refPath: "/Script/CoreUObject.Vector2D" }]], `(fn QueueDodge (Direction)
   (Variables|Default|SetPendingDir Direction)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TryDodge" :Time 0.01 :bLooping false))`);

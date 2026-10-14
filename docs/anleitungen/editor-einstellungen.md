@@ -1325,6 +1325,31 @@ Das Original bleibt so unverändert, und du kannst jederzeit zurück.
 **Achtung:** `Tools/kampf_setup.py bewegung_bs` baut den Bewegungssatz neu und setzt wieder `A_Idle_Active_MH` ein. Hast du etwas
 getauscht, sag Claude Bescheid – dann trägt er deine Animation ins Skript ein (`Haltung` in `Tools/kampf_auswahl.txt`).
 
+### 43.9 Rollen in 8 Richtungen (linke Alt-Taste, 14.10.)
+
+Seit 14.10. hat jede Richtung ihre eigene Roll-Animation (Survival Pack). Die Figur dreht sich dabei **nicht** mehr herum
+(vorher riss sie sich beim Rückwärts-Rollen um 180° um). Richtung = WASD beim Drücken, ohne Taste nach hinten.
+
+| Nr. | Richtung | Zeile in `DT_AshAnimations_Player` | Animation (Ordner `Characters/Animations/Bewegung/MH`) |
+|---|---|---|---|
+| 0 | vorn | `Ash_Dodge_Roll` | `AS_BH_Roll_F_Seq_Ash_MH` |
+| 1 | zurück | `Ash_Dodge_Roll_B` | `AS_BH_Roll_BL_Seq_Ash_MH` (rollt gerade zurück) |
+| 2 | links | `Ash_Dodge_Roll_L` | `AS_BH_Roll_L_Seq_Ash_MH` |
+| 3 | rechts | `Ash_Dodge_Roll_R` | `AS_BH_Roll_R_Seq_Ash_MH` |
+| 4 | vorn-links | `Ash_Dodge_Roll_FL` | `AS_BH_Roll_L_45_Seq_Ash_MH` |
+| 5 | vorn-rechts | `Ash_Dodge_Roll_FR` | `AS_BH_Roll_R_45_Seq_Ash_MH` |
+| 6 | hinten-links | `Ash_Dodge_Roll_BL` | `AS_BH_Roll_BL_45_Seq_Ash_MH` |
+| 7 | hinten-rechts | `Ash_Dodge_Roll_BR` | `AS_BH_Roll_BR_45_Seq_Ash_MH` |
+
+- **Wo eingetragen:** `Systems/Combat/AC_AshDodge` → Klassen-Standardwerte → **DodgeAnims** (8 Einträge, Reihenfolge wie die Nummern
+  oben). Die `…_Ash_MH`-Animationen sind Kopien der Pack-Animationen mit 1,5-fachem Weg (4,5 m statt 3 m, wie die alte Rolle).
+- **Animation tauschen:** in der Tabellen-Zeile das Feld *Anim* auf eine andere Animation stellen. Die neue Animation muss **in die
+  Richtung der Zeile rollen** und die Figur nicht drehen, sonst rollt sie schief. Root Motion muss an sein.
+- **Weg ändern:** Claude sagen „Rolle X m“ – er rechnet die Kopien neu (`Tools/kampf_setup.py rollen`, Wert `ROLL_WEITE`) und
+  stellt `AC_AshDodge` → `DodgeRollDistance` auf denselben Weg (jetzt 451 cm).
+- **Bogen um den Gegner:** Steht ein Gegner vor dir (≤ 6 m, `DodgeOrbitRange`), rollen links/rechts im Bogen um ihn herum statt
+  weg. Dafür braucht `DodgeRollDistance` den echten Rollweg – stimmt er nicht, rollt die Figur vom Gegner weg.
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

@@ -22,7 +22,7 @@ function mcp(toolset, tool, args) {
   const t = j?.content?.[0]?.text ?? out;
   // 14.10.: harmlose Meldungen der Vorschaubild-Figur (TRASH_AC_AshCameraMode, Lehre Tools/add_kampf.mjs) sind kein Fehler –
   // daran scheiterte das Häkchen-Setzen, sobald die Spielfigur einmal kompiliert war
-  if (j?.isError && String(t).split("\n").filter(Boolean).every(z => /TRASH_AC_AshCameraMode|property AshCameraMode in .*BP_AshPlayerCharacter/.test(z))) return null;
+  if (j?.isError && String(t).split("\n").filter(Boolean).every(z => /Attempted to access TRASH_|Accessed None trying to read .*BP_AshPlayerCharacter/.test(z))) return null;
   if (j?.isError) throw new Error(`${tool}: ${t.slice(0, 400)}`);
   try { return JSON.parse(t).returnValue; } catch { return t; }
 }

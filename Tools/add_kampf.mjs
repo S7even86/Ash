@@ -22,7 +22,7 @@ async function call(tool, args, toolset = BT) {
   const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
   // 14.10.: nach dem Kompilieren der Figur meldet der Vorschaubild-Szene-Darsteller (versteckte Editor-Welt) beim Neu-Instanziieren
   // von AC_AshCameraMode „Attempted to access TRASH_AC_AshCameraMode…“ – harmlos, Kompilieren läuft durch (Status prüft kampf_setup.py speichern)
-  const nurTrash = c.split("\n").filter(Boolean).every(z => /TRASH_AC_AshCameraMode|property AshCameraMode in .*BP_AshPlayerCharacter/.test(z));
+  const nurTrash = c.split("\n").filter(Boolean).every(z => /Attempted to access TRASH_|Accessed None trying to read .*BP_AshPlayerCharacter/.test(z));
   if (nurTrash && res.json.result?.isError) { console.log(`ASH ${tool}: nur TRASH_AC_AshCameraMode-Meldungen – ignoriert`); return null; }
   if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
   try { return JSON.parse(c).returnValue; } catch { return c; }

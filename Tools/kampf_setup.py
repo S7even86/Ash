@@ -528,3 +528,51 @@ if PART == "idle_aufrecht":
     eal.save_loaded_asset(bs, only_if_is_dirty=False)
     print(TAG, "idle_aufrecht: Stand-Punkte ->", ziel.get_name())
 
+# ---- Rollen in 8 Richtungen (S7even 14.10.: „rückwärts rollen buggt, andere Animation, in alle Richtungen“ -> Survival-Pack-Rollen)
+# Reihenfolge = AC_AshDodge.DodgeDir: 0 vorn, 1 zurück, 2 links, 3 rechts, 4 vorn-links, 5 vorn-rechts, 6 hinten-links, 7 hinten-rechts.
+# Gemessen 14.10.: alle 1,28 s, 301 cm, keine Wurzel-Drehung; „BL“ rollt gerade zurück (über die linke Schulter).
+ROLL_MH = "/Game/Ash/Characters/Animations/Bewegung/MH"
+ROLL_RICHTUNG = [("F", "F"), ("B", "BL"), ("L", "L"), ("R", "R"), ("FL", "L_45"), ("FR", "R_45"), ("BL", "BL_45"), ("BR", "BR_45")]
+ROLL_WEITE = 1.5   # wie die bisherige Rolle (bewegung_setup.py ROLLE_WEITE, Handtest 12.10.)
+
+if PART == "rollen":
+    dt, rows = dt_rows()
+    vorlage = next(r for r in rows if r[0] == "Ash_Dodge_Roll")   # Tempo, Ein-/Ausblenden der bisherigen Rolle übernehmen
+    namen = [r[0] for r in rows]
+    griffe, fertig = [], []
+    for d, n in ROLL_RICHTUNG:
+        quelle, kopie = f"{ROLL_MH}/AS_BH_Roll_{n}_Seq_MH", f"{ROLL_MH}/AS_BH_Roll_{n}_Seq_Ash_MH"
+        if not eal.does_asset_exist(kopie):
+            eal.duplicate_asset(quelle, kopie)
+        rb, rn = unreal.load_asset(quelle), unreal.load_asset(kopie)
+        nf = AL.get_num_frames(rb)
+        keys = [AL.get_bone_pose_for_frame(rb, "root", f, False) for f in range(nf + 1)]
+        rn.get_editor_property("controller").set_bone_track_keys("root", [k.translation * ROLL_WEITE for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
+        AL.set_bone_compression_settings(rn, AL.get_bone_compression_settings(rn))
+        rn.set_editor_property("enable_root_motion", True)
+        rn.modify()
+        eal.save_loaded_asset(rn, only_if_is_dirty=False)
+        zeile = "Ash_Dodge_Roll" if d == "F" else f"Ash_Dodge_Roll_{d}"
+        r = [zeile] + list(vorlage[1:])
+        name = kopie.split("/")[-1]
+        r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{kopie}.{name}'\"", r[2])
+        if zeile in namen:
+            rows[namen.index(zeile)] = r
+        else:
+            rows.append(r)
+            namen.append(zeile)
+        griffe.append(unreal.DataTableRowHandle(data_table=dt, row_name=zeile))
+        fertig.append((d, n))
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    dg = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshDodge")
+    cdo = unreal.get_default_object(dg.generated_class())
+    cdo.set_editor_property("DodgeAnims", griffe)
+    unreal.BlueprintEditorLibrary.compile_blueprint(dg)
+    dg.modify()
+    eal.save_loaded_asset(dg, only_if_is_dirty=False)
+    cdo = unreal.get_default_object(dg.generated_class())
+    print(TAG, "rollen", fertig, "DodgeAnims", [str(h.row_name) for h in cdo.get_editor_property("DodgeAnims")])
+

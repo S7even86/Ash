@@ -1605,6 +1605,90 @@ if PART == "faust_drehen_bew":   # Kampfhaltung im Stand: Kamera 90° rechts -> 
     STEPS.sort(key=lambda x: x[0])
 
 
+# ---- Rollen in 8 Richtungen (S7even 14.10.: „rückwärts rollen buggt, andere Animation, in alle Richtungen“)
+def k_rolle(name, x, y, soll_winkel):
+    # Rolle mit Eingabe (x rechts, y vorn); Start merken
+    def fn():
+        p = pawn()
+        p.call_method("ChangeEnergy", (1000.0, False))
+        st["kr8"] = {"name": name, "soll": soll_winkel, "ort": p.get_actor_location(), "gier": p.get_actor_rotation().yaw}
+        p.get_component_by_class(DODGE).call_method("QueueDodge", (unreal.Vector2D(x, y),))
+    return fn
+
+
+def k_rolle_soll():
+    import math
+    p, r = pawn(), st.pop("kr8")
+    d = p.get_actor_location() - r["ort"]
+    rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=r["gier"])
+    vor, rechts = unreal.MathLibrary.get_forward_vector(rot), unreal.MathLibrary.get_right_vector(rot)
+    w = math.degrees(math.atan2(d.x * rechts.x + d.y * rechts.y, d.x * vor.x + d.y * vor.y))
+    weit = math.hypot(d.x, d.y)
+    dreh = (p.get_actor_rotation().yaw - r["gier"] + 540.0) % 360.0 - 180.0
+    fehler = (w - r["soll"] + 540.0) % 360.0 - 180.0
+    print(f"{TAG} Rolle {r['name']}: Richtung {w:.0f}° (soll {r['soll']}°), {weit:.0f} cm, Figur gedreht {dreh:.0f}°, "
+          f"Modus {str(p.get_movement_component().get_editor_property('movement_mode')).split('.')[-1][:14]}, Ort {p.get_actor_location()}")
+    if abs(fehler) > 25.0 or weit < 250.0:
+        err(f"Rolle {r['name']}: Richtung {w:.0f}° statt {r['soll']}° oder zu kurz ({weit:.0f} cm)")
+    if abs(dreh) > 15.0:
+        err(f"Rolle {r['name']}: Figur dreht sich {dreh:.0f}° (soll nicht herumgerissen werden)")
+
+
+def k_freier_platz():
+    # freieste Stelle im Testgelände (kürzester freier Weg in 8 Richtungen am längsten), Blick weg von Gegnern (sonst Bogen-Rolle)
+    import math
+    p, w = pawn(), world()
+    mitte = p.get_actor_location()
+    halb = p.get_editor_property("capsule_component").get_scaled_capsule_half_height()
+    gegner = [a.get_actor_location() for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Character) if a != p]
+    wasser = list(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume").generated_class()))
+    ohne = [p] + wasser   # Wasser-Oberfläche ist kein Boden
+    best = None
+    for gx in range(-8, 9):
+        for gy in range(-8, 9):
+            o = mitte + unreal.Vector(gx * 300.0, gy * 300.0, 0.0)
+            boden = unreal.SystemLibrary.line_trace_single(w, o + unreal.Vector(0, 0, 300), o - unreal.Vector(0, 0, 600),
+                                                           unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, ohne, unreal.DrawDebugTrace.NONE, True)
+            if not boden:
+                continue
+            fuss = boden.to_tuple()[4]
+            if abs(fuss.z - (mitte.z - halb)) > 50.0:   # nur dieselbe Bodenhöhe (sonst landet die Prüfung im Wasserbecken)
+                continue
+            brust = fuss + unreal.Vector(0, 0, 100)
+            frei = []
+            for yaw in range(0, 360, 45):
+                d = unreal.MathLibrary.get_forward_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=float(yaw)))
+                hit = unreal.SystemLibrary.line_trace_single(w, brust, brust + d * 700.0, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1,
+                                                              False, ohne, unreal.DrawDebugTrace.NONE, True)
+                frei.append((hit.to_tuple()[4] - brust).length() if hit else 700.0)
+            weg = min(frei) - (200.0 if any((g - fuss).length() < 900.0 for g in gegner) else 0.0)
+            if not best or weg > best[0]:
+                best = (weg, fuss)
+    weg, fuss = best
+    p.set_actor_location(fuss + unreal.Vector(0, 0, halb + 2.0), False, True)
+    # Blick so, dass kein Gegner vorn liegt
+    def vorn_frei(yaw):
+        f = unreal.MathLibrary.get_forward_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw))
+        return all(math.degrees(math.acos(max(-1.0, min(1.0, ((g - fuss) * unreal.Vector(1, 1, 0)).normal().dot(f))))) > 60.0
+                   or (g - fuss).length() > 1200.0 for g in gegner)
+    yaw = next((float(y) for y in range(0, 360, 15) if vorn_frei(float(y))), 0.0)
+    rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)
+    p.set_actor_rotation(rot, False)
+    p.get_controller().set_control_rotation(rot)
+    print(f"{TAG} freier Platz: rundum mindestens {weg:.0f} cm frei, Blick {yaw:.0f}°")
+    if weg < 450.0:
+        err(f"Testgelände: kein Platz mit 4,5 m rundum (nur {weg:.0f} cm)")
+
+
+if PART == "rollen8_bew":   # 8 Richtungen, paarweise hin und zurück (bleibt im Testgelände): Richtung stimmt, weit genug, Figur dreht nicht
+    FOLGE = [("vorn", 0, 1, 0), ("zurück", 0, -1, 180), ("links", -1, 0, -90), ("rechts", 1, 0, 90),
+             ("vorn-links", -0.7, 0.7, -45), ("hinten-rechts", 0.7, -0.7, 135), ("vorn-rechts", 0.7, 0.7, 45), ("hinten-links", -0.7, -0.7, -135)]
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_freier_platz)]
+    for k, (n, x, y, w) in enumerate(FOLGE):
+        STEPS += [(7.5 + k * 2.0, k_rolle(n, x, y, w)), (9.2 + k * 2.0, k_rolle_soll)]
+    STEPS += [(7.5 + len(FOLGE) * 2.0, None)]
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)
