@@ -1025,7 +1025,7 @@ def g_start_end(name, erlaubt):
 
 
 if PART == "gstart_bew":   # Task 8b (14.10.: Start-Animationen nur noch beim Gehen/Y) -> Gehen mit Rücken zur Laufrichtung -> Reface 180 (Wahl 9/10)
-    STEPS = [(6.0, setup), (6.5, unequip), (6.8, g_y), (7.5, g_start_dreh(180.0))] + [(7.5 + i / 30.0, g_start_probe) for i in range(1, 30)] +             [(9.0, g_start_end("Gehen 180°", [9, 10])), (9.1, lambda: st.update(sprint=False)), (9.3, g_y), (10.0, None)]
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, lambda: g_y()), (7.5, g_start_dreh(180.0))] + [(7.5 + i / 30.0, g_start_probe) for i in range(1, 30)] +             [(9.0, g_start_end("Gehen 180°", [9, 10])), (9.1, lambda: st.update(sprint=False)), (9.3, lambda: g_y()), (10.0, None)]
 
 
 def g_y():
