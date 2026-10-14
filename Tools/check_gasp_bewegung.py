@@ -993,7 +993,7 @@ def g_stopp_end(name, lo, hi):
 
 if PART == "gstopp_bew":   # Task 8a: aus dem Rennen loslassen -> Stopp-Animation, Bremsweg ~100 cm, danach Stehen
     STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on()), (9.0, g_los)] + [(9.0 + i / 30.0, g_stopp_probe) for i in range(1, 30)] + \
-            [(11.0, g_stopp_end("Rennen", 70, 140)), (11.5, None)]
+            [(11.0, g_stopp_end("Rennen", 45, 100)), (11.5, None)]
 
 
 if PART == "gstehen_bew":

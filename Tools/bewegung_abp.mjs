@@ -414,7 +414,7 @@ async function bogen_abp() {
 // Vor AshVorOberkoerper: Weiche AshGASP (wahr = GASP-Zweig mit eigenem DefaultSlot, falsch = bisheriger Eingang inkl. Bogen-Zweig).
 // GASP-Zweig: AshGASPSteht ? (Kette AshGASPP1..P6 -> Unterbrechung k, sonst Grundhaltung) : BS_AshGASP_Bewegung.
 // Blendzeiten/Schleifen danach per Python: bewegung_setup.py gasp_abp_werte. Wiederholbar (erkennt den fertigen Zweig).
-const GSTOPP = { run: [0.68, 1.28], walk: [1.29, 1.68] };   // Start/Ende der Stopp-Animationen (bewegung_setup.py gasp_stopp_werte, 14.10.)
+const GSTOPP = { run: [0.75, 1.28], walk: [1.31, 1.68] };   // Start/Ende der Stopp-Animationen (bewegung_setup.py gasp_stopp_werte, 14.10.)
 const GASP_LAENGE = [4.73, 5.30, 5.03, 7.80, 7.80, 6.93];   // M_Neutral_Stand_Idle_Break_v01..v06_MH (gemessen 13.10.)
 async function gasp_abp() {
   const blueprint = { refPath: FIGUR };

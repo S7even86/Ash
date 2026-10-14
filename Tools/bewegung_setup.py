@@ -353,7 +353,7 @@ if PART == "tempo":
     # 14.10. Grundbewegung GASP (Plan 2026-10-13-grundbewegung-gasp Task 3): Tempo = Wurzeltempo der GASP-Läufe (Gehen 206, Rennen 515,
     # Sprinten 721); Beschleunigung/Bremsen/Sprung bleiben wie Demo-Karte
     WANT_V = {"WalkSpeed": 206.0, "RunSpeed": 515.0, "SprintSpeed": 721.0}
-    WANT_C = {"max_acceleration": 1500.0, "braking_deceleration_walking": 1326.0,   # 14.10. GASP-Stopp: Bremsweg Rennen ~100 cm (GSTOPP_BREMS)
+    WANT_C = {"max_acceleration": 1500.0, "braking_deceleration_walking": 2000.0,   # = GSTOPP_BREMS (Bremsweg Rennen ~66 cm)
               "braking_friction_factor": 1.0, "use_separate_braking_friction": True, "braking_friction": 0.0, "ground_friction": 8.0, "jump_z_velocity": 700.0,
               "air_control": 0.35, "gravity_scale": 1.75}
     if len(sys.argv) > 2 and sys.argv[2] == "setzen":
@@ -2290,7 +2290,7 @@ if PART == "kamera_haltungen":
     neu = unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt)
     print(TAG, "kamera_haltungen", len(zeilen) - 1, "Zeilen; Y/Länge/Lag/Z", yy, ll, lg, zz, "Ziel-Längen:",
           sorted(set(_re.findall(r"CameraLength(?:_[0-9A-F_]+)?=([0-9.]+)", neu))))
-GSTOPP_BREMS = 1326.0   # Bremsverzögerung (cm/s²): Rennen 515 -> ~100 cm Bremsweg (vorher 2000 -> ~66 cm)
+GSTOPP_BREMS = 2000.0   # Bremsverzögerung (cm/s²): Rennen 515 -> ~66 cm (14.10. erst 1326/~1 m – S7even: „beim Joggen etwas übertrieben“)
 if PART == "gasp_stopp_werte":
     # Task 8a: Ab welcher Zeit spielt die Stopp-Animation (dort ist noch genau der Bremsweg der Figur übrig) und wann steht sie.
     # Ergebnis = Konstanten für bewegung_abp.mjs gasp_stopp (GSTOPP). Stopp-Animationen bekommen Root Lock (Weg kommt von der Kapsel).
