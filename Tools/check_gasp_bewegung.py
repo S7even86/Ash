@@ -1029,6 +1029,16 @@ if PART == "gstart_bew":   # Task 8b: Rennen-Start mit Rücken zur Laufrichtung 
             [(9.0, g_start_end("Rennen 180°", [4, 5])), (9.1, lambda: st.update(sprint=False)), (10.0, None)]
 
 
+def g_y():
+    pawn().call_method("AshGehenTaste")   # wie Taste Y
+
+
+if PART == "ggeh_bew":   # Geh-Taste Y (S7even 14.10.): umschalten -> Gehen 206, nochmal -> Joggen 515
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, g_y), (7.3, lambda: frei_on())] + [(8.3 + i / 30.0, lambda: g_probe()) for i in range(30)] + \
+            [(9.4, g_tempo_end("Gehen (Y)", 206)), (9.5, g_y)] + [(10.6 + i / 30.0, lambda: g_probe()) for i in range(30)] + \
+            [(11.7, g_tempo_end("Joggen (Y aus)", 515)), (11.8, lambda: st.update(sprint=False)), (12.3, None)]
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),
