@@ -1369,6 +1369,22 @@ statt der Kombo der Lauf-Angriff. Der Stand ist davon getrennt:
 - Danach Claude Bescheid sagen: `Tools/kampf_setup.py` legt die `_Oben`-Kopien nur an, wenn sie fehlen – damit deine Änderung
   nie überschrieben wird, trägt er sie ins Skript ein.
 
+### 43.11 Kamera-Stoß beim Treffer (14.10.)
+
+Trifft dein Schlag eine Figur, stößt deine Kamera kurz nach vorn und nickt leicht (Crimson-Desert-Gefühl, kein Bild-Stocken).
+Nur du siehst ihn – der Mitspieler nicht. Stärke = Schadens-Faktor des Schlags: Jab 10 cm, Lauf-Angriff 13 cm, Tritte 18 cm,
+Konter 20 cm; hin und zurück in 0,28 s.
+
+- **Datei:** `Content/Ash/Systems/Camera/BP_AshTrefferStoss` öffnen → *Class Defaults*:
+  - *Oscillation Duration* = Dauer (0,28 s),
+  - *Loc Oscillation → X → Amplitude* = Schub nach vorn in cm (10),
+  - *Rot Oscillation → Pitch → Amplitude* = Nicken in Grad (−0,6).
+  - **Frequency nicht von Hand ändern** – sie muss zur Dauer passen (π ÷ Dauer, jetzt 11,2). Lieber Claude die neue Dauer
+    nennen: `Tools/kamera_stoss.py` stellt alles passend ein.
+- **Ausschalten zum Vergleich:** *Loc Oscillation → X → Amplitude* und *Pitch → Amplitude* auf 0.
+- Abgespielt wird er in `BP_AshPlayerCharacter` → Funktion `AshSchadenMal` (bei jedem Treffer auf eine Figur, Server → nur
+  dein Bildschirm).
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

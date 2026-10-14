@@ -292,8 +292,18 @@ if (STEPS.includes("eingabe")) {
 if (STEPS.includes("schaden")) {
   // Kampf Task 3: Schaden des Spielers = ESRPG GetBaseDamage × AshKampf.AshSchadenFaktor (Faust-Rolle, sonst 1,0). Override mit
   // Parent:-Knoten (legt add_function_graph selbst an), dazwischen AshSchadenMal – nur umverdrahten, nie per DSL schreiben.
+  // Wumms-Plan Task 2 (S7even 14.10. „Kamera-Schub beim Treffer“): GetBaseDamage läuft je Treffer auf eine Figur (ESRPG
+  // TraceDealDamage_Server, nur Server) -> Kamera-Stoß BP_AshTrefferStoss (Tools/kamera_stoss.py) als Client-RPC nur beim
+  // Angreifer, Stärke = Schadens-Faktor (Tritte/Konter stoßen stärker).
   await writeFn(CH, "AshSchadenMal", [["Wert", "float"], ["Ergebnis", "float", "out"]], `(fn AshSchadenMal (Wert)
-  (return (* Wert (Class|ACAshKampf|GetAshSchadenFaktor :self (Variables|Default|GetAshKampf)))))`);
+  (bind f (Class|ACAshKampf|GetAshSchadenFaktor :self (Variables|Default|GetAshKampf)))
+  (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController)
+    (:then
+      (bind pc (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController)))
+      (Game|Feedback|ClientStartCameraShake :self pc :Shake "/Game/Ash/Systems/Camera/BP_AshTrefferStoss.BP_AshTrefferStoss_C" :Scale f)
+      (return (* Wert f)))
+    (:CastFailed
+      (return (* Wert f)))))`);
   await compile(CH, false);
   if (!(await graphNames(CH)).includes("GetBaseDamage")) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "GetBaseDamage" });
   const graph = { refPath: `${CH}:GetBaseDamage` };

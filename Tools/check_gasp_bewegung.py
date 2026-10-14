@@ -1791,6 +1791,53 @@ if PART == "faust_lauf_weit_bew":
     STEPS += [(10.45, k_lauf_soll), (10.5, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.6, lambda: st.update(sprint=False)), (11.0, None)]
 
 
+# ---- Kamera-Stoß beim eigenen Treffer (Wumms-Plan Task 2, S7even 14.10.): Jab auf die Puppe -> Kamera stößt >= 8 cm vor, danach zurück
+def k_stoss_start(schwer):
+    def fn():
+        k_vor_puppe()
+        pl, pu = pawn(), k_puppe()
+        d = pu.get_actor_location() - pl.get_actor_location()
+        d.z = 0.0
+        pl.set_actor_location(pu.get_actor_location() - d.normal() * 110.0 + unreal.Vector(0, 0, 5), False, True)
+        st["ks_st"] = {"hp": pu.get_editor_property("Health"), "log": [], "t0": unreal.GameplayStatics.get_time_seconds(world()), "schwer": schwer}
+        k_bt().call_method("Schwer" if schwer else "Leicht")
+    return fn
+
+
+def k_stoss_probe():
+    ks = st.get("ks_st")
+    if not ks:
+        return
+    pl, pu = pawn(), k_puppe()
+    pcm = unreal.GameplayStatics.get_player_camera_manager(world(), 0)
+    cam = pl.get_component_by_class(unreal.CameraComponent)
+    vor = unreal.MathLibrary.get_forward_vector(pcm.get_camera_rotation())
+    ks["log"].append((round(unreal.GameplayStatics.get_time_seconds(world()) - ks["t0"], 2), pu.get_editor_property("Health"),
+                      round((pcm.get_camera_location() - cam.get_world_location()).dot(vor), 1)))
+
+
+def k_stoss_soll():
+    ks = st.pop("ks_st")
+    log = ks["log"]
+    treffer = next((t for t, hp, _ in log if hp < ks["hp"] - 0.1), None)
+    name = "Fronttritt" if ks["schwer"] else "Jab"
+    if treffer is None:
+        err(f"Kamera-Stoß {name}: Puppe nicht getroffen (Leben {ks['hp']:.0f} -> {log[-1][1] if log else '?'})")
+        return
+    spitze = max(v for t, _, v in log if treffer - 0.05 <= t <= treffer + 0.3)
+    danach = max(abs(v) for t, _, v in log if t >= treffer + 0.5) if any(t >= treffer + 0.5 for t, _, _ in log) else None
+    print(f"{TAG} Kamera-Stoß {name}: Treffer bei {treffer:.2f} s, Kamera vor um {spitze:.1f} cm, 0,5 s danach {danach} cm, Verlauf {log[:30:2]}")
+    if spitze < (14.0 if ks["schwer"] else 8.0):
+        err(f"Kamera-Stoß {name}: nur {spitze:.1f} cm (erwartet >= {14 if ks['schwer'] else 8} cm)")
+    if danach is None or danach > 1.0:
+        err(f"Kamera-Stoß {name}: Kamera kommt nicht zurück ({danach} cm)")
+
+
+if PART == "kamera_stoss_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_stoss_start(False))] + [(7.0 + i / 60.0, k_stoss_probe) for i in range(1, 100)] + [(8.7, k_stoss_soll)]
+    STEPS += [(9.5, k_stoss_start(True))] + [(9.5 + i / 60.0, k_stoss_probe) for i in range(1, 110)] + [(11.4, k_stoss_soll), (11.6, None)]
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)
