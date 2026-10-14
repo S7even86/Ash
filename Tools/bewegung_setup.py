@@ -2238,3 +2238,29 @@ if PART == "gasp_ducktempo":
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     print(TAG, "gasp_ducktempo", {k: cdo.get_editor_property(k) for k in ("CrouchSpeed", "AshDuckTempo", "AshDuckSprintTempo")})
+if PART == "kamera_variante":
+    # Task 6 (S7even 14.10.: Varianten nacheinander per Play testen statt Tasten): ESRPG DefaultCameraSettings am Figur-BP umstellen.
+    # Varianten: original | a (Nachziehen: Lag 5) | b (weiter + Schulter: Länge 380, Versatz Y 50, Z 55) | c (a + b); 3. Argument = Versatz Y (cm)
+    # Original (Länge 300, Versatz 0/0/45, Lag 10) wird beim ersten Lauf in Saved/kamera_original.txt gesichert.
+    import os
+    import re as _re
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    cdo = unreal.get_default_object(bp.generated_class())
+    cs = cdo.get_editor_property("DefaultCameraSettings")
+    sic = unreal.Paths.project_saved_dir() + "kamera_original.txt"
+    if not os.path.exists(sic):
+        open(sic, "w", encoding="utf-8").write(cs.export_text())
+    txt = open(sic, encoding="utf-8").read()
+    v = sys.argv[2] if len(sys.argv) > 2 else "original"
+    if v in ("a", "c"):
+        txt = _re.sub(r"(CameraLag_[0-9A-F_]+=)[0-9.]+", r"\g<1>5.000000", txt, count=1)   # nur normale Kamera (2. Satz = Zielen)
+    if v in ("b", "c"):
+        txt = _re.sub(r"(CameraLength_[0-9A-F_]+=)[0-9.]+", r"\g<1>380.000000", txt, count=1)   # nur normale Kamera (2. Satz = Zielen)
+        txt = _re.sub(r"(CameraOffset_[0-9A-F_]+=)\(X=[-0-9.]+,Y=[-0-9.]+,Z=[-0-9.]+\)", r"\g<1>(X=0.000000,Y=%s.000000,Z=55.000000)" % (sys.argv[3] if len(sys.argv) > 3 else "50"), txt, count=1)   # nur normale Kamera (2. Satz = Zielen)
+    cs.import_text(txt)
+    cdo.set_editor_property("DefaultCameraSettings", cs)
+    bp.modify()
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    neu = cdo.get_editor_property("DefaultCameraSettings").export_text()
+    print(TAG, "kamera_variante", v, _re.findall(r"Camera(?:Offset|Length|Lag)_[0-9A-F_]+=(\([^)]*\)|[0-9.]+)", neu))
