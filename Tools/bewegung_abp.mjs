@@ -426,6 +426,8 @@ const GSTART_ANFANG = [0.40, 0.25, 0.25, 0.40, 0.40, 0, 0, 0, 0, 0];   // 2. Run
 const GWENDE_ANFANG = 0.40;
 // Stufe 3 Pivots (Seitwärts-Laufen: Anvisieren/Blocken/Ich-Sicht): Wahl 1..8 Rennen, 9..16 Gehen, Richtung vor der Umkehr wie
 // bewegung_setup.py GPIVOT; Fenster [Einsatz, Ende] aus gasp_pivot_werte (14.10.)
+// 14.10. S7even: Pivots verziehen mit Waffe den Körper (GASP-Beine + Waffen-Oberkörper) -> aus; Knoten bleiben, true schaltet wieder ein
+const GPIVOT_AN = false;
 const GPIVOT = ["F_B", "B_F", "LL_RL", "RR_LR", "FL_BR", "FR_BL", "BL_FR", "BR_FL"];
 const GPIVOT_ZEIT = [[0.57, 1.41], [1.78, 2.62], [0.47, 1.31], [0.58, 1.42], [0.48, 1.32], [0.59, 1.43], [1.66, 2.49], [1.55, 2.38],
                      [2.65, 3.07], [2.77, 3.2], [2.47, 2.89], [2.35, 2.78], [2.69, 3.11], [2.72, 3.15], [1.18, 1.6], [2.52, 2.95]];
@@ -548,9 +550,9 @@ async function gasp_abp() {
   ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => `(Variables|Default|SetAshGASPS${k} (and (Variables|Default|GetAshGASPStart) (== (Variables|Default|GetAshGASPStartWahl) ${k})))`).join("\n  ")}
   ; Stufe 3 Pivots: Seitwärts-Laufen (Drehart != 0), Eingabe > 135° gegen die Bewegungsrichtung -> GASP-Pivot je Richtung
   ; gegen die Richtung des VORIGEN Bildes prüfen: bei wenig Bildern/s kehrt die Bewegung in einem Bild um (14.10.)
-  (Variables|Default|SetAshGASPPivotNeu (and (and (and (Variables|Default|GetShouldMove) (> (Variables|Default|GetAshGASPAltTempo) 150.0))
+  ${GPIVOT_AN ? `  (Variables|Default|SetAshGASPPivotNeu (and (and (and (Variables|Default|GetShouldMove) (> (Variables|Default|GetAshGASPAltTempo) 150.0))
       (> (Math|Float|Absolute(Float) (Math|Rotator|NormalizeAxis (- (Variables|Default|GetAshGASPAccWinkel) (Variables|Default|GetAshGASPAltRichtung)))) 135.0))
-    (and (and (not (Variables|Default|GetAshGASPPivot)) (Variables|Default|GetAshGASP)) (and (not (Variables|Default|GetAshIsCrouching)) (!= (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0)))))
+    (and (and (not (Variables|Default|GetAshGASPPivot)) (Variables|Default|GetAshGASP)) (and (not (Variables|Default|GetAshIsCrouching)) (!= (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0)))))` : "(Variables|Default|SetAshGASPPivotNeu false)"}
   (Variables|Default|SetAshGASPPivotWahl (select (Variables|Default|GetAshGASPPivotNeu) (+ (select (< (Variables|Default|GetAshGASPAltTempo) 300.0) 8 0) ${pivotRichtung}) (Variables|Default|GetAshGASPPivotWahl)))
   (Variables|Default|SetAshGASPPivotZeit (select (Variables|Default|GetAshGASPPivotNeu) ${pivotEin} (+ (Variables|Default|GetAshGASPPivotZeit) (Utilities|Time|GetWorldDeltaSeconds))))
   (Variables|Default|SetAshGASPPivot (and (and (or (Variables|Default|GetAshGASPPivot) (Variables|Default|GetAshGASPPivotNeu)) (Variables|Default|GetShouldMove)) (and (not (Variables|Default|GetIsinAir)) (and (not (Variables|Default|GetAshIsCrouching)) (< (Variables|Default|GetAshGASPPivotZeit) ${pivotAus})))))

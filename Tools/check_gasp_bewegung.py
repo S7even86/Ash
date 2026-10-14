@@ -1095,7 +1095,7 @@ def g_pivot_end(erlaubt):
     def fn():
         w = st.pop("piv", set())
         print(f"{TAG} Pivot: Animationen {sorted(w)} (erlaubt {erlaubt}), jetzt {g_val('AshGASPPivot')}")
-        if not w or not w <= set(erlaubt):
+        if (not erlaubt and w) or (erlaubt and (not w or not w <= set(erlaubt))):   # erlaubt [] = Pivots aus (14.10.)
             err(f"Pivot falsch/fehlt {sorted(w)}")
         if g_val("AshGASPPivot"):
             err("Pivot endet nicht")
@@ -1113,7 +1113,7 @@ def g_frei_rechts():
 
 if PART == "gpivot_bew":   # Stufe 3 Pivots: Seitwärts-Laufen (Ich-Sicht = Drehart wie Blocken) rechts -> links: Run_Pivot_RR_LR (Wahl 4)
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, fp(True)), (7.0, g_frei_rechts), (7.2, lambda: st.update(zug=90.0)), (8.7, lambda: st.update(zug=-90.0))] + \
-            [(8.4, g_pivot_probe), (8.6, g_pivot_probe)] + [(8.7 + i / 60.0, g_pivot_probe) for i in range(1, 60)] + [(9.8, g_pivot_end([4])), (9.9, lambda: st.pop("zug", None)), (10.0, fp(False)), (10.6, None)]
+            [(8.4, g_pivot_probe), (8.6, g_pivot_probe)] + [(8.7 + i / 60.0, g_pivot_probe) for i in range(1, 60)] + [(9.8, g_pivot_end([])), (9.9, lambda: st.pop("zug", None)), (10.0, fp(False)), (10.6, None)]
 
 
 if PART == "gstehen_bew":
