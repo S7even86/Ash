@@ -554,8 +554,9 @@ def played_anim(p):
         return f"? {e}"
 
 
-DIRS = [("vorn", 0.0, "NinjaTorsoHit_01_MH"), ("hinten", 180.0, "NinjaTorsoBackHit_01_MH"),
-        ("links", 90.0, "NinjaLArmHit_01_MH"), ("rechts", -90.0, "NinjaRArmHit_01_MH")]
+# seit Ash-Figur Task 4 (Paket-Animationen): Survival-Pack-Treffer, 0,9 s, blendet ab 0,65 s aus
+DIRS = [("vorn", 0.0, "AS_BH_Hurt_Light_F_Seq_MH"), ("hinten", 180.0, "AS_BH_Hurt_Light_B_Seq_MH"),
+        ("links", 90.0, "AS_BH_Hurt_Light_L_Seq_MH"), ("rechts", -90.0, "AS_BH_Hurt_Light_R_Seq_MH")]
 
 
 def r_hit(k):
@@ -610,7 +611,8 @@ def s_again():
 def s_again_check():
     got = played_anim(host())
     print(f"{TAG} Treffer-Abklingzeit: zweiter Treffer nach 0,5 s – Host spielt {got}")
-    if got != DIRS[3][2]:
+    # die erste Reaktion läuft noch oder blendet schon aus (None) – nur eine neue Reaktion (von vorn) wäre falsch
+    if got not in (DIRS[3][2], None):
         err(f"zweiter Treffer kurz danach startete eine neue Reaktion ({got}, erwartet weiter {DIRS[3][2]})")
 
 

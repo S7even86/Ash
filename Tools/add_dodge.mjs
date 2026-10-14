@@ -111,14 +111,24 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
       ; Handtest 04.10. (k5): aus dem eigenen Schlag heraus rollen, sobald dessen Treffer-Moment vorbei ist (Schlag-Animation
       ; weiter als DodgeAttackCancel s) – davor gesperrt (kein Schlagen und Ausweichen zugleich)
       (bind animi (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
-      (bind attacking (Class|BPCharacterBase|GetIsAttacking :self ch))
+      ; Faust: der Schlag zählt ab Starte (AbbruchAb) – IsAttacking kommt erst mit der Marke 1–2 Bilder später
+      (bind attacking (or (Class|BPCharacterBase|GetIsAttacking :self ch) (and ${FAUST} (< now ${V("AbbruchAb")}))))
       (bind pos (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)))
       (bind cancel (and attacking (select ${FAUST} (>= now ${V("AbbruchAb")}) (>= pos ${T("DodgeAttackCancel")}))))
+      ; 14.10. (check_combat „früh“): Animation eben gestartet, ihre Zustands-Marken (IsAttacking, Oberkörper) noch nicht da –
+      ; einmal 0,12 s warten und neu entscheiden (sonst rutscht die Rolle durch und verschluckt den Schlag). Nur eine aktive
+      ; Animation zählt: ohne (oder beim Ausblenden) liefert MontageGetPosition 0 – das ist nicht „frisch“
+      (bind frisch (and (and (Animation|Montage|MontageIsActive :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) (< pos 0.1))
+                        (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))
       (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")}))
                          (and grounded (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
                     (and (>= (- now ${V("LastDodge")}) ${T("DodgeCooldown")})
                          (or cancel (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))))
-      (if ok
+      (if frisch
+        (Variables|Default|SetWartetDir WorldDir)
+        (Variables|Default|SetWartetWahl Wahl)
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time 0.12 :bLooping false)
+      (elif ok
         (Variables|Default|SetLastDodge now)
         ; Schlag abbrechen: mit der Schlag-Animation enden auch ihre Zustands-Notifies (IsAttacking, Slot-Sperre)
         (if cancel
@@ -138,7 +148,7 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
           (if (and attacking (not cancel))
             (Variables|Default|SetWartetDir WorldDir)
             (Variables|Default|SetWartetWahl Wahl)
-            (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (select ${FAUST} (- ${V("AbbruchAb")} now) (- ${T("DodgeAttackCancel")} pos))) :bLooping false)))))
+            (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (select ${FAUST} (- ${V("AbbruchAb")} now) (- ${T("DodgeAttackCancel")} pos))) :bLooping false))))))
     (:CastFailed)))`);
 
 await writeFn(DG, "DodgeNachholen", [], `(fn DodgeNachholen ()
@@ -278,16 +288,21 @@ await writeFn(DG, "LockMoveInput", [], `(fn LockMoveInput ()
       (bind now (Utilities|Time|GetGameTimeinSeconds))
       (bind animi (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
       (bind attacking (Class|BPCharacterBase|GetIsAttacking :self ch))
-      (bind cancel (and attacking (>= (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) ${T("DodgeAttackCancel")})))
+      (bind pos (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)))
+      (bind cancel (and attacking (>= pos ${T("DodgeAttackCancel")})))
+      (bind frisch (and (and (Animation|Montage|MontageIsActive :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) (< pos 0.1))
+                        (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))
       (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${T("DodgeStaminaCost")}))
                          (and (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))) (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
                     (and (>= (- now ${V("LastLock")}) ${T("DodgeCooldown")})
                          (or cancel (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))))
-      (if ok
+      (if frisch
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "LockMoveInput" :Time 0.12 :bLooping false)
+      (elif ok
         (Variables|Default|SetLastLock now)
         (if (not (Input|IsMoveInputIgnored :self ctrl))
           (Input|SetIgnoreMoveInput :self ctrl :bNewMoveInput true))
-        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ReleaseMoveInput" :Time ${T("DodgeRollSeconds")} :bLooping false)))
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ReleaseMoveInput" :Time ${T("DodgeRollSeconds")} :bLooping false))))
     (:CastFailed)))`);
 await writeFn(DG, "TryDodge", [], `(fn TryDodge ()
   (CallFunction|LockMoveInput)

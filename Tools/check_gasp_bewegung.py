@@ -1689,6 +1689,73 @@ if PART == "rollen8_bew":   # 8 Richtungen, paarweise hin und zurück (bleibt im
     STEPS += [(7.5 + len(FOLGE) * 2.0, None)]
 
 
+# ---- Rolle im Ausholen (check_combat „früh“ wackelte 14.10.): Schwertschlag + Rolle im selben Bild, ohne und mit Treffer-Reaktion davor
+def a_schlag(fall, rolle=0.0):
+    # rolle: Sekunden nach Schlagbeginn bis zum Ausweich-Befehl (0 = selbes Bild, None = keine Rolle)
+    def fn():
+        import re
+        pl = pawn()
+        pl.call_method("ChangeEnergy", (1000.0, False))
+        h = unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player"), row_name="Attack_Sword_A1")
+        res = pl.call_method("FindInteractionPlayData", (h,))
+        data = res[-1] if isinstance(res, tuple) else res
+        names = re.findall(r"(?:^\(|,)((?:MontageToPlay|AnimationToPlay)_[0-9A-Za-z_]+)=", data.export_text())
+        pl.call_method("TryPlayMontageOrAnimation", tuple(data.get_editor_property(n) for n in names[:2]))
+        st["ah"] = {"fall": fall, "gt0": unreal.GameplayStatics.get_time_seconds(world()), "log": [], "rolle": rolle}
+        if rolle == 0.0:
+            pl.get_component_by_class(DODGE).call_method("QueueDodge", (unreal.Vector2D(-1.0, 0.0),))
+    return fn
+
+
+def a_probe():
+    if "ah" not in st:
+        return
+    pl = pawn()
+    ai = pl.get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    t = unreal.GameplayStatics.get_time_seconds(world()) - st["ah"]["gt0"]
+    if st["ah"]["rolle"] and t >= st["ah"]["rolle"]:
+        st["ah"]["rolle"] = None
+        pl.get_component_by_class(DODGE).call_method("QueueDodge", (unreal.Vector2D(-1.0, 0.0),))
+    st["ah"]["log"].append((round(unreal.GameplayStatics.get_time_seconds(world()) - st["ah"]["gt0"], 3), pl.get_editor_property("IsAttacking"),
+                            pl.get_editor_property("UpperBody"), m.get_name() if m else None, round(ai.montage_get_position(m), 2) if m else -1,
+                            round(pl.get_component_by_class(DODGE).get_editor_property("LastDodge") - st["ah"]["gt0"], 2)))
+
+
+def a_soll():
+    a = st.pop("ah")
+    roll = a["log"][-1][5] if a["log"] else -1.0
+    print(f"{TAG} Ausholen {a['fall']}: Rolle bei {roll:.2f} s, Verlauf (t, greift an, Oberkörper, Montage, Pos, Rolle) {a['log'][:8]}")
+    if 0.0 <= roll < 0.30:
+        err(f"Ausholen {a['fall']}: Rolle bei {roll:.2f} s erlaubt – sollte bis zum Treffer gesperrt sein")
+
+
+def a_treffer():
+    pl, pu = pawn(), k_puppe()
+    lib = unreal.get_default_object(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSystemLibrary").generated_class())
+    mt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee").generated_class()
+    def bpl(name, *args):
+        try:
+            return lib.call_method(name, args + (world(),))
+        except TypeError:
+            return lib.call_method(name, (world(),) + args)
+    pl.call_method("ChangeHealth", (1000.0, False, None))
+    d = bpl("MakeCommonDamageData", 10.0, mt, False)
+    d = d[-1] if isinstance(d, tuple) else d
+    bpl("ApplyAdvancedPointDamage", pl, d, pu.get_actor_location(), unreal.HitResult(), None, pu)
+    ai = pl.get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    print(f"{TAG} Treffer: Reaktion {m.get_name() if m else None}")
+
+
+if PART == "ausholen_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (8.0, a_schlag("ohne Treffer davor"))]
+    STEPS += [(8.0 + i / 60.0, a_probe) for i in range(1, 50)] + [(9.0, a_soll), (11.0, a_treffer), (11.6, a_schlag("0,6 s nach Treffer"))]
+    STEPS += [(11.6 + i / 60.0, a_probe) for i in range(1, 50)] + [(12.6, a_soll), (14.0, a_schlag("nur Schlag", None))]
+    STEPS += [(14.0 + i / 60.0, a_probe) for i in range(1, 50)] + [(15.0, a_soll), (16.5, a_schlag("Rolle nach 0,1 s", 0.1))]
+    STEPS += [(16.5 + i / 60.0, a_probe) for i in range(1, 50)] + [(17.5, a_soll), (18.0, None)]
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)
