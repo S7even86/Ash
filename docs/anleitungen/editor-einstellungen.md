@@ -1304,8 +1304,12 @@ Die Animation muss schon auf den MetaHuman umgerechnet sein (Name endet auf `_MH
 
 **C) Die Pose selbst ändern (Hände höher, Kopf tiefer …)**
 1. `A_Idle_Active_MH` doppelt anklicken.
-2. Oben **Edit in Sequencer** → **Bake to Control Rig** → den MetaHuman-Körper-Rig wählen (z. B. `MetaHuman_ControlRig`).
-3. Im Sequencer die Regler (Hände, Kopf, Becken) verschieben und Schlüssel setzen (Taste **S**).
+2. Oben **Edit in Sequencer** → zuerst den Haken **Filter Asset By Skeleton** entfernen (sonst ist die Liste leer) → **Bake To Control
+   Rig** → **MetaHuman_ControlRig** (`/Game/MetaHumans/Common/Common`). Einfacher für kleine Korrekturen: **Edit With FK Control Rig**
+   (Knochen direkt drehen).
+3. Im Sequencer die Regler (Hände, Kopf, Becken) verschieben und Schlüssel setzen (Taste **S**). Achtung: gebackene Schleifen haben in
+   jedem Bild einen Schlüssel – eine Änderung nur in einem Bild zuckt. Für eine Änderung über die ganze Schleife eine Zusatz-Schicht
+   (Additive) nehmen oder Claude in Worten sagen, was anders sein soll (er ändert eine Kopie per Skript über alle Bilder).
 4. Rechtsklick auf die Spur → **Bake Animation Sequence** → unter neuem Namen speichern, z. B. `A_Idle_Active_S7even_MH`.
 5. Diese neue Animation wie in A) in die fünf Punkte eintragen.
 
