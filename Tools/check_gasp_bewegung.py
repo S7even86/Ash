@@ -954,7 +954,8 @@ def g_oben(name, want):
     def fn():
         v = g_val("AshGASPOben")
         print(f"{TAG} {name}: GASP-Zweig {g_val('AshGASP')}, Oberkörper aus Waffen-Haltung {v}")
-        if not g_val("AshGASP") or abs(v - want) > 0.01:
+        soll_gasp = "soll Paket" not in name
+        if g_val("AshGASP") != soll_gasp or abs(v - want) > 0.01:
             err(f"{name}: GASP-Beine/Oberkörper falsch (AshGASP {g_val('AshGASP')}, Oben {v})")
     return fn
 
@@ -1114,6 +1115,12 @@ def g_frei_rechts():
 if PART == "gpivot_bew":   # Stufe 3 Pivots: Seitwärts-Laufen (Ich-Sicht = Drehart wie Blocken) rechts -> links: Run_Pivot_RR_LR (Wahl 4)
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, fp(True)), (7.0, g_frei_rechts), (7.2, lambda: st.update(zug=90.0)), (8.7, lambda: st.update(zug=-90.0))] + \
             [(8.4, g_pivot_probe), (8.6, g_pivot_probe)] + [(8.7 + i / 60.0, g_pivot_probe) for i in range(1, 60)] + [(9.8, g_pivot_end([])), (9.9, lambda: st.pop("zug", None)), (10.0, fp(False)), (10.6, None)]
+
+
+if PART == "gseit_bew":   # 14.10.: mit Schwert blocken + seitwärts -> Paket-Bewegung (kein GASP, sonst verdreht die Hüfte den Oberkörper)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.5, g_frei_rechts), (8.7, block_on), (8.9, lambda: st.update(zug=90.0)),
+             (10.0, g_oben("Schwert blocken seitwärts (soll Paket)", 1.0)), (10.1, lambda: st.pop("zug", None)),
+             (10.2, lambda: pawn().call_method("SetBlockingMode", (False,))), (10.8, g_oben("Schwert ohne Blocken", 1.0)), (11.2, None)]
 
 
 if PART == "gstehen_bew":

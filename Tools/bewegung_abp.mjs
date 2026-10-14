@@ -499,7 +499,9 @@ async function gasp_abp() {
   (bind h (Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht}))
   ; Task 4: Beine GASP auch mit Einhand (1) / Zweihand (2); Oberkörper dann aus der Paket-Haltung (AshGASPOben 1)
   ; Task 5: geduckt ebenfalls GASP (BS_AshGASP_Schleichen)
-  (Variables|Default|SetAshGASP (and (<= h 2) (not (Variables|Default|GetIsinAir))))
+  ; 14.10. S7even: mit Waffe + Seitwärts-Laufen (Blocken/Anvisieren, Drehart != 0) verdrehen GASPs 90°-Hüften den Waffen-Oberkörper
+  ; -> dann Paket-Bewegung komplett (Beine + Oberkörper aus einem Guss)
+  (Variables|Default|SetAshGASP (and (and (<= h 2) (not (Variables|Default|GetIsinAir))) (or (== h 0) (== (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0))))
   (Variables|Default|SetAshGASPOben (select (> h 0) 1.0 0.0))
   (Variables|Default|SetAshGASPSteht (< (Variables|Default|GetGroundSpeed(Length)) 5.0))
   ; Unterbrechung nur im ruhigen Stand: GASP-Zweig, keine Ich-Sicht (Kamera am Kopf), keine Montage
