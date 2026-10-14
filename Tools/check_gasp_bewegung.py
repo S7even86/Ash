@@ -3113,6 +3113,17 @@ if PART == "faust_block_voll_bild_bew":   # Vergleich: Block-Schleife als Ganzk√
     STEPS.sort(key=lambda x: x[0])
 
 
+
+if PART == "faust_block_var_bild_bew":   # Block-Varianten zum Vergleich: Deckung (Arm-Schicht wie gerade eingestellt) + Kampfbereitschaft A_Idle_Active
+    def k_haltung_arme():
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        ai.play_slot_animation_as_dynamic_montage(unreal.load_asset("/Game/Ash/Characters/Animations/Kampf/Faust/A_Idle_Active_MH"), "KampfArme", 0.15, 0.2, 1.0, 100)
+    v = lambda t, name: [(t, nah_bild(f"{name}_rechts", -90.0, dist=190.0, hoehe=-5.0, ziel="spine_03")), (t + 0.5, nah_schuss),
+                         (t + 0.7, nah_bild(f"{name}_vorn", 0.0, dist=190.0, hoehe=-5.0, ziel="spine_03")), (t + 1.2, nah_schuss), (t + 1.4, nah_zurueck)]
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_block(True))] + v(8.0, "deckung") + [(9.6, k_block(False)), (10.2, k_haltung_arme)] +             v(11.2, "bereitschaft") + [(12.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()
