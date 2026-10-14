@@ -11,19 +11,25 @@ if unreal.EditorLevelLibrary.get_pie_worlds(False):
 MAP = "/Game/Sichtung/L_Sichtung_Faust"
 STEP, REIHE = 170.0, 650.0   # cm zwischen Figuren, cm zwischen Paket-Reihen
 # Paket -> (Ordner, Ausschluss-Muster); Kandidaten = AnimSequence mit Faustkampf-Wort im Namen
-PAKETE = [
-    ("Survival (heute)", "/Game/Vendor/SimpleSurvivalAnimationPack/Animation/Sequence/BH", r"Attack|Block|Kick"),
-    ("Close Combat", "/Game/Vendor/CloseCombatAnimSet", None),
-    ("Flexible Combat", "/Game/Vendor/FlexibleCombatSystem", None),
-    ("Movement Animset Pro", "/Game/MovementAnimsetPro/Animations/InPlace", None),
-    ("RamsterZ", "/Game/RamsterZ_FreeAnims_Volume1", None),
-    ("Quaternius", "/Game/Vendor/QuaterniusUAL", r"_RM"),
-    ("Combat Magic", "/Game/CombatMagicAnims", None),
-    ("Orca", "/Game/Vendor/OrcaGamesFullAnimBundle", None),
+PAKETE = [   # (Reihe, Ordner, Ausschluss-Muster, Pflicht-Muster statt Faustkampf-Wort)
+    ("Survival (heute)", "/Game/Vendor/SimpleSurvivalAnimationPack/Animation/Sequence/BH", None, r"Attack|Block|Kick"),
+    ("Close Combat", "/Game/Vendor/CloseCombatAnimSet", None, None),
+    ("Flexible Combat", "/Game/Vendor/FlexibleCombatSystem", None, None),
+    ("Movement Animset Pro", "/Game/MovementAnimsetPro/Animations/InPlace", None, None),
+    ("RamsterZ", "/Game/RamsterZ_FreeAnims_Volume1", None, None),
+    ("Quaternius", "/Game/Vendor/QuaterniusUAL", r"_RM", None),
+    ("Combat Magic", "/Game/CombatMagicAnims", None, None),
+    ("Orca", "/Game/Vendor/OrcaGamesFullAnimBundle", None, None),
+    # 14.10. dazu (S7even): Platten-Pakete F:/I: (Lizenz ❓, lager-lizenzen.md)
+    ("Fight Animations Pack", "/Game/FightAnimations/Animations", None, None),
+    ("Hyper Fäuste", "/Game/Hyper/Locomotion/Chars/Mannequin_UE5/Anims/Locomotion", None, r"Fists|Unarmed_Idle_Ready"),
+    ("Mixamo", "/Game/Vendor/MixamoKampf", None, r"Punch"),
+    ("CMU Boxen (lange Aufnahmen)", "/Game/MocapCMU-InPlace", None, r"^0(02_05|13_1[78]|14_0[123]|15_13|17_10|56_0[3-6])$"),
 ]
 WORT = re.compile(r"punch|fist|jab|hook|uppercut|kick|boxing|unarmed|brawl|block|parry|guard|backfist|evade|attack|charged", re.I)
 WEG = re.compile(r"rifle|pistol|gun|sword|shield|spear|axe|bow|2h|1h|dualwield|walk|jog|run|fall|jump|land|dash|trashcan|door|_vic$|ninjacutdown", re.I)
 ar = unreal.AssetRegistryHelpers.get_asset_registry()
+ar.scan_paths_synchronous(["/Game/FightAnimations", "/Game/Hyper", "/Game/MocapCMU-InPlace", "/Game/Vendor/MixamoKampf"], True)   # frisch kopierte Pakete (14.10.)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 mesh_cache = {}
@@ -61,11 +67,13 @@ for a in eas.get_all_level_actors():
         eas.destroy_actor(a)
 nr, zeilen, ohne = 0, [], []
 x = 0.0
-for paket, ordner, weg in PAKETE:
+for paket, ordner, weg, nur in PAKETE:
+    def passt(n):
+        if nur:
+            return re.search(nur, n) is not None and not (WEG.search(n) and "Unarmed_Idle_Ready" not in n)
+        return WORT.search(n) is not None and not WEG.search(n) and not (weg and re.search(weg, n))
     kand = sorted({str(d.package_name) for d in ar.get_assets_by_path(ordner, recursive=True)
-                   if str(d.asset_class_path.asset_name) == "AnimSequence" and WORT.search(str(d.asset_name))
-                   and not WEG.search(str(d.asset_name)) and not (weg and re.search(weg, str(d.asset_name)) is None and paket.startswith("Survival"))
-                   and not (weg and not paket.startswith("Survival") and re.search(weg, str(d.asset_name)))})
+                   if str(d.asset_class_path.asset_name) == "AnimSequence" and passt(str(d.asset_name))})
     if not kand:
         ohne.append(paket)
         continue
