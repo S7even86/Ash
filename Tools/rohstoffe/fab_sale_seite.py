@@ -3,6 +3,12 @@
 # (Bilder als data-URIs, S7evens Urteile in der Seiten-Datenbank "fab_sale")
 import json, html
 C = json.load(open("G:/Game/Tools/rohstoffe/fab_sale_kandidaten_2026-10-14.json", encoding="utf-8"))
+# S7even 14.10.: nur seine Urteile ja/vielleicht bleiben auf der Seite (Urteile aus der Seiten-Datenbank, gesichert in fab_sale_urteile_2026-10-14.json)
+import os
+_u = "G:/Game/Tools/rohstoffe/fab_sale_urteile_2026-10-14.json"
+if os.path.exists(_u):
+    _keep = {k for k, v in json.load(open(_u, encoding="utf-8")).items() if v in ("ja", "vielleicht")}
+    C = [c for c in C if c["uid"] in _keep]
 # Empfehlung je Angebot: (Gruppe, Urteil, Grund). Urteile: kaufen / ueberlegen / nein
 R = {
  "12783d2f": ("Animationen Kampf", "kaufen", "178 Mocap-Animationen Einhand-Schwert (Kubold, Mannequin, umrechnen): Bewegung, Angriffe, Treffer, Blocks, Rollen – bodenständig, passt zum Crimson-Stil; 50 %."),
@@ -137,7 +143,7 @@ JS = """
 })();
 """
 page = (f"<title>Fab Sale Oktober</title>\n<style>{CSS}</style>\n<h1>Fab Flash-Sale Oktober 2026</h1>\n"
-        f'<p class="lead">Bis 17.10. 23:00 Uhr. {len(C)} Kandidaten aus über 14.000 Angeboten, nach unseren Bedürfnissen gesiebt (Stil bodenständig/Crimson Desert, MetaHuman, Kampf-Wumms, Kupfer-Stufe, Halterungen). Preise in Euro inkl. Steuer, Rabatt gegen den niedrigsten Preis der letzten 30 Tage. Was wir schon besitzen, ist abgezogen. Deine Urteile (ja / vielleicht / nein) werden gespeichert.</p>\n'
+        f'<p class="lead">Bis 17.10. 23:00 Uhr. {len(C)} Kandidaten aus über 14.000 Angeboten, nach unseren Bedürfnissen gesiebt (Stil bodenständig/Crimson Desert, MetaHuman, Kampf-Wumms, Kupfer-Stufe, Halterungen). Preise in Euro inkl. Steuer, Rabatt gegen den niedrigsten Preis der letzten 30 Tage. Was wir schon besitzen, ist abgezogen. Stand 14.10.: nur noch deine Ja- und Vielleicht-Urteile; Nein und Unbewertetes sind raus. Urteile werden gespeichert.</p>\n'
         f'<div class="sum"><span>Claude „kaufen“: <b>{summe["kaufen"]:.0f} €</b></span><span>„überlegen“: <b>{summe["ueberlegen"]:.0f} €</b></span><span id="dein">Dein „ja“: <b>0 €</b></span></div>\n'
         f"{secs}\n<script>{JS}</script>")
 open("G:/Game/docs/tests/seiten/fab-sale-2026-10.html", "w", encoding="utf-8").write(page)
