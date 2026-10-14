@@ -1350,6 +1350,25 @@ Seit 14.10. hat jede Richtung ihre eigene Roll-Animation (Survival Pack). Die Fi
 - **Bogen um den Gegner:** Steht ein Gegner vor dir (≤ 6 m, `DodgeOrbitRange`), rollen links/rechts im Bogen um ihn herum statt
   weg. Dafür braucht `DodgeRollDistance` den echten Rollweg – stimmt er nicht, rollt die Figur vom Gegner weg.
 
+### 43.10 Schlag in der Bewegung getrennt vom Stand anpassen (14.10.)
+
+Im Gehen/Joggen spielt die Figur eigene Kopien der leichten Schläge (nur Oberkörper, die Beine laufen weiter). Beim Sprinten kommt
+statt der Kombo der Lauf-Angriff. Der Stand ist davon getrennt:
+
+| Wann | Tabellen-Zeile (`DT_AshAnimations_Player`) | Datei (`Kampf/Faust`) |
+|---|---|---|
+| im Stand, 1.–4. Schlag | `Faust_L1` … `Faust_L4` | `A_JabHead_L_M_MH` … (ohne Endung) |
+| im Gehen/Joggen, 1.–4. Schlag | `Faust_L1_Oben` … `Faust_L4_Oben` | `A_JabHead_L_M_MH_Oben`, `A_PunchHead_R_M_MH_Oben`, `A_HookHead_L_M_MH_Oben`, `A_UppercutHead_R_IP_MH_Oben` |
+| Konter in der Bewegung | `Faust_Konter_Oben` | `A_UppercutHead_L_IP_MH_Oben` |
+| beim Sprinten (Lauf-Angriff) | `Faust_Lauf` | `A_SuperMan_Punch_R_MH` |
+
+- **Bewegung, Haltung, Marker:** in der `_Oben`-Datei ändern – der Stand merkt davon nichts (eigene Datei).
+- **Tempo nur in der Bewegung:** Zeile `Faust_L1_Oben` (usw.) → *InPlayRate*. `Faust_L1` bleibt wie es ist.
+- **Neue Animation nur für die Bewegung** (z. B. nach *Bake Animation Sequence*): nur in der `_Oben`-Zeile das Feld *Anim* auf die
+  neue Datei stellen. Root Motion in der neuen Datei aus, *Force Root Lock* an – sonst schiebt der Schlag die laufende Figur.
+- Danach Claude Bescheid sagen: `Tools/kampf_setup.py` legt die `_Oben`-Kopien nur an, wenn sie fehlen – damit deine Änderung
+  nie überschrieben wird, trägt er sie ins Skript ein.
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.
