@@ -339,3 +339,94 @@ if PART == "speichern":
         fail(f"Kompilierfehler, nicht gespeichert: {status}")
     for bp in bps:
         print(TAG, "gespeichert", bp.get_name(), eal.save_loaded_asset(bp, only_if_is_dirty=False))
+
+
+# ---- Ganzkörper-Kampfhaltung (S7even 14.10.: „beim Kampf die ganzen Animationen, Oberkörper und Beine“): Kampf-Gehen/-Laufen in
+# 8 Richtungen aus dem Fight Animations Pack -> BS_AshFaust_Kampf (Richtung -180..180, Tempo 0..600; Stand = A_Idle_Active)
+RICHTUNG = {"F": "F", "FL": "F_L", "FR": "F_R", "L": "L", "R": "R", "BL": "B_L", "BR": "B_R", "B": "B"}
+BEW_QUELLE = {"Gehen": V + "/Animations/Base/Walk/A_Move_", "Laufen": V + "/Animations/Base/Run/A_Run_"}
+BEW_TEMPO = {"Gehen": 206.0, "Laufen": 515.0}   # Spiel-Tempo (Geh-Taste Y / Joggen) – Proben laufen mit rate = Spiel-Tempo / Animations-Tempo
+
+
+def bew_mh(gang, d):
+    return f"{ZIEL}/{BEW_QUELLE[gang].split('/')[-1]}{RICHTUNG[d]}_MH"
+
+
+def wurzel_weg(s_):
+    # waagerechter Wurzelweg je Sekunde und Richtung (Grad, 0 = vorn); MetaHuman: vorn = +Y
+    import math
+    L = s_.get_play_length()
+    a = AL.get_bone_pose_for_time(s_, "root", 0.0, False).translation
+    e = AL.get_bone_pose_for_time(s_, "root", L, False).translation
+    dx, dy = e.x - a.x, e.y - a.y
+    return math.hypot(dx, dy) / L, math.degrees(math.atan2(dx, dy))
+
+
+if PART == "bewegung_umrechnen":
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    reg.scan_paths_synchronous([V], True)
+    data = [reg.get_assets_by_package_name(BEW_QUELLE[g] + RICHTUNG[d])[0] for g in BEW_QUELLE for d in RICHTUNG
+            if not eal.does_asset_exist(bew_mh(g, d))]
+    if data:
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(V + "/Mannequin/Character/Mesh/SK_Mannequin"),
+            unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(RTG), "", "", "", "_MH", ZIEL, False, False, True)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    out = []
+    for g in BEW_QUELLE:
+        for d in RICHTUNG:
+            s_ = unreal.load_asset(bew_mh(g, d))
+            v, w = wurzel_weg(s_)
+            s_.set_editor_property("enable_root_motion", False)
+            s_.set_editor_property("force_root_lock", True)   # Schleife auf der Stelle, das Tempo macht die Kapsel
+            eal.save_loaded_asset(s_, only_if_is_dirty=True)
+            out.append((g, d, round(v), round(w)))
+    print(TAG, "bewegung_umrechnen (Gang, Richtung, cm/s, Grad)", out)
+
+BS_KAMPF = f"{ZIEL}/BS_AshFaust_Kampf"
+BS_WINKEL = {"F": 0.0, "FL": -45.0, "FR": 45.0, "L": -90.0, "R": 90.0, "BL": -135.0, "BR": 135.0, "B": 180.0}   # wie CalculateDirection: rechts +
+
+if PART == "bewegung_bs":
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    sk = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh").get_editor_property("skeleton")
+
+    def probe(anim, x, y, rate=1.0):
+        s_ = unreal.BlendSample()
+        s_.set_editor_property("animation", anim)
+        s_.set_editor_property("sample_value", unreal.Vector(x, y, 0.0))
+        s_.set_editor_property("rate_scale", rate)
+        return s_
+
+    bs = unreal.load_asset(BS_KAMPF)
+    if not bs:
+        f = unreal.BlendSpaceFactoryNew()
+        f.set_editor_property("target_skeleton", sk)
+        bs = at.create_asset(BS_KAMPF.split("/")[-1], ZIEL, unreal.BlendSpace, f)
+    ps = list(bs.get_editor_property("blend_parameters"))
+    for i, (dn, lo, hi, g) in enumerate((("Direction", -180.0, 180.0, 8), ("Speed", 0.0, 600.0, 12))):
+        ps[i].set_editor_property("display_name", dn)
+        ps[i].set_editor_property("min", lo)
+        ps[i].set_editor_property("max", hi)
+        ps[i].set_editor_property("grid_num", g)
+    bs.set_editor_property("blend_parameters", ps)
+    idle = unreal.load_asset(mh(A["Haltung"]))
+    smp = [probe(idle, x, 0.0) for x in (-180.0, -90.0, 0.0, 90.0, 180.0)]
+    raten = []
+    for g in BEW_QUELLE:
+        for d in RICHTUNG:
+            a_ = unreal.load_asset(bew_mh(g, d))
+
+            L = a_.get_play_length()
+            r0 = AL.get_bone_pose_for_time(a_, "root", 0.0, False).translation
+            r1 = AL.get_bone_pose_for_time(a_, "root", L, False).translation
+            tempo = ((r1.x - r0.x) ** 2 + (r1.y - r0.y) ** 2) ** 0.5 / L
+            rate = round(BEW_TEMPO[g] / tempo, 3) if tempo > 10.0 else 1.0
+            smp.append(probe(a_, BS_WINKEL[d], BEW_TEMPO[g], rate))
+            if d == "B":
+                smp.append(probe(a_, -180.0, BEW_TEMPO[g], rate))
+            raten.append((g, d, rate))
+    bs.set_editor_property("sample_data", smp)
+    bs.modify()
+    unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])   # Raster-Tabelle rechnet nur der Blend-Space-Editor (Falle 12.10.)
+    eal.save_loaded_asset(bs, only_if_is_dirty=False)
+    print(TAG, "bewegung_bs", len(smp), "Proben, Raten", raten)
+

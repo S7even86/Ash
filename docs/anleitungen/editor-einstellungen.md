@@ -1134,7 +1134,7 @@ Ohne Waffe in der Hand (leeres Schnellleisten-Fach):
 - Ein Klick während eines Schlags wird gemerkt und startet den nächsten Schlag, sobald das Weiter-Fenster aufgeht.
 - **Strg halten** = Blocken (nur ohne Waffe; im Wasser taucht Strg wie bisher). Strg **kurz vor dem Treffer** = Parade → Angreifer
   taumelt, 1 s lang ist der nächste Linksklick ein **Konter** (doppelter Schaden). Mehr in 43.5.
-- R = Kampfhaltung (kommt in Schritt 5).
+- **R antippen** = Kampfhaltung an/aus (R **halten** steckt wie bisher die Waffe weg). Mehr in 43.7.
 
 ### 43.1 Welche Animation ist welcher Schlag?
 
@@ -1250,7 +1250,7 @@ Gut zu wissen:
 
 ### 43.6 Einmal von Hand: Server-Häkchen für „Block an“ (Koop)
 
-`ServerBlockAus` hat Claude gesetzt; bei `ServerBlockAn` fand das Werkzeug das Feld nicht. So setzt du es:
+`ServerBlockAus` und `ServerHaltung` hat Claude gesetzt; bei `ServerBlockAn` fand das Werkzeug das Feld nicht. So setzt du es:
 1. Im Content Browser **`/Game/Ash/Systems/Combat/AC_AshKampf`** doppelt anklicken.
 2. Im Graphen **Event Graph** den roten Ereignis-Knoten **`ServerBlockAn`** anklicken. Falls du ihn nicht siehst: links unter **My Blueprint**
    bei **Graphs → EventGraph** auf `ServerBlockAn` doppelklicken.
@@ -1260,6 +1260,23 @@ Gut zu wissen:
 6. Zur Kontrolle denselben Knoten **`ServerBlockAus`** anklicken: dort muss ebenfalls *Run on Server* und *Reliable* stehen.
 
 Ohne das Häkchen geht Blocken als Gastgeber trotzdem; nur ein Mitspieler im Koop könnte mit Strg nicht blocken.
+
+### 43.7 Kampfhaltung (R antippen)
+
+- **An/aus:** R kurz antippen (nur ohne Waffe). Ein Schlag oder Strg-Block schaltet sie automatisch an.
+- **Aus:** 8 s nach dem letzten Schlag/Block, beim Sprinten (zum Weglaufen), sobald eine Waffe in der Hand ist (das beendet auch eine
+  laufende Faust-Kombo und den Faust-Block) und mit R antippen.
+- **Aussehen:** der ganze Körper in Kampfstellung (Fight Animations Pack): im Stand `A_Idle_Active`, beim Gehen (Y) und Joggen die
+  Kampf-Lauf-Animationen in 8 Richtungen. Die Figur schaut dabei zur Kamera und geht seitlich/rückwärts – wie beim Blocken mit Waffe.
+
+| Was | Wo | Startwert |
+|---|---|---|
+| Wie lange die Haltung nach dem letzten Schlag/Block bleibt | `AC_AshKampf` → Class Defaults → **Ash \| Kampf** → `HaltungDauer` | 8 s |
+| Kampf-Bewegungssatz (Stand, Gehen, Laufen in 8 Richtungen) | `/Game/Ash/Characters/Animations/Kampf/Faust/BS_AshFaust_Kampf` (doppelklicken: Proben sehen, Animation tauschen) | Fight-Pack `A_Move_*`, `A_Run_*` |
+| Schaltet die Haltung im Animations-Blueprint | `ABP_AshFigur` → Funktion `AshKampfUpdate` (Variable `AshFaustHaltung`) | – |
+
+Die Proben im Bewegungssatz laufen bei Tempo 206 (Gehen) und 515 (Joggen), passend zur Figur; neu bauen mit
+`Tools/kampf_setup.py bewegung_umrechnen` und `bewegung_bs` (überschreibt Änderungen am Bewegungssatz).
 
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 

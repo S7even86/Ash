@@ -134,8 +134,8 @@ if (STEPS.includes("bauteil")) {
       (Variables|Default|SetSchlagZeit 0.0)
       ; ein Konter pro Parade
       (Variables|Default|SetKonterBis (select (== Rolle 10) 0.0 ${V("KonterBis")}))
-      ; Task 5: ein Schlag startet die Kampfhaltung
-      (Variables|Default|SetHaltung true)
+      ; Task 5: ein Schlag startet die Kampfhaltung (der Lauf-Schlag aus dem Sprint nicht)
+      (Variables|Default|SetHaltung (or ${V("Haltung")} (!= Rolle 9)))
       (Variables|Default|SetAshSchadenFaktor ${W("Faktor", "Rolle")})
       (State|ChangeEnergy :self ch :Value (* -1.0 ${W("Ausdauer", "Rolle")}) :Percent false)
       (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")})))))`);
@@ -161,8 +161,9 @@ if (STEPS.includes("bauteil")) {
   (if (> Neu 0)
     (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (select (== Neu 1) (Variables|Ash|Kampf|GetBlockAnim) (Variables|Ash|Kampf|GetHaltungAnim)) :SlotNodeName "KampfArme" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)))`);
   await writeFn(K, "ArmOptik", [], `(fn ArmOptik ()
-  ; jeder Rechner, nur Optik: Block-Deckung vor Kampfhaltung; während eines Schlags nichts (der Schlag zeigt sich selbst)
-  (bind will (select (> ${V("Schlag")} 0) 0 (select ${V("Blockt")} 1 (select ${V("Haltung")} 2 0))))
+  ; jeder Rechner, nur Optik: Block-Deckung auf den Armen; während eines Schlags nichts (der Schlag zeigt sich selbst).
+  ; Die Kampfhaltung zeigt seit 14.10. abends der ganze Körper (BS_AshFaust_Kampf in ABP_AshFigur, S7even „ganze Animationen“).
+  (bind will (select (> ${V("Schlag")} 0) 0 (select ${V("Blockt")} 1 0)))
   (if (!= will ${V("OptikSpielt")})
     (CallFunction|ArmWechsel :Neu will)))`);
   // Task 5: Kampfhaltung pflegen (Server, jedes Bild)
@@ -174,7 +175,8 @@ if (STEPS.includes("bauteil")) {
   ; Server: im Kampf (Schlag/Block) bleibt die Haltung HaltungDauer s über das Ende hinaus; Waffe in der Hand beendet sie
   (bind waffe (not (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 0))))
   (Variables|Default|SetHaltungBis (select (or (> ${V("Schlag")} 0) ${V("Blockt")}) (+ ${NOW} (Variables|Ash|Kampf|GetHaltungDauer)) ${V("HaltungBis")}))
-  (Variables|Default|SetHaltung (and ${V("Haltung")} (not (or waffe (> ${NOW} ${V("HaltungBis")})))))
+  ; Sprinten beendet die Kampfhaltung (zum Weglaufen); sonst wäre die Figur im Sprint zur Kamera gedreht
+  (Variables|Default|SetHaltung (and ${V("Haltung")} (not (or (or waffe (Class|BPCharacterPlayer|GetShouldSprint :self ${FIG})) (> ${NOW} ${V("HaltungBis")})))))
   (if (and waffe (or (> ${V("Schlag")} 0) ${V("Blockt")}))
     (CallFunction|WaffeGezogen)))`);
 
@@ -446,3 +448,40 @@ if (STEPS.includes("haltung")) {
   }
   await call("compile_blueprint", { blueprint: { refPath: PL }, warnings_as_errors: false });
 }
+
+if (STEPS.includes("drehung")) {
+  // Kampf Task 5 (Ganzkörper-Haltung, 8 Richtungen): in der Kampfhaltung schaut die Figur zur Kamera wie beim Blocken/Zielen.
+  // AshGASPMove (Figur, jedes Bild auf allen Rechnern) hat ein ODER aller Gründe (Ich-Sicht/Anvisieren ODER Blocken/Zielen) ->
+  // dahinter ein weiteres ODER mit AshKampf.Haltung, alle Abnehmer umhängen. Nur umverdrahten (AshGASPMove schreiben mehrere Skripte).
+  const graph = { refPath: `${CH}:AshGASPMove` };
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+  const all = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
+  if (all.some(([, i]) => /GetHaltung/.test(i.type_id ?? ""))) console.log("ASH-KAMPF drehung: schon");
+  else {
+    const byRef = r => all.find(([n]) => n.refPath === r);
+    // das ODER, dessen Ergebnis SetbUseControllerDesiredRotation speist
+    const oder = all.find(([n, i]) => /BooleanOR|ORBoolean/i.test(n.refPath + i.type_id) &&
+      i.output_pins[0].connected_pins?.some(c => /UseControllerDesiredRotation/.test(byRef(c.node.refPath)?.[1].type_id ?? "")));
+    if (!oder) throw new Error("ODER der Dreh-Gründe nicht gefunden");
+    const [on, oi] = oder;
+    const abnehmer = [...oi.output_pins[0].connected_pins];
+    const neu = await call("create_node", { graph, type_id: "Math|Boolean|ORBoolean", pos: { x: 600, y: -200 } });
+    const kampf = await call("create_node", { graph, type_id: "Variables|Default|GetAshKampf", pos: { x: 200, y: -100 } });
+    const halt = await call("create_node", { graph, type_id: "Class|ACAshKampf|GetHaltung", pos: { x: 400, y: -100 } });
+    const ni = await info(neu), ki = await info(kampf), hi = await info(halt);
+    for (const c of abnehmer) {
+      await call("break_pins", { output_pin: pin(on, "out", 0), input_pin: { direction: "EGPD_Input", index_id: c.index_id, node: c.node } });
+      await call("connect_pins", { output_pin: pin(neu, "out", idx(ni.output_pins, "ReturnValue")), input_pin: { direction: "EGPD_Input", index_id: c.index_id, node: c.node } });
+    }
+    await call("connect_pins", { output_pin: pin(on, "out", 0), input_pin: pin(neu, "in", idx(ni.input_pins, "A")) });
+    await call("connect_pins", { output_pin: pin(kampf, "out", 0), input_pin: pin(halt, "in", idx(hi.input_pins, "self")) });
+    await call("connect_pins", { output_pin: pin(halt, "out", idx(hi.output_pins, "Haltung")), input_pin: pin(neu, "in", idx(ni.input_pins, "B")) });
+    console.log("ASH-KAMPF drehung: Kampfhaltung dreht zur Kamera (", abnehmer.length, "Abnehmer umgehängt)");
+  }
+  await compile(CH, false);
+  console.log((await call("read_graph_dsl", { graph })).split("\n").slice(0, 12).join("\n"));
+}
+

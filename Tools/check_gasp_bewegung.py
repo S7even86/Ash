@@ -1510,24 +1510,47 @@ def k_haltung_soll(name, soll, optik=None):
     def fn():
         bt = k_bt()
         h, o = bt.get_editor_property("Haltung"), bt.get_editor_property("OptikSpielt")
-        print(f"{TAG} {name}: Kampfhaltung {h}, Arm-Schicht spielt {['nichts', 'Block', 'Haltung'][o] if 0 <= o <= 2 else o}, Schlag {k_schlag()}")
+        ganz = pawn().get_editor_property("mesh").get_anim_instance().get_editor_property("AshFaustHaltung")
+        print(f"{TAG} {name}: Kampfhaltung {h}, Ganzkörper-Haltung im ABP {ganz}, Arm-Schicht spielt {['nichts', 'Block', 'Haltung'][o] if 0 <= o <= 2 else o}, Schlag {k_schlag()}")
         if h != soll:
             err(f"{name}: Kampfhaltung {h} statt {soll}")
+        if ganz != soll:
+            err(f"{name}: Ganzkörper-Haltung im ABP {ganz} statt {soll}")
         if optik is not None and o != optik:
             err(f"{name}: Arm-Schicht {o} statt {optik}")
     return fn
 
 
 if PART == "faust_haltung_bew":   # R an/aus, Schlag startet sie, hält bis 8 s nach dem letzten Schlag, Block startet sie, Waffe beendet Haltung + Kombo
-    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_r_tippen), (7.3, k_haltung_soll("R antippen", True, 2)),
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_r_tippen), (7.3, k_haltung_soll("R antippen", True, 0)),
              (7.5, k_r_tippen), (7.8, k_haltung_soll("R nochmal", False, 0)),
              (8.0, k_ruf("Leicht")), (8.1, k_haltung_soll("Schlag startet sie", True)),
-             (16.0, k_haltung_soll("7 s nach dem Schlag", True, 2)), (17.3, k_haltung_soll("8,5 s nach dem Schlag", False, 0)),
+             (16.0, k_haltung_soll("7 s nach dem Schlag", True, 0)), (17.3, k_haltung_soll("8,5 s nach dem Schlag", False, 0)),
              (17.5, k_block(True)), (17.8, k_haltung_soll("Block startet sie", True, 1)), (18.0, k_block(False)),
              # L1 liefe ohne Waffe bis 19,13 s -> kurz nach dem Wählen des Schwerts muss der Schlag schon beendet sein
              (18.4, k_ruf("Leicht")), (18.6, k_schlag_soll("vor dem Ziehen läuft der Schlag", "L1")), (18.65, equip("Weapon_Sword")),
              (19.0, k_schlag_soll("Waffe gewählt: Schlag sofort zu Ende", "None")),
              (20.2, k_haltung_soll("Waffe gezogen mitten in der Kombo", False, 0)), (20.3, k_schlag_soll("Kombo endet mit Waffe", "None")), (20.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def k_blick_soll(name):
+    # in der Kampfhaltung schaut die Figur zur Kamera (seitwärts/rückwärts gehen), wie beim Blocken
+    def fn():
+        p = pawn()
+        d = (p.get_actor_rotation().yaw - p.get_control_rotation().yaw + 540.0) % 360.0 - 180.0
+        print(f"{TAG} {name}: Figur weicht {d:.0f}° von der Kamera ab")
+        if abs(d) > 20.0:
+            err(f"{name}: Figur schaut {d:.0f}° neben die Kamera (soll zur Kamera)")
+    return fn
+
+
+if PART == "faust_haltung_lauf_bew":   # Ganzkörper-Kampfhaltung: seitwärts joggen (Tempo 515, Füße, Blick zur Kamera), Sprint beendet sie
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, g_frei_rechts), (7.1, k_r_tippen), (7.3, lambda: st.update(zug=90.0))] + \
+            [(8.0 + i / 30.0, lambda: g_probe()) for i in range(30)] + [(9.05, g_tempo_end("Kampfhaltung seitwärts", 515)), (9.1, k_blick_soll("seitwärts")),
+             (9.15, k_haltung_soll("beim Seitwärts-Laufen", True)), (9.2, lambda: st.pop("zug", None)),
+             (9.6, lambda: frei_on()), (9.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (10.6, k_haltung_soll("Sprint beendet sie", False)),
+             (10.7, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.8, lambda: st.update(sprint=False)), (11.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -3151,6 +3174,12 @@ if PART == "faust_block_var_bild_bew":   # Block-Varianten zum Vergleich: Deckun
     v = lambda t, name: [(t, nah_bild(f"{name}_rechts", -90.0, dist=190.0, hoehe=-5.0, ziel="spine_03")), (t + 0.5, nah_schuss),
                          (t + 0.7, nah_bild(f"{name}_vorn", 0.0, dist=190.0, hoehe=-5.0, ziel="spine_03")), (t + 1.2, nah_schuss), (t + 1.4, nah_zurueck)]
     STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_block(True))] + v(8.0, "deckung") + [(9.6, k_block(False)), (10.2, k_haltung_arme)] +             v(11.2, "bereitschaft") + [(12.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+
+if PART == "faust_haltung_bild_bew":   # Bilder der Ganzkörper-Kampfstellung (R) von vier Seiten
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_r_tippen)] + nah_runde(8.0, "kampfstellung", ziel="spine_03") + [(11.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

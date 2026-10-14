@@ -1144,7 +1144,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1295,6 +1295,64 @@ if (step === "kampf_arme") {
     console.log("ASH-BEW kampf_arme b: Arm-Schicht verdrahtet ->", z.ziel.split(".").pop(), slot.refPath.split(".").pop(), lbb.refPath.split(".").pop());
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+}
+// Ganzkörper-Kampfhaltung (S7even 14.10. abends: „beim Kampf die ganzen Animationen, Oberkörper und Beine“): AshKampfUpdate setzt
+// AshFaustHaltung (Haltung der Ash-Figur, nicht geduckt); im GASP-Zweig vor dem Montage-Kanal (DefaultSlot) Schalter AshFaustHaltung ->
+// BS_AshFaust_Kampf (Fight-Pack: Kampfstellung, Kampf-Gehen/-Laufen 8 Richtungen) statt GASP/Schleichen. Schläge/Rolle bleiben darüber.
+if (step === "kampf_haltung_abp") {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  if (!(await call("list_variables", { blueprint })).includes("AshFaustHaltung")) await call("add_variable", { blueprint, name: "AshFaustHaltung", type_name: "bool" });
+  if (!(await call("list_graphs", { blueprint })).some(g => g.refPath.endsWith(":AshKampfUpdate"))) await call("add_function_graph", { blueprint, graph_name: "AshKampfUpdate" });
+  const fg = { refPath: `${FIGUR}:AshKampfUpdate` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  const ash = `(Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Animation|TryGetPawnOwner))`;
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshKampfUpdate ()
+  (Variables|Default|SetAshFaustHaltung (and (Class|ACAshKampf|GetHaltung :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${ash})) (not (Variables|Default|GetAshIsCrouching)))))` });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  // jedes Bild nach AshGASPUpdate aufrufen
+  const eg = { refPath: `${FIGUR}:EventGraph` };
+  if (!(await call("find_nodes", { graph: eg, title: "AshKampfUpdate" })).length) {
+    const gasp = (await call("find_nodes", { graph: eg, title: "AshGASPUpdate" }))[0];
+    const ku = await call("create_node", { graph: eg, type_id: "CallFunction|AshKampfUpdate", pos: { x: 1200, y: 0 } });
+    await link(gasp, await info(gasp), "then", ku, await info(ku), "execute");
+    console.log("ASH-BEW kampf_haltung_abp: AshKampfUpdate nach AshGASPUpdate");
+  }
+  const all = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
+  if (all.some(([, i]) => /BS_AshFaust_Kampf/.test(i.type_id ?? ""))) console.log("ASH-BEW kampf_haltung_abp: Schalter schon");
+  else {
+    // GASP-Slot: DefaultSlot, gespeist von der Schleich-Weiche (Schalter AshIsCrouching, gasp_schleichen)
+    let slot, sli;
+    for (const [n, i] of all) {
+      if (!/AnimGraphNode_Slot/.test(n.refPath)) continue;
+      const src = i.input_pins[0].connected_pins?.[0]?.node;
+      if (!src || !/BlendListByBool/.test(src.refPath)) continue;
+      const sw = (await info(src)).input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+      if (sw && /GetAshIsCrouching$/.test((await info(sw)).type_id)) { slot = n; sli = i; }
+    }
+    if (!slot) throw new Error("GASP-Slot (nach der Schleich-Weiche) nicht gefunden");
+    const vorher = sli.input_pins[0].connected_pins[0].node;
+    const pos = { x: -2700, y: -6300 };
+    const make = (type_id, dy) => call("create_node", { graph, type_id, pos: { x: pos.x, y: pos.y + dy } });
+    const out = async n => (await info(n)).output_pins[0].name;
+    const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_AshFaust_Kampf'", 0);
+    const bi = await info(bs);
+    for (const [v, pinn, dy] of [["Direction(Degree)", "X", 80], ["GroundSpeed(Length)", "Y", 120]]) {
+      const g = await make(`Variables|Default|Get${v}`, dy);
+      await link(g, await info(g), await out(g), bs, bi, pinn);
+    }
+    const w = await make("Animation|Blends|BlendPosesbybool", 200);
+    const wi = await info(w);
+    await link(bs, bi, await out(bs), w, wi, "BlendPose_0");
+    await link(vorher, await info(vorher), await out(vorher), w, wi, "BlendPose_1");
+    const h = await make("Variables|Default|GetAshFaustHaltung", 260);
+    await link(h, await info(h), await out(h), w, wi, "bActiveValue");
+    for (const b of ["BlendTime_0", "BlendTime_1"]) await call("set_pin_value", { pin: pin(w, "in", idx(wi.input_pins, b)), value: "0.200000" });
+    await link(w, await info(w), await out(w), slot, sli, sli.input_pins[0].name);
+    console.log("ASH-BEW kampf_haltung_abp: Schalter AshFaustHaltung vor", slot.refPath.split(".").pop());
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
 }
 // Ziehen auch im Rennen/Sprint (Handtest 2 Punkt 11): in den Übergängen in die Zieh-Zustände die Bedingung "nicht IsRun" lösen
 // (Variablen-Abgriff IsRun weg -> NOT(false) = wahr)
