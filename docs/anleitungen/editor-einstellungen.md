@@ -1282,6 +1282,38 @@ Ohne das Häkchen geht Blocken als Gastgeber trotzdem; nur ein Mitspieler im Koo
 Die Proben im Bewegungssatz laufen bei Tempo 206 (Gehen) und 515 (Joggen), passend zur Figur; neu bauen mit
 `Tools/kampf_setup.py bewegung_umrechnen` und `bewegung_bs` (überschreibt Änderungen am Bewegungssatz).
 
+### 43.8 Kampf-Stand-Animation (Idle in der Kampfhaltung) anpassen
+
+Die Stand-Animation der Kampfhaltung ist **`A_Idle_Active_MH`** (Ordner `/Game/Ash/Characters/Animations/Kampf/Faust`). Sie steckt im
+Bewegungssatz **`BS_AshFaust_Kampf`** als **unterste Reihe** (Speed 0): fünf Punkte nebeneinander (Direction −180, −90, 0, 90, 180), alle
+mit derselben Animation – so steht die Figur in jeder Richtung gleich.
+
+**A) Andere Animation nehmen**
+1. `BS_AshFaust_Kampf` doppelt anklicken. Unten in der Mitte siehst du das Raster mit den Punkten.
+2. Einen Punkt der **untersten Reihe** anklicken. Rechts im Panel (**Sample** → **Animation**) steht `A_Idle_Active_MH`.
+3. Dort die neue Animation auswählen. Das für **alle fünf** Punkte der untersten Reihe machen (sonst steht die Figur je nach
+   Richtung anders).
+4. **Save**. Play → R antippen und ansehen.
+
+Die Animation muss schon auf den MetaHuman umgerechnet sein (Name endet auf `_MH`) und auf der Stelle stehen (Animation öffnen → Details
+→ **Force Root Lock** an). Im Fight-Pack gibt es noch `A_Idle_Base` (ruhigere Grundhaltung) – sag Claude Bescheid, dann rechnet er sie
+(oder eine aus einem anderen Paket) um.
+
+**B) Ruhiger oder lebhafter**
+- Im selben Panel am Punkt **Rate Scale** ändern: 0,8 = langsameres Atmen/Wippen, 1,2 = nervöser. Wieder für alle fünf Punkte gleich.
+
+**C) Die Pose selbst ändern (Hände höher, Kopf tiefer …)**
+1. `A_Idle_Active_MH` doppelt anklicken.
+2. Oben **Edit in Sequencer** → **Bake to Control Rig** → den MetaHuman-Körper-Rig wählen (z. B. `MetaHuman_ControlRig`).
+3. Im Sequencer die Regler (Hände, Kopf, Becken) verschieben und Schlüssel setzen (Taste **S**).
+4. Rechtsklick auf die Spur → **Bake Animation Sequence** → unter neuem Namen speichern, z. B. `A_Idle_Active_S7even_MH`.
+5. Diese neue Animation wie in A) in die fünf Punkte eintragen.
+
+Das Original bleibt so unverändert, und du kannst jederzeit zurück.
+
+**Achtung:** `Tools/kampf_setup.py bewegung_bs` baut den Bewegungssatz neu und setzt wieder `A_Idle_Active_MH` ein. Hast du etwas
+getauscht, sag Claude Bescheid – dann trägt er deine Animation ins Skript ein (`Haltung` in `Tools/kampf_auswahl.txt`).
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.
