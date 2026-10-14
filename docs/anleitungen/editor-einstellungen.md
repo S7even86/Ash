@@ -1125,6 +1125,99 @@ einem Austausch deshalb Claude sagen „Zeile X spielt jetzt Datei Y“. Er trä
 Wenn du etwas von Hand geändert hast, sag kurz **welche Datei** und **was**. Dann prüft Claude es mit den Play-Prüfungen und übernimmt es
 in die Skripte, damit es beim nächsten Lauf nicht verloren geht.
 
+## 43. Faustkampf: wo stelle ich was ein? (Kampf-Kapitel, 14.10.)
+
+Ohne Waffe in der Hand (leeres Schnellleisten-Fach):
+- **Linksklick** = leichte Kombo L1 → L2 → L3 → L4.
+- **Rechtsklick** = schwerer Tritt: aus dem Stand H0, nach einem leichten Schlag Ln der passende Hn.
+- **Linksklick im Sprint** = Lauf-Schlag, danach geht es mit L2 weiter.
+- Ein Klick während eines Schlags wird gemerkt und startet den nächsten Schlag, sobald das Weiter-Fenster aufgeht.
+- Strg = Blocken (kommt in Schritt 4), R = Kampfhaltung (kommt in Schritt 5).
+
+### 43.1 Welche Animation ist welcher Schlag?
+
+Ordner im Content Browser: **`/Game/Ash/Characters/Animations/Kampf/Faust`**. Die Dateien heißen wie im Fight Animations Pack, mit
+`_MH` am Ende (Liste auch in `Tools/kampf_auswahl.txt`).
+
+| Schlag | Datei | Länge | Treffer (Schadens-Marker) | Rolle bricht ab ab |
+|---|---|---|---|---|
+| L1 | `A_JabHead_L_M_MH` | 0,73 s | 0,33 s | 0,44 s |
+| L2 | `A_PunchHead_R_M_MH` | 0,73 s | 0,33 s | 0,44 s |
+| L3 | `A_HookHead_L_M_MH` | 0,73 s | 0,33 s | 0,44 s |
+| L4 | `A_UppercutHead_R_IP_MH` | 0,67 s | 0,29 s | 0,40 s |
+| H0 | `A_FrontKick_Havy_MH` | 1,00 s | 0,34 s | 0,60 s |
+| H1 | `A_MiddleKick_R_MH` | 0,77 s | 0,21 s | 0,46 s |
+| H2 | `A_HightKick_L_MH` | 0,77 s | 0,25 s | 0,46 s |
+| H3 | `A_SideKick_Havy_MH` | 1,00 s | 0,38 s | 0,60 s |
+| Lauf | `A_SuperMan_Punch_R_MH` | 0,90 s | 0,38 s | 0,54 s |
+| Konter | `A_UppercutHead_L_IP_MH` | 0,67 s | 0,26 s | 0,40 s |
+| Block (Schleife) | `A_Block_Idle_MH` | – | – | – |
+| Block-Treffer | `A_BlockHit_F_IP_MH` | – | – | – |
+| Kampfhaltung (Schleife) | `A_Idle_Active_MH` | – | – | – |
+
+### 43.2 Schadens-Marker verschieben (wann der Schlag trifft)
+
+Der Schadens-Marker ist das Notify **`BP_Notify_TraceDamage`**. In dem Bild, in dem er steht, prüft das Spiel, ob vor der Figur ein Gegner
+steht, und teilt Schaden aus. Claude hat ihn auf den Moment gesetzt, in dem Faust oder Fuß am schnellsten ist (Tabelle oben).
+
+1. Im Content Browser den Ordner `/Game/Ash/Characters/Animations/Kampf/Faust` öffnen und die Datei doppelt anklicken (Tabelle 43.1).
+2. Unten unter der Zeitleiste die Spur **`AshKampf`** suchen. Darin steht der Punkt **`BP_Notify_TraceDamage`**.
+3. Mit **Pause** und den **Pfeiltasten** Bild für Bild das Bild suchen, in dem Faust oder Fuß das Ziel treffen würde (Arm oder Bein fast
+   gestreckt). Der rote Strich zeigt die Stelle.
+4. Den Marker anklicken und an den roten Strich ziehen. Die genaue Zeit siehst du rechts unter **Details** → *Trigger Time*.
+5. **Strg+S** speichern.
+6. Prüfen: Play, ohne Waffe im Testgelände vor eine Testpuppe stellen und schlagen. Die Puppe muss Schaden bekommen.
+
+Was du dabei wissen musst:
+- **Der Marker sagt nur, wann getroffen wird.** Geprüft wird eine Box vor der Figur (Reichweite 75 cm), nicht die Faust selbst. Der
+  Marker muss also nicht aufs Bild genau sitzen.
+- **Genau ein Schadens-Marker pro Schlag.** Zwei Marker teilen zweimal Schaden aus. Für einen Doppeltritt frag Claude.
+- **Vor dem Abbruch-Punkt bleiben** (letzte Spalte der Tabelle). Liegt der Marker später, kann eine Rolle den Schlag abbrechen, bevor er
+  trifft.
+- **Die Zustands-Balken nicht löschen.** In den Spuren 1–11 und in `AshKampf` liegen 7× `BP_NotifyState_InteractionState` und 4×
+  `BP_NotifyState_BlockUsedSlot`. Sie sind keine Doppelungen: der ESRPG-Schwerthieb hat genau dieselben, jeder mit eigenen Einstellungen.
+  Sie sperren Laufen und Waffenwechsel während des Schlags.
+- **Claudes Skript schreibt die Spur `AshKampf` neu**, wenn `Tools/kampf_setup.py marken` läuft. Dann ist dein verschobener Marker wieder am
+  alten Platz. Sag Claude nach dem Verschieben kurz Bescheid („L1 Treffer auf 0,30 s“), dann übernimmt er die Zeit ins Skript.
+- **Geräusche und Effekte** (Schnaufen, Schlag-Geräusch, Staub) in eine eigene Spur legen, z. B. „S7even“ (§42.4, Punkt 6). Die fasst kein
+  Skript an.
+
+### 43.3 Werte im Kampf-Bauteil `AC_AshKampf`
+
+1. Content Browser: **`/Game/Ash/Systems/Combat/AC_AshKampf`** doppelt anklicken.
+2. Oben auf **Class Defaults** klicken. Rechts steht der Bereich **Ash | Kampf**.
+3. Die Listen haben 11 Einträge, einen pro Schlag: **0 = unbenutzt, 1 = L1, 2 = L2, 3 = L3, 4 = L4, 5 = H0, 6 = H1, 7 = H2, 8 = H3,
+   9 = Lauf, 10 = Konter**.
+
+| Wert | Bedeutung | Startwerte |
+|---|---|---|
+| `WeiterVon` | Ab dieser Zeit (Sekunden nach Schlag-Beginn) startet ein gemerkter Klick den nächsten Schlag. Kleiner = flüssigere, schnellere Kombo. | 55 % der Länge (L1 0,40 s) |
+| `WeiterBis` | Bis zu dieser Zeit gehört ein Klick noch zur Kombo; danach fängt sie wieder bei L1 bzw. H0 an. | ganze Länge |
+| `Abbruch` | Ab dieser Zeit darf eine Rolle (linke Alt-Taste) den Schlag abbrechen. Früher gedrückt: die Rolle wartet bis dahin. | 60 % der Länge (L1 0,44 s) |
+| `Faktor` | Schadens-Vervielfacher: ESRPG-Grundschaden × Faktor | L 1,0 · H 1,8 · Lauf 1,3 · Konter 2,0 |
+| `Ausdauer` | Ausdauer-Kosten pro Schlag. Zu wenig Ausdauer: kein Schlag. | L 8 · H 15 · Lauf 10 · Konter 0 |
+| `Zeilen` | Welche Zeile in `DT_AshAnimations_Player` der Schlag spielt | `Faust_L1` … `Faust_Konter` |
+| `SprintTempo` | Ab diesem Tempo (cm/s) wird Linksklick zum Lauf-Schlag. Joggen ist höchstens 515, Sprint 721. | 560 |
+
+4. Ändern, dann **Compile** und **Save**.
+5. Mit Play ausprobieren.
+
+**Achtung:** `Tools/kampf_setup.py werte` setzt alle Listen neu (aus den Animationslängen). Hast du Werte von Hand geändert, sag Claude
+Bescheid, damit er sie ins Skript übernimmt.
+
+### 43.4 Animation eines Schlags austauschen oder schneller machen
+
+1. In **`/Game/Ash/Characters/Animations/DT_AshAnimations_Player`** die Zeile `Faust_L1` … `Faust_Konter` öffnen.
+2. Unter **AnimationToPlay** stehen:
+   - **Anim**: welche Animation läuft.
+   - **BlendInTime** / **BlendOutTime**: weiches Ein- und Ausblenden.
+   - **InPlayRate**: Tempo, z. B. 1,2 = 20 % schneller.
+3. Speichern.
+
+Eine neue Animation muss erst auf den MetaHuman umgerechnet sein (§42.6) und braucht ihren Schadens-Marker (43.2). Ändert sich die Länge
+oder das Tempo, passen die Zeiten aus 43.3 (Weiter-Fenster, Abbruch) nicht mehr. Dann `Tools/kampf_setup.py werte` laufen lassen bzw.
+Claude Bescheid sagen.
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

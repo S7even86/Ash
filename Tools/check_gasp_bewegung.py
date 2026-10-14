@@ -1250,6 +1250,83 @@ def k_strg():
         err(f"Ducken-Tasten falsch: {keys}")
 
 
+# ---- Kampf Task 3: schwere Schläge (Rechtsklick) – über den echten Server-Weg der Schnellleiste (leeres Fach)
+def k_klick(rechts):
+    def fn():
+        _, man = pcm()
+        f = "TryHotbarSlotSubInteraction_Server" if rechts else "TryHotbarSlotMainInteraction_Server"
+        frei = next(i for i, r in enumerate(slot_rows(man.get_editor_property("PlayerHotbar"), 12)) if not r or r == "None")
+        man.call_method(f, (False, frei))
+        man.call_method(f, (True, frei))
+    return fn
+
+
+def k_energie_merken():
+    st["e0"] = pawn().get_editor_property("Energy")
+
+
+def k_energie_soll(kosten):
+    def fn():
+        d = st.pop("e0") - pawn().get_editor_property("Energy")
+        print(f"{TAG} Ausdauer-Verbrauch {d:.1f}")
+        if abs(d - kosten) > 1.5:
+            err(f"Ausdauer sank um {d:.1f} statt {kosten}")
+    return fn
+
+
+def k_schaden_mittel(key):
+    # GetBaseDamage ist absichtlich zufällig (0,8–1,2, Kritische) -> Mittel aus vielen Würfen im selben Bild
+    def fn():
+        p = pawn()
+        w = [p.call_method("GetBaseDamage") for _ in range(400)]
+        st[key] = sum(x[0] if isinstance(x, tuple) else x for x in w) / 400.0
+        if key == "s_0":
+            print(f"{TAG} GetBaseDamage liefert z. B. {w[0]}")
+    return fn
+
+
+def k_schaden_soll(faktor):
+    def fn():
+        q = st.pop("s_h") / st.pop("s_0")
+        print(f"{TAG} Grundschaden im schweren Schlag / ohne Schlag = {q:.2f} (Faktor jetzt {k_bt().get_editor_property('AshSchadenFaktor'):.2f})")
+        if abs(q - faktor) > 0.2:
+            err(f"Schadens-Faktor wirkt nicht ({q:.2f} statt ~{faktor})")
+    return fn
+
+
+if PART == "faust_schwer_bew":   # Kampf Task 3: H0 aus dem Stand, L L H -> L1 L2 H2, L H L -> L1 H1 L1, Sprint + H -> H0, Ausdauer 15, Schaden x Faktor
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_schaden_mittel("s_0")), (7.0, k_energie_merken), (7.0, k_klick(True)), (7.05, k_schaden_mittel("s_h")),
+             (7.1, k_energie_soll(15.0)), (7.15, k_schaden_soll(1.8))]
+    STEPS += k_proben(7.0, 8.6) + [(8.7, k_soll("Schwer aus dem Stand", ["H0"]))]
+    STEPS += [(9.0, k_klick(False)), (9.35, k_klick(False)), (9.7, k_klick(True))] + k_proben(9.0, 12.0) + [(12.1, k_soll("L L Schwer", ["L1", "L2", "H2"]))]
+    STEPS += [(12.3, k_klick(False)), (12.65, k_klick(True)), (13.0, k_klick(False))] + k_proben(12.3, 15.0) + [(15.1, k_soll("L Schwer L", ["L1", "H1", "L1"]))]
+    STEPS += [(15.2, lambda: frei_on()), (15.3, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (17.0, k_klick(True))]
+    STEPS += k_proben(17.0, 18.6) + [(18.7, k_soll("Sprint + Schwer", ["H0"])), (18.8, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))),
+                                     (18.9, lambda: st.update(sprint=False)), (19.5, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def k_rechts_schwert(release):
+    def fn():
+        _, man = pcm()
+        man.call_method("TryHotbarSlotSubInteraction_Server", (release, st["slot"]))
+    return fn
+
+
+def k_blockt(soll):
+    def fn():
+        b = pawn().get_editor_property("ShouldBlocking")
+        print(f"{TAG} Schwert + Rechtsklick (Server-Weg): ShouldBlocking {b}, Faust-Schlag {k_schlag()}")
+        if b != soll or k_schlag() != "None":
+            err(f"Schwert-Rechtsklick: ShouldBlocking {b} statt {soll} (Schlag {k_schlag()})")
+    return fn
+
+
+if PART == "schwert_rechts_bew":   # Kampf Task 3: ESRPG-Änderung leeres Fach darf den Schwert-Block (Rechtsklick über die Schnellleiste) nicht stören
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, k_rechts_schwert(False)), (8.5, k_blockt(True)),
+             (8.6, k_rechts_schwert(True)), (9.0, k_blockt(False)), (9.3, None)]
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)

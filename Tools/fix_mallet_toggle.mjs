@@ -3,6 +3,8 @@
 // Neu: Drücken schaltet um (TryOpenMalletMenu_Client: offen -> CloseMalletMenu_Client, sonst öffnen), Loslassen tut nichts.
 // Zerstören/Aufwerten schließen weiter selbst (UI_MalletMenu, CloseSubMenu_BPI); Drehen bleibt offen.
 // ESRPG-Original (Entscheidung 0009, docs/esrpg-changes.md), Sicherung Ash/Saved/VendorBackup/2026-10-10-hammer/.
+// Kampf Task 3 (14.10.): leeres Fach -> Rechtsklick drücken = AshKampf.Schwer (schwerer Faustschlag). ESRPG gab Rechtsklick mit
+// leerer Hand nicht weiter; ItemSubInteraction lässt sich in der Ash-Figur nicht mit Parent-Aufruf überschreiben (Ereignis-Form).
 // Aufruf (Editor offen, kein Play): MSYS_NO_PATHCONV=1 node Tools/fix_mallet_toggle.mjs
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
@@ -25,6 +27,8 @@ let id = 10;
 async function call(tool, args) {
   const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: BT, tool_name: tool, arguments: args } } }, init.session);
   const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  // harmlose Meldungen der Vorschaubild-Figur (Lehre 14.10., Tools/add_kampf.mjs)
+  if (res.json.result?.isError && c.split("\n").filter(Boolean).every(z => /TRASH_AC_AshCameraMode|property AshCameraMode in .*BP_AshPlayerCharacter/.test(z))) return null;
   if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
   try { return JSON.parse(c).returnValue; } catch { return c; }
 }
@@ -64,7 +68,14 @@ await writeFn("TryHotbarSlotSubInteraction_Server", `(fn TryHotbarSlotSubInterac
               (if (not (Variables|Default|GetLocalIsRelease))
                 (CallFunction|TryOpenMalletMenu(Client)))
               (else
-                (Interfaces|BPIPlayerCharacter|Interactions|ItemSubInteractionBPI(Message) (Variables|References|GetPlayerCharacter) (Variables|Default|GetLocalIsRelease) (Variables|Default|GetLocalItem))))))))))`);
+                (Interfaces|BPIPlayerCharacter|Interactions|ItemSubInteractionBPI(Message) (Variables|References|GetPlayerCharacter) (Variables|Default|GetLocalIsRelease) (Variables|Default|GetLocalItem))))))
+        (else
+          ; Ash Kampf Task 3: leere Hand -> schwerer Faustschlag
+          (if (not Release)
+            (bind kampf (Utilities|Casting|CastToAC_AshKampf :Object (Actor|GetComponentbyClass :self (Variables|References|GetPlayerCharacter) :ComponentClass "/Game/Ash/Systems/Combat/AC_AshKampf.AC_AshKampf_C"))
+              (:then
+                (Class|ACAshKampf|Schwer :self kampf))
+              (:CastFailed))))))))`);
 
 await writeFn("TryOpenMalletMenu_Client", `(fn TryOpenMalletMenu_Client ()
   ; Ash 10.10.: offenes Menü schließt (Klick statt Halten), sonst wie ESRPG öffnen

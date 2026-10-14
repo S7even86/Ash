@@ -209,3 +209,37 @@ if (STEPS.includes("eingabe")) {
   await compile(CH, false);
   console.log(await call("read_graph_dsl", { graph }));
 }
+
+if (STEPS.includes("schaden")) {
+  // Kampf Task 3: Schaden des Spielers = ESRPG GetBaseDamage × AshKampf.AshSchadenFaktor (Faust-Rolle, sonst 1,0). Override mit
+  // Parent:-Knoten (legt add_function_graph selbst an), dazwischen AshSchadenMal – nur umverdrahten, nie per DSL schreiben.
+  await writeFn(CH, "AshSchadenMal", [["Wert", "float"], ["Ergebnis", "float", "out"]], `(fn AshSchadenMal (Wert)
+  (return (* Wert (Class|ACAshKampf|GetAshSchadenFaktor :self (Variables|Default|GetAshKampf)))))`);
+  await compile(CH, false);
+  if (!(await graphNames(CH)).includes("GetBaseDamage")) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "GetBaseDamage" });
+  const graph = { refPath: `${CH}:GetBaseDamage` };
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+  const find = rx => nodes.find(([, i]) => rx.test(i.type_id ?? ""));
+  if (find(/AshSchadenMal/)) console.log("ASH-KAMPF GetBaseDamage schon umverdrahtet");
+  else {
+    const [entry, ei] = find(/^\|GetBaseDamage$/);
+    const [par, pi] = find(/Parent:GetBaseDamage/);
+    const [ret, ri] = find(/ReturnNode/);
+    const n = await call("create_node", { graph, type_id: "CallFunction|AshSchadenMal", pos: { x: 300, y: 150 } });
+    const mi = await info(n);
+    const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+    const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+    const link = (a, ai, an, b, bi, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, an)), input_pin: pin(b, "in", idx(bi.input_pins, bn)) });
+    await call("break_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, "then")), input_pin: pin(ret, "in", idx(ri.input_pins, "execute")) });
+    await call("break_pins", { output_pin: pin(par, "out", idx(pi.output_pins, "Damage")), input_pin: pin(ret, "in", idx(ri.input_pins, "Damage")) });
+    await link(entry, ei, "then", n, mi, "execute");
+    await link(n, mi, "then", ret, ri, "execute");
+    await link(par, pi, "Damage", n, mi, "Wert");
+    await link(n, mi, "Ergebnis", ret, ri, "Damage");
+    console.log("ASH-KAMPF GetBaseDamage umverdrahtet: Parent × AshSchadenMal");
+  }
+  await compile(CH, false);
+  console.log(await call("read_graph_dsl", { graph }));
+}

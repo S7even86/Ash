@@ -20,5 +20,5 @@ const graph = { refPath: `${bp}.${bp.split("/").pop()}:${g}` };
 for (const n of await call("find_nodes", { graph, title: "" })) {
   if (!n.refPath.includes(filter)) continue;
   const i = (await call("get_node_infos", { nodes: [n] }))[0];
-  console.log(i.type_id ?? n.refPath.split(".").pop(), "| ein:", (i.input_pins || []).map(p => p.name).join(", "));
+  console.log(i.type_id ?? n.refPath.split(".").pop(), "| ein:", (i.input_pins || []).map(p => p.name).join(", "), "| aus:", (i.output_pins || []).map(p => p.name).join(", "));
 }
