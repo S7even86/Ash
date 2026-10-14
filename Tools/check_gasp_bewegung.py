@@ -968,6 +968,34 @@ if PART == "gschleich_bew":   # Task 5: GASP-Schleichen 232, geduckt + Sprint 32
     st["walk_min"] = 50
 
 
+def g_los():
+    st["stopp0"] = pawn().get_actor_location()
+    st["stopp_an"] = False
+    st.update(sprint=False)   # Eingabe loslassen
+
+
+def g_stopp_probe():
+    st["stopp_an"] = st.get("stopp_an") or bool(g_val("AshGASPStopp"))
+
+
+def g_stopp_end(name, lo, hi):
+    def fn():
+        d = ((pawn().get_actor_location() - st.pop("stopp0")) * unreal.Vector(1, 1, 0)).length()
+        print(f"{TAG} {name}: Stopp-Animation lief {st['stopp_an']}, Bremsweg {d:.0f} cm (soll {lo}-{hi}), jetzt Stopp {g_val('AshGASPStopp')} Steht {g_val('AshGASPSteht')}")
+        if not st["stopp_an"]:
+            err(f"{name}: keine Stopp-Animation")
+        if not lo <= d <= hi:
+            err(f"{name}: Bremsweg {d:.0f} cm")
+        if g_val("AshGASPStopp") or not g_val("AshGASPSteht"):
+            err(f"{name}: steht danach nicht ruhig")
+    return fn
+
+
+if PART == "gstopp_bew":   # Task 8a: aus dem Rennen loslassen -> Stopp-Animation, Bremsweg ~100 cm, danach Stehen
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on()), (9.0, g_los)] + [(9.0 + i / 30.0, g_stopp_probe) for i in range(1, 30)] + \
+            [(11.0, g_stopp_end("Rennen", 70, 140)), (11.5, None)]
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),
