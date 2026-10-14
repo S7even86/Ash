@@ -513,7 +513,8 @@ async function gasp_abp() {
   (Variables|Default|SetAshGASPStopp (and (or (Variables|Default|GetAshGASPStopp) (Variables|Default|GetAshGASPStoppNeu)) (and (not (Variables|Default|GetAshGASPStoppAus)) (< (Variables|Default|GetAshGASPStoppZeit) (select (Variables|Default|GetAshGASPStoppSprint) ${GSTOPP.sprint[1]} (select (Variables|Default|GetAshGASPStoppLauf) ${GSTOPP.run[1]} ${GSTOPP.walk[1]}))))))
   (Variables|Default|SetAshGASPLetztTempo (select (Variables|Default|GetShouldMove) (Variables|Default|GetGroundSpeed(Length)) 0.0))
   ; Task 8b Anlaufen: aus dem Stand losgehen -> Start-Animation je Winkel (Eingabe gegen Blickrichtung) und Gehen/Rennen
-  (Variables|Default|SetAshGASPStartNeu (and (and (Variables|Default|GetShouldMove) (Variables|Default|GetAshGASPWarStand)) (and (not (Variables|Default|GetAshGASPStart)) (and (Variables|Default|GetAshGASP) (not (Variables|Default|GetAshIsCrouching))))))
+  ; nur beim Gehen (S7even 14.10.: beim Joggen auch gekürzt noch zu viel -> Joggen/Sprinten ohne Start-Animation)
+  (Variables|Default|SetAshGASPStartNeu (and (and (and (Variables|Default|GetShouldMove) (Variables|Default|GetAshGASPWarStand)) (< (Class|CharacterMovementComponent|GetMaxWalkSpeed :self ${cmc}) 300.0)) (and (not (Variables|Default|GetAshGASPStart)) (and (Variables|Default|GetAshGASP) (not (Variables|Default|GetAshIsCrouching))))))
   (Variables|Default|SetAshGASPStartWinkel (select (Variables|Default|GetAshGASPStartNeu) (Animation|CalculateDirection :Velocity (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self ${cmc}) :BaseRotation (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))) (Variables|Default|GetAshGASPStartWinkel)))
   (Variables|Default|SetAshGASPStartWahl (select (Variables|Default|GetAshGASPStartNeu)
     (+ (select (< (Class|CharacterMovementComponent|GetMaxWalkSpeed :self ${cmc}) 300.0) 5 0)
