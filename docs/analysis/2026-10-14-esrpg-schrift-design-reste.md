@@ -15,7 +15,7 @@ Werkzeug: Skript-Muster in `Ash/Saved/esrpg_ui_reste.txt` (volle Liste). Nichts 
 | `UI/WBP_AshWorkbenchContainer` | Werkbank-Fach |
 | `UI/Windows/WBP_AshStyleProbe` | Stil-Probe (+ ESRPG-Rahmen `T_UI_Button_LongFrame_001`) – vermutlich nur Testfenster |
 
-→ Tausch auf die Ash-Schrift je Rolle (`E_AshFontRole`, Interface-Vorgabe) – kleiner Schritt, im Editor danach ansehen.
+**ERLEDIGT 14.10.:** 12 Textstellen in den ersten 5 Fenstern auf `F_AshSourceSans` „Regular“ (Größe unverändert), Werkzeug `Tools/ui_schrift_tausch.mjs` (`pruefen` = nur zählen); Abhängigkeit auf `F_ESRPG` ist weg. Stil-Probe bewusst nicht angefasst. **Noch ansehen:** passt Regular überall (Überschriften evtl. `F_AshOswald`)?
 
 ## 2. ESRPG-Bausteine, die in Ash-Fenstern noch eingebettet sind (Design)
 
