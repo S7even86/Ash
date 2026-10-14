@@ -249,6 +249,19 @@ if PART == "werte":
     cdo.set_editor_property("Ausdauer", [0.0] + [AUSDAUER[art(r)] for r in ROLLEN[1:]])
     cdo.set_editor_property("SprintTempo", 560.0)   # Joggen 515 (Obergrenze), Sprint 721 – Lauf-Angriff schon beim Beschleunigen
     cdo.set_editor_property("AshSchadenFaktor", 1.0)
+    cdo.set_editor_property("KonterDauer", 1.0)      # Task 4: Konter-Fenster nach einer Parade (s)
+    cdo.set_editor_property("BlockAnim", unreal.load_asset(mh(A["Block"])))   # Task 4: Oberkörper-Schleife beim Faust-Block
+    # Task 4: Block-Treffer ohne Waffe (ESRPG HitBlocked spielt BlockHitReactionAnims[Stance]; COMMON fehlte)
+    fig = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    fcdo = unreal.get_default_object(fig.generated_class())
+    m = fcdo.get_editor_property("BlockHitReactionAnims")
+    E = type(next(iter(m.keys())))   # Blueprint-Aufzählung E_Stance (nicht als unreal.E_Stance erreichbar)
+    m[E.COMMON] = unreal.DataTableRowHandle(data_table=dt, row_name="Faust_BlockTreffer")
+    fcdo.set_editor_property("BlockHitReactionAnims", m)
+    unreal.BlueprintEditorLibrary.compile_blueprint(fig)
+    fig.modify()
+    eal.save_loaded_asset(fig, only_if_is_dirty=False)
+    print(TAG, "Block-Treffer ohne Waffe:", str(unreal.get_default_object(fig.generated_class()).get_editor_property("BlockHitReactionAnims")[E.COMMON].row_name))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     gespeichert = [eal.save_loaded_asset(unreal.load_asset(a), only_if_is_dirty=False) for a in (KAMPF, "/Game/Ash/Systems/Combat/AC_AshDodge")]
@@ -272,7 +285,9 @@ if PART == "strg":
 
 if PART == "speichern":
     # nur speichern, wenn alle drei fehlerfrei kompilieren (add_kampf/add_dodge übergehen die harmlosen TRASH-Meldungen)
-    bps = [unreal.load_asset(a) for a in (KAMPF, "/Game/Ash/Systems/Combat/AC_AshDodge", "/Game/Ash/Characters/Player/BP_AshPlayerCharacter")]
+    bps = [unreal.load_asset(a) for a in (KAMPF, "/Game/Ash/Systems/Combat/AC_AshDodge", "/Game/Ash/Characters/Player/BP_AshPlayerCharacter",
+                                          "/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH",
+                                          "/Game/Ash/Characters/Animations/Bewegung/ABP_AshJessSchicht")]   # Task 4: Jess-Schicht (AshHasItem)
     for bp in bps:
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     status = {bp.get_name(): str(bp.get_editor_property("status")) for bp in bps}

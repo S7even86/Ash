@@ -21,4 +21,9 @@ for (const n of await call("find_nodes", { graph, title: "" })) {
   if (!n.refPath.includes(filter)) continue;
   const i = (await call("get_node_infos", { nodes: [n] }))[0];
   console.log(i.type_id ?? n.refPath.split(".").pop(), "| ein:", (i.input_pins || []).map(p => p.name).join(", "), "| aus:", (i.output_pins || []).map(p => p.name).join(", "));
+  // ASH_LINKS=1: Verbindungen der Ausgänge mit ausgeben (Ziel-Knoten)
+  if (process.env.ASH_LINKS) for (const o of i.output_pins || []) for (const c of o.connected_pins || []) {
+    const t = (await call("get_node_infos", { nodes: [c.node] }))[0];
+    console.log("   ", o.name, "->", t.type_id ?? c.node.refPath.split(".").pop());
+  }
 }

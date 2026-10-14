@@ -152,6 +152,8 @@ await writeFn(CH, "AshSetHitReaction", [["Causer", { class: "/Script/Engine.Acto
     (:"Is Not Valid"
       (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) ${C("HitReactF")}))))`);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
+// Kampf 14.10.: Tools/add_kampf.mjs block hängt in CheckBlocking hinter AshStagger den Parade-Haken AshPariert ein (Konter-Fenster).
+// Nach jedem Lauf dieses Skripts danach `node Tools/add_kampf.mjs block` laufen lassen, sonst fehlt der Konter.
 if (!(await graphNames(CH)).includes("CheckBlocking")) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "CheckBlocking" });
 await writeFn(CH, "CheckBlocking", [], `(fn CheckBlocking (DamageData InstigatedBy DamageCauser HitInfo)
   ; Server, jeder Treffer: Parieren (Block ganz frisch, von vorn) -> Angreifer taumelt, kein Schaden, keine Kosten;

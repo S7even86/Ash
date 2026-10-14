@@ -1132,7 +1132,9 @@ Ohne Waffe in der Hand (leeres Schnellleisten-Fach):
 - **Rechtsklick** = schwerer Tritt: aus dem Stand H0, nach einem leichten Schlag Ln der passende Hn.
 - **Linksklick im Sprint** = Lauf-Schlag, danach geht es mit L2 weiter.
 - Ein Klick während eines Schlags wird gemerkt und startet den nächsten Schlag, sobald das Weiter-Fenster aufgeht.
-- Strg = Blocken (kommt in Schritt 4), R = Kampfhaltung (kommt in Schritt 5).
+- **Strg halten** = Blocken (nur ohne Waffe; im Wasser taucht Strg wie bisher). Strg **kurz vor dem Treffer** = Parade → Angreifer
+  taumelt, 1 s lang ist der nächste Linksklick ein **Konter** (doppelter Schaden). Mehr in 43.5.
+- R = Kampfhaltung (kommt in Schritt 5).
 
 ### 43.1 Welche Animation ist welcher Schlag?
 
@@ -1198,6 +1200,8 @@ Was du dabei wissen musst:
 | `Ausdauer` | Ausdauer-Kosten pro Schlag. Zu wenig Ausdauer: kein Schlag. | L 8 · H 15 · Lauf 10 · Konter 0 |
 | `Zeilen` | Welche Zeile in `DT_AshAnimations_Player` der Schlag spielt | `Faust_L1` … `Faust_Konter` |
 | `SprintTempo` | Ab diesem Tempo (cm/s) wird Linksklick zum Lauf-Schlag. Joggen ist höchstens 515, Sprint 721. | 560 |
+| `KonterDauer` | So lange (Sekunden) nach einer Parade ist der nächste Linksklick ein Konter. | 1,0 |
+| `BlockAnim` | Oberkörper-Schleife beim Faust-Block | `A_Block_Idle_MH` |
 
 4. Ändern, dann **Compile** und **Save**.
 5. Mit Play ausprobieren.
@@ -1217,6 +1221,37 @@ Bescheid, damit er sie ins Skript übernimmt.
 Eine neue Animation muss erst auf den MetaHuman umgerechnet sein (§42.6) und braucht ihren Schadens-Marker (43.2). Ändert sich die Länge
 oder das Tempo, passen die Zeiten aus 43.3 (Weiter-Fenster, Abbruch) nicht mehr. Dann `Tools/kampf_setup.py werte` laufen lassen bzw.
 Claude Bescheid sagen.
+
+### 43.5 Blocken, Parade, Konter: wo stelle ich was ein?
+
+| Was | Wo | Startwert |
+|---|---|---|
+| Parier-Fenster (so kurz nach dem Drücken von Strg zählt ein Treffer als Parade) | `BP_AshPlayerCharacter` → Class Defaults → **Ash \| Combat** → `ParryWindow` | 0,2 s |
+| Block-Kegel (Treffer von vorn) | dort `BlockConeDegrees` | 120° |
+| Ausdauer-Kosten pro abgefangenem Treffer | dort `BlockStaminaCost` | 10 |
+| Wie lange der Angreifer nach einer Parade taumelt | dort `StaggerSeconds` | 1,5 s |
+| Konter-Fenster | `AC_AshKampf` → `KonterDauer` (43.3) | 1,0 s |
+| Block-Haltung (Oberkörper-Schleife) | `AC_AshKampf` → `BlockAnim` | `A_Block_Idle_MH` |
+| Reaktion, wenn ein Block getroffen wird | Zeile `Faust_BlockTreffer` in `DT_AshAnimations_Player` | `A_BlockHit_F_IP_MH` |
+
+Gut zu wissen:
+- Blocken ohne Waffe sperrt die normalen Schläge. Nur der Konter nach einer Parade geht aus dem Block heraus.
+- Mit Waffe blockt weiter die **rechte Maustaste** (wie bisher). Strg-Blocken für Waffen kommt in den Waffen-Kapiteln.
+- **Koop:** Die Strg-Taste schickt ihr An/Aus über zwei Server-Ereignisse im Bauteil `AC_AshKampf`. Beide brauchen das Häkchen
+  „Run on Server“ (siehe 43.6).
+
+### 43.6 Einmal von Hand: Server-Häkchen für „Block an“ (Koop)
+
+`ServerBlockAus` hat Claude gesetzt; bei `ServerBlockAn` fand das Werkzeug das Feld nicht. So setzt du es:
+1. Im Content Browser **`/Game/Ash/Systems/Combat/AC_AshKampf`** doppelt anklicken.
+2. Im Graphen **Event Graph** den roten Ereignis-Knoten **`ServerBlockAn`** anklicken. Falls du ihn nicht siehst: links unter **My Blueprint**
+   bei **Graphs → EventGraph** auf `ServerBlockAn` doppelklicken.
+3. Rechts unter **Details** → Bereich **Graph** → Feld **Replicates**: **Run on Server** auswählen.
+4. Darunter den Haken **Reliable** setzen.
+5. Oben **Compile**, dann **Save**.
+6. Zur Kontrolle denselben Knoten **`ServerBlockAus`** anklicken: dort muss ebenfalls *Run on Server* und *Reliable* stehen.
+
+Ohne das Häkchen geht Blocken als Gastgeber trotzdem; nur ein Mitspieler im Koop könnte mit Strg nicht blocken.
 
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 

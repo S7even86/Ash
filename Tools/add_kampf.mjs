@@ -72,9 +72,12 @@ if (STEPS.includes("bauteil")) {
     ["Zeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["WeiterVon", "float", liste], ["WeiterBis", "float", liste],
     ["Abbruch", "float", liste], ["Faktor", "float", liste], ["Ausdauer", "float", liste], ["SprintTempo", "float", werte],
     ["Schlag", "int", { rep: "Replicated" }], ["SchlagZeit", "float"], ["Puffer", "int"], ["Naechster", "int"], ["KonterBis", "float"],
-    ["AshSchadenFaktor", "float", { rep: "Replicated" }],
+    ["AshSchadenFaktor", "float", { rep: "Replicated" }], ["Blockt", "bool", { rep: "Replicated" }], ["BlockWunsch", "bool"],
+    ["KonterDauer", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["BlockSpielt", "bool"],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
-    ["Dodge", { class: DODGE_C }]]);
+    ["Dodge", { class: DODGE_C }],
+    // Task 4: Ash-Figur für AshSetBlockingMode (ESRPG SetBlockingMode verwechselt der DSL mit BP_Character_Human)
+    ["AshFigur", { class: "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter_C" }]]);
   await compile(K, false);
 
   await writeFn(K, "Verbinden", [], `(fn Verbinden ()
@@ -84,7 +87,11 @@ if (STEPS.includes("bauteil")) {
       (Variables|Default|SetFigur ch)
       (bind d (Utilities|Casting|CastToAC_AshDodge :Object (Actor|GetComponentbyClass :self ch :ComponentClass "${DODGE_C}"))
         (:then
-          (Variables|Default|SetDodge d))
+          (Variables|Default|SetDodge d)
+          (bind a (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ch)
+            (:then
+              (Variables|Default|SetAshFigur a))
+            (:CastFailed)))
         (:CastFailed)))
     (:CastFailed)))`);
 
@@ -112,7 +119,8 @@ if (STEPS.includes("bauteil")) {
   (bind ch ${FIG})
   (bind cm (Class|Character|GetCharacterMovement :self ch))
   (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${W("Ausdauer", "Rolle")}))
-                (and (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))) (not ${ROLLT}))))
+                (and (and (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))) (not ${ROLLT}))
+                     (or (not ${V("Blockt")}) (== Rolle 10)))))
   (if ok
     (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle ${W("Zeilen", "Rolle")}))
     (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
@@ -120,6 +128,8 @@ if (STEPS.includes("bauteil")) {
     (if played
       (Variables|Default|SetSchlag Rolle)
       (Variables|Default|SetSchlagZeit 0.0)
+      ; ein Konter pro Parade
+      (Variables|Default|SetKonterBis (select (== Rolle 10) 0.0 ${V("KonterBis")}))
       (Variables|Default|SetAshSchadenFaktor ${W("Faktor", "Rolle")})
       (State|ChangeEnergy :self ch :Value (* -1.0 ${W("Ausdauer", "Rolle")}) :Percent false)
       (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")})))))`);
@@ -137,6 +147,18 @@ if (STEPS.includes("bauteil")) {
   await writeFn(K, "Schwer", [], `(fn Schwer ()
   (CallFunction|Eingabe :Schwer true))`);
 
+  await writeFn(K, "BlockOptik", [], `(fn BlockOptik ()
+  ; jeder Rechner, nur Optik (Task 4): Faust-Block-Schleife auf dem Oberkörper (Kanal UpperBody wie die Zieh-Animationen),
+  ; solange Blockt (repliziert) und kein Schlag läuft (Konter aus dem Block zeigt den Schlag)
+  (bind will (and ${V("Blockt")} (== ${V("Schlag")} 0)))
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (if (and will (not ${V("BlockSpielt")}))
+    (Variables|Default|SetBlockSpielt true)
+    (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (Variables|Ash|Kampf|GetBlockAnim) :SlotNodeName "UpperBody" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)
+    (elif (and (not will) ${V("BlockSpielt")})
+      (Variables|Default|SetBlockSpielt false)
+      (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "UpperBody"))))`);
+
   await writeFn(K, "KampfTick", [["Dt", "float"]], `(fn KampfTick (Dt)
   ; Server, jedes Bild: Rolle beendet den Schlag; Puffer ab dem Weiter-Fenster; ohne Puffer Ende am Schlag-Ende
   (if (> ${V("Schlag")} 0)
@@ -152,12 +174,17 @@ if (STEPS.includes("bauteil")) {
   await compile(K, false);
 
   const graph = { refPath: `${K}:EventGraph` };
-  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  // Server-Ereignisse (Run on Server von Hand/ash_rpc) und ihre Aufrufe bleiben stehen – nur BeginPlay/Tick neu
+  for (const n of await call("find_nodes", { graph, title: "" })) {
+    const t = (await call("get_node_infos", { nodes: [n] }))[0].type_id ?? "";
+    if (!/ServerBlock|BlockAn|BlockAus/.test(t)) await call("delete_node", { node: n });
+  }
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (Components|SetIsReplicated :ShouldReplicate true)
   (CallFunction|Verbinden))
 
 (event EventTick (DeltaSeconds)
+  (CallFunction|BlockOptik)
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|KampfTick :Dt DeltaSeconds)))` });
   await compile(K);
@@ -242,4 +269,91 @@ if (STEPS.includes("schaden")) {
   }
   await compile(CH, false);
   console.log(await call("read_graph_dsl", { graph }));
+}
+
+if (STEPS.includes("block")) {
+  // Kampf Task 4: Strg = Blocken ohne Waffe. Eigener Rechner: Taste -> BlockTaste -> (ein Takt später) ServerBlockAn/Aus.
+  // Server: BlockAn/BlockAus schalten AshSetBlockingMode (= ESRPG SetBlockingMode der Ash-Figur: Parier-Fenster) und Blockt.
+  // Treffer prüft Ash CheckBlocking (Parieren/Block/Treffer); nach einer Parade (AshStagger) setzt AshPariert das Konter-Fenster.
+  const blueprint = { refPath: K };
+  const eg = { refPath: `${K}:EventGraph` };
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+  const link = async (a, an, b, bn) => { const ai = await info(a), bi = await info(b); await call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, an)), input_pin: pin(b, "in", idx(bi.input_pins, bn)) }); };
+
+  await writeFn(K, "BlockAn", [], `(fn BlockAn ()
+  ; Server: ohne Waffe (Stance COMMON), lebt, nicht im Wasser (dort taucht Strg)
+  (bind ch ${FIG})
+  (bind cm (Class|Character|GetCharacterMovement :self ch))
+  (if (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm)))
+           (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ch) (Utilities|Enum|BytetoEnumE_Stance 0)))
+    (Variables|Default|SetBlockt true)
+    (Class|BPAshPlayerCharacter|AshSetBlockingMode :self ${V("AshFigur")} :NewBlocking true)))`);
+  await writeFn(K, "BlockAus", [], `(fn BlockAus ()
+  ; Server: nur den eigenen Block lösen (Waffen-Block über Rechtsklick bleibt unberührt)
+  (if ${V("Blockt")}
+    (Variables|Default|SetBlockt false)
+    (Class|BPAshPlayerCharacter|AshSetBlockingMode :self ${V("AshFigur")} :NewBlocking false)))`);
+  await writeFn(K, "Pariert", [], `(fn Pariert ()
+  ; Server, nach einer Parade (Ash CheckBlocking -> AshPariert): Konter-Fenster
+  (Variables|Default|SetKonterBis (+ ${NOW} (Variables|Ash|Kampf|GetKonterDauer))))`);
+  await compile(K, false);
+
+  // Server-Ereignisse anlegen (einmal; Kennzeichen „Run on Server“ + „Reliable“: Tools/ash_rpc.mjs oder von Hand)
+  for (const [ev, fn, y] of [["ServerBlockAn", "BlockAn", 600], ["ServerBlockAus", "BlockAus", 800]]) {
+    if ((await call("find_nodes", { graph: eg, title: ev })).length) continue;
+    const e = await call("add_event", { blueprint, event_name: ev, position: { x: 0, y } });
+    const f = await call("create_node", { graph: eg, type_id: `CallFunction|${fn}`, pos: { x: 350, y } });
+    await link(e, "then", f, "execute");
+    console.log(`ASH-KAMPF Ereignis ${ev} -> ${fn}`);
+  }
+  await compile(K, false);
+  await writeFn(K, "BlockSenden", [], `(fn BlockSenden ()
+  (if ${V("BlockWunsch")}
+    (CallFunction|ServerBlockAn)
+    (else
+      (CallFunction|ServerBlockAus))))`);
+  await writeFn(K, "BlockTaste", [["An", "bool"]], `(fn BlockTaste (An)
+  ; eigener Rechner (Strg): einen Takt später an den Server (Muster AC_AshDodge.QueueDodge – so kommt es auch aus Prüfungen an)
+  (Variables|Default|SetBlockWunsch An)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "BlockSenden" :Time 0.01 :bLooping false))`);
+  await compile(K);
+
+  // Figur: Strg-Taste (Eingabe NICHT verbrauchen, sonst taucht Strg im Wasser nicht mehr) + Parade-Haken in CheckBlocking
+  await writeFn(CH, "AshBlockGedrueckt", [], `(fn AshBlockGedrueckt ()
+  (Class|ACAshKampf|BlockTaste :self (Variables|Default|GetAshKampf) :An true))`);
+  await writeFn(CH, "AshBlockLos", [], `(fn AshBlockLos ()
+  (Class|ACAshKampf|BlockTaste :self (Variables|Default|GetAshKampf) :An false))`);
+  await writeFn(CH, "AshPariert", [], `(fn AshPariert ()
+  (Class|ACAshKampf|Pariert :self (Variables|Default|GetAshKampf)))`);
+  await compile(CH, false);
+  const cg = { refPath: `${CH}:EventGraph` };
+  if (!(await call("find_nodes", { graph: cg, title: "AshBlockGedrueckt" })).length) {
+    const key = await call("create_node", { graph: cg, type_id: "Input|KeyboardEvents|LeftCtrl", pos: { x: 0, y: 6000 } });
+    const an = await call("create_node", { graph: cg, type_id: "CallFunction|AshBlockGedrueckt", pos: { x: 400, y: 5950 } });
+    const aus = await call("create_node", { graph: cg, type_id: "CallFunction|AshBlockLos", pos: { x: 400, y: 6100 } });
+    await link(key, "Pressed", an, "execute");
+    await link(key, "Released", aus, "execute");
+    const OT = "editor_toolset.toolsets.object.ObjectTools";
+    console.log("ASH-KAMPF Strg-Knoten vorher", await call("get_properties", { instance: key, properties: ["bConsumeInput"] }, OT));
+    await call("set_properties", { instance: key, values: JSON.stringify({ bConsumeInput: false }) }, OT);
+    console.log("ASH-KAMPF Strg-Knoten nachher", await call("get_properties", { instance: key, properties: ["bConsumeInput"] }, OT));
+  }
+  const kg = { refPath: `${CH}:CheckBlocking` };
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph: kg, title: "" })) nodes.push([n, await info(n)]);
+  if (nodes.some(([, i]) => /AshPariert/.test(i.type_id ?? ""))) console.log("ASH-KAMPF CheckBlocking hat AshPariert schon");
+  else {
+    // Parade-Zweig: AshStagger -> Rückgabe wahr; dazwischen AshPariert (nur umverdrahten – CheckBlocking schreibt Tools/add_combat.mjs)
+    const [stg, si] = nodes.find(([, i]) => /AshStagger/.test(i.type_id ?? ""));
+    const ret = si.output_pins.find(p => p.name === "then").connected_pins[0].node;
+    const ri = await info(ret);
+    const neu = await call("create_node", { graph: kg, type_id: "CallFunction|AshPariert", pos: { x: 0, y: -300 } });
+    await call("break_pins", { output_pin: pin(stg, "out", idx(si.output_pins, "then")), input_pin: pin(ret, "in", idx(ri.input_pins, "execute")) });
+    await link(stg, "then", neu, "execute");
+    await link(neu, "then", ret, "execute");
+    console.log("ASH-KAMPF CheckBlocking: AshStagger -> AshPariert -> Rückgabe");
+  }
+  await compile(CH, false);
 }

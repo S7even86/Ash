@@ -559,7 +559,9 @@ def swim_pose():
     ang = lean_report("im Wasser")
     ai = schicht_ai(pawn().get_editor_property("mesh"))
     sw = ai.get_editor_property("IsSwimming")
-    print(f"{TAG} im Wasser: ABP IsSwimming {sw}")
+    fai = pawn().get_editor_property("mesh").get_anim_instance()
+    print(f"{TAG} im Wasser: ABP IsSwimming {sw}, GASP aktiv {fai.get_editor_property('AshGASP')}, Paket direkt {ai.get_editor_property('AshPaketDirekt')}, "
+          f"ESRPG-Arme {ai.get_editor_property('AshHasItem')}")
     if not sw:
         err("ABP meldet im Wasser kein Schwimmen")
     cmp = {}
@@ -1325,6 +1327,94 @@ def k_blockt(soll):
 if PART == "schwert_rechts_bew":   # Kampf Task 3: ESRPG-Änderung leeres Fach darf den Schwert-Block (Rechtsklick über die Schnellleiste) nicht stören
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, k_rechts_schwert(False)), (8.5, k_blockt(True)),
              (8.6, k_rechts_schwert(True)), (9.0, k_blockt(False)), (9.3, None)]
+
+
+# ---- Kampf Task 4: Blocken mit Strg (ohne Waffe), Parieren -> Konter (Treffer wie check_combat.py: Schadens-Bibliothek, Testpuppe als Angreifer)
+K_DMG_LIB = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSystemLibrary").generated_class()
+K_MELEE = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee").generated_class()
+
+
+def k_puppe():
+    return [a for a in unreal.GameplayStatics.get_all_actors_with_tag(world(), "AshKampfPuppe") if a.get_actor_label() == "Kampf_Puppe_A"][0]
+
+
+def k_bpl(name, *args):
+    lib = unreal.get_default_object(K_DMG_LIB)
+    try:
+        return lib.call_method(name, args + (world(),))
+    except TypeError:
+        return lib.call_method(name, (world(),) + args)
+
+
+def k_vor_puppe():
+    # vor die Testpuppe stellen und sie ansehen (wie check_combat.py b_setup)
+    p, a = pawn(), k_puppe()
+    p.set_actor_location(unreal.Vector(600.0, -1300.0, 100.0), False, True)
+    d = a.get_actor_location() - p.get_actor_location()
+    rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=unreal.MathLibrary.make_rot_from_x(d).yaw)
+    p.get_controller().set_control_rotation(rot)
+    p.set_actor_rotation(rot, False)
+    p.call_method("ChangeHealth", (1000.0, False, None))
+    p.call_method("ChangeEnergy", (1000.0, False))
+
+
+def k_block(an):
+    return lambda: k_bt().call_method("BlockTaste", (an,))
+
+
+def k_treffer():
+    p, a = pawn(), k_puppe()
+    st["kh"] = (p.get_editor_property("Health"), p.get_editor_property("Energy"))
+    data = k_bpl("MakeCommonDamageData", 30.0, K_MELEE, False)
+    data = data[-1] if isinstance(data, tuple) else data
+    k_bpl("ApplyAdvancedPointDamage", p, data, a.get_actor_location(), unreal.HitResult(), None, a)
+
+
+def k_treffer_soll(name, leben_weg, ausdauer_weg, konter):
+    def fn():
+        p, bt = pawn(), k_bt()
+        h0, e0 = st.pop("kh")
+        dh, de = h0 - p.get_editor_property("Health"), e0 - p.get_editor_property("Energy")
+        jetzt = unreal.GameplayStatics.get_time_seconds(world())
+        kb = bt.get_editor_property("KonterBis")
+        print(f"{TAG} {name}: Leben -{dh:.0f}, Ausdauer -{de:.1f}, Konter-Fenster noch {kb - jetzt:.2f} s, Blockt {bt.get_editor_property('Blockt')}")
+        if (dh > 0.5) != leben_weg:
+            err(f"{name}: Leben -{dh:.0f} (erwartet {'Treffer' if leben_weg else 'abgefangen'})")
+        if abs(de - ausdauer_weg) > 1.0:
+            err(f"{name}: Ausdauer -{de:.1f} statt -{ausdauer_weg}")
+        if (kb > jetzt) != konter:
+            err(f"{name}: Konter-Fenster {'fehlt' if konter else 'offen'}")
+    return fn
+
+
+def k_blockt_soll(soll):
+    def fn():
+        b, spielt = k_bt().get_editor_property("Blockt"), k_bt().get_editor_property("BlockSpielt")
+        arme = schicht_ai(pawn().get_editor_property("mesh")).get_editor_property("AshHasItem")
+        print(f"{TAG} Blockt {b}, ShouldBlocking {pawn().get_editor_property('ShouldBlocking')}, Block-Schleife {spielt}, ESRPG-Arme {arme}")
+        if b != soll or spielt != soll:
+            err(f"Blockt {b} / Block-Schleife {spielt} statt {soll}")
+        if arme:
+            err("Faust-Block zeigt ESRPG-Arme (AshHasItem)")
+    return fn
+
+
+def k_schlag_soll(name, rolle, faktor=None):
+    def fn():
+        r, f = k_schlag(), k_bt().get_editor_property("AshSchadenFaktor")
+        print(f"{TAG} {name}: Schlag {r}, Schadens-Faktor {f:.1f}")
+        if r != rolle or (faktor is not None and abs(f - faktor) > 0.01):
+            err(f"{name}: Schlag {r} (Faktor {f:.1f}) statt {rolle}")
+    return fn
+
+
+if PART == "faust_block_bew":   # Kampf Task 4: Block hält (10 Ausdauer), Parieren öffnet Konter (Faktor 2), Block sperrt Schläge, im Wasser kein Block
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_vor_puppe), (7.1, k_block(True)), (7.4, k_blockt_soll(True)),
+             (7.8, k_treffer), (7.85, k_treffer_soll("Block", False, 10.0, False)), (8.2, k_block(False)), (8.4, k_blockt_soll(False)),
+             (9.6, k_vor_puppe), (9.7, k_block(True)), (9.76, k_treffer), (9.8, k_treffer_soll("Parieren", False, 0.0, True)),
+             (9.9, k_ruf("Leicht")), (9.95, k_schlag_soll("Konter", "Konter", 2.0)), (10.9, k_block(False)),
+             (11.5, k_block(True)), (11.8, k_ruf("Leicht")), (11.85, k_schlag_soll("Klick im Block", "None")), (12.0, k_block(False)),
+             (12.5, into_water), (14.0, k_block(True)), (14.3, k_blockt_soll(False)), (14.4, k_block(False)), (14.6, back_to_land), (15.0, None)]
 
 
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht

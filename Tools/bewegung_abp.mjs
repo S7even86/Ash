@@ -12,6 +12,8 @@ let id = 10;
 async function call(tool, args, toolset = BT) {
   const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
   const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  // harmlose Meldungen der Vorschaubild-Figur nach dem Kompilieren der Spielfigur (Lehre 14.10., Tools/add_kampf.mjs)
+  if (res.json.result?.isError && c.split("\n").filter(Boolean).every(z => /TRASH_AC_AshCameraMode|property AshCameraMode in .*BP_AshPlayerCharacter/.test(z))) return null;
   if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
   try { return JSON.parse(c).returnValue; } catch { return c; }
 }
@@ -286,7 +288,8 @@ async function schicht_haltung() {
   ; S7even 12.10. abends: aktive Montage statt „irgendeine spielt“ – beim Ausblenden eines Paket-Angriffs ist kein Kanal mehr aktiv, die
   ; Schicht schaltete 0,24 s auf ESRPGs Haltungspose (Ruck nach dem Schlag)
   (Variables|Default|SetAshUseStanceLayer (and (Animation|Montage|MontageIsActive :self main :Montage (Animation|Montage|GetCurrentActiveMontage :self main)) (or (== (Variables|Default|GetAshHaltung) 3) (not paket))))
-  (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (Variables|Default|GetShouldBlocking) (and (Variables|Default|GetShouldAiming) (!= (Variables|Default|GetAshHaltung) 4)))))
+  ; Kampf 14.10.: ohne Waffe (Haltung 0) blockt der Faustkampf mit eigener Oberkörper-Schleife (AC_AshKampf.BlockOptik) -> keine ESRPG-Arme
+  (Variables|Default|SetAshHasItem (or (== (Variables|Default|GetAshHaltung) 3) (or (and (Variables|Default|GetShouldBlocking) (!= (Variables|Default|GetAshHaltung) 0)) (and (Variables|Default|GetShouldAiming) (!= (Variables|Default|GetAshHaltung) 4)))))
   (Variables|Default|SetAshPaketDirekt (and (and (!= (Variables|Default|GetAshHaltung) 3) (not (Variables|Default|GetAshHasItem))) (and (and (not (Variables|Default|GetAshUseStanceLayer)) (not (Variables|Default|GetIsSwimming))) (Variables|Default|GetIsAlive)))))` });
   await call("compile_blueprint", { blueprint: { refPath: SCHICHT }, warnings_as_errors: false });
   console.log(await call("read_graph_dsl", { graph: fg }));
@@ -501,7 +504,8 @@ async function gasp_abp() {
   ; Task 5: geduckt ebenfalls GASP (BS_AshGASP_Schleichen)
   ; 14.10. S7even: mit Waffe + Seitwärts-Laufen (Blocken/Anvisieren, Drehart != 0) verdrehen GASPs 90°-Hüften den Waffen-Oberkörper
   ; -> dann Paket-Bewegung komplett (Beine + Oberkörper aus einem Guss)
-  (Variables|Default|SetAshGASP (and (and (<= h 2) (not (Variables|Default|GetIsinAir))) (or (== h 0) (== (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0))))
+  ; 14.10. abends (wasser_neu_bew): auch nicht im Wasser – sonst kippt GASP den Oberkörper beim Wassertreten 16° nach vorn
+  (Variables|Default|SetAshGASP (and (and (<= h 2) (not (or (Variables|Default|GetIsinAir) (Movement|IsSwimming :self ${cmc})))) (or (== h 0) (== (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0))))
   (Variables|Default|SetAshGASPOben (select (> h 0) 1.0 0.0))
   (Variables|Default|SetAshGASPSteht (< (Variables|Default|GetGroundSpeed(Length)) 5.0))
   ; Unterbrechung nur im ruhigen Stand: GASP-Zweig, keine Ich-Sicht (Kamera am Kopf), keine Montage
