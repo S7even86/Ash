@@ -1756,7 +1756,7 @@ if PART == "ausholen_bew":
     STEPS += [(16.5 + i / 60.0, a_probe) for i in range(1, 50)] + [(17.5, a_soll), (18.0, None)]
 
 
-# ---- Lauf-Angriff-Weg (S7even 14.10.: „im Sprint 1 bis 2 m weiter, mehr Wumms“ -> SCHRITT_CM Lauf 270): ein Klick im Sprint
+# ---- Lauf-Angriff-Weg (S7even 14.10.: „im Sprint 1 bis 2 m weiter, mehr Wumms“ -> SCHRITT_CM Lauf 330, „mach mal 3,5 m“): ein Klick im Sprint
 def k_lauf_start():
     st["lw"] = {"an": None, "ende": None}
     k_bt().call_method("Leicht")
@@ -1780,9 +1780,9 @@ def k_lauf_soll():
         return
     d = lw["ende"] - lw["an"]
     weit = (d.x * d.x + d.y * d.y) ** 0.5
-    print(f"{TAG} Lauf-Angriff: Weg während des Schlags {weit:.0f} cm (Wurzelweg 270)")
-    if not 220.0 <= weit <= 330.0:
-        err(f"Lauf-Angriff: {weit:.0f} cm statt ca. 270")
+    print(f"{TAG} Lauf-Angriff: Weg während des Schlags {weit:.0f} cm (Wurzelweg 330, Ziel 3,5 m)")
+    if not 320.0 <= weit <= 390.0:
+        err(f"Lauf-Angriff: {weit:.0f} cm statt ca. 350")
 
 
 if PART == "faust_lauf_weit_bew":

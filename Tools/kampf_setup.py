@@ -253,7 +253,7 @@ ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
 FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0}     # Schadens-Faktor (Task 3)
 AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
-SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 270.0, "Konter": 30.0}   # Lauf 120 -> 270: S7even 14.10. „im Sprint 1 bis 2 m weiter, mehr Wumms“
+SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 330.0, "Konter": 30.0}   # Lauf 120 -> 330: S7even 14.10. „im Sprint weiter, mehr Wumms“, dann „mach mal 3,5 m“ (im Spiel ca. 20 cm Schwung dazu)
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 
 
