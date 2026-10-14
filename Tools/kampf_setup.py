@@ -21,6 +21,7 @@ IK_MH = "/Game/Ash/Characters/Animations/GASP/IK_AshAuto_MH"   # automatischer M
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
 SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeile, Root Lock
+OBEN = ["L1", "L2", "L3", "L4", "Konter"]   # Handtest 14.10.: im Laufen nur Oberkörper (Beine joggen weiter) – Kopien <Datei>_Oben
 VORLAGE = {"BlockTreffer": "Block_HitReaction_Sword"}   # sonst Attack_Common_A1 (Kanal/Blendzeiten wie der heutige Faustschlag)
 
 
@@ -163,14 +164,29 @@ if PART == "zeilen":
         open(bk, "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
     namen = [r[0] for r in rows]
     neu = []
-    for rolle in SCHLAEGE + ["BlockTreffer"]:
+    # Oberkörper-Kopien (ohne Root Motion, Root Lock): einmal anlegen. Nach `marken` die *_Oben-Dateien löschen und `zeilen` neu laufen lassen.
+    for rolle in OBEN:
+        if not eal.does_asset_exist(mh(A[rolle]) + "_Oben"):
+            eal.duplicate_asset(mh(A[rolle]), mh(A[rolle]) + "_Oben")
+        k = unreal.load_asset(mh(A[rolle]) + "_Oben")
+        k.set_editor_property("enable_root_motion", False)
+        k.set_editor_property("force_root_lock", True)
+        eal.save_loaded_asset(k, only_if_is_dirty=False)
+    for rolle in SCHLAEGE + ["BlockTreffer"] + [r + "_Oben" for r in OBEN]:
         zeile = f"Faust_{rolle}"
         vorlage = next(r for r in rows if r[0] == VORLAGE.get(rolle, "Attack_Common_A1"))
-        ziel = mh(A[rolle])
+        ziel = mh(A[rolle]) if not rolle.endswith("_Oben") else mh(A[rolle[:-5]]) + "_Oben"
         name = ziel.split("/")[-1]
         r = [zeile] + list(vorlage[1:])
         r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{name}'\"", r[2])
         r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+        if rolle.endswith("_Oben"):
+            r[2] = re.sub(r"SlotName=\"?[A-Za-z]+\"?", 'SlotName="UpperBody"', r[2])
+        if rolle in SCHLAEGE or rolle.endswith("_Oben"):
+            # Handtest 14.10.: kurz einblenden – sonst wirkt der Wurzelschritt (Root Motion) im Einblenden nur anteilig und das Modell
+            # läuft der Kapsel davon; knackiger Schlagbeginn
+            r[2] = re.sub(r"BlendInTime=[0-9.]+", "BlendInTime=0.100000", r[2])
+            r[2] = re.sub(r"BlendOutTime=[0-9.]+", "BlendOutTime=0.200000", r[2])
         if zeile in namen:
             rows[namen.index(zeile)] = r
         else:
@@ -229,6 +245,7 @@ ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
 FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0}     # Schadens-Faktor (Task 3)
 AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
+SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 120.0, "Konter": 30.0}   # Handtest 14.10.: echter Schritt, gekürzt auf etwa so viele cm
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 
 
@@ -247,9 +264,33 @@ if PART == "werte":
     cdo.set_editor_property("Abbruch", [L * ABBRUCH_AB for L in laenge])
     cdo.set_editor_property("Faktor", [1.0] + [FAKTOR[art(r)] for r in ROLLEN[1:]])
     cdo.set_editor_property("Ausdauer", [0.0] + [AUSDAUER[art(r)] for r in ROLLEN[1:]])
+    # Handtest 14.10. („bewegt sich beim Schlagen vor“): Root Motion an (sonst läuft das Modell aus der Kapsel vor und springt
+    # zurück) und Wurzelweg nach vorn auf SCHRITT_CM gestaucht (S7even: „echter Schritt, gekürzt“). Gerechnet auf die Zielweite,
+    # nicht mit einem Faktor -> wiederholbar. (Laufzeit-Skala SetAnimRootMotionTranslationScale gibt es in UE 5.8 nicht als Knoten.)
+    schritt = []
+    for r in ROLLEN[1:]:
+        s_ = unreal.load_asset(mh(A[r]))
+        nf = AL.get_num_frames(s_)
+        keys = [AL.get_bone_pose_for_frame(s_, "root", f, False) for f in range(nf + 1)]
+        t0 = keys[0].translation
+        weit = max(k.translation.y - t0.y for k in keys)
+        f = min(1.0, SCHRITT_CM[art(r)] / weit) if weit > 5.0 else 1.0
+        if f < 0.999:
+            s_.get_editor_property("controller").set_bone_track_keys(
+                "root", [t0 + (k.translation - t0) * f for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
+            AL.set_bone_compression_settings(s_, AL.get_bone_compression_settings(s_))   # neu komprimieren, sonst spielt das Spiel die alten Daten
+        s_.set_editor_property("enable_root_motion", True)
+        s_.set_editor_property("force_root_lock", False)
+        s_.modify()
+        eal.save_loaded_asset(s_, only_if_is_dirty=False)
+        schritt.append((r, round(weit), round(weit * f)))
+    print(TAG, "Schritt (Rolle, Wurzelweg vorher, jetzt cm)", schritt)
     cdo.set_editor_property("SprintTempo", 560.0)   # Joggen 515 (Obergrenze), Sprint 721 – Lauf-Angriff schon beim Beschleunigen
     cdo.set_editor_property("AshSchadenFaktor", 1.0)
     cdo.set_editor_property("KonterDauer", 1.0)      # Task 4: Konter-Fenster nach einer Parade (s)
+    # Handtest 14.10.: ab ObenTempo (cm/s) spielen leichte Schläge/Konter nur auf dem Oberkörper (Zeile Faust_<Rolle>_Oben)
+    cdo.set_editor_property("ZeilenOben", [unreal.DataTableRowHandle(data_table=dt, row_name=(f"Faust_{r}_Oben" if r in OBEN else f"Faust_{r}") if r else "None") for r in ROLLEN])
+    cdo.set_editor_property("ObenTempo", 150.0)
     cdo.set_editor_property("BlockAnim", unreal.load_asset(mh(A["Block"])))   # Task 4: Oberkörper-Schleife beim Faust-Block
     # Task 4: Block-Treffer ohne Waffe (ESRPG HitBlocked spielt BlockHitReactionAnims[Stance]; COMMON fehlte)
     fig = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")

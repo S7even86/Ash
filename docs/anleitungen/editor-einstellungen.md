@@ -1176,9 +1176,10 @@ Was du dabei wissen musst:
 - **Genau ein Schadens-Marker pro Schlag.** Zwei Marker teilen zweimal Schaden aus. Für einen Doppeltritt frag Claude.
 - **Vor dem Abbruch-Punkt bleiben** (letzte Spalte der Tabelle). Liegt der Marker später, kann eine Rolle den Schlag abbrechen, bevor er
   trifft.
-- **Die Zustands-Balken nicht löschen.** In den Spuren 1–11 und in `AshKampf` liegen 7× `BP_NotifyState_InteractionState` und 4×
-  `BP_NotifyState_BlockUsedSlot`. Sie sind keine Doppelungen: der ESRPG-Schwerthieb hat genau dieselben, jeder mit eigenen Einstellungen.
-  Sie sperren Laufen und Waffenwechsel während des Schlags.
+- **Die Zustands-Balken nicht löschen.** In den Spuren 1–11 und in `AshKampf` liegen `BP_NotifyState_InteractionState` (Zustand
+  *ATTACKING* = greift an, *UPPER_BODY* = Oberkörper beschäftigt) und `BP_NotifyState_BlockUsedSlot` (kein Waffenwechsel im Schlag).
+  Sie liegen mehrfach da (5× ATTACKING, 2× UPPER_BODY, 4× Slot-Sperre), weil schon die ESRPG-Schwert-Vorlage sie mehrfach hatte.
+  Das schadet nicht (alle decken denselben Zeitraum ab). Aufräumen kommt später; bis dahin lieber nichts davon löschen.
 - **Claudes Skript schreibt die Spur `AshKampf` neu**, wenn `Tools/kampf_setup.py marken` läuft. Dann ist dein verschobener Marker wieder am
   alten Platz. Sag Claude nach dem Verschieben kurz Bescheid („L1 Treffer auf 0,30 s“), dann übernimmt er die Zeit ins Skript.
 - **Geräusche und Effekte** (Schnaufen, Schlag-Geräusch, Staub) in eine eigene Spur legen, z. B. „S7even“ (§42.4, Punkt 6). Die fasst kein
@@ -1202,6 +1203,8 @@ Was du dabei wissen musst:
 | `SprintTempo` | Ab diesem Tempo (cm/s) wird Linksklick zum Lauf-Schlag. Joggen ist höchstens 515, Sprint 721. | 560 |
 | `KonterDauer` | So lange (Sekunden) nach einer Parade ist der nächste Linksklick ein Konter. | 1,0 |
 | `BlockAnim` | Oberkörper-Schleife beim Faust-Block | `A_Block_Idle_MH` |
+| `ObenTempo` | Ab diesem Tempo (cm/s) schlagen L1–L4 und der Konter nur mit dem Oberkörper, die Beine laufen weiter (Zeilen `Faust_…_Oben`). Darunter voller Schlag mit kurzem Schritt. | 150 |
+| `ZeilenOben` | Welche Zeile ein Schlag im Laufen spielt (Tritte und Lauf-Schlag nutzen dieselbe Zeile wie im Stand) | `Faust_L1_Oben` … |
 
 4. Ändern, dann **Compile** und **Save**.
 5. Mit Play ausprobieren.
@@ -1217,6 +1220,11 @@ Bescheid, damit er sie ins Skript übernimmt.
    - **BlendInTime** / **BlendOutTime**: weiches Ein- und Ausblenden.
    - **InPlayRate**: Tempo, z. B. 1,2 = 20 % schneller.
 3. Speichern.
+
+**Schritt nach vorn (S7even 14.10.: „echter Schritt, gekürzt“):** Im Stand machen die Schläge einen echten Schritt (Root Motion an),
+auf etwa 30 cm (leichte Schläge, Konter), 70 cm (Tritte) und 120 cm (Lauf-Schlag) gekürzt. Die Weiten stehen in `Tools/kampf_setup.py`
+(`SCHRITT_CM`); `werte` staucht den Wurzelweg der Animation darauf. Im Laufen spielen die leichten Schläge die Oberkörper-Kopien
+`<Datei>_Oben` (ohne Root Motion, Kanal *UpperBody*).
 
 Eine neue Animation muss erst auf den MetaHuman umgerechnet sein (§42.6) und braucht ihren Schadens-Marker (43.2). Ändert sich die Länge
 oder das Tempo, passen die Zeiten aus 43.3 (Weiter-Fenster, Abbruch) nicht mehr. Dann `Tools/kampf_setup.py werte` laufen lassen bzw.

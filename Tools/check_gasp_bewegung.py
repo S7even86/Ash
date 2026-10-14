@@ -1417,6 +1417,90 @@ if PART == "faust_block_bew":   # Kampf Task 4: Block hält (10 Ausdauer), Parie
              (12.5, into_water), (14.0, k_block(True)), (14.3, k_blockt_soll(False)), (14.4, k_block(False)), (14.6, back_to_land), (15.0, None)]
 
 
+# ---- Handtest 14.10. abends („bewegt sich beim Schlagen vor“): echter, gekürzter Schritt (Root Motion × Schritt-Faktor je Rolle)
+def k_ort_merken():
+    st["k_ort"] = pawn().get_actor_location()
+    st["k_mesh"] = []
+
+
+def k_mesh_probe():
+    # Modell relativ zur Kapsel: ohne Root Motion läuft das Modell vor und springt zurück
+    p = pawn()
+    st.setdefault("k_mesh", []).append((p.get_editor_property("mesh").get_socket_location("pelvis") - p.get_actor_location()).length())
+
+
+def k_schritt_soll(name, von, bis):
+    def fn():
+        p = pawn()
+        d = (p.get_actor_location() - st.pop("k_ort"))
+        weg = (d.x ** 2 + d.y ** 2) ** 0.5
+        mesh = st.pop("k_mesh", [])
+        drift = (max(mesh) - min(mesh)) if mesh else 0.0
+        skala = p.get_anim_root_motion_translation_scale()
+        print(f"{TAG} {name}: Figur {weg:.0f} cm vor, Modell weicht bis {drift:.0f} cm von der Kapsel ab, Skala danach {skala:.2f}")
+        if not von <= weg <= bis:
+            err(f"{name}: Schritt {weg:.0f} cm statt {von}–{bis}")
+        if drift > 25.0:
+            err(f"{name}: Modell rutscht {drift:.0f} cm aus der Kapsel (springt zurück)")
+        if abs(skala - 1.0) > 0.01:
+            err(f"{name}: Root-Motion-Skala bleibt {skala:.2f} (sollte nach dem Schlag 1,0 sein)")
+    return fn
+
+
+if PART == "faust_schritt_bew":   # L1 ~30 cm, H0 ~70 cm echter Schritt, Modell bleibt in der Kapsel, Skala danach 1,0
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_ort_merken), (7.0, k_ruf("Leicht"))] + [(7.0 + i / 30.0, k_mesh_probe) for i in range(1, 27)] + \
+            [(8.2, k_schritt_soll("Jab (L1)", 18, 45)), (8.6, k_ort_merken), (8.6, k_ruf("Schwer"))] + [(8.6 + i / 30.0, k_mesh_probe) for i in range(1, 33)] + \
+            [(10.0, k_schritt_soll("Fronttritt (H0)", 50, 95)), (10.3, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+# ---- Handtest 14.10. („macht Ruckler, wenn man im Laufen schlägt“): Tempo und Becken-Weg Bild für Bild beim Joggen mit/ohne Schlag
+def k_ruck_start(name):
+    def fn():
+        st["kr"] = {"name": name, "t": [], "v": [], "b": []}
+    return fn
+
+
+def k_ruck_probe():
+    p = pawn()
+    if "kr" not in st:
+        return
+    v = p.get_velocity()
+    st["kr"]["t"].append(st["t"])
+    st["kr"]["v"].append((v.x ** 2 + v.y ** 2) ** 0.5)
+    st["kr"]["b"].append(p.get_editor_property("mesh").get_socket_location("pelvis"))
+
+
+def k_ruck_end(min_tempo=None):
+    return lambda: k_ruck_auswertung(min_tempo)
+
+
+def k_ruck_auswertung(min_tempo):
+    kr = st.pop("kr")
+    t, v, b = kr["t"], kr["v"], kr["b"]
+    # Becken-Geschwindigkeit (waagerecht) je Bild und ihr größter Sprung von Bild zu Bild = sichtbarer Ruck
+    bv = [(((b[i + 1].x - b[i].x) ** 2 + (b[i + 1].y - b[i].y) ** 2) ** 0.5) / max(t[i + 1] - t[i], 1e-3) for i in range(len(b) - 1)]
+    spr = [abs(bv[i + 1] - bv[i]) for i in range(len(bv) - 1)]
+    k = max(range(len(spr)), key=lambda i: spr[i]) if spr else 0
+    kurz = [round(x) for x in v[::6]]
+    print(f"{TAG} Ruck {kr['name']}: Tempo alle 0,1 s {kurz}; Becken-Tempo-Sprung max {max(spr) if spr else 0:.0f} cm/s bei +{t[k] - t[0]:.2f} s, "
+          f"Mittel {sum(spr) / max(len(spr), 1):.0f}")
+    if min_tempo is not None and min(v) < min_tempo:
+        err(f"{kr['name']}: Tempo fällt auf {min(v):.0f} (soll über {min_tempo} bleiben)")
+
+
+if PART == "faust_lauf_ruck_bew":   # Joggen ohne Schlag, Joggen + Jab (Tempo bleibt über 400: nur Oberkörper), Joggen + Fronttritt (nur Messung)
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on()),
+             (8.0, k_ruck_start("ohne Schlag"))] + [(8.0 + i / 60.0, k_ruck_probe) for i in range(1, 72)] + [(9.25, k_ruck_end()),
+             (9.3, k_ruck_start("Jab aus dem Joggen")), (9.35, k_ruf("Leicht"))] + [(9.3 + i / 60.0, k_ruck_probe) for i in range(1, 72)] + [(10.55, k_ruck_end(400)),
+             # nach ~4 s Joggen erreicht die Figur die Kante des Testgeländes -> zurück an den Start, neu anlaufen
+             (10.6, lambda: st.update(sprint=False)), (10.7, back_to_land), (11.0, lambda: frei_on()),
+             (12.0, k_ruck_start("Fronttritt aus dem Joggen")), (12.05, k_ruf("Schwer"))] + [(12.0 + i / 60.0, k_ruck_probe) for i in range(1, 90)] +             [(13.55, k_ruck_end()), (13.6, lambda: st.update(sprint=False)), (14.0, None)]
+    # wurden die Schläge wirklich gespielt? (Rolle mitschreiben)
+    STEPS += k_proben(9.35, 10.5) + [(10.52, k_soll("Jab aus dem Joggen", ["L1"]))] + k_proben(12.05, 13.5) + [(13.52, k_soll("Fronttritt aus dem Joggen", ["H0"]))]
+    STEPS.sort(key=lambda x: x[0])
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)

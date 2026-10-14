@@ -73,7 +73,7 @@ if (STEPS.includes("bauteil")) {
     ["Abbruch", "float", liste], ["Faktor", "float", liste], ["Ausdauer", "float", liste], ["SprintTempo", "float", werte],
     ["Schlag", "int", { rep: "Replicated" }], ["SchlagZeit", "float"], ["Puffer", "int"], ["Naechster", "int"], ["KonterBis", "float"],
     ["AshSchadenFaktor", "float", { rep: "Replicated" }], ["Blockt", "bool", { rep: "Replicated" }], ["BlockWunsch", "bool"],
-    ["KonterDauer", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["BlockSpielt", "bool"],
+    ["KonterDauer", "float", werte], ["ZeilenOben", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["ObenTempo", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["BlockSpielt", "bool"],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }],
     // Task 4: Ash-Figur für AshSetBlockingMode (ESRPG SetBlockingMode verwechselt der DSL mit BP_Character_Human)
@@ -122,7 +122,9 @@ if (STEPS.includes("bauteil")) {
                 (and (and (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))) (not ${ROLLT}))
                      (or (not ${V("Blockt")}) (== Rolle 10)))))
   (if ok
-    (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle ${W("Zeilen", "Rolle")}))
+    ; Handtest 14.10.: im Laufen (ab ObenTempo) leichte Schläge nur Oberkörper – Beine joggen weiter, kein Abbremsen
+    (bind laeuft (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) (Variables|Ash|Kampf|GetObenTempo)))
+    (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select laeuft ${W("ZeilenOben", "Rolle")} ${W("Zeilen", "Rolle")})))
     (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
     (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
     (if played
