@@ -2264,3 +2264,25 @@ if PART == "kamera_variante":
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     neu = cdo.get_editor_property("DefaultCameraSettings").export_text()
     print(TAG, "kamera_variante", v, _re.findall(r"Camera(?:Offset|Length|Lag)_[0-9A-F_]+=(\([^)]*\)|[0-9.]+)", neu))
+if PART == "kamera_haltungen":
+    # Task 6 Nachtrag (S7even 14.10. „ja“): Variante C auch für alle Haltungs-Zeilen in ESRPGs DT_StanceCameraSettings (Bogen, Werkzeug,
+    # Fackel …); je Zeile nur die normale Kamera (1. Struktur), Ziel-Kamera bleibt. Sicherung: Tools/ash_tables/backup/DT_StanceCameraSettings_vor_kamera_c.csv
+    import os
+    import re as _re
+    dt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings")
+    csv = unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt)
+    bak = "G:/Game/Tools/ash_tables/backup/DT_StanceCameraSettings_vor_kamera_c.csv"
+    if not os.path.exists(bak):
+        open(bak, "w", encoding="utf-8").write(csv)
+    zeilen = csv.split("\n")
+    for i in range(1, len(zeilen)):
+        z = zeilen[i]
+        z = _re.sub(r"(CameraOffset(?:_[0-9A-F_]+)?=)\([^)]*\)", r"\g<1>(X=0.000000,Y=80.000000,Z=55.000000)", z, count=1)
+        z = _re.sub(r"(CameraLength(?:_[0-9A-F_]+)?=)[0-9.]+", r"\g<1>380.000000", z, count=1)
+        z = _re.sub(r"(CameraLag(?:_[0-9A-F_]+)?=)[0-9.]+", r"\g<1>5.000000", z, count=1)
+        zeilen[i] = z
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, "\n".join(zeilen))
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    neu = unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt)
+    print(TAG, "kamera_haltungen", len(zeilen) - 1, "Zeilen; Länge 380:", neu.count("380.000000"), "Ziel-Längen unverändert:",
+          sorted(set(_re.findall(r"CameraLength(?:_[0-9A-F_]+)?=([0-9.]+)", neu))))
