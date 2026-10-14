@@ -527,7 +527,7 @@ async function gasp_abp() {
   (Variables|Default|SetAshGASPP6 (== (Variables|Default|GetAshGASPPause) 6))
   ; Task 8a Abbremsen: Eingabe weg nach Lauf > 150 -> Stopp-Animation ab GSTOPP-Start bis -Ende (bewegung_setup.py gasp_stopp_werte)
   (Variables|Default|SetAshGASPStoppAus (or (Variables|Default|GetShouldMove) (or (Variables|Default|GetIsinAir) (Variables|Default|GetAshIsCrouching))))
-  (Variables|Default|SetAshGASPStoppNeu (and (and (not (Variables|Default|GetAshGASPStopp)) (not (Variables|Default|GetShouldMove))) (and (> (Variables|Default|GetAshGASPLetztTempo) 150.0) (Variables|Default|GetAshGASP))))
+  (Variables|Default|SetAshGASPStoppNeu (and (and (not (Variables|Default|GetAshGASPStopp)) (not (Variables|Default|GetShouldMove))) (and (> (Variables|Default|GetAshGASPLetztTempo) 150.0) (and (Variables|Default|GetAshGASP) (== (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0)))))
   (Variables|Default|SetAshGASPStoppLauf (select (Variables|Default|GetAshGASPStoppNeu) (> (Variables|Default|GetAshGASPLetztTempo) 350.0) (Variables|Default|GetAshGASPStoppLauf)))
   (Variables|Default|SetAshGASPStoppSprint (select (Variables|Default|GetAshGASPStoppNeu) (> (Variables|Default|GetAshGASPLetztTempo) 620.0) (Variables|Default|GetAshGASPStoppSprint)))
   (Variables|Default|SetAshGASPStoppZeit (select (Variables|Default|GetAshGASPStoppNeu) (select (Variables|Default|GetAshGASPStoppSprint) ${GSTOPP.sprint[0]} (select (Variables|Default|GetAshGASPStoppLauf) ${GSTOPP.run[0]} ${GSTOPP.walk[0]})) (+ (Variables|Default|GetAshGASPStoppZeit) (Utilities|Time|GetWorldDeltaSeconds))))
@@ -539,7 +539,7 @@ async function gasp_abp() {
   ; Stufe 3 Wenden: im Joggen/Sprinten (normales Laufen, Drehart 0) Eingabe > 135° gegen die Blickrichtung -> Ende des Run-Reface 180
   (Variables|Default|SetAshGASPWendeNeu (and (and (and (Variables|Default|GetShouldMove) (> (Variables|Default|GetGroundSpeed(Length)) 300.0)) (> (Math|Float|Absolute(Float) (Variables|Default|GetAshGASPAccWinkel)) 135.0))
     (and (and (not (Variables|Default|GetAshGASPStart)) (Variables|Default|GetAshGASP)) (and (not (Variables|Default|GetAshIsCrouching)) (== (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0)))))
-  (Variables|Default|SetAshGASPStartNeu (or (Variables|Default|GetAshGASPWendeNeu) (and (and (and (Variables|Default|GetShouldMove) (Variables|Default|GetAshGASPWarStand)) (< (Class|CharacterMovementComponent|GetMaxWalkSpeed :self ${cmc}) 300.0)) (and (not (Variables|Default|GetAshGASPStart)) (and (Variables|Default|GetAshGASP) (not (Variables|Default|GetAshIsCrouching)))))))
+  (Variables|Default|SetAshGASPStartNeu (or (Variables|Default|GetAshGASPWendeNeu) (and (and (and (Variables|Default|GetShouldMove) (Variables|Default|GetAshGASPWarStand)) (and (< (Class|CharacterMovementComponent|GetMaxWalkSpeed :self ${cmc}) 300.0) (== (Class|BPAshPlayerCharacter|GetAshGASPRotationMode :self ${ash}) 0))) (and (not (Variables|Default|GetAshGASPStart)) (and (Variables|Default|GetAshGASP) (not (Variables|Default|GetAshIsCrouching)))))))
   (Variables|Default|SetAshGASPStartWinkel (select (Variables|Default|GetAshGASPStartNeu) (Variables|Default|GetAshGASPAccWinkel) (Variables|Default|GetAshGASPStartWinkel)))
   (Variables|Default|SetAshGASPStartWahl (select (Variables|Default|GetAshGASPStartNeu)
     (select (Variables|Default|GetAshGASPWendeNeu) (select (< (Variables|Default|GetAshGASPStartWinkel) 0.0) 4 5)
@@ -549,7 +549,7 @@ async function gasp_abp() {
     (Variables|Default|GetAshGASPStartWahl)))
   (Variables|Default|SetAshGASPStartZeit (select (Variables|Default|GetAshGASPStartNeu) (select (Variables|Default|GetAshGASPWendeNeu) ${GWENDE_ANFANG} ${startAnfang}) (+ (Variables|Default|GetAshGASPStartZeit) (Utilities|Time|GetWorldDeltaSeconds))))
   (Variables|Default|SetAshGASPStart (and (and (or (Variables|Default|GetAshGASPStart) (Variables|Default|GetAshGASPStartNeu)) (Variables|Default|GetShouldMove)) (and (not (Variables|Default|GetIsinAir)) (and (not (Variables|Default|GetAshIsCrouching)) (< (Variables|Default|GetAshGASPStartZeit) ${startEnde})))))
-  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => `(Variables|Default|SetAshGASPS${k} (and (Variables|Default|GetAshGASPStart) (== (Variables|Default|GetAshGASPStartWahl) ${k})))`).join("\n  ")}
+  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => `(Variables|Default|SetAshGASPS${k} (== (Variables|Default|GetAshGASPStartWahl) ${k}))`).join("\n  ")}
   ; Stufe 3 Pivots: Seitwärts-Laufen (Drehart != 0), Eingabe > 135° gegen die Bewegungsrichtung -> GASP-Pivot je Richtung
   ; gegen die Richtung des VORIGEN Bildes prüfen: bei wenig Bildern/s kehrt die Bewegung in einem Bild um (14.10.)
   ${GPIVOT_AN ? `  (Variables|Default|SetAshGASPPivotNeu (and (and (and (Variables|Default|GetShouldMove) (> (Variables|Default|GetAshGASPAltTempo) 150.0))
@@ -558,7 +558,7 @@ async function gasp_abp() {
   (Variables|Default|SetAshGASPPivotWahl (select (Variables|Default|GetAshGASPPivotNeu) (+ (select (< (Variables|Default|GetAshGASPAltTempo) 300.0) 8 0) ${pivotRichtung}) (Variables|Default|GetAshGASPPivotWahl)))
   (Variables|Default|SetAshGASPPivotZeit (select (Variables|Default|GetAshGASPPivotNeu) ${pivotEin} (+ (Variables|Default|GetAshGASPPivotZeit) (Utilities|Time|GetWorldDeltaSeconds))))
   (Variables|Default|SetAshGASPPivot (and (and (or (Variables|Default|GetAshGASPPivot) (Variables|Default|GetAshGASPPivotNeu)) (Variables|Default|GetShouldMove)) (and (not (Variables|Default|GetIsinAir)) (and (not (Variables|Default|GetAshIsCrouching)) (< (Variables|Default|GetAshGASPPivotZeit) ${pivotAus})))))
-  ${Array.from({ length: 16 }, (_, k) => `(Variables|Default|SetAshGASPV${k + 1} (and (Variables|Default|GetAshGASPPivot) (== (Variables|Default|GetAshGASPPivotWahl) ${k + 1})))`).join("\n  ")}
+  ${Array.from({ length: 16 }, (_, k) => `(Variables|Default|SetAshGASPV${k + 1} (== (Variables|Default|GetAshGASPPivotWahl) ${k + 1}))`).join("\n  ")}
   (Variables|Default|SetAshGASPWarStand (Variables|Default|GetAshGASPSteht))
   (Variables|Default|SetAshGASPAltRichtung (Variables|Default|GetDirection(Degree)))
   (Variables|Default|SetAshGASPAltTempo (Variables|Default|GetGroundSpeed(Length)))
@@ -589,7 +589,7 @@ async function gasp_abp() {
     if (!/BlendListByBool|SequencePlayer/.test(n.refPath)) continue;
     const i = await info(n);
     const sw = i.input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
-    if (!(/SequencePlayer/.test(n.refPath) ? /M_Neutral_/.test(i.type_id) : sw && /GetAshGASP/.test((await info(sw)).type_id))) continue;
+    if (!(/SequencePlayer/.test(n.refPath) ? /M_Neutral_/.test(i.type_id) : sw && /GetAshGASP(Steht|P[1-6])?$/.test((await info(sw)).type_id))) continue;
     namen.push(n.refPath.split(".").pop());
     // Blendzeit 0,25 s an allen GASP-Weichen (Unterbrechung ein/aus, Stehen/Laufen, Zweig an/aus)
     // und Neustart der Unterbrechung beim Aktivieren (ChildUpdateMode; Python sieht das Feld nicht)
@@ -954,6 +954,32 @@ async function gasp_pivot() {
   console.log("ASH-BEW gasp_pivot", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
 }
 
+// Abschlussprüfung 14.10. (Fund 2): gasp_abp hatte Blendzeit 0,25 + „Reset Child on Activate“ auf alle GASP-Weichen gesetzt.
+// Soll: Ketten-Weichen S/V 0,0, Start/Stopp 0,2, Pivot 0,15 – ohne Neustart beim Aktivieren (sonst springt der Lauf-Rhythmus).
+async function gasp_blendzeiten() {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const OT = "editor_toolset.toolsets.object.ObjectTools";
+  const SOLL = [[/GetAshGASP[SV]\d+$/, 0.0], [/GetAshGASPStart$/, 0.2], [/GetAshGASPStopp(Lauf|Sprint)?$/, 0.2], [/GetAshGASPPivot$/, 0.15]];
+  const n = {};
+  for (const node of await call("find_nodes", { graph, title: "" })) {
+    if (!/BlendListByBool/.test(node.refPath)) continue;
+    const i = await info(node);
+    const sw = i.input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+    if (!sw) continue;
+    const tid = (await info(sw)).type_id;
+    const hit = SOLL.find(([rx]) => rx.test(tid));
+    if (!hit) continue;
+    const t = hit[1];
+    for (const b of ["BlendTime_0", "BlendTime_1"]) await call("set_pin_value", { pin: pin(node, "in", idx(i.input_pins, b)), value: t.toFixed(6) });
+    const nd = JSON.parse(await call("get_properties", { instance: node, properties: ["Node"] }, OT)).Node;
+    Object.assign(nd, { blendTime: [t, t], childUpateMode: "Default" });
+    await call("set_properties", { instance: node, values: JSON.stringify({ Node: nd }) }, OT);
+    n[t] = (n[t] || 0) + 1;
+  }
+  console.log("ASH-BEW gasp_blendzeiten", JSON.stringify(n), JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
+}
+
 // ---- Teilprojekt A: ABP_AshFigur (Kopie von ABP_AshBewegung) wird Chef.
 // figur1: Paket-Kette -> Zwischenspeicher -> Oberkörper-Kanal (LayeredBoneBlend, Kanal UpperBody) -> Jess-Schicht (Linked) -> Ausgang
 // (Namen/Filter/Tag danach per Python figur_namen), figur2: beide Abgriffe des Zwischenspeichers + AshUpdate liest die Haltung aus der Schicht
@@ -1101,6 +1127,7 @@ else if (step === "gasp_start") await gasp_start();
 else if (step === "gehen") await gehen();
 else if (step === "gasp_neigung") await gasp_neigung();
 else if (step === "gasp_pivot") await gasp_pivot();
+else if (step === "gasp_blendzeiten") await gasp_blendzeiten();
 else if (step === "bogen_knoten") {   // Namen der Bogen-Knoten (x = -2600) -> bewegung_setup.py "bogen_abp_namen <Namen>" (Python sieht keine Knoten-Lage)
   const graph = { refPath: `${FIGUR}:AnimGraph` }, out = [];
   for (const n of await call("find_nodes", { graph, title: "" }))
@@ -1113,7 +1140,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }

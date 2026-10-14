@@ -881,7 +881,12 @@ def g_val(v):
 
 
 def g_sample():
-    st.setdefault("gp", []).append(g_val("AshGASPPause"))
+    v = g_val("AshGASPPause")
+    gp = st.setdefault("gp", [])
+    if v == 0 and any(gp) and not st.get("zweite"):   # erste Unterbrechung vorbei -> zweite sofort erzwingen
+        g_erzwingen()
+        st["zweite"] = True
+    gp.append(v)
 
 
 def g_start():
@@ -897,6 +902,8 @@ def g_pausen_check():
     if not seq:
         err("keine Unterbrechung nach 21 s Stillstand")
     runs = [v for i, v in enumerate(st.get("gp", [])) if i > 0 and v and st["gp"][i - 1] == 0]
+    if len(runs) < 2:
+        err(f"nur {len(runs)} Unterbrechung(en) – Wiederholungs-Prüfung wäre leer")
     if any(a == b for a, b in zip(runs, runs[1:])):
         err(f"gleiche Unterbrechung zweimal hintereinander {runs}")
 
@@ -1014,6 +1021,14 @@ def g_start_probe():
         st["start_wahl"].add(g_val("AshGASPStartWahl"))
 
 
+def g_s_bleibt():
+    w = g_val("AshGASPStartWahl")
+    v = g_val(f"AshGASPS{w}") if 1 <= w <= 10 else False
+    print(f"{TAG} Start vorbei: Kette noch auf Wahl {w}: {v}")
+    if not v:
+        err("Start-Kette fällt nach dem Start auf den Rückfall (Run_Start) zurück")
+
+
 def g_start_end(name, erlaubt):
     def fn():
         p = pawn()
@@ -1028,7 +1043,7 @@ def g_start_end(name, erlaubt):
 
 
 if PART == "gstart_bew":   # Task 8b (14.10.: Start-Animationen nur noch beim Gehen/Y) -> Gehen mit Rücken zur Laufrichtung -> Reface 180 (Wahl 9/10)
-    STEPS = [(6.0, setup), (6.5, unequip), (6.8, lambda: g_y()), (7.5, g_start_dreh(180.0))] + [(7.5 + i / 30.0, g_start_probe) for i in range(1, 30)] +             [(9.0, g_start_end("Gehen 180°", [9, 10])), (9.1, lambda: st.update(sprint=False)), (9.3, lambda: g_y()), (10.0, None)]
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, lambda: g_y()), (7.5, g_start_dreh(180.0))] + [(7.5 + i / 30.0, g_start_probe) for i in range(1, 30)] +             [(9.0, g_start_end("Gehen 180°", [9, 10])), (9.05, g_s_bleibt), (9.1, lambda: st.update(sprint=False)), (9.3, lambda: g_y()), (10.0, None)]
 
 
 def g_y():
@@ -1121,6 +1136,40 @@ if PART == "gseit_bew":   # 14.10.: mit Schwert blocken + seitwärts -> Paket-Be
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.5, g_frei_rechts), (8.7, block_on), (8.9, lambda: st.update(zug=90.0)),
              (10.0, g_oben("Schwert blocken seitwärts (soll Paket)", 1.0)), (10.1, lambda: st.pop("zug", None)),
              (10.2, lambda: pawn().call_method("SetBlockingMode", (False,))), (10.8, g_oben("Schwert ohne Blocken", 1.0)), (11.2, None)]
+
+
+def g_frei_hinten():
+    # freie Richtung liegt hinter der Figur (Kamera 180° gedreht); nicht vorwärts laufen
+    frei_on()
+    st["sprint"] = False
+    c = pawn().get_controller()
+    r = c.get_control_rotation()
+    c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=r.pitch, yaw=r.yaw + 180.0))
+
+
+def g_nie(var):
+    def fn():
+        st["nie_" + var] = st.get("nie_" + var, False) or bool(g_val(var))
+        st["vmax"] = max(st.get("vmax", 0.0), pawn().get_velocity().length())
+    return fn
+
+
+def g_nie_end(var, name, vmin):
+    def fn():
+        war, vmax = st.pop("nie_" + var, False), st.pop("vmax", 0.0)
+        print(f"{TAG} {name}: {var} je aktiv {war}, höchstes Tempo {vmax:.0f}")
+        if vmax < vmin:
+            err(f"{name}: Figur lief nicht (Tempo {vmax:.0f}) – Prüfung wäre leer")
+        if war:
+            err(f"{name}: {var} löste aus")
+    return fn
+
+
+if PART == "gseitstart_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, fp(True)), (7.0, g_frei_hinten), (7.2, lambda: g_y()), (7.6, lambda: st.update(zug=180.0))] + \
+            [(7.6 + i / 30.0, g_nie("AshGASPStart")) for i in range(1, 30)] + [(8.7, g_nie_end("AshGASPStart", "Rückwärts gehen (Ich-Sicht)", 100.0)),
+             (8.8, lambda: st.pop("zug", None))] + [(8.8 + i / 30.0, g_nie("AshGASPStopp")) for i in range(1, 30)] + \
+            [(9.9, g_nie_end("AshGASPStopp", "Loslassen nach Rückwärts (Ich-Sicht)", 0.0)), (10.0, lambda: g_y()), (10.1, fp(False)), (10.6, None)]
 
 
 if PART == "gstehen_bew":
