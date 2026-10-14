@@ -58,6 +58,15 @@ def sign(text, loc, size, label):
     t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
 
 
+# 14.10.: „lager_faust_karte.py Rolle=Nr|Pfad ...“ -> nur diese Auswahl in Rollen-Reihenfolge auf /Game/Sichtung/L_Sichtung_Faust_Vorschlag
+import sys
+if len(sys.argv) > 1:
+    MAP = "/Game/Sichtung/L_Sichtung_Faust_Vorschlag"
+    nummern = {l.split(" | ")[0]: l.rstrip().split(" | ")[3] for l in open("G:/Game/Ash/Saved/faust_sichtung.txt", encoding="utf-8") if " | " in l}
+    AUSWAHL = []
+    for arg in sys.argv[1:]:
+        rolle, wert = arg.split("=", 1)
+        AUSWAHL.append((rolle, nummern.get(wert, wert)))
 if unreal.EditorAssetLibrary.does_asset_exist(MAP):
     les.load_level(MAP)
 else:
@@ -66,6 +75,23 @@ for a in eas.get_all_level_actors():
     if a.get_actor_label().startswith("Faust_"):
         eas.destroy_actor(a)
 nr, zeilen, ohne = 0, [], []
+if len(sys.argv) > 1:   # Vorschlag: eine Reihe, Schild = Rolle + Name
+    for i, (rolle, pfad) in enumerate(AUSWAHL):
+        anim = unreal.load_asset(pfad)
+        mesh = mesh_for(anim) if anim else None
+        if not mesh:
+            ohne.append(pfad)
+            continue
+        act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, i * STEP, 0), unreal.Rotator(roll=0, pitch=0, yaw=180))
+        act.set_actor_label(f"Faust_V_{rolle}")
+        comp = act.skeletal_mesh_component
+        comp.set_editor_property("skeletal_mesh_asset", mesh)
+        comp.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+        comp.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
+        sign(f"{rolle}\n{pfad.split('/')[-1]}", unreal.Vector(-40, i * STEP, 215), 10.0, f"Faust_V_{rolle}_Schild")
+        nr += 1
+    PAKETE = []
+
 x = 0.0
 for paket, ordner, weg, nur in PAKETE:
     def passt(n):
