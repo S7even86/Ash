@@ -1506,6 +1506,13 @@ def k_r_tippen():
     pawn().call_method("AshRTippen")
 
 
+def k_haende_leer():
+    h = schicht_ai(pawn().get_editor_property("mesh")).get_editor_property("AshHaltung")
+    print(f"{TAG} Voraussetzung leere Hände: Haltung {h}")
+    if h != 0:
+        err(f"Testvoraussetzung: Hände noch nicht leer (Haltung {h})")
+
+
 def k_haltung_soll(name, soll, optik=None):
     def fn():
         bt = k_bt()
@@ -1522,15 +1529,16 @@ def k_haltung_soll(name, soll, optik=None):
 
 
 if PART == "faust_haltung_bew":   # R an/aus, Schlag startet sie, hält bis 8 s nach dem letzten Schlag, Block startet sie, Waffe beendet Haltung + Kombo
-    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_r_tippen), (7.3, k_haltung_soll("R antippen", True, 0)),
-             (7.5, k_r_tippen), (7.8, k_haltung_soll("R nochmal", False, 0)),
-             (8.0, k_ruf("Leicht")), (8.1, k_haltung_soll("Schlag startet sie", True)),
-             (16.0, k_haltung_soll("7 s nach dem Schlag", True, 0)), (17.3, k_haltung_soll("8,5 s nach dem Schlag", False, 0)),
-             (17.5, k_block(True)), (17.8, k_haltung_soll("Block startet sie", True, 1)), (18.0, k_block(False)),
-             # L1 liefe ohne Waffe bis 19,13 s -> kurz nach dem Wählen des Schwerts muss der Schlag schon beendet sein
-             (18.4, k_ruf("Leicht")), (18.6, k_schlag_soll("vor dem Ziehen läuft der Schlag", "L1")), (18.65, equip("Weapon_Sword")),
-             (19.0, k_schlag_soll("Waffe gewählt: Schlag sofort zu Ende", "None")),
-             (20.2, k_haltung_soll("Waffe gezogen mitten in der Kombo", False, 0)), (20.3, k_schlag_soll("Kombo endet mit Waffe", "None")), (20.6, None)]
+    # Fackel ist zu Beginn in der Hand: Wegstecken braucht ~1 s -> erst bei 7,6 s antippen (vorher wackelte die Prüfung)
+    STEPS = [(6.0, setup), (6.5, unequip), (7.5, k_haende_leer), (7.6, k_r_tippen), (7.9, k_haltung_soll("R antippen", True, 0)),
+             (8.1, k_r_tippen), (8.4, k_haltung_soll("R nochmal", False, 0)),
+             (8.6, k_ruf("Leicht")), (8.7, k_haltung_soll("Schlag startet sie", True)),
+             (16.6, k_haltung_soll("7 s nach dem Schlag", True, 0)), (17.9, k_haltung_soll("8,5 s nach dem Schlag", False, 0)),
+             (18.1, k_block(True)), (18.4, k_haltung_soll("Block startet sie", True, 1)), (18.6, k_block(False)),
+             # L1 liefe ohne Waffe bis 19,73 s -> kurz nach dem Wählen des Schwerts muss der Schlag schon beendet sein
+             (19.0, k_ruf("Leicht")), (19.2, k_schlag_soll("vor dem Ziehen läuft der Schlag", "L1")), (19.25, equip("Weapon_Sword")),
+             (19.6, k_schlag_soll("Waffe gewählt: Schlag sofort zu Ende", "None")),
+             (20.8, k_haltung_soll("Waffe gezogen mitten in der Kombo", False, 0)), (20.9, k_schlag_soll("Kombo endet mit Waffe", "None")), (21.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -1551,6 +1559,48 @@ if PART == "faust_haltung_lauf_bew":   # Ganzkörper-Kampfhaltung: seitwärts jo
              (9.15, k_haltung_soll("beim Seitwärts-Laufen", True)), (9.2, lambda: st.pop("zug", None)),
              (9.6, lambda: frei_on()), (9.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (10.6, k_haltung_soll("Sprint beendet sie", False)),
              (10.7, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.8, lambda: st.update(sprint=False)), (11.2, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+# ---- Drehen auf der Stelle in der Kampfhaltung (S7even 14.10.: „turn in place fehlt“)
+def k_kamera_drehen(grad):
+    # Kamera relativ zur Blickrichtung der Figur stellen; Startort für die Wander-Messung merken
+    def fn():
+        p = pawn()
+        r = p.get_control_rotation()
+        p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=r.pitch, yaw=p.get_actor_rotation().yaw + grad))
+        st["kd"] = {"ort": p.get_actor_location(), "gier": p.get_actor_rotation().yaw, "dreht": False, "weg": 0.0}
+    return fn
+
+
+def k_dreh_probe():
+    if "kd" not in st:
+        return
+    p = pawn()
+    st["kd"]["dreht"] = st["kd"]["dreht"] or k_bt().get_editor_property("Dreht")
+    st["kd"]["weg"] = max(st["kd"]["weg"], ((p.get_actor_location() - st["kd"]["ort"]) * unreal.Vector(1, 1, 0)).length())
+
+
+def k_dreh_soll(name, soll_dreh):
+    def fn():
+        p, kd = pawn(), st.pop("kd")
+        rest = (p.get_actor_rotation().yaw - p.get_control_rotation().yaw + 540.0) % 360.0 - 180.0
+        gedreht = (p.get_actor_rotation().yaw - kd["gier"] + 540.0) % 360.0 - 180.0
+        print(f"{TAG} {name}: Figur drehte sich {gedreht:.0f}°, Rest zur Kamera {rest:.0f}°, Dreh-Schritt gespielt {kd['dreht']}, gewandert {kd['weg']:.0f} cm")
+        if soll_dreh and (abs(rest) > 20.0 or not kd["dreht"]):
+            err(f"{name}: dreht sich nicht zur Kamera (Rest {rest:.0f}°, Dreh-Schritt {kd['dreht']})")
+        if not soll_dreh and (abs(gedreht) > 5.0 or kd["dreht"]):
+            err(f"{name}: dreht sich unter der Grenze ({gedreht:.0f}°)")
+        if kd["weg"] > 15.0:
+            err(f"{name}: Figur wandert {kd['weg']:.0f} cm beim Drehen")
+    return fn
+
+
+if PART == "faust_drehen_bew":   # Kampfhaltung im Stand: Kamera 90° rechts -> Dreh-Schritt; 50° -> bleibt stehen; 180° -> dreht um
+    STEPS = [(6.0, setup), (6.5, unequip), (7.5, k_haende_leer), (7.6, k_r_tippen), (8.2, k_kamera_drehen(90.0))] + [(8.2 + i / 30.0, k_dreh_probe) for i in range(1, 40)] + \
+            [(9.6, k_dreh_soll("Kamera 90° rechts", True)), (9.8, k_kamera_drehen(-50.0))] + [(9.8 + i / 30.0, k_dreh_probe) for i in range(1, 40)] + \
+            [(11.2, k_dreh_soll("Kamera 50° links (unter der Grenze)", False)), (11.4, k_kamera_drehen(180.0))] + [(11.4 + i / 30.0, k_dreh_probe) for i in range(1, 45)] + \
+            [(13.0, k_dreh_soll("Kamera 180°", True)), (13.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

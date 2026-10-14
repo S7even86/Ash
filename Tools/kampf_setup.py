@@ -21,7 +21,8 @@ IK_MH = "/Game/Ash/Characters/Animations/GASP/IK_AshAuto_MH"   # automatischer M
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
 SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeile, Root Lock
-OBEN = ["L1", "L2", "L3", "L4", "Konter"]   # Handtest 14.10.: im Laufen nur Oberkörper (Beine joggen weiter) – Kopien <Datei>_Oben
+OBEN = ["L1", "L2", "L3", "L4", "Konter"]
+DREH_ZEILEN = {"L45": "A_Rotate45_L", "R45": "A_Rotate45_R", "L90": "A_Rotate90_L", "R90": "A_Rotate90_R", "180": "A_Rotate180_R"}   # Reihenfolge = AC_AshKampf.DrehZeilen   # Handtest 14.10.: im Laufen nur Oberkörper (Beine joggen weiter) – Kopien <Datei>_Oben
 VORLAGE = {"BlockTreffer": "Block_HitReaction_Sword"}   # sonst Attack_Common_A1 (Kanal/Blendzeiten wie der heutige Faustschlag)
 
 
@@ -172,17 +173,22 @@ if PART == "zeilen":
         k.set_editor_property("enable_root_motion", False)
         k.set_editor_property("force_root_lock", True)
         eal.save_loaded_asset(k, only_if_is_dirty=False)
-    for rolle in SCHLAEGE + ["BlockTreffer"] + [r + "_Oben" for r in OBEN]:
+    for rolle in SCHLAEGE + ["BlockTreffer"] + [r + "_Oben" for r in OBEN] + ["Drehen_" + d for d in DREH_ZEILEN]:
         zeile = f"Faust_{rolle}"
         vorlage = next(r for r in rows if r[0] == VORLAGE.get(rolle, "Attack_Common_A1"))
-        ziel = mh(A[rolle]) if not rolle.endswith("_Oben") else mh(A[rolle[:-5]]) + "_Oben"
+        ziel = (f"{ZIEL}/{DREH_ZEILEN[rolle[7:]]}_MH" if rolle.startswith("Drehen_") else
+                mh(A[rolle]) if not rolle.endswith("_Oben") else mh(A[rolle[:-5]]) + "_Oben")
         name = ziel.split("/")[-1]
         r = [zeile] + list(vorlage[1:])
         r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{name}'\"", r[2])
         r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
         if rolle.endswith("_Oben"):
             r[2] = re.sub(r"SlotName=\"?[A-Za-z]+\"?", 'SlotName="UpperBody"', r[2])
-        if rolle in SCHLAEGE or rolle.endswith("_Oben"):
+        if rolle.startswith("Drehen_"):
+            # Dreh-Schritt: sofort einblenden – im Einblenden wirkt die Wurzel-Drehung nur anteilig (90° drehte sonst nur 68°)
+            r[2] = re.sub(r"BlendInTime=[0-9.]+", "BlendInTime=0.000000", r[2])
+            r[2] = re.sub(r"BlendOutTime=[0-9.]+", "BlendOutTime=0.100000", r[2])
+        elif rolle in SCHLAEGE or rolle.endswith("_Oben"):
             # Handtest 14.10.: kurz einblenden – sonst wirkt der Wurzelschritt (Root Motion) im Einblenden nur anteilig und das Modell
             # läuft der Kapsel davon; knackiger Schlagbeginn
             r[2] = re.sub(r"BlendInTime=[0-9.]+", "BlendInTime=0.100000", r[2])
@@ -293,7 +299,11 @@ if PART == "werte":
     cdo.set_editor_property("ObenTempo", 150.0)
     cdo.set_editor_property("BlockAnim", unreal.load_asset(mh(A["Block"])))   # Task 4: Oberkörper-Schleife beim Faust-Block
     cdo.set_editor_property("HaltungAnim", unreal.load_asset(mh(A["Haltung"])))   # Task 5: Kampfhaltung (nur Arme, Variante 4 vom 14.10.)
-    cdo.set_editor_property("HaltungDauer", 8.0)   # Task 5: so lange nach dem letzten Schlag/Block bleibt die Kampfhaltung (s)
+    cdo.set_editor_property("HaltungDauer", 8.0)
+    # Drehen auf der Stelle (14.10.): Zeilen in der Reihenfolge L45 R45 L90 R90 180, Länge je Dreh-Schritt, Grenze 60°
+    cdo.set_editor_property("DrehZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_Drehen_{d}") for d in DREH_ZEILEN])
+    cdo.set_editor_property("DrehLaenge", [unreal.load_asset(f"{ZIEL}/{n}_MH").get_play_length() for n in DREH_ZEILEN.values()])
+    cdo.set_editor_property("DrehAb", 60.0)   # Task 5: so lange nach dem letzten Schlag/Block bleibt die Kampfhaltung (s)
     # Task 4: Block-Treffer ohne Waffe (ESRPG HitBlocked spielt BlockHitReactionAnims[Stance]; COMMON fehlte)
     fig = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
     fcdo = unreal.get_default_object(fig.generated_class())
@@ -429,4 +439,35 @@ if PART == "bewegung_bs":
     unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])   # Raster-Tabelle rechnet nur der Blend-Space-Editor (Falle 12.10.)
     eal.save_loaded_asset(bs, only_if_is_dirty=False)
     print(TAG, "bewegung_bs", len(smp), "Proben, Raten", raten)
+
+# ---- Drehen auf der Stelle in der Kampfhaltung (S7even 14.10.: „turn in place fehlt“): Fight-Pack A_Rotate45/90/180
+DREH = ["A_Rotate45_L", "A_Rotate45_R", "A_Rotate90_L", "A_Rotate90_R", "A_Rotate180_R", "A_Rotate"]
+
+
+def wurzel_dreh(s_):
+    # Gier-Drehung des Wurzelknochens über die ganze Animation (Grad; Vorzeichen wie die Animation)
+    L = s_.get_play_length()
+    a = AL.get_bone_pose_for_time(s_, "root", 0.0, False).rotation.rotator().yaw
+    e = AL.get_bone_pose_for_time(s_, "root", L, False).rotation.rotator().yaw
+    return (e - a + 540.0) % 360.0 - 180.0
+
+
+if PART == "drehen_umrechnen":
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    reg.scan_paths_synchronous([V], True)
+    data = [reg.get_assets_by_package_name(f"{V}/Animations/Base/{n}")[0] for n in DREH if not eal.does_asset_exist(f"{ZIEL}/{n}_MH")]
+    if data:
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(V + "/Mannequin/Character/Mesh/SK_Mannequin"),
+            unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(RTG), "", "", "", "_MH", ZIEL, False, False, True)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    out = []
+    for n in DREH:
+        s_ = unreal.load_asset(f"{ZIEL}/{n}_MH")
+        s_.set_editor_property("enable_root_motion", True)   # die Drehung der Wurzel dreht die Kapsel
+        s_.set_editor_property("force_root_lock", False)
+        eal.save_loaded_asset(s_, only_if_is_dirty=True)
+        q = unreal.load_asset(f"{V}/Animations/Base/{n}")
+        out.append((n, round(s_.get_play_length(), 2), "MH", round(wurzel_dreh(s_)), "Quelle", round(wurzel_dreh(q)),
+                    "Weg", round(wurzel_weg(s_)[0] * s_.get_play_length())))
+    print(TAG, "drehen_umrechnen (Name, Länge, Gier MH, Gier Quelle, Wurzelweg cm)", out)
 

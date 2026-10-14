@@ -1268,12 +1268,16 @@ Ohne das Häkchen geht Blocken als Gastgeber trotzdem; nur ein Mitspieler im Koo
   laufende Faust-Kombo und den Faust-Block) und mit R antippen.
 - **Aussehen:** der ganze Körper in Kampfstellung (Fight Animations Pack): im Stand `A_Idle_Active`, beim Gehen (Y) und Joggen die
   Kampf-Lauf-Animationen in 8 Richtungen. Die Figur schaut dabei zur Kamera und geht seitlich/rückwärts – wie beim Blocken mit Waffe.
+- **Drehen auf der Stelle:** im Stand folgt die Figur der Kamera nicht sofort. Liegt die Kamera mehr als 60° daneben, macht sie einen
+  Dreh-Schritt (Fight-Pack `A_Rotate45/90_L/R`, `A_Rotate180_R`; die Animation dreht die Figur). Beim Gehen dreht sie sich sofort mit.
 
 | Was | Wo | Startwert |
 |---|---|---|
 | Wie lange die Haltung nach dem letzten Schlag/Block bleibt | `AC_AshKampf` → Class Defaults → **Ash \| Kampf** → `HaltungDauer` | 8 s |
 | Kampf-Bewegungssatz (Stand, Gehen, Laufen in 8 Richtungen) | `/Game/Ash/Characters/Animations/Kampf/Faust/BS_AshFaust_Kampf` (doppelklicken: Proben sehen, Animation tauschen) | Fight-Pack `A_Move_*`, `A_Run_*` |
 | Schaltet die Haltung im Animations-Blueprint | `ABP_AshFigur` → Funktion `AshKampfUpdate` (Variable `AshFaustHaltung`) | – |
+| Ab wie viel Grad Kamera-Abstand ein Dreh-Schritt kommt | `AC_AshKampf` → **Ash \| Kampf** → `DrehAb` | 60° |
+| Dreh-Schritte (Animation, Ein-/Ausblenden) | Zeilen `Faust_Drehen_L45`, `_R45`, `_L90`, `_R90`, `_180` in `DT_AshAnimations_Player` | sofort ein, 0,1 s aus |
 
 Die Proben im Bewegungssatz laufen bei Tempo 206 (Gehen) und 515 (Joggen), passend zur Figur; neu bauen mit
 `Tools/kampf_setup.py bewegung_umrechnen` und `bewegung_bs` (überschreibt Änderungen am Bewegungssatz).

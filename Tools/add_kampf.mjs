@@ -76,6 +76,9 @@ if (STEPS.includes("bauteil")) {
     ["KonterDauer", "float", werte], ["ZeilenOben", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["ObenTempo", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["OptikSpielt", "int"],
     ["Haltung", "bool", { rep: "Replicated" }], ["HaltungBis", "float"], ["HaltungDauer", "float", werte],
     ["HaltungAnim", { class: "/Script/Engine.AnimSequence" }, werte],
+    // Drehen auf der Stelle (S7even 14.10. „turn in place fehlt“): Zeilen 0 L45, 1 R45, 2 L90, 3 R90, 4 180
+    ["DrehZeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["DrehLaenge", "float", liste], ["DrehAb", "float", werte],
+    ["Dreht", "bool"], ["DrehBis", "float"], ["MitKamera", "bool"],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }],
     // Task 4: Ash-Figur für AshSetBlockingMode (ESRPG SetBlockingMode verwechselt der DSL mit BP_Character_Human)
@@ -180,9 +183,35 @@ if (STEPS.includes("bauteil")) {
   (if (and waffe (or (> ${V("Schlag")} 0) ${V("Blockt")}))
     (CallFunction|WaffeGezogen)))`);
 
+  // Drehen auf der Stelle: in der Kampfhaltung folgt die Figur der Kamera nur in Bewegung (MitKamera, AshGASPMove); im Stand
+  // macht sie ab DrehAb Grad Abstand einen Dreh-Schritt (Fight-Pack A_Rotate*, Root Motion dreht die Kapsel, an alle Rechner)
+  await writeFn(K, "KameraTick", [], `(fn KameraTick ()
+  ; jeder Rechner: zur Kamera drehen in der Kampfhaltung nur bei Laufeingabe (im Stand dreht DrehTick mit Dreh-Schritten)
+  (bind cm (Class|Character|GetCharacterMovement :self ${FIG}))
+  (Variables|Default|SetMitKamera (and ${V("Haltung")} (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cm)) 1.0))))`);
+  await writeFn(K, "Drehen", [["Wahl", "int"]], `(fn Drehen (Wahl)
+  ; Server: Dreh-Schritt Wahl (0 L45, 1 R45, 2 L90, 3 R90, 4 180) über ESRPG (an alle Rechner, Root Motion dreht die Kapsel)
+  (bind ch ${FIG})
+  (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle ${W("DrehZeilen", "Wahl")}))
+  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+  (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
+  (if played
+    (Variables|Default|SetDreht true)
+    (Variables|Default|SetDrehBis (+ ${NOW} ${W("DrehLaenge", "Wahl")}))))`);
+  await writeFn(K, "DrehTick", [], `(fn DrehTick ()
+  ; Server: Kampfhaltung, steht (keine Laufeingabe), kein Schlag/Block, kein Dreh-Schritt läuft, Kamera > DrehAb Grad daneben
+  (bind ch ${FIG})
+  (bind diff (Math|Rotator|NormalizeAxis (- (.yaw (Pawn|GetBaseAimRotation :self ch)) (.yaw (Transformation|GetActorRotation :self ch)))))
+  (bind weit (Math|Float|Absolute(Float) diff))
+  (bind steht (< (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self (Class|Character|GetCharacterMovement :self ch))) 1.0))
+  (Variables|Default|SetDreht (and ${V("Dreht")} (< ${NOW} ${V("DrehBis")})))
+  (if (and (and (and ${V("Haltung")} steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
+    (CallFunction|Drehen :Wahl (select (>= weit 135.0) 4 (select (>= weit 67.5) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1))))))`);
+
   await writeFn(K, "KampfTick", [["Dt", "float"]], `(fn KampfTick (Dt)
   ; Server, jedes Bild: Rolle beendet den Schlag; Puffer ab dem Weiter-Fenster; ohne Puffer Ende am Schlag-Ende
   (CallFunction|HaltungTick)
+  (CallFunction|DrehTick)
   (if (> ${V("Schlag")} 0)
     (Variables|Default|SetSchlagZeit (+ ${V("SchlagZeit")} Dt))
     (if ${ROLLT}
@@ -206,6 +235,7 @@ if (STEPS.includes("bauteil")) {
   (CallFunction|Verbinden))
 
 (event EventTick (DeltaSeconds)
+  (CallFunction|KameraTick)
   (CallFunction|ArmOptik)
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|KampfTick :Dt DeltaSeconds)))` });
@@ -485,3 +515,26 @@ if (STEPS.includes("drehung")) {
   console.log((await call("read_graph_dsl", { graph })).split("\n").slice(0, 12).join("\n"));
 }
 
+if (STEPS.includes("drehung2")) {
+  // Drehen auf der Stelle: AshGASPMove fragt statt AshKampf.Haltung jetzt AshKampf.MitKamera (Haltung UND Laufeingabe) –
+  // im Stand übernimmt der Dreh-Schritt (DrehTick). Nur umverdrahten (nach Schritt „drehung“).
+  const graph = { refPath: `${CH}:AshGASPMove` };
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const all = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
+  if (all.some(([, i]) => /GetMitKamera/.test(i.type_id ?? ""))) console.log("ASH-KAMPF drehung2: schon");
+  else {
+    const alt = all.find(([, i]) => /(ACAshKampf)?\|GetHaltung$/.test(i.type_id ?? ""));
+    if (!alt) throw new Error("drehung2: GetHaltung in AshGASPMove fehlt (erst Schritt drehung)");
+    const [an, ai] = alt;
+    const quelle = ai.input_pins.find(p => p.name === "self").connected_pins[0];
+    const ziel = ai.output_pins[0].connected_pins[0];
+    const neu = await call("create_node", { graph, type_id: "Class|ACAshKampf|GetMitKamera", pos: { x: 400, y: -150 } });
+    const ni = await info(neu);
+    await call("delete_node", { node: an });
+    await call("connect_pins", { output_pin: { direction: "EGPD_Output", index_id: quelle.index_id ?? 0, node: quelle.node }, input_pin: { direction: "EGPD_Input", index_id: ni.input_pins.findIndex(p => p.name === "self"), node: neu } });
+    await call("connect_pins", { output_pin: { direction: "EGPD_Output", index_id: 0, node: neu }, input_pin: { direction: "EGPD_Input", index_id: ziel.index_id, node: ziel.node } });
+    console.log("ASH-KAMPF drehung2: AshGASPMove fragt MitKamera");
+  }
+  await compile(CH, false);
+}
