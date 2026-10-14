@@ -911,24 +911,40 @@ def g_soll(name, want):
     return fn
 
 
+def g_probe():
+    # schritt_probe + Kapsel-Unterkante (Boden unter der Figur; das Testgelände ist nicht eben -> kein globales Minimum)
+    schritt_probe()
+    p = pawn()
+    st.setdefault("gb", []).append(p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height())
+
+
 def g_tempo_end(name, want):
-    # Standfuß-Rutschen (schritt_end, Grenze 25 %) + Tempo ±5 % + GASP-Zweig aktiv
+    # Tempo ±5 %, GASP-Zweig aktiv, Standfuß-Rutschen < 25 % – nur Proben mit Fuß am Boden (≤ 3 cm über dem tiefsten Punkt),
+    # sonst zählt beim Rennen/Sprinten die Flugphase mit (1. Lauf 14.10.: 45 % beim Sprinten)
     def fn():
-        sp = st.get("sp", [])
+        sp, gb = st.pop("sp", []), st.pop("gb", [])
         tempo = sum(x[3] for x in sp) / max(len(sp), 1)
-        print(f"{TAG} {name}: GASP-Zweig {g_val('AshGASP')}, Tempo {tempo:.0f} (soll {want})")
+        hoch = [x[2].z - g for x, g in zip(sp, gb)]   # Fußhöhe über der Kapsel-Unterkante
+        unten = min(hoch, default=0.0) + 3.0
+        r = [((b_ - a) * unreal.Vector(1, 1, 0)).length() / (t1 - t0) for (t0, s0, a, _), (t1, s1, b_, _), h0, h1 in zip(sp, sp[1:], hoch, hoch[1:])
+             if s0 == s1 and t1 > t0 and h0 < unten and h1 < unten]
+        print(f"{TAG} {name}: in der Luft {pawn().get_movement_component().is_falling()}, Haltung {schicht_ai(pawn().get_editor_property('mesh')).get_editor_property('AshHaltung')}")
+        mittel = sum(r) / max(len(r), 1)
+        print(f"{TAG} {name}: GASP-Zweig {g_val('AshGASP')}, Tempo {tempo:.0f} (soll {want}), Standfuß rutscht {mittel:.0f} cm/s "
+              f"({mittel / max(tempo, 1) * 100:.0f} %, {len(r)} Bodenproben)")
         if abs(tempo - want) > want * 0.05:
             err(f"{name}: Tempo {tempo:.0f} statt {want}")
         if not g_val("AshGASP"):
             err(f"{name}: GASP-Zweig nicht aktiv")
-        schritt_end(name, 0.25)()
+        if len(r) < 5 or mittel > tempo * 0.25:
+            err(f"{name}: Standfuß rutscht {mittel:.0f} cm/s bei {tempo:.0f} ({len(r)} Bodenproben)")
     return fn
 
 
 if PART == "glaufen_bew":   # Task 3: Rennen 515 / Sprinten 721 mit GASP, Standfuß < 25 %, Hieb im Lauf sichtbar, Rolle
-    STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on()), (7.1, lambda: st.update(sprint=False))] +             [(8.0 + i / 30.0, lambda: schritt_probe()) for i in range(45)] + [(9.6, g_tempo_end("Rennen", 515)),
-             (9.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (9.8, lambda: st.update(sprint=True))] +             [(10.8 + i / 30.0, lambda: schritt_probe()) for i in range(45)] + [(12.4, g_tempo_end("Sprinten", 721)),
-             (12.5, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (12.6, lambda: st.update(sprint=False)), (13.5, None)]
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, lambda: frei_on())] +             [(8.0 + i / 30.0, lambda: g_probe()) for i in range(45)] + [(9.6, g_tempo_end("Rennen", 515)),
+             (9.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,)))] +             [(10.3 + i / 60.0, lambda: g_probe()) for i in range(45)] + [(11.1, g_tempo_end("Sprinten", 721)),
+             (11.2, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (11.3, lambda: st.update(sprint=False)), (12.0, None)]
 
 
 if PART == "gstehen_bew":
