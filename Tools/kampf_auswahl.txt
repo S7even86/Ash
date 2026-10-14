@@ -1,0 +1,14 @@
+# Faustkampf-Auswahl (S7even 14.10.: „Vorschlag 1“, alle Hauptvorschläge) – Rolle = Nr (Ash/Saved/faust_sichtung.txt) | Lager-Pfad
+L1 = 176 | /Game/FightAnimations/Animations/Punch/Move/Head/A_JabHead_L_M
+L2 = 177 | /Game/FightAnimations/Animations/Punch/Move/Head/A_PunchHead_R_M
+L3 = 174 | /Game/FightAnimations/Animations/Punch/Move/Head/A_HookHead_L_M
+L4 = 169 | /Game/FightAnimations/Animations/Punch/InPlace/Head/A_UppercutHead_R_IP
+H0 = 136 | /Game/FightAnimations/Animations/Kick/A_FrontKick_Havy
+H1 = 148 | /Game/FightAnimations/Animations/Kick/A_MiddleKick_R
+H2 = 139 | /Game/FightAnimations/Animations/Kick/A_HightKick_L
+H3 = 153 | /Game/FightAnimations/Animations/Kick/A_SideKick_Havy
+Lauf = 181 | /Game/FightAnimations/Animations/Punch/Special/A_SuperMan_Punch_R
+Konter = 168 | /Game/FightAnimations/Animations/Punch/InPlace/Head/A_UppercutHead_L_IP
+Block = 113 | /Game/FightAnimations/Animations/Block/A_Block_Idle
+BlockTreffer = 115 | /Game/FightAnimations/Animations/Block/InPlace/A_BlockHit_F_IP
+Haltung = - | /Game/FightAnimations/Animations/Base/A_Idle_Active

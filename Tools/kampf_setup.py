@@ -1,0 +1,225 @@
+"""Unbewaffneter Kampf (Plan docs/superpowers/plans/2026-10-14-unbewaffneter-kampf.md, Task 1): Faust-Animationen aus dem Fight Animations
+Pack (Ash/Content/Vendor/FightAnimations, git-ignoriert; Auswahl Tools/kampf_auswahl.txt) auf den MetaHuman, Zeilen, Treffer-Marken.
+Aufruf: ue_remote.py "G:/Game/Tools/kampf_setup.py <teil>" --project Ash   (kein Play)
+Teile: pruefen | umrechner | umrechnen | zeilen | marken"""
+import csv
+import io
+import re
+import sys
+import unreal
+
+TAG = "ASH-KAMPF"
+if unreal.EditorLevelLibrary.get_pie_worlds(False):
+    raise RuntimeError(f"{TAG}: Play läuft")
+PART = sys.argv[1] if len(sys.argv) > 1 else "pruefen"
+eal = unreal.EditorAssetLibrary
+AL = unreal.AnimationLibrary
+V = "/Game/Vendor/FightAnimations"
+ZIEL = "/Game/Ash/Characters/Animations/Kampf/Faust"
+RTG = "/Game/Ash/Characters/Animations/Kampf/RTG_AshAuto_Fight_To_MH"
+IK_MH = "/Game/Ash/Characters/Animations/GASP/IK_AshAuto_MH"   # automatischer MH-Rig aus der Grundbewegung
+DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
+SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]
+SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeile, Root Lock
+VORLAGE = {"BlockTreffer": "Block_HitReaction_Sword"}   # sonst Attack_Common_A1 (Kanal/Blendzeiten wie der heutige Faustschlag)
+
+
+def fail(t):
+    raise RuntimeError(f"{TAG} FEHLER {t}")
+
+
+def auswahl():
+    out = {}
+    for z in open("G:/Game/Tools/kampf_auswahl.txt", encoding="utf-8"):
+        if "=" in z and not z.startswith("#"):
+            rolle, rest = z.split("=", 1)
+            out[rolle.strip()] = rest.split("|")[1].strip().replace("/Game/FightAnimations/", V + "/")
+    return out
+
+
+def mh(pfad):
+    return f"{ZIEL}/{pfad.split('/')[-1]}_MH"
+
+
+def dt_rows():
+    dt = unreal.load_asset(DT_PLAYER)
+    return dt, list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+
+
+def peak_time(seq):
+    # Schwung-Moment: schnellste Hand ODER schnellster Fuß (Tritte), Komponenten-Raum ohne Wurzel (wie peak_hand_time)
+    L = seq.get_play_length()
+    n = max(int(L * 60), 4)
+    best = (0.0, 0.0)
+    for bone in ("hand_l", "hand_r", "foot_l", "foot_r"):
+        path = [b for b in reversed(list(AL.find_bone_path_to_root(seq, bone))) if str(b) != "root"]
+        pos = []
+        for i in range(n + 1):
+            xf = unreal.Transform()
+            for b in path:
+                xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, b, L * i / n, False), xf)
+            pos.append(xf.translation)
+        for i in range(n):
+            v = (pos[i + 1] - pos[i]).length()
+            if v > best[0]:
+                best = (v, L * (i + 0.5) / n)
+    return best[1]
+
+
+A = auswahl()
+
+if PART == "pruefen":
+    bad = []
+    if len(A) != 13:
+        bad.append(f"Auswahl hat {len(A)} statt 13 Rollen")
+    _, rows = dt_rows()
+    zeilen = {r[0]: r for r in rows}
+    for rolle, pfad in A.items():
+        s = unreal.load_asset(mh(pfad))
+        if not s:
+            bad.append(f"{rolle}: {mh(pfad)} fehlt")
+            continue
+        if rolle in SCHLEIFEN:
+            if not s.get_editor_property("force_root_lock"):
+                bad.append(f"{rolle}: kein Root Lock")
+            continue
+        z = zeilen.get(f"Faust_{rolle}")
+        if not z or mh(pfad).split("/")[-1] not in z[2]:
+            bad.append(f"Zeile Faust_{rolle} fehlt/falsche Animation")
+        if rolle in SCHLAEGE:
+            n = sum(1 for e in AL.get_animation_notify_events(s) if (e.get_editor_property("notify") and "TraceDamage" in e.get_editor_property("notify").get_class().get_name()))
+            if n != 1:
+                bad.append(f"{rolle}: {n} Treffer-Marken")
+    if bad:
+        fail("; ".join(bad))
+    print(TAG, "pruefen OK")
+
+if PART == "umrechner":
+    # wie bewegung_setup.py gasp_umrechner (Standard seit 14.10.): automatische Rigs + Pose angleichen + Mittelhand-/Wurzel-Regeln
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    SRC, TGT = unreal.RetargetSourceOrTarget.SOURCE, unreal.RetargetSourceOrTarget.TARGET
+    d = RTG.rsplit("/", 1)[0]
+    quelle = unreal.load_asset(V + "/Mannequin/Character/Mesh/SK_Mannequin")
+    mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    ik = unreal.load_asset(f"{d}/IK_AshAuto_Fight") or at.create_asset("IK_AshAuto_Fight", d, unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
+    ic = unreal.IKRigController.get_controller(ik)
+    ic.set_skeletal_mesh(quelle)
+    if not ic.get_retarget_chains():
+        ic.apply_auto_generated_retarget_definition()
+    if ic.get_num_solvers() == 0:
+        ic.apply_auto_fbik()
+    eal.save_loaded_asset(ik, only_if_is_dirty=False)
+    ik_mh = unreal.load_asset(IK_MH)
+    rtg = unreal.load_asset(RTG) or at.create_asset(RTG.rsplit("/", 1)[1], d, unreal.IKRetargeter, unreal.IKRetargetFactory())
+    rc = unreal.IKRetargeterController.get_controller(rtg)
+    rc.set_ik_rig(SRC, ik)
+    rc.set_ik_rig(TGT, ik_mh)
+    rc.set_preview_mesh(SRC, quelle)
+    rc.set_preview_mesh(TGT, mh_mesh)
+    if rc.get_num_retarget_ops() == 0:
+        rc.add_default_ops()
+    rc.assign_ik_rig_to_all_ops(SRC, ik)
+    rc.assign_ik_rig_to_all_ops(TGT, ik_mh)
+    rc.auto_map_chains(unreal.AutoMapChainType.FUZZY, True)
+    op = rc.get_op_controller(rc.get_index_of_op_by_name("Root Motion"))
+    op.set_source_root_bone("root")
+    op.set_target_root_bone("root")
+    op.set_target_pelvis_bone("pelvis")
+    tc = unreal.IKRigController.get_controller(ik_mh)
+    for c in tc.get_retarget_chains():
+        cn = str(c.get_editor_property("chain_name"))
+        if cn == "Root" or ("Metacarpal" in cn and "Metacarpal" not in str(rc.get_source_chain(cn))):
+            rc.set_source_chain("None", cn)
+    if "AshAngeglichen" not in [str(x) for x in rc.get_retarget_poses(TGT)]:
+        rc.create_retarget_pose("AshAngeglichen", TGT)
+        rc.auto_align_all_bones(TGT)
+    rtg.modify()
+    eal.save_loaded_asset(rtg, only_if_is_dirty=False)
+    print(TAG, "umrechner OK", [f"{c.get_editor_property('chain_name')}<-{rc.get_source_chain(c.get_editor_property('chain_name'))}" for c in tc.get_retarget_chains()][:8])
+
+if PART == "umrechnen":
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    reg.scan_paths_synchronous([V], True)
+    data = []
+    for rolle, pfad in A.items():
+        hit = reg.get_assets_by_package_name(pfad)
+        if not hit:
+            fail(f"{rolle}: {pfad} fehlt in Ash")
+        data.append(hit[0])
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(V + "/Mannequin/Character/Mesh/SK_Mannequin"),
+        unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(RTG), "", "", "", "_MH", ZIEL, False, False, True)
+    for rolle in SCHLEIFEN:
+        s = unreal.load_asset(mh(A[rolle]))
+        if s and not s.get_editor_property("force_root_lock"):
+            s.set_editor_property("force_root_lock", True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    print(TAG, "umrechnen", len(res), "von", len(data))
+
+if PART == "zeilen":
+    dt, rows = dt_rows()
+    bk = "G:/Game/Tools/ash_tables/backup/DT_AshAnimations_Player_vor_faust.csv"
+    import os
+    if not os.path.exists(bk):
+        open(bk, "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
+    namen = [r[0] for r in rows]
+    neu = []
+    for rolle in SCHLAEGE + ["BlockTreffer"]:
+        zeile = f"Faust_{rolle}"
+        vorlage = next(r for r in rows if r[0] == VORLAGE.get(rolle, "Attack_Common_A1"))
+        ziel = mh(A[rolle])
+        name = ziel.split("/")[-1]
+        r = [zeile] + list(vorlage[1:])
+        r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{name}'\"", r[2])
+        r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+        if zeile in namen:
+            rows[namen.index(zeile)] = r
+        else:
+            rows.append(r)
+        neu.append(zeile)
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    print(TAG, "zeilen", neu)
+
+if PART == "marken":
+    # ESRPG-Marken des heutigen Faustschlags (AS_BH_Attack_01) kopieren (Python kommt nicht an ihre Einstellungen), nur Zustand
+    # (InteractionState/BlockUsedSlot) + TraceDamage behalten (ContinueAttack = ESRPG-Kombo, Ash-Kampf führt selbst), Zeiten anteilig,
+    # TraceDamage auf den Schwung-Moment (schnellste Hand oder Fuß). Spur AshKampf, wiederholbar.
+    quelle = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/MH/AS_BH_Attack_01_Seq_MH")
+    Lo = quelle.get_play_length()
+
+    def obj(e):
+        return e.get_editor_property("notify") or e.get_editor_property("notify_state_class")
+    fertig = []
+    for rolle in SCHLAEGE:
+        n = unreal.load_asset(mh(A[rolle]))
+        if "AshKampf" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
+            AL.remove_animation_notify_events_by_track(n, "AshKampf")
+        else:
+            AL.add_animation_notify_track(n, "AshKampf")
+        vorher = {obj(e).get_path_name() for e in AL.get_animation_notify_events(n) if obj(e)}
+        AL.copy_anim_notifies_from_sequence(quelle, n, False)
+        frisch = [e for e in AL.get_animation_notify_events(n) if obj(e) and obj(e).get_path_name() not in vorher]
+        Ln = n.get_play_length()
+        k = Ln / Lo
+        items = [(obj(e), AL.get_anim_notify_event_trigger_time(e), AL.get_anim_notify_event_duration(e), str(e.get_editor_property("notify_name")),
+                  e.get_editor_property("notify_state_class") is not None) for e in frisch]
+        for name in {it[3] for it in items}:
+            AL.remove_animation_notify_events_by_name(n, name)
+        treffer = peak_time(n)
+        gesetzt = []
+        for o, t, d, nm, ist_zustand in items:
+            c = o.get_class().get_name()
+            if not (ist_zustand or "TraceDamage" in c) or "ContinueAttack" in c:
+                continue
+            t2 = treffer if "TraceDamage" in c else max(0.0, min(t * k, Ln - 0.01))
+            if ist_zustand:
+                AL.add_animation_notify_state_event_object(n, t2, min(max(d * k, 0.01), Ln - t2), o, "AshKampf")
+            else:
+                AL.add_animation_notify_event_object(n, t2, o, "AshKampf")
+            gesetzt.append((c.replace("BP_Notify", "").replace("_C", ""), round(t2, 2)))
+        n.modify()
+        eal.save_loaded_asset(n, only_if_is_dirty=False)
+        fertig.append((rolle, round(Ln, 2), round(treffer, 2), len(gesetzt)))
+    print(TAG, "marken (Rolle, Länge, Treffer, Marken)", fertig)
