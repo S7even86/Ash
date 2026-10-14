@@ -415,6 +415,10 @@ async function bogen_abp() {
 // GASP-Zweig: AshGASPSteht ? (Kette AshGASPP1..P6 -> Unterbrechung k, sonst Grundhaltung) : BS_AshGASP_Bewegung.
 // Blendzeiten/Schleifen danach per Python: bewegung_setup.py gasp_abp_werte. Wiederholbar (erkennt den fertigen Zweig).
 const GSTOPP = { run: [0.95, 1.28], walk: [1.45, 1.68], sprint: [0.75, 1.16] };   // Sprint später (S7even: Arme beim Abfangen übertrieben)   // Start/Ende der Stopp-Animationen; Start später = nur der letzte Schritt (S7even 14.10.)
+// Task 8b: Start-Animationen (Reihenfolge = Wahl 1..10, wie bewegung_setup.py GSTART) und ihr Ende (gasp_start_werte, 14.10.)
+const GSTART = ["Run_Start_F_Lfoot", "Run_Reface_Start_F_L_090", "Run_Reface_Start_F_R_090", "Run_Reface_Start_F_L_180", "Run_Reface_Start_F_R_180",
+                "Walk_Start_F_Lfoot", "Walk_Reface_Start_F_L_090", "Walk_Reface_Start_F_R_090", "Walk_Reface_Start_F_L_180", "Walk_Reface_Start_F_R_180"];
+const GSTART_ENDE = [0.67, 0.44, 0.47, 0.70, 0.68, 0.32, 0.42, 0.42, 0.54, 0.54];
 const GASP_LAENGE = [4.73, 5.30, 5.03, 7.80, 7.80, 6.93];   // M_Neutral_Stand_Idle_Break_v01..v06_MH (gemessen 13.10.)
 async function gasp_abp() {
   const blueprint = { refPath: FIGUR };
@@ -423,7 +427,9 @@ async function gasp_abp() {
   for (const [v, t] of [["AshGASP", "bool"], ["AshGASPSteht", "bool"], ["AshGASPPause", "int"], ["AshGASPLetzte", "int"], ["AshGASPRuhe", "float"],
                         ["AshGASPZiel", "float"], ["AshGASPPauseZeit", "float"], ["AshGASPR", "int"], ["AshGASPWurf", "int"],
                         ["AshGASPRuhig", "bool"], ["AshGASPNeu", "bool"], ["AshGASPEnde", "bool"], ["AshGASPOben", "float"], ["AshGASPStopp", "bool"], ["AshGASPStoppNeu", "bool"], ["AshGASPStoppAus", "bool"], ["AshGASPStoppLauf", "bool"],
-                        ["AshGASPStoppZeit", "float"], ["AshGASPLetztTempo", "float"], ["AshGASPStoppSprint", "bool"], ...[1, 2, 3, 4, 5, 6].map(k => [`AshGASPP${k}`, "bool"])])
+                        ["AshGASPStoppZeit", "float"], ["AshGASPLetztTempo", "float"], ["AshGASPStoppSprint", "bool"], ["AshGASPStart", "bool"], ["AshGASPStartNeu", "bool"], ["AshGASPWarStand", "bool"],
+                        ["AshGASPStartWahl", "int"], ["AshGASPStartWinkel", "float"], ["AshGASPStartZeit", "float"],
+                        ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => [`AshGASPS${k}`, "bool"]), ...[1, 2, 3, 4, 5, 6].map(k => [`AshGASPP${k}`, "bool"])])
     if (!vars.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
   // Wartezeit von außen setzbar (Prüfung gstehen_bew überspringt die 8–15 s; S7even kann im Editor zusehen)
   await call("set_variable_instance_editable", { blueprint, variable_name: "AshGASPRuhe", instance_editable: true });
@@ -464,6 +470,8 @@ async function gasp_abp() {
   const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
   const ash = `(Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Animation|TryGetPawnOwner))`;
   const laenge = GASP_LAENGE.reduceRight((acc, l, i) => `(select (== p ${i + 1}) ${l} ${acc})`, "1.0");
+  const cmc = `(Class|Character|GetCharacterMovement :self (Utilities|Casting|CastToCharacter :Object (Animation|TryGetPawnOwner)))`;
+  const startEnde = GSTART_ENDE.reduceRight((acc, l, i) => `(select (== (Variables|Default|GetAshGASPStartWahl) ${i + 1}) ${l} ${acc})`, "0.5");
   // Reihenfolge zählt: reine Knoten (Zufall, Getter) rechnen je Set-Knoten neu -> Zwischenwerte zuerst in Variablen (13.10.)
   await call("write_graph_dsl", { graph: fn, code: `(fn AshGASPUpdate ()
   (bind h (Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht}))
@@ -500,7 +508,19 @@ async function gasp_abp() {
   (Variables|Default|SetAshGASPStoppSprint (select (Variables|Default|GetAshGASPStoppNeu) (> (Variables|Default|GetAshGASPLetztTempo) 620.0) (Variables|Default|GetAshGASPStoppSprint)))
   (Variables|Default|SetAshGASPStoppZeit (select (Variables|Default|GetAshGASPStoppNeu) (select (Variables|Default|GetAshGASPStoppSprint) ${GSTOPP.sprint[0]} (select (Variables|Default|GetAshGASPStoppLauf) ${GSTOPP.run[0]} ${GSTOPP.walk[0]})) (+ (Variables|Default|GetAshGASPStoppZeit) (Utilities|Time|GetWorldDeltaSeconds))))
   (Variables|Default|SetAshGASPStopp (and (or (Variables|Default|GetAshGASPStopp) (Variables|Default|GetAshGASPStoppNeu)) (and (not (Variables|Default|GetAshGASPStoppAus)) (< (Variables|Default|GetAshGASPStoppZeit) (select (Variables|Default|GetAshGASPStoppSprint) ${GSTOPP.sprint[1]} (select (Variables|Default|GetAshGASPStoppLauf) ${GSTOPP.run[1]} ${GSTOPP.walk[1]}))))))
-  (Variables|Default|SetAshGASPLetztTempo (select (Variables|Default|GetShouldMove) (Variables|Default|GetGroundSpeed(Length)) 0.0)))` });
+  (Variables|Default|SetAshGASPLetztTempo (select (Variables|Default|GetShouldMove) (Variables|Default|GetGroundSpeed(Length)) 0.0))
+  ; Task 8b Anlaufen: aus dem Stand losgehen -> Start-Animation je Winkel (Eingabe gegen Blickrichtung) und Gehen/Rennen
+  (Variables|Default|SetAshGASPStartNeu (and (and (Variables|Default|GetShouldMove) (Variables|Default|GetAshGASPWarStand)) (and (not (Variables|Default|GetAshGASPStart)) (and (Variables|Default|GetAshGASP) (not (Variables|Default|GetAshIsCrouching))))))
+  (Variables|Default|SetAshGASPStartWinkel (select (Variables|Default|GetAshGASPStartNeu) (Animation|CalculateDirection :Velocity (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self ${cmc}) :BaseRotation (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))) (Variables|Default|GetAshGASPStartWinkel)))
+  (Variables|Default|SetAshGASPStartWahl (select (Variables|Default|GetAshGASPStartNeu)
+    (+ (select (< (Class|CharacterMovementComponent|GetMaxWalkSpeed :self ${cmc}) 300.0) 5 0)
+       (select (< (Math|Float|Absolute(Float) (Variables|Default|GetAshGASPStartWinkel)) 45.0) 1
+         (select (< (Math|Float|Absolute(Float) (Variables|Default|GetAshGASPStartWinkel)) 135.0) (select (< (Variables|Default|GetAshGASPStartWinkel) 0.0) 2 3) (select (< (Variables|Default|GetAshGASPStartWinkel) 0.0) 4 5))))
+    (Variables|Default|GetAshGASPStartWahl)))
+  (Variables|Default|SetAshGASPStartZeit (select (Variables|Default|GetAshGASPStartNeu) 0.0 (+ (Variables|Default|GetAshGASPStartZeit) (Utilities|Time|GetWorldDeltaSeconds))))
+  (Variables|Default|SetAshGASPStart (and (and (or (Variables|Default|GetAshGASPStart) (Variables|Default|GetAshGASPStartNeu)) (Variables|Default|GetShouldMove)) (and (not (Variables|Default|GetIsinAir)) (and (not (Variables|Default|GetAshIsCrouching)) (< (Variables|Default|GetAshGASPStartZeit) ${startEnde})))))
+  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => `(Variables|Default|SetAshGASPS${k} (and (Variables|Default|GetAshGASPStart) (== (Variables|Default|GetAshGASPStartWahl) ${k})))`).join("\n  ")}
+  (Variables|Default|SetAshGASPWarStand (Variables|Default|GetAshGASPSteht)))` });
   const eg = { refPath: `${FIGUR}:EventGraph` };
   if (!/AshGASPUpdate/.test(await call("read_graph_dsl", { graph: eg }))) {
     // nur anhängen (EventGraph nicht neu schreiben): hinter AshBogenUpdate
@@ -697,6 +717,54 @@ async function gasp_stopp_sprint() {
   console.log("ASH-BEW gasp_stopp_sprint", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
 }
 
+// Task 8b: Anlaufen. Vor die Stopp-Weiche (Eingang „falsch“ der Ducken-Weiche): AshGASPStart ? Kette AshGASPS1..10 (Auswerter, Zeit
+// AshGASPStartZeit) : Stopp-/Steh-/Lauf-Baum.
+async function gasp_start() {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  if ((await call("find_nodes", { graph, title: "M_Neutral_Run_Reface_Start_F_L_180_MH" })).length) { console.log("ASH-BEW gasp_start: schon"); return; }
+  let duck, di;
+  for (const n of await call("find_nodes", { graph, title: "" })) {
+    if (!/BlendListByBool/.test(n.refPath)) continue;
+    const i = await info(n);
+    const sw = i.input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+    const p0 = i.input_pins.find(p => p.name === "BlendPose_0")?.connected_pins?.[0]?.node;
+    if (sw && /GetAshIsCrouching$/.test((await info(sw)).type_id) && p0 && /BlendSpacePlayer/.test(p0.refPath) && /Schleichen/.test((await info(p0)).type_id)) { duck = n; di = i; }
+  }
+  if (!duck) throw new Error("Ducken-Weiche des GASP-Zweigs nicht gefunden");
+  const rest = di.input_pins.find(p => p.name === "BlendPose_1").connected_pins[0].node;
+  const pos = { x: -4200, y: -7400 };
+  let dy = 0;
+  const make = async type_id => call("create_node", { graph, type_id, pos: { x: pos.x, y: pos.y + (dy += 110) } });
+  const out = async n => (await info(n)).output_pins[0].name;
+  const bool = async (v, an, aus, zeit) => {
+    const w = await make("Animation|Blends|BlendPosesbybool");
+    const wi = await info(w);
+    await link(an, await info(an), await out(an), w, wi, "BlendPose_0");
+    await link(aus, await info(aus), await out(aus), w, wi, "BlendPose_1");
+    const g = await make(`Variables|Default|Get${v}`);
+    await link(g, await info(g), await out(g), w, wi, "bActiveValue");
+    for (const b of ["BlendTime_0", "BlendTime_1"]) await call("set_pin_value", { pin: pin(w, "in", idx(wi.input_pins, b)), value: zeit });
+    return w;
+  };
+  const evals = [];
+  for (const a of GSTART) {
+    const e = await make(`Animation|Sequences|Evaluate'M_Neutral_${a}_MH'`);
+    const ei = await info(e);
+    const g = await make("Variables|Default|GetAshGASPStartZeit");
+    await link(g, await info(g), await out(g), e, ei, "ExplicitTime");
+    evals.push(e);
+  }
+  // Kette: S1 ? e1 : (S2 ? e2 : ... (S10 ? e10 : e1)); innen ohne Blendzeit (Wahl wechselt nicht während des Starts)
+  // Rückfall am Ende = eigener Auswerter (ein Posen-Ausgang darf nur einen Eingang speisen)
+  let kette = await make(`Animation|Sequences|Evaluate'M_Neutral_${GSTART[0]}_MH'`);
+  { const ki = await info(kette); const g = await make("Variables|Default|GetAshGASPStartZeit"); await link(g, await info(g), await out(g), kette, ki, "ExplicitTime"); }
+  for (let k = 10; k >= 1; k--) kette = await bool(`AshGASPS${k}`, evals[k - 1], kette, "0.000000");
+  const start = await bool("AshGASPStart", kette, rest, "0.200000");
+  await link(start, await info(start), await out(start), duck, di, "BlendPose_1");
+  console.log("ASH-BEW gasp_start", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
+}
+
 // ---- Teilprojekt A: ABP_AshFigur (Kopie von ABP_AshBewegung) wird Chef.
 // figur1: Paket-Kette -> Zwischenspeicher -> Oberkörper-Kanal (LayeredBoneBlend, Kanal UpperBody) -> Jess-Schicht (Linked) -> Ausgang
 // (Namen/Filter/Tag danach per Python figur_namen), figur2: beide Abgriffe des Zwischenspeichers + AshUpdate liest die Haltung aus der Schicht
@@ -840,6 +908,7 @@ else if (step === "gasp_beine") await gasp_beine(process.argv[3]);
 else if (step === "gasp_schleichen") await gasp_schleichen();
 else if (step === "gasp_stopp") await gasp_stopp();
 else if (step === "gasp_stopp_sprint") await gasp_stopp_sprint();
+else if (step === "gasp_start") await gasp_start();
 else if (step === "bogen_knoten") {   // Namen der Bogen-Knoten (x = -2600) -> bewegung_setup.py "bogen_abp_namen <Namen>" (Python sieht keine Knoten-Lage)
   const graph = { refPath: `${FIGUR}:AnimGraph` }, out = [];
   for (const n of await call("find_nodes", { graph, title: "" }))
@@ -852,7 +921,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }

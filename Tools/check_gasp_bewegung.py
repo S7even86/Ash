@@ -996,6 +996,39 @@ if PART == "gstopp_bew":   # Task 8a: aus dem Rennen loslassen -> Stopp-Animatio
             [(11.0, g_stopp_end("Rennen", 45, 100)), (11.5, None)]
 
 
+def g_start_dreh(grad):
+    # loslaufen in die freie Richtung, Figur aber um grad verdreht (Rücken = 180) -> Herumdreh-Start erwartet
+    def fn():
+        frei_on()
+        p = pawn()
+        p.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=p.get_controller().get_control_rotation().yaw + grad), False)
+        st["start_wahl"] = set()
+    return fn
+
+
+def g_start_probe():
+    if g_val("AshGASPStart"):
+        st["start_wahl"].add(g_val("AshGASPStartWahl"))
+
+
+def g_start_end(name, erlaubt):
+    def fn():
+        p = pawn()
+        v = p.get_velocity()
+        fehl = abs(unreal.MathLibrary.normalize_axis(p.get_actor_rotation().yaw - unreal.MathLibrary.make_rot_from_x(v).yaw)) if v.length() > 50 else 999
+        print(f"{TAG} {name}: Start-Animationen {sorted(st['start_wahl'])} (erlaubt {erlaubt}), Blick weicht von Laufrichtung {fehl:.0f}° ab, Start jetzt {g_val('AshGASPStart')}")
+        if not st["start_wahl"] or not st["start_wahl"] <= set(erlaubt):
+            err(f"{name}: falsche/keine Start-Animation {sorted(st['start_wahl'])}")
+        if fehl > 20 or g_val("AshGASPStart"):
+            err(f"{name}: dreht nicht fertig in Laufrichtung ({fehl:.0f}°)")
+    return fn
+
+
+if PART == "gstart_bew":   # Task 8b: Rennen-Start mit Rücken zur Laufrichtung -> Reface 180 (Wahl 4/5), danach Blick = Laufrichtung
+    STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start_dreh(180.0))] + [(7.5 + i / 30.0, g_start_probe) for i in range(1, 30)] + \
+            [(9.0, g_start_end("Rennen 180°", [4, 5])), (9.1, lambda: st.update(sprint=False)), (10.0, None)]
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),

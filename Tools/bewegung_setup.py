@@ -2312,3 +2312,28 @@ if PART == "gasp_stopp_werte":
             s.set_editor_property("force_root_lock", True)
             eal.save_loaded_asset(s, only_if_is_dirty=False)
     print(TAG, "gasp_stopp_werte (Start, Ende, Bremsweg cm)", out)
+GSTART = ["Run_Start_F_Lfoot", "Run_Reface_Start_F_L_090", "Run_Reface_Start_F_R_090", "Run_Reface_Start_F_L_180", "Run_Reface_Start_F_R_180",
+          "Walk_Start_F_Lfoot", "Walk_Reface_Start_F_L_090", "Walk_Reface_Start_F_R_090", "Walk_Reface_Start_F_L_180", "Walk_Reface_Start_F_R_180"]
+if PART == "gasp_start_werte":
+    # Task 8b: Ende je Start-Animation = Drehung zu 90 % geschafft (Reface) bzw. Wurzeltempo 90 % des Schleifen-Tempos (gerade);
+    # Root Lock (Weg/Drehung macht die Kapsel). Ergebnis = GSTART_ENDE in bewegung_abp.mjs (Reihenfolge wie GSTART, Index 1..10)
+    AL = unreal.AnimationLibrary
+    ende = []
+    for n in GSTART:
+        s = unreal.load_asset(f"{GMH}/M_Neutral_{n}_MH")
+        L, k = s.get_play_length(), 120
+        rp = [AL.get_bone_pose_for_time(s, "root", L * i / k, False) for i in range(k + 1)]
+        if "Reface" in n:
+            ziel = 90.0 if "090" in n else 180.0
+            yaw = [abs(unreal.MathLibrary.normalize_axis(r.rotation.rotator().yaw - rp[0].rotation.rotator().yaw)) for r in rp]
+            yaw = [180.0 if ziel == 180.0 and y > 175 else y for y in yaw]
+            t = next(L * i / k for i in range(k + 1) if yaw[i] >= 0.9 * ziel)
+        else:
+            v = GTEMPO["Run" if n.startswith("Run") else "Walk"]
+            sp = [((b.translation - a.translation) * unreal.Vector(1, 1, 0)).length() * k / L for a, b in zip(rp, rp[1:])]
+            t = next(L * i / k for i in range(k) if sp[i] >= 0.9 * v)
+        ende.append(round(t, 2))
+        if not s.get_editor_property("force_root_lock"):
+            s.set_editor_property("force_root_lock", True)
+            eal.save_loaded_asset(s, only_if_is_dirty=False)
+    print(TAG, "gasp_start_werte", dict(zip(GSTART, ende)))
