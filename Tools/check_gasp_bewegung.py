@@ -961,6 +961,12 @@ if PART == "gbeine_bew":   # Task 4: mit Schwert (1) und Speer (2) GASP-Beine, O
              (11.4, lambda: st.update(sprint=False)), (12.0, unequip), (13.0, g_oben("ohne Waffe", 0.0)), (13.5, None)]
 
 
+if PART == "gschleich_bew":   # Task 5: GASP-Schleichen 232, geduckt + Sprint 325, Standfuß < 25 %
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, pose), (7.0, duck), (7.5, lambda: frei_on())] + [(8.3 + i / 30.0, lambda: g_probe()) for i in range(45)] +             [(9.9, g_tempo_end("Schleichen", 232)), (10.0, lambda: pawn().call_method("SetShouldSprint_BPI", (True,)))] +             [(10.8 + i / 30.0, lambda: g_probe()) for i in range(45)] + [(12.4, g_tempo_end("schnell Schleichen", 325)),
+             (12.5, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (12.6, lambda: st.update(sprint=False)), (12.8, duck_end), (13.5, None)]
+    st["walk_min"] = 50
+
+
 if PART == "gstehen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, g_start), (7.6, pose)] + [(7.7 + i * 0.25, g_sample) for i in range(84)] +             [(28.8, g_pausen_check), (29.0, g_erzwingen), (29.5, g_soll("AshGASPPause", ">0")), (29.6, walk_on), (30.0, g_soll("AshGASPPause", 0)),
              (32.6, walk_off), (33.5, fp(True)), (34.0, g_erzwingen), (34.6, g_soll("AshGASPPause", 0)), (34.8, fp(False)),

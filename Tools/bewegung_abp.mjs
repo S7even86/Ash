@@ -466,11 +466,12 @@ async function gasp_abp() {
   await call("write_graph_dsl", { graph: fn, code: `(fn AshGASPUpdate ()
   (bind h (Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht}))
   ; Task 4: Beine GASP auch mit Einhand (1) / Zweihand (2); Oberkörper dann aus der Paket-Haltung (AshGASPOben 1)
-  (Variables|Default|SetAshGASP (and (<= h 2) (and (not (Variables|Default|GetIsinAir)) (not (Variables|Default|GetAshIsCrouching)))))
+  ; Task 5: geduckt ebenfalls GASP (BS_AshGASP_Schleichen)
+  (Variables|Default|SetAshGASP (and (<= h 2) (not (Variables|Default|GetIsinAir))))
   (Variables|Default|SetAshGASPOben (select (> h 0) 1.0 0.0))
   (Variables|Default|SetAshGASPSteht (< (Variables|Default|GetGroundSpeed(Length)) 5.0))
   ; Unterbrechung nur im ruhigen Stand: GASP-Zweig, keine Ich-Sicht (Kamera am Kopf), keine Montage
-  (Variables|Default|SetAshGASPRuhig (and (and (Variables|Default|GetAshGASPSteht) (and (Variables|Default|GetAshGASP) (== h 0))) (and (not (Class|ACAshCameraMode|GetFirstPerson :self (Class|BPAshPlayerCharacter|GetAshCameraMode :self ${ash}))) (not (Animation|Montage|IsAnyMontagePlaying)))))
+  (Variables|Default|SetAshGASPRuhig (and (and (Variables|Default|GetAshGASPSteht) (and (Variables|Default|GetAshGASP) (and (== h 0) (not (Variables|Default|GetAshIsCrouching))))) (and (not (Class|ACAshCameraMode|GetFirstPerson :self (Class|BPAshPlayerCharacter|GetAshCameraMode :self ${ash}))) (not (Animation|Montage|IsAnyMontagePlaying)))))
   ; nie zweimal dieselbe: 1..5 ziehen und ab der letzten eins weiter; ohne letzte 1..6
   (Variables|Default|SetAshGASPR (Math|Random|RandomIntegerinRange 1 5))
   (Variables|Default|SetAshGASPWurf (select (> (Variables|Default|GetAshGASPLetzte) 0) (select (>= (Variables|Default|GetAshGASPR) (Variables|Default|GetAshGASPLetzte)) (+ (Variables|Default|GetAshGASPR) 1) (Variables|Default|GetAshGASPR)) (Math|Random|RandomIntegerinRange 1 6)))
@@ -570,6 +571,43 @@ async function gasp_beine(teil) {
     }
     console.log("ASH-BEW gasp_beine b", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
   }
+}
+
+// Task 5: GASP-Schleichen. Im GASP-Zweig vor dem DefaultSlot: AshIsCrouching ? BS_AshGASP_Schleichen : bisheriger Steh/Lauf-Baum.
+async function gasp_schleichen() {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  if ((await call("find_nodes", { graph, title: "BS_AshGASP_Schleichen" })).length) { console.log("ASH-BEW gasp_schleichen: schon"); return; }
+  // Slot im GASP-Zweig: gespeist von der Weiche mit Schalter AshGASPSteht
+  let slot, sli;
+  for (const n of await call("find_nodes", { graph, title: "" })) {
+    if (!/AnimGraphNode_Slot/.test(n.refPath)) continue;
+    const i = await info(n);
+    const src = i.input_pins[0].connected_pins?.[0]?.node;
+    if (!src || !/BlendListByBool/.test(src.refPath)) continue;
+    const sw = (await info(src)).input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+    if (sw && /GetAshGASPSteht$/.test((await info(sw)).type_id)) { slot = n; sli = i; }
+  }
+  if (!slot) throw new Error("GASP-Slot nicht gefunden");
+  const steht = sli.input_pins[0].connected_pins[0].node;
+  const pos = { x: -3000, y: -5900 };
+  const make = async (type_id, dy) => call("create_node", { graph, type_id, pos: { x: pos.x, y: pos.y + dy } });
+  const out = async n => (await info(n)).output_pins[0].name;
+  const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_AshGASP_Schleichen'", 0);
+  const bi = await info(bs);
+  for (const [v, pinn, dy] of [["Direction(Degree)", "X", 80], ["GroundSpeed(Length)", "Y", 120]]) {
+    const g = await make(`Variables|Default|Get${v}`, dy);
+    await link(g, await info(g), await out(g), bs, bi, pinn);
+  }
+  const w = await make("Animation|Blends|BlendPosesbybool", 200);
+  const wi = await info(w);
+  await link(bs, bi, await out(bs), w, wi, "BlendPose_0");
+  await link(steht, await info(steht), await out(steht), w, wi, "BlendPose_1");
+  const c = await make("Variables|Default|GetAshIsCrouching", 260);
+  await link(c, await info(c), await out(c), w, wi, "bActiveValue");
+  for (const b of ["BlendTime_0", "BlendTime_1"]) await call("set_pin_value", { pin: pin(w, "in", idx(wi.input_pins, b)), value: "0.250000" });
+  await link(w, await info(w), await out(w), slot, sli, sli.input_pins[0].name);
+  console.log("ASH-BEW gasp_schleichen", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
 }
 
 // ---- Teilprojekt A: ABP_AshFigur (Kopie von ABP_AshBewegung) wird Chef.
@@ -712,6 +750,7 @@ else if (step === "schicht_haltung") await schicht_haltung();
 else if (step === "bogen_abp") await bogen_abp();
 else if (step === "gasp_abp") await gasp_abp();
 else if (step === "gasp_beine") await gasp_beine(process.argv[3]);
+else if (step === "gasp_schleichen") await gasp_schleichen();
 else if (step === "bogen_knoten") {   // Namen der Bogen-Knoten (x = -2600) -> bewegung_setup.py "bogen_abp_namen <Namen>" (Python sieht keine Knoten-Lage)
   const graph = { refPath: `${FIGUR}:AnimGraph` }, out = [];
   for (const n of await call("find_nodes", { graph, title: "" }))
@@ -724,7 +763,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }

@@ -2226,3 +2226,15 @@ if PART == "gasp_beine":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "gasp_beine", done)
+
+if PART == "gasp_ducktempo":
+    # Task 5: Schleichen 232 (GASP-Crouch), geduckt + Sprint 325 (dieselben Schleifen mit Rate 1,4; AshDuckSprint im Figur-BP)
+    bp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    cdo = unreal.get_default_object(bp.generated_class())
+    for k, v in (("CrouchSpeed", float(GTEMPO["Crouch"])), ("AshDuckTempo", 0.0), ("AshDuckSprintTempo", float(GSCHNELL[0]))):
+        cdo.set_editor_property(k, v)   # AshDuckTempo 0 = beim ersten Lauf aus CrouchSpeed übernehmen
+    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed_crouched", float(GTEMPO["Crouch"]))
+    bp.modify()
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "gasp_ducktempo", {k: cdo.get_editor_property(k) for k in ("CrouchSpeed", "AshDuckTempo", "AshDuckSprintTempo")})
