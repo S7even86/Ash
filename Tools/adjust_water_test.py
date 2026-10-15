@@ -30,7 +30,7 @@ if zone and mark:
     mark.set_actor_location(unreal.Vector(zo.x, zo.y, surface), False, False)
     print(f"{TAG} Marker Flachzone: ({zo.x:.0f}, {zo.y:.0f}), Wasser dort {surface - (zo.z + ze.z):.0f} cm tief")
 
-if "AshWater_Test_Kiste" not in acts:
+if "AshWater_Test_Kiste" not in acts and "Ash_Test_Kiste_Wasser" not in acts:   # 15.10.: S7evens Kiste heißt jetzt Ash_Test_Kiste_Wasser
     ref = acts["Ash_Test_Kiste_Kleidung"].get_actor_location()
     x, y = ref.x, ref.y + 450.0
     blocking = [l for l, a in acts.items() if (a.get_actor_location() - unreal.Vector(x, y, ref.z)).length() < 200.0]
