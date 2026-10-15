@@ -2121,6 +2121,57 @@ if PART == "standfest_bew":
     STEPS += [(13.5, None)]
 
 
+# ---- Blutlache (S7even 15.10.): Tropfen unter 30 % Leben, Lache nach dem Tod (3 Stücke wachsen auf)
+def k_blut_wenig():
+    z = k_stoss_ziel()
+    h, mx = z.get_editor_property("Health"), z.get_editor_property("MaxHealth")
+    z.call_method("ChangeHealth", (mx * 0.2 - h, False, None))
+
+
+def k_blut_soll(was):
+    def fn():
+        z = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character) if a.get_actor_label() == "Kampf_Bandit_A")
+        jetzt = unreal.GameplayStatics.get_time_seconds(world())
+        lachen = [d for d in z.get_editor_property("BlutLachen") if d]
+        groesse = [round(d.get_world_scale().y, 2) for d in lachen]
+        tropfen = jetzt - z.get_editor_property("BlutTropfenAb")
+        print(f"{TAG} Blut {was}: lebt {z.get_editor_property('IsAlive')}, letzter Tropfen vor {tropfen:.1f} s, Lachen {len(lachen)} Größe {groesse}")
+        if was == "verletzt" and tropfen > 1.5:
+            err("kein Bluttropfen unter 30 % Leben")
+        if was == "frisch tot" and (len(lachen) != 3 or max(groesse) > 0.5):
+            err(f"Lache nach dem Tod: {len(lachen)} Stücke, Größe {groesse} (soll 3, klein)")
+        if was == "nach 13 s" and (len(lachen) != 3 or min(groesse[:2]) < 0.9):
+            err(f"Lache wächst nicht: Größe {groesse}")
+    return fn
+
+
+def k_blut_tot():
+    k_stoss_ziel()   # (heilt) – dann töten
+    z = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character) if a.get_actor_label() == "Kampf_Bandit_A")
+    z.call_method("ChangeHealth", (-10000.0, False, None))
+
+
+def k_blut_blick():
+    pl, z = pawn(), next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character) if a.get_actor_label() == "Kampf_Bandit_A")
+    ziel = z.get_editor_property("mesh").get_socket_location("pelvis")
+    weg = pl.get_actor_location() - ziel
+    weg.z = 0.0
+    pl.set_actor_location(ziel + weg.normal() * 230.0 + unreal.Vector(0.0, 0.0, 60.0), False, True)
+    d = ziel - pl.get_actor_location()
+    pl.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=-50.0, yaw=unreal.MathLibrary.make_rot_from_x(d).yaw))
+
+
+def k_blut_bild():
+    unreal.SystemLibrary.execute_console_command(world(), "HighResShot 1280x720")
+    print(f"{TAG} Bild Blutlache")
+
+
+if PART == "blut_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (7.5, k_seite("F")), (8.3, k_blut_wenig), (10.5, k_blut_soll("verletzt")),
+             (11.0, k_blut_tot), (13.0, k_blut_soll("frisch tot")), (25.5, k_blut_soll("nach 13 s")), (26.0, k_blut_blick), (26.6, k_blut_bild),
+             (27.5, None)]
+
+
 if PART == "gegner_richtung_bew":
     STEPS = [(6.0, setup), (6.5, unequip)]
     for k, sd in enumerate("FBLR"):

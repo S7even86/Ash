@@ -912,3 +912,70 @@ if (STEPS.includes("standfest")) {
           (return true))))))`);
   await compile(AB);
 }
+
+if (STEPS.includes("blut")) {
+  // Blutlache (S7even 15.10.: „unter dem Gegner langsam eine Blutlache, nicht immer gleich“ – Tod + schwer verletzt).
+  // Läuft auf jedem Rechner für sich (nur Optik): der erste Treffer startet in AshTrefferFXSpielen (Multicast) den Takt BlutTick.
+  // Tot -> 3 Lachen-Stücke (MI_AshBlutlache) mit zufälliger Lage/Drehung/Größe/Verzerrung wachsen versetzt in ~10 s auf;
+  // lebend unter 30 % Leben -> alle 1 s ein kleiner Tropfen (MI_AshBluttropfen, 60 s). Material: Tools/blutlache_setup.py.
+  // ponytail: Gegner, die nie einen Nahkampf-Treffer bekommen (z. B. nur Pfeile), bluten nicht – Start dann auch am Pfeil-Haken.
+  const EN = "/Game/Ash/Characters/Enemies";
+  const B = "/Game/Ash/Systems/Combat/Blut";
+  const DECAL = { class: "/Script/Engine.DecalComponent" };
+  for (const bp of [`${EN}/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base`, `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf`]) {
+    await ensureVars(bp, [["BlutLachen", DECAL, { container: "ARRAY" }], ["BlutLacheAb", "float"], ["BlutTropfenAb", "float"], ["BlutTodAb", "float"]]);
+    await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
+    // Boden unter dem Becken (Leiche liegt evtl. nicht auf der Kapsel-Mitte); Fuß-Höhe = Mesh-Ursprung
+    const BODEN = `(Math|Vector|MakeVector (.x (Transformation|GetSocketLocation :self (Variables|Character|GetMesh) :InSocketName "pelvis")) (.y (Transformation|GetSocketLocation :self (Variables|Character|GetMesh) :InSocketName "pelvis")) (.z (Transformation|GetWorldLocation :self (Variables|Character|GetMesh))))`;
+    const STUECK = r => `(bind d${r} (Rendering|Decal|SpawnDecalatLocation :DecalMaterial "${B}/MI_AshBlutlache.MI_AshBlutlache"
+        :DecalSize (Math|Vector|MakeVector 40.0 (Math|Random|RandomFloatinRange :Min ${r === 0 ? "55.0 :Max 85.0" : "30.0 :Max 60.0"}) (Math|Random|RandomFloatinRange :Min ${r === 0 ? "55.0 :Max 85.0" : "30.0 :Max 60.0"}))
+        :Location (+ ort (Math|Vector|MakeVector (Math|Random|RandomFloatinRange :Min ${r ? -35 : -10}.0 :Max ${r ? 35 : 10}.0) (Math|Random|RandomFloatinRange :Min ${r ? -35 : -10}.0 :Max ${r ? 35 : 10}.0) 0.0))
+        :Rotation (Math|Rotator|MakeRotator :Roll (Math|Random|RandomFloatinRange :Min 0.0 :Max 360.0) :Pitch -90.0 :Yaw 0.0) :LifeSpan 240.0))
+      (Transformation|SetWorldScale3D :self d${r} :NewScale (Math|Vector|MakeVector 1.0 0.05 0.05))
+      (Rendering|Components|Decal|SetFadeOut :self d${r} :StartDelay 225.0 :Duration 15.0 :DestroyOwnerAfterFade false)
+      (Utilities|Array|Add (Variables|Default|GetBlutLachen) d${r})`;
+    await writeFn(bp, "BlutLacheStarten", [], `(fn BlutLacheStarten ()
+      (bind ort ${BODEN})
+      (Variables|Default|SetBlutLacheAb (Utilities|Time|GetGameTimeinSeconds))
+      (Utilities|Array|Clear (Variables|Default|GetBlutLachen))
+      ${STUECK(0)}
+      ${STUECK(1)}
+      ${STUECK(2)})`);
+    // Stück i wächst ab i × 1,5 s in 10 s weich auf (0,05 -> 1); nach 16 s Takt aus
+    const WACHS = i => `(Transformation|SetWorldScale3D :self (Utilities|Array|Get(acopy) (Variables|Default|GetBlutLachen) ${i})
+        :NewScale (Math|Vector|MakeVector 1.0 (+ 0.05 (* 0.95 (- 1.0 (* (- 1.0 (Math|Float|Clamp(Float) (/ (- alter ${i * 1.5}) 10.0) 0.0 1.0)) (- 1.0 (Math|Float|Clamp(Float) (/ (- alter ${i * 1.5}) 10.0) 0.0 1.0)))))) (+ 0.05 (* 0.95 (- 1.0 (* (- 1.0 (Math|Float|Clamp(Float) (/ (- alter ${i * 1.5}) 10.0) 0.0 1.0)) (- 1.0 (Math|Float|Clamp(Float) (/ (- alter ${i * 1.5}) 10.0) 0.0 1.0))))))))`;
+    await writeFn(bp, "BlutWachsen", [], `(fn BlutWachsen ()
+      (bind alter (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetBlutLacheAb)))
+      ${WACHS(0)}
+      ${WACHS(1)}
+      ${WACHS(2)}
+      (if (> alter 16.0)
+        (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "BlutTick")))`);
+    await writeFn(bp, "BlutTropfen", [], `(fn BlutTropfen ()
+      (Variables|Default|SetBlutTropfenAb (Utilities|Time|GetGameTimeinSeconds))
+      (bind t (Rendering|Decal|SpawnDecalatLocation :DecalMaterial "${B}/MI_AshBluttropfen.MI_AshBluttropfen"
+        :DecalSize (Math|Vector|MakeVector 30.0 (Math|Random|RandomFloatinRange :Min 8.0 :Max 18.0) (Math|Random|RandomFloatinRange :Min 8.0 :Max 18.0))
+        :Location (+ ${BODEN} (Math|Vector|MakeVector (Math|Random|RandomFloatinRange :Min -20.0 :Max 20.0) (Math|Random|RandomFloatinRange :Min -20.0 :Max 20.0) 0.0))
+        :Rotation (Math|Rotator|MakeRotator :Roll (Math|Random|RandomFloatinRange :Min 0.0 :Max 360.0) :Pitch -90.0 :Yaw 0.0) :LifeSpan 60.0))
+      (Rendering|Components|Decal|SetFadeOut :self t :StartDelay 50.0 :Duration 10.0 :DestroyOwnerAfterFade false))`);
+    await writeFn(bp, "BlutTick", [], `(fn BlutTick ()
+      ; Lache erst 1,5 s nach dem Tod: bis dahin fällt/rutscht die Leiche noch (Kontrollbild 15.10.: Lache lag 2 m daneben)
+      (if (not (Variables|State|Interactions|GetIsAlive))
+        (if (== (Variables|Default|GetBlutTodAb) 0.0)
+          (Variables|Default|SetBlutTodAb (Utilities|Time|GetGameTimeinSeconds))
+          (else
+            (if (== (Variables|Default|GetBlutLacheAb) 0.0)
+              (if (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetBlutTodAb)) 1.5)
+                (CallFunction|BlutLacheStarten))
+              (else
+                (CallFunction|BlutWachsen)))))
+        (else
+          (if (and (< (Variables|State|Health|GetHealth) (* 0.3 (Variables|State|Health|GetMaxHealth))) (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetBlutTropfenAb)) 1.0))
+            (CallFunction|BlutTropfen)))))`);
+    await writeFn(bp, "BlutStart", [], `(fn BlutStart ()
+      (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "BlutTick" :Time 0.25 :bLooping true))`);
+    await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
+    // Start: vorn in AshTrefferFXSpielen (läuft per Multicast auf allen Rechnern; nach Neulauf von „trefferfx“ diesen Schritt wiederholen)
+    await hakenVorn(bp, "AshTrefferFXSpielen", "CallFunction|BlutStart", []);
+  }
+}

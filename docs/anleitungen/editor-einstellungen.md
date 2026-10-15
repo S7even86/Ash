@@ -1472,6 +1472,21 @@ Bau `add_kampf.mjs standfest`, Prüfung `standfest_bew`.
   an `BP_AshEnemy_Bandit_Base` und Kindern (`Tools/bandit_ohne_ki.py`). Kämpfende Banditen drehen sich zu dir – von hinten/seitlich
   triffst du sie vor allem im Koop oder nach einem Ausweichschritt.
 
+### 43.18 Blutlache und Bluttropfen (15.10.)
+
+Unter einem **toten** Banditen oder Wolf wächst eine Blutlache (1,5 s nach dem Tod, wenn die Leiche liegt; in ~10 s auf volle
+Größe, nach 4 min ausgeblendet). Sie sieht nie gleich aus: 3 Lachen-Stücke mit zufälliger Lage, Drehung, Größe und Verzerrung
+wachsen versetzt. Hat ein Gegner **unter 30 % Leben**, tropft er jede Sekunde einen kleinen Fleck (1 min sichtbar). Nur Optik, jeder
+Rechner für sich; gestartet wird es beim ersten Nahkampf-Treffer (nur Pfeil-Treffer: noch kein Blut).
+
+- Dateien: `Systems/Combat/Blut/M_AshBlutlache` (Ausschnitt aus der Pack-Textur ohne Fußspuren, runder Rand, keine Wände),
+  `MI_AshBlutlache`, `MI_AshBluttropfen`.
+- **Einstellen** (Material-Instanz öffnen): *UVStart*/*UVGroesse* = Ausschnitt der Textur, *RandHaerte* = wie weich der Rand
+  (kleiner = weicher), *SteilAb* = ab welcher Neigung nichts mehr erscheint (0,7 ≈ 45°), *Opacity_Mul*, *Roughness_Mul*, *Tint*.
+- Größe/Zeiten: `Tools/add_kampf.mjs` Schritt `blut` (Funktionen BlutLacheStarten/BlutWachsen/BlutTropfen in Bandit-Basis und Wolf).
+  Nach einem Neulauf von `trefferfx` immer `blut` wiederholen (der Start hängt vorn in AshTrefferFXSpielen).
+- Bau: `Tools/blutlache_setup.py`, `node Tools/add_kampf.mjs blut`; Prüfung `blut_bew` (mit Kontrollbild).
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.
