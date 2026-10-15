@@ -882,6 +882,9 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - **Fackel nur im Lichtplatz:** `BP_AshPlayerCharacter` → Komponente `HotbarContainer` → `Container Slot Settings` (10 Einträge:
   Platz 1–9 „Restriction Disabled Items“ = Weapon_Torch, Lichtplatz „Restriction Enabled Items“ = Weapon_Torch). Neu setzen mit
   `Tools/hotbar_lichtplatz.py` (Liste `LICHT`, z. B. später die Laterne dazu).
+- **Ich-Sicht-Kamera:** Zeile `Player_FirstPerson` in ESRPGs `DT_StanceCameraSettings` muss Länge 0 haben (X 2, Lag 100). Der Teil
+  `bewegung_setup.py kamera_haltungen` (alle Haltungen 30/330/8/55) lässt sie seit 15.10. aus – am 14.10. hatte er sie mit überschrieben,
+  die Ich-Sicht ging nicht mehr (S7even 15.10.). Prüfung `Tools/check_first_person.py`.
 - **Sitzen:** Taste X = Tastatur-Knoten „X“ im EventGraph von `BP_AshPlayerCharacter` (dort umstecken). Nur im Stehen (unter 50 cm/s,
   `AshSitzenTaste`; S7even 15.10.: im Sprint glitt er ins Sitzen). Animationen: `ABP_AshFigur`
   AnimGraph, die vier „Sequence Evaluator“-Knoten vor dem Kanal `DefaultSlot` (oben nach unten: Hinsetzen, aus der Hocke, Sitzen,
@@ -1564,13 +1567,15 @@ auf das MetaHuman umgerechnet nach `Characters/Animations/Bewegung/MH/AS_*_MH` (
 
 Der Kopf dreht sich weich zum nächsten **Lebewesen** (Mitspieler, Banditen, Tiere) im Umkreis von 5 m vor der Figur; das Ding, das
 ESRPG gerade zum Benutzen anvisiert (Truhe, Gegenstand am Boden), hat Vorrang (S7even 15.10.). Nur Optik, jeder Rechner selbst.
-Aus: Ich-Sicht, während Montagen (Schlag, Rolle, Handlung), Sitzen, Schwimmen, tot.
+Aus: Ich-Sicht, Kampfhaltung, während Montagen (Schlag, Rolle, Handlung), Sitzen, Schwimmen, tot. S7even 15.10. („viel zu übertrieben,
+vor allem bei vielen Gegnern“): **halbe Stärke** (`KOPF_STAERKE` 0,5 in bewegung_abp.mjs), Grenze **40°**, das Ziel wird **gehalten**
+(ein anderes muss 1,5 m näher sein), ruhigeres Einblenden.
 
 - **Grenze/Achse:** `ABP_AshFigur` → AnimGraph ganz hinten, Knoten **Look At** (Knochen `head`, Achse Y, *Look at Clamp* 60°,
-  *Interpolation Time* 0,2) – oder `Tools/bewegung_setup.py` KOPF_GRENZE, Teil `kopf_blick`.
+  *Interpolation Time* 0,2) – oder `Tools/bewegung_setup.py` KOPF_GRENZE (40), Teil `kopf_blick`.
 - **Suche/Umkreis:** Funktionen `AshBlickUpdate` (Einblenden, 5× je s suchen), `AshBlickWesen` (500 cm, Kegel ±100°), `AshBlickDing`
   in `ABP_AshFigur` (`Tools/bewegung_abp.mjs kopf_blick`).
-- Prüfung `check_gasp_bewegung.py kopf_bew` (Bandit 3 m links vorn → Kopf −44°, ohne Ziel 1°).
+- Prüfung `check_gasp_bewegung.py kopf_bew` (Schulter-Sicht, Bandit 3 m links vorn → Kopf −19°, ohne Ziel 1°).
 
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 

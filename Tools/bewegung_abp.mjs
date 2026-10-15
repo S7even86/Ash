@@ -1677,11 +1677,26 @@ if (step === "kopf_blick") {
   if (!vars.includes("AshBlickZiel")) await call("add_struct_variable", { blueprint, name: "AshBlickZiel", struct_type: { refPath: "/Script/CoreUObject.Vector" } });
   for (const [v, t] of [["AshBlickAlpha", "float"], ["AshBlickSoll", "float"], ["AshBlickTakt", "float"], ["AshBlickBest", "float"], ["AshBlickHat", "bool"]])
     if (!vars.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
+  // S7even 15.10. „viel zu übertrieben, vor allem bei vielen Gegnern“: Ziel halten (AshBlickAkteur), halbe Stärke, im Kampf aus
+  if (!vars.includes("AshBlickAkteur")) await call("add_object_variable", { blueprint, name: "AshBlickAkteur", object_class: { refPath: "/Script/Engine.Character" } });
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   const V = n => `(Variables|Default|Get${n})`;
   const PAWN = "(Animation|TryGetPawnOwner)";
+  const KOPF_STAERKE = 0.5;   // S7even 15.10.: „viel zu übertrieben“ -> halbe Stärke (Grenze 40°: bewegung_setup.py KOPF_GRENZE)
   const IC = '"/Game/EasySurvivalRPG/Blueprints/Components/BP_InteractionComponent.BP_InteractionComponent_C"';
+  const KEGEL = me => `(> (Math|Vector|DotProduct (Math|Vector|Normalize (- (Transformation|GetActorLocation :self ${V("AshBlickAkteur")}) (Transformation|GetActorLocation :self ${me}))) (Transformation|GetActorForwardVector :self ${me})) -0.17)`;
   const fns = {
+    // bisheriges Ziel halten: noch da (6 m, im Kegel) -> bleibt, ein anderes muss 150 cm näher sein
+    AshBlickHalten: `(fn AshBlickHalten ()
+  (bind me (Utilities|Casting|CastToCharacter :Object ${PAWN}))
+  (Utilities|IsValid ${V("AshBlickAkteur")}
+    (:"Is Valid"
+      (bind da (Math|Vector|VectorLength (- (Transformation|GetActorLocation :self ${V("AshBlickAkteur")}) (Transformation|GetActorLocation :self me))))
+      (if (and (< da 600.0) ${KEGEL("me")})
+        (Variables|Default|SetAshBlickBest (- da 150.0))
+        (Variables|Default|SetAshBlickZiel (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self ${V("AshBlickAkteur")}) :InSocketName "head"))
+        (Variables|Default|SetAshBlickHat true)))
+    (:"Is Not Valid")))`,
     AshBlickWesen: `(fn AshBlickWesen ()
   (bind me (Utilities|Casting|CastToCharacter :Object ${PAWN}))
   (for c (Actor|GetAllActorsOfClass :ActorClass "/Script/Engine.Character")
@@ -1689,6 +1704,7 @@ if (step === "kopf_blick") {
     (if (and (and (!= c me) (< d ${V("AshBlickBest")}))
              (> (Math|Vector|DotProduct (Math|Vector|Normalize (- (Transformation|GetActorLocation :self c) (Transformation|GetActorLocation :self me))) (Transformation|GetActorForwardVector :self me)) -0.17))
       (Variables|Default|SetAshBlickBest d)
+      (Variables|Default|SetAshBlickAkteur (Utilities|Casting|CastToCharacter :Object c))
       (Variables|Default|SetAshBlickZiel (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self (Utilities|Casting|CastToCharacter :Object c)) :InSocketName "head"))
       (Variables|Default|SetAshBlickHat true))))`,
     AshBlickDing: `(fn AshBlickDing ()
@@ -1705,17 +1721,18 @@ if (step === "kopf_blick") {
   (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${PAWN}
     (:then
       (bind me (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${PAWN}))
+      (CallFunction|AshBlickHalten)
       (CallFunction|AshBlickWesen)
       (CallFunction|AshBlickDing)
       (Variables|Default|SetAshBlickSoll (select (and ${V("AshBlickHat")}
-        (not (or (or (Class|ACAshCameraMode|GetFirstPerson :self (Class|BPAshPlayerCharacter|GetAshCameraMode :self me)) (Animation|Montage|IsAnyMontagePlaying))
+        (not (or (or (Class|ACAshCameraMode|GetFirstPerson :self (Class|BPAshPlayerCharacter|GetAshCameraMode :self me)) (or (Animation|Montage|IsAnyMontagePlaying) ${V("AshFaustHaltung")}))
                  (or ${V("AshSitzAn")} (or (Movement|IsSwimming :self (Class|Character|GetCharacterMovement :self me)) (not (Class|BPCharacterBase|GetIsAlive :self me)))))))
-        1.0 0.0)))
+        ${KOPF_STAERKE} 0.0)))
     (:CastFailed)))`,
     AshBlickUpdate: `(fn AshBlickUpdate ()
   (bind dt (Utilities|Time|GetWorldDeltaSeconds))
   (Variables|Default|SetAshBlickTakt (+ ${V("AshBlickTakt")} dt))
-  (Variables|Default|SetAshBlickAlpha (Math|Interpolation|FInterpTo :Current ${V("AshBlickAlpha")} :Target ${V("AshBlickSoll")} :DeltaTime dt :InterpSpeed 6.0))
+  (Variables|Default|SetAshBlickAlpha (Math|Interpolation|FInterpTo :Current ${V("AshBlickAlpha")} :Target ${V("AshBlickSoll")} :DeltaTime dt :InterpSpeed 3.0))
   (if (> ${V("AshBlickTakt")} 0.2)
     (CallFunction|AshBlickSuchen)))`,
   };

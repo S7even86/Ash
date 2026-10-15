@@ -2911,15 +2911,61 @@ def kopf_soll(was, min_grad, max_grad):
     def fn():
         a = kopf_winkel()
         ai = pawn().get_editor_property("mesh").get_anim_instance()
-        print(f"{TAG} Kopf {was}: {a:.0f}° (soll {min_grad}..{max_grad}), Blick-Stärke {ai.get_editor_property('AshBlickAlpha'):.2f}")
+        print(f"{TAG} Kopf {was}: {a:.0f}° (soll {min_grad}..{max_grad}), Blick-Stärke {ai.get_editor_property('AshBlickAlpha'):.2f}, "
+              f"Ziel gefunden {ai.get_editor_property('AshBlickHat')}, Soll {ai.get_editor_property('AshBlickSoll'):.2f}, Kampfhaltung {ai.get_editor_property('AshFaustHaltung')}, "
+              f"Akteur {ai.get_editor_property('AshBlickAkteur')}")
         if not min_grad <= a <= max_grad:
             err(f"Kopf {was}: {a:.0f}° statt {min_grad}..{max_grad}°")
     return fn
 
 
 if PART == "kopf_bew":   # B5 (S7even 15.10.): Kopf dreht zum Lebewesen links vorn, ohne Ziel geradeaus
-    STEPS = [(6.0, setup), (6.5, unequip), (7.0, kopf_platz("links")), (7.1, lambda: pawn().get_controller().set_control_rotation(unreal.Rotator(0.0, 0.0, 0.0))),
-             (8.5, kopf_soll("Bandit links vorn", -65.0, -20.0)), (9.0, kopf_platz(None)), (10.5, kopf_soll("ohne Ziel", -5.0, 5.0)), (11.0, None)]
+    # Schulter-Sicht erzwingen (in der Ich-Sicht ist der Kopf-Blick aus; gespeicherte Wahl kann Ich-Sicht sein), Kampfhaltung aus
+    STEPS = [(6.0, setup), (6.5, unequip), (6.6, lambda: pawn().get_editor_property("AshCameraMode").call_method("SetFirstPerson", (False, False))), (7.0, kopf_platz("links")), (7.1, lambda: pawn().get_controller().set_control_rotation(unreal.Rotator(0.0, 0.0, 0.0))),
+             (8.5, kopf_soll("Bandit links vorn", -35.0, -8.0)), (9.0, kopf_platz(None)), (10.5, kopf_soll("ohne Ziel", -5.0, 5.0)), (11.0, None)]
+
+
+def cam_probe():
+    p = pawn()
+    cls = unreal.load_asset("/Game/Ash/Systems/Camera/AC_AshCameraMode").generated_class() if unreal.EditorAssetLibrary.does_asset_exist("/Game/Ash/Systems/Camera/AC_AshCameraMode") else None
+    comps = [c.get_name() for c in p.get_components_by_class(unreal.ActorComponent) if "Camera" in c.get_class().get_name()]
+    try:
+        v = p.get_editor_property("AshCameraMode")
+    except Exception as e:
+        v = f"x {e}"
+    print(f"{TAG} CAM Figur {p.get_class().get_name()}: Variable AshCameraMode={v}, Bauteile mit Camera: {comps}")
+
+
+def cam_fp(an):
+    def fn():
+        p = pawn()
+        p.get_editor_property("AshCameraMode").call_method("SetFirstPerson", (an, False))
+    return fn
+
+
+def cam_log(label):
+    def fn():
+        p = pawn()
+        c = p.get_editor_property("AshCameraMode")
+        ts = p.get_editor_property("TargetCameraSettings")
+        boom = p.get_editor_property("CameraBoom")
+        werte = {}
+        for k in ("bFirstPerson", "CombatAuto", "CombatLocked", "CombatUserChose", "bSwitching"):
+            try:
+                werte[k] = c.get_editor_property(k)
+            except Exception:
+                pass
+        for k in ("InCombatStance", "ShouldBlocking", "IsAimingCamera"):
+            try:
+                werte[k] = p.get_editor_property(k)
+            except Exception:
+                pass
+        print(f"{TAG} CAMLOG {label}: Ziel-Länge {ts.get_editor_property('CameraLength') if ts else None}, Federarm {boom.get_editor_property('target_arm_length'):.0f}, {werte}")
+    return fn
+
+
+if PART == "cam_bew":
+    STEPS = [(6.0, setup), (6.5, cam_probe), (6.6, cam_fp(False)), (7.5, cam_log("Schulter")), (7.6, cam_fp(True))] +             [(7.6 + i * 0.1, cam_log(f"+{i * 0.1:.1f}")) for i in range(1, 8)] + [(8.6, cam_fp(False)), (9.0, None)]
 
 
 if PART == "kopf_achse_bew":

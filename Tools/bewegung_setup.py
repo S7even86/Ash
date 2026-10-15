@@ -2351,6 +2351,8 @@ if PART == "kamera_haltungen":
     yy, ll, lg, zz = (sys.argv[2:6] + ["30", "330", "8", "55"][len(sys.argv[2:6]):])
     for i in range(1, len(zeilen)):
         z = zeilen[i]
+        if z.startswith("Player_FirstPerson"):   # S7even 15.10. „Ich-Sicht geht nicht mehr“: Ich-Sicht-Zeile (Länge 0 an den Augen) nie anfassen
+            continue
         z = _re.sub(r"(CameraOffset(?:_[0-9A-F_]+)?=)\([^)]*\)", r"\g<1>(X=0.000000,Y=%s.000000,Z=%s.000000)" % (yy, zz), z, count=1)
         z = _re.sub(r"(CameraLength(?:_[0-9A-F_]+)?=)[0-9.]+", r"\g<1>%s.000000" % ll, z, count=1)
         z = _re.sub(r"(CameraLag(?:_[0-9A-F_]+)?=)[0-9.]+", r"\g<1>%s.000000" % lg, z, count=1)
@@ -2582,7 +2584,7 @@ if PART == "handlungen":
 # ---- Bewegungs-Runde B Punkt 5 (S7even 15.10.): Kopf schaut hin – Einstellungen des Look-At-Knotens in ABP_AshFigur (Schritt
 # bewegung_abp.mjs kopf_blick baut ihn): Knochen head, Blick-Achse +Y (gemessen: kopf_achse_bew), Grenze KOPF_GRENZE°, Nachziehen;
 # Ziel-Pin LookAtLocation freischalten (Welt-Ort AshBlickZiel). Danach kopf_blick nochmal laufen lassen (verbindet den Pin).
-KOPF_GRENZE = 60.0
+KOPF_GRENZE = 40.0   # S7even 15.10.: 60° „viel zu übertrieben“
 if PART == "kopf_blick":
     abp = unreal.load_asset(FIGUR)
     knoten = anim_nodes(abp, unreal.AnimGraphNode_LookAt)
