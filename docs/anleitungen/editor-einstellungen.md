@@ -1599,7 +1599,8 @@ S7even 15.10.: **nur Easy Swim** (Alid0n, gekauft), keine Schwimm-Animationen au
 - **Feinstellen:** Raster-Proben im Blend-Space-Editor der drei `BS_*_MH` (nach Python-Änderungen Editor öffnen/speichern, sonst
   wirkt es nicht); Schwellen in `Tools/bewegung_abp.mjs` Schritt `schwimmen`.
 - **Prüfung:** `check_gasp_bewegung.py schwimmen_bew` (Treiben, vorwärts, unter Wasser, Land) und `wasser_neu_bew`.
-- **Noch nicht:** Sprünge ins Wasser (7 Easy-Swim-Sprünge liegen umgerechnet bereit), Ausstieg am Rand (Kapitel Klettern).
+- **Weggelassen (S7even 15.10.):** Sprünge ins Wasser (die 7 Easy-Swim-Sprünge liegen umgerechnet ungenutzt in `MH`).
+- **Noch nicht:** Ausstieg am Rand (Kapitel Klettern).
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.
