@@ -87,6 +87,9 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 4. **Eigene Ernte-Animationen** für Axt (Holz) und Spitzhacke (Stein/Erz) statt der Schlag-Animation (schon einmal gewünscht).
 5. **Kampf viel flüssiger**: aktuell wirken Angriffe wie aneinandergereihte Einzel-Animationen – Übergänge, Blenden, Kombo-Fluss (siehe Kombo-System), Trefferpausen.
 
+**15.10. spät (S7even): Grundgerüst Bewegung + Kampf ohne Waffen fertig** – Bericht, Fehler, Gelerntes und die vier gemerkten
+nächsten Schritte (Ernte-Animationen, Klettern/Überspringen, Schwert-Kampf, Ausdauer-Management): `docs/analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md`.
+
 Parallel, wo es passt: ESRPG ablösen (Stufe 0 jederzeit, Stufen 1–2 klein, Stufe 3 mit D).
 
 **Arbeitsregel:** höchstens ein Bau-Strang und ein Test-Strang gleichzeitig; neue Ideen wandern in die Brainstorming-Liste statt
