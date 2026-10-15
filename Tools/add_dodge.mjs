@@ -105,6 +105,9 @@ const WINKEL = w => `(select (== ${w} 0) 0.0 (select (== ${w} 1) 180.0 (select (
 // Abbruch-Punkt des laufenden Schlags: AshKampf setzt AbbruchAb = Spielzeit, ab der ein Faust-Schlag abgebrochen werden darf
 // (Kampf Task 2; die Faust-Montage meldet ab ~0,2 s keine Position mehr). 0 = Waffen: Montage-Position ab DodgeAttackCancel.
 const FAUST = `(> ${V("AbbruchAb")} 0.0)`;
+// Review 15.10.: Art und Dauer der laufenden Ausweichbewegung beim Start merken – EndRoll und die Schlag-Sperre (add_kampf ROLLT)
+// lasen sonst den aktuellen SchrittModus bzw. immer DodgeRollSeconds (Schritt sperrte Schläge 0,7 statt 0,45 s)
+await ensureVars(DG, [["AktSchritt", "bool"], ["AktDauer", "float"]]);
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 
 // Server: eigentliche Rolle. Prüfungen, Ausdauer, Blickrichtung, Unverwundbarkeit, Animation, Timer.
@@ -141,6 +144,8 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time 0.12 :bLooping false)
       (elif ok
         (Variables|Default|SetLastDodge now)
+        (Variables|Default|SetAktSchritt ${V("SchrittModus")})
+        (Variables|Default|SetAktDauer ${DAUER})
         ; Schlag abbrechen: mit der Schlag-Animation enden auch ihre Zustands-Notifies (IsAttacking, Slot-Sperre)
         (if cancel
           (Animation|StopAnimMontage :self ch))
@@ -160,6 +165,9 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
           ; Kampf Task 2: Rolle vor dem Abbruch-Punkt des eigenen Schlags -> merken und am Abbruch-Punkt nachholen
           ; ponytail: der eigene Rechner sperrt die Bewegungseingabe für die nachgeholte Rolle nicht (LockMoveInput kennt AbbruchAb nicht)
           (if (and attacking (not cancel))
+            ; Review 15.10.: wartende Rolle geht vor – gemerkten Schlag verwerfen (sonst startete er am Weiter-Fenster und schob die Rolle
+            ; an den Abbruch-Punkt des nächsten Schlags)
+            (Class|ACAshKampf|SetPuffer :self ${KAMPF_KOMP} :Puffer 0)
             (Variables|Default|SetWartetDir WorldDir)
             (Variables|Default|SetWartetWahl Wahl)
             (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (select ${FAUST} (- ${V("AbbruchAb")} now) (- ${T("DodgeAttackCancel")} pos))) :bLooping false))))))
@@ -183,7 +191,7 @@ await writeFn(DG, "EndRoll", [], `(fn EndRoll ()
       (Class|BPCharacterBase|SetIsBlockRotation :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :IsBlockRotation false)
       ; Schritt (S7even 15.10.: „nach dem Ausfallschritt reagiert der Char kurz nicht“): Weg ist nach ~0,42 s fertig, die Animation
       ; läuft bis 0,83 s -> bei SchrittSekunden ausblenden (an alle Rechner), damit die Figur sofort wieder reagiert
-      (if ${V("SchrittModus")}
+      (if ${V("AktSchritt")}
         (Class|BPCharacterBase|StopAnimation(Multicast) :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :InBlendOutTime 0.2 :SlotNodeName "None")))
     (:CastFailed)))`);
 
@@ -417,4 +425,6 @@ await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors
 }
 await compile(CH);
 }
-console.log("ASH-DODGE fertig - jetzt node Tools/ash_rpc.mjs .../AC_AshDodge ServerDodge, dann Tools/setup_combat.py");
+// Review 15.10.: ohne --only wird der Ereignis-Graph neu angelegt – dann ALLE Server-Ereignisse wieder auf Run on Server stellen
+console.log(ONLY ? "ASH-DODGE fertig (nur " + ONLY.join(",") + ", Ereignis-Graph unberührt)"
+  : "ASH-DODGE fertig - jetzt Tools/ash_rpc.mjs (Run on Server) für ServerDodge, ServerDodgeF/B/L/R/FL/FR/BL/BR, ServerModusRolle, ServerModusSchritt; dann Tools/setup_combat.py");

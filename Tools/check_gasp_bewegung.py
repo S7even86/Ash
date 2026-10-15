@@ -1850,8 +1850,12 @@ def k_stoss_soll():
     treffer = next((t for (t, hp, v), o in zip(log, ks["orte"]) if hp < ks["hp"] - 0.1 or v > 1.0 or (o - ks["orte"][0]).length() > 2.0), None)
     name = ("Fronttritt" if ks["schwer"] else "Jab") + ("" if ks["wumms"] else " (Wumms aus)")
     if treffer is None and not ks["wumms"]:
-        # Wumms aus: kein Rutschen, kein Kamera-Stoß – genau das, woran der Treffer sonst erkannt wird
-        print(f"{TAG} Kamera-Stoß {name}: nichts bewegt, Kamera ruhig (Kamera max {max((v for _, _, v in log), default=0):.1f} cm)")
+        # Wumms aus: kein Rutschen, kein Kamera-Stoß – Treffer dann am Treffer-Effekt erkennen (Review 15.10.: sonst galt „gar nicht
+        # getroffen“ als bestanden)
+        fx = sorted(ks.get("fx", set()))
+        print(f"{TAG} Kamera-Stoß {name}: nichts bewegt, Kamera ruhig (Kamera max {max((v for _, _, v in log), default=0):.1f} cm), Effekte {fx}")
+        if "P_Blood_Splat_Cone" not in fx and "P_Sparks_E" not in fx:
+            err(f"Wumms aus: kein Treffer erkannt (weder Bewegung noch Blut/Funken)")
         pawn().call_method("AshWumms", (True,))
         return
     if treffer is None:
@@ -1875,8 +1879,9 @@ def k_stoss_soll():
     st.setdefault("rueck", {})[name] = weg
     print(f"{TAG} Kamera-Stoß {name}: Treffer bei {treffer:.2f} s, Kamera vor um {spitze:.1f} cm, 0,5 s danach {danach} cm, Puppe rutscht {weg:.0f} cm, Verlauf {log[:30:2]}")
     if not ks["wumms"]:
-        if spitze > 1.0 or weg > 5.0:
-            err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte beides 0 sein")
+        # ohne Wumms bleibt nur das Stolpern der Treffer-Animation (42 cm, Liste A3), kein Rückstoß obendrauf, kein Kamera-Stoß
+        if spitze > 1.0 or weg > 50.0:
+            err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte 0 bzw. höchstens das Stolpern (42 cm) sein")
         pawn().call_method("AshWumms", (True,))
         return
     fx = sorted(ks.get("fx", set()))

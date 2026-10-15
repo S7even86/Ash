@@ -1157,6 +1157,9 @@ Ordner im Content Browser: **`/Game/Ash/Characters/Animations/Kampf/Faust`**. Di
 | Block-Treffer | `A_BlockHit_F_IP_MH` | – | – | – |
 | Kampfhaltung (Schleife) | `A_Idle_Active_MH` | – | – | – |
 
+Die Zeiten oben sind **Animations-Zeit**. Im Spiel laufen alle Schläge mit 80 % Tempo (S7even 14.10., `SCHLAG_RATE`): echte Zeit =
+Wert ÷ 0,8 – z. B. L1 trifft nach 0,41 s, Rolle bricht ab 0,55 s ab (Review 15.10.).
+
 ### 43.2 Schadens-Marker verschieben (wann der Schlag trifft)
 
 Der Schadens-Marker ist das Notify **`BP_Notify_TraceDamage`**. In dem Bild, in dem er steht, prüft das Spiel, ob vor der Figur ein Gegner
@@ -1164,6 +1167,8 @@ steht, und teilt Schaden aus. Claude hat ihn auf den Moment gesetzt, in dem Faus
 
 1. Im Content Browser den Ordner `/Game/Ash/Characters/Animations/Kampf/Faust` öffnen und die Datei doppelt anklicken (Tabelle 43.1).
 2. Unten unter der Zeitleiste die Spur **`AshKampf`** suchen. Darin steht der Punkt **`BP_Notify_TraceDamage`**.
+   *Achtung:* L1–L4 und Konter haben eine Lauf-Kopie `…_MH_Oben` (Schlag im Laufen, §43.10) – den Marker dort genauso verschieben,
+   sonst trifft der Schlag im Laufen zur alten Zeit.
 3. Mit **Pause** und den **Pfeiltasten** Bild für Bild das Bild suchen, in dem Faust oder Fuß das Ziel treffen würde (Arm oder Bein fast
    gestreckt). Der rote Strich zeigt die Stelle.
 4. Den Marker anklicken und an den roten Strich ziehen. Die genaue Zeit siehst du rechts unter **Details** → *Trigger Time*.
@@ -1194,9 +1199,9 @@ Was du dabei wissen musst:
 
 | Wert | Bedeutung | Startwerte |
 |---|---|---|
-| `WeiterVon` | Ab dieser Zeit (Sekunden nach Schlag-Beginn) startet ein gemerkter Klick den nächsten Schlag. Kleiner = flüssigere, schnellere Kombo. | 55 % der Länge (L1 0,40 s) |
+| `WeiterVon` | Ab dieser Zeit (Sekunden nach Schlag-Beginn) startet ein gemerkter Klick den nächsten Schlag. Kleiner = flüssigere, schnellere Kombo. | 55 % der Länge (L1 0,50 s bei 80 % Tempo) |
 | `WeiterBis` | Bis zu dieser Zeit gehört ein Klick noch zur Kombo; danach fängt sie wieder bei L1 bzw. H0 an. | ganze Länge |
-| `Abbruch` | Ab dieser Zeit darf eine Rolle (linke Alt-Taste) den Schlag abbrechen. Früher gedrückt: die Rolle wartet bis dahin. | 60 % der Länge (L1 0,44 s) |
+| `Abbruch` | Ab dieser Zeit darf eine Rolle (linke Alt-Taste) den Schlag abbrechen. Früher gedrückt: die Rolle wartet bis dahin. | 60 % der Länge (L1 0,55 s bei 80 % Tempo) |
 | `Faktor` | Schadens-Vervielfacher: ESRPG-Grundschaden × Faktor | L 1,0 · H 1,8 · Lauf 1,3 · Konter 2,0 |
 | `Ausdauer` | Ausdauer-Kosten pro Schlag. Zu wenig Ausdauer: kein Schlag. | L 8 · H 15 · Lauf 10 · Konter 0 |
 | `Zeilen` | Welche Zeile in `DT_AshAnimations_Player` der Schlag spielt | `Faust_L1` … `Faust_Konter` |
@@ -1253,7 +1258,9 @@ Gut zu wissen:
 
 ### 43.6 Einmal von Hand: Server-Häkchen für „Block an“ (Koop)
 
-Stand 14.10. abends: alle drei Ereignisse (`ServerBlockAn`, `ServerBlockAus`, `ServerHaltung`) hat Claude gesetzt. Falls du eines von Hand
+Stand 14.10. abends: alle drei Ereignisse (`ServerBlockAn`, `ServerBlockAus`, `ServerHaltung`) hat Claude gesetzt. Seit 15.10. gehören
+auch `ServerModusRolle` und `ServerModusSchritt` in `AC_AshDodge` dazu (Alt tippen/halten) – nach einem vollen Lauf von
+`Tools/add_dodge.mjs` (ohne `--only`) alle Server-Ereignisse dort neu auf *Run on Server* stellen. Falls du eines von Hand
 prüfen oder neu setzen musst (z. B. nachdem ein Skript das Bauteil neu gebaut hat), so geht es. Tipp, wenn du den Knoten nicht findest:
 im Blueprint **Ctrl+F**, Namen eintippen, in der Ergebnisliste doppelklicken – der Knoten wird angesprungen.
 1. Im Content Browser **`/Game/Ash/Systems/Combat/AC_AshKampf`** doppelt anklicken.
@@ -1394,9 +1401,11 @@ Tritte 72 cm, Konter 80 cm (S7even 15.10.).
 
 - **Werte:** `BP_AshPlayerCharacter` → *Class Defaults* → Kategorie *Ash|Combat* → **AshRueckstossLeicht** (20 cm, leichte Schläge) und
   **AshRueckstoss** (40 cm × Faktor, schwere Schläge); 0 = aus.
-- **Taumeln** (schwere Treffer: Tritte, Superman-Punch, Konter): Bandit spielt immer seine Treffer-Animation und kann **AshTaumeln**
-  Sekunden (0,6) weder angreifen noch laufen – wie nach einer Parade. Wölfe taumeln nicht (nur Rutschen + eigene Reaktion).
+- **Taumeln** (schwere Treffer: Tritte, Superman-Punch, Konter): Bandit spielt seine Treffer-Animation und kann **AshTaumeln**
+  Sekunden (0,6) weder angreifen noch laufen – wie nach einer Parade. **Nicht**, wenn er gerade standfest ist (§43.17) oder schon
+  taumelt (Review 15.10.: sonst Dauer-Taumeln durch Tritt-Ketten). Wölfe taumeln nicht (nur Rutschen + eigene Reaktion).
 - **Vergleichs-Schalter** für Rückstoß, Taumeln **und** Kamera-Stoß zusammen: Konsole (^) → `ke * AshWumms 0` (aus) / `ke * AshWumms 1` (an).
+  Wirkt nur beim **Gastgeber** (der Server rechnet die Treffer) – im Koop schaltet ein Gast damit nichts um.
   Im Blueprint: *AshWummsAn*.
 - Technik: `BFL_AshWorld.AshRueckstoss` (aus dem Treffer-Haken *CheckBlocking* von Bandit und Wolf) → `AC_AshKampf.RueckstossStarten`
   schiebt das Ziel selbst (ein Physik-Stoß wurde von ESRPGs Treffer-Reaktion sofort gelöscht). Bau: `Tools/add_kampf.mjs rueckstoss`,
@@ -1434,9 +1443,10 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
 
 ### 43.15 Block-Bruch (15.10.)
 
-- **Spieler:** Reicht die Ausdauer im Block (von vorn) nicht mehr für einen Treffer, bricht die Deckung: Block aus, Treffer-Animation,
+- **Spieler:** Reicht die Ausdauer im **Faust-Block** (Strg, von vorn) nicht mehr für einen Treffer, bricht die Deckung (eine
+  **Parade** – Block ganz frisch – bricht nie, sie kostet keine Ausdauer; Waffen-Block: Waffen-Kapitel): Block aus, Treffer-Animation,
   der Treffer geht durch, und **AshBlockBruch** Sekunden (0,8, `BP_AshPlayerCharacter` → *Ash|Combat*) lässt sich nicht blocken.
-- **Banditen:** Treffer gegen ihren Block werden gezählt (leicht 1, schwer = Schadens-Faktor); ab **3 innerhalb von 3 s** bricht die
+- **Banditen:** Treffer gegen ihren Block werden gezählt (leicht 1, schwer = Schadens-Faktor); ab **3 Treffern, die jeweils höchstens 3 s auseinanderliegen,** bricht die
   Deckung – der Bandit taumelt AshBlockBruch Sekunden, und dieser Treffer geht durch. (Zähler `AC_AshBandit.BlockTreffer`.)
 - Bau: `Tools/add_kampf.mjs blockbruch`, dann `rueckstoss`; Prüfung `check_gasp_bewegung.py blockbruch_bew`.
 

@@ -5,7 +5,11 @@
 //   Puffer, startet am Weiter-Fenster (WeiterVon); ohne Puffer endet die Kombo am Schlag-Ende (WeiterBis). Rolle beendet den
 //   Schlag; eine zu früh gedrückte Rolle wartet bis zum Abbruch-Punkt (AC_AshDodge.AbbruchAb, Tools/add_dodge.mjs).
 // Werte (Zeilen, Fenster, Faktor, Ausdauer je Rolle): Tools/kampf_setup.py werte.
-// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_kampf.mjs <bauteil|eingabe ...>   (Editor offen, kein Play; Figur-BP zuletzt)
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_kampf.mjs <bauteil|eingabe ...> [--only Funktion1,Funktion2]   (Editor offen, kein Play)
+// Schritte laufen in der Reihenfolge dieser Datei, nicht der Argumente. Neubau von Null (Review 15.10.): bauteil ruft LandeTick (Schritt
+// landen), StimmeTick (stimme) und BlockAus (block) -> erst bauteil block landen stimme, dann bauteil noch einmal; danach eingabe schaden
+// haltung drehung drehung2 rueckstoss trefferfx blockbruch standfest blut stimme trefferfx blut (trefferfx schreibt AshTrefferFXSpielen
+// neu -> blut danach wiederholen). Server-Ereignisse/Multicasts: Tools/ash_rpc.mjs.
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
 
@@ -29,7 +33,10 @@ async function call(tool, args, toolset = BT) {
 }
 const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
 const short = bp => bp.split(".").pop();
+// --only Name1,Name2: nur diese Funktionen neu schreiben (Ereignis-Graph des Bauteils bleibt dann unberührt) – Review 15.10.
+const ONLY = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",") : null;
 async function writeFn(bp, name, params, code) {
+  if (ONLY && !ONLY.includes(name)) return;
   const graph = { refPath: `${bp}:${name}` };
   if ((await graphNames(bp)).includes(name)) {
     for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
@@ -65,7 +72,7 @@ const W = (arr, i) => `(Utilities|Array|Get(acopy) (Variables|Ash|Kampf|Get${arr
 const FIG = V("Figur"), DG = V("Dodge");
 const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
 // rollt gerade (Server-Wert LastDodge von AC_AshDodge)
-const ROLLT = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (Class|ACAshDodge|GetDodgeRollSeconds :self ${DG}))`;
+const ROLLT = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (Class|ACAshDodge|GetAktDauer :self ${DG}))`;   // Dauer der laufenden Rolle bzw. des Schritts (add_dodge, Review 15.10.)
 
 // KameraTick läuft jedes Bild auf jedem Rechner (Tick vor dem Server-Zweig) – auch für LandeTick (Schritt „landen“)
 const KAMERA_TICK = `(fn KameraTick ()
@@ -222,7 +229,8 @@ if (STEPS.includes("bauteil")) {
     (if ${ROLLT}
       (CallFunction|Ende)
       (elif (and (> ${V("Puffer")} 0) (>= ${V("SchlagZeit")} ${W("WeiterVon", V("Schlag"))}))
-        (Variables|Default|SetNaechster ${V("Puffer")})
+        ; Review 15.10.: gemerkter Konter nach abgelaufenem Konter-Fenster -> normaler Schlag (L1) statt Faktor 2
+        (Variables|Default|SetNaechster (select (and (== ${V("Puffer")} 10) (>= ${NOW} ${V("KonterBis")})) 1 ${V("Puffer")}))
         (Variables|Default|SetPuffer 0)
         (CallFunction|Starte :Rolle ${V("Naechster")})
         (elif (>= ${V("SchlagZeit")} ${W("WeiterBis", V("Schlag"))})
@@ -231,11 +239,11 @@ if (STEPS.includes("bauteil")) {
 
   const graph = { refPath: `${K}:EventGraph` };
   // Server-Ereignisse (Run on Server von Hand/ash_rpc) und ihre Aufrufe bleiben stehen – nur BeginPlay/Tick neu
-  for (const n of await call("find_nodes", { graph, title: "" })) {
+  if (!ONLY) for (const n of await call("find_nodes", { graph, title: "" })) {
     const t = (await call("get_node_infos", { nodes: [n] }))[0].type_id ?? "";
     if (!/ServerBlock|BlockAn|BlockAus|ServerHaltung|HaltungUmschalten/.test(t)) await call("delete_node", { node: n });
   }
-  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  if (!ONLY) await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (Components|SetIsReplicated :ShouldReplicate true)
   (CallFunction|Verbinden))
 
@@ -514,7 +522,8 @@ if (STEPS.includes("drehung")) {
   const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
   const all = [];
   for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
-  if (all.some(([, i]) => /GetHaltung/.test(i.type_id ?? ""))) console.log("ASH-KAMPF drehung: schon");
+  // Review 15.10.: nach „drehung2“ steht dort GetMitKamera statt GetHaltung – auch das heißt „schon“ (sonst zweites ODER)
+  if (all.some(([, i]) => /GetHaltung|GetMitKamera/.test(i.type_id ?? ""))) console.log("ASH-KAMPF drehung: schon");
   else {
     const byRef = r => all.find(([n]) => n.refPath === r);
     // das ODER, dessen Ergebnis SetbUseControllerDesiredRotation speist
@@ -627,15 +636,19 @@ if (STEPS.includes("rueckstoss")) {
   (Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentByClass :self Ziel :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C")
     (:then
       (bind ab (Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentByClass :self Ziel :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C")))
-      (Class|ACAshBandit|Stagger :self ab :Seconds Sekunden)
-      (Utilities|Casting|CastToBP_Character_Human :Object Ziel
-        (:then
-          (bind h (Utilities|Casting|CastToBP_Character_Human :Object Ziel))
-          (bind (gefunden pd) (Interactions|Base|FindInteractionPlayData :self h :InteractionHandle (Class|BPCharacterHuman|GetDefaultHitReactionAnim :self h)))
-          (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData pd))
-          (if gefunden
-            (Interactions|Base|TryPlayMontageorAnimation :self h :MontagePlayData montage :AnimationPlayData anim)))
-        (:CastFailed)))
+      (bind jetzt (Utilities|Time|GetGameTimeinSeconds))
+      ; Review 15.10.: standfest (Schritt „standfest“) oder schon am Taumeln -> nichts (nur Rückstoß). Sonst ließen Tritt-Ketten den
+      ; Banditen trotz Standfestigkeit dauernd taumeln, und ein schwerer Treffer, der die Deckung bricht, taumelte doppelt.
+      (if (and (>= jetzt (Class|ACAshBandit|GetStandfestBis :self ab)) (>= jetzt (Class|ACAshBandit|GetStaggerUntil :self ab)))
+        (Class|ACAshBandit|Stagger :self ab :Seconds Sekunden)
+        (Utilities|Casting|CastToBP_Character_Human :Object Ziel
+          (:then
+            (bind h (Utilities|Casting|CastToBP_Character_Human :Object Ziel))
+            (bind (gefunden pd) (Interactions|Base|FindInteractionPlayData :self h :InteractionHandle (Class|BPCharacterHuman|GetDefaultHitReactionAnim :self h)))
+            (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData pd))
+            (if gefunden
+              (Interactions|Base|TryPlayMontageorAnimation :self h :MontagePlayData montage :AnimationPlayData anim)))
+          (:CastFailed))))
     (:CastFailed)))`);
   await compile(BFL, false);
   // Treffer-Effekt (S7even 15.10. „mach so wie es optisch am besten aussieht“): Blut bzw. Funken beim Block, an alle Rechner –
@@ -836,7 +849,9 @@ async function hakenVorn(bp, fn, typeId, pins) {
   const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
   const nodes = [];
   for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
-  if (nodes.find(([, i]) => (i.type_id ?? "") === typeId)) { console.log(`ASH-KAMPF ${short(bp)}.${fn}: ${typeId} schon eingehängt`); return; }
+  // eigene Funktionen meldet der Editor als „|Name“ statt „CallFunction|Name“ -> am Namensende vergleichen (Review 15.10.: sonst
+  // hängte jeder Lauf von blockbruch/blut einen Aufruf mehr ein)
+  if (nodes.find(([, i]) => (i.type_id ?? "").split("|").pop() === typeId.split("|").pop())) { console.log(`ASH-KAMPF ${short(bp)}.${fn}: ${typeId} schon eingehängt`); return; }
   const [entry, ei] = nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
   const erster = (ei.output_pins.find(p => p.name === "then").connected_pins ?? [])[0];
   const n = await call("create_node", { graph, type_id: typeId, pos: { x: 200, y: -400 } });
@@ -873,10 +888,14 @@ if (STEPS.includes("blockbruch")) {
     await call("add_object_function_param", { graph: { refPath: `${CH}:AshBlockBruchPruefen` }, param_name: "DamageCauser", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
   }
   await writeFn(CH, "AshBlockBruchPruefen", [], `(fn AshBlockBruchPruefen (DamageCauser)
-  ; Server, vor ESRPGs Block-Prüfung: im Block, von vorn, Treffer einer Figur, Ausdauer reicht nicht -> Block-Bruch
+  ; Server, vor ESRPGs Block-Prüfung: im Faust-Block, von vorn, Treffer einer Figur, Ausdauer reicht nicht -> Block-Bruch.
+  ; Review 15.10.: nur der Faust-Block (Blockt) – den Waffen-Block löst BlockAus nicht (Waffen-Kapitel); im Parade-Fenster nie
+  ; (Parade kostet keine Ausdauer, Spec §6) – gleiche Rechnung wie CheckBlocking (add_combat.mjs „fresh“)
+  (bind frisch (and (<= (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Ash|Combat|GetAshBlockStart)) (Variables|Ash|Combat|GetParryWindow))
+                    (>= (- (Variables|Ash|Combat|GetAshBlockStart) (Variables|Ash|Combat|GetAshBlockEnd)) (Variables|Ash|Combat|GetParryLockout))))
   (bind vorn (<= (CallFunction|AshAngleTo :Other DamageCauser) (* 0.5 (Variables|Ash|Combat|GetBlockConeDegrees))))
   (bind figur (Utilities|ClassIsChildOf (Utilities|GetClass DamageCauser) "/Script/Engine.Pawn"))
-  (if (and (and (Variables|State|Interactions|GetShouldBlocking) (and vorn figur)) (< (Variables|State|Energy|GetEnergy) (Variables|Ash|Combat|GetBlockStaminaCost)))
+  (if (and (and (and (Class|ACAshKampf|GetBlockt :self (Variables|Default|GetAshKampf)) (not frisch)) (and vorn figur)) (< (Variables|State|Energy|GetEnergy) (Variables|Ash|Combat|GetBlockStaminaCost)))
     (Class|ACAshKampf|BlockBruch :self (Variables|Default|GetAshKampf))))`);
   await compile(CH, false);
   await hakenVorn(CH, "CheckBlocking", "CallFunction|AshBlockBruchPruefen", [["DamageCauser", "DamageCauser"]]);
@@ -987,9 +1006,7 @@ if (STEPS.includes("blut")) {
           (:CastFailed))))`);
     await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
     // Start: vorn in AshTrefferFXSpielen (läuft per Multicast auf allen Rechnern; nach Neulauf von „trefferfx“ diesen Schritt wiederholen)
-    // hakenVorn erkennt eigene Funktionsaufrufe nicht (Typ-Kennung) -> über den Knotentitel prüfen, sonst hängt jeder Lauf einen mehr ein
-    if (!(await call("find_nodes", { graph: { refPath: `${bp}:AshTrefferFXSpielen` }, title: "Blut" })).length)
-      await hakenVorn(bp, "AshTrefferFXSpielen", "CallFunction|BlutStart", []);
+    await hakenVorn(bp, "AshTrefferFXSpielen", "CallFunction|BlutStart", []);
   }
 }
 
