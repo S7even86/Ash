@@ -619,6 +619,9 @@ if PART == "gegner_treffer":
         n = f"AS_BH_Hurt_Light_{d}_Seq_Jess"
         r = [f"Gegner_Treffer_{d}"] + list(vorlage[1:])
         r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{J}/{n}.{n}'\"", r[2])
+        # S7even 15.10. „kein Unterschied“: die Richtung steckt im Stolpern des ganzen Körpers (Wurzelweg 45–70 cm), der
+        # Oberkörper-Kanal Shooting der Vorlage schluckt es -> Ganzkörper DefaultSlot mit Wurzelbewegung (wie Hinrichtungen)
+        r[2] = r[2].replace('SlotName="Shooting"', 'SlotName="DefaultSlot"')
         if r[0] in namen:
             rows[namen.index(r[0])] = r
         else:

@@ -2076,14 +2076,16 @@ def k_seite_soll(seite):
         print(f"{TAG} Treffer von {seite}: Zeile {zeile}, Bandit spielt {anim}")
         if zeile != f"Gegner_Treffer_{seite}":
             err(f"Treffer von {seite}: Zeile {zeile} statt Gegner_Treffer_{seite}")
+        if anim != f"AS_BH_Hurt_Light_{seite}_Seq_Jess":
+            err(f"Treffer von {seite}: Bandit spielt {anim}")
     return fn
 
 
 if PART == "gegner_richtung_bew":
     STEPS = [(6.0, setup), (6.5, unequip)]
     for k, sd in enumerate("FBLR"):
-        STEPS += [(7.5 + k * 1.5, k_seite(sd)), (8.1 + k * 1.5, k_seite_soll(sd))]
-    STEPS += [(7.5 + 4 * 1.5, None)]
+        STEPS += [(7.5 + k * 3.0, k_seite(sd)), (8.1 + k * 3.0, k_seite_soll(sd))]   # 3 s > Abklingzeit 2,5 s
+    STEPS += [(7.5 + 4 * 3.0, None)]
 
 
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht

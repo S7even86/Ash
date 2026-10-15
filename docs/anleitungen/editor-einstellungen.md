@@ -1454,6 +1454,8 @@ Banditen zucken je nach Schlagseite anders: vorn, hinten, links, rechts (Surviva
 Banditen umgerechnet). Wie beim Spieler gilt die Abklingzeit (*HitReactCooldown* 2,5 s – sonst Dauer-Taumeln); schwere Treffer
 (Taumeln) zeigen die Richtungs-Reaktion immer.
 
+- Ganzer Körper mit Wurzelbewegung (Kanal *DefaultSlot*): der Bandit stolpert 45–70 cm in Schlagrichtung. Im Oberkörper-Kanal
+  *Shooting* (ESRPG-Vorlage) sahen alle vier Richtungen fast gleich aus (S7even 15.10.).
 - Animationen: `Characters/Animations/Bewegung/Jess/AS_BH_Hurt_Light_F/B/L/R_Seq_Jess`; Zeilen `Gegner_Treffer_F/B/L/R` in
   `DT_AshAnimations_Player` (tauschen: Feld *Anim* der Zeile; die Animation muss aufs Jess-Skelett).
 - Technik: `BFL_AshWorld.AshTrefferRichtung` stellt vor ESRPGs Treffer-Logik *DefaultHitReactionAnim* des Banditen um.
