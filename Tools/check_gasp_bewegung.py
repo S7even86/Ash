@@ -2306,7 +2306,7 @@ def k_hd_soll(was, soll):
     def fn():
         a = k_spieler_anim()
         print(f"{TAG} Handlung {was}: spielt {a}")
-        if (soll is None and a is not None and "Harvest" in a) or (soll is not None and a != soll):
+        if (soll is None and a is not None and "PickUp" in a) or (soll is not None and a != soll):
             err(f"Handlung {was}: spielt {a} statt {soll}")
     return fn
 
@@ -2315,7 +2315,8 @@ def k_hd_zeilen():
     import csv as _csv, io as _io
     dt = unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player")
     rows = {r[0]: r for r in _csv.reader(_io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt)))}
-    for z, anim in (("Use_Food", "AS_Eat_MH"), ("Use_Drink", "AS_Drink_MH"), ("Ash_Ufer_Fuellen", "AS_FillContainer_MH"), ("Ash_Aufheben", "AS_HarvestGroundItem_MH")):
+    for z, anim in (("Use_Food", "AS_Eat_MH"), ("Use_Drink", "AS_Drink_MH"), ("Ash_Ufer_Fuellen", "AS_FillContainer_MH"), ("Ash_Aufheben_Boden", "AS_BH_PickUp_01_Seq_MH"),
+                    ("Ash_Aufheben_Hoch", "AS_BH_PickUp_02_Seq_MH"), ("Ash_Aufheben_Duck_Boden", "AS_BH_Crouch_PickUp_02_Seq_MH"), ("Ash_Aufheben_Duck_Hoch", "AS_BH_Crouch_PickUp_01_Seq_MH")):
         if z not in rows or anim not in rows[z][2]:
             err(f"Zeile {z}: nicht auf {anim}")
     for anim in ("AS_Eat_MH", "AS_Drink_MH"):
@@ -2337,10 +2338,13 @@ def k_hd_bfl(zeile):
 
 if PART == "handlung_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (6.6, k_hd_zeilen), (7.0, k_freier_platz), (7.5, k_haende_leer),
-             (8.0, k_item_hinlegen(5.0)), (8.4, k_hd_soll("Aufheben vom Boden", "AS_HarvestGroundItem_MH")),
-             (11.0, k_item_hinlegen(110.0)), (11.4, k_hd_soll("Aufheben vom Tisch (kein Bücken)", None)),
-             (12.5, k_hd_bfl("Ash_Ufer_Fuellen")),
-             (12.9, k_hd_soll("Ufer füllen", "AS_FillContainer_MH")), (14.0, None)]
+             # S7even 15.10.: Simple Survival Pack, stehend/geduckt je nach Höhe über den Füßen
+             (8.0, k_item_hinlegen(5.0)), (8.3, k_hd_soll("stehend vom Boden", "AS_BH_PickUp_01_Seq_MH")),
+             (9.8, k_item_hinlegen(100.0)), (10.1, k_hd_soll("stehend vom Tisch", "AS_BH_PickUp_02_Seq_MH")),
+             (11.6, k_item_hinlegen(200.0)), (11.9, k_hd_soll("über 150 cm (keine Animation)", None)),
+             (12.5, lambda: pawn().crouch()), (13.3, k_item_hinlegen(5.0)), (13.6, k_hd_soll("geduckt vom Boden", "AS_BH_Crouch_PickUp_02_Seq_MH")),
+             (15.0, k_item_hinlegen(60.0)), (15.3, k_hd_soll("geduckt halbhoch", "AS_BH_Crouch_PickUp_01_Seq_MH")), (16.3, lambda: pawn().un_crouch()),
+             (17.0, k_hd_bfl("Ash_Ufer_Fuellen")), (17.4, k_hd_soll("Ufer füllen", "AS_FillContainer_MH")), (18.5, None)]
 
 
 if PART == "gegner_richtung_bew":

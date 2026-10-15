@@ -1164,7 +1164,7 @@ if (STEPS.includes("handlungen")) {
         (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)))
     (:CastFailed)))`);
   await compile(BFL, false);
-  // Aufheben (S7even 15.10.: „nur für Dinge, die auf dem Boden liegen, je nach Höhe“): Bücken nur bis 50 cm über den Füßen
+  // Aufheben (S7even 15.10.: „je nach Höhe“, dann „die 4 aus dem Simple Survival Pack, schleichen und stehen“)
   if (!(await graphNames(BFL)).includes("AshAufheben")) {
     await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshAufheben" });
     await call("add_object_function_param", { graph: { refPath: `${BFL}:AshAufheben` }, param_name: "Spieler", object_class: { refPath: "/Script/Engine.Controller" }, input_param: true });
@@ -1174,9 +1174,18 @@ if (STEPS.includes("handlungen")) {
   (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self Spieler)
     (:then
       (bind ch (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self Spieler)))
-      (bind fuss (.z (Transformation|GetWorldLocation :self (Class|Character|GetMesh :self ch))))
-      (if (< (- (.z (Transformation|GetActorLocation :self Gegenstand)) fuss) 50.0)
-        (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben")))
+      (bind h (- (.z (Transformation|GetActorLocation :self Gegenstand)) (.z (Transformation|GetWorldLocation :self (Class|Character|GetMesh :self ch)))))
+      ; S7even 15.10.: Simple Survival Pack, stehend/geduckt je nach Höhe über den Füßen; über 150 cm ohne Animation
+      (if (Class|Character|GetIsCrouched :self ch)
+        (if (< h 25.0)
+          (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Duck_Boden")
+          (elif (< h 150.0)
+            (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Duck_Hoch")))
+        (else
+          (if (< h 50.0)
+            (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Boden")
+            (elif (< h 150.0)
+              (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Hoch"))))))
     (:CastFailed)))`);
   await compile(BFL, false);
   // Ufer: vorn in AC_AshWater.Drink / FillContainers (Server) – nur wenn das Wasser gerade nutzbar ist (sonst Animation bei jedem Druck)

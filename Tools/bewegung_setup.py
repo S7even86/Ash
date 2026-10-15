@@ -2505,8 +2505,13 @@ HANDLUNGEN = {
     "Use_Drink": ("AS_Drink_MH", "UpperBody", 1.15, True),
     "Ash_Ufer_Trinken": ("AS_FillContainer_MH", "DefaultSlot", 1.3, False),
     "Ash_Ufer_Fuellen": ("AS_FillContainer_MH", "DefaultSlot", 1.3, False),
-    "Ash_Aufheben": ("AS_HarvestGroundItem_MH", "DefaultSlot", 1.3, False),
+    # S7even 15.10.: Aufheben = Simple Survival Pack, stehend und geduckt, je nach Höhe (BFL_AshWorld.AshAufheben wählt)
+    "Ash_Aufheben_Boden": ("AS_BH_PickUp_01_Seq_MH", "DefaultSlot", 1.0, False),         # Hand bis 8 cm
+    "Ash_Aufheben_Hoch": ("AS_BH_PickUp_02_Seq_MH", "DefaultSlot", 1.0, False),          # Hand ~82 cm (Tisch)
+    "Ash_Aufheben_Duck_Boden": ("AS_BH_Crouch_PickUp_02_Seq_MH", "DefaultSlot", 1.0, False),  # geduckt, Hand bis 3 cm
+    "Ash_Aufheben_Duck_Hoch": ("AS_BH_Crouch_PickUp_01_Seq_MH", "DefaultSlot", 1.0, False),   # geduckt, Hand ~33 cm
 }
+HANDLUNGEN_WEG = ["Ash_Aufheben"]   # erste Fassung (HarvestGroundItem), ersetzt
 if PART == "handlungen":
     import csv as _csv, io as _io, os as _os, re as _re
     AL = unreal.AnimationLibrary
@@ -2560,6 +2565,7 @@ if PART == "handlungen":
         else:
             rows.append(r)
             namen.append(zeile)
+    rows = [r for r in rows if r[0] not in HANDLUNGEN_WEG]
     o = _io.StringIO()
     _csv.writer(o, lineterminator=chr(10)).writerows(rows)
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, o.getvalue())
