@@ -739,17 +739,24 @@ if (STEPS.includes("landen")) {
   // der Figur einen Jump- bzw. Land-Schritt spielen (Ton je Untergrund aus DT_FootstepPresets). Aufruf aus KameraTick.
   await ensureVars(K, [["InDerLuft", "bool"]]);
   await compile(K, false);
+  // Gangart als Zahl (Byte to Enum: 4 = Jump, 5 = Land) – die Kennungen „NewEnumeratorN“ passten nicht (Absprung klang überall gleich).
+  // Landen 0,06 s verzögert: im Aufsetz-Bild steht der Fuß der Animation noch über dem Boden, ESRPGs Untergrund-Spur findet nichts.
+  const SCHRITT = (fuss, typ) => `(FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "${fuss}" :FootstepType (Utilities|Enum|BytetoEnumE_FootstepType ${typ}) :PlaySounds true :SpawnEffects true)`;
+  const KOMPS = `(Actor|GetComponentsByClass :self ${FIG} :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_FootstepComponent.BP_FootstepComponent_C")`;
+  await writeFn(K, "LandeSchritt", [], `(fn LandeSchritt ()
+  (for c ${KOMPS}
+    ${SCHRITT("foot_l", 5)}
+    ${SCHRITT("foot_r", 5)}))`);
   await writeFn(K, "LandeTick", [], `(fn LandeTick ()
   (bind luft (Movement|IsFalling :self (Class|Character|GetCharacterMovement :self ${FIG})))
   (if (!= luft ${V("InDerLuft")})
     (Variables|Default|SetInDerLuft luft)
-    (for c (Actor|GetComponentsByClass :self ${FIG} :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_FootstepComponent.BP_FootstepComponent_C")
-      (if luft
-        (FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "foot_l" :FootstepType "NewEnumerator4" :PlaySounds true :SpawnEffects true)
-        (FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "foot_r" :FootstepType "NewEnumerator4" :PlaySounds true :SpawnEffects true)
-        (else
-          (FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "foot_l" :FootstepType "NewEnumerator5" :PlaySounds true :SpawnEffects true)
-          (FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "foot_r" :FootstepType "NewEnumerator5" :PlaySounds true :SpawnEffects true))))))`);
+    (if luft
+      (for c ${KOMPS}
+        ${SCHRITT("foot_l", 4)}
+        ${SCHRITT("foot_r", 4)})
+      (else
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "LandeSchritt" :Time 0.06 :bLooping false)))))`);
   await compile(K, false);
   await writeFn(K, "KameraTick", [], KAMERA_TICK);
   await compile(K, false);
