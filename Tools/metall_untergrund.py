@@ -4,6 +4,8 @@
 2. Physik-Material PM_AshMetall mit SurfaceType6 („Metal“, DefaultEngine.ini) in /Game/Ash/Systems/Physik,
 3. ESRPG-Tabelle DT_FootstepPresets: in jeder Zeile und Gangart Untergrund „Metal“ -> SC_AshSchritt_Metall (Sicherung der Tabelle
    vorher in Saved/DT_FootstepPresets_vor_metall.csv; Eintrag in docs/esrpg-changes.md).
+Zusätzlich nötig (15.10., Handtest): BP_FootstepComponent → NamedSurfaceTypes um "Metal": SurfaceType6 ergänzen (ESRPG sucht über den
+Namen) – vor einem Editor-Neustart nur über ObjectTools set_properties möglich (siehe docs/esrpg-changes.md).
 Wiederholbar. Aufruf: ue_remote.py "G:/Game/Tools/metall_untergrund.py" --project Ash   (kein Play)"""
 import csv
 import io
