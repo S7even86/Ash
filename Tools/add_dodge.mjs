@@ -180,7 +180,11 @@ await writeFn(DG, "EndRoll", [], `(fn EndRoll ()
   ; Server: Figur folgt wieder der Kamera
   (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
     (:then
-      (Class|BPCharacterBase|SetIsBlockRotation :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :IsBlockRotation false))
+      (Class|BPCharacterBase|SetIsBlockRotation :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :IsBlockRotation false)
+      ; Schritt (S7even 15.10.: „nach dem Ausfallschritt reagiert der Char kurz nicht“): Weg ist nach ~0,42 s fertig, die Animation
+      ; läuft bis 0,83 s -> bei SchrittSekunden ausblenden (an alle Rechner), damit die Figur sofort wieder reagiert
+      (if ${V("SchrittModus")}
+        (Class|BPCharacterBase|StopAnimation(Multicast) :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :InBlendOutTime 0.2 :SlotNodeName "None")))
     (:CastFailed)))`);
 
 // Server-Ereignisse je Richtung (der DSL legt keine Ereignis-Parameter an): ServerDodgeF/B/L/R rechnen die Weltrichtung

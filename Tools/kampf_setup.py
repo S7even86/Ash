@@ -589,7 +589,7 @@ if PART == "rollen":
 # Gemessen 15.10.: alle 1,17 s, 250 cm, keine Wurzel-Drehung; FL/FR beide gerade vorn, BL/BR beide gerade zurück.
 SCHRITT_RICHTUNG = [("F", "FL"), ("B", "BL"), ("L", "L"), ("R", "R"), ("FL", "L_45"), ("FR", "R_45"), ("BL", "BL_45"), ("BR", "BR_45")]
 SCHRITT_WEITE, SCHRITT_TEMPO = 0.6, 1.4    # 150 cm, ~0,84 s
-SCHRITT_SEKUNDEN, SCHRITT_KOSTEN = 0.75, 10.0   # Bewegungssperre/Ende, Ausdauer (Rolle 20)
+SCHRITT_SEKUNDEN, SCHRITT_KOSTEN = 0.45, 10.0   # Ende (Weg nach 0,42 s fertig, dann Animation ausblenden), Ausdauer (Rolle 20)
 ALT_HALTEN = 0.2   # S7even 15.10.: Alt kurz tippen = Schritt, länger halten = Rolle (überall)
 if PART == "schritte_kampf":
     dg, fertig = ausweich_kopien("Dodge", SCHRITT_RICHTUNG, SCHRITT_WEITE, SCHRITT_TEMPO, lambda d: f"Ash_Kampf_Schritt_{d}", "SchrittAnims")

@@ -2021,6 +2021,17 @@ def k_schritt_soll():
         err(f"Schritt {r['name']}: Ausdauer -{kosten:.0f} statt 10")
 
 
+def k_schritt_frei():
+    # S7even 15.10.: „nach dem Ausfallschritt reagiert der Char kurz nicht“ -> 0,65 s nach dem Tippen frei
+    p = pawn()
+    ai = p.get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    gesperrt = p.get_controller().is_move_input_ignored()
+    print(f"{TAG} Schritt danach: Eingabe gesperrt {gesperrt}, Animation aktiv {m.get_name() if m else None}")
+    if gesperrt or m:
+        err(f"nach dem Schritt noch blockiert (Eingabe gesperrt {gesperrt}, Animation {m.get_name() if m else None})")
+
+
 if PART == "schritte8_bew":   # wie rollen8_bew, aber Alt kurz getippt (Schritt)
     FOLGE = [("vorn", 0, 1, 0), ("zurück", 0, -1, 180), ("links", -1, 0, -90), ("rechts", 1, 0, 90),
              ("vorn-links", -0.7, 0.7, -45), ("hinten-rechts", 0.7, -0.7, 135), ("vorn-rechts", 0.7, 0.7, 45), ("hinten-links", -0.7, -0.7, -135)]
@@ -2028,7 +2039,7 @@ if PART == "schritte8_bew":   # wie rollen8_bew, aber Alt kurz getippt (Schritt)
     for k, (n, x, y, w) in enumerate(FOLGE):
         # Ausdauer direkt nach dem Schritt messen (danach erholt sie sich wieder)
         STEPS += [(8.0 + k * 1.6, k_schritt(n, x, y, w)), (8.05 + k * 1.6, lambda: pawn().get_component_by_class(DODGE).call_method("AltLos")),
-                  (8.25 + k * 1.6, lambda: st["kr8"].update(e_nach=pawn().get_editor_property("Energy"))),
+                  (8.25 + k * 1.6, lambda: st["kr8"].update(e_nach=pawn().get_editor_property("Energy"))), (8.7 + k * 1.6, k_schritt_frei),
                   (9.3 + k * 1.6, k_schritt_soll)]
     STEPS += [(8.0 + len(FOLGE) * 1.6, None)]
 
