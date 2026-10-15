@@ -1549,6 +1549,8 @@ auf das MetaHuman umgerechnet nach `Characters/Animations/Bewegung/MH/AS_*_MH` (
   oder `Tools/bewegung_setup.py` HANDLUNGEN ändern und `handlungen` laufen lassen (setzt auch die Wirk-Marke neu).
 - **Höhen-Grenzen** (50/25/150 cm): `BFL_AshWorld.AshAufheben` (S7even: Simple-Survival-Aufheben, „schleichen und stehen“, je nach Höhe). Eingehängt in ESRPGs `BP_Item` (Ereignis *TryInteract_BPI*, Zweig
   Release → `AshAufhebenHaken`). Ufer: `AC_AshWater.UferTrinkenAnim/UferFuellenAnim` vorn in *Drink*/*FillContainers*.
+- **Am Ufer keine Bewegung** (S7even 15.10.): `AS_FillContainer_MH` hat *Enable Root Motion* an (Weg 0) – die Animation führt, WASD wirkt
+  nicht, solange sie läuft. Flasche/Essen bleiben im Gehen möglich.
 - Noch nicht: eigene Ufer-Trink-Bewegung (kein passendes Paket – beides nutzt Füllen), Truhe/Feuer/Werkbank/Tür (später).
 - Bau: `bewegung_setup.py free100`, `handlungen`; `node Tools/add_kampf.mjs handlungen`. Prüfung `check_gasp_bewegung.py handlung_bew`.
 

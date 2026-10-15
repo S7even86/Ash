@@ -2328,6 +2328,24 @@ def k_hd_zeilen():
             err(f"{anim}: keine ESRPG-Wirk-Marke (BP_Notify_ItemUsed)")
 
 
+def k_hd_still_start():
+    st["hd_ort"] = pawn().get_actor_location()
+    st["hold_right"] = True
+
+
+def k_hd_still_soll(gegenprobe=False):
+    def fn():
+        st["hold_right"] = False
+        d = pawn().get_actor_location() - st.pop("hd_ort")
+        d.z = 0.0
+        print(f"{TAG} Handlung {'Gegenprobe ohne Animation' if gegenprobe else 'Ufer'} mit gehaltener Laufrichtung: {d.length():.0f} cm bewegt")
+        if gegenprobe and d.length() < 50.0:
+            err(f"Gegenprobe: gehaltene Laufrichtung bewegt die Figur nicht ({d.length():.0f} cm) – Prüfung taugt nicht")
+        if not gegenprobe and d.length() > 10.0:
+            err(f"Ufer: Figur läuft während des Füllens ({d.length():.0f} cm)")
+    return fn
+
+
 def k_hd_bfl(zeile):
     # Bibliotheks-Funktion (statisch) über das Standard-Objekt; der versteckte Welt-Kontext kommt zuerst
     def fn():
@@ -2344,7 +2362,10 @@ if PART == "handlung_bew":
              (11.6, k_item_hinlegen(200.0)), (11.9, k_hd_soll("über 150 cm (keine Animation)", None)),
              (12.5, lambda: pawn().crouch()), (13.3, k_item_hinlegen(5.0)), (13.6, k_hd_soll("geduckt vom Boden", "AS_BH_Crouch_PickUp_02_Seq_MH")),
              (15.0, k_item_hinlegen(60.0)), (15.3, k_hd_soll("geduckt halbhoch", "AS_BH_Crouch_PickUp_01_Seq_MH")), (16.3, lambda: pawn().un_crouch()),
-             (17.0, k_hd_bfl("Ash_Ufer_Fuellen")), (17.4, k_hd_soll("Ufer füllen", "AS_FillContainer_MH")), (18.5, None)]
+             (16.6, k_hd_still_start), (17.4, k_hd_still_soll(True)),
+             (17.6, k_hd_bfl("Ash_Ufer_Fuellen")), (18.0, k_hd_soll("Ufer füllen", "AS_FillContainer_MH")),
+             # S7even 15.10.: beim Füllen/Trinken am Ufer keine Bewegung – rechts halten darf die Figur nicht verschieben
+             (18.1, k_hd_still_start), (19.1, k_hd_still_soll()), (19.6, None)]
 
 
 if PART == "gegner_richtung_bew":

@@ -2512,6 +2512,8 @@ HANDLUNGEN = {
     "Ash_Aufheben_Duck_Hoch": ("AS_BH_Crouch_PickUp_01_Seq_MH", "DefaultSlot", 1.0, False),   # geduckt, Hand ~33 cm
 }
 HANDLUNGEN_WEG = ["Ash_Aufheben"]   # erste Fassung (HarvestGroundItem), ersetzt
+# S7even 15.10.: beim Füllen und Trinken am Ufer keine Bewegung -> Wurzelbewegung an (Weg 0): die Montage führt, WASD wirkt nicht
+HANDLUNGEN_STILL = {"AS_FillContainer_MH"}
 if PART == "handlungen":
     import csv as _csv, io as _io, os as _os, re as _re
     AL = unreal.AnimationLibrary
@@ -2527,6 +2529,8 @@ if PART == "handlungen":
         seq = unreal.load_asset(f"{MH}/{anim}")
         if seq.get_editor_property("enable_root_motion") and kanal == "UpperBody":
             seq.set_editor_property("enable_root_motion", False)
+        if anim in HANDLUNGEN_STILL and not seq.get_editor_property("enable_root_motion"):
+            seq.set_editor_property("enable_root_motion", True)
         if marke:
             # Wirk-Moment = Hand am nächsten am Kopf (Bissen/Schluck); ESRPG-Marke aus der alten Jess-Animation kopieren und dorthin legen
             L = seq.get_play_length()
