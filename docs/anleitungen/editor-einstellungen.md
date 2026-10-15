@@ -1429,6 +1429,14 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
 - **Blut-Decals** matter: `Vendor/BloodDecals/Materials/MI_Blood_*` → *Roughness_Mul* 2,5 (`Tools/treffer_material.py`, nach neuem Laden
   des Pakets wiederholen).
 
+### 43.15 Block-Bruch (15.10.)
+
+- **Spieler:** Reicht die Ausdauer im Block (von vorn) nicht mehr für einen Treffer, bricht die Deckung: Block aus, Treffer-Animation,
+  der Treffer geht durch, und **AshBlockBruch** Sekunden (0,8, `BP_AshPlayerCharacter` → *Ash|Combat*) lässt sich nicht blocken.
+- **Banditen:** Treffer gegen ihren Block werden gezählt (leicht 1, schwer = Schadens-Faktor); ab **3 innerhalb von 3 s** bricht die
+  Deckung – der Bandit taumelt AshBlockBruch Sekunden, und dieser Treffer geht durch. (Zähler `AC_AshBandit.BlockTreffer`.)
+- Bau: `Tools/add_kampf.mjs blockbruch`, dann `rueckstoss`; Prüfung `check_gasp_bewegung.py blockbruch_bew`.
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

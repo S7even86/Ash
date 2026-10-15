@@ -4,7 +4,7 @@ Auswahl von S7even aus dem Vorschlag „was braucht man noch“ (15.10. abends).
 (Taumeln/Umwerfen), harte Landung, Greifen/Werfen, Faust-Gegner-KI, Leerlauf-Varianten.
 
 ## A. Faustkampf – gehört noch zum Kapitel „waffenloser Kampf“
-1. **Block-Bruch** – Ausdauer beim Blocken leer → Deckung aufgerissen, kurzes Taumeln.
+1. ✅ **Block-Bruch** (15.10., §43.15) – Ausdauer beim Blocken leer → Deckung aufgerissen, kurzes Taumeln.
 2. **Kurzer Ausweichschritt in der Kampfhaltung** – schneller Seit-/Rückschritt statt Rolle (Crimson Desert).
 3. **Treffer-Reaktion je Richtung bei Gegnern** – Banditen zucken je nach Schlagseite (vorn/hinten/links/rechts).
 4. **Schwung-Töne und Stimme** – Wusch bei Schlag/Tritt; Kampf- und Schmerzlaute (Fab-Bibliothek: „Human Vocalizations“).

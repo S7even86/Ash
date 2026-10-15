@@ -345,6 +345,8 @@ if (STEPS.includes("schaden")) {
 }
 
 if (STEPS.includes("block")) {
+  await ensureVars(K, [["BlockGesperrtBis", "float"]]);
+  await compile(K, false);
   // Kampf Task 4: Strg = Blocken ohne Waffe. Eigener Rechner: Taste -> BlockTaste -> (ein Takt später) ServerBlockAn/Aus.
   // Server: BlockAn/BlockAus schalten AshSetBlockingMode (= ESRPG SetBlockingMode der Ash-Figur: Parier-Fenster) und Blockt.
   // Treffer prüft Ash CheckBlocking (Parieren/Block/Treffer); nach einer Parade (AshStagger) setzt AshPariert das Konter-Fenster.
@@ -359,7 +361,8 @@ if (STEPS.includes("block")) {
   ; Server: ohne Waffe (Stance COMMON), lebt, nicht im Wasser (dort taucht Strg)
   (bind ch ${FIG})
   (bind cm (Class|Character|GetCharacterMovement :self ch))
-  (if (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm)))
+  ; 15.10.: nach einem Block-Bruch BlockGesperrtBis kein neuer Block
+  (if (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm))) (>= ${NOW} ${V("BlockGesperrtBis")}))
            (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ch) (Utilities|Enum|BytetoEnumE_Stance 0)))
     (Variables|Default|SetBlockt true)
     (Variables|Default|SetHaltung true)
@@ -648,6 +651,34 @@ if (STEPS.includes("rueckstoss")) {
           (Class|BPAshEnemyWolf|AshTrefferFX :self (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object Ziel)))
         (:CastFailed)))))`);
   await compile(BFL, false);
+  // Block-Bruch der Banditen (Liste A1): Treffer gegen den Block zählen, ab 3 in 3 s Deckung brechen (Block aus + Taumeln)
+  if (!(await graphNames(BFL)).includes("AshBlockZaehlen")) {
+    await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshBlockZaehlen" });
+    const g = { refPath: `${BFL}:AshBlockZaehlen` };
+    await call("add_object_function_param", { graph: g, param_name: "Ziel", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+    await call("add_function_param", { graph: g, param_name: "Faktor", param_type: "float", input_param: true });
+    await call("add_function_param", { graph: g, param_name: "Sekunden", param_type: "float", input_param: true });
+  }
+  await writeFn(BFL, "AshBlockZaehlen", [], `(fn AshBlockZaehlen (Ziel Faktor Sekunden)
+  (Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentByClass :self Ziel :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C")
+    (:then
+      (bind ab (Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentByClass :self Ziel :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C")))
+      (bind h (Utilities|Casting|CastToBP_Character_Human :Object Ziel))
+      (bind jetzt (Utilities|Time|GetGameTimeinSeconds))
+      (bind alt (select (> (- jetzt (Class|ACAshBandit|GetBlockTrefferZeit :self ab)) 3.0) 0.0 (Class|ACAshBandit|GetBlockTreffer :self ab)))
+      ; Reihenfolge wichtig: Rechen-Knoten werden bei jeder Verwendung neu ausgewertet – erst Zähler speichern, dann Zeit, dann den
+      ; gespeicherten Wert prüfen (sonst rechnete die Prüfung mit dem schon erhöhten Zähler nochmal +1 – Bruch beim 2. Treffer)
+      (if (Class|BPCharacterBase|GetIsBlocking :self h)
+        (Class|ACAshBandit|SetBlockTreffer :self ab :BlockTreffer (+ alt Faktor))
+        (Class|ACAshBandit|SetBlockTrefferZeit :self ab :BlockTrefferZeit jetzt)
+        (if (>= (Class|ACAshBandit|GetBlockTreffer :self ab) 3.0)
+          (Class|ACAshBandit|SetBlockTreffer :self ab :BlockTreffer 0.0)
+          ; Deckung sofort weg: Wunsch (ShouldBlocking) und Zustand (IsBlocking) – sonst zählt dieser Treffer noch als geblockt
+          (Interactions|Combat|SetBlockingMode :self h :NewBlocking false)
+          (Class|BPCharacterBase|SetIsBlocking :self h :IsBlocking false)
+          (CallFunction|AshTaumeln :Ziel Ziel :Sekunden Sekunden))))
+    (:CastFailed)))`);
+  await compile(BFL, false);
   await writeFn(BFL, "AshRueckstoss", [], `(fn AshRueckstoss (DamageCauser HitInfo)
   (bind (b0 b1 t d hloc ip n inn pm ziel) (Collision|BreakHitResult HitInfo))
   (Utilities|Casting|CastToBP_AshPlayerCharacter :Object DamageCauser
@@ -658,6 +689,7 @@ if (STEPS.includes("rueckstoss")) {
           (bind z (Utilities|Casting|CastToCharacter :Object ziel))
           (bind kampf (Class|BPAshPlayerCharacter|GetAshKampf :self p))
           (CallFunction|AshTrefferFXAusloesen :Ziel z)
+          (CallFunction|AshBlockZaehlen :Ziel z :Faktor (Class|ACAshKampf|GetAshSchadenFaktor :self kampf) :Sekunden (Class|BPAshPlayerCharacter|GetAshBlockBruch :self p))
           (if (Class|BPAshPlayerCharacter|GetAshWummsAn :self p)
             ; S7even 15.10.: leichte Schläge (Faktor 1: Jab, Kombo, Schwert) nur AshRueckstossLeicht, sonst AshRueckstoss × Faktor
             (bind f (Class|ACAshKampf|GetAshSchadenFaktor :self kampf))
@@ -761,3 +793,61 @@ if (STEPS.includes("landen")) {
   await writeFn(K, "KameraTick", [], KAMERA_TICK);
   await compile(K, false);
 }
+
+// Knoten-Haken vorn in eine vorhandene Funktion einhängen (wie AshRueckstoss): Eingang -> Haken -> bisheriger erster Knoten.
+// pins: [[EingangsPin, HakenPin], …]. Wiederholbar (vorhandener Haken wird erkannt).
+async function hakenVorn(bp, fn, typeId, pins) {
+  const graph = { refPath: `${bp}:${fn}` };
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+  if (nodes.find(([, i]) => (i.type_id ?? "") === typeId)) { console.log(`ASH-KAMPF ${short(bp)}.${fn}: ${typeId} schon eingehängt`); return; }
+  const [entry, ei] = nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
+  const erster = (ei.output_pins.find(p => p.name === "then").connected_pins ?? [])[0];
+  const n = await call("create_node", { graph, type_id: typeId, pos: { x: 200, y: -400 } });
+  const ni = await info(n);
+  const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  const idx = (ps, name) => { const i = ps.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${ps.map(p => p.name)}`); return i; };
+  await call("break_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, "then")), input_pin: erster });
+  await call("connect_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, "then")), input_pin: pin(n, "in", idx(ni.input_pins, "execute")) });
+  await call("connect_pins", { output_pin: pin(n, "out", idx(ni.output_pins, "then")), input_pin: erster });
+  for (const [aus, ein] of pins) await call("connect_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, aus)), input_pin: pin(n, "in", idx(ni.input_pins, ein)) });
+  await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
+  console.log(`ASH-KAMPF ${short(bp)}.${fn}: ${typeId} vorn eingehängt`);
+}
+
+if (STEPS.includes("blockbruch")) {
+  // Block-Bruch (S7even 15.10., Liste A1). Spieler: im Block (von vorn) reicht die Ausdauer nicht mehr für den Treffer ->
+  // Deckung bricht: Block aus, Treffer-Animation, AshBlockBruch s kein neuer Block (BlockAn prüft BlockGesperrtBis); der Treffer geht
+  // durch (ESRPG). Haken vorn in BP_AshPlayerCharacter.CheckBlocking (wird von add_combat.mjs neu geschrieben -> danach hier wiederholen).
+  // Banditen: Treffer gegen ihren Block zählen (leicht 1, schwer Schadens-Faktor) – ab 3 in 3 s bricht die Deckung (Taumeln wie
+  // AshTaumeln, Block aus) und dieser Treffer geht durch; gezählt in BFL_AshWorld.AshRueckstoss (Treffer-Haken der Banditen).
+  await ensureVars(CH, [["AshBlockBruch", "float", { category: "Ash|Combat" }]]);
+  await compile(CH, false);
+  await writeFn(K, "BlockBruch", [], `(fn BlockBruch ()
+  ; Server: Deckung bricht
+  (CallFunction|BlockAus)
+  (Variables|Default|SetBlockGesperrtBis (+ ${NOW} (Class|BPAshPlayerCharacter|GetAshBlockBruch :self ${V("AshFigur")})))
+  (bind (gefunden pd) (Interactions|Base|FindInteractionPlayData :self ${FIG} :InteractionHandle (Class|BPCharacterPlayer|GetDefaultHitReactionAnim :self ${FIG})))
+  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData pd))
+  (if gefunden
+    (Interactions|Base|TryPlayMontageorAnimation :self ${FIG} :MontagePlayData montage :AnimationPlayData anim)))`);
+  await compile(K, false);
+  if (!(await graphNames(CH)).includes("AshBlockBruchPruefen")) {
+    await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "AshBlockBruchPruefen" });
+    await call("add_object_function_param", { graph: { refPath: `${CH}:AshBlockBruchPruefen` }, param_name: "DamageCauser", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+  }
+  await writeFn(CH, "AshBlockBruchPruefen", [], `(fn AshBlockBruchPruefen (DamageCauser)
+  ; Server, vor ESRPGs Block-Prüfung: im Block, von vorn, Treffer einer Figur, Ausdauer reicht nicht -> Block-Bruch
+  (bind vorn (<= (CallFunction|AshAngleTo :Other DamageCauser) (* 0.5 (Variables|Ash|Combat|GetBlockConeDegrees))))
+  (bind figur (Utilities|ClassIsChildOf (Utilities|GetClass DamageCauser) "/Script/Engine.Pawn"))
+  (if (and (and (Variables|State|Interactions|GetShouldBlocking) (and vorn figur)) (< (Variables|State|Energy|GetEnergy) (Variables|Ash|Combat|GetBlockStaminaCost)))
+    (Class|ACAshKampf|BlockBruch :self (Variables|Default|GetAshKampf))))`);
+  await compile(CH, false);
+  await hakenVorn(CH, "CheckBlocking", "CallFunction|AshBlockBruchPruefen", [["DamageCauser", "DamageCauser"]]);
+  // Banditen: Zähler am Bandit-Bauteil
+  const AB = "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit";
+  await ensureVars(AB, [["BlockTreffer", "float"], ["BlockTrefferZeit", "float"]]);
+  await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
+}
+

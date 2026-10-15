@@ -1928,6 +1928,67 @@ if PART == "landen_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.5, k_sprung), (9.6, k_sprung_soll), (9.8, None)]
 
 
+# ---- Block-Bruch (Liste A1, 15.10.): Spieler ohne Ausdauer im Block -> Deckung bricht; Bandit nach 3 Treffern gegen den Block
+def k_bruch_soll(name, blockt_soll, gesperrt):
+    def fn():
+        bt = k_bt()
+        rest = bt.get_editor_property("BlockGesperrtBis") - unreal.GameplayStatics.get_time_seconds(world())
+        b = bt.get_editor_property("Blockt")
+        print(f"{TAG} Block-Bruch {name}: Blockt {b}, gesperrt noch {rest:.2f} s")
+        if b != blockt_soll:
+            err(f"Block-Bruch {name}: Blockt {b} statt {blockt_soll}")
+        if gesperrt and not 0.3 <= rest <= 0.85:
+            err(f"Block-Bruch {name}: Sperre {rest:.2f} s (soll bis 0,8 s)")
+    return fn
+
+
+def k_bandit_vor():
+    pl, z = pawn(), k_stoss_ziel()
+    d = z.get_actor_location() - pl.get_actor_location()
+    d.z = 0.0
+    pl.set_actor_location(z.get_actor_location() - d.normal() * 110.0 + unreal.Vector(0, 0, 5), False, True)
+    rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=unreal.MathLibrary.make_rot_from_x(d).yaw)
+    pl.get_controller().set_control_rotation(rot)
+    pl.set_actor_rotation(rot, False)
+    pl.call_method("ChangeEnergy", (1000.0, False))
+    # Blocken über ESRPG (Variablen sind von außen gesperrt): Wunsch + Zustand IsBlocking (E_InteractionState 3)
+    z.call_method("SetBlockingMode", (True,))
+    cdo = unreal.get_default_object(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/AnimNotifyes/BP_NotifyState_InteractionState").generated_class())
+    E = None
+    for k in ("InteractionState", "NewState", "Selection", "State"):
+        try:
+            E = type(cdo.get_editor_property(k))
+            break
+        except Exception:
+            pass
+    z.call_method("SetInteractionState", (next(m for m in E if m.value == 3), True))
+
+
+def k_bandit_bruch_soll(nach, soll_bricht):
+    def fn():
+        z = k_stoss_ziel()
+        ab = z.get_component_by_class(unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBandit").generated_class())
+        taumel = ab.get_editor_property("StaggerUntil") - unreal.GameplayStatics.get_time_seconds(world())
+        blockt = z.get_editor_property("IsBlocking")
+        print(f"{TAG} Bandit-Block nach {nach}: Schläge bisher {st.get('ks', [])}, Faktor {k_bt().get_editor_property('AshSchadenFaktor'):.2f}")
+        print(f"{TAG} Bandit-Block nach {nach} Jab(s): blockt {blockt}, Zähler {ab.get_editor_property('BlockTreffer'):.1f}, taumelt noch {taumel:.2f} s")
+        if soll_bricht and (blockt or taumel < 0.2):
+            err(f"Bandit-Block-Bruch nach {nach} Jabs: blockt {blockt}, taumelt {taumel:.2f} s")
+        if not soll_bricht and not blockt:
+            err(f"Bandit-Block nach {nach} Jab(s) schon gebrochen")
+    return fn
+
+
+if PART == "blockbruch_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_vor_puppe), (7.1, k_block(True)), (7.3, k_ausdauer(2)), (7.5, k_treffer),
+             (7.6, k_treffer_soll("Block ohne Ausdauer", True, 0.0, False)), (7.65, k_bruch_soll("nach Treffer", False, True)),
+             (7.8, k_block(True)), (7.9, k_bruch_soll("Block während Sperre", False, False)), (7.95, k_block(False)),
+             (8.6, k_block(True)), (8.7, k_bruch_soll("Block nach der Sperre", True, False)), (8.8, k_block(False)),
+             (9.5, k_bandit_vor), (9.6, k_ruf("Leicht"))] + k_proben(9.6, 12.3) + [ (10.5, k_bandit_bruch_soll(1, False)), (10.6, k_ruf("Leicht")),
+             (11.5, k_bandit_bruch_soll(2, False)), (11.6, k_ruf("Leicht")), (12.4, k_bandit_bruch_soll(3, True)), (12.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)

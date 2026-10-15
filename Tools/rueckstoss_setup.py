@@ -3,9 +3,10 @@ Aufruf nach `node Tools/add_kampf.mjs schaden rueckstoss`:  ue_remote.py "G:/Gam
 import unreal
 
 RUECKSTOSS = 40.0        # cm × Schadens-Faktor für schwere Schläge (Lauf 52, Tritte 72, Konter 80)
+BLOCKBRUCH = 0.8         # s ohne Block nach Block-Bruch (Spieler) bzw. Taumeln des Banditen (Liste A1)
 TAUMELN = 0.6            # s ohne KI nach schwerem Treffer (Tritte, Lauf, Konter), dazu immer Treffer-Animation
 RUECKSTOSS_LEICHT = 20.0  # cm für leichte Schläge (Jab, Kombo, Schwert) – S7even 15.10. „bissl verringern“
-TEILE = ["/Game/Ash/Characters/Player/BP_AshPlayerCharacter", "/Game/Ash/Core/BFL_AshWorld", "/Game/Ash/Systems/Combat/AC_AshKampf",
+TEILE = ["/Game/Ash/Characters/Player/BP_AshPlayerCharacter", "/Game/Ash/Core/BFL_AshWorld", "/Game/Ash/Systems/Combat/AC_AshKampf", "/Game/Ash/Systems/Combat/AC_AshBandit",
          "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base", "/Game/Ash/Characters/Enemies/BP_AshEnemy_Wolf"]
 if unreal.EditorLevelLibrary.get_pie_worlds(False):
     raise RuntimeError("Play läuft – erst beenden")
@@ -15,6 +16,7 @@ cdo.set_editor_property("AshWummsAn", True)
 cdo.set_editor_property("AshRueckstoss", RUECKSTOSS)
 cdo.set_editor_property("AshRueckstossLeicht", RUECKSTOSS_LEICHT)
 cdo.set_editor_property("AshTaumeln", TAUMELN)
+cdo.set_editor_property("AshBlockBruch", BLOCKBRUCH)
 for p in TEILE:
     bp = unreal.load_asset(p)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
