@@ -1414,7 +1414,20 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
   (Claude kopiert ihn mit seinen Materialien/Texturen).
 - **Ort:** Brusthöhe, 25 cm vor dem Gegner; Sprührichtung vom Angreifer weg.
 - Bau: `Tools/add_kampf.mjs trefferfx` (danach `rueckstoss`), Ereignis **AshTrefferFX** = *Multicast* (`Tools/ash_rpc.mjs … --multicast`).
-- Bäume, Steine, Erz: weiter ESRPGs eigene Effekte. Treffer-Töne je Material folgen.
+- Beim Block zusätzlich ein **Klingen-Klirren** (zufällig eins von drei aus *Realistic Sword Sound Effects*, `Vendor/RealisticSwordSoundEffects`).
+- Bäume, Steine, Erz: weiter ESRPGs eigene Effekte.
+
+### 43.14 Treffer-Töne, Schritte, Landen (15.10.)
+
+- **Treffer-Ton** wählt ESRPG nach getroffener Oberfläche: mit Gegenstand aus `DT_Items` (Spalte *Sounds*, `Impact_Flesh/Rock/Wood/Grass`),
+  mit leeren Händen aus `BP_AshPlayerCharacter` → *HandsImpactSounds* (Fleisch = GASP-Faustschlag, Stein = Knochen auf Stein;
+  `Tools/treffer_toene.py`). Wolf und Bandit sind am ganzen Körper *PM_Flesh* (vorher nur die Kapsel – Wolf-Treffer klangen nach Holz).
+- **Schritte**: `BP_Notify_Footstep` in den Lauf-Animationen → `DT_FootstepPresets` (Gangart × Untergrund: Gras, Sand, Stein, Holz,
+  Wasser). **Metall** gibt es dort nicht – dafür braucht es Metall-Schritt-Töne (Kauf) und einen neuen Untergrund-Typ.
+- **Landen**: Marke *Land* (Spur `AshLanden`) in den sechs `AS_*_Land_*`-Animationen (`Tools/lande_schritte.py`) – Ton je Untergrund aus
+  `Audio/Sounds/Footsteps/Land/…`.
+- **Blut-Decals** matter: `Vendor/BloodDecals/Materials/MI_Blood_*` → *Roughness_Mul* 2,5 (`Tools/treffer_material.py`, nach neuem Laden
+  des Pakets wiederholen).
 
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 

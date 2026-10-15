@@ -697,12 +697,21 @@ if (STEPS.includes("trefferfx")) {
   // Vor „rueckstoss“ laufen lassen (AshRueckstoss ruft AshTrefferFX über BFL_AshWorld.AshTrefferFXAusloesen).
   const EN = "/Game/Ash/Characters/Enemies";
   const VFX = "/Game/Vendor/Realistic_Starter_VFX_Pack_Vol2/Particles";
+  const KLIRR = "/Game/Vendor/RealisticSwordSoundEffects/Cues/Sword_Attack/Sword_Attack_";
   for (const bp of [`${EN}/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base`, `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf`]) {
     await writeFn(bp, "AshTrefferFXSpielen", [], `(fn AshTrefferFXSpielen ()
   (bind ort (+ (Transformation|GetActorLocation) (+ (* (Transformation|GetActorForwardVector) 25.0) (Math|Vector|MakeVector 0.0 0.0 30.0))))
   (bind rot (Math|Rotator|MakeRotfromX (* (Transformation|GetActorForwardVector) -1.0)))
+  (bind klirr (Math|Random|RandomIntegerinRange 0 2))
   (if (Variables|State|Interactions|GetIsBlocking)
     (Effects|SpawnEmitteratLocation :EmitterTemplate "${VFX}/Sparks/P_Sparks_E.P_Sparks_E" :Location ort :Rotation rot)
+    ; 15.10.: Klingen-Klirren beim Block (Realistic Sword Sound Effects, zufällig eins von drei)
+    (if (== klirr 0)
+      (Audio|PlaySoundatLocation :Sound "${KLIRR}3_Cue.Sword_Attack_3_Cue" :Location ort)
+      (elif (== klirr 1)
+        (Audio|PlaySoundatLocation :Sound "${KLIRR}7_Cue.Sword_Attack_7_Cue" :Location ort)
+        (else
+          (Audio|PlaySoundatLocation :Sound "${KLIRR}11_Cue.Sword_Attack_11_Cue" :Location ort))))
     (else
       (Effects|SpawnEmitteratLocation :EmitterTemplate "${VFX}/Blood/P_Blood_Splat_Cone.P_Blood_Splat_Cone" :Location ort :Rotation rot))))`);
     await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
