@@ -1039,13 +1039,16 @@ if PART == "sitzen_abp":
     # nach Höhe im Graphen = Phase 1–4; gelöschte Knoten sieht Python noch (Rückgängig-Speicher) – sie liegen auf denselben Höhen und
     # bekommen dieselbe Animation (wirkungslos)
     evs = anim_nodes(abp, unreal.AnimGraphNode_SequenceEvaluator)
-    ys = sorted({n.get_node_pos().y for n in evs})
-    if len(ys) != 4:
-        fail(f"Sitzen: {len(ys)} Abspieler-Höhen statt 4")
-    for n in evs:
-        node = n.get_editor_property("node")
-        node.set_editor_property("sequence", unreal.load_asset(f"{MH}/{SITZ_ANIMS[ys.index(n.get_node_pos().y)]}"))
-        n.set_editor_property("node", node)
+    # 15.10.: zwei Ketten (alter Kanal x=-700, GASP-Kanal x=-2400, bewegung_abp.mjs sitzen_gasp) – je Spalte 4 Höhen
+    for x in (-700, -2400):   # andere Abspieler im Graphen (GASP) liegen woanders und bleiben unberührt
+        spalte = [n for n in evs if n.get_node_pos().x == x]
+        ys = sorted({n.get_node_pos().y for n in spalte})
+        if len(ys) != 4:
+            fail(f"Sitzen: Spalte x={x}: {len(ys)} Abspieler-Höhen statt 4")
+        for n in spalte:
+            node = n.get_editor_property("node")
+            node.set_editor_property("sequence", unreal.load_asset(f"{MH}/{SITZ_ANIMS[ys.index(n.get_node_pos().y)]}"))
+            n.set_editor_property("node", node)
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "sitzen_abp", sorted({(n.get_node_pos().y, n.get_editor_property("node").get_editor_property("sequence").get_name()) for n in evs}))
