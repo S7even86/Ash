@@ -17,6 +17,8 @@ herausgenommen. Jede Haltung kommt in das Kapitel, zu dem ihr Zustand gehört:
 ## Ausdauer-Management (neues Kapitel, Inhalt noch zu besprechen)
 Nur gesammelt, nichts entschieden: Erschöpfungs-Haltung, Schnaufen (Human Vocalizations hat `breathing`-Laute), langsamere Erholung
 nach Sprint/Kampf, Sprint/Ausweichen erst nach kurzer Pause wieder voll. Fragerunde mit S7even, bevor gebaut wird.
+Aus Kapitel Werkzeuge (S7even 15.10.): **Ausdauer pro Werkzeug-Hieb** (Beil, Spitzhacke …, auch Hieb ins Leere) hier festlegen –
+bis dahin bleibt der heutige Wert.
 
 ## Verletzungen (Konzept v1 §2.7)
 Blutung (Verband), Wunde (−Max-Leben, Salbe + Zeit), Bruch (langsamer, Schiene + Ruhe) – Haltung je Zustand. Eigene Fragerunde.
