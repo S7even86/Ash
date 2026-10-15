@@ -887,6 +887,8 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   Aufstehen); Längen 1,4 / 1,4 / 2,17 / 1,75 s stehen in `AshUpdate` (bei anderer Animation dort mit anpassen).
   Seit dem GASP-Umbau gibt es die vier Knoten **zweimal** (alter Kanal und GASP-Kanal, `bewegung_abp.mjs sitzen_gasp`, S7even 15.10.:
   „Sitzen geht nicht mehr“) – Animation tauschen: `bewegung_setup.py` SITZ_ANIMS, dann `sitzen_abp` (setzt beide).
+  Die Weichen Hocke/Schleife/Ende und der Rückweg zur Bewegung wechseln **ohne Überblendung** (`sitzen_blend`) – die vier
+  Animationen teilen sich eine Zeit, eine Überblendung zeigte kurz den Stand (S7even 15.10.). Prüfung `sitzen_verlauf_bew`.
 - **Hinrichtungen/Schleichangriff:** Wehrlos-Grenze 25 % und Dauer 4 s stehen in `Tools/add_bandit.mjs` (`WehrlosPruefen`), Abstände
   (100/90/80 cm), Suchweite 1,7 m und Blickwinkel in `Tools/bewegung_abp.mjs` Schritt `hinrichtung`; Animationen tauschen: Spieler über
   `AKTIONEN` (Zeilen `Attack_<Waffe>_ExecVorn/_ExecHinten/_Schleich`), Gegner in `bewegung_setup.py` `GEGNER_ZEILEN` → `bandit_zeilen`.

@@ -1144,7 +1144,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1644,6 +1644,26 @@ if (step === "sitzen_gasp") {
   await link(an[0], an[1], an[1].output_pins[0].name, slot, sli, "Source");
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
   console.log("ASH-BEW sitzen_gasp: Sitz-Kette vor", slot.refPath.split(".").pop(), "– Animationen setzt bewegung_setup.py sitzen_abp");
+}
+// S7even 15.10. „beim Hinsetzen/Aufstehen steht er ganz kurz“: alle 4 Sitz-Abspieler lesen dieselbe Zeit (AshSitzAnimZeit) – beim
+// Phasenwechsel blendete die Weiche 0,1 s die alte Animation mit der neuen Zeit (Hinsetzen bei 0 s = Stand) ein. Innere Weichen
+// (Hocke/Schleife/Ende) ohne Überblendung; die Weiche AshSitzAn (Bewegung <-> Sitzen) blendet weiter. Beide Ketten, wiederholbar.
+if (step === "sitzen_blend") {
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  let k = 0;
+  for (const n of await call("find_nodes", { graph, title: "" })) {
+    if (!/BlendListByBool/.test(n.refPath)) continue;
+    const i = await info(n);
+    const f = i.input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+    const ft = f ? (await info(f)).type_id : "";
+    // Weiche AshSitzAn: hinein (BlendTime_0, Sitz-Kette) weich, zurück zur Bewegung (BlendTime_1) sofort – sonst blendete sie 0,1 s die
+    // innere Kette aus, die beim Ende schon auf „Hinsetzen“ (sitzend) zurückgesprungen war (Becken 13 cm für ein Bild)
+    const zeiten = /GetAshSitz(Hocke|Schleife|Ende)$/.test(ft) ? ["BlendTime_0", "BlendTime_1"] : /GetAshSitzAn$/.test(ft) ? ["BlendTime_1"] : [];
+    for (const b of zeiten) await call("set_pin_value", { pin: pin(n, "in", idx(i.input_pins, b)), value: "0.000000" });
+    if (zeiten.length) k++;
+  }
+  await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
+  console.log("ASH-BEW sitzen_blend: Sitz-Weichen angepasst:", k);
 }
 // Banditen wehrlos (Handtest 2 Task 9b): schreibt NUR SpieleZeile, WehrlosPruefen/-Schleife/-Ende und FleeTick in AC_AshBandit – die Texte
 // stehen in Tools/add_bandit.mjs (Quelle; ein kompletter Lauf dort würde spätere Änderungen an der Komponente überschreiben)

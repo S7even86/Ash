@@ -2831,6 +2831,38 @@ if PART == "sitzen_bew":   # Handtest 12.10. Punkt 8: X setzt hin (Sitz-Schleife
              (23.6, sitz_end), (24.0, None)]
 
 
+# S7even 15.10.: „beim Hinsetzen und Aufstehen steht er ganz kurz wieder“ – Beckenhöhe + Phase 30× je s; ein Sprung nach oben mitten im
+# Ablauf (Becken über 70 cm zwischen zwei tiefen Werten) = Stand-Blitz
+def sitz_probe(teil):
+    def fn():
+        p = pawn()
+        body = p.get_editor_property("mesh")
+        ai = body.get_anim_instance()
+        boden = p.get_actor_location().z - p.get_editor_property("capsule_component").get_scaled_capsule_half_height()
+        st.setdefault("sv_" + teil, []).append((round(st["t"], 3), ai.get_editor_property("AshSitzPhase"), round(body.get_socket_location("pelvis").z - boden)))
+    return fn
+
+
+def sitz_verlauf_soll(teil):
+    def fn():
+        v = st.pop("sv_" + teil, [])
+        print(f"{TAG} Sitz-Verlauf {teil} ab {v[0][0] if v else 0:.2f} s, je 1/30 s – Phase: {''.join(str(x[1]) for x in v)}")
+        print(f"{TAG} Sitz-Verlauf {teil} Becken: {' '.join(str(x[2]) for x in v)}")
+        h = [x[2] for x in v]
+        tief = [i for i, x in enumerate(h) if x < 60]
+        if tief:
+            for i in range(tief[0], tief[-1]):
+                if h[i] > 70:
+                    err(f"Sitz-Verlauf {teil}: Stand-Blitz bei t={v[i][0]} (Phase {v[i][1]}, Becken {h[i]} cm)")
+                    break
+    return fn
+
+
+if PART == "sitzen_verlauf_bew":
+    STEPS = [(6.0, setup), (7.0, sitz_x)] + [(7.0 + i / 30.0, sitz_probe("hinsetzen")) for i in range(1, 75)] + [(9.6, sitz_verlauf_soll("hinsetzen")),
+             (10.0, lambda: pawn().call_method("AshAufstehen"))] + [(10.0 + i / 30.0, sitz_probe("aufstehen")) for i in range(1, 60)] +             [(12.1, sitz_verlauf_soll("aufstehen")), (12.5, None)]
+
+
 def bandit(label="Kampf_Bandit_A"):
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if a.get_actor_label() == label), None)
 
