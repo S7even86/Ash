@@ -1335,6 +1335,8 @@ HOLSTER = "/Game/Ash/Systems/Combat/AC_AshHolster"
 ART = {}
 exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read().split("exec(open(")[0])   # liefert HAND (ohne Bau-Plan)
 for _n, _h in HAND.items():
+    if _h["rows"][0][len("Ash_U_"):].startswith(("Tool_", "Ash_Knife")):
+        continue   # Werkzeuge nie an der Halterung, nur Waffen (S7even 15.10., Plan 2026-10-15-werkzeuge Task 1)
     _k = _h["bp"].split("/")[-1] + "_C"
     ART[_k] = 3 if _n == "Torch" else 2 if any(w in _n.lower() for w in ("bow", "spear", "shovel", "hoe", "battleaxe")) else 1   # klein: „Longbow“; Kampfaxt ~1,5 m -> Rücken
 # Stellknopf: Lage der Hüft-Halterungen (gedachte rechte Hand) im Komponenten-Raum relativ zum Becken, cm; +X = links, +Y = vorn
@@ -1417,8 +1419,10 @@ if PART == "halterung_pruefen":
         if d > (60 if s.get_name().startswith("Bow_") else 45):   # Bogen: Hand über der Schulter, Bogenmitte hängt tiefer
             fail(f"{s.get_name()}: Hand im Griff-Moment {d:.0f} cm vom oberen Rücken (Halterung nicht erreicht)")
     art = dict(zip(cdo.get_editor_property("ArtNamen"), cdo.get_editor_property("ArtWerte")))
-    for k, v in (("BP_AshSword_C", 1), ("BP_AshWoodenSpear_C", 2), ("BP_AshTorch_C", 3), ("BP_AshBow_C", 4), ("BP_AshStoneHatchet_C", 1),
-                 ("BP_AshLongbow_C", 4), ("BP_AshHunterBow_C", 4), ("BP_AshSteelHoe_C", 2), ("BP_AshIronKnife_C", 1)):
+    # Werkzeuge (Plan 2026-10-15-werkzeuge, S7even 15.10.): nie an der Halterung -> keine Art (None)
+    for k, v in (("BP_AshSword_C", 1), ("BP_AshWoodenSpear_C", 2), ("BP_AshTorch_C", 3), ("BP_AshBow_C", 4), ("BP_AshStoneHatchet_C", None),
+                 ("BP_AshLongbow_C", 4), ("BP_AshHunterBow_C", 4), ("BP_AshSteelHoe_C", None), ("BP_AshIronKnife_C", None),
+                 ("BP_AshSharpStone_C", None), ("BP_AshSteelPickaxe_C", None), ("BP_AshMallet_C", None), ("BP_AshBattleAxe_C", 2)):
         if art.get(k) != v:
             fail(f"Art {k} = {art.get(k)} statt {v}")
     if len(cdo.get_editor_property("SlotPose")) != 4:

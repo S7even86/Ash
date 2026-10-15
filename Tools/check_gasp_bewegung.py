@@ -3641,12 +3641,12 @@ def aus_leiste(item):
 
 if PART == "halter_belegung_bew":   # Task 2: Belegung auf dem Server (Hüfte links = zuletzt, bisherige nach rechts, Rücken, Fackel nie, Abgleich)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.9, hand_mesh("schwert")), (8.0, reselect("Weapon_Sword")), (9.6, slots_sind("Schwert weg", ["schwert", None, None])),
-             (9.7, equip("Tool_StoneHatchet")), (11.1, hand_mesh("beil")), (11.2, reselect("Tool_StoneHatchet")), (12.8, slots_sind("Beil weg", ["beil", "schwert", None])),
-             (12.9, equip("Weapon_WoodenSpear")), (14.3, hand_mesh("speer")), (14.4, reselect("Weapon_WoodenSpear")), (16.0, slots_sind("Speer weg", ["beil", "schwert", "speer"])),
-             (16.1, equip("Weapon_Torch")), (17.6, reselect("Weapon_Torch")), (19.2, slots_sind("Fackel weg", ["beil", "schwert", "speer"])),
-             (19.3, aus_leiste("Weapon_Sword")), (20.3, slots_sind("Schwert aus der Leiste", ["beil", None, "speer"])),
+             (9.7, equip("Tool_StoneHatchet")), (11.1, hand_mesh("beil")), (11.2, reselect("Tool_StoneHatchet")), (12.8, slots_sind("Beil weg (Werkzeug nie am Körper)", ["schwert", None, None])),
+             (12.9, equip("Weapon_WoodenSpear")), (14.3, hand_mesh("speer")), (14.4, reselect("Weapon_WoodenSpear")), (16.0, slots_sind("Speer weg", ["schwert", None, "speer"])),
+             (16.1, equip("Weapon_Torch")), (17.6, reselect("Weapon_Torch")), (19.2, slots_sind("Fackel weg", ["schwert", None, "speer"])),
+             (19.3, aus_leiste("Weapon_Sword")), (20.3, slots_sind("Schwert aus der Leiste", [None, None, "speer"])),
              # Review 13.10.: Waffe IN DER HAND aus der Leiste nehmen, dann wegstecken -> sie kommt nicht an den Körper und schiebt nichts herunter
-             (20.4, equip("Weapon_Sword")), (22.0, aus_leiste("Weapon_Sword")), (22.4, reselect("")), (24.0, slots_sind("Schwert in der Hand aus der Leiste", ["beil", None, "speer"])),
+             (20.4, equip("Weapon_Sword")), (22.0, aus_leiste("Weapon_Sword")), (22.4, reselect("")), (24.0, slots_sind("Schwert in der Hand aus der Leiste", [None, None, "speer"])),
              (24.2, None)]
 
 def halter_probe():
@@ -3763,15 +3763,15 @@ if PART == "halter_wechsel_bew":   # Task 3: Schwert -> Speer: wegstecken, dann 
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, reselect("Weapon_WoodenSpear")), (9.6, equip("Weapon_Sword")), (11.2, hand_mesh("schwert")),
              (11.3, halter_start("Schwert->Speer")), (11.3, reselect("Weapon_WoodenSpear"))] + probes(11.3, 1.9) + [(13.25, halter_auswerten(chk_wechsel)), (13.4, None)]
     STEPS.sort(key=lambda x: x[0])
-if PART == "halter_werkzeug_bew":   # Task 3: Beil (Hüfte) und Bogen (Rücken) bekommen die Zieh-Bewegung
-    STEPS = [(6.0, setup), (6.2, halter_start("Beil ziehen")), (6.2, equip("Tool_StoneHatchet"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
-             (7.8, reselect("Tool_StoneHatchet")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \
+if PART == "halter_werkzeug_bew":   # Task 3: Schwert (Hüfte; Werkzeuge seit 15.10. nie am Körper) und Bogen (Rücken) bekommen die Zieh-Bewegung
+    STEPS = [(6.0, setup), (6.2, halter_start("Schwert ziehen")), (6.2, equip("Weapon_Sword"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
+             (7.8, reselect("Weapon_Sword")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \
             [(10.95, halter_auswerten(chk_montage("AS_Equip_BH-To-2H_Seq_MH"))), (11.1, None)]
     STEPS.sort(key=lambda x: x[0])
 if PART == "halter_doppelt_bew":   # Review Focus: Wechsel während eines Wechsels; Rolle mitten im Ziehen -> Waffe am Ende sichtbar
-    STEPS = [(6.0, setup), (6.2, equip("Weapon_WoodenSpear")), (6.3, equip("Tool_StoneHatchet")), (6.5, equip("Weapon_Sword")), (8.0, halter_start("schnell hintereinander")),
-             (8.0, reselect("Weapon_WoodenSpear")), (8.3, reselect("Tool_StoneHatchet"))] + probes(8.0, 2.6) + [(10.65, halter_auswerten(chk_ende_sichtbar("BP_AshStoneHatchet_C"))),
-             (10.7, reselect("Tool_StoneHatchet")), (12.3, halter_start("Rolle beim Ziehen")), (12.3, reselect("Weapon_Sword")), (12.5, roll)] + probes(12.3, 2.4) + \
+    STEPS = [(6.0, setup), (6.2, equip("Weapon_WoodenSpear")), (6.3, equip("Weapon_Torch")), (6.5, equip("Weapon_Sword")), (8.0, halter_start("schnell hintereinander")),
+             (8.0, reselect("Weapon_WoodenSpear")), (8.3, reselect("Weapon_Torch"))] + probes(8.0, 2.6) + [(10.65, halter_auswerten(chk_ende_sichtbar("BP_AshTorch_C"))),
+             (10.7, reselect("Weapon_Torch")), (12.3, halter_start("Rolle beim Ziehen")), (12.3, reselect("Weapon_Sword")), (12.5, roll)] + probes(12.3, 2.4) + \
             [(14.75, halter_auswerten(chk_ende_sichtbar("BP_AshSword_C"))), (14.9, None)]
     STEPS.sort(key=lambda x: x[0])
 
@@ -3813,15 +3813,15 @@ def halter_schuss():
 
 
 if PART == "halter_bild_bew":   # 13.10.: wie hängen Schwert/Beil (Hüfte) und Speer/Bogen (Rücken) – Kontrollbilder
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Tool_StoneHatchet")), (11.1, reselect("Tool_StoneHatchet")),
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Weapon_Sword_Gut")), (11.1, reselect("Weapon_Sword_Gut")),
              (12.7, equip("Weapon_WoodenSpear")), (14.2, reselect("Weapon_WoodenSpear")),
              (15.8, halter_bild("hinten", 0.0)), (16.4, halter_schuss), (16.8, halter_bild("links", 90.0)), (17.4, halter_schuss),
              (17.8, halter_bild("vorn", 180.0)), (18.4, halter_schuss), (18.8, halter_bild("rechts", -90.0)), (19.4, halter_schuss),
              (19.8, equip("Weapon_Bow")), (21.3, reselect("Weapon_Bow")), (22.9, halter_bild("bogen hinten", 0.0)), (23.5, halter_schuss),
              (23.9, halter_bild("bogen links", 90.0)), (24.5, halter_schuss), (25.0, None)]
 def halter_drei():
-    # alle drei Plätze belegen: Schwert (wandert nach rechts), Steinbeil (links), Speer (Rücken)
-    return [(6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Tool_StoneHatchet")), (11.1, reselect("Tool_StoneHatchet")),
+    # alle drei Plätze belegen: Schwert (wandert nach rechts), gutes Schwert (links; Werkzeuge seit 15.10. nie am Körper), Speer (Rücken)
+    return [(6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Weapon_Sword_Gut")), (11.1, reselect("Weapon_Sword_Gut")),
             (12.7, equip("Weapon_WoodenSpear")), (14.2, reselect("Weapon_WoodenSpear"))]
 
 
@@ -4240,7 +4240,7 @@ if PART == "halter_haltung_bew":   # Referenz waffen-am-koerper-ohne-durchdringe
             [(25.0, lambda: pawn().call_method("AshAufstehen")), (27.0, halter_bild("rolle links", 90.0)), (27.3, roll), (27.75, halter_schuss), (28.5, None)]
     STEPS.sort(key=lambda x: x[0])
 if PART == "halter_rechts_bew":   # Task 4: Ziehen von der rechten und linken Hüfte -> Hand per IK an der Halterung
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Tool_StoneHatchet")), (11.1, reselect("Tool_StoneHatchet")),
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword")), (9.6, equip("Weapon_Sword_Gut")), (11.1, reselect("Weapon_Sword_Gut")),
              (12.7, halter_start("rechts")), (12.7, reselect("Weapon_Sword"))] + [(12.7 + i / 30.0, ik_probe(1)) for i in range(30)] + [(13.75, ik_end("Ziehen rechte Hüfte")),
              (14.2, reselect("Weapon_Sword")), (15.8, halter_start("links")), (15.8, reselect("Weapon_Sword"))] + [(15.8 + i / 30.0, ik_probe(0)) for i in range(30)] + \
             [(16.85, ik_end("Ziehen linke Hüfte")), (17.0, None)]
