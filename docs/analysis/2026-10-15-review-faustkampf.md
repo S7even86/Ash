@@ -36,7 +36,8 @@ die Play-Prüfungen laufen erst, wenn S7even am PC ist (Regel: kein Play bei aus
 | 22 | Prüfungen umgehen echte Eingabewege (R halten, Strg im Wasser) | Handtest deckt es ab; eigene Eingabe-Prüfung später |
 | 23 | Blutlache hängt am unzuverlässigen Multicast | beim Gast fehlt dann höchstens die Lache – Freundes-Test beobachten |
 
-## Play-Prüfungen, die noch laufen müssen
+## Play-Prüfungen (15.10. abends, S7even am PC)
 
-`schritte8_bew`, `rollen8_bew`, `faust_kombo_bew`, `ausholen_bew`, `faust_block_bew`, `blockbruch_bew`, `kamera_stoss_bew`,
-`standfest_bew`, `gegner_richtung_bew`, `blut_bew`, `stimme_bew` – dann Handtest-Seite.
+Alle 11 PASSED: `stimme_bew` (nach Prüf-Korrektur: Feld StimmeLetzte), `blut_bew`, `standfest_bew`, `gegner_richtung_bew`,
+`kamera_stoss_bew`, `schritte8_bew`, `blockbruch_bew`, `faust_block_bew`, `rollen8_bew`, `faust_kombo_bew`, `ausholen_bew`.
+Offen: Handtest-Seite https://claude.ai/artifact/B77z8y4NMEfDoyKg43uWLG.

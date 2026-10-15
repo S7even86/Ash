@@ -1083,11 +1083,12 @@ if (STEPS.includes("stimme")) {
     await call("compile_blueprint", { blueprint: { refPath: EN }, warnings_as_errors: false });
   }
   // Spieler: StimmeTick/StimmeSpielen in AC_AshKampf
-  await ensureVars(K, [["StimmeArt", "int"], ["StimmeSchlag", "int"], ["StimmeLeben", "float"], ["StimmeLebt", "bool"], ["StimmeZeit", "float"]]);
+  await ensureVars(K, [["StimmeArt", "int"], ["StimmeSchlag", "int"], ["StimmeLeben", "float"], ["StimmeLebt", "bool"], ["StimmeZeit", "float"], ["StimmeLetzte", "int"]]);
   await compile(K, false);
   const P = n => `(Class|BPAshPlayerCharacter|GetAshStimme${n} :self f)`;
   await writeFn(K, "StimmeSpielen", [], `(fn StimmeSpielen ()
   (Variables|Default|SetStimmeZeit ${NOW})
+  (Variables|Default|SetStimmeLetzte ${V("StimmeArt")})   ; bleibt stehen (StimmeArt setzt der Takt jedes Bild neu) – für Prüfungen
   (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${FIG}
     (:then
       (bind f (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${FIG}))

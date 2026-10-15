@@ -2185,7 +2185,7 @@ def k_stimme_soll(was, soll_art):
     def fn():
         k = k_bt()
         alter = unreal.GameplayStatics.get_time_seconds(world()) - k.get_editor_property("StimmeZeit")
-        art = k.get_editor_property("StimmeArt")
+        art = k.get_editor_property("StimmeLetzte")
         print(f"{TAG} Stimme {was}: zuletzt Art {art} vor {alter:.2f} s (soll Art {soll_art})")
         if art != soll_art or alter > 0.6:
             err(f"Stimme {was}: Art {art} vor {alter:.2f} s (soll {soll_art}, gerade eben)")
