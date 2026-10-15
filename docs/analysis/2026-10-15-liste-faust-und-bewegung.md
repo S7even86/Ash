@@ -13,8 +13,9 @@ Danach: Kapitel-Abschluss (Anleitung §43 durchsehen, unabhängige Gesamtprüfun
 ## B. Bewegungs-Runde – eigenes Kapitel danach
 5. ✅ **Kopf schaut hin** (15.10., §44.2) – Kopf dreht zu nahen Personen/Dingen.
 6. ➜ **Zustands-Haltungen** – S7even 15.10.: eigenes Kapitel `docs/analysis/2026-10-15-kapitel-zustands-haltungen.md` (müde → Ausdauer-Management, kalt → Wetter, verletzt → Verletzungen)
-7. **Schwimmen fertig** – Auswahl auf der Lager-Karte L_Sichtung_5_Schwimmen (S1–S50, docs/reference/schwimm-sichtung.md);
-   Ein-/Ausstieg fehlt in allen Paketen.
+7. ✅ **Schwimmen fertig** (15.10., §44.3 – S7even „passt“) – nur Easy Swim (gekauft): Oberfläche, Tauchen, hoch/runter; Strg hält
+   unten (Beschleunigung im Wasser 1600), Wasser-Reibung 12 statt stärkerem Auftrieb; Sprünge ins Wasser weggelassen (S7even);
+   Ausstieg am Rand → Kapitel Klettern. Testbecken auf S7evens tieferes Becken angepasst (L_AshTests von S7even zu speichern).
 8. ✅ **Handlungen aus Free100Animations** – Aufheben, Truhe/Tür, Essen/Trinken, Feuer, … (Lager, MIT/frei; Wurzelweg prüfen,
    Standard-Umrechner auf MetaHuman).
 9. ➜ **Klettern und Überspringen** (S7even 15.10.: eigenes Kapitel; Bauplan-Abschnitt 9 in docs/superpowers/plans/2026-10-15-bewegung-runde-b.md) – GASP-Traversal (Spike-Kandidat seit Paket 7).
@@ -25,3 +26,4 @@ Die Kampf-Schritte wiederholen sich später für jede Waffe einzeln (Memory „N
 PASSED, Handtest S7even OK (t4 Funken, k3 Parade „später“; k4 Block-Bruch noch nicht von Hand getestet). Auswertung
 docs/analysis/2026-10-15-review-faustkampf.md. Weiter mit B (Baupläne docs/superpowers/plans/2026-10-15-bewegung-runde-b.md).
 
+**Runde B abgeschlossen (15.10. spät):** 5, 7, 8 gebaut und abgenommen; 6 und 9 als eigene Kapitel ausgelagert.

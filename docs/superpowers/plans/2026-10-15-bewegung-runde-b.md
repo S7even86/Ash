@@ -111,6 +111,9 @@ Die Leistung ist gering.
 
 ## 7. Schwimmen fertig – Größe: mittel bis groß
 
+> **ERLEDIGT 15.10.** anders als geplant: S7even wählte nur Easy Swim (gekauft) statt Open World Locomotion; Weiche hinter der
+> Jess-Schicht statt davor; Ausstieg → Kapitel Klettern. Stand: Anleitung §44.3.
+
 **Ziel:** Schwimmen bekommt ruhige Animationen für Treiben, Schwimmen (normal und schnell), Tauchen und Richtungswechsel. Dazu kommen
 ein sichtbarer Einstieg und Ausstieg. Den Ausstieg hat bisher kein Paket.
 
