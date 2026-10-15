@@ -2561,6 +2561,27 @@ if PART == "easyswim":
     for o_ in out:
         print(TAG, "easyswim", o_)
 
+# ---- S7even 15.10. „Auftrieb sehr stark“ -> Wasser-Reibung (Antwort: Wasser-Reibung). Auftrieb 1,5 bleibt (= Schwimmhöhe); die Reibung
+# der Schwimm-Volumen (Kennzeichen AshWater) bremst das Aufsteigen proportional (kein Festhängen wie beim Bremsen 700). Steigtempo tief
+# unten ~ 860 / (0,5 · Reibung) cm/s. Aufruf: wasser_reibung [Wert] – offene Karte; speichert sie nur, wenn sie vorher sauber war.
+# Gleicher Wert in build_water_volumes.py / setup_water_test.py (FLUID_FRICTION).
+WASSER_REIBUNG = 12.0
+if PART == "wasser_reibung":
+    wert = float(sys.argv[2]) if len(sys.argv) > 2 else WASSER_REIBUNG
+    les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    welt = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    schmutzig = [x.get_name() for x in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+    pvs = [a for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+           if isinstance(a, unreal.PhysicsVolume) and "AshWater" in [str(t) for t in a.tags]]
+    for pv in pvs:
+        pv.set_editor_property("fluid_friction", wert)
+    print(TAG, "wasser_reibung", welt.get_name(), len(pvs), "Volumen ->", wert, "vorher ungespeichert:", schmutzig)
+    if schmutzig:
+        print(TAG, "wasser_reibung: Karte NICHT gespeichert (hatte schon ungespeicherte Änderungen)")
+    elif pvs:
+        les.save_current_level()
+        print(TAG, "wasser_reibung: Karte gespeichert")
+
 # Zeilen der ersten Runde (S7even 15.10.: Essen, Trinken, Ufer, Aufheben – Aufheben = HarvestGroundItem): Name -> (Animation, Kanal, Tempo,
 # Wirk-Marke ja/nein). Oberkörper = man läuft weiter; DefaultSlot = ganzer Körper, kurz stehen. Abspielen: BFL_AshWorld.AshHandlung
 # (add_handlungen.mjs); Essen/Trinken laufen über ESRPGs Gegenstands-Nutzung (Use_Food/Use_Drink, Wirkung an BP_Notify_ItemUsed).

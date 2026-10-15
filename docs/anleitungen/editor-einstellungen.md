@@ -1599,6 +1599,12 @@ S7even 15.10.: **nur Easy Swim** (Alid0n, gekauft), keine Schwimm-Animationen au
 - **Feinstellen:** Raster-Proben im Blend-Space-Editor der drei `BS_*_MH` (nach Python-Änderungen Editor öffnen/speichern, sonst
   wirkt es nicht); Schwellen in `Tools/bewegung_abp.mjs` Schritt `schwimmen`.
 - **Prüfung:** `check_gasp_bewegung.py schwimmen_bew` (Treiben, vorwärts, unter Wasser, Land) und `wasser_neu_bew`.
+- **Auftrieb/Aufsteigen (S7even 15.10. „Auftrieb sehr stark“):** Auftrieb der Figur bleibt **1,5** (er bestimmt auch die Schwimmhöhe:
+  eingetaucht = 1/Auftrieb; 1,1 und 1,25 ließen den Kopf unter Wasser). Gebremst wird über die **Reibung der Schwimm-Volumen**
+  (*Fluid Friction* **12**, vorher 0,3): Aufsteigen 1,2 statt 2,9 m/s, kein Überschießen. Einstellen: Schwimm-Volumen (`…_PV`, Kennzeichen
+  AshWater) → Details → *Fluid Friction*, oder `Tools/bewegung_setup.py wasser_reibung [Wert]` (offene Karte); Neubau-Skripte
+  `build_water_volumes.py`/`setup_water_test.py` nutzen `FLUID_FRICTION`. Kein Bremsen ohne Eingabe (*Braking Deceleration Swimming* 700
+  ließ die Figur 35 cm unter der Oberfläche hängen).
 - **Weggelassen (S7even 15.10.):** Sprünge ins Wasser (die 7 Easy-Swim-Sprünge liegen umgerechnet ungenutzt in `MH`).
 - **Noch nicht:** Ausstieg am Rand (Kapitel Klettern).
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)

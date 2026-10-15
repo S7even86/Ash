@@ -12,6 +12,7 @@ M = 100.0
 SIZE, DEPTH_ABOVE, DEPTH_BELOW = 12.0, 3.0, 1.0     # m: Kantenlänge, Wasserspiegel über Boden, Volume unter Boden
 SHALLOW_W, SHALLOW_DEPTH = 4.0, 0.5                 # m: Breite der Flachzone (an der -X-Kante), Wassertiefe dort
 SWIM_SINK = 12.0                                    # cm: Schwimm-Volume endet so weit unter dem Spiegel (Figur liegt tiefer im Wasser)
+FLUID_FRICTION = 12.0   # S7even 15.10. „Auftrieb sehr stark“: Reibung bremst das Aufsteigen (bewegung_setup.py wasser_reibung)
 MARGIN = 8.0                                        # m Abstand zu anderen Objekten (Übungspuppen, P6)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -114,6 +115,7 @@ vol.set_actor_scale3d(unreal.Vector(SIZE * M / 200, SIZE * M / 200, height / 200
 names = [n for n in dir(vol) if "water" in n.lower()]
 print(f"{TAG} PhysicsVolume-Eigenschaften mit 'water': {names}")
 vol.set_editor_property("water_volume", True)
+vol.set_editor_property("fluid_friction", FLUID_FRICTION)
 vol.set_editor_property("is_spatially_loaded", False)
 vol.tags = ["AshWater"]
 
