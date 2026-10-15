@@ -238,6 +238,9 @@ WZ = "/Game/Ash/Systems/Combat/AC_AshWerkzeug"
 HIEB_ZEILEN = ["Werkzeug_Beil_Hoch1", "Werkzeug_Beil_Hoch2", "Werkzeug_Beil_Tief", "Werkzeug_Beil_Geduckt",
                "Werkzeug_Hacke_Hoch1", "Werkzeug_Hacke_Hoch2", "Werkzeug_Hacke_Tief", "Werkzeug_Hacke_Geduckt",
                "Werkzeug_Messer_Stich", "Werkzeug_Messer_Stich", "Werkzeug_Messer_Stich", "Werkzeug_Messer_Geduckt"]
+HALTEN_ZEILEN = ["Werkzeug_Beil_Halten_Start", "Werkzeug_Beil_Halten_Loop", "Werkzeug_Beil_Halten_End",
+                 "Werkzeug_Hacke_Halten_Loop", "Werkzeug_Hacke_Halten_Loop", "Werkzeug_Hacke_Halten_End"]
+HACKE_HALTEZEIT = 8.0   # s Zweihand-Haltung der Spitzhacke nach dem Hieb (S7even 15.10.), Loslaufen beendet sie früher
 KOMBO_FENSTER = 2.8   # s ab Hieb-Beginn: nächster gerader Hieb wechselt Hoch1 <-> Hoch2 (Hieb 1,4–1,8 s + ~1 s Pause)
 STRAHL_WEITE, KNIE_HOEHE = 150.0, 55.0   # cm nach vorn; Knie-Strahl so weit unter der Kapselmitte (~35 cm über dem Boden)
 
@@ -250,6 +253,12 @@ if PART == "werte":
     cdo.set_editor_property("HiebAusdauer", abs(float(ch.get_editor_property("ToolInteractionEnergyConsumption"))))   # wie heute (ESRPG)
     for k, v in (("KomboFenster", KOMBO_FENSTER), ("StrahlWeite", STRAHL_WEITE), ("KnieHoehe", KNIE_HOEHE)):
         cdo.set_editor_property(k, v)
+    # Task 4: Halten-Schleife (Index (Art-1)*3 + 0 Start, 1 Loop, 2 Ende; Hacke ohne Start -> Loop) und Hacken-Haltung
+    cdo.set_editor_property("HaltenZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=z) for z in HALTEN_ZEILEN])
+    cdo.set_editor_property("StartDauer", unreal.load_asset(kopie("Werkzeug_Beil_Halten_Start")).get_play_length() - 0.1)
+    cdo.set_editor_property("LoopDauer", [unreal.load_asset(kopie(z)).get_play_length() for z in ("Werkzeug_Beil_Halten_Loop", "Werkzeug_Hacke_Halten_Loop")])
+    cdo.set_editor_property("HackeHaltezeit", HACKE_HALTEZEIT)
+    cdo.set_editor_property("HaltungAnim", unreal.load_asset(f"{MH}/AS_2H_Idle_Seq_MH"))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     # Treffer-Animationen (ESRPG CheckToolHitAnimation, ein Ereignis – nicht vorschaltbar): Beil 0, Hacke 1, Stein/Messer 4 raus, sonst

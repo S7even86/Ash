@@ -76,15 +76,20 @@ if (STEPS.includes("bauteil")) {
     // Zeilen: (Art-1)*4 + Lage; Art 1 Beil, 2 Hacke, 3 Messer; Lage 0 Hoch1, 1 Hoch2, 2 Tief, 3 Geduckt (Werte: werkzeug_setup.py werte)
     ["Zeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["HiebAusdauer", "float", werte], ["KomboFenster", "float", werte],
     ["StrahlWeite", "float", werte], ["KnieHoehe", "float", werte],
-    ["Letzte", "int"], ["KomboBis", "float"], ["Gespielt", "bool"], ["Art", "int", { rep: "Replicated" }],
+    ["Letzte", "int"], ["KomboBis", "float"], ["Gespielt", "bool"],
+    // Task 4: Halten-Schleife (HaltenZeilen: (Art-1)*3 + 0 Start, 1 Loop, 2 Ende) und Hacken-Haltung
+    ["HaltenZeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["StartDauer", "float", werte], ["LoopDauer", "float", liste],
+    ["HackeHaltezeit", "float", werte], ["HaltungAnim", { class: "/Script/Engine.AnimSequence" }, werte],
+    ["Phase", "int"], ["PhaseBis", "float"], ["HaltDauer", "float"], ["HackeHaltung", "bool", { rep: "Replicated" }], ["HackeBis", "float"], ["OptikSpielt", "bool"], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
+  for (const n of await call("find_nodes", { graph: { refPath: `${WZ}:EventGraph` }, title: "" })) await call("delete_node", { node: n });
   await compile(WZ, false);
   // --neu Name1,Name2: diese Funktionen vorher entfernen (Parameter ändert writeFn nicht; 16.10. ArtVon/Fremd mit falschen Typen angelegt)
   const NEU = process.argv.includes("--neu") ? process.argv[process.argv.indexOf("--neu") + 1].split(",") : [];
   for (const g of NEU) if ((await graphNames(WZ)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: WZ }, graph_name: g });
 
-  await writeFn(WZ, "Verbinden", [], `(fn Verbinden ()
+  await writeFn(WZ, "WzVerbinden", [], `(fn WzVerbinden ()
   (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
     (:then
       (Variables|Default|SetFigur ch)
@@ -111,6 +116,65 @@ if (STEPS.includes("bauteil")) {
   (return (select (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)) 3
     (select (and knie (not oben)) 2 0))))`);
 
+  await writeFn(WZ, "HaltenSpiel", [["K", "int"]], `(fn HaltenSpiel (K)
+  (bind ch ${FIG})
+  (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetHaltenZeilen) (+ (* (- ${V("Art")} 1) 3) K))))
+  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+  (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))`);
+
+  await writeFn(WZ, "HaltenStarten", [], `(fn HaltenStarten ()
+  ; Beil: Zugreifen (Start), dann Schleife; Hacke: gleich Schleife. Hand-Objekt merken (Wechsel beendet die Schleife)
+  (Variables|Default|SetHandBeimStart (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG}))
+  (if (== ${V("Art")} 1)
+    (CallFunction|HaltenSpiel :K 0)
+    (Variables|Default|SetPhase 1)
+    (Variables|Default|SetPhaseBis (+ ${NOW} (Variables|Ash|Werkzeug|GetStartDauer)))
+    (else
+      (CallFunction|HaltenSpiel :K 1)
+      (Variables|Default|SetPhase 2))))`);
+
+  await writeFn(WZ, "WerkzeugTick", [["Dt", "float"]], `(fn WerkzeugTick (Dt)
+  ; Server: wie lange die Taste schon gedrückt ist; Schleife führen (Start -> Loop, Ausdauer je Hieb anteilig), Ende bei Loslassen oder
+  ; leerer Ausdauer; wurde die Schleife unterbrochen (Wechsel, Ausweichen, Treffer -> Kanal leer) nur zurücksetzen; Hacken-Haltung aus
+  (bind ch ${FIG})
+  (bind gedrueckt (Class|BPCharacterPlayer|GetShouldContinueMainInteraction :self ch))
+  (Variables|Default|SetHaltDauer (select gedrueckt (+ ${V("HaltDauer")} Dt) 0.0))
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
+  (bind aktiv (Animation|Montage|IsSlotActive :self ai :SlotNodeName "StateSlot"))
+  ; Hand-Gegenstand gewechselt (Schnellleiste) -> Schleife wie beim Loslassen beenden; Vergleich über das Hand-Objekt (UsableItemActor),
+  ; der gewählte Schnellleisten-Platz war im Tick nicht verlässlich (16.10.: meldete dauernd „gewechselt“)
+  (bind gewechselt (!= (Class|BPCharacterPlayer|GetUsableItemActor :self ch) ${V("HandBeimStart")}))
+  ; 16.10. Messung: solange das Zugreifen (Start) läuft, nimmt ESRPG die Schleife nicht an (Start blieb stehen und begann neu) ->
+  ; Schleife erst, wenn das Zugreifen vorbei ist (Kanal frei); Phase 1 endet nicht am leeren Kanal
+  (if (> ${V("Phase")} 0)
+    (if (and (== ${V("Phase")} 1) (not aktiv))
+      (if (or (or (not gedrueckt) gewechselt) (< (Class|BPCharacterBase|GetEnergy :self ch) (Variables|Ash|Werkzeug|GetHiebAusdauer)))
+        (Variables|Default|SetPhase 0)
+        (else
+          (CallFunction|HaltenSpiel :K 1)
+          (Variables|Default|SetPhase 2)))
+      (elif (not aktiv)
+        (Variables|Default|SetPhase 0)
+        (elif (or (or (not gedrueckt) gewechselt) (< (Class|BPCharacterBase|GetEnergy :self ch) (Variables|Ash|Werkzeug|GetHiebAusdauer)))
+          (CallFunction|HaltenSpiel :K 2)
+          (Variables|Default|SetPhase 0)
+          (elif (== ${V("Phase")} 2)
+            (State|ChangeEnergy :self ch :Value (/ (* -1.0 (* (Variables|Ash|Werkzeug|GetHiebAusdauer) Dt)) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLoopDauer) (- ${V("Art")} 1))) :Percent false))))))
+  (if (and ${V("HackeHaltung")} (or (> ${NOW} ${V("HackeBis")}) (and (not aktiv) (> (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self ch)) 50.0))))
+    ; Loslaufen zählt nur ohne laufenden Hieb (die Hieb-Animationen haben einen Wurzelschritt, 16.10.)
+    (Variables|Default|SetHackeHaltung false)))`);
+
+  await writeFn(WZ, "HaltungOptik", [], `(fn HaltungOptik ()
+  ; jeder Rechner: Zweihand-Haltung der Spitzhacke als Oberkörper-Schleife (Kanal UpperBody), solange kein Hieb läuft
+  (bind ch ${FIG})
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
+  (bind will (and ${V("HackeHaltung")} (not (Animation|Montage|IsSlotActive :self ai :SlotNodeName "StateSlot"))))
+  (if (and will (not (Animation|Montage|IsSlotActive :self ai :SlotNodeName "UpperBody")))
+    (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (Variables|Ash|Werkzeug|GetHaltungAnim) :SlotNodeName "UpperBody" :BlendInTime 0.2 :BlendOutTime 0.25 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)
+    (elif (and (not will) ${V("OptikSpielt")})
+      (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.25 :SlotNodeName "UpperBody")))
+  (Variables|Default|SetOptikSpielt will))`);
+
   await writeFn(WZ, "Hieb", [["Werkzeug", "int"], ["Erledigt", "bool", "out"]], `(fn Hieb (Werkzeug)
   ; Server (aus TryToolInteraction der Figur): Werkzeug-Art > 0 -> immer erledigt (ESRPG spielt dann keine Jess-Animation);
   ; Hieb nur, wenn die Figur lebt, nicht schwimmt, nicht rollt und ESRPG eine Interaktion zulässt
@@ -121,7 +185,16 @@ if (STEPS.includes("bauteil")) {
   (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm)))
                 (and (not ${ROLLT}) (Interactions|Base|IsCanInteract :self ch))))
   (if ok
+    ; Schleife läuft (auch das Zugreifen ohne ESRPG-Zustandsmarke): ESRPGs Halten-Aufruf nicht als Einzelhieb dazwischen
+    (if (> ${V("Phase")} 0)
+      (return true))
     (bind roh (CallFunction|Lage))
+    ; Task 4: Taste schon länger gedrückt (ESRPG ruft beim Halten alle 0,25 s neu) -> Schleife statt Einzelhieb (Beil/Hacke, hoch wie
+    ; tief – S7even: „beide können auch als Loop ausgeführt werden“; geduckt nicht, dafür gibt es keine Schleife)
+    (if (and (and (> ${V("HaltDauer")} 0.3) (== ${V("Phase")} 0)) (and (or (== Werkzeug 1) (== Werkzeug 2)) (!= roh 3)))
+      (CallFunction|HaltenStarten)
+      (Variables|Default|SetGespielt true)
+      (return true))
     ; Kombo: gerade Hiebe im Kombo-Fenster abwechselnd Hoch1/Hoch2; Messer sticht immer gleich (Hoch1)
     (bind lage (select (== Werkzeug 3) (select (== roh 3) 3 0)
       (select (and (== roh 0) (and (< ${NOW} ${V("KomboBis")}) (== ${V("Letzte")} 0))) 1 roh)))
@@ -132,7 +205,11 @@ if (STEPS.includes("bauteil")) {
     (if played
       (Variables|Default|SetLetzte lage)
       (Variables|Default|SetKomboBis (+ ${NOW} (Variables|Ash|Werkzeug|GetKomboFenster)))
-      (State|ChangeEnergy :self ch :Value (* -1.0 (Variables|Ash|Werkzeug|GetHiebAusdauer)) :Percent false)))
+      (State|ChangeEnergy :self ch :Value (* -1.0 (Variables|Ash|Werkzeug|GetHiebAusdauer)) :Percent false)
+      ; Task 4: Spitzhacke behält danach die Zweihand-Haltung (S7even 15.10.)
+      (if (== Werkzeug 2)
+        (Variables|Default|SetHackeHaltung true)
+        (Variables|Default|SetHackeBis (+ ${NOW} (+ (Variables|Ash|Werkzeug|GetHackeHaltezeit) 2.0))))))
   (return true))`);
 
   await writeFn(WZ, "ZielVorne", [["Ziel", { class: "/Script/Engine.Actor" }, "out"]], `(fn ZielVorne ()
@@ -164,7 +241,14 @@ if (STEPS.includes("bauteil")) {
   for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (Components|SetIsReplicated :ShouldReplicate true)
-  (CallFunction|Verbinden))` });
+  (CallFunction|WzVerbinden))
+
+(event EventTick (DeltaSeconds)
+  ; 16.10.: „Verbinden“ löste der DSL auf AC_AshKampf auf, IsValid ist ein Makro mit Zweigen (Tick lief nie) -> eigener Name, keine Abfrage
+  (CallFunction|HaltungOptik)
+  (if (Networking|HasAuthority :self (Components|GetOwner))
+    (CallFunction|WerkzeugTick :Dt DeltaSeconds)))` });
+  if ((await graphNames(WZ)).includes("Verbinden")) await call("remove_function_graph", { blueprint: { refPath: WZ }, graph_name: "Verbinden" });   // alter Name vom 16.10.
   await compile(WZ);
 }
 

@@ -3349,6 +3349,85 @@ if PART == "werkzeug_gegner_bew":   # Beil als Notwaffe am Banditen
     STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, vor_bandit(110)), (8.1, wz_halt("g0", "Kampf_Bandit_A")),
              (8.3, swing), (8.45, swing_release), (8.7, wz_anim("gegner")), (10.6, wz_halt("g1", "Kampf_Bandit_A")), (10.7, wz_gegner_end),
              (10.8, wz_erwarte("gegner", "Seq_Beil_MH")), (11.0, None)]
+# ---- Werkzeuge Task 4: Taste halten -> Schleife (Beil Wood-Chopping Start/Loop/End, Hacke Mining_Loop/Idle), Ende bei Loslassen/
+#      keine Ausdauer/Wechsel; Spitzhacke behält die Zweihand-Haltung bis 8 s nach dem Hieb oder bis zum Loslaufen
+def wz_comp():
+    return next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWerkzeug")
+
+
+def wz_diag(label):
+    def fn():
+        c, p = wz_comp(), pawn()
+        vals = {}
+        for k in ("HaltDauer", "Phase", "PhaseBis", "HandBeimStart", "Art", "HackeHaltung", "Gespielt"):
+            try:
+                v = c.get_editor_property(k)
+                vals[k] = v.get_name() if hasattr(v, "get_name") else v
+            except Exception as e:
+                vals[k] = f"? {e}"[:50]
+        try:
+            vals["ShouldContinue"] = p.get_editor_property("ShouldContinueMainInteraction")
+        except Exception as e:
+            vals["ShouldContinue"] = f"? {e}"[:50]
+        vals["tick"] = c.is_component_tick_enabled()
+        h = p.get_editor_property("UsableItemActor")
+        print(f"{TAG} Werkzeug Diagnose {label}: {vals} Hand {h.get_name() if h else None} Zeit {unreal.GameplayStatics.get_time_seconds(world()):.2f} Anim {anim_log()} Energie {p.get_editor_property('Energy')}")
+    return fn
+
+
+def wz_ausdauer_weg():
+    pawn().call_method("ChangeEnergy", (-1000.0, False))
+
+
+def wz_halt_end(label, mehr):
+    def fn():
+        h = st["wzh"]
+        print(f"{TAG} Werkzeug Halten {label}: Haltbarkeit {h[mehr[0]]:.1f} -> {h[mehr[1]]:.1f} -> {h[mehr[2]]:.1f}")
+        if not (h[mehr[0]] > h[mehr[1]] > h[mehr[2]]):
+            err(f"Halten {label}: Schleife trifft nicht je Hieb ({h[mehr[0]]:.1f} / {h[mehr[1]]:.1f} / {h[mehr[2]]:.1f})")
+    return fn
+
+
+def wz_haltung(key):
+    def fn():
+        c = wz_comp()
+        st.setdefault("wzg", {})[key] = (bool(c.get_editor_property("HackeHaltung")), (anim_log() or "-"))
+    return fn
+
+
+def wz_haltung_end():
+    g = st["wzg"]
+    print(f"{TAG} Werkzeug Hacken-Haltung {g}")
+    if not g["nach"][0] or "AS_2H_Idle" not in g["nach"][1]:
+        err(f"nach dem Hacken-Hieb keine Zweihand-Haltung ({g['nach']})")
+    if g["spaet"][0]:
+        err("Zweihand-Haltung nach 8 s noch an")
+    if g["gelaufen"][0]:
+        err("Zweihand-Haltung beim Loslaufen nicht beendet")
+
+
+if PART == "werkzeug_halten_bew":   # Beil halten -> Start/Loop (Treffer je Hieb) -> loslassen End; Hacke halten -> Mining_Loop; Ausdauer leer -> Ende
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, swing), (8.5, wz_anim("h_hieb")), (9.0, wz_diag("halten 0,8 s")), (10.0, wz_diag("halten 1,8 s")), (10.5, wz_diag("halten 2,3 s")), (11.0, wz_diag("halten 2,8 s")), (11.6, wz_diag("halten 3,4 s")),
+             (11.2, wz_anim("h_schleife1")), (11.3, wz_halt("s0", "Ash_Test_Eiche")), (12.3, wz_halt("s1", "Ash_Test_Eiche")),
+             (13.3, wz_halt("s2", "Ash_Test_Eiche")), (13.4, wz_anim("h_schleife2")), (13.5, swing_release), (13.75, wz_anim("h_ende")),
+             (13.9, wz_halt_end("Beil", ("s0", "s1", "s2"))),
+             (15.5, wz_vor("Ash_Test_Eiche")), (15.6, swing), (18.6, wz_anim("h_vor_leer")), (18.7, wz_ausdauer_weg), (19.6, wz_anim("h_leer")), (19.8, swing_release),
+             (27.5, wz_erwarte("h_hieb", "AS_1H_Attack_01_Seq_Beil_MH")), (27.5, wz_erwarte("h_schleife1", "Wood-Chopping_")),
+             (27.5, wz_erwarte("h_schleife2", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (27.5, wz_erwarte("h_ende", "AS_BH_Wood-Chopping_End_Seq_Beil_MH")),
+             (27.5, wz_erwarte("h_vor_leer", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (27.5, wz_erwarte("h_leer", "Wood-Chopping_End")),
+             (27.7, None)]
+if PART == "hacke_halten_bew":   # Hacke halten -> Mining_Loop (Treffer je Hieb), loslassen -> Mining_Idle
+    # erst landen lassen: ESRPG setzt das Halten bei jedem Wechsel der Bewegungsart zurück (MovementModeChanged -> ResetInteractionStates)
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.3, wz_anim("k_hieb")),
+             (11.3, wz_diag("hacke 2,3 s")), (13.6, wz_anim("k_schleife")), (13.7, swing_release), (14.0, wz_anim("k_ende")),
+             (14.3, wz_erwarte("k_schleife", "AS_BH_Mining_Loop_Seq_Hacke_MH")), (14.3, wz_erwarte("k_ende", "AS_BH_Mining_Idle_Seq_Hacke_MH")), (14.5, None)]
+if PART == "werkzeug_wechsel_bew":   # Schleife läuft, Schnellleiste auf Schwert -> Schleife endet, kein Werkzeug-Hieb mit dem Schwert
+    STEPS = [(6.0, setup), (6.2, equip("Weapon_Sword")), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, swing),
+             (11.5, wz_anim("w_schleife")), (11.6, reselect("Weapon_Sword")), (13.5, wz_anim("w_nach")), (13.6, swing_release),
+             (14.0, wz_erwarte("w_schleife", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (14.0, wz_erwarte("w_nach", None)), (14.2, None)]
+if PART == "hacke_haltung_bew":   # Hacke: nach dem Hieb Zweihand-Haltung (AS_2H_Idle oben), aus nach 8 s; neuer Hieb + Loslaufen -> aus
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release), (9.7, wz_diag("hacke nach Hieb")), (10.7, wz_diag("hacke 1,7 s")),
+             (11.8, wz_haltung("nach")), (21.3, wz_haltung("spaet")), (21.4, swing), (21.55, swing_release)] +             [(23.8, walk_on), (25.0, wz_haltung("gelaufen")), (25.1, walk_off), (25.2, wz_haltung_end), (25.4, None)]
 if PART == "hinrichtung_speer_bew":   # zweihändig: 2H-Spieler-Animation, Gegner mit Bloße-Hand-Animation (S7even 12.10.)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.4, hr_log("ende")),
