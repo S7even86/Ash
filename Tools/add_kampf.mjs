@@ -574,7 +574,7 @@ if (STEPS.includes("rueckstoss")) {
   await ensureVars(CH, [["AshRueckstossLeicht", "float", { category: "Ash|Combat" }], ["AshTaumeln", "float", { category: "Ash|Combat" }]]);
   await compile(CH, false);
   await ensureVars(K, [["RueckZiel", { class: "/Script/Engine.Actor" }], ["RueckVon", { refPath: "/Script/CoreUObject.Vector" }],
-    ["RueckNach", { refPath: "/Script/CoreUObject.Vector" }], ["RueckAb", "float"]]);
+    ["RueckNach", { refPath: "/Script/CoreUObject.Vector" }], ["RueckAb", "float"], ["RueckE", "float"]]);
   if (!(await graphNames(K)).includes("RueckstossStarten")) {
     await call("add_function_graph", { blueprint: { refPath: K }, graph_name: "RueckstossStarten" });
     const g = { refPath: `${K}:RueckstossStarten` };
@@ -590,16 +590,18 @@ if (STEPS.includes("rueckstoss")) {
   (Variables|Default|SetRueckVon von)
   (Variables|Default|SetRueckNach (+ von (* richt Weite)))
   (Variables|Default|SetRueckAb (Utilities|Time|GetGameTimeinSeconds))
+  (Variables|Default|SetRueckE 0.0)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "RueckstossTick" :Time 0.016 :bLooping true))`);
   await writeFn(K, "RueckstossTick", [], `(fn RueckstossTick ()
-  ; 0,3 s, weich auslaufend (1 - (1-a)²); Höhe folgt dem Ziel (Boden), Wand stoppt (Sweep)
+  ; 0,3 s, weich auslaufend (1 - (1-a)²); Wand stoppt (Sweep). Schrittweise (Zuwachs seit dem letzten Takt, RueckE) statt fester
+  ; Position – sonst überschrieb der Rückstoß den Wurzelweg der Treffer-Animation (S7even 15.10.: Richtungs-Stolpern unsichtbar)
   (bind a (Math|Float|Clamp(Float) (/ (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetRueckAb)) 0.3) 0.0 1.0))
   (bind e (- 1.0 (* (- 1.0 a) (- 1.0 a))))
   (Utilities|IsValid (Variables|Default|GetRueckZiel)
     (:"Is Valid"
       (bind z (Variables|Default|GetRueckZiel))
-      (bind p (Math|Vector|Lerp(Vector) (Variables|Default|GetRueckVon) (Variables|Default|GetRueckNach) e))
-      (Transformation|SetActorLocation :self z :NewLocation (Math|Vector|MakeVector (.x p) (.y p) (.z (Transformation|GetActorLocation :self z))) :bSweep true :bTeleport false)
+      (Transformation|AddActorWorldOffset :self z :DeltaLocation (* (- (Variables|Default|GetRueckNach) (Variables|Default|GetRueckVon)) (- e (Variables|Default|GetRueckE))) :bSweep true :bTeleport false)
+      (Variables|Default|SetRueckE e)
       (if (>= a 1.0)
         (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "RueckstossTick")))
     (:"Is Not Valid"

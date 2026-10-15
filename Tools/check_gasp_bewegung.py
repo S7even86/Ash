@@ -1889,7 +1889,8 @@ def k_stoss_soll():
         err(f"Taumeln {name}: {taumel:.2f} s (soll 0,6 s)")
     if not ks["schwer"] and taumel > 0.05:
         err(f"Taumeln {name}: leichter Schlag ließ taumeln ({taumel:.2f} s)")
-    soll = 72.0 if ks["schwer"] else 20.0   # S7even 15.10.: Jab 20 cm, Tritte 72 cm
+    # S7even 15.10.: Jab 20 cm, Tritte 72 cm – plus 42 cm Wurzelweg der Treffer-Animation (Gegner_Treffer_*, Liste A3)
+    soll = (72.0 if ks["schwer"] else 20.0) + 42.0
     if abs(weg - soll) > 8.0:
         err(f"Rückstoß {name}: Ziel {weg:.0f} cm weg (soll {soll:.0f} cm)")
     if spitze < (14.0 if ks["schwer"] else 8.0):
@@ -1975,8 +1976,10 @@ def k_bandit_bruch_soll(nach, soll_bricht):
         print(f"{TAG} Bandit-Block nach {nach} Jab(s): blockt {blockt}, Zähler {ab.get_editor_property('BlockTreffer'):.1f}, taumelt noch {taumel:.2f} s")
         if soll_bricht and (blockt or taumel < 0.2):
             err(f"Bandit-Block-Bruch nach {nach} Jabs: blockt {blockt}, taumelt {taumel:.2f} s")
-        if not soll_bricht and not blockt:
-            err(f"Bandit-Block nach {nach} Jab(s) schon gebrochen")
+        # 15.10.: stehende Banditen bewegen sich jetzt (Rückstoß/Stolpern, bandit_ohne_ki.py) – ESRPG lässt die erzwungene Deckung
+        # dabei fallen; darum vor jedem Jab neu blocken (k_bandit_vor) und hier nur prüfen, dass der Zähler noch nicht gebrochen hat
+        if not soll_bricht and (taumel > 0.05 or ab.get_editor_property("BlockTreffer") < nach - 0.01):
+            err(f"Bandit-Block nach {nach} Jab(s) schon gebrochen (Zähler {ab.get_editor_property('BlockTreffer'):.1f}, taumelt {taumel:.2f} s)")
     return fn
 
 
@@ -1985,8 +1988,8 @@ if PART == "blockbruch_bew":
              (7.6, k_treffer_soll("Block ohne Ausdauer", True, 0.0, False)), (7.65, k_bruch_soll("nach Treffer", False, True)),
              (7.8, k_block(True)), (7.9, k_bruch_soll("Block während Sperre", False, False)), (7.95, k_block(False)),
              (8.6, k_block(True)), (8.7, k_bruch_soll("Block nach der Sperre", True, False)), (8.8, k_block(False)),
-             (9.5, k_bandit_vor), (9.6, k_ruf("Leicht"))] + k_proben(9.6, 12.3) + [ (10.5, k_bandit_bruch_soll(1, False)), (10.6, k_ruf("Leicht")),
-             (11.5, k_bandit_bruch_soll(2, False)), (11.6, k_ruf("Leicht")), (12.4, k_bandit_bruch_soll(3, True)), (12.6, None)]
+             (9.5, k_bandit_vor), (9.6, k_ruf("Leicht"))] + k_proben(9.6, 12.3) + [ (10.5, k_bandit_bruch_soll(1, False)), (10.55, k_bandit_vor), (10.6, k_ruf("Leicht")),
+             (11.5, k_bandit_bruch_soll(2, False)), (11.55, k_bandit_vor), (11.6, k_ruf("Leicht")), (12.4, k_bandit_bruch_soll(3, True)), (12.6, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -2048,6 +2051,7 @@ if PART == "schritte8_bew":   # wie rollen8_bew, aber Alt kurz getippt (Schritt)
 def k_seite(seite):
     def fn():
         pl, z = pawn(), k_stoss_ziel()
+        st["kseite"] = z.get_actor_location()
         v = z.get_actor_forward_vector() if seite in "FB" else z.get_actor_right_vector()
         if seite in "BL":
             v = v * -1.0
@@ -2081,10 +2085,24 @@ def k_seite_soll(seite):
     return fn
 
 
+def k_seite_weg(seite):
+    # S7even 15.10. „kein Unterschied“: der stehende Bandit (ohne KI) muss in Schlagrichtung stolpern (Rückstoß + Wurzelweg)
+    def fn():
+        z, pl = k_stoss_ziel(), pawn()
+        d = z.get_actor_location() - st.pop("kseite")
+        weg = z.get_actor_location() - pl.get_actor_location()
+        weg.z, d.z = 0.0, 0.0
+        entlang = d.x * weg.normal().x + d.y * weg.normal().y
+        print(f"{TAG} Treffer von {seite}: Bandit {entlang:.0f} cm vom Spieler weg (gesamt {d.length():.0f} cm)")
+        if entlang < 40.0:
+            err(f"Treffer von {seite}: Bandit nur {entlang:.0f} cm weg – stolpert nicht")
+    return fn
+
+
 if PART == "gegner_richtung_bew":
     STEPS = [(6.0, setup), (6.5, unequip)]
     for k, sd in enumerate("FBLR"):
-        STEPS += [(7.5 + k * 3.0, k_seite(sd)), (8.1 + k * 3.0, k_seite_soll(sd))]   # 3 s > Abklingzeit 2,5 s
+        STEPS += [(7.5 + k * 3.0, k_seite(sd)), (8.1 + k * 3.0, k_seite_soll(sd)), (9.2 + k * 3.0, k_seite_weg(sd))]   # 3 s > Abklingzeit 2,5 s
     STEPS += [(7.5 + 4 * 3.0, None)]
 
 

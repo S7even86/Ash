@@ -1464,6 +1464,11 @@ Banditen umgerechnet). Wie beim Spieler gilt die Abklingzeit (*HitReactCooldown*
 - Technik: `BFL_AshWorld.AshTrefferRichtung` stellt vor ESRPGs Treffer-Logik *DefaultHitReactionAnim* des Banditen um.
   Bau: `bewegung_setup.py treffer_jess`, `kampf_setup.py gegner_treffer`, `add_kampf.mjs rueckstoss`; Prüfung `gegner_richtung_bew`.
 - Wölfe haben eigene Richtungs-Reaktionen (ABP_AshWolf).
+- **Weg beim Treffer:** Stolpern 42 cm (Animation) **plus** Rückstoß (Jab 20 cm, Tritt 72 cm). Der Rückstoß schiebt seit 15.10.
+  schrittweise (`AC_AshKampf.RueckstossTick`, *Add Actor World Offset*) – vorher setzte er eine feste Position und schluckte das Stolpern.
+- **Stehende Test-Banditen** (ohne KI, z. B. Kampf_Bandit_A) stolpern auch: *Character Movement → Run Physics with No Controller*
+  an `BP_AshEnemy_Bandit_Base` und Kindern (`Tools/bandit_ohne_ki.py`). Kämpfende Banditen drehen sich zu dir – von hinten/seitlich
+  triffst du sie vor allem im Koop oder nach einem Ausweichschritt.
 
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
