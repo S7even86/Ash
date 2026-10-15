@@ -1459,6 +1459,11 @@ Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach. Die Rolle startet e
 - Werte: `AC_AshDodge` → *Class Defaults* → **AltHaltenSek** (0,2 = Grenze Tippen/Halten), **SchrittKosten** (10), **SchrittSekunden** (0,45 – dann ist der Weg fertig, die Animation blendet aus und die Figur reagiert sofort wieder), **SchrittAnims**
   (Zeilen `Ash_Kampf_Schritt_F/B/L/R/FL/FR/BL/BR` in `DT_AshAnimations_Player`, Tempo 1,4).
 - Weg/Tempo ändern: Claude sagen – `Tools/kampf_setup.py schritte_kampf` (SCHRITT_WEITE 0,6 = 150 cm, SCHRITT_TEMPO 1,4).
+- **Eingaben gehen nicht verloren** (S7even Handtest 15.10.): Ein Klick während Rolle/Schritt startet den Schlag, sobald die Bewegung
+  fertig ist (höchstens 0,8 s gemerkt). Alt in den letzten 0,3 s einer Rolle/eines Schritts wird direkt danach ausgeführt. Wartet eine
+  Rolle auf den Abbruch-Punkt eines Schlags, zählen weitere Klicks nicht (die Rolle geht vor). Ausweichen ist wieder möglich, sobald die
+  laufende Bewegung fertig ist (statt fester Abklingzeit *DodgeCooldown*). Kurz nach dem schnellen Schritt meldet die Figur manchmal
+  „fällt“ – bis 0,3 s danach zählt das als Boden. Prüfung `check_gasp_bewegung.py nachhol_bew`.
 - Prüfung `check_gasp_bewegung.py schritte8_bew`.
 
 ### 43.17 Treffer-Reaktion je Richtung bei Banditen (15.10.)
@@ -1469,14 +1474,15 @@ ist der Bandit **2 s standfest** (keine Reaktion, er kann zurückschlagen – S7
 Werte: `AC_AshBandit` → *StandfestNach* / *StandfestFenster* / *StandfestSekunden* (Kategorie Ash|Combat) bzw. `Tools/rueckstoss_setup.py`;
 Bau `add_kampf.mjs standfest`, Prüfung `standfest_bew`.
 
-- Ganzer Körper mit Wurzelbewegung (Kanal *DefaultSlot*): der Bandit stolpert 45–70 cm in Schlagrichtung. Im Oberkörper-Kanal
+- Ganzer Körper mit Wurzelbewegung (Kanal *DefaultSlot*): der Bandit stolpert in Schlagrichtung. Im Oberkörper-Kanal
   *Shooting* (ESRPG-Vorlage) sahen alle vier Richtungen fast gleich aus (S7even 15.10.).
 - Animationen: `Characters/Animations/Bewegung/Jess/AS_BH_Hurt_Light_F/B/L/R_Seq_Jess`; Zeilen `Gegner_Treffer_F/B/L/R` in
   `DT_AshAnimations_Player` (tauschen: Feld *Anim* der Zeile; die Animation muss aufs Jess-Skelett).
 - Technik: `BFL_AshWorld.AshTrefferRichtung` stellt vor ESRPGs Treffer-Logik *DefaultHitReactionAnim* des Banditen um.
   Bau: `bewegung_setup.py treffer_jess`, `kampf_setup.py gegner_treffer`, `add_kampf.mjs rueckstoss`; Prüfung `gegner_richtung_bew`.
 - Wölfe haben eigene Richtungs-Reaktionen (ABP_AshWolf).
-- **Weg beim Treffer:** Stolpern 42 cm (Animation) **plus** Rückstoß (Jab 20 cm, Tritt 72 cm). Der Rückstoß schiebt seit 15.10.
+- **Weg beim Treffer:** Stolpern **21 cm** (Animation; S7even Handtest 15.10.: halbiert – ändern: `Tools/bewegung_setup.py` TREFFER_WEG,
+  Teil `treffer_weg`) **plus** Rückstoß (Jab 20 cm, Tritt 72 cm). Der Rückstoß schiebt seit 15.10.
   schrittweise (`AC_AshKampf.RueckstossTick`, *Add Actor World Offset*) – vorher setzte er eine feste Position und schluckte das Stolpern.
 - **Stehende Test-Banditen** (ohne KI, z. B. Kampf_Bandit_A) stolpern auch: *Character Movement → Run Physics with No Controller*
   an `BP_AshEnemy_Bandit_Base` und Kindern (`Tools/bandit_ohne_ki.py`). Kämpfende Banditen drehen sich zu dir – von hinten/seitlich

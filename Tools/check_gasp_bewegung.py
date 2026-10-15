@@ -1880,8 +1880,8 @@ def k_stoss_soll():
     print(f"{TAG} Kamera-Stoß {name}: Treffer bei {treffer:.2f} s, Kamera vor um {spitze:.1f} cm, 0,5 s danach {danach} cm, Puppe rutscht {weg:.0f} cm, Verlauf {log[:30:2]}")
     if not ks["wumms"]:
         # ohne Wumms bleibt nur das Stolpern der Treffer-Animation (42 cm, Liste A3), kein Rückstoß obendrauf, kein Kamera-Stoß
-        if spitze > 1.0 or weg > 50.0:
-            err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte 0 bzw. höchstens das Stolpern (42 cm) sein")
+        if spitze > 1.0 or weg > 30.0:
+            err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte 0 bzw. höchstens das Stolpern (21 cm) sein")
         pawn().call_method("AshWumms", (True,))
         return
     fx = sorted(ks.get("fx", set()))
@@ -1895,7 +1895,7 @@ def k_stoss_soll():
     if not ks["schwer"] and taumel > 0.05:
         err(f"Taumeln {name}: leichter Schlag ließ taumeln ({taumel:.2f} s)")
     # S7even 15.10.: Jab 20 cm, Tritte 72 cm – plus 42 cm Wurzelweg der Treffer-Animation (Gegner_Treffer_*, Liste A3)
-    soll = (72.0 if ks["schwer"] else 20.0) + 42.0
+    soll = (72.0 if ks["schwer"] else 20.0) + 21.0   # Stolpern 21 cm (S7even Handtest 15.10.: halbiert, bewegung_setup treffer_weg)
     if abs(weg - soll) > 8.0:
         err(f"Rückstoß {name}: Ziel {weg:.0f} cm weg (soll {soll:.0f} cm)")
     if spitze < (14.0 if ks["schwer"] else 8.0):
@@ -2099,7 +2099,7 @@ def k_seite_weg(seite):
         weg.z, d.z = 0.0, 0.0
         entlang = d.x * weg.normal().x + d.y * weg.normal().y
         print(f"{TAG} Treffer von {seite}: Bandit {entlang:.0f} cm vom Spieler weg (gesamt {d.length():.0f} cm)")
-        if entlang < 40.0:
+        if entlang < 30.0:   # Rückstoß 20 + Stolpern 21
             err(f"Treffer von {seite}: Bandit nur {entlang:.0f} cm weg – stolpert nicht")
     return fn
 
@@ -2205,6 +2205,64 @@ if PART == "stimme_bew":
              (9.0, k_stimme_schaden), (9.2, k_stimme_soll("Schaden", 2)), (10.5, k_stimme_tot), (10.7, k_stimme_soll("Tod", 3)), (11.5, None)]
 
 
+# ---- Handtest 15.10. k1/k2/k5: Eingaben während einer Ausweichbewegung werden gemerkt statt verworfen
+def k_dg():
+    return pawn().get_component_by_class(DODGE)
+
+
+def k_alt(tippen, richtung=(0.0, -1.0)):
+    def fn():
+        pawn().call_method("ChangeEnergy", (1000.0, False))
+        st.setdefault("nh_dodge", []).append(k_dg().get_editor_property("LastDodge"))
+        k_dg().call_method("AltDruck", (unreal.Vector2D(*richtung),))
+        if tippen:
+            k_dg().call_method("AltLos")
+    return fn
+
+
+def k_nh_soll(was):
+    def fn():
+        k, d = k_bt(), k_dg()
+        jetzt = unreal.GameplayStatics.get_time_seconds(world())
+        letzte = jetzt - d.get_editor_property("LastDodge")
+        print(f"{TAG} Nachholen {was}: Schlag {k.get_editor_property('Schlag')} seit {k.get_editor_property('SchlagZeit'):.2f} s, "
+              f"letztes Ausweichen vor {letzte:.2f} s, Puffer {k.get_editor_property('Puffer')}, Bewegung {pawn().get_editor_property('character_movement').movement_mode}, "
+              f"Ausweich-Dauer {d.get_editor_property('AktDauer'):.2f}")
+        if was == "k1" and not (k.get_editor_property("Schlag") > 0 and k.get_editor_property("SchlagZeit") < 0.35):
+            err("k1: Klick während des Schritts startet keinen Schlag direkt danach")
+        if was == "k5" and not letzte < 0.5:
+            err(f"k5: Alt kurz vor dem Ende der Ausweichbewegung nicht nachgeholt (letztes Ausweichen vor {letzte:.2f} s)")
+        if was == "k2" and not letzte < 0.9:
+            err(f"k2: Rolle kam nicht, er schlägt weiter (letztes Ausweichen vor {letzte:.2f} s)")
+    return fn
+
+
+def k_platz_merken():
+    p = pawn()
+    st["nh_platz"] = (p.get_actor_location(), p.get_actor_rotation())
+
+
+def k_platz_zurueck():
+    p = pawn()
+    ort, rot = st["nh_platz"]
+    p.set_actor_location(ort, False, True)
+    p.set_actor_rotation(rot, False)
+    p.get_controller().set_control_rotation(rot)
+
+
+if PART == "nachhol_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_freier_platz), (7.2, k_platz_merken), (7.5, k_haende_leer),
+             # k1: Schritt (tippen), 0,2 s später klicken -> Schlag startet, sobald der Schritt (0,45 s) fertig ist
+             (8.0, k_alt(True)), (8.25, k_ruf("Leicht")), (8.75, k_nh_soll("k1")),
+             # k5: Schritt, 0,3 s danach (kurz vor seinem Ende bei 0,45 s) nochmal tippen -> zweiter Schritt direkt danach (gleicher Weg
+             # wie Rolle -> Tippen; die Rolle rückwärts landete im Prüfaufbau im Wasserbecken)
+             (10.0, k_platz_zurueck), (10.5, k_alt(True)), (10.82, k_alt(True, (1.0, 0.0))),
+             (11.3, k_nh_soll("k5")),
+             # k2: Schlag, dann Alt halten und weiter klicken -> Rolle kommt am Abbruch-Punkt, kein neuer Schlag schiebt sie weg
+             (13.5, k_platz_zurueck), (14.0, k_ruf("Leicht")), (14.1, k_alt(False)), (14.35, k_ruf("Leicht")), (14.5, k_ruf("Leicht")), (14.65, k_ruf("Leicht")),
+             (15.3, lambda: k_dg().call_method("AltLos")), (15.4, k_nh_soll("k2")), (16.5, None)]
+
+
 if PART == "gegner_richtung_bew":
     STEPS = [(6.0, setup), (6.5, unequip)]
     for k, sd in enumerate("FBLR"):
@@ -2212,19 +2270,20 @@ if PART == "gegner_richtung_bew":
     STEPS += [(7.5 + 4 * 3.0, None)]
 
 
-if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
+if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, Klick in der Rolle -> Schlag danach, keiner ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)
-    STEPS += [(12.5, k_soll("Einzelschlag", ["L1"])), (12.6, hold_right), (12.7, roll), (12.75, k_ruf("Leicht"))] + k_proben(12.75, 13.6)
-    STEPS += [(13.7, k_soll("Klick in der Rolle", [])), (13.8, lambda: st.update(hold_right=False)), (14.2, k_ausdauer(5)), (14.3, k_ruf("Leicht"))]
-    STEPS += k_proben(14.3, 14.9) + [(15.0, k_soll("ohne Ausdauer", [])), (15.1, k_ausdauer(100)), (15.2, lambda: frei_on())]
+    STEPS += [(12.5, k_soll("Einzelschlag", ["L1"])), (12.6, hold_right), (12.7, roll), (12.75, k_ruf("Leicht"))] + k_proben(12.75, 14.6)
+    # S7even Handtest 15.10. (k1): ein Klick während der Rolle wird gemerkt -> L1 direkt nach der Rolle (früher: verworfen)
+    STEPS += [(14.7, k_soll("Klick in der Rolle", ["L1"])), (14.75, lambda: st.update(hold_right=False)), (15.2, k_ausdauer(5)), (15.3, k_ruf("Leicht"))]
+    STEPS += k_proben(15.3, 15.9) + [(16.0, k_soll("ohne Ausdauer", [])), (16.1, k_ausdauer(100)), (16.2, lambda: frei_on())]
     # Lauf-Angriff: die Figur dreht sich erst zur freien Richtung und beschleunigt -> Klick 1,7 s nach dem Sprint-Start
-    STEPS += [(15.3, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (17.0, k_ruf("Leicht tempo")), (17.4, k_ruf("Leicht"))]
-    STEPS += k_proben(17.0, 19.2) + [(19.3, k_soll("Lauf-Angriff", ["Lauf", "L2"])), (19.4, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))),
-                                     (19.5, lambda: st.update(sprint=False))]
+    STEPS += [(16.3, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (18.0, k_ruf("Leicht tempo")), (18.4, k_ruf("Leicht"))]
+    STEPS += k_proben(18.0, 20.2) + [(20.3, k_soll("Lauf-Angriff", ["Lauf", "L2"])), (20.4, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))),
+                                     (20.5, lambda: st.update(sprint=False))]
     # Rolle 0,1 s nach L1 -> L1 endet erst am Abbruch-Punkt
-    STEPS += [(20.3, k_abbruch_start), (20.3, k_ruf("Leicht")), (20.4, hold_right), (20.4, roll)] + [(20.3 + i / 60.0, k_abbruch_probe) for i in range(1, 60)]
-    STEPS += [(21.4, k_abbruch_end), (21.5, lambda: st.update(hold_right=False)), (22.3, None)]
+    STEPS += [(21.3, k_abbruch_start), (21.3, k_ruf("Leicht")), (21.4, hold_right), (21.4, roll)] + [(21.3 + i / 60.0, k_abbruch_probe) for i in range(1, 60)]
+    STEPS += [(22.4, k_abbruch_end), (22.5, lambda: st.update(hold_right=False)), (23.3, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

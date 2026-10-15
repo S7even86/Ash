@@ -1108,6 +1108,29 @@ GEGNER_TREFFER = ["AS_BH_Hurt_Light_F_Seq", "AS_BH_Hurt_Light_B_Seq", "AS_BH_Hur
 if PART == "treffer_jess":
     jess_umrechnen(GEGNER_TREFFER)
 
+# S7even Handtest 15.10. (t1 „Stolpern um die Hälfte reduzieren“): Wurzelweg der Jess-Treffer auf TREFFER_WEG cm (waagrecht)
+# skalieren – gemessen am End-Bild, darum wiederholbar. Nach jedem treffer_jess erneut laufen lassen.
+TREFFER_WEG = 21.0
+if PART == "treffer_weg":
+    AL = unreal.AnimationLibrary
+    out = []
+    for n_ in GEGNER_TREFFER:
+        a = unreal.load_asset(f"{JESS}/{n_}_Jess")
+        frames = AL.get_num_frames(a)
+        posen = [AL.get_bone_pose_for_frame(a, "root", i, False) for i in range(frames + 1)]
+        ende = posen[-1].translation - posen[0].translation
+        weit = (ende.x ** 2 + ende.y ** 2) ** 0.5
+        k = TREFFER_WEG / weit if weit > 1.0 else 1.0
+        p0 = posen[0].translation
+        pos = [unreal.Vector(p0.x + (x.translation.x - p0.x) * k, p0.y + (x.translation.y - p0.y) * k, x.translation.z) for x in posen]
+        rot = [x.rotation for x in posen]
+        skal = [x.scale3d for x in posen]
+        a.get_editor_property("controller").set_bone_track_keys("root", pos, rot, skal, True)
+        eal.save_loaded_asset(a, only_if_is_dirty=False)
+        neu = AL.get_bone_pose_for_frame(a, "root", frames, False).translation - AL.get_bone_pose_for_frame(a, "root", 0, False).translation
+        out.append((n_, round(weit, 1), round((neu.x ** 2 + neu.y ** 2) ** 0.5, 1)))
+    print(TAG, "treffer_weg (Name, vorher cm, nachher cm)", out)
+
 
 # Gegner-Seite der Hinrichtungen/Betäubung (Task 9b): Zeile -> (Jess-Kopie, Wiederholungen); Kanal DefaultSlot, Wurzelbewegung an
 # (Betäubung: steht fest; Hinrichtung: fällt mit der Animation)

@@ -41,3 +41,14 @@ die Play-Prüfungen laufen erst, wenn S7even am PC ist (Regel: kein Play bei aus
 Alle 11 PASSED: `stimme_bew` (nach Prüf-Korrektur: Feld StimmeLetzte), `blut_bew`, `standfest_bew`, `gegner_richtung_bew`,
 `kamera_stoss_bew`, `schritte8_bew`, `blockbruch_bew`, `faust_block_bew`, `rollen8_bew`, `faust_kombo_bew`, `ausholen_bew`.
 Offen: Handtest-Seite https://claude.ai/artifact/B77z8y4NMEfDoyKg43uWLG.
+
+## Handtest S7even (15.10. abends, Seite B77z8y4NMEfDoyKg43uWLG)
+
+13 OK, 2 später (t4 Funken, k3 Parade), k4 nicht beurteilt. Nicht OK -> behoben und geprüft:
+- t1 Stolpern halbieren: Wurzelweg der Jess-Treffer 42 -> 21 cm (`bewegung_setup.py treffer_weg`).
+- k1 Sperre nach dem Schritt: Klick wurde verworfen und ESRPG nahm den Schlag erst bei ~0,6 s (Figur „fällt“ kurz nach dem schnellen
+  Schritt) -> Klick merken + jedes Bild neu versuchen, „fällt“ bis 0,3 s nach Ausweichen zählt als Boden; Schlag jetzt bei 0,45 s.
+- k2 er boxt weiter: Klicks zählen nicht, solange eine Rolle wartet.
+- k5 Alt nicht erkannt: feste Abklingzeit 0,8 s -> Sperre nur solange die Bewegung läuft, Alt in den letzten 0,3 s wird nachgeholt.
+Prüfung `nachhol_bew` neu; `faust_kombo_bew` an das gewünschte Verhalten angepasst (Klick in der Rolle -> Schlag danach); alle PASSED.
+

@@ -107,7 +107,10 @@ const WINKEL = w => `(select (== ${w} 0) 0.0 (select (== ${w} 1) 180.0 (select (
 const FAUST = `(> ${V("AbbruchAb")} 0.0)`;
 // Review 15.10.: Art und Dauer der laufenden Ausweichbewegung beim Start merken – EndRoll und die Schlag-Sperre (add_kampf ROLLT)
 // lasen sonst den aktuellen SchrittModus bzw. immer DodgeRollSeconds (Schritt sperrte Schläge 0,7 statt 0,45 s)
-await ensureVars(DG, [["AktSchritt", "bool"], ["AktDauer", "float"]]);
+await ensureVars(DG, [["AktSchritt", "bool"], ["AktDauer", "float"], ["LockDauer", "float"]]);
+// S7even Handtest 15.10. (k5 „manchmal wird es nicht erkannt“): Sperre = Dauer der laufenden Bewegung (AktDauer/LockDauer) statt fester
+// DodgeCooldown 0,8 s; ein Druck in den letzten NACHHOL s davor wird gemerkt und am Ende nachgeholt
+const NACHHOL = 0.3;
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 
 // Server: eigentliche Rolle. Prüfungen, Ausdauer, Blickrichtung, Unverwundbarkeit, Animation, Timer.
@@ -121,7 +124,9 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
       (bind cm (Class|Character|GetCharacterMovement :self ch))
       (bind halt ${HALT})
       (bind now (Utilities|Time|GetGameTimeinSeconds))
-      (bind grounded (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))))
+      ; Handtest 15.10. (k1/k5): der schnelle Ausweichschritt hebt die Figur auf unebenem Boden kurz vom Boden (IsFalling, Wurzel-Höhe 0) –
+      ; bis 0,3 s nach Ende einer Ausweichbewegung zählt das noch als Boden (sonst verfiel das nachgeholte Ausweichen)
+      (bind grounded (and (not (Movement|IsSwimming :self cm)) (or (not (Movement|IsFalling :self cm)) (< (- now ${V("LastDodge")}) (+ ${V("AktDauer")} 0.3)))))
       ; Handtest 04.10. (k5): aus dem eigenen Schlag heraus rollen, sobald dessen Treffer-Moment vorbei ist (Schlag-Animation
       ; weiter als DodgeAttackCancel s) – davor gesperrt (kein Schlagen und Ausweichen zugleich)
       (bind animi (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
@@ -136,7 +141,7 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
                         (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))
       (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${KOSTEN}))
                          (and grounded (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
-                    (and (>= (- now ${V("LastDodge")}) ${T("DodgeCooldown")})
+                    (and (>= (- now ${V("LastDodge")}) ${V("AktDauer")})
                          (or cancel (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))))
       (if frisch
         (Variables|Default|SetWartetDir WorldDir)
@@ -170,7 +175,13 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
             (Class|ACAshKampf|SetPuffer :self ${KAMPF_KOMP} :Puffer 0)
             (Variables|Default|SetWartetDir WorldDir)
             (Variables|Default|SetWartetWahl Wahl)
-            (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (select ${FAUST} (- ${V("AbbruchAb")} now) (- ${T("DodgeAttackCancel")} pos))) :bLooping false))))))
+            (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (select ${FAUST} (- ${V("AbbruchAb")} now) (- ${T("DodgeAttackCancel")} pos))) :bLooping false)
+            (elif (< (- ${V("AktDauer")} (- now ${V("LastDodge")})) ${NACHHOL})
+              ; Handtest k5: kurz vor dem Ende der laufenden Rolle/des Schritts gedrückt -> merken und direkt danach ausführen
+              (if (> (- ${V("AktDauer")} (- now ${V("LastDodge")})) 0.0)
+                (Variables|Default|SetWartetDir WorldDir)
+                (Variables|Default|SetWartetWahl Wahl)
+                (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (- ${V("AktDauer")} (- now ${V("LastDodge")}))) :bLooping false))))))))
     (:CastFailed)))`);
 
 await writeFn(DG, "DodgeNachholen", [], `(fn DodgeNachholen ()
@@ -192,7 +203,7 @@ await writeFn(DG, "EndRoll", [], `(fn EndRoll ()
       ; Schritt (S7even 15.10.: „nach dem Ausfallschritt reagiert der Char kurz nicht“): Weg ist nach ~0,42 s fertig, die Animation
       ; läuft bis 0,83 s -> bei SchrittSekunden ausblenden (an alle Rechner), damit die Figur sofort wieder reagiert
       (if ${V("AktSchritt")}
-        (Class|BPCharacterBase|StopAnimation(Multicast) :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :InBlendOutTime 0.2 :SlotNodeName "None")))
+        (Class|BPCharacterBase|StopAnimation(Multicast) :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :InBlendOutTime 0.1 :SlotNodeName "None")))
     (:CastFailed)))`);
 
 // Server-Ereignisse je Richtung (der DSL legt keine Ereignis-Parameter an): ServerDodgeF/B/L/R rechnen die Weltrichtung
@@ -321,16 +332,21 @@ await writeFn(DG, "LockMoveInput", [], `(fn LockMoveInput ()
       (bind frisch (and (and (Animation|Montage|MontageIsActive :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) (< pos 0.1))
                         (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))
       (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${KOSTEN}))
-                         (and (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))) (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
-                    (and (>= (- now ${V("LastLock")}) ${T("DodgeCooldown")})
+                         (and (and (not (Movement|IsSwimming :self cm)) (or (not (Movement|IsFalling :self cm)) (< (- now ${V("LastLock")}) (+ ${V("LockDauer")} 0.3))))
+                              (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
+                    (and (>= (- now ${V("LastLock")}) ${V("LockDauer")})
                          (or cancel (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))))
       (if frisch
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "LockMoveInput" :Time 0.12 :bLooping false)
       (elif ok
         (Variables|Default|SetLastLock now)
+        (Variables|Default|SetLockDauer ${DAUER})
         (if (not (Input|IsMoveInputIgnored :self ctrl))
           (Input|SetIgnoreMoveInput :self ctrl :bNewMoveInput true))
-        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ReleaseMoveInput" :Time ${DAUER} :bLooping false))))
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ReleaseMoveInput" :Time ${DAUER} :bLooping false)
+        (elif (and (< (- ${V("LockDauer")} (- now ${V("LastLock")})) ${NACHHOL}) (> (- ${V("LockDauer")} (- now ${V("LastLock")})) 0.0))
+          ; wie der Server (Rollen): kurz vor Ende gedrückt -> Sperre der nachgeholten Bewegung direkt danach
+          (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "LockMoveInput" :Time (+ 0.02 (- ${V("LockDauer")} (- now ${V("LastLock")}))) :bLooping false)))))
     (:CastFailed)))`);
 await writeFn(DG, "TryDodge", [], `(fn TryDodge ()
   (CallFunction|LockMoveInput)

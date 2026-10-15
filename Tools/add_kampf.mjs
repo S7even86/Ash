@@ -86,7 +86,7 @@ if (STEPS.includes("bauteil")) {
   await ensureVars(K, [
     ["Zeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["WeiterVon", "float", liste], ["WeiterBis", "float", liste],
     ["Abbruch", "float", liste], ["Faktor", "float", liste], ["Ausdauer", "float", liste], ["SprintTempo", "float", werte],
-    ["Schlag", "int", { rep: "Replicated" }], ["SchlagZeit", "float"], ["Puffer", "int"], ["Naechster", "int"], ["KonterBis", "float"],
+    ["Schlag", "int", { rep: "Replicated" }], ["SchlagZeit", "float"], ["Puffer", "int"], ["PufferAb", "float"], ["Naechster", "int"], ["KonterBis", "float"],
     ["AshSchadenFaktor", "float", { rep: "Replicated" }], ["Blockt", "bool", { rep: "Replicated" }], ["BlockWunsch", "bool"],
     ["KonterDauer", "float", werte], ["ZeilenOben", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["ObenTempo", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["OptikSpielt", "int"],
     ["Haltung", "bool", { rep: "Replicated" }], ["HaltungBis", "float"], ["HaltungDauer", "float", werte],
@@ -139,7 +139,8 @@ if (STEPS.includes("bauteil")) {
   (bind ch ${FIG})
   (bind cm (Class|Character|GetCharacterMovement :self ch))
   (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${W("Ausdauer", "Rolle")}))
-                (and (and (not (or (Movement|IsFalling :self cm) (Movement|IsSwimming :self cm))) (not ${ROLLT}))
+                ; Handtest 15.10. (k1): kurz nach einem Ausweichschritt meldet die Figur „fällt“ (schneller Wurzelweg) – zählt bis 0,3 s danach als Boden
+                (and (and (and (not (Movement|IsSwimming :self cm)) (or (not (Movement|IsFalling :self cm)) (< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (+ (Class|ACAshDodge|GetAktDauer :self ${DG}) 0.3)))) (not ${ROLLT}))
                      (or (not ${V("Blockt")}) (== Rolle 10)))))
   (if ok
     ; Handtest 14.10.: im Laufen (ab ObenTempo) leichte Schläge nur Oberkörper – Beine joggen weiter, kein Abbremsen
@@ -162,10 +163,14 @@ if (STEPS.includes("bauteil")) {
   ; Server: frei -> sofort; sonst merken (Puffer), KampfTick startet ihn am Weiter-Fenster
   (bind r (CallFunction|NaechsteRolle :Schwer Schwer))
   (Variables|Default|SetNaechster r)
-  (if (== ${V("Schlag")} 0)
-    (CallFunction|Starte :Rolle ${V("Naechster")})
-    (else
-      (Variables|Default|SetPuffer ${V("Naechster")}))))`);
+  ; Handtest 15.10. (k2): wartet eine Rolle (AC_AshDodge.DodgeNachholen), zählen Klicks nicht – sonst schiebt jeder Klick sie weiter.
+  ; (k1): während einer Rolle/eines Schritts (ROLLT) merken statt verwerfen – KampfTick startet ihn, sobald die Bewegung fertig ist
+  (if (not (Utilities|Time|IsTimerActivebyFunctionName :Object ${DG} :FunctionName "DodgeNachholen"))
+    (if (and (== ${V("Schlag")} 0) (not ${ROLLT}))
+      (CallFunction|Starte :Rolle ${V("Naechster")})
+      (else
+        (Variables|Default|SetPuffer ${V("Naechster")})
+        (Variables|Default|SetPufferAb ${NOW})))))`);
   await writeFn(K, "Leicht", [], `(fn Leicht ()
   (CallFunction|Eingabe :Schwer false))`);
   await writeFn(K, "Schwer", [], `(fn Schwer ()
@@ -234,7 +239,15 @@ if (STEPS.includes("bauteil")) {
         (Variables|Default|SetPuffer 0)
         (CallFunction|Starte :Rolle ${V("Naechster")})
         (elif (>= ${V("SchlagZeit")} ${W("WeiterBis", V("Schlag"))})
-          (CallFunction|Ende))))))`);
+          (CallFunction|Ende))))
+    (else
+      ; Handtest k1: Klick während Rolle/Schritt gemerkt -> starten, sobald die Bewegung fertig ist
+      ; ESRPG nimmt den Schlag erst an, wenn die Schritt-Animation ausgeblendet ist -> jedes Bild neu versuchen, Puffer erst bei
+      ; Erfolg löschen; ein gemerkter Klick verfällt nach 0,8 s (sonst käme z. B. nach leerer Ausdauer viel später ein Schlag)
+      (if (and (> ${V("Puffer")} 0) (not ${ROLLT}))
+        (Variables|Default|SetNaechster ${V("Puffer")})
+        (CallFunction|Starte :Rolle ${V("Naechster")})
+        (Variables|Default|SetPuffer (select (or (> ${V("Schlag")} 0) (> (- ${NOW} ${V("PufferAb")}) 0.8)) 0 ${V("Naechster")}))))))`);
   await compile(K, false);
 
   const graph = { refPath: `${K}:EventGraph` };
