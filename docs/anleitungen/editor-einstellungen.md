@@ -1437,6 +1437,17 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
   Deckung – der Bandit taumelt AshBlockBruch Sekunden, und dieser Treffer geht durch. (Zähler `AC_AshBandit.BlockTreffer`.)
 - Bau: `Tools/add_kampf.mjs blockbruch`, dann `rueckstoss`; Prüfung `check_gasp_bewegung.py blockbruch_bew`.
 
+### 43.16 Kurzer Ausweichschritt in der Kampfhaltung (15.10.)
+
+In der Kampfhaltung (R) macht die linke Alt-Taste statt der Rolle einen **kurzen Ausweichschritt** (Survival-Pack „Dodge“) in
+8 Richtungen: ~1,5 m, ~0,85 s, **10 Ausdauer** (Rolle 20), ohne Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach.
+Ohne Kampfhaltung bleibt es die Rolle.
+
+- Werte: `AC_AshDodge` → *Class Defaults* → **SchrittKosten** (10), **SchrittSekunden** (0,75 = Bewegungssperre), **SchrittAnims**
+  (Zeilen `Ash_Kampf_Schritt_F/B/L/R/FL/FR/BL/BR` in `DT_AshAnimations_Player`, Tempo 1,4).
+- Weg/Tempo ändern: Claude sagen – `Tools/kampf_setup.py schritte_kampf` (SCHRITT_WEITE 0,6 = 150 cm, SCHRITT_TEMPO 1,4).
+- Prüfung `check_gasp_bewegung.py schritte8_bew`.
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

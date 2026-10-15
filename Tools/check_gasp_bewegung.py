@@ -1989,6 +1989,49 @@ if PART == "blockbruch_bew":
     STEPS.sort(key=lambda x: x[0])
 
 
+# ---- Kurzer Ausweichschritt in der Kampfhaltung (Liste A2, 15.10.): 8 Richtungen, ~150 cm, keine Drehung, 10 Ausdauer
+def k_schritt(name, x, y, soll_winkel):
+    def fn():
+        p = pawn()
+        p.call_method("ChangeEnergy", (1000.0, False))
+        if not k_bt().get_editor_property("Haltung"):
+            k_r_tippen()
+        st["kr8"] = {"name": name, "soll": soll_winkel, "ort": p.get_actor_location(), "gier": p.get_actor_rotation().yaw,
+                     "e": p.get_editor_property("Energy")}
+        p.get_component_by_class(DODGE).call_method("QueueDodge", (unreal.Vector2D(x, y),))
+    return fn
+
+
+def k_schritt_soll():
+    import math
+    p, r = pawn(), st.pop("kr8")
+    d = p.get_actor_location() - r["ort"]
+    rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=r["gier"])
+    vor, rechts = unreal.MathLibrary.get_forward_vector(rot), unreal.MathLibrary.get_right_vector(rot)
+    w = math.degrees(math.atan2(d.x * rechts.x + d.y * rechts.y, d.x * vor.x + d.y * vor.y))
+    weit, kosten = math.hypot(d.x, d.y), r["e"] - r.get("e_nach", p.get_editor_property("Energy"))
+    dreh = (p.get_actor_rotation().yaw - r["gier"] + 540.0) % 360.0 - 180.0
+    fehler = (w - r["soll"] + 540.0) % 360.0 - 180.0
+    print(f"{TAG} Schritt {r['name']}: Richtung {w:.0f}° (soll {r['soll']}°), {weit:.0f} cm, gedreht {dreh:.0f}°, Ausdauer -{kosten:.0f}, Haltung {k_bt().get_editor_property('Haltung')}")
+    if abs(fehler) > 25.0 or not 110.0 <= weit <= 210.0:
+        err(f"Schritt {r['name']}: Richtung {w:.0f}° statt {r['soll']}° oder Weg {weit:.0f} cm (soll ~150)")
+    if abs(dreh) > 15.0:
+        err(f"Schritt {r['name']}: Figur dreht sich {dreh:.0f}°")
+    if abs(kosten - 10.0) > 1.0:
+        err(f"Schritt {r['name']}: Ausdauer -{kosten:.0f} statt 10")
+
+
+if PART == "schritte8_bew":   # wie rollen8_bew, aber in der Kampfhaltung
+    FOLGE = [("vorn", 0, 1, 0), ("zurück", 0, -1, 180), ("links", -1, 0, -90), ("rechts", 1, 0, 90),
+             ("vorn-links", -0.7, 0.7, -45), ("hinten-rechts", 0.7, -0.7, 135), ("vorn-rechts", 0.7, 0.7, 45), ("hinten-links", -0.7, -0.7, -135)]
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_freier_platz), (7.5, k_haende_leer)]
+    for k, (n, x, y, w) in enumerate(FOLGE):
+        # Ausdauer direkt nach dem Schritt messen (danach erholt sie sich wieder)
+        STEPS += [(8.0 + k * 1.6, k_schritt(n, x, y, w)), (8.2 + k * 1.6, lambda: st["kr8"].update(e_nach=pawn().get_editor_property("Energy"))),
+                  (9.3 + k * 1.6, k_schritt_soll)]
+    STEPS += [(8.0 + len(FOLGE) * 1.6, None)]
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)

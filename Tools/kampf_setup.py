@@ -535,27 +535,31 @@ ROLL_MH = "/Game/Ash/Characters/Animations/Bewegung/MH"
 ROLL_RICHTUNG = [("F", "F"), ("B", "BL"), ("L", "L"), ("R", "R"), ("FL", "L_45"), ("FR", "R_45"), ("BL", "BL_45"), ("BR", "BR_45")]
 ROLL_WEITE = 1.5   # wie die bisherige Rolle (bewegung_setup.py ROLLE_WEITE, Handtest 12.10.)
 
-if PART == "rollen":
+def ausweich_kopien(art, richtungen, weite, rate, zeile_fn, feld):
+    # Kopien AS_BH_<art>_<n>_Seq_Ash_MH (Wurzelweg x weite vom Original), Zeilen nach Vorlage Ash_Dodge_Roll (Tempo rate),
+    # Griffe in AC_AshDodge.<feld> (Reihenfolge = DodgeDir 0..7)
     dt, rows = dt_rows()
-    vorlage = next(r for r in rows if r[0] == "Ash_Dodge_Roll")   # Tempo, Ein-/Ausblenden der bisherigen Rolle übernehmen
+    vorlage = next(r for r in rows if r[0] == "Ash_Dodge_Roll")   # Ein-/Ausblenden der bisherigen Rolle übernehmen
     namen = [r[0] for r in rows]
     griffe, fertig = [], []
-    for d, n in ROLL_RICHTUNG:
-        quelle, kopie = f"{ROLL_MH}/AS_BH_Roll_{n}_Seq_MH", f"{ROLL_MH}/AS_BH_Roll_{n}_Seq_Ash_MH"
+    for d, n in richtungen:
+        quelle, kopie = f"{ROLL_MH}/AS_BH_{art}_{n}_Seq_MH", f"{ROLL_MH}/AS_BH_{art}_{n}_Seq_Ash_MH"
         if not eal.does_asset_exist(kopie):
             eal.duplicate_asset(quelle, kopie)
         rb, rn = unreal.load_asset(quelle), unreal.load_asset(kopie)
         nf = AL.get_num_frames(rb)
         keys = [AL.get_bone_pose_for_frame(rb, "root", f, False) for f in range(nf + 1)]
-        rn.get_editor_property("controller").set_bone_track_keys("root", [k.translation * ROLL_WEITE for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
+        rn.get_editor_property("controller").set_bone_track_keys("root", [k.translation * weite for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
         AL.set_bone_compression_settings(rn, AL.get_bone_compression_settings(rn))
         rn.set_editor_property("enable_root_motion", True)
         rn.modify()
         eal.save_loaded_asset(rn, only_if_is_dirty=False)
-        zeile = "Ash_Dodge_Roll" if d == "F" else f"Ash_Dodge_Roll_{d}"
+        zeile = zeile_fn(d)
         r = [zeile] + list(vorlage[1:])
         name = kopie.split("/")[-1]
         r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{kopie}.{name}'\"", r[2])
+        if rate:
+            r[2] = re.sub(r"InPlayRate=[0-9.]+", f"InPlayRate={rate:.6f}", r[2])
         if zeile in namen:
             rows[namen.index(zeile)] = r
         else:
@@ -569,10 +573,31 @@ if PART == "rollen":
     eal.save_loaded_asset(dt, only_if_is_dirty=False)
     dg = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshDodge")
     cdo = unreal.get_default_object(dg.generated_class())
-    cdo.set_editor_property("DodgeAnims", griffe)
+    cdo.set_editor_property(feld, griffe)
+    return dg, fertig
+
+
+if PART == "rollen":
+    dg, fertig = ausweich_kopien("Roll", ROLL_RICHTUNG, ROLL_WEITE, None, lambda d: "Ash_Dodge_Roll" if d == "F" else f"Ash_Dodge_Roll_{d}", "DodgeAnims")
     unreal.BlueprintEditorLibrary.compile_blueprint(dg)
     dg.modify()
     eal.save_loaded_asset(dg, only_if_is_dirty=False)
     cdo = unreal.get_default_object(dg.generated_class())
     print(TAG, "rollen", fertig, "DodgeAnims", [str(h.row_name) for h in cdo.get_editor_property("DodgeAnims")])
+
+# ---- Kurzer Ausweichschritt in der Kampfhaltung (S7even 15.10., Liste A2): Survival-Pack „Dodge“ statt Rolle, wenn AC_AshKampf.Haltung.
+# Gemessen 15.10.: alle 1,17 s, 250 cm, keine Wurzel-Drehung; FL/FR beide gerade vorn, BL/BR beide gerade zurück.
+SCHRITT_RICHTUNG = [("F", "FL"), ("B", "BL"), ("L", "L"), ("R", "R"), ("FL", "L_45"), ("FR", "R_45"), ("BL", "BL_45"), ("BR", "BR_45")]
+SCHRITT_WEITE, SCHRITT_TEMPO = 0.6, 1.4    # 150 cm, ~0,84 s
+SCHRITT_SEKUNDEN, SCHRITT_KOSTEN = 0.75, 10.0   # Bewegungssperre/Ende, Ausdauer (Rolle 20)
+if PART == "schritte_kampf":
+    dg, fertig = ausweich_kopien("Dodge", SCHRITT_RICHTUNG, SCHRITT_WEITE, SCHRITT_TEMPO, lambda d: f"Ash_Kampf_Schritt_{d}", "SchrittAnims")
+    cdo = unreal.get_default_object(dg.generated_class())
+    cdo.set_editor_property("SchrittSekunden", SCHRITT_SEKUNDEN)
+    cdo.set_editor_property("SchrittKosten", SCHRITT_KOSTEN)
+    unreal.BlueprintEditorLibrary.compile_blueprint(dg)
+    dg.modify()
+    eal.save_loaded_asset(dg, only_if_is_dirty=False)
+    cdo = unreal.get_default_object(dg.generated_class())
+    print(TAG, "schritte", fertig, [str(h.row_name) for h in cdo.get_editor_property("SchrittAnims")], cdo.get_editor_property("SchrittSekunden"), cdo.get_editor_property("SchrittKosten"))
 
