@@ -1484,7 +1484,7 @@ Bau `add_kampf.mjs standfest`, Prüfung `standfest_bew`.
 - Technik: `BFL_AshWorld.AshTrefferRichtung` stellt vor ESRPGs Treffer-Logik *DefaultHitReactionAnim* des Banditen um.
   Bau: `bewegung_setup.py treffer_jess`, `kampf_setup.py gegner_treffer`, `add_kampf.mjs rueckstoss`; Prüfung `gegner_richtung_bew`.
 - Wölfe haben eigene Richtungs-Reaktionen (ABP_AshWolf).
-- **Weg beim Treffer:** Stolpern **21 cm** (Animation; S7even Handtest 15.10.: halbiert – ändern: `Tools/bewegung_setup.py` TREFFER_WEG,
+- **Weg beim Treffer:** Stolpern **10,5 cm** (Animation; S7even Handtest 15.10.: zweimal halbiert – ändern: `Tools/bewegung_setup.py` TREFFER_WEG,
   Teil `treffer_weg`) **plus** Rückstoß (Jab 20 cm, Tritt 72 cm). Der Rückstoß schiebt seit 15.10.
   schrittweise (`AC_AshKampf.RueckstossTick`, *Add Actor World Offset*) – vorher setzte er eine feste Position und schluckte das Stolpern.
 - **Stehende Test-Banditen** (ohne KI, z. B. Kampf_Bandit_A) stolpern auch: *Character Movement → Run Physics with No Controller*

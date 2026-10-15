@@ -1880,8 +1880,8 @@ def k_stoss_soll():
     print(f"{TAG} Kamera-Stoß {name}: Treffer bei {treffer:.2f} s, Kamera vor um {spitze:.1f} cm, 0,5 s danach {danach} cm, Puppe rutscht {weg:.0f} cm, Verlauf {log[:30:2]}")
     if not ks["wumms"]:
         # ohne Wumms bleibt nur das Stolpern der Treffer-Animation (42 cm, Liste A3), kein Rückstoß obendrauf, kein Kamera-Stoß
-        if spitze > 1.0 or weg > 30.0:
-            err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte 0 bzw. höchstens das Stolpern (21 cm) sein")
+        if spitze > 1.0 or weg > 18.0:
+            err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte 0 bzw. höchstens das Stolpern (10,5 cm) sein")
         pawn().call_method("AshWumms", (True,))
         return
     fx = sorted(ks.get("fx", set()))
@@ -1895,7 +1895,7 @@ def k_stoss_soll():
     if not ks["schwer"] and taumel > 0.05:
         err(f"Taumeln {name}: leichter Schlag ließ taumeln ({taumel:.2f} s)")
     # S7even 15.10.: Jab 20 cm, Tritte 72 cm – plus 42 cm Wurzelweg der Treffer-Animation (Gegner_Treffer_*, Liste A3)
-    soll = (72.0 if ks["schwer"] else 20.0) + 21.0   # Stolpern 21 cm (S7even Handtest 15.10.: halbiert, bewegung_setup treffer_weg)
+    soll = (72.0 if ks["schwer"] else 20.0) + 10.5   # Stolpern 10,5 cm (S7even Handtest 15.10.: zweimal halbiert, bewegung_setup treffer_weg)
     if abs(weg - soll) > 8.0:
         err(f"Rückstoß {name}: Ziel {weg:.0f} cm weg (soll {soll:.0f} cm)")
     if spitze < (14.0 if ks["schwer"] else 8.0):
@@ -2099,7 +2099,7 @@ def k_seite_weg(seite):
         weg.z, d.z = 0.0, 0.0
         entlang = d.x * weg.normal().x + d.y * weg.normal().y
         print(f"{TAG} Treffer von {seite}: Bandit {entlang:.0f} cm vom Spieler weg (gesamt {d.length():.0f} cm)")
-        if entlang < 30.0:   # Rückstoß 20 + Stolpern 21
+        if entlang < 25.0:   # Rückstoß 20 + Stolpern 10,5
             err(f"Treffer von {seite}: Bandit nur {entlang:.0f} cm weg – stolpert nicht")
     return fn
 

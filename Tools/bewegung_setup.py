@@ -1110,7 +1110,7 @@ if PART == "treffer_jess":
 
 # S7even Handtest 15.10. (t1 „Stolpern um die Hälfte reduzieren“): Wurzelweg der Jess-Treffer auf TREFFER_WEG cm (waagrecht)
 # skalieren – gemessen am End-Bild, darum wiederholbar. Nach jedem treffer_jess erneut laufen lassen.
-TREFFER_WEG = 21.0
+TREFFER_WEG = 10.5   # S7even Handtest 15.10.: 42 -> 21 -> nochmal halbiert
 if PART == "treffer_weg":
     AL = unreal.AnimationLibrary
     out = []
