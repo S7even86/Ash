@@ -17,7 +17,7 @@ Danach: Kapitel-Abschluss (Anleitung §43 durchsehen, unabhängige Gesamtprüfun
    Ein-/Ausstieg fehlt in allen Paketen.
 8. ✅ **Handlungen aus Free100Animations** – Aufheben, Truhe/Tür, Essen/Trinken, Feuer, … (Lager, MIT/frei; Wurzelweg prüfen,
    Standard-Umrechner auf MetaHuman).
-9. **Klettern und Überspringen** – GASP-Traversal (Spike-Kandidat seit Paket 7).
+9. ➜ **Klettern und Überspringen** (S7even 15.10.: eigenes Kapitel; Bauplan-Abschnitt 9 in docs/superpowers/plans/2026-10-15-bewegung-runde-b.md) – GASP-Traversal (Spike-Kandidat seit Paket 7).
 
 Die Kampf-Schritte wiederholen sich später für jede Waffe einzeln (Memory „Neue Waffe: Ablauf“).
 
