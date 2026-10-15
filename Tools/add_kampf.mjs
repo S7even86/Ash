@@ -742,7 +742,15 @@ if (STEPS.includes("rueckstoss")) {
             (if (> f 1.0)
               (CallFunction|AshTaumeln :Ziel z :Sekunden (Class|BPAshPlayerCharacter|GetAshTaumeln :self p)))))
         (:CastFailed)))
-    (:CastFailed)))`);
+    (:CastFailed
+      ; 15.10. (Liste A4 Nachtrag): andere Verursacher (Pfeil, Bandit trifft Wolf …): Blut/Funken + Schmerzlaut + Richtungs-Zucken,
+      ; aber kein Rückstoß/Block-Zählen (die hängen am Faust-Schaden des Spielers)
+      (Utilities|Casting|CastToCharacter :Object ziel
+        (:then
+          (bind z2 (Utilities|Casting|CastToCharacter :Object ziel))
+          (CallFunction|AshTrefferFXAusloesen :Ziel z2)
+          (CallFunction|AshTrefferRichtung :Ziel z2 :Angreifer DamageCauser))
+        (:CastFailed)))))`);
   await compile(BFL, false);
   const EN = "/Game/Ash/Characters/Enemies";
   for (const bp of [`${EN}/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base`, `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf`]) {
@@ -1040,6 +1048,40 @@ if (STEPS.includes("stimme")) {
           (else
             ${SPIEL(L("Tod"), "self")}))))`);
   await call("compile_blueprint", { blueprint: { refPath: EN }, warnings_as_errors: false });
+  // Banditen-Anstrengung beim eigenen Angriff (15.10.): Tick (jeder Rechner, hinter dem Eltern-Tick) erkennt den Beginn von IsAttacking
+  // (ESRPG-Marke, läuft mit der Montage überall) -> in 50 % ein Anstrengungslaut
+  await ensureVars(EN, [["AshStimmeAngriff", "bool"], ["AshStimmeNeu", "bool"]]);
+  await call("compile_blueprint", { blueprint: { refPath: EN }, warnings_as_errors: false });
+  await writeFn(EN, "AshStimmeTick", [], `(fn AshStimmeTick ()
+      ; erst den neuen Wert gegen den alten prüfen und merken (Art), dann den alten nachziehen – Rechen-Knoten werten neu aus
+      (bind greift (Variables|State|Interactions|GetIsAttacking))
+      (bind neu (and (and greift (not (Variables|Default|GetAshStimmeAngriff))) (< (Math|Random|RandomFloat) 0.5)))
+      (Variables|Default|SetAshStimmeNeu neu)
+      (Variables|Default|SetAshStimmeAngriff greift)
+      (if (Variables|Default|GetAshStimmeNeu)
+        (CallFunction|AshStimme :Art 1)))`);
+  await call("compile_blueprint", { blueprint: { refPath: EN }, warnings_as_errors: false });
+  {
+    const eg = { refPath: `${EN}:EventGraph` };
+    const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+    const alle = [];
+    for (const n of await call("find_nodes", { graph: eg, title: "" })) alle.push([n, await info(n)]);
+    if (alle.some(([, i]) => (i.type_id ?? "").split("|").pop() === "AshStimmeTick")) console.log("ASH-KAMPF Bandit-Tick: AshStimmeTick schon eingehängt");
+    else {
+      const [tick, ti] = alle.find(([, i]) => /CallParentFunction/.test(i.type_id ?? "") && /Tick/i.test(JSON.stringify(i.input_pins)))
+        ?? alle.find(([n]) => /CallParentFunction_1$/.test(n.refPath));
+      const thenOut = ti.output_pins.findIndex(p => p.name === "then");
+      const weiter = (ti.output_pins[thenOut].connected_pins ?? [])[0];
+      const neu = await call("create_node", { graph: eg, type_id: "CallFunction|AshStimmeTick", pos: { x: 700, y: 400 } });
+      const ni = await info(neu);
+      const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+      if (weiter) await call("break_pins", { output_pin: pin(tick, "out", thenOut), input_pin: weiter });
+      await call("connect_pins", { output_pin: pin(tick, "out", thenOut), input_pin: pin(neu, "in", ni.input_pins.findIndex(p => p.name === "execute")) });
+      if (weiter) await call("connect_pins", { output_pin: pin(neu, "out", ni.output_pins.findIndex(p => p.name === "then")), input_pin: weiter });
+      console.log("ASH-KAMPF Bandit-Tick: AshStimmeTick hinter dem Eltern-Tick eingehängt", weiter ? "(Rest umgehängt)" : "");
+    }
+    await call("compile_blueprint", { blueprint: { refPath: EN }, warnings_as_errors: false });
+  }
   // Spieler: StimmeTick/StimmeSpielen in AC_AshKampf
   await ensureVars(K, [["StimmeArt", "int"], ["StimmeSchlag", "int"], ["StimmeLeben", "float"], ["StimmeLebt", "bool"], ["StimmeZeit", "float"]]);
   await compile(K, false);

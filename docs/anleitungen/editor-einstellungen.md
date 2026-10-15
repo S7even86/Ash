@@ -1509,9 +1509,12 @@ Rechner für sich; gestartet wird es beim ersten Nahkampf-Treffer (nur Pfeil-Tre
   *Ash|Stimme*, Klassen-Standardwerte). Spieler = Mann C, Spielerin = Frau A, Nahkampf-Bandit = Mann A, Bogen = Mann B, Anführer =
   Mann D. Tauschen: `Tools/stimmen_setup.py` (FIGUREN/MUSTER) oder die Listen im Blueprint von Hand füllen.
 - Wann: Spieler – schwerer Schlag/Tritt immer, leichter Schlag in 30 % ein Anstrengungslaut; Schmerz, wenn das Leben um ≥ 3 fällt
-  (höchstens alle 0,8 s); Todesschrei. Banditen – Schmerz bei 60 % der nicht geblockten Treffer, Todesschrei. Alles auf jedem Rechner.
+  (höchstens alle 0,8 s); Todesschrei. Banditen – Anstrengung bei 50 % ihrer eigenen Angriffe (`AshStimmeTick` im Tick), Schmerz bei
+  60 % der nicht geblockten Treffer, Todesschrei. Alles auf jedem Rechner.
 - Bau: `node Tools/add_kampf.mjs stimme`, danach `trefferfx` und `blut`; Prüfung `stimme_bew` (Spieler).
-- Noch nicht: Banditen-Anstrengung bei eigenen Angriffen, Wachen-Rufe (`Vendor/Wary_NPC_Guards_Male`, liegt bereit).
+- **Pfeile** (und andere Verursacher, z. B. Bandit trifft Wolf) lösen seit 15.10. auch Blut/Funken, Schmerzlaut, Blutspur und das
+  Richtungs-Zucken aus – Rückstoß und Block-Zählen bleiben beim Faust-/Waffen-Schaden des Spielers.
+- Noch nicht: Wachen-Rufe (`Vendor/Wary_NPC_Guards_Male`, Auswahl in `docs/reference/banditen-rufe.md`, wartet auf S7evens Entscheidung).
 
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
