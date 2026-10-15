@@ -162,6 +162,8 @@ def sign(text, loc, size, label):
     tc.set_editor_property("text", text)
     tc.set_editor_property("world_size", size)
     tc.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_LEFT)
+    if label.startswith("Karte_Paket_"):   # S7even 15.10.: Paket-Namen in Weiß schlecht lesbar -> blau
+        tc.set_editor_property("text_render_color", unreal.Color(r=40, g=110, b=255, a=255))
     return t
 
 
