@@ -1,0 +1,192 @@
+{
+ "_hinweis": "Pack-Liste für Tools/lager_ressourcen_karte.py (S7even 16.10.: Sichtungskarten Holz + Stein/Erz im Lager). muster/ohne = Regex auf den Asset-Namen. Quellen: docs/reference/ressourcen-sichtung-fab.md + ressourcen-sichtung-platte.md – /Game/Brushify in der Lager-Wurzel sind nur Umleitungen (1,4 KB), echte Modelle unter /Game/Vendor/Brushify.",
+ "holz": [
+  {
+   "pack": "European Beech (Quixel)",
+   "ordner": [
+    "/Game/Vendor/EuropeanBeech"
+   ],
+   "muster": "EuropeanBeech_(Forest|Field)",
+   "max": 20
+  },
+  {
+   "pack": "MAE Oak Forest",
+   "ordner": [
+    "/Game/MAEOakForest"
+   ],
+   "muster": "(?i)(Oak_Tree|Oak_Log|Mossy_Log|Downy_Oak|Oak_Stump)",
+   "max": 30
+  },
+  {
+   "pack": "MGE Fichtenwald (Project Nature)",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/ThirdParty/PN_interactiveSpruceForest/Meshes"
+   ],
+   "muster": "(?i)^spruce_",
+   "ohne": "(?i)(FoliageType|_low)",
+   "max": 30
+  },
+  {
+   "pack": "MGE Megascans Totholz",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BrokenPineAssembly",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BrokenPineStump",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BrokenTreeStump",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/FallenFirTree",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/FallenPineAssembly",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/FallenPineTree",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/FallenTreeAssembly",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/FirTreeStump",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/ForestRootsA",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/ForestRootsB",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/LichenStump",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/MossyLog",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldStump",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/TreeLog",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/TreeStumpA",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/TreeStumpB",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodBranchA",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodBranchB",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodBranchC",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodStump",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/Branch",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/DeadBranches"
+   ],
+   "muster": ".",
+   "max": 60
+  },
+  {
+   "pack": "Brushify",
+   "ordner": [
+    "/Game/Vendor/Brushify/Meshes/Foliage/Trees",
+    "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props"
+   ],
+   "muster": "(?i)(tree|pine|spruce|fir|trunk|log|stump|woodpile|firewood|branch)",
+   "ohne": "(?i)(plank|board|beam|rubble|fence|bridge|house|wall)",
+   "max": 40
+  },
+  {
+   "pack": "Kite Demo",
+   "ordner": [
+    "/Game/KiteDemo/Environments/Trees"
+   ],
+   "muster": ".",
+   "ohne": "(?i)(sapling|seedling|bush|grass)",
+   "max": 20
+  },
+  {
+   "pack": "Ruined Crypt",
+   "ordner": [
+    "/Game/RuinedCrypt"
+   ],
+   "muster": "(?i)(tree|stump|fallen|log|trunk|branch)",
+   "max": 20
+  },
+  {
+   "pack": "LakeTown",
+   "ordner": [
+    "/Game/Vendor/LakeTown"
+   ],
+   "muster": "(?i)(tree|trunk|log|stump|woodpile|firewood)",
+   "ohne": "(?i)(plank|board|beam|house|wall|bridge|fence)",
+   "max": 20
+  },
+  {
+   "pack": "Modular Lost Ruins Kit",
+   "ordner": [
+    "/Game/Vendor/ModularLostRuinKit"
+   ],
+   "muster": "(?i)(tree|trunk|log|stump|root)",
+   "ohne": "(?i)(structure|box)",
+   "max": 20
+  }
+ ],
+ "stein": [
+  {
+   "pack": "MGE Megascans Fels + Kohle",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/CoalA",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/CoalB",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/GraniteRockAssembly",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/HovsBeachRock",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/IcelandicBoulder",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/IcelandicMossyRock",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/IcelandicMossyRocks",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/MossyRock",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/MossyRocksA",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/MossyRocksB",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/MossyStonesPack"
+   ],
+   "muster": ".",
+   "max": 60
+  },
+  {
+   "pack": "MAE Oak Forest Felsen",
+   "ordner": [
+    "/Game/MAEOakForest"
+   ],
+   "muster": "(?i)rock",
+   "max": 30
+  },
+  {
+   "pack": "Ultimate Ship Package Felsen (groß/mittel/klein)",
+   "ordner": [
+    "/Game/Rocks"
+   ],
+   "muster": "(?i)Rocks_(Small|Medium|Large)",
+   "max": 30
+  },
+  {
+   "pack": "Modular Lost Ruins Kit Felsen",
+   "ordner": [
+    "/Game/Vendor/ModularLostRuinKit"
+   ],
+   "muster": "(?i)(Medium_Rock|Rock_Debris|Relic_Rock|Plate_Rock|Small_Rock|Large_Rock|Boulder|Big_Rock)",
+   "max": 40
+  },
+  {
+   "pack": "Brushify Felsen",
+   "ordner": [
+    "/Game/Vendor/Brushify/Materials/Landscape/ProceduralMeshes",
+    "/Game/Vendor/Brushify/Meshes/Ground",
+    "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props"
+   ],
+   "muster": "(?i)(rock|boulder|cliff|pebble|stone)",
+   "ohne": "(?i)(cobble|floor|wall|path|bridge|house|road)",
+   "max": 40
+  },
+  {
+   "pack": "Kite Demo Felsen",
+   "ordner": [
+    "/Game/KiteDemo/Environments/Rocks",
+    "/Game/KiteDemo/Environments/Cliffs"
+   ],
+   "muster": ".",
+   "max": 20
+  },
+  {
+   "pack": "Ruined Crypt Steine",
+   "ordner": [
+    "/Game/RuinedCrypt"
+   ],
+   "muster": "(?i)(GroundStones|GroundRocks|Rock|Boulder)",
+   "max": 20
+  },
+  {
+   "pack": "European Beech Steine",
+   "ordner": [
+    "/Game/Vendor/EuropeanBeech"
+   ],
+   "muster": "(?i)(rock|stone)",
+   "max": 20
+  },
+  {
+   "pack": "Temples of Cambodia Steinquader (Steinbruch-Ersatz)",
+   "ordner": [
+    "/Game/TemplesOfCambodia"
+   ],
+   "muster": "(?i)(StoneBlocks|BigRock)",
+   "max": 24
+  }
+ ]
+}
