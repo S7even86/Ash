@@ -1682,7 +1682,8 @@ if (step === "kopf_blick") {
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   const V = n => `(Variables|Default|Get${n})`;
   const PAWN = "(Animation|TryGetPawnOwner)";
-  const KOPF_STAERKE = 0.5;   // S7even 15.10.: „viel zu übertrieben“ -> halbe Stärke (Grenze 40°: bewegung_setup.py KOPF_GRENZE)
+  const KOPF_STAERKE = 0.5;
+  const KOPF_WEITE = 300.0;   // S7even 15.10. „Reichweite reduzieren“: 5 m -> 3 m; gehaltenes Ziel bis KOPF_WEITE + 100   // S7even 15.10.: „viel zu übertrieben“ -> halbe Stärke (Grenze 40°: bewegung_setup.py KOPF_GRENZE)
   const IC = '"/Game/EasySurvivalRPG/Blueprints/Components/BP_InteractionComponent.BP_InteractionComponent_C"';
   const KEGEL = me => `(> (Math|Vector|DotProduct (Math|Vector|Normalize (- (Transformation|GetActorLocation :self ${V("AshBlickAkteur")}) (Transformation|GetActorLocation :self ${me}))) (Transformation|GetActorForwardVector :self ${me})) -0.17)`;
   const fns = {
@@ -1692,7 +1693,7 @@ if (step === "kopf_blick") {
   (Utilities|IsValid ${V("AshBlickAkteur")}
     (:"Is Valid"
       (bind da (Math|Vector|VectorLength (- (Transformation|GetActorLocation :self ${V("AshBlickAkteur")}) (Transformation|GetActorLocation :self me))))
-      (if (and (< da 600.0) ${KEGEL("me")})
+      (if (and (< da ${KOPF_WEITE + 100}.0) ${KEGEL("me")})
         (Variables|Default|SetAshBlickBest (- da 150.0))
         (Variables|Default|SetAshBlickZiel (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self ${V("AshBlickAkteur")}) :InSocketName "head"))
         (Variables|Default|SetAshBlickHat true)))
@@ -1716,7 +1717,7 @@ if (step === "kopf_blick") {
     (:"Is Not Valid")))`,
     AshBlickSuchen: `(fn AshBlickSuchen ()
   (Variables|Default|SetAshBlickTakt 0.0)
-  (Variables|Default|SetAshBlickBest 500.0)
+  (Variables|Default|SetAshBlickBest ${KOPF_WEITE}.0)
   (Variables|Default|SetAshBlickHat false)
   (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${PAWN}
     (:then

@@ -1565,7 +1565,8 @@ auf das MetaHuman umgerechnet nach `Characters/Animations/Bewegung/MH/AS_*_MH` (
 
 ### 44.2 Kopf schaut hin (15.10.)
 
-Der Kopf dreht sich weich zum nächsten **Lebewesen** (Mitspieler, Banditen, Tiere) im Umkreis von 5 m vor der Figur; das Ding, das
+Der Kopf dreht sich weich zum nächsten **Lebewesen** (Mitspieler, Banditen, Tiere) im Umkreis von **3 m** vor der Figur (S7even 15.10.,
+`KOPF_WEITE` in bewegung_abp.mjs; ein angeschautes Ziel bleibt bis 4 m); das Ding, das
 ESRPG gerade zum Benutzen anvisiert (Truhe, Gegenstand am Boden), hat Vorrang (S7even 15.10.). Nur Optik, jeder Rechner selbst.
 Aus: Ich-Sicht, Kampfhaltung, während Montagen (Schlag, Rolle, Handlung), Sitzen, Schwimmen, tot. S7even 15.10. („viel zu übertrieben,
 vor allem bei vielen Gegnern“): **halbe Stärke** (`KOPF_STAERKE` 0,5 in bewegung_abp.mjs), Grenze **40°**, das Ziel wird **gehalten**
@@ -1573,7 +1574,7 @@ vor allem bei vielen Gegnern“): **halbe Stärke** (`KOPF_STAERKE` 0,5 in beweg
 
 - **Grenze/Achse:** `ABP_AshFigur` → AnimGraph ganz hinten, Knoten **Look At** (Knochen `head`, Achse Y, *Look at Clamp* 60°,
   *Interpolation Time* 0,2) – oder `Tools/bewegung_setup.py` KOPF_GRENZE (40), Teil `kopf_blick`.
-- **Suche/Umkreis:** Funktionen `AshBlickUpdate` (Einblenden, 5× je s suchen), `AshBlickWesen` (500 cm, Kegel ±100°), `AshBlickDing`
+- **Suche/Umkreis:** Funktionen `AshBlickUpdate` (Einblenden, 5× je s suchen), `AshBlickWesen` (Kegel ±100°), `AshBlickDing`
   in `ABP_AshFigur` (`Tools/bewegung_abp.mjs kopf_blick`).
 - Prüfung `check_gasp_bewegung.py kopf_bew` (Schulter-Sicht, Bandit 3 m links vorn → Kopf −19°, ohne Ziel 1°).
 

@@ -2888,8 +2888,8 @@ def kopf_winkel():
     return (a + 540.0) % 360.0 - 180.0
 
 
-def kopf_platz(seite):
-    # Spieler so hinstellen, dass Kampf_Bandit_A 3 m links vorn (45°) steht – oder weit weg (seite None)
+def kopf_platz(seite, abstand=200.0):
+    # Spieler so hinstellen, dass Kampf_Bandit_A abstand cm links vorn (45°) steht – oder weit weg (seite None)
     def fn():
         import math
         p, z = pawn(), k_stoss_ziel()
@@ -2900,7 +2900,7 @@ def kopf_platz(seite):
         rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=gier)
         vor = unreal.MathLibrary.get_forward_vector(rot)
         links = unreal.MathLibrary.get_right_vector(rot) * -1.0
-        ort = z.get_actor_location() - (vor * 212.0 + links * 212.0)
+        ort = z.get_actor_location() - (vor + links) * (abstand * 0.7071)
         p.set_actor_location(unreal.Vector(ort.x, ort.y, z.get_actor_location().z + 5.0), False, True)
         p.get_controller().set_control_rotation(rot)
         p.set_actor_rotation(rot, False)
@@ -2913,7 +2913,7 @@ def kopf_soll(was, min_grad, max_grad):
         ai = pawn().get_editor_property("mesh").get_anim_instance()
         print(f"{TAG} Kopf {was}: {a:.0f}° (soll {min_grad}..{max_grad}), Blick-Stärke {ai.get_editor_property('AshBlickAlpha'):.2f}, "
               f"Ziel gefunden {ai.get_editor_property('AshBlickHat')}, Soll {ai.get_editor_property('AshBlickSoll'):.2f}, Kampfhaltung {ai.get_editor_property('AshFaustHaltung')}, "
-              f"Akteur {ai.get_editor_property('AshBlickAkteur')}")
+              f"Akteur {(lambda a: a.get_actor_label() + f' {(a.get_actor_location() - pawn().get_actor_location()).length():.0f} cm' if a else None)(ai.get_editor_property('AshBlickAkteur'))}")
         if not min_grad <= a <= max_grad:
             err(f"Kopf {was}: {a:.0f}° statt {min_grad}..{max_grad}°")
     return fn
@@ -2922,7 +2922,9 @@ def kopf_soll(was, min_grad, max_grad):
 if PART == "kopf_bew":   # B5 (S7even 15.10.): Kopf dreht zum Lebewesen links vorn, ohne Ziel geradeaus
     # Schulter-Sicht erzwingen (in der Ich-Sicht ist der Kopf-Blick aus; gespeicherte Wahl kann Ich-Sicht sein), Kampfhaltung aus
     STEPS = [(6.0, setup), (6.5, unequip), (6.6, lambda: pawn().get_editor_property("AshCameraMode").call_method("SetFirstPerson", (False, False))), (7.0, kopf_platz("links")), (7.1, lambda: pawn().get_controller().set_control_rotation(unreal.Rotator(0.0, 0.0, 0.0))),
-             (8.5, kopf_soll("Bandit links vorn", -35.0, -8.0)), (9.0, kopf_platz(None)), (10.5, kopf_soll("ohne Ziel", -5.0, 5.0)), (11.0, None)]
+             (8.5, kopf_soll("Bandit 2 m links vorn", -35.0, -8.0)), (9.0, kopf_platz(None)), (10.5, kopf_soll("ohne Ziel", -5.0, 5.0)),
+             # Reichweite 3 m (S7even 15.10.): Bandit 4 m entfernt -> kein Blick
+             (11.0, kopf_platz("links", 500.0)), (12.5, kopf_soll("Bandit 5 m (zu weit)", -5.0, 5.0)), (13.0, None)]
 
 
 def cam_probe():
