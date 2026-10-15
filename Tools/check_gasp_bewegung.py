@@ -2858,6 +2858,18 @@ def sitz_verlauf_soll(teil):
     return fn
 
 
+def sitz_nicht_soll():
+    p = pawn()
+    ph = p.get_editor_property("mesh").get_anim_instance().get_editor_property("AshSitzPhase")
+    print(f"{TAG} X im Sprint ({p.get_velocity().length():.0f} cm/s): sitzt {p.get_editor_property('AshSitzt')}, Phase {ph}")
+    if p.get_editor_property("AshSitzt") or ph != 0:
+        err("X im Sprint setzt die Figur hin (soll nur im Stehen)")
+
+
+if PART == "sitzen_lauf_bew":   # S7even 15.10.: X im Sprint -> kein Hinsetzen
+    STEPS = [(6.0, setup), (6.5, frei_on), (8.5, sitz_x), (8.8, sitz_nicht_soll), (9.0, lambda: st.update(sprint=False)), (9.5, None)]
+
+
 if PART == "sitzen_verlauf_bew":
     STEPS = [(6.0, setup), (7.0, sitz_x)] + [(7.0 + i / 30.0, sitz_probe("hinsetzen")) for i in range(1, 75)] + [(9.6, sitz_verlauf_soll("hinsetzen")),
              (10.0, lambda: pawn().call_method("AshAufstehen"))] + [(10.0 + i / 30.0, sitz_probe("aufstehen")) for i in range(1, 60)] +             [(12.1, sitz_verlauf_soll("aufstehen")), (12.5, None)]

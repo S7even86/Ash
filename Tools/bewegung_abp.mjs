@@ -1508,7 +1508,9 @@ if (step === "sitzen") {
     AshSitzenTaste: `(fn AshSitzenTaste ()
   (if (Variables|Default|GetAshSitzt)
     (CallFunction|AshAufstehen)
-    (elif (and (not (AI|Components|NavMovement|IsFalling (Variables|Character|GetCharacterMovement))) (not (Variables|State|Interactions|GetIsAttacking)))
+    ; S7even 15.10.: nur im Stehen (im Sprint glitt er ins Sitzen) – unter 50 cm/s
+    (elif (and (and (not (AI|Components|NavMovement|IsFalling (Variables|Character|GetCharacterMovement))) (not (Variables|State|Interactions|GetIsAttacking)))
+               (< (Math|Vector|VectorLength (Transformation|GetVelocity)) 50.0))
       (bind geduckt (AI|Components|NavMovement|IsCrouching (Variables|Character|GetCharacterMovement)))
       (Variables|Default|SetAshSitzt true)
       (Variables|Default|SetAshSitzGeduckt geduckt)
