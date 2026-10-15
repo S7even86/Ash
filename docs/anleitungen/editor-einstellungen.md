@@ -1489,6 +1489,20 @@ Rechner für sich; gestartet wird es beim ersten Nahkampf-Treffer (nur Pfeil-Tre
   Nach einem Neulauf von `trefferfx` immer `blut` wiederholen (der Start hängt vorn in AshTrefferFXSpielen).
 - Bau: `Tools/blutlache_setup.py`, `node Tools/add_kampf.mjs blut`; Prüfung `blut_bew` (mit Kontrollbild).
 
+### 43.19 Schwung-Töne und Stimme (15.10., Liste A4)
+
+- **Luftzug:** jede Faust-/Tritt-Animation hat auf der Spur **AshTon** eine *Play Sound*-Marke kurz vor dem Schwung-Moment
+  (Realistic Sword Sound Effects `Sword_Swoosh` 1–6, leiser und höher als beim Schwert; Tritte/schwere Schläge etwas lauter).
+  Ändern: Animation unter `Characters/Animations/Kampf/Faust` öffnen → Marke auf Spur AshTon anklicken → *Sound*, *Volume/Pitch
+  Multiplier*. Neu setzen: `Tools/kampf_setup.py schwung` (Werte im Teil: SCHWUNG_LAUT, SCHWUNG_HOEHE, SCHWUNG_VOR).
+- **Stimme** (Human Vocalizations): je Figur drei Listen **AshStimmeAnstrengung / AshStimmeSchmerz / AshStimmeTod** (Kategorie
+  *Ash|Stimme*, Klassen-Standardwerte). Spieler = Mann C, Spielerin = Frau A, Nahkampf-Bandit = Mann A, Bogen = Mann B, Anführer =
+  Mann D. Tauschen: `Tools/stimmen_setup.py` (FIGUREN/MUSTER) oder die Listen im Blueprint von Hand füllen.
+- Wann: Spieler – schwerer Schlag/Tritt immer, leichter Schlag in 30 % ein Anstrengungslaut; Schmerz, wenn das Leben um ≥ 3 fällt
+  (höchstens alle 0,8 s); Todesschrei. Banditen – Schmerz bei 60 % der nicht geblockten Treffer, Todesschrei. Alles auf jedem Rechner.
+- Bau: `node Tools/add_kampf.mjs stimme`, danach `trefferfx` und `blut`; Prüfung `stimme_bew` (Spieler).
+- Noch nicht: Banditen-Anstrengung bei eigenen Angriffen, Wachen-Rufe (`Vendor/Wary_NPC_Guards_Male`, liegt bereit).
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

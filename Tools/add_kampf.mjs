@@ -71,6 +71,7 @@ const ROLLT = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (Class|
 const KAMERA_TICK = `(fn KameraTick ()
   ; jeder Rechner: zur Kamera drehen in der Kampfhaltung nur bei Laufeingabe (im Stand dreht DrehTick mit Dreh-Schritten)
   (CallFunction|LandeTick)
+  (CallFunction|StimmeTick)
   (bind cm (Class|Character|GetCharacterMovement :self ${FIG}))
   (Variables|Default|SetMitKamera (and ${V("Haltung")} (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cm)) 1.0))))`;
 
@@ -780,7 +781,10 @@ if (STEPS.includes("trefferfx")) {
         (else
           (Audio|PlaySoundatLocation :Sound "${KLIRR}11_Cue.Sword_Attack_11_Cue" :Location ort))))
     (else
-      (Effects|SpawnEmitteratLocation :EmitterTemplate "${VFX}/Blood/P_Blood_Splat_Cone.P_Blood_Splat_Cone" :Location ort :Rotation rot))))`);
+      (Effects|SpawnEmitteratLocation :EmitterTemplate "${VFX}/Blood/P_Blood_Splat_Cone.P_Blood_Splat_Cone" :Location ort :Rotation rot)
+      ${/Bandit/.test(bp) ? `; Liste A4: Schmerzlaut (Stimme des Banditen, Schritt „stimme“), nicht bei jedem Treffer
+      (if (< (Math|Random|RandomFloat) 0.6)
+        (CallFunction|AshStimme :Art 2))` : ""})))`);
     await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
     const graph = { refPath: `${bp}:EventGraph` };
     if (!(await call("find_nodes", { graph, title: "AshTrefferFX" })).filter(n => !/CallFunction/.test(n.refPath)).length) {
@@ -963,6 +967,7 @@ if (STEPS.includes("blut")) {
       (if (not (Variables|State|Interactions|GetIsAlive))
         (if (== (Variables|Default|GetBlutTodAb) 0.0)
           (Variables|Default|SetBlutTodAb (Utilities|Time|GetGameTimeinSeconds))
+          ${/Bandit/.test(bp) ? "(CallFunction|AshStimme :Art 3)" : ""}
           (else
             (if (== (Variables|Default|GetBlutLacheAb) 0.0)
               (if (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetBlutTodAb)) 1.5)
@@ -987,3 +992,70 @@ if (STEPS.includes("blut")) {
       await hakenVorn(bp, "AshTrefferFXSpielen", "CallFunction|BlutStart", []);
   }
 }
+
+if (STEPS.includes("stimme")) {
+  // Liste A4 (S7even 15.10.): Stimme – Anstrengung (1) beim Schlag, Schmerz (2) bei Treffer, Tod (3). Human Vocalizations (Fab, Lager),
+  // Listen je Figur-Klasse (AshStimmeAnstrengung/-Schmerz/-Tod, Kategorie Ash|Stimme) füllt Tools/stimmen_setup.py.
+  // Spieler: StimmeTick (aus KameraTick, jeder Rechner) erkennt selbst: neuer Schlag (Schlag ist repliziert; schwer immer, leicht 30 %),
+  // Leben fällt um >= 3 (Schmerz, höchstens alle 0,8 s), lebt -> tot (Tod). Banditen: Schmerz in AshTrefferFXSpielen (Multicast),
+  // Tod in BlutTick – darum danach „trefferfx“ und „blut“ neu laufen lassen. Luftzug: kampf_setup.py schwung (Ton-Marken).
+  const stimme = { container: "ARRAY", category: "Ash|Stimme" };
+  const SND = { class: "/Script/Engine.SoundBase" };
+  const SPIEL = (liste, wer) => `(if (> (Utilities|Array|Length ${liste}) 0)
+          (Audio|PlaySoundatLocation :Sound (Utilities|Array|Get(acopy) ${liste} (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length ${liste}) 1)))
+            :Location (+ (Transformation|GetActorLocation :self ${wer}) (Math|Vector|MakeVector 0.0 0.0 60.0))))`;
+  const EN = "/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base";
+  for (const bp of [CH, EN]) {
+    await ensureVars(bp, [["AshStimmeAnstrengung", SND, stimme], ["AshStimmeSchmerz", SND, stimme], ["AshStimmeTod", SND, stimme]]);
+    await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
+  }
+  // Bandit: AshStimme(Art)
+  if (!(await graphNames(EN)).includes("AshStimme")) {
+    await call("add_function_graph", { blueprint: { refPath: EN }, graph_name: "AshStimme" });
+    await call("add_function_param", { graph: { refPath: `${EN}:AshStimme` }, param_name: "Art", param_type: "int", input_param: true });
+  }
+  const L = n => `(Variables|Ash|Stimme|GetAshStimme${n})`;
+  await writeFn(EN, "AshStimme", [], `(fn AshStimme (Art)
+      (if (== Art 1)
+        ${SPIEL(L("Anstrengung"), "self")}
+        (elif (== Art 2)
+          ${SPIEL(L("Schmerz"), "self")}
+          (else
+            ${SPIEL(L("Tod"), "self")}))))`);
+  await call("compile_blueprint", { blueprint: { refPath: EN }, warnings_as_errors: false });
+  // Spieler: StimmeTick/StimmeSpielen in AC_AshKampf
+  await ensureVars(K, [["StimmeArt", "int"], ["StimmeSchlag", "int"], ["StimmeLeben", "float"], ["StimmeLebt", "bool"], ["StimmeZeit", "float"]]);
+  await compile(K, false);
+  const P = n => `(Class|BPAshPlayerCharacter|GetAshStimme${n} :self f)`;
+  await writeFn(K, "StimmeSpielen", [], `(fn StimmeSpielen ()
+  (Variables|Default|SetStimmeZeit ${NOW})
+  (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${FIG}
+    (:then
+      (bind f (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${FIG}))
+      (if (== ${V("StimmeArt")} 1)
+        ${SPIEL(P("Anstrengung"), "f")}
+        (elif (== ${V("StimmeArt")} 2)
+          ${SPIEL(P("Schmerz"), "f")}
+          (else
+            ${SPIEL(P("Tod"), "f")}))))
+    (:CastFailed)))`);
+  await writeFn(K, "StimmeTick", [], `(fn StimmeTick ()
+  ; jeder Rechner. Erst Art aus den alten Werten bestimmen und speichern, dann die alten Werte nachziehen (Rechen-Knoten werden bei
+  ; jeder Verwendung neu ausgewertet).
+  (bind leben (Class|BPCharacterBase|GetHealth :self ${FIG}))
+  (bind lebt (Class|BPCharacterBase|GetIsAlive :self ${FIG}))
+  (bind schlag ${V("Schlag")})
+  (Variables|Default|SetStimmeArt
+    (select (and ${V("StimmeLebt")} (not lebt)) 3
+      (select (and lebt (and (< leben (- ${V("StimmeLeben")} 3.0)) (> (- ${NOW} ${V("StimmeZeit")}) 0.8))) 2
+        (select (and (and (> schlag 0) (!= schlag ${V("StimmeSchlag")})) (or (>= schlag 5) (< (Math|Random|RandomFloat) 0.3))) 1 0))))
+  (Variables|Default|SetStimmeLebt lebt)
+  (Variables|Default|SetStimmeLeben leben)
+  (Variables|Default|SetStimmeSchlag schlag)
+  (if (> ${V("StimmeArt")} 0)
+    (CallFunction|StimmeSpielen)))`);
+  await compile(K, false);
+  await writeFn(K, "KameraTick", [], KAMERA_TICK);
+  await compile(K, false);
+}
+

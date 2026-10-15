@@ -633,3 +633,29 @@ if PART == "gegner_treffer":
     eal.save_loaded_asset(dt, only_if_is_dirty=False)
     print(TAG, "gegner_treffer", [r for r in unreal.DataTableFunctionLibrary.get_data_table_row_names(dt) if str(r).startswith("Gegner_Treffer")], vorlage[2][:120])
 
+
+# ---- Liste A4 (S7even 15.10.): Schwung-Ton – Luftzug (Realistic Sword Sound Effects, Swoosh 1–6) als Ton-Marke kurz vor dem
+# Schwung-Moment jeder Schlag-Animation (Spur AshTon). Montagen laufen auf allen Rechnern -> alle hören es. Fäuste leiser/höher
+# als ein Schwert. Auch die _Oben-Kopien (Laufen). Wiederholbar. Stimme (Anstrengung/Schmerz/Tod): add_kampf.mjs stimme.
+SCHWUNG = "/Game/Vendor/RealisticSwordSoundEffects/Cues/Sword_Swoosh/Swoosh_{}_Cue"
+SCHWUNG_LAUT, SCHWUNG_HOEHE, SCHWUNG_VOR = 0.45, 1.2, 0.1   # Lautstärke, Tonhöhe, s vor dem Schwung-Moment
+if PART == "schwung":
+    A = auswahl()
+    fertig = []
+    for k, rolle in enumerate(SCHLAEGE):
+        for pfad in [mh(A[rolle])] + ([mh(A[rolle]) + "_Oben"] if rolle in OBEN else []):
+            n = unreal.load_asset(pfad)
+            if "AshTon" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
+                AL.remove_animation_notify_events_by_track(n, "AshTon")
+            else:
+                AL.add_animation_notify_track(n, "AshTon")
+            t = max(0.0, peak_time(n) - SCHWUNG_VOR)
+            no = AL.add_animation_notify_event(n, "AshTon", t, unreal.AnimNotify_PlaySound)
+            no.set_editor_property("sound", unreal.load_asset(SCHWUNG.format(k % 6 + 1)))
+            no.set_editor_property("volume_multiplier", SCHWUNG_LAUT * (1.3 if rolle.startswith("H") or rolle in ("Lauf", "Konter") else 1.0))
+            no.set_editor_property("pitch_multiplier", SCHWUNG_HOEHE)
+            n.modify()
+            eal.save_loaded_asset(n, only_if_is_dirty=False)
+            fertig.append((n.get_name().replace("_Seq_MH", ""), round(t, 2)))
+    print(TAG, "schwung", len(fertig), fertig)
+

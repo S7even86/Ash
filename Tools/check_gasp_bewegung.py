@@ -2175,6 +2175,31 @@ if PART == "blut_bew":
              (27.5, None)]
 
 
+# ---- Liste A4 (S7even 15.10.): Stimme des Spielers – Anstrengung beim schweren Schlag, Schmerz bei Schaden, Tod
+def k_stimme_soll(was, soll_art):
+    def fn():
+        k = k_bt()
+        alter = unreal.GameplayStatics.get_time_seconds(world()) - k.get_editor_property("StimmeZeit")
+        art = k.get_editor_property("StimmeArt")
+        print(f"{TAG} Stimme {was}: zuletzt Art {art} vor {alter:.2f} s (soll Art {soll_art})")
+        if art != soll_art or alter > 0.6:
+            err(f"Stimme {was}: Art {art} vor {alter:.2f} s (soll {soll_art}, gerade eben)")
+    return fn
+
+
+def k_stimme_schaden():
+    pawn().call_method("ChangeHealth", (-10.0, False, None))
+
+
+def k_stimme_tot():
+    pawn().call_method("ChangeHealth", (-10000.0, False, None))
+
+
+if PART == "stimme_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (7.5, k_ruf("Schwer")), (7.8, k_stimme_soll("schwerer Schlag", 1)),
+             (9.0, k_stimme_schaden), (9.2, k_stimme_soll("Schaden", 2)), (10.5, k_stimme_tot), (10.7, k_stimme_soll("Tod", 3)), (11.5, None)]
+
+
 if PART == "gegner_richtung_bew":
     STEPS = [(6.0, setup), (6.5, unequip)]
     for k, sd in enumerate("FBLR"):
