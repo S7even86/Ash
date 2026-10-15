@@ -1612,7 +1612,8 @@ def k_rolle(name, x, y, soll_winkel):
         p = pawn()
         p.call_method("ChangeEnergy", (1000.0, False))
         st["kr8"] = {"name": name, "soll": soll_winkel, "ort": p.get_actor_location(), "gier": p.get_actor_rotation().yaw}
-        p.get_component_by_class(DODGE).call_method("QueueDodge", (unreal.Vector2D(x, y),))
+        # Alt halten (S7even 15.10.): drücken, nicht loslassen -> nach 0,2 s Rolle (Loslassen danach ändert nichts)
+        p.get_component_by_class(DODGE).call_method("AltDruck", (unreal.Vector2D(x, y),))
     return fn
 
 
@@ -1994,11 +1995,10 @@ def k_schritt(name, x, y, soll_winkel):
     def fn():
         p = pawn()
         p.call_method("ChangeEnergy", (1000.0, False))
-        if not k_bt().get_editor_property("Haltung"):
-            k_r_tippen()
         st["kr8"] = {"name": name, "soll": soll_winkel, "ort": p.get_actor_location(), "gier": p.get_actor_rotation().yaw,
                      "e": p.get_editor_property("Energy")}
-        p.get_component_by_class(DODGE).call_method("QueueDodge", (unreal.Vector2D(x, y),))
+        # Alt kurz tippen (S7even 15.10.): drücken, nach 0,05 s loslassen -> Schritt
+        p.get_component_by_class(DODGE).call_method("AltDruck", (unreal.Vector2D(x, y),))
     return fn
 
 
@@ -2021,13 +2021,14 @@ def k_schritt_soll():
         err(f"Schritt {r['name']}: Ausdauer -{kosten:.0f} statt 10")
 
 
-if PART == "schritte8_bew":   # wie rollen8_bew, aber in der Kampfhaltung
+if PART == "schritte8_bew":   # wie rollen8_bew, aber Alt kurz getippt (Schritt)
     FOLGE = [("vorn", 0, 1, 0), ("zurück", 0, -1, 180), ("links", -1, 0, -90), ("rechts", 1, 0, 90),
              ("vorn-links", -0.7, 0.7, -45), ("hinten-rechts", 0.7, -0.7, 135), ("vorn-rechts", 0.7, 0.7, 45), ("hinten-links", -0.7, -0.7, -135)]
     STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_freier_platz), (7.5, k_haende_leer)]
     for k, (n, x, y, w) in enumerate(FOLGE):
         # Ausdauer direkt nach dem Schritt messen (danach erholt sie sich wieder)
-        STEPS += [(8.0 + k * 1.6, k_schritt(n, x, y, w)), (8.2 + k * 1.6, lambda: st["kr8"].update(e_nach=pawn().get_editor_property("Energy"))),
+        STEPS += [(8.0 + k * 1.6, k_schritt(n, x, y, w)), (8.05 + k * 1.6, lambda: pawn().get_component_by_class(DODGE).call_method("AltLos")),
+                  (8.25 + k * 1.6, lambda: st["kr8"].update(e_nach=pawn().get_editor_property("Energy"))),
                   (9.3 + k * 1.6, k_schritt_soll)]
     STEPS += [(8.0 + len(FOLGE) * 1.6, None)]
 

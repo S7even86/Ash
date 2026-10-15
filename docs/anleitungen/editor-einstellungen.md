@@ -1437,13 +1437,13 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
   Deckung – der Bandit taumelt AshBlockBruch Sekunden, und dieser Treffer geht durch. (Zähler `AC_AshBandit.BlockTreffer`.)
 - Bau: `Tools/add_kampf.mjs blockbruch`, dann `rueckstoss`; Prüfung `check_gasp_bewegung.py blockbruch_bew`.
 
-### 43.16 Kurzer Ausweichschritt in der Kampfhaltung (15.10.)
+### 43.16 Ausweichen: Alt tippen = Schritt, halten = Rolle (15.10.)
 
-In der Kampfhaltung (R) macht die linke Alt-Taste statt der Rolle einen **kurzen Ausweichschritt** (Survival-Pack „Dodge“) in
-8 Richtungen: ~1,5 m, ~0,85 s, **10 Ausdauer** (Rolle 20), ohne Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach.
-Ohne Kampfhaltung bleibt es die Rolle.
+**Linke Alt-Taste kurz tippen** = **kurzer Ausweichschritt** (Survival-Pack „Dodge“), **gedrückt halten** (ab 0,2 s) = **Rolle** –
+überall, nicht nur in der Kampfhaltung (S7even 15.10.). Schritt: 8 Richtungen, ~1,5 m, ~0,85 s, **10 Ausdauer** (Rolle 20), ohne
+Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach. Die Rolle startet erst nach 0,2 s Halten (dann ist klar: kein Tippen).
 
-- Werte: `AC_AshDodge` → *Class Defaults* → **SchrittKosten** (10), **SchrittSekunden** (0,75 = Bewegungssperre), **SchrittAnims**
+- Werte: `AC_AshDodge` → *Class Defaults* → **AltHaltenSek** (0,2 = Grenze Tippen/Halten), **SchrittKosten** (10), **SchrittSekunden** (0,75 = Bewegungssperre), **SchrittAnims**
   (Zeilen `Ash_Kampf_Schritt_F/B/L/R/FL/FR/BL/BR` in `DT_AshAnimations_Player`, Tempo 1,4).
 - Weg/Tempo ändern: Claude sagen – `Tools/kampf_setup.py schritte_kampf` (SCHRITT_WEITE 0,6 = 150 cm, SCHRITT_TEMPO 1,4).
 - Prüfung `check_gasp_bewegung.py schritte8_bew`.

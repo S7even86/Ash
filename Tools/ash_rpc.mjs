@@ -77,11 +77,13 @@ unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets(
   mcp(SLATE, "SelectOption", { ref: refOf(combo), value: mode });
   // 15.10.: „Multicast“ (an alle, z. B. Treffer-Effekte) bleibt unzuverlässig – geht ein Effekt im Netz verloren, egal
   const zuverlaessig = mode === "Run on Server";
+  execFileSync("node", ["-e", "setTimeout(()=>0,500)"]);   // Details-Bereich zeichnet nach dem Umstellen neu (15.10.)
   lines = snapshot();
   const j = lines.findIndex(l => l.includes('text "Replicates"'));
   const rel = lines.slice(j, j + 8).find(l => l.includes('checkbox "Reliable"'));
   if (!rel) throw new Error("ASH-RPC: Haken „Reliable“ nicht gefunden");
   if (rel.includes("[unchecked]") === zuverlaessig) mcp(SLATE, "Click", { ref: refOf(rel) });
+  execFileSync("node", ["-e", "setTimeout(()=>0,500)"]);   // Details-Bereich zeichnet nach dem Umstellen neu (15.10.)
   lines = snapshot();
   const k = lines.findIndex(l => l.includes('text "Replicates"'));
   const shown = lines.slice(k, k + 8).join("\n");

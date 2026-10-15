@@ -91,12 +91,14 @@ await ensureVars(DG, [
   ["DodgeAnims", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }], ["WartetWahl", "int"],
   // Liste A2 (S7even 15.10.): in der Kampfhaltung kurzer Ausweichschritt statt Rolle (Tools/kampf_setup.py schritte_kampf)
   ["SchrittAnims", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }],
-  ["SchrittSekunden", "float", combat], ["SchrittKosten", "float", combat]]);
+  ["SchrittSekunden", "float", combat], ["SchrittKosten", "float", combat],
+  // S7even 15.10.: Alt kurz tippen = Schritt, gedrückt halten (AltHaltenSek) = Rolle – überall, nicht nur in der Kampfhaltung
+  ["SchrittModus", "bool"], ["AltHaltenSek", "float", combat]]);
 // Kampfhaltung des Besitzers (AC_AshKampf.Haltung, repliziert) – ch muss gebunden sein
 const HALT = `(Class|ACAshKampf|GetHaltung :self (Utilities|Casting|CastToAC_AshKampf :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshKampf.AC_AshKampf_C")))`;
 const KAMPF_KOMP = `(Utilities|Casting|CastToAC_AshKampf :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshKampf.AC_AshKampf_C"))`;
-const KOSTEN = `(select halt ${T("SchrittKosten")} ${T("DodgeStaminaCost")})`;
-const DAUER = `(select halt ${T("SchrittSekunden")} ${T("DodgeRollSeconds")})`;
+const KOSTEN = `(select ${V("SchrittModus")} ${T("SchrittKosten")} ${T("DodgeStaminaCost")})`;
+const DAUER = `(select ${V("SchrittModus")} ${T("SchrittSekunden")} ${T("DodgeRollSeconds")})`;
 // Richtung Nr. -> Winkel der Roll-Animation zur Blickrichtung (0 vorn, 1 zurück, 2 links, 3 rechts, 4 vorn-links, 5 vorn-rechts,
 // 6 hinten-links, 7 hinten-rechts; rechts = +). Die Survival-Pack-Rollen laufen genau in diese Richtungen und drehen die Figur nicht.
 const WINKEL = w => `(select (== ${w} 0) 0.0 (select (== ${w} 1) 180.0 (select (== ${w} 2) -90.0 (select (== ${w} 3) 90.0 (select (== ${w} 4) -45.0 (select (== ${w} 5) 45.0 (select (== ${w} 6) -135.0 135.0)))))))`;
@@ -146,7 +148,7 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
         (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation true)
         (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw (- (.yaw (Math|Rotator|MakeRotfromX WorldDir)) ${WINKEL("Wahl")})) :bTeleportPhysics false)
         (Class|Actor|SetCanbeDamaged :self ch :bCanBeDamaged false)
-        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select halt (Utilities|Array|Get(acopy) ${T("SchrittAnims")} Wahl) (Utilities|Array|Get(acopy) ${T("DodgeAnims")} Wahl))))
+        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select ${V("SchrittModus")} (Utilities|Array|Get(acopy) ${T("SchrittAnims")} Wahl) (Utilities|Array|Get(acopy) ${T("DodgeAnims")} Wahl))))
         (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
         (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndIFrames" :Time ${T("DodgeIFrames")} :bLooping false)
@@ -225,7 +227,7 @@ await writeFn(DG, "DodgeDir", [["Dir", "int"]], `(fn DodgeDir (Dir)
         (Math|Vector|Normalize (select (== Dir 4) (- fwd right) (select (== Dir 5) (+ fwd right) (select (== Dir 6) (- (* fwd -1.0) right) (- right fwd))))))))))
       (bind orbit (CallFunction|OrbitDir :WorldDir world))
       (bind halt ${HALT})
-      (CallFunction|Rollen :WorldDir (select (and (or (== Dir 2) (== Dir 3)) (not halt)) orbit world) :Wahl Dir))
+      (CallFunction|Rollen :WorldDir (select (and (or (== Dir 2) (== Dir 3)) (not ${V("SchrittModus")})) orbit world) :Wahl Dir))
     (:CastFailed)))`);
 await call("compile_blueprint", { blueprint: { refPath: DG }, warnings_as_errors: false });
 if (!ONLY) {
@@ -346,14 +348,47 @@ await writeFn(DG, "QueueDodge", [["Direction", { refPath: "/Script/CoreUObject.V
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TryDodge" :Time 0.01 :bLooping false))`);
 await compile(DG);
 
-// Spielfigur: linke Alt-Taste -> Bewegungsrichtung relativ zur Figur -> AshDodge.QueueDodge
+// Alt tippen/halten (S7even 15.10.): beim Drücken Richtung merken + Uhr AltHaltenSek; Uhr läuft ab (noch gedrückt) -> Rolle,
+// vorher losgelassen -> Schritt. Den Modus erfährt der Server über ServerModusRolle/-Schritt (Run on Server, zuverlässig, also vor
+// dem ServerDodge-Befehl); der eigene Rechner setzt SchrittModus selbst (LockMoveInput rechnet damit).
+if (!ONLY || ONLY.includes("AltLos")) {
+  const graph = { refPath: `${DG}:EventGraph` };
+  const pinOf = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+  for (const [ev, wert, y] of [["ServerModusRolle", "false", 2300], ["ServerModusSchritt", "true", 2500]]) {
+    if ((await call("find_nodes", { graph, title: ev })).filter(n => !/CallFunction/.test(n.refPath)).length) continue;
+    const e = await call("add_event", { blueprint: { refPath: DG }, event_name: ev, position: { x: 0, y } });
+    const f = await call("create_node", { graph, type_id: "Variables|Default|SetSchrittModus", pos: { x: 400, y } });
+    const ei = (await call("get_node_infos", { nodes: [e] }))[0], fi = (await call("get_node_infos", { nodes: [f] }))[0];
+    await call("connect_pins", { output_pin: pinOf(e, "out", ei.output_pins.findIndex(p => p.name === "then")), input_pin: pinOf(f, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
+    await call("set_pin_value", { pin: pinOf(f, "in", fi.input_pins.findIndex(p => p.name === "SchrittModus")), value: wert });
+    console.log(`ASH-DODGE Ereignis ${ev} -> SchrittModus ${wert} (Run on Server: Tools/ash_rpc.mjs)`);
+  }
+  await compile(DG);
+}
+await writeFn(DG, "AltDruck", [["Direction", { refPath: "/Script/CoreUObject.Vector2D" }]], `(fn AltDruck (Direction)
+  (Variables|Default|SetPendingDir Direction)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AltGehalten" :Time ${T("AltHaltenSek")} :bLooping false))`);
+await writeFn(DG, "AltGehalten", [], `(fn AltGehalten ()
+  (Variables|Default|SetSchrittModus false)
+  (CallFunction|ServerModusRolle)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TryDodge" :Time 0.01 :bLooping false))`);
+await writeFn(DG, "AltLos", [], `(fn AltLos ()
+  (if (Utilities|Time|IsTimerActivebyFunctionName :Object self :FunctionName "AltGehalten")
+    (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "AltGehalten")
+    (Variables|Default|SetSchrittModus true)
+    (CallFunction|ServerModusSchritt)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TryDodge" :Time 0.01 :bLooping false)))`);
+
+// Spielfigur: linke Alt-Taste -> Bewegungsrichtung relativ zur Figur -> AshDodge.AltDruck / AltLos
 if (!ONLY || ONLY.includes("AshDodgePressed")) {
 await writeFn(CH, "AshDodgePressed", [], `(fn AshDodgePressed ()
   ; linke Alt-Taste (Paket 7a): Ausweichen in Bewegungsrichtung, ohne Bewegung nach hinten
   (bind input (Pawn|Input|GetLastMovementInputVector))
   (bind x (Math|Vector|DotProduct input (Transformation|GetActorRightVector)))
   (bind y (Math|Vector|DotProduct input (Transformation|GetActorForwardVector)))
-  (Class|ACAshDodge|QueueDodge :self (Variables|Default|GetAshDodge) :Direction (Math|Vector2D|MakeVector2D :X x :Y y)))`);
+  (Class|ACAshDodge|AltDruck :self (Variables|Default|GetAshDodge) :Direction (Math|Vector2D|MakeVector2D :X x :Y y)))`);
+await writeFn(CH, "AshDodgeLos", [], `(fn AshDodgeLos ()
+  (Class|ACAshDodge|AltLos :self (Variables|Default|GetAshDodge)))`);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
 {
   const graph = { refPath: `${CH}:EventGraph` };
@@ -366,6 +401,14 @@ await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors
     const ki = await info(key), fi = await info(fn);
     await call("connect_pins", { output_pin: pin(key, "out", idx(ki.output_pins, "Pressed")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
     console.log("ASH-DODGE Taste linke Alt-Taste -> AshDodgePressed verdrahtet");
+  }
+  // Loslassen -> AshDodgeLos (Alt tippen = Schritt)
+  if (!(await call("find_nodes", { graph, title: "AshDodgeLos" })).length) {
+    const key = (await call("find_nodes", { graph, title: "Left Alt" })).concat(await call("find_nodes", { graph, title: "LeftAlt" }))[0];
+    const fn = await call("create_node", { graph, type_id: "CallFunction|AshDodgeLos", pos: { x: 400, y: 3150 } });
+    const ki = await info(key), fi = await info(fn);
+    await call("connect_pins", { output_pin: pin(key, "out", idx(ki.output_pins, "Released")), input_pin: pin(fn, "in", idx(fi.input_pins, "execute")) });
+    console.log("ASH-DODGE Loslassen linke Alt-Taste -> AshDodgeLos verdrahtet");
   }
 }
 await compile(CH);

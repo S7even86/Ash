@@ -585,16 +585,18 @@ if PART == "rollen":
     cdo = unreal.get_default_object(dg.generated_class())
     print(TAG, "rollen", fertig, "DodgeAnims", [str(h.row_name) for h in cdo.get_editor_property("DodgeAnims")])
 
-# ---- Kurzer Ausweichschritt in der Kampfhaltung (S7even 15.10., Liste A2): Survival-Pack „Dodge“ statt Rolle, wenn AC_AshKampf.Haltung.
+# ---- Kurzer Ausweichschritt (S7even 15.10., Liste A2): Survival-Pack „Dodge“ – Alt kurz tippen (sonst halten = Rolle; AC_AshDodge.AltLos).
 # Gemessen 15.10.: alle 1,17 s, 250 cm, keine Wurzel-Drehung; FL/FR beide gerade vorn, BL/BR beide gerade zurück.
 SCHRITT_RICHTUNG = [("F", "FL"), ("B", "BL"), ("L", "L"), ("R", "R"), ("FL", "L_45"), ("FR", "R_45"), ("BL", "BL_45"), ("BR", "BR_45")]
 SCHRITT_WEITE, SCHRITT_TEMPO = 0.6, 1.4    # 150 cm, ~0,84 s
 SCHRITT_SEKUNDEN, SCHRITT_KOSTEN = 0.75, 10.0   # Bewegungssperre/Ende, Ausdauer (Rolle 20)
+ALT_HALTEN = 0.2   # S7even 15.10.: Alt kurz tippen = Schritt, länger halten = Rolle (überall)
 if PART == "schritte_kampf":
     dg, fertig = ausweich_kopien("Dodge", SCHRITT_RICHTUNG, SCHRITT_WEITE, SCHRITT_TEMPO, lambda d: f"Ash_Kampf_Schritt_{d}", "SchrittAnims")
     cdo = unreal.get_default_object(dg.generated_class())
     cdo.set_editor_property("SchrittSekunden", SCHRITT_SEKUNDEN)
     cdo.set_editor_property("SchrittKosten", SCHRITT_KOSTEN)
+    cdo.set_editor_property("AltHaltenSek", ALT_HALTEN)
     unreal.BlueprintEditorLibrary.compile_blueprint(dg)
     dg.modify()
     eal.save_loaded_asset(dg, only_if_is_dirty=False)
