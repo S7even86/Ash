@@ -1,0 +1,143 @@
+<title>Rohstoff-Katalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: ein Gegenstand pro Abschnitt, Vorschlagskarten im Raster, Auswahlknöpfe unter jedem Bild */
+:root {
+  --bg: #f1eee8; --panel: #fbfaf7; --fg: #26231f; --muted: #6d675d; --line: #d9d3c8;
+  --accent: #9a4a1d; --accent-fg: #fff8f0; --own: #2f6b46; --shop: #8a5a00; --diy: #3b5a8a; --pick: #2f6b46; --maybe: #8a5a00; --no: #8e3030;
+  --f-display: "Bitter", Georgia, serif; --f-body: "Source Sans 3", system-ui, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1d1b18; --panel: #27241f; --fg: #ece7de; --muted: #a39c8f; --line: #3b362e;
+  --accent: #e0905a; --accent-fg: #1d1b18; --own: #7cc79a; --shop: #e3b05b; --diy: #8fb0e6; --pick: #7cc79a; --maybe: #e3b05b; --no: #e58a8a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1d1b18; --panel: #27241f; --fg: #ece7de; --muted: #a39c8f; --line: #3b362e;
+  --accent: #e0905a; --accent-fg: #1d1b18; --own: #7cc79a; --shop: #e3b05b; --diy: #8fb0e6; --pick: #7cc79a; --maybe: #e3b05b; --no: #e58a8a; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.45; padding-inline: 16px; padding-block: 24px 64px; }
+.wrap { max-width: 1100px; margin-inline: auto; }
+h1 { font-family: var(--f-display); font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 6px; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-size: 1.5rem; margin: 0; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 70ch; margin: 0 0 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9rem; margin-block: 12px 20px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+.nav a { font-family: var(--f-mono); font-size: 0.78rem; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); text-decoration: none; background: var(--panel); }
+.nav a.done { border-color: var(--pick); color: var(--pick); }
+section { margin-bottom: 40px; scroll-margin-top: 12px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-bottom: 8px; }
+.repl { font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); }
+.note { color: var(--muted); margin: 4px 0 12px; max-width: 80ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.card.sel-nehmen { outline: 3px solid var(--pick); }
+.card.sel-vielleicht { outline: 3px solid var(--maybe); }
+.card.sel-nein { opacity: 0.55; }
+.card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #888; }
+.body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.badge { align-self: flex-start; font-family: var(--f-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 1px 7px; border-radius: 3px; border: 1px solid currentColor; }
+.badge.own { color: var(--own); } .badge.shop { color: var(--shop); } .badge.diy { color: var(--diy); }
+.title { font-weight: 600; }
+.detail { font-size: 0.9rem; color: var(--muted); flex: 1; }
+.btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.btns button { font: inherit; font-size: 0.85rem; padding: 5px 10px; border-radius: 4px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.btns button:hover { border-color: var(--accent); }
+.btns button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.btns button.on[data-v="nehmen"] { background: var(--pick); color: var(--bg); border-color: var(--pick); }
+.btns button.on[data-v="vielleicht"] { background: var(--maybe); color: var(--bg); border-color: var(--maybe); }
+.btns button.on[data-v="nein"] { background: var(--no); color: var(--bg); border-color: var(--no); }
+.foot { color: var(--muted); font-size: 0.85rem; margin-top: 36px; max-width: 80ch; }
+#status { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--bg); padding-block: 6px; font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+</style>
+<div class="wrap">
+  <h1>Rohstoff-Katalog</h1>
+  <p class="lead">Für jeden Rohstoff, den wir statt der ESRPG-Bausteine brauchen, liegen hier mindestens drei Vorschläge mit Bild. Gewählt wird pro Karte. Importiert wird erst nach deiner Auswahl.</p>
+  <div class="legend">
+    <span><span class="badge own">Im Besitz</span> liegt schon in Ash oder im Lager, kostet nichts</span>
+    <span><span class="badge shop">Fab-Shop</span> kostet Geld, Preis steht dabei, Lizenz vor dem Kauf prüfen</span>
+    <span><span class="badge diy">Selbstbau</span> grober Entwurf, den ich in Blender fertig modellieren würde</span>
+  </div>
+  <div id="status">Auswahl wird geladen …</div>
+  <nav class="nav" id="nav" aria-label="Gegenstände"></nav>
+  <main id="main"></main>
+  <p class="foot">Bilder der Besitz-Kandidaten sind Aufnahmen aus dem Editor auf neutraler Bühne. Texturen und Maßstab können vom Spiel abweichen. Selbstbau-Entwürfe zeigen nur Form und Stimmung, keine fertigen Modelle. Shop-Bilder stammen von den Fab-Seiten der Anbieter.</p>
+</div>
+<script>
+const DATA = /*DATA*/null;
+const LABEL = { nehmen: "Nehmen", vielleicht: "Vielleicht", nein: "Nein" };
+const BADGE = { own: "Im Besitz", shop: "Fab-Shop", diy: "Selbstbau" };
+let votes = {};   // Vorschlags-ID -> "nehmen" | "vielleicht" | "nein"
+let store = null; // db-Sammlung oder null
+
+function lsGet() { try { return JSON.parse(localStorage.getItem("rohstoffe_wahl") || "{}"); } catch (e) { return {}; } }
+function lsSet(v) { try { localStorage.setItem("rohstoffe_wahl", JSON.stringify(v)); } catch (e) {} }
+
+function build() {
+  const nav = document.getElementById("nav"), main = document.getElementById("main");
+  DATA.forEach(it => {
+    const a = document.createElement("a"); a.href = "#" + it.id; a.textContent = it.name; a.id = "nav-" + it.id; nav.appendChild(a);
+    const s = document.createElement("section"); s.id = it.id;
+    const h = document.createElement("div"); h.className = "head";
+    const h2 = document.createElement("h2"); h2.textContent = it.name;
+    const r = document.createElement("span"); r.className = "repl"; r.textContent = it.ersetzt;
+    h.append(h2, r); s.appendChild(h);
+    if (it.hinweis) { const n = document.createElement("p"); n.className = "note"; n.textContent = it.hinweis; s.appendChild(n); }
+    const g = document.createElement("div"); g.className = "grid";
+    it.props.forEach(p => {
+      const c = document.createElement("div"); c.className = "card"; c.id = "card-" + p.id;
+      const img = document.createElement("img"); img.src = p.img; img.alt = p.title; img.loading = "lazy"; c.appendChild(img);
+      const b = document.createElement("div"); b.className = "body";
+      const bd = document.createElement("span"); bd.className = "badge " + p.kind; bd.textContent = BADGE[p.kind] + (p.preis ? " · " + p.preis : "");
+      const t = document.createElement("div"); t.className = "title"; t.textContent = p.title;
+      const d = document.createElement("div"); d.className = "detail"; d.textContent = p.detail;
+      const bt = document.createElement("div"); bt.className = "btns";
+      ["nehmen", "vielleicht", "nein"].forEach(v => {
+        const k = document.createElement("button"); k.type = "button"; k.dataset.v = v; k.textContent = LABEL[v];
+        k.addEventListener("click", () => choose(p.id, it.id, v)); bt.appendChild(k);
+      });
+      b.append(bd, t, d, bt); c.appendChild(b); g.appendChild(c);
+    });
+    s.appendChild(g); main.appendChild(s);
+  });
+}
+
+function paint() {
+  let n = 0, done = 0;
+  DATA.forEach(it => {
+    let any = false;
+    it.props.forEach(p => {
+      const v = votes[p.id], c = document.getElementById("card-" + p.id);
+      c.className = "card" + (v ? " sel-" + v : "");
+      c.querySelectorAll("button").forEach(k => k.classList.toggle("on", k.dataset.v === v));
+      if (v === "nehmen") { any = true; n++; }
+    });
+    if (any) done++;
+    document.getElementById("nav-" + it.id).classList.toggle("done", any);
+  });
+  document.getElementById("status").textContent = (store ? "Gespeichert für alle Betrachter" : "Nur in diesem Browser gespeichert") + " · " + done + " von " + DATA.length + " Gegenständen haben ein „Nehmen“ (" + n + " Karten)";
+}
+
+async function choose(pid, iid, v) {
+  const cur = votes[pid];
+  if (cur === v) { delete votes[pid]; } else { votes[pid] = v; }
+  paint();
+  if (store) {
+    try { if (votes[pid]) await store.doc(pid).set({ v: votes[pid], item: iid, t: Date.now() }); else await store.doc(pid).delete(); }
+    catch (e) { document.getElementById("status").textContent = "Speichern fehlgeschlagen, Auswahl bleibt nur in diesem Browser"; lsSet(votes); }
+  } else { lsSet(votes); }
+}
+
+build();
+votes = lsGet();
+paint();
+(async () => {
+  try {
+    const db = await claude.use("db");
+    if (!db) return;
+    store = db.collection("wahl");
+    store.onSnapshot(snap => {
+      const m = {}; snap.docs.forEach(d => { const x = d.data(); if (x && x.v) m[d.id] = x.v; });
+      votes = m; paint();
+    }, () => { store = null; paint(); });
+  } catch (e) { store = null; paint(); }
+})();
+</script>
