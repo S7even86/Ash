@@ -355,7 +355,12 @@ if PART == "tempo":
     WANT_V = {"WalkSpeed": 206.0, "RunSpeed": 515.0, "SprintSpeed": 721.0}
     WANT_C = {"max_acceleration": 1500.0, "braking_deceleration_walking": 2000.0,   # = GSTOPP_BREMS (Bremsweg Rennen ~66 cm)
               "braking_friction_factor": 1.0, "use_separate_braking_friction": True, "braking_friction": 0.0, "ground_friction": 8.0, "jump_z_velocity": 700.0,
-              "air_control": 0.35, "gravity_scale": 1.75}
+              "air_control": 0.35, "gravity_scale": 1.75,
+              # S7even 15.10. „Auftrieb sehr stark“ – Auftrieb = auch Schwimmhöhe (eingetaucht = 1/Auftrieb): 1,1 Kopf dauerhaft unter
+              # Wasser, 1,25 Kopf wippt unter die Oberfläche -> bleibt 1,5 (ESRPG), Steigen muss anders gebremst werden
+              "buoyancy": 1.5,
+              # Bremsen ohne Eingabe 700 (Test 15.10.): ruhiger, aber Figur bleibt 35 cm unter der Oberfläche hängen (Steigkraft < Bremsen) -> 0
+              "braking_deceleration_swimming": 0.0}
     if len(sys.argv) > 2 and sys.argv[2] == "setzen":
         cdo = unreal.get_default_object(bp.generated_class())
         for k, v in WANT_V.items():

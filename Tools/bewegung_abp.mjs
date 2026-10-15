@@ -1813,7 +1813,7 @@ if (step === "kopf_blick") {
 }
 // Bewegungs-Runde B Punkt 7 (S7even 15.10.): Schwimmen NUR mit Easy Swim (bewegung_setup.py easyswim rechnet um). Jeder Rechner selbst:
 // AshSchwimmUpdate (nach AshBlickUpdate, jedes Bild) – an = schwimmt + lebt + keine Montage (Tod im Wasser, Handlungen bleiben sichtbar);
-// tief = Strahl vom Kopf (+15 cm) nach oben trifft die Wasserfläche (Kanal WaterTrace, nur BP_AshWaterVolume blockt) = Kopf unter Wasser;
+// tief = Strahl vom Kopf (+45 cm; an der Oberfläche wippt der Kopfknochen bis ~17 cm unter, Messung 15.10.) nach oben trifft die Wasserfläche (Kanal WaterTrace, nur BP_AshWaterVolume blockt) = Kopf unter Wasser;
 // senkrecht = steigt/sinkt steil (|vz| > 0,6·Tempo). AnimGraph: Weiche HINTER der Jess-Schicht (die tauscht beim Schwimmen ihre alte
 // Zustandsmaschine ein; Datei bleibt unberührt): an ? (tief ? (senkrecht ? BS_VerticalSwim : BS_Swim) : BS_SwimLocked) : bisher.
 if (step === "schwimmen") {
@@ -1836,7 +1836,7 @@ if (step === "schwimmen") {
       (Variables|Default|SetAshSchwimmSenkrecht (and (> t 60.0) (> (Math|Float|Absolute(Float) (.z v)) (* 0.6 t))))
       (bind kopf (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self me) :InSocketName "head"))
       (bind (hit found) (Collision|LineTraceByChannel
-        :Start (+ kopf (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 15.0))
+        :Start (+ kopf (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 45.0))
         :End (+ kopf (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 2000.0))
         :TraceChannel "TraceTypeQuery3"))
       (Variables|Default|SetAshSchwimmTief found)

@@ -585,6 +585,11 @@ def swim_pose():
 def schwimm_werte(label):
     fai = pawn().get_editor_property("mesh").get_anim_instance()
     w = {k: fai.get_editor_property(f"AshSchwimm{k}") for k in ("An", "Tief", "Senkrecht", "Tempo", "Richtung", "Winkel")}
+    # Kopf unter der Wasserfläche in cm (Strahl von oben auf Kanal WaterTrace = TraceTypeQuery3), negativ = über Wasser
+    kopf = pawn().get_editor_property("mesh").get_socket_location("head")
+    hit = unreal.SystemLibrary.line_trace_single(world(), kopf + unreal.Vector(0, 0, 500), kopf - unreal.Vector(0, 0, 500),
+                                                 unreal.TraceTypeQuery.ECC_WATER_TRACE, False, [], unreal.DrawDebugTrace.NONE, True)
+    w["KopfUnter"] = (hit.to_tuple()[4].z - kopf.z) if hit else -999.0
     print(f"{TAG} {label}: " + ", ".join(f"{k} {v:.0f}" if isinstance(v, float) else f"{k} {v}" for k, v in w.items()))
     return w
 
@@ -897,9 +902,9 @@ if PART in ("wasser_neu", "wasser_neu_normal", "wasser_neu_figur", "wasser_neu_b
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, swim_pose), (11.5, back_to_land),
              (14.0, lambda: stand_report("nachher")), (14.1, wasser_end), (14.5, None)]
 if PART == "schwimmen_bew":
-    STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (10.5, schwimm_treiben), (10.6, schwimm_vor),
-             (12.6, schwimm_vor_check), (13.5, schwimm_tauchen), (13.8, schwimm_tief_check), (14.0, back_to_land),
-             (16.5, lambda: stand_report("nachher")), (16.6, schwimm_land_check), (16.7, wasser_end), (17.0, None)]
+    # 15.10. Auftrieb 1,1: nach dem Einsetzen (1,5 m über dem Wasser) braucht die Figur länger bis zur Oberfläche -> Werte je 0,5 s mitschreiben
+    STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water)] +             [(8.5 + 0.5 * i, (lambda i=i: schwimm_werte(f"nach {0.5 + 0.5 * i:.1f} s"))) for i in range(9)] +             [(13.0, schwimm_treiben), (13.1, schwimm_vor),
+             (15.1, schwimm_vor_check), (16.0, schwimm_tauchen), (16.3, schwimm_tief_check)] +             [(16.8 + 0.5 * i, (lambda i=i: schwimm_werte(f"Auftauchen {0.5 + 0.5 * i:.1f} s"))) for i in range(5)] +             [(19.5, back_to_land), (22.0, lambda: stand_report("nachher")), (22.1, schwimm_land_check), (22.2, wasser_end), (22.5, None)]
 if PART in ("wasser", "wasser_normal"):
     d = 1.0 if len(sys.argv) < 3 else float(sys.argv[2])
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, lambda: stand_report("im Wasser")),
