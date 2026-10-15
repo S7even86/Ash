@@ -1,0 +1,22 @@
+# Liste: Faustkampf-Rest und Bewegungs-Runde (S7even 15.10.)
+
+Auswahl von S7even aus dem Vorschlag „was braucht man noch“ (15.10. abends). Nicht gewählt: selbst getroffen werden
+(Taumeln/Umwerfen), harte Landung, Greifen/Werfen, Faust-Gegner-KI, Leerlauf-Varianten.
+
+## A. Faustkampf – gehört noch zum Kapitel „waffenloser Kampf“
+1. **Block-Bruch** – Ausdauer beim Blocken leer → Deckung aufgerissen, kurzes Taumeln.
+2. **Kurzer Ausweichschritt in der Kampfhaltung** – schneller Seit-/Rückschritt statt Rolle (Crimson Desert).
+3. **Treffer-Reaktion je Richtung bei Gegnern** – Banditen zucken je nach Schlagseite (vorn/hinten/links/rechts).
+4. **Schwung-Töne und Stimme** – Wusch bei Schlag/Tritt; Kampf- und Schmerzlaute (Fab-Bibliothek: „Human Vocalizations“).
+Danach: Kapitel-Abschluss (Anleitung §43 durchsehen, unabhängige Gesamtprüfung). Koop-Nachweis im Freundes-Test.
+
+## B. Bewegungs-Runde – eigenes Kapitel danach
+5. **Kopf schaut hin** – Kopf dreht zu nahen Personen/Dingen.
+6. **Zustands-Haltungen** – müde (wenig Ausdauer), verletzt/humpeln (wenig Leben), frieren (Kälte, Temperatur-System).
+7. **Schwimmen fertig** – Auswahl auf der Lager-Karte L_Sichtung_5_Schwimmen (S1–S50, docs/reference/schwimm-sichtung.md);
+   Ein-/Ausstieg fehlt in allen Paketen.
+8. **Handlungen aus Free100Animations** – Aufheben, Truhe/Tür, Essen/Trinken, Feuer, … (Lager, MIT/frei; Wurzelweg prüfen,
+   Standard-Umrechner auf MetaHuman).
+9. **Klettern und Überspringen** – GASP-Traversal (Spike-Kandidat seit Paket 7).
+
+Die Kampf-Schritte wiederholen sich später für jede Waffe einzeln (Memory „Neue Waffe: Ablauf“).
