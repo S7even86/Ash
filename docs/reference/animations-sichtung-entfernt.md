@@ -224,10 +224,59 @@ wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (
 | Motifect Magic | Zielen/Schießen | archery_rapid_fire | `/Game/Vendor/Motifect_Magic/Alle/archery_rapid_fire` |
 | Motifect Magic | Zielen/Schießen | archery_release_fire | `/Game/Vendor/Motifect_Magic/Alle/archery_release_fire` |
 
-## Schusswaffen (127)
+## Schusswaffen (176)
 
 | Paket | Pose | Animation | Pfad |
 |---|---|---|---|
+| ALS V4 | Zielen/Schießen | ALS_Props_Pistol_1H_Aim_Sweep | `/Game/AdvancedLocomotionV4/CharacterAssets/MannequinSkeleton/AnimationExamples/Overlay/Pistol/ALS_Props_Pistol_1H_Aim_Sweep` |
+| ALS V4 | Zielen/Schießen | ALS_Props_Pistol_1H_Aim_Sweep_Crouched | `/Game/AdvancedLocomotionV4/CharacterAssets/MannequinSkeleton/AnimationExamples/Overlay/Pistol/ALS_Props_Pistol_1H_Aim_Sweep_Crouched` |
+| ALS V4 | Zielen/Schießen | ALS_Props_Pistol_1H_Poses | `/Game/AdvancedLocomotionV4/CharacterAssets/MannequinSkeleton/AnimationExamples/Overlay/Pistol/ALS_Props_Pistol_1H_Poses` |
+| ALS V4 | Zielen/Schießen | ALS_Props_Pistol_1H_Poses_NoCurves | `/Game/AdvancedLocomotionV4/CharacterAssets/MannequinSkeleton/AnimationExamples/Overlay/Pistol/ALS_Props_Pistol_1H_Poses_NoCurves` |
+| ALS V4 | Zielen/Schießen | ALS_Props_Pistol_2H_Aim_Sweep | `/Game/AdvancedLocomotionV4/CharacterAssets/MannequinSkeleton/AnimationExamples/Overlay/Pistol/ALS_Props_Pistol_2H_Aim_Sweep` |
+| ALS V4 | Zielen/Schießen | ALS_Props_Pistol_2H_Aim_Sweep_Crouched | `/Game/AdvancedLocomotionV4/CharacterAssets/MannequinSkeleton/AnimationExamples/Overlay/Pistol/ALS_Props_Pistol_2H_Aim_Sweep_Crouched` |
+| ALS V4 | Zielen/Schießen | ALS_Props_Pistol_2H_Poses | `/Game/AdvancedLocomotionV4/CharacterAssets/MannequinSkeleton/AnimationExamples/Overlay/Pistol/ALS_Props_Pistol_2H_Poses` |
+| ALS V4 | Zielen/Schießen | ALS_Props_Pistol_2H_Poses_NoCurves | `/Game/AdvancedLocomotionV4/CharacterAssets/MannequinSkeleton/AnimationExamples/Overlay/Pistol/ALS_Props_Pistol_2H_Poses_NoCurves` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Idle_Rifle_Hip | `/Game/AnimStarterPack/Crouch_Idle_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Idle_Rifle_Ironsights | `/Game/AnimStarterPack/Crouch_Idle_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Walk_Bwd_Rifle_Hip | `/Game/AnimStarterPack/Crouch_Walk_Bwd_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Walk_Bwd_Rifle_Ironsights | `/Game/AnimStarterPack/Crouch_Walk_Bwd_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Walk_Fwd_Rifle_Hip | `/Game/AnimStarterPack/Crouch_Walk_Fwd_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Walk_Fwd_Rifle_Ironsights | `/Game/AnimStarterPack/Crouch_Walk_Fwd_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Walk_Lt_Rifle_Hip | `/Game/AnimStarterPack/Crouch_Walk_Lt_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Walk_Lt_Rifle_Ironsights | `/Game/AnimStarterPack/Crouch_Walk_Lt_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Walk_Rt_Rifle_Hip | `/Game/AnimStarterPack/Crouch_Walk_Rt_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_Walk_Rt_Rifle_Ironsights | `/Game/AnimStarterPack/Crouch_Walk_Rt_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_to_Stand_Rifle_Hip | `/Game/AnimStarterPack/Crouch_to_Stand_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Crouch_to_Stand_Rifle_Ironsights | `/Game/AnimStarterPack/Crouch_to_Stand_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Equip_Pistol_Standing | `/Game/AnimStarterPack/Equip_Pistol_Standing` |
+| Animation Starter Pack | Zielen/Schießen | Equip_Rifle_Standing | `/Game/AnimStarterPack/Equip_Rifle_Standing` |
+| Animation Starter Pack | Zielen/Schießen | Fire_Rifle_Hip | `/Game/AnimStarterPack/Fire_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Fire_Rifle_Ironsights | `/Game/AnimStarterPack/Fire_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Fire_Shotgun_Hip | `/Game/AnimStarterPack/Fire_Shotgun_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Fire_Shotgun_Ironsights | `/Game/AnimStarterPack/Fire_Shotgun_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Idle_Pistol | `/Game/AnimStarterPack/Idle_Pistol` |
+| Animation Starter Pack | Zielen/Schießen | Idle_Rifle_Hip | `/Game/AnimStarterPack/Idle_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Idle_Rifle_Hip_Break1 | `/Game/AnimStarterPack/Idle_Rifle_Hip_Break1` |
+| Animation Starter Pack | Zielen/Schießen | Idle_Rifle_Hip_Break2 | `/Game/AnimStarterPack/Idle_Rifle_Hip_Break2` |
+| Animation Starter Pack | Zielen/Schießen | Idle_Rifle_Ironsights | `/Game/AnimStarterPack/Idle_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Jog_Bwd_Rifle | `/Game/AnimStarterPack/Jog_Bwd_Rifle` |
+| Animation Starter Pack | Zielen/Schießen | Jog_Fwd_Rifle | `/Game/AnimStarterPack/Jog_Fwd_Rifle` |
+| Animation Starter Pack | Zielen/Schießen | Jog_Lt_Rifle | `/Game/AnimStarterPack/Jog_Lt_Rifle` |
+| Animation Starter Pack | Zielen/Schießen | Jog_Rt_Rifle | `/Game/AnimStarterPack/Jog_Rt_Rifle` |
+| Animation Starter Pack | Zielen/Schießen | Prone_Reload_Rifle | `/Game/AnimStarterPack/Prone_Reload_Rifle` |
+| Animation Starter Pack | Zielen/Schießen | Prone_Reload_Shotgun | `/Game/AnimStarterPack/Prone_Reload_Shotgun` |
+| Animation Starter Pack | Zielen/Schießen | Reload_Pistol | `/Game/AnimStarterPack/Reload_Pistol` |
+| Animation Starter Pack | Zielen/Schießen | Reload_Rifle_Hip | `/Game/AnimStarterPack/Reload_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Reload_Rifle_Ironsights | `/Game/AnimStarterPack/Reload_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Reload_Shotgun_Hip | `/Game/AnimStarterPack/Reload_Shotgun_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Reload_Shotgun_Ironsights | `/Game/AnimStarterPack/Reload_Shotgun_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Sprint_Fwd_Rifle | `/Game/AnimStarterPack/Sprint_Fwd_Rifle` |
+| Animation Starter Pack | Zielen/Schießen | Stand_to_Crouch_Rifle_Hip | `/Game/AnimStarterPack/Stand_to_Crouch_Rifle_Hip` |
+| Animation Starter Pack | Zielen/Schießen | Stand_to_Crouch_Rifle_Ironsights | `/Game/AnimStarterPack/Stand_to_Crouch_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Walk_Bwd_Rifle_Ironsights | `/Game/AnimStarterPack/Walk_Bwd_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Walk_Fwd_Rifle_Ironsights | `/Game/AnimStarterPack/Walk_Fwd_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Walk_Lt_Rifle_Ironsights | `/Game/AnimStarterPack/Walk_Lt_Rifle_Ironsights` |
+| Animation Starter Pack | Zielen/Schießen | Walk_Rt_Rifle_Ironsights | `/Game/AnimStarterPack/Walk_Rt_Rifle_Ironsights` |
 | Combat Magic | Zielen/Schießen | MF_Pistol_Idle_ADS | `/Game/CombatMagicAnims/Demo/Mannequins/Anims/Pistol/MF_Pistol_Idle_ADS` |
 | Combat Magic | Zielen/Schießen | MF_Pistol_Idle_ADS1 | `/Game/CombatMagicAnims/Demo/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS1` |
 | Combat Magic | Zielen/Schießen | MF_Pistol_Idle_ADS_AO_CD | `/Game/CombatMagicAnims/Demo/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD` |
