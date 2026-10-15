@@ -31,7 +31,7 @@ PACKNAME = {"/Game/Vendor/Animations": "GASP", "/Game/SpearAnimationsV2": "Mega 
             "/Game/Vendor/DynamicFalling": "Dynamic Falling", "/Game/Vendor/Free_Crawl_Animation": "Free Crawl",
             "/Game/Vendor/OpenWorldLocomotion": "Open World Locomotion (❓)", "/Game/Vendor/ArcherAnimsetPro": "Archer Animset Pro (❓)",
             "/Game/Vendor/Bow_MocapAnimPack": "Bow MocapAnimPack (❓)", "/Game/Vendor/OrcaGamesFullAnimBundle": "Orca Games Bundle (❓)",
-            "/Game/Vendor/OpenWorldAnimset": "Open World Animset (❓)",
+            "/Game/Vendor/OpenWorldAnimset": "Open World Animset (❓)", "/Game/EasySwim": "Easy Swim",
             # 12.10.: ALS V4 (aus Alive_Survive), Animation Starter Pack (Fab), S7evens Alive_Survive-Bewegung (Blend Space)
             "/Game/AdvancedLocomotionV4": "ALS V4", "/Game/AnimStarterPack": "Animation Starter Pack",
             "/Game/0_Alpha": "Alive_Survive (❓ Unarmed)", "/Game/0_Import": "Alive_Survive (❓ OW Locomotion)"}
@@ -126,12 +126,16 @@ for pack, poses in packs.items():
         poses[pose] = keep
 
 # ---- Schwimm-Karte: nur Schwimm-Animationen, eigene Reihen (Reihenfolge = Priorität beim Einsortieren)
-SWIM = re.compile(r"Swim|Tread|Dive|Diving|Underwater|Paddl|Stroke|Drown|Wading", re.I)
-SWIM_POSES = [("Ein-/Ausstieg", r"Enter|Exit|_Out|_In\b|_In_|Jump|Start|Stop|Climb|Get|To_|_to_"), ("Tauchen", r"Dive|Diving|Underwater|Sink|Drown"),
+SWIM = re.compile(r"Swim|Tread|Dive|Diving|Underwater|Paddl|Stroke|Drown|Wading|Wade", re.I)
+SWIM_POSES = [("Ein-/Ausstieg", r"Enter|Exit|_Out|_In\b|_In_|Jump|Start|Stop|Climb|Get|To_|_to_"), ("Tauchen", r"Dive|Diving|Underwater|Sink|Drown|Vertical|Swim_Up"),
               ("Treiben", r"Idle|Tread|Float"), ("Schwimmen", r".")]
 if SCHWIMM:
     for pack in list(packs):
-        alle = [x for v in packs[pack].values() for x in v if SWIM.search(x.split("/")[-1])]
+        if pack in {"Animal_pack_ultra", "Animal Variety", "Quadraped Creatures"}:   # Fische/Tiere gehören nicht auf die Menschen-Karte
+            del packs[pack]
+            continue
+        # 15.10.: auch Ordnernamen (Swimming/ bei Open World Locomotion); der Paketname „EasySwim“ allein zählt nicht
+        alle = [x for v in packs[pack].values() for x in v if SWIM.search(x.replace("/Game/EasySwim/", "/"))]
         neu = collections.defaultdict(list)
         for x in alle:
             neu[next(pz for pz, rx in SWIM_POSES if re.search(rx, x.split("/")[-1], re.I))].append(x)
