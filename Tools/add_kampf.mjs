@@ -1142,3 +1142,92 @@ if (STEPS.includes("stimme")) {
   await compile(K, false);
 }
 
+
+if (STEPS.includes("handlungen")) {
+  // Bewegungs-Runde B Punkt 8 (S7even 15.10.): Handlungen mit Free100-Animationen (Zeilen: bewegung_setup.py handlungen).
+  // AshHandlung spielt eine Zeile aus DT_AshAnimations_Player auf dem Server (ESRPG verteilt sie an alle). Essen/Trinken aus der
+  // Flasche laufen über ESRPGs Gegenstands-Nutzung (Use_Food/Use_Drink) und brauchen hier nichts.
+  const BFL = "/Game/Ash/Core/BFL_AshWorld.BFL_AshWorld";
+  const DTP = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player.DT_AshAnimations_Player";
+  if (!(await graphNames(BFL)).includes("AshHandlung")) {
+    await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshHandlung" });
+    await call("add_object_function_param", { graph: { refPath: `${BFL}:AshHandlung` }, param_name: "Figur", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+    await call("add_function_param", { graph: { refPath: `${BFL}:AshHandlung` }, param_name: "Zeile", param_type: "name", input_param: true });
+  }
+  await writeFn(BFL, "AshHandlung", [], `(fn AshHandlung (Figur Zeile)
+  (Utilities|Casting|CastToBP_Character_Base :Object Figur
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_Character_Base :Object Figur))
+      (bind (gef pd) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DTP}" :RowName Zeile)))
+      (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData pd))
+      (if gef
+        (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)))
+    (:CastFailed)))`);
+  await compile(BFL, false);
+  // Aufheben (S7even 15.10.: „nur für Dinge, die auf dem Boden liegen, je nach Höhe“): Bücken nur bis 50 cm über den Füßen
+  if (!(await graphNames(BFL)).includes("AshAufheben")) {
+    await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshAufheben" });
+    await call("add_object_function_param", { graph: { refPath: `${BFL}:AshAufheben` }, param_name: "Spieler", object_class: { refPath: "/Script/Engine.Controller" }, input_param: true });
+    await call("add_object_function_param", { graph: { refPath: `${BFL}:AshAufheben` }, param_name: "Gegenstand", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+  }
+  await writeFn(BFL, "AshAufheben", [], `(fn AshAufheben (Spieler Gegenstand)
+  (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self Spieler)
+    (:then
+      (bind ch (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self Spieler)))
+      (bind fuss (.z (Transformation|GetWorldLocation :self (Class|Character|GetMesh :self ch))))
+      (if (< (- (.z (Transformation|GetActorLocation :self Gegenstand)) fuss) 50.0)
+        (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben")))
+    (:CastFailed)))`);
+  await compile(BFL, false);
+  // Ufer: vorn in AC_AshWater.Drink / FillContainers (Server) – nur wenn das Wasser gerade nutzbar ist (sonst Animation bei jedem Druck)
+  const ACW = "/Game/Ash/Systems/Water/AC_AshWater.AC_AshWater";
+  const WP = { class: "/Game/Ash/Systems/Water/BP_AshWaterVolume.BP_AshWaterVolume_C" };
+  for (const [fn, zeile] of [["UferTrinkenAnim", "Ash_Ufer_Trinken"], ["UferFuellenAnim", "Ash_Ufer_Fuellen"]]) {
+    if (!(await graphNames(ACW)).includes(fn)) {
+      await call("add_function_graph", { blueprint: { refPath: ACW }, graph_name: fn });
+      await call("add_object_function_param", { graph: { refPath: `${ACW}:${fn}` }, param_name: "Water", object_class: { refPath: WP.class }, input_param: true });
+    }
+    await writeFn(ACW, fn, [], `(fn ${fn} (Water)
+  (if (CallFunction|CanUseWater :Water Water)
+    (Class|BFLAshWorld|AshHandlung :Figur (Components|GetOwner) :Zeile "${zeile}")))`);
+    await call("compile_blueprint", { blueprint: { refPath: ACW }, warnings_as_errors: false });
+  }
+  await hakenVorn(ACW, "Drink", "CallFunction|UferTrinkenAnim", [["Water", "Water"]]);
+  await hakenVorn(ACW, "FillContainers", "CallFunction|UferFuellenAnim", [["Water", "Water"]]);
+  // Aufheben: ESRPG BP_Item, Ereignis TryInteract_BPI, Zweig „Release“ (Server) -> vorn AshAufhebenHaken (eigene Funktion im Item)
+  const ITEM = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item";
+  if (!(await graphNames(ITEM)).includes("AshAufhebenHaken")) {
+    await call("add_function_graph", { blueprint: { refPath: ITEM }, graph_name: "AshAufhebenHaken" });
+    await call("add_object_function_param", { graph: { refPath: `${ITEM}:AshAufhebenHaken` }, param_name: "Spieler", object_class: { refPath: "/Script/Engine.Controller" }, input_param: true });
+  }
+  await writeFn(ITEM, "AshAufhebenHaken", [], `(fn AshAufhebenHaken (Spieler)
+  (Class|BFLAshWorld|AshAufheben :Spieler Spieler :Gegenstand self))`);
+  await call("compile_blueprint", { blueprint: { refPath: ITEM }, warnings_as_errors: false });
+  {
+    const eg = { refPath: `${ITEM}:EventGraph` };
+    const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+    const alle = [];
+    for (const n of await call("find_nodes", { graph: eg, title: "" })) alle.push([n, await info(n)]);
+    if (alle.some(([, i]) => (i.type_id ?? "").split("|").pop() === "AshAufhebenHaken")) console.log("ASH-KAMPF BP_Item: Aufheben-Haken schon da");
+    else {
+      const [ev, evi] = alle.find(([, i]) => /TryInteract_BPI/.test(i.type_id ?? ""));
+      const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+      const evThen = evi.output_pins.findIndex(p => p.name === "then");
+      // Ereignis -> (…) -> Branch(Release): den Branch finden, an dem Release hängt
+      const relOut = evi.output_pins.findIndex(p => p.name === "Release");
+      const zielBranch = (evi.output_pins[relOut].connected_pins ?? []).map(c => alle.find(([n]) => n.refPath === c.node.refPath)).find(x => x && /Branch|IfThenElse/i.test(x[1].type_id ?? ""));
+      if (!zielBranch) throw new Error("BP_Item: Branch(Release) nicht gefunden");
+      const [br, bri] = zielBranch;
+      const brThen = bri.output_pins.findIndex(p => p.name === "then");
+      const weiter = (bri.output_pins[brThen].connected_pins ?? [])[0];
+      const neu = await call("create_node", { graph: eg, type_id: "CallFunction|AshAufhebenHaken", pos: { x: 900, y: 600 } });
+      const ni = await info(neu);
+      await call("break_pins", { output_pin: pin(br, "out", brThen), input_pin: weiter });
+      await call("connect_pins", { output_pin: pin(br, "out", brThen), input_pin: pin(neu, "in", ni.input_pins.findIndex(p => p.name === "execute")) });
+      await call("connect_pins", { output_pin: pin(neu, "out", ni.output_pins.findIndex(p => p.name === "then")), input_pin: weiter });
+      await call("connect_pins", { output_pin: pin(ev, "out", evi.output_pins.findIndex(p => p.name === "PlayerController")), input_pin: pin(neu, "in", ni.input_pins.findIndex(p => p.name === "Spieler")) });
+      console.log("ASH-KAMPF BP_Item: AshAufhebenHaken im Zweig Release eingehängt", evThen);
+    }
+    await call("compile_blueprint", { blueprint: { refPath: ITEM }, warnings_as_errors: false });
+  }
+}

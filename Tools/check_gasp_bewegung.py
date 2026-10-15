@@ -2267,6 +2267,82 @@ if PART == "nachhol_bew":
              (16.5, k_platz_zurueck), (17.0, k_alt(True)), (17.5, k_ruf("Leicht")), (17.8, k_nh_soll("k1b")), (18.8, None)]
 
 
+# ---- Bewegungs-Runde B Punkt 8 (S7even 15.10.): Handlungen – Aufheben nur am Boden (Höhe), Ufer, Essen/Trinken-Zeilen
+def k_spieler_anim():
+    ai = pawn().get_editor_property("mesh").get_anim_instance()
+    m = ai.get_current_active_montage() if ai else None
+    if not m:
+        return None
+    try:
+        return m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name()
+    except Exception:
+        return m.get_name()
+
+
+def k_item_hinlegen(hoehe):
+    def fn():
+        p = pawn()
+        items = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item").generated_class())
+                 if a.get_class().get_name() == "BP_Item_C"]
+        if not items:
+            err("kein BP_Item auf der Karte")
+            return
+        it = items[0]
+        fuss = p.get_editor_property("mesh").get_world_location().z
+        ort = p.get_actor_location() + p.get_actor_forward_vector() * 80.0
+        ort.z = fuss + hoehe
+        for c in it.get_components_by_class(unreal.PrimitiveComponent):
+            try:
+                c.set_simulate_physics(False)
+            except Exception:
+                pass
+        it.set_actor_location(ort, False, True)
+        st["hd_item"] = it
+        it.call_method("TryInteract_BPI", (True, p.get_controller()))
+    return fn
+
+
+def k_hd_soll(was, soll):
+    def fn():
+        a = k_spieler_anim()
+        print(f"{TAG} Handlung {was}: spielt {a}")
+        if (soll is None and a is not None and "Harvest" in a) or (soll is not None and a != soll):
+            err(f"Handlung {was}: spielt {a} statt {soll}")
+    return fn
+
+
+def k_hd_zeilen():
+    import csv as _csv, io as _io
+    dt = unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player")
+    rows = {r[0]: r for r in _csv.reader(_io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt)))}
+    for z, anim in (("Use_Food", "AS_Eat_MH"), ("Use_Drink", "AS_Drink_MH"), ("Ash_Ufer_Fuellen", "AS_FillContainer_MH"), ("Ash_Aufheben", "AS_HarvestGroundItem_MH")):
+        if z not in rows or anim not in rows[z][2]:
+            err(f"Zeile {z}: nicht auf {anim}")
+    for anim in ("AS_Eat_MH", "AS_Drink_MH"):
+        seq = unreal.load_asset(f"/Game/Ash/Characters/Animations/Bewegung/MH/{anim}")
+        marken = [(e.get_editor_property("notify") or e.get_editor_property("notify_state_class")) for e in unreal.AnimationLibrary.get_animation_notify_events(seq)]
+        namen = [m.get_class().get_name() for m in marken if m]
+        print(f"{TAG} Handlung {anim}: Marken {namen}")
+        if not any("ItemUsed" in x for x in namen):
+            err(f"{anim}: keine ESRPG-Wirk-Marke (BP_Notify_ItemUsed)")
+
+
+def k_hd_bfl(zeile):
+    # Bibliotheks-Funktion (statisch) über das Standard-Objekt; der versteckte Welt-Kontext kommt zuerst
+    def fn():
+        cdo = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BFL_AshWorld").generated_class())
+        cdo.call_method("AshHandlung", (pawn(), pawn(), zeile))   # (Welt-Kontext, Figur, Zeile)
+    return fn
+
+
+if PART == "handlung_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (6.6, k_hd_zeilen), (7.0, k_freier_platz), (7.5, k_haende_leer),
+             (8.0, k_item_hinlegen(5.0)), (8.4, k_hd_soll("Aufheben vom Boden", "AS_HarvestGroundItem_MH")),
+             (11.0, k_item_hinlegen(110.0)), (11.4, k_hd_soll("Aufheben vom Tisch (kein Bücken)", None)),
+             (12.5, k_hd_bfl("Ash_Ufer_Fuellen")),
+             (12.9, k_hd_soll("Ufer füllen", "AS_FillContainer_MH")), (14.0, None)]
+
+
 if PART == "gegner_richtung_bew":
     STEPS = [(6.0, setup), (6.5, unequip)]
     for k, sd in enumerate("FBLR"):

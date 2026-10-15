@@ -2462,3 +2462,106 @@ if PART == "gasp_pivot_werte":
                 s.set_editor_property("force_root_lock", True)
                 eal.save_loaded_asset(s, only_if_is_dirty=False)
     print(TAG, "gasp_pivot_werte", out)
+
+
+# ---- Bewegungs-Runde B, Punkt 8 (S7even 15.10.): Handlungen aus Free100Animations (Smartphone Poly, UE5-Mannequin) -> MetaHuman.
+# Gleiches Skelett wie das Fight Animations Pack -> Umrechner RTG_AshAuto_Fight_To_MH (kampf_setup.py umrechner). Ausgabe Bewegung/MH,
+# Endung _MH. Erste Runde: Essen, Trinken (Flasche), Ufer (Füllen/Trinken), Aufheben; dazu die Zustände für Punkt 6 (müde, kalt).
+F100 = "/Game/Vendor/Free100Animations/ThirdPerson/Anims/100"
+F100_ANIMS = ["SurvivalAnims/AS_Eat", "SurvivalAnims/AS_Drink", "SurvivalAnims/AS_FillContainer", "SurvivalAnims/AS_HarvestGroundItem",
+              "WorldInteractionAnims/AS_PickUpGroundObject", "SurvivalAnims/AS_ExhaustedRest", "SurvivalAnims/AS_WarmHands"]
+if PART == "free100":
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    reg.scan_paths_synchronous([F100], True)
+    data = []
+    for a in F100_ANIMS:
+        hit = reg.get_assets_by_package_name(f"{F100}/{a}")
+        if not hit:
+            fail(f"{a} fehlt in Ash (Lager -> robocopy nach Ash/Content/Vendor/Free100Animations)")
+        data.append(hit[0])
+    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data,
+        unreal.load_asset("/Game/Vendor/Free100Animations/Characters/Mannequins/Meshes/SKM_Manny_Simple"),
+        unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"),
+        unreal.load_asset("/Game/Ash/Characters/Animations/Kampf/RTG_AshAuto_Fight_To_MH"), "", "", "", "_MH", MH, False, False, True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    AL = unreal.AnimationLibrary
+    out = []
+    for a in F100_ANIMS:
+        n = a.split("/")[-1] + "_MH"
+        seq = unreal.load_asset(f"{MH}/{n}")
+        if not seq:
+            out.append((n, "FEHLT"))
+            continue
+        f = AL.get_num_frames(seq)
+        d = AL.get_bone_pose_for_frame(seq, "root", f, False).translation - AL.get_bone_pose_for_frame(seq, "root", 0, False).translation
+        out.append((n, round(seq.get_play_length(), 2), "Wurzelweg", round(d.length(), 1), str(seq.get_editor_property("skeleton").get_name())))
+    print(TAG, "free100", out)
+
+# Zeilen der ersten Runde (S7even 15.10.: Essen, Trinken, Ufer, Aufheben – Aufheben = HarvestGroundItem): Name -> (Animation, Kanal, Tempo,
+# Wirk-Marke ja/nein). Oberkörper = man läuft weiter; DefaultSlot = ganzer Körper, kurz stehen. Abspielen: BFL_AshWorld.AshHandlung
+# (add_handlungen.mjs); Essen/Trinken laufen über ESRPGs Gegenstands-Nutzung (Use_Food/Use_Drink, Wirkung an BP_Notify_ItemUsed).
+HANDLUNGEN = {
+    "Use_Food": ("AS_Eat_MH", "UpperBody", 1.15, True),
+    "Use_Drink": ("AS_Drink_MH", "UpperBody", 1.15, True),
+    "Ash_Ufer_Trinken": ("AS_FillContainer_MH", "DefaultSlot", 1.3, False),
+    "Ash_Ufer_Fuellen": ("AS_FillContainer_MH", "DefaultSlot", 1.3, False),
+    "Ash_Aufheben": ("AS_HarvestGroundItem_MH", "DefaultSlot", 1.3, False),
+}
+if PART == "handlungen":
+    import csv as _csv, io as _io, os as _os, re as _re
+    AL = unreal.AnimationLibrary
+    dt, rows = dt_rows()
+    bk = "G:/Game/Tools/ash_tables/backup/DT_AshAnimations_Player_vor_handlungen.csv"
+    if not _os.path.exists(bk):
+        open(bk, "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
+    namen = [r[0] for r in rows]
+    vorlage = next(r for r in rows if r[0] == "Use_Drink")
+    alt_marke = unreal.load_asset("/Game/Ash/Characters/Animations/Retargeted/A_Jess_Drink_MH")   # trägt ESRPGs BP_Notify_ItemUsed
+    out = []
+    for zeile, (anim, kanal, tempo, marke) in HANDLUNGEN.items():
+        seq = unreal.load_asset(f"{MH}/{anim}")
+        if seq.get_editor_property("enable_root_motion") and kanal == "UpperBody":
+            seq.set_editor_property("enable_root_motion", False)
+        if marke:
+            # Wirk-Moment = Hand am nächsten am Kopf (Bissen/Schluck); ESRPG-Marke aus der alten Jess-Animation kopieren und dorthin legen
+            L = seq.get_play_length()
+            def nah(t):
+                def pos(b):
+                    x = unreal.Transform()
+                    for bb in reversed(list(AL.find_bone_path_to_root(seq, b))):
+                        x = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, bb, t, False), x)
+                    return x.translation
+                k = pos("head")
+                return min((pos("hand_r") - k).length(), (pos("hand_l") - k).length())
+            t_mund = min((L * i / 60 for i in range(61)), key=nah)
+            if "AshWirkung" in [str(t) for t in AL.get_animation_notify_track_names(seq)]:
+                AL.remove_animation_notify_events_by_track(seq, "AshWirkung")
+            else:
+                AL.add_animation_notify_track(seq, "AshWirkung")
+            vorher = {(e.get_editor_property("notify") or e.get_editor_property("notify_state_class")).get_path_name()
+                      for e in AL.get_animation_notify_events(seq) if (e.get_editor_property("notify") or e.get_editor_property("notify_state_class"))}
+            AL.copy_anim_notifies_from_sequence(alt_marke, seq, False)
+            for e in AL.get_animation_notify_events(seq):
+                o = e.get_editor_property("notify") or e.get_editor_property("notify_state_class")
+                if o and o.get_path_name() not in vorher:
+                    nm = str(e.get_editor_property("notify_name"))
+                    AL.remove_animation_notify_events_by_name(seq, nm)
+                    if "ItemUsed" in o.get_class().get_name():
+                        AL.add_animation_notify_event_object(seq, t_mund, o, "AshWirkung")
+            out.append((zeile, "Mund bei", round(t_mund, 2), "s"))
+        seq.modify()
+        eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        r = [zeile] + list(vorlage[1:])
+        r[2] = _re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{MH}/{anim}.{anim}'\"", r[2])
+        r[2] = _re.sub(r'SlotName="[^"]*"', f'SlotName="{kanal}"', r[2])
+        r[2] = _re.sub(r"InPlayRate=[0-9.]+", f"InPlayRate={tempo:.6f}", r[2])
+        if zeile in namen:
+            rows[namen.index(zeile)] = r
+        else:
+            rows.append(r)
+            namen.append(zeile)
+    o = _io.StringIO()
+    _csv.writer(o, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, o.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    print(TAG, "handlungen", out, [z for z in HANDLUNGEN])

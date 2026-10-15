@@ -1525,6 +1525,30 @@ Rechner für sich; gestartet wird es beim ersten Nahkampf-Treffer (nur Pfeil-Tre
   Richtungs-Zucken aus – Rückstoß und Block-Zählen bleiben beim Faust-/Waffen-Schaden des Spielers.
 - Noch nicht: Wachen-Rufe (`Vendor/Wary_NPC_Guards_Male`, Auswahl in `docs/reference/banditen-rufe.md`, wartet auf S7evens Entscheidung).
 
+## 44 Bewegungs-Runde B (ab 15.10.2026)
+
+Plan: `docs/superpowers/plans/2026-10-15-bewegung-runde-b.md` (Reihenfolge S7even: Handlungen → Zustände → Kopf → Klettern → Schwimmen).
+
+### 44.1 Handlungen: Essen, Trinken, Ufer, Aufheben (Free100, 15.10.)
+
+Quelle: Free100Animations (Smartphone Poly, frei; ZIP `Downloads/Free100Animations.zip` aufheben – `Vendor/` liegt nicht in Git),
+auf das MetaHuman umgerechnet nach `Characters/Animations/Bewegung/MH/AS_*_MH` (`Tools/bewegung_setup.py free100`).
+
+| Zeile (`DT_AshAnimations_Player`) | Animation | Kanal | Tempo | wann |
+|---|---|---|---|---|
+| `Use_Food` | `AS_Eat_MH` | Oberkörper (weiterlaufen) | 1,15 | Essen (ESRPG, Wirkung an der Marke *BP_Notify_ItemUsed* = Hand am Mund) |
+| `Use_Drink` | `AS_Drink_MH` | Oberkörper | 1,15 | Trinken aus Flasche/Schlauch/Krug |
+| `Ash_Ufer_Trinken` | `AS_FillContainer_MH` | ganzer Körper | 1,3 | E kurz am Wasser (hinknien) |
+| `Ash_Ufer_Fuellen` | `AS_FillContainer_MH` | ganzer Körper | 1,3 | E halten am Wasser (Behälter füllen) |
+| `Ash_Aufheben` | `AS_HarvestGroundItem_MH` | ganzer Körper | 1,3 | Gegenstand aufheben – **nur bis 50 cm über den Füßen** (S7even: „je nach Höhe“); höher (Tisch) ohne Bücken |
+
+- **Tauschen/Tempo/Kanal:** Zeile in `DT_AshAnimations_Player` öffnen → *AnimationToPlay* → *Anim*, *InPlayRate*, *SlotName*;
+  oder `Tools/bewegung_setup.py` HANDLUNGEN ändern und `handlungen` laufen lassen (setzt auch die Wirk-Marke neu).
+- **Höhe fürs Bücken:** `BFL_AshWorld.AshAufheben` (50 cm). Eingehängt in ESRPGs `BP_Item` (Ereignis *TryInteract_BPI*, Zweig
+  Release → `AshAufhebenHaken`). Ufer: `AC_AshWater.UferTrinkenAnim/UferFuellenAnim` vorn in *Drink*/*FillContainers*.
+- Noch nicht: eigene Ufer-Trink-Bewegung (kein passendes Paket – beides nutzt Füllen), Truhe/Feuer/Werkbank/Tür (später).
+- Bau: `bewegung_setup.py free100`, `handlungen`; `node Tools/add_kampf.mjs handlungen`. Prüfung `check_gasp_bewegung.py handlung_bew`.
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.
