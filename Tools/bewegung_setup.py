@@ -2565,7 +2565,7 @@ if PART == "easyswim":
 # der Schwimm-Volumen (Kennzeichen AshWater) bremst das Aufsteigen proportional (kein Festhängen wie beim Bremsen 700). Steigtempo tief
 # unten ~ 860 / (0,5 · Reibung) cm/s. Aufruf: wasser_reibung [Wert] – offene Karte; speichert sie nur, wenn sie vorher sauber war.
 # Gleicher Wert in build_water_volumes.py / setup_water_test.py (FLUID_FRICTION).
-WASSER_REIBUNG = 12.0
+WASSER_REIBUNG = 3.0   # 12 bremste auch das Abtauchen (S7even: „taucht nicht mehr richtig“, Kopf blieb bei 25 cm); 3 = Mittelweg, Messung tauchen_bew
 if PART == "wasser_reibung":
     wert = float(sys.argv[2]) if len(sys.argv) > 2 else WASSER_REIBUNG
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

@@ -275,6 +275,8 @@ def watch(dt):
     run_watch(p, body)
     steps_watch()
     koop_watch()
+    if st.get("runter"):   # wie ESRPG CheckSwimming bei gehaltener Tauch-Taste (Strg): AddMovementInput (0, 0, -1)
+        p.add_movement_input(unreal.Vector(0.0, 0.0, -1.0), 1.0, False)
     if "raus" in st:
         p.add_movement_input(unreal.Vector(st["raus"], 0.0, 0.0), 1.0, False)
         cap = p.get_editor_property("capsule_component")
@@ -622,6 +624,12 @@ def schwimm_tief_check():
         err("unter Wasser: Tauch-Zustand nicht erkannt")
 
 
+def schwimm_runter(an):
+    def fn():
+        st["runter"] = an
+    return fn
+
+
 def schwimm_land_check():
     if schwimm_werte("an Land")["An"]:
         err("an Land: Schwimm-Weiche noch an")
@@ -901,6 +909,8 @@ if PART in ("kampf", "kampf_normal", "kampf_figur", "kampf_bew"):
 if PART in ("wasser_neu", "wasser_neu_normal", "wasser_neu_figur", "wasser_neu_bew"):
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, swim_pose), (11.5, back_to_land),
              (14.0, lambda: stand_report("nachher")), (14.1, wasser_end), (14.5, None)]
+if PART == "tauchen_bew":   # 15.10. „taucht nicht mehr richtig“: 2,5 s Strg halten ab der Oberfläche, dann loslassen
+    STEPS = [(6.0, setup), (8.0, into_water), (11.0, schwimm_runter(True))] +             [(11.5 + 0.5 * i, (lambda i=i: schwimm_werte(f"Strg {0.5 + 0.5 * i:.1f} s"))) for i in range(5)] +             [(13.6, schwimm_runter(False))] +             [(14.0 + 0.5 * i, (lambda i=i: schwimm_werte(f"los {0.5 + 0.5 * i:.1f} s"))) for i in range(5)] + [(16.5, back_to_land), (17.0, None)]
 if PART == "schwimmen_bew":
     # 15.10. Auftrieb 1,1: nach dem Einsetzen (1,5 m über dem Wasser) braucht die Figur länger bis zur Oberfläche -> Werte je 0,5 s mitschreiben
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water)] +             [(8.5 + 0.5 * i, (lambda i=i: schwimm_werte(f"nach {0.5 + 0.5 * i:.1f} s"))) for i in range(9)] +             [(13.0, schwimm_treiben), (13.1, schwimm_vor),
