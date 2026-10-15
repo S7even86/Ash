@@ -3428,6 +3428,50 @@ if PART == "werkzeug_wechsel_bew":   # Schleife läuft, Schnellleiste auf Schwer
 if PART == "hacke_haltung_bew":   # Hacke: nach dem Hieb Zweihand-Haltung (AS_2H_Idle oben), aus nach 8 s; neuer Hieb + Loslaufen -> aus
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release), (9.7, wz_diag("hacke nach Hieb")), (10.7, wz_diag("hacke 1,7 s")),
              (11.8, wz_haltung("nach")), (21.3, wz_haltung("spaet")), (21.4, swing), (21.55, swing_release)] +             [(23.8, walk_on), (25.0, wz_haltung("gelaufen")), (25.1, walk_off), (25.2, wz_haltung_end), (25.4, None)]
+# ---- Werkzeuge Task 5: Treffer-Rückmeldung – Kamera-Stoß an Baum/Stein, Funken beim Beil am Kupfer (Klang/Späne: ESRPG, Handtest)
+def wz_fx_start(key):
+    def fn():
+        st.setdefault("wzfx", {})[key] = {"stoss": False, "funken": 0, "t0": unreal.GameplayStatics.get_time_seconds(world())}
+        st["wzfx_akt"] = key
+    return fn
+
+
+def wz_fx_probe():
+    key = st.get("wzfx_akt")
+    if not key:
+        return
+    pc = unreal.GameplayStatics.get_player_controller(world(), 0)
+    cm = pc.get_editor_property("player_camera_manager")
+    try:
+        aktiv = any("AshTrefferStoss" in str(x) for x in cm.get_editor_property("active_shakes"))
+    except Exception:
+        aktiv = abs(cm.get_editor_property("view_target").get_editor_property("pov").get_editor_property("rotation").roll) > 0.01 if False else False
+    if aktiv:
+        st["wzfx"][key]["stoss"] = True
+    n = len([a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Emitter) if "Sparks" in str(a.get_editor_property("particle_system_component").get_editor_property("template"))])
+    st["wzfx"][key]["funken"] = max(st["wzfx"][key]["funken"], n)
+
+
+def wz_fx_end():
+    st["wzfx_akt"] = None
+    fx = st["wzfx"]
+    print(f"{TAG} Werkzeug Rückmeldung {fx}")
+    if not fx["baum"]["stoss"]:
+        err("Beil an der Eiche: kein Kamera-Stoß")
+    if not fx["kupfer"]["stoss"]:
+        err("Beil am Kupfer: kein Kamera-Stoß")
+    if fx["kupfer"]["funken"] < 1:
+        err("Beil am Kupfer: keine Funken")
+    if fx["baum"]["funken"] > 0:
+        err("Beil an der Eiche: Funken (nur am Stein/Erz)")
+
+
+if PART == "werkzeug_fx_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (9.0, wz_fx_start("baum")), (9.0, swing), (9.15, swing_release)] + \
+            [(9.2 + i / 20.0, wz_fx_probe) for i in range(30)] + \
+            [(11.0, wz_vor("Ash_Test_Kupfer")), (12.0, wz_fx_start("kupfer")), (12.0, swing), (12.15, swing_release)] + \
+            [(12.2 + i / 20.0, wz_fx_probe) for i in range(30)] + [(14.0, wz_fx_end), (14.2, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "hinrichtung_speer_bew":   # zweihändig: 2H-Spieler-Animation, Gegner mit Bloße-Hand-Animation (S7even 12.10.)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.4, hr_log("ende")),

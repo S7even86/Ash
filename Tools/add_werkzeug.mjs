@@ -311,3 +311,88 @@ if (STEPS.includes("haken")) {
   await compile(CH, false);
   for (const fn of ["TryToolInteraction"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:${fn}` } }));
 }
+
+// Override einer Wert-Funktion (z. B. GetWoodcuttingDamage) mit Parent:-Knoten: Parent -> Haken(Wert) -> Rückgabe. Nur umverdrahten.
+async function dazwischen(fn, haken) {
+  if (!(await graphNames(CH)).includes(fn)) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: fn });
+  const graph = { refPath: `${CH}:${fn}` };
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+  if (nodes.find(([, i]) => (i.type_id ?? "").split("|").pop() === haken)) { console.log(`ASH-WZ ${fn}: ${haken} schon dazwischen`); return; }
+  const [entry, ei] = nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
+  const [par, pi] = nodes.find(([, i]) => new RegExp(`Parent:${fn}`).test(i.type_id ?? ""));
+  const [ret, ri] = nodes.find(([, i]) => /ReturnNode/.test(i.type_id ?? ""));
+  const pAus = pi.output_pins.find(p => p.name !== "then").name, rEin = ri.input_pins.find(p => p.name !== "execute").name;
+  const n = await call("create_node", { graph, type_id: `CallFunction|${haken}`, pos: { x: 300, y: 150 } });
+  const ni = await info(n);
+  const link = (a, ai, an, b, bi2, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, [an])), input_pin: pin(b, "in", idx(bi2.input_pins, [bn])) });
+  const vonEntry = (ei.output_pins.find(p => p.name === "then").connected_pins ?? [])[0];
+  if (vonEntry) await call("break_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, ["then"])), input_pin: vonEntry });
+  await call("break_pins", { output_pin: pin(par, "out", idx(pi.output_pins, [pAus])), input_pin: pin(ret, "in", idx(ri.input_pins, [rEin])) });
+  await link(entry, ei, "then", n, ni, "execute");
+  await link(n, ni, "then", ret, ri, "execute");
+  await link(par, pi, pAus, n, ni, "Wert");
+  await link(n, ni, "Ergebnis", ret, ri, rEin);
+  console.log(`ASH-WZ ${fn}: Parent -> ${haken} -> Rückgabe`);
+}
+
+if (STEPS.includes("rueckmeldung")) {
+  // Task 5: Kamera-Stoß an Baum/Stein (am Holz-/Erzschaden wie der Faust-Stoß am Grundschaden – ESRPG TraceDealDamage_Server ruft die
+  // Werte je getroffenem Rohstoff, nur Server; AshTrefferStoss ist ein Client-Aufruf beim Angreifer). Beil/Messer am Stein/Erz: Funken +
+  // Klirren auf jedem Rechner (Ereignis WzFunken = Multicast: node Tools/ash_rpc.mjs /Game/Ash/Systems/Combat/AC_AshWerkzeug WzFunken --multicast).
+  // Holz-/Stein-Ton spielt ESRPG schon je Oberfläche (DT_Items Sounds Impact_*), Späne/Splitter: ESRPGs Rohstoff-Effekte (Handtest).
+  const VFX = "/Game/Vendor/Realistic_Starter_VFX_Pack_Vol2/Particles";
+  const KLIRR = "/Game/Vendor/RealisticSwordSoundEffects/Cues/Sword_Attack/Sword_Attack_";
+  await ensureVars(WZ, [["WerkzeugStoss", "float", werte]]);
+  await writeFn(WZ, "WzFunkenSpielen", [], `(fn WzFunkenSpielen ()
+  ; Trefferpunkt vor der Figur (Hüft-, sonst Kniestrahl), Funken vom Stein weg + zufällig eins von drei Klirr-Geräuschen
+  (bind ch ${FIG})
+  (bind loc (Transformation|GetActorLocation :self ch))
+  (bind vor (* (Transformation|GetActorForwardVector :self ch) (Variables|Ash|Werkzeug|GetStrahlWeite)))
+  (bind unten (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (* -1.0 (Variables|Ash|Werkzeug|GetKnieHoehe))))
+  (bind (h1 oben) (Collision|LineTraceByChannel :Start loc :End (+ loc vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (h2 knie) (Collision|LineTraceByChannel :Start (+ loc unten) :End (+ (+ loc unten) vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (b1 o1 t1 d1 l1 i1 n1 in1 p1 a1 c1 hb1 bo1 it1 e1 f1 s1 en1) (Collision|BreakHitResult h1))
+  (bind (b2 o2 t2 d2 l2 i2 n2 in2 p2 a2 c2 hb2 bo2 it2 e2 f2 s2 en2) (Collision|BreakHitResult h2))
+  (bind ort (select oben i1 i2))
+  (bind rot (Math|Rotator|MakeRotfromX (* (Transformation|GetActorForwardVector :self ch) -1.0)))
+  (bind klirr (Math|Random|RandomIntegerinRange 0 2))
+  (Effects|SpawnEmitteratLocation :EmitterTemplate "${VFX}/Sparks/P_Sparks_E.P_Sparks_E" :Location ort :Rotation rot)
+  (if (== klirr 0)
+    (Audio|PlaySoundatLocation :Sound "${KLIRR}3_Cue.Sword_Attack_3_Cue" :Location ort)
+    (elif (== klirr 1)
+      (Audio|PlaySoundatLocation :Sound "${KLIRR}7_Cue.Sword_Attack_7_Cue" :Location ort)
+      (else
+        (Audio|PlaySoundatLocation :Sound "${KLIRR}11_Cue.Sword_Attack_11_Cue" :Location ort)))))`);
+  await compile(WZ, false);
+  const graph = { refPath: `${WZ}:EventGraph` };
+  if (!(await call("find_nodes", { graph, title: "WzFunken" })).filter(n => !/CallFunction/.test(n.refPath)).length) {
+    const e = await call("add_event", { blueprint: { refPath: WZ }, event_name: "WzFunken", position: { x: 0, y: 1200 } });
+    const f = await call("create_node", { graph, type_id: "CallFunction|WzFunkenSpielen", pos: { x: 400, y: 1200 } });
+    const ei2 = await info(e), fi = await info(f);
+    await call("connect_pins", { output_pin: pin(e, "out", ei2.output_pins.findIndex(p => p.name === "then")), input_pin: pin(f, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
+    console.log("ASH-WZ Ereignis WzFunken angelegt (Multicast: Tools/ash_rpc.mjs … --multicast)");
+  }
+  await compile(WZ, false);
+
+  const WZK = "(Variables|Default|GetAshWerkzeug)";
+  const ART = `(Class|ACAshWerkzeug|ArtVon :self ${WZK} :Item (Container|Items|GetItem (Variables|State|Interactions|GetInteractionItemContainer) (Variables|State|Interactions|GetInteractionItemSlot)))`;
+  await writeFn(CH, "AshWerkzeugHolz", [["Wert", "float"], ["Ergebnis", "float", "out"]], `(fn AshWerkzeugHolz (Wert)
+  ; je Treffer an einem Baum (Server): Werkzeug in der Hand -> Kamera-Stoß beim Angreifer
+  (if (> ${ART} 0)
+    (CallFunction|AshTrefferStoss :Faktor (Class|ACAshWerkzeug|GetWerkzeugStoss :self ${WZK})))
+  (return Wert))`);
+  await writeFn(CH, "AshWerkzeugErz", [["Wert", "float"], ["Ergebnis", "float", "out"]], `(fn AshWerkzeugErz (Wert)
+  ; je Treffer an Stein/Erz (Server): Kamera-Stoß; Beil/Messer (falsches Werkzeug) -> Funken + Klirren auf allen Rechnern
+  (bind art ${ART})
+  (if (> art 0)
+    (CallFunction|AshTrefferStoss :Faktor (Class|ACAshWerkzeug|GetWerkzeugStoss :self ${WZK}))
+    (if (or (== art 1) (== art 3))
+      (Class|ACAshWerkzeug|WzFunken :self ${WZK})))
+  (return Wert))`);
+  await compile(CH, false);
+  await dazwischen("GetWoodcuttingDamage", "AshWerkzeugHolz");
+  await dazwischen("GetMiningDamage", "AshWerkzeugErz");
+  await compile(CH, false);
+  for (const fn of ["GetWoodcuttingDamage", "GetMiningDamage"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:${fn}` } }));
+}
