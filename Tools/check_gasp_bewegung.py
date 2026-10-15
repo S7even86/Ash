@@ -2099,6 +2099,28 @@ def k_seite_weg(seite):
     return fn
 
 
+def k_standfest_soll(nr, soll_reagiert):
+    # Liste A3 Nachtrag (S7even 15.10.): jeder Treffer reagiert, nach 3 Reaktionen kurz hintereinander 2 s standfest
+    def fn():
+        z = k_stoss_ziel()
+        ab = z.get_component_by_class(unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBandit").generated_class())
+        jetzt = unreal.GameplayStatics.get_time_seconds(world())
+        reagiert = jetzt - ab.get_editor_property("LastHitReact") < 0.8
+        print(f"{TAG} Standfest Schlag {nr}: reagiert {reagiert}, Zahl {ab.get_editor_property('ReaktionsZahl'):.0f}, "
+              f"standfest noch {ab.get_editor_property('StandfestBis') - jetzt:.2f} s")
+        if reagiert != soll_reagiert:
+            err(f"Standfest Schlag {nr}: reagiert {reagiert} (soll {soll_reagiert})")
+    return fn
+
+
+if PART == "standfest_bew":
+    # Schläge 1–3 je 0,8 s: Reaktion; 4 (noch standfest): keine; 5 nach Ablauf der 2 s: wieder Reaktion
+    STEPS = [(6.0, setup), (6.5, unequip)]
+    for nr, (t, soll) in enumerate([(7.5, True), (8.3, True), (9.1, True), (9.9, False), (12.5, True)], 1):
+        STEPS += [(t, k_seite("F")), (t + 0.6, k_standfest_soll(nr, soll))]
+    STEPS += [(13.5, None)]
+
+
 if PART == "gegner_richtung_bew":
     STEPS = [(6.0, setup), (6.5, unequip)]
     for k, sd in enumerate("FBLR"):

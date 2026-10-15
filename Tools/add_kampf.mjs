@@ -882,3 +882,33 @@ if (STEPS.includes("blockbruch")) {
   await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
 }
 
+
+if (STEPS.includes("standfest")) {
+  // S7even 15.10. („nach einem Treffer Animation, dann ein paar Schläge keine, beim 4. wieder“ -> „jeder Schlag + Standfestigkeit“):
+  // statt fester Abklingzeit (HitReactCooldown 2,5 s) reagiert der Bandit auf jeden Treffer; nach StandfestNach Reaktionen, die
+  // jeweils höchstens StandfestFenster s auseinander liegen, ist er StandfestSekunden standfest (keine Reaktion, KI frei -> schlägt
+  // zurück, Stil Crimson Desert). Ersetzt AC_AshBandit.AllowHitReaction (gebaut in add_bandit.mjs; nach dessen Neulauf wiederholen).
+  // Werte: Tools/rueckstoss_setup.py. HitReactCooldown nutzen Banditen nicht mehr (Wölfe: eigene Logik in AC_AshWolf).
+  const AB = "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit";
+  const combat = { category: "Ash|Combat" };
+  await ensureVars(AB, [["StandfestNach", "float", combat], ["StandfestFenster", "float", combat], ["StandfestSekunden", "float", combat],
+    ["ReaktionsZahl", "float"], ["StandfestBis", "float"]]);
+  await call("compile_blueprint", { blueprint: { refPath: AB }, warnings_as_errors: false });
+  const G = n => `(Variables|Ash|Combat|Get${n})`;
+  await writeFn(AB, "AllowHitReaction", [["Allowed", "bool", "out"]], `(fn AllowHitReaction ()
+  ; Server, bei jedem nicht geblockten Treffer. Erst Zahl speichern, dann Zeit, dann die gespeicherte Zahl prüfen (Rechen-Knoten
+  ; werden bei jeder Verwendung neu ausgewertet).
+  (bind now (Utilities|Time|GetGameTimeinSeconds))
+  (if (< now (Variables|Default|GetStandfestBis))
+    (return false)
+    (else
+      (Variables|Default|SetReaktionsZahl (select (> (- now (Variables|Default|GetLastHitReact)) ${G("StandfestFenster")}) 1.0 (+ (Variables|Default|GetReaktionsZahl) 1.0)))
+      (Variables|Default|SetLastHitReact now)
+      (if (>= (Variables|Default|GetReaktionsZahl) ${G("StandfestNach")})
+        (Variables|Default|SetStandfestBis (+ now ${G("StandfestSekunden")}))
+        (Variables|Default|SetReaktionsZahl 0.0)
+        (return true)
+        (else
+          (return true))))))`);
+  await compile(AB);
+}

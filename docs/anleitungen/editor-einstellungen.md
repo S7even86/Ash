@@ -1454,8 +1454,10 @@ Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach. Die Rolle startet e
 ### 43.17 Treffer-Reaktion je Richtung bei Banditen (15.10.)
 
 Banditen zucken je nach Schlagseite anders: vorn, hinten, links, rechts (Survival-Pack „Hurt Light“, auf das Jess-Skelett der
-Banditen umgerechnet). Wie beim Spieler gilt die Abklingzeit (*HitReactCooldown* 2,5 s – sonst Dauer-Taumeln); schwere Treffer
-(Taumeln) zeigen die Richtungs-Reaktion immer.
+Banditen umgerechnet). **Jeder Treffer** löst eine Reaktion aus; nach **3 Reaktionen**, die höchstens **2 s** auseinander liegen,
+ist der Bandit **2 s standfest** (keine Reaktion, er kann zurückschlagen – S7even 15.10., vorher feste Abklingzeit 2,5 s).
+Werte: `AC_AshBandit` → *StandfestNach* / *StandfestFenster* / *StandfestSekunden* (Kategorie Ash|Combat) bzw. `Tools/rueckstoss_setup.py`;
+Bau `add_kampf.mjs standfest`, Prüfung `standfest_bew`.
 
 - Ganzer Körper mit Wurzelbewegung (Kanal *DefaultSlot*): der Bandit stolpert 45–70 cm in Schlagrichtung. Im Oberkörper-Kanal
   *Shooting* (ESRPG-Vorlage) sahen alle vier Richtungen fast gleich aus (S7even 15.10.).
