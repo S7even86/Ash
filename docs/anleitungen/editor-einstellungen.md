@@ -1402,6 +1402,20 @@ Tritte 72 cm, Konter 80 cm (S7even 15.10.).
   schiebt das Ziel selbst (ein Physik-Stoß wurde von ESRPGs Treffer-Reaktion sofort gelöscht). Bau: `Tools/add_kampf.mjs rueckstoss`,
   Werte: `Tools/rueckstoss_setup.py`.
 
+### 43.13 Treffer-Effekte: Blut und Funken (15.10.)
+
+Triffst du einen Banditen oder Wolf, spritzt **Blut**; blockt er gerade, sprühen **Funken**. Alle Mitspieler sehen es.
+Ausgewählt auf der Vergleichskarte im Lager (`/Game/Sichtung/L_Sichtung_6_TrefferFX`, Liste `docs/reference/treffer-fx-sichtung.md`):
+Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starter VFX Pack Vol2, in Ash unter
+`Content/Vendor/Realistic_Starter_VFX_Pack_Vol2`).
+
+- **Effekt tauschen:** `Characters/Enemies/BP_AshEnemy_Bandit_Base` (bzw. `BP_AshEnemy_Wolf`) → Funktion **AshTrefferFXSpielen** →
+  im Knoten *Spawn Emitter at Location* das Feld *Emitter Template* ändern. Ein Effekt aus dem Lager muss vorher nach Ash
+  (Claude kopiert ihn mit seinen Materialien/Texturen).
+- **Ort:** Brusthöhe, 25 cm vor dem Gegner; Sprührichtung vom Angreifer weg.
+- Bau: `Tools/add_kampf.mjs trefferfx` (danach `rueckstoss`), Ereignis **AshTrefferFX** = *Multicast* (`Tools/ash_rpc.mjs … --multicast`).
+- Bäume, Steine, Erz: weiter ESRPGs eigene Effekte. Treffer-Töne je Material folgen.
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

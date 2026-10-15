@@ -628,6 +628,22 @@ if (STEPS.includes("rueckstoss")) {
         (:CastFailed)))
     (:CastFailed)))`);
   await compile(BFL, false);
+  // Treffer-Effekt (S7even 15.10. „mach so wie es optisch am besten aussieht“): Blut bzw. Funken beim Block, an alle Rechner –
+  // Ereignis AshTrefferFX (Multicast, Tools/ash_rpc.mjs --multicast) an Bandit-Basis und Wolf, gebaut im Schritt „trefferfx“
+  if (!(await graphNames(BFL)).includes("AshTrefferFXAusloesen")) {
+    await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshTrefferFXAusloesen" });
+    await call("add_object_function_param", { graph: { refPath: `${BFL}:AshTrefferFXAusloesen` }, param_name: "Ziel", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+  }
+  await writeFn(BFL, "AshTrefferFXAusloesen", [], `(fn AshTrefferFXAusloesen (Ziel)
+  (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object Ziel
+    (:then
+      (Class|BPAshEnemyBanditBase|AshTrefferFX :self (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object Ziel)))
+    (:CastFailed
+      (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object Ziel
+        (:then
+          (Class|BPAshEnemyWolf|AshTrefferFX :self (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object Ziel)))
+        (:CastFailed)))))`);
+  await compile(BFL, false);
   await writeFn(BFL, "AshRueckstoss", [], `(fn AshRueckstoss (DamageCauser HitInfo)
   (bind (b0 b1 t d hloc ip n inn pm ziel) (Collision|BreakHitResult HitInfo))
   (Utilities|Casting|CastToBP_AshPlayerCharacter :Object DamageCauser
@@ -637,6 +653,7 @@ if (STEPS.includes("rueckstoss")) {
         (:then
           (bind z (Utilities|Casting|CastToCharacter :Object ziel))
           (bind kampf (Class|BPAshPlayerCharacter|GetAshKampf :self p))
+          (CallFunction|AshTrefferFXAusloesen :Ziel z)
           (if (Class|BPAshPlayerCharacter|GetAshWummsAn :self p)
             ; S7even 15.10.: leichte Schläge (Faktor 1: Jab, Kombo, Schwert) nur AshRueckstossLeicht, sonst AshRueckstoss × Faktor
             (bind f (Class|ACAshKampf|GetAshSchadenFaktor :self kampf))
@@ -669,5 +686,35 @@ if (STEPS.includes("rueckstoss")) {
     await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
     console.log(`ASH-KAMPF ${short(bp)}: Rückstoß vorn in CheckBlocking eingehängt`);
     console.log((await call("read_graph_dsl", { graph })).split("\n").slice(0, 4).join("\n"));
+  }
+}
+
+if (STEPS.includes("trefferfx")) {
+  // Treffer-Effekt am getroffenen Gegner, auf jedem Rechner (Ereignis AshTrefferFX = Multicast, danach
+  // „node Tools/ash_rpc.mjs <BP> AshTrefferFX --multicast“). Blockt der Gegner gerade -> Funken (P_Sparks_E), sonst Blut
+  // (P_Blood_Splat_Cone) – beide aus Realistic Starter VFX Pack Vol2 (Fab, im Lager; Kopie in Ash/Content/Vendor, 14 Dateien).
+  // Brusthöhe, 25 cm zum Angreifer hin (der Gegner schaut beim Treffer meist zu ihm), Sprührichtung vom Angreifer weg.
+  // Vor „rueckstoss“ laufen lassen (AshRueckstoss ruft AshTrefferFX über BFL_AshWorld.AshTrefferFXAusloesen).
+  const EN = "/Game/Ash/Characters/Enemies";
+  const VFX = "/Game/Vendor/Realistic_Starter_VFX_Pack_Vol2/Particles";
+  for (const bp of [`${EN}/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base`, `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf`]) {
+    await writeFn(bp, "AshTrefferFXSpielen", [], `(fn AshTrefferFXSpielen ()
+  (bind ort (+ (Transformation|GetActorLocation) (+ (* (Transformation|GetActorForwardVector) 25.0) (Math|Vector|MakeVector 0.0 0.0 30.0))))
+  (bind rot (Math|Rotator|MakeRotfromX (* (Transformation|GetActorForwardVector) -1.0)))
+  (if (Variables|State|Interactions|GetIsBlocking)
+    (Effects|SpawnEmitteratLocation :EmitterTemplate "${VFX}/Sparks/P_Sparks_E.P_Sparks_E" :Location ort :Rotation rot)
+    (else
+      (Effects|SpawnEmitteratLocation :EmitterTemplate "${VFX}/Blood/P_Blood_Splat_Cone.P_Blood_Splat_Cone" :Location ort :Rotation rot))))`);
+    await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
+    const graph = { refPath: `${bp}:EventGraph` };
+    if (!(await call("find_nodes", { graph, title: "AshTrefferFX" })).filter(n => !/CallFunction/.test(n.refPath)).length) {
+      const e = await call("add_event", { blueprint: { refPath: bp }, event_name: "AshTrefferFX", position: { x: 0, y: 3200 } });
+      const f = await call("create_node", { graph, type_id: "CallFunction|AshTrefferFXSpielen", pos: { x: 400, y: 3200 } });
+      const ei = (await call("get_node_infos", { nodes: [e] }))[0], fi = (await call("get_node_infos", { nodes: [f] }))[0];
+      const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+      await call("connect_pins", { output_pin: pin(e, "out", ei.output_pins.findIndex(p => p.name === "then")), input_pin: pin(f, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
+      console.log(`ASH-KAMPF ${short(bp)}: Ereignis AshTrefferFX angelegt (Multicast: Tools/ash_rpc.mjs … --multicast)`);
+    }
+    await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
   }
 }

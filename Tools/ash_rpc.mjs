@@ -2,7 +2,7 @@
 // Weder der Blueprint-DSL noch Python (Eigenschaft FunctionFlags ist gesperrt) können das. Der Weg führt über die
 // Editor-Oberfläche: Blueprint öffnen, Ereignis-Knoten im Graphen anklicken, im Details-Feld „Replicates“ auf
 // „Run on Server“ und „Reliable“ anhaken, kompilieren, speichern (Slate-Werkzeuge des Unreal MCP).
-// Aufruf: MSYS_NO_PATHCONV=1 node Tools/ash_rpc.mjs <BlueprintPfad ohne .Name> <EventName>
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/ash_rpc.mjs <BlueprintPfad ohne .Name> <EventName> [--multicast]   (Multicast: an alle, unzuverlässig)
 //   z. B. node Tools/ash_rpc.mjs /Game/Ash/Characters/Player/BP_AshPlayerCharacter AshServerDodge
 // Als Modul: import { makeServerEvent } from "./ash_rpc.mjs"
 // Prüfen lässt sich ein Server-Befehl nur, wenn er im Spielablauf ausgelöst wird (Timer), nicht direkt aus Python –
@@ -39,7 +39,7 @@ function editorPy(code) {
   return execFileSync("python", ["G:/Game/Tools/ue_remote.py", f, "--timeout", "120"]).toString();
 }
 
-export function makeServerEvent(bpPath, eventName) {
+export function makeServerEvent(bpPath, eventName, mode = "Run on Server") {
   editorPy(`import unreal
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH-RPC: Play laeuft")
@@ -74,25 +74,27 @@ unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets(
   const i = lines.findIndex(l => l.includes('text "Replicates"'));
   if (i < 0) throw new Error("ASH-RPC: Feld „Replicates“ im Details-Bereich nicht gefunden");
   const combo = lines.slice(i, i + 4).find(l => l.trim().startsWith("combobox"));
-  mcp(SLATE, "SelectOption", { ref: refOf(combo), value: "Run on Server" });
+  mcp(SLATE, "SelectOption", { ref: refOf(combo), value: mode });
+  // 15.10.: „Multicast“ (an alle, z. B. Treffer-Effekte) bleibt unzuverlässig – geht ein Effekt im Netz verloren, egal
+  const zuverlaessig = mode === "Run on Server";
   lines = snapshot();
   const j = lines.findIndex(l => l.includes('text "Replicates"'));
   const rel = lines.slice(j, j + 8).find(l => l.includes('checkbox "Reliable"'));
   if (!rel) throw new Error("ASH-RPC: Haken „Reliable“ nicht gefunden");
-  if (rel.includes("[unchecked]")) mcp(SLATE, "Click", { ref: refOf(rel) });
+  if (rel.includes("[unchecked]") === zuverlaessig) mcp(SLATE, "Click", { ref: refOf(rel) });
   lines = snapshot();
   const k = lines.findIndex(l => l.includes('text "Replicates"'));
   const shown = lines.slice(k, k + 8).join("\n");
-  if (!shown.includes("Run on Server") || !/checkbox "Reliable" \[checked\]/.test(shown)) throw new Error(`ASH-RPC: Einstellung nicht übernommen:\n${shown}`);
+  if (!shown.includes(mode) || /checkbox "Reliable" \[checked\]/.test(shown) !== zuverlaessig) throw new Error(`ASH-RPC: Einstellung nicht übernommen:\n${shown}`);
   const out = editorPy(`import unreal
 bp = unreal.load_asset("${bpPath}")
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 bp.modify()
 print("ASH-RPC gespeichert", unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False))
 `);
-  console.log(`ASH-RPC ${short}.${eventName}: Run on Server + Reliable gesetzt; ${out.trim().split(/\r?\n/).pop()}`);
+  console.log(`ASH-RPC ${short}.${eventName}: ${mode}${zuverlaessig ? " + Reliable" : ""} gesetzt; ${out.trim().split(/\r?\n/).pop()}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url).replace(/\\/g, "/") === process.argv[1].replace(/\\/g, "/")) {
-  makeServerEvent(process.argv[2], process.argv[3]);
+  makeServerEvent(process.argv[2], process.argv[3], process.argv.includes("--multicast") ? "Multicast" : "Run on Server");
 }

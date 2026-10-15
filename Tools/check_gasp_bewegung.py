@@ -1827,6 +1827,11 @@ def k_stoss_probe():
     cam = pl.get_component_by_class(unreal.CameraComponent)
     vor = unreal.MathLibrary.get_forward_vector(pcm.get_camera_rotation())
     ks["orte"].append(pu.get_actor_location())
+    # Treffer-Effekt (SpawnEmitterAtLocation hängt die Komponente an die WorldSettings)
+    for c in world().get_world_settings().get_components_by_class(unreal.ParticleSystemComponent):
+        t = c.get_editor_property("template")
+        if t and c.is_active():
+            ks.setdefault("fx", set()).add(t.get_name())
     ab = pu.get_component_by_class(unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBandit").generated_class())
     if ab:   # Taumeln: wie lange der Bandit noch ohne KI ist
         ks["taumel"] = max(ks.get("taumel", 0.0), ab.get_editor_property("StaggerUntil") - unreal.GameplayStatics.get_time_seconds(world()))
@@ -1873,6 +1878,10 @@ def k_stoss_soll():
             err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte beides 0 sein")
         pawn().call_method("AshWumms", (True,))
         return
+    fx = sorted(ks.get("fx", set()))
+    print(f"{TAG} Treffer-Effekt {name}: {fx}")
+    if "P_Blood_Splat_Cone" not in fx and "P_Sparks_E" not in fx:
+        err(f"Treffer-Effekt {name}: kein Blut/Funken gesehen ({fx})")
     taumel = ks.get("taumel", 0.0)
     print(f"{TAG} Taumeln {name}: Bandit ohne KI noch bis zu {taumel:.2f} s")
     if ks["schwer"] and not 0.4 <= taumel <= 0.7:
