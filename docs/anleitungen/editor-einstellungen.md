@@ -1479,6 +1479,8 @@ Größe, nach 4 min ausgeblendet). Sie sieht nie gleich aus: 3 Lachen-Stücke mi
 wachsen versetzt. Hat ein Gegner **unter 30 % Leben**, tropft er jede Sekunde einen kleinen Fleck (1 min sichtbar). Nur Optik, jeder
 Rechner für sich; gestartet wird es beim ersten Nahkampf-Treffer (nur Pfeil-Treffer: noch kein Blut).
 
+- Der Körper des Gegners nimmt ab dem ersten Treffer **keine Decals** an (*Receives Decals* aus) – Blut liegt unter der Leiche,
+  nicht auf ihr (S7even 15.10.).
 - Dateien: `Systems/Combat/Blut/M_AshBlutlache` (Ausschnitt aus der Pack-Textur ohne Fußspuren, runder Rand, keine Wände),
   `MI_AshBlutlache`, `MI_AshBluttropfen`.
 - **Einstellen** (Material-Instanz öffnen): *UVStart*/*UVGroesse* = Ausschnitt der Textur, *RandHaerte* = wie weich der Rand

@@ -973,9 +973,17 @@ if (STEPS.includes("blut")) {
           (if (and (< (Variables|State|Health|GetHealth) (* 0.3 (Variables|State|Health|GetMaxHealth))) (> (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetBlutTropfenAb)) 1.0))
             (CallFunction|BlutTropfen)))))`);
     await writeFn(bp, "BlutStart", [], `(fn BlutStart ()
-      (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "BlutTick" :Time 0.25 :bLooping true))`);
+      (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "BlutTick" :Time 0.25 :bLooping true)
+      ; S7even 15.10.: Blut unter dem Toten, nicht darüber -> Körper (alle Mesh-Teile) nimmt keine Decals an
+      (for comp (Actor|GetComponentsByClass :self self :ComponentClass "/Script/Engine.SkeletalMeshComponent")
+        (bind prim (Utilities|Casting|CastToPrimitiveComponent :Object comp)
+          (:then
+            (Rendering|SetReceivesDecals :self prim :bNewReceivesDecals false))
+          (:CastFailed))))`);
     await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
     // Start: vorn in AshTrefferFXSpielen (läuft per Multicast auf allen Rechnern; nach Neulauf von „trefferfx“ diesen Schritt wiederholen)
-    await hakenVorn(bp, "AshTrefferFXSpielen", "CallFunction|BlutStart", []);
+    // hakenVorn erkennt eigene Funktionsaufrufe nicht (Typ-Kennung) -> über den Knotentitel prüfen, sonst hängt jeder Lauf einen mehr ein
+    if (!(await call("find_nodes", { graph: { refPath: `${bp}:AshTrefferFXSpielen` }, title: "Blut" })).length)
+      await hakenVorn(bp, "AshTrefferFXSpielen", "CallFunction|BlutStart", []);
   }
 }

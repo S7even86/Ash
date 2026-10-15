@@ -2138,6 +2138,9 @@ def k_blut_soll(was):
         print(f"{TAG} Blut {was}: lebt {z.get_editor_property('IsAlive')}, letzter Tropfen vor {tropfen:.1f} s, Lachen {len(lachen)} Größe {groesse}")
         if was == "verletzt" and tropfen > 1.5:
             err("kein Bluttropfen unter 30 % Leben")
+        nimmt = [c.get_name() for c in z.get_components_by_class(unreal.SkeletalMeshComponent) if c.get_editor_property("receives_decals")]
+        if nimmt:
+            err(f"Körper nimmt noch Decals an (Blut läge auf der Leiche): {nimmt}")
         if was == "frisch tot" and (len(lachen) != 3 or max(groesse) > 0.5):
             err(f"Lache nach dem Tod: {len(lachen)} Stücke, Größe {groesse} (soll 3, klein)")
         if was == "nach 13 s" and (len(lachen) != 3 or min(groesse[:2]) < 0.9):
