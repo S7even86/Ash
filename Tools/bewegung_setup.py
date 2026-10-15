@@ -1055,8 +1055,8 @@ JESS = B + "/Jess"   # Gegner-Kopien (Banditen laufen auf dem ESRPG-Skelett; Abl
 GEGNER_ANIMS = ["AS_1H_Enemy_Execution_01_Seq", "AS_1H_Enemy_Execution_02_Seq", "AS_BH_Enemy_Execution_01_Seq", "AS_BH_Enemy_Execution_02_Seq",
                 "AS_BH_Stun_Start_01_Seq", "AS_BH_Stun_Loop_01_Seq", "AS_BH_Stun_End_01_Seq",
                 "AS_2H_Enemy_01_Seq", "AS_2H_Enemy_02_Seq"]   # 2H-Gegner heißen im Paket ohne „Execution“ (S7even 12.10.: „die 2 Hand nicht vergessen“)
-if PART == "umrechner_jess":
-    # Handtest 2 Task 9a: wie "umrechner", Ziel = IK_Jess (Vorschau-Modell aus RTG_Jess_To_MH), dann die Gegner-Animationen nach Bewegung/Jess
+def jess_umrechnen(namen):
+    # Survival-Pack-Animationen (Manny) -> Jess-Skelett der Banditen (Bewegung/Jess, Endung _Jess) über RTG_AshManny_To_Jess
     at = unreal.AssetToolsHelpers.get_asset_tools()
     SRC, TGT = unreal.RetargetSourceOrTarget.SOURCE, unreal.RetargetSourceOrTarget.TARGET
     manny = unreal.load_asset(V + "/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple")
@@ -1083,7 +1083,7 @@ if PART == "umrechner_jess":
     eal.save_loaded_asset(rtg, only_if_is_dirty=False)
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
     data = []
-    for n in GEGNER_ANIMS:
+    for n in namen:
         hit = [a for a in reg.get_assets_by_path(V + "/Animation", True) if str(a.asset_name) == n]
         if not hit:
             fail(f"Paket-Animation {n} fehlt")
@@ -1091,13 +1091,22 @@ if PART == "umrechner_jess":
     res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, manny, jess_mesh, rtg, "", "", "", "_Jess", JESS, False, False, True)
     unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
     out = []
-    for n in GEGNER_ANIMS:
+    for n in namen:
         s = unreal.load_asset(f"{JESS}/{n}_Jess")
         o = [a for a in data if str(a.asset_name) == n][0].get_asset()
         out.append((n, s.get_editor_property("skeleton").get_name() if s else None, round(s.get_play_length(), 2) if s else None, round(o.get_play_length(), 2)))
     print(TAG, "umrechner_jess", out)
     if any(o[1] is None or "Jess" not in o[1] or abs(o[2] - o[3]) > 0.02 for o in out):
         fail("Jess-Kopien fehlen oder falsch")
+
+
+if PART == "umrechner_jess":   # Handtest 2 Task 9a: Gegner-Animationen (Hinrichtung, Betäubung)
+    jess_umrechnen(GEGNER_ANIMS)
+
+# Liste A3 (S7even 15.10.): Treffer-Reaktion je Richtung bei Banditen – Survival-Pack „Hurt Light“ vorn/hinten/links/rechts
+GEGNER_TREFFER = ["AS_BH_Hurt_Light_F_Seq", "AS_BH_Hurt_Light_B_Seq", "AS_BH_Hurt_Light_L_Seq", "AS_BH_Hurt_Light_R_Seq"]
+if PART == "treffer_jess":
+    jess_umrechnen(GEGNER_TREFFER)
 
 
 # Gegner-Seite der Hinrichtungen/Betäubung (Task 9b): Zeile -> (Jess-Kopie, Wiederholungen); Kanal DefaultSlot, Wurzelbewegung an

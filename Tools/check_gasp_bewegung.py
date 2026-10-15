@@ -2044,6 +2044,48 @@ if PART == "schritte8_bew":   # wie rollen8_bew, aber Alt kurz getippt (Schritt)
     STEPS += [(8.0 + len(FOLGE) * 1.6, None)]
 
 
+# ---- Treffer-Reaktion je Richtung bei Banditen (Liste A3, 15.10.)
+def k_seite(seite):
+    def fn():
+        pl, z = pawn(), k_stoss_ziel()
+        v = z.get_actor_forward_vector() if seite in "FB" else z.get_actor_right_vector()
+        if seite in "BL":
+            v = v * -1.0
+        v.z = 0.0
+        pl.set_actor_location(z.get_actor_location() + v.normal() * 110.0 + unreal.Vector(0, 0, 5), False, True)
+        rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=unreal.MathLibrary.make_rot_from_x(v * -1.0).yaw)
+        pl.get_controller().set_control_rotation(rot)
+        pl.set_actor_rotation(rot, False)
+        pl.call_method("ChangeEnergy", (1000.0, False))
+        k_bt().call_method("Leicht")
+    return fn
+
+
+def k_seite_soll(seite):
+    def fn():
+        z = k_stoss_ziel()
+        zeile = str(z.get_editor_property("DefaultHitReactionAnim").get_editor_property("row_name"))
+        ai = z.get_editor_property("mesh").get_anim_instance()
+        m = ai.get_current_active_montage() if ai else None
+        anim = None
+        if m:
+            try:
+                anim = m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name()
+            except Exception:
+                anim = m.get_name()
+        print(f"{TAG} Treffer von {seite}: Zeile {zeile}, Bandit spielt {anim}")
+        if zeile != f"Gegner_Treffer_{seite}":
+            err(f"Treffer von {seite}: Zeile {zeile} statt Gegner_Treffer_{seite}")
+    return fn
+
+
+if PART == "gegner_richtung_bew":
+    STEPS = [(6.0, setup), (6.5, unequip)]
+    for k, sd in enumerate("FBLR"):
+        STEPS += [(7.5 + k * 1.5, k_seite(sd)), (8.1 + k * 1.5, k_seite_soll(sd))]
+    STEPS += [(7.5 + 4 * 1.5, None)]
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)

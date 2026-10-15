@@ -651,6 +651,34 @@ if (STEPS.includes("rueckstoss")) {
           (Class|BPAshEnemyWolf|AshTrefferFX :self (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object Ziel)))
         (:CastFailed)))))`);
   await compile(BFL, false);
+  // Treffer-Reaktion je Richtung (Liste A3, S7even 15.10.): vor ESRPGs Treffer-Logik die Treffer-Animation des Banditen auf die
+  // Schlagrichtung stellen (Zeilen Gegner_Treffer_F/B/L/R in DT_AshAnimations_Player, Jess-Kopien der Survival-Pack-Treffer;
+  // kampf_setup.py gegner_treffer). Gleiche Einteilung wie beim Spieler: vorn ±45°, hinten ab 135°, sonst links/rechts.
+  if (!(await graphNames(BFL)).includes("AshTrefferRichtung")) {
+    await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshTrefferRichtung" });
+    const g = { refPath: `${BFL}:AshTrefferRichtung` };
+    await call("add_object_function_param", { graph: g, param_name: "Ziel", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+    await call("add_object_function_param", { graph: g, param_name: "Angreifer", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+  }
+  const ZEILE = d => `(Utilities|Struct|MakeDataTableRowHandle :DataTable "/Game/Ash/Characters/Animations/DT_AshAnimations_Player.DT_AshAnimations_Player" :RowName "Gegner_Treffer_${d}")`;
+  const SETZE = d => `(Class|BPCharacterHuman|SetDefaultHitReactionAnim :self h :DefaultHitReactionAnim ${ZEILE(d)})`;
+  await writeFn(BFL, "AshTrefferRichtung", [], `(fn AshTrefferRichtung (Ziel Angreifer)
+  (Utilities|Casting|CastToBP_AshEnemy_Bandit_Base :Object Ziel
+    (:then
+      (bind h (Utilities|Casting|CastToBP_Character_Human :Object Ziel))
+      (bind zu (Math|Vector|Normalize2D(Vector) (- (Transformation|GetActorLocation :self Angreifer) (Transformation|GetActorLocation :self Ziel))))
+      (bind vor (Math|Vector|DotProduct zu (Transformation|GetActorForwardVector :self Ziel)))
+      (bind seite (Math|Vector|DotProduct zu (Transformation|GetActorRightVector :self Ziel)))
+      (if (>= vor 0.707)
+        ${SETZE("F")}
+        (elif (<= vor -0.707)
+          ${SETZE("B")}
+          (elif (> seite 0.0)
+            ${SETZE("R")}
+            (else
+              ${SETZE("L")})))))
+    (:CastFailed)))`);
+  await compile(BFL, false);
   // Block-Bruch der Banditen (Liste A1): Treffer gegen den Block zählen, ab 3 in 3 s Deckung brechen (Block aus + Taumeln)
   if (!(await graphNames(BFL)).includes("AshBlockZaehlen")) {
     await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshBlockZaehlen" });
@@ -689,6 +717,7 @@ if (STEPS.includes("rueckstoss")) {
           (bind z (Utilities|Casting|CastToCharacter :Object ziel))
           (bind kampf (Class|BPAshPlayerCharacter|GetAshKampf :self p))
           (CallFunction|AshTrefferFXAusloesen :Ziel z)
+          (CallFunction|AshTrefferRichtung :Ziel z :Angreifer p)
           (CallFunction|AshBlockZaehlen :Ziel z :Faktor (Class|ACAshKampf|GetAshSchadenFaktor :self kampf) :Sekunden (Class|BPAshPlayerCharacter|GetAshBlockBruch :self p))
           (if (Class|BPAshPlayerCharacter|GetAshWummsAn :self p)
             ; S7even 15.10.: leichte Schläge (Faktor 1: Jab, Kombo, Schwert) nur AshRueckstossLeicht, sonst AshRueckstoss × Faktor

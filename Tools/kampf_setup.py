@@ -603,3 +603,30 @@ if PART == "schritte_kampf":
     cdo = unreal.get_default_object(dg.generated_class())
     print(TAG, "schritte", fertig, [str(h.row_name) for h in cdo.get_editor_property("SchrittAnims")], cdo.get_editor_property("SchrittSekunden"), cdo.get_editor_property("SchrittKosten"))
 
+# ---- Treffer-Reaktion je Richtung bei Banditen (S7even 15.10., Liste A3): Zeilen Gegner_Treffer_F/B/L/R mit den Jess-Kopien der
+# Survival-Pack-Treffer (bewegung_setup.py treffer_jess); Format wie ESRPGs HitReaction_Default (Kanal, Ein-/Ausblenden).
+# Der Treffer-Haken (BFL_AshWorld.AshTrefferRichtung) stellt beim Banditen DefaultHitReactionAnim je Schlagrichtung um.
+if PART == "gegner_treffer":
+    dt, rows = dt_rows()
+    esrpg = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Animations_Player")
+    e_rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(esrpg))))
+    if e_rows[0][1:] != rows[0][1:]:
+        raise RuntimeError(f"{TAG}: Spalten unterschiedlich {e_rows[0]} / {rows[0]}")
+    vorlage = next(r for r in e_rows if r[0] == "HitReaction_Default")
+    namen = [r[0] for r in rows]
+    J = "/Game/Ash/Characters/Animations/Bewegung/Jess"
+    for d in "FBLR":
+        n = f"AS_BH_Hurt_Light_{d}_Seq_Jess"
+        r = [f"Gegner_Treffer_{d}"] + list(vorlage[1:])
+        r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{J}/{n}.{n}'\"", r[2])
+        if r[0] in namen:
+            rows[namen.index(r[0])] = r
+        else:
+            rows.append(r)
+            namen.append(r[0])
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    print(TAG, "gegner_treffer", [r for r in unreal.DataTableFunctionLibrary.get_data_table_row_names(dt) if str(r).startswith("Gegner_Treffer")], vorlage[2][:120])
+

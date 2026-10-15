@@ -1448,6 +1448,18 @@ Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach. Die Rolle startet e
 - Weg/Tempo ändern: Claude sagen – `Tools/kampf_setup.py schritte_kampf` (SCHRITT_WEITE 0,6 = 150 cm, SCHRITT_TEMPO 1,4).
 - Prüfung `check_gasp_bewegung.py schritte8_bew`.
 
+### 43.17 Treffer-Reaktion je Richtung bei Banditen (15.10.)
+
+Banditen zucken je nach Schlagseite anders: vorn, hinten, links, rechts (Survival-Pack „Hurt Light“, auf das Jess-Skelett der
+Banditen umgerechnet). Wie beim Spieler gilt die Abklingzeit (*HitReactCooldown* 2,5 s – sonst Dauer-Taumeln); schwere Treffer
+(Taumeln) zeigen die Richtungs-Reaktion immer.
+
+- Animationen: `Characters/Animations/Bewegung/Jess/AS_BH_Hurt_Light_F/B/L/R_Seq_Jess`; Zeilen `Gegner_Treffer_F/B/L/R` in
+  `DT_AshAnimations_Player` (tauschen: Feld *Anim* der Zeile; die Animation muss aufs Jess-Skelett).
+- Technik: `BFL_AshWorld.AshTrefferRichtung` stellt vor ESRPGs Treffer-Logik *DefaultHitReactionAnim* des Banditen um.
+  Bau: `bewegung_setup.py treffer_jess`, `kampf_setup.py gegner_treffer`, `add_kampf.mjs rueckstoss`; Prüfung `gegner_richtung_bew`.
+- Wölfe haben eigene Richtungs-Reaktionen (ABP_AshWolf).
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.
