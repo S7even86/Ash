@@ -107,7 +107,7 @@ const WINKEL = w => `(select (== ${w} 0) 0.0 (select (== ${w} 1) 180.0 (select (
 const FAUST = `(> ${V("AbbruchAb")} 0.0)`;
 // Review 15.10.: Art und Dauer der laufenden Ausweichbewegung beim Start merken – EndRoll und die Schlag-Sperre (add_kampf ROLLT)
 // lasen sonst den aktuellen SchrittModus bzw. immer DodgeRollSeconds (Schritt sperrte Schläge 0,7 statt 0,45 s)
-await ensureVars(DG, [["AktSchritt", "bool"], ["AktDauer", "float"], ["LockDauer", "float"]]);
+await ensureVars(DG, [["AktSchritt", "bool"], ["AktDauer", "float"], ["LockDauer", "float"], ["SchrittSchlagAb", "float", combat]]);
 // S7even Handtest 15.10. (k5 „manchmal wird es nicht erkannt“): Sperre = Dauer der laufenden Bewegung (AktDauer/LockDauer) statt fester
 // DodgeCooldown 0,8 s; ein Druck in den letzten NACHHOL s davor wird gemerkt und am Ende nachgeholt
 const NACHHOL = 0.3;
@@ -184,6 +184,19 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
                 (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time (+ 0.02 (- ${V("AktDauer")} (- now ${V("LastDodge")}))) :bLooping false))))))))
     (:CastFailed)))`);
 
+// S7even Handtest 15.10. (k1 „Schlag kommt zu spät“): ein Schlag bricht den Ausweichschritt ab SchrittSchlagAb s ab (AC_AshKampf.Starte
+// ruft das vor dem Abspielen; ROLLT in add_kampf gibt den Schlag ab dann frei). Server.
+await writeFn(DG, "SchrittAbbrechen", [], `(fn SchrittAbbrechen ()
+  (bind now (Utilities|Time|GetGameTimeinSeconds))
+  (if (and ${V("AktSchritt")} (< (- now ${V("LastDodge")}) ${V("AktDauer")}))
+    (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "EndRoll")
+    (Variables|Default|SetAktDauer (- now ${V("LastDodge")}))
+    (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)
+      (:then
+        (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
+        (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation false)
+        (Animation|StopAnimMontage :self ch))
+      (:CastFailed))))`);
 await writeFn(DG, "DodgeNachholen", [], `(fn DodgeNachholen ()
   (CallFunction|Rollen :WorldDir ${V("WartetDir")} :Wahl ${V("WartetWahl")}))`);
 

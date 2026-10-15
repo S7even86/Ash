@@ -25,7 +25,7 @@ VALUES = {
         "LastHitReact": -100.0,
     },
     "/Game/Ash/Systems/Combat/AC_AshLockOn": {"LockOnRange": 2500.0, "LockOnConeDegrees": 60.0, "TargetBarSeconds": 5.0},
-    "/Game/Ash/Systems/Combat/AC_AshDodge": {"DodgeStaminaCost": 20.0, "DodgeCooldown": 0.8, "DodgeIFrames": 0.3,
+    "/Game/Ash/Systems/Combat/AC_AshDodge": {"DodgeStaminaCost": 20.0, "DodgeCooldown": 0.8, "SchrittSchlagAb": 0.2, "DodgeIFrames": 0.3,
                                              "DodgeOrbitRange": 600.0, "DodgeRollDistance": 451.0,   # Handtest 04.10. (l2): Seitrolle vor einem Gegner bis 6 m im Bogen; Rollweite gemessen 336 cm
                                              "DodgeAttackCancel": 0.35,  # Handtest 04.10. (k5): Rolle aus dem eigenen Schlag ab 0,35 s (Treffer bei ca. 0,28 s)
                                              "DodgeRollSeconds": 0.7,    # Laufsperre der Rolle; Handtest 3 (12.10.): Paket-Rolle hat ihren Wurzelweg bei ~0,75 s durch, 0,95 ließ die Figur kurz stehen

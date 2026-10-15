@@ -72,7 +72,11 @@ const W = (arr, i) => `(Utilities|Array|Get(acopy) (Variables|Ash|Kampf|Get${arr
 const FIG = V("Figur"), DG = V("Dodge");
 const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
 // rollt gerade (Server-Wert LastDodge von AC_AshDodge)
-const ROLLT = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (Class|ACAshDodge|GetAktDauer :self ${DG}))`;   // Dauer der laufenden Rolle bzw. des Schritts (add_dodge, Review 15.10.)
+const ROLLT = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (select (Class|ACAshDodge|GetAktSchritt :self ${DG}) (Class|ACAshDodge|GetSchrittSchlagAb :self ${DG}) (Class|ACAshDodge|GetAktDauer :self ${DG})))`;
+// kurz nach (oder in) einer Ausweichbewegung: deren Tempo ist kein Sprint/Laufen (sonst Superman-Punch bzw. Oberkörper-Schlag nach dem
+// Schritt – Handtest 15.10.)
+const NACH_AUSWEICHEN = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (+ (Class|ACAshDodge|GetAktDauer :self ${DG}) 0.15))`;
+// Dauer der laufenden Rolle; beim Schritt nur bis SchrittSchlagAb – danach darf ein Schlag ihn abbrechen (S7even Handtest 15.10., k1)
 
 // KameraTick läuft jedes Bild auf jedem Rechner (Tick vor dem Server-Zweig) – auch für LandeTick (Schritt „landen“)
 const KAMERA_TICK = `(fn KameraTick ()
@@ -119,7 +123,7 @@ if (STEPS.includes("bauteil")) {
   ; frei: Schwer H0, im Sprint Lauf, sonst L1; L1/Lauf -> L2/H1; L2 -> L3/H2; L3 -> L4/H3; danach von vorn; offenes Konter-Fenster -> Konter
   (bind s ${V("Schlag")})
   (bind konter (and (not Schwer) (< ${NOW} ${V("KonterBis")})))
-  (bind sprint (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ${FIG})) (Variables|Ash|Kampf|GetSprintTempo)))
+  (bind sprint (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ${FIG})) (Variables|Ash|Kampf|GetSprintTempo)) (not ${NACH_AUSWEICHEN})))
   (return (select konter 10
     (select (== s 0) (select Schwer 5 (select sprint 9 1))
       (select (or (== s 1) (== s 9)) (select Schwer 6 2)
@@ -144,9 +148,10 @@ if (STEPS.includes("bauteil")) {
                      (or (not ${V("Blockt")}) (== Rolle 10)))))
   (if ok
     ; Handtest 14.10.: im Laufen (ab ObenTempo) leichte Schläge nur Oberkörper – Beine joggen weiter, kein Abbremsen
-    (bind laeuft (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) (Variables|Ash|Kampf|GetObenTempo)))
+    (bind laeuft (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) (Variables|Ash|Kampf|GetObenTempo)) (not ${NACH_AUSWEICHEN})))
     (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select laeuft ${W("ZeilenOben", "Rolle")} ${W("Zeilen", "Rolle")})))
     (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+    (Class|ACAshDodge|SchrittAbbrechen :self ${DG})
     (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
     (if played
       (Variables|Default|SetSchlag Rolle)
@@ -157,7 +162,12 @@ if (STEPS.includes("bauteil")) {
       (Variables|Default|SetHaltung (or ${V("Haltung")} (!= Rolle 9)))
       (Variables|Default|SetAshSchadenFaktor ${W("Faktor", "Rolle")})
       (State|ChangeEnergy :self ch :Value (* -1.0 ${W("Ausdauer", "Rolle")}) :Percent false)
-      (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")})))))`);
+      (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")}))
+      (else
+        ; S7even Handtest 15.10. (k1 „immer noch kurze Sperre“): erlaubt, aber ESRPG nimmt die Animation noch nicht an (kurz nach
+        ; einem Ausweichschritt) -> merken, KampfTick versucht es jedes Bild neu (höchstens 0,8 s ab dem ersten Versuch)
+        (Variables|Default|SetPufferAb (select (== ${V("Puffer")} 0) ${NOW} ${V("PufferAb")}))
+        (Variables|Default|SetPuffer Rolle)))))`);
 
   await writeFn(K, "Eingabe", [["Schwer", "bool"]], `(fn Eingabe (Schwer)
   ; Server: frei -> sofort; sonst merken (Puffer), KampfTick startet ihn am Weiter-Fenster

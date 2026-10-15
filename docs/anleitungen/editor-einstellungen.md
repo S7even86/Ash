@@ -1459,7 +1459,10 @@ Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach. Die Rolle startet e
 - Werte: `AC_AshDodge` → *Class Defaults* → **AltHaltenSek** (0,2 = Grenze Tippen/Halten), **SchrittKosten** (10), **SchrittSekunden** (0,45 – dann ist der Weg fertig, die Animation blendet aus und die Figur reagiert sofort wieder), **SchrittAnims**
   (Zeilen `Ash_Kampf_Schritt_F/B/L/R/FL/FR/BL/BR` in `DT_AshAnimations_Player`, Tempo 1,4).
 - Weg/Tempo ändern: Claude sagen – `Tools/kampf_setup.py schritte_kampf` (SCHRITT_WEITE 0,6 = 150 cm, SCHRITT_TEMPO 1,4).
-- **Eingaben gehen nicht verloren** (S7even Handtest 15.10.): Ein Klick während Rolle/Schritt startet den Schlag, sobald die Bewegung
+- **Schlag bricht den Schritt ab** (S7even 15.10.: „Schlag kommt zu spät“): ab **SchrittSchlagAb** (0,2 s, `AC_AshDodge`) nach Beginn
+  des Ausweichschritts; früher geklickt = gemerkt, Schlag bei 0,2 s. Das Tempo des Schritts zählt dabei nicht als Sprint/Laufen
+  (kein Superman-Punch, kein Oberkörper-Schlag). Die Rolle bricht ein Schlag nicht ab.
+- **Eingaben gehen nicht verloren** (S7even Handtest 15.10.): Ein Klick während der Rolle startet den Schlag, sobald sie
   fertig ist (höchstens 0,8 s gemerkt). Alt in den letzten 0,3 s einer Rolle/eines Schritts wird direkt danach ausgeführt. Wartet eine
   Rolle auf den Abbruch-Punkt eines Schlags, zählen weitere Klicks nicht (die Rolle geht vor). Ausweichen ist wieder möglich, sobald die
   laufende Bewegung fertig ist (statt fester Abklingzeit *DodgeCooldown*). Kurz nach dem schnellen Schritt meldet die Figur manchmal

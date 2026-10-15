@@ -2228,8 +2228,10 @@ def k_nh_soll(was):
         print(f"{TAG} Nachholen {was}: Schlag {k.get_editor_property('Schlag')} seit {k.get_editor_property('SchlagZeit'):.2f} s, "
               f"letztes Ausweichen vor {letzte:.2f} s, Puffer {k.get_editor_property('Puffer')}, Bewegung {pawn().get_editor_property('character_movement').movement_mode}, "
               f"Ausweich-Dauer {d.get_editor_property('AktDauer'):.2f}")
-        if was == "k1" and not (k.get_editor_property("Schlag") > 0 and k.get_editor_property("SchlagZeit") < 0.35):
-            err("k1: Klick während des Schritts startet keinen Schlag direkt danach")
+        if was == "k1" and not (k.get_editor_property("Schlag") == 1 and 0.1 <= k.get_editor_property("SchlagZeit") <= 0.3):
+            err("k1: Klick 0,1 s nach dem Schritt bricht ihn nicht bei 0,2 s mit L1 ab (Schlag soll seit ~0,2 s laufen)")
+        if was == "k1b" and not (k.get_editor_property("Schlag") > 0 and k.get_editor_property("SchlagZeit") < 0.35):
+            err("k1b: Klick nach dem Schritt startet keinen Schlag")
         if was == "k5" and not letzte < 0.5:
             err(f"k5: Alt kurz vor dem Ende der Ausweichbewegung nicht nachgeholt (letztes Ausweichen vor {letzte:.2f} s)")
         if was == "k2" and not letzte < 0.9:
@@ -2252,15 +2254,17 @@ def k_platz_zurueck():
 
 if PART == "nachhol_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_freier_platz), (7.2, k_platz_merken), (7.5, k_haende_leer),
-             # k1: Schritt (tippen), 0,2 s später klicken -> Schlag startet, sobald der Schritt (0,45 s) fertig ist
-             (8.0, k_alt(True)), (8.25, k_ruf("Leicht")), (8.75, k_nh_soll("k1")),
+             # k1 (S7even: „Schlag kommt zu spät“): Schritt, 0,1 s später klicken -> Schlag bricht den Schritt bei 0,2 s ab
+             (8.0, k_alt(True)), (8.1, k_ruf("Leicht")), (8.4, k_nh_soll("k1")),
              # k5: Schritt, 0,3 s danach (kurz vor seinem Ende bei 0,45 s) nochmal tippen -> zweiter Schritt direkt danach (gleicher Weg
              # wie Rolle -> Tippen; die Rolle rückwärts landete im Prüfaufbau im Wasserbecken)
              (10.0, k_platz_zurueck), (10.5, k_alt(True)), (10.82, k_alt(True, (1.0, 0.0))),
              (11.3, k_nh_soll("k5")),
              # k2: Schlag, dann Alt halten und weiter klicken -> Rolle kommt am Abbruch-Punkt, kein neuer Schlag schiebt sie weg
              (13.5, k_platz_zurueck), (14.0, k_ruf("Leicht")), (14.1, k_alt(False)), (14.35, k_ruf("Leicht")), (14.5, k_ruf("Leicht")), (14.65, k_ruf("Leicht")),
-             (15.3, lambda: k_dg().call_method("AltLos")), (15.4, k_nh_soll("k2")), (16.5, None)]
+             (15.3, lambda: k_dg().call_method("AltLos")), (15.4, k_nh_soll("k2")),
+             # k1b (Handtest 15.10.): Klick erst kurz NACH dem Schritt (0,5 s) -> Schlag spätestens 0,35 s danach
+             (16.5, k_platz_zurueck), (17.0, k_alt(True)), (17.5, k_ruf("Leicht")), (17.8, k_nh_soll("k1b")), (18.8, None)]
 
 
 if PART == "gegner_richtung_bew":
