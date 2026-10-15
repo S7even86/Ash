@@ -20,3 +20,8 @@ Danach: Kapitel-Abschluss (Anleitung §43 durchsehen, unabhängige Gesamtprüfun
 9. **Klettern und Überspringen** – GASP-Traversal (Spike-Kandidat seit Paket 7).
 
 Die Kampf-Schritte wiederholen sich später für jede Waffe einzeln (Memory „Neue Waffe: Ablauf“).
+
+**Kapitel waffenloser Kampf abgeschlossen (15.10. abends):** A1–A4 gebaut, Review (23 Befunde) ausgewertet, alle 12 Play-Prüfungen
+PASSED, Handtest S7even OK (t4 Funken, k3 Parade „später“; k4 Block-Bruch noch nicht von Hand getestet). Auswertung
+docs/analysis/2026-10-15-review-faustkampf.md. Weiter mit B (Baupläne docs/superpowers/plans/2026-10-15-bewegung-runde-b.md).
+
