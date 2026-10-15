@@ -1413,6 +1413,9 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
   im Knoten *Spawn Emitter at Location* das Feld *Emitter Template* ändern. Ein Effekt aus dem Lager muss vorher nach Ash
   (Claude kopiert ihn mit seinen Materialien/Texturen).
 - **Ort:** Brusthöhe, 25 cm vor dem Gegner; Sprührichtung vom Angreifer weg.
+- **Funken liefen endlos** (S7even 15.10.: „ein Funken, der nicht mehr wegging“): im Pack steht bei `P_Sparks_E` *Emitter Loops* = 0
+  (= endlos). Geändert: Effekt öffnen → Modul *Required* → *Emitter Loops* **1**, *Emitter Duration* **0,3** s. Der Vendor-Ordner
+  liegt nicht in Git – nach neuem Kopieren aus dem Lager wieder einstellen. Ein neuer Effekt muss ebenfalls endlich laufen.
 - Bau: `Tools/add_kampf.mjs trefferfx` (danach `rueckstoss`), Ereignis **AshTrefferFX** = *Multicast* (`Tools/ash_rpc.mjs … --multicast`).
 - Beim Block zusätzlich ein **Klingen-Klirren** (zufällig eins von drei aus *Realistic Sword Sound Effects*, `Vendor/RealisticSwordSoundEffects`).
 - Bäume, Steine, Erz: weiter ESRPGs eigene Effekte.
