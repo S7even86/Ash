@@ -1870,8 +1870,9 @@ def k_stoss_soll():
             err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte beides 0 sein")
         pawn().call_method("AshWumms", (True,))
         return
-    if weg < (15.0 if not ks["schwer"] else 40.0):
-        err(f"Rückstoß {name}: Puppe nur {weg:.0f} cm weg (erwartet >= {15 if not ks['schwer'] else 40} cm)")
+    soll = 72.0 if ks["schwer"] else 20.0   # S7even 15.10.: Jab 20 cm, Tritte 72 cm
+    if abs(weg - soll) > 8.0:
+        err(f"Rückstoß {name}: Ziel {weg:.0f} cm weg (soll {soll:.0f} cm)")
     if spitze < (14.0 if ks["schwer"] else 8.0):
         err(f"Kamera-Stoß {name}: nur {spitze:.1f} cm (erwartet >= {14 if ks['schwer'] else 8} cm)")
     if danach is None or danach > 1.0:

@@ -1388,10 +1388,12 @@ Konter 20 cm; hin und zurück in 0,28 s.
 ### 43.12 Rückstoß der Gegner und Wumms-Schalter (15.10.)
 
 Triffst du einen Banditen (auch den Übungs-Banditen) oder Wolf, rutscht er in 0,3 s vom Treffer weg – weich auslaufend, an einer
-Wand bleibt er stehen. Weite = **Grundwert × Schadens-Faktor**: Jab 40 cm, Superman-Punch 52 cm, Tritte 72 cm, Konter 80 cm.
+Wand bleibt er stehen. Leichte Schläge (Jab, Kombo, Schwert) 20 cm; schwere = **Grundwert × Schadens-Faktor**: Superman-Punch 52 cm,
+Tritte 72 cm, Konter 80 cm (S7even 15.10.).
 (Die Kampf-Puppen sind einfache ESRPG-Figuren – die rutschen nicht.)
 
-- **Grundwert:** `BP_AshPlayerCharacter` → *Class Defaults* → Kategorie *Ash|Combat* → **AshRueckstoss** (40 = cm beim Jab, 0 = aus).
+- **Werte:** `BP_AshPlayerCharacter` → *Class Defaults* → Kategorie *Ash|Combat* → **AshRueckstossLeicht** (20 cm, leichte Schläge) und
+  **AshRueckstoss** (40 cm × Faktor, schwere Schläge); 0 = aus.
 - **Vergleichs-Schalter** für Rückstoß **und** Kamera-Stoß zusammen: Konsole (^) → `ke * AshWumms 0` (aus) / `ke * AshWumms 1` (an).
   Im Blueprint: *AshWummsAn*.
 - Technik: `BFL_AshWorld.AshRueckstoss` (aus dem Treffer-Haken *CheckBlocking* von Bandit und Wolf) → `AC_AshKampf.RueckstossStarten`

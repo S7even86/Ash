@@ -564,6 +564,8 @@ if (STEPS.includes("rueckstoss")) {
   // mit AshWummsAn. Aufruf vorn im Treffer-Haken CheckBlocking von Bandit (auch Übungs-Bandit) und Wolf – per Knoten eingefügt,
   // add_bandit/add_wolf bleiben unberührt (nach deren Neulauf diesen Schritt wiederholen). Opfer = HitActor aus HitInfo.
   // ponytail: ein Ziel je Angreifer gleichzeitig (der letzte Treffer gewinnt) – Liste, falls Flächenschläge kommen.
+  await ensureVars(CH, [["AshRueckstossLeicht", "float", { category: "Ash|Combat" }]]);
+  await compile(CH, false);
   await ensureVars(K, [["RueckZiel", { class: "/Script/Engine.Actor" }], ["RueckVon", { refPath: "/Script/CoreUObject.Vector" }],
     ["RueckNach", { refPath: "/Script/CoreUObject.Vector" }], ["RueckAb", "float"]]);
   if (!(await graphNames(K)).includes("RueckstossStarten")) {
@@ -613,7 +615,9 @@ if (STEPS.includes("rueckstoss")) {
           (bind z (Utilities|Casting|CastToCharacter :Object ziel))
           (bind kampf (Class|BPAshPlayerCharacter|GetAshKampf :self p))
           (if (Class|BPAshPlayerCharacter|GetAshWummsAn :self p)
-            (Class|ACAshKampf|RueckstossStarten :self kampf :Ziel z :Weite (* (Class|BPAshPlayerCharacter|GetAshRueckstoss :self p) (Class|ACAshKampf|GetAshSchadenFaktor :self kampf)))))
+            ; S7even 15.10.: leichte Schläge (Faktor 1: Jab, Kombo, Schwert) nur AshRueckstossLeicht, sonst AshRueckstoss × Faktor
+            (bind f (Class|ACAshKampf|GetAshSchadenFaktor :self kampf))
+            (Class|ACAshKampf|RueckstossStarten :self kampf :Ziel z :Weite (select (<= f 1.0) (Class|BPAshPlayerCharacter|GetAshRueckstossLeicht :self p) (* (Class|BPAshPlayerCharacter|GetAshRueckstoss :self p) f)))))
         (:CastFailed)))
     (:CastFailed)))`);
   await compile(BFL, false);
