@@ -32,7 +32,7 @@ STREIFEN = [  # Name, Boden-Material, physikalisches Material (None = Standard)
     ("Fels", WALL_MI, PM + "PM_Rock"),
     ("Kopfstein", MGE + "Megascans/Surfaces/Cobblestone/MI_Cobblestone", MGE + "PhysMat/PM_Cobblestone"),
     ("Holz", "/Game/Vendor/FantasyInterior01/Materials/MaterialInstances/MI_WoodenFloor_01", PM + "PM_Wood"),
-    ("Metall", "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Presets/Metal/MI_RustedMetal", None),
+    ("Metall", "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Presets/Metal/MI_RustedMetal", "/Game/Ash/Systems/Physik/PM_AshMetall"),
 ]
 BLAU = unreal.Color(r=40, g=110, b=255, a=255)   # Überschriften blau (S7even 15.10.: weiß schlecht lesbar)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
