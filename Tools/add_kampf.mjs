@@ -67,6 +67,13 @@ const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
 // rollt gerade (Server-Wert LastDodge von AC_AshDodge)
 const ROLLT = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (Class|ACAshDodge|GetDodgeRollSeconds :self ${DG}))`;
 
+// KameraTick läuft jedes Bild auf jedem Rechner (Tick vor dem Server-Zweig) – auch für LandeTick (Schritt „landen“)
+const KAMERA_TICK = `(fn KameraTick ()
+  ; jeder Rechner: zur Kamera drehen in der Kampfhaltung nur bei Laufeingabe (im Stand dreht DrehTick mit Dreh-Schritten)
+  (CallFunction|LandeTick)
+  (bind cm (Class|Character|GetCharacterMovement :self ${FIG}))
+  (Variables|Default|SetMitKamera (and ${V("Haltung")} (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cm)) 1.0))))`;
+
 if (STEPS.includes("bauteil")) {
   await ensureVars(K, [
     ["Zeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["WeiterVon", "float", liste], ["WeiterBis", "float", liste],
@@ -185,10 +192,7 @@ if (STEPS.includes("bauteil")) {
 
   // Drehen auf der Stelle: in der Kampfhaltung folgt die Figur der Kamera nur in Bewegung (MitKamera, AshGASPMove); im Stand
   // macht sie ab DrehAb Grad Abstand einen Dreh-Schritt (Fight-Pack A_Rotate*, Root Motion dreht die Kapsel, an alle Rechner)
-  await writeFn(K, "KameraTick", [], `(fn KameraTick ()
-  ; jeder Rechner: zur Kamera drehen in der Kampfhaltung nur bei Laufeingabe (im Stand dreht DrehTick mit Dreh-Schritten)
-  (bind cm (Class|Character|GetCharacterMovement :self ${FIG}))
-  (Variables|Default|SetMitKamera (and ${V("Haltung")} (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cm)) 1.0))))`);
+  await writeFn(K, "KameraTick", [], KAMERA_TICK);
   await writeFn(K, "Drehen", [["Wahl", "int"]], `(fn Drehen (Wahl)
   ; Server: Dreh-Schritt Wahl (0 L45, 1 R45, 2 L90, 3 R90, 4 180) über ESRPG (an alle Rechner, Root Motion dreht die Kapsel)
   (bind ch ${FIG})
@@ -726,4 +730,27 @@ if (STEPS.includes("trefferfx")) {
     }
     await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
   }
+}
+
+if (STEPS.includes("landen")) {
+  // S7even 15.10.: „beim Springen/Landen kein Geräusch“. ESRPG spielt Sprung-/Lande-Töne je Untergrund über Schritt-Marken
+  // (FootstepType Jump/Land) – unsere Lande-Animationen laufen aber in der unsichtbaren Jess-Schicht, und BP_Notify_Footstep spielt
+  // nur auf sichtbaren Meshes. Darum: jeder Rechner merkt sich Boden/Luft (InDerLuft) und lässt beim Wechsel die Schritt-Bauteile
+  // der Figur einen Jump- bzw. Land-Schritt spielen (Ton je Untergrund aus DT_FootstepPresets). Aufruf aus KameraTick.
+  await ensureVars(K, [["InDerLuft", "bool"]]);
+  await compile(K, false);
+  await writeFn(K, "LandeTick", [], `(fn LandeTick ()
+  (bind luft (Movement|IsFalling :self (Class|Character|GetCharacterMovement :self ${FIG})))
+  (if (!= luft ${V("InDerLuft")})
+    (Variables|Default|SetInDerLuft luft)
+    (for c (Actor|GetComponentsByClass :self ${FIG} :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_FootstepComponent.BP_FootstepComponent_C")
+      (if luft
+        (FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "foot_l" :FootstepType "NewEnumerator4" :PlaySounds true :SpawnEffects true)
+        (FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "foot_r" :FootstepType "NewEnumerator4" :PlaySounds true :SpawnEffects true)
+        (else
+          (FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "foot_l" :FootstepType "NewEnumerator5" :PlaySounds true :SpawnEffects true)
+          (FootstepComponent|Footsteps|TryToPlayFootstep :self c :InFootSocket "foot_r" :FootstepType "NewEnumerator5" :PlaySounds true :SpawnEffects true))))))`);
+  await compile(K, false);
+  await writeFn(K, "KameraTick", [], KAMERA_TICK);
+  await compile(K, false);
 }

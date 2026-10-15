@@ -1903,6 +1903,31 @@ if PART == "kamera_stoss_bew":
     STEPS += [(12.0, k_stoss_start(False, False))] + [(12.0 + i / 60.0, k_stoss_probe) for i in range(1, 100)] + [(13.7, k_stoss_soll), (13.9, None)]
 
 
+# ---- Springen/Landen (S7even 15.10.: „beim Springen/Landen kein Geräusch“): spielt das Schritt-Bauteil Jump/Land?
+def k_sprung():
+    # Schritt-Bauteile melden jeden gespielten Schritt (OnFootstepPlayed: Ort, Gangart, Untergrund, …)
+    st["fslog"] = []
+    t0 = unreal.GameplayStatics.get_time_seconds(world())
+    for c in pawn().get_components_by_class(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_FootstepComponent").generated_class()):
+        d = c.get_editor_property("OnFootstepPlayed")
+        d.add_callable(lambda *a: st["fslog"].append((round(unreal.GameplayStatics.get_time_seconds(world()) - t0, 2), str(a[1]) if len(a) > 1 else str(a))))
+        c.set_editor_property("OnFootstepPlayed", d)
+    pawn().jump()
+
+
+def k_sprung_soll():
+    log = st.pop("fslog", [])
+    print(f"{TAG} Sprung: gespielte Schritte (s nach Absprung, Gangart) {log[:12]}")
+    if not any("LAND" in x[1].upper() for x in log):
+        err(f"Landen: kein Land-Schritt gespielt ({log[:6]})")
+    if not any("JUMP" in x[1].upper() for x in log):
+        err(f"Springen: kein Jump-Schritt gespielt ({log[:6]})")
+
+
+if PART == "landen_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (7.5, k_sprung), (9.6, k_sprung_soll), (9.8, None)]
+
+
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht
     STEPS = [(6.0, setup), (6.5, unequip), (6.8, k_strg), (7.0, k_ruf("Leicht")), (7.35, k_ruf("Leicht")), (7.7, k_ruf("Leicht")), (8.05, k_ruf("Leicht"))]
     STEPS += k_proben(7.0, 10.4) + [(10.5, k_soll("Kombo L1-L4", ["L1", "L2", "L3", "L4"])), (10.6, k_ruf("Leicht"))] + k_proben(10.6, 12.4)
