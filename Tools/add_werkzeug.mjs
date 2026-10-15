@@ -1,0 +1,229 @@
+// Werkzeuge Teil 1 (Plan docs/superpowers/plans/2026-10-15-werkzeuge-beil-hacke-messer.md): Logik von AC_AshWerkzeug + Haken an der Figur.
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_werkzeug.mjs <schritt...>   (Editor offen, kein Play; Bauteil anlegen: setup_combat_components.py,
+// Zeilen/Werte: werkzeug_setup.py)
+// Schritte: bauteil (Variablen, Verbinden, ArtVon, Lage, Hieb), haken (Figur: TryToolInteraction + CheckToolHitAnimation vorgeschaltet)
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  // Vorschaubild-Figur meldet nach dem Kompilieren der Figur TRASH_AC_AshCameraMode – harmlos (Memory „TRASH CameraMode“)
+  const nurTrash = c.split("\n").filter(Boolean).every(z => /Attempted to access TRASH_|Accessed None trying to read .*BP_AshPlayerCharacter/.test(z));
+  if (nurTrash && res.json.result?.isError) { console.log(`ASH ${tool}: nur TRASH_AC_AshCameraMode-Meldungen – ignoriert`); return null; }
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const short = bp => bp.split(".").pop();
+async function writeFn(bp, name, params, code) {
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else {
+    await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+    for (const [pn, pt, dir] of params) {
+      const input_param = dir !== "out";
+      if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param });
+      else if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param });
+      else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param });
+    }
+  }
+  await call("write_graph_dsl", { graph, code });
+  console.log(`ASH-WZ Funktion ${short(bp)}.${name} geschrieben`);
+}
+const compile = async (bp, strict = true) => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: strict }); console.log(`ASH-WZ ${short(bp)} kompiliert`); };
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
+    if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
+  }
+}
+const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+const idx = (pins, names) => { const i = pins.findIndex(p => names.includes(p.name)); if (i < 0) throw new Error(`Pin ${names} fehlt: ${pins.map(p => p.name)}`); return i; };
+
+const WZ = "/Game/Ash/Systems/Combat/AC_AshWerkzeug.AC_AshWerkzeug";
+const CH = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+const DODGE_C = "/Game/Ash/Systems/Combat/AC_AshDodge.AC_AshDodge_C";
+const STEPS = process.argv.slice(2);
+const werte = { category: "Ash|Werkzeug" }, liste = { container: "ARRAY", category: "Ash|Werkzeug" };
+const V = n => `(Variables|Default|Get${n})`;
+const FIG = V("Figur"), DG = V("Dodge");
+const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
+// rollt gerade (wie add_kampf.mjs)
+const ROLLT = `(< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (select (Class|ACAshDodge|GetAktSchritt :self ${DG}) (Class|ACAshDodge|GetSchrittSchlagAb :self ${DG}) (Class|ACAshDodge|GetAktDauer :self ${DG})))`;
+const TAG = t => `(GameplayTags|MakeLiteralGameplayTag "(TagName=\\"${t}\\")")`;
+const HAT = (item, t) => `(GameplayTags|HasTag :TagContainer (ItemsLibrary|Property|GetItemTags :Item ${item}) :Tag ${TAG(t)} :bExactMatch false)`;
+
+if (STEPS.includes("bauteil")) {
+  await ensureVars(WZ, [
+    // Zeilen: (Art-1)*4 + Lage; Art 1 Beil, 2 Hacke, 3 Messer; Lage 0 Hoch1, 1 Hoch2, 2 Tief, 3 Geduckt (Werte: werkzeug_setup.py werte)
+    ["Zeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["HiebAusdauer", "float", werte], ["KomboFenster", "float", werte],
+    ["StrahlWeite", "float", werte], ["KnieHoehe", "float", werte],
+    ["Letzte", "int"], ["KomboBis", "float"], ["Gespielt", "bool"], ["Art", "int", { rep: "Replicated" }],
+    ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
+    ["Dodge", { class: DODGE_C }]]);
+  await compile(WZ, false);
+  // --neu Name1,Name2: diese Funktionen vorher entfernen (Parameter ändert writeFn nicht; 16.10. ArtVon/Fremd mit falschen Typen angelegt)
+  const NEU = process.argv.includes("--neu") ? process.argv[process.argv.indexOf("--neu") + 1].split(",") : [];
+  for (const g of NEU) if ((await graphNames(WZ)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: WZ }, graph_name: g });
+
+  await writeFn(WZ, "Verbinden", [], `(fn Verbinden ()
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
+    (:then
+      (Variables|Default|SetFigur ch)
+      (bind d (Utilities|Casting|CastToAC_AshDodge :Object (Actor|GetComponentbyClass :self ch :ComponentClass "${DODGE_C}"))
+        (:then
+          (Variables|Default|SetDodge d))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
+  await writeFn(WZ, "ArtVon", [["Item", { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_ItemData.STR_ItemData" }], ["Ergebnis", "int", "out"]], `(fn ArtVon (Item)
+  ; 1 Beil, 2 Spitzhacke, 3 Messer (Ash-Tag, Messer tragen heute noch Tool.Stone), sonst 0 = ESRPG wie bisher
+  (return (select ${HAT("Item", "Ash.Tool.Knife")} 3
+    (select ${HAT("Item", "EasyRPG.Items.Tool.Hatchet")} 1
+      (select ${HAT("Item", "EasyRPG.Items.Tool.Pickaxe")} 2 0)))))`);
+
+  await writeFn(WZ, "Lage", [["Ergebnis", "int", "out"]], `(fn Lage ()
+  ; geduckt -> 3; sonst Strahl auf Hüft- und Kniehöhe nach vorn: nur unten etwas -> 2 (tief), sonst 0 (hoch/gerade)
+  (bind ch ${FIG})
+  (bind loc (Transformation|GetActorLocation :self ch))
+  (bind vor (* (Transformation|GetActorForwardVector :self ch) (Variables|Ash|Werkzeug|GetStrahlWeite)))
+  (bind unten (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (* -1.0 (Variables|Ash|Werkzeug|GetKnieHoehe))))
+  (bind (h1 oben) (Collision|LineTraceByChannel :Start loc :End (+ loc vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (h2 knie) (Collision|LineTraceByChannel :Start (+ loc unten) :End (+ (+ loc unten) vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (return (select (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)) 3
+    (select (and knie (not oben)) 2 0))))`);
+
+  await writeFn(WZ, "Hieb", [["Werkzeug", "int"], ["Erledigt", "bool", "out"]], `(fn Hieb (Werkzeug)
+  ; Server (aus TryToolInteraction der Figur): Werkzeug-Art > 0 -> immer erledigt (ESRPG spielt dann keine Jess-Animation);
+  ; Hieb nur, wenn die Figur lebt, nicht schwimmt, nicht rollt und ESRPG eine Interaktion zulässt
+  (Variables|Default|SetArt Werkzeug)
+  (Variables|Default|SetGespielt false)
+  (bind ch ${FIG})
+  (bind cm (Class|Character|GetCharacterMovement :self ch))
+  (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm)))
+                (and (not ${ROLLT}) (Interactions|Base|IsCanInteract :self ch))))
+  (if ok
+    (bind roh (CallFunction|Lage))
+    ; Kombo: gerade Hiebe im Kombo-Fenster abwechselnd Hoch1/Hoch2; Messer sticht immer gleich (Hoch1)
+    (bind lage (select (== Werkzeug 3) (select (== roh 3) 3 0)
+      (select (and (== roh 0) (and (< ${NOW} ${V("KomboBis")}) (== ${V("Letzte")} 0))) 1 roh)))
+    (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetZeilen) (+ (* (- Werkzeug 1) 4) lage))))
+    (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+    (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
+    (Variables|Default|SetGespielt played)
+    (if played
+      (Variables|Default|SetLetzte lage)
+      (Variables|Default|SetKomboBis (+ ${NOW} (Variables|Ash|Werkzeug|GetKomboFenster)))
+      (State|ChangeEnergy :self ch :Value (* -1.0 (Variables|Ash|Werkzeug|GetHiebAusdauer)) :Percent false)))
+  (return true))`);
+
+  await writeFn(WZ, "ZielVorne", [["Ziel", { class: "/Script/Engine.Actor" }, "out"]], `(fn ZielVorne ()
+  ; was vor der Figur liegt (Hüft-, sonst Kniestrahl) – ESRPGs Treffer-Daten sind lokal in TraceDealDamage_Server, nicht lesbar
+  (bind ch ${FIG})
+  (bind loc (Transformation|GetActorLocation :self ch))
+  (bind vor (* (Transformation|GetActorForwardVector :self ch) (Variables|Ash|Werkzeug|GetStrahlWeite)))
+  (bind unten (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (* -1.0 (Variables|Ash|Werkzeug|GetKnieHoehe))))
+  (bind (h1 oben) (Collision|LineTraceByChannel :Start loc :End (+ loc vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (h2 knie) (Collision|LineTraceByChannel :Start (+ loc unten) :End (+ (+ loc unten) vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (b1 o1 t1 d1 l1 i1 n1 in1 p1 a1 c1 hb1 bo1 it1 e1 f1 s1 en1) (Collision|BreakHitResult h1))
+  (bind (b2 o2 t2 d2 l2 i2 n2 in2 p2 a2 c2 hb2 bo2 it2 e2 f2 s2 en2) (Collision|BreakHitResult h2))
+  (return (select oben a1 a2)))`);
+
+  await writeFn(WZ, "Fremd", [["Ziel", { class: "/Script/Engine.Actor" }], ["Ergebnis", "bool", "out"]], `(fn Fremd (Ziel)
+  ; Werkzeug auf dem falschen Rohstoff (Beil/Messer am Stein oder Erz, Hacke/Messer am Baum) -> stärker abnutzen
+  (bind mine (Utilities|Casting|CastToBP_Mine_Base :Object Ziel)
+    (:then
+      (return (or (== ${V("Art")} 1) (== ${V("Art")} 3))))
+    (:CastFailed
+      (bind baum (Utilities|Casting|CastToBP_Tree_Base :Object Ziel)
+        (:then
+          (return (or (== ${V("Art")} 2) (== ${V("Art")} 3))))
+        (:CastFailed
+          (return false))))))`);
+  await compile(WZ, false);
+
+  const graph = { refPath: `${WZ}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (Components|SetIsReplicated :ShouldReplicate true)
+  (CallFunction|Verbinden))` });
+  await compile(WZ);
+}
+
+// Override mit Parent:-Knoten (legt add_function_graph selbst an) – davor Haken mit Ausgang Erledigt: wahr -> Parent übersprungen.
+// Nur umverdrahten, nie per DSL schreiben (Lehre TryAttack 14.10.).
+async function vorschalten(fn, haken) {
+  if (!(await graphNames(CH)).includes(fn)) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: fn });
+  const graph = { refPath: `${CH}:${fn}` };
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+  const find = rx => nodes.find(([, i]) => rx.test(i.type_id ?? ""));
+  if (nodes.find(([, i]) => (i.type_id ?? "").split("|").pop() === haken)) { console.log(`ASH-WZ ${fn}: ${haken} schon vorgeschaltet`); return; }
+  const [entry, ei] = nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
+  const [par, pi] = find(new RegExp(`Parent:${fn}`));
+  const ret = find(/ReturnNode/);
+  const mk = async (type_id, x, y) => { const n = await call("create_node", { graph, type_id, pos: { x, y } }); return [n, await info(n)]; };
+  const [hk, hi] = await mk(`CallFunction|${haken}`, 250, -250);
+  const [br, bi] = await mk("Utilities|FlowControl|Branch", 550, -250);
+  const link = (a, ai, an, b, bi2, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, an)), input_pin: pin(b, "in", idx(bi2.input_pins, bn)) });
+  await call("break_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, ["then"])), input_pin: pin(par, "in", idx(pi.input_pins, ["execute"])) });
+  await link(entry, ei, ["then"], hk, hi, ["execute"]);
+  await link(hk, hi, ["then"], br, bi, ["execute"]);
+  await link(hk, hi, ["Erledigt"], br, bi, ["Condition"]);
+  await link(br, bi, ["else"], par, pi, ["execute"]);
+  if (ret) {
+    const [rn, ri] = ret;
+    const parOut = pi.output_pins.find(p => p.name !== "then")?.name;
+    const rIn = ri.input_pins.find(p => p.name !== "execute")?.name;
+    await link(br, bi, ["then"], rn, ri, ["execute"]);
+    if (parOut && rIn) {
+      const [or, oi] = await mk("Math|Boolean|ORBoolean", 850, 150);
+      await call("break_pins", { output_pin: pin(par, "out", idx(pi.output_pins, [parOut])), input_pin: pin(rn, "in", idx(ri.input_pins, [rIn])) });
+      await link(hk, hi, ["Erledigt"], or, oi, ["A"]);
+      await link(par, pi, [parOut], or, oi, ["B"]);
+      await link(or, oi, ["ReturnValue"], rn, ri, [rIn]);
+    }
+  }
+  console.log(`ASH-WZ ${fn}: ${haken} vorgeschaltet, sonst Parent:${fn}`);
+}
+
+if (STEPS.includes("haken")) {
+  const WZK = "(Variables|Default|GetAshWerkzeug)";
+  await writeFn(CH, "AshWerkzeugHieb", [["Erledigt", "bool", "out"]], `(fn AshWerkzeugHieb ()
+  ; vor ESRPGs TryToolInteraction: Beil/Spitzhacke/Messer (nicht kaputt) -> Ash-Hieb, sonst ESRPG wie bisher
+  (bind item (Container|Items|GetItem (Variables|State|Interactions|GetInteractionItemContainer) (Variables|State|Interactions|GetInteractionItemSlot)))
+  (bind art (Class|ACAshWerkzeug|ArtVon :self ${WZK} :Item item))
+  (if (and (> art 0) (ItemsLibrary|State|ItemIsNotBroken :Item item))
+    (bind erledigt (Class|ACAshWerkzeug|Hieb :self ${WZK} :Werkzeug art))
+    ; falscher Rohstoff vor der Figur (Beil/Messer am Stein, Hacke/Messer am Baum) -> Haltbarkeit ein zweites Mal (S7even 15.10.)
+    (if (and (Class|ACAshWerkzeug|GetGespielt :self ${WZK}) (Class|ACAshWerkzeug|Fremd :self ${WZK} :Ziel (Class|ACAshWerkzeug|ZielVorne :self ${WZK})))
+      (Interactions|Items|TryToChangeItemDurability :Container (Variables|State|Interactions|GetInteractionItemContainer) :Slot (Variables|State|Interactions|GetInteractionItemSlot)))
+    (return erledigt)
+    (else
+      (return false))))`);
+  await compile(CH, false);
+  await vorschalten("TryToolInteraction", "AshWerkzeugHieb");
+  // CheckToolHitAnimation ist bei ESRPG ein Ereignis (kein Vorschalten möglich): Jess-Treffer-Animation verhindert werkzeug_setup.py werte
+  // (ToolHitAnims ohne Beil/Hacke/Stein). Alter Haken AshWerkzeugTreffer vom ersten Lauf 16.10. entfernen.
+  if ((await graphNames(CH)).includes("AshWerkzeugTreffer")) await call("remove_function_graph", { blueprint: { refPath: CH }, graph_name: "AshWerkzeugTreffer" });
+  await compile(CH, false);
+  for (const fn of ["TryToolInteraction"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:${fn}` } }));
+}

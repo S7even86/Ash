@@ -3255,6 +3255,100 @@ if PART == "werkzeug_mess_bew":
              (11.7, wz_montage("schwert")), (14.0, wz_mess("b1", "Ash_Test_Eiche")),
              (14.2, wz_vor("Ash_Test_Eiche")), (14.4, wz_mess("c0", "Ash_Test_Eiche")), (14.5, wz_zeile("Tool_Hatchet")),
              (14.7, wz_montage("werkzeug_direkt")), (17.0, wz_mess("c1", "Ash_Test_Eiche")), (17.1, wz_mess_end("Ash_Test_Eiche")), (17.3, None)]
+# ---- Werkzeuge Task 3: AC_AshWerkzeug – Klick-Hieb, Kombo, Hieb ins Leere, Rolle, Höhe, geduckt, fremder Rohstoff, Gegner
+def wz_anim(key):
+    def fn():
+        st.setdefault("wza", {})[key] = (anim_log() or "-").split("@")[0]
+    return fn
+
+
+def wz_energie(key):
+    def fn():
+        st.setdefault("wze", {})[key] = float(pawn().get_editor_property("Energy"))
+    return fn
+
+
+def wz_halt(key, ziel):
+    def fn():
+        a = wz_ziel(ziel)
+        st.setdefault("wzh", {})[key] = float(a.get_editor_property("Durability" if "Bandit" not in ziel else "Health"))
+    return fn
+
+
+def wz_werkzeug_haltbar(key):
+    def fn():
+        import re
+        _, man = pcm()
+        hb = man.get_editor_property("PlayerHotbar")
+        m = re.search(r'Durability[^=,]*=([-\d.]+)', hb.call_method("GetItem", (st["slot"],)).export_text())
+        st.setdefault("wzd", {})[key] = float(m.group(1)) if m else None
+    return fn
+
+
+def wz_erwarte(key, teil):
+    def fn():
+        a = st.get("wza", {}).get(key, "-")
+        print(f"{TAG} Werkzeug {key}: {a}")
+        wz = any(f"_{w}_MH" in a for w in ("Beil", "Hacke", "Messer", "Haeuten"))
+        if (teil is None and wz) or (teil is not None and teil not in a):
+            err(f"{key}: Animation {a}, erwartet {teil or 'keine Werkzeug-Animation'}")
+    return fn
+
+
+def wz_hieb_end():
+    h, e = st["wzh"], st["wze"]
+    print(f"{TAG} Werkzeug Eiche {h['e0']:.1f} -> {h['e1']:.1f} -> {h['e2']:.1f}; leer Ausdauer {e['l0']:.1f} -> {e['l1']:.1f}, Eiche {h['e2']:.1f} -> {h['e3']:.1f}")
+    if not (h["e0"] > h["e1"] > h["e2"]):
+        err("zwei Beil-Hiebe haben die Eiche nicht zweimal getroffen")
+    if e["l1"] >= e["l0"]:
+        err("Hieb ins Leere kostet keine Ausdauer")
+    if h["e3"] != h["e2"]:
+        err("Hieb ins Leere hat die Eiche getroffen")
+
+
+def wz_fremd_end():
+    h, d = st["wzh"], st["wzd"]
+    mine, baum = h["m0"] - h["m1"], h["b0"] - h["b1"]
+    abn_m, abn_b = d["m0"] - d["m1"], d["b0"] - d["b1"]
+    print(f"{TAG} Werkzeug fremd: Beil an Kupfer −{mine:.1f} (Baum −{baum:.1f}), Abnutzung Kupfer {abn_m:.2f} / Baum {abn_b:.2f}")
+    if not 0 < mine < baum:
+        err(f"Beil an Kupfer: Ertrag {mine:.1f} soll klein, aber > 0 sein (Baum {baum:.1f})")
+    if not abn_m > abn_b > 0:
+        err(f"Beil nutzt sich am Kupfer ({abn_m:.2f}) nicht stärker ab als am Baum ({abn_b:.2f})")
+
+
+def wz_gegner_end():
+    h = st["wzh"]
+    print(f"{TAG} Werkzeug Bandit Leben {h['g0']:.1f} -> {h['g1']:.1f}")
+    if h["g1"] >= h["g0"]:
+        err("Beil-Hieb hat den Banditen nicht getroffen")
+
+
+if PART == "werkzeug_hieb_bew":   # Klick-Kombo am Baum, Hieb ins Leere (Ausdauer), Klick in der Rolle; Rückfall Faust/Schwert separat
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, wz_halt("e0", "Ash_Test_Eiche")),
+             (8.3, swing), (8.45, swing_release), (8.7, wz_anim("hieb1")), (10.3, wz_halt("e1", "Ash_Test_Eiche")), (10.4, swing), (10.55, swing_release), (10.8, wz_anim("hieb2")),
+             (12.6, wz_halt("e2", "Ash_Test_Eiche")),
+             (12.8, wz_vor("Ash_Test_Eiche", 600.0)), (13.6, wz_energie("l0")), (13.7, swing), (13.85, swing_release), (14.0, wz_anim("leer")), (14.0, wz_energie("l1")),
+             (15.9, wz_halt("e3", "Ash_Test_Eiche")),
+             (16.0, roll), (16.2, swing), (16.35, swing_release), (16.5, wz_anim("rolle")), (17.5, wz_hieb_end),
+             (17.6, wz_erwarte("hieb1", "AS_1H_Attack_01_Seq_Beil_MH")), (17.6, wz_erwarte("hieb2", "AS_1H_Attack_02_Seq_Beil_MH")),
+             (17.6, wz_erwarte("leer", "AS_1H_Attack_0")), (17.6, wz_erwarte("rolle", None)), (17.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+if PART == "werkzeug_hoehe_bew":   # Hacke: Eiche (Stamm auf Hüfthöhe) -> hoch, flacher Kadaver -> tief, geduckt -> geduckt
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Eiche")), (8.3, swing), (8.45, swing_release), (8.7, wz_anim("hoch")),
+             (11.0, wz_vor("Ash_Test_Kadaver", 110.0)), (11.3, swing), (11.45, swing_release), (11.7, wz_anim("tief")),
+             (14.0, wz_vor("Ash_Test_Eiche")), (14.2, duck), (15.0, swing), (15.15, swing_release), (15.4, wz_anim("geduckt")), (17.0, lambda: pawn().un_crouch(False)),
+             (17.2, wz_erwarte("hoch", "AS_2H_Attack_01_Seq_Hacke_MH")), (17.2, wz_erwarte("tief", "AS_2H_Attack_03_Seq_Hacke_MH")),
+             (17.2, wz_erwarte("geduckt", "AS_2H_Crouch_Attack_Seq_Hacke_MH")), (17.4, None)]
+if PART == "werkzeug_fremd_bew":   # Beil am Kupfer: kleiner Ertrag, stärkere Abnutzung als am Baum
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, wz_halt("b0", "Ash_Test_Eiche")), (8.2, wz_werkzeug_haltbar("b0")),
+             (8.3, swing), (8.45, swing_release), (10.6, wz_halt("b1", "Ash_Test_Eiche")), (10.6, wz_werkzeug_haltbar("b1")),
+             (10.8, wz_vor("Ash_Test_Kupfer")), (11.0, wz_halt("m0", "Ash_Test_Kupfer")), (11.0, wz_werkzeug_haltbar("m0")),
+             (11.1, swing), (11.25, swing_release), (13.4, wz_halt("m1", "Ash_Test_Kupfer")), (13.4, wz_werkzeug_haltbar("m1")), (13.5, wz_fremd_end), (13.7, None)]
+if PART == "werkzeug_gegner_bew":   # Beil als Notwaffe am Banditen
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, vor_bandit(110)), (8.1, wz_halt("g0", "Kampf_Bandit_A")),
+             (8.3, swing), (8.45, swing_release), (8.7, wz_anim("gegner")), (10.6, wz_halt("g1", "Kampf_Bandit_A")), (10.7, wz_gegner_end),
+             (10.8, wz_erwarte("gegner", "Seq_Beil_MH")), (11.0, None)]
 if PART == "hinrichtung_speer_bew":   # zweihändig: 2H-Spieler-Animation, Gegner mit Bloße-Hand-Animation (S7even 12.10.)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.4, hr_log("ende")),

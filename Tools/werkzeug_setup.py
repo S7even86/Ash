@@ -232,3 +232,34 @@ if PART == "wurzel":
         eal.save_loaded_asset(n, only_if_is_dirty=False)
         out.append((zeile, round(weg, 1)))
     print(TAG, "wurzel (Zeile, Wurzelweg cm vor Root Lock)", out)
+
+# ---- Task 3: Werte von AC_AshWerkzeug. Zeilen-Index = (Art-1)*4 + Lage (Art 1 Beil, 2 Hacke, 3 Messer; Lage 0 Hoch1, 1 Hoch2, 2 Tief, 3 Geduckt)
+WZ = "/Game/Ash/Systems/Combat/AC_AshWerkzeug"
+HIEB_ZEILEN = ["Werkzeug_Beil_Hoch1", "Werkzeug_Beil_Hoch2", "Werkzeug_Beil_Tief", "Werkzeug_Beil_Geduckt",
+               "Werkzeug_Hacke_Hoch1", "Werkzeug_Hacke_Hoch2", "Werkzeug_Hacke_Tief", "Werkzeug_Hacke_Geduckt",
+               "Werkzeug_Messer_Stich", "Werkzeug_Messer_Stich", "Werkzeug_Messer_Stich", "Werkzeug_Messer_Geduckt"]
+KOMBO_FENSTER = 2.8   # s ab Hieb-Beginn: nächster gerader Hieb wechselt Hoch1 <-> Hoch2 (Hieb 1,4–1,8 s + ~1 s Pause)
+STRAHL_WEITE, KNIE_HOEHE = 150.0, 55.0   # cm nach vorn; Knie-Strahl so weit unter der Kapselmitte (~35 cm über dem Boden)
+
+if PART == "werte":
+    bp = unreal.load_asset(WZ)
+    cdo = unreal.get_default_object(bp.generated_class())
+    dt = unreal.load_asset(DT_PLAYER)
+    cdo.set_editor_property("Zeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=z) for z in HIEB_ZEILEN])
+    ch = unreal.get_default_object(unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class())
+    cdo.set_editor_property("HiebAusdauer", abs(float(ch.get_editor_property("ToolInteractionEnergyConsumption"))))   # wie heute (ESRPG)
+    for k, v in (("KomboFenster", KOMBO_FENSTER), ("StrahlWeite", STRAHL_WEITE), ("KnieHoehe", KNIE_HOEHE)):
+        cdo.set_editor_property(k, v)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    # Treffer-Animationen (ESRPG CheckToolHitAnimation, ein Ereignis – nicht vorschaltbar): Beil 0, Hacke 1, Stein/Messer 4 raus, sonst
+    # springt der Paket-Hieb nach dem Treffer in die Jess-Treffer-Animation (Task 0). Scharfer Stein verliert damit seine Jess-Folge-
+    # Animation bis zu seiner eigenen Runde.
+    chbp = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    th = {k: v for k, v in dict(ch.get_editor_property("ToolHitAnims")).items() if int(getattr(k, "value", k)) not in (0, 1, 4)}
+    ch.set_editor_property("ToolHitAnims", th)
+    chbp.modify()
+    print(TAG, "ToolHitAnims", {str(k): str(v.get_editor_property("row_name")) for k, v in dict(ch.get_editor_property("ToolHitAnims")).items()},
+          "Figur gespeichert", eal.save_loaded_asset(chbp, only_if_is_dirty=False))
+    print(TAG, "werte gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False), [str(h.get_editor_property("row_name")) for h in cdo.get_editor_property("Zeilen")][:3],
+          cdo.get_editor_property("HiebAusdauer"))
