@@ -580,6 +580,48 @@ def swim_pose():
         err("kein Vergleichswert – erst Teil wasser_neu_normal")
 
 
+# ---- Bewegungs-Runde B Punkt 7 (15.10.): Teil "schwimmen_bew" – neue Easy-Swim-Weiche in ABP_AshFigur (bewegung_abp.mjs schwimmen).
+# Treiben (an, nicht tief, langsam) -> 2 s vorwärts (Tempo > 100, Richtung vorn) -> 3,3 m tiefer setzen (tief) -> Land (aus, Stand wie vorher).
+def schwimm_werte(label):
+    fai = pawn().get_editor_property("mesh").get_anim_instance()
+    w = {k: fai.get_editor_property(f"AshSchwimm{k}") for k in ("An", "Tief", "Senkrecht", "Tempo", "Richtung", "Winkel")}
+    print(f"{TAG} {label}: " + ", ".join(f"{k} {v:.0f}" if isinstance(v, float) else f"{k} {v}" for k, v in w.items()))
+    return w
+
+
+def schwimm_treiben():
+    w = schwimm_werte("Treiben")
+    if not w["An"] or w["Tief"]:
+        err("Treiben: Schwimm-Weiche nicht an der Oberfläche")
+
+
+def schwimm_vor():
+    st["raus"], st["raus_log"] = 1.0, []
+
+
+def schwimm_vor_check():
+    w = schwimm_werte("vorwärts")
+    st.pop("raus", None), st.pop("raus_log", None)
+    if not w["An"] or w["Tief"] or w["Tempo"] < 100.0 or abs(w["Richtung"]) > 45.0:
+        err("vorwärts: Oberflächen-Schwimmen nicht erkannt")
+
+
+def schwimm_tauchen():
+    s = deep_spot()
+    pawn().set_actor_location(s - unreal.Vector(0.0, 0.0, 330.0), False, True)
+
+
+def schwimm_tief_check():
+    w = schwimm_werte("unter Wasser")
+    if not w["An"] or not w["Tief"]:
+        err("unter Wasser: Tauch-Zustand nicht erkannt")
+
+
+def schwimm_land_check():
+    if schwimm_werte("an Land")["An"]:
+        err("an Land: Schwimm-Weiche noch an")
+
+
 # ---- Task 4: Teil "souls" (BP_AshPlayerCharacter mit Mischform): je Fall 1,5 s seitlich gehen (D), Kamera fest.
 # Frei -> Figur dreht in Laufrichtung (Gier ~90° neben der Kamera); Ich-Sicht, Zielen, Anvisieren -> Figur schaut zur Kamera.
 CAMMODE = unreal.load_asset("/Game/Ash/Systems/Camera/AC_AshCameraMode").generated_class()
@@ -854,6 +896,10 @@ if PART in ("kampf", "kampf_normal", "kampf_figur", "kampf_bew"):
 if PART in ("wasser_neu", "wasser_neu_normal", "wasser_neu_figur", "wasser_neu_bew"):
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, swim_pose), (11.5, back_to_land),
              (14.0, lambda: stand_report("nachher")), (14.1, wasser_end), (14.5, None)]
+if PART == "schwimmen_bew":
+    STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (10.5, schwimm_treiben), (10.6, schwimm_vor),
+             (12.6, schwimm_vor_check), (13.5, schwimm_tauchen), (13.8, schwimm_tief_check), (14.0, back_to_land),
+             (16.5, lambda: stand_report("nachher")), (16.6, schwimm_land_check), (16.7, wasser_end), (17.0, None)]
 if PART in ("wasser", "wasser_normal"):
     d = 1.0 if len(sys.argv) < 3 else float(sys.argv[2])
     STEPS = [(6.0, setup), (7.5, lambda: stand_report("vorher")), (8.0, into_water), (11.0, lambda: stand_report("im Wasser")),

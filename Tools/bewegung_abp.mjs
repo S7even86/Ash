@@ -1144,7 +1144,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend", "kopf_blick"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1811,6 +1811,97 @@ if (step === "kopf_blick") {
     console.log("ASH-BEW kopf_blick: Ziel-Pin verbunden");
   }
 }
+// Bewegungs-Runde B Punkt 7 (S7even 15.10.): Schwimmen NUR mit Easy Swim (bewegung_setup.py easyswim rechnet um). Jeder Rechner selbst:
+// AshSchwimmUpdate (nach AshBlickUpdate, jedes Bild) – an = schwimmt + lebt + keine Montage (Tod im Wasser, Handlungen bleiben sichtbar);
+// tief = Strahl vom Kopf (+15 cm) nach oben trifft die Wasserfläche (Kanal WaterTrace, nur BP_AshWaterVolume blockt) = Kopf unter Wasser;
+// senkrecht = steigt/sinkt steil (|vz| > 0,6·Tempo). AnimGraph: Weiche HINTER der Jess-Schicht (die tauscht beim Schwimmen ihre alte
+// Zustandsmaschine ein; Datei bleibt unberührt): an ? (tief ? (senkrecht ? BS_VerticalSwim : BS_Swim) : BS_SwimLocked) : bisher.
+if (step === "schwimmen") {
+  const blueprint = { refPath: FIGUR };
+  const vars = await call("list_variables", { blueprint });
+  for (const [v, t] of [["AshSchwimmAn", "bool"], ["AshSchwimmTief", "bool"], ["AshSchwimmSenkrecht", "bool"], ["AshSchwimmTempo", "float"],
+    ["AshSchwimmRichtung", "float"], ["AshSchwimmWinkel", "float"]])
+    if (!vars.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const code = `(fn AshSchwimmUpdate ()
+  (Variables|Default|SetAshSchwimmAn false)
+  (Utilities|Casting|CastToBP_Character_Base :Object (Animation|TryGetPawnOwner)
+    (:then
+      (bind me (Utilities|Casting|CastToBP_Character_Base :Object (Animation|TryGetPawnOwner)))
+      (bind v (Transformation|GetVelocity :self me))
+      (bind t (Math|Vector|VectorLength v))
+      (Variables|Default|SetAshSchwimmRichtung (Animation|CalculateDirection :Velocity v :BaseRotation (Transformation|GetActorRotation :self me)))
+      ; Easy Swim BS_VerticalSwim: 0 = senkrecht runter, 77 = geradeaus, 154 = senkrecht hoch -> Steigwinkel + 77
+      (Variables|Default|SetAshSchwimmWinkel (Math|Float|Clamp(Float) :Value (+ (Math|Trig|Atan2(Degrees) (.z v) (Math|Vector|VectorLengthXY v)) 77.0) :Min 0.0 :Max 154.0))
+      (Variables|Default|SetAshSchwimmSenkrecht (and (> t 60.0) (> (Math|Float|Absolute(Float) (.z v)) (* 0.6 t))))
+      (bind kopf (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self me) :InSocketName "head"))
+      (bind (hit found) (Collision|LineTraceByChannel
+        :Start (+ kopf (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 15.0))
+        :End (+ kopf (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 2000.0))
+        :TraceChannel "TraceTypeQuery3"))
+      (Variables|Default|SetAshSchwimmTief found)
+      ; an der Oberfläche nur waagerechtes Tempo (Wippen auf und ab ist kein Schwimmen), unter Wasser das ganze
+      (Variables|Default|SetAshSchwimmTempo (select found t (Math|Vector|VectorLengthXY v)))
+      (Variables|Default|SetAshSchwimmAn (and (and (Movement|IsSwimming :self (Class|Character|GetCharacterMovement :self me)) (Class|BPCharacterBase|GetIsAlive :self me))
+        (not (Animation|Montage|IsAnyMontagePlaying)))))
+    (:CastFailed)))`;
+  const have = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!have.includes("AshSchwimmUpdate")) await call("add_function_graph", { blueprint, graph_name: "AshSchwimmUpdate" });
+  const fg = { refPath: `${FIGUR}:AshSchwimmUpdate` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  console.log("ASH-BEW schwimmen dsl", JSON.stringify(await call("write_graph_dsl", { graph: fg, code })).slice(0, 300));
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  // jedes Bild nach AshBlickUpdate
+  const eg = { refPath: `${FIGUR}:EventGraph` };
+  if (!(await call("find_nodes", { graph: eg, title: "AshSchwimmUpdate" })).length) {
+    const bu = (await call("find_nodes", { graph: eg, title: "AshBlickUpdate" }))[0];
+    const bui = await info(bu);
+    const weiter = (bui.output_pins.find(p => p.name === "then").connected_pins ?? [])[0];
+    const su = await call("create_node", { graph: eg, type_id: "CallFunction|AshSchwimmUpdate", pos: { x: 1800, y: 0 } });
+    const sui = await info(su);
+    if (weiter) await call("break_pins", { output_pin: pin(bu, "out", idx(bui.output_pins, "then")), input_pin: weiter });
+    await link(bu, bui, "then", su, sui, "execute");
+    if (weiter) await call("connect_pins", { output_pin: pin(su, "out", idx(sui.output_pins, "then")), input_pin: weiter });
+    console.log("ASH-BEW schwimmen: AshSchwimmUpdate nach AshBlickUpdate");
+  }
+  // AnimGraph: Weiche zwischen Jess-Schicht und der Umwandlung in den Komponenten-Raum
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  if ((await call("find_nodes", { graph, title: "BS_SwimLocked_MH" })).length) console.log("ASH-BEW schwimmen: Weiche schon da");
+  else {
+    const jess = (await call("find_nodes", { graph, title: "" })).find(n => /AnimGraphNode_LinkedAnimGraph_0$/.test(n.refPath));
+    const ji = await info(jess);
+    const nach = ji.output_pins[0].connected_pins[0];
+    const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+    const out = async n => (await info(n)).output_pins[0].name;
+    const get = async (v, x, y, ziel, zi, zp) => { const g = await make(`Variables|Default|Get${v}`, x, y); await link(g, await info(g), await out(g), ziel, zi, zp); };
+    const weiche = async (x, y, ja, nein, v) => {
+      const w = await make("Animation|Blends|BlendPosesbybool", x, y);
+      const wi = await info(w);
+      await link(ja.n, await info(ja.n), ja.p ?? await out(ja.n), w, wi, "BlendPose_0");
+      await link(nein.n, await info(nein.n), nein.p ?? await out(nein.n), w, wi, "BlendPose_1");
+      await get(v, x - 250, y + 260, w, wi, "bActiveValue");
+      for (const b of ["BlendTime_0", "BlendTime_1"]) await call("set_pin_value", { pin: pin(w, "in", idx(wi.input_pins, b)), value: "0.300000" });
+      return w;
+    };
+    const bs = async (name, x, y, achsen) => {
+      const b = await make(`Animation|BlendSpaces|BlendspacePlayer'${name}'`, x, y);
+      const bi = await info(b);
+      for (const [v, p] of achsen) await get(v, x - 300, y + (p === "X" ? 60 : 110), b, bi, p);
+      return b;
+    };
+    const oben = await bs("BS_SwimLocked_MH", 400, 1200, [["AshSchwimmRichtung", "X"], ["AshSchwimmTempo", "Y"]]);
+    const unten = await bs("BS_Swim_MH", 400, 1450, [["AshSchwimmRichtung", "X"], ["AshSchwimmTempo", "Y"]]);
+    const senk = await bs("BS_VerticalSwim_MH", 400, 1700, [["AshSchwimmWinkel", "X"]]);
+    const w3 = await weiche(800, 1550, { n: senk }, { n: unten }, "AshSchwimmSenkrecht");
+    const w2 = await weiche(1100, 1300, { n: w3 }, { n: oben }, "AshSchwimmTief");
+    await call("break_pins", { output_pin: pin(jess, "out", 0), input_pin: nach });
+    const w1 = await weiche(1400, 600, { n: w2 }, { n: jess, p: ji.output_pins[0].name }, "AshSchwimmAn");
+    await call("connect_pins", { output_pin: pin(w1, "out", 0), input_pin: nach });
+    console.log("ASH-BEW schwimmen: Weiche hinter der Jess-Schicht eingebaut");
+  }
+  console.log("ASH-BEW schwimmen compile", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })).slice(0, 400));
+}
+
 // Banditen wehrlos (Handtest 2 Task 9b): schreibt NUR SpieleZeile, WehrlosPruefen/-Schleife/-Ende und FleeTick in AC_AshBandit – die Texte
 // stehen in Tools/add_bandit.mjs (Quelle; ein kompletter Lauf dort würde spätere Änderungen an der Komponente überschreiben)
 if (step === "bandit_wehrlos") {

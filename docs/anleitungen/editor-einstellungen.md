@@ -1578,6 +1578,28 @@ vor allem bei vielen Gegnern“): **halbe Stärke** (`KOPF_STAERKE` 0,5 in beweg
   in `ABP_AshFigur` (`Tools/bewegung_abp.mjs kopf_blick`).
 - Prüfung `check_gasp_bewegung.py kopf_bew` (Schulter-Sicht, Bandit 3 m links vorn → Kopf −19°, ohne Ziel 1°).
 
+
+### 44.3 Schwimmen mit Easy Swim (15.10.)
+
+S7even 15.10.: **nur Easy Swim** (Alid0n, gekauft), keine Schwimm-Animationen aus anderen Paketen. Die Easy-Swim-*Komponente* ist
+**nicht** eingebaut – Spielablauf (Ausdauer, Luft, Nässe, Kälte) bleibt `AC_AshWater`/`BP_AshWaterVolume`.
+
+- **Woher:** Lager `/Game/Vendor/EasySwim` → Ash `Content/Vendor/EasySwim` (nur `Animations` + Übungsfigur, von Git ignoriert wie alle
+  Vendor-Pakete). Umgerechnet aufs MetaHuman nach `Characters/Animations/Bewegung/MH/*_MH` (24 Animationen, alle auf der Stelle, dazu
+  `BS_SwimLocked_MH`, `BS_Swim_MH`, `BS_VerticalSwim_MH`): `Tools/bewegung_setup.py easyswim` (darf erneut laufen, rechnet nur Fehlendes).
+- **Weiche:** `ABP_AshFigur` → AnimGraph, **hinter** der Jess-Schicht (die alte Jess-Schwimm-Zustandsmaschine läuft noch, wird aber
+  überdeckt): `AshSchwimmAn` ? (`AshSchwimmTief` ? (`AshSchwimmSenkrecht` ? BS_VerticalSwim : BS_Swim) : BS_SwimLocked) : bisher.
+  Überblendzeit 0,3 s an allen drei Weichen. Bauen: `node Tools/bewegung_abp.mjs schwimmen`.
+- **Werte** (Funktion `AshSchwimmUpdate`, jedes Bild nach `AshBlickUpdate`, jeder Rechner selbst):
+  - *An* = schwimmt + lebt + **keine Montage** (Tod im Wasser `AM_Jess_Swim_Death_MH` und Handlungen bleiben sichtbar).
+  - *Tief* = Strahl vom Kopf (+15 cm) nach oben trifft eine Wasserfläche (Kanal WaterTrace) = Kopf mindestens 15 cm unter Wasser.
+  - *Tempo* = an der Oberfläche nur waagerecht (Wippen zählt nicht), unter Wasser das ganze; Raster 0–400 (200 = normal, 400 = schnell).
+  - *Senkrecht* = steigt/sinkt steil (|Steiggeschwindigkeit| > 60 % des Tempos, ab 60 cm/s); *Winkel* = Steigwinkel + 77
+    (0 = senkrecht runter, 77 = geradeaus, 154 = senkrecht hoch).
+- **Feinstellen:** Raster-Proben im Blend-Space-Editor der drei `BS_*_MH` (nach Python-Änderungen Editor öffnen/speichern, sonst
+  wirkt es nicht); Schwellen in `Tools/bewegung_abp.mjs` Schritt `schwimmen`.
+- **Prüfung:** `check_gasp_bewegung.py schwimmen_bew` (Treiben, vorwärts, unter Wasser, Land) und `wasser_neu_bew`.
+- **Noch nicht:** Sprünge ins Wasser (7 Easy-Swim-Sprünge liegen umgerechnet bereit), Ausstieg am Rand (Kapitel Klettern).
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

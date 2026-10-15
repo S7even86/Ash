@@ -30,5 +30,9 @@ async function zeig(n, d, pinName) {
   if (seen.has(n.refPath) || d >= +tiefe) { if (seen.has(n.refPath)) console.log(`${"  ".repeat(d + 1)}(schon gezeigt)`); return; }
   seen.add(n.refPath);
   for (const p of i.input_pins || []) for (const c of p.connected_pins || []) await zeig(c.node, d + 1, p.name);
+  // Zwischenspeicher: Usecachedpose'X' -> dem SaveCachedPose-Knoten mit demselben Namen folgen (15.10.)
+  const cp = (i.type_id || "").match(/Usecachedpose'(.+)'/);
+  if (cp) for (const s of nodes.filter(x => /SaveCachedPose/.test(x.refPath)))
+    if (((await info(s)).type_id || "").includes(`'${cp[1]}'`)) await zeig(s, d + 1, "Speicher");
 }
 await zeig(root, 0, "");

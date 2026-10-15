@@ -2502,6 +2502,60 @@ if PART == "free100":
         out.append((n, round(seq.get_play_length(), 2), "Wurzelweg", round(d.length(), 1), str(seq.get_editor_property("skeleton").get_name())))
     print(TAG, "free100", out)
 
+# ---- Bewegungs-Runde B, Punkt 7 (S7even 15.10.): Schwimmen NUR aus Easy Swim (gekauft, Alid0n; „keine aus anderen“). Lager
+# /Game/Vendor/EasySwim -> robocopy Animations + ExampleContent/Mannequin (ohne Rigs/Poses) nach Ash/Content/Vendor/EasySwim.
+# Skelett SK_SwimMannequin = UE5-Manny -> Umrechner RTG_AshAuto_Fight_To_MH (wie free100). Alle Sequenzen + die 3 Blend Spaces, Ausgabe MH, _MH.
+ES = "/Game/Vendor/EasySwim/Animations"
+if PART == "easyswim":
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    reg.scan_paths_synchronous([ES, "/Game/Vendor/EasySwim/ExampleContent"], True)
+    data = [a for a in reg.get_assets_by_path(ES, True) if str(a.asset_class_path.asset_name) in ("AnimSequence", "BlendSpace", "BlendSpace1D")]
+    if len(data) < 28:
+        fail(f"nur {len(data)} Easy-Swim-Animationen in Ash (Lager -> robocopy nach Ash/Content/Vendor/EasySwim)")
+    alle = data
+    data = [a for a in data if not eal.does_asset_exist(f"{MH}/{a.asset_name}_MH")]   # erneuter Lauf: nur Fehlendes (sonst _MH1-Doppel)
+    res = [] if not data else unreal.IKRetargetBatchOperation.duplicate_and_retarget(data,
+        unreal.load_asset("/Game/Vendor/EasySwim/ExampleContent/Mannequin/Characters/Mannequins/Meshes/SKM_Manny_Simple"),
+        unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"),
+        unreal.load_asset("/Game/Ash/Characters/Animations/Kampf/RTG_AshAuto_Fight_To_MH"), "", "", "", "_MH", MH, False, False, True)
+    unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    # Blend Spaces, die ohne ihre Animationen umgerechnet wurden (BS_VerticalSwim im 2. Lauf), zeigen noch auf Manny -> auf _MH umhängen;
+    # Raster-Tabelle rechnet nur der Blend-Space-Editor neu (blendspace-python-falle): öffnen, speichern, schließen
+    aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+    for d in alle:
+        bs = unreal.load_asset(f"{MH}/{d.asset_name}_MH")
+        if not isinstance(bs, unreal.BlendSpace):
+            continue
+        smp = list(bs.get_editor_property("sample_data"))
+        alt = [x for x in smp if not x.get_editor_property("animation").get_name().endswith("_MH")]
+        for x in alt:
+            x.set_editor_property("animation", unreal.load_asset(f"{MH}/{x.get_editor_property('animation').get_name()}_MH"))
+        if alt:
+            bs.set_editor_property("sample_data", smp)
+            aes.open_editor_for_assets([bs])
+            eal.save_loaded_asset(bs, only_if_is_dirty=False)
+            aes.close_all_editors_for_asset(bs)
+            print(TAG, "easyswim umgehängt", bs.get_name(), len(alt))
+    AL = unreal.AnimationLibrary
+    out = []
+    for d in alle:
+        n = str(d.asset_name) + "_MH"
+        a = unreal.load_asset(f"{MH}/{n}")
+        if not a:
+            out.append((n, "FEHLT"))
+        elif isinstance(a, unreal.AnimSequence):
+            f = AL.get_num_frames(a)
+            w = AL.get_bone_pose_for_frame(a, "root", f, False).translation - AL.get_bone_pose_for_frame(a, "root", 0, False).translation
+            out.append((n, round(a.get_play_length(), 2), "Wurzel", [round(w.x), round(w.y), round(w.z)], a.get_editor_property("enable_root_motion")))
+        else:
+            ps = a.get_editor_property("blend_parameters")
+            out.append((n, [(str(p.get_editor_property("display_name")), p.get_editor_property("min"), p.get_editor_property("max")) for p in ps][:2],
+                        [(str(sm.get_editor_property("animation").get_name()) if sm.get_editor_property("animation") else None,
+                          [round(sm.get_editor_property("sample_value").x), round(sm.get_editor_property("sample_value").y)])
+                         for sm in a.get_editor_property("sample_data")]))
+    for o_ in out:
+        print(TAG, "easyswim", o_)
+
 # Zeilen der ersten Runde (S7even 15.10.: Essen, Trinken, Ufer, Aufheben – Aufheben = HarvestGroundItem): Name -> (Animation, Kanal, Tempo,
 # Wirk-Marke ja/nein). Oberkörper = man läuft weiter; DefaultSlot = ganzer Körper, kurz stehen. Abspielen: BFL_AshWorld.AshHandlung
 # (add_handlungen.mjs); Essen/Trinken laufen über ESRPGs Gegenstands-Nutzung (Use_Food/Use_Drink, Wirkung an BP_Notify_ItemUsed).
