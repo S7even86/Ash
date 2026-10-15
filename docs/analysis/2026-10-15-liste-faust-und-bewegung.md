@@ -12,10 +12,10 @@ Danach: Kapitel-Abschluss (Anleitung §43 durchsehen, unabhängige Gesamtprüfun
 
 ## B. Bewegungs-Runde – eigenes Kapitel danach
 5. **Kopf schaut hin** – Kopf dreht zu nahen Personen/Dingen.
-6. **Zustands-Haltungen** – müde (wenig Ausdauer), verletzt/humpeln (wenig Leben), frieren (Kälte, Temperatur-System).
+6. ➜ **Zustands-Haltungen** – S7even 15.10.: eigenes Kapitel `docs/analysis/2026-10-15-kapitel-zustands-haltungen.md` (müde → Ausdauer-Management, kalt → Wetter, verletzt → Verletzungen)
 7. **Schwimmen fertig** – Auswahl auf der Lager-Karte L_Sichtung_5_Schwimmen (S1–S50, docs/reference/schwimm-sichtung.md);
    Ein-/Ausstieg fehlt in allen Paketen.
-8. **Handlungen aus Free100Animations** – Aufheben, Truhe/Tür, Essen/Trinken, Feuer, … (Lager, MIT/frei; Wurzelweg prüfen,
+8. ✅ **Handlungen aus Free100Animations** – Aufheben, Truhe/Tür, Essen/Trinken, Feuer, … (Lager, MIT/frei; Wurzelweg prüfen,
    Standard-Umrechner auf MetaHuman).
 9. **Klettern und Überspringen** – GASP-Traversal (Spike-Kandidat seit Paket 7).
 
