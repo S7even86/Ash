@@ -23,7 +23,7 @@ if RANGE:   # Review 05.10.: Abschnitte sind verschieden lang (seg_end), Nummer 
     raise RuntimeError("Teilbereich [von bis] geht seit den angepassten Abschnittslaengen nicht mehr - ganzen Fluss neu setzen (ohne von/bis)")
 SEG, OVER, MAX_WIDTH, EXTRA_DEPTH = 2000.0, 300.0, 2000.0, 50.0     # cm
 SWIM_SINK = 12.0     # cm: Physics Volume endet so weit unter dem Spiegel -> Figur liegt beim Schwimmen tiefer im Wasser (05.10.)
-FLUID_FRICTION = 3.0   # S7even 15.10. „Auftrieb sehr stark“: Reibung bremst das Aufsteigen (bewegung_setup.py wasser_reibung)
+FLUID_FRICTION = 12.0   # S7even 15.10. „Auftrieb sehr stark“: Reibung bremst das Aufsteigen (bewegung_setup.py wasser_reibung)
 W = unreal.SplineCoordinateSpace.WORLD
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

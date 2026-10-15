@@ -1601,9 +1601,10 @@ S7even 15.10.: **nur Easy Swim** (Alid0n, gekauft), keine Schwimm-Animationen au
 - **Prüfung:** `check_gasp_bewegung.py schwimmen_bew` (Treiben, vorwärts, unter Wasser, Land) und `wasser_neu_bew`.
 - **Auftrieb/Aufsteigen (S7even 15.10. „Auftrieb sehr stark“):** Auftrieb der Figur bleibt **1,5** (er bestimmt auch die Schwimmhöhe:
   eingetaucht = 1/Auftrieb; 1,1 und 1,25 ließen den Kopf unter Wasser). Gebremst wird über die **Reibung der Schwimm-Volumen**
-  (*Fluid Friction* **3**, vorher 0,3): Aufsteigen ~1,1 statt 2,9 m/s, Abtauchen mit Strg bis ~1,5 m (12 bremste auch das Abtauchen
-  ganz aus; 2 taucht tiefer, steigt aber fast so schnell wie früher). Bei gehaltener Strg-Taste treibt die Figur nach ~1 s wieder etwas
-  hoch – war mit ESRPG-Werten schon so (Auftrieb tief unten stärker als der Tauchschub). Einstellen: Schwimm-Volumen (`…_PV`, Kennzeichen
+  (*Fluid Friction* **12**, vorher 0,3): Aufsteigen ~1,3 statt 2,9 m/s, kein Überschießen. Damit Strg trotzdem taucht und **unten
+  hält** (S7even 15.10.), gibt `AshGASPMove` (BP_AshPlayerCharacter, jedes Bild) im Wasser **Beschleunigung 1600** statt 800 – mit 800
+  war ESRPGs Tauchschub schwächer als der Auftrieb (Figur blieb stehen und stieg). Abtauchen 1,4 m/s bis zum Grund.
+  Einstellen: Schwimm-Volumen (`…_PV`, Kennzeichen
   AshWater) → Details → *Fluid Friction*, oder `Tools/bewegung_setup.py wasser_reibung [Wert]` (offene Karte); Neubau-Skripte
   `build_water_volumes.py`/`setup_water_test.py` nutzen `FLUID_FRICTION`. Kein Bremsen ohne Eingabe (*Braking Deceleration Swimming* 700
   ließ die Figur 35 cm unter der Oberfläche hängen).

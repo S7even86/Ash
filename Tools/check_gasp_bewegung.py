@@ -592,6 +592,20 @@ def schwimm_werte(label):
     hit = unreal.SystemLibrary.line_trace_single(world(), kopf + unreal.Vector(0, 0, 500), kopf - unreal.Vector(0, 0, 500),
                                                  unreal.TraceTypeQuery.ECC_WATER_TRACE, False, [], unreal.DrawDebugTrace.NONE, True)
     w["KopfUnter"] = (hit.to_tuple()[4].z - kopf.z) if hit else -999.0
+    # Kapsel-Unterkante über dem Boden (Strahl nach unten, Sicht-Kanal, Wasser/Figuren ausgenommen); vz = Steiggeschwindigkeit
+    p_ = pawn()
+    loc = p_.get_actor_location()
+    halb = p_.get_editor_property("capsule_component").get_scaled_capsule_half_height()
+    water = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume").generated_class()
+    skip = list(unreal.GameplayStatics.get_all_actors_of_class(world(), water)) + list(unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character))
+    bh = unreal.SystemLibrary.line_trace_single(world(), loc, loc - unreal.Vector(0, 0, 2000), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, skip,
+                                                unreal.DrawDebugTrace.NONE, True)
+    w["Boden"] = (loc.z - halb - bh.to_tuple()[4].z) if bh else -1.0
+    w["vz"] = p_.get_velocity().z
+    cm = p_.get_editor_property("character_movement")
+    pv = cm.get_physics_volume()
+    print(f"{TAG}   {label}: Boden {w['Boden']:.0f} cm, vz {w['vz']:.0f}, MaxSwim {cm.get_editor_property('max_swim_speed'):.0f}, "
+          f"Beschl {cm.get_current_acceleration()}, Volumen {pv.get_actor_label() if pv else None}, Modus {cm.movement_mode}")
     print(f"{TAG} {label}: " + ", ".join(f"{k} {v:.0f}" if isinstance(v, float) else f"{k} {v}" for k, v in w.items()))
     return w
 

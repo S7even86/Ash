@@ -164,6 +164,9 @@ async function abp2() {
 // AshGASPRotationMode für GASPs Gehirn: 0 Laufrichtung, 1 Strafe, 2 Zielen. Körper rechnet nach der Puppe (Messung 11.10.).
 const CHAR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
 async function drehung() {
+  // 15.10.: VERALTET – kennt noch die GASP-Puppe; leerte AshGASPMove beim Neuschreiben. Mehrere Skripte bauen an AshGASPMove
+  // (add_kampf drehung/drehung2, AshKomboLenken, Wasser-Beschleunigung) -> nicht neu schreiben, gezielt ändern.
+  throw new Error("drehung ist veraltet und würde AshGASPMove leeren – nicht mehr verwenden");
   const blueprint = { refPath: CHAR };
   if (!(await call("list_variables", { blueprint })).includes("AshGASPRotationMode"))
     await call("add_variable", { blueprint, name: "AshGASPRotationMode", type_name: "byte" });
@@ -188,7 +191,9 @@ async function drehung() {
         (Class|CharacterMovementComponent|SetRotationRate "0.000000,200.000000,0.000000" cmc)
         (else
           (Class|CharacterMovementComponent|SetRotationRate "0.000000,540.000000,0.000000" cmc)))))
-  (Class|CharacterMovementComponent|SetMaxAcceleration 800.0 cmc)
+  ; S7even 15.10. „Strg soll mich unten halten“: im Wasser 1600 – mit 800 war der Tauchschub (ESRPG AddMovementInput 0,0,-1) schwächer
+  ; als der Auftrieb ganz unter Wasser (1,5 x Schwerkraft 1,75 = ~860 cm/s²), die Figur blieb stehen und stieg
+  (Class|CharacterMovementComponent|SetMaxAcceleration (select (Movement|IsSwimming :self cmc) 1600.0 800.0) cmc)
   (Class|CharacterMovementComponent|SetGroundFriction 5.0 cmc)
   (Class|CharacterMovementComponent|SetBrakingDecelerationWalking (select (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cmc)) 0.0) 500.0 2000.0) cmc))` });
   const graph = { refPath: `${CHAR}:EventGraph` };
