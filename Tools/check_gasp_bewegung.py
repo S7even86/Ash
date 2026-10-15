@@ -1792,14 +1792,28 @@ if PART == "faust_lauf_weit_bew":
 
 
 # ---- Kamera-Stoß beim eigenen Treffer (Wumms-Plan Task 2, S7even 14.10.): Jab auf die Puppe -> Kamera stößt >= 8 cm vor, danach zurück
-def k_stoss_start(schwer):
+def k_stoss_ziel():
+    # echter Bandit (die Kampf-Puppen sind ESRPG-Figuren ohne Ash-Treffer-Haken); KI bleibt an (angehalten stand er auf MOVE_None)
+    z = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character) if a.get_actor_label() == "Kampf_Bandit_A")
+    z.call_method("ChangeHealth", (1000.0, False, None))
+    return z
+
+
+def k_stoss_start(schwer, wumms=True):
     def fn():
         k_vor_puppe()
-        pl, pu = pawn(), k_puppe()
+        pawn().call_method("AshWumms", (wumms,))
+        pl, pu = pawn(), k_stoss_ziel()
         d = pu.get_actor_location() - pl.get_actor_location()
         d.z = 0.0
         pl.set_actor_location(pu.get_actor_location() - d.normal() * 110.0 + unreal.Vector(0, 0, 5), False, True)
-        st["ks_st"] = {"hp": pu.get_editor_property("Health"), "log": [], "t0": unreal.GameplayStatics.get_time_seconds(world()), "schwer": schwer}
+        rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=unreal.MathLibrary.make_rot_from_x(d).yaw)
+        pl.get_controller().set_control_rotation(rot)
+        pl.set_actor_rotation(rot, False)
+        st["ks_umkreis"] = {a.get_actor_label(): (a.get_editor_property("Health"), a.get_actor_location()) for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character)
+                            if a != pl and (a.get_actor_location() - pl.get_actor_location()).length() < 500.0}
+        st["ks_st"] = {"hp": pu.get_editor_property("Health"), "log": [], "t0": unreal.GameplayStatics.get_time_seconds(world()), "schwer": schwer,
+                       "wumms": wumms, "orte": []}
         k_bt().call_method("Schwer" if schwer else "Leicht")
     return fn
 
@@ -1808,10 +1822,14 @@ def k_stoss_probe():
     ks = st.get("ks_st")
     if not ks:
         return
-    pl, pu = pawn(), k_puppe()
+    pl, pu = pawn(), k_stoss_ziel()
     pcm = unreal.GameplayStatics.get_player_camera_manager(world(), 0)
     cam = pl.get_component_by_class(unreal.CameraComponent)
     vor = unreal.MathLibrary.get_forward_vector(pcm.get_camera_rotation())
+    ks["orte"].append(pu.get_actor_location())
+    cm = pu.get_editor_property("character_movement")
+    ks.setdefault("zustand", []).append((round(unreal.GameplayStatics.get_time_seconds(world()) - ks["t0"], 2), pu.get_editor_property("IsBlocking"),
+                                         round(pu.get_velocity().length()), str(cm.movement_mode).split(".")[-1][:8] if cm else None))
     ks["log"].append((round(unreal.GameplayStatics.get_time_seconds(world()) - ks["t0"], 2), pu.get_editor_property("Health"),
                       round((pcm.get_camera_location() - cam.get_world_location()).dot(vor), 1)))
 
@@ -1819,14 +1837,41 @@ def k_stoss_probe():
 def k_stoss_soll():
     ks = st.pop("ks_st")
     log = ks["log"]
-    treffer = next((t for t, hp, _ in log if hp < ks["hp"] - 0.1), None)
-    name = "Fronttritt" if ks["schwer"] else "Jab"
+    # Treffer-Zeitpunkt: Leben sinkt – oder (eingefrorene Test-Banditen im Prüf-Aufbau nehmen keinen Schaden) Ziel rutscht / Kamera stößt
+    treffer = next((t for (t, hp, v), o in zip(log, ks["orte"]) if hp < ks["hp"] - 0.1 or v > 1.0 or (o - ks["orte"][0]).length() > 2.0), None)
+    name = ("Fronttritt" if ks["schwer"] else "Jab") + ("" if ks["wumms"] else " (Wumms aus)")
+    if treffer is None and not ks["wumms"]:
+        # Wumms aus: kein Rutschen, kein Kamera-Stoß – genau das, woran der Treffer sonst erkannt wird
+        print(f"{TAG} Kamera-Stoß {name}: nichts bewegt, Kamera ruhig (Kamera max {max((v for _, _, v in log), default=0):.1f} cm)")
+        pawn().call_method("AshWumms", (True,))
+        return
     if treffer is None:
-        err(f"Kamera-Stoß {name}: Puppe nicht getroffen (Leben {ks['hp']:.0f} -> {log[-1][1] if log else '?'})")
+        z = k_stoss_ziel()
+        for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character):
+            if a.get_actor_label() in st.get("ks_umkreis", {}):
+                h0, o0 = st["ks_umkreis"][a.get_actor_label()]
+                print(f"{TAG} Umkreis {a.get_actor_label()} ({a.get_class().get_name()}): Leben {h0:.0f} -> {a.get_editor_property('Health'):.0f}, bewegt {(a.get_actor_location() - o0).length():.0f} cm")
+        d = ks["orte"][-1] - ks["orte"][0] if ks["orte"] else unreal.Vector()
+        print(f"{TAG} Zustand Ziel (t, blockt, Tempo, Modus): {[z_ for z_ in ks.get('zustand', []) if 0.3 <= z_[0] <= 0.9]}")
+        err(f"Kamera-Stoß {name}: Ziel nicht getroffen (Leben {ks['hp']:.0f} -> {log[-1][1] if log else '?'}, blockt {z.get_editor_property('IsBlocking')}, "
+            f"kann Schaden nehmen {z.get_editor_property('bCanBeDamaged')}, gerutscht {(d.x * d.x + d.y * d.y) ** 0.5:.0f} cm, "
+            f"Abstand {(z.get_actor_location() - pawn().get_actor_location()).length():.0f} cm, Kamera max {max((v for _, _, v in log), default=0):.1f})")
         return
     spitze = max(v for t, _, v in log if treffer - 0.05 <= t <= treffer + 0.3)
     danach = max(abs(v) for t, _, v in log if t >= treffer + 0.5) if any(t >= treffer + 0.5 for t, _, _ in log) else None
-    print(f"{TAG} Kamera-Stoß {name}: Treffer bei {treffer:.2f} s, Kamera vor um {spitze:.1f} cm, 0,5 s danach {danach} cm, Verlauf {log[:30:2]}")
+    # Rückstoß (Wumms Task 1): Weg der Puppe vom Treffer bis zum Ende der Messung (waagrecht)
+    i0 = next(i for i, (t, hp, _) in enumerate(log) if t == treffer)
+    d = ks["orte"][-1] - ks["orte"][max(0, i0 - 1)]
+    weg = (d.x * d.x + d.y * d.y) ** 0.5
+    st.setdefault("rueck", {})[name] = weg
+    print(f"{TAG} Kamera-Stoß {name}: Treffer bei {treffer:.2f} s, Kamera vor um {spitze:.1f} cm, 0,5 s danach {danach} cm, Puppe rutscht {weg:.0f} cm, Verlauf {log[:30:2]}")
+    if not ks["wumms"]:
+        if spitze > 1.0 or weg > 5.0:
+            err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte beides 0 sein")
+        pawn().call_method("AshWumms", (True,))
+        return
+    if weg < (15.0 if not ks["schwer"] else 40.0):
+        err(f"Rückstoß {name}: Puppe nur {weg:.0f} cm weg (erwartet >= {15 if not ks['schwer'] else 40} cm)")
     if spitze < (14.0 if ks["schwer"] else 8.0):
         err(f"Kamera-Stoß {name}: nur {spitze:.1f} cm (erwartet >= {14 if ks['schwer'] else 8} cm)")
     if danach is None or danach > 1.0:
@@ -1835,7 +1880,8 @@ def k_stoss_soll():
 
 if PART == "kamera_stoss_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_stoss_start(False))] + [(7.0 + i / 60.0, k_stoss_probe) for i in range(1, 100)] + [(8.7, k_stoss_soll)]
-    STEPS += [(9.5, k_stoss_start(True))] + [(9.5 + i / 60.0, k_stoss_probe) for i in range(1, 110)] + [(11.4, k_stoss_soll), (11.6, None)]
+    STEPS += [(9.5, k_stoss_start(True))] + [(9.5 + i / 60.0, k_stoss_probe) for i in range(1, 110)] + [(11.4, k_stoss_soll)]
+    STEPS += [(12.0, k_stoss_start(False, False))] + [(12.0 + i / 60.0, k_stoss_probe) for i in range(1, 100)] + [(13.7, k_stoss_soll), (13.9, None)]
 
 
 if PART == "faust_kombo_bew":   # Kampf Task 2: L1-L4 mit Puffer, Einzelschlag endet, kein Schlag in der Rolle/ohne Ausdauer, Lauf-Angriff -> L2, Abbruch-Punkt, Strg duckt nicht

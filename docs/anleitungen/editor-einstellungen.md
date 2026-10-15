@@ -1385,6 +1385,19 @@ Konter 20 cm; hin und zurück in 0,28 s.
 - Abgespielt wird er in `BP_AshPlayerCharacter` → Funktion `AshSchadenMal` (bei jedem Treffer auf eine Figur, Server → nur
   dein Bildschirm).
 
+### 43.12 Rückstoß der Gegner und Wumms-Schalter (15.10.)
+
+Triffst du einen Banditen (auch den Übungs-Banditen) oder Wolf, rutscht er in 0,3 s vom Treffer weg – weich auslaufend, an einer
+Wand bleibt er stehen. Weite = **Grundwert × Schadens-Faktor**: Jab 40 cm, Superman-Punch 52 cm, Tritte 72 cm, Konter 80 cm.
+(Die Kampf-Puppen sind einfache ESRPG-Figuren – die rutschen nicht.)
+
+- **Grundwert:** `BP_AshPlayerCharacter` → *Class Defaults* → Kategorie *Ash|Combat* → **AshRueckstoss** (40 = cm beim Jab, 0 = aus).
+- **Vergleichs-Schalter** für Rückstoß **und** Kamera-Stoß zusammen: Konsole (^) → `ke * AshWumms 0` (aus) / `ke * AshWumms 1` (an).
+  Im Blueprint: *AshWummsAn*.
+- Technik: `BFL_AshWorld.AshRueckstoss` (aus dem Treffer-Haken *CheckBlocking* von Bandit und Wolf) → `AC_AshKampf.RueckstossStarten`
+  schiebt das Ziel selbst (ein Physik-Stoß wurde von ESRPGs Treffer-Reaktion sofort gelöscht). Bau: `Tools/add_kampf.mjs rueckstoss`,
+  Werte: `Tools/rueckstoss_setup.py`.
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.

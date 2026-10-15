@@ -34,8 +34,8 @@ async function writeFn(bp, name, params, code) {
   if ((await graphNames(bp)).includes(name)) {
     for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   } else {
-    const g = await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
-    for (const [pn, pt, dir] of params) await call("add_function_param", { graph: g, param_name: pn, param_type: pt, input_param: dir !== "out" });
+    await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });   // Rückgabe ist bei TRASH-Meldungen kein Graph
+    for (const [pn, pt, dir] of params) await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param: dir !== "out" });
   }
   await call("write_graph_dsl", { graph, code });
   console.log(`ASH-KAMPF Funktion ${short(bp)}.${name} geschrieben`);
@@ -295,15 +295,22 @@ if (STEPS.includes("schaden")) {
   // Wumms-Plan Task 2 (S7even 14.10. „Kamera-Schub beim Treffer“): GetBaseDamage läuft je Treffer auf eine Figur (ESRPG
   // TraceDealDamage_Server, nur Server) -> Kamera-Stoß BP_AshTrefferStoss (Tools/kamera_stoss.py) als Client-RPC nur beim
   // Angreifer, Stärke = Schadens-Faktor (Tritte/Konter stoßen stärker).
+  await ensureVars(CH, [["AshWummsAn", "bool", { category: "Ash|Combat" }], ["AshRueckstoss", "float", { category: "Ash|Combat" }]]);
+  await compile(CH, false);
+  await writeFn(CH, "AshTrefferStoss", [["Faktor", "float"]], `(fn AshTrefferStoss (Faktor)
+  (if (Variables|Ash|Combat|GetAshWummsAn)
+    (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController)
+      (:then
+        (bind pc (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController)))
+        (Game|Feedback|ClientStartCameraShake :self pc :Shake "/Game/Ash/Systems/Camera/BP_AshTrefferStoss.BP_AshTrefferStoss_C" :Scale Faktor))
+      (:CastFailed))))`);
   await writeFn(CH, "AshSchadenMal", [["Wert", "float"], ["Ergebnis", "float", "out"]], `(fn AshSchadenMal (Wert)
   (bind f (Class|ACAshKampf|GetAshSchadenFaktor :self (Variables|Default|GetAshKampf)))
-  (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController)
-    (:then
-      (bind pc (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController)))
-      (Game|Feedback|ClientStartCameraShake :self pc :Shake "/Game/Ash/Systems/Camera/BP_AshTrefferStoss.BP_AshTrefferStoss_C" :Scale f)
-      (return (* Wert f)))
-    (:CastFailed
-      (return (* Wert f)))))`);
+  (CallFunction|AshTrefferStoss :Faktor f)
+  (return (* Wert f)))`);
+  // Vergleichs-Schalter (Wumms-Plan): Konsole „ke * AshWumms 0|1“ – Rückstoß und Kamera-Stoß aus/an (wirkt auf dem Rechner, der trifft)
+  await writeFn(CH, "AshWumms", [["An", "bool"]], `(fn AshWumms (An)
+  (Variables|Ash|Combat|SetAshWummsAn An))`);
   await compile(CH, false);
   if (!(await graphNames(CH)).includes("GetBaseDamage")) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: "GetBaseDamage" });
   const graph = { refPath: `${CH}:GetBaseDamage` };
@@ -547,4 +554,91 @@ if (STEPS.includes("drehung2")) {
     console.log("ASH-KAMPF drehung2: AshGASPMove fragt MitKamera");
   }
   await compile(CH, false);
+}
+
+if (STEPS.includes("rueckstoss")) {
+  // Wumms-Plan Task 1, Weg 1 (S7even 15.10.: „Schub per Physik, alternativ Animationen mit Rückwärtsweg“): getroffene Gegner
+  // rutschen vom Spieler weg. Erst LaunchCharacter – wirkte nicht (Handtest 15.10.: Bandit rutscht nicht; ESRPG stoppt beim Treffer
+  // die Bewegung, das löscht den Stoß). Darum schiebt das Kampf-Bauteil des Angreifers das Ziel 0,3 s lang selbst (mit Wand-
+  // Prüfung, weich auslaufend): Weite = AshRueckstoss (Spieler, cm) × Schadens-Faktor des Schlags. Nur Spieler als Angreifer, nur
+  // mit AshWummsAn. Aufruf vorn im Treffer-Haken CheckBlocking von Bandit (auch Übungs-Bandit) und Wolf – per Knoten eingefügt,
+  // add_bandit/add_wolf bleiben unberührt (nach deren Neulauf diesen Schritt wiederholen). Opfer = HitActor aus HitInfo.
+  // ponytail: ein Ziel je Angreifer gleichzeitig (der letzte Treffer gewinnt) – Liste, falls Flächenschläge kommen.
+  await ensureVars(K, [["RueckZiel", { class: "/Script/Engine.Actor" }], ["RueckVon", { refPath: "/Script/CoreUObject.Vector" }],
+    ["RueckNach", { refPath: "/Script/CoreUObject.Vector" }], ["RueckAb", "float"]]);
+  if (!(await graphNames(K)).includes("RueckstossStarten")) {
+    await call("add_function_graph", { blueprint: { refPath: K }, graph_name: "RueckstossStarten" });
+    const g = { refPath: `${K}:RueckstossStarten` };
+    await call("add_object_function_param", { graph: g, param_name: "Ziel", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+    await call("add_function_param", { graph: g, param_name: "Weite", param_type: "float", input_param: true });
+  }
+  await compile(K, false);
+  await writeFn(K, "RueckstossStarten", [], `(fn RueckstossStarten (Ziel Weite)
+  (bind von (Transformation|GetActorLocation :self Ziel))
+  (bind weg (- von (Transformation|GetActorLocation :self (Components|GetOwner))))
+  (bind richt (Math|Vector|Normalize (Math|Vector|MakeVector (.x weg) (.y weg) 0.0)))
+  (Variables|Default|SetRueckZiel Ziel)
+  (Variables|Default|SetRueckVon von)
+  (Variables|Default|SetRueckNach (+ von (* richt Weite)))
+  (Variables|Default|SetRueckAb (Utilities|Time|GetGameTimeinSeconds))
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "RueckstossTick" :Time 0.016 :bLooping true))`);
+  await writeFn(K, "RueckstossTick", [], `(fn RueckstossTick ()
+  ; 0,3 s, weich auslaufend (1 - (1-a)²); Höhe folgt dem Ziel (Boden), Wand stoppt (Sweep)
+  (bind a (Math|Float|Clamp(Float) (/ (- (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetRueckAb)) 0.3) 0.0 1.0))
+  (bind e (- 1.0 (* (- 1.0 a) (- 1.0 a))))
+  (Utilities|IsValid (Variables|Default|GetRueckZiel)
+    (:"Is Valid"
+      (bind z (Variables|Default|GetRueckZiel))
+      (bind p (Math|Vector|Lerp(Vector) (Variables|Default|GetRueckVon) (Variables|Default|GetRueckNach) e))
+      (Transformation|SetActorLocation :self z :NewLocation (Math|Vector|MakeVector (.x p) (.y p) (.z (Transformation|GetActorLocation :self z))) :bSweep true :bTeleport false)
+      (if (>= a 1.0)
+        (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "RueckstossTick")))
+    (:"Is Not Valid"
+      (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "RueckstossTick"))))`);
+  await compile(K, false);
+  const BFL = "/Game/Ash/Core/BFL_AshWorld.BFL_AshWorld";
+  if (!(await graphNames(BFL)).includes("AshRueckstoss")) {
+    await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshRueckstoss" });
+    const g = { refPath: `${BFL}:AshRueckstoss` };
+    await call("add_object_function_param", { graph: g, param_name: "DamageCauser", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+    await call("add_struct_function_param", { graph: g, param_name: "HitInfo", struct_type: { refPath: "/Script/Engine.HitResult" }, input_param: true });
+  }
+  await writeFn(BFL, "AshRueckstoss", [], `(fn AshRueckstoss (DamageCauser HitInfo)
+  (bind (b0 b1 t d hloc ip n inn pm ziel) (Collision|BreakHitResult HitInfo))
+  (Utilities|Casting|CastToBP_AshPlayerCharacter :Object DamageCauser
+    (:then
+      (bind p (Utilities|Casting|CastToBP_AshPlayerCharacter :Object DamageCauser))
+      (Utilities|Casting|CastToCharacter :Object ziel
+        (:then
+          (bind z (Utilities|Casting|CastToCharacter :Object ziel))
+          (bind kampf (Class|BPAshPlayerCharacter|GetAshKampf :self p))
+          (if (Class|BPAshPlayerCharacter|GetAshWummsAn :self p)
+            (Class|ACAshKampf|RueckstossStarten :self kampf :Ziel z :Weite (* (Class|BPAshPlayerCharacter|GetAshRueckstoss :self p) (Class|ACAshKampf|GetAshSchadenFaktor :self kampf)))))
+        (:CastFailed)))
+    (:CastFailed)))`);
+  await compile(BFL, false);
+  const EN = "/Game/Ash/Characters/Enemies";
+  for (const bp of [`${EN}/BP_AshEnemy_Bandit_Base.BP_AshEnemy_Bandit_Base`, `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf`]) {
+    const graph = { refPath: `${bp}:CheckBlocking` };
+    const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+    const nodes = [];
+    for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+    if (nodes.find(([, i]) => /AshRueckstoss/.test(i.type_id ?? ""))) { console.log(`ASH-KAMPF ${short(bp)}: Rückstoß schon eingehängt`); continue; }
+    const [entry, ei] = nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
+    const thenPin = ei.output_pins.find(p => p.name === "then");
+    const erster = (thenPin.connected_pins ?? [])[0];
+    if (!erster) throw new Error(`${short(bp)}: Eingang hat keinen Folgeknoten ${JSON.stringify(thenPin)}`);
+    const n = await call("create_node", { graph, type_id: "Class|BFLAshWorld|AshRueckstoss", pos: { x: 200, y: -250 } });
+    const ni = await info(n);
+    const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+    const idx = (pins, name) => { const i = pins.findIndex(p => p.name === name); if (i < 0) throw new Error(`Pin ${name} fehlt: ${pins.map(p => p.name)}`); return i; };
+    await call("break_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, "then")), input_pin: erster });
+    await call("connect_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, "then")), input_pin: pin(n, "in", idx(ni.input_pins, "execute")) });
+    await call("connect_pins", { output_pin: pin(n, "out", idx(ni.output_pins, "then")), input_pin: erster });
+    await call("connect_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, "DamageCauser")), input_pin: pin(n, "in", idx(ni.input_pins, "DamageCauser")) });
+    await call("connect_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, "HitInfo")), input_pin: pin(n, "in", idx(ni.input_pins, "HitInfo")) });
+    await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
+    console.log(`ASH-KAMPF ${short(bp)}: Rückstoß vorn in CheckBlocking eingehängt`);
+    console.log((await call("read_graph_dsl", { graph })).split("\n").slice(0, 4).join("\n"));
+  }
 }
