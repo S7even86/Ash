@@ -11,7 +11,7 @@ Auswahl von S7even aus dem Vorschlag „was braucht man noch“ (15.10. abends).
 Danach: Kapitel-Abschluss (Anleitung §43 durchsehen, unabhängige Gesamtprüfung). Koop-Nachweis im Freundes-Test.
 
 ## B. Bewegungs-Runde – eigenes Kapitel danach
-5. **Kopf schaut hin** – Kopf dreht zu nahen Personen/Dingen.
+5. ✅ **Kopf schaut hin** (15.10., §44.2) – Kopf dreht zu nahen Personen/Dingen.
 6. ➜ **Zustands-Haltungen** – S7even 15.10.: eigenes Kapitel `docs/analysis/2026-10-15-kapitel-zustands-haltungen.md` (müde → Ausdauer-Management, kalt → Wetter, verletzt → Verletzungen)
 7. **Schwimmen fertig** – Auswahl auf der Lager-Karte L_Sichtung_5_Schwimmen (S1–S50, docs/reference/schwimm-sichtung.md);
    Ein-/Ausstieg fehlt in allen Paketen.

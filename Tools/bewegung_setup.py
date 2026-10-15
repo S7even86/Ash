@@ -2578,3 +2578,38 @@ if PART == "handlungen":
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, o.getvalue())
     eal.save_loaded_asset(dt, only_if_is_dirty=False)
     print(TAG, "handlungen", out, [z for z in HANDLUNGEN])
+
+# ---- Bewegungs-Runde B Punkt 5 (S7even 15.10.): Kopf schaut hin – Einstellungen des Look-At-Knotens in ABP_AshFigur (Schritt
+# bewegung_abp.mjs kopf_blick baut ihn): Knochen head, Blick-Achse +Y (gemessen: kopf_achse_bew), Grenze KOPF_GRENZE°, Nachziehen;
+# Ziel-Pin LookAtLocation freischalten (Welt-Ort AshBlickZiel). Danach kopf_blick nochmal laufen lassen (verbindet den Pin).
+KOPF_GRENZE = 60.0
+if PART == "kopf_blick":
+    abp = unreal.load_asset(FIGUR)
+    knoten = anim_nodes(abp, unreal.AnimGraphNode_LookAt)
+    if not knoten:
+        fail("kein Look-At-Knoten (erst bewegung_abp.mjs kopf_blick)")
+    for k in knoten:
+        n = k.get_editor_property("node")
+        br = n.get_editor_property("bone_to_modify")
+        br.set_editor_property("bone_name", "head")
+        n.set_editor_property("bone_to_modify", br)
+        ax = n.get_editor_property("look_at_axis")
+        ax.set_editor_property("axis", unreal.Vector(0.0, 1.0, 0.0))
+        n.set_editor_property("look_at_axis", ax)
+        n.set_editor_property("look_at_clamp", KOPF_GRENZE)
+        n.set_editor_property("interpolation_time", 0.2)
+        k.set_editor_property("node", n)
+        pins = k.get_editor_property("show_pin_for_properties")
+        for pp in pins:
+            if str(pp.get_editor_property("property_name")) == "LookAtLocation":
+                pp.set_editor_property("show_pin", True)
+        k.set_editor_property("show_pin_for_properties", pins)
+    try:
+        unreal.BlueprintEditorLibrary.reconstruct_all_nodes(abp)
+    except Exception as e:
+        print(TAG, "reconstruct_all_nodes fehlt:", e)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "kopf_blick", len(knoten), "Knoten,", [(str(p.get_editor_property("property_name")), p.get_editor_property("show_pin"))
+                                              for p in knoten[0].get_editor_property("show_pin_for_properties") if "LookAt" in str(p.get_editor_property("property_name"))])
+

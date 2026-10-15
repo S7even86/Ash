@@ -1144,7 +1144,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend", "kopf_blick"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1666,6 +1666,132 @@ if (step === "sitzen_blend") {
   }
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
   console.log("ASH-BEW sitzen_blend: Sitz-Weichen angepasst:", k);
+}
+// Bewegungs-Runde B Punkt 5 (S7even 15.10.): Kopf schaut hin – Lebewesen im Umkreis 5 m vor der Figur (Kegel ±100°), das von ESRPG
+// anvisierte Interaktions-Ziel hat Vorrang. Jeder Rechner selbst (nur Optik). AshBlickUpdate (nach AshKampfUpdate, jedes Bild): sucht 5×/s,
+// blendet AshBlickAlpha weich zu AshBlickSoll. Aus: Ich-Sicht, Montage, Sitzen, Schwimmen, tot. AnimGraph ganz hinten: Look-At auf head
+// (Ziel Welt AshBlickZiel); Einstellungen des Knotens (Knochen, Achse Y, Grenze 60°): bewegung_setup.py kopf_blick
+if (step === "kopf_blick") {
+  const blueprint = { refPath: FIGUR };
+  const vars = await call("list_variables", { blueprint });
+  if (!vars.includes("AshBlickZiel")) await call("add_struct_variable", { blueprint, name: "AshBlickZiel", struct_type: { refPath: "/Script/CoreUObject.Vector" } });
+  for (const [v, t] of [["AshBlickAlpha", "float"], ["AshBlickSoll", "float"], ["AshBlickTakt", "float"], ["AshBlickBest", "float"], ["AshBlickHat", "bool"]])
+    if (!vars.includes(v)) await call("add_variable", { blueprint, name: v, type_name: t });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const V = n => `(Variables|Default|Get${n})`;
+  const PAWN = "(Animation|TryGetPawnOwner)";
+  const IC = '"/Game/EasySurvivalRPG/Blueprints/Components/BP_InteractionComponent.BP_InteractionComponent_C"';
+  const fns = {
+    AshBlickWesen: `(fn AshBlickWesen ()
+  (bind me (Utilities|Casting|CastToCharacter :Object ${PAWN}))
+  (for c (Actor|GetAllActorsOfClass :ActorClass "/Script/Engine.Character")
+    (bind d (Math|Vector|VectorLength (- (Transformation|GetActorLocation :self c) (Transformation|GetActorLocation :self me))))
+    (if (and (and (!= c me) (< d ${V("AshBlickBest")}))
+             (> (Math|Vector|DotProduct (Math|Vector|Normalize (- (Transformation|GetActorLocation :self c) (Transformation|GetActorLocation :self me))) (Transformation|GetActorForwardVector :self me)) -0.17))
+      (Variables|Default|SetAshBlickBest d)
+      (Variables|Default|SetAshBlickZiel (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self (Utilities|Casting|CastToCharacter :Object c)) :InSocketName "head"))
+      (Variables|Default|SetAshBlickHat true))))`,
+    AshBlickDing: `(fn AshBlickDing ()
+  (bind ic (Utilities|Casting|CastToBP_InteractionComponent :Object (Actor|GetComponentByClass :self ${PAWN} :ComponentClass ${IC})))
+  (Utilities|IsValid (Class|BPInteractionComponent|GetTargetActor :self ic)
+    (:"Is Valid"
+      (Variables|Default|SetAshBlickZiel (Transformation|GetActorLocation :self (Class|BPInteractionComponent|GetTargetActor :self ic)))
+      (Variables|Default|SetAshBlickHat true))
+    (:"Is Not Valid")))`,
+    AshBlickSuchen: `(fn AshBlickSuchen ()
+  (Variables|Default|SetAshBlickTakt 0.0)
+  (Variables|Default|SetAshBlickBest 500.0)
+  (Variables|Default|SetAshBlickHat false)
+  (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${PAWN}
+    (:then
+      (bind me (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${PAWN}))
+      (CallFunction|AshBlickWesen)
+      (CallFunction|AshBlickDing)
+      (Variables|Default|SetAshBlickSoll (select (and ${V("AshBlickHat")}
+        (not (or (or (Class|ACAshCameraMode|GetFirstPerson :self (Class|BPAshPlayerCharacter|GetAshCameraMode :self me)) (Animation|Montage|IsAnyMontagePlaying))
+                 (or ${V("AshSitzAn")} (or (Movement|IsSwimming :self (Class|Character|GetCharacterMovement :self me)) (not (Class|BPCharacterBase|GetIsAlive :self me)))))))
+        1.0 0.0)))
+    (:CastFailed)))`,
+    AshBlickUpdate: `(fn AshBlickUpdate ()
+  (bind dt (Utilities|Time|GetWorldDeltaSeconds))
+  (Variables|Default|SetAshBlickTakt (+ ${V("AshBlickTakt")} dt))
+  (Variables|Default|SetAshBlickAlpha (Math|Interpolation|FInterpTo :Current ${V("AshBlickAlpha")} :Target ${V("AshBlickSoll")} :DeltaTime dt :InterpSpeed 6.0))
+  (if (> ${V("AshBlickTakt")} 0.2)
+    (CallFunction|AshBlickSuchen)))`,
+  };
+  const have = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  for (const name of Object.keys(fns)) if (!have.includes(name)) await call("add_function_graph", { blueprint, graph_name: name });
+  for (const [name, code] of Object.entries(fns)) {
+    const fg = { refPath: `${FIGUR}:${name}` };
+    for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph: fg, code });
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  // jedes Bild nach AshKampfUpdate
+  const eg = { refPath: `${FIGUR}:EventGraph` };
+  if (!(await call("find_nodes", { graph: eg, title: "AshBlickUpdate" })).length) {
+    const ku = (await call("find_nodes", { graph: eg, title: "AshKampfUpdate" }))[0];
+    const kui = await info(ku);
+    const weiter = (kui.output_pins.find(p => p.name === "then").connected_pins ?? [])[0];
+    const bu = await call("create_node", { graph: eg, type_id: "CallFunction|AshBlickUpdate", pos: { x: 1500, y: 0 } });
+    const bui = await info(bu);
+    if (weiter) await call("break_pins", { output_pin: pin(ku, "out", idx(kui.output_pins, "then")), input_pin: weiter });
+    await link(ku, kui, "then", bu, bui, "execute");
+    if (weiter) await call("connect_pins", { output_pin: pin(bu, "out", idx(bui.output_pins, "then")), input_pin: weiter });
+    console.log("ASH-BEW kopf_blick: AshBlickUpdate nach AshKampfUpdate");
+  }
+  // AnimGraph: Look-At zwischen der Hand-IK (Komponenten-Raum) und der Umwandlung zum Ausgang
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const all = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
+  if (all.some(([n]) => /AnimGraphNode_LookAt/.test(n.refPath))) console.log("ASH-BEW kopf_blick: Look-At schon da");
+  else {
+    const [, ri] = all.find(([n]) => /AnimGraphNode_Root_0$/.test(n.refPath));
+    const c2l = ri.input_pins[0].connected_pins[0].node;
+    const c2li = await info(c2l);
+    const vorher = c2li.input_pins[0].connected_pins[0];
+    const make = (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+    const la = await make("Animation|SkeletalControls|LookAt", 1650, 300);
+    const lai = await info(la);
+    console.log("ASH-BEW kopf_blick Pins", lai.input_pins.map(p => p.name).join(", "));
+    const gz = await make("Variables|Default|GetAshBlickZiel", 1450, 450);
+    const ga = await make("Variables|Default|GetAshBlickAlpha", 1450, 520);
+    const gzi = await info(gz), gai = await info(ga);
+    await call("break_pins", { output_pin: vorher, input_pin: pin(c2l, "in", 0) });
+    await call("connect_pins", { output_pin: vorher, input_pin: pin(la, "in", lai.input_pins.findIndex(p => /Pose/.test(p.name))) });
+    await call("connect_pins", { output_pin: pin(la, "out", 0), input_pin: pin(c2l, "in", 0) });
+    const zp = lai.input_pins.find(p => /LookAtLocation/.test(p.name));
+    if (zp) await link(gz, gzi, gzi.output_pins[0].name, la, lai, zp.name);
+    await link(ga, gai, gai.output_pins[0].name, la, lai, lai.input_pins.find(p => /Alpha/.test(p.name)).name);
+    console.log("ASH-BEW kopf_blick: Look-At eingebaut");
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  // Ziel-Pin LookAtLocation: zeigt der Knoten nicht von selbst -> ShowPinForProperties (Objekt-Werkzeug), dann mit AshBlickZiel verbinden
+  const la = (await call("find_nodes", { graph, title: "" })).find(n => /AnimGraphNode_LookAt/.test(n.refPath));
+  let lai = await info(la);
+  if (!lai.input_pins.some(p => p.name === "LookAtLocation")) {
+    const OT = "editor_toolset.toolsets.object.ObjectTools";
+    const v = JSON.parse(await call("get_properties", { instance: la, properties: ["ShowPinForProperties"] }, OT)).ShowPinForProperties;
+    for (const e of v) if (e.propertyName === "LookAtLocation") e.bShowPin = true;
+    await call("set_properties", { instance: la, values: JSON.stringify({ ShowPinForProperties: v }) }, OT);
+    await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+    lai = await info(la);
+  }
+  const zp = lai.input_pins.find(p => p.name === "LookAtLocation");
+  if (!(zp.connected_pins ?? []).length) {
+    // vorhandenen losen Abgriff (erster Lauf ohne Pin) wiederverwenden
+    let gz = null;
+    for (const x of await call("find_nodes", { graph, title: "" })) {
+      if (!/VariableGet/.test(x.refPath)) continue;
+      const xi = await info(x);
+      if (/GetAshBlickZiel$/.test(xi.type_id) && !xi.output_pins.some(p => (p.connected_pins ?? []).length)) { gz = x; break; }
+    }
+    gz = gz ?? await call("create_node", { graph, type_id: "Variables|Default|GetAshBlickZiel", pos: { x: 1450, y: 450 } });
+    const gzi = await info(gz);
+    await link(gz, gzi, gzi.output_pins[0].name, la, lai, "LookAtLocation");
+    await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+    console.log("ASH-BEW kopf_blick: Ziel-Pin verbunden");
+  }
 }
 // Banditen wehrlos (Handtest 2 Task 9b): schreibt NUR SpieleZeile, WehrlosPruefen/-Schleife/-Ende und FleeTick in AC_AshBandit – die Texte
 // stehen in Tools/add_bandit.mjs (Quelle; ein kompletter Lauf dort würde spätere Änderungen an der Komponente überschreiben)

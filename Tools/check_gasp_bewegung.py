@@ -2866,6 +2866,66 @@ def sitz_nicht_soll():
         err("X im Sprint setzt die Figur hin (soll nur im Stehen)")
 
 
+def kopf_achse():
+    # welche lokale Achse des Kopfknochens zeigt nach vorn (Figur-Blickrichtung)? -> LookAt_Axis im Look-At-Knoten (B5)
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    xf = body.get_socket_transform("head", unreal.RelativeTransformSpace.RTS_WORLD)
+    r = xf.rotation.rotator()
+    achsen = {"X": unreal.MathLibrary.get_forward_vector(r), "Y": unreal.MathLibrary.get_right_vector(r), "Z": unreal.MathLibrary.get_up_vector(r)}
+    vor = p.get_actor_forward_vector()
+    werte = {k: round(v.x * vor.x + v.y * vor.y + v.z * vor.z, 2) for k, v in achsen.items()}
+    print(f"{TAG} Kopf-Achsen gegen Blickrichtung: {werte} (Hoch: {[round(v.z, 2) for v in achsen.values()]})")
+
+
+def kopf_winkel():
+    # Kopf-Blickrichtung (+Y des Kopfknochens) gegen die Figur-Blickrichtung, waagrecht, Grad (Unreal-Gier: − = nach links)
+    import math
+    p = pawn()
+    r = p.get_editor_property("mesh").get_socket_transform("head", unreal.RelativeTransformSpace.RTS_WORLD).rotation.rotator()
+    k, v = unreal.MathLibrary.get_right_vector(r), p.get_actor_forward_vector()
+    a = math.degrees(math.atan2(k.y, k.x) - math.atan2(v.y, v.x))
+    return (a + 540.0) % 360.0 - 180.0
+
+
+def kopf_platz(seite):
+    # Spieler so hinstellen, dass Kampf_Bandit_A 3 m links vorn (45°) steht – oder weit weg (seite None)
+    def fn():
+        import math
+        p, z = pawn(), k_stoss_ziel()
+        if seite is None:
+            p.set_actor_location(z.get_actor_location() + unreal.Vector(0.0, -2500.0, 50.0), False, True)
+            return
+        gier = 0.0
+        rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=gier)
+        vor = unreal.MathLibrary.get_forward_vector(rot)
+        links = unreal.MathLibrary.get_right_vector(rot) * -1.0
+        ort = z.get_actor_location() - (vor * 212.0 + links * 212.0)
+        p.set_actor_location(unreal.Vector(ort.x, ort.y, z.get_actor_location().z + 5.0), False, True)
+        p.get_controller().set_control_rotation(rot)
+        p.set_actor_rotation(rot, False)
+    return fn
+
+
+def kopf_soll(was, min_grad, max_grad):
+    def fn():
+        a = kopf_winkel()
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        print(f"{TAG} Kopf {was}: {a:.0f}° (soll {min_grad}..{max_grad}), Blick-Stärke {ai.get_editor_property('AshBlickAlpha'):.2f}")
+        if not min_grad <= a <= max_grad:
+            err(f"Kopf {was}: {a:.0f}° statt {min_grad}..{max_grad}°")
+    return fn
+
+
+if PART == "kopf_bew":   # B5 (S7even 15.10.): Kopf dreht zum Lebewesen links vorn, ohne Ziel geradeaus
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, kopf_platz("links")), (7.1, lambda: pawn().get_controller().set_control_rotation(unreal.Rotator(0.0, 0.0, 0.0))),
+             (8.5, kopf_soll("Bandit links vorn", -65.0, -20.0)), (9.0, kopf_platz(None)), (10.5, kopf_soll("ohne Ziel", -5.0, 5.0)), (11.0, None)]
+
+
+if PART == "kopf_achse_bew":
+    STEPS = [(6.0, setup), (6.5, kopf_achse), (7.0, None)]
+
+
 if PART == "sitzen_lauf_bew":   # S7even 15.10.: X im Sprint -> kein Hinsetzen
     STEPS = [(6.0, setup), (6.5, frei_on), (8.5, sitz_x), (8.8, sitz_nicht_soll), (9.0, lambda: st.update(sprint=False)), (9.5, None)]
 

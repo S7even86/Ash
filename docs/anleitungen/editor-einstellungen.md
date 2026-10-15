@@ -1560,6 +1560,18 @@ auf das MetaHuman umgerechnet nach `Characters/Animations/Bewegung/MH/AS_*_MH` (
 - Noch nicht: eigene Ufer-Trink-Bewegung (kein passendes Paket – beides nutzt Füllen), Truhe/Feuer/Werkbank/Tür (später).
 - Bau: `bewegung_setup.py free100`, `handlungen`; `node Tools/add_kampf.mjs handlungen`. Prüfung `check_gasp_bewegung.py handlung_bew`.
 
+### 44.2 Kopf schaut hin (15.10.)
+
+Der Kopf dreht sich weich zum nächsten **Lebewesen** (Mitspieler, Banditen, Tiere) im Umkreis von 5 m vor der Figur; das Ding, das
+ESRPG gerade zum Benutzen anvisiert (Truhe, Gegenstand am Boden), hat Vorrang (S7even 15.10.). Nur Optik, jeder Rechner selbst.
+Aus: Ich-Sicht, während Montagen (Schlag, Rolle, Handlung), Sitzen, Schwimmen, tot.
+
+- **Grenze/Achse:** `ABP_AshFigur` → AnimGraph ganz hinten, Knoten **Look At** (Knochen `head`, Achse Y, *Look at Clamp* 60°,
+  *Interpolation Time* 0,2) – oder `Tools/bewegung_setup.py` KOPF_GRENZE, Teil `kopf_blick`.
+- **Suche/Umkreis:** Funktionen `AshBlickUpdate` (Einblenden, 5× je s suchen), `AshBlickWesen` (500 cm, Kegel ±100°), `AshBlickDing`
+  in `ABP_AshFigur` (`Tools/bewegung_abp.mjs kopf_blick`).
+- Prüfung `check_gasp_bewegung.py kopf_bew` (Bandit 3 m links vorn → Kopf −44°, ohne Ziel 1°).
+
 ## Geh-Taste Y: Server-Ereignisse für den Koop (14.10.2026)
 
 Die Geh-Taste Y wirkt im Einzelspiel sofort. Damit Mitspieler das Gehen auch sehen, müssen zwei Ereignisse „auf dem Server laufen“.
