@@ -1394,7 +1394,9 @@ Tritte 72 cm, Konter 80 cm (S7even 15.10.).
 
 - **Werte:** `BP_AshPlayerCharacter` → *Class Defaults* → Kategorie *Ash|Combat* → **AshRueckstossLeicht** (20 cm, leichte Schläge) und
   **AshRueckstoss** (40 cm × Faktor, schwere Schläge); 0 = aus.
-- **Vergleichs-Schalter** für Rückstoß **und** Kamera-Stoß zusammen: Konsole (^) → `ke * AshWumms 0` (aus) / `ke * AshWumms 1` (an).
+- **Taumeln** (schwere Treffer: Tritte, Superman-Punch, Konter): Bandit spielt immer seine Treffer-Animation und kann **AshTaumeln**
+  Sekunden (0,6) weder angreifen noch laufen – wie nach einer Parade. Wölfe taumeln nicht (nur Rutschen + eigene Reaktion).
+- **Vergleichs-Schalter** für Rückstoß, Taumeln **und** Kamera-Stoß zusammen: Konsole (^) → `ke * AshWumms 0` (aus) / `ke * AshWumms 1` (an).
   Im Blueprint: *AshWummsAn*.
 - Technik: `BFL_AshWorld.AshRueckstoss` (aus dem Treffer-Haken *CheckBlocking* von Bandit und Wolf) → `AC_AshKampf.RueckstossStarten`
   schiebt das Ziel selbst (ein Physik-Stoß wurde von ESRPGs Treffer-Reaktion sofort gelöscht). Bau: `Tools/add_kampf.mjs rueckstoss`,

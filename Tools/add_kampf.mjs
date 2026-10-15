@@ -564,7 +564,7 @@ if (STEPS.includes("rueckstoss")) {
   // mit AshWummsAn. Aufruf vorn im Treffer-Haken CheckBlocking von Bandit (auch Übungs-Bandit) und Wolf – per Knoten eingefügt,
   // add_bandit/add_wolf bleiben unberührt (nach deren Neulauf diesen Schritt wiederholen). Opfer = HitActor aus HitInfo.
   // ponytail: ein Ziel je Angreifer gleichzeitig (der letzte Treffer gewinnt) – Liste, falls Flächenschläge kommen.
-  await ensureVars(CH, [["AshRueckstossLeicht", "float", { category: "Ash|Combat" }]]);
+  await ensureVars(CH, [["AshRueckstossLeicht", "float", { category: "Ash|Combat" }], ["AshTaumeln", "float", { category: "Ash|Combat" }]]);
   await compile(CH, false);
   await ensureVars(K, [["RueckZiel", { class: "/Script/Engine.Actor" }], ["RueckVon", { refPath: "/Script/CoreUObject.Vector" }],
     ["RueckNach", { refPath: "/Script/CoreUObject.Vector" }], ["RueckAb", "float"]]);
@@ -605,6 +605,29 @@ if (STEPS.includes("rueckstoss")) {
     await call("add_object_function_param", { graph: g, param_name: "DamageCauser", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
     await call("add_struct_function_param", { graph: g, param_name: "HitInfo", struct_type: { refPath: "/Script/Engine.HitResult" }, input_param: true });
   }
+  // Taumeln (S7even 15.10. „weiter mit dem Taumeln“, Wumms-Plan Schritt 2): schwerer Treffer -> Treffer-Animation immer (auch in
+  // der Abklingzeit) und Bandit ohne KI für AshTaumeln s (wie beim Parieren: AC_AshBandit.Stagger). Wölfe haben kein Stagger.
+  if (!(await graphNames(BFL)).includes("AshTaumeln")) {
+    await call("add_function_graph", { blueprint: { refPath: BFL }, graph_name: "AshTaumeln" });
+    const g = { refPath: `${BFL}:AshTaumeln` };
+    await call("add_object_function_param", { graph: g, param_name: "Ziel", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
+    await call("add_function_param", { graph: g, param_name: "Sekunden", param_type: "float", input_param: true });
+  }
+  await writeFn(BFL, "AshTaumeln", [], `(fn AshTaumeln (Ziel Sekunden)
+  (Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentByClass :self Ziel :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C")
+    (:then
+      (bind ab (Utilities|Casting|CastToAC_AshBandit :Object (Actor|GetComponentByClass :self Ziel :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBandit.AC_AshBandit_C")))
+      (Class|ACAshBandit|Stagger :self ab :Seconds Sekunden)
+      (Utilities|Casting|CastToBP_Character_Human :Object Ziel
+        (:then
+          (bind h (Utilities|Casting|CastToBP_Character_Human :Object Ziel))
+          (bind (gefunden pd) (Interactions|Base|FindInteractionPlayData :self h :InteractionHandle (Class|BPCharacterHuman|GetDefaultHitReactionAnim :self h)))
+          (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData pd))
+          (if gefunden
+            (Interactions|Base|TryPlayMontageorAnimation :self h :MontagePlayData montage :AnimationPlayData anim)))
+        (:CastFailed)))
+    (:CastFailed)))`);
+  await compile(BFL, false);
   await writeFn(BFL, "AshRueckstoss", [], `(fn AshRueckstoss (DamageCauser HitInfo)
   (bind (b0 b1 t d hloc ip n inn pm ziel) (Collision|BreakHitResult HitInfo))
   (Utilities|Casting|CastToBP_AshPlayerCharacter :Object DamageCauser
@@ -617,7 +640,9 @@ if (STEPS.includes("rueckstoss")) {
           (if (Class|BPAshPlayerCharacter|GetAshWummsAn :self p)
             ; S7even 15.10.: leichte Schläge (Faktor 1: Jab, Kombo, Schwert) nur AshRueckstossLeicht, sonst AshRueckstoss × Faktor
             (bind f (Class|ACAshKampf|GetAshSchadenFaktor :self kampf))
-            (Class|ACAshKampf|RueckstossStarten :self kampf :Ziel z :Weite (select (<= f 1.0) (Class|BPAshPlayerCharacter|GetAshRueckstossLeicht :self p) (* (Class|BPAshPlayerCharacter|GetAshRueckstoss :self p) f)))))
+            (Class|ACAshKampf|RueckstossStarten :self kampf :Ziel z :Weite (select (<= f 1.0) (Class|BPAshPlayerCharacter|GetAshRueckstossLeicht :self p) (* (Class|BPAshPlayerCharacter|GetAshRueckstoss :self p) f)))
+            (if (> f 1.0)
+              (CallFunction|AshTaumeln :Ziel z :Sekunden (Class|BPAshPlayerCharacter|GetAshTaumeln :self p)))))
         (:CastFailed)))
     (:CastFailed)))`);
   await compile(BFL, false);

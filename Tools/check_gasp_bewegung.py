@@ -1827,6 +1827,9 @@ def k_stoss_probe():
     cam = pl.get_component_by_class(unreal.CameraComponent)
     vor = unreal.MathLibrary.get_forward_vector(pcm.get_camera_rotation())
     ks["orte"].append(pu.get_actor_location())
+    ab = pu.get_component_by_class(unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBandit").generated_class())
+    if ab:   # Taumeln: wie lange der Bandit noch ohne KI ist
+        ks["taumel"] = max(ks.get("taumel", 0.0), ab.get_editor_property("StaggerUntil") - unreal.GameplayStatics.get_time_seconds(world()))
     cm = pu.get_editor_property("character_movement")
     ks.setdefault("zustand", []).append((round(unreal.GameplayStatics.get_time_seconds(world()) - ks["t0"], 2), pu.get_editor_property("IsBlocking"),
                                          round(pu.get_velocity().length()), str(cm.movement_mode).split(".")[-1][:8] if cm else None))
@@ -1870,6 +1873,12 @@ def k_stoss_soll():
             err(f"Wumms aus: Kamera {spitze:.1f} cm / Puppe {weg:.0f} cm – sollte beides 0 sein")
         pawn().call_method("AshWumms", (True,))
         return
+    taumel = ks.get("taumel", 0.0)
+    print(f"{TAG} Taumeln {name}: Bandit ohne KI noch bis zu {taumel:.2f} s")
+    if ks["schwer"] and not 0.4 <= taumel <= 0.7:
+        err(f"Taumeln {name}: {taumel:.2f} s (soll 0,6 s)")
+    if not ks["schwer"] and taumel > 0.05:
+        err(f"Taumeln {name}: leichter Schlag ließ taumeln ({taumel:.2f} s)")
     soll = 72.0 if ks["schwer"] else 20.0   # S7even 15.10.: Jab 20 cm, Tritte 72 cm
     if abs(weg - soll) > 8.0:
         err(f"Rückstoß {name}: Ziel {weg:.0f} cm weg (soll {soll:.0f} cm)")
