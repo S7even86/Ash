@@ -1191,14 +1191,21 @@ if (STEPS.includes("handlungen")) {
   // Ufer: vorn in AC_AshWater.Drink / FillContainers (Server) – nur wenn das Wasser gerade nutzbar ist (sonst Animation bei jedem Druck)
   const ACW = "/Game/Ash/Systems/Water/AC_AshWater.AC_AshWater";
   const WP = { class: "/Game/Ash/Systems/Water/BP_AshWaterVolume.BP_AshWaterVolume_C" };
+  const UFER_DAUER = 3.8;
+  await writeFn(ACW, "UferDrehFrei", [], `(fn UferDrehFrei ()
+  (Class|BPCharacterBase|SetIsBlockRotation :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :IsBlockRotation false))`);
   for (const [fn, zeile] of [["UferTrinkenAnim", "Ash_Ufer_Trinken"], ["UferFuellenAnim", "Ash_Ufer_Fuellen"]]) {
     if (!(await graphNames(ACW)).includes(fn)) {
       await call("add_function_graph", { blueprint: { refPath: ACW }, graph_name: fn });
       await call("add_object_function_param", { graph: { refPath: `${ACW}:${fn}` }, param_name: "Water", object_class: { refPath: WP.class }, input_param: true });
     }
+    // S7even 15.10.: „beim Trinken und Füllen dreht er sich mit WASD“ -> Drehung sperren (ESRPG IsBlockRotation, wie beim Ausweichen),
+    // nach UFER_DAUER s wieder frei (FillContainer 4,97 s / Tempo 1,3). ponytail: feste Dauer – bei anderer Animation/Tempo mitziehen
     await writeFn(ACW, fn, [], `(fn ${fn} (Water)
   (if (CallFunction|CanUseWater :Water Water)
-    (Class|BFLAshWorld|AshHandlung :Figur (Components|GetOwner) :Zeile "${zeile}")))`);
+    (Class|BFLAshWorld|AshHandlung :Figur (Components|GetOwner) :Zeile "${zeile}")
+    (Class|BPCharacterBase|SetIsBlockRotation :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :IsBlockRotation true)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "UferDrehFrei" :Time ${UFER_DAUER} :bLooping false)))`);
     await call("compile_blueprint", { blueprint: { refPath: ACW }, warnings_as_errors: false });
   }
   await hakenVorn(ACW, "Drink", "CallFunction|UferTrinkenAnim", [["Water", "Water"]]);

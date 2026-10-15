@@ -2330,6 +2330,7 @@ def k_hd_zeilen():
 
 def k_hd_still_start():
     st["hd_ort"] = pawn().get_actor_location()
+    st["hd_gier"] = pawn().get_actor_rotation().yaw
     st["hold_right"] = True
 
 
@@ -2338,12 +2339,22 @@ def k_hd_still_soll(gegenprobe=False):
         st["hold_right"] = False
         d = pawn().get_actor_location() - st.pop("hd_ort")
         d.z = 0.0
-        print(f"{TAG} Handlung {'Gegenprobe ohne Animation' if gegenprobe else 'Ufer'} mit gehaltener Laufrichtung: {d.length():.0f} cm bewegt")
+        dreh = abs((pawn().get_actor_rotation().yaw - st.pop("hd_gier") + 540.0) % 360.0 - 180.0)
+        print(f"{TAG} Handlung {'Gegenprobe ohne Animation' if gegenprobe else 'Ufer'} mit gehaltener Laufrichtung: {d.length():.0f} cm bewegt, {dreh:.0f}° gedreht")
+        if not gegenprobe and dreh > 5.0:
+            err(f"Ufer: Figur dreht sich während des Füllens ({dreh:.0f}°)")
         if gegenprobe and d.length() < 50.0:
             err(f"Gegenprobe: gehaltene Laufrichtung bewegt die Figur nicht ({d.length():.0f} cm) – Prüfung taugt nicht")
         if not gegenprobe and d.length() > 10.0:
             err(f"Ufer: Figur läuft während des Füllens ({d.length():.0f} cm)")
     return fn
+
+
+def k_hd_ufer():
+    # wie E halten am Wasser: AC_AshWater.UferFuellenAnim (Animation + Drehsperre); CanUseWater braucht ein Wasser -> erstes der Karte
+    wasser = unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume").generated_class())
+    aw = pawn().get_component_by_class(unreal.load_asset("/Game/Ash/Systems/Water/AC_AshWater").generated_class())
+    aw.call_method("UferFuellenAnim", (wasser[0],))
 
 
 def k_hd_bfl(zeile):
@@ -2363,7 +2374,7 @@ if PART == "handlung_bew":
              (12.5, lambda: pawn().crouch()), (13.3, k_item_hinlegen(5.0)), (13.6, k_hd_soll("geduckt vom Boden", "AS_BH_Crouch_PickUp_02_Seq_MH")),
              (15.0, k_item_hinlegen(60.0)), (15.3, k_hd_soll("geduckt halbhoch", "AS_BH_Crouch_PickUp_01_Seq_MH")), (16.3, lambda: pawn().un_crouch()),
              (16.6, k_hd_still_start), (17.4, k_hd_still_soll(True)),
-             (17.6, k_hd_bfl("Ash_Ufer_Fuellen")), (18.0, k_hd_soll("Ufer füllen", "AS_FillContainer_MH")),
+             (17.6, k_hd_ufer), (18.0, k_hd_soll("Ufer füllen", "AS_FillContainer_MH")),
              # S7even 15.10.: beim Füllen/Trinken am Ufer keine Bewegung – rechts halten darf die Figur nicht verschieben
              (18.1, k_hd_still_start), (19.1, k_hd_still_soll()), (19.6, None)]
 
