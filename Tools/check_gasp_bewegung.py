@@ -3189,6 +3189,72 @@ def hr_keine(label):
 if PART == "hinrichtung_werkzeug_bew":   # Review 13.10.: Steinbeil am wehrlosen Banditen -> normaler Schlag
     STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (10.0, hr_keine("Werkzeug am wehrlosen Banditen")), (10.2, None)]
+# ---- Werkzeuge Task 0 (Plan 2026-10-15-werkzeuge): rechnet ESRPG Holz-/Erzschaden auch über eine Treffer-Marke ab (wie die Kampfaxt)?
+def wz_ziel(label):
+    for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor):
+        if a.get_actor_label() == label:
+            return a
+
+
+def wz_vor(label, abstand=120.0):
+    def fn():
+        p, tl = pawn(), wz_ziel(label).get_actor_location()
+        p.set_actor_location(unreal.Vector(tl.x - abstand, tl.y, p.get_actor_location().z), False, True)
+        p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+        p.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0), False)
+        p.call_method("ChangeEnergy", (1000.0, False))
+    return fn
+
+
+def wz_haltbar(label):
+    return float(wz_ziel(label).get_editor_property("Durability"))
+
+
+def wz_mess(key, label):
+    def fn():
+        st.setdefault("wz", {})[key] = wz_haltbar(label)
+    return fn
+
+
+def wz_zeile(zeile):
+    def fn():
+        import re
+        pl = pawn()
+        h = unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player"), row_name=zeile)
+        res = pl.call_method("FindInteractionPlayData", (h,))
+        data = res[-1] if isinstance(res, tuple) else res
+        names = re.findall(r"(?:^\(|,)((?:MontageToPlay|AnimationToPlay)_[0-9A-Za-z_]+)=", data.export_text())
+        pl.call_method("TryPlayMontageOrAnimation", tuple(data.get_editor_property(n) for n in names[:2]))
+    return fn
+
+
+def wz_montage(label):
+    def fn():
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        m = ai.get_current_active_montage() if ai else None
+        print(f"{TAG} Montage {label}: {m.get_name() if m else None}")
+    return fn
+
+
+def wz_mess_end(label):
+    def fn():
+        w = st["wz"]
+        heute, marke, direkt = w["a0"] - w["a1"], w["b0"] - w["b1"], w["c0"] - w["c1"]
+        print(f"{TAG} Steinbeil an {label}: heutiger Werkzeug-Hieb −{heute:.1f}, Schwert-Zeile −{marke:.1f}, Werkzeug-Zeile direkt −{direkt:.1f} Haltbarkeit")
+        if heute <= 0:
+            err("heutiger Werkzeug-Hieb hat den Baum nicht getroffen (Prüfstelle falsch)")
+        if direkt <= 0:
+            err("direkt gespielte Werkzeug-Zeile rechnet am Baum nichts ab – eigener Abspielweg trägt nicht")
+    return fn
+
+
+if PART == "werkzeug_mess_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, wz_mess("a0", "Ash_Test_Eiche")),
+             (8.3, swing), (8.45, swing_release), (11.0, wz_mess("a1", "Ash_Test_Eiche")),
+             (11.2, wz_vor("Ash_Test_Eiche")), (11.4, wz_mess("b0", "Ash_Test_Eiche")), (11.5, wz_zeile("Attack_Sword_A1")),
+             (11.7, wz_montage("schwert")), (14.0, wz_mess("b1", "Ash_Test_Eiche")),
+             (14.2, wz_vor("Ash_Test_Eiche")), (14.4, wz_mess("c0", "Ash_Test_Eiche")), (14.5, wz_zeile("Tool_Hatchet")),
+             (14.7, wz_montage("werkzeug_direkt")), (17.0, wz_mess("c1", "Ash_Test_Eiche")), (17.1, wz_mess_end("Ash_Test_Eiche")), (17.3, None)]
 if PART == "hinrichtung_speer_bew":   # zweihändig: 2H-Spieler-Animation, Gegner mit Bloße-Hand-Animation (S7even 12.10.)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.4, hr_log("ende")),
