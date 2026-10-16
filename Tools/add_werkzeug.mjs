@@ -88,7 +88,7 @@ if (STEPS.includes("bauteil")) {
     ["GriffZustand", "bool"], ["GriffHand", { class: "/Script/Engine.Actor" }],
     // linke Hand am Stiel (S7even 16.10.): Ziel je Modell im Raum von hand_r (0 = keine), Werte griff_sockel.py links/uebernehmen
     ["LinksNormal", { refPath: "/Script/CoreUObject.Vector" }, liste], ["LinksHalten", { refPath: "/Script/CoreUObject.Vector" }, liste],
-    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["Gesperrt", "bool"], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
+    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["Gesperrt", "bool"], ["Schleife", "bool", { rep: "Replicated" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
   await tickLeeren();
@@ -172,6 +172,12 @@ if (STEPS.includes("bauteil")) {
           (elif (== ${V("Phase")} 2)
             (State|ChangeEnergy :self ch :Value (/ (* -1.0 (* (Variables|Ash|Werkzeug|GetHiebAusdauer) Dt)) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLoopDauer) (- ${V("Art")} 1))) :Percent false))))))
   (Variables|Default|SetHaltenGriff (or (> ${V("Phase")} 0) (< ${NOW} ${V("HaltenEndBis")})))
+  (Variables|Default|SetSchleife (> ${V("Phase")} 0))
+  ; S7even 16.10.: nach dem Loslassen glitt die Figur, solange die End-Animation lief -> sobald gelaufen wird, End-Animation abbrechen
+  (if (and (and (== ${V("Phase")} 0) (< ${NOW} ${V("HaltenEndBis")}))
+           (and aktiv (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self (Class|Character|GetCharacterMovement :self ch))) 1.0)))
+    (Variables|Default|SetHaltenEndBis 0.0)
+    (CallFunction|WzAbbruch))
   ; Gesamtprüfung Befund 5: auch beim Wechsel des Hand-Gegenstands (sonst Zweihand-Spitzhacke über Schwert/Bogen)
   (if (and ${V("HackeHaltung")} (or (or (> ${NOW} ${V("HackeBis")}) (!= (Class|BPCharacterPlayer|GetUsableItemActor :self ch) ${V("HackeHand")}))
                                     (and (not aktiv) (> (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self ch)) 50.0))))
@@ -210,10 +216,10 @@ if (STEPS.includes("bauteil")) {
   (Class|ABPAshFigur|SetAshLinksAlpha :self abp :AshLinksAlpha ${V("LinksAlpha")}))`);
 
   await writeFn(WZ, "SperreOptik", [], `(fn SperreOptik ()
-  ; S7even 16.10.: in der Halten-Schleife (Beil/Hacke, samt Ende) keine Bewegung, wie beim Auffüllen am Wasser -> auf dem eigenen Rechner
+  ; S7even 16.10.: in der Halten-Schleife (Beil/Hacke; nicht mehr im Ende – war zu lang gesperrt) keine Bewegung, wie beim Auffüllen am Wasser -> auf dem eigenen Rechner
   ; Lauf-Eingabe aus (wie add_dodge: Set/ResetIgnoreMoveInput) und Drehung gesperrt (ESRPG IsBlockRotation)
   (bind ch ${FIG})
-  (bind will (and ${V("HaltenGriff")} (Pawn|IsLocallyControlled :self ch)))
+  (bind will (and ${V("Schleife")} (Pawn|IsLocallyControlled :self ch)))
   (if (!= will ${V("Gesperrt")})
     (Variables|Default|SetGesperrt will)
     (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation will)

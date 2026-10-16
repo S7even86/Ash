@@ -3526,14 +3526,16 @@ def wz_sperre_end():
         err(f"in der Halten-Schleife bewegt ({schleife:.0f} cm)")
     if not g["s2"][1]:
         err("in der Halten-Schleife keine Drehsperre")
-    if danach < 50 or g["d2"][1]:
+    if "Wood-Chopping_End" in g["d2"][2]:
+        err(f"End-Animation läuft beim Loslaufen weiter (Gleiten): {g['d2'][2]}")
+    if danach < 25 or g["d2"][1]:
         err(f"nach dem Loslassen nicht wieder frei ({danach:.0f} cm, Drehsperre {g['d2'][1]})")
 
 
 if PART == "werkzeug_sperre_bew":   # S7even 16.10.: in der Halten-Schleife keine Bewegung (wie Auffüllen am Wasser), danach wieder frei
     STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, swing), (11.0, wz_pos("s1")), (11.1, walk_on),
-             (12.5, wz_pos("s2")), (12.6, lambda: st.update(walk=False)), (12.7, swing_release), (15.0, wz_pos("d1")), (15.1, walk_on), (16.3, wz_pos("d2")),
-             (16.4, lambda: st.update(walk=False)), (16.5, wz_sperre_end), (16.7, None)]
+             (12.5, wz_pos("s2")), (12.6, lambda: st.update(walk=False)), (12.7, swing_release), (12.9, wz_pos("d1")), (12.95, walk_on), (13.7, wz_pos("d2")),
+             (13.8, lambda: st.update(walk=False)), (16.5, wz_sperre_end), (16.7, None)]
 # ---- Werkzeuge Task 5: Treffer-Rückmeldung – Kamera-Stoß an Baum/Stein, Funken beim Beil am Kupfer (Klang/Späne: ESRPG, Handtest)
 def wz_fx_start(key):
     def fn():
