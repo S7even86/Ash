@@ -571,17 +571,21 @@ if (STEPS.includes("nachwachsen")) {
       (Utilities|Time|ClearTimerbyFunctionName :Object it :FunctionName "DestroyItem")
       (Utilities|Array|AddUnique (Variables|Default|GetResteGegenstaende) it))))`);
 
+  await writeFn(BASE, "AshResteWeg", [], `(fn AshResteWeg ()
+  ; Server: alle Gegenstände aus ResteGegenstaende zerstören (aufgehobene sind schon weg), Liste leeren
+  (for it (Variables|Default|GetResteGegenstaende)
+    (if ${IST("it")}
+      (Actor|DestroyActor :self it)))
+  (Utilities|Array|Clear (Variables|Default|GetResteGegenstaende)))`);
+
   await writeFn(BASE, "AshRestTakt", [], `(fn AshRestTakt ()
   ; Server, alle PruefTakt s (AshNachwachsStart): ohne Spieler im NachwachsAbstand altern die Reste. Ab VerrottReste verschwinden die
-  ; Gegenstände aus ResteGegenstaende (aufgehobene sind schon weg), ab VerrottStamm der angefangene Stamm (RestStuecke 0 ->
+  ; Gegenstände aus ResteGegenstaende, ab VerrottStamm der angefangene Stamm (RestStuecke 0 ->
   ; OnRep_RestStuecke -> AshStammWeg, Stumpf bleibt). Stamm weg und Gegenstände verrottet -> Takt aus
   (if (not (CallFunction|AshSpielerNah))
     (Variables|Ash|Baum|SetResteAlter (+ ${V("ResteAlter")} ${V("PruefTakt")})))
   (if (>= ${V("ResteAlter")} ${V("VerrottReste")})
-    (for it (Variables|Default|GetResteGegenstaende)
-      (if ${IST("it")}
-        (Actor|DestroyActor :self it)))
-    (Utilities|Array|Clear (Variables|Default|GetResteGegenstaende)))
+    (CallFunction|AshResteWeg))
   (if (and (>= ${V("ResteAlter")} ${V("VerrottStamm")}) (> ${V("RestStuecke")} 0))
     (Variables|Ash|Baum|SetRestStuecke 0))
   (if (and (< ${V("RestStuecke")} 1) (>= ${V("ResteAlter")} ${V("VerrottReste")}))
@@ -655,6 +659,10 @@ if (STEPS.includes("nachwachsen")) {
     (Variables|Ash|Baum|SetLiegt false)
     (Variables|Ash|Baum|SetFallStart 0.0)
     (Variables|Ash|Baum|SetRestStuecke 0)
+    ; Reste verrotten spätestens jetzt (kein Spieler in der Nähe): ihr eigener Verschwinde-Timer ist aus, und Foliage-Bäume zerstören in
+    ; Stufe 2 den Actor samt Liste und Takt – nichts Verfolgtes darf den Baum überleben (Review Task 4)
+    (CallFunction|AshResteWeg)
+    (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "AshRestTakt")
     (Tree|CheckRespawn :RespawnTime (* (Variables|Settings|GetRespawnTime) (- 1.0 ${V("SetzlingAnteil")})))
     (return))
   ; Stufe 2: großer Baum wie bei ESRPG – Destructed/FullyDestructed aus (OnRep -> UpdateTreeMesh), volles Leben (Stumpf-Treffer trieben

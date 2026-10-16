@@ -5518,6 +5518,12 @@ def nw_pruef(name, label, soll):
                 err(f"{name} {label}: kein Setzling (Mesh {z['Mesh']}, Maßstab {z['Massstab']}, Setzling {z['Setzling']})")
             if z["Stamm"] or z["StammKollision"]:
                 err(f"{name} {label}: liegender Stamm noch da")
+            # Reste (Krone + gehacktes Stück) sind spätestens mit dem Setzling weg – ihr eigener Verschwinde-Timer ist aus (Review Task 4)
+            reste = st.get("rs_" + name, [])
+            da = [it for it in reste if unreal.SystemLibrary.is_valid(it) and not it.is_actor_being_destroyed()]
+            print(f"{TAG} {name} {label}: Reste noch da {len(da)}/{len(reste)}")
+            if not reste or da:
+                err(f"{name} {label}: Reste nicht mit dem Setzling verschwunden ({len(da)}/{len(reste)})")
         if soll == "voll":
             if z["Destructed"] or z["Setzling"] or z["Mesh"] != default or abs(z["Massstab"] - 1.0) > 0.01 or not z["MeshSichtbar"]:
                 err(f"{name} {label}: kein voller Baum (Mesh {z['Mesh']}, Maßstab {z['Massstab']}, Destructed {z['Destructed']})")
@@ -5548,6 +5554,25 @@ def nw_bau(name, hin):
     return fn
 
 
+def nw_foliage(name):
+    # Baum in der Play-Kopie als Foliage-Baum markieren (ESRPG SetSpawnedFromInstance): großer Baum -> ReturnTreeToInstance + DestroyActor
+    def fn():
+        b = baum(name)
+        b.call_method("SetSpawnedFromInstance")
+        print(f"{TAG} {name}: SpawnedFromInstance {b.get_editor_property('SpawnedFromInstance')}, InstancedComponentClass {b.get_editor_property('InstancedComponentClass')}")
+    return fn
+
+
+def nw_foliage_weg(name):
+    # nach dem großen Baum: Foliage-Baum ist zurück in der Instanz, der Actor ist weg (seine Reste waren schon mit dem Setzling weg)
+    def fn():
+        b = baum(name)
+        print(f"{TAG} {name} großer Baum (Foliage): Actor {'noch da ' + str(nw_zustand(name)) if b else 'weg'}")
+        if b and unreal.SystemLibrary.is_valid(b) and not b.is_actor_being_destroyed():
+            err(f"{name}: Foliage-Baum nach dem Nachwachsen noch als Actor da")
+    return fn
+
+
 def nw_vor():
     tl = {n: baum(n).get_actor_location() for n in ("Ash_Test_Eiche", "Ash_Test_Fichte")}
     naechst = {n: round(min(((a.get_actor_location() - l).length() for a in unreal.GameplayStatics.get_all_actors_of_class(world(), BAU_C)), default=-1.0)) for n, l in tl.items()}
@@ -5562,13 +5587,16 @@ def nw_vor():
 
 
 if PART == "baum_nachwachsen_bew":
-    # Eiche, Spieler weg: 6 s Setzling, 11 s großer Baum. Fichte, Spieler daneben: 11 s kein Setzling; dann Bauteil 3 m daneben,
-    # Spieler weg: 11 s kein Setzling; Bauteil wieder weg -> Setzling (die Sperre war das Bauteil)
-    STEPS = [(6.0, setup), (6.8, nw_vor), (7.0, lambda: nw_faellen("Ash_Test_Eiche")), (7.2, nw_fern),
+    # Eiche, Spieler weg: ein Stück gehackt (Holz bleibt liegen), 6 s Setzling + Reste weg, 11 s großer Baum. Fichte (als Foliage-Baum:
+    # SpawnedFromInstance), Spieler daneben, ein Stück gehackt: 11 s kein Setzling; dann Bauteil 3 m daneben, Spieler weg: 11 s kein
+    # Setzling; Bauteil wieder weg -> Setzling + Reste weg (die Sperre war das Bauteil); großer Baum -> ReturnTreeToInstance, Actor weg
+    STEPS = [(6.0, setup), (6.8, nw_vor), (7.0, lambda: nw_faellen("Ash_Test_Eiche")), (7.2, nw_fern), (11.0, rs_stueck("Ash_Test_Eiche")),
              (13.0, nw_pruef("Ash_Test_Eiche", "Spieler weg", "setzling")), (18.0, nw_pruef("Ash_Test_Eiche", "Spieler weg", "voll")),
-             (18.4, nw_nah("Ash_Test_Fichte")), (18.6, lambda: nw_faellen("Ash_Test_Fichte")), (29.8, nw_pruef("Ash_Test_Fichte", "Spieler daneben", "stumpf")),
+             (18.4, nw_nah("Ash_Test_Fichte")), (18.5, nw_foliage("Ash_Test_Fichte")), (18.6, lambda: nw_faellen("Ash_Test_Fichte")),
+             (23.0, rs_stueck("Ash_Test_Fichte")), (29.8, nw_pruef("Ash_Test_Fichte", "Spieler daneben", "stumpf")),
              (30.0, nw_bau("Ash_Test_Fichte", True)), (30.1, nw_fern), (41.2, nw_pruef("Ash_Test_Fichte", "Bauteil 3 m daneben", "stumpf")),
-             (41.4, nw_bau("Ash_Test_Fichte", False)), (43.6, nw_pruef("Ash_Test_Fichte", "Bauteil wieder weg", "setzling")), (44.0, None)]
+             (41.4, nw_bau("Ash_Test_Fichte", False)), (43.6, nw_pruef("Ash_Test_Fichte", "Bauteil wieder weg", "setzling")),
+             (49.0, nw_foliage_weg("Ash_Test_Fichte")), (49.4, None)]
 
 
 def tick(dt):
