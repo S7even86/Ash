@@ -145,7 +145,7 @@ if PART == "sockel":
 if PART == "messer_griff":
     # S7even 16.10.: Kupfermesser-Griff viel dünner (6,4 cm gegenüber 4 cm beim Steinmesser). Griff = unten (z < Klingenansatz), Querschnitt ×
     # DUENN um die Griffmitte, zum Klingenansatz hin weich auf ×1; Kopie /Game/Ash/Items/<Name>/SM_Ash<Name>_Griff, AshMesh des BP darauf
-    DUENN = {"CopperKnife": 0.6}
+    DUENN = {"CopperKnife": 0.6, "IronKnife": 0.6, "SteelKnife": 0.6}   # alle drei gleiche Form (Messung 16.10.)
     out = []
     for n, d in DUENN.items():
         sm, dm, vs = lade(n)

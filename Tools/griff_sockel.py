@@ -4,7 +4,8 @@ Je Werkzeug ein Sockel AshGriff_<Name> am Körper (SKM_MH_Ash_M_BodyMesh, Knoche
 spielt die Werkzeug-Animationen ab und verschiebt/dreht den Sockel; danach schreibt `uebernehmen` die Sockel-Lage zurück ins AshMesh.
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/griff_sockel.py <anlegen|liste|uebernehmen> [Name,Name] [--neu]" --project Ash
   anlegen      Sockel anlegen, wo sie fehlen (--neu: auf die BP-Lage zurücksetzen); danach gehören die Sockel S7even
-  zusammenlegen  Beile/Spitzhacken: Stein-Sockel -> AshGriff_Beil/_Hacke (+ _Halten), Einzel-Sockel weg (gleich lange Stiele)
+  zusammenlegen  Beile/Spitzhacken: Stein-Sockel -> AshGriff_Beil/_Hacke (+ _Halten), Einzel-Sockel weg (gleich lange Stiele);
+                 Kupfer-/Eisen-/Stahlmesser: AshGriff_CopperKnife -> AshGriff_Messer
   liste        Sockel, Modell (für Add Preview Asset) und Animationen je Werkzeug
   uebernehmen  Sockel-Lage -> AshMesh-Lage im BP (Maßstab bleibt), BP kompilieren + speichern; Halten-Sockel -> AC_AshWerkzeug
                (GriffMeshes/GriffNormal/GriffHalten: beim Halten schaltet das Bauteil das Modell auf die Halten-Lage, S7even 16.10.)
@@ -63,9 +64,13 @@ hand = skm.find_socket("socket_weapon_r").get_socket_local_transform()   # Hand-
 HALTEN = ("Beil", "Hacke")   # Gruppen mit eigenem Halten-Griff
 # Seit den gleich langen Stielen (werkzeug_stiele.py, 16.10.) ein Sockel je Gruppe: AshGriff_Beil/_Hacke (+ _Halten); Messer je Werkzeug
 GEMEINSAM = {"Beil": "AshGriff_Beil", "Hacke": "AshGriff_Hacke"}
+# Kupfer-, Eisen- und Stahlmesser: gleiche Form + gleich dünner Griff (werkzeug_stiele.py messer_griff, 16.10.) -> ein Sockel; Steinmesser eigener
+MESSER_GEMEINSAM = ("CopperKnife", "IronKnife", "SteelKnife")
 
 
 def sockel_name(g, n, halten=False):
+    if n in MESSER_GEMEINSAM:
+        return "AshGriff_Messer"
     return (GEMEINSAM.get(g) or f"AshGriff_{n}") + ("_Halten" if halten else "")
 
 
@@ -92,8 +97,8 @@ def sockel_neu(sn, xf):
 if PART == "anlegen":
     out = []
     for g, n in werkzeuge():
-        if g in GEMEINSAM:
-            continue   # Beile/Spitzhacken: gemeinsamer Sockel (zusammenlegen)
+        if g in GEMEINSAM or n in MESSER_GEMEINSAM:
+            continue   # gemeinsamer Sockel (zusammenlegen)
         sn = f"AshGriff_{n}"
         if skm.find_socket(sn) and "--neu" not in sys.argv:
             out.append((sn, "schon da"))
@@ -134,6 +139,12 @@ if PART == "zusammenlegen":
             for n in GRUPPEN[g]:
                 if skm.find_socket(f"AshGriff_{n}{z}"):
                     skm.remove_socket(f"AshGriff_{n}{z}")
+    if not skm.find_socket("AshGriff_Messer"):
+        skm.rename_socket("AshGriff_CopperKnife", "AshGriff_Messer")   # Kupfermesser von S7even eingestellt
+        out.append(("AshGriff_CopperKnife", "->", "AshGriff_Messer"))
+    for n in MESSER_GEMEINSAM:
+        if skm.find_socket(f"AshGriff_{n}"):
+            skm.remove_socket(f"AshGriff_{n}")
     skm.modify()
     print(TAG, "zusammenlegen", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
 
