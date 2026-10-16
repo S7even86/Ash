@@ -1666,10 +1666,18 @@ Beil und Spitzhacke greifen beim Wählen kurz zur Hüfte (wie die Fackel, nie si
 die Halterung (Abschnitt 41): Art 3 in `AC_AshHolster` → `ArtNamen`/`ArtWerte` (Stellknopf `ART` in `Tools/bewegung_setup.py`).
 Getragen wird mit dem Einhand-Satz des Pakets (wie die Einhand-Waffen).
 
-### 45.4 Griff in der Hand
+### 45.4 Griff in der Hand (selbst einstellen, 16.10.)
 
-Je Werkzeug im Gegenstands-BP (z. B. `Items/StoneHatchet/BP_AshStoneHatchet`) → Bauteil **AshMesh** → *Transform* (Lage, Drehung).
-Claude stellt den Griff ein, du meldest Korrekturen im Handtest.
+Je Werkzeug gibt es einen Sockel **`AshGriff_<Werkzeug>`** am Körper `MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` (Knochen `hand_r`),
+angelegt auf der heutigen Griff-Lage (`Tools/griff_sockel.py anlegen`). So stellst du ihn ein:
+
+1. Eine Werkzeug-Animation öffnen (Ordner `Ash/Characters/Animations/Werkzeug`, Liste: `griff_sockel.py liste`).
+2. Links im **Skeleton Tree** den Sockel `AshGriff_…` unter `hand_r` suchen (Zahnrad → *Show Mesh Sockets*), Rechtsklick → **Add Preview
+   Asset** → das Modell des Werkzeugs (z. B. `StoneAxe_Mesh`).
+3. Animation abspielen/anhalten (Zeitleiste), Sockel anklicken, mit **W** (verschieben) / **E** (drehen) einstellen, bis die Hand richtig greift.
+4. Nächste Animation öffnen – Sockel und Vorschau bleiben, nur nachprüfen.
+5. **Speichern** (der Sockel gehört zum Körper-Modell: oben *Asset* → *Save* bzw. Strg+S) und Claude Bescheid geben: `griff_sockel.py uebernehmen`
+   schreibt die Lage ins Bauteil **AshMesh** des Gegenstands-BPs (`Items/<Werkzeug>/BP_Ash<Werkzeug>`).
 
 ### 45.5 Treffer-Rückmeldung
 
