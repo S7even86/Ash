@@ -74,7 +74,7 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 | E | Pakete 7c → 7d → 7e → 8 (Detailpläne zuerst), auf der Testkarte | Tag `slice-loop` | Entwürfe da |
 | F | Animations-Kapitel + eigene Figuren (MetaHuman-Stufen); ESRPG-Löschrunde | ein Skelett für alle Menschen | – |
 | G | Pakete 9–12 mit Interface-Resten, Orte als verschiebbare Bausteine | Slice-Inhalt komplett | – |
-| H | **Tal komplett neu** (Streaming, Wald, Ressourcen, Leistung mit zwei Spielern, Orte einsetzen) | Tal im Koop spielbar | – |
+| H | **Tal komplett neu** (Streaming, Wald, Ressourcen, Leistung mit zwei Spielern, Orte einsetzen) – Kapitel Ressourcen: **Teil Holz (Bäume fällen) gebaut 16.10.**, offen Stein/Erz, Kadaver | Tal im Koop spielbar | – |
 | I | Wetter-Zwischenlösung, Paket 14 Politur, Paket 15 Freundes-Test | Tag `slice-01` | – |
 | nach Slice | Himmel + Wetter neu | – | Fragerunde ausgewertet |
 

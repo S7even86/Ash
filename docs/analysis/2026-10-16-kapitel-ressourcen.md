@@ -1,7 +1,8 @@
 # Kapitel Ressourcen (Roadmap Schritt H) – Übergabe (16.10.2026)
 
 S7even 16.10.: „Übergib alles zum Thema Ressourcen, Holz, Stein etc. an das Ressourcen-Kapitel, wir machen erstmal weiter mit Werkzeug.“
-Hier steht alles, was bis jetzt zu Holz, Stein, Erz und Kadavern gesammelt wurde. **Noch nichts davon ist gebaut** (außer den Sichtungskarten).
+Hier steht alles, was bis jetzt zu Holz, Stein, Erz und Kadavern gesammelt wurde. **Stand 16.10. abends: Teil Holz (Bäume fällen) ist gebaut**
+(§7); Stein/Erz und Kadaver sind noch offen.
 Beim Start des Kapitels: erst diese Datei, dann Fragen an S7even einzeln (Ablauf wie Kapitel Werkzeuge).
 
 ## 1. Vorgaben von S7even
@@ -83,3 +84,23 @@ Nur im Lager (vor Einbau nach Ash holen): Stump Scanned, Black Cherry, Buche-Set
 
 Äste als Sammelgut: `…/Megascans/3D_Assets/WoodBranchA…C/SM_WoodBranch*`. Eichen-Stumpf = TreeStumpB (Stump Scanned wird damit nicht gebraucht).
 Später, wenn ein Bauteil sie braucht: Black-Cherry-Scheite (138–141) und -Stammstücke (136/137) aus dem Lager nach Ash holen.
+
+## 7. Teil Holz gebaut (Bäume fällen, 16.10.)
+
+Vorgabe `docs/superpowers/specs/2026-10-16-baeume-faellen-design.md`, Bauplan `docs/superpowers/plans/2026-10-16-baeume-faellen.md` (Tasks 0–6).
+Gebaut: Kerbe je Hieb (4 Stufen), Zittern, Blätter, Knarzen, Fall vom Spieler weg mit Fallschaden und Umwerfen, Aufschlag mit Staub und
+Blätterwolke, Äste als Sammelgut, liegender Stamm in 3 Stücken mit Holz am Boden (besseres Beil = mehr Holz), Stumpf bleibt, Nachwachsen
+(Setzling nach 1,5, großer Baum nach 3 Spieltagen, nur ohne Spieler/Bauteil in der Nähe), Verrotten der Reste, Speichern/Laden und Spätbeitritt.
+Echte Modelle eingetragen (Tabelle §6, Buchen-Texturen auf 4K). Einstellungen: Anleitung `docs/anleitungen/editor-einstellungen.md` §46;
+Handtest für S7even: `docs/tests/baeume-faellen-handtest.md`; ESRPG-Baum innen: `docs/reference/esrpg-baum.md`.
+
+**Prüfungen am 16.10. abends (nach dem Modell-Tausch, ein Spieler, leichte Grafik):** `baum_kerbe_bew`, `baum_fall_bew`, `baum_zerlegen_bew`,
+`baum_reste_bew`, `baum_nachwachsen_bew`, `baum_speicher_bew`, `werkzeug_fx_bew` – alle bestanden. Die Zwei-Spieler-Prüfungen
+(`baum_koop_bew`, `baum_fall_koop_bew`) liefen in Task 5 (bestanden), nach dem Modell-Tausch nicht noch einmal.
+
+**Offen aus Teil Holz:** echter Baumfall-/Aufprall-Ton, Hinfall-Animation (Animations-Kapitel), Kerbe als echtes Loch statt Bild, Buchen-
+Foliage-Typen auf die neuen Modelle stellen (Tal-Neubau), eigene Buchen-Beutezeilen, Esche (Kauf), Fichte in halber/kleiner Größe
+(weitere Baum-BPs), Totholz, Holz-Aussehen am Boden (Scheite), Befunde aus dem Handtest.
+
+**Als Nächstes:** Teil **Stein/Erz** (Spitzhacke: Staub, Funken bei Erz, Risse/Zerfallen; Sichtung Stein/Erz §3), danach Teil **Kadaver**
+(Fell weg nach dem Häuten, Verrotten).

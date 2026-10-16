@@ -5473,10 +5473,18 @@ def rs_stueck(name):
     return fn
 
 
+def rs_lebt(it):
+    # zerstörter und schon eingesammelter Gegenstand: is_valid wirft dann (Task 6, 16.10.: „Failed to convert parameter 'object'“)
+    try:
+        return unreal.SystemLibrary.is_valid(it) and not it.is_actor_being_destroyed()
+    except Exception:
+        return False
+
+
 def rs_pruef(name, label, holz_da, stamm_da):
     def fn():
         reste = st.get("rs_" + name, [])
-        da = [it for it in reste if unreal.SystemLibrary.is_valid(it) and not it.is_actor_being_destroyed()]
+        da = [it for it in reste if rs_lebt(it)]
         z = nw_zustand(name)
         print(f"{TAG} {name} {label}: Reste noch da {len(da)}/{len(reste)}, Zustand {z}")
         if z is None:
@@ -5520,7 +5528,7 @@ def nw_pruef(name, label, soll):
                 err(f"{name} {label}: liegender Stamm noch da")
             # Reste (Krone + gehacktes Stück) sind spätestens mit dem Setzling weg – ihr eigener Verschwinde-Timer ist aus (Review Task 4)
             reste = st.get("rs_" + name, [])
-            da = [it for it in reste if unreal.SystemLibrary.is_valid(it) and not it.is_actor_being_destroyed()]
+            da = [it for it in reste if rs_lebt(it)]
             print(f"{TAG} {name} {label}: Reste noch da {len(da)}/{len(reste)}")
             if not reste or da:
                 err(f"{name} {label}: Reste nicht mit dem Setzling verschwunden ({len(da)}/{len(reste)})")
@@ -5801,6 +5809,44 @@ def bko_holz_pruef():
 if PART == "baum_koop_bew":
     STEPS = [(6.0, setup), (7.0, bko_vor), (11.5, bko_gast_vorher), (11.7, bko_beitritt), (13.2, bko_gast_pruef), (13.4, bko_gast_hieb),
              (15.0, bko_holz_pruef), (15.3, None)]
+
+
+# Task 6 Kontrollbilder (keine Prüfung): je Test-Baum stehend und liegend, aus der Spielkamera (Figur fliegt an den Bildort).
+# Bilder: Ash/Saved/Screenshots/WindowsEditor/ in der Reihenfolge der Meldungen „Bild …“. Buche: vorher BP_AshTree_Spruce im Editor
+# vorübergehend auf Buchen-Werte stellen (nicht speichern), danach baum_setup.py werte.
+def bb_bild(label, ziel, dx, dy, dz, yaw, pitch):
+    def fn():
+        p, tl = pawn(), baum(ziel).get_actor_location()
+        st.setdefault("bb_boden", p.get_actor_location().z)
+        p.get_movement_component().set_movement_mode(unreal.MovementMode.MOVE_FLYING)
+        p.set_actor_location(unreal.Vector(tl.x + dx, tl.y + dy, st["bb_boden"] + dz), False, True)
+        p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=pitch, yaw=yaw))
+        st["bb_label"] = f"{label} {baum(ziel).get_editor_property('DefaultMesh').get_name()}"
+    return fn
+
+
+def bb_schuss():
+    unreal.SystemLibrary.execute_console_command(world(), "HighResShot 1280x720")
+    print(f"{TAG} Bild {st.get('bb_label')}")
+
+
+def bb_faellen(name):
+    def fn():
+        p = pawn()
+        p.get_movement_component().set_movement_mode(unreal.MovementMode.MOVE_WALKING)
+        if "bb_boden" in st:
+            l = p.get_actor_location()
+            p.set_actor_location(unreal.Vector(l.x, l.y, st["bb_boden"]), False, True)
+        nw_faellen(name)
+    return fn
+
+
+if PART == "baum_bilder_bew":
+    STEPS = [(6.0, setup), (7.0, bb_bild("stehend", "Ash_Test_Eiche", -2600.0, 0.0, 300.0, 0.0, 18.0)), (8.0, bb_schuss),
+             (8.5, bb_faellen("Ash_Test_Eiche")), (13.0, bb_bild("liegend", "Ash_Test_Eiche", 1100.0, 1700.0, 500.0, -90.0, -18.0)), (14.0, bb_schuss),
+             (14.5, bb_bild("stehend", "Ash_Test_Fichte", -2200.0, 0.0, 300.0, 0.0, 15.0)), (15.5, bb_schuss),
+             (16.0, bb_faellen("Ash_Test_Fichte")), (20.5, bb_bild("liegend", "Ash_Test_Fichte", 700.0, -1400.0, 500.0, 90.0, -20.0)), (21.5, bb_schuss),
+             (22.5, None)]
 
 
 def tick(dt):

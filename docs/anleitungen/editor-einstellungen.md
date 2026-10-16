@@ -1695,3 +1695,101 @@ im Spiel ansehen. Danach `Tools/griff_sockel.py uebernehmen`. Startlagen neu mes
 - Schwung-Ton: Spur **AshTon** in den Werkzeug-Kopien (Lautstärke/Höhe in `werkzeug_setup.py`, `SCHWUNG_*`).
 - Häuten: Spur **AshHaeuten** in den Häuten-Kopien (Schnitt-Ton provisorisch, kleines Blut an der rechten Hand).
 - Baum zittert, Kerbe, Staub, Kadaver ohne Fell: kommt im **Ressourcen-Kapitel** (`docs/analysis/2026-10-16-kapitel-ressourcen.md`).
+
+## 46. Bäume fällen – wo was einstellen (Kapitel Ressourcen, Teil Holz, 16.10.)
+
+Vorgabe: `docs/superpowers/specs/2026-10-16-baeume-faellen-design.md`; Bau: `Tools/baum_setup.py`, `Tools/add_baum.mjs`; wie ESRPGs
+Baum innen arbeitet: `docs/reference/esrpg-baum.md`. Prüfungen: Teile `baum_*_bew` in `Tools/check_gasp_bewegung.py`.
+
+**So ist es aufgebaut:** Alle fällbaren Bäume sind Kinder von **`Content/Ash/Items/Resources/BP_AshTree_Base`** (selbst ein Kind von
+ESRPGs `BP_Tree_Base`). Jede Baumart und -größe hat einen eigenen Baum-BP (`BP_AshTree_Oak`, `_Oak_b` … `_f`, `BP_AshTree_Spruce`,
+`_Spruce_02/_03`, `BP_AshTree_Beech_01` … `_04`, dazu Kiefer `Pine_*` und Tanne `Fir_*`). Im Wald stehen die Bäume als Foliage
+(`FT_AshTree_*`); kommt ein Spieler nahe, tauscht ESRPG die Instanz gegen den Baum-BP.
+
+**Wo einstellen:** Baum-BP öffnen → **Class Defaults** → Kategorie **Ash|Baum** (neue Werte) bzw. die ESRPG-Felder darüber. Ein Wert in
+`BP_AshTree_Base` gilt nicht automatisch für die schon vorhandenen Kinder – darum setzt `baum_setup.py werte` jeden Baum-BP einzeln.
+**Wichtig:** `baum_setup.py werte` stellt die Vorgaben unten bei jedem Lauf wieder her. Willst du einen Wert dauerhaft ändern, sag Claude
+die Zahl, dann kommt sie ins Skript. Nur **`RespawnTage`** bleibt so, wie du ihn je Baum-BP einträgst.
+
+### 46.1 Hiebe und Kerbe
+
+| Wert | Wo | Bedeutung | Standard |
+|---|---|---|---|
+| `MaxDurability` (ESRPG) | je Baum-BP | Leben des stehenden Baums. `werte` rechnet es aus der Baumhöhe: unter 10 m **jung** = 5 Steinbeil-Hiebe, unter 20 m **mittel** = 10, darüber **groß** = 15 (Hiebe × Holzschaden des Steinbeils 15) | 75 / 150 / 225 |
+| Holzschaden je Beil | Tabelle `DT_Items`, Zeile des Beils → `WoodcuttingDamage` | Schaden je Hieb; besseres Beil = weniger Hiebe | Steinbeil 15 |
+| `KerbeStufen` | Ash\|Baum | in so vielen Stufen wird die Kerbe im Stamm tiefer (die letzte Stufe = Knarzen) | 4 |
+| `KerbeHoehe` | Ash\|Baum | Höhe der Kerbe über dem Stammfuß | 60 cm |
+| `ZitternGrad` / `ZitternDauer` | Ash\|Baum | so stark und so lange zittert der Baum je Hieb | 1,5° / 0,6 s |
+| `BlaetterEffekt` | Ash\|Baum | Blätter-Effekt je Hieb | `NS_FallingLeaves` |
+
+Aussehen der Kerbe: Material `Content/Ash/Items/Resources/Baum/M_AshKerbe` (Instanz `MI_AshKerbe`, Wert *Tiefe*).
+
+### 46.2 Fall und Fallschaden
+
+| Wert | Wo | Bedeutung | Standard |
+|---|---|---|---|
+| `FallDauer` | Ash\|Baum | so viele Sekunden dauert das Kippen | 2,4 s |
+| `FallSchadenAnteil` | Ash\|Baum | Schaden für jeden im Fallbereich, Anteil der vollen Gesundheit (0,25 = ein Viertel) | 0,25 |
+| `FallBreite` | Ash\|Baum | Breite des Fallbereichs links und rechts vom Stamm | 150 cm |
+| `UmwerfKraft` | Ash\|Baum | so stark wird man weggeschleudert | 600 |
+| `KnarzTon` | Ash\|Baum | Ton vor dem Fall (Platzhalter `A_Creak_01_Cue`) | `A_Creak_01_Cue` |
+| `KroneSlots` | Ash\|Baum | Material-Plätze der Krone, die beim Aufschlag verschwinden. **Nicht von Hand:** `werte` sucht sie über den Material-Namen (Blätter, leaf, branch, TwoSided, Decoration, Impostor …) | je Modell |
+
+Der Baum kippt immer vom Spieler weg, der den letzten Hieb setzt.
+
+### 46.3 Liegender Stamm und Beute
+
+| Wert | Wo | Bedeutung | Standard |
+|---|---|---|---|
+| `Stuecke` | Ash\|Baum | in so viele Stücke wird der liegende Stamm gehackt | 3 |
+| `StueckHaltbarkeit` | Ash\|Baum | Leben je Stück | 40 |
+| `GrundHolzschaden` | Ash\|Baum | Vergleichswert für „besseres Beil = mehr Holz“: Faktor = Schaden des Hiebs ÷ diesem Wert (1 bis 2). Mit der Wahrscheinlichkeit Faktor − 1 fällt die Stück-Beute ein zweites Mal. Steinbeil ≈ 1 (selten doppelt), Stahlbeil = 2 (immer doppelt) | 15 (Holzschaden Steinbeil) |
+| `StueckLootHandle` | Ash\|Baum | Beute-Zeile je fertigem Stück (setzt `werte`: Zeile `…_Hit` → `…_Stueck`) | z. B. `Ash_Tree_Oak_Stueck` |
+| `DestructTopLootHandle` (ESRPG) | je Baum-BP | Beute der Krone beim Aufschlag (Äste/Stöcke am Boden) | z. B. `Ash_Tree_Oak_DestructTop` |
+
+**Beute-Mengen ändern:** Datei `Tools/ash_tables/ash_loot_slice.csv`, Zeilen `Ash_Tree_<Art>_…` (Schreibweise `Gegenstand:Chance:Min-Max`,
+z. B. `Ash_Wood_Oak:1:2-3` = immer 2 bis 3 Eichenholz). Danach bei Claude `Tools/ash_tables/apply_loot.py` laufen lassen – es schreibt die
+Zeilen in ESRPGs Tabelle `DT_LootLists`. Heute: Eiche → **Eichenholz**, Fichte, Kiefer, Tanne und **Buche → Holz** (die Buche benutzt die
+Fichten-Zeilen; eigene `Ash_Tree_Beech_*`-Zeilen gibt es, sobald sie etwas anderes geben soll).
+
+### 46.4 Nachwachsen und Verrotten
+
+| Wert | Wo | Bedeutung | Standard |
+|---|---|---|---|
+| **`RespawnTage`** | Ash\|Baum, je Baum-BP | nach so vielen **Spieltagen** steht der große Baum wieder | 3 |
+| `RespawnTime` (ESRPG) | je Baum-BP | dieselbe Zeit in Sekunden. **Nicht von Hand:** `werte` rechnet RespawnTage × Tageslänge × 60 | 10 800 s |
+| `SetzlingAnteil` | Ash\|Baum | nach diesem Anteil der Zeit erscheint der Setzling (0,5 = nach der Hälfte, also nach 1,5 Spieltagen) | 0,5 |
+| `SetzlingMesh` | Ash\|Baum | Modell des Setzlings (leer = großer Baum, ganz klein) | je Art |
+| `NachwachsAbstand` | Ash\|Baum | nur wenn kein Spieler näher ist, wächst etwas nach | 6000 cm |
+| `BauAbstand` | Ash\|Baum | nur wenn kein Bauteil näher steht | 800 cm |
+| `VerrottReste` | Ash\|Baum | Holz und Äste am Boden verschwinden nach so vielen Sekunden **echter Zeit** ohne Spieler in der Nähe | 1800 s (30 Minuten) |
+| `VerrottStamm` | Ash\|Baum | ein angefangener liegender Stamm verschwindet nach **1 Spieltag** (rechnet `werte` aus der Tageslänge) | 3600 s |
+| `PruefTakt` | Ash\|Baum | so oft prüft der Baum Spielernähe und Verrotten | 30 s |
+
+**Tageslänge geändert?** Die Tageslänge steht in `Content/Ash/Systems/Weather/BP_AshWeatherManager` → `DayLengthMinutes` (heute 60 Minuten
+= 1 Spieltag). Nach jeder Änderung bei Claude `baum_setup.py werte` und danach `baum_setup.py speichern` laufen lassen, sonst stimmen
+Nachwachsen und Verrotten nicht mehr.
+
+### 46.5 Modelle je Baum-BP (Stand 16.10.)
+
+| Art | Baum-BP | Baum (`DefaultMesh`) | Stumpf (`CuttedMesh`) | Setzling (`SetzlingMesh`) |
+|---|---|---|---|---|
+| Eiche | `BP_AshTree_Oak`, `_b` … `_f` | MAE `SM_Oak_Tree_a` … `_f` (21–33 m, alle „groß“) | `SM_TreeStumpB` | `SM_Oak_Sapling_a` |
+| Fichte | `BP_AshTree_Spruce`, `_02`, `_03` | grüne Kopien `SM_AshTree_Spruce_Gruen(_02/_03)` von `spruce_full_01…03` (10–12 m) | `SM_FirTreeStump` | `spruce_small_03` / `_04` |
+| Buche | `BP_AshTree_Beech_01` … `_04` | `SM_EuropeanBeech_Forest_05…08_PP` (25 / 15 / 14 / 8 m) | `SM_OldStump` | `SM_EuropeanBeech_Sapling_01/02_PP` |
+| Kiefer, Tanne | `BP_AshTree_Pine_*`, `_Fir_*` | Brushify (unverändert) | `SM_BrokenTreeStump` | – (kleiner Baum) |
+
+Die Zuordnung steht im Skript (`MODELLE` in `Tools/baum_setup.py`). Die Buchen-Texturen sind auf 4K begrenzt (Einstellung *Max Texture Size*
+4096 an sechs Texturen in `Vendor/EuropeanBeech/Textures`; die 8K-Quelle bleibt, zurückstellen geht jederzeit).
+
+### 46.6 Neue Baumart anlegen
+
+1. Rechtsklick auf `BP_AshTree_Base` → **Create Child Blueprint Class**, Name `BP_AshTree_<Art>` (je Größe ein BP, z. B. `_01`, `_02`).
+2. Im neuen BP: `DefaultMesh` (Baum), `CuttedMesh` (Stumpf), `SetzlingMesh` (Setzling) eintragen – oder Claude die Modelle nennen, dann
+   kommen sie in `MODELLE` in `baum_setup.py`.
+3. Beute: in `ash_loot_slice.csv` die Zeilen `Ash_Tree_<Art>_Hit` (leer), `_Destruct` (leer), `_DestructTop` (Äste), `_FullDestruct` und
+   `_Stueck` (Holz je Stück) anlegen, `apply_loot.py` laufen lassen, im BP `HitLootHandle`/`DestructLootHandle`/`DestructTopLootHandle`/
+   `FullDestructLootHandle` auf die neuen Zeilen stellen. `StueckLootHandle` setzt `werte` selbst.
+4. Für den Wald: Foliage-Typ und Tausch-Teil über `Tools/setup_foliage_resources.py` anlegen (`FT_AshTree_<Art>` + `BP_AshInstanced_<Art>`,
+   gleiches Modell wie `DefaultMesh`).
+5. Bei Claude `baum_setup.py werte` und `baum_setup.py speichern` laufen lassen (Leben nach Größe, Krone, Zeiten).

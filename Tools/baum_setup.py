@@ -4,7 +4,9 @@ Teile: lesen (nur lesen: Vorgabewerte von BP_Tree_Base, BP_AshTree_Oak und dem T
       kerbe_material (Task 1: T_Timbers_BC/_N aus LakeTown nach Baum/ kopieren, Decal-Material M_AshKerbe + Instanz MI_AshKerbe)
       basis (Task 1: BP_AshTree_Base als Kind von BP_Tree_Base mit Decal-Bauteil „Kerbe“ (MI_AshKerbe) an StaticMesh und HitTree-Override; alle BP_AshTree_* darauf umhängen)
       werte (Task 1–3, NACH add_baum.mjs kerbe/fall/zerlegen: Vorgaben Kerbe/Zittern/Blätter/Fall/Stücke, Knarz-Ton, Kronen-Slots je Modell,
-             Leben je Baum nach Größe, Grund-Holzschaden (Steinbeil), Stück-Beute je Baum)
+             Leben je Baum nach Größe, Grund-Holzschaden (Steinbeil), Stück-Beute je Baum;
+             Task 6: echte Modelle je Baum-BP (MODELLE), Buchen-Texturen auf 4K, RespawnTage -> RespawnTime/VerrottStamm aus der
+             Tageslänge von BP_AshWeatherManager – nach jeder Änderung der Tageslänge neu laufen lassen, dann speichern)
       fall_assets (Task 2: Knarz-Ton A_Creak_01(+_Cue) aus dem Lager nach Baum/ kopieren, M_AshUnsichtbar für die Krone)
       fall_basis (Task 2: Bauteil „Stamm“ an BP_AshTree_Base, DestructTree-Override)
       zerlegen_basis (Task 3: FullyDestructTree-Override – der Stumpf bleibt, add_baum.mjs zerlegen leert es)
@@ -251,14 +253,82 @@ def stein_holzschaden():
     return float(re.search(r'WoodcuttingDamage""\),Value=([0-9.]+)', zeile).group(1))
 
 
+# ---- Task 6: echte Modelle (S7even 16.10., docs/analysis/2026-10-16-kapitel-ressourcen.md §6) und Zeiten aus dem Spieltag
+MGE3D = "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/"
+OAK = "/Game/Vendor/MAEOakForest/Meshes/Environments/Trees/"
+PN = "/Game/Vendor/MedievalGameEnvironment/ThirdParty/PN_interactiveSpruceForest/Meshes/small/"
+EB = "/Game/Vendor/EuropeanBeech/Geometry/PivotPainter/"
+# Baum-BP -> (DefaultMesh oder None = bleibt, CuttedMesh = Stumpf, SetzlingMesh). Eichen a–f und Fichten (grüne Kopien von spruce_full_01–03,
+# green_spruce_mesh.py) haben ihre Modelle schon – passend zu ihren Foliage-Typen. Kiefer/Tanne (Pine/Fir) bleiben wie sie sind.
+MODELLE = {**{f"BP_AshTree_Oak{s}": (None, MGE3D + "TreeStumpB/SM_TreeStumpB", OAK + "SM_Oak_Sapling_a") for s in ("", "_b", "_c", "_d", "_e", "_f")},
+           "BP_AshTree_Spruce": (None, MGE3D + "FirTreeStump/SM_FirTreeStump", PN + "spruce_small_03"),
+           "BP_AshTree_Spruce_02": (None, MGE3D + "FirTreeStump/SM_FirTreeStump", PN + "spruce_small_04"),
+           "BP_AshTree_Spruce_03": (None, MGE3D + "FirTreeStump/SM_FirTreeStump", PN + "spruce_small_03"),
+           **{f"BP_AshTree_Beech_0{i}": (EB + f"SM_EuropeanBeech_Forest_0{i + 4}_PP", MGE3D + "OldStump/SM_OldStump", EB + f"SM_EuropeanBeech_Sapling_0{2 - i % 2}_PP")
+              for i in range(1, 5)}}
+WETTER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
+RESPAWN_TAGE = 3.0      # Vorgabe für neue Bäume: großer Baum nach 3 Spieltagen (Setzling nach SetzlingAnteil davon)
+VERROTT_STAMM_TAGE = 1.0
+TEX_MAX = 4096          # Buchen-Texturen (8K) auf 4K begrenzen
+
+
+def buche_4k(meshes):
+    # MaxTextureSize der Buchen-Texturen (Vendor, git-ignoriert) auf 4096: nur eine Einstellung, Quelle bleibt 8K und lässt sich zurückstellen
+    tex = {}
+    for m in meshes:
+        for sl in m.static_materials:
+            if sl.material_interface:
+                for t in unreal.MaterialEditingLibrary.get_material_used_textures(sl.material_interface):
+                    tex[t.get_path_name().split(".")[0]] = t
+    for p, t in sorted(tex.items()):
+        mx = t.get_editor_property("max_texture_size")
+        if p.startswith("/Game/Vendor/EuropeanBeech/") and (mx > TEX_MAX or (mx == 0 and t.blueprint_get_size_x() > TEX_MAX)):
+            t.modify()
+            t.set_editor_property("max_texture_size", TEX_MAX)
+            print(TAG, f"werte: Textur {p} MaxTextureSize {mx} -> {TEX_MAX}, gespeichert {eal.save_loaded_asset(t, only_if_is_dirty=False)}")
+
+
 def teil_werte():
     # Vorgaben an jedem Baum-Standardobjekt (Basis + Kinder) einzeln: Änderungen am Standardobjekt der Basis erreichen schon
     # kompilierte Kinder nicht
     holz = stein_holzschaden()
     loot = unreal.load_asset(ESRPG + "DataTables/DT_LootLists")
     loot_zeilen = {str(n) for n in unreal.DataTableFunctionLibrary.get_data_table_row_names(loot)}
+    # Task 6: RespawnTage (neu, Ash|Baum) – Nachwachszeit in Spieltagen; RespawnTime/VerrottStamm daraus × Tageslänge des Wettermanagers
+    bel = unreal.BlueprintEditorLibrary
+    base_bp = unreal.load_asset(BASE)
+    if "RespawnTage" not in [str(n) for n in bel.list_member_variable_names(base_bp)]:
+        t = unreal.EdGraphPinType()
+        t.import_text('(PinCategory="real",PinSubCategory="double")')
+        if not bel.add_member_variable(base_bp, "RespawnTage", t):
+            raise RuntimeError(f"{TAG}: Variable RespawnTage nicht angelegt")
+        bel.set_blueprint_variable_category(base_bp, "RespawnTage", unreal.Text("Ash|Baum"))
+        bel.compile_blueprint(base_bp)
+        for p in ash_baeume():
+            bel.compile_blueprint(unreal.load_asset(p))
+        print(TAG, "werte: Variable RespawnTage angelegt")
+    tag_s = unreal.get_default_object(unreal.load_asset(WETTER).generated_class()).get_editor_property("DayLengthMinutes") * 60.0
+    beech = []
     for p in [BASE] + ash_baeume():
         c = unreal.get_default_object(unreal.load_asset(p).generated_class())
+        name = p.split("/")[-1]
+        if name in MODELLE:
+            dm, cut, setz = MODELLE[name]
+            if dm:
+                c.set_editor_property("DefaultMesh", unreal.load_asset(dm))
+            c.set_editor_property("CuttedMesh", unreal.load_asset(cut))
+            c.set_editor_property("SetzlingMesh", unreal.load_asset(setz))
+            if "Beech" in name:
+                beech += [c.get_editor_property("DefaultMesh"), c.get_editor_property("SetzlingMesh")]
+                # Buche gibt Holz, nicht Eichenholz (Vorgabe §3): Beute-Zeilen der Fichte, bis die Buche eigene Ash_Tree_Beech_*-Zeilen bekommt
+                for h in ("HitLootHandle", "DestructLootHandle", "DestructTopLootHandle", "FullDestructLootHandle"):
+                    alt = str(c.get_editor_property(h).row_name)
+                    c.set_editor_property(h, unreal.DataTableRowHandle(data_table=loot, row_name=alt.replace("Ash_Tree_Oak_", "Ash_Tree_Spruce_")))
+            print(TAG, f"werte: {name} Modell {c.get_editor_property('DefaultMesh').get_name()}, Stumpf {cut.split('/')[-1]}, Setzling {setz.split('/')[-1]}")
+        # Zeiten aus dem Spieltag (eigene RespawnTage je Baum-BP bleiben; 0 = noch nie gesetzt -> Vorgabe)
+        if c.get_editor_property("RespawnTage") <= 0:
+            c.set_editor_property("RespawnTage", RESPAWN_TAGE)
+        c.set_editor_property("RespawnTime", c.get_editor_property("RespawnTage") * tag_s)
         for n, v in VORGABEN.items():
             c.set_editor_property(n, v)
         c.set_editor_property("BlaetterEffekt", unreal.load_asset(BLAETTER))
@@ -276,6 +346,9 @@ def teil_werte():
         # Task 4: Nachwachsen + Verrotten
         for n, v in NACHWACHS_VORGABEN.items():
             c.set_editor_property(n, v)
+        c.set_editor_property("VerrottStamm", VERROTT_STAMM_TAGE * tag_s)
+        print(TAG, f"werte: {name} Nachwachsen {c.get_editor_property('RespawnTage'):g} Spieltage = {c.get_editor_property('RespawnTime'):.0f} s, "
+                   f"angefangener Stamm verrottet nach {VERROTT_STAMM_TAGE:g} Spieltag = {c.get_editor_property('VerrottStamm'):.0f} s")
         stueck = str(c.get_editor_property("HitLootHandle").row_name).replace("_Hit", "_Stueck")
         if stueck in loot_zeilen:
             c.set_editor_property("StueckLootHandle", unreal.DataTableRowHandle(data_table=loot, row_name=stueck))
@@ -290,10 +363,12 @@ def teil_werte():
         c.set_editor_property("MaxDurability", leben)
         c.set_editor_property("Durability", leben)
         print(TAG, f"werte: {p.split('/')[-1]} Höhe {h:.0f} cm -> {groesse}, Leben {leben:g} ({HIEBE[groesse]} Hiebe × {holz:g})")
+    buche_4k([m for m in beech if m])
     w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor):
         if a.get_actor_label() in ("Ash_Test_Eiche", "Ash_Test_Fichte"):
-            print(TAG, f"werte: {a.get_actor_label()} auf der Karte: Leben {a.get_editor_property('Durability')}/{a.get_editor_property('MaxDurability')}, KerbeStufen {a.get_editor_property('KerbeStufen')}")
+            print(TAG, f"werte: {a.get_actor_label()} auf der Karte: Leben {a.get_editor_property('Durability')}/{a.get_editor_property('MaxDurability')}, KerbeStufen {a.get_editor_property('KerbeStufen')}, "
+                       f"Stumpf {a.get_editor_property('CuttedMesh').get_name()}, Setzling {a.get_editor_property('SetzlingMesh')}, RespawnTime {a.get_editor_property('RespawnTime')}")
 
 
 # ---- Task 2: Fall, Aufschlag, Krone
@@ -389,7 +464,8 @@ def teil_zerlegen_basis():
 
 
 # ---- Task 4: Nachwachsen + Verrotten
-# Vorgaben (Brief Task 4, alle einstellbar; SetzlingMesh bleibt leer = DefaultMesh mit Maßstab 0,15, Modelle je Art in Task 6)
+# Vorgaben (Brief Task 4, alle einstellbar; SetzlingMesh leer = DefaultMesh mit Maßstab 0,15 – Modelle je Art seit Task 6 in MODELLE;
+# VerrottStamm überschreibt teil_werte mit VERROTT_STAMM_TAGE × Spieltag)
 NACHWACHS_VORGABEN = {"SetzlingAnteil": 0.5, "NachwachsAbstand": 6000.0, "BauAbstand": 800.0, "VerrottReste": 1800.0, "VerrottStamm": 3600.0, "PruefTakt": 30.0}
 
 
