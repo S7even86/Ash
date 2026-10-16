@@ -1,5 +1,5 @@
 row,template,name_de,desc_de,icon,max_stack,weight,max_durability,can_decay,decay_time,decay_item,extra_tags,equip_attrs,building,max_charges,drop_mesh
-Ash_Wood_Oak,Component_Wood,Eichenholz,Hartes Holz der Eiche. Ihre Gerbstoffe machen aus Fell Leder.,T_Icon_Planks,100,0.8,,,,,,,
+Ash_Wood_Oak,Component_Wood,Hartholz,Hartes Holz von Eiche und Buche. Die Gerbstoffe der Eiche machen aus Fell Leder.,T_Icon_Planks,100,0.8,,,,,,,
 Ash_Ore_Copper,Component_IronOre,Kupfererz,Grünlich angelaufenes Erz. Wird im Ofen geschmolzen.,T_Icon_Metal_Ore,50,1.0,,,,,,,
 Ash_Herb_Yarrow,Component_BlueFlowers,Schafgarbe,Heilkraut mit weißen Dolden. Stillt Blutungen.,T_Icon_BlueFlowers,50,0.05,,,,,,,
 Ash_Herb_Nettle,Component_RedFlowers,Brennnessel,"Brennt auf der Haut, stärkt aber den Körper. Ihre Fasern lassen sich verspinnen.",T_Icon_RedFlowers,50,0.05,,,,,,,
@@ -69,7 +69,7 @@ Ash_Bow_Long,Weapon_Bow,Langbogen,Mannshoher Bogen aus Hartholz. Schwer zu spann
 Ash_Bow_Legend,Weapon_Bow,Legendärer Bogen,Ein uralter Bogen unbekannter Herkunft. Seine Pfeile fliegen weit und treffen tief.,T_Icon_Ore,1,2.5,500,,,,EasyRPG.Items.Repairable,EasyRPG.Attributes.Base.Damage:60;EasyRPG.Attributes.Base.CriticalDamage:3.5,,,/Game/Ash/Items/LegendBow/SM_AshLegendBow
 Ash_Wood_Ash,Ash_Wood_Oak,Eschenholz,Zähes helles Holz der Esche. Splittert nicht und eignet sich für Werkzeugstiele.,T_Icon_Planks,100,0.7,,,,,,,,,
 Ash_Handle_Wood,Ash_Stick,Holzstiel,Geschnitzter Stiel für Werkzeuge der Kupfer-Stufe.,T_Icon_Wood,20,0.3,,,,,,,,,/Game/Ash/Items/Handles/SM_AshHandle_Wood
-Ash_Handle_Oak,Ash_Stick,Eichenstiel,Harter Stiel aus Eichenholz für Werkzeuge der Eisen-Stufe.,T_Icon_Wood,20,0.4,,,,,,,,,/Game/Ash/Items/Handles/SM_AshHandle_Oak
+Ash_Handle_Oak,Ash_Stick,Eichenstiel,Harter Stiel aus Hartholz für Werkzeuge der Eisen-Stufe.,T_Icon_Wood,20,0.4,,,,,,,,,/Game/Ash/Items/Handles/SM_AshHandle_Oak
 Ash_Handle_Ash,Ash_Stick,Eschenstiel,Zäher Stiel aus Eschenholz für Werkzeuge der Stahl-Stufe.,T_Icon_Wood,20,0.35,,,,,,,,,/Game/Ash/Items/Handles/SM_AshHandle_Ash
 Ash_Steel_Lump,Component_IronIngot,Stahlklumpen,Eisen mit Kohle geschmolzen. Am Amboss wird daraus ein Barren.,T_Icon_Ore,100,1.0,,,,,,,,,/Game/Ash/Items/Steel/SM_AshSteelLump
 Ash_Steel_Ingot,Component_IronIngot,Stahlbarren,Harter Stahl für die besten Werkzeuge.,T_Icon_Ore,100,1.0,,,,,,,,,/Game/Ash/Items/Steel/SM_AshSteelIngot

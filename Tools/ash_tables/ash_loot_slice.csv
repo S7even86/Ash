@@ -32,3 +32,8 @@ Ash_Bandit_Melee,Resource_Coins:1:5-20;Weapon_Sword:0.3:1-1:23-69;Usable_CookedM
 Ash_Bandit_Archer,Resource_Coins:1:5-15;Ammo_Arrow:1:4-10;Weapon_Bow:0.25:1-1:30-90;Usable_CookedMeat:0.4:1-1
 Ash_Bandit_Leader,Resource_Coins:1:30-60;Weapon_Metal_Axe:0.6:1-1:36-108;Weapon_Sword:0.4:1-1:23-69
 Ash_Wolf_Carcass,Usable_RawMeat:1:2-3;Ash_Fur:1:1-2;Ash_Bone:1:2-3;Ash_Sinew:1:1-2
+Ash_Tree_Beech_Hit,
+Ash_Tree_Beech_Destruct,
+Ash_Tree_Beech_DestructTop,Ash_Stick:1:2-4
+Ash_Tree_Beech_FullDestruct,Ash_Wood_Oak:1:2-3
+Ash_Tree_Beech_Stueck,Ash_Wood_Oak:1:2-3

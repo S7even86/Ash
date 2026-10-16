@@ -36,7 +36,7 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 | Nr. | Was tun | Worauf achten | Ergebnis |
 |---|---|---|---|
 | 3.1 | liegenden Stamm mit dem Beil hacken | Stamm wird in 3 Stücken abgebaut, jedes fertige Stück wirft Holz auf den Boden. **Bekannt:** dünne liegende Stämme trifft man evtl. nur mit Blick steil nach unten. Bitte prüfen, ob es mit dem neuen tiefen Werkzeug-Hieb jetzt auch flacher geht | |
-| 3.2 | Holz und Äste mit **E** aufheben | Eiche gibt **Eichenholz**, Fichte und Buche **Holz** | |
+| 3.2 | Holz und Äste mit **E** aufheben | Eiche und Buche geben **Hartholz**, Fichte **Weichholz** | |
 | 3.3 | einen Stamm mit dem Stahlbeil zerlegen | Stahlbeil gibt doppelt so viel Holz je Stück. **Frage:** Das Steinbeil gibt wegen der Schadensschwankung manchmal auch doppelt (selten). Soll das Steinbeil **nie** doppelt geben? Dann setzen wir `GrundHolzschaden` auf etwa 19 | |
 | 3.4 | auf den Stumpf schlagen | Stumpf bleibt immer stehen | |
 

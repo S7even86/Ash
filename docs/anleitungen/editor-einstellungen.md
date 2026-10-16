@@ -1748,9 +1748,9 @@ Der Baum kippt immer vom Spieler weg, der den letzten Hieb setzt.
 | `DestructTopLootHandle` (ESRPG) | je Baum-BP | Beute der Krone beim Aufschlag (Äste/Stöcke am Boden) | z. B. `Ash_Tree_Oak_DestructTop` |
 
 **Beute-Mengen ändern:** Datei `Tools/ash_tables/ash_loot_slice.csv`, Zeilen `Ash_Tree_<Art>_…` (Schreibweise `Gegenstand:Chance:Min-Max`,
-z. B. `Ash_Wood_Oak:1:2-3` = immer 2 bis 3 Eichenholz). Danach bei Claude `Tools/ash_tables/apply_loot.py` laufen lassen – es schreibt die
-Zeilen in ESRPGs Tabelle `DT_LootLists`. Heute: Eiche → **Eichenholz**, Fichte, Kiefer, Tanne und **Buche → Holz** (die Buche benutzt die
-Fichten-Zeilen; eigene `Ash_Tree_Beech_*`-Zeilen gibt es, sobald sie etwas anderes geben soll).
+z. B. `Ash_Wood_Oak:1:2-3` = immer 2 bis 3 Hartholz). Danach bei Claude `Tools/ash_tables/apply_loot.py` laufen lassen – es schreibt die
+Zeilen in ESRPGs Tabelle `DT_LootLists`. Heute (Holzgruppen, Kapitel Ressourcen §8): Eiche und **Buche → Hartholz** (`Ash_Wood_Oak`, die Buche hat eigene `Ash_Tree_Beech_*`-Zeilen),
+Fichte, Kiefer, Tanne → **Weichholz** (`Component_Wood`). Die internen Zeilennamen bleiben, nur die Anzeigenamen wurden geändert.
 
 ### 46.4 Nachwachsen und Verrotten
 

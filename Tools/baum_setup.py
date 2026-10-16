@@ -320,10 +320,10 @@ def teil_werte():
             c.set_editor_property("SetzlingMesh", unreal.load_asset(setz))
             if "Beech" in name:
                 beech += [c.get_editor_property("DefaultMesh"), c.get_editor_property("SetzlingMesh")]
-                # Buche gibt Holz, nicht Eichenholz (Vorgabe §3): Beute-Zeilen der Fichte, bis die Buche eigene Ash_Tree_Beech_*-Zeilen bekommt
+                # Buche gibt Hartholz wie die Eiche (Kapitel Ressourcen §8): eigene Beute-Zeilen Ash_Tree_Beech_* (Ash_Wood_Oak = Hartholz)
                 for h in ("HitLootHandle", "DestructLootHandle", "DestructTopLootHandle", "FullDestructLootHandle"):
                     alt = str(c.get_editor_property(h).row_name)
-                    c.set_editor_property(h, unreal.DataTableRowHandle(data_table=loot, row_name=alt.replace("Ash_Tree_Oak_", "Ash_Tree_Spruce_")))
+                    c.set_editor_property(h, unreal.DataTableRowHandle(data_table=loot, row_name="Ash_Tree_Beech_" + alt.rsplit("Ash_Tree_", 1)[-1].split("_", 1)[1]))
             print(TAG, f"werte: {name} Modell {c.get_editor_property('DefaultMesh').get_name()}, Stumpf {cut.split('/')[-1]}, Setzling {setz.split('/')[-1]}")
         # Zeiten aus dem Spieltag (eigene RespawnTage je Baum-BP bleiben; 0 = noch nie gesetzt -> Vorgabe)
         if c.get_editor_property("RespawnTage") <= 0:
