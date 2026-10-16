@@ -158,12 +158,13 @@
    "max": 12
   },
   {
-   "pack": "NEU Forest Path Stümpfe (Megascans)",
+   "pack": "NEU Forest Path Stümpfe + Äste (Megascans)",
    "ordner": [
-    "/Game/MS_ForestTut/3D_Asset"
+    "/Game/MS_ForestTut/3D_Asset",
+    "/Game/MS_ForestTut/Scatter_3D"
    ],
-   "muster": "(?i)stump",
-   "max": 6
+   "muster": "(?i)(stump|branch)",
+   "max": 20
   },
   {
    "pack": "NEU Megaplants Bäume (Skelett, Leistung nur im Waldtest)",
@@ -338,10 +339,11 @@
   {
    "pack": "NEU Forest Path Fels (Megascans)",
    "ordner": [
-    "/Game/MS_ForestTut/3D_Asset"
+    "/Game/MS_ForestTut/3D_Asset",
+    "/Game/MS_ForestTut/Scatter_3D"
    ],
    "muster": "(?i)(granite|rock)",
-   "max": 4
+   "max": 20
   }
  ]
 }
