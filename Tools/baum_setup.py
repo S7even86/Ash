@@ -3,9 +3,12 @@ Aufruf: ue_remote.py "G:/Game/Tools/baum_setup.py <teil>" --project Ash
 Teile: lesen (nur lesen: Vorgabewerte von BP_Tree_Base, BP_AshTree_Oak und dem Test-Baum Ash_Test_Eiche, Beute-Zeilen Ash_Tree_Oak_*, Boden-Gegenstand BP_Item)
       kerbe_material (Task 1: T_Timbers_BC/_N aus LakeTown nach Baum/ kopieren, Decal-Material M_AshKerbe + Instanz MI_AshKerbe)
       basis (Task 1: BP_AshTree_Base als Kind von BP_Tree_Base mit Decal-Bauteil „Kerbe“ (MI_AshKerbe) an StaticMesh und HitTree-Override; alle BP_AshTree_* darauf umhängen)
-      werte (Task 1, NACH add_baum.mjs kerbe: Vorgaben Kerbe/Zittern/Blätter an jedem Baum, Leben je Baum nach Größe)
+      werte (Task 1+2, NACH add_baum.mjs kerbe/fall: Vorgaben Kerbe/Zittern/Blätter/Fall, Knarz-Ton, Kronen-Slots je Modell, Leben je Baum nach Größe)
+      fall_assets (Task 2: Knarz-Ton A_Creak_01(+_Cue) aus dem Lager nach Baum/ kopieren, M_AshUnsichtbar für die Krone)
+      fall_basis (Task 2: Bauteil „Stamm“ an BP_AshTree_Base, DestructTree-Override)
       speichern (genau die Assets dieses Plans: BP_AshTree_Base, BP_AshTree_*, Ordner Baum/ – nie L_AshTests/Spielfigur/AC_AshWerkzeug)
 Reihenfolge Task 1: kerbe_material -> basis -> node Tools/add_baum.mjs kerbe -> ash_rpc.mjs BaumHiebFx --multicast -> werte -> speichern
+Reihenfolge Task 2: fall_assets -> fall_basis -> node Tools/add_baum.mjs fall -> ash_rpc.mjs BaumAufschlagFx --multicast -> werte -> speichern
 Signaturen/Abläufe der ESRPG-Klasse: .superpowers/sdd/2026-10-16-baeume-faellen/esrpg-baum.md"""
 import json
 import sys
@@ -250,6 +253,14 @@ def teil_werte():
         for n, v in VORGABEN.items():
             c.set_editor_property(n, v)
         c.set_editor_property("BlaetterEffekt", unreal.load_asset(BLAETTER))
+        # Task 2: Fall-Werte, Knarz-Ton, Kronen-Slots je Modell
+        for n, v in FALL_VORGABEN.items():
+            c.set_editor_property(n, v)
+        c.set_editor_property("KnarzTon", unreal.load_asset(KNARZ_CUE))
+        mesh = c.get_editor_property("DefaultMesh")
+        krone = [i for i, sl in enumerate(mesh.static_materials) if sl.material_interface and any(k in sl.material_interface.get_name().lower() for k in KRONE_MUSTER)]
+        c.set_editor_property("KroneSlots", krone)
+        print(TAG, f"werte: {p.split('/')[-1]} Krone {[mesh.static_materials[i].material_interface.get_name() for i in krone]}")
         if p == BASE:
             continue
         b = c.get_editor_property("DefaultMesh").get_bounding_box()
@@ -263,6 +274,82 @@ def teil_werte():
     for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor):
         if a.get_actor_label() in ("Ash_Test_Eiche", "Ash_Test_Fichte"):
             print(TAG, f"werte: {a.get_actor_label()} auf der Karte: Leben {a.get_editor_property('Durability')}/{a.get_editor_property('MaxDurability')}, KerbeStufen {a.get_editor_property('KerbeStufen')}")
+
+
+# ---- Task 2: Fall, Aufschlag, Krone
+M_UNSICHTBAR = f"{BAUM}/M_AshUnsichtbar"
+LAGER_AUDIO = "G:/AshLager/AshLager/Content/MedievalVillage/Audio"   # Lager nur lesen
+KNARZ, KNARZ_CUE = f"{BAUM}/A_Creak_01", f"{BAUM}/A_Creak_01_Cue"
+# Vorgaben Fall (Brief Task 2, alle einstellbar)
+FALL_VORGABEN = {"FallDauer": 2.4, "FallSchadenAnteil": 0.25, "FallBreite": 150.0, "UmwerfKraft": 600.0}
+# Krone = Material-Slots, deren Material nach Blättern/Zweigen/Fernansicht heißt (alle heutigen Ash-Bäume sind ein einziges Modell)
+KRONE_MUSTER = ("leaves", "leaf", "branch", "blatt", "twosided", "decoration", "impostor", "imposter")
+
+
+def teil_fall_assets():
+    import os
+    import shutil
+    # Knarz-Ton aus dem Lager (MedievalVillage, gleiche Lizenzlage wie der Rest des Lagers): .uasset-Dateien kopieren, im Editor
+    # einlesen, im Cue den Wave-Verweis auf die Kopie umbiegen (er zeigte auf /Game/MedievalVillage/...) und beide neu speichern
+    ziel = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir()) + BAUM.replace("/Game/", "")
+    for quelle, name in ((f"{LAGER_AUDIO}/Audio/A_Creak_01.uasset", "A_Creak_01.uasset"), (f"{LAGER_AUDIO}/A_Creak_01_Cue.uasset", "A_Creak_01_Cue.uasset")):
+        if not os.path.exists(f"{ziel}/{name}"):
+            shutil.copyfile(quelle, f"{ziel}/{name}")
+            print(TAG, "kopiert", name)
+    unreal.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous([BAUM], True)
+    wave, cue = unreal.load_asset(KNARZ), unreal.load_asset(KNARZ_CUE)
+    if not wave or not cue:
+        raise RuntimeError(f"{TAG}: Knarz-Ton nicht ladbar ({wave}, {cue})")
+    n_fix, offen = 0, [cue.get_editor_property("first_node")]
+    while offen:
+        node = offen.pop()
+        if node is None:
+            continue
+        if isinstance(node, unreal.SoundNodeWavePlayer):
+            node.set_editor_property("sound_wave_asset_ptr", wave)
+            n_fix += 1
+        offen += list(node.get_editor_property("child_nodes"))
+    if not n_fix:
+        raise RuntimeError(f"{TAG}: im Knarz-Cue keinen Wave-Knoten gefunden")
+    print(TAG, "fall_assets: Cue", cue.get_name(), "Wave-Knoten umgebogen", n_fix, "Dauer", round(cue.get_editor_property("duration"), 2), "s")
+    # unsichtbares Material für die Krone (Masked, Deckkraft-Maske 0)
+    if not eal.does_asset_exist(M_UNSICHTBAR):
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("M_AshUnsichtbar", BAUM, unreal.Material, unreal.MaterialFactoryNew())
+    m = unreal.load_asset(M_UNSICHTBAR)
+    ML.delete_all_material_expressions(m)
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    m.set_editor_property("two_sided", True)
+    c = ML.create_material_expression(m, unreal.MaterialExpressionConstant, -300, 0)
+    c.set_editor_property("r", 0.0)
+    ML.connect_material_property(c, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+    ML.recompile_material(m)
+    if not ML.get_material_property_input_node(m, unreal.MaterialProperty.MP_OPACITY_MASK):
+        raise RuntimeError(f"{TAG}: M_AshUnsichtbar ohne Deckkraft-Maske")
+    print(TAG, "fall_assets: M_AshUnsichtbar", m.get_editor_property("blend_mode"))
+
+
+def teil_fall_basis():
+    # Bauteil „Stamm“ (StaticMeshComponent an der Wurzel, unsichtbar, ohne Kollision): übernimmt beim Fall den Baum (DefaultMesh) und
+    # dreht sich um den Stammfuß; StaticMesh zeigt dann über ESRPGs UpdateTreeMesh den Stumpf. DestructTree-Override (ohne Parent-Aufruf –
+    # die Logik schreibt add_baum.mjs fall).
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    base = unreal.load_asset(BASE)
+    teile = bp_bauteile(base)
+    if "Stamm" not in teile:
+        h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=teile["DefaultSceneRoot"][0], new_class=unreal.StaticMeshComponent, blueprint_context=base))
+        sds.rename_subobject(h, unreal.Text("Stamm"))
+        print(TAG, "Bauteil Stamm angelegt", fehler)
+    sv = unreal.SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(bp_bauteile(base)["Stamm"][1], base)
+    sv.set_editor_property("visible", False)
+    sv.set_collision_profile_name("NoCollision")
+    sv.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+    if "DestructTree" not in unreal.BlueprintEditorLibrary.list_graph_names(base):
+        unreal.BlueprintEditorLibrary.add_function_override(base, "DestructTree")
+        print(TAG, "DestructTree-Override angelegt")
+    unreal.BlueprintEditorLibrary.compile_blueprint(base)
+    for p in ash_baeume():
+        unreal.BlueprintEditorLibrary.compile_blueprint(unreal.load_asset(p))
+    print(TAG, "fall_basis: Graphen", list(unreal.BlueprintEditorLibrary.list_graph_names(base)))
 
 
 def teil_speichern():
@@ -281,7 +368,7 @@ if pie():
     raise RuntimeError(f"{TAG}: Play läuft")
 if PART == "lesen":
     teil_lesen()
-elif PART in ("kerbe_material", "basis", "werte", "speichern"):
+elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis"):
     globals()[f"teil_{PART}"]()
 else:
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART}")

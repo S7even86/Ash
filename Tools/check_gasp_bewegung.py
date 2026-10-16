@@ -4934,6 +4934,254 @@ if PART == "baum_kerbe_bew":
     STEPS.sort(key=lambda x: x[0])
 
 
+# ---- Bäume fällen Task 2: Knarzen, Fall vom Schläger weg, Hindernis, Fallschaden + Umwerfen, Aufschlag, Krone weg, Beute der Krone.
+# Durchläufe in einer Play-Sitzung (L_AshTests wird nie gespeichert, Hilfsobjekte nur in der Play-Kopie):
+#  1. Fels: Ash_Test_Kupfer wird 4 m nördlich vor Ash_Test_Fichte gesetzt -> FallWinkel < 80, Stamm steckt nicht im Fels.
+#  2. Eiche + Wolf: Wolf (DebugSpawner) 6 m nördlich der Eiche, Spieler südlich -> Eiche liegt nach Norden, Wolf verliert 20–30 %
+#     und wird umgeworfen, Spieler behält volles Leben, Stumpf sichtbar, Krone ausgeblendet, Beute der Krone liegt an der Krone.
+# Die Foliage-Eiche 14 m nördlich (Raum „Foliage“) bekommt in der Play-Kopie keine Kollision – sonst stoppt sie den Fall (richtig so,
+# aber nicht dieser Durchlauf). Leben der Bäume wird auf 1 gesetzt (ein Hieb fällt).
+def bf_stamm(b):
+    return next((c for c in b.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "Stamm"), None)
+
+
+def bf_lage(b):
+    # Neigung des Stamms aus der Senkrechten (Grad) und Himmelsrichtung, in die die Spitze zeigt
+    import math
+    s = bf_stamm(b)
+    if not s or not s.is_visible():
+        return 0.0, None
+    u = s.get_up_vector()
+    return math.degrees(math.acos(max(-1.0, min(1.0, u.z)))), math.degrees(math.atan2(u.y, u.x))
+
+
+def bf_leben(b, ziel):
+    # Leben (Durability, an Instanzen nicht setzbar) per HitTree mit dem Controller des Spielers auf `ziel` bringen
+    b.call_method("HitTree", (b.get_actor_location() + unreal.Vector(-40.0, 0.0, 100.0), float(b.get_editor_property("Durability")) - ziel, pawn().get_controller()))
+
+
+def bf_vorbereiten():
+    w = world()
+    for f in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFoliageActor):
+        f.set_actor_enable_collision(False)
+    fi = baum("Ash_Test_Fichte").get_actor_location()
+    baum("Ash_Test_Kupfer").set_actor_location(unreal.Vector(fi.x + 400.0, fi.y, fi.z), False, True)
+    sp = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor) if a.get_class().get_name() == "BP_AshDebugSpawner_C")
+    ei = baum("Ash_Test_Eiche").get_actor_location()
+    r = sp.call_method("DebugSpawn", (0, unreal.Vector(ei.x + 600.0, ei.y, ei.z + 100.0)))
+    wolf = r[0] if isinstance(r, tuple) else r
+    # Wolf soll stehen bleiben (nicht zum Spieler laufen): Verhaltensbaum anhalten. Der Controller bleibt – ohne ihn bewegt die
+    # Figuren-Bewegung nichts, auch kein Umwerfen (CanAttack lässt sich an Instanzen nicht setzen)
+    br = wolf.get_controller().get_editor_property("brain_component")
+    if br:
+        br.stop_logic("Prüfung Baum")
+    st["bf_wolf"], st["bf_wolf_ort"] = wolf, wolf.get_actor_location()
+    for n in ("Ash_Test_Fichte", "Ash_Test_Eiche"):
+        b = baum(n)
+        wz_vor(n)()   # Kerbe auf der Spielerseite (erster Treffer legt KerbeYaw fest)
+        bf_leben(b, 1.0)
+    p = pawn()
+    st["bf_spieler"] = (p.get_editor_property("Health"), p.get_editor_property("MaxHealth"))
+    print(f"{TAG} vorbereitet: Kupfer vor der Fichte, Wolf {wolf.get_name()} bei {wolf.get_actor_location()}, Leben Wolf {wolf.get_editor_property('Health')}/{wolf.get_editor_property('MaxHealth')}, Spieler {st['bf_spieler']}")
+
+
+def bf_probe(name):
+    def fn():
+        b = baum(name)
+        neig, yaw = bf_lage(b)
+        wolf = st.get("bf_wolf")
+        # Wolf bis zum Aufschlag der Eiche an seinem Platz unter dem Baum halten (seine KI läuft sonst zum Spieler oder streunt)
+        if wolf and not baum("Ash_Test_Eiche").get_editor_property("Liegt"):
+            wolf.set_actor_location(st["bf_wolf_ort"], False, True)
+            wolf.get_movement_component().stop_movement_immediately()
+        st.setdefault("bf_" + name, []).append((unreal.GameplayStatics.get_time_seconds(world()), float(b.get_editor_property("FallStart")), bool(b.get_editor_property("Liegt")),
+                                                float(b.get_editor_property("FallWinkel")), neig, yaw, bool(b.get_editor_property("Destructed")),
+                                                wolf.get_velocity().z if wolf else 0.0, wolf.get_editor_property("Health") if wolf else 0.0, wolf.get_actor_location() if wolf else None,
+                                                pawn().get_editor_property("Health")))
+    return fn
+
+
+def bf_fels_end():
+    b, pr = baum("Ash_Test_Fichte"), st.get("bf_Ash_Test_Fichte", [])
+    liegt = [x for x in pr if x[2]]
+    print(f"{TAG} Fels: FallStart {pr[-1][1] if pr else None}, Liegt ab Probe {pr.index(liegt[0]) if liegt else None}, FallWinkel {pr[-1][3] if pr else None}, Neigung {pr[-1][4] if pr else None}")
+    if not liegt:
+        return err("Fichte liegt nicht (Liegt nie true)")
+    fw, neig = liegt[-1][3], liegt[-1][4]
+    if not fw < 80.0:
+        err(f"Fels: FallWinkel {fw:.1f}, erwartet < 80 (Kupfer 4 m vor der Fichte)")
+    if abs(neig - fw) > 3.0:
+        err(f"Fels: Stamm-Neigung {neig:.1f}° passt nicht zum FallWinkel {fw:.1f}°")
+    # Stamm durchdringt den Fels nicht: dünne Kugel (20 cm) entlang der Stammachse vom Fuß bis zur Spitze darf den Fels nicht treffen
+    s = bf_stamm(b)
+    fuss = b.get_actor_location() + unreal.Vector(0.0, 0.0, float(b.get_editor_property("KerbeHoehe")))
+    u = s.get_up_vector()
+    laenge = b.get_editor_property("DefaultMesh").get_bounding_box().max.z
+    hit = unreal.SystemLibrary.sphere_trace_single(world(), fuss + u * 150.0, fuss + u * laenge, 20.0, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [b], unreal.DrawDebugTrace.NONE, True)
+    t = hit.to_tuple() if hit else None
+    print(f"{TAG} Fels: Achse frei? {'Treffer ' + t[9].get_actor_label() if t and t[9] else 'frei'} (Länge {laenge:.0f} cm)")
+    if t and t[9] and t[9].get_actor_label() == "Ash_Test_Kupfer":
+        err("Fels: Stamm steckt im Kupfer")
+
+
+def bf_beute(b, griff, mitte, label, radius=600.0):
+    # Boden-Gegenstände dieser Beute-Zeile im waagerechten Umkreis um `mitte`. Pflicht nur, wenn die Zeile einen 100-%-Eintrag hat
+    # (heute: _DestructTop der Eiche nur 75 %/50 % -> Zufall; Task 3 stellt _DestructTop auf Ash_Stick 100 %, leert _Destruct)
+    zeile = str(b.get_editor_property(griff).row_name)
+    dt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists")
+    r = next((x for x in json.loads(unreal.DataTableFunctionLibrary.export_data_table_to_json_string(dt)) if x["Name"] == zeile), None)
+    teile = {}
+    for i in (r["LootItems"] if r else []):
+        teile[i["ItemHandle"]["RowName"]] = max(teile.get(i["ItemHandle"]["RowName"], 0.0), i["LootChance"])
+    beute = {}
+    for it in unreal.GameplayStatics.get_all_actors_of_class(world(), BP_ITEM):
+        d = it.get_actor_location() - mitte
+        z = str(it.get_editor_property("ItemHandle").row_name)
+        if (d.x * d.x + d.y * d.y) ** 0.5 <= radius and z in teile:
+            beute[z] = beute.get(z, 0) + int(it.get_editor_property("Amount"))
+    sicher = any(c >= 1.0 for c in teile.values())
+    print(f"{TAG} Beute {label} ({zeile} {teile}) um {mitte}: {beute}{'' if sicher else ' (nur Zufallsanteile, nicht Pflicht)'}")
+    if sicher and not beute:
+        err(f"keine Beute an {label} ({zeile})")
+
+
+def bf_eiche_end():
+    b, pr = baum("Ash_Test_Eiche"), st.get("bf_Ash_Test_Eiche", [])
+    liegt = [i for i, x in enumerate(pr) if x[2]]
+    fall = [x for x in pr if x[1] > 0.0]
+    print(f"{TAG} Eiche: Proben {len(pr)}, Fall ab {fall[0][0] if fall else None} (FallStart {fall[0][1] if fall else None}), Liegt ab {pr[liegt[0]][0] if liegt else None}")
+    if not liegt:
+        return err("Eiche liegt nicht (Liegt nie true)")
+    x = pr[liegt[-1]]
+    neig, yaw = x[4], x[5]
+    print(f"{TAG} Eiche: Neigung {neig:.1f}°, Richtung {yaw}, FallWinkel {x[3]:.1f}, Zeit Fall-Start -> Liegt {pr[liegt[0]][0] - fall[0][1]:.2f} s")
+    if not 80.0 <= neig <= 95.0:
+        err(f"Eiche: Neigung {neig:.1f}°, erwartet 80–95")
+    if yaw is None or abs(((yaw + 180.0) % 360.0) - 180.0) > 20.0:
+        err(f"Eiche: Fallrichtung {yaw}°, erwartet Norden (0 ± 20°, vom Spieler im Süden weg)")
+    if pr[liegt[0]][0] - fall[0][1] > float(b.get_editor_property("FallDauer")) + 0.3 + 0.15:
+        err("Eiche: liegt nicht nach FallDauer + 0,3 s")
+    sm = baum_stamm(b)
+    if sm.get_editor_property("static_mesh") != b.get_editor_property("CuttedMesh") or not sm.is_visible():
+        err(f"Stumpf nicht sichtbar (StaticMesh {sm.get_editor_property('static_mesh')})")
+    s = bf_stamm(b)
+    slots = list(b.get_editor_property("KroneSlots"))
+    mats = [s.get_material(i).get_name() if s.get_material(i) else None for i in range(s.get_num_materials())]
+    print(f"{TAG} Krone: Slots {slots}, Materialien Stamm {mats}")
+    if not slots or any(mats[i] != "M_AshUnsichtbar" for i in slots):
+        err(f"Krone nicht ausgeblendet ({mats})")
+    if any(mats[i] == "M_AshUnsichtbar" for i in range(len(mats)) if i not in slots):
+        err("Stamm-Material ausgeblendet")
+    # Beute am liegenden Baum: Krone (_DestructTop, Kronenmitte = 3/4 der Höhe) und Stamm (_Destruct, Stammmitte = 0,35 der Höhe)
+    u, h = s.get_up_vector(), b.get_editor_property("DefaultMesh").get_bounding_box().max.z
+    bf_beute(b, "DestructTopLootHandle", b.get_actor_location() + u * (0.75 * h), "Krone")
+    bf_beute(b, "DestructLootHandle", b.get_actor_location() + u * (0.35 * h), "Stamm")
+    wolf = st.get("bf_wolf")
+    w0 = next((y for y in pr if y[8]), None)
+    hp0, mx = (w0[8] if w0 else 0.0), wolf.get_editor_property("MaxHealth")
+    weg = (hp0 - wolf.get_editor_property("Health")) / mx if mx else 0.0
+    wz = [y[7] for y in pr[liegt[0]:liegt[0] + 6]]
+    print(f"{TAG} Wolf: Leben {hp0:.0f} -> {wolf.get_editor_property('Health'):.0f} / {mx:.0f} ({weg * 100:.0f} %), Z-Tempo nach dem Aufschlag {[round(v) for v in wz]}")
+    if not 0.2 <= weg <= 0.3:
+        err(f"Wolf verliert {weg * 100:.0f} % statt 20–30 %")
+    if max(wz, default=0.0) < 100.0:
+        err("Wolf wird nicht umgeworfen (kein Aufwärts-Tempo nach dem Aufschlag)")
+    verlauf = [(round(y[0], 1), y[10]) for z in (st.get("bf_Ash_Test_Fichte", []), pr) for i, y in enumerate(z) if i == 0 or y[10] != z[i - 1][10]]
+    print(f"{TAG} Spieler-Leben (Zeit, Leben) bei Änderung: {verlauf}")
+    hp, mxp = pawn().get_editor_property("Health"), pawn().get_editor_property("MaxHealth")
+    print(f"{TAG} Spieler: Leben {hp:.0f}/{mxp:.0f} (vorher {st['bf_spieler']})")
+    if hp < st["bf_spieler"][0] - 0.5:
+        err(f"Spieler (südlich) verliert Leben: {st['bf_spieler'][0]:.0f} -> {hp:.0f}")
+
+
+def bf_blick():
+    # Kontrollbild: liegende Eiche von der Seite (Spieler 2 m südlich, 6 m westlich des Stumpfs, Blick nach Nordost auf Stumpf + Stamm)
+    p, tl = pawn(), baum("Ash_Test_Eiche").get_actor_location()
+    p.set_actor_location(unreal.Vector(tl.x - 200.0, tl.y - 600.0, p.get_actor_location().z), False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=-10.0, yaw=35.0))
+
+
+if PART == "baum_fall_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (7.5, bf_vorbereiten), (8.0, wz_vor("Ash_Test_Fichte")), (8.5, swing), (8.65, swing_release)] + \
+            [(8.6 + i * 0.1, bf_probe("Ash_Test_Fichte")) for i in range(44)] + [(13.1, bf_fels_end),
+             (13.3, wz_vor("Ash_Test_Eiche")), (13.6, swing), (13.75, swing_release)] + \
+            [(13.7 + i * 0.1, bf_probe("Ash_Test_Eiche")) for i in range(50)] + [(18.8, bf_eiche_end), (19.0, bf_blick), (19.8, nah_schuss), (20.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+# ---- Task 2 Mehrspieler (Review Focus 1; ListenServer, 2 Fenster, nur mit Bildschirm an, ≤ 1 Lauf je Sitzung): der Wirt hackt von
+# Westen (echter Beil-Hieb), dann trifft der Gast von Süden (HitTree mit seinem Controller auf dem Server – Python-Aufrufketten senden
+# keine RPCs, Lehre 7e; der Fall selbst läuft über replizierte Werte und BP-Takte). Erwartet: jeder Treffer zählt einmal, Fall genau
+# einmal, Richtung vom letzten Schläger (Gast, Süden -> Norden), Gast sieht den liegenden Stamm, Stumpf und die ausgeblendete Krone.
+def bk_vor():
+    w = world()
+    for f in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFoliageActor):
+        f.set_actor_enable_collision(False)
+    b = baum("Ash_Test_Eiche")
+    tl = b.get_actor_location()
+    p = pawn()
+    p.set_actor_location(unreal.Vector(tl.x, tl.y - 120.0, p.get_actor_location().z), False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=90.0))
+    p.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=90.0), False)
+    p.call_method("ChangeEnergy", (1000.0, False))
+    gpc = unreal.GameplayStatics.get_player_controller(w, 1)
+    gp = gpc.get_controlled_pawn()
+    gp.set_actor_location(unreal.Vector(tl.x - 200.0, tl.y, p.get_actor_location().z), False, True)
+    st["bk_gast"] = gpc
+    bf_leben(b, 25.0)
+    st["bk"] = [("vorher", round(float(b.get_editor_property("Durability")), 1))]
+
+
+def bk_merk(label):
+    def fn():
+        b = baum("Ash_Test_Eiche")
+        st["bk"].append((label, round(float(b.get_editor_property("Durability")), 1), bool(b.get_editor_property("Destructed")), round(float(b.get_editor_property("FallStart")), 2),
+                         round(float(b.get_editor_property("FallYaw")), 1), int(b.get_editor_property("KerbeStufe"))))
+    return fn
+
+
+def bk_gast_hieb(schaden):
+    def fn():
+        b = baum("Ash_Test_Eiche")
+        b.call_method("HitTree", (b.get_actor_location() + unreal.Vector(-40.0, 0.0, 100.0), schaden, st["bk_gast"]))
+    return fn
+
+
+def bk_end():
+    rows = st.pop("bk", [])
+    print(f"{TAG} koop Baum: {rows}")
+    d = {r[0]: r for r in rows}
+    wirt, gast, danach = d.get("wirt"), d.get("gast"), d.get("danach")
+    if not wirt or not 25.0 - 19.5 <= wirt[1] <= 25.0 - 13.0 or wirt[2]:
+        err(f"Wirt-Hieb zählt nicht genau einmal (Leben {wirt[1] if wirt else None}, erwartet 25 − 13..19)")
+    if not gast or not gast[2] or gast[3] <= 0.0:
+        return err("Gast-Hieb fällt den Baum nicht")
+    if abs(((gast[4] + 180.0) % 360.0) - 180.0) > 20.0:
+        err(f"Fallrichtung {gast[4]}° – erwartet vom letzten Schläger (Gast im Süden) weg nach Norden (0°), nicht vom Wirt (90°)")
+    if not danach or danach[3] != gast[3]:
+        err(f"Fall nicht genau einmal: FallStart {gast[3]} -> {danach[3] if danach else None}")
+    gw = guest_world()
+    gb = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(gw, unreal.Actor) if a.get_actor_label() == "Ash_Test_Eiche"), None) if gw else None
+    if not gb:
+        return err("Eiche im Gast-Fenster nicht gefunden")
+    neig, yaw = bf_lage(gb)
+    s, sm = bf_stamm(gb), baum_stamm(gb)
+    slots = list(gb.get_editor_property("KroneSlots"))
+    mats = [s.get_material(i).get_name() if s.get_material(i) else None for i in range(s.get_num_materials())]
+    print(f"{TAG} Gast sieht: Liegt {gb.get_editor_property('Liegt')}, Neigung {neig:.1f}°, Richtung {yaw}, Stumpf {sm.get_editor_property('static_mesh').get_name() if sm.get_editor_property('static_mesh') else None}, Krone {mats}")
+    if not gb.get_editor_property("Liegt") or not 80.0 <= neig <= 95.0 or yaw is None or abs(((yaw + 180.0) % 360.0) - 180.0) > 20.0:
+        err(f"Gast: Stamm liegt nicht richtig (Liegt {gb.get_editor_property('Liegt')}, Neigung {neig:.1f}, Richtung {yaw})")
+    if sm.get_editor_property("static_mesh") != gb.get_editor_property("CuttedMesh"):
+        err("Gast: Stumpf fehlt")
+    if not slots or any(mats[i] != "M_AshUnsichtbar" for i in slots):
+        err("Gast: Krone nicht ausgeblendet")
+
+
+if PART == "baum_fall_koop_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (7.5, bk_vor), (8.0, swing), (8.15, swing_release), (9.6, bk_merk("wirt")),
+             (9.8, bk_gast_hieb(30.0)), (9.9, bk_merk("gast")), (14.0, bk_gast_hieb(5.0)), (14.1, bk_merk("danach")), (14.5, bk_end), (15.0, None)]
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()
@@ -4974,7 +5222,7 @@ def tick(dt):
 cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
 SEC = ("Editor", "LevelEditor", "PlayIn")
 st["before"] = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
-cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART in ("koop_figur", "koop_bew") else {"PlayNumberOfClients": 1})))
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART in ("koop_figur", "koop_bew", "baum_fall_koop_bew") else {"PlayNumberOfClients": 1})))
 
 
 def restore():

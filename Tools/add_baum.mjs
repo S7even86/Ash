@@ -1,6 +1,6 @@
 // Bäume fällen (Plan docs/superpowers/plans/2026-10-16-baeume-faellen.md): Logik von BP_AshTree_Base (Kind von ESRPG BP_Tree_Base).
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_baum.mjs <schritt...>   (Editor offen, kein Play)
-// Schritte: kerbe (Task 1: Kerbe je Hieb, Zittern, Blätter).
+// Schritte: kerbe (Task 1: Kerbe je Hieb, Zittern, Blätter), fall (Task 2: Knarzen, Fall, Fallschaden, Aufschlag, Krone).
 // Vorher: baum_setup.py kerbe_material + basis (legt BP_AshTree_Base, Decal „Kerbe“ und das HitTree-Override mit Parent-Aufruf an –
 // der DSL kann Parent-Knoten nicht anlegen, BlueprintEditorLibrary.add_function_override kann es).
 // Danach: node Tools/ash_rpc.mjs /Game/Ash/Items/Resources/BP_AshTree_Base BaumHiebFx --multicast; baum_setup.py werte; baum_setup.py speichern
@@ -159,10 +159,11 @@ if (STEPS.includes("kerbe")) {
   await compile(BASE, false);
 
   await writeFn(BASE, "AshKerbeHieb", [["HitLocation", { refPath: "/Script/CoreUObject.Vector" }], ["Damage", "float"], ["Instigator", { class: "/Script/Engine.Controller" }]], `(fn AshKerbeHieb (HitLocation Damage Instigator)
-  ; Server, nach ESRPGs HitTree (Leben = Durability ist schon abgezogen): gefällt -> Kerbe weg (Stumpf); sonst beim ersten Hieb
-  ; KerbeYaw = Richtung Schläger -> Stamm (ohne Schläger: Trefferort -> Stamm), KerbeStufe aus dem verlorenen Leben, Zittern + Blätter an alle
+  ; Server, nach ESRPGs HitTree (Leben = Durability ist schon abgezogen): gefällt -> Kerbe voll (sie fällt mit dem Stamm, Task 2);
+  ; sonst beim ersten Hieb KerbeYaw = Richtung Schläger -> Stamm (ohne Schläger: Trefferort -> Stamm), KerbeStufe aus dem verlorenen
+  ; Leben, Zittern + Blätter an alle
   (if (Variables|State|GetDestructed)
-    (Variables|Ash|Baum|SetKerbeStufe 0)
+    (Variables|Ash|Baum|SetKerbeStufe ${V("KerbeStufen")})
     (else
       (if (< ${V("KerbeStufe")} 1)
         (Variables|Default|SetKerbeVon HitLocation)
@@ -193,4 +194,225 @@ if (STEPS.includes("kerbe")) {
   }
   await compile(BASE);
   for (const g of ["HitTree", "AshKerbeHieb"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
+}
+
+// ---- Task 2: Knarzen, Fall vom Schläger weg (Hindernis-Abfrage), Fallschaden + Umwerfen, Aufschlag, Krone weg, Beute der Krone.
+// Aufbau (Ruling 16.10.): StaticMesh zeigt nach Destructed über ESRPGs OnRep_Destructed -> UpdateTreeMesh den Stumpf (koop-/speicherfest);
+// das Bauteil „Stamm“ (baum_setup.py fall_basis) übernimmt beim Fall den Baum (DefaultMesh) und dreht sich um den Stammfuß (Kerbenhöhe).
+// Vorher: kerbe (AshKerbeHieb lässt die Kerbe beim Fall stehen), baum_setup.py fall_assets + fall_basis (Stamm, DestructTree-Override).
+// Danach: ash_rpc.mjs … BaumAufschlagFx --multicast; baum_setup.py werte; speichern.
+if (STEPS.includes("fall")) {
+  if (!(await graphNames(BASE)).includes("DestructTree")) throw new Error("ASH-BAUM: DestructTree-Override fehlt – erst baum_setup.py fall_basis");
+  const VEC = { refPath: "/Script/CoreUObject.Vector" };
+  await ensureVars(BASE, [
+    // Werte (baum_setup.py werte): FallDauer 2,4 s, FallSchadenAnteil 0,25, FallBreite 150 cm, UmwerfKraft 600, KnarzTon A_Creak_01_Cue, KroneSlots je Modell
+    ["FallYaw", "float", { rep: "Replicated", ...werte }], ["FallStart", "float", { rep: "RepNotify", ...werte }],
+    ["FallWinkel", "float", { rep: "Replicated", ...werte }], ["Liegt", "bool", { rep: "Replicated", ...werte }],
+    ["FallDauer", "float", werte], ["FallSchadenAnteil", "float", werte], ["FallBreite", "float", werte], ["UmwerfKraft", "float", werte],
+    ["KnarzTon", { class: "/Script/Engine.SoundBase" }, werte],
+    ["LetzterTreffer", VEC], ["FallVon", { class: "/Script/Engine.Controller" }], ["FallAktuell", "float"]]);
+  const blueprint = { refPath: BASE };
+  const have = await call("list_variables", { blueprint });
+  if (!have.includes("KroneSlots")) {
+    await call("add_variable", { blueprint, name: "KroneSlots", type_name: "int", container_type: "array" });
+    await call("set_variable_category", { blueprint, variable_name: "KroneSlots", category: "Ash|Baum" });
+  }
+  if (!have.includes("FallIgnorieren")) await call("add_object_variable", { blueprint, name: "FallIgnorieren", object_class: { refPath: "/Script/Engine.Actor" }, container_type: "array" });
+  if (!have.includes("KroneWolke")) await call("add_object_variable", { blueprint, name: "KroneWolke", object_class: { refPath: "/Script/Niagara.NiagaraComponent" }, container_type: "array" });
+  await compile(BASE, false);
+
+  const NOWS = "(GameState|GetServerWorldTimeSeconds :self (Game|GetGameState))";   // Serverzeit: gleicher Fall auf allen Rechnern
+  const FUSS = `(Math|Transform|TransformLocation (Transformation|GetActorTransform) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z ${V("KerbeHoehe")}))`;
+  const RICHT = `(Math|Vector|MakeVector :X (Math|Trig|Cos(Degrees) ${V("FallYaw")}) :Y (Math|Trig|Sin(Degrees) ${V("FallYaw")}) :Z 0.0)`;
+  // Stammrichtung (Welt) bei Winkel w: senkrecht nach oben, um w zur Fallrichtung r gekippt
+  const ACHSE = (r, w) => `(+ (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (Math|Trig|Cos(Degrees) ${w})) (* ${r} (Math|Trig|Sin(Degrees) ${w})))`;
+  const ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C";
+  const SAMMEL_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Collectable/BP_Collectable_Base.BP_Collectable_Base_C";
+  const IS = (a, c) => `(Utilities|ClassIsChildOf :TestClass (Utilities|GetClass ${a}) :ParentClass "${c}")`;
+
+  await writeFn(BASE, "AshTrefferMerken", [["HitLocation", VEC]], `(fn AshTrefferMerken (HitLocation)
+  ; vor ESRPGs HitTree (darin fällt der Baum): Trefferort merken – Fallrichtung, wenn kein Schläger-Pawn da ist (z. B. Pfeil ohne Controller)
+  (Variables|Default|SetLetzterTreffer HitLocation))`);
+
+  await writeFn(BASE, "AshFallWinkel", [["Richtung", VEC], ["Laenge", "float"], ["Winkel", "float", "out"]], `(fn AshFallWinkel (Richtung Laenge)
+  ; Server, vor dem Fall: Hindernis-Abfrage entlang des Fallbogens. Je 2° (Brief: 10° – zu grob, der Stamm steckte bis 7° im Fels)
+  ; eine Kugel (40 cm, Kanal Sicht) entlang der Stammachse vom Fuß+150 cm bis zur Spitze; erster Treffer (Fels, Wand, Baum,
+  ; Foliage-Baum) -> Endwinkel = Treffer − 3°, sonst 90. Figuren (bekommen Fallschaden), Boden-Gegenstände und Sammel-Pflanzen
+  ; halten keinen Baum auf (Objektart-Listen lassen sich im DSL nicht bauen -> Kanal statt Objektarten).
+  ; Die Kanal-Abfrage endet am ersten blockierenden Treffer: ist das ein Gegenstand/eine Figur/Pflanze, kommt er in die Ignorier-Liste
+  ; und derselbe Winkel wird bis zu 3-mal neu abgefragt (sonst wäre ein Fels hinter einem Holzstück am Boden unsichtbar).
+  (bind fuss ${FUSS})
+  (Utilities|Array|Clear (Variables|Default|GetFallIgnorieren))
+  (for i (range 45)
+    (bind w (* (+ i 1) 2.0))
+    (bind u ${ACHSE("Richtung", "w")})
+    (for k (range 4)
+      (bind hits (Collision|MultiSphereTraceByChannel :Start (+ fuss (* u 150.0)) :End (+ fuss (* u Laenge)) :Radius 40.0 :ActorsToIgnore (Variables|Default|GetFallIgnorieren)))
+      (for h hits
+        (bind (b0 b1 t d hloc ip n inn pm a) (Collision|BreakHitResult h))
+        (if (or ${IS("a", "/Script/Engine.Pawn")} (or ${IS("a", ITEM_C)} ${IS("a", SAMMEL_C)}))
+          (Utilities|Array|AddUnique (Variables|Default|GetFallIgnorieren) a)
+          (else
+            (return (Math|Float|Max(Float) 0.0 (- w 3.0))))))))
+  (return 90.0))`);
+
+  await writeFn(BASE, "AshStammDrehen", [["Winkel", "float"]], `(fn AshStammDrehen (Winkel)
+  ; jeder Rechner: Stamm um den Stammfuß (Kerbenhöhe) um Winkel zur Fallrichtung kippen (Drehachse waagerecht quer zur Fallrichtung,
+  ; wie beim Zittern); Lage so, dass der Drehpunkt fest bleibt
+  (bind a (- ${V("FallYaw")} (.yaw (Transformation|GetActorRotation))))
+  (bind achse (Math|Vector|MakeVector :X (* -1.0 (Math|Trig|Sin(Degrees) a)) :Y (Math|Trig|Cos(Degrees) a) :Z 0.0))
+  (bind r (Math|Vector|RotatorfromAxisandAngle achse Winkel))
+  (bind p (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z ${V("KerbeHoehe")}))
+  (Transformation|SetRelativeLocationAndRotation :self ${D("Stamm")} :NewLocation (- p (Math|Vector|RotateVector p r)) :NewRotation r))`);
+
+  await writeFn(BASE, "BaumAufschlagFxSpielen", [], `(fn BaumAufschlagFxSpielen ()
+  ; jeder Rechner (Multicast BaumAufschlagFx): Aufprall-Ton (ESRPG Holz auf Holz, halbe Tonhöhe, laut), Staub an 3 Punkten des Stamms,
+  ; Blätterwolke (3 × BlaetterEffekt) an der Krone, nach 1,5 s abgestellt (NS_FallingLeaves läuft sonst endlos)
+  (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("Stamm")}))
+  (bind l (- (.z mx) ${V("KerbeHoehe")}))
+  (bind fuss ${FUSS})
+  (bind u ${ACHSE(RICHT, V("FallWinkel"))})
+  (Audio|PlaySoundatLocation :Sound "/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Attacking/Impacts/WoodToWood/SC_Impact_WoodToWood.SC_Impact_WoodToWood" :Location (+ fuss (* u (* l 0.4))) :VolumeMultiplier 2.0 :PitchMultiplier 0.5)
+  (for i (range 3)
+    ; Staub bei 0,2 / 0,5 / 0,8 der Stammlänge, Blätter bei 0,6 / 0,75 / 0,9
+    (Effects|SpawnEmitteratLocation :EmitterTemplate "/Game/EasySurvivalRPG/Effects/PS_Dust.PS_Dust" :Location (+ fuss (* u (* l (+ 0.2 (* i 0.3))))))
+    (Utilities|Array|Add (Variables|Default|GetKroneWolke) (Niagara|SpawnSystematLocation :SystemTemplate ${V("BlaetterEffekt")} :Location (+ fuss (* u (* l (+ 0.6 (* i 0.15))))))))
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "KroneWolkeAus" :Time 1.5 :bLooping false))`);
+
+  await writeFn(BASE, "KroneWolkeAus", [], `(fn KroneWolkeAus ()
+  (for c (Variables|Default|GetKroneWolke)
+    (if ${IST("c")}
+      (Components|Activation|Deactivate :self c)))
+  (Utilities|Array|Clear (Variables|Default|GetKroneWolke)))`);
+  await compile(BASE, false);
+
+  // Multicast-Ereignis BaumAufschlagFx (Replikation per ash_rpc.mjs --multicast) – nur anlegen, wenn es fehlt
+  const eg = { refPath: `${BASE}:EventGraph` };
+  if (!(await call("find_nodes", { graph: eg, title: "BaumAufschlagFx" })).filter(n => !/CallFunction/.test(n.refPath)).length) {
+    const e = await call("add_event", { blueprint: { refPath: BASE }, event_name: "BaumAufschlagFx", position: { x: 0, y: 900 } });
+    const f = await call("create_node", { graph: eg, type_id: "CallFunction|BaumAufschlagFxSpielen", pos: { x: 400, y: 900 } });
+    await link(e, await info(e), "then", f, await info(f), "execute");
+    console.log("ASH-BAUM Ereignis BaumAufschlagFx angelegt (Multicast: Tools/ash_rpc.mjs … --multicast)");
+  }
+  await compile(BASE, false);
+
+  await writeFn(BASE, "BaumAufschlag", [], `(fn BaumAufschlag ()
+  ; Server, wenn der Stamm aufschlägt: Liegt; Figuren im Kasten entlang des liegenden Stamms (Länge = Stamm, Breite FallBreite, 3 m hoch)
+  ; je einmal FallSchadenAnteil ihrer Max-Gesundheit (ChangeHealth Prozent: ohne Blocken/Widerstand, Tod-Kette bei 0) und vom Stamm
+  ; weg umwerfen (UmwerfKraft, Z 300); Beute der Krone (_DestructTop) über die Krone verteilt, ESRPG-Stammbeute (_Destruct) an der
+  ; Stammmitte (bis Task 3 sie durch Stücke ersetzt); Effekte an alle
+  (Variables|Ash|Baum|SetLiegt true)
+  (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("Stamm")}))
+  (bind l (- (.z mx) ${V("KerbeHoehe")}))
+  (bind fuss ${FUSS})
+  (bind r ${RICHT})
+  (bind u ${ACHSE("r", V("FallWinkel"))})
+  ; Kasten im Stamm-Rahmen gerechnet (Multi-Box-Abfrage nach Objektart nimmt im DSL keine Objektart-Liste an): längs 50 cm..Stammlänge,
+  ; quer ± FallBreite/2, senkrecht zur Ebene ± 150 cm – Mittelpunkt der Figur zählt; jede Figur genau einmal (Schleife über alle Figuren)
+  (bind seite (Math|Vector|MakeVector :X (* -1.0 (.y r)) :Y (.x r) :Z 0.0))
+  (for ch (Actor|GetAllActorsOfClass :ActorClass "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Base.BP_Character_Base_C")
+    (bind rel (- (Transformation|GetActorLocation :self ch) fuss))
+    (bind laengs (Math|Vector|DotProduct rel u))
+    (bind quer (Math|Vector|DotProduct rel seite))
+    (bind rest (- rel (+ (* u laengs) (* seite quer))))
+    (if (and (and (>= laengs 50.0) (<= laengs l)) (and (<= (Math|Float|Absolute(Float) quer) (* ${V("FallBreite")} 0.5)) (<= (Math|Vector|DotProduct rest rest) 22500.0)))
+      (State|ChangeHealth :self ch :Value (* -1.0 ${V("FallSchadenAnteil")}) :Percent true :InstigatedBy (Variables|Default|GetFallVon))
+      (bind weg (Math|Vector|Normalize (* seite quer)))
+      (Character|LaunchCharacter :self ch :LaunchVelocity (+ (* weg ${V("UmwerfKraft")}) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 300.0)) :bXYOverride true :bZOverride true)))
+  (Interfaces|BPIGameInstance|SaveandLoad|SpawnLootItemsBPI(Message) :self (Game|GetGameInstance) :LootHandle (Variables|Settings|GetDestructTopLootHandle) :Location (+ fuss (* u (* l 0.75))) :MinRange 50.0 :MaxRange 300.0 :MinHeight -25.0 :MaxHeight 25.0)
+  (Interfaces|BPIGameInstance|SaveandLoad|SpawnLootItemsBPI(Message) :self (Game|GetGameInstance) :LootHandle (Variables|Settings|GetDestructLootHandle) :Location (+ fuss (* u (* l 0.35))) :MinRange 50.0 :MaxRange 150.0 :MinHeight 0.0 :MaxHeight 50.0)
+  (CallFunction|BaumAufschlagFx))`);
+
+  await writeFn(BASE, "AshFallEnde", [], `(fn AshFallEnde ()
+  ; jeder Rechner am Ende der Fall-Drehung: Krone ausblenden (Kronen-Slots des Stamms -> M_AshUnsichtbar; lokal statt im Multicast,
+  ; damit Spätbeitritt/Laden die Krone auch weg hat), Stamm bekommt Kollision (Task 3 hackt ihn); Server: Aufschlag einmal
+  (for i ${V("KroneSlots")}
+    (Rendering|Material|SetMaterial :self ${D("Stamm")} :ElementIndex i :Material "/Game/Ash/Items/Resources/Baum/M_AshUnsichtbar.M_AshUnsichtbar"))
+  (Collision|SetCollisionProfileName :self ${D("Stamm")} :InCollisionProfileName "BlockAllDynamic")
+  (if (and (Networking|HasAuthority) (not ${V("Liegt")}))
+    (CallFunction|BaumAufschlag)))`);
+
+  await writeFn(BASE, "FallSchritt", [], `(fn FallSchritt ()
+  ; jeder Rechner, Takt 0,016 s: Winkel aus der Serverzeit – vor FallStart 0 (Knarz-Vorlauf), dann FallWinkel × (t/FallDauer)²
+  ; (beschleunigt wie ein echter Fall), danach 0,25 s Nachfedern (2° hoch und zurück), dann Ende
+  (bind t (- ${NOWS} ${V("FallStart")}))
+  (bind dauer ${V("FallDauer")})
+  (Variables|Default|SetFallAktuell ${V("FallWinkel")})
+  (if (< t 0.0)
+    (Variables|Default|SetFallAktuell 0.0)
+    (else
+      (if (< t dauer)
+        (Variables|Default|SetFallAktuell (* ${V("FallWinkel")} (* (/ t dauer) (/ t dauer))))
+        (else
+          (if (< t (+ dauer 0.25))
+            (Variables|Default|SetFallAktuell (- ${V("FallWinkel")} (* 2.0 (Math|Trig|Sin(Radians) (* 12.566 (- t dauer)))))))))))
+  (CallFunction|AshStammDrehen :Winkel (Variables|Default|GetFallAktuell))
+  (if (>= t (+ dauer 0.25))
+    (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "FallSchritt")
+    (CallFunction|AshFallEnde)))`);
+
+  await writeFn(BASE, "OnRep_FallStart", [], `(fn OnRep_FallStart ()
+  ; jeder Rechner (Server ruft es beim Setzen selbst; Spätbeitritt bekommt es über die Wiederholung): Stamm übernimmt den Baum
+  ; (StaticMesh wird über ESRPGs OnRep_Destructed zum Stumpf), Zittern aus, Kerbe + Blätter wandern an den Stamm, Knarzen nur vor
+  ; dem Fall-Beginn (nicht beim Spätbeitritt), Fall-Takt starten
+  (if (<= ${V("FallStart")} 0.0)
+    (return))
+  (bind s ${D("Stamm")})
+  (Components|StaticMesh|SetStaticMesh :self s :NewMesh (Variables|Settings|GetDefaultMesh))
+  (Rendering|SetVisibility :self s :bNewVisibility true)
+  (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "ZitternSchritt")
+  (Transformation|SetRelativeRotation :self ${D("StaticMesh")} :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw 0.0))
+  (Transformation|AttachComponentToComponent :self ${D("Kerbe")} :Parent s :LocationRule "KeepWorld" :RotationRule "KeepWorld" :ScaleRule "KeepWorld")
+  (if ${IST(D("BlaetterKomp"))}
+    (Transformation|AttachComponentToComponent :self ${D("BlaetterKomp")} :Parent s :LocationRule "KeepWorld" :RotationRule "KeepWorld" :ScaleRule "KeepWorld"))
+  (if (< (- ${NOWS} ${V("FallStart")}) 0.0)
+    (Audio|PlaySoundatLocation :Sound ${V("KnarzTon")} :Location (+ (Transformation|GetActorLocation) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 300.0)) :AttenuationSettings "/Game/EasySurvivalRPG/Audio/Attenuations/SA_Attenuation_Default.SA_Attenuation_Default"))
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FallSchritt" :Time 0.016 :bLooping true)
+  (CallFunction|FallSchritt))`);
+  await compile(BASE, false);
+
+  await writeFn(BASE, "DestructTree", [], `(fn DestructTree (Instigator)
+  ; Server (ESRPG HitTree ruft es beim letzten Hieb). Ersetzt ESRPGs Sofort-Ende (kein Parent-Aufruf): statt sofort Stumpf + Beute am
+  ; stehenden Baum fällt der Stamm. Behalten aus ESRPG: Destructed (RepNotify -> Stumpf auf allen Rechnern, Speichern/Respawn),
+  ; Verteiler OnTreeDestructed, PlayerDestructTree_BPI (Erfahrung/Aufgaben), CheckRespawn, DestructEffects (Ton, Treffer-Decals weg).
+  ; Weggelassen: die zwei SpawnLootItems am stehenden Baum – Kronen-/Stammbeute kommt in BaumAufschlag an den liegenden Baum.
+  (if (Variables|State|GetDestructed)
+    (return))
+  ; Fallrichtung = vom Schläger (Pawn des Instigators) zum Stamm, ohne Pawn vom letzten Trefferort
+  (if ${IST("Instigator")}
+    (bind p (Pawn|GetControlledPawn :self Instigator))
+    (if ${IST("p")}
+      (Variables|Default|SetLetzterTreffer (Transformation|GetActorLocation :self p))))
+  (bind d (- (Transformation|GetActorLocation) ${D("LetzterTreffer")}))
+  (Variables|Ash|Baum|SetFallYaw (Math|Trig|Atan2(Degrees) (.y d) (.x d)))
+  ; Stammlänge aus dem noch stehenden Modell (StaticMesh zeigt bis Destructed das DefaultMesh)
+  (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("StaticMesh")}))
+  (Variables|Ash|Baum|SetFallWinkel (CallFunction|AshFallWinkel :Richtung ${RICHT} :Laenge (- (.z mx) ${V("KerbeHoehe")})))
+  (Variables|Default|SetFallVon Instigator)
+  ; 0,8 s Knarz-Vorlauf; RepNotify -> OnRep_FallStart (hier und auf allen Clients)
+  (Variables|Ash|Baum|SetFallStart (+ ${NOWS} 0.8))
+  (Variables|State|SetDestructed true)
+  (Default|CallOnTreeDestructed :Tree self :Instigator Instigator)
+  (Interfaces|BPIPlayer|WorldEvents|PlayerDestructTreeBPI(Message) :self Instigator :Tree self)
+  (Tree|CheckRespawn :RespawnTime (Variables|Settings|GetRespawnTime))
+  (CallFunction|DestructEffects(Multicast)))`);
+  await compile(BASE, false);
+
+  // HitTree: Eintrag -> AshTrefferMerken -> Parent:HitTree (Trefferort vor dem Fall merken); nur umverdrahten
+  const hg = { refPath: `${BASE}:HitTree` };
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph: hg, title: "" })) nodes.push([n, await info(n)]);
+  if (nodes.find(([, i]) => /AshTrefferMerken/.test(i.type_id ?? ""))) console.log("ASH-BAUM HitTree: AshTrefferMerken schon davor");
+  else {
+    const [entry, ei] = nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
+    const [par, pi] = nodes.find(([, i]) => /Parent:HitTree/.test(i.type_id ?? ""));
+    const m = await call("create_node", { graph: hg, type_id: "CallFunction|AshTrefferMerken", pos: { x: 200, y: -200 } });
+    const mi = await info(m);
+    await link(entry, ei, "then", m, mi, "execute");
+    await link(m, mi, "then", par, pi, "execute");
+    await link(entry, ei, "HitLocation", m, mi, "HitLocation");
+    console.log("ASH-BAUM HitTree: Eintrag -> AshTrefferMerken -> Parent:HitTree");
+  }
+  await compile(BASE);
+  for (const g of ["HitTree", "DestructTree"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
 }
