@@ -82,7 +82,7 @@ if PART == "messer_marken":
         s = unreal.load_asset(f"{ZIEL}/{n}")
         if "AshMesser" not in [str(t) for t in AL.get_animation_notify_track_names(s)]:
             AL.add_animation_notify_track(s, "AshMesser")
-        da = [type(e.notify).__name__ for e in AL.get_animation_notify_events(s) if e.notify]
+        da = [e.notify.get_class().get_name() for e in AL.get_animation_notify_events(s) if e.notify]
         L = s.get_play_length()
         if not any("KnifeShow" in d for d in da):
             AL.add_animation_notify_event(s, "AshMesser", L * 0.05, show)
