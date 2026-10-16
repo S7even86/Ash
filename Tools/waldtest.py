@@ -15,7 +15,8 @@
 # Aufruf messen: Tools/run_check.sh "Tools/waldtest.py messen" ASH-WALD   (Editor offen, Karte L_AshWaldtest offen, kein Play)
 #   Varianten: "messen varianten" (Eiche/Buche mit Hebeln), "messen buche vorher|nachher" (nur Buche, Rand + Mitte),
 #   "messen diagnose" (Grundzustand + Einzelschalter, mit Zeit je Grafik-Arbeitsschritt; danach ue_remote.py "G:/Game/Tools/waldtest.py auswerten diagnose"),
-#   "messen wind" (Eiche/Buche/Fichte, Wind bis 40 m gegen bis 15 m; danach "auswerten wind")
+#   "messen wind" (Eiche/Buche/Fichte, Wind bis 40 m gegen bis 15 m; danach "auswerten wind"),
+#   "messen schattenweite" (Wind im Schatten nur nah, r.Shadow.Virtual.Clipmap.WPODisableDistance.LodBias 3/2/1; danach "auswerten schattenweite")
 # Aufruf nahbild: ue_remote.py "G:/Game/Tools/waldtest.py nahbild vorher|nachher" (Editor-Nahbild einer Buche, ohne Play, Karte offen)
 import json
 import math
@@ -248,10 +249,19 @@ PLAN = [(i, v) for i in (1, 3) for v in ("voll", "halb", "halb_schatten", "halb_
 # Teil "messen wind" (16.10., sechste Messung): Eiche, Buche, Fichte voll, je Wind bis 40 m (4000 cm, Stand Foliage-Typen) und bis 15 m (1500 cm,
 #   Entscheidung S7even); Schatten-Speicher bleibt Auto. Gleiche Methode wie die Diagnose (mit CSV-Profiler), danach "auswerten wind".
 WIND = "wind" in ARGS
-DIAGNOSE = "diagnose" in ARGS or WIND
+# Teil "messen schattenweite" (17.10., siebte Messung): Eiche, Buche, Fichte voll, Wind bis 15 m an den Bauteilen (wie die Foliage-Typen) und
+#   r.Shadow.Virtual.Clipmap.WPODisableDistance.LodBias = 3 (Standard) / 2 / 1. Die Schattenkarte der Sonne besteht aus Stufen (Stufe L reicht 2^L cm um
+#   die Kamera); der Wind wird in einer Stufe nur gezeichnet, wenn 2^(L - LodBias) <= Wind-Abstand des Bauteils ist. Bei 15 m heißt das: Wind im
+#   Schatten bis etwa 82 m (3), 41 m (2), 20 m (1); Stufen ohne Wind werden nicht mehr jedes Bild neu gezeichnet. Bei Eiche zusätzlich 2 Nahbilder
+#   (Blick nach unten, 0,5 s Abstand), damit man sieht, ob die nahen Schatten sich weiter bewegen. Danach "auswerten schattenweite".
+SCHATTENWEITE = "schattenweite" in ARGS
+LODBIAS_CVAR = "r.Shadow.Virtual.Clipmap.WPODisableDistance.LodBias"
+DIAGNOSE = "diagnose" in ARGS or WIND or SCHATTENWEITE
 SCHALTER = ("schatten_cache", "ohne_rt", "ohne_wind", "ohne_schatten", "tex2k")
 KURZ = {k: i for i, (_, k, _) in enumerate(ARTEN)}
-if WIND:
+if SCHATTENWEITE:
+    PLAN = [(KURZ[k], v) for k in ("eiche", "buche", "fichte") for v in ("lod3", "lod2", "lod1")]
+elif WIND:
     PLAN = [(KURZ[k], v) for k in ("eiche", "buche", "fichte") for v in ("wind40", "wind15")]
 elif DIAGNOSE:
     PLAN = ([(KURZ["leer"], None), (KURZ["eiche"], None)] + [(KURZ["eiche"], s) for s in SCHALTER] + [(KURZ["buche"], None)]
@@ -259,7 +269,7 @@ elif DIAGNOSE:
 CSV_DIR = "G:/Game/Ash/Saved/Profiling/CSV"
 SCHATTEN_CVAR, SCHATTEN_NAH, WIND_NAH_CM = "r.Shadow.Virtual.Clipmap.LastLevel", 11, 4000
 MIPBIAS_CVAR, GPUCSV_CVAR = "r.Streaming.MipBias", "r.GPUCsvStatsEnabled"
-AUSGABE = ("messung_varianten.json" if VARIANTEN else f"messung_buche_{ETIKETT}.json" if NUR_BUCHE else "messung_wind.json" if WIND else "messung_diagnose.json" if DIAGNOSE
+AUSGABE = ("messung_varianten.json" if VARIANTEN else f"messung_buche_{ETIKETT}.json" if NUR_BUCHE else "messung_schattenweite.json" if SCHATTENWEITE else "messung_wind.json" if WIND else "messung_diagnose.json" if DIAGNOSE
            else "messung.json")
 st = {"t": 0.0, "phase": "warm", "t0": 0.0, "k": 0, "dts": [], "uhr": [], "res": [], "alt": {}, "h": None, "aktiv": None}
 
@@ -320,10 +330,14 @@ def schalter(w, i, var, an):
             c.set_visible_in_ray_tracing(not an)
         elif var == "ohne_wind":
             c.set_evaluate_world_position_offset(not an)
+        elif var in ("lod3", "lod2", "lod1"):
+            c.set_world_position_offset_disable_distance(1500 if an else 0)
         elif var in ("wind40", "wind15"):
             c.set_world_position_offset_disable_distance((4000 if var == "wind40" else 1500) if an else 0)
         elif var == "ohne_schatten":
             c.set_cast_shadow(not an)
+    if var in ("lod3", "lod2", "lod1"):
+        unreal.SystemLibrary.execute_console_command(w, f"{LODBIAS_CVAR} {var[3] if an else st['alt'][LODBIAS_CVAR]}")
     if var == "tex2k":
         unreal.SystemLibrary.execute_console_command(w, f"{MIPBIAS_CVAR} {1 if an else st['alt'][MIPBIAS_CVAR]}")
     c = comps[0]
@@ -400,6 +414,7 @@ def _tick(dt):
             if DIAGNOSE:
                 st["alt"][MIPBIAS_CVAR] = unreal.SystemLibrary.get_console_variable_string_value(MIPBIAS_CVAR)
                 st["alt"][GPUCSV_CVAR] = unreal.SystemLibrary.get_console_variable_string_value(GPUCSV_CVAR)
+                st["alt"][LODBIAS_CVAR] = unreal.SystemLibrary.get_console_variable_string_value(LODBIAS_CVAR)
                 unreal.SystemLibrary.execute_console_command(w, f"{GPUCSV_CVAR} 1")
             for k in CVARS:   # alten Wert merken, am Ende zurücksetzen
                 st["alt"][k] = unreal.SystemLibrary.get_console_variable_string_value(k)
@@ -434,7 +449,7 @@ def _tick(dt):
             i, var, ort = schritt()
             name, kurz, _ = ARTEN[i]
             ortname = "rand" if ort == 0 else "mitte"
-            dateiname = (f"{'wind' if WIND else 'diag'}_{st['k']:02d}_{kurz}_{var or 'grund'}_{ortname}" if DIAGNOSE else f"{kurz}_{var}_{ortname}" if var
+            dateiname = (f"{'schatten' if SCHATTENWEITE else 'wind' if WIND else 'diag'}_{st['k']:02d}_{kurz}_{var or 'grund'}_{ortname}" if DIAGNOSE else f"{kurz}_{var}_{ortname}" if var
                          else f"{kurz}_{ETIKETT}_{ortname}" if NUR_BUCHE else f"{kurz}_{ortname}")
             mean, p95, worst, fps = bilder(st["dts"])
             p = unreal.GameplayStatics.get_player_pawn(w, 0).get_actor_location()
@@ -448,7 +463,22 @@ def _tick(dt):
                   f"Grafikspeicher {mb} von {gesamt} MB, eingeschwungen nach {r['eingeschwungen_s']} s, Spieler {r['spieler']}")
             unreal.SystemLibrary.execute_console_command(w, f'HighResShot 1280x720 filename="{OUT}/{dateiname}.png"')
             st.update(phase="bild", t0=st["t"])
+    elif ph == "bild" and st["t"] - st["t0"] >= 2.0 and SCHATTENWEITE and schritt()[2] == 1 and ARTEN[schritt()[0]][1] == "eiche" and "nah" not in st:
+        # Nahbilder unter den Eichen (Mitte, Blick 35 Grad nach unten auf die Schatten am Boden), zwei Bilder im Abstand von 0,5 s
+        st["nah"] = 0
+        unreal.GameplayStatics.get_player_pawn(w, 0).get_controller().set_control_rotation(R(roll=0, pitch=-35, yaw=0))
+        st.update(phase="nah", t0=st["t"])
+    elif ph == "nah":
+        if st["nah"] < 2 and st["t"] - st["t0"] >= (3.0 if st["nah"] == 0 else 0.5):
+            unreal.SystemLibrary.execute_console_command(w, f'HighResShot 1280x720 filename="{OUT}/schatten_nah_{schritt()[1]}_{"ab"[st["nah"]]}.png"')
+            st["nah"] += 1
+            st["t0"] = st["t"]
+        elif st["nah"] >= 2 and st["t"] - st["t0"] >= 2.0:
+            st["phase"] = "bild"
+            st["t0"] = st["t"] - 2.0
+            st["nah"] = 99   # erledigt für diesen Schritt
     elif ph == "bild" and st["t"] - st["t0"] >= 2.0:   # Bild fertig schreiben lassen, dann weiter
+        st.pop("nah", None)
         st["k"] += 1
         if st["k"] >= 2 * len(PLAN):
             st.update(phase="aus", t0=st["t"])
@@ -503,7 +533,7 @@ def auswerten():
             continue
         zeilen = list(csv.reader(open(f"{CSV_DIR}/{f}", encoding="utf-8", errors="replace")))
         kopf = zeilen[0]
-        werte = [z for z in zeilen[1:] if len(z) == len(kopf)]
+        werte = [z for z in zeilen[1:] if len(z) == len(kopf) and z[0] != kopf[0]]   # wiederholte Kopfzeilen (manche CSV-Dateien) überspringen
 
         def mittel(spalte):
             v = [float(z[spalte]) for z in werte if z[spalte] not in ("", None)]
