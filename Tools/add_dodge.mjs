@@ -138,7 +138,8 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
       ; Faust: der Schlag zählt ab Starte (AbbruchAb) – IsAttacking kommt erst mit der Marke 1–2 Bilder später
       (bind attacking (or (Class|BPCharacterBase|GetIsAttacking :self ch) (and ${FAUST} (< now ${V("AbbruchAb")}))))
       (bind pos (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)))
-      (bind cancel (and attacking (or ${WZHAND("ch")} (select ${FAUST} (>= now ${V("AbbruchAb")}) (>= pos ${T("DodgeAttackCancel")})))))
+      ; Werkzeug-Hiebe setzen bei ESRPG UpperBody, nicht IsAttacking (Prüfung 16.10.) -> Werkzeug in der Hand gibt immer frei
+      (bind cancel (or (and attacking (select ${FAUST} (>= now ${V("AbbruchAb")}) (>= pos ${T("DodgeAttackCancel")}))) ${WZHAND("ch")}))
       ; 14.10. (check_combat „früh“): Animation eben gestartet, ihre Zustands-Marken (IsAttacking, Oberkörper) noch nicht da –
       ; einmal 0,12 s warten und neu entscheiden (sonst rutscht die Rolle durch und verschluckt den Schlag). Nur eine aktive
       ; Animation zählt: ohne (oder beim Ausblenden) liefert MontageGetPosition 0 – das ist nicht „frisch“
@@ -346,7 +347,7 @@ await writeFn(DG, "LockMoveInput", [], `(fn LockMoveInput ()
       (bind animi (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
       (bind attacking (Class|BPCharacterBase|GetIsAttacking :self ch))
       (bind pos (Animation|Montage|MontageGetPosition :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)))
-      (bind cancel (and attacking (or ${WZHAND("ch")} (>= pos ${T("DodgeAttackCancel")}))))
+      (bind cancel (or (and attacking (>= pos ${T("DodgeAttackCancel")})) ${WZHAND("ch")}))
       (bind frisch (and (and (Animation|Montage|MontageIsActive :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) (< pos 0.1))
                         (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))
       (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${KOSTEN}))

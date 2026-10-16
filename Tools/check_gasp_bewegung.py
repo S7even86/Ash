@@ -3415,13 +3415,19 @@ def wz_haltung_end():
         err("Zweihand-Haltung beim Loslaufen nicht beendet")
 
 
-if PART == "werkzeug_halten_bew":   # Beil halten -> Start/Loop (Treffer je Hieb) -> loslassen End; Hacke halten -> Mining_Loop; Ausdauer leer -> Ende
+if PART == "werkzeug_ausweichen_bew":   # Handtest 16.10. („Ausweichen geht nicht, erst verzögert“): mitten im Beil-Hieb ausweichen -> sofort
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, swing), (8.3, swing_release),
+             (8.5, wz_anim("im_hieb")), (8.52, lambda: print(f"{TAG} Werkzeug Ausweich-Zustand: attacking {pawn().get_editor_property('IsAttacking')}, oben {pawn().get_editor_property('UpperBody')}, Hand {pawn().get_editor_property('UsableItemActor').get_name() if pawn().get_editor_property('UsableItemActor') else '-'}")), (8.55, roll), (8.85, wz_anim("nach_alt")),
+             (9.5, wz_erwarte("im_hieb", "AS_1H_Attack_0")),
+             (9.5, lambda: err(f"Ausweichen im Hieb verzögert: 0,3 s nach Alt noch {st['wza']['nach_alt']}") if "Attack" in st["wza"]["nach_alt"] else print(f"{TAG} Werkzeug Ausweichen: {st['wza']['nach_alt']}")),
+             (9.7, None)]
+if PART == "werkzeug_halten_bew":   # Beil halten -> kein Einzelhieb (16.10.), Start/Loop (Treffer je Hieb) -> loslassen End; Hacke halten -> Mining_Loop; Ausdauer leer -> Ende
     STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, swing), (8.5, wz_anim("h_hieb")), (9.0, wz_diag("halten 0,8 s")), (10.0, wz_diag("halten 1,8 s")), (10.5, wz_diag("halten 2,3 s")), (11.0, wz_diag("halten 2,8 s")), (11.6, wz_diag("halten 3,4 s")),
              (11.2, wz_anim("h_schleife1")), (11.3, wz_halt("s0", "Ash_Test_Eiche")), (12.3, wz_halt("s1", "Ash_Test_Eiche")),
              (13.3, wz_halt("s2", "Ash_Test_Eiche")), (13.4, wz_anim("h_schleife2")), (13.5, swing_release), (13.75, wz_anim("h_ende")),
              (13.9, wz_halt_end("Beil", ("s0", "s1", "s2"))),
              (15.5, wz_vor("Ash_Test_Eiche")), (15.6, swing), (18.6, wz_anim("h_vor_leer")), (18.7, wz_ausdauer_weg), (19.1, wz_anim("h_leer")), (19.8, swing_release),
-             (27.5, wz_erwarte("h_hieb", "AS_1H_Attack_01_Seq_Beil_MH")), (27.5, wz_erwarte("h_schleife1", "Wood-Chopping_")),
+             (27.5, lambda: err(f"Halten: erst ein Einzelhieb ({st['wza']['h_hieb']}) – S7even 16.10.: Halten = nur Schleife") if "Attack" in st["wza"]["h_hieb"] else None), (27.5, wz_erwarte("h_schleife1", "Wood-Chopping_")),
              (27.5, wz_erwarte("h_schleife2", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (27.5, wz_erwarte("h_ende", "AS_BH_Wood-Chopping_End_Seq_Beil_MH")),
              (27.5, wz_erwarte("h_vor_leer", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (27.5, wz_erwarte("h_leer", "Wood-Chopping_End")),
              (27.7, None)]
