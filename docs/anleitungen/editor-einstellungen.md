@@ -1703,7 +1703,8 @@ Baum innen arbeitet: `docs/reference/esrpg-baum.md`. Prüfungen: Teile `baum_*_b
 
 **So ist es aufgebaut:** Alle fällbaren Bäume sind Kinder von **`Content/Ash/Items/Resources/BP_AshTree_Base`** (selbst ein Kind von
 ESRPGs `BP_Tree_Base`). Jede Baumart und -größe hat einen eigenen Baum-BP (`BP_AshTree_Oak`, `_Oak_b` … `_f`, `BP_AshTree_Spruce`,
-`_Spruce_02/_03`, `BP_AshTree_Beech_01` … `_04`, dazu Kiefer `Pine_*` und Tanne `Fir_*`). Im Wald stehen die Bäume als Foliage
+`_Spruce_02/_03`, halbe Fichten `_Spruce_Half_01` … `_04`, junge Fichten `_Spruce_Small_05` … `_07`, `BP_AshTree_Beech_01` … `_04`,
+dazu Kiefer `Pine_*` und Tanne `Fir_*`). Im Wald stehen die Bäume als Foliage
 (`FT_AshTree_*`); kommt ein Spieler nahe, tauscht ESRPG die Instanz gegen den Baum-BP.
 
 **Wo einstellen:** Baum-BP öffnen → **Class Defaults** → Kategorie **Ash|Baum** (neue Werte) bzw. die ESRPG-Felder darüber. Ein Wert in
@@ -1776,10 +1777,15 @@ Nachwachsen und Verrotten nicht mehr.
 |---|---|---|---|---|
 | Eiche | `BP_AshTree_Oak`, `_b` … `_f` | MAE `SM_Oak_Tree_a` … `_f` (21–33 m, alle „groß“) | `SM_TreeStumpB` | `SM_Oak_Sapling_a` |
 | Fichte | `BP_AshTree_Spruce`, `_02`, `_03` | grüne Kopien `SM_AshTree_Spruce_Gruen(_02/_03)` von `spruce_full_01…03` (10–12 m) | `SM_FirTreeStump` | `spruce_small_03` / `_04` |
+| Fichte halb (16.10.) | `BP_AshTree_Spruce_Half_01` … `_04` | grüne Kopien `SM_AshTree_Spruce_Gruen_Half_01…04` von `spruce_half_01…04` (15–17 m, „mittel“) | `SM_FirTreeStump` | `spruce_small_03` / `_04` |
+| Fichte jung (16.10.) | `BP_AshTree_Spruce_Small_05` … `_07` | grüne Kopien `SM_AshTree_Spruce_Gruen_Small_05…07` von `spruce_small_05…07` (4,5–7,7 m, „jung“) | `SM_FirTreeStump` | `spruce_small_03` / `_04` |
 | Buche | `BP_AshTree_Beech_01` … `_04` | `SM_EuropeanBeech_Forest_05…08_PP` (25 / 15 / 14 / 8 m) | `SM_OldStump` | `SM_EuropeanBeech_Sapling_01/02_PP` |
 | Kiefer, Tanne | `BP_AshTree_Pine_*`, `_Fir_*` | Brushify (unverändert) | `SM_BrokenTreeStump` | – (kleiner Baum) |
 
-Die Zuordnung steht im Skript (`MODELLE` in `Tools/baum_setup.py`). Die Buchen-Texturen sind auf 4K begrenzt: Einstellung *Max Texture Size*
+Die Zuordnung steht im Skript (`MODELLE` in `Tools/baum_setup.py`). Die grünen Fichten-Kopien haben je ein eigenes Blatt-Material
+`Content/Ash/World/Regions/Valley/MI_Ash_Fichte_Blatt…` (Wert *Leaf Tint*, alle gleicher Grünton wie `MI_Ash_Fichte_Blatt`); die neuen halben
+und jungen Fichten legt `Tools/setup_foliage_resources.py baeume` an (Modell-Kopie, Blatt-Material, Baum-BP als Kopie von `BP_AshTree_Spruce`
+mit Weichholz-Beute). Die Buchen-Texturen sind auf 4K begrenzt: Einstellung *Max Texture Size*
 4096 (vorher 8192) an diesen sechs Texturen in `Content/Vendor/EuropeanBeech/Textures/`:
 `Decoration/T_EuropeanBeech_Decoration_Albedo`, `Tileable/T_EuropeanBeech_Tileable_Albedo`, `Trunk/Trunk_02/T_EuropeanBeechTrunk_02_Albedo`,
 `Trunk/Trunk_03/T_EuropeanBeechTrunk_03_Albedo`, `Trunk/Trunk_06/T_EuropeanBeechTrunk_06_Albedo`, `TwoSided/Summer/T_EuropeanBeech_Twosided_Summer_Albedo`.
@@ -1795,5 +1801,50 @@ wieder (z. B. nach neuem Herunterladen des Packs). Die 8K-Quelle bleibt; zurück
    `_Stueck` (Holz je Stück) anlegen, `apply_loot.py` laufen lassen, im BP `HitLootHandle`/`DestructLootHandle`/`DestructTopLootHandle`/
    `FullDestructLootHandle` auf die neuen Zeilen stellen. `StueckLootHandle` setzt `werte` selbst.
 4. Für den Wald: Foliage-Typ und Tausch-Teil über `Tools/setup_foliage_resources.py` anlegen (`FT_AshTree_<Art>` + `BP_AshInstanced_<Art>`,
-   gleiches Modell wie `DefaultMesh`).
+   gleiches Modell wie `DefaultMesh`; Eintrag in `PLAN` im Skript, dann Teil `baeume`). Dichte, Wind und Ausblenden setzt der Teil selbst (§46.7).
 5. Bei Claude `baum_setup.py werte` und `baum_setup.py speichern` laufen lassen (Leben nach Größe, Krone, Zeiten).
+6. Prüfen: `setup_foliage_resources.py pruefen` (nur lesen) – meldet `PASSED`, wenn jeder Foliage-Typ dasselbe Modell wie sein Baum-BP hat.
+
+### 46.7 Wald-Foliage: Dichte, Wind, Ausblenden (S7even 16.10. nach dem Waldtest)
+
+Jeder Baum-BP hat **einen Foliage-Typ** in `Content/Ash/Items/Resources/` mit **demselben Modell** wie sein `DefaultMesh` (sonst sieht man
+den Tausch, wenn ESRPG die gemalte Instanz gegen den Baum-BP austauscht):
+
+| Baum-BP | Foliage-Typ |
+|---|---|
+| `BP_AshTree_Oak`, `_b` … `_f` | `FT_AshTree_Oak`, `_b` … `_f` |
+| `BP_AshTree_Beech_01` … `_04` | `FT_AshTree_Beech_01` … `_04` (seit 16.10. mit den neuen Buchen `Forest_05…08_PP`, vorher alte Buchen) |
+| `BP_AshTree_Spruce` | `FT_AshTree_Spruce` (dazu der alte Tal-Typ `FT_AshTree_SpruceValley_01`, gleicher Baum-BP) |
+| `BP_AshTree_Spruce_02`, `_03` | `FT_AshTree_SpruceValley_02`, `_03` (alte Namen aus dem Tal, Inhalt passt) |
+| `BP_AshTree_Spruce_Half_01` … `_04`, `_Small_05` … `_07` | `FT_AshTree_Spruce_Half_01` … `_04`, `FT_AshTree_Spruce_Small_05` … `_07` (neu) |
+| `BP_AshTree_Pine_*`, `_Fir_*` | `FT_AshTree_Pine_*`, `FT_AshTree_Fir_*` |
+
+**Wo einstellen:** Foliage-Typ doppelklicken → im Details-Feld oben ins Suchfeld das Stichwort tippen:
+
+| Wert (Suchwort) | Bedeutung | Stand 16.10. |
+|---|---|---|
+| **Density** | Bäume je 10 x 10 m beim Malen (wirkt nur auf neu Gemaltes) | Fichte (alle Größen) 1,0 = Grundwert; **Eiche und Buche 0,5** (halb so dicht). Kiefer/Tanne und `SpruceValley_01` (0,2) unverändert |
+| **World Position Offset Disable Distance** | bis zu diesem Abstand bewegt der Wind die Blätter, weiter weg stehen sie still (spart Rechenzeit, sieht man kaum) | **4000** (40 m), alle Bäume |
+| **Cull Distance** (Min / Max) | ab Min beginnt der Baum zu verschwinden, ab Max ist er weg (0 / 0 = nie) | **junge Bäume 18000 / 20000** (180 / 200 m), große Bäume **0 / 0** (ohne Grenze; ferner Wald kommt später über HLOD beim Tal-Neubau) |
+| Collision Profile | Kollision der gemalten Bäume | `BlockAll` (wie die ESRPG-Vorlage `FT_Palm_001`) |
+
+„Jung“ heißt: Modell niedriger als 10 m – dieselbe Regel wie beim Leben (§46.1). Das sind heute die jungen Fichten `Small_05…07`, die kleinste
+Buche (`Beech_04`, 7,6 m) und die kleinen Brushify-Bäume `Pine_02/03`, `Fir_01/03`.
+Hinweis zum Ausblenden: Die Baum-Materialien haben keinen Ausblend-Knoten (*PerInstanceFadeAmount*), deshalb verschwindet ein junger Baum bei
+200 m auf einmal statt weich. Bei einem 5 m kleinen Bäumchen in 200 m Entfernung fällt das kaum auf.
+Die Wind-Grenze 40 m steht zusätzlich an den Bauteilen `StaticMesh` und `Stamm` jedes Baum-BP (Bauteil anklicken → Suchwort wie oben), damit
+ein ausgetauschter Baum genauso aussieht wie die gemalte Instanz.
+**Ändern:** Zahlen oben im Skript `Tools/setup_foliage_resources.py` (`DICHTE_BASIS`, `DICHTE_ANTEIL`, `WIND_BIS_CM`, `JUNG_AUSBLENDEN_CM`),
+dann bei Claude Teil `baeume` laufen lassen – oder im Foliage-Typ von Hand (dann beim nächsten Lauf wieder überschrieben).
+Schon gemalte Bäume auf einer Karte übernehmen Modell und Einstellungen, wenn die Karte geöffnet wird; danach die Karte speichern.
+Die Schatten-Reichweite der Sonne ist keine Baum-Einstellung (gilt für alle Schatten) und kommt später als Grafik-Qualitätsstufe.
+
+**Buchen: leichteres Ersatzmodell fürs Raytracing.** Lumen mit Hardware-Raytracing rechnet nicht mit dem feinen Nanite-Baum, sondern mit
+einem Ersatzmodell (bei den Buchen 13.000 bis 119.000 Dreiecke je Baum). Seit 16.10. haben die Buchen ein eigenes, leichteres
+**Ray-Tracing-Ersatzmodell** (etwa 20.000 Dreiecke); das Bild aus der Nähe (Nanite) bleibt gleich. Gemessen (vierte Waldtest-Messung): spart etwa 0,3 GB
+Grafikspeicher, aber keine Bildzeit – die wirksamen Hebel bleiben Dichte und Schatten-Reichweite. Wo: Modell
+`Content/Vendor/EuropeanBeech/Geometry/PivotPainter/SM_EuropeanBeech_Forest_05_PP` (ebenso `_06`, `_07`) öffnen → Suchwort
+**Ray Tracing Proxy** → *Enabled* an, *Fallback Target* = *Percent Triangles*, *Fallback Triangle Percent* je Modell (Werte im Bericht
+`docs/analysis/2026-10-16-waldtest.md`, vierte Messung). `Forest_08` bleibt aus (sein Ersatzmodell hat schon nur 13.000 Dreiecke).
+Der Ordner `Vendor` ist nicht in Git – die Einstellung lebt nur auf diesem PC; `setup_foliage_resources.py buche_rt` setzt sie wieder
+(z. B. nach neuem Herunterladen). Zurückstellen: *Enabled* aus.
