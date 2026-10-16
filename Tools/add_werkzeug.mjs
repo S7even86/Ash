@@ -88,7 +88,7 @@ if (STEPS.includes("bauteil")) {
     ["GriffZustand", "bool"], ["GriffHand", { class: "/Script/Engine.Actor" }],
     // linke Hand am Stiel (S7even 16.10.): Ziel je Modell im Raum von hand_r (0 = keine), Werte griff_sockel.py links/uebernehmen
     ["LinksNormal", { refPath: "/Script/CoreUObject.Vector" }, liste], ["LinksHalten", { refPath: "/Script/CoreUObject.Vector" }, liste],
-    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
+    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["Gesperrt", "bool"], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
   await tickLeeren();
@@ -209,6 +209,19 @@ if (STEPS.includes("bauteil")) {
   (Class|ABPAshFigur|SetAshLinksZiel :self abp :AshLinksZiel ziel)
   (Class|ABPAshFigur|SetAshLinksAlpha :self abp :AshLinksAlpha ${V("LinksAlpha")}))`);
 
+  await writeFn(WZ, "SperreOptik", [], `(fn SperreOptik ()
+  ; S7even 16.10.: in der Halten-Schleife (Beil/Hacke, samt Ende) keine Bewegung, wie beim Auffüllen am Wasser -> auf dem eigenen Rechner
+  ; Lauf-Eingabe aus (wie add_dodge: Set/ResetIgnoreMoveInput) und Drehung gesperrt (ESRPG IsBlockRotation)
+  (bind ch ${FIG})
+  (bind will (and ${V("HaltenGriff")} (Pawn|IsLocallyControlled :self ch)))
+  (if (!= will ${V("Gesperrt")})
+    (Variables|Default|SetGesperrt will)
+    (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation will)
+    (if will
+      (Input|SetIgnoreMoveInput :self (Pawn|GetController :self ch) :bNewMoveInput true)
+      (else
+        (Input|ResetIgnoreMoveInput :self (Pawn|GetController :self ch))))))`);
+
   await writeFn(WZ, "HaltungOptik", [], `(fn HaltungOptik ()
   ; jeder Rechner: Zweihand-Haltung der Spitzhacke als Oberkörper-Schleife (Kanal UpperBody), solange kein Hieb läuft
   (bind ch ${FIG})
@@ -296,6 +309,7 @@ if (STEPS.includes("bauteil")) {
   (CallFunction|HaltungOptik)
   (CallFunction|GriffOptik)
   (CallFunction|LinksOptik :Dt DeltaSeconds)
+  (CallFunction|SperreOptik)
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|WerkzeugTick :Dt DeltaSeconds)${(await graphNames(WZ)).includes("HaeutenTick") ? "\n    (CallFunction|HaeutenTick)" : ""}))` });
   if ((await graphNames(WZ)).includes("Verbinden")) await call("remove_function_graph", { blueprint: { refPath: WZ }, graph_name: "Verbinden" });   // alter Name vom 16.10.
