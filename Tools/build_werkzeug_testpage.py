@@ -85,6 +85,15 @@ ITEMS = [
         ("w31", "Wechsel in der Schleife", "Während des Haltens auf ein anderes Werkzeug wechseln: erst nach dem Loslassen wechselt es. Ist das in Ordnung?"),
         ("w32", "Zu zweit", "Der Mitspieler sieht Hiebe, Schleifen, Funken, das Messer beim Häuten und die Hacken-Haltung."),
     ]),
+    ("n", "Neu am 16.10.", "Griffe, Stiele, linke Hand, Sperre, Häute-Messer", [
+        ("w33", "Gleiche Stiele", "Alle Beile 83 cm, alle Spitzhacken 88 cm mit dickerem Stiel; Köpfe wie vorher. Auch auf dem Test-Tisch die neuen Modelle."),
+        ("w34", "Dünne Messergriffe", "Kupfer-, Eisen- und Stahlmesser: Griff deutlich dünner, sitzt in der Hand wie das Steinmesser."),
+        ("w35", "Halten-Griff", "In Hack- und Abbau-Schleife springt das Werkzeug auf den Halten-Griff, nach dem Loslassen zurück auf den normalen."),
+        ("w36", "Linke Hand Spitzhacke", "Nach einem Hacken-Hieb in der Zweihand-Halte-Pose: linke Hand am Stiel. Beim Hieb und Ausholen greift sie frei um."),
+        ("w37", "Linke Hand in Schleifen", "Beil-Hack-Schleife und Abbau-Schleife: linke Hand bleibt am Stiel."),
+        ("w38", "Sperre in der Schleife", "Taste halten: W/A/S/D und Drehen tun nichts. Loslassen und sofort loslaufen: geht sofort, kein Gleiten über den Boden."),
+        ("w39", "Häute-Messer", "Stehend und geduckt häuten: Messer erscheint und verschwindet an den eingestellten Stellen und sitzt richtig in der Hand."),
+    ]),
 ]
 
 
