@@ -1,0 +1,55 @@
+# Kapitel Ressourcen (Roadmap Schritt H) – Übergabe (16.10.2026)
+
+S7even 16.10.: „Übergib alles zum Thema Ressourcen, Holz, Stein etc. an das Ressourcen-Kapitel, wir machen erstmal weiter mit Werkzeug.“
+Hier steht alles, was bis jetzt zu Holz, Stein, Erz und Kadavern gesammelt wurde. **Noch nichts davon ist gebaut** (außer den Sichtungskarten).
+Beim Start des Kapitels: erst diese Datei, dann Fragen an S7even einzeln (Ablauf wie Kapitel Werkzeuge).
+
+## 1. Vorgaben von S7even
+
+| Datum | Vorgabe | Quelle |
+|---|---|---|
+| 04.10. | **Alle Bäume fällbar** – nur ESRPG-Ernte-Foliage (`FT_AshTree_*`) oder Ernte-BPs (`BP_AshTree_*`), keine Deko-Bäume | Memory all-trees-choppable |
+| 04.10. | Keine Low-Poly-Optik; Laubwald statt nur Fichte | Memory no-lowpoly-esrpg-visuals |
+| 11.10. | Neuer fällbarer **Eschenbaum** → **Eschenholz** für den Stahl-Werkzeugstiel (Kupfer Holz, Eisen Eiche, Stahl Esche); bis dahin nur in der Testkiste | Roadmap Schritt H |
+| 15.10. | Beil-Treffer am Baum: **Baum zittert, verliert Blätter, ggf. Material, Kerbe im Stamm** (mit jedem Hieb tiefer) – S7even will hier „alles nochmal etwas anpassen“ | Kapitel Werkzeuge B7 |
+| 15.10. | Stein/Erz genauso: **Staubwölkchen, Funken bei Erz**, Risse/Zerfallen | Kapitel Werkzeuge S1 |
+| 15.10. | **Kadaver nach dem Häuten** verändert (Fell weg) | Kapitel Werkzeuge M4 |
+| 16.10. | Sichtung Holz + Stein/Erz: Qualität **und** Leistung, später als **Foliage und als BP zum Abbauen** | Auftrag 16.10. |
+| 08.10. | Tal wird am Ende neu gebaut – bis dahin Bau/Tests auf der Testkarte `L_AshTests` | Memory tal-am-schluss |
+
+## 2. Was das Werkzeug-Kapitel schon liefert (Schnittstellen)
+
+- Werkzeug-Hiebe treffen über ESRPGs `TraceDealDamage_Server`: Bäume bekommen `GetWoodcuttingDamage`, Steine/Minen `GetMiningDamage`
+  (Werte je Werkzeug in `DT_Items`/`ash_weapons.csv`, Qualität ×1,5/×2). Jedes Werkzeug baut auch fremden Rohstoff ab, nur minimal.
+- Haken in `BP_AshPlayerCharacter`: **`AshWerkzeugHolz`** (hinter `GetWoodcuttingDamage`) und **`AshWerkzeugErz`** (hinter `GetMiningDamage`)
+  laufen je Treffer an einem Rohstoff (Server). Dort hängen heute Kamera-Stoß und Funken – **hier docken Baum zittern, Kerbe, Staub,
+  Splitter an** (Ziel-Rohstoff per `AC_AshWerkzeug.ZielVorne`).
+- Treffer-Ton spielt ESRPG je Oberfläche (`DT_Items` Sounds `Impact_Wood/Rock`).
+- Häuten: `BP_AshCarcass` (`Tools/setup_carcass.py`), Häuten-Animation kommt aus Werkzeug Task 7.
+- Test-Rohstoffe auf `L_AshTests`: `Ash_Test_Eiche` (2350,0), `Ash_Test_Fichte` (2350,−900), `Ash_Test_Kupfer` (2350,900), Kadaver (1650,0).
+
+## 3. Sichtung (16.10.) – Auswahl durch S7even offen
+
+- Lager-Karten `/Game/Sichtung/L_Sichtung_7_Holz` (114 Modelle) und `L_Sichtung_8_Stein` (168), je Pack eine Reihe, Nummern.
+- Übersicht mit Kurzurteilen, Launcher-Liste, Lücken: `docs/analysis/2026-10-16-ressourcen-sichtung.md`
+- Nummern + Nanite/LOD/Dreiecke: `docs/reference/ressourcen-sichtung-karten.md`
+- Recherche: `docs/reference/ressourcen-sichtung-fab.md` (Fab/Cosmos), `docs/reference/ressourcen-sichtung-platte.md` (Platten/Lager)
+- Bau-Werkzeug: `Tools/lager_ressourcen_karte.py <holz|stein>` + `Tools/ressourcen_sichtung_packs.json` (Lager geschlossen, ohne Grafik)
+
+**S7even zu tun:** Nummern nennen (gut/weg/Frage); Launcher-Pakete holen (Old Mine, African Slate Quarry, Nordic Coast, Iceland, European
+Black Alder, Black Cherry Broken Trunks, Norway Maple, Chopped Wood, Dead Pine) – danach Reihen ergänzen.
+
+## 4. Lücken (Kauf- oder Selbstbau-Entscheidung im Kapitel)
+
+Erzadern im Fels (Kupfer/Eisen/Zinn/Gold), Kristalle, Abbau-Stufen (Bruch-Zustände), Stümpfe passend zur Baumart (Buche, Erle, Hainbuche, Birke),
+Baumarten Esche/Linde/Weißtanne, Brennholz-Scheite, Fäll-Zwischenstufen (Kerbe, fallende Krone – nur bei Hyper ❌).
+
+## 5. Offene Fragen für den Kapitel-Start (einzeln stellen)
+
+1. Welche Baumarten ins Spiel (aus den Karten-Nummern)?
+2. Fällen: wie fällt der Baum (Krone kippt, Stamm bleibt liegen, in Stücke zerlegen)?
+3. Kerbe/Zittern/Blätter: wie stark, ab wie vielen Hieben fällt er?
+4. Steine: Abbau in Stufen (groß → mittel → klein) oder ein Brocken verschwindet?
+5. Erzadern: Material selbst bauen oder kaufen?
+6. Nachwachsen: Bäume/Steine nach welcher Zeit, wo?
+7. Foliage oder einzelne BPs – wo welches (Wald vs. einzelne Abbau-Stellen)?

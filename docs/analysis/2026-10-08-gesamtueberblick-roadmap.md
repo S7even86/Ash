@@ -84,6 +84,8 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 
 **Für Schritt H (Ressourcen), 16.10.:** Sichtungskarten Holz (114 Modelle) und Stein/Erz (168) im Lager gebaut, Auswahl durch S7even offen – Übersicht, Launcher-Liste und Lücken: `docs/analysis/2026-10-16-ressourcen-sichtung.md`.
 
+**Kapitel Ressourcen (Schritt H) – Übergabe 16.10.:** alles zu Holz, Stein, Erz, Kadaver gesammelt in `docs/analysis/2026-10-16-kapitel-ressourcen.md` (Vorgaben, Schnittstellen aus Kapitel Werkzeuge, Sichtung, Lücken, Startfragen). Erst nach dem Werkzeug-Kapitel.
+
 **Für Schritt F (Animations-Kapitel) vorgemerkt, S7even 13.10.:**
 1. **Holster und Rückenslot** für Waffen – **gebaut 13.10.** (Animationen-Chat: AC_AshHolster, Einstellung „Waffen am Körper zeigen“; Bericht `docs/analysis/2026-10-13-nachtbericht-animationen.md`), Handtest offen.
 2. **Sprinten unterbricht das Schleichen nicht mehr** – geduckt sprinten = schneller schleichen; Animationen dafür aus dem Simple Survival Animation Pack.
