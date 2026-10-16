@@ -228,6 +228,9 @@ if (STEPS.includes("fall")) {
   const ACHSE = (r, w) => `(+ (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (Math|Trig|Cos(Degrees) ${w})) (* ${r} (Math|Trig|Sin(Degrees) ${w})))`;
   const ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C";
   const SAMMEL_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Collectable/BP_Collectable_Base.BP_Collectable_Base_C";
+  // Stammlänge in der Welt: lokale Modellgrenzen × Höhen-Skalierung des Baums (Foliage-Bäume sind skaliert, Review 16.10.); der
+  // Drehpunkt (FUSS) skaliert über die Actor-Transformation schon mit, Breiten/Abstände (FallBreite, 50/150 cm) sind Weltmaße
+  const SKZ = "(.z (Transformation|GetActorScale3D))";
   const IS = (a, c) => `(Utilities|ClassIsChildOf :TestClass (Utilities|GetClass ${a}) :ParentClass "${c}")`;
 
   await writeFn(BASE, "AshTrefferMerken", [["HitLocation", VEC]], `(fn AshTrefferMerken (HitLocation)
@@ -269,7 +272,7 @@ if (STEPS.includes("fall")) {
   ; jeder Rechner (Multicast BaumAufschlagFx): Aufprall-Ton (ESRPG Holz auf Holz, halbe Tonhöhe, laut), Staub an 3 Punkten des Stamms,
   ; Blätterwolke (3 × BlaetterEffekt) an der Krone, nach 1,5 s abgestellt (NS_FallingLeaves läuft sonst endlos)
   (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("Stamm")}))
-  (bind l (- (.z mx) ${V("KerbeHoehe")}))
+  (bind l (* (- (.z mx) ${V("KerbeHoehe")}) ${SKZ}))
   (bind fuss ${FUSS})
   (bind u ${ACHSE(RICHT, V("FallWinkel"))})
   (Audio|PlaySoundatLocation :Sound "/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Attacking/Impacts/WoodToWood/SC_Impact_WoodToWood.SC_Impact_WoodToWood" :Location (+ fuss (* u (* l 0.4))) :VolumeMultiplier 2.0 :PitchMultiplier 0.5)
@@ -303,7 +306,7 @@ if (STEPS.includes("fall")) {
   ; Stammmitte (bis Task 3 sie durch Stücke ersetzt); Effekte an alle
   (Variables|Ash|Baum|SetLiegt true)
   (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("Stamm")}))
-  (bind l (- (.z mx) ${V("KerbeHoehe")}))
+  (bind l (* (- (.z mx) ${V("KerbeHoehe")}) ${SKZ}))
   (bind fuss ${FUSS})
   (bind r ${RICHT})
   (bind u ${ACHSE("r", V("FallWinkel"))})
@@ -385,9 +388,9 @@ if (STEPS.includes("fall")) {
       (Variables|Default|SetLetzterTreffer (Transformation|GetActorLocation :self p))))
   (bind d (- (Transformation|GetActorLocation) ${D("LetzterTreffer")}))
   (Variables|Ash|Baum|SetFallYaw (Math|Trig|Atan2(Degrees) (.y d) (.x d)))
-  ; Stammlänge aus dem noch stehenden Modell (StaticMesh zeigt bis Destructed das DefaultMesh)
+  ; Stammlänge aus dem noch stehenden Modell (StaticMesh zeigt bis Destructed das DefaultMesh), mal Höhen-Skalierung
   (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("StaticMesh")}))
-  (Variables|Ash|Baum|SetFallWinkel (CallFunction|AshFallWinkel :Richtung ${RICHT} :Laenge (- (.z mx) ${V("KerbeHoehe")})))
+  (Variables|Ash|Baum|SetFallWinkel (CallFunction|AshFallWinkel :Richtung ${RICHT} :Laenge (* (- (.z mx) ${V("KerbeHoehe")}) ${SKZ})))
   (Variables|Default|SetFallVon Instigator)
   ; 0,8 s Knarz-Vorlauf; RepNotify -> OnRep_FallStart (hier und auf allen Clients)
   (Variables|Ash|Baum|SetFallStart (+ ${NOWS} 0.8))

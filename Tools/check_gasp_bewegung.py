@@ -4936,9 +4936,13 @@ if PART == "baum_kerbe_bew":
 
 # ---- Bäume fällen Task 2: Knarzen, Fall vom Schläger weg, Hindernis, Fallschaden + Umwerfen, Aufschlag, Krone weg, Beute der Krone.
 # Durchläufe in einer Play-Sitzung (L_AshTests wird nie gespeichert, Hilfsobjekte nur in der Play-Kopie):
-#  1. Fels: Ash_Test_Kupfer wird 4 m nördlich vor Ash_Test_Fichte gesetzt -> FallWinkel < 80, Stamm steckt nicht im Fels.
-#  2. Eiche + Wolf: Wolf (DebugSpawner) 6 m nördlich der Eiche, Spieler südlich -> Eiche liegt nach Norden, Wolf verliert 20–30 %
-#     und wird umgeworfen, Spieler behält volles Leben, Stumpf sichtbar, Krone ausgeblendet, Beute der Krone liegt an der Krone.
+#  1. Fels + Skalierung: Ash_Test_Fichte in der Play-Kopie auf 1,5 skaliert (Foliage-Bäume sind skaliert, Review 16.10.),
+#     Ash_Test_Kupfer 10 m nördlich (Vorderkante) – jenseits der unskalierten Stammlänge (9,15 m), innerhalb der skalierten (13,7 m)
+#     -> Fall stoppt (FallWinkel < 86; Fels 1,6 m hoch, erster Treffer ~84°) und der Stamm steckt nicht im Fels (unskaliert fiel er
+#     auf 90° durch den Fels). Der Fels-4-m-Fall (< 80) war Task 2 Runde 0 (69°).
+#  2. Eiche (auf 1,1 skaliert) + Wolf: Wolf (DebugSpawner) 22 m nördlich, also nahe der skalierten Spitze (23 m; unskaliert endet der
+#     Stamm bei 21 m), Spieler südlich -> Eiche liegt nach Norden, Wolf verliert 20–30 % und wird umgeworfen, Spieler behält volles
+#     Leben, Stumpf sichtbar, Krone ausgeblendet, Beute der Krone liegt an der Krone.
 # Die Foliage-Eiche 14 m nördlich (Raum „Foliage“) bekommt in der Play-Kopie keine Kollision – sonst stoppt sie den Fall (richtig so,
 # aber nicht dieser Durchlauf). Leben der Bäume wird auf 1 gesetzt (ein Hieb fällt).
 def bf_stamm(b):
@@ -4964,11 +4968,14 @@ def bf_vorbereiten():
     w = world()
     for f in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFoliageActor):
         f.set_actor_enable_collision(False)
+    baum("Ash_Test_Fichte").set_actor_scale3d(unreal.Vector(1.5, 1.5, 1.5))
+    baum("Ash_Test_Eiche").set_actor_scale3d(unreal.Vector(1.1, 1.1, 1.1))
     fi = baum("Ash_Test_Fichte").get_actor_location()
-    baum("Ash_Test_Kupfer").set_actor_location(unreal.Vector(fi.x + 400.0, fi.y, fi.z), False, True)
+    # Kupfer: Mitte 172 cm hinter der Vorderkante (Ausmaß ±172 cm, Fels 1,6 m hoch)
+    baum("Ash_Test_Kupfer").set_actor_location(unreal.Vector(fi.x + 1172.0, fi.y, fi.z), False, True)
     sp = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor) if a.get_class().get_name() == "BP_AshDebugSpawner_C")
     ei = baum("Ash_Test_Eiche").get_actor_location()
-    r = sp.call_method("DebugSpawn", (0, unreal.Vector(ei.x + 600.0, ei.y, ei.z + 100.0)))
+    r = sp.call_method("DebugSpawn", (0, unreal.Vector(ei.x + 2200.0, ei.y, ei.z + 100.0)))
     wolf = r[0] if isinstance(r, tuple) else r
     # Wolf soll stehen bleiben (nicht zum Spieler laufen): Verhaltensbaum anhalten. Der Controller bleibt – ohne ihn bewegt die
     # Figuren-Bewegung nichts, auch kein Umwerfen (CanAttack lässt sich an Instanzen nicht setzen)
@@ -5008,18 +5015,19 @@ def bf_fels_end():
     if not liegt:
         return err("Fichte liegt nicht (Liegt nie true)")
     fw, neig = liegt[-1][3], liegt[-1][4]
-    if not fw < 80.0:
-        err(f"Fels: FallWinkel {fw:.1f}, erwartet < 80 (Kupfer 4 m vor der Fichte)")
+    if not fw < 86.0:
+        err(f"Fels: FallWinkel {fw:.1f}, erwartet < 86 (Kupfer 10 m vor der auf 1,5 skalierten Fichte)")
     if abs(neig - fw) > 3.0:
         err(f"Fels: Stamm-Neigung {neig:.1f}° passt nicht zum FallWinkel {fw:.1f}°")
     # Stamm durchdringt den Fels nicht: dünne Kugel (20 cm) entlang der Stammachse vom Fuß bis zur Spitze darf den Fels nicht treffen
-    s = bf_stamm(b)
-    fuss = b.get_actor_location() + unreal.Vector(0.0, 0.0, float(b.get_editor_property("KerbeHoehe")))
+    s, sk = bf_stamm(b), b.get_actor_scale3d().z
+    kh = float(b.get_editor_property("KerbeHoehe"))
+    fuss = b.get_actor_location() + unreal.Vector(0.0, 0.0, kh * sk)
     u = s.get_up_vector()
-    laenge = b.get_editor_property("DefaultMesh").get_bounding_box().max.z
+    laenge = (b.get_editor_property("DefaultMesh").get_bounding_box().max.z - kh) * sk
     hit = unreal.SystemLibrary.sphere_trace_single(world(), fuss + u * 150.0, fuss + u * laenge, 20.0, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [b], unreal.DrawDebugTrace.NONE, True)
     t = hit.to_tuple() if hit else None
-    print(f"{TAG} Fels: Achse frei? {'Treffer ' + t[9].get_actor_label() if t and t[9] else 'frei'} (Länge {laenge:.0f} cm)")
+    print(f"{TAG} Fels: Achse frei? {'Treffer ' + t[9].get_actor_label() if t and t[9] else 'frei'} (Skalierung {sk:g}, Stammlänge ab Fuß {laenge:.0f} cm)")
     if t and t[9] and t[9].get_actor_label() == "Ash_Test_Kupfer":
         err("Fels: Stamm steckt im Kupfer")
 
@@ -5073,7 +5081,7 @@ def bf_eiche_end():
     if any(mats[i] == "M_AshUnsichtbar" for i in range(len(mats)) if i not in slots):
         err("Stamm-Material ausgeblendet")
     # Beute am liegenden Baum: Krone (_DestructTop, Kronenmitte = 3/4 der Höhe) und Stamm (_Destruct, Stammmitte = 0,35 der Höhe)
-    u, h = s.get_up_vector(), b.get_editor_property("DefaultMesh").get_bounding_box().max.z
+    u, h = s.get_up_vector(), b.get_editor_property("DefaultMesh").get_bounding_box().max.z * b.get_actor_scale3d().z
     bf_beute(b, "DestructTopLootHandle", b.get_actor_location() + u * (0.75 * h), "Krone")
     bf_beute(b, "DestructLootHandle", b.get_actor_location() + u * (0.35 * h), "Stamm")
     wolf = st.get("bf_wolf")
