@@ -8,10 +8,12 @@ Teile: lesen (nur lesen: Vorgabewerte von BP_Tree_Base, BP_AshTree_Oak und dem T
       fall_assets (Task 2: Knarz-Ton A_Creak_01(+_Cue) aus dem Lager nach Baum/ kopieren, M_AshUnsichtbar für die Krone)
       fall_basis (Task 2: Bauteil „Stamm“ an BP_AshTree_Base, DestructTree-Override)
       zerlegen_basis (Task 3: FullyDestructTree-Override – der Stumpf bleibt, add_baum.mjs zerlegen leert es)
+      nachwachsen_basis (Task 4: Overrides RespawnTree + UpdateTreeMesh – add_baum.mjs nachwachsen leert sie)
       speichern (genau die Assets dieses Plans: BP_AshTree_Base, BP_AshTree_*, Ordner Baum/ – nie L_AshTests/Spielfigur/AC_AshWerkzeug)
 Reihenfolge Task 1: kerbe_material -> basis -> node Tools/add_baum.mjs kerbe -> ash_rpc.mjs BaumHiebFx --multicast -> werte -> speichern
 Reihenfolge Task 2: fall_assets -> fall_basis -> node Tools/add_baum.mjs fall -> ash_rpc.mjs BaumAufschlagFx --multicast -> werte -> speichern
 Reihenfolge Task 3: Tools/ash_tables/apply_loot.py -> zerlegen_basis -> node Tools/add_baum.mjs fall zerlegen -> werte -> speichern
+Reihenfolge Task 4: nachwachsen_basis -> node Tools/add_baum.mjs fall zerlegen nachwachsen -> werte -> speichern
 Signaturen/Abläufe der ESRPG-Klasse: .superpowers/sdd/2026-10-16-baeume-faellen/esrpg-baum.md"""
 import json
 import sys
@@ -269,6 +271,9 @@ def teil_werte():
         for n, v in ZERLEGEN_VORGABEN.items():
             c.set_editor_property(n, v)
         c.set_editor_property("GrundHolzschaden", holz)
+        # Task 4: Nachwachsen + Verrotten
+        for n, v in NACHWACHS_VORGABEN.items():
+            c.set_editor_property(n, v)
         stueck = str(c.get_editor_property("HitLootHandle").row_name).replace("_Hit", "_Stueck")
         if stueck in loot_zeilen:
             c.set_editor_property("StueckLootHandle", unreal.DataTableRowHandle(data_table=loot, row_name=stueck))
@@ -381,6 +386,30 @@ def teil_zerlegen_basis():
     print(TAG, "zerlegen_basis: Graphen", list(unreal.BlueprintEditorLibrary.list_graph_names(base)))
 
 
+# ---- Task 4: Nachwachsen + Verrotten
+# Vorgaben (Brief Task 4, alle einstellbar; SetzlingMesh bleibt leer = DefaultMesh mit Maßstab 0,15, Modelle je Art in Task 6)
+NACHWACHS_VORGABEN = {"SetzlingAnteil": 0.5, "NachwachsAbstand": 6000.0, "BauAbstand": 800.0, "VerrottReste": 1800.0, "VerrottStamm": 3600.0, "PruefTakt": 30.0}
+
+
+def teil_nachwachsen_basis():
+    # Overrides ohne Inhalt (add_baum.mjs nachwachsen schreibt sie ohne Parent-Aufruf): RespawnTree (zwei Stufen, eigene Nähe-Regeln),
+    # UpdateTreeMesh (Setzling). UpdateTreeMesh setzt den Maßstab von StaticMesh -> prüfen, dass kein Baum-BP dort etwas anderes als 1 hat
+    base = unreal.load_asset(BASE)
+    for f in ("RespawnTree", "UpdateTreeMesh"):
+        if f not in unreal.BlueprintEditorLibrary.list_graph_names(base):
+            unreal.BlueprintEditorLibrary.add_function_override(base, f)
+            print(TAG, f"{f}-Override angelegt")
+    unreal.BlueprintEditorLibrary.compile_blueprint(base)
+    for p in [BASE] + ash_baeume():
+        bp = unreal.load_asset(p)
+        c = bp_bauteile(bp).get("StaticMesh")
+        sm = unreal.SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(c[1], bp) if c else None
+        sc = sm.get_editor_property("relative_scale3d") if sm else None
+        if sc and (abs(sc.x - 1) > 0.001 or abs(sc.y - 1) > 0.001 or abs(sc.z - 1) > 0.001):
+            print(TAG, f"WARNUNG {p.split('/')[-1]}: StaticMesh-Maßstab {sc} (UpdateTreeMesh stellt 1)")
+    print(TAG, "nachwachsen_basis: Graphen", list(unreal.BlueprintEditorLibrary.list_graph_names(base)))
+
+
 def teil_speichern():
     pakete = [BASE] + ash_baeume() + sorted(set(test_klassen().values()) - set(ash_baeume())) + [a.split(".")[0] for a in eal.list_assets(BAUM, recursive=True)]
     out = []
@@ -397,7 +426,7 @@ if pie():
     raise RuntimeError(f"{TAG}: Play läuft")
 if PART == "lesen":
     teil_lesen()
-elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis", "zerlegen_basis"):
+elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis", "zerlegen_basis", "nachwachsen_basis"):
     globals()[f"teil_{PART}"]()
 else:
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART}")

@@ -5390,6 +5390,187 @@ if PART == "baum_zerlegen_bew":
     STEPS.sort(key=lambda x: x[0])
 
 
+# ---- Bäume fällen Task 4: Reste verrotten, Nachwachsen mit Setzling. Zeiten verkürzt (Werte am Baum in der Play-Kopie), „weg“ =
+# Spieler schwebt 100 m über dem Gelände (Fliegen, kein Boden nötig), „daneben“ = 1,2 m vor dem Stumpf (wz_vor).
+BAU_C = unreal.load_class(None, "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Base/BP_Building_BaseObject.BP_Building_BaseObject_C")
+
+
+def nw_werte(name, **werte):
+    b = baum(name)
+    for k, v in werte.items():
+        try:
+            b.set_editor_property(k, v)
+        except Exception as e:
+            err(f"{name}: {k} nicht setzbar ({e})")   # vor dem Bau (TDD rot) gibt es die Variablen nicht
+
+
+def nw_faellen(name):
+    # Spieler westlich davor, Baum per HitTree mit seinem Controller fällen (fällt nach Osten); Boden-Gegenstände davor merken
+    for f in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.InstancedFoliageActor):
+        f.set_actor_enable_collision(False)   # Foliage-Eiche würde den Fall stoppen (wie baum_fall_bew)
+    st["nw_vorher_" + name] = {it.get_name() for it in unreal.GameplayStatics.get_all_actors_of_class(world(), BP_ITEM)}
+    wz_vor(name)()
+    bf_leben(baum(name), 0.0)
+    st["nw_fall_" + name] = st["t"]
+    print(f"{TAG} {name} gefällt bei {st['t']:.1f} s (Destructed {baum(name).get_editor_property('Destructed')})")
+
+
+def nw_fern():
+    p = pawn()
+    st.setdefault("nw_boden", p.get_actor_location().z)
+    p.get_movement_component().set_movement_mode(unreal.MovementMode.MOVE_FLYING)
+    l = p.get_actor_location()
+    p.set_actor_location(unreal.Vector(l.x, l.y, st["nw_boden"] + 10000.0), False, True)
+
+
+def nw_nah(name):
+    def fn():
+        p = pawn()
+        p.get_movement_component().set_movement_mode(unreal.MovementMode.MOVE_WALKING)
+        if "nw_boden" in st:
+            l = p.get_actor_location()
+            p.set_actor_location(unreal.Vector(l.x, l.y, st["nw_boden"]), False, True)
+        wz_vor(name)()
+    return fn
+
+
+def nw_zustand(name):
+    b = baum(name)
+    if not b or not unreal.SystemLibrary.is_valid(b) or b.is_actor_being_destroyed():
+        return None
+    sm, s = baum_stamm(b), bf_stamm(b)
+    sc = sm.get_editor_property("relative_scale3d")
+    return {"Destructed": bool(b.get_editor_property("Destructed")), "Setzling": zl_wert(b, "Setzling"), "Liegt": bool(b.get_editor_property("Liegt")),
+            "KerbeStufe": int(b.get_editor_property("KerbeStufe")), "RestStuecke": zl_wert(b, "RestStuecke"),
+            "Mesh": sm.get_editor_property("static_mesh").get_name() if sm.get_editor_property("static_mesh") else None, "Massstab": round(max(sc.x, sc.y, sc.z), 2),
+            "MeshSichtbar": sm.is_visible(), "Stamm": bool(s and s.is_visible()), "StammKollision": bool(s and s.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION),
+            "Leben": round(float(b.get_editor_property("Durability")), 1), "MaxLeben": float(b.get_editor_property("MaxDurability"))}
+
+
+def nw_reste(name):
+    # Boden-Gegenstände, die seit dem Fällen dieses Baums neu sind (Kronen-Äste + Holz des Stücks)
+    vorher = st.get("nw_vorher_" + name, set())
+    return [it for it in unreal.GameplayStatics.get_all_actors_of_class(world(), BP_ITEM) if it.get_name() not in vorher]
+
+
+def rs_stueck(name):
+    # ein Stück vom liegenden Stamm hacken (Treffer > StueckHaltbarkeit), danach die neuen Gegenstände merken; der eigene
+    # Verschwinde-Timer von BP_Item (DestroyItem nach DestroyTime 300 s) muss an ihnen aus sein
+    def fn():
+        b = baum(name)
+        vor = zl_wert(b, "RestStuecke")
+        b.call_method("HitTree", (b.get_actor_location() + unreal.Vector(300.0, 0.0, 60.0), 60.0, pawn().get_controller()))
+        reste = nw_reste(name)
+        st["rs_" + name] = reste
+        holz = [it for it in reste if str(it.get_editor_property("ItemHandle").row_name) == ZL_HOLZ[name]]
+        timer = [unreal.SystemLibrary.is_timer_active(it, "DestroyItem") for it in reste]
+        print(f"{TAG} {name}: RestStuecke {vor} -> {zl_wert(b, 'RestStuecke')}, neue Gegenstände {len(reste)} (Holz {len(holz)}), "
+              f"DestroyItem-Timer aktiv {timer}, Liste am Baum {len(zl_wert(b, 'ResteGegenstaende') or [])}")
+        if not holz:
+            err(f"{name}: kein Holz nach dem Stück")
+        if any(timer):
+            err(f"{name}: BP_Item-Verschwinde-Timer (DestroyItem) noch aktiv an {sum(timer)} Resten")
+    return fn
+
+
+def rs_pruef(name, label, holz_da, stamm_da):
+    def fn():
+        reste = st.get("rs_" + name, [])
+        da = [it for it in reste if unreal.SystemLibrary.is_valid(it) and not it.is_actor_being_destroyed()]
+        z = nw_zustand(name)
+        print(f"{TAG} {name} {label}: Reste noch da {len(da)}/{len(reste)}, Zustand {z}")
+        if z is None:
+            return err(f"{name} {label}: Baum-Actor weg (zur Foliage zurück oder zerstört)")
+        if holz_da and len(da) < len(reste):
+            err(f"{name} {label}: Reste verschwunden ({len(da)}/{len(reste)}), erwartet alle da")
+        if not holz_da and da:
+            err(f"{name} {label}: {len(da)} Reste noch da, erwartet verrottet")
+        if z["Stamm"] != stamm_da or (stamm_da and z["RestStuecke"] != 2) or (not stamm_da and (z["RestStuecke"] or 0) > 0):
+            err(f"{name} {label}: Stamm sichtbar {z['Stamm']}, RestStuecke {z['RestStuecke']} – erwartet {'Stamm da, 2 Stücke' if stamm_da else 'Stamm weg, 0'}")
+        if not z["Destructed"] or z["Mesh"] != baum(name).get_editor_property("CuttedMesh").get_name() or not z["MeshSichtbar"]:
+            err(f"{name} {label}: Stumpf nicht da ({z['Mesh']}, Destructed {z['Destructed']})")
+    return fn
+
+
+if PART == "baum_reste_bew":
+    # Gegenprobe zuerst: Fichte, Spieler bleibt daneben -> nach 12 s alles da. Dann Eiche, Spieler weg -> 7 s Holz weg, 12 s Stamm weg
+    kurz = {"PruefTakt": 1.0, "VerrottReste": 5.0, "VerrottStamm": 10.0}
+    STEPS = [(6.0, setup), (6.8, lambda: [nw_werte(n, **kurz) for n in ("Ash_Test_Fichte", "Ash_Test_Eiche")]), (7.0, lambda: nw_faellen("Ash_Test_Fichte")),
+             (11.5, rs_stueck("Ash_Test_Fichte")), (11.6, nw_nah("Ash_Test_Fichte")), (23.6, rs_pruef("Ash_Test_Fichte", "Spieler daneben, 12 s", True, True)),
+             (24.0, lambda: nw_faellen("Ash_Test_Eiche")), (28.5, rs_stueck("Ash_Test_Eiche")), (28.6, nw_fern),
+             (35.6, rs_pruef("Ash_Test_Eiche", "Spieler weg, 7 s", False, True)), (40.6, rs_pruef("Ash_Test_Eiche", "Spieler weg, 12 s", False, False)), (41.0, None)]
+
+
+def nw_pruef(name, label, soll):
+    # soll: "stumpf" (kein Nachwachsen), "setzling", "voll"
+    def fn():
+        b, z = baum(name), nw_zustand(name)
+        print(f"{TAG} {name} {label} ({st['t'] - st.get('nw_fall_' + name, 0.0):.1f} s nach dem Fällen): {z}")
+        if z is None:
+            return err(f"{name} {label}: Baum-Actor weg")
+        default, cut = b.get_editor_property("DefaultMesh").get_name(), b.get_editor_property("CuttedMesh").get_name()
+        eigen = zl_wert(b, "SetzlingMesh")
+        if soll == "stumpf" and (not z["Destructed"] or z["Setzling"] or z["Mesh"] != cut):
+            err(f"{name} {label}: erwartet Stumpf, ist {z['Mesh']} (Setzling {z['Setzling']}, Destructed {z['Destructed']})")
+        if soll == "setzling":
+            klein = z["Massstab"] < 0.3 if not eigen else z["Mesh"] == eigen.get_name()
+            if not z["Setzling"] or not klein or not z["MeshSichtbar"] or z["Mesh"] == cut:
+                err(f"{name} {label}: kein Setzling (Mesh {z['Mesh']}, Maßstab {z['Massstab']}, Setzling {z['Setzling']})")
+            if z["Stamm"] or z["StammKollision"]:
+                err(f"{name} {label}: liegender Stamm noch da")
+        if soll == "voll":
+            if z["Destructed"] or z["Setzling"] or z["Mesh"] != default or abs(z["Massstab"] - 1.0) > 0.01 or not z["MeshSichtbar"]:
+                err(f"{name} {label}: kein voller Baum (Mesh {z['Mesh']}, Maßstab {z['Massstab']}, Destructed {z['Destructed']})")
+            if z["KerbeStufe"] != 0 or z["Liegt"] or z["Stamm"] or z["StammKollision"]:
+                err(f"{name} {label}: Fäll-Werte nicht zurück (KerbeStufe {z['KerbeStufe']}, Liegt {z['Liegt']}, Stamm {z['Stamm']})")
+            if z["Leben"] != z["MaxLeben"]:
+                err(f"{name} {label}: Leben {z['Leben']} statt {z['MaxLeben']}")
+    return fn
+
+
+def nw_bau(name, hin):
+    # Bauteil aus der Karte (Play-Kopie) 3 m neben den Stumpf schieben bzw. zurück – Python kann im Play nichts erzeugen
+    def fn():
+        if hin:
+            tl = baum(name).get_actor_location()
+            for a in unreal.GameplayStatics.get_all_actors_of_class(world(), BAU_C):
+                alt = a.get_actor_location()
+                a.set_actor_location(unreal.Vector(tl.x, tl.y + 300.0, tl.z), False, True)
+                if (a.get_actor_location() - tl).length() < 350.0:
+                    st["nw_bau"] = (a, alt)
+                    print(f"{TAG} Bauteil {a.get_actor_label()} ({a.get_class().get_name()}) 3 m neben {name}")
+                    return
+                a.set_actor_location(alt, False, True)
+            err("kein verschiebbares Bauteil auf der Karte")
+        elif "nw_bau" in st:
+            a, alt = st.pop("nw_bau")
+            a.set_actor_location(alt, False, True)
+    return fn
+
+
+def nw_vor():
+    tl = {n: baum(n).get_actor_location() for n in ("Ash_Test_Eiche", "Ash_Test_Fichte")}
+    naechst = {n: round(min(((a.get_actor_location() - l).length() for a in unreal.GameplayStatics.get_all_actors_of_class(world(), BAU_C)), default=-1.0)) for n, l in tl.items()}
+    print(f"{TAG} nächstes Bauteil (cm): {naechst}")
+    for n in tl:
+        nw_werte(n, PruefTakt=1.0)
+        try:
+            baum(n).call_method("AshPruefRespawnTime", (10.0,))   # ESRPGs RespawnTime ist an Instanzen nicht setzbar
+        except Exception as e:
+            err(f"{n}: RespawnTime nicht setzbar ({e})")
+        print(f"{TAG} {n}: RespawnTime {baum(n).get_editor_property('RespawnTime')}")
+
+
+if PART == "baum_nachwachsen_bew":
+    # Eiche, Spieler weg: 6 s Setzling, 11 s großer Baum. Fichte, Spieler daneben: 11 s kein Setzling; dann Bauteil 3 m daneben,
+    # Spieler weg: 11 s kein Setzling; Bauteil wieder weg -> Setzling (die Sperre war das Bauteil)
+    STEPS = [(6.0, setup), (6.8, nw_vor), (7.0, lambda: nw_faellen("Ash_Test_Eiche")), (7.2, nw_fern),
+             (13.0, nw_pruef("Ash_Test_Eiche", "Spieler weg", "setzling")), (18.0, nw_pruef("Ash_Test_Eiche", "Spieler weg", "voll")),
+             (18.4, nw_nah("Ash_Test_Fichte")), (18.6, lambda: nw_faellen("Ash_Test_Fichte")), (29.8, nw_pruef("Ash_Test_Fichte", "Spieler daneben", "stumpf")),
+             (30.0, nw_bau("Ash_Test_Fichte", True)), (30.1, nw_fern), (41.2, nw_pruef("Ash_Test_Fichte", "Bauteil 3 m daneben", "stumpf")),
+             (41.4, nw_bau("Ash_Test_Fichte", False)), (43.6, nw_pruef("Ash_Test_Fichte", "Bauteil wieder weg", "setzling")), (44.0, None)]
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()

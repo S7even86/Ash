@@ -1,7 +1,8 @@
 // Bäume fällen (Plan docs/superpowers/plans/2026-10-16-baeume-faellen.md): Logik von BP_AshTree_Base (Kind von ESRPG BP_Tree_Base).
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_baum.mjs <schritt...>   (Editor offen, kein Play)
 // Schritte: kerbe (Task 1: Kerbe je Hieb, Zittern, Blätter), fall (Task 2: Knarzen, Fall, Fallschaden, Aufschlag, Krone),
-//   zerlegen (Task 3: liegenden Stamm in Stücke hacken, Holz am Boden, Beil-Faktor; Stumpf bleibt).
+//   zerlegen (Task 3: liegenden Stamm in Stücke hacken, Holz am Boden, Beil-Faktor; Stumpf bleibt),
+//   nachwachsen (Task 4: Setzling, dann großer Baum – nur ohne Spieler/Bauteil in der Nähe; Reste verrotten).
 // Vorher: baum_setup.py kerbe_material + basis (legt BP_AshTree_Base, Decal „Kerbe“ und das HitTree-Override mit Parent-Aufruf an –
 // der DSL kann Parent-Knoten nicht anlegen, BlueprintEditorLibrary.add_function_override kann es).
 // Danach: node Tools/ash_rpc.mjs /Game/Ash/Items/Resources/BP_AshTree_Base BaumHiebFx --multicast; baum_setup.py werte; baum_setup.py speichern
@@ -78,6 +79,13 @@ const werte = { category: "Ash|Baum" };
 const V = n => `(Variables|Ash|Baum|Get${n})`, D = n => `(Variables|Default|Get${n})`;
 const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
 const IST = x => `(Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName ${x}) "None")`;   // IsValid-Makro schluckt den Rest (Lehre 13.10.)
+const ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C";
+// Haken für Schritt nachwachsen (fall/zerlegen rufen sie, nachwachsen schreibt sie richtig): beim ersten Lauf leer anlegen
+async function haken() {
+  const g = await graphNames(BASE);
+  if (!g.includes("AshNachwachsStart")) await writeFn(BASE, "AshNachwachsStart", [], "(fn AshNachwachsStart ())");
+  if (!g.includes("AshResteMarkieren")) await writeFn(BASE, "AshResteMarkieren", [["Ort", { refPath: "/Script/CoreUObject.Vector" }], ["Radius", "float"]], "(fn AshResteMarkieren (Ort Radius))");
+}
 
 if (STEPS.includes("kerbe")) {
   if (!(await graphNames(BASE)).includes("HitTree")) throw new Error("ASH-BAUM: HitTree-Override fehlt – erst baum_setup.py basis");
@@ -232,7 +240,6 @@ if (STEPS.includes("fall")) {
   if (!have.includes("KroneWolke")) await call("add_object_variable", { blueprint, name: "KroneWolke", object_class: { refPath: "/Script/Niagara.NiagaraComponent" }, container_type: "array" });
   await compile(BASE, false);
 
-  const ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C";
   const SAMMEL_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Collectable/BP_Collectable_Base.BP_Collectable_Base_C";
   const IS = (a, c) => `(Utilities|ClassIsChildOf :TestClass (Utilities|GetClass ${a}) :ParentClass "${c}")`;
 
@@ -304,6 +311,7 @@ if (STEPS.includes("fall")) {
 
   // Haken für Schritt zerlegen: beim ersten Lauf leer anlegen (zerlegen schreibt sie richtig; ein erneuter fall-Lauf lässt sie stehen)
   for (const f of ["AshStueckeStart", "AshStammWeg"]) if (!(await graphNames(BASE)).includes(f)) await writeFn(BASE, f, [], `(fn ${f} ())`);
+  await haken();
   await writeFn(BASE, "BaumAufschlag", [], `(fn BaumAufschlag ()
   ; Server, wenn der Stamm aufschlägt: Liegt; Figuren im Kasten entlang des liegenden Stamms (Länge = Stamm, Breite FallBreite, 3 m hoch)
   ; je einmal FallSchadenAnteil ihrer Max-Gesundheit (ChangeHealth Prozent: ohne Blocken/Widerstand, Tod-Kette bei 0) und vom Stamm
@@ -327,7 +335,10 @@ if (STEPS.includes("fall")) {
       (State|ChangeHealth :self ch :Value (* -1.0 ${V("FallSchadenAnteil")}) :Percent true :InstigatedBy (Variables|Default|GetFallVon))
       (bind weg (Math|Vector|Normalize (* seite quer)))
       (Character|LaunchCharacter :self ch :LaunchVelocity (+ (* weg ${V("UmwerfKraft")}) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 300.0)) :bXYOverride true :bZOverride true)))
-  (Interfaces|BPIGameInstance|SaveandLoad|SpawnLootItemsBPI(Message) :self (Game|GetGameInstance) :LootHandle (Variables|Settings|GetDestructTopLootHandle) :Location (+ fuss (* u (* l 0.75))) :MinRange 50.0 :MaxRange 300.0 :MinHeight -25.0 :MaxHeight 25.0)
+  (bind krone (+ fuss (* u (* l 0.75))))
+  (Interfaces|BPIGameInstance|SaveandLoad|SpawnLootItemsBPI(Message) :self (Game|GetGameInstance) :LootHandle (Variables|Settings|GetDestructTopLootHandle) :Location krone :MinRange 50.0 :MaxRange 300.0 :MinHeight -25.0 :MaxHeight 25.0)
+  ; Äste der Krone verrotten nach der Baum-Regel (Schritt nachwachsen)
+  (CallFunction|AshResteMarkieren :Ort krone :Radius 500.0)
   (CallFunction|AshStueckeStart)
   (CallFunction|BaumAufschlagFx))`);
 
@@ -384,7 +395,8 @@ if (STEPS.includes("fall")) {
   await writeFn(BASE, "DestructTree", [], `(fn DestructTree (Instigator)
   ; Server (ESRPG HitTree ruft es beim letzten Hieb). Ersetzt ESRPGs Sofort-Ende (kein Parent-Aufruf): statt sofort Stumpf + Beute am
   ; stehenden Baum fällt der Stamm. Behalten aus ESRPG: Destructed (RepNotify -> Stumpf auf allen Rechnern, Speichern/Respawn),
-  ; Verteiler OnTreeDestructed, PlayerDestructTree_BPI (Erfahrung/Aufgaben), CheckRespawn, DestructEffects (Ton, Treffer-Decals weg).
+  ; Verteiler OnTreeDestructed, PlayerDestructTree_BPI (Erfahrung/Aufgaben), DestructEffects (Ton, Treffer-Decals weg); CheckRespawn
+  ; ruft AshNachwachsStart (Schritt nachwachsen: Setzling nach SetzlingAnteil der RespawnTime, Verrott-Takt).
   ; Weggelassen: die zwei SpawnLootItems am stehenden Baum – Kronen-/Stammbeute kommt in BaumAufschlag an den liegenden Baum.
   (if (Variables|State|GetDestructed)
     (return))
@@ -404,7 +416,7 @@ if (STEPS.includes("fall")) {
   (Variables|State|SetDestructed true)
   (Default|CallOnTreeDestructed :Tree self :Instigator Instigator)
   (Interfaces|BPIPlayer|WorldEvents|PlayerDestructTreeBPI(Message) :self Instigator :Tree self)
-  (Tree|CheckRespawn :RespawnTime (Variables|Settings|GetRespawnTime))
+  (CallFunction|AshNachwachsStart)
   (CallFunction|DestructEffects(Multicast)))`);
   await compile(BASE, false);
 
@@ -440,6 +452,7 @@ if (STEPS.includes("zerlegen")) {
     ["Stuecke", "int", werte], ["RestStuecke", "int", { rep: "RepNotify", ...werte }], ["StueckHaltbarkeit", "float", werte],
     ["StueckLootHandle", { refPath: "/Script/Engine.DataTableRowHandle" }, werte], ["GrundHolzschaden", "float", werte],
     ["StueckLeben", "float"], ["LetzterFaktor", "float"]]);
+  await haken();
   await compile(BASE, false);
   const LOOT = (h, ort) => `(Interfaces|BPIGameInstance|SaveandLoad|SpawnLootItemsBPI(Message) :self (Game|GetGameInstance) :LootHandle ${h} :Location ${ort} :MinRange 30.0 :MaxRange 80.0 :MinHeight 0.0 :MaxHeight 50.0)`;
 
@@ -482,6 +495,8 @@ if (STEPS.includes("zerlegen")) {
   ${LOOT(V("StueckLootHandle"), "ort")}
   (if (< (Math|Random|RandomFloat) (- ${D("LetzterFaktor")} 1.0))
     ${LOOT(V("StueckLootHandle"), "ort")})
+  ; Holz verrottet nach der Baum-Regel (Schritt nachwachsen)
+  (CallFunction|AshResteMarkieren :Ort ort :Radius 300.0)
   (Variables|Default|SetStueckLeben ${V("StueckHaltbarkeit")})
   (Variables|Ash|Baum|SetRestStuecke (- r 1)))`);
 
@@ -507,4 +522,149 @@ if (STEPS.includes("zerlegen")) {
   }
   await compile(BASE);
   for (const g of ["HitTree", "AshStammHieb", "FullyDestructTree"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
+}
+
+// ---- Task 4: Nachwachsen und Verrotten. Zeitgeber ist ESRPGs CheckRespawn (Timer -> RespawnTree, Ziel per Prüfung belegt):
+// AshNachwachsStart (aus DestructTree) stellt ihn auf SetzlingAnteil × RespawnTime; RespawnTree (überschrieben, ohne Parent) zeigt erst
+// den Setzling und stellt den Timer auf den Rest der Zeit, dann wächst der große Baum. Beide Stufen nur ohne Spieler im NachwachsAbstand
+// und ohne Bauteil (BP_Building_BaseObject) im BauAbstand, sonst Neuversuch nach PruefTakt. Verrotten: Server-Takt alle PruefTakt s.
+// Vorher: baum_setup.py nachwachsen_basis (Overrides RespawnTree, UpdateTreeMesh), Schritte fall + zerlegen (rufen die Haken).
+// Danach: baum_setup.py werte (SetzlingAnteil 0,5, NachwachsAbstand 6000, BauAbstand 800, VerrottReste 1800, VerrottStamm 3600,
+// PruefTakt 30); speichern.
+if (STEPS.includes("nachwachsen")) {
+  const g0 = await graphNames(BASE);
+  for (const f of ["RespawnTree", "UpdateTreeMesh"]) if (!g0.includes(f)) throw new Error(`ASH-BAUM: ${f}-Override fehlt – erst baum_setup.py nachwachsen_basis`);
+  await haken();
+  await ensureVars(BASE, [
+    ["SetzlingAnteil", "float", werte], ["SetzlingMesh", { class: "/Script/Engine.StaticMesh" }, werte], ["NachwachsAbstand", "float", werte],
+    ["BauAbstand", "float", werte], ["VerrottReste", "float", werte], ["VerrottStamm", "float", werte], ["PruefTakt", "float", werte],
+    ["ResteAlter", "float", werte], ["Setzling", "bool", { rep: "RepNotify", ...werte }]]);
+  if (!(await call("list_variables", { blueprint: { refPath: BASE } })).includes("ResteGegenstaende"))
+    await call("add_object_variable", { blueprint: { refPath: BASE }, name: "ResteGegenstaende", object_class: { refPath: "/Script/Engine.Actor" }, container_type: "array" });
+  // Einstellwerte auch je gesetztem Baum änderbar (und in der Prüfung an der Play-Kopie setzbar)
+  for (const n of ["SetzlingAnteil", "SetzlingMesh", "NachwachsAbstand", "BauAbstand", "VerrottReste", "VerrottStamm", "PruefTakt"])
+    await call("set_variable_instance_editable", { blueprint: { refPath: BASE }, variable_name: n, instance_editable: true });
+  await compile(BASE, false);
+  const PLAYER_C = "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C";
+  const BAU_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Base/BP_Building_BaseObject.BP_Building_BaseObject_C";
+  const NAH = (cls, abstand) => `(for a (Actor|GetAllActorsOfClass :ActorClass "${cls}")
+    (if (<= (Transformation|GetDistanceTo :self a :OtherActor self) ${V(abstand)})
+      (return true)))
+  (return false)`;
+
+  await writeFn(BASE, "AshSpielerNah", [["Nah", "bool", "out"]], `(fn AshSpielerNah ()
+  ; Server: Spieler im NachwachsAbstand (Spielernähe-Regel wie bei Gegnern)?
+  ${NAH(PLAYER_C, "NachwachsAbstand")})`);
+  await writeFn(BASE, "AshBauNah", [["Nah", "bool", "out"]], `(fn AshBauNah ()
+  ; Server: Bauteil im BauAbstand? (ESRPG prüft beim Nachwachsen nur 500 cm; Chaos-Trümmer zerstörter Bauteile zählen nicht)
+  ${NAH(BAU_C, "BauAbstand")})`);
+
+  await writeFn(BASE, "AshResteMarkieren", [], `(fn AshResteMarkieren (Ort Radius)
+  ; Server, direkt nach einem Beute-Wurf (SpawnLootItems gibt die Gegenstände nicht zurück): eben erzeugte BP_Item (jünger als 0,1 s)
+  ; im Umkreis Radius kommen in ResteGegenstaende (statt Tag: Tags fremder Actors setzt der DSL nicht). Ihr eigener Verschwinde-Timer
+  ; (DestroyItem nach DestroyTime 300 s, in BeginPlay gestellt – DestroyTime danach zu ändern wirkt nicht) wird abgestellt, sie
+  ; verrotten nach der Baum-Regel (AshRestTakt). Frische Reste: ResteAlter beginnt neu.
+  ; ponytail: Liste geht beim Laden verloren -> alte Reste verrotten dann nicht mehr; Upgrade: Liste im Speicherstand
+  (Variables|Ash|Baum|SetResteAlter 0.0)
+  (for it (Actor|GetAllActorsOfClass :ActorClass "${ITEM_C}")
+    (if (and (< (Actor|GetGameTimeSinceCreation :self it) 0.1) (<= (Math|Vector|VectorLength (- (Transformation|GetActorLocation :self it) Ort)) Radius))
+      (Utilities|Time|ClearTimerbyFunctionName :Object it :FunctionName "DestroyItem")
+      (Utilities|Array|AddUnique (Variables|Default|GetResteGegenstaende) it))))`);
+
+  await writeFn(BASE, "AshRestTakt", [], `(fn AshRestTakt ()
+  ; Server, alle PruefTakt s (AshNachwachsStart): ohne Spieler im NachwachsAbstand altern die Reste. Ab VerrottReste verschwinden die
+  ; Gegenstände aus ResteGegenstaende (aufgehobene sind schon weg), ab VerrottStamm der angefangene Stamm (RestStuecke 0 ->
+  ; OnRep_RestStuecke -> AshStammWeg, Stumpf bleibt). Stamm weg und Gegenstände verrottet -> Takt aus
+  (if (not (CallFunction|AshSpielerNah))
+    (Variables|Ash|Baum|SetResteAlter (+ ${V("ResteAlter")} ${V("PruefTakt")})))
+  (if (>= ${V("ResteAlter")} ${V("VerrottReste")})
+    (for it (Variables|Default|GetResteGegenstaende)
+      (if ${IST("it")}
+        (Actor|DestroyActor :self it)))
+    (Utilities|Array|Clear (Variables|Default|GetResteGegenstaende)))
+  (if (and (>= ${V("ResteAlter")} ${V("VerrottStamm")}) (> ${V("RestStuecke")} 0))
+    (Variables|Ash|Baum|SetRestStuecke 0))
+  (if (and (< ${V("RestStuecke")} 1) (>= ${V("ResteAlter")} ${V("VerrottReste")}))
+    (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "AshRestTakt")))`);
+
+  await writeFn(BASE, "AshNachwachsStart", [], `(fn AshNachwachsStart ()
+  ; Server, beim Fall (DestructTree): Setzling nach SetzlingAnteil × RespawnTime über ESRPGs CheckRespawn (Timer -> RespawnTree),
+  ; Verrott-Takt starten
+  (Variables|Ash|Baum|SetResteAlter 0.0)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshRestTakt" :Time ${V("PruefTakt")} :bLooping true)
+  (Tree|CheckRespawn :RespawnTime (* (Variables|Settings|GetRespawnTime) ${V("SetzlingAnteil")})))`);
+
+  await writeFn(BASE, "AshPruefRespawnTime", [["Wert", "float"]], `(fn AshPruefRespawnTime (Wert)
+  ; NUR für Prüfskripte (check_gasp_bewegung.py baum_nachwachsen_bew): ESRPGs RespawnTime ist an Instanzen nicht setzbar
+  (Variables|Settings|SetRespawnTime Wert))`);
+
+  await writeFn(BASE, "AshStammZurueck", [], `(fn AshStammZurueck ()
+  ; jeder Rechner, wenn der Setzling erscheint: Stamm wie vor dem Fall – Fall-Takt aus, Kerbe zurück ans StaticMesh (Lage/Größe stellt
+  ; AshKerbeSetzen beim nächsten Hieb), Blätter-Komponente weg (BaumHiebFxSpielen legt beim nächsten Hieb eine neue an; Umhängen würde
+  ; ihre Lage verzerren), Kronen-Materialien zurück, Stamm gerade, unsichtbar, ohne Kollision
+  (bind s ${D("Stamm")})
+  (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "FallSchritt")
+  (Transformation|AttachComponentToComponent :self ${D("Kerbe")} :Parent ${D("StaticMesh")} :LocationRule "KeepRelative" :RotationRule "KeepRelative" :ScaleRule "KeepRelative")
+  (Rendering|SetVisibility :self ${D("Kerbe")} :bNewVisibility false)
+  (if ${IST(D("BlaetterKomp"))}
+    (Components|DestroyComponent :self ${D("BlaetterKomp")})
+    (Variables|Default|SetBlaetterKomp))
+  (for i ${V("KroneSlots")}
+    (Rendering|Material|SetMaterial :self s :ElementIndex i :Material (StaticMesh|GetMaterial :self (Variables|Settings|GetDefaultMesh) :MaterialIndex i)))
+  (Transformation|SetRelativeLocationAndRotation :self s :NewLocation (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0) :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw 0.0))
+  (Rendering|SetVisibility :self s :bNewVisibility false :bPropagateToChildren true)
+  (Collision|SetCollisionProfileName :self s :InCollisionProfileName "NoCollision"))`);
+
+  await writeFn(BASE, "UpdateTreeMesh", [], `(fn UpdateTreeMesh ()
+  ; jeder Rechner (ESRPG ruft es aus OnRep_Destructed/OnRep_FullyDestructed, wir aus OnRep_Setzling). Ersetzt ESRPGs Auswahl (kein
+  ; Parent) um den Setzling: ganz zerstört -> kein Modell; Setzling -> SetzlingMesh (ohne eigenes Modell DefaultMesh mit Maßstab 0,15);
+  ; sonst Destructed ? CuttedMesh (Stumpf) : DefaultMesh
+  (bind m ${D("StaticMesh")})
+  (Transformation|SetRelativeScale3D :self m :NewScale3D (Math|Vector|MakeVector :X 1.0 :Y 1.0 :Z 1.0))
+  (if (Variables|State|GetFullyDestructed)
+    (Components|StaticMesh|SetStaticMesh :self m)
+    (return))
+  (if ${V("Setzling")}
+    (if ${IST(V("SetzlingMesh"))}
+      (Components|StaticMesh|SetStaticMesh :self m :NewMesh ${V("SetzlingMesh")})
+      (else
+        (Components|StaticMesh|SetStaticMesh :self m :NewMesh (Variables|Settings|GetDefaultMesh))
+        (Transformation|SetRelativeScale3D :self m :NewScale3D (Math|Vector|MakeVector :X 0.15 :Y 0.15 :Z 0.15))))
+    (return))
+  (if (Variables|State|GetDestructed)
+    (Components|StaticMesh|SetStaticMesh :self m :NewMesh (Variables|Settings|GetCuttedMesh))
+    (else
+      (Components|StaticMesh|SetStaticMesh :self m :NewMesh (Variables|Settings|GetDefaultMesh)))))`);
+
+  await writeFn(BASE, "OnRep_Setzling", [], `(fn OnRep_Setzling ()
+  ; jeder Rechner (Server ruft es beim Setzen selbst, Spätbeitritt über die Wiederholung): Modell wählen; Setzling erscheint -> Stamm zurück
+  (Tree|UpdateTreeMesh)
+  (if ${V("Setzling")}
+    (CallFunction|AshStammZurueck)))`);
+
+  await writeFn(BASE, "RespawnTree", [], `(fn RespawnTree ()
+  ; Server, vom ESRPG-Timer aus CheckRespawn. Ersetzt ESRPGs RespawnTree (kein Parent: dessen Bauteil-Abfrage nimmt nur 500 cm, und der
+  ; liegende Stamm bliebe liegen). Spieler im NachwachsAbstand oder Bauteil im BauAbstand -> in PruefTakt s neu versuchen.
+  (if (or (CallFunction|AshSpielerNah) (CallFunction|AshBauNah))
+    (Tree|CheckRespawn :RespawnTime ${V("PruefTakt")})
+    (return))
+  (if (not ${V("Setzling")})
+    ; Stufe 1: Setzling (OnRep_Setzling: Stumpf aus, Setzling-Modell, liegender Stamm weg), eigene Fäll-Werte zurück, Timer auf den Rest
+    (Variables|Ash|Baum|SetSetzling true)
+    (Variables|Ash|Baum|SetKerbeStufe 0)
+    (Variables|Ash|Baum|SetLiegt false)
+    (Variables|Ash|Baum|SetFallStart 0.0)
+    (Variables|Ash|Baum|SetRestStuecke 0)
+    (Tree|CheckRespawn :RespawnTime (* (Variables|Settings|GetRespawnTime) (- 1.0 ${V("SetzlingAnteil")})))
+    (return))
+  ; Stufe 2: großer Baum wie bei ESRPG – Destructed/FullyDestructed aus (OnRep -> UpdateTreeMesh), volles Leben (Stumpf-Treffer trieben
+  ; es ins Negative), Foliage-Baum zurück in die Instanz (ReturnTreeToInstance: AddTreeInstance + DestroyActor)
+  (Variables|Ash|Baum|SetSetzling false)
+  (Variables|State|SetDestructed false)
+  (Variables|State|SetFullyDestructed false)
+  (Variables|State|SetDurability (Variables|Settings|GetMaxDurability))
+  (if (Variables|State|GetSpawnedfromInstance)
+    (CallFunction|ReturnTreetoInstance)))`);
+  await compile(BASE);
+  for (const g of ["RespawnTree", "UpdateTreeMesh", "AshRestTakt", "DestructTree"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
 }
