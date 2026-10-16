@@ -245,9 +245,15 @@ def ende(urteil):
 def _tick(dt):
     st["t"] += dt
     w = world()
+    ph = st["phase"]
+    if ph == "fertig":   # 16.10.: muss VOR der Welt-Prüfung stehen – nach Play-Ende gibt es keine Spielwelt mehr, sonst kam das Urteil nie
+        if not les.is_in_play_in_editor():
+            unreal.unregister_slate_post_tick_callback(st["h"])
+            st["h"] = None
+            print(f"{TAG} PASSED ({len(st['res'])} Messungen, Werte in {OUT}/messung.json)")
+        return
     if w is None:
         return
-    ph = st["phase"]
     if ph == "warm":
         if "gesetzt" not in st:
             st["gesetzt"] = True
@@ -304,10 +310,6 @@ def _tick(dt):
         for k, v in st["alt"].items():
             unreal.SystemLibrary.execute_console_command(w, f"{k} {v}")
         les.editor_request_end_play()
-    elif ph == "fertig" and not les.is_in_play_in_editor():
-        unreal.unregister_slate_post_tick_callback(st["h"])
-        st["h"] = None
-        print(f"{TAG} PASSED ({len(st['res'])} Messungen, Werte in {OUT}/messung.json)")
 
 
 def messen():
