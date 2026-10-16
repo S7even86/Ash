@@ -123,6 +123,59 @@
    ],
    "muster": "(?i)BranchScatter",
    "max": 5
+  },
+  {
+   "pack": "NEU Buche Setzlinge (Quixel)",
+   "ordner": [
+    "/Game/EuropeanBeech"
+   ],
+   "muster": "(?i)Sapling.*_PP$",
+   "max": 6
+  },
+  {
+   "pack": "NEU Black Cherry Broken Trunks",
+   "ordner": [
+    "/Game/BlackCherryBrokenTrunks01"
+   ],
+   "muster": "(?i)_(HIGH|LOW)$",
+   "max": 6
+  },
+  {
+   "pack": "NEU Black Cherry Brennholz",
+   "ordner": [
+    "/Game/B3D"
+   ],
+   "muster": "^SM_",
+   "ohne": "(?i)_RAW$",
+   "max": 10
+  },
+  {
+   "pack": "NEU Stump Scanned",
+   "ordner": [
+    "/Game/Stump_Scanned/Meshes"
+   ],
+   "muster": ".",
+   "max": 12
+  },
+  {
+   "pack": "NEU Forest Path Stümpfe (Megascans)",
+   "ordner": [
+    "/Game/MS_ForestTut/3D_Asset"
+   ],
+   "muster": "(?i)stump",
+   "max": 6
+  },
+  {
+   "pack": "NEU Megaplants Bäume (Skelett, Leistung nur im Waldtest)",
+   "ordner": [
+    "/Game/Megaplant_Library/Tree_Black_Alder",
+    "/Game/Megaplant_Library/Tree_Dead_Pine",
+    "/Game/Megaplant_Library/Tree_Norway_Maple",
+    "/Game/Megaplant_Library/Tree_Rowan"
+   ],
+   "muster": "^Tree_",
+   "ohne": "(?i)(Skeleton|_Data|PVE|Preset|Physics)",
+   "max": 24
   }
  ],
  "stein": [
@@ -247,6 +300,48 @@
    ],
    "muster": "(?i)^SM_Boulder",
    "max": 6
+  },
+  {
+   "pack": "NEU Old Mine (Quixel)",
+   "ordner": [
+    "/Game/Scene_OldMine/Assets"
+   ],
+   "muster": "(?i)(rock|coal|stone|boulder|rubble|gravel|debris)",
+   "ohne": "(?i)(beam|wire|cave|wood)",
+   "max": 30
+  },
+  {
+   "pack": "NEU Slate Quarry (Quixel)",
+   "ordner": [
+    "/Game/Scene_QuarrySlate/Assets"
+   ],
+   "muster": "(?i)(rock|ledge|cluster|stone|rubble|debris|slab)",
+   "ohne": "(?i)(ground|road|water|wire)",
+   "max": 40
+  },
+  {
+   "pack": "NEU Real Stones Pack 01",
+   "ordner": [
+    "/Game/Real_Stones_Pack_01/Meshes"
+   ],
+   "muster": "^SM_",
+   "max": 10
+  },
+  {
+   "pack": "NEU Rock Collection 04",
+   "ordner": [
+    "/Game/Rock_Collection_04/Meshes"
+   ],
+   "muster": "^SM_",
+   "max": 10
+  },
+  {
+   "pack": "NEU Forest Path Fels (Megascans)",
+   "ordner": [
+    "/Game/MS_ForestTut/3D_Asset"
+   ],
+   "muster": "(?i)(granite|rock)",
+   "max": 4
   }
  ]
 }

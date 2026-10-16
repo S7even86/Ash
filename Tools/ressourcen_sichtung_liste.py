@@ -9,6 +9,8 @@ ZIEL = "G:/Game/docs/reference/ressourcen-sichtung-karten.md"
 def foliage(e):
     # ponytail: feste Schwellen aus Erfahrungswerten, nach der ersten fps-Messung auf der Testfläche nachstellen
     tex, mats = e.get("max_textur") or 0, e.get("materialien") or 0
+    if e.get("skelett"):
+        return "Waldtest"
     if e["nanite"]:
         nt = e.get("nanite_dreiecke") or e["dreiecke"] or 0
         note = "✔✔" if nt <= 200_000 else "✔" if nt <= 1_000_000 else "⚠"
@@ -63,7 +65,7 @@ def main():
                 "| Nr | Pack | Modell | Nanite | Nanite-Dr. | LODs | LOD0-Dr. | Mat. | Textur | Kollision | Höhe cm | Foliage |",
                 "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for e in daten:
-            out.append(f"| {e['nr']} | {e['pack']} | {e['name']} | {'ja' if e['nanite'] else 'nein'} | {zahl(e.get('nanite_dreiecke'))} | {e['lods']} | "
+            out.append(f"| {e['nr']} | {e['pack']} | {e['name']} | {'ja' if e['nanite'] else 'nein'} | {zahl(e.get('nanite_dreiecke'))} | {e['lods'] if e['lods'] is not None else '–'} | "
                        f"{zahl(e['dreiecke'])} | {e.get('materialien', '–')} | {zahl(e.get('max_textur'))} | {kollision(e)} | {e['hoehe_cm']} | {foliage(e)} |")
         out.append("")
     open(ZIEL, "w", encoding="utf-8").write("\n".join(out))

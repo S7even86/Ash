@@ -88,7 +88,7 @@ for p in PACKS:
     meshes = []
     for a in sorted(set(pfade)):
         d = eal.find_asset_data(a)
-        if str(d.asset_class_path.asset_name) == "StaticMesh":
+        if str(d.asset_class_path.asset_name) in ("StaticMesh", "SkeletalMesh"):   # SkeletalMesh: Megaplants (16.10.)
             meshes.append(unreal.load_asset(a))
         if len(meshes) >= p.get("max", 60):
             break
@@ -97,11 +97,19 @@ for p in PACKS:
         continue
     x, tiefe = 0.0, 0.0
     for m in meshes:
-        b = m.get_bounding_box()
+        skel = isinstance(m, unreal.SkeletalMesh)
+        if skel:
+            o = m.get_bounds()
+            b = unreal.Box(min=o.origin - o.box_extent, max=o.origin + o.box_extent)
+        else:
+            b = m.get_bounding_box()
         sx, sy = b.max.x - b.min.x, b.max.y - b.min.y
         nr += 1
-        a = eas.spawn_actor_from_class(unreal.StaticMeshActor, V(x - b.min.x, y - (b.min.y + b.max.y) / 2, -b.min.z))
-        a.static_mesh_component.set_static_mesh(m)
+        a = eas.spawn_actor_from_class(unreal.SkeletalMeshActor if skel else unreal.StaticMeshActor, V(x - b.min.x, y - (b.min.y + b.max.y) / 2, -b.min.z))
+        if skel:
+            a.skeletal_mesh_component.set_skeletal_mesh_asset(m)
+        else:
+            a.static_mesh_component.set_static_mesh(m)
         a.set_actor_label(f"{nr:03d}_{m.get_name()}")
         a.set_folder_path(p["pack"])
         t = eas.spawn_actor_from_class(unreal.TextRenderActor, V(x + sx / 2, y - max(sy / 2, 60) - 80, 5), R(roll=0, pitch=90, yaw=90))
@@ -110,10 +118,10 @@ for p in PACKS:
         t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
         t.text_render.set_editor_property("text_render_color", BLAU)
         t.set_folder_path(p["pack"])
-        nanite, lods, tris = leistung(m)
+        nanite, lods, tris = (None, None, None) if skel else leistung(m)   # Skelett-Modelle: Leistung nur im Waldtest
         index.append({"nr": nr, "pack": p["pack"], "pfad": m.get_path_name().split(".")[0], "name": m.get_name(), "nanite": nanite,
                       "lods": lods, "dreiecke": tris, "hoehe_cm": round(b.max.z - b.min.z), "breite_cm": round(max(sx, sy)),
-                      **mehr_leistung(m, eal.find_asset_data(m.get_path_name()))})
+                      **({"skelett": True} if skel else mehr_leistung(m, eal.find_asset_data(m.get_path_name())))})
         x += sx + ABSTAND
         tiefe = max(tiefe, sy)
     s = eas.spawn_actor_from_class(unreal.TextRenderActor, V(-400, y, 120), R(roll=0, pitch=0, yaw=180))
