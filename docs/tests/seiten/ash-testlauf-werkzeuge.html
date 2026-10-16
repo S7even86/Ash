@@ -1,0 +1,866 @@
+<title>Ash Testlauf Werkzeuge</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+
+<style>
+
+  /* Aufbau: eine Spalte, oben der feste Zählerstand, darunter Tasten/Konsole zum Aufklappen, dann die Prüfpunkte in Gruppen */
+
+  :root {
+
+    --bg: #eef0ec;
+
+    --panel: #f8f9f6;
+
+    --ink: #1f2420;
+
+    --muted: #5d665e;
+
+    --line: #d3d8d0;
+
+    --moss: #3f6b34;
+
+    --moss-soft: #dfe9d8;
+
+    --ember: #b4481f;
+
+    --ember-soft: #f4ddd2;
+
+    --chip: #e4e8e1;
+
+    --focus: #2f6fb3;
+
+    --font-head: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+    --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  }
+
+  @media (prefers-color-scheme: dark) {
+
+    :root:not([data-theme="light"]) {
+
+      color-scheme: dark;
+
+      --bg: #161a17;
+
+      --panel: #1f2420;
+
+      --ink: #e7ebe4;
+
+      --muted: #9aa597;
+
+      --line: #333b34;
+
+      --moss: #8cc27a;
+
+      --moss-soft: #263a22;
+
+      --ember: #f08a5d;
+
+      --ember-soft: #3d2419;
+
+      --chip: #2a302b;
+
+      --focus: #7fb2ea;
+
+    }
+
+  }
+
+  :root[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --bg: #161a17;
+
+    --panel: #1f2420;
+
+    --ink: #e7ebe4;
+
+    --muted: #9aa597;
+
+    --line: #333b34;
+
+    --moss: #8cc27a;
+
+    --moss-soft: #263a22;
+
+    --ember: #f08a5d;
+
+    --ember-soft: #3d2419;
+
+    --chip: #2a302b;
+
+    --focus: #7fb2ea;
+
+  }
+
+
+
+  body {
+
+    background: var(--bg);
+
+    color: var(--ink);
+
+    font-family: var(--font-body);
+
+    font-size: 16px;
+
+    line-height: 1.45;
+
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; }
+
+
+
+  header.top { display: grid; gap: 10px; margin-bottom: 18px; }
+
+  .eyebrow { font-family: var(--font-head); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); }
+
+  h1 { font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 1.05; margin: 0; text-wrap: balance; }
+
+  .lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+
+
+  .summary {
+
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+
+    padding: 12px 14px; margin-bottom: 18px;
+
+  }
+
+  .bar { flex: 1 1 220px; height: 10px; border-radius: 99px; background: var(--chip); overflow: hidden; display: flex; }
+
+  .bar i { display: block; height: 100%; }
+
+  .bar .ok { background: var(--moss); }
+
+  .bar .bad { background: var(--ember); }
+
+  .counts { display: flex; gap: 14px; font-family: var(--font-head); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+  .counts .c-ok { color: var(--moss); }
+
+  .counts .c-bad { color: var(--ember); }
+
+  .toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+
+  .sync { font-size: 13px; color: var(--muted); width: 100%; }
+
+
+
+  details.keys { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+
+  details.keys summary { cursor: pointer; padding: 10px 14px; font-family: var(--font-head); font-weight: 600; font-size: 17px; }
+
+  .keys-body { padding: 0 14px 14px; display: grid; gap: 12px; }
+
+  .keys-body p { margin: 0; font-size: 15px; }
+
+  .keys-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  kbd { font-family: var(--font-head); font-weight: 600; font-size: 14px; background: var(--chip); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; }
+
+  .keys-grid span { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+
+  .cmds { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+  .cmds li { display: grid; grid-template-columns: minmax(0, 250px) 1fr; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+
+  code { font-family: var(--font-mono); font-size: 13px; background: var(--chip); border-radius: 5px; padding: 2px 6px; overflow-wrap: anywhere; }
+
+  button.cmd {
+
+    font-family: var(--font-mono); font-size: 13px; color: var(--ink); background: var(--chip);
+
+    border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; cursor: pointer;
+
+    display: inline-flex; align-items: baseline; gap: 6px; margin: 1px 0;
+
+  }
+
+  button.cmd::after { content: "kopieren"; font-family: var(--font-body); font-size: 11px; color: var(--muted); }
+
+  button.cmd.copied::after { content: "kopiert ✓"; color: var(--moss); }
+
+  button.cmd:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .rule { border-left: 4px solid var(--ember); padding-left: 10px; }
+
+  .known { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); display: grid; gap: 3px; }
+
+
+
+  section.group { margin-bottom: 22px; }
+
+  section.group h2 {
+
+    font-family: var(--font-head); font-weight: 700; font-size: 22px; margin: 0 0 8px;
+
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+
+  }
+
+  section.group h2 small { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--muted); }
+
+  ul.items { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+
+  li.item { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 12px 14px; border-top: 1px solid var(--line); border-left: 4px solid transparent; }
+
+  li.item:first-child { border-top: 0; }
+
+  li.item[data-status="ok"] { border-left-color: var(--moss); }
+
+  li.item[data-status="problem"] { border-left-color: var(--ember); background: var(--ember-soft); }
+
+  .text { min-width: 0; }
+
+  .text .t { font-weight: 600; }
+
+  .text .h { font-size: 14px; color: var(--muted); }
+
+  .state { display: flex; gap: 6px; align-items: flex-start; }
+
+  .state button {
+
+    font-family: var(--font-head); font-weight: 600; font-size: 15px; cursor: pointer;
+
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+
+    border-radius: 7px; padding: 6px 11px; min-width: 82px;
+
+  }
+
+  .state button:focus-visible, textarea:focus-visible, .toggle input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .state button.b-ok[aria-pressed="true"] { background: var(--moss); border-color: var(--moss); color: var(--panel); }
+
+  .state button.b-bad[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--panel); }
+
+  .note { grid-column: 1 / -1; }
+
+  .note textarea {
+
+    width: 100%; box-sizing: border-box; min-height: 58px; resize: vertical;
+
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--panel);
+
+    border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px;
+
+  }
+
+  .note .saved { font-size: 12px; color: var(--muted); min-height: 1em; }
+
+  .addnote { background: none; border: 0; padding: 0; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; justify-self: start; grid-column: 1 / -1; }
+
+  li.item.hide { display: none; }
+
+
+
+  @media (max-width: 560px) {
+
+    li.item { grid-template-columns: 1fr; }
+
+    .state button { flex: 1; }
+
+    h1 { font-size: 28px; }
+
+    .cmds li { grid-template-columns: 1fr; }
+
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .bar i { transition: width .25s ease; }
+
+  }
+
+</style>
+
+
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Ash · Werkzeuge Teil 1 · Beil, Spitzhacke, Messer</div>
+    <h1>Testlauf Werkzeuge</h1>
+    <p class="lede">Neue Animationen aus dem Simple Survival Pack statt Jess: Hiebe, Kombo, Halten, Höhen, Häuten. Markiere jeden Punkt mit <strong>Geht</strong> oder <strong>Problem</strong> und schreib bei Problemen kurz dazu, was nicht passt (beim Griff: Richtung und ungefähr wie viel).</p>
+  </header>
+
+  <div class="summary" id="summary">
+
+    <div class="counts"><span class="c-ok" id="n-ok">0 geht</span><span class="c-bad" id="n-bad">0 Probleme</span><span id="n-open">0 offen</span></div>
+
+    <div class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="bad" id="bar-bad"></i></div>
+
+    <label class="toggle"><input type="checkbox" id="only-open"> nur offene zeigen</label>
+
+    <div class="sync" id="sync">Verbinde …</div>
+
+  </div>
+
+
+
+  <details class="keys" id="keys" open>
+
+    <summary>Vorbereitung, Tasten und Test-Kisten</summary>
+
+    <div class="keys-body">
+      <p><strong>Karte:</strong> <strong>L_AshTests</strong> (Ash › Dev › Maps). Im Raum Ernte stehen Test-Eiche, Test-Fichte und der Kupfer-Brocken, daneben ein Test-Kadaver.</p>
+      <p><strong>Werkzeuge:</strong> Test-Kiste Werkzeug (Stein) und Test-Kiste 5 (Kupfer, Eisen, Stahl). Für die Koop-Punkte: Play mit 2 Spielern als Listen Server.</p>
+      <div class="keys-grid">
+        <span><kbd>Linke Maus</kbd> Klick = ein Hieb</span>
+        <span><kbd>Linke Maus</kbd> halten = Schleife</span>
+        <span><kbd>Alt</kbd> Ausweichen / Rolle</span>
+        <span><kbd>E</kbd> Häuten am Kadaver</span>
+        <span><kbd>V</kbd> Ich-Sicht</span>
+        <span><kbd>1–9</kbd> Werkzeug wählen</span>
+      </div>
+      <p class="rule">Der Griff jedes Werkzeugs ist ein erster Vorschlag von Claude – sag, wo die Hand anders sitzen soll.</p>
+      <ul class="known">
+        <li>Baum zittert, Kerbe im Stamm, Steinstaub und der Kadaver ohne Fell kommen erst im Ressourcen-Kapitel.</li>
+        <li>Der Schnitt-Ton beim Häuten ist ein Platzhalter (Fleisch-Treffer des Grundpakets).</li>
+        <li>Bessere Messer geben noch nicht mehr Beute (Ressourcen-Kapitel).</li>
+        <li>Wechselst du mitten in der Schleife das Werkzeug, sperrt das Grundpaket den Wechsel, bis du loslässt.</li>
+        <li>Schaufel, Feldhacke, Hammer, Scharfer Stein, Gießkanne und Angel sind noch die alten Animationen (eigene Runden).</li>
+      </ul>
+    </div>
+  </details>
+
+
+
+  <main id="groups"></main>
+
+</div>
+
+
+
+<script>
+
+const GROUPS = [
+ {
+  "id": "g",
+  "title": "Griff und Tragen",
+  "hint": "alle Stufen Stein bis Stahl",
+  "items": [
+   [
+    "w1",
+    "Griff Beil",
+    "Jedes Beil in die Hand nehmen: sitzt die Hand am Stiel, zeigt die Klinge richtig? Bei Problemen: welches Beil, wohin verschieben/drehen."
+   ],
+   [
+    "w2",
+    "Griff Spitzhacke",
+    "Wie w1 für alle Spitzhacken, auch beim beidhändigen Abbauen."
+   ],
+   [
+    "w3",
+    "Griff Messer",
+    "Wie w1 für alle Messer, auch beim Stich."
+   ],
+   [
+    "w4",
+    "Trage-Haltung",
+    "Mit Beil, Spitzhacke und Messer stehen, gehen, joggen: lockere Einhand-Haltung (Paket-Einhand-Satz). Passt sie zum Werkzeug?"
+   ],
+   [
+    "w5",
+    "Greifen zur Hüfte",
+    "Beil oder Spitzhacke wählen: kurze Greif-Bewegung zur Hüfte, dann in der Hand; weglegen umgekehrt. Am Körper hängt nichts."
+   ],
+   [
+    "w6",
+    "Messer ohne Bewegung",
+    "Messer wählen: erscheint einfach in der Hand."
+   ]
+  ]
+ },
+ {
+  "id": "b",
+  "title": "Beil",
+  "hint": "Test-Eiche, Test-Fichte",
+  "items": [
+   [
+    "w7",
+    "Klick-Kombo",
+    "Mehrmals klicken am Baum: einhändige Hiebe wechseln ab, jeder Treffer gibt Holz, Holz-Ton beim Treffer."
+   ],
+   [
+    "w8",
+    "Tiefer Hieb",
+    "Vor einem Stumpf oder Stamm am Boden klicken: Hieb nach unten."
+   ],
+   [
+    "w9",
+    "Geduckt",
+    "Geduckt am Baum klicken: geduckter Hieb."
+   ],
+   [
+    "w10",
+    "Halten",
+    "Linke Maus halten: nach dem ersten Hieb greift die zweite Hand zu, dann Hack-Schleife (jeder Hieb trifft), loslassen = Ende. Hackt schon das Zugreifen oder erst die Schleife?"
+   ],
+   [
+    "w11",
+    "Hieb ins Leere",
+    "Ohne Baum davor klicken: Hieb, kostet etwas Ausdauer."
+   ],
+   [
+    "w12",
+    "Sprint",
+    "Im Sprint klicken: Figur bremst ab und haut normal."
+   ],
+   [
+    "w13",
+    "Ausweichen",
+    "Mitten im Hieb Alt: Ausweichen/Rolle bricht den Hieb ab, Beil bleibt in der Hand."
+   ],
+   [
+    "w14",
+    "Wasser",
+    "Im flachen Wasser stehend hacken geht; schwimmend oder tauchend kein Hieb."
+   ],
+   [
+    "w15",
+    "Beil am Stein",
+    "Am Kupfer-Brocken: Funken, Klirren, nur wenig Ertrag, Beil nutzt sich stärker ab."
+   ],
+   [
+    "w16",
+    "Beil am Banditen",
+    "Banditen treffen: Schaden, Blut, Kamera-Stoß. Wirkt es wie ein leichter Faustschlag (Reaktion, kleiner Rückstoß)?"
+   ]
+  ]
+ },
+ {
+  "id": "k",
+  "title": "Spitzhacke",
+  "hint": "Kupfer-Brocken, Test-Eiche",
+  "items": [
+   [
+    "w17",
+    "Hoch und tief",
+    "Am Brocken klicken: Schlag nach unten; an einer Wand/höheren Stelle gerader Schlag (Kombo wechselt ab)."
+   ],
+   [
+    "w18",
+    "Halten",
+    "Taste halten: Abbau-Schleife, jeder Schlag trifft; loslassen = Ruhepose."
+   ],
+   [
+    "w19",
+    "Zweihand-Haltung",
+    "Nach einem Hieb hält die Figur die Spitzhacke beidhändig (Oberkörper), bis du losläufst oder 8 s vergehen."
+   ],
+   [
+    "w20",
+    "Hacke am Baum",
+    "Spitzhacke an der Eiche: dumpfer Holz-Ton, nur wenig Holz, stärkere Abnutzung."
+   ],
+   [
+    "w21",
+    "Ton und Splitter",
+    "Treffer am Stein: Stein-Ton passend? Splitter/Staub (falls sichtbar)."
+   ]
+  ]
+ },
+ {
+  "id": "m",
+  "title": "Messer und Häuten",
+  "hint": "Test-Kadaver",
+  "items": [
+   [
+    "w22",
+    "Stich",
+    "Messer in der Hand, klicken: schneller Stich."
+   ],
+   [
+    "w23",
+    "Geduckter Stich",
+    "Geduckt klicken: geduckter Stich."
+   ],
+   [
+    "w24",
+    "Häuten mit E",
+    "Messer nur im Inventar (Hand leer oder anderes Werkzeug), E am Kadaver: Figur kniet, Messer erscheint in der Hand, nach dem Häuten öffnet sich die Beute."
+   ],
+   [
+    "w25",
+    "Abbruch",
+    "Während des Häutens loslaufen: Häuten bricht ab, keine Beute; mit E neu starten."
+   ],
+   [
+    "w26",
+    "Geduckt häuten",
+    "Aus dem Schleichen E: geduckte Häuten-Animation."
+   ],
+   [
+    "w27",
+    "Töne und Blut",
+    "Passen die leisen Schnitt-Töne und das bisschen Blut?"
+   ]
+  ]
+ },
+ {
+  "id": "r",
+  "title": "Rückmeldung und Koop",
+  "hint": "allgemein",
+  "items": [
+   [
+    "w28",
+    "Kamera-Stoß",
+    "Bei jedem Treffer an Baum/Stein ein leichter Kamera-Stoß. Zu stark, zu schwach?"
+   ],
+   [
+    "w29",
+    "Schwung-Ton und Stimme",
+    "Luftzug beim Schwung, ab und zu ein Anstrengungslaut."
+   ],
+   [
+    "w30",
+    "Ich-Sicht",
+    "Mit V in die Ich-Sicht: Arme und Werkzeug beim Hieb sichtbar, Kamera folgt leicht."
+   ],
+   [
+    "w31",
+    "Wechsel in der Schleife",
+    "Während des Haltens auf ein anderes Werkzeug wechseln: erst nach dem Loslassen wechselt es. Ist das in Ordnung?"
+   ],
+   [
+    "w32",
+    "Zu zweit",
+    "Der Mitspieler sieht Hiebe, Schleifen, Funken, das Messer beim Häuten und die Hacken-Haltung."
+   ]
+  ]
+ }
+];
+const ALL = GROUPS.flatMap(g => g.items.map(([id]) => id));
+
+const state = {};           // id -> {status, note}
+
+let db = null, canWrite = true;
+
+const LOCAL_KEY = "ash-werkzeuge-checks";
+
+
+
+function loadLocal() {
+
+  try { Object.assign(state, JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}")); } catch (e) {}
+
+}
+
+function saveLocal() {
+
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+
+}
+
+
+
+function build() {
+
+  const root = document.getElementById("groups");
+
+  for (const g of GROUPS) {
+
+    const sec = document.createElement("section");
+
+    sec.className = "group";
+
+    const h2 = document.createElement("h2");
+
+    h2.textContent = g.title;
+
+    if (g.hint) { const s = document.createElement("small"); s.textContent = g.hint; h2.append(s); }
+
+    const ul = document.createElement("ul");
+
+    ul.className = "items";
+
+    for (const [id, title, hint] of g.items) {
+
+      const li = document.createElement("li");
+
+      li.className = "item"; li.id = "item-" + id; li.dataset.status = "open";
+
+      li.innerHTML = `
+
+        <div class="text"><div class="t"></div><div class="h"></div></div>
+
+        <div class="state" role="group">
+
+          <button type="button" class="b-ok" id="ok-${id}" aria-pressed="false">Geht</button>
+
+          <button type="button" class="b-bad" id="bad-${id}" aria-pressed="false">Problem</button>
+
+        </div>
+
+        <button type="button" class="addnote" id="addnote-${id}">Notiz hinzufügen</button>
+
+        <div class="note" hidden><textarea id="note-${id}" placeholder="Was ist passiert?"></textarea><div class="saved"></div></div>`;
+
+      li.querySelector(".t").textContent = title;
+
+      fillHint(li.querySelector(".h"), hint);
+
+      li.querySelector(".state").setAttribute("aria-label", title);
+
+      li.querySelector(".b-ok").addEventListener("click", () => setStatus(id, "ok"));
+
+      li.querySelector(".b-bad").addEventListener("click", () => setStatus(id, "problem"));
+
+      li.querySelector(".addnote").addEventListener("click", () => { showNote(li, true); li.querySelector("textarea").focus(); });
+
+      const ta = li.querySelector("textarea");
+
+      let timer = null;
+
+      ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => saveNote(id, ta.value), 800); });
+
+      ta.addEventListener("blur", () => { clearTimeout(timer); saveNote(id, ta.value); });
+
+      ul.append(li);
+
+    }
+
+    sec.append(h2, ul);
+
+    root.append(sec);
+
+  }
+
+}
+
+
+
+// Befehle "ke * Name Zahl" im Text werden zu Knöpfen, die den Befehl kopieren
+
+const CMD = /(ke \* [A-Za-z]+ [0-9.]+)/g;
+
+function cmdButton(cmd) {
+
+  const b = document.createElement("button");
+
+  b.type = "button"; b.className = "cmd"; b.textContent = cmd;
+
+  b.title = "Befehl kopieren";
+
+  b.addEventListener("click", async () => {
+
+    try { await navigator.clipboard.writeText(cmd); }
+
+    catch (e) {
+
+      const r = document.createRange(); r.selectNodeContents(b);
+
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+
+    }
+
+    b.classList.add("copied");
+
+    setTimeout(() => b.classList.remove("copied"), 1600);
+
+  });
+
+  return b;
+
+}
+
+function fillHint(el, text) {
+
+  el.textContent = "";
+
+  for (const part of text.split(CMD)) {
+
+    if (!part) continue;
+
+    el.append(CMD.test(part) ? cmdButton(part) : document.createTextNode(part));
+
+    CMD.lastIndex = 0;
+
+  }
+
+}
+
+document.querySelectorAll("[data-cmd]").forEach(el => el.replaceWith(cmdButton(el.dataset.cmd)));
+
+
+
+function showNote(li, on) {
+
+  li.querySelector(".note").hidden = !on;
+
+  li.querySelector(".addnote").hidden = on;
+
+}
+
+
+
+function render() {
+
+  let ok = 0, bad = 0;
+
+  const onlyOpen = document.getElementById("only-open").checked;
+
+  for (const id of ALL) {
+
+    const s = state[id] || {};
+
+    const status = s.status || "open";
+
+    if (status === "ok") ok++; else if (status === "problem") bad++;
+
+    const li = document.getElementById("item-" + id);
+
+    li.dataset.status = status;
+
+    li.querySelector(".b-ok").setAttribute("aria-pressed", String(status === "ok"));
+
+    li.querySelector(".b-bad").setAttribute("aria-pressed", String(status === "problem"));
+
+    const ta = li.querySelector("textarea");
+
+    if (document.activeElement !== ta) ta.value = s.note || "";
+
+    showNote(li, status === "problem" || !!s.note || document.activeElement === ta);
+
+    li.classList.toggle("hide", onlyOpen && status === "ok");
+
+  }
+
+  const n = ALL.length;
+
+  document.getElementById("n-ok").textContent = ok + " geht";
+
+  document.getElementById("n-bad").textContent = bad + (bad === 1 ? " Problem" : " Probleme");
+
+  document.getElementById("n-open").textContent = (n - ok - bad) + " offen";
+
+  document.getElementById("bar-ok").style.width = (ok / n * 100) + "%";
+
+  document.getElementById("bar-bad").style.width = (bad / n * 100) + "%";
+
+}
+
+
+
+function setSync(text) { document.getElementById("sync").textContent = text; }
+
+
+
+async function write(id) {
+
+  const s = state[id] || {};
+
+  saveLocal();
+
+  if (!db || !canWrite) return;
+
+  try {
+
+    await db.doc("checks/" + id).set({ status: s.status || "open", note: s.note || "", updatedAt: new Date().toISOString() });
+
+    setSync("Gespeichert – Claude sieht deine Markierungen.");
+
+  } catch (e) {
+
+    if (e && e.code === "invalid_argument") { canWrite = false; setSync("Nur lesen: Du kannst hier nichts ändern."); }
+
+    else setSync("Speichern gerade nicht möglich – die Markierung bleibt in diesem Browser erhalten.");
+
+  }
+
+}
+
+
+
+function setStatus(id, status) {
+
+  const cur = state[id] || {};
+
+  const next = cur.status === status ? "open" : status;   // nochmal klicken = zurück auf offen
+
+  state[id] = { ...cur, status: next };
+
+  render();
+
+  write(id);
+
+}
+
+
+
+function saveNote(id, value) {
+
+  const cur = state[id] || {};
+
+  if ((cur.note || "") === value) return;
+
+  state[id] = { ...cur, note: value };
+
+  const saved = document.querySelector("#item-" + id + " .saved");
+
+  if (saved) saved.textContent = "Notiz gespeichert";
+
+  render();
+
+  write(id);
+
+}
+
+
+
+document.getElementById("only-open").addEventListener("change", render);
+
+loadLocal();
+
+build();
+
+render();
+
+
+
+(async () => {
+
+  try { db = window.claude ? await window.claude.use("db") : null; } catch (e) { db = null; }
+
+  if (!db) { setSync("Ohne Verbindung: Markierungen bleiben nur in diesem Browser."); return; }
+
+  setSync("Verbunden – Claude sieht deine Markierungen.");
+
+  db.collection("checks").onSnapshot(snap => {
+
+    for (const d of snap.docs) {
+
+      const v = d.data();
+
+      if (v) state[d.id] = { status: v.status || "open", note: v.note || "" };
+
+    }
+
+    saveLocal();
+
+    render();
+
+  }, err => setSync(err && err.code === "revoked" ? "Zugriff beendet." : "Live-Abgleich unterbrochen – bitte Seite neu laden."));
+
+})();
+
+</script>

@@ -1621,3 +1621,60 @@ Das Werkzeug `Tools/ash_rpc.mjs` schaffte es am 14.10. nicht (veralteter Kamera-
 3. Rechts im **Details**-Bereich unter *Graph*: **Replicates** auf **Run on Server** stellen, Haken bei **Reliable** setzen.
 4. Dasselbe für `AshServerJoggen`.
 5. Oben **Compile**, dann **Save**.
+
+## 45. Werkzeuge: Beil, Spitzhacke, Messer – wo stelle ich was ein? (Werkzeug-Kapitel, 16.10.)
+
+Entscheidungen: `docs/analysis/2026-10-15-kapitel-werkzeuge.md`; Bau: `Tools/add_werkzeug.mjs`, `Tools/werkzeug_setup.py`, `Tools/setup_haeuten.py`.
+Alle Animationen kommen aus dem Simple Survival Pack, jede Zeile hat eine **eigene Kopie** in `Content/Ash/Characters/Animations/Werkzeug`.
+
+### 45.1 Welche Animation bei welchem Hieb
+
+In der Tabelle **DT_AshAnimations_Player** (Zeilen `Werkzeug_*`, `Haeuten*`). Animation tauschen: Zeile öffnen → Feld *Anim*; danach bei
+Claude `werkzeug_setup.py marken` laufen lassen (setzt Treffer-Marke und Schwung-Ton neu).
+
+| Zeile | Wann | Animation (Kopie von) |
+|---|---|---|
+| `Werkzeug_Beil_Hoch1` / `_Hoch2` | Klick, gerade (Kombo wechselt ab) | `1H_Attack_01` / `_02` |
+| `Werkzeug_Beil_Tief` | Klick, Ziel nur unten (Stumpf, Stamm am Boden) | `1H_Attack_03` |
+| `Werkzeug_Beil_Geduckt` | Klick geduckt | `1H_Crouch_Attack_01` |
+| `Werkzeug_Beil_Halten_Start/Loop/End` | Taste halten | `Wood-Chopping` |
+| `Werkzeug_Hacke_*` | wie Beil, zweihändig | `2H_Attack_01/02/03`, `2H_Crouch_Attack`, Halten `Mining_Loop` + Ende `Mining_Idle` |
+| `Werkzeug_Messer_Stich` / `_Geduckt` | Messer in der Hand | `1H_Attack_01` / `1H_Crouch_Attack_01` |
+| `Haeuten` / `Haeuten_Geduckt` | E am Kadaver | `Skinning` / `Crouch_Skinning` |
+
+Tempo: Feld *InPlayRate* der Zeile (1,0 = normal).
+
+### 45.2 Werte am Bauteil AC_AshWerkzeug
+
+`Content/Ash/Systems/Combat/AC_AshWerkzeug` öffnen → **Class Defaults** → Kategorie **Ash|Werkzeug**:
+
+| Wert | Bedeutung | Standard |
+|---|---|---|
+| `KomboFenster` | so viele Sekunden nach einem Hieb wechselt der nächste gerade Hieb Hoch1 ↔ Hoch2 | 2,8 |
+| `StrahlWeite` / `KnieHoehe` | Höhen-Erkennung: Strahl so weit nach vorn; Knie-Strahl so tief unter der Hüfte | 150 / 55 cm |
+| `HiebAusdauer` | Ausdauer je Hieb (wie ESRPG heute; genaue Werte im Kapitel Ausdauer-Management) | 1 |
+| `HackeHaltezeit` | so lange hält die Spitzhacke nach dem Hieb die Zweihand-Haltung (Loslaufen beendet sie früher) | 8 s |
+| `WerkzeugStoss` | Kamera-Stoß beim Treffer an Baum/Stein (Faustschlag = 1,0) | 0,6 |
+| `HaeutenDauer` | nach so vielen Sekunden gilt das Häuten als fertig (Animationslänge − 0,3) | 2,53 |
+| `MesserMesh` / `MesserLage` | Messer-Modell in der Hand beim Häuten und seine Lage | Steinschnitzmesser |
+
+**Vorgabe im Werkzeug:** `werkzeug_setup.py werte` und `setup_haeuten.py werte` setzen diese Werte zurück – Wunschwerte bitte Claude nennen.
+
+### 45.3 Greifen zur Hüfte, Trage-Haltung
+
+Beil und Spitzhacke greifen beim Wählen kurz zur Hüfte (wie die Fackel, nie sichtbar am Körper), das Messer erscheint einfach. Einstellung über
+die Halterung (Abschnitt 41): Art 3 in `AC_AshHolster` → `ArtNamen`/`ArtWerte` (Stellknopf `ART` in `Tools/bewegung_setup.py`).
+Getragen wird mit dem Einhand-Satz des Pakets (wie die Einhand-Waffen).
+
+### 45.4 Griff in der Hand
+
+Je Werkzeug im Gegenstands-BP (z. B. `Items/StoneHatchet/BP_AshStoneHatchet`) → Bauteil **AshMesh** → *Transform* (Lage, Drehung).
+Claude stellt den Griff ein, du meldest Korrekturen im Handtest.
+
+### 45.5 Treffer-Rückmeldung
+
+- Holz-/Stein-Ton: spielt ESRPG je Oberfläche (`DT_Items` → Spalte *Sounds*, `Impact_Wood/Rock`).
+- Funken + Klirren (Beil/Messer am Stein/Erz): `AC_AshWerkzeug` → Funktion **WzFunkenSpielen** (Effekt `P_Sparks_E`, drei Klirr-Geräusche).
+- Schwung-Ton: Spur **AshTon** in den Werkzeug-Kopien (Lautstärke/Höhe in `werkzeug_setup.py`, `SCHWUNG_*`).
+- Häuten: Spur **AshHaeuten** in den Häuten-Kopien (Schnitt-Ton provisorisch, kleines Blut an der rechten Hand).
+- Baum zittert, Kerbe, Staub, Kadaver ohne Fell: kommt im **Ressourcen-Kapitel** (`docs/analysis/2026-10-16-kapitel-ressourcen.md`).
