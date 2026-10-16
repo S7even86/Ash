@@ -6,6 +6,7 @@
 #   - mit Material-Attributen (Landschaft, Felsen): Funktion zwischen den Attribut-Ausgang und das Material.
 #   - mit Einzel-Ausgängen: Grundfarbe/Metall/Glanz/Rauheit/Normale/Umgebungsverdeckung → Attribute bündeln →
 #     Funktion → wieder aufteilen → zurück an dieselben Ausgänge.
+# 16.10.: repariert zuerst MF_Snow/MF_SnowandRain selbst (Attribute wurden nicht durchgereicht, s. repariere_durchreichen).
 # Hersteller-Materialien unter Content/Vendor/ sind nicht in git – nach einer Neuinstallation dieses Skript erneut
 # ausführen. Sicherung vor Änderungen an Hersteller-Dateien: Ash/Saved/VendorBackup/<Datum>/. ESRPG-Materialien sind in git (Eintrag in docs/esrpg-changes.md). Mehrfach ausführbar: ist die Funktion
 # schon eingesetzt, passiert nichts.
@@ -138,6 +139,29 @@ def insert_split(mat):
             raise RuntimeError(f"ASH-GROUND {mat.get_path_name()}: {attr} nicht zurück an den Ausgang")
     return "eingesetzt (" + ", ".join(a for _, a, _, _ in sources) + ")"
 
+
+def repariere_durchreichen(pfad):
+    # 16.10.: In MF_SnowandRain und MF_Snow (Hersteller-Zustand) hing am Knoten "Set Material Attributes" nichts am Eingang
+    # "MaterialAttributes" -> die Funktion gab NEUE Standard-Attribute aus, nur Grundfarbe/Glanz/Rauheit/Normale gesetzt.
+    # Bei Attribut-Materialien gingen so Opazitätsmaske (Laub = volle undurchsichtige Karten, "Glasscherben"), Wind (WPO),
+    # Shading-Modell (Blatt-Durchleuchtung) und AO verloren. Fix: Funktions-Eingang an diesen Eingang hängen. Mehrfach ausführbar.
+    f = unreal.load_asset(pfad)
+    ex = mel.get_material_function_expressions(f)
+    inp = [e for e in ex if isinstance(e, unreal.MaterialExpressionFunctionInput)]
+    st = [e for e in ex if isinstance(e, unreal.MaterialExpressionSetMaterialAttributes)]
+    if len(inp) != 1 or len(st) != 1:
+        raise RuntimeError(f"ASH-GROUND {pfad}: erwartet 1 Eingang + 1 Set-Knoten, gefunden {len(inp)} + {len(st)}")
+    if mel.get_inputs_for_material_function_expression(f, st[0])[0]:
+        return "schon durchgereicht"
+    if not mel.connect_material_expressions(inp[0], "", st[0], "MaterialAttributes"):
+        raise RuntimeError(f"ASH-GROUND {pfad}: Durchreichen nicht verbunden")
+    mel.update_material_function(f, None)
+    unreal.EditorAssetLibrary.save_loaded_asset(f, only_if_is_dirty=False)
+    return "repariert (Attribute werden jetzt durchgereicht)"
+
+
+for fpfad in (MF.rsplit("/", 1)[0] + "/MF_Snow", MF):
+    print(f"ASH-GROUND {fpfad}: {repariere_durchreichen(fpfad)}")
 
 for path in MATERIALS:
     mat = unreal.load_asset(path)

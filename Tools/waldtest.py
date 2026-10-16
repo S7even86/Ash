@@ -1,6 +1,6 @@
 # Waldtest (16.10., Auftrag Bäume fällen): misst, ob die gewählten Baumarten als Wald flüssig laufen.
 # Teile:
-#   bauen   baut die Karte /Game/Ash/Dev/Maps/L_AshWaldtest: große Bodenfläche, Sonne/Himmel/Nebel, PlayerStart und je Baumart eine
+#   bauen   baut die Karte /Game/Ash/Dev/Maps/L_AshWaldtest: große Bodenfläche, Sonne/Himmel/Nebel, feste Belichtung, PlayerStart und je Baumart eine
 #           Fläche 100 x 100 m mit 400 Bäumen (HierarchicalInstancedStaticMesh, fester Zufall, mind. 3 m Abstand, Drehung 0-360, Größe 0,8-1,2).
 #           Die Flächen liegen 500 m auseinander in Nord-Süd-Richtung (400 m Lücke); gemessen wird mit Blick nach Osten, es ist also immer nur eine sichtbar.
 #           Wenn die Karte schon da ist: nur ersetzbar, wenn sie nicht gerade offen ist (sonst Meldung).
@@ -11,6 +11,7 @@
 #           (Mittel, 95-%-Wert, schlechtestes Bild), 1 Bild 1280x720, belegter Grafikspeicher der Grafikkarte (nvidia-smi, gesamt, nicht nur Ash).
 #           Ergebnis: Zeilen "ASH-WALD ..." im Log, Werte in Ash/Saved/Waldtest/messung.json, Bilder in Ash/Saved/Waldtest/<art>_<ort>.png
 # Aufruf bauen:  UnrealEditor ... oder im laufenden Editor: ue_remote.py "G:/Game/Tools/waldtest.py bauen"
+# Aufruf belichtung: ue_remote.py "G:/Game/Tools/waldtest.py belichtung" (Karte offen; setzt nur die feste Belichtung)
 # Aufruf messen: Tools/run_check.sh "Tools/waldtest.py messen" ASH-WALD   (Editor offen, Karte L_AshWaldtest offen, kein Play)
 import json
 import math
@@ -26,6 +27,7 @@ TEIL = ARGS[0] if ARGS else "bauen"
 MAP = "/Game/Ash/Dev/Maps/L_AshWaldtest"
 OUT = "G:/Game/Ash/Saved/Waldtest"
 ANZAHL, GROESSE_M, MIN_ABSTAND_M, ABSTAND_FLAECHEN_M = 400, 100.0, 3.0, 500.0
+BELICHTUNG = 1.5   # feste Belichtung (Ausgleich) im Nachbearbeitungs-Volumen, s. feste_belichtung
 V, R = unreal.Vector, unreal.Rotator
 
 # Baumarten (Anzeigename, Dateiname-Teil, Netze). Reihenfolge = Messreihenfolge; "leer" = Grundlinie ohne Bäume.
@@ -131,6 +133,25 @@ def baue_flaeche(name, kurz, pfade, cx, cy, seed):
     print(f"{TAG} {name}: {sum(len(t) for t in jeder)} Bäume aus {len(meshes)} Modellen, je Modell {[len(t) for t in jeder]}")
 
 
+def feste_belichtung():
+    """Feste Belichtung (16.10.): mit Automatik hellte die Kamera im dunklen Wald auf -> Boden weiß, Arten nicht vergleichbar.
+    Freie Fläche: die Automatik kommt bei dieser Sonne (10 lux) auf ~0,5; im dichten Eichenwald ist 0,5 fast schwarz, ab 3 ist der
+    sonnige Boden weiß -> 1,5 als Mittelweg (Bilder: .superpowers/sdd/2026-10-16-baeume-faellen/eiche-blaetter-report.md). Ersetzt ein vorhandenes Volumen."""
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label() == "FesteBelichtung":
+            eas.destroy_actor(a)
+    ppv = eas.spawn_actor_from_class(unreal.PostProcessVolume, V(0, 0, 0))
+    ppv.set_actor_label("FesteBelichtung")
+    ppv.set_folder_path("Waldtest")
+    ppv.set_editor_property("unbound", True)
+    pp = ppv.get_editor_property("settings")
+    for k, v in (("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL), ("auto_exposure_apply_physical_camera_exposure", False),
+                 ("auto_exposure_bias", BELICHTUNG)):
+        pp.set_editor_property("override_" + k, True)
+        pp.set_editor_property(k, v)
+    ppv.set_editor_property("settings", pp)
+
+
 def bauen():
     if eal.does_asset_exist(MAP):
         eal.delete_asset(MAP)
@@ -150,6 +171,7 @@ def bauen():
     sky.root_component.set_mobility(unreal.ComponentMobility.MOVABLE)
     sky.light_component.set_editor_property("real_time_capture", True)
     eas.spawn_actor_from_class(unreal.ExponentialHeightFog, V(0, 0, 0))
+    feste_belichtung()
     eas.spawn_actor_from_class(unreal.PlayerStart, V(-5500, MITTE[0][1], 120), R(roll=0, pitch=0, yaw=0))
     # Boden: Würfel (trägt den Spieler sicher), 1000 m breit, 2800 m lang, Oberkante bei z = 0
     boden = eas.spawn_actor_from_class(unreal.StaticMeshActor, V(0, MITTE[-1][1] / 2, -50))
@@ -304,5 +326,11 @@ if TEIL == "bauen":
     bauen()   # kein Play-Test hier: im Commandlet stürzt is_in_play_in_editor ab; new_level lehnt Play selbst ab
 elif TEIL == "messen":
     messen()
+elif TEIL == "belichtung":   # nur feste Belichtung in die offene Waldtest-Karte setzen und speichern (ohne Neubau der Bäume)
+    if les.get_current_level().get_outermost().get_name() != MAP:
+        raise RuntimeError(f"{TAG}: erst {MAP} öffnen")
+    feste_belichtung()
+    les.save_current_level()
+    print(f"{TAG} feste Belichtung {BELICHTUNG} gesetzt und gespeichert PASSED")
 else:
-    raise RuntimeError(f"{TAG}: Teil '{TEIL}' unbekannt (bauen | messen)")
+    raise RuntimeError(f"{TAG}: Teil '{TEIL}' unbekannt (bauen | messen | belichtung)")
