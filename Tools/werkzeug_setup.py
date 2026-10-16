@@ -274,3 +274,15 @@ if PART == "werte":
           "Figur gespeichert", eal.save_loaded_asset(chbp, only_if_is_dirty=False))
     print(TAG, "werte gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False), [str(h.get_editor_property("row_name")) for h in cdo.get_editor_property("Zeilen")][:3],
           cdo.get_editor_property("HiebAusdauer"))
+
+if PART == "speichern":
+    # nach jedem add_werkzeug.mjs-Lauf (DSL kompiliert nur): Bauteil, Figur, Kadaver kompilieren und speichern (Gesamtprüfung 16.10. Befund 1)
+    out = []
+    for pfad in (WZ, "/Game/Ash/Characters/Player/BP_AshPlayerCharacter", "/Game/Ash/Items/BP_AshCarcass"):
+        bp = unreal.load_asset(pfad)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        st = str(bp.get_editor_property("status"))
+        if "ERROR" in st.upper():
+            fail(f"{pfad}: {st}")
+        out.append((pfad.split("/")[-1], eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+    print(TAG, "speichern", out)

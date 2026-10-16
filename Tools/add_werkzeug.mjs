@@ -1,7 +1,8 @@
 // Werkzeuge Teil 1 (Plan docs/superpowers/plans/2026-10-15-werkzeuge-beil-hacke-messer.md): Logik von AC_AshWerkzeug + Haken an der Figur.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_werkzeug.mjs <schritt...>   (Editor offen, kein Play; Bauteil anlegen: setup_combat_components.py,
 // Zeilen/Werte: werkzeug_setup.py)
-// Schritte: bauteil (Variablen, Verbinden, ArtVon, Lage, Hieb), haken (Figur: TryToolInteraction + CheckToolHitAnimation vorgeschaltet)
+// Schritte: bauteil, haken, rueckmeldung, haeuten (Reihenfolge: haeuten vor einem zweiten bauteil-Lauf, sonst fehlt HaeutenTick im Tick).
+// DANACH IMMER: ue_remote.py "G:/Game/Tools/werkzeug_setup.py speichern" – der DSL kompiliert nur, speichert nicht (Gesamtprüfung 16.10.)
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
 
@@ -80,7 +81,7 @@ if (STEPS.includes("bauteil")) {
     // Task 4: Halten-Schleife (HaltenZeilen: (Art-1)*3 + 0 Start, 1 Loop, 2 Ende) und Hacken-Haltung
     ["HaltenZeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["StartDauer", "float", werte], ["LoopDauer", "float", liste],
     ["HackeHaltezeit", "float", werte], ["HaltungAnim", { class: "/Script/Engine.AnimSequence" }, werte],
-    ["Phase", "int"], ["PhaseBis", "float"], ["HaltDauer", "float"], ["HackeHaltung", "bool", { rep: "Replicated" }], ["HackeBis", "float"], ["OptikSpielt", "bool"], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
+    ["Phase", "int"], ["PhaseBis", "float"], ["HaltDauer", "float"], ["HackeHaltung", "bool", { rep: "Replicated" }], ["HackeBis", "float"], ["OptikSpielt", "bool"], ["HackeHand", { class: "/Script/Engine.Actor" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
   await tickLeeren();
@@ -160,7 +161,9 @@ if (STEPS.includes("bauteil")) {
           (Variables|Default|SetPhase 0)
           (elif (== ${V("Phase")} 2)
             (State|ChangeEnergy :self ch :Value (/ (* -1.0 (* (Variables|Ash|Werkzeug|GetHiebAusdauer) Dt)) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLoopDauer) (- ${V("Art")} 1))) :Percent false))))))
-  (if (and ${V("HackeHaltung")} (or (> ${NOW} ${V("HackeBis")}) (and (not aktiv) (> (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self ch)) 50.0))))
+  ; Gesamtprüfung Befund 5: auch beim Wechsel des Hand-Gegenstands (sonst Zweihand-Spitzhacke über Schwert/Bogen)
+  (if (and ${V("HackeHaltung")} (or (or (> ${NOW} ${V("HackeBis")}) (!= (Class|BPCharacterPlayer|GetUsableItemActor :self ch) ${V("HackeHand")}))
+                                    (and (not aktiv) (> (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self ch)) 50.0))))
     ; Loslaufen zählt nur ohne laufenden Hieb (die Hieb-Animationen haben einen Wurzelschritt, 16.10.)
     (Variables|Default|SetHackeHaltung false)))`);
 
@@ -182,7 +185,9 @@ if (STEPS.includes("bauteil")) {
   (Variables|Default|SetGespielt false)
   (bind ch ${FIG})
   (bind cm (Class|Character|GetCharacterMovement :self ch))
-  (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm)))
+  ; Gesamtprüfung Befund 2: auch genug Ausdauer und nicht im Fallen (sonst endlos hacken bei Ausdauer 0, ESRPG-Bedingungen werden umgangen)
+  (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm)))
+                     (and (>= (Class|BPCharacterBase|GetEnergy :self ch) (Variables|Ash|Werkzeug|GetHiebAusdauer)) (not (Movement|IsFalling :self cm))))
                 (and (not ${ROLLT}) (Interactions|Base|IsCanInteract :self ch))))
   (if ok
     ; Schleife läuft (auch das Zugreifen ohne ESRPG-Zustandsmarke): ESRPGs Halten-Aufruf nicht als Einzelhieb dazwischen
@@ -208,6 +213,7 @@ if (STEPS.includes("bauteil")) {
       (State|ChangeEnergy :self ch :Value (* -1.0 (Variables|Ash|Werkzeug|GetHiebAusdauer)) :Percent false)
       ; Task 4: Spitzhacke behält danach die Zweihand-Haltung (S7even 15.10.)
       (if (== Werkzeug 2)
+        (Variables|Default|SetHackeHand (Class|BPCharacterPlayer|GetUsableItemActor :self ch))
         (Variables|Default|SetHackeHaltung true)
         (Variables|Default|SetHackeBis (+ ${NOW} (+ (Variables|Ash|Werkzeug|GetHackeHaltezeit) 2.0))))))
   (return true))`);

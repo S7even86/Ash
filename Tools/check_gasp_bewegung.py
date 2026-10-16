@@ -3332,7 +3332,12 @@ if PART == "werkzeug_hieb_bew":   # Klick-Kombo am Baum, Hieb ins Leere (Ausdaue
              (15.9, wz_halt("e3", "Ash_Test_Eiche")),
              (16.0, roll), (16.2, swing), (16.35, swing_release), (16.5, wz_anim("rolle")), (17.5, wz_hieb_end),
              (17.6, wz_erwarte("hieb1", "AS_1H_Attack_01_Seq_Beil_MH")), (17.6, wz_erwarte("hieb2", "AS_1H_Attack_02_Seq_Beil_MH")),
-             (17.6, wz_erwarte("leer", "AS_1H_Attack_0")), (17.6, wz_erwarte("rolle", None)), (17.8, None)]
+             (17.6, wz_erwarte("leer", "AS_1H_Attack_0")), (17.6, wz_erwarte("rolle", None)),
+             # Gesamtprüfung Befund 2: ohne Ausdauer kein Hieb (vorher voller Hieb samt Ertrag)
+             (18.0, wz_vor("Ash_Test_Eiche")), (18.6, wz_halt("e4", "Ash_Test_Eiche")), (18.7, lambda: pawn().call_method("ChangeEnergy", (-1000.0, False))),
+             (18.8, swing), (18.95, swing_release), (19.2, wz_anim("ohne_ausdauer")), (21.0, wz_halt("e5", "Ash_Test_Eiche")),
+             (21.1, lambda: err("Hieb ohne Ausdauer hat die Eiche getroffen") if st["wzh"]["e5"] < st["wzh"]["e4"] else None),
+             (21.1, wz_erwarte("ohne_ausdauer", None)), (21.3, None)]
     STEPS.sort(key=lambda x: x[0])
 if PART == "messer_stich_bew":   # Task 7 Schritt 4: Messer in der Hand -> Stich (Einhand), geduckt -> geduckter Stich; Hieb trifft die Eiche (minimal)
     STEPS = [(6.0, setup), (6.5, equip("Ash_Knife")), (8.0, wz_vor("Ash_Test_Eiche")), (8.8, swing), (8.95, swing_release), (9.2, wz_anim("stich")),
@@ -3415,7 +3420,7 @@ if PART == "werkzeug_halten_bew":   # Beil halten -> Start/Loop (Treffer je Hieb
              (11.2, wz_anim("h_schleife1")), (11.3, wz_halt("s0", "Ash_Test_Eiche")), (12.3, wz_halt("s1", "Ash_Test_Eiche")),
              (13.3, wz_halt("s2", "Ash_Test_Eiche")), (13.4, wz_anim("h_schleife2")), (13.5, swing_release), (13.75, wz_anim("h_ende")),
              (13.9, wz_halt_end("Beil", ("s0", "s1", "s2"))),
-             (15.5, wz_vor("Ash_Test_Eiche")), (15.6, swing), (18.6, wz_anim("h_vor_leer")), (18.7, wz_ausdauer_weg), (19.6, wz_anim("h_leer")), (19.8, swing_release),
+             (15.5, wz_vor("Ash_Test_Eiche")), (15.6, swing), (18.6, wz_anim("h_vor_leer")), (18.7, wz_ausdauer_weg), (19.1, wz_anim("h_leer")), (19.8, swing_release),
              (27.5, wz_erwarte("h_hieb", "AS_1H_Attack_01_Seq_Beil_MH")), (27.5, wz_erwarte("h_schleife1", "Wood-Chopping_")),
              (27.5, wz_erwarte("h_schleife2", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (27.5, wz_erwarte("h_ende", "AS_BH_Wood-Chopping_End_Seq_Beil_MH")),
              (27.5, wz_erwarte("h_vor_leer", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (27.5, wz_erwarte("h_leer", "Wood-Chopping_End")),
@@ -3440,6 +3445,11 @@ if PART == "werkzeug_wechsel_bew":   # Schleife läuft, Schnellleiste auf Schwer
              (13.0, swing_release), (15.0, wz_anim("w_nach")), (15.1, w_hand("Sword")),
              (15.2, wz_erwarte("w_schleife", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (15.2, wz_erwarte("w_gesperrt", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")),
              (15.2, wz_erwarte("w_nach", None)), (15.4, None)]
+if PART == "hacke_wechsel_bew":   # Gesamtprüfung Befund 5: nach Hacken-Hieb aufs Schwert wechseln -> Zweihand-Haltung endet
+    STEPS = [(6.0, setup), (6.2, equip("Weapon_Sword")), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release),
+             (11.8, wz_haltung("nach")), (12.0, reselect("Weapon_Sword")), (14.5, wz_haltung("schwert")),
+             (14.7, lambda: err(f"Hacken-Haltung nach Wechsel aufs Schwert noch an ({st['wzg']['schwert']})") if st["wzg"]["schwert"][0] or "AS_2H_Idle" in st["wzg"]["schwert"][1] else None),
+             (14.7, lambda: err("nach dem Hacken-Hieb keine Zweihand-Haltung") if not st["wzg"]["nach"][0] else None), (14.9, None)]
 if PART == "hacke_haltung_bew":   # Hacke: nach dem Hieb Zweihand-Haltung (AS_2H_Idle oben), aus nach 8 s; neuer Hieb + Loslaufen -> aus
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release), (9.7, wz_diag("hacke nach Hieb")), (10.7, wz_diag("hacke 1,7 s")),
              (11.8, wz_haltung("nach")), (21.3, wz_haltung("spaet")), (21.4, swing), (21.55, swing_release)] +             [(23.8, walk_on), (25.0, wz_haltung("gelaufen")), (25.1, walk_off), (25.2, wz_haltung_end), (25.4, None)]
@@ -4072,6 +4082,22 @@ def h_end():
             err(f"Häuten {k}: Messer {'sichtbar' if sicht else 'nicht sichtbar'}")
 
 
+def h_end2():
+    h = st["hst"]
+    print(f"{TAG} Häuten Befunde 3/4 {h['haengend']} {h['treffer']}")
+    if "Haeuten" not in h["haengend"][0]:
+        err(f"hängendes Häuten-Flag blockiert den Kadaver ({h['haengend']})")
+    if h["treffer"][1]:
+        err("Treffer-Reaktion beim Häuten: trotzdem Beute")
+    if h["treffer"][2]:
+        err("Treffer-Reaktion beim Häuten: Messer noch sichtbar")
+    print(f"{TAG} Häuten Befund 4 {h['wieder']} {h['tot']}")
+    if "Haeuten" not in h["wieder"][0]:
+        err(f"nach Abbruch lässt sich nicht neu häuten ({h['wieder']})")
+    if h["tot"][1]:
+        err("beim Häuten gestorben: trotzdem Beute")
+
+
 if PART == "haeuten_bew":
     # Ash_Test_Kadaver: erst ohne Messer (nichts), dann Messer ins Inventar (Hand leer) -> Häuten, zweiter E-Druck mittendrin wird abgewiesen,
     # Beute erst am Ende; BP_AshCarcass: Abbruch durch Loslaufen (keine Beute); BP_AshCarcass2: geduckt
@@ -4081,7 +4107,13 @@ if PART == "haeuten_bew":
              (13.0, wz_vor("BP_AshCarcass", 100.0)), (14.0, h_e("BP_AshCarcass")), (14.5, h_stand("abbruch_laeuft", "BP_AshCarcass")), (14.6, walk_on),
              (15.4, lambda: st.update(walk=False)), (15.8, h_stand("abbruch", "BP_AshCarcass")),
              (16.5, wz_vor("BP_AshCarcass2", 100.0)), (17.3, duck), (18.0, h_e("BP_AshCarcass2")), (18.6, h_stand("geduckt", "BP_AshCarcass2")),
-             (21.5, lambda: pawn().un_crouch(False)), (21.6, h_end), (21.8, None)]
+             (21.5, lambda: pawn().un_crouch(False)), (21.6, h_end),
+             # Gesamtprüfung Befund 4: Flag hängt (Häuter verschwunden) -> neuer Häuter darf; Befund 3: Treffer-Reaktion (andere Montage) bricht ab
+             (22.0, wz_vor("BP_AshCarcass", 100.0)),
+             (22.8, h_e("BP_AshCarcass")), (23.3, h_stand("haengend", "BP_AshCarcass")), (23.5, wz_zeile("Attack_Common_A1")),
+             (27.0, h_stand("treffer", "BP_AshCarcass")),
+             (27.5, h_e("BP_AshCarcass")), (28.0, h_stand("wieder", "BP_AshCarcass")), (28.3, lambda: pawn().call_method("ChangeHealth", (-1000.0, False, None))),
+             (31.5, h_stand("tot", "BP_AshCarcass")), (31.7, h_end2), (31.9, None)]
 if PART == "halter_werkzeug_bew":   # Task 3: Schwert (Hüfte; Werkzeuge seit 15.10. nie am Körper) und Bogen (Rücken) bekommen die Zieh-Bewegung
     STEPS = [(6.0, setup), (6.2, halter_start("Schwert ziehen")), (6.2, equip("Weapon_Sword"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
              (7.8, reselect("Weapon_Sword")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \
