@@ -1668,8 +1668,10 @@ Getragen wird mit dem Einhand-Satz des Pakets (wie die Einhand-Waffen).
 
 ### 45.4 Griff in der Hand (selbst einstellen, 16.10.)
 
-Je Werkzeug gibt es einen Sockel **`AshGriff_<Werkzeug>`** am Körper `MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` (Knochen `hand_r`),
-angelegt auf der heutigen Griff-Lage (`Tools/griff_sockel.py anlegen`). So stellst du ihn ein:
+Alle Beile und Spitzhacken haben seit 16.10. gleich lange Stiele (83 cm, `Tools/werkzeug_stiele.py`, Modelle `Items/<Werkzeug>/SM_Ash<Werkzeug>_Stiel`).
+Darum gibt es am Körper `MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` (Knochen `hand_r`) nur vier Griff-Sockel: **`AshGriff_Beil`**,
+**`AshGriff_Beil_Halten`** (beidhändiges Hacken), **`AshGriff_Hacke`**, **`AshGriff_Hacke_Halten`** (Abbau-Schleife); jedes Messer hat seinen
+eigenen **`AshGriff_<Messer>`**. So stellst du einen ein:
 
 1. Eine Werkzeug-Animation öffnen (Ordner `Ash/Characters/Animations/Werkzeug`, Liste: `griff_sockel.py liste`).
 2. Links im **Skeleton Tree** den Sockel `AshGriff_…` unter `hand_r` suchen (Zahnrad → *Show Mesh Sockets*), Rechtsklick → **Add Preview

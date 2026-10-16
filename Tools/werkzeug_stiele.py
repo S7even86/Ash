@@ -116,6 +116,8 @@ if PART == "bauen":
     print(TAG, "bauen", out)
 
 if PART == "sockel":
+    # überholt seit 16.10.: Beile/Spitzhacken haben gemeinsame Sockel AshGriff_Beil/_Hacke (griff_sockel.py zusammenlegen)
+    raise RuntimeError(f"{TAG}: Teil sockel überholt – gemeinsame Sockel AshGriff_Beil/_Hacke, siehe griff_sockel.py")
     skm = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
     out = []
     for g, (vorlage, liste) in GRUPPEN.items():

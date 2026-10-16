@@ -4,6 +4,7 @@ Je Werkzeug ein Sockel AshGriff_<Name> am Körper (SKM_MH_Ash_M_BodyMesh, Knoche
 spielt die Werkzeug-Animationen ab und verschiebt/dreht den Sockel; danach schreibt `uebernehmen` die Sockel-Lage zurück ins AshMesh.
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/griff_sockel.py <anlegen|liste|uebernehmen> [Name,Name] [--neu]" --project Ash
   anlegen      Sockel anlegen, wo sie fehlen (--neu: auf die BP-Lage zurücksetzen); danach gehören die Sockel S7even
+  zusammenlegen  Beile/Spitzhacken: Stein-Sockel -> AshGriff_Beil/_Hacke (+ _Halten), Einzel-Sockel weg (gleich lange Stiele)
   liste        Sockel, Modell (für Add Preview Asset) und Animationen je Werkzeug
   uebernehmen  Sockel-Lage -> AshMesh-Lage im BP (Maßstab bleibt), BP kompilieren + speichern; Halten-Sockel -> AC_AshWerkzeug
                (GriffMeshes/GriffNormal/GriffHalten: beim Halten schaltet das Bauteil das Modell auf die Halten-Lage, S7even 16.10.)
@@ -57,6 +58,12 @@ skm = unreal.load_asset(BODY)
 hand = skm.find_socket("socket_weapon_r").get_socket_local_transform()   # Hand-Sockel (zu hand_r), an dem ESRPG den Gegenstand anhängt
 
 HALTEN = ("Beil", "Hacke")   # Gruppen mit eigenem Halten-Griff
+# Seit den gleich langen Stielen (werkzeug_stiele.py, 16.10.) ein Sockel je Gruppe: AshGriff_Beil/_Hacke (+ _Halten); Messer je Werkzeug
+GEMEINSAM = {"Beil": "AshGriff_Beil", "Hacke": "AshGriff_Hacke"}
+
+
+def sockel_name(g, n, halten=False):
+    return (GEMEINSAM.get(g) or f"AshGriff_{n}") + ("_Halten" if halten else "")
 
 
 def sockel_neu(sn, xf):
@@ -70,6 +77,8 @@ def sockel_neu(sn, xf):
 if PART == "anlegen":
     out = []
     for g, n in werkzeuge():
+        if g in GEMEINSAM:
+            continue   # Beile/Spitzhacken: gemeinsamer Sockel (zusammenlegen)
         sn = f"AshGriff_{n}"
         if skm.find_socket(sn) and "--neu" not in sys.argv:
             out.append((sn, "schon da"))
@@ -83,7 +92,7 @@ if PART == "anlegen":
         out.append((sn, [round(v, 1) for v in (welt.translation.x, welt.translation.y, welt.translation.z)]))
     # Halten-Sockel: Startlage = der (evtl. schon eingestellte) normale Griff-Sockel
     for g, n in werkzeuge():
-        if g not in HALTEN:
+        if g not in HALTEN or g in GEMEINSAM:
             continue
         hn = f"AshGriff_{n}_Halten"
         if skm.find_socket(hn) and "--neu" not in sys.argv:
@@ -96,11 +105,28 @@ if PART == "anlegen":
     skm.modify()
     print(TAG, "anlegen", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
 
+if PART == "zusammenlegen":
+    # Stein-Sockel (von S7even eingestellt) werden zu den Gruppen-Sockeln, die übrigen Einzel-Sockel der Gruppe fallen weg
+    out = []
+    for g, ziel in GEMEINSAM.items():
+        vorlage = GRUPPEN[g][0]
+        for z in ("", "_Halten"):
+            if skm.find_socket(ziel + z):
+                out.append((ziel + z, "schon da"))
+            else:
+                skm.rename_socket(f"AshGriff_{vorlage}{z}", ziel + z)
+                out.append((f"AshGriff_{vorlage}{z}", "->", ziel + z))
+            for n in GRUPPEN[g]:
+                if skm.find_socket(f"AshGriff_{n}{z}"):
+                    skm.remove_socket(f"AshGriff_{n}{z}")
+    skm.modify()
+    print(TAG, "zusammenlegen", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
+
 if PART == "liste":
     for g, n in werkzeuge():
         bp, m = ash_mesh(n)
-        s = skm.find_socket(f"AshGriff_{n}")
-        print(TAG, g, n, "Sockel", f"AshGriff_{n}" if s else "FEHLT", "Halten", (f"AshGriff_{n}_Halten" if skm.find_socket(f"AshGriff_{n}_Halten") else "FEHLT") if g in HALTEN else "-",
+        s = skm.find_socket(sockel_name(g, n))
+        print(TAG, g, n, "Sockel", sockel_name(g, n) if s else "FEHLT", "Halten", (sockel_name(g, n, True) if skm.find_socket(sockel_name(g, n, True)) else "FEHLT") if g in HALTEN else "-",
               "Modell", m.get_editor_property("static_mesh").get_name())
     for g, a in ANIMS.items():
         print(TAG, g, "Animationen", [x.split("/")[-1] for x in a])
@@ -110,7 +136,7 @@ if PART == "uebernehmen":
     eal.save_loaded_asset(skm, only_if_is_dirty=False)
     out = []
     for g, n in werkzeuge():
-        s = skm.find_socket(f"AshGriff_{n}")
+        s = skm.find_socket(sockel_name(g, n))
         if not s:
             out.append((n, "kein Sockel"))
             continue
@@ -132,7 +158,7 @@ if PART == "uebernehmen":
         for n in ns:
             bp, m = ash_mesh(n)
             nrel = unreal.Transform(m.get_editor_property("relative_location"), m.get_editor_property("relative_rotation"), m.get_editor_property("relative_scale3d"))
-            hs = skm.find_socket(f"AshGriff_{n}_Halten")
+            hs = skm.find_socket(sockel_name(g, n, True))
             hrel = MM.compose_transforms(hs.get_socket_local_transform(), MM.invert_transform(hand)) if hs else nrel
             hrel = unreal.Transform(hrel.translation, hrel.rotation.rotator(), nrel.scale3d)   # Maßstab wie das Modell
             meshes.append(m.get_editor_property("static_mesh"))
