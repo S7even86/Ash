@@ -14,7 +14,8 @@
 # Aufruf belichtung: ue_remote.py "G:/Game/Tools/waldtest.py belichtung" (Karte offen; setzt nur die feste Belichtung)
 # Aufruf messen: Tools/run_check.sh "Tools/waldtest.py messen" ASH-WALD   (Editor offen, Karte L_AshWaldtest offen, kein Play)
 #   Varianten: "messen varianten" (Eiche/Buche mit Hebeln), "messen buche vorher|nachher" (nur Buche, Rand + Mitte),
-#   "messen diagnose" (Grundzustand + Einzelschalter, mit Zeit je Grafik-Arbeitsschritt; danach ue_remote.py "G:/Game/Tools/waldtest.py auswerten")
+#   "messen diagnose" (Grundzustand + Einzelschalter, mit Zeit je Grafik-Arbeitsschritt; danach ue_remote.py "G:/Game/Tools/waldtest.py auswerten diagnose"),
+#   "messen wind" (Eiche/Buche/Fichte, Wind bis 40 m gegen bis 15 m; danach "auswerten wind")
 # Aufruf nahbild: ue_remote.py "G:/Game/Tools/waldtest.py nahbild vorher|nachher" (Editor-Nahbild einer Buche, ohne Play, Karte offen)
 import json
 import math
@@ -241,16 +242,21 @@ PLAN = [(i, v) for i in (1, 3) for v in ("voll", "halb", "halb_schatten", "halb_
 #   ohne_wind       Wind ganz aus (Evaluate World Position Offset aus)
 #   ohne_schatten   Bäume werfen gar keinen Schatten (nur Obergrenze, kein Vorschlag)
 #   tex2k           Texturen eine Stufe kleiner: r.Streaming.MipBias 1 (Eiche und Buche haben höchstens 4K -> 2K; gilt nur im Lauf, für alle Texturen)
-DIAGNOSE = "diagnose" in ARGS
+# Teil "messen wind" (16.10., sechste Messung): Eiche, Buche, Fichte voll, je Wind bis 40 m (4000 cm, Stand Foliage-Typen) und bis 15 m (1500 cm,
+#   Entscheidung S7even); Schatten-Speicher bleibt Auto. Gleiche Methode wie die Diagnose (mit CSV-Profiler), danach "auswerten wind".
+WIND = "wind" in ARGS
+DIAGNOSE = "diagnose" in ARGS or WIND
 SCHALTER = ("schatten_cache", "ohne_rt", "ohne_wind", "ohne_schatten", "tex2k")
 KURZ = {k: i for i, (_, k, _) in enumerate(ARTEN)}
-if DIAGNOSE:
+if WIND:
+    PLAN = [(KURZ[k], v) for k in ("eiche", "buche", "fichte") for v in ("wind40", "wind15")]
+elif DIAGNOSE:
     PLAN = ([(KURZ["leer"], None), (KURZ["eiche"], None)] + [(KURZ["eiche"], s) for s in SCHALTER] + [(KURZ["buche"], None)]
             + [(KURZ["buche"], s) for s in SCHALTER] + [(KURZ[k], None) for k in ("fichte", "mp_eiche", "mp_buche", "hilltree", "leer")])
 CSV_DIR = "G:/Game/Ash/Saved/Profiling/CSV"
 SCHATTEN_CVAR, SCHATTEN_NAH, WIND_NAH_CM = "r.Shadow.Virtual.Clipmap.LastLevel", 11, 4000
 MIPBIAS_CVAR, GPUCSV_CVAR = "r.Streaming.MipBias", "r.GPUCsvStatsEnabled"
-AUSGABE = ("messung_varianten.json" if VARIANTEN else f"messung_buche_{ETIKETT}.json" if NUR_BUCHE else "messung_diagnose.json" if DIAGNOSE
+AUSGABE = ("messung_varianten.json" if VARIANTEN else f"messung_buche_{ETIKETT}.json" if NUR_BUCHE else "messung_wind.json" if WIND else "messung_diagnose.json" if DIAGNOSE
            else "messung.json")
 st = {"t": 0.0, "phase": "warm", "t0": 0.0, "k": 0, "dts": [], "uhr": [], "res": [], "alt": {}, "h": None, "aktiv": None}
 
@@ -311,6 +317,8 @@ def schalter(w, i, var, an):
             c.set_visible_in_ray_tracing(not an)
         elif var == "ohne_wind":
             c.set_evaluate_world_position_offset(not an)
+        elif var in ("wind40", "wind15"):
+            c.set_world_position_offset_disable_distance((4000 if var == "wind40" else 1500) if an else 0)
         elif var == "ohne_schatten":
             c.set_cast_shadow(not an)
     if var == "tex2k":
@@ -318,7 +326,7 @@ def schalter(w, i, var, an):
     c = comps[0]
     print(f"{TAG} Schalter {var} {'an' if an else 'aus'} an {len(comps)} Bauteilen: Schatten-Speicher {c.get_editor_property('shadow_cache_invalidation_behavior')}, "
           f"Raytracing {c.get_editor_property('visible_in_ray_tracing')}, Wind {c.get_editor_property('evaluate_world_position_offset')}, "
-          f"Schatten {c.get_editor_property('cast_shadow')}, MipBias {unreal.SystemLibrary.get_console_variable_string_value(MIPBIAS_CVAR)}")
+          f"Schatten {c.get_editor_property('cast_shadow')}, Wind-Abstand {c.get_editor_property('world_position_offset_disable_distance')}, MipBias {unreal.SystemLibrary.get_console_variable_string_value(MIPBIAS_CVAR)}")
 
 
 def vorbereiten(w, i, v):
@@ -423,7 +431,7 @@ def _tick(dt):
             i, var, ort = schritt()
             name, kurz, _ = ARTEN[i]
             ortname = "rand" if ort == 0 else "mitte"
-            dateiname = (f"diag_{st['k']:02d}_{kurz}_{var or 'grund'}_{ortname}" if DIAGNOSE else f"{kurz}_{var}_{ortname}" if var
+            dateiname = (f"{'wind' if WIND else 'diag'}_{st['k']:02d}_{kurz}_{var or 'grund'}_{ortname}" if DIAGNOSE else f"{kurz}_{var}_{ortname}" if var
                          else f"{kurz}_{ETIKETT}_{ortname}" if NUR_BUCHE else f"{kurz}_{ortname}")
             mean, p95, worst, fps = bilder(st["dts"])
             p = unreal.GameplayStatics.get_player_pawn(w, 0).get_actor_location()
@@ -474,10 +482,10 @@ def messen():
 
 def auswerten():
     """Diagnose: je Messschritt die CSV-Datei des Profilers (Name = Startzeit) suchen, Mittel je Grafik-Arbeitsschritt (Spalten GPU/...) und
-    Gesamtzeiten (GPUTime, RenderThreadTime, GameThreadTime) in messung_diagnose.json eintragen und als Zeilen ausgeben."""
+    Gesamtzeiten (GPUTime, RenderThreadTime, GameThreadTime) in messung_diagnose.json bzw. messung_wind.json eintragen und als Zeilen ausgeben."""
     import csv
     import datetime
-    pfad = f"{OUT}/messung_diagnose.json"
+    pfad = f"{OUT}/{AUSGABE}"   # "auswerten diagnose" bzw. "auswerten wind"
     daten = json.load(open(pfad, encoding="utf-8"))
     dateien = {}
     for f in os.listdir(CSV_DIR):
