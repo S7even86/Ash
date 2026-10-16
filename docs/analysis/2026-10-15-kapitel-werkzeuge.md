@@ -137,3 +137,7 @@ Schon auf MetaHuman umgerechnet (Simple Survival Pack, `Bewegung/MH`): `Wood-Cho
 
 Abschluss + alle Entscheidungen: `docs/analysis/2026-10-16-werkzeuge-teil1-abschluss.md`. Offen: Handtest S7even (Seite 9QQ1uR5Y7h6btXQtmgnrC1),
 Koop-Nachweis im Freundes-Test. Nächste Werkzeuggruppen (je eigene Fragen-Runde): Scharfer Stein, Hämmer, Schaufeln, Feldhacken, Gießkanne, Angel, Zünder.
+
+## 16.10. Linke Hand am Stiel
+
+Gebaut (IK hand_l, Sockel AshLinks_Hacke/_Hacke_Halten/_Beil_Halten, Startlage aus den Animationen gemessen). S7even: passt erstmal, genaue Einstellung nach dem Slice (Sockel schieben oder linke Hand per Control Rig in der Animation, dann `griff_sockel.py links --neu`).
