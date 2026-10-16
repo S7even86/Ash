@@ -264,6 +264,9 @@ MODELLE = {**{f"BP_AshTree_Oak{s}": (None, MGE3D + "TreeStumpB/SM_TreeStumpB", O
            "BP_AshTree_Spruce": (None, MGE3D + "FirTreeStump/SM_FirTreeStump", PN + "spruce_small_03"),
            "BP_AshTree_Spruce_02": (None, MGE3D + "FirTreeStump/SM_FirTreeStump", PN + "spruce_small_04"),
            "BP_AshTree_Spruce_03": (None, MGE3D + "FirTreeStump/SM_FirTreeStump", PN + "spruce_small_03"),
+           # 16.10.: halbe und junge Fichten (Baum-BP + grünes Modell legt setup_foliage_resources.py baeume an)
+           **{f"BP_AshTree_Spruce_{e}": (None, MGE3D + "FirTreeStump/SM_FirTreeStump", PN + f"spruce_small_0{3 + n % 2}")
+              for n, e in enumerate(["Half_01", "Half_02", "Half_03", "Half_04", "Small_05", "Small_06", "Small_07"])},
            **{f"BP_AshTree_Beech_0{i}": (EB + f"SM_EuropeanBeech_Forest_0{i + 4}_PP", MGE3D + "OldStump/SM_OldStump", EB + f"SM_EuropeanBeech_Sapling_0{2 - i % 2}_PP")
               for i in range(1, 5)}}
 WETTER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"

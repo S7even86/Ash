@@ -13,6 +13,8 @@
 # Aufruf bauen:  UnrealEditor ... oder im laufenden Editor: ue_remote.py "G:/Game/Tools/waldtest.py bauen"
 # Aufruf belichtung: ue_remote.py "G:/Game/Tools/waldtest.py belichtung" (Karte offen; setzt nur die feste Belichtung)
 # Aufruf messen: Tools/run_check.sh "Tools/waldtest.py messen" ASH-WALD   (Editor offen, Karte L_AshWaldtest offen, kein Play)
+#   Varianten: "messen varianten" (Eiche/Buche mit Hebeln), "messen buche vorher|nachher" (nur Buche, Rand + Mitte)
+# Aufruf nahbild: ue_remote.py "G:/Game/Tools/waldtest.py nahbild vorher|nachher" (Editor-Nahbild einer Buche, ohne Play, Karte offen)
 import json
 import math
 import os
@@ -196,9 +198,12 @@ EINSCHWING_MIN, EINSCHWING_MAX, MESS_S = 5.0, 25.0, 8.0
 #   halb_schatten  + Sonnen-Schatten nur nah: r.Shadow.Virtual.Clipmap.LastLevel = 11 (Reichweite 2^(11+1) cm = 41 m; gilt für Laub UND Stämme)
 #   halb_schatten_wind  + Wind der Blätter nur nah: world_position_offset_disable_distance = 40 m an den Baum-Bauteilen (Nanite: je Baum)
 VARIANTEN = "varianten" in ARGS
-PLAN = [(i, v) for i in (1, 3) for v in ("voll", "halb", "halb_schatten", "halb_schatten_wind")] if VARIANTEN else [(i, None) for i in range(len(ARTEN))]
+# Teil "messen buche <Etikett>" (16.10., vierte Messung): nur die Buchen-Fläche (Rand + Mitte), Karte unverändert; Etikett z. B. vorher/nachher
+NUR_BUCHE = "buche" in ARGS
+ETIKETT = next((a for a in ARGS[1:] if a not in ("varianten", "buche")), "buche")
+PLAN = [(i, v) for i in (1, 3) for v in ("voll", "halb", "halb_schatten", "halb_schatten_wind")] if VARIANTEN else     [(3, None)] if NUR_BUCHE else [(i, None) for i in range(len(ARTEN))]
 SCHATTEN_CVAR, SCHATTEN_NAH, WIND_NAH_CM = "r.Shadow.Virtual.Clipmap.LastLevel", 11, 4000
-AUSGABE = "messung_varianten.json" if VARIANTEN else "messung.json"
+AUSGABE = "messung_varianten.json" if VARIANTEN else f"messung_buche_{ETIKETT}.json" if NUR_BUCHE else "messung.json"
 st = {"t": 0.0, "phase": "warm", "t0": 0.0, "k": 0, "dts": [], "uhr": [], "res": [], "alt": {}, "h": None}
 
 
@@ -326,7 +331,7 @@ def _tick(dt):
             i, var, ort = schritt()
             name, kurz, _ = ARTEN[i]
             ortname = "rand" if ort == 0 else "mitte"
-            dateiname = f"{kurz}_{var}_{ortname}" if var else f"{kurz}_{ortname}"
+            dateiname = f"{kurz}_{var}_{ortname}" if var else f"{kurz}_{ETIKETT}_{ortname}" if NUR_BUCHE else f"{kurz}_{ortname}"
             mean, p95, worst, fps = bilder(st["dts"])
             p = unreal.GameplayStatics.get_player_pawn(w, 0).get_actor_location()
             mb, gesamt = gpu_mb()
@@ -370,10 +375,44 @@ def messen():
     print(f"{TAG} gestartet")
 
 
+def nahbild():
+    """Editor-Nahbild (ohne Play, 16.10.) der Buche Forest_05 am Westrand der Buchen-Fläche: Kamera 9 m davor auf Augenhöhe, Wind angehalten
+    (Setter ohne Modify -> Karte bleibt unverändert, danach zurück auf 0). Wartet 12 s / 150 Bilder, bis Lumen ruhig ist. Bild: OUT/buche_nah_<Etikett>.png"""
+    if les.get_current_level().get_outermost().get_name() != MAP:
+        raise RuntimeError(f"{TAG}: erst {MAP} öffnen")
+    wald = next(a for a in eas.get_all_level_actors() if a.get_actor_label() == "Wald_buche")
+    comps = [c for c in wald.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent) if c.static_mesh]
+    c05 = next(c for c in comps if c.static_mesh.get_name().startswith("SM_EuropeanBeech_Forest_05"))
+    baum = min((c05.get_instance_transform(i, True).translation for i in range(c05.get_instance_count())), key=lambda t: t.x + abs(t.y - MITTE[3][1]) * 0.5)
+    cam, ziel = baum + V(-900, 0, 170), baum + V(0, 0, 450)
+    d = ziel - cam
+    unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(cam, R(roll=0, pitch=math.degrees(math.atan2(d.z, math.hypot(d.x, d.y))), yaw=0))
+    for c in comps:
+        c.set_world_position_offset_disable_distance(1)
+    datei = f"{OUT}/buche_nah_{ETIKETT}.png"
+    z = {"t": 0.0, "n": 0, "schuss": False}
+
+    def takt(dt):
+        z["t"] += dt
+        z["n"] += 1
+        if not z["schuss"] and z["t"] > 12.0 and z["n"] > 150:
+            unreal.AutomationLibrary.take_high_res_screenshot(1600, 900, datei)
+            z.update(schuss=True, t=0.0)
+        elif z["schuss"] and z["t"] > 3.0:
+            unreal.unregister_slate_post_tick_callback(z["h"])
+            for c in comps:
+                c.set_world_position_offset_disable_distance(0)
+            print(f"{TAG} Nahbild {datei} PASSED (Baum bei {baum}, {z['n']} Bilder)")
+    z["h"] = unreal.register_slate_post_tick_callback(takt)
+    print(f"{TAG} Nahbild gestartet, Baum bei {baum}")
+
+
 if TEIL == "bauen":
     bauen()   # kein Play-Test hier: im Commandlet stürzt is_in_play_in_editor ab; new_level lehnt Play selbst ab
-elif TEIL == "messen":   # "messen" = alle Arten (zweite Messung), "messen varianten" = Eiche/Buche mit Hebeln (dritte Messung)
+elif TEIL == "messen":   # "messen" = alle Arten (zweite), "messen varianten" = Eiche/Buche mit Hebeln (dritte), "messen buche vorher|nachher" (vierte)
     messen()
+elif TEIL == "nahbild":   # "nahbild vorher|nachher": Editor-Nahbild einer Buche (ohne Play)
+    nahbild()
 elif TEIL == "belichtung":   # nur feste Belichtung in die offene Waldtest-Karte setzen und speichern (ohne Neubau der Bäume)
     if les.get_current_level().get_outermost().get_name() != MAP:
         raise RuntimeError(f"{TAG}: erst {MAP} öffnen")
@@ -381,4 +420,4 @@ elif TEIL == "belichtung":   # nur feste Belichtung in die offene Waldtest-Karte
     les.save_current_level()
     print(f"{TAG} feste Belichtung {BELICHTUNG} gesetzt und gespeichert PASSED")
 else:
-    raise RuntimeError(f"{TAG}: Teil '{TEIL}' unbekannt (bauen | messen | belichtung)")
+    raise RuntimeError(f"{TAG}: Teil '{TEIL}' unbekannt (bauen | messen | nahbild | belichtung)")
