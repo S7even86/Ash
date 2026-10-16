@@ -34,7 +34,7 @@ with open(os.path.join(HERE, "ash_loot_slice.csv"), encoding="utf-8") as f:
         if ONLY and r["row"] not in ONLY:
             continue
         entries = []
-        for part in r["items"].split(";"):
+        for part in filter(None, r["items"].split(";")):   # leere Zeile = Beute-Liste leeren (Bäume fällen Task 3: _Hit/_Destruct)
             # Zeile:Chance:Min-Max[:HaltbarkeitMin-HaltbarkeitMax] (Paket 7c: beschädigte Waffen als Banditen-Beute, absolute Werte)
             bits = part.split(":")
             row, chance, amounts = bits[:3]

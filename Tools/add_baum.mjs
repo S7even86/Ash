@@ -1,6 +1,7 @@
 // Bäume fällen (Plan docs/superpowers/plans/2026-10-16-baeume-faellen.md): Logik von BP_AshTree_Base (Kind von ESRPG BP_Tree_Base).
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_baum.mjs <schritt...>   (Editor offen, kein Play)
-// Schritte: kerbe (Task 1: Kerbe je Hieb, Zittern, Blätter), fall (Task 2: Knarzen, Fall, Fallschaden, Aufschlag, Krone).
+// Schritte: kerbe (Task 1: Kerbe je Hieb, Zittern, Blätter), fall (Task 2: Knarzen, Fall, Fallschaden, Aufschlag, Krone),
+//   zerlegen (Task 3: liegenden Stamm in Stücke hacken, Holz am Boden, Beil-Faktor; Stumpf bleibt).
 // Vorher: baum_setup.py kerbe_material + basis (legt BP_AshTree_Base, Decal „Kerbe“ und das HitTree-Override mit Parent-Aufruf an –
 // der DSL kann Parent-Knoten nicht anlegen, BlueprintEditorLibrary.add_function_override kann es).
 // Danach: node Tools/ash_rpc.mjs /Game/Ash/Items/Resources/BP_AshTree_Base BaumHiebFx --multicast; baum_setup.py werte; baum_setup.py speichern
@@ -196,6 +197,16 @@ if (STEPS.includes("kerbe")) {
   for (const g of ["HitTree", "AshKerbeHieb"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
 }
 
+// Lage des Stamms (Task 2 fall, Task 3 zerlegen)
+const NOWS = "(GameState|GetServerWorldTimeSeconds :self (Game|GetGameState))";   // Serverzeit: gleicher Fall auf allen Rechnern
+const FUSS = `(Math|Transform|TransformLocation (Transformation|GetActorTransform) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z ${V("KerbeHoehe")}))`;
+const RICHT = `(Math|Vector|MakeVector :X (Math|Trig|Cos(Degrees) ${V("FallYaw")}) :Y (Math|Trig|Sin(Degrees) ${V("FallYaw")}) :Z 0.0)`;
+// Stammrichtung (Welt) bei Winkel w: senkrecht nach oben, um w zur Fallrichtung r gekippt
+const ACHSE = (r, w) => `(+ (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (Math|Trig|Cos(Degrees) ${w})) (* ${r} (Math|Trig|Sin(Degrees) ${w})))`;
+// Stammlänge in der Welt: lokale Modellgrenzen × Höhen-Skalierung des Baums (Foliage-Bäume sind skaliert, Review 16.10.); der
+// Drehpunkt (FUSS) skaliert über die Actor-Transformation schon mit, Breiten/Abstände (FallBreite, 50/150 cm) sind Weltmaße
+const SKZ = "(.z (Transformation|GetActorScale3D))";
+
 // ---- Task 2: Knarzen, Fall vom Schläger weg (Hindernis-Abfrage), Fallschaden + Umwerfen, Aufschlag, Krone weg, Beute der Krone.
 // Aufbau (Ruling 16.10.): StaticMesh zeigt nach Destructed über ESRPGs OnRep_Destructed -> UpdateTreeMesh den Stumpf (koop-/speicherfest);
 // das Bauteil „Stamm“ (baum_setup.py fall_basis) übernimmt beim Fall den Baum (DefaultMesh) und dreht sich um den Stammfuß (Kerbenhöhe).
@@ -221,16 +232,8 @@ if (STEPS.includes("fall")) {
   if (!have.includes("KroneWolke")) await call("add_object_variable", { blueprint, name: "KroneWolke", object_class: { refPath: "/Script/Niagara.NiagaraComponent" }, container_type: "array" });
   await compile(BASE, false);
 
-  const NOWS = "(GameState|GetServerWorldTimeSeconds :self (Game|GetGameState))";   // Serverzeit: gleicher Fall auf allen Rechnern
-  const FUSS = `(Math|Transform|TransformLocation (Transformation|GetActorTransform) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z ${V("KerbeHoehe")}))`;
-  const RICHT = `(Math|Vector|MakeVector :X (Math|Trig|Cos(Degrees) ${V("FallYaw")}) :Y (Math|Trig|Sin(Degrees) ${V("FallYaw")}) :Z 0.0)`;
-  // Stammrichtung (Welt) bei Winkel w: senkrecht nach oben, um w zur Fallrichtung r gekippt
-  const ACHSE = (r, w) => `(+ (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (Math|Trig|Cos(Degrees) ${w})) (* ${r} (Math|Trig|Sin(Degrees) ${w})))`;
   const ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C";
   const SAMMEL_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Collectable/BP_Collectable_Base.BP_Collectable_Base_C";
-  // Stammlänge in der Welt: lokale Modellgrenzen × Höhen-Skalierung des Baums (Foliage-Bäume sind skaliert, Review 16.10.); der
-  // Drehpunkt (FUSS) skaliert über die Actor-Transformation schon mit, Breiten/Abstände (FallBreite, 50/150 cm) sind Weltmaße
-  const SKZ = "(.z (Transformation|GetActorScale3D))";
   const IS = (a, c) => `(Utilities|ClassIsChildOf :TestClass (Utilities|GetClass ${a}) :ParentClass "${c}")`;
 
   await writeFn(BASE, "AshTrefferMerken", [["HitLocation", VEC]], `(fn AshTrefferMerken (HitLocation)
@@ -299,11 +302,13 @@ if (STEPS.includes("fall")) {
   }
   await compile(BASE, false);
 
+  // Haken für Schritt zerlegen: beim ersten Lauf leer anlegen (zerlegen schreibt sie richtig; ein erneuter fall-Lauf lässt sie stehen)
+  for (const f of ["AshStueckeStart", "AshStammWeg"]) if (!(await graphNames(BASE)).includes(f)) await writeFn(BASE, f, [], `(fn ${f} ())`);
   await writeFn(BASE, "BaumAufschlag", [], `(fn BaumAufschlag ()
   ; Server, wenn der Stamm aufschlägt: Liegt; Figuren im Kasten entlang des liegenden Stamms (Länge = Stamm, Breite FallBreite, 3 m hoch)
   ; je einmal FallSchadenAnteil ihrer Max-Gesundheit (ChangeHealth Prozent: ohne Blocken/Widerstand, Tod-Kette bei 0) und vom Stamm
-  ; weg umwerfen (UmwerfKraft, Z 300); Beute der Krone (_DestructTop) über die Krone verteilt, ESRPG-Stammbeute (_Destruct) an der
-  ; Stammmitte (bis Task 3 sie durch Stücke ersetzt); Effekte an alle
+  ; weg umwerfen (UmwerfKraft, Z 300); Beute der Krone (_DestructTop) über die Krone verteilt; der Fall selbst gibt kein Holz
+  ; (ESRPGs _Destruct-Beute entfällt) – Holz kommt aus den Stücken (AshStueckeStart, Schritt zerlegen); Effekte an alle
   (Variables|Ash|Baum|SetLiegt true)
   (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("Stamm")}))
   (bind l (* (- (.z mx) ${V("KerbeHoehe")}) ${SKZ}))
@@ -323,17 +328,19 @@ if (STEPS.includes("fall")) {
       (bind weg (Math|Vector|Normalize (* seite quer)))
       (Character|LaunchCharacter :self ch :LaunchVelocity (+ (* weg ${V("UmwerfKraft")}) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 300.0)) :bXYOverride true :bZOverride true)))
   (Interfaces|BPIGameInstance|SaveandLoad|SpawnLootItemsBPI(Message) :self (Game|GetGameInstance) :LootHandle (Variables|Settings|GetDestructTopLootHandle) :Location (+ fuss (* u (* l 0.75))) :MinRange 50.0 :MaxRange 300.0 :MinHeight -25.0 :MaxHeight 25.0)
-  (Interfaces|BPIGameInstance|SaveandLoad|SpawnLootItemsBPI(Message) :self (Game|GetGameInstance) :LootHandle (Variables|Settings|GetDestructLootHandle) :Location (+ fuss (* u (* l 0.35))) :MinRange 50.0 :MaxRange 150.0 :MinHeight 0.0 :MaxHeight 50.0)
+  (CallFunction|AshStueckeStart)
   (CallFunction|BaumAufschlagFx))`);
 
   await writeFn(BASE, "AshFallEnde", [], `(fn AshFallEnde ()
   ; jeder Rechner am Ende der Fall-Drehung: Krone ausblenden (Kronen-Slots des Stamms -> M_AshUnsichtbar; lokal statt im Multicast,
-  ; damit Spätbeitritt/Laden die Krone auch weg hat), Stamm bekommt Kollision (Task 3 hackt ihn); Server: Aufschlag einmal
+  ; damit Spätbeitritt/Laden die Krone auch weg hat), Stamm bekommt Kollision (Task 3 hackt ihn); Server: Aufschlag einmal;
+  ; ganz zerlegt (Spätbeitritt) -> Stamm gleich wieder weg
   (for i ${V("KroneSlots")}
     (Rendering|Material|SetMaterial :self ${D("Stamm")} :ElementIndex i :Material "/Game/Ash/Items/Resources/Baum/M_AshUnsichtbar.M_AshUnsichtbar"))
   (Collision|SetCollisionProfileName :self ${D("Stamm")} :InCollisionProfileName "BlockAllDynamic")
   (if (and (Networking|HasAuthority) (not ${V("Liegt")}))
-    (CallFunction|BaumAufschlag)))`);
+    (CallFunction|BaumAufschlag))
+  (CallFunction|AshStammWeg))`);
 
   await writeFn(BASE, "FallSchritt", [], `(fn FallSchritt ()
   ; jeder Rechner, Takt 0,016 s: Winkel aus der Serverzeit – vor FallStart 0 (Knarz-Vorlauf), dann FallWinkel × (t/FallDauer)²
@@ -418,4 +425,86 @@ if (STEPS.includes("fall")) {
   }
   await compile(BASE);
   for (const g of ["HitTree", "DestructTree"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
+}
+
+// ---- Task 3: liegenden Stamm zerlegen. Treffer kommen über ESRPGs HitTree auch am gefällten Baum an (DamageTaken hat keine Sperre für
+// Destructed); ESRPGs Schlag-Strahl (TraceDealDamage: dünner Kasten ab Kapselmitte Richtung Blickpunkt, zählt nur bis Nahkampf-
+// Reichweite) trifft den liegenden Stamm, sobald er Kollision hat (AshFallEnde) und der Spieler davor steht und hinschaut.
+// HitTree: … -> AshKerbeHieb -> AshStammHieb (Schaden aufs Stück, Beute an der Stückmitte); FullyDestructTree ohne Inhalt (Stumpf bleibt).
+// Vorher: baum_setup.py zerlegen_basis (FullyDestructTree-Override), Schritt fall (Haken AshStueckeStart/AshStammWeg).
+// Danach: baum_setup.py werte (Stuecke 3, StueckHaltbarkeit 40, GrundHolzschaden = Steinbeil, StueckLootHandle je Baum); speichern.
+if (STEPS.includes("zerlegen")) {
+  if (!(await graphNames(BASE)).includes("FullyDestructTree")) throw new Error("ASH-BAUM: FullyDestructTree-Override fehlt – erst baum_setup.py zerlegen_basis");
+  await ensureVars(BASE, [
+    // Werte (baum_setup.py werte): Stuecke 3 (je Baum 2–4), StueckHaltbarkeit 40, GrundHolzschaden (Holzschaden Steinbeil), StueckLootHandle
+    ["Stuecke", "int", werte], ["RestStuecke", "int", { rep: "RepNotify", ...werte }], ["StueckHaltbarkeit", "float", werte],
+    ["StueckLootHandle", { refPath: "/Script/Engine.DataTableRowHandle" }, werte], ["GrundHolzschaden", "float", werte],
+    ["StueckLeben", "float"], ["LetzterFaktor", "float"]]);
+  await compile(BASE, false);
+  const LOOT = (h, ort) => `(Interfaces|BPIGameInstance|SaveandLoad|SpawnLootItemsBPI(Message) :self (Game|GetGameInstance) :LootHandle ${h} :Location ${ort} :MinRange 30.0 :MaxRange 80.0 :MinHeight 0.0 :MaxHeight 50.0)`;
+
+  await writeFn(BASE, "AshStammWeg", [], `(fn AshStammWeg ()
+  ; jeder Rechner (OnRep_RestStuecke, AshFallEnde für Spätbeitritt): liegt der Stamm und ist er ganz zerlegt -> Stamm samt Kerbe/Blättern
+  ; unsichtbar, ohne Kollision; der Stumpf (StaticMesh) bleibt, Liegt bleibt wahr bis zum Nachwachsen
+  (if (and ${V("Liegt")} (< ${V("RestStuecke")} 1))
+    (Rendering|SetVisibility :self ${D("Stamm")} :bNewVisibility false :bPropagateToChildren true)
+    (Collision|SetCollisionProfileName :self ${D("Stamm")} :InCollisionProfileName "NoCollision")))`);
+
+  await writeFn(BASE, "OnRep_RestStuecke", [], `(fn OnRep_RestStuecke ()
+  (CallFunction|AshStammWeg))`);
+
+  await writeFn(BASE, "AshStueckeStart", [], `(fn AshStueckeStart ()
+  ; Server beim Aufschlag (BaumAufschlag): Stückzahl und Haltbarkeit des ersten Stücks
+  (Variables|Default|SetStueckLeben ${V("StueckHaltbarkeit")})
+  (Variables|Ash|Baum|SetRestStuecke ${V("Stuecke")}))`);
+
+  await writeFn(BASE, "AshStammHieb", [["HitLocation", { refPath: "/Script/CoreUObject.Vector" }], ["Damage", "float"], ["Instigator", { class: "/Script/Engine.Controller" }]], `(fn AshStammHieb (HitLocation Damage Instigator)
+  ; Server, nach ESRPGs HitTree: liegt der Stamm und sind Stücke übrig, geht der Holzschaden (schon der des Beils) aufs aktuelle Stück.
+  ; Stück fertig (oberstes zuerst, Stamm in Stuecke gleiche Abschnitte): Beute StueckLootHandle an der Stückmitte, mit Wahrscheinlichkeit
+  ; Faktor − 1 ein zweites Mal (Faktor = Schaden / GrundHolzschaden, auf 1..2 begrenzt: Steinbeil ~1, Stahlbeil 2); Überschuss verfällt.
+  ; Letztes Stück -> RestStuecke 0 -> OnRep -> Stamm weg
+  (if (or (not ${V("Liegt")}) (< ${V("RestStuecke")} 1))
+    (return))
+  (Variables|Default|SetLetzterFaktor (Math|Float|Max(Float) 1.0 (Math|Float|Min(Float) 2.0 (/ Damage (Math|Float|Max(Float) 1.0 ${V("GrundHolzschaden")})))))
+  ; Späne + Hieb-Decal wie am stehenden Baum (ESRPGs DamageTaken spielt HitEffects nur vor dem Fall); den Ton spielt ESRPG je Oberfläche
+  (if ${IST("Instigator")}
+    (bind p (Pawn|GetControlledPawn :self Instigator))
+    (if ${IST("p")}
+      (CallFunction|HitEffects(Multicast) :HitLocation HitLocation :Rotation (Transformation|GetActorRotation :self p))))
+  (Variables|Default|SetStueckLeben (- ${D("StueckLeben")} Damage))
+  (if (> ${D("StueckLeben")} 0.0)
+    (return))
+  (bind r ${V("RestStuecke")})
+  (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("Stamm")}))
+  (bind l (* (- (.z mx) ${V("KerbeHoehe")}) ${SKZ}))
+  ; Mitte des Abschnitts r (1 = unterster) entlang des liegenden Stamms, 50 cm darüber
+  (bind ort (+ (+ ${FUSS} (* ${ACHSE(RICHT, V("FallWinkel"))} (* l (/ (- r 0.5) ${V("Stuecke")})))) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 50.0)))
+  ${LOOT(V("StueckLootHandle"), "ort")}
+  (if (< (Math|Random|RandomFloat) (- ${D("LetzterFaktor")} 1.0))
+    ${LOOT(V("StueckLootHandle"), "ort")})
+  (Variables|Default|SetStueckLeben ${V("StueckHaltbarkeit")})
+  (Variables|Ash|Baum|SetRestStuecke (- r 1)))`);
+
+  await writeFn(BASE, "FullyDestructTree", [], `(fn FullyDestructTree (Instigator)
+  ; Stumpf bleibt immer (Spec F8): ESRPG würde hier den Stumpf entfernen und bei Bäumen ohne Foliage-Herkunft den Actor samt liegendem
+  ; Stamm zerstören (Treffer am Stumpf, Ausgraben über TryToDig_BPI). Kein Parent-Aufruf, kein Inhalt.
+  )`);
+  await compile(BASE, false);
+
+  // HitTree: … Parent:HitTree -> AshKerbeHieb -> AshStammHieb; nur umverdrahten
+  const hg = { refPath: `${BASE}:HitTree` };
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph: hg, title: "" })) nodes.push([n, await info(n)]);
+  if (nodes.find(([, i]) => /AshStammHieb/.test(i.type_id ?? ""))) console.log("ASH-BAUM HitTree: AshStammHieb schon angehängt");
+  else {
+    const [entry, ei] = nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
+    const [kh, khi] = nodes.find(([, i]) => /AshKerbeHieb/.test(i.type_id ?? ""));
+    const z = await call("create_node", { graph: hg, type_id: "CallFunction|AshStammHieb", pos: { x: 800, y: 0 } });
+    const zi = await info(z);
+    await link(kh, khi, "then", z, zi, "execute");
+    for (const p of ["HitLocation", "Damage", "Instigator"]) await link(entry, ei, p, z, zi, p);
+    console.log("ASH-BAUM HitTree: AshKerbeHieb -> AshStammHieb");
+  }
+  await compile(BASE);
+  for (const g of ["HitTree", "AshStammHieb", "FullyDestructTree"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
 }

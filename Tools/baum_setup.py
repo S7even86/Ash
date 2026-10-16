@@ -3,12 +3,15 @@ Aufruf: ue_remote.py "G:/Game/Tools/baum_setup.py <teil>" --project Ash
 Teile: lesen (nur lesen: Vorgabewerte von BP_Tree_Base, BP_AshTree_Oak und dem Test-Baum Ash_Test_Eiche, Beute-Zeilen Ash_Tree_Oak_*, Boden-Gegenstand BP_Item)
       kerbe_material (Task 1: T_Timbers_BC/_N aus LakeTown nach Baum/ kopieren, Decal-Material M_AshKerbe + Instanz MI_AshKerbe)
       basis (Task 1: BP_AshTree_Base als Kind von BP_Tree_Base mit Decal-Bauteil „Kerbe“ (MI_AshKerbe) an StaticMesh und HitTree-Override; alle BP_AshTree_* darauf umhängen)
-      werte (Task 1+2, NACH add_baum.mjs kerbe/fall: Vorgaben Kerbe/Zittern/Blätter/Fall, Knarz-Ton, Kronen-Slots je Modell, Leben je Baum nach Größe)
+      werte (Task 1–3, NACH add_baum.mjs kerbe/fall/zerlegen: Vorgaben Kerbe/Zittern/Blätter/Fall/Stücke, Knarz-Ton, Kronen-Slots je Modell,
+             Leben je Baum nach Größe, Grund-Holzschaden (Steinbeil), Stück-Beute je Baum)
       fall_assets (Task 2: Knarz-Ton A_Creak_01(+_Cue) aus dem Lager nach Baum/ kopieren, M_AshUnsichtbar für die Krone)
       fall_basis (Task 2: Bauteil „Stamm“ an BP_AshTree_Base, DestructTree-Override)
+      zerlegen_basis (Task 3: FullyDestructTree-Override – der Stumpf bleibt, add_baum.mjs zerlegen leert es)
       speichern (genau die Assets dieses Plans: BP_AshTree_Base, BP_AshTree_*, Ordner Baum/ – nie L_AshTests/Spielfigur/AC_AshWerkzeug)
 Reihenfolge Task 1: kerbe_material -> basis -> node Tools/add_baum.mjs kerbe -> ash_rpc.mjs BaumHiebFx --multicast -> werte -> speichern
 Reihenfolge Task 2: fall_assets -> fall_basis -> node Tools/add_baum.mjs fall -> ash_rpc.mjs BaumAufschlagFx --multicast -> werte -> speichern
+Reihenfolge Task 3: Tools/ash_tables/apply_loot.py -> zerlegen_basis -> node Tools/add_baum.mjs fall zerlegen -> werte -> speichern
 Signaturen/Abläufe der ESRPG-Klasse: .superpowers/sdd/2026-10-16-baeume-faellen/esrpg-baum.md"""
 import json
 import sys
@@ -248,6 +251,8 @@ def teil_werte():
     # Vorgaben an jedem Baum-Standardobjekt (Basis + Kinder) einzeln: Änderungen am Standardobjekt der Basis erreichen schon
     # kompilierte Kinder nicht
     holz = stein_holzschaden()
+    loot = unreal.load_asset(ESRPG + "DataTables/DT_LootLists")
+    loot_zeilen = {str(n) for n in unreal.DataTableFunctionLibrary.get_data_table_row_names(loot)}
     for p in [BASE] + ash_baeume():
         c = unreal.get_default_object(unreal.load_asset(p).generated_class())
         for n, v in VORGABEN.items():
@@ -260,6 +265,14 @@ def teil_werte():
         mesh = c.get_editor_property("DefaultMesh")
         krone = [i for i, sl in enumerate(mesh.static_materials) if sl.material_interface and any(k in sl.material_interface.get_name().lower() for k in KRONE_MUSTER)]
         c.set_editor_property("KroneSlots", krone)
+        # Task 3: Stücke, Haltbarkeit je Stück, Grund-Holzschaden (Steinbeil) für den Beil-Faktor, Stück-Beute = Treffer-Zeile mit _Stueck
+        for n, v in ZERLEGEN_VORGABEN.items():
+            c.set_editor_property(n, v)
+        c.set_editor_property("GrundHolzschaden", holz)
+        stueck = str(c.get_editor_property("HitLootHandle").row_name).replace("_Hit", "_Stueck")
+        if stueck in loot_zeilen:
+            c.set_editor_property("StueckLootHandle", unreal.DataTableRowHandle(data_table=loot, row_name=stueck))
+        print(TAG, f"werte: {p.split('/')[-1]} Stück-Beute {stueck if stueck in loot_zeilen else '-'}")
         print(TAG, f"werte: {p.split('/')[-1]} Krone {[mesh.static_materials[i].material_interface.get_name() for i in krone]}")
         if p == BASE:
             continue
@@ -352,6 +365,22 @@ def teil_fall_basis():
     print(TAG, "fall_basis: Graphen", list(unreal.BlueprintEditorLibrary.list_graph_names(base)))
 
 
+# ---- Task 3: Stamm zerlegen
+# Vorgaben (Brief Task 3; Stuecke je Baum-BP einstellbar 2–4)
+ZERLEGEN_VORGABEN = {"Stuecke": 3, "StueckHaltbarkeit": 40.0}
+
+
+def teil_zerlegen_basis():
+    # Stumpf bleibt immer (Spec F8): ESRPGs FullyDestructTree (Treffer am Stumpf / Ausgraben) zerstört sonst den Actor samt liegendem
+    # Stamm. Override ohne Inhalt – der DSL kann keine Overrides anlegen, add_baum.mjs zerlegen entfernt danach den Parent-Aufruf.
+    base = unreal.load_asset(BASE)
+    if "FullyDestructTree" not in unreal.BlueprintEditorLibrary.list_graph_names(base):
+        unreal.BlueprintEditorLibrary.add_function_override(base, "FullyDestructTree")
+        print(TAG, "FullyDestructTree-Override angelegt")
+    unreal.BlueprintEditorLibrary.compile_blueprint(base)
+    print(TAG, "zerlegen_basis: Graphen", list(unreal.BlueprintEditorLibrary.list_graph_names(base)))
+
+
 def teil_speichern():
     pakete = [BASE] + ash_baeume() + sorted(set(test_klassen().values()) - set(ash_baeume())) + [a.split(".")[0] for a in eal.list_assets(BAUM, recursive=True)]
     out = []
@@ -368,7 +397,7 @@ if pie():
     raise RuntimeError(f"{TAG}: Play läuft")
 if PART == "lesen":
     teil_lesen()
-elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis"):
+elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis", "zerlegen_basis"):
     globals()[f"teil_{PART}"]()
 else:
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART}")

@@ -5190,6 +5190,202 @@ if PART == "baum_fall_koop_bew":
              (9.8, bk_gast_hieb(30.0)), (9.9, bk_merk("gast")), (14.0, bk_gast_hieb(5.0)), (14.1, bk_merk("danach")), (14.5, bk_end), (15.0, None)]
 
 
+# ---- Bäume fällen Task 3: liegenden Stamm mit echten Beil-Hieben in Stücke hacken, Holz fällt auf den Boden, besseres Beil = mehr Holz.
+# Eiche und Fichte werden per HitTree (Controller des Spielers, Spieler südlich) gefällt und liegen nach Norden. Eiche: Steinbeil,
+# Fichte: Stahlbeil (Tool_SteelHatchet). Der Spieler steht 1 m neben dem liegenden Stamm (2,5 m vom Fuß), Blick schräg nach unten.
+# Je Hieb wird ESRPGs Treffer-Strahl (TraceDealDamage: Kasten 0/30/10 von der Kapselmitte zum Blickpunkt + 10 m, Kanal Sicht; zählt nur
+# bis Nahkampf-Reichweite waagerecht und 80 cm Höhenunterschied) nachgerechnet und geloggt – Beleg, was der Schlag trifft.
+# Erwartet: RestStuecke 3 -> 0, nach jedem Stück neues Holz am Boden (Inventar unverändert), am Ende Stamm unsichtbar ohne Kollision,
+# Stumpf bleibt (auch nach Riesen-Treffern, kein FullyDestructed); Stahlbeil: Faktor > 1 und weniger Hiebe je Stück als das Steinbeil.
+ZL_HOLZ = {"Ash_Test_Eiche": "Ash_Wood_Oak", "Ash_Test_Fichte": "Component_Wood"}
+
+
+def zl_wert(b, n):
+    try:
+        return b.get_editor_property(n)
+    except Exception:
+        return None   # vor dem Bau (TDD rot) gibt es die Variablen noch nicht
+
+
+def zl_holz_boden(row):
+    return sum(int(it.get_editor_property("Amount")) for it in unreal.GameplayStatics.get_all_actors_of_class(world(), BP_ITEM)
+               if str(it.get_editor_property("ItemHandle").row_name) == row)
+
+
+def zl_vor():
+    for f in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.InstancedFoliageActor):
+        f.set_actor_enable_collision(False)   # Foliage-Eiche 14 m nördlich würde den Fall stoppen (wie baum_fall_bew)
+    st["zl_inv"] = {r: inv_zahl(r) for r in ZL_HOLZ.values()}
+    for n in ZL_HOLZ:
+        wz_vor(n)()
+        bf_leben(baum(n), 0.0)
+    print(f"{TAG} gefällt (Destructed, FallWinkel): {[(n, bool(baum(n).get_editor_property('Destructed')), baum(n).get_editor_property('FallWinkel')) for n in ZL_HOLZ]}, Inventar {st['zl_inv']}")
+
+
+def zl_stand(name, pitch=-55.0):
+    # wie ein Spieler, der an den Stamm herangeht: 2 m neben der liegenden Stammachse (2,5 m vom Fuß) hinstellen und quer auf die Achse
+    # zuschieben, bis die Kapsel am Stamm anstößt (Abfrage mit Kollision); Blick quer und schräg nach unten auf den Stamm.
+    # Steil nach unten (-55°): ESRPGs Strahl startet in der Kapselmitte (~92 cm hoch); die liegende Test-Fichte hat eine Kollisionskapsel
+    # von nur 15 cm Halbmesser, 21 cm unter der Stammachse (Modell) -> liegt 24–54 cm hoch; bei -35° ging der Strahl darüber weg (16.10.)
+    import math
+    b, p = baum(name), pawn()
+    u = bf_stamm(b).get_up_vector()
+    sk = b.get_actor_scale3d().z
+    fuss = b.get_actor_location() + unreal.Vector(0.0, 0.0, float(b.get_editor_property("KerbeHoehe")) * sk)
+    seite = unreal.Vector(-u.y, u.x, 0.0)
+    seite = seite * (1.0 / max(seite.length(), 0.001))
+    ort, z = fuss + u * 250.0, p.get_actor_location().z
+    p.set_actor_location(unreal.Vector(ort.x - seite.x * 200.0, ort.y - seite.y * 200.0, z), False, True)
+    p.set_actor_location(unreal.Vector(ort.x, ort.y, z), True, False)
+    st["zl_abstand"] = round(abs((p.get_actor_location() - fuss).dot(seite)))   # Kapselmitte–Stammachse nach dem Anstoßen
+    yaw = math.degrees(math.atan2(seite.y, seite.x))
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=pitch, yaw=yaw))
+    p.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw), False)
+    p.call_method("ChangeEnergy", (1000.0, False))
+
+
+def zl_strahl(name):
+    # ESRPG TraceDealDamage nachgerechnet: was träfe der Schlag jetzt?
+    p = pawn()
+    pcm = unreal.GameplayStatics.get_player_camera_manager(world(), 0)
+    rot = pcm.get_camera_rotation()
+    start, end = p.get_actor_location(), pcm.get_camera_location() + unreal.MathLibrary.get_forward_vector(rot) * 1000.0
+    hit = unreal.SystemLibrary.box_trace_single(world(), start, end, unreal.Vector(0.0, 30.0, 10.0), rot, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
+    t = hit.to_tuple() if hit else None
+    hand = zl_wert(p, "UsableItemActor")
+    if "zl_reichweite" not in st:
+        try:
+            st["zl_reichweite"] = p.call_method("GetMeleeAttackRange")
+        except Exception as e:
+            st["zl_reichweite"] = f"nicht lesbar ({e})"
+        print(f"{TAG} Nahkampf-Reichweite (ESRPG GetMeleeAttackRange) {st['zl_reichweite']}")
+    if not t or not t[9]:
+        return (name, "nichts", hand.get_class().get_name() if hand else None)
+    d = t[4] - start   # Location
+    return (name, t[9].get_actor_label(), t[10].get_name() if t[10] else None, round((d.x * d.x + d.y * d.y) ** 0.5), round(d.z), hand.get_class().get_name() if hand else None)
+
+
+def zl_hieb(name):
+    def fn():
+        b = baum(name)
+        st["zl_los"] = bool(b.get_editor_property("Liegt")) and (zl_wert(b, "RestStuecke") or 0) > 0 or zl_wert(b, "RestStuecke") is None
+        if st["zl_los"]:
+            zl_stand(name)
+            st.setdefault("zl_strahl", []).append(zl_strahl(name) + (st.pop("zl_abstand", None),))
+            swing()
+    return fn
+
+
+def zl_los():
+    if st.get("zl_los"):
+        swing_release()
+
+
+def zl_neu_lage(name):
+    # neu aufgetauchte Holz-Gegenstände: Lage entlang des liegenden Stamms als Anteil der Stammlänge (0 = Fuß, 1 = Spitze)
+    b = baum(name)
+    items = [it for it in unreal.GameplayStatics.get_all_actors_of_class(world(), BP_ITEM) if str(it.get_editor_property("ItemHandle").row_name) == ZL_HOLZ[name]]
+    alt = st.get("zl_seen_" + name, set())
+    st["zl_seen_" + name] = {it.get_name() for it in items}
+    s, sk = bf_stamm(b), b.get_actor_scale3d().z
+    kh = float(b.get_editor_property("KerbeHoehe"))
+    fuss = b.get_actor_location() + unreal.Vector(0.0, 0.0, kh * sk)
+    laenge = (b.get_editor_property("DefaultMesh").get_bounding_box().max.z - kh) * sk
+    return [round((it.get_actor_location() - fuss).dot(s.get_up_vector()) / laenge, 2) for it in items if it.get_name() not in alt]
+
+
+def zl_probe(name):
+    def fn():
+        b = baum(name)
+        holz = zl_holz_boden(ZL_HOLZ[name])
+        st.setdefault("zl_" + name, []).append((round(unreal.GameplayStatics.get_time_seconds(world()), 2), zl_wert(b, "RestStuecke"), zl_wert(b, "StueckLeben"),
+                                                zl_wert(b, "LetzterFaktor"), holz, round(float(b.get_editor_property("Durability")), 1), zl_neu_lage(name)))
+    return fn
+
+
+def zl_auswerten(name):
+    # -> Hiebe je Stück (Liste) oder None
+    pr = st.get("zl_" + name, [])
+    pr = pr[next((i for i, x in enumerate(pr) if x[1]), 0):]   # ab dem Aufschlag (RestStuecke gesetzt)
+    print(f"{TAG} {name}: Proben (Zeit, RestStuecke, StueckLeben, Faktor, Holz am Boden, Durability) Anfang {pr[:1]}, Ende {pr[-1:]}")
+    if not pr or pr[0][1] is None:
+        dur = sorted({x[5] for x in pr})
+        err(f"{name}: RestStuecke fehlt (nicht gebaut); Durability am liegenden Stamm während der Hiebe {dur}")
+        return None
+    folge, hiebe, je_stueck = [pr[0][1]], 0, []
+    for i in range(1, len(pr)):
+        a, x = pr[i - 1], pr[i]
+        if x[1] < a[1]:
+            hiebe += 1
+            je_stueck.append(hiebe)
+            hiebe = 0
+            folge.append(x[1])
+            nach = max(y[4] for y in pr[i:i + 10])
+            lage, soll = x[6], (a[1] - 0.5) / pr[0][1]   # Mitte des Abschnitts, oberster zuerst
+            print(f"{TAG} {name}: Stück fertig bei {x[0]} s ({a[1]} -> {x[1]}), Holz am Boden {a[4]} -> {nach}, Faktor {x[3]}, neues Holz bei {lage} der Stammlänge (Soll {soll:.2f})")
+            if nach <= a[4]:
+                err(f"{name}: nach Stück {len(je_stueck)} kein neues {ZL_HOLZ[name]} am Boden")
+            elif not lage or abs(sum(lage) / len(lage) - soll) > 0.15:
+                err(f"{name}: Holz von Stück {len(je_stueck)} nicht an der Stückmitte ({lage}, Soll {soll:.2f})")
+        elif x[2] < a[2] - 0.01:
+            hiebe += 1
+    print(f"{TAG} {name}: RestStuecke {folge}, Hiebe je Stück {je_stueck}, Faktor max {max((y[3] or 0.0) for y in pr):.2f}")
+    if folge != [3, 2, 1, 0]:
+        err(f"{name}: RestStuecke {folge}, erwartet 3 -> 0")
+    b = baum(name)
+    s, sm = bf_stamm(b), baum_stamm(b)
+    if s.is_visible() or s.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION:
+        err(f"{name}: Stamm nach dem letzten Stück noch sichtbar/kollidierend")
+    if sm.get_editor_property("static_mesh") != b.get_editor_property("CuttedMesh") or not sm.is_visible():
+        err(f"{name}: Stumpf weg")
+    return je_stueck
+
+
+def zl_end():
+    rows = {r: inv_zahl(r) for r in ZL_HOLZ.values()}
+    print(f"{TAG} Strahl je Hieb (Baum, getroffen, Bauteil, waagerecht cm, Höhe cm, Hand, Abstand zur Stammachse cm): {st.pop('zl_strahl', [])}")
+    stein, stahl = zl_auswerten("Ash_Test_Eiche"), zl_auswerten("Ash_Test_Fichte")
+    if stein and stahl:
+        ms, mt = sum(stein) / len(stein), sum(stahl) / len(stahl)
+        fk = max((y[3] or 0.0) for y in st["zl_Ash_Test_Fichte"])
+        print(f"{TAG} Hiebe je Stück: Steinbeil {ms:.2f}, Stahlbeil {mt:.2f}; Faktor Stahlbeil {fk:.2f}")
+        if not fk > 1.0:
+            err(f"Stahlbeil: Faktor {fk:.2f}, erwartet > 1")
+        if not mt < ms:
+            err("Stahlbeil braucht nicht weniger Hiebe je Stück als das Steinbeil")
+    if rows != st["zl_inv"]:
+        err(f"Inventar verändert: {st['zl_inv']} -> {rows}")
+    # Stumpf bleibt immer: Riesen-Treffer und Ausgraben am Stumpf wirken nicht (ESRPG FullyDestructTree würde den Actor zerstören)
+    b = baum("Ash_Test_Eiche")
+    for _ in range(2):
+        bf_leben(b, -10000.0)
+    try:
+        b.call_method("TryToDig_BPI", (pawn().get_controller(), 100.0))
+    except Exception as e:
+        print(f"{TAG} TryToDig_BPI nicht aufrufbar: {e}")
+    st["zl_stumpf"] = b
+
+
+def zl_stumpf_da():
+    # einen Takt später: DestroyActor aus FullyDestructTree wäre jetzt durch
+    b = st.pop("zl_stumpf", None)
+    if not b or not unreal.SystemLibrary.is_valid(b) or b.is_actor_being_destroyed():
+        return err("Eiche (Stumpf) nach Riesen-Treffern/Ausgraben zerstört (FullyDestructTree wirkt)")
+    print(f"{TAG} Stumpf nach Riesen-Treffern + Ausgraben: FullyDestructed {b.get_editor_property('FullyDestructed')}, Stumpf {baum_stamm(b).get_editor_property('static_mesh')}")
+    if b.get_editor_property("FullyDestructed") or baum_stamm(b).get_editor_property("static_mesh") != b.get_editor_property("CuttedMesh"):
+        err("Stumpf lässt sich entfernen (FullyDestructTree wirkt)")
+
+
+if PART == "baum_zerlegen_bew":
+    # Fall ~3,5 s (0,8 Knarzen + 2,4 Fall + Nachfedern); Steinbeil ~16,5 je Hieb -> 3 Hiebe je Stück (40), Stahlbeil ~35 -> 1–2
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (7.5, zl_vor)] + \
+            [(t, f) for i in range(12) for t, f in ((11.5 + i * 2.4, zl_hieb("Ash_Test_Eiche")), (11.65 + i * 2.4, zl_los))] + \
+            [(11.4 + i * 0.1, zl_probe("Ash_Test_Eiche")) for i in range(295)] + [(40.6, equip("Tool_SteelHatchet"))] + \
+            [(t, f) for i in range(9) for t, f in ((42.0 + i * 2.4, zl_hieb("Ash_Test_Fichte")), (42.15 + i * 2.4, zl_los))] + \
+            [(41.9 + i * 0.1, zl_probe("Ash_Test_Fichte")) for i in range(225)] + [(64.6, zl_end), (65.0, zl_stumpf_da), (65.3, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()
