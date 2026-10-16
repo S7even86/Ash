@@ -9,11 +9,13 @@ Teile: lesen (nur lesen: Vorgabewerte von BP_Tree_Base, BP_AshTree_Oak und dem T
       fall_basis (Task 2: Bauteil „Stamm“ an BP_AshTree_Base, DestructTree-Override)
       zerlegen_basis (Task 3: FullyDestructTree-Override – der Stumpf bleibt, add_baum.mjs zerlegen leert es)
       nachwachsen_basis (Task 4: Overrides RespawnTree + UpdateTreeMesh – add_baum.mjs nachwachsen leert sie)
+      speicher_basis (Task 5: Overrides GetFormattedVariables_BPI + LoadData_BPI – add_baum.mjs speicher füllt sie)
       speichern (genau die Assets dieses Plans: BP_AshTree_Base, BP_AshTree_*, Ordner Baum/ – nie L_AshTests/Spielfigur/AC_AshWerkzeug)
 Reihenfolge Task 1: kerbe_material -> basis -> node Tools/add_baum.mjs kerbe -> ash_rpc.mjs BaumHiebFx --multicast -> werte -> speichern
 Reihenfolge Task 2: fall_assets -> fall_basis -> node Tools/add_baum.mjs fall -> ash_rpc.mjs BaumAufschlagFx --multicast -> werte -> speichern
 Reihenfolge Task 3: Tools/ash_tables/apply_loot.py -> zerlegen_basis -> node Tools/add_baum.mjs fall zerlegen -> werte -> speichern
 Reihenfolge Task 4: nachwachsen_basis -> node Tools/add_baum.mjs fall zerlegen nachwachsen -> werte -> speichern
+Reihenfolge Task 5: speicher_basis -> node Tools/add_baum.mjs fall speicher -> speichern
 Signaturen/Abläufe der ESRPG-Klasse: .superpowers/sdd/2026-10-16-baeume-faellen/esrpg-baum.md"""
 import json
 import sys
@@ -410,6 +412,20 @@ def teil_nachwachsen_basis():
     print(TAG, "nachwachsen_basis: Graphen", list(unreal.BlueprintEditorLibrary.list_graph_names(base)))
 
 
+# ---- Task 5: Speichern/Laden
+def teil_speicher_basis():
+    # ESRPG-Speicherfunktionen (BPI_SaveData, in BP_Tree_Base umgesetzt) überschreiben: GetFormattedVariables_BPI (add_baum.mjs speicher
+    # schreibt sie ganz neu, ohne Parent) und LoadData_BPI (Parent-Aufruf bleibt, AshLaden wird dahinter gehängt – der DSL kann keine
+    # Parent-Knoten anlegen)
+    base = unreal.load_asset(BASE)
+    for f in ("GetFormattedVariables_BPI", "LoadData_BPI"):
+        if f not in unreal.BlueprintEditorLibrary.list_graph_names(base):
+            unreal.BlueprintEditorLibrary.add_function_override(base, f)
+            print(TAG, f"{f}-Override angelegt")
+    unreal.BlueprintEditorLibrary.compile_blueprint(base)
+    print(TAG, "speicher_basis: Graphen", list(unreal.BlueprintEditorLibrary.list_graph_names(base)))
+
+
 def teil_speichern():
     pakete = [BASE] + ash_baeume() + sorted(set(test_klassen().values()) - set(ash_baeume())) + [a.split(".")[0] for a in eal.list_assets(BAUM, recursive=True)]
     out = []
@@ -426,7 +442,7 @@ if pie():
     raise RuntimeError(f"{TAG}: Play läuft")
 if PART == "lesen":
     teil_lesen()
-elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis", "zerlegen_basis", "nachwachsen_basis"):
+elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis", "zerlegen_basis", "nachwachsen_basis", "speicher_basis"):
     globals()[f"teil_{PART}"]()
 else:
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART}")

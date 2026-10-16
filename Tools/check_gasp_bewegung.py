@@ -5599,6 +5599,174 @@ if PART == "baum_nachwachsen_bew":
              (49.0, nw_foliage_weg("Ash_Test_Fichte")), (49.4, None)]
 
 
+# ---- Bäume fällen Task 5: Speichern/Laden und Spätbeitritt. Play direkt in der Karte speichert/lädt nie (esrpg-intern §1) -> die
+# Prüfung ruft SaveData_BPI/LoadData_BPI selbst mit einem frischen BP_GameSave_Session auf.
+SP_FELDER = ("FullyDestructed", "SpawnedFromInstance", "KerbeStufe", "KerbeYaw", "FallYaw", "FallWinkel", "Liegt", "RestStuecke",
+             "StueckLeben", "ResteAlter", "Setzling")
+SP_SESSION = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session").generated_class()
+
+
+def sp_lage(b):
+    # alles, was nach Laden/Spätbeitritt stimmen muss: Lage des Stamms, Stumpf, Krone weg, Kerbe am Stamm, Stücke
+    neig, yaw = bf_lage(b)
+    s, sm = bf_stamm(b), baum_stamm(b)
+    k = next((c for c in b.get_components_by_class(unreal.DecalComponent) if c.get_name() == "Kerbe"), None)
+    slots = list(b.get_editor_property("KroneSlots"))
+    mats = [s.get_material(i).get_name() if s.get_material(i) else None for i in range(s.get_num_materials())]
+    return {"Liegt": bool(b.get_editor_property("Liegt")), "Neigung": round(neig, 1), "Richtung": None if yaw is None else round(yaw, 1),
+            "FallYaw": round(float(b.get_editor_property("FallYaw")), 1), "RestStuecke": zl_wert(b, "RestStuecke"), "KerbeStufe": int(b.get_editor_property("KerbeStufe")),
+            "Kerbe": bool(k and k.is_visible()), "KerbeAn": k.get_attach_parent().get_name() if k and k.get_attach_parent() else None,
+            "Stumpf": sm.get_editor_property("static_mesh") == b.get_editor_property("CuttedMesh") and sm.is_visible(),
+            "Krone": bool(slots) and all(i < len(mats) and mats[i] == "M_AshUnsichtbar" for i in slots), "Leben": round(float(b.get_editor_property("Durability")), 1)}
+
+
+def sp_vergleich(label, z, vorher):
+    # z gegen den Zustand vor dem Speichern bzw. auf dem Wirt: liegt (80–95°), gleiche Richtung (± 2°), gleiche Stücke/Kerbe, Stumpf, Krone weg
+    d = abs(((z["Richtung"] - vorher["Richtung"] + 180.0) % 360.0) - 180.0) if z["Richtung"] is not None and vorher["Richtung"] is not None else 999.0
+    if not z["Liegt"] or not 80.0 <= z["Neigung"] <= 95.0 or d > 2.0:
+        err(f"{label}: Stamm liegt nicht wie vorher (Liegt {z['Liegt']}, Neigung {z['Neigung']}, Richtung {z['Richtung']} statt {vorher['Richtung']})")
+    if z["RestStuecke"] != vorher["RestStuecke"] or z["KerbeStufe"] != vorher["KerbeStufe"]:
+        err(f"{label}: RestStuecke {z['RestStuecke']} / KerbeStufe {z['KerbeStufe']} statt {vorher['RestStuecke']} / {vorher['KerbeStufe']}")
+    if not z["Kerbe"] or z["KerbeAn"] != "Stamm":
+        err(f"{label}: Kerbe-Decal nicht am liegenden Stamm (sichtbar {z['Kerbe']}, hängt an {z['KerbeAn']})")
+    if not z["Stumpf"]:
+        err(f"{label}: Stumpf fehlt")
+    if not z["Krone"]:
+        err(f"{label}: Krone nicht ausgeblendet")
+
+
+def sp_hieb():
+    # ein Treffer über das Leben hinaus: Stück 3 -> 2 und Durability ins Negative (Task-3-Bedenken: so würde ESRPG es speichern)
+    b = baum("Ash_Test_Eiche")
+    b.call_method("HitTree", (b.get_actor_location() + unreal.Vector(300.0, 0.0, 60.0), float(b.get_editor_property("Durability")) + 50.0, pawn().get_controller()))
+    st["sp_vorher"] = sp_lage(b)
+    print(f"{TAG} vor dem Speichern: {st['sp_vorher']}")
+
+
+def sp_speichern():
+    st["sp_sg"] = unreal.GameplayStatics.create_save_game_object(SP_SESSION)
+    r = baum("Ash_Test_Eiche").call_method("SaveData_BPI", (st["sp_sg"],))
+    print(f"{TAG} SaveData_BPI -> {r}")
+    # Aktor-Datensatz lesen: alle Fäll-Werte als Text „Name_/_Wert“ (GetFormattedVariables_BPI)
+    ok, daten = st["sp_sg"].call_method("GetActorSaveData_BPI", (baum("Ash_Test_Eiche").get_editor_property("SaveID"),))
+    txt = daten.export_text() if ok else ""
+    print(f"{TAG} Aktor-Datensatz ({ok}): {txt[txt.find('FormattedVariables'):][:700]}")
+    fehlt = [n for n in SP_FELDER if f'"{n}_/_' not in txt]
+    if fehlt:
+        err(f"im Spielstand fehlen {fehlt}")
+
+
+def sp_zurueck():
+    # Baum auf Start: RespawnTree zweimal (Setzling, dann großer Baum; NachwachsAbstand 1 cm -> Spieler nie „nah“). KerbeYaw/FallYaw/
+    # FallWinkel sind an Instanzen nicht setzbar (bleiben im Speicher) – dass sie im Spielstand stehen, prüft sp_speichern am Text
+    b = baum("Ash_Test_Eiche")
+    b.call_method("RespawnTree")
+    b.call_method("RespawnTree")
+    z = sp_lage(b)
+    print(f"{TAG} zurückgesetzt: Destructed {b.get_editor_property('Destructed')}, {z}")
+    if z["Liegt"] or b.get_editor_property("Destructed") or z["Neigung"] > 1.0:
+        err(f"Zurücksetzen hat nicht geklappt ({z})")
+
+
+def sp_laden():
+    b = baum("Ash_Test_Eiche")
+    r = b.call_method("LoadData_BPI", (st["sp_sg"],))
+    st["sp_sofort"] = sp_lage(b)
+    print(f"{TAG} LoadData_BPI -> {r}; direkt danach {st['sp_sofort']}")
+
+
+def sp_pruef():
+    z, vorher = sp_lage(baum("Ash_Test_Eiche")), st.get("sp_vorher")
+    print(f"{TAG} 1 s nach dem Laden: {z}")
+    if not vorher:
+        return err("kein Zustand vor dem Speichern")
+    sp_vergleich("geladen", z, vorher)
+    if st["sp_sofort"]["Neigung"] < 80.0:
+        err(f"Laden spielt den Fall ab statt die Endlage zu setzen (Neigung direkt nach dem Laden {st['sp_sofort']['Neigung']})")
+    if z["Leben"] < 0.0:
+        err(f"Durability nach dem Laden negativ ({z['Leben']}) – vor dem Speichern nicht auf 0 begrenzt")
+
+
+if PART == "baum_speicher_bew":
+    STEPS = [(6.0, setup), (6.8, lambda: nw_werte("Ash_Test_Eiche", NachwachsAbstand=1.0)), (7.0, lambda: nw_faellen("Ash_Test_Eiche")),
+             (11.5, sp_hieb), (11.7, sp_speichern), (11.9, sp_zurueck), (12.5, sp_laden), (13.5, sp_pruef), (13.8, None)]
+
+
+# Spätbeitritt (ListenServer, 2 Fenster, nur mit Bildschirm an, ≤ 1 Lauf je Sitzung): PIE verbindet beide Fenster beim Start. Damit der
+# Gast den Baum wie ein Spätbeitretender bekommt, repliziert die Eiche während des Falls nicht (SetReplicates aus auf dem Wirt; der Gast
+# behält seine Karten-Kopie, stehender Baum); nach dem Aufschlag wieder an -> neuer Kanal, Erstübertragung aller Werte, RepNotifies wie
+# beim echten Beitritt. Dann hackt der Gast ein Stück (HitTree mit seinem Controller auf dem Server) -> Holz liegt in beiden Fenstern.
+def bko_gast_baum():
+    gw = guest_world()
+    return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(gw, unreal.Actor) if a.get_actor_label() == "Ash_Test_Eiche"), None) if gw else None
+
+
+def bko_holz(w):
+    return sum(1 for it in unreal.GameplayStatics.get_all_actors_of_class(w, BP_ITEM) if str(it.get_editor_property("ItemHandle").row_name) == "Ash_Wood_Oak")
+
+
+def bko_vor():
+    w = world()
+    for f in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.InstancedFoliageActor):
+        f.set_actor_enable_collision(False)
+    b = baum("Ash_Test_Eiche")
+    b.set_replicates(False)
+    gpc = unreal.GameplayStatics.get_player_controller(w, 1)
+    tl = b.get_actor_location()
+    gpc.get_controlled_pawn().set_actor_location(unreal.Vector(tl.x - 200.0, tl.y - 300.0, pawn().get_actor_location().z), False, True)
+    st["bko_gast"] = gpc
+    wz_vor("Ash_Test_Eiche")()
+    bf_leben(b, 0.0)
+    print(f"{TAG} Eiche gefällt ohne Replikation (Destructed {b.get_editor_property('Destructed')})")
+
+
+def bko_gast_vorher():
+    gb = bko_gast_baum()
+    z = sp_lage(gb) if gb else None
+    print(f"{TAG} Gast vor dem Beitritt: {z}")
+    if not z or z["Liegt"] or z["Neigung"] > 1.0:
+        err(f"Gast sieht den Fall schon vor dem Beitritt ({z}) – Spätbeitritt nicht nachgestellt")
+
+
+def bko_beitritt():
+    b = baum("Ash_Test_Eiche")
+    st["bko_wirt"] = sp_lage(b)
+    print(f"{TAG} Wirt beim Beitritt: {st['bko_wirt']}")
+    if not st["bko_wirt"]["Liegt"]:
+        err("Wirt: Eiche liegt beim Beitritt noch nicht")
+    b.set_replicates(True)
+
+
+def bko_gast_pruef():
+    gb = bko_gast_baum()
+    if not gb:
+        return err("Eiche im Gast-Fenster nicht gefunden")
+    z = sp_lage(gb)
+    print(f"{TAG} Gast nach dem Beitritt: {z}")
+    sp_vergleich("Gast", z, st["bko_wirt"])
+    st["bko_holz"] = (bko_holz(world()), bko_holz(guest_world()))
+
+
+def bko_gast_hieb():
+    b = baum("Ash_Test_Eiche")
+    b.call_method("HitTree", (b.get_actor_location() + unreal.Vector(300.0, 0.0, 60.0), 60.0, st["bko_gast"]))
+
+
+def bko_holz_pruef():
+    vor, nach = st.get("bko_holz", (0, 0)), (bko_holz(world()), bko_holz(guest_world()))
+    gb, b = bko_gast_baum(), baum("Ash_Test_Eiche")
+    print(f"{TAG} Holz am Boden (Wirt, Gast) vor {vor} nach {nach}; RestStuecke Wirt {zl_wert(b, 'RestStuecke')}, Gast {zl_wert(gb, 'RestStuecke') if gb else None}")
+    if nach[0] <= vor[0] or nach[1] <= vor[1]:
+        err(f"Gast-Stück: kein neues Holz bei beiden (Wirt {vor[0]} -> {nach[0]}, Gast {vor[1]} -> {nach[1]})")
+    if not gb or zl_wert(b, "RestStuecke") != st["bko_wirt"]["RestStuecke"] - 1 or zl_wert(gb, "RestStuecke") != zl_wert(b, "RestStuecke"):
+        err("Gast-Stück: RestStuecke nicht auf beiden Seiten um 1 gesunken")
+
+
+if PART == "baum_koop_bew":
+    STEPS = [(6.0, setup), (7.0, bko_vor), (11.5, bko_gast_vorher), (11.7, bko_beitritt), (13.2, bko_gast_pruef), (13.4, bko_gast_hieb),
+             (15.0, bko_holz_pruef), (15.3, None)]
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()
@@ -5639,16 +5807,32 @@ def tick(dt):
 cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
 SEC = ("Editor", "LevelEditor", "PlayIn")
 st["before"] = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
-cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART in ("koop_figur", "koop_bew", "baum_fall_koop_bew") else {"PlayNumberOfClients": 1})))
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART in ("koop_figur", "koop_bew", "baum_fall_koop_bew", "baum_koop_bew") else {"PlayNumberOfClients": 1})))
+
+
+# Grafik leicht für die Prüfläufe: zwei Editor-Abstürze am 16.10. (18:28 und 19:20) beim Play-Start mit E_OUTOFMEMORY (Grafikspeicher:
+# TSR-Verlauf 4960x1648, 2 × 512 MB Virtual-Shadow-Seiten, Lumen-Atlanten). CVars gelten für den ganzen Editor -> vor dem Play-Start
+# setzen (setup() käme erst 6 s nach dem Start, der Absturz kam nach 1 s) und in restore() auf die alten Werte zurück.
+LEICHT = {"r.ScreenPercentage": 50, "r.TSR.History.ScreenPercentage": 100, "r.Shadow.Virtual.Enable": 0,
+          "r.DynamicGlobalIlluminationMethod": 0, "r.ReflectionMethod": 0}
+st["cvars"] = {n: unreal.SystemLibrary.get_console_variable_float_value(n) for n in LEICHT}
+
+
+def cvars_setzen(werte):
+    for n, v in werte.items():
+        unreal.SystemLibrary.execute_console_command(ues.get_editor_world(), f"{n} {v:g}")
 
 
 def restore():
     GI.set_editor_property("PlayerCharacterClass", OLD_CLASS)
     if "before" in st:
         cfg.call_method("SetSectionProperties", (*SEC, json.dumps(st.pop("before"))))
+    if "cvars" in st:
+        cvars_setzen(st.pop("cvars"))
 
 
 GI.set_editor_property("PlayerCharacterClass", WANT)
+cvars_setzen(LEICHT)
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet {PART}")

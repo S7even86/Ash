@@ -2,7 +2,8 @@
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_baum.mjs <schritt...>   (Editor offen, kein Play)
 // Schritte: kerbe (Task 1: Kerbe je Hieb, Zittern, Blätter), fall (Task 2: Knarzen, Fall, Fallschaden, Aufschlag, Krone),
 //   zerlegen (Task 3: liegenden Stamm in Stücke hacken, Holz am Boden, Beil-Faktor; Stumpf bleibt),
-//   nachwachsen (Task 4: Setzling, dann großer Baum – nur ohne Spieler/Bauteil in der Nähe; Reste verrotten).
+//   nachwachsen (Task 4: Setzling, dann großer Baum – nur ohne Spieler/Bauteil in der Nähe; Reste verrotten),
+//   speicher (Task 5: Fäll-Zustand im Spielstand, Laden/Spätbeitritt legen den Stamm direkt hin).
 // Vorher: baum_setup.py kerbe_material + basis (legt BP_AshTree_Base, Decal „Kerbe“ und das HitTree-Override mit Parent-Aufruf an –
 // der DSL kann Parent-Knoten nicht anlegen, BlueprintEditorLibrary.add_function_override kann es).
 // Danach: node Tools/ash_rpc.mjs /Game/Ash/Items/Resources/BP_AshTree_Base BaumHiebFx --multicast; baum_setup.py werte; baum_setup.py speichern
@@ -375,7 +376,9 @@ if (STEPS.includes("fall")) {
   await writeFn(BASE, "OnRep_FallStart", [], `(fn OnRep_FallStart ()
   ; jeder Rechner (Server ruft es beim Setzen selbst; Spätbeitritt bekommt es über die Wiederholung): Stamm übernimmt den Baum
   ; (StaticMesh wird über ESRPGs OnRep_Destructed zum Stumpf), Zittern aus, Kerbe + Blätter wandern an den Stamm, Knarzen nur vor
-  ; dem Fall-Beginn (nicht beim Spätbeitritt), Fall-Takt starten
+  ; dem Fall-Beginn (nicht beim Spätbeitritt), Fall-Takt starten.
+  ; Liegt schon (Spätbeitritt nach dem Aufschlag: alle Werte kommen in einem Paket, RepNotifies danach; Laden: LoadData_BPI setzt Liegt vor
+  ; FallStart) -> Endlage sofort, kein Abspielen, keine Serverzeit nötig (FallStart vom alten Spiel gilt nach dem Laden nicht)
   (if (<= ${V("FallStart")} 0.0)
     (return))
   (bind s ${D("Stamm")})
@@ -386,6 +389,10 @@ if (STEPS.includes("fall")) {
   (Transformation|AttachComponentToComponent :self ${D("Kerbe")} :Parent s :LocationRule "KeepWorld" :RotationRule "KeepWorld" :ScaleRule "KeepWorld")
   (if ${IST(D("BlaetterKomp"))}
     (Transformation|AttachComponentToComponent :self ${D("BlaetterKomp")} :Parent s :LocationRule "KeepWorld" :RotationRule "KeepWorld" :ScaleRule "KeepWorld"))
+  (if ${V("Liegt")}
+    (CallFunction|AshStammDrehen :Winkel ${V("FallWinkel")})
+    (CallFunction|AshFallEnde)
+    (return))
   (if (< (- ${NOWS} ${V("FallStart")}) 0.0)
     (Audio|PlaySoundatLocation :Sound ${V("KnarzTon")} :Location (+ (Transformation|GetActorLocation) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 300.0)) :AttenuationSettings "/Game/EasySurvivalRPG/Audio/Attenuations/SA_Attenuation_Default.SA_Attenuation_Default"))
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "FallSchritt" :Time 0.016 :bLooping true)
@@ -675,4 +682,96 @@ if (STEPS.includes("nachwachsen")) {
     (CallFunction|ReturnTreetoInstance)))`);
   await compile(BASE);
   for (const g of ["RespawnTree", "UpdateTreeMesh", "AshRestTakt", "DestructTree"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
+}
+
+// ---- Task 5: Speichern/Laden. ESRPG speichert vom Baum nur Durability/Destructed/Respawn-Restzeit (STR_SaveData_Tree) und als Text im
+// Aktor-Datensatz FullyDestructed/SpawnedFromInstance (GetFormattedVariables_BPI, Einträge „Name_/_Wert“, Helfer BP_SaveLibrary wie
+// BP_SpawnPoint). Der Fäll-Zustand kommt als weitere Text-Einträge dazu. Beide Overrides ersetzen ESRPG ganz (add_function_override legt
+// bei Schnittstellen-Funktionen keinen Parent-Aufruf an, der DSL kann keinen anlegen) – ESRPGs Inhalt ist nachgebaut.
+// Spätbeitritt: OnRep_FallStart (Schritt fall) legt den Stamm direkt hin, wenn Liegt schon wahr ist.
+// Nicht gespeichert: ResteGegenstaende (geladene BP_Item stellen in BeginPlay wieder ihren eigenen Verschwinde-Timer, 300 s).
+// Vorher: baum_setup.py speicher_basis, Schritt fall. Danach: speichern.
+if (STEPS.includes("speicher")) {
+  const g0 = await graphNames(BASE);
+  for (const f of ["GetFormattedVariables_BPI", "LoadData_BPI"]) if (!g0.includes(f)) throw new Error(`ASH-BAUM: ${f}-Override fehlt – erst baum_setup.py speicher_basis`);
+  const SL = "SaveLibrary|Conversions";
+  const FMT = (art, n, wert) => `(${SL}|${art}|Format${art}VariableToString "${n}" ${wert})`;
+  const LIES = (art, n) => `(${SL}|${art}|GetFormattedVariable${art}Value fv "${n}")`;
+
+  // Liste als Variable (MakeArray nimmt im DSL nur ein Element)
+  if (!(await call("list_variables", { blueprint: { refPath: BASE } })).includes("SpeicherTexte"))
+    await call("add_variable", { blueprint: { refPath: BASE }, name: "SpeicherTexte", type_name: "string", container_type: "array" });
+  await compile(BASE, false);
+  const L = D("SpeicherTexte");
+  const ADD = (art, n, wert) => `(Utilities|Array|Add ${L} ${FMT(art, n, wert)})`;
+  await writeFn(BASE, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
+  ; ESRPGs SaveData_BPI ruft diese Liste, bevor es Durability liest: Treffer am Stumpf (Task 3) trieben sie ins Negative -> hier auf 0
+  (if (< (Variables|State|GetDurability) 0.0)
+    (Variables|State|SetDurability 0.0))
+  (Utilities|Array|Clear ${L})
+  ${ADD("Boolean", "FullyDestructed", "(Variables|State|GetFullyDestructed)")}
+  ${ADD("Boolean", "SpawnedFromInstance", "(Variables|State|GetSpawnedfromInstance)")}
+  ${ADD("Integer", "KerbeStufe", V("KerbeStufe"))}
+  ${ADD("Float", "KerbeYaw", V("KerbeYaw"))}
+  ${ADD("Float", "FallYaw", V("FallYaw"))}
+  ${ADD("Float", "FallWinkel", V("FallWinkel"))}
+  ${ADD("Boolean", "Liegt", V("Liegt"))}
+  ${ADD("Integer", "RestStuecke", V("RestStuecke"))}
+  ${ADD("Float", "StueckLeben", D("StueckLeben"))}
+  ${ADD("Float", "ResteAlter", V("ResteAlter"))}
+  ${ADD("Boolean", "Setzling", V("Setzling"))}
+  (return ${L}))`);
+
+  await writeFn(BASE, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
+  ; Server, ca. 1 s nach Spielstart (nur über Hauptmenü -> Laden). Wie ESRPG: Durability, Destructed (Notify -> Stumpf), Nachwachs-Timer
+  ; mit der Restzeit, FullyDestructed/SpawnedFromInstance. Dann der Fäll-Zustand; Liegt vor RestStuecke/FallStart setzen (deren OnRep
+  ; fragen es ab). Liegt -> FallStart = 1 als Marke (die Serverzeit des alten Spiels gilt nicht mehr): OnRep_FallStart legt den Stamm
+  ; ohne Fall hin, Krone aus; Verrott-Takt läuft weiter. Mitten im Fall gespeichert (Destructed, liegt noch nicht) -> Fall ab jetzt neu.
+  (bind (okb sd) (Interfaces|BPIGameSave|Load|GetTreeSaveDataBPI(Message) :self SaveData :SaveID (Variables|State|GetSaveID)))
+  (if (not okb)
+    (return false))
+  (bind (du de rz) (Utilities|Struct|BreakSTRSaveDataTree sd))
+  (Variables|State|SetDurability (Math|Float|Max(Float) 0.0 du))
+  (Variables|State|SetDestructed de)
+  (if de
+    (Tree|CheckRespawn :RespawnTime rz))
+  (bind (oka daten) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) :self SaveData :SaveID (Variables|State|GetSaveID)))
+  (if (not oka)
+    (return true))
+  (bind (kl tr fv) (Utilities|Struct|BreakSTRSaveDataActor daten))
+  (bind (o1 fd) ${LIES("Boolean", "FullyDestructed")})
+  (bind (o2 si) ${LIES("Boolean", "SpawnedFromInstance")})
+  (if (and o1 o2)
+    (Variables|State|SetFullyDestructed fd)
+    (Variables|State|SetSpawnedfromInstance si))
+  ; Spielstand von vor Task 5 (ohne Fäll-Werte): fertig
+  (bind (o3 ky) ${LIES("Float", "KerbeYaw")})
+  (if (not o3)
+    (return true))
+  (bind (o4 fy) ${LIES("Float", "FallYaw")})
+  (bind (o5 fw) ${LIES("Float", "FallWinkel")})
+  (bind (o6 sl) ${LIES("Float", "StueckLeben")})
+  (bind (o7 ra) ${LIES("Float", "ResteAlter")})
+  (bind (o8 ks) ${LIES("Integer", "KerbeStufe")})
+  (bind (o9 rs) ${LIES("Integer", "RestStuecke")})
+  (bind (o10 lg) ${LIES("Boolean", "Liegt")})
+  (bind (o11 sz) ${LIES("Boolean", "Setzling")})
+  (Variables|Ash|Baum|SetKerbeYaw ky)
+  (Variables|Ash|Baum|SetFallYaw fy)
+  (Variables|Ash|Baum|SetFallWinkel fw)
+  (Variables|Default|SetStueckLeben sl)
+  (Variables|Ash|Baum|SetResteAlter ra)
+  (Variables|Ash|Baum|SetLiegt lg)
+  (Variables|Ash|Baum|SetRestStuecke rs)
+  (Variables|Ash|Baum|SetSetzling sz)
+  (Variables|Ash|Baum|SetKerbeStufe ks)
+  (if lg
+    (Variables|Ash|Baum|SetFallStart 1.0)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshRestTakt" :Time ${V("PruefTakt")} :bLooping true)
+    (else
+      (if (and de (not sz))
+        (Variables|Ash|Baum|SetFallStart ${NOWS}))))
+  (return true))`);
+  await compile(BASE);
+  for (const g of ["GetFormattedVariables_BPI", "LoadData_BPI", "OnRep_FallStart"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
 }
