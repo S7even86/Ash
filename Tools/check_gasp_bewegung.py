@@ -3430,6 +3430,38 @@ if PART == "hacke_halten_bew":   # Hacke halten -> Mining_Loop (Treffer je Hieb)
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.3, wz_anim("k_hieb")),
              (11.3, wz_diag("hacke 2,3 s")), (13.6, wz_anim("k_schleife")), (13.7, swing_release), (14.0, wz_anim("k_ende")),
              (14.3, wz_erwarte("k_schleife", "AS_BH_Mining_Loop_Seq_Hacke_MH")), (14.3, wz_erwarte("k_ende", "AS_BH_Mining_Idle_Seq_Hacke_MH")), (14.5, None)]
+# ---- Halten-Griff (S7even 16.10.): beim Halten sitzt das Modell auf der Halten-Lage (AshGriff_<Name>_Halten), sonst auf der normalen
+def g_lage(key):
+    def fn():
+        h = pawn().get_editor_property("UsableItemActor")
+        c = wz_comp()
+        meshes = list(c.get_editor_property("GriffMeshes"))
+        for m in h.get_components_by_class(unreal.StaticMeshComponent):
+            sm = m.get_editor_property("static_mesh")
+            if sm in meshes:
+                i = meshes.index(sm)
+                ist = m.get_editor_property("relative_location")
+                soll_n = c.get_editor_property("GriffNormal")[i].translation
+                soll_h = c.get_editor_property("GriffHalten")[i].translation
+                st.setdefault("glage", {})[key] = (round((ist - soll_n).length(), 2), round((ist - soll_h).length(), 2), round((soll_n - soll_h).length(), 2))
+    return fn
+
+
+def g_end():
+    g = st.get("glage", {})
+    print(f"{TAG} Werkzeug Halten-Griff (Abstand zu normal, zu halten, normal-halten) {g}")
+    for k, idx in (("ruhe", 0), ("schleife", 1), ("danach", 0)):
+        if k not in g:
+            err(f"Halten-Griff {k}: kein Modell gefunden")
+        elif g[k][idx] > 0.5:
+            err(f"Halten-Griff {k}: Modell nicht auf der {'Halten' if idx else 'normalen'}-Lage ({g[k]})")
+    if g.get("ruhe", (0, 0, 0))[2] < 0.5:
+        print(f"{TAG} Werkzeug Hinweis: Halten-Lage = normale Lage (noch nicht eingestellt) – Prüfung beweist dann wenig")
+
+
+if PART == "werkzeug_griff_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.5, g_lage("ruhe")), (8.6, swing),
+             (12.0, g_lage("schleife")), (12.1, swing_release), (14.0, g_lage("danach")), (14.2, g_end), (14.4, None)]
 if PART == "werkzeug_wechsel_bew":   # Schleife läuft, Schnellleiste auf Schwert: ESRPG sperrt den Wechsel während der Arbeit (BlockUsedSlot) ->
     # Schleife läuft weiter, kein Schwert-Hieb; nach dem Loslassen endet sie und das Schwert kommt in die Hand
     def w_hand(want):

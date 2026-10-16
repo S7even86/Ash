@@ -5,7 +5,9 @@ spielt die Werkzeug-Animationen ab und verschiebt/dreht den Sockel; danach schre
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/griff_sockel.py <anlegen|liste|uebernehmen> [Name,Name] [--neu]" --project Ash
   anlegen      Sockel anlegen, wo sie fehlen (--neu: auf die BP-Lage zurücksetzen); danach gehören die Sockel S7even
   liste        Sockel, Modell (für Add Preview Asset) und Animationen je Werkzeug
-  uebernehmen  Sockel-Lage -> AshMesh-Lage im BP (Maßstab bleibt), BP kompilieren + speichern"""
+  uebernehmen  Sockel-Lage -> AshMesh-Lage im BP (Maßstab bleibt), BP kompilieren + speichern; Halten-Sockel -> AC_AshWerkzeug
+               (GriffMeshes/GriffNormal/GriffHalten: beim Halten schaltet das Bauteil das Modell auf die Halten-Lage, S7even 16.10.)
+Beile und Spitzhacken haben zusätzlich AshGriff_<Name>_Halten für die beidhändigen Halten-Animationen (Wood-Chopping, Mining)."""
 import sys
 import unreal
 
@@ -54,6 +56,17 @@ def werkzeuge():
 skm = unreal.load_asset(BODY)
 hand = skm.find_socket("socket_weapon_r").get_socket_local_transform()   # Hand-Sockel (zu hand_r), an dem ESRPG den Gegenstand anhängt
 
+HALTEN = ("Beil", "Hacke")   # Gruppen mit eigenem Halten-Griff
+
+
+def sockel_neu(sn, xf):
+    s = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
+    s.set_socket_parent(skm, "hand_r")
+    s.set_socket_local_transform(xf)
+    skm.add_socket(s, False)
+    skm.rename_socket(s.get_editor_property("socket_name"), sn)
+
+
 if PART == "anlegen":
     out = []
     for g, n in werkzeuge():
@@ -66,12 +79,20 @@ if PART == "anlegen":
         bp, m = ash_mesh(n)
         rel = unreal.Transform(m.get_editor_property("relative_location"), m.get_editor_property("relative_rotation"), m.get_editor_property("relative_scale3d"))
         welt = MM.compose_transforms(rel, hand)   # AshMesh relativ zum Hand-Sockel, Hand-Sockel relativ zu hand_r
-        s = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
-        s.set_socket_parent(skm, "hand_r")
-        s.set_socket_local_transform(welt)
-        skm.add_socket(s, False)
-        skm.rename_socket(s.get_editor_property("socket_name"), sn)
+        sockel_neu(sn, welt)
         out.append((sn, [round(v, 1) for v in (welt.translation.x, welt.translation.y, welt.translation.z)]))
+    # Halten-Sockel: Startlage = der (evtl. schon eingestellte) normale Griff-Sockel
+    for g, n in werkzeuge():
+        if g not in HALTEN:
+            continue
+        hn = f"AshGriff_{n}_Halten"
+        if skm.find_socket(hn) and "--neu" not in sys.argv:
+            out.append((hn, "schon da"))
+            continue
+        if skm.find_socket(hn):
+            skm.remove_socket(hn)
+        sockel_neu(hn, skm.find_socket(f"AshGriff_{n}").get_socket_local_transform())
+        out.append((hn, "neu (= normaler Griff)"))
     skm.modify()
     print(TAG, "anlegen", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
 
@@ -79,7 +100,8 @@ if PART == "liste":
     for g, n in werkzeuge():
         bp, m = ash_mesh(n)
         s = skm.find_socket(f"AshGriff_{n}")
-        print(TAG, g, n, "Sockel", f"AshGriff_{n}" if s else "FEHLT", "Modell", m.get_editor_property("static_mesh").get_name())
+        print(TAG, g, n, "Sockel", f"AshGriff_{n}" if s else "FEHLT", "Halten", (f"AshGriff_{n}_Halten" if skm.find_socket(f"AshGriff_{n}_Halten") else "FEHLT") if g in HALTEN else "-",
+              "Modell", m.get_editor_property("static_mesh").get_name())
     for g, a in ANIMS.items():
         print(TAG, g, "Animationen", [x.split("/")[-1] for x in a])
 
@@ -100,4 +122,25 @@ if PART == "uebernehmen":
         bp.modify()
         eal.save_loaded_asset(bp, only_if_is_dirty=False)
         out.append((n, [round(v, 1) for v in (alt.x, alt.y, alt.z)], "->", [round(v, 1) for v in (rel.translation.x, rel.translation.y, rel.translation.z)]))
-    print(TAG, "uebernehmen", out)
+    # Halten-Griffe ins Bauteil: je Modell normale und Halten-Lage relativ zum Hand-Sockel (alle Beile/Spitzhacken, unabhängig von NUR)
+    meshes, normal, halten = [], [], []
+    for g, ns in GRUPPEN.items():
+        if g not in HALTEN:
+            continue
+        for n in ns:
+            bp, m = ash_mesh(n)
+            nrel = unreal.Transform(m.get_editor_property("relative_location"), m.get_editor_property("relative_rotation"), m.get_editor_property("relative_scale3d"))
+            hs = skm.find_socket(f"AshGriff_{n}_Halten")
+            hrel = MM.compose_transforms(hs.get_socket_local_transform(), MM.invert_transform(hand)) if hs else nrel
+            hrel = unreal.Transform(hrel.translation, hrel.rotation.rotator(), nrel.scale3d)   # Maßstab wie das Modell
+            meshes.append(m.get_editor_property("static_mesh"))
+            normal.append(nrel)
+            halten.append(hrel)
+    wz = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshWerkzeug")
+    cdo = unreal.get_default_object(wz.generated_class())
+    cdo.set_editor_property("GriffMeshes", meshes)
+    cdo.set_editor_property("GriffNormal", normal)
+    cdo.set_editor_property("GriffHalten", halten)
+    unreal.BlueprintEditorLibrary.compile_blueprint(wz)
+    wz.modify()
+    print(TAG, "uebernehmen", out, "Halten-Griffe", len(meshes), eal.save_loaded_asset(wz, only_if_is_dirty=False))

@@ -81,7 +81,11 @@ if (STEPS.includes("bauteil")) {
     // Task 4: Halten-Schleife (HaltenZeilen: (Art-1)*3 + 0 Start, 1 Loop, 2 Ende) und Hacken-Haltung
     ["HaltenZeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["StartDauer", "float", werte], ["LoopDauer", "float", liste],
     ["HackeHaltezeit", "float", werte], ["HaltungAnim", { class: "/Script/Engine.AnimSequence" }, werte],
-    ["Phase", "int"], ["PhaseBis", "float"], ["HaltDauer", "float"], ["HackeHaltung", "bool", { rep: "Replicated" }], ["HackeBis", "float"], ["OptikSpielt", "bool"], ["HackeHand", { class: "/Script/Engine.Actor" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
+    ["Phase", "int"], ["PhaseBis", "float"], ["HaltDauer", "float"], ["HackeHaltung", "bool", { rep: "Replicated" }], ["HackeBis", "float"], ["OptikSpielt", "bool"], ["HackeHand", { class: "/Script/Engine.Actor" }],
+    // Halten-Griff (S7even 16.10.): beim Halten Modell des Hand-Gegenstands auf die Halten-Lage (Werte: griff_sockel.py uebernehmen)
+    ["GriffMeshes", { class: "/Script/Engine.StaticMesh" }, liste], ["GriffNormal", { refPath: "/Script/CoreUObject.Transform" }, liste],
+    ["GriffHalten", { refPath: "/Script/CoreUObject.Transform" }, liste], ["HaltenGriff", "bool", { rep: "Replicated" }], ["HaltenEndBis", "float"],
+    ["GriffZustand", "bool"], ["GriffHand", { class: "/Script/Engine.Actor" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
   await tickLeeren();
@@ -121,7 +125,10 @@ if (STEPS.includes("bauteil")) {
   (bind ch ${FIG})
   (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetHaltenZeilen) (+ (* (- ${V("Art")} 1) 3) K))))
   (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
-  (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))`);
+  (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)
+  ; Halten-Griff bleibt bis zum Ende der End-Animation (Beil Wood-Chopping_End 0,83 s, Hacke Mining_Idle)
+  (if (== K 2)
+    (Variables|Default|SetHaltenEndBis (+ ${NOW} 0.9))))`);
 
   await writeFn(WZ, "HaltenStarten", [], `(fn HaltenStarten ()
   ; Beil: Zugreifen (Start), dann Schleife; Hacke: gleich Schleife. Hand-Objekt merken (Wechsel beendet die Schleife)
@@ -161,11 +168,26 @@ if (STEPS.includes("bauteil")) {
           (Variables|Default|SetPhase 0)
           (elif (== ${V("Phase")} 2)
             (State|ChangeEnergy :self ch :Value (/ (* -1.0 (* (Variables|Ash|Werkzeug|GetHiebAusdauer) Dt)) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLoopDauer) (- ${V("Art")} 1))) :Percent false))))))
+  (Variables|Default|SetHaltenGriff (or (> ${V("Phase")} 0) (< ${NOW} ${V("HaltenEndBis")})))
   ; Gesamtprüfung Befund 5: auch beim Wechsel des Hand-Gegenstands (sonst Zweihand-Spitzhacke über Schwert/Bogen)
   (if (and ${V("HackeHaltung")} (or (or (> ${NOW} ${V("HackeBis")}) (!= (Class|BPCharacterPlayer|GetUsableItemActor :self ch) ${V("HackeHand")}))
                                     (and (not aktiv) (> (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self ch)) 50.0))))
     ; Loslaufen zählt nur ohne laufenden Hieb (die Hieb-Animationen haben einen Wurzelschritt, 16.10.)
     (Variables|Default|SetHackeHaltung false)))`);
+
+  await writeFn(WZ, "GriffOptik", [], `(fn GriffOptik ()
+  ; jeder Rechner: Hand-Gegenstand wechselt oder Halten beginnt/endet -> AshMesh des Hand-Gegenstands auf Halten- bzw. normale Lage
+  (bind hand (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG}))
+  (if (or (!= hand ${V("GriffHand")}) (!= ${V("HaltenGriff")} ${V("GriffZustand")}))
+    (Variables|Default|SetGriffHand hand)
+    (Variables|Default|SetGriffZustand ${V("HaltenGriff")})
+    (for c (Actor|GetComponentsbyClass :self hand :ComponentClass "/Script/Engine.StaticMeshComponent")
+      (bind sm (Utilities|Casting|CastToStaticMeshComponent :Object c)
+        (:then
+          (bind i (Utilities|Array|FindItem (Variables|Ash|Werkzeug|GetGriffMeshes) (Class|StaticMeshComponent|GetStaticMesh :self sm)))
+          (if (>= i 0)
+            (Transformation|SetRelativeTransform :self sm :NewTransform (select ${V("HaltenGriff")} (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetGriffHalten) i) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetGriffNormal) i)))))
+        (:CastFailed)))))`);
 
   await writeFn(WZ, "HaltungOptik", [], `(fn HaltungOptik ()
   ; jeder Rechner: Zweihand-Haltung der Spitzhacke als Oberkörper-Schleife (Kanal UpperBody), solange kein Hieb läuft
@@ -252,6 +274,7 @@ if (STEPS.includes("bauteil")) {
 (event EventTick (DeltaSeconds)
   ; 16.10.: „Verbinden“ löste der DSL auf AC_AshKampf auf, IsValid ist ein Makro mit Zweigen (Tick lief nie) -> eigener Name, keine Abfrage
   (CallFunction|HaltungOptik)
+  (CallFunction|GriffOptik)
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|WerkzeugTick :Dt DeltaSeconds)${(await graphNames(WZ)).includes("HaeutenTick") ? "\n    (CallFunction|HaeutenTick)" : ""}))` });
   if ((await graphNames(WZ)).includes("Verbinden")) await call("remove_function_graph", { blueprint: { refPath: WZ }, graph_name: "Verbinden" });   // alter Name vom 16.10.
