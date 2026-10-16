@@ -1,7 +1,11 @@
 # Paket 5 Schritt 2: Ernte-Objekte als Kinder der ESRPG-Klassen unter /Game/Ash/Items/Resources.
 # Wiederholbar: vorhandene Blueprints werden nur mit den Werten unten überschrieben.
 # Beute-Listen stehen in Tools/ash_tables/ash_loot_slice.csv (DT_LootLists). Meshes aus MGE (Vendor) bzw. ESRPG.
+# Aufruf mit Namen (z. B. "create_resources.py BP_AshCollectable_Branch_A BP_AshCollectable_Branch_B") = nur diese Blueprints;
+# ohne Namen alle – Vorsicht: setzt dann auch Fichte/Eiche auf die Werte unten zurück (baum_setup.py werte danach neu laufen lassen).
+import sys
 import unreal
+NUR = [a for a in sys.argv[1:] if not a.endswith(".py")]
 
 DEST = "/Game/Ash/Items/Resources"
 IO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/"
@@ -56,7 +60,16 @@ SPECS = [
     ("BP_AshCollectable_Berry", IO + "Collectable/BP_Collectable_Base",
      herb("/Game/EasySurvivalRPG/Meshes/Props/Farming/SM_Pepper_Stage_3", "Ash_Berries",
           collected="/Game/EasySurvivalRPG/Meshes/Props/Farming/SM_Pepper_Stage_3_Collected", respawn=900.0)),
+] + [
+    # Äste als Sammelgut (17.10., holzteile-brief.md §1): MGE-Megascans WoodBranch A–C, E = aufheben -> Ash_Stick 1–2 (Beute Ash_Branch),
+    # Ast verschwindet (kein CollectedMesh), Nachwachsen wie die Kräuter
+    (f"BP_AshCollectable_Branch_{x}", IO + "Collectable/BP_Collectable_Base",
+     herb(V + f"Megascans/3D_Assets/WoodBranch{x}/SM_WoodBranch{x}", "Ash_Branch")) for x in "ABC"
 ]
+if NUR:
+    SPECS = [s for s in SPECS if s[0] in NUR]
+    if len(SPECS) != len(NUR):
+        raise RuntimeError(f"ASH-RES: unbekannte Namen {sorted(set(NUR) - {s[0] for s in SPECS})}")
 
 for name, parent_path, props in SPECS:
     bp = unreal.load_asset(f"{DEST}/{name}")

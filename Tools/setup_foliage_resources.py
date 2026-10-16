@@ -16,6 +16,9 @@
 #            Wind/Ausblenden wie oben; Abschlusszeile ASH-FOLRES PASSED/FAILED
 #   wind     (16.10.) nur Foliage-Typ-Einstellungen + Wind-Grenze der Baum-BPs neu setzen (z. B. nach Änderung von WIND_BIS_CM)
 #   buche_rt (16.10.) leichteres Ray-Tracing-Ersatzmodell für die vier Buchen (nur Einstellung am Vendor-Modell, siehe BUCHE_RT)
+#   holz     (17.10., holzteile-brief.md) nur Äste (Sammelobjekte) und Totholz: Tausch-Teil + Foliage-Typ je Eintrag in HOLZ; Äste blenden
+#            wie die Kräuter bei 60–80 m aus, Totholz ohne Wind (World Position Offset aus) und dünn gesät (TOTHOLZ_DICHTE).
+#            Vorher: create_resources.py BP_AshCollectable_Branch_A/B/C und holzteile_setup.py totholz (Blueprints).
 # Mehrfach ausführbar.
 import sys
 import unreal
@@ -44,6 +47,13 @@ PLAN = [
     ("Nettle", "BP_AshCollectable_Herb_Nettle", "collect", "FT_Flowers_001"),
     ("Yarrow", "BP_AshCollectable_Herb_Yarrow", "collect", "FT_Flowers_001"),
 ] + [(f"Spruce_{e}", f"BP_AshTree_Spruce_{e}", "tree", "FT_Palm_001") for e in FICHTEN_NEU]
+# Äste und Totholz (17.10.): Art "deadwood" = Baum-Tauschteil (Totholz ist ein Kind von BP_AshTree_Base), Foliage-Typ FT_AshDeadwood_<Name>
+TOTHOLZ = ("FallenFir", "FallenPine", "CherryTrunk01", "CherryTrunk02")
+HOLZ = [(f"Branch_{x}", f"BP_AshCollectable_Branch_{x}", "collect", "FT_Flowers_001") for x in "ABC"] + [
+    (f"Deadwood_{n}", f"BP_AshDeadwood_{n}", "deadwood", "FT_Palm_001") for n in TOTHOLZ]
+PLAN += HOLZ
+AST_AUSBLENDEN_CM = (6000, 8000)                       # wie die Kräuter (fix_foliage_cull.py)
+TOTHOLZ_DICHTE = 0.1                                   # liegende Stämme je 10 x 10 m beim Malen (Fichte 1,0)
 # Foliage-Typen der Bäume (S7even 16.10. nach der dritten Waldtest-Messung, docs/analysis/2026-10-16-waldtest.md):
 DICHTE_BASIS = 1.0                                     # Fichte = Grundwert (Bäume je 10 x 10 m beim Malen)
 DICHTE_ANTEIL = {"Oak": 0.5, "Beech": 0.5, "Spruce": 1.0}   # Eiche und Buche halb so dicht wie Fichte; andere Typen bleiben, wie sie sind
@@ -105,37 +115,49 @@ def teil_fichten_neu():
     print("ASH-FOLRES Fichten gespeichert", out)
 
 
-def teil_plan(nur_baeume):
+def teil_plan(nur_baeume, plan=PLAN):
     saved = []
-    for name, harvest, kind, template in PLAN:
+    for name, harvest, kind, template in plan:
         if nur_baeume and kind != "tree":
             continue
         harvest_bp = unreal.load_asset(f"{RES}/{harvest}")
+        if not harvest_bp and (name, harvest, kind, template) in HOLZ:
+            print("ASH-FOLRES übersprungen (Blueprint fehlt noch)", harvest)
+            continue
+        baum = kind in ("tree", "deadwood")
         # Tausch-Teil
-        parent = f"{IC}/BP_InstancedComponent_Tree_Base" if kind == "tree" else f"{IC}/BP_InstancedComponent_Collectable"
+        parent = f"{IC}/BP_InstancedComponent_Tree_Base" if baum else f"{IC}/BP_InstancedComponent_Collectable"
         ic_bp = child_bp(f"{RES}/BP_AshInstanced_{name}", parent)
         ic_cdo = unreal.get_default_object(ic_bp.generated_class())
-        ic_cdo.set_editor_property("TreeClass" if kind == "tree" else "CollectableActorClass", harvest_bp.generated_class())
+        ic_cdo.set_editor_property("TreeClass" if baum else "CollectableActorClass", harvest_bp.generated_class())
         ic_cdo.set_editor_property("SpawnOnServerOnly", True)
         unreal.BlueprintEditorLibrary.compile_blueprint(ic_bp)
         # Standardobjekt erst jetzt holen: das Kompilieren des Tausch-Teils (verweist auf den Ernte-Blueprint) erneuert es,
         # ein vorher geholtes Objekt ist danach veraltet und Änderungen daran gehen verloren (02.10. so passiert)
         harvest_cdo = unreal.get_default_object(harvest_bp.generated_class())
         # Foliage-Typ als Kopie der ESRPG-Vorlage
-        ft_path = f"{RES}/FT_Ash{'Tree' if kind == 'tree' else 'Collectable'}_{name}"
+        ft_path = f"{RES}/FT_Ash{ {'tree': 'Tree_', 'collect': 'Collectable_', 'deadwood': ''}[kind]}{name}"   # Totholz: FT_AshDeadwood_<Name>
         if not eal.does_asset_exist(ft_path):
             eal.duplicate_asset(f"{FT}/{template}", ft_path)
             print("ASH-FOLRES angelegt", ft_path)
         ft = unreal.load_asset(ft_path)
         ft.set_editor_property("mesh", harvest_cdo.get_editor_property("DefaultMesh"))
         ft.set_editor_property("component_class", ic_bp.generated_class())
+        if (name, harvest, kind, template) in HOLZ:   # Äste/Totholz (17.10.)
+            cull = unreal.Int32Interval()
+            cull.min, cull.max = AST_AUSBLENDEN_CM if kind == "collect" else (0, 0)
+            ft.set_editor_property("cull_distance", cull)
+            if kind == "deadwood":
+                ft.set_editor_property("evaluate_world_position_offset", False)
+                ft.set_editor_property("density", TOTHOLZ_DICHTE)
         # Ernte-Blueprint zeigt zurück auf das Tausch-Teil
         harvest_cdo.set_editor_property("InstancedComponentClass", ic_bp.generated_class())
         unreal.BlueprintEditorLibrary.compile_blueprint(harvest_bp)
         for a in (ic_bp, ft, harvest_bp):
             saved.append(save(a))
         print("ASH-FOLRES", name, "Modell", ft.get_editor_property("mesh").get_name(), "Bauteil", ft.get_editor_property("component_class").get_name(),
-              "Baum-Klasse", ic_cdo.get_editor_property("TreeClass" if kind == "tree" else "CollectableActorClass").get_name())
+              "Baum-Klasse", ic_cdo.get_editor_property("TreeClass" if baum else "CollectableActorClass").get_name(),
+              "Ausblenden", ft.get_editor_property("cull_distance"), "Wind", ft.get_editor_property("evaluate_world_position_offset"), "Dichte", ft.get_editor_property("density"))
         print("ASH-FOLRES", name, "Ernte-Blueprint -> Tausch-Teil", unreal.get_default_object(harvest_bp.generated_class()).get_editor_property("InstancedComponentClass"))
     print("ASH-FOLRES gespeichert", saved)
 
@@ -242,6 +264,8 @@ if TEIL == "pruefen":
     teil_pruefen()
 elif TEIL == "buche_rt":
     teil_buche_rt()
+elif TEIL == "holz":
+    teil_plan(False, HOLZ)
 elif TEIL == "wind":
     teil_baum_typen()
     teil_baum_wind()
@@ -251,4 +275,4 @@ elif TEIL in ("alle", "baeume"):
     teil_baum_typen()
     teil_baum_wind()
 else:
-    raise RuntimeError(f"ASH-FOLRES: unbekannter Teil {TEIL} (alle | baeume | wind | pruefen | buche_rt)")
+    raise RuntimeError(f"ASH-FOLRES: unbekannter Teil {TEIL} (alle | baeume | wind | pruefen | buche_rt | holz)")

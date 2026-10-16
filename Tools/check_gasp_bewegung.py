@@ -5849,6 +5849,215 @@ if PART == "baum_bilder_bew":
              (22.5, None)]
 
 
+# ---- Holzteile (holzteile-brief.md, 17.10.): Äste sammeln, Holz am Boden, Totholz. Testobjekte erzeugt BP_AshDebugSpawner zur Laufzeit
+# (DebugSpawnHolz: 0–2 Ast A–C, 3 Totholz Tanne, 4 Totholz Kiefer; DebugBeute: Beute-Liste am Ort) – L_AshTests bleibt unverändert.
+HZ_LOOT = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists"
+HZ_HOLZ = {"Component_Wood": "SM_AshHolz_Weich", "Ash_Wood_Oak": "SM_AshHolz_Hart", "Ash_Wood_Ash": "SM_AshHolz_Esche"}
+
+
+def hz_spawner():
+    return next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if a.get_class().get_name() == "BP_AshDebugSpawner_C")
+
+
+def hz_boden(x, y):
+    # Bodenhöhe unter (x, y): Strahl von 5 m über dem Spieler senkrecht nach unten (Kanal Sicht)
+    p = pawn()
+    z = p.get_actor_location().z
+    hit = unreal.SystemLibrary.line_trace_single(world(), unreal.Vector(x, y, z + 500.0), unreal.Vector(x, y, z - 1000.0), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
+    t = hit.to_tuple() if hit else None
+    return t[4].z if t and t[0] else z - 90.0
+
+
+def hz_spawn(which, dx, dy, yaw=0.0):
+    p = pawn().get_actor_location()
+    r = hz_spawner().call_method("DebugSpawnHolz", (which, unreal.Vector(p.x + dx, p.y + dy, hz_boden(p.x + dx, p.y + dy) + 2.0), yaw))
+    return r[0] if isinstance(r, tuple) else r
+
+
+def hz_mesh(a):
+    return next((c for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "StaticMesh"), None)
+
+
+def hz_items():
+    return list(unreal.GameplayStatics.get_all_actors_of_class(world(), BP_ITEM))
+
+
+# Äste: drei Äste 1,5 m vor dem Spieler, je E (TryInteract wie haeuten_bew) -> 1–2 Stöcke ins Inventar, Ast weg (kein Modell mehr)
+def ast_vor():
+    st["ast"] = [hz_spawn(i, 150.0, (i - 1) * 120.0, 30.0 * i) for i in range(3)]
+    st["ast_inv"] = [inv_zahl("Ash_Stick")]
+    for a in st["ast"]:
+        sm = hz_mesh(a)
+        m = sm.get_editor_property("static_mesh") if sm else None
+        print(f"{TAG} Ast {a.get_class().get_name()}: Modell {m.get_name() if m else None}, sichtbar {sm.is_visible() if sm else None}, Kollision {sm.get_collision_profile_name() if sm else None}")
+        if not m or "WoodBranch" not in m.get_name():
+            err(f"{a.get_class().get_name()}: kein Ast-Modell ({m})")
+
+
+def ast_e(i):
+    def fn():
+        st["ast"][i].call_method("TryInteract_BPI", (True, unreal.GameplayStatics.get_player_controller(world(), 0)))
+        st["ast_inv"].append(inv_zahl("Ash_Stick"))
+    return fn
+
+
+def ast_end():
+    inv = st["ast_inv"]
+    je = [inv[i + 1] - inv[i] for i in range(len(inv) - 1)]
+    print(f"{TAG} Stöcke im Inventar {inv} -> je Ast {je}")
+    for a, n in zip(st["ast"], je):
+        sm = hz_mesh(a)
+        m = sm.get_editor_property("static_mesh") if sm else None
+        print(f"{TAG} {a.get_class().get_name()}: gesammelt {a.get_editor_property('Collected')}, Modell danach {m.get_name() if m else None}")
+        if not 1 <= n <= 2:
+            err(f"{a.get_class().get_name()}: {n} Stöcke, erwartet 1–2")
+        if not a.get_editor_property("Collected") or m:
+            err(f"{a.get_class().get_name()}: Ast nach E nicht weg")
+
+
+if PART == "ast_sammeln_bew":
+    STEPS = [(6.0, setup), (6.5, ast_vor), (7.5, ast_e(0)), (8.0, ast_e(1)), (8.5, ast_e(2)), (9.5, ast_end), (9.8, None)]
+
+
+# Holz am Boden: Beute Ash_Debug_Holzarten (je 1 Weichholz, Hartholz, Eschenholz) 2 m vor dem Spieler auswerfen -> jedes zeigt sein
+# Scheit-Modell (DT_Items „Drop“), Farben verschieden: hell (Weichholz) > mittel (Esche) > dunkel (Hartholz)
+def hb_werfen():
+    p = pawn().get_actor_location()
+    st["hb_vorher"] = {it.get_name() for it in hz_items()}
+    h = unreal.DataTableRowHandle(data_table=unreal.load_asset(HZ_LOOT), row_name="Ash_Debug_Holzarten")
+    hz_spawner().call_method("DebugBeute", (h, unreal.Vector(p.x + 200.0, p.y, hz_boden(p.x + 200.0, p.y) + 30.0)))
+
+
+def hb_pruef():
+    neu = [it for it in hz_items() if it.get_name() not in st["hb_vorher"]]
+    hell = {}
+    for it in neu:
+        row = str(it.get_editor_property("ItemHandle").row_name)
+        sm = hz_mesh(it)
+        m = sm.get_editor_property("static_mesh") if sm else None
+        mi = sm.get_material(0) if sm else None
+        try:
+            c = unreal.MaterialEditingLibrary.get_material_instance_vector_parameter_value(mi, "_Color")
+        except Exception:
+            c = None
+        print(f"{TAG} Boden {row}: Modell {m.get_name() if m else None}, Material {mi.get_name() if mi else None}, Farbe {c}")
+        if row in HZ_HOLZ:
+            if not m or m.get_name() != HZ_HOLZ[row]:
+                err(f"{row}: Boden-Modell {m.get_name() if m else None}, erwartet {HZ_HOLZ[row]}")
+            hell[row] = (c.r + c.g + c.b) if c else None
+    if sorted(hell) != sorted(HZ_HOLZ):
+        return err(f"nicht alle Holzarten am Boden: {sorted(hell)}")
+    print(f"{TAG} Helligkeit (Summe der Farbfaktoren): {hell}")
+    if None in hell.values() or not hell["Component_Wood"] > hell["Ash_Wood_Ash"] > hell["Ash_Wood_Oak"]:
+        err(f"Farben nicht hell > mittel > dunkel: {hell}")
+
+
+if PART == "holz_boden_bew":
+    STEPS = [(6.0, setup), (6.5, hb_werfen), (8.5, hb_pruef), (9.0, None)]
+
+
+# Totholz: Tanne (3 Stücke) quer vor dem Spieler, Kiefer (2) daneben. Zwei echte Steinbeil-Hiebe an der Tanne (Strahl trifft den
+# liegenden Stamm), dann beide per HitTree ganz zerlegen (60 Schaden je Aufruf = ein Stück) -> je Stück Weichholz am Boden, Stamm weg.
+# Wiederkehr verkürzt (RespawnTime 8 s, PruefTakt 1 s): Spieler daneben -> nach 11 s nichts; Spieler weg (100 m hoch) -> Totholz wieder
+# da (alle Stücke, sichtbar, Kollision, nicht angefangen), Holz-Reste verschwunden.
+def th_zustand(a):
+    sm = hz_mesh(a)
+    return {"RestStuecke": a.get_editor_property("RestStuecke"), "Stuecke": a.get_editor_property("Stuecke"), "StueckLeben": round(float(a.get_editor_property("StueckLeben")), 1),
+            "Destructed": bool(a.get_editor_property("Destructed")), "Liegt": bool(a.get_editor_property("Liegt")),
+            "Mesh": sm.get_editor_property("static_mesh").get_name() if sm and sm.get_editor_property("static_mesh") else None,
+            "Sichtbar": bool(sm and sm.is_visible()), "Kollision": bool(sm and sm.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION),
+            "Stamm": bool(bf_stamm(a) and bf_stamm(a).is_visible())}
+
+
+def th_vor():
+    for f in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.InstancedFoliageActor):
+        f.set_actor_enable_collision(False)
+    st["th"] = {"Tanne": hz_spawn(3, 300.0, 0.0, 90.0), "Kiefer": hz_spawn(4, 300.0, -900.0, 90.0)}
+    for n, a in st["th"].items():
+        z = th_zustand(a)
+        print(f"{TAG} Totholz {n} ({a.get_class().get_name()}) bei {a.get_actor_location()}: {z}")
+        soll = 3 if n == "Tanne" else 2
+        if z["Stuecke"] != soll or z["RestStuecke"] != soll or not z["Sichtbar"] or not z["Kollision"] or z["Stamm"] or not z["Liegt"] or z["Destructed"]:
+            err(f"{n}: Startzustand falsch (erwartet {soll} Stücke, liegt sichtbar mit Kollision, kein zweiter Stamm)")
+        a.set_editor_property("PruefTakt", 1.0)
+        a.call_method("AshPruefRespawnTime", (8.0,))
+
+
+def th_stand():
+    # Spieler 1,3 m vor der Mitte der Tanne (Modell entlang X, um 90° gedreht -> liegt in Y-Richtung), Blick schräg nach unten
+    a, p = st["th"]["Tanne"], pawn()
+    mn, mx = hz_mesh(a).get_local_bounds()
+    mitte = a.get_actor_transform().transform_location(unreal.Vector((mn.x + mx.x) * 0.5, 0.0, 0.0))
+    p.set_actor_location(unreal.Vector(mitte.x - 130.0, mitte.y, p.get_actor_location().z), False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=-45.0, yaw=0.0))
+    p.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0), False)
+    p.call_method("ChangeEnergy", (1000.0, False))
+    st.setdefault("th_leben", []).append(th_zustand(a)["StueckLeben"])
+
+
+def th_hieb():
+    th_stand()
+    swing()
+
+
+def th_hieb_end():
+    a = st["th"]["Tanne"]
+    leben = st["th_leben"]
+    print(f"{TAG} Tanne: StueckLeben vor/zwischen/nach den echten Hieben {leben}, Strahl {zl_strahl('Tanne')}")
+    if leben[-1] >= leben[0]:
+        err("Tanne: echte Beil-Hiebe treffen das Totholz nicht (StueckLeben unverändert)")
+
+
+def th_zerlegen(n):
+    def fn():
+        a, folge = st["th"][n], []
+        st.setdefault("th_vorher", {it.get_name() for it in hz_items()})
+        for _ in range(4):
+            z = th_zustand(a)
+            if z["RestStuecke"] < 1:
+                break
+            holz = zl_holz_boden("Component_Wood")
+            a.call_method("HitTree", (a.get_actor_location() + unreal.Vector(0.0, 0.0, 40.0), 60.0, pawn().get_controller()))
+            folge.append((z["RestStuecke"], zl_holz_boden("Component_Wood") - holz))
+        z = th_zustand(a)
+        print(f"{TAG} {n} zerlegt: (RestStuecke vorher, neues Weichholz am Boden) {folge}, danach {z}")
+        if [f[0] for f in folge] != list(range(z["Stuecke"], 0, -1)) or any(f[1] < 2 for f in folge):
+            err(f"{n}: Stücke {folge}, erwartet {z['Stuecke']} -> 0 mit je ≥ 2 Weichholz")
+        if z["RestStuecke"] != 0 or z["Sichtbar"] or z["Kollision"] or not z["Destructed"]:
+            err(f"{n}: nach dem letzten Stück noch da/kollidierend oder nicht angefangen ({z})")
+    return fn
+
+
+def th_reste():
+    st["th_reste"] = [it for it in hz_items() if it.get_name() not in st.get("th_vorher", set())]
+    print(f"{TAG} Holz-Reste am Boden: {len(st['th_reste'])}, DestroyItem-Timer aktiv {sum(unreal.SystemLibrary.is_timer_active(it, 'DestroyItem') for it in st['th_reste'])}")
+
+
+def th_pruef(label, wieder):
+    def fn():
+        da = [it for it in st.get("th_reste", []) if rs_lebt(it)]
+        for n, a in st["th"].items():
+            z = th_zustand(a) if rs_lebt(a) else None
+            print(f"{TAG} {n} {label}: {z}, Reste noch da {len(da)}/{len(st.get('th_reste', []))}")
+            if z is None:
+                err(f"{n} {label}: Actor weg")
+            elif wieder and (z["RestStuecke"] != z["Stuecke"] or not z["Sichtbar"] or not z["Kollision"] or z["Destructed"] or z["Mesh"] != a.get_editor_property("DefaultMesh").get_name()):
+                err(f"{n} {label}: Totholz nicht wieder da")
+            elif not wieder and (z["RestStuecke"] != 0 or z["Sichtbar"]):
+                err(f"{n} {label}: Totholz zu früh wieder da")
+        if wieder and da:
+            err(f"{label}: {len(da)} Holz-Reste nicht mit der Wiederkehr verschwunden")
+        if not wieder and len(da) < len(st.get("th_reste", [])):
+            err(f"{label}: Holz-Reste schon weg ({len(da)}/{len(st.get('th_reste', []))})")
+    return fn
+
+
+if PART == "totholz_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (7.0, th_vor), (8.5, th_hieb), (8.65, swing_release), (10.9, th_hieb), (11.05, swing_release),
+             (13.3, th_stand), (13.4, th_hieb_end), (13.6, th_zerlegen("Tanne")), (13.8, th_zerlegen("Kiefer")), (14.0, th_reste),
+             (25.0, th_pruef("Spieler daneben, 11 s", False)), (25.2, nw_fern), (30.0, th_pruef("Spieler weg, 5 s", True)), (30.4, None)]
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()

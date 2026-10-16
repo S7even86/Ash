@@ -273,3 +273,10 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 | `Vendor/HumanVocalizations` (7 Stimmen, 1034 Laute: Anstrengung, Schmerz, Tod, Atmen …) | Fab-Bibliothek S7even, Lager 15.10. | ✅ Fab-Standardlizenz (laut S7even in der Bibliothek) | Liste A4 Stimme (15.10.) |
 | `Vendor/Wary_NPC_Guards_Male` (45 englische Wachen-Rufe) | Fab (steht im Fab-Export 06.10.), Lager 15.10. | ✅ Fab-Standardlizenz | noch unbenutzt (Banditen-Rufe später) |
 | `Vendor/Free100Animations` (UE5-Mannequin + 100 Handlungs-Animationen) | ZIP `Downloads/Free100Animations.zip` (S7even 14.10., UE-5.8-Projekt); Quelle: YouTube-Kanal „Smartphone Poly“, eigene Mocap-Aufnahmen, frei verteilt – Download https://drive.google.com/file/d/1GUjf3mOJFUsqgvegQhdpgup9Axh5Ne3W/view | ✅ laut S7even 15.10. sauber (Download-Seite/Bedingungen als Beleg aufheben) | Überlebens-/Alltags-Handlungen, Zauber |
+
+## Nachtrag 17.10.2026 (Holzteile: Holz am Boden, Totholz)
+
+| Ordner in Ash | Titel / Quelle | Lizenz | Zweck |
+|---|---|---|---|
+| `Vendor/B3D/Models/FirewoodBCP01` + `Vendor/B3D/_Shared_Assets/Material` (4 Scheite, 1 Material-Instanz, 3 Texturen 4K; Grundmaterial `M_B3D_Base`) | „Black Cherry Firewood Pieces 01“ (Hersteller-Ordner B3D), aus dem Lager `/Game/B3D/…` am 17.10. kopiert, im Editor nach `Vendor/` verschoben | Fab-Bibliothek S7even – Lizenz vor Release klären | Holz am Boden: `SM_AshHolz_Weich/Hart/Esche` (Kopien der Scheite 01–03 mit eigener Farbe) |
+| `Vendor/BlackCherryBrokenTrunks01/2_Low` (2 Stammstücke LOW, 1 Material, 3 Texturen) | „Black Cherry Broken Trunks 01“, aus dem Lager am 17.10. kopiert, nach `Vendor/` verschoben | Fab-Bibliothek S7even – Lizenz vor Release klären | Totholz `BP_AshDeadwood_CherryTrunk01/02` |
