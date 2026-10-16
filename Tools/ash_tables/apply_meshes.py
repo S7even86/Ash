@@ -9,6 +9,7 @@
 #            seit 10.10. Tools/setup_item_bps.py), die Hand-Zeile behält SkeletalMesh der Vorlage, StaticMesh leer, Transform neutral.
 #   leeres usable = nur Drop.
 # Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_meshes.py [--dry] [--check]"
+#   --nur-drop: nur den Eintrag "Drop" setzen (Hand-Modell steht im Gegenstands-BP)
 #   --dry: zeigt je Zeile, was sich ändern würde, spielt nichts ein.
 #   --check: prüft nur, dass die Live-Tabellen dem CSV entsprechen (Modelle existieren, Drop/Usable/Handle gesetzt, Ash_U_-Zeilen da)
 #            und meldet ASH-MESHCHECK PASSED/FAILED.
@@ -24,6 +25,7 @@ exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH apply_meshes: Play läuft")
 dry, check = "--dry" in sys.argv, "--check" in sys.argv
+nur_drop = "--nur-drop" in sys.argv   # nur das Bodenmodell (16.10. Stiel-Modelle): Usable, Handles und Hand-Zeilen bleiben, wie sie live sind
 if "--noguard" in sys.argv:   # RED-Probe: Schutz in item_row aus, die Slice-Prüfung muss dann rot werden
     MESH_ROWS = set()
 USABLE_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.DT_UsableItems'"
@@ -122,7 +124,7 @@ for m in plan:
     old = items.before[m["row"]]
     row = dict(items.rows[m["row"]])
     row["StaticMeshes"] = set_mesh(row["StaticMeshes"], "Drop", m["drop"])
-    if m["usable"]:
+    if m["usable"] and not nur_drop:
         row["StaticMeshes"] = set_mesh(row["StaticMeshes"], "Usable", m["usable"])
         uname = "Ash_U_" + m["row"]
         row["Handles"] = set_handle(row["Handles"], "Usable", USABLE_REF, uname)
