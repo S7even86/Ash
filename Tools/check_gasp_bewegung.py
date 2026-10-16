@@ -4830,6 +4830,69 @@ if PART == "baum_mess_bew":
     STEPS.sort(key=lambda x: x[0])
 
 
+# ---- Bäume fällen Task 1: Kerbe wächst je Hieb, Decal sichtbar, Baum zittert kurz und steht danach wieder still
+def baum_stamm(b):
+    return next(c for c in b.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "StaticMesh")
+
+
+def baum_kerbe_probe():
+    b = baum("Ash_Test_Eiche")
+    r = baum_stamm(b).get_editor_property("relative_rotation")
+    kerbe = next((c for c in b.get_components_by_class(unreal.DecalComponent) if c.get_name() == "Kerbe"), None)
+    st.setdefault("bk", []).append((unreal.GameplayStatics.get_time_seconds(world()), float(b.get_editor_property("Durability")), float(b.get_editor_property("MaxDurability")),
+                                    int(b.get_editor_property("KerbeStufe")), int(b.get_editor_property("KerbeStufen")), bool(kerbe and kerbe.is_visible()),
+                                    max(abs(r.pitch), abs(r.roll)), float(b.get_editor_property("KerbeYaw"))))
+
+
+def baum_kerbe_end():
+    import math
+    bk = st.pop("bk", [])
+    treffer = [i for i in range(1, len(bk)) if bk[i][1] < bk[i - 1][1] - 0.01]
+    print(f"{TAG} Kerbe: {len(treffer)} Treffer bei Proben {treffer} (Proben {len(bk)}), KerbeYaw {bk[-1][7] if bk else None}")
+    if len(treffer) < 6:
+        err(f"nur {len(treffer)} wirksame Hiebe statt 6")
+    alt = 0
+    for n, i in enumerate(treffer[:6]):
+        t0 = bk[i][0]
+        nach = [x for x in bk if t0 <= x[0] <= t0 + 0.35]
+        spaeter = next((x for x in bk if x[0] >= t0 + 1.0), None)
+        x = next((y for y in bk if y[0] >= t0 + 0.2), bk[i])   # 0,2 s nach dem Treffer (Wiederholung/OnRep durch)
+        _, leben, maxl, stufe, stufen, sichtbar = x[:6]
+        soll = min(stufen, math.ceil((1.0 - leben / maxl) * stufen))
+        zittern = max(y[6] for y in nach)
+        print(f"{TAG} Hieb {n + 1}: Leben {leben:.1f}/{maxl:g}, KerbeStufe {stufe} (Soll {soll}), Kerbe sichtbar {sichtbar}, Zittern max {zittern:.2f}° in 0,35 s, "
+              f"nach 1 s {spaeter[6] if spaeter else None}")
+        if stufe != soll or stufe < 1 or stufe < alt:
+            err(f"Hieb {n + 1}: KerbeStufe {stufe}, Soll {soll} (vorher {alt})")
+        if not sichtbar:
+            err(f"Hieb {n + 1}: Kerbe-Decal nicht sichtbar")
+        if zittern <= 0.3:
+            err(f"Hieb {n + 1}: Baum zittert nicht (max {zittern:.2f}°)")
+        if spaeter is None or spaeter[6] > 0.05:
+            err(f"Hieb {n + 1}: Baum steht nach 1 s nicht wieder still ({spaeter[6] if spaeter else 'keine Probe'})")
+        alt = stufe
+    # Eiche 225 Leben, ~16,5 je Hieb: Stufe 2 ab dem 4. Hieb – die Kerbe muss in 6 Hieben sichtbar tiefer werden
+    if alt < 2:
+        err(f"Kerbe wächst nicht: nach 6 Hieben Stufe {alt}")
+    if bk and abs(((bk[-1][7] + 180.0) % 360.0) - 180.0) > 10.0:
+        err(f"KerbeYaw {bk[-1][7]:.1f}°, erwartet ≈ 0° (Schläger steht in −X vor dem Stamm)")
+
+
+def baum_kerbe_blick():
+    # Kontrollbild der Kerbe: Ich-Sicht, 2,2 m vor dem Stamm, Blick schräg nach unten auf 60 cm Höhe
+    fp(True)()
+    p, tl = pawn(), baum("Ash_Test_Eiche").get_actor_location()
+    p.set_actor_location(unreal.Vector(tl.x - 220.0, tl.y + 40.0, p.get_actor_location().z), False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=-22.0, yaw=-8.0))
+
+
+if PART == "baum_kerbe_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche"))] + \
+            [(t, f) for i in range(6) for t, f in ((8.5 + i * 2.4, baum_hieb), (8.65 + i * 2.4, baum_los))] + \
+            [(8.4 + i * 0.05, baum_kerbe_probe) for i in range(320)] + [(22.6, baum_kerbe_blick), (23.4, nah_schuss), (24.6, baum_kerbe_end), (24.9, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()

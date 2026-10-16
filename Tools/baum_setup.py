@@ -1,7 +1,11 @@
 """Bäume fällen (Plan docs/superpowers/plans/2026-10-16-baeume-faellen.md), Python-Schritte im Ash-Editor (kein Play).
 Aufruf: ue_remote.py "G:/Game/Tools/baum_setup.py <teil>" --project Ash
 Teile: lesen (nur lesen: Vorgabewerte von BP_Tree_Base, BP_AshTree_Oak und dem Test-Baum Ash_Test_Eiche, Beute-Zeilen Ash_Tree_Oak_*, Boden-Gegenstand BP_Item)
-Folgeteile (später): basis, werte, speichern.
+      kerbe_material (Task 1: T_Timbers_BC/_N aus LakeTown nach Baum/ kopieren, Decal-Material M_AshKerbe + Instanz MI_AshKerbe)
+      basis (Task 1: BP_AshTree_Base als Kind von BP_Tree_Base mit Decal-Bauteil „Kerbe“ (MI_AshKerbe) an StaticMesh und HitTree-Override; alle BP_AshTree_* darauf umhängen)
+      werte (Task 1, NACH add_baum.mjs kerbe: Vorgaben Kerbe/Zittern/Blätter an jedem Baum, Leben je Baum nach Größe)
+      speichern (genau die Assets dieses Plans: BP_AshTree_Base, BP_AshTree_*, Ordner Baum/ – nie L_AshTests/Spielfigur/AC_AshWerkzeug)
+Reihenfolge Task 1: kerbe_material -> basis -> node Tools/add_baum.mjs kerbe -> ash_rpc.mjs BaumHiebFx --multicast -> werte -> speichern
 Signaturen/Abläufe der ESRPG-Klasse: .superpowers/sdd/2026-10-16-baeume-faellen/esrpg-baum.md"""
 import json
 import sys
@@ -46,9 +50,238 @@ def teil_lesen():
           ["Amount", "SimulatePhysics", "DestroyTime", "CanDecay", "DecayTickTime"], "BP_Item.")
 
 
+# ---- Task 1: BP_AshTree_Base + Kerbe/Zittern/Blätter
+eal = unreal.EditorAssetLibrary
+ML = unreal.MaterialEditingLibrary
+RES = "/Game/Ash/Items/Resources"
+BAUM = f"{RES}/Baum"
+BASE = f"{RES}/BP_AshTree_Base"
+TREE_BASE = ESRPG + "InteractionObjects/Trees/BP_Tree_Base"
+M_KERBE, MI_KERBE = f"{BAUM}/M_AshKerbe", f"{BAUM}/MI_AshKerbe"
+BLAETTER = "/Game/Vendor/MedievalGameEnvironment/Effects/Leaves/NS_FallingLeaves"
+# Leben je Baumgröße = gewünschte Steinbeil-Hiebe × Holzschaden des Steinbeils (Spec §2, einstellbar; Kapitel „Schaden“ stimmt ab).
+# Größe = Höhe des Baum-Modells (DefaultMesh): unter JUNG_BIS cm junger Baum, unter MITTEL_BIS mittel, sonst groß.
+HIEBE = {"jung": 5, "mittel": 10, "gross": 15}
+JUNG_BIS, MITTEL_BIS = 1000.0, 2000.0
+# Vorgaben der Kerbe/des Zitterns (Brief Task 1)
+VORGABEN = {"KerbeStufen": 4, "KerbeHoehe": 60.0, "ZitternGrad": 1.5, "ZitternDauer": 0.6}
+
+
+def ash_baeume():
+    return sorted(a.split(".")[0] for a in eal.list_assets(RES, recursive=False) if a.split("/")[-1].startswith("BP_AshTree_") and "BP_AshTree_Base" not in a)
+
+
+def test_klassen():
+    # Klassen der Test-Bäume auf L_AshTests (Ash_Test_Eiche/_Fichte) – müssen mit umgehängt werden
+    w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    return {a.get_actor_label(): a.get_class().get_path_name().rsplit(".", 1)[0] for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor)
+            if a.get_actor_label() in ("Ash_Test_Eiche", "Ash_Test_Fichte")}
+
+
+def bp_bauteile(bp):
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    out = {}
+    for hd in sds.k2_gather_subobject_data_for_blueprint(bp):
+        d = sds.k2_find_subobject_data_from_handle(hd)
+        o = unreal.SubobjectDataBlueprintFunctionLibrary.get_associated_object(d)
+        if o is not None:
+            out.setdefault(o.get_name().replace("_GEN_VARIABLE", ""), (hd, d))
+    return out
+
+
+def vergleichswert(obj, n):
+    # Zeilen-Verweise über den Zeilennamen vergleichen (der Text einer Struktur enthält ihre Speicheradresse)
+    v = obj.get_editor_property(n)
+    return str(v.row_name) if isinstance(v, unreal.DataTableRowHandle) else str(v)
+
+
+def kerbe_vorlage(bp):
+    # Vorlage des Bauteils „Kerbe“ für genau diesen Blueprint (nie die Vorlage der Elternklasse, Lehre 07.10.)
+    c = bp_bauteile(bp).get("Kerbe")
+    return unreal.SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(c[1], bp) if c else None
+
+
+def teil_kerbe_material():
+    tex = {}
+    for n in ("T_Timbers_BC", "T_Timbers_N"):
+        if not eal.does_asset_exist(f"{BAUM}/{n}"):
+            eal.duplicate_asset(f"/Game/Vendor/LakeTown/Textures/{n}", f"{BAUM}/{n}")
+            print(TAG, "kopiert", n)
+        tex[n] = unreal.load_asset(f"{BAUM}/{n}")
+    if not eal.does_asset_exist(M_KERBE):
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("M_AshKerbe", BAUM, unreal.Material, unreal.MaterialFactoryNew())
+        print(TAG, "angelegt M_AshKerbe")
+    m = unreal.load_asset(M_KERBE)
+    ML.delete_all_material_expressions(m)
+    m.set_editor_property("material_domain", unreal.MaterialDomain.MD_DEFERRED_DECAL)
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    # DBuffer Farbe+Normal+Rauheit: 5.8 leitet die Decal-Art aus den belegten Ausgängen ab (decal_blend_mode ist veraltet)
+    E = lambda cls, x, y: ML.create_material_expression(m, cls, x, y)
+
+    def k(wert, x, y):
+        c = E(unreal.MaterialExpressionConstant, x, y)
+        c.set_editor_property("r", wert)
+        return c
+
+    def op(cls, a, b, x, y):
+        n = E(cls, x, y)
+        ML.connect_material_expressions(a, "", n, "A")
+        ML.connect_material_expressions(b, "", n, "B")
+        return n
+
+    def eins(cls, a, x, y):
+        n = E(cls, x, y)
+        ML.connect_material_expressions(a, "", n, "")
+        return n
+
+    def maske(kanal, x, y):
+        n = E(unreal.MaterialExpressionComponentMask, x, y)
+        for c in "rgba":
+            n.set_editor_property(c, c == kanal)
+        ML.connect_material_expressions(tc, "", n, "")
+        return n
+
+    # Keilform von vorn gesehen = Linse: senkrecht Dreieck keil = 1-|2V-1| (Mitte tief, oben/unten Schnittkante), zu den Seiten hin
+    # schmaler (minus 0,8·(2U-1)²) -> spitz auslaufende Kerbe; Rand weich über ×4 und saturate (Kontrollbild 16.10.: ×3-Rechteck sah wie ein Band aus)
+    tc = E(unreal.MaterialExpressionTextureCoordinate, -1600, 0)
+    # Decal-UV: R läuft entlang der Decal-Höhe (Z), G entlang der Breite (Y) – Kontrollbild 16.10. zeigte die Linse sonst hochkant
+    v, u = maske("r", -1400, 100), maske("g", -1400, -100)
+    keil = eins(unreal.MaterialExpressionOneMinus, eins(unreal.MaterialExpressionAbs, op(unreal.MaterialExpressionSubtract, op(unreal.MaterialExpressionMultiply, v, k(2.0, -1300, 200), -1200, 100), k(1.0, -1200, 200), -1100, 100), -1000, 100), -900, 100)
+    u1 = op(unreal.MaterialExpressionSubtract, op(unreal.MaterialExpressionMultiply, u, k(2.0, -1300, -200), -1200, -100), k(1.0, -1200, -200), -1100, -100)
+    quer = op(unreal.MaterialExpressionMultiply, op(unreal.MaterialExpressionMultiply, u1, u1, -1000, -100), k(0.8, -1000, -200), -900, -100)
+    form = eins(unreal.MaterialExpressionSaturate, op(unreal.MaterialExpressionMultiply, op(unreal.MaterialExpressionSubtract, keil, quer, -700, 0), k(4.0, -700, 150), -600, 0), -500, 0)
+    tiefe = E(unreal.MaterialExpressionScalarParameter, -700, 300)
+    tiefe.set_editor_property("parameter_name", "Tiefe")
+    tiefe.set_editor_property("default_value", 0.5)
+    # Deckkraft = Keil × lerp(0,6..1, Tiefe); innen dunkler (Schatten im Keil), je tiefer desto dunkler
+    deck = E(unreal.MaterialExpressionLinearInterpolate, -500, 300)
+    ML.connect_material_expressions(k(0.6, -650, 400), "", deck, "A")
+    ML.connect_material_expressions(k(1.0, -650, 460), "", deck, "B")
+    ML.connect_material_expressions(tiefe, "", deck, "Alpha")
+    ML.connect_material_property(op(unreal.MaterialExpressionMultiply, form, deck, -300, 200), "", unreal.MaterialProperty.MP_OPACITY)
+    uv = op(unreal.MaterialExpressionMultiply, tc, k(0.5, -1500, 600), -1400, 500)
+    bc = E(unreal.MaterialExpressionTextureSample, -1100, 500)
+    bc.set_editor_property("texture", tex["T_Timbers_BC"])
+    ML.connect_material_expressions(uv, "", bc, "UVs")
+    nm = E(unreal.MaterialExpressionTextureSample, -1100, 800)
+    nm.set_editor_property("texture", tex["T_Timbers_N"])
+    nm.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    ML.connect_material_expressions(uv, "", nm, "UVs")
+    dunkel = E(unreal.MaterialExpressionLinearInterpolate, -700, 600)
+    ML.connect_material_expressions(k(1.3, -850, 650), "", dunkel, "A")   # frisches Holz an den Schnittkanten heller
+    ML.connect_material_expressions(k(0.55, -850, 700), "", dunkel, "B")
+    ML.connect_material_expressions(op(unreal.MaterialExpressionMultiply, keil, tiefe, -850, 750), "", dunkel, "Alpha")
+    ML.connect_material_property(op(unreal.MaterialExpressionMultiply, bc, dunkel, -400, 500), "", unreal.MaterialProperty.MP_BASE_COLOR)
+    ML.connect_material_property(nm, "RGB", unreal.MaterialProperty.MP_NORMAL)
+    ML.connect_material_property(k(0.85, -400, 900), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    ML.delete_unused_expressions(m)   # delete_all_material_expressions liess bei jedem Neubau Reste stehen (16.10.: 64 statt 35 Knoten)
+    ML.recompile_material(m)
+    # connect_material_property scheitert still bei falschem Ausgangsnamen (16.10.: Grundfarbe fehlte) -> prüfen
+    fehlt = [p for p in ("MP_OPACITY", "MP_BASE_COLOR", "MP_NORMAL", "MP_ROUGHNESS") if not ML.get_material_property_input_node(m, getattr(unreal.MaterialProperty, p))]
+    if fehlt:
+        raise RuntimeError(f"{TAG}: M_AshKerbe ohne Eingang {fehlt}")
+    mi = unreal.load_asset(MI_KERBE) if eal.does_asset_exist(MI_KERBE) else \
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("MI_AshKerbe", BAUM, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    ML.set_material_instance_parent(mi, m)
+    ML.update_material_instance(mi)
+    print(TAG, "kerbe_material: M_AshKerbe Ausdrücke", ML.get_num_material_expressions(m), "Domäne", m.get_editor_property("material_domain"),
+          "Parameter", [str(n) for n in ML.get_scalar_parameter_names(m)], "MI-Eltern", mi.get_editor_property("parent").get_name())
+
+
+def teil_basis():
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    if not eal.does_asset_exist(BASE):
+        f = unreal.BlueprintFactory()
+        f.set_editor_property("parent_class", unreal.load_asset(TREE_BASE).generated_class())
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("BP_AshTree_Base", RES, None, f)
+        print(TAG, "angelegt", BASE)
+    base = unreal.load_asset(BASE)
+    teile = bp_bauteile(base)
+    if "Kerbe" not in teile:
+        h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=teile["StaticMesh"][0], new_class=unreal.DecalComponent, blueprint_context=base))
+        sds.rename_subobject(h, unreal.Text("Kerbe"))
+        print(TAG, "Bauteil Kerbe angelegt", fehler)
+    kv = kerbe_vorlage(base)
+    # vor dem Umhängen setzen: die Kinder übernehmen die Vorlage beim Umhängen (spätere Änderungen erreichen deren Vorlagen nicht sicher)
+    kv.set_editor_property("relative_location", unreal.Vector(0.0, 0.0, VORGABEN["KerbeHoehe"]))
+    kv.set_editor_property("decal_material", unreal.load_asset(MI_KERBE))
+    kv.set_editor_property("decal_size", unreal.Vector(35.0, 12.0, 6.0))   # AshKerbeSetzen stellt die Größe je Stufe
+    kv.set_editor_property("visible", False)   # unsichtbar bis zum ersten Hieb (AshKerbeSetzen)
+    # HitTree überschreiben (Funktions-Override mit Parent-Aufruf; der DSL/MCP kann Parent-Knoten nicht anlegen,
+    # MCP add_function_graph lehnt die ereignisförmige Funktion ab). Logik hängt add_baum.mjs kerbe dahinter.
+    if "HitTree" not in unreal.BlueprintEditorLibrary.list_graph_names(base):
+        unreal.BlueprintEditorLibrary.add_function_override(base, "HitTree")
+        print(TAG, "HitTree-Override angelegt")
+    unreal.BlueprintEditorLibrary.compile_blueprint(base)
+    base_cls = base.generated_class()
+    ziele = sorted(set(ash_baeume()) | set(test_klassen().values()))
+    out = []
+    for p in ziele:
+        bp = unreal.load_asset(p)
+        cls = bp.generated_class()
+        if unreal.MathLibrary.class_is_child_of(cls, base_cls):
+            out.append((p.split("/")[-1], "schon"))
+            continue
+        cdo = unreal.get_default_object(cls)
+        vorher = {n: vergleichswert(cdo, n) for n in TREE_VARS}
+        unreal.BlueprintEditorLibrary.reparent_blueprint(bp, base_cls)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        cdo = unreal.get_default_object(bp.generated_class())
+        anders = [n for n in TREE_VARS if vergleichswert(cdo, n) != vorher[n]]
+        out.append((p.split("/")[-1], "umgehängt", "Werte gleich" if not anders else f"GEÄNDERT {anders}"))
+    print(TAG, "basis: Test-Bäume", test_klassen())
+    for x in out:
+        print(TAG, "basis:", x)
+
+
+def stein_holzschaden():
+    import re
+    csv = unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(unreal.load_asset(ESRPG + "DataTables/DT_Items"))
+    zeile = next(z for z in csv.splitlines() if z.startswith("Tool_StoneHatchet,"))
+    return float(re.search(r'WoodcuttingDamage""\),Value=([0-9.]+)', zeile).group(1))
+
+
+def teil_werte():
+    # Vorgaben an jedem Baum-Standardobjekt (Basis + Kinder) einzeln: Änderungen am Standardobjekt der Basis erreichen schon
+    # kompilierte Kinder nicht
+    holz = stein_holzschaden()
+    for p in [BASE] + ash_baeume():
+        c = unreal.get_default_object(unreal.load_asset(p).generated_class())
+        for n, v in VORGABEN.items():
+            c.set_editor_property(n, v)
+        c.set_editor_property("BlaetterEffekt", unreal.load_asset(BLAETTER))
+        if p == BASE:
+            continue
+        b = c.get_editor_property("DefaultMesh").get_bounding_box()
+        h = b.max.z - b.min.z
+        groesse = "jung" if h < JUNG_BIS else "mittel" if h < MITTEL_BIS else "gross"
+        leben = HIEBE[groesse] * holz
+        c.set_editor_property("MaxDurability", leben)
+        c.set_editor_property("Durability", leben)
+        print(TAG, f"werte: {p.split('/')[-1]} Höhe {h:.0f} cm -> {groesse}, Leben {leben:g} ({HIEBE[groesse]} Hiebe × {holz:g})")
+    w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor):
+        if a.get_actor_label() in ("Ash_Test_Eiche", "Ash_Test_Fichte"):
+            print(TAG, f"werte: {a.get_actor_label()} auf der Karte: Leben {a.get_editor_property('Durability')}/{a.get_editor_property('MaxDurability')}, KerbeStufen {a.get_editor_property('KerbeStufen')}")
+
+
+def teil_speichern():
+    pakete = [BASE] + ash_baeume() + sorted(set(test_klassen().values()) - set(ash_baeume())) + [a.split(".")[0] for a in eal.list_assets(BAUM, recursive=True)]
+    out = []
+    for p in pakete:
+        a = unreal.load_asset(p)
+        a.modify()
+        out.append((p.split("/")[-1], eal.save_loaded_asset(a, only_if_is_dirty=False)))
+    print(TAG, "speichern:", out)
+    if not all(ok for _, ok in out):
+        raise RuntimeError(f"{TAG}: nicht alles gespeichert")
+
+
 if pie():
     raise RuntimeError(f"{TAG}: Play läuft")
 if PART == "lesen":
     teil_lesen()
+elif PART in ("kerbe_material", "basis", "werte", "speichern"):
+    globals()[f"teil_{PART}"]()
 else:
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART}")
