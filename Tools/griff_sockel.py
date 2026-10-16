@@ -106,6 +106,8 @@ if PART == "liste":
         print(TAG, g, "Animationen", [x.split("/")[-1] for x in a])
 
 if PART == "uebernehmen":
+    # Strg+S im Animations-Editor speichert nur die Animation – das Körper-Modell mit den Sockeln hier mitspeichern (16.10.)
+    eal.save_loaded_asset(skm, only_if_is_dirty=False)
     out = []
     for g, n in werkzeuge():
         s = skm.find_socket(f"AshGriff_{n}")
