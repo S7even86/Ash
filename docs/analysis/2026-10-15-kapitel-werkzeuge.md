@@ -131,3 +131,9 @@ Schon auf MetaHuman umgerechnet (Simple Survival Pack, `Bewegung/MH`): `Wood-Cho
 ## Offene Fragen
 
 (werden hier nacheinander beantwortet)
+
+
+## Stand 16.10.: Teil 1 (Beile, Spitzhacken, Messer) gebaut und geprüft
+
+Abschluss + alle Entscheidungen: `docs/analysis/2026-10-16-werkzeuge-teil1-abschluss.md`. Offen: Handtest S7even (Seite 9QQ1uR5Y7h6btXQtmgnrC1),
+Koop-Nachweis im Freundes-Test. Nächste Werkzeuggruppen (je eigene Fragen-Runde): Scharfer Stein, Hämmer, Schaufeln, Feldhacken, Gießkanne, Angel, Zünder.
