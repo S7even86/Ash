@@ -49,9 +49,9 @@ Tool_CopperHatchet_Meister,/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Sti
 Tool_CopperPickaxe,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
 Tool_CopperPickaxe_Gut,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
 Tool_CopperPickaxe_Meister,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
-Ash_Knife_Copper,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
-Ash_Knife_Copper_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
-Ash_Knife_Copper_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
+Ash_Knife_Copper,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
+Ash_Knife_Copper_Gut,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
+Ash_Knife_Copper_Meister,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
 Ash_Copper_Lump,/Game/Vendor/ArtisanToolsPack/Meshes/CopperLump_Mesh,,,,,,,nur am Boden
 Ash_Copper_Ingot,/Game/Vendor/ArtisanToolsPack/Meshes/CopperIngot_Mesh,,,,,,,nur am Boden
 Ash_Iron_Lump,/Game/Vendor/ArtisanToolsPack/Meshes/IronLump_Mesh,,,,,,,nur am Boden

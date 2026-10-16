@@ -2,7 +2,7 @@
 gestreckt/gekürzt, der Kopf bleibt. Kopien je Werkzeug /Game/Ash/Items/<Werkzeug>/SM_Ash<Werkzeug>_Stiel (Vendor-Originale bleiben).
 Jede Kopie wird so gelegt, dass Stielende und Kopf-Richtung wie bei der Vorlage liegen (Beile: Steinbeil, Spitzhacken: Steinspitzhacke) –
 dann gilt der Griff der Vorlage für alle (Sockel kopieren: Teil sockel, danach griff_sockel.py uebernehmen).
-Aufruf (kein Play): ue_remote.py "G:/Game/Tools/werkzeug_stiele.py <messen|bauen|sockel>" --project Ash
+Aufruf (kein Play): ue_remote.py "G:/Game/Tools/werkzeug_stiele.py <messen|bauen|sockel|messer_griff>" --project Ash
   messen  nur messen: Kopf-/Stiel-Grenze, Längen je Modell
   bauen   Kopien schreiben, AshMesh der Gegenstands-BPs auf die Kopie umstellen
   sockel  Griff-Sockel (normal + Halten) der Vorlage auf alle Werkzeuge der Gruppe kopieren"""
@@ -141,3 +141,44 @@ if PART == "sockel":
                 out.append(f"AshGriff_{n}{zusatz}")
     skm.modify()
     print(TAG, "sockel", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
+
+if PART == "messer_griff":
+    # S7even 16.10.: Kupfermesser-Griff viel dünner (6,4 cm gegenüber 4 cm beim Steinmesser). Griff = unten (z < Klingenansatz), Querschnitt ×
+    # DUENN um die Griffmitte, zum Klingenansatz hin weich auf ×1; Kopie /Game/Ash/Items/<Name>/SM_Ash<Name>_Griff, AshMesh des BP darauf
+    DUENN = {"CopperKnife": 0.6}
+    out = []
+    for n, d in DUENN.items():
+        sm, dm, vs = lade(n)
+        z0, z1 = min(v.z for v in vs), max(v.z for v in vs)
+        ansatz = z0 + (z1 - z0) * 8 / 12   # Klinge beginnt (Messung 16.10.: darüber 0,5 cm dick)
+        weich = ansatz - (z1 - z0) / 12
+        griff = [v for v in vs if v.z < weich]
+        cx, cy = sum(v.x for v in griff) / len(griff), sum(v.y for v in griff) / len(griff)
+        for i, v in enumerate(vs):
+            if v.z < ansatz:
+                f = d if v.z <= weich else d + (1 - d) * (v.z - weich) / (ansatz - weich)
+                ME.set_vertex_position(dm, i, unreal.Vector(cx + (v.x - cx) * f, cy + (v.y - cy) * f, v.z), True)
+        ziel = f"/Game/Ash/Items/{n}/SM_Ash{n}_Griff"
+        if eal.does_asset_exist(ziel):
+            new = unreal.load_asset(ziel)
+            _, oc = AU.copy_mesh_to_static_mesh(dm, new, unreal.GeometryScriptCopyMeshToAssetOptions(), unreal.GeometryScriptMeshWriteLOD())
+        else:
+            new, oc = NA.create_new_static_mesh_asset_from_mesh(dm, ziel, unreal.GeometryScriptCreateNewStaticMeshAssetOptions())
+        if not new or oc != unreal.GeometryScriptOutcomePins.SUCCESS:
+            raise RuntimeError(f"{TAG} {n}: Modell nicht geschrieben ({oc})")
+        new.set_editor_property("static_materials", sm.get_editor_property("static_materials"))
+        sme = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+        sme.remove_collisions(new)
+        sme.add_simple_collisions(new, unreal.ScriptCollisionShapeType.BOX)
+        eal.save_loaded_asset(new, only_if_is_dirty=False)
+        sds, sdl = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem), unreal.SubobjectDataBlueprintFunctionLibrary
+        bp = unreal.load_asset(f"/Game/Ash/Items/{n}/BP_Ash{n}")
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+            if o and o.get_name().replace("_GEN_VARIABLE", "") == "AshMesh":
+                o.set_editor_property("static_mesh", new)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        bp.modify()
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+        out.append((n, f"Griff ×{d}", f"Mitte ({cx:.1f}, {cy:.1f})", f"Ansatz z {ansatz:.1f}"))
+    print(TAG, "messer_griff", out)
