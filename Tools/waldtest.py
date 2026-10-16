@@ -128,6 +128,9 @@ def bp_flaeche(skelett=False):
 
 
 def baue_flaeche(name, kurz, pfade, cx, cy, seed):
+    if kurz in ("mp_eiche", "mp_buche", "hilltree") and not eal.does_asset_exist(pfade[0]):
+        print(f"{TAG} {name} übersprungen: Test-Kopie aus dem Lager nicht (mehr) in Ash")   # 16.10. nach der Diagnose wieder gelöscht
+        return
     meshes = []
     for p in pfade:
         m = unreal.load_asset(p)
@@ -471,10 +474,10 @@ def messen():
     if cur != MAP:
         raise RuntimeError(f"{TAG}: offene Karte ist {cur}, nicht {MAP} – erst die Waldtest-Karte öffnen")
     os.makedirs(OUT, exist_ok=True)
-    if DIAGNOSE:   # Flächen, die beim Bauen übersprungen wurden (Plugin aus), nicht messen
-        da = {a.get_actor_label() for a in eas.get_all_level_actors()}
-        PLAN[:] = [(i, v) for i, v in PLAN if ARTEN[i][1] == "leer" or f"Wald_{ARTEN[i][1]}" in da]
-        print(f"{TAG} Diagnose-Plan: {len(PLAN)} Einträge = {2 * len(PLAN)} Messschritte")
+    # Flächen, die nicht auf der Karte stehen (Alternativen übersprungen oder entfernt), nicht messen
+    da = {a.get_actor_label() for a in eas.get_all_level_actors()}
+    PLAN[:] = [(i, v) for i, v in PLAN if ARTEN[i][1] == "leer" or f"Wald_{ARTEN[i][1]}" in da]
+    print(f"{TAG} Plan: {len(PLAN)} Einträge = {2 * len(PLAN)} Messschritte")
     les.editor_request_begin_play()
     st["h"] = unreal.register_slate_post_tick_callback(tick)
     print(f"{TAG} gestartet")
