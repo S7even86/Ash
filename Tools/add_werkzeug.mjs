@@ -85,7 +85,10 @@ if (STEPS.includes("bauteil")) {
     // Halten-Griff (S7even 16.10.): beim Halten Modell des Hand-Gegenstands auf die Halten-Lage (Werte: griff_sockel.py uebernehmen)
     ["GriffMeshes", { class: "/Script/Engine.StaticMesh" }, liste], ["GriffNormal", { refPath: "/Script/CoreUObject.Transform" }, liste],
     ["GriffHalten", { refPath: "/Script/CoreUObject.Transform" }, liste], ["HaltenGriff", "bool", { rep: "Replicated" }], ["HaltenEndBis", "float"],
-    ["GriffZustand", "bool"], ["GriffHand", { class: "/Script/Engine.Actor" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
+    ["GriffZustand", "bool"], ["GriffHand", { class: "/Script/Engine.Actor" }],
+    // linke Hand am Stiel (S7even 16.10.): Ziel je Modell im Raum von hand_r (0 = keine), Werte griff_sockel.py links/uebernehmen
+    ["LinksNormal", { refPath: "/Script/CoreUObject.Vector" }, liste], ["LinksHalten", { refPath: "/Script/CoreUObject.Vector" }, liste],
+    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
   await tickLeeren();
@@ -181,13 +184,27 @@ if (STEPS.includes("bauteil")) {
   (if (or (!= hand ${V("GriffHand")}) (!= ${V("HaltenGriff")} ${V("GriffZustand")}))
     (Variables|Default|SetGriffHand hand)
     (Variables|Default|SetGriffZustand ${V("HaltenGriff")})
+    (Variables|Default|SetGriffIndex -1)
     (for c (Actor|GetComponentsbyClass :self hand :ComponentClass "/Script/Engine.StaticMeshComponent")
       (bind sm (Utilities|Casting|CastToStaticMeshComponent :Object c)
         (:then
           (bind i (Utilities|Array|FindItem (Variables|Ash|Werkzeug|GetGriffMeshes) (Class|StaticMeshComponent|GetStaticMesh :self sm)))
           (if (>= i 0)
+            (Variables|Default|SetGriffIndex i)
             (Transformation|SetRelativeTransform :self sm :NewTransform (select ${V("HaltenGriff")} (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetGriffHalten) i) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetGriffNormal) i)))))
         (:CastFailed)))))`);
+
+  await writeFn(WZ, "LinksOptik", [["Dt", "float"]], `(fn LinksOptik (Dt)
+  ; jeder Rechner: linke Hand an den Stiel (ABP_AshFigur Two Bone IK hand_l, Ziel im Raum von hand_r = aktuelles Bild) – Spitzhacke in der
+  ; Zweihand-Haltung (Hiebe + Halte-Pose) und beim Halten (Beil/Hacke); Ziel 0 = keine linke Hand (Beil einhändig); weich ein/aus (~0,15 s)
+  (bind i ${V("GriffIndex")})
+  (bind k (select (>= i 0) i 0))
+  (bind ziel (select ${V("HaltenGriff")} (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLinksHalten) k) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLinksNormal) k)))
+  (bind will (and (>= i 0) (and (> (Math|Vector|VectorLength ziel) 0.1) (or ${V("HaltenGriff")} ${V("HackeHaltung")}))))
+  (Variables|Default|SetLinksAlpha (Math|Float|Clamp(Float) (+ ${V("LinksAlpha")} (* Dt (select will 7.0 -7.0))) 0.0 1.0))
+  (bind abp (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG}))))
+  (Class|ABPAshFigur|SetAshLinksZiel :self abp :AshLinksZiel ziel)
+  (Class|ABPAshFigur|SetAshLinksAlpha :self abp :AshLinksAlpha ${V("LinksAlpha")}))`);
 
   await writeFn(WZ, "HaltungOptik", [], `(fn HaltungOptik ()
   ; jeder Rechner: Zweihand-Haltung der Spitzhacke als Oberkörper-Schleife (Kanal UpperBody), solange kein Hieb läuft
@@ -275,6 +292,7 @@ if (STEPS.includes("bauteil")) {
   ; 16.10.: „Verbinden“ löste der DSL auf AC_AshKampf auf, IsValid ist ein Makro mit Zweigen (Tick lief nie) -> eigener Name, keine Abfrage
   (CallFunction|HaltungOptik)
   (CallFunction|GriffOptik)
+  (CallFunction|LinksOptik :Dt DeltaSeconds)
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|WerkzeugTick :Dt DeltaSeconds)${(await graphNames(WZ)).includes("HaeutenTick") ? "\n    (CallFunction|HaeutenTick)" : ""}))` });
   if ((await graphNames(WZ)).includes("Verbinden")) await call("remove_function_graph", { blueprint: { refPath: WZ }, graph_name: "Verbinden" });   // alter Name vom 16.10.

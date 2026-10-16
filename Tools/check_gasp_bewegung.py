@@ -3485,6 +3485,31 @@ if PART == "hacke_wechsel_bew":   # Gesamtprüfung Befund 5: nach Hacken-Hieb au
 if PART == "hacke_haltung_bew":   # Hacke: nach dem Hieb Zweihand-Haltung (AS_2H_Idle oben), aus nach 8 s; neuer Hieb + Loslaufen -> aus
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release), (9.7, wz_diag("hacke nach Hieb")), (10.7, wz_diag("hacke 1,7 s")),
              (11.8, wz_haltung("nach")), (21.3, wz_haltung("spaet")), (21.4, swing), (21.55, swing_release)] +             [(23.8, walk_on), (25.0, wz_haltung("gelaufen")), (25.1, walk_off), (25.2, wz_haltung_end), (25.4, None)]
+def wz_links(key, sockel):
+    # linke Hand am Stiel (16.10.): Abstand Handgelenk hand_l zum Sockel AshLinks_* (an hand_r), Stärke LinksAlpha
+    def fn():
+        m = pawn().get_editor_property("mesh")
+        d = (m.get_socket_location("hand_l") - m.get_socket_location(sockel)).length()
+        st.setdefault("wzl", {})[key] = (round(d, 1), round(wz_comp().get_editor_property("LinksAlpha"), 2), anim_log() or "-")
+    return fn
+
+
+def wz_links_end():
+    g = st["wzl"]
+    print(f"{TAG} Werkzeug linke Hand (Abstand cm, Stärke, Animation) {g}")
+    for k in ("hacke", "beil_halten"):
+        if g[k][1] < 0.95 or g[k][0] > 3.0:
+            err(f"linke Hand {k}: nicht am Stiel ({g[k]})")
+    for k in ("beil", "hacke_gelaufen"):
+        if g[k][1] > 0.05:
+            err(f"linke Hand {k}: Ausrichtung an, obwohl einhändig ({g[k]})")
+
+
+if PART == "links_hand_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release),
+             (11.0, wz_links("hacke", "AshLinks_Hacke")), (11.2, walk_on), (12.5, wz_links("hacke_gelaufen", "AshLinks_Hacke")), (12.6, walk_off),
+             (13.0, equip("Tool_StoneHatchet")), (15.0, wz_vor("Ash_Test_Eiche")), (15.5, wz_links("beil", "AshLinks_Beil_Halten")), (15.6, swing),
+             (19.0, wz_links("beil_halten", "AshLinks_Beil_Halten")), (19.1, swing_release), (21.0, wz_links_end), (21.2, None)]
 # ---- Werkzeuge Task 5: Treffer-Rückmeldung – Kamera-Stoß an Baum/Stein, Funken beim Beil am Kupfer (Klang/Späne: ESRPG, Handtest)
 def wz_fx_start(key):
     def fn():

@@ -18,7 +18,9 @@ exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read().split("exec
 AU, NA, MT, MQ = unreal.GeometryScript_AssetUtils, unreal.GeometryScript_NewAssetUtils, unreal.GeometryScript_MeshTransforms, unreal.GeometryScript_MeshQueries
 ME = unreal.GeometryScript_MeshEdits
 eal = unreal.EditorAssetLibrary
-ZIEL = 83.2   # cm Gesamtlänge = Steinbeil (Vorlage bleibt unverändert)
+ZIEL = {"Beil": 83.2, "Hacke": 88.2}   # cm Gesamtlänge; Beil = Steinbeil (Vorlage bleibt), Spitzhacken +5 (S7even 16.10.)
+DICKE = {"Beil": 1.0, "Hacke": 1.25}   # Stiel-Querschnitt × (S7even 16.10.: Spitzhacken etwas dicker)
+NUR = [a for a in sys.argv[1:] if a in ("Beil", "Hacke")]   # bauen Hacke: nur diese Gruppe
 GRUPPEN = {"Beil": ("StoneHatchet", ["CopperHatchet", "MetalHatchet", "SteelHatchet"]),
            "Hacke": ("StonePickaxe", ["StonePickaxe", "CopperPickaxe", "MetalPickaxe", "SteelPickaxe"])}   # Vorlage, umzubauende
 KOPF_FAKTOR = 1.6   # Kopf beginnt, wo der Querschnitt breiter als 1,6 × Stielbreite wird
@@ -67,6 +69,8 @@ if PART == "bauen":
     sdl = unreal.SubobjectDataBlueprintFunctionLibrary
     out = []
     for g, (vorlage, liste) in GRUPPEN.items():
+        if NUR and g not in NUR:
+            continue
         _, _, rv = lade(vorlage)
         ref = profil(rv)
         for n in liste:
@@ -74,14 +78,21 @@ if PART == "bauen":
             p = profil(vs)
             if not p["oben"] or not ref["oben"]:
                 raise RuntimeError(f"{TAG} {n}: Kopf unten – Fall nicht vorgesehen, nichts geschrieben")
-            stiel_alt, stiel_neu = p["grenze"] - p["ende"], ZIEL - p["kopf_l"]
+            stiel_alt, stiel_neu = p["grenze"] - p["ende"], ZIEL[g] - p["kopf_l"]
             if stiel_neu <= 5:
                 raise RuntimeError(f"{TAG} {n}: Kopf {p['kopf_l']:.1f} cm länger als das Ziel")
             k = stiel_neu / stiel_alt
             # Stiel strecken (Kopf bleibt), dann um die Längsachse drehen (Kopf-Richtung wie Vorlage), Stielende auf das der Vorlage
+            # Stielmitte an der Kopfgrenze (Stiel kann schräg stehen): Dicke um die Linie Stielende -> Grenze
+            oben_r = [v for v in vs if p["ende"] + 0.5 * (p["grenze"] - p["ende"]) < v.z < p["grenze"]] or [unreal.Vector(p["ex"], p["ey"], p["grenze"])]
+            gx, gy = sum(v.x for v in oben_r) / len(oben_r), sum(v.y for v in oben_r) / len(oben_r)
+            gz = max(sum(v.z for v in oben_r) / len(oben_r), p["ende"] + 1.0)
+            d = DICKE[g]
             for i, v in enumerate(vs):
                 if v.z < p["grenze"]:
-                    ME.set_vertex_position(dm, i, unreal.Vector(v.x, v.y, p["grenze"] - (p["grenze"] - v.z) * k), True)
+                    t = (v.z - p["ende"]) / (gz - p["ende"])
+                    cx, cy = p["ex"] + (gx - p["ex"]) * t, p["ey"] + (gy - p["ey"]) * t
+                    ME.set_vertex_position(dm, i, unreal.Vector(cx + (v.x - cx) * d, cy + (v.y - cy) * d, p["grenze"] - (p["grenze"] - v.z) * k), True)
             # Kopf-Richtung NICHT angleichen (16.10.): beim Steinbeil verschiebt die Kopfform den Schwerpunkt um ~18°, die Schneiden zeigen
             # im Pack bei allen gleich – eine Drehung verdrehte die anderen
             dreh = 0.0
@@ -112,7 +123,7 @@ if PART == "bauen":
             bp.modify()
             eal.save_loaded_asset(bp, only_if_is_dirty=False)
             b = new.get_bounding_box()
-            out.append((n, f"Stiel ×{k:.2f}", f"Dreh {dreh:.0f}°", f"Länge {b.max.z - b.min.z:.1f}"))
+            out.append((n, f"Stiel ×{k:.2f}", f"Dicke ×{d:.2f}", f"Länge {b.max.z - b.min.z:.1f}"))
     print(TAG, "bauen", out)
 
 if PART == "sockel":

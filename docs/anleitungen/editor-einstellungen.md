@@ -1681,6 +1681,13 @@ eigenen **`AshGriff_<Messer>`**. So stellst du einen ein:
 5. **Speichern** (der Sockel gehört zum Körper-Modell: oben *Asset* → *Save* bzw. Strg+S) und Claude Bescheid geben: `griff_sockel.py uebernehmen`
    schreibt die Lage ins Bauteil **AshMesh** des Gegenstands-BPs (`Items/<Werkzeug>/BP_Ash<Werkzeug>`).
 
+
+**Linke Hand am Stiel (16.10.):** Bei Zweihand-Griffen zieht das Spiel das linke Handgelenk (`hand_l`) per IK auf einen Sockel an `hand_r`:
+**`AshLinks_Hacke`** (Spitzhacke: Hiebe und Zweihand-Haltung, Animation `AS_2H_Idle_Seq_MH`), **`AshLinks_Hacke_Halten`** (Abbau-Schleife)
+und **`AshLinks_Beil_Halten`** (Hack-Schleife). Das einhändige Beil hat keinen. Den Sockel verschiebst du dorthin, wo das linke Handgelenk
+sitzen soll; die Drehung der Hand kommt weiter aus der Animation. In der Vorschau des Animations-Editors wirkt die IK nicht, also danach
+im Spiel ansehen. Danach `Tools/griff_sockel.py uebernehmen`. Startlagen neu messen: `griff_sockel.py links --neu`.
+
 ### 45.5 Treffer-Rückmeldung
 
 - Holz-/Stein-Ton: spielt ESRPG je Oberfläche (`DT_Items` → Spalte *Sounds*, `Impact_Wood/Rock`).

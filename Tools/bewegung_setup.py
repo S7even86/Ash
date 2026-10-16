@@ -1443,6 +1443,8 @@ if PART == "halter_ik":
     for n in anim_nodes(abp, unreal.AnimGraphNode_TwoBoneIK):
         node = n.get_editor_property("node")
         txt = node.export_text()
+        if 'IKBone=(BoneName="hand_l")' in txt:
+            continue   # linke Hand am Stiel (links_ik) nicht anfassen
         txt = re.sub(r"IKBone=\(BoneName=\"[^\"]*\"\)", 'IKBone=(BoneName="hand_r")', txt)
         txt = re.sub(r"EffectorLocationSpace=\w+", "EffectorLocationSpace=BCS_WorldSpace", txt)
         txt = re.sub(r"JointTargetLocationSpace=\w+", "JointTargetLocationSpace=BCS_BoneSpace", txt)
@@ -1454,6 +1456,31 @@ if PART == "halter_ik":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     eal.save_loaded_asset(abp, only_if_is_dirty=False)
     print(TAG, "halter_ik", done)
+
+if PART == "links_ik":
+    # nach bewegung_abp.mjs links_ik: der Two-Bone-IK-Knoten, der nicht hand_r führt -> hand_l; Ziel im Raum von hand_r (AshLinksZiel,
+    # aktuelles Bild), Ellbogen-Richtung aus der Animation (Gelenk-Ziel lowerarm_l), ohne Strecken, Drehung der Hand bleibt aus der Animation
+    abp = unreal.load_asset(FIGUR)
+    done = []
+    for n in anim_nodes(abp, unreal.AnimGraphNode_TwoBoneIK):
+        node = n.get_editor_property("node")
+        txt = node.export_text()
+        if 'IKBone=(BoneName="hand_r")' in txt:
+            continue
+        txt = re.sub(r"IKBone=\(BoneName=\"[^\"]*\"\)", 'IKBone=(BoneName="hand_l")', txt)
+        txt = re.sub(r"EffectorLocationSpace=\w+", "EffectorLocationSpace=BCS_BoneSpace", txt)
+        txt = re.sub(r"EffectorTarget=\(bUseSocket=False,BoneReference=\(BoneName=\"[^\"]*\"\)", 'EffectorTarget=(bUseSocket=False,BoneReference=(BoneName="hand_r")', txt)
+        txt = re.sub(r"JointTargetLocationSpace=\w+", "JointTargetLocationSpace=BCS_BoneSpace", txt)
+        txt = re.sub(r"JointTarget=\(bUseSocket=False,BoneReference=\(BoneName=\"[^\"]*\"\)", 'JointTarget=(bUseSocket=False,BoneReference=(BoneName="lowerarm_l")', txt)
+        txt = txt.replace("bAllowStretching=True", "bAllowStretching=False")
+        node.import_text(txt)
+        n.set_editor_property("node", node)
+        done.append(re.findall(r"IKBone=\([^)]*\)|EffectorLocationSpace=\w+|EffectorTarget=\(bUseSocket=\w+,BoneReference=\([^)]*\)|JointTarget=\(bUseSocket=\w+,BoneReference=\([^)]*\)", n.get_editor_property("node").export_text()))
+    if len(done) != 1:
+        raise RuntimeError(f"{TAG} links_ik: {len(done)} Knoten statt 1 – erst bewegung_abp.mjs links_ik")
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    eal.save_loaded_asset(abp, only_if_is_dirty=False)
+    print(TAG, "links_ik", done)
 
 # ---------- Halterungen neu (13.10. mittags, S7even: „Position passt nicht, Bogen hinterlässt nur Pfeil“) ----------
 # Statt berechneter Hand-Posen: 3 Sockel am MetaHuman-Körper (zum Selbst-Verschieben im Skelett-Editor, Reiter Skeleton, Mesh-Sockel)

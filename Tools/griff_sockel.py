@@ -8,7 +8,10 @@ Aufruf (kein Play): ue_remote.py "G:/Game/Tools/griff_sockel.py <anlegen|liste|u
   liste        Sockel, Modell (für Add Preview Asset) und Animationen je Werkzeug
   uebernehmen  Sockel-Lage -> AshMesh-Lage im BP (Maßstab bleibt), BP kompilieren + speichern; Halten-Sockel -> AC_AshWerkzeug
                (GriffMeshes/GriffNormal/GriffHalten: beim Halten schaltet das Bauteil das Modell auf die Halten-Lage, S7even 16.10.)
-Beile und Spitzhacken haben zusätzlich AshGriff_<Name>_Halten für die beidhändigen Halten-Animationen (Wood-Chopping, Mining)."""
+Beile und Spitzhacken haben zusätzlich AshGriff_<Name>_Halten für die beidhändigen Halten-Animationen (Wood-Chopping, Mining).
+  links        linke Hand am Stiel (S7even 16.10.): Sockel AshLinks_Hacke/_Hacke_Halten/_Beil_Halten an hand_r anlegen, wo sie fehlen
+               (--neu: zurücksetzen); Startlage = mittlere Lage der linken Hand zur rechten in der Zweihand-Animation. Der Sockel markiert,
+               wohin das Handgelenk (hand_l) im Spiel gezogen wird; uebernehmen schreibt ihn nach AC_AshWerkzeug (LinksNormal/LinksHalten)."""
 import sys
 import unreal
 
@@ -64,6 +67,18 @@ GEMEINSAM = {"Beil": "AshGriff_Beil", "Hacke": "AshGriff_Hacke"}
 
 def sockel_name(g, n, halten=False):
     return (GEMEINSAM.get(g) or f"AshGriff_{n}") + ("_Halten" if halten else "")
+
+
+LINKS = {("Hacke", False): ("AshLinks_Hacke", "Bewegung/MH/AS_2H_Idle_Seq_MH"),
+         ("Hacke", True): ("AshLinks_Hacke_Halten", "Werkzeug/AS_BH_Mining_Loop_Seq_Hacke_MH"),
+         ("Beil", True): ("AshLinks_Beil_Halten", "Werkzeug/AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")}   # Beil normal: einhändig, keine
+
+
+def cs_xf(seq, bone, t):
+    xf = unreal.Transform()
+    for b in [b for b in reversed(list(unreal.AnimationLibrary.find_bone_path_to_root(seq, bone))) if str(b) != "root"]:
+        xf = MM.compose_transforms(unreal.AnimationLibrary.get_bone_pose_for_time(seq, b, t, False), xf)
+    return xf
 
 
 def sockel_neu(sn, xf):
@@ -122,6 +137,24 @@ if PART == "zusammenlegen":
     skm.modify()
     print(TAG, "zusammenlegen", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
 
+if PART == "links":
+    out = []
+    for (g, h), (sn, anim) in LINKS.items():
+        if skm.find_socket(sn) and "--neu" not in sys.argv:
+            out.append((sn, "schon da"))
+            continue
+        if skm.find_socket(sn):
+            skm.remove_socket(sn)
+        seq = unreal.load_asset(f"/Game/Ash/Characters/Animations/{anim}")
+        L, n = seq.get_play_length(), 30
+        rel = [MM.make_relative_transform(cs_xf(seq, "hand_l", L * i / n), cs_xf(seq, "hand_r", L * i / n)).translation for i in range(n)]
+        mitte = unreal.Vector(sum(v.x for v in rel) / n, sum(v.y for v in rel) / n, sum(v.z for v in rel) / n)
+        streu = max((v - mitte).length() for v in rel)
+        sockel_neu(sn, unreal.Transform(mitte, unreal.Rotator(), unreal.Vector(1, 1, 1)))
+        out.append((sn, [round(x, 1) for x in (mitte.x, mitte.y, mitte.z)], f"Streuung {streu:.1f} cm"))
+    skm.modify()
+    print(TAG, "links", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
+
 if PART == "liste":
     for g, n in werkzeuge():
         bp, m = ash_mesh(n)
@@ -151,7 +184,10 @@ if PART == "uebernehmen":
         eal.save_loaded_asset(bp, only_if_is_dirty=False)
         out.append((n, [round(v, 1) for v in (alt.x, alt.y, alt.z)], "->", [round(v, 1) for v in (rel.translation.x, rel.translation.y, rel.translation.z)]))
     # Halten-Griffe ins Bauteil: je Modell normale und Halten-Lage relativ zum Hand-Sockel (alle Beile/Spitzhacken, unabhängig von NUR)
-    meshes, normal, halten = [], [], []
+    meshes, normal, halten, lnormal, lhalten = [], [], [], [], []
+    def links(g, h):
+        s = skm.find_socket(LINKS[(g, h)][0]) if (g, h) in LINKS else None
+        return s.get_socket_local_transform().translation if s else unreal.Vector(0, 0, 0)   # 0 = keine linke Hand
     for g, ns in GRUPPEN.items():
         if g not in HALTEN:
             continue
@@ -164,11 +200,15 @@ if PART == "uebernehmen":
             meshes.append(m.get_editor_property("static_mesh"))
             normal.append(nrel)
             halten.append(hrel)
+            lnormal.append(links(g, False))
+            lhalten.append(links(g, True))
     wz = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshWerkzeug")
     cdo = unreal.get_default_object(wz.generated_class())
     cdo.set_editor_property("GriffMeshes", meshes)
     cdo.set_editor_property("GriffNormal", normal)
     cdo.set_editor_property("GriffHalten", halten)
+    cdo.set_editor_property("LinksNormal", lnormal)
+    cdo.set_editor_property("LinksHalten", lhalten)
     unreal.BlueprintEditorLibrary.compile_blueprint(wz)
     wz.modify()
     print(TAG, "uebernehmen", out, "Halten-Griffe", len(meshes), eal.save_loaded_asset(wz, only_if_is_dirty=False))

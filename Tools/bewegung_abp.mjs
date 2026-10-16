@@ -1144,7 +1144,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "links_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -2142,6 +2142,35 @@ if (step === "halter_ik") {
   await call("connect_pins", { output_pin: pin(c2l, "out", 0), input_pin: pin(root, "in", 0) });
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   console.log("ASH-BEW halter_ik: eingebaut");
+}
+
+// Linke Hand am Stiel (S7even 16.10.): zweite Two Bone IK hand_l hinter der Hüft-IK (hand_r), vor dem Zurück-Umwandeln.
+// Ziel AshLinksZiel im Raum von hand_r (aktuelles Bild, kein Nachlauf), Stärke AshLinksAlpha; AC_AshWerkzeug.LinksOptik setzt beide.
+// Einstellungen des Knotens: bewegung_setup.py links_ik
+if (step === "links_ik") {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  const vars = await call("list_variables", { blueprint });
+  if (!vars.includes("AshLinksZiel")) await call("add_struct_variable", { blueprint, name: "AshLinksZiel", struct_type: { refPath: "/Script/CoreUObject.Vector" } });
+  if (!vars.includes("AshLinksAlpha")) await call("add_variable", { blueprint, name: "AshLinksAlpha", type_name: "float" });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const nodes = await call("find_nodes", { graph, title: "" });
+  const iks = nodes.filter(n => /TwoBoneIK/.test(n.refPath));
+  if (iks.length > 1) { console.log("ASH-BEW links_ik: schon eingebaut"); process.exit(0); }
+  const ikr = iks[0], ikri = await info(ikr);
+  const c2lRef = ikri.output_pins[0].connected_pins[0];
+  const c2l = c2lRef.node;
+  const ik = await call("create_node", { graph, type_id: "Animation|SkeletalControls|TwoBoneIK", pos: { x: 1600, y: 250 } });
+  const gz = await call("create_node", { graph, type_id: "Variables|Default|GetAshLinksZiel", pos: { x: 1400, y: 450 } });
+  const ga = await call("create_node", { graph, type_id: "Variables|Default|GetAshLinksAlpha", pos: { x: 1400, y: 510 } });
+  const [iki, gzi, gai] = await Promise.all([ik, gz, ga].map(info));
+  await call("break_pins", { output_pin: pin(ikr, "out", 0), input_pin: pin(c2l, "in", 0) });
+  await call("connect_pins", { output_pin: pin(ikr, "out", 0), input_pin: pin(ik, "in", iki.input_pins.findIndex(p => /Pose/.test(p.name))) });
+  await link(gz, gzi, gzi.output_pins[0].name, ik, iki, iki.input_pins.find(p => /EffectorLocation/.test(p.name)).name);
+  await link(ga, gai, gai.output_pins[0].name, ik, iki, iki.input_pins.find(p => /Alpha/.test(p.name)).name);
+  await call("connect_pins", { output_pin: pin(ik, "out", 0), input_pin: pin(c2l, "in", 0) });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log("ASH-BEW links_ik: eingebaut");
 }
 
 // Bogen Task 4 (Plan 2026-10-13-bogen-animationen.md): mit Bogen in der Hand (Name des Hand-Gegenstands enthält „bow“, wie
