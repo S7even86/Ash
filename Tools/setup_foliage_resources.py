@@ -10,10 +10,11 @@
 # Teile (Aufruf: Tools/ue_remote.py "G:/Game/Tools/setup_foliage_resources.py <teil>" --timeout 600, Editor offen, kein Play):
 #   alle     (Vorgabe) alles aus PLAN wie bisher, danach die Baum-Schritte unten
 #   baeume   (16.10.) nur die Bäume: neue Fichten (halb/klein) mit grünem Modell + Baum-BP, Tausch-Teile, je Baum-BP ein Foliage-Typ,
-#            Foliage-Typ-Einstellungen (Modell = DefaultMesh des Baum-BP, Dichte, Wind bis 40 m, Ausblenden junger Bäume),
-#            Wind bis 40 m auch an den Bauteilen der Baum-BPs. Danach baum_setup.py werte + speichern (Leben, Stumpf, Setzling, Beute).
+#            Foliage-Typ-Einstellungen (Modell = DefaultMesh des Baum-BP, Dichte, Wind bis 15 m, Ausblenden junger Bäume),
+#            Wind bis 15 m auch an den Bauteilen der Baum-BPs. Danach baum_setup.py werte + speichern (Leben, Stumpf, Setzling, Beute).
 #   pruefen  (16.10.) nur lesen: je FT_AshTree_* Modell = DefaultMesh des Baum-BP, Baum-BP zeigt zurück aufs Tausch-Teil, Kind von BP_AshTree_Base,
 #            Wind/Ausblenden wie oben; Abschlusszeile ASH-FOLRES PASSED/FAILED
+#   wind     (16.10.) nur Foliage-Typ-Einstellungen + Wind-Grenze der Baum-BPs neu setzen (z. B. nach Änderung von WIND_BIS_CM)
 #   buche_rt (16.10.) leichteres Ray-Tracing-Ersatzmodell für die vier Buchen (nur Einstellung am Vendor-Modell, siehe BUCHE_RT)
 # Mehrfach ausführbar.
 import sys
@@ -46,7 +47,7 @@ PLAN = [
 # Foliage-Typen der Bäume (S7even 16.10. nach der dritten Waldtest-Messung, docs/analysis/2026-10-16-waldtest.md):
 DICHTE_BASIS = 1.0                                     # Fichte = Grundwert (Bäume je 10 x 10 m beim Malen)
 DICHTE_ANTEIL = {"Oak": 0.5, "Beech": 0.5, "Spruce": 1.0}   # Eiche und Buche halb so dicht wie Fichte; andere Typen bleiben, wie sie sind
-WIND_BIS_CM = 4000                                     # Wind der Blätter (World Position Offset) nur bis 40 m, weiter weg stehen sie still
+WIND_BIS_CM = 1500                                     # Wind der Blätter (World Position Offset) nur bis 15 m, weiter weg stehen sie still (S7even 16.10. nach Waldtest-Diagnose, vorher 40 m)
 JUNG_BIS_CM = 1000.0                                   # jung = Modell unter 10 m (gleiche Regel wie JUNG_BIS in baum_setup.py)
 JUNG_AUSBLENDEN_CM = (18000, 20000)                    # junge Bäume blenden ab 180 m aus, ab 200 m weg; große Bäume ohne Grenze (0, 0)
 BAUM_BAUTEILE = ("StaticMesh", "Stamm")                # Bauteile der Baum-BPs mit Wind-Grenze
@@ -241,10 +242,13 @@ if TEIL == "pruefen":
     teil_pruefen()
 elif TEIL == "buche_rt":
     teil_buche_rt()
+elif TEIL == "wind":
+    teil_baum_typen()
+    teil_baum_wind()
 elif TEIL in ("alle", "baeume"):
     teil_fichten_neu()
     teil_plan(TEIL == "baeume")
     teil_baum_typen()
     teil_baum_wind()
 else:
-    raise RuntimeError(f"ASH-FOLRES: unbekannter Teil {TEIL} (alle | baeume | pruefen | buche_rt)")
+    raise RuntimeError(f"ASH-FOLRES: unbekannter Teil {TEIL} (alle | baeume | wind | pruefen | buche_rt)")

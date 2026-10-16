@@ -1824,7 +1824,7 @@ den Tausch, wenn ESRPG die gemalte Instanz gegen den Baum-BP austauscht):
 | Wert (Suchwort) | Bedeutung | Stand 16.10. |
 |---|---|---|
 | **Density** | Bäume je 10 x 10 m beim Malen (wirkt nur auf neu Gemaltes) | Fichte (alle Größen) 1,0 = Grundwert; **Eiche und Buche 0,5** (halb so dicht). Kiefer/Tanne und `SpruceValley_01` (0,2) unverändert |
-| **World Position Offset Disable Distance** | bis zu diesem Abstand bewegt der Wind die Blätter, weiter weg stehen sie still (spart Rechenzeit, sieht man kaum) | **4000** (40 m), alle Bäume |
+| **World Position Offset Disable Distance** | bis zu diesem Abstand bewegt der Wind die Blätter, weiter weg stehen sie still (spart etwas Rechenzeit) | **1500** (15 m), alle Bäume (seit 16.10. spät, vorher 4000 = 40 m) |
 | **Cull Distance** (Min / Max) | ab Min beginnt der Baum zu verschwinden, ab Max ist er weg (0 / 0 = nie) | **junge Bäume 18000 / 20000** (180 / 200 m), große Bäume **0 / 0** (ohne Grenze; ferner Wald kommt später über HLOD beim Tal-Neubau) |
 | Collision Profile | Kollision der gemalten Bäume | `BlockAll` (wie die ESRPG-Vorlage `FT_Palm_001`) |
 
@@ -1832,12 +1832,19 @@ den Tausch, wenn ESRPG die gemalte Instanz gegen den Baum-BP austauscht):
 Buche (`Beech_04`, 7,6 m) und die kleinen Brushify-Bäume `Pine_02/03`, `Fir_01/03`.
 Hinweis zum Ausblenden: Die Baum-Materialien haben keinen Ausblend-Knoten (*PerInstanceFadeAmount*), deshalb verschwindet ein junger Baum bei
 200 m auf einmal statt weich. Bei einem 5 m kleinen Bäumchen in 200 m Entfernung fällt das kaum auf.
-Die Wind-Grenze 40 m steht zusätzlich an den Bauteilen `StaticMesh` und `Stamm` jedes Baum-BP (Bauteil anklicken → Suchwort wie oben), damit
+Die Wind-Grenze 15 m steht zusätzlich an den Bauteilen `StaticMesh` und `Stamm` jedes Baum-BP (Bauteil anklicken → Suchwort wie oben), damit
 ein ausgetauschter Baum genauso aussieht wie die gemalte Instanz.
 **Ändern:** Zahlen oben im Skript `Tools/setup_foliage_resources.py` (`DICHTE_BASIS`, `DICHTE_ANTEIL`, `WIND_BIS_CM`, `JUNG_AUSBLENDEN_CM`),
-dann bei Claude Teil `baeume` laufen lassen – oder im Foliage-Typ von Hand (dann beim nächsten Lauf wieder überschrieben).
+dann bei Claude Teil `baeume` laufen lassen (nur Wind/Dichte/Ausblenden neu setzen: Teil `wind`) – oder im Foliage-Typ von Hand (dann beim nächsten Lauf wieder überschrieben).
 Schon gemalte Bäume auf einer Karte übernehmen Modell und Einstellungen, wenn die Karte geöffnet wird; danach die Karte speichern.
 Die Schatten-Reichweite der Sonne ist keine Baum-Einstellung (gilt für alle Schatten) und kommt später als Grafik-Qualitätsstufe.
+
+**Was der Wind wirklich kostet (Waldtest-Diagnose 16.10., `docs/analysis/2026-10-16-waldtest.md`):** Bei Eiche und Buche geht die meiste Bildzeit in die
+Schatten, weil sich bewegende Blätter ihren Schatten in jedem Bild neu zeichnen lassen. Die Wind-Grenze (15 m) hilft dabei nur wenig, denn solange der Wind an
+einem Sammel-Bauteil überhaupt an ist, wird sein ganzer Schatten neu gezeichnet. Viel schneller wird es nur mit **„Schatten festhalten“**: am Bauteil bzw.
+Foliage-Typ Suchwort **Shadow Cache Invalidation Behavior** = *Static* (oder *Rigid*) – dann bewegen sich die Blätter, ihr Schatten aber nicht mit
+(gemessen: Buche minus 6 ms, Eiche minus 2 ms). S7even will bewegliche Schatten, darum **heute nicht eingestellt**; möglich später als Grafik-Option
+„Schatten festhalten“ für schwache Rechner.
 
 **Buchen: leichteres Ersatzmodell fürs Raytracing.** Lumen mit Hardware-Raytracing rechnet nicht mit dem feinen Nanite-Baum, sondern mit
 einem Ersatzmodell (bei den Buchen 13.000 bis 119.000 Dreiecke je Baum). Seit 16.10. haben die Buchen ein eigenes, leichteres
