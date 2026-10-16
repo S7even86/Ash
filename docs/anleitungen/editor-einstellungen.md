@@ -1715,7 +1715,7 @@ die Zahl, dann kommt sie ins Skript. Nur **`RespawnTage`** bleibt so, wie du ihn
 
 | Wert | Wo | Bedeutung | Standard |
 |---|---|---|---|
-| `MaxDurability` (ESRPG) | je Baum-BP | Leben des stehenden Baums. `werte` rechnet es aus der Baumhöhe: unter 10 m **jung** = 5 Steinbeil-Hiebe, unter 20 m **mittel** = 10, darüber **groß** = 15 (Hiebe × Holzschaden des Steinbeils 15) | 75 / 150 / 225 |
+| `MaxDurability` (ESRPG) | je Baum-BP | Leben des stehenden Baums. `werte` rechnet es aus der Baumhöhe: unter 10 m **jung** = 5 Steinbeil-Hiebe, unter 20 m **mittel** = 10, darüber **groß** = 15 (Hiebe × Holzschaden des Steinbeils 15). Hiebe und Größengrenzen stehen in `Tools/baum_setup.py`: `HIEBE` (5/10/15) und `JUNG_BIS`/`MITTEL_BIS` (1000/2000 cm) – andere Zahlen Claude nennen | 75 / 150 / 225 |
 | Holzschaden je Beil | Tabelle `DT_Items`, Zeile des Beils → `WoodcuttingDamage` | Schaden je Hieb; besseres Beil = weniger Hiebe | Steinbeil 15 |
 | `KerbeStufen` | Ash\|Baum | in so vielen Stufen wird die Kerbe im Stamm tiefer (die letzte Stufe = Knarzen) | 4 |
 | `KerbeHoehe` | Ash\|Baum | Höhe der Kerbe über dem Stammfuß | 60 cm |
@@ -1762,7 +1762,7 @@ Fichten-Zeilen; eigene `Ash_Tree_Beech_*`-Zeilen gibt es, sobald sie etwas ander
 | `SetzlingMesh` | Ash\|Baum | Modell des Setzlings (leer = großer Baum, ganz klein) | je Art |
 | `NachwachsAbstand` | Ash\|Baum | nur wenn kein Spieler näher ist, wächst etwas nach | 6000 cm |
 | `BauAbstand` | Ash\|Baum | nur wenn kein Bauteil näher steht | 800 cm |
-| `VerrottReste` | Ash\|Baum | Holz und Äste am Boden verschwinden nach so vielen Sekunden **echter Zeit** ohne Spieler in der Nähe | 1800 s (30 Minuten) |
+| `VerrottReste` | Ash\|Baum | Holz und Äste am Boden verschwinden nach so vielen Sekunden **echter Zeit** ohne Spieler in der Nähe. **Offene Frage** (Handtest 5.3): Die Vorgabe sagt „≈ 30 Spielminuten“, das wären bei 60 Minuten je Spieltag nur 75 s. Ändern: Zahl in `Tools/baum_setup.py` → `NACHWACHS_VORGABEN` → `VerrottReste` (Sekunden), dann `werte` + `speichern` – oder die Zahl Claude nennen | 1800 s (30 Minuten) |
 | `VerrottStamm` | Ash\|Baum | ein angefangener liegender Stamm verschwindet nach **1 Spieltag** (rechnet `werte` aus der Tageslänge) | 3600 s |
 | `PruefTakt` | Ash\|Baum | so oft prüft der Baum Spielernähe und Verrotten | 30 s |
 
@@ -1779,8 +1779,12 @@ Nachwachsen und Verrotten nicht mehr.
 | Buche | `BP_AshTree_Beech_01` … `_04` | `SM_EuropeanBeech_Forest_05…08_PP` (25 / 15 / 14 / 8 m) | `SM_OldStump` | `SM_EuropeanBeech_Sapling_01/02_PP` |
 | Kiefer, Tanne | `BP_AshTree_Pine_*`, `_Fir_*` | Brushify (unverändert) | `SM_BrokenTreeStump` | – (kleiner Baum) |
 
-Die Zuordnung steht im Skript (`MODELLE` in `Tools/baum_setup.py`). Die Buchen-Texturen sind auf 4K begrenzt (Einstellung *Max Texture Size*
-4096 an sechs Texturen in `Vendor/EuropeanBeech/Textures`; die 8K-Quelle bleibt, zurückstellen geht jederzeit).
+Die Zuordnung steht im Skript (`MODELLE` in `Tools/baum_setup.py`). Die Buchen-Texturen sind auf 4K begrenzt: Einstellung *Max Texture Size*
+4096 (vorher 8192) an diesen sechs Texturen in `Content/Vendor/EuropeanBeech/Textures/`:
+`Decoration/T_EuropeanBeech_Decoration_Albedo`, `Tileable/T_EuropeanBeech_Tileable_Albedo`, `Trunk/Trunk_02/T_EuropeanBeechTrunk_02_Albedo`,
+`Trunk/Trunk_03/T_EuropeanBeechTrunk_03_Albedo`, `Trunk/Trunk_06/T_EuropeanBeechTrunk_06_Albedo`, `TwoSided/Summer/T_EuropeanBeech_Twosided_Summer_Albedo`.
+Der Ordner `Vendor` ist nicht in Git – die Einstellung lebt nur im Editor auf diesem PC. `baum_setup.py werte` setzt sie bei jedem Lauf
+wieder (z. B. nach neuem Herunterladen des Packs). Die 8K-Quelle bleibt; zurückstellen = Textur öffnen → *Max Texture Size* 8192.
 
 ### 46.6 Neue Baumart anlegen
 

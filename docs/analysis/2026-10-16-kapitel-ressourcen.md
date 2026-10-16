@@ -102,5 +102,9 @@ Handtest für S7even: `docs/tests/baeume-faellen-handtest.md`; ESRPG-Baum innen:
 Foliage-Typen auf die neuen Modelle stellen (Tal-Neubau), eigene Buchen-Beutezeilen, Esche (Kauf), Fichte in halber/kleiner Größe
 (weitere Baum-BPs), Totholz, Holz-Aussehen am Boden (Scheite), Befunde aus dem Handtest.
 
+**Offene Frage an S7even (Handtest 5.3):** Reste (Holz/Äste am Boden) verrotten heute nach 1800 s = 30 **echten** Minuten; die Vorgabe sagt
+„≈ 30 Spielminuten“ = 75 s bei 60 Minuten je Spieltag. Möglich: (a) 30 echte Minuten wie jetzt, (b) 75 s, (c) etwas dazwischen. Wert:
+`VerrottReste` in `Tools/baum_setup.py` (`NACHWACHS_VORGABEN`), dann `werte` + `speichern`.
+
 **Als Nächstes:** Teil **Stein/Erz** (Spitzhacke: Staub, Funken bei Erz, Risse/Zerfallen; Sichtung Stein/Erz §3), danach Teil **Kadaver**
 (Fell weg nach dem Häuten, Verrotten).

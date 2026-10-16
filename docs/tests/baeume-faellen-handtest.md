@@ -54,7 +54,8 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 |---|---|---|---|
 | 5.1 | Baum halb fällen bzw. liegend speichern, über das **Hauptmenü laden** | **nicht automatisch geprüft** (die Prüfung speichert/lädt direkt): Kerbe, liegender Stamm, Reststücke wieder da? | |
 | 5.2 | (dauert) | Nachwachsen: nach 1,5 Spieltagen Setzling, nach 3 Spieltagen großer Baum – nur wenn niemand in der Nähe ist und dort nichts gebaut ist. 1 Spieltag = 60 Minuten | |
-| 5.3 | (zur Info) | Holz am Boden verschwindet nach 30 Minuten ohne Spieler in der Nähe, ein angefangener Stamm nach 1 Spieltag. **Bekannt:** die Liste der Reste wird nicht gespeichert – nach dem Laden verschwinden alte Reste nach ESRPGs Regel (5 Minuten) | |
+| 5.3 | **Frage an dich** | Holz und Äste am Boden verschwinden heute nach **30 echten Minuten** ohne Spieler in der Nähe. Die Vorgabe sagt „≈ 30 Spielminuten“ – bei 60 Minuten je Spieltag sind das nur **75 Sekunden**. Was willst du? (a) 30 echte Minuten wie jetzt, (b) 30 Spielminuten = 75 s, (c) etwas dazwischen (Zahl nennen) | |
+| 5.4 | (zur Info) | Ein angefangener Stamm verschwindet nach 1 Spieltag. **Bekannt:** die Liste der Reste wird nicht gespeichert – nach dem Laden verschwinden alte Reste nach ESRPGs Regel (5 Minuten) | |
 
 ## Bekannte Lücken (zur Info, kein Fehler)
 
