@@ -200,7 +200,10 @@ if (STEPS.includes("bauteil")) {
   (bind i ${V("GriffIndex")})
   (bind k (select (>= i 0) i 0))
   (bind ziel (select ${V("HaltenGriff")} (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLinksHalten) k) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLinksNormal) k)))
-  (bind will (and (>= i 0) (and (> (Math|Vector|VectorLength ziel) 0.1) (or ${V("HaltenGriff")} ${V("HackeHaltung")}))))
+  ; S7even 16.10.: bei den Spitzhacken-Hieben klebte die linke Hand am Stiel -> dort führt die Animation (Hieb = Kanal StateSlot aktiv),
+  ; nur Halte-Pose und Halten-Schleifen ziehen die Hand an den Stiel
+  (bind hieb (Animation|Montage|IsSlotActive :self (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})) :SlotNodeName "StateSlot"))
+  (bind will (and (>= i 0) (and (> (Math|Vector|VectorLength ziel) 0.1) (or ${V("HaltenGriff")} (and ${V("HackeHaltung")} (not hieb))))))
   (Variables|Default|SetLinksAlpha (Math|Float|Clamp(Float) (+ ${V("LinksAlpha")} (* Dt (select will 7.0 -7.0))) 0.0 1.0))
   (bind abp (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG}))))
   (Class|ABPAshFigur|SetAshLinksZiel :self abp :AshLinksZiel ziel)

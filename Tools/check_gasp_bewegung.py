@@ -3500,13 +3500,13 @@ def wz_links_end():
     for k in ("hacke", "beil_halten"):
         if g[k][1] < 0.95 or g[k][0] > 3.0:
             err(f"linke Hand {k}: nicht am Stiel ({g[k]})")
-    for k in ("beil", "hacke_gelaufen"):
+    for k in ("beil", "hacke_gelaufen", "hacke_hieb"):
         if g[k][1] > 0.05:
             err(f"linke Hand {k}: Ausrichtung an, obwohl einhändig ({g[k]})")
 
 
 if PART == "links_hand_bew":
-    STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release),
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release), (9.6, wz_links("hacke_hieb", "AshLeftHand_Pickaxe")),
              (11.0, wz_links("hacke", "AshLeftHand_Pickaxe")), (11.2, walk_on), (12.5, wz_links("hacke_gelaufen", "AshLeftHand_Pickaxe")), (12.6, walk_off),
              (13.0, equip("Tool_StoneHatchet")), (15.0, wz_vor("Ash_Test_Eiche")), (15.5, wz_links("beil", "AshLeftHand_Hatchet_Hold")), (15.6, swing),
              (19.0, wz_links("beil_halten", "AshLeftHand_Hatchet_Hold")), (19.1, swing_release), (21.0, wz_links_end), (21.2, None)]
