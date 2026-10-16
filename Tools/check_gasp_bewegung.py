@@ -3993,6 +3993,33 @@ if PART == "halter_wechsel_bew":   # Task 3: Schwert -> Speer: wegstecken, dann 
     STEPS = [(6.0, setup), (6.5, equip("Weapon_WoodenSpear")), (8.0, reselect("Weapon_WoodenSpear")), (9.6, equip("Weapon_Sword")), (11.2, hand_mesh("schwert")),
              (11.3, halter_start("Schwert->Speer")), (11.3, reselect("Weapon_WoodenSpear"))] + probes(11.3, 1.9) + [(13.25, halter_auswerten(chk_wechsel)), (13.4, None)]
     STEPS.sort(key=lambda x: x[0])
+# ---- Werkzeuge Task 6: Beil/Spitzhacke greifen zur Hüfte (Halterungs-Art 3 wie die Fackel: Bewegung, nie am Körper), Messer ohne
+#      Bewegung; Trage-Haltung = Paket-Einhand-Satz (AshHaltung 1)
+def wz_haltung_einhand(label):
+    def fn():
+        h = schicht_ai(pawn().get_editor_property("mesh")).get_editor_property("AshHaltung")
+        print(f"{TAG} Werkzeug Trage-Haltung {label}: AshHaltung {h}")
+        if h != 1:
+            err(f"{label}: Trage-Haltung {h} statt 1 (Paket-Einhand)")
+    return fn
+
+
+def chk_keine_montage():
+    def c(hp, label):
+        anims = {x[1] for x in hp if x[1]}
+        if anims:
+            err(f"{label}: Zieh-Montage {anims}, erwartet keine")
+    return c
+
+
+if PART == "werkzeug_ziehen_bew":
+    STEPS = [(6.0, setup), (6.2, halter_start("Beil greifen")), (6.2, equip("Tool_StoneHatchet"))] + probes(6.2, 1.5) + \
+            [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))), (8.0, wz_haltung_einhand("Beil")),
+             (8.2, halter_start("Beil weglegen")), (8.2, reselect("Tool_StoneHatchet"))] + probes(8.2, 1.5) + \
+            [(9.75, halter_auswerten(chk_montage("AS_Unequip_1H-To-BH_Seq_MH"))),
+             (10.0, halter_start("Messer")), (10.0, equip("Ash_Knife"))] + probes(10.0, 1.5) + \
+            [(11.55, halter_auswerten(chk_keine_montage())), (11.8, wz_haltung_einhand("Messer")), (12.0, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "halter_werkzeug_bew":   # Task 3: Schwert (Hüfte; Werkzeuge seit 15.10. nie am Körper) und Bogen (Rücken) bekommen die Zieh-Bewegung
     STEPS = [(6.0, setup), (6.2, halter_start("Schwert ziehen")), (6.2, equip("Weapon_Sword"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
              (7.8, reselect("Weapon_Sword")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \
