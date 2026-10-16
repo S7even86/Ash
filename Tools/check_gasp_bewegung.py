@@ -5988,6 +5988,14 @@ def hz_mesh(a):
     return next((c for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "StaticMesh"), None)
 
 
+def hz_inv(row):
+    # Menge im Inventar: GetItemList liefert eine Zuordnung Zeile -> Menge (wie check_valley_resources.py); inv_zahl fand Stöcke nicht
+    pc = unreal.GameplayStatics.get_player_controller(world(), 0)
+    liste = pc.call_method("GetInventoryContainer_BPI").call_method("GetItemList")
+    st["hz_inv_text"] = str(dict(liste))[:200]
+    return sum(int(v) for k, v in liste.items() if str(k) == row)
+
+
 def hz_items():
     return list(unreal.GameplayStatics.get_all_actors_of_class(world(), BP_ITEM))
 
@@ -5995,7 +6003,7 @@ def hz_items():
 # Äste: drei Äste 1,5 m vor dem Spieler, je E (TryInteract wie haeuten_bew) -> 1–2 Stöcke ins Inventar, Ast weg (kein Modell mehr)
 def ast_vor():
     st["ast"] = [hz_spawn(i, 150.0, (i - 1) * 120.0, 30.0 * i) for i in range(3)]
-    st["ast_inv"] = [inv_zahl("Ash_Stick")]
+    st["ast_inv"] = [hz_inv("Ash_Stick")]
     for a in st["ast"]:
         sm = hz_mesh(a)
         m = sm.get_editor_property("static_mesh") if sm else None
@@ -6007,14 +6015,15 @@ def ast_vor():
 def ast_e(i):
     def fn():
         st["ast"][i].call_method("TryInteract_BPI", (True, unreal.GameplayStatics.get_player_controller(world(), 0)))
-        st["ast_inv"].append(inv_zahl("Ash_Stick"))
+        st["ast_inv"].append(hz_inv("Ash_Stick"))
     return fn
 
 
 def ast_end():
     inv = st["ast_inv"]
     je = [inv[i + 1] - inv[i] for i in range(len(inv) - 1)]
-    print(f"{TAG} Stöcke im Inventar {inv} -> je Ast {je}")
+    boden = sum(int(it.get_editor_property("Amount")) for it in hz_items() if str(it.get_editor_property("ItemHandle").row_name) == "Ash_Stick")
+    print(f"{TAG} Stöcke im Inventar {inv} -> je Ast {je}; jetzt {hz_inv('Ash_Stick')} ({st.get('hz_inv_text')}), am Boden {boden}, Beute {[str(a.get_editor_property('LootHandle').row_name) for a in st['ast']]}")
     for a, n in zip(st["ast"], je):
         sm = hz_mesh(a)
         m = sm.get_editor_property("static_mesh") if sm else None
@@ -6082,10 +6091,12 @@ def th_zustand(a):
 def th_vor():
     for f in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.InstancedFoliageActor):
         f.set_actor_enable_collision(False)
-    st["th"] = {"Tanne": hz_spawn(3, 300.0, 0.0, 90.0), "Kiefer": hz_spawn(4, 300.0, -900.0, 90.0)}
+    # beide mehr als 8 m (BauAbstand) von jedem Bauteil weg – die Standfackel im Schlafraum hielt die Kiefer sonst zurück (richtig so)
+    st["th"] = {"Tanne": hz_spawn(3, 300.0, 0.0, 90.0), "Kiefer": hz_spawn(4, 1100.0, 0.0, 90.0)}
     for n, a in st["th"].items():
         z = th_zustand(a)
-        print(f"{TAG} Totholz {n} ({a.get_class().get_name()}) bei {a.get_actor_location()}: {z}")
+        bau = min(((b.get_actor_location() - a.get_actor_location()).length() for b in unreal.GameplayStatics.get_all_actors_of_class(world(), BAU_C)), default=-1.0)
+        print(f"{TAG} Totholz {n} ({a.get_class().get_name()}) bei {a.get_actor_location()}, nächstes Bauteil {bau:.0f} cm: {z}")
         soll = 3 if n == "Tanne" else 2
         if z["Stuecke"] != soll or z["RestStuecke"] != soll or not z["Sichtbar"] or not z["Kollision"] or z["Stamm"] or not z["Liegt"] or z["Destructed"]:
             err(f"{n}: Startzustand falsch (erwartet {soll} Stücke, liegt sichtbar mit Kollision, kein zweiter Stamm)")

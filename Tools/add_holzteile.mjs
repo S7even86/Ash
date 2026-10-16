@@ -182,9 +182,11 @@ if (STEPS.includes("spawner")) {
   // Klassen fest (der MCP kann keine Klassen-Parameter anlegen): 0–2 Ast A–C, 3 Totholz Tanne, 4 Totholz Kiefer
   const KL = ["BP_AshCollectable_Branch_A", "BP_AshCollectable_Branch_B", "BP_AshCollectable_Branch_C", "BP_AshDeadwood_FallenFir", "BP_AshDeadwood_FallenPine"]
     .map(n => `/Game/Ash/Items/Resources/${n}.${n}_C`);
-  const kette = i => i === KL.length - 1 ? `(return (Game|SpawnActorfromClass :Class "${KL[i]}" :SpawnTransform tf :CollisionHandlingOverride "AlwaysSpawn"))`
+  const kette = i => i === KL.length - 1 ? `(bind a${i} (Game|SpawnActorfromClass :Class "${KL[i]}" :SpawnTransform tf :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+    (return a${i})`
     : `(if (== Which ${i})
-    (return (Game|SpawnActorfromClass :Class "${KL[i]}" :SpawnTransform tf :CollisionHandlingOverride "AlwaysSpawn"))
+    (bind a${i} (Game|SpawnActorfromClass :Class "${KL[i]}" :SpawnTransform tf :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+    (return a${i})
     (else
       ${kette(i + 1)}))`;
   await writeFn(SPAWNER, "DebugSpawnHolz", [["Which", "int"], ["Location", VEC], ["Yaw", "float"], ["Spawned", { class: "/Script/Engine.Actor" }, "out"]], `(fn DebugSpawnHolz (Which Location Yaw)

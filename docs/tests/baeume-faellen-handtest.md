@@ -57,6 +57,21 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 | 5.3 | (zur Info) | Holz und Äste am Boden verschwinden nach **30 echten Minuten** ohne Spieler in der Nähe (**entschieden 16.10.**, keine Frage mehr) | |
 | 5.4 | (zur Info) | Ein angefangener Stamm verschwindet nach 1 Spieltag. **Bekannt:** die Liste der Reste wird nicht gespeichert – nach dem Laden verschwinden alte Reste nach ESRPGs Regel (5 Minuten) | |
 
+## 6. Äste, Holz am Boden, Totholz (17.10.)
+
+Ort: Testfläche **„Wald“** auf `L_AshTests` (westlich vom Wasserraum, bei der Notiz „wald hier“). Vorne je Baumart/Größe ein Baum mit blauem
+Schild, davor eine Reihe Totholz (Tanne, Kiefer, 2 Kirsch-Stücke) und drei Äste, dahinter ein kleiner gemalter Mischwald mit Ästen und Totholz.
+
+| Nr. | Was tun | Worauf achten | Ergebnis |
+|---|---|---|---|
+| 6.1 | Vor einem Ast **E** drücken | 1–2 Stöcke im Inventar, Ast weg. Sehen die Äste am Boden echt aus? Auch im gemalten Wald einen Ast aufheben | |
+| 6.2 | Ein Stück vom Totholz hacken, dann Holz vom Stamm einer Eiche fallen lassen (Inventar → wegwerfen) | Am Boden liegen **Holzscheite**: Weichholz hell, Hartholz dunkel. Passen die Farben? | |
+| 6.3 | Totholz-Tanne mit dem Steinbeil ganz zerlegen | 3 Stücke, je Stück Weichholz am Boden, danach ist der Stamm weg. Trifft der Hieb gut, ohne steil nach unten zu schauen? Läuft man plausibel gegen den Stamm (nicht durch ihn, keine unsichtbare Wand)? | |
+| 6.4 | Kirsch-Stücke und Kiefer ansehen und anhacken | Größe/Optik passend für „Totholz“? (Kirsch-Stücke sind dünn, nur 15 cm) | |
+| 6.5 | (dauert) | Neues Totholz kommt nach 3 Spieltagen an derselben Stelle – nur wenn niemand in der Nähe ist | |
+| 6.6 | Im gemalten Mischwald einen Baum anschlagen | Wird aus der Instanz der fällbare Baum (gleiches Aussehen)? | |
+| 6.7 | Am **sonnigen Waldrand** stehen und die Schatten am Boden nah an den Bäumen ansehen | Projekt-Einstellung seit 17.10.: Wind-Schatten nur in Kameranähe neu zeichnen (`r.Shadow.Virtual.Clipmap.WPODisableDistance.LodBias=1`, 15–23 % schneller). Flackern oder springen nahe Schatten? | |
+
 ## Bekannte Lücken (zur Info, kein Fehler)
 
 - Kerbe sieht flach/hell aus (aufgemaltes Bild am Stamm).

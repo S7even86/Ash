@@ -1856,3 +1856,65 @@ Grafikspeicher, aber keine Bildzeit – die wirksamen Hebel bleiben Dichte und S
 `docs/analysis/2026-10-16-waldtest.md`, vierte Messung). `Forest_08` bleibt aus (sein Ersatzmodell hat schon nur 13.000 Dreiecke).
 Der Ordner `Vendor` ist nicht in Git – die Einstellung lebt nur auf diesem PC; `setup_foliage_resources.py buche_rt` setzt sie wieder
 (z. B. nach neuem Herunterladen). Zurückstellen: *Enabled* aus.
+
+### 46.8 Äste als Sammelgut (17.10.)
+
+Drei Äste aus den MGE-Megascans (`SM_WoodBranchA/B/C`) liegen als Sammelobjekte am Boden – wie die Kräuter: **E drücken → 1–2 Stöcke** (`Ash_Stick`)
+ins Inventar, der Ast verschwindet und wächst nach ESRPGs Sammel-Regel nach.
+
+| Teil | Wo | Was einstellen |
+|---|---|---|
+| `BP_AshCollectable_Branch_A` … `_C` | `Content/Ash/Items/Resources/` | Klassen-Standardwerte: **Loot Handle** (Beute, `Ash_Branch`), **Respawn Time** (600 s), **Default Mesh** (Modell) |
+| `FT_AshCollectable_Branch_A` … `_C` | ebenda | Foliage-Typ zum Malen; **Cull Distance** 6000 / 8000 (ab 60 m ausblenden, wie die Kräuter), **Density** |
+| `BP_AshInstanced_Branch_*` | ebenda | Tausch-Teil (macht aus der gemalten Instanz beim Benutzen den Sammel-BP) – nichts einstellen |
+| Beute `Ash_Branch` | `Tools/ash_tables/ash_loot_slice.csv` | Zeile `Ash_Branch,Ash_Stick:1:1-2` (= 100 % Chance, 1–2 Stück); ändern, dann bei Claude `apply_loot.py Ash_Branch` |
+
+### 46.9 Holz am Boden (17.10.)
+
+Holz, das am Boden liegt (aus einem Stamm-Stück oder fallen gelassen), zeigt jetzt **Brennholz-Scheite** statt des ESRPG-Klotzes. Jede Holzgruppe
+hat eine eigene Farbe: **Weichholz hell, Eschenholz mittel, Hartholz dunkel**. Das Symbol im Inventar bleibt gleich.
+
+| Holz (Zeile) | Boden-Modell | Material (Farbe) |
+|---|---|---|
+| Weichholz (`Component_Wood`) | `SM_AshHolz_Weich` (Scheit 01) | `Materials/MI_AshHolz_Weich` |
+| Hartholz (`Ash_Wood_Oak`) | `SM_AshHolz_Hart` (Scheit 02) | `Materials/MI_AshHolz_Hart` |
+| Eschenholz (`Ash_Wood_Ash`) | `SM_AshHolz_Esche` (Scheit 03) | `Materials/MI_AshHolz_Esche` |
+
+**Farbe ändern:** Material-Instanz doppelklicken → Wert **_Color** (Faktor auf das Kirschholz-Bild: über 1 heller, unter 1 dunkler; heute Weich
+1,5/1,35/1,0, Hart 0,5/0,42/0,36, Esche 1,05/0,97/0,82) – oder die Zahlen in `Tools/holzteile_setup.py` (`HOLZ_BODEN`) ändern und Teil `holz_boden` laufen lassen.
+**Welches Modell am Boden liegt** steht in der ESRPG-Tabelle `DT_Items`, Spalte *Static Meshes*, Eintrag **„Drop“**. Quelle der Werte:
+`Tools/ash_tables/ash_meshes.csv` (Spalte `drop`), einspielen mit `apply_meshes.py --nur-drop`.
+Die Scheite stammen aus dem Lager-Paket „Black Cherry Firewood Pieces 01“ (jetzt `Content/Vendor/B3D/…`, nicht in Git).
+
+### 46.10 Totholz (17.10.)
+
+Liegende Stämme im Wald, die man **wie einen gefällten Stamm** mit dem Beil zerlegt: Stück für Stück, jedes Stück wirft **Weichholz** aus
+(`Ash_Deadwood_Stueck`, 2–3 je Stück, besseres Beil = manchmal doppelt). Totholz fällt nicht, hat keinen Stumpf und keine Kerbe.
+Ganz zerlegt (oder nach dem Verrotten) liegt nach **3 Spieltagen** neues Totholz an der Stelle – nur wenn kein Spieler in 60 m Nähe ist und
+in 8 m nichts gebaut ist (gleiche Regeln wie beim Nachwachsen der Bäume). Unberührtes Totholz verrottet nie.
+
+| Totholz-BP | Modell | Länge | Stücke |
+|---|---|---|---|
+| `BP_AshDeadwood_FallenFir` | MGE `SM_FallenFirTree` (umgestürzte Tanne) | 7,3 m | 3 |
+| `BP_AshDeadwood_FallenPine` | MGE `SM_FallenPineTree` (Kiefer) | 3,6 m | 2 |
+| `BP_AshDeadwood_CherryTrunk01` / `02` | Black Cherry Stammstück (`Content/Vendor/BlackCherryBrokenTrunks01`) | 2,0 / 1,6 m | 2 |
+
+Alle vier sind Kinder von `BP_AshDeadwood_Base` (dort steht die Logik), das wiederum ein Kind von `BP_AshTree_Base` ist (Speichern, Koop, Verrotten kommen
+von dort). Zum Malen: `FT_AshDeadwood_<Name>` (ohne Wind, **Density** 0,1 = dünn gesät, **Cull Distance** 0 / 0).
+
+| Wert (Suchwort im BP, Kategorie Ash\|Baum) | Bedeutung | Stand |
+|---|---|---|
+| **Stuecke** | Stücke je Stamm (ab 5 m Länge 3, sonst 2; rechnet `holzteile_setup.py totholz_werte`) | 2–3 |
+| **Stueck Haltbarkeit** | Schaden je Stück (Steinbeil ~16 je Hieb → 3 Hiebe) | 40 |
+| **Respawn Tage** | Spieltage bis neues Totholz kommt (daraus *Respawn Time* in Sekunden) | 3 |
+| **Verrott Reste** / **Verrott Stamm** | Holz am Boden / angefangener Stamm verschwinden nach so vielen Sekunden ohne Spieler | 1800 / 3600 |
+| **Stueck Loot Handle** | Beute je Stück | `Ash_Deadwood_Stueck` |
+
+**Ändern:** Zahlen in `Tools/holzteile_setup.py` (`STUECKE_AB_CM`, `TOTHOLZ_LEBEN`; die übrigen übernimmt es von `BP_AshTree_Base`), dann bei Claude
+`holzteile_setup.py totholz_werte` + `speichern` – auch nach jeder Änderung der Tageslänge. Beute: `ash_loot_slice.csv` Zeile `Ash_Deadwood_Stueck`.
+**Neues Totholz-Modell:** Modell muss entlang seiner X-Achse liegen (das Skript prüft es); Eintrag in `TOTHOLZ` (`holzteile_setup.py`) und in
+`TOTHOLZ` (`setup_foliage_resources.py`), dann `totholz_basis`, `totholz_werte`, `setup_foliage_resources.py holz`, `speichern`.
+
+**Testfläche „Wald“ auf `L_AshTests`** (westlich vom Wasserraum, bei S7evens Notiz „wald hier“): je Baumart und Größe ein fällbarer Baum, eine Reihe
+Totholz und Äste, alles mit blauen Schildern; dahinter ein kleiner Mischwald als Foliage (zum Testen des Tauschs beim Treffen). Neu aufbauen:
+`holzteile_setup.py wald` (ersetzt nur Teile mit dem Tag `AshWald`).
