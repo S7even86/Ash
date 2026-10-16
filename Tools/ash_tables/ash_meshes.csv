@@ -5,21 +5,21 @@ Ash_Knife_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh,/G
 Tool_StoneHatchet,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,Tool_StoneHatchet,0 0 90,0 0 0,1,,Blatt auf Y statt X – Drehung im Handtest prüfen
 Tool_StoneHatchet_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,Tool_StoneHatchet,0 0 90,0 0 0,1,,wie Tool_StoneHatchet
 Tool_StoneHatchet_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh,Tool_StoneHatchet,0 0 90,0 0 0,1,,wie Tool_StoneHatchet
-Tool_StonePickaxe,/Game/Ash/Items/StonePickaxe/SM_AshStonePickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,,Kopf auf Y statt X – Drehung im Handtest prüfen
-Tool_StonePickaxe_Gut,/Game/Ash/Items/StonePickaxe/SM_AshStonePickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,,wie Tool_StonePickaxe
-Tool_StonePickaxe_Meister,/Game/Ash/Items/StonePickaxe/SM_AshStonePickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,,wie Tool_StonePickaxe
+Tool_StonePickaxe,/Game/Ash/Items/StonePickaxe/SM_AshStonePickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,,Kopf auf Y statt X – Drehung im Handtest prüfen
+Tool_StonePickaxe_Gut,/Game/Ash/Items/StonePickaxe/SM_AshStonePickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,,wie Tool_StonePickaxe
+Tool_StonePickaxe_Meister,/Game/Ash/Items/StonePickaxe/SM_AshStonePickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh,Tool_StonePickaxe,0 0 90,0 0 0,1,,wie Tool_StonePickaxe
 Tool_StoneShovel,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,,136 cm Pivot Mitte (ESRPG 175 cm) – Griffpunkt im Handtest prüfen
 Tool_StoneShovel_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,,wie Tool_StoneShovel
 Tool_StoneShovel_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,,wie Tool_StoneShovel
 Tool_Mallet,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,57 cm wie ESRPG
 Tool_Mallet_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,wie Tool_Mallet
 Tool_Mallet_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,wie Tool_Mallet
-Tool_MetalHatchet,/Game/Ash/Items/MetalHatchet/SM_AshMetalHatchet_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Stufe 3 vorbereitet – Drehung wie Steinbeil angenommen
-Tool_MetalHatchet_Gut,/Game/Ash/Items/MetalHatchet/SM_AshMetalHatchet_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,wie Tool_MetalHatchet
-Tool_MetalHatchet_Meister,/Game/Ash/Items/MetalHatchet/SM_AshMetalHatchet_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,wie Tool_MetalHatchet
-Tool_MetalPickaxe,/Game/Ash/Items/MetalPickaxe/SM_AshMetalPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Stufe 3 vorbereitet – Drehung wie Steinhacke angenommen
-Tool_MetalPickaxe_Gut,/Game/Ash/Items/MetalPickaxe/SM_AshMetalPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,wie Tool_MetalPickaxe
-Tool_MetalPickaxe_Meister,/Game/Ash/Items/MetalPickaxe/SM_AshMetalPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,wie Tool_MetalPickaxe
+Tool_MetalHatchet,/Game/Ash/Items/MetalHatchet/SM_AshMetalHatchet_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Stufe 3 vorbereitet – Drehung wie Steinbeil angenommen
+Tool_MetalHatchet_Gut,/Game/Ash/Items/MetalHatchet/SM_AshMetalHatchet_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,wie Tool_MetalHatchet
+Tool_MetalHatchet_Meister,/Game/Ash/Items/MetalHatchet/SM_AshMetalHatchet_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,wie Tool_MetalHatchet
+Tool_MetalPickaxe,/Game/Ash/Items/MetalPickaxe/SM_AshMetalPickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Stufe 3 vorbereitet – Drehung wie Steinhacke angenommen
+Tool_MetalPickaxe_Gut,/Game/Ash/Items/MetalPickaxe/SM_AshMetalPickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,wie Tool_MetalPickaxe
+Tool_MetalPickaxe_Meister,/Game/Ash/Items/MetalPickaxe/SM_AshMetalPickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,wie Tool_MetalPickaxe
 Tool_Shovel,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,,Stufe 3 vorbereitet
 Tool_Shovel_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,,wie Tool_Shovel
 Tool_Shovel_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh,Tool_Shovel,0 0 0,0 0 0,1,,wie Tool_Shovel
@@ -43,15 +43,15 @@ Weapon_Metal_Axe,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe,/
 Weapon_Metal_Axe_Gut,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe,Weapon_Metal_Axe,0 0 180,0 0 0,1,Polearm,wie Weapon_Metal_Axe,
 Weapon_Metal_Axe_Meister,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe,Weapon_Metal_Axe,0 0 180,0 0 0,1,Polearm,wie Weapon_Metal_Axe,
 Ammo_Arrow,/Game/Ash/Items/Arrow/SM_AshArrow,,,0 0 0,0 0 0,1,,Paket 7c Pfeil am Boden (Brushify, gedreht: Tools/make_arrow_meshes.py); im Flug DT_Projectiles über setup_arrow.py,
-Tool_CopperHatchet,/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
-Tool_CopperHatchet_Gut,/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
-Tool_CopperHatchet_Meister,/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
-Tool_CopperPickaxe,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
-Tool_CopperPickaxe_Gut,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
-Tool_CopperPickaxe_Meister,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Stiel,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
-Ash_Knife_Copper,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
-Ash_Knife_Copper_Gut,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
-Ash_Knife_Copper_Meister,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
+Tool_CopperHatchet,/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
+Tool_CopperHatchet_Gut,/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
+Tool_CopperHatchet_Meister,/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh,Tool_MetalHatchet,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenbeil
+Tool_CopperPickaxe,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
+Tool_CopperPickaxe_Gut,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
+Tool_CopperPickaxe_Meister,/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh,Tool_MetalPickaxe,0 0 90,0 0 0,1,,Kupfer-Stufe 11.10. – Drehung wie Eisenhacke
+Ash_Knife_Copper,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
+Ash_Knife_Copper_Gut,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
+Ash_Knife_Copper_Meister,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,Kupfer-Stufe 11.10. – Griff wie Steinmesser
 Ash_Copper_Lump,/Game/Vendor/ArtisanToolsPack/Meshes/CopperLump_Mesh,,,,,,,nur am Boden
 Ash_Copper_Ingot,/Game/Vendor/ArtisanToolsPack/Meshes/CopperIngot_Mesh,,,,,,,nur am Boden
 Ash_Iron_Lump,/Game/Vendor/ArtisanToolsPack/Meshes/IronLump_Mesh,,,,,,,nur am Boden
@@ -68,24 +68,24 @@ Tool_CopperHoe_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/CopperHoe_Mesh,/Game
 Tool_CopperHammer,/Game/Vendor/ArtisanToolsPack/Meshes/CopperRoundedMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperRoundedMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_CopperHammer_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/CopperRoundedMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperRoundedMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_CopperHammer_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/CopperRoundedMallet_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/CopperRoundedMallet_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Ash_Knife_Iron,/Game/Ash/Items/IronKnife/SM_AshIronKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/IronCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Ash_Knife_Iron_Gut,/Game/Ash/Items/IronKnife/SM_AshIronKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/IronCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Ash_Knife_Iron_Meister,/Game/Ash/Items/IronKnife/SM_AshIronKnife_Griff,/Game/Vendor/ArtisanToolsPack/Meshes/IronCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Ash_Knife_Iron,/Game/Ash/Items/IronKnife/SM_AshIronKnife_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Ash_Knife_Iron_Gut,/Game/Ash/Items/IronKnife/SM_AshIronKnife_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Ash_Knife_Iron_Meister,/Game/Ash/Items/IronKnife/SM_AshIronKnife_Handle,/Game/Vendor/ArtisanToolsPack/Meshes/IronCarvingKnife_Mesh,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_IronHoe,/Game/Vendor/ArtisanToolsPack/Meshes/IronHoe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronHoe_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_IronHoe_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/IronHoe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronHoe_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_IronHoe_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/IronHoe_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronHoe_Mesh,Tool_StoneShovel,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_IronHammer,/Game/Vendor/ArtisanToolsPack/Meshes/IronHammer_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronHammer_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_IronHammer_Gut,/Game/Vendor/ArtisanToolsPack/Meshes/IronHammer_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronHammer_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_IronHammer_Meister,/Game/Vendor/ArtisanToolsPack/Meshes/IronHammer_Mesh,/Game/Vendor/ArtisanToolsPack/Meshes/IronHammer_Mesh,Tool_Mallet,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Tool_SteelHatchet,/Game/Ash/Items/SteelHatchet/SM_AshSteelHatchet_Stiel,/Game/Ash/Items/Steel/SM_AshSteelAxe,Tool_MetalHatchet,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Tool_SteelHatchet_Gut,/Game/Ash/Items/SteelHatchet/SM_AshSteelHatchet_Stiel,/Game/Ash/Items/Steel/SM_AshSteelAxe,Tool_MetalHatchet,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Tool_SteelHatchet_Meister,/Game/Ash/Items/SteelHatchet/SM_AshSteelHatchet_Stiel,/Game/Ash/Items/Steel/SM_AshSteelAxe,Tool_MetalHatchet,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Tool_SteelPickaxe,/Game/Ash/Items/SteelPickaxe/SM_AshSteelPickaxe_Stiel,/Game/Ash/Items/Steel/SM_AshSteelPickAxe,Tool_MetalPickaxe,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Tool_SteelPickaxe_Gut,/Game/Ash/Items/SteelPickaxe/SM_AshSteelPickaxe_Stiel,/Game/Ash/Items/Steel/SM_AshSteelPickAxe,Tool_MetalPickaxe,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Tool_SteelPickaxe_Meister,/Game/Ash/Items/SteelPickaxe/SM_AshSteelPickaxe_Stiel,/Game/Ash/Items/Steel/SM_AshSteelPickAxe,Tool_MetalPickaxe,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Ash_Knife_Steel,/Game/Ash/Items/SteelKnife/SM_AshSteelKnife_Griff,/Game/Ash/Items/Steel/SM_AshSteelKnife,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Ash_Knife_Steel_Gut,/Game/Ash/Items/SteelKnife/SM_AshSteelKnife_Griff,/Game/Ash/Items/Steel/SM_AshSteelKnife,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
-Ash_Knife_Steel_Meister,/Game/Ash/Items/SteelKnife/SM_AshSteelKnife_Griff,/Game/Ash/Items/Steel/SM_AshSteelKnife,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Tool_SteelHatchet,/Game/Ash/Items/SteelHatchet/SM_AshSteelHatchet_Handle,/Game/Ash/Items/Steel/SM_AshSteelAxe,Tool_MetalHatchet,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Tool_SteelHatchet_Gut,/Game/Ash/Items/SteelHatchet/SM_AshSteelHatchet_Handle,/Game/Ash/Items/Steel/SM_AshSteelAxe,Tool_MetalHatchet,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Tool_SteelHatchet_Meister,/Game/Ash/Items/SteelHatchet/SM_AshSteelHatchet_Handle,/Game/Ash/Items/Steel/SM_AshSteelAxe,Tool_MetalHatchet,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Tool_SteelPickaxe,/Game/Ash/Items/SteelPickaxe/SM_AshSteelPickaxe_Handle,/Game/Ash/Items/Steel/SM_AshSteelPickAxe,Tool_MetalPickaxe,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Tool_SteelPickaxe_Gut,/Game/Ash/Items/SteelPickaxe/SM_AshSteelPickaxe_Handle,/Game/Ash/Items/Steel/SM_AshSteelPickAxe,Tool_MetalPickaxe,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Tool_SteelPickaxe_Meister,/Game/Ash/Items/SteelPickaxe/SM_AshSteelPickaxe_Handle,/Game/Ash/Items/Steel/SM_AshSteelPickAxe,Tool_MetalPickaxe,0 0 90,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Ash_Knife_Steel,/Game/Ash/Items/SteelKnife/SM_AshSteelKnife_Handle,/Game/Ash/Items/Steel/SM_AshSteelKnife,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Ash_Knife_Steel_Gut,/Game/Ash/Items/SteelKnife/SM_AshSteelKnife_Handle,/Game/Ash/Items/Steel/SM_AshSteelKnife,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
+Ash_Knife_Steel_Meister,/Game/Ash/Items/SteelKnife/SM_AshSteelKnife_Handle,/Game/Ash/Items/Steel/SM_AshSteelKnife,Tool_SharpStone,0 0 90,0 0 13,1,Tool,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_SteelShovel,/Game/Ash/Items/Steel/SM_AshSteelShovel,/Game/Ash/Items/Steel/SM_AshSteelShovel,Tool_Shovel,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_SteelShovel_Gut,/Game/Ash/Items/Steel/SM_AshSteelShovel,/Game/Ash/Items/Steel/SM_AshSteelShovel,Tool_Shovel,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",
 Tool_SteelShovel_Meister,/Game/Ash/Items/Steel/SM_AshSteelShovel,/Game/Ash/Items/Steel/SM_AshSteelShovel,Tool_Shovel,0 0 0,0 0 0,1,,"Werkzeug-Leiter 11.10. – Drehung wie das Gegenstück, Handtest",

@@ -3430,7 +3430,7 @@ if PART == "hacke_halten_bew":   # Hacke halten -> Mining_Loop (Treffer je Hieb)
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.3, wz_anim("k_hieb")),
              (11.3, wz_diag("hacke 2,3 s")), (13.6, wz_anim("k_schleife")), (13.7, swing_release), (14.0, wz_anim("k_ende")),
              (14.3, wz_erwarte("k_schleife", "AS_BH_Mining_Loop_Seq_Hacke_MH")), (14.3, wz_erwarte("k_ende", "AS_BH_Mining_Idle_Seq_Hacke_MH")), (14.5, None)]
-# ---- Halten-Griff (S7even 16.10.): beim Halten sitzt das Modell auf der Halten-Lage (AshGriff_<Name>_Halten), sonst auf der normalen
+# ---- Halten-Griff (S7even 16.10.): beim Halten sitzt das Modell auf der Halten-Lage (AshGrip_*_Hold), sonst auf der normalen
 def g_lage(key):
     def fn():
         h = pawn().get_editor_property("UsableItemActor")
@@ -3486,7 +3486,7 @@ if PART == "hacke_haltung_bew":   # Hacke: nach dem Hieb Zweihand-Haltung (AS_2H
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release), (9.7, wz_diag("hacke nach Hieb")), (10.7, wz_diag("hacke 1,7 s")),
              (11.8, wz_haltung("nach")), (21.3, wz_haltung("spaet")), (21.4, swing), (21.55, swing_release)] +             [(23.8, walk_on), (25.0, wz_haltung("gelaufen")), (25.1, walk_off), (25.2, wz_haltung_end), (25.4, None)]
 def wz_links(key, sockel):
-    # linke Hand am Stiel (16.10.): Abstand Handgelenk hand_l zum Sockel AshLinks_* (an hand_r), Stärke LinksAlpha
+    # linke Hand am Stiel (16.10.): Abstand Handgelenk hand_l zum Sockel AshLeftHand_* (an hand_r), Stärke LinksAlpha
     def fn():
         m = pawn().get_editor_property("mesh")
         d = (m.get_socket_location("hand_l") - m.get_socket_location(sockel)).length()
@@ -3507,9 +3507,9 @@ def wz_links_end():
 
 if PART == "links_hand_bew":
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release),
-             (11.0, wz_links("hacke", "AshLinks_Hacke")), (11.2, walk_on), (12.5, wz_links("hacke_gelaufen", "AshLinks_Hacke")), (12.6, walk_off),
-             (13.0, equip("Tool_StoneHatchet")), (15.0, wz_vor("Ash_Test_Eiche")), (15.5, wz_links("beil", "AshLinks_Beil_Halten")), (15.6, swing),
-             (19.0, wz_links("beil_halten", "AshLinks_Beil_Halten")), (19.1, swing_release), (21.0, wz_links_end), (21.2, None)]
+             (11.0, wz_links("hacke", "AshLeftHand_Pickaxe")), (11.2, walk_on), (12.5, wz_links("hacke_gelaufen", "AshLeftHand_Pickaxe")), (12.6, walk_off),
+             (13.0, equip("Tool_StoneHatchet")), (15.0, wz_vor("Ash_Test_Eiche")), (15.5, wz_links("beil", "AshLeftHand_Hatchet_Hold")), (15.6, swing),
+             (19.0, wz_links("beil_halten", "AshLeftHand_Hatchet_Hold")), (19.1, swing_release), (21.0, wz_links_end), (21.2, None)]
 # ---- Werkzeuge Task 5: Treffer-Rückmeldung – Kamera-Stoß an Baum/Stein, Funken beim Beil am Kupfer (Klang/Späne: ESRPG, Handtest)
 def wz_fx_start(key):
     def fn():

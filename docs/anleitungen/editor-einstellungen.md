@@ -1668,10 +1668,10 @@ Getragen wird mit dem Einhand-Satz des Pakets (wie die Einhand-Waffen).
 
 ### 45.4 Griff in der Hand (selbst einstellen, 16.10.)
 
-Alle Beile und Spitzhacken haben seit 16.10. gleich lange Stiele (83 cm, `Tools/werkzeug_stiele.py`, Modelle `Items/<Werkzeug>/SM_Ash<Werkzeug>_Stiel`).
-Darum gibt es am Körper `MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` (Knochen `hand_r`) nur vier Griff-Sockel: **`AshGriff_Beil`**,
-**`AshGriff_Beil_Halten`** (beidhändiges Hacken), **`AshGriff_Hacke`**, **`AshGriff_Hacke_Halten`** (Abbau-Schleife); jedes Messer hat seinen
-eigenen **`AshGriff_<Messer>`**. So stellst du einen ein:
+Alle Beile und Spitzhacken haben seit 16.10. gleich lange Stiele (83 cm, `Tools/werkzeug_stiele.py`, Modelle `Items/<Werkzeug>/SM_Ash<Werkzeug>_Handle`).
+Darum gibt es am Körper `MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` (Knochen `hand_r`) nur vier Griff-Sockel: **`AshGrip_Hatchet`**,
+**`AshGrip_Hatchet_Hold`** (beidhändiges Hacken), **`AshGrip_Pickaxe`**, **`AshGrip_Pickaxe_Hold`** (Abbau-Schleife); jedes Messer hat seinen
+eigenen **`AshGrip_Knife (Kupfer/Eisen/Stahl) bzw. AshGrip_StoneKnife`**. So stellst du einen ein:
 
 1. Eine Werkzeug-Animation öffnen (Ordner `Ash/Characters/Animations/Werkzeug`, Liste: `griff_sockel.py liste`).
 2. Links im **Skeleton Tree** den Sockel `AshGriff_…` unter `hand_r` suchen (Zahnrad → *Show Mesh Sockets*), Rechtsklick → **Add Preview
@@ -1683,8 +1683,8 @@ eigenen **`AshGriff_<Messer>`**. So stellst du einen ein:
 
 
 **Linke Hand am Stiel (16.10.):** Bei Zweihand-Griffen zieht das Spiel das linke Handgelenk (`hand_l`) per IK auf einen Sockel an `hand_r`:
-**`AshLinks_Hacke`** (Spitzhacke: Hiebe und Zweihand-Haltung, Animation `AS_2H_Idle_Seq_MH`), **`AshLinks_Hacke_Halten`** (Abbau-Schleife)
-und **`AshLinks_Beil_Halten`** (Hack-Schleife). Das einhändige Beil hat keinen. Den Sockel verschiebst du dorthin, wo das linke Handgelenk
+**`AshLeftHand_Pickaxe`** (Spitzhacke: Hiebe und Zweihand-Haltung, Animation `AS_2H_Idle_Seq_MH`), **`AshLeftHand_Pickaxe_Hold`** (Abbau-Schleife)
+und **`AshLeftHand_Hatchet_Hold`** (Hack-Schleife). Das einhändige Beil hat keinen. Den Sockel verschiebst du dorthin, wo das linke Handgelenk
 sitzen soll; die Drehung der Hand kommt weiter aus der Animation. In der Vorschau des Animations-Editors wirkt die IK nicht, also danach
 im Spiel ansehen. Danach `Tools/griff_sockel.py uebernehmen`. Startlagen neu messen: `griff_sockel.py links --neu`.
 

@@ -1,5 +1,5 @@
 """Stiele angleichen (S7even 16.10.: „alles auf 83“): alle Beile wie das Steinbeil, alle Spitzhacken 83 cm Gesamtlänge; nur der Stiel wird
-gestreckt/gekürzt, der Kopf bleibt. Kopien je Werkzeug /Game/Ash/Items/<Werkzeug>/SM_Ash<Werkzeug>_Stiel (Vendor-Originale bleiben).
+gestreckt/gekürzt, der Kopf bleibt. Kopien je Werkzeug /Game/Ash/Items/<Werkzeug>/SM_Ash<Werkzeug>_Handle (Vendor-Originale bleiben).
 Jede Kopie wird so gelegt, dass Stielende und Kopf-Richtung wie bei der Vorlage liegen (Beile: Steinbeil, Spitzhacken: Steinspitzhacke) –
 dann gilt der Griff der Vorlage für alle (Sockel kopieren: Teil sockel, danach griff_sockel.py uebernehmen).
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/werkzeug_stiele.py <messen|bauen|sockel|messer_griff>" --project Ash
@@ -100,7 +100,7 @@ if PART == "bauen":
             MT.transform_mesh(dm, unreal.Transform(location=unreal.Vector(0, 0, 0), rotation=unreal.Rotator(roll=0.0, pitch=0.0, yaw=dreh), scale=unreal.Vector(1, 1, 1)))
             neu_ende = p["grenze"] - stiel_neu
             MT.translate_mesh(dm, unreal.Vector(ref["ex"], ref["ey"], ref["ende"] - neu_ende))
-            ziel = f"/Game/Ash/Items/{n}/SM_Ash{n}_Stiel"
+            ziel = f"/Game/Ash/Items/{n}/SM_Ash{n}_Handle"
             if eal.does_asset_exist(ziel):
                 new = unreal.load_asset(ziel)
                 _, oc = AU.copy_mesh_to_static_mesh(dm, new, unreal.GeometryScriptCopyMeshToAssetOptions(), unreal.GeometryScriptMeshWriteLOD())
@@ -127,8 +127,8 @@ if PART == "bauen":
     print(TAG, "bauen", out)
 
 if PART == "sockel":
-    # überholt seit 16.10.: Beile/Spitzhacken haben gemeinsame Sockel AshGriff_Beil/_Hacke (griff_sockel.py zusammenlegen)
-    raise RuntimeError(f"{TAG}: Teil sockel überholt – gemeinsame Sockel AshGriff_Beil/_Hacke, siehe griff_sockel.py")
+    # überholt seit 16.10.: Beile/Spitzhacken haben gemeinsame Sockel AshGrip_Hatchet/_Hacke (griff_sockel.py zusammenlegen)
+    raise RuntimeError(f"{TAG}: Teil sockel überholt – gemeinsame Sockel AshGrip_Hatchet/_Hacke, siehe griff_sockel.py")
     skm = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
     out = []
     for g, (vorlage, liste) in GRUPPEN.items():
@@ -144,7 +144,7 @@ if PART == "sockel":
 
 if PART == "messer_griff":
     # S7even 16.10.: Kupfermesser-Griff viel dünner (6,4 cm gegenüber 4 cm beim Steinmesser). Griff = unten (z < Klingenansatz), Querschnitt ×
-    # DUENN um die Griffmitte, zum Klingenansatz hin weich auf ×1; Kopie /Game/Ash/Items/<Name>/SM_Ash<Name>_Griff, AshMesh des BP darauf
+    # DUENN um die Griffmitte, zum Klingenansatz hin weich auf ×1; Kopie /Game/Ash/Items/<Name>/SM_Ash<Name>_Handle, AshMesh des BP darauf
     DUENN = {"CopperKnife": 0.6, "IronKnife": 0.6, "SteelKnife": 0.6}   # alle drei gleiche Form (Messung 16.10.)
     out = []
     for n, d in DUENN.items():
@@ -158,7 +158,7 @@ if PART == "messer_griff":
             if v.z < ansatz:
                 f = d if v.z <= weich else d + (1 - d) * (v.z - weich) / (ansatz - weich)
                 ME.set_vertex_position(dm, i, unreal.Vector(cx + (v.x - cx) * f, cy + (v.y - cy) * f, v.z), True)
-        ziel = f"/Game/Ash/Items/{n}/SM_Ash{n}_Griff"
+        ziel = f"/Game/Ash/Items/{n}/SM_Ash{n}_Handle"
         if eal.does_asset_exist(ziel):
             new = unreal.load_asset(ziel)
             _, oc = AU.copy_mesh_to_static_mesh(dm, new, unreal.GeometryScriptCopyMeshToAssetOptions(), unreal.GeometryScriptMeshWriteLOD())

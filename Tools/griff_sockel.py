@@ -1,16 +1,16 @@
 """Griff der Werkzeuge selbst einstellen (S7even 16.10.: „Positionen selbst justieren, jede Animation nacheinander“).
-Je Werkzeug ein Sockel AshGriff_<Name> am Körper (SKM_MH_Ash_M_BodyMesh, Knochen hand_r) = heutige Griff-Lage
+Griff-Sockel AshGrip_* (Namen englisch seit 16.10.) am Körper (SKM_MH_Ash_M_BodyMesh, Knochen hand_r) = heutige Griff-Lage
 (socket_weapon_r ∘ AshMesh des Gegenstands-BPs). S7even hängt im Animations-Editor das Werkzeug als Preview Asset an den Sockel,
 spielt die Werkzeug-Animationen ab und verschiebt/dreht den Sockel; danach schreibt `uebernehmen` die Sockel-Lage zurück ins AshMesh.
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/griff_sockel.py <anlegen|liste|uebernehmen> [Name,Name] [--neu]" --project Ash
   anlegen      Sockel anlegen, wo sie fehlen (--neu: auf die BP-Lage zurücksetzen); danach gehören die Sockel S7even
-  zusammenlegen  Beile/Spitzhacken: Stein-Sockel -> AshGriff_Beil/_Hacke (+ _Halten), Einzel-Sockel weg (gleich lange Stiele);
-                 Kupfer-/Eisen-/Stahlmesser: AshGriff_CopperKnife -> AshGriff_Messer
+  zusammenlegen  Beile/Spitzhacken: Stein-Sockel -> AshGrip_Hatchet/_Pickaxe (+ _Hold), Einzel-Sockel weg (gleich lange Stiele);
+                 Kupfer-/Eisen-/Stahlmesser: AshGriff_CopperKnife -> AshGrip_Knife
   liste        Sockel, Modell (für Add Preview Asset) und Animationen je Werkzeug
   uebernehmen  Sockel-Lage -> AshMesh-Lage im BP (Maßstab bleibt), BP kompilieren + speichern; Halten-Sockel -> AC_AshWerkzeug
                (GriffMeshes/GriffNormal/GriffHalten: beim Halten schaltet das Bauteil das Modell auf die Halten-Lage, S7even 16.10.)
-Beile und Spitzhacken haben zusätzlich AshGriff_<Name>_Halten für die beidhändigen Halten-Animationen (Wood-Chopping, Mining).
-  links        linke Hand am Stiel (S7even 16.10.): Sockel AshLinks_Hacke/_Hacke_Halten/_Beil_Halten an hand_r anlegen, wo sie fehlen
+Beile und Spitzhacken haben zusätzlich AshGrip_Hatchet_Hold / AshGrip_Pickaxe_Hold für die beidhändigen Halten-Animationen (Wood-Chopping, Mining).
+  links        linke Hand am Stiel (S7even 16.10.): Sockel AshLeftHand_Pickaxe/_Pickaxe_Hold/_Hatchet_Hold an hand_r anlegen, wo sie fehlen
                (--neu: zurücksetzen); Startlage = mittlere Lage der linken Hand zur rechten in der Zweihand-Animation. Der Sockel markiert,
                wohin das Handgelenk (hand_l) im Spiel gezogen wird; uebernehmen schreibt ihn nach AC_AshWerkzeug (LinksNormal/LinksHalten)."""
 import sys
@@ -62,21 +62,23 @@ skm = unreal.load_asset(BODY)
 hand = skm.find_socket("socket_weapon_r").get_socket_local_transform()   # Hand-Sockel (zu hand_r), an dem ESRPG den Gegenstand anhängt
 
 HALTEN = ("Beil", "Hacke")   # Gruppen mit eigenem Halten-Griff
-# Seit den gleich langen Stielen (werkzeug_stiele.py, 16.10.) ein Sockel je Gruppe: AshGriff_Beil/_Hacke (+ _Halten); Messer je Werkzeug
-GEMEINSAM = {"Beil": "AshGriff_Beil", "Hacke": "AshGriff_Hacke"}
+# Seit den gleich langen Stielen (werkzeug_stiele.py, 16.10.) ein Sockel je Gruppe: AshGrip_Hatchet/_Pickaxe (+ _Hold); Messer AshGrip_Knife bzw. AshGrip_StoneKnife
+GEMEINSAM = {"Beil": "AshGrip_Hatchet", "Hacke": "AshGrip_Pickaxe"}   # englische Namen seit 16.10. (S7even)
 # Kupfer-, Eisen- und Stahlmesser: gleiche Form + gleich dünner Griff (werkzeug_stiele.py messer_griff, 16.10.) -> ein Sockel; Steinmesser eigener
 MESSER_GEMEINSAM = ("CopperKnife", "IronKnife", "SteelKnife")
 
 
 def sockel_name(g, n, halten=False):
     if n in MESSER_GEMEINSAM:
-        return "AshGriff_Messer"
-    return (GEMEINSAM.get(g) or f"AshGriff_{n}") + ("_Halten" if halten else "")
+        return "AshGrip_Knife"
+    if n == "Knife":
+        return "AshGrip_StoneKnife"
+    return (GEMEINSAM.get(g) or f"AshGrip_{n}") + ("_Hold" if halten else "")
 
 
-LINKS = {("Hacke", False): ("AshLinks_Hacke", "Bewegung/MH/AS_2H_Idle_Seq_MH"),
-         ("Hacke", True): ("AshLinks_Hacke_Halten", "Werkzeug/AS_BH_Mining_Loop_Seq_Hacke_MH"),
-         ("Beil", True): ("AshLinks_Beil_Halten", "Werkzeug/AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")}   # Beil normal: einhändig, keine
+LINKS = {("Hacke", False): ("AshLeftHand_Pickaxe", "Bewegung/MH/AS_2H_Idle_Seq_MH"),
+         ("Hacke", True): ("AshLeftHand_Pickaxe_Hold", "Werkzeug/AS_BH_Mining_Loop_Seq_Hacke_MH"),
+         ("Beil", True): ("AshLeftHand_Hatchet_Hold", "Werkzeug/AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")}   # Beil normal: einhändig, keine
 
 
 def cs_xf(seq, bone, t):
@@ -99,7 +101,7 @@ if PART == "anlegen":
     for g, n in werkzeuge():
         if g in GEMEINSAM or n in MESSER_GEMEINSAM:
             continue   # gemeinsamer Sockel (zusammenlegen)
-        sn = f"AshGriff_{n}"
+        sn = sockel_name(g, n)
         if skm.find_socket(sn) and "--neu" not in sys.argv:
             out.append((sn, "schon da"))
             continue
@@ -130,18 +132,18 @@ if PART == "zusammenlegen":
     out = []
     for g, ziel in GEMEINSAM.items():
         vorlage = GRUPPEN[g][0]
-        for z in ("", "_Halten"):
-            if skm.find_socket(ziel + z):
-                out.append((ziel + z, "schon da"))
+        for z, zn in (("", ""), ("_Halten", "_Hold")):
+            if skm.find_socket(ziel + zn):
+                out.append((ziel + zn, "schon da"))
             else:
-                skm.rename_socket(f"AshGriff_{vorlage}{z}", ziel + z)
-                out.append((f"AshGriff_{vorlage}{z}", "->", ziel + z))
+                skm.rename_socket(f"AshGriff_{vorlage}{z}", ziel + zn)
+                out.append((f"AshGriff_{vorlage}{z}", "->", ziel + zn))
             for n in GRUPPEN[g]:
                 if skm.find_socket(f"AshGriff_{n}{z}"):
                     skm.remove_socket(f"AshGriff_{n}{z}")
-    if not skm.find_socket("AshGriff_Messer"):
-        skm.rename_socket("AshGriff_CopperKnife", "AshGriff_Messer")   # Kupfermesser von S7even eingestellt
-        out.append(("AshGriff_CopperKnife", "->", "AshGriff_Messer"))
+    if not skm.find_socket("AshGrip_Knife"):
+        skm.rename_socket("AshGriff_CopperKnife", "AshGrip_Knife")   # Kupfermesser von S7even eingestellt
+        out.append(("AshGriff_CopperKnife", "->", "AshGrip_Knife"))
     for n in MESSER_GEMEINSAM:
         if skm.find_socket(f"AshGriff_{n}"):
             skm.remove_socket(f"AshGriff_{n}")
