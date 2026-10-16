@@ -240,7 +240,7 @@ HIEB_ZEILEN = ["Werkzeug_Beil_Hoch1", "Werkzeug_Beil_Hoch2", "Werkzeug_Beil_Tief
                "Werkzeug_Messer_Stich", "Werkzeug_Messer_Stich", "Werkzeug_Messer_Stich", "Werkzeug_Messer_Geduckt"]
 HALTEN_ZEILEN = ["Werkzeug_Beil_Halten_Start", "Werkzeug_Beil_Halten_Loop", "Werkzeug_Beil_Halten_End",
                  "Werkzeug_Hacke_Halten_Loop", "Werkzeug_Hacke_Halten_Loop", "Werkzeug_Hacke_Halten_End"]
-WERKZEUG_STOSS = 0.6    # Kamera-Stoß beim Werkzeug-Treffer am Rohstoff (Faktor auf BP_AshTrefferStoss; Faustschlag 1,0)
+WERKZEUG_STOSS = 0.8    # Kamera-Stoß beim Werkzeug-Treffer am Rohstoff (Faktor auf BP_AshTrefferStoss; Faustschlag 1,0; S7even 16.10. Handtest: „klein bisschen mehr“, 0,6 -> 0,8)
 HACKE_HALTEZEIT = 8.0   # s Zweihand-Haltung der Spitzhacke nach dem Hieb (S7even 15.10.), Loslaufen beendet sie früher
 KOMBO_FENSTER = 2.8   # s ab Hieb-Beginn: nächster gerader Hieb wechselt Hoch1 <-> Hoch2 (Hieb 1,4–1,8 s + ~1 s Pause)
 STRAHL_WEITE, KNIE_HOEHE = 150.0, 55.0   # cm nach vorn; Knie-Strahl so weit unter der Kapselmitte (~35 cm über dem Boden)

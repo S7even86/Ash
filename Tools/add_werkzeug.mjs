@@ -88,7 +88,7 @@ if (STEPS.includes("bauteil")) {
     ["GriffZustand", "bool"], ["GriffHand", { class: "/Script/Engine.Actor" }],
     // linke Hand am Stiel (S7even 16.10.): Ziel je Modell im Raum von hand_r (0 = keine), Werte griff_sockel.py links/uebernehmen
     ["LinksNormal", { refPath: "/Script/CoreUObject.Vector" }, liste], ["LinksHalten", { refPath: "/Script/CoreUObject.Vector" }, liste],
-    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["Gesperrt", "bool"], ["Schleife", "bool", { rep: "Replicated" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
+    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["Gesperrt", "bool"], ["Wartet", "bool"], ["WarteLage", "int"], ["Schleife", "bool", { rep: "Replicated" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
   await tickLeeren();
@@ -121,8 +121,11 @@ if (STEPS.includes("bauteil")) {
   (bind unten (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (* -1.0 (Variables|Ash|Werkzeug|GetKnieHoehe))))
   (bind (h1 oben) (Collision|LineTraceByChannel :Start loc :End (+ loc vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
   (bind (h2 knie) (Collision|LineTraceByChannel :Start (+ loc unten) :End (+ (+ loc unten) vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  ; S7even 16.10. Handtest: „wenn ich nach unten gucke schlägt er nur normal“ -> auch Blick > 20° nach unten = tief (Nick 0..360, unten = 180..340)
+  (bind nick (.pitch (Pawn|GetControlRotation :self ch)))
+  (bind runter (and (> nick 180.0) (< nick 340.0)))
   (return (select (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)) 3
-    (select (and knie (not oben)) 2 0))))`);
+    (select (or (and knie (not oben)) runter) 2 0))))`);
 
   await writeFn(WZ, "HaltenSpiel", [["K", "int"]], `(fn HaltenSpiel (K)
   (bind ch ${FIG})
@@ -144,6 +147,8 @@ if (STEPS.includes("bauteil")) {
       (CallFunction|HaltenSpiel :K 1)
       (Variables|Default|SetPhase 2))))`);
 
+  // WerkzeugTick ruft HiebSpielen – beim ersten Lauf vorher leer anlegen (wird unten richtig geschrieben)
+  if (!(await graphNames(WZ)).includes("HiebSpielen")) await writeFn(WZ, "HiebSpielen", [["Werkzeug", "int"], ["Roh", "int"]], `(fn HiebSpielen (Werkzeug Roh))`);
   await writeFn(WZ, "WerkzeugTick", [["Dt", "float"]], `(fn WerkzeugTick (Dt)
   ; Server: wie lange die Taste schon gedrückt ist; Schleife führen (Start -> Loop, Ausdauer je Hieb anteilig), Ende bei Loslassen oder
   ; leerer Ausdauer; wurde die Schleife unterbrochen (Wechsel, Ausweichen, Treffer -> Kanal leer) nur zurücksetzen; Hacken-Haltung aus
@@ -171,6 +176,13 @@ if (STEPS.includes("bauteil")) {
           (Variables|Default|SetPhase 0)
           (elif (== ${V("Phase")} 2)
             (State|ChangeEnergy :self ch :Value (/ (* -1.0 (* (Variables|Ash|Werkzeug|GetHiebAusdauer) Dt)) (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetLoopDauer) (- ${V("Art")} 1))) :Percent false))))))
+  (if (and ${V("Wartet")} (== ${V("Phase")} 0))
+    (if (not gedrueckt)
+      (Variables|Default|SetWartet false)
+      (CallFunction|HiebSpielen :Werkzeug ${V("Art")} :Roh ${V("WarteLage")})
+      (elif (> ${V("HaltDauer")} 0.3)
+        (Variables|Default|SetWartet false)
+        (CallFunction|HaltenStarten))))
   (Variables|Default|SetHaltenGriff (or (> ${V("Phase")} 0) (< ${NOW} ${V("HaltenEndBis")})))
   (Variables|Default|SetSchleife (> ${V("Phase")} 0))
   ; S7even 16.10.: nach dem Loslassen glitt die Figur, solange die End-Animation lief -> sobald gelaufen wird, End-Animation abbrechen
@@ -219,7 +231,12 @@ if (STEPS.includes("bauteil")) {
   ; S7even 16.10.: in der Halten-Schleife (Beil/Hacke; nicht mehr im Ende – war zu lang gesperrt) keine Bewegung, wie beim Auffüllen am Wasser -> auf dem eigenen Rechner
   ; Lauf-Eingabe aus (wie add_dodge: Set/ResetIgnoreMoveInput) und Drehung gesperrt (ESRPG IsBlockRotation)
   (bind ch ${FIG})
-  (bind will (and ${V("Schleife")} (Pawn|IsLocallyControlled :self ch)))
+  ; Handtest 16.10.: „beim Schleichen und Schlagen in der Bewegung rutscht er über den Boden“ -> auch während eines Werkzeug-Hiebs
+  ; (Kanal StateSlot, Beil/Spitzhacke/Messer in der Hand) keine Lauf-Eingabe; Ausweichen bricht den Hieb trotzdem ab (add_dodge WZHAND)
+  (bind name (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self ch)))
+  (bind wzhand (or (or (Utilities|String|Contains name "Hatchet") (Utilities|String|Contains name "Pickaxe")) (Utilities|String|Contains name "Knife")))
+  (bind hieb (and wzhand (Animation|Montage|IsSlotActive :self (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)) :SlotNodeName "StateSlot")))
+  (bind will (and (or ${V("Schleife")} hieb) (Pawn|IsLocallyControlled :self ch)))
   (if (!= will ${V("Gesperrt")})
     (Variables|Default|SetGesperrt will)
     (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation will)
@@ -258,9 +275,25 @@ if (STEPS.includes("bauteil")) {
     ; Task 4: Taste schon länger gedrückt (ESRPG ruft beim Halten alle 0,25 s neu) -> Schleife statt Einzelhieb (Beil/Hacke, hoch wie
     ; tief – S7even: „beide können auch als Loop ausgeführt werden“; geduckt nicht, dafür gibt es keine Schleife)
     (if (and (and (> ${V("HaltDauer")} 0.3) (== ${V("Phase")} 0)) (and (or (== Werkzeug 1) (== Werkzeug 2)) (!= roh 3)))
+      (Variables|Default|SetWartet false)
       (CallFunction|HaltenStarten)
       (Variables|Default|SetGespielt true)
       (return true))
+    ; S7even 16.10. Handtest: „beim Klicken soll Schlag kommen, gedrückt halten Loop“ (vorher erst ein Hieb, dann die Schleife) ->
+    ; Beil/Hacke stehend erst entscheiden: WerkzeugTick spielt beim Loslassen den Hieb, nach 0,3 s Halten die Schleife
+    (if (and (or (== Werkzeug 1) (== Werkzeug 2)) (!= roh 3))
+      (Variables|Default|SetWartet true)
+      (Variables|Default|SetWarteLage roh)
+      (Variables|Default|SetGespielt true)
+      (return true))
+    (CallFunction|HiebSpielen :Werkzeug Werkzeug :Roh roh))
+  (return true))`);
+
+  await writeFn(WZ, "HiebSpielen", [["Werkzeug", "int"], ["Roh", "int"]], `(fn HiebSpielen (Werkzeug Roh)
+  ; Server: Einzelhieb spielen (aus Hieb sofort für Messer/geduckt, aus WerkzeugTick beim Loslassen für Beil/Hacke)
+  (bind ch ${FIG})
+  (bind roh Roh)
+
     ; Kombo: gerade Hiebe im Kombo-Fenster abwechselnd Hoch1/Hoch2; Messer sticht immer gleich (Hoch1)
     (bind lage (select (== Werkzeug 3) (select (== roh 3) 3 0)
       (select (and (== roh 0) (and (< ${NOW} ${V("KomboBis")}) (== ${V("Letzte")} 0))) 1 roh)))
@@ -276,8 +309,7 @@ if (STEPS.includes("bauteil")) {
       (if (== Werkzeug 2)
         (Variables|Default|SetHackeHand (Class|BPCharacterPlayer|GetUsableItemActor :self ch))
         (Variables|Default|SetHackeHaltung true)
-        (Variables|Default|SetHackeBis (+ ${NOW} (+ (Variables|Ash|Werkzeug|GetHackeHaltezeit) 2.0))))))
-  (return true))`);
+        (Variables|Default|SetHackeBis (+ ${NOW} (+ (Variables|Ash|Werkzeug|GetHackeHaltezeit) 2.0))))))`);
 
   await writeFn(WZ, "ZielVorne", [["Ziel", { class: "/Script/Engine.Actor" }, "out"]], `(fn ZielVorne ()
   ; was vor der Figur liegt (Hüft-, sonst Kniestrahl) – ESRPGs Treffer-Daten sind lokal in TraceDealDamage_Server, nicht lesbar
