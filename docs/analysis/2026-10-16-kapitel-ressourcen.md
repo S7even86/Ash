@@ -14,6 +14,7 @@ Beim Start des Kapitels: erst diese Datei, dann Fragen an S7even einzeln (Ablauf
 | 15.10. | Beil-Treffer am Baum: **Baum zittert, verliert Blätter, ggf. Material, Kerbe im Stamm** (mit jedem Hieb tiefer) – S7even will hier „alles nochmal etwas anpassen“ | Kapitel Werkzeuge B7 |
 | 15.10. | Stein/Erz genauso: **Staubwölkchen, Funken bei Erz**, Risse/Zerfallen | Kapitel Werkzeuge S1 |
 | 15.10. | **Kadaver nach dem Häuten** verändert (Fell weg) | Kapitel Werkzeuge M4 |
+| 15.10. | **Bessere Messer = mehr/bessere Beute** beim Häuten (Werkzeug-Kapitel baut nur die Animation, Beute-Abstufung hier) | Kapitel Werkzeuge M10 |
 | 16.10. | Sichtung Holz + Stein/Erz: Qualität **und** Leistung, später als **Foliage und als BP zum Abbauen** | Auftrag 16.10. |
 | 08.10. | Tal wird am Ende neu gebaut – bis dahin Bau/Tests auf der Testkarte `L_AshTests` | Memory tal-am-schluss |
 
@@ -25,7 +26,8 @@ Beim Start des Kapitels: erst diese Datei, dann Fragen an S7even einzeln (Ablauf
   laufen je Treffer an einem Rohstoff (Server). Dort hängen heute Kamera-Stoß und Funken – **hier docken Baum zittern, Kerbe, Staub,
   Splitter an** (Ziel-Rohstoff per `AC_AshWerkzeug.ZielVorne`).
 - Treffer-Ton spielt ESRPG je Oberfläche (`DT_Items` Sounds `Impact_Wood/Rock`).
-- Häuten: `BP_AshCarcass` (`Tools/setup_carcass.py`), Häuten-Animation kommt aus Werkzeug Task 7.
+- Häuten (Werkzeug Task 7, gebaut): E am `BP_AshCarcass` → `AshHaeutenEingabe` → `AC_AshWerkzeug.HaeutenStarten`; am Ende `HaeutenFertig` → alte
+  `HandleTryInteract` füllt die ESRPG-Beuteliste (`InitialLootHandle`) einmal und öffnet das Fenster. Hier anknüpfen für Beute je Messer-Stufe und Kadaver-Aussehen.
 - Test-Rohstoffe auf `L_AshTests`: `Ash_Test_Eiche` (2350,0), `Ash_Test_Fichte` (2350,−900), `Ash_Test_Kupfer` (2350,900), Kadaver (1650,0).
 
 ## 3. Sichtung (16.10.) – Auswahl durch S7even offen
