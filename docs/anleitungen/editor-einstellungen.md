@@ -1762,7 +1762,7 @@ Fichten-Zeilen; eigene `Ash_Tree_Beech_*`-Zeilen gibt es, sobald sie etwas ander
 | `SetzlingMesh` | Ash\|Baum | Modell des Setzlings (leer = großer Baum, ganz klein) | je Art |
 | `NachwachsAbstand` | Ash\|Baum | nur wenn kein Spieler näher ist, wächst etwas nach | 6000 cm |
 | `BauAbstand` | Ash\|Baum | nur wenn kein Bauteil näher steht | 800 cm |
-| `VerrottReste` | Ash\|Baum | Holz und Äste am Boden verschwinden nach so vielen Sekunden **echter Zeit** ohne Spieler in der Nähe. **Offene Frage** (Handtest 5.3): Die Vorgabe sagt „≈ 30 Spielminuten“, das wären bei 60 Minuten je Spieltag nur 75 s. Ändern: Zahl in `Tools/baum_setup.py` → `NACHWACHS_VORGABEN` → `VerrottReste` (Sekunden), dann `werte` + `speichern` – oder die Zahl Claude nennen | 1800 s (30 Minuten) |
+| `VerrottReste` | Ash\|Baum | Holz und Äste am Boden verschwinden nach so vielen Sekunden **echter Zeit** ohne Spieler in der Nähe. **Entschieden 16.10.: 30 echte Minuten** (Handtest 5.3; frühere Frage: Die Vorgabe sagt „≈ 30 Spielminuten“, das wären bei 60 Minuten je Spieltag nur 75 s. Ändern: Zahl in `Tools/baum_setup.py` → `NACHWACHS_VORGABEN` → `VerrottReste` (Sekunden), dann `werte` + `speichern` – oder die Zahl Claude nennen) | 1800 s (30 Minuten) |
 | `VerrottStamm` | Ash\|Baum | ein angefangener liegender Stamm verschwindet nach **1 Spieltag** (rechnet `werte` aus der Tageslänge) | 3600 s |
 | `PruefTakt` | Ash\|Baum | so oft prüft der Baum Spielernähe und Verrotten | 30 s |
 

@@ -23,7 +23,7 @@ Heute (ESRPG) wird der Baum beim letzten Hieb sofort zum Stumpf, die Krone versc
 | Zerlegen | liegender Stamm wird mit dem Beil in **2–4 Stücke** gehackt (Anzahl nach Stammlänge); jedes fertige Stück lässt **Holz auf den Boden** fallen, das jeder einsammeln kann | F6, F7 |
 | Stumpf | bleibt stehen | F8 |
 | Nachwachsen | nach einigen Spieltagen (einstellbar) erscheint an der Stelle ein Setzling, nach weiteren Tagen wieder der große Baum; **nur wenn kein Spieler hinsieht/in der Nähe ist und dort nichts gebaut ist** (Spielernähe-Regel wie bei Gegnern) | F8 |
-| Reste | Holz und Äste am Boden verrotten nach ≈ 30 Spielminuten ohne Spieler in der Nähe; ein angefangener Stamm nach ≈ 1 Spieltag; Zeiten einstellbar | F10 |
+| Reste | Holz und Äste am Boden verrotten nach **30 echten Minuten** (S7even 16.10. abends) ohne Spieler in der Nähe; ein angefangener Stamm nach ≈ 1 Spieltag; Zeiten einstellbar | F10 |
 
 ## 3. Beute
 
