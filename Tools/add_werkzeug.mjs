@@ -113,6 +113,18 @@ if (STEPS.includes("bauteil")) {
     (select ${HAT("Item", "EasyRPG.Items.Tool.Hatchet")} 1
       (select ${HAT("Item", "EasyRPG.Items.Tool.Pickaxe")} 2 0)))))`);
 
+  await writeFn(WZ, "IstRohstoff", [["Ziel", { class: "/Script/Engine.Actor" }], ["Ergebnis", "bool", "out"]], `(fn IstRohstoff (Ziel)
+  ; Baum/Stumpf (BP_Tree_Base) oder Stein/Erz (BP_Mine_Base)
+  (bind mine (Utilities|Casting|CastToBP_Mine_Base :Object Ziel)
+    (:then
+      (return true))
+    (:CastFailed
+      (bind baum (Utilities|Casting|CastToBP_Tree_Base :Object Ziel)
+        (:then
+          (return true))
+        (:CastFailed
+          (return false))))))`);
+
   await writeFn(WZ, "Lage", [["Ergebnis", "int", "out"]], `(fn Lage ()
   ; geduckt -> 3; sonst Strahl auf Hüft- und Kniehöhe nach vorn: nur unten etwas -> 2 (tief), sonst 0 (hoch/gerade)
   (bind ch ${FIG})
@@ -122,10 +134,21 @@ if (STEPS.includes("bauteil")) {
   (bind (h1 oben) (Collision|LineTraceByChannel :Start loc :End (+ loc vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
   (bind (h2 knie) (Collision|LineTraceByChannel :Start (+ loc unten) :End (+ (+ loc unten) vor) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
   ; S7even 16.10. Handtest: „wenn ich nach unten gucke schlägt er nur normal“ -> auch Blick > 20° nach unten = tief (Nick 0..360, unten = 180..340)
+  ; Handtest 16.10.: „geht nicht, wenn ich direkt auf dem Stumpf/Stein stehe“ – die Strahlen nach vorn starten dann im Rohstoff ->
+  ; zusätzlich senkrecht nach unten: unter der Figur und 40 cm davor (dort nur, wenn es nicht dasselbe ist wie auf Hüfthöhe)
+  (bind tiefer (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z -150.0))
+  (bind vorne (+ loc (* (Transformation|GetActorForwardVector :self ch) 40.0)))
+  (bind (h3 t3) (Collision|LineTraceByChannel :Start vorne :End (+ vorne tiefer) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (h4 t4) (Collision|LineTraceByChannel :Start loc :End (+ loc tiefer) :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (b1 o1 tt1 d1 l1 i1 n1 in1 p1 a1 c1 hb1 bo1 it1 e1 f1 s1 en1) (Collision|BreakHitResult h1))
+  (bind (b3 o3 tt3 d3 l3 i3 n3 in3 p3 a3 c3 hb3 bo3 it3 e3 f3 s3 en3) (Collision|BreakHitResult h3))
+  (bind (b4 o4 tt4 d4 l4 i4 n4 in4 p4 a4 c4 hb4 bo4 it4 e4 f4 s4 en4) (Collision|BreakHitResult h4))
+  (bind drauf (or (and t4 (CallFunction|IstRohstoff :Ziel a4))
+                  (and (and t3 (CallFunction|IstRohstoff :Ziel a3)) (or (not oben) (!= a3 a1)))))
   (bind nick (.pitch (Pawn|GetControlRotation :self ch)))
   (bind runter (and (> nick 180.0) (< nick 340.0)))
   (return (select (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)) 3
-    (select (or (and knie (not oben)) runter) 2 0))))`);
+    (select (or (or (and knie (not oben)) runter) drauf) 2 0))))`);
 
   await writeFn(WZ, "HaltenSpiel", [["K", "int"]], `(fn HaltenSpiel (K)
   (bind ch ${FIG})
