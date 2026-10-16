@@ -54,6 +54,13 @@ Heute (ESRPG) wird der Baum beim letzten Hieb sofort zum Stumpf, die Krone versc
   an später beitretende Spieler übertragen. Fallschaden rechnet nur der Server.
 - Leistung: liegende Stämme/Reste zählen zur Spielernähe-Regel (weit weg = schlafend); Effekte nur in Sichtweite.
 
+## 4a. Technische Präzisierung beim Bauplan (16.10.)
+
+Gleiche Wirkung, einfacher gebaut: Treffer werden am **Baum** ausgewertet (ESRPG `HitTree` überschreiben) statt am Spieler-Haken
+`AshWerkzeugHolz` (keine Überschneidung mit dem Werkzeug-Kapitel); **Kerbe als Decal** am Stamm statt Material-Maske (gilt für alle Packs);
+**Zittern** = kleine gedämpfte Drehung des Baums; **Foliage-Tausch** wie heute über ESRPGs Nähe-Tausch statt erst beim ersten Hieb;
+**Beute** als Ash-Zeilen in `DT_LootLists` (Quelle `ash_loot_slice.csv`) statt neuer Tabelle. Bauplan: `docs/superpowers/plans/2026-10-16-baeume-faellen.md`.
+
 ## 5. Einstellbare Werte (an einer Stelle, für das Kapitel Schaden)
 
 Haltbarkeit je Baumgröße, Holzschaden je Beil (schon in `DT_Items`), Kerbe-Stufen, Fallschaden + Umwerfen, Fallbereich, Stückzahl je Stammlänge,
