@@ -72,3 +72,14 @@ Allgemein: Äste als Sammelgut, Holz-Aussehen am Boden, Totholz (abbaubar, gibt 
 
 Allgemein: Äste 64–66 (WoodBranch, mit Kollision); Holz am Boden 138–141 (Scheite); Totholz 51/53 (umgestürzte Fichte/Kiefer), 136/137 (Stammstücke).
 Nur im Lager (vor Einbau nach Ash holen): Stump Scanned, Black Cherry, Buche-Setzlinge.
+
+**Bestätigt von S7even (16.10.): „Der Modell-Vorschlag passt so.“** Zuordnung mit Ash-Pfaden (alles schon in Ash):
+
+| Art | DefaultMesh (Größen) | CuttedMesh (Stumpf) | SetzlingMesh |
+|---|---|---|---|
+| Eiche | `/Game/Vendor/MAEOakForest/Meshes/Environments/Trees/SM_Oak_Tree_a…f` (a/e jung-mittel, b/d/f mittel, c groß) | `/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/TreeStumpB/SM_TreeStumpB` | `…/MAEOakForest/Meshes/Environments/Trees/SM_Oak_Sapling_a` |
+| Fichte | `/Game/Vendor/MedievalGameEnvironment/ThirdParty/PN_interactiveSpruceForest/Meshes/full/high/spruce_full_01…03` + `…/half…/spruce_half_01…04`; jung `…/small/spruce_small_05…07` | `…/Megascans/3D_Assets/FirTreeStump/SM_FirTreeStump` | `…/small/spruce_small_03` / `_04` |
+| Buche | `/Game/Vendor/EuropeanBeech/Geometry/PivotPainter/SM_EuropeanBeech_Forest_05…08_PP` (Texturen auf 4K begrenzen) | `…/Megascans/3D_Assets/OldStump/SM_OldStump` | `…/PivotPainter/SM_EuropeanBeech_Sapling_01_PP` / `_02_PP` |
+
+Äste als Sammelgut: `…/Megascans/3D_Assets/WoodBranchA…C/SM_WoodBranch*`. Eichen-Stumpf = TreeStumpB (Stump Scanned wird damit nicht gebraucht).
+Später, wenn ein Bauteil sie braucht: Black-Cherry-Scheite (138–141) und -Stammstücke (136/137) aus dem Lager nach Ash holen.
