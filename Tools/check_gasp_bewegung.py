@@ -4752,6 +4752,84 @@ if PART == "faust_haltung_bild_bew":   # Bilder der Ganzkörper-Kampfstellung (R
     STEPS.sort(key=lambda x: x[0])
 
 
+# ---- Bäume fällen Task 0 (Plan 2026-10-16-baeume-faellen): wie viele Hiebe mit dem Steinbeil bis zum Fall, was bleibt liegen? (heutiger ESRPG-Stand)
+def baum(name):
+    return wz_ziel(name)
+
+
+def baum_leben(b):
+    # „Leben“ des Baums = Durability (BP_Tree_Base.HitTree zieht den Schaden dort ab; BP_DamageSystemComponent am Baum kennt nur Widerstände)
+    return round(float(b.get_editor_property("Durability")), 1)
+
+
+def inv_zahl(row):
+    pc, _ = pcm()
+    inv, n = pc.call_method("GetInventoryContainer_BPI"), 0
+    for k in range(40):
+        try:
+            for r, a in re.findall(r'RowName="([A-Za-z0-9_]+)"\),Amount=(\d+)', inv.call_method("GetItem", (k,)).export_text()):
+                n += int(a) if r == row else 0
+        except Exception:
+            break
+    return n
+
+
+def boden_beute(b, radius=700.0):
+    # Boden-Gegenstände (BP_Item) im Umkreis des Baums: {Zeile: Menge}
+    out, mitte = {}, b.get_actor_location()
+    for it in unreal.GameplayStatics.get_all_actors_of_class(world(), BP_ITEM):
+        if (it.get_actor_location() - mitte).length() <= radius:
+            z = str(it.get_editor_property("ItemHandle").row_name)
+            out[z] = out.get(z, 0) + int(it.get_editor_property("Amount"))
+    return out
+
+
+BP_ITEM = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item").generated_class()
+
+
+def baum_hieb():
+    b = baum("Ash_Test_Eiche")
+    st["bm_hieb"] = not b.get_editor_property("FullyDestructed")   # Stumpf weg: nicht weiter schlagen
+    if st["bm_hieb"]:
+        # Ausdauer + Stand je Hieb auffüllen (nach 4 Hieben war die Ausdauer leer); am gefällten Stumpf (nur 41 cm hoch) näher heran
+        wz_vor("Ash_Test_Eiche", 60.0 if b.get_editor_property("Destructed") else 120.0)()
+        swing()
+
+
+def baum_anim():
+    st.setdefault("bm_anim", []).append((round(unreal.GameplayStatics.get_time_seconds(world()), 1), int(baum("Ash_Test_Eiche").get_editor_property("Destructed")), (anim_log() or "-").split("@")[0]))
+
+
+def baum_los():
+    if st.get("bm_hieb"):
+        swing_release()
+
+
+def baum_mess_probe():
+    b = baum("Ash_Test_Eiche")
+    st.setdefault("bm", []).append((round(unreal.GameplayStatics.get_time_seconds(world()), 2), baum_leben(b), int(b.get_editor_property("Destructed")), int(b.get_editor_property("FullyDestructed")),
+                                    inv_zahl("Component_Wood"), inv_zahl("Ash_Wood_Oak"), boden_beute(b)))
+
+
+def baum_mess_end():
+    bm = st.pop("bm", [])
+    print(f"{TAG} Baum-Messung (Zeit, Leben, Destructed, FullyDestructed, Inventar Component_Wood, Inventar Ash_Wood_Oak, Boden-Beute):")
+    for i, x in enumerate(bm):
+        print(f"{TAG}   Hieb {i + 1}: {x}")
+    print(f"{TAG} gespielte Animation 0,35 s nach jedem Hieb (Zeit, Destructed, Animation): {st.pop('bm_anim', [])}")
+    fall = next((i + 1 for i, x in enumerate(bm) if x[2]), None)
+    ganz = next((i + 1 for i, x in enumerate(bm) if x[3]), None)
+    print(f"{TAG} Baum fällt mit Hieb {fall}, Stumpf weg mit Hieb {ganz}, Hiebe gemessen {len(bm)}")
+    if fall is None:
+        err("Baum ist nach allen Hieben nie Destructed geworden")
+
+
+if PART == "baum_mess_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche"))] + \
+            [(t, f) for i in range(40) for t, f in ((8.5 + i * 1.2, baum_hieb), (8.65 + i * 1.2, baum_los), (8.85 + i * 1.2, baum_anim), (9.4 + i * 1.2, baum_mess_probe))] + [(57.5, baum_mess_end), (57.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 def tick(dt):
     if les.is_in_play_in_editor() and unreal.EditorLevelLibrary.get_pie_worlds(False):
         w = world()
