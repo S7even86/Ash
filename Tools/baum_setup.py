@@ -4,7 +4,7 @@ Teile: lesen (nur lesen: Vorgabewerte von BP_Tree_Base, BP_AshTree_Oak und dem T
       kerbe_material (Task 1: T_Timbers_BC/_N aus LakeTown nach Baum/ kopieren, Decal-Material M_AshKerbe + Instanz MI_AshKerbe)
       basis (Task 1: BP_AshTree_Base als Kind von BP_Tree_Base mit Decal-Bauteil „Kerbe“ (MI_AshKerbe) an StaticMesh und HitTree-Override; alle BP_AshTree_* darauf umhängen)
       werte (Task 1–3, NACH add_baum.mjs kerbe/fall/zerlegen: Vorgaben Kerbe/Zittern/Blätter/Fall/Stücke, Knarz-Ton, Kronen-Slots je Modell,
-             Leben je Baum nach Größe, Grund-Holzschaden (Steinbeil), Stück-Beute je Baum;
+             Leben und Stückzahl je Baum nach Größe, Grund-Holzschaden (Steinbeil), Stück-Beute je Baum, Stammquerschnitt für die Kapsel StammKollision;
              Task 6: echte Modelle je Baum-BP (MODELLE), Buchen-Texturen auf 4K, RespawnTage -> RespawnTime/VerrottStamm aus der
              Tageslänge von BP_AshWeatherManager – nach jeder Änderung der Tageslänge neu laufen lassen, dann speichern)
       fall_assets (Task 2: Knarz-Ton A_Creak_01(+_Cue) aus dem Lager nach Baum/ kopieren, M_AshUnsichtbar für die Krone)
@@ -342,6 +342,11 @@ def teil_werte():
         mesh = c.get_editor_property("DefaultMesh")
         krone = [i for i, sl in enumerate(mesh.static_materials) if sl.material_interface and any(k in sl.material_interface.get_name().lower() for k in KRONE_MUSTER)]
         c.set_editor_property("KroneSlots", krone)
+        # Kollision des liegenden Stamms = Kapsel entlang der Stammachse (AshFallEnde), Mitte/Halbmesser aus dem Modell
+        mx, my, rad = stamm_querschnitt(mesh, krone)
+        c.set_editor_property("StammMitte", unreal.Vector(mx, my, 0.0))
+        c.set_editor_property("StammRadius", rad)
+        print(TAG, f"werte: {name} Stamm Mitte {mx:.0f}/{my:.0f} cm, Halbmesser {rad:.0f} cm")
         # Task 3: Stücke, Haltbarkeit je Stück, Grund-Holzschaden (Steinbeil) für den Beil-Faktor, Stück-Beute = Treffer-Zeile mit _Stueck
         for n, v in ZERLEGEN_VORGABEN.items():
             c.set_editor_property(n, v)
@@ -365,7 +370,8 @@ def teil_werte():
         leben = HIEBE[groesse] * holz
         c.set_editor_property("MaxDurability", leben)
         c.set_editor_property("Durability", leben)
-        print(TAG, f"werte: {p.split('/')[-1]} Höhe {h:.0f} cm -> {groesse}, Leben {leben:g} ({HIEBE[groesse]} Hiebe × {holz:g})")
+        c.set_editor_property("Stuecke", STUECKE[groesse])
+        print(TAG, f"werte: {p.split('/')[-1]} Höhe {h:.0f} cm -> {groesse}, Leben {leben:g} ({HIEBE[groesse]} Hiebe × {holz:g}), {STUECKE[groesse]} Stücke")
     buche_4k([m for m in beech if m])
     w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor):
@@ -441,6 +447,16 @@ def teil_fall_basis():
     sv.set_editor_property("visible", False)
     sv.set_collision_profile_name("NoCollision")
     sv.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+    # Kapsel „StammKollision“ (Kind von Stamm, ohne Kollision): die Kollision des liegenden Stamms nur entlang der Stammachse
+    # (AshFallEnde stellt Größe/Lage) – die Modell-Kollision bliebe sonst mit Ast-/Kronen-Hüllen als unsichtbare Wand liegen (Abschluss-Review)
+    if "StammKollision" not in bp_bauteile(base):
+        h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=bp_bauteile(base)["Stamm"][0], new_class=unreal.CapsuleComponent, blueprint_context=base))
+        sds.rename_subobject(h, unreal.Text("StammKollision"))
+        print(TAG, "Bauteil StammKollision angelegt", fehler)
+    kv = unreal.SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(bp_bauteile(base)["StammKollision"][1], base)
+    kv.set_collision_profile_name("NoCollision")
+    kv.set_editor_property("hidden_in_game", True)
+    kv.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
     if "DestructTree" not in unreal.BlueprintEditorLibrary.list_graph_names(base):
         unreal.BlueprintEditorLibrary.add_function_override(base, "DestructTree")
         print(TAG, "DestructTree-Override angelegt")
@@ -451,8 +467,36 @@ def teil_fall_basis():
 
 
 # ---- Task 3: Stamm zerlegen
-# Vorgaben (Brief Task 3; Stuecke je Baum-BP einstellbar 2–4)
+# Vorgaben (Brief Task 3). Stuecke nach Stammlänge (Spec §2): werte setzt je Baum-BP STUECKE[jung/mittel/gross] (Größe wie beim Leben);
+# die 3 hier gilt nur für BP_AshTree_Base. Totholz (BP_AshDeadwood_*) setzt seine Stücke selbst (holzteile_setup.py), werte fasst es nicht an
 ZERLEGEN_VORGABEN = {"Stuecke": 3, "StueckHaltbarkeit": 40.0}
+STUECKE = {"jung": 2, "mittel": 3, "gross": 4}
+STAMM_RADIUS_MIN, STAMM_RADIUS_OHNE = 10.0, 25.0   # Kapsel nie dünner als 10 cm; 25 cm, wenn das Modell keinen Querschnitt hergibt
+
+
+def stamm_querschnitt(mesh, krone):
+    # Stammquerschnitt 80 cm über der Kerbe (über dem Wurzelansatz, unter der ersten Gabel): Schnittpunkte der Dreieckskanten aller
+    # Nicht-Kronen-Abschnitte (LOD 0) mit dieser Ebene; Mitte = Median von x/y, Halbmesser = Median-Abstand (einzelne Äste, die die
+    # Ebene schneiden, verschieben beides kaum). -> (x, y, Halbmesser) im Modell-Rahmen
+    h = VORGABEN["KerbeHoehe"] + 80.0
+    sms = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    pts = []
+    for s in range(mesh.get_num_sections(0)):
+        if sms.get_lod_material_slot(mesh, 0, s) in krone:
+            continue
+        r = unreal.ProceduralMeshLibrary.get_section_from_static_mesh(mesh, 0, s)
+        vs, tr = [(v.x, v.y, v.z) for v in r[0]], r[1]
+        for i in range(0, len(tr) - 2, 3):
+            ecken = (vs[tr[i]], vs[tr[i + 1]], vs[tr[i + 2]])
+            for a, b in ((ecken[0], ecken[1]), (ecken[1], ecken[2]), (ecken[2], ecken[0])):
+                if (a[2] - h) * (b[2] - h) < 0:
+                    f = (h - a[2]) / (b[2] - a[2])
+                    pts.append((a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])))
+    if not pts:
+        return 0.0, 0.0, STAMM_RADIUS_OHNE
+    mx, my = sorted(p[0] for p in pts)[len(pts) // 2], sorted(p[1] for p in pts)[len(pts) // 2]
+    d = sorted(((p[0] - mx) ** 2 + (p[1] - my) ** 2) ** 0.5 for p in pts)
+    return mx, my, max(STAMM_RADIUS_MIN, d[len(d) // 2])
 
 
 def teil_zerlegen_basis():
@@ -493,9 +537,9 @@ def teil_nachwachsen_basis():
 
 # ---- Task 5: Speichern/Laden
 def teil_speicher_basis():
-    # ESRPG-Speicherfunktionen (BPI_SaveData, in BP_Tree_Base umgesetzt) überschreiben: GetFormattedVariables_BPI (add_baum.mjs speicher
-    # schreibt sie ganz neu, ohne Parent) und LoadData_BPI (Parent-Aufruf bleibt, AshLaden wird dahinter gehängt – der DSL kann keine
-    # Parent-Knoten anlegen)
+    # ESRPG-Speicherfunktionen (BPI_SaveData, in BP_Tree_Base umgesetzt) überschreiben: GetFormattedVariables_BPI und LoadData_BPI.
+    # Beide OHNE Parent-Aufruf (add_function_override legt bei Schnittstellen-Funktionen keinen an, der DSL kann keinen anlegen):
+    # add_baum.mjs speicher schreibt sie ganz neu und baut ESRPGs Inhalt nach – ändert ESRPG dort etwas, muss es in add_baum.mjs nachgezogen werden
     base = unreal.load_asset(BASE)
     for f in ("GetFormattedVariables_BPI", "LoadData_BPI"):
         if f not in unreal.BlueprintEditorLibrary.list_graph_names(base):

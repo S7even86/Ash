@@ -29,13 +29,13 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 | 2.2 | zusehen | Gefühl der **Fallgeschwindigkeit** (heute 2,4 s): zu schnell, zu langsam, passt? | |
 | 2.3 | Aufschlag | Staub, Krone zerfällt in einer Blätterwolke, Äste (Stöcke) bleiben liegen, Stamm bleibt liegen, Stumpf steht. **Bekannt:** es gibt noch keinen echten Baumfall-/Aufprall-Ton – du hörst einen Platzhalter (tiefer gestimmter Holz-Treffer). Lautstärke? | |
 | 2.4 | zweiten Baum fällen und dich **unter den fallenden Baum** stellen | du verlierst etwa ein Viertel der Gesundheit und wirst weggeschleudert. **Bekannt:** es gibt noch keine Hinfall-Animation, nur das Wegschleudern (kommt im Animations-Kapitel) | |
-| 2.5 | Krone nach dem Aufschlag ansehen, bei Eiche, Fichte und Buche | Blätter weg, keine schwebenden Reste. Bei der Eiche bleiben die kahlen Äste am Stamm (Absicht?) | |
+| 2.5 | Krone nach dem Aufschlag ansehen, bei Eiche, Fichte und Buche | Blätter weg, keine schwebenden Reste. **Entschieden 16.10.:** die kahlen Äste am liegenden Stamm kommen weg – noch nicht gebaut (kommt nach den neuen Holz-Ressourcen), heute also noch sichtbar, kein Fehler. Dann **dorthin laufen, wo die Krone lag**: keine unsichtbare Wand, nur der Stamm selbst ist fest | |
 
 ## 3. Stamm zerlegen und aufsammeln
 
 | Nr. | Was tun | Worauf achten | Ergebnis |
 |---|---|---|---|
-| 3.1 | liegenden Stamm mit dem Beil hacken | Stamm wird in 3 Stücken abgebaut, jedes fertige Stück wirft Holz auf den Boden. **Bekannt:** dünne liegende Stämme trifft man evtl. nur mit Blick steil nach unten. Bitte prüfen, ob es mit dem neuen tiefen Werkzeug-Hieb jetzt auch flacher geht | |
+| 3.1 | liegenden Stamm mit dem Beil hacken | Stamm wird in Stücken abgebaut (junger Baum 2, mittlerer 3, großer 4), jedes fertige Stück wirft Holz auf den Boden. **Bekannt:** dünne liegende Stämme trifft man evtl. nur mit Blick steil nach unten. Bitte prüfen, ob es mit dem neuen tiefen Werkzeug-Hieb jetzt auch flacher geht | |
 | 3.2 | Holz und Äste mit **E** aufheben | Eiche und Buche geben **Hartholz**, Fichte **Weichholz** | |
 | 3.3 | einen Stamm mit dem Stahlbeil zerlegen | Stahlbeil gibt doppelt so viel Holz je Stück. **Frage:** Das Steinbeil gibt wegen der Schadensschwankung manchmal auch doppelt (selten). Soll das Steinbeil **nie** doppelt geben? Dann setzen wir `GrundHolzschaden` auf etwa 19 | |
 | 3.4 | auf den Stumpf schlagen | Stumpf bleibt immer stehen | |
@@ -54,7 +54,7 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 |---|---|---|---|
 | 5.1 | Baum halb fällen bzw. liegend speichern, über das **Hauptmenü laden** | **nicht automatisch geprüft** (die Prüfung speichert/lädt direkt): Kerbe, liegender Stamm, Reststücke wieder da? | |
 | 5.2 | (dauert) | Nachwachsen: nach 1,5 Spieltagen Setzling, nach 3 Spieltagen großer Baum – nur wenn niemand in der Nähe ist und dort nichts gebaut ist. 1 Spieltag = 60 Minuten | |
-| 5.3 | **Entschieden: 30 echte Minuten** (16.10.) | Holz und Äste am Boden verschwinden heute nach **30 echten Minuten** ohne Spieler in der Nähe. Die Vorgabe sagt „≈ 30 Spielminuten“ – bei 60 Minuten je Spieltag sind das nur **75 Sekunden**. Was willst du? (a) 30 echte Minuten wie jetzt, (b) 30 Spielminuten = 75 s, (c) etwas dazwischen (Zahl nennen) | |
+| 5.3 | (zur Info) | Holz und Äste am Boden verschwinden nach **30 echten Minuten** ohne Spieler in der Nähe (**entschieden 16.10.**, keine Frage mehr) | |
 | 5.4 | (zur Info) | Ein angefangener Stamm verschwindet nach 1 Spieltag. **Bekannt:** die Liste der Reste wird nicht gespeichert – nach dem Laden verschwinden alte Reste nach ESRPGs Regel (5 Minuten) | |
 
 ## Bekannte Lücken (zur Info, kein Fehler)

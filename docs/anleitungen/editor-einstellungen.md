@@ -1735,6 +1735,7 @@ Aussehen der Kerbe: Material `Content/Ash/Items/Resources/Baum/M_AshKerbe` (Inst
 | `UmwerfKraft` | Ash\|Baum | so stark wird man weggeschleudert | 600 |
 | `KnarzTon` | Ash\|Baum | Ton vor dem Fall (Platzhalter `A_Creak_01_Cue`) | `A_Creak_01_Cue` |
 | `KroneSlots` | Ash\|Baum | Material-Plätze der Krone, die beim Aufschlag verschwinden. **Nicht von Hand:** `werte` sucht sie über den Material-Namen (Blätter, leaf, branch, TwoSided, Decoration, Impostor …) | je Modell |
+| `StammRadius`, `StammMitte` | Ash\|Baum | Dicke und Lage des Stamms für die Kollision des liegenden Stamms (Bauteil `StammKollision`, eine Kapsel vom Stammfuß bis zur Spitze; das Baummodell selbst hat liegend keine Kollision, damit die ausgeblendete Krone keine unsichtbare Wand ist). **Nicht von Hand:** `werte` misst den Stamm 80 cm über der Kerbe (mindestens 10 cm) | je Modell |
 
 Der Baum kippt immer vom Spieler weg, der den letzten Hieb setzt.
 
@@ -1742,7 +1743,7 @@ Der Baum kippt immer vom Spieler weg, der den letzten Hieb setzt.
 
 | Wert | Wo | Bedeutung | Standard |
 |---|---|---|---|
-| `Stuecke` | Ash\|Baum | in so viele Stücke wird der liegende Stamm gehackt | 3 |
+| `Stuecke` | Ash\|Baum | in so viele Stücke wird der liegende Stamm gehackt. **Nicht von Hand:** `werte` setzt sie nach der Baumgröße wie das Leben (Modellhöhe unter 10 m jung, unter 20 m mittel, sonst groß). Ändern: `Tools/baum_setup.py` → `STUECKE`, dann `werte` + `speichern` | jung 2, mittel 3, groß 4 |
 | `StueckHaltbarkeit` | Ash\|Baum | Leben je Stück | 40 |
 | `GrundHolzschaden` | Ash\|Baum | Vergleichswert für „besseres Beil = mehr Holz“: Faktor = Schaden des Hiebs ÷ diesem Wert (1 bis 2). Mit der Wahrscheinlichkeit Faktor − 1 fällt die Stück-Beute ein zweites Mal. Steinbeil ≈ 1 (selten doppelt), Stahlbeil = 2 (immer doppelt) | 15 (Holzschaden Steinbeil) |
 | `StueckLootHandle` | Ash\|Baum | Beute-Zeile je fertigem Stück (setzt `werte`: Zeile `…_Hit` → `…_Stueck`) | z. B. `Ash_Tree_Oak_Stueck` |
@@ -1759,7 +1760,7 @@ Fichte, Kiefer, Tanne → **Weichholz** (`Component_Wood`). Die internen Zeilenn
 |---|---|---|---|
 | **`RespawnTage`** | Ash\|Baum, je Baum-BP | nach so vielen **Spieltagen** steht der große Baum wieder | 3 |
 | `RespawnTime` (ESRPG) | je Baum-BP | dieselbe Zeit in Sekunden. **Nicht von Hand:** `werte` rechnet RespawnTage × Tageslänge × 60 | 10 800 s |
-| `SetzlingAnteil` | Ash\|Baum | nach diesem Anteil der Zeit erscheint der Setzling (0,5 = nach der Hälfte, also nach 1,5 Spieltagen) | 0,5 |
+| `SetzlingAnteil` | Ash\|Baum | nach diesem Anteil der Zeit erscheint der Setzling (0,5 = nach der Hälfte, also nach 1,5 Spieltagen). Jede Stufe dauert mindestens `PruefTakt` – auch 0 (Setzling sofort) und 1 (großer Baum gleich nach dem Setzling) funktionieren | 0,5 |
 | `SetzlingMesh` | Ash\|Baum | Modell des Setzlings (leer = großer Baum, ganz klein) | je Art |
 | `NachwachsAbstand` | Ash\|Baum | nur wenn kein Spieler näher ist, wächst etwas nach | 6000 cm |
 | `BauAbstand` | Ash\|Baum | nur wenn kein Bauteil näher steht | 800 cm |

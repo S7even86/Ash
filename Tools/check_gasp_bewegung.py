@@ -4953,6 +4953,15 @@ def bf_stamm(b):
     return next((c for c in b.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "Stamm"), None)
 
 
+def bf_kapsel(b):
+    # Kollision des liegenden Stamms: Kapsel „StammKollision“ entlang der Stammachse (Abschluss-Review: Modell-Kollision bleibt aus)
+    return next((c for c in b.get_components_by_class(unreal.CapsuleComponent) if c.get_name() == "StammKollision"), None)
+
+
+def bf_kollidiert(b):
+    return any(c and c.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION for c in (bf_stamm(b), bf_kapsel(b)))
+
+
 def bf_lage(b):
     # Neigung des Stamms aus der Senkrechten (Grad) und Himmelsrichtung, in die die Spitze zeigt
     import math
@@ -5106,6 +5115,42 @@ def bf_eiche_end():
         err(f"Spieler (südlich) verliert Leben: {st['bf_spieler'][0]:.0f} -> {hp:.0f}")
 
 
+def bf_krone_frei():
+    # Abschluss-Review: die ausgeblendete Krone darf keine unsichtbare Wand sein. Die Spielerkapsel (Profil Pawn, wie beim Laufen) geht
+    # 1,5 m neben dem liegenden Stamm parallel von der Stammmitte bis 2 m über die Spitze – durch die Fläche, wo die Krone lag – und darf
+    # die Eiche nicht treffen; quer über den Stamm bei 30 % der Länge muss sie anstoßen (Stamm bleibt fest). Dazu: Modell-Kollision des
+    # Stamms aus, Kapsel StammKollision an
+    b, p = baum("Ash_Test_Eiche"), pawn()
+    s, k = bf_stamm(b), bf_kapsel(b)
+    print(f"{TAG} Kollision liegende Eiche: Stamm {s.get_collision_enabled() if s else None}, Kapsel {k.get_collision_enabled() if k else None} "
+          f"{k.get_collision_profile_name() if k else ''} Halbmesser {k.get_scaled_capsule_radius() if k else 0:.0f} halbe Länge {k.get_scaled_capsule_half_height() if k else 0:.0f}")
+    if not s or s.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION:
+        err("Krone: Modell-Kollision des liegenden Stamms an (ausgeblendete Krone = unsichtbare Wand)")
+    if not k or k.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION:
+        return err("Krone: Kapsel StammKollision fehlt oder ohne Kollision (Stamm nicht fest)")
+    cap = p.get_component_by_class(unreal.CapsuleComponent)
+    r, hh = cap.get_scaled_capsule_radius(), cap.get_scaled_capsule_half_height()
+    sk, kh = b.get_actor_scale3d().z, float(b.get_editor_property("KerbeHoehe"))
+    u = s.get_up_vector()
+    u = unreal.Vector(u.x, u.y, 0.0) * (1.0 / max((u.x * u.x + u.y * u.y) ** 0.5, 0.001))
+    seite = unreal.Vector(-u.y, u.x, 0.0)
+    fuss = b.get_actor_location() + unreal.Vector(0.0, 0.0, hh + 5.0)
+    laenge = (b.get_editor_property("DefaultMesh").get_bounding_box().max.z - kh) * sk
+    ign = [p] + ([st["bf_wolf"]] if st.get("bf_wolf") else [])
+
+    def eiche_im_weg(a, e):
+        res = unreal.SystemLibrary.capsule_trace_multi_by_profile(world(), a, e, r, hh, "Pawn", False, ign, unreal.DrawDebugTrace.NONE, True)
+        hits = (res[1] if isinstance(res, tuple) else res) or []
+        return [h.to_tuple()[10].get_name() for h in hits if h.to_tuple()[9] == b and h.to_tuple()[10]]
+    krone = eiche_im_weg(fuss + u * (0.5 * laenge) + seite * 150.0, fuss + u * (laenge + 200.0) + seite * 150.0)
+    quer = eiche_im_weg(fuss + u * (0.3 * laenge) + seite * 300.0, fuss + u * (0.3 * laenge) - seite * 300.0)
+    print(f"{TAG} Krone: Gang durch die Kronenfläche trifft {krone or 'nichts'}; Gang quer über den Stamm trifft {quer or 'nichts'}")
+    if krone:
+        err(f"Krone: unsichtbare Wand – Gang durch die Kronenfläche stößt an {krone}")
+    if "StammKollision" not in quer:
+        err(f"Krone: Gang quer über den liegenden Stamm stößt nicht an der Kapsel an ({quer})")
+
+
 def bf_blick():
     # Kontrollbild: liegende Eiche von der Seite (Spieler 2 m südlich, 6 m westlich des Stumpfs, Blick nach Nordost auf Stumpf + Stamm)
     p, tl = pawn(), baum("Ash_Test_Eiche").get_actor_location()
@@ -5117,7 +5162,7 @@ if PART == "baum_fall_bew":
     STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (7.5, bf_vorbereiten), (8.0, wz_vor("Ash_Test_Fichte")), (8.5, swing), (8.65, swing_release)] + \
             [(8.6 + i * 0.1, bf_probe("Ash_Test_Fichte")) for i in range(44)] + [(13.1, bf_fels_end),
              (13.3, wz_vor("Ash_Test_Eiche")), (13.6, swing), (13.75, swing_release)] + \
-            [(13.7 + i * 0.1, bf_probe("Ash_Test_Eiche")) for i in range(50)] + [(18.8, bf_eiche_end), (19.0, bf_blick), (19.8, nah_schuss), (20.6, None)]
+            [(13.7 + i * 0.1, bf_probe("Ash_Test_Eiche")) for i in range(50)] + [(18.8, bf_eiche_end), (18.9, bf_krone_frei), (19.0, bf_blick), (19.8, nah_schuss), (20.6, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -5199,7 +5244,7 @@ if PART == "baum_fall_koop_bew":
 # Fichte: Stahlbeil (Tool_SteelHatchet). Der Spieler steht 1 m neben dem liegenden Stamm (2,5 m vom Fuß), Blick schräg nach unten.
 # Je Hieb wird ESRPGs Treffer-Strahl (TraceDealDamage: Kasten 0/30/10 von der Kapselmitte zum Blickpunkt + 10 m, Kanal Sicht; zählt nur
 # bis Nahkampf-Reichweite waagerecht und 80 cm Höhenunterschied) nachgerechnet und geloggt – Beleg, was der Schlag trifft.
-# Erwartet: RestStuecke 3 -> 0, nach jedem Stück neues Holz am Boden (Inventar unverändert), am Ende Stamm unsichtbar ohne Kollision,
+# Erwartet: RestStuecke Stuecke -> 0 (nach Stammlänge: Eiche groß 4, Fichte mittel 3), nach jedem Stück neues Holz am Boden (Inventar unverändert), am Ende Stamm unsichtbar ohne Kollision,
 # Stumpf bleibt (auch nach Riesen-Treffern, kein FullyDestructed); Stahlbeil: Faktor > 1 und weniger Hiebe je Stück als das Steinbeil.
 ZL_HOLZ = {"Ash_Test_Eiche": "Ash_Wood_Oak", "Ash_Test_Fichte": "Component_Wood"}
 
@@ -5334,11 +5379,16 @@ def zl_auswerten(name):
         elif x[2] < a[2] - 0.01:
             hiebe += 1
     print(f"{TAG} {name}: RestStuecke {folge}, Hiebe je Stück {je_stueck}, Faktor max {max((y[3] or 0.0) for y in pr):.2f}")
-    if folge != [3, 2, 1, 0]:
-        err(f"{name}: RestStuecke {folge}, erwartet 3 -> 0")
     b = baum(name)
+    # Stückzahl nach Stammlänge (Abschluss-Review): Größe wie das Leben in baum_setup.py werte (Modellhöhe < 10 m jung, < 20 m mittel)
+    bb = b.get_editor_property("DefaultMesh").get_bounding_box()
+    h = bb.max.z - bb.min.z
+    soll = 2 if h < 1000.0 else 3 if h < 2000.0 else 4
+    print(f"{TAG} {name}: Modellhöhe {h:.0f} cm -> Stuecke soll {soll}, ist {zl_wert(b, 'Stuecke')}")
+    if zl_wert(b, "Stuecke") != soll or folge != list(range(soll, -1, -1)):
+        err(f"{name}: Stuecke {zl_wert(b, 'Stuecke')}, RestStuecke {folge}, erwartet {soll} -> 0 (nach Stammlänge)")
     s, sm = bf_stamm(b), baum_stamm(b)
-    if s.is_visible() or s.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION:
+    if s.is_visible() or bf_kollidiert(b):
         err(f"{name}: Stamm nach dem letzten Stück noch sichtbar/kollidierend")
     if sm.get_editor_property("static_mesh") != b.get_editor_property("CuttedMesh") or not sm.is_visible():
         err(f"{name}: Stumpf weg")
@@ -5381,12 +5431,13 @@ def zl_stumpf_da():
 
 
 if PART == "baum_zerlegen_bew":
-    # Fall ~3,5 s (0,8 Knarzen + 2,4 Fall + Nachfedern); Steinbeil ~16,5 je Hieb -> 3 Hiebe je Stück (40), Stahlbeil ~35 -> 1–2
+    # Fall ~3,5 s (0,8 Knarzen + 2,4 Fall + Nachfedern); Steinbeil ~16,5 je Hieb -> 3 Hiebe je Stück (40), Stahlbeil ~35 -> 1–2.
+    # Eiche (groß) 4 Stücke = 12 Hiebe, 14 geplant (zl_hieb schlägt nur, solange Stücke übrig sind)
     STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (7.5, zl_vor)] + \
-            [(t, f) for i in range(12) for t, f in ((11.5 + i * 2.4, zl_hieb("Ash_Test_Eiche")), (11.65 + i * 2.4, zl_los))] + \
-            [(11.4 + i * 0.1, zl_probe("Ash_Test_Eiche")) for i in range(295)] + [(40.6, equip("Tool_SteelHatchet"))] + \
-            [(t, f) for i in range(9) for t, f in ((42.0 + i * 2.4, zl_hieb("Ash_Test_Fichte")), (42.15 + i * 2.4, zl_los))] + \
-            [(41.9 + i * 0.1, zl_probe("Ash_Test_Fichte")) for i in range(225)] + [(64.6, zl_end), (65.0, zl_stumpf_da), (65.3, None)]
+            [(t, f) for i in range(14) for t, f in ((11.5 + i * 2.4, zl_hieb("Ash_Test_Eiche")), (11.65 + i * 2.4, zl_los))] + \
+            [(11.4 + i * 0.1, zl_probe("Ash_Test_Eiche")) for i in range(340)] + [(45.4, equip("Tool_SteelHatchet"))] + \
+            [(t, f) for i in range(9) for t, f in ((46.8 + i * 2.4, zl_hieb("Ash_Test_Fichte")), (46.95 + i * 2.4, zl_los))] + \
+            [(46.7 + i * 0.1, zl_probe("Ash_Test_Fichte")) for i in range(225)] + [(69.4, zl_end), (69.8, zl_stumpf_da), (70.1, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -5443,7 +5494,7 @@ def nw_zustand(name):
     return {"Destructed": bool(b.get_editor_property("Destructed")), "Setzling": zl_wert(b, "Setzling"), "Liegt": bool(b.get_editor_property("Liegt")),
             "KerbeStufe": int(b.get_editor_property("KerbeStufe")), "RestStuecke": zl_wert(b, "RestStuecke"),
             "Mesh": sm.get_editor_property("static_mesh").get_name() if sm.get_editor_property("static_mesh") else None, "Massstab": round(max(sc.x, sc.y, sc.z), 2),
-            "MeshSichtbar": sm.is_visible(), "Stamm": bool(s and s.is_visible()), "StammKollision": bool(s and s.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION),
+            "MeshSichtbar": sm.is_visible(), "Stamm": bool(s and s.is_visible()), "StammKollision": bf_kollidiert(b),
             "Leben": round(float(b.get_editor_property("Durability")), 1), "MaxLeben": float(b.get_editor_property("MaxDurability"))}
 
 
@@ -5493,8 +5544,9 @@ def rs_pruef(name, label, holz_da, stamm_da):
             err(f"{name} {label}: Reste verschwunden ({len(da)}/{len(reste)}), erwartet alle da")
         if not holz_da and da:
             err(f"{name} {label}: {len(da)} Reste noch da, erwartet verrottet")
-        if z["Stamm"] != stamm_da or (stamm_da and z["RestStuecke"] != 2) or (not stamm_da and (z["RestStuecke"] or 0) > 0):
-            err(f"{name} {label}: Stamm sichtbar {z['Stamm']}, RestStuecke {z['RestStuecke']} – erwartet {'Stamm da, 2 Stücke' if stamm_da else 'Stamm weg, 0'}")
+        rest = (zl_wert(baum(name), "Stuecke") or 3) - 1   # ein Stück gehackt
+        if z["Stamm"] != stamm_da or (stamm_da and z["RestStuecke"] != rest) or (not stamm_da and (z["RestStuecke"] or 0) > 0):
+            err(f"{name} {label}: Stamm sichtbar {z['Stamm']}, RestStuecke {z['RestStuecke']} – erwartet {f'Stamm da, {rest} Stücke' if stamm_da else 'Stamm weg, 0'}")
         if not z["Destructed"] or z["Mesh"] != baum(name).get_editor_property("CuttedMesh").get_name() or not z["MeshSichtbar"]:
             err(f"{name} {label}: Stumpf nicht da ({z['Mesh']}, Destructed {z['Destructed']})")
     return fn
@@ -5581,12 +5633,27 @@ def nw_foliage_weg(name):
     return fn
 
 
+def nw_setzling_hieb(name):
+    # Abschluss-Review: Hieb auf den Setzling (Destructed ist noch wahr) darf keine Kerbe setzen
+    def fn():
+        b = baum(name)
+        b.call_method("HitTree", (b.get_actor_location() + unreal.Vector(-40.0, 0.0, 60.0), 10.0, pawn().get_controller()))
+        k = next((c for c in b.get_components_by_class(unreal.DecalComponent) if c.get_name() == "Kerbe"), None)
+        print(f"{TAG} {name}: Hieb auf den Setzling -> KerbeStufe {b.get_editor_property('KerbeStufe')}, Kerbe sichtbar {bool(k and k.is_visible())}")
+        if int(b.get_editor_property("KerbeStufe")) != 0 or (k and k.is_visible()):
+            err(f"{name}: Hieb auf den Setzling setzt die Kerbe (KerbeStufe {b.get_editor_property('KerbeStufe')})")
+    return fn
+
+
 def nw_vor():
     tl = {n: baum(n).get_actor_location() for n in ("Ash_Test_Eiche", "Ash_Test_Fichte")}
     naechst = {n: round(min(((a.get_actor_location() - l).length() for a in unreal.GameplayStatics.get_all_actors_of_class(world(), BAU_C)), default=-1.0)) for n, l in tl.items()}
     print(f"{TAG} nächstes Bauteil (cm): {naechst}")
+    # Abschluss-Review: SetzlingAnteil 1 (Eiche: Setzling erst nach der ganzen Zeit, großer Baum PruefTakt 3 s danach) und 0 (Fichte:
+    # erster Versuch nach PruefTakt 1 s, großer Baum 10 s nach dem Setzling) – vorher hieß 0 bzw. 1 CheckRespawn(0) = nie
+    nw_werte("Ash_Test_Eiche", PruefTakt=3.0, SetzlingAnteil=1.0)
+    nw_werte("Ash_Test_Fichte", PruefTakt=1.0, SetzlingAnteil=0.0)
     for n in tl:
-        nw_werte(n, PruefTakt=1.0)
         try:
             baum(n).call_method("AshPruefRespawnTime", (10.0,))   # ESRPGs RespawnTime ist an Instanzen nicht setzbar
         except Exception as e:
@@ -5598,13 +5665,17 @@ if PART == "baum_nachwachsen_bew":
     # Eiche, Spieler weg: ein Stück gehackt (Holz bleibt liegen), 6 s Setzling + Reste weg, 11 s großer Baum. Fichte (als Foliage-Baum:
     # SpawnedFromInstance), Spieler daneben, ein Stück gehackt: 11 s kein Setzling; dann Bauteil 3 m daneben, Spieler weg: 11 s kein
     # Setzling; Bauteil wieder weg -> Setzling + Reste weg (die Sperre war das Bauteil); großer Baum -> ReturnTreeToInstance, Actor weg
+    # Eiche mit SetzlingAnteil 1: Setzling nach 10 s (17,0), Hieb darauf ohne Kerbe, großer Baum 3 s später (20,0).
+    # Fichte mit SetzlingAnteil 0: großer Baum 10 s nach dem Setzling
     STEPS = [(6.0, setup), (6.8, nw_vor), (7.0, lambda: nw_faellen("Ash_Test_Eiche")), (7.2, nw_fern), (11.0, rs_stueck("Ash_Test_Eiche")),
-             (13.0, nw_pruef("Ash_Test_Eiche", "Spieler weg", "setzling")), (18.0, nw_pruef("Ash_Test_Eiche", "Spieler weg", "voll")),
-             (18.4, nw_nah("Ash_Test_Fichte")), (18.5, nw_foliage("Ash_Test_Fichte")), (18.6, lambda: nw_faellen("Ash_Test_Fichte")),
-             (23.0, rs_stueck("Ash_Test_Fichte")), (29.8, nw_pruef("Ash_Test_Fichte", "Spieler daneben", "stumpf")),
-             (30.0, nw_bau("Ash_Test_Fichte", True)), (30.1, nw_fern), (41.2, nw_pruef("Ash_Test_Fichte", "Bauteil 3 m daneben", "stumpf")),
-             (41.4, nw_bau("Ash_Test_Fichte", False)), (43.6, nw_pruef("Ash_Test_Fichte", "Bauteil wieder weg", "setzling")),
-             (49.0, nw_foliage_weg("Ash_Test_Fichte")), (49.4, None)]
+             (13.0, nw_pruef("Ash_Test_Eiche", "Spieler weg, SetzlingAnteil 1", "stumpf")),
+             (17.6, nw_pruef("Ash_Test_Eiche", "Spieler weg", "setzling")), (17.7, nw_setzling_hieb("Ash_Test_Eiche")),
+             (21.0, nw_pruef("Ash_Test_Eiche", "Spieler weg", "voll")),
+             (21.4, nw_nah("Ash_Test_Fichte")), (21.5, nw_foliage("Ash_Test_Fichte")), (21.6, lambda: nw_faellen("Ash_Test_Fichte")),
+             (26.0, rs_stueck("Ash_Test_Fichte")), (32.8, nw_pruef("Ash_Test_Fichte", "Spieler daneben", "stumpf")),
+             (33.0, nw_bau("Ash_Test_Fichte", True)), (33.1, nw_fern), (44.2, nw_pruef("Ash_Test_Fichte", "Bauteil 3 m daneben", "stumpf")),
+             (44.4, nw_bau("Ash_Test_Fichte", False)), (46.6, nw_pruef("Ash_Test_Fichte", "Bauteil wieder weg, SetzlingAnteil 0", "setzling")),
+             (56.6, nw_foliage_weg("Ash_Test_Fichte")), (57.0, None)]
 
 
 # ---- Bäume fällen Task 5: Speichern/Laden und Spätbeitritt. Play direkt in der Karte speichert/lädt nie (esrpg-intern §1) -> die
@@ -5732,8 +5803,47 @@ def sp_pruef():
         err(f"Durability nach dem Laden negativ ({z['Leben']}) – vor dem Speichern nicht auf 0 begrenzt")
 
 
+def sp_mitte_speichern():
+    # Abschluss-Review N1: Eiche mitten im Fall speichern (Destructed, liegt noch nicht)
+    b = baum("Ash_Test_Eiche")
+    st["sp_sg2"] = unreal.GameplayStatics.create_save_game_object(SP_SESSION)
+    b.call_method("SaveData_BPI", (st["sp_sg2"],))
+    print(f"{TAG} mitten im Fall gespeichert: Destructed {b.get_editor_property('Destructed')}, Liegt {b.get_editor_property('Liegt')}")
+    if not b.get_editor_property("Destructed") or b.get_editor_property("Liegt"):
+        err("Eiche beim Speichern nicht mitten im Fall")
+
+
+def sp_mitte_laden():
+    # in den nächsten stehenden Baum-BP der Karte (Wald, nicht Totholz/Test-Bäume) laden: er bekommt die SaveID der Eiche
+    e = baum("Ash_Test_Eiche")
+    base = unreal.load_asset("/Game/Ash/Items/Resources/BP_AshTree_Base").generated_class()
+    frei = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), base) if not a.get_actor_label().startswith("Ash_Test_")
+            and "Deadwood" not in a.get_class().get_name() and not a.get_editor_property("Destructed")]
+    if not frei:
+        return err("kein stehender Baum-BP für das Laden mitten im Fall")
+    w = min(frei, key=lambda a: (a.get_actor_location() - e.get_actor_location()).length())
+    w.call_method("SetSaveID_BPI", (e.get_editor_property("SaveID"),))
+    r = w.call_method("LoadData_BPI", (st["sp_sg2"],))
+    st["sp_mitte"] = w
+    print(f"{TAG} mitten im Fall geladen in {w.get_actor_label()} ({w.get_class().get_name()}) -> {r}: Destructed {w.get_editor_property('Destructed')}, "
+          f"FallStart {w.get_editor_property('FallStart'):.1f}, Verrott-Takt {unreal.SystemLibrary.is_timer_active(w, 'AshRestTakt')}")
+
+
+def sp_mitte_pruef():
+    w = st.get("sp_mitte")
+    if not w:
+        return
+    takt = unreal.SystemLibrary.is_timer_active(w, "AshRestTakt")
+    print(f"{TAG} mitten im Fall geladen, 4 s später: Liegt {w.get_editor_property('Liegt')}, RestStuecke {w.get_editor_property('RestStuecke')}/{w.get_editor_property('Stuecke')}, Verrott-Takt {takt}")
+    if not w.get_editor_property("Liegt") or int(w.get_editor_property("RestStuecke")) != int(w.get_editor_property("Stuecke")):
+        err("mitten im Fall geladen: Stamm liegt nicht mit allen Stücken")
+    if not takt:
+        err("mitten im Fall geladen: Verrott-Takt (AshRestTakt) läuft nicht – Stamm und Reste verrotten nie")
+
+
 if PART == "baum_speicher_bew":
-    STEPS = [(6.0, setup), (7.0, sp_faellen), (11.5, sp_hieb), (11.7, sp_speichern), (11.9, sp_ziel), (12.5, sp_laden), (13.5, sp_pruef), (13.8, None)]
+    STEPS = [(6.0, setup), (7.0, sp_faellen), (7.4, sp_mitte_speichern), (11.5, sp_hieb), (11.7, sp_speichern), (11.9, sp_ziel), (12.5, sp_laden),
+             (13.5, sp_pruef), (14.0, sp_mitte_laden), (18.0, sp_mitte_pruef), (18.3, None)]
 
 
 # Spätbeitritt (ListenServer, 2 Fenster, nur mit Bildschirm an, ≤ 1 Lauf je Sitzung): PIE verbindet beide Fenster beim Start. Damit der

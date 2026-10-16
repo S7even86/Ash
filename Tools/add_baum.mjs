@@ -96,6 +96,7 @@ if (STEPS.includes("kerbe")) {
     ["KerbeHoehe", "float", werte], ["ZitternGrad", "float", werte], ["ZitternDauer", "float", werte],
     ["BlaetterEffekt", { class: "/Script/Niagara.NiagaraSystem" }, werte],
     ["ZitternStart", "float"], ["KerbeVon", { refPath: "/Script/CoreUObject.Vector" }],
+    ["Setzling", "bool", { rep: "RepNotify", ...werte }],   // Schritt nachwachsen; AshKerbeHieb fragt es ab
     ["KerbeMID", { class: "/Script/Engine.MaterialInstanceDynamic" }], ["BlaetterKomp", { class: "/Script/Niagara.NiagaraComponent" }]]);
   await compile(BASE, false);
 
@@ -171,7 +172,10 @@ if (STEPS.includes("kerbe")) {
   await writeFn(BASE, "AshKerbeHieb", [["HitLocation", { refPath: "/Script/CoreUObject.Vector" }], ["Damage", "float"], ["Instigator", { class: "/Script/Engine.Controller" }]], `(fn AshKerbeHieb (HitLocation Damage Instigator)
   ; Server, nach ESRPGs HitTree (Leben = Durability ist schon abgezogen): gefällt -> Kerbe voll (sie fällt mit dem Stamm, Task 2);
   ; sonst beim ersten Hieb KerbeYaw = Richtung Schläger -> Stamm (ohne Schläger: Trefferort -> Stamm), KerbeStufe aus dem verlorenen
-  ; Leben, Zittern + Blätter an alle
+  ; Leben, Zittern + Blätter an alle. Setzling (Destructed ist noch wahr): gar nichts – sonst stünde die volle Kerbe am Setzling und
+  ; bliebe am nachgewachsenen Baum (Abschluss-Review)
+  (if ${V("Setzling")}
+    (return))
   (if (Variables|State|GetDestructed)
     (Variables|Ash|Baum|SetKerbeStufe ${V("KerbeStufen")})
     (else
@@ -225,11 +229,12 @@ if (STEPS.includes("fall")) {
   if (!(await graphNames(BASE)).includes("DestructTree")) throw new Error("ASH-BAUM: DestructTree-Override fehlt – erst baum_setup.py fall_basis");
   const VEC = { refPath: "/Script/CoreUObject.Vector" };
   await ensureVars(BASE, [
-    // Werte (baum_setup.py werte): FallDauer 2,4 s, FallSchadenAnteil 0,25, FallBreite 150 cm, UmwerfKraft 600, KnarzTon A_Creak_01_Cue, KroneSlots je Modell
+    // Werte (baum_setup.py werte): FallDauer 2,4 s, FallSchadenAnteil 0,25, FallBreite 150 cm, UmwerfKraft 600, KnarzTon A_Creak_01_Cue, KroneSlots je Modell,
+    // StammRadius/StammMitte (Stammquerschnitt je Modell, für die Kapsel StammKollision)
     ["FallYaw", "float", { rep: "Replicated", ...werte }], ["FallStart", "float", { rep: "RepNotify", ...werte }],
     ["FallWinkel", "float", { rep: "Replicated", ...werte }], ["Liegt", "bool", { rep: "Replicated", ...werte }],
     ["FallDauer", "float", werte], ["FallSchadenAnteil", "float", werte], ["FallBreite", "float", werte], ["UmwerfKraft", "float", werte],
-    ["KnarzTon", { class: "/Script/Engine.SoundBase" }, werte],
+    ["KnarzTon", { class: "/Script/Engine.SoundBase" }, werte], ["StammRadius", "float", werte], ["StammMitte", VEC, werte],
     ["LetzterTreffer", VEC], ["FallVon", { class: "/Script/Engine.Controller" }], ["FallAktuell", "float"]]);
   const blueprint = { refPath: BASE };
   const have = await call("list_variables", { blueprint });
@@ -345,11 +350,19 @@ if (STEPS.includes("fall")) {
 
   await writeFn(BASE, "AshFallEnde", [], `(fn AshFallEnde ()
   ; jeder Rechner am Ende der Fall-Drehung: Krone ausblenden (Kronen-Slots des Stamms -> M_AshUnsichtbar; lokal statt im Multicast,
-  ; damit Spätbeitritt/Laden die Krone auch weg hat), Stamm bekommt Kollision (Task 3 hackt ihn); Server: Aufschlag einmal;
+  ; damit Spätbeitritt/Laden die Krone auch weg hat), Kollision nur entlang des Stamms (Task 3 hackt ihn); Server: Aufschlag einmal;
   ; ganz zerlegt (Spätbeitritt) -> Stamm gleich wieder weg
   (for i ${V("KroneSlots")}
     (Rendering|Material|SetMaterial :self ${D("Stamm")} :ElementIndex i :Material "/Game/Ash/Items/Resources/Baum/M_AshUnsichtbar.M_AshUnsichtbar"))
-  (Collision|SetCollisionProfileName :self ${D("Stamm")} :InCollisionProfileName "BlockAllDynamic")
+  ; Kollision = Kapsel StammKollision (Kind von Stamm) vom Stammfuß bis zur Spitze, Mitte/Halbmesser des Stammquerschnitts rechnet
+  ; baum_setup.py werte (StammMitte, StammRadius). Die Modell-Kollision des Stamms bleibt aus: ihre Ast-/Kronen-Hüllen wären nach dem
+  ; Ausblenden der Krone eine unsichtbare Wand (Abschluss-Review)
+  (bind (mn mx) (Components|StaticMesh|GetLocalBounds :self ${D("Stamm")}))
+  (bind hl (* 0.5 (- (.z mx) ${V("KerbeHoehe")})))
+  (bind k ${D("StammKollision")})
+  (Components|Capsule|SetCapsuleSize :self k :InRadius ${V("StammRadius")} :InHalfHeight (Math|Float|Max(Float) hl ${V("StammRadius")}))
+  (Transformation|SetRelativeLocation :self k :NewLocation (Math|Vector|MakeVector :X (.x ${V("StammMitte")}) :Y (.y ${V("StammMitte")}) :Z (+ ${V("KerbeHoehe")} hl)))
+  (Collision|SetCollisionProfileName :self k :InCollisionProfileName "BlockAllDynamic")
   (if (and (Networking|HasAuthority) (not ${V("Liegt")}))
     (CallFunction|BaumAufschlag))
   (CallFunction|AshStammWeg))`);
@@ -451,11 +464,11 @@ if (STEPS.includes("fall")) {
 // Reichweite) trifft den liegenden Stamm, sobald er Kollision hat (AshFallEnde) und der Spieler davor steht und hinschaut.
 // HitTree: … -> AshKerbeHieb -> AshStammHieb (Schaden aufs Stück, Beute an der Stückmitte); FullyDestructTree ohne Inhalt (Stumpf bleibt).
 // Vorher: baum_setup.py zerlegen_basis (FullyDestructTree-Override), Schritt fall (Haken AshStueckeStart/AshStammWeg).
-// Danach: baum_setup.py werte (Stuecke 3, StueckHaltbarkeit 40, GrundHolzschaden = Steinbeil, StueckLootHandle je Baum); speichern.
+// Danach: baum_setup.py werte (Stuecke 2/3/4 nach Größe, StueckHaltbarkeit 40, GrundHolzschaden = Steinbeil, StueckLootHandle je Baum); speichern.
 if (STEPS.includes("zerlegen")) {
   if (!(await graphNames(BASE)).includes("FullyDestructTree")) throw new Error("ASH-BAUM: FullyDestructTree-Override fehlt – erst baum_setup.py zerlegen_basis");
   await ensureVars(BASE, [
-    // Werte (baum_setup.py werte): Stuecke 3 (je Baum 2–4), StueckHaltbarkeit 40, GrundHolzschaden (Holzschaden Steinbeil), StueckLootHandle
+    // Werte (baum_setup.py werte): Stuecke 2/3/4 (jung/mittel/groß), StueckHaltbarkeit 40, GrundHolzschaden (Holzschaden Steinbeil), StueckLootHandle
     ["Stuecke", "int", werte], ["RestStuecke", "int", { rep: "RepNotify", ...werte }], ["StueckHaltbarkeit", "float", werte],
     ["StueckLootHandle", { refPath: "/Script/Engine.DataTableRowHandle" }, werte], ["GrundHolzschaden", "float", werte],
     ["StueckLeben", "float"], ["LetzterFaktor", "float"]]);
@@ -465,10 +478,11 @@ if (STEPS.includes("zerlegen")) {
 
   await writeFn(BASE, "AshStammWeg", [], `(fn AshStammWeg ()
   ; jeder Rechner (OnRep_RestStuecke, AshFallEnde für Spätbeitritt): liegt der Stamm und ist er ganz zerlegt -> Stamm samt Kerbe/Blättern
-  ; unsichtbar, ohne Kollision; der Stumpf (StaticMesh) bleibt, Liegt bleibt wahr bis zum Nachwachsen
+  ; unsichtbar, ohne Kollision (auch die Kapsel StammKollision); der Stumpf (StaticMesh) bleibt, Liegt bleibt wahr bis zum Nachwachsen
   (if (and ${V("Liegt")} (< ${V("RestStuecke")} 1))
     (Rendering|SetVisibility :self ${D("Stamm")} :bNewVisibility false :bPropagateToChildren true)
-    (Collision|SetCollisionProfileName :self ${D("Stamm")} :InCollisionProfileName "NoCollision")))`);
+    (Collision|SetCollisionProfileName :self ${D("Stamm")} :InCollisionProfileName "NoCollision")
+    (Collision|SetCollisionProfileName :self ${D("StammKollision")} :InCollisionProfileName "NoCollision")))`);
 
   await writeFn(BASE, "OnRep_RestStuecke", [], `(fn OnRep_RestStuecke ()
   (CallFunction|AshStammWeg))`);
@@ -600,10 +614,10 @@ if (STEPS.includes("nachwachsen")) {
 
   await writeFn(BASE, "AshNachwachsStart", [], `(fn AshNachwachsStart ()
   ; Server, beim Fall (DestructTree): Setzling nach SetzlingAnteil × RespawnTime über ESRPGs CheckRespawn (Timer -> RespawnTree),
-  ; Verrott-Takt starten
+  ; mindestens PruefTakt (CheckRespawn mit 0 stellt keinen Timer – SetzlingAnteil 0 ließe sonst nie etwas nachwachsen); Verrott-Takt starten
   (Variables|Ash|Baum|SetResteAlter 0.0)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshRestTakt" :Time ${V("PruefTakt")} :bLooping true)
-  (Tree|CheckRespawn :RespawnTime (* (Variables|Settings|GetRespawnTime) ${V("SetzlingAnteil")})))`);
+  (Tree|CheckRespawn :RespawnTime (Math|Float|Max(Float) ${V("PruefTakt")} (* (Variables|Settings|GetRespawnTime) ${V("SetzlingAnteil")}))))`);
 
   await writeFn(BASE, "AshPruefRespawnTime", [["Wert", "float"]], `(fn AshPruefRespawnTime (Wert)
   ; NUR für Prüfskripte (check_gasp_bewegung.py baum_nachwachsen_bew): ESRPGs RespawnTime ist an Instanzen nicht setzbar
@@ -624,7 +638,8 @@ if (STEPS.includes("nachwachsen")) {
     (Rendering|Material|SetMaterial :self s :ElementIndex i :Material (StaticMesh|GetMaterial :self (Variables|Settings|GetDefaultMesh) :MaterialIndex i)))
   (Transformation|SetRelativeLocationAndRotation :self s :NewLocation (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0) :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw 0.0))
   (Rendering|SetVisibility :self s :bNewVisibility false :bPropagateToChildren true)
-  (Collision|SetCollisionProfileName :self s :InCollisionProfileName "NoCollision"))`);
+  (Collision|SetCollisionProfileName :self s :InCollisionProfileName "NoCollision")
+  (Collision|SetCollisionProfileName :self ${D("StammKollision")} :InCollisionProfileName "NoCollision"))`);
 
   await writeFn(BASE, "UpdateTreeMesh", [], `(fn UpdateTreeMesh ()
   ; jeder Rechner (ESRPG ruft es aus OnRep_Destructed/OnRep_FullyDestructed, wir aus OnRep_Setzling). Ersetzt ESRPGs Auswahl (kein
@@ -670,11 +685,13 @@ if (STEPS.includes("nachwachsen")) {
     ; Stufe 2 den Actor samt Liste und Takt – nichts Verfolgtes darf den Baum überleben (Review Task 4)
     (CallFunction|AshResteWeg)
     (Utilities|Time|ClearTimerbyFunctionName :Object self :FunctionName "AshRestTakt")
-    (Tree|CheckRespawn :RespawnTime (* (Variables|Settings|GetRespawnTime) (- 1.0 ${V("SetzlingAnteil")})))
+    ; Rest der Zeit, mindestens PruefTakt (SetzlingAnteil 1 ließe den Setzling sonst für immer stehen)
+    (Tree|CheckRespawn :RespawnTime (Math|Float|Max(Float) ${V("PruefTakt")} (* (Variables|Settings|GetRespawnTime) (- 1.0 ${V("SetzlingAnteil")}))))
     (return))
   ; Stufe 2: großer Baum wie bei ESRPG – Destructed/FullyDestructed aus (OnRep -> UpdateTreeMesh), volles Leben (Stumpf-Treffer trieben
   ; es ins Negative), Foliage-Baum zurück in die Instanz (ReturnTreeToInstance: AddTreeInstance + DestroyActor)
   (Variables|Ash|Baum|SetSetzling false)
+  (Variables|Ash|Baum|SetKerbeStufe 0)
   (Variables|State|SetDestructed false)
   (Variables|State|SetFullyDestructed false)
   (Variables|State|SetDurability (Variables|Settings|GetMaxDurability))
@@ -726,7 +743,8 @@ if (STEPS.includes("speicher")) {
   ; Server, ca. 1 s nach Spielstart (nur über Hauptmenü -> Laden). Wie ESRPG: Durability, Destructed (Notify -> Stumpf), Nachwachs-Timer
   ; mit der Restzeit, FullyDestructed/SpawnedFromInstance. Dann der Fäll-Zustand; Liegt vor RestStuecke/FallStart setzen (deren OnRep
   ; fragen es ab). Liegt -> FallStart = 1 als Marke (die Serverzeit des alten Spiels gilt nicht mehr): OnRep_FallStart legt den Stamm
-  ; ohne Fall hin, Krone aus; Verrott-Takt läuft weiter. Mitten im Fall gespeichert (Destructed, liegt noch nicht) -> Fall ab jetzt neu.
+  ; ohne Fall hin, Krone aus. Mitten im Fall gespeichert (Destructed, liegt noch nicht, kein Setzling) -> Fall ab jetzt neu. In beiden
+  ; Fällen läuft der Verrott-Takt wieder (sonst verrottete ein mitten im Fall geladener Stamm nie – Abschluss-Review N1).
   (bind (okb sd) (Interfaces|BPIGameSave|Load|GetTreeSaveDataBPI(Message) :self SaveData :SaveID (Variables|State|GetSaveID)))
   (if (not okb)
     (return false))
@@ -765,9 +783,10 @@ if (STEPS.includes("speicher")) {
   (Variables|Ash|Baum|SetRestStuecke rs)
   (Variables|Ash|Baum|SetSetzling sz)
   (Variables|Ash|Baum|SetKerbeStufe ks)
+  (if (or lg (and de (not sz)))
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshRestTakt" :Time ${V("PruefTakt")} :bLooping true))
   (if lg
     (Variables|Ash|Baum|SetFallStart 1.0)
-    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshRestTakt" :Time ${V("PruefTakt")} :bLooping true)
     (else
       (if (and de (not sz))
         (Variables|Ash|Baum|SetFallStart ${NOWS}))))
