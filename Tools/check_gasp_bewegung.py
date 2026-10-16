@@ -5617,13 +5617,29 @@ def sp_lage(b):
             "FallYaw": round(float(b.get_editor_property("FallYaw")), 1), "RestStuecke": zl_wert(b, "RestStuecke"), "KerbeStufe": int(b.get_editor_property("KerbeStufe")),
             "Kerbe": bool(k and k.is_visible()), "KerbeAn": k.get_attach_parent().get_name() if k and k.get_attach_parent() else None,
             "Stumpf": sm.get_editor_property("static_mesh") == b.get_editor_property("CuttedMesh") and sm.is_visible(),
-            "Krone": bool(slots) and all(i < len(mats) and mats[i] == "M_AshUnsichtbar" for i in slots), "Leben": round(float(b.get_editor_property("Durability")), 1)}
+            "Krone": bool(slots) and all(i < len(mats) and mats[i] == "M_AshUnsichtbar" for i in slots), "Leben": round(float(b.get_editor_property("Durability")), 1),
+            "FallWinkel": round(float(b.get_editor_property("FallWinkel")), 1), "KerbeYaw": round(float(b.get_editor_property("KerbeYaw")), 1), "KerbeSeite": kerbe_seite(b, k)}
+
+
+def kerbe_seite(b, k):
+    # Himmelsrichtung der Kerbe vom Stamm aus (Welt-Yaw): AshKerbeSetzen legt das Decal im Rahmen seines Elternteils (StaticMesh bzw.
+    # liegender Stamm, beide = Baum-Rahmen vor dem Kippen) 35 cm zur Hiebseite: relative Lage (−35·cos a, −35·sin a, KerbeHoehe)
+    # -> Seite = atan2(y, x) der relativen Lage + Actor-Yaw = Seite des Schlägers (KerbeYaw + 180)
+    import math
+    if not k or not k.is_visible():
+        return None
+    r = k.get_editor_property("relative_location")
+    return round((math.degrees(math.atan2(r.y, r.x)) + b.get_actor_rotation().yaw + 180.0) % 360.0 - 180.0, 1)
+
+
+def winkel_ab(a, b):
+    return abs(((a - b + 180.0) % 360.0) - 180.0) if a is not None and b is not None else 999.0
 
 
 def sp_vergleich(label, z, vorher):
     # z gegen den Zustand vor dem Speichern bzw. auf dem Wirt: liegt (80–95°), gleiche Richtung (± 2°), gleiche Stücke/Kerbe, Stumpf, Krone weg
     d = abs(((z["Richtung"] - vorher["Richtung"] + 180.0) % 360.0) - 180.0) if z["Richtung"] is not None and vorher["Richtung"] is not None else 999.0
-    if not z["Liegt"] or not 80.0 <= z["Neigung"] <= 95.0 or d > 2.0:
+    if not z["Liegt"] or abs(z["Neigung"] - vorher["Neigung"]) > 2.0 or not 60.0 <= z["Neigung"] <= 95.0 or d > 2.0:
         err(f"{label}: Stamm liegt nicht wie vorher (Liegt {z['Liegt']}, Neigung {z['Neigung']}, Richtung {z['Richtung']} statt {vorher['Richtung']})")
     if z["RestStuecke"] != vorher["RestStuecke"] or z["KerbeStufe"] != vorher["KerbeStufe"]:
         err(f"{label}: RestStuecke {z['RestStuecke']} / KerbeStufe {z['KerbeStufe']} statt {vorher['RestStuecke']} / {vorher['KerbeStufe']}")
@@ -5656,40 +5672,60 @@ def sp_speichern():
         err(f"im Spielstand fehlen {fehlt}")
 
 
-def sp_zurueck():
-    # Baum auf Start: RespawnTree zweimal (Setzling, dann großer Baum; NachwachsAbstand 1 cm -> Spieler nie „nah“). KerbeYaw/FallYaw/
-    # FallWinkel sind an Instanzen nicht setzbar (bleiben im Speicher) – dass sie im Spielstand stehen, prüft sp_speichern am Text
-    b = baum("Ash_Test_Eiche")
-    b.call_method("RespawnTree")
-    b.call_method("RespawnTree")
-    z = sp_lage(b)
-    print(f"{TAG} zurückgesetzt: Destructed {b.get_editor_property('Destructed')}, {z}")
-    if z["Liegt"] or b.get_editor_property("Destructed") or z["Neigung"] > 1.0:
-        err(f"Zurücksetzen hat nicht geklappt ({z})")
+def sp_faellen():
+    # seitlich fällen (Review Task 5): Spieler 120 cm in −Y vor der Eiche, erster leichter Hieb legt die Kerbe auf diese Seite
+    # (KerbeYaw ~90), der zweite fällt den Baum vom Spieler weg (FallYaw ~90)
+    for f in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.InstancedFoliageActor):
+        f.set_actor_enable_collision(False)
+    b, p = baum("Ash_Test_Eiche"), pawn()
+    tl = b.get_actor_location()
+    p.set_actor_location(unreal.Vector(tl.x, tl.y - 120.0, p.get_actor_location().z), False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=90.0))
+    b.call_method("HitTree", (tl + unreal.Vector(0.0, -40.0, 100.0), 10.0, p.get_controller()))
+    bf_leben(b, 0.0)
+    print(f"{TAG} Eiche seitlich gefällt (Destructed {b.get_editor_property('Destructed')}, FallYaw {b.get_editor_property('FallYaw'):.1f}, KerbeYaw {b.get_editor_property('KerbeYaw'):.1f})")
+
+
+def sp_ziel():
+    # Laden in einen frischen, stehenden Baum (wie beim echten Laden: Karten-Actor ohne Fäll-Zustand). KerbeYaw/FallYaw/FallWinkel sind
+    # an Instanzen nicht setzbar -> die Test-Fichte hat sie auf 0; sie bekommt die SaveID der Eiche (ESRPG SetSaveID_BPI), lädt also deren Stand
+    e, f = baum("Ash_Test_Eiche"), baum("Ash_Test_Fichte")
+    f.call_method("SetSaveID_BPI", (e.get_editor_property("SaveID"),))
+    z, v = sp_lage(f), st.get("sp_vorher", {})
+    print(f"{TAG} Ziel vor dem Laden (Fichte, SaveID {f.get_editor_property('SaveID')} = Eiche {e.get_editor_property('SaveID')}): {z}")
+    if z["Liegt"] or f.get_editor_property("Destructed") or z["Neigung"] > 1.0:
+        err(f"Ziel-Baum steht nicht frisch ({z})")
+    for n in ("FallYaw", "FallWinkel", "KerbeYaw"):
+        if winkel_ab(z[n], v.get(n)) < 30.0:
+            err(f"{n} am Ziel {z[n]} schon wie gespeichert ({v.get(n)}) – Laden wäre nicht belegt")
 
 
 def sp_laden():
-    b = baum("Ash_Test_Eiche")
+    b = baum("Ash_Test_Fichte")
     r = b.call_method("LoadData_BPI", (st["sp_sg"],))
     st["sp_sofort"] = sp_lage(b)
     print(f"{TAG} LoadData_BPI -> {r}; direkt danach {st['sp_sofort']}")
 
 
 def sp_pruef():
-    z, vorher = sp_lage(baum("Ash_Test_Eiche")), st.get("sp_vorher")
+    z, vorher = sp_lage(baum("Ash_Test_Fichte")), st.get("sp_vorher")
     print(f"{TAG} 1 s nach dem Laden: {z}")
     if not vorher:
         return err("kein Zustand vor dem Speichern")
+    if not 60.0 <= vorher["FallYaw"] <= 120.0 or winkel_ab(vorher["KerbeSeite"], vorher["FallYaw"] + 180.0) > 10.0:
+        err(f"Eiche nicht seitlich gefällt (FallYaw {vorher['FallYaw']}, Kerbe-Seite {vorher['KerbeSeite']})")
     sp_vergleich("geladen", z, vorher)
-    if st["sp_sofort"]["Neigung"] < 80.0:
+    for n, tol in (("FallYaw", 2.0), ("FallWinkel", 2.0), ("KerbeYaw", 2.0), ("KerbeSeite", 5.0)):
+        if winkel_ab(z[n], vorher[n]) > tol:
+            err(f"geladen: {n} {z[n]} statt {vorher[n]}")
+    if abs(st["sp_sofort"]["Neigung"] - vorher["Neigung"]) > 2.0:   # sofort in Endlage (ein abgespielter Fall stünde nach 0 s bei 0°)
         err(f"Laden spielt den Fall ab statt die Endlage zu setzen (Neigung direkt nach dem Laden {st['sp_sofort']['Neigung']})")
     if z["Leben"] < 0.0:
         err(f"Durability nach dem Laden negativ ({z['Leben']}) – vor dem Speichern nicht auf 0 begrenzt")
 
 
 if PART == "baum_speicher_bew":
-    STEPS = [(6.0, setup), (6.8, lambda: nw_werte("Ash_Test_Eiche", NachwachsAbstand=1.0)), (7.0, lambda: nw_faellen("Ash_Test_Eiche")),
-             (11.5, sp_hieb), (11.7, sp_speichern), (11.9, sp_zurueck), (12.5, sp_laden), (13.5, sp_pruef), (13.8, None)]
+    STEPS = [(6.0, setup), (7.0, sp_faellen), (11.5, sp_hieb), (11.7, sp_speichern), (11.9, sp_ziel), (12.5, sp_laden), (13.5, sp_pruef), (13.8, None)]
 
 
 # Spätbeitritt (ListenServer, 2 Fenster, nur mit Bildschirm an, ≤ 1 Lauf je Sitzung): PIE verbindet beide Fenster beim Start. Damit der
