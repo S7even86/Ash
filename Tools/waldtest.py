@@ -190,7 +190,16 @@ def bauen():
 CVARS = ("t.MaxFPS", "r.VSync", "t.UnsteadyFrameRate")   # nur Bildbremsen lösen (Editor/VSync deckeln sonst bei ~60 fps); Grafik bleibt wie im Projekt
 SETZE = {"t.MaxFPS": "0", "r.VSync": "0", "t.UnsteadyFrameRate": "1"}
 EINSCHWING_MIN, EINSCHWING_MAX, MESS_S = 5.0, 25.0, 8.0
-st = {"t": 0.0, "phase": "warm", "t0": 0.0, "i": 0, "ort": 0, "dts": [], "uhr": [], "res": [], "alt": {}, "h": None}
+# Plan: Liste (Flächen-Nummer, Variante). Standard = alle Arten unverändert. Teil "messen varianten" (16.10., dritte Messung): nur Eiche und Buche, je
+#   voll        400 Bäume, wie in der zweiten Messung (gleiche Sitzung zum Vergleich)
+#   halb        jeder zweite Baum entfernt = 200 Bäume je Hektar (nur in der Spielwelt, die Karte bleibt unberührt)
+#   halb_schatten  + Sonnen-Schatten nur nah: r.Shadow.Virtual.Clipmap.LastLevel = 11 (Reichweite 2^(11+1) cm = 41 m; gilt für Laub UND Stämme)
+#   halb_schatten_wind  + Wind der Blätter nur nah: world_position_offset_disable_distance = 40 m an den Baum-Bauteilen (Nanite: je Baum)
+VARIANTEN = "varianten" in ARGS
+PLAN = [(i, v) for i in (1, 3) for v in ("voll", "halb", "halb_schatten", "halb_schatten_wind")] if VARIANTEN else [(i, None) for i in range(len(ARTEN))]
+SCHATTEN_CVAR, SCHATTEN_NAH, WIND_NAH_CM = "r.Shadow.Virtual.Clipmap.LastLevel", 11, 4000
+AUSGABE = "messung_varianten.json" if VARIANTEN else "messung.json"
+st = {"t": 0.0, "phase": "warm", "t0": 0.0, "k": 0, "dts": [], "uhr": [], "res": [], "alt": {}, "h": None}
 
 
 def world():
@@ -205,6 +214,36 @@ def gpu_mb():
         return u, t
     except Exception:
         return None, None
+
+
+def schritt():
+    """(Fläche, Variante, Ort) des aktuellen Messschritts: je Planeintrag zuerst Rand, dann Mitte."""
+    i, v = PLAN[st["k"] // 2]
+    return i, v, st["k"] % 2
+
+
+def wende_an(w, i, var):
+    """Variante auf die Bäume der Fläche i in der Spielwelt anwenden (kumulativ: halb -> + Schatten -> + Wind)."""
+    cy = MITTE[i][1]
+    comps = [c for a in unreal.GameplayStatics.get_all_actors_with_tag(w, "Waldtest") if abs(a.get_actor_location().y - cy) < 1.0
+             for c in a.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent) if c.static_mesh]
+    if var == "voll":
+        unreal.SystemLibrary.execute_console_command(w, f"{SCHATTEN_CVAR} {st['alt'][SCHATTEN_CVAR]}")
+        for c in comps:
+            c.set_world_position_offset_disable_distance(0)
+        return
+    if var == "halb":
+        for c in comps:
+            n = c.get_instance_count()
+            c.remove_instances(list(range(1, n, 2)))
+        print(f"{TAG} Variante halb: Bäume jetzt {sum(c.get_instance_count() for c in comps)}")
+    if var in ("halb_schatten", "halb_schatten_wind"):
+        unreal.SystemLibrary.execute_console_command(w, f"{SCHATTEN_CVAR} {SCHATTEN_NAH}")
+    if var == "halb_schatten_wind":
+        for c in comps:
+            c.set_world_position_offset_disable_distance(WIND_NAH_CM)
+    print(f"{TAG} Variante {var} angewendet auf {len(comps)} Bauteile; WPO-Abstand {[c.get_editor_property('world_position_offset_disable_distance') for c in comps][:3]}, "
+          f"Schatten-Stufe {unreal.SystemLibrary.get_console_variable_string_value(SCHATTEN_CVAR)}")
 
 
 def stelle(i, ort):
@@ -250,13 +289,14 @@ def _tick(dt):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(st["h"])
             st["h"] = None
-            print(f"{TAG} PASSED ({len(st['res'])} Messungen, Werte in {OUT}/messung.json)")
+            print(f"{TAG} PASSED ({len(st['res'])} Messungen, Werte in {OUT}/{AUSGABE})")
         return
     if w is None:
         return
     if ph == "warm":
         if "gesetzt" not in st:
             st["gesetzt"] = True
+            st["alt"][SCHATTEN_CVAR] = unreal.SystemLibrary.get_console_variable_string_value(SCHATTEN_CVAR)
             for k in CVARS:   # alten Wert merken, am Ende zurücksetzen
                 st["alt"][k] = unreal.SystemLibrary.get_console_variable_string_value(k)
                 unreal.SystemLibrary.execute_console_command(w, f"{k} {SETZE[k]}")
@@ -264,7 +304,10 @@ def _tick(dt):
                     for c in a.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent))
             print(f"{TAG} gestartet: Baum-Instanzen in der Spielwelt: {n}, Bildbremsen gelöst (vorher {st['alt']})")
         if st["t"] > 8.0:   # Start/Shader/Streaming erst beruhigen lassen
-            stelle(0, 0)
+            i, v, ort = schritt()
+            if v:
+                wende_an(w, i, v)
+            stelle(i, ort)
             st.update(phase="einschwingen", t0=st["t"], dts=[], uhr=[])
         return
     wdt = unreal.GameplayStatics.get_world_delta_seconds(w)
@@ -280,32 +323,35 @@ def _tick(dt):
         st["dts"].append(wdt)
         st["uhr"].append(dt)
         if st["t"] - st["t0"] >= MESS_S:
-            name, kurz, _ = ARTEN[st["i"]]
-            ortname = "rand" if st["ort"] == 0 else "mitte"
+            i, var, ort = schritt()
+            name, kurz, _ = ARTEN[i]
+            ortname = "rand" if ort == 0 else "mitte"
+            dateiname = f"{kurz}_{var}_{ortname}" if var else f"{kurz}_{ortname}"
             mean, p95, worst, fps = bilder(st["dts"])
             p = unreal.GameplayStatics.get_player_pawn(w, 0).get_actor_location()
             mb, gesamt = gpu_mb()
-            r = {"art": name, "ort": ortname, "bilder": len(st["dts"]), "mittel_ms": round(mean, 2), "p95_ms": round(p95, 2),
+            r = {"art": name, "variante": var, "ort": ortname, "bilder": len(st["dts"]), "mittel_ms": round(mean, 2), "p95_ms": round(p95, 2),
                  "schlechtestes_ms": round(worst, 1), "schlechtestes_uhr_ms": round(max(st["uhr"]) * 1000, 1), "fps": round(fps, 1),
                  "eingeschwungen_s": round(st["eingeschwungen_s"], 1), "grafikspeicher_mb": mb, "grafikspeicher_gesamt_mb": gesamt,
                  "spieler": [round(p.x), round(p.y), round(p.z)]}
             st["res"].append(r)
-            print(f"{TAG} {name} {ortname}: {r['bilder']} Bilder, Mittel {mean:.2f} ms ({fps:.0f} fps), 95 % {p95:.2f} ms, schlechtestes {worst:.1f} ms, "
+            print(f"{TAG} {name} {var or ''} {ortname}: {r['bilder']} Bilder, Mittel {mean:.2f} ms ({fps:.0f} fps), 95 % {p95:.2f} ms, schlechtestes {worst:.1f} ms, "
                   f"Grafikspeicher {mb} von {gesamt} MB, eingeschwungen nach {r['eingeschwungen_s']} s, Spieler {r['spieler']}")
-            unreal.SystemLibrary.execute_console_command(w, f'HighResShot 1280x720 filename="{OUT}/{kurz}_{ortname}.png"')
+            unreal.SystemLibrary.execute_console_command(w, f'HighResShot 1280x720 filename="{OUT}/{dateiname}.png"')
             st.update(phase="bild", t0=st["t"])
     elif ph == "bild" and st["t"] - st["t0"] >= 2.0:   # Bild fertig schreiben lassen, dann weiter
-        st["ort"] += 1
-        if st["ort"] > 1:
-            st["ort"], st["i"] = 0, st["i"] + 1
-        if st["i"] >= len(ARTEN):
+        st["k"] += 1
+        if st["k"] >= 2 * len(PLAN):
             st.update(phase="aus", t0=st["t"])
         else:
-            stelle(st["i"], st["ort"])
+            i, v, ort = schritt()
+            if v and ort == 0:
+                wende_an(w, i, v)
+            stelle(i, ort)
             st.update(phase="einschwingen", t0=st["t"], dts=[], uhr=[])
     elif ph == "aus" and st["t"] - st["t0"] >= 1.0:
         os.makedirs(OUT, exist_ok=True)
-        json.dump({"ergebnisse": st["res"]}, open(f"{OUT}/messung.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump({"ergebnisse": st["res"]}, open(f"{OUT}/{AUSGABE}", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         st["phase"] = "fertig"
         for k, v in st["alt"].items():
             unreal.SystemLibrary.execute_console_command(w, f"{k} {v}")
@@ -326,7 +372,7 @@ def messen():
 
 if TEIL == "bauen":
     bauen()   # kein Play-Test hier: im Commandlet stürzt is_in_play_in_editor ab; new_level lehnt Play selbst ab
-elif TEIL == "messen":
+elif TEIL == "messen":   # "messen" = alle Arten (zweite Messung), "messen varianten" = Eiche/Buche mit Hebeln (dritte Messung)
     messen()
 elif TEIL == "belichtung":   # nur feste Belichtung in die offene Waldtest-Karte setzen und speichern (ohne Neubau der Bäume)
     if les.get_current_level().get_outermost().get_name() != MAP:
