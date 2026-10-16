@@ -478,6 +478,25 @@ if (STEPS.includes("rueckmeldung")) {
   for (const fn of ["GetWoodcuttingDamage", "GetMiningDamage"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:${fn}` } }));
 }
 
+// Messer-Marken (S7even 16.10.): AN_AshKnifeShow / AN_AshKnifeHide (Kopien von ESRPG BP_Notify_PlaySound, Ordner Animations/Werkzeug)
+// zeigen/verstecken das Häute-Messer auf jedem Rechner, wo die Animation läuft; S7even zieht sie in AS_BH_(Crouch_)Skinning an die Stelle.
+// Platzierung beim ersten Mal + Rest-Variable SoundName weg: setup_haeuten.py messer_marken. Abbruch versteckt weiter über WzAbbruch.
+if (STEPS.includes("messer_marken")) {
+  for (const [n, an, titel] of [["AN_AshKnifeShow", true, "Knife Show"], ["AN_AshKnifeHide", false, "Knife Hide"]]) {
+    const bp = `/Game/Ash/Characters/Animations/Werkzeug/${n}.${n}`;
+    await writeFn(bp, "Received_Notify", [], `(fn Received_Notify (MeshComp Animation EventReference)
+  (bind a (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Components|GetOwner MeshComp))
+    (:then
+      (Class|BPAshPlayerCharacter|AshHaeutenMesserZeigen :self a :An ${an})
+      (return true))
+    (:CastFailed
+      (return false))))`);
+    await writeFn(bp, "GetNotifyName", [], `(fn GetNotifyName ()
+  (return "${titel}"))`);
+    await compile(bp);
+  }
+}
+
 if (STEPS.includes("haeuten")) {
   // Task 7: Häuten per E. Kadaver (BP_AshCarcass): Messer in Schnellleiste/Inventar -> AC_AshWerkzeug.HaeutenStarten (Server) spielt die
   // Häuten-Zeile (geduckt: Haeuten_Geduckt), Messer-Modell an der rechten Hand auf allen Rechnern (WzMesserAn/Aus, Multicast); HaeutenTick:
@@ -557,8 +576,8 @@ if (STEPS.includes("haeuten")) {
     (Variables|Default|SetKadaver Ziel)
     (Variables|Default|SetKadaverPC PC)
     (Variables|Default|SetHaeutenBis (+ ${NOW} (Variables|Ash|Werkzeug|GetHaeutenDauer)))
-    (Variables|Default|SetHaeutenLaeuft true)
-    (CallFunction|WzMesserAn))
+    ; Messer zeigen/verstecken jetzt per Marke in der Animation (AN_AshKnifeShow/Hide, S7even 16.10.: „wann es auftaucht und weggeht“)
+    (Variables|Default|SetHaeutenLaeuft true))
   (return played))`.replace("(Components|GetOwner|Self)", "self"));
 
   await writeFn(WZ, "HaeutenTick", [], `(fn HaeutenTick ()
@@ -569,7 +588,6 @@ if (STEPS.includes("haeuten")) {
     (bind aktiv (Animation|Montage|IsSlotActive :self ai :SlotNodeName "StateSlot"))
     (if (>= ${NOW} ${V("HaeutenBis")})
       (Variables|Default|SetHaeutenLaeuft false)
-      (CallFunction|WzMesserAus)
       (bind k (Utilities|Casting|CastToBP_AshCarcass :Object ${V("Kadaver")})
         (:then
           (Class|BPAshCarcass|HaeutenFertig :self k :PlayerController ${V("KadaverPC")}))

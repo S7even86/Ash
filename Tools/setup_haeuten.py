@@ -68,6 +68,30 @@ if PART == "marken":
         eal.save_loaded_asset(s, only_if_is_dirty=False)
         print(TAG, "marken", n, round(L, 2))
 
+if PART == "messer_marken":
+    # S7even 16.10.: Messer erscheint/verschwindet per Marke (AN_AshKnifeShow/Hide) – Startplätze 5 % / 92 %, S7even zieht sie danach selbst;
+    # schon gesetzte Marken bleiben, wo sie sind
+    W = "/Game/Ash/Characters/Animations/Werkzeug"
+    for n in ("AN_AshKnifeShow", "AN_AshKnifeHide"):   # SoundName aus der ESRPG-Vorlage ist nach add_werkzeug.mjs messer_marken unbenutzt
+        bp = unreal.load_asset(f"{W}/{n}")
+        unreal.BlueprintEditorLibrary.remove_unused_variables(bp)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    show, hide = (unreal.load_asset(f"{W}/{n}").generated_class() for n in ("AN_AshKnifeShow", "AN_AshKnifeHide"))
+    for n in KOPIEN:
+        s = unreal.load_asset(f"{ZIEL}/{n}")
+        if "AshMesser" not in [str(t) for t in AL.get_animation_notify_track_names(s)]:
+            AL.add_animation_notify_track(s, "AshMesser")
+        da = [type(e.notify).__name__ for e in AL.get_animation_notify_events(s) if e.notify]
+        L = s.get_play_length()
+        if not any("KnifeShow" in d for d in da):
+            AL.add_animation_notify_event(s, "AshMesser", L * 0.05, show)
+        if not any("KnifeHide" in d for d in da):
+            AL.add_animation_notify_event(s, "AshMesser", L * 0.92, hide)
+        s.modify()
+        eal.save_loaded_asset(s, only_if_is_dirty=False)
+        print(TAG, "messer_marken", n, round(L, 2), da)
+
 if PART == "werte":
     exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read().split("exec(open(")[0])   # liefert HAND
     bp = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshWerkzeug")

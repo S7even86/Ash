@@ -10,6 +10,7 @@ Aufruf (kein Play): ue_remote.py "G:/Game/Tools/griff_sockel.py <anlegen|liste|u
   uebernehmen  Sockel-Lage -> AshMesh-Lage im BP (Maßstab bleibt), BP kompilieren + speichern; Halten-Sockel -> AC_AshWerkzeug
                (GriffMeshes/GriffNormal/GriffHalten: beim Halten schaltet das Bauteil das Modell auf die Halten-Lage, S7even 16.10.)
 Beile und Spitzhacken haben zusätzlich AshGrip_Hatchet_Hold / AshGrip_Pickaxe_Hold für die beidhändigen Halten-Animationen (Wood-Chopping, Mining).
+  haeuten_anlegen  Sockel AshGrip_Skinning (Häute-Messer, Start = Steinmesser-Griff); uebernehmen schreibt AC_AshWerkzeug.MesserLage
   links_stiel  [Hacke|Hacke_Halten|Beil_Halten] AshLeftHand-Sockel an den Stiel legen (Projektion, Abstand wie rechte Hand)
   links        linke Hand am Stiel (S7even 16.10.): Sockel AshLeftHand_Pickaxe/_Pickaxe_Hold/_Hatchet_Hold an hand_r anlegen, wo sie fehlen
                (--neu: zurücksetzen); Startlage = mittlere Lage der linken Hand zur rechten in der Zweihand-Animation. Der Sockel markiert,
@@ -127,6 +128,13 @@ if PART == "anlegen":
         out.append((hn, "neu (= normaler Griff)"))
     skm.modify()
     print(TAG, "anlegen", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
+
+if PART == "haeuten_anlegen":
+    # S7even 16.10.: eigener Griff fürs Häuten (AS_BH_Skinning*, Messer = Steinmesser-Modell, AC_AshWerkzeug.MesserMesh); Start = Steinmesser-Griff
+    if not skm.find_socket("AshGrip_Skinning"):
+        sockel_neu("AshGrip_Skinning", skm.find_socket("AshGrip_StoneKnife").get_socket_local_transform())
+        skm.modify()
+    print(TAG, "haeuten_anlegen", eal.save_loaded_asset(skm, only_if_is_dirty=False))
 
 if PART == "zusammenlegen":
     # Stein-Sockel (von S7even eingestellt) werden zu den Gruppen-Sockeln, die übrigen Einzel-Sockel der Gruppe fallen weg
@@ -266,6 +274,11 @@ if PART == "uebernehmen":
     cdo.set_editor_property("GriffHalten", halten)
     cdo.set_editor_property("LinksNormal", lnormal)
     cdo.set_editor_property("LinksHalten", lhalten)
+    hs = skm.find_socket("AshGrip_Skinning")   # Häute-Messer: an socket_weapon_r, Lage relativ dazu, Maßstab wie bisher
+    if hs:
+        alt = cdo.get_editor_property("MesserLage")
+        r = MM.compose_transforms(hs.get_socket_local_transform(), MM.invert_transform(hand))
+        cdo.set_editor_property("MesserLage", unreal.Transform(r.translation, r.rotation.rotator(), alt.scale3d))
     unreal.BlueprintEditorLibrary.compile_blueprint(wz)
     wz.modify()
     print(TAG, "uebernehmen", out, "Halten-Griffe", len(meshes), eal.save_loaded_asset(wz, only_if_is_dirty=False))
