@@ -88,7 +88,7 @@ if (STEPS.includes("bauteil")) {
     ["GriffZustand", "bool"], ["GriffHand", { class: "/Script/Engine.Actor" }],
     // linke Hand am Stiel (S7even 16.10.): Ziel je Modell im Raum von hand_r (0 = keine), Werte griff_sockel.py links/uebernehmen
     ["LinksNormal", { refPath: "/Script/CoreUObject.Vector" }, liste], ["LinksHalten", { refPath: "/Script/CoreUObject.Vector" }, liste],
-    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["Gesperrt", "bool"], ["Wartet", "bool"], ["WarteLage", "int"], ["Schleife", "bool", { rep: "Replicated" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
+    ["LinksAlpha", "float"], ["GriffIndex", "int"], ["Gesperrt", "bool"], ["Wartet", "bool"], ["WarteLage", "int"], ["TiefHieb", "bool", { rep: "Replicated" }], ["Schleife", "bool", { rep: "Replicated" }], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
   await tickLeeren();
@@ -205,6 +205,7 @@ if (STEPS.includes("bauteil")) {
       (CallFunction|HiebSpielen :Werkzeug ${V("Art")} :Roh ${V("WarteLage")})
       (elif (> ${V("HaltDauer")} 0.3)
         (Variables|Default|SetWartet false)
+        (Variables|Default|SetTiefHieb (== ${V("WarteLage")} 2))
         (CallFunction|HaltenStarten))))
   (Variables|Default|SetHaltenGriff (or (> ${V("Phase")} 0) (< ${NOW} ${V("HaltenEndBis")})))
   (Variables|Default|SetSchleife (> ${V("Phase")} 0))
@@ -299,6 +300,7 @@ if (STEPS.includes("bauteil")) {
     ; tief – S7even: „beide können auch als Loop ausgeführt werden“; geduckt nicht, dafür gibt es keine Schleife)
     (if (and (and (> ${V("HaltDauer")} 0.3) (== ${V("Phase")} 0)) (and (or (== Werkzeug 1) (== Werkzeug 2)) (!= roh 3)))
       (Variables|Default|SetWartet false)
+      (Variables|Default|SetTiefHieb (== roh 2))
       (CallFunction|HaltenStarten)
       (Variables|Default|SetGespielt true)
       (return true))
@@ -320,6 +322,8 @@ if (STEPS.includes("bauteil")) {
     ; Kombo: gerade Hiebe im Kombo-Fenster abwechselnd Hoch1/Hoch2; Messer sticht immer gleich (Hoch1)
     (bind lage (select (== Werkzeug 3) (select (== roh 3) 3 0)
       (select (and (== roh 0) (and (< ${NOW} ${V("KomboBis")}) (== ${V("Letzte")} 0))) 1 roh)))
+    ; tiefer Hieb: Treffer-Kasten nach unten (BP_AshPlayerCharacter.AshTiefTreffer, eigener Rechner liest den replizierten Wert)
+    (Variables|Default|SetTiefHieb (== lage 2))
     (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetZeilen) (+ (* (- Werkzeug 1) 4) lage))))
     (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
     (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
@@ -446,6 +450,34 @@ if (STEPS.includes("haken")) {
   if ((await graphNames(CH)).includes("AshWerkzeugTreffer")) await call("remove_function_graph", { blueprint: { refPath: CH }, graph_name: "AshWerkzeugTreffer" });
   await compile(CH, false);
   for (const fn of ["TryToolInteraction"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:${fn}` } }));
+}
+
+// Handtest 16.10. (Befund Ressourcen-Chat): ESRPGs Schlag-Kasten (TraceDealDamage, eigener Rechner: 20 cm hoch, ab Kapselmitte Richtung
+// Blickpunkt) trifft liegende Stämme, Stümpfe und flache Steine nur mit Blick steil nach unten. Tiefer Werkzeug-Hieb (AC_AshWerkzeug.TiefHieb)
+// -> Kasten ab 50 cm unter der Kapselmitte schräg nach vorn-unten; sonst ESRPG wie bisher.
+if (STEPS.includes("werkzeug_trace")) {
+  // ESRPGs TraceDealDamage ist ein Ereignis ohne Rückgabe – Vorschalten geht nicht (16.10.), daher eigene Marke AN_AshToolTrace in den
+  // Werkzeug-Animationen (werkzeug_setup.py trace_anlegen -> dieser Schritt -> werkzeug_setup.py trace_umstellen)
+  await writeFn(CH, "AshWerkzeugTrace", [], `(fn AshWerkzeugTrace ()
+  (if (Pawn|IsLocallyControlled)
+    (if (Class|ACAshWerkzeug|GetTiefHieb :self (Variables|Default|GetAshWerkzeug))
+      (bind start (+ (Transformation|GetActorLocation) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z -50.0)))
+      (CallFunction|TraceDealDamage(Server) :TraceStart start :TraceEnd (+ (+ start (* (Transformation|GetActorForwardVector) 1000.0)) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z -250.0)))
+      (else
+        (Interfaces|BPICharacter|Interactions|Combat|TraceDealDamageBPI(Message) :self self)))))`);
+  if ((await graphNames(CH)).includes("AshTiefTreffer")) await call("remove_function_graph", { blueprint: { refPath: CH }, graph_name: "AshTiefTreffer" });
+  await compile(CH, false);
+  const AN = "/Game/Ash/Characters/Animations/Werkzeug/AN_AshToolTrace.AN_AshToolTrace";
+  await writeFn(AN, "Received_Notify", [], `(fn Received_Notify (MeshComp Animation EventReference)
+  (bind a (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Components|GetOwner MeshComp))
+    (:then
+      (Class|BPAshPlayerCharacter|AshWerkzeugTrace :self a)
+      (return true))
+    (:CastFailed
+      (return false))))`);
+  await writeFn(AN, "GetNotifyName", [], `(fn GetNotifyName ()
+  (return "Ash Tool Trace"))`);
+  await compile(AN);
 }
 
 // Override einer Wert-Funktion (z. B. GetWoodcuttingDamage) mit Parent:-Knoten: Parent -> Haken(Wert) -> Rückgabe. Nur umverdrahten.

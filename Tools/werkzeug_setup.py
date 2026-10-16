@@ -204,8 +204,13 @@ if PART == "marken":
                 t2 = max(0.0, min(t * k, Ln - 0.01))
                 AL.add_animation_notify_state_event_object(n, t2, Ln - t2 if art == "schleife" else min(max(d * k, 0.01), Ln - t2), o, "AshWerkzeug")
             elif "TraceDamage" in c:
+                # 16.10.: eigene Treffer-Marke AN_AshToolTrace (tiefer Hieb = Schlag-Kasten nach unten, sonst ESRPG TraceDealDamage)
+                tr = unreal.load_asset(f"{ZIEL}/AN_AshToolTrace")
                 for t2 in treffer:
-                    AL.add_animation_notify_event_object(n, t2, o, "AshWerkzeug")
+                    if tr:
+                        AL.add_animation_notify_event(n, "AshWerkzeug", t2, tr.generated_class())
+                    else:
+                        AL.add_animation_notify_event_object(n, t2, o, "AshWerkzeug")
         AL.remove_animation_notify_events_by_track(n, "AshTon")   # Jess-Klang landet beim Kopieren in dieser Spur (Spur-Index), raus
         for i, t2 in enumerate(treffer):
             no = AL.add_animation_notify_event(n, "AshTon", max(0.0, t2 - SCHWUNG_VOR), unreal.AnimNotify_PlaySound)
@@ -216,6 +221,40 @@ if PART == "marken":
         eal.save_loaded_asset(n, only_if_is_dirty=False)
         fertig.append((zeile, [round(t, 2) for t in treffer]))
     print(TAG, "marken", fertig)
+
+if PART == "trace_anlegen":
+    # Handtest 16.10. (Befund Ressourcen-Chat): eigene Treffer-Marke für Werkzeug-Hiebe (Kopie von ESRPG BP_Notify_PlaySound, Graph schreibt
+    # add_werkzeug.mjs werkzeug_trace); danach trace_umstellen
+    z = f"{ZIEL}/AN_AshToolTrace"
+    if not eal.does_asset_exist(z):
+        eal.duplicate_asset("/Game/EasySurvivalRPG/Blueprints/AnimNotifyes/BP_Notify_PlaySound", z)
+    print(TAG, "trace_anlegen", eal.does_asset_exist(z))
+
+if PART == "trace_umstellen":
+    # ESRPG-Treffer-Marke (BP_Notify_TraceDamage) in den Werkzeug-Animationen gegen AN_AshToolTrace tauschen, gleiche Zeit und Spur
+    tr = unreal.load_asset(f"{ZIEL}/AN_AshToolTrace")
+    unreal.BlueprintEditorLibrary.remove_unused_variables(tr)
+    unreal.BlueprintEditorLibrary.compile_blueprint(tr)
+    eal.save_loaded_asset(tr, only_if_is_dirty=False)
+    out = []
+    for pfad in eal.list_assets(ZIEL, recursive=False):
+        n = unreal.load_asset(pfad)
+        if not isinstance(n, unreal.AnimSequence):
+            continue
+        alt = [(AL.get_anim_notify_event_trigger_time(e), str(e.get_editor_property("track_index")) if False else None, str(e.get_editor_property("notify_name")))
+               for e in AL.get_animation_notify_events(n) if e.notify and "TraceDamage" in e.notify.get_class().get_name()]
+        if not alt:
+            continue
+        for name in {a[2] for a in alt}:
+            AL.remove_animation_notify_events_by_name(n, name)
+        if "AshWerkzeug" not in [str(t) for t in AL.get_animation_notify_track_names(n)]:
+            AL.add_animation_notify_track(n, "AshWerkzeug")
+        for t, _, _ in alt:
+            AL.add_animation_notify_event(n, "AshWerkzeug", t, tr.generated_class())
+        n.modify()
+        eal.save_loaded_asset(n, only_if_is_dirty=False)
+        out.append((n.get_name(), [round(a[0], 2) for a in alt]))
+    print(TAG, "trace_umstellen", out)
 
 if PART == "wurzel":
     out = []

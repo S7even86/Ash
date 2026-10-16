@@ -3350,8 +3350,12 @@ if PART == "werkzeug_hoehe_bew":   # Hacke: Eiche (Stamm auf Hüfthöhe) -> hoch
              (17.2, wz_erwarte("hoch", "AS_2H_Attack_01_Seq_Hacke_MH")), (17.2, wz_erwarte("tief", "AS_2H_Attack_03_Seq_Hacke_MH")),
              (17.2, wz_erwarte("geduckt", "AS_2H_Crouch_Attack_Seq_Hacke_MH")),
              # Handtest 16.10.: direkt am Stein (Strahlen nach vorn starten im Stein) -> trotzdem tief
-             (18.0, wz_vor("Ash_Test_Kupfer", 25.0)), (18.5, swing), (18.65, swing_release), (18.9, wz_anim("dicht")),
-             (19.5, wz_erwarte("dicht", "AS_2H_Attack_03_Seq_Hacke_MH")), (19.7, None)]
+             (18.0, wz_vor("Ash_Test_Kupfer", 25.0)), (18.4, wz_halt("d0", "Ash_Test_Kupfer")), (18.5, swing), (18.65, swing_release), (18.9, wz_anim("dicht")),
+             (20.0, wz_halt("d1", "Ash_Test_Kupfer")),
+             (20.2, wz_erwarte("dicht", "AS_2H_Attack_03_Seq_Hacke_MH")),
+             # 16.10. tiefer Hieb mit eigenem Schlag-Kasten (AN_AshToolTrace): muss den Stein auch ganz dicht treffen
+             (20.2, lambda: err(f"tiefer Hieb dicht am Stein trifft nicht ({st['wzh']['d0']} -> {st['wzh']['d1']})") if st["wzh"]["d1"] >= st["wzh"]["d0"] else print(f"{TAG} Werkzeug dicht getroffen {st['wzh']['d0']} -> {st['wzh']['d1']}")),
+             (20.4, None)]
 if PART == "werkzeug_fremd_bew":   # Beil am Kupfer: kleiner Ertrag, stärkere Abnutzung als am Baum
     STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, wz_halt("b0", "Ash_Test_Eiche")), (8.2, wz_werkzeug_haltbar("b0")),
              (8.3, swing), (8.45, swing_release), (10.6, wz_halt("b1", "Ash_Test_Eiche")), (10.6, wz_werkzeug_haltbar("b1")),
