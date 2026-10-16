@@ -4835,13 +4835,23 @@ def baum_stamm(b):
     return next(c for c in b.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "StaticMesh")
 
 
+def blaetter_aktiv(b, welt_auch=True):
+    # aktive Niagara-Komponenten am Baum (Blätter hängen am Stamm) + alle aktiven NS_FallingLeaves in der Play-Welt
+    am_baum = sum(1 for c in b.get_components_by_class(unreal.NiagaraComponent) if c.is_active())
+    if not welt_auch:   # je Probe nur am Baum (der Durchlauf über alle Objekte ist zu teuer für 20 Proben/s)
+        return am_baum, 0
+    w = world()
+    welt = sum(1 for c in unreal.ObjectIterator(unreal.NiagaraComponent) if c.get_world() == w and c.is_active() and c.get_asset() and c.get_asset().get_name() == "NS_FallingLeaves")
+    return am_baum, welt
+
+
 def baum_kerbe_probe():
     b = baum("Ash_Test_Eiche")
     r = baum_stamm(b).get_editor_property("relative_rotation")
     kerbe = next((c for c in b.get_components_by_class(unreal.DecalComponent) if c.get_name() == "Kerbe"), None)
     st.setdefault("bk", []).append((unreal.GameplayStatics.get_time_seconds(world()), float(b.get_editor_property("Durability")), float(b.get_editor_property("MaxDurability")),
                                     int(b.get_editor_property("KerbeStufe")), int(b.get_editor_property("KerbeStufen")), bool(kerbe and kerbe.is_visible()),
-                                    max(abs(r.pitch), abs(r.roll)), float(b.get_editor_property("KerbeYaw"))))
+                                    max(abs(r.pitch), abs(r.roll)), float(b.get_editor_property("KerbeYaw")), blaetter_aktiv(b, False)[0]))
 
 
 def baum_kerbe_end():
@@ -4866,6 +4876,8 @@ def baum_kerbe_end():
             err(f"Hieb {n + 1}: KerbeStufe {stufe}, Soll {soll} (vorher {alt})")
         if not sichtbar:
             err(f"Hieb {n + 1}: Kerbe-Decal nicht sichtbar")
+        if not any(y[8] for y in nach):
+            err(f"Hieb {n + 1}: keine aktiven Blätter am Baum in 0,35 s")
         if zittern <= 0.3:
             err(f"Hieb {n + 1}: Baum zittert nicht (max {zittern:.2f}°)")
         if spaeter is None or spaeter[6] > 0.05:
@@ -4886,10 +4898,39 @@ def baum_kerbe_blick():
     p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=-22.0, yaw=-8.0))
 
 
+def baum_blaetter_fx(label):
+    # zwei Effekt-Aufrufe 0,8 s nacheinander (schneller als der Hieb-Takt von 2,4 s): BaumHiebFxSpielen direkt – das ist, was das
+    # Multicast BaumHiebFx auf jedem Rechner ausführt (Multicasts aus Python laufen nicht, Lehre 04.10.)
+    def fn():
+        baum("Ash_Test_Eiche").call_method("BaumHiebFxSpielen")
+        st.setdefault("bl", []).append((label, blaetter_aktiv(baum("Ash_Test_Eiche"))))
+    return fn
+
+
+def baum_blaetter_mitte():
+    # 3 s nach dem letzten Aufruf: höchstens EINE Blätter-Komponente in der Welt (die schnellen Aufrufe legen keine zweite an).
+    # Sie darf noch aktiv sein: abgestellt wird 1,5 s nach dem letzten Hieb, die schon fallenden Blätter leben dann noch bis ~10 s
+    # (Messung 16.10.: nach 5 und 8 s aktiv, nach 12 s fertig)
+    st["bl3"] = blaetter_aktiv(baum("Ash_Test_Eiche"))
+
+
+def baum_blaetter_end():
+    am_baum, welt = blaetter_aktiv(baum("Ash_Test_Eiche"))
+    bl, bl3 = st.pop("bl", []), st.pop("bl3", (0, 0))
+    print(f"{TAG} Blätter: direkt nach den schnellen Aufrufen {bl}; 3 s nach dem letzten (am Baum, Welt) {bl3}; 12 s danach: am Baum aktiv {am_baum}, NS_FallingLeaves aktiv in der Welt {welt}")
+    if not bl or not bl[-1][1][0]:
+        err("schnelle Effekt-Aufrufe: keine aktiven Blätter am Baum")
+    if bl3[1] > 1 or any(x[1][1] > 1 for x in bl):
+        err(f"mehr als eine Blätter-Komponente aktiv ({bl}, nach 3 s {bl3})")
+    if am_baum or welt:
+        err(f"Blätter laufen 12 s nach dem letzten Hieb noch (am Baum {am_baum}, Welt {welt}) – Effekt endet nicht von selbst")
+
+
 if PART == "baum_kerbe_bew":
     STEPS = [(6.0, setup), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche"))] + \
             [(t, f) for i in range(6) for t, f in ((8.5 + i * 2.4, baum_hieb), (8.65 + i * 2.4, baum_los))] + \
-            [(8.4 + i * 0.05, baum_kerbe_probe) for i in range(320)] + [(22.6, baum_kerbe_blick), (23.4, nah_schuss), (24.6, baum_kerbe_end), (24.9, None)]
+            [(8.4 + i * 0.05, baum_kerbe_probe) for i in range(320)] + [(22.6, baum_kerbe_blick), (23.4, nah_schuss), (24.6, baum_kerbe_end),
+                                                                      (25.0, baum_blaetter_fx("1")), (25.8, baum_blaetter_fx("2")), (28.8, baum_blaetter_mitte), (37.8, baum_blaetter_end), (38.1, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

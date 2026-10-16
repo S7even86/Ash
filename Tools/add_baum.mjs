@@ -5,8 +5,22 @@
 // der DSL kann Parent-Knoten nicht anlegen, BlueprintEditorLibrary.add_function_override kann es).
 // Danach: node Tools/ash_rpc.mjs /Game/Ash/Items/Resources/BP_AshTree_Base BaumHiebFx --multicast; baum_setup.py werte; baum_setup.py speichern
 // (der DSL kompiliert nur, speichert nicht).
+import { execFileSync } from "node:child_process";
+import { writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+const PY = "G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe";
+
+// Nie während Play kompilieren (Absturz 09.10.) – Schutz wie add_hud.mjs; ue_remote.py endet mit Fehler -> execFileSync bricht ab
+{
+  const f = `${mkdtempSync(`${tmpdir()}/ash-baum-`)}/guard.py`;
+  writeFileSync(f, `import unreal
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError("ASH-BAUM: Play läuft")
+`);
+  execFileSync(PY, ["G:/Game/Tools/ue_remote.py", f, "--project", "Ash", "--timeout", "60"]);
+}
 
 async function rpc(body, session) {
   const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
@@ -114,17 +128,22 @@ if (STEPS.includes("kerbe")) {
       (Transformation|SetRelativeRotation :self m :NewRotation (Math|Vector|RotatorfromAxisandAngle achse w)))))`);
 
   await writeFn(BASE, "BlaetterAus", [], `(fn BlaetterAus ()
-  ; Blätter 1,5 s nach dem Hieb abstellen (fallende Blätter laufen aus, die Komponente räumt sich dann selbst weg)
+  ; Blätter 1,5 s nach dem letzten Hieb abstellen (fallende Blätter laufen aus; die Komponente bleibt inaktiv am Baum für den nächsten Hieb)
   (if ${IST(D("BlaetterKomp"))}
     (Components|Activation|Deactivate :self ${D("BlaetterKomp")})))`);
 
   await writeFn(BASE, "BaumHiebFxSpielen", [], `(fn BaumHiebFxSpielen ()
-  ; jeder Rechner (vom Multicast BaumHiebFx): Zittern starten, Blätter an der Kronenmitte (Mitte des oberen Drittels der Modell-Grenzen)
+  ; jeder Rechner (vom Multicast BaumHiebFx): Zittern starten, Blätter an der Kronenmitte (Mitte des oberen Drittels der Modell-Grenzen).
+  ; Eine Blätter-Komponente je Baum, am Stamm angehängt (stirbt mit dem Baum): beim ersten Hieb anlegen, danach nur neu starten;
+  ; der Timer BlaetterAus beginnt bei jedem Hieb neu -> NS_FallingLeaves (läuft endlos) endet 1,5 s nach dem letzten Hieb (Prüfung 16.10.)
   (Variables|Default|SetZitternStart ${NOW})
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "ZitternSchritt" :Time 0.02 :bLooping true)
-  (bind (o e r) (Collision|GetComponentBounds :Component ${D("StaticMesh")}))
-  (bind ort (Math|Vector|MakeVector :X (.x o) :Y (.y o) :Z (+ (.z o) (* (.z e) 0.6667))))
-  (Variables|Default|SetBlaetterKomp (Niagara|SpawnSystematLocation :SystemTemplate ${V("BlaetterEffekt")} :Location ort))
+  (if ${IST(D("BlaetterKomp"))}
+    (Components|Activation|Activate :self ${D("BlaetterKomp")} :bReset true)
+    (else
+      (bind (o e r) (Collision|GetComponentBounds :Component ${D("StaticMesh")}))
+      (bind ort (Math|Vector|MakeVector :X (.x o) :Y (.y o) :Z (+ (.z o) (* (.z e) 0.6667))))
+      (Variables|Default|SetBlaetterKomp (Niagara|SpawnSystemAttached :SystemTemplate ${V("BlaetterEffekt")} :AttachToComponent ${D("StaticMesh")} :Location ort :LocationType "KeepWorldPosition" :bAutoDestroy false))))
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "BlaetterAus" :Time 1.5 :bLooping false))`);
   await compile(BASE, false);
 
