@@ -108,3 +108,16 @@ Foliage-Typen auf die neuen Modelle stellen (Tal-Neubau), eigene Buchen-Beutezei
 
 **Als Nächstes:** Teil **Stein/Erz** (Spitzhacke: Staub, Funken bei Erz, Risse/Zerfallen; Sichtung Stein/Erz §3), danach Teil **Kadaver**
 (Fell weg nach dem Häuten, Verrotten).
+
+## 8. Holzgruppen (S7even 16.10. abends, entschieden)
+
+Holz wird nach **Gruppen** benannt, nicht nach Baumart (Eiche und Buche dürfen sich ähneln, weil sie dasselbe Holz geben):
+
+| Gruppe | Bäume | Gegenstand (interne Zeile bleibt) | Wofür |
+|---|---|---|---|
+| **Weichholz** | Fichte, später Kiefer/Tanne | `Component_Wood` (bisher „Holz“) | Feuer, einfache Bauteile, Kupfer-Stiele |
+| **Hartholz** | Eiche, Buche | `Ash_Wood_Oak` (bisher „Eichenholz“) | Eisen-Stiele, stabile Bauteile |
+| **Eschenholz** | Esche (später, Kauf offen) | `Ash_Wood_Ash` | Stahl-Stiele |
+| **Kirschholz** – Endgame | **Yoshino-Kirsche** (Megaplants, im Lager `Megaplant_Library/Tree_Yoshino_Cherry`) | neu | Endgame; seltener Einzelbaum, kein Wald. Skelett-Modell mit Knochen-Wind → Fällen braucht Unterstützung in `BP_AshTree_Base` oder Umwandlung in ein festes Modell (Wind weg) – beim Einbau klären |
+
+Folge: Buche gibt **Hartholz** (heute noch Weichholz über `Ash_Tree_Spruce_Stueck`) → Beutezeile umstellen. Interne Zeilennamen bleiben, nur die Anzeigenamen ändern sich (Rezepte und Spielstände bleiben gültig).
