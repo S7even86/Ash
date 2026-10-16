@@ -55,3 +55,20 @@ Baumarten Esche/Linde/Weißtanne, Brennholz-Scheite, Fäll-Zwischenstufen (Kerbe
 5. Erzadern: Material selbst bauen oder kaufen?
 6. Nachwachsen: Bäume/Steine nach welcher Zeit, wo?
 7. Foliage oder einzelne BPs – wo welches (Wald vs. einzelne Abbau-Stellen)?
+
+## 6. Entscheidung Baumarten (16.10. nachmittags)
+
+S7even: „ja das bauen wir so“ – **fürs Erste Eiche, Fichte, Buche; Esche später** (fehlt im Besitz, Kauf-Vorschlag Sichtung §7.3).
+Je Baumart: stehender Baum in 2–3 Größen (Nanite/LODs + Kollision), artgleicher Stumpf, Setzling; liegender Stamm = gefallener Baum selbst.
+Allgemein: Äste als Sammelgut, Holz-Aussehen am Boden, Totholz (abbaubar, gibt Holz).
+
+**Vorschlag Modelle (Nummern der Holz-Karte, Auswahl durch S7even nach dem Ansehen offen):**
+
+| Art | Bäume | Stumpf | Setzling |
+|---|---|---|---|
+| Eiche (Eichenholz) | MAE 25–30 (21–34 m, 22–34 Tsd. Dreiecke) | 63 TreeStumpB oder Stump Scanned 148/149 | MAE-Setzling aus dem Pack (nicht auf der Karte) bzw. Baum klein skaliert |
+| Fichte (Holz) | 31–37, Jungbäume 42–44 | 55 FirTreeStump | 40/41 |
+| Buche (Holz) | 6–9 (8–25 m; 8K → 4K begrenzen) | 60 OldStump oder 58 LichenStump | 130/131 (schwer, aber nur einzeln) |
+
+Allgemein: Äste 64–66 (WoodBranch, mit Kollision); Holz am Boden 138–141 (Scheite); Totholz 51/53 (umgestürzte Fichte/Kiefer), 136/137 (Stammstücke).
+Nur im Lager (vor Einbau nach Ash holen): Stump Scanned, Black Cherry, Buche-Setzlinge.
