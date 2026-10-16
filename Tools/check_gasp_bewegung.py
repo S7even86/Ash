@@ -3334,6 +3334,10 @@ if PART == "werkzeug_hieb_bew":   # Klick-Kombo am Baum, Hieb ins Leere (Ausdaue
              (17.6, wz_erwarte("hieb1", "AS_1H_Attack_01_Seq_Beil_MH")), (17.6, wz_erwarte("hieb2", "AS_1H_Attack_02_Seq_Beil_MH")),
              (17.6, wz_erwarte("leer", "AS_1H_Attack_0")), (17.6, wz_erwarte("rolle", None)), (17.8, None)]
     STEPS.sort(key=lambda x: x[0])
+if PART == "messer_stich_bew":   # Task 7 Schritt 4: Messer in der Hand -> Stich (Einhand), geduckt -> geduckter Stich; Hieb trifft die Eiche (minimal)
+    STEPS = [(6.0, setup), (6.5, equip("Ash_Knife")), (8.0, wz_vor("Ash_Test_Eiche")), (8.8, swing), (8.95, swing_release), (9.2, wz_anim("stich")),
+             (11.0, duck), (11.8, swing), (11.95, swing_release), (12.2, wz_anim("stich_geduckt")), (14.0, lambda: pawn().un_crouch(False)),
+             (14.2, wz_erwarte("stich", "AS_1H_Attack_01_Seq_Messer_MH")), (14.2, wz_erwarte("stich_geduckt", "AS_1H_Crouch_Attack_01_Seq_Messer_MH")), (14.4, None)]
 if PART == "werkzeug_hoehe_bew":   # Hacke: Eiche (Stamm auf Hüfthöhe) -> hoch, flacher Kadaver -> tief, geduckt -> geduckt
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Eiche")), (8.3, swing), (8.45, swing_release), (8.7, wz_anim("hoch")),
              (11.0, wz_vor("Ash_Test_Kadaver", 110.0)), (11.3, swing), (11.45, swing_release), (11.7, wz_anim("tief")),
@@ -4020,6 +4024,64 @@ if PART == "werkzeug_ziehen_bew":
              (10.0, halter_start("Messer")), (10.0, equip("Ash_Knife"))] + probes(10.0, 1.5) + \
             [(11.55, halter_auswerten(chk_keine_montage())), (11.8, wz_haltung_einhand("Messer")), (12.0, None)]
     STEPS.sort(key=lambda x: x[0])
+# ---- Werkzeuge Task 7: Häuten per E (Messer nur im Inventar), Messer in der Hand während des Häutens, Abbruch durch Bewegen, geduckt
+def h_kadaver(label):
+    return wz_ziel(label)
+
+
+def h_e(label):
+    def fn():
+        pc = unreal.GameplayStatics.get_player_controller(world(), 0)
+        h_kadaver(label).call_method("TryInteract_BPI", (True, pc))
+    return fn
+
+
+def h_messer_geben():
+    next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ash_Knife", 1))
+
+
+def h_messer_sichtbar():
+    # festes Bauteil AshHaeutenMesser der Figur: beim Häuten mit Messer-Modell an der rechten Hand sichtbar
+    c = next((c for c in pawn().get_components_by_class(unreal.StaticMeshComponent) if c.get_name().startswith("AshHaeutenMesser")), None)
+    m = c.get_editor_property("static_mesh") if c else None
+    return bool(c and c.is_visible() and m and "Knife" in m.get_name())
+
+
+def h_stand(key, label):
+    def fn():
+        k = h_kadaver(label)
+        st.setdefault("hst", {})[key] = ((anim_log() or "-").split("@")[0], bool(k.get_editor_property("LootFilled")), h_messer_sichtbar())
+    return fn
+
+
+def h_end():
+    h = st["hst"]
+    print(f"{TAG} Häuten {h}")
+    erw = {"ohne": ("Haeuten", False, False, False), "laeuft": ("AS_BH_Skinning_Seq_Haeuten_MH", True, False, True), "fertig": (None, True, True, False),
+           "abbruch_laeuft": ("AS_BH_Skinning_Seq_Haeuten_MH", True, False, True), "abbruch": (None, True, False, False),
+           "geduckt": ("AS_BH_Crouch_Skinning_Seq_Haeuten_MH", True, False, True)}
+    for k, (anim, soll, beute, messer) in erw.items():
+        a, filled, sicht = h[k]
+        if anim is not None and ((anim in a) != soll):
+            err(f"Häuten {k}: Animation {a}")
+        if anim is None and "Haeuten" in a:
+            err(f"Häuten {k}: läuft noch ({a})")
+        if filled != beute:
+            err(f"Häuten {k}: Beute {'da' if filled else 'fehlt'}")
+        if sicht != messer:
+            err(f"Häuten {k}: Messer {'sichtbar' if sicht else 'nicht sichtbar'}")
+
+
+if PART == "haeuten_bew":
+    # Ash_Test_Kadaver: erst ohne Messer (nichts), dann Messer ins Inventar (Hand leer) -> Häuten, zweiter E-Druck mittendrin wird abgewiesen,
+    # Beute erst am Ende; BP_AshCarcass: Abbruch durch Loslaufen (keine Beute); BP_AshCarcass2: geduckt
+    STEPS = [(6.0, setup), (7.0, wz_vor("Ash_Test_Kadaver", 100.0)), (7.5, h_e("Ash_Test_Kadaver")), (8.0, h_stand("ohne", "Ash_Test_Kadaver")),
+             (8.2, h_messer_geben), (8.5, h_e("Ash_Test_Kadaver")), (9.0, h_stand("laeuft", "Ash_Test_Kadaver")), (9.5, h_e("Ash_Test_Kadaver")),
+             (12.5, h_stand("fertig", "Ash_Test_Kadaver")),
+             (13.0, wz_vor("BP_AshCarcass", 100.0)), (14.0, h_e("BP_AshCarcass")), (14.5, h_stand("abbruch_laeuft", "BP_AshCarcass")), (14.6, walk_on),
+             (15.4, lambda: st.update(walk=False)), (15.8, h_stand("abbruch", "BP_AshCarcass")),
+             (16.5, wz_vor("BP_AshCarcass2", 100.0)), (17.3, duck), (18.0, h_e("BP_AshCarcass2")), (18.6, h_stand("geduckt", "BP_AshCarcass2")),
+             (21.5, lambda: pawn().un_crouch(False)), (21.6, h_end), (21.8, None)]
 if PART == "halter_werkzeug_bew":   # Task 3: Schwert (Hüfte; Werkzeuge seit 15.10. nie am Körper) und Bogen (Rücken) bekommen die Zieh-Bewegung
     STEPS = [(6.0, setup), (6.2, halter_start("Schwert ziehen")), (6.2, equip("Weapon_Sword"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
              (7.8, reselect("Weapon_Sword")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \

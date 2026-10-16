@@ -83,7 +83,7 @@ if (STEPS.includes("bauteil")) {
     ["Phase", "int"], ["PhaseBis", "float"], ["HaltDauer", "float"], ["HackeHaltung", "bool", { rep: "Replicated" }], ["HackeBis", "float"], ["OptikSpielt", "bool"], ["HandBeimStart", { class: "/Script/Engine.Actor" }], ["Art", "int", { rep: "Replicated" }],
     ["Figur", { class: "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C" }],
     ["Dodge", { class: DODGE_C }]]);
-  for (const n of await call("find_nodes", { graph: { refPath: `${WZ}:EventGraph` }, title: "" })) await call("delete_node", { node: n });
+  await tickLeeren();
   await compile(WZ, false);
   // --neu Name1,Name2: diese Funktionen vorher entfernen (Parameter ändert writeFn nicht; 16.10. ArtVon/Fremd mit falschen Typen angelegt)
   const NEU = process.argv.includes("--neu") ? process.argv[process.argv.indexOf("--neu") + 1].split(",") : [];
@@ -238,7 +238,7 @@ if (STEPS.includes("bauteil")) {
   await compile(WZ, false);
 
   const graph = { refPath: `${WZ}:EventGraph` };
-  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  await tickLeeren();
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
   (Components|SetIsReplicated :ShouldReplicate true)
   (CallFunction|WzVerbinden))
@@ -247,9 +247,20 @@ if (STEPS.includes("bauteil")) {
   ; 16.10.: „Verbinden“ löste der DSL auf AC_AshKampf auf, IsValid ist ein Makro mit Zweigen (Tick lief nie) -> eigener Name, keine Abfrage
   (CallFunction|HaltungOptik)
   (if (Networking|HasAuthority :self (Components|GetOwner))
-    (CallFunction|WerkzeugTick :Dt DeltaSeconds)))` });
+    (CallFunction|WerkzeugTick :Dt DeltaSeconds)${(await graphNames(WZ)).includes("HaeutenTick") ? "\n    (CallFunction|HaeutenTick)" : ""}))` });
   if ((await graphNames(WZ)).includes("Verbinden")) await call("remove_function_graph", { blueprint: { refPath: WZ }, graph_name: "Verbinden" });   // alter Name vom 16.10.
   await compile(WZ);
+}
+
+// Ereignis-Graph des Bauteils: BeginPlay/Tick werden neu geschrieben, Multicast-Ereignisse (WzFunken, WzMesserAn/Aus, WzAbbruch – per
+// ash_rpc.mjs --multicast gesetzt, das kann der DSL nicht) und die von ihnen gerufenen Funktionen bleiben stehen (16.10.: vorher löschte jeder
+// bauteil-Lauf auch WzFunken)
+async function tickLeeren() {
+  const graph = { refPath: `${WZ}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) {
+    const t = (await info(n)).type_id ?? "";
+    if (!/Wz[A-Z]|FunkenSpielen|MesserAn|MesserAus|AbbruchOptik/.test(t)) await call("delete_node", { node: n });
+  }
 }
 
 // Override mit Parent:-Knoten (legt add_function_graph selbst an) – davor Haken mit Ausgang Erledigt: wahr -> Parent übersprungen.
@@ -395,4 +406,170 @@ if (STEPS.includes("rueckmeldung")) {
   await dazwischen("GetMiningDamage", "AshWerkzeugErz");
   await compile(CH, false);
   for (const fn of ["GetWoodcuttingDamage", "GetMiningDamage"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:${fn}` } }));
+}
+
+if (STEPS.includes("haeuten")) {
+  // Task 7: Häuten per E. Kadaver (BP_AshCarcass): Messer in Schnellleiste/Inventar -> AC_AshWerkzeug.HaeutenStarten (Server) spielt die
+  // Häuten-Zeile (geduckt: Haeuten_Geduckt), Messer-Modell an der rechten Hand auf allen Rechnern (WzMesserAn/Aus, Multicast); HaeutenTick:
+  // fertig -> Kadaver.HaeutenFertig (Beute + Fenster), Bewegen/Treffer (Kanal leer) -> WzAbbruch + Kadaver.HaeutenAbbruch (keine Beute).
+  // Danach: node Tools/ash_rpc.mjs /Game/Ash/Systems/Combat/AC_AshWerkzeug WzMesserAn|WzMesserAus|WzAbbruch --multicast; setup_haeuten.py werte
+  const CA = "/Game/Ash/Items/BP_AshCarcass.BP_AshCarcass";
+  const WZ_C = "/Game/Ash/Systems/Combat/AC_AshWerkzeug.AC_AshWerkzeug_C";
+  await ensureVars(WZ, [["HaeutenZeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["HaeutenDauer", "float", werte],
+    ["MesserMesh", { class: "/Script/Engine.StaticMesh" }, werte], ["MesserLage", { refPath: "/Script/CoreUObject.Transform" }, werte],
+    ["Kadaver", { class: "/Script/Engine.Actor" }], ["KadaverPC", { class: "/Script/Engine.PlayerController" }], ["HaeutenBis", "float"],
+    ["HaeutenLaeuft", "bool", { rep: "Replicated" }]]);
+  await ensureVars(CA, [["WirdGehaeutet", "bool"]]);
+  await compile(WZ, false);
+
+  // Figur: Messer-Modell zeigen/verstecken (Bauteil AshHaeutenMesser aus setup_haeuten.py bauteil)
+  await writeFn(CH, "AshHaeutenMesserZeigen", [["An", "bool"]], `(fn AshHaeutenMesserZeigen (An)
+  (bind wk (Variables|Default|GetAshWerkzeug))
+  (bind c (Variables|Default|GetAshHaeutenMesser))
+  (if An
+    (Components|StaticMesh|SetStaticMesh :self c :NewMesh (Class|ACAshWerkzeug|GetMesserMesh :self wk))
+    (Transformation|AttachComponentToComponent :self c :Parent (Variables|Character|GetMesh) :SocketName "socket_weapon_r")
+    (Transformation|SetRelativeTransform :self c :NewTransform (Class|ACAshWerkzeug|GetMesserLage :self wk)))
+  (Rendering|SetVisibility :self c :bNewVisibility An))`);
+  await compile(CH, false);
+
+  // Bauteil: Optik-Funktionen (jeder Rechner) – von den Multicast-Ereignissen gerufen
+  const ASH = `(Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${FIG})`;
+  await writeFn(WZ, "MesserAn", [], `(fn MesserAn ()
+  (bind a ${ASH}
+    (:then
+      (Class|BPAshPlayerCharacter|AshHaeutenMesserZeigen :self a :An true))
+    (:CastFailed)))`);
+  await writeFn(WZ, "MesserAus", [], `(fn MesserAus ()
+  (bind a ${ASH}
+    (:then
+      (Class|BPAshPlayerCharacter|AshHaeutenMesserZeigen :self a :An false))
+    (:CastFailed)))`);
+  await writeFn(WZ, "AbbruchOptik", [], `(fn AbbruchOptik ()
+  ; Häuten abgebrochen: Animation auf diesem Rechner beenden, Messer weg
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "StateSlot")
+  (CallFunction|MesserAus))`);
+  await compile(WZ, false);
+  const eg = { refPath: `${WZ}:EventGraph` };
+  for (const [ev, fn, y] of [["WzMesserAn", "MesserAn", 1600], ["WzMesserAus", "MesserAus", 1800], ["WzAbbruch", "AbbruchOptik", 2000]]) {
+    if ((await call("find_nodes", { graph: eg, title: ev })).filter(n => !/CallFunction/.test(n.refPath)).length) continue;
+    const e = await call("add_event", { blueprint: { refPath: WZ }, event_name: ev, position: { x: 0, y } });
+    const f = await call("create_node", { graph: eg, type_id: `CallFunction|${fn}`, pos: { x: 400, y } });
+    const ei2 = await info(e), fi = await info(f);
+    await call("connect_pins", { output_pin: pin(e, "out", ei2.output_pins.findIndex(p => p.name === "then")), input_pin: pin(f, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
+    console.log(`ASH-WZ Ereignis ${ev} angelegt (Multicast: Tools/ash_rpc.mjs … --multicast)`);
+  }
+  await compile(WZ, false);
+
+  // Kadaver: Fertig/Abbruch (Server) – vor den Bauteil-Funktionen, die sie rufen. Fertig ruft die alte HandleTryInteract (füllt einmal die
+  // ESRPG-Beute und öffnet das Fenster; ihr Öffnen-Knoten lässt sich per DSL nicht neu anlegen), HasRequiredTool heißt jetzt „gehäutet“.
+  await ensureVars(CA, [["HaeutenFertigFlag", "bool"]]);
+  await compile(CA, false);
+  await writeFn(CA, "HaeutenFertig", [["PlayerController", { class: "/Script/Engine.PlayerController" }]], `(fn HaeutenFertig (PlayerController)
+  (Variables|Default|SetWirdGehaeutet false)
+  (Variables|Default|SetHaeutenFertigFlag true)
+  (CallFunction|HandleTryInteract :Release true :PlayerController PlayerController))`);
+  await writeFn(CA, "HaeutenAbbruch", [], `(fn HaeutenAbbruch ()
+  (Variables|Default|SetWirdGehaeutet false))`);
+  await compile(CA, false);
+
+  await writeFn(WZ, "HaeutenStarten", [["Ziel", { class: "/Script/Engine.Actor" }], ["PC", { class: "/Script/Engine.PlayerController" }], ["Ergebnis", "bool", "out"]], `(fn HaeutenStarten (Ziel PC)
+  ; Server: lebt, schwimmt nicht, häutet nicht schon -> Häuten-Zeile (geduckt eigene), Messer zeigen
+  (bind ch ${FIG})
+  (bind cm (Class|Character|GetCharacterMovement :self ch))
+  (if (or (or ${V("HaeutenLaeuft")} (Movement|IsSwimming :self cm)) (not (Class|BPCharacterBase|GetIsAlive :self ch)))
+    (return false))
+  (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (Utilities|Array|Get(acopy) (Variables|Ash|Werkzeug|GetHaeutenZeilen) (select (Movement|IsCrouching :self cm) 1 0))))
+  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+  (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
+  (if played
+    (Variables|Default|SetKadaver Ziel)
+    (Variables|Default|SetKadaverPC PC)
+    (Variables|Default|SetHaeutenBis (+ ${NOW} (Variables|Ash|Werkzeug|GetHaeutenDauer)))
+    (Variables|Default|SetHaeutenLaeuft true)
+    (CallFunction|WzMesserAn))
+  (return played))`.replace("(Components|GetOwner|Self)", "self"));
+
+  await writeFn(WZ, "HaeutenTick", [], `(fn HaeutenTick ()
+  ; Server: Häuten zu Ende -> Beute; Bewegen (waagerecht > 10 cm/s) oder Kanal leer (Treffer-Reaktion, Ausweichen) -> Abbruch ohne Beute
+  (if ${V("HaeutenLaeuft")}
+    (bind ch ${FIG})
+    (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
+    (bind aktiv (Animation|Montage|IsSlotActive :self ai :SlotNodeName "StateSlot"))
+    (if (>= ${NOW} ${V("HaeutenBis")})
+      (Variables|Default|SetHaeutenLaeuft false)
+      (CallFunction|WzMesserAus)
+      (bind k (Utilities|Casting|CastToBP_AshCarcass :Object ${V("Kadaver")})
+        (:then
+          (Class|BPAshCarcass|HaeutenFertig :self k :PlayerController ${V("KadaverPC")}))
+        (:CastFailed))
+      (elif (or (not aktiv) (> (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self ch)) 10.0))
+        (Variables|Default|SetHaeutenLaeuft false)
+        (CallFunction|WzAbbruch)
+        (bind k2 (Utilities|Casting|CastToBP_AshCarcass :Object ${V("Kadaver")})
+          (:then
+            (Class|BPAshCarcass|HaeutenAbbruch :self k2))
+          (:CastFailed))))))`);
+  await compile(WZ, false);
+
+  // Kadaver: Messer im Inventar/in der Schnellleiste genügt (S7even M1). E -> AshHaeutenEingabe (vor HandleTryInteract): noch nicht gehäutet
+  // + Messer -> Häuten starten (erledigt); sonst alte HandleTryInteract (gehäutet -> Fenster)
+  await writeFn(CA, "AshHatMesser", [["PlayerController", { class: "/Script/Engine.PlayerController" }], ["Ergebnis", "bool", "out"]], `(fn AshHatMesser (PlayerController)
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Pawn|GetControlledPawn PlayerController))
+    (:then
+      (for k (Utilities|Map|Keys (Container|Items|GetItemList :self (Class|BPCharacterPlayer|GetInventoryContainer :self ch)))
+        (if (Utilities|String|Contains :SearchIn (Utilities|String|ToString(Name) k) :Substring "Knife")
+          (return true)))
+      (for k2 (Utilities|Map|Keys (Container|Items|GetItemList :self (Class|BPCharacterPlayer|GetHotbarContainer :self ch)))
+        (if (Utilities|String|Contains :SearchIn (Utilities|String|ToString(Name) k2) :Substring "Knife")
+          (return true)))
+      (return false))
+    (:CastFailed
+      (return false))))`);
+  await compile(CA, false);
+  await writeFn(CA, "HasRequiredTool", [], `(fn HasRequiredTool (PlayerController)
+  ; seit Werkzeuge Task 7: „gehäutet“ – dann füllt/öffnet die alte HandleTryInteract
+  (return (or (Variables|Ash|GetLootFilled) (Variables|Default|GetHaeutenFertigFlag))))`);
+  await writeFn(CA, "GetInteractionText_BPI", [], `(fn GetInteractionText_BPI (PlayerController)
+  (if (or (or (Variables|Ash|GetLootFilled) (Variables|Default|GetHaeutenFertigFlag)) (CallFunction|AshHatMesser :PlayerController PlayerController))
+    (return "NSLOCTEXT(\\"Ash\\", \\"Carcass.Butcher\\", \\"Zerlegen\\")")
+    (else
+      (return "NSLOCTEXT(\\"Ash\\", \\"Carcass.NeedKnife\\", \\"Messer nötig\\")"))))`);
+  await writeFn(CA, "AshHaeutenEingabe", [["Release", "bool"], ["PlayerController", { class: "/Script/Engine.PlayerController" }], ["Erledigt", "bool", "out"]], `(fn AshHaeutenEingabe (Release PlayerController)
+  (if (and (and Release (not (CallFunction|HasRequiredTool :PlayerController PlayerController))) (and (not (Variables|Default|GetWirdGehaeutet)) (CallFunction|AshHatMesser :PlayerController PlayerController)))
+    (bind wk (Utilities|Casting|CastToAC_AshWerkzeug :Object (Actor|GetComponentbyClass :self (Pawn|GetControlledPawn PlayerController) :ComponentClass "${WZ_C}"))
+      (:then
+        (Variables|Default|SetWirdGehaeutet (Class|ACAshWerkzeug|HaeutenStarten :self wk :Ziel self :PC PlayerController))
+        (return true))
+      (:CastFailed
+        (return true)))
+    (else
+      (return false))))`);
+  await compile(CA, false);
+  // Ereignis-Graph: TryInteract_BPI -> AshHaeutenEingabe -> Branch (erledigt: Ende, sonst alte HandleTryInteract) – nur umverdrahten
+  {
+    const graph = { refPath: `${CA}:EventGraph` };
+    const nodes = [];
+    for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+    if (nodes.find(([, i]) => (i.type_id ?? "").split("|").pop() === "AshHaeutenEingabe")) console.log("ASH-WZ Kadaver: AshHaeutenEingabe schon vorgeschaltet");
+    else {
+      const [ev, evi] = nodes.find(([, i]) => /TryInteract_BPI/.test(i.type_id ?? ""));
+      const [hti, htii] = nodes.find(([, i]) => (i.type_id ?? "").split("|").pop() === "HandleTryInteract");
+      const mk = async (type_id, x, y) => { const n = await call("create_node", { graph, type_id, pos: { x, y } }); return [n, await info(n)]; };
+      const [hk, hki] = await mk("CallFunction|AshHaeutenEingabe", 300, 400);
+      const [br, bri] = await mk("Utilities|FlowControl|Branch", 600, 400);
+      const link = (a, ai, an, b, bi2, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, [an])), input_pin: pin(b, "in", idx(bi2.input_pins, [bn])) });
+      await call("break_pins", { output_pin: pin(ev, "out", idx(evi.output_pins, ["then"])), input_pin: pin(hti, "in", idx(htii.input_pins, ["execute"])) });
+      await link(ev, evi, "then", hk, hki, "execute");
+      await link(ev, evi, "Release", hk, hki, "Release");
+      await link(ev, evi, "PlayerController", hk, hki, "PlayerController");
+      await link(hk, hki, "then", br, bri, "execute");
+      await link(hk, hki, "Erledigt", br, bri, "Condition");
+      await link(br, bri, "else", hti, htii, "execute");
+      console.log("ASH-WZ Kadaver: TryInteract -> AshHaeutenEingabe -> sonst HandleTryInteract");
+    }
+    await compile(CA, false);
+  }
+  for (const fn of ["AshHaeutenEingabe", "HaeutenFertig"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${CA}:${fn}` } }));
 }
