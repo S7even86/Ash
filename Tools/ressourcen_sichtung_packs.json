@@ -1,5 +1,5 @@
 {
- "_hinweis": "Pack-Liste für Tools/lager_ressourcen_karte.py (S7even 16.10.: Sichtungskarten Holz + Stein/Erz im Lager). muster/ohne = Regex auf den Asset-Namen. Quellen: docs/reference/ressourcen-sichtung-fab.md + ressourcen-sichtung-platte.md – /Game/Brushify in der Lager-Wurzel sind nur Umleitungen (1,4 KB), echte Modelle unter /Game/Vendor/Brushify.",
+ "_hinweis": "Pack-Liste für Tools/lager_ressourcen_karte.py (S7even 16.10.: Sichtungskarten Holz + Stein/Erz im Lager). muster/ohne = Regex auf den Asset-Namen. Quellen: docs/reference/ressourcen-sichtung-fab.md + ressourcen-sichtung-platte.md – /Game/Brushify in der Lager-Wurzel sind nur Umleitungen (1,4 KB), echte Modelle unter /Game/Vendor/Brushify. 16.10. zweite Runde: neue Packs HINTEN angehängt, damit die alten Nummern bleiben.",
  "holz": [
   {
    "pack": "European Beech (Quixel)",
@@ -99,6 +99,30 @@
    "muster": "(?i)(tree|trunk|log|stump|root)",
    "ohne": "(?i)(structure|box)",
    "max": 20
+  },
+  {
+   "pack": "NEU Post Apocalyptic District Bäume (Platte F, Lizenz ?)",
+   "ordner": [
+    "/Game/PostDistrict/Models/Nature/Trees"
+   ],
+   "muster": "(?i)(pine|spruce|osier)",
+   "max": 10
+  },
+  {
+   "pack": "NEU Abandoned Hut Holz (Platte F, Lizenz ?)",
+   "ordner": [
+    "/Game/SurvivalIsland01/Meshes"
+   ],
+   "muster": "(?i)^SM_(Tree|Stump|Log|Branch)",
+   "max": 10
+  },
+  {
+   "pack": "NEU MGE Asthaufen",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Meshes/Blockout"
+   ],
+   "muster": "(?i)BranchScatter",
+   "max": 5
   }
  ],
  "stein": [
@@ -187,6 +211,42 @@
    ],
    "muster": "(?i)(StoneBlocks|BigRock)",
    "max": 24
+  },
+  {
+   "pack": "NEU Paragon Felsen (Nordic + Agora)",
+   "ordner": [
+    "/Game/Vendor/ParagonProps/Monolith/Rocks/Meshes",
+    "/Game/Vendor/ParagonProps/Agora/Rocks/Meshes"
+   ],
+   "muster": "^SM_",
+   "ohne": "(?i)(HadriansWall|Cylinder)",
+   "max": 30
+  },
+  {
+   "pack": "NEU MGE Felsvorsprünge",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Meshes/Houses/Construction_Pieces",
+    "/Game/Vendor/MedievalGameEnvironment/Meshes/Houses/MODULAR_ASSETS/BigOutcrop",
+    "/Game/Vendor/MedievalGameEnvironment/Meshes/Blockout/RockWall"
+   ],
+   "muster": "(?i)^SM_.*(Outcrop|RockWall)",
+   "max": 10
+  },
+  {
+   "pack": "NEU Post Apocalyptic District Felsen (Platte F, Lizenz ?)",
+   "ordner": [
+    "/Game/PostDistrict/Models/Nature/Rocks"
+   ],
+   "muster": ".",
+   "max": 15
+  },
+  {
+   "pack": "NEU Abandoned Hut Findlinge (Platte F, Lizenz ?)",
+   "ordner": [
+    "/Game/SurvivalIsland01/Meshes"
+   ],
+   "muster": "(?i)^SM_Boulder",
+   "max": 6
   }
  ]
 }

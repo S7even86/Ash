@@ -83,3 +83,54 @@ Danach baue ich sie mit auf die Karten (neue Reihen, Nummern ändern sich).
 - `docs/reference/ressourcen-sichtung-karten.md` – alle Nummern beider Karten mit Leistungswerten
 - Im Lager neu: `Content/Vendor/MedievalGameEnvironment` (14,4 GB) und `Content/Vendor/ModularLostRuinKit` (1,3 GB), aus Ash kopiert.
 - Hinweis: `/Game/Brushify` in der Lager-Wurzel enthält nur Umleitungen (1,4 KB je Datei); die echten Modelle liegen unter `/Game/Vendor/Brushify`.
+
+## 7. Zweite Runde (16.10. vormittags): weitere Vorschläge
+
+Auftrag S7even: „Karten prüfen, mehr Vorschläge, als BP und Foliage geeignet, nach Leistung analysieren; Platten, Fab, Quixel, Megascans.“
+
+### 7.1 Neu auf den Karten (hinten angehängt, alte Nummern bleiben)
+
+| Reihe | Quelle | Was | Hinweis |
+|---|---|---|---|
+| NEU Post Apocalyptic District Bäume / Felsen | Platte F (UE 4.26), ins Lager kopiert `/Game/PostDistrict` | Kiefer, Fichte, Weide je klein/groß mit Billboard; Felsen klein 1–5, mittel 1–5, Geröll 1–3 | leicht, Staffel klein/mittel = Abbau-Stufen; **Lizenz ?** (game-asset-Link) |
+| NEU Abandoned Hut Holz / Findlinge | Platte F (UE 5.3), ins Lager kopiert `/Game/SurvivalIsland01` | Stumpf, Stamm, 3 Äste, 3 Bäume (tropisch), 4 Findlinge | **Lizenz ?** |
+| NEU Paragon Felsen | schon im Lager `/Game/Vendor/ParagonProps` (Epic, frei) | RockNordic 1–8 + klein + Ecke, Agelsjon-Felsen, Findling, Geröll (Scree) | Optik von 2016 prüfen |
+| NEU MGE Felsvorsprünge / Asthaufen | schon im Lager (MGE) | SmallOutcrop, BigOutcrop, RockWall, BranchScatter | ✅ |
+
+Die Karten zeigen jetzt zusätzlich je Modell: echtes Nanite-Netz, Kollision (ja/Netz/fehlt), Material-Plätze, größte Textur und ein
+Foliage-Urteil – siehe `docs/reference/ressourcen-sichtung-karten.md`.
+
+### 7.2 Kostenlos auf Fab – S7even müsste sie selbst einlösen und im Launcher ins Lager holen
+
+| Holz | Stein |
+|---|---|
+| **Black Cherry Firewood Pieces 01** (Baldinoboy): 12 Scheite/Stapel, 4–6 LODs, Kollision – bestes Brennholz | **Environment – Rock Collection 04 (Free)** (Shadowmire): 7 Felsen, Nanite, Kollision |
+| **Stump Scanned** (GreenBugGames): 10 Stümpfe, 3–4 LODs, Kollision | **Real Stones Pack 01**: 8 kleine Steine, 3 LODs, Kollision – kleine Abbau-Steine |
+| Megascans gratis: Oak Tree Log, Old Wooden Log, Dead Tree, Nordic Forest Tree Fallen, Broken Stump, Burnt Firewood Pack, Wood/Tree Debris Pack | Megascans gratis: Mossy Rocks, Limestone Rubble, Rubble Pack, Nordic Forest Rock Small, Small Stones Pack |
+| Megaplants Black Alder, Norway Maple Forest, Rowan Saplings (Eberesche) – Fällen mit Knochen-Wind ungeklärt | Free Limestone Rock Strata (Schichtfels, Steinbruch-Look), Dolomites Free Sample |
+
+Achtung: Megascans, die in der Suche „0,00“ zeigen, sind oft nur „UEFN – Reference only“; für Unreal kostet ein Einzel-Asset 1,77–2,66 € (Personal).
+
+### 7.3 Zum Kaufen (Preise 16.10., Personal-Lizenz, Oktober-Ausverkauf läuft)
+
+| Lücke | Vorschlag | Preis |
+|---|---|---|
+| **Esche** | Dekogon Foliage VOL.28 – Ash Trees (10 Nanite + 10 Low-Poly, 4K) – Baumart vorher in der Galerie prüfen | 31,20 € |
+| Esche: echter Stamm/Stumpf | Megascans Ash Tree Trunk ×2 (dazu Beech ×3, Alder) zum Zuschneiden als artgleiche Stümpfe | je 2,66 € |
+| Buche + Eiche passend zu MAE Oak | **MAE Beech Forest** (8 Buchen, Totholz, 17 Felsen, LODs + Impostor, Kollision) | 31,20 € statt 62,41 € |
+| Stümpfe | Broken Tree Stumps 01 (Baldinoboy, LOD0 bis LOD6 + Nanite + Kollision) | 1,60 € statt 5,34 € |
+| **Erzadern** | Mineral & Ore Vein Materials (EL HASSAR): Gold/Kupfer/Eisen/Silber/Kohle/Quarz als Material, UE 5.8 – auf vorhandene Felsen legen | 8,90 € |
+| **Bruchstufen** (Logik-Vorlage) | Shatter Stone: Metal Ores (NV3D): Chaos-Zerbrechen, Beute, Nachwachsen – Meshes gegen realistische tauschen | 22,28 € |
+| Felsen unseres Waldes | Megascans-Reihe „Forest European Broadleaf“ Rock S/M/L, Cluster, Riverbed (Staffel = Abbau-Stufen) | je 2,66 € |
+| Linde / Weißtanne | Tilia cordata (Nanite, ohne Wind) / PSG Abies alba (Nanite, Wind) | 26,74 € / 14,26 € |
+
+### 7.4 Im Besitz, aber erst im Launcher zu holen (zusätzlich zu §3)
+
+**Megascans – Forest Path** (31 Modelle: Waldboden, Wurzeln, Laub; LODs + Kollision; leicht), Megascans Fantasy Fort 1/2 und Chapel 1 (Inhalt unbekannt),
+Datasmith Twinmotion Content (vage Chance auf Esche/Linde). **Megascans: Chopped Wood** (`MS_ChoppedWood`) bleibt der beste besessene Brennholz-Kandidat.
+
+### 7.5 Geprüft und verworfen
+
+Paragon/Electric Dreams-Bäume (tropisch), Procedural Nature Pack (Spline-BPs, keine Foliage), UMSP/SGK/BOQOLA (Low-Poly), PCGBiomeSample (Platzhalter),
+Hyper-Packs und The Forest (❌ Lizenz), Megascans aus dem RPG-Tutorial (50–79 MB je Fels, zu schwer), PostApocalypticWorld414 (UE 4.14, alt).
+Noch nicht geöffnet: `I:\UnrealAssets\Landscape\Island_1.rar` (Lizenz ?).

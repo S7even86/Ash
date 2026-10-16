@@ -39,6 +39,33 @@ def leistung(m):
     return nanite, lods, tris
 
 
+def mehr_leistung(m, d):
+    # 16.10. zweite Runde: echtes Nanite-Netz (Asset-Tag, bei Nanite ist LOD0 nur das Ersatzmodell), Kollision, Material-Plätze, größte Textur
+    smes = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    try:
+        nt = int(d.get_tag_value("NaniteTriangles") or 0) or None
+    except Exception:
+        nt = None
+    try:
+        einfach, konvex = smes.get_simple_collision_count(m), smes.get_convex_collision_count(m)
+    except Exception:
+        einfach = konvex = None
+    try:   # Komplex-als-Einfach = Kollision aus dem Netz selbst (teuer für Physik, ok für Abbau-Treffer)
+        komplex = "AS_SIMPLE" in str(m.get_editor_property("body_setup").get_editor_property("collision_trace_flag"))
+    except Exception:
+        komplex = None
+    mats = [s.material_interface for s in m.static_materials if s.material_interface]
+    tex = 0
+    for mi in mats:
+        try:
+            for t in unreal.MaterialEditingLibrary.get_material_used_textures(mi):
+                if isinstance(t, unreal.Texture2D):
+                    tex = max(tex, t.blueprint_get_size_x(), t.blueprint_get_size_y())
+        except Exception:
+            pass
+    return {"nanite_dreiecke": nt, "kollision_einfach": einfach, "kollision_konvex": konvex, "komplex_als_einfach": komplex, "materialien": len(mats), "max_textur": tex or None}
+
+
 if eal.does_asset_exist(MAP):
     eal.delete_asset(MAP)
 if eal.does_asset_exist(MAP):   # 16.10.: Löschen im zweiten Lauf scheiterte -> NewLevel/Speichern liefen ins Leere; dann Datei vorher entfernen
@@ -85,7 +112,8 @@ for p in PACKS:
         t.set_folder_path(p["pack"])
         nanite, lods, tris = leistung(m)
         index.append({"nr": nr, "pack": p["pack"], "pfad": m.get_path_name().split(".")[0], "name": m.get_name(), "nanite": nanite,
-                      "lods": lods, "dreiecke": tris, "hoehe_cm": round(b.max.z - b.min.z), "breite_cm": round(max(sx, sy))})
+                      "lods": lods, "dreiecke": tris, "hoehe_cm": round(b.max.z - b.min.z), "breite_cm": round(max(sx, sy)),
+                      **mehr_leistung(m, eal.find_asset_data(m.get_path_name()))})
         x += sx + ABSTAND
         tiefe = max(tiefe, sy)
     s = eas.spawn_actor_from_class(unreal.TextRenderActor, V(-400, y, 120), R(roll=0, pitch=0, yaw=180))
