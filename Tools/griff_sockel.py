@@ -10,6 +10,7 @@ Aufruf (kein Play): ue_remote.py "G:/Game/Tools/griff_sockel.py <anlegen|liste|u
   uebernehmen  Sockel-Lage -> AshMesh-Lage im BP (Maßstab bleibt), BP kompilieren + speichern; Halten-Sockel -> AC_AshWerkzeug
                (GriffMeshes/GriffNormal/GriffHalten: beim Halten schaltet das Bauteil das Modell auf die Halten-Lage, S7even 16.10.)
 Beile und Spitzhacken haben zusätzlich AshGrip_Hatchet_Hold / AshGrip_Pickaxe_Hold für die beidhändigen Halten-Animationen (Wood-Chopping, Mining).
+  links_stiel  [Hacke|Hacke_Halten|Beil_Halten] AshLeftHand-Sockel an den Stiel legen (Projektion, Abstand wie rechte Hand)
   links        linke Hand am Stiel (S7even 16.10.): Sockel AshLeftHand_Pickaxe/_Pickaxe_Hold/_Hatchet_Hold an hand_r anlegen, wo sie fehlen
                (--neu: zurücksetzen); Startlage = mittlere Lage der linken Hand zur rechten in der Zweihand-Animation. Der Sockel markiert,
                wohin das Handgelenk (hand_l) im Spiel gezogen wird; uebernehmen schreibt ihn nach AC_AshWerkzeug (LinksNormal/LinksHalten)."""
@@ -167,6 +168,49 @@ if PART == "links":
         out.append((sn, [round(x, 1) for x in (mitte.x, mitte.y, mitte.z)], f"Streuung {streu:.1f} cm"))
     skm.modify()
     print(TAG, "links", out, eal.save_loaded_asset(skm, only_if_is_dirty=False))
+
+if PART == "links_stiel":
+    # S7even 16.10. (Bild: linke Hand schwebt neben der Spitzhacke): AshLeftHand-Sockel an den Stiel legen. Stielachse aus dem Modell
+    # (Mitte der unteren 30 %, Längsachse Z) in den Raum von hand_r; linkes Handgelenk auf die Achse projizieren und in seiner Richtung
+    # so weit wie das rechte Handgelenk von der Achse weg setzen. Aufruf: links_stiel [Hacke|Hacke_Halten|Beil_Halten] (Standard Hacke)
+    AU, MQ = unreal.GeometryScript_AssetUtils, unreal.GeometryScript_MeshQueries
+    wahl = ARGS[1] if len(ARGS) > 1 else "Hacke"
+    g, h = wahl.split("_")[0], wahl.endswith("_Halten")
+    sn = LINKS[(g, h)][0]
+    vorlage = GRUPPEN[g][0]
+    bp, m = ash_mesh(vorlage)
+    dm = unreal.DynamicMesh()
+    AU.copy_mesh_from_static_mesh(m.get_editor_property("static_mesh"), dm, unreal.GeometryScriptCopyMeshFromAssetOptions(), unreal.GeometryScriptMeshReadLOD())
+    vs = [MQ.get_vertex_position(dm, i)[0] for i in range(MQ.get_vertex_count(dm))]
+    z0, z1 = min(v.z for v in vs), max(v.z for v in vs)
+    unten = [v for v in vs if v.z < z0 + 0.3 * (z1 - z0)]
+    ax, ay = sum(v.x for v in unten) / len(unten), sum(v.y for v in unten) / len(unten)
+    gs = skm.find_socket(sockel_name(g, vorlage, h)).get_socket_local_transform()
+    M = unreal.Transform(gs.translation, gs.rotation.rotator(), m.get_editor_property("relative_scale3d"))
+    A = MM.transform_location(M, unreal.Vector(ax, ay, z0))
+    d = MM.normal(MM.transform_location(M, unreal.Vector(ax, ay, z1)) - A)
+    def lot(p):
+        return A + d * (p - A).dot(d)
+    # Handfläche statt Handgelenk (16.10.: Handgelenk lag schon 1,5 cm an der Achse, die Hand schwebte daneben): rechte Handfläche = Lot vom
+    # rechten Handgelenk auf die Achse; links gespiegelt (Grundhaltung, Seitenachse X), Drehung der linken Hand aus der Animation
+    PE = unreal.AnimPoseExtensions
+    ref = PE.get_reference_pose(skm.skeleton)
+    rr = PE.get_bone_pose(ref, "hand_r", unreal.AnimPoseSpaces.WORLD)
+    rl = PE.get_bone_pose(ref, "hand_l", unreal.AnimPoseSpaces.WORLD)
+    v_r = lot(unreal.Vector(0, 0, 0))
+    c = MM.transform_direction(rr, v_r)
+    pl = MM.inverse_transform_direction(rl, unreal.Vector(-c.x, c.y, c.z))
+    seq = unreal.load_asset(f"/Game/Ash/Characters/Animations/{LINKS[(g, h)][1]}")
+    rel = MM.make_relative_transform(cs_xf(seq, "hand_l", 0.0), cs_xf(seq, "hand_r", 0.0))
+    off = MM.transform_direction(unreal.Transform(unreal.Vector(0, 0, 0), rel.rotation.rotator(), unreal.Vector(1, 1, 1)), pl)
+    ls = skm.find_socket(sn)
+    P = ls.get_socket_local_transform().translation
+    Q = lot(P + off)
+    neu = Q - off
+    ls.set_socket_local_transform(unreal.Transform(neu, ls.get_socket_local_transform().rotation.rotator(), unreal.Vector(1, 1, 1)))
+    skm.modify()
+    print(TAG, "links_stiel", sn, "alt", [round(x, 1) for x in (P.x, P.y, P.z)], f"Handfläche zur Achse {(P + off - Q).length():.1f} cm -> 0, Handfläche {v_r.length():.1f} cm vom Gelenk",
+          "neu", [round(x, 1) for x in (neu.x, neu.y, neu.z)], eal.save_loaded_asset(skm, only_if_is_dirty=False))
 
 if PART == "liste":
     for g, n in werkzeuge():
