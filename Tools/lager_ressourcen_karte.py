@@ -40,30 +40,44 @@ def leistung(m):
 
 
 def mehr_leistung(m, d):
-    # 16.10. zweite Runde: echtes Nanite-Netz (Asset-Tag, bei Nanite ist LOD0 nur das Ersatzmodell), Kollision, Material-Plätze, größte Textur
-    smes = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    # 16.10.: echtes Nanite-Netz (Asset-Tag), Kollision, Material-Plätze, größte Textur. Ohne Grafik (Commandlet) liefern
+    # StaticMeshEditorSubsystem/MaterialEditingLibrary nichts -> Kollision direkt aus BodySetup, Texturgröße aus dem Asset-Tag „Dimensions“.
     try:
         nt = int(d.get_tag_value("NaniteTriangles") or 0) or None
     except Exception:
         nt = None
+    einfach = konvex = komplex = None
     try:
-        einfach, konvex = smes.get_simple_collision_count(m), smes.get_convex_collision_count(m)
+        bs = m.get_editor_property("body_setup")
+        g = bs.get_editor_property("agg_geom")
+        konvex = len(g.get_editor_property("convex_elems"))
+        einfach = sum(len(g.get_editor_property(k)) for k in ("box_elems", "sphere_elems", "sphyl_elems"))
+        komplex = "AS_SIMPLE" in str(bs.get_editor_property("collision_trace_flag"))   # Kollision aus dem Netz selbst
     except Exception:
-        einfach = konvex = None
-    try:   # Komplex-als-Einfach = Kollision aus dem Netz selbst (teuer für Physik, ok für Abbau-Treffer)
-        komplex = "AS_SIMPLE" in str(m.get_editor_property("body_setup").get_editor_property("collision_trace_flag"))
-    except Exception:
-        komplex = None
+        pass
     mats = [s.material_interface for s in m.static_materials if s.material_interface]
-    tex = 0
-    for mi in mats:
-        try:
-            for t in unreal.MaterialEditingLibrary.get_material_used_textures(mi):
-                if isinstance(t, unreal.Texture2D):
-                    tex = max(tex, t.blueprint_get_size_x(), t.blueprint_get_size_y())
-        except Exception:
-            pass
-    return {"nanite_dreiecke": nt, "kollision_einfach": einfach, "kollision_konvex": konvex, "komplex_als_einfach": komplex, "materialien": len(mats), "max_textur": tex or None}
+    ar = unreal.AssetRegistryHelpers.get_asset_registry()
+    opt = unreal.AssetRegistryDependencyOptions(include_soft_package_references=False, include_hard_package_references=True)
+    tex, gesehen, offen = 0, set(), [str(mi.get_outer().get_name()) for mi in mats]
+    while offen:   # Material -> Elternmaterial -> Texturen (nur über Paket-Abhängigkeiten, nichts laden)
+        pk = offen.pop()
+        if pk in gesehen or not pk.startswith("/Game"):
+            continue
+        gesehen.add(pk)
+        for dep in ar.get_dependencies(pk, opt) or []:
+            dep = str(dep)
+            for ad in ar.get_assets_by_package_name(dep):
+                cls = str(ad.asset_class_path.asset_name)
+                if cls == "Texture2D":
+                    dim = str(ad.get_tag_value("Dimensions") or "")
+                    try:
+                        tex = max(tex, *[int(v) for v in dim.lower().split("x")[:2]])
+                    except Exception:
+                        pass
+                elif cls in ("Material", "MaterialInstanceConstant", "MaterialFunction"):
+                    offen.append(dep)
+    return {"nanite_dreiecke": nt, "kollision_einfach": einfach, "kollision_konvex": konvex, "komplex_als_einfach": komplex,
+            "materialien": len(mats), "max_textur": tex or None}
 
 
 if eal.does_asset_exist(MAP):

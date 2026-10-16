@@ -23,6 +23,8 @@ def foliage(e):
 
 
 def kollision(e):
+    if e.get("kollision_einfach") is None and e.get("kollision_konvex") is None and not e.get("komplex_als_einfach"):
+        return "?"   # nicht gemessen (Lauf ohne Grafik vor dem 16.10.-Abend)
     if (e.get("kollision_einfach") or 0) + (e.get("kollision_konvex") or 0) > 0:
         return "ja"
     return "Netz" if e.get("komplex_als_einfach") else "fehlt"
@@ -37,7 +39,8 @@ def check():
     assert foliage({"nanite": True, "nanite_dreiecke": 3_000_000, "dreiecke": 9, "max_textur": 2048, "materialien": 1}) == "⚠"
     assert foliage({"nanite": False, "lods": 1, "dreiecke": 34000, "max_textur": 2048, "materialien": 1}) == "✘"
     assert foliage({"nanite": True, "nanite_dreiecke": 5000, "dreiecke": 1, "max_textur": 8192, "materialien": 1}) == "✔"
-    assert kollision({"kollision_einfach": 0, "kollision_konvex": 2}) == "ja" and kollision({}) == "fehlt"
+    assert kollision({"kollision_einfach": 0, "kollision_konvex": 2}) == "ja" and kollision({}) == "?"
+    assert kollision({"kollision_einfach": 0, "kollision_konvex": 0}) == "fehlt"
 
 
 def main():
@@ -60,7 +63,7 @@ def main():
             packs.setdefault(e["pack"], []).append(e)
         for p, es in packs.items():
             out.append(f"| {p} | {es[0]['nr']}–{es[-1]['nr']} | {sum(foliage(e) == '✔✔' for e in es)}/{len(es)} | "
-                       f"{sum(kollision(e) != 'fehlt' for e in es)}/{len(es)} | {sum((e.get('max_textur') or 0) > 4096 for e in es)} |")
+                       f"{sum(kollision(e) in ('ja', 'Netz') for e in es)}/{len(es)} | {sum((e.get('max_textur') or 0) > 4096 for e in es)} |")
         out += ["", "### Alle Nummern", "",
                 "| Nr | Pack | Modell | Nanite | Nanite-Dr. | LODs | LOD0-Dr. | Mat. | Textur | Kollision | Höhe cm | Foliage |",
                 "|---|---|---|---|---|---|---|---|---|---|---|---|"]
