@@ -3421,45 +3421,58 @@ if PART == "hacke_halten_bew":   # Hacke halten -> Mining_Loop (Treffer je Hieb)
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.3, wz_anim("k_hieb")),
              (11.3, wz_diag("hacke 2,3 s")), (13.6, wz_anim("k_schleife")), (13.7, swing_release), (14.0, wz_anim("k_ende")),
              (14.3, wz_erwarte("k_schleife", "AS_BH_Mining_Loop_Seq_Hacke_MH")), (14.3, wz_erwarte("k_ende", "AS_BH_Mining_Idle_Seq_Hacke_MH")), (14.5, None)]
-if PART == "werkzeug_wechsel_bew":   # Schleife läuft, Schnellleiste auf Schwert -> Schleife endet, kein Werkzeug-Hieb mit dem Schwert
+if PART == "werkzeug_wechsel_bew":   # Schleife läuft, Schnellleiste auf Schwert: ESRPG sperrt den Wechsel während der Arbeit (BlockUsedSlot) ->
+    # Schleife läuft weiter, kein Schwert-Hieb; nach dem Loslassen endet sie und das Schwert kommt in die Hand
+    def w_hand(want):
+        def fn():
+            h = pawn().get_editor_property("UsableItemActor")
+            n = h.get_class().get_name() if h else "-"
+            print(f"{TAG} Werkzeug Wechsel: Hand {n}")
+            if want not in n:
+                err(f"Hand {n} statt {want}")
+        return fn
     STEPS = [(6.0, setup), (6.2, equip("Weapon_Sword")), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, swing),
-             (11.5, wz_anim("w_schleife")), (11.6, reselect("Weapon_Sword")), (13.5, wz_anim("w_nach")), (13.6, swing_release),
-             (14.0, wz_erwarte("w_schleife", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (14.0, wz_erwarte("w_nach", None)), (14.2, None)]
+             (11.5, wz_anim("w_schleife")), (11.6, reselect("Weapon_Sword")), (12.8, wz_anim("w_gesperrt")), (12.9, w_hand("StoneHatchet")),
+             (13.0, swing_release), (15.0, wz_anim("w_nach")), (15.1, w_hand("Sword")),
+             (15.2, wz_erwarte("w_schleife", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (15.2, wz_erwarte("w_gesperrt", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")),
+             (15.2, wz_erwarte("w_nach", None)), (15.4, None)]
 if PART == "hacke_haltung_bew":   # Hacke: nach dem Hieb Zweihand-Haltung (AS_2H_Idle oben), aus nach 8 s; neuer Hieb + Loslaufen -> aus
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release), (9.7, wz_diag("hacke nach Hieb")), (10.7, wz_diag("hacke 1,7 s")),
              (11.8, wz_haltung("nach")), (21.3, wz_haltung("spaet")), (21.4, swing), (21.55, swing_release)] +             [(23.8, walk_on), (25.0, wz_haltung("gelaufen")), (25.1, walk_off), (25.2, wz_haltung_end), (25.4, None)]
 # ---- Werkzeuge Task 5: Treffer-Rückmeldung – Kamera-Stoß an Baum/Stein, Funken beim Beil am Kupfer (Klang/Späne: ESRPG, Handtest)
 def wz_fx_start(key):
     def fn():
-        st.setdefault("wzfx", {})[key] = {"stoss": False, "funken": 0, "t0": unreal.GameplayStatics.get_time_seconds(world())}
+        pawn().call_method("AshWumms", (True,))
+        st.setdefault("wzfx", {})[key] = {"stoss": 0.0, "funken": 0, "t0": unreal.GameplayStatics.get_time_seconds(world())}
         st["wzfx_akt"] = key
     return fn
 
 
 def wz_fx_probe():
+    # wie k_stoss_probe: Kamera-Stoß = Kamera vor der Kamera-Komponente (cm, Blickrichtung); Effekte hängen an den WorldSettings
     key = st.get("wzfx_akt")
     if not key:
         return
-    pc = unreal.GameplayStatics.get_player_controller(world(), 0)
-    cm = pc.get_editor_property("player_camera_manager")
-    try:
-        aktiv = any("AshTrefferStoss" in str(x) for x in cm.get_editor_property("active_shakes"))
-    except Exception:
-        aktiv = abs(cm.get_editor_property("view_target").get_editor_property("pov").get_editor_property("rotation").roll) > 0.01 if False else False
-    if aktiv:
-        st["wzfx"][key]["stoss"] = True
-    n = len([a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Emitter) if "Sparks" in str(a.get_editor_property("particle_system_component").get_editor_property("template"))])
-    st["wzfx"][key]["funken"] = max(st["wzfx"][key]["funken"], n)
+    pl = pawn()
+    pcm = unreal.GameplayStatics.get_player_camera_manager(world(), 0)
+    cam = pl.get_component_by_class(unreal.CameraComponent)
+    vor = unreal.MathLibrary.get_forward_vector(pcm.get_camera_rotation())
+    v = (pcm.get_camera_location() - cam.get_world_location()).dot(vor)
+    st["wzfx"][key]["stoss"] = max(st["wzfx"][key].get("stoss") or 0.0, round(v, 1))
+    for c in world().get_world_settings().get_components_by_class(unreal.ParticleSystemComponent):
+        t = c.get_editor_property("template")
+        if t and c.is_active() and "Sparks" in t.get_name():
+            st["wzfx"][key]["funken"] += 1
 
 
 def wz_fx_end():
     st["wzfx_akt"] = None
     fx = st["wzfx"]
     print(f"{TAG} Werkzeug Rückmeldung {fx}")
-    if not fx["baum"]["stoss"]:
-        err("Beil an der Eiche: kein Kamera-Stoß")
-    if not fx["kupfer"]["stoss"]:
-        err("Beil am Kupfer: kein Kamera-Stoß")
+    if fx["baum"]["stoss"] < 1.0:
+        err(f"Beil an der Eiche: kein Kamera-Stoß ({fx['baum']['stoss']} cm)")
+    if fx["kupfer"]["stoss"] < 1.0:
+        err(f"Beil am Kupfer: kein Kamera-Stoß ({fx['kupfer']['stoss']} cm)")
     if fx["kupfer"]["funken"] < 1:
         err("Beil am Kupfer: keine Funken")
     if fx["baum"]["funken"] > 0:
