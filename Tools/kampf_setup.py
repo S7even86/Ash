@@ -77,7 +77,8 @@ def peak_time(seq):
 
 
 A = auswahl()
-A.update({"B1": "Bow_Melee01", "B2": "Bow_Melee02_Light", "B3": "Bow_Melee03_Light", "B4": "Bow_Melee04_Light", "B5": "Bow_Melee05_Light"})   # Bogen-Kapitel Task 7
+# Bogen-Kapitel Task 7; S7even 17.10. nachmittags: harte Paket-Schläge in die Kombo -> drei leichte, dann zwei harte als Abschluss
+A.update({"B1": "Bow_Melee01", "B2": "Bow_Melee02_Light", "B3": "Bow_Melee03_Light", "B4": "Bow_Melee04_Hard", "B5": "Bow_Melee05_Hard"})
 
 if PART == "pruefen":
     bad = []
@@ -258,11 +259,11 @@ if PART == "marken":
 
 # ---- Task 2: Werte von AC_AshKampf (Rollen 1..10, Index 0 = frei) – Fenster aus der Länge der Schlag-Animation
 ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5"]   # 11..15 Bogen-Schlag
-FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0, "B": 0.4}   # B: Bogen-Schlag schwach, schafft Abstand     # Schadens-Faktor (Task 3)
-AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0, "B": 6.0}
+FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0, "B": 0.4, "B4": 0.8, "B5": 0.8}   # B: Bogen-Schlag schwach, schafft Abstand; B4/B5 hart     # Schadens-Faktor (Task 3)
+AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0, "B": 6.0, "B4": 10.0, "B5": 10.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
 WEITER_AB_BOGEN, ABBRUCH_AB_BOGEN = 0.40, 0.45   # Bogen-Schläge: langer Ausklang in den Mocap-Animationen -> früher weiter/abbrechen (17.10.)
-SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 330.0, "Konter": 30.0, "B": 40.0}   # Lauf 120 -> 330: S7even 14.10. „im Sprint weiter, mehr Wumms“, dann „mach mal 3,5 m“ (im Spiel ca. 20 cm Schwung dazu)
+SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 330.0, "Konter": 30.0, "B": 40.0, "B4": 40.0, "B5": 40.0}   # Lauf 120 -> 330: S7even 14.10. „im Sprint weiter, mehr Wumms“, dann „mach mal 3,5 m“ (im Spiel ca. 20 cm Schwung dazu)
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 
 

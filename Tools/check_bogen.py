@@ -11,10 +11,13 @@
 #        die Zielneigung des Gasts und der Gast die des Hosts; steckende Pfeile in beiden Welten an derselben Stelle (<= 5 cm)
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
+#   schlag_kombo (1 Spieler, 17.10. nachmittags): fünf Klicks ohne Zielen -> B1..B5, B4/B5 = harte Paket-Schläge Bow_Melee04/05_Hard
 #   ausweichen (1 Spieler, Task 8): mit Bogen hinten/links/rechts -> Bogen-Ausweichen (Bow_St_Dodge_*_Ash_MH, Weg >= 120 cm in die Richtung),
 #        vorn die normale Rolle; Ausweichen beim Spannen bricht das Spannen ab (kein Pfeil weg)
 #   treffer (1 Spieler, Task 8): Schaden von Kampf_Bandit_A (ESRPG ApplyAdvancedPointDamage) mit Bogen in der Hand -> Bogen-Treffer-Animation
 #        der Richtung (vorn/hinten, geduckt Bow_Cr_Hit_*), Treffer beim Spannen bricht das Spannen ab (kein Pfeil weg)
+#   treffer_vorn (1 Spieler, 17.10. nachmittags): 6 Treffer von vorn mit Bogen -> mindestens zwei der drei Varianten
+#        (Bow_St_Hit_Ligjt_F, Bow_MeleeHit06, Bow_MeleeHit08)
 #   drehen (1 Spieler, Task 8, ab 17.10. nachmittags): beim Zielen folgt die Figur der Kamera direkt (stehend und geduckt), kein Dreh-Schritt;
 #        ohne Zielen dreht sie nicht zur Kamera (Teil patrouille)
 #   tod (1 Spieler, Task 8): Bogen in der Hand, Treffer von vorn, dann Leben 0 -> ESRPG-Tod spielt Bow_St_Death_B_MH (fällt nach hinten),
@@ -621,6 +624,35 @@ if PART == "schlag":
             [(12.3, schlag_pruefen), (12.5, rechts(False)), (12.9, links(False)), (13.2, kein_schlag_beim_zielen), (13.25, links(True)), (13.4, rechts(True)), (13.6, None)]
     STEPS.sort(key=lambda x: x[0])   # Proben zwischen die Klicks (ein Schritt je Bild)
 
+
+def kombo_probe():
+    k = kampf()
+    n = K_NAMEN[k.get_editor_property("Schlag")] if k else "?"
+    m = montage_anim()
+    if n != "None" and (not st.setdefault("kombo", []) or st["kombo"][-1][0] != n):
+        st["kombo"].append((n, m))
+
+
+def kombo_pruefen():
+    # S7even 17.10. nachmittags: Nahkampf als Kombo, harte Paket-Schläge dabei -> drei leichte, dann zwei harte (Bow_Melee04/05_Hard)
+    folge = st.pop("kombo", [])
+    print(f"{TAG} Bogen-Kombo: {folge}")
+    if [r for r, _ in folge][:5] != ["B1", "B2", "B3", "B4", "B5"]:
+        err(f"Bogen-Kombo: Folge {[r for r, _ in folge]} statt B1..B5")
+    soll = {"B1": "Bow_Melee01_MH", "B2": "Bow_Melee02_Light_MH", "B3": "Bow_Melee03_Light_MH", "B4": "Bow_Melee04_Hard_MH", "B5": "Bow_Melee05_Hard_MH"}
+    for r, m in folge[:5]:
+        if m and not m.startswith(soll.get(r, "?").replace("_MH", "")):
+            err(f"Bogen-Kombo {r}: spielt {m}, soll {soll.get(r)}")
+
+
+if PART == "schlag_kombo":
+    # fünf Klicks, je einer pro Schlag (gemerkt wird nur der nächste); Proben bis alle fünf durch sind
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, vor_puppe)]
+    for i, t in enumerate((8.2, 8.7, 9.4, 10.2, 11.0)):
+        STEPS += [(t, links(False)), (t + 0.05, links(True))]
+    STEPS += [(8.2 + i / 30.0, kombo_probe) for i in range(210)] + [(15.3, kombo_pruefen), (15.5, None)]
+    STEPS.sort(key=lambda x: x[0])
+
 def k_spur(label):
     def fn():
         k = kampf()
@@ -724,24 +756,45 @@ def tr_probe():
             st["tr"]["montage"].append(m)
 
 
+# Treffer von vorn mit Bogen (aufrecht): zufällig eine von drei Varianten (S7even 17.10. nachmittags: Paket-Reaktionen MeleeHit06/08 dazu)
+TREFFER_VORN = ("Bow_St_Hit_Ligjt_F_MH", "Bow_MeleeHit06_MH", "Bow_MeleeHit08_MH")
+
+
 def tr_soll(anim):
     def fn():
         r = st.pop("tr", {"label": "?", "montage": []})
         print(f"{TAG} Treffer {r['label']}: Montagen {r['montage']}, Zustand {zustand()}")
-        if anim not in r["montage"]:
-            err(f"Treffer {r['label']}: {anim} lief nicht ({r['montage']})")
+        erlaubt = anim if isinstance(anim, tuple) else (anim,)
+        if not any(a in r["montage"] for a in erlaubt):
+            err(f"Treffer {r['label']}: {' / '.join(erlaubt)} lief nicht ({r['montage']})")
+        st.setdefault("tr_alle", []).extend(m for m in r["montage"] if m in erlaubt)
     return fn
+
+
+def tr_vielfalt():
+    gesehen = sorted(set(st.pop("tr_alle", [])))
+    print(f"{TAG} Treffer vorn: Varianten {gesehen}")
+    if len(gesehen) < 2:
+        err(f"Treffer vorn: nur {gesehen} in 6 Treffern (zufällig aus {TREFFER_VORN})")
 
 
 if PART == "treffer":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 5)), (8.0, rechts(False)), (8.3, merken("tr0")),
              (8.4, links(False)), (9.0, zustand_ist("spannen vor dem Treffer", 3)), (9.1, treffer_von("vorn beim Spannen"))] + \
-            [(9.12 + i / 30.0, tr_probe) for i in range(30)] + [(10.2, tr_soll("Bow_St_Hit_Ligjt_F_MH")),
+            [(9.12 + i / 30.0, tr_probe) for i in range(30)] + [(10.2, tr_soll(TREFFER_VORN)),
              (10.25, lambda: zustand()[0] in (3, 4) and err(f"Spannen läuft nach dem Treffer weiter {zustand()}")), (10.3, links(True)),
              (10.6, verbraucht("Treffer beim Spannen", "tr0", 0, 0, 0)), (10.7, rechts(True)),
              (12.8, treffer_von("hinten", hinten=True))] + [(12.82 + i / 30.0, tr_probe) for i in range(30)] + [(13.9, tr_soll("Bow_St_Hit_Ligjt_B_MH")),
              (14.0, lambda: pawn().crouch(False)), (16.6, treffer_von("geduckt vorn"))] + [(16.62 + i / 30.0, tr_probe) for i in range(30)] + \
             [(17.7, tr_soll("Bow_Cr_Hit_F_MH")), (17.8, lambda: pawn().un_crouch(False)), (18.2, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+if PART == "treffer_vorn":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow"))]
+    for k in range(6):
+        t = 8.0 + k * 3.5   # ESRPG-Sperre zwischen zwei Treffer-Reaktionen: bei 2,2 s Abstand fiel jede zweite aus
+        STEPS += [(t, treffer_von(f"vorn {k + 1}"))] + [(t + 0.02 + i / 30.0, tr_probe) for i in range(36)] + [(t + 1.3, tr_soll(TREFFER_VORN))]   # 6 x 10 Schaden überlebt die Figur
+    STEPS += [(8.0 + 6 * 3.5, tr_vielfalt), (8.2 + 6 * 3.5, None)]
     STEPS.sort(key=lambda x: x[0])
 
 def kamera_um(grad):

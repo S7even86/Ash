@@ -248,6 +248,17 @@ if PART == "treffer":
             else:
                 rows.append(r)
                 namen.append(zeile)
+    # Varianten von vorn (aufrecht): Paket-Reaktionen mit kleinem Rückweg (MeleeHit06 ~50 cm, MeleeHit08 ~15 cm); die großen (02/03/04/09,
+    # 80–125 cm Taumeln) bleiben für schwere Treffer (S7even 17.10. nachmittags)
+    for zeile, anim in (("Ash_Bogen_Treffer_St_F2", "Bow_MeleeHit06_MH"), ("Ash_Bogen_Treffer_St_F3", "Bow_MeleeHit08_MH")):
+        r = [zeile] + list(vorlage[1:])
+        r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+        r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{MH}/{anim}.{anim}'\"", r[2])
+        if zeile in namen:
+            rows[namen.index(zeile)] = r
+        else:
+            rows.append(r)
+            namen.append(zeile)
     out = io.StringIO()
     csv.writer(out, lineterminator=chr(10)).writerows(rows)
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
@@ -256,6 +267,7 @@ if PART == "treffer":
     fcdo = unreal.get_default_object(fig.generated_class())
     for var, h in (("BogenTreffer", "St"), ("BogenTrefferCr", "Cr")):
         fcdo.set_editor_property(var, [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Treffer_{h}_{d}") for d in "FBLR"])   # 0 F 1 B 2 L 3 R
+    fcdo.set_editor_property("BogenTrefferVorn", [unreal.DataTableRowHandle(data_table=dt, row_name=n) for n in ("Ash_Bogen_Treffer_St_F", "Ash_Bogen_Treffer_St_F2", "Ash_Bogen_Treffer_St_F3")])
     unreal.BlueprintEditorLibrary.compile_blueprint(fig)
     fig.modify()
     print(TAG, "treffer", eal.save_loaded_asset(fig, only_if_is_dirty=False), [str(x.row_name) for x in fcdo.get_editor_property("BogenTreffer")])

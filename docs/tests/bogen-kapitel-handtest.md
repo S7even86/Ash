@@ -59,4 +59,6 @@ Kein eigener Testraum gebaut (L_AshTests hat ungespeicherte Änderungen von dir)
 | 3.13 | nur Stahlpfeile (oder Eisen) dabei | Köcher zeigt Pfeile mit der passenden Spitze | |
 | 3.14 | Bogen in die Hand, stehen bleiben, dann laufen | Stand: Bogen tief vor dem Körper („Patrouille aktiv“), nach 8–12 s eine Leerlauf-Variante; Laufen: Figur dreht in Laufrichtung, Füße rutschen nicht | |
 | 3.15 | rechte Maustaste halten und seitwärts/rückwärts gehen | Bogen oben, Figur schaut zur Kamera, Richtungs-Schritte; loslassen → zurück in „Patrouille aktiv“ | |
+| 3.16 | ohne Zielen fünfmal links klicken (an einem Banditen) | fünf Bogen-Schläge hintereinander, die letzten zwei hart (mehr Rückstoß) | |
+| 3.17 | mit Bogen mehrmals von vorn treffen lassen | wechselnde Treffer-Reaktionen (drei Varianten) | |
 

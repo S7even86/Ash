@@ -1266,7 +1266,9 @@ def k_schlag():
 def k_ruf(fn):
     def f():
         if "tempo" in fn:
-            print(f"{TAG} Tempo beim Klick {pawn().get_velocity().length():.0f}")
+            pw = pawn()
+            print(f"{TAG} Tempo beim Klick {pw.get_velocity().length():.0f}, IsSprinting {pw.get_editor_property('IsSprinting')}, "
+                  f"Höchsttempo {pw.get_editor_property('character_movement').get_editor_property('max_walk_speed'):.0f}, Ausdauer {pw.get_editor_property('Energy')}")
         k_bt().call_method(fn.split()[0])
     return f
 

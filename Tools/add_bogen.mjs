@@ -639,7 +639,8 @@ if (STEPS.includes("drehen")) {
 if (STEPS.includes("treffer")) {
   // Task 8: Treffer mit Bogen in der Hand -> Bogen-Treffer-Animation der Richtung; Treffer bricht Spannen ab (Quelle auch in add_combat.mjs)
   const C = n => `(Variables|Ash|Combat|Get${n})`;
-  await ensureVars(CH, [["BogenTreffer", ROW, { container: "ARRAY", category: "Ash|Combat" }], ["BogenTrefferCr", ROW, { container: "ARRAY", category: "Ash|Combat" }], ["AshLetzteRichtung", "int", { category: "Ash|Combat" }]]);
+  await ensureVars(CH, [["BogenTreffer", ROW, { container: "ARRAY", category: "Ash|Combat" }], ["BogenTrefferCr", ROW, { container: "ARRAY", category: "Ash|Combat" }], ["AshLetzteRichtung", "int", { category: "Ash|Combat" }],
+    ["BogenTrefferVorn", ROW, { container: "ARRAY", category: "Ash|Combat" }]]);
   await compile(CH, false);
   await writeFn(CH, "AshSetHitReaction", [["Causer", { class: "/Script/Engine.Actor" }]], `(fn AshSetHitReaction (Causer)
   ; vorn < 45 Grad, hinten > 135 Grad, sonst links/rechts nach der Seite des Angreifers; ohne Angreifer: vorn
@@ -656,7 +657,10 @@ if (STEPS.includes("treffer")) {
       (bind side (Math|Vector|DotProduct (Transformation|GetActorRightVector) (- (Transformation|GetActorLocation :self Causer) (Transformation|GetActorLocation))))
       (bind w (select (< angle 45.0) 0 (select (> angle 135.0) 1 (select (> side 0.0) 3 2))))
       (Variables|Ash|Combat|SetAshLetzteRichtung w)
-      (bind row (select bogen (select cr (Utilities|Array|Get(acopy) ${C("BogenTrefferCr")} w) (Utilities|Array|Get(acopy) ${C("BogenTreffer")} w))
+      ; S7even 17.10. nachmittags: von vorn aufrecht zufällig eine Variante aus BogenTrefferVorn (Bow_St_Hit_Ligjt_F, Paket-Reaktionen MeleeHit06/08)
+      (bind nv (Utilities|Array|Length ${C("BogenTrefferVorn")}))
+      (bind vorn (Utilities|Array|Get(acopy) ${C("BogenTrefferVorn")} (Math|Random|RandomIntegerinRange 0 (- nv 1))))
+      (bind row (select bogen (select cr (Utilities|Array|Get(acopy) ${C("BogenTrefferCr")} w) (select (and (== w 0) (> nv 0)) vorn (Utilities|Array|Get(acopy) ${C("BogenTreffer")} w)))
         (select (== w 0) ${C("HitReactF")} (select (== w 1) ${C("HitReactB")} (select (== w 3) ${C("HitReactR")} ${C("HitReactL")})))))
       (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) row))
     (:"Is Not Valid"
