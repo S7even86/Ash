@@ -79,8 +79,8 @@ Play-Prüfungen sammeln/verderben/nachwachsen (eine Prüfung je Sammelart).
 
 1. ~~Eisenhut-Optik~~ → **entschieden 17.10.: passende Blüte violett einfärben** (hohe Staude mit Blütenrispe, eigene Material-Instanz).
 2. ~~Pilze~~ → **entschieden 17.10.: essbare (z. B. Steinpilz, Hallimasch) und giftige (Fliegenpilz); später auch für Tränke.**
-3. Flachs als eigene Leinen-Quelle, oder bleibt Leinen aus Fasern?
-4. Darf ich die Fab-Pakete (PN Ground Foliage, PN Meadow Flowers, DzenGame Mushrooms) laden lassen – du holst sie im Launcher?
+3. ~~Flachs~~ → **entschieden 17.10.: beides** – Flachs als zusätzliche Sammelpflanze (bessere Leinen-Quelle), Leinen geht weiter auch aus Fasern.
+4. ~~Fab-Pakete~~ → **erledigt 17.10.: alle 8 Pakete liegen im Lager** (Sichtungskarte §6).
 
 ## 6. Sichtungskarte (gebaut 17.10.)
 
