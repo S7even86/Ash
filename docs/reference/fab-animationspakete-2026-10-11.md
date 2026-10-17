@@ -23,10 +23,10 @@ Preise mit Spanne = Lizenzstufen; als Einzelentwickler gilt meist der untere Pre
 
 ## Open World Animset – Platten-Kopie im Lager
 
-Nicht kaufen. Die Kopie im Lager (❓ ohne Kaufnachweis, [lager-lizenzen.md](lager-lizenzen.md)) nicht pauschal verwerfen:
+Nicht kaufen. Die Kopie im Lager (Herkunft Platte I:, ohne Kaufnachweis, eingetragen in [lager-lizenzen.md](lager-lizenzen.md)) nicht pauschal verwerfen:
 S7even sichtet sie wie alle anderen. Gefallen einzelne Animationen, prüfe ich genau diese (Finger wirklich starr? Root Motion richtig?).
 Starre Finger lassen sich mit einer darübergelegten Greifhaltung ausgleichen; Animationen auf der Stelle betrifft das Root-Motion-Problem nicht.
-Ins fertige Spiel nur mit Kaufnachweis.
+Nutzen ist erlaubt; die Lizenz klärt S7even gesammelt vor dem Release (Regel seit 13.10.).
 
 ## Empfehlung
 

@@ -37,6 +37,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 |---|---|
 | Bewegung, GASP | `reference/gasp-einbau.md`, `reference/bewegung-einbau.md`, `superpowers/plans/2026-10-15-bewegung-runde-b.md` |
 | Umrechnen (Retarget) | `reference/umrechner-vergleich.md` |
+| Animationen sichten und kaufen | `reference/animations-sichtung-entfernt.md`, `reference/fab-animationspakete-2026-10-11.md` (12 Fab-Kaufkandidaten), Anleitung §39 (Sichtungskarten) |
 | Bogen | `superpowers/specs/2026-10-17-bogen-kapitel-design.md`, `reference/bogen-dateien.md`, `tests/bogen-kapitel-handtest.md`, `analysis/2026-10-17-bogen-morgenbericht.md`, `analysis/2026-10-17-bogen-chat-abschluss.md` |
 | Bäume, Holz | `superpowers/specs/2026-10-16-baeume-faellen-design.md`, `tests/baeume-faellen-handtest.md` |
 | Rohstoffe, Pflanzen | `analysis/2026-10-16-kapitel-ressourcen.md`, `analysis/2026-10-17-pflanzen-rohstoffe-einbauplan.md`, `reference/ressourcen-sichtung-*.md` |
