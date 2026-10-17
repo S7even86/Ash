@@ -47,4 +47,4 @@ WURZEL = {
 }
 
 # ---- Entscheidungen, die S7even sonst trifft (Nacht 17.10., S7even: „zur Not können wir Animationen nochmal ändern“)
-BEINE = None                            # "a" GASP / "b" BS_AshFaust_Kampf / "c" BS_AshBogen schneller – nach Bildserie (Task 1)
+BEINE = "b"                             # Ruling Task 4 (Messung 17.10.): Kampfhaltungs-Beine rutschen 51/36 % (normal 68/63, Bogen-Satz 75/77)

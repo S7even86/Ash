@@ -1,7 +1,8 @@
 // Bogen-Kapitel (Plan docs/superpowers/plans/2026-10-17-bogen-kapitel.md): Logik von AC_AshBogen + Haken an der Figur.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bogen.mjs <schritt...>   (Editor offen, kein Play; Bauteil anlegen:
 // setup_combat_components.py AC_AshBogen, Pfeil: bogen_setup.py pfeil, Werte: bogen_setup.py werte)
-// Schritte: bauteil (Variablen, Funktionen, Ereignisse), haken (AshBogenSpannen vor TryChargeInteraction der Figur).
+// Schritte: bauteil (Variablen, Funktionen, Ereignisse), haken (AshBogenSpannen vor TryChargeInteraction, AshBogenOhnePreset vor
+// FindStanceInteractionsPreset), drehen (AshBogenDrehen: immer zur Kamera, Tempo nur beim Zielen), abp (ABP_AshFigur Beine/AO/Sprint).
 // Alle Funktionen heißen Bg* – gleichnamige Funktionen anderer Bauteile (AC_AshKampf.Eingabe) bog der DSL sonst um (Lehre 16.10./17.10.).
 // DANACH IMMER: ue_remote.py "G:/Game/Tools/bogen_setup.py speichern" – der DSL kompiliert nur, speichert nicht.
 // Multicast-Ereignis BgStopp setzt Tools/ash_rpc.mjs /Game/Ash/Systems/Combat/AC_AshBogen BgStopp --multicast (einmalig).
@@ -71,6 +72,7 @@ const DT_ITEMS = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items"
 const PFEIL_C = "/Game/Ash/Items/Arrow/BP_AshPfeil.BP_AshPfeil_C";
 const PF = "/Game/Ash/Items/Arrow/BP_AshPfeil.BP_AshPfeil";
 const STEPS = process.argv.slice(2);
+const SPUR = STEPS.includes("--spur");   // vorübergehende Log-Spuren in den Haken (ASH-BOGENSPUR), zur Fehlersuche
 const werte = { category: "Ash|Bogen" }, liste = { container: "ARRAY", category: "Ash|Bogen" };
 const V = n => `(Variables|Default|Get${n})`;
 const W = n => `(Variables|Ash|Bogen|Get${n})`;
@@ -119,6 +121,10 @@ if (STEPS.includes("bauteil")) {
   await writeFn(BG, "BgHatBogen", [["Ergebnis", "bool", "out"]], `(fn BgHatBogen ()
   ; gleiche Regel wie Haltung 4 (AshFindPuppet): Hand-Gegenstand heißt *Bow* (alle vier Bögen) – Ruling Task 1
   (return (Utilities|String|Contains (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG})) "bow")))`);
+
+  await writeFn(BG, "BgIstBogen", [["Item", { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_ItemData.STR_ItemData" }], ["Ergebnis", "bool", "out"]], `(fn BgIstBogen (Item)
+  ; Gegenstand ist einer der Bögen aus ash_boegen.csv
+  (return (>= (Utilities|Array|FindItem ${W("BogenNamen")} (ItemsLibrary|Property|GetItemID Item)) 0)))`);
 
   await writeFn(BG, "BgBogenIndex", [["Ergebnis", "int", "out"]], `(fn BgBogenIndex ()
   ; Zeile des Bogens in der Hand -> Index in ash_boegen.csv (unbekannt -> 0)
@@ -275,7 +281,10 @@ if (STEPS.includes("bauteil")) {
     (if (or (== z 3) (== z 4))
       (CallFunction|BgLoslassen))
     (return true))
-  (if (and ${ZIELT} (< z 3))
+  ; kein Spannen in der Luft, im Wasser, im Sitzen (Spec Fehler/Ränder)
+  (bind cmc (Class|Character|GetCharacterMovement :self ${FIG}))
+  (bind frei (not (or (or (AI|Components|NavMovement|IsFalling cmc) (Movement|IsSwimming :self cmc)) (Class|BPAshPlayerCharacter|GetAshSitzt :self ${V("AshFigur")}))))
+  (if (and (and ${ZIELT} (< z 3)) frei)
     (CallFunction|BgSpannenStarten)
     ; ESRPG-Loslassen schaltet ShouldCharging wieder aus -> BgTick erkennt daran das Loslassen
     (if (>= ${V("Zustand")} 3)
@@ -331,6 +340,113 @@ async function spawnPins(fn, verbindungen) {
     await call("connect_pins", { output_pin: pin(g, "out", gi.output_pins.findIndex(p => p.name !== "then")), input_pin: pin(sn, "in", k) });
   }
   console.log(`ASH-BG ${fn}: Spawn-Pins ${Object.keys(verbindungen)} verbunden`);
+}
+
+if (STEPS.includes("drehen")) {
+  // Task 4 (ersetzt bewegung_abp.mjs bogen_drehen): mit Bogen immer zur Kamera (Entscheidung 4), Tempo nur beim Zielen langsam
+  const cm = "(Variables|Character|GetCharacterMovement)";
+  await writeFn(CH, "AshBogenDrehen", [], `(fn AshBogenDrehen ()
+  ; Bogen in der Hand (AC_AshBogen.Zustand >= 1), kein Sprint, keine Drehsperre (Drehrate 0 von AshGASPMove) -> zur Kamera, auch gesenkt
+  (bind bogen (and (and (>= (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1) (not (Variables|State|Interactions|GetIsSprinting)))
+    (> (.yaw (Class|CharacterMovementComponent|GetRotationRate ${cm})) 0.0)))
+  (if bogen
+    (if (not (Variables|Default|GetAshBogenDreht))
+      (Variables|Default|SetAshDrehAltOrient (Class|CharacterMovementComponent|GetOrientRotationtoMovement ${cm}))
+      (Variables|Default|SetAshDrehAltWunsch (Class|CharacterMovementComponent|GetUseControllerDesiredRotation ${cm}))
+      (Variables|Default|SetAshBogenDreht true)))
+  ; Tempo: zielen = AshBogenTempo (Bogen-Satz, Stellknopf), gesenkt = ESRPG RunSpeed (S7even 17.10.: gesenkt normal schnell)
+  (bind tempo (select (> (Variables|Default|GetAshBogenTempo) 0.0) (Variables|Default|GetAshBogenTempo) 200.0))
+  (if bogen
+    (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
+    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation true ${cm})
+    (Class|CharacterMovementComponent|SetRotationRate (Math|Rotator|MakeRotator 0.0 0.0 (select (> (Variables|Default|GetAshBogenDrehTempo) 0.0) (Variables|Default|GetAshBogenDrehTempo) 540.0)) ${cm})
+    (if (Variables|State|Interactions|GetShouldAiming)
+      (Class|CharacterMovementComponent|SetMaxWalkSpeed tempo ${cm})
+      (elif (Math|Float|NearlyEqual(Float) (Class|CharacterMovementComponent|GetMaxWalkSpeed ${cm}) tempo)
+        (Class|CharacterMovementComponent|SetMaxWalkSpeed (Variables|Settings|Base|GetRunSpeed) ${cm}))))
+  (if (and (not bogen) (Variables|Default|GetAshBogenDreht))
+    (Class|CharacterMovementComponent|SetOrientRotationtoMovement (Variables|Default|GetAshDrehAltOrient) ${cm})
+    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation (Variables|Default|GetAshDrehAltWunsch) ${cm})
+    ; nur zurücksetzen, wenn noch unser Wert drin steht (Sprint-Beginn setzt ESRPG schon das Sprint-Tempo); Ziel = ESRPGs RunSpeed
+    (if (Math|Float|NearlyEqual(Float) (Class|CharacterMovementComponent|GetMaxWalkSpeed ${cm}) tempo)
+      (Class|CharacterMovementComponent|SetMaxWalkSpeed (Variables|Settings|Base|GetRunSpeed) ${cm}))
+    (Variables|Default|SetAshBogenDreht false)))`);
+  await compile(CH, false);
+}
+
+if (STEPS.includes("abp")) {
+  // Task 4: ABP_AshFigur – gesenkt Beine umschaltbar (AshBogenBeine 0 Bogen-Satz, 1 normale Bewegung AshHauptZustand, 2 Kampfhaltungs-
+  // Beine BS_AshFaust_Kampf; zwei Bool-Weichen, „Blend Poses by int“ hat per Werkzeug nur 2 Eingänge), geduckt zielen mit AO_AshBogen_Cr,
+  // geduckt sprinten ohne Bow_Sprint. Wiederholbar (fertige Teile werden erkannt).
+  const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  const graph = { refPath: `${A}:AnimGraph` };
+  await ensureVars(A, [["AshBogenBeine", "int"], ["AshBogenBeineAnders", "bool"], ["AshBogenBeineFaust", "bool"]]);
+  await call("set_variable_instance_editable", { blueprint: { refPath: A }, variable_name: "AshBogenBeine", instance_editable: true });   // Prüfungen schalten um
+  await compile(A, false);
+  const mk = async (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  const verbinde = async (a, an, b, bn) => {
+    const ai = await info(a), bi = await info(b);
+    await call("connect_pins", { output_pin: pin(a, "out", an == null ? 0 : idx(ai.output_pins, [an])), input_pin: pin(b, "in", idx(bi.input_pins, [bn])) });
+  };
+  const trenne = async (b, bn) => {
+    const bi = await info(b);
+    const k = idx(bi.input_pins, [bn]);
+    for (const c of bi.input_pins[k].connected_pins ?? []) await call("break_pins", { output_pin: c, input_pin: pin(b, "in", k) });
+  };
+  const getter = async (v, x, y) => mk(`Variables|Default|Get${v}`, x, y);
+  // 1) Beine gesenkt
+  const act = (await call("find_nodes", { graph, title: "Bow_Patrol_Act_Idle01_MH" }))[0];
+  const lbb = (await info(act)).output_pins[0].connected_pins[0].node;
+  if ((await call("find_nodes", { graph, title: "AshBogenBeineAnders" })).length) console.log("ASH-BG abp: Bein-Weichen schon da");   // BS_AshFaust_Kampf gibt es schon (Faust-Kampfhaltung)
+  else {
+    const alt = (await info(lbb)).input_pins.find(p => p.name === "BasePose").connected_pins[0].node;
+    await trenne(lbb, "BasePose");
+    const w1 = await mk("Animation|Blends|BlendPosesbybool", -2900, -3600), w2 = await mk("Animation|Blends|BlendPosesbybool", -3200, -3700);
+    const fa = await mk("Animation|BlendSpaces|BlendspacePlayer'BS_AshFaust_Kampf'", -3500, -3800);
+    await verbinde(await getter("Direction(Degree)", -3800, -3820), null, fa, "X");
+    await verbinde(await getter("GroundSpeed(Length)", -3800, -3760), null, fa, "Y");
+    const norm = await mk("Animation|CachedPoses|Usecachedpose'AshHauptZustand'", -3500, -3650);
+    await verbinde(fa, null, w2, "BlendPose_0");
+    await verbinde(norm, null, w2, "BlendPose_1");
+    await verbinde(await getter("AshBogenBeineFaust", -3500, -3580), null, w2, "bActiveValue");
+    await verbinde(w2, null, w1, "BlendPose_0");
+    await verbinde(alt, null, w1, "BlendPose_1");
+    await verbinde(await getter("AshBogenBeineAnders", -3200, -3540), null, w1, "bActiveValue");
+    await verbinde(w1, null, lbb, "BasePose");
+    console.log("ASH-BG abp: Bein-Weichen eingebaut");
+  }
+  // 2) geduckt zielen mit AO_AshBogen_Cr
+  if ((await call("find_nodes", { graph, title: "AO_AshBogen_Cr" })).some(n => /BlendSpacePlayer/.test(n.refPath))) console.log("ASH-BG abp: AO geduckt schon da");   // AO_AshBogen_Cr hing bisher nirgends
+  else {
+    const ao = (await call("find_nodes", { graph, title: "AO_AshBogen_St" })).find(n => /BlendSpacePlayer/.test(n.refPath));
+    const add = (await info(ao)).output_pins[0].connected_pins[0].node;
+    await trenne(add, "Additive");
+    const w3 = await mk("Animation|Blends|BlendPosesbybool", -2900, -3300);
+    const aoc = await mk("Animation|BlendSpaces|BlendspacePlayer'AO_AshBogen_Cr'", -3200, -3250);
+    await verbinde(await getter("AshBogenYaw", -3500, -3270), null, aoc, "X");
+    await verbinde(await getter("AshBogenPitch", -3500, -3210), null, aoc, "Y");
+    await verbinde(aoc, null, w3, "BlendPose_0");
+    await verbinde(ao, null, w3, "BlendPose_1");
+    await verbinde(await getter("AshIsCrouching", -3200, -3150), null, w3, "bActiveValue");
+    await verbinde(w3, null, add, "Additive");
+    console.log("ASH-BG abp: AO geduckt eingebaut");
+  }
+  // 3) Werte jedes Bild (ersetzt bewegung_abp.mjs bogen_abp-Teil AshBogenUpdate; Aufruf aus dem EventGraph bleibt)
+  const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
+  await writeFn(A, "AshBogenUpdate", [], `(fn AshBogenUpdate ()
+  (bind js ${schicht})
+  ; Review 13.10.: in der Luft (Sprung/Fallen) gelten die Paket-Zustände, nicht der Bogen-Satz
+  (Variables|Default|SetAshBogen (and (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 4) (not (Variables|Default|GetIsInAir))))
+  (Variables|Default|SetAshBogenZiel (Class|ABPAshJessSchicht|GetShouldAiming :self js))
+  ; Bogen-Kapitel Task 4: geduckt sprinten spielt nicht das stehende Bow_Sprint
+  (Variables|Default|SetAshBogenSprint (and (Class|ABPAshJessSchicht|GetIsSprinting :self js) (not (Variables|Default|GetAshIsCrouching))))
+  (Variables|Default|SetAshBogenBeineAnders (> (Variables|Default|GetAshBogenBeine) 0))
+  (Variables|Default|SetAshBogenBeineFaust (== (Variables|Default|GetAshBogenBeine) 2))
+  (bind d (Math|Rotator|Delta(Rotator) (Pawn|GetBaseAimRotation :self (Animation|TryGetPawnOwner)) (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
+  (bind (rr pp yy) (Math|Rotator|BreakRotator d))
+  (Variables|Default|SetAshBogenPitch (Math|Float|ClampAngle pp -90.0 90.0))
+  (Variables|Default|SetAshBogenYaw (Math|Float|ClampAngle yy -90.0 90.0)))`);
+  await compile(A, false);
 }
 
 // Ereignis-Graph: BeginPlay/Tick neu, Multicast-Ereignisse (Bg*-Ereignisse, per ash_rpc.mjs gesetzt) und deren Funktionsaufrufe bleiben
@@ -406,9 +522,20 @@ if (STEPS.includes("haken")) {
   if ((await graphNames(CH)).includes("AshBogenLinks")) await call("remove_function_graph", { blueprint: { refPath: CH }, graph_name: "AshBogenLinks" });
   await writeFn(CH, "AshBogenSpannen", [["Erledigt", "bool", "out"]], `(fn AshBogenSpannen ()
   ; vor ESRPGs TryChargeInteraction: Bogen in der Hand -> AC_AshBogen (Spannen; ohne Zielen später Bogen-Schlag), sonst ESRPG wie bisher
-  (return (Class|ACAshBogen|BgEingabe :self ${BGK} :Release false :Container (Variables|State|Interactions|GetInteractionItemContainer) :Slot (Variables|State|Interactions|GetInteractionItemSlot))))`);
+  (bind erledigt (Class|ACAshBogen|BgEingabe :self ${BGK} :Release false :Container (Variables|State|Interactions|GetInteractionItemContainer) :Slot (Variables|State|Interactions|GetInteractionItemSlot)))
+  ${SPUR ? `(Development|PrintString :InString (Utilities|String|Append "ASH-BOGENSPUR Spannen " (Utilities|String|ToString(Boolean) erledigt)) :bPrintToScreen false :bPrintToLog true)` : ""}
+  (return erledigt))`);
   await compile(CH, false);
   await vorschalten("TryChargeInteraction", "AshBogenSpannen");
+  // Task 4: geduckt (und jede Haltung mit eigener Vorgabe in StanceInteractionsPresets) lief ESRPG über TryStartInteraction an
+  // TryChargeInteraction vorbei -> für Bögen keine Vorgabe: Drücken/Loslassen/Zielen gehen in jeder Haltung den Weg wie im Stehen
+  await writeFn(CH, "AshBogenOhnePreset", [["Item", { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_ItemData.STR_ItemData" }], ["Erledigt", "bool", "out"]], `(fn AshBogenOhnePreset (Item)
+  ; vor ESRPGs FindStanceInteractionsPreset: Bogen -> erledigt (Rückgabe bleibt „nicht gefunden“), sonst ESRPG wie bisher
+  (bind ja (Class|ACAshBogen|BgIstBogen :self ${BGK} :Item Item))
+  ${SPUR ? `(Development|PrintString :InString (Utilities|String|Append "ASH-BOGENSPUR OhnePreset " (Utilities|String|ToString(Boolean) ja)) :bPrintToScreen false :bPrintToLog true)` : ""}
+  (return ja))`);
+  await compile(CH, false);
+  await vorschalten("FindStanceInteractionsPreset", "AshBogenOhnePreset");
   await compile(CH, false);
   console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:TryChargeInteraction` } }));
 }

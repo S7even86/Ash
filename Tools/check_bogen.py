@@ -3,6 +3,9 @@
 #   kern (1 Spieler, Task 2+3): Haltung (AC_AshBogen.Zustand 0/1/2), ohne Pfeile kein Spannen, Spannen -> gespannt, Schuss (BP_AshPfeil
 #        fliegt, Pfeil -1, Bogen-Haltbarkeit -1), Abbruch unter 0,25 und durch Loslassen der rechten Taste (nichts verbraucht),
 #        Wechsel aufs Schwert beim Spannen (Zustand 0, nichts verbraucht, Drehregel zurück)
+#   bewegung (1 Spieler, Task 4): Bein-Varianten (AshBogenBeine 0 Bogen-Satz / 1 normale Bewegung / 2 Kampfhaltungs-Beine) gesenkt
+#        seitwärts + rückwärts: Tempo, Blick zur Kamera, Standfuß-Rutschen; zielen langsam (<= 210); geduckt: Schuss-Montage geduckt,
+#        geduckt sprinten ohne Bow_Sprint; Sprung/Sitzen: kein Spannen; Zielen beendet den Sprint
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -324,6 +327,155 @@ def wand():
     a.set_actor_label("AshPruefWand_Bogen")
     return [a]
 
+def anim():
+    return pawn().get_editor_property("mesh").get_anim_instance()
+
+
+def montage_anim():
+    m = anim().get_current_active_montage()
+    try:
+        return m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name()
+    except Exception:
+        return None
+
+
+def frei_seitlich():
+    # freieste Richtung merken (Laufrichtung der Messungen); Startpunkt für jede Messung
+    p = pawn()
+    free = []
+    for yaw in range(0, 360, 45):
+        d = unreal.MathLibrary.get_forward_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=float(yaw)))
+        hit = unreal.SystemLibrary.line_trace_single(world(), p.get_actor_location(), p.get_actor_location() + d * 3000.0,
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
+        free.append((yaw, round((hit.to_tuple()[4] - p.get_actor_location()).length()) if hit else 3000))
+    st["frei_yaw"] = max(free, key=lambda x: x[1])[0]
+    st["start"] = p.get_actor_location()
+    print(f"{TAG} frei je Gier {free} -> laufen nach {st['frei_yaw']}")
+
+
+def zug(grad):
+    # laufen relativ zur Kamera: 90 = rechts, 180 = zurück, 0 = vor; None = stehen. Kamera so, dass die Laufrichtung die freie ist
+    def fn():
+        p = pawn()
+        if grad is None:
+            st.pop("zug", None)
+            return
+        p.set_actor_location(st["start"], False, True)
+        p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=st["frei_yaw"] - grad))
+        st["zug"] = grad
+        st["sp"] = []
+    return fn
+
+
+def probe():
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    fl, fr = body.get_socket_location("foot_l"), body.get_socket_location("foot_r")
+    tief, seite = (fl, "l") if fl.z < fr.z else (fr, "r")
+    d = abs((p.get_actor_rotation().yaw - p.get_controller().get_control_rotation().yaw + 180.0) % 360.0 - 180.0)
+    st.setdefault("sp", []).append((st["t"], seite, tief, (p.get_velocity() * unreal.Vector(1, 1, 0)).length(), d))
+
+
+def auswerten(name, tempo_min=None, tempo_max=None, rutsch_max=None):
+    def fn():
+        sp = st.pop("sp", [])[5:]   # erste Bilder: Anlauf
+        rutsch = [((b - a) * unreal.Vector(1, 1, 0)).length() / (t1 - t0) for (t0, s0, a, _, _), (t1, s1, b, _, _) in zip(sp, sp[1:]) if s0 == s1 and t1 > t0]
+        tempo = sum(x[3] for x in sp) / max(len(sp), 1)
+        blick = max((x[4] for x in sp), default=0.0)
+        mittel = sum(rutsch) / max(len(rutsch), 1)
+        st.setdefault("mess", {})[name] = (round(tempo), round(mittel), round(mittel / max(tempo, 1) * 100), round(blick))
+        print(f"{TAG} Bewegung {name}: Tempo {tempo:.0f} cm/s, Standfuß rutscht {mittel:.0f} cm/s ({mittel / max(tempo, 1) * 100:.0f} %), Blick bis {blick:.0f}° neben der Kamera")
+        if tempo_min is not None and tempo < tempo_min:
+            err(f"{name}: Tempo {tempo:.0f} < {tempo_min:.0f}")
+        if tempo_max is not None and tempo > tempo_max:
+            err(f"{name}: Tempo {tempo:.0f} > {tempo_max:.0f}")
+        if blick > 10.0:
+            err(f"{name}: Figur schaut bis {blick:.0f}° neben die Kamera (soll <= 10°)")
+        if rutsch_max is not None and tempo > 50 and mittel > tempo * rutsch_max:
+            err(f"{name}: Standfuß rutscht {mittel / tempo * 100:.0f} % (Grenze {rutsch_max * 100:.0f} %)")
+    return fn
+
+
+def beine(v):
+    def fn():
+        try:
+            anim().set_editor_property("AshBogenBeine", v)
+        except Exception as e:
+            err(f"AshBogenBeine nicht setzbar: {e}")
+    return fn
+
+
+def run_speed():
+    return pawn().get_editor_property("RunSpeed")
+
+
+def sprint(an):
+    def fn():
+        pawn().call_method("SetShouldSprint_BPI", (an,))
+    return fn
+
+
+def wert_ist(label, getter, want):
+    def fn():
+        v = getter()
+        print(f"{TAG} {label}: {v}")
+        if v != want:
+            err(f"{label}: {v}, erwartet {want}")
+    return fn
+
+
+def sitzen_kein_spannen():
+    if zustand()[0] in (3, 4):
+        err("Spannen im Sitzen")
+
+
+if PART == "bewegung":
+    exec(open("G:/Game/Tools/bogen_fakten.py", encoding="utf-8").read())
+    WAHL = {"a": 1, "b": 2, "c": 0}.get(BEINE or "a", 1)
+    STEPS = [(6.0, setup), (6.2, an_wand), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich)]
+    t = 8.2
+    for v, name in ((0, "Bogen-Satz"), (1, "normal"), (2, "Kampf-Beine")):
+        for g, richtung in ((90, "seitwärts"), (180, "rückwärts")):
+            STEPS += [(t, beine(v)), (t + 0.05, zug(g))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
+                     [(t + 1.7, zug(None)), (t + 1.75, auswerten(f"gesenkt {richtung} {name}"))]
+            t += 2.2
+    # Pflicht mit der gewählten Variante (bogen_fakten BEINE, sonst a = normal): gesenkt normal schnell, Blick zur Kamera
+    STEPS += [(t, beine(WAHL)), (t + 0.05, zug(90))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
+             [(t + 1.7, zug(None)), (t + 1.75, lambda: auswerten("gesenkt seitwärts (Wahl)", tempo_min=0.9 * run_speed(), rutsch_max=0.8)())]
+    t += 2.2
+    # zielen: langsam
+    STEPS += [(t, rechts(False)), (t + 0.3, zug(0))] + [(t + 0.6 + i / 30.0, probe) for i in range(30)] + \
+             [(t + 1.7, zug(None)), (t + 1.75, auswerten("zielen vorwärts", tempo_max=240.0)), (t + 1.8, rechts(True))]
+    t += 2.3
+    # geduckt: Schuss geduckt, Sprint geduckt ohne Bow_Sprint
+    STEPS += [(t, geben("Ammo_Arrow_Wood", 5)), (t + 0.1, lambda: pawn().crouch(False)), (t + 0.6, rechts(False)), (t + 1.0, links(False)),
+              (t + 2.3, links(True)), (t + 2.45, wert_ist("Schuss geduckt", montage_anim, "Bow_Cr_Shoot_Light_MH")), (t + 2.6, rechts(True)),
+              (t + 3.0, sprint(True)), (t + 3.05, zug(0)), (t + 3.75, lambda: print(f"{TAG} geduckt sprinten: geduckt {pawn().get_editor_property('character_movement').is_crouching()}, IsSprinting {pawn().get_editor_property('IsSprinting')}, AshIsCrouching {anim().get_editor_property('AshIsCrouching')}")),
+              (t + 3.8, lambda: pawn().get_editor_property('character_movement').is_crouching() and anim().get_editor_property("AshBogenSprint") and err("geduckt sprinten spielt Bow_Sprint (AshBogenSprint an)")),
+              (t + 3.9, zug(None)), (t + 3.95, sprint(False)), (t + 4.0, lambda: pawn().un_crouch(False))]
+    t += 4.6
+    # Sprung / Sitzen: kein Spannen; Zielen beendet den Sprint
+    STEPS += [(t, rechts(False)), (t + 0.3, lambda: pawn().jump()), (t + 0.45, links(False)), (t + 0.6, lambda: zustand()[0] in (3, 4) and err(f"Spannen im Sprung: Zustand {zustand()}")), (t + 0.65, links(True)),
+              (t + 1.6, rechts(True)), (t + 1.8, lambda: pawn().call_method("AshSitzenTaste")), (t + 3.5, rechts(False)), (t + 3.8, links(False)),
+              (t + 4.0, sitzen_kein_spannen), (t + 4.05, links(True)), (t + 4.1, rechts(True)),
+              (t + 4.2, lambda: pawn().call_method("AshAufstehen")), (t + 6.0, sprint(True)), (t + 6.05, zug(0)), (t + 6.8, rechts(False)),
+              (t + 7.3, wert_ist("Sprint nach Zielen", lambda: pawn().get_editor_property("IsSprinting"), False)), (t + 7.4, zug(None)), (t + 7.45, sprint(False)),
+              (t + 7.5, rechts(True)), (t + 7.8, lambda: print(f"{TAG} Messungen {st.get('mess')}")), (t + 8.0, None)]
+
+if PART == "duck":
+    def duck_info(label):
+        def fn():
+            p = pawn()
+            print(f"{TAG} Duck {label}: geduckt {p.get_editor_property('character_movement').is_crouching()}, ShouldAiming {p.get_editor_property('ShouldAiming')}, "
+                  f"Zustand {zustand()}, Montage {montage_anim()}, MaxWalk {p.get_editor_property('character_movement').get_editor_property('max_walk_speed'):.0f}, "
+                  f"AshIsCrouching {anim().get_editor_property('AshIsCrouching')}, AshBogenSprint {anim().get_editor_property('AshBogenSprint')}")
+        return fn
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 5)), (8.0, rechts(False)), (8.5, duck_info("stehend zielen")),
+             (8.6, rechts(True)), (9.0, lambda: pawn().crouch(False)), (9.6, duck_info("geduckt")), (9.7, rechts(False)), (10.2, duck_info("geduckt zielen")),
+             (10.3, links(False)), (10.8, duck_info("geduckt gedrückt")), (11.6, links(True)), (11.75, duck_info("geduckt losgelassen")), (12.0, rechts(True)),
+             (12.3, sprint(True)), (12.4, lambda: st.update(frei_yaw=0.0, start=pawn().get_actor_location())), (12.45, zug(0)), (13.2, duck_info("geduckt sprint")),
+             (13.3, zug(None)), (13.35, sprint(False)), (13.6, None)]
+
 
 PREPARE = {}
 if PART == "pfeile":
@@ -336,6 +488,9 @@ def tick(dt):
     if not les.is_in_play_in_editor() and st["i"] == 0 and st["t"] == 0.0:
         return
     st["t"] += dt
+    if "zug" in st and les.is_in_play_in_editor():
+        p = pawn()
+        p.add_movement_input(unreal.MathLibrary.get_forward_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=p.get_control_rotation().yaw + st["zug"])), 1.0, False)
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)

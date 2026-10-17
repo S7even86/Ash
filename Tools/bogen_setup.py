@@ -119,10 +119,19 @@ if PART == "werte":
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     print(TAG, "werte gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False), cdo.get_editor_property("BogenNamen"))
+    # Bein-Variante gesenkt (bogen_fakten BEINE: a normale Bewegung, b Kampfhaltungs-Beine, c Bogen-Satz) als Standard im ABP
+    fakten = {}
+    exec(open("G:/Game/Tools/bogen_fakten.py", encoding="utf-8").read(), fakten)
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    acdo = unreal.get_default_object(abp.generated_class())
+    acdo.set_editor_property("AshBogenBeine", {"a": 1, "b": 2, "c": 0}.get(fakten.get("BEINE") or "a", 1))
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    abp.modify()
+    print(TAG, "ABP AshBogenBeine", acdo.get_editor_property("AshBogenBeine"), eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 if PART == "speichern":
     out = []
-    for pfad in (BOGEN, PFEIL, FIGUR):
+    for pfad in (BOGEN, PFEIL, FIGUR, "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur"):
         if not eal.does_asset_exist(pfad):
             continue
         bp = unreal.load_asset(pfad)

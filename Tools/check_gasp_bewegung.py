@@ -68,7 +68,8 @@ def zieh_montage(ai):
         a = m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference")
     except Exception:
         return None
-    return a.get_name() if a and "quip" in a.get_name() else None
+    # Bogen (13.10.): Zieh-Animationen Bow_*_TakeUp/HideUp statt AS_Equip_* (Bogen-Kapitel 17.10.: Prüfung war seit 13.10. alt-rot)
+    return a.get_name() if a and ("quip" in a.get_name() or "TakeUp" in a.get_name() or "HideUp" in a.get_name()) else None
 
 
 def zieh_aktiv(ai):
@@ -4213,7 +4214,7 @@ if PART == "haeuten_bew":
 if PART == "halter_werkzeug_bew":   # Task 3: Schwert (Hüfte; Werkzeuge seit 15.10. nie am Körper) und Bogen (Rücken) bekommen die Zieh-Bewegung
     STEPS = [(6.0, setup), (6.2, halter_start("Schwert ziehen")), (6.2, equip("Weapon_Sword"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
              (7.8, reselect("Weapon_Sword")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \
-            [(10.95, halter_auswerten(chk_montage("AS_Equip_BH-To-2H_Seq_MH"))), (11.1, None)]
+            [(10.95, halter_auswerten(chk_montage("Bow_St_TakeUp_MH"))), (11.1, None)]
     STEPS.sort(key=lambda x: x[0])
 if PART == "halter_doppelt_bew":   # Review Focus: Wechsel während eines Wechsels; Rolle mitten im Ziehen -> Waffe am Ende sichtbar
     STEPS = [(6.0, setup), (6.2, equip("Weapon_WoodenSpear")), (6.3, equip("Weapon_Torch")), (6.5, equip("Weapon_Sword")), (8.0, halter_start("schnell hintereinander")),
@@ -4428,10 +4429,10 @@ def gier_pruefen(label, folgen):
 
 
 if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera (≤ 0,6 s), Schwert -> nicht (Review Focus 1)
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (8.8, gier_pruefen("Bogen", True)), (8.85, tempo_ist("Bogen", hoechst=250)),
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (8.8, gier_pruefen("Bogen", True)), (8.85, tempo_ist("Bogen gesenkt (Bogen-Kapitel: normal schnell)", mindest=450)),
              (8.9, frei_on), (9.0, sprint_on), (9.9, dreht_ist("Sprint mit Bogen", False)), (9.95, tempo_ist("Sprint mit Bogen", mindest=450)),
              (10.0, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.05, lambda: st.update(sprint=False)), (10.8, dreht_ist("nach dem Sprint", True)),
-             (10.85, tempo_ist("nach dem Sprint", hoechst=250)),
+             (10.85, tempo_ist("nach dem Sprint", mindest=450)),
              (11.0, equip("Weapon_Sword")), (12.6, gier_merken("gier0")), (12.7, kamera_drehen(90.0)), (13.3, gier_pruefen("Schwert", False)),
              (13.35, tempo_ist("Schwert", mindest=450)), (13.5, None)]
 def rechte_taste(release):
