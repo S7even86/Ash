@@ -37,7 +37,7 @@
 #   koop_zeitlupe (2 Spieler, Task 11+13): Gast sieht den steckenden Pfeil am Banditen; Wirt spannt voll -> keine Zeitlupe, nur Fokus beim Wirt
 #   biegen (1 Spieler, Task 12): alle vier Bögen – gesenkt gerade, voll gespannt liegt der Sehnen-Knochen an der rechten Hand und die
 #        Bogenspitzen biegen sich (ABP_AshBogenBiegen am Skelett-Bogen AshBogenSK)
-#   koecher (1 Spieler, Task 12): Bogen in der Schnellleiste -> Köcher an der rechten Hüfte, zeigt min(Pfeile der Art, 12) Pfeile, folgt Schüssen
+#   koecher (1 Spieler, Task 12): Bogen in der Schnellleiste -> Köcher (Quixel-Lederköcher 01) am Rücken, zeigt min(Pfeile der Art, 12) Pfeile, folgt Schüssen
 #   patrouille (1 Spieler, S7even 17.10. nachmittags): gesenkt = „Patrouille aktiv“ (Bogenhand tief), ohne Zielen dreht die Figur in
 #        Laufrichtung (Tempo wie Bow_Patrol_Run), beim Zielen zur Kamera mit Bogen oben; Kamera drehen im Stand ohne Zielen -> kein Dreh-Schritt
 #   koecher_art (1 Spieler, Task 12): nur Stahlpfeile -> Köcher zeigt Stahlpfeile; Bild Ash/Saved/BogenRig/Bild_Koecher.png
@@ -1513,8 +1513,21 @@ def koecher_ist(label, sichtbar, anzahl=None, art=None):
             err(f"Köcher {label}: {n} Pfeile, erwartet {anzahl}")
         if art and (not mesh or mesh.get_name() != art):
             err(f"Köcher {label}: Pfeil-Modell {mesh.get_name() if mesh else None}, erwartet {art}")
-        if sichtbar and str(k.get_attach_socket_name()) != "AshHalter_R_Koecher":
-            err(f"Köcher {label}: hängt an {k.get_attach_socket_name()} statt AshHalter_R_Koecher")
+        # S7even 17.10. nachmittags: Köcher auf den RÜCKEN, Modell Quixel-Lederköcher 01 (das Archery-Modell war zu grob)
+        if sichtbar and str(k.get_attach_socket_name()) != "AshHalter_Ruecken_Koecher":
+            err(f"Köcher {label}: hängt an {k.get_attach_socket_name()} statt AshHalter_Ruecken_Koecher")
+        km = k.get_editor_property("static_mesh")
+        if sichtbar and (not km or km.get_name() != "SM_xjsjdis_tier_1"):
+            err(f"Köcher {label}: Modell {km.get_name() if km else None} statt Quixel-Lederköcher SM_xjsjdis_tier_1")
+        if sichtbar:
+            pw = pawn()
+            body = pw.get_editor_property("mesh")
+            mitte = unreal.SystemLibrary.get_component_bounds(k)[0]   # Köchermitte (Ursprung des Quixel-Modells ist der Boden)
+            hinten = -(mitte - body.get_socket_location("spine_03")).dot(pw.get_actor_forward_vector())
+            hoch = mitte.z - body.get_socket_location("pelvis").z
+            print(f"{TAG} Köcher {label}: {hinten:.0f} cm hinter dem Rücken, {hoch:.0f} cm über dem Becken")
+            if hinten < 5.0 or hoch < 15.0:
+                err(f"Köcher {label}: nicht am Rücken ({hinten:.0f} cm hinter spine_03, {hoch:.0f} cm über dem Becken; soll >= 5 / >= 15)")
     return fn
 
 
@@ -1528,7 +1541,8 @@ if PART == "koecher":
 if PART == "koecher_art":
     # Pfeil-Modell folgt der Art (Holz ist auch das Startmodell des Bauteils -> eigene Probe mit Stahl) + Bild für die Ausrichtung
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Steel", 5)),
-             (8.2, koecher_ist("5 Stahlpfeile", True, 5, "SM_AshArrow_Steel")), (8.5, lambda: seitenkamera()), (9.0, lambda: bild("Koecher")()), (9.3, None)]
+             (8.2, koecher_ist("5 Stahlpfeile", True, 5, "SM_AshArrow_Steel")), (8.4, lambda: bild("Koecher_hinten")()), (8.7, lambda: seitenkamera()),
+             (9.2, lambda: bild("Koecher")()), (9.5, None)]
 
 
 def bild(name):

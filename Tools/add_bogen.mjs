@@ -491,7 +491,7 @@ if (STEPS.includes("bauteil")) {
 
   await writeFn(BG, "BgKoecherZeigen", [], `(fn BgKoecherZeigen ()
   ; jeder Rechner, nur bei Änderung: Köcher-Bauteile der Figur (AshKoecher + AshKoecherPfeile, bogen_setup.py koecher) an den Sockel
-  ; AshHalter_R_Koecher (rechte Hüfte), sichtbar ab Anzahl 0, Pfeile = erste KoecherAnzahl Plätze mit dem Modell der Art
+  ; AshHalter_Ruecken_Koecher (Rücken, S7even 17.10.), sichtbar ab Anzahl 0, Pfeile = erste KoecherAnzahl Plätze mit dem Modell der Art
   (if (not (Utilities|IsValidClass (Utilities|GetClass ${V("KoecherPfeileTeil")})))
     (for c (Actor|GetComponentsByClass :self ${FIG} :ComponentClass "/Script/Engine.StaticMeshComponent")
       (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName c) "AshKoecher")
@@ -505,7 +505,7 @@ if (STEPS.includes("bauteil")) {
     (Variables|Default|SetKoecherArtGezeigt art)
     (bind k ${V("KoecherTeil")})
     (bind f ${V("KoecherPfeileTeil")})
-    (Transformation|AttachComponentToComponent :self k :Parent (Class|Character|GetMesh :self ${FIG}) :SocketName "AshHalter_R_Koecher" :LocationRule "SnapToTarget" :RotationRule "SnapToTarget" :ScaleRule "KeepRelative")
+    (Transformation|AttachComponentToComponent :self k :Parent (Class|Character|GetMesh :self ${FIG}) :SocketName "AshHalter_Ruecken_Koecher" :LocationRule "SnapToTarget" :RotationRule "SnapToTarget" :ScaleRule "KeepRelative")
     (Development|SetHiddeninGame :self k :NewHidden (< n 0))
     (Development|SetHiddeninGame :self f :NewHidden (< n 1))
     (if (Utilities|Array|IsValidIndex ${W("PfeilModelle")} art)

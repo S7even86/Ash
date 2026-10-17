@@ -89,8 +89,9 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
   gemeinsames Skelett `Content/Ash/Items/SKEL_AshBogen` (Knochen `griff`, `arm_o_1/2`, `spitze_o`, `arm_u_1/2`, `spitze_u`, `sehne`).
   Gebaut aus den statischen Modellen mit `Tools/blender/bogen_rig.py`; Lang- und legendärer Bogen haben eine eingesetzte Sehne (das Modell hatte keine).
 - Biege-Animation `Content/Ash/Items/ABP_AshBogenBiegen`; Bauteil **AshBogenSK** in den vier Bogen-BPs (gleiche Lage wie AshMesh).
-- Köcher `Content/Ash/Items/Quiver/SM_AshKoecher` + `MI_AshKoecher` + `M_AshKoecher` (aus dem Third-Person-Archery-Projekt kopiert);
-  Bauteile **AshKoecher** / **AshKoecherPfeile** an `BP_AshPlayerCharacter`, Sockel `AshHalter_R_Koecher` am Körper `SKM_MH_Ash_M_BodyMesh`.
+- Köcher: Quixel-Lederköcher 01 `Vendor/Quixel_Quiver_Leather_01/SM_xjsjdis_tier_1` (17.10. nachmittags; die Archery-Kopie
+  `Ash/Items/Quiver` ist gelöscht); Bauteile **AshKoecher** / **AshKoecherPfeile** an `BP_AshPlayerCharacter`, Sockel
+  `AshHalter_Ruecken_Koecher` (spine_03) am Körper `SKM_MH_Ash_M_BodyMesh`.
 - `AC_AshBogen`: `BgKoecherRechnen` (Server), `BgKoecherZeigen` (jeder Rechner).
 
 ## Patrouille aktiv ohne Zielen (17.10. nachmittags, S7even)

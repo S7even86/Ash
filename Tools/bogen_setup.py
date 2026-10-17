@@ -22,7 +22,7 @@
 #   biegen_knoten Task 12: Transform-Knoten in ABP_AshBogenBiegen (Knochen, Modi) + Biege-Winkel ARM_GRAD
 #   bogen_einbau  Task 12: Bauteil AshBogenSK (Skelett-Bogen + ABP_AshBogenBiegen) in die vier Bogen-BPs, gleiche Lage wie AshMesh,
 #                 AshMesh ausgeblendet (bleibt für Halterung/Vorschau-Bilder)
-#   koecher   Task 12: Sockel AshHalter_R_Koecher am Körper (Start-Lage; --neu setzt S7evens Ausrichtung zurück), Bauteile AshKoecher +
+#   koecher   Task 12: Sockel AshHalter_Ruecken_Koecher am Körper (Start-Lage; --neu setzt S7evens Ausrichtung zurück), Bauteile AshKoecher +
 #             AshKoecherPfeile an BP_AshPlayerCharacter, PfeilModelle (Drop-Modell je Pfeilart aus DT_Items) + KoecherLagen in AC_AshBogen
 #   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
 #   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
@@ -795,14 +795,17 @@ if PART == "bogen_einbau":
         out.append((name, eal.save_loaded_asset(bp, only_if_is_dirty=False)))
     print(TAG, "bogen_einbau", out)
 
-KOECHER = "/Game/Ash/Items/Quiver/SM_AshKoecher"
-KOECHER_SOCKEL = "AshHalter_R_Koecher"
+# S7even 17.10. nachmittags: Köcher auf den RÜCKEN, Quixel-Lederköcher 01 (gekauft 06.10.; leer, 9×11×42 cm, Ursprung am Boden, Öffnung +Z)
+# statt des groben Archery-Köchers an der Hüfte
+KOECHER = "/Game/Vendor/Quixel_Quiver_Leather_01/SM_xjsjdis_tier_1/StaticMeshes/SM_xjsjdis_tier_1"
+KOECHER_SOCKEL = "AshHalter_Ruecken_Koecher"
+KOECHER_SOCKEL_ALT = "AshHalter_R_Koecher"   # Hüfte (nie ausgerichtet) -> wird entfernt
 KOERPER = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"   # gemeinsamer Körper beider Figuren
-# Start-Lage zum Hüftgelenk thigh_r (cm): außen, hinten, Mitte tiefer; Öffnung oben, nach hinten geneigt – S7even richtet danach im
-# Skelett-Editor aus (Add Preview Asset SM_AshKoecher), vorhandener Sockel bleibt
-KOECHER_AUSSEN, KOECHER_HINTEN, KOECHER_TIEFER, KOECHER_NEIGUNG = 12.0, 8.0, 20.0, 15.0
-# Pfeile im Köcher (Köcher-Raum, Öffnung +Z): Ring mit Radius, Pfeil-Mitte auf Höhe; Spitze nach unten
-KOECHER_RING, KOECHER_HOEHE = 4.5, 14.5
+# Start-Lage: Köcherboden zu spine_03 (cm) hinter dem Rücken, tiefer, zur Seite (+ rechts); schräg nach rechts oben (Öffnung hinter der
+# rechten Schulter) und nach hinten geneigt – S7even richtet danach im Skelett-Editor aus (Add Preview Asset), vorhandener Sockel bleibt
+KOECHER_HINTEN, KOECHER_TIEFER, KOECHER_SEITE, KOECHER_SCHRAEG, KOECHER_NEIGUNG = 14.0, 15.0, -4.0, 25.0, 10.0   # Boden an der Taille
+# Pfeile im Köcher (Köcher-Raum, Öffnung +Z): Ring um die Köchermitte, Pfeil-Mitte auf Höhe (Spitze 3 cm über dem Boden); Spitze nach unten
+KOECHER_RING, KOECHER_HOEHE, KOECHER_MITTE = 2.5, 46.5, (0.7, -0.95)
 
 if PART == "koecher":
     import math
@@ -811,6 +814,10 @@ if PART == "koecher":
     sdl = unreal.SubobjectDataBlueprintFunctionLibrary
     out = []
     skm = unreal.load_asset(KOERPER)
+    if skm.find_socket(KOECHER_SOCKEL_ALT):
+        skm.remove_socket(KOECHER_SOCKEL_ALT)
+        skm.modify()
+        out.append(("alter Hüft-Sockel entfernt", eal.save_loaded_asset(skm, only_if_is_dirty=False)))
     if skm.find_socket(KOECHER_SOCKEL) and "--neu" in sys.argv:
         skm.remove_socket(KOECHER_SOCKEL)
     if not skm.find_socket(KOECHER_SOCKEL):
@@ -821,14 +828,16 @@ if PART == "koecher":
         vorn = cs("ball_r").translation - cs("foot_r").translation
         rechts.z, vorn.z = 0.0, 0.0
         rechts, vorn = rechts.normal(), vorn.normal()
-        w = math.radians(KOECHER_NEIGUNG)
-        z = (unreal.Vector(0, 0, 1) * math.cos(w) - vorn * math.sin(w)).normal()
+        oben = unreal.Vector(0, 0, 1)
+        a, b = math.radians(KOECHER_SCHRAEG), math.radians(KOECHER_NEIGUNG)
+        z = (oben * math.cos(a) + rechts * math.sin(a)).normal()
+        z = (z * math.cos(b) - vorn * math.sin(b)).normal()
         x = (vorn - z * vorn.dot(z)).normal()
-        ort = cs("thigh_r").translation + rechts * KOECHER_AUSSEN - vorn * KOECHER_HINTEN - unreal.Vector(0, 0, KOECHER_TIEFER)
+        ort = cs("spine_03").translation - vorn * KOECHER_HINTEN - oben * KOECHER_TIEFER + rechts * KOECHER_SEITE
         koecher_cs = unreal.Transform(ort, MM.make_rotation_from_axes(x, z.cross(x), z), unreal.Vector(1, 1, 1))
         sk_ = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
-        sk_.set_socket_parent(skm, "pelvis")
-        sk_.set_socket_local_transform(MM.make_relative_transform(koecher_cs, cs("pelvis")))
+        sk_.set_socket_parent(skm, "spine_03")
+        sk_.set_socket_local_transform(MM.make_relative_transform(koecher_cs, cs("spine_03")))
         skm.add_socket(sk_, False)
         skm.rename_socket(sk_.get_editor_property("socket_name"), KOECHER_SOCKEL)
         skm.modify()
@@ -872,7 +881,7 @@ if PART == "koecher":
     lagen = []
     for i in range(12):
         wi = math.radians(i * 30.0)
-        lagen.append(unreal.Transform(unreal.Vector(KOECHER_RING * math.cos(wi), KOECHER_RING * math.sin(wi), KOECHER_HOEHE - (i % 3) * 2.0),
+        lagen.append(unreal.Transform(unreal.Vector(KOECHER_MITTE[0] + KOECHER_RING * math.cos(wi), KOECHER_MITTE[1] + KOECHER_RING * math.sin(wi), KOECHER_HOEHE - (i % 3) * 1.5),
                                       unreal.Rotator(roll=(i * 47.0) % 360.0, pitch=-90.0, yaw=0.0), unreal.Vector(1, 1, 1)))
     cdo.set_editor_property("PfeilModelle", modelle)
     cdo.set_editor_property("KoecherLagen", lagen)

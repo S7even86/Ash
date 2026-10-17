@@ -285,4 +285,4 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 
 | Ordner in Ash | Titel / Quelle | Lizenz | Zweck |
 |---|---|---|---|
-| `Ash/Items/Quiver` (`SM_AshKoecher`, `MI_AshKoecher`, `M_AshKoecher`; im Original `SM_Quiver`) | Third Person Archery (Fab, erworben 22.10.2024), Projekt `G:/UnrealProjects/ThirdPersonArchery`, kopiert und umbenannt | ✅ Standard/Professional | Köcher an der rechten Hüfte |
+| ~~`Ash/Items/Quiver` (`SM_AshKoecher`, `MI_AshKoecher`, `M_AshKoecher`; im Original `SM_Quiver`)~~ – am 17.10. wieder gelöscht, ersetzt durch den Quixel-Lederköcher 01 (`Fab/Quixel_Quiver_Leather_01`, siehe oben) | Third Person Archery (Fab, erworben 22.10.2024) | ✅ Standard/Professional | – |
