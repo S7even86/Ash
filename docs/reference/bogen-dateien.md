@@ -54,3 +54,11 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
   `Bow_St/Cr_Dodge_B/L/R`, `Bow_St_Hit_Ligjt_*`, `Bow_St_Hit_Hard_*`, `Bow_Cr_Hit_*`, `Bow_St/Cr_Death_*`, `Bow_St/Cr_Stun_*`,
   `Bow_St/Cr_Idle_Turn90L/90R/180`, `Bow_St/Cr_Turn_Linear_90L/R`, `Bow_St_Jump_Idle/Walk/Run`, `Bow_St_to_Cr`, `Bow_Cr_to_St`,
   `Bow_Patrol_Act_to_St`, `Bow_Patrol_St_to_Act`, `Bow_St/Cr_PickUp_Low/Mid`, `Bow_St/Cr_Idle02..04`, `Bow_Patrol_Act_Idle02..05`.
+
+## Runde 2 (17.10. nachts)
+
+- Eigene Kopien: `Bow_St/Cr_Dodge_B/L/R_Ash_MH` (Wurzelweg eingerechnet), `Bow_St_Idle_Turn90L/90R/180_Ash_MH` (Wurzel-Drehung).
+- Zeilen: `Faust_B1..B5` (Bogen-Schlag), `Ash_Bogen_Ausweichen_<St|Cr>_<B|L|R>`, `Ash_Bogen_Treffer_<St|Cr>_<F|B|L|R>`, `Ash_Bogen_Tod_<St|Cr>_<F|B|L|R>`,
+  `Ash_Bogen_Drehen_L90/R90/180`, `Ash_Bogen_Leerlauf_1..4`.
+- Ungenutzt (bereit): `Bow_Melee0x_Hard`, `Bow_MeleeHit0x` (nicht umgerechnet), `Bow_*_Stun_*`, `Bow_St_Jump_*`, `Bow_*_PickUp_*`, `Bow_St_to_Cr`/`Bow_Cr_to_St`,
+  `Bow_Patrol_*_to_*`, `Bow_*_Turn_Linear_*`, `Bow_St/Cr_Idle02..04`.

@@ -1980,5 +1980,17 @@ Taste loslassen = abbrechen, kein Pfeil weg. Ohne Zielen macht die linke Taste m
 | Spann- und Schuss-Animation | `DT_AshAnimations_Player`, Zeilen `Ash_Bogen_Spannen`, `Ash_Bogen_Schuss_St`, `Ash_Bogen_Schuss_Cr` | Kopien ohne ESRPG-Marken (`Bow_St_Spannen_Ash_MH`, `Bow_St_Shoot_Light_Ash_MH`) – die alten Kopien mit Marken hätten einen zweiten ESRPG-Pfeil ausgelöst |
 | Pfeil-Bruch, liegen bleiben | `BP_AshPfeil` (erbt von `BP_AshArrowProjectile`) → BreakChanceWorld 0,10 / BreakChanceCharacter 0,25 / StuckLifetime 600 | |
 
+**Runde 2 (Bewegungen mit Bogen):**
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| Bogen-Schlag (Linksklick ohne Zielen) | `AC_AshKampf` Rollen 11–15 = B1–B5; Werte in `Tools/kampf_setup.py`: `SCHLAG_RATE_BOGEN` 1,3, `WEITER_AB_BOGEN` 0,40, `ABBRUCH_AB_BOGEN` 0,45, `FAKTOR["B"]` 0,4, `AUSDAUER["B"]` 6, `SCHRITT_CM["B"]` 40 → Claude: `kampf_setup.py zeilen marken werte` | Zeilen heißen `Faust_B1..B5` (Muster des Faustkampfs) |
+| Ausweichen mit Bogen | `AC_AshDodge` → **BogenAnims / BogenAnimsCr**; Weg/Zeitfenster `AUSWEICH_WEG` (150/120 cm), `AUSWEICH_FENSTER` in `bogen_setup.py` → `bogen_setup.py ausweichen` | hinten/links/rechts Bogen-Kopien mit eingerechnetem Wurzelweg, vorn normale Rolle |
+| Treffer mit Bogen | `BP_AshPlayerCharacter` → **BogenTreffer / BogenTrefferCr** (Reihenfolge vorn, hinten, links, rechts) → `bogen_setup.py treffer` | Funktion `AshSetHitReaction` |
+| Tod mit Bogen | `BP_AshPlayerCharacter` → **BogenTod / BogenTodCr**, **AshTodNormal**; Fallrichtung `TOD_FALL` in `bogen_setup.py` | `AshHealthZero` setzt vor dem Tod ESRPGs `DeathDefaultAnim` |
+| Drehen auf der Stelle | `AC_AshKampf` → **BogenDrehZeilen / BogenDrehLaenge**, Grenze **DrehAb** (60°, gilt auch für die Faust) → `bogen_setup.py drehen` | im Stand Dreh-Schritte, in Bewegung direkt zur Kamera |
+| Leerlauf-Varianten | `AC_AshBogen` → **LeerlaufZeilen**, **LeerlaufVon/Bis** (8/12 s) → `bogen_setup.py werte` | Bow_Patrol_Act_Idle02..05 im Oberkörper |
+| Sprung | `ABP_AshFigur` → `AshBogenUpdate` (in der Luft Bogen-Oberkörper + normale Sprung-Beine) | |
+
 **Animationen:** alle aus `Vendor/Bow_MocapAnimPack`, umgerechnet nach `Content/Ash/Characters/Animations/Bewegung/MH/Bogen/*_MH`
 (Übersicht `docs/reference/bogen-dateien.md`).
