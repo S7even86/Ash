@@ -351,13 +351,15 @@ def teil_werte():
         print(TAG, f"werte: {name} Stamm Mitte {mx:.0f}/{my:.0f} cm, Halbmesser {rad:.0f} cm")
         # Fix-Runde 2: astloser liegender Stamm (StammLog) – gleiche Länge/Lage wie die Kapsel; dann verschwindet der ganze Baum (alle Plätze)
         log = next((v for k, v in LOGS.items() if name.startswith(k)), None)
-        c.set_editor_property("StammLiegendMesh", unreal.load_asset(log) if log else None)
         if log:
+            # erst rechnen, dann setzen: nie ein Stamm-Modell ohne Stücke (dann wäre mit allen Plätzen in KroneSlots der Baum ganz weg)
             teile = liegend_teile(unreal.load_asset(log), VORGABEN["KerbeHoehe"], mesh.get_bounding_box().max.z, mx, my, rad)
             c.set_editor_property("StammLiegendTeile", teile)
+            c.set_editor_property("StammLiegendMesh", unreal.load_asset(log))
             c.set_editor_property("KroneSlots", list(range(len(mesh.static_materials))))
             print(TAG, f"werte: {name} liegend {log.split('/')[-1]} × {len(teile)} Stücke (Maßstab erstes Stück {teile[0].scale3d.x:.2f}/{teile[0].scale3d.y:.2f}/{teile[0].scale3d.z:.2f}), ausgeblendet alle {len(mesh.static_materials)} Plätze")
         else:
+            c.set_editor_property("StammLiegendMesh", None)
             c.set_editor_property("StammLiegendTeile", [])
         # Task 3: Stücke, Haltbarkeit je Stück, Grund-Holzschaden (Steinbeil) für den Beil-Faktor, Stück-Beute = Treffer-Zeile mit _Stueck
         for n, v in ZERLEGEN_VORGABEN.items():
@@ -566,10 +568,15 @@ def teil_speicher_basis():
 # „Bark“ bzw. „Tileable“; bei Kiefer/Tanne (Brushify) hängen die Äste an der Rinde. Diese Bäume zeigen beim Aufschlag statt des Modells
 # einen astlosen Stamm aus mehreren Stücken eines Stamm-Modells (StammLog). Fichte (PN): Äste auf eigenem Platz -> kein Tausch.
 MAE_LOGS = "/Game/Vendor/MAEOakForest/Meshes/Environments/Logs/"
-LOGS = {"BP_AshTree_Oak": MAE_LOGS + "SM_Oak_Log_d", "BP_AshTree_Beech": MGE3D + "MossyLog/SM_MossyLog",
-        "BP_AshTree_Fir": MGE3D + "FallenFirTree/SM_FallenFirTree", "BP_AshTree_Pine": MGE3D + "FallenPineTree/SM_FallenPineTree"}
+# S7even 17.10. nach dem Vergleichsbild (beech-log-vergleich.png): Buche = glatter Kirschstamm (Nr. 4), Kiefer/Tanne = Eichen-Stamm (Nr. 2);
+# MossyLog (Wurzelteller, Zweige) und FallenFir/PineTree (ganze umgestürzte Bäume mit Gabeln) waren als Kette unbrauchbar
+LOGS = {"BP_AshTree_Oak": MAE_LOGS + "SM_Oak_Log_d",
+        "BP_AshTree_Beech": "/Game/Vendor/BlackCherryBrokenTrunks01/2_Low/Static_Meshes/SM_BlackCherryBrokenTrunk01_LOW",
+        "BP_AshTree_Fir": MAE_LOGS + "SM_Oak_Log_d", "BP_AshTree_Pine": MAE_LOGS + "SM_Oak_Log_d"}
 LOG_UEBERLAPP = 0.04     # Stücke greifen je Ende 4 % ineinander (keine Fuge)
 LOG_VERJUENGUNG = 0.35   # Spitze 35 % dünner als der Stammfuß (Fuß = StammRadius = Kapsel)
+LOG_STRECK_MAX = 1.15    # ein Stück höchstens 15 % länger als das Stamm-Modell, sonst ein Stück mehr (Review Fix-Runde 2: Tanne 1,5-fach)
+_LOG_QUER = {}           # Querschnitt je Stamm-Modell nur einmal rechnen
 
 
 def log_drehung(achse, roll):
@@ -614,9 +621,13 @@ def liegend_teile(log, unten, oben, mx, my, rad):
     achse = 0 if ext[0] >= ext[1] else 1
     la = ext[achse]
     mitte_l = ((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2)[achse]
-    quer_mitte, r_log = log_querschnitt(log, achse, mitte_l)
+    if log.get_path_name() not in _LOG_QUER:
+        _LOG_QUER[log.get_path_name()] = log_querschnitt(log, achse, mitte_l)
+    quer_mitte, r_log = _LOG_QUER[log.get_path_name()]
     laenge = oben - unten
     n = max(1, round(laenge / la))
+    if laenge / (n * la) > LOG_STRECK_MAX:
+        n += 1
     schritt = laenge / n
     zen = [0.0, 0.0, 0.0]
     zen[achse] = mitte_l
@@ -654,7 +665,7 @@ def teil_liegend_basis():
         lv, wind = vorlage("StammLog"), vorlage("StaticMesh").get_editor_property("world_position_offset_disable_distance")
         lv.modify()
         lv.set_editor_property("visible", False)
-        lv.set_collision_profile_name("NoCollision")
+        lv.set_collision_profile_name("NoCollision")   # nur Vorsicht: hielt in der Prüfung nicht, AshStammLiegend schaltet zur Laufzeit ab
         lv.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
         lv.set_editor_property("world_position_offset_disable_distance", wind)
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)

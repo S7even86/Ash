@@ -1734,7 +1734,7 @@ Aussehen der Kerbe: Material `Content/Ash/Items/Resources/Baum/M_AshKerbe` (Inst
 | `FallBreite` | Ash\|Baum | Breite des Fallbereichs links und rechts vom Stamm | 150 cm |
 | `UmwerfKraft` | Ash\|Baum | so stark wird man weggeschleudert | 600 |
 | `KnarzTon` | Ash\|Baum | Ton vor dem Fall (Platzhalter `A_Creak_01_Cue`) | `A_Creak_01_Cue` |
-| `KroneSlots` | Ash\|Baum | Material-Plätze der Krone, die beim Aufschlag verschwinden. **Nicht von Hand:** `werte` sucht sie über den Material-Namen (Blätter, leaf, branch, TwoSided, Decoration, Impostor …) | je Modell |
+| `KroneSlots` | Ash\|Baum | Material-Plätze der Krone, die beim Aufschlag verschwinden. **Nicht von Hand:** `werte` sucht sie über den Material-Namen (Blätter, leaf, branch, TwoSided, Decoration, Impostor …); bei Arten mit astlosem Stamm (§46.3a) stehen hier **alle** Plätze | je Modell |
 | `StammRadius`, `StammMitte` | Ash\|Baum | Dicke und Lage des Stamms für die Kollision des liegenden Stamms (Bauteil `StammKollision`, eine Kapsel vom Stammfuß bis zur Spitze; das Baummodell selbst hat liegend keine Kollision, damit die ausgeblendete Krone keine unsichtbare Wand ist). **Nicht von Hand:** `werte` misst den Stamm 80 cm über der Kerbe (mindestens 10 cm) | je Modell |
 
 Der Baum kippt immer vom Spieler weg, der den letzten Hieb setzt.
@@ -1753,6 +1753,38 @@ Der Baum kippt immer vom Spieler weg, der den letzten Hieb setzt.
 z. B. `Ash_Wood_Oak:1:2-3` = immer 2 bis 3 Hartholz). Danach bei Claude `Tools/ash_tables/apply_loot.py` laufen lassen – es schreibt die
 Zeilen in ESRPGs Tabelle `DT_LootLists`. Heute (Holzgruppen, Kapitel Ressourcen §8): Eiche und **Buche → Hartholz** (`Ash_Wood_Oak`, die Buche hat eigene `Ash_Tree_Beech_*`-Zeilen),
 Fichte, Kiefer, Tanne → **Weichholz** (`Component_Wood`). Die internen Zeilennamen bleiben, nur die Anzeigenamen wurden geändert.
+
+### 46.3a Liegender Stamm ohne Äste (17.10., S7even: „Äste weg“)
+
+Bei Eiche, Buche, Kiefer und Tanne hängen die Äste am selben Rinden-Material wie der obere Stamm – Ausblenden allein ließe kahle Äste liegen.
+Diese Arten zeigen beim Aufschlag (unter Staub und Blätterwolke) und beim Laden/Spätbeitritt statt des Baums einen **astlosen Stamm** aus
+mehreren Stücken eines Stamm-Modells (Bauteil **StammLog** am Baum, Kind von `Stamm`, ohne Kollision – fest ist nur die Kapsel
+`StammKollision`). Die Stücke liegen genau wie die Kapsel: von der Kerbe bis zur Baumspitze, durch die Stammmitte. Die Fichte hat ihre Äste auf
+einem eigenen Material und zeigt weiter ihren eigenen Stamm.
+
+| Wert | Wo | Bedeutung | Standard |
+|---|---|---|---|
+| `StammLiegendMesh` | Ash\|Baum, je Baum-BP | Stamm-Modell des liegenden Stamms (leer = Baum-Modell ohne Krone wie bisher). **Nicht von Hand:** `werte` setzt es aus der Tabelle `LOGS` | je Art |
+| `StammLiegendTeile` | Ash\|Baum, je Baum-BP | Lage, Drehung, Größe jedes Stücks. **Nicht von Hand:** `werte` rechnet sie | je Baum |
+| `LOGS` | `Tools/baum_setup.py` | Stamm-Modell je Art (Anfang des Baum-BP-Namens → Modell); nur für Arten, deren Äste am Rinden-Material hängen | Tabelle unten |
+| `LOG_UEBERLAPP` | `Tools/baum_setup.py` | so weit greifen die Stücke an jedem Ende ineinander (keine Fuge) | 0,04 (4 %) |
+| `LOG_VERJUENGUNG` | `Tools/baum_setup.py` | so viel dünner ist das letzte Stück als der Fuß; die Dicke am Fuß ist `StammRadius` (= Kapsel) | 0,35 (35 %) |
+| `LOG_STRECK_MAX` | `Tools/baum_setup.py` | ein Stück darf höchstens so viel länger sein als das Stamm-Modell, sonst kommt ein Stück dazu | 1,15 |
+
+| Art (Baum-BP beginnt mit) | Stamm-Modell (`LOGS`) | Stücke je Baum |
+|---|---|---|
+| Eiche (`BP_AshTree_Oak`) | `Vendor/MAEOakForest/Meshes/Environments/Logs/SM_Oak_Log_d` (gerade, grobe Rinde) | 8–13 |
+| Buche (`BP_AshTree_Beech`) | `Vendor/BlackCherryBrokenTrunks01/2_Low/Static_Meshes/SM_BlackCherryBrokenTrunk01_LOW` (glatt, gerade) | 12 / 7 / 7 / 4 |
+| Tanne (`BP_AshTree_Fir`) | `SM_Oak_Log_d` | 3 / 4 / 2 |
+| Kiefer (`BP_AshTree_Pine`) | `SM_Oak_Log_d` | 5 / 3 / 3 |
+| Fichte (alle) | keins – eigener Stamm, Äste auf eigenem Material | – |
+
+Gewählt von S7even am 17.10. nach dem Vergleichsbild (`.superpowers/sdd/2026-10-16-baeume-faellen/beech-log-vergleich.png`). Nicht geeignet
+waren: `SM_MossyLog` (Wurzelteller, lange Zweige), `SM_Mossy_Log_a` (krumm, Lücken), `SM_FallenFirTree`/`SM_FallenPineTree` (ganze
+umgestürzte Bäume mit Gabeln und Wurzeln).
+
+Ändern: Zahlen bzw. Tabelle in `Tools/baum_setup.py`, dann bei Claude `baum_setup.py werte` + `speichern`. Wie dick ein Stamm-Modell wirklich ist,
+misst `werte` selbst in der Mitte des Modells (Wurzelteller und Moos an den Enden zählen nicht).
 
 ### 46.4 Nachwachsen und Verrotten
 
@@ -1803,8 +1835,10 @@ wieder (z. B. nach neuem Herunterladen des Packs). Die 8K-Quelle bleibt; zurück
    `FullDestructLootHandle` auf die neuen Zeilen stellen. `StueckLootHandle` setzt `werte` selbst.
 4. Für den Wald: Foliage-Typ und Tausch-Teil über `Tools/setup_foliage_resources.py` anlegen (`FT_AshTree_<Art>` + `BP_AshInstanced_<Art>`,
    gleiches Modell wie `DefaultMesh`; Eintrag in `PLAN` im Skript, dann Teil `baeume`). Dichte, Wind und Ausblenden setzt der Teil selbst (§46.7).
-5. Bei Claude `baum_setup.py werte` und `baum_setup.py speichern` laufen lassen (Leben nach Größe, Krone, Zeiten).
-6. Prüfen: `setup_foliage_resources.py pruefen` (nur lesen) – meldet `PASSED`, wenn jeder Foliage-Typ dasselbe Modell wie sein Baum-BP hat.
+5. Liegen die Äste der neuen Art auf demselben Material wie der Stamm (Probe: Claude schaut die Material-Plätze an), in `LOGS` in
+   `baum_setup.py` ein Stamm-Modell für sie eintragen (§46.3a) – sonst bleiben am liegenden Stamm kahle Äste.
+6. Bei Claude `baum_setup.py werte` und `baum_setup.py speichern` laufen lassen (Leben nach Größe, Krone, astloser Stamm, Zeiten).
+7. Prüfen: `setup_foliage_resources.py pruefen` (nur lesen) – meldet `PASSED`, wenn jeder Foliage-Typ dasselbe Modell wie sein Baum-BP hat.
 
 ### 46.7 Wald-Foliage: Dichte, Wind, Ausblenden (S7even 16.10. nach dem Waldtest)
 
@@ -1833,8 +1867,9 @@ den Tausch, wenn ESRPG die gemalte Instanz gegen den Baum-BP austauscht):
 Buche (`Beech_04`, 7,6 m) und die kleinen Brushify-Bäume `Pine_02/03`, `Fir_01/03`.
 Hinweis zum Ausblenden: Die Baum-Materialien haben keinen Ausblend-Knoten (*PerInstanceFadeAmount*), deshalb verschwindet ein junger Baum bei
 200 m auf einmal statt weich. Bei einem 5 m kleinen Bäumchen in 200 m Entfernung fällt das kaum auf.
-Die Wind-Grenze 15 m steht zusätzlich an den Bauteilen `StaticMesh` und `Stamm` jedes Baum-BP (Bauteil anklicken → Suchwort wie oben), damit
-ein ausgetauschter Baum genauso aussieht wie die gemalte Instanz.
+Die Wind-Grenze 15 m steht zusätzlich an den Bauteilen `StaticMesh`, `Stamm` und `StammLog` jedes Baum-BP (Bauteil anklicken → Suchwort wie oben),
+damit ein ausgetauschter Baum genauso aussieht wie die gemalte Instanz. Der Teil `wind` erwartet alle drei Bauteile; fehlt `StammLog` an einem
+Baum-BP, bricht er ab → vorher `baum_setup.py liegend_basis` laufen lassen.
 **Ändern:** Zahlen oben im Skript `Tools/setup_foliage_resources.py` (`DICHTE_BASIS`, `DICHTE_ANTEIL`, `WIND_BIS_CM`, `JUNG_AUSBLENDEN_CM`),
 dann bei Claude Teil `baeume` laufen lassen (nur Wind/Dichte/Ausblenden neu setzen: Teil `wind`) – oder im Foliage-Typ von Hand (dann beim nächsten Lauf wieder überschrieben).
 Schon gemalte Bäume auf einer Karte übernehmen Modell und Einstellungen, wenn die Karte geöffnet wird; danach die Karte speichern.
