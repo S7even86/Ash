@@ -4,26 +4,28 @@ Hier steht, wo das Spiel gerade steht und was offen ist. Es ist die **einzige** 
 
 **Pflege-Regeln**
 - Jeder Chat trägt am Ende ein, was fertig wurde, was neu offen ist und was auf S7even wartet. Kurz: eine Zeile pro Punkt, dazu ein Verweis.
-- Erledigtes von „Offen“ nach „Fertig“ verschieben, nicht doppelt führen.
-- Gleichzeitig höchstens ein Bau-Strang und ein Test-Strang. Neue Ideen kommen nach `brainstorming/`, nicht hierher.
+- Erledigtes von „Offen“ nach „Fertig“ verschieben, nicht doppelt führen. Unter „Fertig“ bleiben nur die letzten 14 Tage, aufgeräumt wird beim Abschluss jedes Kapitels.
+- Arbeitsweise seit 17.10. ([Entscheidung 0010](decisions/0010-arbeitsweise-kapitel.md)): Kapitel zuerst, ein Kapitel baut im Editor, eins bereitet ohne Editor vor, kein neues Bau-Kapitel ohne Handtest des vorigen, ein Chat pro Kapitel. Neue Ideen kommen nach `brainstorming/`, nicht hierher.
 - Letzte Pflege: 17.10.2026 (Zusammenführung aus den alten Stand-Dateien, siehe ganz unten).
 
-## Reihenfolge bis zum Slice
+## Kapitel-Reihenfolge (S7even 17.10.)
 
-| Schritt | Inhalt | Stand |
+| Nr. | Kapitel | Stand |
 |---|---|---|
-| A | Sichern, Arbeitsbaum sortieren | großteils erledigt |
-| B | Testkarte `L_AshTests` umbauen | erledigt |
-| C | Abnahme-Runde (Woche 6, Kampf, Crafting, Wasser, Interface) | bis auf Block 8 durch (10.10.) |
-| D | Gegenstands-BPs | fertig, zusammengeführt 10.10. |
-| E | Pakete 7c, 7d, 7e, 8 | 7c–7e fertig (11.10.); Paket 8 Bauen/Speichern offen |
-| F | Animations-Kapitel und eigene Figuren | läuft: Bewegung + Faustkampf fertig (15.10.), Bogen läuft |
-| G | Pakete 9–12 mit Interface-Resten | – |
-| H | Tal komplett neu, Kapitel Ressourcen | Holz/Bäume und Pflanzen gebaut (17.10., Handtests offen); Stein/Erz, Kadaver offen |
-| I | Wetter-Zwischenlösung, Politur (Paket 14), Freundes-Test (Paket 15) | – |
-| nach Slice | Himmel und Wetter neu | Fragerunde ausgewertet |
+| 1 | Bogen abschließen (Handtest, Runde 4: Feuer-/Giftpfeile) | baut, Handtest offen |
+| 2 | Schwert-Kampf auf Faust-Niveau (erster Lauf des Skills neue-waffe-werkzeug) | bereitet vor (Fragerunde ohne Editor) |
+| 3 | Rohstoffe Stein/Erz und Kadaver | – |
+| 4 | Werkzeuge Teil 2 (Scharfer Stein, Hämmer, Schaufel, Feldhacke, Gießkanne, Angel, Zünder) | – |
+| 5 | Ernte-Animationen Axt/Spitzhacke | – |
+| 6 | Bauen und Speichern (altes Paket 8) | – |
+| 7 | Ausdauer-Management + Haltung „müde“ | – |
+| 8 | Kapitel Schaden (alle Werte an einer Stelle) | – |
+| 9 | Klettern und Überspringen | – |
+| 10 | Eigene Figuren / MetaHuman-Stufen, danach Gegner-KI | – |
+| danach | Slice zusammensetzen: Pakete 9–12, Tal neu, Wetter-Zwischenlösung, Politur, Freundes-Test; nach dem Slice Himmel und Wetter | – |
 
-Quelle der Reihenfolge: [Roadmap 08.10.](analysis/2026-10-08-gesamtueberblick-roadmap.md) §4, freigegeben von S7even.
+Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/archiv/` (S7even 17.10., kein Chat aktiv).
+Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Block 8, Gegenstands-BPs, Pakete 7c–7e. Alte Roadmap: [08.10.](analysis/2026-10-08-gesamtueberblick-roadmap.md)
 
 ## Läuft gerade
 
@@ -73,7 +75,7 @@ Quelle der Reihenfolge: [Roadmap 08.10.](analysis/2026-10-08-gesamtueberblick-ro
 - **Fab-Sale (endet 17.10. 23 Uhr):** Kauf-Vorschläge Ressourcen prüfen – Esche (Dekogon Ash Trees 31,20 €), Erzadern-Materialien (8,90 €), Shatter Stone als Bruchstufen-Vorlage (22,28 €), MAE Beech Forest (31,20 €). → [Sichtung](analysis/2026-10-16-ressourcen-sichtung.md) §7.3 (Chat „Ressourcen bearbeiten (fork)“)
 - Launcher: „Megascans: Chopped Wood“ und „Nordic Coast“ kamen nicht im Lager an – noch einmal hinzufügen oder streichen? Iceland lädt noch, danach kurzer Kartenlauf mit geschlossenem Ash. (Chat „Ressourcen bearbeiten (fork)“)
 
-## Nächste Schritte (vorgemerkt)
+## Vorgemerkte Einzelpunkte (zu den Kapiteln oben)
 
 1. Ernte-Animationen für Axt und Spitzhacke (empfohlen) → [Abschluss 15.10.](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md) §5
 2. Klettern und Überspringen (GASP-Traversal, Ausstieg aus dem Wasser) → [Runde B](superpowers/plans/2026-10-15-bewegung-runde-b.md) §9

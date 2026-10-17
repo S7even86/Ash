@@ -1,3 +1,5 @@
+> **Ersetzt durch [docs/STAND.md](../STAND.md) (17.10.2026).** Nur noch Verlauf, hier nichts mehr eintragen.
+
 # Gesamt-Roadmap Ash (erstellt 08.10.2026, aktualisiert 10.10.2026 nachts)
 
 **Status:** Reihenfolge A–I freigegeben von S7even am 08.10. (Testkarten-Umbau als Schritt B, Tal als Schritt H). Seitdem ergänzt um

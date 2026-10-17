@@ -1,3 +1,5 @@
+> **Ersetzt durch [docs/STAND.md](../STAND.md) (17.10.2026).** Nur noch Verlauf, hier nichts mehr eintragen.
+
 # Offene Punkte – Stand 1. Oktober 2026, abends
 
 Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder testen musst, dann bekannte Lücken.

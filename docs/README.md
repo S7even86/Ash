@@ -9,7 +9,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | `konzept/` | Spielkonzept V1 (md + docx) | Grundsatzfragen zum Spiel |
 | `superpowers/specs/` | Entwürfe je Kapitel (`*-design.md`) | bevor ein Kapitel gebaut oder geändert wird |
 | `superpowers/plans/` | Umsetzungspläne je Paket/Kapitel | beim Bauen eines Pakets; viele sind fertig |
-| `decisions/` | feste Entscheidungen 0001–0009 | wenn eine Grundsatzfrage schon entschieden sein könnte |
+| `decisions/` | feste Entscheidungen 0001–0010 | wenn eine Grundsatzfrage schon entschieden sein könnte |
 | `proposals/` | Interface-Vorgaben (HUD, Fenster, Fassung 2), Content-Struktur, Crafting-Seiten | beim Bau von Oberfläche und Crafting |
 | `anleitungen/` | Editor-Anleitung (wo man was einstellt), Rückweg zur Sicherung 15.10. | Bedienfragen im Editor |
 | `reference/` | Nachschlagewerke: ESRPG, Lizenzen, Mesh-Quellen, Sichtungen, Einbau-Notizen | Fakten zu Paketen, Assets, Fremdsystemen |
@@ -18,7 +18,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | `brainstorming/` | erste Ideensammlung 28.09. | selten |
 | `fab-library/` | Exporte der eigenen Fab-Bibliothek (CSV/JSON) | prüfen, was gekauft ist |
 | `concept-art/` | Konzeptbilder | Optik |
-| `roadmap/` | Roadmap 02.10. (docx) | Gesamtablauf, inzwischen veraltet |
+| `roadmap/` | Roadmap 02.10. (docx), veraltet; aktuelle Reihenfolge in `STAND.md` | selten |
 
 ## Lebende Dokumente (werden laufend gepflegt)
 

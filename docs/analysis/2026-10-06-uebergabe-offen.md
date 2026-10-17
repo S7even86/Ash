@@ -1,3 +1,5 @@
+> **Ersetzt durch [docs/STAND.md](../STAND.md) (17.10.2026).** Nur noch Verlauf, hier nichts mehr eintragen.
+
 # Übergabe an den Chat „Offen“ – Crafting, Wasser und Rest-Chats
 
 Stand: 06.10.2026, ca. 23:00 Ortszeit (gegen Git, Ash.log, Seiten-Datenbanken und Memory geprüft). Geschrieben vom Chat „Level-Ressourcen und Gestaltung“ (Crafting + Wasser).

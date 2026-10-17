@@ -1,3 +1,5 @@
+> **Ersetzt durch [docs/STAND.md](../STAND.md) (17.10.2026).** Nur noch Verlauf, hier nichts mehr eintragen.
+
 # Animations-Kapitel – Stand 11.10.2026
 
 S7even 11.10.: „lass uns zuerst animation machen“ – das Kapitel kommt **vor** Paket 8. Heute: GASP-Probe, Bestandsaufnahme

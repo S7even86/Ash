@@ -1,3 +1,5 @@
+> **Ersetzt durch [docs/STAND.md](../STAND.md) (17.10.2026).** Nur noch Verlauf, hier nichts mehr eintragen.
+
 # Offene Punkte gesamt – Stand 06.10.2026 nachts
 
 > **Abgelöst am 09.10.:** Reihenfolge und offene Punkte stehen jetzt in `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md` (Roadmap A–I), die offenen Handtests auf der gemeinsamen Abnahme-Seite (Schritt C). Tal-Punkte ruhen bis zum Tal-Neubau (Schritt H). Diese Liste bleibt als Nachschlagewerk.
