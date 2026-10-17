@@ -2,6 +2,8 @@
 Freischalt-Art, Berufs-Erfahrung, Qualität und Liste. Quelle: docs/analysis/crafting-gruppen.json (von S7even am 05.10.
 durchgegangen) + die Regeln hier. Ändert keine Spieltabellen (das macht Tools/ash_tables/apply_recipe_info.py).
 Aufruf: python Tools/build_recipe_info.py   danach: python Tools/check_recipe_info.py
+Gefahrlos prüfen: python Tools/build_recipe_info.py --pruefen   schreibt nichts, zeigt die Unterschiede zur Datei (Rückgabe 1 = anders).
+Nie Zeilen von Hand in ash_recipe_info.csv eintragen: der nächste Lauf streicht sie. Neue Rezepte gehören in ash_recipe_extra.csv.
 
 Neue Rezepte (Task 10) und geänderte Listen kommen aus Tools/ash_tables/ash_recipe_extra.csv (Row,Group,List): unbekannte Rezepte
 werden ihrer Gruppe angehängt und bekommen deren Regeln (GROUP/ONE), die Liste kommt aus der Extra-Datei. Der Tabellen-Export
@@ -11,8 +13,11 @@ von damals – heute stehen in DT_CraftingLists nur noch Start-Rezepte. export_t
 Freischalt-Arten: Start = steht in der Liste, kann jeder · Beruf = lernt man mit der Berufsstufe · Fund = nur über Bauplan ·
 Raus = wird nirgends angeboten · Fest = gehört zu keiner Liste und bleibt unberührt (Baukosten Modular_*, ESRPG-Quests)."""
 import csv
+import difflib
+import io
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 groups = json.load(open(os.path.join(ROOT, "docs/analysis/crafting-gruppen.json"), encoding="utf-8"))
@@ -90,7 +95,12 @@ ONE = {
     "Workbench_Cloth": (1, "", "Raus", 0),
     # g30: Forschungstisch vorerst raus; Schriftrolle/Buch bleiben in ihrer Liste
     "Workbench_ResearchTable": (3, "", "Raus", 0),
+    # g02 (07.10.): Bauplan-Rad raus – Hausteile stellt man als Gegenstände her (Tools/gen_build_items.py)
+    "Character_BuildingPlan": (1, "", "Raus", 0),
 }
+# Hausteile als Gegenstände (S7even 07.10., Tools/gen_build_items.py), Rezepte Ash_Recipe_Build_*: Holzteile frei an Figur und
+# Werkbank, Steinteile Holz 2 an der Werkbank; wenig Erfahrung je Teil, weil man viele baut. Fünfter Wert = Erfahrung statt der Regel.
+BUILD = {"g04": (1, "Holz", "Start", 1, 2.0), "g06": (2, "Holz", "Beruf", 2, 10.0)}
 
 # Extra-Rezepte (Task 10): neue Rezepte an ihre Gruppe hängen, Liste aus der Extra-Datei (auch für bekannte Rezepte)
 known = {r["name"] for g in groups for r in g["rezepte"]}
@@ -103,13 +113,13 @@ rows = []
 for g in groups:
     for r in g["rezepte"]:
         n = r["name"]
-        tier, prof, unlock, lvl = ONE.get(n, GROUP[g["id"]])
+        tier, prof, unlock, lvl, *fix_xp = ONE.get(n) or (BUILD[g["id"]] if n.startswith("Ash_Recipe_Build_") else GROUP[g["id"]])
         lst = "/".join(lists.get(n, []))
         if not lst and unlock in ("Start", "Beruf", "Fund"):
             unlock, lvl = "Fest", 0                  # steht in keiner Liste (Baukosten, Quest-Rezepte): bleibt unberührt
         if unlock in ("Raus", "Fest"):
             lvl = 0
-        xp = 0.0 if not prof or unlock in ("Raus", "Fest") else (5.0 if unlock == "Start" else 10.0 * tier)
+        xp = fix_xp[0] if fix_xp else 0.0 if not prof or unlock in ("Raus", "Fest") else (5.0 if unlock == "Start" else 10.0 * tier)
         rows.append({"Row": n, "Tier": tier, "Profession": prof if unlock != "Raus" else "", "ProfessionLevel": lvl, "Unlock": unlock,
                      "ProfessionXP": xp, "Quality": "Einfach", "List": "" if unlock == "Raus" else lst, "Group": g["id"]})
 # Qualität (Entscheidung 05.10.): je Rezept aus ash_quality.csv „gut“ (Beruf, eine Stufe über dem einfachen, mindestens 2,
@@ -145,8 +155,14 @@ for q in csv.DictReader(open(os.path.join(ROOT, "Tools/ash_tables/ash_quality.cs
                      ProfessionXP=xp * 1.5, Quality="Gut"))
     rows.append(dict(b, Row=b["Row"] + "_Meister", ProfessionLevel=0, Unlock="Fund", ProfessionXP=xp * 2.0, Quality="Meister"))
 path = os.path.join(ROOT, "Tools/ash_tables/ash_recipe_info.csv")
-with open(path, "w", encoding="utf-8", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-    w.writeheader()
-    w.writerows(rows)
+buf = io.StringIO()
+w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator="\n")
+w.writeheader()
+w.writerows(rows)
+if "--pruefen" in sys.argv:
+    old = open(path, encoding="utf-8", newline="").read()
+    diff = list(difflib.unified_diff(old.splitlines(), buf.getvalue().splitlines(), "Datei", "Werkzeug", lineterm="", n=0))
+    print("\n".join(diff) or f"gleich: {len(rows)} Zeilen wie {path}")
+    sys.exit(1 if diff else 0)
+open(path, "w", encoding="utf-8", newline="").write(buf.getvalue())
 print(f"{len(rows)} Zeilen -> {path}")
