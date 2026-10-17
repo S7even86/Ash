@@ -71,6 +71,8 @@ Play-Prüfungen sammeln/verderben/nachwachsen (eine Prüfung je Sammelart).
 `Tools/setup_foliage_resources.py`), Beute in `ash_loot_slice.csv`, Gegenstände in `ash_items_slice.csv`, Änderungen an ESRPG-Tabellen in
 `docs/esrpg-changes.md`. Keine Megaplants im Slice.
 
+**Waffen-Chat, Nachtrag 17.10. morgens:** Editor ist frei. Gewünscht zusätzlich (nicht fest): eine **Pflanzenfaser als Ersatz-Bogensehne** (heute nur `Ash_Sinew` vom Wolf) – Vorschlag: gedrehte Schnur aus Brennnessel- oder Flachsfaser an der Werkbank; Eschenholz für Bögen/Schäfte passt zur Holzgruppe Eschenholz (Baum kommt später). Nicht anfassen: Bogen-Assets (AC_AshBogen, AC_AshKampf, AC_AshDodge, BP_AshPfeil*, BP_AshPlayerCharacter, ABP_AshFigur, Bogen-Zeilen in DT_AshAnimations_Player, Bewegung/MH/Bogen), seine Skripte und Prüfflächen (um x≈600/y≈−900 und x≈5100–5750/y≈−1400…−600); L_AshTests nie aus Skripten speichern (ungespeicherte Änderungen von S7even).
+
 **Editor-Absprache:** Bauen erst nach „frei“ vom Waffen-Chat; Play nur nach Ankündigung; `L_AshTests` nur im Bereich „Wald“ ändern.
 
 ## 5. Fragen an S7even (einzeln)
