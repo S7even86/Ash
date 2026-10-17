@@ -16,6 +16,14 @@
 #   mocap     S7even 17.10.: Bogen-Bewegung voll aus dem Mocap-Paket, keine Mischungen, Tempo wie Mocap – misst die Wurzel-Tempi der
 #             MH-Kopien und setzt Mischraum-Proben (BS_AshBogen_St/Cr), Richtungs-Tempi an der Figur, Leerlauf-Zeilen (ganzer Körper) und
 #             Sprung-Kopien ohne Wurzelweg mit Zeilen für Flug, Fallen und Landung
+#   bogen_export  Task 12: die vier Bogen-Modelle als FBX nach Ash/Saved/BogenRig (für Tools/blender/bogen_rig.py)
+#   bogen_import  Task 12: SK_<Bogen>.fbx aus Tools/blender/bogen_rig.py als Skelett-Modelle SK_AshBow_<Bogen> (gemeinsames Skelett
+#                 SKEL_AshBogen in /Game/Ash/Items), Materialien vom statischen Modell
+#   biegen_knoten Task 12: Transform-Knoten in ABP_AshBogenBiegen (Knochen, Modi) + Biege-Winkel ARM_GRAD
+#   bogen_einbau  Task 12: Bauteil AshBogenSK (Skelett-Bogen + ABP_AshBogenBiegen) in die vier Bogen-BPs, gleiche Lage wie AshMesh,
+#                 AshMesh ausgeblendet (bleibt für Halterung/Vorschau-Bilder)
+#   koecher   Task 12: Sockel AshHalter_R_Koecher am Körper (Start-Lage; --neu setzt S7evens Ausrichtung zurück), Bauteile AshKoecher +
+#             AshKoecherPfeile an BP_AshPlayerCharacter, PfeilModelle (Drop-Modell je Pfeilart aus DT_Items) + KoecherLagen in AC_AshBogen
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -562,6 +570,271 @@ if PART == "mocap":
     bp.modify()
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     print(TAG, "mocap Flugzeit", round(flug, 2), out)
+
+BOGEN_MODELLE = {   # Bogen -> (statisches Modell, Ordner für das Skelett-Modell)
+    "Wood": ("/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1", "/Game/Ash/Items"),
+    "Hunter": ("/Game/Ash/Items/HunterBow/SM_AshHunterBow", "/Game/Ash/Items/HunterBow"),
+    "Long": ("/Game/Ash/Items/Longbow/SM_AshLongbow", "/Game/Ash/Items/Longbow"),
+    "Legend": ("/Game/Ash/Items/LegendBow/SM_AshLegendBow", "/Game/Ash/Items/LegendBow"),
+}
+RIG_DIR = "G:/Game/Ash/Saved/BogenRig"
+
+if PART == "bogen_export":
+    os.makedirs(RIG_DIR, exist_ok=True)
+    out = []
+    for name, (sm, _) in BOGEN_MODELLE.items():
+        task = unreal.AssetExportTask()
+        task.set_editor_property("object", unreal.load_asset(sm))
+        task.set_editor_property("filename", f"{RIG_DIR}/{name}.fbx")
+        task.set_editor_property("automated", True)
+        task.set_editor_property("prompt", False)
+        task.set_editor_property("replace_identical", True)
+        task.set_editor_property("exporter", unreal.StaticMeshExporterFBX())
+        ok = unreal.Exporter.run_asset_export_task(task)
+        out.append((name, ok, os.path.getsize(f"{RIG_DIR}/{name}.fbx") if os.path.exists(f"{RIG_DIR}/{name}.fbx") else 0))
+    print(TAG, "bogen_export", out)
+
+SKEL_BOGEN = "/Game/Ash/Items/SKEL_AshBogen"
+
+if PART == "bogen_import":
+    mgr = unreal.InterchangeManager.get_interchange_manager_scripted()
+    skel = unreal.load_asset(SKEL_BOGEN) if eal.does_asset_exist(SKEL_BOGEN) else None
+    out = []
+    neu_import = "neu" in sys.argv[2:]
+    for name, (sm_pfad, ordner) in BOGEN_MODELLE.items():
+        ziel = f"{ordner}/SK_AshBow_{name}"
+        if neu_import and eal.does_asset_exist(ziel):
+            # vorhandenes Asset überschreiben (Verweise bleiben): Datei heißt wie das Asset; Tangenten neu berechnen – ohne waren die Bögen
+            # schwarz (Normal-Map ohne Tangenten, S7even 17.10.: „Farbe stimmt nicht“)
+            import shutil
+            shutil.copyfile(f"{RIG_DIR}/SK_{name}.fbx", f"{RIG_DIR}/SK_AshBow_{name}.fbx")
+            pipe = unreal.InterchangeGenericAssetsPipeline()
+            pipe.get_editor_property("common_skeletal_meshes_and_animations_properties").set_editor_property("skeleton", skel)
+            pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_tangents", True)
+            pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_normals", True)
+            pipe.get_editor_property("mesh_pipeline").set_editor_property("build_nanite", False)
+            pipe.get_editor_property("mesh_pipeline").set_editor_property("create_physics_asset", False)
+            pipe.get_editor_property("material_pipeline").set_editor_property("import_materials", False)
+            pipe.get_editor_property("animation_pipeline").set_editor_property("import_animations", False)
+            params = unreal.ImportAssetParameters()
+            params.is_automated = True
+            params.replace_existing = True
+            params.override_pipelines = [unreal.SoftObjectPath(pipe.get_path_name())]
+            vorher = set(eal.list_assets(ordner, False, False))
+            mgr.import_asset(ordner, unreal.InterchangeManager.create_source_data(f"{RIG_DIR}/SK_AshBow_{name}.fbx"), params)
+            out.append((name, "neu importiert", [a.split("/")[-1] for a in eal.list_assets(ordner, False, False) if a not in vorher]))
+        if not eal.does_asset_exist(ziel):
+            pipe = unreal.InterchangeGenericAssetsPipeline()
+            common = pipe.get_editor_property("common_skeletal_meshes_and_animations_properties")
+            if skel:
+                common.set_editor_property("skeleton", skel)
+            pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_tangents", True)
+            pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_normals", True)
+            pipe.get_editor_property("mesh_pipeline").set_editor_property("build_nanite", False)
+            pipe.get_editor_property("mesh_pipeline").set_editor_property("create_physics_asset", False)
+            pipe.get_editor_property("material_pipeline").set_editor_property("import_materials", False)
+            pipe.get_editor_property("animation_pipeline").set_editor_property("import_animations", False)
+            params = unreal.ImportAssetParameters()
+            params.is_automated = True
+            params.override_pipelines = [unreal.SoftObjectPath(pipe.get_path_name())]
+            vorher = set(eal.list_assets(ordner, False, False))
+            mgr.import_asset(ordner, unreal.InterchangeManager.create_source_data(f"{RIG_DIR}/SK_{name}.fbx"), params)
+            neu_ = [a for a in eal.list_assets(ordner, False, False) if a not in vorher]
+            for a in neu_:
+                obj = unreal.load_asset(a)
+                if isinstance(obj, unreal.SkeletalMesh):
+                    eal.rename_asset(a, ziel)
+                elif isinstance(obj, unreal.Skeleton) and not skel:
+                    eal.rename_asset(a, SKEL_BOGEN)
+                    skel = unreal.load_asset(SKEL_BOGEN)
+            out.append((name, [a.split(".")[0].split("/")[-1] for a in neu_]))
+        skm = unreal.load_asset(ziel)
+        if not skm:
+            fail(f"{ziel} fehlt nach dem Import")
+        # Materialien vom statischen Modell (gleiche Slot-Namen; eingesetzte Sehne nutzt ein vorhandenes Material)
+        sm = unreal.load_asset(sm_pfad)
+        nach_name = {str(m.get_editor_property("material_slot_name")): m.get_editor_property("material_interface") for m in sm.get_editor_property("static_materials")}
+        mats = list(skm.get_editor_property("materials"))
+        for m in mats:
+            slot = str(m.get_editor_property("material_slot_name"))
+            mi = nach_name.get(slot) or next(iter(nach_name.values()))
+            m.set_editor_property("material_interface", mi)
+        skm.set_editor_property("materials", mats)
+        b = skm.get_bounds()
+        eal.save_loaded_asset(skm, only_if_is_dirty=False)
+        out.append((name, "Maße", [round(2 * x) for x in b.box_extent.to_tuple()], "Slots", [str(m.get_editor_property("material_slot_name")) for m in mats],
+                    "Skelett", skm.get_editor_property("skeleton").get_name()))
+    if skel:
+        eal.save_loaded_asset(skel, only_if_is_dirty=False)
+    print(TAG, "bogen_import", out)
+
+ARM_GRAD = (-9.0, -6.0)   # Task 12: Drehung der Wurfarme bei voller Spannung (innerer, äußerer Knochen; Grad; ABP: oben × +1, unten × -1).
+#                           Negativ: in Unreal liegt die Sehne auf -Y (FBX-Rundweg spiegelt Y), so rücken die Spitzen zusammen (Messung 17.10.)
+
+if PART == "biegen_knoten":
+    abp = unreal.load_asset("/Game/Ash/Items/ABP_AshBogenBiegen")
+    unreal.SystemLibrary.collect_garbage()
+    mods = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_ModifyBone) if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()]
+    mods.sort(key=lambda n: int(n.get_name().rsplit("_", 1)[-1]))   # in Anlege-Reihenfolge (add_bogen.mjs biegen: arm_o_1, arm_o_2, arm_u_1, arm_u_2, sehne)
+    if len(mods) != 5:
+        fail(f"ABP_AshBogenBiegen: {len(mods)} Transform-Knoten statt 5 (erst add_bogen.mjs biegen)")
+    for n, bone in zip(mods, ("arm_o_1", "arm_o_2", "arm_u_1", "arm_u_2", "sehne")):
+        node = n.get_editor_property("node")
+        br = node.get_editor_property("bone_to_modify")
+        br.set_editor_property("bone_name", bone)
+        node.set_editor_property("bone_to_modify", br)
+        node.set_editor_property("scale_mode", unreal.BoneModificationMode.BMM_IGNORE)
+        if bone == "sehne":
+            node.set_editor_property("translation_mode", unreal.BoneModificationMode.BMM_REPLACE)
+            node.set_editor_property("translation_space", unreal.BoneControlSpace.BCS_WORLD_SPACE)
+            node.set_editor_property("rotation_mode", unreal.BoneModificationMode.BMM_IGNORE)
+        else:
+            node.set_editor_property("translation_mode", unreal.BoneModificationMode.BMM_IGNORE)
+            node.set_editor_property("rotation_mode", unreal.BoneModificationMode.BMM_ADDITIVE)
+            node.set_editor_property("rotation_space", unreal.BoneControlSpace.BCS_COMPONENT_SPACE)
+        n.set_editor_property("node", node)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    cdo = unreal.get_default_object(abp.generated_class())
+    cdo.set_editor_property("ArmGrad1", ARM_GRAD[0])
+    cdo.set_editor_property("ArmGrad2", ARM_GRAD[1])
+    abp.modify()
+    print(TAG, "biegen_knoten", [(n.get_name(), str(n.get_editor_property("node").get_editor_property("bone_to_modify").get_editor_property("bone_name"))) for n in mods],
+          eal.save_loaded_asset(abp, only_if_is_dirty=False))
+
+BOGEN_BPS = {"Wood": "/Game/Ash/Items/BP_AshBow", "Hunter": "/Game/Ash/Items/HunterBow/BP_AshHunterBow",
+             "Long": "/Game/Ash/Items/Longbow/BP_AshLongbow", "Legend": "/Game/Ash/Items/LegendBow/BP_AshLegendBow"}
+
+if PART == "bogen_einbau":
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    abp_c = unreal.load_asset("/Game/Ash/Items/ABP_AshBogenBiegen").generated_class()
+    out = []
+    for name, bp_pfad in BOGEN_BPS.items():
+        bp = unreal.load_asset(bp_pfad)
+        teile = {}
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            d = sds.k2_find_subobject_data_from_handle(h)
+            o = sdl.get_associated_object(d)
+            if o:
+                teile[o.get_name().replace("_GEN_VARIABLE", "")] = (h, d, o)
+        ash = teile.get("AshMesh")
+        if not ash:
+            fail(f"{bp_pfad}: kein AshMesh")
+        if "AshBogenSK" not in teile:
+            eltern = sdl.get_parent_handle(ash[1]) if hasattr(sdl, "get_parent_handle") else None
+            par = unreal.AddNewSubobjectParams(parent_handle=eltern or ash[0], new_class=unreal.SkeletalMeshComponent, blueprint_context=bp)
+            h, fehler = sds.add_new_subobject(par)
+            sds.rename_subobject(h, unreal.Text("AshBogenSK"))
+            if not eltern:
+                # an AshMesh angehängt -> Lage relativ zu AshMesh = Null
+                pass
+            teile["AshBogenSK"] = (h, sds.k2_find_subobject_data_from_handle(h), sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h)))
+            out.append((name, "angelegt", "Eltern" if eltern else "an AshMesh"))
+        sk = teile["AshBogenSK"][2]
+        am = ash[2]
+        an_ash = sk.get_attach_parent() == am if hasattr(sk, "get_attach_parent") else False
+        for k in ("relative_location", "relative_rotation", "relative_scale3d"):
+            sk.set_editor_property(k, am.get_editor_property(k))
+        sk.set_editor_property("skeletal_mesh_asset", unreal.load_asset(f"{BOGEN_MODELLE[name][1]}/SK_AshBow_{name}"))
+        sk.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_BLUEPRINT)
+        sk.set_editor_property("anim_class", abp_c)
+        sk.set_collision_profile_name("NoCollision")
+        sk.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
+        # „im Spiel versteckt“ statt nur unsichtbar: ESRPG schaltet beim Ziehen alle Modelle sichtbar (S7even 17.10.: zwei Bögen in der Hand)
+        am.set_editor_property("visible", True)
+        am.set_editor_property("hidden_in_game", True)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        bp.modify()
+        out.append((name, eal.save_loaded_asset(bp, only_if_is_dirty=False)))
+    print(TAG, "bogen_einbau", out)
+
+KOECHER = "/Game/Ash/Items/Quiver/SM_AshKoecher"
+KOECHER_SOCKEL = "AshHalter_R_Koecher"
+KOERPER = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"   # gemeinsamer Körper beider Figuren
+# Start-Lage zum Hüftgelenk thigh_r (cm): außen, hinten, Mitte tiefer; Öffnung oben, nach hinten geneigt – S7even richtet danach im
+# Skelett-Editor aus (Add Preview Asset SM_AshKoecher), vorhandener Sockel bleibt
+KOECHER_AUSSEN, KOECHER_HINTEN, KOECHER_TIEFER, KOECHER_NEIGUNG = 12.0, 8.0, 20.0, 15.0
+# Pfeile im Köcher (Köcher-Raum, Öffnung +Z): Ring mit Radius, Pfeil-Mitte auf Höhe; Spitze nach unten
+KOECHER_RING, KOECHER_HOEHE = 4.5, 14.5
+
+if PART == "koecher":
+    import math
+    MM = unreal.MathLibrary
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    out = []
+    skm = unreal.load_asset(KOERPER)
+    if skm.find_socket(KOECHER_SOCKEL) and "--neu" in sys.argv:
+        skm.remove_socket(KOECHER_SOCKEL)
+    if not skm.find_socket(KOECHER_SOCKEL):
+        APE = unreal.AnimPoseExtensions
+        pose = APE.get_reference_pose(skm.get_editor_property("skeleton"))
+        cs = lambda b: APE.get_bone_pose(pose, b, unreal.AnimPoseSpaces.WORLD)
+        rechts = cs("thigh_r").translation - cs("thigh_l").translation
+        vorn = cs("ball_r").translation - cs("foot_r").translation
+        rechts.z, vorn.z = 0.0, 0.0
+        rechts, vorn = rechts.normal(), vorn.normal()
+        w = math.radians(KOECHER_NEIGUNG)
+        z = (unreal.Vector(0, 0, 1) * math.cos(w) - vorn * math.sin(w)).normal()
+        x = (vorn - z * vorn.dot(z)).normal()
+        ort = cs("thigh_r").translation + rechts * KOECHER_AUSSEN - vorn * KOECHER_HINTEN - unreal.Vector(0, 0, KOECHER_TIEFER)
+        koecher_cs = unreal.Transform(ort, MM.make_rotation_from_axes(x, z.cross(x), z), unreal.Vector(1, 1, 1))
+        sk_ = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
+        sk_.set_socket_parent(skm, "pelvis")
+        sk_.set_socket_local_transform(MM.make_relative_transform(koecher_cs, cs("pelvis")))
+        skm.add_socket(sk_, False)
+        skm.rename_socket(sk_.get_editor_property("socket_name"), KOECHER_SOCKEL)
+        skm.modify()
+        out.append(("Sockel neu", eal.save_loaded_asset(skm, only_if_is_dirty=False)))
+    player = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
+    teile = {}
+    for h in sds.k2_gather_subobject_data_for_blueprint(player):
+        o = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+        if o:
+            teile.setdefault(o.get_name().replace("_GEN_VARIABLE", ""), h)
+    for name, klasse, eltern in (("AshKoecher", unreal.StaticMeshComponent, "CharacterMesh0"),
+                                 ("AshKoecherPfeile", unreal.InstancedStaticMeshComponent, "AshKoecher")):
+        if name not in teile:
+            h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=teile[eltern], new_class=klasse, blueprint_context=player))
+            sds.rename_subobject(h, unreal.Text(name))
+            teile[name] = h
+            out.append((name, "angelegt", str(fehler)))
+    # Sockel setzt AC_AshBogen.BgKoecherZeigen zur Laufzeit (Parent Socket ist aus Python nicht setzbar); versteckt bis Bogen in der Schnellleiste
+    for name, modell in (("AshKoecher", KOECHER), ("AshKoecherPfeile", "/Game/Ash/Items/Arrow/SM_AshArrow_Wood")):
+        o = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(teile[name]))
+        o.set_editor_property("static_mesh", unreal.load_asset(modell))
+        o.set_collision_profile_name("NoCollision")
+        o.set_editor_property("hidden_in_game", True)
+    unreal.BlueprintEditorLibrary.compile_blueprint(player)
+    player.modify()
+    out.append(("Figur", eal.save_loaded_asset(player, only_if_is_dirty=False)))
+    # Werte in AC_AshBogen: Drop-Modell je Pfeilart (DT_Items, Spalte StaticMeshes), 12 Plätze im Köcher
+    bg = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bg.generated_class())
+    DTL = unreal.DataTableFunctionLibrary
+    dt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items")
+    zeilen = [str(r) for r in DTL.get_data_table_row_names(dt)]
+    spalte = next(c for c in DTL.get_data_table_column_names(dt) if str(c).startswith("StaticMeshes"))
+    zellen = DTL.get_data_table_column_as_string(dt, spalte)
+    modelle = []
+    for a in [str(a) for a in cdo.get_editor_property("PfeilArten")]:
+        m = re.search(r'"Drop", "[^\']*\'([^\']+)\'', zellen[zeilen.index(a)]) if a in zeilen else None
+        if not m:
+            fail(f"Pfeilart {a}: kein Drop-Modell in DT_Items")
+        modelle.append(unreal.load_asset(m.group(1)))
+    lagen = []
+    for i in range(12):
+        wi = math.radians(i * 30.0)
+        lagen.append(unreal.Transform(unreal.Vector(KOECHER_RING * math.cos(wi), KOECHER_RING * math.sin(wi), KOECHER_HOEHE - (i % 3) * 2.0),
+                                      unreal.Rotator(roll=(i * 47.0) % 360.0, pitch=-90.0, yaw=0.0), unreal.Vector(1, 1, 1)))
+    cdo.set_editor_property("PfeilModelle", modelle)
+    cdo.set_editor_property("KoecherLagen", lagen)
+    cdo.set_editor_property("KoecherAnzahl", -1)
+    cdo.set_editor_property("KoecherGezeigt", -1)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bg)
+    bg.modify()
+    out.append(("AC_AshBogen", [m.get_name() for m in modelle], eal.save_loaded_asset(bg, only_if_is_dirty=False)))
+    print(TAG, "koecher", out)
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary

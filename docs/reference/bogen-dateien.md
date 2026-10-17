@@ -82,3 +82,13 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
   `Ash_Bogen_Leerlauf_1..3` (Bow_St_Idle02..04), `Ash_Bogen_LeerlaufCr_1..3` (Bow_Cr_Idle02..04); `Ash_Bogen_Leerlauf_4` entfällt.
 - `AC_AshBogen`: `BgSprung`, `BgLeerlauf` neu; `BP_AshPlayerCharacter.AshBogenDrehen`: Tempo je Laufrichtung.
 
+
+## Bogen biegt sich + Köcher (Task 12, 17.10.)
+
+- Skelett-Bögen `Content/Ash/Items/SK_AshBow_Wood`, `HunterBow/SK_AshBow_Hunter`, `Longbow/SK_AshBow_Long`, `LegendBow/SK_AshBow_Legend`,
+  gemeinsames Skelett `Content/Ash/Items/SKEL_AshBogen` (Knochen `griff`, `arm_o_1/2`, `spitze_o`, `arm_u_1/2`, `spitze_u`, `sehne`).
+  Gebaut aus den statischen Modellen mit `Tools/blender/bogen_rig.py`; Lang- und legendärer Bogen haben eine eingesetzte Sehne (das Modell hatte keine).
+- Biege-Animation `Content/Ash/Items/ABP_AshBogenBiegen`; Bauteil **AshBogenSK** in den vier Bogen-BPs (gleiche Lage wie AshMesh).
+- Köcher `Content/Ash/Items/Quiver/SM_AshKoecher` + `MI_AshKoecher` + `M_AshKoecher` (aus dem Third-Person-Archery-Projekt kopiert);
+  Bauteile **AshKoecher** / **AshKoecherPfeile** an `BP_AshPlayerCharacter`, Sockel `AshHalter_R_Koecher` am Körper `SKM_MH_Ash_M_BodyMesh`.
+- `AC_AshBogen`: `BgKoecherRechnen` (Server), `BgKoecherZeigen` (jeder Rechner).

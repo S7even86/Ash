@@ -63,7 +63,7 @@ Stand: 2026-10-01, Nachträge 06.10.2026 · nur gelesen, kein Editor geöffnet, 
 | `SpearAnimationsV2` (06.10.2026) | Mega Spear Animation Pack / (Fab) | ✅ P | ja – Speer-Animationen für Paket 7 (Epic-Skelett, umzielen) | Fab-Export 06.10. (erworben 28.09.); 401 Assets |
 | `RamsterZ_FreeAnims_Volume1` (06.10.2026) | RamsterZ Free Anims Volume 1 / (Fab) | ✅ P | prüfen – allgemeine Animationen | Fab-Export 06.10. (erworben 28.09.); 71 Assets |
 | `MCO_Mocap_Basics` (06.10.2026) | vermutlich „MCO Mocap Basics“ (MoCap Online) | ❓ **kein passender Titel in der Fab-Bibliothek** (Export 06.10., 695 Einträge; „Free Animation Library“ vom selben Tag ist von voxel vision) | – | Herkunft bei S7even erfragen; bis zur Klärung nicht migrieren |
-| `Fab/Quixel_Bow_Wood_01` (06.10.2026, 23:10) | Historic Medieval Weapon Bow Wood 01 / Quixel Megascans | ✅ P | ja – gescannter Langbogen, 4K (B, N, ORM, H) | Fab-Kauf 06.10. 20:59; per Skript aus `G:\AshLager\Import�6-10-06` importiert (glTF „ue_high“), nur Static Mesh + MI + 4 Texturen |
+| `Fab/Quixel_Bow_Wood_01` (06.10.2026, 23:10) | Historic Medieval Weapon Bow Wood 01 / Quixel Megascans | ✅ P | ja – gescannter Langbogen, 4K (B, N, ORM, H) | Fab-Kauf 06.10. 20:59; per Skript aus `G:\AshLager\Import\2026-10-06` importiert (glTF „ue_high“), nur Static Mesh + MI + 4 Texturen |
 | `Fab/Quixel_Quiver_Leather_Full_01` (06.10.2026) | Historic Medieval Weapon Quiver Leather Full 01 / Quixel Megascans | ✅ P | ja – Lederköcher mit Pfeilen | wie oben |
 | `Fab/Quixel_Quiver_Leather_01` (06.10.2026) | Historic Medieval Weapon Quiver Leather 01 / Quixel Megascans | ✅ P | ja – leerer Lederköcher | wie oben |
 | `Fab/Quixel_Quiver_Leather_02` (06.10.2026) | Historic Medieval Weapon Quiver Leather 02 / Quixel Megascans | ✅ P | ja – leerer Lederköcher, zweite Form | wie oben |
@@ -280,3 +280,9 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 |---|---|---|---|
 | `Vendor/B3D/Models/FirewoodBCP01` + `Vendor/B3D/_Shared_Assets/Material` (4 Scheite, 1 Material-Instanz, 3 Texturen 4K; Grundmaterial `M_B3D_Base`) | „Black Cherry Firewood Pieces 01“ (Hersteller-Ordner B3D), aus dem Lager `/Game/B3D/…` am 17.10. kopiert, im Editor nach `Vendor/` verschoben | Fab-Bibliothek S7even – Lizenz vor Release klären | Holz am Boden: `SM_AshHolz_Weich/Hart/Esche` (Kopien der Scheite 01–03 mit eigener Farbe) |
 | `Vendor/BlackCherryBrokenTrunks01/2_Low` (2 Stammstücke LOW, 1 Material, 3 Texturen) | „Black Cherry Broken Trunks 01“, aus dem Lager am 17.10. kopiert, nach `Vendor/` verschoben | Fab-Bibliothek S7even – Lizenz vor Release klären | Totholz `BP_AshDeadwood_CherryTrunk01/02` |
+
+## Nachtrag 17.10.2026 (Bogen-Kapitel Task 12: Köcher)
+
+| Ordner in Ash | Titel / Quelle | Lizenz | Zweck |
+|---|---|---|---|
+| `Ash/Items/Quiver` (`SM_AshKoecher`, `MI_AshKoecher`, `M_AshKoecher`; im Original `SM_Quiver`) | Third Person Archery (Fab, erworben 22.10.2024), Projekt `G:/UnrealProjects/ThirdPersonArchery`, kopiert und umbenannt | ✅ Standard/Professional | Köcher an der rechten Hüfte |

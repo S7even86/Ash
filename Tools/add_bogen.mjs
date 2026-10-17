@@ -68,6 +68,7 @@ const CH = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharac
 const FIG_C = "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C";   // wie AC_AshWerkzeug (Typ BP_AshPlayerCharacter ließ die Klassen-Aufrufe nicht zu)
 const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent.BP_ContainerComponent_C";
 const ROW = { refPath: "/Script/Engine.DataTableRowHandle" };
+const XF = { refPath: "/Script/CoreUObject.Transform" };
 const DT_ITEMS = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items";
 const PFEIL_C = "/Game/Ash/Items/Arrow/BP_AshPfeil.BP_AshPfeil_C";
 const PF = "/Game/Ash/Items/Arrow/BP_AshPfeil.BP_AshPfeil";
@@ -103,7 +104,13 @@ if (STEPS.includes("bauteil")) {
     ["VollSeit", "float"], ["ZitterGier", "float"], ["ZitterNeigung", "float"], ["LetztesTempo", "float"],
     // Runde 3 (Task 13): Zeitlupe allein (Server, Zl*) / Fokus im Koop (eigener Rechner, Fk*)
     ["ZeitlupeDauer", "float", werte], ["ZeitlupeFaktor", "float", werte], ["ZeitlupeAbkling", "float", werte],
-    ["ZlAn", "bool"], ["ZlStart", "float"], ["ZlBereit", "float"], ["FkAn", "bool"], ["FkStart", "float"], ["FkBereit", "float"]]);
+    ["ZlAn", "bool"], ["ZlStart", "float"], ["ZlBereit", "float"], ["FkAn", "bool"], ["FkStart", "float"], ["FkBereit", "float"],
+    // Task 12 Köcher: Server rechnet Anzahl (-1 = kein Bogen in der Schnellleiste) und Art (Index in PfeilArten), jeder Rechner zeigt;
+    // PfeilModelle (Drop-Modell je Pfeilart) und KoecherLagen (12 Plätze im Köcher) setzt bogen_setup.py koecher
+    ["KoecherAnzahl", "int", { rep: "Replicated" }], ["KoecherArt", "int", { rep: "Replicated" }], ["KoecherNaechst", "float"], ["KoecherHat", "bool"],
+    ["KoecherGezeigt", "int"], ["KoecherArtGezeigt", "int"], ["KoecherTeil", { class: "/Script/Engine.StaticMeshComponent" }],
+    ["KoecherPfeileTeil", { class: "/Script/Engine.InstancedStaticMeshComponent" }], ["KoecherZeig", XF, { container: "ARRAY" }],
+    ["PfeilModelle", { class: "/Script/Engine.StaticMesh" }, liste], ["KoecherLagen", XF, liste]]);
   await tickLeeren();
   for (const g of ["BgTick", "BgLeerlauf", "BgZittern", "BgZeitlupe", "BgFokus", "BgWuchtZurueck", "BgSprung", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
   await compile(BG, false);
@@ -464,6 +471,51 @@ if (STEPS.includes("bauteil")) {
           (Variables|Default|SetFkStart echt))))))`);
   await compile(BG, false);
 
+  await writeFn(BG, "BgKoecherRechnen", [], `(fn BgKoecherRechnen ()
+  ; Server, alle 0,2 s: Köcher sichtbar, solange ein Bogen in der Schnellleiste liegt; Anzahl = min(Pfeile der gewählten Art, Plätze)
+  (if (>= ${NOW} ${V("KoecherNaechst")})
+    (Variables|Default|SetKoecherNaechst (+ ${NOW} 0.2))
+    (bind liste (Container|Items|GetItemList :self ${HB}))
+    (Variables|Default|SetKoecherHat false)
+    (for b ${W("BogenNamen")}
+      (if (Utilities|Map|Contains liste b)
+        (Variables|Default|SetKoecherHat true)))
+    (if ${V("KoecherHat")}
+      (CallFunction|BgPfeilWaehlen)
+      ; keine Pfeilart gewählt (None) -> BgArtMenge zählte die leeren Plätze -> 0
+      (bind ok (Utilities|Array|ContainsItem ${W("PfeilArten")} ${V("PfeilArt")}))
+      (Variables|Default|SetKoecherAnzahl (select ok (Math|Integer|Clamp(Integer) (CallFunction|BgArtMenge :Art ${V("PfeilArt")}) 0 (Utilities|Array|Length ${W("KoecherLagen")})) 0))
+      (Variables|Default|SetKoecherArt (Utilities|Array|FindItem ${W("PfeilArten")} ${V("PfeilArt")}))
+      (else
+        (Variables|Default|SetKoecherAnzahl -1)))))`);
+
+  await writeFn(BG, "BgKoecherZeigen", [], `(fn BgKoecherZeigen ()
+  ; jeder Rechner, nur bei Änderung: Köcher-Bauteile der Figur (AshKoecher + AshKoecherPfeile, bogen_setup.py koecher) an den Sockel
+  ; AshHalter_R_Koecher (rechte Hüfte), sichtbar ab Anzahl 0, Pfeile = erste KoecherAnzahl Plätze mit dem Modell der Art
+  (if (not (Utilities|IsValidClass (Utilities|GetClass ${V("KoecherPfeileTeil")})))
+    (for c (Actor|GetComponentsByClass :self ${FIG} :ComponentClass "/Script/Engine.StaticMeshComponent")
+      (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName c) "AshKoecher")
+        (Variables|Default|SetKoecherTeil (Utilities|Casting|CastToStaticMeshComponent :Object c)))
+      (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName c) "AshKoecherPfeile")
+        (Variables|Default|SetKoecherPfeileTeil (Utilities|Casting|CastToInstancedStaticMeshComponent :Object c)))))
+  (bind n ${V("KoecherAnzahl")})
+  (bind art ${V("KoecherArt")})
+  (if (and (Utilities|IsValidClass (Utilities|GetClass ${V("KoecherPfeileTeil")})) (or (!= n ${V("KoecherGezeigt")}) (!= art ${V("KoecherArtGezeigt")})))
+    (Variables|Default|SetKoecherGezeigt n)
+    (Variables|Default|SetKoecherArtGezeigt art)
+    (bind k ${V("KoecherTeil")})
+    (bind f ${V("KoecherPfeileTeil")})
+    (Transformation|AttachComponentToComponent :self k :Parent (Class|Character|GetMesh :self ${FIG}) :SocketName "AshHalter_R_Koecher" :LocationRule "SnapToTarget" :RotationRule "SnapToTarget" :ScaleRule "KeepRelative")
+    (Development|SetHiddeninGame :self k :NewHidden (< n 0))
+    (Development|SetHiddeninGame :self f :NewHidden (< n 1))
+    (if (Utilities|Array|IsValidIndex ${W("PfeilModelle")} art)
+      (Components|StaticMesh|SetStaticMesh :self f :NewMesh (Utilities|Array|Get(acopy) ${W("PfeilModelle")} art)))
+    (Components|InstancedStaticMesh|ClearInstances :self f)
+    (Variables|Default|SetKoecherZeig ${W("KoecherLagen")})
+    (Utilities|Array|Resize ${V("KoecherZeig")} (Math|Integer|Clamp(Integer) n 0 (Utilities|Array|Length ${W("KoecherLagen")})))
+    (Components|InstancedStaticMesh|AddInstances :self f :InstanceTransforms ${V("KoecherZeig")} :bShouldReturnIndices false :bWorldSpace false)))`);
+  await compile(BG, false);
+
   const graph = { refPath: `${BG}:EventGraph` };
   await tickLeeren();
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
@@ -473,7 +525,9 @@ if (STEPS.includes("bauteil")) {
 (event EventTick (DeltaSeconds)
   (CallFunction|BgZittern)
   (CallFunction|BgFokus)
+  (CallFunction|BgKoecherZeigen)
   (if (Networking|HasAuthority :self (Components|GetOwner))
+    (CallFunction|BgKoecherRechnen)
     (CallFunction|BgTick)
     (CallFunction|BgZeitlupe)
     (CallFunction|BgWuchtZurueck)
@@ -788,6 +842,80 @@ if (STEPS.includes("pfeil_treffer")) {
   (Actor|DestroyActor))` });
   }
   await compile(PF, false);
+}
+
+if (STEPS.includes("biegen")) {
+  // Task 12: ABP_AshBogenBiegen (Skelett SKEL_AshBogen, Tools/blender/bogen_rig.py): Wurfarme drehen nach der Spannung (oben +, unten -,
+  // im Komponentenraum dazu), der Knochen „sehne“ geht beim Spannen (Zustand 3/4) in Weltkoordinaten an die rechte Hand des Schützen.
+  // Knochen-Einstellungen der Transform-Knoten setzt bogen_setup.py biegen_knoten.
+  const AB = "/Game/Ash/Items/ABP_AshBogenBiegen.ABP_AshBogenBiegen";
+  const VEC = { refPath: "/Script/CoreUObject.Vector" }, ROT = { refPath: "/Script/CoreUObject.Rotator" };
+  await ensureVars(AB, [["Spann", "float"], ["Zieht", "float"], ["HandOrt", VEC], ["RotO1", ROT], ["RotO2", ROT], ["RotU1", ROT], ["RotU2", ROT],
+    ["ArmGrad1", "float", { category: "Ash|Bogen" }], ["ArmGrad2", "float", { category: "Ash|Bogen" }], ["AltModell", { class: "/Script/Engine.StaticMeshComponent" }],
+    ["EsrpgBogen", { class: "/Script/Engine.SkeletalMeshComponent" }]]);
+  await compile(AB, false);
+  const eg = { refPath: `${AB}:EventGraph` };
+  for (const n of await call("find_nodes", { graph: eg, title: "" })) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: eg, code: `(event EventBlueprintUpdateAnimation (DeltaTimeX)
+  ; altes statisches Modell AshMesh im Spiel verstecken: ESRPG schaltet beim Ziehen alle Modelle sichtbar (S7even 17.10.: zwei Bögen in der
+  ; Hand). Das Modell bleibt im Bauteil, die Halterung (Bogen am Rücken) liest es
+  (if (not (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetAltModell))))
+    (for c (Actor|GetComponentsByClass :self (Animation|GetOwningActor) :ComponentClass "/Script/Engine.StaticMeshComponent")
+      (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName c) "AshMesh")
+        (Variables|Default|SetAltModell (Utilities|Casting|CastToStaticMeshComponent :Object c)))))
+  (if (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetAltModell)))
+    (Development|SetHiddeninGame :self (Variables|Default|GetAltModell) :NewHidden true))
+  ; ESRPG-Bogen SK_Bow ebenso: ESRPG nimmt ihn nur aus dem Hauptdurchgang, im Tiefendurchgang bleibt ein schwarzer Umriss (S7even 17.10.)
+  (if (not (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetEsrpgBogen))))
+    (for c (Actor|GetComponentsByClass :self (Animation|GetOwningActor) :ComponentClass "/Script/Engine.SkeletalMeshComponent")
+      (if (not (Utilities|String|EqualExactly(String) (Utilities|GetObjectName c) "AshBogenSK"))
+        (Variables|Default|SetEsrpgBogen (Utilities|Casting|CastToSkeletalMeshComponent :Object c)))))
+  (if (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetEsrpgBogen)))
+    (Development|SetHiddeninGame :self (Variables|Default|GetEsrpgBogen) :NewHidden true))
+  ; Bogen hängt an der Figur (Hand oder Rücken): Spannung weich nachgeführt (repliziert in Schritten), Ziehen = Zustand 3/4, rechte Hand = Sehne
+  (bind ch (Utilities|Casting|CastToCharacter :Object (Actor|GetAttachParentActor :self (Animation|GetOwningActor))))
+  (if (Utilities|IsValidClass (Utilities|GetClass ch))
+    (bind bk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
+    (if (Utilities|IsValidClass (Utilities|GetClass bk))
+      (bind z (Class|ACAshBogen|GetZustand :self bk))
+      (bind zieht (and (>= z 3) (<= z 4)))
+      (Variables|Default|SetSpann (Math|Interpolation|FInterpTo (Variables|Default|GetSpann) (select zieht (Class|ACAshBogen|GetSpannAnteil :self bk) 0.0) DeltaTimeX 14.0))
+      (Variables|Default|SetZieht (Math|Interpolation|FInterpTo (Variables|Default|GetZieht) (select zieht 1.0 0.0) DeltaTimeX 30.0))
+      (Variables|Default|SetHandOrt (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self ch) :InSocketName "hand_r"))
+      (bind sp (Variables|Default|GetSpann))
+      (Variables|Default|SetRotO1 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (Variables|Ash|Bogen|GetArmGrad1))))
+      (Variables|Default|SetRotO2 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (Variables|Ash|Bogen|GetArmGrad2))))
+      (Variables|Default|SetRotU1 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (* -1.0 (Variables|Ash|Bogen|GetArmGrad1)))))
+      (Variables|Default|SetRotU2 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (* -1.0 (Variables|Ash|Bogen|GetArmGrad2))))))))` });
+  // Anim-Graph: Ruhepose -> Komponentenraum -> 5 Transform-Knoten -> lokal -> Ausgabe (nur beim ersten Lauf)
+  const ag = { refPath: `${AB}:AnimGraph` };
+  const da = await call("find_nodes", { graph: ag, title: "" });
+  if (da.some(n => /ModifyBone/.test(n.refPath))) console.log("ASH-BG biegen: Anim-Graph schon da");
+  else {
+    const mk = async (type_id, x, y) => call("create_node", { graph: ag, type_id, pos: { x, y } });
+    const link = async (a, an, b, bn) => {
+      const ai = await info(a), bi = await info(b);
+      await call("connect_pins", { output_pin: pin(a, "out", an == null ? 0 : idx(ai.output_pins, [an])), input_pin: pin(b, "in", idx(bi.input_pins, [bn])) });
+    };
+    const root = da.find(n => /Root/.test(n.refPath));
+    const ref = await mk("Animation|Poses|LocalSpaceRefPose", -1600, 0);
+    const l2c = await mk("Animation|ConvertSpaces|LocalToComponent", -1400, 0);
+    const mods = [];
+    for (let k = 0; k < 5; k++) mods.push(await mk("Animation|SkeletalControls|Transform(Modify)Bone", -1200 + k * 220, 0));
+    const c2l = await mk("Animation|ConvertSpaces|ComponentToLocal", -100, 0);
+    const ri = await info(ref), li = await info(l2c);
+    await call("connect_pins", { output_pin: pin(ref, "out", 0), input_pin: pin(l2c, "in", 0) });
+    await link(l2c, li.output_pins[0].name, mods[0], "ComponentPose");
+    for (let k = 0; k < 4; k++) await link(mods[k], (await info(mods[k])).output_pins[0].name, mods[k + 1], "ComponentPose");
+    await link(mods[4], (await info(mods[4])).output_pins[0].name, c2l, (await info(c2l)).input_pins[0].name);
+    await link(c2l, (await info(c2l)).output_pins[0].name, root, (await info(root)).input_pins[0].name);
+    for (const [k, v, pn] of [[0, "RotO1", "Rotation"], [1, "RotO2", "Rotation"], [2, "RotU1", "Rotation"], [3, "RotU2", "Rotation"], [4, "HandOrt", "Translation"], [4, "Zieht", "Alpha"]]) {
+      const g = await mk(`Variables|Default|Get${v}`, -1200 + k * 220, 250 + (pn === "Alpha" ? 80 : 0));
+      await link(g, null, mods[k], pn);
+    }
+    console.log("ASH-BG biegen: Anim-Graph eingebaut", (await info(mods[0])).input_pins.map(p => p.name));
+  }
+  await compile(AB, false);
 }
 
 if (STEPS.includes("abp")) {

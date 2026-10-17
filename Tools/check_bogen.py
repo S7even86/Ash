@@ -31,6 +31,10 @@
 #   material (1 Spieler, Task 11): Treffer-Töne/-Effekte am Pfeil laut ash_pfeil_treffer.csv; Holzwand -> Pfeil steckt, Steinwand -> prallt ab
 #   zeitlupe (1 Spieler, Task 13): voll gespannt -> globale Zeit 0,4 höchstens 1,5 s (echte Zeit), Abklingzeit 6 s, Schuss beendet sie
 #   koop_zeitlupe (2 Spieler, Task 11+13): Gast sieht den steckenden Pfeil am Banditen; Wirt spannt voll -> keine Zeitlupe, nur Fokus beim Wirt
+#   biegen (1 Spieler, Task 12): alle vier Bögen – gesenkt gerade, voll gespannt liegt der Sehnen-Knochen an der rechten Hand und die
+#        Bogenspitzen biegen sich (ABP_AshBogenBiegen am Skelett-Bogen AshBogenSK)
+#   koecher (1 Spieler, Task 12): Bogen in der Schnellleiste -> Köcher an der rechten Hüfte, zeigt min(Pfeile der Art, 12) Pfeile, folgt Schüssen
+#   koecher_art (1 Spieler, Task 12): nur Stahlpfeile -> Köcher zeigt Stahlpfeile; Bild Ash/Saved/BogenRig/Bild_Koecher.png
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -1353,6 +1357,176 @@ if PART == "tempo_diag":
     STEPS = [(6.0, setup), (6.2, an_wand), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, zug(90))] + \
             [(8.4 + i * 0.1, tempo_spur("seitwärts")) for i in range(12)] + [(9.7, zug(0))] + [(9.9 + i * 0.1, tempo_spur("vorwärts")) for i in range(12)] + \
             [(11.2, zug(None)), (11.4, lambda: pawn().crouch(False)), (11.8, zug(90))] + [(12.1 + i * 0.2, tempo_spur("geduckt seitwärts")) for i in range(5)] +             [(13.2, zug(None)), (13.3, lambda: pawn().un_crouch(False)), (13.6, None)]
+
+
+BOGEN_REIHEN = ["Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Long", "Ash_Bow_Legend"]
+
+
+def bogen_sk():
+    it = pawn().get_editor_property("UsableItemActor")
+    if not it:
+        return None
+    return next((c for c in it.get_components_by_class(unreal.SkeletalMeshComponent) if c.get_name() == "AshBogenSK"), None)
+
+
+def biege_mess(reihe, key):
+    def fn():
+        sk = bogen_sk()
+        if not sk:
+            err(f"Biegen {reihe}: Bogen ohne Skelett-Modell AshBogenSK ({pawn().get_editor_property('UsableItemActor')})")
+            st[key] = None
+            return
+        hand = pawn().get_editor_property("mesh").get_socket_location("hand_r")
+        sehne = sk.get_socket_location("sehne")
+        spitze = sk.get_socket_transform("spitze_o", unreal.RelativeTransformSpace.RTS_COMPONENT).translation
+        unten = sk.get_socket_transform("spitze_u", unreal.RelativeTransformSpace.RTS_COMPONENT).translation
+        st[key] = ((sehne - hand).length(), spitze, (spitze - unten).length())
+        ai = sk.get_anim_instance()
+        werte = {}
+        for k in ("Spann", "Zieht", "HandOrt"):
+            try:
+                werte[k] = ai.get_editor_property(k) if ai else None
+            except Exception as e:
+                werte[k] = "?"
+        par = sk.get_owner().get_attach_parent_actor()
+        alt = next((c for c in sk.get_owner().get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "AshMesh"), None)
+        if alt and alt.is_visible() and not alt.get_editor_property("hidden_in_game"):
+            err(f"Biegen {reihe}: altes statisches Modell AshMesh wird noch gezeichnet (zwei Bögen in der Hand)")
+        # ESRPG-Bogen SK_Bow: ESRPG nimmt ihn nur aus dem Hauptdurchgang, im Tiefendurchgang bleibt er als schwarzer Umriss im Bild
+        # (S7even 17.10.: „Farbe stimmt nicht“) -> muss ganz versteckt sein
+        for c in sk.get_owner().get_components_by_class(unreal.SkeletalMeshComponent):
+            if c.get_name() != "AshBogenSK" and c.is_visible() and not c.get_editor_property("hidden_in_game") and (
+                    c.get_editor_property("render_in_main_pass") or c.get_editor_property("render_in_depth_pass")):
+                err(f"Biegen {reihe}: ESRPG-Bogen {c.get_name()} wird noch gezeichnet (schwarzer zweiter Bogen)")
+        print(f"{TAG} Biegen {reihe} {key}: Anim {ai.get_class().get_name() if ai else None}, Werte {werte}, Zustand {zustand()}, Bogen hängt an {par.get_name() if par else None}")
+    return fn
+
+
+def biege_soll(reihe):
+    def fn():
+        a, b = st.get("ruhe"), st.get("voll")
+        if not a or not b:
+            return
+        weg = (b[1] - a[1]).length()
+        print(f"{TAG} Biegen {reihe}: Sehne–Hand gesenkt {a[0]:.0f} cm, voll {b[0]:.0f} cm; Bogenspitze bewegt sich {weg:.1f} cm, Spitzen-Abstand {a[2]:.0f} -> {b[2]:.0f} cm")
+        # richtig herum gebogen: die Spitzen rücken zusammen (falsches Vorzeichen der Wurfarm-Drehung spreizt sie)
+        if b[2] > a[2] - 2.0:
+            err(f"Biegen {reihe}: Spitzen rücken nicht zusammen ({a[2]:.0f} -> {b[2]:.0f} cm) – Wurfarme biegen falsch herum?")
+        if a[0] < 15.0:
+            err(f"Biegen {reihe}: gesenkt liegt die Sehne schon an der Hand ({a[0]:.0f} cm)")
+        if b[0] > 6.0:
+            err(f"Biegen {reihe}: voll gespannt Sehne {b[0]:.0f} cm von der rechten Hand (soll <= 6)")
+        if weg < 2.0:
+            err(f"Biegen {reihe}: Bogenspitze biegt sich nur {weg:.1f} cm (soll >= 2)")
+    return fn
+
+
+if PART == "biegen":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10))]
+    t = 6.5
+    for reihe in BOGEN_REIHEN:
+        STEPS += [(t, equip(reihe)), (t + 1.6, rechts(False)), (t + 1.9, biege_mess(reihe, "ruhe")), (t + 2.0, links(False)),
+                  (t + 3.4, biege_mess(reihe, "voll")), (t + 3.45, biege_soll(reihe)), (t + 3.5, rechts(True)), (t + 3.7, links(True))]
+        t += 4.2
+    STEPS += [(t, None)]
+
+
+def koecher_teile():
+    p = pawn()
+    k = next((c for c in p.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "AshKoecher"), None)
+    f = next((c for c in p.get_components_by_class(unreal.InstancedStaticMeshComponent) if c.get_name() == "AshKoecherPfeile"), None)
+    return k, f
+
+
+def koecher_ist(label, sichtbar, anzahl=None, art=None):
+    def fn():
+        k, f = koecher_teile()
+        if not k or not f:
+            err(f"Köcher {label}: Bauteile AshKoecher/AshKoecherPfeile fehlen an der Figur")
+            return
+        n = f.get_instance_count() if f.is_visible() else 0
+        mesh = f.get_editor_property("static_mesh")
+        print(f"{TAG} Köcher {label}: sichtbar {k.is_visible()}, Pfeile {n}, Modell {mesh.get_name() if mesh else None}, Sockel {k.get_attach_socket_name()}")
+        if k.is_visible() != sichtbar:
+            err(f"Köcher {label}: sichtbar {k.is_visible()}, erwartet {sichtbar}")
+        if anzahl is not None and n != anzahl:
+            err(f"Köcher {label}: {n} Pfeile, erwartet {anzahl}")
+        if art and (not mesh or mesh.get_name() != art):
+            err(f"Köcher {label}: Pfeil-Modell {mesh.get_name() if mesh else None}, erwartet {art}")
+        if sichtbar and str(k.get_attach_socket_name()) != "AshHalter_R_Koecher":
+            err(f"Köcher {label}: hängt an {k.get_attach_socket_name()} statt AshHalter_R_Koecher")
+    return fn
+
+
+if PART == "koecher":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.4, koecher_ist("ohne Bogen", False)), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 15)),
+             (8.2, koecher_ist("15 Holzpfeile", True, 12, "SM_AshArrow_Wood")), (8.4, rechts(False))]
+    for i in range(4):
+        STEPS += [(8.8 + i * 1.4, links(False)), (9.4 + i * 1.4, links(True))]
+    STEPS += [(15.0, rechts(True)), (15.5, koecher_ist("nach 4 Schüssen", True, 11, "SM_AshArrow_Wood")), (15.8, None)]
+
+if PART == "koecher_art":
+    # Pfeil-Modell folgt der Art (Holz ist auch das Startmodell des Bauteils -> eigene Probe mit Stahl) + Bild für die Ausrichtung
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Steel", 5)),
+             (8.2, koecher_ist("5 Stahlpfeile", True, 5, "SM_AshArrow_Steel")), (8.5, lambda: seitenkamera()), (9.0, lambda: bild("Koecher")()), (9.3, None)]
+
+
+def bild(name):
+    def fn():
+        unreal.SystemLibrary.execute_console_command(world(), f"HighResShot 1 filename=G:/Game/Ash/Saved/BogenRig/Bild_{name}.png")
+    return fn
+
+
+def seitenblick():
+    # Kamera schräg von vorn-seitlich auf die Figur (Bogen gut sichtbar), Figur bleibt zur Kamera gedreht
+    p = pawn()
+    r = p.get_controller().get_control_rotation()
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=-10.0, yaw=r.yaw))
+
+
+def seitenkamera():
+    # Spielerkamera 170 cm rechts neben die Figur auf Brusthöhe setzen, Blick auf die Bogenhand (nur für Bilder)
+    p = pawn()
+    rot = p.get_actor_rotation()
+    rechts_v = unreal.MathLibrary.get_right_vector(rot)
+    vor_v = unreal.MathLibrary.get_forward_vector(rot)
+    ziel = p.get_editor_property("mesh").get_socket_location("hand_l")
+    ort = ziel + rechts_v * 170.0 - vor_v * 30.0 + unreal.Vector(0, 0, 10)
+    cam = p.get_component_by_class(unreal.CameraComponent)
+    cam.set_world_location_and_rotation(ort, unreal.MathLibrary.find_look_at_rotation(ort, ziel), False, True)
+
+
+def esrpg_bogen_aus():
+    it = pawn().get_editor_property("UsableItemActor")
+    for c in it.get_components_by_class(unreal.SkeletalMeshComponent):
+        if c.get_name() != "AshBogenSK":
+            c.set_hidden_in_game(True)
+
+
+if PART == "biegen_bild":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (7.8, lambda: bogen_teile()), (8.0, rechts(False)), (8.5, seitenkamera),
+             (9.0, bild("Holz_gesenkt")), (9.2, links(False)), (10.8, bild("Holz_voll")), (10.9, esrpg_bogen_aus), (11.1, bild("Holz_voll_ohne_ESRPG")),
+             (11.2, rechts(True)), (11.4, links(True)), (11.8, None)]
+
+
+def bogen_teile():
+    it = pawn().get_editor_property("UsableItemActor")
+    for c in it.get_components_by_class(unreal.PrimitiveComponent):
+        mesh = None
+        for k in ("static_mesh", "skeletal_mesh_asset"):
+            try:
+                mesh = c.get_editor_property(k)
+                break
+            except Exception:
+                pass
+        mats = [m.get_name() if m else None for m in c.get_materials()] if hasattr(c, "get_materials") else []
+        extra = {k: c.get_editor_property(k) for k in ("render_in_main_pass", "owner_no_see", "only_owner_see") if hasattr(c, "get_editor_property")}
+        print(f"{TAG} TEIL {c.get_name()} {c.get_class().get_name()} sichtbar {c.is_visible()} versteckt {c.get_editor_property('hidden_in_game')} {extra} "
+              f"Modell {mesh.get_name() if mesh else None} Materialien {mats}")
+
+
+if PART == "bogen_teile":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, bogen_teile), (8.2, None)]
 
 
 PREPARE = {}

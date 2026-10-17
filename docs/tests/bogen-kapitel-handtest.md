@@ -54,4 +54,7 @@ Kein eigener Testraum gebaut (L_AshTests hat ungespeicherte Änderungen von dir)
 | 3.8 | auf Holz, Stein, Metall, Boden schießen | Holz/Boden: Pfeil steckt; Stein/Metall: prallt ab, liegt aufhebbar am Boden; Ton je Fläche (noch Platzhalter, Liste `docs/analysis/2026-10-17-bogen-toene.md`) | |
 | 3.9 | Koop: Mitspieler schaut zu, du schießt einen Banditen an | Mitspieler sieht den steckenden Pfeil; beim vollen Spannen keine Zeitlupe, nur bei dir Ton gedämpft und kein Zittern | |
 | 3.10 | Koop: Mitspieler tritt bei, während du allein in der Zeitlupe bist | Zeitlupe endet sofort | |
+| 3.11 | jeden der vier Bögen nehmen, zielen, langsam voll spannen | Wurfarme biegen sich, die Sehne geht mit der rechten Hand nach hinten; nur EIN Bogen in der Hand, in Holz-/Bogenfarbe (kein schwarzer zweiter Bogen) | |
+| 3.12 | Bogen in die Schnellleiste, Holzpfeile ins Inventar | Köcher an der rechten Hüfte, höchstens 12 Pfeile sichtbar; jeder Schuss nimmt einen weg, sobald weniger als 12 da sind; ohne Bogen in der Schnellleiste kein Köcher | |
+| 3.13 | nur Stahlpfeile (oder Eisen) dabei | Köcher zeigt Pfeile mit der passenden Spitze | |
 
