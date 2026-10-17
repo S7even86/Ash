@@ -1,0 +1,81 @@
+# Pflanzliche Rohstoffe – Bedarf, Kandidaten, Einbauplan (17.10.2026)
+
+Auftrag S7even 17.10.: „Suche die anderen pflanzlichen Rohstoffe, die wir noch brauchen, auch einen Busch für Stöcke usw. Erstelle einen
+Einbauplan, mindestens 2 Beispiele pro Rohstoff. Sprich dich mit dem Waffen-Chat ab.“ Gehört zum Kapitel Ressourcen (Roadmap Schritt H),
+Teil Pflanzen. Holz, Bäume, Totholz und Äste sind fertig (siehe `docs/analysis/2026-10-16-kapitel-ressourcen.md`).
+
+**Nur gesucht und geplant – noch nichts gebaut.** Absprache Waffen-Chat (17.10. nachts): Er baut den Spieler-Bogen im Editor; ich baue erst
+nach seinem „frei“. Er braucht von hier **Eisenhut** (`Ash_Herb_Aconite`, Giftpfeil) und **Harz** (`Ash_Resin`, Feuerpfeil) – beide sind unten eingeplant.
+
+## 1. Was es schon gibt (Bestand)
+
+| Rohstoff (Gegenstand) | Sammelobjekt heute | Modell heute | Problem |
+|---|---|---|---|
+| Stock (`Ash_Stick`) | **Busch S/M/L** (`BP_AshCollectable_Bush_*`, Stock 2–4 + Fasern 60 %, schrumpft L→M→S, 900 s) und Äste A–C | MAE Liguster / Winterbeere | Busch passt; Stöcke werden kaum verbraucht (nur Pfeile) |
+| Faser (`Component_Fiber`) | Gras A/B (2–3), Schilf A/B/C (2–4) | MGE ThatchingGrass, MS_Aquatic Sumpfgras | gut; Faser-Gegenstand hat noch ESRPG-Boden/Symbol |
+| Schafgarbe (`Ash_Herb_Yarrow`) | `Herb_Yarrow` | Brushify Blütenbüschel | keine echte Schafgarbe |
+| Brennnessel (`Ash_Herb_Nettle`) | `Herb_Nettle` | UltimateFarming **Minze** | botanisch falsch |
+| Moos (`Ash_Herb_Moss`) | `Herb_Moss` | bemooster **Stein** | sieht nicht wie Moos aus |
+| Waldbeeren (`Ash_Berries`) | `Berry` | PN Brombeere | Gegenstand ist technisch noch **Banane** (verdirbt zu fauler Banane, Paprika-Symbol); nur eine Beerenart |
+| Leinen, Stroh | keine (nur Handwerk aus Fasern) | – | Stroh hat Palmblatt-Optik |
+
+## 2. Was fehlt
+
+| Rohstoff | Wofür | Quelle im Spiel (Vorschlag) |
+|---|---|---|
+| **Harz** `Ash_Resin` (neu) | Feuerpfeil (Waffen-Chat), später Fackeln/Kleber | Beute beim Fällen von Fichte (30 %, 1–2), dazu Fichten-Totholz |
+| **Eisenhut** `Ash_Herb_Aconite` (neu) | Giftpfeil (Waffen-Chat) | seltene Sammelpflanze, feuchte Waldränder |
+| **Pilze** (neu) | Essen, später Tränke | Sammelobjekt am Waldboden |
+| **Flachs** (neu, Entscheidung offen) | eigentliche Leinen-Quelle (heute 3 Fasern → Leinen) | Sammelpflanze oder Feld |
+| Reet (aus Schilf) | Dach | Schilf gibt zusätzlich Reet/Stroh statt nur Fasern |
+
+## 3. Kandidaten – mindestens 2 je Rohstoff
+
+Ash = liegt schon in Ash, Lager = `G:\AshLager`, Fab = besessen, noch nicht geladen. **Megaplants** = beste Optik, aber Skelett-Modelle mit
+experimentellem Plugin (im Waldtest am 16.10. geprüft: passt nicht zum Sammel-/Foliage-Weg ohne Umbau) → nur „später“.
+
+| Rohstoff | Beispiel 1 | Beispiel 2 | Beispiel 3 / später | Empfehlung |
+|---|---|---|---|---|
+| **Busch für Stöcke** | MAE Liguster/Winterbeere (Ash, **läuft schon**) | MGE `DeadBroomBush` – toter Reisig-Busch, 9 Varianten (Ash) | Quixel Common Hazel – Hasel (Fab, schwer); Megaplants Hasel/Holunder | Busch bleibt; **Reisig-Busch dazu** (gibt mehr Stöcke, kein Fasern) |
+| **Beeren** | PN Brombeere (Ash, läuft) | PN **Heidelbeere** und **Himbeere** (Ash, gleiches Pack, 4 LODs) | Megaplants Preiselbeere/Holunder/Eberesche | 3 Beerenarten aus PN; **Banane-Platzhalter ersetzen** |
+| **Schafgarbe** | MGE `WhiteEverlasting` – weiße Doldenblüte, 16 Varianten (Ash) | PN Meadow Flowers (Fab, Wiesenblumen-Pack) | Brushify-Blüte (heute) | MGE WhiteEverlasting (sieht Schafgarbe am nächsten) |
+| **Brennnessel** | MGE `KidneyWeed` / `GroundCoverA` (Ash) | PN Ground Foliage (Fab, 72 Kräuter) | **Megaplants Stinging Nettle** (exakt, aber Skelett) | jetzt PN Ground Foliage (laden), Megaplants nach dem Slice |
+| **Moos** | MGE `MattedPratia` – Bodenpolster, 11 Varianten (Ash) | MGE Nordic Moss als Polster-Fläche (Ash) | – | MattedPratia statt Stein |
+| **Eisenhut** (neu) | MAE `Green_Hellebore` – Nieswurz, echte Giftpflanze (Ash) | PN Meadow Flowers – violette Hochstaude, falls enthalten (Fab) | Brushify/MGE-Blüte violett eingefärbt (Ash) | **kein echtes Eisenhut-Modell vorhanden** → Nieswurz als Platzhalter oder Einfärbung (Frage an S7even) |
+| **Harz** (neu) | Beute beim Fällen von Fichte – kein Modell, nur Symbol | Beute aus Fichten-Totholz | (Harztropfen-Modell gibt es nicht) | Beute am Baum, eigenes Symbol |
+| **Pilze** (neu) | DzenGame „Mushrooms“ – Fliegenpilz, Steinpilz, Hallimasch u. a. (Fab, leicht) | UltimateFarming Steinpilz (Ash) | – | DzenGame laden (Steinpilz essbar, Fliegenpilz giftig) |
+| **Fasern** | MGE ThatchingGrass (Ash, läuft) | MGE WheatGrass A/B (Ash) | Megaplants Brennnessel | bleibt |
+| **Flachs** (offen) | UltimateFarming `SM_Flax` (Ash, Stil prüfen) | – (kein zweites Flachs-Modell gefunden) | Feld statt Wildpflanze | erst Optik prüfen, sonst bleibt Leinen aus Fasern |
+| **Schilf/Reet** | MS_Aquatic Sumpfgras (Ash, läuft) | PN Mediterranean Giant Reed (Fab) | Megaplants Rohrkolben | bleibt, gibt zusätzlich Reet/Stroh |
+| Farn/Bodendecker (Deko) | MGE FernB (Ash) | MAE Wurmfarn (Ash) | PN Fern Collection (Fab) | nur Deko, kein Rohstoff |
+
+## 4. Einbauplan
+
+**Schritt 0 – Sichtung (Editor, ohne Play):** alle Kandidaten oben nebeneinander im Bereich „Wald“ bzw. auf einer Lager-Karte mit Nummern
+und blauen Schildern; S7even wählt je Rohstoff. (Fab-Pakete vorher von S7even laden lassen.)
+
+**Schritt 1 – für den Waffen-Chat zuerst:** `Ash_Resin` (Gegenstand + Symbol, Beute `Ash_Tree_Spruce_DestructTop` 30 % 1–2, Fichten-Totholz)
+und `Ash_Herb_Aconite` (Gegenstand, Sammelobjekt wie Schafgarbe, seltene Foliage). Danach Zeilen an den Waffen-Chat melden.
+
+**Schritt 2 – vorhandene Sammelobjekte richtig aussehen lassen:** Schafgarbe, Brennnessel, Moos auf gewählte Modelle; Beeren in 3 Arten
+(eigener Gegenstand statt Banane, Verderb und Symbol passend); Reisig-Busch dazu.
+
+**Schritt 3 – neue Rohstoffe:** Pilze (essbar/giftig), ggf. Flachs; Schilf gibt zusätzlich Reet/Stroh.
+
+**Schritt 4 – Gegenstände am Boden und Symbole:** eigene Boden-Modelle und Symbole für Faser, Stock, Kräuter, Beeren, Harz, Pilze (wie beim Holz).
+
+**Schritt 5 – Foliage und Testbereich:** je Sammelobjekt ein Foliage-Typ (Muster `setup_foliage_resources.py`), einige im Bereich „Wald“ malen;
+Play-Prüfungen sammeln/verderben/nachwachsen (eine Prüfung je Sammelart).
+
+**Technik:** alles über das vorhandene ESRPG-Sammel-System (`BP_Collectable_*`, Muster `BP_AshCollectable_Herb_*`, `Tools/create_resources.py`,
+`Tools/setup_foliage_resources.py`), Beute in `ash_loot_slice.csv`, Gegenstände in `ash_items_slice.csv`, Änderungen an ESRPG-Tabellen in
+`docs/esrpg-changes.md`. Keine Megaplants im Slice.
+
+**Editor-Absprache:** Bauen erst nach „frei“ vom Waffen-Chat; Play nur nach Ankündigung; `L_AshTests` nur im Bereich „Wald“ ändern.
+
+## 5. Fragen an S7even (einzeln)
+
+1. Eisenhut: Nieswurz (echte Giftpflanze, liegt bereit) als Ersatz-Optik, oder eine Blüte violett einfärben?
+2. Pilze: nur Essen, oder auch giftige (Fliegenpilz) und später Tränke?
+3. Flachs als eigene Leinen-Quelle, oder bleibt Leinen aus Fasern?
+4. Darf ich die Fab-Pakete (PN Ground Foliage, PN Meadow Flowers, DzenGame Mushrooms) laden lassen – du holst sie im Launcher?
