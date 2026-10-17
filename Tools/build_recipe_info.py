@@ -56,6 +56,8 @@ ONE = {
     "Ash_Recipe_CopperIngot": (2, "Schmieden", "Start", 1), "Ash_Recipe_IronIngot": (3, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperHatchet": (2, "Schmieden", "Start", 1), "Ash_Recipe_CopperPickaxe": (2, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2), "Ash_Recipe_HunterBow": (1, "Holz", "Beruf", 2), "Ash_Recipe_Longbow": (1, "Holz", "Beruf", 3),
+    # S7even 17.10.: Bögen zusätzlich aus Pflanzenschnur statt Sehnen (Bogen-Kapitel) – gleiche Freischaltung
+    "Ash_Recipe_HunterBow_Pflanzenschnur": (1, "Holz", "Beruf", 2), "Ash_Recipe_Longbow_Pflanzenschnur": (1, "Holz", "Beruf", 3),
     # Werkzeug-Leiter 11.10. (docs/analysis/2026-10-05-crafting-leiter.md): Stiele je Stufe, Eisen an den Amboss, Stahl, Pfeile aus Stock
     "Ash_Recipe_HandleWood": (2, "Holz", "Start", 1), "Ash_Recipe_HandleOak": (3, "Holz", "Beruf", 2), "Ash_Recipe_HandleAsh": (4, "Holz", "Beruf", 3),
     "Ash_Recipe_ArrowWood": (1, "Holz", "Start", 1),

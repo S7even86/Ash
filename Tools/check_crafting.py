@@ -29,6 +29,8 @@ Teile:
 #   abbrechen – Task 6: 3 Aufträge (Truhe), den mittleren abbrechen -> +10 für 2 Truhen, Holz für eine zurück
 #   aufstieg – Task 5: Holz knapp unter Stufe 2, ein Auftrag -> Stufe 2, Bogen und Palisaden gelernt; nach Tod bleibt beides
 #   mehrstufig – Durchsicht 06.10.: Holz 0 -> 400 in einem Schritt -> Rezepte von Stufe 2 UND 3 gelernt
+#   bogen_schnur – S7even 17.10.: Holz Stufe 3 -> auch die Pflanzenschnur-Rezepte für Jagd- und Langbogen gelernt; Jagdbogen aus
+#           8 Holz + 3 Pflanzenschnur (ohne Sehnen) hergestellt
 #   nachlernen_tod – Durchsicht 06.10.: Holz-Erfahrung 150 ohne Lernen (alter Spielstand), Tod, „Wiederbeleben“ -> neue Figur,
 #           Stufe 2, Bogen nachgelernt und an der Werkbank angeboten
 #   koop_merkliste – Durchsicht 06.10.: Host-Truhe wird fertig, der Mitspieler klickt, bevor der Abgleich läuft -> je +5
@@ -836,6 +838,36 @@ def mix_check(started, station_left, inv_used, label):
     return f
 
 
+# ---------------------------------------------------------------- Bögen auch aus Pflanzenschnur (S7even 17.10.: „zusätzlich“)
+SCHNUR_REZEPTE = ("Ash_Recipe_HunterBow_Pflanzenschnur", "Ash_Recipe_Longbow_Pflanzenschnur")
+
+
+def schnur_a():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    prof(pawn).call_method("SetProfessionXP", ("Holz", 400.0))      # Stufe 3: Jagdbogen (2) und Langbogen (3) frei
+    for it, n in (("Component_Wood", 8), ("Ash_PlantString", 3)):    # keine Sehnen
+        give(pawn, it, n)
+    w = water(pawn)
+    st["m"]["s0"] = tuple(w.call_method("DebugCountItem", (i,)) for i in ("Ash_Bow_Hunter", "Ash_PlantString", "Component_Wood", "Ash_Sinew"))
+    prof(pawn).call_method("DebugCraft", (SCHNUR_REZEPTE[0], 1))
+
+
+def schnur_b():
+    _, mate = controllers_server()
+    pawn = mate.get_controlled_pawn()
+    k = learned(mate)
+    w = water(pawn)
+    s0 = st["m"]["s0"]
+    s1 = tuple(w.call_method("DebugCountItem", (i,)) for i in ("Ash_Bow_Hunter", "Ash_PlantString", "Component_Wood", "Ash_Sinew"))
+    print(f"{TAG} Bogen aus Pflanzenschnur: gelernt {[r for r in SCHNUR_REZEPTE if ('Workbench', r) in k]}, Jagdbogen/Schnur/Holz/Sehnen {s0} -> {s1}")
+    for r in SCHNUR_REZEPTE:
+        if ("Workbench", r) not in k:
+            err(f"Holz Stufe 3: {r} nicht gelernt")
+    if s1[0] != s0[0] + 1 or s1[1] != s0[1] - 3 or s1[2] != s0[2] - 8 or s1[3] != s0[3]:
+        err(f"Jagdbogen nicht aus 8 Holz + 3 Pflanzenschnur hergestellt ({s0} -> {s1})")
+
+
 PARTS = {
     # Truhe = 15 Holz: 10 im Fach + 5 im Inventar startet (Fach leer, Inventar-Holz weg); 10 + 4 startet nicht, nichts wandert
     "mischen": [(12.0, mix_start(10, 5)), (13.0, mix_check(True, 0, 5, "10 Fach + 5 Inventar")), (14.0, None)],
@@ -845,6 +877,7 @@ PARTS = {
     "koop_merkliste": [(12.0, km_a), (12.5, km_b), (21.0, km_c), (31.0, km_d), (32.0, None)],
     "anzeige": [(12.0, anz_a), (13.0, anz_b), (15.0, anz_c), (16.0, anz_d), (17.0, None)],
     "behaelter_rezepte": [(12.0, rez_a), (32.0, rez_b), (33.0, None)],
+    "bogen_schnur": [(12.0, schnur_a), (45.0, schnur_b), (46.0, None)],   # Jagdbogen braucht 30 s
     "reparatur_knopf": knopf(1),
     "reparatur_knopf_host": knopf(0),
     "reparatur_einzeln": einzeln(),
@@ -899,6 +932,10 @@ def tick(dt):
         les.editor_request_end_play()
 
 
+# 2 Spieler als Listen Server (17.10.: die Bogen-Prüfungen stellen vor jedem Lauf 1 Spieler ein -> sonst „kein Mitspieler“)
+import json as _json
+unreal.get_default_object(unreal.ConfigSettingsToolset).call_method("SetSectionProperties", ("Editor", "LevelEditor", "PlayIn",
+    _json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"})))
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet Teil {PART}")

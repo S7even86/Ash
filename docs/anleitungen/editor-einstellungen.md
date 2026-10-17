@@ -951,6 +951,8 @@ Die Platz-Sockel `AshHalter_HuefteL`, `AshHalter_HuefteR` und `AshHalter_Ruecken
 
 ### 41.3 Neue Waffe einführen: fester Ablauf (S7even 13.10.)
 
+> Der vollständige Ablauf für Claude, inklusive Fragerunde und Kampf-Schritte, steht im Skill `.claude/skills/neue-waffe-werkzeug/SKILL.md` (17.10.).
+
 Jede neue Waffe und jedes neue Werkzeug geht durch diese Schritte. Claude erledigt die Bau-Schritte von sich aus und fragt dich nur
 nach Schritt 3 und 6.
 
@@ -2010,6 +2012,7 @@ Taste loslassen = abbrechen, kein Pfeil weg. Ohne Zielen macht die linke Taste m
 | alte Bogen-Modelle | im Gegenstands-BP: **AshMesh** (statisch) und das Easy-Survival-RPG-Modell `SK_Bow` | beide versteckt `ABP_AshBogenBiegen` im Spiel (S7even 17.10.: „zwei Bögen“, „Farbe stimmt nicht“: der alte Bogen stand als schwarzer Umriss im Bild). AshMesh bleibt im BP, die Rücken-Halterung liest es |
 | Köcher am Rücken | `BP_AshPlayerCharacter` → Bauteile **AshKoecher** (Quixel-Lederköcher `Vendor/Quixel_Quiver_Leather_01/.../SM_xjsjdis_tier_1`) + **AshKoecherPfeile**; Sockel **AshHalter_Ruecken_Koecher** am Körper `SKM_MH_Ash_M_BodyMesh` (Knochen spine_03) | S7even 17.10. nachmittags: auf den Rücken, Quixel statt des groben Archery-Köchers. Sichtbar, solange ein Bogen in der Schnellleiste liegt; zeigt so viele Pfeile der gewählten Art wie da sind, höchstens 12. Lage ausrichten: Skelett-Editor des Körpers → Sockel `AshHalter_Ruecken_Koecher` → Rechtsklick **Add Preview Asset** → `SM_xjsjdis_tier_1` → verschieben/drehen → speichern |
 | Pfeile im Köcher | `AC_AshBogen` → **KoecherLagen** (12 Plätze), **PfeilModelle** (Modell je Pfeilart, aus `DT_Items` Spalte StaticMeshes „Drop“) ← `bogen_setup.py koecher` (`KOECHER_RING` 2,5 cm, `KOECHER_HOEHE` 46,5 cm, `KOECHER_MITTE`) | neue Pfeilart: Zeile in `ash_boegen.csv`, dann `werte` und `koecher` laufen lassen |
+| Bogen-Rezepte mit Pflanzenschnur | `Tools/ash_tables/ash_recipes_slice.csv` Zeilen `Ash_Recipe_HunterBow_Pflanzenschnur` / `Ash_Recipe_Longbow_Pflanzenschnur` → Claude: `apply_recipes.py`, Freischaltung `build_recipe_info.py` / `ash_recipe_info.csv` → `setup_crafting.py` | S7even 17.10.: Jagd- und Langbogen zusätzlich aus Pflanzenschnur statt Sehnen (gleiche Mengen, Holz Stufe 2 bzw. 3). Die Stufen „gut“/„meisterhaft“ brauchen weiter Sehnen |
 
 **Animationen:** alle aus `Vendor/Bow_MocapAnimPack`, umgerechnet nach `Content/Ash/Characters/Animations/Bewegung/MH/Bogen/*_MH`
 (Übersicht `docs/reference/bogen-dateien.md`).
