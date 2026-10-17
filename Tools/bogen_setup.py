@@ -2,6 +2,8 @@
 # Logik schreibt Tools/add_bogen.mjs (DSL kompiliert nur -> danach immer Teil „speichern“).
 # Aufruf (Ash offen, kein Play): Tools/ue_remote.py "G:/Game/Tools/bogen_setup.py <teil>" --timeout 300
 #   pfeil     BP_AshPfeil anlegen (Kind von BP_AshArrowProjectile: Stecken, Bruch, Pfeilarten, richtige Art beim Aufheben – Ruling Task 3)
+#   umrechnen2 Runde-2-Animationen aus Bow_MocapAnimPack auf MetaHuman (nur fehlende; Umrechner RTG_AshBogen_To_MH vom 13.10.)
+#   pruefen2  Runde-2-Kopien: Wurzelweg/Becken je Animation, Force Root Lock für Schleifen auf der Stelle (Leerlauf, Betäubung-Schleife)
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -56,6 +58,68 @@ if PART == "pfeil":
     bp = unreal.load_asset(PFEIL)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     print(TAG, "pfeil gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False))
+
+# Runde 2 (Task 6, S7even 17.10. nachts: „so viele Animationen von Mocap Bow wie besprochen, umfangreich und flüssig“)
+RUNDE2 = (["Bow_Melee01"] + [f"Bow_Melee0{i}_{k}" for i in range(2, 6) for k in ("Light", "Hard")]
+          + [f"Bow_{h}_Dodge_{d}" for h in ("St", "Cr") for d in "BLR"]
+          + [f"Bow_St_Hit_{k}_{d}" for k in ("Ligjt", "Hard") for d in "FBLR"] + [f"Bow_Cr_Hit_{d}" for d in "FBLR"]
+          + [f"Bow_{h}_Death_{d}" for h in ("St", "Cr") for d in "FBLR"]
+          + [f"Bow_{h}_Stun_{p}" for h in ("St", "Cr") for p in ("Start", "Loop", "End")]
+          + [f"Bow_{h}_Idle_Turn{t}" for h in ("St", "Cr") for t in ("90L", "90R", "180")]
+          + [f"Bow_{h}_Turn_Linear_90{s}" for h in ("St", "Cr") for s in "LR"]
+          + ["Bow_St_Jump_Idle", "Bow_St_Jump_Walk", "Bow_St_Jump_Run", "Bow_St_to_Cr", "Bow_Cr_to_St", "Bow_Patrol_Act_to_St", "Bow_Patrol_St_to_Act"]
+          + [f"Bow_{h}_PickUp_{k}" for h in ("St", "Cr") for k in ("Low", "Mid")]
+          + [f"Bow_{h}_Idle0{i}" for h in ("St", "Cr") for i in (2, 3, 4)] + [f"Bow_Patrol_Act_Idle0{i}" for i in (2, 3, 4, 5)])
+
+if PART == "umrechnen2":
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    paket = {str(a.asset_name): a for a in reg.get_assets_by_path("/Game/Vendor/Bow_MocapAnimPack/Animations", recursive=True)
+             if str(a.asset_class_path.asset_name) == "AnimSequence"}
+    fehlt_paket = [n for n in RUNDE2 if n not in paket]
+    if fehlt_paket:
+        fail(f"im Paket nicht gefunden: {fehlt_paket}")
+    neu = [n for n in RUNDE2 if not eal.does_asset_exist(f"{MH}/{n}_MH")]
+    print(TAG, "umrechnen2: vorhanden", len(RUNDE2) - len(neu), "neu", len(neu))
+    if neu:
+        bmesh = unreal.load_asset("/Game/Vendor/Bow_MocapAnimPack/Demo/Model/Mesh/Bow_Mannequin_A")
+        mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+        rtg = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/RTG_AshBogen_To_MH")
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget([paket[n] for n in neu], bmesh, mh_mesh, rtg, "", "", "", "_MH", MH, False, False, True)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+        print(TAG, "umrechnen2 umgerechnet", len(res))
+    doppelt = [n for n in RUNDE2 if eal.does_asset_exist(f"{MH}/{n}_MH1") or eal.does_asset_exist(f"{MH}/{n}_MH_1")]
+    if doppelt:
+        fail(f"Doppel-Kopien (_MH1): {doppelt}")
+    print(TAG, "umrechnen2 fertig", len([n for n in RUNDE2 if eal.does_asset_exist(f"{MH}/{n}_MH")]), "von", len(RUNDE2))
+
+if PART == "pruefen2":
+    AL = unreal.AnimationLibrary
+
+    def cs(seq, bone, t):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+        return xf
+    ref = unreal.load_asset(f"{MH}/Bow_St_Idle01_MH")
+    ref_z = cs(ref, "pelvis", 0.0).translation.z
+    gesperrt, fehler = [], []
+    for n in RUNDE2:
+        seq = unreal.load_asset(f"{MH}/{n}_MH")
+        L = seq.get_play_length()
+        w = cs(seq, "root", L).translation - cs(seq, "root", 0.0).translation
+        b0 = cs(seq, "pelvis", 0.0).translation
+        schleife = "Idle0" in n or n.endswith("_Loop")
+        if schleife and not seq.get_editor_property("force_root_lock"):
+            seq.set_editor_property("force_root_lock", True)
+            eal.save_loaded_asset(seq, only_if_is_dirty=False)
+            gesperrt.append(n)
+        if n.startswith("Bow_St_Idle0") and abs(b0.z - ref_z) > 8.0:
+            fehler.append(f"{n}: Becken {b0.z:.0f} statt ~{ref_z:.0f}")
+        print(TAG, f"pruefen2 {n}: L={L:.2f} Wurzel ({w.x:.0f},{w.y:.0f},{w.z:.0f}) Becken z {b0.z:.0f}")
+    print(TAG, "pruefen2 Root Lock gesetzt", gesperrt)
+    if fehler:
+        fail(f"pruefen2: {fehler}")
+    print(TAG, "pruefen2 OK", len(RUNDE2))
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary
