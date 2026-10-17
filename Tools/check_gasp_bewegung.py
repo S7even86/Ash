@@ -3172,6 +3172,34 @@ def schleich_end():
         err("bemerkter Bandit: trotzdem Schleichangriff")
 
 
+def bandit_bemerkt():
+    # leichter Treffer (1 Schaden) von der Figur: der Bandit bemerkt sie (TargetActor), bleibt aber wach (nicht wehrlos)
+    pl, b = pawn(), bandit()
+    lib = unreal.get_default_object(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSystemLibrary").generated_class())
+    mt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee").generated_class()
+    def bpl(name, *args):
+        try:
+            return lib.call_method(name, args + (world(),))
+        except TypeError:
+            return lib.call_method(name, (world(),) + args)
+    d = bpl("MakeCommonDamageData", 1.0, mt, False)
+    d = d[-1] if isinstance(d, tuple) else d
+    bpl("ApplyAdvancedPointDamage", b, d, pl.get_actor_location(), unreal.HitResult(), pl.get_controller(), pl)
+
+
+def schleich_bemerkt_end():
+    log = st.pop("hr", [])
+    ziel = bandit().get_editor_property("TargetActor")
+    print(f"{TAG} Schleichangriff bemerkt (Schritt, Spieler-Animation, Bandit-Animation, lebt, Leben, Art): {log}, Bandit-Ziel {ziel}")
+    d = {x[0]: x for x in log}
+    if d["vorher"][5] != 3:
+        err(f"Schleichangriff (Vorbereitung, Bandit ahnungslos): nicht angeboten (Art {d['vorher'][5]})")
+    if not ziel:
+        err("Prüfweg: Bandit hat die Figur nach dem Treffer nicht bemerkt (kein TargetActor)")
+    elif d["bemerkt_geduckt"][5] in (2, 3):
+        err(f"bemerkter, wacher Bandit, Figur geduckt: trotzdem Schleichangriff angeboten (Art {d['bemerkt_geduckt'][5]})")
+
+
 if PART == "hinrichtung_vorn_bew":   # Handtest 2 Task 9: wehrlosen Banditen von vorn hinrichten (Schwert)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, vor_bandit(110)), (8.1, wehrlos_treffer), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.0, hr_log("ende")),
@@ -3631,6 +3659,9 @@ if PART == "hinrichtung_hinten_bew":   # angeschlichen von hinten (geduckt, Band
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.0, duck), (8.0, vor_bandit(110, hinten=True)), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.6, hr_log("spielt")), (12.0, hr_log("ende")),
              (12.1, hr_end("hinten", "AS_1H_Execution_01", "AS_1H_Enemy_Execution_01")), (12.4, None)]
+if PART == "schleich_bemerkt_bew":   # 17.10. (IsValid-Falle in AC_AshBandit.HinrichtbarInfo): bemerkter, wacher Bandit -> geduckt kein Schleichangriff
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.0, duck), (8.0, vor_bandit(110, seitlich=0.0)), (8.9, hr_log("vorher")),
+             (9.0, bandit_bemerkt), (10.0, vor_bandit(110, seitlich=0.0)), (10.9, hr_log("bemerkt_geduckt")), (11.0, schleich_bemerkt_end), (11.2, None)]
 if PART == "schleich_bew":   # Schleichangriff: geduckt neben ahnungslosem Banditen -> Ducken-Angriff, doppelter Schaden; danach bemerkt -> normal
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (7.0, duck), (8.0, vor_bandit(110, seitlich=0.0)), (8.9, hr_log("bereit")),
              (9.0, swing), (9.12, swing_release), (9.3, hr_log("schleicht")), (10.8, hr_log("nach_schleich")),
@@ -4429,10 +4460,10 @@ def gier_pruefen(label, folgen):
 
 
 if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera, Schwert -> nicht (Review Focus 1); Bogen-Kapitel 17.10.: im Stand per Dreh-Schritt (bis 1 s)
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (9.6, gier_pruefen("Bogen", True)), (9.65, tempo_ist("Bogen gesenkt (Bogen-Kapitel: normal schnell)", mindest=450)),
-             (9.7, frei_on), (9.8, sprint_on), (10.7, dreht_ist("Sprint mit Bogen", False)), (10.75, tempo_ist("Sprint mit Bogen", mindest=450)),
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (9.6, gier_pruefen("Bogen", True)), (9.65, tempo_ist("Bogen gesenkt (S7even 17.10.: Tempo wie Mocap)", mindest=180, hoechst=300)),
+             (9.7, frei_on), (9.8, sprint_on), (10.7, dreht_ist("Sprint mit Bogen", False)), (10.75, tempo_ist("Sprint mit Bogen (Bow_Sprint)", mindest=500, hoechst=640)),
              (10.8, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.85, lambda: st.update(sprint=False)), (11.6, dreht_ist("nach dem Sprint", True)),
-             (11.65, tempo_ist("nach dem Sprint", mindest=450)),
+             (11.65, tempo_ist("nach dem Sprint (Mocap-Tempo)", mindest=180, hoechst=300)),
              (11.8, equip("Weapon_Sword")), (13.4, gier_merken("gier0")), (13.5, kamera_drehen(90.0)), (14.1, gier_pruefen("Schwert", False)),
              (14.15, tempo_ist("Schwert", mindest=450)), (14.3, None)]
 # Prüf-Hilfen der Bogen-Teile (13.10.); beim Umbau bogen_dreh_bew am 17.10. versehentlich mitgelöscht, Abschluss-Prüfer

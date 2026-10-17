@@ -262,7 +262,9 @@ await ensureFn(AB, "HinrichtbarInfo", [["Lebt", "bool", "out"], ["Ahnungslos", "
 await writeFn(AB, "HinrichtbarInfo", [], `(fn HinrichtbarInfo ()
   ; für BP_AshPlayerCharacter AshHinrichtungSuchen (fremde ESRPG-Werte sind dort nicht lesbar): lebt, ahnungslos (kein TargetActor), Leben
   (bind ch (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)))
-  (return (Class|BPCharacterBase|GetIsAlive :self ch) (not (Utilities|IsValid (Class|BPCharacterBase|GetTargetActor :self ch))) (Class|BPCharacterBase|GetHealth :self ch)))`);
+  ; „ahnungslos“ als Wert über IsValidClass(GetClass …): „Utilities|IsValid“ baut der DSL nur als Verzweigungs-Makro, als Wert wurde es
+  ; „(not false)“ = jeder Bandit ahnungslos (Schleichangriff auch auf kämpfende Banditen; Fund 17.10., Tools/dsl_isvalid_pruefen.py)
+  (return (Class|BPCharacterBase|GetIsAlive :self ch) (not (Utilities|IsValidClass (Utilities|GetClass (Class|BPCharacterBase|GetTargetActor :self ch)))) (Class|BPCharacterBase|GetHealth :self ch)))`);
 await writeFn(AB, "WehrlosSchleife", [], `(fn WehrlosSchleife ()
   (if (and (Variables|Default|GetWehrlos) (not (Variables|Default|GetWirdHingerichtet)))
     (CallFunction|SpieleZeile :Zeile "Ash_Betaeubt_Schleife")))`);
