@@ -37,7 +37,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 |---|---|
 | Bewegung, GASP | `reference/gasp-einbau.md`, `reference/bewegung-einbau.md`, `superpowers/plans/2026-10-15-bewegung-runde-b.md` |
 | Umrechnen (Retarget) | `reference/umrechner-vergleich.md` |
-| Bogen | `superpowers/specs/2026-10-17-bogen-kapitel-design.md`, `reference/bogen-dateien.md`, `tests/bogen-kapitel-handtest.md` |
+| Bogen | `superpowers/specs/2026-10-17-bogen-kapitel-design.md`, `reference/bogen-dateien.md`, `tests/bogen-kapitel-handtest.md`, `analysis/2026-10-17-bogen-morgenbericht.md`, `analysis/2026-10-17-bogen-chat-abschluss.md` |
 | Bäume, Holz | `superpowers/specs/2026-10-16-baeume-faellen-design.md`, `tests/baeume-faellen-handtest.md` |
 | Rohstoffe, Pflanzen | `analysis/2026-10-16-kapitel-ressourcen.md`, `analysis/2026-10-17-pflanzen-rohstoffe-einbauplan.md`, `reference/ressourcen-sichtung-*.md` |
 | Werkzeuge | `analysis/2026-10-15-kapitel-werkzeuge.md`, `superpowers/plans/2026-10-15-werkzeuge-beil-hacke-messer.md` |
