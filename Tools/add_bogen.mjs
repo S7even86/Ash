@@ -1,0 +1,414 @@
+// Bogen-Kapitel (Plan docs/superpowers/plans/2026-10-17-bogen-kapitel.md): Logik von AC_AshBogen + Haken an der Figur.
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bogen.mjs <schritt...>   (Editor offen, kein Play; Bauteil anlegen:
+// setup_combat_components.py AC_AshBogen, Pfeil: bogen_setup.py pfeil, Werte: bogen_setup.py werte)
+// Schritte: bauteil (Variablen, Funktionen, Ereignisse), haken (AshBogenSpannen vor TryChargeInteraction der Figur).
+// Alle Funktionen heißen Bg* – gleichnamige Funktionen anderer Bauteile (AC_AshKampf.Eingabe) bog der DSL sonst um (Lehre 16.10./17.10.).
+// DANACH IMMER: ue_remote.py "G:/Game/Tools/bogen_setup.py speichern" – der DSL kompiliert nur, speichert nicht.
+// Multicast-Ereignis BgStopp setzt Tools/ash_rpc.mjs /Game/Ash/Systems/Combat/AC_AshBogen BgStopp --multicast (einmalig).
+// Alles Entscheidende läuft auf dem Server: ESRPG ruft ItemMainInteraction schon auf dem Server auf (wie TryAttack beim Faustkampf).
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  // Vorschaubild-Figur meldet nach dem Kompilieren der Figur TRASH_AC_AshCameraMode – harmlos (Gedächtnis „TRASH CameraMode“)
+  const nurTrash = c.split("\n").filter(Boolean).every(z => /Attempted to access TRASH_|Accessed None trying to read .*BP_AshPlayerCharacter/.test(z));
+  if (nurTrash && res.json.result?.isError) { console.log(`ASH ${tool}: nur TRASH_AC_AshCameraMode-Meldungen – ignoriert`); return null; }
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const short = bp => bp.split(".").pop();
+async function writeFn(bp, name, params, code) {
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else {
+    await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+    for (const [pn, pt, dir] of params) {
+      const input_param = dir !== "out";
+      if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param });
+      else if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param });
+      else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param });
+    }
+  }
+  await call("write_graph_dsl", { graph, code });
+  console.log(`ASH-BG Funktion ${short(bp)}.${name} geschrieben`);
+}
+const compile = async (bp, strict = true) => { await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: strict }); console.log(`ASH-BG ${short(bp)} kompiliert`); };
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
+    if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
+  }
+}
+const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+const pin = (node, dir, i) => ({ direction: dir === "out" ? "EGPD_Output" : "EGPD_Input", index_id: i, node });
+const idx = (pins, names) => { const i = pins.findIndex(p => names.includes(p.name)); if (i < 0) throw new Error(`Pin ${names} fehlt: ${pins.map(p => p.name)}`); return i; };
+
+const BG = "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen";
+const CH = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+const FIG_C = "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player_C";   // wie AC_AshWerkzeug (Typ BP_AshPlayerCharacter ließ die Klassen-Aufrufe nicht zu)
+const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent.BP_ContainerComponent_C";
+const ROW = { refPath: "/Script/Engine.DataTableRowHandle" };
+const DT_ITEMS = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items";
+const PFEIL_C = "/Game/Ash/Items/Arrow/BP_AshPfeil.BP_AshPfeil_C";
+const PF = "/Game/Ash/Items/Arrow/BP_AshPfeil.BP_AshPfeil";
+const STEPS = process.argv.slice(2);
+const werte = { category: "Ash|Bogen" }, liste = { container: "ARRAY", category: "Ash|Bogen" };
+const V = n => `(Variables|Default|Get${n})`;
+const W = n => `(Variables|Ash|Bogen|Get${n})`;
+const FIG = V("Figur");
+const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
+const ZIELT = `(Class|BPCharacterBase|GetShouldAiming :self ${FIG})`;
+const HB = `(Class|BPCharacterPlayer|GetHotbarContainer :self ${FIG})`;
+const INV = `(Class|BPCharacterPlayer|GetInventoryContainer :self ${FIG})`;
+
+if (STEPS.includes("bauteil")) {
+  await ensureVars(BG, [
+    // Zustand: 0 kein Bogen, 1 bereit, 2 zielen, 3 spannen, 4 gespannt, 5 Schlag (Runde 2) – Server setzt, alle lesen (ABP/Prüfungen)
+    ["Zustand", "int", { rep: "Replicated" }], ["SpannAnteil", "float", { rep: "Replicated" }], ["PfeilArt", "name", { rep: "Replicated" }],
+    ["SchussArt", "int", { rep: "Replicated" }], ["SpannStart", "float"], ["BogenSlot", "int"],
+    ["BogenContainer", { class: CONT_C }], ["Figur", { class: FIG_C }], ["AshFigur", { class: "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter_C" }],
+    // Werte: Tools/bogen_setup.py werte (ash_boegen.csv, Abschnitt WERTE)
+    ["BogenNamen", "name", liste], ["BogenSpannzeit", "float", liste], ["BogenKraft", "float", liste], ["BogenTempo", "float", liste],
+    ["PfeilArten", "name", liste], ["MinSpann", "float", werte], ["TempoMin", "float", werte],
+    ["SpannZeile", ROW, werte], ["SchussZeileSt", ROW, werte], ["SchussZeileCr", ROW, werte], ["PfeilHandle", ROW, werte]]);
+  await tickLeeren();
+  for (const g of ["BgTick", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
+  await compile(BG, false);
+  // ESRPG-Funktionen der Figur/des Geschosses lassen sich aus dem Bauteil nicht sicher aufrufen („Could not connect pin Figur to self“)
+  // -> kleine Hilfen in BP_AshPlayerCharacter und BP_AshPfeil (Muster AshHaeutenMesserZeigen)
+  await writeFn(CH, "AshBogenAbnutzen", [["Container", { class: CONT_C }], ["Slot", "int"]], `(fn AshBogenAbnutzen (Container Slot)
+  ; Server: Bogen-Haltbarkeit -1 je Schuss
+  (Interactions|Items|TryToChangeItemDurability :Container Container :Slot Slot :Value -1.0))`);
+  await compile(CH, false);
+  await writeFn(PF, "AshAbschiessen", [["Richtung", { refPath: "/Script/CoreUObject.Vector" }], ["Tempo", "float"], ["Faktor", "float"]], `(fn AshAbschiessen (Richtung Tempo Faktor)
+  ; Server, gleich nach dem Spawn (AC_AshBogen.Schiessen): Schaden × Spann × Kraft, Tempo nach Spannung, dann fliegen
+  (Variables|Settings|Damage|SetMinDamageMultiplier (* (Variables|Settings|Damage|GetMinDamageMultiplier) Faktor))
+  (Variables|Settings|Damage|SetMaxDamageMultiplier (* (Variables|Settings|Damage|GetMaxDamageMultiplier) Faktor))
+  (Projectile|LaunchProjectile :LaunchDirection Richtung :OverrideSpeed true :OverriddenSpeed Tempo))`);
+  await compile(PF, false);
+
+  await writeFn(BG, "BgVerbinden", [], `(fn BgVerbinden ()
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
+    (:then
+      (Variables|Default|SetFigur ch)
+      (bind ash (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ch)
+        (:then
+          (Variables|Default|SetAshFigur ash))
+        (:CastFailed)))
+    (:CastFailed)))`);
+
+  await writeFn(BG, "BgHatBogen", [["Ergebnis", "bool", "out"]], `(fn BgHatBogen ()
+  ; gleiche Regel wie Haltung 4 (AshFindPuppet): Hand-Gegenstand heißt *Bow* (alle vier Bögen) – Ruling Task 1
+  (return (Utilities|String|Contains (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG})) "bow")))`);
+
+  await writeFn(BG, "BgBogenIndex", [["Ergebnis", "int", "out"]], `(fn BgBogenIndex ()
+  ; Zeile des Bogens in der Hand -> Index in ash_boegen.csv (unbekannt -> 0)
+  (bind item (Container|Items|GetItem ${V("BogenContainer")} ${V("BogenSlot")}))
+  (bind i (Utilities|Array|FindItem ${W("BogenNamen")} (ItemsLibrary|Property|GetItemID item)))
+  (return (select (< i 0) 0 i)))`);
+
+  await writeFn(BG, "BgArtMenge", [["Art", "name"], ["Ergebnis", "int", "out"]], `(fn BgArtMenge (Art)
+  ; Anzahl Pfeile dieser Art in Schnellleiste + Inventar
+  (bind (a f1) (Utilities|Map|Find (Container|Items|GetItemList :self ${HB}) Art))
+  (bind (b f2) (Utilities|Map|Find (Container|Items|GetItemList :self ${INV}) Art))
+  (return (+ a b)))`);
+
+  await writeFn(BG, "BgPfeilWaehlen", [["Gefunden", "bool", "out"]], `(fn BgPfeilWaehlen ()
+  ; gewählte Art; ist sie leer oder keine Pfeilart (None zählt sonst die leeren Plätze mit), die erste vorhandene aus PfeilArten
+  ; (Reihenfolge = Mausrad, Runde 4)
+  (bind jetzt (CallFunction|BgArtMenge :Art ${V("PfeilArt")}))
+  (if (or (<= jetzt 0) (not (Utilities|Array|ContainsItem ${W("PfeilArten")} ${V("PfeilArt")})))
+    (for a ${W("PfeilArten")}
+      (bind m (CallFunction|BgArtMenge :Art a))
+      (bind alt (CallFunction|BgArtMenge :Art ${V("PfeilArt")}))
+      (if (and (> m 0) (or (<= alt 0) (not (Utilities|Array|ContainsItem ${W("PfeilArten")} ${V("PfeilArt")}))))
+        (Variables|Default|SetPfeilArt a))))
+  (bind danach (CallFunction|BgArtMenge :Art ${V("PfeilArt")}))
+  (return (and (> danach 0) (Utilities|Array|ContainsItem ${W("PfeilArten")} ${V("PfeilArt")}))))`);
+
+  await writeFn(BG, "BgPfeilAbziehen", [], `(fn BgPfeilAbziehen ()
+  ; einen Pfeil der gewählten Art abziehen: zuerst Schnellleiste, sonst Inventar (Muster add_crafting.mjs RemoveRequiredItems)
+  (bind eins (Utilities|Array|MakeArray (Utilities|Struct|MakeSTRItem (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS}" :RowName ${V("PfeilArt")}) 1 -1 -1.0 -1.0)))
+  (bind (a f) (Utilities|Map|Find (Container|Items|GetItemList :self ${HB}) ${V("PfeilArt")}))
+  (if (> a 0)
+    (Container|Items|RemoveRequiredItems :self ${HB} :RequiredItems eins)
+    (else
+      (Container|Items|RemoveRequiredItems :self ${INV} :RequiredItems eins))))`);
+
+  await writeFn(BG, "BgSpielen", [["Zeile", ROW]], `(fn BgSpielen (Zeile)
+  ; Montage aus DT_AshAnimations_Player – ESRPG verteilt sie an alle Rechner
+  (bind ch ${FIG})
+  (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle Zeile))
+  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+  (if found
+    (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)))`);
+
+  await writeFn(BG, "BgPfeilZeigen", [["An", "bool"]], `(fn BgPfeilZeigen (An)
+  ; Pfeil auf der Sehne: Nachricht an den Bogen (Server) -> IsCharged (repliziert, OnRep schaltet das Bauteil Arrow);
+  ; AshBogenPfeil legt ihn an die Hände. „Interactions|Combat|SetChargedState“ ist doppelt (Human/Player) -> Nachrichten-Knoten
+  (Interfaces|BPIUsableItem|SetChargedStateBPI(Message) :self (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG}) :NewCharged An))`);
+
+  await writeFn(BG, "BgStoppOptik", [], `(fn BgStoppOptik ()
+  ; jeder Rechner (Multicast BgStopp): Spann-Montage im Oberkörper beenden
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "UpperBody"))`);
+  await compile(BG, false);
+  {
+    const eg = { refPath: `${BG}:EventGraph` };
+    if (!(await call("find_nodes", { graph: eg, title: "BgStopp" })).filter(n => !/CallFunction/.test(n.refPath)).length) {
+      const e = await call("add_event", { blueprint: { refPath: BG }, event_name: "BgStopp", position: { x: 0, y: 1200 } });
+      const f = await call("create_node", { graph: eg, type_id: "CallFunction|BgStoppOptik", pos: { x: 400, y: 1200 } });
+      const ei2 = await info(e), fi = await info(f);
+      await call("connect_pins", { output_pin: pin(e, "out", ei2.output_pins.findIndex(p => p.name === "then")), input_pin: pin(f, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
+      console.log("ASH-BG Ereignis BgStopp angelegt (Multicast: Tools/ash_rpc.mjs … --multicast)");
+    }
+    await compile(BG, false);
+  }
+
+  await writeFn(BG, "BgAbbrechen", [], `(fn BgAbbrechen ()
+  ; Spannen ohne Schuss beenden: nichts verbraucht
+  (Variables|Default|SetSpannAnteil 0.0)
+  (Variables|Default|SetZustand (select ${ZIELT} 2 1))
+  (CallFunction|BgPfeilZeigen :An false)
+  ; ESRPG-Ladezustand nicht hängen lassen (Wechsel aufs Schwert ließ ShouldCharging an)
+  (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging false)
+  (CallFunction|BgStopp))`);
+
+  await writeFn(BG, "BgSpannRechnen", [], `(fn BgSpannRechnen ()
+  ; Anteil = Zeit seit Spannbeginn / Spannzeit des Bogens (Fertigkeiten-Faktor folgt mit Paket 9)
+  (bind i (CallFunction|BgBogenIndex))
+  (bind dauer (Math|Float|Max(Float) (Utilities|Array|Get(acopy) ${W("BogenSpannzeit")} i) 0.05))
+  (Variables|Default|SetSpannAnteil (Math|Float|Clamp(Float) (/ (- ${NOW} ${V("SpannStart")}) dauer) 0.0 1.0))
+  (if (>= ${V("SpannAnteil")} 1.0)
+    (Variables|Default|SetZustand 4)))`);
+
+  await writeFn(BG, "BgSpannenStarten", [], `(fn BgSpannenStarten ()
+  ; Bogen heil und ein Pfeil vorhanden -> spannen
+  (bind item (Container|Items|GetItem ${V("BogenContainer")} ${V("BogenSlot")}))
+  (bind ok (CallFunction|BgPfeilWaehlen))
+  (if (and ok (ItemsLibrary|State|ItemIsNotBroken :Item item))
+    (Variables|Default|SetZustand 3)
+    (Variables|Default|SetSpannStart ${NOW})
+    (Variables|Default|SetSpannAnteil 0.0)
+    (CallFunction|BgSpielen :Zeile ${W("SpannZeile")})
+    (CallFunction|BgPfeilZeigen :An true)))`);
+
+  await writeFn(BG, "BgPfeilStart", [["Ort", { refPath: "/Script/CoreUObject.Vector" }, "out"]], `(fn BgPfeilStart ()
+  ; Abschussort: Pfeil-Bauteil des Bogens (liegt an den Händen), sonst rechte Hand
+  (bind ch ${FIG})
+  (bind hand (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self ch) :InSocketName "hand_r"))
+  (bind bogen (Utilities|Casting|CastToBP_UsableItem_Bow :Object (Class|BPCharacterPlayer|GetUsableItemActor :self ch))
+    (:then
+      (return (Transformation|GetWorldLocation :self (Class|BPUsableItemBow|GetArrow :self bogen))))
+    (:CastFailed
+      (return hand))))`);
+
+  await writeFn(BG, "BgSchiessen", [], `(fn BgSchiessen ()
+  ; Server: Pfeil (BP_AshPfeil) aus der Hand zum Zielpunkt der Kamera (wie ESRPG BP_Ability_Launch), Tempo/Schaden nach Spannung,
+  ; Pfeil -1, Bogen-Haltbarkeit -1, Schuss-Montage
+  (bind ok (CallFunction|BgPfeilWaehlen))
+  (if (not ok)
+    (CallFunction|BgAbbrechen)
+    (return))
+  (bind ch ${FIG})
+  (bind i (CallFunction|BgBogenIndex))
+  (bind spann ${V("SpannAnteil")})
+  ; Pfeilart fürs Geschoss (BP_AshArrowProjectile liest AshLastAmmo des Schützen im Aufbau-Skript)
+  (Class|BPAshPlayerCharacter|SetAshLastAmmo :self ${V("AshFigur")} :AshLastAmmo ${V("PfeilArt")})
+  (bind start (CallFunction|BgPfeilStart))
+  (bind (zo zr) (GameLibrary|Utility|GetAimVariables (Pawn|GetController :self ch)))
+  (bind fern (+ zo (* (Math|Vector|GetForwardVector zr) 10000.0)))
+  (bind (h getroffen) (Collision|LineTraceByChannel :Start zo :End fern :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (b1 o1 t1 d1 l1 i1 n1 in1 p1 a1 c1 hb1 bo1 it1 e1 f1 s1 en1) (Collision|BreakHitResult h))
+  (bind rot (Math|Rotator|FindLookatRotation start (select getroffen i1 fern)))
+  (bind pfeil (Game|SpawnActorfromClass :Class "${PFEIL_C}" :SpawnTransform (Math|Transform|MakeTransform start rot) :CollisionHandlingOverride "AlwaysSpawn" :Owner ch))
+  ; Instigator + ProjectileHandle erscheinen erst mit gesetzter Klasse -> spawnPins() verdrahtet sie nach dem Schreiben
+  (bind fak (* spann (Utilities|Array|Get(acopy) ${W("BogenKraft")} i)))
+  (bind tmin ${W("TempoMin")})
+  (bind tempo (* (Utilities|Array|Get(acopy) ${W("BogenTempo")} i) (+ tmin (* (- 1.0 tmin) spann))))
+  (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung (Math|Vector|GetForwardVector rot) :Tempo tempo :Faktor fak)
+  (CallFunction|BgPfeilAbziehen)
+  (Class|BPAshPlayerCharacter|AshBogenAbnutzen :self ${V("AshFigur")} :Container ${V("BogenContainer")} :Slot ${V("BogenSlot")})
+  (CallFunction|BgSpielen :Zeile (select (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)) ${W("SchussZeileCr")} ${W("SchussZeileSt")}))
+  (CallFunction|BgPfeilZeigen :An false)
+  (Variables|Default|SetSpannAnteil 0.0)
+  (Variables|Default|SetZustand (select ${ZIELT} 2 1)))`);
+
+  await spawnPins("BgSchiessen", { Instigator: "Variables|Default|GetFigur", ProjectileHandle: "Variables|Ash|Bogen|GetPfeilHandle" });
+
+  await writeFn(BG, "BgLoslassen", [], `(fn BgLoslassen ()
+  ; ab MinSpann schießen, darunter abbrechen (kein Pfeil verbraucht)
+  (CallFunction|BgSpannRechnen)
+  (if (>= ${V("SpannAnteil")} ${W("MinSpann")})
+    (CallFunction|BgSchiessen)
+    (else
+      (CallFunction|BgAbbrechen))))`);
+
+  await writeFn(BG, "BgEingabe", [["Release", "bool"], ["Container", { class: CONT_C }], ["Slot", "int"], ["Erledigt", "bool", "out"]], `(fn BgEingabe (Release Container Slot)
+  ; Server, aus AshBogenLinks vor ESRPGs ItemMainInteraction. Bogen in der Hand -> immer erledigt (kein ESRPG-Laden, kein Schuss aus der Hüfte)
+  (bind hat (CallFunction|BgHatBogen))
+  (if (not hat)
+    (return false))
+  (Variables|Default|SetBogenContainer Container)
+  (Variables|Default|SetBogenSlot Slot)
+  (bind z ${V("Zustand")})
+  (if Release
+    (if (or (== z 3) (== z 4))
+      (CallFunction|BgLoslassen))
+    (return true))
+  (if (and ${ZIELT} (< z 3))
+    (CallFunction|BgSpannenStarten)
+    ; ESRPG-Loslassen schaltet ShouldCharging wieder aus -> BgTick erkennt daran das Loslassen
+    (if (>= ${V("Zustand")} 3)
+      (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging true)))
+  ; ohne Zielen: Bogen-Schlag (Runde 2)
+  (return true))`);
+
+  await writeFn(BG, "BgTick", [], `(fn BgTick ()
+  ; Server: Zustand 0/1/2 nachführen; beim Spannen Anteil rechnen, ohne Bogen oder ohne Zielen abbrechen
+  (bind hat (CallFunction|BgHatBogen))
+  (bind z ${V("Zustand")})
+  (bind ziel ${ZIELT})
+  (if (or (== z 3) (== z 4))
+    (if (and hat ziel)
+      ; Loslassen: ESRPG setzt beim Loslassen der linken Taste ShouldCharging aus (ItemMainInteraction -> SetChargingMode false)
+      (if (Class|BPCharacterBase|GetShouldCharging :self ${FIG})
+        (CallFunction|BgSpannRechnen)
+        (else
+          (CallFunction|BgLoslassen)))
+      (else
+        (CallFunction|BgAbbrechen)))
+    (elif (!= z 5)
+      (Variables|Default|SetZustand (select hat (select ziel 2 1) 0)))))`);
+  await compile(BG, false);
+
+  const graph = { refPath: `${BG}:EventGraph` };
+  await tickLeeren();
+  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (Components|SetIsReplicated :ShouldReplicate true)
+  (CallFunction|BgVerbinden))
+
+(event EventTick (DeltaSeconds)
+  (if (Networking|HasAuthority :self (Components|GetOwner))
+    (CallFunction|BgTick)))` });
+  await compile(BG);
+}
+
+// SpawnActorfromClass: Pins aus „Expose on Spawn“ (ProjectileHandle) und Instigator kennt der DSL beim Anlegen nicht -> nachträglich
+// je Pin einen neuen Getter-Knoten anlegen und verbinden
+async function spawnPins(fn, verbindungen) {
+  const graph = { refPath: `${BG}:${fn}` };
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+  const sp = nodes.find(([, i]) => /SpawnActor/.test(i.type_id ?? ""));
+  if (!sp) throw new Error(`${fn}: kein SpawnActor-Knoten`);
+  const [sn, si] = sp;
+  let y = 400;
+  for (const [pinName, getter] of Object.entries(verbindungen)) {
+    const k = si.input_pins.findIndex(p => p.name === pinName);
+    if (k < 0) throw new Error(`${fn}: Pin ${pinName} fehlt am Spawn (${si.input_pins.map(p => p.name)})`);
+    const g = await call("create_node", { graph, type_id: getter, pos: { x: -300, y: (y += 120) } });
+    const gi = await info(g);
+    await call("connect_pins", { output_pin: pin(g, "out", gi.output_pins.findIndex(p => p.name !== "then")), input_pin: pin(sn, "in", k) });
+  }
+  console.log(`ASH-BG ${fn}: Spawn-Pins ${Object.keys(verbindungen)} verbunden`);
+}
+
+// Ereignis-Graph: BeginPlay/Tick neu, Multicast-Ereignisse (Bg*-Ereignisse, per ash_rpc.mjs gesetzt) und deren Funktionsaufrufe bleiben
+async function tickLeeren() {
+  const graph = { refPath: `${BG}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) {
+    const t = (await info(n)).type_id ?? "";
+    if (!/BgStopp/.test(t)) await call("delete_node", { node: n });
+  }
+}
+
+// Override mit Parent:-Knoten – davor Haken mit Ausgang Erledigt (wahr -> Parent übersprungen); Eingänge des Hakens werden mit den
+// gleichnamigen Parametern der Funktion verbunden. Nur umverdrahten, nie per DSL schreiben (Lehre TryAttack 14.10.).
+async function vorschalten(fn, haken) {
+  if (!(await graphNames(CH)).includes(fn)) await call("add_function_graph", { blueprint: { refPath: CH }, graph_name: fn });
+  const graph = { refPath: `${CH}:${fn}` };
+  const nodes = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) nodes.push([n, await info(n)]);
+  const find = rx => nodes.find(([, i]) => rx.test(i.type_id ?? ""));
+  if (nodes.find(([, i]) => (i.type_id ?? "").split("|").pop() === haken)) { console.log(`ASH-BG ${fn}: ${haken} schon vorgeschaltet`); return; }
+  const [entry, ei] = nodes.find(([n]) => /FunctionEntry/.test(n.refPath));
+  const [par, pi] = find(new RegExp(`Parent:${fn}`));
+  const ret = find(/ReturnNode/);
+  const mk = async (type_id, x, y) => { const n = await call("create_node", { graph, type_id, pos: { x, y } }); return [n, await info(n)]; };
+  const [hk, hi] = await mk(`CallFunction|${haken}`, 250, -250);
+  const [br, bi] = await mk("Utilities|FlowControl|Branch", 550, -250);
+  const link = (a, ai, an, b, bi2, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, an)), input_pin: pin(b, "in", idx(bi2.input_pins, bn)) });
+  await call("break_pins", { output_pin: pin(entry, "out", idx(ei.output_pins, ["then"])), input_pin: pin(par, "in", idx(pi.input_pins, ["execute"])) });
+  await link(entry, ei, ["then"], hk, hi, ["execute"]);
+  for (const p of ei.output_pins) if (p.name !== "then" && hi.input_pins.some(q => q.name === p.name)) await link(entry, ei, [p.name], hk, hi, [p.name]);
+  await link(hk, hi, ["then"], br, bi, ["execute"]);
+  await link(hk, hi, ["Erledigt"], br, bi, ["Condition"]);
+  await link(br, bi, ["else"], par, pi, ["execute"]);
+  if (ret) {
+    const [rn, ri] = ret;
+    await link(br, bi, ["then"], rn, ri, ["execute"]);
+  }
+  console.log(`ASH-BG ${fn}: ${haken} vorgeschaltet (Eingänge ${ei.output_pins.map(p => p.name).filter(n => n !== "then")}), sonst Parent:${fn}`);
+}
+
+// Wie vorschalten(), aber für ESRPG-Funktionen ohne Rückgabewert (Überschreibung = Ereignis im EventGraph der Figur):
+// Ereignis -> Haken (gleichnamige Eingänge) -> Branch(Erledigt) -> sonst Parent-Aufruf mit denselben Eingängen
+async function vorschaltenEreignis(evType, fn, haken) {
+  const graph = { refPath: `${CH}:EventGraph` };
+  const da = [];
+  for (const n of await call("find_nodes", { graph, title: haken })) da.push(await info(n));
+  if (da.some(i => (i.type_id ?? "").endsWith(haken))) { console.log(`ASH-BG ${fn}: ${haken} schon vorgeschaltet`); return; }
+  const mk = async (type_id, x, y) => { const n = await call("create_node", { graph, type_id, pos: { x, y } }); return [n, await info(n)]; };
+  const [ev, evi] = await mk(evType, -3000, 9000);
+  const typen = await call("find_node_types", { graph, type_id_filter: fn, context_pins: [] });
+  const parTyp = typen.find(t => /Parent/i.test(t));
+  console.log(`ASH-BG ${fn}: Typen nach Ereignis ${JSON.stringify(typen)}`);
+  if (!parTyp) throw new Error(`${fn}: kein Parent-Knotentyp – Ereignis angelegt, Parent fehlt (manuell prüfen)`);
+  const [hk, hi] = await mk(`CallFunction|${haken}`, -2650, 9000);
+  const [br, bi] = await mk("Utilities|FlowControl|Branch", -2300, 9000);
+  const [par, pi] = await mk(parTyp, -2000, 9150);
+  const link = (a, ai, an, b, bi2, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, an)), input_pin: pin(b, "in", idx(bi2.input_pins, bn)) });
+  await link(ev, evi, ["then"], hk, hi, ["execute"]);
+  for (const p of evi.output_pins) if (p.name !== "then") {
+    if (hi.input_pins.some(q => q.name === p.name)) await link(ev, evi, [p.name], hk, hi, [p.name]);
+    if (pi.input_pins.some(q => q.name === p.name)) await link(ev, evi, [p.name], par, pi, [p.name]);
+  }
+  await link(hk, hi, ["then"], br, bi, ["execute"]);
+  await link(hk, hi, ["Erledigt"], br, bi, ["Condition"]);
+  await link(br, bi, ["else"], par, pi, ["execute"]);
+  console.log(`ASH-BG ${fn}: Ereignis-Überschreibung mit ${haken} vor ${parTyp} (Eingänge ${evi.output_pins.map(p => p.name).filter(n => n !== "then")})`);
+}
+
+if (STEPS.includes("haken")) {
+  // ESRPG ItemMainInteraction ist „event-shape“ (Parent-Aufruf lässt sich per Werkzeug nicht anlegen) -> Haken vor TryChargeInteraction,
+  // das ESRPG für aufladbare Gegenstände (Bogen) beim Drücken ruft; Loslassen erkennt AC_AshBogen über ShouldCharging (BgTick)
+  const BGK = "(Variables|Default|GetAshBogen)";
+  if ((await graphNames(CH)).includes("AshBogenLinks")) await call("remove_function_graph", { blueprint: { refPath: CH }, graph_name: "AshBogenLinks" });
+  await writeFn(CH, "AshBogenSpannen", [["Erledigt", "bool", "out"]], `(fn AshBogenSpannen ()
+  ; vor ESRPGs TryChargeInteraction: Bogen in der Hand -> AC_AshBogen (Spannen; ohne Zielen später Bogen-Schlag), sonst ESRPG wie bisher
+  (return (Class|ACAshBogen|BgEingabe :self ${BGK} :Release false :Container (Variables|State|Interactions|GetInteractionItemContainer) :Slot (Variables|State|Interactions|GetInteractionItemSlot))))`);
+  await compile(CH, false);
+  await vorschalten("TryChargeInteraction", "AshBogenSpannen");
+  await compile(CH, false);
+  console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:TryChargeInteraction` } }));
+}
