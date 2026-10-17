@@ -121,3 +121,5 @@ Holz wird nach **Gruppen** benannt, nicht nach Baumart (Eiche und Buche dürfen 
 | **Kirschholz** – Endgame | **Yoshino-Kirsche** (Megaplants, im Lager `Megaplant_Library/Tree_Yoshino_Cherry`) | neu | Endgame; seltener Einzelbaum, kein Wald. Skelett-Modell mit Knochen-Wind → Fällen braucht Unterstützung in `BP_AshTree_Base` oder Umwandlung in ein festes Modell (Wind weg) – beim Einbau klären |
 
 Folge: Buche gibt **Hartholz** (heute noch Weichholz über `Ash_Tree_Spruce_Stueck`) → Beutezeile umstellen. Interne Zeilennamen bleiben, nur die Anzeigenamen ändern sich (Rezepte und Spielstände bleiben gültig).
+
+**S7even 17.10.:** Kirschholz / Yoshino-Kirsche kommt **nach dem Slice** (nicht im Vertical Slice).
