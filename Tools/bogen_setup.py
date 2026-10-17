@@ -4,6 +4,8 @@
 #   pfeil     BP_AshPfeil anlegen (Kind von BP_AshArrowProjectile: Stecken, Bruch, Pfeilarten, richtige Art beim Aufheben – Ruling Task 3)
 #   umrechnen2 Runde-2-Animationen aus Bow_MocapAnimPack auf MetaHuman (nur fehlende; Umrechner RTG_AshBogen_To_MH vom 13.10.)
 #   pruefen2  Runde-2-Kopien: Wurzelweg/Becken je Animation, Force Root Lock für Schleifen auf der Stelle (Leerlauf, Betäubung-Schleife)
+#   ausweichen Bogen-Ausweichen (Task 8): Kopien Bow_St/Cr_Dodge_B/L/R_Ash_MH mit eingerechnetem Wurzelweg (Original: Becken pendelt
+#             nur auf der Stelle) + Zeilen Ash_Bogen_Ausweichen_<St|Cr>_<B|L|R> (Vorlage Ash_Dodge_Roll)
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -21,6 +23,7 @@ PART = sys.argv[1] if len(sys.argv) > 1 else "werte"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft – erst beenden")
 eal = unreal.EditorAssetLibrary
+AL = unreal.AnimationLibrary
 BOGEN = "/Game/Ash/Systems/Combat/AC_AshBogen"
 PFEIL = "/Game/Ash/Items/Arrow/BP_AshPfeil"
 FIGUR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
@@ -121,6 +124,68 @@ if PART == "pruefen2":
         fail(f"pruefen2: {fehler}")
     print(TAG, "pruefen2 OK", len(RUNDE2))
 
+# ---- Ausweichen mit Bogen (Task 8): Weg und Zeitfenster (Anteil der Länge) des eingerechneten Wurzelwegs
+AUSWEICH_WEG = {"St": 150.0, "Cr": 120.0}     # cm, wie der normale Ausweichschritt (150)
+AUSWEICH_FENSTER = (0.12, 0.55)               # Beckenmessung 17.10.: größte Auslenkung bei 0,45–0,52 der Länge
+AUSWEICH_RICHTUNG = {"B": (0.0, -1.0), "L": (1.0, 0.0), "R": (-1.0, 0.0)}   # MetaHuman-Raum: +Y vorn, +X links
+
+
+def _glatt(x):
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3.0 - 2.0 * x)
+
+
+if PART == "ausweichen":
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    vorlage = next(r for r in rows if r[0] == "Ash_Dodge_Roll")
+    fertig = []
+    for h in ("St", "Cr"):
+        for d, (dx, dy) in AUSWEICH_RICHTUNG.items():
+            quelle, ziel = f"{MH}/Bow_{h}_Dodge_{d}_MH", f"{MH}/Bow_{h}_Dodge_{d}_Ash_MH"
+            if not eal.does_asset_exist(ziel):
+                eal.duplicate_asset(quelle, ziel)
+            seq, orig = unreal.load_asset(ziel), unreal.load_asset(quelle)
+            nf = AL.get_num_frames(orig)
+            L = orig.get_play_length()
+            keys = [AL.get_bone_pose_for_frame(orig, "root", f, False) for f in range(nf + 1)]   # immer vom Original (wiederholbar)
+            a, b = AUSWEICH_FENSTER
+            locs = []
+            for f, k in enumerate(keys):
+                w = _glatt(((f / max(nf, 1)) - a) / (b - a)) * AUSWEICH_WEG[h]
+                locs.append(k.translation + unreal.Vector(dx * w, dy * w, 0.0))
+            seq.get_editor_property("controller").set_bone_track_keys("root", locs, [k.rotation for k in keys], [k.scale3d for k in keys], True)
+            AL.set_bone_compression_settings(seq, AL.get_bone_compression_settings(seq))   # neu komprimieren (Lehre kampf_setup werte)
+            seq.set_editor_property("enable_root_motion", True)
+            seq.set_editor_property("force_root_lock", False)
+            seq.modify()
+            eal.save_loaded_asset(seq, only_if_is_dirty=False)
+            zeile = f"Ash_Bogen_Ausweichen_{h}_{d}"
+            r = [zeile] + list(vorlage[1:])
+            r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+            r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{ziel.split('/')[-1]}'\"", r[2])
+            if zeile in namen:
+                rows[namen.index(zeile)] = r
+            else:
+                rows.append(r)
+                namen.append(zeile)
+            ende = AL.get_bone_pose_for_frame(seq, "root", nf, False).translation
+            fertig.append((zeile, round(L, 2), round(ende.x), round(ende.y)))
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    print(TAG, "ausweichen", eal.save_loaded_asset(dt, only_if_is_dirty=False), fertig)
+    # AC_AshDodge: Wahl 0 vorn, 1 zurück, 2 links, 3 rechts, 4..7 Diagonalen (benutzt werden 1..3; Rest = zurück)
+    dbp = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshDodge")
+    dcdo = unreal.get_default_object(dbp.generated_class())
+    for var, h in (("BogenAnims", "St"), ("BogenAnimsCr", "Cr")):
+        reihe = ["B", "B", "L", "R", "B", "B", "B", "B"]
+        dcdo.set_editor_property(var, [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Ausweichen_{h}_{d}") for d in reihe])
+    unreal.BlueprintEditorLibrary.compile_blueprint(dbp)
+    dbp.modify()
+    print(TAG, "AC_AshDodge Bogen-Zeilen", eal.save_loaded_asset(dbp, only_if_is_dirty=False), [str(x.row_name) for x in dcdo.get_editor_property("BogenAnims")][:4])
+
 if PART == "kopien":
     AL = unreal.AnimationLibrary
     for neu, alt in KOPIEN.items():
@@ -195,7 +260,7 @@ if PART == "werte":
 
 if PART == "speichern":
     out = []
-    for pfad in (BOGEN, PFEIL, FIGUR, "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur"):
+    for pfad in (BOGEN, PFEIL, FIGUR, "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur", "/Game/Ash/Systems/Combat/AC_AshKampf", "/Game/Ash/Systems/Combat/AC_AshDodge"):
         if not eal.does_asset_exist(pfad):
             continue
         bp = unreal.load_asset(pfad)

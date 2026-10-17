@@ -124,12 +124,14 @@ if (STEPS.includes("bauteil")) {
   (bind s ${V("Schlag")})
   (bind konter (and (not Schwer) (< ${NOW} ${V("KonterBis")})))
   (bind sprint (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ${FIG})) (Variables|Ash|Kampf|GetSprintTempo)) (not ${NACH_AUSWEICHEN})))
-  (return (select konter 10
+  ; Bogen-Kapitel Task 7 (17.10.): Bogen in der Hand -> Bogen-Kombo B1..B5 (Rollen 11..15), schwer/Konter/Lauf gibt es mit Bogen nicht
+  (bind bogen (>= (Class|ACAshBogen|GetZustand :self (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ${FIG} :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C"))) 1))
+  (return (select bogen (select (and (>= s 11) (< s 15)) (+ s 1) 11) (select konter 10
     (select (== s 0) (select Schwer 5 (select sprint 9 1))
       (select (or (== s 1) (== s 9)) (select Schwer 6 2)
         (select (== s 2) (select Schwer 7 3)
           (select (== s 3) (select Schwer 8 4)
-            (select Schwer 5 1))))))))`);
+            (select Schwer 5 1)))))))))`);
 
   await writeFn(K, "Ende", [], `(fn Ende ()
   (Variables|Default|SetSchlag 0)
@@ -159,7 +161,8 @@ if (STEPS.includes("bauteil")) {
       ; ein Konter pro Parade
       (Variables|Default|SetKonterBis (select (== Rolle 10) 0.0 ${V("KonterBis")}))
       ; Task 5: ein Schlag startet die Kampfhaltung (der Lauf-Schlag aus dem Sprint nicht)
-      (Variables|Default|SetHaltung (or ${V("Haltung")} (!= Rolle 9)))
+      ; Bogen-Kapitel: Bogen-Schläge (11..15) starten keine Faust-Kampfhaltung
+      (Variables|Default|SetHaltung (or ${V("Haltung")} (and (!= Rolle 9) (< Rolle 11))))
       (Variables|Default|SetAshSchadenFaktor ${W("Faktor", "Rolle")})
       (State|ChangeEnergy :self ch :Value (* -1.0 ${W("Ausdauer", "Rolle")}) :Percent false)
       (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")}))
@@ -210,7 +213,8 @@ if (STEPS.includes("bauteil")) {
   (Variables|Default|SetHaltungBis (select (or (> ${V("Schlag")} 0) ${V("Blockt")}) (+ ${NOW} (Variables|Ash|Kampf|GetHaltungDauer)) ${V("HaltungBis")}))
   ; Sprinten beendet die Kampfhaltung (zum Weglaufen); sonst wäre die Figur im Sprint zur Kamera gedreht
   (Variables|Default|SetHaltung (and ${V("Haltung")} (not (or (or waffe (Class|BPCharacterPlayer|GetShouldSprint :self ${FIG})) (> ${NOW} ${V("HaltungBis")})))))
-  (if (and waffe (or (> ${V("Schlag")} 0) ${V("Blockt")}))
+  ; Bogen-Kapitel 17.10.: Bogen-Schläge (Rollen 11..15) laufen mit Waffe (Bogen) in der Hand – nicht beenden
+  (if (and waffe (or (and (> ${V("Schlag")} 0) (< ${V("Schlag")} 11)) ${V("Blockt")}))
     (CallFunction|WaffeGezogen)))`);
 
   // Drehen auf der Stelle: in der Kampfhaltung folgt die Figur der Kamera nur in Bewegung (MitKamera, AshGASPMove); im Stand

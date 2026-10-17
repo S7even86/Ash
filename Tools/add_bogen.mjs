@@ -289,7 +289,10 @@ if (STEPS.includes("bauteil")) {
     ; ESRPG-Loslassen schaltet ShouldCharging wieder aus -> BgTick erkennt daran das Loslassen
     (if (>= ${V("Zustand")} 3)
       (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging true)))
-  ; ohne Zielen: Bogen-Schlag (Runde 2)
+  ; ohne Zielen: Bogen-Schlag über die Faust-Kombo (AC_AshKampf Rollen 11..15, Task 7)
+  ; auch während eines Bogen-Schlags (Zustand 5): Klick = Puffer für den nächsten Kombo-Schlag
+  (if (and (and (not ${ZIELT}) (or (< z 3) (== z 5))) frei)
+    (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer false))
   (return true))`);
 
   await writeFn(BG, "BgTick", [], `(fn BgTick ()
@@ -306,8 +309,10 @@ if (STEPS.includes("bauteil")) {
           (CallFunction|BgLoslassen)))
       (else
         (CallFunction|BgAbbrechen)))
-    (elif (!= z 5)
-      (Variables|Default|SetZustand (select hat (select ziel 2 1) 0)))))`);
+    ; Zustand 5 solange ein Bogen-Schlag läuft (AC_AshKampf.Schlag 11..15)
+    (else
+      (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
+      (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0))))))`);
   await compile(BG, false);
 
   const graph = { refPath: `${BG}:EventGraph` };

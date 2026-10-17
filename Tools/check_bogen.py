@@ -9,6 +9,10 @@
 #   koop_r1 (2 Spieler, ListenServer nur für den Lauf, Task 5): Gast zielt/spannt/schießt über die Server-Wege seines PlayerManagers
 #        (Python kann den Netz-Befehl nicht als Gast auslösen – Gedächtnis „Python-RPC-Falle“): Pfeil fliegt, Gast-Pfeil -1; Host sieht
 #        die Zielneigung des Gasts und der Gast die des Hosts; steckende Pfeile in beiden Welten an derselben Stelle (<= 5 cm)
+#   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
+#        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
+#   ausweichen (1 Spieler, Task 8): mit Bogen hinten/links/rechts -> Bogen-Ausweichen (Bow_St_Dodge_*_Ash_MH, Weg >= 120 cm in die Richtung),
+#        vorn die normale Rolle; Ausweichen beim Spannen bricht das Spannen ab (kein Pfeil weg)
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -478,6 +482,136 @@ if PART == "duck":
              (10.3, links(False)), (10.8, duck_info("geduckt gedrückt")), (11.6, links(True)), (11.75, duck_info("geduckt losgelassen")), (12.0, rechts(True)),
              (12.3, sprint(True)), (12.4, lambda: st.update(frei_yaw=0.0, start=pawn().get_actor_location())), (12.45, zug(0)), (13.2, duck_info("geduckt sprint")),
              (13.3, zug(None)), (13.35, sprint(False)), (13.6, None)]
+
+PUPPE = "Kampf_Bandit_A"   # Rückstoß gibt es nur über den Treffer-Haken von Bandit/Wolf (AshRueckstoss), Kampf_Puppe_A hat ihn nicht
+K_NAMEN = ["None", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5"]
+
+
+def puppe():
+    return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if a.get_actor_label() == PUPPE), None)
+
+
+def kampf():
+    return pawn().get_component_by_class(unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshKampf").generated_class())
+
+
+def vor_puppe():
+    p, z = pawn(), puppe()
+    if not z:
+        err(f"{PUPPE} nicht gefunden")
+        return
+    tl = z.get_actor_location()
+    p.set_actor_location(unreal.Vector(tl.x - 120.0, tl.y, p.get_actor_location().z), False, True)
+    yaw = unreal.MathLibrary.find_look_at_rotation(p.get_actor_location(), tl).yaw
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw))
+    p.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw), False)
+    st["puppe0"] = (float(z.get_editor_property("Health")), z.get_actor_location())
+    st["ks"] = []
+
+
+def k_probe():
+    k = kampf()
+    n = K_NAMEN[k.get_editor_property("Schlag")] if k else "?"
+    if not st.setdefault("ks", []) or st["ks"][-1] != n:
+        st["ks"].append(n)
+
+
+def schlag_pruefen():
+    seq = [x for x in st.get("ks", []) if x != "None"]
+    z = puppe()
+    h0, l0 = st["puppe0"]
+    h1, l1 = float(z.get_editor_property("Health")), z.get_actor_location()
+    weg = ((l1 - l0) * unreal.Vector(1, 1, 0)).length()
+    print(f"{TAG} Bogen-Schlag: Folge {seq}, Puppe Leben {h0:.0f} -> {h1:.0f}, zurück {weg:.0f} cm, Zustand {zustand()}")
+    if seq[:3] != ["B1", "B2", "B3"]:
+        err(f"Bogen-Schlag: Folge {seq} statt B1-B2-B3")
+    if h1 >= h0:
+        err("Bogen-Schlag: Puppe ohne Schaden")
+    if weg < 15.0:
+        err(f"Bogen-Schlag: Puppe weicht nur {weg:.0f} cm zurück (soll >= 15)")
+
+
+def kein_schlag_beim_zielen():
+    k = kampf()
+    if k and k.get_editor_property("Schlag") != 0:
+        err(f"beim Zielen startete ein Schlag ({K_NAMEN[k.get_editor_property('Schlag')]})")
+
+
+if PART == "schlag":
+    # Klick je Schlag (gemerkt wird nur der nächste – wie beim Faustkampf): B1 sofort, Klick in B1 -> B2 ab 40 %, Klick in B2 -> B3
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, vor_puppe), (8.2, links(False)), (8.25, links(True)), (8.7, links(False)), (8.75, links(True)),
+             (9.5, links(False)), (9.55, links(True))] + [(8.2 + i / 30.0, k_probe) for i in range(120)] + \
+            [(12.3, schlag_pruefen), (12.5, rechts(False)), (12.9, links(False)), (13.2, kein_schlag_beim_zielen), (13.25, links(True)), (13.4, rechts(True)), (13.6, None)]
+    STEPS.sort(key=lambda x: x[0])   # Proben zwischen die Klicks (ein Schritt je Bild)
+
+def k_spur(label):
+    def fn():
+        k = kampf()
+        w = {v: k.get_editor_property(v) for v in ("Schlag", "Puffer", "Naechster", "SchlagZeit")}
+        print(f"{TAG} Kampf {label}: {w}, Montage {montage_anim()}, Zustand {zustand()}, ShouldCharging {pawn().get_editor_property('ShouldCharging')}")
+    return fn
+
+
+if PART == "schlag_diag":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, vor_puppe), (8.2, links(False)), (8.3, k_spur("nach Drücken")), (8.35, links(True)),
+             (8.6, k_spur("0,4 s")), (9.2, k_spur("1 s")), (10.5, lambda: kampf().call_method("Eingabe", (False,))), (10.6, k_spur("direkt Eingabe")),
+             (11.2, k_spur("direkt 0,6 s")), (12.5, None)]
+
+DODGE_C = "/Game/Ash/Systems/Combat/AC_AshDodge"
+
+
+def ausweichen(name, x, y, soll):
+    def fn():
+        import math
+        p = pawn()
+        p.call_method("ChangeEnergy", (1000.0, False))
+        st["aw"] = {"name": name, "soll": soll, "ort": p.get_actor_location(), "gier": p.get_actor_rotation().yaw, "montage": []}
+        p.get_component_by_class(unreal.load_asset(DODGE_C).generated_class()).call_method("AltDruck", (unreal.Vector2D(x, y),))
+    return fn
+
+
+def aw_probe():
+    if "aw" in st:
+        m = montage_anim()
+        if m and (not st["aw"]["montage"] or st["aw"]["montage"][-1] != m):
+            st["aw"]["montage"].append(m)
+
+
+def aw_soll(bogen_anim):
+    def fn():
+        import math
+        p, r = pawn(), st.pop("aw")
+        d = p.get_actor_location() - r["ort"]
+        rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=r["gier"])
+        vor, rechts = unreal.MathLibrary.get_forward_vector(rot), unreal.MathLibrary.get_right_vector(rot)
+        w = math.degrees(math.atan2(d.x * rechts.x + d.y * rechts.y, d.x * vor.x + d.y * vor.y))
+        weit = math.hypot(d.x, d.y)
+        fehler = (w - r["soll"] + 540.0) % 360.0 - 180.0
+        print(f"{TAG} Ausweichen {r['name']}: Richtung {w:.0f}° (soll {r['soll']}°), {weit:.0f} cm, Montagen {r['montage']}")
+        if abs(fehler) > 30.0 or weit < 120.0:
+            err(f"Ausweichen {r['name']}: Richtung {w:.0f}° statt {r['soll']}° oder zu kurz ({weit:.0f} cm)")
+        bogen = any("Bow_" in m and "Dodge" in m for m in r["montage"])
+        if bogen != bogen_anim:
+            err(f"Ausweichen {r['name']}: Bogen-Animation {'fehlt' if bogen_anim else 'gespielt, soll normale Rolle'} ({r['montage']})")
+    return fn
+
+
+def an_platz():
+    p = pawn()
+    p.set_actor_location(SPOT_PLAYER, False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=90.0))
+
+
+if PART == "ausweichen":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 5))]
+    t = 8.0
+    for name, x, y, soll, bogen in (("zurück", 0.0, -1.0, 180.0, True), ("links", -1.0, 0.0, -90.0, True), ("rechts", 1.0, 0.0, 90.0, True), ("vorn", 0.0, 1.0, 0.0, False)):
+        STEPS += [(t, an_platz), (t + 0.3, ausweichen(name, x, y, soll))] + [(t + 0.35 + i / 30.0, aw_probe) for i in range(40)] + [(t + 1.8, aw_soll(bogen))]
+        t += 2.3
+    STEPS += [(t, an_platz), (t + 0.3, rechts(False)), (t + 0.6, merken("aw0")), (t + 0.7, links(False)), (t + 1.2, zustand_ist("spannen vor dem Ausweichen", 3)),
+              (t + 1.3, ausweichen("beim Spannen", 0.0, -1.0, 180.0)), (t + 1.8, lambda: zustand()[0] in (3, 4) and err(f"Spannen läuft nach dem Ausweichen weiter {zustand()}")),
+              (t + 1.9, links(True)), (t + 2.3, verbraucht("Ausweichen beim Spannen", "aw0", 0, 0, 0)), (t + 2.4, rechts(True)), (t + 2.6, None)]
+    STEPS.sort(key=lambda x: x[0])
 
 
 PREPARE = {}

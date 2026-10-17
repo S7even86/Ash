@@ -91,6 +91,9 @@ await ensureVars(DG, [
   ["DodgeAnims", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }], ["WartetWahl", "int"],
   // Liste A2 (S7even 15.10.): in der Kampfhaltung kurzer Ausweichschritt statt Rolle (Tools/kampf_setup.py schritte_kampf)
   ["SchrittAnims", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }],
+  // Bogen-Kapitel Task 8 (17.10.): Ausweichen mit Bogen hinten/links/rechts (Zeilen Ash_Bogen_Ausweichen_*; Werte bogen_setup.py ausweichen)
+  ["BogenAnims", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }],
+  ["BogenAnimsCr", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }],
   ["SchrittSekunden", "float", combat], ["SchrittKosten", "float", combat],
   // S7even 15.10.: Alt kurz tippen = Schritt, gedrückt halten (AltHaltenSek) = Rolle – überall, nicht nur in der Kampfhaltung
   ["SchrittModus", "bool"], ["AltHaltenSek", "float", combat]]);
@@ -128,6 +131,13 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
       (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)))
       (bind cm (Class|Character|GetCharacterMovement :self ch))
       (bind halt ${HALT})
+      ; Bogen-Kapitel Task 8: Bogen in der Hand -> hinten/links/rechts Bogen-Ausweichen (Kopien mit Wurzelweg), vorn die normale Rolle;
+      ; Diagonalen hinten -> hinten (Figur dreht um die Abweichung wie bei den Rollen)
+      (bind bogenk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
+      (bind bwahl (select (or (== Wahl 6) (== Wahl 7)) 1 Wahl))
+      (bind bogenweg (and (>= (Class|ACAshBogen|GetZustand :self bogenk) 1) (and (>= bwahl 1) (<= bwahl 3))))
+      (bind wahl2 (select bogenweg bwahl Wahl))
+      (bind schritt (or ${V("SchrittModus")} bogenweg))
       (bind now (Utilities|Time|GetGameTimeinSeconds))
       ; Handtest 15.10. (k1/k5): der schnelle Ausweichschritt hebt die Figur auf unebenem Boden kurz vom Boden (IsFalling, Wurzel-Höhe 0) –
       ; bis 0,3 s nach Ende einer Ausweichbewegung zählt das noch als Boden (sonst verfiel das nachgeholte Ausweichen)
@@ -145,7 +155,7 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
       ; Animation zählt: ohne (oder beim Ausblenden) liefert MontageGetPosition 0 – das ist nicht „frisch“
       (bind frisch (and (and (Animation|Montage|MontageIsActive :self animi :Montage (Animation|Montage|GetCurrentActiveMontage :self animi)) (< pos 0.1))
                         (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))
-      (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${KOSTEN}))
+      (bind ok (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) (select schritt ${T("SchrittKosten")} ${T("DodgeStaminaCost")})))
                          (and grounded (not (Class|BPCharacterPlayer|GetIsOverloaded :self ch))))
                     (and (>= (- now ${V("LastDodge")}) ${V("AktDauer")})
                          (or cancel (not (or attacking (Class|BPCharacterBase|GetUpperBody :self ch)))))))
@@ -155,20 +165,24 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "DodgeNachholen" :Time 0.12 :bLooping false)
       (elif ok
         (Variables|Default|SetLastDodge now)
-        (Variables|Default|SetAktSchritt ${V("SchrittModus")})
-        (Variables|Default|SetAktDauer ${DAUER})
+        (Variables|Default|SetAktSchritt schritt)
+        (Variables|Default|SetAktDauer (select schritt ${T("SchrittSekunden")} ${T("DodgeRollSeconds")}))
         ; Schlag abbrechen: mit der Schlag-Animation enden auch ihre Zustands-Notifies (IsAttacking, Slot-Sperre)
         (if cancel
           (Animation|StopAnimMontage :self ch))
-        (State|ChangeEnergy :self ch :Value (* -1.0 ${KOSTEN}) :Percent false)
+        (State|ChangeEnergy :self ch :Value (* -1.0 (select schritt ${T("SchrittKosten")} ${T("DodgeStaminaCost")})) :Percent false)
         (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation true)
-        (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw (- (.yaw (Math|Rotator|MakeRotfromX WorldDir)) ${WINKEL("Wahl")})) :bTeleportPhysics false)
+        (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw (- (.yaw (Math|Rotator|MakeRotfromX WorldDir)) ${WINKEL("wahl2")})) :bTeleportPhysics false)
         (Class|Actor|SetCanbeDamaged :self ch :bCanBeDamaged false)
-        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select ${V("SchrittModus")} (Utilities|Array|Get(acopy) ${T("SchrittAnims")} Wahl) (Utilities|Array|Get(acopy) ${T("DodgeAnims")} Wahl))))
+        ; Bogen-Kapitel: Ausweichen beendet ein laufendes Spannen (nichts verbraucht)
+        (if (>= (Class|ACAshBogen|GetZustand :self bogenk) 3)
+          (Class|ACAshBogen|BgAbbrechen :self bogenk))
+        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select bogenweg (select (Movement|IsCrouching :self cm) (Utilities|Array|Get(acopy) ${T("BogenAnimsCr")} bwahl) (Utilities|Array|Get(acopy) ${T("BogenAnims")} bwahl))
+          (select ${V("SchrittModus")} (Utilities|Array|Get(acopy) ${T("SchrittAnims")} Wahl) (Utilities|Array|Get(acopy) ${T("DodgeAnims")} Wahl)))))
         (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
         (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndIFrames" :Time ${T("DodgeIFrames")} :bLooping false)
-        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndRoll" :Time ${DAUER} :bLooping false)
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndRoll" :Time (select schritt ${T("SchrittSekunden")} ${T("DodgeRollSeconds")}) :bLooping false)
         ; Ausweichen hält die Kampfhaltung wach wie ein Schlag (sonst endet sie nach HaltungDauer und Alt rollt plötzlich 4,5 m)
         (if halt
           (Class|ACAshKampf|SetHaltungBis :self ${KAMPF_KOMP} :HaltungBis (+ now (Class|ACAshKampf|GetHaltungDauer :self ${KAMPF_KOMP}))))
