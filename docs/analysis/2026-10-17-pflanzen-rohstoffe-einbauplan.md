@@ -107,3 +107,5 @@ Lager `/Game/Sichtung/L_Sichtung_9_Pflanzen` – 276 Modelle aus 14 Packs, je Pa
 
 Nicht auf der Karte: PN Wild Berries (liegen nur in Ash; Brombeere,
 Heidelbeere, Himbeere), Megaplants (Skelett-Modelle, nach dem Slice). Lager öffnen: `G:\AshLager\AshLager\AshLager.uproject`.
+
+**S7even 17.10.: Hanf wird ein eigener abbaubarer Rohstoff** („Hanf“, neuer Gegenstand), Modelle UltimateFarming `SM_Hemp_A/B/C` (Karte Nr. 288–290; `SM_Hemp_Starter` 291 = Setzling-Stufe). Wofür (Seil, Sehne, Stoff) klären beim Bau.
