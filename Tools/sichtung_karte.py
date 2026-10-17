@@ -5,6 +5,9 @@ Lager:  ue_remote.py "G:/Game/Tools/sichtung_karte.py" --project AshLager   -> /
 Ash:    ue_remote.py "G:/Game/Tools/sichtung_karte.py ash" --project Ash  -> /Game/Ash/Dev/Spike/Sichtung/L_Sichtung_Ash (Spike/ ist git-ignoriert)
 Schwimmen (S7even 15.10.): „sichtung_karte.py schwimmen“ im Lager -> /Game/Sichtung/L_Sichtung_5_Schwimmen, nur Schwimm-Animationen,
         Reihen Ein-/Ausstieg, Tauchen, Treiben, Schwimmen; Nummern S1, S2 … (eigener Index Saved/sichtung_schwimmen.json).
+Bogen (S7even 18.10.): „sichtung_karte.py bogen“ im Lager -> /Game/Sichtung/L_Sichtung_6_Bogen, nur die drei Bogen-Pakete (Archer Animset
+        Pro nur In-Place, ohne Wurzelweg-Doppel und ohne Animationen des Bogens selbst), Reihen nach Bogen-Bewegung, Nummern B1, B2 …
+        (eigener Index Saved/sichtung_bogen.json).
 Daten: <Projekt>/Saved/anim_sources.json (lager_anim_sources.py). Schreibt <Projekt>/Saved/sichtung_karte.json (Nummer -> Animation)."""
 import collections
 import json
@@ -17,6 +20,7 @@ if unreal.EditorLevelLibrary.get_pie_worlds(False):
     raise RuntimeError("Play/Simulieren läuft – erst beenden")
 ASH = len(sys.argv) > 1 and sys.argv[1] == "ash"
 SCHWIMM = len(sys.argv) > 1 and sys.argv[1] == "schwimmen"
+BOGEN = len(sys.argv) > 1 and sys.argv[1] == "bogen"
 SAVED = unreal.Paths.project_saved_dir()
 src = json.load(open(SAVED + "anim_sources.json", encoding="utf-8"))
 PACKNAME = {"/Game/Vendor/Animations": "GASP", "/Game/SpearAnimationsV2": "Mega Spear", "/Game/Vendor/QuaterniusUAL": "Quaternius",
@@ -144,6 +148,52 @@ if SCHWIMM:
         else:
             del packs[pack]
 
+# ---- Bogen-Karte: drei Bogen-Pakete, Reihen nach Bogen-Bewegung (S7even 18.10.: auf der Kampf-Karte „voll unübersichtlich“, dort landete
+# fast alles unter Zielen/Schießen, weil jeder Name „Bow“ enthält)
+BOGEN_PAKETE = {"Archer Animset Pro (❓)", "Bow MocapAnimPack (❓)", "Third Person Archery"}
+BOGEN_POSES = ["Stehen", "Gehen", "Laufen", "Sprinten", "Start/Stopp/Drehen", "Zielen/Spannen/Schießen", "Gehen mit Zielen", "Laufen mit Zielen",
+               "Start/Stopp/Drehen mit Zielen", "Blickrichtung", "Geduckt", "Geduckt mit Zielen", "Nahkampf", "Ausweichen", "Springen/Fallen",
+               "Ziehen/Wegstecken", "Treffer", "Tod", "Sonstiges"]
+
+
+def bogen_pose(n):
+    has = lambda rx: re.search(rx, n, re.I)
+    for pose, rx in (("Blickrichtung", r"LookAt|AimOffset|(?-i:AO_)|_AO$"), ("Tod", r"Death|Dead|Dying"),
+                     ("Treffer", r"Hit_R|Hit_L|Hit_F|Hit_B|_Hit|Reaction|Reatcion|Stun|Stagger|Knock"), ("Nahkampf", r"Melee|Attack|Bash|Kick|Punch"),
+                     ("Ziehen/Wegstecken", r"Equip|Holster|Sheath|TakeUp|Take_Up|PutAway|Put_Away|TakeHide|Hide"), ("Ausweichen", r"Dodge|Roll|Evade|Dash"),
+                     ("Springen/Fallen", r"Jump|Fall|Land")):
+        if has(rx):
+            return pose
+    zielt = has(r"Aim|Pull|Shoot|Draw|Release|Fire|Charge|Nock")
+    if has(r"Crouch|(^|_)Cr_|Sneak"):
+        return "Geduckt mit Zielen" if zielt else "Geduckt"
+    if has(r"Sprint"):
+        return "Sprinten"
+    if has(r"Turn|Trun|Rotate|Start|Stop|Pivot|_2_|_to_"):
+        return "Start/Stopp/Drehen mit Zielen" if zielt else "Start/Stopp/Drehen"
+    if has(r"Walk"):
+        return "Gehen mit Zielen" if zielt else "Gehen"
+    if has(r"Run|Jog|Strafe|Locomotion|Move"):
+        return "Laufen mit Zielen" if zielt else "Laufen"
+    if zielt:
+        return "Zielen/Spannen/Schießen"
+    if has(r"Idle|Stand|Patrol|Breath|Wait"):
+        return "Stehen"
+    return "Sonstiges"
+
+
+if BOGEN:
+    for pack in list(packs):
+        if pack not in BOGEN_PAKETE:
+            del packs[pack]
+            continue
+        neu = collections.defaultdict(list)
+        for x in [x for v in packs[pack].values() for x in v]:
+            if "/ArcherAnimsetPro/Animations/RootMotion/" in x or "/ArcherAnimsetPro/Animations/Bow/" in x or "/ArcherySystem/Bow/" in x:
+                continue   # Wurzelweg-Doppel der In-Place-Fassungen, Animationen des Bogens selbst
+            neu["Blickrichtung" if "AimOffset" in x else bogen_pose(x.split("/")[-1])].append(x)   # Bow_AimOffsets/St/Bow_St_Aim_* sind Blickrichtungs-Posen
+        packs[pack] = neu
+
 # ---- Aufteilung in Karten (eine Karte mit allem bräuchte ~28 GB) – Nummern laufen über alle Karten durch
 KAMPF = {"Mega Spear", "Archer Animset Pro", "Third Person Archery", "Bow MocapAnimPack", "Flexible Combat", "Close Combat",
          "Fantasy Characters", "Combat Magic", "RamsterZ", "Free Anims Mix"}
@@ -155,6 +205,8 @@ if ASH:
     TEILE = [("L_Sichtung_Ash", lambda p: True)]
 if SCHWIMM:
     TEILE = [("L_Sichtung_5_Schwimmen", lambda p: True)]
+if BOGEN:
+    TEILE = [("L_Sichtung_6_Bogen", lambda p: True)]
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 
@@ -172,13 +224,17 @@ def sign(text, loc, size, label):
 
 
 STEP, ROW, PACKGAP, MAXCOL = 220.0, 420.0, 900.0, 40
+if BOGEN:   # S7even 18.10.: „nimm dir ruhig mehr Platz“
+    STEP, ROW, PACKGAP = 320.0, 650.0, 1600.0
 # Feste Reihen-Reihenfolge in JEDEM Paket (S7even 11.10.: „immer die gleiche Reihenfolge Idle … usw.“), leere Reihen bleiben stehen
 POSE_ORDER = ["Stehen", "Gehen/Laufen", "Sprinten", "Drehen/Start/Stopp", "Ducken/Kriechen", "Springen/Fallen/Landen",
               "Ausweichen/Rolle/Rutschen", "Angriff", "Block/Parieren", "Treffer", "Werfen", "Zielen/Schießen", "Zaubern",
               "Arbeiten/Benutzen", "Sitzen/Liegen", "Reden/Gesten", "Tod", "Sonstiges"]
 if SCHWIMM:
     POSE_ORDER = [pz for pz, _ in SWIM_POSES]
-PRE = "S" if SCHWIMM else ""
+if BOGEN:
+    POSE_ORDER = BOGEN_POSES
+PRE = "S" if SCHWIMM else "B" if BOGEN else ""
 index, missing, nr, done_packs = {}, [], 0, set()
 for mapname, sel in TEILE:
     my = sorted([(pk, ps) for pk, ps in packs.items() if pk not in done_packs and sel(pk)], key=lambda t: t[0].lower())   # Pakete alphabetisch
@@ -242,8 +298,8 @@ for mapname, sel in TEILE:
     unreal.log_warning(f"{TAG} {mapname}: {n_map} Figuren ({', '.join(pk for pk, _ in my)})")
     unreal.SystemLibrary.collect_garbage()
 entf = {str(10000 + i): {"paket": r[0], "pose": r[1], "name": r[2], "pfad": r[3], "grund": r[4]} for i, r in enumerate(removed)}
-json.dump({"index": index, "fehlt": missing, "entfernt": entf}, open(SAVED + ("sichtung_schwimmen.json" if SCHWIMM else "sichtung_karte.json"), "w", encoding="utf-8"), ensure_ascii=False)
-if not ASH and not SCHWIMM:
+json.dump({"index": index, "fehlt": missing, "entfernt": entf}, open(SAVED + ("sichtung_schwimmen.json" if SCHWIMM else "sichtung_bogen.json" if BOGEN else "sichtung_karte.json"), "w", encoding="utf-8"), ensure_ascii=False)
+if not ASH and not SCHWIMM and not BOGEN:
     lines = ["# Sichtungs-Karten: entfernte Animationen", "",
              "Nicht auf die Sichtungs-Karten `/Game/Sichtung/L_Sichtung_1…4` gestellt. **Die Dateien selbst liegen weiter im Lager**; gelöscht",
              "wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (Filter beim Aufbau).", ""]
