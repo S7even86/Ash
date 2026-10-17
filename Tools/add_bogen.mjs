@@ -97,9 +97,12 @@ if (STEPS.includes("bauteil")) {
     // Runde 3 (Task 10): starker Schuss, Zittern, Kamera-Ruck
     ["SchussHartSt", ROW, werte], ["SchussHartCr", ROW, werte], ["StarkAb", "float", werte], ["ZitternAb", "float", werte], ["ZitternEnde", "float", werte],
     ["ZitternGrad", "float", werte], ["RuckLeicht", "float", werte], ["RuckStark", "float", werte],
-    ["VollSeit", "float"], ["ZitterGier", "float"], ["ZitterNeigung", "float"], ["LetztesTempo", "float"]]);
+    ["VollSeit", "float"], ["ZitterGier", "float"], ["ZitterNeigung", "float"], ["LetztesTempo", "float"],
+    // Runde 3 (Task 13): Zeitlupe allein (Server, Zl*) / Fokus im Koop (eigener Rechner, Fk*)
+    ["ZeitlupeDauer", "float", werte], ["ZeitlupeFaktor", "float", werte], ["ZeitlupeAbkling", "float", werte],
+    ["ZlAn", "bool"], ["ZlStart", "float"], ["ZlBereit", "float"], ["FkAn", "bool"], ["FkStart", "float"], ["FkBereit", "float"]]);
   await tickLeeren();
-  for (const g of ["BgTick", "BgLeerlauf", "BgZittern", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
+  for (const g of ["BgTick", "BgLeerlauf", "BgZittern", "BgZeitlupe", "BgFokus", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
   await compile(BG, false);
   // ESRPG-Funktionen der Figur/des Geschosses lassen sich aus dem Bauteil nicht sicher aufrufen („Could not connect pin Figur to self“)
   // -> kleine Hilfen in BP_AshPlayerCharacter und BP_AshPfeil (Muster AshHaeutenMesserZeigen)
@@ -270,6 +273,10 @@ if (STEPS.includes("bauteil")) {
   (Class|BPAshPlayerCharacter|AshBogenAbnutzen :self ${V("AshFigur")} :Container ${V("BogenContainer")} :Slot ${V("BogenSlot")})
   ; Runde 3: ab StarkAb starker Schuss (Bow_*_Shoot_Hard, Ton „Sehne schwingt nach“ als Marke) und stärkerer Kamera-Ruck
   (bind stark (>= spann ${W("StarkAb")}))
+  ; Runde 3 Wucht: ESRPG nennt den Schützen als Verursacher -> AshRueckstoss (Bandit/Wolf) liest seinen Schadens-Faktor: 1,0 = leichter
+  ; Rückstoß + Zucken, > 1,0 = Faust-Rückstoß + Taumeln. ponytail: Faktor gilt bis zum nächsten Schuss/Schlag, ein Pfeil im Flug
+  ; während eines Bogen-Schlags (0,4) trifft leicht – eigener Wert am Pfeil, falls das stört
+  (Class|ACAshKampf|SetAshSchadenFaktor :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :AshSchadenFaktor (select stark 1.01 1.0))
   (bind geduckt (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)))
   (CallFunction|BgSpielen :Zeile (select stark (select geduckt ${W("SchussHartCr")} ${W("SchussHartSt")}) (select geduckt ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
   (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor (select stark ${W("RuckStark")} ${W("RuckLeicht")}))
@@ -331,7 +338,8 @@ if (STEPS.includes("bauteil")) {
   (bind ch ${FIG})
   (if (Pawn|IsLocallyControlled :self ch)
     (bind pc (Pawn|GetController :self ch))
-    (if (== ${V("Zustand")} 4)
+    ; Runde 3: im Fokus (Koop) kein Zittern
+    (if (and (== ${V("Zustand")} 4) (not ${V("FkAn")}))
       (if (<= ${V("VollSeit")} 0.0)
         (Variables|Default|SetVollSeit ${NOW}))
       (bind a (* (Math|Float|Clamp(Float) (/ (- (- ${NOW} ${V("VollSeit")}) ${W("ZitternAb")}) (Math|Float|Max(Float) (- ${W("ZitternEnde")} ${W("ZitternAb")}) 0.1)) 0.0 1.0) ${W("ZitternGrad")}))
@@ -376,6 +384,44 @@ if (STEPS.includes("bauteil")) {
   (CallFunction|BgLeerlauf))`);
   await compile(BG, false);
 
+  const ECHT = "(Utilities|Time|GetRealTimeSeconds)";
+  const SPIELER = "(Utilities|Array|Length (Class|GameStateBase|GetPlayerArray :self (Game|GetGameState)))";
+  const MIX = "/Game/Ash/Systems/Combat/SoundMix_AshFokus.SoundMix_AshFokus";
+  await writeFn(BG, "BgZeitlupe", [], `(fn BgZeitlupe ()
+  ; Runde 3, Server, Spieler allein: voll gespannt -> globale Zeit ZeitlupeFaktor höchstens ZeitlupeDauer s (echte Zeit); endet beim
+  ; Schuss/Abbruch oder wenn ein Mitspieler beitritt, danach ZeitlupeAbkling s Pause. Mit Mitspieler: BgFokus auf dem eigenen Rechner
+  (bind echt ${ECHT})
+  (bind allein (<= ${SPIELER} 1))
+  (if ${V("ZlAn")}
+    (if (or (or (!= ${V("Zustand")} 4) (not allein)) (> (- echt ${V("ZlStart")}) ${W("ZeitlupeDauer")}))
+      (Utilities|Time|SetGlobalTimeDilation :TimeDilation 1.0)
+      (Variables|Default|SetZlAn false)
+      (Variables|Default|SetZlBereit (+ echt ${W("ZeitlupeAbkling")})))
+    (else
+      (if (and (and (== ${V("Zustand")} 4) allein) (>= echt ${V("ZlBereit")}))
+        (Utilities|Time|SetGlobalTimeDilation :TimeDilation ${W("ZeitlupeFaktor")})
+        (Variables|Default|SetZlAn true)
+        (Variables|Default|SetZlStart echt)))))`);
+
+  await writeFn(BG, "BgFokus", [], `(fn BgFokus ()
+  ; Runde 3, eigener Rechner, mit Mitspieler: gleiche Regeln wie die Zeitlupe, die Welt läuft normal – nur Ton gedämpft
+  ; (SoundMix_AshFokus) und kein Zittern (BgZittern). Zustand kommt repliziert vom Server
+  (bind ch ${FIG})
+  (if (Pawn|IsLocallyControlled :self ch)
+    (bind echt ${ECHT})
+    (bind koop (> ${SPIELER} 1))
+    (if ${V("FkAn")}
+      (if (or (or (!= ${V("Zustand")} 4) (not koop)) (> (- echt ${V("FkStart")}) ${W("ZeitlupeDauer")}))
+        (Audio|PopSoundMixModifier :InSoundMixModifier "${MIX}")
+        (Variables|Default|SetFkAn false)
+        (Variables|Default|SetFkBereit (+ echt ${W("ZeitlupeAbkling")})))
+      (else
+        (if (and (and (== ${V("Zustand")} 4) koop) (>= echt ${V("FkBereit")}))
+          (Audio|PushSoundMixModifier :InSoundMixModifier "${MIX}")
+          (Variables|Default|SetFkAn true)
+          (Variables|Default|SetFkStart echt))))))`);
+  await compile(BG, false);
+
   const graph = { refPath: `${BG}:EventGraph` };
   await tickLeeren();
   await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
@@ -384,8 +430,17 @@ if (STEPS.includes("bauteil")) {
 
 (event EventTick (DeltaSeconds)
   (CallFunction|BgZittern)
+  (CallFunction|BgFokus)
   (if (Networking|HasAuthority :self (Components|GetOwner))
-    (CallFunction|BgTick)))` });
+    (CallFunction|BgTick)
+    (CallFunction|BgZeitlupe)))
+
+(event EventEndPlay (EndPlayReason)
+  ; Figur weg während Zeitlupe/Fokus (Tod, Verlassen) -> Zeit und Ton zurück
+  (if ${V("ZlAn")}
+    (Utilities|Time|SetGlobalTimeDilation :TimeDilation 1.0))
+  (if ${V("FkAn")}
+    (Audio|PopSoundMixModifier :InSoundMixModifier "${MIX}")))` });
   await compile(BG);
 }
 
@@ -495,6 +550,154 @@ if (STEPS.includes("tod")) {
     (:CastFailed
       (Interactions|Base|Death :KillerController InstigatedBy))))`);
   await compile(CH, false);
+}
+
+if (STEPS.includes("pfeil_treffer")) {
+  // Runde 3 (Task 11): Pfeil steckt in Figuren (BP_AshPfeilSteckt am nächsten Knochen, höchstens SteckMax), prallt von Flächen aus
+  // PrallFlaechen ab (Stein/Metall, ash_pfeil_treffer.csv); Tod -> Pfeile (Bruch-Chance) in Beutesack/Kadaver, sonst auf den Boden
+  const ST = "/Game/Ash/Items/Arrow/BP_AshPfeilSteckt.BP_AshPfeilSteckt";
+  const ST_C = `${ST}_C`;
+  const ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C";
+  const LOOT_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_LootContainer.BP_LootContainer_C";
+  const VEC = { refPath: "/Script/CoreUObject.Vector" };
+  await ensureVars(ST, [["AmmoRow", "name"], ["Bruch", "float"], ["Tot", "bool"], ["TotSeit", "float"], ["TotOrt", VEC], ["Fertig", "bool"],
+    ["Sack", { class: "/Script/Engine.Actor" }], ["SackAbstand", "float"], ["Lebt", "bool"]]);
+  await compile(ST, false);
+  await writeFn(ST, "SteckAblegen", [], `(fn SteckAblegen ()
+  ; Pfeil als Gegenstand (Art AmmoRow): mit Bruch-Chance nichts, sonst in den Beutesack/Kadaver (Sack) oder fallend auf den Boden
+  (Variables|Default|SetFertig true)
+  ${SPUR ? `(Development|PrintString :InString (Utilities|String|Append "ASH-BOGENSPUR Ablegen " (Utilities|String|Append (Utilities|GetObjectName self) (Utilities|String|Append " Sack " (Utilities|GetObjectName (Variables|Default|GetSack))))) :bPrintToScreen false :bPrintToLog true)` : ""}
+  (if (> (Math|Random|RandomFloat) (Variables|Default|GetBruch))
+    (bind item (Game|SpawnActorfromClass :Class "${ITEM_C}" :SpawnTransform (Transformation|GetActorTransform) :CollisionHandlingOverride "AlwaysSpawn"))
+    (Class|BPItem|SetItemHandle :self item :ItemHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS}" :RowName (Variables|Default|GetAmmoRow)))
+    ; ein Pfeil (ohne SetAmount nimmt ConstructionInit die Vorgabe-Menge der Zeile, Spur 17.10.: 25)
+    (Class|BPItem|SetAmount :self item :Amount 1)
+    (Item|ConstructionInit :self item)
+    (bind sack (Utilities|Casting|CastToBP_LootContainer :Object (Variables|Default|GetSack))
+      (:then
+        (Container|Items|TryAddItem :self (Class|BPLootContainer|GetContainerComponent :self sack) :Item (Class|BPItem|GetItemData :self item))
+        (Actor|DestroyActor :self item))
+      (:CastFailed
+        (Physics|SetSimulatePhysics :self (Class|BPItem|GetStaticMesh :self item) :bSimulate true)))))`);
+  await writeFn(ST, "SteckPruefen", [], `(fn SteckPruefen ()
+  ; Server, alle 0,5 s. Figur lebt -> nichts; Figur weg ohne Tod -> verschwinden; tot (oder danach weg) -> warten, bis ESRPG den
+  ; Beutesack bzw. Ash den Kadaver (beide BP_LootContainer) neben die Leiche legt (höchstens 5 s), dann ablegen; abgelegt -> der Pfeil
+  ; bleibt sichtbar an der Leiche, bis sie verschwindet
+  ; Gültig-Abfrage als Wert: IsValidClass(GetClass x) – „Utilities|IsValid“ baut der DSL immer als Verzweigungs-Makro (oder „false“),
+  ; mit Anweisungen dahinter fällt der Rest weg (17.10.). Das Makro nur als letzte Anweisung (unterscheidet auch „wird zerstört“)
+  (bind eltern (Actor|GetAttachParentActor))
+  ${SPUR ? `(Development|PrintString :InString (Utilities|String|Append "ASH-BOGENSPUR Pruefen " (Utilities|String|Append (Utilities|GetObjectName self) (Utilities|String|Append " Eltern " (Utilities|GetObjectName eltern)))) :bPrintToScreen false :bPrintToLog true)` : ""}
+  (Variables|Default|SetLebt false)
+  (if (Utilities|IsValidClass (Utilities|GetClass eltern))
+    (Variables|Default|SetLebt (Class|BPCharacterBase|GetIsAlive :self (Utilities|Casting|CastToBP_Character_Base :Object eltern))))
+  (if (Variables|Default|GetFertig)
+    (if (not (Utilities|IsValidClass (Utilities|GetClass eltern)))
+      (Actor|DestroyActor))
+    (else
+      (if (not (Variables|Default|GetLebt))
+        (if (and (not (Utilities|IsValidClass (Utilities|GetClass eltern))) (not (Variables|Default|GetTot)))
+          (Actor|DestroyActor)
+          (else
+            (if (not (Variables|Default|GetTot))
+              (Variables|Default|SetTot true)
+              (Variables|Default|SetTotSeit ${NOW})
+              (Variables|Default|SetTotOrt (Transformation|GetActorLocation)))
+            (Variables|Default|SetSack 0)
+            (Variables|Default|SetSackAbstand 300.0)
+            (for c (Actor|GetAllActorsOfClass :ActorClass "${LOOT_C}")
+              (bind dc (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self c) (Variables|Default|GetTotOrt)))
+              ; jeder Beutebehälter neben der Leiche – auch der schon liegende Sack, wenn der Pfeil erst die Leiche traf (Spur 17.10.)
+              (if (< dc (Variables|Default|GetSackAbstand))
+                (Variables|Default|SetSackAbstand dc)
+                (Variables|Default|SetSack c)))
+            (if (or (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetSack))) (> (- ${NOW} (Variables|Default|GetTotSeit)) 5.0))
+              (CallFunction|SteckAblegen)
+              (if (not (Utilities|IsValidClass (Utilities|GetClass eltern)))
+                (Actor|DestroyActor)))))))))`);
+  {
+    const graph = { refPath: `${ST}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (if (Networking|HasAuthority :self self)
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "SteckPruefen" :Time 0.5 :bLooping true)))` });
+  }
+  await compile(ST, false);
+
+  await ensureVars(PF, [["SteckMax", "int", { category: "Ash|Pfeil" }], ["PrallFlaechen", "int", { container: "ARRAY", category: "Ash|Pfeil" }],
+    ["MetalHitSound", { class: "/Script/Engine.SoundBase" }, { category: "Ash|Pfeil" }], ["MetalHitParticle", { class: "/Script/Engine.ParticleSystem" }, { category: "Ash|Pfeil" }],
+    ["SteckZahl", "int"], ["SteckErst", "bool"]]);
+  await compile(PF, false);
+  await writeFn(PF, "AshPfeilTreffer", [], `(fn AshPfeilTreffer ()
+  ; Server, nach AshArrowLanded (ESRPG hat den Pfeil als BP_Item abgelegt = TmpItem, sofern nicht gebrochen). ESRPGs Treffer (LocalHit)
+  ; ist privat -> kurzer Sichtstrahl entlang der Flugrichtung (liefert Figur, Fläche); der liegende Pfeil dabei ohne Kollision
+  (bind item (Variables|Ash|Pfeil|GetTmpItem))
+  (if (Utilities|IsValidClass (Utilities|GetClass item))
+    (Collision|SetActorEnableCollision :self item :bNewActorEnableCollision false))
+  (bind vor (Transformation|GetActorForwardVector))
+  (bind ort (Transformation|GetActorLocation))
+  (bind (hit blocked) (Collision|LineTraceByChannel :Start (- ort (* vor 80.0)) :End (+ ort (* vor 80.0))))
+  (if (Utilities|IsValidClass (Utilities|GetClass item))
+    (Collision|SetActorEnableCollision :self item :bNewActorEnableCollision true))
+  (bind (b0 b1 t d loc ip n inn pm ziel) (Collision|BreakHitResult hit))
+  (bind flaeche (Math|Conversions|ToInteger(Byte) (Collision|GetSurfaceType hit)))
+  ${SPUR ? `(Development|PrintString :InString (Utilities|String|Append "ASH-BOGENSPUR Treffer " (Utilities|String|Append (Utilities|GetObjectName ziel) (Utilities|String|Append " Flaeche " (Utilities|String|Append (Utilities|String|ToString(Integer) flaeche) (Utilities|String|Append " Item " (Utilities|GetObjectName item)))))) :bPrintToScreen false :bPrintToLog true)` : ""}
+  (if (== flaeche 6)
+    ; Metall kennt ESRPGs Flächen-Weiche nicht
+    (Audio|PlaySoundatLocation :Sound (Variables|Ash|Pfeil|GetMetalHitSound) :Location ip)
+    (Effects|SpawnEmitteratLocation :EmitterTemplate (Variables|Ash|Pfeil|GetMetalHitParticle) :Location ip))
+  (Utilities|IsValid item
+    (:"Is Valid"
+      (bind z (Utilities|Casting|CastToCharacter :Object ziel)
+        (:then
+          ; Figur: liegenden Pfeil durch steckenden ersetzen (am nächsten Knochen, StuckDepth tief, Flugrichtung)
+          (Actor|DestroyActor :self item)
+          (bind mesh (Class|Character|GetMesh :self z))
+          (bind (bl bone) (Components|SkinnedMesh|FindClosestBone :self mesh :TestLocation ip :bRequirePhysicsAsset true))
+          (bind tf (Math|Transform|MakeTransform :Location (+ (Transformation|GetActorLocation) (* (Transformation|GetActorForwardVector) (Variables|Ash|Pfeil|GetStuckDepth))) :Rotation (Transformation|GetActorRotation)))
+          (bind steckt (Game|SpawnActorfromClass :Class "${ST_C}" :SpawnTransform tf :CollisionHandlingOverride "AlwaysSpawn"))
+          (Class|BPAshPfeilSteckt|SetAmmoRow :self steckt :AmmoRow (Variables|Ash|Pfeil|GetAmmoItem))
+  ${SPUR ? `(Development|PrintString :InString (Utilities|String|Append "ASH-BOGENSPUR Steckt " (Utilities|String|Append (Utilities|GetObjectName steckt) (Utilities|String|Append " Knochen " (Utilities|String|ToString(Name) bone)))) :bPrintToScreen false :bPrintToLog true)` : ""}
+          (Class|BPAshPfeilSteckt|SetBruch :self steckt :Bruch (Variables|Ash|Pfeil|GetBreakChanceCharacter))
+          (Transformation|AttachActorToComponent :self steckt :Parent mesh :SocketName bone :LocationRule "KeepWorld" :RotationRule "KeepWorld" :ScaleRule "KeepWorld" :bWeldSimulatedBodies false)
+          ; mehr als SteckMax an der Figur -> der zuerst gefundene fällt heraus (ponytail: Reihenfolge der Anhänge, nicht streng der älteste)
+          (bind alle (Actor|GetAttachedActors :self z))
+          (Variables|Default|SetSteckZahl 0)
+          (for a alle
+            (bind s1 (Utilities|Casting|CastToBP_AshPfeilSteckt :Object a)
+              (:then
+                (Variables|Default|SetSteckZahl (+ (Variables|Default|GetSteckZahl) 1)))
+              (:CastFailed)))
+          (if (> (Variables|Default|GetSteckZahl) (Variables|Ash|Pfeil|GetSteckMax))
+            (Variables|Default|SetSteckErst true)
+            (for a2 alle
+              (bind s2 (Utilities|Casting|CastToBP_AshPfeilSteckt :Object a2)
+                (:then
+                  (if (Variables|Default|GetSteckErst)
+                    ; fällt aus dem Körper (Bruch-Chance, sonst aufhebbar am Boden – kein Sack, die Figur lebt)
+                    (Variables|Default|SetSteckErst false)
+                    (Class|BPAshPfeilSteckt|SteckAblegen :self s2)
+                    (Actor|DestroyActor :self s2)))
+                (:CastFailed)))))
+        (:CastFailed
+          ; Stein/Metall: prallt ab – fällt zurück und liegt aufhebbar (ohne Verfallszeit) am Boden
+          (if (Utilities|Array|ContainsItem (Variables|Ash|Pfeil|GetPrallFlaechen) flaeche)
+            (bind sm (Class|BPItem|GetStaticMesh :self item))
+            (Actor|SetLifeSpan :self item :InLifespan 0.0)
+            (Transformation|SetActorLocation :self item :NewLocation (- (Transformation|GetActorLocation :self item) (* (Transformation|GetActorForwardVector :self item) 25.0)) :bSweep false :bTeleport true)
+            (Physics|SetSimulatePhysics :self sm :bSimulate true)
+            (Physics|AddImpulse :self sm :Impulse (* (Transformation|GetActorForwardVector :self item) -150.0) :bVelChange true)))))
+    (:"Is Not Valid")))`);
+  await compile(PF, false);
+  {
+    const graph = { refPath: `${PF}:EventGraph` };
+    if (!(await call("find_nodes", { graph, title: "AshPfeilTreffer" })).length)
+      await call("write_graph_dsl", { graph, code: `(event Projectile|EventDestroyProjectile
+  ; wie BP_AshArrowProjectile (Pfeil-Schicksal), dann Stecken/Abprallen (Runde 3); ESRPG ruft das nur auf dem Server
+  (CallFunction|AshArrowLanded)
+  (CallFunction|AshPfeilTreffer)
+  (Actor|DestroyActor))` });
+  }
+  await compile(PF, false);
 }
 
 if (STEPS.includes("abp")) {

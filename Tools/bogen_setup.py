@@ -11,6 +11,8 @@
 #             Becken) + Zeilen Ash_Bogen_Drehen_L90/R90/180 (Vorlage Faust_Drehen_L90) + AC_AshKampf BogenDrehZeilen/BogenDrehLaenge
 #   tod       Zeilen Ash_Bogen_Tod_<St|Cr>_<F|B|L|R> (Vorlage = heutige DeathDefaultAnim-Zeile) + Listen BogenTod/BogenTodCr, AshTodNormal
 #   toene     Ton-Marken (Spur AshTon) in Spann-/Schuss-Animationen (TOENE): Einlegen, Sehne, Schuss, Nachschwingen – an alle Rechner mit der Montage
+#   steckt    BP_AshPfeilSteckt anlegen (Task 11): Pfeil, der in einer Figur steckt (Bauteil „Mesh“ SM_AshArrow_Wood, ohne Kollision, repliziert)
+#   fokus     SoundMix_AshFokus anlegen (Task 13): Fokus im Koop – Effekte/Musik leiser und dumpf (Tiefpass)
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -57,6 +59,12 @@ STARK_AB = 0.9            # Runde 3: ab dieser Spannung starker Schuss (Bow_*_Sh
 ZITTERN_AB, ZITTERN_ENDE = 4.0, 8.0   # s voll gespannt: ab 4 s Zielwackeln, nach 8 s lässt die Figur ab
 ZITTERN_GRAD = 1.2        # größtes Pendeln der Zielrichtung (Grad, Gier; Neigung 70 %)
 RUCK_LEICHT, RUCK_STARK = 0.3, 0.7   # Kamera-Ruck beim Loslassen (Faktor für BP_AshTrefferStoss; Faust leicht = 1,0)
+STECKT = "/Game/Ash/Items/Arrow/BP_AshPfeilSteckt"
+STECKT_MAX = 8            # Runde 3: höchstens so viele steckende Pfeile je Figur (älteste verschwinden)
+TREFFER_CSV = "G:/Game/Tools/ash_tables/ash_pfeil_treffer.csv"   # Fläche -> Ton, Effekt, steckt (ja/nein = prallt ab)
+ZEITLUPE_DAUER, ZEITLUPE_FAKTOR, ZEITLUPE_ABKLING = 1.5, 0.4, 6.0   # Task 13: allein globale Zeit 0,4 höchstens 1,5 s, dann 6 s Pause
+FOKUS_MIX = "/Game/Ash/Systems/Combat/SoundMix_AshFokus"
+FOKUS_LEISER = {"SL_Effect": (0.45, 1800.0), "SL_Music": (0.6, 1800.0)}   # Tonklasse -> (Lautstärke, Tiefpass Hz) im Fokus
 BOW_SND = "/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Ranged/Bow"
 TOENE = {   # Animation -> [(Zeit s, Ton)]; Schuss-Moment 0,06 s (13.10. gemessen an der schnellsten Öffnung der Hände)
     "Bow_St_Spannen_Ash_MH": [(0.0, "String/SC_Bow_Arrow_Insert"), (0.15, "String/SC_Bow_String_Start")],
@@ -358,6 +366,56 @@ if PART == "toene":
         fertig.append((anim, len(liste)))
     print(TAG, "toene", fertig)
 
+if PART == "steckt":
+    if not eal.does_asset_exist(STECKT):
+        f = unreal.BlueprintFactory()
+        f.set_editor_property("parent_class", unreal.Actor)
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("BP_AshPfeilSteckt", "/Game/Ash/Items/Arrow", None, f)
+    bp = unreal.load_asset(STECKT)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    def teile():
+        out = []
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h))
+            if o:
+                out.append((h, o))
+        return out
+    if not any(o.get_name().startswith("Mesh") for _, o in teile()):
+        h, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=teile()[0][0], new_class=unreal.StaticMeshComponent, blueprint_context=bp))
+        sds.rename_subobject(h, unreal.Text("Mesh"))
+    for _, o in teile():
+        if o.get_name().startswith("Mesh"):
+            o.set_editor_property("static_mesh", unreal.load_asset("/Game/Ash/Items/Arrow/SM_AshArrow_Wood"))
+            o.set_collision_profile_name("NoCollision")
+            o.set_editor_property("cast_shadow", False)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    cdo = unreal.get_default_object(bp.generated_class())
+    cdo.set_editor_property("replicates", True)
+    cdo.set_editor_property("replicate_movement", True)
+    bp.modify()
+    print(TAG, "steckt", eal.save_loaded_asset(bp, only_if_is_dirty=False), [o.get_name() for _, o in teile()])
+
+if PART == "fokus":
+    if not eal.does_asset_exist(FOKUS_MIX):
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("SoundMix_AshFokus", "/Game/Ash/Systems/Combat", unreal.SoundMix, unreal.SoundMixFactory())
+    mix = unreal.load_asset(FOKUS_MIX)
+    adj = []
+    for name, (vol, lp) in FOKUS_LEISER.items():
+        a = unreal.SoundClassAdjuster()
+        a.set_editor_property("sound_class_object", unreal.load_asset(f"/Game/EasySurvivalRPG/Audio/SoundClasses/{name}"))
+        a.set_editor_property("volume_adjuster", vol)
+        a.set_editor_property("apply_to_children", True)
+        try:
+            a.set_editor_property("low_pass_filter_frequency", lp)
+        except Exception as e:
+            print(TAG, "kein Tiefpass", e)
+        adj.append(a)
+    mix.set_editor_property("sound_class_effects", adj)
+    mix.set_editor_property("fade_in_time", 0.3)
+    mix.set_editor_property("fade_out_time", 0.6)
+    print(TAG, "fokus", eal.save_loaded_asset(mix, only_if_is_dirty=False))
+
 if PART == "kopien":
     AL = unreal.AnimationLibrary
     for neu, alt in KOPIEN.items():
@@ -424,6 +482,28 @@ if PART == "werte":
     cdo.set_editor_property("SchussHartCr", unreal.DataTableRowHandle(data_table=dt, row_name="Ash_Bogen_Schuss_Hart_Cr"))
     for k, v in (("StarkAb", STARK_AB), ("ZitternAb", ZITTERN_AB), ("ZitternEnde", ZITTERN_ENDE), ("ZitternGrad", ZITTERN_GRAD), ("RuckLeicht", RUCK_LEICHT), ("RuckStark", RUCK_STARK)):
         cdo.set_editor_property(k, v)
+    # Runde 3 (Task 11) am Spieler-Pfeil (Banditen-Pfeil BP_AshArrowProjectile bleibt): Treffer-Töne/-Effekte je Fläche aus
+    # ash_pfeil_treffer.csv (Metal kennt ESRPG nicht -> eigene MetalHit*), Flächen mit steckt=nein -> PrallFlaechen, Höchstzahl steckender Pfeile
+    flaechen = {"Default": 0}
+    for m in re.finditer(r'Type=SurfaceType(\d+),Name="(\w+)"', open("G:/Game/Ash/Config/DefaultEngine.ini", encoding="utf-8").read()):
+        flaechen[m.group(2)] = int(m.group(1))
+    pbp = unreal.load_asset(PFEIL)
+    pcdo = unreal.get_default_object(pbp.generated_class())
+    prall = []
+    with open(TREFFER_CSV, encoding="utf-8") as fh:
+        for z in csv.DictReader(fh):
+            pcdo.set_editor_property(f"{z['flaeche']}HitSound", unreal.load_asset(z["ton"]) if z["ton"] else None)
+            if z["effekt"]:
+                pcdo.set_editor_property(f"{z['flaeche']}HitParticle", unreal.load_asset(z["effekt"]))
+            if z["steckt"] == "nein":
+                prall.append(flaechen[z["flaeche"]])
+    pcdo.set_editor_property("PrallFlaechen", prall)
+    pcdo.set_editor_property("SteckMax", STECKT_MAX)
+    for k, v in (("ZeitlupeDauer", ZEITLUPE_DAUER), ("ZeitlupeFaktor", ZEITLUPE_FAKTOR), ("ZeitlupeAbkling", ZEITLUPE_ABKLING)):
+        cdo.set_editor_property(k, v)
+    unreal.BlueprintEditorLibrary.compile_blueprint(pbp)
+    pbp.modify()
+    print(TAG, "Pfeil-Treffer", prall, eal.save_loaded_asset(pbp, only_if_is_dirty=False))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     print(TAG, "werte gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False), cdo.get_editor_property("BogenNamen"))
@@ -439,7 +519,7 @@ if PART == "werte":
 
 if PART == "speichern":
     out = []
-    for pfad in (BOGEN, PFEIL, FIGUR, "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur", "/Game/Ash/Systems/Combat/AC_AshKampf", "/Game/Ash/Systems/Combat/AC_AshDodge"):
+    for pfad in (BOGEN, PFEIL, FIGUR, STECKT, "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur", "/Game/Ash/Systems/Combat/AC_AshKampf", "/Game/Ash/Systems/Combat/AC_AshDodge"):
         if not eal.does_asset_exist(pfad):
             continue
         bp = unreal.load_asset(pfad)

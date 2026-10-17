@@ -14,7 +14,7 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/MH/Bogen/`** (83 Dateien, a
 | Oberkörper „bereit“ (Bogen gesenkt) | `Bow_Patrol_Act_Idle01_MH` | – |
 | Ziel-Posen (17) | `Bow_St_Aim_CC/45U/90U/…_MH` | `Bow_Cr_Aim_…_MH` |
 | Spannen (linke Taste halten) | `Bow_St_Spannen_MH` | – |
-| Schuss (loslassen) | `Bow_St_Shoot_Light_MH` (benutzt), `Bow_St_Shoot_Hard_MH` (noch nicht) | `Bow_Cr_Shoot_Light/Hard_MH` (noch nicht) |
+| Schuss (loslassen) | `Bow_St_Shoot_Light_Ash_MH` (leicht), `Bow_St_Shoot_Hard_MH` (stark, ab 90 %) | `Bow_Cr_Shoot_Light_MH`, `Bow_Cr_Shoot_Hard_MH` |
 | Ziehen vom Rücken | `Bow_St_TakeUp_MH` | `Bow_Cr_TakeUp_MH` |
 | Wegstecken auf den Rücken | `Bow_St_HideUp_MH` | `Bow_Cr_HideUp_MH` |
 | Sprint | `Bow_Sprint_MH` | – |
@@ -62,3 +62,15 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
   `Ash_Bogen_Drehen_L90/R90/180`, `Ash_Bogen_Leerlauf_1..4`.
 - Ungenutzt (bereit): `Bow_Melee0x_Hard`, `Bow_MeleeHit0x` (nicht umgerechnet), `Bow_*_Stun_*`, `Bow_St_Jump_*`, `Bow_*_PickUp_*`, `Bow_St_to_Cr`/`Bow_Cr_to_St`,
   `Bow_Patrol_*_to_*`, `Bow_*_Turn_Linear_*`, `Bow_St/Cr_Idle02..04`.
+
+## Runde 3 (17.10. früh)
+
+- `Content/Ash/Items/Arrow/BP_AshPfeilSteckt` – Pfeil, der in einer Figur steckt (Bauteil „Mesh“ = `SM_AshArrow_Wood`, ohne Kollision,
+  repliziert); prüft alle 0,5 s die Figur (`SteckPruefen`) und legt die Pfeile nach dem Tod in Beutesack/Kadaver (`SteckAblegen`).
+- `BP_AshPfeil`: Ereignis `DestroyProjectile` → `AshArrowLanded` (geerbt) → `AshPfeilTreffer` (Stecken, Abprallen, Metall-Effekt).
+- `Content/Ash/Systems/Combat/SoundMix_AshFokus` – gedämpfter Ton im Koop-Fokus.
+- `Tools/ash_tables/ash_pfeil_treffer.csv` – Treffer-Ton/-Effekt je Fläche, `steckt` ja/nein.
+- `AC_AshBogen`: neue Funktionen `BgZeitlupe` (Server, allein), `BgFokus` (eigener Rechner, Koop), Ereignis `EndPlay` setzt Zeit/Ton zurück.
+- Zeilen `Ash_Bogen_Schuss_Hart_St/Cr`; Ton-Marken (Spur `AshTon`) in Spann-/Schuss-Animationen.
+- Töne-Stand und Einkaufsliste: `docs/analysis/2026-10-17-bogen-toene.md`.
+

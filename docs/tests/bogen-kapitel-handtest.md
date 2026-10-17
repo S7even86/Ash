@@ -36,3 +36,21 @@ und das Gefühl**. Bitte zu jedem Punkt kurz „passt“ oder was stört. Einste
 | 2.6 | sterben (mit Bogen) | Bogen-Tod: von vorn getroffen fällt die Figur nach hinten. Richtung so richtig? | |
 | 2.7 | mit Bogen springen | Bogen bleibt in der Hand (Oberkörper Bogen), Beine springen normal | |
 | 2.8 | 15 s still stehen (Bogen gesenkt) | ab und zu eine kleine Leerlauf-Bewegung | |
+
+## Runde 3 – Gefühl, Treffer, Zeitlupe (nachts 17.10. gebaut, Prüfungen siehe unten)
+
+Kein eigener Testraum gebaut (L_AshTests hat ungespeicherte Änderungen von dir): Banditen im Kampfbereich, Bäume, Steine und Holzbauteile reichen.
+
+| Nr. | Was tun | Worauf achten | Ergebnis |
+|---|---|---|---|
+| 3.1 | halb spannen und schießen, dann voll spannen und schießen | voll = starker Schuss (andere Animation, Sehne schwingt hörbar nach, Kamera ruckt stärker) | |
+| 3.2 | allein voll spannen | Welt wird ~1,5 s langsam (40 %), dann normal; sofort nochmal: erst nach 6 s wieder; Schuss beendet die Zeitlupe | |
+| 3.3 | voll gespannt halten (> 4 s) | Zielrichtung pendelt leicht, nach 8 s lässt die Figur ab, kein Pfeil weg | |
+| 3.4 | auf einen Banditen schießen, mehrfach | Pfeil steckt am getroffenen Körperteil und bewegt sich mit; ab dem 9. fällt einer heraus | |
+| 3.5 | Bandit töten, Beutesack öffnen; Wolf töten, Kadaver öffnen | steckende Pfeile liegen im Sack/Kadaver (ein Viertel bricht) | |
+| 3.6 | Kopftreffer | doppelter Schaden + Kopftreffer-Meldung | |
+| 3.7 | halber Schuss vs. voller Schuss auf einen Banditen | halb: kurzes Zucken; voll: deutlich zurück + Taumeln | |
+| 3.8 | auf Holz, Stein, Metall, Boden schießen | Holz/Boden: Pfeil steckt; Stein/Metall: prallt ab, liegt aufhebbar am Boden; Ton je Fläche (noch Platzhalter, Liste `docs/analysis/2026-10-17-bogen-toene.md`) | |
+| 3.9 | Koop: Mitspieler schaut zu, du schießt einen Banditen an | Mitspieler sieht den steckenden Pfeil; beim vollen Spannen keine Zeitlupe, nur bei dir Ton gedämpft und kein Zittern | |
+| 3.10 | Koop: Mitspieler tritt bei, während du allein in der Zeitlupe bist | Zeitlupe endet sofort | |
+

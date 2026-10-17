@@ -25,6 +25,12 @@
 #        spielt keine Bogen-Animation und die Figur liegt
 #   gefuehl (1 Spieler, Task 10): halb gespannt -> leichter Schuss (Bow_St_Shoot_Light_Ash_MH, Tempo ~8100), voll -> starker Schuss
 #        (Bow_St_Shoot_Hard_MH, Tempo ~12000); voll gespannt halten -> ab 4 s pendelt die Zielrichtung, nach 8 s Abbruch ohne Verbrauch
+#   stecken_gegner (1 Spieler, Task 11): 10 halbe Schüsse auf Kampf_Bandit_A -> Pfeile hängen an Knochen (BP_AshPfeilSteckt), höchstens 8;
+#        Tod -> 8 Holzpfeile in Beutesack oder neben der Leiche; Leiche weg -> keine steckenden Pfeile mehr (Bruch-Chance in der Prüfung 0)
+#   kopf (1 Spieler, Task 11): Kopftreffer ~2x Rumpf-Schaden; halber Schuss = nur Zucken, voller Schuss = Rückstoß (>= 10 cm mehr)
+#   material (1 Spieler, Task 11): Treffer-Töne/-Effekte am Pfeil laut ash_pfeil_treffer.csv; Holzwand -> Pfeil steckt, Steinwand -> prallt ab
+#   zeitlupe (1 Spieler, Task 13): voll gespannt -> globale Zeit 0,4 höchstens 1,5 s (echte Zeit), Abklingzeit 6 s, Schuss beendet sie
+#   koop_zeitlupe (2 Spieler, Task 11+13): Gast sieht den steckenden Pfeil am Banditen; Wirt spannt voll -> keine Zeitlupe, nur Fokus beim Wirt
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -867,7 +873,338 @@ if PART == "gefuehl_diag":
     STEPS.sort(key=lambda x: x[0])
 
 
+STECKT = "/Game/Ash/Items/Arrow/BP_AshPfeilSteckt"
+LOOT_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_LootContainer"
+
+
+def ziel(label):
+    return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if a.get_actor_label() == label), None)
+
+
+def steckende(z=None):
+    # nach Klassennamen: das Klassen-Objekt aus load_asset traf nach Neukompilieren in derselben Sitzung nicht (Spur 17.10.)
+    return [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor)
+            if a.get_class().get_name().startswith("BP_AshPfeilSteckt") and (z is None or a.get_attach_parent_actor() == z)]
+
+
+def bruch_figur(v):
+    def fn():
+        st.setdefault("bruchF0", pfeil_cdo().get_editor_property("BreakChanceCharacter"))
+        pfeil_cdo().set_editor_property("BreakChanceCharacter", v)
+    return fn
+
+
+def zaeh(label):
+    # Test-Bandit überlebt 10+ Treffer und greift nicht an; Gegenstände, die schon liegen (Waffenregal), zählen nicht mit
+    def fn():
+        z = ziel(label)
+        # KI aus, falls die Eigenschaft sich setzen lässt (Leben: vor_ziel heilt vor jedem Schuss)
+        try:
+            z.set_editor_property("IsEnabledAI", False)
+        except Exception as e:
+            print(f"{TAG} KI bleibt an ({e})")
+        st["items0"] = {a.get_name() for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(ITEM_C).generated_class())}
+    return fn
+
+
+def vor_ziel(label, abstand=400.0):
+    def fn():
+        p, z = pawn(), ziel(label)
+        tl = z.get_actor_location()
+        # vor den Banditen (er schaut nach -Y, Platz SPOT); in -X steht das Waffenregal. Vor jedem Schuss heilen: sein Leben (~100)
+        # reicht sonst nur für ~6 Pfeile
+        p.set_actor_location(unreal.Vector(tl.x, tl.y - abstand, p.get_actor_location().z), False, True)
+        if z.get_editor_property("IsAlive"):
+            z.call_method("ChangeHealth", (1000.0, False, None))
+    return fn
+
+
+def zielen(label, knochen="spine_03"):
+    # Kamera auf den Knochen richten (ESRPG zielt über den Kamera-Strahl, GetAimVariables); Kopf: 8 cm über dem Kopfknochen = Schädelmitte
+    def fn():
+        z = ziel(label)
+        cam = unreal.GameplayStatics.get_player_camera_manager(world(), 0).get_camera_location()
+        pkt = z.get_editor_property("mesh").get_socket_location(knochen) + unreal.Vector(0.0, 0.0, 8.0 if knochen == "head" else 0.0)
+        pawn().get_controller().set_control_rotation(unreal.MathLibrary.find_look_at_rotation(cam, pkt))
+        st["vor"] = (float(z.get_editor_property("Health")), z.get_actor_location(), pawn().get_actor_location())
+    return fn
+
+
+def schuss(label, t, spann, knochen="spine_03"):
+    return [(t, vor_ziel(label)), (t + 0.1, zielen(label, knochen)), (t + 0.15, links(False)), (t + 0.15 + spann, zielen(label, knochen)), (t + 0.2 + spann, links(True))]
+
+
+def erster_steckt():
+    z = ziel("Kampf_Bandit_A")
+    sk = steckende(z)
+    print(f"{TAG} Stecken: nach dem 1. Treffer {len(sk)} am Banditen, Knochen {[str(a.get_attach_parent_socket_name()) for a in sk]}")
+    if len(sk) != 1:
+        err(f"Stecken: nach dem 1. Treffer {len(sk)} steckende Pfeile am Banditen statt 1")
+    elif str(sk[0].get_attach_parent_socket_name()) in ("None", ""):
+        err("Stecken: Pfeil hängt an keinem Knochen")
+    lose = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(ITEM_C).generated_class())
+            if a.get_name() not in st["items0"] and (a.get_actor_location() - z.get_actor_location()).length() < 300]
+    if lose:
+        err(f"Stecken: {len(lose)} lose Pfeile neben dem Banditen (ESRPG-Ablage nicht ersetzt)")
+
+
+def acht_stecken():
+    n = len(steckende(ziel("Kampf_Bandit_A")))
+    print(f"{TAG} Stecken: nach 13 Schüssen {n} am Banditen, Holzpfeile übrig {menge('Ammo_Arrow_Wood')}")
+    if n != 8:
+        err(f"Stecken: nach 13 Schüssen {n} steckende Pfeile statt 8 (höchstens 8; weniger = zu wenige Treffer)")
+
+
+def toeten(label):
+    def fn():
+        z = ziel(label)
+        st["leiche"] = z.get_actor_location()
+        z.call_method("ChangeHealth", (-1000000.0, False, None))
+    return fn
+
+
+def beute_pfeile():
+    n, wo = 0, []
+    for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(LOOT_C).generated_class()):
+        if (a.get_actor_location() - st["leiche"]).length() < 500:
+            for c in a.get_components_by_class(unreal.ActorComponent):
+                if "Container" in c.get_class().get_name():
+                    for r, m, _ in slots(c, 40):
+                        if r == "Ammo_Arrow_Wood":
+                            n += m
+                            wo += ["Sack"] * m
+    for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(ITEM_C).generated_class()):
+        if a.get_name() not in st["items0"] and (a.get_actor_location() - st["leiche"]).length() < 500:
+            m = re.search(r'RowName="([^"]*)"', a.get_editor_property("ItemData").export_text())
+            if m and m.group(1) == "Ammo_Arrow_Wood":
+                n += 1
+                wo.append("Boden")
+    return n, wo
+
+
+def beute_pruefen():
+    # die 8 steckenden gehören in den Beutesack (Bruch-Chance 0); was vorher herausfiel oder danebenging, liegt am Boden
+    n, wo = beute_pfeile()
+    sack = wo.count("Sack")
+    print(f"{TAG} Stecken: nach dem Tod {sack} Holzpfeile im Sack, {n - sack} am Boden, noch sichtbar steckend {len(steckende())}")
+    if sack != 8:
+        err(f"Stecken: nach dem Tod {sack} Holzpfeile im Beutesack statt 8")
+
+
+def leiche_weg():
+    z = ziel("Kampf_Bandit_A")
+    if z:
+        z.destroy_actor()
+
+
+def nichts_steckt():
+    n = len(steckende())
+    print(f"{TAG} Stecken: nach Entfernen der Leiche {n} steckende Pfeile")
+    if n:
+        err(f"Stecken: {n} steckende Pfeile ohne Figur übrig")
+
+
+if PART == "stecken_gegner":
+    # 13 Schüsse: der Bandit läuft (KI) und hält das Schwert vor sich, nicht jeder Pfeil trifft – für die Grenze 8 braucht es >= 9 Treffer
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 16)), (7.6, bruch_figur(0.0)), (7.7, zaeh("Kampf_Bandit_A")),
+             (8.0, rechts(False))]
+    for i in range(13):
+        STEPS += schuss("Kampf_Bandit_A", 8.5 + i * 1.6, 0.6)
+    STEPS += [(9.9, erster_steckt), (29.6, acht_stecken), (29.8, rechts(True)), (30.1, toeten("Kampf_Bandit_A")), (34.8, beute_pruefen),
+              (35.0, leiche_weg), (36.3, nichts_steckt), (36.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def nach_schuss(key):
+    def fn():
+        z = ziel("Kampf_Bandit_A")
+        h0, l0, p0 = st["vor"]
+        # Weg in Schussrichtung (der Bandit läuft mit KI eher auf den Spieler zu – das zählt negativ)
+        rich = ((l0 - p0) * unreal.Vector(1, 1, 0)).normal()
+        st[key] = (h0 - float(z.get_editor_property("Health")), ((z.get_actor_location() - l0) * unreal.Vector(1, 1, 0)).dot(rich))
+        print(f"{TAG} Kopf/Wucht {key}: Schaden {st[key][0]:.1f}, zurück {st[key][1]:.0f} cm")
+    return fn
+
+
+def kopf_pruefen():
+    (d1, w1), (d2, _), (d3, w3) = st["rumpf"], st["kopf"], st["voll"]
+    if d1 <= 0 or d2 <= 0:
+        err(f"Kopf: kein Schaden (Rumpf {d1:.1f}, Kopf {d2:.1f})")
+    elif not (1.9 <= d2 / d1 <= 2.1):
+        err(f"Kopf: Kopftreffer {d2:.1f} = {d2 / d1:.2f}x Rumpf {d1:.1f}, erwartet 2x (ESRPG CriticalDamageMultiplier)")
+    print(f"{TAG} Wucht: Bandit taumelt nach vollem Schuss {st.get('taumel')}")
+    if not st.get("taumel"):
+        err("Wucht: Bandit taumelt nach dem vollen Schuss nicht (AC_AshBandit.Stagger)")
+    if w3 < w1 + 10.0:
+        err(f"Wucht: voller Schuss stößt {w3:.0f} cm zurück, halber {w1:.0f} cm – voller soll >= 10 cm mehr")
+
+
+def streuung_aus():
+    # Schaden ohne Zufall (ESRPG RandomizeDamage 0,75..1,25): Kopf/Rumpf genau vergleichbar
+    c = pfeil_cdo()
+    st.setdefault("streu0", (c.get_editor_property("MinDamageMultiplier"), c.get_editor_property("MaxDamageMultiplier")))
+    c.set_editor_property("MinDamageMultiplier", 1.0)
+    c.set_editor_property("MaxDamageMultiplier", 1.0)
+
+
+def taumelt():
+    z = ziel("Kampf_Bandit_A")
+    b = next((c for c in z.get_components_by_class(unreal.ActorComponent) if "AshBandit" in c.get_class().get_name()), None)
+    # AC_AshBandit.Stagger(Sekunden) setzt StaggerUntil = jetzt + Sekunden
+    st["taumel"] = bool(b and b.get_editor_property("StaggerUntil") > unreal.GameplayStatics.get_time_seconds(world()))
+
+
+if PART == "kopf":
+    STEPS = [(6.0, setup), (6.1, streuung_aus), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 10)), (7.7, zaeh("Kampf_Bandit_A")), (8.0, rechts(False))]
+    STEPS += schuss("Kampf_Bandit_A", 8.5, 0.6) + [(10.0, nach_schuss("rumpf"))]
+    STEPS += schuss("Kampf_Bandit_A", 10.5, 0.6, "head") + [(12.0, nach_schuss("kopf"))]
+    STEPS += schuss("Kampf_Bandit_A", 12.5, 1.4) + [(14.25, taumelt), (14.8, nach_schuss("voll")), (15.0, kopf_pruefen), (15.2, rechts(True)), (15.4, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+MAT_WAENDE = {"holz": ("/Game/EasySurvivalRPG/Blueprints/PhysicalMaterials/PM_Wood", unreal.Vector(5600.0, -1400.0, 150.0)),
+              "stein": ("/Game/EasySurvivalRPG/Blueprints/PhysicalMaterials/PM_Rock", unreal.Vector(5100.0, -1400.0, 150.0))}
+
+
+def mat_waende():
+    out = []
+    for name, (pm, ort) in MAT_WAENDE.items():
+        a = eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Cube"), ort, unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+        a.set_actor_scale3d(unreal.Vector(3.0, 0.5, 3.0))
+        a.set_actor_label(f"AshPruefWand_{name}")
+        a.static_mesh_component.set_phys_material_override(unreal.load_asset(pm))
+        out.append(a)
+    return out
+
+
+def mat_csv():
+    import csv
+    pc = pfeil_cdo()
+    with open("G:/Game/Tools/ash_tables/ash_pfeil_treffer.csv", encoding="utf-8") as f:
+        zeilen = list(csv.DictReader(f))
+    for z in zeilen:
+        ton = pc.get_editor_property(f"{z['flaeche']}HitSound")
+        if (ton.get_name() if ton else "") != z["ton"].split("/")[-1].split(".")[0]:
+            err(f"Material: {z['flaeche']}HitSound {ton.get_name() if ton else None} statt {z['ton']}")
+    print(f"{TAG} Material: {len(zeilen)} CSV-Zeilen geprüft")
+
+
+def vor_wand(name):
+    def fn():
+        p = pawn()
+        ort = MAT_WAENDE[name][1]
+        p.set_actor_location(unreal.Vector(ort.x, ort.y + 600.0, 120.0), False, True)
+        st["wand"] = ort
+    return fn
+
+
+def auf_wand(name):
+    def fn():
+        cam = unreal.GameplayStatics.get_player_camera_manager(world(), 0).get_camera_location()
+        pawn().get_controller().set_control_rotation(unreal.MathLibrary.find_look_at_rotation(cam, MAT_WAENDE[name][1] + unreal.Vector(0.0, 30.0, 0.0)))
+    return fn
+
+
+def wand_pfeil(name, soll_steckt):
+    def fn():
+        ort = MAT_WAENDE[name][1]
+        items = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(ITEM_C).generated_class())
+                 if (a.get_actor_location() - ort).length() < 400 and "Ammo_Arrow" in a.get_editor_property("ItemData").export_text()]
+        if not items:
+            err(f"Material {name}: kein Pfeil an/vor der Wand")
+            return
+        a = items[-1]
+        fallt = a.get_editor_property("StaticMesh").is_simulating_physics()
+        hoehe = a.get_actor_location().z
+        print(f"{TAG} Material {name}: Pfeil Physik {fallt}, Höhe {hoehe:.0f} (Wandmitte {ort.z:.0f})")
+        steckt = (not fallt) and hoehe > ort.z - 80.0
+        if steckt != soll_steckt:
+            err(f"Material {name}: Pfeil {'steckt' if steckt else 'steckt nicht'}, erwartet {'Stecken' if soll_steckt else 'Abprallen'}")
+    return fn
+
+
+if PART == "material":
+    STEPS = [(6.0, setup), (6.1, bruch(0.0)), (6.2, mat_csv), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 6)), (8.0, vor_wand("holz")),
+             (8.2, rechts(False)), (8.5, auf_wand("holz")), (8.6, links(False)), (9.4, auf_wand("holz")), (9.5, links(True)), (11.0, wand_pfeil("holz", True)),
+             (11.2, vor_wand("stein")), (11.5, auf_wand("stein")), (11.6, links(False)), (12.4, auf_wand("stein")), (12.5, links(True)),
+             (14.5, wand_pfeil("stein", False)), (14.7, rechts(True)), (15.0, None)]
+
+
+def st_spur(label):
+    def fn():
+        z = ziel("Kampf_Bandit_A")
+        alle = steckende()
+        namen = [a.get_name() for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if "PfeilSteckt" in a.get_class().get_name()]
+        print(f"{TAG} SPUR {label}: nach Name {namen}")
+        print(f"{TAG} SPUR {label}: {len(alle)} BP_AshPfeilSteckt, Bandit lebt {z.get_editor_property('IsAlive') if z else None}")
+        for a in alle[:4]:
+            par = a.get_attach_parent_actor()
+            print(f"{TAG} SPUR   {a.get_name()} Eltern {par.get_name() if par else None} Knochen {a.get_attach_parent_socket_name()} "
+                  f"Ort {a.get_actor_location()} Abstand {(a.get_actor_location() - z.get_actor_location()).length() if z else -1:.0f} "
+                  f"Tot {a.get_editor_property('Tot')} Fertig {a.get_editor_property('Fertig')} Row {a.get_editor_property('AmmoRow')}")
+        for c in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(LOOT_C).generated_class()):
+            for k in c.get_components_by_class(unreal.ActorComponent):
+                if "Container" in k.get_class().get_name():
+                    print(f"{TAG} SPUR   Sack {c.get_name()} {[x for x in slots(k, 40) if x[0]][:6]}")
+    return fn
+
+
+if PART == "stecken_diag":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 4)), (7.6, bruch_figur(0.0)), (7.7, zaeh("Kampf_Bandit_A")),
+             (8.0, rechts(False))] + schuss("Kampf_Bandit_A", 8.5, 0.6) +             [(9.35, st_spur("sofort")), (9.9, st_spur("0,6 s")), (10.6, st_spur("1,3 s")), (10.8, rechts(True)), (11.0, toeten("Kampf_Bandit_A")),
+             (11.6, st_spur("Tod +0,6")), (13.0, st_spur("Tod +2")), (16.5, st_spur("Tod +5,5")), (16.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def zeitlupe_ist(label, soll):
+    def fn():
+        d = unreal.GameplayStatics.get_global_time_dilation(world())
+        print(f"{TAG} Zeitlupe {label}: globale Zeit {d:.2f}, Zustand {zustand()}")
+        if abs(d - soll) > 0.05:
+            err(f"Zeitlupe {label}: globale Zeit {d:.2f} statt {soll}")
+    return fn
+
+
+if PART == "zeitlupe":
+    # Prüfuhr = echte Zeit (Slate-Takt); Spannzeit 1 s Spielzeit
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 6)), (7.8, an_platz), (8.0, rechts(False)),
+             (8.3, links(False)), (9.0, zeitlupe_ist("beim Spannen", 1.0)), (9.7, zeitlupe_ist("voll gespannt", 0.4)),
+             (11.3, zeitlupe_ist("nach 1,5 s", 1.0)), (11.4, links(True)),
+             (12.0, links(False)), (13.4, zeitlupe_ist("Abklingzeit", 1.0)), (13.5, links(True)),
+             (17.6, links(False)), (19.0, zeitlupe_ist("nach Abklingzeit", 0.4)), (19.1, links(True)), (19.4, zeitlupe_ist("Schuss beendet", 1.0)),
+             (19.6, rechts(True)), (19.9, None)]
+
+
+def gast_steckt():
+    alle = [a for a in unreal.GameplayStatics.get_all_actors_of_class(welten()[1], unreal.Actor) if a.get_class().get_name().startswith("BP_AshPfeilSteckt")]
+    par = [a.get_attach_parent_actor() for a in alle]
+    print(f"{TAG} Koop: Gast sieht {len(alle)} steckende Pfeile, Eltern {[x.get_name() if x else None for x in par]}")
+    if not any(x and "Bandit" in x.get_class().get_name() for x in par):
+        err("Koop: Gast sieht keinen steckenden Pfeil am Banditen")
+
+
+def fokus_ist(label, soll):
+    def fn():
+        d = unreal.GameplayStatics.get_global_time_dilation(world())
+        fk = bogen().get_editor_property("FkAn")
+        print(f"{TAG} Koop {label}: globale Zeit {d:.2f}, Fokus beim Wirt {fk}, Zustand {zustand()}")
+        if abs(d - 1.0) > 0.05:
+            err(f"Koop {label}: globale Zeit {d:.2f} statt 1,0 (im Koop keine Zeitlupe)")
+        if fk != soll:
+            err(f"Koop {label}: Fokus {fk}, erwartet {soll}")
+    return fn
+
+
+if PART == "koop_zeitlupe":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 6)), (7.6, bruch_figur(0.0)), (7.7, zaeh("Kampf_Bandit_A")),
+             (8.0, rechts(False))] + schuss("Kampf_Bandit_A", 8.5, 0.6) +             [(10.2, gast_steckt), (10.4, links(False)), (11.8, fokus_ist("voll gespannt", True)), (11.9, links(True)), (12.5, fokus_ist("nach dem Schuss", False)),
+             (12.7, rechts(True)), (13.0, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 PREPARE = {}
+if PART == "material":
+    PREPARE["material"] = mat_waende
 if PART == "pfeile":
     PREPARE["pfeile"] = wand
     STEPS = [(6.0, setup), (6.2, an_wand), (6.3, bruch(0.0)), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Iron", 6)),
@@ -1024,6 +1361,14 @@ def restore():
     GI.set_editor_property("PlayerCharacterClass", OLD_CLASS)
     if "bruch0" in st:
         pfeil_cdo().set_editor_property("BreakChanceWorld", st.pop("bruch0"))
+    if "zl0" in st:
+        BOGEN_CDO.set_editor_property("ZeitlupeFaktor", st.pop("zl0"))
+    if "streu0" in st:
+        mn, mx = st.pop("streu0")
+        pfeil_cdo().set_editor_property("MinDamageMultiplier", mn)
+        pfeil_cdo().set_editor_property("MaxDamageMultiplier", mx)
+    if "bruchF0" in st:
+        pfeil_cdo().set_editor_property("BreakChanceCharacter", st.pop("bruchF0"))
     for a in st.pop("vorbereitet", []):
         eas.destroy_actor(a)
     if "before" in st:
@@ -1033,6 +1378,11 @@ def restore():
 
 
 GI.set_editor_property("PlayerCharacterClass", NORMAL)
+# Zeitlupe (Task 13) verschiebt echte gegen Spielzeit – nur die Zeitlupen-Teile lassen sie an (Faktor 1,0 = Ablauf läuft, Zeit bleibt)
+BOGEN_CDO = unreal.get_default_object(unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBogen").generated_class())
+if "zeitlupe" not in PART:
+    st["zl0"] = BOGEN_CDO.get_editor_property("ZeitlupeFaktor")
+    BOGEN_CDO.set_editor_property("ZeitlupeFaktor", 1.0)
 st["vorbereitet"] = PREPARE[PART]() if PART in PREPARE else []
 cvars_setzen(LEICHT)
 les.editor_request_begin_play()

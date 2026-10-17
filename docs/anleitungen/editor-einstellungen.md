@@ -1992,5 +1992,19 @@ Taste loslassen = abbrechen, kein Pfeil weg. Ohne Zielen macht die linke Taste m
 | Leerlauf-Varianten | `AC_AshBogen` → **LeerlaufZeilen**, **LeerlaufVon/Bis** (8/12 s) → `bogen_setup.py werte` | Bow_Patrol_Act_Idle02..05 im Oberkörper |
 | Sprung | `ABP_AshFigur` → `AshBogenUpdate` (in der Luft Bogen-Oberkörper + normale Sprung-Beine) | |
 
+**Runde 3 (Gefühl, Treffer, Zeitlupe):**
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| starker Schuss | `AC_AshBogen` → **StarkAb** (0,9) ← `STARK_AB` in `bogen_setup.py` | ab 90 % Spannung `Bow_*_Shoot_Hard`, sonst leichter Schuss |
+| Kamera-Ruck beim Loslassen | `AC_AshBogen` → **RuckLeicht / RuckStark** (0,3 / 0,7) | Stärke für `BP_AshTrefferStoss` (Faust leicht = 1,0) |
+| Zittern beim langen Halten | `AC_AshBogen` → **ZitternAb / ZitternEnde** (4 / 8 s), **ZitternGrad** (1,2°) | ab 4 s voll gespannt pendelt die Zielrichtung, nach 8 s lässt die Figur ab (kein Pfeil weg) |
+| Bogen-Töne (Einlegen, Sehne, Schuss, Nachschwingen) | Marken-Spur **AshTon** in den Spann-/Schuss-Animationen ← `TOENE` in `bogen_setup.py` → `bogen_setup.py toene` | Abbruch-Ton in `BgStoppOptik` |
+| Treffer-Ton und -Effekt je Fläche, Abprallen | `Tools/ash_tables/ash_pfeil_treffer.csv` (Spalten `flaeche,ton,effekt,steckt`) → `bogen_setup.py werte` | `steckt = nein` (Stein, Metall): Pfeil prallt ab und liegt aufhebbar am Boden. Einkaufsliste: `docs/analysis/2026-10-17-bogen-toene.md` |
+| Pfeil steckt in Figuren | `BP_AshPfeilSteckt` (Pfeil am nächsten Knochen), **SteckMax** am `BP_AshPfeil` (8) ← `STECKT_MAX` | mehr als 8: einer fällt heraus. Tod: Pfeile (Bruch-Chance = **BreakChanceCharacter** des Pfeils, 25 %) in den Beutesack bzw. Wolf-Kadaver, ohne Behälter nach 5 s auf den Boden |
+| Wucht | `AC_AshBogen.BgSchiessen` setzt den Schadens-Faktor: halb 1,0 / stark 1,01 → `BP_AshPlayerCharacter` **AshRueckstossLeicht** (20 cm) bzw. **AshRueckstoss** (40 cm) + **AshTaumeln** (0,6 s) | gleicher Weg wie beim Faustkampf |
+| Kopftreffer | Gegner → **CriticalBoneNames** (`head`), `BP_AshPfeil` → **CriticalDamageMultiplier** (2,0) | aus dem Easy Survival RPG, mit Kopftreffer-Meldung |
+| Zeitlupe (allein) / Fokus (Koop) | `AC_AshBogen` → **ZeitlupeDauer / ZeitlupeFaktor / ZeitlupeAbkling** (1,5 s / 0,4 / 6 s) ← `ZEITLUPE_*` in `bogen_setup.py` | allein: globale Zeit 40 % beim vollen Spannen; mit Mitspieler nur beim Schützen Ton gedämpft (`Content/Ash/Systems/Combat/SoundMix_AshFokus`, `FOKUS_LEISER` → `bogen_setup.py fokus`) und kein Zittern |
+
 **Animationen:** alle aus `Vendor/Bow_MocapAnimPack`, umgerechnet nach `Content/Ash/Characters/Animations/Bewegung/MH/Bogen/*_MH`
 (Übersicht `docs/reference/bogen-dateien.md`).

@@ -1,0 +1,8 @@
+flaeche,ton,effekt,steckt
+Default,/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass,,ja
+Grass,/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass,,ja
+Sand,/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass,,ja
+Rock,/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Attacking/Impacts/MetalToStone/SC_Impact_MetalToStone,/Game/EasySurvivalRPG/Effects/PS_Impact_Ranged_Stone,nein
+Wood,/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Attacking/Impacts/MetalToWood/SC_Impact_MetalToWood,/Game/EasySurvivalRPG/Effects/PS_Impact_Ranged_Wood,ja
+Flesh,/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Attacking/Impacts/WoodToFlesh/SC_Impact_Flesh,,ja
+Metal,/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Attacking/Impacts/MetalToStone/SC_Impact_MetalToStone,/Game/EasySurvivalRPG/Effects/PS_Impact_Ranged_Stone,nein
