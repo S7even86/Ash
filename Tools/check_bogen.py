@@ -16,6 +16,7 @@
 #        vorn die normale Rolle; Ausweichen beim Spannen bricht das Spannen ab (kein Pfeil weg)
 #   treffer (1 Spieler, Task 8): Schaden von Kampf_Bandit_A (ESRPG ApplyAdvancedPointDamage) mit Bogen in der Hand -> Bogen-Treffer-Animation
 #        der Richtung (vorn/hinten, geduckt Bow_Cr_Hit_*), Treffer beim Spannen bricht das Spannen ab (kein Pfeil weg)
+#   ellbogen (1 Spieler, 17.10. nachmittags): beim Zielen/Spannen Bogenarm gebeugt (110–140° statt Mocap ~150°), danach wieder wie vorher
 #   treffer_vorn (1 Spieler, 17.10. nachmittags): 6 Treffer von vorn mit Bogen -> mindestens zwei der drei Varianten
 #        (Bow_St_Hit_Ligjt_F, Bow_MeleeHit06, Bow_MeleeHit08)
 #   drehen (1 Spieler, Task 8, ab 17.10. nachmittags): beim Zielen folgt die Figur der Kamera direkt (stehend und geduckt), kein Dreh-Schritt;
@@ -1602,6 +1603,54 @@ def arm_winkel(label):
         print(f"{TAG} Arm {label}: Ellbogen links {out[0]}, rechts {out[1]}, Zustand {zustand()}")
     return fn
 
+
+def ellbogen_links():
+    import math
+    m = pawn().get_editor_property("mesh")
+    o, u, h = (m.get_socket_location(f"{n}_l") for n in ("upperarm", "lowerarm", "hand"))
+    a_, b_ = (o - u).normal(), (h - u).normal()
+    return math.degrees(math.acos(max(-1.0, min(1.0, a_.dot(b_)))))
+
+
+def ellbogen_merken(key):
+    def fn():
+        st[key] = ellbogen_links()
+        print(f"{TAG} Ellbogen {key}: {st[key]:.0f}°, Zustand {zustand()}")
+    return fn
+
+
+def ellbogen_soll():
+    # S7even 17.10. nachmittags: „Arm beim Zielen sehr weit ausgestreckt, wirkt künstlich“ – Mocap 148–151°; gebeugt <= 140°, nicht
+    # eingeknickt (>= 110°); ohne Zielen keine Beugung (ABP_AshFigur.AshEllbogenAlpha zurück auf 0 – der Winkel selbst schwankt im
+    # Patrouille-Leerlauf 123–138°)
+    z, v, n = st["zielen"], st["voll"], st["danach"]
+    alpha = anim().get_editor_property("AshEllbogenAlpha")
+    print(f"{TAG} Ellbogen: gesenkt {st['gesenkt']:.0f}°, zielen {z:.0f}°, voll {v:.0f}°, danach {n:.0f}° (Beugung {alpha:.2f})")
+    for label, w in (("zielen", z), ("voll", v)):
+        if not (110.0 <= w <= 140.0):
+            err(f"Ellbogen {label}: {w:.0f}° (soll 110–140, Mocap 148–151 wirkt zu gestreckt)")
+    if alpha > 0.05:
+        err(f"Ellbogen: nach dem Zielen noch Beugung {alpha:.2f} (soll 0)")
+
+
+if PART == "ellbogen":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, ellbogen_merken("gesenkt")),
+             (8.1, rechts(False)), (9.0, ellbogen_merken("zielen")), (9.1, links(False)), (10.6, ellbogen_merken("voll")), (10.7, links(True)),
+             (11.2, rechts(True)), (12.4, ellbogen_merken("danach")), (12.5, ellbogen_soll), (12.7, None)]
+
+
+def kamera_halten():
+    # AC_AshCameraMode stellt beim Zielen die Kamera jedes Bild hinter die Schulter -> für Seitenbilder anhalten
+    for c in pawn().get_components_by_class(unreal.ActorComponent):
+        if "CameraMode" in c.get_class().get_name():
+            c.set_component_tick_enabled(False)
+    seitenkamera()
+
+
+if PART == "ellbogen_bild":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, rechts(False)), (8.8, kamera_halten),
+             (9.2, lambda: bild("Ellbogen_zielen")()), (9.4, links(False)), (10.8, lambda: seitenkamera()), (11.1, lambda: bild("Ellbogen_voll")()),
+             (11.3, links(True)), (11.5, rechts(True)), (11.8, None)]
 
 if PART == "arm_bild":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, arm_winkel("gesenkt")),

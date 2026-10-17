@@ -931,7 +931,8 @@ if (STEPS.includes("abp")) {
   // geduckt sprinten ohne Bow_Sprint. Wiederholbar (fertige Teile werden erkannt).
   const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
   const graph = { refPath: `${A}:AnimGraph` };
-  await ensureVars(A, [["AshBogenBeine", "int"], ["AshBogenBeineAnders", "bool"], ["AshBogenBeineFaust", "bool"]]);
+  await ensureVars(A, [["AshBogenBeine", "int"], ["AshBogenBeineAnders", "bool"], ["AshBogenBeineFaust", "bool"],
+    ["AshEllbogenAlpha", "float"], ["AshEllbogenRot", { refPath: "/Script/CoreUObject.Rotator" }, { category: "Ash|Bogen" }]]);
   await call("set_variable_instance_editable", { blueprint: { refPath: A }, variable_name: "AshBogenBeine", instance_editable: true });   // Prüfungen schalten um
   await compile(A, false);
   const mk = async (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
@@ -987,6 +988,26 @@ if (STEPS.includes("abp")) {
     await verbinde(w3, null, add, "Additive");
     console.log("ASH-BG abp: AO geduckt eingebaut");
   }
+  // 4) S7even 17.10. nachmittags: Bogenarm beim Zielen beugen (Mocap hält ihn fast gestreckt, „wirkt künstlich“) – vor der Ausgabe
+  // Komponentenraum -> Transform-Knoten (Drehung AshEllbogenRot, Anteil AshEllbogenAlpha) -> lokal; Knochen/Modus/Winkel setzt
+  // bogen_setup.py ellbogen_knoten
+  // schon da = Getter vorhanden oder Transform-Knoten für lowerarm_l (ein abgebrochener Lauf darf die Kette nicht doppelt einsetzen, 17.10.)
+  if ((await call("find_nodes", { graph, title: "AshEllbogen" })).length || (await call("find_nodes", { graph, title: "lowerarm_l" })).length) console.log("ASH-BG abp: Ellbogen schon da");
+  else {
+    const root = (await call("find_nodes", { graph, title: "" })).find(n => /AnimGraphNode_Root/.test(n.refPath));
+    const quelle = (await info(root)).input_pins[0].connected_pins[0];
+    await call("break_pins", { output_pin: quelle, input_pin: pin(root, "in", 0) });
+    const l2c = await mk("Animation|ConvertSpaces|LocalToComponent", 400, 600);
+    const mb = await mk("Animation|SkeletalControls|Transform(Modify)Bone", 650, 600);
+    const c2l = await mk("Animation|ConvertSpaces|ComponentToLocal", 900, 600);
+    await call("connect_pins", { output_pin: quelle, input_pin: pin(l2c, "in", 0) });
+    await verbinde(l2c, null, mb, "ComponentPose");
+    await verbinde(mb, null, c2l, (await info(c2l)).input_pins[0].name);
+    await call("connect_pins", { output_pin: pin(c2l, "out", 0), input_pin: pin(root, "in", 0) });
+    await verbinde(await mk("Variables|Ash|Bogen|GetAshEllbogenRot", 400, 800), null, mb, "Rotation");   // Kategorie Ash|Bogen
+    await verbinde(await getter("AshEllbogenAlpha", 400, 860), null, mb, "Alpha");
+    console.log("ASH-BG abp: Ellbogen eingebaut");
+  }
   // 3) Werte jedes Bild (ersetzt bewegung_abp.mjs bogen_abp-Teil AshBogenUpdate; Aufruf aus dem EventGraph bleibt)
   const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
   await writeFn(A, "AshBogenUpdate", [], `(fn AshBogenUpdate ()
@@ -1000,7 +1021,9 @@ if (STEPS.includes("abp")) {
   (bind d (Math|Rotator|Delta(Rotator) (Pawn|GetBaseAimRotation :self (Animation|TryGetPawnOwner)) (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
   (bind (rr pp yy) (Math|Rotator|BreakRotator d))
   (Variables|Default|SetAshBogenPitch (Math|Float|ClampAngle pp -90.0 90.0))
-  (Variables|Default|SetAshBogenYaw (Math|Float|ClampAngle yy -90.0 90.0)))`);
+  (Variables|Default|SetAshBogenYaw (Math|Float|ClampAngle yy -90.0 90.0))
+  ; Ellbogen-Beugung nur beim Zielen/Spannen, weich ein und aus (Teil 4)
+  (Variables|Default|SetAshEllbogenAlpha (Math|Interpolation|FInterpTo (Variables|Default|GetAshEllbogenAlpha) (select (Variables|Default|GetAshBogenZiel) 1.0 0.0) (Utilities|Time|GetWorldDeltaSeconds) 8.0)))`);
   await compile(A, false);
 }
 

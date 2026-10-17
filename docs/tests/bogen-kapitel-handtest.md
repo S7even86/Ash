@@ -61,4 +61,5 @@ Kein eigener Testraum gebaut (L_AshTests hat ungespeicherte Änderungen von dir)
 | 3.15 | rechte Maustaste halten und seitwärts/rückwärts gehen | Bogen oben, Figur schaut zur Kamera, Richtungs-Schritte; loslassen → zurück in „Patrouille aktiv“ | |
 | 3.16 | ohne Zielen fünfmal links klicken (an einem Banditen) | fünf Bogen-Schläge hintereinander, die letzten zwei hart (mehr Rückstoß) | |
 | 3.17 | mit Bogen mehrmals von vorn treffen lassen | wechselnde Treffer-Reaktionen (drei Varianten) | |
+| 3.18 | zielen und voll spannen (auch in der Ich-Sicht) | Bogenarm leicht gebeugt statt durchgestreckt; nach dem Loslassen der rechten Taste wieder normal | |
 

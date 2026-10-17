@@ -25,6 +25,7 @@
 #   koecher   Task 12: Sockel AshHalter_R_Koecher am Körper (Start-Lage; --neu setzt S7evens Ausrichtung zurück), Bauteile AshKoecher +
 #             AshKoecherPfeile an BP_AshPlayerCharacter, PfeilModelle (Drop-Modell je Pfeilart aus DT_Items) + KoecherLagen in AC_AshBogen
 #   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
+#   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -900,6 +901,35 @@ if PART == "patrouille_abp":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     abp.modify()
     print(TAG, "patrouille_abp", [(n, bs_von(x).get_name() if bs_von(x) else None) for n, x in sorted(knoten.items())], eal.save_loaded_asset(abp, only_if_is_dirty=False))
+
+# S7even 17.10. nachmittags: Bogenarm beim Zielen zu gestreckt (Mocap 148–151°) -> Beugung im ABP_AshFigur (Teil 4 von add_bogen.mjs abp)
+ELLBOGEN_GRAD = 20.0                  # Beugung beim Zielen/Spannen in Grad (Stellknopf)
+ELLBOGEN_ACHSE = (0.0, 0.29, 0.96)    # Scharnier im Unterarm lowerarm_l (lokale Achse, gemessen 17.10. an Bow_St_Spannen_MH)
+
+if PART == "ellbogen_knoten":
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    unreal.SystemLibrary.collect_garbage()
+    mods = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_ModifyBone) if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()]
+    knochen = lambda n: str(n.get_editor_property("node").get_editor_property("bone_to_modify").get_editor_property("bone_name"))
+    # schon eingestellt -> diesen; sonst der eine freie (gelöschte Knoten bleiben bis zum Aufräumen im Speicher, 17.10.)
+    frei = [n for n in mods if knochen(n) == "lowerarm_l"] or [n for n in mods if knochen(n) in ("None", "")]
+    if len(frei) != 1:
+        fail(f"ABP_AshFigur: {len(frei)} freie Transform-Knoten (erwartet 1 aus add_bogen.mjs abp Teil 4): {[n.get_name() for n in mods]}")
+    k = frei[0]
+    node = k.get_editor_property("node")
+    br = node.get_editor_property("bone_to_modify")
+    br.set_editor_property("bone_name", "lowerarm_l")
+    node.set_editor_property("bone_to_modify", br)
+    node.set_editor_property("translation_mode", unreal.BoneModificationMode.BMM_IGNORE)
+    node.set_editor_property("scale_mode", unreal.BoneModificationMode.BMM_IGNORE)
+    node.set_editor_property("rotation_mode", unreal.BoneModificationMode.BMM_ADDITIVE)
+    node.set_editor_property("rotation_space", unreal.BoneControlSpace.BCS_BONE_SPACE)
+    k.set_editor_property("node", node)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    cdo = unreal.get_default_object(abp.generated_class())
+    cdo.set_editor_property("AshEllbogenRot", unreal.MathLibrary.rotator_from_axis_and_angle(unreal.Vector(*ELLBOGEN_ACHSE), ELLBOGEN_GRAD))
+    abp.modify()
+    print(TAG, "ellbogen_knoten", k.get_name(), cdo.get_editor_property("AshEllbogenRot"), eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary
