@@ -345,5 +345,134 @@
    "muster": "(?i)(granite|rock)",
    "max": 20
   }
+ ],
+ "pflanzen": [
+  {
+   "pack": "Busch für Stöcke: MAE Büsche (Liguster, Winterbeere)",
+   "ordner": [
+    "/Game/MAEOakForest/Meshes/Environments/Bushes"
+   ],
+   "muster": ".",
+   "max": 10
+  },
+  {
+   "pack": "Busch für Stöcke: MGE Reisig (DeadBroomBush, DeadBranches)",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/DeadBroomBush",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/DeadBranches"
+   ],
+   "muster": ".",
+   "max": 15
+  },
+  {
+   "pack": "Busch für Stöcke: Quixel Common Hazel",
+   "ordner": [
+    "/Game/CommonHazel"
+   ],
+   "muster": "(?i)_PP$",
+   "max": 8
+  },
+  {
+   "pack": "Busch: Free Shrubs Pack",
+   "ordner": [
+    "/Game/GV_FreeShrubsPack/Meshes/Shrubs"
+   ],
+   "muster": ".",
+   "max": 20
+  },
+  {
+   "pack": "Kräuter: PN Ground Foliage",
+   "ordner": [
+    "/Game/PN_GroundFoliage"
+   ],
+   "muster": "(?i)^ground_",
+   "max": 40
+  },
+  {
+   "pack": "Blumen (Schafgarbe, Eisenhut-Vorlage): PN Meadow Flowers",
+   "ordner": [
+    "/Game/PN_MeadowFlowers"
+   ],
+   "muster": "(?i)^flower_",
+   "max": 40
+  },
+  {
+   "pack": "Kräuter/Blumen: MGE (WhiteEverlasting, KidneyWeed, Dandelions, GroundCover)",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/WhiteEverlasting",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/KidneyWeed",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/LeafyDandelions",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/GroundCoverA"
+   ],
+   "muster": ".",
+   "max": 30
+  },
+  {
+   "pack": "Kräuter: MAE Bodenpflanzen (Wegerich, Nieswurz, Farn)",
+   "ordner": [
+    "/Game/MAEOakForest/Meshes/Environments/GroundPlants"
+   ],
+   "muster": ".",
+   "max": 15
+  },
+  {
+   "pack": "Moos: MGE MattedPratia",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/MattedPratia"
+   ],
+   "muster": ".",
+   "max": 12
+  },
+  {
+   "pack": "Pilze: Mushrooms (DzenGame)",
+   "ordner": [
+    "/Game/Mushrooms"
+   ],
+   "muster": "(?i)^SM_",
+   "max": 15
+  },
+  {
+   "pack": "Faser/Flachs/Pilz: UltimateFarming",
+   "ordner": [
+    "/Game/UltimateFarming/Meshes"
+   ],
+   "muster": "(?i)(Flax|Hemp|Poricini|Mushroom)",
+   "max": 15
+  },
+  {
+   "pack": "Faser: MGE Gräser (Thatching, Wheat)",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/ThatchingGrass",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/WheatGrassA",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/WheatGrassB"
+   ],
+   "muster": ".",
+   "max": 15
+  },
+  {
+   "pack": "Schilf: PN giant Reed",
+   "ordner": [
+    "/Game/PN_giantReed"
+   ],
+   "muster": "(?i)^Reed_",
+   "max": 20
+  },
+  {
+   "pack": "Farn: PN Fern Collection",
+   "ordner": [
+    "/Game/PN_Fern"
+   ],
+   "muster": "(?i)fern",
+   "ohne": "(?i)(collision|ball)",
+   "max": 30
+  },
+  {
+   "pack": "Gras: PN optimized Grass Library",
+   "ordner": [
+    "/Game/PN_GrassLibrary"
+   ],
+   "muster": "(?i)grass",
+   "max": 30
+  }
  ]
 }

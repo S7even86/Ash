@@ -11,7 +11,7 @@ import unreal
 
 ARGS = [a for a in sys.argv[1:] if not a.endswith(".py")]
 GRUPPE = ARGS[0] if ARGS else "holz"
-MAP = {"holz": "/Game/Sichtung/L_Sichtung_7_Holz", "stein": "/Game/Sichtung/L_Sichtung_8_Stein"}[GRUPPE]
+MAP = {"holz": "/Game/Sichtung/L_Sichtung_7_Holz", "stein": "/Game/Sichtung/L_Sichtung_8_Stein", "pflanzen": "/Game/Sichtung/L_Sichtung_9_Pflanzen"}[GRUPPE]
 PACKS = json.load(open("G:/Game/Tools/ressourcen_sichtung_packs.json", encoding="utf-8"))[GRUPPE]
 # nie als eigenes Modell zeigen: LOD-/Kollisions-/Billboard-Hilfsnetze, Einzelteile von Blättern
 WEG = re.compile(r"(?i)(_LOD[1-9]|UCX_|_Collision|Billboard|Impostor|_Proxy|_Leaf_?Card|_Leaves?$|_Cards?$)")

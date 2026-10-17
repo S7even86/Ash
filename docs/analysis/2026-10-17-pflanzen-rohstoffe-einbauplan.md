@@ -81,3 +81,28 @@ Play-Prüfungen sammeln/verderben/nachwachsen (eine Prüfung je Sammelart).
 2. Pilze: nur Essen, oder auch giftige (Fliegenpilz) und später Tränke?
 3. Flachs als eigene Leinen-Quelle, oder bleibt Leinen aus Fasern?
 4. Darf ich die Fab-Pakete (PN Ground Foliage, PN Meadow Flowers, DzenGame Mushrooms) laden lassen – du holst sie im Launcher?
+
+## 6. Sichtungskarte (gebaut 17.10.)
+
+Lager `/Game/Sichtung/L_Sichtung_9_Pflanzen` – 276 Modelle aus 14 Packs, je Pack eine Reihe mit blauem Schild und Nummer
+(gebaut mit `Tools/lager_ressourcen_karte.py pflanzen`, Werte `AshLager/Saved/ressourcen_pflanzen.json`):
+
+| Nummern | Reihe |
+|---|---|
+| 1–3 | Busch für Stöcke: MAE Büsche (Liguster, Winterbeere) – heute im Spiel |
+| 4–18 | Busch für Stöcke: MGE Reisig (DeadBroomBush, DeadBranches) |
+| 19–26 | Busch für Stöcke: Quixel Common Hazel (Hasel, schwer) |
+| 27–46 | Busch: Free Shrubs Pack |
+| 47–86 | Kräuter: PN Ground Foliage |
+| 87–126 | Blumen (Schafgarbe, Eisenhut-Vorlage): PN Meadow Flowers |
+| 127–152 | Kräuter/Blumen: MGE (WhiteEverlasting, KidneyWeed, Löwenzahn, GroundCover) |
+| 153–160 | Kräuter: MAE Bodenpflanzen (Wegerich, Nieswurz, Farn) |
+| 161–171 | Moos: MGE MattedPratia |
+| 172–182 | Pilze: Mushrooms (DzenGame) |
+| 183–196 | Faser: MGE Gräser (Thatching, Wheat) |
+| 197–216 | Schilf: PN giant Reed |
+| 217–246 | Farn: PN Fern Collection |
+| 247–276 | Gras: PN optimized Grass Library |
+
+Nicht auf der Karte: UltimateFarming (Flachs/Hanf/Steinpilz – Ordner im Lager anders, nachtragen), PN Wild Berries (liegen nur in Ash; Brombeere,
+Heidelbeere, Himbeere), Megaplants (Skelett-Modelle, nach dem Slice). Lager öffnen: `G:\AshLager\AshLager\AshLager.uproject`.
