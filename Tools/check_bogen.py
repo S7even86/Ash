@@ -23,6 +23,8 @@
 #        Stillstand mit gesenktem Bogen -> nach 8–12 s eine Leerlauf-Variante Bow_Patrol_Act_Idle0x_MH
 #   ohne (1 Spieler, Rückfall): ohne Bogen Treffer von vorn -> allgemeine Treffer-Animation AS_BH_Hurt_Light_F_Seq_MH; Tod ohne Bogen
 #        spielt keine Bogen-Animation und die Figur liegt
+#   gefuehl (1 Spieler, Task 10): halb gespannt -> leichter Schuss (Bow_St_Shoot_Light_Ash_MH, Tempo ~8100), voll -> starker Schuss
+#        (Bow_St_Shoot_Hard_MH, Tempo ~12000); voll gespannt halten -> ab 4 s pendelt die Zielrichtung, nach 8 s Abbruch ohne Verbrauch
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -787,6 +789,81 @@ def tod_ohne_pruefen():
 
 if PART == "ohne":
     STEPS = [(6.0, setup), (6.2, an_platz), (8.0, treffer_von("vorn ohne Bogen"))] + [(8.02 + i / 30.0, tr_probe) for i in range(30)] +             [(9.1, tr_soll("AS_BH_Hurt_Light_F_Seq_MH")), (11.0, sterben)] + [(11.05 + i / 30.0, dr_probe) for i in range(60)] + [(13.5, tod_ohne_pruefen), (13.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def schuss_lesen(key):
+    def fn():
+        # Tempo merkt sich AC_AshBogen beim Schuss (LetztesTempo) – ein voller Schuss ist nach 2 Bildern schon gelandet
+        st[key] = bogen().get_editor_property("LetztesTempo")
+        m = montage_anim()
+        if m and "Shoot" in m:
+            st[key + "_m"] = m
+    return fn
+
+
+def schuss_soll(key, anim, tmin, tmax):
+    def fn():
+        v, m = st.get(key, 0.0), st.get(key + "_m")
+        print(f"{TAG} Schuss {key}: Tempo {v:.0f}, Montage {m}")
+        if m != anim:
+            err(f"Schuss {key}: Montage {m}, erwartet {anim}")
+        if not (tmin <= v <= tmax):
+            err(f"Schuss {key}: Tempo {v:.0f}, erwartet {tmin:.0f}..{tmax:.0f}")
+    return fn
+
+
+def blick_merken():
+    r = pawn().get_controller().get_control_rotation()
+    st["blick0"] = (r.yaw, r.pitch)
+    st["pendel"] = 0.0
+
+
+def pendel_probe():
+    r = pawn().get_controller().get_control_rotation()
+    y0, p0 = st["blick0"]
+    d = max(abs((r.yaw - y0 + 180.0) % 360.0 - 180.0), abs(r.pitch - p0))
+    st["pendel"] = max(st["pendel"], d)
+
+
+def pendel_soll():
+    r = pawn().get_controller().get_control_rotation()
+    y0, p0 = st["blick0"]
+    rest = max(abs((r.yaw - y0 + 180.0) % 360.0 - 180.0), abs(r.pitch - p0))
+    print(f"{TAG} Zittern: größtes Pendeln {st['pendel']:.2f}°, danach Rest {rest:.2f}°, Zustand {zustand()}")
+    if st["pendel"] < 0.3:
+        err(f"Zittern: Zielrichtung pendelt nicht ({st['pendel']:.2f}°)")
+    if zustand()[0] in (3, 4):
+        err("Zittern: nach 8 s voll gespannt läuft das Spannen noch")
+    if rest > 0.2:
+        err(f"Zittern: Zielrichtung nach dem Abbruch nicht zurück ({rest:.2f}°)")
+
+
+if PART == "gefuehl":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 10)), (8.0, rechts(False)),
+             (8.3, links(False)), (8.8, links(True))] + [(8.82 + i / 60.0, schuss_lesen("halb")) for i in range(20)] + \
+            [(9.3, schuss_soll("halb", "Bow_St_Shoot_Light_Ash_MH", 7300.0, 8900.0)),
+             (10.0, links(False)), (11.3, links(True))] + [(11.32 + i / 60.0, schuss_lesen("voll")) for i in range(20)] + \
+            [(11.8, schuss_soll("voll", "Bow_St_Shoot_Hard_MH", 10800.0, 12500.0)),
+             (12.5, merken("z0")), (12.6, blick_merken), (12.7, links(False))] + [(17.0 + i / 10.0, pendel_probe) for i in range(25)] + \
+            [(22.4, pendel_soll), (22.5, links(True)), (22.8, verbraucht("Zittern-Abbruch", "z0", 0, 0, 0)), (23.0, rechts(True)), (23.2, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def z_spur(label):
+    def fn():
+        b = bogen()
+        r = pawn().get_controller().get_control_rotation()
+        pf = [round(a.get_velocity().length()) for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(PFEIL).generated_class())]
+        print(f"{TAG} Spur {label}: Zustand {b.get_editor_property('Zustand')}, VollSeit {b.get_editor_property('VollSeit'):.2f}, "
+              f"Gier/Neigung {b.get_editor_property('ZitterGier'):.3f}/{b.get_editor_property('ZitterNeigung'):.3f}, Grad {b.get_editor_property('ZitternGrad')}, "
+              f"Steuer {r.yaw:.2f}/{r.pitch:.2f}, Zeit {unreal.GameplayStatics.get_time_seconds(world()):.2f}, Pfeile {pf}")
+    return fn
+
+
+if PART == "gefuehl_diag":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 10)), (8.0, rechts(False)),
+             (8.3, links(False)), (9.6, links(True))] + [(9.62 + i / 30.0, z_spur(f"Schuss {i}")) for i in range(6)] +             [(10.5, links(False))] + [(11.0 + i * 0.5, z_spur(f"halten {i}")) for i in range(20)] + [(21.5, links(True)), (21.8, rechts(True)), (22.0, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

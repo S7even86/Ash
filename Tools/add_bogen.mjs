@@ -93,9 +93,13 @@ if (STEPS.includes("bauteil")) {
     ["PfeilArten", "name", liste], ["MinSpann", "float", werte], ["TempoMin", "float", werte],
     ["SpannZeile", ROW, werte], ["SchussZeileSt", ROW, werte], ["SchussZeileCr", ROW, werte], ["PfeilHandle", ROW, werte],
     // Leerlauf-Varianten (Bow_Patrol_Act_Idle02..05) im Stand mit gesenktem Bogen, alle LeerlaufVon..LeerlaufBis s
-    ["LeerlaufZeilen", ROW, liste], ["LeerlaufVon", "float", werte], ["LeerlaufBis", "float", werte], ["LeerlaufAb", "float"]]);
+    ["LeerlaufZeilen", ROW, liste], ["LeerlaufVon", "float", werte], ["LeerlaufBis", "float", werte], ["LeerlaufAb", "float"],
+    // Runde 3 (Task 10): starker Schuss, Zittern, Kamera-Ruck
+    ["SchussHartSt", ROW, werte], ["SchussHartCr", ROW, werte], ["StarkAb", "float", werte], ["ZitternAb", "float", werte], ["ZitternEnde", "float", werte],
+    ["ZitternGrad", "float", werte], ["RuckLeicht", "float", werte], ["RuckStark", "float", werte],
+    ["VollSeit", "float"], ["ZitterGier", "float"], ["ZitterNeigung", "float"], ["LetztesTempo", "float"]]);
   await tickLeeren();
-  for (const g of ["BgTick", "BgLeerlauf", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
+  for (const g of ["BgTick", "BgLeerlauf", "BgZittern", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
   await compile(BG, false);
   // ESRPG-Funktionen der Figur/des Geschosses lassen sich aus dem Bauteil nicht sicher aufrufen („Could not connect pin Figur to self“)
   // -> kleine Hilfen in BP_AshPlayerCharacter und BP_AshPfeil (Muster AshHaeutenMesserZeigen)
@@ -183,7 +187,8 @@ if (STEPS.includes("bauteil")) {
   await writeFn(BG, "BgStoppOptik", [], `(fn BgStoppOptik ()
   ; jeder Rechner (Multicast BgStopp): Spann-Montage im Oberkörper beenden
   (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
-  (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "UpperBody"))`);
+  (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "UpperBody")
+  (Audio|PlaySoundatLocation :Sound "/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Ranged/Bow/String/SC_Bow_String_End.SC_Bow_String_End" :Location (Transformation|GetActorLocation :self ${FIG})))`);
   await compile(BG, false);
   {
     const eg = { refPath: `${BG}:EventGraph` };
@@ -260,9 +265,14 @@ if (STEPS.includes("bauteil")) {
   (bind tmin ${W("TempoMin")})
   (bind tempo (* (Utilities|Array|Get(acopy) ${W("BogenTempo")} i) (+ tmin (* (- 1.0 tmin) spann))))
   (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung (Math|Vector|GetForwardVector rot) :Tempo tempo :Faktor fak)
+  (Variables|Default|SetLetztesTempo tempo)
   (CallFunction|BgPfeilAbziehen)
   (Class|BPAshPlayerCharacter|AshBogenAbnutzen :self ${V("AshFigur")} :Container ${V("BogenContainer")} :Slot ${V("BogenSlot")})
-  (CallFunction|BgSpielen :Zeile (select (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)) ${W("SchussZeileCr")} ${W("SchussZeileSt")}))
+  ; Runde 3: ab StarkAb starker Schuss (Bow_*_Shoot_Hard, Ton „Sehne schwingt nach“ als Marke) und stärkerer Kamera-Ruck
+  (bind stark (>= spann ${W("StarkAb")}))
+  (bind geduckt (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)))
+  (CallFunction|BgSpielen :Zeile (select stark (select geduckt ${W("SchussHartCr")} ${W("SchussHartSt")}) (select geduckt ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
+  (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor (select stark ${W("RuckStark")} ${W("RuckLeicht")}))
   (CallFunction|BgPfeilZeigen :An false)
   (Variables|Default|SetSpannAnteil 0.0)
   (Variables|Default|SetZustand (select ${ZIELT} 2 1)))`);
@@ -315,6 +325,31 @@ if (STEPS.includes("bauteil")) {
       (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("LeerlaufZeilen")} (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length ${W("LeerlaufZeilen")}) 1))))
       (Variables|Default|SetLeerlaufAb (+ ${NOW} (Math|Random|RandomFloatinRange ${W("LeerlaufVon")} ${W("LeerlaufBis")}))))))`);
 
+  await writeFn(BG, "BgZittern", [], `(fn BgZittern ()
+  ; eigener Rechner: voll gespannt länger als ZitternAb s -> Zielrichtung pendelt (Steuer-Drehung, wirkt auf Kamera UND Pfeil), wächst bis
+  ; ZitternEnde auf ZitternGrad; danach/sonst Pendel zurücknehmen. (Fertigkeiten-Faktor Zielwackeln folgt mit Paket 9)
+  (bind ch ${FIG})
+  (if (Pawn|IsLocallyControlled :self ch)
+    (bind pc (Pawn|GetController :self ch))
+    (if (== ${V("Zustand")} 4)
+      (if (<= ${V("VollSeit")} 0.0)
+        (Variables|Default|SetVollSeit ${NOW}))
+      (bind a (* (Math|Float|Clamp(Float) (/ (- (- ${NOW} ${V("VollSeit")}) ${W("ZitternAb")}) (Math|Float|Max(Float) (- ${W("ZitternEnde")} ${W("ZitternAb")}) 0.1)) 0.0 1.0) ${W("ZitternGrad")}))
+      (bind g (* a (Math|Trig|Sin(Radians) (* ${NOW} 2.3))))
+      (bind n (* (* a 0.7) (Math|Trig|Sin(Radians) (+ (* ${NOW} 1.7) 1.3))))
+      ; GetBaseAimRotation statt GetControlRotation: den löste der DSL auf die Controller-Fassung mit LastHitBy auf (Drehung 0)
+      (bind r (Pawn|GetBaseAimRotation :self ch))
+      (Pawn|SetControlRotation :self pc :NewRotation (Math|Rotator|MakeRotator 0.0 (+ (.pitch r) (- n ${V("ZitterNeigung")})) (+ (.yaw r) (- g ${V("ZitterGier")}))))
+      (Variables|Default|SetZitterGier g)
+      (Variables|Default|SetZitterNeigung n)
+      (else
+        (Variables|Default|SetVollSeit 0.0)
+        (if (or (!= ${V("ZitterGier")} 0.0) (!= ${V("ZitterNeigung")} 0.0))
+          (bind r2 (Pawn|GetBaseAimRotation :self ch))
+          (Pawn|SetControlRotation :self pc :NewRotation (Math|Rotator|MakeRotator 0.0 (- (.pitch r2) ${V("ZitterNeigung")}) (- (.yaw r2) ${V("ZitterGier")})))
+          (Variables|Default|SetZitterGier 0.0)
+          (Variables|Default|SetZitterNeigung 0.0))))))`);
+
   await writeFn(BG, "BgTick", [], `(fn BgTick ()
   ; Server: Zustand 0/1/2 nachführen; beim Spannen Anteil rechnen, ohne Bogen oder ohne Zielen abbrechen
   (bind hat (CallFunction|BgHatBogen))
@@ -324,7 +359,12 @@ if (STEPS.includes("bauteil")) {
     (if (and hat ziel)
       ; Loslassen: ESRPG setzt beim Loslassen der linken Taste ShouldCharging aus (ItemMainInteraction -> SetChargingMode false)
       (if (Class|BPCharacterBase|GetShouldCharging :self ${FIG})
-        (CallFunction|BgSpannRechnen)
+        ; Runde 3: ZitternEnde s nach dem vollen Spannen lässt die Figur von selbst ab (kein Pfeil verbraucht)
+        (bind bi (CallFunction|BgBogenIndex))
+        (if (> (- ${NOW} ${V("SpannStart")}) (+ (Utilities|Array|Get(acopy) ${W("BogenSpannzeit")} bi) ${W("ZitternEnde")}))
+          (CallFunction|BgAbbrechen)
+          (else
+            (CallFunction|BgSpannRechnen)))
         (else
           (CallFunction|BgLoslassen)))
       (else
@@ -343,6 +383,7 @@ if (STEPS.includes("bauteil")) {
   (CallFunction|BgVerbinden))
 
 (event EventTick (DeltaSeconds)
+  (CallFunction|BgZittern)
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|BgTick)))` });
   await compile(BG);

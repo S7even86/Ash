@@ -10,6 +10,7 @@
 #   drehen    Drehen auf der Stelle (Task 8): Kopien Bow_St_Idle_Turn90L/90R/180_Ash_MH mit Wurzel-Drehung (90R/180 drehen im Original nur das
 #             Becken) + Zeilen Ash_Bogen_Drehen_L90/R90/180 (Vorlage Faust_Drehen_L90) + AC_AshKampf BogenDrehZeilen/BogenDrehLaenge
 #   tod       Zeilen Ash_Bogen_Tod_<St|Cr>_<F|B|L|R> (Vorlage = heutige DeathDefaultAnim-Zeile) + Listen BogenTod/BogenTodCr, AshTodNormal
+#   toene     Ton-Marken (Spur AshTon) in Spann-/Schuss-Animationen (TOENE): Einlegen, Sehne, Schuss, Nachschwingen – an alle Rechner mit der Montage
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -45,12 +46,25 @@ ZEILEN = {"Ash_Bogen_Leerlauf_1": ("Bow_Patrol_Act_Idle02_MH", "Charge_Start_Bow
           "Ash_Bogen_Leerlauf_3": ("Bow_Patrol_Act_Idle04_MH", "Charge_Start_Bow"), "Ash_Bogen_Leerlauf_4": ("Bow_Patrol_Act_Idle05_MH", "Charge_Start_Bow"),
           "Ash_Bogen_Spannen": ("Bow_St_Spannen_Ash_MH", "Charge_Start_Bow"),
           "Ash_Bogen_Schuss_St": ("Bow_St_Shoot_Light_Ash_MH", "Charge_Release_Bow"),
-          "Ash_Bogen_Schuss_Cr": ("Bow_Cr_Shoot_Light_MH", "Charge_Release_Bow")}
+          "Ash_Bogen_Schuss_Cr": ("Bow_Cr_Shoot_Light_MH", "Charge_Release_Bow"),
+          "Ash_Bogen_Schuss_Hart_St": ("Bow_St_Shoot_Hard_MH", "Charge_Release_Bow"), "Ash_Bogen_Schuss_Hart_Cr": ("Bow_Cr_Shoot_Hard_MH", "Charge_Release_Bow")}
 SPANN_ZEILE = "Ash_Bogen_Spannen"
 SCHUSS_ZEILE_ST = "Ash_Bogen_Schuss_St"
 SCHUSS_ZEILE_CR = "Ash_Bogen_Schuss_Cr"
 PFEIL_HANDLE = "Ammo_Bow_Arrow"
-LEERLAUF = (8.0, 12.0)    # s im Stand mit gesenktem Bogen bis zur nächsten Leerlauf-Variante       # DT_Projectiles-Zeile der Pfeile (InitialSpeed 12000, Schaden aus den Attributen des Schützen)
+LEERLAUF = (8.0, 12.0)    # s im Stand mit gesenktem Bogen bis zur nächsten Leerlauf-Variante
+STARK_AB = 0.9            # Runde 3: ab dieser Spannung starker Schuss (Bow_*_Shoot_Hard)
+ZITTERN_AB, ZITTERN_ENDE = 4.0, 8.0   # s voll gespannt: ab 4 s Zielwackeln, nach 8 s lässt die Figur ab
+ZITTERN_GRAD = 1.2        # größtes Pendeln der Zielrichtung (Grad, Gier; Neigung 70 %)
+RUCK_LEICHT, RUCK_STARK = 0.3, 0.7   # Kamera-Ruck beim Loslassen (Faktor für BP_AshTrefferStoss; Faust leicht = 1,0)
+BOW_SND = "/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Ranged/Bow"
+TOENE = {   # Animation -> [(Zeit s, Ton)]; Schuss-Moment 0,06 s (13.10. gemessen an der schnellsten Öffnung der Hände)
+    "Bow_St_Spannen_Ash_MH": [(0.0, "String/SC_Bow_Arrow_Insert"), (0.15, "String/SC_Bow_String_Start")],
+    "Bow_St_Shoot_Light_Ash_MH": [(0.06, "Shoot/SC_Bow_Shoot")],
+    "Bow_Cr_Shoot_Light_MH": [(0.06, "Shoot/SC_Bow_Shoot")],
+    "Bow_St_Shoot_Hard_MH": [(0.06, "Shoot/SC_Bow_Shoot"), (0.10, "Shoot/SC_Bow_Shoot_StringVibration")],
+    "Bow_Cr_Shoot_Hard_MH": [(0.06, "Shoot/SC_Bow_Shoot"), (0.10, "Shoot/SC_Bow_Shoot_StringVibration")],
+}       # DT_Projectiles-Zeile der Pfeile (InitialSpeed 12000, Schaden aus den Attributen des Schützen)
 
 
 def fail(t):
@@ -328,6 +342,22 @@ if PART == "tod":
     print(TAG, "tod normal", str(normal.row_name), "Vorlage", vorlage[2][:120], [str(x.row_name) for x in fcdo.get_editor_property("BogenTod")],
           eal.save_loaded_asset(fig, only_if_is_dirty=False))
 
+if PART == "toene":
+    fertig = []
+    for anim, liste in TOENE.items():
+        seq = unreal.load_asset(f"{MH}/{anim}")
+        if "AshTon" in [str(t) for t in AL.get_animation_notify_track_names(seq)]:
+            AL.remove_animation_notify_events_by_track(seq, "AshTon")
+        else:
+            AL.add_animation_notify_track(seq, "AshTon")
+        for t, ton in liste:
+            n = AL.add_animation_notify_event(seq, "AshTon", t, unreal.AnimNotify_PlaySound)
+            n.set_editor_property("sound", unreal.load_asset(f"{BOW_SND}/{ton}"))
+        seq.modify()
+        eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        fertig.append((anim, len(liste)))
+    print(TAG, "toene", fertig)
+
 if PART == "kopien":
     AL = unreal.AnimationLibrary
     for neu, alt in KOPIEN.items():
@@ -390,6 +420,10 @@ if PART == "werte":
     cdo.set_editor_property("LeerlaufZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Leerlauf_{i}") for i in range(1, 5)])
     cdo.set_editor_property("LeerlaufVon", LEERLAUF[0])
     cdo.set_editor_property("LeerlaufBis", LEERLAUF[1])
+    cdo.set_editor_property("SchussHartSt", unreal.DataTableRowHandle(data_table=dt, row_name="Ash_Bogen_Schuss_Hart_St"))
+    cdo.set_editor_property("SchussHartCr", unreal.DataTableRowHandle(data_table=dt, row_name="Ash_Bogen_Schuss_Hart_Cr"))
+    for k, v in (("StarkAb", STARK_AB), ("ZitternAb", ZITTERN_AB), ("ZitternEnde", ZITTERN_ENDE), ("ZitternGrad", ZITTERN_GRAD), ("RuckLeicht", RUCK_LEICHT), ("RuckStark", RUCK_STARK)):
+        cdo.set_editor_property(k, v)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     print(TAG, "werte gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False), cdo.get_editor_property("BogenNamen"))
