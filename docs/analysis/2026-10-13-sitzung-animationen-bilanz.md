@@ -4,7 +4,7 @@ Auftrag S7even 17.10.: „Speichere das Gelernte, deine Fehler, deine Änderunge
 Ergänzt die Übergabe `docs/analysis/2026-10-13-animationen-uebergabe.md`. Stand der offenen Punkte: 14.10. – der Bogen wurde seitdem im
 Chat „Bogen-Kapitel“ (17.10., Weg C, eigener Bogen) weitergebaut; dortiger Stand geht vor (`docs/reference/bogen-dateien.md`).
 
-## 1. Änderungen (alle auf `phase0-fundament`, nichts gepusht)
+## 1. Gebaut (alle auf `phase0-fundament`, nichts gepusht)
 
 | Bereich | Was | Wichtigste Commits / Dateien |
 |---|---|---|
@@ -18,7 +18,17 @@ Chat „Bogen-Kapitel“ (17.10., Weg C, eigener Bogen) weitergebaut; dortiger S
 | Lager | Free100Animations eingelagert, 22 Doppel gelöscht | `b150b19a0` |
 | Doku | Bogen-Dateiliste, Umrechner-Vergleich, Übergabe, Lizenz-Abschnitt „vor Release klären“ | `docs/reference/bogen-dateien.md`, `umrechner-vergleich.md`, `lager-lizenzen.md` |
 
-## 2. Gelernt
+## 2. Entscheidungen
+
+- Werkzeuge hängen mit dem Stiel nach oben. Bögen kommen ans Kapitel-Ende (später vorgezogen auf S7evens Wunsch).
+- Bogen: ganzer Satz, Weg A (bereit gesenkt / zielen gespannt), immer zur Kamera drehen (außer Sprint), Schulterkamera, rechte Taste halten,
+  Linksklick allein zoomt nicht.
+- Zieh-Animationen: Fab/Festplatte nutzen, Lizenzen erst vor Release klären (Herkunft in `lager-lizenzen.md`).
+- DCS-Pakete (Bundle, Magic, Archery): nicht nehmen (zweites Rahmenwerk, Archery „KI nicht erlaubt“). BCD-Bundle: später fürs Kampf-Kapitel.
+- Free100Animations: „wir nehmen die, die sind gut“ → Quelle für Überlebens-Handlungen und Magie.
+- Neuer Chat beginnt bei den Grundbewegungen, erster Schritt Umrechner-Vergleich (am 14.10. dort erledigt: automatischer Umrechner gleitet ~10 % weniger).
+
+## 3. Gelernt
 
 - **Wurzelweg prüfen:** Bow-Pack-Laufen ist nicht in place → ohne Force Root Lock lief das Modell aus der Kapsel (S7evens Hinweis). Tempo der
   Mischraum-Proben aus dem Wurzelweg nehmen, nicht aus dem Standfuß (Standfuß-Messung lag ~10 % zu niedrig).
@@ -34,7 +44,7 @@ Chat „Bogen-Kapitel“ (17.10., Weg C, eigener Bogen) weitergebaut; dortiger S
 - **Prüfen:** Zeitlupe über `slomo` am Spieler-Controller, Prüf-Uhr läuft in Spielzeit mit; freie Bahn (`frei_on`/`seit_frei`), sonst läuft
   die Figur in Banditen; Fußrutsch-Messung ist bei Lauftempo grob (normales Laufen 59 %).
 
-## 3. Meine Fehler
+## 4. Fehler
 
 1. Fußrutschen 203 % zuerst der Messung zugeschrieben, statt den Wurzelweg zu prüfen – S7even fand den Root Lock.
 2. Paket-Animationen ohne Prüfung von Wurzelweg, Retarget-Pose und IK-Zielen umgerechnet (Bogen-Rig ohne IK-Ziele).
@@ -47,16 +57,6 @@ Chat „Bogen-Kapitel“ (17.10., Weg C, eigener Bogen) weitergebaut; dortiger S
    Lager offen war (0,7 GB frei).
 8. Nutzer-Frage nach den Dateipfaden ging in einer langen Nachricht unter; „Halten der rechten Taste“ als fehlend behauptet, obwohl ESRPG es konnte.
 9. Starker/geduckter Schuss zugesagt, aber nur der leichte stehende gebaut (im Ledger als Abweichung vermerkt).
-
-## 4. Geklärt / entschieden
-
-- Werkzeuge hängen mit dem Stiel nach oben. Bögen kommen ans Kapitel-Ende (später vorgezogen auf S7evens Wunsch).
-- Bogen: ganzer Satz, Weg A (bereit gesenkt / zielen gespannt), immer zur Kamera drehen (außer Sprint), Schulterkamera, rechte Taste halten,
-  Linksklick allein zoomt nicht.
-- Zieh-Animationen: Fab/Festplatte nutzen, Lizenzen erst vor Release klären (Herkunft in `lager-lizenzen.md`).
-- DCS-Pakete (Bundle, Magic, Archery): nicht nehmen (zweites Rahmenwerk, Archery „KI nicht erlaubt“). BCD-Bundle: später fürs Kampf-Kapitel.
-- Free100Animations: „wir nehmen die, die sind gut“ → Quelle für Überlebens-Handlungen und Magie.
-- Neuer Chat beginnt bei den Grundbewegungen, erster Schritt Umrechner-Vergleich (am 14.10. dort erledigt: automatischer Umrechner gleitet ~10 % weniger).
 
 ## 5. Offen (Stand 14.10.)
 
