@@ -74,3 +74,11 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 - Zeilen `Ash_Bogen_Schuss_Hart_St/Cr`; Ton-Marken (Spur `AshTon`) in Spann-/Schuss-Animationen.
 - Töne-Stand und Einkaufsliste: `docs/analysis/2026-10-17-bogen-toene.md`.
 
+## Mocap-Bewegung ohne Mischungen (17.10. vormittags, S7even)
+
+- `ABP_AshFigur`: gesenkt = `BS_AshBogen_St/Cr` als ganzer Körper; Ebenen-Mischung mit `Bow_Patrol_Act_Idle01` und Bein-Weiche entfernt.
+- `BS_AshBogen_St/Cr`: Proben-Tempo = Fuß-Tempo der jeweiligen Mocap-Laufanimation (der Wurzelweg mancher Läufe ist zu schnell).
+- Neue Kopien `Bow_St_Jump_Idle/Walk/Run_Ash_MH` (ohne Wurzelweg); Zeilen `Ash_Bogen_Sprung_*`, `Ash_Bogen_Landung_*`, `Ash_Bogen_Fallen`,
+  `Ash_Bogen_Leerlauf_1..3` (Bow_St_Idle02..04), `Ash_Bogen_LeerlaufCr_1..3` (Bow_Cr_Idle02..04); `Ash_Bogen_Leerlauf_4` entfällt.
+- `AC_AshBogen`: `BgSprung`, `BgLeerlauf` neu; `BP_AshPlayerCharacter.AshBogenDrehen`: Tempo je Laufrichtung.
+

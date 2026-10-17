@@ -34,8 +34,9 @@ und das Gefühl**. Bitte zu jedem Punkt kurz „passt“ oder was stört. Einste
 | 2.4 | sich treffen lassen (Banditen im Testraum), auch geduckt | Bogen-Treffer-Animation aus der Richtung des Angreifers; Treffer beim Spannen bricht ab | |
 | 2.5 | im Stand die Kamera langsam bzw. schnell drehen | Bogen gesenkt: ab ~60° ein Dreh-Schritt (90°/180°) statt Rutschen; beim Zielen/Spannen und geduckt dreht die Figur direkt mit (seit der Korrekturrunde) | |
 | 2.6 | sterben (mit Bogen) | Bogen-Tod: von vorn getroffen fällt die Figur nach hinten. Richtung so richtig? | |
-| 2.7 | mit Bogen springen | Bogen bleibt in der Hand (Oberkörper Bogen), Beine springen normal | |
-| 2.8 | 15 s still stehen (Bogen gesenkt) | ab und zu eine kleine Leerlauf-Bewegung | |
+| 2.7 | mit Bogen springen (im Stand, gehend, laufend) und von einer Kante fallen | Mocap-Sprung als ganzer Körper, Landung federt ab; beim Fallen eine Flugpose (seit 17.10. vormittags) | |
+| 2.8 | 15 s still stehen (Bogen gesenkt), auch geduckt | ab und zu eine Leerlauf-Bewegung des ganzen Körpers; Loslaufen beendet sie sofort | |
+| 2.9 | mit Bogen laufen: vorwärts, seitwärts, rückwärts, schräg, geduckt, Sprint | alles aus dem Mocap-Paket, keine fremden Beine; Füße rutschen nicht (Tempo richtet sich nach der Laufrichtung, mit Bogen langsamer als ohne) | |
 
 ## Runde 3 – Gefühl, Treffer, Zeitlupe (nachts 17.10. gebaut, Prüfungen siehe unten)
 

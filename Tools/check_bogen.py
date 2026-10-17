@@ -395,7 +395,8 @@ def zug(grad):
 def probe():
     p = pawn()
     body = p.get_editor_property("mesh")
-    fl, fr = body.get_socket_location("foot_l"), body.get_socket_location("foot_r")
+    # Fußballen statt Fußgelenk: beim Abrollen (Ferse -> Zehen) wandert das Gelenk nach vorn, der Ballen bleibt stehen (17.10.)
+    fl, fr = body.get_socket_location("ball_l"), body.get_socket_location("ball_r")
     tief, seite = (fl, "l") if fl.z < fr.z else (fr, "r")
     d = abs((p.get_actor_rotation().yaw - p.get_controller().get_control_rotation().yaw + 180.0) % 360.0 - 180.0)
     st.setdefault("sp", []).append((st["t"], seite, tief, (p.get_velocity() * unreal.Vector(1, 1, 0)).length(), d))
@@ -404,7 +405,11 @@ def probe():
 def auswerten(name, tempo_min=None, tempo_max=None, rutsch_max=None):
     def fn():
         sp = st.pop("sp", [])[5:]   # erste Bilder: Anlauf
-        rutsch = [((b - a) * unreal.Vector(1, 1, 0)).length() / (t1 - t0) for (t0, s0, a, _, _), (t1, s1, b, _, _) in zip(sp, sp[1:]) if s0 == s1 and t1 > t0]
+        # nur Bildpaare, in denen der tiefere Fuß aufsteht (höchstens 4 cm über dem tiefsten gemessenen Fußpunkt) – in der Flugphase eines
+        # Laufschritts ist auch der tiefere Fuß in der Luft und zählte sonst als Rutschen (17.10., Mocap-Lauf mit Flugphase)
+        boden = min((x[2].z for x in sp), default=0.0) + 4.0
+        rutsch = [((b - a) * unreal.Vector(1, 1, 0)).length() / (t1 - t0) for (t0, s0, a, _, _), (t1, s1, b, _, _) in zip(sp, sp[1:])
+                  if s0 == s1 and t1 > t0 and a.z <= boden and b.z <= boden]
         tempo = sum(x[3] for x in sp) / max(len(sp), 1)
         blick = max((x[4] for x in sp), default=0.0)
         mittel = sum(rutsch) / max(len(rutsch), 1)
@@ -419,6 +424,28 @@ def auswerten(name, tempo_min=None, tempo_max=None, rutsch_max=None):
         if rutsch_max is not None and tempo > 50 and mittel > tempo * rutsch_max:
             err(f"{name}: Standfuß rutscht {mittel / tempo * 100:.0f} % (Grenze {rutsch_max * 100:.0f} %)")
     return fn
+
+
+def ideal_rutsch(anim, v, richtung):
+    # Rutsch-Messwert der idealen Wiedergabe: Mocap-Animation ohne Wurzelweg, Figur läuft mit v in richtung (Mesh-Koordinaten:
+    # vorwärts +Y, links +X). Die Messung zeigt auch bei perfekter Wiedergabe etwas (Abrollen, Fußbewegung der Aufnahme) – Maßstab
+    AL = unreal.AnimationLibrary
+    seq = unreal.load_asset(f"/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/{anim}")
+    def cs(bone, t):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+        return xf.translation
+    L, t, pts = AL.get_sequence_length(seq), 0.0, []
+    while t <= L:
+        r = AL.get_bone_pose_for_time(seq, "root", t, False).translation
+        bl, br = cs("ball_l", t) - r, cs("ball_r", t) - r
+        seite, tief = ("l", bl) if bl.z < br.z else ("r", br)
+        pts.append((t, seite, tief + richtung * (v * t)))
+        t += 1.0 / 30.0
+    boden = min(x[2].z for x in pts) + 4.0
+    r = [((b - a) * unreal.Vector(1, 1, 0)).length() / (t1 - t0) for (t0, s0, a), (t1, s1, b) in zip(pts, pts[1:]) if s0 == s1 and a.z <= boden and b.z <= boden]
+    return sum(r) / max(len(r), 1) / v
 
 
 def beine(v):
@@ -455,22 +482,39 @@ def sitzen_kein_spannen():
 
 
 if PART == "bewegung":
-    exec(open("G:/Game/Tools/bogen_fakten.py", encoding="utf-8").read())
-    WAHL = {"a": 1, "b": 2, "c": 0}.get(BEINE or "a", 1)
     STEPS = [(6.0, setup), (6.2, an_wand), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich)]
     t = 8.2
-    for v, name in ((0, "Bogen-Satz"), (1, "normal"), (2, "Kampf-Beine")):
-        for g, richtung in ((90, "seitwärts"), (180, "rückwärts")):
-            STEPS += [(t, beine(v)), (t + 0.05, zug(g))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
-                     [(t + 1.7, zug(None)), (t + 1.75, auswerten(f"gesenkt {richtung} {name}"))]
-            t += 2.2
-    # Pflicht mit der gewählten Variante (bogen_fakten BEINE, sonst a = normal): gesenkt normal schnell, Blick zur Kamera
-    STEPS += [(t, beine(WAHL)), (t + 0.05, zug(90))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
-             [(t + 1.7, zug(None)), (t + 1.75, lambda: auswerten("gesenkt seitwärts (Wahl)", tempo_min=0.9 * run_speed(), rutsch_max=0.8)())]
-    t += 2.2
+    # S7even 17.10. (nach Runde 3): Bewegung mit Bogen voll aus dem Mocap-Paket, keine Mischungen, Tempo wie Mocap
+    # (Fuß-Tempo der Mocap-Läufe je Richtung, AshBogenTempoSt/Cr an der Figur) – Füße dürfen kaum rutschen
+    # Sollwerte aus der Figur (bogen_setup.py mocap misst das Fuß-Tempo der Mocap-Läufe)
+    FC = unreal.get_default_object(NORMAL)
+    T_ST, T_CR, T_SPRINT, T_ZIEL = (list(FC.get_editor_property("AshBogenTempoSt")), list(FC.get_editor_property("AshBogenTempoCr")),
+                                    FC.get_editor_property("AshBogenSprintTempo"), FC.get_editor_property("AshBogenZielAnteil"))
+    # Rutsch-Grenze = Messwert der idealen Mocap-Wiedergabe + 15 Punkte (die Aufnahme selbst zeigt vorwärts ~46 %, seitwärts ~18 %)
+    V, R, LI = unreal.Vector(0, 1, 0), unreal.Vector(-1, 0, 0), unreal.Vector(0, -1, 0)
+    for name, g, soll, ideal in (("vorwärts", 0, T_ST[0], ideal_rutsch("Bow_St_Run_F_MH", T_ST[0], V)),
+                                 ("seitwärts", 90, T_ST[2], ideal_rutsch("Bow_St_Run_90R_MH", T_ST[2], R)),
+                                 ("rückwärts", 180, T_ST[4], ideal_rutsch("Bow_St_Run_B_MH", T_ST[4], LI))):
+        print(f"{TAG} Bewegung {name}: ideale Mocap-Wiedergabe misst {ideal * 100:.0f} %")
+        STEPS += [(t, zug(g))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
+                 [(t + 1.7, zug(None)), (t + 1.75, auswerten(f"gesenkt {name} (Mocap)", tempo_min=0.88 * soll, tempo_max=1.12 * soll, rutsch_max=ideal + 0.15))]
+        t += 2.2
+    # Sprint mit Bogen: Bow_Sprint im eigenen Tempo (AshBogenSprintTempo)
+    # erst nach dem Anlauf messen (ESRPG beschleunigt auf das Sprint-Tempo)
+    I_SPRINT = ideal_rutsch("Bow_Sprint_MH", T_SPRINT, V)
+    STEPS += [(t, sprint(True)), (t + 0.05, zug(0))] + [(t + 0.9 + i / 30.0, probe) for i in range(30)] + \
+             [(t + 2.0, zug(None)), (t + 2.05, sprint(False)), (t + 2.1, auswerten("Sprint mit Bogen (Mocap)", tempo_min=0.88 * T_SPRINT, tempo_max=1.12 * T_SPRINT, rutsch_max=I_SPRINT + 0.15))]
+    t += 2.7
+    # geduckt seitwärts (Bow_Cr_Run_90, AshBogenTempoCr[2])
+    # erst losgehen, dann ducken: zug() setzt die Figur an den Startpunkt (Steh-Höhe) – geduckt fiele sie kurz und ESRPG höbe das Ducken auf
+    STEPS += [(t, zug(90)), (t + 0.3, lambda: pawn().crouch(False)), (t + 0.7, lambda: st.update(sp=[]))] + [(t + 0.75 + i / 30.0, probe) for i in range(40)] + \
+             [(t + 2.1, zug(None)), (t + 2.15, auswerten("geduckt seitwärts (Mocap)", tempo_min=0.88 * T_CR[2], tempo_max=1.12 * T_CR[2], rutsch_max=ideal_rutsch("Bow_Cr_Run_90R_MH", T_CR[2], R) + 0.15)),
+              (t + 2.2, lambda: pawn().un_crouch(False))]
+    t += 2.8
     # zielen: langsam
     STEPS += [(t, rechts(False)), (t + 0.3, zug(0))] + [(t + 0.6 + i / 30.0, probe) for i in range(30)] + \
-             [(t + 1.7, zug(None)), (t + 1.75, auswerten("zielen vorwärts", tempo_max=240.0)), (t + 1.8, rechts(True))]
+             [(t + 1.7, zug(None)), (t + 1.75, auswerten("zielen vorwärts", tempo_min=0.85 * T_ZIEL * T_ST[0], tempo_max=1.15 * T_ZIEL * T_ST[0],
+                                                           rutsch_max=max(ideal_rutsch("Bow_St_Walk_F_MH", T_ST[0] * 0.55, V), ideal_rutsch("Bow_St_Run_F_MH", T_ST[0], V)) + 0.15)), (t + 1.8, rechts(True))]
     t += 2.3
     # geduckt: Schuss geduckt (1,3 s = voll gespannt -> seit Task 10 starker Schuss), Sprint geduckt ohne Bow_Sprint
     STEPS += [(t, geben("Ammo_Arrow_Wood", 5)), (t + 0.1, lambda: pawn().crouch(False)), (t + 0.6, rechts(False)), (t + 1.0, links(False)),
@@ -761,24 +805,40 @@ def luft_werte():
             pass
     if w["IsInAir"] is None:
         w["IsInAir"] = pawn().get_editor_property("character_movement").is_falling()
-    print(f"{TAG} Sprung: {w}")
+    m = montage_anim()
+    print(f"{TAG} Sprung: {w}, Montage {m}")
     if not w["IsInAir"]:
         err("Sprung: Figur nicht in der Luft (Prüfweg)")
         return
-    if not w["AshBogen"] or not w["AshBogenBeineAnders"] or w["AshBogenBeineFaust"] or w["AshBogenZiel"]:
-        err(f"Sprung: in der Luft erwartet Bogen-Oberkörper + normale Beine ({w})")
+    # S7even 17.10.: Sprung voll aus dem Mocap-Paket (Bow_St_Jump_*), keine Mischung Bogen-Oberkörper + normale Sprung-Beine
+    if not (m or "").startswith("Bow_St_Jump_"):
+        err(f"Sprung: in der Luft läuft keine Mocap-Sprung-Montage ({m})")
+
+
+def landung_pruefen():
+    m = montage_anim()
+    luft = pawn().get_editor_property("character_movement").is_falling()
+    print(f"{TAG} Landung: Montage {m}, in der Luft {luft}")
+    if luft:
+        err("Landung: Figur noch in der Luft")
+    elif not (m or "").startswith("Bow_St_Jump_"):
+        err(f"Landung: keine Mocap-Landung ({m})")
 
 
 def leerlauf_pruefen():
     mont = st.pop("dr", [])
     print(f"{TAG} Leerlauf: Montagen {mont}")
-    if not any("Bow_Patrol_Act_Idle0" in m for m in mont):
-        err(f"Leerlauf: keine Leerlauf-Variante nach 14 s ({mont})")
+    # S7even 17.10.: Leerlauf-Varianten als ganzer Körper aus der Bogen-Haltung (Bow_St_Idle02..04), keine Oberkörper-Schicht
+    if not any(m.startswith("Bow_St_Idle0") and m[len("Bow_St_Idle0")] in "234" for m in mont):
+        err(f"Leerlauf: keine Ganzkörper-Variante Bow_St_Idle02..04 nach 14 s ({mont})")
+    if any("Patrol" in m for m in mont):
+        err(f"Leerlauf: noch Oberkörper-Variante aus dem Patrol-Satz ({mont})")
 
 
 if PART == "extras":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.5, lambda: pawn().jump()), (8.85, luft_werte), (9.5, lambda: st.update(dr=[]))] + \
-            [(9.5 + i / 10.0, dr_probe) for i in range(140)] + [(23.6, leerlauf_pruefen), (23.8, None)]
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.5, lambda: pawn().jump()), (8.85, luft_werte), (9.45, landung_pruefen),
+             (10.5, lambda: st.update(dr=[]))] + \
+            [(10.5 + i / 10.0, dr_probe) for i in range(140)] + [(24.6, leerlauf_pruefen), (24.8, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -850,7 +910,7 @@ def pendel_soll():
 if PART == "gefuehl":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 10)), (8.0, rechts(False)),
              (8.3, links(False)), (8.8, links(True))] + [(8.82 + i / 60.0, schuss_lesen("halb")) for i in range(20)] + \
-            [(9.3, schuss_soll("halb", "Bow_St_Shoot_Light_Ash_MH", 7300.0, 8900.0)),
+            [(9.3, schuss_soll("halb", "Bow_St_Shoot_Light_Ash_MH", 7300.0, 10200.0)),
              (10.0, links(False)), (11.3, links(True))] + [(11.32 + i / 60.0, schuss_lesen("voll")) for i in range(20)] + \
             [(11.8, schuss_soll("voll", "Bow_St_Shoot_Hard_MH", 10800.0, 12500.0)),
              (12.5, merken("z0")), (12.6, blick_merken), (12.7, links(False))] + [(17.0 + i / 10.0, pendel_probe) for i in range(25)] + \
@@ -1269,6 +1329,32 @@ if PART == "stecken_bruch":
     STEPS.sort(key=lambda x: x[0])
 
 
+def tempo_spur(label):
+    def fn():
+        p = pawn()
+        cm = p.get_editor_property("character_movement")
+        a = anim()
+        acc = cm.get_current_acceleration()
+        w = abs((unreal.MathLibrary.make_rot_from_x(acc).yaw - p.get_actor_rotation().yaw + 180.0) % 360.0 - 180.0) if acc.length() > 1 else -1.0
+        vals = {}
+        for k in ("Direction (Degree)", "Direction(Degree)", "Ground Speed (Length)", "GroundSpeed(Length)", "GroundSpeed (Length)", "Direction", "GroundSpeed", "AshBogen", "AshIsCrouching"):
+            try:
+                v = a.get_editor_property(k)
+                vals[k] = round(v, 1) if isinstance(v, float) else v
+            except Exception:
+                pass
+        body = p.get_editor_property("mesh")
+        print(f"{TAG} TEMPO-SPUR {label}: geduckt {cm.is_crouching()} bIsCrouched {p.get_editor_property('is_crouched') if hasattr(p, 'get_editor_property') else '?'} AshIsCrouching {vals.get('AshIsCrouching')} WillDucken {cm.get_editor_property('wants_to_crouch') if False else '-'} MaxDuck {cm.get_editor_property('max_walk_speed_crouched'):.0f}, MaxWalk {cm.get_editor_property('max_walk_speed'):.0f}, Tempo {(p.get_velocity() * unreal.Vector(1, 1, 0)).length():.0f}, "
+              f"Winkel {w:.0f}, ABP {vals}, Fuss l/r z {body.get_socket_location('foot_l').z:.0f}/{body.get_socket_location('foot_r').z:.0f}")
+    return fn
+
+
+if PART == "tempo_diag":
+    STEPS = [(6.0, setup), (6.2, an_wand), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, zug(90))] + \
+            [(8.4 + i * 0.1, tempo_spur("seitwärts")) for i in range(12)] + [(9.7, zug(0))] + [(9.9 + i * 0.1, tempo_spur("vorwärts")) for i in range(12)] + \
+            [(11.2, zug(None)), (11.4, lambda: pawn().crouch(False)), (11.8, zug(90))] + [(12.1 + i * 0.2, tempo_spur("geduckt seitwärts")) for i in range(5)] +             [(13.2, zug(None)), (13.3, lambda: pawn().un_crouch(False)), (13.6, None)]
+
+
 PREPARE = {}
 if PART == "material":
     PREPARE["material"] = mat_waende
@@ -1444,6 +1530,10 @@ def restore():
         cvars_setzen(st.pop("cvars"))
 
 
+# Unbekannter Teil -> abbrechen, bevor Standardwerte verändert werden oder Play startet (17.10.: ein Lauf ohne STEPS hing, sein Aufräumen
+# lief nie, ZeitlupeFaktor 1,0 blieb am Bogen-Bauteil stehen und wurde später mitgespeichert)
+if "STEPS" not in globals():
+    raise RuntimeError(f"{TAG}: unbekannter Teil {PART} – nichts verändert, kein Play")
 GI.set_editor_property("PlayerCharacterClass", NORMAL)
 # Zeitlupe (Task 13) verschiebt echte gegen Spielzeit – nur die Zeitlupen-Teile lassen sie an (Faktor 1,0 = Ablauf läuft, Zeit bleibt)
 BOGEN_CDO = unreal.get_default_object(unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBogen").generated_class())

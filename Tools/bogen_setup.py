@@ -13,6 +13,9 @@
 #   toene     Ton-Marken (Spur AshTon) in Spann-/Schuss-Animationen (TOENE): Einlegen, Sehne, Schuss, Nachschwingen – an alle Rechner mit der Montage
 #   steckt    BP_AshPfeilSteckt anlegen (Task 11): Pfeil, der in einer Figur steckt (Bauteil „Mesh“ SM_AshArrow_Wood, ohne Kollision, repliziert)
 #   fokus     SoundMix_AshFokus anlegen (Task 13): Fokus im Koop – Effekte/Musik leiser und dumpf (Tiefpass)
+#   mocap     S7even 17.10.: Bogen-Bewegung voll aus dem Mocap-Paket, keine Mischungen, Tempo wie Mocap – misst die Wurzel-Tempi der
+#             MH-Kopien und setzt Mischraum-Proben (BS_AshBogen_St/Cr), Richtungs-Tempi an der Figur, Leerlauf-Zeilen (ganzer Körper) und
+#             Sprung-Kopien ohne Wurzelweg mit Zeilen für Flug, Fallen und Landung
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -44,9 +47,7 @@ PFEILARTEN = ["Ammo_Arrow_Wood", "Ammo_Arrow", "Ammo_Arrow_Iron", "Ammo_Arrow_St
 MH = "/Game/Ash/Characters/Animations/Bewegung/MH/Bogen"
 KOPIEN = {"Bow_St_Spannen_Ash_MH": "Bow_St_Spannen_MH", "Bow_St_Shoot_Light_Ash_MH": "Bow_St_Shoot_Light_MH"}
 # Zeile -> (Animation, Vorlage-Zeile)
-ZEILEN = {"Ash_Bogen_Leerlauf_1": ("Bow_Patrol_Act_Idle02_MH", "Charge_Start_Bow"), "Ash_Bogen_Leerlauf_2": ("Bow_Patrol_Act_Idle03_MH", "Charge_Start_Bow"),
-          "Ash_Bogen_Leerlauf_3": ("Bow_Patrol_Act_Idle04_MH", "Charge_Start_Bow"), "Ash_Bogen_Leerlauf_4": ("Bow_Patrol_Act_Idle05_MH", "Charge_Start_Bow"),
-          "Ash_Bogen_Spannen": ("Bow_St_Spannen_Ash_MH", "Charge_Start_Bow"),
+ZEILEN = {"Ash_Bogen_Spannen": ("Bow_St_Spannen_Ash_MH", "Charge_Start_Bow"),
           "Ash_Bogen_Schuss_St": ("Bow_St_Shoot_Light_Ash_MH", "Charge_Release_Bow"),
           "Ash_Bogen_Schuss_Cr": ("Bow_Cr_Shoot_Light_MH", "Charge_Release_Bow"),
           "Ash_Bogen_Schuss_Hart_St": ("Bow_St_Shoot_Hard_MH", "Charge_Release_Bow"), "Ash_Bogen_Schuss_Hart_Cr": ("Bow_Cr_Shoot_Hard_MH", "Charge_Release_Bow")}
@@ -416,6 +417,152 @@ if PART == "fokus":
     mix.set_editor_property("fade_out_time", 0.6)
     print(TAG, "fokus", eal.save_loaded_asset(mix, only_if_is_dirty=False))
 
+RICHTUNGEN = (("F",), ("45L", "45R"), ("90L", "90R"), ("135L", "135R"), ("B",))   # 0°, 45°, 90°, 135°, 180° (links/rechts gemittelt)
+ZIEL_ANTEIL = 0.72        # Zielen = 72 % des Mocap-Lauftempos der Richtung (Entscheidung 3 „Zielen langsam“; vorwärts ~199 cm/s)
+SPRUNG_ARTEN = ("Idle", "Walk", "Run")
+FUSS_LUFT = 20.0          # cm: tiefster Fuß höher als das -> in der Luft (Ruhe ~9–11 cm, Laufzyklus bis ~16)
+
+
+def wurzel_tempo(seq):
+    L = AL.get_sequence_length(seq)
+    v = AL.get_bone_pose_for_time(seq, "root", L, False).translation - AL.get_bone_pose_for_time(seq, "root", 0.0, False).translation
+    return v.length() / L
+
+
+def fuss_tempo(seq):
+    # Tempo, bei dem nichts rutscht: wie schnell der aufstehende Fußballen relativ zur Wurzel nach hinten wandert (Median der Standphase).
+    # Messung 17.10.: der Wurzelweg einiger Mocap-Läufe ist schneller als die Füße (Run_F Wurzel 276, Fuß 206; Run_45L 254/175)
+    L = AL.get_sequence_length(seq)
+    dt, t, prev, werte = 1.0 / 60.0, 0.0, None, []
+    while t + dt <= L:
+        r = AL.get_bone_pose_for_time(seq, "root", t, False).translation
+        bl, br = _cs(seq, "ball_l", t) - r, _cs(seq, "ball_r", t) - r
+        seite, tief = ("l", bl) if bl.z < br.z else ("r", br)
+        if prev and prev[0] == seite and tief.z < 8.0 and prev[1].z < 8.0:
+            werte.append(((tief - prev[1]) * unreal.Vector(1, 1, 0)).length() / dt)
+        prev = (seite, tief)
+        t += dt
+    werte.sort()
+    return werte[len(werte) // 2] if werte else wurzel_tempo(seq)
+
+
+def _cs(seq, bone, t):
+    xf = unreal.Transform()
+    for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+        xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+    return xf.translation
+
+
+def sprung_zeiten(seq):
+    # Flugphase = längste Spanne, in der beide Füße über FUSS_LUFT sind (im Lauf-Sprung ist zu Beginn schon ein Fuß oben)
+    L = AL.get_sequence_length(seq)
+    spannen, t, ab = [], 0.0, None
+    while t <= L:
+        oben = min(_cs(seq, "foot_l", t).z, _cs(seq, "foot_r", t).z) > FUSS_LUFT
+        if oben and ab is None:
+            ab = t
+        elif not oben and ab is not None:
+            spannen.append((ab, t))
+            ab = None
+        t += 1.0 / 60.0
+    ab, auf = max(spannen, key=lambda x: x[1] - x[0])
+    return ab, auf, L
+
+
+def zeile_text(anim_pfad, anim, slot, ein, aus, rate, start):
+    return (f'(Anim="/Script/Engine.AnimSequence\'{anim_pfad}.{anim}\'",SlotName="{slot}",BlendInTime={ein:.6f},BlendOutTime={aus:.6f},'
+            f'InPlayRate={rate:.6f},LoopCount=1,BlendOutTriggerTime=-1.000000,InTimeToStartMontageAt={start:.6f})')
+
+
+if PART == "mocap":
+    B = "/Game/Ash/Characters/Animations/Bewegung"
+    out = []
+    # 1) Mischraum-Proben = Fuß-Tempo jeder Richtung (vorher pauschal 112/212 -> Füße rutschten 41–61 %)
+    tempi = {}
+    for haltung in ("St", "Cr"):
+        bs = unreal.load_asset(f"{B}/BS_AshBogen_{haltung}")
+        smp = list(bs.get_editor_property("sample_data"))
+        for s_ in smp:
+            a = s_.get_editor_property("animation")
+            n = a.get_name() if a else ""
+            if "_Walk_" in n or "_Run_" in n:
+                v = s_.get_editor_property("sample_value")
+                tempi[n] = fuss_tempo(a)
+                s_.set_editor_property("sample_value", unreal.Vector(v.x, round(tempi[n], 1), v.z))
+        bs.modify()
+        bs.set_editor_property("sample_data", smp)
+        aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+        aes.open_editor_for_assets([bs])          # Lehre 12.10.: Raster-Tabelle rechnet nur der Blend-Space-Editor neu
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        aes.close_all_editors_for_asset(bs)
+    # 2) Richtungs-Tempi (Lauf) und Sprint an der Figur
+    fcdo = unreal.get_default_object(unreal.load_asset(FIGUR).generated_class())
+    for haltung, var in (("St", "AshBogenTempoSt"), ("Cr", "AshBogenTempoCr")):
+        werte = [round(sum(tempi[f"Bow_{haltung}_Run_{d}_MH"] for d in ds) / len(ds), 1) for ds in RICHTUNGEN]
+        fcdo.set_editor_property(var, werte)
+        out.append((var, werte))
+    sprint = round(fuss_tempo(unreal.load_asset(f"{MH}/Bow_Sprint_MH")), 1)
+    fcdo.set_editor_property("AshBogenSprintTempo", sprint)
+    fcdo.set_editor_property("AshBogenZielAnteil", ZIEL_ANTEIL)
+    out.append(("Sprint", sprint))
+    fig = unreal.load_asset(FIGUR)
+    unreal.BlueprintEditorLibrary.compile_blueprint(fig)
+    fig.modify()
+    eal.save_loaded_asset(fig, only_if_is_dirty=False)
+    # 3) Sprung-Kopien ohne Wurzelweg (die Figur fliegt per Physik) und Zeiten
+    cm = fcdo.get_editor_property("character_movement")
+    flug = 2.0 * cm.get_editor_property("jump_z_velocity") / (980.0 * cm.get_editor_property("gravity_scale"))
+    zeilen = {}
+    for i, art in enumerate(SPRUNG_ARTEN):
+        quelle, ziel = f"{MH}/Bow_St_Jump_{art}_MH", f"{MH}/Bow_St_Jump_{art}_Ash_MH"
+        if not eal.does_asset_exist(ziel):
+            eal.duplicate_asset(quelle, ziel)
+        kopie = unreal.load_asset(ziel)
+        kopie.set_editor_property("force_root_lock", True)
+        kopie.set_editor_property("enable_root_motion", False)
+        eal.save_loaded_asset(kopie, only_if_is_dirty=False)
+        ab, auf, L = sprung_zeiten(kopie)
+        rate = (auf - ab) / flug
+        an = f"Bow_St_Jump_{art}_Ash_MH"
+        zeilen[f"Ash_Bogen_Sprung_{art}"] = zeile_text(f"{MH}/{an}", an, "DefaultSlot", 0.10, 0.25, rate, ab)
+        zeilen[f"Ash_Bogen_Landung_{art}"] = zeile_text(f"{MH}/{an}", an, "DefaultSlot", 0.08, 0.25, 1.0, auf)
+        if art == "Idle":
+            # von einer Kante fallen: Flugpose (Höhepunkt) fast angehalten bis zur Landung
+            hoch = ab + 0.55 * (auf - ab)
+            zeilen["Ash_Bogen_Fallen"] = zeile_text(f"{MH}/{an}", an, "DefaultSlot", 0.15, 0.25, 0.08, hoch)
+        out.append((art, round(ab, 2), round(auf, 2), round(L, 2), round(rate, 2)))
+    # 4) Leerlauf-Varianten als ganzer Körper (StateSlot – Laufeingabe beendet sie über BgDrehStopp)
+    for haltung, pre in (("St", "Ash_Bogen_Leerlauf_"), ("Cr", "Ash_Bogen_LeerlaufCr_")):
+        for k, nr in enumerate(("02", "03", "04"), start=1):
+            an = f"Bow_{haltung}_Idle{nr}_MH"
+            zeilen[f"{pre}{k}"] = zeile_text(f"{MH}/{an}", an, "StateSlot", 0.25, 0.25, 1.0, 0.0)
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    rows = [r for r in rows if r[0] != "Ash_Bogen_Leerlauf_4"]
+    namen = [r[0] for r in rows]
+    for name, text in zeilen.items():
+        r = [name, "(Montage=None)", text] if name not in namen else rows[namen.index(name)][:1] + ["(Montage=None)", text]
+        if name in namen:
+            rows[namen.index(name)] = r
+        else:
+            rows.append(r)
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    # 5) Zeilen-Listen am Bogen-Bauteil
+    bp = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bp.generated_class())
+    H = lambda n: unreal.DataTableRowHandle(data_table=dt, row_name=n)
+    cdo.set_editor_property("LeerlaufZeilen", [H(f"Ash_Bogen_Leerlauf_{k}") for k in (1, 2, 3)])
+    cdo.set_editor_property("LeerlaufZeilenCr", [H(f"Ash_Bogen_LeerlaufCr_{k}") for k in (1, 2, 3)])
+    cdo.set_editor_property("SprungZeilen", [H(f"Ash_Bogen_Sprung_{a}") for a in SPRUNG_ARTEN] + [H("Ash_Bogen_Fallen")])
+    cdo.set_editor_property("LandeZeilen", [H(f"Ash_Bogen_Landung_{a}") for a in SPRUNG_ARTEN] + [H("Ash_Bogen_Landung_Idle")])
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "mocap Flugzeit", round(flug, 2), out)
+
 if PART == "kopien":
     AL = unreal.AnimationLibrary
     for neu, alt in KOPIEN.items():
@@ -475,7 +622,7 @@ if PART == "werte":
     cdo.set_editor_property("SchussZeileSt", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_ST))
     cdo.set_editor_property("SchussZeileCr", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_CR))
     cdo.set_editor_property("PfeilHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset(DT_PROJ), row_name=PFEIL_HANDLE))
-    cdo.set_editor_property("LeerlaufZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Leerlauf_{i}") for i in range(1, 5)])
+    # LeerlaufZeilen/-Cr, SprungZeilen, LandeZeilen setzt der Teil „mocap“ (S7even 17.10.: Ganzkörper aus dem Mocap-Paket)
     cdo.set_editor_property("LeerlaufVon", LEERLAUF[0])
     cdo.set_editor_property("LeerlaufBis", LEERLAUF[1])
     cdo.set_editor_property("SchussHartSt", unreal.DataTableRowHandle(data_table=dt, row_name="Ash_Bogen_Schuss_Hart_St"))

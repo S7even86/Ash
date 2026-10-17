@@ -1974,8 +1974,8 @@ Taste loslassen = abbrechen, kein Pfeil weg. Ohne Zielen macht die linke Taste m
 | Spannzeit, Kraft, Pfeil-Tempo je Bogen | `Tools/ash_tables/ash_boegen.csv` → Claude: `bogen_setup.py werte` | alle vier Bögen 1,0 s / 1,0 / 12000; Schaden kommt aus dem Bogen selbst (`DT_Items` EquipmentAttributes, Holzbogen 25, Langbogen 34) |
 | ab wann ein Schuss zählt, Tempo bei wenig Spannung | `Tools/bogen_setup.py` oben, `MIN_SPANN` 0,25, `TEMPO_MIN` 0,35 | Pfeil-Tempo = Bogen-Tempo × (0,35 + 0,65 × Spannung) |
 | dieselben Werte im Editor | `AC_AshBogen` → Class Defaults → Kategorie **Ash|Bogen** | `bogen_setup.py werte` schreibt sie bei jedem Lauf neu |
-| Beine mit gesenktem Bogen | `ABP_AshFigur` → Class Defaults → **AshBogenBeine** (0 Bogen-Satz, 1 normale Bewegung, 2 Kampfhaltungs-Beine) | Standard 2 (Messung 17.10.: rutscht am wenigsten); dauerhaft: `BEINE` in `Tools/bogen_fakten.py`, dann `bogen_setup.py werte` |
-| Tempo beim Zielen | `BP_AshPlayerCharacter` → **AshBogenTempo** (0 = 200 cm/s) | im Stehen setzt das Easy Survival RPG beim Zielen selbst ~228 |
+| Bewegung mit Bogen (gesenkt) | `ABP_AshFigur`: gesenkt spielt der Mocap-Mischraum `BS_AshBogen_St/Cr` als ganzer Körper | S7even 17.10.: voll aus dem Mocap-Paket, keine Mischungen – die frühere Oberkörper-Schicht (`Bow_Patrol_Act_Idle01`) und die Bein-Weiche (`AshBogenBeine`) sind entfernt |
+| Tempo mit Bogen (Mocap-Tempo) | `BP_AshPlayerCharacter` → **AshBogenTempoSt / AshBogenTempoCr** (je 0°/45°/90°/135°/180°), **AshBogenSprintTempo**, **AshBogenZielAnteil** (0,72) ← `bogen_setup.py mocap` | gemessen am Fuß-Tempo der Mocap-Läufe (stehend vorwärts ~206, seitwärts ~172, rückwärts ~172 cm/s; geduckt ~192–287; Sprint ~560). Mit Bogen in der Hand stellt `AshBogenDrehen` die Easy-Survival-RPG-Werte RunSpeed/CrouchSpeed/SprintSpeed darauf und beim Weglegen zurück |
 | Drehtempo zur Kamera | `BP_AshPlayerCharacter` → **AshBogenDrehTempo** (0 = 540 °/s) | mit Bogen in der Hand dreht die Figur immer zur Kamera, außer beim Sprinten |
 | Spann- und Schuss-Animation | `DT_AshAnimations_Player`, Zeilen `Ash_Bogen_Spannen`, `Ash_Bogen_Schuss_St`, `Ash_Bogen_Schuss_Cr` | Kopien ohne ESRPG-Marken (`Bow_St_Spannen_Ash_MH`, `Bow_St_Shoot_Light_Ash_MH`) – die alten Kopien mit Marken hätten einen zweiten ESRPG-Pfeil ausgelöst |
 | Pfeil-Bruch, liegen bleiben | `BP_AshPfeil` (erbt von `BP_AshArrowProjectile`) → BreakChanceWorld 0,10 / BreakChanceCharacter 0,25 / StuckLifetime 600 | |
@@ -1989,8 +1989,8 @@ Taste loslassen = abbrechen, kein Pfeil weg. Ohne Zielen macht die linke Taste m
 | Treffer mit Bogen | `BP_AshPlayerCharacter` → **BogenTreffer / BogenTrefferCr** (Reihenfolge vorn, hinten, links, rechts) → `bogen_setup.py treffer` | Funktion `AshSetHitReaction` |
 | Tod mit Bogen | `BP_AshPlayerCharacter` → **BogenTod / BogenTodCr**, **AshTodNormal**; Fallrichtung `TOD_FALL` in `bogen_setup.py` | `AshHealthZero` setzt vor dem Tod ESRPGs `DeathDefaultAnim` |
 | Drehen auf der Stelle | `AC_AshKampf` → **BogenDrehZeilen / BogenDrehLaenge**, Grenze **DrehAb** (60°, gilt auch für die Faust) → `bogen_setup.py drehen` | Dreh-Schritte nur mit gesenktem Bogen im Stand (aufrecht); in Bewegung, beim Zielen/Spannen und geduckt direkt zur Kamera |
-| Leerlauf-Varianten | `AC_AshBogen` → **LeerlaufZeilen**, **LeerlaufVon/Bis** (8/12 s) → `bogen_setup.py werte` | Bow_Patrol_Act_Idle02..05 im Oberkörper |
-| Sprung | `ABP_AshFigur` → `AshBogenUpdate` (in der Luft Bogen-Oberkörper + normale Sprung-Beine) | |
+| Leerlauf-Varianten | `AC_AshBogen` → **LeerlaufZeilen** / **LeerlaufZeilenCr**, **LeerlaufVon/Bis** (8/12 s) ← `bogen_setup.py mocap` | ganzer Körper `Bow_St/Cr_Idle02..04` (Kanal StateSlot); Loslaufen oder Zielen beendet sie sofort |
+| Sprung | `AC_AshBogen` → **SprungZeilen / LandeZeilen**, Funktion `BgSprung` ← `bogen_setup.py mocap` | Mocap-Sprung `Bow_St_Jump_Idle/Walk/Run` (Kopien ohne Wurzelweg) ab dem Absprung-Bild, auf die Flugzeit gedehnt, bei der Landung Abfedern; von einer Kante fallen: Flugpose bis zur Landung |
 
 **Runde 3 (Gefühl, Treffer, Zeitlupe):**
 

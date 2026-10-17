@@ -92,8 +92,11 @@ if (STEPS.includes("bauteil")) {
     ["BogenNamen", "name", liste], ["BogenSpannzeit", "float", liste], ["BogenKraft", "float", liste], ["BogenTempo", "float", liste],
     ["PfeilArten", "name", liste], ["MinSpann", "float", werte], ["TempoMin", "float", werte],
     ["SpannZeile", ROW, werte], ["SchussZeileSt", ROW, werte], ["SchussZeileCr", ROW, werte], ["PfeilHandle", ROW, werte],
-    // Leerlauf-Varianten (Bow_Patrol_Act_Idle02..05) im Stand mit gesenktem Bogen, alle LeerlaufVon..LeerlaufBis s
+    // Leerlauf-Varianten mit gesenktem Bogen, alle LeerlaufVon..LeerlaufBis s – S7even 17.10.: ganzer Körper aus dem Mocap-Paket
+    // (Bow_St/Cr_Idle02..04, Kanal StateSlot); Sprung/Landung voll aus dem Mocap-Paket (Bow_St_Jump_*); Zeilen setzt bogen_setup.py mocap
     ["LeerlaufZeilen", ROW, liste], ["LeerlaufVon", "float", werte], ["LeerlaufBis", "float", werte], ["LeerlaufAb", "float"],
+    ["LeerlaufZeilenCr", ROW, liste], ["LeerlaufLaeuft", "bool"], ["SprungZeilen", ROW, liste], ["LandeZeilen", ROW, liste],
+    ["WarLuft", "bool"], ["SprungAktiv", "bool"], ["SprungArt", "int"],
     // Runde 3 (Task 10): starker Schuss, Zittern, Kamera-Ruck
     ["SchussHartSt", ROW, werte], ["SchussHartCr", ROW, werte], ["StarkAb", "float", werte], ["ZitternAb", "float", werte], ["ZitternEnde", "float", werte],
     ["ZitternGrad", "float", werte], ["RuckLeicht", "float", werte], ["RuckStark", "float", werte],
@@ -102,7 +105,7 @@ if (STEPS.includes("bauteil")) {
     ["ZeitlupeDauer", "float", werte], ["ZeitlupeFaktor", "float", werte], ["ZeitlupeAbkling", "float", werte],
     ["ZlAn", "bool"], ["ZlStart", "float"], ["ZlBereit", "float"], ["FkAn", "bool"], ["FkStart", "float"], ["FkBereit", "float"]]);
   await tickLeeren();
-  for (const g of ["BgTick", "BgLeerlauf", "BgZittern", "BgZeitlupe", "BgFokus", "BgWuchtZurueck", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
+  for (const g of ["BgTick", "BgLeerlauf", "BgZittern", "BgZeitlupe", "BgFokus", "BgWuchtZurueck", "BgSprung", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
   await compile(BG, false);
   // ESRPG-Funktionen der Figur/des Geschosses lassen sich aus dem Bauteil nicht sicher aufrufen („Could not connect pin Figur to self“)
   // -> kleine Hilfen in BP_AshPlayerCharacter und BP_AshPfeil (Muster AshHaeutenMesserZeigen)
@@ -321,16 +324,47 @@ if (STEPS.includes("bauteil")) {
   (return true))`);
 
   await writeFn(BG, "BgLeerlauf", [], `(fn BgLeerlauf ()
-  ; Server: gesenkter Bogen (Zustand 1), steht still, keine Montage -> ab LeerlaufAb eine zufällige Leerlauf-Variante (Oberkörper)
+  ; Server. S7even 17.10.: Leerlauf-Varianten als ganzer Körper aus dem Mocap-Paket (Bow_St/Cr_Idle02..04, Kanal StateSlot, keine
+  ; Oberkörper-Schicht): gesenkter Bogen, steht still, keine Montage -> ab LeerlaufAb eine zufällige Variante; Laufen/Zielen beendet sie
   (bind ch ${FIG})
   (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
-  (bind ruhig (and (and (== ${V("Zustand")} 1) (< (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) 5.0))
-                   (not (Animation|Montage|IsAnyMontagePlaying :self ai))))
+  (bind geduckt (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)))
+  (bind steht (< (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) 5.0))
+  (if (not (Animation|Montage|IsAnyMontagePlaying :self ai))
+    (Variables|Default|SetLeerlaufLaeuft false))
+  (if (and ${V("LeerlaufLaeuft")} (or (not steht) (!= ${V("Zustand")} 1)))
+    ; Ganzkörper-Montage darf die Beine beim Loslaufen nicht festhalten -> Kanal StateSlot an allen Rechnern beenden
+    (CallFunction|BgDrehStopp)
+    (Variables|Default|SetLeerlaufLaeuft false))
+  (bind ruhig (and (and (== ${V("Zustand")} 1) steht) (not (Animation|Montage|IsAnyMontagePlaying :self ai))))
   (if (not ruhig)
     (Variables|Default|SetLeerlaufAb (+ ${NOW} (Math|Random|RandomFloatinRange ${W("LeerlaufVon")} ${W("LeerlaufBis")})))
     (elif (> ${NOW} ${V("LeerlaufAb")})
-      (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("LeerlaufZeilen")} (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length ${W("LeerlaufZeilen")}) 1))))
+      (if geduckt
+        (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("LeerlaufZeilenCr")} (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length ${W("LeerlaufZeilenCr")}) 1))))
+        (else
+          (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("LeerlaufZeilen")} (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length ${W("LeerlaufZeilen")}) 1))))))
+      (Variables|Default|SetLeerlaufLaeuft true)
       (Variables|Default|SetLeerlaufAb (+ ${NOW} (Math|Random|RandomFloatinRange ${W("LeerlaufVon")} ${W("LeerlaufBis")}))))))`);
+
+  await writeFn(BG, "BgSprung", [], `(fn BgSprung ()
+  ; Server. S7even 17.10.: Sprung mit Bogen voll aus dem Mocap-Paket statt Bogen-Oberkörper über normalen Sprung-Beinen. Absprung (fällt
+  ; und steigt) -> Bow_St_Jump_Idle/Walk/Run ab dem Absprung-Bild, auf die Flugzeit gedehnt; von einer Kante fallen -> Flugpose fast
+  ; angehalten; Landung -> Abfedern ab dem Lande-Bild. Nur mit gesenktem Bogen oder beim Zielen (Spannen/Schuss bleiben Oberkörper)
+  (bind ch ${FIG})
+  (bind luft (Movement|IsFalling :self (Class|Character|GetCharacterMovement :self ch)))
+  (if (and luft (not ${V("WarLuft")}))
+    (if (and (>= ${V("Zustand")} 1) (<= ${V("Zustand")} 2))
+      (bind v (Transformation|GetVelocity :self ch))
+      (bind tempo (Math|Vector|VectorLengthXY v))
+      (Variables|Default|SetSprungArt (select (> (.z v) 100.0) (select (< tempo 60.0) 0 (select (< tempo 200.0) 1 2)) 3))
+      (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("SprungZeilen")} ${V("SprungArt")}))
+      (Variables|Default|SetSprungAktiv true)))
+  (if (and (not luft) ${V("WarLuft")})
+    (if ${V("SprungAktiv")}
+      (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("LandeZeilen")} ${V("SprungArt")}))
+      (Variables|Default|SetSprungAktiv false)))
+  (Variables|Default|SetWarLuft luft))`);
 
   await writeFn(BG, "BgZittern", [], `(fn BgZittern ()
   ; eigener Rechner: voll gespannt länger als ZitternAb s -> Zielrichtung pendelt (Steuer-Drehung, wirkt auf Kamera UND Pfeil), wächst bis
@@ -442,7 +476,8 @@ if (STEPS.includes("bauteil")) {
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|BgTick)
     (CallFunction|BgZeitlupe)
-    (CallFunction|BgWuchtZurueck)))
+    (CallFunction|BgWuchtZurueck)
+    (CallFunction|BgSprung)))
 
 (event EventEndPlay (EndPlayReason)
   ; Figur weg während Zeitlupe/Fokus (Tod, Verlassen) -> Zeit und Ton zurück
@@ -476,6 +511,11 @@ async function spawnPins(fn, verbindungen) {
 if (STEPS.includes("drehen")) {
   // Task 4 (ersetzt bewegung_abp.mjs bogen_drehen): mit Bogen immer zur Kamera (Entscheidung 4), Tempo nur beim Zielen langsam
   const cm = "(Variables|Character|GetCharacterMovement)";
+  const bogenWerte = { category: "Ash|Bogen" };
+  await ensureVars(CH, [["AshBogenTempoSt", "float", { container: "ARRAY", ...bogenWerte }], ["AshBogenTempoCr", "float", { container: "ARRAY", ...bogenWerte }],
+    ["AshBogenSprintTempo", "float", bogenWerte], ["AshBogenZielAnteil", "float", bogenWerte],
+    ["AshBogenAltRun", "float"], ["AshBogenAltDuck", "float"], ["AshBogenAltSprint", "float"], ["AshBogenSprintAn", "bool"]]);
+  await compile(CH, false);
   await writeFn(CH, "AshBogenDrehen", [], `(fn AshBogenDrehen ()
   ; Bogen in der Hand (AC_AshBogen.Zustand >= 1), kein Sprint, keine Drehsperre (Drehrate 0 von AshGASPMove) -> zur Kamera, auch gesenkt
   (bind bogen (and (and (>= (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1) (not (Variables|State|Interactions|GetIsSprinting)))
@@ -484,28 +524,58 @@ if (STEPS.includes("drehen")) {
     (if (not (Variables|Default|GetAshBogenDreht))
       (Variables|Default|SetAshDrehAltOrient (Class|CharacterMovementComponent|GetOrientRotationtoMovement ${cm}))
       (Variables|Default|SetAshDrehAltWunsch (Class|CharacterMovementComponent|GetUseControllerDesiredRotation ${cm}))
+      ; ESRPG-Zieltempi merken: ESRPG zieht das Höchsttempo jedes Bild an RunSpeed/CrouchSpeed heran (Tempo-Spur 17.10.: 185 -> ~225)
+      (Variables|Default|SetAshBogenAltRun (Variables|Settings|Base|GetRunSpeed))
+      (Variables|Default|SetAshBogenAltDuck (Variables|Settings|Base|GetCrouchSpeed))
       (Variables|Default|SetAshBogenDreht true)))
-  ; Tempo: zielen = AshBogenTempo (Bogen-Satz, Stellknopf), gesenkt = ESRPG RunSpeed (S7even 17.10.: gesenkt normal schnell)
-  (bind tempo (select (> (Variables|Default|GetAshBogenTempo) 0.0) (Variables|Default|GetAshBogenTempo) 200.0))
+  ; Tempo (S7even 17.10.: „Tempo wie Mocap“, keine Mischungen): Höchsttempo = Wurzel-Tempo der Mocap-Laufanimation in Laufrichtung
+  ; (AshBogenTempoSt/Cr für 0/45/90/135/180°, bogen_setup.py mocap), beim Zielen × AshBogenZielAnteil – so passen die Füße
+  (bind geduckt (Movement|IsCrouching :self ${cm}))
+  (bind acc (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self ${cm}))
+  ; ohne Laufeingabe gilt das Vorwärts-Tempo (Winkel 0)
+  (bind w (select (> (Math|Vector|VectorLength acc) 1.0) (Math|Float|Absolute(Float) (.yaw (Math|Rotator|Delta(Rotator) (Math|Conversions|RotationFromXVector acc) (Transformation|GetActorRotation)))) 0.0))
+  (bind i (Math|Integer|Clamp(Integer) (Math|Float|Floor (/ w 45.0)) 0 3))
+  (bind f (Math|Float|Clamp(Float) (/ (- w (* (Math|Conversions|ToFloat(Integer) i) 45.0)) 45.0) 0.0 1.0))
+  (bind st0 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoSt) i))
+  (bind st1 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoSt) (+ i 1)))
+  (bind cr0 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoCr) i))
+  (bind cr1 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoCr) (+ i 1)))
+  (bind lauf (select geduckt (Math|Float|Lerp cr0 cr1 f) (Math|Float|Lerp st0 st1 f)))
+  (bind tempo (* lauf (select (Variables|State|Interactions|GetShouldAiming) (Variables|Ash|Bogen|GetAshBogenZielAnteil) 1.0)))
   ; Dreh-Schritte (AC_AshKampf DrehTick/DrehenBogen, ab DrehAb Grad) nur gesenkt im Stand und aufrecht; in Bewegung, beim Zielen/Spannen
   ; und geduckt direkt zur Kamera (Abschluss-Prüfer 17.10.: sonst sah der Koop-Gast bis 60° falsche Blickrichtung, geduckt stand die Figur auf)
-  (bind steht (and (and (< (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self ${cm})) 1.0)
-    (== (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1)) (not (Movement|IsCrouching :self ${cm}))))
+  (bind steht (and (and (< (Math|Vector|VectorLength acc) 1.0)
+    (== (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1)) (not geduckt)))
   (if bogen
     (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
     (Class|CharacterMovementComponent|SetUseControllerDesiredRotation (not steht) ${cm})
     (Class|CharacterMovementComponent|SetRotationRate (Math|Rotator|MakeRotator 0.0 0.0 (select (> (Variables|Default|GetAshBogenDrehTempo) 0.0) (Variables|Default|GetAshBogenDrehTempo) 540.0)) ${cm})
-    (if (Variables|State|Interactions|GetShouldAiming)
-      (Class|CharacterMovementComponent|SetMaxWalkSpeed tempo ${cm})
-      (elif (Math|Float|NearlyEqual(Float) (Class|CharacterMovementComponent|GetMaxWalkSpeed ${cm}) tempo)
-        (Class|CharacterMovementComponent|SetMaxWalkSpeed (Variables|Settings|Base|GetRunSpeed) ${cm}))))
+    ; ESRPGs Zielwerte selbst auf das Mocap-Tempo stellen (sonst zieht ESRPG das Höchsttempo zurück zu 515/232)
+    (Variables|Settings|Base|SetRunSpeed tempo)
+    (Variables|Settings|Base|SetCrouchSpeed tempo)
+    (Class|CharacterMovementComponent|SetMaxWalkSpeed tempo ${cm})
+    (Class|CharacterMovementComponent|SetMaxWalkSpeedCrouched tempo ${cm}))
   (if (and (not bogen) (Variables|Default|GetAshBogenDreht))
     (Class|CharacterMovementComponent|SetOrientRotationtoMovement (Variables|Default|GetAshDrehAltOrient) ${cm})
     (Class|CharacterMovementComponent|SetUseControllerDesiredRotation (Variables|Default|GetAshDrehAltWunsch) ${cm})
-    ; nur zurücksetzen, wenn noch unser Wert drin steht (Sprint-Beginn setzt ESRPG schon das Sprint-Tempo); Ziel = ESRPGs RunSpeed
-    (if (Math|Float|NearlyEqual(Float) (Class|CharacterMovementComponent|GetMaxWalkSpeed ${cm}) tempo)
-      (Class|CharacterMovementComponent|SetMaxWalkSpeed (Variables|Settings|Base|GetRunSpeed) ${cm}))
-    (Variables|Default|SetAshBogenDreht false)))`);
+    ; ESRPG-Zieltempi zurück
+    (Variables|Settings|Base|SetRunSpeed (Variables|Default|GetAshBogenAltRun))
+    (Variables|Settings|Base|SetCrouchSpeed (Variables|Default|GetAshBogenAltDuck))
+    (Class|CharacterMovementComponent|SetMaxWalkSpeed (select (Variables|State|Interactions|GetIsSprinting) (Variables|Settings|Interactions|GetSprintSpeed) (Variables|Default|GetAshBogenAltRun)) ${cm})
+    (Class|CharacterMovementComponent|SetMaxWalkSpeedCrouched (Variables|Default|GetAshBogenAltDuck) ${cm})
+    (Variables|Default|SetAshBogenDreht false))
+  ; Sprint mit Bogen in der Hand: ESRPGs SprintSpeed = Bow_Sprint-Tempo (S7even 17.10.: Tempo wie Mocap), beim Weglegen zurück
+  (bind hand (>= (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1))
+  (if (and hand (not (Variables|Default|GetAshBogenSprintAn)))
+    (Variables|Default|SetAshBogenAltSprint (Variables|Settings|Interactions|GetSprintSpeed))
+    (Variables|Default|SetAshBogenSprintAn true))
+  (if hand
+    (Variables|Settings|Interactions|SetSprintSpeed (Variables|Ash|Bogen|GetAshBogenSprintTempo))
+    (if (and (Variables|State|Interactions|GetIsSprinting) (not geduckt))
+      (Class|CharacterMovementComponent|SetMaxWalkSpeed (Variables|Ash|Bogen|GetAshBogenSprintTempo) ${cm})))
+  (if (and (not hand) (Variables|Default|GetAshBogenSprintAn))
+    (Variables|Settings|Interactions|SetSprintSpeed (Variables|Default|GetAshBogenAltSprint))
+    (Variables|Default|SetAshBogenSprintAn false)))`);
   await compile(CH, false);
 }
 
@@ -589,6 +659,7 @@ if (STEPS.includes("pfeil_treffer")) {
       (Container|Items|TryAddItem :self (Class|BPLootContainer|GetContainerComponent :self sack) :Item (Class|BPItem|GetItemData :self item))
       (Actor|DestroyActor :self item))
     (:CastFailed
+      (Physics|SetUseCCD :self (Class|BPItem|GetStaticMesh :self item) :InUseCCD true)
       (Physics|SetSimulatePhysics :self (Class|BPItem|GetStaticMesh :self item) :bSimulate true))))`);
   await writeFn(ST, "SteckPruefen", [], `(fn SteckPruefen ()
   ; Server, alle 0,5 s. Figur lebt -> nichts; Figur weg ohne Tod -> verschwinden; tot (oder danach weg) -> warten, bis ESRPG den
@@ -701,6 +772,8 @@ if (STEPS.includes("pfeil_treffer")) {
             (bind sm (Class|BPItem|GetStaticMesh :self item))
             (Actor|SetLifeSpan :self item :InLifespan 0.0)
             (Transformation|SetActorLocation :self item :NewLocation (- (Transformation|GetActorLocation :self item) (* (Transformation|GetActorForwardVector :self item) 25.0)) :bSweep false :bTeleport true)
+            ; durchgehende Kollisionsprüfung: der dünne Pfeil fiel sonst ab und zu durch den Boden (material 17.10.: z −1730)
+            (Physics|SetUseCCD :self sm :InUseCCD true)
             (Physics|SetSimulatePhysics :self sm :bSimulate true)
             (Physics|AddImpulse :self sm :Impulse (* (Transformation|GetActorForwardVector :self item) -150.0) :bVelChange true)))))
     (:"Is Not Valid")))`);
@@ -737,26 +810,31 @@ if (STEPS.includes("abp")) {
     for (const c of bi.input_pins[k].connected_pins ?? []) await call("break_pins", { output_pin: c, input_pin: pin(b, "in", k) });
   };
   const getter = async (v, x, y) => mk(`Variables|Default|Get${v}`, x, y);
-  // 1) Beine gesenkt
+  // 1) S7even 17.10.: gesenkter Bogen voll aus dem Mocap-Paket – Mischraum BS_AshBogen_St/Cr als ganzer Körper; die Ebenen-Mischung mit
+  // dem Oberkörper Bow_Patrol_Act_Idle01 und die Bein-Weichen (AshBogenBeine: Kampfhaltungs-/normale Beine) fallen weg
   const act = (await call("find_nodes", { graph, title: "Bow_Patrol_Act_Idle01_MH" }))[0];
-  const lbb = (await info(act)).output_pins[0].connected_pins[0].node;
-  if ((await call("find_nodes", { graph, title: "AshBogenBeineAnders" })).length) console.log("ASH-BG abp: Bein-Weichen schon da");   // BS_AshFaust_Kampf gibt es schon (Faust-Kampfhaltung)
+  if (!act) console.log("ASH-BG abp: Mocap ohne Mischung schon da");
   else {
-    const alt = (await info(lbb)).input_pins.find(p => p.name === "BasePose").connected_pins[0].node;
-    await trenne(lbb, "BasePose");
-    const w1 = await mk("Animation|Blends|BlendPosesbybool", -2900, -3600), w2 = await mk("Animation|Blends|BlendPosesbybool", -3200, -3700);
-    const fa = await mk("Animation|BlendSpaces|BlendspacePlayer'BS_AshFaust_Kampf'", -3500, -3800);
-    await verbinde(await getter("Direction(Degree)", -3800, -3820), null, fa, "X");
-    await verbinde(await getter("GroundSpeed(Length)", -3800, -3760), null, fa, "Y");
-    const norm = await mk("Animation|CachedPoses|Usecachedpose'AshHauptZustand'", -3500, -3650);
-    await verbinde(fa, null, w2, "BlendPose_0");
-    await verbinde(norm, null, w2, "BlendPose_1");
-    await verbinde(await getter("AshBogenBeineFaust", -3500, -3580), null, w2, "bActiveValue");
-    await verbinde(w2, null, w1, "BlendPose_0");
-    await verbinde(alt, null, w1, "BlendPose_1");
-    await verbinde(await getter("AshBogenBeineAnders", -3200, -3540), null, w1, "bActiveValue");
-    await verbinde(w1, null, lbb, "BasePose");
-    console.log("ASH-BG abp: Bein-Weichen eingebaut");
+    const lbb = (await info(act)).output_pins[0].connected_pins[0].node;
+    const li = await info(lbb);
+    const w1 = li.input_pins.find(p => p.name === "BasePose").connected_pins[0].node;
+    const wi = await info(w1);
+    const alt = wi.input_pins.find(p => p.name === "BlendPose_1").connected_pins[0].node;   // Weiche BS_AshBogen_Cr/St
+    const ziel = li.output_pins[0].connected_pins[0];
+    await call("break_pins", { output_pin: pin(lbb, "out", 0), input_pin: ziel });
+    await call("connect_pins", { output_pin: pin(alt, "out", 0), input_pin: ziel });
+    // alles entfernen, was nur die alte Mischung speiste (Weichen, Kampf-Beine, normale Beine, Getter) – die Bogen-Satz-Weiche bleibt
+    const weg = new Set();
+    const sammle = async n => {
+      if (n.refPath === alt.refPath || weg.has(n.refPath)) return;
+      weg.add(n.refPath);
+      for (const pn of (await info(n)).input_pins ?? []) for (const c of pn.connected_pins ?? []) await sammle(c.node);
+    };
+    await sammle(w1);
+    weg.add(act.refPath);
+    weg.add(lbb.refPath);
+    for (const r of weg) await call("delete_node", { node: { refPath: r } });
+    console.log(`ASH-BG abp: Mocap ohne Mischung eingebaut (${weg.size} Knoten entfernt)`);
   }
   // 2) geduckt zielen mit AO_AshBogen_Cr
   if ((await call("find_nodes", { graph, title: "AO_AshBogen_Cr" })).some(n => /BlendSpacePlayer/.test(n.refPath))) console.log("ASH-BG abp: AO geduckt schon da");   // AO_AshBogen_Cr hing bisher nirgends
@@ -778,15 +856,12 @@ if (STEPS.includes("abp")) {
   const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
   await writeFn(A, "AshBogenUpdate", [], `(fn AshBogenUpdate ()
   (bind js ${schicht})
-  ; Bogen-Kapitel (Sprung): in der Luft bleibt der Bogen-Oberkörper, die Beine kommen aus der normalen Bewegung (Sprung-/Fall-Zustände
-  ; der Zustandsmaschine AshHauptZustand); Zielen/Sprint-Satz nur am Boden (Review 13.10.: kein Bogen-Lauf in der Luft)
+  ; Sprung: S7even 17.10. voll aus dem Mocap-Paket (AC_AshBogen.BgSprung, Ganzkörper-Montage); Zielen/Sprint-Satz nur am Boden
   (bind luft (Variables|Default|GetIsInAir))
   (Variables|Default|SetAshBogen (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 4))
   (Variables|Default|SetAshBogenZiel (and (Class|ABPAshJessSchicht|GetShouldAiming :self js) (not luft)))
   ; Bogen-Kapitel Task 4: geduckt sprinten spielt nicht das stehende Bow_Sprint
   (Variables|Default|SetAshBogenSprint (and (and (Class|ABPAshJessSchicht|GetIsSprinting :self js) (not (Variables|Default|GetAshIsCrouching))) (not luft)))
-  (Variables|Default|SetAshBogenBeineAnders (or (> (Variables|Default|GetAshBogenBeine) 0) luft))
-  (Variables|Default|SetAshBogenBeineFaust (and (== (Variables|Default|GetAshBogenBeine) 2) (not luft)))
   (bind d (Math|Rotator|Delta(Rotator) (Pawn|GetBaseAimRotation :self (Animation|TryGetPawnOwner)) (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
   (bind (rr pp yy) (Math|Rotator|BreakRotator d))
   (Variables|Default|SetAshBogenPitch (Math|Float|ClampAngle pp -90.0 90.0))
