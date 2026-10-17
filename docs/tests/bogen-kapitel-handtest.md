@@ -3,6 +3,8 @@
 Für S7even. Gebaut nachts am 17.10., von den automatischen Prüfungen bestätigt (`Tools/check_bogen.py`). Jetzt geht es ums **Ansehen
 und das Gefühl**. Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen: Anleitung `docs/anleitungen/editor-einstellungen.md` §47.
 
+Zum Abhaken: Seite **Handtest Bogen** https://claude.ai/artifact/XgnqXygUepXPDFEwSWqcuu (Urteile werden gespeichert, Claude liest sie aus).
+
 ## Vorbereitung
 
 - Karte **`L_AshTests`**, Bogen und Pfeile vom Waffen-Tisch (Holzpfeile, Eisenpfeile) in die Schnellleiste.
@@ -12,8 +14,8 @@ und das Gefühl**. Bitte zu jedem Punkt kurz „passt“ oder was stört. Einste
 
 | Nr. | Was tun | Worauf achten | Ergebnis |
 |---|---|---|---|
-| 1.1 | Bogen in die Hand, herumlaufen, rennen, seitwärts, rückwärts | normal schnell wie ohne Waffe; Figur schaut immer zur Kamera; **Beine sind die der Faust-Kampfhaltung** (rutschen am wenigsten, Messung). Passen sie zum Bogen, oder lieber normale Bewegung bzw. Bogen-Satz? (AshBogenBeine 0/1/2) | |
-| 1.2 | rechte Taste halten und gehen | langsames Gehen mit dem Bogen-Satz, Blick zur Kamera, Schulterkamera | |
+| 1.1 | (ersetzt durch 2.9 und 3.14 – Bewegung ohne Zielen ist seit 17.10. nachmittags „Patrouille aktiv“) | | |
+| 1.2 | (zusammengelegt mit 3.15) | | |
 | 1.3 | beim Zielen linke Taste halten, nach 1 s loslassen | Spannen, Pfeil an der Sehne, Schuss fliegt dorthin, wohin die Bildmitte zeigt; ein Pfeil weniger; **noch ohne Bogen-Töne** (kommen in Runde 3) | |
 | 1.4 | kurz antippen (unter ¼ s) | kein Schuss, kein Pfeil weg | |
 | 1.5 | spannen, dann rechte Taste loslassen | Spannen bricht ab, kein Pfeil weg | |
@@ -28,15 +30,15 @@ und das Gefühl**. Bitte zu jedem Punkt kurz „passt“ oder was stört. Einste
 
 | Nr. | Was tun | Worauf achten | Ergebnis |
 |---|---|---|---|
-| 2.1 | Bogen in der Hand, **ohne** zu zielen 3× links klicken (in jeden Schlag einmal) | Bogen-Kombo aus dem Mocap-Paket (3 Schläge), trifft Banditen, stößt sie zurück. Tempo/Fluss ok? (Schläge 1,3-fach, nächster ab 40 %) | |
+| 2.1 | (ersetzt durch 3.16 – Kombo jetzt fünf Schläge) | | |
 | 2.2 | ausweichen nach hinten / links / rechts (Alt halten + Richtung) | Bogen-Ausweichsprung ~1,3 m; nach vorn die normale Rolle | |
 | 2.3 | beim Spannen ausweichen | Spannen bricht ab, kein Pfeil weg | |
 | 2.4 | sich treffen lassen (Banditen im Testraum), auch geduckt | Bogen-Treffer-Animation aus der Richtung des Angreifers; Treffer beim Spannen bricht ab | |
-| 2.5 | im Stand die Kamera langsam bzw. schnell drehen | Bogen gesenkt: ab ~60° ein Dreh-Schritt (90°/180°) statt Rutschen; beim Zielen/Spannen und geduckt dreht die Figur direkt mit (seit der Korrekturrunde) | |
+| 2.5 | im Stand die Kamera langsam bzw. schnell drehen | ohne Zielen bleibt die Figur stehen (kein Dreh-Schritt mehr, seit 17.10. nachmittags); beim Zielen dreht sie direkt mit | |
 | 2.6 | sterben (mit Bogen) | Bogen-Tod: von vorn getroffen fällt die Figur nach hinten. Richtung so richtig? | |
 | 2.7 | mit Bogen springen (im Stand, gehend, laufend) und von einer Kante fallen | Mocap-Sprung als ganzer Körper, Landung federt ab; beim Fallen eine Flugpose (seit 17.10. vormittags) | |
-| 2.8 | 15 s still stehen (Bogen gesenkt), auch geduckt | ab und zu eine Leerlauf-Bewegung des ganzen Körpers; Loslaufen beendet sie sofort | |
-| 2.9 | mit Bogen laufen: vorwärts, seitwärts, rückwärts, schräg, geduckt, Sprint | alles aus dem Mocap-Paket, keine fremden Beine; Füße rutschen nicht (Tempo richtet sich nach der Laufrichtung, mit Bogen langsamer als ohne) | |
+| 2.8 | 15 s still stehen (Bogen gesenkt), auch geduckt | ab und zu eine Leerlauf-Bewegung des ganzen Körpers (stehend aus „Patrouille aktiv“); Loslaufen oder Zielen beendet sie sofort | |
+| 2.9 | mit Bogen laufen: vorwärts, schräg, geduckt, Sprint | ohne Zielen in Laufrichtung (Bogen an der Seite beim Laufen); geduckt zur Kamera mit Richtungsschritten; Sprint wie gewohnt; Füße rutschen nicht | |
 
 ## Runde 3 – Gefühl, Treffer, Zeitlupe (nachts 17.10. gebaut, Prüfungen siehe unten)
 
@@ -62,4 +64,5 @@ Kein eigener Testraum gebaut (L_AshTests hat ungespeicherte Änderungen von dir)
 | 3.16 | ohne Zielen fünfmal links klicken (an einem Banditen) | fünf Bogen-Schläge hintereinander, die letzten zwei hart (mehr Rückstoß) | |
 | 3.17 | mit Bogen mehrmals von vorn treffen lassen | wechselnde Treffer-Reaktionen (drei Varianten) | |
 | 3.18 | zielen und voll spannen (auch in der Ich-Sicht) | Bogenarm leicht gebeugt statt durchgestreckt; nach dem Loslassen der rechten Taste wieder normal | |
+| 3.19 | (ab Holz-Stufe 2) an der Werkbank einen Jagdbogen aus Pflanzenschnur bauen | Jagdbogen bzw. Langbogen (Stufe 3) stehen zweimal da, mit Sehnen und mit Pflanzenschnur | |
 
