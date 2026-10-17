@@ -1,4 +1,4 @@
-# Bogen – wo welche Datei liegt (Stand 13.10.2026)
+# Bogen – wo welche Datei liegt (Stand 17.10.2026, Bogen-Kapitel)
 
 Im Editor: Content Browser → `Content/…`
 
@@ -40,3 +40,17 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 - `Bewegung/ABP_AshFigur` – AnimGraph (Bogen-Weiche vor `AshVorOberkoerper`), Funktion `AshBogenUpdate`
 - `Bewegung/ABP_AshJessSchicht` – Funktion `AshFindPuppet` (Haltung 4 = Bogen)
 - `Characters/Player/BP_AshPlayerCharacter` – Funktionen `AshBogenDrehen` (Drehung, Tempo; Stellknöpfe `AshBogenTempo`, `AshBogenDrehTempo`) und `AshBogenPfeil` (Pfeil an die Hände)
+
+## Neu im Bogen-Kapitel (17.10.)
+
+- **`Content/Ash/Systems/Combat/AC_AshBogen`** – Bogen-Logik des Spielers (Zustand, Spannen, Schuss, Abbruch), Bauteil „AshBogen“ an
+  `BP_AshPlayerCharacter`. Haken in der Figur: `AshBogenSpannen` (vor `TryChargeInteraction`), `AshBogenOhnePreset` (vor
+  `FindStanceInteractionsPreset`); `AshBogenDrehen` (Drehung + Tempo) liegt jetzt in `Tools/add_bogen.mjs` (Schritt `drehen`).
+- **`Content/Ash/Items/Arrow/BP_AshPfeil`** – Pfeil des Spielers (Kind von `BP_AshArrowProjectile`), Funktion `AshAbschiessen`.
+- Montagen-Zeilen `Ash_Bogen_Spannen`, `Ash_Bogen_Schuss_St`, `Ash_Bogen_Schuss_Cr` mit den markenfreien Kopien
+  `Bow_St_Spannen_Ash_MH`, `Bow_St_Shoot_Light_Ash_MH` (und `Bow_Cr_Shoot_Light_MH`).
+- `ABP_AshFigur`: Bein-Weichen (Variable `AshBogenBeine`), geduckt zielen mit `AO_AshBogen_Cr`, `AshBogenUpdate` in `Tools/add_bogen.mjs` (Schritt `abp`).
+- **72 weitere Kopien** in `MH/Bogen` für Runde 2 (`bogen_setup.py umrechnen2`): `Bow_Melee01`, `Bow_Melee02..05_Light/_Hard`,
+  `Bow_St/Cr_Dodge_B/L/R`, `Bow_St_Hit_Ligjt_*`, `Bow_St_Hit_Hard_*`, `Bow_Cr_Hit_*`, `Bow_St/Cr_Death_*`, `Bow_St/Cr_Stun_*`,
+  `Bow_St/Cr_Idle_Turn90L/90R/180`, `Bow_St/Cr_Turn_Linear_90L/R`, `Bow_St_Jump_Idle/Walk/Run`, `Bow_St_to_Cr`, `Bow_Cr_to_St`,
+  `Bow_Patrol_Act_to_St`, `Bow_Patrol_St_to_Act`, `Bow_St/Cr_PickUp_Low/Mid`, `Bow_St/Cr_Idle02..04`, `Bow_Patrol_Act_Idle02..05`.

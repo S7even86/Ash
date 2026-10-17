@@ -1,0 +1,25 @@
+# Handtest: Bogen-Kapitel (ab 17.10.2026)
+
+Für S7even. Gebaut nachts am 17.10., von den automatischen Prüfungen bestätigt (`Tools/check_bogen.py`). Jetzt geht es ums **Ansehen
+und das Gefühl**. Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen: Anleitung `docs/anleitungen/editor-einstellungen.md` §47.
+
+## Vorbereitung
+
+- Karte **`L_AshTests`**, Bogen und Pfeile vom Waffen-Tisch (Holzpfeile, Eisenpfeile) in die Schnellleiste.
+- Karte danach **nicht speichern** (sie hat noch Änderungen aus anderen Chats).
+
+## Runde 1 – neuer Bogen-Kern und Bewegung
+
+| Nr. | Was tun | Worauf achten | Ergebnis |
+|---|---|---|---|
+| 1.1 | Bogen in die Hand, herumlaufen, rennen, seitwärts, rückwärts | normal schnell wie ohne Waffe; Figur schaut immer zur Kamera; **Beine sind die der Faust-Kampfhaltung** (rutschen am wenigsten, Messung). Passen sie zum Bogen, oder lieber normale Bewegung bzw. Bogen-Satz? (AshBogenBeine 0/1/2) | |
+| 1.2 | rechte Taste halten und gehen | langsames Gehen mit dem Bogen-Satz, Blick zur Kamera, Schulterkamera | |
+| 1.3 | beim Zielen linke Taste halten, nach 1 s loslassen | Spannen, Pfeil an der Sehne, Schuss fliegt dorthin, wohin die Bildmitte zeigt; ein Pfeil weniger; **noch ohne Bogen-Töne** (kommen in Runde 3) | |
+| 1.4 | kurz antippen (unter ¼ s) | kein Schuss, kein Pfeil weg | |
+| 1.5 | spannen, dann rechte Taste loslassen | Spannen bricht ab, kein Pfeil weg | |
+| 1.6 | geduckt zielen und schießen | geduckte Zielhaltung und geduckter Schuss | |
+| 1.7 | Eisenpfeile allein im Inventar, auf eine Wand schießen | Pfeil steckt, beim Aufheben bekommt man einen **Eisenpfeil** | |
+| 1.8 | während des Spannens aufs Schwert wechseln | sauberer Wechsel, Figur dreht wieder in Laufrichtung, kein Pfeil weg | |
+| 1.9 | springen / hinsetzen (X) und dabei spannen | geht nicht | |
+| 1.10 | ohne Pfeile spannen | geht nicht | |
+| 1.11 | mit einem Freund (Koop) | Freund sieht deine Zielrichtung, dein Pfeil steckt bei ihm an derselben Stelle | |

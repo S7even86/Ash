@@ -1953,3 +1953,32 @@ von dort). Zum Malen: `FT_AshDeadwood_<Name>` (ohne Wind, **Density** 0,1 = dün
 **Testfläche „Wald“ auf `L_AshTests`** (westlich vom Wasserraum, bei S7evens Notiz „wald hier“): je Baumart und Größe ein fällbarer Baum, eine Reihe
 Totholz und Äste, alles mit blauen Schildern; dahinter ein kleiner Mischwald als Foliage (zum Testen des Tauschs beim Treffen). Neu aufbauen:
 `holzteile_setup.py wald` (ersetzt nur Teile mit dem Tag `AshWald`).
+
+## 47. Bogen – wo stelle ich was ein? (Bogen-Kapitel, ab 17.10.)
+
+Vorgabe: `docs/superpowers/specs/2026-10-17-bogen-kapitel-design.md`; Plan `docs/superpowers/plans/2026-10-17-bogen-kapitel.md`.
+Bau: `Tools/add_bogen.mjs` (Logik), `Tools/bogen_setup.py` (Werte, Kopien, Zeilen, Speichern), Fakten aus der Vorab-Prüfung
+`Tools/bogen_fakten.py`. Prüfungen: `Tools/check_bogen.py` (Teile `kern`, `pfeile`, `bewegung`, …).
+
+**So ist es aufgebaut:** Der Spieler-Bogen läuft über das Bauteil **`Content/Ash/Systems/Combat/AC_AshBogen`** an der Figur
+(Bauteil „AshBogen“). Das Easy Survival RPG spannt und schießt für den Spieler nicht mehr: In `BP_AshPlayerCharacter` sitzen zwei Haken –
+`TryChargeInteraction` → `AshBogenSpannen` und `FindStanceInteractionsPreset` → `AshBogenOhnePreset` (sonst lief geduckt der alte Bogen).
+Die Banditen schießen weiter mit dem alten Bogen (`BP_AshArrowProjectile`). Der Pfeil des Spielers ist **`Content/Ash/Items/Arrow/BP_AshPfeil`**
+(ein Kind von `BP_AshArrowProjectile`: Pfeilarten, Stecken, Bruch, richtige Art beim Aufheben bleiben gleich).
+
+**Bedienung:** rechte Taste halten = zielen; dabei linke Taste halten = spannen; loslassen = Schuss. Unter ¼ Spannung loslassen oder rechte
+Taste loslassen = abbrechen, kein Pfeil weg. Ohne Zielen macht die linke Taste mit Bogen nichts (Bogen-Schlag kommt in Runde 2).
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| Spannzeit, Kraft, Pfeil-Tempo je Bogen | `Tools/ash_tables/ash_boegen.csv` → Claude: `bogen_setup.py werte` | alle vier Bögen 1,0 s / 1,0 / 12000; Schaden kommt aus dem Bogen selbst (`DT_Items` EquipmentAttributes, Holzbogen 25, Langbogen 34) |
+| ab wann ein Schuss zählt, Tempo bei wenig Spannung | `Tools/bogen_setup.py` oben, `MIN_SPANN` 0,25, `TEMPO_MIN` 0,35 | Pfeil-Tempo = Bogen-Tempo × (0,35 + 0,65 × Spannung) |
+| dieselben Werte im Editor | `AC_AshBogen` → Class Defaults → Kategorie **Ash|Bogen** | `bogen_setup.py werte` schreibt sie bei jedem Lauf neu |
+| Beine mit gesenktem Bogen | `ABP_AshFigur` → Class Defaults → **AshBogenBeine** (0 Bogen-Satz, 1 normale Bewegung, 2 Kampfhaltungs-Beine) | Standard 2 (Messung 17.10.: rutscht am wenigsten); dauerhaft: `BEINE` in `Tools/bogen_fakten.py`, dann `bogen_setup.py werte` |
+| Tempo beim Zielen | `BP_AshPlayerCharacter` → **AshBogenTempo** (0 = 200 cm/s) | im Stehen setzt das Easy Survival RPG beim Zielen selbst ~228 |
+| Drehtempo zur Kamera | `BP_AshPlayerCharacter` → **AshBogenDrehTempo** (0 = 540 °/s) | mit Bogen in der Hand dreht die Figur immer zur Kamera, außer beim Sprinten |
+| Spann- und Schuss-Animation | `DT_AshAnimations_Player`, Zeilen `Ash_Bogen_Spannen`, `Ash_Bogen_Schuss_St`, `Ash_Bogen_Schuss_Cr` | Kopien ohne ESRPG-Marken (`Bow_St_Spannen_Ash_MH`, `Bow_St_Shoot_Light_Ash_MH`) – die alten Kopien mit Marken hätten einen zweiten ESRPG-Pfeil ausgelöst |
+| Pfeil-Bruch, liegen bleiben | `BP_AshPfeil` (erbt von `BP_AshArrowProjectile`) → BreakChanceWorld 0,10 / BreakChanceCharacter 0,25 / StuckLifetime 600 | |
+
+**Animationen:** alle aus `Vendor/Bow_MocapAnimPack`, umgerechnet nach `Content/Ash/Characters/Animations/Bewegung/MH/Bogen/*_MH`
+(Übersicht `docs/reference/bogen-dateien.md`).
