@@ -384,7 +384,7 @@ if (STEPS.includes("drehen")) {
 if (STEPS.includes("treffer")) {
   // Task 8: Treffer mit Bogen in der Hand -> Bogen-Treffer-Animation der Richtung; Treffer bricht Spannen ab (Quelle auch in add_combat.mjs)
   const C = n => `(Variables|Ash|Combat|Get${n})`;
-  await ensureVars(CH, [["BogenTreffer", ROW, { container: "ARRAY", category: "Ash|Combat" }], ["BogenTrefferCr", ROW, { container: "ARRAY", category: "Ash|Combat" }]]);
+  await ensureVars(CH, [["BogenTreffer", ROW, { container: "ARRAY", category: "Ash|Combat" }], ["BogenTrefferCr", ROW, { container: "ARRAY", category: "Ash|Combat" }], ["AshLetzteRichtung", "int", { category: "Ash|Combat" }]]);
   await compile(CH, false);
   await writeFn(CH, "AshSetHitReaction", [["Causer", { class: "/Script/Engine.Actor" }]], `(fn AshSetHitReaction (Causer)
   ; vorn < 45 Grad, hinten > 135 Grad, sonst links/rechts nach der Seite des Angreifers; ohne Angreifer: vorn
@@ -400,11 +400,38 @@ if (STEPS.includes("treffer")) {
     (:"Is Valid"
       (bind side (Math|Vector|DotProduct (Transformation|GetActorRightVector) (- (Transformation|GetActorLocation :self Causer) (Transformation|GetActorLocation))))
       (bind w (select (< angle 45.0) 0 (select (> angle 135.0) 1 (select (> side 0.0) 3 2))))
+      (Variables|Ash|Combat|SetAshLetzteRichtung w)
       (bind row (select bogen (select cr (Utilities|Array|Get(acopy) ${C("BogenTrefferCr")} w) (Utilities|Array|Get(acopy) ${C("BogenTreffer")} w))
         (select (== w 0) ${C("HitReactF")} (select (== w 1) ${C("HitReactB")} (select (== w 3) ${C("HitReactR")} ${C("HitReactL")})))))
       (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) row))
     (:"Is Not Valid"
+      (Variables|Ash|Combat|SetAshLetzteRichtung 0)
       (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (select bogen (Utilities|Array|Get(acopy) ${C("BogenTreffer")} 0) ${C("HitReactF")})))))`);
+  await compile(CH, false);
+}
+
+if (STEPS.includes("tod")) {
+  // Task 8: Tod mit Bogen (Quelle auch in add_tod_grab.mjs) – nach Schritt treffer (AshLetzteRichtung)
+  const DN_C = "/Game/Ash/Systems/Combat/AC_AshDowned.AC_AshDowned_C";
+  await ensureVars(CH, [["BogenTod", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }], ["BogenTodCr", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }], ["AshTodNormal", { refPath: "/Script/Engine.DataTableRowHandle" }, { category: "Ash|Combat" }], ["AshLetzteRichtung", "int", { category: "Ash|Combat" }]]);
+  await compile(CH, false);
+  await writeFn(CH, "AshHealthZero", [], `(fn AshHealthZero (InstigatedBy)
+  ; Server, Leben auf 0: im Koop am Boden, sonst Tod (ESRPG Death)
+  ; Bogen-Kapitel 17.10.: mit Bogen in der Hand spielt ESRPGs Tod-Zeile den Bogen-Tod der letzten Trefferrichtung (AshLetzteRichtung aus
+  ; AshSetHitReaction; Treffer von vorn -> fällt nach hinten), sonst die gemerkte normale Tod-Zeile (AshTodNormal)
+  (bind w (Variables|Ash|Combat|GetAshLetzteRichtung))
+  (bind bogen (>= (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1))
+  (bind cr (Movement|IsCrouching :self (Variables|Character|GetCharacterMovement)))
+  (Variables|Settings|Anims|SetDeathDefaultAnim (select bogen (select cr (Utilities|Array|Get(acopy) (Variables|Ash|Combat|GetBogenTodCr) w) (Utilities|Array|Get(acopy) (Variables|Ash|Combat|GetBogenTod) w)) (Variables|Ash|Combat|GetAshTodNormal)))
+  (bind dn (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self self :ComponentClass "${DN_C}"))
+    (:then
+      (bind can (Class|ACAshDowned|CanGoDown :self dn))
+      (if can
+        (Class|ACAshDowned|EnterDowned :self dn :Instigator InstigatedBy)
+        (else
+          (Interactions|Base|Death :KillerController InstigatedBy))))
+    (:CastFailed
+      (Interactions|Base|Death :KillerController InstigatedBy))))`);
   await compile(CH, false);
 }
 

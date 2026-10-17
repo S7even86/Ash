@@ -17,6 +17,8 @@
 #        der Richtung (vorn/hinten, geduckt Bow_Cr_Hit_*), Treffer beim Spannen bricht das Spannen ab (kein Pfeil weg)
 #   drehen (1 Spieler, Task 8): Bogen im Stand, Kamera 90° rechts -> Dreh-Schritt Bow_St_Idle_Turn90R_Ash_MH, Figur danach zur Kamera;
 #        Kamera 180° -> Turn180; in Bewegung folgt die Figur direkt (kein Dreh-Schritt)
+#   tod (1 Spieler, Task 8): Bogen in der Hand, Treffer von vorn, dann Leben 0 -> ESRPG-Tod spielt Bow_St_Death_B_MH (fällt nach hinten),
+#        Figur liegt danach (Becken < 40 cm)
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -706,6 +708,30 @@ if PART == "drehen":
             [(12.7, dr_soll("180", "Bow_St_Idle_Turn180_Ash_MH")), (13.0, lambda: st.update(frei_yaw=pawn().get_actor_rotation().yaw, start=pawn().get_actor_location())),
              (13.05, zug(0)), (13.5, kamera_um(90.0))] + [(13.55 + i / 30.0, dr_probe) for i in range(20)] + \
             [(14.3, dr_soll("in Bewegung", None)), (14.4, zug(None)), (14.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def sterben():
+    pawn().call_method("ChangeHealth", (-100000.0, False, None))
+    st["dr"] = []
+
+
+def liegt():
+    p = pawn()
+    body = p.get_editor_property("mesh")
+    hit = unreal.SystemLibrary.line_trace_single(world(), body.get_socket_location("pelvis") + unreal.Vector(0, 0, 50), body.get_socket_location("pelvis") - unreal.Vector(0, 0, 300),
+                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [p], unreal.DrawDebugTrace.NONE, True)
+    pel = body.get_socket_location("pelvis").z - (hit.to_tuple()[4].z if hit else 0.0)
+    mont = st.pop("dr", [])
+    print(f"{TAG} Tod: Montagen {mont}, Becken {pel:.0f} cm über dem Boden")
+    if "Bow_St_Death_B_MH" not in mont:
+        err(f"Tod mit Bogen: Bow_St_Death_B_MH lief nicht ({mont})")
+    if pel > 40.0:
+        err(f"Tod mit Bogen: Figur liegt nicht (Becken {pel:.0f} cm)")
+
+
+if PART == "tod":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, treffer_von("vorn")), (8.5, lambda: st.pop("tr", None)), (9.5, sterben)] +             [(9.55 + i / 30.0, dr_probe) for i in range(60)] + [(12.0, liegt), (12.3, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

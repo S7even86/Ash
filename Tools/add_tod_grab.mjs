@@ -421,8 +421,15 @@ if (STEPS.includes("boden")) {
   await compile(DN);
 
   // --- Spielfigur ---
+  await ensureVars(CH, [["BogenTod", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }], ["BogenTodCr", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }], ["AshTodNormal", { refPath: "/Script/Engine.DataTableRowHandle" }, { category: "Ash|Combat" }], ["AshLetzteRichtung", "int", { category: "Ash|Combat" }]]);   // Bogen-Kapitel 17.10.
   await writeFn(CH, "AshHealthZero", [], `(fn AshHealthZero (InstigatedBy)
   ; Server, Leben auf 0: im Koop am Boden, sonst Tod (ESRPG Death)
+  ; Bogen-Kapitel 17.10.: mit Bogen in der Hand spielt ESRPGs Tod-Zeile den Bogen-Tod der letzten Trefferrichtung (AshLetzteRichtung aus
+  ; AshSetHitReaction; Treffer von vorn -> fällt nach hinten), sonst die gemerkte normale Tod-Zeile (AshTodNormal)
+  (bind w (Variables|Ash|Combat|GetAshLetzteRichtung))
+  (bind bogen (>= (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1))
+  (bind cr (Movement|IsCrouching :self (Variables|Character|GetCharacterMovement)))
+  (Variables|Settings|Anims|SetDeathDefaultAnim (select bogen (select cr (Utilities|Array|Get(acopy) (Variables|Ash|Combat|GetBogenTodCr) w) (Utilities|Array|Get(acopy) (Variables|Ash|Combat|GetBogenTod) w)) (Variables|Ash|Combat|GetAshTodNormal)))
   (bind dn (Utilities|Casting|CastToAC_AshDowned :Object (Actor|GetComponentbyClass :self self :ComponentClass "${DN_C}"))
     (:then
       (bind can (Class|ACAshDowned|CanGoDown :self dn))

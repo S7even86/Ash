@@ -9,6 +9,7 @@
 #   treffer   Zeilen Ash_Bogen_Treffer_<St|Cr>_<F|B|L|R> (Vorlage Ash_HitReact_F, Kanal wie dort) + Listen BogenTreffer/BogenTrefferCr an der Figur
 #   drehen    Drehen auf der Stelle (Task 8): Kopien Bow_St_Idle_Turn90L/90R/180_Ash_MH mit Wurzel-Drehung (90R/180 drehen im Original nur das
 #             Becken) + Zeilen Ash_Bogen_Drehen_L90/R90/180 (Vorlage Faust_Drehen_L90) + AC_AshKampf BogenDrehZeilen/BogenDrehLaenge
+#   tod       Zeilen Ash_Bogen_Tod_<St|Cr>_<F|B|L|R> (Vorlage = heutige DeathDefaultAnim-Zeile) + Listen BogenTod/BogenTodCr, AshTodNormal
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -286,6 +287,43 @@ if PART == "drehen":
     unreal.BlueprintEditorLibrary.compile_blueprint(kbp)
     kbp.modify()
     print(TAG, "drehen (Zeile, Wurzel-Gier vorher, Wurzel-Gier jetzt)", info, eal.save_loaded_asset(kbp, only_if_is_dirty=False))
+
+# Trefferrichtung (0 vorn, 1 hinten, 2 links, 3 rechts) -> Fallrichtung der Bogen-Tod-Animation (Beckenmessung: Death_F fällt nach vorn)
+TOD_FALL = ["B", "F", "R", "L"]
+
+if PART == "tod":
+    dt = unreal.load_asset(DT_PLAYER)
+    fig = unreal.load_asset(FIGUR)
+    fcdo = unreal.get_default_object(fig.generated_class())
+    normal = fcdo.get_editor_property("DeathDefaultAnim")
+    if str(normal.row_name).startswith("Ash_Bogen_Tod"):
+        normal = fcdo.get_editor_property("AshTodNormal")   # schon umgestellt -> gemerkte normale Zeile behalten
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    vorlage = next(r for r in rows if r[0] == str(normal.row_name))
+    for h in ("St", "Cr"):
+        for d in "FBLR":
+            anim = f"Bow_{h}_Death_{d}_MH"
+            zeile = f"Ash_Bogen_Tod_{h}_{d}"
+            r = [zeile] + list(vorlage[1:])
+            r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+            r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{MH}/{anim}.{anim}'\"", r[2])
+            if zeile in namen:
+                rows[namen.index(zeile)] = r
+            else:
+                rows.append(r)
+                namen.append(zeile)
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    fcdo.set_editor_property("AshTodNormal", normal)
+    for var, h in (("BogenTod", "St"), ("BogenTodCr", "Cr")):
+        fcdo.set_editor_property(var, [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Tod_{h}_{TOD_FALL[w]}") for w in range(4)])
+    unreal.BlueprintEditorLibrary.compile_blueprint(fig)
+    fig.modify()
+    print(TAG, "tod normal", str(normal.row_name), "Vorlage", vorlage[2][:120], [str(x.row_name) for x in fcdo.get_editor_property("BogenTod")],
+          eal.save_loaded_asset(fig, only_if_is_dirty=False))
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary
