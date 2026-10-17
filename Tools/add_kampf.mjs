@@ -249,8 +249,10 @@ if (STEPS.includes("bauteil")) {
   ; Laufeingabe bricht einen laufenden Bogen-Dreh-Schritt ab (sonst hält die Wurzel-Drehung bis 1 s fest, Rückfall bewegung 17.10.)
   (bind bk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
   (bind bz (Class|ACAshBogen|GetZustand :self bk))
-  (bind bogen (and (>= bz 1) (<= bz 4)))
-  (if (and (and bogen ${V("Dreht")}) (not steht))
+  ; Abschluss-Prüfer 17.10.: Dreh-Schritte nur mit gesenktem Bogen (Zustand 1) und aufrecht – beim Zielen/Spannen und geduckt dreht
+  ; AshBogenDrehen direkt zur Kamera; ein laufender Dreh-Schritt endet, sobald das nicht mehr gilt
+  (bind bogen (and (== bz 1) (not (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)))))
+  (if (and (and (and (>= bz 1) (<= bz 4)) ${V("Dreht")}) (or (not steht) (not bogen)))
     (Class|ACAshBogen|BgDrehStopp :self bk)
     (Variables|Default|SetDreht false))
   (if (and (and (and (or ${V("Haltung")} bogen) steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))

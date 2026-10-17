@@ -472,9 +472,9 @@ if PART == "bewegung":
     STEPS += [(t, rechts(False)), (t + 0.3, zug(0))] + [(t + 0.6 + i / 30.0, probe) for i in range(30)] + \
              [(t + 1.7, zug(None)), (t + 1.75, auswerten("zielen vorwärts", tempo_max=240.0)), (t + 1.8, rechts(True))]
     t += 2.3
-    # geduckt: Schuss geduckt, Sprint geduckt ohne Bow_Sprint
+    # geduckt: Schuss geduckt (1,3 s = voll gespannt -> seit Task 10 starker Schuss), Sprint geduckt ohne Bow_Sprint
     STEPS += [(t, geben("Ammo_Arrow_Wood", 5)), (t + 0.1, lambda: pawn().crouch(False)), (t + 0.6, rechts(False)), (t + 1.0, links(False)),
-              (t + 2.3, links(True)), (t + 2.45, wert_ist("Schuss geduckt", montage_anim, "Bow_Cr_Shoot_Light_MH")), (t + 2.6, rechts(True)),
+              (t + 2.3, links(True)), (t + 2.45, wert_ist("Schuss geduckt", montage_anim, "Bow_Cr_Shoot_Hard_MH")), (t + 2.6, rechts(True)),
               (t + 3.0, sprint(True)), (t + 3.05, zug(0)), (t + 3.75, lambda: print(f"{TAG} geduckt sprinten: geduckt {pawn().get_editor_property('character_movement').is_crouching()}, IsSprinting {pawn().get_editor_property('IsSprinting')}, AshIsCrouching {anim().get_editor_property('AshIsCrouching')}")),
               (t + 3.8, lambda: pawn().get_editor_property('character_movement').is_crouching() and anim().get_editor_property("AshBogenSprint") and err("geduckt sprinten spielt Bow_Sprint (AshBogenSprint an)")),
               (t + 3.9, zug(None)), (t + 3.95, sprint(False)), (t + 4.0, lambda: pawn().un_crouch(False))]
@@ -719,7 +719,9 @@ if PART == "drehen":
             [(10.7, dr_soll("90 rechts", "Bow_St_Idle_Turn90R_Ash_MH")), (11.0, kamera_um(180.0))] + [(11.05 + i / 30.0, dr_probe) for i in range(45)] + \
             [(12.7, dr_soll("180", "Bow_St_Idle_Turn180_Ash_MH")), (13.0, lambda: st.update(frei_yaw=pawn().get_actor_rotation().yaw, start=pawn().get_actor_location())),
              (13.05, zug(0)), (13.5, kamera_um(90.0))] + [(13.55 + i / 30.0, dr_probe) for i in range(20)] + \
-            [(14.3, dr_soll("in Bewegung", None)), (14.4, zug(None)), (14.8, None)]
+            [(14.3, dr_soll("in Bewegung", None)), (14.4, zug(None))]
+    # Abschluss-Prüfer 17.10.: beim Zielen und geduckt folgt der Körper direkt (kein stehender Dreh-Schritt, Gast sieht die Blickrichtung)
+    STEPS += [(15.0, rechts(False)), (15.5, kamera_um(70.0))] + [(15.55 + i / 30.0, dr_probe) for i in range(35)] +              [(16.8, dr_soll("beim Zielen", None)), (17.0, rechts(True)), (17.4, lambda: pawn().crouch(False)), (17.9, kamera_um(90.0))] +              [(17.95 + i / 30.0, dr_probe) for i in range(35)] + [(19.2, dr_soll("geduckt", None)), (19.3, lambda: pawn().un_crouch(False)), (19.7, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -930,8 +932,8 @@ def zielen(label, knochen="spine_03"):
     return fn
 
 
-def schuss(label, t, spann, knochen="spine_03"):
-    return [(t, vor_ziel(label)), (t + 0.1, zielen(label, knochen)), (t + 0.15, links(False)), (t + 0.15 + spann, zielen(label, knochen)), (t + 0.2 + spann, links(True))]
+def schuss(label, t, spann, knochen="spine_03", abstand=400.0):
+    return [(t, vor_ziel(label, abstand)), (t + 0.1, zielen(label, knochen)), (t + 0.15, links(False)), (t + 0.15 + spann, zielen(label, knochen)), (t + 0.2 + spann, links(True))]
 
 
 def erster_steckt():
@@ -986,9 +988,20 @@ def beute_pruefen():
     # die 8 steckenden gehören in den Beutesack (Bruch-Chance 0); was vorher herausfiel oder danebenging, liegt am Boden
     n, wo = beute_pfeile()
     sack = wo.count("Sack")
+    st["beute0"] = (sack, n - sack)
     print(f"{TAG} Stecken: nach dem Tod {sack} Holzpfeile im Sack, {n - sack} am Boden, noch sichtbar steckend {len(steckende())}")
     if sack != 8:
         err(f"Stecken: nach dem Tod {sack} Holzpfeile im Beutesack statt 8")
+
+
+def leiche_treffer():
+    # Prüfer 17.10.: Pfeil in die Leiche, die schon 8 abgelegte Pfeile trägt -> genau einer mehr im Sack (kein zweites Ablegen)
+    n, wo = beute_pfeile()
+    sack0, boden0 = st["beute0"]
+    sack, boden = wo.count("Sack"), n - wo.count("Sack")
+    print(f"{TAG} Stecken: Schuss in die Leiche -> Sack {sack0} -> {sack}, Boden {boden0} -> {boden}")
+    if sack - sack0 != 1 or boden != boden0:
+        err(f"Stecken: Schuss in die Leiche: Sack {sack - sack0:+d}, Boden {boden - boden0:+d} – erwartet Sack +1, Boden +0")
 
 
 def leiche_weg():
@@ -1011,7 +1024,7 @@ if PART == "stecken_gegner":
     for i in range(13):
         STEPS += schuss("Kampf_Bandit_A", 8.5 + i * 1.6, 0.6)
     STEPS += [(9.9, erster_steckt), (29.6, acht_stecken), (29.8, rechts(True)), (30.1, toeten("Kampf_Bandit_A")), (34.8, beute_pruefen),
-              (35.0, leiche_weg), (36.3, nichts_steckt), (36.6, None)]
+              (35.0, rechts(False))] + schuss("Kampf_Bandit_A", 35.3, 0.6, "spine_03", 250.0) +              [(37.6, leiche_treffer), (37.8, rechts(True)), (38.0, leiche_weg), (39.3, nichts_steckt), (39.6, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -1111,7 +1124,10 @@ def wand_pfeil(name, soll_steckt):
         items = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(ITEM_C).generated_class())
                  if (a.get_actor_location() - ort).length() < 400 and "Ammo_Arrow" in a.get_editor_property("ItemData").export_text()]
         if not items:
-            err(f"Material {name}: kein Pfeil an/vor der Wand")
+            alle = [(round(a.get_actor_location().x), round(a.get_actor_location().y), round(a.get_actor_location().z))
+                    for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(ITEM_C).generated_class())
+                    if "Ammo_Arrow" in a.get_editor_property("ItemData").export_text()]
+            err(f"Material {name}: kein Pfeil an/vor der Wand (Pfeile liegen bei {alle[-4:]}, Figur {pawn().get_actor_location()})")
             return
         a = items[-1]
         fallt = a.get_editor_property("StaticMesh").is_simulating_physics()
@@ -1199,6 +1215,57 @@ if PART == "koop_zeitlupe":
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 6)), (7.6, bruch_figur(0.0)), (7.7, zaeh("Kampf_Bandit_A")),
              (8.0, rechts(False))] + schuss("Kampf_Bandit_A", 8.5, 0.6) +             [(10.2, gast_steckt), (10.4, links(False)), (11.8, fokus_ist("voll gespannt", True)), (11.9, links(True)), (12.5, fokus_ist("nach dem Schuss", False)),
              (12.7, rechts(True)), (13.0, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def faktor_ist(label):
+    def fn():
+        f = kampf().get_editor_property("AshSchadenFaktor")
+        print(f"{TAG} Faktor {label}: {f:.2f}")
+        if abs(f - 1.0) > 0.001:
+            err(f"Faktor {label}: AshSchadenFaktor {f:.2f} statt 1,0 (spätere Schwert-/Fausthiebe stießen voll zurück)")
+    return fn
+
+
+def himmel():
+    r = pawn().get_controller().get_control_rotation()
+    pawn().get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=40.0, yaw=r.yaw))
+
+
+if PART == "faktor":
+    # Abschluss-Prüfer 17.10. (Wichtig 1): der Wucht-Faktor des starken Schusses darf nicht an späteren Hieben hängen bleiben
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 6)), (7.7, zaeh("Kampf_Bandit_A")), (8.0, rechts(False))]
+    STEPS += schuss("Kampf_Bandit_A", 8.5, 1.4) + [(10.9, faktor_ist("nach starkem Treffer"))]
+    STEPS += [(11.2, an_platz), (11.5, himmel), (11.6, links(False)), (13.0, himmel), (13.1, links(True)), (13.4, rechts(True)),
+              (13.6, equip("Weapon_Sword")), (14.4, faktor_ist("starker Schuss ins Leere, dann Schwert")), (14.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def bruch_steckt():
+    # Prüfer 17.10. (Wichtig 3): ESRPG/AshArrowFate würfelt den Bruch schon beim Aufprall – der steckende Pfeil würfelt nicht noch einmal
+    sk = steckende(ziel("Kampf_Bandit_A"))
+    br = [a.get_editor_property("Bruch") for a in sk]
+    st["bruch_n"] = len(sk)
+    print(f"{TAG} Bruch: {len(sk)} steckende Pfeile, ihre Bruch-Chance {br} (Pfeil {pfeil_cdo().get_editor_property('BreakChanceCharacter')})")
+    if not sk:
+        err("Bruch: kein Pfeil steckt (alle 6 gebrochen oder verfehlt?)")
+    if any(b > 0.0 for b in br):
+        err(f"Bruch: steckende Pfeile würfeln noch einmal ({br})")
+
+
+def bruch_beute():
+    n, wo = beute_pfeile()
+    print(f"{TAG} Bruch: nach dem Tod {wo.count('Sack')} im Sack, {st.get('bruch_n')} steckten")
+    if wo.count("Sack") != st.get("bruch_n"):
+        err(f"Bruch: {wo.count('Sack')} Pfeile im Sack, aber {st.get('bruch_n')} steckten")
+
+
+if PART == "stecken_bruch":
+    # echte Bruch-Chance (0,25): Verlust nur beim Aufprall, alles was steckt, landet in der Beute
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 8)), (7.7, zaeh("Kampf_Bandit_A")), (8.0, rechts(False))]
+    for i in range(6):
+        STEPS += schuss("Kampf_Bandit_A", 8.5 + i * 1.6, 0.6)
+    STEPS += [(18.4, bruch_steckt), (18.6, rechts(True)), (18.8, toeten("Kampf_Bandit_A")), (23.5, bruch_beute), (23.8, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

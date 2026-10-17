@@ -4435,6 +4435,35 @@ if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera, Schwer
              (11.65, tempo_ist("nach dem Sprint", mindest=450)),
              (11.8, equip("Weapon_Sword")), (13.4, gier_merken("gier0")), (13.5, kamera_drehen(90.0)), (14.1, gier_pruefen("Schwert", False)),
              (14.15, tempo_ist("Schwert", mindest=450)), (14.3, None)]
+# Prüf-Hilfen der Bogen-Teile (13.10.); beim Umbau bogen_dreh_bew am 17.10. versehentlich mitgelöscht, Abschluss-Prüfer
+def rechte_taste(release):
+    # wie die rechte Maustaste: Manager-Server-Weg TryHotbarSlotSubInteraction_Server(Release, Slot des gewählten Platzes)
+    def fn():
+        pc, man = pcm()
+        hr = slot_rows(man.get_editor_property("PlayerHotbar"), 12)
+        man.call_method("TryHotbarSlotSubInteraction_Server", (release, next(i for i, r in enumerate(hr) if "Bow" in str(r))))
+    return fn
+
+
+def ziel_ist(label, want):
+    def fn():
+        p = pawn()
+        arm = p.get_components_by_class(unreal.SpringArmComponent)[0]
+        st.setdefault("arm", {})[label] = arm.get_editor_property("target_arm_length")
+        z = p.get_editor_property("ShouldAiming")   # 13.10.: IsAiming bleibt beim Bogen aus, ESRPG zielt über ShouldAiming
+        print(f"{TAG} Zielen {label}: ShouldAiming {z}, Kamera-Arm {st['arm'][label]:.0f} cm, geduckt {p.is_crouched}")
+        if z != want:
+            err(f"Zielen {label}: ShouldAiming {z}, erwartet {want}")
+    return fn
+
+
+def arm_kuerzer(a, b):
+    def fn():
+        if not st["arm"][b] < st["arm"][a] - 20.0:
+            err(f"Kamera kommt beim Zielen nicht näher ({st['arm'][a]:.0f} -> {st['arm'][b]:.0f} cm)")
+    return fn
+
+
 if PART == "bogen_ziel_bew":   # Task 5: rechte Taste halten = zielen, loslassen = aus (2x loslassen bleibt aus), geduckt genauso, Kamera näher
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, ziel_ist("vorher", False)), (8.3, rechte_taste(False)), (9.3, ziel_ist("gedrückt", True)),
              (9.4, arm_kuerzer("vorher", "gedrückt")), (9.5, rechte_taste(True)), (10.0, ziel_ist("losgelassen", False)), (10.1, rechte_taste(True)),

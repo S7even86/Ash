@@ -32,7 +32,7 @@ und das Gefühl**. Bitte zu jedem Punkt kurz „passt“ oder was stört. Einste
 | 2.2 | ausweichen nach hinten / links / rechts (Alt halten + Richtung) | Bogen-Ausweichsprung ~1,3 m; nach vorn die normale Rolle | |
 | 2.3 | beim Spannen ausweichen | Spannen bricht ab, kein Pfeil weg | |
 | 2.4 | sich treffen lassen (Banditen im Testraum), auch geduckt | Bogen-Treffer-Animation aus der Richtung des Angreifers; Treffer beim Spannen bricht ab | |
-| 2.5 | im Stand die Kamera langsam bzw. schnell drehen | ab ~60° ein Dreh-Schritt (90°/180°) statt Rutschen; beim Zielen folgt der Oberkörper bis 90° | |
+| 2.5 | im Stand die Kamera langsam bzw. schnell drehen | Bogen gesenkt: ab ~60° ein Dreh-Schritt (90°/180°) statt Rutschen; beim Zielen/Spannen und geduckt dreht die Figur direkt mit (seit der Korrekturrunde) | |
 | 2.6 | sterben (mit Bogen) | Bogen-Tod: von vorn getroffen fällt die Figur nach hinten. Richtung so richtig? | |
 | 2.7 | mit Bogen springen | Bogen bleibt in der Hand (Oberkörper Bogen), Beine springen normal | |
 | 2.8 | 15 s still stehen (Bogen gesenkt) | ab und zu eine kleine Leerlauf-Bewegung | |
@@ -47,7 +47,7 @@ Kein eigener Testraum gebaut (L_AshTests hat ungespeicherte Änderungen von dir)
 | 3.2 | allein voll spannen | Welt wird ~1,5 s langsam (40 %), dann normal; sofort nochmal: erst nach 6 s wieder; Schuss beendet die Zeitlupe | |
 | 3.3 | voll gespannt halten (> 4 s) | Zielrichtung pendelt leicht, nach 8 s lässt die Figur ab, kein Pfeil weg | |
 | 3.4 | auf einen Banditen schießen, mehrfach | Pfeil steckt am getroffenen Körperteil und bewegt sich mit; ab dem 9. fällt einer heraus | |
-| 3.5 | Bandit töten, Beutesack öffnen; Wolf töten, Kadaver öffnen | steckende Pfeile liegen im Sack/Kadaver (ein Viertel bricht) | |
+| 3.5 | Bandit töten, Beutesack öffnen; Wolf töten, Kadaver öffnen | alle steckenden Pfeile liegen im Sack/Kadaver (gebrochen wird nur beim Aufprall, etwa jeder vierte Treffer steckt gar nicht erst) | |
 | 3.6 | Kopftreffer | doppelter Schaden + Kopftreffer-Meldung | |
 | 3.7 | halber Schuss vs. voller Schuss auf einen Banditen | halb: kurzes Zucken; voll: deutlich zurück + Taumeln | |
 | 3.8 | auf Holz, Stein, Metall, Boden schießen | Holz/Boden: Pfeil steckt; Stein/Metall: prallt ab, liegt aufhebbar am Boden; Ton je Fläche (noch Platzhalter, Liste `docs/analysis/2026-10-17-bogen-toene.md`) | |
