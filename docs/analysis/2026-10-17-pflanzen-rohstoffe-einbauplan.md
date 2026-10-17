@@ -114,5 +114,5 @@ Heidelbeere, Himbeere), Megaplants (Skelett-Modelle, nach dem Slice). Lager öff
 
 Vorauswahl von Claude übernommen (Seite https://claude.ai/artifact/Ya67CSBYWgpHoihZTD6exV, Dokument `auswahl/pflanzen`): Busch 3, 2, 11 · Schafgarbe 150, 151 ·
 Eisenhut 91, 100 (violett) · Moos 162, 168 · Pilze 176, 174 (essbar), 172 (Fliegenpilz) · Faser-Gras 186, 183, 191 · Schilf 197, 205 · Flachs 281/282, 285/286 ·
-Hanf 288–291 · Farn 159, 160 · Beeren alle drei. **Brennnessel: anderes Modell suchen** – Kandidat Medieval_Environment `SM_Plant_05` (+`_Var01`),
-im Paket als „Ferns_Nettles“ verteilt, liegt nur im Lager (`/Game/Vendor/Medieval_Environment/Real_Landscape/Default/Meshes/Plants`); Megaplants Stinging Nettle erst nach dem Slice.
+Hanf 288–291 · Farn 159, 160 · Beeren alle drei. **Brennnessel = Medieval_Environment `SM_Plant_05` + `SM_Plant_05_Var01`** (S7even, ohne Kartennummer),
+im Paket als „Ferns_Nettles“ verteilt, liegt nur im Lager (`/Game/Vendor/Medieval_Environment/Real_Landscape/Default/Meshes/Plants`) → beim Einbau nach Ash `/Game/Vendor/` holen; Megaplants Stinging Nettle erst nach dem Slice.
