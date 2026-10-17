@@ -91,9 +91,11 @@ if (STEPS.includes("bauteil")) {
     // Werte: Tools/bogen_setup.py werte (ash_boegen.csv, Abschnitt WERTE)
     ["BogenNamen", "name", liste], ["BogenSpannzeit", "float", liste], ["BogenKraft", "float", liste], ["BogenTempo", "float", liste],
     ["PfeilArten", "name", liste], ["MinSpann", "float", werte], ["TempoMin", "float", werte],
-    ["SpannZeile", ROW, werte], ["SchussZeileSt", ROW, werte], ["SchussZeileCr", ROW, werte], ["PfeilHandle", ROW, werte]]);
+    ["SpannZeile", ROW, werte], ["SchussZeileSt", ROW, werte], ["SchussZeileCr", ROW, werte], ["PfeilHandle", ROW, werte],
+    // Leerlauf-Varianten (Bow_Patrol_Act_Idle02..05) im Stand mit gesenktem Bogen, alle LeerlaufVon..LeerlaufBis s
+    ["LeerlaufZeilen", ROW, liste], ["LeerlaufVon", "float", werte], ["LeerlaufBis", "float", werte], ["LeerlaufAb", "float"]]);
   await tickLeeren();
-  for (const g of ["BgTick", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
+  for (const g of ["BgTick", "BgLeerlauf", "ProbeX", "ProbeX_0", "ProbeX_1", "HatBogen", "BogenIndex", "ArtMenge", "PfeilWaehlen", "PfeilAbziehen", "Spielen", "PfeilZeigen", "Abbrechen", "SpannRechnen", "SpannenStarten", "PfeilStart", "Schiessen", "Loslassen", "Eingabe"]) if ((await graphNames(BG)).includes(g)) await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: g });
   await compile(BG, false);
   // ESRPG-Funktionen der Figur/des Geschosses lassen sich aus dem Bauteil nicht sicher aufrufen („Could not connect pin Figur to self“)
   // -> kleine Hilfen in BP_AshPlayerCharacter und BP_AshPfeil (Muster AshHaeutenMesserZeigen)
@@ -295,6 +297,18 @@ if (STEPS.includes("bauteil")) {
     (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer false))
   (return true))`);
 
+  await writeFn(BG, "BgLeerlauf", [], `(fn BgLeerlauf ()
+  ; Server: gesenkter Bogen (Zustand 1), steht still, keine Montage -> ab LeerlaufAb eine zufällige Leerlauf-Variante (Oberkörper)
+  (bind ch ${FIG})
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
+  (bind ruhig (and (and (== ${V("Zustand")} 1) (< (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) 5.0))
+                   (not (Animation|Montage|IsAnyMontagePlaying :self ai))))
+  (if (not ruhig)
+    (Variables|Default|SetLeerlaufAb (+ ${NOW} (Math|Random|RandomFloatinRange ${W("LeerlaufVon")} ${W("LeerlaufBis")})))
+    (elif (> ${NOW} ${V("LeerlaufAb")})
+      (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("LeerlaufZeilen")} (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length ${W("LeerlaufZeilen")}) 1))))
+      (Variables|Default|SetLeerlaufAb (+ ${NOW} (Math|Random|RandomFloatinRange ${W("LeerlaufVon")} ${W("LeerlaufBis")}))))))`);
+
   await writeFn(BG, "BgTick", [], `(fn BgTick ()
   ; Server: Zustand 0/1/2 nachführen; beim Spannen Anteil rechnen, ohne Bogen oder ohne Zielen abbrechen
   (bind hat (CallFunction|BgHatBogen))
@@ -312,7 +326,8 @@ if (STEPS.includes("bauteil")) {
     ; Zustand 5 solange ein Bogen-Schlag läuft (AC_AshKampf.Schlag 11..15)
     (else
       (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
-      (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0))))))`);
+      (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0)))))
+  (CallFunction|BgLeerlauf))`);
   await compile(BG, false);
 
   const graph = { refPath: `${BG}:EventGraph` };
@@ -496,13 +511,15 @@ if (STEPS.includes("abp")) {
   const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
   await writeFn(A, "AshBogenUpdate", [], `(fn AshBogenUpdate ()
   (bind js ${schicht})
-  ; Review 13.10.: in der Luft (Sprung/Fallen) gelten die Paket-Zustände, nicht der Bogen-Satz
-  (Variables|Default|SetAshBogen (and (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 4) (not (Variables|Default|GetIsInAir))))
-  (Variables|Default|SetAshBogenZiel (Class|ABPAshJessSchicht|GetShouldAiming :self js))
+  ; Bogen-Kapitel (Sprung): in der Luft bleibt der Bogen-Oberkörper, die Beine kommen aus der normalen Bewegung (Sprung-/Fall-Zustände
+  ; der Zustandsmaschine AshHauptZustand); Zielen/Sprint-Satz nur am Boden (Review 13.10.: kein Bogen-Lauf in der Luft)
+  (bind luft (Variables|Default|GetIsInAir))
+  (Variables|Default|SetAshBogen (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 4))
+  (Variables|Default|SetAshBogenZiel (and (Class|ABPAshJessSchicht|GetShouldAiming :self js) (not luft)))
   ; Bogen-Kapitel Task 4: geduckt sprinten spielt nicht das stehende Bow_Sprint
-  (Variables|Default|SetAshBogenSprint (and (Class|ABPAshJessSchicht|GetIsSprinting :self js) (not (Variables|Default|GetAshIsCrouching))))
-  (Variables|Default|SetAshBogenBeineAnders (> (Variables|Default|GetAshBogenBeine) 0))
-  (Variables|Default|SetAshBogenBeineFaust (== (Variables|Default|GetAshBogenBeine) 2))
+  (Variables|Default|SetAshBogenSprint (and (and (Class|ABPAshJessSchicht|GetIsSprinting :self js) (not (Variables|Default|GetAshIsCrouching))) (not luft)))
+  (Variables|Default|SetAshBogenBeineAnders (or (> (Variables|Default|GetAshBogenBeine) 0) luft))
+  (Variables|Default|SetAshBogenBeineFaust (and (== (Variables|Default|GetAshBogenBeine) 2) (not luft)))
   (bind d (Math|Rotator|Delta(Rotator) (Pawn|GetBaseAimRotation :self (Animation|TryGetPawnOwner)) (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
   (bind (rr pp yy) (Math|Rotator|BreakRotator d))
   (Variables|Default|SetAshBogenPitch (Math|Float|ClampAngle pp -90.0 90.0))

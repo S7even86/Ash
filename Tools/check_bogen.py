@@ -19,6 +19,8 @@
 #        Kamera 180° -> Turn180; in Bewegung folgt die Figur direkt (kein Dreh-Schritt)
 #   tod (1 Spieler, Task 8): Bogen in der Hand, Treffer von vorn, dann Leben 0 -> ESRPG-Tod spielt Bow_St_Death_B_MH (fällt nach hinten),
 #        Figur liegt danach (Becken < 40 cm)
+#   extras (1 Spieler): Sprung mit Bogen (in der Luft Bogen-Oberkörper an, Beine aus der normalen Bewegung, kein Zielen-Satz);
+#        Stillstand mit gesenktem Bogen -> nach 8–12 s eine Leerlauf-Variante Bow_Patrol_Act_Idle0x_MH
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -732,6 +734,39 @@ def liegt():
 
 if PART == "tod":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, treffer_von("vorn")), (8.5, lambda: st.pop("tr", None)), (9.5, sterben)] +             [(9.55 + i / 30.0, dr_probe) for i in range(60)] + [(12.0, liegt), (12.3, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def luft_werte():
+    a = anim()
+    w = {k: a.get_editor_property(k) for k in ("AshBogen", "AshBogenBeineAnders", "AshBogenBeineFaust", "AshBogenZiel")}
+    w["IsInAir"] = None
+    for n in ("IsInAir", "Is In Air", "Is in Air", "bIsInAir", "IsFalling"):
+        try:
+            w["IsInAir"] = a.get_editor_property(n)
+            break
+        except Exception:
+            pass
+    if w["IsInAir"] is None:
+        w["IsInAir"] = pawn().get_editor_property("character_movement").is_falling()
+    print(f"{TAG} Sprung: {w}")
+    if not w["IsInAir"]:
+        err("Sprung: Figur nicht in der Luft (Prüfweg)")
+        return
+    if not w["AshBogen"] or not w["AshBogenBeineAnders"] or w["AshBogenBeineFaust"] or w["AshBogenZiel"]:
+        err(f"Sprung: in der Luft erwartet Bogen-Oberkörper + normale Beine ({w})")
+
+
+def leerlauf_pruefen():
+    mont = st.pop("dr", [])
+    print(f"{TAG} Leerlauf: Montagen {mont}")
+    if not any("Bow_Patrol_Act_Idle0" in m for m in mont):
+        err(f"Leerlauf: keine Leerlauf-Variante nach 14 s ({mont})")
+
+
+if PART == "extras":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.5, lambda: pawn().jump()), (8.85, luft_werte), (9.5, lambda: st.update(dr=[]))] + \
+            [(9.5 + i / 10.0, dr_probe) for i in range(140)] + [(23.6, leerlauf_pruefen), (23.8, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

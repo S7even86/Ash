@@ -41,13 +41,16 @@ PFEILARTEN = ["Ammo_Arrow_Wood", "Ammo_Arrow", "Ammo_Arrow_Iron", "Ammo_Arrow_St
 MH = "/Game/Ash/Characters/Animations/Bewegung/MH/Bogen"
 KOPIEN = {"Bow_St_Spannen_Ash_MH": "Bow_St_Spannen_MH", "Bow_St_Shoot_Light_Ash_MH": "Bow_St_Shoot_Light_MH"}
 # Zeile -> (Animation, Vorlage-Zeile)
-ZEILEN = {"Ash_Bogen_Spannen": ("Bow_St_Spannen_Ash_MH", "Charge_Start_Bow"),
+ZEILEN = {"Ash_Bogen_Leerlauf_1": ("Bow_Patrol_Act_Idle02_MH", "Charge_Start_Bow"), "Ash_Bogen_Leerlauf_2": ("Bow_Patrol_Act_Idle03_MH", "Charge_Start_Bow"),
+          "Ash_Bogen_Leerlauf_3": ("Bow_Patrol_Act_Idle04_MH", "Charge_Start_Bow"), "Ash_Bogen_Leerlauf_4": ("Bow_Patrol_Act_Idle05_MH", "Charge_Start_Bow"),
+          "Ash_Bogen_Spannen": ("Bow_St_Spannen_Ash_MH", "Charge_Start_Bow"),
           "Ash_Bogen_Schuss_St": ("Bow_St_Shoot_Light_Ash_MH", "Charge_Release_Bow"),
           "Ash_Bogen_Schuss_Cr": ("Bow_Cr_Shoot_Light_MH", "Charge_Release_Bow")}
 SPANN_ZEILE = "Ash_Bogen_Spannen"
 SCHUSS_ZEILE_ST = "Ash_Bogen_Schuss_St"
 SCHUSS_ZEILE_CR = "Ash_Bogen_Schuss_Cr"
-PFEIL_HANDLE = "Ammo_Bow_Arrow"       # DT_Projectiles-Zeile der Pfeile (InitialSpeed 12000, Schaden aus den Attributen des Schützen)
+PFEIL_HANDLE = "Ammo_Bow_Arrow"
+LEERLAUF = (8.0, 12.0)    # s im Stand mit gesenktem Bogen bis zur nächsten Leerlauf-Variante       # DT_Projectiles-Zeile der Pfeile (InitialSpeed 12000, Schaden aus den Attributen des Schützen)
 
 
 def fail(t):
@@ -384,6 +387,9 @@ if PART == "werte":
     cdo.set_editor_property("SchussZeileSt", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_ST))
     cdo.set_editor_property("SchussZeileCr", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_CR))
     cdo.set_editor_property("PfeilHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset(DT_PROJ), row_name=PFEIL_HANDLE))
+    cdo.set_editor_property("LeerlaufZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Leerlauf_{i}") for i in range(1, 5)])
+    cdo.set_editor_property("LeerlaufVon", LEERLAUF[0])
+    cdo.set_editor_property("LeerlaufBis", LEERLAUF[1])
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     print(TAG, "werte gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False), cdo.get_editor_property("BogenNamen"))
