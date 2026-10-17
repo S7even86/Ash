@@ -60,7 +60,7 @@ DICHTE_ANTEIL = {"Oak": 0.5, "Beech": 0.5, "Spruce": 1.0}   # Eiche und Buche ha
 WIND_BIS_CM = 1500                                     # Wind der Blätter (World Position Offset) nur bis 15 m, weiter weg stehen sie still (S7even 16.10. nach Waldtest-Diagnose, vorher 40 m)
 JUNG_BIS_CM = 1000.0                                   # jung = Modell unter 10 m (gleiche Regel wie JUNG_BIS in baum_setup.py)
 JUNG_AUSBLENDEN_CM = (18000, 20000)                    # junge Bäume blenden ab 180 m aus, ab 200 m weg; große Bäume ohne Grenze (0, 0)
-BAUM_BAUTEILE = ("StaticMesh", "Stamm")                # Bauteile der Baum-BPs mit Wind-Grenze
+BAUM_BAUTEILE = ("StaticMesh", "Stamm", "StammLog")    # Bauteile der Baum-BPs mit Wind-Grenze (StammLog = astloser liegender Stamm, baum_setup.py liegend_basis)
 
 
 def cls(path):

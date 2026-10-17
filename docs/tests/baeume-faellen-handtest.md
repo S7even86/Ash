@@ -29,7 +29,7 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 | 2.2 | zusehen | Gefühl der **Fallgeschwindigkeit** (heute 2,4 s): zu schnell, zu langsam, passt? | |
 | 2.3 | Aufschlag | Staub, Krone zerfällt in einer Blätterwolke, Äste (Stöcke) bleiben liegen, Stamm bleibt liegen, Stumpf steht. **Bekannt:** es gibt noch keinen echten Baumfall-/Aufprall-Ton – du hörst einen Platzhalter (tiefer gestimmter Holz-Treffer). Lautstärke? | |
 | 2.4 | zweiten Baum fällen und dich **unter den fallenden Baum** stellen | du verlierst etwa ein Viertel der Gesundheit und wirst weggeschleudert. **Bekannt:** es gibt noch keine Hinfall-Animation, nur das Wegschleudern (kommt im Animations-Kapitel) | |
-| 2.5 | Krone nach dem Aufschlag ansehen, bei Eiche, Fichte und Buche | Blätter weg, keine schwebenden Reste. **Entschieden 16.10.:** die kahlen Äste am liegenden Stamm kommen weg – noch nicht gebaut (kommt nach den neuen Holz-Ressourcen), heute also noch sichtbar, kein Fehler. Dann **dorthin laufen, wo die Krone lag**: keine unsichtbare Wand, nur der Stamm selbst ist fest | |
+| 2.5 | Krone nach dem Aufschlag ansehen, bei Eiche, Fichte und Buche | Blätter weg, keine schwebenden Reste. **Entschieden: Äste weg – gebaut (17.10.):** Eiche, Buche, Kiefer und Tanne zeigen beim Aufschlag (unter Staub und Blätterwolke) einen kahlen Stamm aus Stamm-Stücken statt des Baums; die Fichte hat ihre Äste auf einem eigenen Material und zeigt ihren eigenen Stamm. Sieht der Wechsel gut aus? Passen Dicke und Länge? Dann **dorthin laufen, wo die Krone lag**: keine unsichtbare Wand, nur der Stamm selbst ist fest | |
 
 ## 3. Stamm zerlegen und aufsammeln
 

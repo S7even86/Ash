@@ -4958,6 +4958,38 @@ def bf_kapsel(b):
     return next((c for c in b.get_components_by_class(unreal.CapsuleComponent) if c.get_name() == "StammKollision"), None)
 
 
+def bf_log(b):
+    # astloser liegender Stamm (Task 6 Fix 2): Instanzen-Bauteil „StammLog“, Kind von Stamm
+    return next((c for c in b.get_components_by_class(unreal.InstancedStaticMeshComponent) if c.get_name() == "StammLog"), None)
+
+
+def bf_log_pruef(b, label):
+    # hat der Baum ein Stamm-Modell (StammLiegendMesh): StammLog sichtbar, alle Stücke da, liegt genau wie die Kapsel StammKollision
+    # (Mitte und Länge), der ganze Baum im Stamm ausgeblendet. Ohne Modell (Fichte): StammLog unsichtbar
+    lg, mesh = bf_log(b), b.get_editor_property("StammLiegendMesh")
+    if not mesh:
+        if lg and lg.is_visible():
+            err(f"{label}: StammLog sichtbar ohne StammLiegendMesh")
+        return
+    soll, k, s = len(b.get_editor_property("StammLiegendTeile")), bf_kapsel(b), bf_stamm(b)
+    n = lg.get_instance_count() if lg else 0
+    mats = [s.get_material(i).get_name() if s.get_material(i) else None for i in range(s.get_num_materials())]
+    o, ext, _ = unreal.SystemLibrary.get_component_bounds(lg) if lg else (unreal.Vector(), unreal.Vector(), 0.0)
+    u, kl = k.get_up_vector(), 2.0 * k.get_scaled_capsule_half_height()
+    log_l = 2.0 * (abs(u.x) * ext.x + abs(u.y) * ext.y + abs(u.z) * ext.z)
+    abw = (o - k.get_world_location()).length()
+    print(f"{TAG} {label}: liegender Stamm {mesh.get_name()} sichtbar {bool(lg and lg.is_visible())}, Stücke {n}/{soll}, Länge {log_l:.0f} cm (Kapsel {kl:.0f}), "
+          f"Mitte {abw:.0f} cm neben der Kapsel, Baum-Plätze ausgeblendet {sum(m == 'M_AshUnsichtbar' for m in mats)}/{len(mats)}")
+    if not lg or not lg.is_visible() or n != soll or n < 1:
+        err(f"{label}: astloser Stamm fehlt (sichtbar {bool(lg and lg.is_visible())}, Stücke {n}/{soll})")
+    elif not 0.85 <= log_l / max(kl, 1.0) <= 1.25 or abw > 0.1 * kl + 50.0:
+        err(f"{label}: astloser Stamm liegt nicht wie die Kapsel (Länge {log_l:.0f}/{kl:.0f} cm, Mitte {abw:.0f} cm daneben)")
+    if any(m != "M_AshUnsichtbar" for m in mats):
+        err(f"{label}: Baum-Modell (Äste) noch sichtbar ({mats})")
+    if lg and lg.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION:
+        err(f"{label}: StammLog kollidiert (fest sein soll nur die Kapsel StammKollision)")
+
+
 def bf_kollidiert(b):
     return any(c and c.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION for c in (bf_stamm(b), bf_kapsel(b)))
 
@@ -5093,6 +5125,7 @@ def bf_eiche_end():
         err(f"Krone nicht ausgeblendet ({mats})")
     if any(mats[i] == "M_AshUnsichtbar" for i in range(len(mats)) if i not in slots):
         err("Stamm-Material ausgeblendet")
+    bf_log_pruef(b, "Eiche")
     # Beute am liegenden Baum: Krone (_DestructTop, Kronenmitte = 3/4 der Höhe) und Stamm (_Destruct, Stammmitte = 0,35 der Höhe)
     u, h = s.get_up_vector(), b.get_editor_property("DefaultMesh").get_bounding_box().max.z * b.get_actor_scale3d().z
     bf_beute(b, "DestructTopLootHandle", b.get_actor_location() + u * (0.75 * h), "Krone")
@@ -5390,6 +5423,8 @@ def zl_auswerten(name):
     s, sm = bf_stamm(b), baum_stamm(b)
     if s.is_visible() or bf_kollidiert(b):
         err(f"{name}: Stamm nach dem letzten Stück noch sichtbar/kollidierend")
+    if bf_log(b) and bf_log(b).is_visible():
+        err(f"{name}: astloser Stamm (StammLog) nach dem letzten Stück noch sichtbar")
     if sm.get_editor_property("static_mesh") != b.get_editor_property("CuttedMesh") or not sm.is_visible():
         err(f"{name}: Stumpf weg")
     return je_stueck
@@ -5803,6 +5838,34 @@ def sp_pruef():
         err(f"Durability nach dem Laden negativ ({z['Leben']}) – vor dem Speichern nicht auf 0 begrenzt")
 
 
+def sp_log_laden():
+    # Endlage mit astlosem Stamm (Task 6 Fix 2): denselben Stand in den nächsten stehenden Wald-Baum mit Stamm-Modell laden (Eiche/Buche);
+    # LoadData_BPI legt ihn sofort hin (OnRep_FallStart, Liegt -> AshFallEnde -> AshStammLiegend), wie beim Spätbeitritt
+    e = baum("Ash_Test_Eiche")
+    base = unreal.load_asset("/Game/Ash/Items/Resources/BP_AshTree_Base").generated_class()
+    frei = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), base) if not a.get_actor_label().startswith("Ash_Test_")
+            and a.get_editor_property("StammLiegendMesh") and not a.get_editor_property("Destructed")]
+    if not frei:
+        return err("kein stehender Baum mit Stamm-Modell für das Laden der Endlage")
+    w = min(frei, key=lambda a: (a.get_actor_location() - e.get_actor_location()).length())
+    w.call_method("SetSaveID_BPI", (e.get_editor_property("SaveID"),))
+    r = w.call_method("LoadData_BPI", (st["sp_sg"],))
+    st["sp_log"] = w
+    print(f"{TAG} Endlage geladen in {w.get_actor_label()} ({w.get_class().get_name()}) -> {r}")
+
+
+def sp_log_pruef():
+    # einen Augenblick später (Grenzen der Instanzen sind dann aktuell)
+    w = st.get("sp_log")
+    if not w:
+        return
+    z = sp_lage(w)
+    print(f"{TAG} Endlage {w.get_actor_label()}: {z}")
+    if not z["Liegt"] or not 60.0 <= z["Neigung"] <= 95.0:
+        err(f"Endlage {w.get_actor_label()}: liegt nicht ({z})")
+    bf_log_pruef(w, f"geladen {w.get_actor_label()}")
+
+
 def sp_mitte_speichern():
     # Abschluss-Review N1: Eiche mitten im Fall speichern (Destructed, liegt noch nicht)
     b = baum("Ash_Test_Eiche")
@@ -5843,7 +5906,7 @@ def sp_mitte_pruef():
 
 if PART == "baum_speicher_bew":
     STEPS = [(6.0, setup), (7.0, sp_faellen), (7.4, sp_mitte_speichern), (11.5, sp_hieb), (11.7, sp_speichern), (11.9, sp_ziel), (12.5, sp_laden),
-             (13.5, sp_pruef), (14.0, sp_mitte_laden), (18.0, sp_mitte_pruef), (18.3, None)]
+             (13.5, sp_pruef), (13.7, sp_log_laden), (13.9, sp_log_pruef), (14.0, sp_mitte_laden), (18.0, sp_mitte_pruef), (18.3, None)]
 
 
 # Spätbeitritt (ListenServer, 2 Fenster, nur mit Bildschirm an, ≤ 1 Lauf je Sitzung): PIE verbindet beide Fenster beim Start. Damit der
@@ -5957,6 +6020,22 @@ if PART == "baum_bilder_bew":
              (14.5, bb_bild("stehend", "Ash_Test_Fichte", -2200.0, 0.0, 300.0, 0.0, 15.0)), (15.5, bb_schuss),
              (16.0, bb_faellen("Ash_Test_Fichte")), (20.5, bb_bild("liegend", "Ash_Test_Fichte", 700.0, -1400.0, 500.0, 90.0, -20.0)), (21.5, bb_schuss),
              (22.5, None)]
+
+
+if PART == "baum_bilder_buche_bew":   # nur die Buche aus baum_bilder2_bew (Blick vom Ostende her, im Westen verdeckt die Foliage)
+    STEPS = [(6.0, setup), (7.0, bb_faellen("Ash_Wald_Tree_Beech_04")),
+             (11.5, lambda: bf_log_pruef(baum("Ash_Wald_Tree_Beech_04"), "Buche")),
+             (12.0, bb_bild("liegend Ostseite", "Ash_Wald_Tree_Beech_04", 1000.0, -300.0, 250.0, 160.0, -15.0)), (13.0, bb_schuss),
+             (13.5, bb_bild("liegend nah", "Ash_Wald_Tree_Beech_04", 350.0, -300.0, 120.0, 90.0, -25.0)), (14.5, bb_schuss),
+             (15.0, None)]
+
+if PART == "baum_bilder2_bew":   # Task 6 Fix 2: liegende Stämme ohne Äste (Eiche, Fichte, Buche; Buche_04 steht am Ostrand der Testfläche Wald, fällt frei)
+    STEPS = [(6.0, setup), (7.0, bb_faellen("Ash_Test_Eiche")), (7.5, bb_faellen("Ash_Test_Fichte")), (8.0, bb_faellen("Ash_Wald_Tree_Beech_04")),
+             (13.0, bb_bild("liegend", "Ash_Test_Eiche", 1100.0, 1700.0, 500.0, -90.0, -18.0)), (14.0, bb_schuss),
+             (14.5, bb_bild("liegend nah", "Ash_Test_Eiche", 500.0, 450.0, 220.0, -90.0, -20.0)), (15.5, bb_schuss),
+             (16.0, bb_bild("liegend", "Ash_Test_Fichte", 700.0, -1400.0, 500.0, 90.0, -20.0)), (17.0, bb_schuss),
+             (17.5, bb_bild("liegend Ostseite", "Ash_Wald_Tree_Beech_04", 1000.0, -300.0, 250.0, 160.0, -15.0)), (18.5, bb_schuss),
+             (19.5, None)]
 
 
 # ---- Holzteile (holzteile-brief.md, 17.10.): Äste sammeln, Holz am Boden, Totholz. Testobjekte erzeugt BP_AshDebugSpawner zur Laufzeit

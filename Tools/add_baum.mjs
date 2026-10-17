@@ -86,6 +86,8 @@ async function haken() {
   const g = await graphNames(BASE);
   if (!g.includes("AshNachwachsStart")) await writeFn(BASE, "AshNachwachsStart", [], "(fn AshNachwachsStart ())");
   if (!g.includes("AshResteMarkieren")) await writeFn(BASE, "AshResteMarkieren", [["Ort", { refPath: "/Script/CoreUObject.Vector" }], ["Radius", "float"]], "(fn AshResteMarkieren (Ort Radius))");
+  // Task 6 Fix 2: AshFallEnde ruft AshStammLiegend (Schritt liegend schreibt es richtig)
+  if (!g.includes("AshStammLiegend")) await writeFn(BASE, "AshStammLiegend", [], "(fn AshStammLiegend ())");
 }
 
 if (STEPS.includes("kerbe")) {
@@ -349,11 +351,13 @@ if (STEPS.includes("fall")) {
   (CallFunction|BaumAufschlagFx))`);
 
   await writeFn(BASE, "AshFallEnde", [], `(fn AshFallEnde ()
-  ; jeder Rechner am Ende der Fall-Drehung: Krone ausblenden (Kronen-Slots des Stamms -> M_AshUnsichtbar; lokal statt im Multicast,
+  ; jeder Rechner am Ende der Fall-Drehung (auch Endlage bei Laden/Spätbeitritt): Krone ausblenden (Kronen-Slots des Stamms -> M_AshUnsichtbar,
+  ; bei astlosem Stamm alle Plätze) + astloser Stamm (AshStammLiegend, StammLog); lokal statt im Multicast,
   ; damit Spätbeitritt/Laden die Krone auch weg hat), Kollision nur entlang des Stamms (Task 3 hackt ihn); Server: Aufschlag einmal;
   ; ganz zerlegt (Spätbeitritt) -> Stamm gleich wieder weg
   (for i ${V("KroneSlots")}
     (Rendering|Material|SetMaterial :self ${D("Stamm")} :ElementIndex i :Material "/Game/Ash/Items/Resources/Baum/M_AshUnsichtbar.M_AshUnsichtbar"))
+  (CallFunction|AshStammLiegend)
   ; Kollision = Kapsel StammKollision (Kind von Stamm) vom Stammfuß bis zur Spitze, Mitte/Halbmesser des Stammquerschnitts rechnet
   ; baum_setup.py werte (StammMitte, StammRadius). Die Modell-Kollision des Stamms bleibt aus: ihre Ast-/Kronen-Hüllen wären nach dem
   ; Ausblenden der Krone eine unsichtbare Wand (Abschluss-Review)
@@ -794,3 +798,37 @@ if (STEPS.includes("speicher")) {
   await compile(BASE);
   for (const g of ["GetFormattedVariables_BPI", "LoadData_BPI", "OnRep_FallStart"]) console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:${g}` } }));
 }
+
+// ---- Task 6 Fix 2: liegender Stamm ohne Äste (S7even 16.10.). Bei Eiche/Buche/Kiefer/Tanne hängen die Äste am selben Rinden-Material
+// wie der obere Stamm -> beim Aufschlag (unter Staub/Blätterwolke) zeigt das Bauteil StammLog (Instanzen, Kind von Stamm) einen astlosen
+// Stamm aus StammLiegendMesh-Stücken in den Lagen StammLiegendTeile (rechnet baum_setup.py werte: gleiche Länge wie der Baum ab Kerbe,
+// Dicke des Stammfußes, Stücke kaum gestreckt) – genau entlang der Kapsel StammKollision. Stamm bleibt (Länge für Stücke/Beute, Kerbe,
+// Elternteil von Kapsel und StammLog), wird nur unsichtbar: werte nimmt dann alle
+// Material-Plätze in KroneSlots auf, damit AshFallEnde den ganzen Baum ausblendet und AshStammZurueck alles zurückstellt.
+// StammLiegendMesh leer (Fichte: eigener Stamm-Platz, Äste getrennt) = wie bisher.
+// Vorher: baum_setup.py liegend_basis (Bauteil StammLog); Schritt fall (AshFallEnde ruft AshStammLiegend). Danach: werte; speichern.
+if (STEPS.includes("liegend")) {
+  await ensureVars(BASE, [["StammLiegendMesh", { class: "/Script/Engine.StaticMesh" }, werte]]);
+  if (!(await call("list_variables", { blueprint: { refPath: BASE } })).includes("StammLiegendTeile")) {
+    await call("add_struct_variable", { blueprint: { refPath: BASE }, name: "StammLiegendTeile", struct_type: { refPath: "/Script/CoreUObject.Transform" }, container_type: "array" });
+    await call("set_variable_category", { blueprint: { refPath: BASE }, variable_name: "StammLiegendTeile", category: "Ash|Baum" });
+  }
+  await compile(BASE, false);
+  await writeFn(BASE, "AshStammLiegend", [], `(fn AshStammLiegend ()
+  ; jeder Rechner aus AshFallEnde: astlosen Stamm zeigen (Stücke lokal im Rahmen von Stamm, drehen also mit), wenn es ein Modell gibt
+  (if (not ${IST(V("StammLiegendMesh"))})
+    (return))
+  (bind lg (Variables|Default|GetStammLog))
+  (Components|StaticMesh|SetStaticMesh :self lg :NewMesh ${V("StammLiegendMesh")})
+  ; ohne Kollision (fest ist nur die Kapsel StammKollision; Prüfung 17.10.: die Vorlagen-Einstellung allein hielt nicht)
+  (Collision|SetCollisionProfileName :self lg :InCollisionProfileName "NoCollision")
+  (Components|InstancedStaticMesh|ClearInstances :self lg)
+  (Components|InstancedStaticMesh|AddInstances :self lg :InstanceTransforms ${V("StammLiegendTeile")} :bShouldReturnIndices false :bWorldSpace false)
+  (Rendering|SetVisibility :self lg :bNewVisibility true))`);
+  await compile(BASE);
+  console.log(await call("read_graph_dsl", { graph: { refPath: `${BASE}:AshStammLiegend` } }));
+}
+
+// Knoten-Kennungen nachschlagen: node Tools/add_baum.mjs typen <Filter...> (Graph AshFallEnde)
+if (STEPS[0] === "typen")
+  for (const q of STEPS.slice(1)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: `${BASE}:AshFallEnde` }, type_id_filter: q, context_pins: [] })).slice(0, 700));

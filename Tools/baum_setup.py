@@ -12,12 +12,14 @@ Teile: lesen (nur lesen: Vorgabewerte von BP_Tree_Base, BP_AshTree_Oak und dem T
       zerlegen_basis (Task 3: FullyDestructTree-Override – der Stumpf bleibt, add_baum.mjs zerlegen leert es)
       nachwachsen_basis (Task 4: Overrides RespawnTree + UpdateTreeMesh – add_baum.mjs nachwachsen leert sie)
       speicher_basis (Task 5: Overrides GetFormattedVariables_BPI + LoadData_BPI – add_baum.mjs speicher füllt sie)
+      liegend_basis (Task 6 Fix 2: Bauteil StammLog = astloser liegender Stamm an BP_AshTree_Base, Vorlage je Baum-BP mit Wind-Grenze)
       speichern (genau die Assets dieses Plans: BP_AshTree_Base, BP_AshTree_*, Ordner Baum/ – nie L_AshTests/Spielfigur/AC_AshWerkzeug)
 Reihenfolge Task 1: kerbe_material -> basis -> node Tools/add_baum.mjs kerbe -> ash_rpc.mjs BaumHiebFx --multicast -> werte -> speichern
 Reihenfolge Task 2: fall_assets -> fall_basis -> node Tools/add_baum.mjs fall -> ash_rpc.mjs BaumAufschlagFx --multicast -> werte -> speichern
 Reihenfolge Task 3: Tools/ash_tables/apply_loot.py -> zerlegen_basis -> node Tools/add_baum.mjs fall zerlegen -> werte -> speichern
 Reihenfolge Task 4: nachwachsen_basis -> node Tools/add_baum.mjs fall zerlegen nachwachsen -> werte -> speichern
 Reihenfolge Task 5: speicher_basis -> node Tools/add_baum.mjs fall speicher -> speichern
+Reihenfolge Task 6 Fix 2: liegend_basis -> node Tools/add_baum.mjs fall liegend -> werte -> speichern
 Signaturen/Abläufe der ESRPG-Klasse: .superpowers/sdd/2026-10-16-baeume-faellen/esrpg-baum.md"""
 import json
 import sys
@@ -347,6 +349,16 @@ def teil_werte():
         c.set_editor_property("StammMitte", unreal.Vector(mx, my, 0.0))
         c.set_editor_property("StammRadius", rad)
         print(TAG, f"werte: {name} Stamm Mitte {mx:.0f}/{my:.0f} cm, Halbmesser {rad:.0f} cm")
+        # Fix-Runde 2: astloser liegender Stamm (StammLog) – gleiche Länge/Lage wie die Kapsel; dann verschwindet der ganze Baum (alle Plätze)
+        log = next((v for k, v in LOGS.items() if name.startswith(k)), None)
+        c.set_editor_property("StammLiegendMesh", unreal.load_asset(log) if log else None)
+        if log:
+            teile = liegend_teile(unreal.load_asset(log), VORGABEN["KerbeHoehe"], mesh.get_bounding_box().max.z, mx, my, rad)
+            c.set_editor_property("StammLiegendTeile", teile)
+            c.set_editor_property("KroneSlots", list(range(len(mesh.static_materials))))
+            print(TAG, f"werte: {name} liegend {log.split('/')[-1]} × {len(teile)} Stücke (Maßstab erstes Stück {teile[0].scale3d.x:.2f}/{teile[0].scale3d.y:.2f}/{teile[0].scale3d.z:.2f}), ausgeblendet alle {len(mesh.static_materials)} Plätze")
+        else:
+            c.set_editor_property("StammLiegendTeile", [])
         # Task 3: Stücke, Haltbarkeit je Stück, Grund-Holzschaden (Steinbeil) für den Beil-Faktor, Stück-Beute = Treffer-Zeile mit _Stueck
         for n, v in ZERLEGEN_VORGABEN.items():
             c.set_editor_property(n, v)
@@ -361,7 +373,7 @@ def teil_werte():
         if stueck in loot_zeilen:
             c.set_editor_property("StueckLootHandle", unreal.DataTableRowHandle(data_table=loot, row_name=stueck))
         print(TAG, f"werte: {p.split('/')[-1]} Stück-Beute {stueck if stueck in loot_zeilen else '-'}")
-        print(TAG, f"werte: {p.split('/')[-1]} Krone {[mesh.static_materials[i].material_interface.get_name() for i in krone]}")
+        print(TAG, f"werte: {p.split('/')[-1]} Krone {[mesh.static_materials[i].material_interface.get_name() for i in c.get_editor_property('KroneSlots')]}")
         if p == BASE:
             continue
         b = c.get_editor_property("DefaultMesh").get_bounding_box()
@@ -549,6 +561,107 @@ def teil_speicher_basis():
     print(TAG, "speicher_basis: Graphen", list(unreal.BlueprintEditorLibrary.list_graph_names(base)))
 
 
+# ---- Task 6 Fix 2: liegender Stamm ohne Äste (S7even 16.10.: kahle Äste dürfen nicht am liegenden Stamm bleiben)
+# Bei Eiche (MAE) und Buche (PivotPainter) deckt das Material „Trunk“ nur den Stammfuß (bis ~2,5 m), oberer Stamm und Äste teilen sich
+# „Bark“ bzw. „Tileable“; bei Kiefer/Tanne (Brushify) hängen die Äste an der Rinde. Diese Bäume zeigen beim Aufschlag statt des Modells
+# einen astlosen Stamm aus mehreren Stücken eines Stamm-Modells (StammLog). Fichte (PN): Äste auf eigenem Platz -> kein Tausch.
+MAE_LOGS = "/Game/Vendor/MAEOakForest/Meshes/Environments/Logs/"
+LOGS = {"BP_AshTree_Oak": MAE_LOGS + "SM_Oak_Log_d", "BP_AshTree_Beech": MGE3D + "MossyLog/SM_MossyLog",
+        "BP_AshTree_Fir": MGE3D + "FallenFirTree/SM_FallenFirTree", "BP_AshTree_Pine": MGE3D + "FallenPineTree/SM_FallenPineTree"}
+LOG_UEBERLAPP = 0.04     # Stücke greifen je Ende 4 % ineinander (keine Fuge)
+LOG_VERJUENGUNG = 0.35   # Spitze 35 % dünner als der Stammfuß (Fuß = StammRadius = Kapsel)
+
+
+def log_drehung(achse, roll):
+    # Drehung, die die Längsachse des Stamm-Modells (0 = X, 1 = Y) auf lokal +Z legt, vorher um die eigene Achse gerollt (Abwechslung)
+    eigen = unreal.Rotator(roll=roll) if achse == 0 else unreal.Rotator(pitch=roll)
+    ziel = unreal.Vector(0.0, 0.0, 1.0)
+    for kipp in (unreal.Rotator(pitch=90.0), unreal.Rotator(pitch=-90.0), unreal.Rotator(roll=90.0), unreal.Rotator(roll=-90.0)):
+        r = unreal.MathLibrary.compose_rotators(eigen, kipp)
+        v = unreal.MathLibrary.greater_greater_vector_rotator(unreal.Vector(1.0, 0.0, 0.0) if achse == 0 else unreal.Vector(0.0, 1.0, 0.0), r)
+        if (v - ziel).length() < 0.01:
+            return r
+    raise RuntimeError(f"{TAG}: keine Drehung für Achse {achse}")
+
+
+def log_querschnitt(log, achse, wert):
+    # Querschnitt des Stamm-Modells in der Ebene achse = wert (Mitte der Länge): Schnittpunkte aller Dreieckskanten, Mitte = Median der
+    # beiden anderen Koordinaten, Halbmesser = Median-Abstand (Wurzelteller/Aststummel an den Enden zählen so nicht, Lehre Kontrollbild 17.10.:
+    # mit der Boxgröße war die Buche nur ein Strich) -> ({Achse: Mitte}, Halbmesser)
+    andere = [i for i in range(3) if i != achse]
+    pts = []
+    for sec in range(log.get_num_sections(0)):
+        r = unreal.ProceduralMeshLibrary.get_section_from_static_mesh(log, 0, sec)
+        vs, tr = [(v.x, v.y, v.z) for v in r[0]], r[1]
+        for i in range(0, len(tr) - 2, 3):
+            ecken = (vs[tr[i]], vs[tr[i + 1]], vs[tr[i + 2]])
+            for a, b in ((ecken[0], ecken[1]), (ecken[1], ecken[2]), (ecken[2], ecken[0])):
+                if (a[achse] - wert) * (b[achse] - wert) < 0:
+                    f = (wert - a[achse]) / (b[achse] - a[achse])
+                    pts.append(tuple(a[j] + f * (b[j] - a[j]) for j in andere))
+    if not pts:
+        raise RuntimeError(f"{TAG}: {log.get_name()} ohne Querschnitt")
+    m = [sorted(p[j] for p in pts)[len(pts) // 2] for j in range(2)]
+    d = sorted(((p[0] - m[0]) ** 2 + (p[1] - m[1]) ** 2) ** 0.5 for p in pts)
+    return {andere[0]: m[0], andere[1]: m[1]}, d[len(d) // 2]
+
+
+def liegend_teile(log, unten, oben, mx, my, rad):
+    # Stück-Lagen im Rahmen des Bauteils Stamm (= Baum-Rahmen vor dem Kippen): von Kerbenhöhe bis zur Spitze entlang lokal Z durch die
+    # Stammmitte (genau wie die Kapsel StammKollision), Stücke ≈ Modelllänge (kaum gestreckt), Dicke am Fuß = 2 × StammRadius
+    b = log.get_bounding_box()
+    ext = [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z]
+    achse = 0 if ext[0] >= ext[1] else 1
+    la = ext[achse]
+    mitte_l = ((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2)[achse]
+    quer_mitte, r_log = log_querschnitt(log, achse, mitte_l)
+    laenge = oben - unten
+    n = max(1, round(laenge / la))
+    schritt = laenge / n
+    zen = [0.0, 0.0, 0.0]
+    zen[achse] = mitte_l
+    for j, v in quer_mitte.items():
+        zen[j] = v
+    out = []
+    for k in range(n):
+        s_l, s_q = schritt * (1.0 + 2.0 * LOG_UEBERLAPP) / la, rad * (1.0 - LOG_VERJUENGUNG * (k + 0.5) / n) / r_log
+        sk = [s_q, s_q, s_q]
+        sk[achse] = s_l
+        rot = log_drehung(achse, k * 137.0)
+        c = unreal.MathLibrary.greater_greater_vector_rotator(unreal.Vector(zen[0] * sk[0], zen[1] * sk[1], zen[2] * sk[2]), rot)
+        ort = unreal.Vector(mx, my, unten + (k + 0.5) * schritt) - c
+        out.append(unreal.Transform(location=ort, rotation=rot, scale=unreal.Vector(*sk)))
+    return out
+
+
+def teil_liegend_basis():
+    # Bauteil „StammLog“ (InstancedStaticMeshComponent, Kind von Stamm, ohne Kollision, unsichtbar) an BP_AshTree_Base; Vorlage an der
+    # Basis und jedem Baum-BP einzeln (Lehre 07.10.): unsichtbar, ohne Kollision, beweglich, Wind-Grenze wie das Bauteil StaticMesh
+    # (setup_foliage_resources.py WIND_BIS_CM; dessen Teil wind setzt StammLog seitdem mit)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    base = unreal.load_asset(BASE)
+    teile = bp_bauteile(base)
+    if "StammLog" not in teile:
+        h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=teile["Stamm"][0], new_class=unreal.InstancedStaticMeshComponent, blueprint_context=base))
+        sds.rename_subobject(h, unreal.Text("StammLog"))
+        print(TAG, "Bauteil StammLog angelegt", fehler)
+    unreal.BlueprintEditorLibrary.compile_blueprint(base)
+    out = []
+    for p in [BASE] + ash_baeume():
+        bp = unreal.load_asset(p)
+        t = bp_bauteile(bp)
+        vorlage = lambda n: unreal.SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(t[n][1], bp)
+        lv, wind = vorlage("StammLog"), vorlage("StaticMesh").get_editor_property("world_position_offset_disable_distance")
+        lv.modify()
+        lv.set_editor_property("visible", False)
+        lv.set_collision_profile_name("NoCollision")
+        lv.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+        lv.set_editor_property("world_position_offset_disable_distance", wind)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        out.append((p.split("/")[-1], wind))
+    print(TAG, "liegend_basis: Bauteile", sorted(bp_bauteile(base)), "Wind-Grenze StammLog", out)
+
+
 def teil_speichern():
     pakete = [BASE] + ash_baeume() + sorted(set(test_klassen().values()) - set(ash_baeume())) + [a.split(".")[0] for a in eal.list_assets(BAUM, recursive=True)]
     out = []
@@ -565,7 +678,7 @@ if pie():
     raise RuntimeError(f"{TAG}: Play läuft")
 if PART == "lesen":
     teil_lesen()
-elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis", "zerlegen_basis", "nachwachsen_basis", "speicher_basis"):
+elif PART in ("kerbe_material", "basis", "werte", "speichern", "fall_assets", "fall_basis", "zerlegen_basis", "nachwachsen_basis", "speicher_basis", "liegend_basis"):
     globals()[f"teil_{PART}"]()
 else:
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART}")
