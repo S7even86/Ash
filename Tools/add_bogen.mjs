@@ -5,7 +5,7 @@
 // FindStanceInteractionsPreset), drehen (AshBogenDrehen: immer zur Kamera, Tempo nur beim Zielen), abp (ABP_AshFigur Beine/AO/Sprint).
 // Alle Funktionen heißen Bg* – gleichnamige Funktionen anderer Bauteile (AC_AshKampf.Eingabe) bog der DSL sonst um (Lehre 16.10./17.10.).
 // DANACH IMMER: ue_remote.py "G:/Game/Tools/bogen_setup.py speichern" – der DSL kompiliert nur, speichert nicht.
-// Multicast-Ereignis BgStopp setzt Tools/ash_rpc.mjs /Game/Ash/Systems/Combat/AC_AshBogen BgStopp --multicast (einmalig).
+// Multicast-Ereignisse BgStopp, BgDrehStopp setzt Tools/ash_rpc.mjs /Game/Ash/Systems/Combat/AC_AshBogen <Name> --multicast (einmalig).
 // Alles Entscheidende läuft auf dem Server: ESRPG ruft ItemMainInteraction schon auf dem Server auf (wie TryAttack beim Faustkampf).
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
@@ -175,6 +175,11 @@ if (STEPS.includes("bauteil")) {
   ; AshBogenPfeil legt ihn an die Hände. „Interactions|Combat|SetChargedState“ ist doppelt (Human/Player) -> Nachrichten-Knoten
   (Interfaces|BPIUsableItem|SetChargedStateBPI(Message) :self (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG}) :NewCharged An))`);
 
+  await writeFn(BG, "BgDrehStoppOptik", [], `(fn BgDrehStoppOptik ()
+  ; jeder Rechner (Multicast BgDrehStopp): Dreh-Schritt (Kanal StateSlot) beenden – Laufeingabe geht vor (sonst hält die Wurzel-Drehung bis 1 s fest)
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.15 :SlotNodeName "StateSlot"))`);
+
   await writeFn(BG, "BgStoppOptik", [], `(fn BgStoppOptik ()
   ; jeder Rechner (Multicast BgStopp): Spann-Montage im Oberkörper beenden
   (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
@@ -182,12 +187,13 @@ if (STEPS.includes("bauteil")) {
   await compile(BG, false);
   {
     const eg = { refPath: `${BG}:EventGraph` };
-    if (!(await call("find_nodes", { graph: eg, title: "BgStopp" })).filter(n => !/CallFunction/.test(n.refPath)).length) {
-      const e = await call("add_event", { blueprint: { refPath: BG }, event_name: "BgStopp", position: { x: 0, y: 1200 } });
-      const f = await call("create_node", { graph: eg, type_id: "CallFunction|BgStoppOptik", pos: { x: 400, y: 1200 } });
+    for (const [ev, fn, y] of [["BgStopp", "BgStoppOptik", 1200], ["BgDrehStopp", "BgDrehStoppOptik", 1400]]) {
+      if ((await call("find_nodes", { graph: eg, title: ev })).filter(n => !/CallFunction/.test(n.refPath)).length) continue;
+      const e = await call("add_event", { blueprint: { refPath: BG }, event_name: ev, position: { x: 0, y } });
+      const f = await call("create_node", { graph: eg, type_id: `CallFunction|${fn}`, pos: { x: 400, y } });
       const ei2 = await info(e), fi = await info(f);
       await call("connect_pins", { output_pin: pin(e, "out", ei2.output_pins.findIndex(p => p.name === "then")), input_pin: pin(f, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
-      console.log("ASH-BG Ereignis BgStopp angelegt (Multicast: Tools/ash_rpc.mjs … --multicast)");
+      console.log(`ASH-BG Ereignis ${ev} angelegt (Multicast: Tools/ash_rpc.mjs … ${ev} --multicast)`);
     }
     await compile(BG, false);
   }
@@ -532,7 +538,7 @@ async function tickLeeren() {
   const graph = { refPath: `${BG}:EventGraph` };
   for (const n of await call("find_nodes", { graph, title: "" })) {
     const t = (await info(n)).type_id ?? "";
-    if (!/BgStopp/.test(t)) await call("delete_node", { node: n });
+    if (!/BgStopp|BgDrehStopp/.test(t)) await call("delete_node", { node: n });
   }
 }
 

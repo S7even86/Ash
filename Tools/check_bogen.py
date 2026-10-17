@@ -21,6 +21,8 @@
 #        Figur liegt danach (Becken < 40 cm)
 #   extras (1 Spieler): Sprung mit Bogen (in der Luft Bogen-Oberkörper an, Beine aus der normalen Bewegung, kein Zielen-Satz);
 #        Stillstand mit gesenktem Bogen -> nach 8–12 s eine Leerlauf-Variante Bow_Patrol_Act_Idle0x_MH
+#   ohne (1 Spieler, Rückfall): ohne Bogen Treffer von vorn -> allgemeine Treffer-Animation AS_BH_Hurt_Light_F_Seq_MH; Tod ohne Bogen
+#        spielt keine Bogen-Animation und die Figur liegt
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -767,6 +769,24 @@ def leerlauf_pruefen():
 if PART == "extras":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.5, lambda: pawn().jump()), (8.85, luft_werte), (9.5, lambda: st.update(dr=[]))] + \
             [(9.5 + i / 10.0, dr_probe) for i in range(140)] + [(23.6, leerlauf_pruefen), (23.8, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def tod_ohne_pruefen():
+    mont = st.pop("dr", [])
+    body = pawn().get_editor_property("mesh")
+    hit = unreal.SystemLibrary.line_trace_single(world(), body.get_socket_location("pelvis") + unreal.Vector(0, 0, 50), body.get_socket_location("pelvis") - unreal.Vector(0, 0, 300),
+                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pawn()], unreal.DrawDebugTrace.NONE, True)
+    pel = body.get_socket_location("pelvis").z - (hit.to_tuple()[4].z if hit else 0.0)
+    print(f"{TAG} Tod ohne Bogen: Montagen {mont}, Becken {pel:.0f} cm")
+    if any("Bow_" in m for m in mont):
+        err(f"Tod ohne Bogen spielt Bogen-Animation ({mont})")
+    if pel > 40.0:
+        err(f"Tod ohne Bogen: Figur liegt nicht ({pel:.0f} cm)")
+
+
+if PART == "ohne":
+    STEPS = [(6.0, setup), (6.2, an_platz), (8.0, treffer_von("vorn ohne Bogen"))] + [(8.02 + i / 30.0, tr_probe) for i in range(30)] +             [(9.1, tr_soll("AS_BH_Hurt_Light_F_Seq_MH")), (11.0, sterben)] + [(11.05 + i / 30.0, dr_probe) for i in range(60)] + [(13.5, tod_ohne_pruefen), (13.8, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

@@ -245,9 +245,14 @@ if (STEPS.includes("bauteil")) {
   (bind weit (Math|Float|Absolute(Float) diff))
   (bind steht (< (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self (Class|Character|GetCharacterMovement :self ch))) 1.0))
   (Variables|Default|SetDreht (and ${V("Dreht")} (< ${NOW} ${V("DrehBis")})))
-  ; Bogen-Kapitel 17.10.: mit Bogen in der Hand (AC_AshBogen.Zustand 1..4) im Stand ebenfalls Dreh-Schritte (Bogen-Animationen)
-  (bind bz (Class|ACAshBogen|GetZustand :self (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C"))))
+  ; Bogen-Kapitel 17.10.: mit Bogen in der Hand (AC_AshBogen.Zustand 1..4) im Stand ebenfalls Dreh-Schritte (Bogen-Animationen);
+  ; Laufeingabe bricht einen laufenden Bogen-Dreh-Schritt ab (sonst hält die Wurzel-Drehung bis 1 s fest, Rückfall bewegung 17.10.)
+  (bind bk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
+  (bind bz (Class|ACAshBogen|GetZustand :self bk))
   (bind bogen (and (>= bz 1) (<= bz 4)))
+  (if (and (and bogen ${V("Dreht")}) (not steht))
+    (Class|ACAshBogen|BgDrehStopp :self bk)
+    (Variables|Default|SetDreht false))
   (if (and (and (and (or ${V("Haltung")} bogen) steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
     (if bogen
       (CallFunction|DrehenBogen :Wahl (select (>= weit 135.0) 2 (select (< diff 0.0) 0 1)))
