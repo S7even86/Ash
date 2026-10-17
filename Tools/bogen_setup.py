@@ -7,6 +7,8 @@
 #   ausweichen Bogen-Ausweichen (Task 8): Kopien Bow_St/Cr_Dodge_B/L/R_Ash_MH mit eingerechnetem Wurzelweg (Original: Becken pendelt
 #             nur auf der Stelle) + Zeilen Ash_Bogen_Ausweichen_<St|Cr>_<B|L|R> (Vorlage Ash_Dodge_Roll)
 #   treffer   Zeilen Ash_Bogen_Treffer_<St|Cr>_<F|B|L|R> (Vorlage Ash_HitReact_F, Kanal wie dort) + Listen BogenTreffer/BogenTrefferCr an der Figur
+#   drehen    Drehen auf der Stelle (Task 8): Kopien Bow_St_Idle_Turn90L/90R/180_Ash_MH mit Wurzel-Drehung (90R/180 drehen im Original nur das
+#             Becken) + Zeilen Ash_Bogen_Drehen_L90/R90/180 (Vorlage Faust_Drehen_L90) + AC_AshKampf BogenDrehZeilen/BogenDrehLaenge
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -216,6 +218,74 @@ if PART == "treffer":
     unreal.BlueprintEditorLibrary.compile_blueprint(fig)
     fig.modify()
     print(TAG, "treffer", eal.save_loaded_asset(fig, only_if_is_dirty=False), [str(x.row_name) for x in fcdo.get_editor_property("BogenTreffer")])
+
+DREH = {"L90": "Bow_St_Idle_Turn90L", "R90": "Bow_St_Idle_Turn90R", "180": "Bow_St_Idle_Turn180"}   # Reihenfolge = AC_AshKampf.BogenDrehZeilen
+
+if PART == "drehen":
+    ML = unreal.MathLibrary
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    vorlage = next(r for r in rows if r[0] == "Faust_Drehen_L90")
+    laengen, info = [], []
+    for k, name in DREH.items():
+        quelle, ziel = f"{MH}/{name}_MH", f"{MH}/{name}_Ash_MH"
+        if not eal.does_asset_exist(ziel):
+            eal.duplicate_asset(quelle, ziel)
+        orig, seq = unreal.load_asset(quelle), unreal.load_asset(ziel)
+        nf = AL.get_num_frames(orig)
+        roots = [AL.get_bone_pose_for_frame(orig, "root", f, False) for f in range(nf + 1)]
+        pelv = [AL.get_bone_pose_for_frame(orig, "pelvis", f, False) for f in range(nf + 1)]
+        gier_wurzel = roots[-1].rotation.rotator().yaw - roots[0].rotation.rotator().yaw
+        if abs(gier_wurzel) < 5.0:
+            # Becken-Gier (Komponenten-Raum = Wurzel × Becken) auf die Wurzel übertragen, Becken dazu gegendrehen
+            g0 = ML.compose_transforms(pelv[0], roots[0]).rotation.rotator().yaw
+            r_loc, r_rot, p_loc, p_rot, p_sca = [], [], [], [], []
+            vorher = None
+            for rt, pt in zip(roots, pelv):
+                cs = ML.compose_transforms(pt, rt)
+                g = cs.rotation.rotator().yaw - g0
+                if vorher is not None:   # Sprung über ±180 glätten
+                    while g - vorher > 180.0:
+                        g -= 360.0
+                    while g - vorher < -180.0:
+                        g += 360.0
+                vorher = g
+                neu_root = unreal.Transform(location=rt.translation, rotation=unreal.Rotator(roll=0.0, pitch=0.0, yaw=g), scale=rt.scale3d)
+                rel = ML.make_relative_transform(cs, neu_root)
+                r_loc.append(neu_root.translation); r_rot.append(neu_root.rotation)
+                p_loc.append(rel.translation); p_rot.append(rel.rotation); p_sca.append(rel.scale3d)
+            ctrl = seq.get_editor_property("controller")
+            ctrl.set_bone_track_keys("root", r_loc, r_rot, [rt.scale3d for rt in roots], True)
+            ctrl.set_bone_track_keys("pelvis", p_loc, p_rot, p_sca, True)
+            AL.set_bone_compression_settings(seq, AL.get_bone_compression_settings(seq))
+        seq.set_editor_property("enable_root_motion", True)
+        seq.set_editor_property("force_root_lock", False)
+        seq.modify()
+        eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        end_yaw = AL.get_bone_pose_for_frame(seq, "root", AL.get_num_frames(seq), False).rotation.rotator().yaw
+        laengen.append(seq.get_play_length())
+        info.append((k, round(gier_wurzel), round(end_yaw)))
+        zeile = f"Ash_Bogen_Drehen_{k}"
+        r = [zeile] + list(vorlage[1:])
+        r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+        r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{ziel.split('/')[-1]}'\"", r[2])
+        if zeile in namen:
+            rows[namen.index(zeile)] = r
+        else:
+            rows.append(r)
+            namen.append(zeile)
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    kbp = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshKampf")
+    kcdo = unreal.get_default_object(kbp.generated_class())
+    kcdo.set_editor_property("BogenDrehZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Drehen_{k}") for k in DREH])
+    kcdo.set_editor_property("BogenDrehLaenge", laengen)
+    unreal.BlueprintEditorLibrary.compile_blueprint(kbp)
+    kbp.modify()
+    print(TAG, "drehen (Zeile, Wurzel-Gier vorher, Wurzel-Gier jetzt)", info, eal.save_loaded_asset(kbp, only_if_is_dirty=False))
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary

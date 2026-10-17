@@ -361,9 +361,11 @@ if (STEPS.includes("drehen")) {
       (Variables|Default|SetAshBogenDreht true)))
   ; Tempo: zielen = AshBogenTempo (Bogen-Satz, Stellknopf), gesenkt = ESRPG RunSpeed (S7even 17.10.: gesenkt normal schnell)
   (bind tempo (select (> (Variables|Default|GetAshBogenTempo) 0.0) (Variables|Default|GetAshBogenTempo) 200.0))
+  ; im Stand dreht die Figur über Dreh-Schritte (AC_AshKampf DrehTick/DrehenBogen, ab DrehAb Grad), in Bewegung direkt zur Kamera
+  (bind steht (< (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self ${cm})) 1.0))
   (if bogen
     (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
-    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation true ${cm})
+    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation (not steht) ${cm})
     (Class|CharacterMovementComponent|SetRotationRate (Math|Rotator|MakeRotator 0.0 0.0 (select (> (Variables|Default|GetAshBogenDrehTempo) 0.0) (Variables|Default|GetAshBogenDrehTempo) 540.0)) ${cm})
     (if (Variables|State|Interactions|GetShouldAiming)
       (Class|CharacterMovementComponent|SetMaxWalkSpeed tempo ${cm})

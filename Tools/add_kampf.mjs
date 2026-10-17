@@ -92,7 +92,7 @@ if (STEPS.includes("bauteil")) {
     ["Abbruch", "float", liste], ["Faktor", "float", liste], ["Ausdauer", "float", liste], ["SprintTempo", "float", werte],
     ["Schlag", "int", { rep: "Replicated" }], ["SchlagZeit", "float"], ["Puffer", "int"], ["PufferAb", "float"], ["Naechster", "int"], ["KonterBis", "float"],
     ["AshSchadenFaktor", "float", { rep: "Replicated" }], ["Blockt", "bool", { rep: "Replicated" }], ["BlockWunsch", "bool"],
-    ["KonterDauer", "float", werte], ["ZeilenOben", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["ObenTempo", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["OptikSpielt", "int"],
+    ["KonterDauer", "float", werte], ["BogenDrehZeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["BogenDrehLaenge", "float", liste], ["ZeilenOben", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["ObenTempo", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["OptikSpielt", "int"],
     ["Haltung", "bool", { rep: "Replicated" }], ["HaltungBis", "float"], ["HaltungDauer", "float", werte],
     ["HaltungAnim", { class: "/Script/Engine.AnimSequence" }, werte],
     // Drehen auf der Stelle (S7even 14.10. „turn in place fehlt“): Zeilen 0 L45, 1 R45, 2 L90, 3 R90, 4 180
@@ -229,6 +229,15 @@ if (STEPS.includes("bauteil")) {
   (if played
     (Variables|Default|SetDreht true)
     (Variables|Default|SetDrehBis (+ ${NOW} ${W("DrehLaenge", "Wahl")}))))`);
+  await writeFn(K, "DrehenBogen", [["Wahl", "int"]], `(fn DrehenBogen (Wahl)
+  ; Bogen-Kapitel 17.10.: Dreh-Schritt mit Bogen (0 L90, 1 R90, 2 180 – Bow_St_Idle_Turn*_Ash_MH, Root Motion dreht die Kapsel)
+  (bind ch ${FIG})
+  (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle ${W("BogenDrehZeilen", "Wahl")}))
+  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+  (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
+  (if played
+    (Variables|Default|SetDreht true)
+    (Variables|Default|SetDrehBis (+ ${NOW} ${W("BogenDrehLaenge", "Wahl")}))))`);
   await writeFn(K, "DrehTick", [], `(fn DrehTick ()
   ; Server: Kampfhaltung, steht (keine Laufeingabe), kein Schlag/Block, kein Dreh-Schritt läuft, Kamera > DrehAb Grad daneben
   (bind ch ${FIG})
@@ -236,8 +245,14 @@ if (STEPS.includes("bauteil")) {
   (bind weit (Math|Float|Absolute(Float) diff))
   (bind steht (< (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self (Class|Character|GetCharacterMovement :self ch))) 1.0))
   (Variables|Default|SetDreht (and ${V("Dreht")} (< ${NOW} ${V("DrehBis")})))
-  (if (and (and (and ${V("Haltung")} steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
-    (CallFunction|Drehen :Wahl (select (>= weit 135.0) 4 (select (>= weit 67.5) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1))))))`);
+  ; Bogen-Kapitel 17.10.: mit Bogen in der Hand (AC_AshBogen.Zustand 1..4) im Stand ebenfalls Dreh-Schritte (Bogen-Animationen)
+  (bind bz (Class|ACAshBogen|GetZustand :self (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C"))))
+  (bind bogen (and (>= bz 1) (<= bz 4)))
+  (if (and (and (and (or ${V("Haltung")} bogen) steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
+    (if bogen
+      (CallFunction|DrehenBogen :Wahl (select (>= weit 135.0) 2 (select (< diff 0.0) 0 1)))
+      (else
+        (CallFunction|Drehen :Wahl (select (>= weit 135.0) 4 (select (>= weit 67.5) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1))))))))`);
 
   await writeFn(K, "KampfTick", [["Dt", "float"]], `(fn KampfTick (Dt)
   ; Server, jedes Bild: Rolle beendet den Schlag; Puffer ab dem Weiter-Fenster; ohne Puffer Ende am Schlag-Ende

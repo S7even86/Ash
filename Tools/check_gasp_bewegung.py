@@ -4428,41 +4428,13 @@ def gier_pruefen(label, folgen):
     return fn
 
 
-if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera (≤ 0,6 s), Schwert -> nicht (Review Focus 1)
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (8.8, gier_pruefen("Bogen", True)), (8.85, tempo_ist("Bogen gesenkt (Bogen-Kapitel: normal schnell)", mindest=450)),
-             (8.9, frei_on), (9.0, sprint_on), (9.9, dreht_ist("Sprint mit Bogen", False)), (9.95, tempo_ist("Sprint mit Bogen", mindest=450)),
-             (10.0, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.05, lambda: st.update(sprint=False)), (10.8, dreht_ist("nach dem Sprint", True)),
-             (10.85, tempo_ist("nach dem Sprint", mindest=450)),
-             (11.0, equip("Weapon_Sword")), (12.6, gier_merken("gier0")), (12.7, kamera_drehen(90.0)), (13.3, gier_pruefen("Schwert", False)),
-             (13.35, tempo_ist("Schwert", mindest=450)), (13.5, None)]
-def rechte_taste(release):
-    # wie die rechte Maustaste: Manager-Server-Weg TryHotbarSlotSubInteraction_Server(Release, Slot des gewählten Platzes)
-    def fn():
-        pc, man = pcm()
-        hr = slot_rows(man.get_editor_property("PlayerHotbar"), 12)
-        man.call_method("TryHotbarSlotSubInteraction_Server", (release, next(i for i, r in enumerate(hr) if "Bow" in str(r))))
-    return fn
-
-
-def ziel_ist(label, want):
-    def fn():
-        p = pawn()
-        arm = p.get_components_by_class(unreal.SpringArmComponent)[0]
-        st.setdefault("arm", {})[label] = arm.get_editor_property("target_arm_length")
-        z = p.get_editor_property("ShouldAiming")   # 13.10.: IsAiming bleibt beim Bogen aus, ESRPG zielt über ShouldAiming
-        print(f"{TAG} Zielen {label}: ShouldAiming {z}, Kamera-Arm {st['arm'][label]:.0f} cm, geduckt {p.is_crouched}")
-        if z != want:
-            err(f"Zielen {label}: ShouldAiming {z}, erwartet {want}")
-    return fn
-
-
-def arm_kuerzer(a, b):
-    def fn():
-        if not st["arm"][b] < st["arm"][a] - 20.0:
-            err(f"Kamera kommt beim Zielen nicht näher ({st['arm'][a]:.0f} -> {st['arm'][b]:.0f} cm)")
-    return fn
-
-
+if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera, Schwert -> nicht (Review Focus 1); Bogen-Kapitel 17.10.: im Stand per Dreh-Schritt (bis 1 s)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (9.6, gier_pruefen("Bogen", True)), (9.65, tempo_ist("Bogen gesenkt (Bogen-Kapitel: normal schnell)", mindest=450)),
+             (9.7, frei_on), (9.8, sprint_on), (10.7, dreht_ist("Sprint mit Bogen", False)), (10.75, tempo_ist("Sprint mit Bogen", mindest=450)),
+             (10.8, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.85, lambda: st.update(sprint=False)), (11.6, dreht_ist("nach dem Sprint", True)),
+             (11.65, tempo_ist("nach dem Sprint", mindest=450)),
+             (11.8, equip("Weapon_Sword")), (13.4, gier_merken("gier0")), (13.5, kamera_drehen(90.0)), (14.1, gier_pruefen("Schwert", False)),
+             (14.15, tempo_ist("Schwert", mindest=450)), (14.3, None)]
 if PART == "bogen_ziel_bew":   # Task 5: rechte Taste halten = zielen, loslassen = aus (2x loslassen bleibt aus), geduckt genauso, Kamera näher
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, ziel_ist("vorher", False)), (8.3, rechte_taste(False)), (9.3, ziel_ist("gedrückt", True)),
              (9.4, arm_kuerzer("vorher", "gedrückt")), (9.5, rechte_taste(True)), (10.0, ziel_ist("losgelassen", False)), (10.1, rechte_taste(True)),

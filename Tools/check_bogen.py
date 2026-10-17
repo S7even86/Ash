@@ -15,6 +15,8 @@
 #        vorn die normale Rolle; Ausweichen beim Spannen bricht das Spannen ab (kein Pfeil weg)
 #   treffer (1 Spieler, Task 8): Schaden von Kampf_Bandit_A (ESRPG ApplyAdvancedPointDamage) mit Bogen in der Hand -> Bogen-Treffer-Animation
 #        der Richtung (vorn/hinten, geduckt Bow_Cr_Hit_*), Treffer beim Spannen bricht das Spannen ab (kein Pfeil weg)
+#   drehen (1 Spieler, Task 8): Bogen im Stand, Kamera 90° rechts -> Dreh-Schritt Bow_St_Idle_Turn90R_Ash_MH, Figur danach zur Kamera;
+#        Kamera 180° -> Turn180; in Bewegung folgt die Figur direkt (kein Dreh-Schritt)
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -667,6 +669,43 @@ if PART == "treffer":
              (12.8, treffer_von("hinten", hinten=True))] + [(12.82 + i / 30.0, tr_probe) for i in range(30)] + [(13.9, tr_soll("Bow_St_Hit_Ligjt_B_MH")),
              (14.0, lambda: pawn().crouch(False)), (16.6, treffer_von("geduckt vorn"))] + [(16.62 + i / 30.0, tr_probe) for i in range(30)] + \
             [(17.7, tr_soll("Bow_Cr_Hit_F_MH")), (17.8, lambda: pawn().un_crouch(False)), (18.2, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+def kamera_um(grad):
+    def fn():
+        c = pawn().get_controller()
+        st["kam"] = pawn().get_actor_rotation().yaw + grad
+        c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=st["kam"]))
+        st["dr"] = []
+    return fn
+
+
+def dr_probe():
+    m = montage_anim()
+    if m and (not st.setdefault("dr", []) or st["dr"][-1] != m):
+        st["dr"].append(m)
+
+
+def dr_soll(label, anim):
+    def fn():
+        d = abs((pawn().get_actor_rotation().yaw - st["kam"] + 180.0) % 360.0 - 180.0)
+        mont = st.pop("dr", [])
+        print(f"{TAG} Drehen {label}: Montagen {mont}, Figur {d:.0f}° neben der Kamera")
+        if anim and anim not in mont:
+            err(f"Drehen {label}: {anim} lief nicht ({mont})")
+        if not anim and any("Turn" in m for m in mont):
+            err(f"Drehen {label}: Dreh-Schritt in Bewegung ({mont})")
+        if d > 25.0:
+            err(f"Drehen {label}: Figur {d:.0f}° neben der Kamera (soll <= 25)")
+    return fn
+
+
+if PART == "drehen":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (9.0, kamera_um(90.0))] + [(9.05 + i / 30.0, dr_probe) for i in range(45)] + \
+            [(10.7, dr_soll("90 rechts", "Bow_St_Idle_Turn90R_Ash_MH")), (11.0, kamera_um(180.0))] + [(11.05 + i / 30.0, dr_probe) for i in range(45)] + \
+            [(12.7, dr_soll("180", "Bow_St_Idle_Turn180_Ash_MH")), (13.0, lambda: st.update(frei_yaw=pawn().get_actor_rotation().yaw, start=pawn().get_actor_location())),
+             (13.05, zug(0)), (13.5, kamera_um(90.0))] + [(13.55 + i / 30.0, dr_probe) for i in range(20)] + \
+            [(14.3, dr_soll("in Bewegung", None)), (14.4, zug(None)), (14.8, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
