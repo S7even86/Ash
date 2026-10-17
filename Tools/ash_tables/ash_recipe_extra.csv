@@ -42,3 +42,6 @@ Ash_Recipe_Forge,g13,Character/Workbench
 Ash_Recipe_Grindstone,g13,Character/Workbench
 Ash_Recipe_HunterBow_Pflanzenschnur,g07,Character/Workbench
 Ash_Recipe_Longbow_Pflanzenschnur,g07,Character/Workbench
+Ash_Recipe_Linen_Flax,g03,Workbench
+Ash_Recipe_PlantString,g03,Workbench
+Ash_Recipe_PlantString_Flax,g03,Workbench
