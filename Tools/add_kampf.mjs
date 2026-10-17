@@ -255,11 +255,10 @@ if (STEPS.includes("bauteil")) {
   (if (and (and (and (>= bz 1) (<= bz 4)) ${V("Dreht")}) (or (not steht) (not bogen)))
     (Class|ACAshBogen|BgDrehStopp :self bk)
     (Variables|Default|SetDreht false))
-  (if (and (and (and (or ${V("Haltung")} bogen) steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
-    (if bogen
-      (CallFunction|DrehenBogen :Wahl (select (>= weit 135.0) 2 (select (< diff 0.0) 0 1)))
-      (else
-        (CallFunction|Drehen :Wahl (select (>= weit 135.0) 4 (select (>= weit 67.5) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1))))))))`);
+  ; S7even 17.10. nachmittags: gesenkter Bogen = „Patrouille aktiv“, nur Vorwärts-Animationen -> ohne Zielen dreht die Figur in Laufrichtung,
+  ; nicht zur Kamera -> keine Bogen-Dreh-Schritte mehr (DrehenBogen/BogenDrehZeilen bleiben unbenutzt stehen)
+  (if (and (and (and ${V("Haltung")} steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
+    (CallFunction|Drehen :Wahl (select (>= weit 135.0) 4 (select (>= weit 67.5) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1))))))`);
 
   await writeFn(K, "KampfTick", [["Dt", "float"]], `(fn KampfTick (Dt)
   ; Server, jedes Bild: Rolle beendet den Schlag; Puffer ab dem Weiter-Fenster; ohne Puffer Ende am Schlag-Ende

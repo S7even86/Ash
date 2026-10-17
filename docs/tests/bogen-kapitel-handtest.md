@@ -57,4 +57,6 @@ Kein eigener Testraum gebaut (L_AshTests hat ungespeicherte Änderungen von dir)
 | 3.11 | jeden der vier Bögen nehmen, zielen, langsam voll spannen | Wurfarme biegen sich, die Sehne geht mit der rechten Hand nach hinten; nur EIN Bogen in der Hand, in Holz-/Bogenfarbe (kein schwarzer zweiter Bogen) | |
 | 3.12 | Bogen in die Schnellleiste, Holzpfeile ins Inventar | Köcher an der rechten Hüfte, höchstens 12 Pfeile sichtbar; jeder Schuss nimmt einen weg, sobald weniger als 12 da sind; ohne Bogen in der Schnellleiste kein Köcher | |
 | 3.13 | nur Stahlpfeile (oder Eisen) dabei | Köcher zeigt Pfeile mit der passenden Spitze | |
+| 3.14 | Bogen in die Hand, stehen bleiben, dann laufen | Stand: Bogen tief vor dem Körper („Patrouille aktiv“), nach 8–12 s eine Leerlauf-Variante; Laufen: Figur dreht in Laufrichtung, Füße rutschen nicht | |
+| 3.15 | rechte Maustaste halten und seitwärts/rückwärts gehen | Bogen oben, Figur schaut zur Kamera, Richtungs-Schritte; loslassen → zurück in „Patrouille aktiv“ | |
 

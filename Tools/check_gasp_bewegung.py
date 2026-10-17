@@ -4459,13 +4459,15 @@ def gier_pruefen(label, folgen):
     return fn
 
 
-if PART == "bogen_dreh_bew":   # Task 4: Bogen -> Figur folgt der Kamera, Schwert -> nicht (Review Focus 1); Bogen-Kapitel 17.10.: im Stand per Dreh-Schritt (bis 1 s)
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, kamera_drehen(90.0)), (9.6, gier_pruefen("Bogen", True)), (9.65, tempo_ist("Bogen gesenkt (S7even 17.10.: Tempo wie Mocap)", mindest=180, hoechst=300)),
+if PART == "bogen_dreh_bew":   # Task 4; S7even 17.10. nachmittags: gesenkt („Patrouille aktiv“) folgt die Figur der Kamera NICHT, beim Zielen schon; Schwert -> nicht
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, gier_merken("gier0")), (8.2, kamera_drehen(90.0)), (9.6, gier_pruefen("Bogen gesenkt", False)),
+             (9.65, tempo_ist("Bogen gesenkt (Patrouille-Tempo)", mindest=180, hoechst=300)),
              (9.7, frei_on), (9.8, sprint_on), (10.7, dreht_ist("Sprint mit Bogen", False)), (10.75, tempo_ist("Sprint mit Bogen (Bow_Sprint)", mindest=500, hoechst=640)),
              (10.8, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.85, lambda: st.update(sprint=False)), (11.6, dreht_ist("nach dem Sprint", True)),
              (11.65, tempo_ist("nach dem Sprint (Mocap-Tempo)", mindest=180, hoechst=300)),
-             (11.8, equip("Weapon_Sword")), (13.4, gier_merken("gier0")), (13.5, kamera_drehen(90.0)), (14.1, gier_pruefen("Schwert", False)),
-             (14.15, tempo_ist("Schwert", mindest=450)), (14.3, None)]
+             (11.7, lambda: rechte_taste(False)()), (12.0, kamera_drehen(90.0)), (12.8, gier_pruefen("Bogen beim Zielen", True)), (12.85, lambda: rechte_taste(True)()),
+             (13.0, equip("Weapon_Sword")), (14.6, gier_merken("gier0")), (14.7, kamera_drehen(90.0)), (15.3, gier_pruefen("Schwert", False)),
+             (15.35, tempo_ist("Schwert", mindest=450)), (15.5, None)]
 # Prüf-Hilfen der Bogen-Teile (13.10.); beim Umbau bogen_dreh_bew am 17.10. versehentlich mitgelöscht, Abschluss-Prüfer
 def rechte_taste(release):
     # wie die rechte Maustaste: Manager-Server-Weg TryHotbarSlotSubInteraction_Server(Release, Slot des gewählten Platzes)

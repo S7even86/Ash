@@ -2,7 +2,7 @@
 # Logik schreibt Tools/add_bogen.mjs (DSL kompiliert nur -> danach immer Teil „speichern“).
 # Aufruf (Ash offen, kein Play): Tools/ue_remote.py "G:/Game/Tools/bogen_setup.py <teil>" --timeout 300
 #   pfeil     BP_AshPfeil anlegen (Kind von BP_AshArrowProjectile: Stecken, Bruch, Pfeilarten, richtige Art beim Aufheben – Ruling Task 3)
-#   umrechnen2 Runde-2-Animationen aus Bow_MocapAnimPack auf MetaHuman (nur fehlende; Umrechner RTG_AshBogen_To_MH vom 13.10.)
+#   umrechnen2 Runde-2-Animationen + PATROUILLE aus Bow_MocapAnimPack auf MetaHuman (nur fehlende; Umrechner RTG_AshBogen_To_MH vom 13.10.)
 #   pruefen2  Runde-2-Kopien: Wurzelweg/Becken je Animation, Force Root Lock für Schleifen auf der Stelle (Leerlauf, Betäubung-Schleife)
 #   ausweichen Bogen-Ausweichen (Task 8): Kopien Bow_St/Cr_Dodge_B/L/R_Ash_MH mit eingerechnetem Wurzelweg (Original: Becken pendelt
 #             nur auf der Stelle) + Zeilen Ash_Bogen_Ausweichen_<St|Cr>_<B|L|R> (Vorlage Ash_Dodge_Roll)
@@ -24,6 +24,7 @@
 #                 AshMesh ausgeblendet (bleibt für Halterung/Vorschau-Bilder)
 #   koecher   Task 12: Sockel AshHalter_R_Koecher am Körper (Start-Lage; --neu setzt S7evens Ausrichtung zurück), Bauteile AshKoecher +
 #             AshKoecherPfeile an BP_AshPlayerCharacter, PfeilModelle (Drop-Modell je Pfeilart aus DT_Items) + KoecherLagen in AC_AshBogen
+#   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -112,7 +113,12 @@ RUNDE2 = (["Bow_Melee01"] + [f"Bow_Melee0{i}_{k}" for i in range(2, 6) for k in 
           + [f"Bow_{h}_PickUp_{k}" for h in ("St", "Cr") for k in ("Low", "Mid")]
           + [f"Bow_{h}_Idle0{i}" for h in ("St", "Cr") for i in (2, 3, 4)] + [f"Bow_Patrol_Act_Idle0{i}" for i in (2, 3, 4, 5)])
 
+# S7even 17.10. nachmittags: ohne Zielen die Patrouille-Haltung (Bogen tiefer vor dem Körper) statt Bow_St_Idle/Walk/Run; Nahkampf als Kombo
+PATROUILLE = ([f"Bow_Patrol_Idle{i:02d}" for i in range(1, 15)] + ["Bow_Patrol_Walk", "Bow_Patrol_Run", "Bow_Patrol_Act_Walk", "Bow_Patrol_Act_Idle01"]
+              + [f"Bow_MeleeHit0{i}" for i in range(1, 10)])
+
 if PART == "umrechnen2":
+    RUNDE2 = RUNDE2 + PATROUILLE
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
     paket = {str(a.asset_name): a for a in reg.get_assets_by_path("/Game/Vendor/Bow_MocapAnimPack/Animations", recursive=True)
              if str(a.asset_class_path.asset_name) == "AnimSequence"}
@@ -503,8 +509,36 @@ if PART == "mocap":
         aes.open_editor_for_assets([bs])          # Lehre 12.10.: Raster-Tabelle rechnet nur der Blend-Space-Editor neu
         eal.save_loaded_asset(bs, only_if_is_dirty=False)
         aes.close_all_editors_for_asset(bs)
+    # 1b) S7even 17.10. nachmittags: gesenkt „Patrouille aktiv“ (Bogen tief vor dem Körper) statt Bow_St_* – BS_AshBogen_Patrouille = Kopie
+    # von BS_AshBogen_St (gleiche Achsen), jede Richtung mit den Vorwärts-Animationen (ohne Zielen dreht die Figur in Laufrichtung):
+    # Stand Bow_Patrol_Act_Idle01, Gehen Bow_Patrol_Act_Walk, Laufen Bow_Patrol_Run (das Paket hat kein aktives Laufen); Proben = Fuß-Tempo
+    pat_bs = f"{B}/BS_AshBogen_Patrouille"
+    if not eal.does_asset_exist(pat_bs):
+        eal.duplicate_asset(f"{B}/BS_AshBogen_St", pat_bs)
+    bs = unreal.load_asset(pat_bs)
+    pat = {k: unreal.load_asset(f"{MH}/{n}_MH") for k, n in (("Idle", "Bow_Patrol_Act_Idle01"), ("Walk", "Bow_Patrol_Act_Walk"), ("Run", "Bow_Patrol_Run"))}
+    for k in ("Walk", "Run"):
+        if not pat[k].get_editor_property("force_root_lock"):   # Wurzelweg im Mischraum sperren (Gedächtnis „Root Lock prüfen“)
+            pat[k].set_editor_property("force_root_lock", True)
+            eal.save_loaded_asset(pat[k], only_if_is_dirty=False)
+    pat_tempo = {k: round(fuss_tempo(pat[k]), 1) for k in ("Walk", "Run")}
+    smp = list(bs.get_editor_property("sample_data"))
+    for s_ in smp:
+        n = s_.get_editor_property("animation").get_name()
+        art = "Walk" if "_Walk" in n else "Run" if "_Run" in n else "Idle"
+        v = s_.get_editor_property("sample_value")
+        s_.set_editor_property("animation", pat[art])
+        s_.set_editor_property("sample_value", unreal.Vector(v.x, pat_tempo.get(art, 0.0), v.z))
+    bs.modify()
+    bs.set_editor_property("sample_data", smp)
+    aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+    aes.open_editor_for_assets([bs])
+    eal.save_loaded_asset(bs, only_if_is_dirty=False)
+    aes.close_all_editors_for_asset(bs)
+    out.append(("Patrouille", pat_tempo))
     # 2) Richtungs-Tempi (Lauf) und Sprint an der Figur
     fcdo = unreal.get_default_object(unreal.load_asset(FIGUR).generated_class())
+    fcdo.set_editor_property("AshBogenTempoPatrouille", pat_tempo["Run"])
     for haltung, var in (("St", "AshBogenTempoSt"), ("Cr", "AshBogenTempoCr")):
         werte = [round(sum(tempi[f"Bow_{haltung}_Run_{d}_MH"] for d in ds) / len(ds), 1) for ds in RICHTUNGEN]
         fcdo.set_editor_property(var, werte)
@@ -540,13 +574,13 @@ if PART == "mocap":
             zeilen["Ash_Bogen_Fallen"] = zeile_text(f"{MH}/{an}", an, "DefaultSlot", 0.15, 0.25, 0.08, hoch)
         out.append((art, round(ab, 2), round(auf, 2), round(L, 2), round(rate, 2)))
     # 4) Leerlauf-Varianten als ganzer Körper (StateSlot – Laufeingabe beendet sie über BgDrehStopp)
-    for haltung, pre in (("St", "Ash_Bogen_Leerlauf_"), ("Cr", "Ash_Bogen_LeerlaufCr_")):
-        for k, nr in enumerate(("02", "03", "04"), start=1):
-            an = f"Bow_{haltung}_Idle{nr}_MH"
+    # stehend aus „Patrouille aktiv“ (Bow_Patrol_Act_Idle02..05, S7even 17.10. nachmittags), geduckt Bow_Cr_Idle02..04
+    for pre, namen_ in (("Ash_Bogen_Leerlauf_", [f"Bow_Patrol_Act_Idle0{i}" for i in (2, 3, 4, 5)]), ("Ash_Bogen_LeerlaufCr_", [f"Bow_Cr_Idle0{i}" for i in (2, 3, 4)])):
+        for k, nm in enumerate(namen_, start=1):
+            an = f"{nm}_MH"
             zeilen[f"{pre}{k}"] = zeile_text(f"{MH}/{an}", an, "StateSlot", 0.25, 0.25, 1.0, 0.0)
     dt = unreal.load_asset(DT_PLAYER)
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
-    rows = [r for r in rows if r[0] != "Ash_Bogen_Leerlauf_4"]
     namen = [r[0] for r in rows]
     for name, text in zeilen.items():
         r = [name, "(Montage=None)", text] if name not in namen else rows[namen.index(name)][:1] + ["(Montage=None)", text]
@@ -562,7 +596,7 @@ if PART == "mocap":
     bp = unreal.load_asset(BOGEN)
     cdo = unreal.get_default_object(bp.generated_class())
     H = lambda n: unreal.DataTableRowHandle(data_table=dt, row_name=n)
-    cdo.set_editor_property("LeerlaufZeilen", [H(f"Ash_Bogen_Leerlauf_{k}") for k in (1, 2, 3)])
+    cdo.set_editor_property("LeerlaufZeilen", [H(f"Ash_Bogen_Leerlauf_{k}") for k in (1, 2, 3, 4)])
     cdo.set_editor_property("LeerlaufZeilenCr", [H(f"Ash_Bogen_LeerlaufCr_{k}") for k in (1, 2, 3)])
     cdo.set_editor_property("SprungZeilen", [H(f"Ash_Bogen_Sprung_{a}") for a in SPRUNG_ARTEN] + [H("Ash_Bogen_Fallen")])
     cdo.set_editor_property("LandeZeilen", [H(f"Ash_Bogen_Landung_{a}") for a in SPRUNG_ARTEN] + [H("Ash_Bogen_Landung_Idle")])
@@ -835,6 +869,25 @@ if PART == "koecher":
     bg.modify()
     out.append(("AC_AshBogen", [m.get_name() for m in modelle], eal.save_loaded_asset(bg, only_if_is_dirty=False)))
     print(TAG, "koecher", out)
+
+if PART == "patrouille_abp":
+    # ABP_AshFigur: gesenkter Bogen-Mischraum (der BS_AshBogen_St-Knoten OHNE Zielversatz dahinter = AnimGraphNode_BlendSpacePlayer_4,
+    # ermittelt 17.10. über die Verdrahtung; _6 ist die Bein-Grundlage beim Zielen und bleibt) -> BS_AshBogen_Patrouille
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    unreal.SystemLibrary.collect_garbage()
+    pat = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/BS_AshBogen_Patrouille")
+    knoten = {n.get_name(): n for n in unreal.ObjectIterator(unreal.AnimGraphNode_BlendSpacePlayer)
+              if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()}
+    bs_von = lambda n: n.get_editor_property("node").get_editor_property("blend_space")
+    k = knoten.get("AnimGraphNode_BlendSpacePlayer_4")
+    if not k or bs_von(k).get_name() not in ("BS_AshBogen_St", "BS_AshBogen_Patrouille"):
+        fail(f"gesenkter Mischraum-Knoten nicht gefunden: {[(n, bs_von(x).get_name() if bs_von(x) else None) for n, x in knoten.items()]}")
+    nd = k.get_editor_property("node")
+    nd.set_editor_property("blend_space", pat)
+    k.set_editor_property("node", nd)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    abp.modify()
+    print(TAG, "patrouille_abp", [(n, bs_von(x).get_name() if bs_von(x) else None) for n, x in sorted(knoten.items())], eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary

@@ -568,7 +568,8 @@ if (STEPS.includes("drehen")) {
   const bogenWerte = { category: "Ash|Bogen" };
   await ensureVars(CH, [["AshBogenTempoSt", "float", { container: "ARRAY", ...bogenWerte }], ["AshBogenTempoCr", "float", { container: "ARRAY", ...bogenWerte }],
     ["AshBogenSprintTempo", "float", bogenWerte], ["AshBogenZielAnteil", "float", bogenWerte],
-    ["AshBogenAltRun", "float"], ["AshBogenAltDuck", "float"], ["AshBogenAltSprint", "float"], ["AshBogenSprintAn", "bool"]]);
+    ["AshBogenAltRun", "float"], ["AshBogenAltDuck", "float"], ["AshBogenAltSprint", "float"], ["AshBogenSprintAn", "bool"],
+    ["AshBogenTempoPatrouille", "float", bogenWerte]]);
   await compile(CH, false);
   await writeFn(CH, "AshBogenDrehen", [], `(fn AshBogenDrehen ()
   ; Bogen in der Hand (AC_AshBogen.Zustand >= 1), kein Sprint, keine Drehsperre (Drehrate 0 von AshGASPMove) -> zur Kamera, auch gesenkt
@@ -594,15 +595,17 @@ if (STEPS.includes("drehen")) {
   (bind st1 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoSt) (+ i 1)))
   (bind cr0 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoCr) i))
   (bind cr1 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoCr) (+ i 1)))
-  (bind lauf (select geduckt (Math|Float|Lerp cr0 cr1 f) (Math|Float|Lerp st0 st1 f)))
+  ; S7even 17.10. nachmittags: aufrecht ohne Zielen (Zustand 1) „Patrouille aktiv“ – das Paket hat dafür nur Vorwärts-Animationen -> Figur
+  ; dreht in Laufrichtung, Tempo = Fuß-Tempo von Bow_Patrol_Run (AshBogenTempoPatrouille); zielen/spannen (Zustand 2..4) -> zur Kamera
+  (bind bz (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)))
+  (bind zielt (and (>= bz 2) (<= bz 4)))
+  (bind lauf (select geduckt (Math|Float|Lerp cr0 cr1 f) (select zielt (Math|Float|Lerp st0 st1 f) (Variables|Ash|Bogen|GetAshBogenTempoPatrouille))))
   (bind tempo (* lauf (select (Variables|State|Interactions|GetShouldAiming) (Variables|Ash|Bogen|GetAshBogenZielAnteil) 1.0)))
-  ; Dreh-Schritte (AC_AshKampf DrehTick/DrehenBogen, ab DrehAb Grad) nur gesenkt im Stand und aufrecht; in Bewegung, beim Zielen/Spannen
-  ; und geduckt direkt zur Kamera (Abschluss-Prüfer 17.10.: sonst sah der Koop-Gast bis 60° falsche Blickrichtung, geduckt stand die Figur auf)
-  (bind steht (and (and (< (Math|Vector|VectorLength acc) 1.0)
-    (== (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1)) (not geduckt)))
+  ; geduckt hat das Paket Richtungs-Animationen (Mischraum rechnet die Richtung zur Kamera) -> geduckt wie beim Zielen zur Kamera
+  (bind zurKamera (or zielt geduckt))
   (if bogen
-    (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
-    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation (not steht) ${cm})
+    (Class|CharacterMovementComponent|SetOrientRotationtoMovement (not zurKamera) ${cm})
+    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation zurKamera ${cm})
     (Class|CharacterMovementComponent|SetRotationRate (Math|Rotator|MakeRotator 0.0 0.0 (select (> (Variables|Default|GetAshBogenDrehTempo) 0.0) (Variables|Default|GetAshBogenDrehTempo) 540.0)) ${cm})
     ; ESRPGs Zielwerte selbst auf das Mocap-Tempo stellen (sonst zieht ESRPG das Höchsttempo zurück zu 515/232)
     (Variables|Settings|Base|SetRunSpeed tempo)

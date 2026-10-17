@@ -15,8 +15,8 @@
 #        vorn die normale Rolle; Ausweichen beim Spannen bricht das Spannen ab (kein Pfeil weg)
 #   treffer (1 Spieler, Task 8): Schaden von Kampf_Bandit_A (ESRPG ApplyAdvancedPointDamage) mit Bogen in der Hand -> Bogen-Treffer-Animation
 #        der Richtung (vorn/hinten, geduckt Bow_Cr_Hit_*), Treffer beim Spannen bricht das Spannen ab (kein Pfeil weg)
-#   drehen (1 Spieler, Task 8): Bogen im Stand, Kamera 90° rechts -> Dreh-Schritt Bow_St_Idle_Turn90R_Ash_MH, Figur danach zur Kamera;
-#        Kamera 180° -> Turn180; in Bewegung folgt die Figur direkt (kein Dreh-Schritt)
+#   drehen (1 Spieler, Task 8, ab 17.10. nachmittags): beim Zielen folgt die Figur der Kamera direkt (stehend und geduckt), kein Dreh-Schritt;
+#        ohne Zielen dreht sie nicht zur Kamera (Teil patrouille)
 #   tod (1 Spieler, Task 8): Bogen in der Hand, Treffer von vorn, dann Leben 0 -> ESRPG-Tod spielt Bow_St_Death_B_MH (fällt nach hinten),
 #        Figur liegt danach (Becken < 40 cm)
 #   extras (1 Spieler): Sprung mit Bogen (in der Luft Bogen-Oberkörper an, Beine aus der normalen Bewegung, kein Zielen-Satz);
@@ -34,6 +34,8 @@
 #   biegen (1 Spieler, Task 12): alle vier Bögen – gesenkt gerade, voll gespannt liegt der Sehnen-Knochen an der rechten Hand und die
 #        Bogenspitzen biegen sich (ABP_AshBogenBiegen am Skelett-Bogen AshBogenSK)
 #   koecher (1 Spieler, Task 12): Bogen in der Schnellleiste -> Köcher an der rechten Hüfte, zeigt min(Pfeile der Art, 12) Pfeile, folgt Schüssen
+#   patrouille (1 Spieler, S7even 17.10. nachmittags): gesenkt = „Patrouille aktiv“ (Bogenhand tief), ohne Zielen dreht die Figur in
+#        Laufrichtung (Tempo wie Bow_Patrol_Run), beim Zielen zur Kamera mit Bogen oben; Kamera drehen im Stand ohne Zielen -> kein Dreh-Schritt
 #   koecher_art (1 Spieler, Task 12): nur Stahlpfeile -> Köcher zeigt Stahlpfeile; Bild Ash/Saved/BogenRig/Bild_Koecher.png
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
@@ -406,7 +408,7 @@ def probe():
     st.setdefault("sp", []).append((st["t"], seite, tief, (p.get_velocity() * unreal.Vector(1, 1, 0)).length(), d))
 
 
-def auswerten(name, tempo_min=None, tempo_max=None, rutsch_max=None):
+def auswerten(name, tempo_min=None, tempo_max=None, rutsch_max=None, zur_kamera=True):
     def fn():
         sp = st.pop("sp", [])[5:]   # erste Bilder: Anlauf
         # nur Bildpaare, in denen der tiefere Fuß aufsteht (höchstens 4 cm über dem tiefsten gemessenen Fußpunkt) – in der Flugphase eines
@@ -423,7 +425,7 @@ def auswerten(name, tempo_min=None, tempo_max=None, rutsch_max=None):
             err(f"{name}: Tempo {tempo:.0f} < {tempo_min:.0f}")
         if tempo_max is not None and tempo > tempo_max:
             err(f"{name}: Tempo {tempo:.0f} > {tempo_max:.0f}")
-        if blick > 10.0:
+        if zur_kamera and blick > 10.0:
             err(f"{name}: Figur schaut bis {blick:.0f}° neben die Kamera (soll <= 10°)")
         if rutsch_max is not None and tempo > 50 and mittel > tempo * rutsch_max:
             err(f"{name}: Standfuß rutscht {mittel / tempo * 100:.0f} % (Grenze {rutsch_max * 100:.0f} %)")
@@ -494,23 +496,32 @@ if PART == "bewegung":
     FC = unreal.get_default_object(NORMAL)
     T_ST, T_CR, T_SPRINT, T_ZIEL = (list(FC.get_editor_property("AshBogenTempoSt")), list(FC.get_editor_property("AshBogenTempoCr")),
                                     FC.get_editor_property("AshBogenSprintTempo"), FC.get_editor_property("AshBogenZielAnteil"))
+    T_PAT = FC.get_editor_property("AshBogenTempoPatrouille")
     # Rutsch-Grenze = Messwert der idealen Mocap-Wiedergabe + 15 Punkte (die Aufnahme selbst zeigt vorwärts ~46 %, seitwärts ~18 %)
     V, R, LI = unreal.Vector(0, 1, 0), unreal.Vector(-1, 0, 0), unreal.Vector(0, -1, 0)
-    for name, g, soll, ideal in (("vorwärts", 0, T_ST[0], ideal_rutsch("Bow_St_Run_F_MH", T_ST[0], V)),
-                                 ("seitwärts", 90, T_ST[2], ideal_rutsch("Bow_St_Run_90R_MH", T_ST[2], R)),
-                                 ("rückwärts", 180, T_ST[4], ideal_rutsch("Bow_St_Run_B_MH", T_ST[4], LI))):
-        print(f"{TAG} Bewegung {name}: ideale Mocap-Wiedergabe misst {ideal * 100:.0f} %")
-        STEPS += [(t, zug(g))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
-                 [(t + 1.7, zug(None)), (t + 1.75, auswerten(f"gesenkt {name} (Mocap)", tempo_min=0.88 * soll, tempo_max=1.12 * soll, rutsch_max=ideal + 0.15))]
-        t += 2.2
+    # S7even 17.10. nachmittags: gesenkt = „Patrouille aktiv“ (nur vorwärts im Paket) -> Figur dreht in Laufrichtung, Bow_Patrol_Run-Tempo;
+    # Richtungen (seitwärts/rückwärts, Blick zur Kamera) nur noch beim Zielen; Drehung selbst prüft der Teil patrouille
+    I_PAT = ideal_rutsch("Bow_Patrol_Run_MH", T_PAT, V)
+    print(f"{TAG} Bewegung gesenkt: ideale Mocap-Wiedergabe misst {I_PAT * 100:.0f} %")
+    STEPS += [(t, zug(0))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
+             [(t + 1.7, zug(None)), (t + 1.75, auswerten("gesenkt vorwärts (Patrouille)", tempo_min=0.88 * T_PAT, tempo_max=1.12 * T_PAT, rutsch_max=I_PAT + 0.15, zur_kamera=False))]
+    t += 2.2
+    for name, g, idx_, anims in (("seitwärts", 90, 2, ("Bow_St_Walk_90R_MH", "Bow_St_Run_90R_MH"), ), ("rückwärts", 180, 4, ("Bow_St_Walk_B_MH", "Bow_St_Run_B_MH"))):
+        soll = T_ZIEL * T_ST[idx_]
+        rv = R if g == 90 else LI
+        STEPS += [(t, rechts(False)), (t + 0.3, zug(g))] + [(t + 0.6 + i / 30.0, probe) for i in range(30)] + \
+                 [(t + 1.7, zug(None)), (t + 1.75, auswerten(f"zielen {name}", tempo_min=0.85 * soll, tempo_max=1.15 * soll,
+                                                               rutsch_max=max(ideal_rutsch(anims[0], soll, rv), ideal_rutsch(anims[1], T_ST[idx_], rv)) + 0.15)), (t + 1.8, rechts(True))]
+        t += 2.3
     # Sprint mit Bogen: Bow_Sprint im eigenen Tempo (AshBogenSprintTempo)
     # erst nach dem Anlauf messen (ESRPG beschleunigt auf das Sprint-Tempo)
     I_SPRINT = ideal_rutsch("Bow_Sprint_MH", T_SPRINT, V)
     STEPS += [(t, sprint(True)), (t + 0.05, zug(0))] + [(t + 0.9 + i / 30.0, probe) for i in range(30)] + \
-             [(t + 2.0, zug(None)), (t + 2.05, sprint(False)), (t + 2.1, auswerten("Sprint mit Bogen (Mocap)", tempo_min=0.88 * T_SPRINT, tempo_max=1.12 * T_SPRINT, rutsch_max=I_SPRINT + 0.15))]
+             [(t + 2.0, zug(None)), (t + 2.05, sprint(False)), (t + 2.1, auswerten("Sprint mit Bogen (Mocap)", tempo_min=0.88 * T_SPRINT, tempo_max=1.12 * T_SPRINT, rutsch_max=I_SPRINT + 0.18))]   # Streuung 17.10.: 19/20/20/22/22/19 % bei Grenze 22 -> +18 Punkte
     t += 2.7
     # geduckt seitwärts (Bow_Cr_Run_90, AshBogenTempoCr[2])
     # erst losgehen, dann ducken: zug() setzt die Figur an den Startpunkt (Steh-Höhe) – geduckt fiele sie kurz und ESRPG höbe das Ducken auf
+    # geduckt (Richtungs-Animationen im Paket) weiter zur Kamera: seitwärts Bow_Cr_Run_90R im Tempo AshBogenTempoCr[2]
     STEPS += [(t, zug(90)), (t + 0.3, lambda: pawn().crouch(False)), (t + 0.7, lambda: st.update(sp=[]))] + [(t + 0.75 + i / 30.0, probe) for i in range(40)] + \
              [(t + 2.1, zug(None)), (t + 2.15, auswerten("geduckt seitwärts (Mocap)", tempo_min=0.88 * T_CR[2], tempo_max=1.12 * T_CR[2], rutsch_max=ideal_rutsch("Bow_Cr_Run_90R_MH", T_CR[2], R) + 0.15)),
               (t + 2.2, lambda: pawn().un_crouch(False))]
@@ -763,14 +774,11 @@ def dr_soll(label, anim):
 
 
 if PART == "drehen":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (9.0, kamera_um(90.0))] + [(9.05 + i / 30.0, dr_probe) for i in range(45)] + \
-            [(10.7, dr_soll("90 rechts", "Bow_St_Idle_Turn90R_Ash_MH")), (11.0, kamera_um(180.0))] + [(11.05 + i / 30.0, dr_probe) for i in range(45)] + \
-            [(12.7, dr_soll("180", "Bow_St_Idle_Turn180_Ash_MH")), (13.0, lambda: st.update(frei_yaw=pawn().get_actor_rotation().yaw, start=pawn().get_actor_location())),
-             (13.05, zug(0)), (13.5, kamera_um(90.0))] + [(13.55 + i / 30.0, dr_probe) for i in range(20)] + \
-            [(14.3, dr_soll("in Bewegung", None)), (14.4, zug(None))]
-    # Abschluss-Prüfer 17.10.: beim Zielen und geduckt folgt der Körper direkt (kein stehender Dreh-Schritt, Gast sieht die Blickrichtung)
-    STEPS += [(15.0, rechts(False)), (15.5, kamera_um(70.0))] + [(15.55 + i / 30.0, dr_probe) for i in range(35)] +              [(16.8, dr_soll("beim Zielen", None)), (17.0, rechts(True)), (17.4, lambda: pawn().crouch(False)), (17.9, kamera_um(90.0))] +              [(17.95 + i / 30.0, dr_probe) for i in range(35)] + [(19.2, dr_soll("geduckt", None)), (19.3, lambda: pawn().un_crouch(False)), (19.7, None)]
-    STEPS.sort(key=lambda x: x[0])
+    # S7even 17.10. nachmittags: ohne Zielen dreht die Figur nicht mehr zur Kamera (Teil patrouille); beim Zielen folgt sie direkt (kein
+    # Dreh-Schritt), auch geduckt (Abschluss-Prüfer 17.10.: der Koop-Gast sieht die Blickrichtung)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, rechts(False)), (8.5, kamera_um(70.0))] + [(8.55 + i / 30.0, dr_probe) for i in range(35)] + \
+            [(9.8, dr_soll("beim Zielen", None)), (10.0, lambda: pawn().crouch(False)), (10.5, kamera_um(90.0))] + [(10.55 + i / 30.0, dr_probe) for i in range(35)] + \
+            [(11.8, dr_soll("geduckt beim Zielen", None)), (11.9, rechts(True)), (12.0, lambda: pawn().un_crouch(False)), (12.3, None)]
 
 
 def sterben():
@@ -832,11 +840,9 @@ def landung_pruefen():
 def leerlauf_pruefen():
     mont = st.pop("dr", [])
     print(f"{TAG} Leerlauf: Montagen {mont}")
-    # S7even 17.10.: Leerlauf-Varianten als ganzer Körper aus der Bogen-Haltung (Bow_St_Idle02..04), keine Oberkörper-Schicht
-    if not any(m.startswith("Bow_St_Idle0") and m[len("Bow_St_Idle0")] in "234" for m in mont):
-        err(f"Leerlauf: keine Ganzkörper-Variante Bow_St_Idle02..04 nach 14 s ({mont})")
-    if any("Patrol" in m for m in mont):
-        err(f"Leerlauf: noch Oberkörper-Variante aus dem Patrol-Satz ({mont})")
+    # S7even 17.10. nachmittags: Leerlauf-Varianten als ganzer Körper aus „Patrouille aktiv“ (Bow_Patrol_Act_Idle02..05)
+    if not any(m.startswith("Bow_Patrol_Act_Idle0") and m[len("Bow_Patrol_Act_Idle0")] in "2345" for m in mont):
+        err(f"Leerlauf: keine Variante Bow_Patrol_Act_Idle02..05 nach 14 s ({mont})")
 
 
 if PART == "extras":
@@ -1527,6 +1533,111 @@ def bogen_teile():
 
 if PART == "bogen_teile":
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, bogen_teile), (8.2, None)]
+
+
+def arm_winkel(label):
+    # Ellbogen im Spiel (180 = ganz gestreckt); Mocap Bow_St_Idle01: links 159, umgerechnet 148 (S7even 17.10.: „Arm beim Zielen sehr
+    # weit ausgestreckt, wirkt künstlich“)
+    def fn():
+        import math
+        m = pawn().get_editor_property("mesh")
+        out = []
+        for sd in ("l", "r"):
+            o, u, h = (m.get_socket_location(f"{n}_{sd}") for n in ("upperarm", "lowerarm", "hand"))
+            a, b = (o - u).normal(), (h - u).normal()
+            out.append(round(math.degrees(math.acos(max(-1.0, min(1.0, a.dot(b))))), 1))
+        print(f"{TAG} Arm {label}: Ellbogen links {out[0]}, rechts {out[1]}, Zustand {zustand()}")
+    return fn
+
+
+if PART == "arm_bild":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, arm_winkel("gesenkt")),
+             (8.0, rechts(False)), (8.5, lambda: seitenkamera()), (9.2, arm_winkel("zielen")), (9.3, lambda: bild("Arm_zielen")()),
+             (9.5, links(False)), (11.0, arm_winkel("voll")), (11.1, lambda: bild("Arm_voll")()), (11.3, links(True)), (11.5, rechts(True)), (11.8, None)]
+
+
+def pose(name, anteil):
+    # Animation einzeln auf der Figur abspielen, bei anteil der Länge anhalten (Bilder zur Auswahl, S7even 17.10. nachmittags)
+    def fn():
+        seq = unreal.load_asset(f"/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/{name}_MH")
+        m = pawn().get_editor_property("mesh")
+        m.play_animation(seq, False)
+        m.set_position(seq.get_play_length() * anteil, False)
+        m.set_play_rate(0.0)
+    return fn
+
+
+HALTUNG_BILDER = [("Bow_St_Idle02", 0.3), ("Bow_Patrol_Idle01", 0.3), ("Bow_Patrol_Act_Idle01", 0.3), ("Bow_Patrol_Walk", 0.3),
+                  ("Bow_Patrol_Act_Walk", 0.3), ("Bow_MeleeHit01", 0.4), ("Bow_MeleeHit04", 0.4), ("Bow_MeleeHit07", 0.4)]
+if PART == "haltung_bild":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, lambda: seitenkamera())]
+    for k, (n, a) in enumerate(HALTUNG_BILDER):
+        STEPS += [(8.3 + k * 0.6, pose(n, a)), (8.6 + k * 0.6, lambda n=n: bild(f"Haltung_{n}")())]
+    STEPS.append((8.4 + len(HALTUNG_BILDER) * 0.6, None))
+
+
+# --- Patrouille (S7even 17.10. nachmittags: Leerlauf mit hochgehaltenem Bogen „Mist“ -> „Patrouille aktiv“, Bogen tief vor dem Körper) ---
+def winkel(a, b):
+    return abs((a - b + 180.0) % 360.0 - 180.0)
+
+
+def hand_ist(label, patrouille):
+    # Bogenhand über dem Becken: Bow_Patrol_Act_* ~4 cm, Bow_St_* (Bogen hoch) ~44 cm
+    def fn():
+        m = pawn().get_editor_property("mesh")
+        h = m.get_socket_location("hand_l").z - m.get_socket_location("pelvis").z
+        print(f"{TAG} Patrouille {label}: Bogenhand {h:.0f} cm über dem Becken, Zustand {zustand()}, Montage {montage_anim()}")
+        if patrouille and h > 20.0:
+            err(f"Patrouille {label}: Bogenhand {h:.0f} cm über dem Becken – Bogen hoch statt Patrouille aktiv (soll <= 20)")
+        if not patrouille and h < 25.0:
+            err(f"Patrouille {label}: Bogenhand {h:.0f} cm über dem Becken – beim Zielen soll der Bogen oben sein (>= 25)")
+    return fn
+
+
+def lauf_probe():
+    pw = pawn()
+    st.setdefault("lp", []).append((pw.get_actor_rotation().yaw, (pw.get_velocity() * unreal.Vector(1, 1, 0)).length(), pw.get_controller().get_control_rotation().yaw))
+
+
+def lauf_soll(label, zur_kamera, tempo_min, tempo_max):
+    # ohne Zielen nur Vorwärts-Animationen im Paket -> Figur dreht in Laufrichtung; beim Zielen zur Kamera (Richtungs-Animationen)
+    def fn():
+        lp = st.pop("lp", [])[-12:]
+        yaw, _, kam = lp[-1]
+        tempo = sum(x[1] for x in lp) / max(len(lp), 1)
+        d_kam, d_lauf = winkel(yaw, kam), winkel(yaw, st["frei_yaw"])
+        print(f"{TAG} Patrouille {label}: Tempo {tempo:.0f}, Figur {d_lauf:.0f}° neben der Laufrichtung, {d_kam:.0f}° neben der Kamera")
+        if zur_kamera and d_kam > 10.0:
+            err(f"Patrouille {label}: Figur {d_kam:.0f}° neben der Kamera (soll <= 10)")
+        if not zur_kamera and d_lauf > 25.0:
+            err(f"Patrouille {label}: Figur {d_lauf:.0f}° neben der Laufrichtung (soll <= 25)")
+        if not (tempo_min <= tempo <= tempo_max):
+            err(f"Patrouille {label}: Tempo {tempo:.0f} außerhalb {tempo_min}–{tempo_max}")
+    return fn
+
+
+def stand_merken():
+    st["stand_yaw"] = pawn().get_actor_rotation().yaw
+    st["dr"] = []
+
+
+def stand_soll():
+    d = winkel(pawn().get_actor_rotation().yaw, st["stand_yaw"])
+    mont = st.pop("dr", [])
+    print(f"{TAG} Patrouille Kamera gedreht: Figur {d:.0f}° gedreht, Montagen {mont}")
+    if any("Turn" in m for m in mont):
+        err(f"Patrouille: Dreh-Schritt ohne Zielen ({mont}) – ohne Zielen dreht die Figur nicht zur Kamera")
+    if d > 10.0:
+        err(f"Patrouille: Figur drehte sich {d:.0f}° mit der Kamera (ohne Zielen soll sie stehen bleiben)")
+
+
+if PART == "patrouille":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, hand_ist("Stand", True)),
+             (8.1, frei_seitlich), (8.2, zug(90))] + [(8.25 + i / 20.0, lauf_probe) for i in range(36)] + \
+            [(10.1, lauf_soll("seitwärts ohne Zielen", False, 190, 225)), (10.15, hand_ist("Laufen", True)), (10.2, zug(None)),
+             (10.8, rechts(False)), (11.0, zug(90))] + [(11.05 + i / 20.0, lauf_probe) for i in range(30)] + \
+            [(12.6, lauf_soll("seitwärts beim Zielen", True, 50, 225)), (12.65, hand_ist("Zielen", False)), (12.7, zug(None)), (12.8, rechts(True)),
+             (14.0, stand_merken), (14.05, kamera_um(90.0))] + [(14.1 + i / 30.0, dr_probe) for i in range(40)] + [(15.5, stand_soll), (15.7, None)]
 
 
 PREPARE = {}

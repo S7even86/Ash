@@ -92,3 +92,11 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 - Köcher `Content/Ash/Items/Quiver/SM_AshKoecher` + `MI_AshKoecher` + `M_AshKoecher` (aus dem Third-Person-Archery-Projekt kopiert);
   Bauteile **AshKoecher** / **AshKoecherPfeile** an `BP_AshPlayerCharacter`, Sockel `AshHalter_R_Koecher` am Körper `SKM_MH_Ash_M_BodyMesh`.
 - `AC_AshBogen`: `BgKoecherRechnen` (Server), `BgKoecherZeigen` (jeder Rechner).
+
+## Patrouille aktiv ohne Zielen (17.10. nachmittags, S7even)
+
+- Neu umgerechnet: `Bow_Patrol_Idle01..14`, `Bow_Patrol_Walk`, `Bow_Patrol_Run`, `Bow_Patrol_Act_Walk`, `Bow_Patrol_Act_Idle01`,
+  `Bow_MeleeHit01..09` (Treffer-Reaktionen, noch nicht eingebaut) – `bogen_setup.py umrechnen2` (Liste `PATROUILLE`).
+- Mischraum `BS_AshBogen_Patrouille` (Kopie der Achsen von `BS_AshBogen_St`, jede Richtung vorwärts); `ABP_AshFigur` gesenkt aufrecht.
+- Leerlauf-Zeilen `Ash_Bogen_Leerlauf_1..4` = `Bow_Patrol_Act_Idle02..05`.
+- `BP_AshPlayerCharacter.AshBogenDrehen`: ohne Zielen aufrecht in Laufrichtung, Tempo `AshBogenTempoPatrouille`; `AC_AshKampf.DrehTick`: keine Bogen-Dreh-Schritte.
