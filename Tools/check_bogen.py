@@ -6,6 +6,9 @@
 #   bewegung (1 Spieler, Task 4): Bein-Varianten (AshBogenBeine 0 Bogen-Satz / 1 normale Bewegung / 2 Kampfhaltungs-Beine) gesenkt
 #        seitwärts + rückwärts: Tempo, Blick zur Kamera, Standfuß-Rutschen; zielen langsam (<= 210); geduckt: Schuss-Montage geduckt,
 #        geduckt sprinten ohne Bow_Sprint; Sprung/Sitzen: kein Spannen; Zielen beendet den Sprint
+#   koop_r1 (2 Spieler, ListenServer nur für den Lauf, Task 5): Gast zielt/spannt/schießt über die Server-Wege seines PlayerManagers
+#        (Python kann den Netz-Befehl nicht als Gast auslösen – Gedächtnis „Python-RPC-Falle“): Pfeil fliegt, Gast-Pfeil -1; Host sieht
+#        die Zielneigung des Gasts und der Gast die des Hosts; steckende Pfeile in beiden Welten an derselben Stelle (<= 5 cm)
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -483,6 +486,112 @@ if PART == "pfeile":
     STEPS = [(6.0, setup), (6.2, an_wand), (6.3, bruch(0.0)), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Iron", 6)),
              (8.0, an_wand), (8.2, rechts(False)), (8.8, links(False)), (10.2, zustand_ist("gespannt", 4, 0.99)), (10.3, links(True))] +             [(10.3 + 0.02 * i, flug_lesen) for i in range(1, 30)] + [(12.5, pfeile_pruefen), (12.8, None)]
 
+def welten():
+    return sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
+
+
+def gast_pc():
+    host = unreal.GameplayStatics.get_player_controller(welten()[0], 0)
+    return [x for x in unreal.GameplayStatics.get_all_actors_of_class(welten()[0], unreal.PlayerController) if x != host][0]
+
+
+def gast_mgr():
+    return [x for x in gast_pc().get_components_by_class(unreal.ActorComponent) if "PlayerManager" in x.get_class().get_name()][0]
+
+
+def gast_menge(row):
+    pc = gast_pc()
+    inv, hb = pc.call_method("GetInventoryContainer_BPI"), gast_mgr().get_editor_property("PlayerHotbar")
+    return sum(a for r, a, _ in slots(inv, 40) + slots(hb, 12) if r == row)
+
+
+def gast_start():
+    gp = gast_pc().get_controlled_pawn()
+    w = next(c for c in gp.get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater")
+    w.call_method("DebugGiveItem", ("Weapon_Bow", 1))
+    w.call_method("DebugGiveItem", ("Ammo_Arrow_Wood", 5))
+    pc, mgr = gast_pc(), gast_mgr()
+    inv, hb = pc.call_method("GetInventoryContainer_BPI"), mgr.get_editor_property("PlayerHotbar")
+    ir = [r for r, _, _ in slots(inv, 40)]
+    if "Weapon_Bow" not in [r for r, _, _ in slots(hb, 12)] and "Weapon_Bow" in ir:
+        hb.call_method("TryAddItemFromContainer", (inv, ir.index("Weapon_Bow"), True))
+    hr = [r for r, _, _ in slots(hb, 12)]
+    st["gslot"] = hr.index("Weapon_Bow")
+    mgr.call_method("TryToSelectHotbarSlot_Server", (st["gslot"],))
+    ort = SPOT_PLAYER + unreal.Vector(150.0, 0.0, 0.0)
+    gp.set_actor_location(ort, False, True)
+    rot = unreal.MathLibrary.find_look_at_rotation(ort, SPOT_WALL + unreal.Vector(150.0, 0.0, 0.0))
+    gp.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=rot.yaw), False)
+    gast_blick(0.0)()
+    st["g0"] = gast_menge("Ammo_Arrow_Wood")
+
+
+def gast_blick(neigung):
+    def fn():
+        ort = SPOT_PLAYER + unreal.Vector(150.0, 0.0, 0.0)
+        rot = unreal.MathLibrary.find_look_at_rotation(ort, SPOT_WALL + unreal.Vector(150.0, 0.0, 0.0))
+        r = unreal.Rotator(roll=0.0, pitch=neigung, yaw=rot.yaw)
+        unreal.GameplayStatics.get_player_controller(welten()[1], 0).set_control_rotation(r)   # eigenes Fenster des Gasts
+        gast_pc().set_control_rotation(r)                                                        # Server-Kopie (Python-RPC-Falle)
+    return fn
+
+
+def gast_taste(main, release):
+    def fn():
+        m = gast_mgr()
+        m.call_method("TryHotbarSlotMainInteraction_Server" if main else "TryHotbarSlotSubInteraction_Server", (release, st["gslot"]))
+    return fn
+
+
+def host_neigung(n):
+    def fn():
+        pawn().get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=n, yaw=pawn().get_controller().get_control_rotation().yaw))
+    return fn
+
+
+def neigungen_pruefen():
+    # Host-Welt: Gast-Figur; Gast-Welt: Host-Figur (Neigung über GetBaseAimRotation, repliziert)
+    gp = gast_pc().get_controlled_pawn()
+    g_auf_host = gp.get_base_aim_rotation().pitch
+    eigene = unreal.GameplayStatics.get_player_controller(welten()[1], 0).get_controlled_pawn()   # Gast-Figur im Gast-Fenster
+    hp_c = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(welten()[1], pawn().get_class()) if a != eigene), None)
+    h_auf_gast = hp_c.get_base_aim_rotation().pitch if hp_c else None
+    norm = lambda v: None if v is None else ((v + 180.0) % 360.0) - 180.0
+    print(f"{TAG} Koop Neigung: Gast auf dem Host {norm(g_auf_host):.1f} (soll -10), Host beim Gast {norm(h_auf_gast) if h_auf_gast is not None else None} (soll -15)")
+    if abs(norm(g_auf_host) + 10.0) > 3.0:
+        err(f"Host sieht die Zielneigung des Gasts nicht ({norm(g_auf_host):.1f})")
+    if h_auf_gast is None or abs(norm(h_auf_gast) + 15.0) > 3.0:
+        err(f"Gast sieht die Zielneigung des Hosts nicht ({h_auf_gast})")
+
+
+def koop_pfeile():
+    sw, cw = welten()[0], welten()[1]
+    item = unreal.load_asset(ITEM_C).generated_class()
+
+    def steckend(w):
+        out = []
+        for a in unreal.GameplayStatics.get_all_actors_of_class(w, item):
+            m = re.search(r'RowName="([^"]*)"', a.get_editor_property("ItemData").export_text())
+            if m and m.group(1).startswith("Ammo_Arrow") and (a.get_actor_location() - SPOT_WALL).length() < 500:
+                out.append(a.get_actor_location())
+        return sorted(out, key=lambda v: (round(v.x), round(v.y), round(v.z)))
+    s_, c_ = steckend(sw), steckend(cw)
+    used = st["g0"] - gast_menge("Ammo_Arrow_Wood")
+    print(f"{TAG} Koop: Gast-Pfeile verbraucht {used}, steckend Server {len(s_)}, Gast {len(c_)}, Zustand Gast {gast_pc().get_controlled_pawn().get_component_by_class(unreal.load_asset('/Game/Ash/Systems/Combat/AC_AshBogen').generated_class()).get_editor_property('Zustand')}")
+    if used != 1:
+        err(f"Gast: {used} Pfeile verbraucht, erwartet 1")
+    if not s_:
+        err("kein steckender Pfeil an der Wand (Server)")
+    if len(s_) != len(c_) or any((a - b).length() > 5.0 for a, b in zip(s_, c_)):
+        err(f"Gast sieht {len(c_)} steckende Pfeile statt {len(s_)} oder an anderer Stelle")
+
+
+if PART == "koop_r1":
+    PREPARE["koop_r1"] = wand
+    STEPS = [(7.0, setup), (7.2, an_wand), (7.4, bruch(0.0)), (7.6, gast_start), (9.0, host_neigung(-15.0)), (9.1, gast_blick(-10.0)),
+             (10.0, neigungen_pruefen), (10.1, gast_blick(0.0)), (10.2, gast_taste(False, False)), (10.8, gast_taste(True, False)),
+             (12.2, gast_blick(0.0)), (12.3, gast_taste(True, True)), (14.5, koop_pfeile), (14.8, None)]
+
 
 def tick(dt):
     if not les.is_in_play_in_editor() and st["i"] == 0 and st["t"] == 0.0:
@@ -512,7 +621,7 @@ def tick(dt):
 cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
 SEC = ("Editor", "LevelEditor", "PlayIn")
 st["before"] = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
-cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 1})))
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART.startswith("koop") else {"PlayNumberOfClients": 1})))
 # Grafik leicht (Muster check_gasp_bewegung.py, Abstürze E_OUTOFMEMORY 16.10.)
 LEICHT = {"r.ScreenPercentage": 50, "r.TSR.History.ScreenPercentage": 100, "r.Shadow.Virtual.Enable": 0,
           "r.DynamicGlobalIlluminationMethod": 0, "r.ReflectionMethod": 0}
