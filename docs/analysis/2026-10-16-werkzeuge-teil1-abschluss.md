@@ -63,3 +63,36 @@ Final: minor (deferred): HaeutenDauer ignoriert PlayRate der Zeile
 Final: minor (deferred): Funken/Messer-Multicast nur mit einem Spieler geprüft (Koop offen)
 Final: minor (deferred): Bogen-Teil von halter_werkzeug_bew alt-rot (nicht aus diesem Plan)
 Task 8: complete (Gesamtprüfung opus, Critical 1 + Important 2/5 behoben, Handtest-Seite 9QQ1uR5Y7h6btXQtmgnrC1, Anleitung §45)
+
+## Nachtrag 16.10. nachmittags – Griffe, Stiele, linke Hand, Handtest
+
+### Gebaut
+- Griffe selbst eingestellt: Sockel am Körper (Knochen `hand_r`), Werkzeug `Tools/griff_sockel.py` (`anlegen`, `liste`, `uebernehmen`, `zusammenlegen`, `links`, `links_stiel`, `haeuten_anlegen`). Commits fde7f92a0, a06c1ca82, 47c672962, b0554236b.
+- Halten-Griff: eigene Sockel für die beidhändigen Schleifen, das Bauteil schaltet beim Halten um (GriffOptik). a06c1ca82.
+- Gleich lange Stiele: alle Beile 83 cm, alle Spitzhacken 88 cm mit 1,25-fach dickerem Stiel, der Kopf bleibt (`Tools/werkzeug_stiele.py`). Kupfer-, Eisen- und Stahlmesser haben einen 0,6-fach dünneren Griff (`messer_griff`). c8c87e3c3, 51165f3d9, 65b6074cb.
+- Namen englisch: `AshGrip_Hatchet` / `_Hold`, `AshGrip_Pickaxe` / `_Hold`, `AshGrip_Knife` (Kupfer, Eisen, Stahl), `AshGrip_StoneKnife`, `AshGrip_Skinning`, `AshLeftHand_*`, Modelle `SM_Ash<Werkzeug>_Handle`. 9516d567d.
+- Linke Hand am Stiel: zweite Two-Bone-IK `hand_l` in `ABP_AshFigur`, gesteuert von `AC_AshWerkzeug.LinksOptik`. Sie greift nur in der Zweihand-Halte-Pose der Spitzhacke und in den Halten-Schleifen, nicht bei Hieben. 796f3ac87, ed695cdcd, b3e59a967.
+- Halten-Schleife sperrt Laufen und Drehen (`SperreOptik`), auch während eines Werkzeug-Hiebs. Loslaufen bricht die End-Animation ab. 7c1bd5b6d, c178355a1.
+- Häuten: Messer erscheint und verschwindet an den Marken `AN_AshKnifeShow` / `AN_AshKnifeHide`, von S7even platziert, dazu eigener Griff `AshGrip_Skinning`. 0214f2876, 1b492c03b.
+- Bodenmodelle und Test-Tisch zeigen die neuen Stiel- und Griff-Modelle (`apply_meshes.py --nur-drop`).
+- Handtest-Nachbesserung: Klick = Hieb beim Loslassen, Halten = gleich die Schleife; Blick nach unten oder auf dem Stumpf/Stein stehen = tiefer Hieb (`IstRohstoff`); Ausweichen bricht Werkzeug-Hiebe sofort ab (`add_dodge.mjs` WZHAND); Kamera-Stoß 0,8. ebbba2373, 22bc24329, a30950a19.
+- Tiefer Hieb trifft niedrige Ziele: eigene Treffer-Marke `AN_AshToolTrace` in allen Werkzeug-Animationen; beim tiefen Hieb fliegt ESRPGs Schlag-Kasten ab 50 cm unter der Kapselmitte schräg nach unten. 3efc146bd, 92ddc68ca.
+- Prüfseite um Gruppe „Neu am 16.10.“ erweitert, Handtest ausgewertet (alle Punkte passen nach der Nachbesserung). Alles bis 92ddc68ca gepusht.
+
+### Entscheidungen (S7even)
+- Nur zwei Griff-Sockel je Werkzeugart (normal + Halten), weil die Stiele jetzt gleich lang sind.
+- Feineinstellung der linken Hand erst nach dem Slice.
+- In der Abbau-Schleife bleibt die linke Hand fest am Stiel (kein Rutschen wie in der Original-Animation).
+- Sockel- und Modellnamen der Werkzeuge englisch.
+
+### Gelernt / Fehler
+- Ein voller Lauf von `add_dodge.mjs` baut den Ereignis-Graphen neu und verliert dabei „Run on Server“. Nur mit `--only <Funktionen>` laufen lassen, sonst danach `ash_rpc.mjs` für alle Server-Ereignisse.
+- ESRPGs `TraceDealDamage` ist ein Ereignis ohne Rückgabe und lässt sich nicht vorschalten; ein leeres Override-Ereignis hätte alle Treffer abgeschaltet (sofort entfernt). Lösung über eigene Marke.
+- Werkzeug-Hiebe setzen bei ESRPG `UpperBody`, nicht `IsAttacking`.
+- Ein Schreib-Skript auf eine CSV mit `csv.DictWriter` hatte `ash_meshes.csv` abgeschnitten (sofort aus HEAD zurückgeholt). Zeilenweise ändern.
+- Persona-Vorschau-Modelle lassen sich per Python nicht anhängen, das macht S7even selbst.
+
+### Offen
+- Linke Hand fein einstellen (nach dem Slice): Sockel `AshLeftHand_*` schieben oder die Hand per Control Rig in der Animation setzen, danach `griff_sockel.py links --neu`.
+- Koop mit zwei Spielern: Bewegungssperre, Häute-Marken und tiefer Treffer nicht im Zwei-Fenster-Test geprüft.
+- Liegende Stämme mit dem tiefen Hieb: prüft der Ressourcen-Chat in „Bäume fällen“.
