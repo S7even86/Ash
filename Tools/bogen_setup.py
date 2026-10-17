@@ -6,6 +6,7 @@
 #   pruefen2  Runde-2-Kopien: Wurzelweg/Becken je Animation, Force Root Lock für Schleifen auf der Stelle (Leerlauf, Betäubung-Schleife)
 #   ausweichen Bogen-Ausweichen (Task 8): Kopien Bow_St/Cr_Dodge_B/L/R_Ash_MH mit eingerechnetem Wurzelweg (Original: Becken pendelt
 #             nur auf der Stelle) + Zeilen Ash_Bogen_Ausweichen_<St|Cr>_<B|L|R> (Vorlage Ash_Dodge_Roll)
+#   treffer   Zeilen Ash_Bogen_Treffer_<St|Cr>_<F|B|L|R> (Vorlage Ash_HitReact_F, Kanal wie dort) + Listen BogenTreffer/BogenTrefferCr an der Figur
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -185,6 +186,36 @@ if PART == "ausweichen":
     unreal.BlueprintEditorLibrary.compile_blueprint(dbp)
     dbp.modify()
     print(TAG, "AC_AshDodge Bogen-Zeilen", eal.save_loaded_asset(dbp, only_if_is_dirty=False), [str(x.row_name) for x in dcdo.get_editor_property("BogenAnims")][:4])
+
+if PART == "treffer":
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    vorlage = next(r for r in rows if r[0] == "Ash_HitReact_F")
+    QUELLE = {"St": "Bow_St_Hit_Ligjt_{d}_MH", "Cr": "Bow_Cr_Hit_{d}_MH"}
+    for h in ("St", "Cr"):
+        for d in "FBLR":
+            anim = QUELLE[h].format(d=d)
+            zeile = f"Ash_Bogen_Treffer_{h}_{d}"
+            r = [zeile] + list(vorlage[1:])
+            r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+            r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{MH}/{anim}.{anim}'\"", r[2])
+            if zeile in namen:
+                rows[namen.index(zeile)] = r
+            else:
+                rows.append(r)
+                namen.append(zeile)
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    fig = unreal.load_asset(FIGUR)
+    fcdo = unreal.get_default_object(fig.generated_class())
+    for var, h in (("BogenTreffer", "St"), ("BogenTrefferCr", "Cr")):
+        fcdo.set_editor_property(var, [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Treffer_{h}_{d}") for d in "FBLR"])   # 0 F 1 B 2 L 3 R
+    unreal.BlueprintEditorLibrary.compile_blueprint(fig)
+    fig.modify()
+    print(TAG, "treffer", eal.save_loaded_asset(fig, only_if_is_dirty=False), [str(x.row_name) for x in fcdo.get_editor_property("BogenTreffer")])
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary

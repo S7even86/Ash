@@ -13,6 +13,8 @@
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   ausweichen (1 Spieler, Task 8): mit Bogen hinten/links/rechts -> Bogen-Ausweichen (Bow_St_Dodge_*_Ash_MH, Weg >= 120 cm in die Richtung),
 #        vorn die normale Rolle; Ausweichen beim Spannen bricht das Spannen ab (kein Pfeil weg)
+#   treffer (1 Spieler, Task 8): Schaden von Kampf_Bandit_A (ESRPG ApplyAdvancedPointDamage) mit Bogen in der Hand -> Bogen-Treffer-Animation
+#        der Richtung (vorn/hinten, geduckt Bow_Cr_Hit_*), Treffer beim Spannen bricht das Spannen ab (kein Pfeil weg)
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
 # Ruling Task 2/3: mehrere Plan-Teile laufen in einem Play-Lauf (Grafikspeicher, Gedächtnis „Keine Nacht-Play-Ketten“).
@@ -605,12 +607,66 @@ def an_platz():
 if PART == "ausweichen":
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 5))]
     t = 8.0
-    for name, x, y, soll, bogen in (("zurück", 0.0, -1.0, 180.0, True), ("links", -1.0, 0.0, -90.0, True), ("rechts", 1.0, 0.0, 90.0, True), ("vorn", 0.0, 1.0, 0.0, False)):
-        STEPS += [(t, an_platz), (t + 0.3, ausweichen(name, x, y, soll))] + [(t + 0.35 + i / 30.0, aw_probe) for i in range(40)] + [(t + 1.8, aw_soll(bogen))]
+    for name, x, y, soll, mit_bogen in (("zurück", 0.0, -1.0, 180.0, True), ("links", -1.0, 0.0, -90.0, True), ("rechts", 1.0, 0.0, 90.0, True), ("vorn", 0.0, 1.0, 0.0, False)):
+        STEPS += [(t, an_platz), (t + 0.3, ausweichen(name, x, y, soll))] + [(t + 0.35 + i / 30.0, aw_probe) for i in range(40)] + [(t + 1.8, aw_soll(mit_bogen))]
         t += 2.3
     STEPS += [(t, an_platz), (t + 0.3, rechts(False)), (t + 0.6, merken("aw0")), (t + 0.7, links(False)), (t + 1.2, zustand_ist("spannen vor dem Ausweichen", 3)),
               (t + 1.3, ausweichen("beim Spannen", 0.0, -1.0, 180.0)), (t + 1.8, lambda: zustand()[0] in (3, 4) and err(f"Spannen läuft nach dem Ausweichen weiter {zustand()}")),
               (t + 1.9, links(True)), (t + 2.3, verbraucht("Ausweichen beim Spannen", "aw0", 0, 0, 0)), (t + 2.4, rechts(True)), (t + 2.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+def _lib():
+    return unreal.get_default_object(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSystemLibrary").generated_class())
+
+
+def _bpl(name, *args):
+    try:
+        return _lib().call_method(name, args + (world(),))
+    except TypeError:
+        return _lib().call_method(name, (world(),) + args)
+
+
+def treffer_von(label, hinten=False):
+    # Angreifer 150 cm vor (bzw. hinter) die Figur stellen und 10 Schaden über ESRPGs Schadensweg zufügen
+    def fn():
+        p = pawn()
+        b = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if a.get_actor_label() == "Kampf_Bandit_A")
+        rot = p.get_actor_rotation()
+        vor = unreal.MathLibrary.get_forward_vector(rot)
+        b.set_actor_location(p.get_actor_location() + vor * (-150.0 if hinten else 150.0), False, True)
+        typ = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee").generated_class()
+        data = _bpl("MakeCommonDamageData", 10.0, typ, False)
+        data = data[-1] if isinstance(data, tuple) else data
+        _bpl("ApplyAdvancedPointDamage", p, data, b.get_actor_location(), unreal.HitResult(), None, b)
+        st["tr"] = {"label": label, "montage": []}
+    return fn
+
+
+def tr_probe():
+    if "tr" in st:
+        m = montage_anim()
+        if m and (not st["tr"]["montage"] or st["tr"]["montage"][-1] != m):
+            st["tr"]["montage"].append(m)
+
+
+def tr_soll(anim):
+    def fn():
+        r = st.pop("tr", {"label": "?", "montage": []})
+        print(f"{TAG} Treffer {r['label']}: Montagen {r['montage']}, Zustand {zustand()}")
+        if anim not in r["montage"]:
+            err(f"Treffer {r['label']}: {anim} lief nicht ({r['montage']})")
+    return fn
+
+
+if PART == "treffer":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 5)), (8.0, rechts(False)), (8.3, merken("tr0")),
+             (8.4, links(False)), (9.0, zustand_ist("spannen vor dem Treffer", 3)), (9.1, treffer_von("vorn beim Spannen"))] + \
+            [(9.12 + i / 30.0, tr_probe) for i in range(30)] + [(10.2, tr_soll("Bow_St_Hit_Ligjt_F_MH")),
+             (10.25, lambda: zustand()[0] in (3, 4) and err(f"Spannen läuft nach dem Treffer weiter {zustand()}")), (10.3, links(True)),
+             (10.6, verbraucht("Treffer beim Spannen", "tr0", 0, 0, 0)), (10.7, rechts(True)),
+             (12.8, treffer_von("hinten", hinten=True))] + [(12.82 + i / 30.0, tr_probe) for i in range(30)] + [(13.9, tr_soll("Bow_St_Hit_Ligjt_B_MH")),
+             (14.0, lambda: pawn().crouch(False)), (16.6, treffer_von("geduckt vorn"))] + [(16.62 + i / 30.0, tr_probe) for i in range(30)] + \
+            [(17.7, tr_soll("Bow_Cr_Hit_F_MH")), (17.8, lambda: pawn().un_crouch(False)), (18.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
 

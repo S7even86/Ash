@@ -141,16 +141,26 @@ await ensureVars(CH, [["HitReactF", { refPath: "/Script/Engine.DataTableRowHandl
   // Abgleich Tutorials 03.10. (Stunlock): innerhalb HitReactCooldown nach einer Reaktion keine neue; HitReactNone bleibt leer
   ["HitReactCooldown", "float", combat], ["LastHitReact", "float", combat], ["HitReactNone", { refPath: "/Script/Engine.DataTableRowHandle" }, combat]]);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
+await ensureVars(CH, [["BogenTreffer", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }], ["BogenTrefferCr", { refPath: "/Script/Engine.DataTableRowHandle" }, { container: "ARRAY", category: "Ash|Combat" }]]);   // Bogen-Kapitel 17.10.
 await writeFn(CH, "AshSetHitReaction", [["Causer", { class: "/Script/Engine.Actor" }]], `(fn AshSetHitReaction (Causer)
   ; vorn < 45 Grad, hinten > 135 Grad, sonst links/rechts nach der Seite des Angreifers; ohne Angreifer: vorn
+  ; Bogen-Kapitel 17.10.: Bogen in der Hand -> Bogen-Treffer (BogenTreffer/BogenTrefferCr: Ash_Bogen_Treffer_<St|Cr>_<F|B|L|R>),
+  ; und ein Treffer bricht das Spannen ab (nichts verbraucht)
   (bind angle (CallFunction|AshAngleTo :Other Causer))
+  (bind bk (Variables|Default|GetAshBogen))
+  (bind bogen (>= (Class|ACAshBogen|GetZustand :self bk) 1))
+  (bind cr (Movement|IsCrouching :self (Variables|Character|GetCharacterMovement)))
+  (if (>= (Class|ACAshBogen|GetZustand :self bk) 3)
+    (Class|ACAshBogen|BgAbbrechen :self bk))
   (Utilities|IsValid Causer
     (:"Is Valid"
       (bind side (Math|Vector|DotProduct (Transformation|GetActorRightVector) (- (Transformation|GetActorLocation :self Causer) (Transformation|GetActorLocation))))
-      (bind row (select (< angle 45.0) ${C("HitReactF")} (select (> angle 135.0) ${C("HitReactB")} (select (> side 0.0) ${C("HitReactR")} ${C("HitReactL")}))))
+      (bind w (select (< angle 45.0) 0 (select (> angle 135.0) 1 (select (> side 0.0) 3 2))))
+      (bind row (select bogen (select cr (Utilities|Array|Get(acopy) ${C("BogenTrefferCr")} w) (Utilities|Array|Get(acopy) ${C("BogenTreffer")} w))
+        (select (== w 0) ${C("HitReactF")} (select (== w 1) ${C("HitReactB")} (select (== w 3) ${C("HitReactR")} ${C("HitReactL")})))))
       (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) row))
     (:"Is Not Valid"
-      (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) ${C("HitReactF")}))))`);
+      (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (select bogen (Utilities|Array|Get(acopy) ${C("BogenTreffer")} 0) ${C("HitReactF")})))))`);
 await call("compile_blueprint", { blueprint: { refPath: CH }, warnings_as_errors: false });
 // Kampf 14.10.: Tools/add_kampf.mjs block hängt in CheckBlocking hinter AshStagger den Parade-Haken AshPariert ein (Konter-Fenster).
 // Nach jedem Lauf dieses Skripts danach `node Tools/add_kampf.mjs block` laufen lassen, sonst fehlt der Konter.
