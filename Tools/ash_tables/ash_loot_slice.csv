@@ -1,7 +1,7 @@
 row,items
 Ash_Tree_Spruce_Hit,
 Ash_Tree_Spruce_Destruct,
-Ash_Tree_Spruce_DestructTop,Ash_Stick:1:2-3;Component_Fiber:0.5:1-2
+Ash_Tree_Spruce_DestructTop,Ash_Stick:1:2-3;Component_Fiber:0.5:1-2;Ash_Resin:0.3:1-2
 Ash_Tree_Spruce_FullDestruct,Component_Wood:1:2-4
 Ash_Tree_Oak_Hit,
 Ash_Tree_Oak_Destruct,
@@ -20,7 +20,7 @@ Ash_Debug_Kleidung,Ash_Cloth_Linen_Body:1:1-1;Ash_Cloth_Linen_Legs:1:1-1;Ash_Clo
 Ash_Mine_Stone_Stage,Component_Stone:1:4-7;Component_Flint:0.4:1-2
 Ash_Bush,Ash_Stick:1:2-4;Component_Fiber:0.6:1-2
 Ash_GrassTuft,Component_Fiber:1:2-3
-Ash_Reed,Component_Fiber:1:2-4
+Ash_Reed,Component_Fiber:1:2-4;Ash_Straw:0.5:1-2
 Ash_Debug_Wasser,Component_Jar:1:5-5;Usable_WaterJar:1:2-2;Ash_Waterskin:1:1-1;Ash_ClayJug:1:1-1;Ash_ClayJug_Raw:1:1-1
 Ash_Debug_Roh_Holz,Component_Wood:1:50-50;Component_Plank:1:30-30;Ash_Wood_Oak:1:30-30;Ash_Stick:1:30-30;Component_Fiber:1:50-50;Ash_Straw:1:30-30;Ash_Wood_Ash:1:20-20;Ash_Handle_Wood:1:5-5;Ash_Handle_Oak:1:5-5;Ash_Handle_Ash:1:5-5
 Ash_Debug_Roh_Stein,Component_Stone:1:50-50;Component_Flint:1:30-30;Component_Clay:1:30-30;Component_Coal:1:30-30;Component_Sulfur:1:10-10
@@ -39,5 +39,15 @@ Ash_Tree_Beech_FullDestruct,Ash_Wood_Oak:1:2-3
 Ash_Tree_Beech_Stueck,Ash_Wood_Oak:1:2-3
 Ash_Branch,Ash_Stick:1:1-2
 Ash_Deadwood_Hit,
-Ash_Deadwood_Stueck,Component_Wood:1:2-3
+Ash_Deadwood_Stueck,Component_Wood:1:2-3;Ash_Resin:0.15:1-1
 Ash_Debug_Holzarten,Component_Wood:1:1-1;Ash_Wood_Oak:1:1-1;Ash_Wood_Ash:1:1-1
+Ash_Herb_Aconite,Ash_Herb_Aconite:1:1-2
+Ash_Berries_Blueberry,Ash_Berries_Blueberry:1:3-6;Component_Fiber:0.3:1-1
+Ash_Berries_Raspberry,Ash_Berries_Raspberry:1:3-5;Component_Fiber:0.5:1-2
+Ash_Mushroom_Porcini,Ash_Mushroom_Porcini:1:1-2
+Ash_Mushroom_Honey,Ash_Mushroom_Honey:1:2-4
+Ash_Mushroom_FlyAgaric,Ash_Mushroom_FlyAgaric:1:1-1
+Ash_Flax,Ash_Flax:1:2-3;Component_Fiber:0.5:1-1
+Ash_Hemp,Ash_Hemp:1:2-4;Component_Fiber:0.5:1-2
+Ash_Bush_Dead,Ash_Stick:1:3-5
+Ash_Debug_Pflanzen,Ash_Resin:1:10-10;Ash_Herb_Aconite:1:10-10;Ash_Berries:1:10-10;Ash_Berries_Blueberry:1:10-10;Ash_Berries_Raspberry:1:10-10;Ash_Mushroom_Porcini:1:10-10;Ash_Mushroom_Honey:1:10-10;Ash_Mushroom_FlyAgaric:1:10-10;Ash_Flax:1:20-20;Ash_Hemp:1:20-20;Ash_PlantString:1:10-10

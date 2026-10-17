@@ -116,3 +116,28 @@ Vorauswahl von Claude übernommen (Seite https://claude.ai/artifact/Ya67CSBYWgpH
 Eisenhut 91, 100 (violett) · Moos 162, 168 · Pilze 176, 174 (essbar), 172 (Fliegenpilz) · Faser-Gras 186, 183, 191 · Schilf 197, 205 · Flachs 281/282, 285/286 ·
 Hanf 288–291 · Farn 159, 160 · Beeren alle drei. **Brennnessel = Medieval_Environment `SM_Plant_05` + `SM_Plant_05_Var01`** (S7even, ohne Kartennummer),
 im Paket als „Ferns_Nettles“ verteilt, liegt nur im Lager (`/Game/Vendor/Medieval_Environment/Real_Landscape/Default/Meshes/Plants`) → beim Einbau nach Ash `/Game/Vendor/` holen; Megaplants Stinging Nettle erst nach dem Slice.
+
+## 8. Einbau Teil 1 – ohne Editor (17.10., S7even: „Ja, aber ohne Editor“)
+
+**Eingetragen, noch nicht eingespielt** (die Tabellen kommen erst mit den apply-Skripten im Editor in die ESRPG-Datentabellen; dann auch `docs/esrpg-changes.md`):
+
+| Tabelle | Neu / geändert |
+|---|---|
+| `ash_items_slice.csv` | **Harz** `Ash_Resin` · **Eisenhut** `Ash_Herb_Aconite` · `Ash_Berries` heißt jetzt **Brombeeren** und verdirbt zu `Ash_Berries_Spoiled` statt zur fauligen Banane · **Heidelbeeren** `Ash_Berries_Blueberry` · **Himbeeren** `Ash_Berries_Raspberry` · Verdorbene Beeren · **Steinpilz** `Ash_Mushroom_Porcini` und **Hallimasch** `Ash_Mushroom_Honey` (essbar, verderben in 15 min) · **Fliegenpilz** `Ash_Mushroom_FlyAgaric` (nicht essbar, Zutat für später) · Verdorbene Pilze · **Flachs** `Ash_Flax` · **Hanf** `Ash_Hemp` · **Pflanzenschnur** `Ash_PlantString` |
+| `ash_loot_slice.csv` | Fichte gefällt (`Ash_Tree_Spruce_DestructTop`) + 30 % Harz 1–2 · Totholz-Stück + 15 % Harz 1 · Schilf + 50 % Stroh 1–2 · neue Zeilen je Sammelpflanze (Eisenhut 1–2, Heidelbeeren 3–6, Himbeeren 3–5, Steinpilz 1–2, Hallimasch 2–4, Fliegenpilz 1, Flachs 2–3, Hanf 2–4, Reisig-Busch `Ash_Bush_Dead` Stöcke 3–5) · Prüfkiste `Ash_Debug_Pflanzen` |
+| `ash_recipes_slice.csv` + `ash_recipe_info.csv` | Werkbank: Leinen aus 2 Flachs (statt 3 Fasern) · Pflanzenschnur aus 2 Hanf oder 3 Flachs (Ersatz-Bogensehne; ob Bögen sie annehmen, entscheidet der Waffen-Chat) |
+
+**Platzhalter bis Schritt 4 (eigene Symbole):** Beeren und Pilze zeigen das Paprika-Symbol, Harz das Zucker-Symbol, Eisenhut/Fliegenpilz die
+blauen/roten Blumen, Flachs/Hanf/Schnur das Faser-Symbol; Boden-Modelle von der ESRPG-Vorlage. Fliegenpilz-Gift beim Essen und Gift-Wirkung
+gibt es noch nicht (kein Gift-Zustand in ESRPG) → mit den Tränken. Farn bleibt Deko (kein Sammelobjekt).
+
+**Bauskript für den Editor:** `Tools/pflanzen_setup.py` (noch nie gelaufen) legt je Pflanze Ernte-Blueprint, Tausch-Teil und Foliage-Typ an,
+23 Einträge: Schafgarbe/Brennnessel/Moos je 2 Modelle (die heutigen bekommen das gewählte Modell), Eisenhut 2 (violett eingefärbte Kopien),
+Heidelbeere, Himbeere, 3 Pilze (verkleinerte Kopien, ca. 13–20 cm), Flachs 2 (mit abgeerntetem Modell), Hanf 4, Reisig-Busch, Faser-Gras C
+(Weizengras), Schilf D/E (Riesenschilf); `pruefen` liest alles gegen. Heidelbeere/Himbeere nehmen Variante 08 wie die Brombeere – im Editor ansehen.
+
+**Reihenfolge im Editor (Teil 2, braucht Absprache mit dem Waffen-Chat):**
+1. Ash schließen, im Lager `lager_deps.py`/`lager_migrate.py` für PN_MeadowFlowers, Mushrooms, PN_giantReed und Medieval_Environment-Pflanzen (nur die Brennnessel) → Ash `/Game/Vendor/`, Herkunft in `lager-lizenzen.md`.
+2. Ash öffnen: `apply_items.py` (die 12 neuen Zeilen + `Ash_Berries`), `apply_loot.py`, `apply_recipes.py` (3 Rezepte), `apply_crafting_lists.py`; `docs/esrpg-changes.md` nachtragen.
+3. `pflanzen_setup.py bauen`, dann `pruefen`; Eisenhut-Farbe ansehen.
+4. Im Bereich „Wald“ von `L_AshTests` je Pflanze ein paar malen (S7even speichert die Karte), Play-Prüfung sammeln/essen/verderben/nachwachsen, Harz beim Fichtefällen.

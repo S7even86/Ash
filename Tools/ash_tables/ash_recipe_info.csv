@@ -417,3 +417,6 @@ Ash_Recipe_Build_Stone_Stairs,2,Holz,2,Beruf,10.0,Einfach,Workbench,g06
 Ash_Recipe_Build_Stone_Roof,2,Holz,2,Beruf,10.0,Einfach,Workbench,g06
 Ash_Recipe_Build_Stone_RoofWall,2,Holz,2,Beruf,10.0,Einfach,Workbench,g06
 Ash_Recipe_Build_Stone_TopRoof,2,Holz,2,Beruf,10.0,Einfach,Workbench,g06
+Ash_Recipe_Linen_Flax,1,,0,Start,0.0,Einfach,Workbench,g03
+Ash_Recipe_PlantString,1,,0,Start,0.0,Einfach,Workbench,g03
+Ash_Recipe_PlantString_Flax,1,,0,Start,0.0,Einfach,Workbench,g03

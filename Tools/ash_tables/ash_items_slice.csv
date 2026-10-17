@@ -4,7 +4,7 @@ Ash_Ore_Copper,Component_IronOre,Kupfererz,Grünlich angelaufenes Erz. Wird im O
 Ash_Herb_Yarrow,Component_BlueFlowers,Schafgarbe,Heilkraut mit weißen Dolden. Stillt Blutungen.,T_Icon_BlueFlowers,50,0.05,,,,,,,
 Ash_Herb_Nettle,Component_RedFlowers,Brennnessel,"Brennt auf der Haut, stärkt aber den Körper. Ihre Fasern lassen sich verspinnen.",T_Icon_RedFlowers,50,0.05,,,,,,,
 Ash_Herb_Moss,Component_Fiber,Moos,Weiches Waldmoos. Saugt Blut und Wasser auf.,T_Icon_PalmLeaf,50,0.05,,,,,,,
-Ash_Berries,Usable_Banana,Waldbeeren,Süße Beeren vom Waldrand. Stillen den Hunger ein wenig und verderben schnell.,T_Icon_Pepper,20,0.05,,true,600,Usable_Spoiledbanana,,,
+Ash_Berries,Usable_Banana,Brombeeren,Süße Brombeeren vom Waldrand. Stillen den Hunger ein wenig und verderben schnell.,T_Icon_Pepper,20,0.05,,true,600,Ash_Berries_Spoiled,,,
 Ash_Fur,Component_Cloth,Fell,"Dichtes Tierfell. Wärmt, muss für Leder aber gegerbt werden.",T_Icon_Carpet_003,20,0.6,,,,,,,
 Ash_Sinew,Component_Fiber,Sehne,Zähe Tiersehne. Für Bogensehnen und Bindungen.,T_Icon_Fiber,50,0.05,,,,,,,
 Ash_Bone,Component_Stone,Knochen,Tierknochen. Material für Messer und Werkzeuge.,T_Icon_Bones,50,0.2,,,,,,,
@@ -91,3 +91,15 @@ Ash_Build_QuenchTrough,Building_Campfire,Löschtrog,Zuber mit Wasser zum Abschre
 Ash_Build_Bellows,Building_Campfire,Blasebalg,Facht das Feuer an. Neben dem Amboss: Stahl-Stufe.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Bellows,1,8,,,,,,,Ash_Bellows,,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001
 Ash_Build_Forge,Building_Campfire,Esse,Heiße Glut für Stahl. Neben dem Schmelzofen: Stahlklumpen.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Forge,1,8,,,,,,,Ash_Forge,,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001
 Ash_Build_Grindstone,Building_Campfire,Schleifstein,Schärft Klingen: +10 % Schaden für die nächsten 50 Treffer.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Grindstone,1,8,,,,,,,Ash_Grindstone,,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001
+Ash_Resin,Component_RedFlowers,Harz,Klebriges Fichtenharz. Hält Pfeilspitzen fest und brennt lange – Grundlage für Feuerpfeile.,T_Icon_Sugar,50,0.05
+Ash_Herb_Aconite,Component_BlueFlowers,Eisenhut,Hohe Staude mit violetten Blütenhelmen. Hochgiftig – Grundlage für Giftpfeile.,T_Icon_BlueFlowers,50,0.05
+Ash_Berries_Blueberry,Usable_Banana,Heidelbeeren,Kleine blaue Beeren aus dem Unterholz. Stillen den Hunger ein wenig und verderben schnell.,T_Icon_Pepper,20,0.05,,true,600,Ash_Berries_Spoiled
+Ash_Berries_Raspberry,Usable_Banana,Himbeeren,Weiche rote Beeren an dornigen Ruten. Stillen den Hunger ein wenig und verderben schnell.,T_Icon_Pepper,20,0.05,,true,480,Ash_Berries_Spoiled
+Ash_Berries_Spoiled,Usable_Spoiledbanana,Verdorbene Beeren,Matschig und sauer. Besser nicht essen.,T_Icon_Pepper,20,0.05
+Ash_Mushroom_Porcini,Usable_Banana,Steinpilz,"Fester, nussiger Speisepilz aus dem Nadelwald. Macht satt, verdirbt aber bald.",T_Icon_Pepper,20,0.15,,true,900,Ash_Mushroom_Spoiled
+Ash_Mushroom_Honey,Usable_Banana,Hallimasch,"Honiggelbe Pilze in Büscheln am Totholz. Essbar, verdirbt aber bald.",T_Icon_Pepper,20,0.08,,true,900,Ash_Mushroom_Spoiled
+Ash_Mushroom_FlyAgaric,Component_RedFlowers,Fliegenpilz,Roter Hut mit weißen Tupfen. Giftig – nicht essen. Zutat für Tränke und Gifte.,T_Icon_RedFlowers,20,0.1
+Ash_Mushroom_Spoiled,Usable_Spoiledbanana,Verdorbene Pilze,Schleimig und übel riechend. Besser nicht essen.,T_Icon_Pepper,20,0.1
+Ash_Flax,Component_Fiber,Flachs,"Lange, feste Stängel. Daraus werden Leinen und Schnur.",T_Icon_Fiber,100,0.05
+Ash_Hemp,Component_Fiber,Hanf,Zähe Hanfstängel. Ihre Fasern geben starke Schnüre und Seile.,T_Icon_Fiber,100,0.05
+Ash_PlantString,Component_Fiber,Pflanzenschnur,Gedrehte Schnur aus Hanf oder Flachs. Ersatz für Tiersehne bei Bögen und Bindungen.,T_Icon_Fiber,50,0.05
