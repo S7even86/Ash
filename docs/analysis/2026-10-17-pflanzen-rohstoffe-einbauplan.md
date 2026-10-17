@@ -141,3 +141,11 @@ Heidelbeere, Himbeere, 3 Pilze (verkleinerte Kopien, ca. 13–20 cm), Flachs 2 (
 2. Ash öffnen: `apply_items.py` (die 12 neuen Zeilen + `Ash_Berries`), `apply_loot.py`, `apply_recipes.py` (3 Rezepte), `apply_crafting_lists.py`; `docs/esrpg-changes.md` nachtragen.
 3. `pflanzen_setup.py bauen`, dann `pruefen`; Eisenhut-Farbe ansehen.
 4. Im Bereich „Wald“ von `L_AshTests` je Pflanze ein paar malen (S7even speichert die Karte), Play-Prüfung sammeln/essen/verderben/nachwachsen, Harz beim Fichtefällen.
+
+## 9. Einbau Teil 2 – im Editor (17.10. abends, S7even: „kannst“)
+
+- **Lager → Ash:** Pilze, Riesenschilf und Wiesenblumen als ganze Pakete nach `Vendor/` (Ablauf in `docs/reference/vendor-migrationen.md`), Brennnessel als 10 Einzeldateien. Herkunft in `lager-lizenzen.md`.
+- **Tabellen eingespielt:** `apply_items.py` (12 neu + Brombeeren), `apply_loot.py` (10 neu, 3 geändert, Werte zurückgelesen), `apply_recipes.py` (3), `apply_crafting_lists.py` (Werkbank 54 → 57, sonst nichts geändert); Einträge in `docs/esrpg-changes.md`.
+- **`pflanzen_setup.py bauen`:** 23/23 Sammelpflanzen, `pruefen` PASSED. Eisenhut: die Wiesenblumen-Materialien haben den Parameter `Tint` → violett. **Lehre Pilze:** die Bau-Skalierung (wie bei den Büschen) griff bei den Pilz-Modellen nicht, sie blieben 72–78 cm → Eckpunkte direkt verkleinert und Kollision als Kiste neu (jetzt 12–19 cm); das Skript macht es jetzt gleich so.
+- **Testreihe:** `pflanzen_setup.py testreihe` setzt die 23 Pflanzen mit blauen Schildern vor den Wald auf `L_AshTests` (x −4700 … −1950, y 1750). Karte nicht gespeichert – S7even speichert.
+- **Nicht gemacht:** keine Play-Prüfung (Sammeln läuft über dieselbe ESRPG-Klasse wie die bisherigen Kräuter, nur andere Werte) → Handtest `docs/tests/2026-10-17-pflanzen-handtest.md`. Foliage-Typen sind angelegt, aber nirgends gemalt. Eigene Symbole und Boden-Modelle (Schritt 4) offen. Farn bleibt Deko.

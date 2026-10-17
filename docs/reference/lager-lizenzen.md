@@ -286,3 +286,12 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 | Ordner in Ash | Titel / Quelle | Lizenz | Zweck |
 |---|---|---|---|
 | ~~`Ash/Items/Quiver` (`SM_AshKoecher`, `MI_AshKoecher`, `M_AshKoecher`; im Original `SM_Quiver`)~~ – am 17.10. wieder gelöscht, ersetzt durch den Quixel-Lederköcher 01 (`Fab/Quixel_Quiver_Leather_01`, siehe oben) | Third Person Archery (Fab, erworben 22.10.2024) | ✅ Standard/Professional | – |
+
+## Nachtrag 17.10.2026 (Pflanzen-Rohstoffe, Chat „Ressourcen bearbeiten“)
+
+| Ordner in Ash | Titel / Quelle | Lizenz | Zweck |
+|---|---|---|---|
+| `Vendor/PN_MeadowFlowers` | PN Meadow Flowers (Fab, von S7even am 17.10. in das Lager geladen) | Fab-Bibliothek; Kaufnachweis vor Release prüfen (S7even: Lizenzen am Schluss klären) | Eisenhut (Blüten `flower_02_01`, `flower_04_01`, violett eingefärbt) |
+| `Vendor/Mushrooms` | Mushrooms / DzenGame (Fab, 17.10. ins Lager) | wie oben | Steinpilz, Hallimasch, Fliegenpilz (verkleinerte Kopien in `Ash/Items/Resources`) |
+| `Vendor/PN_giantReed` | PN Mediterranean Giant Reed (Fab, 17.10. ins Lager) | wie oben | Schilf D/E |
+| `Vendor/Medieval_Environment/Real_Landscape` (nur 10 Dateien: `SM_Plant_05`, `_Var01` mit Material und Texturen) | Medieval Environment / Real Landscape (Fab, liegt seit 04.10. im Lager) | wie oben | Brennnessel |

@@ -4,12 +4,12 @@ Je Eintrag in PLAN wie bei Büschen/Gras/Schilf (add_bush_collectables.py):
   BP_AshInstanced_<Teil>        Kind von BP_InstancedComponent_Collectable (Tausch-Teil für Foliage)
   FT_AshCollectable_<Teil>      Kopie ESRPG FT_Flowers_001, Modell = DefaultMesh, Ausblenden klein 60–80 m / groß 80–100 m
 Vorhandene Kräuter (Schafgarbe, Brennnessel, Moos) bekommen nur das neue Modell (ihr Foliage-Typ heißt ohne „Herb_“).
-Pilze: verkleinerte Kopien SM_AshPilz_<Name>_v1 (Bau-Skalierung nur beim Anlegen, wie fix_bush_looks.py).
+Pilze: verkleinerte Kopien SM_AshPilz_<Name>_v1 (Eckpunkte verkleinert, Kollision als einfache Kiste neu).
 Eisenhut: Kopie SM_AshEisenhut_<Name>_v1 mit violetter Material-Instanz; findet das Skript keinen Farb-Parameter, druckt es die
 Parameter und lässt den Eisenhut weg (dann Parameter in VIOLETT_PARAM eintragen).
 Vorher: Lager-Pakete nach Ash holen (lager_migrate.py: PN_MeadowFlowers, Mushrooms, PN_giantReed, Medieval_Environment Plants),
 Tabellen einspielen (apply_items.py, apply_loot.py, apply_recipes.py, apply_crafting_lists.py). Fehlende Modelle werden übersprungen.
-Aufruf (Editor offen, kein Play): ue_remote.py "G:/Game/Tools/pflanzen_setup.py [bauen|pruefen]" --project Ash --timeout 900"""
+Aufruf (Editor offen, kein Play): ue_remote.py "G:/Game/Tools/pflanzen_setup.py [bauen|pruefen|testreihe]" --project Ash --timeout 900"""
 import sys
 import unreal
 
@@ -71,16 +71,19 @@ def child_bp(path, parent):
 
 
 def pilz(src, name, sc):
-    # verkleinerte Kopie; Bau-Skalierung nur einmal beim Anlegen (erneutes Setzen baute am 04.10. wieder in Originalgröße)
+    # verkleinerte Kopie: die Bau-Skalierung (wie fix_bush_looks.py) griff bei den Pilz-Modellen nicht (17.10., blieb 72 cm) ->
+    # Eckpunkte selbst verkleinern, nur einmal beim Anlegen; alte Kollision passt dann nicht mehr -> einfache Kiste neu
     dst = f"{RES}/SM_AshPilz_{name}_v1"
     if not eal.does_asset_exist(dst):
         eal.duplicate_asset(src, dst)
         m = unreal.load_asset(dst)
-        if m.get_num_lods() > 1:
-            smes.remove_lods(m)
-        bs = smes.get_lod_build_settings(m, 0)
-        bs.set_editor_property("build_scale3d", unreal.Vector(sc, sc, sc))
-        smes.set_lod_build_settings(m, 0, bs)
+        d = m.get_static_mesh_description(0)
+        for i in range(d.get_vertex_count()):
+            v = unreal.VertexID(i)
+            d.set_vertex_position(v, d.get_vertex_position(v) * sc)
+        m.build_from_static_mesh_descriptions([d], False)
+        smes.remove_collisions(m)
+        smes.add_simple_collisions(m, unreal.ScriptCollisionShapeType.BOX)
         eal.save_loaded_asset(m, False)
     return unreal.load_asset(dst)
 
@@ -186,4 +189,44 @@ def pruefen():
     print(TAG, "PASSED Pflanzen stimmig" if not fehler else f"FAILED {fehler}")
 
 
-{"bauen": bauen, "pruefen": pruefen}[TEIL]()
+SCHILD = {"Herb_Yarrow": "Schafgarbe", "Herb_Yarrow_B": "Schafgarbe B", "Herb_Nettle": "Brennnessel", "Herb_Nettle_B": "Brennnessel B",
+          "Herb_Moss": "Moos", "Herb_Moss_B": "Moos B", "Herb_Aconite": "Eisenhut", "Herb_Aconite_B": "Eisenhut B",
+          "Berry_Blueberry": "Heidelbeere", "Berry_Raspberry": "Himbeere", "Mushroom_Porcini": "Steinpilz", "Mushroom_Honey": "Hallimasch",
+          "Mushroom_FlyAgaric": "Fliegenpilz", "Flax_A": "Flachs", "Flax_B": "Flachs B", "Hemp_A": "Hanf A", "Hemp_B": "Hanf B",
+          "Hemp_C": "Hanf C", "Hemp_Starter": "Hanf Setzling", "Bush_Dead": "Reisig-Busch", "Grass_C": "Faser-Gras C",
+          "Reed_D": "Schilf D", "Reed_E": "Schilf E"}
+
+
+def testreihe():
+    # je Pflanze ein Ernte-Blueprint in einer Reihe vor dem Wald auf L_AshTests (vor den Eichen-Schildern bei y 2050), blaues Schild davor.
+    # Speichert die Karte NICHT (S7even speichert L_AshTests selbst). Vorhandene Reihe wird vorher entfernt.
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    if not world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests."):
+        raise RuntimeError(f"{TAG}: L_AshTests ist nicht offen")
+    ORDNER = "Testgelaende/Wald/Pflanzen"
+    for a in eas.get_all_level_actors():
+        if str(a.get_folder_path()) == ORDNER:
+            eas.destroy_actor(a)
+    x, y = -4700.0, 1750.0
+    for name, *_ in PLAN:
+        bp = unreal.load_asset(f"{RES}/BP_AshCollectable_{name}")
+        hit = unreal.SystemLibrary.line_trace_single(world, unreal.Vector(x, y, 1000), unreal.Vector(x, y, -1000),
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [], unreal.DrawDebugTrace.NONE, True)
+        z = hit.to_tuple()[4].z if hit and hit.to_tuple()[0] else 0.0
+        a = eas.spawn_actor_from_class(bp.generated_class(), unreal.Vector(x, y, z))
+        a.set_actor_label(f"Ash_Wald_Pflanze_{name}")
+        a.set_folder_path(ORDNER)
+        t = eas.spawn_actor_from_class(unreal.TextRenderActor, unreal.Vector(x, y - 90, z + 5), unreal.Rotator(roll=0, pitch=90, yaw=-90))
+        t.text_render.set_text(SCHILD[name])
+        t.text_render.set_editor_property("world_size", 18)
+        t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+        t.text_render.set_editor_property("text_render_color", unreal.Color(r=20, g=90, b=255, a=255))
+        t.set_actor_label(f"Ash_Wald_Pflanze_Schild_{name}")
+        t.set_folder_path(ORDNER)
+        print(TAG, "gesetzt", name, round(x), round(y), round(z))
+        x += 125.0
+    print(TAG, "Testreihe gesetzt (Karte nicht gespeichert)")
+
+
+{"bauen": bauen, "pruefen": pruefen, "testreihe": testreihe}[TEIL]()
