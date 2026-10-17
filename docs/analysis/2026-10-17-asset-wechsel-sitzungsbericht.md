@@ -15,7 +15,7 @@ was gebaut wurde, was entschieden ist, was gelernt wurde, welche Fehler passiert
 | Kupfer-Stufe | Klumpen-Zwischenschritt, Kupferbarren, Kupferwerkzeuge, Amboss (MGE A) | 12c61a042, 297dc5ed1, aa8ef6419 |
 | Bögen | Jagdbogen (Cool Bow), Langbogen (Primal hunter), Legendärer Bogen (Froggreen), Quixel-Material repariert | c5777228b, `make_bows.py` |
 | Werkzeug- und Pfeil-Leiter | Stiele, Stahl, Werkzeuge Kupfer/Eisen/Stahl, Pfeilarten, Erweiterungen, Stationsstufen, Schleifstein | 077b424cf … bfa09a218, 6ab588b68; Plan `docs/superpowers/plans/2026-10-11-werkzeug-leiter.md` |
-| Handtest-Seite Schmiede | 16 Schritte mit Urteilen | https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK |
+| Handtest-Seite Schmiede | 16 Schritte mit Urteilen | https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK, Liste `docs/tests/2026-10-17-schmiede-handtest.md` |
 
 ## 2. Entscheidungen von S7even (geklärt)
 

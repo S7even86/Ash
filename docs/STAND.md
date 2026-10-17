@@ -36,7 +36,7 @@ Quelle der Reihenfolge: [Roadmap 08.10.](analysis/2026-10-08-gesamtueberblick-ro
 - Bogen-Kapitel → Handtest-Seite https://claude.ai/artifact/XgnqXygUepXPDFEwSWqcuu (36 Punkte, Liste [tests/bogen-kapitel-handtest.md](tests/bogen-kapitel-handtest.md)); danach Tags bogen-r1..r3.
 - Handtest k4 (Block-Bruch) aus dem Faustkampf.
 - Bäume fällen → [tests/baeume-faellen-handtest.md](tests/baeume-faellen-handtest.md)
-- Kupfer-Stufe und Werkzeug-/Pfeil-Leiter (Schmiede-Seite, 16 Schritte) → [Sitzungsbericht 17.10.](analysis/2026-10-17-asset-wechsel-sitzungsbericht.md)
+- Kupfer-Stufe und Werkzeug-/Pfeil-Leiter: Seite https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK (16 Schritte), vorher Konsole `ke * AshTestBeruf Schmieden 3` + `Holz 3`, Schmelzofen neu bauen; Testkisten stehen (geprüft 17.10.) → [Liste](tests/2026-10-17-schmiede-handtest.md), [Sitzungsbericht](analysis/2026-10-17-asset-wechsel-sitzungsbericht.md) (Chat „Asset-Wechsel“)
 - Halterungen: Koop-Test und Menüzeile.
 - Handtest 4 Animationen (Halterungen, geduckt sprinten, Kampf, Sitzen, Fragen zu Teilprojekt B; 45 Punkte, noch nicht begonnen) → Seite https://claude.ai/artifact/PheLriAxEX5wEoUhm6dGdR, [Abschluss](analysis/2026-10-13-chat-animationen-lehren.md) (Chat „Animationen“ 12.–13.10.)
 - Halter-Sockel der Waffen am Körper selbst ausrichten (Sockel `AshHalter_L_/R_/Ruecken_<Name>`, Vorschau = Spiel) → Anleitung §41.1 (Chat „Animationen“ 12.–13.10.)
@@ -98,6 +98,8 @@ Quelle der Reihenfolge: [Roadmap 08.10.](analysis/2026-10-08-gesamtueberblick-ro
 
 - Abstand mit Lock-on verändert sich bei der Seitrolle (Handtest 07.10., offen) und Rollen-Feinschliff → Animations-Kapitel; Messharness `Tools/check_dodge_release.py`
 - Kampf-Seite Gruppe 5 Rest (Regen in der Ferne, Starkregen, Spritzer-Fotos) erst mit dem Wetter am Schluss → [Seite](https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih)
+- Lage der neuen Werkzeuge in der Hand (Kupfer-/Eisen-/Stahl-Hacken und -Hämmer, Stahlwerkzeuge, Drehungen nur geschätzt in `Tools/ash_tables/ash_meshes.csv`) im Animations-/Werkzeug-Kapitel einstellen (S7even 12.10.). → [Sitzungsbericht](analysis/2026-10-17-asset-wechsel-sitzungsbericht.md) „Offen“ (Chat „Asset-Wechsel“)
+- Pfeilarten und vier Bögen in den neuen Spieler-Bogen (BP_AshPfeil, AC_AshBogen) übernehmen, danach `check_weapons pfeilarten` + `schaerfen` – zugesagt vom Chat „Waffen“ (17.10.). → [Sitzungsbericht](analysis/2026-10-17-asset-wechsel-sitzungsbericht.md)
 - Werkzeuge: linke Hand am Stiel fein einstellen erst nach dem Slice; Koop-Test der Werkzeug-Sperre, Häute-Marken und des tiefen Treffers in zwei Fenstern → [Abschluss Werkzeuge, Nachtrag](analysis/2026-10-16-werkzeuge-teil1-abschluss.md)
 
 - Kirschholz (Endgame) erst nach dem Slice.
@@ -140,7 +142,7 @@ Quelle der Reihenfolge: [Roadmap 08.10.](analysis/2026-10-08-gesamtueberblick-ro
 - 17.10. Pflanzen-Rohstoffe: 23 Sammelpflanzen, Tabellen eingespielt, 4 Pakete aus dem Lager (Handtest offen) → [Abschluss Ressourcen](analysis/2026-10-17-ressourcen-chat-abschluss.md)
 - 17.10. Bäume fällen inklusive „Äste weg“ → [Entwurf](superpowers/specs/2026-10-16-baeume-faellen-design.md)
 - 16.–17.10. Holzgruppen, Wald-Leistung (Wind-Schatten nur nah, Projekt-Einstellung), Holzteile und Testfläche „Wald“ → [Waldtest](analysis/2026-10-16-waldtest.md)
-- 17.10. Kupfer-Stufe, Werkzeug-/Pfeil-Leiter, Bögen (Handtest offen)
+- 11.–17.10. Kupfer-Stufe, Werkzeug-/Pfeil-Leiter (Stiele, Stahl, Stationsstufen Löschtrog/Blasebalg/Esse, Schleifstein, Pfeilarten), Jagd-/Lang-/legendärer Bogen, Fackel, Siegelkette, Paragon-Ruinenteile; Prüfungen PASSED, gepusht bis 1fcea79ac (Handtest offen) → [Sitzungsbericht](analysis/2026-10-17-asset-wechsel-sitzungsbericht.md)
 - 16.10. Werkzeuge Teil 1 inklusive Nachtrag (Griffe selbst eingestellt, gleich lange Stiele, linke Hand, Bewegungssperre, Häute-Marken, englische Namen, Handtest nachgebessert, tiefer Treffer), gepusht bis 92ddc68ca → [Abschluss](analysis/2026-10-16-werkzeuge-teil1-abschluss.md)
 - 15.10. Grundgerüst Bewegung + Faustkampf → [Abschluss](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md)
 - 15.10. Schwimmen und Tauchen mit Easy-Swim-Animationen (Auftrieb 1,5, Reibung 12), Sammel-Sicherung mit Rücksprung-Marken `sicherung-2026-10-15-vor-sammel` / `sicherung-2026-10-15`, Bilanz des Chats (14 Fehler, Lehren, Offenes) → [Bilanz](analysis/2026-10-15-chat-bewegung-faust-bilanz.md), [Rückweg](anleitungen/rueckweg-sicherung-2026-10-15.md)
