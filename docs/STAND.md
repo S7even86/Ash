@@ -1,0 +1,159 @@
+# Stand Ash
+
+Hier steht, wo das Spiel gerade steht und was offen ist. Es ist die **einzige** Liste dafür. Einzelheiten stehen in den verlinkten Kapitel-Dateien.
+
+**Pflege-Regeln**
+- Jeder Chat trägt am Ende ein, was fertig wurde, was neu offen ist und was auf S7even wartet. Kurz: eine Zeile pro Punkt, dazu ein Verweis.
+- Erledigtes von „Offen“ nach „Fertig“ verschieben, nicht doppelt führen.
+- Gleichzeitig höchstens ein Bau-Strang und ein Test-Strang. Neue Ideen kommen nach `brainstorming/`, nicht hierher.
+- Letzte Pflege: 17.10.2026 (Zusammenführung aus den alten Stand-Dateien, siehe ganz unten).
+
+## Reihenfolge bis zum Slice
+
+| Schritt | Inhalt | Stand |
+|---|---|---|
+| A | Sichern, Arbeitsbaum sortieren | großteils erledigt |
+| B | Testkarte `L_AshTests` umbauen | erledigt |
+| C | Abnahme-Runde (Woche 6, Kampf, Crafting, Wasser, Interface) | bis auf Block 8 durch (10.10.) |
+| D | Gegenstands-BPs | fertig, zusammengeführt 10.10. |
+| E | Pakete 7c, 7d, 7e, 8 | 7c–7e fertig (11.10.); Paket 8 Bauen/Speichern offen |
+| F | Animations-Kapitel und eigene Figuren | läuft: Bewegung + Faustkampf fertig (15.10.), Bogen läuft |
+| G | Pakete 9–12 mit Interface-Resten | – |
+| H | Tal komplett neu, Kapitel Ressourcen | Holz/Bäume und Pflanzen gebaut (17.10., Handtests offen); Stein/Erz, Kadaver offen |
+| I | Wetter-Zwischenlösung, Politur (Paket 14), Freundes-Test (Paket 15) | – |
+| nach Slice | Himmel und Wetter neu | Fragerunde ausgewertet |
+
+Quelle der Reihenfolge: [Roadmap 08.10.](analysis/2026-10-08-gesamtueberblick-roadmap.md) §4, freigegeben von S7even.
+
+## Läuft gerade
+
+- **Bogen-Kapitel** (eigener Bogen, Weg C): Runden 1–3, Biegen, Köcher am Rücken, „Patrouille aktiv“, Kombo, gebeugter Arm, Bögen aus Pflanzenschnur gebaut (17.10.); Handtest offen, dann Runde 4/5. → [Entwurf](superpowers/specs/2026-10-17-bogen-kapitel-design.md), [Abschluss 17.10.](analysis/2026-10-17-bogen-chat-abschluss.md)
+
+## Wartet auf S7even
+
+**Handtests**
+- Fab-Sale bis 17.10. 23 Uhr: deine Ja/Vielleicht-Liste (20 Angebote) entscheiden und selbst kaufen; Empfehlung zuerst Kubold Sword Animset, Waffenpaket mit Scheiden, Kampf-/Schwert-Töne, Treffer-Effekte, zwei MetaHuman-Kleidungssets → [Seite](https://claude.ai/artifact/9x6QofJKnaSVteeXrh76zG), Daten `Tools/rohstoffe/fab_sale_*.json`
+- Bogen-Kapitel → Handtest-Seite https://claude.ai/artifact/XgnqXygUepXPDFEwSWqcuu (36 Punkte, Liste [tests/bogen-kapitel-handtest.md](tests/bogen-kapitel-handtest.md)); danach Tags bogen-r1..r3.
+- Handtest k4 (Block-Bruch) aus dem Faustkampf.
+- Bäume fällen → [tests/baeume-faellen-handtest.md](tests/baeume-faellen-handtest.md)
+- Kupfer-Stufe und Werkzeug-/Pfeil-Leiter (Schmiede-Seite, 16 Schritte) → [Sitzungsbericht 17.10.](analysis/2026-10-17-asset-wechsel-sitzungsbericht.md)
+- Halterungen: Koop-Test und Menüzeile.
+- Handtest 4 Animationen (Halterungen, geduckt sprinten, Kampf, Sitzen, Fragen zu Teilprojekt B; 45 Punkte, noch nicht begonnen) → Seite https://claude.ai/artifact/PheLriAxEX5wEoUhm6dGdR, [Abschluss](analysis/2026-10-13-chat-animationen-lehren.md) (Chat „Animationen“ 12.–13.10.)
+- Halter-Sockel der Waffen am Körper selbst ausrichten (Sockel `AshHalter_L_/R_/Ruecken_<Name>`, Vorschau = Spiel) → Anleitung §41.1 (Chat „Animationen“ 12.–13.10.)
+- Abnahme Block 8 (Koop in zwei Fenstern, Host beendet Welt, Esc im Standalone, Hammer per Klick) → Abnahme-Seite JymP8Q1RJRocW6vEQ9q8et.
+- `L_AshTests` speichern (Wasserfläche, Schwimm-Volumen, Reibung 12).
+
+**Entscheidungen aus den Chats (Abgleich 17.10.)**
+- **Eilig:** Fab-Sale-Auswahl (Seite 9x6QofJKnaSVteeXrh76zG, 20 Ja/Vielleicht, ca. 216 €) – Sale endet **17.10. um 23 Uhr**. Kaufen macht S7even. (Chat „Offen“)
+- Gegenstands-Vorschläge ESRPG-Item → Ash-Item: Seite 5Nn3ttP3ycgLiMYkZgKKU1 (16 Gegenstände, 61 Vorschläge) mit Nehmen/Vielleicht/Nein bewerten, danach folgt ein Plan. (Chat „Claude RC“)
+- Bogen-Ziehen: Vorschlag zur Bewegung (greift auf Kopfhöhe, zu schnell) freigeben oder nicht; vorher im Bogen-Kapitel nachsehen, ob es dort schon gelöst ist. → [Bilanz 13.–14.10.](analysis/2026-10-13-sitzung-animationen-bilanz.md) §5 (Chat „Animationen“)
+- Bogen: Pfeil-Anzeige und Schleichen mit Bogen nach den Korrekturen vom 14.10. bestätigen (kann durch das Bogen-Kapitel überholt sein). → [Bilanz 13.–14.10.](analysis/2026-10-13-sitzung-animationen-bilanz.md) §5 (Chat „Animationen“)
+- Schwert-Ziehen: Kandidat 26 (ESS) oder 03 (Kubold SnS), 52 Kandidaten gesichtet → [Quellen](reference/zieh-animationen-quellen.md) (Chat „Animationen“)
+- Pflanzen-Rohstoffe: Handtest an der Pflanzenreihe im Wald (L_AshTests ist gespeichert) → [Handtest](tests/2026-10-17-pflanzen-handtest.md) (Chat „Ressourcen bearbeiten“)
+- Modelle noch offen: Tonkrug, Ort der Ruine, Kleidung, Palisade, altes Bett, Nekromanten-Stab, Name des legendären Bogens. (Chat „Asset-Wechsel“)
+- Stimme der Banditen-Rufe; Kaufbelege für zwei Animationspakete. (Chat „Animation Grundbewegung“)
+- Soll aus `reference/waffen-am-koerper-ohne-durchdringen.md` ein Skill werden? (Chat „Offen“)
+- ARK DevKit auf I: installieren? (Chat „GitHub repository review“)
+- Feld „Nummer eingeben → Platz wählen“ auf der Animations-Sichtungsseite gewünscht? (Chat „ESRPG-Inhalte entfernen“)
+- Animationspakete kaufen? Empfehlung: zuerst die Sichtungskarten durchgehen, dann RBStudio „100+ Survivors“ (15,92 €) als günstigen Test; Lücken Messer, Tauchen, Sterben mit Kandidaten. Kaufen macht S7even. → [Fab-Prüfung](reference/fab-animationspakete-2026-10-11.md) (Chat „Animationen 11.10.“)
+- 17 Commits auf `phase0-fundament` sind noch nicht gepusht (Bogen, Köcher, Pflanzen, Ordnung). Push freigeben?
+- Bogen: sollen die doppelten Werkbank-Einträge „(Pflanzenschnur)“ im Namen tragen (bisher zweimal „Jagdbogen“)? (Chat „Waffen“)
+
+**Entscheidungen** (Stand 10.10., noch nicht neu abgeglichen)
+- Tags für Interface und Wasser setzen (nach Block 8).
+- Render-Auflösung als Einstellung: Stufen oder Schieber?
+- ESRPG ablösen: Stufe 0 (Löschrunde 1, 215 MB) jetzt? Stufen 1–2 vor oder nach dem Slice? → [0009](decisions/0009-esrpg-abbau.md)
+- Kern-Schleife: Wiedereinstieg am Bett oder Bett + Schlafrolle.
+- Wiedereinloggen (Abnahme-Punkt „Spieler nach Wiedereinloggen nicht mehr zusammen“) genauer beschreiben.
+- Plan Teil 2: Namen von Dorf und NPCs, Taste für Mana-Sicht, Vision-Bilder, Ruined Crypt ja/nein, Ort der Ruine.
+- Deutsche Rezeptnamen; nächste Crafting-Stufen.
+- Sketchfab-Auswahl (17 CC-BY-Modelle), Herkunft MCO_Mocap_Basics und Motifect klären.
+- Etwa 49 GB alte Sicherungen löschen?
+- Ressourcen-Sichtung Stein/Erz: Auswahl offen (Holz ist ausgewählt und gebaut, Karten sind neu gebaut). → [Sichtung](analysis/2026-10-16-ressourcen-sichtung.md)
+- **Fab-Sale (endet 17.10. 23 Uhr):** Kauf-Vorschläge Ressourcen prüfen – Esche (Dekogon Ash Trees 31,20 €), Erzadern-Materialien (8,90 €), Shatter Stone als Bruchstufen-Vorlage (22,28 €), MAE Beech Forest (31,20 €). → [Sichtung](analysis/2026-10-16-ressourcen-sichtung.md) §7.3 (Chat „Ressourcen bearbeiten (fork)“)
+- Launcher: „Megascans: Chopped Wood“ und „Nordic Coast“ kamen nicht im Lager an – noch einmal hinzufügen oder streichen? Iceland lädt noch, danach kurzer Kartenlauf mit geschlossenem Ash. (Chat „Ressourcen bearbeiten (fork)“)
+
+## Nächste Schritte (vorgemerkt)
+
+1. Ernte-Animationen für Axt und Spitzhacke (empfohlen) → [Abschluss 15.10.](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md) §5
+2. Klettern und Überspringen (GASP-Traversal, Ausstieg aus dem Wasser) → [Runde B](superpowers/plans/2026-10-15-bewegung-runde-b.md) §9
+3. Schwert-Kampf auf das Niveau des Faustkampfs bringen.
+4. Ausdauer-Management und Haltung „müde“ → [Zustands-Haltungen](analysis/2026-10-15-kapitel-zustands-haltungen.md)
+5. Kampf-Wumms: restliche Aufgaben → [Plan](superpowers/plans/2026-10-13-kampf-wumms.md)
+6. Werkzeuge Teil 2: Scharfer Stein, Hämmer, Schaufeln, Feldhacken, Gießkanne, Angel, Zünder (jeweils eigene Fragerunde) → [Kapitel Werkzeuge](analysis/2026-10-15-kapitel-werkzeuge.md)
+7. Ressourcen Stein/Erz und Kadaver → [Kapitel Ressourcen](analysis/2026-10-16-kapitel-ressourcen.md)
+8. Neues Kapitel Schaden: alle Schadens- und Haltbarkeitswerte an einer Stelle einstellbar.
+8a. Halterungen: Zeitpunkt beim Ziehen/Wegstecken (wann die Waffe am Körper verschwindet) und Handposition, nach der Sockel-Runde → [Abschluss](analysis/2026-10-13-chat-animationen-lehren.md) „Offen“
+
+9. Bogen Runde 4: Feuer- und Giftpfeil (Harz und Eisenhut stehen jetzt in den Tabellen), Mehrfachschuss, Pfeilregen – braucht Fertigkeiten (Paket 9) und das Archery-Projekt; Text „SKY MATERIAL“ auf dem Bogen-Modell entfernen. → [Abschluss 17.10.](analysis/2026-10-17-bogen-chat-abschluss.md) „Offen“
+10. Free100Animations umrechnen und einbauen (liegt im Lager, Doppel gelöscht 14.10.; vorher Wurzelweg prüfen, Herkunft in `reference/lager-lizenzen.md`). → [Bilanz 13.–14.10.](analysis/2026-10-13-sitzung-animationen-bilanz.md) §5
+11. Koop prüfen: Kommt die Geh-Taste beim Server an (AshServerGehen/AshServerJoggen)?
+12. Animal Pack Ultra (wieder im Lager): sichten und den Wurzelweg testen, Lizenz vor Release klären.
+13. Crafting-Liste `reference/crafting-stationen-rezepte.md` ist veraltet → `python Tools/build_crafting_list.py "<Datum>"`.
+14. Pflanzen Schritt 4: eigene Symbole und Boden-Modelle für Beeren, Pilze, Harz, Kräuter, Flachs, Hanf und Pflanzenschnur (heute Platzhalter). → [Einbauplan](analysis/2026-10-17-pflanzen-rohstoffe-einbauplan.md) §4, §8
+15. Rezept-Werkzeug `Tools/build_recipe_info.py`: die 30 Bauteil-Rezepte (`Ash_Recipe_Build_*`) in die Quelle bringen; bis dahin das Werkzeug nicht laufen lassen. → [Abschluss Ressourcen](analysis/2026-10-17-ressourcen-chat-abschluss.md) „Offen“
+16. Gift-Zustand für Fliegenpilz (essen) und Giftpfeil – zusammen mit den Tränken. → [Abschluss Ressourcen](analysis/2026-10-17-ressourcen-chat-abschluss.md)
+
+## Später / geparkt
+
+- Abstand mit Lock-on verändert sich bei der Seitrolle (Handtest 07.10., offen) und Rollen-Feinschliff → Animations-Kapitel; Messharness `Tools/check_dodge_release.py`
+- Kampf-Seite Gruppe 5 Rest (Regen in der Ferne, Starkregen, Spritzer-Fotos) erst mit dem Wetter am Schluss → [Seite](https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih)
+- Werkzeuge: linke Hand am Stiel fein einstellen erst nach dem Slice; Koop-Test der Werkzeug-Sperre, Häute-Marken und des tiefen Treffers in zwei Fenstern → [Abschluss Werkzeuge, Nachtrag](analysis/2026-10-16-werkzeuge-teil1-abschluss.md)
+
+- Kirschholz (Endgame) erst nach dem Slice.
+- Nach dem Slice: Halterungen auf drei Platz-Sockel am Körper + einen Sockel am Waffen-Modell umstellen (S7even 13.10.), und die Belegung nach dem Ausloggen erhalten → [Abschluss](analysis/2026-10-13-chat-animationen-lehren.md)
+- Ideen aus Crimson Desert, nichts entschieden: Schärfe + Wetzstein, Lernen durch Zusehen, Feuer auf Materialien, Verbrechen mit Zeugen; perfektes Blocken/Ausweichen je Schwierigkeit, nicht blockbare Angriffe, Kombo-Zeitleiste → [Fremde Spiele](reference/fremde-spiele-analyse.md) §3.2–3.3
+- Pflanzen als Foliage malen (Foliage-Typen `FT_AshCollectable_*` sind angelegt) erst beim Tal-Neubau; Farn bleibt Deko.
+- Lager aufräumen: an den alten Orten `/Game/Mushrooms`, `/Game/PN_giantReed`, `/Game/PN_MeadowFlowers` liegen noch Umleitungen (nur mit Ja von S7even löschen).
+- Animations-Sichtung im Lager: 5 Karten `/Game/Sichtung/L_Sichtung_1..5` (Nummern-Index `AshLager/Saved/sichtung_karte.json`); S7even nennt Pakete/Nummern, die weg sollen, Dateien bleiben im Lager. → [Entfernt-Liste](reference/animations-sichtung-entfernt.md), Anleitung §39
+- Gegner-KI verbessern (11 Ideen, nichts entschieden) → [Ideen](analysis/2026-10-11-ki-verbesserung-ideen.md)
+- Eigene Figuren ohne ESRPG, alle Menschen als MetaHumans in Qualitätsstufen (entschieden 08.10.), Versuch zuerst an einem Banditen.
+- Liegen-Animation für „am Boden“ (MetaHuman hat keine LogoutAnim).
+- Politur: Lebensbalken und Lock-on-Markierung der Gegner im Ash-Stil.
+- Erfahrungsverlust beim Tod (ESRPG setzt auf den Anfang der Stufe zurück): bleibt erstmal so, bei der Politur erinnern.
+- ESRPG-Fenster blitzen kurz auf (Werkbank) → [Widgets ablösen](analysis/2026-10-09-esrpg-widgets-abloesen.md)
+- Liste aller noch sichtbaren ESRPG-Low-Poly-Modelle.
+- Wasser: eigener BP je Wasserart (Teich, See, Meer …), Angeln.
+- Beobachtung 10.10.: Test-Kiste zeigte einmal rohes ESRPG-Inventar, nicht nachstellbar. Falls es wieder passiert: die Schritte davor erfragen.
+- Englische Übersetzung.
+- Unklar, ob noch offen (Chats „Tests“, „P6“ vom 06.–08.10.): Crafting-Test Gruppe 3 (Stroh, Knochen, Leinen, Kisten, Ställe …) und Gruppe 4 (Wasserbehälter), Handtests Bogenschütze g8/ng8b und Regen-Ringe ws7.
+- Davon geklärt (Chat „Level-Ressourcen und Gestaltung“, 17.10.): Der Crafting-Handtest ist ganz abgenommen (10.10., Tag week-09), auch Stroh, Knochen, Leinen und Wasserbehälter; die automatischen Wasserprüfungen sind seit 10.10. alle grün. → [Stand 10.10.](analysis/2026-10-10-stand.md) §1–2
+- Crafting-Wünsche aus S7evens Handtest (07.10.): Leinen an der Werkbank soll nur 2 statt 3 Fasern kosten; die Berufs-Erfahrung vor dem Slice noch einmal nachjustieren. → Handtest-Seite Crafting https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui (Notizen bei „Leinen von Hand“ und „Beruf steigt“)
+- Crafting Stufe 1: 20 kleine zurückgestellte Punkte (z. B. englische Lern-Meldungen, Leck-Uhr des Trinkschlauchs beginnt jede Sitzung neu, Gießkanne verbraucht auch leere Glasflaschen) → [Abschluss Crafting](analysis/2026-10-06-crafting-stufe1-abschluss.md) „Zurückgestellte kleine Punkte“
+- Esche als Baum (Kauf oder Ersatz), Iceland auf die Holz-Sichtungskarte, Black-Cherry-Scheite, sobald ein Bauteil sie braucht.
+- Zwei Lager-Texturen zusammenlegen; Logik-Vergleich der Sammel-Sicherung 15.10. nicht fertig.
+
+## Fertig (kurz, neueste oben)
+
+- 14./15.10. Fab-Oktober-Sale gesichtet (14.400 Angebote per Schnittstelle, 65 Kandidaten gewichtet, Seite mit Urteilen; `Tools/rohstoffe/fab_sale_seite.py`); Animal Pack Ultra wieder im Lager (`Content/Vendor/Animal_pack_ultra`, Lizenz offen) → [Lizenzen](reference/lager-lizenzen.md)
+- 13.10. Referenz: Waffen am Körper ohne Durchdringen (vier Wege, Crimson-Desert-Beobachtung, Empfehlung) → [Referenz](reference/waffen-am-koerper-ohne-durchdringen.md); fünf Animations-Vormerkungen in der Gesamt-Roadmap Schritt F
+- 07.10. Handtests mit S7even: alle neun Bauobjekte setzbar (Testkarte brauchte Landschafts-Überlappung, `fix_valley_landscape_build.py --map`), Werkbank sichtbar, Messer-Haltung, ESRPG-Bauplan in Kiste 8, Seitrolle läuft ganz durch (Ausblend-Auslöser statt längerer Ausblendzeit; Messung `check_dodge_release.py`), Editor-Drosselung im Hintergrund aus → [Nachtbericht](analysis/2026-10-07-nacht-bericht.md), [Checkliste](tests/week-08-checkliste.md)
+- 13.–14.10. Bogen-Grundsatz aus dem Mocap-Paket (Mischräume, Zielen mit rechter Taste, Schuss, Ziehen/Wegstecken), Root Lock, Finger, Pfeil an den Händen, Linksklick zoomt nicht; Werkzeuge mit Stiel nach oben, Waffen-Tische; Free100Animations ins Lager; Lehren und Fehler → [Bilanz 13.–14.10.](analysis/2026-10-13-sitzung-animationen-bilanz.md)
+
+- 13.10. Halterungen umgebaut auf einen Sockel je Waffe und Seite (Vorschau = Spiel), geduckt sprinten (326 cm/s, Ausdauer), Hinrichtungs-Korrekturen, Schlussprüfungen Handtest 2/3, Anleitung §41/§42 → [Abschluss](analysis/2026-10-13-chat-animationen-lehren.md), [Nachtbericht](analysis/2026-10-13-nachtbericht-animationen.md)
+- 12./13.10. Werkzeug REA + Ghidra 12.1.4 + Java 21 für exe/dll eingerichtet und getestet; fremde Spiele als Ideenquelle ausgewertet (Crimson Desert: Systeme + Kampf aus Klassennamen; Where Winds Meet: verschlüsselt, nichts; ARK: offizielles DevKit), Regel „nur beobachten, nie entschlüsseln“ (Commit f641c5228) → [Fremde Spiele](reference/fremde-spiele-analyse.md)
+
+- 11.10. Animationen: Bestandsaufnahme, 5 Sichtungskarten im Lager, 11 neue Pakete einsortiert, GASP-Probe (Handtest 2), 12 Fab-Kaufkandidaten geprüft → [Kapitel-Stand 11.10.](analysis/2026-10-11-animations-kapitel-stand.md), [Fab-Prüfung](reference/fab-animationspakete-2026-10-11.md)
+- 06.10. Crafting-Liste: alle Stationen mit Start-Rezepten und lernbaren Rezepten aus dem Tabellen-Export, Erzeuger `Tools/build_crafting_list.py` (Commits 7f975f4be, 1f987979b, 19172319b); Neubau nach dem nächsten Export steht unter „Nächste Schritte“ 13 → [Liste](reference/crafting-stationen-rezepte.md)
+- 16./17.10. Ressourcen-Sichtung Runden 2–3: Holz-Karte 181, Stein-Karte 266 Modelle (neue Packs hinten, alte Nummern gleich), Liste mit Nanite-Netz, Kollision, Texturgröße, Foliage-Urteil; graue Materialien im Lager behoben (Umleitungen); Baumarten Eiche/Fichte/Buche + Modell-Zuordnung bestätigt → [Nummern](reference/ressourcen-sichtung-karten.md), [Kapitel Ressourcen](analysis/2026-10-16-kapitel-ressourcen.md) §6
+- 17.10. Bogen-Kapitel tagsüber: Mocap-Bewegung, Biegen, Köcher am Rücken, Patrouille-Haltung, Kombo, Ellbogen, Pflanzenschnur-Rezepte (Handtest offen) → [Abschluss](analysis/2026-10-17-bogen-chat-abschluss.md)
+- 17.10. Pflanzen-Rohstoffe: 23 Sammelpflanzen, Tabellen eingespielt, 4 Pakete aus dem Lager (Handtest offen) → [Abschluss Ressourcen](analysis/2026-10-17-ressourcen-chat-abschluss.md)
+- 17.10. Bäume fällen inklusive „Äste weg“ → [Entwurf](superpowers/specs/2026-10-16-baeume-faellen-design.md)
+- 16.–17.10. Holzgruppen, Wald-Leistung (Wind-Schatten nur nah, Projekt-Einstellung), Holzteile und Testfläche „Wald“ → [Waldtest](analysis/2026-10-16-waldtest.md)
+- 17.10. Kupfer-Stufe, Werkzeug-/Pfeil-Leiter, Bögen (Handtest offen)
+- 16.10. Werkzeuge Teil 1 inklusive Nachtrag (Griffe selbst eingestellt, gleich lange Stiele, linke Hand, Bewegungssperre, Häute-Marken, englische Namen, Handtest nachgebessert, tiefer Treffer), gepusht bis 92ddc68ca → [Abschluss](analysis/2026-10-16-werkzeuge-teil1-abschluss.md)
+- 15.10. Grundgerüst Bewegung + Faustkampf → [Abschluss](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md)
+- 15.10. Kampf-Wumms Aufgaben 1–3 (Rückstoß, Taumeln, Blut/Funken), abgenommen
+- 13.10. Halterungen (Waffen am Körper)
+- 11.10. Pakete 7c (Waffen/Pfeil), 7d (Wolf), 7e (Tod/Grab) zusammengeführt
+- 10.10. Gegenstands-BPs zusammengeführt
+- 08.10. Interface Paket 13 → [Nachtbericht](analysis/2026-10-08-interface-nachtbericht.md)
+- 07.10. Bauteile als Gegenstände, Asset-Leiter Stufe 1
+- 06.10. Crafting Stufe 1, Wasser-System
+- Pakete 1–5 und Wochen 6/8/9 mit Tags
+
+## Ersetzte alte Stand-Dateien
+
+Diese Dateien sind nur noch Verlauf. Neue Einträge kommen nicht mehr dorthin, sondern hierher:
+`analysis/2026-10-01-offene-punkte.md`, `analysis/2026-10-06-offene-punkte-gesamt.md`, `analysis/2026-10-06-uebergabe-offen.md`, `analysis/2026-10-08-gesamtueberblick-roadmap.md`, `analysis/2026-10-10-stand.md`, `analysis/2026-10-11-animations-kapitel-stand.md`.
+Viele Einzelpunkte vom 01.–06.10. sind inzwischen vermutlich erledigt. Abgeglichen ist das nicht Punkt für Punkt. Wer einen alten Punkt findet, der noch gilt, trägt ihn hier ein.

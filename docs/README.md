@@ -22,6 +22,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 
 ## Lebende Dokumente (werden laufend gepflegt)
 
+- **`STAND.md` – wo das Spiel steht, was offen ist, was auf S7even wartet (einzige Stand-Liste)**
 - `anleitungen/editor-einstellungen.md` – Editor-Anleitung (groß, über die §-Nummern lesen)
 - `reference/lager-lizenzen.md` – Herkunft und Lizenz jedes übernommenen Pakets
 - `reference/esrpg-v4-doku.md`, `esrpg-v5-doku.md`, `esrpg-intern.md`, `esrpg-community-wissen.md` – ESRPG, in eigenen Worten
@@ -39,10 +40,13 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | Umrechnen (Retarget) | `reference/umrechner-vergleich.md` |
 | Animationen sichten und kaufen | `reference/animations-sichtung-entfernt.md`, `reference/fab-animationspakete-2026-10-11.md` (12 Fab-Kaufkandidaten), Anleitung §39 (Sichtungskarten) |
 | Bogen | `superpowers/specs/2026-10-17-bogen-kapitel-design.md`, `reference/bogen-dateien.md`, `tests/bogen-kapitel-handtest.md`, `analysis/2026-10-17-bogen-morgenbericht.md`, `analysis/2026-10-17-bogen-chat-abschluss.md`, `analysis/2026-10-13-sitzung-animationen-bilanz.md` (Bogen-Grundsatz 13.–14.10.: Gebaut, Fehler, Lehren), `analysis/2026-10-13-animationen-uebergabe.md` |
-| Bäume, Holz | `superpowers/specs/2026-10-16-baeume-faellen-design.md`, `tests/baeume-faellen-handtest.md` |
-| Rohstoffe, Pflanzen | `analysis/2026-10-16-kapitel-ressourcen.md`, `analysis/2026-10-17-pflanzen-rohstoffe-einbauplan.md`, `reference/ressourcen-sichtung-*.md` |
+| Bäume, Holz | `superpowers/specs/2026-10-16-baeume-faellen-design.md`, `tests/baeume-faellen-handtest.md`, `analysis/2026-10-16-waldtest.md` (Wald-Leistung, Wind-Schatten) |
+| Rohstoffe, Pflanzen | `analysis/2026-10-16-kapitel-ressourcen.md`, `analysis/2026-10-17-pflanzen-rohstoffe-einbauplan.md`, `tests/2026-10-17-pflanzen-handtest.md`, `analysis/2026-10-17-ressourcen-chat-abschluss.md`, `analysis/2026-10-16-ressourcen-sichtung.md` (Sichtungskarten, Gratis-/Kauf-Vorschläge), `reference/ressourcen-sichtung-*.md` |
 | Werkzeuge | `analysis/2026-10-15-kapitel-werkzeuge.md`, `superpowers/plans/2026-10-15-werkzeuge-beil-hacke-messer.md`, Abschluss + Nachtrag `analysis/2026-10-16-werkzeuge-teil1-abschluss.md`, Griff-Sockel Anleitung §45 |
+| Fab-Einkauf, Sale-Sichtung | `tests/seiten/fab-sale-2026-10.html` (Seite), `Tools/rohstoffe/fab_sale_seite.py` + `fab_sale_*.json` (Daten 14.10.), `reference/lager-lizenzen.md` |
+| Waffen am Körper ohne Durchdringen | `reference/waffen-am-koerper-ohne-durchdringen.md` |
 | Kampf | `superpowers/plans/2026-10-14-unbewaffneter-kampf.md`, `superpowers/plans/2026-10-13-kampf-wumms.md`, `reference/treffer-fx-sichtung.md` |
+| Halterungen (Waffen am Körper), Hinrichtungen, geduckt sprinten | `superpowers/specs/2026-10-13-halterungen-design.md`, `superpowers/plans/2026-10-13-halterungen.md`, `analysis/2026-10-13-chat-animationen-lehren.md` (Abschluss 12.–13.10.), `analysis/2026-10-13-nachtbericht-animationen.md`, `analysis/2026-10-13-teilprojekt-b-vorschlag.md`, Anleitung §41 (Sockel einstellen), §42 (Animationen, Notifies, Sockel) |
 | Crafting | `reference/crafting-stationen-rezepte.md`, `analysis/2026-10-05-crafting-leiter.md`, `superpowers/specs/2026-10-05-crafting-stufe1-design.md`, `analysis/2026-10-06-crafting-stufe1-abschluss.md` (Stufe 1: Entscheidungen, zurückgestellte Punkte), `tests/week-09-crafting-checkliste.md` |
 | Wasser | `superpowers/specs/2026-10-04-wasser-design.md`, `superpowers/plans/2026-10-04-wasser.md`, `tests/week-07-wasser-checkliste.md` |
 | Interface | `proposals/2026-10-06-interface-vorgabe-hud.md`, `proposals/2026-10-06-interface-vorgabe-fenster.md` |
@@ -51,6 +55,4 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 
 ## Ablage-Regeln für neue Unterlagen
 
-- Dateiname beginnt mit dem Datum: `JJJJ-MM-TT-thema.md`.
-- Entwurf → `superpowers/specs/`, Plan → `superpowers/plans/`, Bericht/Übergabe/Kapitel-Notiz → `analysis/`, Nachschlagewerk → `reference/`, Prüfliste → `tests/`.
-- Neue lebende Dokumente oder Themen hier eintragen.
+Die vollständigen Regeln (Ordner, Namen, Gliederung, Routine am Chat-Ende) stehen im Skill `.claude/skills/unterlagen-ablage/SKILL.md`.
