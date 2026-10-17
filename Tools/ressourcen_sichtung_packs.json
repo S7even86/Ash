@@ -432,14 +432,6 @@
    "max": 15
   },
   {
-   "pack": "Faser/Flachs/Pilz: UltimateFarming",
-   "ordner": [
-    "/Game/UltimateFarming/Meshes"
-   ],
-   "muster": "(?i)(Flax|Hemp|Poricini|Mushroom)",
-   "max": 15
-  },
-  {
    "pack": "Faser: MGE Gräser (Thatching, Wheat)",
    "ordner": [
     "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Plants/ThatchingGrass",
@@ -473,6 +465,14 @@
    ],
    "muster": "(?i)grass",
    "max": 30
+  },
+  {
+   "pack": "NEU Flachs/Hanf/Steinpilz: UltimateFarming",
+   "ordner": [
+    "/Game/Vendor/UltimateFarming/Meshes"
+   ],
+   "muster": "(?i)(Flax|Hemp|Poricini|Mushroom)",
+   "max": 15
   }
  ]
 }

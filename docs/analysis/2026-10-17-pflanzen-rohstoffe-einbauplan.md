@@ -103,6 +103,7 @@ Lager `/Game/Sichtung/L_Sichtung_9_Pflanzen` – 276 Modelle aus 14 Packs, je Pa
 | 197–216 | Schilf: PN giant Reed |
 | 217–246 | Farn: PN Fern Collection |
 | 247–276 | Gras: PN optimized Grass Library |
+| 277–293 | NEU Flachs (277–287, mit Ernte-Stufen), Hanf (288–291), Steinpilz (292–293): UltimateFarming |
 
-Nicht auf der Karte: UltimateFarming (Flachs/Hanf/Steinpilz – Ordner im Lager anders, nachtragen), PN Wild Berries (liegen nur in Ash; Brombeere,
+Nicht auf der Karte: PN Wild Berries (liegen nur in Ash; Brombeere,
 Heidelbeere, Himbeere), Megaplants (Skelett-Modelle, nach dem Slice). Lager öffnen: `G:\AshLager\AshLager\AshLager.uproject`.
