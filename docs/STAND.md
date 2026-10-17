@@ -143,6 +143,7 @@ Quelle der Reihenfolge: [Roadmap 08.10.](analysis/2026-10-08-gesamtueberblick-ro
 - 17.10. Kupfer-Stufe, Werkzeug-/Pfeil-Leiter, Bögen (Handtest offen)
 - 16.10. Werkzeuge Teil 1 inklusive Nachtrag (Griffe selbst eingestellt, gleich lange Stiele, linke Hand, Bewegungssperre, Häute-Marken, englische Namen, Handtest nachgebessert, tiefer Treffer), gepusht bis 92ddc68ca → [Abschluss](analysis/2026-10-16-werkzeuge-teil1-abschluss.md)
 - 15.10. Grundgerüst Bewegung + Faustkampf → [Abschluss](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md)
+- 15.10. Schwimmen und Tauchen mit Easy-Swim-Animationen (Auftrieb 1,5, Reibung 12), Sammel-Sicherung mit Rücksprung-Marken `sicherung-2026-10-15-vor-sammel` / `sicherung-2026-10-15`, Bilanz des Chats (14 Fehler, Lehren, Offenes) → [Bilanz](analysis/2026-10-15-chat-bewegung-faust-bilanz.md), [Rückweg](anleitungen/rueckweg-sicherung-2026-10-15.md)
 - 15.10. Kampf-Wumms Aufgaben 1–3 (Rückstoß, Taumeln, Blut/Funken), abgenommen
 - 13.10. Halterungen (Waffen am Körper)
 - 11.10. Pakete 7c (Waffen/Pfeil), 7d (Wolf), 7e (Tod/Grab) zusammengeführt

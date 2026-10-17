@@ -36,7 +36,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 
 | Thema | Datei |
 |---|---|
-| Bewegung, GASP | `reference/gasp-einbau.md`, `reference/bewegung-einbau.md`, `superpowers/plans/2026-10-15-bewegung-runde-b.md` |
+| Bewegung, GASP | `reference/gasp-einbau.md`, `reference/bewegung-einbau.md`, `superpowers/plans/2026-10-15-bewegung-runde-b.md`, Abschluss `analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md`, Bilanz `analysis/2026-10-15-chat-bewegung-faust-bilanz.md` (Fehler, Lehren, Offenes 13.–15.10.) |
 | Umrechnen (Retarget) | `reference/umrechner-vergleich.md` |
 | Animationen sichten und kaufen | `reference/animations-sichtung-entfernt.md`, `reference/fab-animationspakete-2026-10-11.md` (12 Fab-Kaufkandidaten), Anleitung §39 (Sichtungskarten) |
 | Bogen | `superpowers/specs/2026-10-17-bogen-kapitel-design.md`, `reference/bogen-dateien.md`, `tests/bogen-kapitel-handtest.md`, `analysis/2026-10-17-bogen-morgenbericht.md`, `analysis/2026-10-17-bogen-chat-abschluss.md`, `analysis/2026-10-13-sitzung-animationen-bilanz.md` (Bogen-Grundsatz 13.–14.10.: Gebaut, Fehler, Lehren), `analysis/2026-10-13-animationen-uebergabe.md` |
