@@ -88,6 +88,32 @@ Commit `2b18c82fd`, jede Korrektur mit Prüfung:
 Gelernt: `get_bone_pose_for_frame` liefert schon umgerechnete Werte; wer sie als Rohdaten zurückschreibt, staucht die Knochen.
 Rohdaten kommen über Python nicht heraus – Kopien mit neu geschriebenen Knochen-Spuren meiden.
 
+## Übergangs-Prüfung (frischer Prüfer, 18.10. mittags)
+
+Auf deinen Satz „die Übergänge sind unsauber – irgendwie alles“ hat ein frischer Prüfer den Code gelesen und jeden Übergang im
+Spiel gemessen (neue Prüfteile `uebergaenge_lauf/_ziel/_kampf`: sechs Knochen je Bild, Sprung = > 150 cm/s und > 3× die Nachbarbilder).
+Behoben in `ef5f0a319`, jeweils gemessen vorher/nachher:
+- **Zucken am Anfang jeder Montage** (Anlauf, Stopp, Zielen, Dreh-Schritt, Schuss, Ziehen): die Jess-Schicht schaltete im ersten
+  Bild auf ESRPGs Haltung (Hand 3–12 cm). Jetzt erst nach zwei Bildern – Prüfung `stance_zucken` 5 -> 0 Bilder.
+- **Ausweichen mit Bogen** wurde nach 0,45 s abgewürgt (galt als Ausfallschritt) und blendete zusätzlich 0,5 s vor dem Ende aus
+  (Wert aus der Rollen-Vorlage). Jetzt voller Weg (vorn 210, rechts 132, zurück 98, links 89 cm), schräg ohne 45°-Ruck.
+- **Zielen an/aus, Ducken, Sprint**: die Bogen-Weichen blendeten 0,1 s (Kopf beim Ducken 58 cm in 5 Bildern). Jetzt 0,35 s, und die
+  Archer-Lauf-Sätze laufen im Takt. Heben/Senken als Oberkörper-Montage nur ohne Laufeingabe (im Laufen sprang die Stand-Animation
+  über die schwingenden Arme).
+- **Schuss**: die Schuss-Animation hat eigene Zughaltung (21–35 cm neben der gehaltenen) – Einblenden 0,12 statt 0,05 s.
+- **Dreh-Schritt** 0,15 s, **Bogen-Schläge** 0,2 s Einblenden.
+
+Sauber gemessen jetzt: Losgehen/Anhalten (alle Richtungen bis auf 1–4 cm), Sprint an/aus, Zielen an/aus im Stand und Zielen an im
+Lauf, Ducken/Aufstehen, Spannen, Halten, Absenken, Kombo-Ende, Ausweichen links, Wegstecken.
+
+Bleibt (klein oder gewollt):
+- Zielen aus im Laufen: ein Fuß 6,5 cm (die Ziel- und Lauf-Zyklen haben keine Takt-Marken; echte Abhilfe wären Sync-Marker).
+- Dreh-Schritt ~6 cm, Ziehen aus dem Waffenlos-Stand ~11 cm, Schuss 2 cm am Kopf.
+- Schläge: die Spitzen mitten im Schlag sind die echte Schlag-Geschwindigkeit der Animation (Fuß 1279 cm/s schon im Original).
+- **Kapsel-Ruck**: Bogen-Schlag oder Ausweichen aus vollem Lauf bremst die Figur schlagartig (Root Motion übernimmt). Abhilfe wäre
+  wie beim Faustkampf eine Oberkörper-Fassung im Laufen – dafür bräuchte es fünf neue Animations-Kopien in `Ash/Content` (deine Frage).
+- Koop: Anlauf, Stopp, Dreh-Schritt und Heben/Senken starten nur auf dem Server – beim Freund kommen sie eine Netzlaufzeit später.
+
 ## Offen
 
 - **Dein Handtest** Runde 4 (Seite oben), besonders 4.2 (Rutschen zwischen zwei Richtungen), 4.5/4.6 (Anlauf/Stopp – zu träge,
@@ -99,6 +125,5 @@ Rohdaten kommen über Python nicht heraus – Kopien mit neu geschriebenen Knoch
 - `AshSetHitReaction`/`AshHealthZero` stehen auch in älteren Fassungen in `add_combat.mjs`/`add_tod_grab.mjs` – wer dort neu baut,
   überschreibt die Bogen-Fassung.
 - Nicht mehr benutzte Mocap-Mischräume und -Animationen (Patrouille u. a.) liegen noch – nichts gelöscht, Löschen nur mit deinem Ja.
-- „Die Übergänge in den Animationen sind unsauber“ (18.10. morgens) – welche Übergänge, ist noch zu klären.
 - `Bow_InPlace_Aim_Pull_Halten_MH` (die kaputte Kopie) wird nicht mehr benutzt – löschen nur mit deinem Ja.
 - Nichts gepusht.
