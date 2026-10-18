@@ -10,6 +10,7 @@ Aufruf (kein Play): ue_remote.py "G:/Game/Tools/bogen_griff.py <verlegen|ruecken
   sehne     Finger-Sockel AshSehne_R, Ruhelage SehneRuhe an den Skelett-Bögen, Zuglänge, Biege-Logik als Nachbearbeitung (--neu: Finger-Sockel neu messen, --zug=<cm>: Zuglänge eintragen)
   wechsel   Marken „Bogen_Ruecken_aus_Hand_an“ / „Bogen_Hand_aus_Ruecken_an“ in Equip_Quick/Unequip_Quick; nach dem Verschieben: Zeiten → AC_AshHolster ZiehGriff
   je_bogen  je Bogen eigener Hand-Sockel AshGrip_Bow_<Hunter|Wood|Long|Legend> + Rücken-Sockel AshHalter_Ruecken_Bow_<…>, Tabelle + Halterung (18.10. abends)
+  zugweg    Sockel StringFull je Skelett-Bogen (Zugweg je Bogen, Werte aus check_bogen.py sehne_alle): zugweg Hunter=70.9 Wood=72.9 …
   englisch  einmalig: deutsche Sockel-Namen vom 18.10. auf englisch (AshGriff_Bogen_* -> AshGrip_Bow_*, AshSehne_R -> AshString_R, SehneRuhe -> StringRest)
   ruecken   (alt) ein Rücken-Sockel AshHalter_Ruecken_Bogen für alle Bögen (Lage wie bisher), die vier Einzel-Sockel weg
   verlegen  einmalig: Versatz der Bogen-BPs in den Hand-Sockel (im Spiel unverändert), BPs auf 0, Griff-Sockel an den Modellen weg,
@@ -351,6 +352,32 @@ if PART == "wechsel":
     cdo.set_editor_property("ZiehGriff", griff)
     hbp.modify()
     print(TAG, "wechsel: ZiehGriff 8–11", [round(griff[i], 3) for i in range(8, 12)], eal.save_loaded_asset(hbp, only_if_is_dirty=False))
+
+# Zugweg je Bogen (S7even 18.10. abends: „gib jedem Bogen seinen eigenen Zugweg“): Sockel StringFull am Skelett-Bogen = Lage der Sehne bei
+# voller Spannung, auf der Zuglinie (Griff -> StringRest) um den gemessenen Zugweg hinter StringRest. ABP_AshBogenBiegen liest den Abstand
+# StringRest -> StringFull. Zugwege live messen: check_bogen.py sehne_alle (volle Spannhaltung, Maßstab 1 wie im Animationsfenster).
+# Aufruf: bogen_griff.py zugweg Hunter=70.9 Wood=72.9 Long=70.8 Legend=73.3
+SK_KURZ = {"Hunter": "/Game/Ash/Items/HunterBow/SK_AshBow_Hunter", "Wood": "/Game/Ash/Items/SK_AshBow_Wood",
+           "Long": "/Game/Ash/Items/Longbow/SK_AshBow_Long", "Legend": "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"}
+if PART == "zugweg":
+    werte = {a.split("=")[0]: float(a.split("=")[1]) for a in sys.argv[1:] if "=" in a and a.split("=")[0] in SK_KURZ}
+    mod = unreal.SkeletonModifier()
+    for k, cm in werte.items():
+        b = unreal.load_asset(SK_KURZ[k])
+        mod.set_skeletal_mesh(b)
+        g, r = mod.get_bone_transform("griff", True), mod.get_bone_transform("sehne", True).translation
+        voll = r + r.normal() * cm   # Bogen-Nullpunkt = Griffpunkt (Sockel-Ursprung), Zuglinie durch die Ruhelage der Sehne
+        lokal = MM.inverse_transform_location(g, voll)
+        so = b.find_socket("StringFull")
+        if not so:
+            so = unreal.new_object(unreal.SkeletalMeshSocket, outer=b)
+            so.set_socket_parent(b, "griff")
+            b.add_socket(so, False)
+            b.rename_socket(so.get_editor_property("socket_name"), "StringFull")
+            so = b.find_socket("StringFull")
+        so.set_socket_local_transform(unreal.Transform(lokal, unreal.Rotator(0.0, 0.0, 0.0), EINS))
+        b.modify()
+        print(TAG, "zugweg:", b.get_name(), cm, "cm", eal.save_loaded_asset(b, only_if_is_dirty=False))
 
 if PART == "liste":
     h = skm.find_socket(HAND)

@@ -3028,10 +3028,12 @@ def sv_pruefen():
         if d > 3.0:
             err(f"Vorschau-Sehne: Sehne {d:.1f} cm neben den Fingern")
         # volle Spannung: Finger–Ruhelage = Zuglänge (die Offline-Rechnung lag 20 cm daneben, 18.10.) – bei Abweichung neu eintragen
-        zg, zs = (m.get_socket_location("AshString_R") - b.get_socket_location("StringRest")).length(), pp.get_editor_property("ZugLaenge") if pp else -1
+        zg = (m.get_socket_location("AshString_R") - b.get_socket_location("StringRest")).length()
+        # Zugweg je Bogen: Abstand StringRest -> StringFull am Bogen (fehlt der Sockel: ZugLaenge im ABP)
+        zs = (b.get_socket_location("StringFull") - b.get_socket_location("StringRest")).length() if b.does_socket_exist("StringFull") else (pp.get_editor_property("ZugLaenge") if pp else -1)
         print(f"{TAG} Zuglänge gemessen {zg:.1f} cm, eingetragen {zs:.1f} cm")
         if abs(zg - zs) > 3.0:
-            err(f"Zuglänge: eingetragen {zs:.1f} cm, gemessen {zg:.1f} cm → bogen_griff.py sehne --zug={zg:.1f}")
+            err(f"Zugweg: am Bogen {zs:.1f} cm, gemessen {zg:.1f} cm → bogen_griff.py zugweg Hunter={zg:.1f}")
 
 
 if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
@@ -3082,7 +3084,7 @@ def sva_pruefen():
         achse = (ruhe - null).normal()
         seite = ((f - ruhe) - achse * (f - ruhe).dot(achse)).length()
         print(f"{TAG} Sehne {k}: Sehne–Finger {(sehne - finger).length():.1f} cm, Biegung {pp.get_editor_property('Spann') if pp else -1:.2f}, "
-              f"Zugweg {(f - ruhe).length():.1f} cm (eingetragen {pp.get_editor_property('ZugLaenge') if pp else -1:.1f}), Finger seitlich der Zuglinie {seite:.1f} cm, "
+              f"Zugweg {(f - ruhe).length():.1f} cm (Bogen {(b.get_socket_location('StringFull') - ruhe).length() if b.does_socket_exist('StringFull') else -1:.1f}), Finger seitlich der Zuglinie {seite:.1f} cm, "
               f"Ruhe-Sehne vor dem Griff {(ruhe - null).length():.1f} cm")
 
 
@@ -3118,7 +3120,7 @@ def zuglinie_ausrichten():
         ach = a_.cross(d_)
         sin_w, cos_w = ach.length(), max(-1.0, min(1.0, a_.dot(d_)))
         w = math.atan2(sin_w, cos_w)
-        if sin_w < 1e-6:
+        if math.degrees(w) < 0.2:   # liegt schon auf der Zuglinie – nicht anfassen
             continue
         ach = ach * (1.0 / sin_w)
         dq = (ach.x * math.sin(w / 2), ach.y * math.sin(w / 2), ach.z * math.sin(w / 2), math.cos(w / 2))
@@ -3131,13 +3133,46 @@ def zuglinie_ausrichten():
     print(f"{TAG} Zuglinie: Sockel gedreht (Grad) {st.get('zug_dreh')}")
 
 
+# S7even 18.10. abends: „Sehne beim Spannen“ sieht je Bogen verschieden aus – alle vier Bögen über den Zug messen
+def sz_zeit(t):
+    def fn():
+        m, _ = st["sva"]
+        m.set_position(t, False)   # override_animation_data griff während des Laufs nicht (18.10.)
+        st["sz_t"] = t
+    return fn
+
+
+def sz_messen():
+    m, bs = st["sva"]
+    f = m.get_socket_location("AshString_R")
+    zeile = []
+    for k, b in bs:
+        pp = b.get_post_process_instance()
+        sehne, ruhe, null = b.get_socket_location("sehne"), b.get_socket_location("StringRest"), b.get_world_location()
+        achse = (ruhe - null).normal()
+        seite = ((f - ruhe) - achse * (f - ruhe).dot(achse)).length()
+        zeile.append(f"{k}: Sehne–Finger {(sehne - f).length():.1f}, Zieht {pp.get_editor_property('Zieht'):.2f}, Biegung {pp.get_editor_property('Spann'):.2f}, "
+                     f"seitlich {seite:.1f}, Zug {(f - ruhe).length():.1f}")
+    wood = next(b for k, b in bs if k == "Wood")
+    print(f"{TAG} Spannen {st['sz_t']:.2f} s (Animation bei {m.get_position():.2f} s) | " + " | ".join(zeile))
+    if st["sz_t"] == 1.45:
+        so = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh").find_socket("AshGrip_Bow_Wood").get_socket_local_transform().rotation.rotator()
+        print(f"{TAG} Wood-Sockel {[round(v, 2) for v in (so.pitch, so.yaw, so.roll)]}, hängt an {wood.get_attach_socket_name()}, Maßstab {wood.get_world_scale().x:.2f}")
+
+
+if PART == "sehne_zug":
+    STEPS = [(6.0, setup), (6.5, sva_aufbau)]
+    for i, t in enumerate((0.3, 0.6, 0.8, 1.0, 1.2, 1.45)):
+        STEPS += [(7.0 + i * 0.8, sz_zeit(t)), (7.6 + i * 0.8, sz_messen)]
+    STEPS += [(7.0 + 6 * 0.8, None)]
+
 if PART == "zuglinie_ausrichten":
     STEPS = [(6.0, setup), (6.5, sva_aufbau), (7.5, sva_pruefen), (7.6, zuglinie_ausrichten), (8.3, sva_pruefen), (8.6, None)]
 
 PREPARE = {}
 if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
     PREPARE[PART] = sv_koerper
-if PART in ("sehne_alle", "zuglinie_ausrichten"):
+if PART in ("sehne_alle", "zuglinie_ausrichten", "sehne_zug"):
     PREPARE[PART] = sva_koerper
 if PART == "material":
     PREPARE["material"] = mat_waende

@@ -1008,7 +1008,11 @@ if (STEPS.includes("biegen")) {
   (if (Utilities|IsValidClass (Utilities|GetClass ks))
     (Variables|Default|SetHandOrt (Transformation|GetSocketLocation :self ks :InSocketName (select (Transformation|DoesSocketExist :self ks :InSocketName "AshString_R") "AshString_R" "hand_r")))
     (bind ruhe (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "StringRest"))
-    (bind zug (Math|Float|MapRangeClamped (Math|Vector|Distance(Vector) (Variables|Default|GetHandOrt) ruhe) 0.0 (Variables|Ash|Bogen|GetZugLaenge) 0.0 1.0))
+    ; Zugweg je Bogen (S7even 18.10.): Abstand der Sockel StringRest -> StringFull am Bogen selbst; fehlt StringFull, gilt ZugLaenge
+    (bind zl (select (Transformation|DoesSocketExist :self (Animation|GetOwningComponent) :InSocketName "StringFull")
+      (Math|Vector|Distance(Vector) ruhe (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "StringFull"))
+      (Variables|Ash|Bogen|GetZugLaenge)))
+    (bind zug (Math|Float|MapRangeClamped (Math|Vector|Distance(Vector) (Variables|Default|GetHandOrt) ruhe) 0.0 zl 0.0 1.0))
     (Variables|Default|SetZieht (Math|Interpolation|FInterpTo (Variables|Default|GetZieht) (Variables|Default|GetZiehtSoll) Dt 30.0))
     (Variables|Default|SetSpann (Math|Interpolation|FInterpTo (Variables|Default|GetSpann) (* zug (Variables|Default|GetZiehtSoll)) Dt 14.0))
     (bind sp (Variables|Default|GetSpann))
