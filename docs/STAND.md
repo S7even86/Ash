@@ -130,7 +130,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 ## Fertig (kurz, neueste oben)
 
-- 18.10. Bogen-Bewegung aus Archer Animset Pro (Aufgaben 1–5, Commits 617c8da0f, 6c2ea58db, f3c08feee, 8f760dc08, Korrektur nach Abschluss-Prüfung 04af8ff51; 21 Prüfungen grün; seitwärts-Rutschen über Mischraum ohne Raster behoben) → [Nachtbericht](analysis/2026-10-18-bogen-archer-nachtbericht.md)
+- 18.10. Bogen-Bewegung aus Archer Animset Pro (Aufgaben 1–5, Commits 617c8da0f, 6c2ea58db, f3c08feee, 8f760dc08, Korrektur nach Abschluss-Prüfung 04af8ff51; Morgen-Korrektur 2b18c82fd: Unterarm, Tempo wie ohne Bogen, Linksklick ohne Zielhaltung; 21 Prüfungen grün; seitwärts-Rutschen über Mischraum ohne Raster behoben) → [Nachtbericht](analysis/2026-10-18-bogen-archer-nachtbericht.md)
 - 18.10. Third Person Archery abgeguckt (Pfeilregen, Heat Vision per Custom Depth, Zielhilfe, Spann-Timeline, Köcher, Cable-Sehne), aus den Dateien ohne Editor; Mana-Sicht-Idee notiert → [Referenz](reference/archery-abgucken.md)
 - 14./15.10. Fab-Oktober-Sale gesichtet (14.400 Angebote per Schnittstelle, 65 Kandidaten gewichtet, Seite mit Urteilen; `Tools/rohstoffe/fab_sale_seite.py`); Animal Pack Ultra wieder im Lager (`Content/Vendor/Animal_pack_ultra`, Lizenz offen) → [Lizenzen](reference/lager-lizenzen.md)
 - 13.10. Referenz: Waffen am Körper ohne Durchdringen (vier Wege, Crimson-Desert-Beobachtung, Empfehlung) → [Referenz](reference/waffen-am-koerper-ohne-durchdringen.md); fünf Animations-Vormerkungen in der Gesamt-Roadmap Schritt F

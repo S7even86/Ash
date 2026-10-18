@@ -73,6 +73,21 @@ mindestens 0,5 s. Offen im Koop-Handtest (4.15): Anlauf/Stopp beim Freund. Drei 
   der Pfeil im Hindernis. Kein Spielfehler – Prüfung steht jetzt am freien Platz.
 - Erster Entwurf von Anheben/Absenken überdeckte die Treffer-Reaktion beim Spannen; jetzt nur noch ohne fremde Montage.
 
+## Morgen-Korrekturen (18.10., nach deinem ersten Blick)
+
+Commit `2b18c82fd`, jede Korrektur mit Prüfung:
+- **„Fetter Unterarm“ rechts:** meine Halte-Kopie von `Aim_Pull` hatte die Knochen beim Neuschreiben ein zweites Mal umgerechnet –
+  der Arm war auf 72 % gestaucht. Jetzt spielt das Original, das Halten ist eine zweite Zeile desselben Originals (fast angehalten).
+  `archer_zielen` misst die Armlänge (jetzt 30,5/29,1 cm wie im Stand).
+- **Gleich schnell wie ohne Bogen:** Laufen 515, geduckt 232, Sprint 721 – wie ohne Bogen. Die Füße passen, weil die Mischräume über
+  die obere Probenreihe schneller abspielen; Anlauf- und Stopp-Zeilen sind auf das neue Tempo gerechnet.
+- **Linksklick zielt kurz vor dem Schlag:** nicht die Eingabe, sondern die Animation – alle Mocap-Bogen-Schläge beginnen in der
+  Zielhaltung, der erste hält die Zughand 0,27 s am Gesicht. Der erste Schlag startet jetzt bei 0,27 s. Neue Prüfung
+  `schlag_einstieg` (vorher 7 Proben in Zielhaltung, jetzt 0).
+
+Gelernt: `get_bone_pose_for_frame` liefert schon umgerechnete Werte; wer sie als Rohdaten zurückschreibt, staucht die Knochen.
+Rohdaten kommen über Python nicht heraus – Kopien mit neu geschriebenen Knochen-Spuren meiden.
+
 ## Offen
 
 - **Dein Handtest** Runde 4 (Seite oben), besonders 4.2 (Rutschen zwischen zwei Richtungen), 4.5/4.6 (Anlauf/Stopp – zu träge,
@@ -84,4 +99,6 @@ mindestens 0,5 s. Offen im Koop-Handtest (4.15): Anlauf/Stopp beim Freund. Drei 
 - `AshSetHitReaction`/`AshHealthZero` stehen auch in älteren Fassungen in `add_combat.mjs`/`add_tod_grab.mjs` – wer dort neu baut,
   überschreibt die Bogen-Fassung.
 - Nicht mehr benutzte Mocap-Mischräume und -Animationen (Patrouille u. a.) liegen noch – nichts gelöscht, Löschen nur mit deinem Ja.
+- „Die Übergänge in den Animationen sind unsauber“ (18.10. morgens) – welche Übergänge, ist noch zu klären.
+- `Bow_InPlace_Aim_Pull_Halten_MH` (die kaputte Kopie) wird nicht mehr benutzt – löschen nur mit deinem Ja.
 - Nichts gepusht.
