@@ -12,6 +12,7 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   schiessstand (19.10.): an den Schießstand-Tisch, Jagdbogen, Schuss auf die 10-m-Scheibe -> Pfeil steckt darin (Bild Schiessstand)
 #   wegstecken_haltung (19.10.): Bogen ziehen, dieselbe Taste = wegstecken -> Haltung zurück auf 0 (ohne Waffe)
 #   zuglinie_ausrichten (18.10. abends): ÄNDERT die Hand-Sockel AshGrip_Bow_<…> – jeder Bogen minimal gedreht, bis die Zuglinie durch AshString_R läuft
 #   sehne_alle (18.10. abends): alle vier Skelett-Bögen an ihren Hand-Sockeln, Sehne/Biegung/Zugweg/Seitenlage je Bogen (nur Messung)
@@ -2896,6 +2897,53 @@ def drall_setzen(grad, name):
 
 
 DRALL_BILDER = (0.0, 60.0, 100.0, 140.0)
+# 19.10. (Block D, Unterarm-Drall in den Daten, bogen_drall.py): Bilder Zielen/Spannen von der Seite mit Namenszusatz (vorher/nachher)
+ARM_BILD = next((x.split("=")[1] for x in sys.argv if x.startswith("--name=")), "jetzt")
+if PART == "arm_bild":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (7.8, kamera_gier(90.0)), (8.6, rechts(False)),
+             (9.8, lambda: bild(f"Arm_{ARM_BILD}_zielen")()), (10.2, links(False)), (11.8, lambda: bild(f"Arm_{ARM_BILD}_gespannt")()),
+             (12.2, links(True)), (12.6, rechts(True)), (13.0, None)]
+
+# S7even 19.10.: Schießstand (Tools/place_schiessstand.py) – an den Tisch, Jagdbogen, auf die 10-m-Scheibe schießen: Pfeil steckt in der Scheibe
+def ss_an_tisch():
+    tisch = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.StaticMeshActor) if a.get_actor_label() == "Ash_Schiessstand_Tisch")
+    p = pawn()
+    ort = tisch.get_actor_location() - unreal.Vector(110.0, 0.0, 0.0) + unreal.Vector(0.0, 0.0, 100.0)
+    p.set_actor_location(ort, False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=2.0, yaw=0.0))
+    st["ss_scheibe"] = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.StaticMeshActor) if a.get_actor_label() == "Ash_Schiessstand_Scheibe_10m")
+
+
+def ss_treffer():
+    sch = st["ss_scheibe"]
+    flug = list(unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(PFEIL).generated_class()))
+    gelandet = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item").generated_class())
+                if "Ammo_Arrow" in str(a.get_editor_property("ItemHandle").row_name) and not a.get_actor_label().startswith("Ash_Schiessstand")]
+    pf = [(a.get_actor_location() - sch.get_actor_location()).length() for a in steckende() + flug + gelandet]
+    if gelandet:
+        print(f"{TAG} Schießstand: gelandete Pfeile relativ zur 10-m-Scheibe (vor/seitlich/hoch cm) "
+              f"{[[round(c) for c in (a.get_actor_location() - sch.get_actor_location()).to_tuple()] for a in gelandet if (a.get_actor_location() - sch.get_actor_location()).length() < 4000]}")
+    print(f"{TAG} Schießstand: Holzpfeile übrig {menge('Ammo_Arrow_Wood')}, Geschosse {[(round((a.get_actor_location() - sch.get_actor_location()).length()), round(a.get_velocity().length())) for a in flug]}, "
+          f"steckend {len(steckende())}; Abstände zur 10-m-Scheibe {[round(d) for d in pf]} cm")
+    if not any(d < 90 for d in pf):
+        err(f"Schießstand: kein Pfeil in der 10-m-Scheibe ({[round(d) for d in pf]})")
+
+
+def ss_zielen():
+    # Kamera genau auf die Scheibenmitte (die Zielhilfe schießt dorthin, wo die Bildmitte hinzeigt)
+    cam = pawn().get_controller().player_camera_manager.get_camera_location()
+    mitte = unreal.SystemLibrary.get_component_bounds(st["ss_scheibe"].static_mesh_component)[0]
+    pawn().get_controller().set_control_rotation(unreal.MathLibrary.find_look_at_rotation(cam, mitte))
+
+
+if PART == "schiessstand":
+    STEPS = [(6.0, setup), (6.2, ss_an_tisch), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (8.0, rechts(False)), (8.6, ss_zielen)]
+    t = 9.0
+    for i in range(3):
+        STEPS += [(t, ss_zielen), (t + 0.1, links(False)), (t + 1.3, ss_zielen), (t + 1.6, links(True))]
+        t += 2.6
+    STEPS += [(t, ss_treffer), (t + 0.2, lambda: bild("Schiessstand")()), (t + 0.7, rechts(True)), (t + 1.1, None)]
+
 if PART == "drall_bild":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, kamera_gier(90.0)), (8.6, rechts(False))]
     t = 9.8
