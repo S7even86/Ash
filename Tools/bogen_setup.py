@@ -27,6 +27,8 @@
 #   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
 #   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
 #   archer_umrechnen / archer_pruefen  Archer Animset Pro -> MetaHuman (IK_UE4Mannequin_Archer, RTG_Archer_To_MH, MH/Archer/*_MH) und Prüfung
+#   archer_misch / archer_abp  Archer-Mischräume BS_AshArcher_St/StZiel/Cr/CrZiel, Zielversätze AO_AshArcher_*, Tempo je Richtung, Leerlauf Idle_02;
+#             ABP_AshFigur auf die Archer-Mischräume umhängen
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -1057,6 +1059,160 @@ if PART == "archer_pruefen":
             fehler.append(f"Fuß-Tempo {n} {tempo[n]} außerhalb {lo}–{hi}")
     print(TAG, "archer_pruefen: Liste", len(liste), "fehlt", len(fehlt), "größte Winkel-Abweichungen", abw[:4], "Fuß-Tempo MH", tempo)
     print(TAG, "archer_pruefen", "FAILED " + " | ".join(fehler) if fehler else "PASSED")
+
+# Richtungen der Archer-Mischräume (Grad, wie _RICHTUNG im Bewegungs-Skript); seitlich je eine Führungsfuß-Fassung (LF links, RF rechts)
+ARCHER_RICHTUNG = {"Fwd": 0.0, "Fwd_45_R": 45.0, "Right": 90.0, "Bwd_45_R": 135.0, "Bwd": 180.0, "Bwd_45_L": -135.0, "Left": -90.0, "Fwd_45_L": -45.0}
+ARCHER_LOOK = {"C": (0, 0), "U": (0, 45), "D": (0, -45), "L": (-45, 0), "R": (45, 0), "LU": (-45, 45), "RU": (45, 45), "LD": (-45, -45), "RD": (45, -45)}
+
+
+def archer_name(haltung, gang, richtung):
+    """MH-Name einer Archer-Fortbewegung: haltung St/StZiel/Cr/CrZiel, gang Walk/Run/None (geduckt), richtung aus ARCHER_RICHTUNG"""
+    ziel = haltung.endswith("Ziel")
+    if haltung.startswith("Cr"):
+        r = richtung
+        return f"Bow_InPlace_Crouch_{r}{'_Aim' if ziel else ''}_MH"
+    if richtung in ("Left", "Right"):
+        fuss = "LF" if richtung == "Left" else "RF"
+        if ziel:
+            return f"Bow_InPlace_{gang}_{richtung}_{fuss}_Aim_MH" if gang == "Walk" else f"Bow_InPlace_Run_{richtung}_Aim_{fuss}_MH"
+        return f"Bow_InPlace_{gang}_{richtung}_{fuss}_MH"
+    return f"Bow_InPlace_{gang}_{richtung}{'_Aim' if ziel else ''}_MH"
+
+
+ARCHER_STAND = {"St": "Bow_InPlace_Idle_01_MH", "StZiel": "Bow_InPlace_Idle_Aim_01_MH", "Cr": "Bow_InPlace_Crouch_Idle_MH", "CrZiel": "Bow_InPlace_Crouch_Aim_MH"}
+ARCHER_LOOKSET = {"St": "Bow_Idle_LookAt", "StZiel": "Bow_Idle_Aim_LookAt", "Cr": "Bow_Crouch_Idle_LookAt", "CrZiel": "Bow_Crouch_Aim_LookAt"}
+
+if PART == "archer_misch":
+    # Aufgabe 2/3: vier Mischräume (Richtung x Tempo, Proben = Fuß-Tempo je Animation) und vier Zielversätze (9 LookAt-Posen, additiv zu C)
+    B = "/Game/Ash/Characters/Animations/Bewegung"
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+    A = lambda n: unreal.load_asset(f"{ARCHER_MH}/{n}")
+    out, tempi = [], {}
+
+    def probe(smp, anim, x, y, rate=1.0):
+        s_ = unreal.BlendSample()
+        s_.set_editor_property("animation", anim)
+        s_.set_editor_property("sample_value", unreal.Vector(x, y, 0))
+        s_.set_editor_property("rate_scale", rate)
+        smp.append(s_)
+    # 18.10. Rutschen seitwärts: obere Reihe (gleiche Animation, schneller) schließt den Mischraum über jeder Richtung ab – sonst liegen
+    # Eingaben knapp über dem Proben-Tempo außerhalb und UE mischt die Nachbar-Richtungen (Schräg vor/zurück in Gegenphase) dazu
+    OBEN = 600.0
+    for h in ("St", "StZiel", "Cr", "CrZiel"):
+        ziel = f"{B}/BS_AshArcher_{h}"
+        if not eal.does_asset_exist(ziel):
+            eal.duplicate_asset(f"{B}/BS_AshBogen_St", ziel)
+        bs = unreal.load_asset(ziel)
+        smp = []
+        for x in (-180.0, -90.0, 0.0, 90.0, 180.0):
+            probe(smp, A(ARCHER_STAND[h]), x, 0.0)
+        for gang in ((None,) if h.startswith("Cr") else ("Walk", "Run")):
+            for r, x in ARCHER_RICHTUNG.items():
+                anim = A(archer_name(h, gang, r))
+                if not anim:
+                    fail(f"{archer_name(h, gang, r)} fehlt")
+                v = round(fuss_tempo(anim), 1)
+                tempi[(h, gang, r)] = v
+                for xx in ((x, -180.0) if r == "Bwd" else (x,)):
+                    probe(smp, anim, xx, v)
+                    if gang != "Walk":   # schnellste Reihe (Laufen bzw. geduckt)
+                        probe(smp, anim, xx, OBEN, round(OBEN / v, 3))
+        bs.modify()
+        bs.set_editor_property("sample_data", smp)
+        bs.set_editor_property("axis_to_scale_animation", unreal.BlendSpaceAxis.BSA_Y)
+        bs.set_editor_property("interpolate_using_grid", False)   # Dreiecks-Mischung statt Raster (Raster verschmiert Richtungen)
+        aes.open_editor_for_assets([bs])          # Blend-Space-Python-Falle: Raster rechnet nur der Editor neu
+        eal.save_loaded_asset(bs, only_if_is_dirty=False)
+        aes.close_all_editors_for_asset(bs)
+        # Zielversatz
+        cc = A(f"{ARCHER_LOOKSET[h]}_C_MH")
+        for k in ARCHER_LOOK:
+            sq = A(f"{ARCHER_LOOKSET[h]}_{k}_MH")
+            sq.set_editor_property("additive_anim_type", unreal.AdditiveAnimationType.AAT_ROTATION_OFFSET_MESH_SPACE)
+            sq.set_editor_property("ref_pose_type", unreal.AdditiveBasePoseType.ABPT_ANIM_FRAME)
+            sq.set_editor_property("ref_pose_seq", cc)
+            sq.set_editor_property("ref_frame_index", 0)
+            eal.save_loaded_asset(sq, only_if_is_dirty=False)
+        ao_p = f"{B}/AO_AshArcher_{h}"
+        ao = unreal.load_asset(ao_p)
+        if not ao:
+            fac = unreal.AimOffsetBlendSpaceFactoryNew()
+            fac.set_editor_property("target_skeleton", cc.get_editor_property("skeleton"))
+            ao = at.create_asset(f"AO_AshArcher_{h}", B, unreal.AimOffsetBlendSpace, fac)
+        par = list(ao.get_editor_property("blend_parameters"))
+        for i, nm in ((0, "Yaw"), (1, "Pitch")):
+            par[i].set_editor_property("display_name", nm)
+            par[i].set_editor_property("min", -45.0)
+            par[i].set_editor_property("max", 45.0)
+            par[i].set_editor_property("grid_num", 2)
+        ao.set_editor_property("blend_parameters", par)
+        smp = []
+        for k, (x, y) in ARCHER_LOOK.items():
+            probe(smp, A(f"{ARCHER_LOOKSET[h]}_{k}_MH"), float(x), float(y))
+        ao.modify()
+        ao.set_editor_property("sample_data", smp)
+        aes.open_editor_for_assets([ao])
+        eal.save_loaded_asset(ao, only_if_is_dirty=False)
+        aes.close_all_editors_for_asset(ao)
+        out.append((h, len(bs.get_editor_property("sample_data")), len(ao.get_editor_property("sample_data"))))
+    # Tempo je Richtung an der Figur: Lauf (stehend) bzw. geduckt, Winkel 0/45/90/135/180 (beide Seiten gemittelt)
+    def je_winkel(h, gang):
+        w = {0: ["Fwd"], 45: ["Fwd_45_R", "Fwd_45_L"], 90: ["Right", "Left"], 135: ["Bwd_45_R", "Bwd_45_L"], 180: ["Bwd"]}
+        return [round(sum(tempi[(h, gang, r)] for r in rs) / len(rs), 1) for rs in w.values()]
+    fcdo = unreal.get_default_object(unreal.load_asset(FIGUR).generated_class())
+    fcdo.set_editor_property("AshBogenTempoSt", je_winkel("St", "Run"))
+    fcdo.set_editor_property("AshBogenTempoCr", je_winkel("Cr", None))
+    eal.save_loaded_asset(unreal.load_asset(FIGUR), only_if_is_dirty=False)
+    # Leerlauf: nach einer Weile Idle_02 (S7even 18.10.: „B1 und nach einer Zeit B2“); geduckt hat der Satz keine Varianten
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    an = "Bow_InPlace_Idle_02_MH"
+    text = zeile_text(f"{ARCHER_MH}/{an}", an, "StateSlot", 0.25, 0.25, 1.0, 0.0)
+    if "Ash_Bogen_Archer_Leerlauf" in namen:
+        rows[namen.index("Ash_Bogen_Archer_Leerlauf")] = ["Ash_Bogen_Archer_Leerlauf", "(Montage=None)", text]
+    else:
+        rows.append(["Ash_Bogen_Archer_Leerlauf", "(Montage=None)", text])
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    bp = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bp.generated_class())
+    cdo.set_editor_property("LeerlaufZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name="Ash_Bogen_Archer_Leerlauf")])
+    cdo.set_editor_property("LeerlaufZeilenCr", [])
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "archer_misch", out, "TempoSt", je_winkel("St", "Run"), "TempoCr", je_winkel("Cr", None), "Gehen", je_winkel("St", "Walk"))
+
+if PART == "archer_abp":
+    # ABP_AshFigur: Mocap-Mischräume/Zielversätze -> Archer (nach Asset-Namen; die geduckten Knoten in Aufgabe 3 über ihre Namen)
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    unreal.SystemLibrary.collect_garbage()
+    B = "/Game/Ash/Characters/Animations/Bewegung"
+    tausch = {"BS_AshBogen_Patrouille": "BS_AshArcher_St", "BS_AshBogen_St": "BS_AshArcher_StZiel", "AO_AshBogen_St": "AO_AshArcher_StZiel",
+              "AO_AshBogen_Cr": "AO_AshArcher_CrZiel"}
+    knoten = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_BlendSpacePlayer) if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()]
+    # Aufgabe 3: beide geduckten Knoten spielen BS_AshBogen_Cr – getrennt nach Knoten (Weiche AshIsCrouching ohne Zielen: _3, mit Zielen: _5)
+    geduckt = {"AnimGraphNode_BlendSpacePlayer_3": "BS_AshArcher_Cr", "AnimGraphNode_BlendSpacePlayer_5": "BS_AshArcher_CrZiel"}
+    getan = []
+    for k in knoten:
+        nd = k.get_editor_property("node")
+        bs = nd.get_editor_property("blend_space")
+        if bs and bs.get_name() == "BS_AshBogen_Cr" and k.get_name() in geduckt:
+            neu_bs = unreal.load_asset(f"{B}/{geduckt[k.get_name()]}")
+            nd.set_editor_property("blend_space", neu_bs)
+            k.set_editor_property("node", nd)
+            getan.append((k.get_name(), bs.get_name(), neu_bs.get_name()))
+        elif bs and bs.get_name() in tausch:
+            neu_bs = unreal.load_asset(f"{B}/{tausch[bs.get_name()]}")
+            nd.set_editor_property("blend_space", neu_bs)
+            k.set_editor_property("node", nd)
+            getan.append((k.get_name(), bs.get_name(), neu_bs.get_name()))
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    abp.modify()
+    print(TAG, "archer_abp", getan, eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary

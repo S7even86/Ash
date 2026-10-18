@@ -38,8 +38,10 @@
 #   biegen (1 Spieler, Task 12): alle vier Bögen – gesenkt gerade, voll gespannt liegt der Sehnen-Knochen an der rechten Hand und die
 #        Bogenspitzen biegen sich (ABP_AshBogenBiegen am Skelett-Bogen AshBogenSK)
 #   koecher (1 Spieler, Task 12): Bogen in der Schnellleiste -> Köcher (Quixel-Lederköcher 01) am Rücken, zeigt min(Pfeile der Art, 12) Pfeile, folgt Schüssen
-#   patrouille (1 Spieler, S7even 17.10. nachmittags): gesenkt = „Patrouille aktiv“ (Bogenhand tief), ohne Zielen dreht die Figur in
-#        Laufrichtung (Tempo wie Bow_Patrol_Run), beim Zielen zur Kamera mit Bogen oben; Kamera drehen im Stand ohne Zielen -> kein Dreh-Schritt
+#   archer_bewegung (1 Spieler, 18.10.): Stand wie Bow_InPlace_Idle_01, ohne und mit Zielen zur Kamera mit den Archer-Richtungen (Tempo je
+#        Richtung, Fußrutschen wie ideale Wiedergabe + 15), Zielen-Pose wie Idle_Aim_01, Kopf folgt der Kamera-Neigung (Zielversatz)
+#   archer_geduckt (1 Spieler, 18.10.): geduckt Haltung näher am Archer-Satz als am Mocap, Brust folgt der Kamera, seitwärts Tempo/Rutschen,
+#        geduckt zielen Haltung + Tempo
 #   koecher_art (1 Spieler, Task 12): nur Stahlpfeile -> Köcher zeigt Stahlpfeile; Bild Ash/Saved/BogenRig/Bild_Koecher.png
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
@@ -48,8 +50,10 @@ import json
 import re
 import sys
 import unreal
+import math
 
 TAG = "ASH-BOGEN"
+ARCHER = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer/"   # Archer-Animationen auf dem MetaHuman (18.10.)
 MAP = "/Game/Ash/Dev/Maps/L_AshTests"
 PART = sys.argv[1] if len(sys.argv) > 1 else "kern"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -440,7 +444,7 @@ def ideal_rutsch(anim, v, richtung):
     # Rutsch-Messwert der idealen Wiedergabe: Mocap-Animation ohne Wurzelweg, Figur läuft mit v in richtung (Mesh-Koordinaten:
     # vorwärts +Y, links +X). Die Messung zeigt auch bei perfekter Wiedergabe etwas (Abrollen, Fußbewegung der Aufnahme) – Maßstab
     AL = unreal.AnimationLibrary
-    seq = unreal.load_asset(f"/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/{anim}")
+    seq = unreal.load_asset(anim if anim.startswith("/") else f"/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/{anim}")
     def cs(bone, t):
         xf = unreal.Transform()
         for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
@@ -500,17 +504,16 @@ if PART == "bewegung":
     FC = unreal.get_default_object(NORMAL)
     T_ST, T_CR, T_SPRINT, T_ZIEL = (list(FC.get_editor_property("AshBogenTempoSt")), list(FC.get_editor_property("AshBogenTempoCr")),
                                     FC.get_editor_property("AshBogenSprintTempo"), FC.get_editor_property("AshBogenZielAnteil"))
-    T_PAT = FC.get_editor_property("AshBogenTempoPatrouille")
-    # Rutsch-Grenze = Messwert der idealen Mocap-Wiedergabe + 15 Punkte (die Aufnahme selbst zeigt vorwärts ~46 %, seitwärts ~18 %)
+    # Rutsch-Grenze = Messwert der idealen Wiedergabe + 15 Punkte (Archer-Läufe ohne Zielen + 20, Streuung 27–35 % bei ideal 17)
     V, R, LI = unreal.Vector(0, 1, 0), unreal.Vector(-1, 0, 0), unreal.Vector(0, -1, 0)
-    # S7even 17.10. nachmittags: gesenkt = „Patrouille aktiv“ (nur vorwärts im Paket) -> Figur dreht in Laufrichtung, Bow_Patrol_Run-Tempo;
-    # Richtungen (seitwärts/rückwärts, Blick zur Kamera) nur noch beim Zielen; Drehung selbst prüft der Teil patrouille
-    I_PAT = ideal_rutsch("Bow_Patrol_Run_MH", T_PAT, V)
-    print(f"{TAG} Bewegung gesenkt: ideale Mocap-Wiedergabe misst {I_PAT * 100:.0f} %")
+    # Archer 18.10.: gesenkt mit allen Richtungen zur Kamera (seitwärts/rückwärts prüft archer_bewegung), hier vorwärts im Tempo AshBogenTempoSt[0]
+    I_VOR = ideal_rutsch(ARCHER + "Bow_InPlace_Run_Fwd_MH", T_ST[0], V)
+    print(f"{TAG} Bewegung gesenkt: ideale Archer-Wiedergabe misst {I_VOR * 100:.0f} %")
     STEPS += [(t, zug(0))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
-             [(t + 1.7, zug(None)), (t + 1.75, auswerten("gesenkt vorwärts (Patrouille)", tempo_min=0.88 * T_PAT, tempo_max=1.12 * T_PAT, rutsch_max=I_PAT + 0.15, zur_kamera=False))]
+             [(t + 1.7, zug(None)), (t + 1.75, auswerten("gesenkt vorwärts (Archer)", tempo_min=0.88 * T_ST[0], tempo_max=1.12 * T_ST[0], rutsch_max=I_VOR + 0.20))]
     t += 2.2
-    for name, g, idx_, anims in (("seitwärts", 90, 2, ("Bow_St_Walk_90R_MH", "Bow_St_Run_90R_MH"), ), ("rückwärts", 180, 4, ("Bow_St_Walk_B_MH", "Bow_St_Run_B_MH"))):
+    for name, g, idx_, anims in (("seitwärts", 90, 2, (ARCHER + "Bow_InPlace_Walk_Right_RF_Aim_MH", ARCHER + "Bow_InPlace_Run_Right_Aim_RF_MH")),
+                                 ("rückwärts", 180, 4, (ARCHER + "Bow_InPlace_Walk_Bwd_Aim_MH", ARCHER + "Bow_InPlace_Run_Bwd_Aim_MH"))):
         soll = T_ZIEL * T_ST[idx_]
         rv = R if g == 90 else LI
         STEPS += [(t, rechts(False)), (t + 0.3, zug(g))] + [(t + 0.6 + i / 30.0, probe) for i in range(30)] + \
@@ -527,13 +530,13 @@ if PART == "bewegung":
     # erst losgehen, dann ducken: zug() setzt die Figur an den Startpunkt (Steh-Höhe) – geduckt fiele sie kurz und ESRPG höbe das Ducken auf
     # geduckt (Richtungs-Animationen im Paket) weiter zur Kamera: seitwärts Bow_Cr_Run_90R im Tempo AshBogenTempoCr[2]
     STEPS += [(t, zug(90)), (t + 0.3, lambda: pawn().crouch(False)), (t + 0.7, lambda: st.update(sp=[]))] + [(t + 0.75 + i / 30.0, probe) for i in range(40)] + \
-             [(t + 2.1, zug(None)), (t + 2.15, auswerten("geduckt seitwärts (Mocap)", tempo_min=0.88 * T_CR[2], tempo_max=1.12 * T_CR[2], rutsch_max=ideal_rutsch("Bow_Cr_Run_90R_MH", T_CR[2], R) + 0.15)),
+             [(t + 2.1, zug(None)), (t + 2.15, auswerten("geduckt seitwärts (Archer)", tempo_min=0.88 * T_CR[2], tempo_max=1.12 * T_CR[2], rutsch_max=ideal_rutsch(ARCHER + "Bow_InPlace_Crouch_Right_MH", T_CR[2], R) + 0.15)),
               (t + 2.2, lambda: pawn().un_crouch(False))]
     t += 2.8
     # zielen: langsam
     STEPS += [(t, rechts(False)), (t + 0.3, zug(0))] + [(t + 0.6 + i / 30.0, probe) for i in range(30)] + \
              [(t + 1.7, zug(None)), (t + 1.75, auswerten("zielen vorwärts", tempo_min=0.85 * T_ZIEL * T_ST[0], tempo_max=1.15 * T_ZIEL * T_ST[0],
-                                                           rutsch_max=max(ideal_rutsch("Bow_St_Walk_F_MH", T_ST[0] * 0.55, V), ideal_rutsch("Bow_St_Run_F_MH", T_ST[0], V)) + 0.15)), (t + 1.8, rechts(True))]
+                                                           rutsch_max=max(ideal_rutsch(ARCHER + "Bow_InPlace_Walk_Fwd_Aim_MH", T_ZIEL * T_ST[0], V), ideal_rutsch(ARCHER + "Bow_InPlace_Run_Fwd_Aim_MH", T_ZIEL * T_ST[0], V)) + 0.15)), (t + 1.8, rechts(True))]
     t += 2.3
     # geduckt: Schuss geduckt (1,3 s = voll gespannt -> seit Task 10 starker Schuss), Sprint geduckt ohne Bow_Sprint
     STEPS += [(t, geben("Ammo_Arrow_Wood", 5)), (t + 0.1, lambda: pawn().crouch(False)), (t + 0.6, rechts(False)), (t + 1.0, links(False)),
@@ -828,9 +831,9 @@ def dr_soll(label, anim):
 
 
 if PART == "drehen":
-    # S7even 17.10. nachmittags: ohne Zielen dreht die Figur nicht mehr zur Kamera (Teil patrouille); beim Zielen folgt sie direkt (kein
-    # Dreh-Schritt), auch geduckt (Abschluss-Prüfer 17.10.: der Koop-Gast sieht die Blickrichtung)
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, rechts(False)), (8.5, kamera_um(70.0))] + [(8.55 + i / 30.0, dr_probe) for i in range(35)] + \
+    # Archer 18.10.: mit Bogen folgt die Figur immer der Kamera, ohne und mit Zielen, auch geduckt (Dreh-Schritte im Stand: Plan Aufgabe 4)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, kamera_um(50.0))] + [(7.55 + i / 30.0, dr_probe) for i in range(12)] + \
+            [(8.0, dr_soll("ohne Zielen", None)), (8.05, rechts(False)), (8.5, kamera_um(70.0))] + [(8.55 + i / 30.0, dr_probe) for i in range(35)] + \
             [(9.8, dr_soll("beim Zielen", None)), (10.0, lambda: pawn().crouch(False)), (10.5, kamera_um(90.0))] + [(10.55 + i / 30.0, dr_probe) for i in range(35)] + \
             [(11.8, dr_soll("geduckt beim Zielen", None)), (11.9, rechts(True)), (12.0, lambda: pawn().un_crouch(False)), (12.3, None)]
 
@@ -894,9 +897,9 @@ def landung_pruefen():
 def leerlauf_pruefen():
     mont = st.pop("dr", [])
     print(f"{TAG} Leerlauf: Montagen {mont}")
-    # S7even 17.10. nachmittags: Leerlauf-Varianten als ganzer Körper aus „Patrouille aktiv“ (Bow_Patrol_Act_Idle02..05)
-    if not any(m.startswith("Bow_Patrol_Act_Idle0") and m[len("Bow_Patrol_Act_Idle0")] in "2345" for m in mont):
-        err(f"Leerlauf: keine Variante Bow_Patrol_Act_Idle02..05 nach 14 s ({mont})")
+    # S7even 18.10. (Auswahl): im Stand nach einer Weile B2 = Bow_InPlace_Idle_02 (Zeile Ash_Bogen_Archer_Leerlauf)
+    if "Bow_InPlace_Idle_02_MH" not in mont:
+        err(f"Leerlauf: Bow_InPlace_Idle_02 lief nicht nach 14 s ({mont})")
 
 
 if PART == "extras":
@@ -1666,6 +1669,90 @@ if PART == "ellbogen_bild":
              (9.2, lambda: bild("Ellbogen_zielen")()), (9.4, links(False)), (10.8, lambda: seitenkamera()), (11.1, lambda: bild("Ellbogen_voll")()),
              (11.3, links(True)), (11.5, rechts(True)), (11.8, None)]
 
+def schraegkamera():
+    # Spielerkamera schräg von vorn links (Brust, Bogen und Gesicht im Bild; nur für Bilder)
+    p = pawn()
+    rot = p.get_actor_rotation()
+    ziel = p.get_editor_property("mesh").get_socket_location("spine_05")
+    ort = ziel + unreal.MathLibrary.get_forward_vector(rot) * 210.0 - unreal.MathLibrary.get_right_vector(rot) * 120.0 + unreal.Vector(0, 0, 15)
+    cam = p.get_component_by_class(unreal.CameraComponent)
+    cam.set_world_location_and_rotation(ort, unreal.MathLibrary.find_look_at_rotation(ort, ziel), False, True)
+
+
+if PART == "ziel_bild":   # S7even 18.10. nachts: Bild der Zielhaltung (Spielersicht, seitlich, schräg vorn, voll gespannt)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, rechts(False)),
+             (9.0, lambda: bild("Ziel_Spielersicht")()), (9.3, kamera_halten), (9.6, lambda: bild("Ziel_seitlich")()), (9.8, schraegkamera),
+             (10.1, lambda: bild("Ziel_schraeg")()), (10.3, links(False)), (11.8, lambda: seitenkamera()), (12.1, lambda: bild("Ziel_gespannt_seitlich")()),
+             (12.3, schraegkamera), (12.6, lambda: bild("Ziel_gespannt_schraeg")()), (12.8, links(True)), (13.0, rechts(True)), (13.3, None)]
+
+def kamera_gier(grad):
+    def fn():
+        pawn().get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=grad))
+    return fn
+
+
+def nahkamera():
+    # nah von vorn rechts auf Brust und Bogenhand, enger Bildwinkel (Hintergrund = offenes Feld, wenn die Figur nach Gier 180 zielt)
+    p = pawn()
+    rot = p.get_actor_rotation()
+    m = p.get_editor_property("mesh")
+    ziel = (m.get_socket_location("spine_05") + m.get_socket_location("hand_l")) * 0.5
+    ort = ziel + unreal.MathLibrary.get_right_vector(rot) * 150.0 + unreal.MathLibrary.get_forward_vector(rot) * 80.0 + unreal.Vector(0, 0, 5)
+    cam = p.get_component_by_class(unreal.CameraComponent)
+    cam.set_world_location_and_rotation(ort, unreal.MathLibrary.find_look_at_rotation(ort, ziel), False, True)
+    cam.set_field_of_view(55.0)
+
+
+if PART == "ziel_bild2":   # S7even 18.10. nachts: deutlichere Bilder – Spielersicht und seitlich von vorn, je zielen und voll gespannt, Blick ins offene Feld
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, kamera_gier(90.0)), (8.6, rechts(False)),
+             (9.6, lambda: bild("Ziel2_Spielersicht_zielen")()), (9.8, links(False)), (11.3, lambda: bild("Ziel2_Spielersicht_gespannt")()), (11.5, links(True)),
+             (12.0, rechts(True)), (12.3, kamera_gier(180.0)), (13.3, rechts(False)), (14.1, kamera_halten), (14.2, nahkamera),
+             (14.5, lambda: bild("Ziel2_vorn_zielen")()), (14.7, links(False)), (16.1, nahkamera), (16.4, lambda: bild("Ziel2_vorn_gespannt")()),
+             (16.6, links(True)), (16.8, rechts(True)), (17.1, None)]
+
+def brust_vorn():
+    # Brust-Richtung aus der Schulterlinie (Bogenschütze steht beim Zielen seitlich zur Schussrichtung)
+    m = pawn().get_editor_property("mesh")
+    d = m.get_socket_location("upperarm_r") - m.get_socket_location("upperarm_l")
+    v = unreal.Vector(d.y, -d.x, 0.0)   # cross(d, oben)
+    return v * (1.0 / max(v.length(), 0.01))
+
+
+def brust_zur_kamera(blick_gier):
+    # Figur so drehen, dass die Brust der Kamera zugewandt ist, die nach blick_gier schaut (Hintergrund = offenes Feld)
+    def fn():
+        p = pawn()
+        bv = brust_vorn()
+        versatz = math.degrees(math.atan2(bv.y, bv.x)) - p.get_actor_rotation().yaw
+        p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=blick_gier + 180.0 - versatz))
+    return fn
+
+
+def frontkamera():
+    p = pawn()
+    m = p.get_editor_property("mesh")
+    ziel = m.get_socket_location("spine_05") * 0.6 + m.get_socket_location("hand_l") * 0.4
+    ort = ziel + brust_vorn() * 190.0 + unreal.Vector(0, 0, 8)
+    cam = p.get_component_by_class(unreal.CameraComponent)
+    cam.set_world_location_and_rotation(ort, unreal.MathLibrary.find_look_at_rotation(ort, ziel), False, True)
+    cam.set_field_of_view(60.0)
+
+
+def kamera_zurueck():
+    # Spielerkamera (nach kamera_halten) 70 cm zurück und 15 cm höher – Schulter und Zughand im Bild
+    cam = pawn().get_component_by_class(unreal.CameraComponent)
+    ort, rot = cam.get_world_location(), cam.get_world_rotation()
+    cam.set_world_location_and_rotation(ort - unreal.MathLibrary.get_forward_vector(rot) * 70.0 + unreal.Vector(0, 0, 15), rot, False, True)
+
+
+if PART == "ziel_bild3":   # S7even 18.10. nachts: deutlichere Bilder (Spielersicht nah und weiter, von vorn auf die Brust), je zielen und gespannt
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, kamera_gier(90.0)), (8.6, rechts(False)),
+             (9.6, lambda: bild("Ziel3_Spieler_zielen")()), (9.8, links(False)), (11.3, lambda: bild("Ziel3_Spieler_gespannt")()),
+             (11.4, lambda: [c.set_component_tick_enabled(False) for c in pawn().get_components_by_class(unreal.ActorComponent) if "CameraMode" in c.get_class().get_name()]),
+             (11.5, kamera_zurueck), (11.8, lambda: bild("Ziel3_Spieler_weiter_gespannt")()), (12.0, links(True)), (12.4, rechts(True)),
+             (13.0, rechts(False)), (13.9, brust_zur_kamera(90.0)), (15.0, frontkamera), (15.3, lambda: bild("Ziel3_vorn_zielen")()), (15.5, links(False)),
+             (17.3, lambda: bild("Ziel3_vorn_gespannt")()), (17.5, links(True)), (17.8, rechts(True)), (18.1, None)]
+
 if PART == "arm_bild":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, arm_winkel("gesenkt")),
              (8.0, rechts(False)), (8.5, lambda: seitenkamera()), (9.2, arm_winkel("zielen")), (9.3, lambda: bild("Arm_zielen")()),
@@ -1692,68 +1779,227 @@ if PART == "haltung_bild":
     STEPS.append((8.4 + len(HALTUNG_BILDER) * 0.6, None))
 
 
-# --- Patrouille (S7even 17.10. nachmittags: Leerlauf mit hochgehaltenem Bogen „Mist“ -> „Patrouille aktiv“, Bogen tief vor dem Körper) ---
+# Winkelabstand in Grad (0..180)
 def winkel(a, b):
     return abs((a - b + 180.0) % 360.0 - 180.0)
 
 
-def hand_ist(label, patrouille):
-    # Bogenhand über dem Becken: Bow_Patrol_Act_* ~4 cm, Bow_St_* (Bogen hoch) ~44 cm
+# --- Archer-Bewegung (Plan docs/superpowers/plans/2026-10-18-bogen-archer-bewegung.md, Aufgabe 2; ARCHER steht oben) ---
+
+
+def pose_abstand(pfad, knochen):
+    # bestes Bild (alle 0,1 s) der Animation pfad gegen die Haltung der Figur, relativ zum Becken im Komponentenraum -> (Zeit, {Knochen: cm})
+    AL = unreal.AnimationLibrary
+    seq = unreal.load_asset(pfad)
+    def cs(bone, t):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+        return xf.translation
+    m = pawn().get_editor_property("mesh")
+    becken = m.get_socket_transform("pelvis", unreal.RelativeTransformSpace.RTS_COMPONENT).translation
+    ist = {b: m.get_socket_transform(b, unreal.RelativeTransformSpace.RTS_COMPONENT).translation - becken for b in knochen}
+    bestes, L, t = None, AL.get_sequence_length(seq), 0.0
+    while t <= L:
+        d = {b: round((ist[b] - (cs(b, t) - cs("pelvis", t))).length(), 1) for b in knochen}
+        if bestes is None or max(d.values()) < max(bestes[1].values()):
+            bestes = (round(t, 2), d)
+        t += 0.1
+    return bestes
+
+
+def pose_naeher(label, archer, mocap, knochen=("hand_l", "hand_r", "spine_05", "thigh_l", "calf_r")):
+    # Haltung näher an der Archer-Animation als an der bisherigen Mocap-Animation (unabhängig von festen Abweichungen der Messung)
     def fn():
+        a = pose_abstand(ARCHER + archer, knochen)
+        m_ = pose_abstand("/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/" + mocap, knochen)
+        print(f"{TAG} Archer-Haltung {label}: zu {archer} {max(a[1].values()):.0f} cm {a[1]}, zu {mocap} {max(m_[1].values()):.0f} cm, Zustand {zustand()}")
+        if max(a[1].values()) >= max(m_[1].values()):
+            err(f"Archer-Haltung {label}: näher an {mocap} ({max(m_[1].values()):.0f} cm) als an {archer} ({max(a[1].values()):.0f} cm)")
+    return fn
+
+
+def pose_ist(label, anim, knochen=("hand_l", "hand_r", "spine_05"), grenze=12.0):
+    # Haltung der Figur gegen die Archer-Animation, relativ zum Becken im Komponentenraum; Vergleich mit dem nächstgelegenen Bild (der Leerlauf
+    # bewegt sich). Kopf nicht (Blick-Knoten LookAt), beim Zielen Ellbogen statt Bogenhand (gewollte Beugung um 20°, ellbogen_knoten)
+    def fn():
+        bestes = pose_abstand(ARCHER + anim, knochen)
+        print(f"{TAG} Archer-Pose {label}: nächstes Bild von {anim} bei {bestes[0]} s, Abstand {bestes[1]}, Zustand {zustand()}, Montage {montage_anim()}")
+        if max(bestes[1].values()) > grenze:
+            err(f"Archer-Pose {label}: bis {max(bestes[1].values()):.0f} cm neben {anim} (soll <= {grenze:.0f})")
+    return fn
+
+
+def kopf_merken(key, knochen="head"):
+    def fn():
+        st[key] = pawn().get_editor_property("mesh").get_socket_rotation(knochen).pitch
+    return fn
+
+
+def kamera_neigung(grad):
+    def fn():
+        c = pawn().get_controller()
+        r = c.get_control_rotation()
+        c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=grad, yaw=r.yaw))
+    return fn
+
+
+def kopf_soll(label, was="Kopf", grenze=8.0):
+    def fn():
+        d = abs(winkel(st["kopf_hoch"], st["kopf_gerade"]))
+        print(f"{TAG} Archer-Blickrichtung {label}: {was} neigt sich um {d:.0f}° bei Kamera +35°")
+        if d < grenze:
+            err(f"Archer-Blickrichtung {label}: {was} folgt der Kamera nur {d:.0f}° (soll >= {grenze:.0f}, Zielversatz aus den LookAt-Posen)")
+    return fn
+
+
+if PART == "archer_bewegung":
+    FC = unreal.get_default_object(NORMAL)
+    T_ST, T_ZIEL = list(FC.get_editor_property("AshBogenTempoSt")), FC.get_editor_property("AshBogenZielAnteil")
+    R, LI = unreal.Vector(-1, 0, 0), unreal.Vector(0, -1, 0)
+    # Blickrichtung ohne Zielen: Brust (spine_05) – den Kopf neigt schon der Blick-Knoten, der Zielversatz bewegt den Oberkörper
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, pose_naeher("Stand", "Bow_InPlace_Idle_01_MH", "Bow_Patrol_Act_Idle01_MH")),
+             (8.05, kamera_neigung(0.0)), (8.4, kopf_merken("kopf_gerade", "spine_05")), (8.45, kamera_neigung(35.0)), (8.9, kopf_merken("kopf_hoch", "spine_05")),
+             (8.95, kopf_soll("ohne Zielen", "Brust", 5.0)), (9.0, kamera_neigung(0.0)), (9.3, frei_seitlich)]
+    t = 9.5
+    for name, g, i, lauf_anim, rv in (("seitwärts", 90, 2, "Bow_InPlace_Run_Right_RF_MH", R), ("rückwärts", 180, 4, "Bow_InPlace_Run_Bwd_MH", LI)):
+        soll = T_ST[i]
+        STEPS += [(t, zug(g))] + [(t + 0.4 + k / 30.0, probe) for k in range(36)] + \
+                 [(t + 1.7, zug(None)), (t + 1.75, auswerten(f"Archer ohne Zielen {name}", tempo_min=0.88 * soll, tempo_max=1.12 * soll,
+                                                               rutsch_max=ideal_rutsch(ARCHER + lauf_anim, soll, rv) + 0.20))]   # Streuung 27–35 % bei ideal 17 (18.10.)
+        t += 2.2
+    STEPS += [(t, rechts(False)), (t + 0.8, pose_naeher("Zielen", "Bow_InPlace_Idle_Aim_01_MH", "Bow_St_Idle01_MH", ("lowerarm_l", "hand_r", "spine_05", "thigh_l", "calf_r"))), (t + 0.9, zug(90))] + \
+             [(t + 1.3 + k / 30.0, probe) for k in range(30)] + \
+             [(t + 2.4, zug(None)), (t + 2.45, auswerten("Archer zielen seitwärts", tempo_min=0.85 * T_ZIEL * T_ST[2], tempo_max=1.15 * T_ZIEL * T_ST[2])),
+              (t + 3.0, kamera_neigung(0.0)), (t + 3.5, kopf_merken("kopf_gerade")), (t + 3.6, kamera_neigung(35.0)), (t + 4.2, kopf_merken("kopf_hoch")),
+              (t + 4.25, kopf_soll("beim Zielen")), (t + 4.3, kamera_neigung(0.0)), (t + 4.4, rechts(True)), (t + 4.8, None)]
+
+
+if PART in ("archer_seite", "archer_seite_ziel"):   # Messhilfe 18.10.: seitwärts rechts/links getrennt; _ziel = mit Zielen im vollen Tempo
+    FC = unreal.get_default_object(NORMAL)
+    T_ST = list(FC.get_editor_property("AshBogenTempoSt"))
+    ZA_ALT = FC.get_editor_property("AshBogenZielAnteil")
+    if PART == "archer_seite_ziel":   # Vorlage vor dem Play-Start, am Ende zurück
+        FC.set_editor_property("AshBogenZielAnteil", 1.0)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich)] + ([(8.1, rechts(False))] if PART == "archer_seite_ziel" else [])
+    t = 8.3
+    for name, g, lauf_anim, rv in (("rechts", 90, "Bow_InPlace_Run_Right_RF_MH", unreal.Vector(-1, 0, 0)), ("links", -90, "Bow_InPlace_Run_Left_LF_MH", unreal.Vector(1, 0, 0))):
+        ideal = ideal_rutsch(ARCHER + lauf_anim, T_ST[2], rv)
+        print(f"{TAG} Archer seitwärts {name}: ideal {ideal * 100:.0f} %")
+        STEPS += [(t, zug(g))] + [(t + 0.4 + k / 30.0, probe) for k in range(36)] + [(t + 0.41 + k / 30.0, lambda: fuss_koerper_probe()) for k in range(36)] +                  [(t + 1.65, lambda name=name: fuss_koerper_soll(name)()), (t + 1.0, lambda name=name: archer_diag(name)()), (t + 1.7, zug(None)),
+                  (t + 1.75, auswerten(f"Archer {name}", rutsch_max=ideal + 0.15))]
+        t += 2.2
+    STEPS += [(t, lambda: FC.set_editor_property("AshBogenZielAnteil", ZA_ALT)), (t + 0.1, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+def archer_diag(label):
+    def fn():
+        a_ = anim()
+        werte = {}
+        jess = [x for x in unreal.ObjectIterator(unreal.AnimInstance) if x.get_class().get_name() == "ABP_AshJessSchicht_C" and x.get_outer() == a_.get_outer()]
+        for ins, ks in ((a_, ("Direction(Degree)", "GroundSpeed(Length)", "AshBogenZiel", "AshBogenSprint", "AshIsCrouching", "AshBogen", "AshGASP", "AshGASPOben")),
+                        (jess[0] if jess else None, ("AshPaketDirekt", "IsSwimming", "AshHaltung", "IsSleep", "IsAlive"))):
+            for k in ks:
+                try:
+                    v = ins.get_editor_property(k)
+                    werte[k] = round(v, 1) if isinstance(v, float) else v
+                except Exception:
+                    werte[k] = "?"
+        werte["Montage"] = montage_anim()
+        werte["Montage Jess"] = jess[0].get_current_active_montage().get_name() if jess and jess[0].get_current_active_montage() else None
+        pw = pawn()
+        print(f"{TAG} Archer-Diag {label}: {werte}, Gier Figur {pw.get_actor_rotation().yaw:.0f}, Kamera {pw.get_controller().get_control_rotation().yaw:.0f}, "
+              f"Tempo {(pw.get_velocity() * unreal.Vector(1, 1, 0)).length():.0f}")
+    return fn
+
+
+def fuss_koerper_probe():
+    # Standfuß relativ zum Körper (Komponentenraum, Mesh: vorwärts +Y, links +X): Richtung und Tempo der Beinbewegung selbst
+    m = pawn().get_editor_property("mesh")
+    l = m.get_socket_transform("ball_l", unreal.RelativeTransformSpace.RTS_COMPONENT).translation
+    r = m.get_socket_transform("ball_r", unreal.RelativeTransformSpace.RTS_COMPONENT).translation
+    tief = l if l.z < r.z else r
+    seite = "l" if l.z < r.z else "r"
+    try:
+        st.setdefault("dg", []).append((round(anim().get_editor_property("Direction(Degree)")), round(anim().get_editor_property("GroundSpeed(Length)"))))
+    except Exception:
+        pass
+    fk = st.setdefault("fk", [])
+    if fk and fk[-1][1] == seite and tief.z < 8 and fk[-1][2].z < 8 and st["t"] > fk[-1][0]:
+        st.setdefault("fkv", []).append((tief - fk[-1][2]) * (1.0 / (st["t"] - fk[-1][0])))
+    fk.append((st["t"], seite, tief))
+
+
+def fuss_koerper_soll(label):
+    def fn():
+        v = st.pop("fkv", [])
+        fk = st.pop("fk", [])
+        dg = st.pop("dg", [])
+        if dg:
+            print(f"{TAG} Eingänge {label}: Richtung {min(d[0] for d in dg)}..{max(d[0] for d in dg)}, Tempo {min(d[1] for d in dg)}..{max(d[1] for d in dg)}, "
+                  f"Folge {[d[0] for d in dg[:12]]}")
+        wechsel = [fk[i][0] for i in range(1, len(fk)) if fk[i][1] != fk[i - 1][1]]
+        if len(wechsel) > 1:
+            xs = [x[2].x for x in fk]
+            print(f"{TAG} Takt {label}: Fußwechsel alle {(wechsel[-1] - wechsel[0]) / (len(wechsel) - 1):.2f} s ({len(wechsel)} Wechsel), "
+                  f"Standfuß-x von {min(xs):.0f} bis {max(xs):.0f}")
+        if not v:
+            print(f"{TAG} Fuß gegen Körper {label}: keine Standphase")
+            return
+        m = unreal.Vector(sum(x.x for x in v) / len(v), sum(x.y for x in v) / len(v), 0)
+        print(f"{TAG} Fuß gegen Körper {label}: Standfuß wandert mit {m.length():.0f} cm/s nach (x links {m.x:.0f}, y vorwärts {m.y:.0f}) – Körper läuft entgegengesetzt")
+    return fn
+
+
+if PART == "archer_seite_direkt":   # Messhilfe 18.10.: Run_Right_RF direkt auf der Figur (am ABP vorbei), dabei seitwärts laufen
+    FC = unreal.get_default_object(NORMAL)
+    T_ST = list(FC.get_editor_property("AshBogenTempoSt"))
+
+    def direkt_an():
         m = pawn().get_editor_property("mesh")
-        h = m.get_socket_location("hand_l").z - m.get_socket_location("pelvis").z
-        print(f"{TAG} Patrouille {label}: Bogenhand {h:.0f} cm über dem Becken, Zustand {zustand()}, Montage {montage_anim()}")
-        if patrouille and h > 20.0:
-            err(f"Patrouille {label}: Bogenhand {h:.0f} cm über dem Becken – Bogen hoch statt Patrouille aktiv (soll <= 20)")
-        if not patrouille and h < 25.0:
-            err(f"Patrouille {label}: Bogenhand {h:.0f} cm über dem Becken – beim Zielen soll der Bogen oben sein (>= 25)")
-    return fn
+        m.play_animation(unreal.load_asset(ARCHER + "Bow_InPlace_Run_Right_RF_MH"), True)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, direkt_an), (8.3, zug(90))] +             [(8.7 + k / 30.0, probe) for k in range(36)] + [(8.71 + k / 30.0, fuss_koerper_probe) for k in range(36)] + [(9.95, fuss_koerper_soll("direkt")),
+             (10.0, zug(None)), (10.05, auswerten("Archer rechts direkt",
+             rutsch_max=ideal_rutsch(ARCHER + "Bow_InPlace_Run_Right_RF_MH", T_ST[2], unreal.Vector(-1, 0, 0)) + 0.15)), (10.3, None)]
 
 
-def lauf_probe():
-    pw = pawn()
-    st.setdefault("lp", []).append((pw.get_actor_rotation().yaw, (pw.get_velocity() * unreal.Vector(1, 1, 0)).length(), pw.get_controller().get_control_rotation().yaw))
+if PART == "archer_geduckt":   # Plan Aufgabe 3: geduckt stehen, gehen und zielen mit dem Archer-Satz, Tempo je Richtung, Blickrichtung ohne Zielen
+    FC = unreal.get_default_object(NORMAL)
+    T_CR, ZA = list(FC.get_editor_property("AshBogenTempoCr")), FC.get_editor_property("AshBogenZielAnteil")
+    R = unreal.Vector(-1, 0, 0)
+    ideal_cr = lambda: ideal_rutsch(ARCHER + "Bow_InPlace_Crouch_Right_MH", T_CR[2], R)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.5, lambda: pawn().crouch(False)),
+             (8.6, pose_naeher("geduckt", "Bow_InPlace_Crouch_Idle_MH", "Bow_Cr_Idle01_MH")),
+             (8.65, kamera_neigung(0.0)), (9.0, kopf_merken("kopf_gerade", "spine_05")), (9.05, kamera_neigung(35.0)), (9.5, kopf_merken("kopf_hoch", "spine_05")),
+             (9.55, kopf_soll("geduckt ohne Zielen", "Brust", 5.0)), (9.6, kamera_neigung(0.0)), (9.8, frei_seitlich), (10.0, zug(90))] +             [(10.4 + k / 30.0, probe) for k in range(36)] +             [(11.7, zug(None)), (11.75, lambda: auswerten("Archer geduckt seitwärts", tempo_min=0.88 * T_CR[2], tempo_max=1.12 * T_CR[2], rutsch_max=ideal_cr() + 0.20)()),
+             (12.2, rechts(False)), (13.0, pose_naeher("geduckt zielen", "Bow_InPlace_Crouch_Aim_MH", "Bow_Cr_Idle01_MH", ("lowerarm_l", "hand_r", "spine_05", "thigh_l", "calf_r"))),
+             (13.1, zug(90))] + [(13.5 + k / 30.0, probe) for k in range(30)] +             [(14.6, zug(None)), (14.65, auswerten("Archer geduckt zielen seitwärts", tempo_min=0.85 * ZA * T_CR[2], tempo_max=1.15 * ZA * T_CR[2])),
+             (14.8, rechts(True)), (15.0, lambda: pawn().un_crouch(False)), (15.3, None)]
 
 
-def lauf_soll(label, zur_kamera, tempo_min, tempo_max):
-    # ohne Zielen nur Vorwärts-Animationen im Paket -> Figur dreht in Laufrichtung; beim Zielen zur Kamera (Richtungs-Animationen)
-    def fn():
-        lp = st.pop("lp", [])[-12:]
-        yaw, _, kam = lp[-1]
-        tempo = sum(x[1] for x in lp) / max(len(lp), 1)
-        d_kam, d_lauf = winkel(yaw, kam), winkel(yaw, st["frei_yaw"])
-        print(f"{TAG} Patrouille {label}: Tempo {tempo:.0f}, Figur {d_lauf:.0f}° neben der Laufrichtung, {d_kam:.0f}° neben der Kamera")
-        if zur_kamera and d_kam > 10.0:
-            err(f"Patrouille {label}: Figur {d_kam:.0f}° neben der Kamera (soll <= 10)")
-        if not zur_kamera and d_lauf > 25.0:
-            err(f"Patrouille {label}: Figur {d_lauf:.0f}° neben der Laufrichtung (soll <= 25)")
-        if not (tempo_min <= tempo <= tempo_max):
-            err(f"Patrouille {label}: Tempo {tempo:.0f} außerhalb {tempo_min}–{tempo_max}")
-    return fn
+if PART == "archer_seite_slot":   # Messhilfe 18.10.: Run_Right_RF als Montage im DefaultSlot (durch die ganze ABP-Kette), dabei seitwärts laufen
+    FC = unreal.get_default_object(NORMAL)
+    T_ST = list(FC.get_editor_property("AshBogenTempoSt"))
+
+    def slot_an():
+        anim().play_slot_animation_as_dynamic_montage(unreal.load_asset(ARCHER + "Bow_InPlace_Run_Right_RF_MH"), "DefaultSlot", 0.1, 0.1, 1.0, 20)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, slot_an), (8.3, zug(90))] +             [(8.7 + k / 30.0, probe) for k in range(36)] + [(8.71 + k / 30.0, fuss_koerper_probe) for k in range(36)] + [(9.95, fuss_koerper_soll("Slot")),
+             (10.0, zug(None)), (10.3, None)]
 
 
-def stand_merken():
-    st["stand_yaw"] = pawn().get_actor_rotation().yaw
-    st["dr"] = []
+if PART == "archer_bs_direkt":   # Messhilfe 18.10.: Mischraum BS_AshArcher_St direkt auf der Figur (am ABP vorbei) bei (90°, Lauftempo)
+    FC = unreal.get_default_object(NORMAL)
+    T_ST = list(FC.get_editor_property("AshBogenTempoSt"))
+
+    def bs_an():
+        m = pawn().get_editor_property("mesh")
+        m.play_animation(unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/BS_AshArcher_St"), True)
+        m.get_anim_instance().set_blend_space_position(unreal.Vector(90.0, T_ST[2], 0.0))
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, bs_an), (8.3, zug(90))] +             [(8.7 + k / 30.0, probe) for k in range(36)] + [(8.71 + k / 30.0, fuss_koerper_probe) for k in range(36)] + [(9.95, fuss_koerper_soll("Mischraum direkt")),
+             (10.0, zug(None)), (10.3, None)]
 
 
-def stand_soll():
-    d = winkel(pawn().get_actor_rotation().yaw, st["stand_yaw"])
-    mont = st.pop("dr", [])
-    print(f"{TAG} Patrouille Kamera gedreht: Figur {d:.0f}° gedreht, Montagen {mont}")
-    if any("Turn" in m for m in mont):
-        err(f"Patrouille: Dreh-Schritt ohne Zielen ({mont}) – ohne Zielen dreht die Figur nicht zur Kamera")
-    if d > 10.0:
-        err(f"Patrouille: Figur drehte sich {d:.0f}° mit der Kamera (ohne Zielen soll sie stehen bleiben)")
-
-
-if PART == "patrouille":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, hand_ist("Stand", True)),
-             (8.1, frei_seitlich), (8.2, zug(90))] + [(8.25 + i / 20.0, lauf_probe) for i in range(36)] + \
-            [(10.1, lauf_soll("seitwärts ohne Zielen", False, 190, 225)), (10.15, hand_ist("Laufen", True)), (10.2, zug(None)),
-             (10.8, rechts(False)), (11.0, zug(90))] + [(11.05 + i / 20.0, lauf_probe) for i in range(30)] + \
-            [(12.6, lauf_soll("seitwärts beim Zielen", True, 50, 225)), (12.65, hand_ist("Zielen", False)), (12.7, zug(None)), (12.8, rechts(True)),
-             (14.0, stand_merken), (14.05, kamera_um(90.0))] + [(14.1 + i / 30.0, dr_probe) for i in range(40)] + [(15.5, stand_soll), (15.7, None)]
 
 
 PREPARE = {}

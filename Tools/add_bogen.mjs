@@ -595,17 +595,12 @@ if (STEPS.includes("drehen")) {
   (bind st1 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoSt) (+ i 1)))
   (bind cr0 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoCr) i))
   (bind cr1 (Utilities|Array|Get(acopy) (Variables|Ash|Bogen|GetAshBogenTempoCr) (+ i 1)))
-  ; S7even 17.10. nachmittags: aufrecht ohne Zielen (Zustand 1) „Patrouille aktiv“ – das Paket hat dafür nur Vorwärts-Animationen -> Figur
-  ; dreht in Laufrichtung, Tempo = Fuß-Tempo von Bow_Patrol_Run (AshBogenTempoPatrouille); zielen/spannen (Zustand 2..4) -> zur Kamera
-  (bind bz (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)))
-  (bind zielt (and (>= bz 2) (<= bz 4)))
-  (bind lauf (select geduckt (Math|Float|Lerp cr0 cr1 f) (select zielt (Math|Float|Lerp st0 st1 f) (Variables|Ash|Bogen|GetAshBogenTempoPatrouille))))
+  ; Archer-Bewegung (S7even 18.10., Entwurf 2026-10-18-bogen-archer-bewegung): alle Richtungen vorhanden -> immer zur Kamera, Tempo je Richtung
+  (bind lauf (select geduckt (Math|Float|Lerp cr0 cr1 f) (Math|Float|Lerp st0 st1 f)))
   (bind tempo (* lauf (select (Variables|State|Interactions|GetShouldAiming) (Variables|Ash|Bogen|GetAshBogenZielAnteil) 1.0)))
-  ; geduckt hat das Paket Richtungs-Animationen (Mischraum rechnet die Richtung zur Kamera) -> geduckt wie beim Zielen zur Kamera
-  (bind zurKamera (or zielt geduckt))
   (if bogen
-    (Class|CharacterMovementComponent|SetOrientRotationtoMovement (not zurKamera) ${cm})
-    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation zurKamera ${cm})
+    (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
+    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation true ${cm})
     (Class|CharacterMovementComponent|SetRotationRate (Math|Rotator|MakeRotator 0.0 0.0 (select (> (Variables|Default|GetAshBogenDrehTempo) 0.0) (Variables|Default|GetAshBogenDrehTempo) 540.0)) ${cm})
     ; ESRPGs Zielwerte selbst auf das Mocap-Tempo stellen (sonst zieht ESRPG das Höchsttempo zurück zu 515/232)
     (Variables|Settings|Base|SetRunSpeed tempo)
@@ -973,7 +968,9 @@ if (STEPS.includes("abp")) {
     console.log(`ASH-BG abp: Mocap ohne Mischung eingebaut (${weg.size} Knoten entfernt)`);
   }
   // 2) geduckt zielen mit AO_AshBogen_Cr
-  if ((await call("find_nodes", { graph, title: "AO_AshBogen_Cr" })).some(n => /BlendSpacePlayer/.test(n.refPath))) console.log("ASH-BG abp: AO geduckt schon da");   // AO_AshBogen_Cr hing bisher nirgends
+  // schon da = geduckter Zielversatz hängt (seit 18.10. nach Knoten-Tausch AO_AshArcher_CrZiel)
+  const crDa = async t => (await call("find_nodes", { graph, title: t })).some(n => /BlendSpacePlayer/.test(n.refPath));
+  if (await crDa("AO_AshBogen_Cr") || await crDa("AO_AshArcher_CrZiel")) console.log("ASH-BG abp: AO geduckt schon da");   // AO_AshBogen_Cr hing bisher nirgends
   else {
     const ao = (await call("find_nodes", { graph, title: "AO_AshBogen_St" })).find(n => /BlendSpacePlayer/.test(n.refPath));
     const add = (await info(ao)).output_pins[0].connected_pins[0].node;
@@ -1007,6 +1004,36 @@ if (STEPS.includes("abp")) {
     await verbinde(await mk("Variables|Ash|Bogen|GetAshEllbogenRot", 400, 800), null, mb, "Rotation");   // Kategorie Ash|Bogen
     await verbinde(await getter("AshEllbogenAlpha", 400, 860), null, mb, "Alpha");
     console.log("ASH-BG abp: Ellbogen eingebaut");
+  }
+  // 5) Archer 18.10.: Blickrichtung auch ohne Zielen – Zielversatz AO_AshArcher_St (LookAt-Posen) additiv über dem gesenkten Mischraum
+  // BS_AshArcher_St (Knoten-Tausch: bogen_setup.py archer_abp)
+  {
+    const genau = async (titel) => {
+      const out = [];
+      // gelöschte Knoten (noch im Speicher) liefern keinen Titel -> überspringen (18.10.)
+      for (const n of await call("find_nodes", { graph, title: titel })) {
+        let t = "";
+        try { t = (await info(n)).type_id ?? ""; } catch { continue; }
+        if (t.includes(`'${titel}'`)) out.push(n);
+      }
+      return out;
+    };
+    // Aufgabe 3: geduckt ebenso (AO_AshArcher_Cr über BS_AshArcher_Cr)
+    for (const [h, y] of [["St", -1900], ["Cr", -2300]]) {
+      if ((await genau(`AO_AshArcher_${h}`)).length) { console.log(`ASH-BG abp: Archer-Blickrichtung ohne Zielen ${h} schon da`); continue; }
+      const bsK = (await genau(`BS_AshArcher_${h}`))[0];
+      if (!bsK) throw new Error(`BS_AshArcher_${h}-Knoten fehlt (erst bogen_setup.py archer_abp)`);
+      const ziel = (await info(bsK)).output_pins[0].connected_pins[0];
+      await call("break_pins", { output_pin: pin(bsK, "out", 0), input_pin: ziel });
+      const add = await mk("Animation|Blends|ApplyMeshSpaceAdditive", -3000, y);
+      const ao = await mk(`Animation|BlendSpaces|BlendspacePlayer'AO_AshArcher_${h}'`, -3300, y + 100);
+      await verbinde(bsK, null, add, "Base");
+      await verbinde(ao, null, add, "Additive");
+      await verbinde(await getter("AshBogenYaw", -3600, y + 80), null, ao, "X");
+      await verbinde(await getter("AshBogenPitch", -3600, y + 140), null, ao, "Y");
+      await call("connect_pins", { output_pin: pin(add, "out", 0), input_pin: ziel });
+      console.log(`ASH-BG abp: Archer-Blickrichtung ohne Zielen ${h} eingebaut`);
+    }
   }
   // 3) Werte jedes Bild (ersetzt bewegung_abp.mjs bogen_abp-Teil AshBogenUpdate; Aufruf aus dem EventGraph bleibt)
   const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
