@@ -1173,6 +1173,37 @@ if (STEPS.includes("stimme")) {
 }
 
 
+// BFL_AshWorld.AshAufheben (Schritt handlungen; Schritt aufheben schreibt nur diese Funktion – handlungen schreibt auch Ufer/Handlung neu)
+const AUFHEBEN = `(fn AshAufheben (Spieler Gegenstand)
+  (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self Spieler)
+    (:then
+      (bind ch (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self Spieler)))
+      (bind h (- (.z (Transformation|GetActorLocation :self Gegenstand)) (.z (Transformation|GetWorldLocation :self (Class|Character|GetMesh :self ch)))))
+      ; S7even 19.10.: „wenn ich was aufhebe und mich direkt bewege, gleitet er über den Boden“ – Ganzkörper-Aufheben nur im Stand; bis
+      ; AshAufhebenBis bricht BP_AshPlayerCharacter.AshAufhebenLos es ab, sobald die Figur läuft (der Gegenstand ist da schon aufgehoben)
+      (bind ash (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ch))
+      (if (< (Math|Vector|VectorLengthXY (Transformation|GetVelocity :self ch)) 60.0)
+      (Class|BPAshPlayerCharacter|SetAshAufhebenBis :self ash :AshAufhebenBis (+ (Utilities|Time|GetGameTimeinSeconds) 2.5))
+      ; S7even 15.10.: Simple Survival Pack, stehend/geduckt je nach Höhe über den Füßen; über 150 cm ohne Animation
+      (if (Class|Character|GetIsCrouched :self ch)
+        (if (< h 25.0)
+          (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Duck_Boden")
+          (elif (< h 150.0)
+            (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Duck_Hoch")))
+        (else
+          (if (< h 50.0)
+            (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Boden")
+            (elif (< h 150.0)
+              (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Hoch")))))))
+    (:CastFailed)))`;
+if (STEPS.includes("aufheben")) {
+  const BFL = "/Game/Ash/Core/BFL_AshWorld.BFL_AshWorld";
+  await compile(BFL, false);
+  await writeFn(BFL, "AshAufheben", [], AUFHEBEN);
+  await compile(BFL, false);
+  console.log("ASH-KAMPF aufheben: AshAufheben geschrieben");
+}
+
 if (STEPS.includes("handlungen")) {
   // Bewegungs-Runde B Punkt 8 (S7even 15.10.): Handlungen mit Free100-Animationen (Zeilen: bewegung_setup.py handlungen).
   // AshHandlung spielt eine Zeile aus DT_AshAnimations_Player auf dem Server (ESRPG verteilt sie an alle). Essen/Trinken aus der
@@ -1200,23 +1231,7 @@ if (STEPS.includes("handlungen")) {
     await call("add_object_function_param", { graph: { refPath: `${BFL}:AshAufheben` }, param_name: "Spieler", object_class: { refPath: "/Script/Engine.Controller" }, input_param: true });
     await call("add_object_function_param", { graph: { refPath: `${BFL}:AshAufheben` }, param_name: "Gegenstand", object_class: { refPath: "/Script/Engine.Actor" }, input_param: true });
   }
-  await writeFn(BFL, "AshAufheben", [], `(fn AshAufheben (Spieler Gegenstand)
-  (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self Spieler)
-    (:then
-      (bind ch (Utilities|Casting|CastToCharacter :Object (Pawn|GetControlledPawn :self Spieler)))
-      (bind h (- (.z (Transformation|GetActorLocation :self Gegenstand)) (.z (Transformation|GetWorldLocation :self (Class|Character|GetMesh :self ch)))))
-      ; S7even 15.10.: Simple Survival Pack, stehend/geduckt je nach Höhe über den Füßen; über 150 cm ohne Animation
-      (if (Class|Character|GetIsCrouched :self ch)
-        (if (< h 25.0)
-          (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Duck_Boden")
-          (elif (< h 150.0)
-            (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Duck_Hoch")))
-        (else
-          (if (< h 50.0)
-            (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Boden")
-            (elif (< h 150.0)
-              (CallFunction|AshHandlung :Figur ch :Zeile "Ash_Aufheben_Hoch"))))))
-    (:CastFailed)))`);
+  await writeFn(BFL, "AshAufheben", [], AUFHEBEN);
   await compile(BFL, false);
   // Ufer: vorn in AC_AshWater.Drink / FillContainers (Server) – nur wenn das Wasser gerade nutzbar ist (sonst Animation bei jedem Druck)
   const ACW = "/Game/Ash/Systems/Water/AC_AshWater.AC_AshWater";

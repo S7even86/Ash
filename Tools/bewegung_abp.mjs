@@ -1144,7 +1144,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "links_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen", "schicht_entprellen"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "links_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen", "schicht_entprellen", "aufheben_los"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -2091,7 +2091,7 @@ if (step === "kombo_lenken") {
     (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement)))
   (CallFunction|AshHinrichtungSuchen)
   (CallFunction|AshLaufAngriff)
-  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""}${graphs.includes("AshBogenDrehen") ? "\n  (CallFunction|AshBogenDrehen)" : ""}${graphs.includes("AshBogenPfeil") ? "\n  (CallFunction|AshBogenPfeil)" : ""})` });
+  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""}${graphs.includes("AshGehenTempo") ? "\n  (CallFunction|AshGehenTempo)" : ""}${graphs.includes("AshBogenDrehen") ? "\n  (CallFunction|AshBogenDrehen)" : ""}${graphs.includes("AshBogenPfeil") ? "\n  (CallFunction|AshBogenPfeil)" : ""}${graphs.includes("AshAufhebenLos") ? "\n  (CallFunction|AshAufhebenLos)" : ""})` });
   const graph = { refPath: `${CHARB}:AshGASPMove` };
   const nodes = await call("find_nodes", { graph, title: "" });
   let last = null, has = false;
@@ -2104,6 +2104,38 @@ if (step === "kombo_lenken") {
   }
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   console.log("ASH-BEW kombo_lenken:", has ? "schon eingebaut" : "eingebaut");
+}
+
+// S7even 19.10.: „wenn ich was aufhebe und mich direkt bewege, gleitet er über den Boden“ – BFL_AshWorld.AshAufheben setzt AshAufhebenBis
+// (Ganzkörper-Aufheben im Stand, add_kampf.mjs); bis dahin bricht AshAufhebenLos das Aufheben (Kanal DefaultSlot) ab, sobald die Figur
+// läuft. Aufruf aus AshKomboLenken (danach Schritt kombo_lenken laufen lassen – vorher dessen Live-Fassung gegenlesen).
+// ponytail: feste Spanne 2,5 s statt Animationslänge; Variable nicht repliziert (Koop-Gast: Server bricht ab, Montage-Ende kommt per ESRPG)
+if (step === "aufheben_los") {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const blueprint = { refPath: CHARB };
+  if (!(await call("list_variables", { blueprint })).includes("AshAufhebenBis")) await call("add_variable", { blueprint, name: "AshAufhebenBis", type_name: "float" });
+  const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
+  if (!graphs.includes("AshAufhebenLos")) await call("add_function_graph", { blueprint, graph_name: "AshAufhebenLos" });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const fg = { refPath: `${CHARB}:AshAufhebenLos` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshAufhebenLos ()
+  (if (and (< (Utilities|Time|GetGameTimeinSeconds) (Variables|Default|GetAshAufhebenBis)) (> (Math|Vector|VectorLengthXY (Transformation|GetVelocity)) 60.0))
+    (Animation|Montage|StopSlotAnimation :self (Components|SkeletalMesh|GetAnimInstance :self (Variables|Character|GetMesh)) :InBlendOutTime 0.2 :SlotNodeName "DefaultSlot")
+    (Variables|Default|SetAshAufhebenBis 0.0)))` });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const kl = { refPath: `${CHARB}:AshKomboLenken` };
+  if (!/AshAufhebenLos/.test(await call("read_graph_dsl", { graph: kl }))) {
+    const prev = (await call("find_nodes", { graph: kl, title: "AshBogenPfeil" })).find(n => /CallFunction/.test(n.refPath));
+    const pi = await info(prev);
+    const c = await call("create_node", { graph: kl, type_id: "CallFunction|AshAufhebenLos", pos: { x: 3200, y: 400 } });
+    const ci = await info(c);
+    await link(prev, pi, pi.output_pins.find(p => /then/i.test(p.name)).name, c, ci, ci.input_pins.find(p => /execute/i.test(p.name)).name);
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log(await call("read_graph_dsl", { graph: fg }));
+  console.log(await call("read_graph_dsl", { graph: kl }));
+  console.log("ASH-BEW aufheben_los eingebaut");
 }
 
 // Waffen-Halterungen Task 4 (Plan docs/superpowers/plans/2026-10-13-halterungen.md): rechte Hand zur Hüft-Halterung (Zwei-Knochen-IK)

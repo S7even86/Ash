@@ -2443,6 +2443,34 @@ def k_hd_bfl(zeile):
     return fn
 
 
+# S7even 19.10.: „wenn ich was aufhebe und mich direkt bewege, gleitet er über den Boden“ – Aufheben im Stand bricht ab, sobald die
+# Figur läuft; im Laufen gibt es kein Ganzkörper-Aufheben (BFL_AshWorld.AshAufheben + BP_AshPlayerCharacter.AshAufhebenLos)
+def k_lauf(an):
+    def fn():
+        st["hold_right"] = an
+    return fn
+
+
+def k_kein_aufheben_beim_laufen(was):
+    def fn():
+        a = k_spieler_anim()
+        v = pawn().get_velocity().length()
+        print(f"{TAG} Aufheben {was}: Tempo {v:.0f} cm/s, spielt {a}")
+        if v < 60.0:
+            err(f"Aufheben {was}: Figur läuft nicht ({v:.0f} cm/s) – Prüfung taugt nicht")
+        if a is not None and "PickUp" in a:
+            err(f"Aufheben {was}: {a} spielt beim Laufen weiter (Figur gleitet)")
+    return fn
+
+
+if PART == "aufheben_lauf_bew":
+    STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_freier_platz), (7.5, k_haende_leer),
+             (8.0, k_item_hinlegen(5.0)), (8.15, k_hd_soll("stehend vom Boden", "AS_BH_PickUp_01_Seq_MH")),
+             (8.2, k_lauf(True)), (8.45, k_kein_aufheben_beim_laufen("im Stand begonnen, dann losgelaufen")), (9.1, k_lauf(False)),
+             (10.5, k_lauf(True)), (11.0, k_item_hinlegen(5.0)), (11.3, k_kein_aufheben_beim_laufen("im Laufen begonnen")), (11.5, k_lauf(False)),
+             (12.0, None)]
+
+
 if PART == "handlung_bew":
     STEPS = [(6.0, setup), (6.5, unequip), (6.6, k_hd_zeilen), (7.0, k_freier_platz), (7.5, k_haende_leer),
              # S7even 15.10.: Simple Survival Pack, stehend/geduckt je nach Höhe über den Füßen
