@@ -116,6 +116,9 @@ const WZHAND = ch => `(or (or (Utilities|String|Contains (Utilities|GetObjectNam
 // Review 15.10.: Art und Dauer der laufenden Ausweichbewegung beim Start merken – EndRoll und die Schlag-Sperre (add_kampf ROLLT)
 // lasen sonst den aktuellen SchrittModus bzw. immer DodgeRollSeconds (Schritt sperrte Schläge 0,7 statt 0,45 s)
 await ensureVars(DG, [["AktSchritt", "bool"], ["AktDauer", "float"], ["LockDauer", "float"], ["SchrittSchlagAb", "float", combat]]);
+// Prüfer 18.10.: Bogen-Ausweichen (Archer 1,07–1,48 s, Weg zu 99 % nach ~0,8 s) wurde wie ein Ausfallschritt nach SchrittSekunden (0,45 s)
+// mit 0,1 s abgewürgt -> eigene Dauer BogenSekunden und weiches Ausblenden BogenAusblend (Werte: bogen_setup.py archer_ausweichen)
+await ensureVars(DG, [["BogenSekunden", "float", combat], ["BogenAusblend", "float", combat], ["AktAusblend", "float"]]);
 // S7even Handtest 15.10. (k5 „manchmal wird es nicht erkannt“): Sperre = Dauer der laufenden Bewegung (AktDauer/LockDauer) statt fester
 // DodgeCooldown 0,8 s; ein Druck in den letzten NACHHOL s davor wird gemerkt und am Ende nachgeholt
 const NACHHOL = 0.3;
@@ -169,13 +172,15 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
       (elif ok
         (Variables|Default|SetLastDodge now)
         (Variables|Default|SetAktSchritt schritt)
-        (Variables|Default|SetAktDauer (select schritt ${T("SchrittSekunden")} ${T("DodgeRollSeconds")}))
+        (Variables|Default|SetAktDauer (select bogenweg ${T("BogenSekunden")} (select schritt ${T("SchrittSekunden")} ${T("DodgeRollSeconds")})))
+        (Variables|Default|SetAktAusblend (select bogenweg ${T("BogenAusblend")} 0.1))
         ; Schlag abbrechen: mit der Schlag-Animation enden auch ihre Zustands-Notifies (IsAttacking, Slot-Sperre)
         (if cancel
           (Animation|StopAnimMontage :self ch))
         (State|ChangeEnergy :self ch :Value (* -1.0 (select schritt ${T("SchrittKosten")} ${T("DodgeStaminaCost")})) :Percent false)
         (Class|BPCharacterBase|SetIsBlockRotation :self ch :IsBlockRotation true)
-        (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw (- (.yaw (Math|Rotator|MakeRotfromX WorldDir)) ${WINKEL("wahl2")})) :bTeleportPhysics false)
+        ; Prüfer 18.10.: mit Bogen keine Drehung (schräg riss die Figur in einem Bild 45° herum) – Diagonalen laufen gerade vor/zurück
+        (Transformation|SetActorRotation :self ch :NewRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw (select bogenweg (.yaw (Transformation|GetActorRotation :self ch)) (- (.yaw (Math|Rotator|MakeRotfromX WorldDir)) ${WINKEL("wahl2")}))) :bTeleportPhysics false)
         (Class|Actor|SetCanbeDamaged :self ch :bCanBeDamaged false)
         ; Bogen-Kapitel: Ausweichen beendet ein laufendes Spannen (nichts verbraucht)
         (if (>= (Class|ACAshBogen|GetZustand :self bogenk) 3)
@@ -185,7 +190,7 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
         (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
         (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)
         (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndIFrames" :Time ${T("DodgeIFrames")} :bLooping false)
-        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndRoll" :Time (select schritt ${T("SchrittSekunden")} ${T("DodgeRollSeconds")}) :bLooping false)
+        (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndRoll" :Time ${V("AktDauer")} :bLooping false)
         ; Ausweichen hält die Kampfhaltung wach wie ein Schlag (sonst endet sie nach HaltungDauer und Alt rollt plötzlich 4,5 m)
         (if halt
           (Class|ACAshKampf|SetHaltungBis :self ${KAMPF_KOMP} :HaltungBis (+ now (Class|ACAshKampf|GetHaltungDauer :self ${KAMPF_KOMP}))))
@@ -239,7 +244,7 @@ await writeFn(DG, "EndRoll", [], `(fn EndRoll ()
       ; Schritt (S7even 15.10.: „nach dem Ausfallschritt reagiert der Char kurz nicht“): Weg ist nach ~0,42 s fertig, die Animation
       ; läuft bis 0,83 s -> bei SchrittSekunden ausblenden (an alle Rechner), damit die Figur sofort wieder reagiert
       (if ${V("AktSchritt")}
-        (Class|BPCharacterBase|StopAnimation(Multicast) :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :InBlendOutTime 0.1 :SlotNodeName "None")))
+        (Class|BPCharacterBase|StopAnimation(Multicast) :self (Utilities|Casting|CastToBP_Character_Base :Object (Components|GetOwner)) :InBlendOutTime ${V("AktAusblend")} :SlotNodeName "None")))
     (:CastFailed)))`);
 
 // Server-Ereignisse je Richtung (der DSL legt keine Ereignis-Parameter an): ServerDodgeF/B/L/R rechnen die Weltrichtung

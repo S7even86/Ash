@@ -683,7 +683,11 @@ if (STEPS.includes("zielwechsel")) {
   ; Abschluss-Prüfung 18.10.: nur eine gültige aktive Montage zählt (eine ausblendende eigene, z. B. der abgebrochene Stopp, ist keine)
   (bind cur (Animation|Montage|GetCurrentActiveMontage :self ai))
   (bind fremd (and (Utilities|IsValidClass (Utilities|GetClass cur)) (Utilities|Operators|NotEqual(!=) cur ${V("LetzteMontage")})))
-  (if (and (and (>= z 1) (<= z 2)) (not fremd))
+  ; Prüfer 18.10.: nur ohne Laufeingabe – die Stand-Animationen sprangen im Laufen über die schwingenden Arme (Hand bis 47 cm); beim Laufen
+  ; wechselt die Mischung der Lauf-Sätze (BS_AshArcher_St <-> StZiel) allein
+  ; „Stand“ = keine Laufeingabe (auch beim Abbremsen und im Stopp-Schritt – dort passt das Heben über die Beine)
+  (bind steht (< (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self (Class|Character|GetCharacterMovement :self ${FIG}))) 1.0))
+  (if (and (and (and (>= z 1) (<= z 2)) (not fremd)) steht)
     (if (and ziel (not ${V("ZielWar")}))
       (CallFunction|BgSpielen :Zeile (select gd ${W("ZielAnCr")} ${W("ZielAnSt")})))
     (if (and (not ziel) ${V("ZielWar")})
@@ -1280,4 +1284,33 @@ if (STEPS.includes("haken")) {
   await vorschalten("FindStanceInteractionsPreset", "AshBogenOhnePreset");
   await compile(CH, false);
   console.log(await call("read_graph_dsl", { graph: { refPath: `${CH}:TryChargeInteraction` } }));
+}
+
+// Prüfer 18.10. (Übergänge): die Bogen-Weichen in ABP_AshFigur blendeten 0,1 s (Wert steht am Pin BlendTime_0/1 – die Knoten-Eigenschaft
+// zählt nicht, 18.10. gelernt) – Ducken: Kopf 58 cm in 5 Bildern. Jetzt WEICHE_S. Weichen nach der Bedingung gefunden: AshBogenZiel,
+// AshBogenSprint und die AshIsCrouching-Weichen, die Archer-Sätze bzw. -Zielversätze mischen. Takt-Gruppe: bogen_setup.py archer_weichen.
+if (STEPS.includes("weichen")) {
+  const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  const graph = { refPath: `${A}:AnimGraph` };
+  const WEICHE_S = "0.350000";
+  const ns = await call("find_nodes", { graph, title: "" });
+  const infos = await call("get_node_infos", { nodes: ns });
+  const typ = new Map(ns.map((n, k) => [n.refPath, infos[k].type_id ?? ""]));
+  // Quelle eines Pose-Eingangs: direkt ein Archer-Mischraum/-Zielversatz oder ein ApplyMeshSpaceAdditive (Archer-Satz + Zielversatz)
+  const archerEingang = p => (p.connected_pins ?? []).some(c => /AshArcher|ApplyMeshSpaceAdditive|BlendPosesbybool|Bow_Sprint/.test(typ.get(c.node.refPath) ?? ""));
+  const getan = [];
+  for (let k = 0; k < ns.length; k++) {
+    const i = infos[k];
+    if (!/BlendPosesbybool/.test(i.type_id ?? "")) continue;
+    const akt = (i.input_pins ?? []).find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+    const bed = akt ? typ.get(akt.refPath) ?? "" : "";
+    const posen = (i.input_pins ?? []).filter(p => /^BlendPose_/.test(p.name));
+    const bogen = /GetAshBogenZiel|GetAshBogenSprint/.test(bed) ||
+      (/GetAshIsCrouching/.test(bed) && posen.every(p => (p.connected_pins ?? []).some(c => /AshArcher|ApplyMeshSpaceAdditive/.test(typ.get(c.node.refPath) ?? ""))));
+    if (!bogen || !posen.every(archerEingang)) continue;
+    for (const p of i.input_pins.filter(p => /^BlendTime_/.test(p.name))) await call("set_pin_value", { pin: pin(ns[k], "in", idx(i.input_pins, [p.name])), value: WEICHE_S });
+    getan.push(`${ns[k].refPath.split("_").pop()}:${bed.split("|").pop()}`);
+  }
+  await compile(A, false);
+  console.log(`ASH-BG weichen: ${getan.length} Bogen-Weichen auf ${WEICHE_S} s: ${getan.join(", ")} – danach bogen_setup.py speichern`);
 }

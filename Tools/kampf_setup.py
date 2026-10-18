@@ -84,6 +84,7 @@ A.update({"B1": "Bow_Melee01", "B2": "Bow_Melee02_Light", "B3": "Bow_Melee03_Lig
 # deshalb dort (Zeilen-Feld InTimeToStartMontageAt, Animations-Sekunden); Fenster und Abbruch rechnen ab dem Startpunkt.
 # B2..B5 setzen mitten im vorigen Schlag ein und lösen die Zughand nach 0,07–0,15 s – dort sieht man nichts (Prüfung schlag_einstieg).
 EINSTIEG = {"B1": 0.27}
+BOGEN_EIN = 0.2   # Prüfer 18.10.: Bogen-Schläge mit 0,1 s Einblenden – Hand 12–14 cm in einem Bild (Teil einstieg setzt es für B1..B5)
 
 if PART == "pruefen":
     bad = []
@@ -345,9 +346,10 @@ if PART == "einstieg":
     # nur Startpunkt (EINSTIEG) in den Zeilen Faust_<Rolle> und die Fenster dieser Rollen – ohne „werte“ (schreibt Wurzel-Spuren und
     # Figur neu) und ohne „zeilen“ (baut alle Faust-Zeilen neu). Rechnung wie dort.
     dt, rows = dt_rows()
-    for rolle, ab in EINSTIEG.items():
+    for rolle in [r_ for r_ in ROLLEN if r_.startswith("B")]:
         r = next(x for x in rows if x[0] == f"Faust_{rolle}")
-        r[2] = re.sub(r"InTimeToStartMontageAt=[0-9.]+", f"InTimeToStartMontageAt={ab:.6f}", r[2])
+        r[2] = re.sub(r"InTimeToStartMontageAt=[0-9.]+", f"InTimeToStartMontageAt={EINSTIEG.get(rolle, 0.0):.6f}", r[2])
+        r[2] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={BOGEN_EIN:.6f}", r[2])
     out = io.StringIO()
     csv.writer(out, lineterminator=chr(10)).writerows(rows)
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())

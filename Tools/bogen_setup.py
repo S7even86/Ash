@@ -27,6 +27,7 @@
 #   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
 #   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
 #   archer_umrechnen / archer_pruefen  Archer Animset Pro -> MetaHuman (IK_UE4Mannequin_Archer, RTG_Archer_To_MH, MH/Archer/*_MH) und Prüfung
+#   archer_weichen  Archer-Lauf-Sätze + Sprint in einer Takt-Gruppe (Prüfer 18.10.; Weichen-Zeiten: add_bogen.mjs weichen)
 #   archer_tempo  Bogen-Tempo = normales Tempo (RunSpeed/CrouchSpeed/SprintSpeed), Sprint-Animation schneller (S7even 18.10. morgens)
 #   archer_drehen / archer_startstopp  Dreh-Schritte (AC_AshKampf.BogenDrehZeilen) und Anlauf-/Stopp-Montagen (Root Motion, AC_AshBogen)
 #   archer_misch / archer_abp  Archer-Mischräume BS_AshArcher_St/StZiel/Cr/CrZiel, Zielversätze AO_AshArcher_*, Tempo je Richtung, Leerlauf Idle_02;
@@ -1192,6 +1193,7 @@ if PART == "archer_misch":
 ARCHER_DREH = {"L90": "Bow_Rotate_90_L", "R90": "Bow_Rotate_90_R", "L180": "Bow_Rotate_180_L", "R180": "Bow_Rotate_180_R",
                "CrL90": "Bow_Crouch_Turn_90_L", "CrR90": "Bow_Crouch_Turn_90_R", "CrL180": "Bow_Crouch_Turn_180_L", "CrR180": "Bow_Crouch_Trun_180_R"}
 
+DREH_EIN = 0.15   # Prüfer 18.10.: Dreh-Schritte im Stand weich einblenden (die Wurzel-Drehung wirkt im Einblenden nur anteilig – archer_startstopp prüft den Winkel)
 if PART == "archer_drehen":
     dt = unreal.load_asset(DT_PLAYER)
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
@@ -1208,6 +1210,8 @@ if PART == "archer_drehen":
         r = [zeile] + list(vorlage[1:])
         r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
         r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{pfad}.{n}_MH'\"", r[2])
+        # Prüfer 18.10.: Einblenden 0 ließ den Oberkörper-Zielversatz (bis 45°) in einem Bild verschwinden (Kopf 6–8 cm) -> DREH_EIN
+        r[2] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={DREH_EIN:.6f}", r[2])
         if zeile in namen:
             rows[namen.index(zeile)] = r
         else:
@@ -1397,6 +1401,9 @@ if PART == "archer_treffer_tod":
 # Aufgabe 5b: Ausweichen aus dem Archer-Satz mit echtem Wurzelweg (vorn 210, hinten 98, links 94, rechts 132 cm – Füße rutschen nicht;
 # die Mocap-Kopien schoben 150 cm mit eingerechnetem Weg). AC_AshDodge.BogenAnims: 16 Plätze = Wahl 0..7 (0 vorn, 1 zurück, 2 links,
 # 3 rechts, 4/5 Diagonalen vorn -> vorn, 6/7 hinten -> zurück), + 8 beim Zielen/Spannen. Geduckt bleiben die Mocap-Zeilen (Archer hat keine).
+# Prüfer 18.10.: Bogen-Ausweichen bis zum Ende des Wegs (99 % nach ~0,8 s) statt nach 0,45 s abgewürgt, dann weich ausblenden
+AUSWEICHEN_EIN, AUSWEICHEN_DAUER, AUSWEICHEN_AUS = 0.15, 0.8, 0.25
+
 if PART == "archer_ausweichen":
     dt = unreal.load_asset(DT_PLAYER)
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
@@ -1409,6 +1416,11 @@ if PART == "archer_ausweichen":
             r = [zeile] + list(vorlage[1:])
             r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
             r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ARCHER_MH}/{anim}.{anim}'\"", r[2])
+            # Prüfer 18.10.: 0,05 s Einblenden ließ die Pose aus dem Laufen springen -> AUSWEICHEN_EIN
+            r[2] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={AUSWEICHEN_EIN:.6f}", r[2])
+            # die Rollen-Vorlage blendet 0,5 s vor dem Ende aus (BlendOutTriggerTime) – links liegt dort der halbe Weg (kam nur 78 % an);
+            # das Ende macht AC_AshDodge.EndRoll nach BogenSekunden
+            r[2] = re.sub(r"BlendOutTriggerTime=-?[0-9.]+", "BlendOutTriggerTime=-1.000000", r[2])
             if zeile in namen:
                 rows[namen.index(zeile)] = r
             else:
@@ -1422,6 +1434,8 @@ if PART == "archer_ausweichen":
     dcdo = unreal.get_default_object(dbp.generated_class())
     reihe = ["F", "B", "L", "R", "F", "F", "B", "B"]
     dcdo.set_editor_property("BogenAnims", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Archer_Ausweichen_{d}{z}") for z in ("", "_Ziel") for d in reihe])
+    dcdo.set_editor_property("BogenSekunden", AUSWEICHEN_DAUER)
+    dcdo.set_editor_property("BogenAusblend", AUSWEICHEN_AUS)
     unreal.BlueprintEditorLibrary.compile_blueprint(dbp)
     dbp.modify()
     print(TAG, "archer_ausweichen", eal.save_loaded_asset(dbp, only_if_is_dirty=False), [str(x.row_name) for x in dcdo.get_editor_property("BogenAnims")][:4])
@@ -1467,6 +1481,10 @@ if PART == "archer_fallen":
 # geschrieben) hatte gestauchte Armknochen (72 %) – AnimationLibrary liefert die Werte nach der Längen-Umrechnung, geschrieben wurden sie
 # als Rohwerte und beim Abspielen noch einmal umgerechnet. Deshalb keine Kopie mehr.
 # Schuss: Zeile startet am Loslass-Moment (Pfeil fliegt beim Loslassen der Taste), Schuss-Ton dort.
+# Prüfer 18.10.: Heben/Senken (nur im Stand, add_bogen BgZielWechsel). Senken beginnt in der gehaltenen Zielpose -> fast sofort; Heben
+# beginnt am Anfang der Stand-Animation, die Figur steht aber irgendwo im Leerlauf-Zyklus -> kurz einblenden. Schuss: die Schuss-
+# Animationen haben eigene Zughaltung, am Loslass-Moment 21–35 cm neben der gehaltenen Pose -> nicht 0,05 s, sondern SCHUSS_EIN
+ZIEL_EIN, ZIEL_AUS_EIN, SCHUSS_EIN = 0.15, 0.05, 0.12
 HALTEN_AB, HALTEN_TEMPO = 1.45, 0.005   # Halte-Zeile ab 1,45 s des Originals (1,5 s lang): (1,5 - 1,45) / 0,005 = 10 s > Spannzeit 1 s + ZitternEnde 8 s
 
 
@@ -1486,13 +1504,13 @@ if PART == "archer_zielen":
     T = lambda n, ein, aus, rate, start: zeile_text(f"{ARCHER_MH}/{n}_MH", f"{n}_MH", "UpperBody", ein, aus, rate, start)
     zeilen = {"Ash_Bogen_Archer_Spannen": T("Bow_InPlace_Aim_Pull", 0.2, 0.25, 1.5, 0.0),
               "Ash_Bogen_Archer_Halten": T("Bow_InPlace_Aim_Pull", 0.3, 0.25, HALTEN_TEMPO, HALTEN_AB),
-              "Ash_Bogen_Archer_Schuss_St": T("Bow_InPlace_Shoot_2_Aim", 0.05, 0.25, 1.0, los["Bow_InPlace_Shoot_2_Aim"]),
-              "Ash_Bogen_Archer_Schuss_Hart_St": T("Bow_InPlace_Shoot_2_Aim_02", 0.05, 0.25, 1.0, los["Bow_InPlace_Shoot_2_Aim_02"]),
-              "Ash_Bogen_Archer_Schuss_Cr": T("Bow_InPlace_Crouch_Shoot_2_Aim", 0.05, 0.25, 1.0, los["Bow_InPlace_Crouch_Shoot_2_Aim"]),
-              "Ash_Bogen_Archer_Schuss_Hart_Cr": T("Bow_InPlace_Crouch_Shoot_2_Aim_02", 0.05, 0.25, 1.0, los["Bow_InPlace_Crouch_Shoot_2_Aim_02"]),
-              "Ash_Bogen_Archer_ZielAn_St": T("Bow_InPlace_Idle_2_Aim_Fast", 0.1, 0.2, 1.0, 0.0),
-              "Ash_Bogen_Archer_ZielAn_Cr": T("Bow_InPlace_Crouch_Idle_2_Aim_Fast", 0.1, 0.2, 1.0, 0.0),
-              "Ash_Bogen_Archer_ZielAus": T("Bow_InPlace_Aim_2_Idle", 0.1, 0.25, 1.0, 0.0)}
+              "Ash_Bogen_Archer_Schuss_St": T("Bow_InPlace_Shoot_2_Aim", SCHUSS_EIN, 0.25, 1.0, los["Bow_InPlace_Shoot_2_Aim"]),
+              "Ash_Bogen_Archer_Schuss_Hart_St": T("Bow_InPlace_Shoot_2_Aim_02", SCHUSS_EIN, 0.25, 1.0, los["Bow_InPlace_Shoot_2_Aim_02"]),
+              "Ash_Bogen_Archer_Schuss_Cr": T("Bow_InPlace_Crouch_Shoot_2_Aim", SCHUSS_EIN, 0.25, 1.0, los["Bow_InPlace_Crouch_Shoot_2_Aim"]),
+              "Ash_Bogen_Archer_Schuss_Hart_Cr": T("Bow_InPlace_Crouch_Shoot_2_Aim_02", SCHUSS_EIN, 0.25, 1.0, los["Bow_InPlace_Crouch_Shoot_2_Aim_02"]),
+              "Ash_Bogen_Archer_ZielAn_St": T("Bow_InPlace_Idle_2_Aim_Fast", ZIEL_EIN, 0.2, 1.0, 0.0),
+              "Ash_Bogen_Archer_ZielAn_Cr": T("Bow_InPlace_Crouch_Idle_2_Aim_Fast", ZIEL_EIN, 0.2, 1.0, 0.0),
+              "Ash_Bogen_Archer_ZielAus": T("Bow_InPlace_Aim_2_Idle", ZIEL_AUS_EIN, 0.25, 1.0, 0.0)}
     dt = unreal.load_asset(DT_PLAYER)
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
     namen = [r[0] for r in rows]
@@ -1562,6 +1580,29 @@ if PART == "archer_tempo":
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     abp.modify()
     print(TAG, "archer_tempo: Laufen", lauf, "geduckt", duck, "Sprint", sprint, "Sprint-Abspieltempo", rate, getan, eal.save_loaded_asset(abp, only_if_is_dirty=False))
+
+# Prüfer 18.10. (Übergänge): Zielen an/aus, Ducken/Aufstehen und Sprint an/aus wechselten zwischen Laufzyklen, die nicht im Takt sind ->
+# alle Archer-Lauf-Sätze + Bow_Sprint in einer Takt-Gruppe (gleicher Fuß zur gleichen Zeit). Die Weichen-Zeiten (0,35 s) setzt
+# add_bogen.mjs weichen (Wert steht am Pin, die Knoten-Eigenschaft blend_time wirkt nicht)
+TAKT_GRUPPE = "AshBogenBeine"
+if PART == "archer_weichen":
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    takt = []
+    for cls, feld in ((unreal.AnimGraphNode_BlendSpacePlayer, "blend_space"), (unreal.AnimGraphNode_SequencePlayer, "sequence")):
+        for k in unreal.ObjectIterator(cls):
+            if k.get_outermost() != abp.get_outermost() or "TRASH" in k.get_path_name():
+                continue
+            nd = k.get_editor_property("node")
+            a_ = nd.get_editor_property(feld)
+            if a_ and (a_.get_name().startswith("BS_AshArcher_") or a_.get_name() == "Bow_Sprint_MH"):
+                nd.set_editor_property("group_name", TAKT_GRUPPE)
+                nd.set_editor_property("method", unreal.AnimSyncMethod.SYNC_GROUP)
+                nd.set_editor_property("group_role", unreal.AnimGroupRole.CAN_BE_LEADER)
+                k.set_editor_property("node", nd)
+                takt.append(a_.get_name())
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    abp.modify()
+    print(TAG, "archer_weichen: Takt-Gruppe", TAKT_GRUPPE, sorted(takt), eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 if PART == "archer_abp":
     # ABP_AshFigur: Mocap-Mischräume/Zielversätze -> Archer (nach Asset-Namen; die geduckten Knoten in Aufgabe 3 über ihre Namen)

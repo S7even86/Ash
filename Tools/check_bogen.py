@@ -11,6 +11,8 @@
 #        die Zielneigung des Gasts und der Gast die des Hosts; steckende Pfeile in beiden Welten an derselben Stelle (<= 5 cm)
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
+#   stance_zucken (1 Spieler, 18.10.): Jess-Schicht schaltet beim Montage-Start nie auf ESRPG-Haltung (Befund A Übergangs-Prüfung)
+#   uebergaenge_lauf/_ziel/_kampf (1 Spieler, 18.10., frischer Prüfer): Pose-Sprünge je Übergang, Tabelle am Ende
 #   schlag_einstieg (1 Spieler, 18.10.): Linksklick ohne Zielen aus dem Stand + zweiter Schlag – Zughand nie in Zielhaltung
 #   schlag_kombo (1 Spieler, 17.10. nachmittags): fünf Klicks ohne Zielen -> B1..B5, B4/B5 = harte Paket-Schläge Bow_Melee04/05_Hard
 #   ausweichen (1 Spieler, Task 8): mit Bogen hinten/links/rechts -> Bogen-Ausweichen (Bow_St_Dodge_*_Ash_MH, Weg >= 120 cm in die Richtung),
@@ -48,6 +50,8 @@
 #   archer_startstopp (1 Spieler, 18.10.): im Stand ohne Zielen bleibt die Figur bis 60° stehen, darüber Archer-Dreh-Schritt 90/180 links/rechts,
 #        geduckt Crouch_Turn, beim Zielen direkt zur Kamera; Anlauf/Stopp-Montagen (Root Motion) seitwärts, beim Zielen, geduckt rückwärts,
 #        neue Eingabe bricht den Stopp ab
+#   uebergaenge_lauf / uebergaenge_ziel / uebergaenge_kampf (1 Spieler, Prüfer 18.10.): Knochenlagen im Mesh-Raum jedes Bild, Pose-Sprung =
+#        Bild-Tempo eines Knochens deutlich über dem Median der Nachbarbilder (und über UE_MIN); dazu Kapsel-Ruck und Gier-Sprung. Tabelle am Ende
 #   koecher_art (1 Spieler, Task 12): nur Stahlpfeile -> Köcher zeigt Stahlpfeile; Bild Ash/Saved/BogenRig/Bild_Koecher.png
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
@@ -729,15 +733,20 @@ def ausweichen(name, x, y, soll):
 
 def aw_probe():
     if "aw" in st:
+        dg = abs((pawn().get_actor_rotation().yaw - st["aw"]["gier"] + 540.0) % 360.0 - 180.0)
+        st["aw"]["dreh"] = max(st["aw"].get("dreh", 0.0), dg)
         m = montage_anim()
         if m and (not st["aw"]["montage"] or st["aw"]["montage"][-1] != m):
             st["aw"]["montage"].append(m)
 
 
-def aw_soll(bogen_anim, weit_min=90.0):
+def aw_soll(bogen_anim, weit_min=90.0, dreh_max=None):
     def fn():
         import math
         p, r = pawn(), st.pop("aw")
+        # Prüfer 18.10.: schräg ausweichen mit Bogen riss die Figur in einem Bild 45° herum -> mit Bogen keine Drehung
+        if dreh_max is not None and r.get("dreh", 0.0) > dreh_max:
+            err(f"Ausweichen {r['name']}: Figur dreht sich um {r['dreh']:.0f}° (höchstens {dreh_max:.0f}°)")
         d = p.get_actor_location() - r["ort"]
         rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=r["gier"])
         vor, rechts = unreal.MathLibrary.get_forward_vector(rot), unreal.MathLibrary.get_right_vector(rot)
@@ -764,13 +773,17 @@ def an_platz():
 if PART == "ausweichen":
     STEPS = [(6.0, setup), (6.3, lambda: kamera_um(0.0)()), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 5))]
     t = 8.0
-    # Archer 18.10.: alle vier Richtungen aus dem Archer-Satz (echter Wurzelweg vorn 210, hinten 98, links 94, rechts 132 cm; gemessen kommen
-    # davon ~75 % an – Ein-/Ausblenden der Montage); Mindestweg je Richtung = Nachweis, dass der Wurzelweg wirkt
-    for name, x, y, soll, mit_bogen, weit_min in (("zurück", 0.0, -1.0, 180.0, "Bow_Dodge_B_01_MH", 60.0), ("links", -1.0, 0.0, -90.0, "Bow_Dodge_L_01_MH", 55.0),
-                                                  ("rechts", 1.0, 0.0, 90.0, "Bow_Dodge_R_01_MH", 85.0), ("vorn", 0.0, 1.0, 0.0, "Bow_Dodge_F_01_MH", 130.0)):
+    # Archer 18.10.: alle vier Richtungen aus dem Archer-Satz (echter Wurzelweg vorn 210, hinten 98, links 94, rechts 132 cm). Prüfer 18.10.:
+    # es kamen nur ~75 % an, weil EndRoll das Bogen-Ausweichen nach SchrittSekunden (0,45 s) abwürgte -> jetzt mindestens 90 % des Wegs
+    for name, x, y, soll, mit_bogen, weit_min in (("zurück", 0.0, -1.0, 180.0, "Bow_Dodge_B_01_MH", 88.0), ("links", -1.0, 0.0, -90.0, "Bow_Dodge_L_01_MH", 85.0),
+                                                  ("rechts", 1.0, 0.0, 90.0, "Bow_Dodge_R_01_MH", 119.0), ("vorn", 0.0, 1.0, 0.0, "Bow_Dodge_F_01_MH", 189.0)):
         # Kamera hinter die Figur (an_platz dreht nur die Figur – sonst Dreh-Schritt im Stand vor dem Ausweichen)
         STEPS += [(t, lambda: (an_platz(), kamera_um(0.0)())), (t + 0.3, ausweichen(name, x, y, soll))] + [(t + 0.35 + i / 30.0, aw_probe) for i in range(40)] + [(t + 1.8, aw_soll(mit_bogen, weit_min))]
         t += 2.3
+    # schräg vorn-links: gerade vor, ohne Drehung
+    STEPS += [(t, lambda: (an_platz(), kamera_um(0.0)())), (t + 0.3, ausweichen("schräg vorn-links", -0.7, 0.7, 0.0))] + [(t + 0.32 + i / 60.0, aw_probe) for i in range(80)] + \
+             [(t + 1.8, aw_soll("Bow_Dodge_F_01_MH", 189.0, dreh_max=10.0))]
+    t += 2.3
     STEPS += [(t, an_platz), (t + 0.05, lambda: kamera_um(0.0)()), (t + 0.3, rechts(False)), (t + 0.6, merken("aw0")), (t + 0.7, links(False)), (t + 1.2, zustand_ist("spannen vor dem Ausweichen", 3)),
               (t + 1.3, ausweichen("beim Spannen", 0.0, -1.0, 180.0))] + [(t + 1.35 + i / 30.0, aw_probe) for i in range(28)] + \
              [(t + 2.35, aw_soll("Bow_Dodge_B_01_Aim_MH", 60.0)), (t + 1.8, lambda: zustand()[0] in (3, 4) and err(f"Spannen läuft nach dem Ausweichen weiter {zustand()}")),
@@ -2177,8 +2190,24 @@ if PART == "archer_startstopp":   # Plan Aufgabe 4: Dreh-Schritte im Stand (gese
     def fps(n):
         return lambda: unreal.SystemLibrary.execute_console_command(world(), f"t.MaxFPS {n}")
     # Dreh-Schritt während des Stopps darf den Stopp nicht abwürgen
-    STEPS += [(41.0, bereit(0)), (41.5, los(0)), (42.5, halt), (42.75, kamera_um(90.0))] + proben(42.76, 0.5) + \
-             [(43.3, mit_soll("Kamera dreht im Stopp: Stopp läuft weiter", "_Stop_")), (43.32, ohne_soll("Kamera dreht im Stopp: kein Dreh-Schritt mitten im Stopp", "Rotate"))]
+    # 18.10.: seit dem Tempo 515 sind Stopps kürzer (mind. 0,5 s) – der Dreh-Schritt darf kommen, sobald der Stopp ausblendet (letzte 0,25 s),
+    # nicht vorher; geprüft wird der Start gegen das Stopp-Ende (AC_AshBogen.AsBis) statt eines festen Fensters
+    def stopp_dreh_probe():
+        bk = bogen()
+        m = montage_anim() or "-"
+        st.setdefault("sd", []).append((unreal.GameplayStatics.get_time_seconds(world()), m, bk.get_editor_property("AsBis")))
+
+    def stopp_dreh_soll():
+        sd = st.get("sd", [])
+        bis = max((b for t, m, b in sd if "_Stop_" in m), default=None)
+        rot = next((t for t, m, b in sd if "Rotate" in m), None)
+        print(f"{TAG} Randfall Kamera dreht im Stopp: Stopp bis {bis}, Dreh-Schritt ab {rot}, Montagen {sorted({m for t, m, b in sd})}")
+        if bis is None:
+            err("Randfall Kamera dreht im Stopp: kein Stopp")
+        elif rot is not None and rot < bis - 0.3:
+            err(f"Randfall Kamera dreht im Stopp: Dreh-Schritt {bis - rot:.2f} s vor dem Stopp-Ende")
+    STEPS += [(41.0, bereit(0)), (41.5, los(0)), (42.5, halt), (42.75, kamera_um(90.0)), (42.4, lambda: st.update(sd=[]))] + \
+             [(42.42 + i / 60.0, stopp_dreh_probe) for i in range(90)] + [(43.95, stopp_dreh_soll)]
     # in der Luft kein Dreh-Schritt
     def faellt_soll():
         f = pawn().get_editor_property("character_movement").is_falling()
@@ -2442,6 +2471,258 @@ if PART == "archer_bs_direkt":   # Messhilfe 18.10.: Mischraum BS_AshArcher_St d
 
 
 
+# ---- Übergänge (frischer Prüfer 18.10., S7even „Übergänge unsauber – irgendwie alles“): jedes Bild Knochenlagen im Mesh-Komponentenraum;
+# Pose-Sprung = Bild-Tempo eines Knochens > UE_MIN und > UE_FAKTOR x Median der Nachbarbilder (± UE_FENSTER). Zeit = Spielzeit der PIE-Welt
+# (die Animation läuft mit ihr). Kapsel: Beschleunigung aus GetVelocity, Gier-Tempo. Abschnitte mit ue_an(label) … ue_aus / nächstes ue_an.
+UE_KNOCHEN = ("hand_l", "hand_r", "head", "foot_l", "foot_r", "pelvis")
+UE_MIN, UE_FAKTOR, UE_FENSTER = 150.0, 3.0, 8
+UE_GIER_MAX = 900.0   # °/s; Bogen-Drehtempo 540
+
+
+def ue_an(label):
+    def fn():
+        st["ue_lauf"] = label
+        st.setdefault("ue", {})[label] = []
+    return fn
+
+
+def ue_aus():
+    st.pop("ue_lauf", None)
+
+
+def ue_montage():
+    ai = anim()
+    m = ai.get_current_active_montage()
+    return f"{(montage_anim() or m.get_name()).replace('_MH', '')}@{ai.montage_get_position(m):.2f}" if m else "-"
+
+
+def ue_probe():
+    # aus tick(), jedes Bild (Slate nach dem Welt-Bild); doppelte Aufrufe ohne neue Spielzeit fallen weg
+    proben = st["ue"][st["ue_lauf"]]
+    t = unreal.GameplayStatics.get_time_seconds(world())
+    if proben and t - proben[-1][0] < 1e-4:
+        return
+    p = pawn()
+    m = p.get_editor_property("mesh")
+    rs = unreal.RelativeTransformSpace.RTS_COMPONENT
+    proben.append((t, [m.get_socket_transform(b, rs).translation for b in UE_KNOCHEN], ue_montage(), p.get_velocity(), p.get_actor_rotation().yaw))
+    if PART == "uebergaenge_diag" and not st["ue_lauf"].startswith("+"):
+        ue_diag_zeile(proben)
+
+
+def ue_diag_zeile(proben):
+    # Messhilfe: je Bild Montage, Gewichte der Kanäle, ABP-Werte, Weg von hand_r/head seit dem letzten Bild
+    ai = anim()
+    m = ai.get_current_active_montage()
+    if m and m.get_name() != st.get("ue_m"):
+        st["ue_m"] = m.get_name()
+        bi = m.get_editor_property("blend_in")
+        try:
+            mode = str(m.get_editor_property("blend_mode_in"))
+        except Exception:
+            mode = "?"
+        print(f"{TAG} Diag neue Montage {montage_anim()}: BlendIn {bi.get_editor_property('blend_time'):.2f} {bi.get_editor_property('blend_option')}, Modus {mode}")
+    w = {}
+    for s in ("StateSlot", "UpperBody", "DefaultSlot"):
+        w[s[:5] + "A"] = ai.is_slot_active(s)
+    if "ue_jess" not in st:
+        st["ue_jess"] = next((x for x in unreal.ObjectIterator(unreal.AnimInstance) if x.get_class().get_name() == "ABP_AshJessSchicht_C" and x.get_outer() == ai.get_outer()), None)
+    for ins, ks in ((ai, ("AshBogenZiel", "AshEllbogenAlpha", "AshIKAlpha", "AshLinksAlpha", "AshIsCrouching", "AshBogen", "AshBogenPitch", "AshBogenYaw")),
+                    (st["ue_jess"], ("FPAlpha", "AshPaketDirekt", "AshUseStanceLayer", "AshHasItem", "MeshSpaceBlending", "IsCrouching", "AshHaltung"))):
+        for k in ks:
+            try:
+                v = ins.get_editor_property(k)
+                w[k[3:] if k.startswith("Ash") else k] = round(v, 2) if isinstance(v, float) else v
+            except Exception:
+                pass
+    me = pawn().get_editor_property("mesh")
+    hr = me.get_socket_transform("hand_r", unreal.RelativeTransformSpace.RTS_COMPONENT).translation
+    w["hr"] = [round(hr.x), round(hr.y), round(hr.z)]
+    hd = me.get_socket_transform("head", unreal.RelativeTransformSpace.RTS_COMPONENT).translation
+    w["kopf"] = [round(hd.x), round(hd.y), round(hd.z)]
+    w["meshZ"] = round(me.get_editor_property("relative_location").z, 1)
+    hl = me.get_socket_transform("hand_l", unreal.RelativeTransformSpace.RTS_COMPONENT).translation
+    w["hl"] = [round(hl.x), round(hl.y), round(hl.z)]
+    d = [round((proben[-1][1][k] - proben[-2][1][k]).length(), 1) if len(proben) > 1 else 0.0 for k in (1, 2)]
+    print(f"{TAG} Diag {st['ue_lauf']} {proben[-1][0] - proben[0][0]:.3f}: {proben[-1][2]} hand_r/head +{d} {w}")
+
+
+def ue_werten(label, proben):
+    import statistics
+    n = len(proben)
+    if n < 12:
+        err(f"Übergang {label}: nur {n} Bilder gemessen")
+        return f"{label} | keine Messung | ?"
+    ts = [x[0] for x in proben]
+    dts = [max(ts[i] - ts[i - 1], 1e-4) for i in range(1, n)]
+    fps = 1.0 / statistics.median(dts)
+    funde = []
+    for k, b in enumerate(UE_KNOCHEN):
+        v = [None] + [(proben[i][1][k] - proben[i - 1][1][k]).length() / dts[i - 1] for i in range(1, n)]
+        for i in range(1, n):
+            med = statistics.median([v[j] for j in range(max(1, i - UE_FENSTER), min(n, i + UE_FENSTER + 1)) if j != i])
+            if v[i] > UE_MIN and v[i] > UE_FAKTOR * max(med, 20.0):
+                funde.append(((v[i] - med) * dts[i - 1], b, i, v[i], med))
+    funde.sort(reverse=True)
+    # Kapsel: Beschleunigung (Bild zu Bild) und Gier-Tempo
+    acc = [((proben[i][3] - proben[i - 1][3]) * unreal.Vector(1, 1, 0)).length() / dts[i - 1] for i in range(1, n)]
+    gier = [abs((proben[i][4] - proben[i - 1][4] + 180.0) % 360.0 - 180.0) / dts[i - 1] for i in range(1, n)]
+    ia, ig = max(range(n - 1), key=lambda i: acc[i]), max(range(n - 1), key=lambda i: gier[i])
+    kapsel_ruck = acc[ia] > st["ue_acc_max"]
+    gier_ruck = gier[ig] > UE_GIER_MAX
+    sauber = not funde and not kapsel_ruck and not gier_ruck
+    zt = lambda i: f"{ts[i] - ts[0]:.2f}s"
+    if funde:
+        cm, b, i, vv, med = funde[0]
+        groesst = f"{b} {vv:.0f} cm/s (Umgebung {med:.0f}) = +{cm:.1f} cm in 1 Bild bei {zt(i)}, {proben[i - 1][2]} -> {proben[i][2]}"
+    else:
+        groesst = "kein Pose-Sprung"
+    print(f"{TAG} Übergang {label}: {groesst}; Sprünge {len(funde)}; Kapsel max {acc[ia]:.0f} cm/s² bei {zt(ia + 1)} ({proben[ia][2]} -> {proben[ia + 1][2]}); "
+          f"Gier max {gier[ig]:.0f}°/s bei {zt(ig + 1)}; {fps:.0f} Bilder/s ({n} Bilder)")
+    for cm, b, i, vv, med in funde[1:4]:
+        print(f"{TAG}   weiter {label}: {b} {vv:.0f} (Umg. {med:.0f}) +{cm:.1f} cm bei {zt(i)}, {proben[i - 1][2]} -> {proben[i][2]}")
+    if not sauber:
+        err(f"Übergang {label} unsauber: {groesst}" + (f"; Kapsel-Ruck {acc[ia]:.0f} cm/s²" if kapsel_ruck else "") + (f"; Gier {gier[ig]:.0f}°/s" if gier_ruck else ""))
+    kurz = f"{funde[0][1]} +{funde[0][0]:.1f} cm ({funde[0][3]:.0f} gg. {funde[0][4]:.0f} cm/s)" if funde else "–"
+    if kapsel_ruck:
+        kurz += f", Kapsel {acc[ia]:.0f} cm/s²"
+    if gier_ruck:
+        kurz += f", Gier {gier[ig]:.0f}°/s"
+    return f"{label} | {kurz} | {'ja' if sauber else 'nein'} ({fps:.0f} B/s)"
+
+
+def ue_tabelle():
+    st.pop("ue_lauf", None)
+    cm = pawn().get_editor_property("character_movement")
+    a0, b0 = cm.get_editor_property("max_acceleration"), cm.get_editor_property("braking_deceleration_walking")
+    st["ue_acc_max"] = max(4000.0, 2.5 * max(a0, b0))
+    print(f"{TAG} Kapsel-Grenze {st['ue_acc_max']:.0f} cm/s² (MaxAcceleration {a0:.0f}, Bremsen {b0:.0f}), Pose-Sprung > {UE_MIN:.0f} cm/s und > {UE_FAKTOR:g}x Umgebung")
+    zeilen = [ue_werten(lab, pr) for lab, pr in st.get("ue", {}).items()]
+    print(f"{TAG} Tabelle {PART}: Übergang | größter Sprung | sauber")
+    for z in zeilen:
+        print(f"{TAG} | {z}")
+
+
+def ue_bereit(g=0.0):
+    # an den freien Startpunkt, Figur und Kamera so, dass Laufrichtung g (relativ zur Kamera) die freie ist; stehen
+    def fn():
+        st.pop("zug", None)
+        p = pawn()
+        p.set_actor_location(st["start"], False, True)
+        r = unreal.Rotator(roll=0.0, pitch=0.0, yaw=st["frei_yaw"] - g)
+        p.get_controller().set_control_rotation(r)
+        p.set_actor_rotation(r, True)
+    return fn
+
+
+def ue_geh(g):
+    return lambda: st.update(zug=g)
+
+
+def ue_halt():
+    st.pop("zug", None)
+
+
+def ue_ausweichen(x, y):
+    def fn():
+        p = pawn()
+        p.call_method("ChangeEnergy", (1000.0, False))
+        p.get_component_by_class(unreal.load_asset(DODGE_C).generated_class()).call_method("AltDruck", (unreal.Vector2D(x, y),))
+    return fn
+
+
+def ue_platz(leer):
+    # leerer Schnellleisten-Platz = Bogen wegstecken; Bogen-Platz = ziehen
+    def fn():
+        pc, man = pcm()
+        inv, hb = behaelter()
+        hr = [r for r, _, _ in slots(hb, 12)]
+        i = next((k for k, r in enumerate(hr) if not r), None) if leer else hr.index("Weapon_Bow")
+        if i is None:
+            err("kein leerer Schnellleisten-Platz")
+            return
+        man.call_method("TryToSelectHotbarSlot_Server", (i,))
+    return fn
+
+
+UE_START = [(6.0, setup), (6.2, an_platz), (6.3, kamera_um(0.0)), (6.4, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich)]
+
+if PART == "uebergaenge_lauf":   # Losgehen/Anhalten vorn, seitlich, rückwärts; Sprint an/aus im Lauf
+    STEPS = list(UE_START)
+    t = 8.3
+    for name, g in (("vorn", 0), ("seitlich rechts", 90), ("rückwärts", 180)):
+        STEPS += [(t, ue_bereit(g)), (t + 0.8, ue_an(f"Losgehen {name}")), (t + 1.0, ue_geh(g)), (t + 2.2, ue_an(f"Anhalten {name}")), (t + 2.4, ue_halt), (t + 3.9, ue_aus)]
+        t += 4.3
+    STEPS += [(t, ue_bereit(0)), (t + 0.5, ue_geh(0)), (t + 1.0, ue_an("Sprint an (im Lauf)")), (t + 1.2, sprint(True)), (t + 2.0, ue_an("Sprint aus (im Lauf)")),
+              (t + 2.2, sprint(False)), (t + 3.0, ue_halt), (t + 3.05, ue_aus), (t + 3.6, ue_tabelle), (t + 3.8, None)]
+
+if PART == "uebergaenge_ziel":   # Zielen an/aus im Stand und im Lauf, Ducken/Aufstehen mit Bogen, Spannen -> Halten -> Schuss -> Absenken
+    STEPS = UE_START + [(8.2, ue_bereit(0)),
+             (9.0, ue_an("Zielen an (Stand)")), (9.2, rechts(False)), (10.2, ue_an("Zielen aus (Stand)")), (10.4, rechts(True)), (11.4, ue_aus),
+             (11.8, ue_bereit(0)), (12.3, ue_geh(0)), (13.1, ue_an("Zielen an (Lauf)")), (13.3, rechts(False)), (14.2, ue_an("Zielen aus (Lauf)")), (14.4, rechts(True)),
+             (15.3, ue_halt), (15.35, ue_aus),
+             (15.8, ue_bereit(0)), (16.6, ue_an("Ducken (Stand)")), (16.8, lambda: pawn().crouch(False)), (18.0, ue_an("Aufstehen (Stand)")),
+             (18.2, lambda: pawn().un_crouch(False)), (19.4, ue_aus),
+             (19.8, rechts(False)), (20.6, ue_an("Spannen")), (20.8, links(False)), (21.3, ue_an("Spannen -> Halten")), (22.1, ue_aus),
+             (22.8, ue_an("Schuss (voll)")), (23.0, links(True)), (24.0, ue_an("Absenken nach Schuss")), (24.2, rechts(True)), (25.2, ue_aus),
+             (25.6, ue_tabelle), (25.8, None)]
+
+if PART == "uebergaenge_kampf":   # Dreh-Schritte im Stand, Bogen-Schlag aus Stand/Lauf + Kombo, Ausweichen, Wegstecken/Ziehen
+    STEPS = UE_START + [(8.2, ue_bereit(0)),
+             (9.0, ue_an("Drehen 90° (Stand)")), (10.9, ue_an("Drehen 180° (Stand)")), (13.0, ue_aus),
+             (13.4, ue_bereit(0)), (14.2, ue_an("Schlag B1 aus dem Stand")), (14.4, links(False)), (14.45, links(True)), (14.9, ue_an("Kombo B1 -> B2")),
+             (15.0, links(False)), (15.05, links(True)), (15.9, ue_an("Kombo-Ende -> Stand")), (17.2, ue_aus),
+             (17.6, ue_bereit(0)), (18.1, ue_geh(0)), (18.9, ue_an("Schlag aus dem Laufen")), (19.1, links(False)), (19.15, links(True)), (20.1, ue_halt), (20.8, ue_aus),
+             (21.2, ue_bereit(0)), (22.0, ue_an("Ausweichen zurück (Stand)")), (22.2, ue_ausweichen(0.0, -1.0)), (23.6, ue_aus),
+             (23.8, ue_bereit(0)), (24.6, ue_an("Ausweichen links (Stand)")), (24.8, ue_ausweichen(-1.0, 0.0)), (26.2, ue_aus),
+             (26.4, ue_bereit(0)), (26.9, ue_geh(0)), (27.7, ue_an("Ausweichen vorn (Lauf)")), (27.9, ue_ausweichen(0.0, 1.0)), (29.0, ue_halt), (29.4, ue_aus),
+             (29.8, ue_an("Wegstecken")), (30.0, ue_platz(True)), (32.0, ue_an("Ziehen")), (32.2, ue_platz(False)), (34.2, ue_aus),
+             (34.6, ue_tabelle), (34.8, None)]
+    # Kamera stetig drehen wie mit der Maus (180°/s bzw. 360°/s) – ein Sprung um 90° in einem Bild riss den Zielversatz mit (18.10.)
+    def kam_merken():
+        st["kam0"] = pawn().get_actor_rotation().yaw
+
+    def kam_abs(grad):
+        return lambda: pawn().get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=st["kam0"] + grad))
+    STEPS += [(9.19, kam_merken)] + [(9.2 + k / 60.0, kam_abs(90.0 * k / 30)) for k in range(1, 31)] +              [(11.09, kam_merken)] + [(11.1 + k / 60.0, kam_abs(180.0 * k / 30)) for k in range(1, 31)]
+    STEPS.sort(key=lambda x: x[0])
+
+# Messhilfe: Bild für Bild um das Losgehen und Zielen an/aus (Kanäle aktiv, ABP-/Schicht-Werte, hand_r). Befund 18.10.: AshPaketDirekt der
+# Jess-Schicht fällt im ersten Bild jeder Montage für ein Bild auf false (IsSlotActive hinkt ein Bild hinter MontageIsActive)
+if PART == "uebergaenge_diag":
+    STEPS = UE_START + [(11.5, ue_bereit(0)), (12.3, ue_an("Losgehen")), (12.5, ue_geh(0)), (12.8, ue_aus), (13.4, ue_halt),
+             (15.0, ue_bereit(0)), (15.8, ue_an("Zielen an")), (16.0, rechts(False)), (16.3, ue_aus), (17.4, ue_an("Zielen aus")), (17.6, rechts(True)),
+             (17.95, ue_aus), (18.6, ue_an("Ducken")), (18.8, lambda: pawn().crouch(False)), (19.2, ue_aus), (19.6, lambda: pawn().un_crouch(False)), (20.2, None)]
+
+
+# Befund A des Prüfers 18.10.: im ersten Bild einer Montage schaltete die Jess-Schicht ein Bild lang auf ESRPGs Haltung
+# (AshUseStanceLayer wahr, weil IsSlotActive ein Bild hinter Montage_IsActive hinkt) -> Hand zuckt. Mit Bogen darf das nie passieren.
+def stance_probe():
+    ai = anim()
+    if "ue_jess" not in st:
+        st["ue_jess"] = next((x for x in unreal.ObjectIterator(unreal.AnimInstance) if x.get_class().get_name() == "ABP_AshJessSchicht_C" and x.get_outer() == ai.get_outer()), None)
+    j = st["ue_jess"]
+    t = unreal.GameplayStatics.get_time_seconds(world())
+    sp = st.setdefault("stance", [])
+    if sp and t - sp[-1][0] < 1e-4:
+        return
+    sp.append((t, j.get_editor_property("AshUseStanceLayer"), ue_montage()))
+
+
+def stance_pruefen():
+    sp = st.get("stance", [])
+    an = [(round(t - sp[0][0], 3), m) for t, w, m in sp if w]
+    print(f"{TAG} Stance-Zucken: {len(sp)} Bilder, Schicht auf ESRPG-Haltung in {len(an)}: {an[:6]}")
+    if len(sp) < 30:
+        err(f"Stance-Zucken: nur {len(sp)} Bilder gemessen")
+    if an:
+        err(f"Stance-Zucken: Jess-Schicht {len(an)} Bilder auf ESRPG-Haltung beim Montage-Start ({an[:3]})")
+
+
+if PART == "stance_zucken":   # Losgehen (Anlauf-Montage), Zielen an/aus, Dreh-Schritt – jedes Bild AshUseStanceLayer der Jess-Schicht
+    STEPS = UE_START + [(8.2, ue_bereit(0)), (8.8, lambda: st.update(stance_an=True)), (9.0, ue_geh(0)), (10.0, ue_halt), (11.2, rechts(False)),
+             (12.2, rechts(True)), (13.2, kamera_um(90.0)), (15.0, lambda: st.pop("stance_an", None)), (15.2, stance_pruefen), (15.4, None)]
+
 PREPARE = {}
 if PART == "material":
     PREPARE["material"] = mat_waende
@@ -2564,6 +2845,18 @@ def tick(dt):
     if "zug" in st and les.is_in_play_in_editor():
         p = pawn()
         p.add_movement_input(unreal.MathLibrary.get_forward_vector(unreal.Rotator(roll=0.0, pitch=0.0, yaw=p.get_control_rotation().yaw + st["zug"])), 1.0, False)
+    if "stance_an" in st and les.is_in_play_in_editor():
+        try:
+            stance_probe()
+        except Exception as e:
+            err(f"Stance-Probe: {e}")
+            st.pop("stance_an", None)
+    if "ue_lauf" in st and les.is_in_play_in_editor():
+        try:
+            ue_probe()
+        except Exception as e:
+            err(f"Übergang-Probe: {e}")
+            st.pop("ue_lauf", None)
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
