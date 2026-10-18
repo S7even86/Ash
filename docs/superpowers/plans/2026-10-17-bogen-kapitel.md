@@ -280,20 +280,26 @@ Animations-Blueprint `ABP_AshBogenBiegen` (Sehnen-Knochen folgt dem Hand-Punkt, 
 
 ### Task 15: Archery-Paket abgucken
 
-**Files:** Create `docs/reference/archery-abgucken.md`.
+**Files:** `docs/reference/archery-abgucken.md`.
 
-- [ ] **STOPP S7even:** Ash schließen, `G:\UnrealProjects\ThirdPersonArchery\ThirdPersonArchery.uproject` öffnen (UE 5.8, MCP-Plugin
-  aktiv wie bei Ash).
-- [ ] Graphen lesen (`dump_bp_dsl.mjs`): `BPC_Bow_Aim_Draw_Projectile_Slowmo(_Draw)`, `Bow_1_Skeleton_AnimBlueprint`,
-  `BPC_Projectile_RainOfArrows`, `BPC_Trace_RainOfArrows`, `BP_Projectile_master`, `BPC_Projectile_Alt_1..3`, `BP_Arrow_Pickup`.
-- [ ] In eigenen Worten notieren: Ablauf, Werte, Kniffe (keine Graphen abschreiben); Abgleich mit Task 12/13; Commit.
-- [ ] Archery schließen, Ash wieder öffnen (S7even).
+- [x] Erledigt 18.10. ohne Editor (Namenstabellen und Kommentare der `.uasset`-Dateien gelesen, kein Projektwechsel nötig).
+  Mitnehmen: Pfeilregen-Welle mit Trefferliste, Fokus-Sicht per Custom Depth + Post-Process-Material, Hindernis-Sperre (Runde 5),
+  `DelayBeforeGravity`, Cable-Sehne. Mana-Sicht-Idee dort notiert.
+
+### Task 15b: Vorteile und Tasten festlegen (S7even)
+
+- [ ] **STOPP S7even:** Entwurf „Tasten ohne Kollision“ und „Fertigkeiten Fernkampf“ (Design, Runde 4) absegnen: Schussart-Taste (R,
+  mittlere Maustaste oder Alt+Mausrad) und welche der zehn Vorteile in den Slice kommen (Vorschlag: Stufen 2–7). Danach `bogen_setup.py`
+  `WERTE` und `DT_AshSkillPerks`-Zeilen entsprechend anlegen (Paket 9 muss stehen; sonst Vorteile vorerst über eine Prüf-Variable
+  `FERNKAMPF_STUFE` in `AC_AshBogen` simulieren und im Ledger vermerken).
 
 ### Task 16: Auswahl Pfeilart / Schussart + Anzeige
 
 **Files:** `add_bogen.mjs` Schritt `auswahl` (Mausrad beim Zielen → nächste/vorige vorhandene Pfeilart; `SCHUSSART_TASTE` beim Zielen →
-nächste freigeschaltete Schussart), Weiche für Mausrad/Taste nur in Zustand ≥ 2; Create `WBP_AshBogenAnzeige` (neben dem Fadenkreuz:
-Pfeil-Symbol, Anzahl, Schussart-Symbol; Stil `DT_AshUiStyle`); `check_bogen.py` Teil `auswahl`.
+nächste freigeschaltete Schussart), Weiche für Mausrad/Taste nur in Zustand ≥ 2 (Zielen), sonst Durchreichen an ESRPG (`BuildingInput`,
+`Reload`); Create `WBP_AshBogenAnzeige` (neben dem Fadenkreuz: Pfeil-Symbol, Anzahl, Schussart-Symbol, bei Abklingzeit Restsekunden wie
+Archery „X sec before available“; Stil `DT_AshUiStyle`); `check_bogen.py` Teil `auswahl`. Passive Vorteile (Ruhige Hand, Schneller Spanner,
+Sprungschuss, Pfeilsparer) sind nur Werte in `AC_AshBogen`, die bei Stufenwechsel aus `DT_AshSkillPerks` gelesen werden – keine Taste.
 
 - [ ] RED: `auswahl` – Holz 5, Eisen 0, Stahl 3: Mausrad ab Holz → Stahl (Eisen übersprungen); Holz leer geschossen → springt auf Stahl;
   Schussart ohne Freischaltung bleibt normal; ohne Zielen ändert Mausrad nichts am Bogen; Anzeige zeigt Art/Anzahl. FAILED.
@@ -328,8 +334,11 @@ melden); Zielmarke `NS_AshRegenMarke` (Niagara, eigener Effekt nach Vorbild); `b
 `REGEN_ABKLING = 30`, `REGEN_REICHWEITE = 4000`); `check_bogen.py` Teile `mehrfach`, `regen`.
 
 - [ ] RED: `mehrfach` (Fernkampf 4: 3 Pfeile im Fächer −8°/0°/+8°, Inventar −3, je 70 % Schaden, zweiter Versuch vor 8 s → normaler
-  Schuss; unter Stufe 4 nicht wählbar; < 3 Pfeile → nicht wählbar), `regen` (Fernkampf 7: Marke am Boden ≤ 40 m, Schuss → nach 1 s
-  10 Pfeile in 4 m Umkreis, Inventar −5, Puppe in der Mitte getroffen; Abklingzeit 30 s; Pfeilart der Pfeile = gewählte Art) FAILED.
+  Schuss; unter Stufe 4 nicht wählbar; < 3 Pfeile → nicht wählbar), `regen` (Fernkampf 7: Marke am Boden ≤ 40 m per Blickstrahl, Schuss →
+  nach 1 s 10 Pfeile in 4 m Umkreis als **eine Welle mit Trefferliste** (jeder Gegner höchstens einmal je Welle, Vorbild Archery
+  `HitCharacters`), Pfeile bleiben stecken wie normale Pfeile, Inventar −5, Puppe in der Mitte getroffen; Abklingzeit 30 s mit Restsekunden
+  in der Anzeige; Pfeilart der Pfeile = gewählte Art), `passiv` (Ruhige Hand: Zittern erst ab 6 s; Schneller Spanner: voll in 0,8 s;
+  Sprungschuss: Schuss in der Luft → Zeitlupe 1 s allein / Fokus im Koop; Pfeilsparer: Bruch-Chance halbiert) FAILED.
 - [ ] Bauen; GREEN: beide PASSED; Fertigkeiten-Fenster (K) zeigt beide Vorteile; Commit.
 
 ### Task 20: Koop Runde 4 + Handtest 4

@@ -59,6 +59,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 - Feld „Nummer eingeben → Platz wählen“ auf der Animations-Sichtungsseite gewünscht? (Chat „ESRPG-Inhalte entfernen“)
 - Animationspakete kaufen? Empfehlung: zuerst die Sichtungskarten durchgehen, dann RBStudio „100+ Survivors“ (15,92 €) als günstigen Test; Lücken Messer, Tauchen, Sterben mit Kandidaten. Kaufen macht S7even. → [Fab-Prüfung](reference/fab-animationspakete-2026-10-11.md) (Chat „Animationen 11.10.“)
 - 17 Commits auf `phase0-fundament` sind noch nicht gepusht (Bogen, Köcher, Pflanzen, Ordnung). Push freigeben?
+- Bogen Runde 4: Schussart-Taste (R, mittlere Maustaste oder Alt+Mausrad) und Auswahl der Fernkampf-Vorteile (Vorschlag Stufen 2–7) absegnen → [Entwurf](superpowers/specs/2026-10-17-bogen-kapitel-design.md) „Tasten ohne Kollision“ / „Fertigkeiten Fernkampf“ (Chat „Archery“ 18.10.)
 - Bogen: sollen die doppelten Werkbank-Einträge „(Pflanzenschnur)“ im Namen tragen (bisher zweimal „Jagdbogen“)? (Chat „Waffen“)
 
 **Entscheidungen** (Stand 10.10., noch nicht neu abgeglichen)
@@ -87,7 +88,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 8. Neues Kapitel Schaden: alle Schadens- und Haltbarkeitswerte an einer Stelle einstellbar.
 8a. Halterungen: Zeitpunkt beim Ziehen/Wegstecken (wann die Waffe am Körper verschwindet) und Handposition, nach der Sockel-Runde → [Abschluss](analysis/2026-10-13-chat-animationen-lehren.md) „Offen“
 
-9. Bogen Runde 4: Feuer- und Giftpfeil (Harz und Eisenhut stehen jetzt in den Tabellen), Mehrfachschuss, Pfeilregen – braucht Fertigkeiten (Paket 9) und das Archery-Projekt; Text „SKY MATERIAL“ auf dem Bogen-Modell entfernen. → [Abschluss 17.10.](analysis/2026-10-17-bogen-chat-abschluss.md) „Offen“
+9. Bogen Runde 4: Feuer- und Giftpfeil (Harz und Eisenhut stehen jetzt in den Tabellen), Mehrfachschuss, Pfeilregen – braucht Fertigkeiten (Paket 9); Archery-Projekt ist abgeguckt (18.10., ohne Editor) → [Referenz](reference/archery-abgucken.md); Text „SKY MATERIAL“ auf dem Bogen-Modell entfernen. → [Abschluss 17.10.](analysis/2026-10-17-bogen-chat-abschluss.md) „Offen“
 10. Free100Animations umrechnen und einbauen (liegt im Lager, Doppel gelöscht 14.10.; vorher Wurzelweg prüfen, Herkunft in `reference/lager-lizenzen.md`). → [Bilanz 13.–14.10.](analysis/2026-10-13-sitzung-animationen-bilanz.md) §5
 11. Koop prüfen: Kommt die Geh-Taste beim Server an (AshServerGehen/AshServerJoggen)?
 12. Animal Pack Ultra (wieder im Lager): sichten und den Wurzelweg testen, Lizenz vor Release klären.
@@ -129,6 +130,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 ## Fertig (kurz, neueste oben)
 
+- 18.10. Third Person Archery abgeguckt (Pfeilregen, Heat Vision per Custom Depth, Zielhilfe, Spann-Timeline, Köcher, Cable-Sehne), aus den Dateien ohne Editor; Mana-Sicht-Idee notiert → [Referenz](reference/archery-abgucken.md)
 - 14./15.10. Fab-Oktober-Sale gesichtet (14.400 Angebote per Schnittstelle, 65 Kandidaten gewichtet, Seite mit Urteilen; `Tools/rohstoffe/fab_sale_seite.py`); Animal Pack Ultra wieder im Lager (`Content/Vendor/Animal_pack_ultra`, Lizenz offen) → [Lizenzen](reference/lager-lizenzen.md)
 - 13.10. Referenz: Waffen am Körper ohne Durchdringen (vier Wege, Crimson-Desert-Beobachtung, Empfehlung) → [Referenz](reference/waffen-am-koerper-ohne-durchdringen.md); fünf Animations-Vormerkungen in der Gesamt-Roadmap Schritt F
 - 07.10. Handtests mit S7even: alle neun Bauobjekte setzbar (Testkarte brauchte Landschafts-Überlappung, `fix_valley_landscape_build.py --map`), Werkbank sichtbar, Messer-Haltung, ESRPG-Bauplan in Kiste 8, Seitrolle läuft ganz durch (Ausblend-Auslöser statt längerer Ausblendzeit; Messung `check_dodge_release.py`), Editor-Drosselung im Hintergrund aus → [Nachtbericht](analysis/2026-10-07-nacht-bericht.md), [Checkliste](tests/week-08-checkliste.md)

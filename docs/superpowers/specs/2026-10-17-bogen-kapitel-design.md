@@ -112,12 +112,53 @@ dreifache Namensprüfung entfällt). Der ESRPG-Bogen bleibt im Projekt, gelösch
 
 ## Runde 4 – Fähigkeiten
 
-- **Abgucken zuerst:** Archery-Projekt `G:\UnrealProjects\ThirdPersonArchery` (UE 5.8) öffnen, Bogen-Blueprints lesen (Biegen, Zeitlupe,
-  Pfeilregen, Spezialgeschosse), Erkenntnisse in eigenen Worten nach `docs/reference/archery-abgucken.md`. Nichts kopieren außer den
-  Modellen; die Cascade-Effekte des Pakets nur als Vorbild, eigene Effekte in Niagara.
+- **Abgucken:** erledigt 18.10. ohne Editor → `docs/reference/archery-abgucken.md` (Pfeilregen-Welle mit Trefferliste, Fokus-Sicht per
+  Custom Depth + Post-Process, Hindernis-Sperre, Cable-Sehne, `DelayBeforeGravity`). Nichts kopieren außer den Modellen; Effekte in Niagara.
 - **Auswahl:** beim Zielen Mausrad = Pfeilart (Holz/Eisen/Stahl/Feuer/Gift, nur vorhandene), Taste R = Schussart (normal/Mehrfach/
   Pfeilregen, nur freigeschaltete). Kleine Anzeige neben dem Fadenkreuz (Pfeil-Symbol + Anzahl, Schussart). Ohne Zielen bleiben
   Mausrad/R wie heute. Ist R belegt, schlägt der Plan eine Ersatztaste vor (S7even entscheidet).
+
+### Tasten ohne Kollision (Vorschlag 18.10., S7even wählt)
+
+Grundsatz: **Der Bogen bekommt keine neue Taste.** Alles Bogen-Eigene gilt nur, solange die rechte Maustaste gehalten wird (Zielen).
+Dann fängt `AC_AshBogen` die Eingaben ab, sonst laufen sie wie bisher. So kann nichts mit Bauen, Fenstern oder Hotbar kollidieren.
+
+| Eingabe beim Zielen | Wirkung | Sonst (ohne Bogen oder ohne Zielen) |
+|---|---|---|
+| Linke Taste halten / loslassen | spannen / Schuss | ESRPG-Hauptaktion |
+| Mausrad | Pfeilart wechseln (nur vorhandene) | Bauen: Höhe/Sockel (`BuildingInput`), Karte: Zoom |
+| R | Schussart wechseln (nur freigeschaltete) | ESRPG `Reload` – in Ash ohne Schusswaffen ungenutzt, bleibt |
+| Leertaste | Sprung; mit Vorteil „Sprungschuss“ Zeitlupe in der Luft | Sprung |
+| Shift | bricht das Zielen ab und sprintet (wie Archery `AllowSprintOverwrite`) | Sprint |
+| C | geduckt zielen (gibt es schon) | Ducken |
+| Voll gespannt halten | Fokus-Sicht blendet sich von selbst ein (kein Tastendruck) | – |
+
+Belegt und tabu: E (Benutzen), F (Licht), V (Kamera), Q (Mana-Sicht nach dem Erwachen; ESRPG-Emote-Menü muss dafür weg oder auf B),
+Tab/I/J/K/M (Fenster), 1–9 (Schnellleiste), Ctrl (Tauchen), G (Reparatur im Werkbankfenster). Frei bleiben X, Z, T, B, N, H, Alt,
+mittlere Maustaste, Maustasten 4/5 – nur für spätere Kapitel, nicht für den Bogen.
+
+Ausweich-Variante, falls R nicht gefällt: **mittlere Maustaste** = Schussart (liegt am Mausrad, Daumen bleibt frei), oder Mausrad
+mit gehaltenem **Alt** = Schussart. Beide ebenfalls nur beim Zielen.
+
+### Fertigkeiten Fernkampf (Vorschlag 18.10., S7even wählt)
+
+Vorteile hängen an der Fertigkeit Fernkampf (Entscheidung 0002: eine Stufe schaltet automatisch frei, kein Punkt, kein Klick).
+Erfahrung gibt jeder Treffer, Kopftreffer doppelt. **Passiv** = wirkt von selbst, keine Taste. **Aktiv** = Schussart, mit R gewählt.
+
+| Stufe | Vorteil | Art | Wirkung | Anlehnung |
+|---|---|---|---|---|
+| 2 | Ruhige Hand | passiv | Zittern erst nach 6 s statt 4 s, Ablassen nach 10 s | Runde 3 „Zittern“ |
+| 3 | Schneller Spanner | passiv | voll gespannt in 0,8 s statt 1 s; Montage-Tempo wie Archery `DrawChangesPlayRate` | Archery Spann-Timeline |
+| 4 | Mehrfachschuss | aktiv | 3 Pfeile im Fächer ±8°, je 70 % Schaden, verbraucht 3, 8 s Abklingzeit | – |
+| 5 | Sprungschuss | passiv | beim Schuss in der Luft 1 s Zeitlupe (allein) bzw. Fokus (Koop); Archery macht Zeitlupe „nur in der Luft“ | Archery `IsFalling` |
+| 6 | Pfeilsparer | passiv | Pfeile aus Holz/Eisen zerbrechen seltener (Bruch-Chance halbiert), mehr Beute aus Kadavern | Runde 3 Bruch |
+| 7 | Pfeilregen | aktiv | Zielmarke am Boden ≤ 40 m, nach 1 s 10 Pfeile in 4 m Umkreis, Welle mit Trefferliste, verbraucht 5, 30 s Abklingzeit | Archery Rain of Arrows |
+| 8 | Durchschuss | aktiv | voll gespannter Pfeil durchschlägt den ersten Gegner und trifft dahinter weiter (höchstens 2 Ziele, zweiter 50 %); 12 s Abklingzeit | – |
+| 9 | Jägerblick | passiv | Fokus-Sicht zeigt zusätzlich Tiere und Spuren in 30 m leicht umrissen (Custom Depth, dezent, kein Wärmebild) | Archery Heat Vision |
+| 10 | Weitschuss | passiv | Pfeile fallen später (`DelayBeforeGravity` 0,3 s), Reichweite +25 % | Archery `DelayBeforeGravity` |
+
+Für den Slice reichen Stufen 2–7 (sechs Vorteile, davon zwei aktiv). Durchschuss, Jägerblick und Weitschuss sind Reserve für später.
+Nicht vorgesehen: Zielhilfe (nur Gamepad), Schadenszahlen, Flugbahn-Vorschau (abgewählt oben).
 - **Feuerpfeil:** Rezept Pfeil + **Harz** (neu, fällt beim Fällen von Fichte/Kiefer mit Chance). Brand-Schaden über Zeit (ESRPG-Status),
   zündet Lagerfeuer und Fackeln an.
 - **Giftpfeil:** Rezept Pfeil + **Eisenhut** (neues Kraut, Sammelpunkt wie `Ash_Herb_Yarrow`/`Ash_Herb_Nettle`). Gift-Schaden über Zeit,
