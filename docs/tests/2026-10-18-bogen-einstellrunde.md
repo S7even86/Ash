@@ -11,7 +11,7 @@ S7even geht jeden Bogen, den Köcher und jede Haupt-Animation einzeln im Animati
 - **Zeitleiste:** unten, mit der Maus ziehen oder Pause und Zahl eintippen.
 
 **Wichtige Regeln**
-1. **Jeder Bogen hat seinen eigenen Sockel** (seit 18.10. abends): Hand `AshGriff_Bogen_Jagd` / `_Holz` / `_Lang` / `_Legende`, Rücken `AshHalter_Ruecken_Bogen_Jagd` / `_Holz` / `_Lang` / `_Legende`. Bogen an **seinen** Sockel hängen und nur diesen verschieben – die anderen bleiben, wie sie sind. Nur der Finger-Sockel `AshSehne_R` gilt für alle (mit dem Jagdbogen einstellen).
+1. **Jeder Bogen hat seinen eigenen Sockel** (seit 18.10. abends, Namen englisch): Hand `AshGrip_Bow_Hunter` / `_Wood` / `_Long` / `_Legend`, Rücken `AshHalter_Ruecken_Bow_Hunter` / `_Wood` / `_Long` / `_Legend`. Bogen an **seinen** Sockel hängen und nur diesen verschieben – die anderen bleiben, wie sie sind. Nur der Finger-Sockel `AshString_R` gilt für alle (mit dem Jagdbogen einstellen).
 2. **Grundbogen** (`…_Wood` / `SM_xiwkeab_tier_1`) ist im Spiel auf 0,8 verkleinert, die Vorschau zeigt ihn 25 % größer. Nur die Griffstelle beurteilen, nicht die Größe.
 3. In der Hand das **SK-Modell** nehmen (biegt sich, Sehne geht an die Finger), am Rücken das **SM-Modell**.
 4. Nach jedem Block Claude Bescheid geben (Prüfung + Commit).
@@ -19,33 +19,33 @@ S7even geht jeden Bogen, den Köcher und jede Haupt-Animation einzeln im Animati
 ## Block A – Bogen in der Hand (Griff und Sehne)
 
 Animation **`Bow_InPlace_Aim_Pull_MH`**, Zeitleiste auf **1,45 s** (volle Spannung). Danach jeweils kurz **`Bow_InPlace_Idle_Aim_01_MH`** (Zielen halten) öffnen.
-Sockel: **`AshGriff_Bogen_<Bogen>`** (linke Hand, je Bogen), **`AshSehne_R`** (rechte Finger, für alle).
+Sockel: **`AshGrip_Bow_<Bogen>`** (linke Hand, je Bogen), **`AshString_R`** (rechte Finger, für alle).
 
 | Nr. | Bogen (Modell) | So geht's | Erwartet |
 |---|---|---|---|
-| A1 | Jagdbogen **`SK_AshBow_Hunter`** | an `AshGriff_Bogen_Jagd` hängen | Griff mitten in der Faust, Sehne läuft gerade nach hinten zu den Fingern, beide Arme gleich gebogen. Hier wird auch `AshSehne_R` eingestellt. **18.10.: passt** |
-| A2 | Grundbogen **`SK_AshBow_Wood`** | an `AshGriff_Bogen_Holz` hängen | wie A1 (Größe egal). **18.10.: Griff passt; Sehne knickt kurz vor den Enden** (Modell, Claude: `bogen_rig.py`) |
-| A3 | Langbogen **`SK_AshBow_Long`** | an `AshGriff_Bogen_Lang` hängen | wie A1. **18.10.: zwei Sehnen** (alte starre Sehne im Modell, Claude: `bogen_rig.py`); Sockel hat S7evens Langbogen-Lage |
-| A4 | Legendärer Bogen **`SK_AshBow_Legend`** | an `AshGriff_Bogen_Legende` hängen | wie A1 (Startlage = Jagdbogen) |
+| A1 | Jagdbogen **`SK_AshBow_Hunter`** | an `AshGrip_Bow_Hunter` hängen | Griff mitten in der Faust, Sehne läuft gerade nach hinten zu den Fingern, beide Arme gleich gebogen. Hier wird auch `AshString_R` eingestellt. **18.10.: passt** |
+| A2 | Grundbogen **`SK_AshBow_Wood`** | an `AshGrip_Bow_Wood` hängen | wie A1 (Größe egal). **18.10.: Griff passt; Sehne knickte – behoben 18.10. abends (`bogen_rig.py`, a271360e0)** |
+| A3 | Langbogen **`SK_AshBow_Long`** | an `AshGrip_Bow_Long` hängen | wie A1. **18.10.: zwei Sehnen – behoben (0ab69848d), passt**; Sockel hat S7evens Langbogen-Lage |
+| A4 | Legendärer Bogen **`SK_AshBow_Legend`** | an `AshGrip_Bow_Legend` hängen | wie A1 (Startlage = Jagdbogen) |
 
 Danach den Jagdbogen wieder anhängen (für Block C und D).
 
 ## Block B – Rücken (Bogen und Köcher)
 
 Animation **`A_Jess_Idle_MH`** (Leerlauf ohne Waffe, `…/Animations/Retargeted/`), danach zur Kontrolle **`A_Jess_Jog_F_MH`** (Laufen ohne Waffe).
-Sockel: **`AshHalter_Ruecken_Bogen_<Bogen>`** (je Bogen, Startlage für alle = bisherige Rücken-Lage), **`AshHalter_Ruecken_Koecher`** (Köcher). Den Bogen aus der Hand vorher abnehmen.
+Sockel: **`AshHalter_Ruecken_Bow_<Bogen>`** (je Bogen, Startlage für alle = bisherige Rücken-Lage), **`AshHalter_Ruecken_Koecher`** (Köcher). Den Bogen aus der Hand vorher abnehmen.
 
 | Nr. | Modell | So geht's | Erwartet |
 |---|---|---|---|
 | B0 | Köcher **`SM_xjsjdis_tier_1`** (Quixel-Lederköcher, es gibt nur diesen einen) | an `AshHalter_Ruecken_Koecher` hängen, bleibt für B1–B4 dran | liegt flach am Rücken, nicht im Körper, Öffnung oben hinter der rechten Schulter |
-| B1 | Jagdbogen **`SM_AshHunterBow`** | an `AshHalter_Ruecken_Bogen_Jagd` hängen | liegt am Rücken, berührt Köcher, Kopf und Arme nicht, auch nicht beim Laufen |
-| B2 | Grundbogen **`SM_xiwkeab_tier_1`** | an `AshHalter_Ruecken_Bogen_Holz` hängen | wie B1 (Größe egal) |
-| B3 | Langbogen **`SM_AshLongbow`** | an `AshHalter_Ruecken_Bogen_Lang` hängen | wie B1 (ist länger: Enden nicht im Boden, nicht durch den Kopf) |
-| B4 | Legendärer Bogen **`SM_AshLegendBow`** | an `AshHalter_Ruecken_Bogen_Legende` hängen | wie B1 |
+| B1 | Jagdbogen **`SM_AshHunterBow`** | an `AshHalter_Ruecken_Bow_Hunter` hängen | liegt am Rücken, berührt Köcher, Kopf und Arme nicht, auch nicht beim Laufen |
+| B2 | Grundbogen **`SM_xiwkeab_tier_1`** | an `AshHalter_Ruecken_Bow_Wood` hängen | wie B1 (Größe egal) |
+| B3 | Langbogen **`SM_AshLongbow`** | an `AshHalter_Ruecken_Bow_Long` hängen | wie B1 (ist länger: Enden nicht im Boden, nicht durch den Kopf) |
+| B4 | Legendärer Bogen **`SM_AshLegendBow`** | an `AshHalter_Ruecken_Bow_Legend` hängen | wie B1 |
 
 ## Block C – Ziehen und Wegstecken (sichtbar / ausgeblendet)
 
-Beide Bögen gleichzeitig anhängen: **`SM_AshHunterBow`** an `AshHalter_Ruecken_Bogen_Jagd` und **`SK_AshBow_Hunter`** an `AshGriff_Bogen_Jagd`, dazu der Köcher (B0). Die Marke gilt für alle Bögen; wer mag, prüft die anderen drei genauso mit ihren Sockeln. Die Vorschau zeigt immer beide. Wo das Spiel umschaltet, zeigt eine **Marke** auf eigener Spur im Bereich *Notifies* unter der Zeitleiste.
+Beide Bögen gleichzeitig anhängen: **`SM_AshHunterBow`** an `AshHalter_Ruecken_Bow_Hunter` und **`SK_AshBow_Hunter`** an `AshGrip_Bow_Hunter`, dazu der Köcher (B0). Die Marke gilt für alle Bögen; wer mag, prüft die anderen drei genauso mit ihren Sockeln. Die Vorschau zeigt immer beide. Wo das Spiel umschaltet, zeigt eine **Marke** auf eigener Spur im Bereich *Notifies* unter der Zeitleiste.
 
 | Nr. | Animation | Marke (Spur) | Erwartet |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Greift die Hand früher oder später zu: die Marke (die Raute auf der Spur) mit 
 
 ## Block D – Haupt-Animationen mit Bogen in der Hand
 
-Jagdbogen **`SK_AshBow_Hunter`** an `AshGriff_Bogen_Jagd`, Köcher an `AshHalter_Ruecken_Koecher`. Jede Animation öffnen und abspielen.
+Jagdbogen **`SK_AshBow_Hunter`** an `AshGrip_Bow_Hunter`, Köcher an `AshHalter_Ruecken_Koecher`. Jede Animation öffnen und abspielen.
 **Erwartet überall:** Griff bleibt in der Faust, der Bogen geht nicht durch Körper oder Kopf, die Sehne läuft nicht quer über den Körper, keine Sprünge.
 
 | Nr. | Animation | Wofür im Spiel | Besonders achten auf |

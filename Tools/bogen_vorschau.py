@@ -1,4 +1,4 @@
-"""Bogen-Haltung im laufenden Spiel festhalten, damit S7even Hand-Sockel (AshGriff_Bogen_<Jagd|Holz|Lang|Legende>) und Griffpunkte live einstellen kann
+"""Bogen-Haltung im laufenden Spiel festhalten, damit S7even Hand-Sockel (AshGrip_Bow_<Hunter|Wood|Long|Legend>) und Griffpunkte live einstellen kann
 (S7even 18.10.). Die Figur bleibt im Zielen/Spannen, auch wenn die Maus frei ist (Shift+F1) und im Editor gearbeitet wird.
 Aufruf im Editor während Play: Output Log -> unten links „Cmd“ -> eingeben:  py G:/Game/Tools/bogen_vorschau.py zielen
   zielen   Bogen heben und zielend halten

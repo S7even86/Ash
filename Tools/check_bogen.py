@@ -16,9 +16,9 @@
 #   sehne_vorschau_ruhe (18.10.): dasselbe in der Grundhaltung (Hand weit weg von der Zuglinie), Sehne bleibt in der Ruhelage
 #   sehne_vorschau (18.10.): wie in der Animations-Übersicht – Körper ohne Spieler + Skelett-Bogen am Sockel, Sehne an den Fingern
 #   sehne (1 Spieler, 18.10.): voll gespannt sitzt die Sehne an den Fingern (< 3 cm), Biegung > 0,8
-#   ruecken_bogen (1 Spieler, 18.10.): weggesteckter Grundbogen hängt an AshHalter_Ruecken_Bogen_Holz, Maßstab 0,8
+#   ruecken_bogen (1 Spieler, 18.10.): weggesteckter Grundbogen hängt an AshHalter_Ruecken_Bow_Wood, Maßstab 0,8
 #   vorschau (1 Spieler, 18.10.): Tools/bogen_vorschau.py zielen/spannen/aus hält die Haltung zum Einstellen
-#   griff (1 Spieler, 18.10.): Grundbogen hängt an AshGriff_Bogen_Holz, Nullpunkt des Bogens im Sockel, verschobener Sockel wirkt live
+#   griff (1 Spieler, 18.10.): Grundbogen hängt an AshGrip_Bow_Wood, Nullpunkt des Bogens im Sockel, verschobener Sockel wirkt live
 #   drall_bild (Bilder 18.10.): Stellknopf Unterarm-Drall 0/60/100/140°, zielend und gespannt (Ash/Saved/BogenRig/Bild_Drall_*)
 #   arm_vergleich (Messhilfe 18.10.): Bilder Armtest_normal / _ohne_kleidung in Ash/Saved/BogenRig
 #   schlag_kombo_ziel (1 Spieler, 18.10.): ganze Bogen-Kombo + Ende ohne Zughaltung (Zughand nie am Gesicht)
@@ -2856,7 +2856,7 @@ if PART == "drall_bild":
         t += 0.7
     STEPS += [(t, links(True)), (t + 0.4, rechts(True)), (t + 0.8, None)]
 
-# S7even 18.10.: Hand-Sockel AshGriff_Bogen_<Jagd|Holz|Lang|Legende> je Bogen (Tools/bogen_griff.py je_bogen) – hängt der Bogen an seinem
+# S7even 18.10.: Hand-Sockel AshGrip_Bow_<Hunter|Wood|Long|Legend> je Bogen (Tools/bogen_griff.py je_bogen) – hängt der Bogen an seinem
 # Sockel, sitzt der Nullpunkt des Bogen-Modells im Sockel (Versatz steckt im Sockel), und wirkt ein verschobener Sockel sofort im Spiel?
 def griff_pruefen(label):
     def fn():
@@ -2873,8 +2873,8 @@ def griff_pruefen(label):
         hand = m.get_socket_transform(sock, unreal.RelativeTransformSpace.RTS_WORLD).translation
         st.setdefault("griff", {})[label] = (griff, hand)
         print(f"{TAG} Griff {label}: Bogen {it.get_class().get_name()} hängt an {sock}, Nullpunkt–Hand-Sockel {(griff - hand).length():.2f} cm")
-        if sock != "AshGriff_Bogen_Holz":   # Weapon_Bow = Grundbogen
-            err(f"Griff {label}: Bogen hängt an {sock} statt AshGriff_Bogen_Holz")
+        if sock != "AshGrip_Bow_Wood":   # Weapon_Bow = Grundbogen
+            err(f"Griff {label}: Bogen hängt an {sock} statt AshGrip_Bow_Wood")
         if (griff - hand).length() > 0.5:
             err(f"Griff {label}: Nullpunkt des Bogens {(griff - hand).length():.1f} cm neben dem Hand-Sockel")
     return fn
@@ -2883,7 +2883,7 @@ def griff_pruefen(label):
 def griff_sockel_versetzen(cm):
     def fn():
         skm = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
-        s = skm.find_socket(st.get("griff_sockel", "AshGriff_Bogen_Holz"))
+        s = skm.find_socket(st.get("griff_sockel", "AshGrip_Bow_Wood"))
         xf = s.get_socket_local_transform()
         s.set_socket_local_transform(unreal.Transform(xf.translation + unreal.Vector(0.0, 0.0, cm), xf.rotation.rotator(), xf.scale3d))
     return fn
@@ -2924,7 +2924,7 @@ if PART == "vorschau":   # S7even 18.10.: Haltung festhalten zum Einstellen (zie
              (9.0, vz_soll("zielen", (2,))), (9.2, vorschau("spannen")), (11.0, vz_soll("spannen", (4,))), (12.0, vorschau("aus")),
              (12.8, vz_soll("aus", (1,))), (13.0, lambda: print(f"{TAG} Vorschau Pfeile {menge('Ammo_Arrow_Wood')}")), (13.3, None)]
 
-# S7even 18.10.: Rücken-Sockel je Bogen AshHalter_Ruecken_Bogen_<…> (bogen_griff.py je_bogen) – weggesteckt hängt der Grundbogen an _Holz,
+# S7even 18.10.: Rücken-Sockel je Bogen AshHalter_Ruecken_Bow_<…> (bogen_griff.py je_bogen) – weggesteckt hängt der Grundbogen an _Wood,
 # sichtbar, Grundbogen im Maßstab 0,8 (aus LageXF, add_holster.mjs TeilZeigen)
 def ruecken_pruefen():
     p = pawn()
@@ -2932,14 +2932,14 @@ def ruecken_pruefen():
              if c.get_editor_property("static_mesh") and c.get_editor_property("static_mesh").get_name() == "SM_xiwkeab_tier_1" and c.is_visible()]
     info = [(str(c.get_attach_socket_name()), round(c.get_editor_property("relative_scale3d").x, 2)) for c in teile]
     print(f"{TAG} Rücken: sichtbare Grundbögen am Körper {info}")
-    if not any(sock == "AshHalter_Ruecken_Bogen_Holz" and abs(sc - 0.8) < 0.01 for sock, sc in info):
-        err(f"Rücken: Grundbogen nicht an AshHalter_Ruecken_Bogen_Holz mit Maßstab 0,8 ({info})")
+    if not any(sock == "AshHalter_Ruecken_Bow_Wood" and abs(sc - 0.8) < 0.01 for sock, sc in info):
+        err(f"Rücken: Grundbogen nicht an AshHalter_Ruecken_Bow_Wood mit Maßstab 0,8 ({info})")
 
 
 if PART == "ruecken_bogen":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, ue_platz(True)), (11.0, ruecken_pruefen), (11.3, None)]
 
-# S7even 18.10.: Sehne an die Finger der rechten Hand (Sockel AshSehne_R), Biegung nach dem Zugweg (bogen_griff.py sehne, ABP_AshBogenBiegen)
+# S7even 18.10.: Sehne an die Finger der rechten Hand (Sockel AshString_R), Biegung nach dem Zugweg (bogen_griff.py sehne, ABP_AshBogenBiegen)
 def sehne_pruefen(label, voll):
     def fn():
         p = pawn()
@@ -2967,7 +2967,7 @@ if PART == "sehne":
              (11.0, sehne_pruefen("voll gespannt", True)), (11.2, links(True)), (11.6, rechts(True)), (12.0, None)]
 
 # Vorschau wie in der Animations-Übersicht: Körper ohne Spielfigur spielt die Spannhaltung, der Skelett-Bogen ist ein Bauteil am Sockel
-# AshGriff_Bogen_Jagd ohne eigenes Animations-Blueprint – nur die Nachbearbeitung ABP_AshBogenBiegen läuft (S7even 18.10.)
+# AshGrip_Bow_Hunter ohne eigenes Animations-Blueprint – nur die Nachbearbeitung ABP_AshBogenBiegen läuft (S7even 18.10.)
 SV_ORT = SPOT_PLAYER + unreal.Vector(0.0, 700.0, -95.0)
 
 
@@ -2997,7 +2997,7 @@ def sv_aufbau():
     # wie der Vorschau-Bogen in der Animations-Übersicht: Haupt-Instanz AnimPreviewAttacheInstance, darüber die Nachbearbeitung des Modells
     if hasattr(unreal, "AnimPreviewAttacheInstance"):
         b.set_anim_instance_class(unreal.AnimPreviewAttacheInstance.static_class())
-    ba.attach_to_component(m, "AshGriff_Bogen_Jagd", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_RELATIVE, False)
+    ba.attach_to_component(m, "AshGrip_Bow_Hunter", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_RELATIVE, False)
     # beide stehen außerhalb des Kamerabilds: ohne das rechnet Unreal nur die Logik, nicht die Knochen (im Editor-Fenster ist der Bogen im Bild)
     for c in (m, b):
         c.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
@@ -3013,10 +3013,10 @@ def sv_pruefen():
     d = (sehne - finger).length()
     print(f"{TAG} Vorschau-Sehne: Abstand Sehne–Finger {d:.1f} cm, Biegung {spann:.2f}, Nachbearbeitung {'läuft' if pp else 'fehlt'}")
     print(f"{TAG} Vorschau-Körper: {SV_ANIM} bei {m.get_position():.2f} s, Modus {m.get_animation_mode()}, "
-          f"Finger–Ruhelage {(m.get_socket_location('AshSehne_R') - b.get_socket_location('SehneRuhe')).length():.1f} cm")
+          f"Finger–Ruhelage {(m.get_socket_location('AshString_R') - b.get_socket_location('StringRest')).length():.1f} cm")
     if PART == "sehne_vorschau_ruhe":
         # Hand weit weg (Ruhehaltung): Sehne bleibt in der Ruhelage statt quer zur Hand
-        ruhe, null, f = b.get_socket_location("SehneRuhe"), b.get_world_location(), m.get_socket_location("AshSehne_R")
+        ruhe, null, f = b.get_socket_location("StringRest"), b.get_world_location(), m.get_socket_location("AshString_R")
         r = (sehne - ruhe).length()
         achse = (ruhe - null).normal()
         seite = ((f - ruhe) - achse * (f - ruhe).dot(achse)).length()
@@ -3027,7 +3027,7 @@ def sv_pruefen():
         if d > 3.0:
             err(f"Vorschau-Sehne: Sehne {d:.1f} cm neben den Fingern")
         # volle Spannung: Finger–Ruhelage = Zuglänge (die Offline-Rechnung lag 20 cm daneben, 18.10.) – bei Abweichung neu eintragen
-        zg, zs = (m.get_socket_location("AshSehne_R") - b.get_socket_location("SehneRuhe")).length(), pp.get_editor_property("ZugLaenge") if pp else -1
+        zg, zs = (m.get_socket_location("AshString_R") - b.get_socket_location("StringRest")).length(), pp.get_editor_property("ZugLaenge") if pp else -1
         print(f"{TAG} Zuglänge gemessen {zg:.1f} cm, eingetragen {zs:.1f} cm")
         if abs(zg - zs) > 3.0:
             err(f"Zuglänge: eingetragen {zs:.1f} cm, gemessen {zg:.1f} cm → bogen_griff.py sehne --zug={zg:.1f}")
@@ -3038,8 +3038,8 @@ if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
 
 # S7even 18.10. abends: „Sehne weicht von Bogen zu Bogen ab“ – alle vier Skelett-Bögen gleichzeitig an ihren Hand-Sockeln in der vollen
 # Spannhaltung (wie im Animationsfenster, Maßstab 1): Sehne–Finger, Biegung, Zugweg je Bogen (gegen ZugLaenge), Finger seitlich der Zuglinie
-SVA = (("Jagd", "/Game/Ash/Items/HunterBow/SK_AshBow_Hunter"), ("Holz", "/Game/Ash/Items/SK_AshBow_Wood"),
-       ("Lang", "/Game/Ash/Items/Longbow/SK_AshBow_Long"), ("Legende", "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"))
+SVA = (("Hunter", "/Game/Ash/Items/HunterBow/SK_AshBow_Hunter"), ("Wood", "/Game/Ash/Items/SK_AshBow_Wood"),
+       ("Long", "/Game/Ash/Items/Longbow/SK_AshBow_Long"), ("Legend", "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"))
 
 
 def sva_koerper():
@@ -3066,7 +3066,7 @@ def sva_aufbau():
         b = ba.skeletal_mesh_component
         b.set_anim_instance_class(unreal.AnimPreviewAttacheInstance.static_class())
         b.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
-        ba.attach_to_component(m, f"AshGriff_Bogen_{k}", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_RELATIVE, False)
+        ba.attach_to_component(m, f"AshGrip_Bow_{k}", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_RELATIVE, False)
         bs.append((k, b))
     st["sva"] = (m, bs)
 
@@ -3074,10 +3074,10 @@ def sva_aufbau():
 def sva_pruefen():
     m, bs = st["sva"]
     finger = (m.get_socket_location("index_02_r") + m.get_socket_location("middle_02_r")) * 0.5
-    f = m.get_socket_location("AshSehne_R")
+    f = m.get_socket_location("AshString_R")
     for k, b in bs:
         pp = b.get_post_process_instance()
-        sehne, ruhe, null = b.get_socket_location("sehne"), b.get_socket_location("SehneRuhe"), b.get_world_location()
+        sehne, ruhe, null = b.get_socket_location("sehne"), b.get_socket_location("StringRest"), b.get_world_location()
         achse = (ruhe - null).normal()
         seite = ((f - ruhe) - achse * (f - ruhe).dot(achse)).length()
         print(f"{TAG} Sehne {k}: Sehne–Finger {(sehne - finger).length():.1f} cm, Biegung {pp.get_editor_property('Spann') if pp else -1:.2f}, "

@@ -990,7 +990,7 @@ if (STEPS.includes("pfeil_treffer")) {
 if (STEPS.includes("biegen")) {
   // Task 12: ABP_AshBogenBiegen (Skelett SKEL_AshBogen, Tools/blender/bogen_rig.py): Wurfarme drehen nach der Spannung (oben +, unten -,
   // im Komponentenraum dazu), der Knochen „sehne“ geht beim Spannen (Zustand 3/4) in Weltkoordinaten an die rechte Hand des Schützen
-  // (seit 18.10. an den Finger-Sockel AshSehne_R, Biegung nach dem Zugweg, Vorschau ohne Spieler: Sehne folgt der Hand des Vorschau-Körpers).
+  // (seit 18.10. an den Finger-Sockel AshString_R, Biegung nach dem Zugweg, Vorschau ohne Spieler: Sehne folgt der Hand des Vorschau-Körpers).
   // Knochen-Einstellungen der Transform-Knoten setzt bogen_setup.py biegen_knoten.
   const AB = "/Game/Ash/Items/ABP_AshBogenBiegen.ABP_AshBogenBiegen";
   const VEC = { refPath: "/Script/CoreUObject.Vector" }, ROT = { refPath: "/Script/CoreUObject.Rotator" };
@@ -1006,8 +1006,8 @@ if (STEPS.includes("biegen")) {
   await writeFn(AB, "SehneAusrichten", [["Dt", "float"]], `(fn SehneAusrichten (Dt)
   (bind ks (Variables|Default|GetKoerperTeil))
   (if (Utilities|IsValidClass (Utilities|GetClass ks))
-    (Variables|Default|SetHandOrt (Transformation|GetSocketLocation :self ks :InSocketName (select (Transformation|DoesSocketExist :self ks :InSocketName "AshSehne_R") "AshSehne_R" "hand_r")))
-    (bind ruhe (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "SehneRuhe"))
+    (Variables|Default|SetHandOrt (Transformation|GetSocketLocation :self ks :InSocketName (select (Transformation|DoesSocketExist :self ks :InSocketName "AshString_R") "AshString_R" "hand_r")))
+    (bind ruhe (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "StringRest"))
     (bind zug (Math|Float|MapRangeClamped (Math|Vector|Distance(Vector) (Variables|Default|GetHandOrt) ruhe) 0.0 (Variables|Ash|Bogen|GetZugLaenge) 0.0 1.0))
     (Variables|Default|SetZieht (Math|Interpolation|FInterpTo (Variables|Default|GetZieht) (Variables|Default|GetZiehtSoll) Dt 30.0))
     (Variables|Default|SetSpann (Math|Interpolation|FInterpTo (Variables|Default|GetSpann) (* zug (Variables|Default|GetZiehtSoll)) Dt 14.0))
@@ -1035,7 +1035,7 @@ if (STEPS.includes("biegen")) {
         (Variables|Default|SetEsrpgBogen (Utilities|Casting|CastToSkeletalMeshComponent :Object c)))))
   (if (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetEsrpgBogen)))
     (Development|SetHiddeninGame :self (Variables|Default|GetEsrpgBogen) :NewHidden true))
-  ; Bogen hängt an der Figur (Hand oder Rücken): Ziehen = Zustand 3/4. S7even 18.10.: Sehne an den Finger-Sockel AshSehne_R (vorher Handgelenk
+  ; Bogen hängt an der Figur (Hand oder Rücken): Ziehen = Zustand 3/4. S7even 18.10.: Sehne an den Finger-Sockel AshString_R (vorher Handgelenk
   ; hand_r), Biegung nach dem echten Zugweg (Abstand Hand–Ruhelage der Sehne / ZugLaenge) statt nach der Spannzeit – Sehne und Wurfarme passen
   ; immer zusammen. Ohne Spieler (Animations-Übersicht: Bogen per „Add Preview Asset“ am Vorschau-Körper) folgt die Sehne der Hand immer.
   (Variables|Default|SetZiehtSoll 0.0)
@@ -1057,8 +1057,8 @@ if (STEPS.includes("biegen")) {
       (bind ks (Variables|Default|GetKoerperTeil))
       (if (Utilities|IsValidClass (Utilities|GetClass ks))
         (bind nullp (Transformation|GetWorldLocation :self (Animation|GetOwningComponent)))
-        (bind seite (Math|Vector|GetPointDistanceToLine :Point (Transformation|GetSocketLocation :self ks :InSocketName "AshSehne_R") :LineOrigin nullp
-          :LineDirection (- (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "SehneRuhe") nullp)))
+        (bind seite (Math|Vector|GetPointDistanceToLine :Point (Transformation|GetSocketLocation :self ks :InSocketName "AshString_R") :LineOrigin nullp
+          :LineDirection (- (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "StringRest") nullp)))
         (Variables|Default|SetZiehtSoll (select (< seite 20.0) 1.0 0.0)))
       (CallFunction|SehneAusrichten :Dt DeltaTimeX))))` });
   // Anim-Graph: Ruhepose -> Komponentenraum -> 5 Transform-Knoten -> lokal -> Ausgabe (nur beim ersten Lauf)
