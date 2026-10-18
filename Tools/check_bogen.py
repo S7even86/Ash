@@ -11,6 +11,7 @@
 #        die Zielneigung des Gasts und der Gast die des Hosts; steckende Pfeile in beiden Welten an derselben Stelle (<= 5 cm)
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
+#   schlag_kombo_ziel (1 Spieler, 18.10.): ganze Bogen-Kombo + Ende ohne Zughaltung (Zughand nie am Gesicht)
 #   schlag_lauf (1 Spieler, 18.10.): Bogen-Schlag aus dem Lauf nur Oberkörper, Tempo bleibt über 60 % des Lauftempos
 #   stance_zucken (1 Spieler, 18.10.): Jess-Schicht schaltet beim Montage-Start nie auf ESRPG-Haltung (Befund A Übergangs-Prüfung)
 #   uebergaenge_lauf/_ziel/_kampf (1 Spieler, 18.10., frischer Prüfer): Pose-Sprünge je Übergang, Tabelle am Ende
@@ -667,7 +668,7 @@ def kombo_pruefen():
     print(f"{TAG} Bogen-Kombo: {folge}")
     if [r for r, _ in folge][:5] != ["B1", "B2", "B3", "B4", "B5"]:
         err(f"Bogen-Kombo: Folge {[r for r, _ in folge]} statt B1..B5")
-    soll = {"B1": "Bow_Melee01_MH", "B2": "Bow_Melee02_Light_MH", "B3": "Bow_Melee03_Light_MH", "B4": "Bow_Melee04_Hard_MH", "B5": "Bow_Melee05_Hard_MH"}
+    soll = {"B1": "Bow_Melee01_MH", "B2": "Bow_Melee02_Light_MH", "B3": "Bow_Melee04_Light_MH", "B4": "Bow_Melee04_Hard_MH", "B5": "Bow_Melee05_Hard_MH"}
     for r, m in folge[:5]:
         if m and not m.startswith(soll.get(r, "?").replace("_MH", "")):
             err(f"Bogen-Kombo {r}: spielt {m}, soll {soll.get(r)}")
@@ -704,6 +705,13 @@ def zughand_pruefen():
 if PART == "schlag_einstieg":   # erster Schlag aus dem Stand und Übergang zum zweiten: nie Zughaltung
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, vor_puppe), (8.2, links(False)), (8.25, links(True)),
              (8.8, links(False)), (8.85, links(True))] + [(8.2 + k / 60.0, zughand_probe) for k in range(96)] + [(9.9, zughand_pruefen), (10.0, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+if PART == "schlag_kombo_ziel":   # S7even 18.10. nachmittags: „aimt während den Schlägen kurz“ – ganze Kombo B1..B5 + Ende, nie Zughaltung
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, vor_puppe)]
+    for i, t in enumerate((8.2, 8.9, 9.6, 10.4, 11.3)):
+        STEPS += [(t, links(False)), (t + 0.05, links(True))]
+    STEPS += [(8.2 + k / 60.0, zughand_probe) for k in range(330)] + [(13.8, zughand_pruefen), (14.0, None)]
     STEPS.sort(key=lambda x: x[0])
 
 def k_spur(label):

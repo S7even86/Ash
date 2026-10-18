@@ -113,6 +113,11 @@ Bleibt (klein oder gewollt):
 - **Kapsel-Ruck beim Schlag aus dem Lauf: behoben** (dein Ja 18.10.): wie beim Faustkampf schlägt im Laufen nur der Oberkörper
   (fünf Kopien `Bow_Melee0*_MH_Oben` ohne Wurzelweg, Zeilen `Faust_B*_Oben`), die Beine laufen weiter – Prüfung `schlag_lauf`:
   Tempo vorher 515 -> 61, jetzt 515 -> 515. Ausweichen aus vollem Lauf bremst weiter schlagartig auf das Ausweich-Tempo (offen).
+- **Bogen-Nahkampf zielte zwischendurch** (dein Hinweis nachmittags): alle Mocap-Bogen-Schläge beginnen und enden in der Zielhaltung
+  (Zughand am Gesicht), der dritte zog die Hand mitten im Schlag 0,4 s zurück wie beim Spannen. Jetzt startet jeder Schlag nach der
+  Zielhaltung und blendet aus, bevor die Hand zurückkommt (Kombo-Fenster endet dort, Treffer-Momente liegen alle davor); dritter Schlag
+  `Bow_Melee04_Light` statt `Bow_Melee03_Light` (weiter drei leichte, zwei harte). Prüfung `schlag_kombo_ziel` (ganze Kombo + Ende):
+  33 -> 0 Proben mit Zughand am Gesicht. `Bow_Melee03_Light_MH_Oben` ist dadurch unbenutzt – löschen nur mit deinem Ja.
 - Koop: Anlauf, Stopp, Dreh-Schritt und Heben/Senken starten nur auf dem Server – beim Freund kommen sie eine Netzlaufzeit später.
 
 ## Offen

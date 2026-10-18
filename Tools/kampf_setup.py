@@ -81,12 +81,18 @@ def peak_time(seq):
 
 A = auswahl()
 # Bogen-Kapitel Task 7; S7even 17.10. nachmittags: harte Paket-Schläge in die Kombo -> drei leichte, dann zwei harte als Abschluss
-A.update({"B1": "Bow_Melee01", "B2": "Bow_Melee02_Light", "B3": "Bow_Melee03_Light", "B4": "Bow_Melee04_Hard", "B5": "Bow_Melee05_Hard"})
+# S7even 18.10. nachmittags („aimt während den Schlägen kurz“): Bow_Melee03_Light zieht mitten im Schlag die Hand 0,4 s zum Gesicht wie
+# beim Spannen -> dritter Schlag Bow_Melee04_Light (leicht, ohne Zielhaltung in der Mitte; Marken und 40-cm-Schritt hatte er schon)
+A.update({"B1": "Bow_Melee01", "B2": "Bow_Melee02_Light", "B3": "Bow_Melee04_Light", "B4": "Bow_Melee04_Hard", "B5": "Bow_Melee05_Hard"})
 # S7even 18.10. morgens: „Wenn ich nur links klicke, zielt er zuerst kurz“ – die Mocap-Bogen-Schläge beginnen in der Zielhaltung, Bow_Melee01
 # hält die Zughand 0,27 s am Gesicht (gemessen: Zughand relativ zum Becken erst ab 0,27 s vor der Schulterlinie). Der erste Schlag startet
 # deshalb dort (Zeilen-Feld InTimeToStartMontageAt, Animations-Sekunden); Fenster und Abbruch rechnen ab dem Startpunkt.
 # B2..B5 setzen mitten im vorigen Schlag ein und lösen die Zughand nach 0,07–0,15 s – dort sieht man nichts (Prüfung schlag_einstieg).
-EINSTIEG = {"B1": 0.27}
+# Alle Mocap-Bogen-Schläge beginnen und enden in der Zielhaltung (Zughand am Gesicht, gemessen 18.10.): Start erst, wenn die Hand das Gesicht
+# verlassen hat (EINSTIEG), Ausblenden AUSBLEND_VOR s bevor sie zurückkommt (ZIEL_ENDE, Animations-Sekunden). Kombo-Fenster endet dort.
+EINSTIEG = {"B1": 0.27, "B2": 0.13, "B3": 0.07, "B4": 0.07, "B5": 0.10}
+ZIEL_ENDE = {"B1": 1.77, "B2": 1.50, "B3": 1.60, "B4": 2.53, "B5": 1.90}
+AUSBLEND_VOR = 0.2
 BOGEN_EIN = 0.2   # Prüfer 18.10.: Bogen-Schläge mit 0,1 s Einblenden – Hand 12–14 cm in einem Bild (Teil einstieg setzt es für B1..B5)
 
 if PART == "pruefen":
@@ -372,8 +378,16 @@ if PART == "einstieg":
     for rolle in [r_ for r_ in ROLLEN if r_.startswith("B")]:
         for zn in (f"Faust_{rolle}", f"Faust_{rolle}_Oben"):
             r = next(x for x in rows if x[0] == zn)
+            if not zn.endswith("_Oben"):
+                # Animation nach A (B3 getauscht 18.10.)
+                pf = mh(A[rolle])
+                r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{pf}.{pf.split('/')[-1]}'\"", r[2])
             r[2] = re.sub(r"InTimeToStartMontageAt=[0-9.]+", f"InTimeToStartMontageAt={EINSTIEG.get(rolle, 0.0):.6f}", r[2])
             r[2] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={BOGEN_EIN:.6f}", r[2])
+            # BlendOutTriggerTime = Zeit vor dem Animationsende, ab der ausgeblendet wird
+            L_ = unreal.load_asset(mh(A[rolle])).get_play_length()
+            r[2] = re.sub(r"BlendOutTriggerTime=-?[0-9.]+", f"BlendOutTriggerTime={max(L_ - (ZIEL_ENDE[rolle] - AUSBLEND_VOR), 0.0):.6f}", r[2])
+            r[2] = re.sub(r"BlendOutTime=[0-9.]+", f"BlendOutTime={AUSBLEND_VOR:.6f}", r[2])
     out = io.StringIO()
     csv.writer(out, lineterminator=chr(10)).writerows(rows)
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
@@ -384,7 +398,10 @@ if PART == "einstieg":
     for rolle, ab in EINSTIEG.items():
         i = ROLLEN.index(rolle)
         L = (unreal.load_asset(mh(A[rolle])).get_play_length() - ab) / rate(rolle)
-        von[i], bis[i], abbruch[i] = L * WEITER_AB_BOGEN, L, L * ABBRUCH_AB_BOGEN
+        # Weiter-Fenster und Abbruch wie bisher (der Treffer-Moment bleibt davor), das Fenster endet beim Ausblenden
+        von[i], bis[i], abbruch[i] = L * WEITER_AB_BOGEN, (ZIEL_ENDE[rolle] - AUSBLEND_VOR - ab) / rate(rolle), L * ABBRUCH_AB_BOGEN
+        if bis[i] <= von[i] + 0.1:
+            fail(f"{rolle}: Kombo-Fenster zu kurz ({von[i]:.2f}..{bis[i]:.2f})")
     for n, v in (("WeiterVon", von), ("WeiterBis", bis), ("Abbruch", abbruch)):
         cdo.set_editor_property(n, v)
     oben = list(cdo.get_editor_property("ZeilenOben"))
