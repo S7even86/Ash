@@ -15,7 +15,7 @@
 #   sehne_alle (18.10. abends): alle vier Skelett-Bögen an ihren Hand-Sockeln, Sehne/Biegung/Zugweg/Seitenlage je Bogen (nur Messung)
 #   sehne_vorschau_ruhe (18.10.): dasselbe in der Grundhaltung (Hand weit weg von der Zuglinie), Sehne bleibt in der Ruhelage
 #   sehne_vorschau (18.10.): wie in der Animations-Übersicht – Körper ohne Spieler + Skelett-Bogen am Sockel, Sehne an den Fingern
-#   sehne (1 Spieler, 18.10.): voll gespannt sitzt die Sehne an den Fingern (< 3 cm), Biegung > 0,8
+#   sehne (1 Spieler, 18.10.): voll gespannt sitzt die Sehne am Finger-Sockel AshString_R (< 3 cm), Biegung > 0,8
 #   ruecken_bogen (1 Spieler, 18.10.): weggesteckter Grundbogen hängt an AshHalter_Ruecken_Bow_Wood, Maßstab 0,8
 #   vorschau (1 Spieler, 18.10.): Tools/bogen_vorschau.py zielen/spannen/aus hält die Haltung zum Einstellen
 #   griff (1 Spieler, 18.10.): Grundbogen hängt an AshGrip_Bow_Wood, Nullpunkt des Bogens im Sockel, verschobener Sockel wirkt live
@@ -2950,7 +2950,7 @@ def sehne_pruefen(label, voll):
             err(f"Sehne {label}: kein Skelett-Bogen")
             return
         sehne = sk.get_socket_location("sehne")
-        finger = (m.get_socket_location("index_02_r") + m.get_socket_location("middle_02_r")) * 0.5
+        finger = m.get_socket_location("AshString_R")   # S7evens Finger-Sockel ist der Maßstab (18.10. abends selbst gesetzt)
         ai = sk.get_anim_instance()
         spann = ai.get_editor_property("Spann") if ai else -1
         d = (sehne - finger).length()
@@ -3007,7 +3007,7 @@ def sv_aufbau():
 def sv_pruefen():
     m, b = st["sv"]
     sehne = b.get_socket_location("sehne")
-    finger = (m.get_socket_location("index_02_r") + m.get_socket_location("middle_02_r")) * 0.5
+    finger = m.get_socket_location("AshString_R")   # S7evens Finger-Sockel ist der Maßstab (18.10. abends selbst gesetzt)
     pp = b.get_post_process_instance() if hasattr(b, "get_post_process_instance") else None
     spann = pp.get_editor_property("Spann") if pp else -1
     d = (sehne - finger).length()
@@ -3073,7 +3073,7 @@ def sva_aufbau():
 
 def sva_pruefen():
     m, bs = st["sva"]
-    finger = (m.get_socket_location("index_02_r") + m.get_socket_location("middle_02_r")) * 0.5
+    finger = m.get_socket_location("AshString_R")   # S7evens Finger-Sockel ist der Maßstab (18.10. abends selbst gesetzt)
     f = m.get_socket_location("AshString_R")
     for k, b in bs:
         pp = b.get_post_process_instance()
