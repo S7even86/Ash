@@ -6,7 +6,8 @@ Skelett“; danach: „in der Animations-Übersicht am Skelett ausrichten“).
 - Alle Bogen-Zeilen in DT_UsableItems hängen den Bogen an AshGriff_Bogen (vorher direkt am Knochen hand_l).
 - Jagd-, Lang- und legendärer Bogen haben dieselbe Lage zum Nullpunkt; der Grundbogen ist im BP auf 0,8 verkleinert (Vorschau zeigt
   ihn in voller Größe). Braucht ein Bogen später einen eigenen Griff: Nullpunkt seines Modells auf den Griff legen.
-Aufruf (kein Play): ue_remote.py "G:/Game/Tools/bogen_griff.py <verlegen|liste>"
+Aufruf (kein Play): ue_remote.py "G:/Game/Tools/bogen_griff.py <verlegen|ruecken|liste>"
+  ruecken   ein Rücken-Sockel AshHalter_Ruecken_Bogen für alle Bögen (Lage wie bisher), die vier Einzel-Sockel weg
   verlegen  einmalig: Versatz der Bogen-BPs in den Hand-Sockel (im Spiel unverändert), BPs auf 0, Griff-Sockel an den Modellen weg,
             Tabelle auf AshGriff_Bogen. Wiederholbar (stehen die BPs schon auf 0, passiert nichts)
   liste     Hand-Sockel und Lagen je Bogen"""
@@ -113,6 +114,46 @@ if PART == "verlegen":
         unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
         eal.save_loaded_asset(dt, only_if_is_dirty=False)
     print(TAG, "Tabelle: auf", HAND, "umgestellt", um)
+
+# Rücken: ein Sockel AshHalter_Ruecken_Bogen für alle Bögen statt AshHalter_Ruecken_<Bogen> (S7even 18.10.). Die Halterung sucht
+# AshHalter_Ruecken_ + LageName -> die vier Bogen-Modelle heißen dort „Bogen“; der Maßstab (Grundbogen 0,8) kommt aus LageXF
+# (add_holster.mjs TeilZeigen), nicht mehr aus dem Sockel
+RUECKEN, RUECKEN_ALT = "AshHalter_Ruecken_Bogen", ("HunterBow", "Bow", "Longbow", "LegendBow")
+if PART == "ruecken":
+    hb = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")
+    hcdo = unreal.get_default_object(hb.generated_class())
+    lm, ln, lx = list(hcdo.get_editor_property("LageMesh")), list(hcdo.get_editor_property("LageName")), list(hcdo.get_editor_property("LageXF"))
+    if not skm.find_socket(RUECKEN):
+        vorlage = next(skm.find_socket(f"AshHalter_Ruecken_{n}") for n in RUECKEN_ALT if skm.find_socket(f"AshHalter_Ruecken_{n}"))
+        xf = vorlage.get_socket_local_transform()
+        s = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
+        s.set_socket_parent(skm, str(vorlage.get_editor_property("bone_name")))
+        skm.add_socket(s, False)
+        skm.rename_socket(s.get_editor_property("socket_name"), RUECKEN)
+        skm.find_socket(RUECKEN).set_socket_local_transform(unreal.Transform(xf.translation, xf.rotation.rotator(), EINS))
+    neu = skm.find_socket(RUECKEN).get_socket_local_transform()
+    vergleich = []
+    for p in BOEGEN:
+        sm = teile(unreal.load_asset(p))["AshMesh"].get_editor_property("static_mesh")
+        i = lm.index(sm)
+        alt = skm.find_socket(f"AshHalter_Ruecken_{ln[i]}")
+        if alt and ln[i] != "Bogen":
+            # Lage am Rücken vorher (eigener Sockel, Maßstab im Sockel) und nachher (gemeinsamer Sockel, Maßstab aus LageXF)
+            a = alt.get_socket_local_transform()
+            b = MM.compose_transforms(unreal.Transform(unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0), lx[i].scale3d), neu)
+            vergleich.append((sm.get_name(), round((a.translation - b.translation).length(), 4), round(abs(a.scale3d.x - b.scale3d.x), 4)))
+        ln[i] = "Bogen"
+    hcdo.set_editor_property("LageName", ln)
+    weg = []
+    for n in RUECKEN_ALT:
+        if skm.find_socket(f"AshHalter_Ruecken_{n}"):
+            skm.remove_socket(f"AshHalter_Ruecken_{n}")
+            weg.append(f"AshHalter_Ruecken_{n}")
+    skm.modify()
+    unreal.BlueprintEditorLibrary.compile_blueprint(hb)
+    hb.modify()
+    print(TAG, "ruecken: Sockel", RUECKEN, "| Vergleich (Modell, Lage-Abweichung cm, Maßstab-Abweichung)", vergleich, "| entfernt", weg,
+          eal.save_loaded_asset(skm, only_if_is_dirty=False), eal.save_loaded_asset(hb, only_if_is_dirty=False))
 
 if PART == "liste":
     h = skm.find_socket(HAND)

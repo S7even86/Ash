@@ -12,6 +12,7 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   ruecken_bogen (1 Spieler, 18.10.): weggesteckter Bogen hängt an AshHalter_Ruecken_Bogen, Grundbogen Maßstab 0,8
 #   vorschau (1 Spieler, 18.10.): Tools/bogen_vorschau.py zielen/spannen/aus hält die Haltung zum Einstellen
 #   griff (1 Spieler, 18.10.): Bogen hängt an AshGriff_Bogen, Nullpunkt des Bogens im Sockel, verschobener Sockel wirkt live
 #   drall_bild (Bilder 18.10.): Stellknopf Unterarm-Drall 0/60/100/140°, zielend und gespannt (Ash/Saved/BogenRig/Bild_Drall_*)
@@ -2917,6 +2918,21 @@ if PART == "vorschau":   # S7even 18.10.: Haltung festhalten zum Einstellen (zie
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, vorschau("zielen")),
              (9.0, vz_soll("zielen", (2,))), (9.2, vorschau("spannen")), (11.0, vz_soll("spannen", (4,))), (12.0, vorschau("aus")),
              (12.8, vz_soll("aus", (1,))), (13.0, lambda: print(f"{TAG} Vorschau Pfeile {menge('Ammo_Arrow_Wood')}")), (13.3, None)]
+
+# S7even 18.10.: ein Rücken-Sockel AshHalter_Ruecken_Bogen für alle Bögen (bogen_griff.py ruecken) – weggesteckt hängt der Bogen dort,
+# sichtbar, Grundbogen im Maßstab 0,8 (aus LageXF, add_holster.mjs TeilZeigen)
+def ruecken_pruefen():
+    p = pawn()
+    teile = [c for c in p.get_components_by_class(unreal.StaticMeshComponent)
+             if c.get_editor_property("static_mesh") and c.get_editor_property("static_mesh").get_name() == "SM_xiwkeab_tier_1" and c.is_visible()]
+    info = [(str(c.get_attach_socket_name()), round(c.get_editor_property("relative_scale3d").x, 2)) for c in teile]
+    print(f"{TAG} Rücken: sichtbare Grundbögen am Körper {info}")
+    if not any(sock == "AshHalter_Ruecken_Bogen" and abs(sc - 0.8) < 0.01 for sock, sc in info):
+        err(f"Rücken: Grundbogen nicht an AshHalter_Ruecken_Bogen mit Maßstab 0,8 ({info})")
+
+
+if PART == "ruecken_bogen":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, ue_platz(True)), (11.0, ruecken_pruefen), (11.3, None)]
 
 PREPARE = {}
 if PART == "material":
