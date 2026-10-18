@@ -35,7 +35,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 **Handtests**
 - Fab-Sale bis 17.10. 23 Uhr: deine Ja/Vielleicht-Liste (20 Angebote) entscheiden und selbst kaufen; Empfehlung zuerst Kubold Sword Animset, Waffenpaket mit Scheiden, Kampf-/Schwert-Töne, Treffer-Effekte, zwei MetaHuman-Kleidungssets → [Seite](https://claude.ai/artifact/9x6QofJKnaSVteeXrh76zG), Daten `Tools/rohstoffe/fab_sale_*.json`
-- Bogen-Kapitel → Handtest-Seite https://claude.ai/artifact/XgnqXygUepXPDFEwSWqcuu (41 Punkte, neu Gruppe „Archer-Bewegung“ 4.1–4.14; Liste [tests/bogen-kapitel-handtest.md](tests/bogen-kapitel-handtest.md)); Fragen dort: Ausweich-Weite (4.10), Anlauf/Stopp zu träge oder zu lang (4.5/4.6), Rutschen zwischen zwei Richtungen (4.2); danach Tags bogen-r1..r3.
+- Bogen-Kapitel → Handtest-Seite https://claude.ai/artifact/XgnqXygUepXPDFEwSWqcuu (42 Punkte, neu Gruppe „Archer-Bewegung“ 4.1–4.15; Liste [tests/bogen-kapitel-handtest.md](tests/bogen-kapitel-handtest.md)); Fragen dort: Ausweich-Weite (4.10), Anlauf/Stopp zu träge oder zu lang (4.5/4.6), Rutschen zwischen zwei Richtungen (4.2); danach Tags bogen-r1..r3.
 - Handtest k4 (Block-Bruch) aus dem Faustkampf.
 - Bäume fällen → [tests/baeume-faellen-handtest.md](tests/baeume-faellen-handtest.md)
 - Kupfer-Stufe und Werkzeug-/Pfeil-Leiter: Seite https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK (16 Schritte), vorher Konsole `ke * AshTestBeruf Schmieden 3` + `Holz 3`, Schmelzofen neu bauen; Testkisten stehen (geprüft 17.10.) → [Liste](tests/2026-10-17-schmiede-handtest.md), [Sitzungsbericht](analysis/2026-10-17-asset-wechsel-sitzungsbericht.md) (Chat „Asset-Wechsel“)
@@ -130,7 +130,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 ## Fertig (kurz, neueste oben)
 
-- 18.10. Bogen-Bewegung aus Archer Animset Pro (Aufgaben 1–5, Commits 617c8da0f, 6c2ea58db, f3c08feee, 8f760dc08; 21 Prüfungen grün; seitwärts-Rutschen über Mischraum ohne Raster behoben) → [Nachtbericht](analysis/2026-10-18-bogen-archer-nachtbericht.md)
+- 18.10. Bogen-Bewegung aus Archer Animset Pro (Aufgaben 1–5, Commits 617c8da0f, 6c2ea58db, f3c08feee, 8f760dc08, Korrektur nach Abschluss-Prüfung 04af8ff51; 21 Prüfungen grün; seitwärts-Rutschen über Mischraum ohne Raster behoben) → [Nachtbericht](analysis/2026-10-18-bogen-archer-nachtbericht.md)
 - 18.10. Third Person Archery abgeguckt (Pfeilregen, Heat Vision per Custom Depth, Zielhilfe, Spann-Timeline, Köcher, Cable-Sehne), aus den Dateien ohne Editor; Mana-Sicht-Idee notiert → [Referenz](reference/archery-abgucken.md)
 - 14./15.10. Fab-Oktober-Sale gesichtet (14.400 Angebote per Schnittstelle, 65 Kandidaten gewichtet, Seite mit Urteilen; `Tools/rohstoffe/fab_sale_seite.py`); Animal Pack Ultra wieder im Lager (`Content/Vendor/Animal_pack_ultra`, Lizenz offen) → [Lizenzen](reference/lager-lizenzen.md)
 - 13.10. Referenz: Waffen am Körper ohne Durchdringen (vier Wege, Crimson-Desert-Beobachtung, Empfehlung) → [Referenz](reference/waffen-am-koerper-ohne-durchdringen.md); fünf Animations-Vormerkungen in der Gesamt-Roadmap Schritt F
