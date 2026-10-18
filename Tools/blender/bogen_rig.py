@@ -77,21 +77,34 @@ if not sehne_ids:
     luecke = max(((mitte[k + 1] - mitte[k], k) for k in range(len(mitte) - 1)), default=(0, 0))
     if luecke[0] > 0.05:
         y_band = sum(mitte[luecke[1] + 1:]) / len(mitte[luecke[1] + 1:])
-        # nach außen, bis das Holz die Höhe des Bandes erreicht (dort gehört der Rest zur Spitze)
-        x_cut = xmax
-        for k in range(1, 100):
-            xx = k * 0.01
-            if xx > xmax:
-                break
-            nah = [i for i in range(len(co)) if abs(abs(co[i].x) - xx) < 0.01 and abs(co[i].y - y_band) > 0.012 and abs(co[i].y - y_band) < 0.04]
-            if nah:
-                x_cut = xx - 0.02
-                break
-        band = {i for i in range(len(co)) if abs(co[i].y - y_band) < 0.008 and abs(co[i].x) < x_cut}
+        # Sehne = dünnes Röhrchen um (y_band, z_band) über die ganze Länge, bis sie ins Holz übergeht. S7even 18.10.: „der Wood hat noch
+        # immer zwei Knicke“ – vorher endete das Band schon dort, wo das Holz der Sehne auf 4 cm nahe kommt (0,60 m); das Stück bis zum
+        # Holz (bis ~0,70 m) zählte als Holz und bog sich mit den Wurfarmen -> zwei Knicke
+        # Linie der Sehne (sie liegt im Modell leicht schräg) aus dem Mittelstück: y und z als Gerade über x
+        mittig_b = [i for i in range(len(co)) if abs(co[i].y - y_band) < 0.008 and abs(co[i].x) < 0.5 * xmax]
+
+        def gerade(werte):
+            n = len(mittig_b)
+            mx = sum(co[i].x for i in mittig_b) / n
+            mw = sum(werte(i) for i in mittig_b) / n
+            sxx = sum((co[i].x - mx) ** 2 for i in mittig_b) or 1e-9
+            b_ = sum((co[i].x - mx) * (werte(i) - mw) for i in mittig_b) / sxx
+            return lambda x: mw + b_ * (x - mx)
+        gy, gz = gerade(lambda i: co[i].y), gerade(lambda i: co[i].z)
+        # vom Mittelstück aus den Kanten des Röhrchens folgen, solange sie nahe der Sehnen-Linie bleiben (feste Breite verlor Ringpunkte)
+        nah = lambda i: abs(co[i].y - gy(co[i].x)) < 0.008 and abs(co[i].z - gz(co[i].x)) < 0.008
+        band, stapel = set(mittig_b), list(mittig_b)
+        while stapel:
+            a_ = stapel.pop()
+            for e in bm.verts[a_].link_edges:
+                b_ = e.other_vert(bm.verts[a_]).index
+                if b_ not in band and nah(b_):
+                    band.add(b_)
+                    stapel.append(b_)
         # nur ein Band über >= 80 % der Bogenlänge ist eine Sehne (Langbogen: kleines Teil oben in der Mitte war keine)
         if band and max(co[i].x for i in band) - min(co[i].x for i in band) > 0.8 * xmax:
             sehne_ids = band
-            art = f"Band (bis {x_cut:.2f} m)"
+            art = f"Röhrchen ({min(co[i].x for i in band):.2f} bis {max(co[i].x for i in band):.2f} m)"
 if not sehne_ids:
     # Sehne als eigenes Teil mit Sehnen-Material, aber breiter als 3 cm (Langbogen: flache „Wire“-Leiste, 6 cm in z) – S7even 18.10.:
     # „beim Langbogen sind zwei Sehnen“ (die alte blieb als Holz stehen, daneben wurde eine neue eingesetzt)
