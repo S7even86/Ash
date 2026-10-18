@@ -12,6 +12,7 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   drall_bild (Bilder 18.10.): Stellknopf Unterarm-Drall 0/60/100/140°, zielend und gespannt (Ash/Saved/BogenRig/Bild_Drall_*)
 #   arm_vergleich (Messhilfe 18.10.): Bilder Armtest_normal / _ohne_kleidung in Ash/Saved/BogenRig
 #   schlag_kombo_ziel (1 Spieler, 18.10.): ganze Bogen-Kombo + Ende ohne Zughaltung (Zughand nie am Gesicht)
 #   schlag_lauf (1 Spieler, 18.10.): Bogen-Schlag aus dem Lauf nur Oberkörper, Tempo bleibt über 60 % des Lauftempos
@@ -2821,6 +2822,32 @@ if PART == "kamera_lang":
              (22.0, rechts(False)), (22.8, links(False)), (35.0, kl_maus(True))] + [(35.0 + k / 30.0, kl_probe("gespannt")) for k in range(30)] + \
             [(36.1, kl_maus(False)), (36.2, kl_soll("gespannt")), (36.4, links(True)), (36.8, rechts(True)), (37.2, None)]
     STEPS.sort(key=lambda x: x[0])
+
+# S7even 18.10.: Vergleichsbilder Stellknopf Unterarm-Drall (bogen_setup.py DRALL_GRAD), zielend und gespannt, Spielersicht
+def drall_setzen(grad, name):
+    def fn():
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        ai.set_editor_property("AshDrallArmRot", unreal.Rotator(roll=-grad, pitch=0.0, yaw=0.0))
+        ai.set_editor_property("AshDrallHandRot", unreal.Rotator(roll=grad, pitch=0.0, yaw=0.0))
+        st["db_name"] = name
+    return fn
+
+
+DRALL_BILDER = (0.0, 60.0, 100.0, 140.0)
+if PART == "drall_bild":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, kamera_gier(90.0)), (8.6, rechts(False))]
+    t = 9.8
+    for grad in DRALL_BILDER:
+        n = f"{grad:.0f}_zielen"
+        STEPS += [(t, drall_setzen(grad, n)), (t + 0.4, lambda n=n: bild(f"Drall_{n}")())]
+        t += 0.7
+    STEPS += [(t, links(False))]
+    t += 1.6
+    for grad in DRALL_BILDER:
+        n = f"{grad:.0f}_gespannt"
+        STEPS += [(t, drall_setzen(grad, n)), (t + 0.4, lambda n=n: bild(f"Drall_{n}")())]
+        t += 0.7
+    STEPS += [(t, links(True)), (t + 0.4, rechts(True)), (t + 0.8, None)]
 
 PREPARE = {}
 if PART == "material":

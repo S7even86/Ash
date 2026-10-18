@@ -25,6 +25,7 @@
 #   koecher   Task 12: Sockel AshHalter_Ruecken_Koecher am Körper (Start-Lage; --neu setzt S7evens Ausrichtung zurück), Bauteile AshKoecher +
 #             AshKoecherPfeile an BP_AshPlayerCharacter, PfeilModelle (Drop-Modell je Pfeilart aus DT_Items) + KoecherLagen in AC_AshBogen
 #   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
+#   drall_knoten  rechter Unterarm-Drall beim Zielen zurück auf die Hand (DRALL_GRAD, Knoten aus add_bogen.mjs drall; S7even 18.10.)
 #   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
 #   archer_umrechnen / archer_pruefen  Archer Animset Pro -> MetaHuman (IK_UE4Mannequin_Archer, RTG_Archer_To_MH, MH/Archer/*_MH) und Prüfung
 #   archer_weichen  Archer-Lauf-Sätze + Sprint in einer Takt-Gruppe (Prüfer 18.10.; Weichen-Zeiten: add_bogen.mjs weichen)
@@ -945,6 +946,42 @@ if PART == "ellbogen_knoten":
     cdo.set_editor_property("AshEllbogenRot", unreal.MathLibrary.rotator_from_axis_and_angle(unreal.Vector(*ELLBOGEN_ACHSE), ELLBOGEN_GRAD))
     abp.modify()
     print(TAG, "ellbogen_knoten", k.get_name(), cdo.get_editor_property("AshEllbogenRot"), eal.save_loaded_asset(abp, only_if_is_dirty=False))
+
+# S7even 18.10. („abstehender Ellenbogen“ rechts beim Zielen): Unterarm-Drall zurücknehmen – lowerarm_r um DRALL_GRAD zurück, hand_r um
+# DRALL_GRAD wieder hin (Hand bleibt gleich ausgerichtet), Drehung um die Knochenachse X im Knochenraum. Knoten: add_bogen.mjs drall
+DRALL_GRAD = 60.0
+if PART == "drall_knoten":
+    import re as _re
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    unreal.SystemLibrary.collect_garbage()
+    mods = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_ModifyBone) if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()]
+    knochen = lambda n: str(n.get_editor_property("node").get_editor_property("bone_to_modify").get_editor_property("bone_name"))
+    nr = lambda n: int((_re.search(r"_([0-9]+)$", n.get_name()) or [0, "0"])[1])
+    # neu = die zwei leeren Knoten; schon eingestellt = der hand_r-Knoten und der jüngste lowerarm_r-Knoten (ein älterer lowerarm_r gehört
+    # zur Fackel-Haltung, bewegung_abp.mjs fackel_winkel)
+    paar = sorted([n for n in mods if knochen(n) in ("None", "")], key=nr)
+    if len(paar) != 2:
+        hand = [n for n in mods if knochen(n) == "hand_r"]
+        arm = sorted([n for n in mods if knochen(n) == "lowerarm_r"], key=nr)[-1:]
+        paar = arm + hand if len(hand) == 1 and len(arm) == 1 and nr(arm[0]) > 1 else []
+    if len(paar) != 2:
+        fail(f"ABP_AshFigur: {len(paar)} Drall-Knoten (erwartet 2 aus add_bogen.mjs drall): {[(n.get_name(), knochen(n)) for n in mods]}")
+    for k, bone in zip(paar, ("lowerarm_r", "hand_r")):   # zuerst angelegt = Unterarm (sitzt in der Kette vor der Hand)
+        node = k.get_editor_property("node")
+        br = node.get_editor_property("bone_to_modify")
+        br.set_editor_property("bone_name", bone)
+        node.set_editor_property("bone_to_modify", br)
+        node.set_editor_property("translation_mode", unreal.BoneModificationMode.BMM_IGNORE)
+        node.set_editor_property("scale_mode", unreal.BoneModificationMode.BMM_IGNORE)
+        node.set_editor_property("rotation_mode", unreal.BoneModificationMode.BMM_ADDITIVE)
+        node.set_editor_property("rotation_space", unreal.BoneControlSpace.BCS_BONE_SPACE)
+        k.set_editor_property("node", node)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    cdo = unreal.get_default_object(abp.generated_class())
+    cdo.set_editor_property("AshDrallArmRot", unreal.Rotator(roll=-DRALL_GRAD, pitch=0.0, yaw=0.0))
+    cdo.set_editor_property("AshDrallHandRot", unreal.Rotator(roll=DRALL_GRAD, pitch=0.0, yaw=0.0))
+    abp.modify()
+    print(TAG, "drall_knoten", [(k.get_name(), knochen(k)) for k in paar], DRALL_GRAD, eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 # ---- Archer Animset Pro (Entwurf docs/superpowers/specs/2026-10-18-bogen-archer-bewegung-design.md, Plan Aufgabe 1)
 ARCHER_V = "/Game/Vendor/ArcherAnimsetPro/Animations"

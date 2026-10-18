@@ -1314,3 +1314,42 @@ if (STEPS.includes("weichen")) {
   await compile(A, false);
   console.log(`ASH-BG weichen: ${getan.length} Bogen-Weichen auf ${WEICHE_S} s: ${getan.join(", ")} – danach bogen_setup.py speichern`);
 }
+
+// S7even 18.10. („abstehender Ellenbogen“ rechts beim Zielen): die Archer-Animation dreht den rechten Unterarm beim Zielen ~161° um die
+// eigene Achse (steckt so in der Vorlage). Beim MetaHuman verdreht das die Haut am Ellbogen. Zwei Transform-Knoten hinter dem Ellbogen-
+// Knoten: lowerarm_r um AshDrallArmRot zurück, hand_r um AshDrallHandRot wieder hin (Hand bleibt gleich) – die Verdrehknochen des
+// Unterarms verteilen den Rest. Anteil AshEllbogenAlpha (Zielen/Spannen). Knochen/Winkel: bogen_setup.py drall_knoten. Wiederholbar.
+if (STEPS.includes("drall")) {
+  const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  const graph = { refPath: `${A}:AnimGraph` };
+  const ROT = { refPath: "/Script/CoreUObject.Rotator" };
+  await ensureVars(A, [["AshDrallArmRot", ROT, { category: "Ash|Bogen" }], ["AshDrallHandRot", ROT, { category: "Ash|Bogen" }]]);
+  for (const v of ["AshDrallArmRot", "AshDrallHandRot"]) await call("set_variable_instance_editable", { blueprint: { refPath: A }, variable_name: v, instance_editable: true });
+  await compile(A, false);
+  if ((await call("find_nodes", { graph, title: "AshDrallArmRot" })).length) console.log("ASH-BG drall: schon da");
+  else {
+    const ns = await call("find_nodes", { graph, title: "" });
+    const infos = await call("get_node_infos", { nodes: ns });
+    const typ = new Map(ns.map((n, k) => [n.refPath, infos[k].type_id ?? ""]));
+    const k = infos.findIndex(i => (i.input_pins ?? []).some(p => p.name === "Rotation" && (p.connected_pins ?? []).some(c => /AshEllbogenRot/.test(typ.get(c.node.refPath) ?? ""))));
+    if (k < 0) throw new Error("drall: Ellbogen-Knoten nicht gefunden");
+    let vor = ns[k];
+    const ziel = infos[k].output_pins[0].connected_pins[0];
+    await call("break_pins", { output_pin: pin(vor, "out", 0), input_pin: ziel });
+    let x = 775;
+    for (const v of ["AshDrallArmRot", "AshDrallHandRot"]) {
+      const n = await call("create_node", { graph, type_id: "Animation|SkeletalControls|Transform(Modify)Bone", pos: { x, y: 750 } });
+      const ni = await info(n);
+      await call("connect_pins", { output_pin: pin(vor, "out", 0), input_pin: pin(n, "in", idx(ni.input_pins, ["ComponentPose"])) });
+      const r = await call("create_node", { graph, type_id: `Variables|Ash|Bogen|Get${v}`, pos: { x: x - 200, y: 950 } });
+      const a = await call("create_node", { graph, type_id: "Variables|Default|GetAshEllbogenAlpha", pos: { x: x - 200, y: 1010 } });
+      await call("connect_pins", { output_pin: pin(r, "out", 0), input_pin: pin(n, "in", idx(ni.input_pins, ["Rotation"])) });
+      await call("connect_pins", { output_pin: pin(a, "out", 0), input_pin: pin(n, "in", idx(ni.input_pins, ["Alpha"])) });
+      vor = n;
+      x += 250;
+    }
+    await call("connect_pins", { output_pin: pin(vor, "out", 0), input_pin: ziel });
+    await compile(A, false);
+    console.log("ASH-BG drall: zwei Knoten eingebaut – danach bogen_setup.py drall_knoten");
+  }
+}
