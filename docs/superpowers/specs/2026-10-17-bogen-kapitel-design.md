@@ -165,6 +165,32 @@ Pfeilart-Wechsel nur mit gezogenem Bogen bestätigt unser Tasten-Muster. Variant
 Mehrfachschuss **wählbar mit Abklingzeit** (Vorschlag) oder **Zufall je Schuss ohne Taste** (Enshrouded); Sprungschuss als
 **Zeitlupe/Fokus** (Vorschlag) oder **Fall bremsen + Schub gegen Ausdauer** (Enshrouded).
 Nicht vorgesehen: Zielhilfe (nur Gamepad), Schadenszahlen, Flugbahn-Vorschau (abgewählt oben).
+
+### Welche Vorteile sinnvoll sind und wie wir begrenzen (Vorschlag 18.10.)
+
+**Sieb:** Ein Vorteil bleibt nur, wenn man ihn beim Spielen *merkt* (keine reinen Prozent-Boni wie Enshrouds Marksman/Sniper), er im
+Koop nichts kaputt macht und keine neue Taste braucht. Übrig bleiben für den Slice:
+
+| | Vorteil | warum |
+|---|---|---|
+| passiv | Ruhige Hand (2), Schneller Spanner (3), Pfeilsparer (6) | spürbar beim Spannen und im Beutel, kein UI |
+| passiv | Sprungschuss (5) – Variante Bee Sting (Fall bremsen, Schub, Ausdauer) | Bewegung, passt zum Ausdauer-Kapitel; Zeitlupe gibt es schon über den Fokus |
+| aktiv | Mehrfachschuss (4), Pfeilregen (7) | die zwei, die eine Entscheidung im Kampf sind |
+
+Gestrichen oder später: Weitschuss (zu unsichtbar; Reichweite lieber über Bogen-Stufe Jagd/Lang/Legendär), Jägerblick (ins Jagd- oder
+Schleich-Kapitel), Durchschuss (Reserve, erst wenn eine dritte Schussart gebraucht wird).
+
+**Begrenzung:**
+1. **Passive Vorteile nicht begrenzen.** Sie schalten sich mit der Fernkampf-Stufe von selbst frei (Entscheidung 0002), kein Punkt,
+   keine Wahl – das ist der Unterschied zu Enshrouded und spart ein ganzes Fenster. Grenze ist allein die Stufe (Slice: bis 7).
+2. **Aktive Schussarten begrenzen, und zwar am Bogen:** jeder Bogen hat Plätze für Schussarten – Jagdbogen 1, Langbogen 2,
+   legendärer Bogen 2 + eine eigene (später). R schaltet nur durch *normal + die eingesteckten* Schussarten, nie durch mehr als drei
+   Einträge. Freigeschaltete Schussarten steckt man im Fertigkeiten-Fenster (K) beim Bogen ein; ohne freien Platz bleibt die Schussart
+   gelernt, aber nicht nutzbar. So bekommt der Langbogen seinen Sinn, und das Wechseln bleibt mit einer Taste bedienbar.
+3. Im Slice merkt man die Grenze nur beim Jagdbogen (eine Schussart). Wer Pfeilregen *und* Mehrfachschuss will, braucht den
+   Langbogen – ein Grund, ihn zu bauen.
+4. Alternative ohne Bogen-Bindung: zwei feste Plätze „Schussart 1/2“ im Fertigkeiten-Fenster für alle Bögen. Einfacher, aber die
+   Bögen bleiben austauschbar.
 - **Feuerpfeil:** Rezept Pfeil + **Harz** (neu, fällt beim Fällen von Fichte/Kiefer mit Chance). Brand-Schaden über Zeit (ESRPG-Status),
   zündet Lagerfeuer und Fackeln an.
 - **Giftpfeil:** Rezept Pfeil + **Eisenhut** (neues Kraut, Sammelpunkt wie `Ash_Herb_Yarrow`/`Ash_Herb_Nettle`). Gift-Schaden über Zeit,
