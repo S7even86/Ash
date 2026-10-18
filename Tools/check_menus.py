@@ -214,6 +214,15 @@ def s_settings_check():
     ts = row(sw, "set_textsize")
     ts.call_method("Step", (1,))
     check(slot_value("AshTextSize") == 2, "Textgröße Groß im Slot", slot_value("AshTextSize"))
+    # Sprache (19.10.): Zeile schaltet Deutsch/English im Slot; im Editor-Play bleibt die Kultur Englisch (Editor-Oberfläche)
+    lg = row(sw, "set_lang")
+    if lg:
+        lg.call_method("Step", (1,))
+        en_slot, kultur = slot_value("AshLanguage"), unreal.InternationalizationLibrary.get_current_culture()
+        lg.call_method("Step", (1,))
+        de_slot, kultur2 = slot_value("AshLanguage"), unreal.InternationalizationLibrary.get_current_culture()
+        check({en_slot, de_slot} == {"en", "de"} and kultur.startswith("en") and kultur2.startswith("en"),
+              "Sprache wechselt im Slot, Editor bleibt Englisch", f"Slot {en_slot} -> {de_slot}, Kultur {kultur}/{kultur2}, Anzeige „{text(lg.get_editor_property('ValText'))}“")
     sw.call_method("ResetPage")
     check(abs(slot_value("AshFovFP") - 90.0) < 0.01 and slot_value("AshTextSize") == 1, "Standardwerte setzen die Seite zurück",
           f"FOV {slot_value('AshFovFP')}, Text {slot_value('AshTextSize')}")

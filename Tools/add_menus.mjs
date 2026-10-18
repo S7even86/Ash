@@ -1402,9 +1402,9 @@ bel.add_function_override(bp, "AddLoadingScreen")
   (Development|ExecuteConsoleCommand :Command ${RENDER_PCT.slice(1).reduceRight((acc, p, i) => `(select (== rs ${i + 1}) "r.ScreenPercentage ${p}" ${acc})`, `"r.ScreenPercentage ${RENDER_PCT[0]}"`)})
   ; Sprache (19.10.): nur im Spiel selbst (gepackt oder -game). Im Editor-Play würde SetCurrentCulture auch die Editor-Oberfläche
   ; umstellen – die muss Englisch bleiben (Blueprint-DSL). Vorschau dort: Editor-Einstellung „Preview Game Language“.
-  ; ponytail: Erkennung über die Befehlszeile (.uproject ohne -game = Editor); C++-Prüfung auf GIsEditor, falls das je nicht reicht
-  (bind cl (Utilities|Platform|GetCommandLine))
-  (if (or (not (Utilities|String|Contains :SearchIn cl :Substring ".uproject")) (Utilities|String|Contains :SearchIn cl :Substring "-game"))
+  ; Erkennung: im Editor-Play heißt das Level „UEDPIE_…“ (Befehlszeile ist im Editor leer, 19.10. gemessen)
+  ; ponytail: Levelnamen-Merkmal statt GIsEditor (kein C++)
+  (if (not (Utilities|String|Contains :SearchIn (Game|GetCurrentLevelName :bRemovePrefixString false) :Substring "UEDPIE"))
     (Utilities|Internationalization|SetCurrentCulture :Culture ${SAVEGET("AshLanguage")} :SaveToConfig false))
   (bind pawn (Game|GetPlayerPawn 0))
   (if ${VALID("pawn")}
