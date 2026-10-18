@@ -28,6 +28,8 @@ Sockel: **`AshGrip_Bow_<Bogen>`** (linke Hand, je Bogen), **`AshString_R`** (rec
 | A3 | Langbogen **`SK_AshBow_Long`** | an `AshGrip_Bow_Long` hängen | wie A1. **18.10.: zwei Sehnen – behoben (0ab69848d), passt**; Sockel hat S7evens Langbogen-Lage |
 | A4 | Legendärer Bogen **`SK_AshBow_Legend`** | an `AshGrip_Bow_Legend` hängen | wie A1 (Startlage = Jagdbogen) |
 
+**18.10. abends:** alle vier Hand-Sockel auf die Zuglinie gedreht (`check_bogen.py zuglinie_ausrichten`), Sehne läuft bei jedem Bogen gerade zu `AshString_R`. Block A fertig.
+
 Danach den Jagdbogen wieder anhängen (für Block C und D).
 
 ## Block B – Rücken (Bogen und Köcher)

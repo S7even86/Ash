@@ -12,6 +12,7 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   zuglinie_ausrichten (18.10. abends): ÄNDERT die Hand-Sockel AshGrip_Bow_<…> – jeder Bogen minimal gedreht, bis die Zuglinie durch AshString_R läuft
 #   sehne_alle (18.10. abends): alle vier Skelett-Bögen an ihren Hand-Sockeln, Sehne/Biegung/Zugweg/Seitenlage je Bogen (nur Messung)
 #   sehne_vorschau_ruhe (18.10.): dasselbe in der Grundhaltung (Hand weit weg von der Zuglinie), Sehne bleibt in der Ruhelage
 #   sehne_vorschau (18.10.): wie in der Animations-Übersicht – Körper ohne Spieler + Skelett-Bogen am Sockel, Sehne an den Fingern
@@ -3088,10 +3089,55 @@ def sva_pruefen():
 if PART == "sehne_alle":
     STEPS = [(6.0, setup), (6.5, sva_aufbau), (7.5, sva_pruefen), (7.8, None)]
 
+
+# S7even 18.10. abends: „dreh alle vier Hand-Sockel minimal auf die Zuglinie, Griff bleibt in der Faust“ – live in der vollen Spannhaltung
+# (Offline-Posen liegen beim MetaHuman bis 20 cm daneben): Linie Griff -> Ruhelage der Sehne soll durch den Finger-Sockel AshString_R
+# laufen. Kleinste Drehung um den Griffpunkt (Sockel-Ursprung bleibt), Rolle um die Zuglinie bleibt. ÄNDERT die Sockel AshGrip_Bow_<…>
+# am Körper (danach speichern: bogen_griff.py liste / Speicher-Skript).
+def _q(t):
+    r = t.rotation
+    return (r.x, r.y, r.z, r.w)
+
+
+def _mul(a, b):
+    return (a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+            a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2])
+
+
+def zuglinie_ausrichten():
+    m, bs = st["sva"]
+    skm = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    f = m.get_socket_location("AshString_R")
+    hand = m.get_socket_transform("hand_l", unreal.RelativeTransformSpace.RTS_WORLD)
+    for k, b in bs:
+        name = f"AshGrip_Bow_{k}"
+        so = skm.find_socket(name)
+        lok = so.get_socket_local_transform()
+        o, r = b.get_world_location(), b.get_socket_location("StringRest")
+        a_, d_ = (r - o).normal(), (f - o).normal()
+        ach = a_.cross(d_)
+        sin_w, cos_w = ach.length(), max(-1.0, min(1.0, a_.dot(d_)))
+        w = math.atan2(sin_w, cos_w)
+        if sin_w < 1e-6:
+            continue
+        ach = ach * (1.0 / sin_w)
+        dq = (ach.x * math.sin(w / 2), ach.y * math.sin(w / 2), ach.z * math.sin(w / 2), math.cos(w / 2))
+        welt = m.get_socket_transform(name, unreal.RelativeTransformSpace.RTS_WORLD)
+        neu_welt = _mul(dq, _q(welt))
+        hq = _q(hand)
+        neu_lok = _mul((-hq[0], -hq[1], -hq[2], hq[3]), neu_welt)
+        so.set_socket_local_transform(unreal.Transform(lok.translation, unreal.Quat(*neu_lok).rotator(), lok.scale3d))
+        st.setdefault("zug_dreh", []).append((k, round(math.degrees(w), 1)))
+    print(f"{TAG} Zuglinie: Sockel gedreht (Grad) {st.get('zug_dreh')}")
+
+
+if PART == "zuglinie_ausrichten":
+    STEPS = [(6.0, setup), (6.5, sva_aufbau), (7.5, sva_pruefen), (7.6, zuglinie_ausrichten), (8.3, sva_pruefen), (8.6, None)]
+
 PREPARE = {}
 if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
     PREPARE[PART] = sv_koerper
-if PART == "sehne_alle":
+if PART in ("sehne_alle", "zuglinie_ausrichten"):
     PREPARE[PART] = sva_koerper
 if PART == "material":
     PREPARE["material"] = mat_waende
