@@ -8,6 +8,7 @@ Skelett“; danach: „in der Animations-Übersicht am Skelett ausrichten“).
   ihn in voller Größe). Braucht ein Bogen später einen eigenen Griff: Nullpunkt seines Modells auf den Griff legen.
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/bogen_griff.py <verlegen|ruecken|liste>"
   sehne     Finger-Sockel AshSehne_R, Ruhelage SehneRuhe an den Skelett-Bögen, Zuglänge, Biege-Logik als Nachbearbeitung (--neu: Finger-Sockel neu messen, --zug=<cm>: Zuglänge eintragen)
+  wechsel   Marken „Bogen_Ruecken_aus_Hand_an“ / „Bogen_Hand_aus_Ruecken_an“ in Equip_Quick/Unequip_Quick; nach dem Verschieben: Zeiten → AC_AshHolster ZiehGriff
   ruecken   ein Rücken-Sockel AshHalter_Ruecken_Bogen für alle Bögen (Lage wie bisher), die vier Einzel-Sockel weg
   verlegen  einmalig: Versatz der Bogen-BPs in den Hand-Sockel (im Spiel unverändert), BPs auf 0, Griff-Sockel an den Modellen weg,
             Tabelle auf AshGriff_Bogen. Wiederholbar (stehen die BPs schon auf 0, passiert nichts)
@@ -220,6 +221,31 @@ if PART == "sehne":
         print(TAG, "sehne: Zuglänge", round(zug, 1), "cm", eal.save_loaded_asset(abp, only_if_is_dirty=False))
     else:
         print(TAG, "sehne: Zuglänge bleibt", cdo.get_editor_property("ZugLaenge"), "cm (messen: check_bogen.py sehne_vorschau, eintragen: --zug=)")
+
+# Wechsel-Moment beim Ziehen/Wegstecken (S7even 18.10.: „bei der Equip- und Unequip-Anim das mit sichtbar und ausgeblendet vorsehen“):
+# eine Marke je Animation auf eigener Spur (der Spur-Name sagt, was passiert), im Animations-Editor sichtbar und verschiebbar.
+# Erster Lauf: Marken an den heutigen Griff-Moment (AC_AshHolster → ZiehGriff, Plätze 8–11). Danach: Marken-Zeiten → ZiehGriff.
+WECHSEL = (("/Game/Ash/Characters/Animations/Bewegung/MH/Archer/Bow_InPlace_Equip_Quick_MH", "Bogen_Ruecken_aus_Hand_an", (8, 10)),
+           ("/Game/Ash/Characters/Animations/Bewegung/MH/Archer/Bow_InPlace_Unequip_Quick_MH", "Bogen_Hand_aus_Ruecken_an", (9, 11)))
+if PART == "wechsel":
+    AL = unreal.AnimationLibrary
+    hbp = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")
+    cdo = unreal.get_default_object(hbp.generated_class())
+    griff = list(cdo.get_editor_property("ZiehGriff"))
+    for pfad, spur, plaetze in WECHSEL:
+        seq = unreal.load_asset(pfad)
+        if spur not in [str(t) for t in AL.get_animation_notify_track_names(seq)]:
+            AL.add_animation_notify_track(seq, spur)
+            AL.add_animation_notify_event(seq, spur, griff[plaetze[0]], unreal.AnimNotify_PlayParticleEffect)   # ohne Effekt, nur Marke
+            print(TAG, "wechsel: Marke", spur, round(griff[plaetze[0]], 3), "s gesetzt", eal.save_loaded_asset(seq, only_if_is_dirty=False))
+        else:
+            t = AL.get_anim_notify_event_trigger_time(AL.get_animation_notify_events_for_track(seq, spur)[0])
+            for i in plaetze:
+                griff[i] = t
+            print(TAG, "wechsel:", spur, "Marke bei", round(t, 3), "s")
+    cdo.set_editor_property("ZiehGriff", griff)
+    hbp.modify()
+    print(TAG, "wechsel: ZiehGriff 8–11", [round(griff[i], 3) for i in range(8, 12)], eal.save_loaded_asset(hbp, only_if_is_dirty=False))
 
 if PART == "liste":
     h = skm.find_socket(HAND)
