@@ -989,13 +989,33 @@ if (STEPS.includes("pfeil_treffer")) {
 
 if (STEPS.includes("biegen")) {
   // Task 12: ABP_AshBogenBiegen (Skelett SKEL_AshBogen, Tools/blender/bogen_rig.py): Wurfarme drehen nach der Spannung (oben +, unten -,
-  // im Komponentenraum dazu), der Knochen „sehne“ geht beim Spannen (Zustand 3/4) in Weltkoordinaten an die rechte Hand des Schützen.
+  // im Komponentenraum dazu), der Knochen „sehne“ geht beim Spannen (Zustand 3/4) in Weltkoordinaten an die rechte Hand des Schützen
+  // (seit 18.10. an den Finger-Sockel AshSehne_R, Biegung nach dem Zugweg, Vorschau ohne Spieler: Sehne folgt der Hand des Vorschau-Körpers).
   // Knochen-Einstellungen der Transform-Knoten setzt bogen_setup.py biegen_knoten.
   const AB = "/Game/Ash/Items/ABP_AshBogenBiegen.ABP_AshBogenBiegen";
   const VEC = { refPath: "/Script/CoreUObject.Vector" }, ROT = { refPath: "/Script/CoreUObject.Rotator" };
   await ensureVars(AB, [["Spann", "float"], ["Zieht", "float"], ["HandOrt", VEC], ["RotO1", ROT], ["RotO2", ROT], ["RotU1", ROT], ["RotU2", ROT],
     ["ArmGrad1", "float", { category: "Ash|Bogen" }], ["ArmGrad2", "float", { category: "Ash|Bogen" }], ["AltModell", { class: "/Script/Engine.StaticMeshComponent" }],
-    ["EsrpgBogen", { class: "/Script/Engine.SkeletalMeshComponent" }]]);
+    ["EsrpgBogen", { class: "/Script/Engine.SkeletalMeshComponent" }],
+    // S7even 18.10. („Sehne an die rechte Hand, in der Animations-Übersicht sehen“): Zuglänge (cm bei voller Spannung, bogen_griff.py sehne),
+    // Körper (Spieler-Modell oder Vorschau-Körper), Soll-Wert fürs Ziehen
+    ["ZugLaenge", "float", { category: "Ash|Bogen" }], ["KoerperTeil", { class: "/Script/Engine.SceneComponent" }], ["ZiehtSoll", "float"]]);
+  // gemeinsamer Teil (Spiel und Vorschau): Sehne an den Finger-Sockel, Biegung nach dem Zugweg – eigene Funktion, weil ein Cast-Fehlschlag
+  // in einem Zweig den Rest des Ereignisses abbricht (18.10. gelernt)
+  await compile(AB, false);
+  await writeFn(AB, "SehneAusrichten", [["Dt", "float"]], `(fn SehneAusrichten (Dt)
+  (bind ks (Variables|Default|GetKoerperTeil))
+  (if (Utilities|IsValidClass (Utilities|GetClass ks))
+    (Variables|Default|SetHandOrt (Transformation|GetSocketLocation :self ks :InSocketName (select (Transformation|DoesSocketExist :self ks :InSocketName "AshSehne_R") "AshSehne_R" "hand_r")))
+    (bind ruhe (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "SehneRuhe"))
+    (bind zug (Math|Float|MapRangeClamped (Math|Vector|Distance(Vector) (Variables|Default|GetHandOrt) ruhe) 0.0 (Variables|Ash|Bogen|GetZugLaenge) 0.0 1.0))
+    (Variables|Default|SetZieht (Math|Interpolation|FInterpTo (Variables|Default|GetZieht) (Variables|Default|GetZiehtSoll) Dt 30.0))
+    (Variables|Default|SetSpann (Math|Interpolation|FInterpTo (Variables|Default|GetSpann) (* zug (Variables|Default|GetZiehtSoll)) Dt 14.0))
+    (bind sp (Variables|Default|GetSpann))
+    (Variables|Default|SetRotO1 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (Variables|Ash|Bogen|GetArmGrad1))))
+    (Variables|Default|SetRotO2 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (Variables|Ash|Bogen|GetArmGrad2))))
+    (Variables|Default|SetRotU1 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (* -1.0 (Variables|Ash|Bogen|GetArmGrad1)))))
+    (Variables|Default|SetRotU2 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (* -1.0 (Variables|Ash|Bogen|GetArmGrad2)))))))`);
   await compile(AB, false);
   const eg = { refPath: `${AB}:EventGraph` };
   for (const n of await call("find_nodes", { graph: eg, title: "" })) await call("delete_node", { node: n });
@@ -1015,21 +1035,32 @@ if (STEPS.includes("biegen")) {
         (Variables|Default|SetEsrpgBogen (Utilities|Casting|CastToSkeletalMeshComponent :Object c)))))
   (if (Utilities|IsValidClass (Utilities|GetClass (Variables|Default|GetEsrpgBogen)))
     (Development|SetHiddeninGame :self (Variables|Default|GetEsrpgBogen) :NewHidden true))
-  ; Bogen hängt an der Figur (Hand oder Rücken): Spannung weich nachgeführt (repliziert in Schritten), Ziehen = Zustand 3/4, rechte Hand = Sehne
-  (bind ch (Utilities|Casting|CastToCharacter :Object (Actor|GetAttachParentActor :self (Animation|GetOwningActor))))
-  (if (Utilities|IsValidClass (Utilities|GetClass ch))
+  ; Bogen hängt an der Figur (Hand oder Rücken): Ziehen = Zustand 3/4. S7even 18.10.: Sehne an den Finger-Sockel AshSehne_R (vorher Handgelenk
+  ; hand_r), Biegung nach dem echten Zugweg (Abstand Hand–Ruhelage der Sehne / ZugLaenge) statt nach der Spannzeit – Sehne und Wurfarme passen
+  ; immer zusammen. Ohne Spieler (Animations-Übersicht: Bogen per „Add Preview Asset“ am Vorschau-Körper) folgt die Sehne der Hand immer.
+  (Variables|Default|SetZiehtSoll 0.0)
+  (bind eltern (Actor|GetAttachParentActor :self (Animation|GetOwningActor)))
+  ; ohne Cast prüfen, ob der Träger eine Spielfigur ist (ein fehlgeschlagener Cast bräche das Ereignis ab)
+  (if (Utilities|ClassIsChildOf :TestClass (Utilities|GetClass eltern) :ParentClass "/Script/Engine.Character")
+    ; Spiel: Bogen hängt am Spieler (Hand oder Rücken)
+    (bind ch (Utilities|Casting|CastToCharacter :Object eltern))
+    (Variables|Default|SetKoerperTeil (Class|Character|GetMesh :self ch))
     (bind bk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
-    (if (Utilities|IsValidClass (Utilities|GetClass bk))
-      (bind z (Class|ACAshBogen|GetZustand :self bk))
-      (bind zieht (and (>= z 3) (<= z 4)))
-      (Variables|Default|SetSpann (Math|Interpolation|FInterpTo (Variables|Default|GetSpann) (select zieht (Class|ACAshBogen|GetSpannAnteil :self bk) 0.0) DeltaTimeX 14.0))
-      (Variables|Default|SetZieht (Math|Interpolation|FInterpTo (Variables|Default|GetZieht) (select zieht 1.0 0.0) DeltaTimeX 30.0))
-      (Variables|Default|SetHandOrt (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self ch) :InSocketName "hand_r"))
-      (bind sp (Variables|Default|GetSpann))
-      (Variables|Default|SetRotO1 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (Variables|Ash|Bogen|GetArmGrad1))))
-      (Variables|Default|SetRotO2 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (Variables|Ash|Bogen|GetArmGrad2))))
-      (Variables|Default|SetRotU1 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (* -1.0 (Variables|Ash|Bogen|GetArmGrad1)))))
-      (Variables|Default|SetRotU2 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (* -1.0 (Variables|Ash|Bogen|GetArmGrad2))))))))` });
+    (bind z (Class|ACAshBogen|GetZustand :self bk))
+    (Variables|Default|SetZiehtSoll (select (and (>= z 3) (<= z 4)) 1.0 0.0))
+    (CallFunction|SehneAusrichten :Dt DeltaTimeX)
+    (else
+      ; Vorschau (Animations-Übersicht, Bogen per „Add Preview Asset“ am Sockel): kein Spieler – Sehne folgt der Hand des Vorschau-Körpers,
+      ; aber nur, wenn die Finger auf der Zuglinie sind (Linie Griff → Ruhelage, seitlich unter 20 cm); sonst (Gehen, Hand unten) bleibt sie in Ruhe
+      (Variables|Default|SetKoerperTeil (Transformation|GetAttachParent :self (Animation|GetOwningComponent)))
+      (Variables|Default|SetZiehtSoll 0.0)
+      (bind ks (Variables|Default|GetKoerperTeil))
+      (if (Utilities|IsValidClass (Utilities|GetClass ks))
+        (bind nullp (Transformation|GetWorldLocation :self (Animation|GetOwningComponent)))
+        (bind seite (Math|Vector|GetPointDistanceToLine :Point (Transformation|GetSocketLocation :self ks :InSocketName "AshSehne_R") :LineOrigin nullp
+          :LineDirection (- (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "SehneRuhe") nullp)))
+        (Variables|Default|SetZiehtSoll (select (< seite 20.0) 1.0 0.0)))
+      (CallFunction|SehneAusrichten :Dt DeltaTimeX))))` });
   // Anim-Graph: Ruhepose -> Komponentenraum -> 5 Transform-Knoten -> lokal -> Ausgabe (nur beim ersten Lauf)
   const ag = { refPath: `${AB}:AnimGraph` };
   const da = await call("find_nodes", { graph: ag, title: "" });

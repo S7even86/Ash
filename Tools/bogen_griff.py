@@ -7,6 +7,7 @@ Skelett“; danach: „in der Animations-Übersicht am Skelett ausrichten“).
 - Jagd-, Lang- und legendärer Bogen haben dieselbe Lage zum Nullpunkt; der Grundbogen ist im BP auf 0,8 verkleinert (Vorschau zeigt
   ihn in voller Größe). Braucht ein Bogen später einen eigenen Griff: Nullpunkt seines Modells auf den Griff legen.
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/bogen_griff.py <verlegen|ruecken|liste>"
+  sehne     Finger-Sockel AshSehne_R, Ruhelage SehneRuhe an den Skelett-Bögen, Zuglänge, Biege-Logik als Nachbearbeitung (--neu: Finger-Sockel neu messen, --zug=<cm>: Zuglänge eintragen)
   ruecken   ein Rücken-Sockel AshHalter_Ruecken_Bogen für alle Bögen (Lage wie bisher), die vier Einzel-Sockel weg
   verlegen  einmalig: Versatz der Bogen-BPs in den Hand-Sockel (im Spiel unverändert), BPs auf 0, Griff-Sockel an den Modellen weg,
             Tabelle auf AshGriff_Bogen. Wiederholbar (stehen die BPs schon auf 0, passiert nichts)
@@ -154,6 +155,71 @@ if PART == "ruecken":
     hb.modify()
     print(TAG, "ruecken: Sockel", RUECKEN, "| Vergleich (Modell, Lage-Abweichung cm, Maßstab-Abweichung)", vergleich, "| entfernt", weg,
           eal.save_loaded_asset(skm, only_if_is_dirty=False), eal.save_loaded_asset(hb, only_if_is_dirty=False))
+
+# Sehne an der rechten Hand (S7even 18.10.: „wie sich die Sehne spannt, auch in der Animations-Übersicht; rechte Hand an die Sehne“):
+# - Sockel AshSehne_R an hand_r = wo die Finger die Sehne halten (Start: Mitte Zeige-/Mittelfinger in der vollen Spannhaltung)
+# - Sockel SehneRuhe an jedem Skelett-Bogen (Knochen griff) = Ruhelage der Sehne (wandert nicht mit der Sehne)
+# - ABP_AshBogenBiegen: Sehne folgt AshSehne_R, Biegung = Zugweg / ZugLaenge (hier aus der vollen Spannhaltung gemessen); als
+#   Nachbearbeitung an den Skelett-Bögen, damit sie auch in der Animations-Vorschau läuft (Bogen per „Add Preview Asset“ am Sockel)
+SEHNE, SEHNE_RUHE = "AshSehne_R", "SehneRuhe"
+SK_BOEGEN = ("/Game/Ash/Items/HunterBow/SK_AshBow_Hunter", "/Game/Ash/Items/SK_AshBow_Wood", "/Game/Ash/Items/Longbow/SK_AshBow_Long",
+             "/Game/Ash/Items/LegendBow/SK_AshBow_Legend")
+SPANN_ANIM, SPANN_VOLL = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer/Bow_InPlace_Aim_Pull_MH", 1.45
+BIEGEN = "/Game/Ash/Items/ABP_AshBogenBiegen"
+if PART == "sehne":
+    AL = unreal.AnimationLibrary
+    seq = unreal.load_asset(SPANN_ANIM)
+
+    def cs(bone, t):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            xf = MM.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+        return xf
+    hand_r = cs("hand_r", SPANN_VOLL)
+    # 1) Finger-Sockel an der rechten Hand
+    if not skm.find_socket(SEHNE) or "--neu" in sys.argv:
+        finger = (cs("index_02_r", SPANN_VOLL).translation + cs("middle_02_r", SPANN_VOLL).translation) * 0.5
+        lokal = MM.inverse_transform_location(hand_r, finger)
+        sk_s = skm.find_socket(SEHNE)
+        if not sk_s:
+            sk_s = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
+            sk_s.set_socket_parent(skm, "hand_r")
+            skm.add_socket(sk_s, False)
+            skm.rename_socket(sk_s.get_editor_property("socket_name"), SEHNE)
+            sk_s = skm.find_socket(SEHNE)
+        sk_s.set_socket_local_transform(unreal.Transform(lokal, unreal.Rotator(0.0, 0.0, 0.0), EINS))
+        skm.modify()
+        print(TAG, "sehne: Sockel", SEHNE, "an hand_r", [round(v, 2) for v in (lokal.x, lokal.y, lokal.z)], eal.save_loaded_asset(skm, only_if_is_dirty=False))
+    # 2) Ruhelage der Sehne an jedem Skelett-Bogen
+    mod = unreal.SkeletonModifier()
+    for pfad in SK_BOEGEN:
+        b = unreal.load_asset(pfad)
+        mod.set_skeletal_mesh(b)
+        g, r = mod.get_bone_transform("griff", True), mod.get_bone_transform("sehne", True)
+        lokal = MM.inverse_transform_location(g, r.translation)
+        so = b.find_socket(SEHNE_RUHE)
+        if not so:
+            so = unreal.new_object(unreal.SkeletalMeshSocket, outer=b)
+            so.set_socket_parent(b, "griff")
+            b.add_socket(so, False)
+            b.rename_socket(so.get_editor_property("socket_name"), SEHNE_RUHE)
+            so = b.find_socket(SEHNE_RUHE)
+        so.set_socket_local_transform(unreal.Transform(lokal, unreal.Rotator(0.0, 0.0, 0.0), EINS))
+        # 3) Biege-Logik als Nachbearbeitung (Vorschau ohne Spieler)
+        b.set_editor_property("post_process_anim_blueprint", unreal.load_asset(BIEGEN).generated_class())
+        b.modify()
+        print(TAG, "sehne:", b.get_name(), "Ruhe", [round(v, 2) for v in (lokal.x, lokal.y, lokal.z)], "Nachbearbeitung ABP_AshBogenBiegen", eal.save_loaded_asset(b, only_if_is_dirty=False))
+    # 4) Zuglänge (cm, Finger–Ruhelage der Sehne bei voller Spannung): live gemessen von check_bogen.py sehne_vorschau, hier nur eintragen
+    #    (--zug=57.6). Die Offline-Rechnung aus den Animations-Spuren lag 20 cm daneben (ohne Retarget-Proportionen des Körpers, 18.10.)
+    zug = next((float(a.split("=")[1]) for a in sys.argv if a.startswith("--zug=")), None)
+    abp = unreal.load_asset(BIEGEN)
+    cdo = unreal.get_default_object(abp.generated_class())
+    if zug:
+        cdo.set_editor_property("ZugLaenge", round(zug, 1))
+        abp.modify()
+        print(TAG, "sehne: Zuglänge", round(zug, 1), "cm", eal.save_loaded_asset(abp, only_if_is_dirty=False))
+    else:
+        print(TAG, "sehne: Zuglänge bleibt", cdo.get_editor_property("ZugLaenge"), "cm (messen: check_bogen.py sehne_vorschau, eintragen: --zug=)")
 
 if PART == "liste":
     h = skm.find_socket(HAND)

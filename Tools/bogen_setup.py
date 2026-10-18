@@ -1772,7 +1772,8 @@ if PART == "werte":
 
 if PART == "speichern":
     out = []
-    for pfad in (BOGEN, PFEIL, FIGUR, STECKT, "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur", "/Game/Ash/Systems/Combat/AC_AshKampf", "/Game/Ash/Systems/Combat/AC_AshDodge"):
+    for pfad in (BOGEN, PFEIL, FIGUR, STECKT, "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur", "/Game/Ash/Systems/Combat/AC_AshKampf", "/Game/Ash/Systems/Combat/AC_AshDodge",
+                 "/Game/Ash/Items/ABP_AshBogenBiegen"):
         if not eal.does_asset_exist(pfad):
             continue
         bp = unreal.load_asset(pfad)
