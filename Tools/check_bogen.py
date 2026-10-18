@@ -12,6 +12,7 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   sehne_alle (18.10. abends): alle vier Skelett-Bögen an ihren Hand-Sockeln, Sehne/Biegung/Zugweg/Seitenlage je Bogen (nur Messung)
 #   sehne_vorschau_ruhe (18.10.): dasselbe in der Grundhaltung (Hand weit weg von der Zuglinie), Sehne bleibt in der Ruhelage
 #   sehne_vorschau (18.10.): wie in der Animations-Übersicht – Körper ohne Spieler + Skelett-Bogen am Sockel, Sehne an den Fingern
 #   sehne (1 Spieler, 18.10.): voll gespannt sitzt die Sehne an den Fingern (< 3 cm), Biegung > 0,8
@@ -3035,9 +3036,63 @@ def sv_pruefen():
 if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
     STEPS = [(6.0, setup), (6.5, sv_aufbau), (7.5, sv_pruefen), (7.8, None)]
 
+# S7even 18.10. abends: „Sehne weicht von Bogen zu Bogen ab“ – alle vier Skelett-Bögen gleichzeitig an ihren Hand-Sockeln in der vollen
+# Spannhaltung (wie im Animationsfenster, Maßstab 1): Sehne–Finger, Biegung, Zugweg je Bogen (gegen ZugLaenge), Finger seitlich der Zuglinie
+SVA = (("Jagd", "/Game/Ash/Items/HunterBow/SK_AshBow_Hunter"), ("Holz", "/Game/Ash/Items/SK_AshBow_Wood"),
+       ("Lang", "/Game/Ash/Items/Longbow/SK_AshBow_Long"), ("Legende", "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"))
+
+
+def sva_koerper():
+    a = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, SV_ORT, unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+    a.skeletal_mesh_component.set_skeletal_mesh_asset(unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"))
+    a.set_actor_label("AshSV_Koerper")
+    out = [a]
+    for k, pfad in SVA:
+        b = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, SV_ORT, unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+        b.skeletal_mesh_component.set_skeletal_mesh_asset(unreal.load_asset(pfad))
+        b.set_actor_label(f"AshSV_Bogen_{k}")
+        out.append(b)
+    return out
+
+
+def sva_aufbau():
+    alle = {a.get_actor_label(): a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.SkeletalMeshActor)}
+    m = alle["AshSV_Koerper"].skeletal_mesh_component
+    m.override_animation_data(unreal.load_asset(f"{ARCHER}Bow_InPlace_Aim_Pull_MH"), False, False, 1.45, 0.0)
+    m.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
+    bs = []
+    for k, _ in SVA:
+        ba = alle[f"AshSV_Bogen_{k}"]
+        b = ba.skeletal_mesh_component
+        b.set_anim_instance_class(unreal.AnimPreviewAttacheInstance.static_class())
+        b.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
+        ba.attach_to_component(m, f"AshGriff_Bogen_{k}", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_RELATIVE, False)
+        bs.append((k, b))
+    st["sva"] = (m, bs)
+
+
+def sva_pruefen():
+    m, bs = st["sva"]
+    finger = (m.get_socket_location("index_02_r") + m.get_socket_location("middle_02_r")) * 0.5
+    f = m.get_socket_location("AshSehne_R")
+    for k, b in bs:
+        pp = b.get_post_process_instance()
+        sehne, ruhe, null = b.get_socket_location("sehne"), b.get_socket_location("SehneRuhe"), b.get_world_location()
+        achse = (ruhe - null).normal()
+        seite = ((f - ruhe) - achse * (f - ruhe).dot(achse)).length()
+        print(f"{TAG} Sehne {k}: Sehne–Finger {(sehne - finger).length():.1f} cm, Biegung {pp.get_editor_property('Spann') if pp else -1:.2f}, "
+              f"Zugweg {(f - ruhe).length():.1f} cm (eingetragen {pp.get_editor_property('ZugLaenge') if pp else -1:.1f}), Finger seitlich der Zuglinie {seite:.1f} cm, "
+              f"Ruhe-Sehne vor dem Griff {(ruhe - null).length():.1f} cm")
+
+
+if PART == "sehne_alle":
+    STEPS = [(6.0, setup), (6.5, sva_aufbau), (7.5, sva_pruefen), (7.8, None)]
+
 PREPARE = {}
 if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
     PREPARE[PART] = sv_koerper
+if PART == "sehne_alle":
+    PREPARE[PART] = sva_koerper
 if PART == "material":
     PREPARE["material"] = mat_waende
 if PART == "pfeile":

@@ -655,7 +655,10 @@ if PART == "bogen_import":
     skel = unreal.load_asset(SKEL_BOGEN) if eal.does_asset_exist(SKEL_BOGEN) else None
     out = []
     neu_import = "neu" in sys.argv[2:]
+    nur = [a for a in sys.argv[2:] if a in BOGEN_MODELLE]   # z. B. „neu Wood Long“: nur diese Bögen (18.10.: Sehnen-Fehler)
     for name, (sm_pfad, ordner) in BOGEN_MODELLE.items():
+        if nur and name not in nur:
+            continue
         ziel = f"{ordner}/SK_AshBow_{name}"
         if neu_import and eal.does_asset_exist(ziel):
             # vorhandenes Asset überschreiben (Verweise bleiben): Datei heißt wie das Asset; Tangenten neu berechnen – ohne waren die Bögen

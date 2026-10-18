@@ -4,8 +4,9 @@
 # Lage (gemessen 17.10., Draufsicht): Bogen liegt auf X (Mitte im Ursprung), Spitzen bei +Y, Griff bei -Y, die Sehne ist die gerade
 # Verbindung auf der +Y-Seite. Knochen: griff (Wurzel) -> arm_o_1 -> arm_o_2 -> spitze_o (obere Hälfte, +X), dasselbe mit _u (-X),
 # sehne (Mitte der Sehne). Gewichte: Holz nach Lage längs X (Griff steif, Wurfarme weich überblendet), Sehne zwischen sehne und den
-# Spitzen (zieht ABP_AshBogenBiegen den Knochen sehne zur Hand, entsteht ein V). Fehlt die Sehne (Lang-, legendärer Bogen), wird eine
-# dünne Sehne zwischen den Spitzen eingesetzt. Kollisionsboxen (UCX_*) fliegen raus.
+# Holz an ihrem Ende (zieht ABP_AshBogenBiegen den Knochen sehne zur Hand, entsteht ein V). Sehne = dünnes langes Teil, am Holz
+# angewachsenes Band (Grundbogen) oder Teil mit Sehnen-Material („Wire“, Langbogen); fehlt sie (legendärer Bogen), wird eine dünne Sehne
+# zwischen den Spitzen eingesetzt. Kollisionsboxen (UCX_*) fliegen raus.
 import sys
 import bmesh
 import bpy
@@ -91,6 +92,13 @@ if not sehne_ids:
         if band and max(co[i].x for i in band) - min(co[i].x for i in band) > 0.8 * xmax:
             sehne_ids = band
             art = f"Band (bis {x_cut:.2f} m)"
+if not sehne_ids:
+    # Sehne als eigenes Teil mit Sehnen-Material, aber breiter als 3 cm (Langbogen: flache „Wire“-Leiste, 6 cm in z) – S7even 18.10.:
+    # „beim Langbogen sind zwei Sehnen“ (die alte blieb als Holz stehen, daneben wurde eine neue eingesetzt)
+    draht = [mi for mi, m in enumerate(me.materials) if m and any(k in m.name.lower() for k in ("wire", "string", "sehne"))]
+    sehne_ids = {v for p in me.polygons if p.material_index in draht for v in p.vertices}
+    if sehne_ids:
+        art = "Material " + "/".join(me.materials[mi].name for mi in draht)
 holz_ids = [i for i in range(len(co)) if i not in sehne_ids]
 
 
@@ -210,27 +218,35 @@ def glatt(t):
     return t * t * (3 - 2 * t)
 
 
+def holz_gewichte(t, k):
+    # Holz nach Lage längs X: Griff steif, Wurfarme weich überblendet, Spitze starr
+    if t < GRIFF:
+        return {"griff": 1.0}
+    if t < MITTE:
+        w = glatt((t - GRIFF) / (MITTE - GRIFF))
+        return {"griff": 1.0 - w, f"arm_{k}_1": w}
+    if t < ENDE:
+        w = glatt((t - MITTE) / (ENDE - MITTE))
+        return {f"arm_{k}_1": 1.0 - w, f"arm_{k}_2": w}
+    return {f"spitze_{k}": 1.0}
+
+
 for i, c in enumerate(co):
     s = 1 if c.x >= 0 else -1
     k = "o" if s > 0 else "u"
     if i in sehne_ids:
+        # Sehne: Mitte am Knochen sehne, Ende bewegt sich genau wie das Holz an der Stelle, wo die Sehne endet (S7even 18.10.: Grundbogen-
+        # Sehne knickte – ihr Ende hing starr an der Spitze, das Holz dort bog sich anders, die Sehne riss vom Holz ab). Endet die Sehne an
+        # der Spitze, ist das wie bisher die Spitze.
         u = min(1.0, abs(c.x) / max(sehne_ende[s], 1e-6))
-        G["sehne"].add([i], 1.0 - u, "REPLACE")
-        G[f"spitze_{k}"].add([i], u, "REPLACE")
+        gw = {"sehne": 1.0 - u}
+        for b, w in holz_gewichte(sehne_ende[s] / xmax, k).items():
+            gw[b] = gw.get(b, 0.0) + u * w
+        for b, w in gw.items():
+            G[b].add([i], w, "REPLACE")
         continue
-    t = abs(c.x) / xmax
-    if t < GRIFF:
-        G["griff"].add([i], 1.0, "REPLACE")
-    elif t < MITTE:
-        w = glatt((t - GRIFF) / (MITTE - GRIFF))
-        G["griff"].add([i], 1.0 - w, "REPLACE")
-        G[f"arm_{k}_1"].add([i], w, "REPLACE")
-    elif t < ENDE:
-        w = glatt((t - MITTE) / (ENDE - MITTE))
-        G[f"arm_{k}_1"].add([i], 1.0 - w, "REPLACE")
-        G[f"arm_{k}_2"].add([i], w, "REPLACE")
-    else:
-        G[f"spitze_{k}"].add([i], 1.0, "REPLACE")
+    for b, w in holz_gewichte(abs(c.x) / xmax, k).items():
+        G[b].add([i], w, "REPLACE")
 mod = ob.modifiers.new("Armature", "ARMATURE")
 mod.object = arm
 ob.parent = arm
