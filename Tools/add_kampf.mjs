@@ -258,7 +258,9 @@ if (STEPS.includes("bauteil")) {
     (Variables|Default|SetDreht false))
   ; Archer 18.10. (Entwurf 2026-10-18-bogen-archer-bewegung): im Stand ab DrehAb Grad Dreh-Schritt Bow_Rotate_90/180_L/R bzw. geduckt
   ; Bow_Crouch_Turn_* (BogenDrehZeilen: 0 L90, 1 R90, 2 L180, 3 R180, +4 geduckt); darunter folgt nur der Oberkörper (Zielversatz)
-  (if (and (and bogen steht) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
+  ; Abschluss-Prüfung 18.10.: nicht während eines Anlauf-/Stopp-Schritts (AC_AshBogen.AsLaeuft) und nicht im Fallen
+  (bind amBoden (not (Movement|IsFalling :self (Class|Character|GetCharacterMovement :self ch))))
+  (if (and (and (and bogen steht) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb)))) (and amBoden (== (Class|ACAshBogen|GetAsLaeuft :self bk) 0)))
     (CallFunction|DrehenBogen :Wahl (+ (select gd 4 0) (select (>= weit 135.0) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1)))))
   (if (and (and (and ${V("Haltung")} steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
     (CallFunction|Drehen :Wahl (select (>= weit 135.0) 4 (select (>= weit 67.5) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1))))))`);

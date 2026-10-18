@@ -1232,6 +1232,9 @@ ARCHER_AS_RICHTUNG = ("Fwd", "Right", "Bwd", "Left")
 ANLAUF_TEMPO = {"St": 1.5, "StZiel": 1.5, "Cr": 1.0, "CrZiel": 1.0}   # Anlauf-Abspieltempo: nach AnlaufDauer (0,45 s) hat die Wurzel etwa das Lauf-Tempo
 
 
+STOPP_MIND = 0.5
+
+
 def stopp_einstieg(seq, ziel):
     """Stopp-Montage ohne Ruck: ab dem Bild, in dem die Wurzel das Lauf-Tempo ziel hat (nach dem schnellsten Bild); ist die Animation
     langsamer als ziel, ab dem schnellsten Bild und entsprechend schneller (0,7..1,8). -> (Startzeit, Abspieltempo)"""
@@ -1240,9 +1243,17 @@ def stopp_einstieg(seq, ziel):
     v = [(AL.get_bone_pose_for_frame(seq, "root", f + 1, False).translation - AL.get_bone_pose_for_frame(seq, "root", f, False).translation).length() / dt for f in range(nf)]
     spitze = max(range(len(v)), key=lambda i: v[i])
     if v[spitze] <= ziel:
-        return spitze * dt, min(1.8, max(0.7, ziel / max(v[spitze], 1.0)))
-    f = next((i for i in range(spitze, len(v)) if v[i] <= ziel), spitze)
-    return f * dt, 1.0
+        start, rate = spitze * dt, min(1.8, max(0.7, ziel / max(v[spitze], 1.0)))
+    else:
+        start, rate = next((i for i in range(spitze, len(v)) if v[i] <= ziel), spitze) * dt, 1.0
+    # mindestens STOPP_MIND s Spielzeit – sonst ist der Rest kürzer als das Ausblenden (0,25 s) und UE blendet die Montage sofort aus
+    # (Crouch_Bwd_Stop_RU: 0,68 s lang, ab 0,33 s mit Tempo 1,66 = 0,2 s -> lief nie; Abschluss-Prüfung 18.10.)
+    L = seq.get_play_length()
+    if (L - start) / rate < STOPP_MIND:
+        rate = max(0.7, min(rate, (L - start) / STOPP_MIND))
+        if (L - start) / rate < STOPP_MIND:
+            start = max(0.0, L - STOPP_MIND * rate)
+    return start, rate
 
 
 def archer_anlauf_name(h, r):
@@ -1450,9 +1461,9 @@ if PART == "archer_fallen":
 
 # Aufgabe 5d: Zielen-Ablauf aus dem Archer-Satz (alles Kanal UpperBody, die Beine laufen weiter). Messung 18.10.: Zielhaltung ist halb gespannt
 # (Hände 67 cm), Aim_Pull zieht in 1,5 s auf 75 cm, Shoot_2_Aim zieht auf 85 cm, lässt bei ~0,45 s los und legt nach.
-# Spannen: Kopie Aim_Pull_Halten (Endstand gehalten bis 10 s – ZitternEnde 8 s), Tempo 1,5 = voll gespannt nach 1 s Spannzeit.
+# Spannen: Kopie Aim_Pull_Halten (Endstand gehalten bis ARCHER_HALTEN_S), Tempo 1,5 = voll gespannt nach 1 s Spannzeit.
 # Schuss: Zeile startet am Loslass-Moment (Pfeil fliegt beim Loslassen der Taste), Schuss-Ton dort.
-ARCHER_HALTEN_S = 10.0
+ARCHER_HALTEN_S = 16.0   # Animationszeit; mit Tempo 1,5 abgespielt 10,7 s > Spannzeit 1 s + ZitternEnde 8 s (Abschluss-Prüfung 18.10.)
 
 
 def loslass_zeit(seq):

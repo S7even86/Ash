@@ -18,6 +18,21 @@ Schlussrunde: 21 Prüfungen grün (`check_bogen.py`: kern, bewegung, drehen, ext
 biegen, koecher, schlag_kombo, archer_bewegung, archer_geduckt, archer_startstopp, archer_zielen, archer_fallen, archer_ziehen;
 `check_gasp_bewegung.py`: bogen_dreh_bew, halter_werkzeug_bew – vorher seit dem 17.10. veraltet rot –, bogen_schuss_bew).
 
+## Abschluss-Prüfung (frischer Prüfer, danach behoben)
+
+Ein unabhängiger Prüfer hat den ganzen Code gelesen und 12 Befunde gemeldet. Acht davon waren für dich spürbar und sind behoben,
+jeweils mit einer neuen Prüfung, die vorher rot und danach grün war (`archer_zielen`, `archer_startstopp`):
+- lange gespannt halten: der Oberkörper fiel nach 6,7 s aus der Spannung (jetzt hält er 10,7 s, abgebrochen wird nach 9 s);
+- Kamera drehen während des Abstoppens: Stopp und Dreh-Schritt würgten sich gegenseitig ab (jetzt kein Dreh-Schritt während Anlauf/Stopp);
+- in der Luft kein Dreh-Schritt mehr (er kommt erst bei der Landung);
+- der Anlauf kam unter etwa 50 Bildern/s fast nie (jetzt unabhängig von der Bildrate);
+- Losgehen, während die Figur bis 60° neben der Kamera steht: kein schräger Anlauf mehr (nur bis 20° Abweichung);
+- Sprint: kein Anlauf- und kein Stopp-Schritt mehr; Stopp beim Gehen und geduckt zielend greift jetzt (Grenze nach dem aktuellen Tempo);
+- Bogen heben/senken fiel nach einem abgebrochenen Stopp oder kurz nach einem Schuss aus;
+- beim Zielen nach oben/unten keine Anlauf-/Stopp-Schritte mehr (sie hätten die Zielneigung kurz verdeckt).
+Dabei gefunden: der geduckte Rückwärts-Stopp mit rechtem Fuß lief nie (Rest kürzer als das Ausblenden) – jede Stopp-Zeile hat jetzt
+mindestens 0,5 s. Offen im Koop-Handtest (4.15): Anlauf/Stopp beim Freund. Drei kleine Punkte stehen im Protokoll.
+
 ## Entscheidungen (in der Nacht von mir getroffen, bitte prüfen)
 
 - **Anlauf und Stopp mit Root Motion** (die Animation bewegt die Figur): Der Archer-Anlauf braucht 1 s bis zum vollen Tempo, die

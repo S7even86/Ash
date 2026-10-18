@@ -2098,11 +2098,71 @@ if PART == "archer_startstopp":   # Plan Aufgabe 4: Dreh-Schritte im Stand (gese
         return [(t, bereit(g))] + ([(t + 0.1, lambda: pawn().crouch(False))] if duck else []) + [(t + 0.5, los(g))] + [(t + 0.52 + i / 30.0, dr_probe) for i in range(int((lauf + 1.9) * 30))] + \
                [(t + 0.5 + lauf, halt), (t + 0.5 + lauf + 2.0, as_soll(label, anlauf, stopp, weg_min))] + \
                [(t + 0.53 + lauf + i / 30.0, v_probe) for i in range(50)]
-    STEPS += [(21.3, kamera_um(0.0)), (21.5, frei_seitlich)] + [(23.0 + i * 0.1, as_spur(f"{23.0 + i * 0.1:.1f}")) for i in range(14)] + \
+    STEPS += [(21.3, kamera_um(0.0)), (21.5, frei_seitlich)] + \
              runde(21.7, 90, "Lauf rechts", "Bow_Run_Right_RF_Start_MH", "Bow_Run_Right_Stop_", 40.0) + \
              [(26.0, rechts(False))] + runde(26.3, 90, "Zielen rechts", "Bow_Walk_Right_RF_Start_Aim_MH", "Bow_Walk_Right_Aim_Stop_", 10.0) + \
              [(30.6, rechts(True))] + runde(31.4, 180, "geduckt zurück", "Bow_Crouch_Bwd_Start_MH", "Bow_Crouch_Bwd_Stop_", 5.0, duck=True) + \
-             [(35.7, lambda: pawn().un_crouch(False)), (36.0, bereit(0)), (36.5, los(0)), (37.5, halt), (37.8, los(0)), (38.9, abbruch_soll), (39.0, halt), (39.25, rechts(False)), (39.55, ziel_im_stopp), (39.7, rechts(True)), (40.5, None)]
+             [(35.7, lambda: pawn().un_crouch(False)), (36.0, bereit(0)), (36.5, los(0)), (37.5, halt), (37.8, los(0)), (38.9, abbruch_soll), (39.0, halt), (39.24, lambda: st.update(dr=[])), (39.25, rechts(False)), (39.55, ziel_im_stopp)] + \
+             [(39.27 + i / 30.0, dr_probe) for i in range(18)] + [(39.9, lambda: mit_soll("Zielen im Stopp hebt an", "Bow_InPlace_Idle_2_Aim_Fast_MH")()), (40.0, rechts(True))]
+
+    # Abschluss-Prüfung 18.10. (frischer Prüfer): Randfälle
+    def mit_soll(label, teil):
+        def fn():
+            mont = st.get("dr", [])
+            print(f"{TAG} Randfall {label}: Montagen {mont}")
+            if not any(teil in m for m in mont):
+                err(f"Randfall {label}: keine Montage mit {teil} ({mont})")
+        return fn
+
+    def ohne_soll(label, teil):
+        def fn():
+            mont = st.get("dr", [])
+            print(f"{TAG} Randfall {label}: Montagen {mont}")
+            if any(teil in m for m in mont):
+                err(f"Randfall {label}: {teil} lief ({mont})")
+        return fn
+
+    def proben(t, dauer):
+        return [(t, lambda: st.update(dr=[]))] + [(t + 0.02 + i / 30.0, dr_probe) for i in range(int(dauer * 30))]
+
+    def verdreht():
+        p = pawn()
+        p.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=p.get_controller().get_control_rotation().yaw - 45.0), True)
+
+    def hoch():
+        p = pawn()
+        # 1,8 m: bei 3 m landet die Figur auf der Deckenplatte über dem Prüfplatz (Messhilfe as_diag); ohne Anstoß fällt sie nicht los;
+        # aus 1,2 m fällt sie nur 0,37 s – der Dreh-Schritt kommt erst mit der Landung (richtig so)
+        p.set_actor_location(p.get_actor_location() + unreal.Vector(0, 0, 180.0), False, True)
+        p.launch_character(unreal.MathLibrary.get_forward_vector(p.get_actor_rotation()) * 50.0, True, True)
+
+    def fps(n):
+        return lambda: unreal.SystemLibrary.execute_console_command(world(), f"t.MaxFPS {n}")
+    # Dreh-Schritt während des Stopps darf den Stopp nicht abwürgen
+    STEPS += [(41.0, bereit(0)), (41.5, los(0)), (42.5, halt), (42.75, kamera_um(90.0))] + proben(42.76, 0.5) + \
+             [(43.3, mit_soll("Kamera dreht im Stopp: Stopp läuft weiter", "_Stop_")), (43.32, ohne_soll("Kamera dreht im Stopp: kein Dreh-Schritt mitten im Stopp", "Rotate"))]
+    # in der Luft kein Dreh-Schritt
+    def faellt_soll():
+        f = pawn().get_editor_property("character_movement").is_falling()
+        print(f"{TAG} Randfall Kamera dreht im Fallen: fällt {f}")
+        if not f:
+            err("Randfall Kamera dreht im Fallen: Figur fällt nicht (Prüfaufbau)")
+    STEPS += [(46.0, bereit(0)), (46.3, hoch), (46.35, kamera_um(90.0)), (46.45, faellt_soll)] + proben(46.36, 0.35) + [(46.75, ohne_soll("Kamera dreht im Fallen", "Rotate"))]
+    # Figur 45° neben der Kamera: kein schräger Anlauf
+    STEPS += [(48.5, bereit(0)), (48.6, verdreht)] + proben(48.9, 0.7) + [(49.0, los(0)), (49.65, ohne_soll("Losgehen mit verdrehter Figur", "_Start")), (50.0, halt)]
+    # Sprint aus dem Stand: kein Anlauf, aus dem Sprint kein Stopp
+    STEPS += [(51.5, bereit(0)), (52.0, sprint(True))] + proben(51.9, 0.7) + [(52.05, los(0)), (52.65, ohne_soll("Sprint aus dem Stand", "_Start")),
+             (53.5, halt)] + proben(53.45, 0.75) + [(54.25, ohne_soll("Anhalten aus dem Sprint", "_Stop_")), (54.3, sprint(False))]
+    # geduckt zielend stoppen (Tempo ~97 cm/s)
+    STEPS += [(55.5, bereit(0)), (55.6, lambda: pawn().crouch(False)), (55.9, rechts(False)), (56.4, los(0)), (57.6, halt)] + proben(57.55, 0.85) + \
+             [(58.45, mit_soll("geduckt zielend anhalten", "_Stop_")), (58.6, rechts(True)), (58.8, lambda: pawn().un_crouch(False))]
+    # zielend mit Neigung: kein Anlauf/Stopp (der Kanal StateSlot läge über der Zielneigung)
+    STEPS += [(60.0, bereit(0)), (60.2, rechts(False)), (60.4, kamera_neigung(30.0))] + proben(60.5, 0.7) + [(60.6, los(0)),
+             (61.25, ohne_soll("zielend mit Neigung losgehen", "_Start")), (61.85, halt)] + proben(61.8, 0.7) + \
+             [(62.55, ohne_soll("zielend mit Neigung anhalten", "_Stop_")), (62.6, kamera_neigung(0.0)), (62.7, rechts(True))]
+    # niedrige Bildrate: der Anlauf kommt trotzdem
+    STEPS += [(64.0, bereit(0)), (64.1, fps(20))] + proben(64.4, 0.8) + [(64.5, los(0)), (65.25, mit_soll("Losgehen bei 20 Bildern/s", "_Start")),
+             (65.3, fps(0)), (65.5, halt), (67.0, None)]
     STEPS.sort(key=lambda x: x[0])   # Proben, Loslassen und Spur greifen ineinander
 
 
@@ -2154,19 +2214,19 @@ if PART == "archer_zielen":   # Plan Aufgabe 5d: Anheben, Spannen (hält), Schus
         m = montage_anim()
         print(f"{TAG} Zielen-Ablauf hält gespannt: Montage {m}, Zustand {zustand()}")
         if m != "Bow_InPlace_Aim_Pull_Halten_MH":
-            err(f"Zielen-Ablauf: nach 3 s Spannen läuft {m} statt Bow_InPlace_Aim_Pull_Halten_MH (Oberkörper fiele aus der Spannung)")
+            err(f"Zielen-Ablauf: beim Halten läuft {m} statt Bow_InPlace_Aim_Pull_Halten_MH (Oberkörper fiele aus der Spannung)")
 
     def schritt(t, aktion, key, label, anim, dauer=0.8):
         return [(t - 0.02, mont_seit(key)), (t, aktion)] + [(t + 0.03 + i / 30.0, mont_probe(key)) for i in range(int(dauer * 30))] + [(t + dauer + 0.05, mont_soll(key, label, anim))]
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, lambda: kamera_um(0.0)()), (6.4, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] + \
             schritt(9.0, rechts(False), "z1", "anheben", "Bow_InPlace_Idle_2_Aim_Fast_MH", 0.6) + \
-            schritt(10.0, links(False), "z2", "spannen", "Bow_InPlace_Aim_Pull_Halten_MH", 0.6) + [(13.0, haelt_soll)] + \
-            schritt(13.2, links(True), "z3", "starker Schuss", "Bow_InPlace_Shoot_2_Aim_02_MH", 0.5) + \
-            [(15.0, links(False))] + schritt(15.5, links(True), "z4", "normaler Schuss", "Bow_InPlace_Shoot_2_Aim_MH", 0.5) + \
-            schritt(17.3, rechts(True), "z5", "absenken", "Bow_InPlace_Aim_2_Idle_MH", 0.6) + [(18.5, lambda: pawn().crouch(False))] + \
-            schritt(19.5, rechts(False), "z6", "geduckt anheben", "Bow_InPlace_Crouch_Idle_2_Aim_Fast_MH", 0.6) + [(20.5, links(False))] + \
-            schritt(21.0, links(True), "z7", "geduckt normaler Schuss", "Bow_InPlace_Crouch_Shoot_2_Aim_MH", 0.5) + \
-            [(22.5, rechts(True)), (22.8, lambda: pawn().un_crouch(False)), (23.2, None)]
+            schritt(10.0, links(False), "z2", "spannen", "Bow_InPlace_Aim_Pull_Halten_MH", 0.6) + [(13.0, haelt_soll), (18.6, haelt_soll)] + \
+            schritt(18.8, links(True), "z3", "starker Schuss", "Bow_InPlace_Shoot_2_Aim_02_MH", 0.5) + \
+            [(20.6, links(False))] + schritt(21.1, links(True), "z4", "normaler Schuss", "Bow_InPlace_Shoot_2_Aim_MH", 0.5) + \
+            schritt(22.9, rechts(True), "z5", "absenken", "Bow_InPlace_Aim_2_Idle_MH", 0.6) + [(24.1, lambda: pawn().crouch(False))] + \
+            schritt(25.1, rechts(False), "z6", "geduckt anheben", "Bow_InPlace_Crouch_Idle_2_Aim_Fast_MH", 0.6) + [(26.1, links(False))] + \
+            schritt(26.6, links(True), "z7", "geduckt normaler Schuss", "Bow_InPlace_Crouch_Shoot_2_Aim_MH", 0.5) + \
+            [(28.1, rechts(True)), (28.4, lambda: pawn().un_crouch(False)), (28.8, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -2203,6 +2263,58 @@ if PART == "schuss_diag":   # Messhilfe 18.10.: wo startet der Pfeil, woran stec
         return fn
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (9.0, rechts(False)), (9.8, links(False)),
              (11.4, lage("gespannt")), (11.5, links(True)), (11.51, lage("+0,01")), (11.6, lage("+0,1")), (12.0, rechts(True)), (12.3, None)]
+
+
+if PART == "as_diag":   # Messhilfe 18.10.: geduckter Rückwärts-Stopp Bild für Bild; fällt die Figur nach dem Hochsetzen, dreht sie in der Luft?
+    def spur(label):
+        def fn():
+            p = pawn()
+            bk = [c for c in p.get_components_by_class(unreal.ActorComponent) if "AshBogen" in c.get_class().get_name()][0]
+            am = bk.get_editor_property("AsMontage")
+            print(f"{TAG} Spur {label}: Montage {montage_anim()}, AsLaeuft {bk.get_editor_property('AsLaeuft')}, AsMontage {am.get_name() if am else None}, "
+                  f"Tempo {(p.get_velocity() * unreal.Vector(1, 1, 0)).length():.0f}, fällt {p.get_editor_property('character_movement').is_falling()}, Zustand {zustand()}")
+        return fn
+
+    def hoch():
+        p = pawn()
+        p.set_actor_location(p.get_actor_location() + unreal.Vector(0, 0, 120.0), False, True)
+        p.launch_character(unreal.MathLibrary.get_forward_vector(p.get_actor_rotation()) * 50.0, True, True)
+
+    def rueck_bereit():
+        p = pawn()
+        p.set_actor_location(st["start"], False, True)
+        r = unreal.Rotator(roll=0.0, pitch=0.0, yaw=st["frei_yaw"] - 180.0)
+        p.get_controller().set_control_rotation(r)
+        p.set_actor_rotation(r, True)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, lambda: kamera_um(0.0)()), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, rueck_bereit),
+             (8.3, lambda: pawn().crouch(False)), (8.7, lambda: st.update(zug=180)), (9.7, lambda: st.pop("zug", None))] + \
+            [(9.68 + i / 30.0, spur(f"Stopp {i}")) for i in range(14)] + [(10.8, lambda: pawn().un_crouch(False)),
+             (11.5, hoch), (11.55, lambda: kamera_um(90.0)())] + [(11.51 + i / 30.0, spur(f"Luft {i}")) for i in range(30)] + [(12.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+if PART == "as_diag2":   # Messhilfe 18.10.: geduckte Rückwärts-Stopp-Zeilen direkt abspielen (laufen sie durch?)
+    def zeile_spielen(name):
+        def fn():
+            p = pawn()
+            bk = [c for c in p.get_components_by_class(unreal.ActorComponent) if "AshBogen" in c.get_class().get_name()][0]
+            dt = unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player")
+            bk.call_method("BgSpielen", (unreal.DataTableRowHandle(data_table=dt, row_name=name),))
+            st["dr"] = []
+            print(f"{TAG} Zeile {name} gestartet")
+        return fn
+
+    def zeile_soll(name):
+        def fn():
+            print(f"{TAG} Zeile {name}: Montagen {st.pop('dr', [])}")
+        return fn
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, lambda: kamera_um(0.0)()), (6.5, equip("Weapon_Bow")), (8.0, lambda: pawn().crouch(False))]
+    t = 9.0
+    for n in ("Ash_Bogen_Archer_Stopp_Crouch_Bwd_Stop_LU", "Ash_Bogen_Archer_Stopp_Crouch_Bwd_Stop_RU", "Ash_Bogen_Archer_Stopp_Run_Right_Stop_LU"):
+        STEPS += [(t, zeile_spielen(n))] + [(t + 0.02 + i / 30.0, dr_probe) for i in range(30)] + [(t + 1.05, zeile_soll(n))]
+        t += 1.5
+    STEPS += [(t, None)]
+    STEPS.sort(key=lambda x: x[0])
 
 
 if PART == "archer_seite_slot":   # Messhilfe 18.10.: Run_Right_RF als Montage im DefaultSlot (durch die ganze ABP-Kette), dabei seitwärts laufen

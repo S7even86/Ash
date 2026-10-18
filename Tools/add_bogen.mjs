@@ -607,8 +607,18 @@ if (STEPS.includes("anlaufstopp")) {
   (bind h (+ (select gd 2 0) (select (== ${V("Zustand")} 2) 1 0)))
   (bind lief ${V("AsLaeuft")})
   (bind dreht (Class|ACAshKampf|GetDreht :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
-  (bind fremd (and (Animation|Montage|IsAnyMontagePlaying :self ai) (not (or (or ${V("LeerlaufLaeuft")} dreht) (> lief 0)))))
-  (bind stoppNeu (and (and (and ${W("StoppAn")} (not eingabe)) ${V("AsWarEingabe")}) (and (and frei (> tempo 120.0)) (not fremd))))
+  ; fremd = eine andere gültige aktive Montage (ausblendende zählen nicht – GetCurrentActiveMontage ist dann leer), nicht Leerlauf/Dreh-Schritt
+  (bind cur (Animation|Montage|GetCurrentActiveMontage :self ai))
+  (bind fremd (and (and (Utilities|IsValidClass (Utilities|GetClass cur)) (Utilities|Operators|NotEqual(!=) cur ${V("AsMontage")})) (not (or (or ${V("LeerlaufLaeuft")} dreht) (> lief 0)))))
+  ; Abschluss-Prüfung 18.10.: nicht aus dem Sprint; beim Zielen nur fast waagerecht (der Kanal StateSlot läge über der Zielneigung);
+  ; Stopp ab 60 % des aktuellen Höchsttempos (Gehen, geduckt zielend ~97 cm/s), aber nicht über 130 % des Lauf-Tempos (Sprint)
+  (bind sprint (or (Class|BPCharacterPlayer|GetIsSprinting :self ch) (Class|BPCharacterPlayer|GetShouldSprint :self ch)))
+  (bind ziel (Pawn|GetBaseAimRotation :self ch))
+  (bind zielOk (or (!= ${V("Zustand")} 2) (<= (Math|Float|Absolute(Float) (Math|Rotator|NormalizeAxis (.pitch ziel))) 15.0)))
+  (bind hoechst (select gd (Class|CharacterMovementComponent|GetMaxWalkSpeedCrouched cm) (Class|CharacterMovementComponent|GetMaxWalkSpeed cm)))
+  (bind lauf0 (Utilities|Array|Get(acopy) (Class|BPAshPlayerCharacter|GetAshBogenTempoSt :self ${V("AshFigur")}) 0))
+  (bind stoppNeu (and (and (and ${W("StoppAn")} (not eingabe)) ${V("AsWarEingabe")})
+    (and (and (and frei (> tempo (* 0.6 hoechst))) (and (< tempo (* 1.3 lauf0)) (not sprint))) (and (not fremd) zielOk))))
   ; laufender Anlauf/Stopp endet (ohne neuen Stopp): Anlauf nach AnlaufDauer oder ohne Eingabe, Stopp bei Eingabe oder am Ende,
   ; beide bei fremder Montage/Haltungswechsel; am natürlichen Stopp-Ende kein Abbruch (sonst träfe er einen folgenden Leerlauf)
   (bind fremdNeu (or (!= h ${V("AsHaltung")}) (Utilities|Operators|NotEqual(!=) (Animation|Montage|GetCurrentActiveMontage :self ai) ${V("AsMontage")})))
@@ -628,20 +638,17 @@ if (STEPS.includes("anlaufstopp")) {
     (Variables|Default|SetAsHaltung h)
     (Variables|Default|SetAsLaeuft 2)
     (Variables|Default|SetAsBis (+ ${NOW} (Utilities|Array|Get(acopy) ${W("StoppLaenge")} i))))
-  ; Anlauf: einmal je Losgehen (AsFrisch), solange die Figur noch steht; ein laufender Dreh-Schritt endet erst (DrehTick)
-  (if (not eingabe)
-    (Variables|Default|SetAsFrisch true))
-  (if (and (and (and ${W("AnlaufAn")} eingabe) ${V("AsFrisch")}) (and (and frei (< tempo 30.0)) (and (not fremd) (not dreht))))
+  ; Anlauf beim Übergang ohne -> mit Eingabe, solange die Figur fast steht (unter 100 cm/s – unabhängig von der Bildrate), nur wenn sie
+  ; höchstens 20° neben der Kamera steht (sonst liefe der Anlauf schräg zur Blickrichtung), nicht beim Sprint; ein Dreh-Schritt endet erst
+  (bind blick (Math|Float|Absolute(Float) (Math|Rotator|NormalizeAxis (- (.yaw ziel) (.yaw (Transformation|GetActorRotation :self ch))))))
+  (if (and (and (and ${W("AnlaufAn")} eingabe) (not ${V("AsWarEingabe")})) (and (and (and frei (< tempo 100.0)) (and (not fremd) (not dreht))) (and (and (not sprint) zielOk) (<= blick 20.0))))
     (bind da (.yaw (Math|Rotator|Delta(Rotator) (Math|Conversions|RotationFromXVector acc) (Transformation|GetActorRotation :self ch))))
     (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("AnlaufZeilen")} (+ (* h 4) ${RICHT("da")})))
     (Variables|Default|SetLeerlaufLaeuft false)
     (Variables|Default|SetAsMontage (Animation|Montage|GetCurrentActiveMontage :self ai))
     (Variables|Default|SetAsHaltung h)
     (Variables|Default|SetAsLaeuft 1)
-    (Variables|Default|SetAsBis (+ ${NOW} ${W("AnlaufDauer")}))
-    (Variables|Default|SetAsFrisch false))
-  (if (>= tempo 30.0)
-    (Variables|Default|SetAsFrisch false))
+    (Variables|Default|SetAsBis (+ ${NOW} ${W("AnlaufDauer")})))
   (Variables|Default|SetAsWarEingabe eingabe))`);
   await compile(BG, false);
   await writeFn(BG, "BgTick", [], bgTick(true, (await graphNames(BG)).includes("BgZielWechsel")));
@@ -664,7 +671,9 @@ if (STEPS.includes("zielwechsel")) {
   (bind gd (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ${FIG})))
   ; fremde Montage (Treffer, Ausweichen … – nicht über BgSpielen gestartet) läuft -> kein Anheben/Absenken, es läge im Oberkörper darüber
   (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
-  (bind fremd (and (Animation|Montage|IsAnyMontagePlaying :self ai) (Utilities|Operators|NotEqual(!=) (Animation|Montage|GetCurrentActiveMontage :self ai) ${V("LetzteMontage")})))
+  ; Abschluss-Prüfung 18.10.: nur eine gültige aktive Montage zählt (eine ausblendende eigene, z. B. der abgebrochene Stopp, ist keine)
+  (bind cur (Animation|Montage|GetCurrentActiveMontage :self ai))
+  (bind fremd (and (Utilities|IsValidClass (Utilities|GetClass cur)) (Utilities|Operators|NotEqual(!=) cur ${V("LetzteMontage")})))
   (if (and (and (>= z 1) (<= z 2)) (not fremd))
     (if (and ziel (not ${V("ZielWar")}))
       (CallFunction|BgSpielen :Zeile (select gd ${W("ZielAnCr")} ${W("ZielAnSt")})))

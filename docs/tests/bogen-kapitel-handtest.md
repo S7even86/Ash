@@ -86,3 +86,4 @@ Alles mit dem Bogen kommt jetzt aus dem Paket Archer Animset Pro (deine Auswahl 
 | 4.12 | mit Bogen sterben (von vorn), auch geduckt | fällt nach hinten (Archer), geduckt eigener Tod | |
 | 4.13 | von einer Kante fallen (Tisch, Felsen) | Fall-Schleife, Landung mit Abfang-Schritt; der normale Sprung bleibt wie bisher | |
 | 4.14 | Bogen aus der Schnellleiste ziehen und wegstecken | Archer-Ziehen über die Schulter vom Rücken; der Bogen erscheint im richtigen Moment in der Hand | |
+| 4.15 | Koop: dein Freund geht mit Bogen los und hält an (laufend, zielend, geduckt) | bei ihm kein Ruck oder Zurückspringen beim Anlauf- und Stopp-Schritt (die Schritte startet der Server) | |
