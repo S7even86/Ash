@@ -52,6 +52,19 @@ Qualitätsstufen bündeln kommt später. Umsetzung über die Unreal-Spieleinstel
 Neustart erhalten, wirkt sofort (TSR rechnet hoch, HUD bleibt scharf). Erklärkasten zeigt die gemessenen/geschätzten Bilder pro Sekunde
 (100 % ≈ 63, 85 % ≈ 70, 70 % ≈ 78, 50 % ≈ 88; Editor, 3440 × 1392).
 
+## Stand 19.10. nachts
+
+- Aufgabe 1 (Render-Auflösung) **fertig**, f480d959c: Reiter Grafik, Stufen 100/85/70/50 %, Standard 100 %, `check_menus --widgets`
+  Render-Teil grün (70 % wirkt sofort, Standardwerte 100 %). Gesamt-Urteil FAILED nur wegen der alten ESRPG-Warnung „Schnellleiste
+  Index −1“ aus `WBP_AshHUD` (steht seit 16.10. in den Logs, nicht von hier).
+- Aufgabe 3 vorbereitet, ohne Editor: `Tools/sprache/` – `texte_sammeln.py` (2125 Tabellentexte, 1186 verschieden),
+  `quellen.tsv`, Übersetzungsblöcke `uebersetzung_*.tsv`, `uebersetzung_bauen.py` → `woerterbuch.csv` (1184 von 1186 mit en + de;
+  „(gut)/(meisterhaft)“, „Bauplan: …“ und „Qualität: …“ werden per Regel gebildet). Fehlt: der kaputte Name „Bauplan:“ (Bilder-Plan).
+- **Weg geändert (sicherer):** Die Ausgangstexte in den Tabellen bleiben, wie sie sind. Beide Sprachen kommen als Übersetzung über die
+  Unreal-Lokalisierung (`.po` für `en` **und** `de`; Unreal lädt auch für die Grundsprache die übersetzte Fassung, solange der
+  Ausgangstext unverändert ist). Vorteil: keine Änderung an `DT_Items`/`DT_Blueprints`, an denen andere Chats arbeiten. Nachteil:
+  Ändert jemand später einen Ausgangstext, fällt dieser eine Text auf die Quelle zurück, bis neu gesammelt wird (Regel in Aufgabe 4).
+
 ## Aufgaben
 
 ### Aufgabe 1: Render-Auflösung

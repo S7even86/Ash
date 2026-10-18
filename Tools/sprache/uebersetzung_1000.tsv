@@ -1,0 +1,96 @@
+1042	Seal Chain	=
+1043	A bronze seal rune on a braided leather cord. A faint blue-green light flows in the grooves of the old sign.	=
+1053	Legendary Bow	=
+1054	An ancient bow of unknown origin. Its arrows fly far and strike deep.	=
+1061	Ash Wood	=
+1062	The tough, pale wood of the ash tree. Does not splinter and makes good tool handles.	=
+1096	=	Der Feuerball ist einer der einfachsten und häufigsten Zauber der Voodoo-Piraten. Trotzdem wirkt er stark – nicht jeder Feind hält der Kraft des Feuers stand.
+1097	=	Ein seltsamer alter Voodoo-Zauber, der aus einer anderen Welt saftige, leckere Bananen herbeiholt. Achtung: Zu oft benutzt, gibt es Durchfall.
+1098	=	Ein seltsamer alter Voodoo-Zauber, der aus einer anderen Welt ein paar Wasserflaschen herbeiholt.
+1099	Fire Bombs are not a common spell among Voodoo Pirates, as they damage too wide an area.	Feuerbomben sind bei Voodoo-Piraten kein häufiger Zauber, weil sie eine zu große Fläche treffen.
+1100	=	Ein alter Voodoo-Zauber, mit dem du unter Wasser atmen kannst. Dauer: 60 s.
+1101	=	Der einfachste Heilzauber. Stellt nach und nach 25 % Leben wieder her. Dauer: 5 s.
+1102	=	Der gefährlichste Piraten-Voodoo. Ruft viele brennende Sternenstücke vom „Himmel“ und richtet in der Fläche unvorstellbaren Schaden an.
+1103	=	Ein seltsamer Voodoo-Zauber. Trägt den Zaubernden ein kurzes Stück nach vorn. Aber warum sollte man das wollen?
+1104	=	Ein kniffliger, seltener Voodoo-Zauber, der den Schadenswiderstand um 50 % erhöht. Dauer: 30 s.
+1105	=	Mal des Todes
+1106	=	Überleg dir gut, wie du deine letzten Sekunden auf dieser Insel verbringst.
+1107	=	Magie
+1108	=	Gibt grundlegende magische Kraft und die Fähigkeit, Zauber zu wirken.
+1109	Lets you cast level 1 spells.	Erlaubt Zauber der Stufe 1.
+1110	Requires 1 Intelligence	Braucht 1 Intelligenz
+1111	Lets you cast level 2 spells.	Erlaubt Zauber der Stufe 2.
+1112	Requires 3 Intelligence	Braucht 3 Intelligenz
+1113	Lets you cast level 3 spells.	Erlaubt Zauber der Stufe 3.
+1114	Requires 6 Intelligence	Braucht 6 Intelligenz
+1115	=	Zauberer
+1116	=	Gibt zusätzliche magische Kraft.
+1117	Adds 5 mana and 0.5 mana regeneration per second.	+5 Mana und 0,5 Manaregeneration pro Sekunde.
+1118	Requires Magic 1	Braucht Magie 1
+1119	Adds 25 mana and 1 mana regeneration per second.	+25 Mana und 1 Manaregeneration pro Sekunde.
+1120	Adds 50 mana and 3 mana regeneration per second.	+50 Mana und 3 Manaregeneration pro Sekunde.
+1121	=	Pyromant
+1122	=	Erhöht den Schaden von Feuerzaubern.
+1123	Increases fire damage by 50%.	Feuerschaden +50 %.
+1124	Requires Magic 2	Braucht Magie 2
+1125	=	Bergmann
+1126	You deal extra damage when mining.	Mehr Schaden beim Abbauen von Gestein.
+1127	Increases mining damage by 50%.	Abbauschaden +50 %.
+1128	Increases mining damage by 100%.	Abbauschaden +100 %.
+1129	Increases mining damage by 150%.	Abbauschaden +150 %.
+1130	=	Holzfäller
+1131	=	Mehr Schaden beim Fällen von Bäumen.
+1132	Increases damage to trees by 50%.	Schaden an Bäumen +50 %.
+1133	Increases damage to trees by 100%.	Schaden an Bäumen +100 %.
+1134	Increases damage to trees by 150%.	Schaden an Bäumen +150 %.
+1135	=	Shaolin-Pirat
+1136	Lets you break trees and rock with your bare hands.	Du brichst Bäume und Gestein mit bloßen Händen.
+1137	Increases damage to trees and rock by 5 points.	Schaden an Bäumen und Gestein +5.
+1138	Requires Lumberjack 3 and Miner 3	Braucht Holzfäller 3 und Bergmann 3
+1139	The Fencer	Der Fechter
+1140	Grants extra damage with melee weapons.	Mehr Schaden mit Nahkampfwaffen.
+1141	Increases melee damage by 20%.	Nahkampfschaden +20 %.
+1142	Increases melee damage by 40%.	Nahkampfschaden +40 %.
+1143	Increases melee damage by 60%.	Nahkampfschaden +60 %.
+1144	=	Schwere Hand
+1145	=	Du teilst mehr kritischen Schaden aus.
+1146	Increases critical chance by 2.5%.	Kritische Chance +2,5 %.
+1147	Increases critical chance by 5%.	Kritische Chance +5 %.
+1148	Increases critical chance by 10%.	Kritische Chance +10 %.
+1149	=	Henker
+1150	=	Du kannst mit Nahkampfwaffen umgehen!
+1151	Increases critical damage by 100%.	Kritischer Schaden +100 %.
+1152	Requires Heavy Hand 2	Braucht Schwere Hand 2
+1153	Marksman	Meisterschütze
+1154	=	Der Bogen ist eine Verlängerung deiner Hände!
+1155	Increases ranged damage by 10%.	Fernkampfschaden +10 %.
+1156	Increases ranged damage by 20%.	Fernkampfschaden +20 %.
+1157	Increases ranged damage by 30%.	Fernkampfschaden +30 %.
+1158	=	Tragen
+1159	=	Jahre des Trainings mit schweren Lasten haben dir gutgetan.
+1160	Increases max weight by 100.	Maximales Gewicht +100.
+1161	=	Packesel
+1162	=	Du hast gelernt, deine Sachen platzsparender zu packen.
+1163	Adds 6 inventory slots.	+6 Inventarplätze.
+1164	Requires Carrying	Braucht Tragen
+1165	=	Kraftprotz
+1166	Experience is the way to become a legendary fighter who is hard to kill.	Erfahrung macht dich zu einem legendären Kämpfer, der schwer zu töten ist.
+1167	Increases max health by 25.	Maximales Leben +25.
+1168	Increases max health by 50.	Maximales Leben +50.
+1169	Increases max health by 100.	Maximales Leben +100.
+1170	Underwater Breathing	Unterwasseratmung
+1171	Lets you breathe under water.	Du kannst unter Wasser atmen.
+1172	=	Stellt nach und nach 25 % Leben wieder her. Dauer: 5 s.
+1173	=	Erhöht den Schadenswiderstand um 50 %. Dauer: 30 s.
+1174	=	Blutung
+1175	Loses 5 health per second. Duration: 10 seconds.	Verliert 5 Leben pro Sekunde. Dauer: 10 Sekunden.
+1176	=	Festgehalten
+1177	=	Die Figur kann sich nicht bewegen.
+1178	Hypothermic	=
+1179	You are cold: you move slowly. Warm up at a fire, dress warmer or get under a roof.	=
+1180	Freezing	=
+1181	You are freezing to death: you lose 1 health per second until you are warmer.	=
+1182	Exhausted	=
+1183	You are overtired: 30 less stamina until you have slept.	=
+1184	Sharpened	=
+1185	Freshly sharpened blade: +10 % melee damage for the next 50 hits.	=

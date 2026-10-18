@@ -1,0 +1,1186 @@
+0	?	Ability_Corn.Name	Corn
+1	en	Ability_Corn.Description	Restores 5% health and 15% hunger. Can stack 3 times. Duration: 10 seconds.
+2	?	Ability_Beet.Name	Beet
+3	en	Ability_Beet.Description	Restores 10% health and hunger and increase melee damage by 15. Duration: 30 seconds.
+4	?	Ability_Pumpkin.Name	Pumpkin
+5	en	Ability_Pumpkin.Description	Restores 30% health and hunger and add 30% melee resistance. Duration: 60 seconds.
+6	?	Ability_Cabbage.Name	Cabbage
+7	en	Ability_Cabbage.Description	Restores 10% health and hunger and increase max health by 25. Duration: 60 seconds.
+8	?	Ability_Fireball.Name	Fireball
+9	?	Ability_Fireball.Description	Manacost: 5
+10	?	Ability_CreateFood.Name	Create Food
+11	?	Ability_CreateFood.Description	Manacost: 15
+12	?	Ability_CreateWater.Name	Create Water
+13	?	Ability_Firebomb.Name	Fire Bombs
+14	?	Ability_Firebomb.Description	Manacost: 25
+15	?	Ability_UnderwaterBreathing.Name	Underwater Breathing
+16	?	Ability_UnderwaterBreathing.Description	Manacost: 10
+17	?	Ability_Healing.Name	Healing
+18	?	Ability_Meteor.Name	Meteor
+19	?	Ability_Meteor.Description	Manacost: 50
+20	?	Ability_Teleportation.Name	Teleportation
+21	?	Ability_Teleportation.Description	Manacost: 15.
+22	?	Ability_MagicShield.Name	Magic shield
+23	?	Ability_MagicShield.Description	Manacost: 30
+24	?	EasyRPG.Attributes.Base.MaxHealth.Name	Max health
+25	en	EasyRPG.Attributes.Base.MaxHealth.Description	The amount of maximum health of the character.
+26	?	EasyRPG.Attributes.Base.HealthRegeneration.Name	Health regeneration
+27	en	EasyRPG.Attributes.Base.HealthRegeneration.Description	Regenerating the character's health points.
+28	?	EasyRPG.Attributes.Base.MaxEnergy.Name	Max energy
+29	en	EasyRPG.Attributes.Base.MaxEnergy.Description	The amount of maximum energy of the character.
+30	?	EasyRPG.Attributes.Base.EnergyRegeneration.Name	Energy regeneration
+31	en	EasyRPG.Attributes.Base.EnergyRegeneration.Description	Regenerating the character's energy points.
+32	?	EasyRPG.Attributes.Characteristics.Strength.Name	Strength
+33	en	EasyRPG.Attributes.Characteristics.Strength.Description	Affects the base damage and carried weight of the character.
+34	?	EasyRPG.Attributes.Characteristics.Agility.Name	Agility
+35	en	EasyRPG.Attributes.Characteristics.Agility.Description	Affects critical damage and base armor.
+36	?	EasyRPG.Attributes.Characteristics.Stamina.Name	Stamina
+37	en	EasyRPG.Attributes.Characteristics.Stamina.Description	Affects the stock of maximum health and health regeneration.
+38	?	EasyRPG.Attributes.Characteristics.Intelligence.Name	Intelligence
+39	en	EasyRPG.Attributes.Characteristics.Intelligence.Description	Affects the base damage to ore veins and trees when gathering resources.
+40	?	EasyRPG.Attributes.Characteristics.Luck.Name	Luck
+41	en	EasyRPG.Attributes.Characteristics.Luck.Description	Affects the chance of critical damage.
+42	?	EasyRPG.Attributes.Base.Damage.Name	Damage
+43	en	EasyRPG.Attributes.Base.Damage.Description	The base damage that the character deals.
+44	?	EasyRPG.Attributes.Base.CriticalDamage.Name	Critical damage
+45	en	EasyRPG.Attributes.Base.CriticalDamage.Description	The critical damage that the character deals.
+46	?	EasyRPG.Attributes.Base.CriticalChance.Name	Critical chance
+47	en	EasyRPG.Attributes.Base.CriticalChance.Description	Shows the chance of dealing critical damage.
+48	?	EasyRPG.Attributes.Base.MaxWeight.Name	Max weight
+49	en	EasyRPG.Attributes.Base.MaxWeight.Description	The maximum weight the character can carry.
+50	?	EasyRPG.Attributes.Base.Armor.Name	Armor
+51	en	EasyRPG.Attributes.Base.Armor.Description	The character's base armor.
+52	?	EasyRPG.Attributes.Base.WoodcuttingDamage.Name	Wood damage
+53	en	EasyRPG.Attributes.Base.WoodcuttingDamage.Description	The base damage that a character deals when chopping trees.
+54	?	EasyRPG.Attributes.Base.MiningDamage.Name	Mining damage
+55	en	EasyRPG.Attributes.Base.MiningDamage.Description	The base damage that a character deals when mining.
+56	?	EasyRPG.Attributes.Base.AttackRange.Name	Attack range
+57	?	EasyRPG.Attributes.Base.AttackRange.Description	Weapon attack range.
+58	?	EasyRPG.Attributes.Weapon.ShootingRate.Name	Shooting rate
+59	en	EasyRPG.Attributes.Weapon.ShootingRate.Description	Shooting rate for any kind of ranged weapon.
+60	?	EasyRPG.Attributes.Weapon.ShootingRange.Name	Shooting range
+61	?	EasyRPG.Attributes.Weapon.ShootingRange.Description	Ranged weapons range.
+62	?	EasyRPG.Attributes.Base.InventorySlots.Name	Inventory slots
+63	en	EasyRPG.Attributes.Base.InventorySlots.Description	Max amount slots in the inventory.
+64	?	EasyRPG.Attributes.Weapon.ExplosiveDamage.Name	Explosive damage
+65	?	EasyRPG.Attributes.Weapon.ExplosiveDamage.Description	Explosion damage.
+66	?	EasyRPG.Attributes.Weapon.ExplosiveFalloffRadius.Name	Explosive Radius
+67	en	EasyRPG.Attributes.Weapon.ExplosiveFalloffRadius.Description	The radius in which the explosion damage is dealt
+68	?	EasyRPG.Attributes.Weapon.ExplosiveInnerRadius.Name	Explosive Inner Radius
+69	en	EasyRPG.Attributes.Weapon.ExplosiveInnerRadius.Description	The radius in which the full explosion damage is dealt
+70	?	EasyRPG.Attributes.Base.MaxMana.Name	Max mana
+71	en	EasyRPG.Attributes.Base.MaxMana.Description	The amount of maximum mana of the character.
+72	?	EasyRPG.Attributes.Base.ManaRegeneration.Name	Mana regeneration
+73	en	EasyRPG.Attributes.Base.ManaRegeneration.Description	Regenerating the character's mana points.
+74	?	EasyRPG.Attributes.Base.Level.Name	Initial level
+75	?	EasyRPG.Attributes.Base.Level.Description	Initial character level.
+76	?	EasyRPG.Attributes.Base.ExtraLevel.Name	Extra level
+77	en	EasyRPG.Attributes.Base.ExtraLevel.Description	Difference between initial and current level of the character.
+78	?	EasyRPG.Attributes.DamageSystem.Damage.Overall.Name	Bonus Damage (Overall)
+79	?	EasyRPG.Attributes.DamageSystem.Damage.Overall%.Name	Bonus Damage % (Overall)
+80	?	EasyRPG.Attributes.DamageSystem.Damage.Melee.Name	Bonus Damage (Melee)
+81	?	EasyRPG.Attributes.DamageSystem.Damage.Melee%.Name	Bonus Damage % (Melee)
+82	?	EasyRPG.Attributes.DamageSystem.Damage.Ranged.Name	Bonus Damage (Ranged)
+83	?	EasyRPG.Attributes.DamageSystem.Damage.Ranged%.Name	Bonus Damage % (Ranged)
+84	?	EasyRPG.Attributes.DamageSystem.Damage.Fire.Name	Bonus Damage (Fire)
+85	?	EasyRPG.Attributes.DamageSystem.Damage.Fire%.Name	Bonus Damage % (Fire)
+86	?	EasyRPG.Attributes.DamageSystem.Damage.Explosion.Name	Bonus Damage (Explosion)
+87	?	EasyRPG.Attributes.DamageSystem.Damage.Explosion%.Name	Bonus Damage % (Explosion)
+88	?	EasyRPG.Attributes.DamageSystem.Resistance.Overall.Name	Bonus Resistance (Overall)
+89	?	EasyRPG.Attributes.DamageSystem.Resistance.Overall%.Name	Bonus Resistance % (Overall)
+90	?	EasyRPG.Attributes.DamageSystem.Resistance.Melee.Name	Bonus Resistance (Melee)
+91	?	EasyRPG.Attributes.DamageSystem.Resistance.Melee%.Name	Bonus Resistance % (Melee)
+92	?	EasyRPG.Attributes.DamageSystem.Resistance.Ranged.Name	Bonus Resistance (Ranged)
+93	?	EasyRPG.Attributes.DamageSystem.Resistance.Ranged%.Name	Bonus Resistance % (Ranged)
+94	?	EasyRPG.Attributes.DamageSystem.Resistance.Fire.Name	Bonus Resistance (Fire)
+95	?	EasyRPG.Attributes.DamageSystem.Resistance.Fire%.Name	Bonus Resistance % (Fire)
+96	?	EasyRPG.Attributes.DamageSystem.Resistance.Explosion.Name	Bonus Resistance (Explosion)
+97	?	EasyRPG.Attributes.DamageSystem.Resistance.Explosion%.Name	Bonus Resistance % (Explosion)
+98	?	Ash.Attributes.Insulation.Name	Isolation
+99	de	Ash.Attributes.Insulation.Description	Schutz vor Kälte durch die getragene Kleidung.
+100	?	Ash.Attributes.HeatResist.Name	Hitzeschutz
+101	de	Ash.Attributes.HeatResist.Description	Schutz vor Hitze durch die getragene Kleidung.
+102	?	Character_Totem.Name	Flagge
+103	de	Character_Totem.Description	Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.
+104	?	Character_Campfire.Name	Campfire
+105	en	Character_Campfire.Description	Perfect for cooking meat, staying warm, and providing light.
+106	?	Character_Workbench.Name	Workbench
+107	en	Character_Workbench.Description	Place materials along with blueprints in this to create certain advanced forged items.
+108	?	Workbench_AlchemicalCauldron.Name	Alchemical Cauldron
+109	en	Workbench_AlchemicalCauldron.Description	Massive cauldron that can be used to create various drinks.
+110	?	Workbench_PressBarrel.Name	Press Barrel
+111	en	Workbench_PressBarrel.Description	Used to create a herbal base.
+112	?	Workbench_Millstone.Name	Millstone
+113	en	Workbench_Millstone.Description	This simple stone contraption can be used to grind resources into new substances.
+114	?	Character_Mortar.Name	Mortar
+115	en	Character_Mortar.Description	This advanced stone contraption can be used to grind resources into new substances.
+116	?	Character_Furnace.Name	Furnace
+117	en	Character_Furnace.Description	Requires wood, palm leafs and etc, to activate. Put unrefined resources into this one to refine them.
+118	?	Workbench_ResearchTable.Name	Research Table
+119	en	Workbench_ResearchTable.Description	This table can be used to create scrolls and books.
+120	?	Workbench_Fridge.Name	Fridge
+121	en	Workbench_Fridge.Description	Requires canning salt to run. Keeps perishables from spoiling for a long time.
+122	?	Workbench_CompostBin.Name	Compost Bin
+123	en	Workbench_CompostBin.Description	A large bin for increasing the rate of food decay.
+124	?	Workbench_Dummy.Name	Dummy
+125	en	Workbench_Dummy.Description	Used for training and weapon damage testing.
+126	?	Character_Chest.Name	Simple Chest
+127	en	Character_Chest.Description	A small chest to store goods in.
+128	?	Workbench_StorageChest.Name	Metal Chest
+129	en	Workbench_StorageChest.Description	Big and reliable metal chest to store goods in.
+130	?	Workbench_Bed.Name	Bed
+131	en	Workbench_Bed.Description	This bed may not make the most comfortable, but this one acts as a respawn point for you.
+132	?	Character_Door.Name	Wooden Door
+133	en	Character_Door.Description	A stable wooden door that provides entrance to structures. Can be locked for security.
+134	?	Workbench_Reinforced_Door.Name	Reinforced Door
+135	en	Workbench_Reinforced_Door.Description	A reinforced wooden door that provides entrance to structures. Can be locked for security.
+136	?	Character_Window.Name	Wooden Window
+137	?	Character_Window.Description	Simple wooden window bars.
+138	?	Well_WaterJar.Name	Water Jar
+139	en	Well_WaterJar.Description	Jar with water. Used in alchemy.
+140	?	Modular_Foundation.Name	Foundation
+141	en	Modular_Foundation.Description	A foundation is required to build structures. This one is made from sturdy wood.
+142	?	Modular_Triangle_Foundation.Name	Triagle Foundation
+143	en	Modular_Triangle_Foundation.Description	Required to build structures in an area. Triangle shaped.
+144	?	Modular_Ramp.Name	Ramp
+145	en	Modular_Ramp.Description	An inclined wooden ramp for travelling up or down.
+146	?	Modular_Ceiling.Name	Ceiling
+147	en	Modular_Ceiling.Description	A stable wooden ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.
+148	?	Modular_Triangle_Ceiling.Name	Triangle Ceiling
+149	en	Modular_Triangle_Ceiling.Description	A stable triangle wooden ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.
+150	?	Modular_Wall.Name	Wall
+151	en	Modular_Wall.Description	A sturdy wooden wall that insulates the inside from the outside, separates rooms, and provides structural integrity.
+152	?	Modular_Doorframe.Name	Doorframe
+153	en	Modular_Doorframe.Description	A wooden wall that provides entrance to a structure.
+154	?	Modular_Windowframe.Name	Windowframe
+155	en	Modular_Windowframe.Description	A wooden wall with a hole for a window.
+156	?	Modular_Fence.Name	Fence
+157	en	Modular_Fence.Description	A wooden fence. A low but strong one.
+158	?	Modular_Stairs.Name	Stairs
+159	en	Modular_Stairs.Description	Wooden stairs for traveling up or down levels.
+160	?	Modular_Sloped_Wall_Left.Name	Sloped Wall Left
+161	en	Modular_Sloped_Wall_Left.Description	A sturdy wooden sloped wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.
+162	?	Modular_Sloped_Wall_Right.Name	Sloped Wall Right
+163	?	Modular_Top_Triangle_Wall.Name	Top Triangle Wall
+164	en	Modular_Top_Triangle_Wall.Description	A sturdy wooden top triangle wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.
+165	?	Modular_Roof.Name	Roof
+166	en	Modular_Roof.Description	An inclined roof, made from wood and palm leafs.
+167	?	Modular_Half_Roof.Name	Half Roof
+168	en	Modular_Half_Roof.Description	A half inclined roof, made from wood and palm leafs.
+169	?	Campfire_CookedMeat.Name	Cooked Meat
+170	en	Campfire_CookedMeat.Description	Sates your hunger and provides health while being digested.
+171	?	Modular_Stone_Foundation.Name	Stone Foundation
+172	en	Modular_Stone_Foundation.Description	A foundation is required to build structures in an area. This one is made from brick-and-mortar.
+173	?	Modular_Stone_Triangle_Foundation.Name	Triagle Stone Foundation
+174	?	Modular_Stone_Ramp.Name	Stone Ramp
+175	en	Modular_Stone_Ramp.Description	An inclined stone ramp for travelling up or down.
+176	?	Modular_Stone_Ceiling.Name	Stone Ceiling
+177	en	Modular_Stone_Ceiling.Description	A stable stone ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.
+178	?	Modular_Stone_Triangle_Ceiling.Name	Triangle Stone Ceiling
+179	en	Modular_Stone_Triangle_Ceiling.Description	A stable triangle stone ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.
+180	?	Modular_Stone_Wall.Name	Stone Wall
+181	en	Modular_Stone_Wall.Description	A stone wall that insulates the inside from the outside, separates rooms, and provides structural integrity.
+182	?	Modular_Stone_Doorframe.Name	Stone Doorframe
+183	en	Modular_Stone_Doorframe.Description	A stone wall that provides entrance to a structure.
+184	?	Modular_Stone_Windowframe.Name	Stone Windowframe
+185	en	Modular_Stone_Windowframe.Description	A stone wall with a hole for a window.
+186	?	Modular_Stone_Fence.Name	Stone Fence
+187	en	Modular_Stone_Fence.Description	A stone fence. A low but strong one.
+188	?	Modular_Stone_Stairs.Name	Stone Stairs
+189	en	Modular_Stone_Stairs.Description	Stone stairs for traveling up or down levels.
+190	?	Modular_Stone_Sloped_Wall_Left.Name	Stone Sloped Wall Left
+191	en	Modular_Stone_Sloped_Wall_Left.Description	A sturdy stone sloped wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.
+192	?	Modular_Stone_Sloped_Wall_Right.Name	Stone Sloped Wall Right
+193	?	Modular_Stone_Top_Triangle_Wall.Name	Stone Top Triangle Wall
+194	en	Modular_Stone_Top_Triangle_Wall.Description	A sturdy stone top triangle wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.
+195	?	Modular_Stone_Roof.Name	Stone Roof
+196	en	Modular_Stone_Roof.Description	An inclined roof, made from wood planks.
+197	?	Modular_Stone_Half_Roof.Name	Stone Half Roof
+198	en	Modular_Stone_Half_Roof.Description	A half inclined roof, made from wood planks.
+199	?	Workbench_MetalDoorLock.Name	Metal Door Lock
+200	en	Workbench_MetalDoorLock.Description	Restricts access to the door for not authorized players. Better than a simple lock.
+201	?	Mortar_Sulfur.Name	Sulfur
+202	?	Mortar_Sulfur.Description	Sulfur. Inedible.
+203	?	Mortal_Powder.Name	Powder
+204	en	Mortal_Powder.Description	Necessary for any firearm or explosive.
+205	?	Mortar_ShreddedRedFlowers.Name	Shredded Red Flowers
+206	en	Mortar_ShreddedRedFlowers.Description	Used in alchemy.
+207	?	Mortar_ShreddedBlueFlowers.Name	Shredded Blue Flowers
+208	?	Furnace_IronIngot.Name	Iron Ingot
+209	en	Furnace_IronIngot.Description	Created by refining metal ore in a furnace.
+210	?	Character_StoneShovel.Name	Stone Shovel
+211	en	Character_StoneShovel.Description	Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.
+212	?	Equipment_BigClub.Name	Huge Club
+213	en	Equipment_BigClub.Description	A heavy two-handed piece of wood. Use it! If that fails, run away!
+214	?	Mortar_CanningSalt.Name	Canning Salt
+215	en	Mortar_CanningSalt.Description	Refined salt. Used for canning food.
+216	?	AlchemicalCauldron_Fuel_1.Name	Fuel (Banana)
+217	en	AlchemicalCauldron_Fuel_1.Description	The best fuel you could find.
+218	?	AlchemicalCauldron_Fuel_2.Name	Fuel (Meat)
+219	?	AlchemicalCauldron_Fuel_3.Name	Fuel (Coconut)
+220	?	Furnace_Glass.Name	Glass
+221	en	Furnace_Glass.Description	Transparent. A product of sand melting in a furnace. Used in crafting.
+222	?	AlchemicalCauldron_RedDrink.Name	Red Drink
+223	en	AlchemicalCauldron_RedDrink.Description	A drink made from red flowers. Restores health.
+224	?	AlchemicalCauldron_BlueDrink.Name	Blue Drink
+225	en	AlchemicalCauldron_BlueDrink.Description	A drink made from blue flowers. Restores stamina.
+226	?	Workbench_Cloth.Name	Cloth
+227	en	Workbench_Cloth.Description	Handmade cloth. Used in crafting.
+228	?	Workbench_Planks.Name	Planks
+229	en	Workbench_Planks.Description	Very valuable building resource. This one is made of wood.
+230	?	AlchemicalCauldron_Fertilizer.Name	Fertilizer
+231	en	AlchemicalCauldron_Fertilizer.Description	Organic fertilizer. Used to fertilize crop plots that the plants were able to grow.
+232	?	Workbench_Jar.Name	Jar
+233	?	Workbench_Jar.Description	Simple jar.
+234	?	Mortar_StarfishFractions.Name	Starfish Fractions
+235	en	Mortar_StarfishFractions.Description	Shredded starfish. Used in alchemy.
+236	en	ResearchTable_Scrollofknowledge.Name	Scroll of Knowledge
+237	en	ResearchTable_Scrollofknowledge.Description	This one contains ancient knowledge. Using the scroll gives 100 experience.
+238	en	ResearchTable_Bookofknowledge.Name	Book of Knowledge
+239	en	ResearchTable_Bookofknowledge.Description	This one contains ancient knowledge. Using the book gives 500 experience.
+240	?	Character_Mallet.Name	Mallet
+241	en	Character_Mallet.Description	Sturdy wooden mallet. Used for repairing and improving buildings.
+242	?	Character_StoneHatchet.Name	Stone Hatchet
+243	en	Character_StoneHatchet.Description	A sharp stone hatchet for harvesting wood from trees.
+244	?	Workbench_MetalHatchet.Name	Metal Hatchet
+245	en	Workbench_MetalHatchet.Description	A sharp metal hatchet for harvesting wood from trees.
+246	?	Character_StonePickaxe.Name	Stone Pickaxe
+247	en	Character_StonePickaxe.Description	A large stone pickaxe for harvesting stone, flint, ore and etc.
+248	?	Workbench_MetalPickaxe.Name	Metal Pickaxe
+249	en	Workbench_MetalPickaxe.Description	A large metal pickaxe for harvesting stone, flint, ore and etc.
+250	?	Workbench_Shovel.Name	Shovel
+251	en	Workbench_Shovel.Description	Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.
+252	?	Workbench_Sword.Name	Sword
+253	en	Workbench_Sword.Description	Curved metal sword. The undisputed ruler of short-range combat.
+254	?	Workbench_Piston.Name	Piston
+255	en	Workbench_Piston.Description	Part of a complex mechanism.
+256	?	Workbench_MetalLock.Name	Metal Lock
+257	en	Workbench_MetalLock.Description	An important part of the metal chest.
+258	?	Character_SimpleDoorLock.Name	Simple Door Lock
+259	en	Character_SimpleDoorLock.Description	Only for personal use. For interaction you need to craft a key. Be careful not to lose the key or craft the new one!
+260	?	Character_WoodenClub.Name	Wooden Club
+261	?	Character_WoodenClub.Description	Simple wooden club.
+262	?	Workbench_LockPick.Name	Lockpick
+263	en	Workbench_LockPick.Description	Lockpicks are tools used to open locks.
+264	?	Character_SharpStone.Name	Sharp Stone
+265	en	Character_SharpStone.Description	A sharp stone for harvesting resources.
+266	?	Character_BuildingPlan.Name	Building Plan
+267	en	Character_BuildingPlan.Description	The building plan is used to build twig tier structures.
+268	?	Equipment_Pants.Name	Pants
+269	en	Equipment_Pants.Description	When you don't know what's around the next corner, a comfortable pair of pants is probably a good idea.
+270	?	Equipment_Head.Name	Hat
+271	en	Equipment_Head.Description	This hat is perfect, but your hair is perfect too. Decisions, decisions...
+272	?	Equipment_Hands.Name	Gloves
+273	en	Equipment_Hands.Description	Hands that do dark deed need gloves to match.
+274	?	Equipment_Feet.Name	Boots
+275	en	Equipment_Feet.Description	You feel very brave when wearing these boots. Maybe it's the two-inch lifts.
+276	?	Equipment_Body.Name	Jacket
+277	en	Equipment_Body.Description	You didn't say 'best-dressed bucaneer', but if people want to say it about you, let them.
+278	?	Character_BrokenShovel.Name	Broken Shovel
+279	en	Character_BrokenShovel.Description	Broken shovel. Not suitable for digging. Can be used as a simple weapon.
+280	?	Character_WoodenSpear.Name	Wooden Spear
+281	en	Character_WoodenSpear.Description	Simple wooden spear. An easily made melee weapon.
+282	?	Workbench_MetalSpear.Name	Metal Spear
+283	en	Workbench_MetalSpear.Description	A powerful spear tipped with metal.
+284	?	Character_Key.Name	Key
+285	en	Character_Key.Description	This one could open and close the door lock. If you lose it, you lose access to door.
+286	?	Equipment_MetalJacket.Name	Metal Jacket
+287	en	Equipment_MetalJacket.Description	Fastened tight against the cold sea air, this armor is practical and reliable.
+288	?	Equipment_GoldJacket.Name	Gold Jacket
+289	en	Equipment_GoldJacket.Description	Boasts nearly as many features as the boasting you'll be doing to your lesser garbed crewmates.
+290	?	Equipment_LightLeatherBoots.Name	Light Leather Boots
+291	en	Equipment_LightLeatherBoots.Description	These boots generally keep mud and sand out, for pirates with precious toes.
+292	?	Equipment_DarkLeatherBoots.Name	Dark Leather Boots
+293	en	Equipment_DarkLeatherBoots.Description	Planning a trip to the Wilds? Then you'll need these sturdy boots to survive its razor sharp rocks.
+294	?	Equipment_LeatherShoes.Name	Leather Shoes
+295	en	Equipment_LeatherShoes.Description	For those that like to feel the deck beneath their feet and the sand between their toes.
+296	?	Equipment_Slippers.Name	Slippers
+297	en	Equipment_Slippers.Description	Not the best ones for your feet. But it is convenient to run in this.
+298	?	Equipment_RopeShoes.Name	Rope Shoes
+299	?	Equipment_LightLeatherGloves.Name	Light Leather Gloves
+300	en	Equipment_LightLeatherGloves.Description	Getting your hands dirty is for dishonourable types, so wear these gloves and sniff your innocence.
+301	?	Equipment_DarkLeatherGloves.Name	Dark Leather Gloves
+302	en	Equipment_DarkLeatherGloves.Description	These gloves look like they've swiped a few treasures before.
+303	?	Equipment_RopeGloves.Name	Rope Gloves
+304	en	Equipment_RopeGloves.Description	Years of not-so-honest hard work has worn away these once pristine gloves.
+305	?	Equipment_BlueHat.Name	Blue Hat
+306	en	Equipment_BlueHat.Description	A neat hat, fashionable and yet reserved, for pirates who know what they want.
+307	?	Equipment_MetalHat.Name	Metal Hat
+308	en	Equipment_MetalHat.Description	This one is as stylish as your effortless kills. Plus, it keeps blood off your hair.
+309	?	Equipment_GoldHat.Name	Gold Hat
+310	en	Equipment_GoldHat.Description	High-quality headwear and the best protection for your head. But at what cost?
+311	?	Equipment_RareHat.Name	Captain Hat
+312	en	Equipment_RareHat.Description	Leather, gold and skillful hands - all that is needed to create the best hat in the world!
+313	?	Equipment_WoodenHat.Name	Wooden Hat
+314	en	Equipment_WoodenHat.Description	Not too trendy hat. But head protection is more important, isn't it?
+315	?	Equipment_LightLeatherPants.Name	Light Leather Pants
+316	en	Equipment_LightLeatherPants.Description	Their plain simplicity creates a subtle air of mystery. Also hides the dirt really well too.
+317	?	Equipment_DarkLeatherPants.Name	Dark Leather Pants
+318	en	Equipment_DarkLeatherPants.Description	Even your trousers have gold metal plates... you know what, never mind.
+319	?	Equipment_RopePants.Name	Rope Pants
+320	en	Equipment_RopePants.Description	These pants are an indicator of carelessness and laziness. But they look stylish.
+321	?	Equipment_RoughIronSword.Name	Rough Iron Sword
+322	en	Equipment_RoughIronSword.Description	A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies.
+323	?	Equipment_ElegantCutlass.Name	Elegant Cutlass
+324	en	Equipment_ElegantCutlass.Description	An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana).
+325	?	Equipment_Rapier.Name	Rapier
+326	en	Equipment_Rapier.Description	Rapier. The undisputed ruler of short-range combat.
+327	?	Campfire_CookedCrabMeat.Name	Cooked Crab Meat
+328	?	Campfire_BurnedMeat.Name	Burned Meat
+329	?	Campfire_BurnedMeat.Description	Crispy crust. Inedible.
+330	?	Campfire_BurnedCrabMeat.Name	Burned Crab Meat
+331	?	Furnace_GoldPlateIngot.Name	Gold Ingot
+332	en	Furnace_GoldPlateIngot.Description	Created by refining gold ore and gold items in a furnace.
+333	?	Quest_BoneDust.Name	Bone Dust
+334	en	Quest_BoneDust.Description	Bone powder. It looks ominous. Quest item.
+335	?	Quest_BoneMechanism.Name	Bone Mechanism
+336	en	Quest_BoneMechanism.Description	A magical mechanism made of gold, metal, and bone dust. Quest item.
+337	?	Quest_StarfishNecklace.Name	Starfish Necklace
+338	en	Quest_StarfishNecklace.Description	It looks very festive and a little bit gaudy. Quest item.
+339	en	Quest_BoneMechanism_Blueprint.Description	Research this item to obtain a new recipe. Quest item.
+340	?	Ranged_Pistol.Name	Sailor Pistol
+341	en	Ranged_Pistol.Description	Comes with a guarantee that you will not find a more unremarkable looking pistol than this.
+342	?	Ranged_Pistol_Gold.Name	Gold Pistol
+343	en	Ranged_Pistol_Gold.Description	Does it work? We're not sure, but just look at that wonderful gold pistol.
+344	?	Ranged_Blunderbuss.Name	Sailor Blunderbuss
+345	en	Ranged_Blunderbuss.Description	Sometimes the only way to restore order is with an impeccably delivered dose of shot.
+346	?	Ranged_Rifle.Name	Long Rifle
+347	en	Ranged_Rifle.Description	Do your duty and don't use this, as there is no honor in fighting from range.
+348	?	Ammo_Pistol.Name	Pistol Ammo
+349	en	Ammo_Pistol.Description	Small round death balls. Used as ammunition for pistols.
+350	?	Ammo_Blunderbuss.Name	Blunderbuss Ammo
+351	en	Ammo_Blunderbuss.Description	Small round death balls. Used as ammunition for blunderbuss.
+352	?	Ammo_Rifle.Name	Rifle Ammo
+353	en	Ammo_Rifle.Description	Small round death balls. Used as ammunition for rifle.
+354	?	Weapon_Metal_Axe.Name	Metal Axe
+355	en	Weapon_Metal_Axe.Description	Reliable and very heavy metal boarding axe.
+356	?	Weapon_Metal_Hammer.Name	Metal Hammer
+357	en	Weapon_Metal_Hammer.Description	Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.
+358	?	Weapon_Metal_Polearm.Name	Metal Polearm
+359	en	Weapon_Metal_Polearm.Description	A dangerous and sharp weapon. A rarity in the hands of a pirate.
+360	?	Weapon_Starfish_Axe.Name	Starfish Axe
+361	en	Weapon_Starfish_Axe.Description	A dangerous and makeshift weapon made of wood, cloth and starfish.
+362	?	Weapon_Bone_Hammer.Name	Bone Hammer
+363	en	Weapon_Bone_Hammer.Description	Sometimes you can use someone's skull and a rotten stick to defend against enemies.
+364	?	Weapon_Bone_Polearm.Name	Bone Polearm
+365	en	Weapon_Bone_Polearm.Description	It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.
+366	?	RepairKit_Light.Name	Simple Repair Kit
+367	en	RepairKit_Light.Description	Drag and drop onto a broken item to repair it.
+368	?	RepairKitAdvanced.Name	Advanced Repair Kit
+369	?	Ammo_AssaultRifle.Name	Assault Rifle Mag
+370	en	Ammo_AssaultRifle.Description	Assault rifle gold mag with bullets.
+371	?	Weapon_AssaultRifle.Name	Assault Rifle
+372	?	Weapon_AssaultRifle.Description	High powered automatic hand-made rifle.
+373	?	Weapon_Torch.Name	Torch
+374	en	Weapon_Torch.Description	Your best friend in the dark. Handmade one. Provides light.
+375	?	Weapon_GoldBlunderbuss.Name	Gold Blunderbuss
+376	?	Weapon_GrenadeLauncher.Name	Grenade Launcher
+377	en	Weapon_GrenadeLauncher.Description	Handmade Grenade Launcher that can shoot grenade and can enable on-impact explosions.
+378	?	Ammo_GrenadeLauncher.Name	Grenade
+379	en	Ammo_GrenadeLauncher.Description	A deadly little thing filled with explosives.
+380	?	Ammo_Bolt.Name	Bolt
+381	en	Ammo_Bolt.Description	A basic bolt with a metal arrowhead. If it doesn't break, you can recover your ammo.
+382	?	Weapon_Crossbow.Name	Heavy Crossbow
+383	en	Weapon_Crossbow.Description	Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.
+384	?	Weapon_Crossbow_002.Name	Bone Crossbow
+385	en	Weapon_Crossbow_002.Description	Light bone Crossbow. Can be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.
+386	?	Weapon_Bow.Name	Bow
+387	en	Weapon_Bow.Description	Masters of the bow often is more dangerous than a man with a rifle.
+388	?	Ammo_Arrow.Name	Flint Arrow
+389	en	Ammo_Arrow.Description	A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.
+390	en	Building_Decoration_Picture_001.Description	Used to decorate your house.
+391	?	Building_Decoration_Wall_Torch.Name	Wall Torch
+392	en	Building_Decoration_Wall_Torch.Description	A torch on a wood connector that lights the immediate area. Must be placed on a wall.
+393	?	Building_Decoration_Standing_Torch.Name	Standing Torch
+394	en	Building_Decoration_Standing_Torch.Description	A torch on a small piece of wood that lights the immediate area.
+395	en	Building_Decoration_Table_001.Description	Sturdy wooden table. Used to decorate your house.
+396	?	Building_Decoration_Table_002.Name	Small Wooden Table
+397	?	Building_Decoration_Table_003.Name	Covered Wooden Table
+398	?	Building_Decoration_Table_004.Name	Festive table
+399	?	Building_Decoration_Stool_001.Name	Simple Stool
+400	en	Building_Decoration_Stool_001.Description	Sturdy wooden stool. Used to decorate your house.
+401	?	Building_Decoration_Stool_002.Name	Decorated Stool
+402	?	Building_Decoration_Stool_003.Name	Sturdy Stool
+403	?	Building_Decoration_Carpet_001.Name	Red Carpet
+404	en	Building_Decoration_Carpet_001.Description	Soft and pleasant to the touch. Used to decorate your house.
+405	?	Building_Decoration_Carpet_002.Name	Patterned Carpet
+406	?	Building_Decoration_Carpet_003.Name	Old Carpet
+407	?	Building_Decoration_Carpet_004.Name	Outlandish Carpet
+408	?	Building_Decoration_Carpet_005.Name	Round Old Carpet
+409	?	Building_Decoration_Carpet_006.Name	Round Exquisite Carpet
+410	?	Building_Decoration_Carpet_007.Name	Small Carpet
+411	?	Building_Decoration_Pot_001.Name	Big Pot
+412	en	Building_Decoration_Pot_001.Description	A pot of flowers. The best way to decorate your house!
+413	?	Building_Decoration_Pot_002.Name	Red Flower Pot
+414	?	Building_Decoration_Pot_003.Name	Blue Flower Pot
+415	?	Building_Decoration_Shelf_001.Name	Pirate's Shelf
+416	?	Building_Decoration_Shelf_002.Name	Mage's Shelf
+417	?	Building_Decoration_Aqua_001.Name	Aquarium
+418	en	Building_Decoration_Aqua_001.Description	A real aquarium! Fish, sea plants, a couple of stones and many liters of water!
+419	?	Building_Decoration_ShovelStand.Name	Shovel Stand
+420	en	Building_Decoration_ShovelStand.Description	Trophy shovel with skulls of very evil skeletons! Can only be placed on the ground.
+421	?	Equipment_Backpack_Bag.Name	Cloth Bag
+422	en	Equipment_Backpack_Bag.Description	Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.
+423	?	Equipment_Backpack_Backpack.Name	Backpack
+424	en	Equipment_Backpack_Backpack.Description	A sturdy and heavy backpack made from an old chest that had been lying on the seabed for a couple of centuries.
+425	?	Building_Farming_CropPlot_Small.Name	Small Crop Plot
+426	en	Building_Farming_CropPlot_Small.Description	A small garden plot, with a fence to keep out vermin.
+427	?	Building_Farming_CropPlot_Medium.Name	Medium Crop Plot
+428	en	Building_Farming_CropPlot_Medium.Description	A medium garden plot, with a fence to keep out vermin.
+429	?	Building_Farming_CropPlot_Large.Name	Large Crop Plot
+430	en	Building_Farming_CropPlot_Large.Description	A large garden plot, with a fence to keep out vermin.
+431	?	Building_Mannequin.Name	Mannequin
+432	en	Building_Mannequin.Description	A wooden mannequin for clothes. Are you not planning to open a store? Hm?
+433	en	Usable_WateringCan.Name	Watering Can
+434	en	Usable_WateringCan.Description	A watering can. You can use it to water your plant pots.
+435	?	Equipment_MagicHat_1.Name	Blue Magic Hat
+436	en	Equipment_MagicHat_1.Description	You are the Voodoo Pirate. But you have a hat like the most unsightly master of the mystic arts!
+437	?	Equipment_MagicHat_2.Name	Brown Magic Hat
+438	?	WaterStorage_WaterJar.Name	Fresh Water
+439	en	WaterStorage_WaterJar.Description	Fresh rainwater. Contains some dust and salt. But it's better than drinking water from the ocean, right?
+440	?	Building_SpikedWall.Name	Spiked Wall
+441	en	Building_SpikedWall.Description	This thing can be built in an open field or used as a barricade around the base.
+442	?	Building_SpikedWall_Fortified.Name	Fortified Spiked Wall
+443	en	Building_SpikedWall_Fortified.Description	Fortified wooden wall. Careful, its sharp spikes cause damage.
+444	?	Building_SpikedWall_Gate.Name	Spiked Gate
+445	en	Building_SpikedWall_Gate.Description	The usual wooden gates.
+446	?	Building_WaterStorage.Name	Water Storage
+447	en	Building_WaterStorage.Description	It is used for automatic creation of water bottles.
+448	?	Component_ShreddedCorn.Name	Shredded Corn
+449	en	Component_ShreddedCorn.Description	Shredded corn. Perfect food for chickens.
+450	?	Building_Farming_ChickenCoop.Name	Chicken Coop
+451	en	Building_Farming_ChickenCoop.Description	Wooden Сhicken Сoop. This is where the eggs are turned into chickens.
+452	?	Building_Farming_ChickenFeeder.Name	Chicken Feeder
+453	en	Building_Farming_ChickenFeeder.Description	A feeder that is used to feed the chickens. For feed, it is best to use shredded corn, which is made in a mortar and pestle.
+454	?	Building_Farming_PigCoop.Name	Pig Coop
+455	en	Building_Farming_PigCoop.Description	A place where two pigs make three pigs! No, this is not a place for cloning!
+456	?	Building_Farming_PigFeeder.Name	Pig Feeder
+457	en	Building_Farming_PigFeeder.Description	Put some food in here to feed the pig. Pigs eat Beet.
+458	?	Building_Farming_Fence_Large_001.Name	Large Fence
+459	en	Building_Farming_Fence_Large_001.Description	A regular wooden fence.
+460	?	Building_Farming_Fence_Short_001.Name	Short Fence
+461	?	Building_Farming_Fence_Gate_001.Name	Simple Fence Gate
+462	en	Building_Farming_Fence_Gate_001.Description	A regular low wooden gate.
+463	?	Building_Farming_Fence_Gate_002.Name	Decorated Fence Gate
+464	en	Building_Farming_Fence_Gate_002.Description	A regular low decorated wooden gate.
+465	?	Building_Farming_MudPile.Name	Mud Pile
+466	en	Building_Farming_MudPile.Description	Pigs' favorite place to be. Make your pigs happy!
+467	?	Usable_FishingRod.Name	Fishing Rod
+468	en	Usable_FishingRod.Description	Wooden rod. Use to catch fish. Don't forget to dig up worms!
+469	?	Usable_CookedFish_1.Name	Cooked Blue Fish
+470	?	Usable_CookedFish_2.Name	Cooked Orange Fish
+471	?	Usable_CookedFish_3.Name	Cooked Cyan Fish
+472	?	Usable_CookedFish_4.Name	Cooked Striped Fish
+473	?	Weapon_Bomb.Name	Throwing Bomb
+474	en	Weapon_Bomb.Description	Bomb.. Bomb never changes. The best gift for your enemy!
+475	?	Weapon_Bomb_Contact.Name	Throwing Contact Bomb
+476	en	Weapon_Bomb_Contact.Description	Throwing contact bomb! Your new best friend! Where it fell, it exploded! Isn't that cool?
+477	?	Weapon_Bomb_Remote.Name	Remote Bomb
+478	en	Weapon_Bomb_Remote.Description	A leather bag with two bottles of explosive herbal concentrate and colored ropes. Use with the detonator!
+479	?	Weapon_ThrowingBlade.Name	Throwing Blade
+480	en	Weapon_ThrowingBlade.Description	The taverns tell that the first such blade was brought from somewhere far away, from a land of high green mountains.
+481	?	Tool_Detonator.Name	Detonator
+482	en	Tool_Detonator.Description	High-tech device. Must be some kind of voodoo. Or is it? Use it with the Remote Bomb and give your enemies a feast!
+483	?	Building_Trap.Name	Metal Trap
+484	en	Building_Trap.Description	Metal trap. It's a great trap if you hide it in thick grass!
+485	?	Building_Trap_Mine.Name	Land Mine
+486	en	Building_Trap_Mine.Description	A mine! Place on the ground or in tall grass and wait for your victim!
+487	?	AlchemicalCauldron_HerbalDrink.Name	Herbal Drink
+488	en	AlchemicalCauldron_HerbalDrink.Description	A warming drink made from forest herbs. Restores health and quenches thirst.
+489	?	AlchemicalCauldron_FHerbalDrink.Name	Fortified Herbal Drink
+490	en	AlchemicalCauldron_FHerbalDrink.Description	A richer blend of herbs. Restores even more health and thirst.
+491	?	AlchemicalCauldron_DistilledEssence.Name	Distilled Essence
+492	en	AlchemicalCauldron_DistilledEssence.Description	A purified herbal concentrate. Highly reactive - used with caution in alchemy.
+493	?	PressBarrel_HerbalBase.Name	Herbal Base
+494	en	PressBarrel_HerbalBase.Description	A fermented mix of palm leaves and plant fiber. Used as a base in alchemy.
+495	?	AlchemicalCauldron_SeaDrink.Name	Sea Drink
+496	en	AlchemicalCauldron_SeaDrink.Description	Bitter-tasting drink. The best one for any occasion!
+497	?	Ash_Recipe_Knife.Name	Messer
+498	de	Ash_Recipe_Knife.Description	Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.
+499	?	Ash_Recipe_Bandage.Name	Verband
+500	de	Ash_Recipe_Bandage.Description	Leinenstreifen mit Schafgarbe. Stillt Blutungen.
+501	?	Ash_Recipe_Bedroll.Name	Schlafrolle
+502	de	Ash_Recipe_Bedroll.Description	Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod.
+503	?	Ash_Recipe_Linen.Name	Leinen
+504	de	Ash_Recipe_Linen.Description	Grob gewebtes Leinen aus Pflanzenfasern.
+505	?	Ash_Recipe_Linen_Body.Name	Leinenhemd
+506	de	Ash_Recipe_Linen_Body.Description	Einfaches Hemd aus Leinen. Luftig und kaum wärmend.
+507	?	Ash_Recipe_Linen_Legs.Name	Leinenhose
+508	de	Ash_Recipe_Linen_Legs.Description	Einfache Hose aus Leinen. Luftig und kaum wärmend.
+509	?	Ash_Recipe_Wool_Body.Name	Wollwams
+510	de	Ash_Recipe_Wool_Body.Description	Dickes Wams aus Wolle. Hält auch in kalten Nächten warm.
+511	?	Ash_Recipe_Wool_Legs.Name	Wollhose
+512	de	Ash_Recipe_Wool_Legs.Description	Hose aus Wolle. Hält warm.
+513	?	Ash_Recipe_Leather_Body.Name	Lederwams
+514	de	Ash_Recipe_Leather_Body.Description	Wams aus gegerbtem Leder. Wärmt, schützt und hält Regen ab.
+515	?	Ash_Recipe_Leather_Legs.Name	Lederhose
+516	de	Ash_Recipe_Leather_Legs.Description	Hose aus gegerbtem Leder. Robust und wetterfest.
+517	?	Ash_Recipe_Leather.Name	Leder
+518	de	Ash_Recipe_Leather.Description	Gegerbtes Fell. Zäh und wetterfest.
+519	?	Character_StoneHatchet_Gut.Name	Stone Hatchet (gut)
+520	?	Character_StoneHatchet_Meister.Name	Stone Hatchet (meisterhaft)
+521	?	Character_StonePickaxe_Gut.Name	Stone Pickaxe (gut)
+522	?	Character_StonePickaxe_Meister.Name	Stone Pickaxe (meisterhaft)
+523	?	Character_StoneShovel_Gut.Name	Stone Shovel (gut)
+524	?	Character_StoneShovel_Meister.Name	Stone Shovel (meisterhaft)
+525	?	Character_Mallet_Gut.Name	Mallet (gut)
+526	?	Character_Mallet_Meister.Name	Mallet (meisterhaft)
+527	?	Ash_Recipe_Knife_Gut.Name	Messer (gut)
+528	?	Ash_Recipe_Knife_Meister.Name	Messer (meisterhaft)
+529	?	Character_WoodenClub_Gut.Name	Wooden Club (gut)
+530	?	Character_WoodenClub_Meister.Name	Wooden Club (meisterhaft)
+531	?	Character_WoodenSpear_Gut.Name	Wooden Spear (gut)
+532	?	Character_WoodenSpear_Meister.Name	Wooden Spear (meisterhaft)
+533	?	Equipment_BigClub_Gut.Name	Huge Club (gut)
+534	?	Equipment_BigClub_Meister.Name	Huge Club (meisterhaft)
+535	?	Weapon_Bone_Hammer_Gut.Name	Bone Hammer (gut)
+536	?	Weapon_Bone_Hammer_Meister.Name	Bone Hammer (meisterhaft)
+537	?	Weapon_Bone_Polearm_Gut.Name	Bone Polearm (gut)
+538	?	Weapon_Bone_Polearm_Meister.Name	Bone Polearm (meisterhaft)
+539	?	Weapon_Bow_Gut.Name	Bow (gut)
+540	?	Weapon_Bow_Meister.Name	Bow (meisterhaft)
+541	?	Weapon_Crossbow_Gut.Name	Heavy Crossbow (gut)
+542	?	Weapon_Crossbow_Meister.Name	Heavy Crossbow (meisterhaft)
+543	?	Equipment_RopeShoes_Gut.Name	Rope Shoes (gut)
+544	?	Equipment_RopeShoes_Meister.Name	Rope Shoes (meisterhaft)
+545	?	Equipment_RopeGloves_Gut.Name	Rope Gloves (gut)
+546	?	Equipment_RopeGloves_Meister.Name	Rope Gloves (meisterhaft)
+547	?	Equipment_RopePants_Gut.Name	Rope Pants (gut)
+548	?	Equipment_RopePants_Meister.Name	Rope Pants (meisterhaft)
+549	?	Equipment_WoodenHat_Gut.Name	Wooden Hat (gut)
+550	?	Equipment_WoodenHat_Meister.Name	Wooden Hat (meisterhaft)
+551	?	Ash_Recipe_Linen_Body_Gut.Name	Leinenhemd (gut)
+552	?	Ash_Recipe_Linen_Body_Meister.Name	Leinenhemd (meisterhaft)
+553	?	Ash_Recipe_Linen_Legs_Gut.Name	Leinenhose (gut)
+554	?	Ash_Recipe_Linen_Legs_Meister.Name	Leinenhose (meisterhaft)
+555	?	Workbench_MetalHatchet_Gut.Name	Metal Hatchet (gut)
+556	?	Workbench_MetalHatchet_Meister.Name	Metal Hatchet (meisterhaft)
+557	?	Workbench_MetalPickaxe_Gut.Name	Metal Pickaxe (gut)
+558	?	Workbench_MetalPickaxe_Meister.Name	Metal Pickaxe (meisterhaft)
+559	?	Workbench_Shovel_Gut.Name	Shovel (gut)
+560	?	Workbench_Shovel_Meister.Name	Shovel (meisterhaft)
+561	?	Workbench_Sword_Gut.Name	Sword (gut)
+562	?	Workbench_Sword_Meister.Name	Sword (meisterhaft)
+563	?	Workbench_MetalSpear_Gut.Name	Metal Spear (gut)
+564	?	Workbench_MetalSpear_Meister.Name	Metal Spear (meisterhaft)
+565	?	Weapon_Metal_Axe_Gut.Name	Metal Axe (gut)
+566	?	Weapon_Metal_Axe_Meister.Name	Metal Axe (meisterhaft)
+567	?	Weapon_Metal_Hammer_Gut.Name	Metal Hammer (gut)
+568	?	Weapon_Metal_Hammer_Meister.Name	Metal Hammer (meisterhaft)
+569	?	Weapon_Metal_Polearm_Gut.Name	Metal Polearm (gut)
+570	?	Weapon_Metal_Polearm_Meister.Name	Metal Polearm (meisterhaft)
+571	?	Equipment_RoughIronSword_Gut.Name	Rough Iron Sword (gut)
+572	?	Equipment_RoughIronSword_Meister.Name	Rough Iron Sword (meisterhaft)
+573	?	Equipment_ElegantCutlass_Gut.Name	Elegant Cutlass (gut)
+574	?	Equipment_ElegantCutlass_Meister.Name	Elegant Cutlass (meisterhaft)
+575	?	Equipment_MetalJacket_Gut.Name	Metal Jacket (gut)
+576	?	Equipment_MetalJacket_Meister.Name	Metal Jacket (meisterhaft)
+577	?	Equipment_MetalHat_Gut.Name	Metal Hat (gut)
+578	?	Equipment_MetalHat_Meister.Name	Metal Hat (meisterhaft)
+579	?	Ash_Recipe_Straw.Name	Stroh
+580	de	Ash_Recipe_Straw.Description	Gebündelte trockene Halme. Deckt Dächer und brennt gut.
+581	?	Ash_Recipe_Waterskin.Name	Trinkschlauch
+582	de	Ash_Recipe_Waterskin.Description	Lederschlauch für Wasser. Fasst 3 Schlucke und verliert langsam Wasser.
+583	?	Ash_Recipe_ClayJugRaw.Name	Ungebrannter Tonkrug
+584	de	Ash_Recipe_ClayJugRaw.Description	Aus Lehm geformt. Wird am Lagerfeuer oder im Ofen gebrannt.
+585	?	Ash_Recipe_ClayJug.Name	Tonkrug
+586	de	Ash_Recipe_ClayJug.Description	Gebrannter Krug aus Lehm. Fasst 5 Schlucke.
+587	?	Ash_Recipe_Build_Foundation.Name	Holzfundament
+588	de	Ash_Recipe_Build_Foundation.Description	Tragender Boden für jedes Haus. Braucht festen Grund.
+589	?	Ash_Recipe_Build_TriangleFoundation.Name	Dreieck-Fundament
+590	de	Ash_Recipe_Build_TriangleFoundation.Description	Halbes Fundament für Ecken und Erker.
+591	?	Ash_Recipe_Build_Ramp.Name	Holzrampe
+592	de	Ash_Recipe_Build_Ramp.Description	Schräger Aufgang auf ein Fundament.
+593	?	Ash_Recipe_Build_Wall.Name	Holzwand
+594	de	Ash_Recipe_Build_Wall.Description	Volle Wand aus Brettern.
+595	de	Ash_Recipe_Build_DoorFrame.Name	Türrahmen
+596	de	Ash_Recipe_Build_DoorFrame.Description	Wand mit Öffnung für eine Tür.
+597	?	Ash_Recipe_Build_WindowFrame.Name	Fensterrahmen
+598	de	Ash_Recipe_Build_WindowFrame.Description	Wand mit Öffnung für ein Fenster.
+599	de	Ash_Recipe_Build_Fence.Name	Holzgeländer
+600	de	Ash_Recipe_Build_Fence.Description	Niedriges Geländer für Kanten und Treppen.
+601	?	Ash_Recipe_Build_Ceiling.Name	Holzdecke
+602	de	Ash_Recipe_Build_Ceiling.Description	Decke und Boden für das obere Stockwerk.
+603	?	Ash_Recipe_Build_TriangleCeiling.Name	Dreieck-Decke
+604	de	Ash_Recipe_Build_TriangleCeiling.Description	Halbe Decke für Ecken.
+605	de	Ash_Recipe_Build_TriangleWall_Left.Name	Schrägwand links
+606	de	Ash_Recipe_Build_TriangleWall_Left.Description	Wand unter einem schrägen Dach, linke Seite.
+607	de	Ash_Recipe_Build_TriangleWall_Right.Name	Schrägwand rechts
+608	de	Ash_Recipe_Build_TriangleWall_Right.Description	Wand unter einem schrägen Dach, rechte Seite.
+609	?	Ash_Recipe_Build_Stairs.Name	Holztreppe
+610	de	Ash_Recipe_Build_Stairs.Description	Treppe ins nächste Stockwerk.
+611	?	Ash_Recipe_Build_Roof.Name	Strohdach
+612	de	Ash_Recipe_Build_Roof.Description	Schräges Dach aus Holz und Stroh.
+613	?	Ash_Recipe_Build_RoofWall.Name	Giebelwand
+614	de	Ash_Recipe_Build_RoofWall.Description	Dreieckige Wand unter dem Dachfirst.
+615	?	Ash_Recipe_Build_TopRoof.Name	Halbes Strohdach
+616	de	Ash_Recipe_Build_TopRoof.Description	Flaches halbes Dach aus Holz und Stroh.
+617	?	Ash_Recipe_Build_Stone_Foundation.Name	Steinfundament
+618	de	Ash_Recipe_Build_Stone_Foundation.Description	Gemauerter Boden, hält viel mehr aus als Holz.
+619	?	Ash_Recipe_Build_Stone_TriangleFoundation.Name	Dreieck-Steinfundament
+620	de	Ash_Recipe_Build_Stone_TriangleFoundation.Description	Halbes Steinfundament für Ecken.
+621	?	Ash_Recipe_Build_Stone_Ramp.Name	Steinrampe
+622	de	Ash_Recipe_Build_Stone_Ramp.Description	Gemauerter Aufgang auf ein Fundament.
+623	?	Ash_Recipe_Build_Stone_Wall.Name	Steinwand
+624	de	Ash_Recipe_Build_Stone_Wall.Description	Gemauerte Wand mit Holzbalken.
+625	de	Ash_Recipe_Build_Stone_DoorFrame.Name	Stein-Türrahmen
+626	de	Ash_Recipe_Build_Stone_DoorFrame.Description	Steinwand mit Öffnung für eine Tür.
+627	?	Ash_Recipe_Build_Stone_WindowFrame.Name	Stein-Fensterrahmen
+628	de	Ash_Recipe_Build_Stone_WindowFrame.Description	Steinwand mit Öffnung für ein Fenster.
+629	de	Ash_Recipe_Build_Stone_Fence.Name	Steingeländer
+630	de	Ash_Recipe_Build_Stone_Fence.Description	Niedrige Brüstung aus Stein.
+631	?	Ash_Recipe_Build_Stone_Ceiling.Name	Steindecke
+632	de	Ash_Recipe_Build_Stone_Ceiling.Description	Feste Decke und Boden für das obere Stockwerk.
+633	?	Ash_Recipe_Build_Stone_TriangleCeiling.Name	Dreieck-Steindecke
+634	de	Ash_Recipe_Build_Stone_TriangleCeiling.Description	Halbe Steindecke für Ecken.
+635	de	Ash_Recipe_Build_Stone_TriangleWall_Left.Name	Stein-Schrägwand links
+636	de	Ash_Recipe_Build_Stone_TriangleWall_Left.Description	Steinwand unter einem schrägen Dach, linke Seite.
+637	de	Ash_Recipe_Build_Stone_TriangleWall_Right.Name	Stein-Schrägwand rechts
+638	de	Ash_Recipe_Build_Stone_TriangleWall_Right.Description	Steinwand unter einem schrägen Dach, rechte Seite.
+639	?	Ash_Recipe_Build_Stone_Stairs.Name	Steintreppe
+640	de	Ash_Recipe_Build_Stone_Stairs.Description	Gemauerte Treppe ins nächste Stockwerk.
+641	?	Ash_Recipe_Build_Stone_Roof.Name	Schindeldach
+642	de	Ash_Recipe_Build_Stone_Roof.Description	Schräges Dach aus Brettern, dichter als Stroh.
+643	?	Ash_Recipe_Build_Stone_RoofWall.Name	Stein-Giebelwand
+644	de	Ash_Recipe_Build_Stone_RoofWall.Description	Dreieckige Steinwand unter dem Dachfirst.
+645	?	Ash_Recipe_Build_Stone_TopRoof.Name	Halbes Schindeldach
+646	de	Ash_Recipe_Build_Stone_TopRoof.Description	Flaches halbes Dach aus Brettern.
+647	?	Ash_Recipe_CopperLump.Name	Kupferklumpen
+648	de	Ash_Recipe_CopperLump.Description	Im Schmelzofen aus Kupfererz gewonnen. Am Amboss wird daraus ein Barren.
+649	?	Ash_Recipe_IronLump.Name	Eisenklumpen
+650	de	Ash_Recipe_IronLump.Description	Im Schmelzofen aus Eisenerz gewonnen. Am Amboss wird daraus ein Barren.
+651	?	Ash_Recipe_CopperIngot.Name	Kupferbarren
+652	de	Ash_Recipe_CopperIngot.Description	Geschmiedetes Kupfer für Werkzeuge der Kupfer-Stufe.
+653	?	Ash_Recipe_IronIngot.Name	Iron ingot
+654	en	Ash_Recipe_IronIngot.Description	Created by refining metal ore in a furnce.
+655	?	Ash_Recipe_CopperHatchet.Name	Kupferbeil
+656	de	Ash_Recipe_CopperHatchet.Description	Beil mit Kupferklinge. Fällt Bäume schneller als Stein.
+657	?	Ash_Recipe_CopperPickaxe.Name	Kupferspitzhacke
+658	de	Ash_Recipe_CopperPickaxe.Description	Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.
+659	?	Ash_Recipe_CopperKnife.Name	Kupfermesser
+660	de	Ash_Recipe_CopperKnife.Description	Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.
+661	?	Ash_Recipe_Anvil.Name	Amboss
+662	de	Ash_Recipe_Anvil.Description	Schwerer Eisenamboss. Hier werden Klumpen zu Barren und Barren zu Werkzeugen geschmiedet.
+663	?	Ash_Recipe_CopperHatchet_Gut.Name	Kupferbeil (gut)
+664	?	Ash_Recipe_CopperHatchet_Meister.Name	Kupferbeil (meisterhaft)
+665	?	Ash_Recipe_CopperPickaxe_Gut.Name	Kupferspitzhacke (gut)
+666	?	Ash_Recipe_CopperPickaxe_Meister.Name	Kupferspitzhacke (meisterhaft)
+667	?	Ash_Recipe_CopperKnife_Gut.Name	Kupfermesser (gut)
+668	?	Ash_Recipe_CopperKnife_Meister.Name	Kupfermesser (meisterhaft)
+669	?	Ash_Recipe_HunterBow.Name	Jagdbogen
+670	de	Ash_Recipe_HunterBow.Description	Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher.
+671	?	Ash_Recipe_Longbow.Name	Langbogen
+672	de	Ash_Recipe_Longbow.Description	Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart.
+673	?	Ash_Recipe_HunterBow_Gut.Name	Jagdbogen (gut)
+674	?	Ash_Recipe_HunterBow_Meister.Name	Jagdbogen (meisterhaft)
+675	?	Ash_Recipe_Longbow_Gut.Name	Langbogen (gut)
+676	?	Ash_Recipe_Longbow_Meister.Name	Langbogen (meisterhaft)
+677	?	Ash_Recipe_HandleWood.Name	Holzstiel
+678	de	Ash_Recipe_HandleWood.Description	Geschnitzter Stiel für Werkzeuge der Kupfer-Stufe.
+679	?	Ash_Recipe_HandleOak.Name	Eichenstiel
+680	de	Ash_Recipe_HandleOak.Description	Harter Stiel aus Eichenholz für Werkzeuge der Eisen-Stufe.
+681	?	Ash_Recipe_HandleAsh.Name	Eschenstiel
+682	de	Ash_Recipe_HandleAsh.Description	Zäher Stiel aus Eschenholz für Werkzeuge der Stahl-Stufe.
+683	?	Ash_Recipe_ArrowWood.Name	Holzpfeil
+684	de	Ash_Recipe_ArrowWood.Description	Angespitzter Stock. Billig und schwach.
+685	?	Ash_Recipe_SteelLump.Name	Stahlklumpen
+686	de	Ash_Recipe_SteelLump.Description	Eisen mit Kohle geschmolzen. Am Amboss wird daraus ein Barren.
+687	?	Ash_Recipe_SteelIngot.Name	Stahlbarren
+688	de	Ash_Recipe_SteelIngot.Description	Harter Stahl für die besten Werkzeuge.
+689	?	Ash_Recipe_CopperHoe.Name	Kupferhacke
+690	de	Ash_Recipe_CopperHoe.Description	Hacke mit Kupferblatt. Lockert den Boden.
+691	?	Ash_Recipe_CopperHammer.Name	Kupferhammer
+692	de	Ash_Recipe_CopperHammer.Description	Hammer mit Kupferkopf zum Bauen und Ausbessern.
+693	?	Ash_Recipe_IronKnife.Name	Eisenmesser
+694	de	Ash_Recipe_IronKnife.Description	Messer mit Eisenklinge.
+695	?	Ash_Recipe_IronHoe.Name	Eisenhacke
+696	de	Ash_Recipe_IronHoe.Description	Hacke mit Eisenblatt. Lockert den Boden.
+697	?	Ash_Recipe_IronHammer.Name	Eisenhammer
+698	de	Ash_Recipe_IronHammer.Description	Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern.
+699	?	Ash_Recipe_ArrowIron.Name	Eisenpfeil
+700	de	Ash_Recipe_ArrowIron.Description	Pfeil mit geschmiedeter Eisenspitze.
+701	?	Ash_Recipe_SteelHatchet.Name	Stahlbeil
+702	de	Ash_Recipe_SteelHatchet.Description	Beil mit Stahlklinge. Fällt Bäume am schnellsten.
+703	?	Ash_Recipe_SteelPickaxe.Name	Stahlspitzhacke
+704	de	Ash_Recipe_SteelPickaxe.Description	Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten.
+705	?	Ash_Recipe_SteelShovel.Name	Stahlschaufel
+706	de	Ash_Recipe_SteelShovel.Description	Schaufel mit Stahlblatt.
+707	?	Ash_Recipe_SteelKnife.Name	Stahlmesser
+708	de	Ash_Recipe_SteelKnife.Description	Messer mit Stahlklinge. Scharf und kaum zu stumpfen.
+709	?	Ash_Recipe_SteelHoe.Name	Stahlhacke
+710	de	Ash_Recipe_SteelHoe.Description	Hacke mit Stahlblatt. Lockert den Boden.
+711	?	Ash_Recipe_SteelHammer.Name	Stahlhammer
+712	de	Ash_Recipe_SteelHammer.Description	Hammer mit Stahlkopf zum Bauen und Ausbessern.
+713	?	Ash_Recipe_ArrowSteel.Name	Stahlpfeil
+714	de	Ash_Recipe_ArrowSteel.Description	Pfeil mit gehärteter Stahlspitze. Durchschlägt fast alles.
+715	?	Ash_Recipe_CopperHoe_Gut.Name	Kupferhacke (gut)
+716	?	Ash_Recipe_CopperHoe_Meister.Name	Kupferhacke (meisterhaft)
+717	?	Ash_Recipe_CopperHammer_Gut.Name	Kupferhammer (gut)
+718	?	Ash_Recipe_CopperHammer_Meister.Name	Kupferhammer (meisterhaft)
+719	?	Ash_Recipe_IronKnife_Gut.Name	Eisenmesser (gut)
+720	?	Ash_Recipe_IronKnife_Meister.Name	Eisenmesser (meisterhaft)
+721	?	Ash_Recipe_IronHoe_Gut.Name	Eisenhacke (gut)
+722	?	Ash_Recipe_IronHoe_Meister.Name	Eisenhacke (meisterhaft)
+723	?	Ash_Recipe_IronHammer_Gut.Name	Eisenhammer (gut)
+724	?	Ash_Recipe_IronHammer_Meister.Name	Eisenhammer (meisterhaft)
+725	?	Ash_Recipe_SteelHatchet_Gut.Name	Stahlbeil (gut)
+726	?	Ash_Recipe_SteelHatchet_Meister.Name	Stahlbeil (meisterhaft)
+727	?	Ash_Recipe_SteelPickaxe_Gut.Name	Stahlspitzhacke (gut)
+728	?	Ash_Recipe_SteelPickaxe_Meister.Name	Stahlspitzhacke (meisterhaft)
+729	?	Ash_Recipe_SteelShovel_Gut.Name	Stahlschaufel (gut)
+730	?	Ash_Recipe_SteelShovel_Meister.Name	Stahlschaufel (meisterhaft)
+731	?	Ash_Recipe_SteelKnife_Gut.Name	Stahlmesser (gut)
+732	?	Ash_Recipe_SteelKnife_Meister.Name	Stahlmesser (meisterhaft)
+733	?	Ash_Recipe_SteelHoe_Gut.Name	Stahlhacke (gut)
+734	?	Ash_Recipe_SteelHoe_Meister.Name	Stahlhacke (meisterhaft)
+735	?	Ash_Recipe_SteelHammer_Gut.Name	Stahlhammer (gut)
+736	?	Ash_Recipe_SteelHammer_Meister.Name	Stahlhammer (meisterhaft)
+737	de	Ash_Recipe_QuenchTrough.Name	Löschtrog
+738	de	Ash_Recipe_QuenchTrough.Description	Zuber mit Wasser zum Abschrecken. Neben dem Amboss: Eisen-Stufe.
+739	?	Ash_Recipe_Bellows.Name	Blasebalg
+740	de	Ash_Recipe_Bellows.Description	Facht das Feuer an. Neben dem Amboss: Stahl-Stufe.
+741	?	Ash_Recipe_Forge.Name	Esse
+742	de	Ash_Recipe_Forge.Description	Heiße Glut für Stahl. Neben dem Schmelzofen: Stahlklumpen.
+743	?	Ash_Recipe_Grindstone.Name	Schleifstein
+744	de	Ash_Recipe_Grindstone.Description	Schärft Klingen: +10 % Schaden für die nächsten 50 Treffer.
+745	?	Items_BuildingPlan.ListName	Default
+746	?	Debug_Pictures.ListName	Decorations
+747	?	Debug_Props.ListName	Props
+748	?	Building_Metaldoorlock.Name	Metal Doorlock
+749	?	Building_Simpledoorlock.Name	Simple Doorlock
+750	?	Building_Decoration_Table_001.Name	Simple Wooden Table
+751	?	Debug_ItemsChest.Name	Items Chest
+752	en	Debug_ItemsChest.Description	Contains all items from DT_Items.
+753	?	Debug_CraftingChest.Name	Crafting Chest
+754	en	Debug_CraftingChest.Description	Contains items for crafting.
+755	?	Building_Farming_CropPlot_Small.Name	Small crop plot
+756	?	Building_Farming_CropPlot_Medium.Name	Medium crop plot
+757	?	Building_Farming_CropPlot_Large.Name	Large crop plot
+758	?	Building_Farming_Plant_Pepper.Name	Pepper
+759	?	Building_SpikedWall.Name	Spiked wall
+760	?	Building_Farming_Fence_Gate_001.Name	Gate
+761	?	Building_Trap.Name	Trap
+762	?	Building_Trap_Mine.Name	Mine
+763	en	UndeadTrader_Npc_001.SpeakerText	What do you want, human?
+764	?	UndeadTrader_Player_001.SpeakerText	[ Start trade ]
+765	?	UndeadTrader_Player_002.SpeakerText	[ End Dialogue ]
+766	en	S_1.SpeakerText	- Stranger, I overheard that you've been assigned to deal with these sneaky bony brats that wander onto the beach. Tell me, do you need help from someone as... hmm... ordinary and alive as I am?
+767	?	S_2.SpeakerText	- Yes, human?
+768	en	S_3.SpeakerText	- Roger that! I'm waiting. Just hurry up. My knees are getting sore from waiting too long in place.
+769	en	S_4.SpeakerText	- Roger that!
+770	en	S_5.SpeakerText	- Oh... well, that's too bad. In that case, you know where to find me. I'll stand in the same spot and pray that my knees don't get tired from the long wait for your person to take me on another adventure!
+771	en	S_6.SpeakerText	- Hoho, great! I'll shake my bones! I'm so tired of standing here waiting for the right time. Come on, let's go deal with these bastards!
+772	?	P_1.SpeakerName	Player
+773	en	P_1.SpeakerText	- Um... yes. I could use some help, but... you're kind of... not really human. Yes?
+774	?	P_3.SpeakerText	- Wait here.
+775	?	P_4.SpeakerText	- Follow me.
+776	en	P_5.SpeakerText	- I don't need your help anymore.
+777	?	Component_Fiber.Name	Fiber
+778	en	Component_Fiber.Description	Delicately collected strands of plant. Perfect for making thread, cloth or rope.
+779	?	Component_Wood.Name	Wood
+780	en	Component_Wood.Description	Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.
+781	?	Component_PalmLeaf.Name	Palm leaf
+782	en	Component_PalmLeaf.Description	Absolutely ordinary palm leaves. Used in crafting. Burn fast.
+783	?	Component_Coal.Name	Charcoal
+784	en	Component_Coal.Description	A product of wood combustion.
+785	?	Component_Stone.Name	Stone
+786	en	Component_Stone.Description	Simple stone. Heavy and sturdy.
+787	?	Component_Flint.Name	Flint
+788	en	Component_Flint.Description	Very sharp stone.
+789	?	Component_IronOre.Name	Iron Ore
+790	en	Component_IronOre.Description	A piece of ore extracted from a vein. It can be melted in a furnace.
+791	?	Usable_RawMeat.Name	Raw Meat
+792	en	Usable_RawMeat.Description	Eating raw food will sate hunger, but is unhealthy for humans.
+793	?	Usable_CookedMeat.Name	Cooked meat
+794	?	Usable_SpoiledMeat.Name	Spoiled meat
+795	en	Usable_SpoiledMeat.Description	Eww... do not eat.This must have a use, right?
+796	?	Usable_BurnedMeat.Name	Burned meat
+797	?	Component_Plank.Name	Plank
+798	?	Component_CrudeSalt.Name	Crude salt
+799	en	Component_CrudeSalt.Description	Crude salt. Used in crafting.
+800	?	Component_CanningSalt.Name	Canning salt
+801	?	Component_Sand.Name	Sand
+802	en	Component_Sand.Description	The most common sand. Use it to craft glass. Put some sand in the furnace and wait.
+803	?	Component_Starfish.Name	Starfish
+804	en	Component_Starfish.Description	Red starfish. Used in the crafting of various items.
+805	?	Usable_Pepper.Description	Hot red pepper.
+806	?	Component_GoldPlate.Name	Gold plate
+807	?	Component_GoldPlate.Description	Luxurious little thing. Expensive.
+808	?	Usable_Coconut.Name	Coconut
+809	?	Usable_Coconut.Description	Coconut. Strong. Quenches thirst.
+810	en	Usable_HalfCoconut.Name	Half of coconut
+811	en	Usable_HalfCoconut.Description	Half a coconut. Quenches thirst.
+812	?	Usable_Banana.Name	Banana
+813	en	Usable_Banana.Description	Yellow and tasty one.
+814	?	Usable_RedDrink.Name	Red drink
+815	?	Usable_BlueDrink.Name	Blue drink
+816	?	Component_RedFlowers.Name	Red Flowers
+817	?	Component_BlueFlowers.Name	Blue Flowers
+818	?	Component_ShreddedRedFlowers.Name	Shredded red flowers
+819	?	Component_ShreddedBlueFlowers.Name	Shredded blue flowers
+820	?	Usable_WaterJar.Name	Glasflasche
+821	de	Usable_WaterJar.Description	Flasche aus Glas. Fasst 8 Schlucke.
+822	?	Component_Clay.Name	Clay
+823	en	Component_Clay.Description	Fresh clay. To get clay you need to take a shovel in your hands and start digging grass.
+824	?	Component_Fuel.Name	Fuel
+825	?	Usable_Spoiledcoconut.Name	Spoiled coconut
+826	en	Usable_Spoiledcoconut.Description	Spoiled coconut. Eating is not recommended.
+827	?	Usable_Spoiledbanana.Name	Spoiled banana
+828	en	Usable_Spoiledbanana.Description	Spoiled banana. Eating is not recommended.
+829	?	Usable_Sugar.Name	Sugar
+830	en	Usable_Sugar.Description	Sweet and tasty.
+831	?	Component_Starfishfractions.Name	Starfish fractions
+832	?	Usable_Seadrink.Name	Sea drink
+833	en	Usable_Scrollofknowledge.Name	Scroll of knowledge
+834	en	Usable_Scrollofknowledge.Description	This one contains ancient knowledge.
+835	en	Usable_Bookofknowledge.Name	Book of knowledge
+836	?	Component_Ancientknowledge.Name	Ancient knowledge
+837	en	Component_Ancientknowledge.Description	A clay tablet that contains useful information.
+838	?	Component_Metallock.Name	Metal lock
+839	?	Weapon_Sword.Name	Curved Sword
+840	en	Weapon_Sword.Description	Metal curved sword. The undisputed ruler of short-range combat.
+841	en	Weapon_Sword_003.Description	Reliable metal sword adorned with gold. The undisputed ruler of short-range combat.
+842	?	Weapon_BoneWeapon_001.Name	Bone Leg
+843	en	Weapon_BoneWeapon_001.Description	This is someone's bone leg. Why it did not fall apart? Could be used as a weapon.
+844	?	Weapon_BoneWeapon_002.Name	Bone Arm
+845	en	Weapon_BoneWeapon_002.Description	This is someone's bone arm. Why it did not fall apart? Could be used as a weapon.
+846	?	Building_Simpledoorlock.Name	Simple door lock
+847	?	Building_Metaldoorlock.Name	Metal door lock
+848	en	Building_PressBarrel.Description	Used to create a liquid.
+849	en	Building_Fridge.Description	Keeps perishables from spoiling for a long time.
+850	en	Building_Furnace.Description	Requires wood, palm leafs and etc, to activate. Put unrefined resources in this to refine them.
+851	?	Building_Chest.Name	Simple chest
+852	?	Building_StorageChest.Name	Storage Chest
+853	?	Building_Window.Name	Window
+854	en	Building_Window.Description	A stable wooden window.
+855	?	Resource_Coins.Name	Coins
+856	en	Resource_Coins.Description	Gold. This one opens almost any door.
+857	en	Building_BuildingPlan.Description	The building plan is used to build twig tier structures. Holding right mouse button shows the circle menu with the different structures that can be built. You can build structures in a non-claimed area.
+858	?	Equipment_Head_Bandana1.Name	Red Bandana
+859	en	Equipment_Head_Bandana1.Description	Not the fanciest headwear, but the mark of someone who understands the realities of sailing. Red one.
+860	?	Equipment_Head_Bandana2.Name	Yellow Bandana
+861	en	Equipment_Head_Bandana2.Description	Not the fanciest headwear, but the mark of someone who understands the realities of sailing. Yellow one.
+862	?	Equipment_TShirt.Name	TShirt
+863	en	Equipment_TShirt.Description	Made from the sails of shipwrecks, after a while you'll forget about the slightly odd smell.
+864	?	Equipment_BluePants.Name	Blue Pants
+865	en	Equipment_BluePants.Description	Rats nesting in these, but after a quick wipe over you'd hardly tell.
+866	en	Component_GoldIngot.Description	What could be better than a heavy gold bar?
+867	?	Usable_RawCrabMeat.Name	Raw Crab Meat
+868	?	Usable_SpoiledCrabMeat.Name	Spoiled Crab Meat
+869	?	Quest_GregKey.Name	Greg's Key
+870	en	Quest_GregKey.Description	An antique gold key. Quest item.
+871	en	Quest_GregStuff_1.Name	Greg's Bag With Stuff
+872	en	Quest_GregStuff_1.Description	A cloth parcel of Greg's things. Quest item.
+873	?	Quest_GregStuff_2.Name	Greg's Wallet
+874	en	Quest_GregStuff_2.Description	Greg's leather wallet. Full of gold coins. Quest item.
+875	?	Quest_StonePlate.Name	Stone Plate
+876	en	Quest_StonePlate.Description	An ancient stone tablet. There are symbols on it that are incomprehensible. Quest item.
+877	?	Quest_BoneDust_Blueprint.Name	Bone Dust Blueprint
+878	en	Quest_BoneDust_Blueprint.Description	Recipe for bone dust. Quest item.
+879	?	Quest_BoneMechanism_Blueprint.Name	Bone Mechanism Blueprint
+880	en	Quest_BoneMechanism_Blueprint.Description	Recipe for magical bone mechanism. Quest item.
+881	?	Quest_StarfishNecklace_Blueprint.Name	Blueprint Starfish Necklace
+882	en	Quest_StarfishNecklace_Blueprint.Description	Blueprint for a starfish necklace. Quest item.
+883	?	Quest_WoodenPlate.Name	Wooden Plate
+884	en	Quest_WoodenPlate.Description	A piece of wood covered with fabric. Contains information on how to make a starfish necklace. Quest item.
+885	?	Quest_Bones.Name	Bones
+886	en	Quest_Bones.Description	Very ancient looking bone, must have been used for something!
+887	?	Weapon_Devastator.Name	Devastator
+888	en	Weapon_Devastator.Description	The weapon from another pirate dimension.
+889	en	Ammo_Arrow.Description	A basic arrow with a flint arrowhead. If it doesn't break, you can recover your ammo.
+890	?	Debug_SecretPlan.Name	Secret Plan
+891	en	Debug_SecretPlan.Description	Allows to build secret chests with secret loot.
+892	?	Debug_PicturesPlan.Name	Pictures Plan
+893	en	Debug_PicturesPlan.Description	Allows to place pictures.
+894	?	Building_Farming_Seeds_Corn.Name	Corn Seeds
+895	en	Building_Farming_Seeds_Corn.Description	Corn seeds. Used in farming.
+896	?	Building_Farming_Seeds_Beet.Name	Beet Seeds
+897	en	Building_Farming_Seeds_Beet.Description	Beet seeds. Used in farming.
+898	?	Building_Farming_Seeds_Pumpkin.Name	Pumpkin Seeds
+899	en	Building_Farming_Seeds_Pumpkin.Description	Pumpkin seeds. Used in farming.
+900	?	Building_Farming_Seeds_Pepper.Name	Pepper Seeds
+901	en	Building_Farming_Seeds_Pepper.Description	Pepper seeds. Used in farming.
+902	?	Building_Farming_Seeds_Cabbage.Name	Cabbage Seeds
+903	en	Building_Farming_Seeds_Cabbage.Description	Cabbage seeds. Used in farming.
+904	en	Component_Corn.Description	This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.
+905	en	Component_Beet.Description	Juicy and tasty beets that can be eaten raw or cooked.
+906	en	Component_Pumpkin.Description	Comes in handy for Halloween and cooking. But you can also eat it raw.
+907	en	Component_Cabbage.Description	A vitamin-rich vegetable. The least favorite treat of little pirates!
+908	?	Usable_Egg.Name	Egg
+909	en	Usable_Egg.Description	Chicken egg. A chicken can grow out of it under certain conditions.
+910	?	Catched_Chick.Name	Catched Chick
+911	en	Catched_Chick.Description	The chick you put in your pocket. What will you do with it?
+912	?	Ammo_Worms.Name	Worms
+913	en	Ammo_Worms.Description	A regular worms. Voodoo pirates use them to create the most horrible spells (but that's just a rumor).
+914	?	Usable_Fish_1.Name	Blue Fish
+915	en	Usable_Fish_1.Description	Eating raw fish will sate hunger, but is unhealthy for humans.
+916	?	Usable_Fish_2.Name	Orange Fish
+917	?	Usable_Fish_3.Name	Cyan Fish
+918	?	Usable_Fish_4.Name	Striped Fish
+919	?	Ash_Wood_Oak.Name	Eichenholz
+920	de	Ash_Wood_Oak.Description	Hartes Holz der Eiche. Ihre Gerbstoffe machen aus Fell Leder.
+921	?	Ash_Ore_Copper.Name	Kupfererz
+922	de	Ash_Ore_Copper.Description	Grünlich angelaufenes Erz. Wird im Ofen geschmolzen.
+923	?	Ash_Herb_Yarrow.Name	Schafgarbe
+924	de	Ash_Herb_Yarrow.Description	Heilkraut mit weißen Dolden. Stillt Blutungen.
+925	?	Ash_Herb_Nettle.Name	Brennnessel
+926	de	Ash_Herb_Nettle.Description	Brennt auf der Haut, stärkt aber den Körper. Ihre Fasern lassen sich verspinnen.
+927	?	Ash_Herb_Moss.Name	Moos
+928	de	Ash_Herb_Moss.Description	Weiches Waldmoos. Saugt Blut und Wasser auf.
+929	?	Ash_Berries.Name	Waldbeeren
+930	de	Ash_Berries.Description	Süße Beeren vom Waldrand. Stillen den Hunger ein wenig und verderben schnell.
+931	?	Ash_Fur.Name	Fell
+932	de	Ash_Fur.Description	Dichtes Tierfell. Wärmt, muss für Leder aber gegerbt werden.
+933	?	Ash_Sinew.Name	Sehne
+934	de	Ash_Sinew.Description	Zähe Tiersehne. Für Bogensehnen und Bindungen.
+935	?	Ash_Bone.Name	Knochen
+936	de	Ash_Bone.Description	Tierknochen. Material für Messer und Werkzeuge.
+937	?	Ash_Wool.Name	Wolle
+938	de	Ash_Wool.Description	Gesponnene Wolle. Hält warm, auch wenn sie feucht ist.
+939	?	Ash_Stick.Name	Stock
+940	de	Ash_Stick.Description	Gerader, trockener Ast aus dem Gebüsch. Für Werkzeugstiele, Fackeln und zum Feuermachen.
+941	?	Ash_Plan_Building_Decoration_Carpet_001.Name	Bauplan: Red Carpet
+942	de	Ash_Plan_Building_Decoration_Carpet_001.Description	Einmal gelesen, immer herstellbar. Benutzen, um das Rezept zu lernen.
+943	?	Ash_Plan_Building_Decoration_Carpet_002.Name	Bauplan: Patterned Carpet
+944	?	Ash_Plan_Building_Decoration_Carpet_003.Name	Bauplan: Old Carpet
+945	?	Ash_Plan_Building_Decoration_Carpet_004.Name	Bauplan: Outlandish Carpet
+946	?	Ash_Plan_Building_Decoration_Carpet_005.Name	Bauplan: Round Old Carpet
+947	?	Ash_Plan_Building_Decoration_Carpet_006.Name	Bauplan: Round Exquisite Carpet
+948	?	Ash_Plan_Building_Decoration_Carpet_007.Name	Bauplan: Small Carpet
+949	?	Ash_Plan_Building_Decoration_Picture_001.Name	Bauplan:
+950	de	Tool_StoneHatchet_Gut.Description	A sharp stone hatchet for harvesting wood from trees. Qualität: gut.
+951	de	Tool_StoneHatchet_Meister.Description	A sharp stone hatchet for harvesting wood from trees. Qualität: meisterhaft.
+952	de	Tool_StonePickaxe_Gut.Description	A large stone pickaxe for harvesting stone, flint, ore and etc. Qualität: gut.
+953	de	Tool_StonePickaxe_Meister.Description	A large stone pickaxe for harvesting stone, flint, ore and etc. Qualität: meisterhaft.
+954	de	Tool_StoneShovel_Gut.Description	Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Qualität: gut.
+955	de	Tool_StoneShovel_Meister.Description	Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Qualität: meisterhaft.
+956	de	Tool_Mallet_Gut.Description	Sturdy wooden mallet. Used for repairing and improving buildings. Qualität: gut.
+957	de	Tool_Mallet_Meister.Description	Sturdy wooden mallet. Used for repairing and improving buildings. Qualität: meisterhaft.
+958	de	Ash_Knife_Gut.Description	Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere. Qualität: gut.
+959	de	Ash_Knife_Meister.Description	Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere. Qualität: meisterhaft.
+960	de	Weapon_Club_001_Gut.Description	Simple wooden club. Qualität: gut.
+961	de	Weapon_Club_001_Meister.Description	Simple wooden club. Qualität: meisterhaft.
+962	de	Weapon_WoodenSpear_Gut.Description	Simple wooden spear. An easily made melee weapon. Qualität: gut.
+963	de	Weapon_WoodenSpear_Meister.Description	Simple wooden spear. An easily made melee weapon. Qualität: meisterhaft.
+964	de	Equipment_BigClub_Gut.Description	A heavy two-handed piece of wood. Use it! If that fails, run away! Qualität: gut.
+965	de	Equipment_BigClub_Meister.Description	A heavy two-handed piece of wood. Use it! If that fails, run away! Qualität: meisterhaft.
+966	de	Weapon_Bone_Hammer_Gut.Description	Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies. Qualität: gut.
+967	de	Weapon_Bone_Hammer_Meister.Description	Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies. Qualität: meisterhaft.
+968	de	Weapon_Bone_Polearm_Gut.Description	It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Qualität: gut.
+969	de	Weapon_Bone_Polearm_Meister.Description	It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Qualität: meisterhaft.
+970	de	Weapon_Bow_Gut.Description	Masters of the bow often is more dangerous than a man with a rifle. Qualität: gut.
+971	de	Weapon_Bow_Meister.Description	Masters of the bow often is more dangerous than a man with a rifle. Qualität: meisterhaft.
+972	de	Weapon_Crossbow_Gut.Description	Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly. Qualität: gut.
+973	de	Weapon_Crossbow_Meister.Description	Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly. Qualität: meisterhaft.
+974	de	Equipment_RopeShoes_Gut.Description	For those that like to feel the deck beneath their feet and the sand between their toes. Qualität: gut.
+975	de	Equipment_RopeShoes_Meister.Description	For those that like to feel the deck beneath their feet and the sand between their toes. Qualität: meisterhaft.
+976	de	Equipment_RopeGloves_Gut.Description	Years of not-so-honest hard work has worn away these once pristine gloves. Qualität: gut.
+977	de	Equipment_RopeGloves_Meister.Description	Years of not-so-honest hard work has worn away these once pristine gloves. Qualität: meisterhaft.
+978	de	Equipment_RopePants_Gut.Description	These pants are an indicator of carelessness and laziness. But they look stylish. Qualität: gut.
+979	de	Equipment_RopePants_Meister.Description	These pants are an indicator of carelessness and laziness. But they look stylish. Qualität: meisterhaft.
+980	de	Equipment_WoodenHat_Gut.Description	Not too trendy hat. But head protection is more important, isn\\'t it? Qualität: gut.
+981	de	Equipment_WoodenHat_Meister.Description	Not too trendy hat. But head protection is more important, isn\\'t it? Qualität: meisterhaft.
+982	de	Ash_Cloth_Linen_Body_Gut.Description	Einfaches Hemd aus Leinen. Luftig und kaum wärmend. Qualität: gut.
+983	de	Ash_Cloth_Linen_Body_Meister.Description	Einfaches Hemd aus Leinen. Luftig und kaum wärmend. Qualität: meisterhaft.
+984	de	Ash_Cloth_Linen_Legs_Gut.Description	Einfache Hose aus Leinen. Luftig und kaum wärmend. Qualität: gut.
+985	de	Ash_Cloth_Linen_Legs_Meister.Description	Einfache Hose aus Leinen. Luftig und kaum wärmend. Qualität: meisterhaft.
+986	de	Tool_MetalHatchet_Gut.Description	A sharp metal hatchet for harvesting wood from trees. Qualität: gut.
+987	de	Tool_MetalHatchet_Meister.Description	A sharp metal hatchet for harvesting wood from trees. Qualität: meisterhaft.
+988	de	Tool_MetalPickaxe_Gut.Description	A large metal pickaxe for harvesting stone, flint, ore and etc. Qualität: gut.
+989	de	Tool_MetalPickaxe_Meister.Description	A large metal pickaxe for harvesting stone, flint, ore and etc. Qualität: meisterhaft.
+990	de	Tool_Shovel_Gut.Description	Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Qualität: gut.
+991	de	Tool_Shovel_Meister.Description	Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Qualität: meisterhaft.
+992	?	Weapon_Sword_Gut.Name	Curved Sword (gut)
+993	de	Weapon_Sword_Gut.Description	Metal curved sword. The undisputed ruler of short-range combat. Qualität: gut.
+994	?	Weapon_Sword_Meister.Name	Curved Sword (meisterhaft)
+995	de	Weapon_Sword_Meister.Description	Metal curved sword. The undisputed ruler of short-range combat. Qualität: meisterhaft.
+996	de	Weapon_MetalSpear_Gut.Description	A powerful spear tipped with metal. Qualität: gut.
+997	de	Weapon_MetalSpear_Meister.Description	A powerful spear tipped with metal. Qualität: meisterhaft.
+998	de	Weapon_Metal_Axe_Gut.Description	Reliable and very heavy metal boarding axe. Qualität: gut.
+999	de	Weapon_Metal_Axe_Meister.Description	Reliable and very heavy metal boarding axe. Qualität: meisterhaft.
+1000	de	Weapon_Metal_Hammer_Gut.Description	Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Qualität: gut.
+1001	de	Weapon_Metal_Hammer_Meister.Description	Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Qualität: meisterhaft.
+1002	de	Weapon_Metal_Polearm_Gut.Description	A dangerous and sharp weapon. A rarity in the hands of a pirate. Qualität: gut.
+1003	de	Weapon_Metal_Polearm_Meister.Description	A dangerous and sharp weapon. A rarity in the hands of a pirate. Qualität: meisterhaft.
+1004	de	Equipment_RoughIronSword_Gut.Description	A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies. Qualität: gut.
+1005	de	Equipment_RoughIronSword_Meister.Description	A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies. Qualität: meisterhaft.
+1006	de	Equipment_ElegantCutlass_Gut.Description	An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana). Qualität: gut.
+1007	de	Equipment_ElegantCutlass_Meister.Description	An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana). Qualität: meisterhaft.
+1008	de	Equipment_MetalJacket_Gut.Description	Fastened tight against the cold sea air, this armor is practical and reliable. Qualität: gut.
+1009	de	Equipment_MetalJacket_Meister.Description	Fastened tight against the cold sea air, this armor is practical and reliable. Qualität: meisterhaft.
+1010	de	Equipment_MetalHat_Gut.Description	This one is as stylish as your effortless kills. Plus, it keeps blood off your hair. Qualität: gut.
+1011	de	Equipment_MetalHat_Meister.Description	This one is as stylish as your effortless kills. Plus, it keeps blood off your hair. Qualität: meisterhaft.
+1012	?	Ash_Plan_Character_StoneHatchet_Meister.Name	Bauplan: Stone Hatchet (meisterhaft)
+1013	?	Ash_Plan_Character_StonePickaxe_Meister.Name	Bauplan: Stone Pickaxe (meisterhaft)
+1014	?	Ash_Plan_Character_StoneShovel_Meister.Name	Bauplan: Stone Shovel (meisterhaft)
+1015	?	Ash_Plan_Character_Mallet_Meister.Name	Bauplan: Mallet (meisterhaft)
+1016	?	Ash_Plan_Ash_Recipe_Knife_Meister.Name	Bauplan: Messer (meisterhaft)
+1017	?	Ash_Plan_Character_WoodenClub_Meister.Name	Bauplan: Wooden Club (meisterhaft)
+1018	?	Ash_Plan_Character_WoodenSpear_Meister.Name	Bauplan: Wooden Spear (meisterhaft)
+1019	?	Ash_Plan_Equipment_BigClub_Meister.Name	Bauplan: Huge Club (meisterhaft)
+1020	?	Ash_Plan_Weapon_Bone_Hammer_Meister.Name	Bauplan: Bone Hammer (meisterhaft)
+1021	?	Ash_Plan_Weapon_Bone_Polearm_Meister.Name	Bauplan: Bone Polearm (meisterhaft)
+1022	?	Ash_Plan_Weapon_Bow_Meister.Name	Bauplan: Bow (meisterhaft)
+1023	?	Ash_Plan_Weapon_Crossbow_Meister.Name	Bauplan: Heavy Crossbow (meisterhaft)
+1024	?	Ash_Plan_Equipment_RopeShoes_Meister.Name	Bauplan: Rope Shoes (meisterhaft)
+1025	?	Ash_Plan_Equipment_RopeGloves_Meister.Name	Bauplan: Rope Gloves (meisterhaft)
+1026	?	Ash_Plan_Equipment_RopePants_Meister.Name	Bauplan: Rope Pants (meisterhaft)
+1027	?	Ash_Plan_Equipment_WoodenHat_Meister.Name	Bauplan: Wooden Hat (meisterhaft)
+1028	?	Ash_Plan_Ash_Recipe_Linen_Body_Meister.Name	Bauplan: Leinenhemd (meisterhaft)
+1029	?	Ash_Plan_Ash_Recipe_Linen_Legs_Meister.Name	Bauplan: Leinenhose (meisterhaft)
+1030	?	Ash_Plan_Workbench_MetalHatchet_Meister.Name	Bauplan: Metal Hatchet (meisterhaft)
+1031	?	Ash_Plan_Workbench_MetalPickaxe_Meister.Name	Bauplan: Metal Pickaxe (meisterhaft)
+1032	?	Ash_Plan_Workbench_Shovel_Meister.Name	Bauplan: Shovel (meisterhaft)
+1033	?	Ash_Plan_Workbench_Sword_Meister.Name	Bauplan: Curved Sword (meisterhaft)
+1034	?	Ash_Plan_Workbench_MetalSpear_Meister.Name	Bauplan: Metal Spear (meisterhaft)
+1035	?	Ash_Plan_Weapon_Metal_Axe_Meister.Name	Bauplan: Metal Axe (meisterhaft)
+1036	?	Ash_Plan_Weapon_Metal_Hammer_Meister.Name	Bauplan: Metal Hammer (meisterhaft)
+1037	?	Ash_Plan_Weapon_Metal_Polearm_Meister.Name	Bauplan: Metal Polearm (meisterhaft)
+1038	?	Ash_Plan_Equipment_RoughIronSword_Meister.Name	Bauplan: Rough Iron Sword (meisterhaft)
+1039	?	Ash_Plan_Equipment_ElegantCutlass_Meister.Name	Bauplan: Elegant Cutlass (meisterhaft)
+1040	?	Ash_Plan_Equipment_MetalJacket_Meister.Name	Bauplan: Metal Jacket (meisterhaft)
+1041	?	Ash_Plan_Equipment_MetalHat_Meister.Name	Bauplan: Metal Hat (meisterhaft)
+1042	?	Ash_Siegelkette.Name	Siegelkette
+1043	de	Ash_Siegelkette.Description	Bronzene Siegel-Rune an geflochtener Lederschnur. In den Rillen des alten Zeichens fließt ein schwaches, blau-grünes Licht.
+1044	de	Tool_CopperHatchet_Gut.Description	Beil mit Kupferklinge. Fällt Bäume schneller als Stein. Qualität: gut.
+1045	de	Tool_CopperHatchet_Meister.Description	Beil mit Kupferklinge. Fällt Bäume schneller als Stein. Qualität: meisterhaft.
+1046	de	Tool_CopperPickaxe_Gut.Description	Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein. Qualität: gut.
+1047	de	Tool_CopperPickaxe_Meister.Description	Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein. Qualität: meisterhaft.
+1048	de	Ash_Knife_Copper_Gut.Description	Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser. Qualität: gut.
+1049	de	Ash_Knife_Copper_Meister.Description	Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser. Qualität: meisterhaft.
+1050	?	Ash_Plan_Ash_Recipe_CopperHatchet_Meister.Name	Bauplan: Kupferbeil (meisterhaft)
+1051	?	Ash_Plan_Ash_Recipe_CopperPickaxe_Meister.Name	Bauplan: Kupferspitzhacke (meisterhaft)
+1052	?	Ash_Plan_Ash_Recipe_CopperKnife_Meister.Name	Bauplan: Kupfermesser (meisterhaft)
+1053	de	Ash_Bow_Legend.Name	Legendärer Bogen
+1054	de	Ash_Bow_Legend.Description	Ein uralter Bogen unbekannter Herkunft. Seine Pfeile fliegen weit und treffen tief.
+1055	de	Ash_Bow_Hunter_Gut.Description	Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: gut.
+1056	de	Ash_Bow_Hunter_Meister.Description	Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: meisterhaft.
+1057	de	Ash_Bow_Long_Gut.Description	Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: gut.
+1058	de	Ash_Bow_Long_Meister.Description	Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: meisterhaft.
+1059	?	Ash_Plan_Ash_Recipe_HunterBow_Meister.Name	Bauplan: Jagdbogen (meisterhaft)
+1060	?	Ash_Plan_Ash_Recipe_Longbow_Meister.Name	Bauplan: Langbogen (meisterhaft)
+1061	?	Ash_Wood_Ash.Name	Eschenholz
+1062	de	Ash_Wood_Ash.Description	Zähes helles Holz der Esche. Splittert nicht und eignet sich für Werkzeugstiele.
+1063	de	Tool_CopperHoe_Gut.Description	Hacke mit Kupferblatt. Lockert den Boden. Qualität: gut.
+1064	de	Tool_CopperHoe_Meister.Description	Hacke mit Kupferblatt. Lockert den Boden. Qualität: meisterhaft.
+1065	de	Tool_CopperHammer_Gut.Description	Hammer mit Kupferkopf zum Bauen und Ausbessern. Qualität: gut.
+1066	de	Tool_CopperHammer_Meister.Description	Hammer mit Kupferkopf zum Bauen und Ausbessern. Qualität: meisterhaft.
+1067	de	Ash_Knife_Iron_Gut.Description	Messer mit Eisenklinge. Qualität: gut.
+1068	de	Ash_Knife_Iron_Meister.Description	Messer mit Eisenklinge. Qualität: meisterhaft.
+1069	de	Tool_IronHoe_Gut.Description	Hacke mit Eisenblatt. Lockert den Boden. Qualität: gut.
+1070	de	Tool_IronHoe_Meister.Description	Hacke mit Eisenblatt. Lockert den Boden. Qualität: meisterhaft.
+1071	de	Tool_IronHammer_Gut.Description	Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern. Qualität: gut.
+1072	de	Tool_IronHammer_Meister.Description	Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern. Qualität: meisterhaft.
+1073	de	Tool_SteelHatchet_Gut.Description	Beil mit Stahlklinge. Fällt Bäume am schnellsten. Qualität: gut.
+1074	de	Tool_SteelHatchet_Meister.Description	Beil mit Stahlklinge. Fällt Bäume am schnellsten. Qualität: meisterhaft.
+1075	de	Tool_SteelPickaxe_Gut.Description	Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten. Qualität: gut.
+1076	de	Tool_SteelPickaxe_Meister.Description	Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten. Qualität: meisterhaft.
+1077	de	Tool_SteelShovel_Gut.Description	Schaufel mit Stahlblatt. Qualität: gut.
+1078	de	Tool_SteelShovel_Meister.Description	Schaufel mit Stahlblatt. Qualität: meisterhaft.
+1079	de	Ash_Knife_Steel_Gut.Description	Messer mit Stahlklinge. Scharf und kaum zu stumpfen. Qualität: gut.
+1080	de	Ash_Knife_Steel_Meister.Description	Messer mit Stahlklinge. Scharf und kaum zu stumpfen. Qualität: meisterhaft.
+1081	de	Tool_SteelHoe_Gut.Description	Hacke mit Stahlblatt. Lockert den Boden. Qualität: gut.
+1082	de	Tool_SteelHoe_Meister.Description	Hacke mit Stahlblatt. Lockert den Boden. Qualität: meisterhaft.
+1083	de	Tool_SteelHammer_Gut.Description	Hammer mit Stahlkopf zum Bauen und Ausbessern. Qualität: gut.
+1084	de	Tool_SteelHammer_Meister.Description	Hammer mit Stahlkopf zum Bauen und Ausbessern. Qualität: meisterhaft.
+1085	?	Ash_Plan_Ash_Recipe_CopperHoe_Meister.Name	Bauplan: Kupferhacke (meisterhaft)
+1086	?	Ash_Plan_Ash_Recipe_CopperHammer_Meister.Name	Bauplan: Kupferhammer (meisterhaft)
+1087	?	Ash_Plan_Ash_Recipe_IronKnife_Meister.Name	Bauplan: Eisenmesser (meisterhaft)
+1088	?	Ash_Plan_Ash_Recipe_IronHoe_Meister.Name	Bauplan: Eisenhacke (meisterhaft)
+1089	?	Ash_Plan_Ash_Recipe_IronHammer_Meister.Name	Bauplan: Eisenhammer (meisterhaft)
+1090	?	Ash_Plan_Ash_Recipe_SteelHatchet_Meister.Name	Bauplan: Stahlbeil (meisterhaft)
+1091	?	Ash_Plan_Ash_Recipe_SteelPickaxe_Meister.Name	Bauplan: Stahlspitzhacke (meisterhaft)
+1092	?	Ash_Plan_Ash_Recipe_SteelShovel_Meister.Name	Bauplan: Stahlschaufel (meisterhaft)
+1093	?	Ash_Plan_Ash_Recipe_SteelKnife_Meister.Name	Bauplan: Stahlmesser (meisterhaft)
+1094	?	Ash_Plan_Ash_Recipe_SteelHoe_Meister.Name	Bauplan: Stahlhacke (meisterhaft)
+1095	?	Ash_Plan_Ash_Recipe_SteelHammer_Meister.Name	Bauplan: Stahlhammer (meisterhaft)
+1096	en	Spell_Fireball.Description	Fireball is one of the simplest and most common spells used by Voodoo Pirates. At the same time, the spell can be very effective - not every enemy can resist the power of fire.
+1097	en	Spell_CreateFood.Description	A strange and ancient voodoo spell that summons from another world some juicy and delicious bananas. Warning. Frequent usage causes diarrhea.
+1098	en	Spell_CreateWater.Description	A strange and ancient voodoo spell that summons from another world some water bottles.
+1099	en	Spell_Firebomb.Description	Fire Bombs are not the most common spell used by Voodoo Pirates, as it damage too much area.
+1100	en	Spell_UnderwaterBreathing.Description	An ancient voodoo spell that will allow you to breathe underwater. Duration: 60 sec.
+1101	en	Spell_Healing.Description	The simplest voodoo spell that heals. Restores 25% health over time. Duration: 5 sec.
+1102	en	Spell_Meteor.Description	The most dangerous Pirate Voodoo. Summons many fiery pieces of stars from the "Sky", inflicting unthinkable damage on the area.
+1103	en	Spell_Teleportation.Description	A strange voodoo spell. Takes the sorcerer a short distance forward. But why would you want to do that?
+1104	en	Spell_MagicShield.Description	A tricky and rare voodoo spell that increases a character's damage resistance by 50%. Duration: 30 sec.
+1105	en	Spell_Armageddon.Name	Mark of Death
+1106	en	Spell_Armageddon.Description	Think carefully about how you will spend your last seconds on this island.
+1107	?	Magic.Name	Magic
+1108	en	Magic.Description	Grants basic magical power and the ability to use magical abilities.
+1109	en	Magic.SkillLevels	Allows to cast level 1 spells.
+1110	?	Magic.SkillLevels	Required 1 intelligence
+1111	en	Magic.SkillLevels	Allows to cast level 2 spells.
+1112	?	Magic.SkillLevels	Required 3 intelligence
+1113	en	Magic.SkillLevels	Allows to cast level 3 spells.
+1114	?	Magic.SkillLevels	Required 6 intelligence
+1115	?	Wizard.Name	Wizard
+1116	?	Wizard.Description	Grants additional magic powers.
+1117	en	Wizard.SkillLevels	Add 5 mana points and 0.5 mana regeneration per second.
+1118	?	Wizard.SkillLevels	Required Magic 1
+1119	en	Wizard.SkillLevels	Add 25 mana points and 1 mana regeneration per second.
+1120	en	Wizard.SkillLevels	Add 50 mana points and 3 mana regeneration per second.
+1121	?	Pyromancer.Name	Pyromancer
+1122	en	Pyromancer.Description	Increases the damage of fire spells.
+1123	en	Pyromancer.SkillLevels	Increase fire damage by 50%.
+1124	?	Pyromancer.SkillLevels	Required Magic 2
+1125	?	Mining.Name	Miner
+1126	en	Mining.Description	You do extra damage when destroying mines.
+1127	en	Mining.SkillLevels	Increase damage to mines by 50%.
+1128	en	Mining.SkillLevels	Increase damage to mines by 100%.
+1129	en	Mining.SkillLevels	Increase damage to mines by 150%.
+1130	?	Woodcutting.Name	Lumberjack
+1131	en	Woodcutting.Description	You do extra damage when you cut down trees.
+1132	en	Woodcutting.SkillLevels	Increase damage to trees by 50%.
+1133	en	Woodcutting.SkillLevels	Increase damage to trees by 100%.
+1134	en	Woodcutting.SkillLevels	Increase damage to trees by 150%.
+1135	?	Destroyer.Name	Shaolin Pirate
+1136	en	Destroyer.Description	Allows you to break trees and mines with your bare hands.
+1137	en	Destroyer.SkillLevels	Increase damage to trees and mines by 5 points.
+1138	en	Destroyer.SkillLevels	Required Lumberjack 3 and Miner 3
+1139	en	Melee.Name	The Fencer
+1140	en	Melee.Description	Grants additional damage when you using melee weapon.
+1141	en	Melee.SkillLevels	Increase melee damage by 20%.
+1142	en	Melee.SkillLevels	Increase melee damage by 40%.
+1143	en	Melee.SkillLevels	Increase melee damage by 60%.
+1144	?	Crit.Name	Heavy Hand
+1145	en	Crit.Description	You do more critical damage.
+1146	en	Crit.SkillLevels	Increase critical chance by 2.5%.
+1147	en	Crit.SkillLevels	Increase critical chance by 5%.
+1148	en	Crit.SkillLevels	Increase critical chance by 10%.
+1149	?	Executioner.Name	Executioner
+1150	en	Executioner.Description	You're good with a melee weapon!
+1151	en	Executioner.SkillLevels	Increase critical damage by 100%.
+1152	?	Executioner.SkillLevels	Required Heavy Hand 2
+1153	en	Ranged.Name	Son of Legolas
+1154	en	Ranged.Description	The bow is an extension of your hands!
+1155	en	Ranged.SkillLevels	Increase ranged damage by 10%.
+1156	en	Ranged.SkillLevels	Increase ranged damage by 20%.
+1157	en	Ranged.SkillLevels	Increase ranged damage by 30%.
+1158	?	Carrying.Name	Carrying
+1159	en	Carrying.Description	Years of training with heavy weights have done you good.
+1160	en	Carrying.SkillLevels	Increase max weight by 100.
+1161	?	Mule.Name	Mule
+1162	en	Mule.Description	You have learned to pack your goods more compactly.
+1163	en	Mule.SkillLevels	Increase inventory slots by 6.
+1164	?	Mule.SkillLevels	Required Carrying
+1165	?	Strongman.Name	Strongman
+1166	en	Strongman.Description	Experience is an opportunity to become a legendary pirate (who is hard to kill).
+1167	en	Strongman.SkillLevels	Increase max health by 25.
+1168	en	Strongman.SkillLevels	Increase max health by 50.
+1169	en	Strongman.SkillLevels	Increase max health by 100.
+1170	?	Effect_UnderwaterBreathing.Name	Underwater breathing
+1171	en	Effect_UnderwaterBreathing.Description	Allows to breath under water.
+1172	?	Effect_Healing.Description	Restores 25% health over time. Duration: 5 sec.
+1173	en	Effect_MagicShield.Description	Increases character damage resistance by 50%. Duration: 30 sec.
+1174	?	Effect_Bleeding.Name	Bleeding
+1175	?	Effect_Bleeding.Description	Loses 5 health per second. Duration: 10 seconds.
+1176	?	Effect_Trapped.Name	Trapped
+1177	en	Effect_Trapped.Description	Character can't move.
+1178	de	Ash_Cold.Name	Unterkühlt
+1179	de	Ash_Cold.Description	Dir ist kalt: Du kommst nur noch langsam voran. Wärme dich am Feuer, zieh dich wärmer an oder geh unter ein Dach.
+1180	?	Ash_Freezing.Name	Frierend
+1181	de	Ash_Freezing.Description	Du erfrierst: Du verlierst 1 Leben pro Sekunde, bis dir wieder wärmer ist.
+1182	de	Ash_Exhausted.Name	Erschöpft
+1183	de	Ash_Exhausted.Description	Du bist übermüdet: 30 Ausdauer weniger, bis du geschlafen hast.
+1184	de	Effect_AshSharpened.Name	Geschärft
+1185	de	Effect_AshSharpened.Description	Frisch geschärfte Klinge: +10 % Nahkampfschaden für die nächsten 50 Treffer.

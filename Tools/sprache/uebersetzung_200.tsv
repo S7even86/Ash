@@ -1,0 +1,200 @@
+200	Restricts the door to authorized players. Better than a simple lock.	Nur berechtigte Spieler kommen durch die Tür. Besser als ein einfaches Schloss.
+201	=	Schwefel
+202	=	Schwefel. Nicht essbar.
+203	=	Pulver
+204	=	Für jede Feuerwaffe und jeden Sprengstoff nötig.
+205	=	Zerriebene rote Blüten
+206	=	Für die Alchemie.
+207	=	Zerriebene blaue Blüten
+208	=	Eisenbarren
+209	=	Entsteht beim Schmelzen von Erz im Ofen.
+210	=	Steinschaufel
+211	=	Schaufel aus Stein. Gras umgraben gibt Lehm und Würmer zum Angeln, Sand umgraben gibt Sand.
+212	=	Riesige Keule
+213	=	Ein schweres Stück Holz für zwei Hände. Zuschlagen! Wenn das nicht hilft: weglaufen!
+214	=	Pökelsalz
+215	=	Gereinigtes Salz zum Einmachen.
+216	=	Brennstoff (Banane)
+217	=	Der beste Brennstoff, den du finden kannst.
+218	=	Brennstoff (Fleisch)
+219	=	Brennstoff (Kokosnuss)
+220	=	Glas
+221	=	Durchsichtig. Entsteht aus geschmolzenem Sand im Ofen. Zum Herstellen.
+222	=	Roter Trank
+223	=	Aus roten Blüten. Stellt Leben wieder her.
+224	=	Blauer Trank
+225	=	Aus blauen Blüten. Stellt Ausdauer wieder her.
+226	=	Stoff
+227	=	Handgewebter Stoff. Zum Herstellen.
+228	=	Bretter
+229	=	Wertvoller Baustoff aus Holz.
+230	=	Dünger
+231	Organic fertilizer for crop plots so plants grow.	Natürlicher Dünger für Beete, damit die Pflanzen wachsen.
+232	=	Krug
+233	=	Einfacher Krug.
+234	=	Seestern-Stücke
+235	=	Zerkleinerter Seestern. Für die Alchemie.
+236	=	Schriftrolle des Wissens
+237	=	Enthält altes Wissen. Benutzen gibt 100 Erfahrung.
+238	=	Buch des Wissens
+239	=	Enthält altes Wissen. Benutzen gibt 500 Erfahrung.
+240	=	Holzhammer
+241	=	Fester Holzhammer zum Reparieren und Ausbauen von Gebäuden.
+242	=	Steinbeil
+243	=	Ein scharfes Steinbeil zum Holzfällen.
+244	=	Metallbeil
+245	=	Ein scharfes Metallbeil zum Holzfällen.
+246	=	Steinspitzhacke
+247	A large stone pickaxe for mining stone, flint, ore and more.	Eine große Spitzhacke aus Stein für Stein, Feuerstein, Erz und mehr.
+248	=	Metallspitzhacke
+249	A large metal pickaxe for mining stone, flint, ore and more.	Eine große Spitzhacke aus Metall für Stein, Feuerstein, Erz und mehr.
+250	=	Schaufel
+251	=	Praktische alte Schaufel. Gras umgraben gibt Lehm und Würmer zum Angeln, Sand umgraben gibt Sand.
+252	=	Schwert
+253	=	Gebogenes Metallschwert. Unangefochten im Nahkampf.
+254	=	Kolben
+255	=	Teil eines verwickelten Mechanismus.
+256	=	Metallschloss
+257	=	Wichtiges Teil der Metalltruhe.
+258	=	Einfaches Türschloss
+259	For personal use only. You need a key to open it. Don't lose the key, or craft a new one!	Nur für dich. Zum Öffnen brauchst du einen Schlüssel. Verlier ihn nicht – sonst stell einen neuen her!
+260	=	Holzknüppel
+261	=	Einfacher Holzknüppel.
+262	=	Dietrich
+263	=	Dietriche öffnen Schlösser.
+264	=	Scharfer Stein
+265	=	Ein scharfer Stein zum Sammeln von Rohstoffen.
+266	=	Bauplan
+267	The building plan is used to build twig structures.	Mit dem Bauplan baust du Gebäude aus Zweigen.
+268	=	Hose
+269	=	Wer nicht weiß, was hinter der nächsten Ecke lauert, trägt besser eine bequeme Hose.
+270	=	Hut
+271	=	Der Hut ist perfekt, deine Haare aber auch. Schwierige Wahl …
+272	=	Handschuhe
+273	Hands that do dark deeds need gloves to match.	Hände, die dunkle Taten vollbringen, brauchen passende Handschuhe.
+274	=	Stiefel
+275	=	In diesen Stiefeln fühlst du dich sehr mutig. Vielleicht liegt es an den fünf Zentimetern Absatz.
+276	=	Jacke
+277	You didn't say 'best-dressed buccaneer', but if people say it about you, let them.	Du hast nicht „bestgekleideter Freibeuter“ gesagt – aber wenn andere es sagen, lass sie.
+278	=	Kaputte Schaufel
+279	=	Kaputte Schaufel. Zum Graben ungeeignet, als einfache Waffe brauchbar.
+280	=	Holzspeer
+281	=	Einfacher Holzspeer. Eine leicht herzustellende Nahkampfwaffe.
+282	=	Metallspeer
+283	=	Ein starker Speer mit Metallspitze.
+284	=	Schlüssel
+285	This opens and closes the door lock. If you lose it, you lose access to the door.	Öffnet und schließt das Türschloss. Wer ihn verliert, kommt nicht mehr durch die Tür.
+286	=	Metalljacke
+287	=	Eng geschnürt gegen die kalte Seeluft – praktisch und verlässlich.
+288	=	Goldjacke
+289	=	Fast so prunkvoll wie die Prahlerei, die du vor deinen schlechter gekleideten Gefährten hältst.
+290	=	Helle Lederstiefel
+291	=	Halten Schlamm und Sand meist draußen – für Piraten mit empfindlichen Zehen.
+292	=	Dunkle Lederstiefel
+293	=	Eine Reise in die Wildnis geplant? Dann brauchst du diese festen Stiefel gegen die messerscharfen Felsen.
+294	=	Lederschuhe
+295	=	Für alle, die das Deck unter den Füßen und den Sand zwischen den Zehen spüren wollen.
+296	=	Pantoffeln
+297	=	Nicht gerade gut für die Füße. Aber man läuft bequem darin.
+298	=	Seilschuhe
+299	=	Helle Lederhandschuhe
+300	Getting your hands dirty is for dishonourable types, so wear these gloves and feign innocence.	Schmutzige Hände sind etwas für Ehrlose – trag diese Handschuhe und spiel den Unschuldigen.
+301	=	Dunkle Lederhandschuhe
+302	=	Diese Handschuhe haben wohl schon den einen oder anderen Schatz gegriffen.
+303	=	Seilhandschuhe
+304	=	Jahre nicht ganz ehrlicher harter Arbeit haben diese einst makellosen Handschuhe abgenutzt.
+305	=	Blauer Hut
+306	=	Ein ordentlicher Hut, modisch und doch zurückhaltend – für Piraten, die wissen, was sie wollen.
+307	=	Metallhut
+308	=	So stilvoll wie deine mühelosen Siege. Und er hält das Blut aus den Haaren.
+309	=	Goldhut
+310	=	Hochwertiger Kopfschutz, der beste für deinen Kopf. Aber zu welchem Preis?
+311	=	Kapitänshut
+312	=	Leder, Gold und geschickte Hände – mehr braucht es nicht für den besten Hut der Welt!
+313	=	Holzhut
+314	=	Nicht gerade modisch. Aber Kopfschutz ist wichtiger, oder?
+315	=	Helle Lederhose
+316	=	Ihre schlichte Einfachheit hat etwas Geheimnisvolles. Und sie versteckt Schmutz sehr gut.
+317	=	Dunkle Lederhose
+318	=	Sogar deine Hose hat Goldplatten … ach, vergiss es.
+319	=	Seilhose
+320	=	Diese Hose zeugt von Sorglosigkeit und Faulheit. Aber sie sieht gut aus.
+321	=	Grobes Eisenschwert
+322	=	Ein mächtiges Zweihandschwert. Weit ausholen und kräftig zubeißen.
+323	=	Eleganter Säbel
+324	=	Ein eleganter Zweihandsäbel. Gleitet durch Piraten wie ein Messer durch Butter (oder Banane).
+325	=	Rapier
+326	=	Rapier. Unangefochten im Nahkampf.
+327	=	Gebratenes Krabbenfleisch
+328	=	Verbranntes Fleisch
+329	=	Knusprige Kruste. Nicht essbar.
+330	=	Verbranntes Krabbenfleisch
+331	=	Goldbarren
+332	=	Entsteht beim Schmelzen von Golderz und Goldgegenständen im Ofen.
+333	=	Knochenstaub
+334	=	Knochenpulver. Sieht unheimlich aus. Aufgabengegenstand.
+335	=	Knochenmechanismus
+336	=	Ein magischer Mechanismus aus Gold, Metall und Knochenstaub. Aufgabengegenstand.
+337	=	Seestern-Kette
+338	=	Sieht sehr festlich und etwas protzig aus. Aufgabengegenstand.
+339	=	Untersuche diesen Gegenstand, um ein neues Rezept zu lernen. Aufgabengegenstand.
+340	=	Seemannspistole
+341	=	Garantiert findest du keine unauffälligere Pistole als diese.
+342	=	Goldpistole
+343	=	Funktioniert sie? Keine Ahnung, aber sieh dir diese herrliche Goldpistole an.
+344	=	Seemanns-Donnerbüchse
+345	=	Manchmal stellt nur eine sauber abgefeuerte Ladung Schrot die Ordnung wieder her.
+346	=	Langgewehr
+347	=	Tu deine Pflicht und benutz es nicht – aus der Ferne zu kämpfen ist ehrlos.
+348	=	Pistolenmunition
+349	Small round death balls. Ammunition for pistols.	Kleine runde Todeskugeln. Munition für Pistolen.
+350	=	Donnerbüchsen-Munition
+351	Small round death balls. Ammunition for the blunderbuss.	Kleine runde Todeskugeln. Munition für die Donnerbüchse.
+352	=	Gewehrmunition
+353	Small round death balls. Ammunition for the rifle.	Kleine runde Todeskugeln. Munition für das Gewehr.
+354	=	Metallaxt
+355	=	Verlässliche, sehr schwere Enteraxt aus Metall.
+356	=	Metallhammer
+357	=	Schwerer Metallhammer. Treibt große Nägel ein. Oder zertrümmert Skelettschädel.
+358	=	Metall-Stangenwaffe
+359	=	Eine gefährliche, scharfe Waffe. Selten in Piratenhand.
+360	=	Seestern-Axt
+361	=	Eine gefährliche Behelfswaffe aus Holz, Stoff und Seestern.
+362	=	Knochenhammer
+363	=	Manchmal reichen ein fremder Schädel und ein morscher Stock, um sich zu verteidigen.
+364	=	Knochen-Stangenwaffe
+365	=	Sieht wenig verlässlich aus, doch finstere Magie verleiht dieser Waffe ungeahnte Kraft.
+366	=	Einfaches Reparaturset
+367	=	Auf einen beschädigten Gegenstand ziehen, um ihn zu reparieren.
+368	=	Gutes Reparaturset
+369	Assault Rifle Magazine	Sturmgewehr-Magazin
+370	=	Goldenes Sturmgewehr-Magazin mit Patronen.
+371	=	Sturmgewehr
+372	=	Starkes, selbstgebautes automatisches Gewehr.
+373	=	Fackel
+374	Your best friend in the dark. Handmade. Gives light.	Dein bester Freund im Dunkeln. Selbstgemacht. Spendet Licht.
+375	=	Gold-Donnerbüchse
+376	=	Granatwerfer
+377	Handmade grenade launcher. Fires grenades that can explode on impact.	Selbstgebauter Granatwerfer. Verschießt Granaten, die beim Aufprall explodieren können.
+378	=	Granate
+379	=	Ein tödliches kleines Ding voller Sprengstoff.
+380	=	Bolzen
+381	=	Ein einfacher Bolzen mit Metallspitze. Bricht er nicht, kannst du ihn wieder aufheben.
+382	=	Schwere Armbrust
+383	Heavy metal crossbow. Cannot be reloaded while moving. Much stronger than a bow, but slow to fire.	Schwere Metallarmbrust. Nachladen nur im Stehen. Viel stärker als ein Bogen, aber langsam.
+384	=	Knochenarmbrust
+385	Light bone crossbow. Can be reloaded while moving. Much stronger than a bow, but slow to fire.	Leichte Knochenarmbrust. Nachladen auch in Bewegung. Viel stärker als ein Bogen, aber langsam.
+386	=	Bogen
+387	A master of the bow is often more dangerous than a man with a rifle.	Ein Meister des Bogens ist oft gefährlicher als ein Mann mit Gewehr.
+388	=	Feuersteinpfeil
+389	A basic arrow with a flint arrowhead. If it doesn't break, you can pick it up again.	Ein einfacher Pfeil mit Feuersteinspitze. Bricht er nicht, kannst du ihn wieder aufheben.
+390	=	Zum Schmücken deines Hauses.
+391	=	Wandfackel
+392	=	Eine Fackel an einer Holzhalterung, erhellt die Umgebung. Nur an einer Wand.
+393	=	Standfackel
+394	=	Eine Fackel auf einem kleinen Holzfuß, erhellt die Umgebung.
+395	=	Fester Holztisch. Zum Schmücken deines Hauses.
+396	=	Kleiner Holztisch
+397	=	Gedeckter Holztisch
+398	Festive Table	Festtafel
+399	=	Einfacher Hocker

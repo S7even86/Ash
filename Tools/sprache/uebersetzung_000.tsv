@@ -1,0 +1,200 @@
+0	=	Mais
+1	=	Stellt 5 % Leben und 15 % Hunger wieder her. Bis zu 3-mal stapelbar. Dauer: 10 Sekunden.
+2	=	Rübe
+3	=	Stellt 10 % Leben und Hunger wieder her und erhöht den Nahkampfschaden um 15. Dauer: 30 Sekunden.
+4	=	Kürbis
+5	=	Stellt 30 % Leben und Hunger wieder her und gibt 30 % Nahkampfwiderstand. Dauer: 60 Sekunden.
+6	=	Kohl
+7	=	Stellt 10 % Leben und Hunger wieder her und erhöht das maximale Leben um 25. Dauer: 60 Sekunden.
+8	=	Feuerball
+9	Mana cost: 5	Manakosten: 5
+10	=	Nahrung erschaffen
+11	Mana cost: 15	Manakosten: 15
+12	=	Wasser erschaffen
+13	=	Feuerbomben
+14	Mana cost: 25	Manakosten: 25
+15	=	Unterwasseratmung
+16	Mana cost: 10	Manakosten: 10
+17	=	Heilung
+18	=	Meteor
+19	Mana cost: 50	Manakosten: 50
+20	=	Teleportation
+21	Mana cost: 15	Manakosten: 15
+22	Magic Shield	Magischer Schild
+23	Mana cost: 30	Manakosten: 30
+24	Max Health	Maximales Leben
+25	=	Das maximale Leben der Figur.
+26	Health Regeneration	Lebensregeneration
+27	=	Wie schnell sich das Leben der Figur erholt.
+28	Max Energy	Maximale Ausdauer
+29	=	Die maximale Ausdauer der Figur.
+30	Energy Regeneration	Ausdauerregeneration
+31	=	Wie schnell sich die Ausdauer der Figur erholt.
+32	=	Stärke
+33	=	Beeinflusst den Grundschaden und das Tragegewicht der Figur.
+34	=	Geschick
+35	=	Beeinflusst kritischen Schaden und die Grundrüstung.
+36	=	Ausdauer
+37	=	Beeinflusst das maximale Leben und die Lebensregeneration.
+38	=	Intelligenz
+39	=	Beeinflusst den Grundschaden an Erzadern und Bäumen beim Sammeln.
+40	=	Glück
+41	=	Beeinflusst die Chance auf kritischen Schaden.
+42	=	Schaden
+43	=	Der Grundschaden, den die Figur austeilt.
+44	Critical Damage	Kritischer Schaden
+45	=	Der kritische Schaden, den die Figur austeilt.
+46	Critical Chance	Kritische Chance
+47	=	Die Chance, kritischen Schaden zu verursachen.
+48	Max Weight	Maximales Gewicht
+49	=	Das größte Gewicht, das die Figur tragen kann.
+50	=	Rüstung
+51	=	Die Grundrüstung der Figur.
+52	Woodcutting Damage	Holzfällschaden
+53	=	Der Grundschaden beim Fällen von Bäumen.
+54	Mining Damage	Abbauschaden
+55	=	Der Grundschaden beim Abbauen von Gestein.
+56	Attack Range	Angriffsreichweite
+57	=	Reichweite des Waffenangriffs.
+58	Shooting Rate	Schussrate
+59	=	Schussrate für alle Fernkampfwaffen.
+60	Shooting Range	Schussweite
+61	Ranged weapon range.	Reichweite der Fernkampfwaffen.
+62	Inventory Slots	Inventarplätze
+63	Maximum number of inventory slots.	Höchstzahl der Plätze im Inventar.
+64	Explosive Damage	Explosionsschaden
+65	=	Explosionsschaden.
+66	Explosion Radius	Explosionsradius
+67	The radius in which explosion damage is dealt.	Der Radius, in dem Explosionsschaden entsteht.
+68	Explosion Inner Radius	Innerer Explosionsradius
+69	The radius in which full explosion damage is dealt.	Der Radius, in dem der volle Explosionsschaden entsteht.
+70	Max Mana	Maximales Mana
+71	=	Das maximale Mana der Figur.
+72	Mana Regeneration	Manaregeneration
+73	=	Wie schnell sich das Mana der Figur erholt.
+74	Initial Level	Anfangsstufe
+75	=	Anfangsstufe der Figur.
+76	Extra Level	Zusatzstufe
+77	=	Unterschied zwischen Anfangsstufe und aktueller Stufe der Figur.
+78	=	Bonusschaden (gesamt)
+79	=	Bonusschaden % (gesamt)
+80	=	Bonusschaden (Nahkampf)
+81	=	Bonusschaden % (Nahkampf)
+82	=	Bonusschaden (Fernkampf)
+83	=	Bonusschaden % (Fernkampf)
+84	=	Bonusschaden (Feuer)
+85	=	Bonusschaden % (Feuer)
+86	=	Bonusschaden (Explosion)
+87	=	Bonusschaden % (Explosion)
+88	=	Bonuswiderstand (gesamt)
+89	=	Bonuswiderstand % (gesamt)
+90	=	Bonuswiderstand (Nahkampf)
+91	=	Bonuswiderstand % (Nahkampf)
+92	=	Bonuswiderstand (Fernkampf)
+93	=	Bonuswiderstand % (Fernkampf)
+94	=	Bonuswiderstand (Feuer)
+95	=	Bonuswiderstand % (Feuer)
+96	=	Bonuswiderstand (Explosion)
+97	=	Bonuswiderstand % (Explosion)
+98	Insulation	Isolation
+99	Protection from cold through the clothing you wear.	=
+100	Heat Protection	=
+101	Protection from heat through the clothing you wear.	=
+102	Flag	=
+103	Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.	=
+104	=	Lagerfeuer
+105	=	Zum Braten von Fleisch, zum Aufwärmen und als Licht.
+106	=	Werkbank
+107	=	Lege Material und Baupläne hinein, um fortgeschrittene Gegenstände herzustellen.
+108	=	Alchemistenkessel
+109	=	Großer Kessel, in dem sich verschiedene Getränke brauen lassen.
+110	=	Pressfass
+111	=	Stellt einen Kräutersud her.
+112	=	Mühlstein
+113	=	Dieses einfache Steingerät mahlt Rohstoffe zu neuen Stoffen.
+114	=	Mörser
+115	=	Dieses fortgeschrittene Steingerät mahlt Rohstoffe zu neuen Stoffen.
+116	=	Schmelzofen
+117	Needs wood, palm leaves or similar to run. Put unrefined resources in to refine them.	Braucht Holz, Palmblätter oder Ähnliches als Brennstoff. Rohe Rohstoffe hinein, um sie zu veredeln.
+118	=	Forschungstisch
+119	=	Auf diesem Tisch entstehen Schriftrollen und Bücher.
+120	=	Kühlschrank
+121	=	Braucht Pökelsalz. Hält Verderbliches lange frisch.
+122	=	Komposttonne
+123	=	Große Tonne, in der Essen schneller verrottet.
+124	=	Übungspuppe
+125	=	Zum Üben und zum Testen von Waffenschaden.
+126	=	Einfache Truhe
+127	=	Eine kleine Truhe zum Lagern.
+128	=	Metalltruhe
+129	=	Große, sichere Metalltruhe zum Lagern.
+130	=	Bett
+131	This bed may not be the most comfortable, but it serves as your respawn point.	Nicht das bequemste Bett, aber hier erwachst du nach dem Tod.
+132	=	Holztür
+133	=	Eine stabile Holztür als Eingang. Lässt sich abschließen.
+134	=	Verstärkte Tür
+135	=	Eine verstärkte Holztür als Eingang. Lässt sich abschließen.
+136	=	Holzfenster
+137	=	Einfache hölzerne Fenstergitter.
+138	=	Wasserkrug
+139	=	Krug mit Wasser. Für die Alchemie.
+140	=	Fundament
+141	=	Ohne Fundament kein Bau. Dieses ist aus festem Holz.
+142	Triangle Foundation	Dreieck-Fundament
+143	=	Für Bauten nötig. Dreieckig.
+144	=	Rampe
+145	=	Eine schräge Holzrampe für den Weg nach oben oder unten.
+146	=	Decke
+147	=	Eine stabile Holzdecke, trennt innen von außen und dient als Boden für das nächste Stockwerk.
+148	=	Dreieck-Decke
+149	=	Eine stabile dreieckige Holzdecke, trennt innen von außen und dient als Boden für das nächste Stockwerk.
+150	=	Wand
+151	=	Eine feste Holzwand: trennt innen von außen, teilt Räume und trägt den Bau.
+152	Door Frame	Türrahmen
+153	=	Eine Holzwand mit Eingang.
+154	Window Frame	Fensterrahmen
+155	=	Eine Holzwand mit Fensteröffnung.
+156	=	Zaun
+157	=	Ein Holzzaun. Niedrig, aber stabil.
+158	=	Treppe
+159	=	Holztreppe für den Weg zwischen den Stockwerken.
+160	=	Schrägwand links
+161	=	Eine feste schräge Holzwand: trennt innen von außen und trägt den Bau. Gehört zum Dach.
+162	=	Schrägwand rechts
+163	=	Giebelwand
+164	=	Eine feste dreieckige Holzwand unter dem Dach: trennt innen von außen und trägt den Bau.
+165	=	Dach
+166	An inclined roof made of wood and palm leaves.	Ein schräges Dach aus Holz und Palmblättern.
+167	=	Halbes Dach
+168	A half inclined roof made of wood and palm leaves.	Ein halbes schräges Dach aus Holz und Palmblättern.
+169	=	Gebratenes Fleisch
+170	=	Stillt den Hunger und gibt beim Verdauen Leben zurück.
+171	=	Steinfundament
+172	=	Ohne Fundament kein Bau. Dieses ist aus gemauertem Stein.
+173	Triangle Stone Foundation	Dreieck-Steinfundament
+174	=	Steinrampe
+175	=	Eine schräge Steinrampe für den Weg nach oben oder unten.
+176	=	Steindecke
+177	=	Eine stabile Steindecke, trennt innen von außen und dient als Boden für das nächste Stockwerk.
+178	=	Dreieck-Steindecke
+179	=	Eine stabile dreieckige Steindecke, trennt innen von außen und dient als Boden für das nächste Stockwerk.
+180	=	Steinwand
+181	=	Eine Steinwand: trennt innen von außen, teilt Räume und trägt den Bau.
+182	Stone Door Frame	Stein-Türrahmen
+183	=	Eine Steinwand mit Eingang.
+184	Stone Window Frame	Stein-Fensterrahmen
+185	=	Eine Steinwand mit Fensteröffnung.
+186	=	Steinzaun
+187	=	Ein Steinzaun. Niedrig, aber stabil.
+188	=	Steintreppe
+189	=	Steintreppe für den Weg zwischen den Stockwerken.
+190	=	Stein-Schrägwand links
+191	=	Eine feste schräge Steinwand: trennt innen von außen und trägt den Bau. Gehört zum Dach.
+192	=	Stein-Schrägwand rechts
+193	=	Stein-Giebelwand
+194	=	Eine feste dreieckige Steinwand unter dem Dach: trennt innen von außen und trägt den Bau.
+195	=	Steindach
+196	An inclined roof made of wooden planks.	Ein schräges Dach aus Holzbrettern.
+197	=	Halbes Steindach
+198	A half inclined roof made of wooden planks.	Ein halbes schräges Dach aus Holzbrettern.
+199	=	Metall-Türschloss

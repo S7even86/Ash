@@ -1,0 +1,142 @@
+800	Canning Salt	Pökelsalz
+801	=	Sand
+802	Ordinary sand. Use it to make glass: put sand in the furnace and wait.	Gewöhnlicher Sand. Daraus wird Glas: Sand in den Ofen legen und warten.
+803	=	Seestern
+804	=	Roter Seestern. Für verschiedene Gegenstände.
+805	=	Scharfe rote Paprika.
+806	Gold Plate	Goldplatte
+807	=	Ein luxuriöses kleines Ding. Teuer.
+808	=	Kokosnuss
+809	Coconut. Hard shell. Quenches thirst.	Kokosnuss. Harte Schale. Stillt den Durst.
+810	Half a Coconut	Halbe Kokosnuss
+811	=	Eine halbe Kokosnuss. Stillt den Durst.
+812	=	Banane
+813	Yellow and tasty.	Gelb und lecker.
+814	Red Drink	Roter Trank
+815	Blue Drink	Blauer Trank
+816	=	Rote Blüten
+817	=	Blaue Blüten
+818	Shredded Red Flowers	Zerriebene rote Blüten
+819	Shredded Blue Flowers	Zerriebene blaue Blüten
+820	Glass Bottle	=
+821	A glass bottle. Holds 8 sips.	=
+822	=	Lehm
+823	Fresh clay. Take a shovel and dig up grass to get clay.	Frischer Lehm. Mit einer Schaufel Gras umgraben, dann gibt es Lehm.
+824	=	Brennstoff
+825	Spoiled Coconut	Verdorbene Kokosnuss
+826	Spoiled coconut. Better not eat it.	Verdorbene Kokosnuss. Besser nicht essen.
+827	Spoiled Banana	Verdorbene Banane
+828	Spoiled banana. Better not eat it.	Verdorbene Banane. Besser nicht essen.
+829	=	Zucker
+830	=	Süß und lecker.
+831	Starfish Fractions	Seestern-Stücke
+832	Sea Drink	Meerestrank
+833	Scroll of Knowledge	Schriftrolle des Wissens
+834	=	Enthält altes Wissen.
+835	Book of Knowledge	Buch des Wissens
+836	Ancient Knowledge	Altes Wissen
+837	=	Eine Lehmtafel mit nützlichem Wissen.
+838	Metal Lock	Metallschloss
+839	=	Krummschwert
+840	=	Gebogenes Metallschwert. Unangefochten im Nahkampf.
+841	=	Verlässliches Metallschwert mit Goldverzierung. Unangefochten im Nahkampf.
+842	=	Knochenbein
+843	Someone's bone leg. Why hasn't it fallen apart? Could be used as a weapon.	Jemandes Knochenbein. Warum ist es nicht zerfallen? Taugt als Waffe.
+844	=	Knochenarm
+845	Someone's bone arm. Why hasn't it fallen apart? Could be used as a weapon.	Jemandes Knochenarm. Warum ist er nicht zerfallen? Taugt als Waffe.
+846	Simple Door Lock	Einfaches Türschloss
+847	Metal Door Lock	Metall-Türschloss
+848	=	Stellt eine Flüssigkeit her.
+849	=	Hält Verderbliches lange frisch.
+850	Needs wood, palm leaves or similar to run. Put unrefined resources in to refine them.	Braucht Holz, Palmblätter oder Ähnliches als Brennstoff. Rohe Rohstoffe hinein, um sie zu veredeln.
+851	Simple Chest	Einfache Truhe
+852	=	Lagertruhe
+853	=	Fenster
+854	=	Ein stabiles Holzfenster.
+855	=	Münzen
+856	=	Gold. Öffnet fast jede Tür.
+857	The building plan is used to build twig structures. Hold the right mouse button for the ring menu of buildable structures. You can build in unclaimed areas.	Mit dem Bauplan baust du aus Zweigen. Rechte Maustaste halten öffnet das Ringmenü mit allen Bauteilen. Bauen geht auch auf freiem Land.
+858	=	Rotes Kopftuch
+859	=	Nicht die feinste Kopfbedeckung, aber das Zeichen von jemandem, der die Seefahrt kennt. Rot.
+860	=	Gelbes Kopftuch
+861	=	Nicht die feinste Kopfbedeckung, aber das Zeichen von jemandem, der die Seefahrt kennt. Gelb.
+862	T-Shirt	Hemd
+863	=	Aus den Segeln gestrandeter Schiffe. Nach einer Weile vergisst du den leicht seltsamen Geruch.
+864	=	Blaue Hose
+865	Rats nested in these, but after a quick wipe you'd hardly tell.	Ratten haben darin genistet, aber nach kurzem Abwischen merkt man es kaum.
+866	=	Was gibt es Besseres als einen schweren Goldbarren?
+867	=	Rohes Krabbenfleisch
+868	=	Verdorbenes Krabbenfleisch
+869	=	Gregs Schlüssel
+870	=	Ein alter goldener Schlüssel. Aufgabengegenstand.
+871	Greg's Bag of Things	Gregs Beutel
+872	=	Ein Stoffbündel mit Gregs Sachen. Aufgabengegenstand.
+873	=	Gregs Geldbeutel
+874	=	Gregs Lederbeutel voller Goldmünzen. Aufgabengegenstand.
+875	=	Steintafel
+876	An ancient stone tablet covered in strange symbols. Quest item.	Eine alte Steintafel mit unverständlichen Zeichen. Aufgabengegenstand.
+877	=	Bauplan: Knochenstaub
+878	=	Rezept für Knochenstaub. Aufgabengegenstand.
+879	=	Bauplan: Knochenmechanismus
+880	Recipe for the magical bone mechanism. Quest item.	Rezept für den magischen Knochenmechanismus. Aufgabengegenstand.
+881	Starfish Necklace Blueprint	Bauplan: Seestern-Kette
+882	=	Bauplan für eine Seestern-Kette. Aufgabengegenstand.
+883	=	Holztafel
+884	=	Ein Stück Holz mit Stoff bespannt. Beschreibt, wie man eine Seestern-Kette macht. Aufgabengegenstand.
+885	=	Knochen
+886	A very ancient-looking bone. It must have been used for something!	Ein uralt wirkender Knochen. Er muss für etwas gedient haben!
+887	=	Verwüster
+888	=	Eine Waffe aus einer anderen Piratenwelt.
+889	A basic arrow with a flint arrowhead. If it doesn't break, you can pick it up again.	Ein einfacher Pfeil mit Feuersteinspitze. Bricht er nicht, kannst du ihn wieder aufheben.
+890	=	Geheimplan
+891	Lets you build secret chests with secret loot.	Baut geheime Truhen mit geheimer Beute.
+892	=	Bilder-Plan
+893	Lets you place pictures.	Erlaubt das Aufhängen von Bildern.
+894	=	Maissamen
+895	=	Maissamen. Für den Anbau.
+896	=	Rübensamen
+897	=	Rübensamen. Für den Anbau.
+898	=	Kürbissamen
+899	=	Kürbissamen. Für den Anbau.
+900	=	Paprikasamen
+901	=	Paprikasamen. Für den Anbau.
+902	=	Kohlsamen
+903	=	Kohlsamen. Für den Anbau.
+904	=	Diese Getreidepflanze wächst am besten auf offenem, fruchtbarem Boden. Man kann den Kolben essen, aber klügere Köche wissen mehr damit anzufangen.
+905	=	Saftige, leckere Rüben, roh oder gekocht.
+906	=	Gut für Halloween und zum Kochen. Man kann ihn aber auch roh essen.
+907	A vitamin-rich vegetable. The least favourite treat of little pirates!	Ein vitaminreiches Gemüse. Bei kleinen Piraten am wenigsten beliebt!
+908	=	Ei
+909	=	Hühnerei. Unter den richtigen Bedingungen schlüpft ein Küken.
+910	Caught Chick	Gefangenes Küken
+911	=	Das Küken in deiner Tasche. Was machst du jetzt damit?
+912	=	Würmer
+913	Ordinary worms. Voodoo pirates use them for the most horrible spells (but that's just a rumour).	Gewöhnliche Würmer. Voodoo-Piraten wirken damit die schrecklichsten Zauber (aber das ist nur ein Gerücht).
+914	=	Blauer Fisch
+915	=	Roher Fisch stillt den Hunger, ist aber ungesund.
+916	=	Orangefarbener Fisch
+917	=	Türkiser Fisch
+918	=	Gestreifter Fisch
+919	Oak Wood	=
+920	The hard wood of the oak. Its tannins turn hide into leather.	=
+921	Copper Ore	=
+922	Greenish tarnished ore. Smelted in the furnace.	=
+923	Yarrow	=
+924	A healing herb with white umbels. Stops bleeding.	=
+925	Nettle	=
+926	Stings the skin but strengthens the body. Its fibres can be spun.	=
+927	Moss	=
+928	Soft forest moss. Soaks up blood and water.	=
+929	Wild Berries	=
+930	Sweet berries from the forest edge. Ease hunger a little and spoil quickly.	=
+931	Hide	=
+932	A thick animal hide. Warm, but must be tanned for leather.	=
+933	Sinew	=
+934	Tough animal sinew. For bowstrings and bindings.	=
+935	Bone	=
+936	Animal bone. Material for knives and tools.	=
+937	Wool	=
+938	Spun wool. Keeps you warm even when damp.	=
+939	Stick	=
+940	A straight, dry branch from the bushes. For tool handles, torches and making fire.	=
+942	Read once, craft forever. Use it to learn the recipe.	=

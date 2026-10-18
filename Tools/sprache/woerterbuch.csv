@@ -1,0 +1,1185 @@
+quelle,en,de
+Corn,Corn,Mais
+Restores 5% health and 15% hunger. Can stack 3 times. Duration: 10 seconds.,Restores 5% health and 15% hunger. Can stack 3 times. Duration: 10 seconds.,Stellt 5 % Leben und 15 % Hunger wieder her. Bis zu 3-mal stapelbar. Dauer: 10 Sekunden.
+Beet,Beet,Rübe
+Restores 10% health and hunger and increase melee damage by 15. Duration: 30 seconds.,Restores 10% health and hunger and increase melee damage by 15. Duration: 30 seconds.,Stellt 10 % Leben und Hunger wieder her und erhöht den Nahkampfschaden um 15. Dauer: 30 Sekunden.
+Pumpkin,Pumpkin,Kürbis
+Restores 30% health and hunger and add 30% melee resistance. Duration: 60 seconds.,Restores 30% health and hunger and add 30% melee resistance. Duration: 60 seconds.,Stellt 30 % Leben und Hunger wieder her und gibt 30 % Nahkampfwiderstand. Dauer: 60 Sekunden.
+Cabbage,Cabbage,Kohl
+Restores 10% health and hunger and increase max health by 25. Duration: 60 seconds.,Restores 10% health and hunger and increase max health by 25. Duration: 60 seconds.,Stellt 10 % Leben und Hunger wieder her und erhöht das maximale Leben um 25. Dauer: 60 Sekunden.
+Fireball,Fireball,Feuerball
+Manacost: 5,Mana cost: 5,Manakosten: 5
+Create Food,Create Food,Nahrung erschaffen
+Manacost: 15,Mana cost: 15,Manakosten: 15
+Create Water,Create Water,Wasser erschaffen
+Fire Bombs,Fire Bombs,Feuerbomben
+Manacost: 25,Mana cost: 25,Manakosten: 25
+Underwater Breathing,Underwater Breathing,Unterwasseratmung
+Manacost: 10,Mana cost: 10,Manakosten: 10
+Healing,Healing,Heilung
+Meteor,Meteor,Meteor
+Manacost: 50,Mana cost: 50,Manakosten: 50
+Teleportation,Teleportation,Teleportation
+Manacost: 15.,Mana cost: 15,Manakosten: 15
+Magic shield,Magic Shield,Magischer Schild
+Manacost: 30,Mana cost: 30,Manakosten: 30
+Max health,Max Health,Maximales Leben
+The amount of maximum health of the character.,The amount of maximum health of the character.,Das maximale Leben der Figur.
+Health regeneration,Health Regeneration,Lebensregeneration
+Regenerating the character's health points.,Regenerating the character's health points.,Wie schnell sich das Leben der Figur erholt.
+Max energy,Max Energy,Maximale Ausdauer
+The amount of maximum energy of the character.,The amount of maximum energy of the character.,Die maximale Ausdauer der Figur.
+Energy regeneration,Energy Regeneration,Ausdauerregeneration
+Regenerating the character's energy points.,Regenerating the character's energy points.,Wie schnell sich die Ausdauer der Figur erholt.
+Strength,Strength,Stärke
+Affects the base damage and carried weight of the character.,Affects the base damage and carried weight of the character.,Beeinflusst den Grundschaden und das Tragegewicht der Figur.
+Agility,Agility,Geschick
+Affects critical damage and base armor.,Affects critical damage and base armor.,Beeinflusst kritischen Schaden und die Grundrüstung.
+Stamina,Stamina,Ausdauer
+Affects the stock of maximum health and health regeneration.,Affects the stock of maximum health and health regeneration.,Beeinflusst das maximale Leben und die Lebensregeneration.
+Intelligence,Intelligence,Intelligenz
+Affects the base damage to ore veins and trees when gathering resources.,Affects the base damage to ore veins and trees when gathering resources.,Beeinflusst den Grundschaden an Erzadern und Bäumen beim Sammeln.
+Luck,Luck,Glück
+Affects the chance of critical damage.,Affects the chance of critical damage.,Beeinflusst die Chance auf kritischen Schaden.
+Damage,Damage,Schaden
+The base damage that the character deals.,The base damage that the character deals.,"Der Grundschaden, den die Figur austeilt."
+Critical damage,Critical Damage,Kritischer Schaden
+The critical damage that the character deals.,The critical damage that the character deals.,"Der kritische Schaden, den die Figur austeilt."
+Critical chance,Critical Chance,Kritische Chance
+Shows the chance of dealing critical damage.,Shows the chance of dealing critical damage.,"Die Chance, kritischen Schaden zu verursachen."
+Max weight,Max Weight,Maximales Gewicht
+The maximum weight the character can carry.,The maximum weight the character can carry.,"Das größte Gewicht, das die Figur tragen kann."
+Armor,Armor,Rüstung
+The character's base armor.,The character's base armor.,Die Grundrüstung der Figur.
+Wood damage,Woodcutting Damage,Holzfällschaden
+The base damage that a character deals when chopping trees.,The base damage that a character deals when chopping trees.,Der Grundschaden beim Fällen von Bäumen.
+Mining damage,Mining Damage,Abbauschaden
+The base damage that a character deals when mining.,The base damage that a character deals when mining.,Der Grundschaden beim Abbauen von Gestein.
+Attack range,Attack Range,Angriffsreichweite
+Weapon attack range.,Weapon attack range.,Reichweite des Waffenangriffs.
+Shooting rate,Shooting Rate,Schussrate
+Shooting rate for any kind of ranged weapon.,Shooting rate for any kind of ranged weapon.,Schussrate für alle Fernkampfwaffen.
+Shooting range,Shooting Range,Schussweite
+Ranged weapons range.,Ranged weapon range.,Reichweite der Fernkampfwaffen.
+Inventory slots,Inventory Slots,Inventarplätze
+Max amount slots in the inventory.,Maximum number of inventory slots.,Höchstzahl der Plätze im Inventar.
+Explosive damage,Explosive Damage,Explosionsschaden
+Explosion damage.,Explosion damage.,Explosionsschaden.
+Explosive Radius,Explosion Radius,Explosionsradius
+The radius in which the explosion damage is dealt,The radius in which explosion damage is dealt.,"Der Radius, in dem Explosionsschaden entsteht."
+Explosive Inner Radius,Explosion Inner Radius,Innerer Explosionsradius
+The radius in which the full explosion damage is dealt,The radius in which full explosion damage is dealt.,"Der Radius, in dem der volle Explosionsschaden entsteht."
+Max mana,Max Mana,Maximales Mana
+The amount of maximum mana of the character.,The amount of maximum mana of the character.,Das maximale Mana der Figur.
+Mana regeneration,Mana Regeneration,Manaregeneration
+Regenerating the character's mana points.,Regenerating the character's mana points.,Wie schnell sich das Mana der Figur erholt.
+Initial level,Initial Level,Anfangsstufe
+Initial character level.,Initial character level.,Anfangsstufe der Figur.
+Extra level,Extra Level,Zusatzstufe
+Difference between initial and current level of the character.,Difference between initial and current level of the character.,Unterschied zwischen Anfangsstufe und aktueller Stufe der Figur.
+Bonus Damage (Overall),Bonus Damage (Overall),Bonusschaden (gesamt)
+Bonus Damage % (Overall),Bonus Damage % (Overall),Bonusschaden % (gesamt)
+Bonus Damage (Melee),Bonus Damage (Melee),Bonusschaden (Nahkampf)
+Bonus Damage % (Melee),Bonus Damage % (Melee),Bonusschaden % (Nahkampf)
+Bonus Damage (Ranged),Bonus Damage (Ranged),Bonusschaden (Fernkampf)
+Bonus Damage % (Ranged),Bonus Damage % (Ranged),Bonusschaden % (Fernkampf)
+Bonus Damage (Fire),Bonus Damage (Fire),Bonusschaden (Feuer)
+Bonus Damage % (Fire),Bonus Damage % (Fire),Bonusschaden % (Feuer)
+Bonus Damage (Explosion),Bonus Damage (Explosion),Bonusschaden (Explosion)
+Bonus Damage % (Explosion),Bonus Damage % (Explosion),Bonusschaden % (Explosion)
+Bonus Resistance (Overall),Bonus Resistance (Overall),Bonuswiderstand (gesamt)
+Bonus Resistance % (Overall),Bonus Resistance % (Overall),Bonuswiderstand % (gesamt)
+Bonus Resistance (Melee),Bonus Resistance (Melee),Bonuswiderstand (Nahkampf)
+Bonus Resistance % (Melee),Bonus Resistance % (Melee),Bonuswiderstand % (Nahkampf)
+Bonus Resistance (Ranged),Bonus Resistance (Ranged),Bonuswiderstand (Fernkampf)
+Bonus Resistance % (Ranged),Bonus Resistance % (Ranged),Bonuswiderstand % (Fernkampf)
+Bonus Resistance (Fire),Bonus Resistance (Fire),Bonuswiderstand (Feuer)
+Bonus Resistance % (Fire),Bonus Resistance % (Fire),Bonuswiderstand % (Feuer)
+Bonus Resistance (Explosion),Bonus Resistance (Explosion),Bonuswiderstand (Explosion)
+Bonus Resistance % (Explosion),Bonus Resistance % (Explosion),Bonuswiderstand % (Explosion)
+Isolation,Insulation,Isolation
+Schutz vor Kälte durch die getragene Kleidung.,Protection from cold through the clothing you wear.,Schutz vor Kälte durch die getragene Kleidung.
+Hitzeschutz,Heat Protection,Hitzeschutz
+Schutz vor Hitze durch die getragene Kleidung.,Protection from heat through the clothing you wear.,Schutz vor Hitze durch die getragene Kleidung.
+Flagge,Flag,Flagge
+"Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall.","Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.","Deine Flagge. In ihrem Umkreis gehört das Land dir, und nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall."
+Campfire,Campfire,Lagerfeuer
+"Perfect for cooking meat, staying warm, and providing light.","Perfect for cooking meat, staying warm, and providing light.","Zum Braten von Fleisch, zum Aufwärmen und als Licht."
+Workbench,Workbench,Werkbank
+Place materials along with blueprints in this to create certain advanced forged items.,Place materials along with blueprints in this to create certain advanced forged items.,"Lege Material und Baupläne hinein, um fortgeschrittene Gegenstände herzustellen."
+Alchemical Cauldron,Alchemical Cauldron,Alchemistenkessel
+Massive cauldron that can be used to create various drinks.,Massive cauldron that can be used to create various drinks.,"Großer Kessel, in dem sich verschiedene Getränke brauen lassen."
+Press Barrel,Press Barrel,Pressfass
+Used to create a herbal base.,Used to create a herbal base.,Stellt einen Kräutersud her.
+Millstone,Millstone,Mühlstein
+This simple stone contraption can be used to grind resources into new substances.,This simple stone contraption can be used to grind resources into new substances.,Dieses einfache Steingerät mahlt Rohstoffe zu neuen Stoffen.
+Mortar,Mortar,Mörser
+This advanced stone contraption can be used to grind resources into new substances.,This advanced stone contraption can be used to grind resources into new substances.,Dieses fortgeschrittene Steingerät mahlt Rohstoffe zu neuen Stoffen.
+Furnace,Furnace,Schmelzofen
+"Requires wood, palm leafs and etc, to activate. Put unrefined resources into this one to refine them.","Needs wood, palm leaves or similar to run. Put unrefined resources in to refine them.","Braucht Holz, Palmblätter oder Ähnliches als Brennstoff. Rohe Rohstoffe hinein, um sie zu veredeln."
+Research Table,Research Table,Forschungstisch
+This table can be used to create scrolls and books.,This table can be used to create scrolls and books.,Auf diesem Tisch entstehen Schriftrollen und Bücher.
+Fridge,Fridge,Kühlschrank
+Requires canning salt to run. Keeps perishables from spoiling for a long time.,Requires canning salt to run. Keeps perishables from spoiling for a long time.,Braucht Pökelsalz. Hält Verderbliches lange frisch.
+Compost Bin,Compost Bin,Komposttonne
+A large bin for increasing the rate of food decay.,A large bin for increasing the rate of food decay.,"Große Tonne, in der Essen schneller verrottet."
+Dummy,Dummy,Übungspuppe
+Used for training and weapon damage testing.,Used for training and weapon damage testing.,Zum Üben und zum Testen von Waffenschaden.
+Simple Chest,Simple Chest,Einfache Truhe
+A small chest to store goods in.,A small chest to store goods in.,Eine kleine Truhe zum Lagern.
+Metal Chest,Metal Chest,Metalltruhe
+Big and reliable metal chest to store goods in.,Big and reliable metal chest to store goods in.,"Große, sichere Metalltruhe zum Lagern."
+Bed,Bed,Bett
+"This bed may not make the most comfortable, but this one acts as a respawn point for you.","This bed may not be the most comfortable, but it serves as your respawn point.","Nicht das bequemste Bett, aber hier erwachst du nach dem Tod."
+Wooden Door,Wooden Door,Holztür
+A stable wooden door that provides entrance to structures. Can be locked for security.,A stable wooden door that provides entrance to structures. Can be locked for security.,Eine stabile Holztür als Eingang. Lässt sich abschließen.
+Reinforced Door,Reinforced Door,Verstärkte Tür
+A reinforced wooden door that provides entrance to structures. Can be locked for security.,A reinforced wooden door that provides entrance to structures. Can be locked for security.,Eine verstärkte Holztür als Eingang. Lässt sich abschließen.
+Wooden Window,Wooden Window,Holzfenster
+Simple wooden window bars.,Simple wooden window bars.,Einfache hölzerne Fenstergitter.
+Water Jar,Water Jar,Wasserkrug
+Jar with water. Used in alchemy.,Jar with water. Used in alchemy.,Krug mit Wasser. Für die Alchemie.
+Foundation,Foundation,Fundament
+A foundation is required to build structures. This one is made from sturdy wood.,A foundation is required to build structures. This one is made from sturdy wood.,Ohne Fundament kein Bau. Dieses ist aus festem Holz.
+Triagle Foundation,Triangle Foundation,Dreieck-Fundament
+Required to build structures in an area. Triangle shaped.,Required to build structures in an area. Triangle shaped.,Für Bauten nötig. Dreieckig.
+Ramp,Ramp,Rampe
+An inclined wooden ramp for travelling up or down.,An inclined wooden ramp for travelling up or down.,Eine schräge Holzrampe für den Weg nach oben oder unten.
+Ceiling,Ceiling,Decke
+"A stable wooden ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.","A stable wooden ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.","Eine stabile Holzdecke, trennt innen von außen und dient als Boden für das nächste Stockwerk."
+Triangle Ceiling,Triangle Ceiling,Dreieck-Decke
+"A stable triangle wooden ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.","A stable triangle wooden ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.","Eine stabile dreieckige Holzdecke, trennt innen von außen und dient als Boden für das nächste Stockwerk."
+Wall,Wall,Wand
+"A sturdy wooden wall that insulates the inside from the outside, separates rooms, and provides structural integrity.","A sturdy wooden wall that insulates the inside from the outside, separates rooms, and provides structural integrity.","Eine feste Holzwand: trennt innen von außen, teilt Räume und trägt den Bau."
+Doorframe,Door Frame,Türrahmen
+A wooden wall that provides entrance to a structure.,A wooden wall that provides entrance to a structure.,Eine Holzwand mit Eingang.
+Windowframe,Window Frame,Fensterrahmen
+A wooden wall with a hole for a window.,A wooden wall with a hole for a window.,Eine Holzwand mit Fensteröffnung.
+Fence,Fence,Zaun
+A wooden fence. A low but strong one.,A wooden fence. A low but strong one.,"Ein Holzzaun. Niedrig, aber stabil."
+Stairs,Stairs,Treppe
+Wooden stairs for traveling up or down levels.,Wooden stairs for traveling up or down levels.,Holztreppe für den Weg zwischen den Stockwerken.
+Sloped Wall Left,Sloped Wall Left,Schrägwand links
+"A sturdy wooden sloped wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.","A sturdy wooden sloped wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.",Eine feste schräge Holzwand: trennt innen von außen und trägt den Bau. Gehört zum Dach.
+Sloped Wall Right,Sloped Wall Right,Schrägwand rechts
+Top Triangle Wall,Top Triangle Wall,Giebelwand
+"A sturdy wooden top triangle wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.","A sturdy wooden top triangle wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.",Eine feste dreieckige Holzwand unter dem Dach: trennt innen von außen und trägt den Bau.
+Roof,Roof,Dach
+"An inclined roof, made from wood and palm leafs.",An inclined roof made of wood and palm leaves.,Ein schräges Dach aus Holz und Palmblättern.
+Half Roof,Half Roof,Halbes Dach
+"A half inclined roof, made from wood and palm leafs.",A half inclined roof made of wood and palm leaves.,Ein halbes schräges Dach aus Holz und Palmblättern.
+Cooked Meat,Cooked Meat,Gebratenes Fleisch
+Sates your hunger and provides health while being digested.,Sates your hunger and provides health while being digested.,Stillt den Hunger und gibt beim Verdauen Leben zurück.
+Stone Foundation,Stone Foundation,Steinfundament
+A foundation is required to build structures in an area. This one is made from brick-and-mortar.,A foundation is required to build structures in an area. This one is made from brick-and-mortar.,Ohne Fundament kein Bau. Dieses ist aus gemauertem Stein.
+Triagle Stone Foundation,Triangle Stone Foundation,Dreieck-Steinfundament
+Stone Ramp,Stone Ramp,Steinrampe
+An inclined stone ramp for travelling up or down.,An inclined stone ramp for travelling up or down.,Eine schräge Steinrampe für den Weg nach oben oder unten.
+Stone Ceiling,Stone Ceiling,Steindecke
+"A stable stone ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.","A stable stone ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.","Eine stabile Steindecke, trennt innen von außen und dient als Boden für das nächste Stockwerk."
+Triangle Stone Ceiling,Triangle Stone Ceiling,Dreieck-Steindecke
+"A stable triangle stone ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.","A stable triangle stone ceiling that insulates the inside from the outside, and doubles as a floor for higher levels.","Eine stabile dreieckige Steindecke, trennt innen von außen und dient als Boden für das nächste Stockwerk."
+Stone Wall,Stone Wall,Steinwand
+"A stone wall that insulates the inside from the outside, separates rooms, and provides structural integrity.","A stone wall that insulates the inside from the outside, separates rooms, and provides structural integrity.","Eine Steinwand: trennt innen von außen, teilt Räume und trägt den Bau."
+Stone Doorframe,Stone Door Frame,Stein-Türrahmen
+A stone wall that provides entrance to a structure.,A stone wall that provides entrance to a structure.,Eine Steinwand mit Eingang.
+Stone Windowframe,Stone Window Frame,Stein-Fensterrahmen
+A stone wall with a hole for a window.,A stone wall with a hole for a window.,Eine Steinwand mit Fensteröffnung.
+Stone Fence,Stone Fence,Steinzaun
+A stone fence. A low but strong one.,A stone fence. A low but strong one.,"Ein Steinzaun. Niedrig, aber stabil."
+Stone Stairs,Stone Stairs,Steintreppe
+Stone stairs for traveling up or down levels.,Stone stairs for traveling up or down levels.,Steintreppe für den Weg zwischen den Stockwerken.
+Stone Sloped Wall Left,Stone Sloped Wall Left,Stein-Schrägwand links
+"A sturdy stone sloped wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.","A sturdy stone sloped wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.",Eine feste schräge Steinwand: trennt innen von außen und trägt den Bau. Gehört zum Dach.
+Stone Sloped Wall Right,Stone Sloped Wall Right,Stein-Schrägwand rechts
+Stone Top Triangle Wall,Stone Top Triangle Wall,Stein-Giebelwand
+"A sturdy stone top triangle wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.","A sturdy stone top triangle wall that insulates the inside from the outside, separates rooms, and provides structural integrity. Used in conjunction with the roof.",Eine feste dreieckige Steinwand unter dem Dach: trennt innen von außen und trägt den Bau.
+Stone Roof,Stone Roof,Steindach
+"An inclined roof, made from wood planks.",An inclined roof made of wooden planks.,Ein schräges Dach aus Holzbrettern.
+Stone Half Roof,Stone Half Roof,Halbes Steindach
+"A half inclined roof, made from wood planks.",A half inclined roof made of wooden planks.,Ein halbes schräges Dach aus Holzbrettern.
+Metal Door Lock,Metal Door Lock,Metall-Türschloss
+Restricts access to the door for not authorized players. Better than a simple lock.,Restricts the door to authorized players. Better than a simple lock.,Nur berechtigte Spieler kommen durch die Tür. Besser als ein einfaches Schloss.
+Sulfur,Sulfur,Schwefel
+Sulfur. Inedible.,Sulfur. Inedible.,Schwefel. Nicht essbar.
+Powder,Powder,Pulver
+Necessary for any firearm or explosive.,Necessary for any firearm or explosive.,Für jede Feuerwaffe und jeden Sprengstoff nötig.
+Shredded Red Flowers,Shredded Red Flowers,Zerriebene rote Blüten
+Used in alchemy.,Used in alchemy.,Für die Alchemie.
+Shredded Blue Flowers,Shredded Blue Flowers,Zerriebene blaue Blüten
+Iron Ingot,Iron Ingot,Eisenbarren
+Created by refining metal ore in a furnace.,Created by refining metal ore in a furnace.,Entsteht beim Schmelzen von Erz im Ofen.
+Stone Shovel,Stone Shovel,Steinschaufel
+"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.","Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.","Schaufel aus Stein. Gras umgraben gibt Lehm und Würmer zum Angeln, Sand umgraben gibt Sand."
+Huge Club,Huge Club,Riesige Keule
+"A heavy two-handed piece of wood. Use it! If that fails, run away!","A heavy two-handed piece of wood. Use it! If that fails, run away!",Ein schweres Stück Holz für zwei Hände. Zuschlagen! Wenn das nicht hilft: weglaufen!
+Canning Salt,Canning Salt,Pökelsalz
+Refined salt. Used for canning food.,Refined salt. Used for canning food.,Gereinigtes Salz zum Einmachen.
+Fuel (Banana),Fuel (Banana),Brennstoff (Banane)
+The best fuel you could find.,The best fuel you could find.,"Der beste Brennstoff, den du finden kannst."
+Fuel (Meat),Fuel (Meat),Brennstoff (Fleisch)
+Fuel (Coconut),Fuel (Coconut),Brennstoff (Kokosnuss)
+Glass,Glass,Glas
+Transparent. A product of sand melting in a furnace. Used in crafting.,Transparent. A product of sand melting in a furnace. Used in crafting.,Durchsichtig. Entsteht aus geschmolzenem Sand im Ofen. Zum Herstellen.
+Red Drink,Red Drink,Roter Trank
+A drink made from red flowers. Restores health.,A drink made from red flowers. Restores health.,Aus roten Blüten. Stellt Leben wieder her.
+Blue Drink,Blue Drink,Blauer Trank
+A drink made from blue flowers. Restores stamina.,A drink made from blue flowers. Restores stamina.,Aus blauen Blüten. Stellt Ausdauer wieder her.
+Cloth,Cloth,Stoff
+Handmade cloth. Used in crafting.,Handmade cloth. Used in crafting.,Handgewebter Stoff. Zum Herstellen.
+Planks,Planks,Bretter
+Very valuable building resource. This one is made of wood.,Very valuable building resource. This one is made of wood.,Wertvoller Baustoff aus Holz.
+Fertilizer,Fertilizer,Dünger
+Organic fertilizer. Used to fertilize crop plots that the plants were able to grow.,Organic fertilizer for crop plots so plants grow.,"Natürlicher Dünger für Beete, damit die Pflanzen wachsen."
+Jar,Jar,Krug
+Simple jar.,Simple jar.,Einfacher Krug.
+Starfish Fractions,Starfish Fractions,Seestern-Stücke
+Shredded starfish. Used in alchemy.,Shredded starfish. Used in alchemy.,Zerkleinerter Seestern. Für die Alchemie.
+Scroll of Knowledge,Scroll of Knowledge,Schriftrolle des Wissens
+This one contains ancient knowledge. Using the scroll gives 100 experience.,This one contains ancient knowledge. Using the scroll gives 100 experience.,Enthält altes Wissen. Benutzen gibt 100 Erfahrung.
+Book of Knowledge,Book of Knowledge,Buch des Wissens
+This one contains ancient knowledge. Using the book gives 500 experience.,This one contains ancient knowledge. Using the book gives 500 experience.,Enthält altes Wissen. Benutzen gibt 500 Erfahrung.
+Mallet,Mallet,Holzhammer
+Sturdy wooden mallet. Used for repairing and improving buildings.,Sturdy wooden mallet. Used for repairing and improving buildings.,Fester Holzhammer zum Reparieren und Ausbauen von Gebäuden.
+Stone Hatchet,Stone Hatchet,Steinbeil
+A sharp stone hatchet for harvesting wood from trees.,A sharp stone hatchet for harvesting wood from trees.,Ein scharfes Steinbeil zum Holzfällen.
+Metal Hatchet,Metal Hatchet,Metallbeil
+A sharp metal hatchet for harvesting wood from trees.,A sharp metal hatchet for harvesting wood from trees.,Ein scharfes Metallbeil zum Holzfällen.
+Stone Pickaxe,Stone Pickaxe,Steinspitzhacke
+"A large stone pickaxe for harvesting stone, flint, ore and etc.","A large stone pickaxe for mining stone, flint, ore and more.","Eine große Spitzhacke aus Stein für Stein, Feuerstein, Erz und mehr."
+Metal Pickaxe,Metal Pickaxe,Metallspitzhacke
+"A large metal pickaxe for harvesting stone, flint, ore and etc.","A large metal pickaxe for mining stone, flint, ore and more.","Eine große Spitzhacke aus Metall für Stein, Feuerstein, Erz und mehr."
+Shovel,Shovel,Schaufel
+"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.","Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.","Praktische alte Schaufel. Gras umgraben gibt Lehm und Würmer zum Angeln, Sand umgraben gibt Sand."
+Sword,Sword,Schwert
+Curved metal sword. The undisputed ruler of short-range combat.,Curved metal sword. The undisputed ruler of short-range combat.,Gebogenes Metallschwert. Unangefochten im Nahkampf.
+Piston,Piston,Kolben
+Part of a complex mechanism.,Part of a complex mechanism.,Teil eines verwickelten Mechanismus.
+Metal Lock,Metal Lock,Metallschloss
+An important part of the metal chest.,An important part of the metal chest.,Wichtiges Teil der Metalltruhe.
+Simple Door Lock,Simple Door Lock,Einfaches Türschloss
+Only for personal use. For interaction you need to craft a key. Be careful not to lose the key or craft the new one!,"For personal use only. You need a key to open it. Don't lose the key, or craft a new one!",Nur für dich. Zum Öffnen brauchst du einen Schlüssel. Verlier ihn nicht – sonst stell einen neuen her!
+Wooden Club,Wooden Club,Holzknüppel
+Simple wooden club.,Simple wooden club.,Einfacher Holzknüppel.
+Lockpick,Lockpick,Dietrich
+Lockpicks are tools used to open locks.,Lockpicks are tools used to open locks.,Dietriche öffnen Schlösser.
+Sharp Stone,Sharp Stone,Scharfer Stein
+A sharp stone for harvesting resources.,A sharp stone for harvesting resources.,Ein scharfer Stein zum Sammeln von Rohstoffen.
+Building Plan,Building Plan,Bauplan
+The building plan is used to build twig tier structures.,The building plan is used to build twig structures.,Mit dem Bauplan baust du Gebäude aus Zweigen.
+Pants,Pants,Hose
+"When you don't know what's around the next corner, a comfortable pair of pants is probably a good idea.","When you don't know what's around the next corner, a comfortable pair of pants is probably a good idea.","Wer nicht weiß, was hinter der nächsten Ecke lauert, trägt besser eine bequeme Hose."
+Hat,Hat,Hut
+"This hat is perfect, but your hair is perfect too. Decisions, decisions...","This hat is perfect, but your hair is perfect too. Decisions, decisions...","Der Hut ist perfekt, deine Haare aber auch. Schwierige Wahl …"
+Gloves,Gloves,Handschuhe
+Hands that do dark deed need gloves to match.,Hands that do dark deeds need gloves to match.,"Hände, die dunkle Taten vollbringen, brauchen passende Handschuhe."
+Boots,Boots,Stiefel
+You feel very brave when wearing these boots. Maybe it's the two-inch lifts.,You feel very brave when wearing these boots. Maybe it's the two-inch lifts.,In diesen Stiefeln fühlst du dich sehr mutig. Vielleicht liegt es an den fünf Zentimetern Absatz.
+Jacket,Jacket,Jacke
+"You didn't say 'best-dressed bucaneer', but if people want to say it about you, let them.","You didn't say 'best-dressed buccaneer', but if people say it about you, let them.","Du hast nicht „bestgekleideter Freibeuter“ gesagt – aber wenn andere es sagen, lass sie."
+Broken Shovel,Broken Shovel,Kaputte Schaufel
+Broken shovel. Not suitable for digging. Can be used as a simple weapon.,Broken shovel. Not suitable for digging. Can be used as a simple weapon.,"Kaputte Schaufel. Zum Graben ungeeignet, als einfache Waffe brauchbar."
+Wooden Spear,Wooden Spear,Holzspeer
+Simple wooden spear. An easily made melee weapon.,Simple wooden spear. An easily made melee weapon.,Einfacher Holzspeer. Eine leicht herzustellende Nahkampfwaffe.
+Metal Spear,Metal Spear,Metallspeer
+A powerful spear tipped with metal.,A powerful spear tipped with metal.,Ein starker Speer mit Metallspitze.
+Key,Key,Schlüssel
+"This one could open and close the door lock. If you lose it, you lose access to door.","This opens and closes the door lock. If you lose it, you lose access to the door.","Öffnet und schließt das Türschloss. Wer ihn verliert, kommt nicht mehr durch die Tür."
+Metal Jacket,Metal Jacket,Metalljacke
+"Fastened tight against the cold sea air, this armor is practical and reliable.","Fastened tight against the cold sea air, this armor is practical and reliable.",Eng geschnürt gegen die kalte Seeluft – praktisch und verlässlich.
+Gold Jacket,Gold Jacket,Goldjacke
+Boasts nearly as many features as the boasting you'll be doing to your lesser garbed crewmates.,Boasts nearly as many features as the boasting you'll be doing to your lesser garbed crewmates.,"Fast so prunkvoll wie die Prahlerei, die du vor deinen schlechter gekleideten Gefährten hältst."
+Light Leather Boots,Light Leather Boots,Helle Lederstiefel
+"These boots generally keep mud and sand out, for pirates with precious toes.","These boots generally keep mud and sand out, for pirates with precious toes.",Halten Schlamm und Sand meist draußen – für Piraten mit empfindlichen Zehen.
+Dark Leather Boots,Dark Leather Boots,Dunkle Lederstiefel
+Planning a trip to the Wilds? Then you'll need these sturdy boots to survive its razor sharp rocks.,Planning a trip to the Wilds? Then you'll need these sturdy boots to survive its razor sharp rocks.,Eine Reise in die Wildnis geplant? Dann brauchst du diese festen Stiefel gegen die messerscharfen Felsen.
+Leather Shoes,Leather Shoes,Lederschuhe
+For those that like to feel the deck beneath their feet and the sand between their toes.,For those that like to feel the deck beneath their feet and the sand between their toes.,"Für alle, die das Deck unter den Füßen und den Sand zwischen den Zehen spüren wollen."
+Slippers,Slippers,Pantoffeln
+Not the best ones for your feet. But it is convenient to run in this.,Not the best ones for your feet. But it is convenient to run in this.,Nicht gerade gut für die Füße. Aber man läuft bequem darin.
+Rope Shoes,Rope Shoes,Seilschuhe
+Light Leather Gloves,Light Leather Gloves,Helle Lederhandschuhe
+"Getting your hands dirty is for dishonourable types, so wear these gloves and sniff your innocence.","Getting your hands dirty is for dishonourable types, so wear these gloves and feign innocence.",Schmutzige Hände sind etwas für Ehrlose – trag diese Handschuhe und spiel den Unschuldigen.
+Dark Leather Gloves,Dark Leather Gloves,Dunkle Lederhandschuhe
+These gloves look like they've swiped a few treasures before.,These gloves look like they've swiped a few treasures before.,Diese Handschuhe haben wohl schon den einen oder anderen Schatz gegriffen.
+Rope Gloves,Rope Gloves,Seilhandschuhe
+Years of not-so-honest hard work has worn away these once pristine gloves.,Years of not-so-honest hard work has worn away these once pristine gloves.,Jahre nicht ganz ehrlicher harter Arbeit haben diese einst makellosen Handschuhe abgenutzt.
+Blue Hat,Blue Hat,Blauer Hut
+"A neat hat, fashionable and yet reserved, for pirates who know what they want.","A neat hat, fashionable and yet reserved, for pirates who know what they want.","Ein ordentlicher Hut, modisch und doch zurückhaltend – für Piraten, die wissen, was sie wollen."
+Metal Hat,Metal Hat,Metallhut
+"This one is as stylish as your effortless kills. Plus, it keeps blood off your hair.","This one is as stylish as your effortless kills. Plus, it keeps blood off your hair.",So stilvoll wie deine mühelosen Siege. Und er hält das Blut aus den Haaren.
+Gold Hat,Gold Hat,Goldhut
+High-quality headwear and the best protection for your head. But at what cost?,High-quality headwear and the best protection for your head. But at what cost?,"Hochwertiger Kopfschutz, der beste für deinen Kopf. Aber zu welchem Preis?"
+Captain Hat,Captain Hat,Kapitänshut
+"Leather, gold and skillful hands - all that is needed to create the best hat in the world!","Leather, gold and skillful hands - all that is needed to create the best hat in the world!","Leder, Gold und geschickte Hände – mehr braucht es nicht für den besten Hut der Welt!"
+Wooden Hat,Wooden Hat,Holzhut
+"Not too trendy hat. But head protection is more important, isn't it?","Not too trendy hat. But head protection is more important, isn't it?","Nicht gerade modisch. Aber Kopfschutz ist wichtiger, oder?"
+Light Leather Pants,Light Leather Pants,Helle Lederhose
+Their plain simplicity creates a subtle air of mystery. Also hides the dirt really well too.,Their plain simplicity creates a subtle air of mystery. Also hides the dirt really well too.,Ihre schlichte Einfachheit hat etwas Geheimnisvolles. Und sie versteckt Schmutz sehr gut.
+Dark Leather Pants,Dark Leather Pants,Dunkle Lederhose
+"Even your trousers have gold metal plates... you know what, never mind.","Even your trousers have gold metal plates... you know what, never mind.","Sogar deine Hose hat Goldplatten … ach, vergiss es."
+Rope Pants,Rope Pants,Seilhose
+These pants are an indicator of carelessness and laziness. But they look stylish.,These pants are an indicator of carelessness and laziness. But they look stylish.,Diese Hose zeugt von Sorglosigkeit und Faulheit. Aber sie sieht gut aus.
+Rough Iron Sword,Rough Iron Sword,Grobes Eisenschwert
+A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies.,A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies.,Ein mächtiges Zweihandschwert. Weit ausholen und kräftig zubeißen.
+Elegant Cutlass,Elegant Cutlass,Eleganter Säbel
+An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana).,An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana).,Ein eleganter Zweihandsäbel. Gleitet durch Piraten wie ein Messer durch Butter (oder Banane).
+Rapier,Rapier,Rapier
+Rapier. The undisputed ruler of short-range combat.,Rapier. The undisputed ruler of short-range combat.,Rapier. Unangefochten im Nahkampf.
+Cooked Crab Meat,Cooked Crab Meat,Gebratenes Krabbenfleisch
+Burned Meat,Burned Meat,Verbranntes Fleisch
+Crispy crust. Inedible.,Crispy crust. Inedible.,Knusprige Kruste. Nicht essbar.
+Burned Crab Meat,Burned Crab Meat,Verbranntes Krabbenfleisch
+Gold Ingot,Gold Ingot,Goldbarren
+Created by refining gold ore and gold items in a furnace.,Created by refining gold ore and gold items in a furnace.,Entsteht beim Schmelzen von Golderz und Goldgegenständen im Ofen.
+Bone Dust,Bone Dust,Knochenstaub
+Bone powder. It looks ominous. Quest item.,Bone powder. It looks ominous. Quest item.,Knochenpulver. Sieht unheimlich aus. Aufgabengegenstand.
+Bone Mechanism,Bone Mechanism,Knochenmechanismus
+"A magical mechanism made of gold, metal, and bone dust. Quest item.","A magical mechanism made of gold, metal, and bone dust. Quest item.","Ein magischer Mechanismus aus Gold, Metall und Knochenstaub. Aufgabengegenstand."
+Starfish Necklace,Starfish Necklace,Seestern-Kette
+It looks very festive and a little bit gaudy. Quest item.,It looks very festive and a little bit gaudy. Quest item.,Sieht sehr festlich und etwas protzig aus. Aufgabengegenstand.
+Research this item to obtain a new recipe. Quest item.,Research this item to obtain a new recipe. Quest item.,"Untersuche diesen Gegenstand, um ein neues Rezept zu lernen. Aufgabengegenstand."
+Sailor Pistol,Sailor Pistol,Seemannspistole
+Comes with a guarantee that you will not find a more unremarkable looking pistol than this.,Comes with a guarantee that you will not find a more unremarkable looking pistol than this.,Garantiert findest du keine unauffälligere Pistole als diese.
+Gold Pistol,Gold Pistol,Goldpistole
+"Does it work? We're not sure, but just look at that wonderful gold pistol.","Does it work? We're not sure, but just look at that wonderful gold pistol.","Funktioniert sie? Keine Ahnung, aber sieh dir diese herrliche Goldpistole an."
+Sailor Blunderbuss,Sailor Blunderbuss,Seemanns-Donnerbüchse
+Sometimes the only way to restore order is with an impeccably delivered dose of shot.,Sometimes the only way to restore order is with an impeccably delivered dose of shot.,Manchmal stellt nur eine sauber abgefeuerte Ladung Schrot die Ordnung wieder her.
+Long Rifle,Long Rifle,Langgewehr
+"Do your duty and don't use this, as there is no honor in fighting from range.","Do your duty and don't use this, as there is no honor in fighting from range.",Tu deine Pflicht und benutz es nicht – aus der Ferne zu kämpfen ist ehrlos.
+Pistol Ammo,Pistol Ammo,Pistolenmunition
+Small round death balls. Used as ammunition for pistols.,Small round death balls. Ammunition for pistols.,Kleine runde Todeskugeln. Munition für Pistolen.
+Blunderbuss Ammo,Blunderbuss Ammo,Donnerbüchsen-Munition
+Small round death balls. Used as ammunition for blunderbuss.,Small round death balls. Ammunition for the blunderbuss.,Kleine runde Todeskugeln. Munition für die Donnerbüchse.
+Rifle Ammo,Rifle Ammo,Gewehrmunition
+Small round death balls. Used as ammunition for rifle.,Small round death balls. Ammunition for the rifle.,Kleine runde Todeskugeln. Munition für das Gewehr.
+Metal Axe,Metal Axe,Metallaxt
+Reliable and very heavy metal boarding axe.,Reliable and very heavy metal boarding axe.,"Verlässliche, sehr schwere Enteraxt aus Metall."
+Metal Hammer,Metal Hammer,Metallhammer
+Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.,Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.,Schwerer Metallhammer. Treibt große Nägel ein. Oder zertrümmert Skelettschädel.
+Metal Polearm,Metal Polearm,Metall-Stangenwaffe
+A dangerous and sharp weapon. A rarity in the hands of a pirate.,A dangerous and sharp weapon. A rarity in the hands of a pirate.,"Eine gefährliche, scharfe Waffe. Selten in Piratenhand."
+Starfish Axe,Starfish Axe,Seestern-Axt
+"A dangerous and makeshift weapon made of wood, cloth and starfish.","A dangerous and makeshift weapon made of wood, cloth and starfish.","Eine gefährliche Behelfswaffe aus Holz, Stoff und Seestern."
+Bone Hammer,Bone Hammer,Knochenhammer
+Sometimes you can use someone's skull and a rotten stick to defend against enemies.,Sometimes you can use someone's skull and a rotten stick to defend against enemies.,"Manchmal reichen ein fremder Schädel und ein morscher Stock, um sich zu verteidigen."
+Bone Polearm,Bone Polearm,Knochen-Stangenwaffe
+"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.","It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.","Sieht wenig verlässlich aus, doch finstere Magie verleiht dieser Waffe ungeahnte Kraft."
+Simple Repair Kit,Simple Repair Kit,Einfaches Reparaturset
+Drag and drop onto a broken item to repair it.,Drag and drop onto a broken item to repair it.,"Auf einen beschädigten Gegenstand ziehen, um ihn zu reparieren."
+Advanced Repair Kit,Advanced Repair Kit,Gutes Reparaturset
+Assault Rifle Mag,Assault Rifle Magazine,Sturmgewehr-Magazin
+Assault rifle gold mag with bullets.,Assault rifle gold mag with bullets.,Goldenes Sturmgewehr-Magazin mit Patronen.
+Assault Rifle,Assault Rifle,Sturmgewehr
+High powered automatic hand-made rifle.,High powered automatic hand-made rifle.,"Starkes, selbstgebautes automatisches Gewehr."
+Torch,Torch,Fackel
+Your best friend in the dark. Handmade one. Provides light.,Your best friend in the dark. Handmade. Gives light.,Dein bester Freund im Dunkeln. Selbstgemacht. Spendet Licht.
+Gold Blunderbuss,Gold Blunderbuss,Gold-Donnerbüchse
+Grenade Launcher,Grenade Launcher,Granatwerfer
+Handmade Grenade Launcher that can shoot grenade and can enable on-impact explosions.,Handmade grenade launcher. Fires grenades that can explode on impact.,"Selbstgebauter Granatwerfer. Verschießt Granaten, die beim Aufprall explodieren können."
+Grenade,Grenade,Granate
+A deadly little thing filled with explosives.,A deadly little thing filled with explosives.,Ein tödliches kleines Ding voller Sprengstoff.
+Bolt,Bolt,Bolzen
+"A basic bolt with a metal arrowhead. If it doesn't break, you can recover your ammo.","A basic bolt with a metal arrowhead. If it doesn't break, you can recover your ammo.","Ein einfacher Bolzen mit Metallspitze. Bricht er nicht, kannst du ihn wieder aufheben."
+Heavy Crossbow,Heavy Crossbow,Schwere Armbrust
+"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.","Heavy metal crossbow. Cannot be reloaded while moving. Much stronger than a bow, but slow to fire.","Schwere Metallarmbrust. Nachladen nur im Stehen. Viel stärker als ein Bogen, aber langsam."
+Bone Crossbow,Bone Crossbow,Knochenarmbrust
+"Light bone Crossbow. Can be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.","Light bone crossbow. Can be reloaded while moving. Much stronger than a bow, but slow to fire.","Leichte Knochenarmbrust. Nachladen auch in Bewegung. Viel stärker als ein Bogen, aber langsam."
+Bow,Bow,Bogen
+Masters of the bow often is more dangerous than a man with a rifle.,A master of the bow is often more dangerous than a man with a rifle.,Ein Meister des Bogens ist oft gefährlicher als ein Mann mit Gewehr.
+Flint Arrow,Flint Arrow,Feuersteinpfeil
+"A basic arrow with a flint arrowhead. If it doesn't break, you can recover your ammo.","A basic arrow with a flint arrowhead. If it doesn't break, you can pick it up again.","Ein einfacher Pfeil mit Feuersteinspitze. Bricht er nicht, kannst du ihn wieder aufheben."
+Used to decorate your house.,Used to decorate your house.,Zum Schmücken deines Hauses.
+Wall Torch,Wall Torch,Wandfackel
+A torch on a wood connector that lights the immediate area. Must be placed on a wall.,A torch on a wood connector that lights the immediate area. Must be placed on a wall.,"Eine Fackel an einer Holzhalterung, erhellt die Umgebung. Nur an einer Wand."
+Standing Torch,Standing Torch,Standfackel
+A torch on a small piece of wood that lights the immediate area.,A torch on a small piece of wood that lights the immediate area.,"Eine Fackel auf einem kleinen Holzfuß, erhellt die Umgebung."
+Sturdy wooden table. Used to decorate your house.,Sturdy wooden table. Used to decorate your house.,Fester Holztisch. Zum Schmücken deines Hauses.
+Small Wooden Table,Small Wooden Table,Kleiner Holztisch
+Covered Wooden Table,Covered Wooden Table,Gedeckter Holztisch
+Festive table,Festive Table,Festtafel
+Simple Stool,Simple Stool,Einfacher Hocker
+Sturdy wooden stool. Used to decorate your house.,Sturdy wooden stool. Used to decorate your house.,Fester Holzhocker. Zum Schmücken deines Hauses.
+Decorated Stool,Decorated Stool,Verzierter Hocker
+Sturdy Stool,Sturdy Stool,Stabiler Hocker
+Red Carpet,Red Carpet,Roter Teppich
+Soft and pleasant to the touch. Used to decorate your house.,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Zum Schmücken deines Hauses.
+Patterned Carpet,Patterned Carpet,Gemusterter Teppich
+Old Carpet,Old Carpet,Alter Teppich
+Outlandish Carpet,Outlandish Carpet,Fremdländischer Teppich
+Round Old Carpet,Round Old Carpet,Runder alter Teppich
+Round Exquisite Carpet,Round Exquisite Carpet,Runder edler Teppich
+Small Carpet,Small Carpet,Kleiner Teppich
+Big Pot,Big Pot,Großer Topf
+A pot of flowers. The best way to decorate your house!,A pot of flowers. The best way to decorate your house!,Ein Blumentopf. Der beste Schmuck für dein Haus!
+Red Flower Pot,Red Flower Pot,Topf mit roten Blumen
+Blue Flower Pot,Blue Flower Pot,Topf mit blauen Blumen
+Pirate's Shelf,Pirate's Shelf,Piratenregal
+Mage's Shelf,Mage's Shelf,Magierregal
+Aquarium,Aquarium,Aquarium
+"A real aquarium! Fish, sea plants, a couple of stones and many liters of water!","A real aquarium! Fish, sea plants, a couple of stones and many liters of water!","Ein echtes Aquarium! Fische, Wasserpflanzen, ein paar Steine und viele Liter Wasser!"
+Shovel Stand,Shovel Stand,Schaufel-Ständer
+Trophy shovel with skulls of very evil skeletons! Can only be placed on the ground.,Trophy shovel with skulls of very evil skeletons! Can only be placed on the ground.,Trophäenschaufel mit den Schädeln sehr böser Skelette! Nur auf den Boden stellbar.
+Cloth Bag,Cloth Bag,Stoffbeutel
+Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,"Fester Stoffbeutel für alles, was nicht mehr in die Taschen passt."
+Backpack,Backpack,Rucksack
+A sturdy and heavy backpack made from an old chest that had been lying on the seabed for a couple of centuries.,A sturdy and heavy backpack made from an old chest that had been lying on the seabed for a couple of centuries.,"Ein fester, schwerer Rucksack aus einer alten Truhe, die ein paar Jahrhunderte am Meeresgrund lag."
+Small Crop Plot,Small Crop Plot,Kleines Beet
+"A small garden plot, with a fence to keep out vermin.","A small garden plot, with a fence to keep out vermin.",Ein kleines Gartenbeet mit Zaun gegen Ungeziefer.
+Medium Crop Plot,Medium Crop Plot,Mittleres Beet
+"A medium garden plot, with a fence to keep out vermin.","A medium garden plot, with a fence to keep out vermin.",Ein mittleres Gartenbeet mit Zaun gegen Ungeziefer.
+Large Crop Plot,Large Crop Plot,Großes Beet
+"A large garden plot, with a fence to keep out vermin.","A large garden plot, with a fence to keep out vermin.",Ein großes Gartenbeet mit Zaun gegen Ungeziefer.
+Mannequin,Mannequin,Kleiderpuppe
+A wooden mannequin for clothes. Are you not planning to open a store? Hm?,A wooden mannequin for clothes. Are you not planning to open a store? Hm?,Eine hölzerne Kleiderpuppe. Willst du etwa einen Laden aufmachen? Hm?
+Watering Can,Watering Can,Gießkanne
+A watering can. You can use it to water your plant pots.,A watering can for your plant pots.,Eine Gießkanne für deine Pflanztöpfe.
+Blue Magic Hat,Blue Magic Hat,Blauer Zauberhut
+You are the Voodoo Pirate. But you have a hat like the most unsightly master of the mystic arts!,You are the Voodoo Pirate. But you have a hat like the most unsightly master of the mystic arts!,Du bist der Voodoo-Pirat. Aber dein Hut gleicht dem des schäbigsten Meisters der mystischen Künste!
+Brown Magic Hat,Brown Magic Hat,Brauner Zauberhut
+Fresh Water,Fresh Water,Frisches Wasser
+"Fresh rainwater. Contains some dust and salt. But it's better than drinking water from the ocean, right?","Fresh rainwater. Contains some dust and salt. But it's better than drinking water from the ocean, right?","Frisches Regenwasser. Etwas Staub und Salz darin, aber besser als Meerwasser, oder?"
+Spiked Wall,Spiked Wall,Stachelwand
+This thing can be built in an open field or used as a barricade around the base.,This thing can be built in an open field or used as a barricade around the base.,Lässt sich auf freiem Feld bauen oder als Barrikade ums Lager.
+Fortified Spiked Wall,Fortified Spiked Wall,Verstärkte Stachelwand
+"Fortified wooden wall. Careful, its sharp spikes cause damage.","Fortified wooden wall. Careful, its sharp spikes cause damage.","Verstärkte Holzwand. Vorsicht, die scharfen Stacheln verletzen."
+Spiked Gate,Spiked Gate,Stacheltor
+The usual wooden gates.,The usual wooden gate.,Ein gewöhnliches Holztor.
+Water Storage,Water Storage,Wasserspeicher
+It is used for automatic creation of water bottles.,Fills water bottles on its own.,Füllt Wasserflaschen von selbst.
+Shredded Corn,Shredded Corn,Geschroteter Mais
+Shredded corn. Perfect food for chickens.,Shredded corn. Perfect food for chickens.,Geschroteter Mais. Das beste Hühnerfutter.
+Chicken Coop,Chicken Coop,Hühnerstall
+Wooden Сhicken Сoop. This is where the eggs are turned into chickens.,Wooden chicken coop. This is where eggs turn into chickens.,Hölzerner Hühnerstall. Hier werden aus Eiern Hühner.
+Chicken Feeder,Chicken Feeder,Hühnerfutterkrippe
+"A feeder that is used to feed the chickens. For feed, it is best to use shredded corn, which is made in a mortar and pestle.","A feeder that is used to feed the chickens. For feed, it is best to use shredded corn, which is made in a mortar and pestle.",Futterkrippe für die Hühner. Am besten geschroteter Mais aus dem Mörser.
+Pig Coop,Pig Pen,Schweinestall
+"A place where two pigs make three pigs! No, this is not a place for cloning!","A place where two pigs make three pigs! No, this is not a place for cloning!","Hier machen zwei Schweine ein drittes! Nein, das ist kein Klonlabor!"
+Pig Feeder,Pig Feeder,Schweinetrog
+Put some food in here to feed the pig. Pigs eat Beet.,Put food in here to feed the pigs. Pigs eat beets.,"Futter hinein, damit die Schweine fressen. Schweine mögen Rüben."
+Large Fence,Large Fence,Großer Zaun
+A regular wooden fence.,A regular wooden fence.,Ein gewöhnlicher Holzzaun.
+Short Fence,Short Fence,Kurzer Zaun
+Simple Fence Gate,Simple Fence Gate,Einfaches Zauntor
+A regular low wooden gate.,A regular low wooden gate.,Ein gewöhnliches niedriges Holztor.
+Decorated Fence Gate,Decorated Fence Gate,Verziertes Zauntor
+A regular low decorated wooden gate.,A regular low decorated wooden gate.,"Ein gewöhnliches niedriges, verziertes Holztor."
+Mud Pile,Mud Pile,Schlammhaufen
+Pigs' favorite place to be. Make your pigs happy!,Pigs' favorite place to be. Make your pigs happy!,Der Lieblingsplatz der Schweine. Mach deine Schweine glücklich!
+Fishing Rod,Fishing Rod,Angel
+Wooden rod. Use to catch fish. Don't forget to dig up worms!,Wooden rod. Use to catch fish. Don't forget to dig up worms!,"Angelrute aus Holz. Zum Fischen. Vergiss nicht, Würmer auszugraben!"
+Cooked Blue Fish,Cooked Blue Fish,Gebratener blauer Fisch
+Cooked Orange Fish,Cooked Orange Fish,Gebratener orangefarbener Fisch
+Cooked Cyan Fish,Cooked Cyan Fish,Gebratener türkiser Fisch
+Cooked Striped Fish,Cooked Striped Fish,Gebratener gestreifter Fisch
+Throwing Bomb,Throwing Bomb,Wurfbombe
+Bomb.. Bomb never changes. The best gift for your enemy!,A bomb never changes. The best gift for your enemy!,Eine Bombe bleibt eine Bombe. Das beste Geschenk für deinen Feind!
+Throwing Contact Bomb,Throwing Contact Bomb,Kontakt-Wurfbombe
+"Throwing contact bomb! Your new best friend! Where it fell, it exploded! Isn't that cool?","Throwing contact bomb! Your new best friend! Where it fell, it exploded! Isn't that cool?","Kontakt-Wurfbombe! Dein neuer bester Freund! Wo sie landet, knallt es! Ist das nicht toll?"
+Remote Bomb,Remote Bomb,Fernzündbombe
+A leather bag with two bottles of explosive herbal concentrate and colored ropes. Use with the detonator!,A leather bag with two bottles of explosive herbal concentrate and colored ropes. Use with the detonator!,Ein Lederbeutel mit zwei Flaschen explosivem Kräuterkonzentrat und bunten Schnüren. Mit dem Zünder benutzen!
+Throwing Blade,Throwing Blade,Wurfklinge
+"The taverns tell that the first such blade was brought from somewhere far away, from a land of high green mountains.","The taverns tell that the first such blade was brought from somewhere far away, from a land of high green mountains.","In den Tavernen erzählt man, die erste solche Klinge sei aus einem fernen Land hoher grüner Berge gekommen."
+Detonator,Detonator,Zünder
+High-tech device. Must be some kind of voodoo. Or is it? Use it with the Remote Bomb and give your enemies a feast!,High-tech device. Must be some kind of voodoo. Or is it? Use it with the Remote Bomb and give your enemies a feast!,Ein ausgeklügeltes Gerät. Sicher Voodoo. Oder? Mit der Fernzündbombe benutzen und deinen Feinden ein Fest bereiten!
+Metal Trap,Metal Trap,Metallfalle
+Metal trap. It's a great trap if you hide it in thick grass!,Metal trap. It's a great trap if you hide it in thick grass!,Metallfalle. Am besten versteckt im hohen Gras!
+Land Mine,Land Mine,Landmine
+A mine! Place on the ground or in tall grass and wait for your victim!,A mine! Place on the ground or in tall grass and wait for your victim!,Eine Mine! Auf den Boden oder ins hohe Gras legen und auf das Opfer warten!
+Herbal Drink,Herbal Drink,Kräutertrank
+A warming drink made from forest herbs. Restores health and quenches thirst.,A warming drink made from forest herbs. Restores health and quenches thirst.,Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst.
+Fortified Herbal Drink,Fortified Herbal Drink,Starker Kräutertrank
+A richer blend of herbs. Restores even more health and thirst.,A richer blend of herbs. Restores even more health and thirst.,Eine reichhaltigere Kräutermischung. Stellt noch mehr Leben her und stillt mehr Durst.
+Distilled Essence,Distilled Essence,Destillierte Essenz
+A purified herbal concentrate. Highly reactive - used with caution in alchemy.,A purified herbal concentrate. Highly reactive - used with caution in alchemy.,Ein gereinigtes Kräuterkonzentrat. Sehr reaktiv – in der Alchemie mit Vorsicht verwenden.
+Herbal Base,Herbal Base,Kräutersud
+A fermented mix of palm leaves and plant fiber. Used as a base in alchemy.,A fermented mix of palm leaves and plant fiber. Used as a base in alchemy.,Vergorene Mischung aus Palmblättern und Pflanzenfasern. Grundlage in der Alchemie.
+Sea Drink,Sea Drink,Meerestrank
+Bitter-tasting drink. The best one for any occasion!,Bitter-tasting drink. The best one for any occasion!,Bitter im Geschmack. Passt zu jeder Gelegenheit!
+Messer,Knife,Messer
+Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.,A sharpened stone on a wooden handle. For butchering hunted animals.,Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.
+Verband,Bandage,Verband
+Leinenstreifen mit Schafgarbe. Stillt Blutungen.,Linen strips with yarrow. Stops bleeding.,Leinenstreifen mit Schafgarbe. Stillt Blutungen.
+Schlafrolle,Bedroll,Schlafrolle
+"Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod.","Rolled-up hides. Sleep and save in the wild, but no fixed return point after death.","Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod."
+Leinen,Linen,Leinen
+Grob gewebtes Leinen aus Pflanzenfasern.,Coarse linen woven from plant fiber.,Grob gewebtes Leinen aus Pflanzenfasern.
+Leinenhemd,Linen Shirt,Leinenhemd
+Einfaches Hemd aus Leinen. Luftig und kaum wärmend.,A simple linen shirt. Airy and hardly warm.,Einfaches Hemd aus Leinen. Luftig und kaum wärmend.
+Leinenhose,Linen Trousers,Leinenhose
+Einfache Hose aus Leinen. Luftig und kaum wärmend.,Simple linen trousers. Airy and hardly warm.,Einfache Hose aus Leinen. Luftig und kaum wärmend.
+Wollwams,Wool Doublet,Wollwams
+Dickes Wams aus Wolle. Hält auch in kalten Nächten warm.,A thick wool doublet. Keeps you warm even on cold nights.,Dickes Wams aus Wolle. Hält auch in kalten Nächten warm.
+Wollhose,Wool Trousers,Wollhose
+Hose aus Wolle. Hält warm.,Wool trousers. Keep you warm.,Hose aus Wolle. Hält warm.
+Lederwams,Leather Doublet,Lederwams
+"Wams aus gegerbtem Leder. Wärmt, schützt und hält Regen ab.","A doublet of tanned leather. Warms, protects and keeps out the rain.","Wams aus gegerbtem Leder. Wärmt, schützt und hält Regen ab."
+Lederhose,Leather Trousers,Lederhose
+Hose aus gegerbtem Leder. Robust und wetterfest.,Trousers of tanned leather. Tough and weatherproof.,Hose aus gegerbtem Leder. Robust und wetterfest.
+Leder,Leather,Leder
+Gegerbtes Fell. Zäh und wetterfest.,Tanned hide. Tough and weatherproof.,Gegerbtes Fell. Zäh und wetterfest.
+Stone Hatchet (gut),Stone Hatchet (Fine),Steinbeil (gut)
+Stone Hatchet (meisterhaft),Stone Hatchet (Masterwork),Steinbeil (meisterhaft)
+Stone Pickaxe (gut),Stone Pickaxe (Fine),Steinspitzhacke (gut)
+Stone Pickaxe (meisterhaft),Stone Pickaxe (Masterwork),Steinspitzhacke (meisterhaft)
+Stone Shovel (gut),Stone Shovel (Fine),Steinschaufel (gut)
+Stone Shovel (meisterhaft),Stone Shovel (Masterwork),Steinschaufel (meisterhaft)
+Mallet (gut),Mallet (Fine),Holzhammer (gut)
+Mallet (meisterhaft),Mallet (Masterwork),Holzhammer (meisterhaft)
+Messer (gut),Knife (Fine),Messer (gut)
+Messer (meisterhaft),Knife (Masterwork),Messer (meisterhaft)
+Wooden Club (gut),Wooden Club (Fine),Holzknüppel (gut)
+Wooden Club (meisterhaft),Wooden Club (Masterwork),Holzknüppel (meisterhaft)
+Wooden Spear (gut),Wooden Spear (Fine),Holzspeer (gut)
+Wooden Spear (meisterhaft),Wooden Spear (Masterwork),Holzspeer (meisterhaft)
+Huge Club (gut),Huge Club (Fine),Riesige Keule (gut)
+Huge Club (meisterhaft),Huge Club (Masterwork),Riesige Keule (meisterhaft)
+Bone Hammer (gut),Bone Hammer (Fine),Knochenhammer (gut)
+Bone Hammer (meisterhaft),Bone Hammer (Masterwork),Knochenhammer (meisterhaft)
+Bone Polearm (gut),Bone Polearm (Fine),Knochen-Stangenwaffe (gut)
+Bone Polearm (meisterhaft),Bone Polearm (Masterwork),Knochen-Stangenwaffe (meisterhaft)
+Bow (gut),Bow (Fine),Bogen (gut)
+Bow (meisterhaft),Bow (Masterwork),Bogen (meisterhaft)
+Heavy Crossbow (gut),Heavy Crossbow (Fine),Schwere Armbrust (gut)
+Heavy Crossbow (meisterhaft),Heavy Crossbow (Masterwork),Schwere Armbrust (meisterhaft)
+Rope Shoes (gut),Rope Shoes (Fine),Seilschuhe (gut)
+Rope Shoes (meisterhaft),Rope Shoes (Masterwork),Seilschuhe (meisterhaft)
+Rope Gloves (gut),Rope Gloves (Fine),Seilhandschuhe (gut)
+Rope Gloves (meisterhaft),Rope Gloves (Masterwork),Seilhandschuhe (meisterhaft)
+Rope Pants (gut),Rope Pants (Fine),Seilhose (gut)
+Rope Pants (meisterhaft),Rope Pants (Masterwork),Seilhose (meisterhaft)
+Wooden Hat (gut),Wooden Hat (Fine),Holzhut (gut)
+Wooden Hat (meisterhaft),Wooden Hat (Masterwork),Holzhut (meisterhaft)
+Leinenhemd (gut),Linen Shirt (Fine),Leinenhemd (gut)
+Leinenhemd (meisterhaft),Linen Shirt (Masterwork),Leinenhemd (meisterhaft)
+Leinenhose (gut),Linen Trousers (Fine),Leinenhose (gut)
+Leinenhose (meisterhaft),Linen Trousers (Masterwork),Leinenhose (meisterhaft)
+Metal Hatchet (gut),Metal Hatchet (Fine),Metallbeil (gut)
+Metal Hatchet (meisterhaft),Metal Hatchet (Masterwork),Metallbeil (meisterhaft)
+Metal Pickaxe (gut),Metal Pickaxe (Fine),Metallspitzhacke (gut)
+Metal Pickaxe (meisterhaft),Metal Pickaxe (Masterwork),Metallspitzhacke (meisterhaft)
+Shovel (gut),Shovel (Fine),Schaufel (gut)
+Shovel (meisterhaft),Shovel (Masterwork),Schaufel (meisterhaft)
+Sword (gut),Sword (Fine),Schwert (gut)
+Sword (meisterhaft),Sword (Masterwork),Schwert (meisterhaft)
+Metal Spear (gut),Metal Spear (Fine),Metallspeer (gut)
+Metal Spear (meisterhaft),Metal Spear (Masterwork),Metallspeer (meisterhaft)
+Metal Axe (gut),Metal Axe (Fine),Metallaxt (gut)
+Metal Axe (meisterhaft),Metal Axe (Masterwork),Metallaxt (meisterhaft)
+Metal Hammer (gut),Metal Hammer (Fine),Metallhammer (gut)
+Metal Hammer (meisterhaft),Metal Hammer (Masterwork),Metallhammer (meisterhaft)
+Metal Polearm (gut),Metal Polearm (Fine),Metall-Stangenwaffe (gut)
+Metal Polearm (meisterhaft),Metal Polearm (Masterwork),Metall-Stangenwaffe (meisterhaft)
+Rough Iron Sword (gut),Rough Iron Sword (Fine),Grobes Eisenschwert (gut)
+Rough Iron Sword (meisterhaft),Rough Iron Sword (Masterwork),Grobes Eisenschwert (meisterhaft)
+Elegant Cutlass (gut),Elegant Cutlass (Fine),Eleganter Säbel (gut)
+Elegant Cutlass (meisterhaft),Elegant Cutlass (Masterwork),Eleganter Säbel (meisterhaft)
+Metal Jacket (gut),Metal Jacket (Fine),Metalljacke (gut)
+Metal Jacket (meisterhaft),Metal Jacket (Masterwork),Metalljacke (meisterhaft)
+Metal Hat (gut),Metal Hat (Fine),Metallhut (gut)
+Metal Hat (meisterhaft),Metal Hat (Masterwork),Metallhut (meisterhaft)
+Stroh,Straw,Stroh
+Gebündelte trockene Halme. Deckt Dächer und brennt gut.,Bundled dry stalks. Thatches roofs and burns well.,Gebündelte trockene Halme. Deckt Dächer und brennt gut.
+Trinkschlauch,Waterskin,Trinkschlauch
+Lederschlauch für Wasser. Fasst 3 Schlucke und verliert langsam Wasser.,A leather skin for water. Holds 3 sips and slowly leaks.,Lederschlauch für Wasser. Fasst 3 Schlucke und verliert langsam Wasser.
+Ungebrannter Tonkrug,Unfired Clay Jug,Ungebrannter Tonkrug
+Aus Lehm geformt. Wird am Lagerfeuer oder im Ofen gebrannt.,Shaped from clay. Fire it at a campfire or in a kiln.,Aus Lehm geformt. Wird am Lagerfeuer oder im Ofen gebrannt.
+Tonkrug,Clay Jug,Tonkrug
+Gebrannter Krug aus Lehm. Fasst 5 Schlucke.,A fired clay jug. Holds 5 sips.,Gebrannter Krug aus Lehm. Fasst 5 Schlucke.
+Holzfundament,Wooden Foundation,Holzfundament
+Tragender Boden für jedes Haus. Braucht festen Grund.,The load-bearing floor of every house. Needs firm ground.,Tragender Boden für jedes Haus. Braucht festen Grund.
+Dreieck-Fundament,Triangle Foundation,Dreieck-Fundament
+Halbes Fundament für Ecken und Erker.,Half a foundation for corners and bay windows.,Halbes Fundament für Ecken und Erker.
+Holzrampe,Wooden Ramp,Holzrampe
+Schräger Aufgang auf ein Fundament.,A sloped way up onto a foundation.,Schräger Aufgang auf ein Fundament.
+Holzwand,Wooden Wall,Holzwand
+Volle Wand aus Brettern.,A full wall of planks.,Volle Wand aus Brettern.
+Türrahmen,Door Frame,Türrahmen
+Wand mit Öffnung für eine Tür.,A wall with an opening for a door.,Wand mit Öffnung für eine Tür.
+Fensterrahmen,Window Frame,Fensterrahmen
+Wand mit Öffnung für ein Fenster.,A wall with an opening for a window.,Wand mit Öffnung für ein Fenster.
+Holzgeländer,Wooden Railing,Holzgeländer
+Niedriges Geländer für Kanten und Treppen.,A low railing for edges and stairs.,Niedriges Geländer für Kanten und Treppen.
+Holzdecke,Wooden Ceiling,Holzdecke
+Decke und Boden für das obere Stockwerk.,Ceiling and floor for the upper storey.,Decke und Boden für das obere Stockwerk.
+Dreieck-Decke,Triangle Ceiling,Dreieck-Decke
+Halbe Decke für Ecken.,Half a ceiling for corners.,Halbe Decke für Ecken.
+Schrägwand links,Sloped Wall Left,Schrägwand links
+"Wand unter einem schrägen Dach, linke Seite.","Wall under a sloped roof, left side.","Wand unter einem schrägen Dach, linke Seite."
+Schrägwand rechts,Sloped Wall Right,Schrägwand rechts
+"Wand unter einem schrägen Dach, rechte Seite.","Wall under a sloped roof, right side.","Wand unter einem schrägen Dach, rechte Seite."
+Holztreppe,Wooden Stairs,Holztreppe
+Treppe ins nächste Stockwerk.,Stairs to the next storey.,Treppe ins nächste Stockwerk.
+Strohdach,Thatched Roof,Strohdach
+Schräges Dach aus Holz und Stroh.,A sloped roof of wood and straw.,Schräges Dach aus Holz und Stroh.
+Giebelwand,Gable Wall,Giebelwand
+Dreieckige Wand unter dem Dachfirst.,A triangular wall under the ridge of the roof.,Dreieckige Wand unter dem Dachfirst.
+Halbes Strohdach,Half Thatched Roof,Halbes Strohdach
+Flaches halbes Dach aus Holz und Stroh.,A flat half roof of wood and straw.,Flaches halbes Dach aus Holz und Stroh.
+Steinfundament,Stone Foundation,Steinfundament
+"Gemauerter Boden, hält viel mehr aus als Holz.","A masonry floor, far sturdier than wood.","Gemauerter Boden, hält viel mehr aus als Holz."
+Dreieck-Steinfundament,Triangle Stone Foundation,Dreieck-Steinfundament
+Halbes Steinfundament für Ecken.,Half a stone foundation for corners.,Halbes Steinfundament für Ecken.
+Steinrampe,Stone Ramp,Steinrampe
+Gemauerter Aufgang auf ein Fundament.,A masonry way up onto a foundation.,Gemauerter Aufgang auf ein Fundament.
+Steinwand,Stone Wall,Steinwand
+Gemauerte Wand mit Holzbalken.,A masonry wall with wooden beams.,Gemauerte Wand mit Holzbalken.
+Stein-Türrahmen,Stone Door Frame,Stein-Türrahmen
+Steinwand mit Öffnung für eine Tür.,A stone wall with an opening for a door.,Steinwand mit Öffnung für eine Tür.
+Stein-Fensterrahmen,Stone Window Frame,Stein-Fensterrahmen
+Steinwand mit Öffnung für ein Fenster.,A stone wall with an opening for a window.,Steinwand mit Öffnung für ein Fenster.
+Steingeländer,Stone Railing,Steingeländer
+Niedrige Brüstung aus Stein.,A low parapet of stone.,Niedrige Brüstung aus Stein.
+Steindecke,Stone Ceiling,Steindecke
+Feste Decke und Boden für das obere Stockwerk.,A solid ceiling and floor for the upper storey.,Feste Decke und Boden für das obere Stockwerk.
+Dreieck-Steindecke,Triangle Stone Ceiling,Dreieck-Steindecke
+Halbe Steindecke für Ecken.,Half a stone ceiling for corners.,Halbe Steindecke für Ecken.
+Stein-Schrägwand links,Stone Sloped Wall Left,Stein-Schrägwand links
+"Steinwand unter einem schrägen Dach, linke Seite.","Stone wall under a sloped roof, left side.","Steinwand unter einem schrägen Dach, linke Seite."
+Stein-Schrägwand rechts,Stone Sloped Wall Right,Stein-Schrägwand rechts
+"Steinwand unter einem schrägen Dach, rechte Seite.","Stone wall under a sloped roof, right side.","Steinwand unter einem schrägen Dach, rechte Seite."
+Steintreppe,Stone Stairs,Steintreppe
+Gemauerte Treppe ins nächste Stockwerk.,Masonry stairs to the next storey.,Gemauerte Treppe ins nächste Stockwerk.
+Schindeldach,Shingle Roof,Schindeldach
+"Schräges Dach aus Brettern, dichter als Stroh.","A sloped roof of planks, tighter than straw.","Schräges Dach aus Brettern, dichter als Stroh."
+Stein-Giebelwand,Stone Gable Wall,Stein-Giebelwand
+Dreieckige Steinwand unter dem Dachfirst.,A triangular stone wall under the ridge of the roof.,Dreieckige Steinwand unter dem Dachfirst.
+Halbes Schindeldach,Half Shingle Roof,Halbes Schindeldach
+Flaches halbes Dach aus Brettern.,A flat half roof of planks.,Flaches halbes Dach aus Brettern.
+Kupferklumpen,Copper Lump,Kupferklumpen
+Im Schmelzofen aus Kupfererz gewonnen. Am Amboss wird daraus ein Barren.,Smelted from copper ore in the furnace. Forge it into an ingot at the anvil.,Im Schmelzofen aus Kupfererz gewonnen. Am Amboss wird daraus ein Barren.
+Eisenklumpen,Iron Lump,Eisenklumpen
+Im Schmelzofen aus Eisenerz gewonnen. Am Amboss wird daraus ein Barren.,Smelted from iron ore in the furnace. Forge it into an ingot at the anvil.,Im Schmelzofen aus Eisenerz gewonnen. Am Amboss wird daraus ein Barren.
+Kupferbarren,Copper Ingot,Kupferbarren
+Geschmiedetes Kupfer für Werkzeuge der Kupfer-Stufe.,Forged copper for copper-tier tools.,Geschmiedetes Kupfer für Werkzeuge der Kupfer-Stufe.
+Iron ingot,Iron Ingot,Eisenbarren
+Created by refining metal ore in a furnce.,Created by refining metal ore in a furnace.,Entsteht beim Schmelzen von Erz im Ofen.
+Kupferbeil,Copper Hatchet,Kupferbeil
+Beil mit Kupferklinge. Fällt Bäume schneller als Stein.,A hatchet with a copper blade. Fells trees faster than stone.,Beil mit Kupferklinge. Fällt Bäume schneller als Stein.
+Kupferspitzhacke,Copper Pickaxe,Kupferspitzhacke
+Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.,A pickaxe with a copper head. Breaks stone and ore faster than stone.,Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein.
+Kupfermesser,Copper Knife,Kupfermesser
+Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.,A knife with a copper blade. Sharper and more durable than the stone knife.,Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser.
+Amboss,Anvil,Amboss
+Schwerer Eisenamboss. Hier werden Klumpen zu Barren und Barren zu Werkzeugen geschmiedet.,A heavy iron anvil. Here lumps become ingots and ingots become tools.,Schwerer Eisenamboss. Hier werden Klumpen zu Barren und Barren zu Werkzeugen geschmiedet.
+Kupferbeil (gut),Copper Hatchet (Fine),Kupferbeil (gut)
+Kupferbeil (meisterhaft),Copper Hatchet (Masterwork),Kupferbeil (meisterhaft)
+Kupferspitzhacke (gut),Copper Pickaxe (Fine),Kupferspitzhacke (gut)
+Kupferspitzhacke (meisterhaft),Copper Pickaxe (Masterwork),Kupferspitzhacke (meisterhaft)
+Kupfermesser (gut),Copper Knife (Fine),Kupfermesser (gut)
+Kupfermesser (meisterhaft),Copper Knife (Masterwork),Kupfermesser (meisterhaft)
+Jagdbogen,Hunting Bow,Jagdbogen
+Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher.,A short wooden bow with a sinew wrap. Handy and accurate.,Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher.
+Langbogen,Longbow,Langbogen
+Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart.,"A man-high bow of hardwood. Hard to draw, hits hard.",Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart.
+Jagdbogen (gut),Hunting Bow (Fine),Jagdbogen (gut)
+Jagdbogen (meisterhaft),Hunting Bow (Masterwork),Jagdbogen (meisterhaft)
+Langbogen (gut),Longbow (Fine),Langbogen (gut)
+Langbogen (meisterhaft),Longbow (Masterwork),Langbogen (meisterhaft)
+Holzstiel,Wooden Handle,Holzstiel
+Geschnitzter Stiel für Werkzeuge der Kupfer-Stufe.,A carved handle for copper-tier tools.,Geschnitzter Stiel für Werkzeuge der Kupfer-Stufe.
+Eichenstiel,Oak Handle,Eichenstiel
+Harter Stiel aus Eichenholz für Werkzeuge der Eisen-Stufe.,A hard oak handle for iron-tier tools.,Harter Stiel aus Eichenholz für Werkzeuge der Eisen-Stufe.
+Eschenstiel,Ash Handle,Eschenstiel
+Zäher Stiel aus Eschenholz für Werkzeuge der Stahl-Stufe.,A tough ash-wood handle for steel-tier tools.,Zäher Stiel aus Eschenholz für Werkzeuge der Stahl-Stufe.
+Holzpfeil,Wooden Arrow,Holzpfeil
+Angespitzter Stock. Billig und schwach.,A sharpened stick. Cheap and weak.,Angespitzter Stock. Billig und schwach.
+Stahlklumpen,Steel Lump,Stahlklumpen
+Eisen mit Kohle geschmolzen. Am Amboss wird daraus ein Barren.,Iron smelted with charcoal. Forge it into an ingot at the anvil.,Eisen mit Kohle geschmolzen. Am Amboss wird daraus ein Barren.
+Stahlbarren,Steel Ingot,Stahlbarren
+Harter Stahl für die besten Werkzeuge.,Hard steel for the best tools.,Harter Stahl für die besten Werkzeuge.
+Kupferhacke,Copper Hoe,Kupferhacke
+Hacke mit Kupferblatt. Lockert den Boden.,A hoe with a copper blade. Loosens the soil.,Hacke mit Kupferblatt. Lockert den Boden.
+Kupferhammer,Copper Hammer,Kupferhammer
+Hammer mit Kupferkopf zum Bauen und Ausbessern.,A hammer with a copper head for building and repairing.,Hammer mit Kupferkopf zum Bauen und Ausbessern.
+Eisenmesser,Iron Knife,Eisenmesser
+Messer mit Eisenklinge.,A knife with an iron blade.,Messer mit Eisenklinge.
+Eisenhacke,Iron Hoe,Eisenhacke
+Hacke mit Eisenblatt. Lockert den Boden.,A hoe with an iron blade. Loosens the soil.,Hacke mit Eisenblatt. Lockert den Boden.
+Eisenhammer,Iron Hammer,Eisenhammer
+Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern.,A heavy hammer with an iron head for building and repairing.,Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern.
+Eisenpfeil,Iron Arrow,Eisenpfeil
+Pfeil mit geschmiedeter Eisenspitze.,An arrow with a forged iron tip.,Pfeil mit geschmiedeter Eisenspitze.
+Stahlbeil,Steel Hatchet,Stahlbeil
+Beil mit Stahlklinge. Fällt Bäume am schnellsten.,A hatchet with a steel blade. Fells trees fastest.,Beil mit Stahlklinge. Fällt Bäume am schnellsten.
+Stahlspitzhacke,Steel Pickaxe,Stahlspitzhacke
+Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten.,A pickaxe with a steel head. Breaks stone and ore fastest.,Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten.
+Stahlschaufel,Steel Shovel,Stahlschaufel
+Schaufel mit Stahlblatt.,A shovel with a steel blade.,Schaufel mit Stahlblatt.
+Stahlmesser,Steel Knife,Stahlmesser
+Messer mit Stahlklinge. Scharf und kaum zu stumpfen.,A knife with a steel blade. Sharp and hard to dull.,Messer mit Stahlklinge. Scharf und kaum zu stumpfen.
+Stahlhacke,Steel Hoe,Stahlhacke
+Hacke mit Stahlblatt. Lockert den Boden.,A hoe with a steel blade. Loosens the soil.,Hacke mit Stahlblatt. Lockert den Boden.
+Stahlhammer,Steel Hammer,Stahlhammer
+Hammer mit Stahlkopf zum Bauen und Ausbessern.,A hammer with a steel head for building and repairing.,Hammer mit Stahlkopf zum Bauen und Ausbessern.
+Stahlpfeil,Steel Arrow,Stahlpfeil
+Pfeil mit gehärteter Stahlspitze. Durchschlägt fast alles.,An arrow with a hardened steel tip. Pierces almost anything.,Pfeil mit gehärteter Stahlspitze. Durchschlägt fast alles.
+Kupferhacke (gut),Copper Hoe (Fine),Kupferhacke (gut)
+Kupferhacke (meisterhaft),Copper Hoe (Masterwork),Kupferhacke (meisterhaft)
+Kupferhammer (gut),Copper Hammer (Fine),Kupferhammer (gut)
+Kupferhammer (meisterhaft),Copper Hammer (Masterwork),Kupferhammer (meisterhaft)
+Eisenmesser (gut),Iron Knife (Fine),Eisenmesser (gut)
+Eisenmesser (meisterhaft),Iron Knife (Masterwork),Eisenmesser (meisterhaft)
+Eisenhacke (gut),Iron Hoe (Fine),Eisenhacke (gut)
+Eisenhacke (meisterhaft),Iron Hoe (Masterwork),Eisenhacke (meisterhaft)
+Eisenhammer (gut),Iron Hammer (Fine),Eisenhammer (gut)
+Eisenhammer (meisterhaft),Iron Hammer (Masterwork),Eisenhammer (meisterhaft)
+Stahlbeil (gut),Steel Hatchet (Fine),Stahlbeil (gut)
+Stahlbeil (meisterhaft),Steel Hatchet (Masterwork),Stahlbeil (meisterhaft)
+Stahlspitzhacke (gut),Steel Pickaxe (Fine),Stahlspitzhacke (gut)
+Stahlspitzhacke (meisterhaft),Steel Pickaxe (Masterwork),Stahlspitzhacke (meisterhaft)
+Stahlschaufel (gut),Steel Shovel (Fine),Stahlschaufel (gut)
+Stahlschaufel (meisterhaft),Steel Shovel (Masterwork),Stahlschaufel (meisterhaft)
+Stahlmesser (gut),Steel Knife (Fine),Stahlmesser (gut)
+Stahlmesser (meisterhaft),Steel Knife (Masterwork),Stahlmesser (meisterhaft)
+Stahlhacke (gut),Steel Hoe (Fine),Stahlhacke (gut)
+Stahlhacke (meisterhaft),Steel Hoe (Masterwork),Stahlhacke (meisterhaft)
+Stahlhammer (gut),Steel Hammer (Fine),Stahlhammer (gut)
+Stahlhammer (meisterhaft),Steel Hammer (Masterwork),Stahlhammer (meisterhaft)
+Löschtrog,Quench Trough,Löschtrog
+Zuber mit Wasser zum Abschrecken. Neben dem Amboss: Eisen-Stufe.,A tub of water for quenching. Next to the anvil: iron tier.,Zuber mit Wasser zum Abschrecken. Neben dem Amboss: Eisen-Stufe.
+Blasebalg,Bellows,Blasebalg
+Facht das Feuer an. Neben dem Amboss: Stahl-Stufe.,Fans the fire. Next to the anvil: steel tier.,Facht das Feuer an. Neben dem Amboss: Stahl-Stufe.
+Esse,Forge,Esse
+Heiße Glut für Stahl. Neben dem Schmelzofen: Stahlklumpen.,Hot embers for steel. Next to the furnace: steel lumps.,Heiße Glut für Stahl. Neben dem Schmelzofen: Stahlklumpen.
+Schleifstein,Grindstone,Schleifstein
+Schärft Klingen: +10 % Schaden für die nächsten 50 Treffer.,Sharpens blades: +10 % damage for the next 50 hits.,Schärft Klingen: +10 % Schaden für die nächsten 50 Treffer.
+Default,Default,Allgemein
+Decorations,Decorations,Schmuck
+Props,Props,Ausstattung
+Metal Doorlock,Metal Door Lock,Metall-Türschloss
+Simple Doorlock,Simple Door Lock,Einfaches Türschloss
+Simple Wooden Table,Simple Wooden Table,Einfacher Holztisch
+Items Chest,Items Chest,Gegenstandskiste
+Contains all items from DT_Items.,Contains all items from DT_Items.,Enthält alle Gegenstände aus DT_Items.
+Crafting Chest,Crafting Chest,Herstellungskiste
+Contains items for crafting.,Contains items for crafting.,Enthält Material zum Herstellen.
+Small crop plot,Small Crop Plot,Kleines Beet
+Medium crop plot,Medium Crop Plot,Mittleres Beet
+Large crop plot,Large Crop Plot,Großes Beet
+Pepper,Pepper,Paprika
+Spiked wall,Spiked Wall,Stachelwand
+Gate,Gate,Tor
+Trap,Trap,Falle
+Mine,Mine,Mine
+"What do you want, human?","What do you want, human?","Was willst du, Mensch?"
+[ Start trade ],[ Start trade ],[ Handeln ]
+[ End Dialogue ],[ End Dialogue ],[ Gespräch beenden ]
+"- Stranger, I overheard that you've been assigned to deal with these sneaky bony brats that wander onto the beach. Tell me, do you need help from someone as... hmm... ordinary and alive as I am?","- Stranger, I overheard that you've been assigned to deal with these sneaky bony brats that wander onto the beach. Tell me, do you need help from someone as... hmm... ordinary and alive as I am?","– Fremder, ich hab gehört, du sollst dich um diese hinterhältigen Knochenbälger kümmern, die an den Strand kommen. Sag mal, brauchst du Hilfe von jemandem, der so … hm … gewöhnlich und lebendig ist wie ich?"
+"- Yes, human?","- Yes, human?","– Ja, Mensch?"
+- Roger that! I'm waiting. Just hurry up. My knees are getting sore from waiting too long in place.,- Roger that! I'm waiting. Just hurry up. My knees are getting sore from waiting too long in place.,"– Verstanden! Ich warte. Aber beeil dich, vom langen Stehen tun mir schon die Knie weh."
+- Roger that!,- Roger that!,– Verstanden!
+"- Oh... well, that's too bad. In that case, you know where to find me. I'll stand in the same spot and pray that my knees don't get tired from the long wait for your person to take me on another adventure!","- Oh... well, that's too bad. In that case, you know where to find me. I'll stand in the same spot and pray that my knees don't get tired from the long wait for your person to take me on another adventure!","– Oh … schade. Dann weißt du ja, wo du mich findest. Ich bleib hier stehen und bete, dass meine Knie das lange Warten aushalten, bis du mich zum nächsten Abenteuer mitnimmst!"
+"- Hoho, great! I'll shake my bones! I'm so tired of standing here waiting for the right time. Come on, let's go deal with these bastards!","- Hoho, great! I'll shake my bones! I'm so tired of standing here waiting for the right time. Come on, let's go deal with these bastards!","– Hoho, prima! Ich schüttel meine Knochen! Ich hab das Herumstehen so satt. Komm, gehen wir diese Mistkerle erledigen!"
+Player,Player,Spieler
+"- Um... yes. I could use some help, but... you're kind of... not really human. Yes?","- Um... yes. I could use some help, but... you're kind of... not really human. Yes?","– Äh … ja. Hilfe könnte ich brauchen, aber … du bist irgendwie … nicht ganz ein Mensch. Oder?"
+- Wait here.,- Wait here.,– Warte hier.
+- Follow me.,- Follow me.,– Folge mir.
+- I don't need your help anymore.,- I don't need your help anymore.,– Ich brauche deine Hilfe nicht mehr.
+Fiber,Fiber,Faser
+"Delicately collected strands of plant. Perfect for making thread, cloth or rope.","Delicately collected strands of plant. Perfect for making thread, cloth or rope.","Vorsichtig gesammelte Pflanzenfasern. Ideal für Faden, Stoff oder Seil."
+Wood,Wood,Holz
+Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.,Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.,"Fester, verlässlicher Teil eines Baumes. Zum Herstellen und ein ausgezeichneter Brennstoff."
+Palm leaf,Palm Leaf,Palmblatt
+Absolutely ordinary palm leaves. Used in crafting. Burn fast.,Absolutely ordinary palm leaves. Used in crafting. Burn fast.,Ganz gewöhnliche Palmblätter. Zum Herstellen. Brennen schnell.
+Charcoal,Charcoal,Holzkohle
+A product of wood combustion.,A product of wood combustion.,Entsteht beim Verbrennen von Holz.
+Stone,Stone,Stein
+Simple stone. Heavy and sturdy.,Simple stone. Heavy and sturdy.,Ein einfacher Stein. Schwer und fest.
+Flint,Flint,Feuerstein
+Very sharp stone.,Very sharp stone.,Sehr scharfer Stein.
+Iron Ore,Iron Ore,Eisenerz
+A piece of ore extracted from a vein. It can be melted in a furnace.,A piece of ore extracted from a vein. It can be melted in a furnace.,Ein Stück Erz aus einer Ader. Lässt sich im Ofen schmelzen.
+Raw Meat,Raw Meat,Rohes Fleisch
+"Eating raw food will sate hunger, but is unhealthy for humans.","Eating raw food will sate hunger, but is unhealthy for humans.","Roh essen stillt den Hunger, ist aber ungesund."
+Cooked meat,Cooked Meat,Gebratenes Fleisch
+Spoiled meat,Spoiled Meat,Verdorbenes Fleisch
+"Eww... do not eat.This must have a use, right?",Eww... do not eat. Surely it's good for something?,Igitt … nicht essen. Für irgendwas muss es doch gut sein?
+Burned meat,Burned Meat,Verbranntes Fleisch
+Plank,Plank,Brett
+Crude salt,Crude Salt,Rohsalz
+Crude salt. Used in crafting.,Crude salt. Used in crafting.,Rohsalz. Zum Herstellen.
+Canning salt,Canning Salt,Pökelsalz
+Sand,Sand,Sand
+The most common sand. Use it to craft glass. Put some sand in the furnace and wait.,Ordinary sand. Use it to make glass: put sand in the furnace and wait.,Gewöhnlicher Sand. Daraus wird Glas: Sand in den Ofen legen und warten.
+Starfish,Starfish,Seestern
+Red starfish. Used in the crafting of various items.,Red starfish. Used in the crafting of various items.,Roter Seestern. Für verschiedene Gegenstände.
+Hot red pepper.,Hot red pepper.,Scharfe rote Paprika.
+Gold plate,Gold Plate,Goldplatte
+Luxurious little thing. Expensive.,Luxurious little thing. Expensive.,Ein luxuriöses kleines Ding. Teuer.
+Coconut,Coconut,Kokosnuss
+Coconut. Strong. Quenches thirst.,Coconut. Hard shell. Quenches thirst.,Kokosnuss. Harte Schale. Stillt den Durst.
+Half of coconut,Half a Coconut,Halbe Kokosnuss
+Half a coconut. Quenches thirst.,Half a coconut. Quenches thirst.,Eine halbe Kokosnuss. Stillt den Durst.
+Banana,Banana,Banane
+Yellow and tasty one.,Yellow and tasty.,Gelb und lecker.
+Red drink,Red Drink,Roter Trank
+Blue drink,Blue Drink,Blauer Trank
+Red Flowers,Red Flowers,Rote Blüten
+Blue Flowers,Blue Flowers,Blaue Blüten
+Shredded red flowers,Shredded Red Flowers,Zerriebene rote Blüten
+Shredded blue flowers,Shredded Blue Flowers,Zerriebene blaue Blüten
+Glasflasche,Glass Bottle,Glasflasche
+Flasche aus Glas. Fasst 8 Schlucke.,A glass bottle. Holds 8 sips.,Flasche aus Glas. Fasst 8 Schlucke.
+Clay,Clay,Lehm
+Fresh clay. To get clay you need to take a shovel in your hands and start digging grass.,Fresh clay. Take a shovel and dig up grass to get clay.,"Frischer Lehm. Mit einer Schaufel Gras umgraben, dann gibt es Lehm."
+Fuel,Fuel,Brennstoff
+Spoiled coconut,Spoiled Coconut,Verdorbene Kokosnuss
+Spoiled coconut. Eating is not recommended.,Spoiled coconut. Better not eat it.,Verdorbene Kokosnuss. Besser nicht essen.
+Spoiled banana,Spoiled Banana,Verdorbene Banane
+Spoiled banana. Eating is not recommended.,Spoiled banana. Better not eat it.,Verdorbene Banane. Besser nicht essen.
+Sugar,Sugar,Zucker
+Sweet and tasty.,Sweet and tasty.,Süß und lecker.
+Starfish fractions,Starfish Fractions,Seestern-Stücke
+Sea drink,Sea Drink,Meerestrank
+Scroll of knowledge,Scroll of Knowledge,Schriftrolle des Wissens
+This one contains ancient knowledge.,This one contains ancient knowledge.,Enthält altes Wissen.
+Book of knowledge,Book of Knowledge,Buch des Wissens
+Ancient knowledge,Ancient Knowledge,Altes Wissen
+A clay tablet that contains useful information.,A clay tablet that contains useful information.,Eine Lehmtafel mit nützlichem Wissen.
+Metal lock,Metal Lock,Metallschloss
+Curved Sword,Curved Sword,Krummschwert
+Metal curved sword. The undisputed ruler of short-range combat.,Metal curved sword. The undisputed ruler of short-range combat.,Gebogenes Metallschwert. Unangefochten im Nahkampf.
+Reliable metal sword adorned with gold. The undisputed ruler of short-range combat.,Reliable metal sword adorned with gold. The undisputed ruler of short-range combat.,Verlässliches Metallschwert mit Goldverzierung. Unangefochten im Nahkampf.
+Bone Leg,Bone Leg,Knochenbein
+This is someone's bone leg. Why it did not fall apart? Could be used as a weapon.,Someone's bone leg. Why hasn't it fallen apart? Could be used as a weapon.,Jemandes Knochenbein. Warum ist es nicht zerfallen? Taugt als Waffe.
+Bone Arm,Bone Arm,Knochenarm
+This is someone's bone arm. Why it did not fall apart? Could be used as a weapon.,Someone's bone arm. Why hasn't it fallen apart? Could be used as a weapon.,Jemandes Knochenarm. Warum ist er nicht zerfallen? Taugt als Waffe.
+Simple door lock,Simple Door Lock,Einfaches Türschloss
+Metal door lock,Metal Door Lock,Metall-Türschloss
+Used to create a liquid.,Used to create a liquid.,Stellt eine Flüssigkeit her.
+Keeps perishables from spoiling for a long time.,Keeps perishables from spoiling for a long time.,Hält Verderbliches lange frisch.
+"Requires wood, palm leafs and etc, to activate. Put unrefined resources in this to refine them.","Needs wood, palm leaves or similar to run. Put unrefined resources in to refine them.","Braucht Holz, Palmblätter oder Ähnliches als Brennstoff. Rohe Rohstoffe hinein, um sie zu veredeln."
+Simple chest,Simple Chest,Einfache Truhe
+Storage Chest,Storage Chest,Lagertruhe
+Window,Window,Fenster
+A stable wooden window.,A stable wooden window.,Ein stabiles Holzfenster.
+Coins,Coins,Münzen
+Gold. This one opens almost any door.,Gold. This one opens almost any door.,Gold. Öffnet fast jede Tür.
+The building plan is used to build twig tier structures. Holding right mouse button shows the circle menu with the different structures that can be built. You can build structures in a non-claimed area.,The building plan is used to build twig structures. Hold the right mouse button for the ring menu of buildable structures. You can build in unclaimed areas.,Mit dem Bauplan baust du aus Zweigen. Rechte Maustaste halten öffnet das Ringmenü mit allen Bauteilen. Bauen geht auch auf freiem Land.
+Red Bandana,Red Bandana,Rotes Kopftuch
+"Not the fanciest headwear, but the mark of someone who understands the realities of sailing. Red one.","Not the fanciest headwear, but the mark of someone who understands the realities of sailing. Red one.","Nicht die feinste Kopfbedeckung, aber das Zeichen von jemandem, der die Seefahrt kennt. Rot."
+Yellow Bandana,Yellow Bandana,Gelbes Kopftuch
+"Not the fanciest headwear, but the mark of someone who understands the realities of sailing. Yellow one.","Not the fanciest headwear, but the mark of someone who understands the realities of sailing. Yellow one.","Nicht die feinste Kopfbedeckung, aber das Zeichen von jemandem, der die Seefahrt kennt. Gelb."
+TShirt,T-Shirt,Hemd
+"Made from the sails of shipwrecks, after a while you'll forget about the slightly odd smell.","Made from the sails of shipwrecks, after a while you'll forget about the slightly odd smell.",Aus den Segeln gestrandeter Schiffe. Nach einer Weile vergisst du den leicht seltsamen Geruch.
+Blue Pants,Blue Pants,Blaue Hose
+"Rats nesting in these, but after a quick wipe over you'd hardly tell.","Rats nested in these, but after a quick wipe you'd hardly tell.","Ratten haben darin genistet, aber nach kurzem Abwischen merkt man es kaum."
+What could be better than a heavy gold bar?,What could be better than a heavy gold bar?,Was gibt es Besseres als einen schweren Goldbarren?
+Raw Crab Meat,Raw Crab Meat,Rohes Krabbenfleisch
+Spoiled Crab Meat,Spoiled Crab Meat,Verdorbenes Krabbenfleisch
+Greg's Key,Greg's Key,Gregs Schlüssel
+An antique gold key. Quest item.,An antique gold key. Quest item.,Ein alter goldener Schlüssel. Aufgabengegenstand.
+Greg's Bag With Stuff,Greg's Bag of Things,Gregs Beutel
+A cloth parcel of Greg's things. Quest item.,A cloth parcel of Greg's things. Quest item.,Ein Stoffbündel mit Gregs Sachen. Aufgabengegenstand.
+Greg's Wallet,Greg's Wallet,Gregs Geldbeutel
+Greg's leather wallet. Full of gold coins. Quest item.,Greg's leather wallet. Full of gold coins. Quest item.,Gregs Lederbeutel voller Goldmünzen. Aufgabengegenstand.
+Stone Plate,Stone Plate,Steintafel
+An ancient stone tablet. There are symbols on it that are incomprehensible. Quest item.,An ancient stone tablet covered in strange symbols. Quest item.,Eine alte Steintafel mit unverständlichen Zeichen. Aufgabengegenstand.
+Bone Dust Blueprint,Bone Dust Blueprint,Bauplan: Knochenstaub
+Recipe for bone dust. Quest item.,Recipe for bone dust. Quest item.,Rezept für Knochenstaub. Aufgabengegenstand.
+Bone Mechanism Blueprint,Bone Mechanism Blueprint,Bauplan: Knochenmechanismus
+Recipe for magical bone mechanism. Quest item.,Recipe for the magical bone mechanism. Quest item.,Rezept für den magischen Knochenmechanismus. Aufgabengegenstand.
+Blueprint Starfish Necklace,Starfish Necklace Blueprint,Bauplan: Seestern-Kette
+Blueprint for a starfish necklace. Quest item.,Blueprint for a starfish necklace. Quest item.,Bauplan für eine Seestern-Kette. Aufgabengegenstand.
+Wooden Plate,Wooden Plate,Holztafel
+A piece of wood covered with fabric. Contains information on how to make a starfish necklace. Quest item.,A piece of wood covered with fabric. Contains information on how to make a starfish necklace. Quest item.,"Ein Stück Holz mit Stoff bespannt. Beschreibt, wie man eine Seestern-Kette macht. Aufgabengegenstand."
+Bones,Bones,Knochen
+"Very ancient looking bone, must have been used for something!",A very ancient-looking bone. It must have been used for something!,Ein uralt wirkender Knochen. Er muss für etwas gedient haben!
+Devastator,Devastator,Verwüster
+The weapon from another pirate dimension.,The weapon from another pirate dimension.,Eine Waffe aus einer anderen Piratenwelt.
+Secret Plan,Secret Plan,Geheimplan
+Allows to build secret chests with secret loot.,Lets you build secret chests with secret loot.,Baut geheime Truhen mit geheimer Beute.
+Pictures Plan,Pictures Plan,Bilder-Plan
+Allows to place pictures.,Lets you place pictures.,Erlaubt das Aufhängen von Bildern.
+Corn Seeds,Corn Seeds,Maissamen
+Corn seeds. Used in farming.,Corn seeds. Used in farming.,Maissamen. Für den Anbau.
+Beet Seeds,Beet Seeds,Rübensamen
+Beet seeds. Used in farming.,Beet seeds. Used in farming.,Rübensamen. Für den Anbau.
+Pumpkin Seeds,Pumpkin Seeds,Kürbissamen
+Pumpkin seeds. Used in farming.,Pumpkin seeds. Used in farming.,Kürbissamen. Für den Anbau.
+Pepper Seeds,Pepper Seeds,Paprikasamen
+Pepper seeds. Used in farming.,Pepper seeds. Used in farming.,Paprikasamen. Für den Anbau.
+Cabbage Seeds,Cabbage Seeds,Kohlsamen
+Cabbage seeds. Used in farming.,Cabbage seeds. Used in farming.,Kohlsamen. Für den Anbau.
+"This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.","This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.","Diese Getreidepflanze wächst am besten auf offenem, fruchtbarem Boden. Man kann den Kolben essen, aber klügere Köche wissen mehr damit anzufangen."
+Juicy and tasty beets that can be eaten raw or cooked.,Juicy and tasty beets that can be eaten raw or cooked.,"Saftige, leckere Rüben, roh oder gekocht."
+Comes in handy for Halloween and cooking. But you can also eat it raw.,Comes in handy for Halloween and cooking. But you can also eat it raw.,Gut für Halloween und zum Kochen. Man kann ihn aber auch roh essen.
+A vitamin-rich vegetable. The least favorite treat of little pirates!,A vitamin-rich vegetable. The least favourite treat of little pirates!,Ein vitaminreiches Gemüse. Bei kleinen Piraten am wenigsten beliebt!
+Egg,Egg,Ei
+Chicken egg. A chicken can grow out of it under certain conditions.,Chicken egg. A chicken can grow out of it under certain conditions.,Hühnerei. Unter den richtigen Bedingungen schlüpft ein Küken.
+Catched Chick,Caught Chick,Gefangenes Küken
+The chick you put in your pocket. What will you do with it?,The chick you put in your pocket. What will you do with it?,Das Küken in deiner Tasche. Was machst du jetzt damit?
+Worms,Worms,Würmer
+A regular worms. Voodoo pirates use them to create the most horrible spells (but that's just a rumor).,Ordinary worms. Voodoo pirates use them for the most horrible spells (but that's just a rumour).,Gewöhnliche Würmer. Voodoo-Piraten wirken damit die schrecklichsten Zauber (aber das ist nur ein Gerücht).
+Blue Fish,Blue Fish,Blauer Fisch
+"Eating raw fish will sate hunger, but is unhealthy for humans.","Eating raw fish will sate hunger, but is unhealthy for humans.","Roher Fisch stillt den Hunger, ist aber ungesund."
+Orange Fish,Orange Fish,Orangefarbener Fisch
+Cyan Fish,Cyan Fish,Türkiser Fisch
+Striped Fish,Striped Fish,Gestreifter Fisch
+Eichenholz,Oak Wood,Eichenholz
+Hartes Holz der Eiche. Ihre Gerbstoffe machen aus Fell Leder.,The hard wood of the oak. Its tannins turn hide into leather.,Hartes Holz der Eiche. Ihre Gerbstoffe machen aus Fell Leder.
+Kupfererz,Copper Ore,Kupfererz
+Grünlich angelaufenes Erz. Wird im Ofen geschmolzen.,Greenish tarnished ore. Smelted in the furnace.,Grünlich angelaufenes Erz. Wird im Ofen geschmolzen.
+Schafgarbe,Yarrow,Schafgarbe
+Heilkraut mit weißen Dolden. Stillt Blutungen.,A healing herb with white umbels. Stops bleeding.,Heilkraut mit weißen Dolden. Stillt Blutungen.
+Brennnessel,Nettle,Brennnessel
+"Brennt auf der Haut, stärkt aber den Körper. Ihre Fasern lassen sich verspinnen.",Stings the skin but strengthens the body. Its fibres can be spun.,"Brennt auf der Haut, stärkt aber den Körper. Ihre Fasern lassen sich verspinnen."
+Moos,Moss,Moos
+Weiches Waldmoos. Saugt Blut und Wasser auf.,Soft forest moss. Soaks up blood and water.,Weiches Waldmoos. Saugt Blut und Wasser auf.
+Waldbeeren,Wild Berries,Waldbeeren
+Süße Beeren vom Waldrand. Stillen den Hunger ein wenig und verderben schnell.,Sweet berries from the forest edge. Ease hunger a little and spoil quickly.,Süße Beeren vom Waldrand. Stillen den Hunger ein wenig und verderben schnell.
+Fell,Hide,Fell
+"Dichtes Tierfell. Wärmt, muss für Leder aber gegerbt werden.","A thick animal hide. Warm, but must be tanned for leather.","Dichtes Tierfell. Wärmt, muss für Leder aber gegerbt werden."
+Sehne,Sinew,Sehne
+Zähe Tiersehne. Für Bogensehnen und Bindungen.,Tough animal sinew. For bowstrings and bindings.,Zähe Tiersehne. Für Bogensehnen und Bindungen.
+Knochen,Bone,Knochen
+Tierknochen. Material für Messer und Werkzeuge.,Animal bone. Material for knives and tools.,Tierknochen. Material für Messer und Werkzeuge.
+Wolle,Wool,Wolle
+"Gesponnene Wolle. Hält warm, auch wenn sie feucht ist.",Spun wool. Keeps you warm even when damp.,"Gesponnene Wolle. Hält warm, auch wenn sie feucht ist."
+Stock,Stick,Stock
+"Gerader, trockener Ast aus dem Gebüsch. Für Werkzeugstiele, Fackeln und zum Feuermachen.","A straight, dry branch from the bushes. For tool handles, torches and making fire.","Gerader, trockener Ast aus dem Gebüsch. Für Werkzeugstiele, Fackeln und zum Feuermachen."
+Bauplan: Red Carpet,Blueprint: Red Carpet,Bauplan: Roter Teppich
+"Einmal gelesen, immer herstellbar. Benutzen, um das Rezept zu lernen.","Read once, craft forever. Use it to learn the recipe.","Einmal gelesen, immer herstellbar. Benutzen, um das Rezept zu lernen."
+Bauplan: Patterned Carpet,Blueprint: Patterned Carpet,Bauplan: Gemusterter Teppich
+Bauplan: Old Carpet,Blueprint: Old Carpet,Bauplan: Alter Teppich
+Bauplan: Outlandish Carpet,Blueprint: Outlandish Carpet,Bauplan: Fremdländischer Teppich
+Bauplan: Round Old Carpet,Blueprint: Round Old Carpet,Bauplan: Runder alter Teppich
+Bauplan: Round Exquisite Carpet,Blueprint: Round Exquisite Carpet,Bauplan: Runder edler Teppich
+Bauplan: Small Carpet,Blueprint: Small Carpet,Bauplan: Kleiner Teppich
+A sharp stone hatchet for harvesting wood from trees. Qualität: gut.,A sharp stone hatchet for harvesting wood from trees. Quality: fine.,Ein scharfes Steinbeil zum Holzfällen. Qualität: gut.
+A sharp stone hatchet for harvesting wood from trees. Qualität: meisterhaft.,A sharp stone hatchet for harvesting wood from trees. Quality: masterwork.,Ein scharfes Steinbeil zum Holzfällen. Qualität: meisterhaft.
+"A large stone pickaxe for harvesting stone, flint, ore and etc. Qualität: gut.","A large stone pickaxe for mining stone, flint, ore and more. Quality: fine.","Eine große Spitzhacke aus Stein für Stein, Feuerstein, Erz und mehr. Qualität: gut."
+"A large stone pickaxe for harvesting stone, flint, ore and etc. Qualität: meisterhaft.","A large stone pickaxe for mining stone, flint, ore and more. Quality: masterwork.","Eine große Spitzhacke aus Stein für Stein, Feuerstein, Erz und mehr. Qualität: meisterhaft."
+"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Qualität: gut.","Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Quality: fine.","Schaufel aus Stein. Gras umgraben gibt Lehm und Würmer zum Angeln, Sand umgraben gibt Sand. Qualität: gut."
+"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Qualität: meisterhaft.","Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Quality: masterwork.","Schaufel aus Stein. Gras umgraben gibt Lehm und Würmer zum Angeln, Sand umgraben gibt Sand. Qualität: meisterhaft."
+Sturdy wooden mallet. Used for repairing and improving buildings. Qualität: gut.,Sturdy wooden mallet. Used for repairing and improving buildings. Quality: fine.,Fester Holzhammer zum Reparieren und Ausbauen von Gebäuden. Qualität: gut.
+Sturdy wooden mallet. Used for repairing and improving buildings. Qualität: meisterhaft.,Sturdy wooden mallet. Used for repairing and improving buildings. Quality: masterwork.,Fester Holzhammer zum Reparieren und Ausbauen von Gebäuden. Qualität: meisterhaft.
+Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere. Qualität: gut.,A sharpened stone on a wooden handle. For butchering hunted animals. Quality: fine.,Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere. Qualität: gut.
+Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere. Qualität: meisterhaft.,A sharpened stone on a wooden handle. For butchering hunted animals. Quality: masterwork.,Geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere. Qualität: meisterhaft.
+Simple wooden club. Qualität: gut.,Simple wooden club. Quality: fine.,Einfacher Holzknüppel. Qualität: gut.
+Simple wooden club. Qualität: meisterhaft.,Simple wooden club. Quality: masterwork.,Einfacher Holzknüppel. Qualität: meisterhaft.
+Simple wooden spear. An easily made melee weapon. Qualität: gut.,Simple wooden spear. An easily made melee weapon. Quality: fine.,Einfacher Holzspeer. Eine leicht herzustellende Nahkampfwaffe. Qualität: gut.
+Simple wooden spear. An easily made melee weapon. Qualität: meisterhaft.,Simple wooden spear. An easily made melee weapon. Quality: masterwork.,Einfacher Holzspeer. Eine leicht herzustellende Nahkampfwaffe. Qualität: meisterhaft.
+"A heavy two-handed piece of wood. Use it! If that fails, run away! Qualität: gut.","A heavy two-handed piece of wood. Use it! If that fails, run away! Quality: fine.",Ein schweres Stück Holz für zwei Hände. Zuschlagen! Wenn das nicht hilft: weglaufen! Qualität: gut.
+"A heavy two-handed piece of wood. Use it! If that fails, run away! Qualität: meisterhaft.","A heavy two-handed piece of wood. Use it! If that fails, run away! Quality: masterwork.",Ein schweres Stück Holz für zwei Hände. Zuschlagen! Wenn das nicht hilft: weglaufen! Qualität: meisterhaft.
+Sometimes you can use someone's skull and a rotten stick to defend against enemies. Qualität: gut.,Sometimes you can use someone's skull and a rotten stick to defend against enemies. Quality: fine.,"Manchmal reichen ein fremder Schädel und ein morscher Stock, um sich zu verteidigen. Qualität: gut."
+Sometimes you can use someone's skull and a rotten stick to defend against enemies. Qualität: meisterhaft.,Sometimes you can use someone's skull and a rotten stick to defend against enemies. Quality: masterwork.,"Manchmal reichen ein fremder Schädel und ein morscher Stock, um sich zu verteidigen. Qualität: meisterhaft."
+"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Qualität: gut.","It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Quality: fine.","Sieht wenig verlässlich aus, doch finstere Magie verleiht dieser Waffe ungeahnte Kraft. Qualität: gut."
+"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Qualität: meisterhaft.","It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Quality: masterwork.","Sieht wenig verlässlich aus, doch finstere Magie verleiht dieser Waffe ungeahnte Kraft. Qualität: meisterhaft."
+Masters of the bow often is more dangerous than a man with a rifle. Qualität: gut.,A master of the bow is often more dangerous than a man with a rifle. Quality: fine.,Ein Meister des Bogens ist oft gefährlicher als ein Mann mit Gewehr. Qualität: gut.
+Masters of the bow often is more dangerous than a man with a rifle. Qualität: meisterhaft.,A master of the bow is often more dangerous than a man with a rifle. Quality: masterwork.,Ein Meister des Bogens ist oft gefährlicher als ein Mann mit Gewehr. Qualität: meisterhaft.
+"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly. Qualität: gut.","Heavy metal crossbow. Cannot be reloaded while moving. Much stronger than a bow, but slow to fire. Quality: fine.","Schwere Metallarmbrust. Nachladen nur im Stehen. Viel stärker als ein Bogen, aber langsam. Qualität: gut."
+"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly. Qualität: meisterhaft.","Heavy metal crossbow. Cannot be reloaded while moving. Much stronger than a bow, but slow to fire. Quality: masterwork.","Schwere Metallarmbrust. Nachladen nur im Stehen. Viel stärker als ein Bogen, aber langsam. Qualität: meisterhaft."
+For those that like to feel the deck beneath their feet and the sand between their toes. Qualität: gut.,For those that like to feel the deck beneath their feet and the sand between their toes. Quality: fine.,"Für alle, die das Deck unter den Füßen und den Sand zwischen den Zehen spüren wollen. Qualität: gut."
+For those that like to feel the deck beneath their feet and the sand between their toes. Qualität: meisterhaft.,For those that like to feel the deck beneath their feet and the sand between their toes. Quality: masterwork.,"Für alle, die das Deck unter den Füßen und den Sand zwischen den Zehen spüren wollen. Qualität: meisterhaft."
+Years of not-so-honest hard work has worn away these once pristine gloves. Qualität: gut.,Years of not-so-honest hard work has worn away these once pristine gloves. Quality: fine.,Jahre nicht ganz ehrlicher harter Arbeit haben diese einst makellosen Handschuhe abgenutzt. Qualität: gut.
+Years of not-so-honest hard work has worn away these once pristine gloves. Qualität: meisterhaft.,Years of not-so-honest hard work has worn away these once pristine gloves. Quality: masterwork.,Jahre nicht ganz ehrlicher harter Arbeit haben diese einst makellosen Handschuhe abgenutzt. Qualität: meisterhaft.
+These pants are an indicator of carelessness and laziness. But they look stylish. Qualität: gut.,These pants are an indicator of carelessness and laziness. But they look stylish. Quality: fine.,Diese Hose zeugt von Sorglosigkeit und Faulheit. Aber sie sieht gut aus. Qualität: gut.
+These pants are an indicator of carelessness and laziness. But they look stylish. Qualität: meisterhaft.,These pants are an indicator of carelessness and laziness. But they look stylish. Quality: masterwork.,Diese Hose zeugt von Sorglosigkeit und Faulheit. Aber sie sieht gut aus. Qualität: meisterhaft.
+"Not too trendy hat. But head protection is more important, isn't it? Qualität: gut.","Not too trendy hat. But head protection is more important, isn't it? Quality: fine.","Nicht gerade modisch. Aber Kopfschutz ist wichtiger, oder? Qualität: gut."
+"Not too trendy hat. But head protection is more important, isn't it? Qualität: meisterhaft.","Not too trendy hat. But head protection is more important, isn't it? Quality: masterwork.","Nicht gerade modisch. Aber Kopfschutz ist wichtiger, oder? Qualität: meisterhaft."
+Einfaches Hemd aus Leinen. Luftig und kaum wärmend. Qualität: gut.,A simple linen shirt. Airy and hardly warm. Quality: fine.,Einfaches Hemd aus Leinen. Luftig und kaum wärmend. Qualität: gut.
+Einfaches Hemd aus Leinen. Luftig und kaum wärmend. Qualität: meisterhaft.,A simple linen shirt. Airy and hardly warm. Quality: masterwork.,Einfaches Hemd aus Leinen. Luftig und kaum wärmend. Qualität: meisterhaft.
+Einfache Hose aus Leinen. Luftig und kaum wärmend. Qualität: gut.,Simple linen trousers. Airy and hardly warm. Quality: fine.,Einfache Hose aus Leinen. Luftig und kaum wärmend. Qualität: gut.
+Einfache Hose aus Leinen. Luftig und kaum wärmend. Qualität: meisterhaft.,Simple linen trousers. Airy and hardly warm. Quality: masterwork.,Einfache Hose aus Leinen. Luftig und kaum wärmend. Qualität: meisterhaft.
+A sharp metal hatchet for harvesting wood from trees. Qualität: gut.,A sharp metal hatchet for harvesting wood from trees. Quality: fine.,Ein scharfes Metallbeil zum Holzfällen. Qualität: gut.
+A sharp metal hatchet for harvesting wood from trees. Qualität: meisterhaft.,A sharp metal hatchet for harvesting wood from trees. Quality: masterwork.,Ein scharfes Metallbeil zum Holzfällen. Qualität: meisterhaft.
+"A large metal pickaxe for harvesting stone, flint, ore and etc. Qualität: gut.","A large metal pickaxe for mining stone, flint, ore and more. Quality: fine.","Eine große Spitzhacke aus Metall für Stein, Feuerstein, Erz und mehr. Qualität: gut."
+"A large metal pickaxe for harvesting stone, flint, ore and etc. Qualität: meisterhaft.","A large metal pickaxe for mining stone, flint, ore and more. Quality: masterwork.","Eine große Spitzhacke aus Metall für Stein, Feuerstein, Erz und mehr. Qualität: meisterhaft."
+"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Qualität: gut.","Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Quality: fine.","Praktische alte Schaufel. Gras umgraben gibt Lehm und Würmer zum Angeln, Sand umgraben gibt Sand. Qualität: gut."
+"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Qualität: meisterhaft.","Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Quality: masterwork.","Praktische alte Schaufel. Gras umgraben gibt Lehm und Würmer zum Angeln, Sand umgraben gibt Sand. Qualität: meisterhaft."
+Curved Sword (gut),Curved Sword (Fine),Krummschwert (gut)
+Metal curved sword. The undisputed ruler of short-range combat. Qualität: gut.,Metal curved sword. The undisputed ruler of short-range combat. Quality: fine.,Gebogenes Metallschwert. Unangefochten im Nahkampf. Qualität: gut.
+Curved Sword (meisterhaft),Curved Sword (Masterwork),Krummschwert (meisterhaft)
+Metal curved sword. The undisputed ruler of short-range combat. Qualität: meisterhaft.,Metal curved sword. The undisputed ruler of short-range combat. Quality: masterwork.,Gebogenes Metallschwert. Unangefochten im Nahkampf. Qualität: meisterhaft.
+A powerful spear tipped with metal. Qualität: gut.,A powerful spear tipped with metal. Quality: fine.,Ein starker Speer mit Metallspitze. Qualität: gut.
+A powerful spear tipped with metal. Qualität: meisterhaft.,A powerful spear tipped with metal. Quality: masterwork.,Ein starker Speer mit Metallspitze. Qualität: meisterhaft.
+Reliable and very heavy metal boarding axe. Qualität: gut.,Reliable and very heavy metal boarding axe. Quality: fine.,"Verlässliche, sehr schwere Enteraxt aus Metall. Qualität: gut."
+Reliable and very heavy metal boarding axe. Qualität: meisterhaft.,Reliable and very heavy metal boarding axe. Quality: masterwork.,"Verlässliche, sehr schwere Enteraxt aus Metall. Qualität: meisterhaft."
+Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Qualität: gut.,Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Quality: fine.,Schwerer Metallhammer. Treibt große Nägel ein. Oder zertrümmert Skelettschädel. Qualität: gut.
+Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Qualität: meisterhaft.,Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Quality: masterwork.,Schwerer Metallhammer. Treibt große Nägel ein. Oder zertrümmert Skelettschädel. Qualität: meisterhaft.
+A dangerous and sharp weapon. A rarity in the hands of a pirate. Qualität: gut.,A dangerous and sharp weapon. A rarity in the hands of a pirate. Quality: fine.,"Eine gefährliche, scharfe Waffe. Selten in Piratenhand. Qualität: gut."
+A dangerous and sharp weapon. A rarity in the hands of a pirate. Qualität: meisterhaft.,A dangerous and sharp weapon. A rarity in the hands of a pirate. Quality: masterwork.,"Eine gefährliche, scharfe Waffe. Selten in Piratenhand. Qualität: meisterhaft."
+A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies. Qualität: gut.,A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies. Quality: fine.,Ein mächtiges Zweihandschwert. Weit ausholen und kräftig zubeißen. Qualität: gut.
+A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies. Qualität: meisterhaft.,A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies. Quality: masterwork.,Ein mächtiges Zweihandschwert. Weit ausholen und kräftig zubeißen. Qualität: meisterhaft.
+An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana). Qualität: gut.,An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana). Quality: fine.,Ein eleganter Zweihandsäbel. Gleitet durch Piraten wie ein Messer durch Butter (oder Banane). Qualität: gut.
+An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana). Qualität: meisterhaft.,An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana). Quality: masterwork.,Ein eleganter Zweihandsäbel. Gleitet durch Piraten wie ein Messer durch Butter (oder Banane). Qualität: meisterhaft.
+"Fastened tight against the cold sea air, this armor is practical and reliable. Qualität: gut.","Fastened tight against the cold sea air, this armor is practical and reliable. Quality: fine.",Eng geschnürt gegen die kalte Seeluft – praktisch und verlässlich. Qualität: gut.
+"Fastened tight against the cold sea air, this armor is practical and reliable. Qualität: meisterhaft.","Fastened tight against the cold sea air, this armor is practical and reliable. Quality: masterwork.",Eng geschnürt gegen die kalte Seeluft – praktisch und verlässlich. Qualität: meisterhaft.
+"This one is as stylish as your effortless kills. Plus, it keeps blood off your hair. Qualität: gut.","This one is as stylish as your effortless kills. Plus, it keeps blood off your hair. Quality: fine.",So stilvoll wie deine mühelosen Siege. Und er hält das Blut aus den Haaren. Qualität: gut.
+"This one is as stylish as your effortless kills. Plus, it keeps blood off your hair. Qualität: meisterhaft.","This one is as stylish as your effortless kills. Plus, it keeps blood off your hair. Quality: masterwork.",So stilvoll wie deine mühelosen Siege. Und er hält das Blut aus den Haaren. Qualität: meisterhaft.
+Bauplan: Stone Hatchet (meisterhaft),Blueprint: Stone Hatchet (Masterwork),Bauplan: Steinbeil (meisterhaft)
+Bauplan: Stone Pickaxe (meisterhaft),Blueprint: Stone Pickaxe (Masterwork),Bauplan: Steinspitzhacke (meisterhaft)
+Bauplan: Stone Shovel (meisterhaft),Blueprint: Stone Shovel (Masterwork),Bauplan: Steinschaufel (meisterhaft)
+Bauplan: Mallet (meisterhaft),Blueprint: Mallet (Masterwork),Bauplan: Holzhammer (meisterhaft)
+Bauplan: Messer (meisterhaft),Blueprint: Knife (Masterwork),Bauplan: Messer (meisterhaft)
+Bauplan: Wooden Club (meisterhaft),Blueprint: Wooden Club (Masterwork),Bauplan: Holzknüppel (meisterhaft)
+Bauplan: Wooden Spear (meisterhaft),Blueprint: Wooden Spear (Masterwork),Bauplan: Holzspeer (meisterhaft)
+Bauplan: Huge Club (meisterhaft),Blueprint: Huge Club (Masterwork),Bauplan: Riesige Keule (meisterhaft)
+Bauplan: Bone Hammer (meisterhaft),Blueprint: Bone Hammer (Masterwork),Bauplan: Knochenhammer (meisterhaft)
+Bauplan: Bone Polearm (meisterhaft),Blueprint: Bone Polearm (Masterwork),Bauplan: Knochen-Stangenwaffe (meisterhaft)
+Bauplan: Bow (meisterhaft),Blueprint: Bow (Masterwork),Bauplan: Bogen (meisterhaft)
+Bauplan: Heavy Crossbow (meisterhaft),Blueprint: Heavy Crossbow (Masterwork),Bauplan: Schwere Armbrust (meisterhaft)
+Bauplan: Rope Shoes (meisterhaft),Blueprint: Rope Shoes (Masterwork),Bauplan: Seilschuhe (meisterhaft)
+Bauplan: Rope Gloves (meisterhaft),Blueprint: Rope Gloves (Masterwork),Bauplan: Seilhandschuhe (meisterhaft)
+Bauplan: Rope Pants (meisterhaft),Blueprint: Rope Pants (Masterwork),Bauplan: Seilhose (meisterhaft)
+Bauplan: Wooden Hat (meisterhaft),Blueprint: Wooden Hat (Masterwork),Bauplan: Holzhut (meisterhaft)
+Bauplan: Leinenhemd (meisterhaft),Blueprint: Linen Shirt (Masterwork),Bauplan: Leinenhemd (meisterhaft)
+Bauplan: Leinenhose (meisterhaft),Blueprint: Linen Trousers (Masterwork),Bauplan: Leinenhose (meisterhaft)
+Bauplan: Metal Hatchet (meisterhaft),Blueprint: Metal Hatchet (Masterwork),Bauplan: Metallbeil (meisterhaft)
+Bauplan: Metal Pickaxe (meisterhaft),Blueprint: Metal Pickaxe (Masterwork),Bauplan: Metallspitzhacke (meisterhaft)
+Bauplan: Shovel (meisterhaft),Blueprint: Shovel (Masterwork),Bauplan: Schaufel (meisterhaft)
+Bauplan: Curved Sword (meisterhaft),Blueprint: Curved Sword (Masterwork),Bauplan: Krummschwert (meisterhaft)
+Bauplan: Metal Spear (meisterhaft),Blueprint: Metal Spear (Masterwork),Bauplan: Metallspeer (meisterhaft)
+Bauplan: Metal Axe (meisterhaft),Blueprint: Metal Axe (Masterwork),Bauplan: Metallaxt (meisterhaft)
+Bauplan: Metal Hammer (meisterhaft),Blueprint: Metal Hammer (Masterwork),Bauplan: Metallhammer (meisterhaft)
+Bauplan: Metal Polearm (meisterhaft),Blueprint: Metal Polearm (Masterwork),Bauplan: Metall-Stangenwaffe (meisterhaft)
+Bauplan: Rough Iron Sword (meisterhaft),Blueprint: Rough Iron Sword (Masterwork),Bauplan: Grobes Eisenschwert (meisterhaft)
+Bauplan: Elegant Cutlass (meisterhaft),Blueprint: Elegant Cutlass (Masterwork),Bauplan: Eleganter Säbel (meisterhaft)
+Bauplan: Metal Jacket (meisterhaft),Blueprint: Metal Jacket (Masterwork),Bauplan: Metalljacke (meisterhaft)
+Bauplan: Metal Hat (meisterhaft),Blueprint: Metal Hat (Masterwork),Bauplan: Metallhut (meisterhaft)
+Siegelkette,Seal Chain,Siegelkette
+"Bronzene Siegel-Rune an geflochtener Lederschnur. In den Rillen des alten Zeichens fließt ein schwaches, blau-grünes Licht.",A bronze seal rune on a braided leather cord. A faint blue-green light flows in the grooves of the old sign.,"Bronzene Siegel-Rune an geflochtener Lederschnur. In den Rillen des alten Zeichens fließt ein schwaches, blau-grünes Licht."
+Beil mit Kupferklinge. Fällt Bäume schneller als Stein. Qualität: gut.,A hatchet with a copper blade. Fells trees faster than stone. Quality: fine.,Beil mit Kupferklinge. Fällt Bäume schneller als Stein. Qualität: gut.
+Beil mit Kupferklinge. Fällt Bäume schneller als Stein. Qualität: meisterhaft.,A hatchet with a copper blade. Fells trees faster than stone. Quality: masterwork.,Beil mit Kupferklinge. Fällt Bäume schneller als Stein. Qualität: meisterhaft.
+Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein. Qualität: gut.,A pickaxe with a copper head. Breaks stone and ore faster than stone. Quality: fine.,Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein. Qualität: gut.
+Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein. Qualität: meisterhaft.,A pickaxe with a copper head. Breaks stone and ore faster than stone. Quality: masterwork.,Spitzhacke mit Kupferkopf. Bricht Stein und Erz schneller als Stein. Qualität: meisterhaft.
+Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser. Qualität: gut.,A knife with a copper blade. Sharper and more durable than the stone knife. Quality: fine.,Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser. Qualität: gut.
+Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser. Qualität: meisterhaft.,A knife with a copper blade. Sharper and more durable than the stone knife. Quality: masterwork.,Messer mit Kupferklinge. Schärfer und haltbarer als das Steinmesser. Qualität: meisterhaft.
+Bauplan: Kupferbeil (meisterhaft),Blueprint: Copper Hatchet (Masterwork),Bauplan: Kupferbeil (meisterhaft)
+Bauplan: Kupferspitzhacke (meisterhaft),Blueprint: Copper Pickaxe (Masterwork),Bauplan: Kupferspitzhacke (meisterhaft)
+Bauplan: Kupfermesser (meisterhaft),Blueprint: Copper Knife (Masterwork),Bauplan: Kupfermesser (meisterhaft)
+Legendärer Bogen,Legendary Bow,Legendärer Bogen
+Ein uralter Bogen unbekannter Herkunft. Seine Pfeile fliegen weit und treffen tief.,An ancient bow of unknown origin. Its arrows fly far and strike deep.,Ein uralter Bogen unbekannter Herkunft. Seine Pfeile fliegen weit und treffen tief.
+Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: gut.,A short wooden bow with a sinew wrap. Handy and accurate. Quality: fine.,Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: gut.
+Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: meisterhaft.,A short wooden bow with a sinew wrap. Handy and accurate. Quality: masterwork.,Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: meisterhaft.
+Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: gut.,"A man-high bow of hardwood. Hard to draw, hits hard. Quality: fine.",Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: gut.
+Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: meisterhaft.,"A man-high bow of hardwood. Hard to draw, hits hard. Quality: masterwork.",Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: meisterhaft.
+Bauplan: Jagdbogen (meisterhaft),Blueprint: Hunting Bow (Masterwork),Bauplan: Jagdbogen (meisterhaft)
+Bauplan: Langbogen (meisterhaft),Blueprint: Longbow (Masterwork),Bauplan: Langbogen (meisterhaft)
+Eschenholz,Ash Wood,Eschenholz
+Zähes helles Holz der Esche. Splittert nicht und eignet sich für Werkzeugstiele.,"The tough, pale wood of the ash tree. Does not splinter and makes good tool handles.",Zähes helles Holz der Esche. Splittert nicht und eignet sich für Werkzeugstiele.
+Hacke mit Kupferblatt. Lockert den Boden. Qualität: gut.,A hoe with a copper blade. Loosens the soil. Quality: fine.,Hacke mit Kupferblatt. Lockert den Boden. Qualität: gut.
+Hacke mit Kupferblatt. Lockert den Boden. Qualität: meisterhaft.,A hoe with a copper blade. Loosens the soil. Quality: masterwork.,Hacke mit Kupferblatt. Lockert den Boden. Qualität: meisterhaft.
+Hammer mit Kupferkopf zum Bauen und Ausbessern. Qualität: gut.,A hammer with a copper head for building and repairing. Quality: fine.,Hammer mit Kupferkopf zum Bauen und Ausbessern. Qualität: gut.
+Hammer mit Kupferkopf zum Bauen und Ausbessern. Qualität: meisterhaft.,A hammer with a copper head for building and repairing. Quality: masterwork.,Hammer mit Kupferkopf zum Bauen und Ausbessern. Qualität: meisterhaft.
+Messer mit Eisenklinge. Qualität: gut.,A knife with an iron blade. Quality: fine.,Messer mit Eisenklinge. Qualität: gut.
+Messer mit Eisenklinge. Qualität: meisterhaft.,A knife with an iron blade. Quality: masterwork.,Messer mit Eisenklinge. Qualität: meisterhaft.
+Hacke mit Eisenblatt. Lockert den Boden. Qualität: gut.,A hoe with an iron blade. Loosens the soil. Quality: fine.,Hacke mit Eisenblatt. Lockert den Boden. Qualität: gut.
+Hacke mit Eisenblatt. Lockert den Boden. Qualität: meisterhaft.,A hoe with an iron blade. Loosens the soil. Quality: masterwork.,Hacke mit Eisenblatt. Lockert den Boden. Qualität: meisterhaft.
+Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern. Qualität: gut.,A heavy hammer with an iron head for building and repairing. Quality: fine.,Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern. Qualität: gut.
+Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern. Qualität: meisterhaft.,A heavy hammer with an iron head for building and repairing. Quality: masterwork.,Schwerer Hammer mit Eisenkopf zum Bauen und Ausbessern. Qualität: meisterhaft.
+Beil mit Stahlklinge. Fällt Bäume am schnellsten. Qualität: gut.,A hatchet with a steel blade. Fells trees fastest. Quality: fine.,Beil mit Stahlklinge. Fällt Bäume am schnellsten. Qualität: gut.
+Beil mit Stahlklinge. Fällt Bäume am schnellsten. Qualität: meisterhaft.,A hatchet with a steel blade. Fells trees fastest. Quality: masterwork.,Beil mit Stahlklinge. Fällt Bäume am schnellsten. Qualität: meisterhaft.
+Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten. Qualität: gut.,A pickaxe with a steel head. Breaks stone and ore fastest. Quality: fine.,Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten. Qualität: gut.
+Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten. Qualität: meisterhaft.,A pickaxe with a steel head. Breaks stone and ore fastest. Quality: masterwork.,Spitzhacke mit Stahlkopf. Bricht Stein und Erz am schnellsten. Qualität: meisterhaft.
+Schaufel mit Stahlblatt. Qualität: gut.,A shovel with a steel blade. Quality: fine.,Schaufel mit Stahlblatt. Qualität: gut.
+Schaufel mit Stahlblatt. Qualität: meisterhaft.,A shovel with a steel blade. Quality: masterwork.,Schaufel mit Stahlblatt. Qualität: meisterhaft.
+Messer mit Stahlklinge. Scharf und kaum zu stumpfen. Qualität: gut.,A knife with a steel blade. Sharp and hard to dull. Quality: fine.,Messer mit Stahlklinge. Scharf und kaum zu stumpfen. Qualität: gut.
+Messer mit Stahlklinge. Scharf und kaum zu stumpfen. Qualität: meisterhaft.,A knife with a steel blade. Sharp and hard to dull. Quality: masterwork.,Messer mit Stahlklinge. Scharf und kaum zu stumpfen. Qualität: meisterhaft.
+Hacke mit Stahlblatt. Lockert den Boden. Qualität: gut.,A hoe with a steel blade. Loosens the soil. Quality: fine.,Hacke mit Stahlblatt. Lockert den Boden. Qualität: gut.
+Hacke mit Stahlblatt. Lockert den Boden. Qualität: meisterhaft.,A hoe with a steel blade. Loosens the soil. Quality: masterwork.,Hacke mit Stahlblatt. Lockert den Boden. Qualität: meisterhaft.
+Hammer mit Stahlkopf zum Bauen und Ausbessern. Qualität: gut.,A hammer with a steel head for building and repairing. Quality: fine.,Hammer mit Stahlkopf zum Bauen und Ausbessern. Qualität: gut.
+Hammer mit Stahlkopf zum Bauen und Ausbessern. Qualität: meisterhaft.,A hammer with a steel head for building and repairing. Quality: masterwork.,Hammer mit Stahlkopf zum Bauen und Ausbessern. Qualität: meisterhaft.
+Bauplan: Kupferhacke (meisterhaft),Blueprint: Copper Hoe (Masterwork),Bauplan: Kupferhacke (meisterhaft)
+Bauplan: Kupferhammer (meisterhaft),Blueprint: Copper Hammer (Masterwork),Bauplan: Kupferhammer (meisterhaft)
+Bauplan: Eisenmesser (meisterhaft),Blueprint: Iron Knife (Masterwork),Bauplan: Eisenmesser (meisterhaft)
+Bauplan: Eisenhacke (meisterhaft),Blueprint: Iron Hoe (Masterwork),Bauplan: Eisenhacke (meisterhaft)
+Bauplan: Eisenhammer (meisterhaft),Blueprint: Iron Hammer (Masterwork),Bauplan: Eisenhammer (meisterhaft)
+Bauplan: Stahlbeil (meisterhaft),Blueprint: Steel Hatchet (Masterwork),Bauplan: Stahlbeil (meisterhaft)
+Bauplan: Stahlspitzhacke (meisterhaft),Blueprint: Steel Pickaxe (Masterwork),Bauplan: Stahlspitzhacke (meisterhaft)
+Bauplan: Stahlschaufel (meisterhaft),Blueprint: Steel Shovel (Masterwork),Bauplan: Stahlschaufel (meisterhaft)
+Bauplan: Stahlmesser (meisterhaft),Blueprint: Steel Knife (Masterwork),Bauplan: Stahlmesser (meisterhaft)
+Bauplan: Stahlhacke (meisterhaft),Blueprint: Steel Hoe (Masterwork),Bauplan: Stahlhacke (meisterhaft)
+Bauplan: Stahlhammer (meisterhaft),Blueprint: Steel Hammer (Masterwork),Bauplan: Stahlhammer (meisterhaft)
+"Fireball is one of the simplest and most common spells used by Voodoo Pirates. At the same time, the spell can be very effective - not every enemy can resist the power of fire.","Fireball is one of the simplest and most common spells used by Voodoo Pirates. At the same time, the spell can be very effective - not every enemy can resist the power of fire.",Der Feuerball ist einer der einfachsten und häufigsten Zauber der Voodoo-Piraten. Trotzdem wirkt er stark – nicht jeder Feind hält der Kraft des Feuers stand.
+A strange and ancient voodoo spell that summons from another world some juicy and delicious bananas. Warning. Frequent usage causes diarrhea.,A strange and ancient voodoo spell that summons from another world some juicy and delicious bananas. Warning. Frequent usage causes diarrhea.,"Ein seltsamer alter Voodoo-Zauber, der aus einer anderen Welt saftige, leckere Bananen herbeiholt. Achtung: Zu oft benutzt, gibt es Durchfall."
+A strange and ancient voodoo spell that summons from another world some water bottles.,A strange and ancient voodoo spell that summons from another world some water bottles.,"Ein seltsamer alter Voodoo-Zauber, der aus einer anderen Welt ein paar Wasserflaschen herbeiholt."
+"Fire Bombs are not the most common spell used by Voodoo Pirates, as it damage too much area.","Fire Bombs are not a common spell among Voodoo Pirates, as they damage too wide an area.","Feuerbomben sind bei Voodoo-Piraten kein häufiger Zauber, weil sie eine zu große Fläche treffen."
+An ancient voodoo spell that will allow you to breathe underwater. Duration: 60 sec.,An ancient voodoo spell that will allow you to breathe underwater. Duration: 60 sec.,"Ein alter Voodoo-Zauber, mit dem du unter Wasser atmen kannst. Dauer: 60 s."
+The simplest voodoo spell that heals. Restores 25% health over time. Duration: 5 sec.,The simplest voodoo spell that heals. Restores 25% health over time. Duration: 5 sec.,Der einfachste Heilzauber. Stellt nach und nach 25 % Leben wieder her. Dauer: 5 s.
+"The most dangerous Pirate Voodoo. Summons many fiery pieces of stars from the ""Sky"", inflicting unthinkable damage on the area.","The most dangerous Pirate Voodoo. Summons many fiery pieces of stars from the ""Sky"", inflicting unthinkable damage on the area.",Der gefährlichste Piraten-Voodoo. Ruft viele brennende Sternenstücke vom „Himmel“ und richtet in der Fläche unvorstellbaren Schaden an.
+A strange voodoo spell. Takes the sorcerer a short distance forward. But why would you want to do that?,A strange voodoo spell. Takes the sorcerer a short distance forward. But why would you want to do that?,Ein seltsamer Voodoo-Zauber. Trägt den Zaubernden ein kurzes Stück nach vorn. Aber warum sollte man das wollen?
+A tricky and rare voodoo spell that increases a character's damage resistance by 50%. Duration: 30 sec.,A tricky and rare voodoo spell that increases a character's damage resistance by 50%. Duration: 30 sec.,"Ein kniffliger, seltener Voodoo-Zauber, der den Schadenswiderstand um 50 % erhöht. Dauer: 30 s."
+Mark of Death,Mark of Death,Mal des Todes
+Think carefully about how you will spend your last seconds on this island.,Think carefully about how you will spend your last seconds on this island.,"Überleg dir gut, wie du deine letzten Sekunden auf dieser Insel verbringst."
+Magic,Magic,Magie
+Grants basic magical power and the ability to use magical abilities.,Grants basic magical power and the ability to use magical abilities.,"Gibt grundlegende magische Kraft und die Fähigkeit, Zauber zu wirken."
+Allows to cast level 1 spells.,Lets you cast level 1 spells.,Erlaubt Zauber der Stufe 1.
+Required 1 intelligence,Requires 1 Intelligence,Braucht 1 Intelligenz
+Allows to cast level 2 spells.,Lets you cast level 2 spells.,Erlaubt Zauber der Stufe 2.
+Required 3 intelligence,Requires 3 Intelligence,Braucht 3 Intelligenz
+Allows to cast level 3 spells.,Lets you cast level 3 spells.,Erlaubt Zauber der Stufe 3.
+Required 6 intelligence,Requires 6 Intelligence,Braucht 6 Intelligenz
+Wizard,Wizard,Zauberer
+Grants additional magic powers.,Grants additional magic powers.,Gibt zusätzliche magische Kraft.
+Add 5 mana points and 0.5 mana regeneration per second.,Adds 5 mana and 0.5 mana regeneration per second.,"+5 Mana und 0,5 Manaregeneration pro Sekunde."
+Required Magic 1,Requires Magic 1,Braucht Magie 1
+Add 25 mana points and 1 mana regeneration per second.,Adds 25 mana and 1 mana regeneration per second.,+25 Mana und 1 Manaregeneration pro Sekunde.
+Add 50 mana points and 3 mana regeneration per second.,Adds 50 mana and 3 mana regeneration per second.,+50 Mana und 3 Manaregeneration pro Sekunde.
+Pyromancer,Pyromancer,Pyromant
+Increases the damage of fire spells.,Increases the damage of fire spells.,Erhöht den Schaden von Feuerzaubern.
+Increase fire damage by 50%.,Increases fire damage by 50%.,Feuerschaden +50 %.
+Required Magic 2,Requires Magic 2,Braucht Magie 2
+Miner,Miner,Bergmann
+You do extra damage when destroying mines.,You deal extra damage when mining.,Mehr Schaden beim Abbauen von Gestein.
+Increase damage to mines by 50%.,Increases mining damage by 50%.,Abbauschaden +50 %.
+Increase damage to mines by 100%.,Increases mining damage by 100%.,Abbauschaden +100 %.
+Increase damage to mines by 150%.,Increases mining damage by 150%.,Abbauschaden +150 %.
+Lumberjack,Lumberjack,Holzfäller
+You do extra damage when you cut down trees.,You do extra damage when you cut down trees.,Mehr Schaden beim Fällen von Bäumen.
+Increase damage to trees by 50%.,Increases damage to trees by 50%.,Schaden an Bäumen +50 %.
+Increase damage to trees by 100%.,Increases damage to trees by 100%.,Schaden an Bäumen +100 %.
+Increase damage to trees by 150%.,Increases damage to trees by 150%.,Schaden an Bäumen +150 %.
+Shaolin Pirate,Shaolin Pirate,Shaolin-Pirat
+Allows you to break trees and mines with your bare hands.,Lets you break trees and rock with your bare hands.,Du brichst Bäume und Gestein mit bloßen Händen.
+Increase damage to trees and mines by 5 points.,Increases damage to trees and rock by 5 points.,Schaden an Bäumen und Gestein +5.
+Required Lumberjack 3 and Miner 3,Requires Lumberjack 3 and Miner 3,Braucht Holzfäller 3 und Bergmann 3
+The Fencer,The Fencer,Der Fechter
+Grants additional damage when you using melee weapon.,Grants extra damage with melee weapons.,Mehr Schaden mit Nahkampfwaffen.
+Increase melee damage by 20%.,Increases melee damage by 20%.,Nahkampfschaden +20 %.
+Increase melee damage by 40%.,Increases melee damage by 40%.,Nahkampfschaden +40 %.
+Increase melee damage by 60%.,Increases melee damage by 60%.,Nahkampfschaden +60 %.
+Heavy Hand,Heavy Hand,Schwere Hand
+You do more critical damage.,You do more critical damage.,Du teilst mehr kritischen Schaden aus.
+Increase critical chance by 2.5%.,Increases critical chance by 2.5%.,"Kritische Chance +2,5 %."
+Increase critical chance by 5%.,Increases critical chance by 5%.,Kritische Chance +5 %.
+Increase critical chance by 10%.,Increases critical chance by 10%.,Kritische Chance +10 %.
+Executioner,Executioner,Henker
+You're good with a melee weapon!,You're good with a melee weapon!,Du kannst mit Nahkampfwaffen umgehen!
+Increase critical damage by 100%.,Increases critical damage by 100%.,Kritischer Schaden +100 %.
+Required Heavy Hand 2,Requires Heavy Hand 2,Braucht Schwere Hand 2
+Son of Legolas,Marksman,Meisterschütze
+The bow is an extension of your hands!,The bow is an extension of your hands!,Der Bogen ist eine Verlängerung deiner Hände!
+Increase ranged damage by 10%.,Increases ranged damage by 10%.,Fernkampfschaden +10 %.
+Increase ranged damage by 20%.,Increases ranged damage by 20%.,Fernkampfschaden +20 %.
+Increase ranged damage by 30%.,Increases ranged damage by 30%.,Fernkampfschaden +30 %.
+Carrying,Carrying,Tragen
+Years of training with heavy weights have done you good.,Years of training with heavy weights have done you good.,Jahre des Trainings mit schweren Lasten haben dir gutgetan.
+Increase max weight by 100.,Increases max weight by 100.,Maximales Gewicht +100.
+Mule,Mule,Packesel
+You have learned to pack your goods more compactly.,You have learned to pack your goods more compactly.,"Du hast gelernt, deine Sachen platzsparender zu packen."
+Increase inventory slots by 6.,Adds 6 inventory slots.,+6 Inventarplätze.
+Required Carrying,Requires Carrying,Braucht Tragen
+Strongman,Strongman,Kraftprotz
+Experience is an opportunity to become a legendary pirate (who is hard to kill).,Experience is the way to become a legendary fighter who is hard to kill.,"Erfahrung macht dich zu einem legendären Kämpfer, der schwer zu töten ist."
+Increase max health by 25.,Increases max health by 25.,Maximales Leben +25.
+Increase max health by 50.,Increases max health by 50.,Maximales Leben +50.
+Increase max health by 100.,Increases max health by 100.,Maximales Leben +100.
+Underwater breathing,Underwater Breathing,Unterwasseratmung
+Allows to breath under water.,Lets you breathe under water.,Du kannst unter Wasser atmen.
+Restores 25% health over time. Duration: 5 sec.,Restores 25% health over time. Duration: 5 sec.,Stellt nach und nach 25 % Leben wieder her. Dauer: 5 s.
+Increases character damage resistance by 50%. Duration: 30 sec.,Increases character damage resistance by 50%. Duration: 30 sec.,Erhöht den Schadenswiderstand um 50 %. Dauer: 30 s.
+Bleeding,Bleeding,Blutung
+Loses 5 health per second. Duration: 10 seconds.,Loses 5 health per second. Duration: 10 seconds.,Verliert 5 Leben pro Sekunde. Dauer: 10 Sekunden.
+Trapped,Trapped,Festgehalten
+Character can't move.,Character can't move.,Die Figur kann sich nicht bewegen.
+Unterkühlt,Hypothermic,Unterkühlt
+"Dir ist kalt: Du kommst nur noch langsam voran. Wärme dich am Feuer, zieh dich wärmer an oder geh unter ein Dach.","You are cold: you move slowly. Warm up at a fire, dress warmer or get under a roof.","Dir ist kalt: Du kommst nur noch langsam voran. Wärme dich am Feuer, zieh dich wärmer an oder geh unter ein Dach."
+Frierend,Freezing,Frierend
+"Du erfrierst: Du verlierst 1 Leben pro Sekunde, bis dir wieder wärmer ist.",You are freezing to death: you lose 1 health per second until you are warmer.,"Du erfrierst: Du verlierst 1 Leben pro Sekunde, bis dir wieder wärmer ist."
+Erschöpft,Exhausted,Erschöpft
+"Du bist übermüdet: 30 Ausdauer weniger, bis du geschlafen hast.",You are overtired: 30 less stamina until you have slept.,"Du bist übermüdet: 30 Ausdauer weniger, bis du geschlafen hast."
+Geschärft,Sharpened,Geschärft
+Frisch geschärfte Klinge: +10 % Nahkampfschaden für die nächsten 50 Treffer.,Freshly sharpened blade: +10 % melee damage for the next 50 hits.,Frisch geschärfte Klinge: +10 % Nahkampfschaden für die nächsten 50 Treffer.
