@@ -58,6 +58,8 @@ Beide Bögen gleichzeitig anhängen: **`SM_AshHunterBow`** an `AshHalter_Ruecken
 
 Greift die Hand früher oder später zu: die Marke (die Raute auf der Spur) mit der Maus auf das richtige Bild ziehen, Strg+S. Claude überträgt die Zeit dann ins Spiel (`Tools/bogen_griff.py wechsel`). Passt die Lage nicht, obwohl die Zeit stimmt: den Rücken-Sockel des Bogens nachstellen (dann B neu ansehen).
 
+**18.10. abends:** Block C fertig – Zieh-Marke von S7even auf **0,68 s** verschoben (vorher 0,88), Wegsteck-Marke bleibt 0,54 s; `bogen_griff.py wechsel` übertragen, `archer_ziehen` grün.
+
 ## Block D – Haupt-Animationen mit Bogen in der Hand
 
 Jagdbogen **`SK_AshBow_Hunter`** an `AshGrip_Bow_Hunter`, Köcher an `AshHalter_Ruecken_Koecher`. Jede Animation öffnen und abspielen.
