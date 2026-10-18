@@ -1,0 +1,369 @@
+<title>Ash Werkbuch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Werkstatt-Tafel. Kopf mit Reitern, darunter Stationsplaketten, darunter Rezeptliste; Ressourcen als gestapelte Balken; Rezeptbaum als eingerückte Liste. */
+:root{
+  --bg:#e8ece6; --panel:#f6f8f4; --ink:#1d2824; --mute:#5d6b65; --line:#cdd5cc; --accent:#2c6e5b; --accent-ink:#ffffff;
+  --chip:#e1e7df;--ok:#cfe8d6;--ok-ink:#17442b;--later:#f1dfb8;--later-ink:#5a4210; --sl:46%; --ss:42%;
+  --f-display:'Barlow Condensed','Arial Narrow',sans-serif; --f-body:'IBM Plex Sans',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--panel:#1b2420;--ink:#e4ebe6;--mute:#93a39b;--line:#2e3a35;--accent:#6fc2a8;--accent-ink:#0f1a16;--chip:#26322d;--ok:#1f4a33;--ok-ink:#b8ecc9;--later:#4d3d17;--later-ink:#f0d9a0;--sl:62%;--ss:46%;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121816;--panel:#1b2420;--ink:#e4ebe6;--mute:#93a39b;--line:#2e3a35;--accent:#6fc2a8;--accent-ink:#0f1a16;--chip:#26322d;--ok:#1f4a33;--ok-ink:#b8ecc9;--later:#4d3d17;--later-ink:#f0d9a0;--sl:62%;--ss:46%;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body);padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding-top:28px}
+h1{font:700 clamp(34px,6vw,56px)/1 var(--f-display);letter-spacing:.02em;text-transform:uppercase;margin:0}
+.sub{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;font:500 13px var(--f-mono);color:var(--mute)}
+.stats b{color:var(--ink);font-weight:500}
+nav{display:flex;gap:4px;margin:22px 0 18px;border-bottom:2px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;overflow-x:auto}
+nav button{font:700 20px var(--f-display);letter-spacing:.05em;text-transform:uppercase;background:none;border:0;color:var(--mute);padding:10px 16px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters input,.filters select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.filters input{flex:1 1 220px}
+.lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.side{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px}
+.sts{display:grid;gap:4px}
+.st{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font:600 14px var(--f-body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:4px;padding:7px 10px;cursor:pointer}
+.st b{font:500 13px var(--f-mono);color:var(--mute)}
+.st[aria-pressed=true]{background:var(--c);color:var(--accent-ink);border-color:var(--c)}
+.st[aria-pressed=true] b{color:var(--accent-ink)}
+.grp h2{font-size:18px !important;margin-top:14px !important}
+.grp:first-child h2{margin-top:0 !important}
+.grp p{display:none}
+@media (max-width:760px){.lay{grid-template-columns:1fr}.side{position:static;max-height:none}.sts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.grp p{display:block}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:4px;padding:10px 12px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.card[aria-pressed=true]{outline:3px solid var(--c);outline-offset:1px}
+.card h3{font:700 22px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px}
+.card .n{font:500 28px/1 var(--f-mono)}
+.card .n small{font-size:12px;color:var(--mute)}
+.card p{margin:6px 0 0;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.listhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.listhead h2,.sec h2{font:700 28px var(--f-display);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.count{font:500 13px var(--f-mono);color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:8px}
+.rec{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rec .t{font:700 22px/1.1 var(--f-display);letter-spacing:.02em}
+.rec .t small{font:500 13px var(--f-mono);color:var(--accent);letter-spacing:0}
+.at,.rec .at{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font:400 13px var(--f-body);background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer}
+.chip b{font:500 13px var(--f-mono);margin-right:2px}
+.chip:hover{border-color:var(--accent)}
+.chip.hl{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.badge{font:500 12px var(--f-mono);border-radius:3px;padding:1px 7px}
+.badge.now{background:var(--ok);color:var(--ok-ink)}
+.badge.later{background:var(--later);color:var(--later-ink)}
+.rec .go{font:600 12px var(--f-body);background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:4px 9px;cursor:pointer}
+.rec .go:hover{border-color:var(--accent);color:var(--accent)}
+details.q{font-size:12px;color:var(--mute)}
+details.q summary{cursor:pointer}
+details.q div{margin-top:4px;line-height:1.5}
+.cat{font:700 20px var(--f-display);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:22px 0 8px;display:flex;gap:10px;align-items:baseline}
+.cat span{font:500 12px var(--f-mono);letter-spacing:0}
+.grp{margin:0 0 6px}
+.grp h2{font:700 24px var(--f-display);text-transform:uppercase;letter-spacing:.04em;margin:16px 0 2px}
+.grp p{margin:0 0 8px;color:var(--mute);font-size:13px}
+.tog{white-space:nowrap;flex:0 0 auto;display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--accent)}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:0 0 14px;color:var(--mute);font-size:14px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:4px;margin-bottom:10px}
+.stage>summary{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.stage>summary::-webkit-details-marker{display:none}
+.stage .no{font:700 44px/1 var(--f-display);color:var(--accent)}
+.stage h2{font:700 28px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.stage .sd{color:var(--mute);font-size:14px;margin:2px 0 0}
+.stage .sx{font:500 12px var(--f-mono);color:var(--mute);margin-top:4px}
+.stage .body{padding:2px 14px 16px 14px;display:grid;gap:14px}
+.stage h4{font:700 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.stchip{font:600 13px var(--f-body);border:0;border-radius:4px;padding:3px 10px;background:var(--c);color:var(--accent-ink);cursor:pointer}
+.chip.new{border-color:var(--accent)}
+.need{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 18px}
+.need button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;color:var(--ink);font:inherit}
+.need button b{font:500 28px/1 var(--f-mono);color:var(--accent)}
+.steps{margin:8px 0 18px;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:4px;padding:8px 12px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
+.steps li::before{content:counter(s);font:500 18px/1.2 var(--f-mono);color:var(--accent)}
+.steps .l{font-weight:600}
+.steps .l small{font:400 13px var(--f-body);color:var(--mute)}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}
+.picks span{font-size:13px;color:var(--mute)}
+.path{display:grid;grid-template-columns:repeat(5,minmax(112px,1fr));gap:0;margin:0 0 16px;overflow-x:auto;padding-bottom:4px}
+.path button{position:relative;text-align:left;background:none;border:0;border-top:6px solid var(--line);color:var(--mute);padding:10px 10px 8px 0;cursor:pointer;font:inherit;min-width:0}
+.path button .no{font:700 30px/1 var(--f-display);display:block}
+.path button .nm{font:700 17px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;display:block;color:var(--ink)}
+.path button .ns{font-size:12px;display:block;margin-top:3px;overflow-wrap:anywhere}
+.path button.done{border-top-color:var(--accent)}
+.path button[aria-current=true]{border-top-color:var(--accent);color:var(--accent)}
+.path button[aria-current=true]::after{content:"";position:absolute;left:0;top:-6px;width:100%;height:6px;background:var(--accent)}
+.stagebox{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 16px 18px;display:grid;gap:16px}
+.stagebox h2{font:700 36px/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.stagebox .sd{color:var(--mute);margin:4px 0 0;max-width:62ch}
+.stagebox h4{font:700 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.nav2{display:flex;justify-content:space-between;gap:10px}
+.nav2 button{font:600 14px var(--f-body);background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+.nav2 button:hover{border-color:var(--accent);color:var(--accent)}
+.nav2 button:disabled{opacity:.35;cursor:default}
+.chip.moreb{background:none;border-style:dashed;color:var(--accent)}
+.more{display:block;margin:12px auto;font:600 14px var(--f-body);background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:9px 18px;cursor:pointer}
+.empty{color:var(--mute);padding:24px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:600 13px var(--f-body);background:var(--panel);color:var(--mute);border:0;padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.bars{display:grid;gap:5px;margin:12px 0 18px}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 64px;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px 4px;border-radius:4px}
+.bar:hover,.bar[aria-pressed=true]{background:var(--chip)}
+.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .trk{display:flex;height:20px;min-width:0}
+.bar .trk i{display:block;height:100%;background:var(--c);min-width:2px}
+.bar .v{font:500 13px var(--f-mono);text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--c);margin-right:5px;border-radius:2px}
+.tree{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 14px 14px 8px;overflow-x:auto}
+.tree ul{list-style:none;margin:0;padding-left:22px;border-left:2px solid var(--line)}
+.tree>ul{border:0;padding-left:6px}
+.tree li{margin:6px 0;position:relative}
+.nd{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.nd b{font-weight:600}
+.nd .q{font:500 13px var(--f-mono);color:var(--accent)}
+.nd .w{font-size:12px;color:var(--mute)}
+.nd.raw b{font-weight:500}
+.nd .st{font:500 11px var(--f-mono);color:var(--accent-ink);background:var(--c);border-radius:3px;padding:1px 6px}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pick input{flex:1 1 280px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-width:0}
+.hint{color:var(--mute);font-size:13px;margin:0 0 12px}
+.sec{margin-top:26px}
+@media (max-width:560px){.rec{grid-template-columns:1fr}.bar{grid-template-columns:96px minmax(0,1fr) 52px}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .12s}.card:hover{transform:translateY(-2px)}}
+</style>
+<div class="wrap">
+<header>
+  <h1>Ash Werkbuch</h1>
+  <p class="sub">Was lässt sich wo herstellen, was kostet es, und wohin gehen die Rohstoffe? Vier Ansichten: was wann im Spiel kommt, was du für ein Ding brauchst, was es wo gibt und wohin die Rohstoffe gehen.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<nav role="tablist" id="tabs">
+  <button role="tab" data-tab="prog" aria-selected="true">Fortschritt</button>
+  <button role="tab" data-tab="tree" aria-selected="false">Einkaufszettel</button>
+  <button role="tab" data-tab="st" aria-selected="false">Stationen</button>
+  <button role="tab" data-tab="res" aria-selected="false">Ressourcen</button>
+</nav>
+<main id="main"></main>
+</div>
+<script>
+const D = __DATA__;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const items = D.items, R = D.recipes, S = D.stations;
+const sIdx = {}; S.forEach((s, i) => { sIdx[s.k] = i; s.c = `hsl(${(i * 47 + 150) % 360} var(--ss) var(--sl))`; });
+const sName = k => S[sIdx[k]].n, sCol = k => S[sIdx[k]].c;
+const state = {tab: 'prog', stage: 0, more: {}, st: 'Character', q: '', now: false, shown: 60, metric: 'amt', res: null, root: null};
+
+// Erzeuger je Gegenstand (für Rezeptbaum), Bauteile ausgenommen
+const prio = k => ['Character','Workbench','Mortar','Campfire','Furnace','Furnace2','Anvil','Anvil2','Anvil3'].indexOf(k);
+const prod = {};
+R.filter(r => r.r && prio(r.s) >= 0).sort((a, b) => prio(a.s) - prio(b.s)).forEach(r => { if (!prod[r.r]) prod[r.r] = r; });
+
+// Ressourcen-Summen
+const usage = {};
+R.forEach(r => r.z.forEach(([k, a]) => {
+  const u = usage[k] ||= {amt: 0, rec: 0, by: {}};
+  u.amt += a; u.rec++; (u.by[r.s] ||= {amt: 0, rec: 0}); u.by[r.s].amt += a; u.by[r.s].rec++;
+}));
+
+$('#stats').innerHTML = `<span><b>${R.length}</b> Rezepte</span><span><b>${S.length}</b> Stationen</span><span><b>${Object.keys(usage).length}</b> Zutaten-Arten</span><span><b>${R.filter(r => r.u === 'von Anfang an').length}</b> von Anfang an</span>`;
+
+const GROUPS = [
+  ['Von Hand und am Feuer', 'Der Anfang: ohne Gebäude, nur mit dem, was du bei dir trägst, und am Lagerfeuer.', ['Character', 'Campfire']],
+  ['Holz und Bau', 'Hier entstehen Möbel, Waffen aus Holz und alle Bauteile für das Haus.', ['Workbench', 'Bauteil']],
+  ['Verarbeiten', 'Aus Rohstoffen werden Zutaten: mahlen, stampfen, mischen, lagern.', ['Mortar', 'MillStone', 'AlchemicalCauldron', 'ResearchTable', 'Well', 'WaterStorage']],
+  ['Metall', 'Erz schmelzen im Ofen, dann am Amboss schmieden. Je höher der Amboss, desto besseres Metall.', ['Furnace', 'Furnace2', 'Anvil', 'Anvil2', 'Anvil3']],
+];
+const DESC = {Character: 'Ohne Station, direkt aus dem Inventar.', Campfire: 'Kochen und einfache Dinge am Feuer.', Workbench: 'Die zentrale Station für Holz, Stoff und Möbel.',
+  Bauteil: 'Wände, Böden, Dächer. Gebaut mit dem Bauplan.', Mortar: 'Zerkleinern und anrühren.', MillStone: 'Getreide mahlen.', AlchemicalCauldron: 'Tränke brauen.',
+  ResearchTable: 'Wissen erforschen.', Well: 'Wasser holen.', WaterStorage: 'Wasser lagern.', Furnace: 'Erz zu Barren schmelzen.', Furnace2: 'Größerer Ofen für Stahl.',
+  Anvil: 'Einfache Metallwerkzeuge schmieden.', Anvil2: 'Besseres Metall schmieden.', Anvil3: 'Stahl und beste Stücke schmieden.'};
+const chipsHTML = (z, hl) => z.map(([k, a]) => `<button class="chip${k === hl ? ' hl' : ''}" data-res="${esc(k)}"><b>${a}</b> ${esc(items[k])}</button>`).join('') || '<span class="at">keine Zutaten hinterlegt</span>';
+function recHTML(r, hl, showSt) {
+  const list = z => z.map(([k, a]) => a + ' ' + esc(items[k])).join(', ');
+  const q = r.v && (r.v.Gut || r.v.Meister) ? `<details class="q"><summary>Bessere Güte</summary><div>${r.v.Gut ? `<b>Gut:</b> ${list(r.v.Gut)}<br>` : ''}${r.v.Meister ? `<b>Meisterhaft:</b> ${list(r.v.Meister)}` : ''}</div></details>` : '';
+  const now = r.u === 'von Anfang an';
+  const prof = r.p && !now ? ` title="${esc(r.p)}, Stufe ${r.pl}"` : '';
+  return `<div class="rec" style="--c:${sCol(r.s)}"><div class="t">${esc(r.n)}${r.a > 1 ? ` <small>×${r.a}</small>` : ''}</div>${showSt ? `<div class="at">an: ${esc(sName(r.s))}</div>` : ''}<div class="chips">${chipsHTML(r.z, hl)}</div>${q}<div class="foot"><span class="badge ${now ? 'now' : 'later'}"${prof}>${now ? 'von Anfang an' : 'später lernen'}</span>${r.r ? `<button class="go" data-tree="${esc(r.id)}|${esc(r.s)}">Einkaufszettel →</button>` : ''}</div></div>`;
+}
+const CATS = ['Werkzeug', 'Waffen', 'Munition', 'Kleidung und Rüstung', 'Bauen und Einrichten', 'Essen, Trank und Hilfsmittel', 'Material und Zwischenprodukte'];
+function gridHTML(list, hl, showSt) {
+  if (!list.length) return '<p class="empty">Nichts gefunden.</p>';
+  let out = '', n = 0;
+  for (const c of CATS) {
+    const rs = list.filter(r => r.c === c); if (!rs.length) continue;
+    const part = rs.slice(0, Math.max(0, state.shown - n)); n += part.length;
+    if (part.length) out += `<div class="cat">${c}<span>${rs.length}</span></div><div class="grid">${part.map(r => recHTML(r, hl, showSt)).join('')}</div>`;
+  }
+  return out + (n < list.length ? `<button class="more" id="more">Mehr zeigen (${list.length - n} weitere)</button>` : '');
+}
+
+function viewStations() {
+  const card = s => {
+    const k = s.k, n = R.filter(r => r.s === k && (!state.now || r.u === 'von Anfang an')).length;
+    return `<button class="st" style="--c:${s.c}" data-st="${k}" aria-pressed="${state.st === k}" title="${esc(DESC[k] || '')}"><span>${esc(s.n)}</span><b>${n}</b></button>`;
+  };
+  const groups = GROUPS.map(([t, d, ks]) => `<div class="grp"><h2>${t}</h2><p>${d}</p><div class="sts">${ks.filter(k => k in sIdx).map(k => card(S[sIdx[k]])).join('')}</div></div>`).join('');
+  return `<div class="how">Links eine Station wählen, rechts steht, was man dort herstellt und was es kostet. Ein Klick auf eine Zutat zeigt, wo sie sonst noch gebraucht wird.</div>
+  <div class="lay"><aside class="side">${groups}</aside><section><div class="filters"><input id="q" type="search" placeholder="Alle Stationen durchsuchen: Rezept oder Zutat" value="${esc(state.q)}"><label class="tog"><input type="checkbox" id="now"${state.now ? ' checked' : ''}>Nur von Anfang an</label></div><div id="list"></div></section></div>`;
+}
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return R.filter(r => (q || !state.st || r.s === state.st) && (!state.now || r.u === 'von Anfang an') &&
+    (!q || r.n.toLowerCase().includes(q) || r.z.some(([k]) => items[k].toLowerCase().includes(q))));
+}
+function fillList() {
+  const l = filtered(), q = state.q.trim(), el = $('#list');
+  const title = q ? `Suche: „${esc(q)}“` : state.st ? esc(sName(state.st)) : 'Bitte eine Station wählen';
+  el.innerHTML = `<div class="listhead"><h2>${title}</h2><span class="count">${q || state.st ? l.length + ' Rezepte' : ''}</span></div>` + (q || state.st ? gridHTML(l, null, !!q) : '');
+}
+
+function viewRes() {
+  const list = Object.entries(usage).map(([k, u]) => [k, u]).sort((a, b) => b[1][state.metric] - a[1][state.metric]).slice(0, 25);
+  const max = list[0][1][state.metric];
+  const bars = list.map(([k, u]) => `<button class="bar" data-res="${esc(k)}" aria-pressed="${state.res === k}"><span class="lab">${esc(items[k])}${prod[k] ? ' <small style="color:var(--mute)">(hergestellt)</small>' : ''}</span><span class="trk" style="width:${u[state.metric] / max * 100}%">${S.filter(s => u.by[s.k]).map(s => `<i style="--c:${s.c};flex:${u.by[s.k][state.metric]}" title="${esc(s.n)}: ${u.by[s.k][state.metric]}"></i>`).join('')}</span><span class="v">${u[state.metric]}</span></button>`).join('');
+  const used = S.filter(s => list.some(([, u]) => u.by[s.k]));
+  let detail = '';
+  if (state.res) {
+    const u = usage[state.res], rs = R.filter(r => r.z.some(([k]) => k === state.res));
+    detail = `<div class="sec"><div class="listhead"><h2>${esc(items[state.res])}</h2><span class="count">${u.rec} Rezepte · ${u.amt} Stück insgesamt</span></div>${gridHTML(rs, state.res, true)}</div>`;
+  }
+  return `<div class="listhead"><h2>Wohin gehen die Rohstoffe?</h2><div class="seg"><button data-m="amt" aria-pressed="${state.metric === 'amt'}">nach Menge</button><button data-m="rec" aria-pressed="${state.metric === 'rec'}">nach Rezepten</button></div></div>
+  <p class="hint">Die 25 meistgebrauchten Zutaten. Je länger der Balken, desto mehr wird davon gebraucht. Die Farbe zeigt, an welcher Station. Klicke einen Balken, dann siehst du alle Rezepte dazu.</p>
+  <div class="legend">${used.map(s => `<span style="--c:${s.c}">${esc(s.n)}</span>`).join('')}</div>
+  <div class="bars">${bars}</div>${detail}`;
+}
+
+// Rezeptbaum
+function expand(k, n, path, acc, depth) {
+  const p = prod[k];
+  if (!p || path.includes(k) || depth > 6) { acc.raw[k] = (acc.raw[k] || 0) + n; return {k, n, raw: true}; }
+  const batches = Math.ceil(n / (p.a || 1));
+  acc.time += batches * p.tm; acc.steps++;
+  const c = acc.crafts[k] ||= {k, n: 0, p, depth: 0};
+  c.n += n; c.depth = Math.max(c.depth, depth); c.batches = Math.ceil(c.n / (p.a || 1));
+  return {k, n, p, batches, kids: p.z.map(([c, a]) => expand(c, a * batches, [...path, k], acc, depth + 1))};
+}
+function nodeHTML(nd) {
+  if (nd.raw) return `<li><span class="nd raw"><span class="q">${nd.n}×</span><b>${esc(items[nd.k])}</b><span class="w">Rohstoff</span></span></li>`;
+  return `<li><span class="nd"><span class="q">${nd.n}×</span><b>${esc(items[nd.k])}</b><span class="st" style="--c:${sCol(nd.p.s)}">${esc(sName(nd.p.s))}</span><span class="w">${nd.batches > 1 ? nd.batches + ' Durchgänge, ' : ''}${nd.p.tm} s</span></span><ul>${nd.kids.map(nodeHTML).join('')}</ul></li>`;
+}
+const PICKS = ['Bett', 'Steinbeil', 'Kupferbeil', 'Krummschwert', 'Jagdbogen', 'Lagerfeuer', 'Amboss', 'Schlafrolle'];
+function viewTree() {
+  const rec = state.root && R.find(r => r.id === state.root.id && r.s === state.root.s);
+  let body = '<p class="empty">Tippe oben ein Ding ein oder wähle einen Vorschlag.</p>';
+  if (rec) {
+    const acc = {raw: {}, crafts: {}, time: 0, steps: 0};
+    const kids = rec.z.map(([c, a]) => expand(c, a, [rec.r], acc, 1));
+    acc.time += rec.tm; acc.steps++;
+    const raws = Object.entries(acc.raw).sort((a, b) => b[1] - a[1]);
+    const crafts = Object.values(acc.crafts).sort((a, b) => b.depth - a.depth);
+    const step = (c, name, st, n, bt, tm) => `<li style="--c:${sCol(st)}"><div><div class="l">${name}${n > 1 ? ` <small>×${n}</small>` : ''}</div><div class="at">${bt > 1 ? bt + ' Durchgänge · ' : ''}an: ${esc(sName(st))} · ${tm} s je Durchgang</div></div></li>`;
+    const stepsHTML = crafts.map(c => step(c, esc(items[c.k]), c.p.s, c.n, c.batches, c.p.tm)).join('') + step(null, `<b>${esc(rec.n)}</b>`, rec.s, rec.a, 1, rec.tm);
+    body = `<h2 style="font:700 34px var(--f-display);text-transform:uppercase;margin:6px 0 2px">${esc(rec.n)}</h2>
+    <p class="hint">${esc(sName(rec.s))} · ${acc.steps} Herstellschritte · etwa ${Math.round(acc.time)} s reine Herstellzeit</p>
+    <div class="cat">1. Das musst du einsammeln<span>${raws.length} Sorten</span></div>
+    <div class="need">${raws.map(([k, n]) => `<button data-res="${esc(k)}"><b>${n}</b>${esc(items[k])}</button>`).join('') || '<span class="count">nichts, alles kommt aus dem Inventar</span>'}</div>
+    <div class="cat">2. In dieser Reihenfolge herstellen<span>${crafts.length + 1} Schritte</span></div>
+    <ol class="steps">${stepsHTML}</ol>
+    <details class="q"><summary>Als Baum anzeigen</summary><div class="tree"><ul><li><span class="nd"><span class="q">${rec.a || 1}×</span><b>${esc(rec.r ? items[rec.r] : rec.n)}</b><span class="st" style="--c:${sCol(rec.s)}">${esc(sName(rec.s))}</span><span class="w">${rec.tm} s</span></span><ul>${kids.map(nodeHTML).join('')}</ul></li></ul></div></details>`;
+  }
+  const opts = R.filter(r => r.r && prio(r.s) >= 0).sort((a, b) => a.n.localeCompare(b.n, 'de')).map(r => `<option value="${esc(r.n)} · ${esc(sName(r.s))}">`).join('');
+  const picks = PICKS.map(n => R.find(r => r.n === n && r.r && prio(r.s) >= 0)).filter(Boolean).map(r => `<button class="chip" data-tree="${esc(r.id)}|${esc(r.s)}">${esc(r.n)}</button>`).join('');
+  return `<div class="how">Wähle, was du herstellen willst. Du bekommst eine fertige Liste: erst was du einsammeln musst, dann in welcher Reihenfolge du es herstellst.</div>
+  <div class="pick"><input id="tq" list="tl" placeholder="Was willst du herstellen? Zum Beispiel Bett, Krummschwert, Kupferbeil" autocomplete="off"><datalist id="tl">${opts}</datalist></div>
+  <div class="picks"><span>Vorschläge:</span>${picks}</div>${body}`;
+}
+
+// Fortschritt
+const STAGES = [
+  ['Steinzeit', 'Du hast nichts in der Hand. Aus Stein, Holz und Fasern entstehen die ersten Werkzeuge und das Lagerfeuer.'],
+  ['Holz und Haus', 'Mit Werkbank und Bauplan entstehen Möbel, Holzwaffen, Kleidung und das erste Haus.'],
+  ['Kupfer', 'Erz im Ofen schmelzen, am Amboss die ersten Metallwerkzeuge schmieden.'],
+  ['Eisen', 'Bessere Werkzeuge und Waffen aus Eisen.'],
+  ['Stahl', 'Die besten Stücke. Dafür braucht es den größten Amboss.'],
+];
+const STMIN = {Character: 0, Campfire: 0, Anvil: 2, Furnace: 2, Furnace2: 3, Anvil2: 3, Anvil3: 4};
+function stageOf(r) {
+  let m = STMIN[r.s] ?? 1;
+  for (const [k] of r.z) { if (/Steel/.test(k)) m = Math.max(m, 4); else if (/Iron/.test(k)) m = Math.max(m, 3); else if (/Copper/.test(k)) m = Math.max(m, 2); }
+  return m;
+}
+function stageData() {
+  const by = STAGES.map(() => []);
+  R.forEach(r => by[stageOf(r)].push(r));
+  const seenRes = new Set(), seenSt = new Set();
+  return STAGES.map(([name, desc], i) => {
+    const rs = by[i], res = {};
+    rs.forEach(r => r.z.forEach(([k, a]) => res[k] = (res[k] || 0) + a));
+    const newRes = Object.keys(res).filter(k => !seenRes.has(k) && !prod[k]).sort((a, b) => res[b] - res[a]).slice(0, 10);
+    Object.keys(res).forEach(k => seenRes.add(k));
+    const newSt = S.filter(s => !seenSt.has(s.k) && rs.some(r => r.s === s.k));
+    newSt.forEach(s => seenSt.add(s.k));
+    return {name, desc, rs, newRes, newSt};
+  });
+}
+function viewProg() {
+  const D = stageData(), i = state.stage, d = D[i], LIM = 6;
+  const path = D.map((x, j) => `<button class="${j < i ? 'done' : ''}" data-stage="${j}" aria-current="${j === i}"><span class="no">${j + 1}</span><span class="nm">${x.name}</span><span class="ns">${x.newSt.length ? esc(x.newSt.slice(0, 2).map(s => s.n).join(', ') + (x.newSt.length > 2 ? ' +' + (x.newSt.length - 2) : '')) : 'keine neue Station'}</span></button>`).join('');
+  const chip = r => r.r ? `<button class="chip" data-tree="${esc(r.id)}|${esc(r.s)}">${esc(r.n)}</button>` : `<span class="chip" style="cursor:default">${esc(r.n)}</span>`;
+  const cats = CATS.map(c => {
+    const seen = new Set(), l = d.rs.filter(r => r.c === c && !seen.has(r.n) && seen.add(r.n));
+    if (!l.length) return '';
+    const key = i + '|' + c, open = state.more[key], shown = open ? l : l.slice(0, LIM);
+    return `<div><h4>${c} <span class="count">${l.length}</span></h4><div class="chips">${shown.map(chip).join('')}${l.length > LIM ? `<button class="chip moreb" data-more="${esc(key)}">${open ? 'weniger' : '+ ' + (l.length - LIM) + ' weitere'}</button>` : ''}</div></div>`;
+  }).join('');
+  return `<div class="how">Die Reihenfolge, in der sich das Spiel öffnet. Wähle eine Stufe. Ein Klick auf ein Ding öffnet den Einkaufszettel dafür.</div>
+  <div class="path">${path}</div>
+  <div class="stagebox"><div><h2>Stufe ${i + 1}: ${d.name}</h2><p class="sd">${d.desc}</p></div>
+    ${d.newSt.length ? `<div><h4>Neue Stationen</h4><div class="chips">${d.newSt.map(s => `<button class="stchip" style="--c:${s.c}" data-st="${s.k}" data-go="st">${esc(s.n)}</button>`).join('')}</div></div>` : ''}
+    ${d.newRes.length ? `<div><h4>Neue Rohstoffe</h4><div class="chips">${d.newRes.map(k => `<button class="chip new" data-res="${esc(k)}">${esc(items[k])}</button>`).join('')}</div></div>` : ''}
+    <div><h4>Das kannst du herstellen <span class="count">${d.rs.length} Rezepte</span></h4></div>${cats}
+    <div class="nav2"><button data-stage="${i - 1}"${i === 0 ? ' disabled' : ''}>← ${i ? D[i - 1].name : ''}</button><button data-stage="${i + 1}"${i === D.length - 1 ? ' disabled' : ''}>${i < D.length - 1 ? D[i + 1].name : ''} →</button></div></div>`;
+}
+
+function render() {
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
+  $('#main').innerHTML = state.tab === 'prog' ? viewProg() : state.tab === 'st' ? viewStations() : state.tab === 'res' ? viewRes() : viewTree();
+  if (state.tab === 'st') fillList();
+}
+function openTree(id, s) { state.root = {id, s}; state.tab = 'tree'; render(); scrollTo({top: 0}); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.tab) { state.tab = t.dataset.tab; state.shown = 60; render(); }
+  else if (t.dataset.stage) { state.stage = +t.dataset.stage; render(); }
+  else if (t.dataset.more) { state.more[t.dataset.more] = !state.more[t.dataset.more]; render(); }
+  else if (t.dataset.st) { state.st = t.dataset.go ? t.dataset.st : (state.st === t.dataset.st ? null : t.dataset.st); if (t.dataset.go) state.tab = 'st'; state.shown = 60; render(); }
+  else if (t.dataset.res) { state.res = t.dataset.res; state.tab = 'res'; state.shown = 60; render(); scrollTo({top: 0}); }
+  else if (t.dataset.tree) { const [id, s] = t.dataset.tree.split('|'); openTree(id, s); }
+  else if (t.dataset.m) { state.metric = t.dataset.m; render(); }
+  else if (t.id === 'more') { state.shown += 80; state.tab === 'st' ? fillList() : render(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { state.q = e.target.value; state.shown = 60; fillList(); }
+  else if (e.target.id === 'tq') {
+    const v = e.target.value, m = R.find(r => r.r && prio(r.s) >= 0 && `${r.n} · ${sName(r.s)}` === v);
+    if (m) { state.root = {id: m.id, s: m.s}; render(); }
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'now') { state.now = e.target.checked; state.shown = 60; render(); }
+});
+
+// Startzustand: Einkaufszettel mit dem Bett vorbelegen
+(() => { const r = R.find(x => x.n === 'Bett' && x.r) || R.find(x => x.r); if (r) state.root = {id: r.id, s: r.s}; })();
+render();
+</script>
