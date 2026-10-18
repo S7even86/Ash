@@ -2364,6 +2364,35 @@ def gleiche_taste():
     man.call_method("TryToSelectHotbarSlot_Server", (st["slot"],))   # dieselbe Taste noch einmal = wegstecken
 
 
+# S7even 19.10.: „die Pfeile sitzen nicht richtig – wir hatten ihn um 90° Richtung Mitte gedreht, jetzt schaut er nach rechts zur Seite“
+def pfeil_lage():
+    p = pawn()
+    m = p.get_editor_property("mesh")
+    it = p.get_editor_property("UsableItemActor")
+    hr, hl = m.get_socket_location("hand_r"), m.get_socket_location("hand_l")
+    soll = (hl - hr).normal()
+    for c in (it.get_components_by_class(unreal.StaticMeshComponent) if it else []):
+        if c.get_name() != "Arrow" or not c.get_editor_property("static_mesh"):
+            continue
+        sm = c.get_editor_property("static_mesh")
+        b = sm.get_bounding_box()
+        ext = b.max - b.min
+        lang = max(("x", ext.x), ("y", ext.y), ("z", ext.z), key=lambda e: e[1])[0]
+        xf = c.get_world_transform()
+        achse = {"x": xf.get_forward_vector() if hasattr(xf, "get_forward_vector") else unreal.MathLibrary.get_forward_vector(xf.rotation.rotator()),
+                 "y": unreal.MathLibrary.get_right_vector(xf.rotation.rotator()), "z": unreal.MathLibrary.get_up_vector(xf.rotation.rotator())}[lang]
+        spitze = "+" if (b.max.x if lang == "x" else b.max.y if lang == "y" else b.max.z) > -(b.min.x if lang == "x" else b.min.y if lang == "y" else b.min.z) else "-"
+        print(f"{TAG} Pfeil: Modell {sm.get_name()}, Länge {round(max(ext.x, ext.y, ext.z), 1)} cm entlang {lang} (weiter nach {spitze}), sichtbar {c.is_visible()}, "
+              f"Winkel Längsachse zur Linie rechte->linke Hand {math.degrees(math.acos(max(-1, min(1, abs(achse.dot(soll)))))):.0f}°")
+        if math.degrees(math.acos(max(-1, min(1, abs(achse.dot(soll)))))) > 15:
+            err(f"Pfeil: Längsachse {lang} steht schräg zur Zuglinie")
+
+
+if PART == "pfeil_lage":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (8.5, rechts(False)), (9.3, links(False)),
+             (10.8, pfeil_lage), (11.0, links(True)), (11.4, rechts(True)), (11.8, None)]
+
+
 if PART == "wegstecken_haltung":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (9.0, haltung_soll("gezogen", 4)), (9.2, gleiche_taste),
              (12.5, haltung_soll("weggesteckt", 0)), (12.8, None)]

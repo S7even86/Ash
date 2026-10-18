@@ -2235,6 +2235,11 @@ if (step === "bogen_pfeil") {
     (for c (Actor|GetComponentsByClass :self it :ComponentClass "/Script/Engine.StaticMeshComponent")
       (bind smc (Utilities|Casting|CastToStaticMeshComponent :Object c))
       (if (and (Utilities|String|EqualExactly(String) (Utilities|GetObjectName smc) "Arrow") (Rendering|IsVisible :self smc))
+        ; S7even 19.10.: „Pfeil schaut nach rechts zur Seite“ – im Bogen-BP steckte wieder der ESRPG-Pfeil SM_Arrow (liegt auf Y, 98 cm).
+        ; Modell der gewählten Pfeilart wie im Köcher (AC_AshBogen PfeilModelle/KoecherArt; Ash-Pfeile liegen auf X, 87 cm, Mitte)
+        (bind bk (Variables|Default|GetAshBogen))
+        (if (Utilities|Array|IsValidIndex (Class|ACAshBogen|GetPfeilModelle :self bk) (Class|ACAshBogen|GetKoecherArt :self bk))
+          (Components|StaticMesh|SetStaticMesh :self smc :NewMesh (Utilities|Array|Get(acopy) (Class|ACAshBogen|GetPfeilModelle :self bk) (Class|ACAshBogen|GetKoecherArt :self bk))))
         ; ohne Vektor-Rechnung (DSL wählte Zahl statt Vektor): Blick von der Sehnen- zur Bogenhand, Mitte 41,5 cm davor
         (bind hr ${sock("hand_r")})
         (bind rot (Math|Rotator|FindLookatRotation hr ${sock("hand_l")}))
