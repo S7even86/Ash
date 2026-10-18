@@ -1971,6 +1971,10 @@ Die Banditen schießen weiter mit dem alten Bogen (`BP_AshArrowProjectile`). Der
 **Bedienung:** rechte Taste halten = zielen; dabei linke Taste halten = spannen; loslassen = Schuss. Unter ¼ Spannung loslassen oder rechte
 Taste loslassen = abbrechen, kein Pfeil weg. Ohne Zielen macht die linke Taste mit Bogen nichts (Bogen-Schlag kommt in Runde 2).
 
+**Tasten (18.10.):** Alle Bogen-Tasten gelten nur beim Zielen (Mausrad = Pfeilart, R = Schussart, Runde 4). Das ESRPG-Emote-Menü liegt
+seit 18.10. auf **F1** statt Q (`Ash/Config/DefaultInput.ini`, Zeile `EmoteMenu`; wirkt nach Editor-Neustart), damit Q frei für die
+Mana-Sicht ist. Belegung ändern: Project Settings → Input → Action Mappings → `EmoteMenu`, oder die Zeile in der ini.
+
 | Was | Wo | Hinweis |
 |---|---|---|
 | Spannzeit, Kraft, Pfeil-Tempo je Bogen | `Tools/ash_tables/ash_boegen.csv` → Claude: `bogen_setup.py werte` | alle vier Bögen 1,0 s / 1,0 / 12000; Schaden kommt aus dem Bogen selbst (`DT_Items` EquipmentAttributes, Holzbogen 25, Langbogen 34) |

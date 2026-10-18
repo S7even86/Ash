@@ -133,7 +133,8 @@ Dann fängt `AC_AshBogen` die Eingaben ab, sonst laufen sie wie bisher. So kann 
 | C | geduckt zielen (gibt es schon) | Ducken |
 | Voll gespannt halten | Fokus-Sicht blendet sich von selbst ein (kein Tastendruck) | – |
 
-Belegt und tabu: E (Benutzen), F (Licht), V (Kamera), Q (Mana-Sicht nach dem Erwachen; ESRPG-Emote-Menü muss dafür weg oder auf B),
+Belegt und tabu: E (Benutzen), F (Licht), V (Kamera), Q (Mana-Sicht nach dem Erwachen; ESRPG-Emote-Menü liegt seit 18.10. auf F1,
+S7even: „erstmal auf F1“),
 Tab/I/J/K/M (Fenster), 1–9 (Schnellleiste), Ctrl (Tauchen), G (Reparatur im Werkbankfenster). Frei bleiben X, Z, T, B, N, H, Alt,
 mittlere Maustaste, Maustasten 4/5 – nur für spätere Kapitel, nicht für den Bogen.
 
