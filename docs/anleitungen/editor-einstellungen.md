@@ -2056,3 +2056,27 @@ Treffer, Tod, Leerlauf, Spann- und Schuss-Animation, Ziehen/Wegstecken. Sprint (
 Prüfungen dazu (`Tools/check_bogen.py`): `archer_bewegung`, `archer_geduckt`, `archer_startstopp`, `archer_zielen`, `archer_fallen`, `archer_ziehen`,
 dazu `kern`, `bewegung`, `drehen`, `extras`, `ausweichen`, `treffer`, `treffer_vorn`, `tod`, `gefuehl`, `biegen`, `koecher`, `schlag_kombo`, `schlag_kombo_ziel`, `schlag_einstieg`, `schlag_lauf`, `stance_zucken`; Übergänge messen: `uebergaenge_lauf`, `uebergaenge_ziel`,
 `uebergaenge_kampf` (Tabelle am Ende; Spitzen mitten in einem Schlag sind die echte Schlag-Geschwindigkeit), Bild für Bild `uebergaenge_diag`.
+
+## 48. Einstellungen Render-Auflösung und Sprache (19.10.)
+
+Plan: `docs/superpowers/plans/2026-10-19-einstellungen-render-sprache.md`.
+
+**Render-Auflösung** (Einstellungen → Reiter Grafik, erste Zeile): Stufen 100 · 85 · 70 · 50 %, Standard 100 %. Die Welt wird kleiner
+gerechnet und scharf hochgerechnet, HUD und Schrift bleiben scharf. Gespeichert im Slot „AshSettings“ (Feld `AshRenderScale`, Stufe 0–3),
+angewendet in `BFL_AshSettings.ApplyAshValues` über den Konsolen-Befehl `r.ScreenPercentage`. Andere Stufen: Liste `RENDER_PCT` und
+Zeile `set_render` in `Tools/add_menus.mjs`, Texte `opt_r*` in `Tools/setup_menus.py`. Schnell ausprobieren ohne Menü: Konsole
+`r.ScreenPercentage 70`.
+
+**Sprache** (Einstellungen → Reiter Spiel → Sprache: Deutsch · English):
+- Wirkt nur im Spiel selbst (gepackt oder mit `-game` gestartet). Im Editor-Play wird die Sprache nur gespeichert, nicht umgestellt –
+  sonst würde auch die Editor-Oberfläche die Sprache wechseln (sie muss Englisch bleiben). Spieltexte im Editor-Play in einer Sprache
+  ansehen: Edit → Editor Preferences → General → Region & Language → **Preview Game Language**.
+- Woher die Texte kommen: Unreal-Lokalisierung, Ziel „Game“ (Grundsprache Englisch, dazu Deutsch). Dateien in
+  `Ash/Content/Localization/Game/{en,de}/` (`Game.po` = Übersetzungen als Text, `Game.locres` = was das Spiel liest).
+- Neue oder geänderte Texte übernehmen (ohne Editor-Fenster, Git Bash im Repo):
+  1. `bash Tools/sprache/lokalisierung.sh sammeln`
+  2. fehlende Übersetzungen in `Tools/sprache/uebersetzung_ui.tsv` eintragen (Anfang des Textes · Englisch · Deutsch, `=` = wie Quelle)
+  3. `python Tools/sprache/po_fuellen.py` (schreibt `Tools/sprache/offen.csv` mit allem, was noch fehlt)
+  4. `bash Tools/sprache/lokalisierung.sh uebersetzen`, danach Editor bzw. Spiel neu starten.
+- Ändert jemand einen Ausgangstext (z. B. einen Gegenstandsnamen in `DT_Items`), zeigt das Spiel bis zum nächsten Durchlauf oben den
+  neuen Ausgangstext in beiden Sprachen.
