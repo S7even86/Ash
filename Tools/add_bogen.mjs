@@ -99,6 +99,21 @@ const BGSPIELEN = `(fn BgSpielen (Zeile)
   (if found
     (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)))`;
 
+// gleiche Regel wie Haltung 4 (AshFindPuppet): Hand-Gegenstand heißt *Bow* (alle vier Bögen) – Ruling Task 1. S7even 19.10.: „wenn man
+// den Bogen wegsteckt, ist die Bogen-Animation noch da“ – weggesteckt bleibt der Bogen als UsableItemActor eingetragen, nur die
+// ESRPG-Haltung geht auf COMMON (0) -> zusätzlich Haltung ungleich 0
+const HAT_BOGEN = `(fn BgHatBogen ()
+  (return (and (Utilities|String|Contains (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG})) "bow")
+    (not (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 0))))))`;
+
+if (STEPS.includes("hat_bogen")) {
+  // nur BgHatBogen neu (bauteil schreibt auch BgTick u. a. – nicht dafür laufen lassen)
+  await compile(BG, false);
+  await writeFn(BG, "BgHatBogen", [["Ergebnis", "bool", "out"]], HAT_BOGEN);
+  await compile(BG, false);
+  console.log("ASH-BG hat_bogen: BgHatBogen mit Haltungs-Prüfung");
+}
+
 // Server-Tick des Bogens (bauteil schreibt ihn, anlaufstopp schreibt ihn mit dem Anlauf/Stopp-Aufruf neu)
 const bgTick = (mitAnlauf, mitZiel) => `(fn BgTick ()
   ; Server: Zustand 0/1/2 nachführen; beim Spannen Anteil rechnen, ohne Bogen oder ohne Zielen abbrechen
@@ -182,9 +197,7 @@ if (STEPS.includes("bauteil")) {
         (:CastFailed)))
     (:CastFailed)))`);
 
-  await writeFn(BG, "BgHatBogen", [["Ergebnis", "bool", "out"]], `(fn BgHatBogen ()
-  ; gleiche Regel wie Haltung 4 (AshFindPuppet): Hand-Gegenstand heißt *Bow* (alle vier Bögen) – Ruling Task 1
-  (return (Utilities|String|Contains (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG})) "bow")))`);
+  await writeFn(BG, "BgHatBogen", [["Ergebnis", "bool", "out"]], HAT_BOGEN);
 
   await writeFn(BG, "BgIstBogen", [["Item", { refPath: "/Game/EasySurvivalRPG/Blueprints/Structures/Items/STR_ItemData.STR_ItemData" }], ["Ergebnis", "bool", "out"]], `(fn BgIstBogen (Item)
   ; Gegenstand ist einer der Bögen aus ash_boegen.csv

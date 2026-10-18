@@ -2295,7 +2295,8 @@ if (step === "duck_sprint") {
 
 // Prüfer 18.10. (Übergänge Bogen): im ersten Bild jeder Montage meldet IsSlotActive den Kanal noch nicht (hinkt ein Bild hinter
 // Montage_IsActive) -> AshUseStanceLayer war ein Bild lang wahr, die Schicht blendete Richtung ESRPG-Haltung (Hand zuckt 3–12 cm).
-// Jetzt gilt UseStanceLayer erst, wenn die Bedingung zwei Bilder in Folge wahr ist. Ändert nur diese Zeile der Live-Fassung
+// Jetzt gilt UseStanceLayer erst, wenn die Bedingung zwei Bilder in Folge wahr ist. 19.10. (S7even: „Bogen weggesteckt, Bogen-Animation
+// bleibt“): Haltung 4 nur, wenn die ESRPG-Haltung nicht COMMON (0) ist – weggesteckt bleibt der Bogen als UsableItemActor eingetragen. Ändert nur diese Zeile der Live-Fassung
 // (schicht_haltung oben ist älter – nicht mehr laufen lassen), wiederholbar.
 if (step === "schicht_entprellen") {
   // Schreibweise wie schicht_haltung (die Ausgabe von read_graph_dsl lässt sich nicht 1:1 zurückschreiben – 18.10. gelernt); Inhalt am
@@ -2309,7 +2310,7 @@ if (step === "schicht_entprellen") {
   const bogen = `(Utilities|String|Contains (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self (Utilities|Casting|CastToBP_Character_Player :Object (Animation|TryGetPawnOwner)))) "bow")`;
   for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   await call("write_graph_dsl", { graph: fg, code: `(fn AshFindPuppet ()
-  (Variables|Default|SetAshHaltung (select ${bogen} 4 (select ${eq(0)} 0 (select ${any(ONE)} 1 (select ${any(TWO)} 2 3)))))
+  (Variables|Default|SetAshHaltung (select (and ${bogen} (not ${eq(0)})) 4 (select ${eq(0)} 0 (select ${any(ONE)} 1 (select ${any(TWO)} 2 3)))))
   (Variables|Default|SetAshFackel ${eq(16)})
   (bind main (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent)))
   (bind paket (or (or (Animation|Montage|IsSlotActive :self main :SlotNodeName "StateSlot") (Animation|Montage|IsSlotActive :self main :SlotNodeName "DefaultSlot")) (Animation|Montage|IsSlotActive :self main :SlotNodeName "UpperBody")))

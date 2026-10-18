@@ -12,6 +12,7 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   wegstecken_haltung (19.10.): Bogen ziehen, dieselbe Taste = wegstecken -> Haltung zurück auf 0 (ohne Waffe)
 #   zuglinie_ausrichten (18.10. abends): ÄNDERT die Hand-Sockel AshGrip_Bow_<…> – jeder Bogen minimal gedreht, bis die Zuglinie durch AshString_R läuft
 #   sehne_alle (18.10. abends): alle vier Skelett-Bögen an ihren Hand-Sockeln, Sehne/Biegung/Zugweg/Seitenlage je Bogen (nur Messung)
 #   sehne_vorschau_ruhe (18.10.): dasselbe in der Grundhaltung (Hand weit weg von der Zuglinie), Sehne bleibt in der Ruhelage
@@ -2342,6 +2343,30 @@ if PART == "archer_ziehen":   # Plan Aufgabe 5e: Ziehen/Wegstecken vom Rücken m
             [(6.55 + i / 30.0, dr_probe) for i in range(75)] + [(9.1, zieh_soll("Bogen ziehen", "Bow_InPlace_Equip_Quick_MH")),
              (9.45, lambda: st.update(dr=[])), (9.5, equip("Weapon_Sword"))] + [(9.55 + i / 30.0, dr_probe) for i in range(75)] + \
             [(12.1, zieh_soll("Bogen wegstecken", "Bow_InPlace_Unequip_Quick_MH")), (12.4, None)]
+
+
+# S7even 19.10.: „wenn man den Bogen wegsteckt, ist er weg, aber die Bogen-Animation ist noch da – erst Fackel und zurück hilft“
+def haltung_soll(label, soll):
+    def fn():
+        a_ = anim()
+        jess = [x for x in unreal.ObjectIterator(unreal.AnimInstance) if x.get_class().get_name() == "ABP_AshJessSchicht_C" and x.get_outer() == a_.get_outer()]
+        h = jess[0].get_editor_property("AshHaltung") if jess else -1
+        stance = jess[0].get_editor_property("Stance") if jess else None
+        it = pawn().get_editor_property("UsableItemActor")
+        print(f"{TAG} Haltung {label}: AshHaltung {h}, Stance {stance}, Gegenstand {it.get_name() if it else None}, Bogen-Zustand {zustand()}")
+        if h != soll:
+            err(f"Haltung {label}: AshHaltung {h} statt {soll}")
+    return fn
+
+
+def gleiche_taste():
+    pc, man = pcm()
+    man.call_method("TryToSelectHotbarSlot_Server", (st["slot"],))   # dieselbe Taste noch einmal = wegstecken
+
+
+if PART == "wegstecken_haltung":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (9.0, haltung_soll("gezogen", 4)), (9.2, gleiche_taste),
+             (12.5, haltung_soll("weggesteckt", 0)), (12.8, None)]
 
 
 if PART == "schuss_diag":   # Messhilfe 18.10.: wo startet der Pfeil, woran steckt er (kern: 0,05 s nach dem Schuss kein Pfeil mehr im Flug)
