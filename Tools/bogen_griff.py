@@ -9,7 +9,8 @@ Skelett“; danach: „in der Animations-Übersicht am Skelett ausrichten“).
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/bogen_griff.py <verlegen|ruecken|liste>"
   sehne     Finger-Sockel AshSehne_R, Ruhelage SehneRuhe an den Skelett-Bögen, Zuglänge, Biege-Logik als Nachbearbeitung (--neu: Finger-Sockel neu messen, --zug=<cm>: Zuglänge eintragen)
   wechsel   Marken „Bogen_Ruecken_aus_Hand_an“ / „Bogen_Hand_aus_Ruecken_an“ in Equip_Quick/Unequip_Quick; nach dem Verschieben: Zeiten → AC_AshHolster ZiehGriff
-  ruecken   ein Rücken-Sockel AshHalter_Ruecken_Bogen für alle Bögen (Lage wie bisher), die vier Einzel-Sockel weg
+  je_bogen  je Bogen eigener Hand-Sockel AshGriff_Bogen_<Jagd|Holz|Lang|Legende> + Rücken-Sockel AshHalter_Ruecken_Bogen_<…>, Tabelle + Halterung (18.10. abends)
+  ruecken   (alt) ein Rücken-Sockel AshHalter_Ruecken_Bogen für alle Bögen (Lage wie bisher), die vier Einzel-Sockel weg
   verlegen  einmalig: Versatz der Bogen-BPs in den Hand-Sockel (im Spiel unverändert), BPs auf 0, Griff-Sockel an den Modellen weg,
             Tabelle auf AshGriff_Bogen. Wiederholbar (stehen die BPs schon auf 0, passiert nichts)
   liste     Hand-Sockel und Lagen je Bogen"""
@@ -156,6 +157,69 @@ if PART == "ruecken":
     hb.modify()
     print(TAG, "ruecken: Sockel", RUECKEN, "| Vergleich (Modell, Lage-Abweichung cm, Maßstab-Abweichung)", vergleich, "| entfernt", weg,
           eal.save_loaded_asset(skm, only_if_is_dirty=False), eal.save_loaded_asset(hb, only_if_is_dirty=False))
+
+# Je Bogen ein eigener Hand- und Rücken-Sockel (S7even 18.10. abends: „wenn ich alle nacheinander anpasse, passt der vorherige nicht mehr so,
+# wie ich ihn gesetzt habe“) – ersetzt die gemeinsamen Sockel AshGriff_Bogen / AshHalter_Ruecken_Bogen. Jeder Bogen lässt sich im Animations-
+# Editor unabhängig einstellen (Vorschau = Spiel). Der Finger-Sockel AshSehne_R bleibt einer für alle (die Finger greifen jede Sehne gleich).
+# Kürzel: (Klasse in DT_UsableItems, Rücken-Modell in AC_AshHolster LageMesh)
+JE_BOGEN = {"Jagd": ("BP_AshHunterBow", "SM_AshHunterBow"), "Lang": ("BP_AshLongbow", "SM_AshLongbow"),
+            "Legende": ("BP_AshLegendBow", "SM_AshLegendBow"), "Holz": ("BP_AshBow.", "SM_xiwkeab_tier_1")}
+# Startlagen 18.10.: Jagd-, Grund- und legendärer Bogen = Stand Commit 90a4d2ad1 (A1/A2 „passt“), Langbogen = Lage, die S7even am gemeinsamen
+# Sockel mit dem Langbogen eingestellt hat (beim Umbau noch im Speicher); Finger-Sockel zurück auf den Stand, mit dem A1 passte
+GRIFF_JAGD = unreal.Transform(unreal.Vector(1.18, -9.47, -0.99), unreal.Rotator(pitch=63.704692, yaw=138.550413, roll=-174.938299), EINS)
+SEHNE_JAGD = unreal.Vector(-8.77, 3.54, 0.15)
+if PART == "je_bogen":
+    def sockel(name, knochen, xf):
+        so = skm.find_socket(name)
+        if not so:
+            so = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
+            so.set_socket_parent(skm, knochen)
+            skm.add_socket(so, False)
+            skm.rename_socket(so.get_editor_property("socket_name"), name)
+            so = skm.find_socket(name)
+        so.set_socket_local_transform(unreal.Transform(xf.translation, xf.rotation.rotator(), EINS))
+    alt_hand, alt_ruecken = skm.find_socket(HAND), skm.find_socket("AshHalter_Ruecken_Bogen")
+    if alt_hand and alt_ruecken:
+        lang = alt_hand.get_socket_local_transform()
+        ruecken = alt_ruecken.get_socket_local_transform()
+        r_knochen = str(alt_ruecken.get_editor_property("bone_name"))
+        for k in JE_BOGEN:
+            sockel(f"{HAND}_{k}", KNOCHEN, lang if k == "Lang" else GRIFF_JAGD)
+            sockel(f"AshHalter_Ruecken_Bogen_{k}", r_knochen, ruecken)
+        sehne_vorher = skm.find_socket("AshSehne_R").get_socket_local_transform().translation
+        skm.find_socket("AshSehne_R").set_socket_local_transform(unreal.Transform(SEHNE_JAGD, unreal.Rotator(0.0, 0.0, 0.0), EINS))
+        skm.remove_socket(HAND)
+        skm.remove_socket("AshHalter_Ruecken_Bogen")
+        skm.modify()
+        print(TAG, "je_bogen: Sockel angelegt, Langbogen", [round(v, 2) for v in (lang.translation.x, lang.translation.y, lang.translation.z)],
+              "| AshSehne_R zurück von", [round(v, 2) for v in (sehne_vorher.x, sehne_vorher.y, sehne_vorher.z)], eal.save_loaded_asset(skm, only_if_is_dirty=False))
+    # Tabelle: jede Bogen-Zeile an den Sockel ihres Bogens (ESRPG-Zeile Weapon_Bow wie der Grundbogen)
+    dt = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems")
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    sp = rows[0].index("SocketName")
+    um = []
+    for r in rows[1:]:
+        if r[sp] == HAND or r[sp].startswith(HAND + "_"):
+            k = next((k for k, (kl, _) in JE_BOGEN.items() if kl in r[1]), "Holz")
+            if r[sp] != f"{HAND}_{k}":
+                r[sp] = f"{HAND}_{k}"
+                um.append((r[0], k))
+    if um:
+        out = io.StringIO()
+        csv.writer(out, lineterminator="\n").writerows(rows)
+        unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+        eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    print(TAG, "je_bogen: Tabelle", um)
+    # Rücken: Halterung sucht AshHalter_Ruecken_ + LageName
+    hb = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")
+    hcdo = unreal.get_default_object(hb.generated_class())
+    lm, ln = list(hcdo.get_editor_property("LageMesh")), list(hcdo.get_editor_property("LageName"))
+    for k, (_, sm_name) in JE_BOGEN.items():
+        i = next(i for i, m in enumerate(lm) if m and m.get_name() == sm_name)
+        ln[i] = f"Bogen_{k}"
+    hcdo.set_editor_property("LageName", ln)
+    hb.modify()
+    print(TAG, "je_bogen: Halterung", [(m.get_name(), str(n)) for m, n in zip(lm, ln) if str(n).startswith("Bogen")], eal.save_loaded_asset(hb, only_if_is_dirty=False))
 
 # Sehne an der rechten Hand (S7even 18.10.: „wie sich die Sehne spannt, auch in der Animations-Übersicht; rechte Hand an die Sehne“):
 # - Sockel AshSehne_R an hand_r = wo die Finger die Sehne halten (Start: Mitte Zeige-/Mittelfinger in der vollen Spannhaltung)

@@ -1705,7 +1705,7 @@ if PART == "halter_item_sockel":
         if cn.startswith("Vorschau_"):
             vors[cn[len("Vorschau_"):]] = (h, sdl.get_object_for_blueprint(d_, player).get_relative_transform())
     neu = "--neu" in sys.argv
-    # 18.10.: vorhandene Namen behalten – Bögen (Art 4) laufen hier nicht durch und hängen an AshHalter_Ruecken_Bogen (bogen_griff.py ruecken)
+    # 18.10.: vorhandene Namen behalten – Bögen (Art 4) laufen hier nicht durch und hängen an AshHalter_Ruecken_Bogen_<Jagd|Holz|Lang|Legende> (bogen_griff.py je_bogen)
     namen = (list(cdo.get_editor_property("LageName")) + [""] * len(meshes))[:len(meshes)]
     out = []
     for n, h in HAND.items():
