@@ -24,6 +24,9 @@ SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeil
 SCHLAG_RATE_BOGEN = 1.3   # Bogen-Kapitel 17.10.: Mocap-Bogen-Schläge sind 1,7–2,3 s lang (mit Ausklang) -> schneller, sonst wirkt die Kombo träge
 SCHLAG_RATE = 0.8   # S7even 14.10.: „Schlag- und Tritt-Animationen zu schnell“ -> alle Faust-Schläge/Tritte mit 80 % Tempo (Zeilen InPlayRate)   # Handtest 14.10.: echter Schritt, gekürzt auf etwa so viele cm
 OBEN = ["L1", "L2", "L3", "L4", "Konter"]
+# S7even 18.10. mittags: auch die Bogen-Schläge im Laufen nur mit dem Oberkörper (sonst stoppte die Root Motion die Figur schlagartig)
+OBEN_BOGEN = ["B1", "B2", "B3", "B4", "B5"]
+OBEN_ALLE = OBEN + OBEN_BOGEN
 DREH_ZEILEN = {"L45": "A_Rotate45_L", "R45": "A_Rotate45_R", "L90": "A_Rotate90_L", "R90": "A_Rotate90_R", "180": "A_Rotate180_R"}   # Reihenfolge = AC_AshKampf.DrehZeilen   # Handtest 14.10.: im Laufen nur Oberkörper (Beine joggen weiter) – Kopien <Datei>_Oben
 VORLAGE = {"BlockTreffer": "Block_HitReaction_Sword"}   # sonst Attack_Common_A1 (Kanal/Blendzeiten wie der heutige Faustschlag)
 
@@ -182,14 +185,14 @@ if PART == "zeilen":
     namen = [r[0] for r in rows]
     neu = []
     # Oberkörper-Kopien (ohne Root Motion, Root Lock): einmal anlegen. Nach `marken` die *_Oben-Dateien löschen und `zeilen` neu laufen lassen.
-    for rolle in OBEN:
+    for rolle in OBEN_ALLE:
         if not eal.does_asset_exist(mh(A[rolle]) + "_Oben"):
             eal.duplicate_asset(mh(A[rolle]), mh(A[rolle]) + "_Oben")
         k = unreal.load_asset(mh(A[rolle]) + "_Oben")
         k.set_editor_property("enable_root_motion", False)
         k.set_editor_property("force_root_lock", True)
         eal.save_loaded_asset(k, only_if_is_dirty=False)
-    for rolle in SCHLAEGE + ["BlockTreffer"] + [r + "_Oben" for r in OBEN] + ["Drehen_" + d for d in DREH_ZEILEN]:
+    for rolle in SCHLAEGE + ["BlockTreffer"] + [r + "_Oben" for r in OBEN_ALLE] + ["Drehen_" + d for d in DREH_ZEILEN]:
         zeile = f"Faust_{rolle}"
         vorlage = next(r for r in rows if r[0] == VORLAGE.get(rolle, "Attack_Common_A1"))
         ziel = (f"{ZIEL}/{DREH_ZEILEN[rolle[7:]]}_MH" if rolle.startswith("Drehen_") else
@@ -315,7 +318,7 @@ if PART == "werte":
     cdo.set_editor_property("AshSchadenFaktor", 1.0)
     cdo.set_editor_property("KonterDauer", 1.0)      # Task 4: Konter-Fenster nach einer Parade (s)
     # Handtest 14.10.: ab ObenTempo (cm/s) spielen leichte Schläge/Konter nur auf dem Oberkörper (Zeile Faust_<Rolle>_Oben)
-    cdo.set_editor_property("ZeilenOben", [unreal.DataTableRowHandle(data_table=dt, row_name=(f"Faust_{r}_Oben" if r in OBEN else f"Faust_{r}") if r else "None") for r in ROLLEN])
+    cdo.set_editor_property("ZeilenOben", [unreal.DataTableRowHandle(data_table=dt, row_name=(f"Faust_{r}_Oben" if r in OBEN_ALLE else f"Faust_{r}") if r else "None") for r in ROLLEN])
     cdo.set_editor_property("ObenTempo", 150.0)
     cdo.set_editor_property("BlockAnim", unreal.load_asset(mh(A["Block"])))   # Task 4: Oberkörper-Schleife beim Faust-Block
     cdo.set_editor_property("HaltungAnim", unreal.load_asset(mh(A["Haltung"])))   # Task 5: Kampfhaltung (nur Arme, Variante 4 vom 14.10.)
@@ -343,13 +346,34 @@ if PART == "werte":
           "Zeilen", [str(h.row_name) for h in cdo.get_editor_property("Zeilen")][1:3], "Faktor", list(cdo.get_editor_property("Faktor")))
 
 if PART == "einstieg":
-    # nur Startpunkt (EINSTIEG) in den Zeilen Faust_<Rolle> und die Fenster dieser Rollen – ohne „werte“ (schreibt Wurzel-Spuren und
-    # Figur neu) und ohne „zeilen“ (baut alle Faust-Zeilen neu). Rechnung wie dort.
+    # Bogen-Schläge gezielt: Startpunkt (EINSTIEG), Einblenden (BOGEN_EIN), Oberkörper-Fassungen fürs Laufen (OBEN_BOGEN: Kopien *_Oben,
+    # Zeilen Faust_B*_Oben, ZeilenOben) und die Fenster – ohne „werte“ (schreibt Wurzel-Spuren und Figur neu) und ohne „zeilen“ (baut alle
+    # Faust-Zeilen neu). Rechnung wie dort; nach einem „zeilen“-Lauf diesen Teil wiederholen.
     dt, rows = dt_rows()
+    namen = [x[0] for x in rows]
+    for rolle in OBEN_BOGEN:
+        # Oberkörper-Kopie wie bei den Faust-Schlägen (zeilen): ohne Root Motion, Wurzel gesperrt; Zeile = Ganzkörper-Zeile im Kanal UpperBody
+        ziel = mh(A[rolle]) + "_Oben"
+        if not eal.does_asset_exist(ziel):
+            eal.duplicate_asset(mh(A[rolle]), ziel)
+        k = unreal.load_asset(ziel)
+        k.set_editor_property("enable_root_motion", False)
+        k.set_editor_property("force_root_lock", True)
+        eal.save_loaded_asset(k, only_if_is_dirty=False)
+        voll = next(x for x in rows if x[0] == f"Faust_{rolle}")
+        name = ziel.split("/")[-1]
+        neu = [f"Faust_{rolle}_Oben", voll[1], re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{name}'\"", voll[2])]
+        neu[2] = re.sub(r"SlotName=\"?[A-Za-z]+\"?", 'SlotName="UpperBody"', neu[2])
+        if neu[0] in namen:
+            rows[namen.index(neu[0])] = neu
+        else:
+            rows.append(neu)
+            namen.append(neu[0])
     for rolle in [r_ for r_ in ROLLEN if r_.startswith("B")]:
-        r = next(x for x in rows if x[0] == f"Faust_{rolle}")
-        r[2] = re.sub(r"InTimeToStartMontageAt=[0-9.]+", f"InTimeToStartMontageAt={EINSTIEG.get(rolle, 0.0):.6f}", r[2])
-        r[2] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={BOGEN_EIN:.6f}", r[2])
+        for zn in (f"Faust_{rolle}", f"Faust_{rolle}_Oben"):
+            r = next(x for x in rows if x[0] == zn)
+            r[2] = re.sub(r"InTimeToStartMontageAt=[0-9.]+", f"InTimeToStartMontageAt={EINSTIEG.get(rolle, 0.0):.6f}", r[2])
+            r[2] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={BOGEN_EIN:.6f}", r[2])
     out = io.StringIO()
     csv.writer(out, lineterminator=chr(10)).writerows(rows)
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
@@ -363,10 +387,15 @@ if PART == "einstieg":
         von[i], bis[i], abbruch[i] = L * WEITER_AB_BOGEN, L, L * ABBRUCH_AB_BOGEN
     for n, v in (("WeiterVon", von), ("WeiterBis", bis), ("Abbruch", abbruch)):
         cdo.set_editor_property(n, v)
+    oben = list(cdo.get_editor_property("ZeilenOben"))
+    for rolle in OBEN_BOGEN:
+        oben[ROLLEN.index(rolle)] = unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_{rolle}_Oben")
+    cdo.set_editor_property("ZeilenOben", oben)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     zeile = next(x for x in dt_rows()[1] if x[0] == "Faust_B1")[2]
     print(TAG, "einstieg", eal.save_loaded_asset(bp, only_if_is_dirty=False), re.search(r"InTimeToStartMontageAt=[0-9.]+", zeile).group(0),
+          "ZeilenOben", [str(h.row_name) for h in cdo.get_editor_property("ZeilenOben")][11:],
           [(r, round(von[ROLLEN.index(r)], 2), round(bis[ROLLEN.index(r)], 2)) for r in EINSTIEG])
 
 if PART == "strg":
@@ -687,7 +716,7 @@ if PART == "schwung":
     A = auswahl()
     fertig = []
     for k, rolle in enumerate(SCHLAEGE):
-        for pfad in [mh(A[rolle])] + ([mh(A[rolle]) + "_Oben"] if rolle in OBEN else []):
+        for pfad in [mh(A[rolle])] + ([mh(A[rolle]) + "_Oben"] if rolle in OBEN_ALLE else []):
             n = unreal.load_asset(pfad)
             if "AshTon" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
                 AL.remove_animation_notify_events_by_track(n, "AshTon")

@@ -11,6 +11,7 @@
 #        die Zielneigung des Gasts und der Gast die des Hosts; steckende Pfeile in beiden Welten an derselben Stelle (<= 5 cm)
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
+#   schlag_lauf (1 Spieler, 18.10.): Bogen-Schlag aus dem Lauf nur Oberkörper, Tempo bleibt über 60 % des Lauftempos
 #   stance_zucken (1 Spieler, 18.10.): Jess-Schicht schaltet beim Montage-Start nie auf ESRPG-Haltung (Befund A Übergangs-Prüfung)
 #   uebergaenge_lauf/_ziel/_kampf (1 Spieler, 18.10., frischer Prüfer): Pose-Sprünge je Übergang, Tabelle am Ende
 #   schlag_einstieg (1 Spieler, 18.10.): Linksklick ohne Zielen aus dem Stand + zweiter Schlag – Zughand nie in Zielhaltung
@@ -2722,6 +2723,31 @@ def stance_pruefen():
 if PART == "stance_zucken":   # Losgehen (Anlauf-Montage), Zielen an/aus, Dreh-Schritt – jedes Bild AshUseStanceLayer der Jess-Schicht
     STEPS = UE_START + [(8.2, ue_bereit(0)), (8.8, lambda: st.update(stance_an=True)), (9.0, ue_geh(0)), (10.0, ue_halt), (11.2, rechts(False)),
              (12.2, rechts(True)), (13.2, kamera_um(90.0)), (15.0, lambda: st.pop("stance_an", None)), (15.2, stance_pruefen), (15.4, None)]
+
+# S7even 18.10. mittags (Prüfer-Befund F): Bogen-Schlag aus vollem Lauf stoppte die Figur schlagartig (Root Motion übernimmt, Kapsel
+# 515 -> 0). Wie beim Faustkampf: im Laufen nur der Oberkörper schlägt (Zeile Faust_B*_Oben), die Beine laufen weiter
+def lauf_probe():
+    p = pawn()
+    st.setdefault("ls", []).append(((p.get_velocity() * unreal.Vector(1, 1, 0)).length(), montage_anim() or "-"))
+
+
+def lauf_soll():
+    ls = st.get("ls", [])
+    run = unreal.get_default_object(NORMAL).get_editor_property("RunSpeed")
+    vmin = min((v for v, m in ls[3:]), default=0.0)
+    mont = sorted({m for v, m in ls if m != "-"})
+    print(f"{TAG} Schlag aus dem Lauf: Tempo min {vmin:.0f} (Lauf {run:.0f}), Montagen {mont}")
+    if not any("Melee" in m for m in mont):
+        err(f"Schlag aus dem Lauf: kein Bogen-Schlag ({mont})")
+    if not any(m.endswith("_Oben_MH") or "_Oben" in m for m in mont):
+        err(f"Schlag aus dem Lauf: keine Oberkörper-Fassung ({mont})")
+    if vmin < 0.6 * run:
+        err(f"Schlag aus dem Lauf: Figur bremst auf {vmin:.0f} cm/s (soll >= {0.6 * run:.0f})")
+
+
+if PART == "schlag_lauf":   # laufen, Linksklick ohne Zielen -> Oberkörper-Schlag, Tempo bleibt
+    STEPS = UE_START + [(8.2, ue_bereit(0)), (8.6, ue_geh(0)), (9.6, lambda: st.update(ls=[])), (9.62, links(False)), (9.67, links(True))] + \
+            [(9.64 + i / 30.0, lauf_probe) for i in range(22)] + [(10.4, ue_halt), (10.45, lauf_soll), (11.0, None)]
 
 PREPARE = {}
 if PART == "material":

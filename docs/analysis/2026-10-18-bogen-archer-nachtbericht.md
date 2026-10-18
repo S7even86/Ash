@@ -110,8 +110,9 @@ Bleibt (klein oder gewollt):
 - Zielen aus im Laufen: ein Fuß 6,5 cm (die Ziel- und Lauf-Zyklen haben keine Takt-Marken; echte Abhilfe wären Sync-Marker).
 - Dreh-Schritt ~6 cm, Ziehen aus dem Waffenlos-Stand ~11 cm, Schuss 2 cm am Kopf.
 - Schläge: die Spitzen mitten im Schlag sind die echte Schlag-Geschwindigkeit der Animation (Fuß 1279 cm/s schon im Original).
-- **Kapsel-Ruck**: Bogen-Schlag oder Ausweichen aus vollem Lauf bremst die Figur schlagartig (Root Motion übernimmt). Abhilfe wäre
-  wie beim Faustkampf eine Oberkörper-Fassung im Laufen – dafür bräuchte es fünf neue Animations-Kopien in `Ash/Content` (deine Frage).
+- **Kapsel-Ruck beim Schlag aus dem Lauf: behoben** (dein Ja 18.10.): wie beim Faustkampf schlägt im Laufen nur der Oberkörper
+  (fünf Kopien `Bow_Melee0*_MH_Oben` ohne Wurzelweg, Zeilen `Faust_B*_Oben`), die Beine laufen weiter – Prüfung `schlag_lauf`:
+  Tempo vorher 515 -> 61, jetzt 515 -> 515. Ausweichen aus vollem Lauf bremst weiter schlagartig auf das Ausweich-Tempo (offen).
 - Koop: Anlauf, Stopp, Dreh-Schritt und Heben/Senken starten nur auf dem Server – beim Freund kommen sie eine Netzlaufzeit später.
 
 ## Offen
