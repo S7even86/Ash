@@ -107,6 +107,42 @@ Reihenfolge nach Nutzen: 1. Schärfe, 2. Lernen durch Zusehen, 3. Feuer, 4. Verb
 - Werte-Baustein je Kreatur (`DinoCharacterStatusComponent_BP_*`), auch mit Leicht/Mittel/Schwer.
 - Nächster Schritt (falls DevKit installiert): Kombo-Marke und Treffer-Logik ansehen.
 
+### 3.5 Enshrouded – Bogen und Fernkampf-Fertigkeiten (Netz-Recherche 18.10., nur beobachtet)
+
+Quellen: Skill-Planer pindrop.gg, Guides hacktheminotaur.com, deltiasgaming.com, Patch-Notizen Update 8 (bisecthosting.com),
+gamerguides.com. Zahlen weichen je nach Quelle und Patch ab; nur das Muster zählt.
+
+**Bedienung:** rechte Maustaste halten = zielen (Bogen in der Aktionsleiste), linke = spannen/schießen. Kopf und freiliegendes Herz
+sind Schwachstellen („Skillshot“). Pfeilart: ein Munitionsplatz im Inventar; **Wechsel mit gezogenem Bogen** (Controller X/Y, Tastatur
+laut Video „beim Zielen umschalten“) – also dasselbe Muster wie unser „Mausrad nur beim Zielen“. Ewige Pfeile (Mana statt Verbrauch)
+tragen im Wähler ein Unendlich-Zeichen. Pfeile sind Einwegware; nichts wird zurückgewonnen.
+
+**Pfeilarten:** Metall-Leiter Holz 7 → Feuerstein 8 → Schrott 11 → Kupfer 14 → Bronze 18 → Eisen 21 → Obsidian 25 → Stahl 29 →
+Goldstahl 36; Knochenpfeile durchschlagen Ziele; Gift (Schaden über Zeit) als Variante jeder Metallstufe; Explosiv I–III (Feuer,
+Fläche); Shroud (Schaden über Zeit); Betäubungspfeil (füllt die Betäubungsleiste); Frost (ewig, Mana); Leuchtpfeil (Licht am
+Einschlag). Hersteller: Jäger-Station (fast alles), Sammler (Knochen), Holzpfeil von Hand.
+
+**Fertigkeiten (Ranger-Baum, Punkte aus Stufenaufstiegen, Spieler wählt):**
+- Passiv, reine Zahlen: Marksman (+Bogenschaden), Sharpshooter (+20 % Fernkampf), Sniper (+Krit-Chance), Skill Shot (+20 % auf
+  Schwachstellen), Counter Battery (+Schaden gegen Fernkämpfer), Eagle’s Bane (+Schaden gegen Flieger), Vitality Surge (Krit gibt
+  Ausdauer), Blessed Arrows (Krit gibt Mana), Dexterity/Ranger (Attribute).
+- Passiv, spürbar: **Eagle Eye** (stärkerer Zoom beim Zielen), **Bee Sting** (gespannter Bogen in der Luft bremst den Fall, jeder
+  Schuss gibt Schub, 10 Ausdauer/s), **Multi Shot** (20 % Chance, dass ein normaler Schuss zum Pfeilschwarm wird; verbraucht Pfeile),
+  Multi Shot Spread (+25 % Chance auf einen Pfeil mehr), Multi Shot Trigger (auch Spezialpfeile lösen ihn aus), Ricochet/Chain
+  Reaction/Shell Shock (Explosivpfeile: mehr Schaden, Zweitexplosion, Betäubung), Silent Stride (schneller schleichen).
+- Aktiv: **Bow Specialization** schaltet die Bogen-Spezialfähigkeit frei (Update 8 „Forging the Path“): normale Treffer füllen eine
+  **Focus-Leiste** neben der Aktionsleiste; voll → eine Taste löst die Spezialfähigkeit der Waffenart aus. Name/Wirkung beim Bogen in
+  den Quellen nicht beschrieben.
+
+**Was Enshrouded anders macht als unser Vorschlag:** Mehrfachschuss ist dort **Zufall bei jedem Schuss** (kein Wählen, keine
+Abklingzeit), nur eine aktive Fähigkeit (Focus), der Rest reine Zahlen-Boni. Keine Zeitlupe, kein Pfeilregen als Skill, keine
+Feuerpfeile (stattdessen Explosiv), Gift nur als Pfeilvariante, nicht als Fertigkeit.
+
+**Für Ash mitnehmen:** (1) Pfeilart-Wechsel nur mit gezogenem Bogen – bestätigt unser Tasten-Muster. (2) „Bee Sting“ als Vorbild
+für Sprungschuss (Fall bremsen statt Zeitlupe, kostet Ausdauer – passt zum Ausdauer-Kapitel). (3) Betäubungspfeil als mögliche
+sechste Pfeilart (Harz + Knochen?), später. (4) Schwachstellen-Bonus über Kopf hinaus (Herz) ist eine Zahl in `BP_AshPfeil`, kein
+Skill. (5) Focus-Leiste nicht übernehmen: unser Fokus kommt vom vollen Spannen, nicht vom Treffersammeln.
+
 ## 4. Kampfgefühl in Ash („nicht flüssig, Feeling fehlt“, S7even 12.10.)
 
 Ash hat heute: Kombos über ESRPG-Weiter-Fenster (`BP_NotifyState_ContinueAttack`), Wehrlos +

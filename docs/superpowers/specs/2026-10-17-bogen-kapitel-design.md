@@ -158,6 +158,12 @@ Erfahrung gibt jeder Treffer, Kopftreffer doppelt. **Passiv** = wirkt von selbst
 | 10 | Weitschuss | passiv | Pfeile fallen später (`DelayBeforeGravity` 0,3 s), Reichweite +25 % | Archery `DelayBeforeGravity` |
 
 Für den Slice reichen Stufen 2–7 (sechs Vorteile, davon zwei aktiv). Durchschuss, Jägerblick und Weitschuss sind Reserve für später.
+
+Abgleich Enshrouded (18.10., `reference/fremde-spiele-analyse.md` §3.5): dort ist Mehrfachschuss ein Zufall je Schuss (20 %), nicht wählbar;
+„Bee Sting“ (gespannter Bogen bremst den Fall, Schuss gibt Schub, kostet Ausdauer) wäre eine Alternative zu Sprungschuss Stufe 5;
+Pfeilart-Wechsel nur mit gezogenem Bogen bestätigt unser Tasten-Muster. Varianten für Stufe 4/5, S7even wählt:
+Mehrfachschuss **wählbar mit Abklingzeit** (Vorschlag) oder **Zufall je Schuss ohne Taste** (Enshrouded); Sprungschuss als
+**Zeitlupe/Fokus** (Vorschlag) oder **Fall bremsen + Schub gegen Ausdauer** (Enshrouded).
 Nicht vorgesehen: Zielhilfe (nur Gamepad), Schadenszahlen, Flugbahn-Vorschau (abgewählt oben).
 - **Feuerpfeil:** Rezept Pfeil + **Harz** (neu, fällt beim Fällen von Fichte/Kiefer mit Chance). Brand-Schaden über Zeit (ESRPG-Status),
   zündet Lagerfeuer und Fackeln an.
