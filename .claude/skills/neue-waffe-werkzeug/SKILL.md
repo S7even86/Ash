@@ -25,6 +25,8 @@ Waffen-Themen (z. B. Schwert-Klang) erst im Kapitel der Waffe, nicht vorziehen.
 9. Angriffs-Zeilen in `DT_AshAnimations_Player`: A1–A3, `_Run`, `_ExecVorn`, `_ExecHinten`, `_Schleich`. Bei Bedarf eine eigene Kopie `…_Seq_<Waffe>_MH`. Die Originale im Vendor-Ordner nie bearbeiten.
 10. Marken übertragen (`marken`: TraceDamage, ContinueAttack, Zustände). Kombo-Muster siehe Gedächtnis `kombo-system`.
 11. **Nur Werkzeuge**: eigene Ernte-Animation (Holz, Stein/Erz …), Klick = Hieb beim Loslassen, Halten = Schleife, Ziel tief/hoch je nach Blick.
+11a. **Sockel anpassen, nachdem die Animationen stehen** (S7even 18.10.): zuerst der **Halte-Sockel** an der Hand (ein Sockel je Waffenart, der Versatz steckt im Sockel, das Gegenstands-BP-Bauteil `AshMesh` steht auf 0 – dann zeigt *Add Preview Asset* am Sockel genau das Spiel; Muster `Tools/bogen_griff.py`), danach der **Rücken- bzw. Hüft-Halter**. S7even richtet aus. Das Fenster immer mit der passenden Animation öffnen, Vorschau-Modell `SKM_MH_Ash_M_BodyMesh`. Zum Prüfen im Spiel eine Haltung festhalten (Muster `Tools/bogen_vorschau.py`).
+11b. **Danach die Animationen noch einmal verfeinern**: Übergänge, Haltung mit den neuen Sockeln, Arme und Hände (Prüfteile `uebergaenge_*` aus `check_bogen.py` als Muster).
 
 ## D. Kampf-Schritte (Vorlage: waffenloser Kampf, Plan `2026-10-14-unbewaffneter-kampf.md`)
 12. Leichte Kombo: Zeilen, Puffer, Abbruch-Punkt, Tempo.

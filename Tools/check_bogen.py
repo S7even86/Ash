@@ -13,7 +13,7 @@
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
 #   vorschau (1 Spieler, 18.10.): Tools/bogen_vorschau.py zielen/spannen/aus hält die Haltung zum Einstellen
-#   griff (1 Spieler, 18.10.): Bogen hängt an AshGriff_Bogen, Griffpunkt im Sockel, verschobener Sockel wirkt live
+#   griff (1 Spieler, 18.10.): Bogen hängt an AshGriff_Bogen, Nullpunkt des Bogens im Sockel, verschobener Sockel wirkt live
 #   drall_bild (Bilder 18.10.): Stellknopf Unterarm-Drall 0/60/100/140°, zielend und gespannt (Ash/Saved/BogenRig/Bild_Drall_*)
 #   arm_vergleich (Messhilfe 18.10.): Bilder Armtest_normal / _ohne_kleidung in Ash/Saved/BogenRig
 #   schlag_kombo_ziel (1 Spieler, 18.10.): ganze Bogen-Kombo + Ende ohne Zughaltung (Zughand nie am Gesicht)
@@ -2851,8 +2851,8 @@ if PART == "drall_bild":
         t += 0.7
     STEPS += [(t, links(True)), (t + 0.4, rechts(True)), (t + 0.8, None)]
 
-# S7even 18.10.: ein Hand-Sockel AshGriff_Bogen für alle Bögen (Tools/bogen_griff.py) – hängt der Bogen dort, sitzt sein Griffpunkt
-# im Sockel, und wirkt ein verschobener Sockel sofort im laufenden Spiel (zum Einstellen)?
+# S7even 18.10.: ein Hand-Sockel AshGriff_Bogen für alle Bögen (Tools/bogen_griff.py) – hängt der Bogen dort, sitzt der Nullpunkt
+# des Bogen-Modells im Sockel (Versatz steckt im Sockel), und wirkt ein verschobener Sockel sofort im laufenden Spiel?
 def griff_pruefen(label):
     def fn():
         p = pawn()
@@ -2863,14 +2863,14 @@ def griff_pruefen(label):
             return
         sock = str(it.get_attach_parent_socket_name())
         am = next(c for c in it.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "AshMesh")
-        griff = am.get_socket_transform("Griff", unreal.RelativeTransformSpace.RTS_WORLD).translation
+        griff = am.get_world_location()   # 18.10.: der Versatz steckt im Hand-Sockel, Nullpunkt des Bogens = Sockel
         hand = m.get_socket_transform("AshGriff_Bogen", unreal.RelativeTransformSpace.RTS_WORLD).translation
         st.setdefault("griff", {})[label] = (griff, hand)
-        print(f"{TAG} Griff {label}: Bogen {it.get_class().get_name()} hängt an {sock}, Griffpunkt–Hand-Sockel {(griff - hand).length():.2f} cm")
+        print(f"{TAG} Griff {label}: Bogen {it.get_class().get_name()} hängt an {sock}, Nullpunkt–Hand-Sockel {(griff - hand).length():.2f} cm")
         if sock != "AshGriff_Bogen":
             err(f"Griff {label}: Bogen hängt an {sock} statt AshGriff_Bogen")
         if (griff - hand).length() > 0.5:
-            err(f"Griff {label}: Griffpunkt {(griff - hand).length():.1f} cm neben dem Hand-Sockel")
+            err(f"Griff {label}: Nullpunkt des Bogens {(griff - hand).length():.1f} cm neben dem Hand-Sockel")
     return fn
 
 
