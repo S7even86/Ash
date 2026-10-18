@@ -7,7 +7,7 @@ S7even geht jeden Bogen, den Köcher und jede Haupt-Animation einzeln im Animati
 - **Animation öffnen:** Content Browser → Ordner `Ash/Characters/Animations/Bewegung/MH/Archer/` (Sprint, Schläge: `…/MH/Bogen/`, Leerlauf ohne Waffe: `…/Animations/Retargeted/`) → Doppelklick.
 - **Bogen anhängen:** links im **Skeleton Tree** oben ins Suchfeld den Sockel-Namen tippen → Rechtsklick auf den Sockel → **Add Preview Asset** → im Suchfeld den Modell-Namen tippen → anklicken.
 - **Bogen abnehmen:** der angehängte Bogen steht als Zeile unter dem Sockel → anklicken → **Entf**-Taste (oder Rechtsklick → Remove).
-- **Sockel bewegen:** Sockel anklicken, im Bild **W** = verschieben, **E** = drehen. **Strg+S** speichert den Körper.
+- **Sockel bewegen:** Sockel anklicken, im Bild **W** = verschieben, **E** = drehen. Achtung: **Strg+S im Animationsfenster speichert nur die Animation**, nicht den Körper mit den Sockeln – dafür *File → Save All* (Strg+Umschalt+S) oder Claude Bescheid geben.
 - **Zeitleiste:** unten, mit der Maus ziehen oder Pause und Zahl eintippen.
 
 **Wichtige Regeln**
@@ -44,6 +44,8 @@ Sockel: **`AshHalter_Ruecken_Bow_<Bogen>`** (je Bogen, Startlage für alle = bis
 | B2 | Grundbogen **`SM_xiwkeab_tier_1`** | an `AshHalter_Ruecken_Bow_Wood` hängen | wie B1 (Größe egal) |
 | B3 | Langbogen **`SM_AshLongbow`** | an `AshHalter_Ruecken_Bow_Long` hängen | wie B1 (ist länger: Enden nicht im Boden, nicht durch den Kopf) |
 | B4 | Legendärer Bogen **`SM_AshLegendBow`** | an `AshHalter_Ruecken_Bow_Legend` hängen | wie B1 |
+
+**18.10. abends:** Block B fertig – Köcher und vier Bögen von S7even eingestellt, `ruecken_bogen` grün.
 
 ## Block C – Ziehen und Wegstecken (sichtbar / ausgeblendet)
 
