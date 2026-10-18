@@ -26,6 +26,7 @@
 #             AshKoecherPfeile an BP_AshPlayerCharacter, PfeilModelle (Drop-Modell je Pfeilart aus DT_Items) + KoecherLagen in AC_AshBogen
 #   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
 #   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
+#   archer_umrechnen / archer_pruefen  Archer Animset Pro -> MetaHuman (IK_UE4Mannequin_Archer, RTG_Archer_To_MH, MH/Archer/*_MH) und Prüfung
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
 #   zeilen    Zeilen Ash_Bogen_* in DT_AshAnimations_Player (Vorlage Charge_Start_Bow / Charge_Release_Bow, Kanal UpperBody)
@@ -939,6 +940,123 @@ if PART == "ellbogen_knoten":
     cdo.set_editor_property("AshEllbogenRot", unreal.MathLibrary.rotator_from_axis_and_angle(unreal.Vector(*ELLBOGEN_ACHSE), ELLBOGEN_GRAD))
     abp.modify()
     print(TAG, "ellbogen_knoten", k.get_name(), cdo.get_editor_property("AshEllbogenRot"), eal.save_loaded_asset(abp, only_if_is_dirty=False))
+
+# ---- Archer Animset Pro (Entwurf docs/superpowers/specs/2026-10-18-bogen-archer-bewegung-design.md, Plan Aufgabe 1)
+ARCHER_V = "/Game/Vendor/ArcherAnimsetPro/Animations"
+ARCHER_MH = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer"
+ARCHER_MESH = "/Game/Vendor/ArcherAnimsetPro/Meshes/UE4_Mannequin/Mesh/SK_Mannequin"
+# mit Wurzelweg (der Weg zählt): Drehen, Ausweichen, Treffer, Tod, Sprung – alles andere als In-Place-Fassung
+ARCHER_WURZEL = re.compile(r"^(Rotate_|Walk_Rotate|Walk_Turn|Crouch_Turn|Crouch_Trun|Dodge_|Heavy_Hit|Hit_|Crouch_Hit|Death|Crouch_Death|Jump|Crouch_Jump|Landing|Falling)")
+
+
+def archer_liste():
+    """Quell-Pfade (ohne .Objekt): je Animation In-Place oder Root Motion, dazu die 36 Blickrichtungs-Posen"""
+    out = []
+    for a in sorted(eal.list_assets(f"{ARCHER_V}/InPlace", False, False)):
+        n = a.split("/")[-1].split(".")[0]
+        suf = n[len("Bow_InPlace_"):]
+        out.append(f"{ARCHER_V}/RootMotion/Bow_{suf}" if ARCHER_WURZEL.match(suf) else f"{ARCHER_V}/InPlace/{n}")
+    out += sorted(a.split(".")[0] for a in eal.list_assets(f"{ARCHER_V}/AimOffset", False, False))
+    return out
+
+
+if PART == "archer_umrechnen":
+    # IK-Rig + Umrechner wie Tools/retarget_combat_anims.py (UE4-Mannequin -> MetaHuman, bewährt bei RTG_CCA_To_MH)
+    AN = "/Game/Ash/Characters/Animations"
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    SRC, TGT = unreal.RetargetSourceOrTarget.SOURCE, unreal.RetargetSourceOrTarget.TARGET
+    mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    ik_mh = unreal.load_asset("/MetaHumanCharacter/Animation/Retargeting/IK_MH_IKRig")
+    src_mesh = unreal.load_asset(ARCHER_MESH)
+    if not src_mesh:
+        fail(f"{ARCHER_MESH} fehlt")
+    ik = unreal.load_asset(f"{AN}/IK_UE4Mannequin_Archer") or at.create_asset("IK_UE4Mannequin_Archer", AN, unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
+    ikc = unreal.IKRigController.get_controller(ik)
+    ikc.set_skeletal_mesh(src_mesh)
+    ikc.apply_auto_generated_retarget_definition()
+    while ikc.get_num_solvers():
+        ikc.remove_solver(0)
+    ikc.apply_auto_fbik()
+    for side in ("Left", "Right"):
+        ikc.set_retarget_chain_end_bone(f"{side}Leg", f"ball_{side[0].lower()}")
+        ikc.remove_retarget_chain(f"{side}Foot")
+    ik.modify()
+    eal.save_loaded_asset(ik, only_if_is_dirty=False)
+    rtg = unreal.load_asset(f"{AN}/RTG_Archer_To_MH") or at.create_asset("RTG_Archer_To_MH", AN, unreal.IKRetargeter, unreal.IKRetargetFactory())
+    rc = unreal.IKRetargeterController.get_controller(rtg)
+    rc.set_ik_rig(SRC, ik)
+    rc.set_ik_rig(TGT, ik_mh)
+    rc.set_preview_mesh(SRC, src_mesh)
+    rc.set_preview_mesh(TGT, mh_mesh)
+    if rc.get_num_retarget_ops() == 0:
+        rc.add_default_ops()
+    rc.assign_ik_rig_to_all_ops(SRC, ik)
+    rc.assign_ik_rig_to_all_ops(TGT, ik_mh)
+    root_op = rc.get_op_controller(rc.get_index_of_op_by_name("Root Motion"))
+    root_op.set_source_root_bone("root")
+    root_op.set_target_root_bone("root")
+    root_op.set_target_pelvis_bone("pelvis")
+    rc.auto_map_chains(unreal.AutoMapChainType.FUZZY, True)
+    for c in unreal.IKRigController.get_controller(ik_mh).get_retarget_chains():
+        t = str(c.get_editor_property("chain_name"))
+        if t == "Root" or t.endswith("Metacarpal"):
+            rc.set_source_chain("None", t)
+    try:
+        rc.auto_align_all_bones(TGT)
+    except Exception as e:
+        print(TAG, "Ausrichtung übersprungen:", e)
+    rtg.modify()
+    eal.save_loaded_asset(rtg, only_if_is_dirty=False)
+    liste = archer_liste()
+    todo = [eal.find_asset_data(q) for q in liste if not eal.does_asset_exist(f"{ARCHER_MH}/{q.split('/')[-1]}_MH")]
+    print(TAG, "archer_umrechnen: Liste", len(liste), "neu", len(todo))
+    for k in range(0, len(todo), 40):   # in Häppchen (Speicher)
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(todo[k:k + 40], src_mesh, mh_mesh, rtg, "", "", "", "_MH", ARCHER_MH, False, False, True)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+        unreal.SystemLibrary.collect_garbage()
+    doppelt = [q for q in liste if eal.does_asset_exist(f"{ARCHER_MH}/{q.split('/')[-1]}_MH1") or eal.does_asset_exist(f"{ARCHER_MH}/{q.split('/')[-1]}_MH_1")]
+    print(TAG, "archer_umrechnen fertig", sum(eal.does_asset_exist(f"{ARCHER_MH}/{q.split('/')[-1]}_MH") for q in liste), "von", len(liste), "Doppel", doppelt[:5])
+
+if PART == "archer_pruefen":
+    # Aufgabe 1 Prüfung: alle da, keine _MH1-Kopien, Ellbogen/Knie wie im Original, Fuß-Tempo plausibel
+    import math
+    liste = archer_liste()
+    fehlt = [q.split("/")[-1] for q in liste if not eal.does_asset_exist(f"{ARCHER_MH}/{q.split('/')[-1]}_MH")]
+    doppelt = [q.split("/")[-1] for q in liste if eal.does_asset_exist(f"{ARCHER_MH}/{q.split('/')[-1]}_MH1")]
+    fehler = []
+    if fehlt:
+        fehler.append(f"{len(fehlt)} von {len(liste)} fehlen (z. B. {fehlt[:3]})")
+    if doppelt:
+        fehler.append(f"Doppel-Kopien _MH1: {doppelt[:3]}")
+
+    def winkel(seq, a, b, c, t):
+        pa, pb, pc = (_cs(seq, x, t) for x in (a, b, c))
+        u, v = (pa - pb).normal(), (pc - pb).normal()
+        return math.degrees(math.acos(max(-1.0, min(1.0, u.dot(v)))))
+    abw = []
+    for n in ("InPlace/Bow_InPlace_Idle_01", "InPlace/Bow_InPlace_Walk_Fwd", "InPlace/Bow_InPlace_Run_Fwd", "InPlace/Bow_InPlace_Idle_Aim_01",
+              "InPlace/Bow_InPlace_Crouch_Fwd_Aim", "RootMotion/Bow_Dodge_B_01"):
+        q = unreal.load_asset(f"{ARCHER_V}/{n}")
+        z = unreal.load_asset(f"{ARCHER_MH}/{n.split('/')[-1]}_MH")
+        if not q or not z:
+            continue
+        L = AL.get_sequence_length(q)
+        for t in (0.0, 0.5 * L):
+            for sd in "lr":
+                for kette in (("upperarm", "lowerarm", "hand"), ("thigh", "calf", "foot")):
+                    a = [f"{x}_{sd}" for x in kette]
+                    d = abs(winkel(q, *a, t) - winkel(z, *a, t))
+                    abw.append((round(d, 1), n.split("/")[-1], kette[1], sd, round(t, 2)))
+    abw.sort(reverse=True)
+    if abw and abw[0][0] > 10.0:
+        fehler.append(f"Gelenkwinkel weichen ab: {abw[:3]}")
+    tempo = {n: round(fuss_tempo(unreal.load_asset(f"{ARCHER_MH}/Bow_InPlace_{n}_MH")))
+             for n in ("Walk_Fwd", "Run_Fwd", "Crouch_Fwd") if eal.does_asset_exist(f"{ARCHER_MH}/Bow_InPlace_{n}_MH")}
+    for n, (lo, hi) in (("Walk_Fwd", (110, 230)), ("Run_Fwd", (260, 480)), ("Crouch_Fwd", (100, 210))):
+        if n in tempo and not (lo <= tempo[n] <= hi):
+            fehler.append(f"Fuß-Tempo {n} {tempo[n]} außerhalb {lo}–{hi}")
+    print(TAG, "archer_pruefen: Liste", len(liste), "fehlt", len(fehlt), "größte Winkel-Abweichungen", abw[:4], "Fuß-Tempo MH", tempo)
+    print(TAG, "archer_pruefen", "FAILED " + " | ".join(fehler) if fehler else "PASSED")
 
 if PART == "kopien":
     AL = unreal.AnimationLibrary
