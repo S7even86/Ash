@@ -332,7 +332,7 @@ HONEST = {   # Fix-Runde 1: nichts versprechen, was noch nicht wirkt
     "set_hints_help": ("Wird gespeichert; die Tastenhinweise lesen die Einstellung ab Paket 14.", "Saved; key hints read this setting from package 14."),
     "set_dmgnum_help": ("Schwebende Zahlen bei Treffern. Wird gespeichert; wirkt ab Paket 14.", "Floating numbers on hits. Saved; takes effect from package 14."),
     "set_autosave_help": ("Nur der Host speichert. Wird gespeichert; die Zeitsteuerung kommt mit Paket 8.", "Only the host saves. Saved; timed saving arrives with package 8."),
-    "set_lang_help": ("Deutsch. Weitere Sprachen folgen später.", "German. More languages later."),
+    "set_lang_help": ("Deutsch oder Englisch. Wirkt im Spiel sofort; offene Fenster wechseln beim nächsten Öffnen.", "German or English. Applies in game at once; open windows switch the next time they open."),
     "set_weatherfx_help": ("Niedrig halbiert die Regentropfen in der Luft. Wird gespeichert; wirkt ab dem Wetter-Umbau.", "Low halves the rain drops. Saved; takes effect with the weather rework."),
     "set_drops_help": ("Regentropfen auf der Kamera. Wird gespeichert; wirkt ab dem Wetter-Umbau.", "Rain drops on the camera. Saved; takes effect with the weather rework."),
     "set_fovfp_help": ("Wie weit die Ich-Sicht reicht (70 bis 110 Grad). Wirkt sofort.", "How wide the first-person view is (70 to 110 degrees). Applies at once."),

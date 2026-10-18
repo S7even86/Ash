@@ -395,7 +395,7 @@ const SET = {
   set_subtitles: { opts: ["opt_off", "opt_on"], def: 1, field: "AshSubtitles", kind: "bool" },
   set_hints: { opts: ["opt_off", "opt_on"], def: 1, field: "AshHints", kind: "bool" },
   set_autosave: { vals: [0, 5, 10, 20], def: 10, field: "AshAutosaveMin", kind: "int" },
-  set_lang: { opts: ["opt_de"], def: 0, field: "AshLanguage", kind: "lang" },   // weitere Sprachen später (kein Localization-Target)
+  set_lang: { opts: ["opt_de", "opt_en"], def: 0, field: "AshLanguage", kind: "lang" },   // 19.10.: Lokalisierungs-Ziel Game (Tools/sprache)
   set_lumen: { opts: ["opt_off", "opt_on"], def: 1 },
   set_weatherfx: { opts: ["opt_low", "opt_high"], def: 1, field: "AshWeatherFx", kind: "int" },
   set_drops: { opts: ["opt_off", "opt_on"], def: 1, field: "AshScreenDrops", kind: "bool" },
@@ -1387,7 +1387,7 @@ bel.add_function_override(bp, "AddLoadingScreen")
       (return)`;
     if (d.kind === "bool") return `(Class|BPAshSettingsSave|Set${d.field} (> Value 0.5) s)`;
     if (d.kind === "int") return `(Class|BPAshSettingsSave|Set${d.field} n s)`;
-    if (d.kind === "lang") return `(Class|BPAshSettingsSave|Set${d.field} "de" s)`;
+    if (d.kind === "lang") return `(Class|BPAshSettingsSave|Set${d.field} (select (== n 1) "en" "de") s)`;
     return `(Class|BPAshSettingsSave|Set${d.field} Value s)`;
   })}
   (SaveGame|SaveGameToSlot s "AshSettings")
@@ -1400,6 +1400,12 @@ bel.add_function_override(bp, "AddLoadingScreen")
   ; Render-Auflösung (19.10.): Stufe -> r.ScreenPercentage, je Rechner
   (bind rs ${SAVEGET("AshRenderScale")})
   (Development|ExecuteConsoleCommand :Command ${RENDER_PCT.slice(1).reduceRight((acc, p, i) => `(select (== rs ${i + 1}) "r.ScreenPercentage ${p}" ${acc})`, `"r.ScreenPercentage ${RENDER_PCT[0]}"`)})
+  ; Sprache (19.10.): nur im Spiel selbst (gepackt oder -game). Im Editor-Play würde SetCurrentCulture auch die Editor-Oberfläche
+  ; umstellen – die muss Englisch bleiben (Blueprint-DSL). Vorschau dort: Editor-Einstellung „Preview Game Language“.
+  ; ponytail: Erkennung über die Befehlszeile (.uproject ohne -game = Editor); C++-Prüfung auf GIsEditor, falls das je nicht reicht
+  (bind cl (Utilities|Platform|GetCommandLine))
+  (if (or (not (Utilities|String|Contains :SearchIn cl :Substring ".uproject")) (Utilities|String|Contains :SearchIn cl :Substring "-game"))
+    (Utilities|Internationalization|SetCurrentCulture :Culture ${SAVEGET("AshLanguage")} :SaveToConfig false))
   (bind pawn (Game|GetPlayerPawn 0))
   (if ${VALID("pawn")}
     (bind cm (Utilities|Casting|CastToAC_AshCameraMode :Object (Actor|GetComponentbyClass :self pawn :ComponentClass "/Game/Ash/Systems/Camera/AC_AshCameraMode.AC_AshCameraMode_C"))

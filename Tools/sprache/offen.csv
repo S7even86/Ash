@@ -1,0 +1,489 @@
+quelle,en,de,ort
+Kasten mit ESRPG-Rahmen,fehlt,,/Game/Ash/UI/Windows/WBP_AshStyleProbe.WBP_AshStyleProbe_C:WidgetTree.FrameText.Text
+"Fließtext mit Umlauten: Größe, Übung (19 px)",fehlt,,/Game/Ash/UI/Windows/WBP_AshStyleProbe.WBP_AshStyleProbe_C:WidgetTree.Txt19.Text
+Überschrift (28 px),fehlt,,/Game/Ash/UI/Windows/WBP_AshStyleProbe.WBP_AshStyleProbe_C:WidgetTree.Txt28.Text
+Add Bone Dust blueprint to mortar crafting list.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddBlueprint_BoneDust.Default__BP_Ability_AddBlueprint_BoneDust_C.AbilityText
+Add Bone Mechanism blueprint to workbench crafting list.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddBlueprint_BoneMechanism.Default__BP_Ability_AddBlueprint_BoneMechanism_C.AbilityText
+Add Starfish Necklace blueprint to workbench crafting list.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddBlueprint_StarfishNecklace.Default__BP_Ability_AddBlueprint_StarfishNecklace_C.AbilityText
+Check that {ClassName} class has the {Tag} sub behavior tree!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Base.BP_Character_Base_C:InjectSubBehaviorTree [Script Bytecode]
+Building Object: Is not Valid.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.BP_BuildingComponent_C:GetDebugInformation [Script Bytecode]
+Target Actor: Is not Valid.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.BP_BuildingComponent_C:GetDebugInformation [Script Bytecode]
+"Building Component Debug
+
+Building Mode: {BuildingMode}
+
+Trace To Mouse Mode: {TraceToMouseMode}
+Top Down View Mode: {TopDownViewMode}
+Near Snapping Mode: {NearSnappingMode}
+Auto Start Build Mode: {AutoStartBuildMode}
+Grid Mode: {GridMode}
+Props Grid Mode: {PropsGridMode}
+Displayed Floor: {DisplayedFloor}",,fehlt,/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.BP_BuildingComponent_C:GetDebugInformation [Script Bytecode]
+Island... this is our home for now. A kind of pause before the big journey. Your journey…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"You've had some rest, now take time to meet the locals. There's no rush.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I don't have any new tasks for you right now.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Actually... (thoughtfully) Yes, there is something you can help me with.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"My pet shark has a “Fish Holiday” coming up, and I'd like to give her a starfish necklace as a gift.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"I think it takes ten... (thinking) No, twelve starfish! But you'll need a special research table to craft the necklace blueprint.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Here, take a copy of the blueprint. Keep it safe.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"You can choose your reward: a stylish pirate hat that might suit you, or some gold ingots.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"But first, complete my request. We'll discuss the reward after.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Let's have a look at it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Hmm... (evaluating) Not bad. And the size looks just right.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Thank you! (joyfully) It's the perfect gift for my shark.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+As we agreed - a pirate hat or gold ingots. Your choice.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"That's it for now. (calmly) Come back later, I may have something new for you.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Dungeons? Why are you asking about those?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Greg? That fellow? Ha!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Yes... (cryptically) I sent a courier to the dungeons not long ago. Didn't get his name. He should return soon.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+You're... alive... (coldly) You newcomers often look the same.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+This island hides many secrets.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+And it’s not time you knew its secrets.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Hmm... Through the entrance... (slightly amused) Seems obvious enough.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+On the island.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"(Calmly) You're not ready for the dungeons yet. In time, perhaps.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Go take a walk. Explore the jungle. There's still time.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+But wait... I might have a small task for you.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Maybe you'll be helpful again.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Before your friend - Morgan, I think you called him - another newcomer arrived on the island... a lucky one.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Before he vanished, I noticed something missing: a small red pepper pouch and a stone plate.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I'm not worried about the pepper. But the plate... it's very important to me.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"If you bring it back, we'll... (cryptically) talk more about your friend - and the dungeon.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I saw you arrive with the tide.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+You're lucky to be alive. Few make it to shore and survive.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"But now you're here. So - make yourself at home and tell me... who you are, and what brought you here.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+No matter. You're already here now.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Ha! (dry chuckle) It doesn't matter who you were or what you did before.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+What matters now is proving yourself - and maybe earning some gold coins.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+You don't look like a local. That's good - the others won't be suspicious. I could use your help.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"I can't leave the pier - I need to keep an eye on my goods... (careful) Too many shady types around. But the one that concerns me most... (sighs) is that person over there in bright pants, sitting by the fire.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Go speak to that person. See what they want.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I can't leave the pier - I have to watch over my goods... (wary) Too many suspicious folk here. But that one over there... (sighs) the one in colorful pants by the fire - that's the main concern.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Go speak with them. Find out what they want.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+You're not from here. That works in your favor - the locals won't suspect you. I need help.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Just remember - you're an outsider. My word could shape your future here.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Don't waste this chance to prove yourself - and maybe earn some gold.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+All right. And don't forget the case!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Huh? Yeah... tell me what you know.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Go talk to them. Find out their plans and why they're always by the fire.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Aha! So they're still bothering that person.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Good. Let them stay by the fire - that's where they're safe.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Strange... and I still think there's something they're not telling me. We should stay alert.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+About your reward. Here's the gold.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Hmm... (thoughtfully) So, if you cover any losses I might face when the disappearances are discovered, then we can make a deal.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"No. As long as I'm here, everything stays in place.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Please, don't touch anything here, or you might regret it.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Where am I? What is this island?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Is there anything else I can do for you?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I'm here about the task…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Okay, I'll help you.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+And the reward?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I crafted the necklace.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+What about the reward?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I'll take the new hat.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Gold ingots, of course!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+What do you know about dungeons?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Greg says you sent Morgan there earlier.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I need to find him.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I'm just curious about the island.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+How do I get into the dungeons?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Where is the entrance to the dungeons?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I'll try to find that plate.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"Hey, you!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Here? (confused) Are you waiting for something?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Me... I'm just a sailor. My name is…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+What's on your mind?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"All right, I'll help you.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I can't help with that.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+All the best!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+About the person by the campfire…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+I learned more about the stranger by the campfire.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Remind me what I have to do.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+"It's simple. His name is Greg. He's staying near the fire to avoid... rats, strange as that sounds.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+He says they're afraid of fire and don't go near it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+That's all I have.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Are you selling anything?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Show me your goods.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
+Other than what I told you? No.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"I'm pretty sure I saw strange shadows near the end of the jungle, behind the fence, three days ago.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Since then, I've been sleeping with one eye open.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Whoa! (surprised) Who was that?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Are you sure about this? Umm... (thoughtful),,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+We should leave this strange island as soon as possible. I don't want any more undead showing up here! (concerned),,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Where-where... oh, the dungeons, of course! That merchant at the pier sends every newcomer there.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"I still don't know why. His couriers usually don't talk, or they just avoid my questions.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+You're different from them. I guess that means something.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+The merchant knows where they go! All his couriers disappear after heading south on the island.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Try asking the merchant about it. He knows a lot about this place.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Right... countless newcomers. You arrive every few days with the tide.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Yeah... (thoughtfully) I remember that one. But I can't tell you what was in the bag.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"He was going toward the south side of the island, through the jungle.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+You want the stone plate? I found it in the jungle recently.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Help me out and I'll give it to you.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+You'll probably need to decipher the text on the front somehow.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"A research table would help. The problem is, you can't find one on the island.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+So your only option is to build it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+On the south side I saw a strange pedestal near a circular structure buried in sand.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"You'll likely find answers there, but you'll need a shovel.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Bone Dust? (surprised) It's a powder made from bones with certain ingredients.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Sure! I'll write the recipe…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Here you go. Study it so you get it right.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Ugh! I don't know where they all hide. You deal with one, and soon they're back again.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Wait a second. I know you. You were on the north beach a couple of days ago.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+But how did you get out of the dungeons?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"That's right, it's you! What's your name... oh, yeah, Morgan!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Hey, whatever your name is! (annoyed) Every few days, survivors show up here after the tide on this island.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"You remember one, then more arrive.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Ha! You're not the first to tell me that.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Listen, be careful. This island isn't what it seems.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Don't trust anyone too quickly, especially that merchant on the pier. Something feels off. (wary)",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"You don't want to tell me? All right, then.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Greg... (thoughtfully) I guess... I can't recall exactly. It was too long ago.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I'm not a spirit like you. I've just been on this island for too long.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Hurry up. Time is like sand! You don't notice it now... but soon you'll be brushing it off your sleeves. (laughs),,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"I'm staying right here! If it weren't for those dawn rats, I might've left already.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"I mean that ratlike bunch from wrecked ships. They act at home here, raiding any food they find and nipping at people.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Good thing I found this campfire. Rats are afraid of fire.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"The other day I looked away for a moment to check the trunk, and some of those pesky critters rushed me.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"One rat chewed a hole in my pants and the key fell out. Another grabbed it and ran to the far side of the island, through the jungle.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I don't even know how to get my things back from the trunk.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+It was a very important trunk key. My belongings are inside. I just need to take them out.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Without a partner, I can't do it. I'm wary of leaving the fire. These creatures...",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Well... I have no choice, so I accept your help. I don't have much time.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Okay, listen. There's an old tent on the other side of the island. I think it's one of the rats' nests.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Go there and look for my key among the junk the rats collect.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Great! (joyfully) I hope you handled those pesky critters?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+All right. (calmer) Now go open the trunk and bring me my things.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+So... (eager) you must have my purse and the bag with my stuff. Please give them to me.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I thought I'd be stuck by this campfire forever.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Here are some gold coins. I hope that's fair for your help.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"So please, go and bring my things!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+What do you want?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Absolutely! (walkabout) For now I've decided to rest a bit longer by the campfire.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Hey, do you have any extra bananas and fortified herbal drink?",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"I'm tired of meat and coconuts. There used to be banana palms here, but the merchant hired some survivors a couple of months ago, and they chopped down the trees.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+About a dozen fresh bananas and three bottles of fortified herbal drink.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I recently found a strange stone plate in the grass while running from rats.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"I couldn't figure out the writing on it, but I think it's valuable.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"All right, friend. Just don't put it off too long.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Otherwise I'll soon be going hungry and thirsty.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"And that's not a pleasant prospect, even now. (wryly)",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Uh... (doubtful) As you wish.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Come back if you change your mind.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Of course! (cheerfully) In case you forgot: twelve fresh bananas and three bottles of fortified herbal drink.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I'll give you this strange stone plate for your help.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Wow! (joyful) Fresh bananas! And you didn't forget the fortified herbal drink!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Where did you get all this?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Yeah, yeah... that's the plate.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Is there any interesting news?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I'm here about the task.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I figured out your shadows.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+They were hostile skeletons that attacked on sight.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+You mentioned Morgan. Where is he?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Were there other people here before me and Morgan?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Specifically, have you seen anyone with a bag of red pepper before?",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Hmm... so the plate should be somewhere in that part of the island…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+What do you want for it?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+About the stone plate... any idea how to use it?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+About the stone plate…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I studied it. It's a blueprint of a strange bone mechanism. I wonder what it's for.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"Okay, but I'll need Bone Dust to craft the mechanism. I don't know where to find it.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Any ideas about that?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Would you share the recipe for making it?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I don't recall that... Are you confusing me with someone else?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Morgan? Where is he? Morgan is my friend. My name is…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I plan to leave this island.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I don't have a definite goal.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Who are you?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+What are you doing here?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+What's wrong with rats?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Were you robbed by rats?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Can I help you with the rats?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I found your key.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I opened your trunk.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Here are your things.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I don't have it with me yet.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Are you heading somewhere?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+How much do you want?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+"All right, I'll find food for you.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I don't have time for that.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Is your offer for bananas and fortified herbal drink still available?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+I brought the food you asked for.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+It's a long story. What about payment?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Greg.ST_Dialogue_Greg
+Implement the GetComponentSaveID_BPI interface function in the {Class} class.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session.BP_GameSave_Session_C:InitActorComponents [Script Bytecode]
+"Configure unique save IDs for components in the {Class} class.
+The {ComponentClass} has wrong component save ID.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session.BP_GameSave_Session_C:InitActorComponents [Script Bytecode]
+Implement the SetSaveID_BPI interface function in the {Class} class.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session.BP_GameSave_Session_C:TryToSetSaveID [Script Bytecode]
+Implement the GetSaveID_BPI interface function in the {Class} class.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_SaveLibrary.BP_SaveLibrary_C:TryToGetSaveID [Script Bytecode]
+Issue in the LoadData_BPI interface function in the {Class} class or in some parent class.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_SaveLibrary.BP_SaveLibrary_C:TryToLoadData [Script Bytecode]
+Issue in the SaveData_BPI interface function in the {Class} class or in some parent class.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_SaveLibrary.BP_SaveLibrary_C:TryToSaveData [Script Bytecode]
+Actor {ActorName} has wrong SaveID.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Utilities/BP_SaveUtility.BP_SaveUtility_C:CheckUniqueSaveIDs [Script Bytecode]
+All save actors are initialized correctly!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Utilities/BP_SaveUtility.BP_SaveUtility_C:CheckUniqueSaveIDs [Script Bytecode]
+{Count} Save actors are initialized!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Utilities/BP_SaveUtility.BP_SaveUtility_C:InitUniqueSaveIDs [Script Bytecode]
+"WARNING! Use carefully. 
+This function reset save id for all save actors on the level!
+It can affect on level save data. 
+If you ready for concequences check the appropriated option.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Utilities/BP_SaveUtility.BP_SaveUtility_C:ResetUniqueSaveIDs [Script Bytecode]
+"Save IDs are reset! 
+{Count} Save actors are initialized!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Utilities/BP_SaveUtility.BP_SaveUtility_C:ResetUniqueSaveIDs [Script Bytecode]
+Target actor has wrong save ID!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Utilities/BP_SaveUtility.BP_SaveUtility_C:UpdateUniqueSaveID [Script Bytecode]
+"WARNING! Use carefully. 
+This function will update save of target actor!
+The target actor will not be able to load it's data on game load. 
+If you ready for concequences check the appropriated option.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Utilities/BP_SaveUtility.BP_SaveUtility_C:UpdateUniqueSaveID [Script Bytecode]
+The target actor get new save ID!,,fehlt,/Game/EasySurvivalRPG/Blueprints/Game/Utilities/BP_SaveUtility.BP_SaveUtility_C:UpdateUniqueSaveID [Script Bytecode]
+Item << {ID} >> does not found in data table!,,fehlt,/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C:ConstructionInit [Script Bytecode]
+"Unique save ID is not set!
+Select the Level Updater actor and click the init button.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Misc/QuestSystem/BP_LevelUpdater.BP_LevelUpdater_C:ExecuteUbergraph_BP_LevelUpdater [Script Bytecode]
+- Craft and place Campfire [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-0.ProgressTextFormat
+- Craft and place Workbench [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-22.ProgressTextFormat
+- Craft and place Bed [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-23.ProgressTextFormat
+- Craft and place Chest [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-24.ProgressTextFormat
+- Craft and place Furnace [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-28.ProgressTextFormat
+- Craft and place Mortar [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-31.ProgressTextFormat
+- Craft and place Alchemical Cauldron [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-32.ProgressTextFormat
+- Craft and place Totem [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-34.ProgressTextFormat
+- Craft and place Door [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-37.ProgressTextFormat
+- Craft and place Simple Door Lock [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-38.ProgressTextFormat
+- Craft and place Research Table [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_Building-39.ProgressTextFormat
+- Use Scroll of Knowledge [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ConsumeItem-6.ProgressTextFormat
+- Craft and equip Metal Jacket [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-102.ProgressTextFormat
+- Craft and equip Light Leather Pants [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-103.ProgressTextFormat
+- Craft and equip Light Leather Gloves [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-104.ProgressTextFormat
+- Craft and equip Light Leather Boots [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-105.ProgressTextFormat
+- Craft and collect Scroll of Knowledge [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-123.ProgressTextFormat
+- Craft and equip Wooden Hat [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-30.ProgressTextFormat
+- Craft and equip Rope Pants [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-32.ProgressTextFormat
+- Craft and equip Rope Gloves [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-33.ProgressTextFormat
+- Craft and equip Rope Shoes [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-34.ProgressTextFormat
+- Craft and equip any weapon [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-35.ProgressTextFormat
+- Craft and collect Campfire [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-79.ProgressTextFormat
+- Craft and collect Shredded Red Flowers [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-91.ProgressTextFormat
+- Craft and collect Shredded Blue Flowers [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-93.ProgressTextFormat
+- Craft and collect Red Drink [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-94.ProgressTextFormat
+- Craft and collect Blue Drink [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-95.ProgressTextFormat
+- Craft and collect Cloth [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-96.ProgressTextFormat
+- Craft and collect Iron Ingots [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-97.ProgressTextFormat
+- Craft and equip Metal Hat [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_ItemRequired-98.ProgressTextFormat
+- Find and kill Undeads [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_KillCharacter-0.ProgressTextFormat
+- Craft and equip Sharp Stone [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/BP_Quest_Training.BP_Quest_Training_C:NODE_AddBP_QuestTaskComponent_RequiredItem-2.ProgressTextFormat
+"Movement
+
+Press [W] to move forward
+Press [S] to move backward
+Press [A] to move to the left
+Press [D] to move to the right
+Press [SPACE] to jump
+Press and hold [LEFT SHIFT] for sprinting & fast swimming
+Press and hold [CTRL] to dive in
+
+Interactions
+
+Press [E] for interaction
+Press [LMB] for the main action
+Press [RMB] for the secondary action
+Press [1] for hotbar slot 1 / dialog reply 1
+Press [2] for hotbar slot 2 / dialog reply 2
+Press [3] for hotbar slot 3 / dialog reply 3
+Press [4] for hotbar slot 4 / dialog reply 4
+Press [5] for hotbar slot 5 / dialog reply 5
+Press [6] for hotbar slot 6 / dialog reply 6
+
+User interface
+
+Press [TAB] or [I] to toggle the HUD & inventory
+Press [J] to open the journal
+Press [M] to open the map",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes
+"Building plan
+
+Press and hold [RMB] to open the building menu
+Press [LMB] to build the object
+Scroll [MMB] to rotate the building object
+Press and scroll [LEFT SHIFT + MMB] to change the height of the building
+
+Mallet
+
+Press [LMB] to apply a hit (repair)
+Press and hold [RMB] (target) on a building object to open the building menu
+
+PLACEABLE STRUCTURES
+
+Press [LMB] to build the structure
+Scroll [MMB] to rotate the structure",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes
+"Hello and welcome!
+
+As you go through this demonstration you will get introduced to the different mechanics and features of this product.
+
+The demonstration is divided into two types - a demo of all product features and two full game levels - singleplayer and multiplayer. Passing the plot of the singleplayer level - the story of Captain Jess will introduce you to various characters. You will learn their fate, get into an interesting adventure and unravel the history of the mysterious island! In addition, you will build a cozy house, get acquainted with the character level system, dialog system and many other big and small, but very significant and elaborated mechanics. Don't forget to read the dialogs carefully and look in the journal, so that you don't miss anything interesting.
+
+This product is designed and fully optimized for multiplayer. But keep in mind that this little journey is prepared specifically for singleplayer.
+
+Enjoy!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes
+"Inventory
+
+Press [LMB] for the main action
+Press and hold [LMB] on an item to split all items between slots
+Press and hold [LMB + CTRL] on an item to drag one item between slots
+Press and hold [LMB + LEFT SHIFT] on the item(s) to transfer half of the item stack between slots
+Press [RMB + CTRL] on an item to drop it
+Press [RMB] for the secondary action",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes
+"Weapon Controls
+
+Press [LMB] to attack
+Press [RMB] to block or aim",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_InformationNotes.ST_InformationNotes
+"New adventures - unexplored and mysterious! What's in store for me?
+I should prepare and craft simple tools to improve my chances of survival.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+What adventures and dangers await me? I should craft simple clothing for protection. But I'll need to find the right resources first.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I've gathered the resources. Now I should craft the clothing and equip it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"Sometimes the best defense is a good offense. It's time to craft a wooden weapon-a simple club, a spear, or even a two-handed club.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I'm well fed, dressed, and armed. Now I need a small house. I'll need a building plan, a mallet, and plenty of wood.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+It's time to craft a wooden mallet and a building plan.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"A small house is a good start. Later, I can expand it or add new floors.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"To secure my house and the area around it, I should craft and place a wooden Totem. Next steps: a door and a simple door lock. That will protect my home from other survivors.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"Time to think about new items, new buildings, and a simple bed (respawn point). I should craft and place a workbench, a bed, and a simple chest to store my goods.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I need a furnace to progress. To craft it, I need clay. I'll craft a shovel and dig up clay from the ground.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"To craft the furnace, I'll need several resources: stone, flint, wood, and clay.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I've made a sharp, lightweight cobblestone tool that lets me gather wood, stone, and iron ore.
+Now I should collect resources and craft stone tools.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I've gathered the resources. Now I should craft a furnace and place it in my house.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+Now I need a mortar to work with various powders. I'll need a few resources to craft it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I've gathered the resources. Now I'll craft a mortar and place it in my house.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I could use metal tools. For that, I'll need to gather iron ore.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I've collected enough ore for metal tools. To get ingots, I'll smelt the ore in the furnace.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I'll use the workbench to craft metal tools-starting with a hatchet and a pickaxe.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"To progress, I need an alchemical cauldron. Before crafting it, I'll dig up sand with a shovel.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I can make glass from sand in the furnace.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I'll use the workbench to craft jars.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I have several jars. Time to find a well on the island and collect water.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"To craft stone tools, I need a bit of cloth and two sharp stones.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I'm close to crafting an alchemical cauldron. Just a few steps left: make a campfire and smelt a few ingots.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I've gathered the resources. Now I'll craft an alchemical cauldron and place it in my house.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I'll need potions soon. To craft them, I need red and blue flowers.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I should grind the collected flowers in the mortar.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+Now I need to brew red and blue drinks.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"Nearby, I noticed undead on the island. What are they doing here? To explore further, I'll need good protection-plenty of cloth and ingots.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I've gathered the resources. Now I should craft the outfit and equip it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+It's possible the undead carry ancient knowledge that I'll need to learn how to leave this mysterious island.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I've found ancient knowledge, but it's written in a strange language. To decipher it, I need to craft a research table-just a few resources to gather.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I've gathered the resources. Now I'll craft a research table and place it in my house.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"Stone tools are the best choice for survival, gathering resources, and building my home.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I should rewrite the decrypted information onto paper. For that, I need to craft knowledge scrolls.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+… I need to read the scrolls...,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"Congratulations!
+Survive, have fun, and learn.
+Start making the game of your dreams! Leave a review for ESRPG on the marketplace page.
+Remember: the whole world is in your hands.
+Everything you have in mind-you can achieve!
+You're the best! I believe in you!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+Now I need to sort out food... but first I'll gather wood and stone to craft a simple campfire.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+I can already imagine cooking a good meal. Resources gathered-time to craft a campfire! Then I'll find a good spot to place it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"I wouldn't mind a bottle of herbal drink and chicken stew. But that's for later.
+Now I should think about where to get water and food. Drinking seawater is a bad idea. Coconuts? Great idea!
+They hold plenty of coconut water to quench thirst. And a few crabs, cooked over the campfire, will make a hearty meal. Let's find them.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+Now I'll cook the crabs over the campfire.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+My stomach is rumbling. Time to eat crabs and coconuts.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quest_Training.ST_Quest_Training
+"Greg told me he saw strange shadows on the beach behind the fence, near his campfire. I should check it out.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Deal with the shadows on the beach [ {0} / {1} ],,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I dealt with the skeletons on the beach that were bothering Greg. I need to tell him about it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Return to Greg,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I explored the beach behind the fence and met skeletons who attacked on sight. I had to defeat them. Greg rewarded me with some gold coins.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"The merchant's pet shark will soon celebrate a “Fish Holiday.” He asked me to help craft a starfish necklace.
+For completing this task I can choose a reward: an elegant pirate hat or some gold ingots.
+The instructions are on the wooden plate at the research table.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"- Learn Wooden Plate on the Research Table
+- Use Starfish Necklace Blueprint",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I studied the wooden plate the merchant gave me. Now I can craft a necklace for his shark at the workbench.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Craft Starfish Necklace on the Workbench,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I crafted the “Starfish Necklace.” Now I should bring it to Fred the merchant.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Return with Starfish Necklace to Fred,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I gave the necklace to the merchant and received the promised reward.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"Greg told me the merchant sent Morgan to the dungeons earlier, but he doesn't know why. I need to learn more and understand what's going on.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"I reached the dungeons. The air is musty, and in the distance I hear harsh grinding. Friend or foe? I don't know. I should go further and check.
+
+Note: Dear Player, this is where Captain Jess's journey ends. We hope you enjoyed this demo! What's next? Your exciting journey to create your own game-go for it! Everything is in your hands!
+
+P.S. A few more surprises await you in the dungeon. Good luck!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Learn more about the dungeons and find Morgan.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"Greg doesn't know where the entrance is or how to get there, but he says all of the merchant's couriers head to the south side of the island before disappearing.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"When I asked about the entrance, the merchant gave no clear answer, but asked me to find a stone plate that was stolen earlier.
+It seems connected to the dungeons. If I find it, I'm not sure I should return it to its previous holder.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Find the stone plate and figure out what to do with it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"Greg suggested the information on the stone plate might be important-no wonder the merchant needs it.
+I'll likely need a research table to decipher the text on the front.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Decipher the information from the stone plate on the research table.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I deciphered the plate and drafted a blueprint of a strange bone device. Now I should study it to understand my next steps.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Study the created blueprint.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"I studied the blueprint of the bone device. To make it, I need an unusual ingredient-Bone Dust-which I can craft at the workbench. I should discuss this with Greg.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Discuss the studied blueprint with Greg.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"Greg shared a recipe for Bone Dust. I'll need a mortar to make it.
+After I create the Bone Mechanism, I should go to the south of the island, place it on a pedestal, and see what happens.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Create a mechanism on the workbench.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I crafted the Bone Mechanism. Now I need to figure out how to use it. It probably needs to be placed somewhere.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Figure out how to use the mechanism.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"I cleared sand from the stone structure with a shovel and set the mechanism on the pedestal. Something activated, and glowing lights appeared above the stone structure. I'll check it out.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"- Prepare for the dungeons.
+- Use the activated stone platform.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+Game of Dice,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+Ugh... My head hurts. Where am I? What happened? What island is this? How did I get here?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Get to the big island,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I see movement and smoke from a campfire on the dock. I should check that place.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Check out the pier,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+This island has very unusual inhabitants... skeletons?! I need to leave this strange place-no matter how comfortable it seems. But how? I'll likely have to do a bit of work for the locals to learn what's going on.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Find a way to leave the island.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I found the dungeon entrance. I have a feeling I'll find a way off this strange island here. And Morgan must be somewhere inside... probably.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"Rats swarmed Greg and took his trunk key. I need to find it.
+Greg thinks their lair is on the south side of the island, near the old tent.
+The key is probably lying somewhere in plain sight.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Find Greg's key in the rats' den.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"I found Greg's key in the rats' den. Now I can return it to him, or I can open the chest by the campfire and look for items I can use…",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Report to Greg that I found the key.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+Greg asked me to take his purse of gold coins and a bag with his things from the trunk.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Bring Greg his purse of gold coins and the bag with his things.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I returned Greg's belongings. He rewarded me with gold coins.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+The merchant took interest in how I arrived on the island and gave me a small assignment: go to the campfire and ask the other skeleton about his intentions.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Learn the motives of the skeleton near the campfire.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I spoke with the skeleton on the beach. He's worried about rats-they make him reluctant to leave the campfire.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Help Greg with his rat problem.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+I learned that Greg stays by the campfire because of a swarm of pesky rats. I should tell the merchant.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Tell Fred about Greg's situation and concerns.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"I completed the merchant's task. He appreciated the information. As a reward, I received three hundred gold coins.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"Dear Player, this is where Captain Jess's journey ends. We hope you enjoyed the demo! What's next? Your own exciting journey to create your game-go for it! Everything is in your hands!",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Read the journal.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+The End,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"Greg asked me to help with supplies: 12 bananas and 3 bottles of fortified herbal drink. But bananas haven't grown on the island for a long time. I'll likely have to barter them from the merchant-there's no other way. In return, Greg promised an unusual stone plate.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+- Give it to Greg {0},,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+"I helped Greg with provisions. In return, he gave me an unusual stone plate. Something tells me I'm going to need it.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+Where are all bananas?,,fehlt,/Game/EasySurvivalRPG/Blueprints/Quests/Demo/ST_Quests.ST_Quests
+N/A,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugAttributesMenu.UI_DebugAttributesMenu_C:UpdateSelectedAttribute [Script Bytecode]
+Add Value to Attribute,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugAttributesMenu.UI_DebugAttributesMenu_C:WidgetTree.AddAttributeValueButton.Text
+Remove Value from Attribute,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugAttributesMenu.UI_DebugAttributesMenu_C:WidgetTree.RemoveAttributeValueButton.Text
+Current Value: N/A,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugAttributesMenu.UI_DebugAttributesMenu_C:WidgetTree.SelectedAttributeValueText.Text
+Toggle Can Be Damaged,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugCharacterMenu.UI_DebugCharacterMenu_C:WidgetTree.CanBeDamagedButton.Text
+Can Be Damaged,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugCharacterMenu.UI_DebugCharacterMenu_C:WidgetTree.TextBlock_0.Text
+Add Loot to equipment,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugContainersMenu.UI_DebugContainersMenu_C:WidgetTree.EquipmentButton.Text
+Add Loot to Hotbar,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugContainersMenu.UI_DebugContainersMenu_C:WidgetTree.HotbarButton.Text
+Add Loot to inventory,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugContainersMenu.UI_DebugContainersMenu_C:WidgetTree.InventoryButton.Text
+Spawn Loot in the world,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugContainersMenu.UI_DebugContainersMenu_C:WidgetTree.SpawnButton.Text
+Add to equipment,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugItemsMenu.UI_DebugItemsMenu_C:WidgetTree.EquipmentButton.Text
+Add to Hotbar,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugItemsMenu.UI_DebugItemsMenu_C:WidgetTree.HotbarButton.Text
+Add to inventory,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugItemsMenu.UI_DebugItemsMenu_C:WidgetTree.InventoryButton.Text
+Spawn In the World,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugItemsMenu.UI_DebugItemsMenu_C:WidgetTree.SpawnButton.Text
+Teleport To Next Player Start,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugLevelsMenu.UI_DebugLevelsMenu_C:WidgetTree.PlayerStartButton.Text
+Transit To Selected Level,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugLevelsMenu.UI_DebugLevelsMenu_C:WidgetTree.TransitToLevelButton.Text
+Start Respawn On Any Death,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugSpawnMenu.UI_DebugSpawnMenu_C:WidgetTree.TextBlock_10.Text
+Respawn To Max,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugSpawnMenu.UI_DebugSpawnMenu_C:WidgetTree.TextBlock_8.Text
+Start Respawn On Count,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugSpawnMenu.UI_DebugSpawnMenu_C:WidgetTree.TextBlock_9.Text
+Player long text message for testing auto wrap mode.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ChatMessage.UI_ChatMessage_C:WidgetTree.MessageTextLabel.Text
+Long text description of effect,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_StatusEffectToolTip.UI_StatusEffectToolTip_C:WidgetTree.EffectDescriptionText.Text
+The long text of tip description.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ToolTip.UI_ToolTip_C:WidgetTree.DescriptionLabel.Text
+"Hello stranger, do you need something for the rest?
+",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Dialogue.UI_Dialogue_C:WidgetTree.SpeakerReply.Text
+1. I need your clothes,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Dialogue.UI_Dialogue_C:WidgetTree.TextBlock_320.Text
+Selected description with long text for testing,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_EmoteMenu.UI_EmoteMenu_C:WidgetTree.SelectedDescriptionText.Text
+Note text. Very long text blah blah blah for wrap testing. Attention and warning.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Journal.UI_Journal_C:WidgetTree.NoteText.Text
+"Visit our Discord (see the link in the menu) to access a large library of tutorial videos, 300+ pages of documentation, and tips and solutions from the team and community.",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(0).RandomTips
+Find step-by-step answers to common questions on our Discord (see the link in the menu).,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(2).RandomTips
+Easy Survival RPG includes many gameplay systems. Want to see more? Explore the showcase level!,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(4).RandomTips
+Enjoying Easy Survival RPG? Please leave a review and share your feedback!,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(7).RandomTips
+"This product is the result of five years of continuous work, testing, and improvements, bringing together everything we’ve learned along the way.",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(8).RandomTips
+Never ask devs about the next update eta.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.UI_LoadingScreen_C:WidgetTree.TipTextLabel.Text

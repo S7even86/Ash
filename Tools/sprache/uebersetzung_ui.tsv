@@ -1,0 +1,207 @@
+# Übersetzungen nach Textanfang (aus offen.csv, 19.10.): Anfang <Tab> en <Tab> de; „=“ = wie die Quelle. Passt auf jeden Ausgangstext,
+# der mit dem Anfang beginnt. Nicht übersetzt (nur für Entwickler sichtbar): Debug-Menüs, Speicher-Prüfwerkzeug, Bau-Debug, Stil-Probe,
+# Platzhalter in ESRPG-Widgets, ESRPG-Ladetipps mit Discord-/Produkt-Werbung, ESRPG-Demo-Dialoge und -Quests (Piraten-Geschichte).
+Ein warmer Faden aus Welt-Mana	A warm thread of world mana closes fresh wounds. The land gives up a little of its strength for it.	=
+Siegel am Fluss	Seal by the River	=
+Heilen und Schützen	Healing and Warding	=
+Noch nicht gefunden. Ein Siegel	Not found yet. A seal somewhere in the valley knows this spell.	=
++25 % Leben in 5 s	=	+25 % Leben in 5 s
+Messer nötig	Knife needed	=
+Du schläfst	You are asleep	=
+ZURÜCK	BACK	=
+DEINE FIGUR	YOUR CHARACTER	=
+WELT ERÖFFNEN	HOST WORLD	=
+RÜCKMELDUNG	FEEDBACK	=
+HAUPTMENÜ	MAIN MENU	=
+Die Nacht vergeht	The night passes …	=
+To use the Water Storage	=	Leg einen Krug in den Wasserspeicher, um eine Wasserflasche zu bekommen. Krüge stellst du an der Werkbank her. Das Füllen dauert eine Weile.
+How to use?	=	Wie benutzen?
+Behälter füllen	Fill containers	=
+Alle Wasserbehälter in Inventar	Fill every water container in inventory and hotbar (waterskin, clay jug, glass bottle; empty jars become glass bottles)	=
+Den gewählten Gegenstand reparieren	Repair the selected item: click it in the slot first (frame), the cost is shown above	=
+Alles Beschädigte im Werkbank-Fach	Repair everything damaged in the workbench slots (costs half the missing material, first from the workbench, then from the inventory)	=
+Gegenstand im Fach anklicken	Click an item in the slot to repair it on its own.	=
+nächste Stufe	next level	=
+in 10 s	=	in 10 s
+noch 24 s	24 s left	=
+nächster Vorteil	next perk	=
+noch 0 s	0 s left	=
+Catch the {CharacterName}	=	{CharacterName} fangen
+Catch the crab	=	Krabbe fangen
+Feed the {CharacterName}	=	{CharacterName} füttern
+Catch the rat	=	Ratte fangen
+You can't build here.	=	Hier kannst du nicht bauen.
+You can't destruct the target object.	=	Das kannst du nicht zerstören.
+You can't remove the target object.	=	Das kannst du nicht aufheben.
+You can't repair the target object.	=	Das kannst du nicht reparieren.
+You can't rotate the target object.	=	Das kannst du nicht drehen.
+Building requirements are no completed.	Building requirements are not met.	Die Bauvoraussetzungen sind nicht erfüllt.
+New note in the journal.	=	Neuer Eintrag im Tagebuch.
+{PlayerName} joined the game.	=	{PlayerName} ist dazugekommen.
+{PlayerName} has left the game.	=	{PlayerName} hat das Spiel verlassen.
+A basic arrow with a flint arrowhead.	A basic arrow with a flint arrowhead. If it doesn't break, you can pick it up again.	Ein einfacher Pfeil mit Feuersteinspitze. Bricht er nicht, kannst du ihn wieder aufheben.
+Gedrehte Schnur aus Hanf oder Flachs	Twisted string of hemp or flax. Replaces animal sinew for bows and bindings.	=
+Painting "Jess in the Jungle"	=	Gemälde „Jess im Dschungel“
+High-tech device. Must be some kind of voodoo.	Sophisticated device. Must be some kind of voodoo. Or is it? Use it with the Remote Bomb and give your enemies a feast!	Ein ausgeklügeltes Gerät. Sicher Voodoo. Oder? Mit der Fernzündbombe benutzen und deinen Feinden ein Fest bereiten!
+Süße Brombeeren vom Waldrand	Sweet blackberries from the forest edge. Ease hunger a little and spoil quickly.	=
+Kleine blaue Beeren aus dem Unterholz	Small blue berries from the undergrowth. Ease hunger a little and spoil quickly.	=
+Weiche rote Beeren an dornigen Ruten	Soft red berries on thorny canes. Ease hunger a little and spoil quickly.	=
+Matschig und sauer. Besser nicht essen.	Mushy and sour. Better not eat it.	=
+Lange, feste Stängel. Daraus werden Leinen und Schnur.	Long, tough stalks. Made into linen and string.	=
+Harter Stiel aus Hartholz	A hard hardwood handle for iron-tier tools.	=
+Zähe Hanfstängel	Tough hemp stalks. Their fibres make strong strings and ropes.	=
+Hohe Staude mit violetten Blütenhelmen	A tall plant with violet hooded flowers. Highly poisonous – the base for poison arrows.	=
+Roter Hut mit weißen Tupfen	A red cap with white spots. Poisonous – do not eat. An ingredient for potions and poisons.	=
+Honiggelbe Pilze in Büscheln	Honey-yellow mushrooms in clusters on deadwood. Edible, but spoils soon.	=
+Fester, nussiger Speisepilz	A firm, nutty edible mushroom from the conifer forest. Filling, but spoils soon.	=
+Schleimig und übel riechend	Slimy and foul-smelling. Better not eat it.	=
+Klebriges Fichtenharz	Sticky spruce resin. Holds arrowheads fast and burns long – the base for fire arrows.	=
+Hartes Holz von Eiche und Buche	The hard wood of oak and beech. Oak tannins turn hide into leather.	=
+Not too trendy hat. But head protection is more important, isn	Not too trendy a hat. But protecting your head matters more, doesn't it? Quality: §Q.	Nicht gerade modisch. Aber Kopfschutz ist wichtiger, oder? Qualität: §Q.
+Sometimes you can use someone	Sometimes someone's skull and a rotten stick are enough to defend yourself. Quality: §Q.	Manchmal reichen ein fremder Schädel und ein morscher Stock, um sich zu verteidigen. Qualität: §Q.
+A strange and ancient voodoo spell that summons from another world some water bottles	=	Ein seltsamer alter Voodoo-Zauber, der aus einer anderen Welt ein paar Wasserflaschen herbeiholt.
+A tricky and rare voodoo spell that increases	=	Ein kniffliger, seltener Voodoo-Zauber, der den Schadenswiderstand um 50 % erhöht. Dauer: 30 s.
+Use	=	Benutzen
+Open the gate	=	Tor öffnen
+Close the gate	=	Tor schließen
+Empty the bed.	=	Bett freigeben.
+Take the bed.	=	Bett belegen.
+Close the door	=	Tür schließen
+Open the door	=	Tür öffnen
+Use the portal	=	Portal benutzen
+Place the mechanism.	=	Mechanismus einsetzen.
+Switch on	=	Einschalten
+Turn on	=	Einschalten
+Use: {AbilityText}	=	Benutzen: {AbilityText}
+Can be used in hotbar	=	In der Schnellleiste benutzbar
+Are you sure you want to delete the game save?	=	Diesen Spielstand wirklich löschen?
+Drag-drop to repair an item. / Repair {Value}	Drag onto an item to repair it.\nRepairs {Value} durability.	Auf einen Gegenstand ziehen, um ihn zu reparieren.\nRepariert {Value} Haltbarkeit.
+Drag-drop to repair an item. / Repair {Ratio}	Drag onto an item to repair it.\nRepairs {Ratio}% of the item.	Auf einen Gegenstand ziehen, um ihn zu reparieren.\nRepariert {Ratio} % des Gegenstands.
+Tool: Watering Can	=	Werkzeug: Gießkanne
+Can repair item	=	Kann Gegenstände reparieren
+Go to the previous menu page	=	Vorige Seite
+Go to the next menu page	=	Nächste Seite
+To use the campfire and cook food	=	Leg Brennstoff (Holz, Bretter oder Palmblätter) ins Feld „Brennstoff“ und rohes Fleisch oder Fisch ins Feld „Essen“. Dann ANZÜNDEN drücken und warten. Im Feld „Rezepte“ siehst du, was hier geht.
+Large wooden container to increase the rate of food spoilage	=	Große Holztonne, in der Essen schneller verrottet. Leg das Essen einfach hinein.
+Keeps food from spoiling for a long time	=	Hält Essen lange frisch. Braucht nichts zum Laufen – leg das Essen einfach hinein.
+To use the furnace	=	Leg Brennstoff (Holz, Bretter oder Palmblätter) ins Feld „Brennstoff“ und die Rohstoffe zum Schmelzen ins Feld „Rohstoffe“. Dann ANZÜNDEN drücken und warten. Im Feld „Rezepte“ siehst du, was hier geht.
+To use the Millstone	=	Leg die Rohstoffe in den Mühlstein und drück MAHLEN. Im Feld „Rezepte“ siehst du, was hier geht.
+Play Point To Emotion	=	Zeigen
+Point To	=	Zeigen
+[{MainInteractionKey}] Use	=	[{MainInteractionKey}] Benutzen
+There is no notes yet.	There are no notes yet.	Noch keine Einträge.
+You can use a shovel to dig up resources	=	Mit der Schaufel gräbst du Sand, Lehm und Würmer aus. Würmer brauchst du zum Angeln.
+In multiplayer, if you go offline	=	Im Mehrspielermodus schläft deine Figur ein, wenn du gehst. Lass sie an einem sicheren Ort zurück.
+Need coal? Use a campfire	=	Holzkohle gesucht? Leg Holz oder Bretter ins Lagerfeuer und warte.
+Lädt	Loading …	=
+Is not available.	=	Nicht verfügbar.
+Upgrade to {Name}	=	Aufwerten zu {Name}
+Item is not available.	=	Gegenstand nicht verfügbar.
+Item is not interesting.	=	Daran besteht kein Interesse.
+YOU DIED	=	DU BIST GESTORBEN
+Quit the Game?	=	Spiel beenden?
+Load the game?	=	Spielstand laden?
+Back to Menu	=	Zurück zum Menü
+Load the Game? / Current progress will be lost!	Load the game?\nCurrent progress will be lost!	Spielstand laden?\nDer aktuelle Fortschritt geht verloren!
+Quit  the Game?	Quit the game?	Spiel beenden?
+Quit to main menu?	=	Zurück ins Hauptmenü?
+Are you sure you want to save the game?	=	Spiel wirklich speichern?
+You can't upgrade the target object.	=	Das kannst du nicht aufwerten.
+Lädt …	Loading …	=
+The Interest Point	=	Ort von Belang
+Need gold ingots for crafting?	=	Goldbarren gesucht? Grab im Sand – vielleicht findest du Goldsachen, die sich im Ofen schmelzen lassen. Händler verkaufen Barren auch, aber sehr teuer.
+Grab	Grave	=
+Ort	Place	=
+Heilung	Healing	=
+unbekannt	unknown	=
+Elementar	Elemental	=
+Natur	Nature	=
+Schlafen	Sleep	=
+Zerlegen	Butcher	=
+Hinweis	Hint	=
+Rezept	Recipe	=
+INS TAL	INTO THE VALLEY	=
+EIGENE WELT	OWN WORLD	=
+KOOP	CO-OP	=
+STANDARDWERTE	DEFAULTS	=
+EINSTELLUNGEN	SETTINGS	=
+WEITERSPIELEN	KEEP PLAYING	=
+BERUFE	PROFESSIONS	=
+Stufe 1	Level 1	=
+Take all	=	Alles nehmen
+Wasserspeicher	Water Storage	=
+BRUNNEN	WELL	=
+Alle reparieren	Repair all	=
+WERKBANK	WORKBENCH	=
+Wert	Value	=
+Beruf	Profession	=
+WERTE	ATTRIBUTES	=
+ABSTIMMUNG	VOTE	=
+PLATZ	SLOT	=
+GRUPPE	GROUP	=
+RUCKSACK	BACKPACK	=
+TRUHE	CHEST	=
+Bauteil	Building Part	=
+ORT	PLACE	=
+ANZEIGEN	SHOW	=
+Art	Type	=
+ZIELE	GOALS	=
+BELOHNUNG	REWARD	=
+ZUTATEN	INGREDIENTS	=
+WARTESCHLANGE	QUEUE	=
+Vorteil	Perk	=
+FERTIGKEITEN	SKILLS	=
+Draw	=	Ziehen
+Effect	=	Wirkung
+Found	=	Gefunden
+Level	=	Stufe
+DAUER	DURATION	=
+STUFE	LEVEL	=
+WELT-MANA	WORLD MANA	=
+ZAUBER	SPELLS	=
+HANDEL	TRADE	=
+Frage	Question	=
+ABSTIMMUNG · EINSTIMMIG	VOTE · UNANIMOUS	=
+FENSTER	WINDOW	=
+Pflanzenschnur	Plant String	=
+Painting "Jess in the Jungle"	=	Gemälde „Jess im Dschungel“
+Painting "Pier"	=	Gemälde „Steg“
+Painting "Bloody Sunset"	=	Gemälde „Blutiger Sonnenuntergang“
+Painting "Old Camp"	=	Gemälde „Altes Lager“
+Painting "Island"	=	Gemälde „Insel“
+Painting "Dark Dungeons"	=	Gemälde „Finstere Verliese“
+Painting "Big Rock"	=	Gemälde „Großer Fels“
+Painting "CrabsBurger"	=	Gemälde „Krabbenburger“
+Painting "Night"	=	Gemälde „Nacht“
+Painting "Night Moon"	=	Gemälde „Nachtmond“
+Painting "Lonely Boat"	=	Gemälde „Einsames Boot“
+Painting "Free Dawn"	=	Gemälde „Freie Morgendämmerung“
+Shovel Stand 	Shovel Stand	Schaufel-Ständer
+Research "Stone Plate"	=	„Steintafel“ untersuchen
+Research "Wooden Plate"	=	„Holztafel“ untersuchen
+Chest	=	Truhe
+Compost Box	Compost Bin	Komposttonne
+Door	=	Tür
+Mill Stone	Millstone	Mühlstein
+Door Frame	=	Türrahmen
+Stone DoorFrame	Stone Door Frame	Stein-Türrahmen
+Stone Triangle Ceiling	=	Dreieck-Steindecke
+Stone Triangle Foundation	=	Dreieck-Steinfundament
+Stone Modular Wall	Stone Wall	Steinwand
+Stone WindowFrame	Stone Window Frame	Stein-Fensterrahmen
+Triangle Foundation	=	Dreieck-Fundament
+Window Frame	=	Fensterrahmen
+Brombeeren	Blackberries	=
+Heidelbeeren	Blueberries	=
+Himbeeren	Raspberries	=
+Verdorbene Beeren	Spoiled Berries	=
+Flachs	Flax	=
+Hanf	Hemp	=
+Eisenhut	Monkshood	=
+Fliegenpilz	Fly Agaric	=
+Hallimasch	Honey Fungus	=
+Steinpilz	Porcini	=
+Verdorbene Pilze	Spoiled Mushrooms	=
+Harz	Resin	=
+Hartholz	Hardwood	=
+Weichholz	Softwood	=
