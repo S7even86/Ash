@@ -12,6 +12,8 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   vorschau (1 Spieler, 18.10.): Tools/bogen_vorschau.py zielen/spannen/aus hält die Haltung zum Einstellen
+#   griff (1 Spieler, 18.10.): Bogen hängt an AshGriff_Bogen, Griffpunkt im Sockel, verschobener Sockel wirkt live
 #   drall_bild (Bilder 18.10.): Stellknopf Unterarm-Drall 0/60/100/140°, zielend und gespannt (Ash/Saved/BogenRig/Bild_Drall_*)
 #   arm_vergleich (Messhilfe 18.10.): Bilder Armtest_normal / _ohne_kleidung in Ash/Saved/BogenRig
 #   schlag_kombo_ziel (1 Spieler, 18.10.): ganze Bogen-Kombo + Ende ohne Zughaltung (Zughand nie am Gesicht)
@@ -2848,6 +2850,73 @@ if PART == "drall_bild":
         STEPS += [(t, drall_setzen(grad, n)), (t + 0.4, lambda n=n: bild(f"Drall_{n}")())]
         t += 0.7
     STEPS += [(t, links(True)), (t + 0.4, rechts(True)), (t + 0.8, None)]
+
+# S7even 18.10.: ein Hand-Sockel AshGriff_Bogen für alle Bögen (Tools/bogen_griff.py) – hängt der Bogen dort, sitzt sein Griffpunkt
+# im Sockel, und wirkt ein verschobener Sockel sofort im laufenden Spiel (zum Einstellen)?
+def griff_pruefen(label):
+    def fn():
+        p = pawn()
+        it = p.get_editor_property("UsableItemActor")
+        m = p.get_editor_property("mesh")
+        if not it:
+            err(f"Griff {label}: kein Bogen in der Hand")
+            return
+        sock = str(it.get_attach_parent_socket_name())
+        am = next(c for c in it.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == "AshMesh")
+        griff = am.get_socket_transform("Griff", unreal.RelativeTransformSpace.RTS_WORLD).translation
+        hand = m.get_socket_transform("AshGriff_Bogen", unreal.RelativeTransformSpace.RTS_WORLD).translation
+        st.setdefault("griff", {})[label] = (griff, hand)
+        print(f"{TAG} Griff {label}: Bogen {it.get_class().get_name()} hängt an {sock}, Griffpunkt–Hand-Sockel {(griff - hand).length():.2f} cm")
+        if sock != "AshGriff_Bogen":
+            err(f"Griff {label}: Bogen hängt an {sock} statt AshGriff_Bogen")
+        if (griff - hand).length() > 0.5:
+            err(f"Griff {label}: Griffpunkt {(griff - hand).length():.1f} cm neben dem Hand-Sockel")
+    return fn
+
+
+def griff_sockel_versetzen(cm):
+    def fn():
+        skm = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+        s = skm.find_socket("AshGriff_Bogen")
+        xf = s.get_socket_local_transform()
+        s.set_socket_local_transform(unreal.Transform(xf.translation + unreal.Vector(0.0, 0.0, cm), xf.rotation.rotator(), xf.scale3d))
+    return fn
+
+
+def griff_live_soll():
+    g = st.get("griff", {})
+    if "vorher" in g and "versetzt" in g:
+        d = (g["versetzt"][0] - g["vorher"][0]).length()
+        print(f"{TAG} Griff live: Bogen bewegt sich mit dem versetzten Sockel um {d:.1f} cm (Sockel 10 cm)")
+        if d < 5.0:
+            err(f"Griff live: verschobener Sockel wirkt im laufenden Spiel nicht ({d:.1f} cm)")
+
+
+if PART == "griff":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, griff_pruefen("vorher")), (8.1, griff_sockel_versetzen(10.0)),
+             (8.4, griff_pruefen("versetzt")), (8.5, griff_sockel_versetzen(-10.0)), (8.8, griff_pruefen("zurück")), (8.9, griff_live_soll), (9.2, None)]
+
+def vorschau(befehl):
+    # Tools/bogen_vorschau.py so ausführen wie S7even im Output Log (py <Datei> <Befehl>)
+    def fn():
+        import runpy
+        alt = sys.argv
+        sys.argv = ["G:/Game/Tools/bogen_vorschau.py", befehl]
+        try:
+            runpy.run_path("G:/Game/Tools/bogen_vorschau.py", run_name="__main__")
+        finally:
+            sys.argv = alt
+    return fn
+
+
+def vz_soll(label, erlaubt):
+    return lambda: None if zustand()[0] in erlaubt else err(f"Vorschau {label}: Zustand {zustand()} statt {erlaubt}")
+
+
+if PART == "vorschau":   # S7even 18.10.: Haltung festhalten zum Einstellen (zielen, spannen, aus)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, vorschau("zielen")),
+             (9.0, vz_soll("zielen", (2,))), (9.2, vorschau("spannen")), (11.0, vz_soll("spannen", (4,))), (12.0, vorschau("aus")),
+             (12.8, vz_soll("aus", (1,))), (13.0, lambda: print(f"{TAG} Vorschau Pfeile {menge('Ammo_Arrow_Wood')}")), (13.3, None)]
 
 PREPARE = {}
 if PART == "material":
