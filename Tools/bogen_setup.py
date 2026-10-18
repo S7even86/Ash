@@ -27,6 +27,7 @@
 #   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
 #   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
 #   archer_umrechnen / archer_pruefen  Archer Animset Pro -> MetaHuman (IK_UE4Mannequin_Archer, RTG_Archer_To_MH, MH/Archer/*_MH) und Prüfung
+#   archer_tempo  Bogen-Tempo = normales Tempo (RunSpeed/CrouchSpeed/SprintSpeed), Sprint-Animation schneller (S7even 18.10. morgens)
 #   archer_drehen / archer_startstopp  Dreh-Schritte (AC_AshKampf.BogenDrehZeilen) und Anlauf-/Stopp-Montagen (Root Motion, AC_AshBogen)
 #   archer_misch / archer_abp  Archer-Mischräume BS_AshArcher_St/StZiel/Cr/CrZiel, Zielversätze AO_AshArcher_*, Tempo je Richtung, Leerlauf Idle_02;
 #             ABP_AshFigur auf die Archer-Mischräume umhängen
@@ -1461,9 +1462,12 @@ if PART == "archer_fallen":
 
 # Aufgabe 5d: Zielen-Ablauf aus dem Archer-Satz (alles Kanal UpperBody, die Beine laufen weiter). Messung 18.10.: Zielhaltung ist halb gespannt
 # (Hände 67 cm), Aim_Pull zieht in 1,5 s auf 75 cm, Shoot_2_Aim zieht auf 85 cm, lässt bei ~0,45 s los und legt nach.
-# Spannen: Kopie Aim_Pull_Halten (Endstand gehalten bis ARCHER_HALTEN_S), Tempo 1,5 = voll gespannt nach 1 s Spannzeit.
+# Spannen: Original Aim_Pull mit Tempo 1,5 (voll nach 1 s Spannzeit), ab 0,6 s übernimmt die Halte-Zeile = dasselbe Original am Endstand
+# fast angehalten (Tempo HALTEN_TEMPO -> ~10 s). S7even 18.10. morgens „fetter Unterarm“: die frühere Kopie Aim_Pull_Halten (alle Spuren neu
+# geschrieben) hatte gestauchte Armknochen (72 %) – AnimationLibrary liefert die Werte nach der Längen-Umrechnung, geschrieben wurden sie
+# als Rohwerte und beim Abspielen noch einmal umgerechnet. Deshalb keine Kopie mehr.
 # Schuss: Zeile startet am Loslass-Moment (Pfeil fliegt beim Loslassen der Taste), Schuss-Ton dort.
-ARCHER_HALTEN_S = 16.0   # Animationszeit; mit Tempo 1,5 abgespielt 10,7 s > Spannzeit 1 s + ZitternEnde 8 s (Abschluss-Prüfung 18.10.)
+HALTEN_AB, HALTEN_TEMPO = 1.45, 0.005   # Halte-Zeile ab 1,45 s des Originals (1,5 s lang): (1,5 - 1,45) / 0,005 = 10 s > Spannzeit 1 s + ZitternEnde 8 s
 
 
 def loslass_zeit(seq):
@@ -1476,29 +1480,12 @@ def loslass_zeit(seq):
 
 
 if PART == "archer_zielen":
-    # 1) Halte-Kopie: alle Knochen nach dem letzten Bild konstant bis ARCHER_HALTEN_S
-    quelle, ziel = f"{ARCHER_MH}/Bow_InPlace_Aim_Pull_MH", f"{ARCHER_MH}/Bow_InPlace_Aim_Pull_Halten_MH"
-    if not eal.does_asset_exist(ziel):
-        eal.duplicate_asset(quelle, ziel)
-    orig, seq = unreal.load_asset(quelle), unreal.load_asset(ziel)
-    nf = AL.get_num_frames(orig)
-    fps = nf / orig.get_play_length()
-    gesamt = int(round(ARCHER_HALTEN_S * fps))
-    ctrl = seq.get_editor_property("controller")
-    if AL.get_num_frames(seq) != gesamt:
-        ctrl.set_number_of_frames(unreal.FrameNumber(gesamt), True)
-    for bone in AL.get_animation_track_names(orig):
-        keys = [AL.get_bone_pose_for_frame(orig, str(bone), f, False) for f in range(nf + 1)]
-        keys += [keys[-1]] * (gesamt + 1 - len(keys))
-        ctrl.set_bone_track_keys(str(bone), [k.translation for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
-    AL.set_bone_compression_settings(seq, AL.get_bone_compression_settings(seq))
-    seq.modify()
-    eal.save_loaded_asset(seq, only_if_is_dirty=False)
-    # 2) Zeilen
+    # 1) Zeilen
     A = lambda n: unreal.load_asset(f"{ARCHER_MH}/{n}_MH")
     los = {n: round(loslass_zeit(A(n)), 3) for n in ("Bow_InPlace_Shoot_2_Aim", "Bow_InPlace_Shoot_2_Aim_02", "Bow_InPlace_Crouch_Shoot_2_Aim", "Bow_InPlace_Crouch_Shoot_2_Aim_02")}
     T = lambda n, ein, aus, rate, start: zeile_text(f"{ARCHER_MH}/{n}_MH", f"{n}_MH", "UpperBody", ein, aus, rate, start)
-    zeilen = {"Ash_Bogen_Archer_Spannen": T("Bow_InPlace_Aim_Pull_Halten", 0.2, 0.25, 1.5, 0.0),
+    zeilen = {"Ash_Bogen_Archer_Spannen": T("Bow_InPlace_Aim_Pull", 0.2, 0.25, 1.5, 0.0),
+              "Ash_Bogen_Archer_Halten": T("Bow_InPlace_Aim_Pull", 0.3, 0.25, HALTEN_TEMPO, HALTEN_AB),
               "Ash_Bogen_Archer_Schuss_St": T("Bow_InPlace_Shoot_2_Aim", 0.05, 0.25, 1.0, los["Bow_InPlace_Shoot_2_Aim"]),
               "Ash_Bogen_Archer_Schuss_Hart_St": T("Bow_InPlace_Shoot_2_Aim_02", 0.05, 0.25, 1.0, los["Bow_InPlace_Shoot_2_Aim_02"]),
               "Ash_Bogen_Archer_Schuss_Cr": T("Bow_InPlace_Crouch_Shoot_2_Aim", 0.05, 0.25, 1.0, los["Bow_InPlace_Crouch_Shoot_2_Aim"]),
@@ -1519,7 +1506,7 @@ if PART == "archer_zielen":
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
     eal.save_loaded_asset(dt, only_if_is_dirty=False)
     # 3) Töne: Sehne beim Spannen, Schuss am Loslass-Moment (Hart mit Nachschwingen) – wie TOENE bei den Mocap-Animationen
-    toene = {"Bow_InPlace_Aim_Pull_Halten_MH": [(0.02, "String/SC_Bow_String_Start")]}
+    toene = {"Bow_InPlace_Aim_Pull_MH": [(0.02, "String/SC_Bow_String_Start")]}
     for n, t in los.items():
         toene[f"{n}_MH"] = [(t + 0.01, "Shoot/SC_Bow_Shoot")] + ([(t + 0.05, "Shoot/SC_Bow_Shoot_StringVibration")] if n.endswith("_02") else [])
     for anim, liste_ in toene.items():
@@ -1537,12 +1524,44 @@ if PART == "archer_zielen":
     bp = unreal.load_asset(BOGEN)
     cdo = unreal.get_default_object(bp.generated_class())
     H = lambda n: unreal.DataTableRowHandle(data_table=dt, row_name=n)
-    for var, n in (("SpannZeile", "Spannen"), ("SchussZeileSt", "Schuss_St"), ("SchussZeileCr", "Schuss_Cr"), ("SchussHartSt", "Schuss_Hart_St"),
+    for var, n in (("SpannZeile", "Spannen"), ("HaltZeile", "Halten"), ("SchussZeileSt", "Schuss_St"), ("SchussZeileCr", "Schuss_Cr"), ("SchussHartSt", "Schuss_Hart_St"),
                    ("SchussHartCr", "Schuss_Hart_Cr"), ("ZielAnSt", "ZielAn_St"), ("ZielAnCr", "ZielAn_Cr"), ("ZielAus", "ZielAus")):
         cdo.set_editor_property(var, H(f"Ash_Bogen_Archer_{n}"))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
-    print(TAG, "archer_zielen: Halte-Kopie", AL.get_num_frames(seq), "Bilder, Loslass-Moment", los, eal.save_loaded_asset(bp, only_if_is_dirty=False))
+    print(TAG, "archer_zielen: Loslass-Moment", los, eal.save_loaded_asset(bp, only_if_is_dirty=False))
+
+# S7even 18.10. morgens: „Die Bewegungen sollen gleich schnell wie die normalen Bewegungen“ -> Bogen-Tempo = ESRPG-Tempo ohne Bogen
+# (RunSpeed in jede Richtung, CrouchSpeed geduckt, SprintSpeed); die Füße passen trotzdem: Mischräume spielen über die obere Probenreihe
+# (600, Abspieltempo 600/Fuß-Tempo) entsprechend schneller, die Sprint-Animation bekommt das Abspieltempo SprintSpeed / Fuß-Tempo.
+# Zielen bleibt anteilig langsamer (AshBogenZielAnteil). Danach archer_startstopp (Stopp-Einstieg hängt am Tempo).
+if PART == "archer_tempo":
+    fig = unreal.load_asset(FIGUR)
+    fcdo = unreal.get_default_object(fig.generated_class())
+    lauf, duck, sprint = fcdo.get_editor_property("RunSpeed"), fcdo.get_editor_property("CrouchSpeed"), fcdo.get_editor_property("SprintSpeed")
+    fcdo.set_editor_property("AshBogenTempoSt", [lauf] * 5)
+    fcdo.set_editor_property("AshBogenTempoCr", [duck] * 5)
+    fcdo.set_editor_property("AshBogenSprintTempo", sprint)
+    unreal.BlueprintEditorLibrary.compile_blueprint(fig)
+    fig.modify()
+    eal.save_loaded_asset(fig, only_if_is_dirty=False)
+    # Sprint-Animation schneller abspielen (sonst rutschen die Füße bei SprintSpeed)
+    sp = unreal.load_asset(f"{MH}/Bow_Sprint_MH")
+    rate = round(sprint / max(fuss_tempo(sp), 1.0), 3)
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    getan = []
+    for k in unreal.ObjectIterator(unreal.AnimGraphNode_SequencePlayer):
+        if k.get_outermost() != abp.get_outermost() or "TRASH" in k.get_path_name():
+            continue
+        nd = k.get_editor_property("node")
+        seq = nd.get_editor_property("sequence")
+        if seq and seq.get_name() == "Bow_Sprint_MH":
+            nd.set_editor_property("play_rate", rate)
+            k.set_editor_property("node", nd)
+            getan.append(k.get_name())
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    abp.modify()
+    print(TAG, "archer_tempo: Laufen", lauf, "geduckt", duck, "Sprint", sprint, "Sprint-Abspieltempo", rate, getan, eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 if PART == "archer_abp":
     # ABP_AshFigur: Mocap-Mischräume/Zielversätze -> Archer (nach Asset-Namen; die geduckten Knoten in Aufgabe 3 über ihre Namen)

@@ -4552,10 +4552,10 @@ def pfeil_geflogen():
         err("Schuss: kein Pfeil abgeschossen")
 
 
-if PART == "bogen_schuss_bew":   # Task 6: zielen, spannen, loslassen + Pfeil fliegt; Archer 18.10.: Aim_Pull_Halten, nach 2,7 s Spannen starker Schuss Shoot_2_Aim_02
+if PART == "bogen_schuss_bew":   # Task 6: zielen, spannen, loslassen + Pfeil fliegt; Archer 18.10.: Aim_Pull (Halten = zweite Zeile derselben Animation), nach 2,7 s Spannen starker Schuss Shoot_2_Aim_02
     STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
              (6.5, equip("Weapon_Bow")), (8.2, frei_on), (8.25, lambda: st.update(sprint=False)), (8.3, rechte_taste(False)), (9.0, pfeile_zaehlen("pf0")),
-             (9.1, links(False)), (9.6, montage_ist("spannen", "Bow_InPlace_Aim_Pull_Halten_MH")), (11.8, links(True)), (12.0, montage_ist("loslassen", "Bow_InPlace_Shoot_2_Aim_02_MH")),
+             (9.1, links(False)), (9.6, montage_ist("spannen", "Bow_InPlace_Aim_Pull_MH")), (11.8, links(True)), (12.0, montage_ist("loslassen", "Bow_InPlace_Shoot_2_Aim_02_MH")),
              (12.05, pfeil_geflogen), (12.5, rechte_taste(True)), (12.8, None)]
 def becken_hoehe(key):
     # Becken über dem Fuß der Kapsel (Welt): Rolle mit Bogen muss tief gehen (Review 13.10.: Bogen-Weiche umging DefaultSlot)

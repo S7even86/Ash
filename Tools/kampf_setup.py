@@ -79,6 +79,11 @@ def peak_time(seq):
 A = auswahl()
 # Bogen-Kapitel Task 7; S7even 17.10. nachmittags: harte Paket-Schläge in die Kombo -> drei leichte, dann zwei harte als Abschluss
 A.update({"B1": "Bow_Melee01", "B2": "Bow_Melee02_Light", "B3": "Bow_Melee03_Light", "B4": "Bow_Melee04_Hard", "B5": "Bow_Melee05_Hard"})
+# S7even 18.10. morgens: „Wenn ich nur links klicke, zielt er zuerst kurz“ – die Mocap-Bogen-Schläge beginnen in der Zielhaltung, Bow_Melee01
+# hält die Zughand 0,27 s am Gesicht (gemessen: Zughand relativ zum Becken erst ab 0,27 s vor der Schulterlinie). Der erste Schlag startet
+# deshalb dort (Zeilen-Feld InTimeToStartMontageAt, Animations-Sekunden); Fenster und Abbruch rechnen ab dem Startpunkt.
+# B2..B5 setzen mitten im vorigen Schlag ein und lösen die Zughand nach 0,07–0,15 s – dort sieht man nichts (Prüfung schlag_einstieg).
+EINSTIEG = {"B1": 0.27}
 
 if PART == "pruefen":
     bad = []
@@ -203,6 +208,7 @@ if PART == "zeilen":
             # läuft der Kapsel davon; knackiger Schlagbeginn
             r[2] = re.sub(r"BlendInTime=[0-9.]+", "BlendInTime=0.100000", r[2])
             r[2] = re.sub(r"InPlayRate=[0-9.]+", f"InPlayRate={rate(rolle):.6f}", r[2])
+            r[2] = re.sub(r"InTimeToStartMontageAt=[0-9.]+", f"InTimeToStartMontageAt={EINSTIEG.get(rolle, 0.0):.6f}", r[2])
             r[2] = re.sub(r"BlendOutTime=[0-9.]+", "BlendOutTime=0.200000", r[2])
         if zeile in namen:
             rows[namen.index(zeile)] = r
@@ -276,7 +282,7 @@ if PART == "werte":
     bp = unreal.load_asset(KAMPF)
     cdo = unreal.get_default_object(bp.generated_class())
     # Spieldauer = Animationslänge / SCHLAG_RATE (die Zeilen spielen langsamer; Fenster und Abbruch-Punkt in echten Sekunden)
-    laenge = [0.0] + [unreal.load_asset(mh(A[r])).get_play_length() / rate(r) for r in ROLLEN[1:]]
+    laenge = [0.0] + [(unreal.load_asset(mh(A[r])).get_play_length() - EINSTIEG.get(r, 0.0)) / rate(r) for r in ROLLEN[1:]]
     cdo.set_editor_property("Zeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_{r}" if r else "None") for r in ROLLEN])
     cdo.set_editor_property("WeiterVon", [L * (WEITER_AB_BOGEN if r.startswith("B") else WEITER_AB) for L, r in zip(laenge, ROLLEN)])
     cdo.set_editor_property("WeiterBis", laenge)
@@ -334,6 +340,32 @@ if PART == "werte":
     cdo = unreal.get_default_object(bp.generated_class())
     print(TAG, "werte", gespeichert, [(r, round(L, 2)) for r, L in zip(ROLLEN[1:], laenge[1:])],
           "Zeilen", [str(h.row_name) for h in cdo.get_editor_property("Zeilen")][1:3], "Faktor", list(cdo.get_editor_property("Faktor")))
+
+if PART == "einstieg":
+    # nur Startpunkt (EINSTIEG) in den Zeilen Faust_<Rolle> und die Fenster dieser Rollen – ohne „werte“ (schreibt Wurzel-Spuren und
+    # Figur neu) und ohne „zeilen“ (baut alle Faust-Zeilen neu). Rechnung wie dort.
+    dt, rows = dt_rows()
+    for rolle, ab in EINSTIEG.items():
+        r = next(x for x in rows if x[0] == f"Faust_{rolle}")
+        r[2] = re.sub(r"InTimeToStartMontageAt=[0-9.]+", f"InTimeToStartMontageAt={ab:.6f}", r[2])
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    bp = unreal.load_asset(KAMPF)
+    cdo = unreal.get_default_object(bp.generated_class())
+    von, bis, abbruch = (list(cdo.get_editor_property(n)) for n in ("WeiterVon", "WeiterBis", "Abbruch"))
+    for rolle, ab in EINSTIEG.items():
+        i = ROLLEN.index(rolle)
+        L = (unreal.load_asset(mh(A[rolle])).get_play_length() - ab) / rate(rolle)
+        von[i], bis[i], abbruch[i] = L * WEITER_AB_BOGEN, L, L * ABBRUCH_AB_BOGEN
+    for n, v in (("WeiterVon", von), ("WeiterBis", bis), ("Abbruch", abbruch)):
+        cdo.set_editor_property(n, v)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    zeile = next(x for x in dt_rows()[1] if x[0] == "Faust_B1")[2]
+    print(TAG, "einstieg", eal.save_loaded_asset(bp, only_if_is_dirty=False), re.search(r"InTimeToStartMontageAt=[0-9.]+", zeile).group(0),
+          [(r, round(von[ROLLEN.index(r)], 2), round(bis[ROLLEN.index(r)], 2)) for r in EINSTIEG])
 
 if PART == "strg":
     # Strg = Blocken (Task 4): Ducken nur noch auf C; Tauchen (Dive) bleibt auf Strg

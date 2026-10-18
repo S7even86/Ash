@@ -658,7 +658,16 @@ if (STEPS.includes("anlaufstopp")) {
 // Archer Aufgabe 5d: Bogen anheben/absenken als Oberkörper-Montage, wenn das Zielen beginnt/endet (Zeilen: bogen_setup.py archer_zielen)
 if (STEPS.includes("zielwechsel")) {
   await ensureVars(BG, [["ZielAnSt", ROW, werte], ["ZielAnCr", ROW, werte], ["ZielAus", ROW, werte], ["ZielWar", "bool"],
-    ["LetzteMontage", { class: "/Script/Engine.AnimMontage" }]]);
+    ["LetzteMontage", { class: "/Script/Engine.AnimMontage" }], ["HaltZeile", ROW, werte], ["HaltLaeuft", "bool"]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgHalten", [], `(fn BgHalten ()
+  ; Server. Die Spann-Montage (Aim_Pull, Tempo 1,5) ist nur 1 s lang – ab 0,6 s Spannen übernimmt die Halte-Zeile (dasselbe Original am
+  ; Endstand fast angehalten, bogen_setup.py archer_zielen), einmal je Spannen
+  (if (< ${V("Zustand")} 3)
+    (Variables|Default|SetHaltLaeuft false))
+  (if (and (and (>= ${V("Zustand")} 3) (<= ${V("Zustand")} 4)) (and (not ${V("HaltLaeuft")}) (>= (- ${NOW} ${V("SpannStart")}) 0.6)))
+    (CallFunction|BgSpielen :Zeile ${W("HaltZeile")})
+    (Variables|Default|SetHaltLaeuft true)))`);
   await compile(BG, false);
   await writeFn(BG, "BgSpielen", [["Zeile", ROW]], BGSPIELEN_MIT);
   await compile(BG, false);
@@ -679,7 +688,8 @@ if (STEPS.includes("zielwechsel")) {
       (CallFunction|BgSpielen :Zeile (select gd ${W("ZielAnCr")} ${W("ZielAnSt")})))
     (if (and (not ziel) ${V("ZielWar")})
       (CallFunction|BgSpielen :Zeile ${W("ZielAus")})))
-  (Variables|Default|SetZielWar ziel))`);
+  (Variables|Default|SetZielWar ziel)
+  (CallFunction|BgHalten))`);
   await compile(BG, false);
   await writeFn(BG, "BgTick", [], bgTick((await graphNames(BG)).includes("BgAnlaufStopp"), true));
   await compile(BG, false);
