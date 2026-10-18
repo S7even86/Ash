@@ -42,6 +42,9 @@
 #        Richtung, Fußrutschen wie ideale Wiedergabe + 15), Zielen-Pose wie Idle_Aim_01, Kopf folgt der Kamera-Neigung (Zielversatz)
 #   archer_geduckt (1 Spieler, 18.10.): geduckt Haltung näher am Archer-Satz als am Mocap, Brust folgt der Kamera, seitwärts Tempo/Rutschen,
 #        geduckt zielen Haltung + Tempo
+#   archer_startstopp (1 Spieler, 18.10.): im Stand ohne Zielen bleibt die Figur bis 60° stehen, darüber Archer-Dreh-Schritt 90/180 links/rechts,
+#        geduckt Crouch_Turn, beim Zielen direkt zur Kamera; Anlauf/Stopp-Montagen (Root Motion) seitwärts, beim Zielen, geduckt rückwärts,
+#        neue Eingabe bricht den Stopp ab
 #   koecher_art (1 Spieler, Task 12): nur Stahlpfeile -> Köcher zeigt Stahlpfeile; Bild Ash/Saved/BogenRig/Bild_Koecher.png
 #   pfeile (1 Spieler, Task 3, Ersatz für check_weapons pfeilarten/pfeil): nur Eisenpfeile -> AshLastAmmo Eisen, BP_AshPfeil trägt
 #        AmmoItem Eisen und Schadens-Faktor 1,5 × Spann × Kraft, steckt als Eisenpfeil in der Prüfwand (Bruch 0 für den Lauf)
@@ -832,8 +835,7 @@ def dr_soll(label, anim):
 
 if PART == "drehen":
     # Archer 18.10.: mit Bogen folgt die Figur immer der Kamera, ohne und mit Zielen, auch geduckt (Dreh-Schritte im Stand: Plan Aufgabe 4)
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, kamera_um(50.0))] + [(7.55 + i / 30.0, dr_probe) for i in range(12)] + \
-            [(8.0, dr_soll("ohne Zielen", None)), (8.05, rechts(False)), (8.5, kamera_um(70.0))] + [(8.55 + i / 30.0, dr_probe) for i in range(35)] + \
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, rechts(False)), (8.5, kamera_um(70.0))] + [(8.55 + i / 30.0, dr_probe) for i in range(35)] + \
             [(9.8, dr_soll("beim Zielen", None)), (10.0, lambda: pawn().crouch(False)), (10.5, kamera_um(90.0))] + [(10.55 + i / 30.0, dr_probe) for i in range(35)] + \
             [(11.8, dr_soll("geduckt beim Zielen", None)), (11.9, rechts(True)), (12.0, lambda: pawn().un_crouch(False)), (12.3, None)]
 
@@ -1976,6 +1978,119 @@ if PART == "archer_geduckt":   # Plan Aufgabe 3: geduckt stehen, gehen und ziele
              (12.2, rechts(False)), (13.0, pose_naeher("geduckt zielen", "Bow_InPlace_Crouch_Aim_MH", "Bow_Cr_Idle01_MH", ("lowerarm_l", "hand_r", "spine_05", "thigh_l", "calf_r"))),
              (13.1, zug(90))] + [(13.5 + k / 30.0, probe) for k in range(30)] +             [(14.6, zug(None)), (14.65, auswerten("Archer geduckt zielen seitwärts", tempo_min=0.85 * ZA * T_CR[2], tempo_max=1.15 * ZA * T_CR[2])),
              (14.8, rechts(True)), (15.0, lambda: pawn().un_crouch(False)), (15.3, None)]
+
+
+def bleibt_soll(label, mindest):
+    # Figur ist der Kamera NICHT gefolgt (im Stand unter der Dreh-Schwelle) und es lief kein Dreh-Schritt
+    def fn():
+        d = abs((pawn().get_actor_rotation().yaw - st["kam"] + 180.0) % 360.0 - 180.0)
+        mont = st.pop("dr", [])
+        print(f"{TAG} Drehen {label}: Montagen {mont}, Figur {d:.0f}° neben der Kamera")
+        if d < mindest:
+            err(f"Drehen {label}: Figur ist der Kamera gefolgt ({d:.0f}° daneben, soll >= {mindest:.0f} – im Stand erst ab 60° ein Dreh-Schritt)")
+        if any("Rotate" in m or "Turn" in m for m in mont):
+            err(f"Drehen {label}: Dreh-Schritt unter der Schwelle ({mont})")
+    return fn
+
+
+if PART == "archer_startstopp":   # Plan Aufgabe 4: Dreh-Schritte im Stand (gesenkt, aufrecht und geduckt), beim Zielen direkt
+    def dreh(t, grad, label, anim, dauer=1.6):
+        return [(t, kamera_um(grad))] + [(t + 0.05 + i / 30.0, dr_probe) for i in range(int(dauer * 30))] + [(t + dauer + 0.1, dr_soll(label, anim))]
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, kamera_um(0.0)), (6.5, equip("Weapon_Bow")), (8.0, kamera_um(40.0))] + [(8.05 + i / 30.0, dr_probe) for i in range(24)] + \
+            [(8.9, bleibt_soll("40° im Stand", 30.0))] + dreh(9.2, 90.0, "90° rechts", "Bow_Rotate_90_R_MH") + dreh(11.2, -100.0, "100° links", "Bow_Rotate_90_L_MH") + \
+            dreh(13.2, 170.0, "170° rechts", "Bow_Rotate_180_R_MH", 1.9) + [(15.4, lambda: pawn().crouch(False))] + \
+            dreh(16.2, 90.0, "geduckt 90° rechts", "Bow_Crouch_Turn_90_R_MH") + [(18.1, lambda: pawn().un_crouch(False)), (18.6, rechts(False))] + \
+            dreh(19.4, 80.0, "beim Zielen", None, 1.2) + [(20.8, rechts(True))]
+
+    # Anlauf/Stopp (Root-Motion-Montagen): Figur steht zur Kamera, dann Eingabe relativ zur Kamera; Stopp beim Loslassen
+    def bereit(g):
+        def fn():
+            p = pawn()
+            p.set_actor_location(st["start"], False, True)
+            r = unreal.Rotator(roll=0.0, pitch=0.0, yaw=st["frei_yaw"] - g)
+            p.get_controller().set_control_rotation(r)
+            p.set_actor_rotation(r, True)
+            st["dr"] = []
+        return fn
+
+    def los(g):
+        def fn():
+            st["zug"] = g
+            st["sp"] = []
+        return fn
+
+    def halt():
+        st.pop("zug", None)
+        st["halt_ort"] = pawn().get_actor_location()
+        st["halt_v"] = (pawn().get_velocity() * unreal.Vector(1, 1, 0)).length()
+        st["stopp_v"] = []
+
+    def v_probe():
+        if "stopp_v" in st:
+            st["stopp_v"].append((pawn().get_velocity() * unreal.Vector(1, 1, 0)).length())
+
+    def as_soll(label, anlauf, stopp, weg_min):
+        def fn():
+            mont = st.pop("dr", [])
+            p = pawn()
+            v = (p.get_velocity() * unreal.Vector(1, 1, 0)).length()
+            weg = ((p.get_actor_location() - st["halt_ort"]) * unreal.Vector(1, 1, 0)).length()
+            print(f"{TAG} Anlauf/Stopp {label}: Montagen {mont}, nach dem Loslassen {weg:.0f} cm geglitten, Tempo jetzt {v:.0f}, "
+                  f"fällt {p.get_editor_property('character_movement').is_falling()}, Höhe {p.get_actor_location().z - st['start'].z:.0f}")
+            if anlauf not in mont:
+                err(f"Anlauf {label}: {anlauf} lief nicht ({mont})")
+            if not any(m.startswith(stopp) for m in mont):
+                err(f"Stopp {label}: keine {stopp}*-Montage ({mont})")
+            if v > 5.0:
+                err(f"Stopp {label}: Figur steht nicht (Tempo {v:.0f})")
+            if weg < weg_min:
+                err(f"Stopp {label}: nur {weg:.0f} cm nach dem Loslassen (Root Motion soll ausgleiten, >= {weg_min:.0f})")
+            spitze = max(st.pop("stopp_v", [0.0]) or [0.0])
+            print(f"{TAG} Anlauf/Stopp {label}: Tempo beim Loslassen {st['halt_v']:.0f}, schnellstes danach {spitze:.0f}")
+            if spitze > 1.25 * st["halt_v"] + 10.0:
+                err(f"Stopp {label}: Ruck beim Stopp – {spitze:.0f} cm/s nach dem Loslassen bei {st['halt_v']:.0f} (soll <= 125 %)")
+        return fn
+
+    def as_spur(label):
+        def fn():
+            p = pawn()
+            cm = p.get_editor_property("character_movement")
+            bk = [c for c in p.get_components_by_class(unreal.ActorComponent) if "AshBogen" in c.get_class().get_name()][0]
+            w = {}
+            for k in ("AsLaeuft", "AsWarEingabe", "AsFrisch", "Zustand", "StoppAn", "LeerlaufLaeuft"):
+                try:
+                    w[k] = bk.get_editor_property(k)
+                except Exception:
+                    w[k] = "?"
+            print(f"{TAG} Spur {label}: Tempo {(p.get_velocity() * unreal.Vector(1, 1, 0)).length():.0f}, Beschl. {cm.get_current_acceleration().length():.0f}, "
+                  f"Ort {((p.get_actor_location() - st['start']) * unreal.Vector(1, 1, 0)).length():.0f}, Montage {montage_anim()}, {w}")
+        return fn
+
+    def ziel_im_stopp():
+        m = montage_anim()
+        print(f"{TAG} Anlauf/Stopp Zielen im Stopp: Montage {m}, Zustand {zustand()}")
+        if m and "_Stop_" in m:
+            err(f"Stopp: Zielen beendet den Stopp nicht ({m}) – die Zielhaltung bliebe verdeckt")
+
+    def abbruch_soll():
+        m = montage_anim()
+        v = (pawn().get_velocity() * unreal.Vector(1, 1, 0)).length()
+        print(f"{TAG} Anlauf/Stopp neue Eingabe im Stopp: Montage {m}, Tempo {v:.0f}")
+        if m and "_Stop_" in m:
+            err(f"Stopp: neue Eingabe bricht den Stopp nicht ab ({m})")
+        if v < 150.0:
+            err(f"Stopp: nach neuer Eingabe nur {v:.0f} cm/s (soll >= 150)")
+
+    def runde(t, g, label, anlauf, stopp, weg_min, lauf=1.0, duck=False):
+        return [(t, bereit(g))] + ([(t + 0.1, lambda: pawn().crouch(False))] if duck else []) + [(t + 0.5, los(g))] + [(t + 0.52 + i / 30.0, dr_probe) for i in range(int((lauf + 1.9) * 30))] + \
+               [(t + 0.5 + lauf, halt), (t + 0.5 + lauf + 2.0, as_soll(label, anlauf, stopp, weg_min))] + \
+               [(t + 0.53 + lauf + i / 30.0, v_probe) for i in range(50)]
+    STEPS += [(21.3, kamera_um(0.0)), (21.5, frei_seitlich)] + [(23.0 + i * 0.1, as_spur(f"{23.0 + i * 0.1:.1f}")) for i in range(14)] + \
+             runde(21.7, 90, "Lauf rechts", "Bow_Run_Right_RF_Start_MH", "Bow_Run_Right_Stop_", 40.0) + \
+             [(26.0, rechts(False))] + runde(26.3, 90, "Zielen rechts", "Bow_Walk_Right_RF_Start_Aim_MH", "Bow_Walk_Right_Aim_Stop_", 10.0) + \
+             [(30.6, rechts(True))] + runde(31.4, 180, "geduckt zurück", "Bow_Crouch_Bwd_Start_MH", "Bow_Crouch_Bwd_Stop_", 5.0, duck=True) + \
+             [(35.7, lambda: pawn().un_crouch(False)), (36.0, bereit(0)), (36.5, los(0)), (37.5, halt), (37.8, los(0)), (38.9, abbruch_soll), (39.0, halt), (39.25, rechts(False)), (39.55, ziel_im_stopp), (39.7, rechts(True)), (40.5, None)]
+    STEPS.sort(key=lambda x: x[0])   # Proben, Loslassen und Spur greifen ineinander
 
 
 if PART == "archer_seite_slot":   # Messhilfe 18.10.: Run_Right_RF als Montage im DefaultSlot (durch die ganze ABP-Kette), dabei seitwärts laufen

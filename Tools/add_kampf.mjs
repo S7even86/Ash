@@ -249,14 +249,17 @@ if (STEPS.includes("bauteil")) {
   ; Laufeingabe bricht einen laufenden Bogen-Dreh-Schritt ab (sonst hält die Wurzel-Drehung bis 1 s fest, Rückfall bewegung 17.10.)
   (bind bk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
   (bind bz (Class|ACAshBogen|GetZustand :self bk))
-  ; Abschluss-Prüfer 17.10.: Dreh-Schritte nur mit gesenktem Bogen (Zustand 1) und aufrecht – beim Zielen/Spannen und geduckt dreht
-  ; AshBogenDrehen direkt zur Kamera; ein laufender Dreh-Schritt endet, sobald das nicht mehr gilt
-  (bind bogen (and (== bz 1) (not (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)))))
+  ; Dreh-Schritte nur mit gesenktem Bogen (Zustand 1) – beim Zielen/Spannen dreht AshBogenDrehen direkt zur Kamera; ein laufender
+  ; Dreh-Schritt endet, sobald das nicht mehr gilt (Archer 18.10.: auch geduckt, Bow_Crouch_Turn_*)
+  (bind gd (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ch)))
+  (bind bogen (== bz 1))
   (if (and (and (and (>= bz 1) (<= bz 4)) ${V("Dreht")}) (or (not steht) (not bogen)))
     (Class|ACAshBogen|BgDrehStopp :self bk)
     (Variables|Default|SetDreht false))
-  ; S7even 17.10. nachmittags: gesenkter Bogen = „Patrouille aktiv“, nur Vorwärts-Animationen -> ohne Zielen dreht die Figur in Laufrichtung,
-  ; nicht zur Kamera -> keine Bogen-Dreh-Schritte mehr (DrehenBogen/BogenDrehZeilen bleiben unbenutzt stehen)
+  ; Archer 18.10. (Entwurf 2026-10-18-bogen-archer-bewegung): im Stand ab DrehAb Grad Dreh-Schritt Bow_Rotate_90/180_L/R bzw. geduckt
+  ; Bow_Crouch_Turn_* (BogenDrehZeilen: 0 L90, 1 R90, 2 L180, 3 R180, +4 geduckt); darunter folgt nur der Oberkörper (Zielversatz)
+  (if (and (and bogen steht) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
+    (CallFunction|DrehenBogen :Wahl (+ (select gd 4 0) (select (>= weit 135.0) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1)))))
   (if (and (and (and ${V("Haltung")} steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
     (CallFunction|Drehen :Wahl (select (>= weit 135.0) 4 (select (>= weit 67.5) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1))))))`);
 

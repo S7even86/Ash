@@ -2,7 +2,7 @@
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_bogen.mjs <schritt...>   (Editor offen, kein Play; Bauteil anlegen:
 // setup_combat_components.py AC_AshBogen, Pfeil: bogen_setup.py pfeil, Werte: bogen_setup.py werte)
 // Schritte: bauteil (Variablen, Funktionen, Ereignisse), haken (AshBogenSpannen vor TryChargeInteraction, AshBogenOhnePreset vor
-// FindStanceInteractionsPreset), drehen (AshBogenDrehen: immer zur Kamera, Tempo nur beim Zielen), abp (ABP_AshFigur Beine/AO/Sprint).
+// FindStanceInteractionsPreset), anlaufstopp (BgAnlaufStopp, Archer Aufgabe 4), drehen (AshBogenDrehen: immer zur Kamera, Tempo nur beim Zielen), abp (ABP_AshFigur Beine/AO/Sprint).
 // Alle Funktionen heißen Bg* – gleichnamige Funktionen anderer Bauteile (AC_AshKampf.Eingabe) bog der DSL sonst um (Lehre 16.10./17.10.).
 // DANACH IMMER: ue_remote.py "G:/Game/Tools/bogen_setup.py speichern" – der DSL kompiliert nur, speichert nicht.
 // Multicast-Ereignisse BgStopp, BgDrehStopp setzt Tools/ash_rpc.mjs /Game/Ash/Systems/Combat/AC_AshBogen <Name> --multicast (einmalig).
@@ -82,6 +82,34 @@ const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
 const ZIELT = `(Class|BPCharacterBase|GetShouldAiming :self ${FIG})`;
 const HB = `(Class|BPCharacterPlayer|GetHotbarContainer :self ${FIG})`;
 const INV = `(Class|BPCharacterPlayer|GetInventoryContainer :self ${FIG})`;
+
+// Server-Tick des Bogens (bauteil schreibt ihn, anlaufstopp schreibt ihn mit dem Anlauf/Stopp-Aufruf neu)
+const bgTick = mitAnlauf => `(fn BgTick ()
+  ; Server: Zustand 0/1/2 nachführen; beim Spannen Anteil rechnen, ohne Bogen oder ohne Zielen abbrechen
+  (bind hat (CallFunction|BgHatBogen))
+  (bind z ${V("Zustand")})
+  (bind ziel ${ZIELT})
+  (if (or (== z 3) (== z 4))
+    (if (and hat ziel)
+      ; Loslassen: ESRPG setzt beim Loslassen der linken Taste ShouldCharging aus (ItemMainInteraction -> SetChargingMode false)
+      (if (Class|BPCharacterBase|GetShouldCharging :self ${FIG})
+        ; Runde 3: ZitternEnde s nach dem vollen Spannen lässt die Figur von selbst ab (kein Pfeil verbraucht)
+        (bind bi (CallFunction|BgBogenIndex))
+        (if (> (- ${NOW} ${V("SpannStart")}) (+ (Utilities|Array|Get(acopy) ${W("BogenSpannzeit")} bi) ${W("ZitternEnde")}))
+          (CallFunction|BgAbbrechen)
+          (else
+            (CallFunction|BgSpannRechnen)))
+        (else
+          (CallFunction|BgLoslassen)))
+      (else
+        (CallFunction|BgAbbrechen)))
+    ; Zustand 5 solange ein Bogen-Schlag läuft (AC_AshKampf.Schlag 11..15)
+    (else
+      (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
+      (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0)))))
+  ; Archer Aufgabe 4: Anlauf/Stopp vor dem Leerlauf (der beendet seine Montage sonst über BgDrehStopp, auch die neue Anlauf-Montage)
+  ${mitAnlauf ? "(CallFunction|BgAnlaufStopp)" : ""}
+  (CallFunction|BgLeerlauf))`;
 
 if (STEPS.includes("bauteil")) {
   await ensureVars(BG, [
@@ -399,30 +427,7 @@ if (STEPS.includes("bauteil")) {
           (Variables|Default|SetZitterGier 0.0)
           (Variables|Default|SetZitterNeigung 0.0))))))`);
 
-  await writeFn(BG, "BgTick", [], `(fn BgTick ()
-  ; Server: Zustand 0/1/2 nachführen; beim Spannen Anteil rechnen, ohne Bogen oder ohne Zielen abbrechen
-  (bind hat (CallFunction|BgHatBogen))
-  (bind z ${V("Zustand")})
-  (bind ziel ${ZIELT})
-  (if (or (== z 3) (== z 4))
-    (if (and hat ziel)
-      ; Loslassen: ESRPG setzt beim Loslassen der linken Taste ShouldCharging aus (ItemMainInteraction -> SetChargingMode false)
-      (if (Class|BPCharacterBase|GetShouldCharging :self ${FIG})
-        ; Runde 3: ZitternEnde s nach dem vollen Spannen lässt die Figur von selbst ab (kein Pfeil verbraucht)
-        (bind bi (CallFunction|BgBogenIndex))
-        (if (> (- ${NOW} ${V("SpannStart")}) (+ (Utilities|Array|Get(acopy) ${W("BogenSpannzeit")} bi) ${W("ZitternEnde")}))
-          (CallFunction|BgAbbrechen)
-          (else
-            (CallFunction|BgSpannRechnen)))
-        (else
-          (CallFunction|BgLoslassen)))
-      (else
-        (CallFunction|BgAbbrechen)))
-    ; Zustand 5 solange ein Bogen-Schlag läuft (AC_AshKampf.Schlag 11..15)
-    (else
-      (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
-      (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0)))))
-  (CallFunction|BgLeerlauf))`);
+  await writeFn(BG, "BgTick", [], bgTick((await graphNames(BG)).includes("BgAnlaufStopp")));
   await compile(BG, false);
 
   const ECHT = "(Utilities|Time|GetRealTimeSeconds)";
@@ -562,6 +567,73 @@ async function spawnPins(fn, verbindungen) {
   console.log(`ASH-BG ${fn}: Spawn-Pins ${Object.keys(verbindungen)} verbunden`);
 }
 
+// Archer Aufgabe 4 (Plan 2026-10-18-bogen-archer-bewegung): Anlaufen/Abstoppen als Root-Motion-Montagen im Kanal StateSlot, Server.
+// Zeilen/Werte: bogen_setup.py archer_startstopp (AnlaufZeilen Haltung*4 + Richtung, StoppZeilen Haltung*8 + Richtung*2 + Fuß).
+// Danach bogen_setup.py speichern.
+if (STEPS.includes("anlaufstopp")) {
+  await ensureVars(BG, [["AnlaufZeilen", ROW, liste], ["StoppZeilen", ROW, liste], ["StoppLaenge", "float", liste], ["AnlaufAn", "bool", werte],
+    ["StoppAn", "bool", werte], ["AnlaufDauer", "float", werte], ["AsLaeuft", "int"], ["AsBis", "float"], ["AsWarEingabe", "bool"], ["AsFrisch", "bool"],
+    ["AsMontage", { class: "/Script/Engine.AnimMontage" }], ["AsHaltung", "int"]]);
+  await compile(BG, false);
+  const RICHT = d => `(select (<= (Math|Float|Absolute(Float) ${d}) 45.0) 0 (select (>= (Math|Float|Absolute(Float) ${d}) 135.0) 2 (select (> ${d} 0.0) 1 3)))`;
+  await writeFn(BG, "BgAnlaufStopp", [], `(fn BgAnlaufStopp ()
+  ; Server. Losgehen aus dem Stand -> Anlauf (Richtung der Eingabe zur Figur, AnlaufDauer s, dann übernimmt die Lauf-Mischung); Loslassen
+  ; im Lauf -> Stopp (Richtung der Bewegung, Fuß: linker Fuß höher = LU). Nur gesenkt oder zielend (Zustand 1/2), am Boden, ohne fremde
+  ; Montage (Leerlauf und Dreh-Schritt zählen nicht). Neue Eingabe bricht den Stopp ab, Loslassen den Anlauf; eine andere Montage
+  ; (Schlag, Treffer, Ausweichen …) oder ein Haltungswechsel (Zielen, Ducken) beendet beide sofort – der Kanal StateSlot läge sonst darüber.
+  (bind ch ${FIG})
+  (bind cm (Class|Character|GetCharacterMovement :self ch))
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch)))
+  (bind acc (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cm))
+  (bind eingabe (> (Math|Vector|VectorLength acc) 1.0))
+  (bind v (Transformation|GetVelocity :self ch))
+  (bind tempo (Math|Vector|VectorLengthXY v))
+  (bind gd (Movement|IsCrouching :self cm))
+  (bind frei (and (and (not (Movement|IsFalling :self cm)) (>= ${V("Zustand")} 1)) (<= ${V("Zustand")} 2)))
+  (bind h (+ (select gd 2 0) (select (== ${V("Zustand")} 2) 1 0)))
+  (bind lief ${V("AsLaeuft")})
+  (bind dreht (Class|ACAshKampf|GetDreht :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
+  (bind fremd (and (Animation|Montage|IsAnyMontagePlaying :self ai) (not (or (or ${V("LeerlaufLaeuft")} dreht) (> lief 0)))))
+  (bind stoppNeu (and (and (and ${W("StoppAn")} (not eingabe)) ${V("AsWarEingabe")}) (and (and frei (> tempo 120.0)) (not fremd))))
+  ; laufender Anlauf/Stopp endet (ohne neuen Stopp): Anlauf nach AnlaufDauer oder ohne Eingabe, Stopp bei Eingabe oder am Ende,
+  ; beide bei fremder Montage/Haltungswechsel; am natürlichen Stopp-Ende kein Abbruch (sonst träfe er einen folgenden Leerlauf)
+  (bind fremdNeu (or (!= h ${V("AsHaltung")}) (Utilities|Operators|NotEqual(!=) (Animation|Montage|GetCurrentActiveMontage :self ai) ${V("AsMontage")})))
+  (if (and (> lief 0) (not stoppNeu))
+    (if (or (or (not frei) fremdNeu) (or (and (== lief 1) (or (not eingabe) (> ${NOW} ${V("AsBis")}))) (and (== lief 2) (or eingabe (> ${NOW} ${V("AsBis")})))))
+      (if (or (== lief 1) (and (< ${NOW} (- ${V("AsBis")} 0.3)) (or (or (not frei) fremdNeu) eingabe)))
+        (CallFunction|BgDrehStopp))
+      (Variables|Default|SetAsLaeuft 0)))
+  (if stoppNeu
+    (bind d (.yaw (Math|Rotator|Delta(Rotator) (Math|Conversions|RotationFromXVector v) (Transformation|GetActorRotation :self ch))))
+    (bind mesh (Class|Character|GetMesh :self ch))
+    (bind fuss (select (> (.z (Transformation|GetSocketLocation :self mesh :InSocketName "ball_l")) (.z (Transformation|GetSocketLocation :self mesh :InSocketName "ball_r"))) 0 1))
+    (bind i (+ (* h 8) (+ (* ${RICHT("d")} 2) fuss)))
+    (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("StoppZeilen")} i))
+    (Variables|Default|SetLeerlaufLaeuft false)
+    (Variables|Default|SetAsMontage (Animation|Montage|GetCurrentActiveMontage :self ai))
+    (Variables|Default|SetAsHaltung h)
+    (Variables|Default|SetAsLaeuft 2)
+    (Variables|Default|SetAsBis (+ ${NOW} (Utilities|Array|Get(acopy) ${W("StoppLaenge")} i))))
+  ; Anlauf: einmal je Losgehen (AsFrisch), solange die Figur noch steht; ein laufender Dreh-Schritt endet erst (DrehTick)
+  (if (not eingabe)
+    (Variables|Default|SetAsFrisch true))
+  (if (and (and (and ${W("AnlaufAn")} eingabe) ${V("AsFrisch")}) (and (and frei (< tempo 30.0)) (and (not fremd) (not dreht))))
+    (bind da (.yaw (Math|Rotator|Delta(Rotator) (Math|Conversions|RotationFromXVector acc) (Transformation|GetActorRotation :self ch))))
+    (CallFunction|BgSpielen :Zeile (Utilities|Array|Get(acopy) ${W("AnlaufZeilen")} (+ (* h 4) ${RICHT("da")})))
+    (Variables|Default|SetLeerlaufLaeuft false)
+    (Variables|Default|SetAsMontage (Animation|Montage|GetCurrentActiveMontage :self ai))
+    (Variables|Default|SetAsHaltung h)
+    (Variables|Default|SetAsLaeuft 1)
+    (Variables|Default|SetAsBis (+ ${NOW} ${W("AnlaufDauer")}))
+    (Variables|Default|SetAsFrisch false))
+  (if (>= tempo 30.0)
+    (Variables|Default|SetAsFrisch false))
+  (Variables|Default|SetAsWarEingabe eingabe))`);
+  await compile(BG, false);
+  await writeFn(BG, "BgTick", [], bgTick(true));
+  await compile(BG, false);
+}
+
 if (STEPS.includes("drehen")) {
   // Task 4 (ersetzt bewegung_abp.mjs bogen_drehen): mit Bogen immer zur Kamera (Entscheidung 4), Tempo nur beim Zielen langsam
   const cm = "(Variables|Character|GetCharacterMovement)";
@@ -598,9 +670,11 @@ if (STEPS.includes("drehen")) {
   ; Archer-Bewegung (S7even 18.10., Entwurf 2026-10-18-bogen-archer-bewegung): alle Richtungen vorhanden -> immer zur Kamera, Tempo je Richtung
   (bind lauf (select geduckt (Math|Float|Lerp cr0 cr1 f) (Math|Float|Lerp st0 st1 f)))
   (bind tempo (* lauf (select (Variables|State|Interactions|GetShouldAiming) (Variables|Ash|Bogen|GetAshBogenZielAnteil) 1.0)))
+  ; Archer Aufgabe 4: im Stand ohne Zielen bleibt die Figur stehen (Oberkörper folgt per Zielversatz, ab 60° Dreh-Schritt in AC_AshKampf.DrehTick)
+  (bind folgt (or (> (Math|Vector|VectorLength acc) 1.0) (Variables|State|Interactions|GetShouldAiming)))
   (if bogen
     (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
-    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation true ${cm})
+    (Class|CharacterMovementComponent|SetUseControllerDesiredRotation folgt ${cm})
     (Class|CharacterMovementComponent|SetRotationRate (Math|Rotator|MakeRotator 0.0 0.0 (select (> (Variables|Default|GetAshBogenDrehTempo) 0.0) (Variables|Default|GetAshBogenDrehTempo) 540.0)) ${cm})
     ; ESRPGs Zielwerte selbst auf das Mocap-Tempo stellen (sonst zieht ESRPG das Höchsttempo zurück zu 515/232)
     (Variables|Settings|Base|SetRunSpeed tempo)

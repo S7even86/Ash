@@ -27,6 +27,7 @@
 #   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
 #   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
 #   archer_umrechnen / archer_pruefen  Archer Animset Pro -> MetaHuman (IK_UE4Mannequin_Archer, RTG_Archer_To_MH, MH/Archer/*_MH) und Prüfung
+#   archer_drehen / archer_startstopp  Dreh-Schritte (AC_AshKampf.BogenDrehZeilen) und Anlauf-/Stopp-Montagen (Root Motion, AC_AshBogen)
 #   archer_misch / archer_abp  Archer-Mischräume BS_AshArcher_St/StZiel/Cr/CrZiel, Zielversätze AO_AshArcher_*, Tempo je Richtung, Leerlauf Idle_02;
 #             ABP_AshFigur auf die Archer-Mischräume umhängen
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
@@ -1185,6 +1186,153 @@ if PART == "archer_misch":
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     print(TAG, "archer_misch", out, "TempoSt", je_winkel("St", "Run"), "TempoCr", je_winkel("Cr", None), "Gehen", je_winkel("St", "Walk"))
+
+# Aufgabe 4: Dreh-Schritte im Stand; Reihenfolge = AC_AshKampf.BogenDrehZeilen (DrehTick: + 4 geduckt, + 2 bei 180°, + 1 rechts)
+ARCHER_DREH = {"L90": "Bow_Rotate_90_L", "R90": "Bow_Rotate_90_R", "L180": "Bow_Rotate_180_L", "R180": "Bow_Rotate_180_R",
+               "CrL90": "Bow_Crouch_Turn_90_L", "CrR90": "Bow_Crouch_Turn_90_R", "CrL180": "Bow_Crouch_Turn_180_L", "CrR180": "Bow_Crouch_Trun_180_R"}
+
+if PART == "archer_drehen":
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    vorlage = next(r for r in rows if r[0] == "Faust_Drehen_L90")
+    laengen = []
+    for k, n in ARCHER_DREH.items():
+        pfad = f"{ARCHER_MH}/{n}_MH"
+        seq = unreal.load_asset(pfad)
+        if not seq:
+            fail(f"{pfad} fehlt")
+        laengen.append(seq.get_play_length())
+        zeile = f"Ash_Bogen_Archer_Drehen_{k}"
+        r = [zeile] + list(vorlage[1:])
+        r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+        r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{pfad}.{n}_MH'\"", r[2])
+        if zeile in namen:
+            rows[namen.index(zeile)] = r
+        else:
+            rows.append(r)
+            namen.append(zeile)
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    kbp = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshKampf")
+    kcdo = unreal.get_default_object(kbp.generated_class())
+    kcdo.set_editor_property("BogenDrehZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Archer_Drehen_{k}") for k in ARCHER_DREH])
+    kcdo.set_editor_property("BogenDrehLaenge", laengen)
+    unreal.BlueprintEditorLibrary.compile_blueprint(kbp)
+    kbp.modify()
+    print(TAG, "archer_drehen", [round(x, 2) for x in laengen], eal.save_loaded_asset(kbp, only_if_is_dirty=False))
+
+# Aufgabe 4: Anlaufen/Abstoppen als Root-Motion-Montagen (Wurzelweg zählt: Anlauf 1 s bis 277 cm/s, Lauf-Stopp gleitet 1,9 m – die Figur selbst
+# beschleunigt in 0,2 s und bremst auf 25 cm, In-Place-Fassungen rutschten). Reihenfolge = AC_AshBogen.AnlaufZeilen (Haltung*4 + Richtung)
+# und StoppZeilen (Haltung*8 + Richtung*2 + Fuß); Haltung 0 St (Laufen), 1 StZiel (Gehen mit Zielen), 2 Cr, 3 CrZiel; Richtung 0 vor,
+# 1 rechts, 2 zurück, 3 links; Fuß 0 = linker Fuß oben (LU), 1 = rechter (RU). Seitlich beim Anlauf je die Führungsfuß-Fassung wie im Lauf.
+ARCHER_AS_RICHTUNG = ("Fwd", "Right", "Bwd", "Left")
+ANLAUF_TEMPO = {"St": 1.5, "StZiel": 1.5, "Cr": 1.0, "CrZiel": 1.0}   # Anlauf-Abspieltempo: nach AnlaufDauer (0,45 s) hat die Wurzel etwa das Lauf-Tempo
+
+
+def stopp_einstieg(seq, ziel):
+    """Stopp-Montage ohne Ruck: ab dem Bild, in dem die Wurzel das Lauf-Tempo ziel hat (nach dem schnellsten Bild); ist die Animation
+    langsamer als ziel, ab dem schnellsten Bild und entsprechend schneller (0,7..1,8). -> (Startzeit, Abspieltempo)"""
+    nf = AL.get_num_frames(seq)
+    dt = seq.get_play_length() / max(nf, 1)
+    v = [(AL.get_bone_pose_for_frame(seq, "root", f + 1, False).translation - AL.get_bone_pose_for_frame(seq, "root", f, False).translation).length() / dt for f in range(nf)]
+    spitze = max(range(len(v)), key=lambda i: v[i])
+    if v[spitze] <= ziel:
+        return spitze * dt, min(1.8, max(0.7, ziel / max(v[spitze], 1.0)))
+    f = next((i for i in range(spitze, len(v)) if v[i] <= ziel), spitze)
+    return f * dt, 1.0
+
+
+def archer_anlauf_name(h, r):
+    seite = {"Left": "Left_LF", "Right": "Right_RF"}.get(r, r)
+    return {"St": f"Bow_Run_{seite}_Start", "StZiel": f"Bow_Walk_{seite}_Start_Aim", "Cr": f"Bow_Crouch_{r}_Start", "CrZiel": f"Bow_Crouch_{r}_Start_Aim"}[h]
+
+
+def archer_stopp_name(h, r, f):
+    return {"St": f"Bow_Run_{r}_Stop_{f}", "StZiel": f"Bow_Walk_{r}_Aim_Stop_{f}", "Cr": f"Bow_Crouch_{r}_Stop_{f}", "CrZiel": f"Bow_Crouch_{r}_Stop_{f}_Aim"}[h]
+
+
+if PART == "archer_startstopp":
+    HALT = ("St", "StZiel", "Cr", "CrZiel")
+    anlauf = [archer_anlauf_name(h, r) for h in HALT for r in ARCHER_AS_RICHTUNG]
+    stopp = [archer_stopp_name(h, r, f) for h in HALT for r in ARCHER_AS_RICHTUNG for f in ("LU", "RU")]
+    RM = f"{ARCHER_V}/RootMotion"
+    fehlt = [n for n in anlauf + stopp if not eal.does_asset_exist(f"{RM}/{n}")]
+    if fehlt:
+        fail(f"Quellen fehlen: {fehlt[:5]}")
+    mh_mesh = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    rtg = unreal.load_asset("/Game/Ash/Characters/Animations/RTG_Archer_To_MH")
+    todo = [eal.find_asset_data(f"{RM}/{n}") for n in anlauf + stopp if not eal.does_asset_exist(f"{ARCHER_MH}/{n}_MH")]
+    for k in range(0, len(todo), 40):
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(todo[k:k + 40], unreal.load_asset(ARCHER_MESH), mh_mesh, rtg, "", "", "", "_MH", ARCHER_MH, False, False, True)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+        unreal.SystemLibrary.collect_garbage()
+    weg = {}
+    for n in anlauf + stopp:
+        seq = unreal.load_asset(f"{ARCHER_MH}/{n}_MH")
+        if not seq.get_editor_property("enable_root_motion") or seq.get_editor_property("force_root_lock"):
+            seq.set_editor_property("enable_root_motion", True)
+            seq.set_editor_property("force_root_lock", False)
+            eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        nf = AL.get_num_frames(seq)
+        weg[n] = round((AL.get_bone_pose_for_frame(seq, "root", nf, False).translation - AL.get_bone_pose_for_frame(seq, "root", 0, False).translation).length())
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    handles, laengen, einstieg = {"Anlauf": [], "Stopp": []}, [], []
+    fcdo = unreal.get_default_object(unreal.load_asset(FIGUR).generated_class())
+    t_st, t_cr, za = list(fcdo.get_editor_property("AshBogenTempoSt")), list(fcdo.get_editor_property("AshBogenTempoCr")), fcdo.get_editor_property("AshBogenZielAnteil")
+    lauf_tempo = {"St": t_st, "StZiel": [za * x for x in t_st], "Cr": t_cr, "CrZiel": [za * x for x in t_cr]}
+    winkel = {"Fwd": 0, "Right": 2, "Bwd": 4, "Left": 2}   # Index in AshBogenTempoSt/Cr (0/45/90/135/180°)
+    halt_von = {n: (h, r) for h in HALT for r in ARCHER_AS_RICHTUNG for n in [archer_anlauf_name(h, r)] + [archer_stopp_name(h, r, f) for f in ("LU", "RU")]}
+    def links_oben(n):
+        sq = unreal.load_asset(f"{ARCHER_MH}/{n}_MH")
+        h_, r_ = halt_von[n]
+        t0 = stopp_einstieg(sq, lauf_tempo[h_][winkel[r_]])[0]
+        return _cs(sq, "ball_l", t0).z > _cs(sq, "ball_r", t0).z
+    sortiert = []
+    for i in range(0, len(stopp), 2):
+        a_, b_ = stopp[i], stopp[i + 1]
+        la, lb = links_oben(a_), links_oben(b_)
+        sortiert += [b_, a_] if (not la and lb) else [a_, b_]
+        if la == lb:
+            print(TAG, "Stopp-Fuß gleich bei", a_, b_, "links oben" if la else "rechts oben")
+    for art, liste_ in (("Anlauf", anlauf), ("Stopp", sortiert)):
+        for n in liste_:
+            zeile = f"Ash_Bogen_Archer_{art}_{n[4:]}"
+            h, rr = halt_von[n]
+            seq = unreal.load_asset(f"{ARCHER_MH}/{n}_MH")
+            if art == "Anlauf":
+                start, rate = 0.0, ANLAUF_TEMPO[h]
+            else:
+                start, rate = stopp_einstieg(seq, lauf_tempo[h][winkel[rr]])
+                laengen.append(round((seq.get_play_length() - start) / rate, 3))
+                einstieg.append((n[4:], round(start, 2), round(rate, 2)))
+            r = [zeile, "(Montage=None)", zeile_text(f"{ARCHER_MH}/{n}_MH", f"{n}_MH", "StateSlot", 0.15, 0.25, rate, start)]
+            if zeile in namen:
+                rows[namen.index(zeile)] = r
+            else:
+                rows.append(r)
+                namen.append(zeile)
+            handles[art].append(zeile)
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    bp = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bp.generated_class())
+    cdo.set_editor_property("AnlaufZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=z) for z in handles["Anlauf"]])
+    cdo.set_editor_property("StoppZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=z) for z in handles["Stopp"]])
+    cdo.set_editor_property("StoppLaenge", laengen)
+    cdo.set_editor_property("AnlaufAn", True)
+    cdo.set_editor_property("StoppAn", True)
+    cdo.set_editor_property("AnlaufDauer", 0.45)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    print(TAG, "archer_startstopp: umgerechnet", len(todo), "Zeilen", len(handles["Anlauf"]), "+", len(handles["Stopp"]),
+          "Wurzelweg Anlauf St", [weg[n] for n in anlauf[:4]], "Stopp St", [weg[n] for n in stopp[:8]], "Stopp-Einstieg (Zeile, ab s, Tempo)", einstieg)
 
 if PART == "archer_abp":
     # ABP_AshFigur: Mocap-Mischräume/Zielversätze -> Archer (nach Asset-Namen; die geduckten Knoten in Aufgabe 3 über ihre Namen)
