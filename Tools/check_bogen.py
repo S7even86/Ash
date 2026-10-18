@@ -11,6 +11,8 @@
 #        die Zielneigung des Gasts und der Gast die des Hosts; steckende Pfeile in beiden Welten an derselben Stelle (<= 5 cm)
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
+#   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   arm_vergleich (Messhilfe 18.10.): Bilder Armtest_normal / _ohne_kleidung in Ash/Saved/BogenRig
 #   schlag_kombo_ziel (1 Spieler, 18.10.): ganze Bogen-Kombo + Ende ohne Zughaltung (Zughand nie am Gesicht)
 #   schlag_lauf (1 Spieler, 18.10.): Bogen-Schlag aus dem Lauf nur Oberkörper, Tempo bleibt über 60 % des Lauftempos
 #   stance_zucken (1 Spieler, 18.10.): Jess-Schicht schaltet beim Montage-Start nie auf ESRPG-Haltung (Befund A Übergangs-Prüfung)
@@ -2756,6 +2758,69 @@ def lauf_soll():
 if PART == "schlag_lauf":   # laufen, Linksklick ohne Zielen -> Oberkörper-Schlag, Tempo bleibt
     STEPS = UE_START + [(8.2, ue_bereit(0)), (8.6, ue_geh(0)), (9.6, lambda: st.update(ls=[])), (9.62, links(False)), (9.67, links(True))] + \
             [(9.64 + i / 30.0, lauf_probe) for i in range(22)] + [(10.4, ue_halt), (10.45, lauf_soll), (11.0, None)]
+
+# Messhilfe 18.10. (S7even: „der Arm sieht noch immer gebrochen aus“): Spielfigur in Zielhaltung, Spielersicht – normal, ohne Kleidung,
+# (Ergebnis 18.10.: unter dem Hemd hat der MetaHuman keinen Rumpf – die Falte sitzt am Übergang Arm/Hemd-Armloch; Nachbearbeitung
+# abschalten macht die Figur unsichtbar, darum nicht mehr drin)
+def armtest_teile(was):
+    def fn():
+        p = pawn()
+        haupt = p.get_editor_property("mesh")
+        teile = [c for c in p.get_components_by_class(unreal.SkeletalMeshComponent) if c != haupt]
+        print(f"{TAG} Armtest {was}: Teile {[c.get_name() + ':' + (c.get_skeletal_mesh_asset().get_name() if c.get_skeletal_mesh_asset() else '-') for c in teile]}")
+        if was == "ohne_kleidung":
+            for c in teile:
+                if "Outfit" in c.get_name() or "Torso" in c.get_name() or "Cloth" in c.get_name() or (c.get_skeletal_mesh_asset() and "Outfit" in c.get_skeletal_mesh_asset().get_name()):
+                    c.set_visibility(False, True)
+    return fn
+
+
+if PART == "arm_vergleich":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, kamera_gier(90.0)), (8.6, rechts(False)),
+             (9.6, armtest_teile("normal")), (9.7, lambda: bild("Armtest_normal")()), (10.0, armtest_teile("ohne_kleidung")), (10.3, lambda: bild("Armtest_ohne_kleidung")()),
+             (10.6, rechts(True)), (11.0, None)]
+
+# S7even 18.10. nachmittags: „wenn man lange zeit aimt und die maus nicht bewegt und sie dann wieder bewegen will dreht sich die kamera
+# nicht, nur der spieler“ – lange zielen, dann Maus-Eingabe (AddYawInput wie die Maus) und messen: Steuerdrehung, Kamera, Figur
+def kl_maus(an):
+    return lambda: st.update(kl_maus=an)
+
+
+def kl_probe(label):
+    def fn():
+        p = pawn()
+        pc = p.get_controller()
+        if st.get("kl_maus"):
+            pc.add_yaw_input(1.5)   # wie eine gleichmäßige Mausbewegung nach rechts
+        cam = p.get_component_by_class(unreal.CameraComponent)
+        st.setdefault("kl", {}).setdefault(label, []).append((pc.get_control_rotation().yaw, cam.get_world_rotation().yaw, p.get_actor_rotation().yaw,
+                                                              unreal.GameplayStatics.get_global_time_dilation(world())))
+    return fn
+
+
+def kl_soll(label):
+    def fn():
+        pr = st.get("kl", {}).get(label, [])
+        if len(pr) < 10:
+            err(f"Kamera lang {label}: zu wenig Proben")
+            return
+        w = lambda a, b: (b - a + 540.0) % 360.0 - 180.0
+        dc, dk, df = (w(pr[0][i], pr[-1][i]) for i in range(3))
+        print(f"{TAG} Kamera lang {label}: Steuerung {dc:.0f}°, Kamera {dk:.0f}°, Figur {df:.0f}°, Zeitlupe {min(x[3] for x in pr):.2f}..{max(x[3] for x in pr):.2f}")
+        if abs(dc) < 20.0:
+            err(f"Kamera lang {label}: Maus dreht die Steuerung nicht ({dc:.0f}°)")
+        elif abs(dk) < 0.6 * abs(dc):
+            err(f"Kamera lang {label}: Kamera folgt nicht ({dk:.0f}° bei Steuerung {dc:.0f}°)")
+    return fn
+
+
+if PART == "kamera_lang":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, kamera_gier(90.0)),
+             (8.0, rechts(False)), (20.0, kl_maus(True))] + [(20.0 + k / 30.0, kl_probe("nur zielen")) for k in range(30)] + \
+            [(21.1, kl_maus(False)), (21.2, kl_soll("nur zielen")), (21.4, rechts(True)),
+             (22.0, rechts(False)), (22.8, links(False)), (35.0, kl_maus(True))] + [(35.0 + k / 30.0, kl_probe("gespannt")) for k in range(30)] + \
+            [(36.1, kl_maus(False)), (36.2, kl_soll("gespannt")), (36.4, links(True)), (36.8, rechts(True)), (37.2, None)]
+    STEPS.sort(key=lambda x: x[0])
 
 PREPARE = {}
 if PART == "material":
