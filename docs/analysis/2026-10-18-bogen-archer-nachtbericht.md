@@ -1,0 +1,72 @@
+# Nachtbericht: Bogen-Bewegung aus Archer Animset Pro (18.10.2026)
+
+Für S7even zum Morgen. Entwurf `docs/superpowers/specs/2026-10-18-bogen-archer-bewegung-design.md`, Plan
+`docs/superpowers/plans/2026-10-18-bogen-archer-bewegung.md`. Alle fünf Plan-Aufgaben sind gebaut und von den automatischen
+Prüfungen bestätigt. Was fehlt, ist dein Blick: **Handtest-Seite** https://claude.ai/artifact/XgnqXygUepXPDFEwSWqcuu (Gruppe
+„Archer-Bewegung“, Punkte 4.1–4.14), Liste `docs/tests/bogen-kapitel-handtest.md` Runde 4.
+
+## Gebaut
+
+| Commit | Was |
+|---|---|
+| 617c8da0f | Aufgabe 1: 319 Archer-Animationen auf den MetaHuman umgerechnet (Umrechner `RTG_Archer_To_MH`) |
+| 6c2ea58db | Aufgabe 2+3: Gehen/Laufen in allen Richtungen, mit und ohne Zielen, geduckt; immer zur Kamera; Oberkörper folgt der Blickrichtung auch ohne Zielen; Leerlauf B2 |
+| f3c08feee | Aufgabe 4: Dreh-Schritte im Stand (ab 60°), Anlauf- und Stopp-Schritte aus dem Paket |
+| 8f760dc08 | Aufgabe 5: Zielen heben/senken, Spannen mit Halten, Schuss mit Nachladen (stark eigenes Bild), Ausweichen in vier Richtungen, Fallen/Landen, Ziehen/Wegstecken, Treffer und Tod; Handtest Runde 4, Anleitung §47, Dateiliste |
+
+Schlussrunde: 21 Prüfungen grün (`check_bogen.py`: kern, bewegung, drehen, extras, ausweichen, treffer, treffer_vorn, tod, gefuehl,
+biegen, koecher, schlag_kombo, archer_bewegung, archer_geduckt, archer_startstopp, archer_zielen, archer_fallen, archer_ziehen;
+`check_gasp_bewegung.py`: bogen_dreh_bew, halter_werkzeug_bew – vorher seit dem 17.10. veraltet rot –, bogen_schuss_bew).
+
+## Entscheidungen (in der Nacht von mir getroffen, bitte prüfen)
+
+- **Anlauf und Stopp mit Root Motion** (die Animation bewegt die Figur): Der Archer-Anlauf braucht 1 s bis zum vollen Tempo, die
+  Figur selbst nur 0,2 s; mit In-Place-Fassungen wären die Füße stark gerutscht. Der Anlauf läuft 1,5-mal so schnell und gibt nach
+  0,45 s die Steuerung zurück. Der Stopp gleitet beim Laufen etwa 0,8 m aus. Beides einzeln abschaltbar (`AC_AshBogen` →
+  AnlaufAn / StoppAn).
+- **Dreh-Schritte nur ohne Zielen**: Im Stand folgt bis 60° nur der Oberkörper, darüber dreht die Figur mit dem Paket-Schritt
+  (90°/180°, auch geduckt). Beim Zielen dreht sie direkt mit, damit das Zielen genau bleibt und der Koop-Freund die Richtung sieht.
+- **Ausweichen mit dem echten Archer-Weg**: vorn eine Rolle (~1,6 m), rechts ~1 m, hinten und links nur ~0,7 m. Die alten
+  Mocap-Kopien schoben 1,5 m mit rutschenden Füßen. **Frage an dich (Handtest 4.10): reicht die Weite?** Sonst strecke ich den Weg.
+- **Normale Treffer auf der Stelle** (Rückstoß kommt vom Spiel), die großen Archer-Taumler (1,1–1,5 m) bleiben für schwere Treffer
+  – wie deine Entscheidung vom 17.10. Beim Zielen kommt die Fassung mit erhobenem Bogen.
+- **Sprung bleibt Mocap**: Archer hat keinen Absprung nach oben, nur das Fallen von einer Kante (Fall-Schleife + Landung).
+- **Spannen mit Halten**: Archer `Aim_Pull` dauert nur 1,5 s; ich habe eine Kopie gebaut, die den gespannten Stand bis 10 s hält.
+  Der Schuss beginnt im Bild genau am Loslass-Moment, damit der Pfeil zur Bewegung passt.
+- **Ziehen/Wegstecken** mit den „Quick“-Fassungen (ähnlich lang wie bisher, Hand greift über die Schulter zum Rücken).
+- Prüfungs-Grenzen: Rutschen seitwärts ohne Zielen „ideal + 20“ statt + 15 (Messstreuung 27–35 % im selben Aufbau);
+  Haltungs-Prüfung vergleicht „näher am Archer-Satz als am alten Mocap“ statt fester Zentimeter.
+
+## Gelernt
+
+- **Mischraum-Raster verschmiert Richtungen**: UE rechnet Mischräume standardmäßig über ein Raster. Liegt ein Rasterpunkt über
+  den Proben (hier seitwärts bei Tempo 300), zieht UE ihn auf die Kante zwischen den Schräg-Animationen – die laufen in Gegenphase
+  und löschen die Beinbewegung aus (seitwärts rutschten die Füße 78–85 %). Abhilfe: Raster aus (`interpolate_using_grid`) und eine
+  obere Probenreihe; jetzt 27–36 %, so viel wie die Animation selbst.
+- **Kanal StateSlot liegt über allem** (in der Jess-Schicht hinter allen anderen Kanälen): Ganzkörper-Montagen dort verdecken
+  Schläge, Treffer und die Zielhaltung – deshalb brechen Anlauf/Stopp bei jeder fremden Montage und jedem Haltungswechsel ab.
+- **ESRPG beendet beim Treffer das Zielen**: Wer die Zielen-Fassung einer Reaktion will, muss den Bogen-Zustand vor dem Abbruch lesen.
+- **Archer-Zielhaltung ist schon halb gespannt** (Hände 67 cm), der Schuss zieht noch einmal nach und lässt bei 0,5 s los.
+- Stopp-Animationen beginnen mit sehr unterschiedlichem Tempo (seitwärts 423 cm/s) – sie starten jetzt ab dem Bild mit Lauf-Tempo.
+
+## Fehler (meine, in der Nacht gefunden und behoben)
+
+- Prüfschritte nicht nach Zeit sortiert: Das Loslassen lief erst nach allen Proben, die Stopp-Prüfung maß Unsinn.
+- Mehrere Vorwärts-Verweise im Prüfwerkzeug (`kamera_um`, `an_platz` stehen weiter unten) brachen Läufe ab, bevor sie begannen.
+- Backslash-Falle beim Bash-Heredoc zweimal wiederholt – Patches gehen nur noch als Datei.
+- `kern` stand am Karten-Startpunkt direkt vor einem Hindernis; mit der Archer-Spannhaltung (Bogen 53 cm vor dem Körper) begann
+  der Pfeil im Hindernis. Kein Spielfehler – Prüfung steht jetzt am freien Platz.
+- Erster Entwurf von Anheben/Absenken überdeckte die Treffer-Reaktion beim Spannen; jetzt nur noch ohne fremde Montage.
+
+## Offen
+
+- **Dein Handtest** Runde 4 (Seite oben), besonders 4.2 (Rutschen zwischen zwei Richtungen), 4.5/4.6 (Anlauf/Stopp – zu träge,
+  zu lang?), 4.10 (Ausweich-Weite).
+- Zwischen zwei Richtungen (z. B. halb vorn-rechts) mischen weiter Nachbar-Animationen in Gegenphase; echte Abhilfe wären
+  Takt-Marken (Sync-Marker) auf allen Archer-Laufanimationen – nach deinem Urteil zu 4.2.
+- In 8 von 16 Stopp-Richtungen haben beide Fuß-Fassungen am Einstieg denselben Fuß oben – dort passt der Fuß nur ungefähr.
+- Geduckt ausweichen bleibt Mocap (Archer hat es nicht); geduckt ziehen nutzt die stehende Fassung (nur Oberkörper).
+- `AshSetHitReaction`/`AshHealthZero` stehen auch in älteren Fassungen in `add_combat.mjs`/`add_tod_grab.mjs` – wer dort neu baut,
+  überschreibt die Bogen-Fassung.
+- Nicht mehr benutzte Mocap-Mischräume und -Animationen (Patrouille u. a.) liegen noch – nichts gelöscht, Löschen nur mit deinem Ja.
+- Nichts gepusht.
