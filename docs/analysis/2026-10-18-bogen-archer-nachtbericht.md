@@ -117,7 +117,7 @@ Bleibt (klein oder gewollt):
   (Zughand am Gesicht), der dritte zog die Hand mitten im Schlag 0,4 s zurück wie beim Spannen. Jetzt startet jeder Schlag nach der
   Zielhaltung und blendet aus, bevor die Hand zurückkommt (Kombo-Fenster endet dort, Treffer-Momente liegen alle davor); dritter Schlag
   `Bow_Melee04_Light` statt `Bow_Melee03_Light` (weiter drei leichte, zwei harte). Prüfung `schlag_kombo_ziel` (ganze Kombo + Ende):
-  33 -> 0 Proben mit Zughand am Gesicht. `Bow_Melee03_Light_MH_Oben` ist dadurch unbenutzt – löschen nur mit deinem Ja.
+  33 -> 0 Proben mit Zughand am Gesicht. Die dadurch unbenutzte Kopie `Bow_Melee03_Light_MH_Oben` ist mit deinem Ja gelöscht.
 - Koop: Anlauf, Stopp, Dreh-Schritt und Heben/Senken starten nur auf dem Server – beim Freund kommen sie eine Netzlaufzeit später.
 
 ## Offen
