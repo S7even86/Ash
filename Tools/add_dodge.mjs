@@ -131,11 +131,14 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
       (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)))
       (bind cm (Class|Character|GetCharacterMovement :self ch))
       (bind halt ${HALT})
-      ; Bogen-Kapitel Task 8: Bogen in der Hand -> hinten/links/rechts Bogen-Ausweichen (Kopien mit Wurzelweg), vorn die normale Rolle;
-      ; Diagonalen hinten -> hinten (Figur dreht um die Abweichung wie bei den Rollen)
+      ; Bogen-Kapitel Task 8: Bogen in der Hand -> Bogen-Ausweichen; Diagonalen -> vorn/hinten (Figur dreht um die Abweichung wie bei den
+      ; Rollen). Archer 18.10.: aufrecht alle vier Richtungen (Archer-Satz, BogenAnims + 8 beim Zielen/Spannen), geduckt nur hinten/links/rechts
+      ; (Mocap-Kopien, BogenAnimsCr), vorn geduckt die normale Rolle
       (bind bogenk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
-      (bind bwahl (select (or (== Wahl 6) (== Wahl 7)) 1 Wahl))
-      (bind bogenweg (and (>= (Class|ACAshBogen|GetZustand :self bogenk) 1) (and (>= bwahl 1) (<= bwahl 3))))
+      (bind bwahl (select (or (== Wahl 6) (== Wahl 7)) 1 (select (or (== Wahl 4) (== Wahl 5)) 0 Wahl)))
+      (bind bogenweg (and (>= (Class|ACAshBogen|GetZustand :self bogenk) 1) (or (not (Movement|IsCrouching :self cm)) (and (>= bwahl 1) (<= bwahl 3)))))
+      (bind bz (Class|ACAshBogen|GetZustand :self bogenk))
+      (bind bziel (select (and (>= bz 2) (<= bz 4)) 8 0))
       (bind wahl2 (select bogenweg bwahl Wahl))
       (bind schritt (or ${V("SchrittModus")} bogenweg))
       (bind now (Utilities|Time|GetGameTimeinSeconds))
@@ -177,7 +180,7 @@ await writeFn(DG, "Rollen", [["WorldDir", { refPath: "/Script/CoreUObject.Vector
         ; Bogen-Kapitel: Ausweichen beendet ein laufendes Spannen (nichts verbraucht)
         (if (>= (Class|ACAshBogen|GetZustand :self bogenk) 3)
           (Class|ACAshBogen|BgAbbrechen :self bogenk))
-        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select bogenweg (select (Movement|IsCrouching :self cm) (Utilities|Array|Get(acopy) ${T("BogenAnimsCr")} bwahl) (Utilities|Array|Get(acopy) ${T("BogenAnims")} bwahl))
+        (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select bogenweg (select (Movement|IsCrouching :self cm) (Utilities|Array|Get(acopy) ${T("BogenAnimsCr")} bwahl) (Utilities|Array|Get(acopy) ${T("BogenAnims")} (+ bwahl bziel)))
           (select ${V("SchrittModus")} (Utilities|Array|Get(acopy) ${T("SchrittAnims")} Wahl) (Utilities|Array|Get(acopy) ${T("DodgeAnims")} Wahl)))))
         (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
         (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)

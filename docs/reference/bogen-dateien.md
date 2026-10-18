@@ -101,3 +101,22 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 - Mischraum `BS_AshBogen_Patrouille` (Kopie der Achsen von `BS_AshBogen_St`, jede Richtung vorwärts); `ABP_AshFigur` gesenkt aufrecht.
 - Leerlauf-Zeilen `Ash_Bogen_Leerlauf_1..4` = `Bow_Patrol_Act_Idle02..05`.
 - `BP_AshPlayerCharacter.AshBogenDrehen`: ohne Zielen aufrecht in Laufrichtung, Tempo `AshBogenTempoPatrouille`; `AC_AshKampf.DrehTick`: keine Bogen-Dreh-Schritte.
+
+## Archer-Bewegung (18.10., ersetzt „Patrouille aktiv“)
+
+- Quelle `Vendor/ArcherAnimsetPro` (UE4-Mannequin), Umrechner `Characters/Animations/IK_UE4Mannequin_Archer` + `RTG_Archer_To_MH`,
+  Ziel `Characters/Animations/Bewegung/MH/Archer/*_MH`: 319 Animationen (In-Place für Fortbewegung/Zielen, Root Motion für Drehen,
+  Ausweichen, Treffer, Tod, Sprung) + 48 Root-Motion-Fassungen für Anlauf/Stopp (`Bow_Run/Walk/Crouch_*_Start/Stop_*_MH`).
+- Eigene Kopien: `Bow_InPlace_Aim_Pull_Halten_MH` (Spannen, Endstand bis 10 s), `Bow_Falling_Loop_Ash_MH` (Fallen ohne Root Motion).
+- Mischräume `Bewegung/BS_AshArcher_St/StZiel/Cr/CrZiel`, Zielversätze `Bewegung/AO_AshArcher_St/StZiel/Cr/CrZiel`; die 36 LookAt-Posen
+  sind additiv (Grundpose LookAt_C).
+- Zeilen in `DT_AshAnimations_Player`: `Ash_Bogen_Archer_*` (Leerlauf, Drehen_*, Anlauf_*, Stopp_*, Spannen, Schuss_*, ZielAn_*, ZielAus,
+  Ausweichen_*, Treffer_*, Tod_*, Fallen, Landung).
+- Logik: `AC_AshBogen.BgAnlaufStopp`, `BgZielWechsel`, `BgSpielen` (merkt `LetzteMontage`); `AC_AshKampf.DrehTick` (Bogen-Dreh-Schritte wieder
+  an); `AC_AshDodge.Rollen` (16 Bogen-Plätze); `BP_AshPlayerCharacter.AshBogenDrehen`, `AshSetHitReaction`, `AshHealthZero`;
+  `AC_AshHolster.ZiehAnims` 8–11.
+- Werkzeuge: `bogen_setup.py archer_umrechnen/archer_pruefen/archer_misch/archer_abp/archer_drehen/archer_startstopp/archer_treffer_tod/
+  archer_ausweichen/archer_fallen/archer_zielen`, `add_bogen.mjs abp/drehen/anlaufstopp/zielwechsel/treffer/tod`, `add_kampf.mjs bauteil
+  --only DrehTick`, `add_dodge.mjs --only Rollen`, `bewegung_setup.py halterung_daten/zieh_marken`.
+- Nicht mehr benutzt (liegen noch, nichts gelöscht): `BS_AshBogen_Patrouille`, `BS_AshBogen_St/Cr`, `AO_AshBogen_St/Cr`, die Patrouille- und
+  Mocap-Bewegungs-Animationen, die In-Place-Fassungen der Archer-Anlauf/Stopp-Animationen.

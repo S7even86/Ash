@@ -2016,3 +2016,27 @@ Taste loslassen = abbrechen, kein Pfeil weg. Ohne Zielen macht die linke Taste m
 
 **Animationen:** alle aus `Vendor/Bow_MocapAnimPack`, umgerechnet nach `Content/Ash/Characters/Animations/Bewegung/MH/Bogen/*_MH`
 (Übersicht `docs/reference/bogen-dateien.md`).
+
+**Runde 4 – Archer-Bewegung (18.10., Entwurf `docs/superpowers/specs/2026-10-18-bogen-archer-bewegung-design.md`, Plan `docs/superpowers/plans/2026-10-18-bogen-archer-bewegung.md`):**
+Alles mit dem Bogen kommt jetzt aus **Archer Animset Pro** (umgerechnet nach `Content/Ash/Characters/Animations/Bewegung/MH/Archer/*_MH`,
+Umrechner `RTG_Archer_To_MH`). Überholt sind damit oben: Bewegung gesenkt („Patrouille aktiv“), Drehen in Laufrichtung, Ausweichen,
+Treffer, Tod, Leerlauf, Spann- und Schuss-Animation, Ziehen/Wegstecken. Sprint (`Bow_Sprint`), Bogen-Schlag-Kombo und der Sprung bleiben Mocap.
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| Laufen/Gehen mit Bogen, alle Richtungen | `ABP_AshFigur` spielt **`BS_AshArcher_St`** (ohne Zielen), **`BS_AshArcher_StZiel`** (zielend), **`BS_AshArcher_Cr` / `BS_AshArcher_CrZiel`** (geduckt) ← `bogen_setup.py archer_misch` | Proben = Fuß-Tempo je Richtung; **Raster-Interpolation aus** und obere Reihe bei 600 (`OBEN`) – sonst mischte UE seitwärts die Schräg-Animationen in Gegenphase dazu und die Füße rutschten |
+| Tempo je Richtung | `BP_AshPlayerCharacter` → **AshBogenTempoSt / AshBogenTempoCr** (0/45/90/135/180°: stehend 316/316/264/263/263, geduckt 131/131/135/135/135), **AshBogenZielAnteil** (0,72) | schreibt `archer_misch` aus den gemessenen Fuß-Tempi |
+| Blickrichtung (Oberkörper folgt der Kamera) | `ABP_AshFigur` → Zielversätze **`AO_AshArcher_St/StZiel/Cr/CrZiel`** (9 LookAt-Posen ±45°, additiv zu LookAt_C) | ohne Zielen über `add_bogen.mjs abp` Teil 5; Kopf zusätzlich über den Blick-Knoten |
+| immer zur Kamera, Dreh-Schritte im Stand | `AshBogenDrehen` (in Bewegung und beim Zielen direkt zur Kamera), im Stand `AC_AshKampf` → **DrehAb** (60°), **BogenDrehZeilen** (8: `Bow_Rotate_90/180_L/R`, geduckt `Bow_Crouch_Turn_*`) ← `bogen_setup.py archer_drehen` | darunter folgt nur der Oberkörper |
+| Anlaufen / Abstoppen | `AC_AshBogen` → **AnlaufAn / StoppAn** (an/aus), **AnlaufDauer** (0,45 s), **AnlaufZeilen** (16) / **StoppZeilen** (32), **StoppLaenge** ← `bogen_setup.py archer_startstopp` (`ANLAUF_TEMPO` 1,5 bzw. geduckt 1,0) | Root-Motion-Montagen im Kanal StateSlot; Stopp startet am Bild mit Lauf-Tempo (kein Ruck), Fuß nach Fußhöhe; neue Eingabe, fremde Montage oder Zielen/Ducken brechen ab |
+| Leerlauf | `AC_AshBogen` → **LeerlaufZeilen** = `Ash_Bogen_Archer_Leerlauf` (`Bow_InPlace_Idle_02`, „B2“) | geduckt keine Variante |
+| Zielen anheben / absenken | `AC_AshBogen` → **ZielAnSt / ZielAnCr / ZielAus** (`Idle_2_Aim_Fast`, geduckt `Crouch_Idle_2_Aim_Fast`, `Aim_2_Idle`) ← `bogen_setup.py archer_zielen`, Logik `BgZielWechsel` | Kanal UpperBody (Beine laufen weiter); nicht während einer fremden Montage (Treffer, Ausweichen) |
+| Spannen | `AC_AshBogen` → **SpannZeile** = `Ash_Bogen_Archer_Spannen` (Kopie `Bow_InPlace_Aim_Pull_Halten`: Endstand bis 10 s gehalten, Tempo 1,5 = voll nach 1 s) | `ARCHER_HALTEN_S` in `bogen_setup.py` |
+| Schuss | `AC_AshBogen` → **SchussZeileSt/Cr**, **SchussHartSt/Cr** (`Shoot_2_Aim`, stark `Shoot_2_Aim_02`, geduckt `Crouch_Shoot_2_Aim(_02)`) | Zeile startet am gemessenen Loslass-Moment (0,50 / 0,63 / 0,57 / 0,67 s); Schuss-Ton dort (Spur AshTon) |
+| Ausweichen | `AC_AshDodge` → **BogenAnims** (16 Plätze: Wahl 0–7, +8 beim Zielen) ← `bogen_setup.py archer_ausweichen`; geduckt weiter **BogenAnimsCr** (Mocap) | echter Archer-Weg: vorn ~1,6 m, rechts ~1 m, hinten/links ~0,7 m |
+| Treffer / Tod | `BP_AshPlayerCharacter` → **BogenTreffer / BogenTrefferCr / BogenTod / BogenTodCr** (8 Plätze: Richtung 0 vorn, 1 hinten, 2 links, 3 rechts, +4 beim Zielen), **BogenTrefferVorn** (3 Varianten) ← `bogen_setup.py archer_treffer_tod` | Treffer auf der Stelle (Rückstoß macht das Spiel); Tod nach Fallrichtung (vorn getroffen → fällt nach hinten) |
+| von einer Kante fallen | `AC_AshBogen` → **SprungZeilen / LandeZeilen** Platz 3 = `Ash_Bogen_Archer_Fallen` (`Bow_Falling_Loop_Ash`, ohne Root Motion) / `Ash_Bogen_Archer_Landung` (`Bow_Landing`) ← `bogen_setup.py archer_fallen` | Plätze 0–2 (Sprung) bleiben Mocap |
+| Ziehen / Wegstecken | `AC_AshHolster` → **ZiehAnims** Plätze 8–11 = `Bow_InPlace_Equip_Quick` / `Unequip_Quick` ← `ZIEH_ANIMS` in `bewegung_setup.py` → `halterung_daten`, `zieh_marken` | Griff-Moment aus der höchsten Stellung der linken Hand |
+
+Prüfungen dazu (`Tools/check_bogen.py`): `archer_bewegung`, `archer_geduckt`, `archer_startstopp`, `archer_zielen`, `archer_fallen`, `archer_ziehen`,
+dazu `kern`, `bewegung`, `drehen`, `extras`, `ausweichen`, `treffer`, `treffer_vorn`, `tod`, `gefuehl`, `biegen`, `koecher`, `schlag_kombo`.

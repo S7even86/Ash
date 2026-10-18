@@ -4247,7 +4247,7 @@ if PART == "haeuten_bew":
 if PART == "halter_werkzeug_bew":   # Task 3: Schwert (Hüfte; Werkzeuge seit 15.10. nie am Körper) und Bogen (Rücken) bekommen die Zieh-Bewegung
     STEPS = [(6.0, setup), (6.2, halter_start("Schwert ziehen")), (6.2, equip("Weapon_Sword"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
              (7.8, reselect("Weapon_Sword")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \
-            [(10.95, halter_auswerten(chk_montage("Bow_St_TakeUp_MH"))), (11.1, None)]
+            [(10.95, halter_auswerten(chk_montage("Bow_InPlace_Equip_Quick_MH"))), (11.1, None)]   # Archer 18.10.: Equip_Quick statt TakeUp
     STEPS.sort(key=lambda x: x[0])
 if PART == "halter_doppelt_bew":   # Review Focus: Wechsel während eines Wechsels; Rolle mitten im Ziehen -> Waffe am Ende sichtbar
     STEPS = [(6.0, setup), (6.2, equip("Weapon_WoodenSpear")), (6.3, equip("Weapon_Torch")), (6.5, equip("Weapon_Sword")), (8.0, halter_start("schnell hintereinander")),
@@ -4552,10 +4552,10 @@ def pfeil_geflogen():
         err("Schuss: kein Pfeil abgeschossen")
 
 
-if PART == "bogen_schuss_bew":   # Task 6: zielen, spannen (Bow_St_Spannen_MH), loslassen -> Bow_St_Shoot_Light_MH + Pfeil fliegt
+if PART == "bogen_schuss_bew":   # Task 6: zielen, spannen, loslassen + Pfeil fliegt; Archer 18.10.: Aim_Pull_Halten, nach 2,7 s Spannen starker Schuss Shoot_2_Aim_02
     STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
              (6.5, equip("Weapon_Bow")), (8.2, frei_on), (8.25, lambda: st.update(sprint=False)), (8.3, rechte_taste(False)), (9.0, pfeile_zaehlen("pf0")),
-             (9.1, links(False)), (9.6, montage_ist("spannen", "Bow_St_Spannen_MH")), (11.8, links(True)), (12.0, montage_ist("loslassen", "Bow_St_Shoot_Light_MH")),
+             (9.1, links(False)), (9.6, montage_ist("spannen", "Bow_InPlace_Aim_Pull_Halten_MH")), (11.8, links(True)), (12.0, montage_ist("loslassen", "Bow_InPlace_Shoot_2_Aim_02_MH")),
              (12.05, pfeil_geflogen), (12.5, rechte_taste(True)), (12.8, None)]
 def becken_hoehe(key):
     # Becken über dem Fuß der Kapsel (Welt): Rolle mit Bogen muss tief gehen (Review 13.10.: Bogen-Weiche umging DefaultSlot)

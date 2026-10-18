@@ -83,8 +83,24 @@ const ZIELT = `(Class|BPCharacterBase|GetShouldAiming :self ${FIG})`;
 const HB = `(Class|BPCharacterPlayer|GetHotbarContainer :self ${FIG})`;
 const INV = `(Class|BPCharacterPlayer|GetInventoryContainer :self ${FIG})`;
 
+// Montage aus DT_AshAnimations_Player – ESRPG verteilt sie an alle Rechner. LetzteMontage = zuletzt selbst gestartete (BgZielWechsel erkennt
+// daran fremde Montagen wie Treffer/Ausweichen; Variable legt der Schritt zielwechsel an – vorher schreibt bauteil die Fassung ohne)
+const BGSPIELEN_MIT = `(fn BgSpielen (Zeile)
+  (bind ch ${FIG})
+  (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle Zeile))
+  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+  (if found
+    (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)
+    (Variables|Default|SetLetzteMontage (Animation|Montage|GetCurrentActiveMontage :self (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ch))))))`;
+const BGSPIELEN = `(fn BgSpielen (Zeile)
+  (bind ch ${FIG})
+  (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle Zeile))
+  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+  (if found
+    (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)))`;
+
 // Server-Tick des Bogens (bauteil schreibt ihn, anlaufstopp schreibt ihn mit dem Anlauf/Stopp-Aufruf neu)
-const bgTick = mitAnlauf => `(fn BgTick ()
+const bgTick = (mitAnlauf, mitZiel) => `(fn BgTick ()
   ; Server: Zustand 0/1/2 nachführen; beim Spannen Anteil rechnen, ohne Bogen oder ohne Zielen abbrechen
   (bind hat (CallFunction|BgHatBogen))
   (bind z ${V("Zustand")})
@@ -109,6 +125,7 @@ const bgTick = mitAnlauf => `(fn BgTick ()
       (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0)))))
   ; Archer Aufgabe 4: Anlauf/Stopp vor dem Leerlauf (der beendet seine Montage sonst über BgDrehStopp, auch die neue Anlauf-Montage)
   ${mitAnlauf ? "(CallFunction|BgAnlaufStopp)" : ""}
+  ${mitZiel ? "(CallFunction|BgZielWechsel)" : ""}
   (CallFunction|BgLeerlauf))`;
 
 if (STEPS.includes("bauteil")) {
@@ -207,13 +224,7 @@ if (STEPS.includes("bauteil")) {
     (else
       (Container|Items|RemoveRequiredItems :self ${INV} :RequiredItems eins))))`);
 
-  await writeFn(BG, "BgSpielen", [["Zeile", ROW]], `(fn BgSpielen (Zeile)
-  ; Montage aus DT_AshAnimations_Player – ESRPG verteilt sie an alle Rechner
-  (bind ch ${FIG})
-  (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle Zeile))
-  (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
-  (if found
-    (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim)))`);
+  await writeFn(BG, "BgSpielen", [["Zeile", ROW]], (await call("list_variables", { blueprint: { refPath: BG } })).includes("LetzteMontage") ? BGSPIELEN_MIT : BGSPIELEN);
 
   await writeFn(BG, "BgPfeilZeigen", [["An", "bool"]], `(fn BgPfeilZeigen (An)
   ; Pfeil auf der Sehne: Nachricht an den Bogen (Server) -> IsCharged (repliziert, OnRep schaltet das Bauteil Arrow);
@@ -427,7 +438,10 @@ if (STEPS.includes("bauteil")) {
           (Variables|Default|SetZitterGier 0.0)
           (Variables|Default|SetZitterNeigung 0.0))))))`);
 
-  await writeFn(BG, "BgTick", [], bgTick((await graphNames(BG)).includes("BgAnlaufStopp")));
+  {
+    const g = await graphNames(BG);
+    await writeFn(BG, "BgTick", [], bgTick(g.includes("BgAnlaufStopp"), g.includes("BgZielWechsel")));
+  }
   await compile(BG, false);
 
   const ECHT = "(Utilities|Time|GetRealTimeSeconds)";
@@ -630,7 +644,35 @@ if (STEPS.includes("anlaufstopp")) {
     (Variables|Default|SetAsFrisch false))
   (Variables|Default|SetAsWarEingabe eingabe))`);
   await compile(BG, false);
-  await writeFn(BG, "BgTick", [], bgTick(true));
+  await writeFn(BG, "BgTick", [], bgTick(true, (await graphNames(BG)).includes("BgZielWechsel")));
+  await compile(BG, false);
+}
+
+// Archer Aufgabe 5d: Bogen anheben/absenken als Oberkörper-Montage, wenn das Zielen beginnt/endet (Zeilen: bogen_setup.py archer_zielen)
+if (STEPS.includes("zielwechsel")) {
+  await ensureVars(BG, [["ZielAnSt", ROW, werte], ["ZielAnCr", ROW, werte], ["ZielAus", ROW, werte], ["ZielWar", "bool"],
+    ["LetzteMontage", { class: "/Script/Engine.AnimMontage" }]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgSpielen", [["Zeile", ROW]], BGSPIELEN_MIT);
+  await compile(BG, false);
+  await writeFn(BG, "BgZielWechsel", [], `(fn BgZielWechsel ()
+  ; Server. Zielen beginnt (gesenkt -> zielend) -> Idle_2_Aim_Fast (geduckt eigene Fassung); Zielen endet -> Aim_2_Idle. Nur ohne Spannen/Schlag
+  ; und ohne fremde Montage
+  ; (Zustand 1/2; ein abgebrochenes Spannen ist im selben Bild schon wieder 1)
+  (bind ziel ${ZIELT})
+  (bind z ${V("Zustand")})
+  (bind gd (Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ${FIG})))
+  ; fremde Montage (Treffer, Ausweichen … – nicht über BgSpielen gestartet) läuft -> kein Anheben/Absenken, es läge im Oberkörper darüber
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (bind fremd (and (Animation|Montage|IsAnyMontagePlaying :self ai) (Utilities|Operators|NotEqual(!=) (Animation|Montage|GetCurrentActiveMontage :self ai) ${V("LetzteMontage")})))
+  (if (and (and (>= z 1) (<= z 2)) (not fremd))
+    (if (and ziel (not ${V("ZielWar")}))
+      (CallFunction|BgSpielen :Zeile (select gd ${W("ZielAnCr")} ${W("ZielAnSt")})))
+    (if (and (not ziel) ${V("ZielWar")})
+      (CallFunction|BgSpielen :Zeile ${W("ZielAus")})))
+  (Variables|Default|SetZielWar ziel))`);
+  await compile(BG, false);
+  await writeFn(BG, "BgTick", [], bgTick((await graphNames(BG)).includes("BgAnlaufStopp"), true));
   await compile(BG, false);
 }
 
@@ -718,6 +760,8 @@ if (STEPS.includes("treffer")) {
   (bind angle (CallFunction|AshAngleTo :Other Causer))
   (bind bk (Variables|Default|GetAshBogen))
   (bind bogen (>= (Class|ACAshBogen|GetZustand :self bk) 1))
+  ; Archer 18.10.: Listen mit 8 Plätzen, + 4 beim Zielen/Spannen (Zustand 2..4, vor dem Abbruch gemessen – ESRPG beendet das Zielen beim Treffer)
+  (bind zv (select (and (>= (Class|ACAshBogen|GetZustand :self bk) 2) (<= (Class|ACAshBogen|GetZustand :self bk) 4)) 4 0))
   (bind cr (Movement|IsCrouching :self (Variables|Character|GetCharacterMovement)))
   (if (>= (Class|ACAshBogen|GetZustand :self bk) 3)
     (Class|ACAshBogen|BgAbbrechen :self bk))
@@ -729,12 +773,12 @@ if (STEPS.includes("treffer")) {
       ; S7even 17.10. nachmittags: von vorn aufrecht zufällig eine Variante aus BogenTrefferVorn (Bow_St_Hit_Ligjt_F, Paket-Reaktionen MeleeHit06/08)
       (bind nv (Utilities|Array|Length ${C("BogenTrefferVorn")}))
       (bind vorn (Utilities|Array|Get(acopy) ${C("BogenTrefferVorn")} (Math|Random|RandomIntegerinRange 0 (- nv 1))))
-      (bind row (select bogen (select cr (Utilities|Array|Get(acopy) ${C("BogenTrefferCr")} w) (select (and (== w 0) (> nv 0)) vorn (Utilities|Array|Get(acopy) ${C("BogenTreffer")} w)))
+      (bind row (select bogen (select cr (Utilities|Array|Get(acopy) ${C("BogenTrefferCr")} (+ w zv)) (select (and (and (== w 0) (> nv 0)) (== zv 0)) vorn (Utilities|Array|Get(acopy) ${C("BogenTreffer")} (+ w zv))))
         (select (== w 0) ${C("HitReactF")} (select (== w 1) ${C("HitReactB")} (select (== w 3) ${C("HitReactR")} ${C("HitReactL")})))))
       (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) row))
     (:"Is Not Valid"
       (Variables|Ash|Combat|SetAshLetzteRichtung 0)
-      (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (select bogen (Utilities|Array|Get(acopy) ${C("BogenTreffer")} 0) ${C("HitReactF")})))))`);
+      (Utilities|Map|Add (Variables|Settings|Anims|GetHitReactionAnims) (Variables|State|Interactions|GetStance) (select bogen (Utilities|Array|Get(acopy) ${C("BogenTreffer")} zv) ${C("HitReactF")})))))`);
   await compile(CH, false);
 }
 
@@ -747,7 +791,7 @@ if (STEPS.includes("tod")) {
   ; Server, Leben auf 0: im Koop am Boden, sonst Tod (ESRPG Death)
   ; Bogen-Kapitel 17.10.: mit Bogen in der Hand spielt ESRPGs Tod-Zeile den Bogen-Tod der letzten Trefferrichtung (AshLetzteRichtung aus
   ; AshSetHitReaction; Treffer von vorn -> fällt nach hinten), sonst die gemerkte normale Tod-Zeile (AshTodNormal)
-  (bind w (Variables|Ash|Combat|GetAshLetzteRichtung))
+  (bind w (+ (Variables|Ash|Combat|GetAshLetzteRichtung) (select (and (>= (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 2) (<= (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 4)) 4 0)))
   (bind bogen (>= (Class|ACAshBogen|GetZustand :self (Variables|Default|GetAshBogen)) 1))
   (bind cr (Movement|IsCrouching :self (Variables|Character|GetCharacterMovement)))
   (Variables|Settings|Anims|SetDeathDefaultAnim (select bogen (select cr (Utilities|Array|Get(acopy) (Variables|Ash|Combat|GetBogenTodCr) w) (Utilities|Array|Get(acopy) (Variables|Ash|Combat|GetBogenTod) w)) (Variables|Ash|Combat|GetAshTodNormal)))

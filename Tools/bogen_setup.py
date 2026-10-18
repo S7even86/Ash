@@ -1334,6 +1334,205 @@ if PART == "archer_startstopp":
     print(TAG, "archer_startstopp: umgerechnet", len(todo), "Zeilen", len(handles["Anlauf"]), "+", len(handles["Stopp"]),
           "Wurzelweg Anlauf St", [weg[n] for n in anlauf[:4]], "Stopp St", [weg[n] for n in stopp[:8]], "Stopp-Einstieg (Zeile, ab s, Tempo)", einstieg)
 
+# Aufgabe 5a: Treffer und Tod aus dem Archer-Satz; Listen an der Figur mit 8 Plätzen: Richtung w (0 vorn, 1 hinten, 2 links, 3 rechts),
+# + 4 beim Zielen/Spannen. Treffer auf der Stelle (Rückstoß macht das Spiel; die Root-Motion-Taumler 1,1–1,5 m bleiben für schwere
+# Treffer). Tod: Treffer von vorn -> fällt nach hinten (Beckenmessung 18.10.: St 05 hinten, 01 vorn, 03 rechts, 04 links; Cr 04/01/02/03)
+ARCHER_TREFFER = {"St": ["Bow_Hit_Reaction_InPlace_F_01", "Bow_Hit_Reaction_InPlace_B_01", "Bow_Hit_Reaction_InPlace_L_01", "Bow_Hit_Reaction_InPlace_R_01"],
+                  "Cr": ["Bow_Crouch_Hit_Reaction_InPlace_01", "Bow_Crouch_Hit_Reaction_InPlace_02", "Bow_Crouch_Hit_Reaction_InPlace_01", "Bow_Crouch_Hit_Reaction_InPlace_01"]}
+ARCHER_TREFFER_VORN = ["Bow_Hit_Reaction_InPlace_F_01", "Bow_Hit_Reaction_InPlace_F_02", "Bow_Hit_Reaction_InPlace_F_03"]
+ARCHER_TOD = {"St": ["Bow_Death_05", "Bow_Death_01", "Bow_Death_03", "Bow_Death_04"], "Cr": ["Bow_Death_Crouch_04", "Bow_Death_Crouch_01", "Bow_Death_Crouch_02", "Bow_Death_Crouch_03"]}
+
+if PART == "archer_treffer_tod":
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    fig = unreal.load_asset(FIGUR)
+    fcdo = unreal.get_default_object(fig.generated_class())
+    v_treffer = next(r for r in rows if r[0] == "Ash_HitReact_F")
+    v_tod = next(r for r in rows if r[0] == str(fcdo.get_editor_property("AshTodNormal").row_name))
+
+    def zeile(name, vorlage, anim):
+        pfad = f"{ARCHER_MH}/{anim}_MH"
+        if not eal.does_asset_exist(pfad):
+            fail(f"{pfad} fehlt")
+        r = [name] + list(vorlage[1:])
+        r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+        r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{pfad}.{anim}_MH'\"", r[2])
+        if name in namen:
+            rows[namen.index(name)] = r
+        else:
+            rows.append(r)
+            namen.append(name)
+        return unreal.DataTableRowHandle(data_table=dt, row_name=name)
+    listen = {}
+    for art, tabelle, vorlage in (("Treffer", ARCHER_TREFFER, v_treffer), ("Tod", ARCHER_TOD, v_tod)):
+        for h in ("St", "Cr"):
+            listen[(art, h)] = [zeile(f"Ash_Bogen_Archer_{art}_{h}_{w}{z}", vorlage, a + suf) for z, suf in (("", ""), ("_Ziel", "_Aim")) for w, a in enumerate(tabelle[h])]
+    vorn = [zeile(f"Ash_Bogen_Archer_Treffer_St_Vorn{k}", v_treffer, a) for k, a in enumerate(ARCHER_TREFFER_VORN)]
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    fcdo.set_editor_property("BogenTreffer", listen[("Treffer", "St")])
+    fcdo.set_editor_property("BogenTrefferCr", listen[("Treffer", "Cr")])
+    fcdo.set_editor_property("BogenTrefferVorn", vorn)
+    fcdo.set_editor_property("BogenTod", listen[("Tod", "St")])
+    fcdo.set_editor_property("BogenTodCr", listen[("Tod", "Cr")])
+    unreal.BlueprintEditorLibrary.compile_blueprint(fig)
+    fig.modify()
+    print(TAG, "archer_treffer_tod", eal.save_loaded_asset(fig, only_if_is_dirty=False), [str(x.row_name) for x in fcdo.get_editor_property("BogenTod")])
+
+# Aufgabe 5b: Ausweichen aus dem Archer-Satz mit echtem Wurzelweg (vorn 210, hinten 98, links 94, rechts 132 cm – Füße rutschen nicht;
+# die Mocap-Kopien schoben 150 cm mit eingerechnetem Weg). AC_AshDodge.BogenAnims: 16 Plätze = Wahl 0..7 (0 vorn, 1 zurück, 2 links,
+# 3 rechts, 4/5 Diagonalen vorn -> vorn, 6/7 hinten -> zurück), + 8 beim Zielen/Spannen. Geduckt bleiben die Mocap-Zeilen (Archer hat keine).
+if PART == "archer_ausweichen":
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    vorlage = next(r for r in rows if r[0] == "Ash_Dodge_Roll")
+    for d in "FBLR":
+        for z, suf in (("", ""), ("_Ziel", "_Aim")):
+            anim = f"Bow_Dodge_{d}_01{suf}_MH"
+            zeile = f"Ash_Bogen_Archer_Ausweichen_{d}{z}"
+            r = [zeile] + list(vorlage[1:])
+            r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
+            r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ARCHER_MH}/{anim}.{anim}'\"", r[2])
+            if zeile in namen:
+                rows[namen.index(zeile)] = r
+            else:
+                rows.append(r)
+                namen.append(zeile)
+    out = io.StringIO()
+    csv.writer(out, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    dbp = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshDodge")
+    dcdo = unreal.get_default_object(dbp.generated_class())
+    reihe = ["F", "B", "L", "R", "F", "F", "B", "B"]
+    dcdo.set_editor_property("BogenAnims", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Archer_Ausweichen_{d}{z}") for z in ("", "_Ziel") for d in reihe])
+    unreal.BlueprintEditorLibrary.compile_blueprint(dbp)
+    dbp.modify()
+    print(TAG, "archer_ausweichen", eal.save_loaded_asset(dbp, only_if_is_dirty=False), [str(x.row_name) for x in dcdo.get_editor_property("BogenAnims")][:4])
+
+# Aufgabe 5c: von einer Kante fallen -> Archer-Fallschleife (Kopie ohne Root Motion: die Schleife hat keinen Wurzelweg und würde sonst den
+# Schwung nach vorn auf 0 setzen), danach Bow_Landing (32 cm Abfang-Schritt, Root Motion). Der Sprung selbst bleibt Mocap (Archer hat
+# keinen Absprung nach oben). SprungZeilen/LandeZeilen Platz 3 (SprungArt 3 = fallen, BgSprung).
+if PART == "archer_fallen":
+    quelle, ziel = f"{ARCHER_MH}/Bow_Falling_Loop_MH", f"{ARCHER_MH}/Bow_Falling_Loop_Ash_MH"
+    if not eal.does_asset_exist(ziel):
+        eal.duplicate_asset(quelle, ziel)
+    kopie = unreal.load_asset(ziel)
+    kopie.set_editor_property("enable_root_motion", False)
+    kopie.set_editor_property("force_root_lock", True)
+    eal.save_loaded_asset(kopie, only_if_is_dirty=False)
+    zeilen = {"Ash_Bogen_Archer_Fallen": zeile_text(ziel, "Bow_Falling_Loop_Ash_MH", "DefaultSlot", 0.2, 0.15, 1.0, 0.0).replace("LoopCount=1,", "LoopCount=50,"),
+              "Ash_Bogen_Archer_Landung": zeile_text(f"{ARCHER_MH}/Bow_Landing_MH", "Bow_Landing_MH", "DefaultSlot", 0.08, 0.2, 1.0, 0.0)}
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    for name, text in zeilen.items():
+        if name in namen:
+            rows[namen.index(name)] = [name, "(Montage=None)", text]
+        else:
+            rows.append([name, "(Montage=None)", text])
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    bp = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bp.generated_class())
+    H = lambda n: unreal.DataTableRowHandle(data_table=dt, row_name=n)
+    cdo.set_editor_property("SprungZeilen", [H(f"Ash_Bogen_Sprung_{a}") for a in SPRUNG_ARTEN] + [H("Ash_Bogen_Archer_Fallen")])
+    cdo.set_editor_property("LandeZeilen", [H(f"Ash_Bogen_Landung_{a}") for a in SPRUNG_ARTEN] + [H("Ash_Bogen_Archer_Landung")])
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "archer_fallen", eal.save_loaded_asset(bp, only_if_is_dirty=False), [str(x.row_name) for x in cdo.get_editor_property("SprungZeilen")])
+
+# Aufgabe 5d: Zielen-Ablauf aus dem Archer-Satz (alles Kanal UpperBody, die Beine laufen weiter). Messung 18.10.: Zielhaltung ist halb gespannt
+# (Hände 67 cm), Aim_Pull zieht in 1,5 s auf 75 cm, Shoot_2_Aim zieht auf 85 cm, lässt bei ~0,45 s los und legt nach.
+# Spannen: Kopie Aim_Pull_Halten (Endstand gehalten bis 10 s – ZitternEnde 8 s), Tempo 1,5 = voll gespannt nach 1 s Spannzeit.
+# Schuss: Zeile startet am Loslass-Moment (Pfeil fliegt beim Loslassen der Taste), Schuss-Ton dort.
+ARCHER_HALTEN_S = 10.0
+
+
+def loslass_zeit(seq):
+    """Loslass-Moment: nach dem größten Handabstand das erste Bild, ab dem der Abstand schnell sinkt (> 3 cm je 1/60 s)"""
+    L = seq.get_play_length()
+    ts = [i / 60.0 for i in range(int(L * 60))]
+    d = [(_cs(seq, "hand_r", t) - _cs(seq, "hand_l", t)).length() for t in ts]
+    spitze = max(range(len(d) // 2), key=lambda i: d[i])
+    return next((ts[i] for i in range(spitze, len(d) - 1) if d[i] - d[i + 1] > 3.0), ts[spitze])
+
+
+if PART == "archer_zielen":
+    # 1) Halte-Kopie: alle Knochen nach dem letzten Bild konstant bis ARCHER_HALTEN_S
+    quelle, ziel = f"{ARCHER_MH}/Bow_InPlace_Aim_Pull_MH", f"{ARCHER_MH}/Bow_InPlace_Aim_Pull_Halten_MH"
+    if not eal.does_asset_exist(ziel):
+        eal.duplicate_asset(quelle, ziel)
+    orig, seq = unreal.load_asset(quelle), unreal.load_asset(ziel)
+    nf = AL.get_num_frames(orig)
+    fps = nf / orig.get_play_length()
+    gesamt = int(round(ARCHER_HALTEN_S * fps))
+    ctrl = seq.get_editor_property("controller")
+    if AL.get_num_frames(seq) != gesamt:
+        ctrl.set_number_of_frames(unreal.FrameNumber(gesamt), True)
+    for bone in AL.get_animation_track_names(orig):
+        keys = [AL.get_bone_pose_for_frame(orig, str(bone), f, False) for f in range(nf + 1)]
+        keys += [keys[-1]] * (gesamt + 1 - len(keys))
+        ctrl.set_bone_track_keys(str(bone), [k.translation for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
+    AL.set_bone_compression_settings(seq, AL.get_bone_compression_settings(seq))
+    seq.modify()
+    eal.save_loaded_asset(seq, only_if_is_dirty=False)
+    # 2) Zeilen
+    A = lambda n: unreal.load_asset(f"{ARCHER_MH}/{n}_MH")
+    los = {n: round(loslass_zeit(A(n)), 3) for n in ("Bow_InPlace_Shoot_2_Aim", "Bow_InPlace_Shoot_2_Aim_02", "Bow_InPlace_Crouch_Shoot_2_Aim", "Bow_InPlace_Crouch_Shoot_2_Aim_02")}
+    T = lambda n, ein, aus, rate, start: zeile_text(f"{ARCHER_MH}/{n}_MH", f"{n}_MH", "UpperBody", ein, aus, rate, start)
+    zeilen = {"Ash_Bogen_Archer_Spannen": T("Bow_InPlace_Aim_Pull_Halten", 0.2, 0.25, 1.5, 0.0),
+              "Ash_Bogen_Archer_Schuss_St": T("Bow_InPlace_Shoot_2_Aim", 0.05, 0.25, 1.0, los["Bow_InPlace_Shoot_2_Aim"]),
+              "Ash_Bogen_Archer_Schuss_Hart_St": T("Bow_InPlace_Shoot_2_Aim_02", 0.05, 0.25, 1.0, los["Bow_InPlace_Shoot_2_Aim_02"]),
+              "Ash_Bogen_Archer_Schuss_Cr": T("Bow_InPlace_Crouch_Shoot_2_Aim", 0.05, 0.25, 1.0, los["Bow_InPlace_Crouch_Shoot_2_Aim"]),
+              "Ash_Bogen_Archer_Schuss_Hart_Cr": T("Bow_InPlace_Crouch_Shoot_2_Aim_02", 0.05, 0.25, 1.0, los["Bow_InPlace_Crouch_Shoot_2_Aim_02"]),
+              "Ash_Bogen_Archer_ZielAn_St": T("Bow_InPlace_Idle_2_Aim_Fast", 0.1, 0.2, 1.0, 0.0),
+              "Ash_Bogen_Archer_ZielAn_Cr": T("Bow_InPlace_Crouch_Idle_2_Aim_Fast", 0.1, 0.2, 1.0, 0.0),
+              "Ash_Bogen_Archer_ZielAus": T("Bow_InPlace_Aim_2_Idle", 0.1, 0.25, 1.0, 0.0)}
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    for name, text in zeilen.items():
+        if name in namen:
+            rows[namen.index(name)] = [name, "(Montage=None)", text]
+        else:
+            rows.append([name, "(Montage=None)", text])
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    # 3) Töne: Sehne beim Spannen, Schuss am Loslass-Moment (Hart mit Nachschwingen) – wie TOENE bei den Mocap-Animationen
+    toene = {"Bow_InPlace_Aim_Pull_Halten_MH": [(0.02, "String/SC_Bow_String_Start")]}
+    for n, t in los.items():
+        toene[f"{n}_MH"] = [(t + 0.01, "Shoot/SC_Bow_Shoot")] + ([(t + 0.05, "Shoot/SC_Bow_Shoot_StringVibration")] if n.endswith("_02") else [])
+    for anim, liste_ in toene.items():
+        sq = unreal.load_asset(f"{ARCHER_MH}/{anim}")
+        if "AshTon" in [str(t) for t in AL.get_animation_notify_track_names(sq)]:
+            AL.remove_animation_notify_events_by_track(sq, "AshTon")
+        else:
+            AL.add_animation_notify_track(sq, "AshTon")
+        for t, ton in liste_:
+            ev = AL.add_animation_notify_event(sq, "AshTon", t, unreal.AnimNotify_PlaySound)
+            ev.set_editor_property("sound", unreal.load_asset(f"{BOW_SND}/{ton}"))
+        sq.modify()
+        eal.save_loaded_asset(sq, only_if_is_dirty=False)
+    # 4) Bogen-Bauteil
+    bp = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bp.generated_class())
+    H = lambda n: unreal.DataTableRowHandle(data_table=dt, row_name=n)
+    for var, n in (("SpannZeile", "Spannen"), ("SchussZeileSt", "Schuss_St"), ("SchussZeileCr", "Schuss_Cr"), ("SchussHartSt", "Schuss_Hart_St"),
+                   ("SchussHartCr", "Schuss_Hart_Cr"), ("ZielAnSt", "ZielAn_St"), ("ZielAnCr", "ZielAn_Cr"), ("ZielAus", "ZielAus")):
+        cdo.set_editor_property(var, H(f"Ash_Bogen_Archer_{n}"))
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "archer_zielen: Halte-Kopie", AL.get_num_frames(seq), "Bilder, Loslass-Moment", los, eal.save_loaded_asset(bp, only_if_is_dirty=False))
+
 if PART == "archer_abp":
     # ABP_AshFigur: Mocap-Mischräume/Zielversätze -> Archer (nach Asset-Namen; die geduckten Knoten in Aufgabe 3 über ihre Namen)
     abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")

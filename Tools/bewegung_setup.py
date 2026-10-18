@@ -955,7 +955,9 @@ ZIEH_ANIMS = [f"AS_{a}_Seq_MH" for a in ("Equip_BH-To-1H", "Equip_BH-To-2H", "Eq
                                         "Unequip_1H-To-BH", "Unequip_2H-To-BH", "Unequip_Crouch_1H-To-BH", "Unequip_Crouch_2H-To-BH")]
 # Bogen-Plan Task 7 (13.10.): Bögen (Art 4 in der Halterung) ziehen vom Rücken über die Schulter: TakeUp/HideUp (Hand hoch zum Rücken;
 # TakeDown/HideDown greifen unten an die Hüfte). Index 8 St ziehen, 9 St wegstecken, 10 Cr ziehen, 11 Cr wegstecken
-ZIEH_ANIMS += [f"Bogen/Bow_{h}_{k}_MH" for h in ("St", "Cr") for k in ("TakeUp", "HideUp")]
+# Archer 18.10. (Plan 2026-10-18-bogen-archer-bewegung Aufgabe 5e): Archer Equip_Quick/Unequip_Quick (1,58/1,32 s, linke Hand greift über die
+# Schulter wie TakeUp/HideUp); geduckt dieselben – die Montage bewegt nur den Oberkörper (Kanal UpperBody)
+ZIEH_ANIMS += ["Archer/Bow_InPlace_Equip_Quick_MH", "Archer/Bow_InPlace_Unequip_Quick_MH"] * 2
 if PART == "zieh_marken":
     # Prüf-Marke (Handtest 2 Punkt 11): Zeit-Partikel-Marke ohne Effekt (wirkungslos; AnimNotifyState selbst ist abstrakt) über die ganze Zieh-/Wegsteck-Animation (Spur AshZiehen, wiederholbar);
     # check_gasp_bewegung.py ziehen_bew fragt sie mit was_anim_notify_state_active_in_any_state ab (Python sieht keine ABP-Zustände)

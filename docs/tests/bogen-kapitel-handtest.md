@@ -31,10 +31,10 @@ Zum Abhaken: Seite **Handtest Bogen** https://claude.ai/artifact/XgnqXygUepXPDFE
 | Nr. | Was tun | Worauf achten | Ergebnis |
 |---|---|---|---|
 | 2.1 | (ersetzt durch 3.16 – Kombo jetzt fünf Schläge) | | |
-| 2.2 | ausweichen nach hinten / links / rechts (Alt halten + Richtung) | Bogen-Ausweichsprung ~1,3 m; nach vorn die normale Rolle | |
+| 2.2 | (ersetzt durch 4.10 – Archer-Bewegung 18.10.) | | |
 | 2.3 | beim Spannen ausweichen | Spannen bricht ab, kein Pfeil weg | |
 | 2.4 | sich treffen lassen (Banditen im Testraum), auch geduckt | Bogen-Treffer-Animation aus der Richtung des Angreifers; Treffer beim Spannen bricht ab | |
-| 2.5 | im Stand die Kamera langsam bzw. schnell drehen | ohne Zielen bleibt die Figur stehen (kein Dreh-Schritt mehr, seit 17.10. nachmittags); beim Zielen dreht sie direkt mit | |
+| 2.5 | (ersetzt durch 4.4 – Archer-Bewegung 18.10.) | | |
 | 2.6 | sterben (mit Bogen) | Bogen-Tod: von vorn getroffen fällt die Figur nach hinten. Richtung so richtig? | |
 | 2.7 | mit Bogen springen (im Stand, gehend, laufend) und von einer Kante fallen | Mocap-Sprung als ganzer Körper, Landung federt ab; beim Fallen eine Flugpose (seit 17.10. vormittags) | |
 | 2.8 | 15 s still stehen (Bogen gesenkt), auch geduckt | ab und zu eine Leerlauf-Bewegung des ganzen Körpers (stehend aus „Patrouille aktiv“); Loslaufen oder Zielen beendet sie sofort | |
@@ -59,10 +59,30 @@ Kein eigener Testraum gebaut (L_AshTests hat ungespeicherte Änderungen von dir)
 | 3.11 | jeden der vier Bögen nehmen, zielen, langsam voll spannen | Wurfarme biegen sich, die Sehne geht mit der rechten Hand nach hinten; nur EIN Bogen in der Hand, in Holz-/Bogenfarbe (kein schwarzer zweiter Bogen) | |
 | 3.12 | Bogen in die Schnellleiste, Holzpfeile ins Inventar | Köcher (Leder, Quixel) am Rücken, Pfeile ragen über der rechten Schulter heraus, höchstens 12 Pfeile sichtbar; jeder Schuss nimmt einen weg, sobald weniger als 12 da sind; ohne Bogen in der Schnellleiste kein Köcher | |
 | 3.13 | nur Stahlpfeile (oder Eisen) dabei | Köcher zeigt Pfeile mit der passenden Spitze | |
-| 3.14 | Bogen in die Hand, stehen bleiben, dann laufen | Stand: Bogen tief vor dem Körper („Patrouille aktiv“), nach 8–12 s eine Leerlauf-Variante; Laufen: Figur dreht in Laufrichtung, Füße rutschen nicht | |
-| 3.15 | rechte Maustaste halten und seitwärts/rückwärts gehen | Bogen oben, Figur schaut zur Kamera, Richtungs-Schritte; loslassen → zurück in „Patrouille aktiv“ | |
+| 3.14 | (ersetzt durch 4.1 und 4.2 – Archer-Bewegung 18.10.) | | |
+| 3.15 | (ersetzt durch 4.2 und 4.7 – Archer-Bewegung 18.10.) | | |
 | 3.16 | ohne Zielen fünfmal links klicken (an einem Banditen) | fünf Bogen-Schläge hintereinander, die letzten zwei hart (mehr Rückstoß) | |
-| 3.17 | mit Bogen mehrmals von vorn treffen lassen | wechselnde Treffer-Reaktionen (drei Varianten) | |
+| 3.17 | (ersetzt durch 4.11 – Archer-Bewegung 18.10.) | | |
 | 3.18 | zielen und voll spannen (auch in der Ich-Sicht) | Bogenarm leicht gebeugt statt durchgestreckt; nach dem Loslassen der rechten Taste wieder normal | |
 | 3.19 | (ab Holz-Stufe 2) an der Werkbank einen Jagdbogen aus Pflanzenschnur bauen | Jagdbogen bzw. Langbogen (Stufe 3) stehen zweimal da, mit Sehnen und mit Pflanzenschnur | |
 
+## Runde 4 – Archer-Bewegung (nachts 18.10. gebaut, alle Prüfungen grün)
+
+Alles mit dem Bogen kommt jetzt aus dem Paket Archer Animset Pro (deine Auswahl vom 18.10.); Sprint und Nahkampf-Kombo bleiben Mocap.
+
+| Nr. | Was tun | Worauf achten | Ergebnis |
+|---|---|---|---|
+| 4.1 | Bogen in die Hand, stehen bleiben | Stand wie B1 (Bogen gesenkt vor dem Körper), nach einer Weile B2 (Leerlauf-Variante) | |
+| 4.2 | ohne Zielen in alle Richtungen laufen: vor, seitwärts, rückwärts, schräg | Figur schaut immer zur Kamera, passende Richtungs-Schritte, Füße rutschen kaum – besonders zwischen zwei Richtungen (halb vorn-rechts) hinsehen | |
+| 4.3 | ohne Zielen mit der Kamera hoch und runter schauen | Oberkörper und Kopf folgen der Blickrichtung | |
+| 4.4 | stehen, Kamera langsam bzw. weit drehen (auch geduckt) | bis etwa 60° dreht nur der Oberkörper, darüber ein Dreh-Schritt 90°/180°; beim Zielen dreht die Figur direkt mit | |
+| 4.5 | aus dem Stand loslaufen: vor, seitwärts, zurück – auch zielend und geduckt | kurzer Anlauf-Schritt aus dem Paket, dann normales Laufen. **Gefühl: zu träge?** (abschaltbar, Anleitung §47) | |
+| 4.6 | im Lauf loslassen, auch zielend und geduckt | Abstopp-Schritt mit dem passenden Fuß, gleitet beim Laufen ~0,8 m aus, beim Zielen ~0,3 m; neue Eingabe, Zielen, Schlag oder Treffer brechen ihn ab. **Gefühl: zu lang?** | |
+| 4.7 | rechte Maustaste drücken und loslassen, auch im Gehen | Bogen hebt sich (Idle_2_Aim_Fast) und senkt sich (Aim_2_Idle); die Beine laufen dabei weiter | |
+| 4.8 | spannen und bis zu 8 s halten, dann loslassen; einmal halb, einmal voll gespannt | Sehne zieht nach, Haltung bleibt gespannt; Schuss mit Nachladen, voll gespannt der starke Schuss (anderes Bild, Sehne schwingt nach) | |
+| 4.9 | geduckt: stehen, in alle Richtungen gehen, zielen, schießen | geduckte Archer-Fassungen, Oberkörper folgt der Blickrichtung | |
+| 4.10 | ausweichen in alle vier Richtungen (Alt + Richtung), auch beim Zielen | Archer-Ausweichen: vorn Rolle ~1,6 m, rechts ~1 m, hinten und links nur ~0,7 m. **Frage: reicht die Weite?** (sonst strecke ich den Weg, dann rutschen die Füße etwas) | |
+| 4.11 | treffen lassen von vorn, hinten, seitlich – auch beim Zielen und geduckt | Archer-Treffer auf der Stelle, beim Zielen mit erhobenem Bogen; von vorn drei Varianten | |
+| 4.12 | mit Bogen sterben (von vorn), auch geduckt | fällt nach hinten (Archer), geduckt eigener Tod | |
+| 4.13 | von einer Kante fallen (Tisch, Felsen) | Fall-Schleife, Landung mit Abfang-Schritt; der normale Sprung bleibt wie bisher | |
+| 4.14 | Bogen aus der Schnellleiste ziehen und wegstecken | Archer-Ziehen über die Schulter vom Rücken; der Bogen erscheint im richtigen Moment in der Hand | |
