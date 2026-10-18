@@ -192,6 +192,13 @@ Schleich-Kapitel), Durchschuss (Reserve, erst wenn eine dritte Schussart gebrauc
    Langbogen – ein Grund, ihn zu bauen.
 4. Alternative ohne Bogen-Bindung: zwei feste Plätze „Schussart 1/2“ im Fertigkeiten-Fenster für alle Bögen. Einfacher, aber die
    Bögen bleiben austauschbar.
+5. **Dritte Variante (Idee S7even 18.10.): Schussarten in der Aktionsleiste 1–9** wie Gegenstände. Bogen in der Hand, Zahlentaste →
+   Schussart aktiv und im Feld hervorgehoben, nochmal → normal; Abklingzeit läuft im Feld. Kein R nötig, Grenze ergibt sich aus dem
+   Platz in der Leiste, gleiche Bedienung wie später Zauber. Haken: die ESRPG-Leiste wechselt sonst den Gegenstand in der Hand –
+   Schussart-Felder brauchen einen Haken im Leisten-Aufruf (Bogen bleibt in der Hand); Zahlentasten beim Zielen nur 1–4 gut erreichbar.
+
+**Entscheidung offen (S7even 18.10.: „noch nicht ganz sicher“).** Bis dahin gilt im Plan R als Platzhalter; die Variante wird vor
+Task 16 festgelegt (Task 15b).
 - **Feuerpfeil:** Rezept Pfeil + **Harz** (neu, fällt beim Fällen von Fichte/Kiefer mit Chance). Brand-Schaden über Zeit (ESRPG-Status),
   zündet Lagerfeuer und Fackeln an.
 - **Giftpfeil:** Rezept Pfeil + **Eisenhut** (neues Kraut, Sammelpunkt wie `Ash_Herb_Yarrow`/`Ash_Herb_Nettle`). Gift-Schaden über Zeit,

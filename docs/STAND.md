@@ -59,7 +59,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 - Feld „Nummer eingeben → Platz wählen“ auf der Animations-Sichtungsseite gewünscht? (Chat „ESRPG-Inhalte entfernen“)
 - Animationspakete kaufen? Empfehlung: zuerst die Sichtungskarten durchgehen, dann RBStudio „100+ Survivors“ (15,92 €) als günstigen Test; Lücken Messer, Tauchen, Sterben mit Kandidaten. Kaufen macht S7even. → [Fab-Prüfung](reference/fab-animationspakete-2026-10-11.md) (Chat „Animationen 11.10.“)
 - 17 Commits auf `phase0-fundament` sind noch nicht gepusht (Bogen, Köcher, Pflanzen, Ordnung). Push freigeben?
-- Bogen Runde 4: Schussart-Taste (R, mittlere Maustaste oder Alt+Mausrad) und Auswahl der Fernkampf-Vorteile (Vorschlag Stufen 2–7) absegnen → [Entwurf](superpowers/specs/2026-10-17-bogen-kapitel-design.md) „Tasten ohne Kollision“ / „Fertigkeiten Fernkampf“ (Chat „Archery“ 18.10.)
+- Bogen Runde 4: Wahl der Schussarten – (a) Plätze am Bogen + R, (b) zwei Plätze im K-Fenster + R, (c) Schussarten als Felder in der Aktionsleiste 1–9 (Idee S7even, noch unsicher); dazu Auswahl der Fernkampf-Vorteile (Vorschlag Stufen 2–7) absegnen → [Entwurf](superpowers/specs/2026-10-17-bogen-kapitel-design.md) „Tasten ohne Kollision“ / „Fertigkeiten Fernkampf“ (Chat „Archery“ 18.10.)
 - Bogen: sollen die doppelten Werkbank-Einträge „(Pflanzenschnur)“ im Namen tragen (bisher zweimal „Jagdbogen“)? (Chat „Waffen“)
 
 **Entscheidungen** (Stand 10.10., noch nicht neu abgeglichen)
