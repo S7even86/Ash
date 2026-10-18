@@ -952,7 +952,7 @@ if PART == "ellbogen_knoten":
 
 # S7even 18.10. („abstehender Ellenbogen“ rechts beim Zielen): Unterarm-Drall zurücknehmen – lowerarm_r um DRALL_GRAD zurück, hand_r um
 # DRALL_GRAD wieder hin (Hand bleibt gleich ausgerichtet), Drehung um die Knochenachse X im Knochenraum. Knoten: add_bogen.mjs drall
-DRALL_GRAD = 60.0
+DRALL_GRAD = 0.0   # 19.10.: Drall steckt jetzt in den Animationsdaten (Tools/bogen_drall.py) – Knopf aus, sonst doppelt (vorher 60)
 if PART == "drall_knoten":
     import re as _re
     abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
