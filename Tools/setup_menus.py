@@ -181,7 +181,8 @@ ensure_vars(GI, f"{CORE}/BP_AshGameInstance", [("LastNetError", TEXT), ("HostDay
 ensure_overrides(GI, f"{CORE}/BP_AshGameInstance", ["AddLoadingScreen"])
 SETFIELDS = [("AshFovFP", FLOAT, 90.0), ("AshFovTP", FLOAT, 90.0), ("AshCompass", BOOL, True), ("AshNumbers", BOOL, True),
              ("AshTextSize", INT, 1), ("AshSubtitles", BOOL, True), ("AshHints", BOOL, True), ("AshAutosaveMin", INT, 10),
-             ("AshLanguage", STRING, "de"), ("AshDamageNumbers", BOOL, False), ("AshWeatherFx", INT, 1), ("AshScreenDrops", BOOL, True)]
+             ("AshLanguage", STRING, "de"), ("AshDamageNumbers", BOOL, False), ("AshWeatherFx", INT, 1), ("AshScreenDrops", BOOL, True),
+             ("AshRenderScale", INT, 0)]   # 19.10.: Render-Auflösung, Stufe 0..3 = 100/85/70/50 %
 SS = unreal.load_asset(f"{CORE}/BP_AshSettingsSave")
 ensure_vars(SS, f"{CORE}/BP_AshSettingsSave", [(n, t) for n, t, _ in SETFIELDS])
 BFLS = unreal.load_asset(f"{CORE}/BFL_AshSettings")
@@ -298,6 +299,12 @@ set_weatherfx|Wetter-Effekte|Weather effects
 set_weatherfx_help|Niedrig halbiert die Regentropfen in der Luft.|Low halves the rain drops in the air.
 set_drops|Bildschirmtropfen|Screen drops
 set_drops_help|Regentropfen auf der Kamera.|Rain drops on the camera.
+set_render|Render-Auflösung|Render resolution
+set_render_help|Die Welt wird kleiner gerechnet und scharf hochgerechnet; HUD und Schrift bleiben scharf. Weniger = mehr Bilder pro Sekunde (100 % ≈ 63, 85 % ≈ 70, 70 % ≈ 78, 50 % ≈ 88 im Editor). Wirkt sofort.|The world is rendered smaller and upscaled sharply; HUD and text stay sharp. Lower = more frames per second (100 % ≈ 63, 85 % ≈ 70, 70 % ≈ 78, 50 % ≈ 88 in the editor). Applies at once.
+opt_r100|100 %|100 %
+opt_r85|85 %|85 %
+opt_r70|70 %|70 %
+opt_r50|50 %|50 %
 opt_full|Voll|Full
 opt_slim|Schlank|Slim
 opt_small|Klein|Small

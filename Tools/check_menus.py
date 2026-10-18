@@ -219,7 +219,18 @@ def s_settings_check():
           f"FOV {slot_value('AshFovFP')}, Text {slot_value('AshTextSize')}")
     sw.call_method("TabClick2")
     keys2 = [str(r.get_editor_property("Key")) for r in sw.get_editor_property("Rows")]
-    check(keys2 == ["set_lumen", "set_weatherfx", "set_drops"], "Reiter Grafik: Lumen, Wetter-Effekte, Bildschirmtropfen", keys2)
+    check(keys2 == ["set_render", "set_lumen", "set_weatherfx", "set_drops"], "Reiter Grafik: Render-Auflösung, Lumen, Wetter-Effekte, Bildschirmtropfen", keys2)
+    # Render-Auflösung (19.10.): zwei Schritte = Stufe 2 = 70 %, Standardwerte = 100 %
+    rr = row(sw, "set_render")
+    if rr:
+        rr.call_method("Step", (1,))
+        rr.call_method("Step", (1,))
+        pct = unreal.SystemLibrary.get_console_variable_float_value("r.ScreenPercentage")
+        check(slot_value("AshRenderScale") == 2 and abs(pct - 70.0) < 0.01, "Render-Auflösung 70 % im Slot und wirksam",
+              f"Stufe {slot_value('AshRenderScale')}, r.ScreenPercentage {pct}, Anzeige „{text(rr.get_editor_property('ValText'))}“")
+        sw.call_method("ResetPage")
+        pct = unreal.SystemLibrary.get_console_variable_float_value("r.ScreenPercentage")
+        check(slot_value("AshRenderScale") == 0 and abs(pct - 100.0) < 0.01, "Standardwerte: Render-Auflösung 100 %", f"r.ScreenPercentage {pct}")
     sw.call_method("TabClick0")
     st["settings"] = sw
 

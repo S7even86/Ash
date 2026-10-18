@@ -384,3 +384,9 @@ w2_reviving,Aufhelfen …,Helping up …
 w2_reviving_help,E gedrückt halten,Keep holding E
 w2_giving_up,Aufgeben …,Giving up …
 w2_giving_up_help,Leertaste gedrückt halten,Keep holding Space
+set_render,Render-Auflösung,Render resolution
+set_render_help,"Die Welt wird kleiner gerechnet und scharf hochgerechnet; HUD und Schrift bleiben scharf. Weniger = mehr Bilder pro Sekunde (100 % ≈ 63, 85 % ≈ 70, 70 % ≈ 78, 50 % ≈ 88 im Editor). Wirkt sofort.","The world is rendered smaller and upscaled sharply; HUD and text stay sharp. Lower = more frames per second (100 % ≈ 63, 85 % ≈ 70, 70 % ≈ 78, 50 % ≈ 88 in the editor). Applies at once."
+opt_r100,100 %,100 %
+opt_r85,85 %,85 %
+opt_r70,70 %,70 %
+opt_r50,50 %,50 %

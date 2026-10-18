@@ -399,10 +399,12 @@ const SET = {
   set_lumen: { opts: ["opt_off", "opt_on"], def: 1 },
   set_weatherfx: { opts: ["opt_low", "opt_high"], def: 1, field: "AshWeatherFx", kind: "int" },
   set_drops: { opts: ["opt_off", "opt_on"], def: 1, field: "AshScreenDrops", kind: "bool" },
+  set_render: { opts: ["opt_r100", "opt_r85", "opt_r70", "opt_r50"], def: 0, field: "AshRenderScale", kind: "int" },   // 19.10.
 };
+const RENDER_PCT = [100, 85, 70, 50];   // Stufe -> r.ScreenPercentage (TSR rechnet hoch, Oberfläche bleibt scharf)
 // Seiten: Spiel · Anzeige · Grafik · Ton · Steuerung · Barrierefreiheit (leer = ESRPG-Seite folgt, Hinweis set_later)
 const PAGES = [["set_density", "set_compass", "set_numbers", "set_dmgnum", "set_textsize", "set_fovfp", "set_fovtp", "set_subtitles", "set_hints",
-  "set_autosave", "set_lang", "set_lumen"], [], ["set_lumen", "set_weatherfx", "set_drops"], [], [], ["set_textsize", "set_subtitles"]];
+  "set_autosave", "set_lang", "set_lumen"], [], ["set_render", "set_lumen", "set_weatherfx", "set_drops"], [], [], ["set_textsize", "set_subtitles"]];
 const TABS = ["set_tab_game", "set_tab_display", "set_tab_gfx", "set_tab_audio", "set_tab_input", "set_tab_access"];
 const LABEL = (k, v) => {   // Anzeige-Text eines Werts v (Ausdruck) für Schlüssel k
   const d = SET[k];
@@ -1395,6 +1397,9 @@ bel.add_function_override(bp, "AddLoadingScreen")
   ; ponytail: Kompass/Zahlen/Textgröße/Hinweise/Untertitel/Autospeichern/Wetter-Effekte werden gespeichert; ihre Wirkung hängt an
   ; WBP_AshHUD (Task 5), ESRPG-Einstellungen und dem Himmels-Treiber und wird dort nachgezogen (Bericht Task 6, offene Punkte)
   (bind s (CallFunction|LoadSettings))
+  ; Render-Auflösung (19.10.): Stufe -> r.ScreenPercentage, je Rechner
+  (bind rs ${SAVEGET("AshRenderScale")})
+  (Development|ExecuteConsoleCommand :Command ${RENDER_PCT.slice(1).reduceRight((acc, p, i) => `(select (== rs ${i + 1}) "r.ScreenPercentage ${p}" ${acc})`, `"r.ScreenPercentage ${RENDER_PCT[0]}"`)})
   (bind pawn (Game|GetPlayerPawn 0))
   (if ${VALID("pawn")}
     (bind cm (Utilities|Casting|CastToAC_AshCameraMode :Object (Actor|GetComponentbyClass :self pawn :ComponentClass "/Game/Ash/Systems/Camera/AC_AshCameraMode.AC_AshCameraMode_C"))
