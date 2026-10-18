@@ -29,7 +29,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 ## Läuft gerade
 
-- **Bogen-Kapitel** (eigener Bogen, Weg C): Runden 1–3, Biegen, Köcher am Rücken, Kombo, gebeugter Arm, Bögen aus Pflanzenschnur gebaut (17.10.); 18.10. nachts die ganze Bogen-Bewegung auf Archer Animset Pro umgestellt (alle Richtungen, Dreh-Schritte, Anlauf/Stopp, Zielen-Ablauf, Ausweichen, Treffer, Tod, Fallen, Ziehen) → [Nachtbericht](analysis/2026-10-18-bogen-archer-nachtbericht.md); Handtest offen, dann Runde 4/5. → [Entwurf](superpowers/specs/2026-10-17-bogen-kapitel-design.md), [Abschluss 17.10.](analysis/2026-10-17-bogen-chat-abschluss.md)
+- **Bogen-Kapitel** (eigener Bogen, Weg C): Runden 1–3, Biegen, Köcher am Rücken, Kombo, gebeugter Arm, Bögen aus Pflanzenschnur gebaut (17.10.); 18.10. nachts die ganze Bogen-Bewegung auf Archer Animset Pro umgestellt (alle Richtungen, Dreh-Schritte, Anlauf/Stopp, Zielen-Ablauf, Ausweichen, Treffer, Tod, Fallen, Ziehen) → [Nachtbericht](analysis/2026-10-18-bogen-archer-nachtbericht.md); 18.10. tags: je ein Sockel für Griff (`AshGriff_Bogen`) und Rücken (`AshHalter_Ruecken_Bogen`), Sehne folgt den Fingern (`AshSehne_R`) auch in der Animations-Vorschau → **S7even stellt Halte-Position, Rücken und Sehne ein** (Anleitung §47), danach Animationen verfeinern; offen: soll die Sehne im Spiel auch beim Laufen der Hand folgen (Lauf-Animationen halten den Pfeil ~9 cm hinter der Sehne)? Handtest offen, dann Runde 4/5. → [Entwurf](superpowers/specs/2026-10-17-bogen-kapitel-design.md), [Abschluss 17.10.](analysis/2026-10-17-bogen-chat-abschluss.md)
 
 ## Wartet auf S7even
 
