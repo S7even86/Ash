@@ -5,7 +5,7 @@ import sys
 import unreal
 
 TAG = "ASH-MIGCHECK"
-KNOWN_TOP = {"Ash", "Collections", "Developers", "EasySurvivalRPG", "MetaHumans", "Splash", "Vendor",
+KNOWN_TOP = {"Ash", "Collections", "Developers", "EasySurvivalRPG", "Localization", "MetaHumans", "Splash", "Vendor",
              "__ExternalActors__", "__ExternalObjects__"}
 
 

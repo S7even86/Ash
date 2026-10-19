@@ -20,7 +20,9 @@ if len(sys.argv) < 2:
 if not unreal.Paths.get_project_file_path().endswith("AshLager.uproject"):
     fail("läuft nicht im Lager")
 pack = sys.argv[1]
-src, dst = f"/Game/{pack}", f"/Game/Vendor/{pack}"
+# Zielname abweichend vom Quellpfad (19.10.: /Game/EssentialAnimation/BowAndArrow -> /Game/Vendor/EssentialBowAndArrow): Umgebungsvariable ASH_LAGER_DST
+import os
+src, dst = f"/Game/{pack}", f"/Game/Vendor/{os.environ.get('ASH_LAGER_DST') or pack}"
 eal = unreal.EditorAssetLibrary
 ar = unreal.AssetRegistryHelpers.get_asset_registry()
 refs_opts = unreal.AssetRegistryDependencyOptions(
