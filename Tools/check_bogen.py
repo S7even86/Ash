@@ -4021,6 +4021,54 @@ if PART == "rest_mass":
 
 # Unbekannter Teil -> abbrechen, bevor Standardwerte verändert werden oder Play startet (17.10.: ein Lauf ohne STEPS hing, sein Aufräumen
 # lief nie, ZeitlupeFaktor 1,0 blieb am Bogen-Bauteil stehen und wurde später mitgespeichert)
+
+# S7even 19.10. spät (Video): „kurz nach dem Schuss, nach dem Pfeil-Auflegen buggt etwas“ – Figur dreht sich beim Nachladen ~0,5 s weg und springt
+# zurück. Messhilfe: nach dem Schuss alle 0,05 s Zustand, Gier der Figur, der Kamera, des Beckens und der Brust, laufende Montagen
+def nl_probe():
+    p = pawn(); m = p.get_editor_property("mesh"); ai = m.get_anim_instance()
+    ms = []
+    for sl in ("UpperBody", "FullBody", "DefaultSlot", "StateSlot"):
+        try:
+            mo = ai.get_current_active_montage()
+            if mo:
+                ms.append(mo.get_name()); break
+        except Exception:
+            pass
+    extra = {}
+    try:
+        mo = ai.get_current_active_montage()
+        extra["pos"] = round(ai.montage_get_position(mo), 2) if mo else None
+        extra["alpha"] = round(ai.get_editor_property("AshZielAlpha"), 2)
+        extra["nachl"] = ai.get_editor_property("AshBogenNachladen")
+        extra["gesp"] = ai.get_editor_property("AshBogenGespannt")
+        extra["hand_r"] = [round(v) for v in m.get_socket_location("hand_r").to_tuple()]
+    except Exception as e:
+        extra["fehler"] = str(e)[:60]
+    st.setdefault("nl", []).append((round(unreal.SystemLibrary.get_game_time_in_seconds(world()), 2), zustand()[0], round(p.get_actor_rotation().yaw),
+                                    round(p.get_control_rotation().yaw), round(m.get_socket_rotation("pelvis").yaw), round(m.get_socket_rotation("spine_03").yaw), ms, extra))
+
+
+def nl_auswerten():
+    L = st.pop("nl", [])
+    t0 = L[0][0] if L else 0
+    for t, z, ay, cy, py, sy, ms, ex in L:
+        print(f"{TAG} NL t={t - t0:.2f} Zustand {z} Figur {ay} Kamera {cy} Becken {py} Brust {sy} Montage {ms} {ex}")
+    gier = [a for _, _, a, _, _, _, _, _ in L]
+    if gier and max(gier) - min(gier) > 15:
+        err(f"Figur dreht sich nach dem Schuss um {max(gier) - min(gier)}° (Gier {min(gier)}..{max(gier)})")
+    # Brust-Sprung zwischen zwei Proben (Lücke ohne Montage zeigte die Grundhaltung: 130 -> -69 in einem Bild)
+    brust = [(t, sy) for t, _, _, _, _, sy, _, _ in L]
+    for (t0_, a), (t1_, b) in zip(brust, brust[1:]):
+        d = abs((b - a + 180) % 360 - 180)
+        if d > 90:
+            err(f"Brust springt bei t={t1_ - t0:.2f} s um {d}° ({a} -> {b}): Lücke zwischen Nachlade-Clip und Ziel-Schleife (NachladenDauer)")
+
+
+if PART == "nachladen_diag":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)),
+             (8.5, rechts(False)), (9.9, links(False)), (11.3, links(True))] + [(11.3 + i * 0.05, nl_probe) for i in range(0, 24)] +             [(12.5 + i * 0.016, nl_probe) for i in range(0, 50)] + [(13.4, nl_auswerten), (13.5, rechts(True)), (13.9, None)]
+
+
 if "STEPS" not in globals():
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART} – nichts verändert, kein Play")
 GI.set_editor_property("PlayerCharacterClass", NORMAL)

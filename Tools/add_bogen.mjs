@@ -1883,6 +1883,26 @@ if (STEPS.includes("nahkampf")) {
 // ---- Essential Bow 19.10. (S7even Handtest): Linksklick ohne Zielen = Schuss-Kombo wie im Paket (AC_AshKampf Rollen 16..18 = Attack_10/13/14,
 // Eingabe Schwer=true). Der Pfeil fliegt zur Paket-Marke (SchussKomboZeiten, echte Sekunden ab Schlagbeginn) mit fester Spannung SchussKomboSpann.
 // Melee-Versatz: bei den Nahkampf-Schlägen (11..15) rutscht der Griff im Paket 26 cm den Bogen hinab (SchlagVersatz, Bogenraum) – alle Rechner.
+// aktuelle Fassung von BgSehneHand (Schritt schusskombo): gespannt-Schalter + Melee-Versatz; 19.10. spät dazu AshBogenNachladen (Zustand 6) für den Zielversatz
+const SEHNE_HAND_KOMBO = SEHNE_HAND.replace(
+    `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))`,
+    `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))
+    (Class|ABPAshFigur|SetAshBogenGespannt :self abp :AshBogenGespannt (and hat (or (and (>= z 3) (<= z 4)) (== z 7))))
+    (Class|ABPAshFigur|SetAshBogenNachladen :self abp :AshBogenNachladen (and hat (== z 6)))
+    (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
+    (Variables|Default|SetSchlagVersatzAlpha (Math|Interpolation|FInterpTo ${V("SchlagVersatzAlpha")} (select (and (>= schlag 11) (<= schlag 15)) 1.0 0.0) dt 10.0))
+    (if hat
+      (Transformation|SetActorRelativeLocation :self it :NewRelativeLocation (* ${W("SchlagVersatz")} ${V("SchlagVersatzAlpha")})))`).replace(
+    "(bind ziehen (and (>= z 3) (<= z 4)))", "(bind ziehen (or (and (>= z 3) (<= z 4)) (== z 7)))");
+
+// 19.10. spät: nur BgSehneHand neu (AshBogenNachladen an den ABP) – vorher ao_ende laufen lassen (legt die ABP-Variable an, Alpha-Regel)
+if (STEPS.includes("nachladen_alpha")) {
+  await compile(BG, false);
+  await writeFn(BG, "BgSehneHand", [], SEHNE_HAND_KOMBO);
+  await compile(BG, false);
+  console.log("ASH-BG nachladen_alpha eingebaut");
+}
+
 if (STEPS.includes("schusskombo")) {
   await ensureVars(BG, [["SchussRolle", "int"], ["SchussGetan", "bool"], ["SchussKomboZeiten", "float", liste], ["SchussKomboSpann", "float", werte],
     ["SchlagVersatz", { refPath: "/Script/CoreUObject.Vector" }, werte], ["SchlagVersatzAlpha", "float"], ["LetzterPfeil", { class: "/Script/Engine.Actor" }]]);
@@ -1998,15 +2018,7 @@ if (STEPS.includes("schusskombo")) {
     (CallFunction|BgPfeilZeigen :An false)))`);
   await writeFn(BG, "BgTick", [], tickEss.replace("(CallFunction|BgAnlaufStopp)", "(CallFunction|BgSchussKombo)\n  (CallFunction|BgPfeilRuhe)\n  (CallFunction|BgAnlaufStopp)"));
   // Melee-Versatz des Bogens in der Hand (alle Rechner, in BgSehneHand): Schlag 11..15 -> SchlagVersatz, sonst 0, weich
-  await writeFn(BG, "BgSehneHand", [], SEHNE_HAND.replace(
-    `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))`,
-    `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))
-    (Class|ABPAshFigur|SetAshBogenGespannt :self abp :AshBogenGespannt (and hat (or (and (>= z 3) (<= z 4)) (== z 7))))
-    (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
-    (Variables|Default|SetSchlagVersatzAlpha (Math|Interpolation|FInterpTo ${V("SchlagVersatzAlpha")} (select (and (>= schlag 11) (<= schlag 15)) 1.0 0.0) dt 10.0))
-    (if hat
-      (Transformation|SetActorRelativeLocation :self it :NewRelativeLocation (* ${W("SchlagVersatz")} ${V("SchlagVersatzAlpha")})))`).replace(
-    "(bind ziehen (and (>= z 3) (<= z 4)))", "(bind ziehen (or (and (>= z 3) (<= z 4)) (== z 7)))"));
+  await writeFn(BG, "BgSehneHand", [], SEHNE_HAND_KOMBO);
   await compile(BG, false);
   console.log("ASH-BG schusskombo: Linksklick ohne Zielen = Schuss-Kombo (Rollen 16..18), BgPfeilAbschuss als Kern, Melee-Versatz des Bogens");
 }
@@ -2018,7 +2030,7 @@ if (STEPS.includes("schusskombo")) {
 if (STEPS.includes("ao_ende")) {
   const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
   const graph = { refPath: `${A}:AnimGraph` };
-  await ensureVars(A, [["AshZielAlpha", "float"], ["AshAOAlt", "float"]]);
+  await ensureVars(A, [["AshZielAlpha", "float"], ["AshAOAlt", "float"], ["AshBogenNachladen", "bool"]]);   // Nachladen: AC_AshBogen BgSehneHand setzt es (Zustand 6)
   await compile(A, false);
   const mk = async (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
   const verbinde = async (a, an, b, bn) => {
@@ -2090,7 +2102,9 @@ if (STEPS.includes("ao_ende")) {
   ; Ellbogen-Beugung nur beim Zielen/Spannen, weich ein und aus (Teil 4)
   (Variables|Default|SetAshEllbogenAlpha (Math|Interpolation|FInterpTo (Variables|Default|GetAshEllbogenAlpha) (select (Variables|Default|GetAshBogenZiel) 1.0 0.0) (Utilities|Time|GetWorldDeltaSeconds) 8.0))
   ; Aufgabe 5: Zielversatz am Graph-Ende nur beim Zielen/Spannen (AshBogenZiel) oder gespannt (Schuss-Kombo ohne Zielen: kein Versatz)
-  (Variables|Default|SetAshZielAlpha (Math|Interpolation|FInterpTo (Variables|Default|GetAshZielAlpha) (select (or (Variables|Default|GetAshBogenZiel) (Variables|Default|GetAshBogenGespannt)) 1.0 0.0) (Utilities|Time|GetWorldDeltaSeconds) 10.0)))`);
+  ; S7even 19.10. spät (Video „nach dem Schuss buggt etwas“): beim Nachladen (Zustand 6, rechte Taste noch gehalten) lag der Ziel-Zielversatz auf dem
+  ; Release-/Reload-Clip – Brust schwenkte 60° und kippte beim Übergang 190° (check_bogen.py nachladen_diag) -> beim Nachladen Alpha 0
+  (Variables|Default|SetAshZielAlpha (Math|Interpolation|FInterpTo (Variables|Default|GetAshZielAlpha) (select (and (or (Variables|Default|GetAshBogenZiel) (Variables|Default|GetAshBogenGespannt)) (not (Variables|Default|GetAshBogenNachladen))) 1.0 0.0) (Utilities|Time|GetWorldDeltaSeconds) 10.0)))`);
   await compile(A, false);
 }
 
