@@ -298,9 +298,9 @@ async function schicht_haltung() {
 
 // ---- Bogen (Plan docs/superpowers/plans/2026-10-13-bogen-animationen.md, Task 3) ----
 // Weiche vor dem Zwischenspeicher 'AshVorOberkoerper': AshBogen -> eigener Bogen-Satz, sonst wie bisher.
-// bereit: Beine BS_AshBogen_St/Cr, Oberkörper ab spine_01 Bow_Patrol_Act_Idle01 (Filter per bewegung_setup.py bogen_abp_namen);
-// zielen: BS + AO_AshBogen_St (Zusatz im Mesh-Raum, Gier/Neigung aus AshBogenUpdate); Sprint: Bow_Sprint.
-// ponytail: geduckt zielt mit AO_AshBogen_St (Zusatz ist Drehung, nahezu gleich) – AO_AshBogen_Cr einhängen, wenn es geduckt schief aussieht
+// bereit: Beine BS_Ash_BowMocap_Stand/Cr, Oberkörper ab spine_01 Bow_Patrol_Act_Idle01 (Filter per bewegung_setup.py bogen_abp_namen);
+// zielen: BS + AO_Ash_BowMocap_Stand (Zusatz im Mesh-Raum, Gier/Neigung aus AshBogenUpdate); Sprint: Bow_Sprint.
+// ponytail: geduckt zielt mit AO_Ash_BowMocap_Stand (Zusatz ist Drehung, nahezu gleich) – AO_Ash_BowMocap_Crouch einhängen, wenn es geduckt schief aussieht
 async function bogen_abp() {
   const blueprint = { refPath: FIGUR };
   const graph = { refPath: `${FIGUR}:AnimGraph` };
@@ -311,7 +311,7 @@ async function bogen_abp() {
   const svi = await info(save);
   const fed = svi.input_pins[0].connected_pins[0].node;
   const fi = await info(fed);
-  const fertig = /BlendListByBool/.test(fed.refPath) && (await call("find_nodes", { graph, title: "Bow_Sprint_MH" })).length > 0;
+  const fertig = /BlendListByBool/.test(fed.refPath) && (await call("find_nodes", { graph, title: "A_Ash_BowMocap_Sprint" })).length > 0;
   if (!fertig) {
   let y = -3000;
   const make = async (type_id) => call("create_node", { graph, type_id, pos: { x: -2600, y: (y += 160) } });
@@ -343,7 +343,7 @@ async function bogen_abp() {
   const lbi = await info(lbb);
   const b1 = await beine();
   await link(b1, await info(b1), await out(b1), lbb, lbi, "BasePose");
-  const act = await make("Animation|Sequences|Play'Bow_Patrol_Act_Idle01_MH'");
+  const act = await make("Animation|Sequences|Play'A_Ash_BowMocap_Patrol_Idle'");
   await link(act, await info(act), await out(act), lbb, lbi, lbi.input_pins.find(p => /BlendPoses/.test(p.name)).name);
   // zielen
   const add = await make("Animation|Blends|ApplyMeshSpaceAdditive");
@@ -351,12 +351,12 @@ async function bogen_abp() {
   console.log("ASH-BEW Zusatz-Pins", ai.input_pins.map(p => p.name).join(","));
   const b2 = await beine();
   await link(b2, await info(b2), await out(b2), add, ai, "Base");
-  const ao = await make("Animation|BlendSpaces|BlendspacePlayer'AO_AshBogen_St'");
+  const ao = await make("Animation|BlendSpaces|BlendspacePlayer'AO_Ash_BowMocap_Stand'");
   const aoi = await info(ao);
   for (const [v, pinn] of [["AshBogenYaw", "X"], ["AshBogenPitch", "Y"]]) { const g = await get(v); await link(g, await info(g), await out(g), ao, aoi, pinn); }
   await link(ao, aoi, aoi.output_pins[0].name, add, ai, "Additive");
   const ziel = await bool("AshBogenZiel", add, lbb);
-  const spr = await make("Animation|Sequences|Play'Bow_Sprint_MH'");
+  const spr = await make("Animation|Sequences|Play'A_Ash_BowMocap_Sprint'");
   const sprint = await bool("AshBogenSprint", spr, ziel);
   // alter Weg bleibt der falsch-Eingang
   const haupt = await make("Animation|Blends|BlendPosesbybool");
@@ -415,7 +415,7 @@ async function bogen_abp() {
 
 // ---- Grundbewegung GASP Task 2 (Plan docs/superpowers/plans/2026-10-13-grundbewegung-gasp.md)
 // Vor AshVorOberkoerper: Weiche AshGASP (wahr = GASP-Zweig mit eigenem DefaultSlot, falsch = bisheriger Eingang inkl. Bogen-Zweig).
-// GASP-Zweig: AshGASPSteht ? (Kette AshGASPP1..P6 -> Unterbrechung k, sonst Grundhaltung) : BS_AshGASP_Bewegung.
+// GASP-Zweig: AshGASPSteht ? (Kette AshGASPP1..P6 -> Unterbrechung k, sonst Grundhaltung) : BS_Ash_Base_Move.
 // Blendzeiten/Schleifen danach per Python: bewegung_setup.py gasp_abp_werte. Wiederholbar (erkennt den fertigen Zweig).
 const GSTOPP = { run: [0.95, 1.28], walk: [1.45, 1.68], sprint: [0.75, 1.16] };   // Sprint später (S7even: Arme beim Abfangen übertrieben)   // Start/Ende der Stopp-Animationen; Start später = nur der letzte Schritt (S7even 14.10.)
 // Task 8b: Start-Animationen (Reihenfolge = Wahl 1..10, wie bewegung_setup.py GSTART) und ihr Ende (gasp_start_werte, 14.10.)
@@ -453,7 +453,7 @@ async function gasp_abp() {
   const save = (await call("find_nodes", { graph, title: "AshVorOberkoerper" })).find(n => /SaveCachedPose/.test(n.refPath));
   const svi = await info(save);
   const fed = svi.input_pins[0].connected_pins[0].node;
-  if ((await call("find_nodes", { graph, title: "BS_AshGASP_Bewegung" })).length === 0) {
+  if ((await call("find_nodes", { graph, title: "BS_Ash_Base_Move" })).length === 0) {
     let y = -5200;
     const make = async (type_id) => call("create_node", { graph, type_id, pos: { x: -3000, y: (y += 160) } });
     const out = async n => (await info(n)).output_pins[0].name;
@@ -469,7 +469,7 @@ async function gasp_abp() {
     };
     let kette = await make("Animation|Sequences|Play'M_Neutral_Stand_Idle_Loop_MH'");
     for (const k of [6, 5, 4, 3, 2, 1]) kette = await bool(`AshGASPP${k}`, await make(`Animation|Sequences|Play'M_Neutral_Stand_Idle_Break_v0${k}_MH'`), kette);
-    const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_AshGASP_Bewegung'");
+    const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_Ash_Base_Move'");
     const bi = await info(bs);
     for (const [v, pinn] of [["Direction(Degree)", "X"], ["GroundSpeed(Length)", "Y"]]) { const g = await get(v); await link(g, await info(g), await out(g), bs, bi, pinn); }
     const steht = await bool("AshGASPSteht", kette, bs);
@@ -501,7 +501,7 @@ async function gasp_abp() {
   await call("write_graph_dsl", { graph: fn, code: `(fn AshGASPUpdate ()
   (bind h (Class|ABPAshJessSchicht|GetAshHaltung :self ${schicht}))
   ; Task 4: Beine GASP auch mit Einhand (1) / Zweihand (2); Oberkörper dann aus der Paket-Haltung (AshGASPOben 1)
-  ; Task 5: geduckt ebenfalls GASP (BS_AshGASP_Schleichen)
+  ; Task 5: geduckt ebenfalls GASP (BS_Ash_Base_Sneak)
   ; 14.10. S7even: mit Waffe + Seitwärts-Laufen (Blocken/Anvisieren, Drehart != 0) verdrehen GASPs 90°-Hüften den Waffen-Oberkörper
   ; -> dann Paket-Bewegung komplett (Beine + Oberkörper aus einem Guss)
   ; 14.10. abends (wasser_neu_bew): auch nicht im Wasser – sonst kippt GASP den Oberkörper beim Wassertreten 16° nach vorn
@@ -657,11 +657,11 @@ async function gasp_beine(teil) {
   }
 }
 
-// Task 5: GASP-Schleichen. Im GASP-Zweig vor dem DefaultSlot: AshIsCrouching ? BS_AshGASP_Schleichen : bisheriger Steh/Lauf-Baum.
+// Task 5: GASP-Schleichen. Im GASP-Zweig vor dem DefaultSlot: AshIsCrouching ? BS_Ash_Base_Sneak : bisheriger Steh/Lauf-Baum.
 async function gasp_schleichen() {
   const blueprint = { refPath: FIGUR };
   const graph = { refPath: `${FIGUR}:AnimGraph` };
-  if ((await call("find_nodes", { graph, title: "BS_AshGASP_Schleichen" })).length) { console.log("ASH-BEW gasp_schleichen: schon"); return; }
+  if ((await call("find_nodes", { graph, title: "BS_Ash_Base_Sneak" })).length) { console.log("ASH-BEW gasp_schleichen: schon"); return; }
   // Slot im GASP-Zweig: gespeist von der Weiche mit Schalter AshGASPSteht
   let slot, sli;
   for (const n of await call("find_nodes", { graph, title: "" })) {
@@ -677,7 +677,7 @@ async function gasp_schleichen() {
   const pos = { x: -3000, y: -5900 };
   const make = async (type_id, dy) => call("create_node", { graph, type_id, pos: { x: pos.x, y: pos.y + dy } });
   const out = async n => (await info(n)).output_pins[0].name;
-  const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_AshGASP_Schleichen'", 0);
+  const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_Ash_Base_Sneak'", 0);
   const bi = await info(bs);
   for (const [v, pinn, dy] of [["Direction(Degree)", "X", 80], ["GroundSpeed(Length)", "Y", 120]]) {
     const g = await make(`Variables|Default|Get${v}`, dy);
@@ -885,11 +885,11 @@ async function gehen() {
   console.log("ASH-BEW gehen: jetzt node Tools/ash_rpc.mjs /Game/Ash/Characters/Player/BP_AshPlayerCharacter AshServerGehen (und AshServerJoggen)");
 }
 
-// Stufe 3: Neigung als Zusatz über das Laufen: Lauf-Blend-Space -> ApplyAdditive(Zusatz = BS1D_AshGASP_Neigung, X = AshGASPNeigung) -> Steh/Lauf-Weiche
+// Stufe 3: Neigung als Zusatz über das Laufen: Lauf-Blend-Space -> ApplyAdditive(Zusatz = BS1D_Ash_Base_Lean, X = AshGASPNeigung) -> Steh/Lauf-Weiche
 async function gasp_neigung() {
   const blueprint = { refPath: FIGUR };
   const graph = { refPath: `${FIGUR}:AnimGraph` };
-  if ((await call("find_nodes", { graph, title: "BS1D_AshGASP_Neigung" })).length) { console.log("ASH-BEW gasp_neigung: schon"); return; }
+  if ((await call("find_nodes", { graph, title: "BS1D_Ash_Base_Lean" })).length) { console.log("ASH-BEW gasp_neigung: schon"); return; }
   let steht, si;
   for (const n of await call("find_nodes", { graph, title: "" })) {
     if (!/BlendListByBool/.test(n.refPath)) continue;
@@ -904,7 +904,7 @@ async function gasp_neigung() {
   const add = await call("create_node", { graph, type_id: "Animation|Blends|ApplyAdditive", pos });
   const ai = await info(add);
   console.log("ASH-BEW ApplyAdditive-Pins", ai.input_pins.map(p => p.name).join(","));
-  const bs = await call("create_node", { graph, type_id: "Animation|BlendSpaces|BlendspacePlayer'BS1D_AshGASP_Neigung'", pos: { x: pos.x - 300, y: pos.y + 150 } });
+  const bs = await call("create_node", { graph, type_id: "Animation|BlendSpaces|BlendspacePlayer'BS1D_Ash_Base_Lean'", pos: { x: pos.x - 300, y: pos.y + 150 } });
   const bi = await info(bs);
   const g = await call("create_node", { graph, type_id: "Variables|Default|GetAshGASPNeigung", pos: { x: pos.x - 500, y: pos.y + 150 } });
   await link(g, await info(g), (await info(g)).output_pins[0].name, bs, bi, "X");
@@ -1298,7 +1298,7 @@ if (step === "kampf_arme") {
 }
 // Ganzkörper-Kampfhaltung (S7even 14.10. abends: „beim Kampf die ganzen Animationen, Oberkörper und Beine“): AshKampfUpdate setzt
 // AshFaustHaltung (Haltung der Ash-Figur, nicht geduckt); im GASP-Zweig vor dem Montage-Kanal (DefaultSlot) Schalter AshFaustHaltung ->
-// BS_AshFaust_Kampf (Fight-Pack: Kampfstellung, Kampf-Gehen/-Laufen 8 Richtungen) statt GASP/Schleichen. Schläge/Rolle bleiben darüber.
+// BS_Ash_Fist_Combat (Fight-Pack: Kampfstellung, Kampf-Gehen/-Laufen 8 Richtungen) statt GASP/Schleichen. Schläge/Rolle bleiben darüber.
 if (step === "kampf_haltung_abp") {
   const blueprint = { refPath: FIGUR };
   const graph = { refPath: `${FIGUR}:AnimGraph` };
@@ -1320,7 +1320,7 @@ if (step === "kampf_haltung_abp") {
   }
   const all = [];
   for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
-  if (all.some(([, i]) => /BS_AshFaust_Kampf/.test(i.type_id ?? ""))) console.log("ASH-BEW kampf_haltung_abp: Schalter schon");
+  if (all.some(([, i]) => /BS_Ash_Fist_Combat/.test(i.type_id ?? ""))) console.log("ASH-BEW kampf_haltung_abp: Schalter schon");
   else {
     // GASP-Slot: DefaultSlot, gespeist von der Schleich-Weiche (Schalter AshIsCrouching, gasp_schleichen)
     let slot, sli;
@@ -1336,7 +1336,7 @@ if (step === "kampf_haltung_abp") {
     const pos = { x: -2700, y: -6300 };
     const make = (type_id, dy) => call("create_node", { graph, type_id, pos: { x: pos.x, y: pos.y + dy } });
     const out = async n => (await info(n)).output_pins[0].name;
-    const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_AshFaust_Kampf'", 0);
+    const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_Ash_Fist_Combat'", 0);
     const bi = await info(bs);
     for (const [v, pinn, dy] of [["Direction(Degree)", "X", 80], ["GroundSpeed(Length)", "Y", 120]]) {
       const g = await make(`Variables|Default|Get${v}`, dy);

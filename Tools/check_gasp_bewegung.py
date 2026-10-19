@@ -3390,7 +3390,7 @@ if PART == "werkzeug_hieb_bew":   # Klick-Kombo am Baum, Hieb ins Leere (Ausdaue
              (12.8, wz_vor("Ash_Test_Eiche", 600.0)), (13.6, wz_energie("l0")), (13.7, swing), (13.85, swing_release), (14.0, wz_anim("leer")), (14.0, wz_energie("l1")),
              (15.9, wz_halt("e3", "Ash_Test_Eiche")),
              (16.0, roll), (16.2, swing), (16.35, swing_release), (16.5, wz_anim("rolle")), (17.5, wz_hieb_end),
-             (17.6, wz_erwarte("hieb1", "AS_1H_Attack_01_Seq_Beil_MH")), (17.6, wz_erwarte("hieb2", "AS_1H_Attack_02_Seq_Beil_MH")),
+             (17.6, wz_erwarte("hieb1", "A_Ash_Tool_Axe_High_1")), (17.6, wz_erwarte("hieb2", "A_Ash_Tool_Axe_High_2")),
              (17.6, wz_erwarte("leer", "AS_1H_Attack_0")), (17.6, wz_erwarte("rolle", None)),
              # Gesamtprüfung Befund 2: ohne Ausdauer kein Hieb (vorher voller Hieb samt Ertrag)
              (18.0, wz_vor("Ash_Test_Eiche")), (18.6, wz_halt("e4", "Ash_Test_Eiche")), (18.7, lambda: pawn().call_method("ChangeEnergy", (-1000.0, False))),
@@ -3401,17 +3401,17 @@ if PART == "werkzeug_hieb_bew":   # Klick-Kombo am Baum, Hieb ins Leere (Ausdaue
 if PART == "messer_stich_bew":   # Task 7 Schritt 4: Messer in der Hand -> Stich (Einhand), geduckt -> geduckter Stich; Hieb trifft die Eiche (minimal)
     STEPS = [(6.0, setup), (6.5, equip("Ash_Knife")), (8.0, wz_vor("Ash_Test_Eiche")), (8.8, swing), (8.95, swing_release), (9.2, wz_anim("stich")),
              (11.0, duck), (11.8, swing), (11.95, swing_release), (12.2, wz_anim("stich_geduckt")), (14.0, lambda: pawn().un_crouch(False)),
-             (14.2, wz_erwarte("stich", "AS_1H_Attack_01_Seq_Messer_MH")), (14.2, wz_erwarte("stich_geduckt", "AS_1H_Crouch_Attack_01_Seq_Messer_MH")), (14.4, None)]
+             (14.2, wz_erwarte("stich", "A_Ash_Tool_Knife_Stab")), (14.2, wz_erwarte("stich_geduckt", "A_Ash_Tool_Knife_Crouch")), (14.4, None)]
 if PART == "werkzeug_hoehe_bew":   # Hacke: Eiche (Stamm auf Hüfthöhe) -> hoch, flacher Kadaver -> tief, geduckt -> geduckt
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Eiche")), (8.3, swing), (8.45, swing_release), (8.7, wz_anim("hoch")),
              (11.0, wz_vor("Ash_Test_Kadaver", 110.0)), (11.3, swing), (11.45, swing_release), (11.7, wz_anim("tief")),
              (14.0, wz_vor("Ash_Test_Eiche")), (14.2, duck), (15.0, swing), (15.15, swing_release), (15.4, wz_anim("geduckt")), (17.0, lambda: pawn().un_crouch(False)),
-             (17.2, wz_erwarte("hoch", "AS_2H_Attack_01_Seq_Hacke_MH")), (17.2, wz_erwarte("tief", "AS_2H_Attack_03_Seq_Hacke_MH")),
-             (17.2, wz_erwarte("geduckt", "AS_2H_Crouch_Attack_Seq_Hacke_MH")),
+             (17.2, wz_erwarte("hoch", "A_Ash_Tool_Pickaxe_High_1")), (17.2, wz_erwarte("tief", "A_Ash_Tool_Pickaxe_Low")),
+             (17.2, wz_erwarte("geduckt", "A_Ash_Tool_Pickaxe_Crouch")),
              # Handtest 16.10.: direkt am Stein (Strahlen nach vorn starten im Stein) -> trotzdem tief
              (18.0, wz_vor("Ash_Test_Kupfer", 25.0)), (18.4, wz_halt("d0", "Ash_Test_Kupfer")), (18.5, swing), (18.65, swing_release), (18.9, wz_anim("dicht")),
              (20.0, wz_halt("d1", "Ash_Test_Kupfer")),
-             (20.2, wz_erwarte("dicht", "AS_2H_Attack_03_Seq_Hacke_MH")),
+             (20.2, wz_erwarte("dicht", "A_Ash_Tool_Pickaxe_Low")),
              # 16.10. tiefer Hieb mit eigenem Schlag-Kasten (AN_AshToolTrace): muss den Stein auch ganz dicht treffen
              (20.2, lambda: err(f"tiefer Hieb dicht am Stein trifft nicht ({st['wzh']['d0']} -> {st['wzh']['d1']})") if st["wzh"]["d1"] >= st["wzh"]["d0"] else print(f"{TAG} Werkzeug dicht getroffen {st['wzh']['d0']} -> {st['wzh']['d1']}")),
              (20.4, None)]
@@ -3494,14 +3494,14 @@ if PART == "werkzeug_halten_bew":   # Beil halten -> kein Einzelhieb (16.10.), S
              (13.9, wz_halt_end("Beil", ("s0", "s1", "s2"))),
              (15.5, wz_vor("Ash_Test_Eiche")), (15.6, swing), (18.6, wz_anim("h_vor_leer")), (18.7, wz_ausdauer_weg), (19.1, wz_anim("h_leer")), (19.8, swing_release),
              (27.5, lambda: err(f"Halten: erst ein Einzelhieb ({st['wza']['h_hieb']}) – S7even 16.10.: Halten = nur Schleife") if "Attack" in st["wza"]["h_hieb"] else None), (27.5, wz_erwarte("h_schleife1", "Wood-Chopping_")),
-             (27.5, wz_erwarte("h_schleife2", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (27.5, wz_erwarte("h_ende", "AS_BH_Wood-Chopping_End_Seq_Beil_MH")),
-             (27.5, wz_erwarte("h_vor_leer", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (27.5, wz_erwarte("h_leer", "Wood-Chopping_End")),
+             (27.5, wz_erwarte("h_schleife2", "A_Ash_Tool_Axe_Hold_Loop")), (27.5, wz_erwarte("h_ende", "A_Ash_Tool_Axe_Hold_End")),
+             (27.5, wz_erwarte("h_vor_leer", "A_Ash_Tool_Axe_Hold_Loop")), (27.5, wz_erwarte("h_leer", "Wood-Chopping_End")),
              (27.7, None)]
 if PART == "hacke_halten_bew":   # Hacke halten -> Mining_Loop (Treffer je Hieb), loslassen -> Mining_Idle
     # erst landen lassen: ESRPG setzt das Halten bei jedem Wechsel der Bewegungsart zurück (MovementModeChanged -> ResetInteractionStates)
     STEPS = [(6.0, setup), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.3, wz_anim("k_hieb")),
              (11.3, wz_diag("hacke 2,3 s")), (13.6, wz_anim("k_schleife")), (13.7, swing_release), (14.0, wz_anim("k_ende")),
-             (14.3, wz_erwarte("k_schleife", "AS_BH_Mining_Loop_Seq_Hacke_MH")), (14.3, wz_erwarte("k_ende", "AS_BH_Mining_Idle_Seq_Hacke_MH")), (14.5, None)]
+             (14.3, wz_erwarte("k_schleife", "A_Ash_Tool_Pickaxe_Hold_Loop")), (14.3, wz_erwarte("k_ende", "A_Ash_Tool_Pickaxe_Hold_End")), (14.5, None)]
 # ---- Halten-Griff (S7even 16.10.): beim Halten sitzt das Modell auf der Halten-Lage (AshGrip_*_Hold), sonst auf der normalen
 def g_lage(key):
     def fn():
@@ -3547,7 +3547,7 @@ if PART == "werkzeug_wechsel_bew":   # Schleife läuft, Schnellleiste auf Schwer
     STEPS = [(6.0, setup), (6.2, equip("Weapon_Sword")), (6.5, equip("Tool_StoneHatchet")), (8.0, wz_vor("Ash_Test_Eiche")), (8.2, swing),
              (11.5, wz_anim("w_schleife")), (11.6, reselect("Weapon_Sword")), (12.8, wz_anim("w_gesperrt")), (12.9, w_hand("StoneHatchet")),
              (13.0, swing_release), (15.0, wz_anim("w_nach")), (15.1, w_hand("Sword")),
-             (15.2, wz_erwarte("w_schleife", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")), (15.2, wz_erwarte("w_gesperrt", "AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")),
+             (15.2, wz_erwarte("w_schleife", "A_Ash_Tool_Axe_Hold_Loop")), (15.2, wz_erwarte("w_gesperrt", "A_Ash_Tool_Axe_Hold_Loop")),
              (15.2, wz_erwarte("w_nach", None)), (15.4, None)]
 if PART == "hacke_wechsel_bew":   # Gesamtprüfung Befund 5: nach Hacken-Hieb aufs Schwert wechseln -> Zweihand-Haltung endet
     STEPS = [(6.0, setup), (6.2, equip("Weapon_Sword")), (6.5, equip("Tool_StonePickaxe")), (8.0, wz_vor("Ash_Test_Kupfer")), (9.0, swing), (9.15, swing_release),
@@ -4225,9 +4225,9 @@ def h_stand(key, label):
 def h_end():
     h = st["hst"]
     print(f"{TAG} Häuten {h}")
-    erw = {"ohne": ("Haeuten", False, False, False), "laeuft": ("AS_BH_Skinning_Seq_Haeuten_MH", True, False, True), "fertig": (None, True, True, False),
-           "abbruch_laeuft": ("AS_BH_Skinning_Seq_Haeuten_MH", True, False, True), "abbruch": (None, True, False, False),
-           "geduckt": ("AS_BH_Crouch_Skinning_Seq_Haeuten_MH", True, False, True)}
+    erw = {"ohne": ("Haeuten", False, False, False), "laeuft": ("A_Ash_Tool_Skinning", True, False, True), "fertig": (None, True, True, False),
+           "abbruch_laeuft": ("A_Ash_Tool_Skinning", True, False, True), "abbruch": (None, True, False, False),
+           "geduckt": ("A_Ash_Tool_Skinning_Crouch", True, False, True)}
     for k, (anim, soll, beute, messer) in erw.items():
         a, filled, sicht = h[k]
         if anim is not None and ((anim in a) != soll):
@@ -4275,7 +4275,7 @@ if PART == "haeuten_bew":
 if PART == "halter_werkzeug_bew":   # Task 3: Schwert (Hüfte; Werkzeuge seit 15.10. nie am Körper) und Bogen (Rücken) bekommen die Zieh-Bewegung
     STEPS = [(6.0, setup), (6.2, halter_start("Schwert ziehen")), (6.2, equip("Weapon_Sword"))] + probes(6.2, 1.5) + [(7.75, halter_auswerten(chk_montage("AS_Equip_BH-To-1H_Seq_MH"))),
              (7.8, reselect("Weapon_Sword")), (9.4, halter_start("Bogen ziehen")), (9.4, equip("Weapon_Bow"))] + probes(9.4, 1.5) + \
-            [(10.95, halter_auswerten(chk_montage("Bow_InPlace_Equip_Quick_MH"))), (11.1, None)]   # Archer 18.10.: Equip_Quick statt TakeUp
+            [(10.95, halter_auswerten(chk_montage("A_Ash_BowMove_IP_Equip_Quick"))), (11.1, None)]   # Archer 18.10.: Equip_Quick statt TakeUp
     STEPS.sort(key=lambda x: x[0])
 if PART == "halter_doppelt_bew":   # Review Focus: Wechsel während eines Wechsels; Rolle mitten im Ziehen -> Waffe am Ende sichtbar
     STEPS = [(6.0, setup), (6.2, equip("Weapon_WoodenSpear")), (6.3, equip("Weapon_Torch")), (6.5, equip("Weapon_Sword")), (8.0, halter_start("schnell hintereinander")),
@@ -4583,7 +4583,7 @@ def pfeil_geflogen():
 if PART == "bogen_schuss_bew":   # Task 6: zielen, spannen, loslassen + Pfeil fliegt; Archer 18.10.: Aim_Pull (Halten = zweite Zeile derselben Animation), nach 2,7 s Spannen starker Schuss Shoot_2_Aim_02
     STEPS = [(6.0, setup), (6.4, lambda: next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshWater").call_method("DebugGiveItem", ("Ammo_Arrow", 20))),
              (6.5, equip("Weapon_Bow")), (8.2, frei_on), (8.25, lambda: st.update(sprint=False)), (8.3, rechte_taste(False)), (9.0, pfeile_zaehlen("pf0")),
-             (9.1, links(False)), (9.6, montage_ist("spannen", "Bow_InPlace_Aim_Pull_MH")), (11.8, links(True)), (12.0, montage_ist("loslassen", "Bow_InPlace_Shoot_2_Aim_02_MH")),
+             (9.1, links(False)), (9.6, montage_ist("spannen", "A_Ash_BowMove_IP_Aim_Pull")), (11.8, links(True)), (12.0, montage_ist("loslassen", "A_Ash_BowMove_IP_Shoot_2_Aim_02")),
              (12.05, pfeil_geflogen), (12.5, rechte_taste(True)), (12.8, None)]
 def becken_hoehe(key):
     # Becken über dem Fuß der Kapsel (Welt): Rolle mit Bogen muss tief gehen (Review 13.10.: Bogen-Weiche umging DefaultSlot)
@@ -4799,7 +4799,7 @@ if PART == "faust_block_bild_bew":   # Handtest 14.10. („Blocken sieht nicht s
 if PART == "faust_block_voll_bild_bew":   # Vergleich: Block-Schleife als Ganzkörper (Kanal Shooting, Beine aus der Animation) statt Oberkörper
     def k_voll():
         ai = pawn().get_editor_property("mesh").get_anim_instance()
-        ai.play_slot_animation_as_dynamic_montage(unreal.load_asset("/Game/Ash/Characters/Animations/Kampf/Faust/A_Block_Idle_MH"), "Shooting", 0.15, 0.2, 1.0, 100)
+        ai.play_slot_animation_as_dynamic_montage(unreal.load_asset("/Game/Ash/Characters/Animations/Kampf/Faust/A_Ash_Fist_Block_Idle"), "Shooting", 0.15, 0.2, 1.0, 100)
     STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_voll)] + nah_runde(8.0, "faustblock_voll", ziel="spine_03") + [(11.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
@@ -4808,7 +4808,7 @@ if PART == "faust_block_voll_bild_bew":   # Vergleich: Block-Schleife als Ganzk�
 if PART == "faust_block_var_bild_bew":   # Block-Varianten zum Vergleich: Deckung (Arm-Schicht wie gerade eingestellt) + Kampfbereitschaft A_Idle_Active
     def k_haltung_arme():
         ai = pawn().get_editor_property("mesh").get_anim_instance()
-        ai.play_slot_animation_as_dynamic_montage(unreal.load_asset("/Game/Ash/Characters/Animations/Kampf/Faust/A_Idle_Active_MH"), "KampfArme", 0.15, 0.2, 1.0, 100)
+        ai.play_slot_animation_as_dynamic_montage(unreal.load_asset("/Game/Ash/Characters/Animations/Kampf/Faust/A_Ash_Fist_Idle"), "KampfArme", 0.15, 0.2, 1.0, 100)
     v = lambda t, name: [(t, nah_bild(f"{name}_rechts", -90.0, dist=190.0, hoehe=-5.0, ziel="spine_03")), (t + 0.5, nah_schuss),
                          (t + 0.7, nah_bild(f"{name}_vorn", 0.0, dist=190.0, hoehe=-5.0, ziel="spine_03")), (t + 1.2, nah_schuss), (t + 1.4, nah_zurueck)]
     STEPS = [(6.0, setup), (6.5, unequip), (7.0, k_block(True))] + v(8.0, "deckung") + [(9.6, k_block(False)), (10.2, k_haltung_arme)] +             v(11.2, "bereitschaft") + [(12.8, None)]

@@ -16,6 +16,12 @@ AL = unreal.AnimationLibrary
 MH = "/Game/Ash/Characters/Animations/Bewegung/MH"
 RET = "/Game/Ash/Characters/Animations/Retargeted"
 ZIEL = "/Game/Ash/Characters/Animations/Werkzeug"
+
+# Namensordnung 20.10. (Tools/anim_ordnung.py): alte Clip-Namen -> neue (A_Ash_…)
+import json as _json
+_NAMEN = _json.load(open("G:/Game/Tools/anim_namen.json", encoding="utf-8"))
+def neu(name):
+    return _NAMEN.get(name, name)
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 # Zeile -> (Paket-Animation in MH, Werkzeug-Endung der Kopie, Art)  Art: hieb = ein Treffer, schleife = Treffer je Hieb, ohne = kein Treffer
 ROLLEN = {
@@ -51,7 +57,8 @@ def fail(t):
 
 def kopie(zeile):
     quelle, wz, _ = ROLLEN[zeile]
-    return f"{ZIEL}/{quelle[:-len('_MH')]}_{wz}_MH" if zeile not in ("Haeuten", "Haeuten_Geduckt") else f"{ZIEL}/{quelle[:-len('_MH')]}_Haeuten_MH"
+    alt = f"{quelle[:-len('_MH')]}_{wz}_MH" if zeile not in ("Haeuten", "Haeuten_Geduckt") else f"{quelle[:-len('_MH')]}_Haeuten_MH"
+    return f"{ZIEL}/{neu(alt)}"   # Namensordnung 20.10.: Kopien heißen A_Ash_Tool_… (Tools/anim_namen.json)
 
 
 def hand_geschw(seq, bone="hand_r"):

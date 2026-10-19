@@ -3,6 +3,12 @@ Aufruf: ue_remote.py "G:/Game/Tools/bewegung_setup.py <teil>" --project Ash   (k
 import re
 import sys
 import unreal
+
+# Namensordnung 20.10. (Tools/anim_ordnung.py): alte Clip-Namen -> neue (A_Ash_…); Skripte bauen Namen noch aus den Quellnamen, darum nachschlagen
+import json as _json
+_NAMEN = _json.load(open("G:/Game/Tools/anim_namen.json", encoding="utf-8"))
+def neu(name):
+    return _NAMEN.get(name, name)
 sys.stdout.reconfigure(encoding="utf-8")
 TAG = "ASH-BEW"
 PART = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -175,7 +181,7 @@ if PART == "abp_pruefen":
     print(TAG, "Abhängigkeiten Demo/Original", demo)
     if demo:
         fail("ABP_AshBewegung hängt noch an der Demo-Figur oder an Original-Animationen")
-    for n in ("BS_AshDucken_BH", "BS_AshDucken_1H", "BS_AshDucken_2H"):
+    for n in ("BS_Ash_Base_Crouch_BH", "BS_Ash_Base_Crouch_1H", "BS_Ash_Base_Crouch_2H"):
         if not eal.does_asset_exist(B + "/" + n):
             fail(f"{n} fehlt")
     print(TAG, "abp_pruefen OK")
@@ -786,7 +792,7 @@ if PART == "aktionen":
                 seq.set_editor_property("enable_root_motion", False)
                 eal.save_loaded_asset(seq, only_if_is_dirty=False)
     # Rolle: Wurzelweg der eigenen Kopie = Original × ROLLE_WEITE (aus dem Original gerechnet -> wiederholbar)
-    rb, rn = unreal.load_asset(f"{MH}/AS_BH_Roll_F_Seq_MH"), unreal.load_asset(f"{MH}/{AKTIONEN['Ash_Dodge_Roll'][0]}")
+    rb, rn = unreal.load_asset(f"{MH}/AS_BH_Roll_F_Seq_MH"), unreal.load_asset(f"{MH}/{neu(AKTIONEN['Ash_Dodge_Roll'][0])}")
     nf = unreal.AnimationLibrary.get_num_frames(rb)
     keys = [unreal.AnimationLibrary.get_bone_pose_for_frame(rb, "root", f, False) for f in range(nf + 1)]
     rn.get_editor_property("controller").set_bone_track_keys("root", [k.translation * ROLLE_WEITE for k in keys], [k.rotation for k in keys], [k.scale3d for k in keys], True)
@@ -814,17 +820,17 @@ if PART == "aktionen":
                 r[2] = re.sub(r"BlendOutTriggerTime=-?[\d.]+", f"BlendOutTriggerTime={ROLLE_AUSBLENDEN:.6f}", r[2])
             changed.append(r[0])
     # Tod: Montage aus der Paket-Animation, bleibt am Ende stehen
-    tod = B + "/AM_AshTod"
+    tod = B + "/AM_Ash_Death"
     if not eal.does_asset_exist(tod):
         f = unreal.AnimMontageFactory()
         f.set_editor_property("source_animation", unreal.load_asset(f"{MH}/AS_BH_Die_01_Seq_MH"))
-        unreal.AssetToolsHelpers.get_asset_tools().create_asset("AM_AshTod", B, unreal.AnimMontage, f)
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("AM_Ash_Death", B, unreal.AnimMontage, f)
     m = unreal.load_asset(tod)
     m.set_editor_property("enable_auto_blend_out", False)
     eal.save_loaded_asset(m, only_if_is_dirty=False)
     for r in rows[1:]:
         if r[0] == "Death_Default":
-            r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", f"Montage=\"/Script/Engine.AnimMontage'{tod}.AM_AshTod'\"", r[1])
+            r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", f"Montage=\"/Script/Engine.AnimMontage'{tod}.AM_Ash_Death'\"", r[1])
             changed.append(r[0])
     out = _io.StringIO()
     _csv.writer(out, lineterminator=chr(10)).writerows(rows)
@@ -838,7 +844,7 @@ if PART == "aktionen_pruefen":
     for r in rows[1:]:
         if r[0] in AKTIONEN and (B + "/MH/") not in r[2]:
             bad.append(r[0])
-        if r[0] == "Death_Default" and "AM_AshTod" not in r[1]:
+        if r[0] == "Death_Default" and "AM_Ash_Death" not in r[1]:
             bad.append(r[0])
     for i in (1, 2, 3):
         for h in ("BH", "1H", "2H"):
@@ -862,7 +868,7 @@ if PART == "aktionen_pruefen":
     have = {r[0] for r in rows}
     bad += [f"{k}: Zeile fehlt" for k in LAUF_VORLAGE if k not in have]
     for k in [x for x in LAUF_VORLAGE if x not in HINRICHTUNG]:   # Sprint-/Schleichangriff braucht Treffer-Marke (Hinrichtung bewusst ohne)
-        seq = unreal.load_asset(f"{MH}/{AKTIONEN[k][0]}")
+        seq = unreal.load_asset(f"{MH}/{neu(AKTIONEN[k][0])}")
         kinds = [((e.get_editor_property("notify") or e.get_editor_property("notify_state_class")).get_class().get_name()) for e in unreal.AnimationLibrary.get_animation_notify_events(seq)
                  if (e.get_editor_property("notify") or e.get_editor_property("notify_state_class"))] if seq else []
         if not any("TraceDamage" in x for x in kinds):
@@ -957,7 +963,7 @@ ZIEH_ANIMS = [f"AS_{a}_Seq_MH" for a in ("Equip_BH-To-1H", "Equip_BH-To-2H", "Eq
 # TakeDown/HideDown greifen unten an die Hüfte). Index 8 St ziehen, 9 St wegstecken, 10 Cr ziehen, 11 Cr wegstecken
 # Archer 18.10. (Plan 2026-10-18-bogen-archer-bewegung Aufgabe 5e): Archer Equip_Quick/Unequip_Quick (1,58/1,32 s, linke Hand greift über die
 # Schulter wie TakeUp/HideUp); geduckt dieselben – die Montage bewegt nur den Oberkörper (Kanal UpperBody)
-ZIEH_ANIMS += ["Archer/Bow_InPlace_Equip_Quick_MH", "Archer/Bow_InPlace_Unequip_Quick_MH"] * 2
+ZIEH_ANIMS += ["Archer/A_Ash_BowMove_IP_Equip_Quick", "Archer/A_Ash_BowMove_IP_Unequip_Quick"] * 2
 if PART == "zieh_marken":
     # Prüf-Marke (Handtest 2 Punkt 11): Zeit-Partikel-Marke ohne Effekt (wirkungslos; AnimNotifyState selbst ist abstrakt) über die ganze Zieh-/Wegsteck-Animation (Spur AshZiehen, wiederholbar);
     # check_gasp_bewegung.py ziehen_bew fragt sie mit was_anim_notify_state_active_in_any_state ab (Python sieht keine ABP-Zustände)
@@ -1144,11 +1150,11 @@ if PART == "treffer_weg":
 
 # Gegner-Seite der Hinrichtungen/Betäubung (Task 9b): Zeile -> (Jess-Kopie, Wiederholungen); Kanal DefaultSlot, Wurzelbewegung an
 # (Betäubung: steht fest; Hinrichtung: fällt mit der Animation)
-GEGNER_ZEILEN = {"Ash_Betaeubt_Start": ("AS_BH_Stun_Start_01_Seq_Jess", 1), "Ash_Betaeubt_Schleife": ("AS_BH_Stun_Loop_01_Seq_Jess", 100),
-                 "Ash_Betaeubt_Ende": ("AS_BH_Stun_End_01_Seq_Jess", 1),
-                 "Ash_Hinrichtung_Vorn_1H": ("AS_1H_Enemy_Execution_02_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_1H": ("AS_1H_Enemy_Execution_01_Seq_Jess", 1),
-                 "Ash_Hinrichtung_Vorn_BH": ("AS_BH_Enemy_Execution_02_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_BH": ("AS_BH_Enemy_Execution_01_Seq_Jess", 1),
-                 "Ash_Hinrichtung_Vorn_2H": ("AS_2H_Enemy_01_Seq_Jess", 1), "Ash_Hinrichtung_Hinten_2H": ("AS_2H_Enemy_02_Seq_Jess", 1)}
+GEGNER_ZEILEN = {"Ash_Betaeubt_Start": ("A_Ash_Enemy_Stun_Start", 1), "Ash_Betaeubt_Schleife": ("A_Ash_Enemy_Stun_Loop", 100),
+                 "Ash_Betaeubt_Ende": ("A_Ash_Enemy_Stun_End", 1),
+                 "Ash_Hinrichtung_Vorn_1H": ("A_Ash_Enemy_Execution_1H_2", 1), "Ash_Hinrichtung_Hinten_1H": ("A_Ash_Enemy_Execution_1H_1", 1),
+                 "Ash_Hinrichtung_Vorn_BH": ("A_Ash_Enemy_Execution_BH_2", 1), "Ash_Hinrichtung_Hinten_BH": ("A_Ash_Enemy_Execution_BH_1", 1),
+                 "Ash_Hinrichtung_Vorn_2H": ("A_Ash_Enemy_Attack_2H_1", 1), "Ash_Hinrichtung_Hinten_2H": ("A_Ash_Enemy_Attack_2H_2", 1)}
 # Paket-Demo-Paare 2H: vorn Enemy_01 (180 cm, schaut sie an), hinten Enemy_02 (140 cm, gleiche Richtung)
 if PART == "bandit_zeilen":
     import csv as _csv, io as _io
@@ -1168,7 +1174,7 @@ if PART == "bandit_zeilen":
         ref = f"/Script/Engine.AnimSequence'{JESS}/{anim}.{anim}'"
         mont = "None"
         if row.startswith("Ash_Hinrichtung_"):   # Halte-Montage: am Ende kein Ausblenden -> bleibt liegen (sonst stand er auf und die Ragdoll warf ihn nochmal)
-            am = "AM_" + anim.replace("_Seq_Jess", "_Jess")
+            am = ("AM_" + anim.replace("_Seq_Jess", "_Jess")) if anim.endswith("_Jess") else neu(anim).replace("A_Ash_", "AM_Ash_", 1)   # Namensordnung 20.10.
             if not eal.does_asset_exist(f"{JESS}/{am}"):
                 fac = unreal.AnimMontageFactory()
                 fac.set_editor_property("source_animation", seq)
@@ -1215,10 +1221,10 @@ if PART == "handtest3":
 
 
 if PART == "ducken_raster":
-    # Handtest 3 Punkt 1: BS_AshDucken_1H/_2H hatten „Am Raster einrasten“ an (BH aus); im Stand geduckt spielte mit Waffe das langsame
+    # Handtest 3 Punkt 1: BS_Ash_Base_Crouch_1H/_2H hatten „Am Raster einrasten“ an (BH aus); im Stand geduckt spielte mit Waffe das langsame
     # Rückwärts-Schleichen (Fußtakt = AS_*_Crouch_Slow_B). Einrasten aus, Achsen neu setzen -> Blend-Space rechnet seine Proben-Lage neu
     out = []
-    for n in ("BS_AshDucken_BH", "BS_AshDucken_1H", "BS_AshDucken_2H"):
+    for n in ("BS_Ash_Base_Crouch_BH", "BS_Ash_Base_Crouch_1H", "BS_Ash_Base_Crouch_2H"):
         bs = unreal.load_asset(f"{B}/{n}")
         ps = list(bs.get_editor_property("blend_parameters"))
         for p in ps:
@@ -1231,15 +1237,15 @@ if PART == "ducken_raster":
 
 
 if PART == "ducken_neu":
-    # Handtest 3 Punkt 1: BS_AshDucken_1H/_2H gaben im Stand das Rückwärts-Schleichen aus (alte, eingerastete Raster-Tabelle aus der Zeit vor der
-    # 50er-Korrektur; sichtbare Werte gleich, Neuberechnung per Python wirkt nicht). Neu aufbauen als Kopie des funktionierenden BS_AshDucken_BH
+    # Handtest 3 Punkt 1: BS_Ash_Base_Crouch_1H/_2H gaben im Stand das Rückwärts-Schleichen aus (alte, eingerastete Raster-Tabelle aus der Zeit vor der
+    # 50er-Korrektur; sichtbare Werte gleich, Neuberechnung per Python wirkt nicht). Neu aufbauen als Kopie des funktionierenden BS_Ash_Base_Crouch_BH
     # mit den Waffen-Animationen (Proben-Lage gleich -> Raster passt), dann die alte Datei damit ersetzen (Verweise wandern mit, Name bleibt)
     out = []
     for w in ("1H", "2H"):
         alt, neu = f"{B}/BS_AshDucken_{w}", f"{B}/BS_AshDucken_{w}_Neu"
         if eal.does_asset_exist(neu):
             eal.delete_asset(neu)
-        eal.duplicate_asset(f"{B}/BS_AshDucken_BH", neu)
+        eal.duplicate_asset(f"{B}/BS_Ash_Base_Crouch_BH", neu)
         bs = unreal.load_asset(neu)
         smp = list(bs.get_editor_property("sample_data"))
         for s_ in smp:
@@ -1273,7 +1279,7 @@ DUCKEN_TEMPO = {50: 142.0, 150: 326.0}   # Proben-Tempo der Animation (langsam 1
 if PART == "ducken_tempo":
     # S7even 12.10. abends: Schleichen „zu große Schritte“ – bei 150 cm/s lag die schnelle Ducken-Animation (326 cm/s) voll an
     out = []
-    for n in ("BS_AshDucken_BH", "BS_AshDucken_1H", "BS_AshDucken_2H"):
+    for n in ("BS_Ash_Base_Crouch_BH", "BS_Ash_Base_Crouch_1H", "BS_Ash_Base_Crouch_2H"):
         bs = unreal.load_asset(f"{B}/{n}")
         smp = list(bs.get_editor_property("sample_data"))
         for s_ in smp:
@@ -1300,7 +1306,7 @@ KOPF_OBEN = False   # Stellknopf: True = Werkzeuge mit dem Kopf oben in der Gür
 DUCK_NATUR, DUCK_SCHNELL = 326.0, 326.0   # Stellknöpfe
 if PART == "ducken_schnell":
     out = []
-    for n in ("BS_AshDucken_BH", "BS_AshDucken_1H", "BS_AshDucken_2H"):
+    for n in ("BS_Ash_Base_Crouch_BH", "BS_Ash_Base_Crouch_1H", "BS_Ash_Base_Crouch_2H"):
         bs = unreal.load_asset(f"{B}/{n}")
         smp = [s_ for s_ in bs.get_editor_property("sample_data") if abs(s_.get_editor_property("rate_scale") - 1.0) < 0.01]   # alte schnelle Kopien weg
         neu = []
@@ -1864,7 +1870,7 @@ if PART == "bogen_pruefen":
     if los:
         fail(f"Wurzel wandert ohne Root Lock: {len(los)} {los[:5]}")
     jess = unreal.load_asset("/Game/Ash/Characters/Animations/Retargeted/A_Jess_Idle_MH")
-    (pj, _bj), (pn, bn) = measure(jess), measure(unreal.load_asset(f"{BOGEN}/Bow_St_Idle01_MH"))
+    (pj, _bj), (pn, bn) = measure(jess), measure(unreal.load_asset(f"{BOGEN}/A_Ash_BowMocap_Idle"))
     print(TAG, f"Bogen-Stand: Becken Jess {pj:.1f} / Bogen {pn:.1f} cm, Fußballen {bn:.1f} cm")
     if abs(pn - pj) > 12.0 or bn < -2.0 or bn > 6.0:   # Bogen-Stand ist leicht gebeugt -> 12 cm Spiel
         fail("Umrechnung: Becken oder Fuß falsch")
@@ -1890,8 +1896,8 @@ def fuss_tempo(seq):
 
 
 if PART == "bogen_misch":
-    # BS_AshBogen_St/Cr: Kopie von BS_AshDucken_BH (Achsen Richtung/Tempo, Raster), Proben neu: Stehen bei -180/-90/0/90/180, Gehen/Laufen je
-    # 8 Richtungen (B auch bei -180). AO_AshBogen_St/Cr: Aim Offset (Gier/Neigung ±90) aus den 17 Ziel-Posen, additiv (Mesh Space) zu Aim_CC.
+    # BS_Ash_BowMocap_Stand/Cr: Kopie von BS_Ash_Base_Crouch_BH (Achsen Richtung/Tempo, Raster), Proben neu: Stehen bei -180/-90/0/90/180, Gehen/Laufen je
+    # 8 Richtungen (B auch bei -180). AO_Ash_BowMocap_Stand/Cr: Aim Offset (Gier/Neigung ±90) aus den 17 Ziel-Posen, additiv (Mesh Space) zu Aim_CC.
     # Danach jeden Mischraum einmal im Editor öffnen und speichern (Blend-Space-Python-Falle).
     at = unreal.AssetToolsHelpers.get_asset_tools()
     out = []
@@ -1901,7 +1907,7 @@ if PART == "bogen_misch":
         ziel = f"{B}/BS_AshBogen_{h}"
         if eal.does_asset_exist(ziel):
             eal.delete_asset(ziel)
-        eal.duplicate_asset(f"{B}/BS_AshDucken_BH", ziel)
+        eal.duplicate_asset(f"{B}/BS_Ash_Base_Crouch_BH", ziel)
         bs = unreal.load_asset(ziel)
         smp = []
         def probe(anim, x, y):
@@ -1997,12 +2003,12 @@ def oeffnen_zeit(seq):
 
 
 if PART == "bogen_schuss":
-    # Task 6: Charge_Start_Bow -> Bow_St_Spannen_MH (Kopie von Bow_St_Idle01_MH: gespannt halten, Marken absolut wie Jess, Lade-Prüfung bis
-    # zum Ende), Charge_Release_Bow -> Bow_St_Shoot_Light_MH (Schuss + SetChargedState am Loslass-Moment, Rest anteilig), Kanal UpperBody.
+    # Task 6: Charge_Start_Bow -> A_Ash_BowMocap_Draw_ESRPG (Kopie von A_Ash_BowMocap_Idle: gespannt halten, Marken absolut wie Jess, Lade-Prüfung bis
+    # zum Ende), Charge_Release_Bow -> A_Ash_BowMocap_Shoot_ESRPG (Schuss + SetChargedState am Loslass-Moment, Rest anteilig), Kanal UpperBody.
     # ponytail: nur der leichte Schuss und nur stehend; stark (Hard) und geduckt (Cr) brauchen eine ESRPG-Zeilenwahl nach Ladezeit
     AL = unreal.AnimationLibrary
     import csv as _csv, io as _io
-    spann = f"{BOGEN}/Bow_St_Spannen_MH"
+    spann = f"{BOGEN}/A_Ash_BowMocap_Draw_ESRPG"
     if "--neu" in sys.argv:   # nach neuem Umrechnen: Spann-Kopie an Ort und Stelle aus der Paket-Idle01 neu umrechnen (Löschen hängte den Editor 13.10.)
         src = unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_package_name(f"{BOW}/Animations/Bow_St/Bow_St_IdleSet/Bow_St_Idle01")
         res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(src, unreal.load_asset(BOW + "/Demo/Model/Mesh/Bow_Mannequin_A"),
@@ -2010,8 +2016,8 @@ if PART == "bogen_schuss":
         unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
         print(TAG, "Spann-Kopie neu umgerechnet", [str(r.package_name) for r in res])
     if not eal.does_asset_exist(spann):
-        eal.duplicate_asset(f"{BOGEN}/Bow_St_Idle01_MH", spann)
-    schuss = f"{BOGEN}/Bow_St_Shoot_Light_MH"
+        eal.duplicate_asset(f"{BOGEN}/A_Ash_BowMocap_Idle", spann)
+    schuss = f"{BOGEN}/A_Ash_BowMocap_Shoot_ESRPG"
     R = "/Game/Ash/Characters/Animations/Retargeted/"
     out = []
     for quelle, ziel, art in ((R + "A_Jess_Combat_Bow_Shoot_Start_MH", spann, "start"), (R + "A_Jess_Combat_Bow_Shoot_MH", schuss, "schuss")):
@@ -2117,7 +2123,7 @@ if PART == "bogen_ruecken":
     MM = unreal.MathLibrary
     skm = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
     cdo = unreal.get_default_object(unreal.load_asset(HOLSTER).generated_class())
-    seq = unreal.load_asset(f"{BOGEN}/Bow_St_TakeUp_MH")
+    seq = unreal.load_asset(f"{BOGEN}/A_Ash_BowMocap_Equip")
     tg = list(cdo.get_editor_property("ZiehGriff"))[8]
     hs = skm.find_socket("hand_l")
     hand_cs = cs_xf(seq, "hand_l", tg)
@@ -2178,7 +2184,7 @@ if PART == "gasp_pruefen":
                 continue
             if "Idle" not in n and not s.get_editor_property("force_root_lock"):
                 bad.append(f"kein Root Lock {n}")
-    for bsn, want in (("BS_AshGASP_Bewegung", 26), ("BS_AshGASP_Schleichen", 23)):
+    for bsn, want in (("BS_Ash_Base_Move", 26), ("BS_Ash_Base_Sneak", 23)):
         a = unreal.load_asset(f"{B}/{bsn}")
         smp = list(a.get_editor_property("sample_data")) if a else []
         if len(smp) != want or any(not x.get_editor_property("animation") for x in smp):
@@ -2286,9 +2292,9 @@ if PART == "gasp_bs":
         return out
 
     BAU = {
-        "BS_AshGASP_Bewegung": (800.0, "M_Neutral_Stand_Idle_Loop",
+        "BS_Ash_Base_Move": (800.0, "M_Neutral_Stand_Idle_Loop",
                                 ring("Walk", GTEMPO["Walk"]) + ring("Run", GTEMPO["Run"]) + ring("Sprint", GTEMPO["Sprint"], nur=("F", "FL", "FR"))),
-        "BS_AshGASP_Schleichen": (400.0, "M_Neutral_Crouch_Idle_Loop",
+        "BS_Ash_Base_Sneak": (400.0, "M_Neutral_Crouch_Idle_Loop",
                                   ring("Crouch", GTEMPO["Crouch"]) + ring("Crouch", GSCHNELL[0], GSCHNELL[1])),
     }
     for name, (hoch, idle, smp) in BAU.items():
@@ -2456,7 +2462,7 @@ if PART == "gasp_start_werte":
     print(TAG, "gasp_start_werte", dict(zip(GSTART, ende)))
 if PART == "gasp_neigung":
     # Stufe 3: Neigung in Kurven. GASP-Neige-Posen (vorher: gasp_uebergang "^M_Neutral_Run_Lean_Pose_(Base|Left|Right)$") additiv
-    # (lokal) zur Base-Pose, 1D-Mischer BS1D_AshGASP_Neigung (-1 links, 0 gerade, +1 rechts) – ABP legt ihn über das Laufen.
+    # (lokal) zur Base-Pose, 1D-Mischer BS1D_Ash_Base_Lean (-1 links, 0 gerade, +1 rechts) – ABP legt ihn über das Laufen.
     base = unreal.load_asset(f"{GMH}/M_Neutral_Run_Lean_Pose_Base_MH")
     smp = []
     for name, x in (("Left", -1.0), ("Base", 0.0), ("Right", 1.0)):
@@ -2470,12 +2476,12 @@ if PART == "gasp_neigung":
         b.set_editor_property("animation", s)
         b.set_editor_property("sample_value", unreal.Vector(x, 0.0, 0.0))
         smp.append(b)
-    pfad = f"{B}/BS1D_AshGASP_Neigung"
+    pfad = f"{B}/BS1D_Ash_Base_Lean"
     bs = unreal.load_asset(pfad)
     if not bs:
         f = unreal.BlendSpaceFactory1D()
         f.set_editor_property("target_skeleton", base.get_editor_property("skeleton"))
-        bs = unreal.AssetToolsHelpers.get_asset_tools().create_asset("BS1D_AshGASP_Neigung", B, unreal.BlendSpace1D, f)
+        bs = unreal.AssetToolsHelpers.get_asset_tools().create_asset("BS1D_Ash_Base_Lean", B, unreal.BlendSpace1D, f)
     ps = list(bs.get_editor_property("blend_parameters"))
     ps[0].set_editor_property("display_name", "Neigung")
     ps[0].set_editor_property("min", -1.0)

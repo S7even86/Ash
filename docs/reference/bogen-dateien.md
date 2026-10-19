@@ -8,16 +8,16 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/MH/Bogen/`** (83 Dateien, a
 
 | Wofür | Stehend | Geduckt |
 |---|---|---|
-| Stehen | `Bow_St_Idle01_MH` | `Bow_Cr_Idle01_MH` |
+| Stehen | `A_Ash_BowMocap_Idle` | `A_Ash_BowMocap_Idle_Crouch` |
 | Gehen (8 Richtungen) | `Bow_St_Walk_F/B/45L/45R/90L/90R/135L/135R_MH` | `Bow_Cr_Walk_…_MH` |
 | Laufen (8 Richtungen) | `Bow_St_Run_…_MH` | `Bow_Cr_Run_…_MH` |
-| Oberkörper „bereit“ (Bogen gesenkt) | `Bow_Patrol_Act_Idle01_MH` | – |
+| Oberkörper „bereit“ (Bogen gesenkt) | `A_Ash_BowMocap_Patrol_Idle` | – |
 | Ziel-Posen (17) | `Bow_St_Aim_CC/45U/90U/…_MH` | `Bow_Cr_Aim_…_MH` |
-| Spannen (linke Taste halten) | `Bow_St_Spannen_MH` | – |
-| Schuss (loslassen) | `Bow_St_Shoot_Light_Ash_MH` (leicht), `Bow_St_Shoot_Hard_MH` (stark, ab 90 %) | `Bow_Cr_Shoot_Light_MH`, `Bow_Cr_Shoot_Hard_MH` |
-| Ziehen vom Rücken | `Bow_St_TakeUp_MH` | `Bow_Cr_TakeUp_MH` |
-| Wegstecken auf den Rücken | `Bow_St_HideUp_MH` | `Bow_Cr_HideUp_MH` |
-| Sprint | `Bow_Sprint_MH` | – |
+| Spannen (linke Taste halten) | `A_Ash_BowMocap_Draw_ESRPG` | – |
+| Schuss (loslassen) | `A_Ash_BowMocap_Shoot` (leicht), `A_Ash_BowMocap_Shoot_Hard` (stark, ab 90 %) | `A_Ash_BowMocap_Shoot_Crouch`, `A_Ash_BowMocap_Shoot_Hard_Crouch` |
+| Ziehen vom Rücken | `A_Ash_BowMocap_Equip` | `A_Ash_BowMocap_Equip_Crouch` |
+| Wegstecken auf den Rücken | `A_Ash_BowMocap_Unequip` | `A_Ash_BowMocap_Unequip_Crouch` |
+| Sprint | `A_Ash_BowMocap_Sprint` | – |
 | unbenutzt | `Bow_St/Cr_TakeDown_MH`, `Bow_St/Cr_HideDown_MH` (greifen zur Hüfte) | |
 
 Originale (unverändert, nicht im Git): `Content/Vendor/Bow_MocapAnimPack/Animations/…`
@@ -31,8 +31,8 @@ Originale (unverändert, nicht im Git): `Content/Vendor/Bow_MocapAnimPack/Animat
 ## Mischräume und Zielrichtung
 
 Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
-- `BS_AshBogen_St`, `BS_AshBogen_Cr` – Laufen 8 Richtungen × Tempo
-- `AO_AshBogen_St`, `AO_AshBogen_Cr` – Zielrichtung
+- `BS_Ash_BowMocap_Stand`, `BS_Ash_BowMocap_Crouch` – Laufen 8 Richtungen × Tempo
+- `AO_Ash_BowMocap_Stand`, `AO_Ash_BowMocap_Crouch` – Zielrichtung
 - `IK_AshBogen`, `RTG_AshBogen_To_MH` – Umrechner Paket → MetaHuman
 
 ## Wo es eingebaut ist
@@ -48,8 +48,8 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
   `FindStanceInteractionsPreset`); `AshBogenDrehen` (Drehung + Tempo) liegt jetzt in `Tools/add_bogen.mjs` (Schritt `drehen`).
 - **`Content/Ash/Items/Arrow/BP_AshPfeil`** – Pfeil des Spielers (Kind von `BP_AshArrowProjectile`), Funktion `AshAbschiessen`.
 - Montagen-Zeilen `Ash_Bogen_Spannen`, `Ash_Bogen_Schuss_St`, `Ash_Bogen_Schuss_Cr` mit den markenfreien Kopien
-  `Bow_St_Spannen_Ash_MH`, `Bow_St_Shoot_Light_Ash_MH` (und `Bow_Cr_Shoot_Light_MH`).
-- `ABP_AshFigur`: Bein-Weichen (Variable `AshBogenBeine`), geduckt zielen mit `AO_AshBogen_Cr`, `AshBogenUpdate` in `Tools/add_bogen.mjs` (Schritt `abp`).
+  `A_Ash_BowMocap_Draw`, `A_Ash_BowMocap_Shoot` (und `A_Ash_BowMocap_Shoot_Crouch`).
+- `ABP_AshFigur`: Bein-Weichen (Variable `AshBogenBeine`), geduckt zielen mit `AO_Ash_BowMocap_Crouch`, `AshBogenUpdate` in `Tools/add_bogen.mjs` (Schritt `abp`).
 - **72 weitere Kopien** in `MH/Bogen` für Runde 2 (`bogen_setup.py umrechnen2`): `Bow_Melee01`, `Bow_Melee02..05_Light/_Hard`,
   `Bow_St/Cr_Dodge_B/L/R`, `Bow_St_Hit_Ligjt_*`, `Bow_St_Hit_Hard_*`, `Bow_Cr_Hit_*`, `Bow_St/Cr_Death_*`, `Bow_St/Cr_Stun_*`,
   `Bow_St/Cr_Idle_Turn90L/90R/180`, `Bow_St/Cr_Turn_Linear_90L/R`, `Bow_St_Jump_Idle/Walk/Run`, `Bow_St_to_Cr`, `Bow_Cr_to_St`,
@@ -76,8 +76,8 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 
 ## Mocap-Bewegung ohne Mischungen (17.10. vormittags, S7even)
 
-- `ABP_AshFigur`: gesenkt = `BS_AshBogen_St/Cr` als ganzer Körper; Ebenen-Mischung mit `Bow_Patrol_Act_Idle01` und Bein-Weiche entfernt.
-- `BS_AshBogen_St/Cr`: Proben-Tempo = Fuß-Tempo der jeweiligen Mocap-Laufanimation (der Wurzelweg mancher Läufe ist zu schnell).
+- `ABP_AshFigur`: gesenkt = `BS_Ash_BowMocap_Stand/Cr` als ganzer Körper; Ebenen-Mischung mit `Bow_Patrol_Act_Idle01` und Bein-Weiche entfernt.
+- `BS_Ash_BowMocap_Stand/Cr`: Proben-Tempo = Fuß-Tempo der jeweiligen Mocap-Laufanimation (der Wurzelweg mancher Läufe ist zu schnell).
 - Neue Kopien `Bow_St_Jump_Idle/Walk/Run_Ash_MH` (ohne Wurzelweg); Zeilen `Ash_Bogen_Sprung_*`, `Ash_Bogen_Landung_*`, `Ash_Bogen_Fallen`,
   `Ash_Bogen_Leerlauf_1..3` (Bow_St_Idle02..04), `Ash_Bogen_LeerlaufCr_1..3` (Bow_Cr_Idle02..04); `Ash_Bogen_Leerlauf_4` entfällt.
 - `AC_AshBogen`: `BgSprung`, `BgLeerlauf` neu; `BP_AshPlayerCharacter.AshBogenDrehen`: Tempo je Laufrichtung.
@@ -98,7 +98,7 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 
 - Neu umgerechnet: `Bow_Patrol_Idle01..14`, `Bow_Patrol_Walk`, `Bow_Patrol_Run`, `Bow_Patrol_Act_Walk`, `Bow_Patrol_Act_Idle01`,
   `Bow_MeleeHit01..09` (Treffer-Reaktionen, noch nicht eingebaut) – `bogen_setup.py umrechnen2` (Liste `PATROUILLE`).
-- Mischraum `BS_AshBogen_Patrouille` (Kopie der Achsen von `BS_AshBogen_St`, jede Richtung vorwärts); `ABP_AshFigur` gesenkt aufrecht.
+- Mischraum `BS_Ash_BowMocap_Patrol` (Kopie der Achsen von `BS_Ash_BowMocap_Stand`, jede Richtung vorwärts); `ABP_AshFigur` gesenkt aufrecht.
 - Leerlauf-Zeilen `Ash_Bogen_Leerlauf_1..4` = `Bow_Patrol_Act_Idle02..05`.
 - `BP_AshPlayerCharacter.AshBogenDrehen`: ohne Zielen aufrecht in Laufrichtung, Tempo `AshBogenTempoPatrouille`; `AC_AshKampf.DrehTick`: keine Bogen-Dreh-Schritte.
 
@@ -107,8 +107,8 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 - Quelle `Vendor/ArcherAnimsetPro` (UE4-Mannequin), Umrechner `Characters/Animations/IK_UE4Mannequin_Archer` + `RTG_Archer_To_MH`,
   Ziel `Characters/Animations/Bewegung/MH/Archer/*_MH`: 319 Animationen (In-Place für Fortbewegung/Zielen, Root Motion für Drehen,
   Ausweichen, Treffer, Tod, Sprung) + 48 Root-Motion-Fassungen für Anlauf/Stopp (`Bow_Run/Walk/Crouch_*_Start/Stop_*_MH`).
-- Eigene Kopien: `Bow_InPlace_Aim_Pull_Halten_MH` (Spannen, Endstand bis 10 s), `Bow_Falling_Loop_Ash_MH` (Fallen ohne Root Motion).
-- Mischräume `Bewegung/BS_AshArcher_St/StZiel/Cr/CrZiel`, Zielversätze `Bewegung/AO_AshArcher_St/StZiel/Cr/CrZiel`; die 36 LookAt-Posen
+- Eigene Kopien: `A_Ash_BowMove_IP_Aim_Pull_Halten` (Spannen, Endstand bis 10 s), `A_Ash_BowMove_Falling_Loop_Edit` (Fallen ohne Root Motion).
+- Mischräume `Bewegung/BS_Ash_BowMove_Stand/StZiel/Cr/CrZiel`, Zielversätze `Bewegung/AO_Ash_BowMove_Stand/StZiel/Cr/CrZiel`; die 36 LookAt-Posen
   sind additiv (Grundpose LookAt_C).
 - Zeilen in `DT_AshAnimations_Player`: `Ash_Bogen_Archer_*` (Leerlauf, Drehen_*, Anlauf_*, Stopp_*, Spannen, Schuss_*, ZielAn_*, ZielAus,
   Ausweichen_*, Treffer_*, Tod_*, Fallen, Landung).
@@ -118,5 +118,5 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 - Werkzeuge: `bogen_setup.py archer_umrechnen/archer_pruefen/archer_misch/archer_abp/archer_drehen/archer_startstopp/archer_treffer_tod/
   archer_ausweichen/archer_fallen/archer_zielen`, `add_bogen.mjs abp/drehen/anlaufstopp/zielwechsel/treffer/tod`, `add_kampf.mjs bauteil
   --only DrehTick`, `add_dodge.mjs --only Rollen`, `bewegung_setup.py halterung_daten/zieh_marken`.
-- Nicht mehr benutzt (liegen noch, nichts gelöscht): `BS_AshBogen_Patrouille`, `BS_AshBogen_St/Cr`, `AO_AshBogen_St/Cr`, die Patrouille- und
+- Nicht mehr benutzt (liegen noch, nichts gelöscht): `BS_Ash_BowMocap_Patrol`, `BS_Ash_BowMocap_Stand/Cr`, `AO_Ash_BowMocap_Stand/Cr`, die Patrouille- und
   Mocap-Bewegungs-Animationen, die In-Place-Fassungen der Archer-Anlauf/Stopp-Animationen.

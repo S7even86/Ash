@@ -100,6 +100,12 @@ SPOT_WALL = unreal.Vector(5600.0, -1400.0, 150.0)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 st = {"t": 0.0, "i": 0, "errs": []}
 
+# Namensordnung 20.10. (Tools/anim_ordnung.py): alte Clip-Namen -> neue (A_Ash_…); Skripte bauen Namen noch aus den Quellnamen, darum nachschlagen
+import json as _json
+_NAMEN = _json.load(open("G:/Game/Tools/anim_namen.json", encoding="utf-8"))
+def neu(name):
+    return _NAMEN.get(name, name)
+
 
 def err(t):
     st["errs"].append(t)
@@ -549,13 +555,13 @@ if PART == "bewegung":
     # Rutsch-Grenze = Messwert der idealen Wiedergabe + 15 Punkte (Archer-Läufe ohne Zielen + 20, Streuung 27–35 % bei ideal 17)
     V, R, LI = unreal.Vector(0, 1, 0), unreal.Vector(-1, 0, 0), unreal.Vector(0, -1, 0)
     # Archer 18.10.: gesenkt mit allen Richtungen zur Kamera (seitwärts/rückwärts prüft archer_bewegung), hier vorwärts im Tempo AshBogenTempoSt[0]
-    I_VOR = ideal_rutsch(ARCHER + "Bow_InPlace_Run_Fwd_MH", T_ST[0], V)
+    I_VOR = ideal_rutsch(ARCHER + "A_Ash_BowMove_IP_Run_Fwd", T_ST[0], V)
     print(f"{TAG} Bewegung gesenkt: ideale Archer-Wiedergabe misst {I_VOR * 100:.0f} %")
     STEPS += [(t, zug(0))] + [(t + 0.3 + i / 30.0, probe) for i in range(40)] + \
              [(t + 1.7, zug(None)), (t + 1.75, auswerten("gesenkt vorwärts (Archer)", tempo_min=0.88 * T_ST[0], tempo_max=1.12 * T_ST[0], rutsch_max=I_VOR + 0.20))]
     t += 2.2
-    for name, g, idx_, anims in (("seitwärts", 90, 2, (ARCHER + "Bow_InPlace_Walk_Right_RF_Aim_MH", ARCHER + "Bow_InPlace_Run_Right_Aim_RF_MH")),
-                                 ("rückwärts", 180, 4, (ARCHER + "Bow_InPlace_Walk_Bwd_Aim_MH", ARCHER + "Bow_InPlace_Run_Bwd_Aim_MH"))):
+    for name, g, idx_, anims in (("seitwärts", 90, 2, (ARCHER + "A_Ash_BowMove_IP_Walk_Right_RF_Aim", ARCHER + "A_Ash_BowMove_IP_Run_Right_Aim_RF")),
+                                 ("rückwärts", 180, 4, (ARCHER + "A_Ash_BowMove_IP_Walk_Bwd_Aim", ARCHER + "A_Ash_BowMove_IP_Run_Bwd_Aim"))):
         soll = T_ZIEL * T_ST[idx_]
         rv = R if g == 90 else LI
         STEPS += [(t, rechts(False)), (t + 0.3, zug(g))] + [(t + 0.6 + i / 30.0, probe) for i in range(30)] + \
@@ -564,7 +570,7 @@ if PART == "bewegung":
         t += 2.3
     # Sprint mit Bogen: Bow_Sprint im eigenen Tempo (AshBogenSprintTempo)
     # erst nach dem Anlauf messen (ESRPG beschleunigt auf das Sprint-Tempo)
-    I_SPRINT = ideal_rutsch("Bow_Sprint_MH", T_SPRINT, V)
+    I_SPRINT = ideal_rutsch("A_Ash_BowMocap_Sprint", T_SPRINT, V)
     STEPS += [(t, sprint(True)), (t + 0.05, zug(0))] + [(t + 0.9 + i / 30.0, probe) for i in range(30)] + \
              [(t + 2.0, zug(None)), (t + 2.05, sprint(False)), (t + 2.1, auswerten("Sprint mit Bogen (Mocap)", tempo_min=0.88 * T_SPRINT, tempo_max=1.12 * T_SPRINT, rutsch_max=I_SPRINT + 0.18))]   # Streuung 17.10.: 19/20/20/22/22/19 % bei Grenze 22 -> +18 Punkte
     t += 2.7
@@ -572,17 +578,17 @@ if PART == "bewegung":
     # erst losgehen, dann ducken: zug() setzt die Figur an den Startpunkt (Steh-Höhe) – geduckt fiele sie kurz und ESRPG höbe das Ducken auf
     # geduckt (Richtungs-Animationen im Paket) weiter zur Kamera: seitwärts Bow_Cr_Run_90R im Tempo AshBogenTempoCr[2]
     STEPS += [(t, zug(90)), (t + 0.3, lambda: pawn().crouch(False)), (t + 0.7, lambda: st.update(sp=[]))] + [(t + 0.75 + i / 30.0, probe) for i in range(40)] + \
-             [(t + 2.1, zug(None)), (t + 2.15, auswerten("geduckt seitwärts (Archer)", tempo_min=0.88 * T_CR[2], tempo_max=1.12 * T_CR[2], rutsch_max=ideal_rutsch(ARCHER + "Bow_InPlace_Crouch_Right_MH", T_CR[2], R) + 0.20)),   # schneller abgespielt (18.10.)
+             [(t + 2.1, zug(None)), (t + 2.15, auswerten("geduckt seitwärts (Archer)", tempo_min=0.88 * T_CR[2], tempo_max=1.12 * T_CR[2], rutsch_max=ideal_rutsch(ARCHER + "A_Ash_BowMove_IP_Crouch_Right", T_CR[2], R) + 0.20)),   # schneller abgespielt (18.10.)
               (t + 2.2, lambda: pawn().un_crouch(False))]
     t += 2.8
     # zielen: langsam
     STEPS += [(t, rechts(False)), (t + 0.3, zug(0))] + [(t + 0.6 + i / 30.0, probe) for i in range(30)] + \
              [(t + 1.7, zug(None)), (t + 1.75, auswerten("zielen vorwärts", tempo_min=0.85 * T_ZIEL * T_ST[0], tempo_max=1.15 * T_ZIEL * T_ST[0],
-                                                           rutsch_max=max(ideal_rutsch(ARCHER + "Bow_InPlace_Walk_Fwd_Aim_MH", T_ZIEL * T_ST[0], V), ideal_rutsch(ARCHER + "Bow_InPlace_Run_Fwd_Aim_MH", T_ZIEL * T_ST[0], V)) + 0.15)), (t + 1.8, rechts(True))]
+                                                           rutsch_max=max(ideal_rutsch(ARCHER + "A_Ash_BowMove_IP_Walk_Fwd_Aim", T_ZIEL * T_ST[0], V), ideal_rutsch(ARCHER + "A_Ash_BowMove_IP_Run_Fwd_Aim", T_ZIEL * T_ST[0], V)) + 0.15)), (t + 1.8, rechts(True))]
     t += 2.3
     # geduckt: Schuss geduckt (1,3 s = voll gespannt -> seit Task 10 starker Schuss), Sprint geduckt ohne Bow_Sprint
     STEPS += [(t, geben("Ammo_Arrow_Wood", 5)), (t + 0.1, lambda: pawn().crouch(False)), (t + 0.6, rechts(False)), (t + 1.0, links(False)),
-              (t + 2.3, links(True)), (t + 2.45, wert_ist("Schuss geduckt", montage_anim, "Bow_InPlace_Crouch_Shoot_2_Aim_02_MH")), (t + 2.6, rechts(True)),
+              (t + 2.3, links(True)), (t + 2.45, wert_ist("Schuss geduckt", montage_anim, "A_Ash_BowMove_IP_Crouch_Shoot_2_Aim_02")), (t + 2.6, rechts(True)),
               (t + 3.0, sprint(True)), (t + 3.05, zug(0)), (t + 3.75, lambda: print(f"{TAG} geduckt sprinten: geduckt {pawn().get_editor_property('character_movement').is_crouching()}, IsSprinting {pawn().get_editor_property('IsSprinting')}, AshIsCrouching {anim().get_editor_property('AshIsCrouching')}")),
               (t + 3.8, lambda: pawn().get_editor_property('character_movement').is_crouching() and anim().get_editor_property("AshBogenSprint") and err("geduckt sprinten spielt Bow_Sprint (AshBogenSprint an)")),
               (t + 3.9, zug(None)), (t + 3.95, sprint(False)), (t + 4.0, lambda: pawn().un_crouch(False))]
@@ -693,7 +699,7 @@ def kombo_pruefen():
     print(f"{TAG} Bogen-Kombo: {folge}")
     if [r for r, _ in folge][:5] != ["B1", "B2", "B3", "B4", "B5"]:
         err(f"Bogen-Kombo: Folge {[r for r, _ in folge]} statt B1..B5")
-    soll = {"B1": "Bow_Melee01_MH", "B2": "Bow_Melee02_Light_MH", "B3": "Bow_Melee04_Light_MH", "B4": "Bow_Melee04_Hard_MH", "B5": "Bow_Melee05_Hard_MH"}
+    soll = {"B1": "A_Ash_BowMocap_Melee_1", "B2": "A_Ash_BowMocap_Melee_2_Light", "B3": "A_Ash_BowMocap_Melee_4_Light", "B4": "A_Ash_BowMocap_Melee_4_Hard", "B5": "A_Ash_BowMocap_Melee_5_Hard"}
     for r, m in folge[:5]:
         if m and not m.startswith(soll.get(r, "?").replace("_MH", "")):
             err(f"Bogen-Kombo {r}: spielt {m}, soll {soll.get(r)}")
@@ -813,18 +819,18 @@ if PART == "ausweichen":
     t = 8.0
     # Archer 18.10.: alle vier Richtungen aus dem Archer-Satz (echter Wurzelweg vorn 210, hinten 98, links 94, rechts 132 cm). Prüfer 18.10.:
     # es kamen nur ~75 % an, weil EndRoll das Bogen-Ausweichen nach SchrittSekunden (0,45 s) abwürgte -> jetzt mindestens 90 % des Wegs
-    for name, x, y, soll, mit_bogen, weit_min in (("zurück", 0.0, -1.0, 180.0, "Bow_Dodge_B_01_MH", 88.0), ("links", -1.0, 0.0, -90.0, "Bow_Dodge_L_01_MH", 85.0),
-                                                  ("rechts", 1.0, 0.0, 90.0, "Bow_Dodge_R_01_MH", 119.0), ("vorn", 0.0, 1.0, 0.0, "Bow_Dodge_F_01_MH", 189.0)):
+    for name, x, y, soll, mit_bogen, weit_min in (("zurück", 0.0, -1.0, 180.0, "A_Ash_BowMove_Dodge_B_01", 88.0), ("links", -1.0, 0.0, -90.0, "A_Ash_BowMove_Dodge_L_01", 85.0),
+                                                  ("rechts", 1.0, 0.0, 90.0, "A_Ash_BowMove_Dodge_R_01", 119.0), ("vorn", 0.0, 1.0, 0.0, "A_Ash_BowMove_Dodge_F_01", 189.0)):
         # Kamera hinter die Figur (an_platz dreht nur die Figur – sonst Dreh-Schritt im Stand vor dem Ausweichen)
         STEPS += [(t, lambda: (an_platz(), kamera_um(0.0)())), (t + 0.3, ausweichen(name, x, y, soll))] + [(t + 0.35 + i / 30.0, aw_probe) for i in range(40)] + [(t + 1.8, aw_soll(mit_bogen, weit_min))]
         t += 2.3
     # schräg vorn-links: gerade vor, ohne Drehung
     STEPS += [(t, lambda: (an_platz(), kamera_um(0.0)())), (t + 0.3, ausweichen("schräg vorn-links", -0.7, 0.7, 0.0))] + [(t + 0.32 + i / 60.0, aw_probe) for i in range(80)] + \
-             [(t + 1.8, aw_soll("Bow_Dodge_F_01_MH", 189.0, dreh_max=10.0))]
+             [(t + 1.8, aw_soll("A_Ash_BowMove_Dodge_F_01", 189.0, dreh_max=10.0))]
     t += 2.3
     STEPS += [(t, an_platz), (t + 0.05, lambda: kamera_um(0.0)()), (t + 0.3, rechts(False)), (t + 0.6, merken("aw0")), (t + 0.7, links(False)), (t + 1.2, zustand_ist("spannen vor dem Ausweichen", 3)),
               (t + 1.3, ausweichen("beim Spannen", 0.0, -1.0, 180.0))] + [(t + 1.35 + i / 30.0, aw_probe) for i in range(28)] + \
-             [(t + 2.35, aw_soll("Bow_Dodge_B_01_Aim_MH", 60.0)), (t + 1.8, lambda: zustand()[0] in (3, 4) and err(f"Spannen läuft nach dem Ausweichen weiter {zustand()}")),
+             [(t + 2.35, aw_soll("A_Ash_BowMove_Dodge_B_01_Aim", 60.0)), (t + 1.8, lambda: zustand()[0] in (3, 4) and err(f"Spannen läuft nach dem Ausweichen weiter {zustand()}")),
               (t + 1.9, links(True)), (t + 2.3, verbraucht("Ausweichen beim Spannen", "aw0", 0, 0, 0)), (t + 2.4, rechts(True)), (t + 2.7, None)]
     STEPS.sort(key=lambda x: x[0])
 
@@ -864,7 +870,7 @@ def tr_probe():
 
 # Treffer von vorn mit Bogen (aufrecht, ohne Zielen): zufällig eine von drei Varianten; Archer 18.10.: Treffer auf der Stelle (der Rückstoß
 # kommt vom Spiel, die großen Root-Motion-Taumler 1,1–1,5 m bleiben für schwere Treffer)
-TREFFER_VORN = ("Bow_Hit_Reaction_InPlace_F_01_MH", "Bow_Hit_Reaction_InPlace_F_02_MH", "Bow_Hit_Reaction_InPlace_F_03_MH")
+TREFFER_VORN = ("A_Ash_BowMove_Hit_Reaction_IP_F_01", "A_Ash_BowMove_Hit_Reaction_IP_F_02", "A_Ash_BowMove_Hit_Reaction_IP_F_03")
 
 
 def tr_soll(anim):
@@ -888,12 +894,12 @@ def tr_vielfalt():
 if PART == "treffer":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 5)), (8.0, rechts(False)), (8.3, merken("tr0")),
              (8.4, links(False)), (9.0, zustand_ist("spannen vor dem Treffer", 3)), (9.1, treffer_von("vorn beim Spannen"))] + \
-            [(9.12 + i / 30.0, tr_probe) for i in range(30)] + [(10.2, tr_soll("Bow_Hit_Reaction_InPlace_F_01_Aim_MH")),
+            [(9.12 + i / 30.0, tr_probe) for i in range(30)] + [(10.2, tr_soll("A_Ash_BowMove_Hit_Reaction_IP_F_01_Aim")),
              (10.25, lambda: zustand()[0] in (3, 4) and err(f"Spannen läuft nach dem Treffer weiter {zustand()}")), (10.3, links(True)),
              (10.6, verbraucht("Treffer beim Spannen", "tr0", 0, 0, 0)), (10.7, rechts(True)),
-             (12.8, treffer_von("hinten", hinten=True))] + [(12.82 + i / 30.0, tr_probe) for i in range(30)] + [(13.9, tr_soll("Bow_Hit_Reaction_InPlace_B_01_MH")),
+             (12.8, treffer_von("hinten", hinten=True))] + [(12.82 + i / 30.0, tr_probe) for i in range(30)] + [(13.9, tr_soll("A_Ash_BowMove_Hit_Reaction_IP_B_01")),
              (14.0, lambda: pawn().crouch(False)), (16.6, treffer_von("geduckt vorn"))] + [(16.62 + i / 30.0, tr_probe) for i in range(30)] + \
-            [(17.7, tr_soll("Bow_Crouch_Hit_Reaction_InPlace_01_MH")), (17.8, lambda: pawn().un_crouch(False)), (18.2, None)]
+            [(17.7, tr_soll("A_Ash_BowMove_Crouch_Hit_Reaction_IP_01")), (17.8, lambda: pawn().un_crouch(False)), (18.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
 if PART == "treffer_vorn":
@@ -953,8 +959,8 @@ def liegt():
     pel = body.get_socket_location("pelvis").z - (hit.to_tuple()[4].z if hit else 0.0)
     mont = st.pop("dr", [])
     print(f"{TAG} Tod: Montagen {mont}, Becken {pel:.0f} cm über dem Boden")
-    if "Bow_Death_05_MH" not in mont:   # Archer: Treffer von vorn -> fällt nach hinten (Becken -94 cm rückwärts)
-        err(f"Tod mit Bogen: Bow_Death_05_MH lief nicht ({mont})")
+    if "A_Ash_BowMove_Death_05" not in mont:   # Archer: Treffer von vorn -> fällt nach hinten (Becken -94 cm rückwärts)
+        err(f"Tod mit Bogen: A_Ash_BowMove_Death_05 lief nicht ({mont})")
     if pel > 40.0:
         err(f"Tod mit Bogen: Figur liegt nicht (Becken {pel:.0f} cm)")
 
@@ -1000,7 +1006,7 @@ def leerlauf_pruefen():
     mont = st.pop("dr", [])
     print(f"{TAG} Leerlauf: Montagen {mont}")
     # S7even 18.10. (Auswahl): im Stand nach einer Weile B2 = Bow_InPlace_Idle_02 (Zeile Ash_Bogen_Archer_Leerlauf)
-    if "Bow_InPlace_Idle_02_MH" not in mont:
+    if "A_Ash_BowMove_IP_Idle_02" not in mont:
         err(f"Leerlauf: Bow_InPlace_Idle_02 lief nicht nach 14 s ({mont})")
 
 
@@ -1079,9 +1085,9 @@ def pendel_soll():
 if PART == "gefuehl":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 10)), (8.0, rechts(False)),
              (8.3, links(False)), (8.8, links(True))] + [(8.82 + i / 60.0, schuss_lesen("halb")) for i in range(20)] + \
-            [(9.3, schuss_soll("halb", "Bow_InPlace_Shoot_2_Aim_MH", 7300.0, 10200.0)),
+            [(9.3, schuss_soll("halb", "A_Ash_BowMove_IP_Shoot_2_Aim", 7300.0, 10200.0)),
              (10.0, links(False)), (11.3, links(True))] + [(11.32 + i / 60.0, schuss_lesen("voll")) for i in range(20)] + \
-            [(11.8, schuss_soll("voll", "Bow_InPlace_Shoot_2_Aim_02_MH", 10800.0, 12500.0)),
+            [(11.8, schuss_soll("voll", "A_Ash_BowMove_IP_Shoot_2_Aim_02", 10800.0, 12500.0)),
              (12.5, merken("z0")), (12.6, blick_merken), (12.7, links(False))] + [(17.0 + i / 10.0, pendel_probe) for i in range(25)] + \
             [(22.4, pendel_soll), (22.5, links(True)), (22.8, verbraucht("Zittern-Abbruch", "z0", 0, 0, 0)), (23.0, rechts(True)), (23.2, None)]
     STEPS.sort(key=lambda x: x[0])
@@ -2012,18 +2018,18 @@ if PART == "archer_bewegung":
     T_ST, T_ZIEL = list(FC.get_editor_property("AshBogenTempoSt")), FC.get_editor_property("AshBogenZielAnteil")
     R, LI = unreal.Vector(-1, 0, 0), unreal.Vector(0, -1, 0)
     # Blickrichtung ohne Zielen: Brust (spine_05) – den Kopf neigt schon der Blick-Knoten, der Zielversatz bewegt den Oberkörper
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, pose_naeher("Stand", "Bow_InPlace_Idle_01_MH", "Bow_Patrol_Act_Idle01_MH")),
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.0, pose_naeher("Stand", "A_Ash_BowMove_IP_Idle_01", "A_Ash_BowMocap_Patrol_Idle")),
              (8.05, kamera_neigung(0.0)), (8.4, kopf_merken("kopf_gerade", "spine_05")), (8.45, kamera_neigung(35.0)), (8.9, kopf_merken("kopf_hoch", "spine_05")),
              (8.95, kopf_soll("ohne Zielen", "Brust", 5.0)), (9.0, kamera_neigung(0.0)), (9.3, frei_seitlich)]
     t = 9.5
     RUN = FC.get_editor_property("RunSpeed")   # S7even 18.10. morgens: mit Bogen so schnell wie ohne
-    for name, g, i, lauf_anim, rv in (("seitwärts", 90, 2, "Bow_InPlace_Run_Right_RF_MH", R), ("rückwärts", 180, 4, "Bow_InPlace_Run_Bwd_MH", LI)):
+    for name, g, i, lauf_anim, rv in (("seitwärts", 90, 2, "A_Ash_BowMove_IP_Run_Right_RF", R), ("rückwärts", 180, 4, "A_Ash_BowMove_IP_Run_Bwd", LI)):
         soll = RUN
         STEPS += [(t, zug(g))] + [(t + 0.4 + k / 30.0, probe) for k in range(36)] + \
                  [(t + 1.7, zug(None)), (t + 1.75, auswerten(f"Archer ohne Zielen {name}", tempo_min=0.88 * soll, tempo_max=1.12 * soll,
                                                                rutsch_max=ideal_rutsch(ARCHER + lauf_anim, soll, rv) + 0.20))]   # Streuung 27–35 % bei ideal 17 (18.10.)
         t += 2.2
-    STEPS += [(t, rechts(False)), (t + 0.8, pose_naeher("Zielen", "Bow_InPlace_Idle_Aim_01_MH", "Bow_St_Idle01_MH", ("lowerarm_l", "hand_r", "spine_05", "thigh_l", "calf_r"))), (t + 0.9, zug(90))] + \
+    STEPS += [(t, rechts(False)), (t + 0.8, pose_naeher("Zielen", "A_Ash_BowMove_IP_Idle_Aim_01", "A_Ash_BowMocap_Idle", ("lowerarm_l", "hand_r", "spine_05", "thigh_l", "calf_r"))), (t + 0.9, zug(90))] + \
              [(t + 1.3 + k / 30.0, probe) for k in range(30)] + \
              [(t + 2.4, zug(None)), (t + 2.45, auswerten("Archer zielen seitwärts", tempo_min=0.85 * T_ZIEL * T_ST[2], tempo_max=1.15 * T_ZIEL * T_ST[2])),
               (t + 3.0, kamera_neigung(0.0)), (t + 3.5, kopf_merken("kopf_gerade")), (t + 3.6, kamera_neigung(35.0)), (t + 4.2, kopf_merken("kopf_hoch")),
@@ -2038,7 +2044,7 @@ if PART in ("archer_seite", "archer_seite_ziel"):   # Messhilfe 18.10.: seitwär
         FC.set_editor_property("AshBogenZielAnteil", 1.0)
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich)] + ([(8.1, rechts(False))] if PART == "archer_seite_ziel" else [])
     t = 8.3
-    for name, g, lauf_anim, rv in (("rechts", 90, "Bow_InPlace_Run_Right_RF_MH", unreal.Vector(-1, 0, 0)), ("links", -90, "Bow_InPlace_Run_Left_LF_MH", unreal.Vector(1, 0, 0))):
+    for name, g, lauf_anim, rv in (("rechts", 90, "A_Ash_BowMove_IP_Run_Right_RF", unreal.Vector(-1, 0, 0)), ("links", -90, "A_Ash_BowMove_IP_Run_Left_LF", unreal.Vector(1, 0, 0))):
         ideal = ideal_rutsch(ARCHER + lauf_anim, T_ST[2], rv)
         print(f"{TAG} Archer seitwärts {name}: ideal {ideal * 100:.0f} %")
         STEPS += [(t, zug(g))] + [(t + 0.4 + k / 30.0, probe) for k in range(36)] + [(t + 0.41 + k / 30.0, lambda: fuss_koerper_probe()) for k in range(36)] +                  [(t + 1.65, lambda name=name: fuss_koerper_soll(name)()), (t + 1.0, lambda name=name: archer_diag(name)()), (t + 1.7, zug(None)),
@@ -2113,10 +2119,10 @@ if PART == "archer_seite_direkt":   # Messhilfe 18.10.: Run_Right_RF direkt auf 
 
     def direkt_an():
         m = pawn().get_editor_property("mesh")
-        m.play_animation(unreal.load_asset(ARCHER + "Bow_InPlace_Run_Right_RF_MH"), True)
+        m.play_animation(unreal.load_asset(ARCHER + "A_Ash_BowMove_IP_Run_Right_RF"), True)
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, direkt_an), (8.3, zug(90))] +             [(8.7 + k / 30.0, probe) for k in range(36)] + [(8.71 + k / 30.0, fuss_koerper_probe) for k in range(36)] + [(9.95, fuss_koerper_soll("direkt")),
              (10.0, zug(None)), (10.05, auswerten("Archer rechts direkt",
-             rutsch_max=ideal_rutsch(ARCHER + "Bow_InPlace_Run_Right_RF_MH", T_ST[2], unreal.Vector(-1, 0, 0)) + 0.15)), (10.3, None)]
+             rutsch_max=ideal_rutsch(ARCHER + "A_Ash_BowMove_IP_Run_Right_RF", T_ST[2], unreal.Vector(-1, 0, 0)) + 0.15)), (10.3, None)]
 
 
 if PART == "archer_geduckt":   # Plan Aufgabe 3: geduckt stehen, gehen und zielen mit dem Archer-Satz, Tempo je Richtung, Blickrichtung ohne Zielen
@@ -2124,12 +2130,12 @@ if PART == "archer_geduckt":   # Plan Aufgabe 3: geduckt stehen, gehen und ziele
     T_CR, ZA = list(FC.get_editor_property("AshBogenTempoCr")), FC.get_editor_property("AshBogenZielAnteil")
     R = unreal.Vector(-1, 0, 0)
     T_CR = [FC.get_editor_property("CrouchSpeed")] * 5   # S7even 18.10. morgens: so schnell wie geduckt ohne Bogen
-    ideal_cr = lambda: ideal_rutsch(ARCHER + "Bow_InPlace_Crouch_Right_MH", T_CR[2], R)
+    ideal_cr = lambda: ideal_rutsch(ARCHER + "A_Ash_BowMove_IP_Crouch_Right", T_CR[2], R)
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.5, lambda: pawn().crouch(False)),
-             (8.6, pose_naeher("geduckt", "Bow_InPlace_Crouch_Idle_MH", "Bow_Cr_Idle01_MH")),
+             (8.6, pose_naeher("geduckt", "A_Ash_BowMove_IP_Crouch_Idle", "A_Ash_BowMocap_Idle_Crouch")),
              (8.65, kamera_neigung(0.0)), (9.0, kopf_merken("kopf_gerade", "spine_05")), (9.05, kamera_neigung(35.0)), (9.5, kopf_merken("kopf_hoch", "spine_05")),
              (9.55, kopf_soll("geduckt ohne Zielen", "Brust", 5.0)), (9.6, kamera_neigung(0.0)), (9.8, frei_seitlich), (10.0, zug(90))] +             [(10.4 + k / 30.0, probe) for k in range(36)] +             [(11.7, zug(None)), (11.75, lambda: auswerten("Archer geduckt seitwärts", tempo_min=0.88 * T_CR[2], tempo_max=1.12 * T_CR[2], rutsch_max=ideal_cr() + 0.20)()),
-             (12.2, rechts(False)), (13.0, pose_naeher("geduckt zielen", "Bow_InPlace_Crouch_Aim_MH", "Bow_Cr_Idle01_MH", ("lowerarm_l", "hand_r", "spine_05", "thigh_l", "calf_r"))),
+             (12.2, rechts(False)), (13.0, pose_naeher("geduckt zielen", "A_Ash_BowMove_IP_Crouch_Aim", "A_Ash_BowMocap_Idle_Crouch", ("lowerarm_l", "hand_r", "spine_05", "thigh_l", "calf_r"))),
              (13.1, zug(90))] + [(13.5 + k / 30.0, probe) for k in range(30)] +             [(14.6, zug(None)), (14.65, auswerten("Archer geduckt zielen seitwärts", tempo_min=0.85 * ZA * T_CR[2], tempo_max=1.15 * ZA * T_CR[2])),
              (14.8, rechts(True)), (15.0, lambda: pawn().un_crouch(False)), (15.3, None)]
 
@@ -2151,9 +2157,9 @@ if PART == "archer_startstopp":   # Plan Aufgabe 4: Dreh-Schritte im Stand (gese
     def dreh(t, grad, label, anim, dauer=1.6):
         return [(t, kamera_um(grad))] + [(t + 0.05 + i / 30.0, dr_probe) for i in range(int(dauer * 30))] + [(t + dauer + 0.1, dr_soll(label, anim))]
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, kamera_um(0.0)), (6.5, equip("Weapon_Bow")), (8.0, kamera_um(40.0))] + [(8.05 + i / 30.0, dr_probe) for i in range(24)] + \
-            [(8.9, bleibt_soll("40° im Stand", 30.0))] + dreh(9.2, 90.0, "90° rechts", "Bow_Rotate_90_R_MH") + dreh(11.2, -100.0, "100° links", "Bow_Rotate_90_L_MH") + \
-            dreh(13.2, 170.0, "170° rechts", "Bow_Rotate_180_R_MH", 1.9) + [(15.4, lambda: pawn().crouch(False))] + \
-            dreh(16.2, 90.0, "geduckt 90° rechts", "Bow_Crouch_Turn_90_R_MH") + [(18.1, lambda: pawn().un_crouch(False)), (18.6, rechts(False))] + \
+            [(8.9, bleibt_soll("40° im Stand", 30.0))] + dreh(9.2, 90.0, "90° rechts", "A_Ash_BowMove_Rotate_90_R") + dreh(11.2, -100.0, "100° links", "A_Ash_BowMove_Rotate_90_L") + \
+            dreh(13.2, 170.0, "170° rechts", "A_Ash_BowMove_Rotate_180_R", 1.9) + [(15.4, lambda: pawn().crouch(False))] + \
+            dreh(16.2, 90.0, "geduckt 90° rechts", "A_Ash_BowMove_Crouch_Turn_90_R") + [(18.1, lambda: pawn().un_crouch(False)), (18.6, rechts(False))] + \
             dreh(19.4, 80.0, "beim Zielen", None, 1.2) + [(20.8, rechts(True))]
 
     # Anlauf/Stopp (Root-Motion-Montagen): Figur steht zur Kamera, dann Eingabe relativ zur Kamera; Stopp beim Loslassen
@@ -2240,11 +2246,11 @@ if PART == "archer_startstopp":   # Plan Aufgabe 4: Dreh-Schritte im Stand (gese
                [(t + 0.5 + lauf, halt), (t + 0.5 + lauf + 2.0, as_soll(label, anlauf, stopp, weg_min))] + \
                [(t + 0.53 + lauf + i / 30.0, v_probe) for i in range(50)]
     STEPS += [(21.3, kamera_um(0.0)), (21.5, frei_seitlich)] + \
-             runde(21.7, 90, "Lauf rechts", "Bow_Run_Right_RF_Start_MH", "Bow_Run_Right_Stop_", 40.0) + \
-             [(26.0, rechts(False))] + runde(26.3, 90, "Zielen rechts", "Bow_Walk_Right_RF_Start_Aim_MH", "Bow_Walk_Right_Aim_Stop_", 10.0) + \
-             [(30.6, rechts(True))] + runde(31.4, 180, "geduckt zurück", "Bow_Crouch_Bwd_Start_MH", "Bow_Crouch_Bwd_Stop_", 5.0, duck=True) + \
+             runde(21.7, 90, "Lauf rechts", "A_Ash_BowMove_Run_Right_RF_Start", "Bow_Run_Right_Stop_", 40.0) + \
+             [(26.0, rechts(False))] + runde(26.3, 90, "Zielen rechts", "A_Ash_BowMove_Walk_Right_RF_Start_Aim", "Bow_Walk_Right_Aim_Stop_", 10.0) + \
+             [(30.6, rechts(True))] + runde(31.4, 180, "geduckt zurück", "A_Ash_BowMove_Crouch_Bwd_Start", "Bow_Crouch_Bwd_Stop_", 5.0, duck=True) + \
              [(35.7, lambda: pawn().un_crouch(False)), (36.0, bereit(0)), (36.5, los(0)), (37.5, halt), (37.8, los(0)), (38.9, abbruch_soll), (39.0, halt), (39.24, lambda: st.update(dr=[])), (39.25, rechts(False)), (39.55, ziel_im_stopp)] + \
-             [(39.27 + i / 30.0, dr_probe) for i in range(18)] + [(39.9, lambda: mit_soll("Zielen im Stopp hebt an", "Bow_InPlace_Idle_2_Aim_Fast_MH")()), (40.0, rechts(True))]
+             [(39.27 + i / 30.0, dr_probe) for i in range(18)] + [(39.9, lambda: mit_soll("Zielen im Stopp hebt an", "A_Ash_BowMove_IP_Idle_2_Aim_Fast")()), (40.0, rechts(True))]
 
     # Abschluss-Prüfung 18.10. (frischer Prüfer): Randfälle
     def mit_soll(label, teil):
@@ -2336,10 +2342,10 @@ if PART == "archer_fallen":   # Plan Aufgabe 5c: 3 m über dem Boden loslassen -
         p = pawn()
         weg = ((p.get_actor_location() - st["fall_ort"]) * unreal.Vector(1, 1, 0)).length()
         print(f"{TAG} Fallen: Montagen {mont}, in der Luft {p.get_editor_property('character_movement').is_falling()}, vorwärts {weg:.0f} cm")
-        if "Bow_Falling_Loop_Ash_MH" not in mont:
-            err(f"Fallen: Bow_Falling_Loop_Ash_MH lief nicht ({mont})")
-        if "Bow_Landing_MH" not in mont:
-            err(f"Landung nach dem Fallen: Bow_Landing_MH lief nicht ({mont})")
+        if "A_Ash_BowMove_Falling_Loop_Edit" not in mont:
+            err(f"Fallen: A_Ash_BowMove_Falling_Loop_Edit lief nicht ({mont})")
+        if "A_Ash_BowMove_Landing" not in mont:
+            err(f"Landung nach dem Fallen: A_Ash_BowMove_Landing lief nicht ({mont})")
         if weg < 60.0:
             err(f"Fallen: Schwung nach vorn verloren (nur {weg:.0f} cm)")
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, lambda: kamera_um(0.0)()), (6.5, equip("Weapon_Bow")), (9.0, hoch)] + \
@@ -2381,21 +2387,21 @@ if PART == "archer_zielen":   # Plan Aufgabe 5d: Anheben, Spannen (hält), Schus
         o, u = arm_laenge()
         o0, u0 = st["arm0"]
         print(f"{TAG} Zielen-Ablauf hält gespannt: Montage {m}, Zustand {zustand()}, Arm rechts {o:.1f}/{u:.1f} cm (Stand {o0:.1f}/{u0:.1f})")
-        if m != "Bow_InPlace_Aim_Pull_MH":
-            err(f"Zielen-Ablauf: beim Halten läuft {m} statt Bow_InPlace_Aim_Pull_MH (Oberkörper fiele aus der Spannung)")
+        if m != "A_Ash_BowMove_IP_Aim_Pull":
+            err(f"Zielen-Ablauf: beim Halten läuft {m} statt A_Ash_BowMove_IP_Aim_Pull (Oberkörper fiele aus der Spannung)")
         if o < 0.95 * o0 or u < 0.95 * u0:
             err(f"Zielen-Ablauf: rechter Arm gestaucht ({o:.1f}/{u:.1f} statt {o0:.1f}/{u0:.1f} cm)")
 
     def schritt(t, aktion, key, label, anim, dauer=0.8):
         return [(t - 0.02, mont_seit(key)), (t, aktion)] + [(t + 0.03 + i / 30.0, mont_probe(key)) for i in range(int(dauer * 30))] + [(t + dauer + 0.05, mont_soll(key, label, anim))]
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, lambda: kamera_um(0.0)()), (6.4, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] + \
-            [(8.5, arm_merken)] + schritt(9.0, rechts(False), "z1", "anheben", "Bow_InPlace_Idle_2_Aim_Fast_MH", 0.6) + \
-            schritt(10.0, links(False), "z2", "spannen", "Bow_InPlace_Aim_Pull_MH", 0.6) + [(13.0, haelt_soll), (18.6, haelt_soll)] + \
-            schritt(18.8, links(True), "z3", "starker Schuss", "Bow_InPlace_Shoot_2_Aim_02_MH", 0.5) + \
-            [(20.6, links(False))] + schritt(21.1, links(True), "z4", "normaler Schuss", "Bow_InPlace_Shoot_2_Aim_MH", 0.5) + \
-            schritt(22.9, rechts(True), "z5", "absenken", "Bow_InPlace_Aim_2_Idle_MH", 0.6) + [(24.1, lambda: pawn().crouch(False))] + \
-            schritt(25.1, rechts(False), "z6", "geduckt anheben", "Bow_InPlace_Crouch_Idle_2_Aim_Fast_MH", 0.6) + [(26.1, links(False))] + \
-            schritt(26.6, links(True), "z7", "geduckt normaler Schuss", "Bow_InPlace_Crouch_Shoot_2_Aim_MH", 0.5) + \
+            [(8.5, arm_merken)] + schritt(9.0, rechts(False), "z1", "anheben", "A_Ash_BowMove_IP_Idle_2_Aim_Fast", 0.6) + \
+            schritt(10.0, links(False), "z2", "spannen", "A_Ash_BowMove_IP_Aim_Pull", 0.6) + [(13.0, haelt_soll), (18.6, haelt_soll)] + \
+            schritt(18.8, links(True), "z3", "starker Schuss", "A_Ash_BowMove_IP_Shoot_2_Aim_02", 0.5) + \
+            [(20.6, links(False))] + schritt(21.1, links(True), "z4", "normaler Schuss", "A_Ash_BowMove_IP_Shoot_2_Aim", 0.5) + \
+            schritt(22.9, rechts(True), "z5", "absenken", "A_Ash_BowMove_IP_Aim_2_Idle", 0.6) + [(24.1, lambda: pawn().crouch(False))] + \
+            schritt(25.1, rechts(False), "z6", "geduckt anheben", "A_Ash_BowMove_IP_Crouch_Idle_2_Aim_Fast", 0.6) + [(26.1, links(False))] + \
+            schritt(26.6, links(True), "z7", "geduckt normaler Schuss", "A_Ash_BowMove_IP_Crouch_Shoot_2_Aim", 0.5) + \
             [(28.1, rechts(True)), (28.4, lambda: pawn().un_crouch(False)), (28.8, None)]
     STEPS.sort(key=lambda x: x[0])
 
@@ -2409,9 +2415,9 @@ if PART == "archer_ziehen":   # Plan Aufgabe 5e: Ziehen/Wegstecken vom Rücken m
                 err(f"Ziehen {label}: {anim} lief nicht ({mont})")
         return fn
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, lambda: kamera_um(0.0)()), (6.45, lambda: st.update(dr=[])), (6.5, equip("Weapon_Bow"))] + \
-            [(6.55 + i / 30.0, dr_probe) for i in range(75)] + [(9.1, zieh_soll("Bogen ziehen", "Bow_InPlace_Equip_Quick_MH")),
+            [(6.55 + i / 30.0, dr_probe) for i in range(75)] + [(9.1, zieh_soll("Bogen ziehen", "A_Ash_BowMove_IP_Equip_Quick")),
              (9.45, lambda: st.update(dr=[])), (9.5, equip("Weapon_Sword"))] + [(9.55 + i / 30.0, dr_probe) for i in range(75)] + \
-            [(12.1, zieh_soll("Bogen wegstecken", "Bow_InPlace_Unequip_Quick_MH")), (12.4, None)]
+            [(12.1, zieh_soll("Bogen wegstecken", "A_Ash_BowMove_IP_Unequip_Quick")), (12.4, None)]
 
 
 # S7even 19.10.: „wenn man den Bogen wegsteckt, ist er weg, aber die Bogen-Animation ist noch da – erst Fackel und zurück hilft“
@@ -2641,7 +2647,7 @@ if PART == "zuglinie_spiel":
 # (0,92 s, nach dem Schuss neu angelegt) und das echte Durchziehen (1,1 s) – fast angehalten im Oberkörper-Kanal, Sehnen-Griff wie im Spiel
 def probe_pose(zeit, name):
     def fn():
-        anim().play_slot_animation_as_dynamic_montage(unreal.load_asset(ARCHER + "Bow_InPlace_Shoot_2_Aim_02_MH"), "UpperBody", 0.2, 0.2, 0.0001, 1, -1.0, zeit)
+        anim().play_slot_animation_as_dynamic_montage(unreal.load_asset(ARCHER + "A_Ash_BowMove_IP_Shoot_2_Aim_02"), "UpperBody", 0.2, 0.2, 0.0001, 1, -1.0, zeit)
         st["pp"] = name
     return fn
 
@@ -2850,18 +2856,18 @@ if PART == "archer_seite_slot":   # Messhilfe 18.10.: Run_Right_RF als Montage i
     T_ST = list(FC.get_editor_property("AshBogenTempoSt"))
 
     def slot_an():
-        anim().play_slot_animation_as_dynamic_montage(unreal.load_asset(ARCHER + "Bow_InPlace_Run_Right_RF_MH"), "DefaultSlot", 0.1, 0.1, 1.0, 20)
+        anim().play_slot_animation_as_dynamic_montage(unreal.load_asset(ARCHER + "A_Ash_BowMove_IP_Run_Right_RF"), "DefaultSlot", 0.1, 0.1, 1.0, 20)
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, slot_an), (8.3, zug(90))] +             [(8.7 + k / 30.0, probe) for k in range(36)] + [(8.71 + k / 30.0, fuss_koerper_probe) for k in range(36)] + [(9.95, fuss_koerper_soll("Slot")),
              (10.0, zug(None)), (10.3, None)]
 
 
-if PART == "archer_bs_direkt":   # Messhilfe 18.10.: Mischraum BS_AshArcher_St direkt auf der Figur (am ABP vorbei) bei (90°, Lauftempo)
+if PART == "archer_bs_direkt":   # Messhilfe 18.10.: Mischraum BS_Ash_BowMove_Stand direkt auf der Figur (am ABP vorbei) bei (90°, Lauftempo)
     FC = unreal.get_default_object(NORMAL)
     T_ST = list(FC.get_editor_property("AshBogenTempoSt"))
 
     def bs_an():
         m = pawn().get_editor_property("mesh")
-        m.play_animation(unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/BS_AshArcher_St"), True)
+        m.play_animation(unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/BS_Ash_BowMove_Stand"), True)
         m.get_anim_instance().set_blend_space_position(unreal.Vector(90.0, T_ST[2], 0.0))
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich), (8.2, bs_an), (8.3, zug(90))] +             [(8.7 + k / 30.0, probe) for k in range(36)] + [(8.71 + k / 30.0, fuss_koerper_probe) for k in range(36)] + [(9.95, fuss_koerper_soll("Mischraum direkt")),
              (10.0, zug(None)), (10.3, None)]
@@ -3420,7 +3426,7 @@ def sv_koerper():
 
 
 # Ruhe = Grundhaltung ohne Animation: in Archer Animset Pro hält die rechte Hand den Pfeil fast immer an der Sehne (auch im Lauf, ~9 cm)
-SV_ANIM, SV_ZEIT = (None, 0.0) if PART == "sehne_vorschau_ruhe" else ("Bow_InPlace_Aim_Pull_MH", 1.45)
+SV_ANIM, SV_ZEIT = (None, 0.0) if PART == "sehne_vorschau_ruhe" else ("A_Ash_BowMove_IP_Aim_Pull", 1.45)
 
 
 def sv_aufbau():
@@ -3497,7 +3503,7 @@ def sva_koerper():
 ESSENTIAL = "/Game/Ash/Characters/Animations/Bewegung/MH/EssentialBow/"   # Essential Bow auf dem MetaHuman (19.10., Aufgabe 1)
 
 
-def sva_aufbau(anim=f"{ARCHER}Bow_InPlace_Aim_Pull_MH", zeit=1.45):
+def sva_aufbau(anim=f"{ARCHER}A_Ash_BowMove_IP_Aim_Pull", zeit=1.45):
     alle = {a.get_actor_label(): a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.SkeletalMeshActor)}
     m = alle["AshSV_Koerper"].skeletal_mesh_component
     m.override_animation_data(unreal.load_asset(anim), False, False, zeit, 0.0)
@@ -3536,7 +3542,7 @@ def sva_anim(name, zeit):
     def fn():
         m, _ = st["sva"]
         m.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
-        m.play_animation(unreal.load_asset(f"{ESSENTIAL}{name}_MH"), False)
+        m.play_animation(unreal.load_asset(f"{ESSENTIAL}{neu(name + '_MH')}"), False)
         m.set_position(zeit, False)
         m.set_play_rate(0.0)
         print(f"{TAG} Haltung {name} bei {zeit:.2f} s")
@@ -3546,7 +3552,7 @@ def sva_anim(name, zeit):
 # Essential Bow (19.10., Plan Aufgabe 2): Zugweg je Bogen in der gespannten Haltung Stil A (Draw_A_Loop), dazu Zielen A (Finger an der
 # Ruhelage?) und gespannt Stil C (Schnellschuss). Werte -> bogen_griff.py zugweg Hunter=… (Stil A ist der Maßstab)
 if PART == "sehne_essential":
-    STEPS = [(6.0, setup), (6.5, lambda: sva_aufbau(f"{ESSENTIAL}UE5_Draw_A_Loop_Seq_MH", 1.0)), (7.5, sva_pruefen),
+    STEPS = [(6.0, setup), (6.5, lambda: sva_aufbau(f"{ESSENTIAL}A_Ash_Bow_Draw_Loop", 1.0)), (7.5, sva_pruefen),
              (7.7, sva_anim("UE5_Aim_A_Loop_Seq", 1.0)), (8.5, sva_pruefen),
              (8.7, sva_anim("UE5_Draw_C_Loop_Seq", 1.0)), (9.5, sva_pruefen),
              (9.7, sva_anim("UE5_Draw_Crouch_A_Loop_Seq", 1.0)), (10.5, sva_pruefen), (10.8, None)]
@@ -3632,7 +3638,7 @@ if PART == "zuglinie_ausrichten":
 # Essential (19.10., Aufgabe 2): Griff-Sockel auf die Essential-Spannhaltung Stil A drehen, danach A zielend, C und geduckt gegenprüfen.
 # ÄNDERT die Sockel AshGrip_Bow_* am Körper – danach speichern: ue_remote "bogen_griff.py speichern_koerper"
 if PART == "zuglinie_essential":
-    STEPS = [(6.0, setup), (6.5, lambda: sva_aufbau(f"{ESSENTIAL}UE5_Draw_A_Loop_Seq_MH", 1.0)), (7.5, sva_pruefen), (7.6, zuglinie_ausrichten),
+    STEPS = [(6.0, setup), (6.5, lambda: sva_aufbau(f"{ESSENTIAL}A_Ash_Bow_Draw_Loop", 1.0)), (7.5, sva_pruefen), (7.6, zuglinie_ausrichten),
              (8.3, sva_pruefen), (8.5, sva_anim("UE5_Aim_A_Loop_Seq", 1.0)), (9.3, sva_pruefen),
              (9.5, sva_anim("UE5_Draw_C_Loop_Seq", 1.0)), (10.3, sva_pruefen),
              (10.5, sva_anim("UE5_Draw_Crouch_A_Loop_Seq", 1.0)), (11.3, sva_pruefen), (11.6, None)]
@@ -3975,8 +3981,9 @@ def schlag_ist(label, soll_min, soll_max):
 if PART == "kombo_ohne_pfeile":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)), (8.35, ohne_pfeile),
              (8.5, links(False)), (8.55, links(True)), (9.1, zustand_ist("ohne Pfeile nach Linksklick", 1)), (9.15, schlag_ist("ohne Pfeile", 0, 0)),
-             (9.3, geben("Ammo_Arrow_Wood", 5)), (9.6, links(False)), (9.65, links(True)), (10.0, zustand_ist("mit Pfeilen nach Linksklick", 5)), (10.05, schlag_ist("mit Pfeilen", 16, 18)),
-             (12.5, None)]
+             # seit 3cece8d47 (Langbogen-Sitzung): kommen Pfeile dazu, zieht die Figur erst einen (Zustand 6, ErstladenAb 1,6 s) -> Klick erst danach
+             (9.3, geben("Ammo_Arrow_Wood", 5)), (12.3, links(False)), (12.35, links(True)), (12.7, zustand_ist("mit Pfeilen nach Linksklick", 5)), (12.75, schlag_ist("mit Pfeilen", 16, 18)),
+             (15.2, None)]
 
 
 # S7even 19.10. abends (Bild): „die Spitze soll immer über die Hand bzw. den Finger gehen, das Ende auf die Sehne“ – Lage des Zeigefingers der

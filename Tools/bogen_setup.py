@@ -14,7 +14,7 @@
 #   steckt    BP_AshPfeilSteckt anlegen (Task 11): Pfeil, der in einer Figur steckt (Bauteil „Mesh“ SM_AshArrow_Wood, ohne Kollision, repliziert)
 #   fokus     SoundMix_AshFokus anlegen (Task 13): Fokus im Koop – Effekte/Musik leiser und dumpf (Tiefpass)
 #   mocap     S7even 17.10.: Bogen-Bewegung voll aus dem Mocap-Paket, keine Mischungen, Tempo wie Mocap – misst die Wurzel-Tempi der
-#             MH-Kopien und setzt Mischraum-Proben (BS_AshBogen_St/Cr), Richtungs-Tempi an der Figur, Leerlauf-Zeilen (ganzer Körper) und
+#             MH-Kopien und setzt Mischraum-Proben (BS_Ash_BowMocap_Stand/Cr), Richtungs-Tempi an der Figur, Leerlauf-Zeilen (ganzer Körper) und
 #             Sprung-Kopien ohne Wurzelweg mit Zeilen für Flug, Fallen und Landung
 #   bogen_export  Task 12: die vier Bogen-Modelle als FBX nach Ash/Saved/BogenRig (für Tools/blender/bogen_rig.py)
 #   bogen_import  Task 12: SK_<Bogen>.fbx aus Tools/blender/bogen_rig.py als Skelett-Modelle SK_AshBow_<Bogen> (gemeinsames Skelett
@@ -24,14 +24,14 @@
 #                 AshMesh ausgeblendet (bleibt für Halterung/Vorschau-Bilder)
 #   koecher   Task 12: Sockel AshHalter_Ruecken_Koecher am Körper (Start-Lage; --neu setzt S7evens Ausrichtung zurück), Bauteile AshKoecher +
 #             AshKoecherPfeile an BP_AshPlayerCharacter, PfeilModelle (Drop-Modell je Pfeilart aus DT_Items) + KoecherLagen in AC_AshBogen
-#   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_AshBogen_Patrouille (S7even 17.10. nachmittags; erst mocap)
+#   patrouille_abp  gesenkter Mischraum-Knoten in ABP_AshFigur -> BS_Ash_BowMocap_Patrol (S7even 17.10. nachmittags; erst mocap)
 #   drall_knoten  rechter Unterarm-Drall beim Zielen zurück auf die Hand (DRALL_GRAD, Knoten aus add_bogen.mjs drall; S7even 18.10.)
 #   ellbogen_knoten  Bogenarm beim Zielen beugen: Transform-Knoten in ABP_AshFigur (lowerarm_l) + AshEllbogenRot aus ELLBOGEN_GRAD
 #   archer_umrechnen / archer_pruefen  Archer Animset Pro -> MetaHuman (IK_UE4Mannequin_Archer, RTG_Archer_To_MH, MH/Archer/*_MH) und Prüfung
 #   archer_weichen  Archer-Lauf-Sätze + Sprint in einer Takt-Gruppe (Prüfer 18.10.; Weichen-Zeiten: add_bogen.mjs weichen)
 #   archer_tempo  Bogen-Tempo = normales Tempo (RunSpeed/CrouchSpeed/SprintSpeed), Sprint-Animation schneller (S7even 18.10. morgens)
 #   archer_drehen / archer_startstopp  Dreh-Schritte (AC_AshKampf.BogenDrehZeilen) und Anlauf-/Stopp-Montagen (Root Motion, AC_AshBogen)
-#   archer_misch / archer_abp  Archer-Mischräume BS_AshArcher_St/StZiel/Cr/CrZiel, Zielversätze AO_AshArcher_*, Tempo je Richtung, Leerlauf Idle_02;
+#   archer_misch / archer_abp  Archer-Mischräume BS_Ash_BowMove_Stand/StZiel/Cr/CrZiel, Zielversätze AO_AshArcher_*, Tempo je Richtung, Leerlauf Idle_02;
 #             ABP_AshFigur auf die Archer-Mischräume umhängen
 #   kopien    markenfreie Kopien der Spann-/Schuss-Animationen (ESRPG-Marken SetChargedState/CheckChargeReleasing/Shoot hätten einen
 #             zweiten ESRPG-Pfeil ausgelöst; Ton-Marken bleiben)
@@ -47,6 +47,12 @@ import unreal
 
 TAG = "ASH-BOGENSETUP"
 PART = sys.argv[1] if len(sys.argv) > 1 else "werte"
+
+# Namensordnung 20.10. (Tools/anim_ordnung.py): alte Clip-Namen -> neue (A_Ash_…); Skripte bauen Namen noch aus den Quellnamen, darum nachschlagen
+import json as _json
+_NAMEN = _json.load(open("G:/Game/Tools/anim_namen.json", encoding="utf-8"))
+def neu(name):
+    return _NAMEN.get(name, name)
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft – erst beenden")
 eal = unreal.EditorAssetLibrary
@@ -62,12 +68,12 @@ MIN_SPANN = 0.25           # darunter kein Schuss, kein Pfeil verbraucht (Spec R
 TEMPO_MIN = 0.35           # Pfeil-Tempo = pfeil_tempo × (TEMPO_MIN + (1 - TEMPO_MIN) × Spann)
 PFEILARTEN = ["Ammo_Arrow_Wood", "Ammo_Arrow", "Ammo_Arrow_Iron", "Ammo_Arrow_Steel"]   # Reihenfolge für Mausrad (Runde 4) und Ersatzwahl
 MH = "/Game/Ash/Characters/Animations/Bewegung/MH/Bogen"
-KOPIEN = {"Bow_St_Spannen_Ash_MH": "Bow_St_Spannen_MH", "Bow_St_Shoot_Light_Ash_MH": "Bow_St_Shoot_Light_MH"}
+KOPIEN = {"A_Ash_BowMocap_Draw": "A_Ash_BowMocap_Draw_ESRPG", "A_Ash_BowMocap_Shoot": "A_Ash_BowMocap_Shoot_ESRPG"}
 # Zeile -> (Animation, Vorlage-Zeile)
-ZEILEN = {"Ash_Bogen_Spannen": ("Bow_St_Spannen_Ash_MH", "Charge_Start_Bow"),
-          "Ash_Bogen_Schuss_St": ("Bow_St_Shoot_Light_Ash_MH", "Charge_Release_Bow"),
-          "Ash_Bogen_Schuss_Cr": ("Bow_Cr_Shoot_Light_MH", "Charge_Release_Bow"),
-          "Ash_Bogen_Schuss_Hart_St": ("Bow_St_Shoot_Hard_MH", "Charge_Release_Bow"), "Ash_Bogen_Schuss_Hart_Cr": ("Bow_Cr_Shoot_Hard_MH", "Charge_Release_Bow")}
+ZEILEN = {"Ash_Bogen_Spannen": ("A_Ash_BowMocap_Draw", "Charge_Start_Bow"),
+          "Ash_Bogen_Schuss_St": ("A_Ash_BowMocap_Shoot", "Charge_Release_Bow"),
+          "Ash_Bogen_Schuss_Cr": ("A_Ash_BowMocap_Shoot_Crouch", "Charge_Release_Bow"),
+          "Ash_Bogen_Schuss_Hart_St": ("A_Ash_BowMocap_Shoot_Hard", "Charge_Release_Bow"), "Ash_Bogen_Schuss_Hart_Cr": ("A_Ash_BowMocap_Shoot_Hard_Crouch", "Charge_Release_Bow")}
 SPANN_ZEILE = "Ash_Bogen_Spannen"
 SCHUSS_ZEILE_ST = "Ash_Bogen_Schuss_St"
 SCHUSS_ZEILE_CR = "Ash_Bogen_Schuss_Cr"
@@ -85,11 +91,11 @@ FOKUS_MIX = "/Game/Ash/Systems/Combat/SoundMix_AshFokus"
 FOKUS_LEISER = {"SL_Effect": (0.45, 1800.0), "SL_Music": (0.6, 1800.0)}   # Tonklasse -> (Lautstärke, Tiefpass Hz) im Fokus
 BOW_SND = "/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Ranged/Bow"
 TOENE = {   # Animation -> [(Zeit s, Ton)]; Schuss-Moment 0,06 s (13.10. gemessen an der schnellsten Öffnung der Hände)
-    "Bow_St_Spannen_Ash_MH": [(0.0, "String/SC_Bow_Arrow_Insert"), (0.15, "String/SC_Bow_String_Start")],
-    "Bow_St_Shoot_Light_Ash_MH": [(0.06, "Shoot/SC_Bow_Shoot")],
-    "Bow_Cr_Shoot_Light_MH": [(0.06, "Shoot/SC_Bow_Shoot")],
-    "Bow_St_Shoot_Hard_MH": [(0.06, "Shoot/SC_Bow_Shoot"), (0.10, "Shoot/SC_Bow_Shoot_StringVibration")],
-    "Bow_Cr_Shoot_Hard_MH": [(0.06, "Shoot/SC_Bow_Shoot"), (0.10, "Shoot/SC_Bow_Shoot_StringVibration")],
+    "A_Ash_BowMocap_Draw": [(0.0, "String/SC_Bow_Arrow_Insert"), (0.15, "String/SC_Bow_String_Start")],
+    "A_Ash_BowMocap_Shoot": [(0.06, "Shoot/SC_Bow_Shoot")],
+    "A_Ash_BowMocap_Shoot_Crouch": [(0.06, "Shoot/SC_Bow_Shoot")],
+    "A_Ash_BowMocap_Shoot_Hard": [(0.06, "Shoot/SC_Bow_Shoot"), (0.10, "Shoot/SC_Bow_Shoot_StringVibration")],
+    "A_Ash_BowMocap_Shoot_Hard_Crouch": [(0.06, "Shoot/SC_Bow_Shoot"), (0.10, "Shoot/SC_Bow_Shoot_StringVibration")],
 }       # DT_Projectiles-Zeile der Pfeile (InitialSpeed 12000, Schaden aus den Attributen des Schützen)
 
 
@@ -155,7 +161,7 @@ if PART == "pruefen2":
         for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
             xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
         return xf
-    ref = unreal.load_asset(f"{MH}/Bow_St_Idle01_MH")
+    ref = unreal.load_asset(f"{MH}/A_Ash_BowMocap_Idle")
     ref_z = cs(ref, "pelvis", 0.0).translation.z
     gesperrt, fehler = [], []
     for n in RUNDE2:
@@ -258,7 +264,7 @@ if PART == "treffer":
                 namen.append(zeile)
     # Varianten von vorn (aufrecht): Paket-Reaktionen mit kleinem Rückweg (MeleeHit06 ~50 cm, MeleeHit08 ~15 cm); die großen (02/03/04/09,
     # 80–125 cm Taumeln) bleiben für schwere Treffer (S7even 17.10. nachmittags)
-    for zeile, anim in (("Ash_Bogen_Treffer_St_F2", "Bow_MeleeHit06_MH"), ("Ash_Bogen_Treffer_St_F3", "Bow_MeleeHit08_MH")):
+    for zeile, anim in (("Ash_Bogen_Treffer_St_F2", "A_Ash_BowMocap_Hit_F_2"), ("Ash_Bogen_Treffer_St_F3", "A_Ash_BowMocap_Hit_F_3")):
         r = [zeile] + list(vorlage[1:])
         r[1] = re.sub(r"Montage=(None|\"[^\"]*\")", "Montage=None", r[1])
         r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{MH}/{anim}.{anim}'\"", r[2])
@@ -529,12 +535,12 @@ if PART == "mocap":
         aes.open_editor_for_assets([bs])          # Lehre 12.10.: Raster-Tabelle rechnet nur der Blend-Space-Editor neu
         eal.save_loaded_asset(bs, only_if_is_dirty=False)
         aes.close_all_editors_for_asset(bs)
-    # 1b) S7even 17.10. nachmittags: gesenkt „Patrouille aktiv“ (Bogen tief vor dem Körper) statt Bow_St_* – BS_AshBogen_Patrouille = Kopie
-    # von BS_AshBogen_St (gleiche Achsen), jede Richtung mit den Vorwärts-Animationen (ohne Zielen dreht die Figur in Laufrichtung):
+    # 1b) S7even 17.10. nachmittags: gesenkt „Patrouille aktiv“ (Bogen tief vor dem Körper) statt Bow_St_* – BS_Ash_BowMocap_Patrol = Kopie
+    # von BS_Ash_BowMocap_Stand (gleiche Achsen), jede Richtung mit den Vorwärts-Animationen (ohne Zielen dreht die Figur in Laufrichtung):
     # Stand Bow_Patrol_Act_Idle01, Gehen Bow_Patrol_Act_Walk, Laufen Bow_Patrol_Run (das Paket hat kein aktives Laufen); Proben = Fuß-Tempo
-    pat_bs = f"{B}/BS_AshBogen_Patrouille"
+    pat_bs = f"{B}/BS_Ash_BowMocap_Patrol"
     if not eal.does_asset_exist(pat_bs):
-        eal.duplicate_asset(f"{B}/BS_AshBogen_St", pat_bs)
+        eal.duplicate_asset(f"{B}/BS_Ash_BowMocap_Stand", pat_bs)
     bs = unreal.load_asset(pat_bs)
     pat = {k: unreal.load_asset(f"{MH}/{n}_MH") for k, n in (("Idle", "Bow_Patrol_Act_Idle01"), ("Walk", "Bow_Patrol_Act_Walk"), ("Run", "Bow_Patrol_Run"))}
     for k in ("Walk", "Run"):
@@ -563,7 +569,7 @@ if PART == "mocap":
         werte = [round(sum(tempi[f"Bow_{haltung}_Run_{d}_MH"] for d in ds) / len(ds), 1) for ds in RICHTUNGEN]
         fcdo.set_editor_property(var, werte)
         out.append((var, werte))
-    sprint = round(fuss_tempo(unreal.load_asset(f"{MH}/Bow_Sprint_MH")), 1)
+    sprint = round(fuss_tempo(unreal.load_asset(f"{MH}/A_Ash_BowMocap_Sprint")), 1)
     fcdo.set_editor_property("AshBogenSprintTempo", sprint)
     fcdo.set_editor_property("AshBogenZielAnteil", ZIEL_ANTEIL)
     out.append(("Sprint", sprint))
@@ -902,16 +908,16 @@ if PART == "koecher":
     print(TAG, "koecher", out)
 
 if PART == "patrouille_abp":
-    # ABP_AshFigur: gesenkter Bogen-Mischraum (der BS_AshBogen_St-Knoten OHNE Zielversatz dahinter = AnimGraphNode_BlendSpacePlayer_4,
-    # ermittelt 17.10. über die Verdrahtung; _6 ist die Bein-Grundlage beim Zielen und bleibt) -> BS_AshBogen_Patrouille
+    # ABP_AshFigur: gesenkter Bogen-Mischraum (der BS_Ash_BowMocap_Stand-Knoten OHNE Zielversatz dahinter = AnimGraphNode_BlendSpacePlayer_4,
+    # ermittelt 17.10. über die Verdrahtung; _6 ist die Bein-Grundlage beim Zielen und bleibt) -> BS_Ash_BowMocap_Patrol
     abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
     unreal.SystemLibrary.collect_garbage()
-    pat = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/BS_AshBogen_Patrouille")
+    pat = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/BS_Ash_BowMocap_Patrol")
     knoten = {n.get_name(): n for n in unreal.ObjectIterator(unreal.AnimGraphNode_BlendSpacePlayer)
               if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()}
     bs_von = lambda n: n.get_editor_property("node").get_editor_property("blend_space")
     k = knoten.get("AnimGraphNode_BlendSpacePlayer_4")
-    if not k or bs_von(k).get_name() not in ("BS_AshBogen_St", "BS_AshBogen_Patrouille"):
+    if not k or bs_von(k).get_name() not in ("BS_Ash_BowMocap_Stand", "BS_Ash_BowMocap_Patrol"):
         fail(f"gesenkter Mischraum-Knoten nicht gefunden: {[(n, bs_von(x).get_name() if bs_von(x) else None) for n, x in knoten.items()]}")
     nd = k.get_editor_property("node")
     nd.set_editor_property("blend_space", pat)
@@ -922,7 +928,7 @@ if PART == "patrouille_abp":
 
 # S7even 17.10. nachmittags: Bogenarm beim Zielen zu gestreckt (Mocap 148–151°) -> Beugung im ABP_AshFigur (Teil 4 von add_bogen.mjs abp)
 ELLBOGEN_GRAD = 20.0                  # Beugung beim Zielen/Spannen in Grad (Stellknopf)
-ELLBOGEN_ACHSE = (0.0, 0.29, 0.96)    # Scharnier im Unterarm lowerarm_l (lokale Achse, gemessen 17.10. an Bow_St_Spannen_MH)
+ELLBOGEN_ACHSE = (0.0, 0.29, 0.96)    # Scharnier im Unterarm lowerarm_l (lokale Achse, gemessen 17.10. an A_Ash_BowMocap_Draw_ESRPG)
 
 if PART == "ellbogen_knoten":
     abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
@@ -1172,7 +1178,7 @@ def archer_name(haltung, gang, richtung):
     return f"Bow_InPlace_{gang}_{richtung}{'_Aim' if ziel else ''}_MH"
 
 
-ARCHER_STAND = {"St": "Bow_InPlace_Idle_01_MH", "StZiel": "Bow_InPlace_Idle_Aim_01_MH", "Cr": "Bow_InPlace_Crouch_Idle_MH", "CrZiel": "Bow_InPlace_Crouch_Aim_MH"}
+ARCHER_STAND = {"St": "A_Ash_BowMove_IP_Idle_01", "StZiel": "A_Ash_BowMove_IP_Idle_Aim_01", "Cr": "A_Ash_BowMove_IP_Crouch_Idle", "CrZiel": "A_Ash_BowMove_IP_Crouch_Aim"}
 ARCHER_LOOKSET = {"St": "Bow_Idle_LookAt", "StZiel": "Bow_Idle_Aim_LookAt", "Cr": "Bow_Crouch_Idle_LookAt", "CrZiel": "Bow_Crouch_Aim_LookAt"}
 
 if PART == "archer_misch":
@@ -1195,7 +1201,7 @@ if PART == "archer_misch":
     for h in ("St", "StZiel", "Cr", "CrZiel"):
         ziel = f"{B}/BS_AshArcher_{h}"
         if not eal.does_asset_exist(ziel):
-            eal.duplicate_asset(f"{B}/BS_AshBogen_St", ziel)
+            eal.duplicate_asset(f"{B}/BS_Ash_BowMocap_Stand", ziel)
         bs = unreal.load_asset(ziel)
         smp = []
         for x in (-180.0, -90.0, 0.0, 90.0, 180.0):
@@ -1261,7 +1267,7 @@ if PART == "archer_misch":
     dt = unreal.load_asset(DT_PLAYER)
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
     namen = [r[0] for r in rows]
-    an = "Bow_InPlace_Idle_02_MH"
+    an = "A_Ash_BowMove_IP_Idle_02"
     text = zeile_text(f"{ARCHER_MH}/{an}", an, "StateSlot", 0.25, 0.25, 1.0, 0.0)
     if "Ash_Bogen_Archer_Leerlauf" in namen:
         rows[namen.index("Ash_Bogen_Archer_Leerlauf")] = ["Ash_Bogen_Archer_Leerlauf", "(Montage=None)", text]
@@ -1534,15 +1540,15 @@ if PART == "archer_ausweichen":
 # Schwung nach vorn auf 0 setzen), danach Bow_Landing (32 cm Abfang-Schritt, Root Motion). Der Sprung selbst bleibt Mocap (Archer hat
 # keinen Absprung nach oben). SprungZeilen/LandeZeilen Platz 3 (SprungArt 3 = fallen, BgSprung).
 if PART == "archer_fallen":
-    quelle, ziel = f"{ARCHER_MH}/Bow_Falling_Loop_MH", f"{ARCHER_MH}/Bow_Falling_Loop_Ash_MH"
+    quelle, ziel = f"{ARCHER_MH}/A_Ash_BowMove_Falling_Loop", f"{ARCHER_MH}/A_Ash_BowMove_Falling_Loop_Edit"
     if not eal.does_asset_exist(ziel):
         eal.duplicate_asset(quelle, ziel)
     kopie = unreal.load_asset(ziel)
     kopie.set_editor_property("enable_root_motion", False)
     kopie.set_editor_property("force_root_lock", True)
     eal.save_loaded_asset(kopie, only_if_is_dirty=False)
-    zeilen = {"Ash_Bogen_Archer_Fallen": zeile_text(ziel, "Bow_Falling_Loop_Ash_MH", "DefaultSlot", 0.2, 0.15, 1.0, 0.0).replace("LoopCount=1,", "LoopCount=50,"),
-              "Ash_Bogen_Archer_Landung": zeile_text(f"{ARCHER_MH}/Bow_Landing_MH", "Bow_Landing_MH", "DefaultSlot", 0.08, 0.2, 1.0, 0.0)}
+    zeilen = {"Ash_Bogen_Archer_Fallen": zeile_text(ziel, "A_Ash_BowMove_Falling_Loop_Edit", "DefaultSlot", 0.2, 0.15, 1.0, 0.0).replace("LoopCount=1,", "LoopCount=50,"),
+              "Ash_Bogen_Archer_Landung": zeile_text(f"{ARCHER_MH}/A_Ash_BowMove_Landing", "A_Ash_BowMove_Landing", "DefaultSlot", 0.08, 0.2, 1.0, 0.0)}
     dt = unreal.load_asset(DT_PLAYER)
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
     namen = [r[0] for r in rows]
@@ -1614,7 +1620,7 @@ if PART == "archer_zielen":
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
     eal.save_loaded_asset(dt, only_if_is_dirty=False)
     # 3) Töne: Sehne beim Spannen, Schuss am Loslass-Moment (Hart mit Nachschwingen) – wie TOENE bei den Mocap-Animationen
-    toene = {"Bow_InPlace_Aim_Pull_MH": [(0.02, "String/SC_Bow_String_Start")]}
+    toene = {"A_Ash_BowMove_IP_Aim_Pull": [(0.02, "String/SC_Bow_String_Start")]}
     for n, t in los.items():
         toene[f"{n}_MH"] = [(t + 0.01, "Shoot/SC_Bow_Shoot")] + ([(t + 0.05, "Shoot/SC_Bow_Shoot_StringVibration")] if n.endswith("_02") else [])
     for anim, liste_ in toene.items():
@@ -1654,7 +1660,7 @@ if PART == "archer_tempo":
     fig.modify()
     eal.save_loaded_asset(fig, only_if_is_dirty=False)
     # Sprint-Animation schneller abspielen (sonst rutschen die Füße bei SprintSpeed)
-    sp = unreal.load_asset(f"{MH}/Bow_Sprint_MH")
+    sp = unreal.load_asset(f"{MH}/A_Ash_BowMocap_Sprint")
     rate = round(sprint / max(fuss_tempo(sp), 1.0), 3)
     abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
     getan = []
@@ -1663,7 +1669,7 @@ if PART == "archer_tempo":
             continue
         nd = k.get_editor_property("node")
         seq = nd.get_editor_property("sequence")
-        if seq and seq.get_name() == "Bow_Sprint_MH":
+        if seq and seq.get_name() == "A_Ash_BowMocap_Sprint":
             nd.set_editor_property("play_rate", rate)
             k.set_editor_property("node", nd)
             getan.append(k.get_name())
@@ -1684,7 +1690,7 @@ if PART == "archer_weichen":
                 continue
             nd = k.get_editor_property("node")
             a_ = nd.get_editor_property(feld)
-            if a_ and (a_.get_name().startswith("BS_AshArcher_") or a_.get_name() == "Bow_Sprint_MH"):
+            if a_ and (a_.get_name().startswith("BS_AshArcher_") or a_.get_name() == "A_Ash_BowMocap_Sprint"):
                 nd.set_editor_property("group_name", TAKT_GRUPPE)
                 nd.set_editor_property("method", unreal.AnimSyncMethod.SYNC_GROUP)
                 nd.set_editor_property("group_role", unreal.AnimGroupRole.CAN_BE_LEADER)
@@ -1699,16 +1705,16 @@ if PART == "archer_abp":
     abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
     unreal.SystemLibrary.collect_garbage()
     B = "/Game/Ash/Characters/Animations/Bewegung"
-    tausch = {"BS_AshBogen_Patrouille": "BS_AshArcher_St", "BS_AshBogen_St": "BS_AshArcher_StZiel", "AO_AshBogen_St": "AO_AshArcher_StZiel",
-              "AO_AshBogen_Cr": "AO_AshArcher_CrZiel"}
+    tausch = {"BS_Ash_BowMocap_Patrol": "BS_Ash_BowMove_Stand", "BS_Ash_BowMocap_Stand": "BS_Ash_BowMove_Stand_Aim", "AO_Ash_BowMocap_Stand": "AO_Ash_BowMove_Stand_Aim",
+              "AO_Ash_BowMocap_Crouch": "AO_Ash_BowMove_Crouch_Aim"}
     knoten = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_BlendSpacePlayer) if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()]
-    # Aufgabe 3: beide geduckten Knoten spielen BS_AshBogen_Cr – getrennt nach Knoten (Weiche AshIsCrouching ohne Zielen: _3, mit Zielen: _5)
-    geduckt = {"AnimGraphNode_BlendSpacePlayer_3": "BS_AshArcher_Cr", "AnimGraphNode_BlendSpacePlayer_5": "BS_AshArcher_CrZiel"}
+    # Aufgabe 3: beide geduckten Knoten spielen BS_Ash_BowMocap_Crouch – getrennt nach Knoten (Weiche AshIsCrouching ohne Zielen: _3, mit Zielen: _5)
+    geduckt = {"AnimGraphNode_BlendSpacePlayer_3": "BS_Ash_BowMove_Crouch", "AnimGraphNode_BlendSpacePlayer_5": "BS_Ash_BowMove_Crouch_Aim"}
     getan = []
     for k in knoten:
         nd = k.get_editor_property("node")
         bs = nd.get_editor_property("blend_space")
-        if bs and bs.get_name() == "BS_AshBogen_Cr" and k.get_name() in geduckt:
+        if bs and bs.get_name() == "BS_Ash_BowMocap_Crouch" and k.get_name() in geduckt:
             neu_bs = unreal.load_asset(f"{B}/{geduckt[k.get_name()]}")
             nd.set_editor_property("blend_space", neu_bs)
             k.set_editor_property("node", nd)
@@ -1782,7 +1788,7 @@ if PART == "werte":
     cdo.set_editor_property("PfeilArten", PFEILARTEN)
     # 19.10. abends: seit Essential (essential_werte) zeigen SpannZeile/SchussZeile* auf Ash_Bogen_Ess_*; die Archer-Zeilen hier nur noch,
     # solange die Ess-Zeilen fehlen. (Ein „werte“-Lauf hatte SpannZeile/SchussZeileSt auf Archer zurückgesetzt – zwei Spann-Animationen
-    # hintereinander, S7even 19.10. abends; gefunden über check_bogen.py spann_zuck: Montage zeigte Bow_St_Spannen_Ash_MH.)
+    # hintereinander, S7even 19.10. abends; gefunden über check_bogen.py spann_zuck: Montage zeigte A_Ash_BowMocap_Draw.)
     if "Ash_Bogen_Ess_Spannen_St" not in [str(n) for n in unreal.DataTableFunctionLibrary.get_data_table_row_names(dt)]:
         cdo.set_editor_property("SpannZeile", unreal.DataTableRowHandle(data_table=dt, row_name=SPANN_ZEILE))
         cdo.set_editor_property("SchussZeileSt", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_ST))
@@ -1955,13 +1961,13 @@ if PART == "essential_pruefen":
 # Zielversatz-Posen: nicht-additive Kopien -> additiv (Drehung im Modellraum) gegen Bild 0 der jeweiligen Schleife; Winkel der Proben werden
 # aus der Zielrichtung (Hand links - Hand rechts) der Posen gemessen, nicht geraten.
 EB_LOOK = {"FC": (0, 0), "FU": (0, 1), "FD": (0, -1), "LC": (-1, 0), "LU": (-1, 1), "LD": (-1, -1), "RC": (1, 0), "RU": (1, 1), "RD": (1, -1)}
-EB_SETS = {"Aim_St": ("Aim", "", "UE5_Aim_A_Loop_Seq_MH"), "Draw_St": ("Draw", "", "UE5_Draw_A_Loop_Seq_MH"),
-           "Aim_Cr": ("Aim", "Crouch_", "UE5_Aim_Crouch_A_Loop_Seq_MH"), "Draw_Cr": ("Draw", "Crouch_", "UE5_Draw_Crouch_A_Loop_Seq_MH")}
+EB_SETS = {"Aim_St": ("Aim", "", "A_Ash_Bow_Aim_Loop"), "Draw_St": ("Draw", "", "A_Ash_Bow_Draw_Loop"),
+           "Aim_Cr": ("Aim", "Crouch_", "A_Ash_Bow_Aim_Loop_Crouch"), "Draw_Cr": ("Draw", "Crouch_", "A_Ash_Bow_Draw_Loop_Crouch")}
 EB_SCHUSS_EIN, EB_LOOP = 0.12, 100   # Einblenden des Schusses wie Archer; Schleifen-Zeilen laufen 100 Runden (2 s × 100 > jede Haltezeit)
 
 
 def eb_pose(name):
-    return unreal.load_asset(f"{EB_MH}/{name}")
+    return unreal.load_asset(f"{EB_MH}/{neu(name)}")
 
 
 def eb_richtung(seq, t=0.0):
@@ -2053,8 +2059,8 @@ if PART == "essential_zeilen":
     for s in ("", "Crouch_"):
         toene[f"UE5_Draw_{s}A_Begin_Seq_MH"] = [(0.02, "String/SC_Bow_String_Start")]
         toene[f"UE5_Release_{s}A_Seq_MH"] = [(0.10, "Shoot/SC_Bow_Shoot"), (0.14, "Shoot/SC_Bow_Shoot_StringVibration")]
-    toene["UE5_Draw_C_Begin_Seq_MH"] = [(0.02, "String/SC_Bow_String_Start")]
-    toene["UE5_Release_C_Seq_MH"] = [(0.10, "Shoot/SC_Bow_Shoot"), (0.14, "Shoot/SC_Bow_Shoot_StringVibration")]
+    toene["A_Ash_Bow_HipDraw_Begin"] = [(0.02, "String/SC_Bow_String_Start")]
+    toene["A_Ash_Bow_HipShoot"] = [(0.10, "Shoot/SC_Bow_Shoot"), (0.14, "Shoot/SC_Bow_Shoot_StringVibration")]
     for anim, liste_ in toene.items():
         sq = eb_pose(anim)
         if "AshTon" in [str(t) for t in AL.get_animation_notify_track_names(sq)]:
@@ -2088,7 +2094,7 @@ if PART == "essential_werte":
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
     eal.save_loaded_asset(dt, only_if_is_dirty=False)
     # Spann-Clip (0,5 s) auf die Spannzeit 1,0 s (SpannClip) dehnen: rate_scale 0,5 am Clip (gilt auch in dynamischen Montagen)
-    for n in ("UE5_Draw_A_Begin_Seq_MH", "UE5_Draw_Crouch_A_Begin_Seq_MH"):
+    for n in ("A_Ash_Bow_Draw_Begin", "A_Ash_Bow_Draw_Begin_Crouch"):
         sq = unreal.load_asset(f"{EB_MH}/{n}")
         sq.set_editor_property("rate_scale", 0.5)
         sq.modify()
@@ -2130,7 +2136,7 @@ if PART == "essential_werte":
 
 # ---- Schuss-Kombo-Töne (S7even 19.10.: „Rückmeldung wie im Paket“): Sehne + Schuss + Nachschwingen an der Paket-Marke der Kombo-Clips
 if PART == "essential_toene_kombo":
-    for n, t in (("UE5_Attack_10_Seq_MH", 0.34), ("UE5_Attack_13_Seq_MH", 0.16), ("UE5_Attack_14_Seq_MH", 0.15)):
+    for n, t in (("A_Ash_Bow_Combo_1", 0.34), ("A_Ash_Bow_Combo_2", 0.16), ("A_Ash_Bow_Combo_3", 0.15)):
         sq = unreal.load_asset(f"{EB_MH}/{n}")
         if "AshTon" in [str(x) for x in AL.get_animation_notify_track_names(sq)]:
             AL.remove_animation_notify_events_by_track(sq, "AshTon")

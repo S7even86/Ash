@@ -855,7 +855,7 @@ if (STEPS.includes("zielwechsel")) {
   (bind cur (Animation|Montage|GetCurrentActiveMontage :self ai))
   (bind fremd (and (Utilities|IsValidClass (Utilities|GetClass cur)) (Utilities|Operators|NotEqual(!=) cur ${V("LetzteMontage")})))
   ; Prüfer 18.10.: nur ohne Laufeingabe – die Stand-Animationen sprangen im Laufen über die schwingenden Arme (Hand bis 47 cm); beim Laufen
-  ; wechselt die Mischung der Lauf-Sätze (BS_AshArcher_St <-> StZiel) allein
+  ; wechselt die Mischung der Lauf-Sätze (BS_Ash_BowMove_Stand <-> StZiel) allein
   ; „Stand“ = keine Laufeingabe (auch beim Abbremsen und im Stopp-Schritt – dort passt das Heben über die Beine)
   (bind steht (< (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self (Class|Character|GetCharacterMovement :self ${FIG}))) 1.0))
   (if (and (and (and (>= z 1) (<= z 2)) (not fremd)) steht)
@@ -1275,7 +1275,7 @@ if (STEPS.includes("biegen")) {
 const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
 if (STEPS.includes("abp")) {
   // Task 4: ABP_AshFigur – gesenkt Beine umschaltbar (AshBogenBeine 0 Bogen-Satz, 1 normale Bewegung AshHauptZustand, 2 Kampfhaltungs-
-  // Beine BS_AshFaust_Kampf; zwei Bool-Weichen, „Blend Poses by int“ hat per Werkzeug nur 2 Eingänge), geduckt zielen mit AO_AshBogen_Cr,
+  // Beine BS_Ash_Fist_Combat; zwei Bool-Weichen, „Blend Poses by int“ hat per Werkzeug nur 2 Eingänge), geduckt zielen mit AO_Ash_BowMocap_Crouch,
   // geduckt sprinten ohne Bow_Sprint. Wiederholbar (fertige Teile werden erkannt).
   const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
   const graph = { refPath: `${A}:AnimGraph` };
@@ -1294,16 +1294,16 @@ if (STEPS.includes("abp")) {
     for (const c of bi.input_pins[k].connected_pins ?? []) await call("break_pins", { output_pin: c, input_pin: pin(b, "in", k) });
   };
   const getter = async (v, x, y) => mk(`Variables|Default|Get${v}`, x, y);
-  // 1) S7even 17.10.: gesenkter Bogen voll aus dem Mocap-Paket – Mischraum BS_AshBogen_St/Cr als ganzer Körper; die Ebenen-Mischung mit
+  // 1) S7even 17.10.: gesenkter Bogen voll aus dem Mocap-Paket – Mischraum BS_Ash_BowMocap_Stand/Cr als ganzer Körper; die Ebenen-Mischung mit
   // dem Oberkörper Bow_Patrol_Act_Idle01 und die Bein-Weichen (AshBogenBeine: Kampfhaltungs-/normale Beine) fallen weg
-  const act = (await call("find_nodes", { graph, title: "Bow_Patrol_Act_Idle01_MH" }))[0];
+  const act = (await call("find_nodes", { graph, title: "A_Ash_BowMocap_Patrol_Idle" }))[0];
   if (!act) console.log("ASH-BG abp: Mocap ohne Mischung schon da");
   else {
     const lbb = (await info(act)).output_pins[0].connected_pins[0].node;
     const li = await info(lbb);
     const w1 = li.input_pins.find(p => p.name === "BasePose").connected_pins[0].node;
     const wi = await info(w1);
-    const alt = wi.input_pins.find(p => p.name === "BlendPose_1").connected_pins[0].node;   // Weiche BS_AshBogen_Cr/St
+    const alt = wi.input_pins.find(p => p.name === "BlendPose_1").connected_pins[0].node;   // Weiche BS_Ash_BowMocap_Crouch/St
     const ziel = li.output_pins[0].connected_pins[0];
     await call("break_pins", { output_pin: pin(lbb, "out", 0), input_pin: ziel });
     await call("connect_pins", { output_pin: pin(alt, "out", 0), input_pin: ziel });
@@ -1320,16 +1320,16 @@ if (STEPS.includes("abp")) {
     for (const r of weg) await call("delete_node", { node: { refPath: r } });
     console.log(`ASH-BG abp: Mocap ohne Mischung eingebaut (${weg.size} Knoten entfernt)`);
   }
-  // 2) geduckt zielen mit AO_AshBogen_Cr
-  // schon da = geduckter Zielversatz hängt (seit 18.10. nach Knoten-Tausch AO_AshArcher_CrZiel)
+  // 2) geduckt zielen mit AO_Ash_BowMocap_Crouch
+  // schon da = geduckter Zielversatz hängt (seit 18.10. nach Knoten-Tausch AO_Ash_BowMove_Crouch_Aim)
   const crDa = async t => (await call("find_nodes", { graph, title: t })).some(n => /BlendSpacePlayer/.test(n.refPath));
-  if (await crDa("AO_AshBogen_Cr") || await crDa("AO_AshArcher_CrZiel")) console.log("ASH-BG abp: AO geduckt schon da");   // AO_AshBogen_Cr hing bisher nirgends
+  if (await crDa("AO_Ash_BowMocap_Crouch") || await crDa("AO_Ash_BowMove_Crouch_Aim")) console.log("ASH-BG abp: AO geduckt schon da");   // AO_Ash_BowMocap_Crouch hing bisher nirgends
   else {
-    const ao = (await call("find_nodes", { graph, title: "AO_AshBogen_St" })).find(n => /BlendSpacePlayer/.test(n.refPath));
+    const ao = (await call("find_nodes", { graph, title: "AO_Ash_BowMocap_Stand" })).find(n => /BlendSpacePlayer/.test(n.refPath));
     const add = (await info(ao)).output_pins[0].connected_pins[0].node;
     await trenne(add, "Additive");
     const w3 = await mk("Animation|Blends|BlendPosesbybool", -2900, -3300);
-    const aoc = await mk("Animation|BlendSpaces|BlendspacePlayer'AO_AshBogen_Cr'", -3200, -3250);
+    const aoc = await mk("Animation|BlendSpaces|BlendspacePlayer'AO_Ash_BowMocap_Crouch'", -3200, -3250);
     await verbinde(await getter("AshBogenYaw", -3500, -3270), null, aoc, "X");
     await verbinde(await getter("AshBogenPitch", -3500, -3210), null, aoc, "Y");
     await verbinde(aoc, null, w3, "BlendPose_0");
@@ -1358,8 +1358,8 @@ if (STEPS.includes("abp")) {
     await verbinde(await getter("AshEllbogenAlpha", 400, 860), null, mb, "Alpha");
     console.log("ASH-BG abp: Ellbogen eingebaut");
   }
-  // 5) Archer 18.10.: Blickrichtung auch ohne Zielen – Zielversatz AO_AshArcher_St (LookAt-Posen) additiv über dem gesenkten Mischraum
-  // BS_AshArcher_St (Knoten-Tausch: bogen_setup.py archer_abp)
+  // 5) Archer 18.10.: Blickrichtung auch ohne Zielen – Zielversatz AO_Ash_BowMove_Stand (LookAt-Posen) additiv über dem gesenkten Mischraum
+  // BS_Ash_BowMove_Stand (Knoten-Tausch: bogen_setup.py archer_abp)
   {
     const genau = async (titel) => {
       const out = [];
@@ -1371,7 +1371,7 @@ if (STEPS.includes("abp")) {
       }
       return out;
     };
-    // Aufgabe 3: geduckt ebenso (AO_AshArcher_Cr über BS_AshArcher_Cr)
+    // Aufgabe 3: geduckt ebenso (AO_Ash_BowMove_Crouch über BS_Ash_BowMove_Crouch)
     for (const [h, y] of [["St", -1900], ["Cr", -2300]]) {
       if ((await genau(`AO_AshArcher_${h}`)).length) { console.log(`ASH-BG abp: Archer-Blickrichtung ohne Zielen ${h} schon da`); continue; }
       const bsK = (await genau(`BS_AshArcher_${h}`))[0];
@@ -1794,7 +1794,7 @@ if (STEPS.includes("essential")) {
 }
 
 if (STEPS.includes("essential_abp")) {
-  // Zielversatz beim Zielen/Spannen: statt AO_AshArcher_StZiel/CrZiel je eine Bool-Weiche AshBogenGespannt -> AO_AshEssential_Draw_<h> / Aim_<h>
+  // Zielversatz beim Zielen/Spannen: statt AO_Ash_BowMove_Stand_Aim/CrZiel je eine Bool-Weiche AshBogenGespannt -> AO_AshEssential_Draw_<h> / Aim_<h>
   const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
   const graph = { refPath: `${A}:AnimGraph` };
   const mk = async (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });

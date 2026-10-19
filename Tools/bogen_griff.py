@@ -267,7 +267,7 @@ if PART == "englisch":
 #   Nachbearbeitung an den Skelett-Bögen, damit sie auch in der Animations-Vorschau läuft (Bogen per „Add Preview Asset“ am Sockel)
 SEHNE, SEHNE_RUHE = "AshString_R", "StringRest"   # 18.10. abends englisch (vorher AshSehne_R / SehneRuhe)
 SK_BOEGEN = ("/Game/Ash/Items/HunterBow/SK_AshBow_Hunter", "/Game/Ash/Items/SK_AshBow_Wood", "/Game/Ash/Items/LegendBow/SK_AshBow_Legend")
-SPANN_ANIM, SPANN_VOLL = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer/Bow_InPlace_Aim_Pull_MH", 1.45
+SPANN_ANIM, SPANN_VOLL = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer/A_Ash_BowMove_IP_Aim_Pull", 1.45
 BIEGEN = "/Game/Ash/Items/ABP_AshBogenBiegen"
 if PART == "sehne":
     AL = unreal.AnimationLibrary
@@ -327,8 +327,8 @@ if PART == "sehne":
 # Wechsel-Moment beim Ziehen/Wegstecken (S7even 18.10.: „bei der Equip- und Unequip-Anim das mit sichtbar und ausgeblendet vorsehen“):
 # eine Marke je Animation auf eigener Spur (der Spur-Name sagt, was passiert), im Animations-Editor sichtbar und verschiebbar.
 # Erster Lauf: Marken an den heutigen Griff-Moment (AC_AshHolster → ZiehGriff, Plätze 8–11). Danach: Marken-Zeiten → ZiehGriff.
-WECHSEL = (("/Game/Ash/Characters/Animations/Bewegung/MH/Archer/Bow_InPlace_Equip_Quick_MH", "Bogen_Ruecken_aus_Hand_an", (8, 10)),
-           ("/Game/Ash/Characters/Animations/Bewegung/MH/Archer/Bow_InPlace_Unequip_Quick_MH", "Bogen_Hand_aus_Ruecken_an", (9, 11)))
+WECHSEL = (("/Game/Ash/Characters/Animations/Bewegung/MH/Archer/A_Ash_BowMove_IP_Equip_Quick", "Bogen_Ruecken_aus_Hand_an", (8, 10)),
+           ("/Game/Ash/Characters/Animations/Bewegung/MH/Archer/A_Ash_BowMove_IP_Unequip_Quick", "Bogen_Hand_aus_Ruecken_an", (9, 11)))
 if PART == "wechsel":
     AL = unreal.AnimationLibrary
     hbp = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")

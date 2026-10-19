@@ -14,7 +14,7 @@ if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor
     raise RuntimeError(f"{TAG}: Play läuft – erst beenden")
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 ZIEL = "/Game/Ash/Characters/Animations/Werkzeug"
-KOPIEN = ["AS_BH_Skinning_Seq_Haeuten_MH", "AS_BH_Crouch_Skinning_Seq_Haeuten_MH"]
+KOPIEN = ["A_Ash_Tool_Skinning", "A_Ash_Tool_Skinning_Crouch"]
 SCHNITT = "/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Attacking/Impacts/WoodToFlesh/SC_Impact_Flesh"
 BLUT = "/Game/Vendor/Realistic_Starter_VFX_Pack_Vol2/Particles/Blood/P_Blood_Splat_Cone"
 SCHNITTE, SCHNITT_LAUT, BLUT_GROESSE = 4, 0.3, 0.25   # Töne je Häuten (gleichmäßig verteilt), Lautstärke, Blut-Maßstab (S7even: „etwas Blut“)

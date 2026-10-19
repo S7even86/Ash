@@ -19,6 +19,12 @@ ZIEL = "/Game/Ash/Characters/Animations/Kampf/Faust"
 RTG = "/Game/Ash/Characters/Animations/Kampf/RTG_AshAuto_Fight_To_MH"
 IK_MH = "/Game/Ash/Characters/Animations/GASP/IK_AshAuto_MH"   # automatischer MH-Rig aus der Grundbewegung
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
+
+# Namensordnung 20.10. (Tools/anim_ordnung.py): alte Clip-Namen -> neue (A_Ash_…); Skripte bauen Namen noch aus den Quellnamen, darum nachschlagen
+import json as _json
+_NAMEN = _json.load(open("G:/Game/Tools/anim_namen.json", encoding="utf-8"))
+def neu(name):
+    return _NAMEN.get(name, name)
 SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3"]   # S1..S3 = Schuss-Kombo (Essential Attack_10/13/14, Linksklick ohne Zielen, 19.10.)   # B1..B5 = Bogen-Schlag (Bogen-Kapitel Task 7, 17.10.: Rollen 11..15, Linksklick ohne Zielen)
 SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeile, Root Lock
 SCHLAG_RATE_BOGEN = 1.3   # Bogen-Kapitel 17.10.: Mocap-Bogen-Schläge sind 1,7–2,3 s lang (mit Ausklang) -> schneller, sonst wirkt die Kombo träge
@@ -50,8 +56,8 @@ def mh(pfad):
     # Bogen-Schläge (Rollen B1..B5) liegen bei den Bogen-Kopien (Bogen-Kapitel, bogen_setup.py umrechnen2)
     # Essential Bow (19.10., Aufgabe 7): Bogen-Schläge aus dem Paket liegen unter MH/EssentialBow
     if n.startswith("UE5_"):
-        return f"/Game/Ash/Characters/Animations/Bewegung/MH/EssentialBow/{n}_MH"
-    return f"/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/{n}_MH" if n.startswith("Bow_") else f"{ZIEL}/{n}_MH"
+        return f"/Game/Ash/Characters/Animations/Bewegung/MH/EssentialBow/{neu(n + '_MH')}"
+    return f"/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/{neu(n + '_MH')}" if n.startswith("Bow_") else f"{ZIEL}/{neu(n + '_MH')}"
 
 
 def rate(rolle):
@@ -470,7 +476,7 @@ if PART == "speichern":
 
 
 # ---- Ganzkörper-Kampfhaltung (S7even 14.10.: „beim Kampf die ganzen Animationen, Oberkörper und Beine“): Kampf-Gehen/-Laufen in
-# 8 Richtungen aus dem Fight Animations Pack -> BS_AshFaust_Kampf (Richtung -180..180, Tempo 0..600; Stand = A_Idle_Active)
+# 8 Richtungen aus dem Fight Animations Pack -> BS_Ash_Fist_Combat (Richtung -180..180, Tempo 0..600; Stand = A_Idle_Active)
 RICHTUNG = {"F": "F", "FL": "F_L", "FR": "F_R", "L": "L", "R": "R", "BL": "B_L", "BR": "B_R", "B": "B"}
 BEW_QUELLE = {"Gehen": V + "/Animations/Base/Walk/A_Move_", "Laufen": V + "/Animations/Base/Run/A_Run_"}
 BEW_TEMPO = {"Gehen": 206.0, "Laufen": 515.0}   # Spiel-Tempo (Geh-Taste Y / Joggen) – Proben laufen mit rate = Spiel-Tempo / Animations-Tempo
@@ -510,7 +516,7 @@ if PART == "bewegung_umrechnen":
             out.append((g, d, round(v), round(w)))
     print(TAG, "bewegung_umrechnen (Gang, Richtung, cm/s, Grad)", out)
 
-BS_KAMPF = f"{ZIEL}/BS_AshFaust_Kampf"
+BS_KAMPF = f"{ZIEL}/BS_Ash_Fist_Combat"
 BS_WINKEL = {"F": 0.0, "FL": -45.0, "FR": 45.0, "L": -90.0, "R": 90.0, "BL": -135.0, "BR": 135.0, "B": 180.0}   # wie CalculateDirection: rechts +
 
 if PART == "bewegung_bs":
@@ -537,7 +543,7 @@ if PART == "bewegung_bs":
         ps[i].set_editor_property("grid_num", g)
     bs.set_editor_property("blend_parameters", ps)
     # Stand: aufrechte Fassung (idle_aufrecht, S7even 14.10.), sonst das Original
-    idle = unreal.load_asset(f"{ZIEL}/A_Idle_Active_Aufrecht_MH") or unreal.load_asset(mh(A["Haltung"]))
+    idle = unreal.load_asset(f"{ZIEL}/A_Ash_Fist_Idle_Upright") or unreal.load_asset(mh(A["Haltung"]))
     smp = [probe(idle, x, 0.0) for x in (-180.0, -90.0, 0.0, 90.0, 180.0)]
     raten = []
     for g in BEW_QUELLE:
@@ -590,9 +596,9 @@ if PART == "drehen_umrechnen":
                     "Weg", round(wurzel_weg(s_)[0] * s_.get_play_length())))
     print(TAG, "drehen_umrechnen (Name, Länge, Gier MH, Gier Quelle, Wurzelweg cm)", out)
 
-# ---- Kampf-Stand aufrechter (S7even 14.10.: „kannst du ihn etwas aufrechter machen?“): Kopie A_Idle_Active_Aufrecht_MH, Wirbelsäule ab
+# ---- Kampf-Stand aufrechter (S7even 14.10.: „kannst du ihn etwas aufrechter machen?“): Kopie A_Ash_Fist_Idle_Upright, Wirbelsäule ab
 # spine_01 um GRAD nach hinten (über alle Bilder gleich), Hals gleicht 80 % aus (Blick bleibt vorn). Immer vom Original gerechnet.
-IDLE_AUFRECHT = f"{ZIEL}/A_Idle_Active_Aufrecht_MH"
+IDLE_AUFRECHT = f"{ZIEL}/A_Ash_Fist_Idle_Upright"
 
 
 def kette_rot(seq, bone, f):

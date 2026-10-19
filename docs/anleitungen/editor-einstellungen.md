@@ -868,7 +868,7 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   Fackel. Zweihändig: Speer, Zweihänder, Stangenwaffe. Alles andere: Beine aus dem Paket, Arme wie bei ESRPG. Ändern am besten per
   Werkzeug (`Tools/bewegung_abp.mjs haltung`, Listen `ONE`/`TWO`).
 - **Animationen tauschen:** die Blend Spaces in `/Game/Ash/Characters/Animations/Bewegung/MH` (Gehen, Joggen, Rennen) und
-  `Bewegung/BS_AshDucken_BH/1H/2H` (Ducken) öffnen und Animationen hineinziehen. Achsen: Richtung −180…180 Grad, Tempo 0…800.
+  `Bewegung/BS_Ash_Base_Crouch_BH/1H/2H` (Ducken) öffnen und Animationen hineinziehen. Achsen: Richtung −180…180 Grad, Tempo 0…800.
 - **Füße zu hoch oder zu tief:** Stellknopf `Tools/bewegung_setup.py koerperhoehe <z>` (Körper-Mesh, Standard −97).
 - **Angriffe, Treffer-Reaktion, Rolle, Tod tauschen:** nicht von Hand in der Tabelle, sondern in `Tools/bewegung_setup.py`, Liste
   `AKTIONEN` (Zeile → Animation in `Bewegung/MH`, Kanal: `StateSlot` = ganzer Körper, `UpperBody` = Oberkörper, `DefaultSlot` = Rolle).
@@ -1153,19 +1153,19 @@ Ordner im Content Browser: **`/Game/Ash/Characters/Animations/Kampf/Faust`**. Di
 
 | Schlag | Datei | Länge | Treffer (Schadens-Marker) | Rolle bricht ab ab |
 |---|---|---|---|---|
-| L1 | `A_JabHead_L_M_MH` | 0,73 s | 0,33 s | 0,44 s |
-| L2 | `A_PunchHead_R_M_MH` | 0,73 s | 0,33 s | 0,44 s |
-| L3 | `A_HookHead_L_M_MH` | 0,73 s | 0,33 s | 0,44 s |
-| L4 | `A_UppercutHead_R_IP_MH` | 0,67 s | 0,29 s | 0,40 s |
-| H0 | `A_FrontKick_Havy_MH` | 1,00 s | 0,34 s | 0,60 s |
-| H1 | `A_MiddleKick_R_MH` | 0,77 s | 0,21 s | 0,46 s |
-| H2 | `A_HightKick_L_MH` | 0,77 s | 0,25 s | 0,46 s |
-| H3 | `A_SideKick_Havy_MH` | 1,00 s | 0,38 s | 0,60 s |
-| Lauf | `A_SuperMan_Punch_R_MH` | 0,90 s | 0,38 s | 0,54 s |
-| Konter | `A_UppercutHead_L_IP_MH` | 0,67 s | 0,26 s | 0,40 s |
-| Block (Schleife) | `A_Block_Idle_MH` | – | – | – |
-| Block-Treffer | `A_BlockHit_F_IP_MH` | – | – | – |
-| Kampfhaltung (Schleife) | `A_Idle_Active_MH` | – | – | – |
+| L1 | `A_Ash_Fist_Light_1` | 0,73 s | 0,33 s | 0,44 s |
+| L2 | `A_Ash_Fist_Light_2` | 0,73 s | 0,33 s | 0,44 s |
+| L3 | `A_Ash_Fist_Light_3` | 0,73 s | 0,33 s | 0,44 s |
+| L4 | `A_Ash_Fist_Light_4` | 0,67 s | 0,29 s | 0,40 s |
+| H0 | `A_Ash_Fist_Heavy_0` | 1,00 s | 0,34 s | 0,60 s |
+| H1 | `A_Ash_Fist_Heavy_1` | 0,77 s | 0,21 s | 0,46 s |
+| H2 | `A_Ash_Fist_Heavy_2` | 0,77 s | 0,25 s | 0,46 s |
+| H3 | `A_Ash_Fist_Heavy_3` | 1,00 s | 0,38 s | 0,60 s |
+| Lauf | `A_Ash_Fist_Run` | 0,90 s | 0,38 s | 0,54 s |
+| Konter | `A_Ash_Fist_Counter` | 0,67 s | 0,26 s | 0,40 s |
+| Block (Schleife) | `A_Ash_Fist_Block_Idle` | – | – | – |
+| Block-Treffer | `A_Ash_Fist_BlockHit` | – | – | – |
+| Kampfhaltung (Schleife) | `A_Ash_Fist_Idle` | – | – | – |
 
 Die Zeiten oben sind **Animations-Zeit**. Im Spiel laufen alle Schläge mit 80 % Tempo (S7even 14.10., `SCHLAG_RATE`): echte Zeit =
 Wert ÷ 0,8 – z. B. L1 trifft nach 0,41 s, Rolle bricht ab 0,55 s ab (Review 15.10.).
@@ -1217,7 +1217,7 @@ Was du dabei wissen musst:
 | `Zeilen` | Welche Zeile in `DT_AshAnimations_Player` der Schlag spielt | `Faust_L1` … `Faust_Konter` |
 | `SprintTempo` | Ab diesem Tempo (cm/s) wird Linksklick zum Lauf-Schlag. Joggen ist höchstens 515, Sprint 721. | 560 |
 | `KonterDauer` | So lange (Sekunden) nach einer Parade ist der nächste Linksklick ein Konter. | 1,0 |
-| `BlockAnim` | Oberkörper-Schleife beim Faust-Block | `A_Block_Idle_MH` |
+| `BlockAnim` | Oberkörper-Schleife beim Faust-Block | `A_Ash_Fist_Block_Idle` |
 | `ObenTempo` | Ab diesem Tempo (cm/s) schlagen L1–L4 und der Konter nur mit dem Oberkörper, die Beine laufen weiter (Zeilen `Faust_…_Oben`). Darunter voller Schlag mit kurzem Schritt. | 150 |
 | `ZeilenOben` | Welche Zeile ein Schlag im Laufen spielt (Tritte und Lauf-Schlag nutzen dieselbe Zeile wie im Stand) | `Faust_L1_Oben` … |
 
@@ -1257,8 +1257,8 @@ Claude Bescheid sagen.
 | Ausdauer-Kosten pro abgefangenem Treffer | dort `BlockStaminaCost` | 10 |
 | Wie lange der Angreifer nach einer Parade taumelt | dort `StaggerSeconds` | 1,5 s |
 | Konter-Fenster | `AC_AshKampf` → `KonterDauer` (43.3) | 1,0 s |
-| Block-Haltung (Oberkörper-Schleife) | `AC_AshKampf` → `BlockAnim` | `A_Block_Idle_MH` |
-| Reaktion, wenn ein Block getroffen wird | Zeile `Faust_BlockTreffer` in `DT_AshAnimations_Player` | `A_BlockHit_F_IP_MH` |
+| Block-Haltung (Oberkörper-Schleife) | `AC_AshKampf` → `BlockAnim` | `A_Ash_Fist_Block_Idle` |
+| Reaktion, wenn ein Block getroffen wird | Zeile `Faust_BlockTreffer` in `DT_AshAnimations_Player` | `A_Ash_Fist_BlockHit` |
 
 Gut zu wissen:
 - Blocken ohne Waffe sperrt die normalen Schläge. Nur der Konter nach einer Parade geht aus dem Block heraus.
@@ -1296,7 +1296,7 @@ Ohne das Häkchen geht Blocken als Gastgeber trotzdem; nur ein Mitspieler im Koo
 | Was | Wo | Startwert |
 |---|---|---|
 | Wie lange die Haltung nach dem letzten Schlag/Block bleibt | `AC_AshKampf` → Class Defaults → **Ash \| Kampf** → `HaltungDauer` | 8 s |
-| Kampf-Bewegungssatz (Stand, Gehen, Laufen in 8 Richtungen) | `/Game/Ash/Characters/Animations/Kampf/Faust/BS_AshFaust_Kampf` (doppelklicken: Proben sehen, Animation tauschen) | Fight-Pack `A_Move_*`, `A_Run_*` |
+| Kampf-Bewegungssatz (Stand, Gehen, Laufen in 8 Richtungen) | `/Game/Ash/Characters/Animations/Kampf/Faust/BS_Ash_Fist_Combat` (doppelklicken: Proben sehen, Animation tauschen) | Fight-Pack `A_Move_*`, `A_Run_*` |
 | Schaltet die Haltung im Animations-Blueprint | `ABP_AshFigur` → Funktion `AshKampfUpdate` (Variable `AshFaustHaltung`) | – |
 | Ab wie viel Grad Kamera-Abstand ein Dreh-Schritt kommt | `AC_AshKampf` → **Ash \| Kampf** → `DrehAb` | 60° |
 | Dreh-Schritte (Animation, Ein-/Ausblenden) | Zeilen `Faust_Drehen_L45`, `_R45`, `_L90`, `_R90`, `_180` in `DT_AshAnimations_Player` | sofort ein, 0,1 s aus |
@@ -1306,15 +1306,15 @@ Die Proben im Bewegungssatz laufen bei Tempo 206 (Gehen) und 515 (Joggen), passe
 
 ### 43.8 Kampf-Stand-Animation (Idle in der Kampfhaltung) anpassen
 
-Die Stand-Animation der Kampfhaltung ist **`A_Idle_Active_Aufrecht_MH`** (Ordner `/Game/Ash/Characters/Animations/Kampf/Faust`): eine Kopie
-von `A_Idle_Active_MH` mit 10° aufrechterem Rücken (S7even 14.10., Rate 0,8 aus dem Original übernommen). Neu rechnen mit anderem
+Die Stand-Animation der Kampfhaltung ist **`A_Ash_Fist_Idle_Upright`** (Ordner `/Game/Ash/Characters/Animations/Kampf/Faust`): eine Kopie
+von `A_Ash_Fist_Idle` mit 10° aufrechterem Rücken (S7even 14.10., Rate 0,8 aus dem Original übernommen). Neu rechnen mit anderem
 Winkel: `Tools/kampf_setup.py idle_aufrecht -15` (negativ = aufrechter; der Hals gleicht 80 % aus, damit der Blick vorn bleibt). Sie steckt im
-Bewegungssatz **`BS_AshFaust_Kampf`** als **unterste Reihe** (Speed 0): fünf Punkte nebeneinander (Direction −180, −90, 0, 90, 180), alle
+Bewegungssatz **`BS_Ash_Fist_Combat`** als **unterste Reihe** (Speed 0): fünf Punkte nebeneinander (Direction −180, −90, 0, 90, 180), alle
 mit derselben Animation – so steht die Figur in jeder Richtung gleich.
 
 **A) Andere Animation nehmen**
-1. `BS_AshFaust_Kampf` doppelt anklicken. Unten in der Mitte siehst du das Raster mit den Punkten.
-2. Einen Punkt der **untersten Reihe** anklicken. Rechts im Panel (**Sample** → **Animation**) steht `A_Idle_Active_MH`.
+1. `BS_Ash_Fist_Combat` doppelt anklicken. Unten in der Mitte siehst du das Raster mit den Punkten.
+2. Einen Punkt der **untersten Reihe** anklicken. Rechts im Panel (**Sample** → **Animation**) steht `A_Ash_Fist_Idle`.
 3. Dort die neue Animation auswählen. Das für **alle fünf** Punkte der untersten Reihe machen (sonst steht die Figur je nach
    Richtung anders).
 4. **Save**. Play → R antippen und ansehen.
@@ -1327,7 +1327,7 @@ Die Animation muss schon auf den MetaHuman umgerechnet sein (Name endet auf `_MH
 - Im selben Panel am Punkt **Rate Scale** ändern: 0,8 = langsameres Atmen/Wippen, 1,2 = nervöser. Wieder für alle fünf Punkte gleich.
 
 **C) Die Pose selbst ändern (Hände höher, Kopf tiefer …)**
-1. `A_Idle_Active_MH` doppelt anklicken.
+1. `A_Ash_Fist_Idle` doppelt anklicken.
 2. Oben **Edit in Sequencer** → zuerst den Haken **Filter Asset By Skeleton** entfernen (sonst ist die Liste leer) → **Bake To Control
    Rig** → **MetaHuman_ControlRig** (`/Game/MetaHumans/Common/Common`). Einfacher für kleine Korrekturen: **Edit With FK Control Rig**
    (Knochen direkt drehen).
@@ -1339,7 +1339,7 @@ Die Animation muss schon auf den MetaHuman umgerechnet sein (Name endet auf `_MH
 
 Das Original bleibt so unverändert, und du kannst jederzeit zurück.
 
-**Achtung:** `Tools/kampf_setup.py bewegung_bs` baut den Bewegungssatz neu und setzt wieder `A_Idle_Active_MH` ein. Hast du etwas
+**Achtung:** `Tools/kampf_setup.py bewegung_bs` baut den Bewegungssatz neu und setzt wieder `A_Ash_Fist_Idle` ein. Hast du etwas
 getauscht, sag Claude Bescheid – dann trägt er deine Animation ins Skript ein (`Haltung` in `Tools/kampf_auswahl.txt`).
 
 ### 43.9 Rollen in 8 Richtungen (linke Alt-Taste, 14.10.)
@@ -1374,10 +1374,10 @@ statt der Kombo der Lauf-Angriff. Der Stand ist davon getrennt:
 
 | Wann | Tabellen-Zeile (`DT_AshAnimations_Player`) | Datei (`Kampf/Faust`) |
 |---|---|---|
-| im Stand, 1.–4. Schlag | `Faust_L1` … `Faust_L4` | `A_JabHead_L_M_MH` … (ohne Endung) |
-| im Gehen/Joggen, 1.–4. Schlag | `Faust_L1_Oben` … `Faust_L4_Oben` | `A_JabHead_L_M_MH_Oben`, `A_PunchHead_R_M_MH_Oben`, `A_HookHead_L_M_MH_Oben`, `A_UppercutHead_R_IP_MH_Oben` |
-| Konter in der Bewegung | `Faust_Konter_Oben` | `A_UppercutHead_L_IP_MH_Oben` |
-| beim Sprinten (Lauf-Angriff) | `Faust_Lauf` | `A_SuperMan_Punch_R_MH` |
+| im Stand, 1.–4. Schlag | `Faust_L1` … `Faust_L4` | `A_Ash_Fist_Light_1` … (ohne Endung) |
+| im Gehen/Joggen, 1.–4. Schlag | `Faust_L1_Oben` … `Faust_L4_Oben` | `A_Ash_Fist_Light_1_Upper`, `A_Ash_Fist_Light_2_Upper`, `A_Ash_Fist_Light_3_Upper`, `A_Ash_Fist_Light_4_Upper` |
+| Konter in der Bewegung | `Faust_Konter_Oben` | `A_Ash_Fist_Counter_Upper` |
+| beim Sprinten (Lauf-Angriff) | `Faust_Lauf` | `A_Ash_Fist_Run` |
 
 - **Bewegung, Haltung, Marker:** in der `_Oben`-Datei ändern – der Stand merkt davon nichts (eigene Datei).
 - **Tempo nur in der Bewegung:** Zeile `Faust_L1_Oben` (usw.) → *InPlayRate*. `Faust_L1` bleibt wie es ist.
@@ -1981,11 +1981,11 @@ Mana-Sicht ist. Belegung ändern: Project Settings → Input → Action Mappings
 | Spannzeit, Kraft, Pfeil-Tempo je Bogen | `Tools/ash_tables/ash_boegen.csv` → Claude: `bogen_setup.py werte` | alle drei Bögen 1,0 s / 1,0 / 12000; Schaden kommt aus dem Bogen selbst (`DT_Items` EquipmentAttributes, Holzbogen 25, Hartholzbogen 28, legendär 60). Langbogen 19.10. abends gelöscht (`Tools/bogen_leiter.py langbogen`) |
 | ab wann ein Schuss zählt, Tempo bei wenig Spannung | `Tools/bogen_setup.py` oben, `MIN_SPANN` 0,25, `TEMPO_MIN` 0,35 | Pfeil-Tempo = Bogen-Tempo × (0,35 + 0,65 × Spannung) |
 | dieselben Werte im Editor | `AC_AshBogen` → Class Defaults → Kategorie **Ash|Bogen** | `bogen_setup.py werte` schreibt sie bei jedem Lauf neu |
-| Bewegung mit Bogen (gesenkt) | `ABP_AshFigur`: gesenkt aufrecht spielt **`BS_AshBogen_Patrouille`** („Patrouille aktiv“: Stand `Bow_Patrol_Act_Idle01`, Gehen `Bow_Patrol_Act_Walk`, Laufen `Bow_Patrol_Run`), geduckt `BS_AshBogen_Cr`; beim Zielen sind die Beine `BS_AshBogen_St` ← `bogen_setup.py mocap` + `patrouille_abp` | S7even 17.10. nachmittags: Bogen tief vor dem Körper statt hochgehalten. Das Paket hat „Patrouille aktiv“ nur vorwärts – deshalb dreht die Figur ohne Zielen in Laufrichtung. Voll aus dem Mocap-Paket, keine Oberkörper-Schicht |
+| Bewegung mit Bogen (gesenkt) | `ABP_AshFigur`: gesenkt aufrecht spielt **`BS_Ash_BowMocap_Patrol`** („Patrouille aktiv“: Stand `Bow_Patrol_Act_Idle01`, Gehen `Bow_Patrol_Act_Walk`, Laufen `Bow_Patrol_Run`), geduckt `BS_Ash_BowMocap_Crouch`; beim Zielen sind die Beine `BS_Ash_BowMocap_Stand` ← `bogen_setup.py mocap` + `patrouille_abp` | S7even 17.10. nachmittags: Bogen tief vor dem Körper statt hochgehalten. Das Paket hat „Patrouille aktiv“ nur vorwärts – deshalb dreht die Figur ohne Zielen in Laufrichtung. Voll aus dem Mocap-Paket, keine Oberkörper-Schicht |
 | Tempo mit Bogen (Mocap-Tempo) | `BP_AshPlayerCharacter` → **AshBogenTempoSt / AshBogenTempoCr** (je 0°/45°/90°/135°/180°), **AshBogenTempoPatrouille** (208), **AshBogenSprintTempo**, **AshBogenZielAnteil** (0,72) ← `bogen_setup.py mocap` | gemessen am Fuß-Tempo der Mocap-Läufe (gesenkt `Bow_Patrol_Run` ~208; beim Zielen und geduckt je Richtung: stehend vorwärts ~206, seitwärts ~172, rückwärts ~172 cm/s; geduckt ~192–287; Sprint ~560). Mit Bogen in der Hand stellt `AshBogenDrehen` die Easy-Survival-RPG-Werte RunSpeed/CrouchSpeed/SprintSpeed darauf und beim Weglegen zurück |
 | Drehtempo zur Kamera | `BP_AshPlayerCharacter` → **AshBogenDrehTempo** (0 = 540 °/s) | beim Zielen/Spannen und geduckt dreht die Figur zur Kamera; aufrecht ohne Zielen läuft sie in Laufrichtung und bleibt im Stand stehen, wenn du die Kamera drehst (S7even 17.10. nachmittags); Sprint wie ohne Bogen |
 | Bogenarm beim Zielen gebeugt | `ABP_AshFigur` → **AshEllbogenRot** ← `ELLBOGEN_GRAD` (20°) in `bogen_setup.py` → Claude: `ellbogen_knoten` | S7even 17.10. nachmittags: Mocap hält den Arm fast gestreckt (~150°, „wirkt künstlich“); beim Zielen/Spannen beugt ein Transform-Knoten vor der Ausgabe den linken Unterarm (jetzt ~128°), weich ein- und ausgeblendet (**AshEllbogenAlpha**). Mehr Beugung = größerer Wert |
-| Spann- und Schuss-Animation | `DT_AshAnimations_Player`, Zeilen `Ash_Bogen_Spannen`, `Ash_Bogen_Schuss_St`, `Ash_Bogen_Schuss_Cr` | Kopien ohne ESRPG-Marken (`Bow_St_Spannen_Ash_MH`, `Bow_St_Shoot_Light_Ash_MH`) – die alten Kopien mit Marken hätten einen zweiten ESRPG-Pfeil ausgelöst |
+| Spann- und Schuss-Animation | `DT_AshAnimations_Player`, Zeilen `Ash_Bogen_Spannen`, `Ash_Bogen_Schuss_St`, `Ash_Bogen_Schuss_Cr` | Kopien ohne ESRPG-Marken (`A_Ash_BowMocap_Draw`, `A_Ash_BowMocap_Shoot`) – die alten Kopien mit Marken hätten einen zweiten ESRPG-Pfeil ausgelöst |
 | Pfeil-Bruch, liegen bleiben | `BP_AshPfeil` (erbt von `BP_AshArrowProjectile`) → BreakChanceWorld 0,10 / BreakChanceCharacter 0,25 / StuckLifetime 600 | |
 
 **Runde 2 (Bewegungen mit Bogen):**
@@ -2029,9 +2029,9 @@ Treffer, Tod, Leerlauf, Spann- und Schuss-Animation, Ziehen/Wegstecken. Sprint (
 
 | Was | Wo | Hinweis |
 |---|---|---|
-| Laufen/Gehen mit Bogen, alle Richtungen | `ABP_AshFigur` spielt **`BS_AshArcher_St`** (ohne Zielen), **`BS_AshArcher_StZiel`** (zielend), **`BS_AshArcher_Cr` / `BS_AshArcher_CrZiel`** (geduckt) ← `bogen_setup.py archer_misch` | Proben = Fuß-Tempo je Richtung; **Raster-Interpolation aus** und obere Reihe bei 600 (`OBEN`) – sonst mischte UE seitwärts die Schräg-Animationen in Gegenphase dazu und die Füße rutschten |
+| Laufen/Gehen mit Bogen, alle Richtungen | `ABP_AshFigur` spielt **`BS_Ash_BowMove_Stand`** (ohne Zielen), **`BS_Ash_BowMove_Stand_Aim`** (zielend), **`BS_Ash_BowMove_Crouch` / `BS_Ash_BowMove_Crouch_Aim`** (geduckt) ← `bogen_setup.py archer_misch` | Proben = Fuß-Tempo je Richtung; **Raster-Interpolation aus** und obere Reihe bei 600 (`OBEN`) – sonst mischte UE seitwärts die Schräg-Animationen in Gegenphase dazu und die Füße rutschten |
 | Tempo je Richtung | `BP_AshPlayerCharacter` → **AshBogenTempoSt / AshBogenTempoCr** (seit 18.10. morgens = normales Tempo: RunSpeed 515 in jede Richtung, geduckt CrouchSpeed 232), **AshBogenSprintTempo** (= SprintSpeed 721), **AshBogenZielAnteil** (0,72) ← `bogen_setup.py archer_tempo` | S7even: „so schnell wie die normalen Bewegungen“. Die Füße passen über die obere Probenreihe (600, schneller abgespielt); die Sprint-Animation in `ABP_AshFigur` spielt mit SprintSpeed / Fuß-Tempo (1,29). Danach immer `archer_startstopp` neu (Stopp-Einstieg hängt am Tempo) |
-| Blickrichtung (Oberkörper folgt der Kamera) | `ABP_AshFigur` → Zielversätze **`AO_AshArcher_St/StZiel/Cr/CrZiel`** (9 LookAt-Posen ±45°, additiv zu LookAt_C) | ohne Zielen über `add_bogen.mjs abp` Teil 5; Kopf zusätzlich über den Blick-Knoten |
+| Blickrichtung (Oberkörper folgt der Kamera) | `ABP_AshFigur` → Zielversätze **`AO_Ash_BowMove_Stand/StZiel/Cr/CrZiel`** (9 LookAt-Posen ±45°, additiv zu LookAt_C) | ohne Zielen über `add_bogen.mjs abp` Teil 5; Kopf zusätzlich über den Blick-Knoten |
 | immer zur Kamera, Dreh-Schritte im Stand | `AshBogenDrehen` (in Bewegung und beim Zielen direkt zur Kamera), im Stand `AC_AshKampf` → **DrehAb** (60°), **BogenDrehZeilen** (8: `Bow_Rotate_90/180_L/R`, geduckt `Bow_Crouch_Turn_*`) ← `bogen_setup.py archer_drehen` | darunter folgt nur der Oberkörper |
 | Anlaufen / Abstoppen | `AC_AshBogen` → **AnlaufAn / StoppAn** (an/aus), **AnlaufDauer** (0,45 s), **AnlaufZeilen** (16) / **StoppZeilen** (32), **StoppLaenge** ← `bogen_setup.py archer_startstopp` (`ANLAUF_TEMPO` 1,5 bzw. geduckt 1,0) | Root-Motion-Montagen im Kanal StateSlot; Stopp startet am Bild mit Lauf-Tempo (kein Ruck), Fuß nach Fußhöhe; neue Eingabe, fremde Montage oder Zielen/Ducken brechen ab |
 | Leerlauf | `AC_AshBogen` → **LeerlaufZeilen** = `Ash_Bogen_Archer_Leerlauf` (`Bow_InPlace_Idle_02`, „B2“) | geduckt keine Variante |
@@ -2043,9 +2043,9 @@ Treffer, Tod, Leerlauf, Spann- und Schuss-Animation, Ziehen/Wegstecken. Sprint (
 | von einer Kante fallen | `AC_AshBogen` → **SprungZeilen / LandeZeilen** Platz 3 = `Ash_Bogen_Archer_Fallen` (`Bow_Falling_Loop_Ash`, ohne Root Motion) / `Ash_Bogen_Archer_Landung` (`Bow_Landing`) ← `bogen_setup.py archer_fallen` | Plätze 0–2 (Sprung) bleiben Mocap |
 | Bogen-Schlag im Laufen (nur Oberkörper) | `AC_AshKampf` → **ZeilenOben** Plätze 11–15 = `Faust_B1_Oben` … `Faust_B5_Oben` (Kopien `Bow_Melee0*_MH_Oben`, Wurzel gesperrt, Kanal UpperBody) ← `kampf_setup.py` **OBEN_BOGEN**, Teil `einstieg`; ab **ObenTempo** (150 cm/s) | Beine laufen weiter; nach `marken` die *_Oben-Kopien neu anlegen |
 | Zielkamera mit Bogen (rechte Taste) | `EasySurvivalRPG/Blueprints/DataTables/DT_StanceCameraSettings` → Zeile **Player_Bow** → **AimingCameraSettings**: CameraOffset (X vor, Y rechts, Z hoch; seit 18.10. 0/40/15), **CameraLength** (Abstand, seit 18.10. 110 statt 75), **CameraLag** (Nachlauf, 30), Min/MaxPitch; ohne Zielen **CameraSettings** (0/30/55, 330, 8) | wirkt beim nächsten Play-Start; danach Claude Bescheid geben – `bewegung_setup.py kamera_haltungen` baut die Zeilen sonst aus der alten Sicherung neu |
-| Bogen in der Hand (Griff) | **je Bogen ein eigener Sockel** am Knochen `hand_l` (Körper `SKM_MH_Ash_M_BodyMesh`): `AshGrip_Bow_Hunter` (Hartholzbogen – Zeilen-, Asset- und Sockel-Namen bleiben englisch Hunter), `_Wood` (Holzbogen), `_Legend` (legendärer Bogen). Der Sockel trägt die ganze Lage, die Bogen-BPs haben keinen Versatz (AshMesh/AshBogenSK auf 0); `DT_UsableItems` → SocketName je Bogen-Zeile ← `Tools/bogen_griff.py je_bogen` (18.10. abends, vorher ein gemeinsamer Sockel: „passt der vorherige nicht mehr“) | **Einstellen in der Animations-Übersicht**: `Bow_InPlace_Aim_Pull_MH` (1,45 s) oder `Bow_InPlace_Idle_Aim_01_MH` öffnen, den Bogen an **seinen** Sockel hängen (*Add Preview Asset*: `SK_AshBow_Hunter` / `_Wood` / `_Long` / `_Legend`), nur diesen Sockel mit **W**/**E** ausrichten, Strg+S – die anderen Bögen bleiben unberührt. Danach Claude: `check_bogen.py zuglinie_ausrichten` dreht jeden Hand-Sockel minimal um den Griffpunkt, bis die Linie Griff → Ruhelage der Sehne durch `AshString_R` läuft (18.10.: Hartholzbogen 7,9°, Grund-/legendärer Bogen ~4°), dann `sehne_alle` (Finger seitlich 0,0 cm). Der Grundbogen ist im Spiel auf 0,8 verkleinert, die Vorschau zeigt ihn größer. Im Spiel prüfen: `py G:/Game/Tools/bogen_vorschau.py zielen` |
+| Bogen in der Hand (Griff) | **je Bogen ein eigener Sockel** am Knochen `hand_l` (Körper `SKM_MH_Ash_M_BodyMesh`): `AshGrip_Bow_Hunter` (Hartholzbogen – Zeilen-, Asset- und Sockel-Namen bleiben englisch Hunter), `_Wood` (Holzbogen), `_Legend` (legendärer Bogen). Der Sockel trägt die ganze Lage, die Bogen-BPs haben keinen Versatz (AshMesh/AshBogenSK auf 0); `DT_UsableItems` → SocketName je Bogen-Zeile ← `Tools/bogen_griff.py je_bogen` (18.10. abends, vorher ein gemeinsamer Sockel: „passt der vorherige nicht mehr“) | **Einstellen in der Animations-Übersicht**: `A_Ash_BowMove_IP_Aim_Pull` (1,45 s) oder `A_Ash_BowMove_IP_Idle_Aim_01` öffnen, den Bogen an **seinen** Sockel hängen (*Add Preview Asset*: `SK_AshBow_Hunter` / `_Wood` / `_Long` / `_Legend`), nur diesen Sockel mit **W**/**E** ausrichten, Strg+S – die anderen Bögen bleiben unberührt. Danach Claude: `check_bogen.py zuglinie_ausrichten` dreht jeden Hand-Sockel minimal um den Griffpunkt, bis die Linie Griff → Ruhelage der Sehne durch `AshString_R` läuft (18.10.: Hartholzbogen 7,9°, Grund-/legendärer Bogen ~4°), dann `sehne_alle` (Finger seitlich 0,0 cm). Der Grundbogen ist im Spiel auf 0,8 verkleinert, die Vorschau zeigt ihn größer. Im Spiel prüfen: `py G:/Game/Tools/bogen_vorschau.py zielen` |
 | Bogen am Rücken | **je Bogen ein eigener Sockel** unter `spine_03`: `AshHalter_Ruecken_Bow_Hunter` / `_Wood` / `_Legend` ← `Tools/bogen_griff.py je_bogen`; die Halterung sucht `AshHalter_Ruecken_` + `LageName` (`Bow_Hunter` …), der Maßstab kommt aus `AC_AshHolster` → **LageXF** (Grundbogen 0,8) | Einstellen: `A_Jess_Idle_MH` öffnen, `SM_AshHunterBow` / `SM_xiwkeab_tier_1` / `SM_AshLongbow` / `SM_AshLegendBow` an den passenden Sockel hängen, ausrichten, Strg+S |
-| Sehne und rechte Hand (Spannen) | Sockel **`AshString_R`** (seit 19.10. abends am Mittelfinger-Knochen `middle_02_r`, zwischen Zeige- und Mittelfinger, ← `bogen_griff.py finger`; vorher fest an `hand_r`, in der Essential-Haltung 11,5 cm daneben) (Körper `SKM_MH_Ash_M_BodyMesh`) = wo die Finger die Sehne halten und das Pfeilende sitzt. Der Knochen `sehne` des Skelett-Bogens geht dorthin, die Wurfarme biegen sich nach dem Zugweg: Abstand Finger – Ruhelage (Sockel `StringRest` an jedem `SK_AshBow_*`) ÷ **Zugweg je Bogen** = Abstand der Sockel `StringRest` → **`StringFull`** am Skelett-Bogen (18.10.: Hartholz 70,9 / Grund 72,9 / Legende 73,3 cm; Langbogen 19.10. gelöscht ← `bogen_griff.py zugweg Hunter=… Wood=…`, Werte aus `check_bogen.py sehne_alle`; ohne StringFull gilt **ZugLaenge** in `ABP_AshBogenBiegen` → Class Defaults → **Ash › Bogen**); wie stark je Glied: **ArmGrad1/ArmGrad2** ← `Tools/bogen_griff.py sehne` (`--neu` misst den Sockel neu, `--zug=<cm>` trägt die Zuglänge ein). `ABP_AshBogenBiegen` läuft zusätzlich als **Post Process Anim Blueprint** der vier Skelett-Bögen, deshalb auch in der Vorschau. Im Spiel folgt die Sehne beim Spannen (Zustand 3/4); in der Vorschau, sobald die Finger auf der Zuglinie liegen (seitlich unter 20 cm) | **Einstellen in der Animations-Übersicht**: `Bow_InPlace_Aim_Pull_MH` öffnen, Zeitleiste auf ~1,45 s (volle Spannung). Im Skeleton Tree `AshGrip_Bow_Hunter` → Rechtsklick → *Add Preview Asset* → **`SK_AshBow_Hunter`** (das Skelett-Modell, nicht `SM_…` – nur das biegt sich). Die Sehne springt an die rechten Finger, die Arme biegen sich. **Linke Hand / Bogenlage**: den Hand-Sockel des Bogens (`AshGrip_Bow_Hunter` …) drehen und verschieben, bis die Sehne gerade nach hinten zur rechten Hand läuft (nicht schräg zur Seite). **Rechte Hand**: `AshString_R` an die Stelle zwischen Zeige- und Mittelfinger schieben – einer für alle Bögen, nur mit dem Hartholzbogen einstellen; passt die Sehne bei einem anderen Bogen nicht, dessen Hand-Sockel verschieben. Strg+S. Danach Claude Bescheid geben: `check_bogen.py zuglinie_ausrichten` (Bögen auf die Zuglinie), `sehne_alle` (Zugwege messen), `bogen_griff.py zugweg …`, `sehne_zug` (alle vier über den Zug gleich). Im Spiel prüfen: `py G:/Game/Tools/bogen_vorschau.py spannen`. In Lauf-Animationen hält die Hand den Pfeil ~9 cm hinter der Sehne – die Vorschau zieht die Sehne dorthin, im Spiel bleibt sie dort noch in Ruhe |
+| Sehne und rechte Hand (Spannen) | Sockel **`AshString_R`** (seit 19.10. abends am Mittelfinger-Knochen `middle_02_r`, zwischen Zeige- und Mittelfinger, ← `bogen_griff.py finger`; vorher fest an `hand_r`, in der Essential-Haltung 11,5 cm daneben) (Körper `SKM_MH_Ash_M_BodyMesh`) = wo die Finger die Sehne halten und das Pfeilende sitzt. Der Knochen `sehne` des Skelett-Bogens geht dorthin, die Wurfarme biegen sich nach dem Zugweg: Abstand Finger – Ruhelage (Sockel `StringRest` an jedem `SK_AshBow_*`) ÷ **Zugweg je Bogen** = Abstand der Sockel `StringRest` → **`StringFull`** am Skelett-Bogen (18.10.: Hartholz 70,9 / Grund 72,9 / Legende 73,3 cm; Langbogen 19.10. gelöscht ← `bogen_griff.py zugweg Hunter=… Wood=…`, Werte aus `check_bogen.py sehne_alle`; ohne StringFull gilt **ZugLaenge** in `ABP_AshBogenBiegen` → Class Defaults → **Ash › Bogen**); wie stark je Glied: **ArmGrad1/ArmGrad2** ← `Tools/bogen_griff.py sehne` (`--neu` misst den Sockel neu, `--zug=<cm>` trägt die Zuglänge ein). `ABP_AshBogenBiegen` läuft zusätzlich als **Post Process Anim Blueprint** der vier Skelett-Bögen, deshalb auch in der Vorschau. Im Spiel folgt die Sehne beim Spannen (Zustand 3/4); in der Vorschau, sobald die Finger auf der Zuglinie liegen (seitlich unter 20 cm) | **Einstellen in der Animations-Übersicht**: `A_Ash_BowMove_IP_Aim_Pull` öffnen, Zeitleiste auf ~1,45 s (volle Spannung). Im Skeleton Tree `AshGrip_Bow_Hunter` → Rechtsklick → *Add Preview Asset* → **`SK_AshBow_Hunter`** (das Skelett-Modell, nicht `SM_…` – nur das biegt sich). Die Sehne springt an die rechten Finger, die Arme biegen sich. **Linke Hand / Bogenlage**: den Hand-Sockel des Bogens (`AshGrip_Bow_Hunter` …) drehen und verschieben, bis die Sehne gerade nach hinten zur rechten Hand läuft (nicht schräg zur Seite). **Rechte Hand**: `AshString_R` an die Stelle zwischen Zeige- und Mittelfinger schieben – einer für alle Bögen, nur mit dem Hartholzbogen einstellen; passt die Sehne bei einem anderen Bogen nicht, dessen Hand-Sockel verschieben. Strg+S. Danach Claude Bescheid geben: `check_bogen.py zuglinie_ausrichten` (Bögen auf die Zuglinie), `sehne_alle` (Zugwege messen), `bogen_griff.py zugweg …`, `sehne_zug` (alle vier über den Zug gleich). Im Spiel prüfen: `py G:/Game/Tools/bogen_vorschau.py spannen`. In Lauf-Animationen hält die Hand den Pfeil ~9 cm hinter der Sehne – die Vorschau zieht die Sehne dorthin, im Spiel bleibt sie dort noch in Ruhe |
 | Rechter Unterarm beim Zielen (Drall) | `ABP_AshFigur` → Class Defaults → **Ash › Bogen** → **AshDrallArmRot** (Roll = −Grad) und **AshDrallHandRot** (Roll = +Grad), beide gleiche Zahl mit umgekehrtem Vorzeichen; Standard 60 ← `bogen_setup.py` **DRALL_GRAD**, Teil `drall_knoten` (Knoten: `add_bogen.mjs drall`) | die Archer-Animation dreht den rechten Unterarm beim Zielen ~161° um die eigene Achse – beim MetaHuman steht der Ellbogen dann spitz ab; der Knopf nimmt einen Teil davon zurück und gibt ihn der Hand (Hand bleibt gleich). Nach dem Ändern Kompilieren, Speichern, Play neu |
 | Bogen-Schläge ohne Zielhaltung (Anfang/Ende) | `kampf_setup.py` **EINSTIEG** (Start je Schlag, Animations-s), **ZIEL_ENDE** (dort kommt die Zughand zurück zum Gesicht), **AUSBLEND_VOR** 0,2 s → Zeilen-Feld BlendOutTriggerTime und Kombo-Fenster WeiterBis; Kombo B1 `Bow_Melee01`, B2 `Bow_Melee02_Light`, B3 `Bow_Melee04_Light`, B4/B5 `Bow_Melee04/05_Hard` | Teil `einstieg`; Prüfung `schlag_kombo_ziel` |
 | Bogen-Schlag (Linksklick ohne Zielen), erster Schlag | `DT_AshAnimations_Player` → Zeile `Faust_B1`, Feld **InTimeToStartMontageAt** (0,27 s) + Fenster in `AC_AshKampf` ← `kampf_setup.py` **EINSTIEG**, Teil `einstieg` | die Mocap-Schläge beginnen in der Zielhaltung; ab 0,27 s hat die Zughand das Gesicht verlassen. Nicht `werte` dafür laufen lassen (schreibt Wurzel-Spuren und Figur neu) |
@@ -2060,7 +2060,7 @@ Treffer, Tod, Leerlauf, Spann- und Schuss-Animation, Ziehen/Wegstecken. Sprint (
 | Nachladen nach dem Schuss (Zeiten) | `AC_AshBogen` → **NachladenAb** (0,6 s nach dem Schuss startet Reload_Back), **NachladenPfeilAb** (0,5 s später Pfeil wieder da), **NachladenDauer** (0,8 s: dann Ziel-Schleife bzw. Senken) ← `bogen_setup.py essential_werte` | NachladenAb + NachladenDauer muss ≤ 0,6 + 0,8 (Clip-Ende minus Ausblendung) bleiben, sonst zeigt der Oberkörper 0,1–0,2 s die Grundhaltung und kippt (S7even 19.10. spät, Video). Prüfung `check_bogen.py nachladen_diag`. Beim Nachladen ist der Zielversatz aus (**AshBogenNachladen** im ABP) |
 | Pfeil ziehen nach dem Bogen-Ziehen | `AC_AshBogen` → **ErstladenAb** (1,6 s nach dem Bogen-in-die-Hand, = Länge des Zieh-Clips Equip_Quick; der Zieh-Clip ist keine Montage, darum feste Zeit) ← `bogen_setup.py essential_werte`; Logik in `BgTick` (`add_bogen.mjs erstladen`): **LadenNoetig** beim Bogen-in-die-Hand, dann Nachlade-Clip (Zeiten wie nach dem Schuss), vorher kein Pfeil, kein Spannen, keine Schuss-Kombo | S7even 19.10. spät. Abschalten: Schritt `erstladen` nicht mehr laufen lassen bzw. `schusskombo` neu (schreibt BgTick/BgPfeilRuhe/BgEingabe ohne LadenNoetig). Prüfung `check_bogen.py erstladen` |
 | Bogen dicker/dünner | `Tools/blender/bogen_dicker.py <ein.fbx> <aus.fbx> <Faktor>` (Querschnitt um die Mitte des Körpers, Spitzen und Sehne bleiben) → festes Modell neu einspielen (Material behalten), `bogen_rig.py` → `bogen_setup.py bogen_import neu <Bogen>` → `bogen_griff.py sehne`, `check_bogen.py sehne_alle` | 19.10.: legendärer Bogen 1,25 (7,0 → 8,7 cm dick) |
-| Ziehen / Wegstecken | `AC_AshHolster` → **ZiehAnims** Plätze 8–11 = `Bow_InPlace_Equip_Quick` / `Unequip_Quick` ← `ZIEH_ANIMS` in `bewegung_setup.py` → `halterung_daten`, `zieh_marken` | Griff-Moment aus der höchsten Stellung der linken Hand. **Seit 18.10. als Marke sichtbar und verschiebbar:** Spur `Bogen_Ruecken_aus_Hand_an` in `Bow_InPlace_Equip_Quick_MH`, `Bogen_Hand_aus_Ruecken_an` in `Bow_InPlace_Unequip_Quick_MH` – Raute auf das Bild ziehen, wo die Hand den Griff fasst, Strg+S, dann Claude: `bogen_griff.py wechsel` überträgt die Zeit nach `AC_AshHolster` → **ZiehGriff** (Plätze 8–11) |
+| Ziehen / Wegstecken | `AC_AshHolster` → **ZiehAnims** Plätze 8–11 = `Bow_InPlace_Equip_Quick` / `Unequip_Quick` ← `ZIEH_ANIMS` in `bewegung_setup.py` → `halterung_daten`, `zieh_marken` | Griff-Moment aus der höchsten Stellung der linken Hand. **Seit 18.10. als Marke sichtbar und verschiebbar:** Spur `Bogen_Ruecken_aus_Hand_an` in `A_Ash_BowMove_IP_Equip_Quick`, `Bogen_Hand_aus_Ruecken_an` in `A_Ash_BowMove_IP_Unequip_Quick` – Raute auf das Bild ziehen, wo die Hand den Griff fasst, Strg+S, dann Claude: `bogen_griff.py wechsel` überträgt die Zeit nach `AC_AshHolster` → **ZiehGriff** (Plätze 8–11) |
 
 Prüfungen dazu (`Tools/check_bogen.py`): `archer_bewegung`, `archer_geduckt`, `archer_startstopp`, `archer_zielen`, `archer_fallen`, `archer_ziehen`,
 dazu `kern`, `bewegung`, `drehen`, `extras`, `ausweichen`, `treffer`, `treffer_vorn`, `tod`, `gefuehl`, `biegen`, `koecher`, `schlag_kombo`, `schlag_kombo_ziel`, `schlag_einstieg`, `schlag_lauf`, `stance_zucken`; Übergänge messen: `uebergaenge_lauf`, `uebergaenge_ziel`,

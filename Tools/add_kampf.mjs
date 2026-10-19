@@ -227,7 +227,7 @@ if (STEPS.includes("bauteil")) {
     (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (select (== Neu 1) (Variables|Ash|Kampf|GetBlockAnim) (Variables|Ash|Kampf|GetHaltungAnim)) :SlotNodeName "KampfArme" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)))`);
   await writeFn(K, "ArmOptik", [], `(fn ArmOptik ()
   ; jeder Rechner, nur Optik: Block-Deckung auf den Armen; während eines Schlags nichts (der Schlag zeigt sich selbst).
-  ; Die Kampfhaltung zeigt seit 14.10. abends der ganze Körper (BS_AshFaust_Kampf in ABP_AshFigur, S7even „ganze Animationen“).
+  ; Die Kampfhaltung zeigt seit 14.10. abends der ganze Körper (BS_Ash_Fist_Combat in ABP_AshFigur, S7even „ganze Animationen“).
   (bind will (select (> ${V("Schlag")} 0) 0 (select ${V("Blockt")} 1 0)))
   (if (!= will ${V("OptikSpielt")})
     (CallFunction|ArmWechsel :Neu will)))`);

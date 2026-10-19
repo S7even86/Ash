@@ -34,14 +34,14 @@ GRUPPEN = {
     "Messer": ["Knife", "CopperKnife", "IronKnife", "SteelKnife"],
 }
 ANIMS = {   # Reihenfolge zum Durchgehen: Tragen/Greifen, dann Hiebe, Schleifen
-    "Beil": ["Bewegung/MH/AS_1H_Idle_Seq_MH", "Bewegung/MH/AS_Equip_BH-To-1H_Seq_MH", "Werkzeug/AS_1H_Attack_01_Seq_Beil_MH", "Werkzeug/AS_1H_Attack_02_Seq_Beil_MH",
-             "Werkzeug/AS_1H_Attack_03_Seq_Beil_MH", "Werkzeug/AS_1H_Crouch_Attack_01_Seq_Beil_MH", "Werkzeug/AS_BH_Wood-Chopping_Start_Seq_Beil_MH",
-             "Werkzeug/AS_BH_Wood-Chopping_Loop_Seq_Beil_MH", "Werkzeug/AS_BH_Wood-Chopping_End_Seq_Beil_MH"],
-    "Hacke": ["Bewegung/MH/AS_1H_Idle_Seq_MH", "Bewegung/MH/AS_Equip_BH-To-1H_Seq_MH", "Bewegung/MH/AS_2H_Idle_Seq_MH", "Werkzeug/AS_2H_Attack_01_Seq_Hacke_MH",
-              "Werkzeug/AS_2H_Attack_02_Seq_Hacke_MH", "Werkzeug/AS_2H_Attack_03_Seq_Hacke_MH", "Werkzeug/AS_2H_Crouch_Attack_Seq_Hacke_MH",
-              "Werkzeug/AS_BH_Mining_Loop_Seq_Hacke_MH", "Werkzeug/AS_BH_Mining_Idle_Seq_Hacke_MH"],
-    "Messer": ["Bewegung/MH/AS_1H_Idle_Seq_MH", "Werkzeug/AS_1H_Attack_01_Seq_Messer_MH", "Werkzeug/AS_1H_Crouch_Attack_01_Seq_Messer_MH",
-               "Werkzeug/AS_BH_Skinning_Seq_Haeuten_MH", "Werkzeug/AS_BH_Crouch_Skinning_Seq_Haeuten_MH"],
+    "Beil": ["Bewegung/MH/AS_1H_Idle_Seq_MH", "Bewegung/MH/AS_Equip_BH-To-1H_Seq_MH", "Werkzeug/A_Ash_Tool_Axe_High_1", "Werkzeug/A_Ash_Tool_Axe_High_2",
+             "Werkzeug/A_Ash_Tool_Axe_Low", "Werkzeug/A_Ash_Tool_Axe_Crouch", "Werkzeug/A_Ash_Tool_Axe_Hold_Start",
+             "Werkzeug/A_Ash_Tool_Axe_Hold_Loop", "Werkzeug/A_Ash_Tool_Axe_Hold_End"],
+    "Hacke": ["Bewegung/MH/AS_1H_Idle_Seq_MH", "Bewegung/MH/AS_Equip_BH-To-1H_Seq_MH", "Bewegung/MH/AS_2H_Idle_Seq_MH", "Werkzeug/A_Ash_Tool_Pickaxe_High_1",
+              "Werkzeug/A_Ash_Tool_Pickaxe_High_2", "Werkzeug/A_Ash_Tool_Pickaxe_Low", "Werkzeug/A_Ash_Tool_Pickaxe_Crouch",
+              "Werkzeug/A_Ash_Tool_Pickaxe_Hold_Loop", "Werkzeug/A_Ash_Tool_Pickaxe_Hold_End"],
+    "Messer": ["Bewegung/MH/AS_1H_Idle_Seq_MH", "Werkzeug/A_Ash_Tool_Knife_Stab", "Werkzeug/A_Ash_Tool_Knife_Crouch",
+               "Werkzeug/A_Ash_Tool_Skinning", "Werkzeug/A_Ash_Tool_Skinning_Crouch"],
 }
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
@@ -79,8 +79,8 @@ def sockel_name(g, n, halten=False):
 
 
 LINKS = {("Hacke", False): ("AshLeftHand_Pickaxe", "Bewegung/MH/AS_2H_Idle_Seq_MH"),
-         ("Hacke", True): ("AshLeftHand_Pickaxe_Hold", "Werkzeug/AS_BH_Mining_Loop_Seq_Hacke_MH"),
-         ("Beil", True): ("AshLeftHand_Hatchet_Hold", "Werkzeug/AS_BH_Wood-Chopping_Loop_Seq_Beil_MH")}   # Beil normal: einhändig, keine
+         ("Hacke", True): ("AshLeftHand_Pickaxe_Hold", "Werkzeug/A_Ash_Tool_Pickaxe_Hold_Loop"),
+         ("Beil", True): ("AshLeftHand_Hatchet_Hold", "Werkzeug/A_Ash_Tool_Axe_Hold_Loop")}   # Beil normal: einhändig, keine
 
 
 def cs_xf(seq, bone, t):

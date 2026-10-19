@@ -26,9 +26,9 @@ MH_ARCHER = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer"
 RTG_AKT = "/Game/Ash/Characters/Animations/RTG_Archer_To_MH"
 # Clip: (Quelle, Ziel-Name im Spiel, Messstelle als Anteil der Länge)
 CLIPS = {
-    "zielen": (f"{ARCHER_V}/InPlace/Bow_InPlace_Aim_Pull", "Bow_InPlace_Aim_Pull_MH", 0.98),
-    "ausweichen": (f"{ARCHER_V}/RootMotion/Bow_Dodge_B_01", "Bow_Dodge_B_01_MH", 0.40),
-    "treffer": (f"{ARCHER_V}/RootMotion/Bow_Hit_Reaction_B_01", "Bow_Hit_Reaction_B_01_MH", 0.30),
+    "zielen": (f"{ARCHER_V}/InPlace/Bow_InPlace_Aim_Pull", "A_Ash_BowMove_IP_Aim_Pull", 0.98),
+    "ausweichen": (f"{ARCHER_V}/RootMotion/Bow_Dodge_B_01", "A_Ash_BowMove_Dodge_B_01", 0.40),
+    "treffer": (f"{ARCHER_V}/RootMotion/Bow_Hit_Reaction_B_01", "A_Ash_BowMove_Hit_Reaction_B_01", 0.30),
 }
 SRC, TGT = unreal.RetargetSourceOrTarget.SOURCE, unreal.RetargetSourceOrTarget.TARGET
 AL, eal, MM = unreal.AnimationLibrary, unreal.EditorAssetLibrary, unreal.MathLibrary

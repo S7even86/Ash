@@ -13,7 +13,7 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
   nur bei Montage im Haupt-ABP und (Haltung 3 oder kein Paket-Kanal aktiv).
 - **Aktionen** (`DT_AshAnimations_Player`, Sicherung `Tools/ash_tables/backup/DT_AshAnimations_Player_vor_paket.csv`): Angriffe 1–3 je
   Haltung → `AS_*_Attack_0x` (`StateSlot`), Treffer-Reaktionen → `AS_*_Hurt_Light_*` (`UpperBody`), Rolle → `AS_BH_Roll_F` (`DefaultSlot`,
-  Rate 1,25), Tod → `Bewegung/AM_AshTod`. Jede Angriffs-Zeile hat eine eigene Animation (Kopie, z. B. `AS_2H_Attack_01_Seq_TwoHanded_MH`),
+  Rate 1,25), Tod → `Bewegung/AM_Ash_Death`. Jede Angriffs-Zeile hat eine eigene Animation (Kopie, z. B. `AS_2H_Attack_01_Seq_TwoHanded_MH`),
   weil das Kombo-Ziel in der Animation steckt; Oberkörper-Reaktionen ohne Wurzelbewegung.
 - **Kombo:** Klick → ESRPG `TryAttack`; läuft ein Angriff (`IsAttacking`, gesetzt von `BP_NotifyState_InteractionState`), merkt sich
   ESRPG `TryContinueAttack`; die Marke `BP_NotifyState_ContinueAttack` (NextAnim = Folgezeile) startet den nächsten Angriff, Treffer
@@ -50,7 +50,7 @@ Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor
 - **Handtest 3 (12.10. abends):** Zieh-Übergänge ohne „Is Locomotion“, Wegstecken 1H/2H sobald die Waffe nicht mehr diese Art ist
   (Schwert → Speer zeigt Wegstecken + Ziehen; Fackel ↔ Schwert über kurzen „nicht einhändig“-Impuls in `AshUpdate`); Zustandsmaschinen
   des Paket-ABP ohne „Neustart beim Wieder-Aktivieren“ (sonst nach jeder Montage Ziehen aus „bloße Hand“); Fackel-Arm aus beim Ziehen,
-  weich eingeblendet; `BS_AshDucken_1H/2H` als Kopie von `_BH` neu aufgebaut (alte Raster-Tabelle gab im Stand Rückwärts-Schleichen,
+  weich eingeblendet; `BS_Ash_Base_Crouch_1H/2H` als Kopie von `_BH` neu aufgebaut (alte Raster-Tabelle gab im Stand Rückwärts-Schleichen,
   `bewegung_setup.py ducken_neu`); Rolle blendet 0,5 s vor Ende aus, Laufsperre `DodgeRollSeconds` 0,7; Gegner-Hinrichtungen als
   Halte-Montagen `Bewegung/Jess/AM_*` (bleibt liegen, Ragdoll aus der Endpose), 2H-Gegner `AS_2H_Enemy_01/02` (vorn 180, hinten 140 cm).
   Paket-Zuordnung: Stich = vorn (`Execution_02`), Hieb = hinten (`Execution_01`), 2H eigene.
@@ -85,7 +85,7 @@ Fuß-Ausgleich-Knoten (überbrückt) und als Quelle für spätere Umrechnungen.
 |---|---|---|
 | Umrechner | `Bewegung/IK_AshManny` (Kopie Paket-IK-Rig), `Bewegung/RTG_AshManny_To_MH` | Mannequin → MetaHuman, Root-Motion-Ziel `root`; Ketten `Neck` (neck_01) und `Head` (head) getrennt, Zuordnung Neck←Neck, Head←Head |
 | Umgerechnet | `Bewegung/MH/*_MH` | 681 Sequenzen, 15 Blend Spaces, `ABP_SimpleSurvivalAnim_MH` (unverändert lassen) |
-| Bewegungs-ABP | `Bewegung/ABP_AshBewegung` | Kopie des Paket-ABP: Funktion `AshUpdate` liest die Ash-Figur (Tempo, Richtung, Luft, Ducken) und `AshHaltung` aus dem Körper-ABP; Ducken-Weiche mit `BS_AshDucken_BH/1H/2H`; Fuß-Ausgleich des Pakets überbrückt |
+| Bewegungs-ABP | `Bewegung/ABP_AshBewegung` | Kopie des Paket-ABP: Funktion `AshUpdate` liest die Ash-Figur (Tempo, Richtung, Luft, Ducken) und `AshHaltung` aus dem Körper-ABP; Ducken-Weiche mit `BS_Ash_Base_Crouch_BH/1H/2H`; Fuß-Ausgleich des Pakets überbrückt |
 | Körper | `GASP/ABP_AshPlayer_MH` | Linked Anim Graph `ABP_AshBewegung` (Tag `AshBewegung`) speist den Zwischenspeicher `GASPPose` (Name aus GASP-Zeit) |
 | Haltung | `ABP_AshPlayer_MH.AshFindPuppet` | `AshHaltung` 0 bloß / 1 einhändig (Schwert, Werkzeug, Stein, Fackel) / 2 zweihändig (Speer, Zweihänder, Stangenwaffe) / 3 ESRPG-Arme (alles andere); `AshHasItem` = Haltung 3 oder Blocken oder Zielen |
 | Fußschritte | Spur `AshSchritte` auf den `_MH`-Gang-Animationen | ESRPG-Marke `BP_Notify_Footstep` (foot_l/foot_r, Gehen/Joggen/Rennen) |
@@ -160,17 +160,17 @@ Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfol
 
 - **Quelle:** `Vendor/Bow_MocapAnimPack` (Lager → Ash, nicht im Git), Umrechner `Bewegung/IK_AshBogen` + `RTG_AshBogen_To_MH`, 82 Kopien in
   `Bewegung/MH/Bogen` (`bewegung_setup.py bogen_umrechner/bogen_umrechnen/bogen_pruefen`, headless möglich).
-- **Mischräume:** `BS_AshBogen_St/Cr` (Richtung × Tempo, 23 Proben, Tempo aus dem Standfuß gemessen, Wiedergabe skaliert über Tempo),
-  `AO_AshBogen_St/Cr` (17 Ziel-Posen additiv zu `Aim_CC`). `bewegung_setup.py bogen_misch` → danach einmal im Editor öffnen.
+- **Mischräume:** `BS_Ash_BowMocap_Stand/Cr` (Richtung × Tempo, 23 Proben, Tempo aus dem Standfuß gemessen, Wiedergabe skaliert über Tempo),
+  `AO_Ash_BowMocap_Stand/Cr` (17 Ziel-Posen additiv zu `Aim_CC`). `bewegung_setup.py bogen_misch` → danach einmal im Editor öffnen.
 - **Haltung 4:** Jess-Schicht `AshFindPuppet`: Name des Hand-Gegenstands enthält „bow“ → 4 (`bewegung_abp.mjs schicht_haltung`); Jess
   reicht die Pose durch, ESRPG-Ziel-Arme nur noch bei Haltung 3.
 - **ABP_AshFigur:** Weiche vor `AshVorOberkoerper` (`bewegung_abp.mjs bogen_abp` → `bogen_knoten` → `bewegung_setup.py bogen_abp_namen <Knoten>`):
-  bereit = Beine `BS_AshBogen_*` + Oberkörper ab `spine_01` `Bow_Patrol_Act_Idle01`; zielen (`ShouldAiming`) = BS + `AO_AshBogen_St` über
+  bereit = Beine `BS_AshBogen_*` + Oberkörper ab `spine_01` `Bow_Patrol_Act_Idle01`; zielen (`ShouldAiming`) = BS + `AO_Ash_BowMocap_Stand` über
   `ApplyMeshSpaceAdditive` (Gier/Neigung aus `AshBogenUpdate`, nach `AshUpdate` im EventGraph angehängt); Sprint = `Bow_Sprint`. Weichen 0,2 s.
 - **Drehung + Tempo:** `BP_AshPlayerCharacter.AshBogenDrehen` (aus `AshKomboLenken`): Bogen ohne Sprint → zur Kamera (Drehrate
   `AshBogenDrehTempo` 540), Gehtempo `AshBogenTempo` 200 cm/s; beim Ablegen alte Werte zurück (Tempo nur, wenn unser Wert noch drin steht).
 - **Zielen:** ESRPG `ItemSubInteraction` schaltet beim Loslassen schon aus = Halten; Zielkamera ESRPG (Arm 300 → 76 cm).
-- **Schießen:** `Charge_Start_Bow` → `Bow_St_Spannen_MH` (Kopie Idle01, Jess-Marken absolut), `Charge_Release_Bow` → `Bow_St_Shoot_Light_MH`
+- **Schießen:** `Charge_Start_Bow` → `A_Ash_BowMocap_Draw_ESRPG` (Kopie Idle01, Jess-Marken absolut), `Charge_Release_Bow` → `A_Ash_BowMocap_Shoot_ESRPG`
   (Schuss-Marke am Loslass-Moment 0,06 s), Kanal `UpperBody` (`bewegung_setup.py bogen_schuss`). Offen: starker Schuss, geduckter Schuss.
 - **Halterung:** Bögen Art 4 (abgelegt wie Rücken), Zieh-Animationen 8–11 `Bow_St/Cr_TakeUp/HideUp` (Hand über die Schulter; Take/HideDown
   greifen unten), Griff = linke Hand am höchsten.
