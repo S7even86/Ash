@@ -8,7 +8,9 @@ Grundlage: [essential-bow-abgucken.md](../../reference/essential-bow-abgucken.md
 
 ## Voraussetzungen
 - Paket liegt in `Ash/Content/Vendor/EssentialBowAndArrow` (19.10., Prüfung sauber).
-- S7even wählt den **Stil A, B oder C** (Bilder `Ash/Saved/UmrechnerProbe/EB_Uebersicht.png`); der Plan geht von **A** aus.
+- **Entscheidung S7even 19.10. (wie die Demo):** gezielter Schuss = **Stil A** (rechte Taste zielen, linke ziehen/lösen);
+  **Schnellschuss aus der Hüfte = Stil C** auf Linksklick ohne Zielen; der Bogen-Schlag (Kombo B1–B3) wandert auf die Nahkampf-Taste.
+  Stil B bleibt ungenutzt.
 - Umrechner UE5-Manny → MetaHuman: `RTG_AshManny_To_MH` (IK_AshManny, 4 IK-Ziele) – die Bogen-Knochen `bow`, `bow_string`,
   `arrow_bow_string`, `arrow_hand_r` des Pakets haben keine Kette und werden ignoriert.
 - Ash-Editor offen, kein Play; jede Aufgabe ein Bauschritt mit Prüfung und Commit (Lehre Bogen-Chat: halbe Bauschritte, Speichern prüfen).
