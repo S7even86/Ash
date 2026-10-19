@@ -1447,6 +1447,8 @@ if PART == "halter_ik":
         txt = node.export_text()
         if 'IKBone=(BoneName="hand_l")' in txt:
             continue   # linke Hand am Stiel (links_ik) nicht anfassen
+        if n.get_name() == "AnimGraphNode_TwoBoneIK_2":
+            continue   # Sehnen-Griff (add_bogen.mjs sehne_hand) stellt bogen_setup.py sehne_ik_knoten ein (mit Strecken)
         txt = re.sub(r"IKBone=\(BoneName=\"[^\"]*\"\)", 'IKBone=(BoneName="hand_r")', txt)
         txt = re.sub(r"EffectorLocationSpace=\w+", "EffectorLocationSpace=BCS_WorldSpace", txt)
         txt = re.sub(r"JointTargetLocationSpace=\w+", "JointTargetLocationSpace=BCS_BoneSpace", txt)

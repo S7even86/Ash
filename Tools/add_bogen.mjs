@@ -182,16 +182,25 @@ if (STEPS.includes("zittern")) {
 // S7even 19.10.: „nur zielen sieht aus, als hätte er die Sehne schon durchgezogen, ohne dass ein Pfeil aufliegt – beim Zielen die Hand weiter
 // vorn, zurück erst, wenn ein Pfeil drin liegt und er spannt“. Die Archer-Zielhaltung ist schon voll gezogen (Hände 67 cm, gespannt 75 cm).
 // Dritte Two Bone IK auf hand_r in ABP_AshFigur hinter Hüft- und Stiel-IK (Ziel Welt AshSehneZiel, Stärke AshSehneAlpha); AC_AshBogen.BgSehneHand
-// setzt beide jedes Bild auf jedem Rechner. Knoten-Einstellungen danach: bewegung_setup.py halter_ik (hand_r, Weltraum, Ellbogen aus der
+// setzt beide jedes Bild auf jedem Rechner; beim Spannen bleibt die IK an und führt die Finger auf der Zuglinie (StringRest -> StringFull). Knoten-Einstellungen danach: bewegung_setup.py halter_ik (hand_r, Weltraum, Ellbogen aus der
 // Animation, ohne Strecken). Stellknopf AC_AshBogen → Ash|Bogen → SehneHand (1 = Finger an der Sehne, 0 = wie die Animation)
 const SEHNE_HAND = `(fn BgSehneHand ()
-  ; zielen (Zustand 2) -> Finger-Sockel AshString_R an die Ruhelage der Sehne (StringRest am Skelett-Bogen AshBogenSK); spannen (3) mit dem
-  ; Spann-Anteil zurück zur Animation (die Sehne folgt dann der Hand); sonst aus
+  ; zielen (2): Finger-Sockel AshString_R an die Ruhelage der Sehne (StringRest am Skelett-Bogen AshBogenSK); spannen (3): Finger wandern auf der
+  ; Zuglinie StringRest -> StringFull mit dem Spann-Anteil (weich auslaufend), die Sehne folgt; gespannt (4) an StringFull; nach Schuss/Abbruch
+  ; gleiten sie zurück an die Sehne. S7even 19.10. mittags: „beim Ziehen wird der Pfeil krumm“ – vorher blendete die IK-Stärke beim Spannen von
+  ; 1 auf 0, die Hand lief im Bogen bis 32 cm neben der Zuglinie (Pfeil bis 45° schräg, check_bogen.py sehne_hand)
   (bind ch ${FIG})
   (bind mesh (Class|Character|GetMesh :self ch))
   (bind z ${V("Zustand")})
-  (bind soll (* ${W("SehneHand")} (select (== z 2) 1.0 (select (== z 3) (- 1.0 ${V("SpannAnteil")}) 0.0))))
-  (Variables|Default|SetSehneAlpha (Math|Interpolation|FInterpTo ${V("SehneAlpha")} soll (Utilities|Time|GetWorldDeltaSeconds) 12.0))
+  (bind s ${V("SpannAnteil")})
+  (bind dt (Utilities|Time|GetWorldDeltaSeconds))
+  (bind ziehen (and (>= z 3) (<= z 4)))
+  (Variables|Default|SetSehneZug (select ziehen
+    (Math|Interpolation|FInterpTo ${V("SehneZug")} (select (== z 4) 1.0 (* s (- 2.0 s))) dt 20.0)
+    (Math|Interpolation|FInterpTo ${V("SehneZug")} 0.0 dt 6.0)))
+  ; gespannt (4) bleibt die IK an: Finger am Anker auf der Zuglinie (SehneVoll; ohne Ausgleich am Ellbogen lag der Anker der Animation 21 cm
+  ; neben der Linie, mit Ausgleich ellbogen_gegen noch 8,5 cm – check_bogen.py zuglinie_spiel)
+  (Variables|Default|SetSehneAlpha (Math|Interpolation|FInterpTo ${V("SehneAlpha")} (* ${W("SehneHand")} (select (and (>= z 2) (<= z 4)) 1.0 0.0)) dt 12.0))
   (bind abp (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance :self mesh)))
   (bind it (Class|BPCharacterPlayer|GetUsableItemActor :self ch))
   (bind hat (Utilities|IsValidClass (Utilities|GetClass it)))
@@ -200,8 +209,11 @@ const SEHNE_HAND = `(fn BgSehneHand ()
     (if (and hat (> ${V("SehneAlpha")} 0.001))
       (for c (Actor|GetComponentsByClass :self it :ComponentClass "/Script/Engine.SkeletalMeshComponent")
         (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName c) "AshBogenSK")
-          ; Ziel des Handgelenks = Ruhelage minus Versatz Handgelenk -> Finger (hängt nur an der Hand-Drehung, schaukelt sich nicht auf)
-          (Class|ABPAshFigur|SetAshSehneZiel :self abp :AshSehneZiel (- (Transformation|GetSocketLocation :self c :InSocketName "StringRest")
+          (bind ruhe (Transformation|GetSocketLocation :self c :InSocketName "StringRest"))
+          ; Ende des Zugs = Anker der Animation auf der Zuglinie: SehneVoll × Zugweg (Stellknopf, gemessen check_bogen.py sehne_hand)
+          (bind finger (+ ruhe (* (- (Transformation|GetSocketLocation :self c :InSocketName "StringFull") ruhe) (* ${V("SehneZug")} ${W("SehneVoll")}))))
+          ; Ziel des Handgelenks = Finger-Ziel minus Versatz Handgelenk -> Finger (hängt nur an der Hand-Drehung, schaukelt sich nicht auf)
+          (Class|ABPAshFigur|SetAshSehneZiel :self abp :AshSehneZiel (- finger
             (- (Transformation|GetSocketLocation :self mesh :InSocketName "AshString_R") (Transformation|GetSocketLocation :self mesh :InSocketName "hand_r")))))))))`;
 if (STEPS.includes("sehne_hand")) {
   const ABP = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
@@ -230,7 +242,7 @@ if (STEPS.includes("sehne_hand")) {
     await compile(ABP, false);
     console.log("ASH-BG sehne_hand: IK eingebaut");
   }
-  await ensureVars(BG, [["SehneAlpha", "float"], ["SehneHand", "float", werte]]);
+  await ensureVars(BG, [["SehneAlpha", "float"], ["SehneZug", "float"], ["SehneHand", "float", werte], ["SehneVoll", "float", werte]]);
   await compile(BG, false);
   await writeFn(BG, "BgSehneHand", [], SEHNE_HAND);
   await compile(BG, false);
@@ -255,6 +267,39 @@ if (STEPS.includes("sehne_hand")) {
   await compile(BG);
   console.log(await call("read_graph_dsl", { graph: { refPath: `${BG}:BgSehneHand` } }));
   console.log("ASH-BG sehne_hand fertig – danach bewegung_setup.py halter_ik, SehneHand = 1, speichern");
+}
+
+// S7even 19.10. mittags („beim Ziehen wird der Pfeil krumm“), Messung check_bogen.py zuglinie_spiel: die Ellbogen-Beugung des Bogenarms
+// (lowerarm_l, AshEllbogenRot 20°, Knochenraum) dreht Hand und Bogen mit – im Spiel lag der Anker der Zughand gespannt 21 cm neben der
+// Zuglinie des Bogens (ohne Beugung 0,0 cm). Ausgleich: Transform-Knoten hand_l direkt hinter dem Ellbogen-Knoten, Gegendrehung
+// AshEllbogenGegenRot im Raum des Unterarms (Elternraum), Anteil AshEllbogenAlpha – der Arm bleibt gebeugt, der Bogen zeigt wie in der
+// Animation. Knoten-Einstellungen und Gegendrehung: bogen_setup.py ellbogen_gegen_knoten
+if (STEPS.includes("ellbogen_gegen")) {
+  const ABP = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  const graph = { refPath: `${ABP}:AnimGraph` };
+  await ensureVars(ABP, [["AshEllbogenGegenRot", { refPath: "/Script/CoreUObject.Rotator" }, { category: "Ash|Bogen" }]]);
+  await compile(ABP, false);
+  const ag = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) ag.push([n, await info(n)]);
+  if (ag.some(([, i]) => /Transform\(Modify\)Bone-Bone:hand_l$/.test(i.type_id ?? "") || (/Transform\(Modify\)Bone$/.test(i.type_id ?? "") && i.input_pins.some(p => /Rotation/.test(p.name) && p.connected_pins?.length)))) {
+    console.log("ASH-BG ellbogen_gegen: Knoten schon da (oder ein freier Transform-Knoten mit Drehung – erst bogen_setup.py ellbogen_gegen_knoten)");
+  } else {
+    const [vor, vi] = ag.find(([, i]) => /Bone:lowerarm_l$/.test(i.type_id ?? ""));
+    const nach = vi.output_pins[0].connected_pins[0].node;
+    const ni = await info(nach);
+    const nk = ni.input_pins.findIndex(p => (p.connected_pins ?? []).some(q => q.node.refPath === vor.refPath));
+    const mb = await call("create_node", { graph, type_id: "Animation|SkeletalControls|Transform(Modify)Bone", pos: { x: 900, y: 900 } });
+    const gr = await call("create_node", { graph, type_id: "Variables|Ash|Bogen|GetAshEllbogenGegenRot", pos: { x: 700, y: 1100 } });
+    const ga = await call("create_node", { graph, type_id: "Variables|Default|GetAshEllbogenAlpha", pos: { x: 700, y: 1160 } });
+    const [mi, gri, gai] = await Promise.all([mb, gr, ga].map(info));
+    await call("break_pins", { output_pin: pin(vor, "out", 0), input_pin: pin(nach, "in", nk) });
+    await call("connect_pins", { output_pin: pin(vor, "out", 0), input_pin: pin(mb, "in", idx(mi.input_pins, ["ComponentPose"])) });
+    await call("connect_pins", { output_pin: pin(mb, "out", 0), input_pin: pin(nach, "in", nk) });
+    await call("connect_pins", { output_pin: pin(gr, "out", 0), input_pin: pin(mb, "in", idx(mi.input_pins, ["Rotation"])) });
+    await call("connect_pins", { output_pin: pin(ga, "out", 0), input_pin: pin(mb, "in", idx(mi.input_pins, ["Alpha"])) });
+    await compile(ABP, false);
+    console.log("ASH-BG ellbogen_gegen: Transform-Knoten hinter dem Ellbogen eingebaut", mi.input_pins.map(p => p.name));
+  }
 }
 
 if (STEPS.includes("bauteil")) {

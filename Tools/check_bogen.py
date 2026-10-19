@@ -2438,7 +2438,13 @@ def sh_gespannt(name):
         v = griff - kerbe
         seit = (v - achse * v.dot(achse)).length()
         dk = (kerbe - fing).length()
-        print(f"{TAG} Pfeil {name} gespannt: Kerbe–Finger {dk:.1f} cm, Achse–Griff {seit:.1f} cm, Hände {h:.0f} cm, Zustand {zustand()}")
+        ruhe, voll = sk.get_socket_location("StringRest"), sk.get_socket_location("StringFull")
+        lin = (ruhe - griff).normal()
+        anteil = (fing - ruhe).dot(lin) / max((voll - ruhe).length(), 1.0)
+        fv = fing - griff
+        fseit = (fv - lin * fv.dot(lin)).length()
+        print(f"{TAG} Pfeil {name} gespannt: Kerbe–Finger {dk:.1f} cm, Achse–Griff {seit:.1f} cm, Hände {h:.0f} cm, Finger auf der Zuglinie bei "
+              f"{anteil:.3f} des Zugwegs, seitlich {fseit:.1f} cm, Zustand {zustand()}")
         if dk > 3.0:
             err(f"{name} gespannt: Pfeil-Kerbe {dk:.1f} cm neben den Fingern (soll < 3)")
         if seit > 2.0:
@@ -2448,12 +2454,54 @@ def sh_gespannt(name):
     return fn
 
 
+# S7even 19.10. mittags: „beim Ziehen wird der Pfeil irgendwie krumm, komplett gespannt passt er wieder“ – während des Spannens: Finger auf der
+# Zuglinie (Griff -> Ruhelage der Sehne), Pfeil entlang der Linie
+def sh_ziehen(name):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        if not sk:
+            return
+        griff, ruhe, fing = it.get_actor_location(), sk.get_socket_location("StringRest"), m.get_socket_location("AshString_R")
+        linie = (ruhe - griff).normal()
+        v = fing - griff
+        seit = (v - linie * v.dot(linie)).length()
+        winkel = None
+        if pf and pf.is_visible() and pf.get_editor_property("static_mesh"):
+            xf = pf.get_world_transform()
+            achse = (xf.transform_location(unreal.Vector(1.0, 0.0, 0.0)) - xf.transform_location(unreal.Vector(0.0, 0.0, 0.0))).normal()
+            winkel = math.degrees(math.acos(max(-1.0, min(1.0, abs(achse.dot(linie))))))
+        st.setdefault("sh_zug", []).append((name, round(zustand()[1] or 0.0, 2), round(seit, 1), None if winkel is None else round(winkel, 1)))
+    return fn
+
+
+def sh_ziehen_soll(name):
+    def fn():
+        pr = [x for x in st.get("sh_zug", []) if x[0] == name]
+        print(f"{TAG} Ziehen {name}: (Spann-Anteil, Finger seitlich der Zuglinie cm, Pfeil-Winkel zur Linie °) {[x[1:] for x in pr]}")
+        if not pr:
+            err(f"{name} ziehen: keine Proben")
+        for _, s, seit, w in pr:
+            if seit > 2.0 or (w is not None and w > 2.0):
+                err(f"{name} ziehen bei Spann-Anteil {s}: Finger {seit} cm neben der Zuglinie, Pfeil {w}° schräg (soll < 2)")
+                break
+    return fn
+
+
+# Messung 19.10.: wo liegt der Anker der Zughand gespannt zur Zuglinie des Bogens (Anteil des Zugwegs, seitlich)? Ergebnis: mit Ellbogen-Beugung
+# 0,863 / 21,2 cm, ohne Beugung 1,000 / 0,0 cm, mit Ausgleich am Handgelenk (add_bogen.mjs ellbogen_gegen) 0,927 / 8,5 cm -> SehneVoll 0,927.
+# Für die Messung SehneHand in AC_AshBogen vorher auf 0 setzen (sonst hält der Sehnen-Griff die Finger auf der Linie)
+if PART == "zuglinie_spiel":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.4, lambda: kamera_gier(0.0)()), (6.5, equip("Ash_Bow_Hunter")),
+             (9.3, rechts(False)), (10.3, links(False)), (12.0, sh_gespannt("Anker")), (13.0, rechts(True)), (13.1, links(True)), (13.5, None)]
+
+
 if PART == "sehne_hand":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.4, lambda: kamera_gier(0.0)())]
     for i, b in enumerate(("Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Long", "Ash_Bow_Legend")):
         t = 6.5 + 7.0 * i
-        STEPS += [(t, equip(b)), (t + 2.8, rechts(False)), (t + 3.9, sh_zielen(b)), (t + 4.0, links(False)), (t + 5.6, sh_gespannt(b)),
-                  (t + 5.8, rechts(True)), (t + 5.9, links(True))]
+        STEPS += [(t, equip(b)), (t + 2.8, rechts(False)), (t + 3.9, sh_zielen(b)), (t + 4.0, links(False))] + \
+                 [(t + 4.1 + k * 0.1, sh_ziehen(b)) for k in range(9)] + \
+                 [(t + 5.05, sh_ziehen_soll(b)), (t + 5.6, sh_gespannt(b)), (t + 5.8, rechts(True)), (t + 5.9, links(True))]
     STEPS += [(6.5 + 7.0 * 4, None)]
 
 
@@ -2975,7 +3023,7 @@ DRALL_BILDER = (0.0, 60.0, 100.0, 140.0)
 ARM_BILD = next((x.split("=")[1] for x in sys.argv if x.startswith("--name=")), "jetzt")
 if PART == "arm_bild":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (7.8, kamera_gier(90.0)), (8.6, rechts(False)),
-             (9.8, lambda: bild(f"Arm_{ARM_BILD}_zielen")()), (10.2, links(False)), (11.8, lambda: bild(f"Arm_{ARM_BILD}_gespannt")()),
+             (9.8, lambda: bild(f"Arm_{ARM_BILD}_zielen")()), (10.2, links(False)), (10.65, lambda: bild(f"Arm_{ARM_BILD}_ziehen")()), (11.8, lambda: bild(f"Arm_{ARM_BILD}_gespannt")()),
              (12.2, links(True)), (12.6, rechts(True)), (13.0, None)]
 
 # S7even 19.10.: Schießstand (Tools/place_schiessstand.py) – an den Tisch, Jagdbogen, auf die 10-m-Scheibe schießen: Pfeil steckt in der Scheibe

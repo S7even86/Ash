@@ -950,6 +950,57 @@ if PART == "ellbogen_knoten":
     abp.modify()
     print(TAG, "ellbogen_knoten", k.get_name(), cdo.get_editor_property("AshEllbogenRot"), eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
+# Sehnen-Griff (add_bogen.mjs sehne_hand, dritte Two Bone IK auf hand_r): wie halter_ik, aber mit leichtem Strecken – mit dem Ausgleich am
+# Ellbogen (ellbogen_gegen) reichte der ausgestreckte Arm beim Zielen 3–6 cm nicht bis an die Sehne (S7even 19.10.)
+SEHNE_IK = "AnimGraphNode_TwoBoneIK_2"   # Knoten-Name in ABP_AshFigur (bewegung_setup.py halter_ik lässt ihn aus)
+SEHNE_STRECK = 1.15                       # höchstens 15 % länger (Stellknopf)
+if PART == "sehne_ik_knoten":
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    ik = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_TwoBoneIK) if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name() and n.get_name() == SEHNE_IK]
+    if len(ik) != 1:
+        fail(f"ABP_AshFigur: {SEHNE_IK} nicht gefunden")
+    node = ik[0].get_editor_property("node")
+    txt = node.export_text()
+    txt = re.sub(r"IKBone=\(BoneName=\"[^\"]*\"\)", 'IKBone=(BoneName="hand_r")', txt)
+    txt = re.sub(r"EffectorLocationSpace=\w+", "EffectorLocationSpace=BCS_WorldSpace", txt)
+    txt = re.sub(r"JointTargetLocationSpace=\w+", "JointTargetLocationSpace=BCS_BoneSpace", txt)
+    txt = re.sub(r"JointTarget=\(bUseSocket=False,BoneReference=\(BoneName=\"[^\"]*\"\)", 'JointTarget=(bUseSocket=False,BoneReference=(BoneName="lowerarm_r")', txt)
+    txt = re.sub(r"MaxStretchScale=[0-9.]+", f"MaxStretchScale={SEHNE_STRECK:.6f}", txt.replace("bAllowStretching=False", "bAllowStretching=True"))
+    node.import_text(txt)
+    ik[0].set_editor_property("node", node)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    print(TAG, "sehne_ik_knoten", [x for x in ik[0].get_editor_property("node").export_text().split(",") if "Stretch" in x or "IKBone" in x or "EffectorLocationSpace" in x],
+          eal.save_loaded_asset(abp, only_if_is_dirty=False))
+
+# S7even 19.10. mittags: die Beugung drehte den Bogen mit (Anker 21 cm neben der Zuglinie) -> Gegendrehung am Handgelenk hand_l
+# (Knoten aus add_bogen.mjs ellbogen_gegen): Elternraum (Unterarm), additiv, AshEllbogenGegenRot = Umkehrung von AshEllbogenRot.
+# Nach jeder Änderung von ELLBOGEN_GRAD/ELLBOGEN_ACHSE (Teil ellbogen_knoten) diesen Teil mitlaufen lassen
+if PART == "ellbogen_gegen_knoten":
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    unreal.SystemLibrary.collect_garbage()
+    mods = [n for n in unreal.ObjectIterator(unreal.AnimGraphNode_ModifyBone) if n.get_outermost() == abp.get_outermost() and "TRASH" not in n.get_path_name()]
+    knochen = lambda n: str(n.get_editor_property("node").get_editor_property("bone_to_modify").get_editor_property("bone_name"))
+    frei = [n for n in mods if knochen(n) == "hand_l"] or [n for n in mods if knochen(n) in ("None", "")]
+    if len(frei) != 1:
+        fail(f"ABP_AshFigur: {len(frei)} freie Transform-Knoten (erwartet 1 aus add_bogen.mjs ellbogen_gegen): {[(n.get_name(), knochen(n)) for n in mods]}")
+    k = frei[0]
+    node = k.get_editor_property("node")
+    br = node.get_editor_property("bone_to_modify")
+    br.set_editor_property("bone_name", "hand_l")
+    node.set_editor_property("bone_to_modify", br)
+    node.set_editor_property("translation_mode", unreal.BoneModificationMode.BMM_IGNORE)
+    node.set_editor_property("scale_mode", unreal.BoneModificationMode.BMM_IGNORE)
+    node.set_editor_property("rotation_mode", unreal.BoneModificationMode.BMM_ADDITIVE)
+    node.set_editor_property("rotation_space", unreal.BoneControlSpace.BCS_PARENT_BONE_SPACE)
+    k.set_editor_property("node", node)
+    unreal.BlueprintEditorLibrary.compile_blueprint(abp)
+    cdo = unreal.get_default_object(abp.generated_class())
+    rot = unreal.MathLibrary.rotator_from_axis_and_angle(unreal.Vector(*ELLBOGEN_ACHSE), ELLBOGEN_GRAD)
+    cdo.set_editor_property("AshEllbogenGegenRot", unreal.MathLibrary.negate_rotator(rot))   # NegateRotator = Umkehrung (über Quaternion)
+    abp.modify()
+    print(TAG, "ellbogen_gegen_knoten", k.get_name(), cdo.get_editor_property("AshEllbogenRot"), cdo.get_editor_property("AshEllbogenGegenRot"),
+          eal.save_loaded_asset(abp, only_if_is_dirty=False))
+
 # S7even 18.10. („abstehender Ellenbogen“ rechts beim Zielen): Unterarm-Drall zurücknehmen – lowerarm_r um DRALL_GRAD zurück, hand_r um
 # DRALL_GRAD wieder hin (Hand bleibt gleich ausgerichtet), Drehung um die Knochenachse X im Knochenraum. Knoten: add_bogen.mjs drall
 DRALL_GRAD = 0.0   # 19.10.: Drall steckt jetzt in den Animationsdaten (Tools/bogen_drall.py) – Knopf aus, sonst doppelt (vorher 60)
