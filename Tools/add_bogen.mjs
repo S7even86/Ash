@@ -143,6 +143,42 @@ const bgTick = (mitAnlauf, mitZiel) => `(fn BgTick ()
   ${mitZiel ? "(CallFunction|BgZielWechsel)" : ""}
   (CallFunction|BgLeerlauf))`;
 
+// AC_AshBogen.BgZittern (Schritt bauteil; Schritt zittern schreibt nur diese Funktion – bauteil schreibt das ganze Bauteil neu)
+const ZITTERN = `(fn BgZittern ()
+  ; eigener Rechner: voll gespannt länger als ZitternAb s -> Zielrichtung pendelt (Steuer-Drehung, wirkt auf Kamera UND Pfeil), wächst bis
+  ; ZitternEnde auf ZitternGrad; danach/sonst Pendel zurücknehmen. (Fertigkeiten-Faktor Zielwackeln folgt mit Paket 9)
+  (bind ch ${FIG})
+  (if (Pawn|IsLocallyControlled :self ch)
+    (bind pc (Pawn|GetController :self ch))
+    ; Runde 3: im Fokus (Koop) kein Zittern
+    (if (and (== ${V("Zustand")} 4) (not ${V("FkAn")}))
+      (if (<= ${V("VollSeit")} 0.0)
+        (Variables|Default|SetVollSeit ${NOW}))
+      (bind a (* (Math|Float|Clamp(Float) (/ (- (- ${NOW} ${V("VollSeit")}) ${W("ZitternAb")}) (Math|Float|Max(Float) (- ${W("ZitternEnde")} ${W("ZitternAb")}) 0.1)) 0.0 1.0) ${W("ZitternGrad")}))
+      (bind g (* a (Math|Trig|Sin(Radians) (* ${NOW} 2.3))))
+      (bind n (* (* a 0.7) (Math|Trig|Sin(Radians) (+ (* ${NOW} 1.7) 1.3))))
+      ; Steuer-Drehung des Controllers + nur die Änderung des Pendels. S7even 19.10.: „mehr als 3 s zielen -> Maus reagiert nicht“ –
+      ; GetBaseAimRotation ist die Kamera-Drehung des letzten Bildes und schluckte jedes Bild die Mausbewegung (Prüfung maus_gespannt).
+      ; „Pawn|GetControlRotation“ nur mit :self Controller – mit :self Figur löst der DSL auf LastHitBy auf (Drehung 0, add_lockon.mjs)
+      (bind r (Pawn|GetControlRotation :self pc))
+      (Pawn|SetControlRotation :self pc :NewRotation (Math|Rotator|MakeRotator 0.0 (+ (.pitch r) (- n ${V("ZitterNeigung")})) (+ (.yaw r) (- g ${V("ZitterGier")}))))
+      (Variables|Default|SetZitterGier g)
+      (Variables|Default|SetZitterNeigung n)
+      (else
+        (Variables|Default|SetVollSeit 0.0)
+        (if (or (!= ${V("ZitterGier")} 0.0) (!= ${V("ZitterNeigung")} 0.0))
+          (bind r2 (Pawn|GetControlRotation :self pc))
+          (Pawn|SetControlRotation :self pc :NewRotation (Math|Rotator|MakeRotator 0.0 (- (.pitch r2) ${V("ZitterNeigung")}) (- (.yaw r2) ${V("ZitterGier")})))
+          (Variables|Default|SetZitterGier 0.0)
+          (Variables|Default|SetZitterNeigung 0.0))))))`;
+if (STEPS.includes("zittern")) {
+  await compile(BG, false);
+  await writeFn(BG, "BgZittern", [], ZITTERN);
+  await compile(BG);
+  console.log(await call("read_graph_dsl", { graph: { refPath: `${BG}:BgZittern` } }));
+  console.log("ASH-BG zittern geschrieben – danach bogen_setup.py speichern");
+}
+
 if (STEPS.includes("bauteil")) {
   await ensureVars(BG, [
     // Zustand: 0 kein Bogen, 1 bereit, 2 zielen, 3 spannen, 4 gespannt, 5 Schlag (Runde 2) – Server setzt, alle lesen (ABP/Prüfungen)
@@ -425,31 +461,7 @@ if (STEPS.includes("bauteil")) {
       (Variables|Default|SetSprungAktiv false)))
   (Variables|Default|SetWarLuft luft))`);
 
-  await writeFn(BG, "BgZittern", [], `(fn BgZittern ()
-  ; eigener Rechner: voll gespannt länger als ZitternAb s -> Zielrichtung pendelt (Steuer-Drehung, wirkt auf Kamera UND Pfeil), wächst bis
-  ; ZitternEnde auf ZitternGrad; danach/sonst Pendel zurücknehmen. (Fertigkeiten-Faktor Zielwackeln folgt mit Paket 9)
-  (bind ch ${FIG})
-  (if (Pawn|IsLocallyControlled :self ch)
-    (bind pc (Pawn|GetController :self ch))
-    ; Runde 3: im Fokus (Koop) kein Zittern
-    (if (and (== ${V("Zustand")} 4) (not ${V("FkAn")}))
-      (if (<= ${V("VollSeit")} 0.0)
-        (Variables|Default|SetVollSeit ${NOW}))
-      (bind a (* (Math|Float|Clamp(Float) (/ (- (- ${NOW} ${V("VollSeit")}) ${W("ZitternAb")}) (Math|Float|Max(Float) (- ${W("ZitternEnde")} ${W("ZitternAb")}) 0.1)) 0.0 1.0) ${W("ZitternGrad")}))
-      (bind g (* a (Math|Trig|Sin(Radians) (* ${NOW} 2.3))))
-      (bind n (* (* a 0.7) (Math|Trig|Sin(Radians) (+ (* ${NOW} 1.7) 1.3))))
-      ; GetBaseAimRotation statt GetControlRotation: den löste der DSL auf die Controller-Fassung mit LastHitBy auf (Drehung 0)
-      (bind r (Pawn|GetBaseAimRotation :self ch))
-      (Pawn|SetControlRotation :self pc :NewRotation (Math|Rotator|MakeRotator 0.0 (+ (.pitch r) (- n ${V("ZitterNeigung")})) (+ (.yaw r) (- g ${V("ZitterGier")}))))
-      (Variables|Default|SetZitterGier g)
-      (Variables|Default|SetZitterNeigung n)
-      (else
-        (Variables|Default|SetVollSeit 0.0)
-        (if (or (!= ${V("ZitterGier")} 0.0) (!= ${V("ZitterNeigung")} 0.0))
-          (bind r2 (Pawn|GetBaseAimRotation :self ch))
-          (Pawn|SetControlRotation :self pc :NewRotation (Math|Rotator|MakeRotator 0.0 (- (.pitch r2) ${V("ZitterNeigung")}) (- (.yaw r2) ${V("ZitterGier")})))
-          (Variables|Default|SetZitterGier 0.0)
-          (Variables|Default|SetZitterNeigung 0.0))))))`);
+  await writeFn(BG, "BgZittern", [], ZITTERN);
 
   {
     const g = await graphNames(BG);

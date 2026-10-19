@@ -12,6 +12,7 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   maus_gespannt (1 Spieler, 19.10.): Maus-Eingabe gleich nach dem vollen Spannen und 3 s danach – Steuerung und Kamera drehen mit
 #   schiessstand (19.10.): an den Schießstand-Tisch, Jagdbogen, Schuss auf die 10-m-Scheibe -> Pfeil steckt darin (Bild Schiessstand)
 #   wegstecken_haltung (19.10.): Bogen ziehen, dieselbe Taste = wegstecken -> Haltung zurück auf 0 (ohne Waffe)
 #   zuglinie_ausrichten (18.10. abends): ÄNDERT die Hand-Sockel AshGrip_Bow_<…> – jeder Bogen minimal gedreht, bis die Zuglinie durch AshString_R läuft
@@ -2884,6 +2885,17 @@ if PART == "kamera_lang":
             [(21.1, kl_maus(False)), (21.2, kl_soll("nur zielen")), (21.4, rechts(True)),
              (22.0, rechts(False)), (22.8, links(False)), (35.0, kl_maus(True))] + [(35.0 + k / 30.0, kl_probe("gespannt")) for k in range(30)] + \
             [(36.1, kl_maus(False)), (36.2, kl_soll("gespannt")), (36.4, links(True)), (36.8, rechts(True)), (37.2, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+# S7even 19.10.: „wenn man mehr als 3 Sekunden aimt, reagiert die Maussteuerung eine Zeit nicht mehr“ – kamera_lang prüfte „gespannt“ erst
+# nach dem Ablassen (ZitternEnde); hier Maus-Eingabe direkt nach dem vollen Spannen und 3 s danach (Zustand 4)
+if PART == "maus_gespannt":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, kamera_gier(90.0)),
+             (8.0, rechts(False)), (8.8, links(False)), (10.4, zustand_ist("voll gespannt", 4)), (10.5, kl_maus(True))] + \
+            [(10.5 + k / 30.0, kl_probe("gespannt sofort")) for k in range(30)] + \
+            [(11.6, kl_maus(False)), (11.7, kl_soll("gespannt sofort")), (13.0, zustand_ist("3 s gespannt", 4)), (13.0, kl_maus(True))] + \
+            [(13.0 + k / 30.0, kl_probe("gespannt 3 s")) for k in range(30)] + \
+            [(14.1, kl_maus(False)), (14.2, kl_soll("gespannt 3 s")), (14.4, links(True)), (14.8, rechts(True)), (15.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
 # S7even 18.10.: Vergleichsbilder Stellknopf Unterarm-Drall (bogen_setup.py DRALL_GRAD), zielend und gespannt, Spielersicht
