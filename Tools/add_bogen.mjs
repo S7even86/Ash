@@ -1579,6 +1579,19 @@ const tickEss = `(fn BgTick ()
   (CallFunction|BgZielWechsel)
   (CallFunction|BgLeerlauf))`;
 
+// BgHalten: Spann-Clip -> Halte-Schleife (Schritte essential und halten)
+const BGHALTEN = `(fn BgHalten ()
+  ; Server. Nach dem Spann-Clip (SpannClip s, Schnellschuss SchnellSpannzeit) übernimmt die Halte-Schleife, einmal je Spannen.
+  ; S7even 19.10. abends („kurz vor voll geladen ein Fehler“): Schleife 0,25 s vor dem Clip-Ende starten und 0,25 s einblenden (bogen_setup essential_werte) – sonst Lücke/Ruck
+  (bind z ${V("Zustand")})
+  (if (< z 3)
+    (Variables|Default|SetHaltLaeuft false))
+  (bind zieht (or (and (>= z 3) (<= z 4)) (== z 7)))
+  (bind ab (select (== z 7) ${W("SchnellSpannzeit")} ${W("SpannClip")}))
+  (if (and zieht (and (not ${V("HaltLaeuft")}) (>= (- ${NOW} ${V("SpannStart")}) (- ab 0.25))))
+    (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellHalten")} (select ${GD} ${W("HaltZeileCr")} ${W("HaltZeile")})))
+    (Variables|Default|SetHaltLaeuft true)))`;
+
 if (STEPS.includes("essential")) {
   const ABP = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
   await ensureVars(ABP, [["AshBogenGespannt", "bool"]]);
@@ -1676,16 +1689,7 @@ if (STEPS.includes("essential")) {
   (if (and (>= ${V("SpannAnteil")} 1.0) (== z 3))
     (Variables|Default|SetZustand 4)))`);
 
-  await writeFn(BG, "BgHalten", [], `(fn BgHalten ()
-  ; Server. Nach dem Spann-Clip (SpannClip s, Schnellschuss SchnellSpannzeit) übernimmt die Halte-Schleife, einmal je Spannen
-  (bind z ${V("Zustand")})
-  (if (< z 3)
-    (Variables|Default|SetHaltLaeuft false))
-  (bind zieht (or (and (>= z 3) (<= z 4)) (== z 7)))
-  (bind ab (select (== z 7) ${W("SchnellSpannzeit")} ${W("SpannClip")}))
-  (if (and zieht (and (not ${V("HaltLaeuft")}) (>= (- ${NOW} ${V("SpannStart")}) ab)))
-    (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellHalten")} (select ${GD} ${W("HaltZeileCr")} ${W("HaltZeile")})))
-    (Variables|Default|SetHaltLaeuft true)))`);
+  await writeFn(BG, "BgHalten", [], BGHALTEN);
 
   await writeFn(BG, "BgSchiessen", [], `(fn BgSchiessen ()
   ; Server: Pfeil (BP_AshPfeil) aus der Hand zum Zielpunkt der Kamera, Tempo/Schaden nach Spannung, Pfeil -1, Bogen-Haltbarkeit -1,
@@ -2048,4 +2052,12 @@ if (STEPS.includes("ao_ende")) {
   ; Aufgabe 5: Zielversatz am Graph-Ende nur beim Zielen/Spannen (AshBogenZiel) oder gespannt (Schuss-Kombo ohne Zielen: kein Versatz)
   (Variables|Default|SetAshZielAlpha (Math|Interpolation|FInterpTo (Variables|Default|GetAshZielAlpha) (select (or (Variables|Default|GetAshBogenZiel) (Variables|Default|GetAshBogenGespannt)) 1.0 0.0) (Utilities|Time|GetWorldDeltaSeconds) 10.0)))`);
   await compile(A, false);
+}
+
+
+// ---- 19.10. abends: nur BgHalten neu (Schleife 0,1 s vor dem Clip-Ende, siehe BGHALTEN) – ohne den ganzen Schritt essential
+if (STEPS.includes("halten")) {
+  await writeFn(BG, "BgHalten", [], BGHALTEN);
+  await compile(BG, false);
+  console.log("ASH-BG halten: Halte-Schleife startet 0,25 s vor dem Ende des Spann-Clips (BlendIn 0,25)");
 }

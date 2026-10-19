@@ -3911,6 +3911,12 @@ if PART == "finger_mass":
              (8.5, rechts(False)), (9.9, finger_mass("zielend")), (10.0, links(False)), (11.3, finger_mass("gespannt")), (11.4, links(True)), (11.9, rechts(True)), (12.3, None)]
 
 
+# S7even 19.10. abends: „kurz bevor er voll geladen ist, ein Fehler in der Animation“ – Zughand-Tempo je Bild ab dem Spannbeginn (1,5 s)
+if PART == "spann_zuck":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)),
+             (8.5, rechts(False)), (9.8, links(False))] + [(9.8 + i / 60.0, zuck_probe) for i in range(1, 100)] + [(11.6, zuck_auswerten), (11.7, links(True)), (12.2, rechts(True)), (12.6, None)]
+
+
 # Unbekannter Teil -> abbrechen, bevor Standardwerte verändert werden oder Play startet (17.10.: ein Lauf ohne STEPS hing, sein Aufräumen
 # lief nie, ZeitlupeFaktor 1,0 blieb am Bogen-Bauteil stehen und wurde später mitgespeichert)
 if "STEPS" not in globals():

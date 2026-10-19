@@ -2071,6 +2071,10 @@ if PART == "essential_werte":
     for r in rows:
         if r and r[0] in ("Ash_Bogen_Ess_Spannen_St", "Ash_Bogen_Ess_Spannen_Cr"):
             r[2] = re.sub(r"InPlayRate=[-0-9.]+", "InPlayRate=0.500000", r[2])
+        # S7even 19.10. abends („kurz vor voll geladen ein Fehler“): Halte-Schleife 0,25 s weich einblenden, sie startet 0,25 s vor dem
+        # Clip-Ende (add_bogen.mjs BGHALTEN) – mit 0,1 s blieb ein kleiner Ruck (Zughand 29 cm/s), Messung check_bogen.py spann_zuck
+        if r and r[0] in ("Ash_Bogen_Ess_Halten_St", "Ash_Bogen_Ess_Halten_Cr"):
+            r[2] = re.sub(r"BlendInTime=[-0-9.]+", "BlendInTime=0.250000", r[2])
     buf = io.StringIO()
     csv.writer(buf, lineterminator=chr(10)).writerows(rows)
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
