@@ -50,7 +50,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 - Halter-Sockel der Waffen am Körper selbst ausrichten (Sockel `AshHalter_L_/R_/Ruecken_<Name>`, Vorschau = Spiel) → Anleitung §41.1 (Chat „Animationen“ 12.–13.10.)
 - Abnahme Block 8 (Koop in zwei Fenstern, Host beendet Welt, Esc im Standalone, Hammer per Klick) → Abnahme-Seite JymP8Q1RJRocW6vEQ9q8et.
 - `L_AshTests` speichern (Wasserfläche, Schwimm-Volumen, Reibung 12).
-- **Werkbereich im Raum Herstellen (19.10.)**: steht nur im offenen Editor, `L_AshTests` ist **nicht gespeichert**, weil dort noch der ungespeicherte Schießstand des Bogen-Chats liegt. Nach deinem Ja zum Schießstand: Karte speichern (oder nach einem Editor-Neustart `Tools/ue_remote.py G:/Game/Tools/place_werkbereich.py`, dann speichern). Danach selbst ausprobieren: Stationen öffnen, aus der Kiste herstellen → Anleitung §49
+- **Werkbereich im Raum Herstellen (19.10.)**: aufgebaut und gespeichert. Selbst ausprobieren: Stationen öffnen, mit Zutaten aus der Kiste herstellen (Eisen/Stahl vorher `ke * AshTestBeruf Schmieden 3`) → Anleitung §49
 
 **Entscheidungen aus den Chats (Abgleich 17.10.)**
 - **Eilig:** Fab-Sale-Auswahl (Seite 9x6QofJKnaSVteeXrh76zG, 20 Ja/Vielleicht, ca. 216 €) – Sale endet **17.10. um 23 Uhr**. Kaufen macht S7even. (Chat „Offen“)
