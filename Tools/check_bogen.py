@@ -3405,10 +3405,13 @@ def sva_koerper():
     return out
 
 
-def sva_aufbau():
+ESSENTIAL = "/Game/Ash/Characters/Animations/Bewegung/MH/EssentialBow/"   # Essential Bow auf dem MetaHuman (19.10., Aufgabe 1)
+
+
+def sva_aufbau(anim=f"{ARCHER}Bow_InPlace_Aim_Pull_MH", zeit=1.45):
     alle = {a.get_actor_label(): a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.SkeletalMeshActor)}
     m = alle["AshSV_Koerper"].skeletal_mesh_component
-    m.override_animation_data(unreal.load_asset(f"{ARCHER}Bow_InPlace_Aim_Pull_MH"), False, False, 1.45, 0.0)
+    m.override_animation_data(unreal.load_asset(anim), False, False, zeit, 0.0)
     m.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
     bs = []
     for k, _ in SVA:
@@ -3437,6 +3440,27 @@ def sva_pruefen():
 
 if PART == "sehne_alle":
     STEPS = [(6.0, setup), (6.5, sva_aufbau), (7.5, sva_pruefen), (7.8, None)]
+
+
+def sva_anim(name, zeit):
+    # im Spiel wechselt override_animation_data die Animation nur beim ersten Mal (Sparrow 19.10.) -> abspielen, Zeit, anhalten
+    def fn():
+        m, _ = st["sva"]
+        m.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+        m.play_animation(unreal.load_asset(f"{ESSENTIAL}{name}_MH"), False)
+        m.set_position(zeit, False)
+        m.set_play_rate(0.0)
+        print(f"{TAG} Haltung {name} bei {zeit:.2f} s")
+    return fn
+
+
+# Essential Bow (19.10., Plan Aufgabe 2): Zugweg je Bogen in der gespannten Haltung Stil A (Draw_A_Loop), dazu Zielen A (Finger an der
+# Ruhelage?) und gespannt Stil C (Schnellschuss). Werte -> bogen_griff.py zugweg Hunter=… (Stil A ist der Maßstab)
+if PART == "sehne_essential":
+    STEPS = [(6.0, setup), (6.5, lambda: sva_aufbau(f"{ESSENTIAL}UE5_Draw_A_Loop_Seq_MH", 1.0)), (7.5, sva_pruefen),
+             (7.7, sva_anim("UE5_Aim_A_Loop_Seq", 1.0)), (8.5, sva_pruefen),
+             (8.7, sva_anim("UE5_Draw_C_Loop_Seq", 1.0)), (9.5, sva_pruefen),
+             (9.7, sva_anim("UE5_Draw_Crouch_A_Loop_Seq", 1.0)), (10.5, sva_pruefen), (10.8, None)]
 
 
 # S7even 18.10. abends: „dreh alle vier Hand-Sockel minimal auf die Zuglinie, Griff bleibt in der Faust“ – live in der vollen Spannhaltung
@@ -3516,10 +3540,18 @@ if PART == "sehne_zug":
 if PART == "zuglinie_ausrichten":
     STEPS = [(6.0, setup), (6.5, sva_aufbau), (7.5, sva_pruefen), (7.6, zuglinie_ausrichten), (8.3, sva_pruefen), (8.6, None)]
 
+# Essential (19.10., Aufgabe 2): Griff-Sockel auf die Essential-Spannhaltung Stil A drehen, danach A zielend, C und geduckt gegenprüfen.
+# ÄNDERT die Sockel AshGrip_Bow_* am Körper – danach speichern: ue_remote "bogen_griff.py speichern_koerper"
+if PART == "zuglinie_essential":
+    STEPS = [(6.0, setup), (6.5, lambda: sva_aufbau(f"{ESSENTIAL}UE5_Draw_A_Loop_Seq_MH", 1.0)), (7.5, sva_pruefen), (7.6, zuglinie_ausrichten),
+             (8.3, sva_pruefen), (8.5, sva_anim("UE5_Aim_A_Loop_Seq", 1.0)), (9.3, sva_pruefen),
+             (9.5, sva_anim("UE5_Draw_C_Loop_Seq", 1.0)), (10.3, sva_pruefen),
+             (10.5, sva_anim("UE5_Draw_Crouch_A_Loop_Seq", 1.0)), (11.3, sva_pruefen), (11.6, None)]
+
 PREPARE = {}
 if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
     PREPARE[PART] = sv_koerper
-if PART in ("sehne_alle", "zuglinie_ausrichten", "sehne_zug"):
+if PART in ("sehne_alle", "zuglinie_ausrichten", "sehne_zug", "sehne_essential", "zuglinie_essential"):
     PREPARE[PART] = sva_koerper
 if PART in EINGRIFFE:
     PREPARE[PART] = eingriff_vorbereiten

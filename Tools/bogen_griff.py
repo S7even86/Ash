@@ -386,3 +386,11 @@ if PART == "liste":
         bp = unreal.load_asset(p)
         m = teile(bp)["AshMesh"]
         print(TAG, bp.get_name(), "Modell", m.get_editor_property("static_mesh").get_name(), "AshMesh", rel(m))
+
+
+if PART == "speichern_koerper":
+    # nach check_bogen.py zuglinie_* (Sockel im Spiel gedreht): Körper-Modell speichern
+    b = unreal.load_asset(BODY)
+    b.modify()
+    print(TAG, "speichern_koerper:", eal.save_loaded_asset(b, only_if_is_dirty=False),
+          {k: [round(v, 1) for v in (lambda r: (r.roll, r.pitch, r.yaw))(b.find_socket(f"AshGrip_Bow_{k}").get_socket_local_transform().rotation.rotator())] for k in ("Hunter", "Wood", "Long", "Legend")})
