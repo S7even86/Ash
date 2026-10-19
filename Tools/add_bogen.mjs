@@ -1201,7 +1201,8 @@ if (STEPS.includes("biegen")) {
     (bind bk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
     (bind z (Class|ACAshBogen|GetZustand :self bk))
     ; Essential 19.10.: auch beim Zielen (2, Zughand schon an der Wange) und beim Schnellschuss (7); nicht beim Nachladen (6, Hand am Köcher)
-    (Variables|Default|SetZiehtSoll (select (or (and (>= z 2) (<= z 4)) (== z 7)) 1.0 0.0))
+    ; Schuss-Kombo (Zustand 5, AC_AshBogen.SchussRolle 16..18): Sehne folgt der Zughand wie beim Spannen
+    (Variables|Default|SetZiehtSoll (select (or (or (and (>= z 2) (<= z 4)) (== z 7)) (> (Class|ACAshBogen|GetSchussRolle :self bk) 0)) 1.0 0.0))
     (CallFunction|SehneAusrichten :Dt DeltaTimeX)
     (else
       ; Vorschau (Animations-Übersicht, Bogen per „Add Preview Asset“ am Sockel): kein Spieler – Sehne folgt der Hand des Vorschau-Körpers,
@@ -1914,7 +1915,9 @@ if (STEPS.includes("schusskombo")) {
       (bind ok (CallFunction|BgPfeilWaehlen))
       (if ok
         (CallFunction|BgPfeilAbschuss :Spann ${W("SchussKomboSpann")})
-        (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor ${W("RuckLeicht")}))
+        ; Rückmeldung wie im Paket (S7even 19.10.): Mündungs-Effekt am Pfeilstart (P_ShootingPulse des Pakets) + Kamera-Ruck wie beim starken Schuss
+        (Effects|SpawnEmitterAtLocation :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_ShootingPulse.P_ShootingPulse" :Location (CallFunction|BgPfeilStart) :Scale (Math|Vector|MakeVector :X 0.5 :Y 0.5 :Z 0.5))
+        (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor ${W("RuckStark")}))
       (CallFunction|BgPfeilZeigen :An false))
     (else
       (if (!= ${V("SchussRolle")} 0)

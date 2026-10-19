@@ -2105,3 +2105,18 @@ if PART == "essential_werte":
         acdo.set_editor_property(k, unreal.Rotator(0.0, 0.0, 0.0))
     abp.modify()
     print(TAG, "essential_werte: ABP Ellbogen 0", eal.save_loaded_asset(abp, only_if_is_dirty=False))
+
+
+# ---- Schuss-Kombo-Töne (S7even 19.10.: „Rückmeldung wie im Paket“): Sehne + Schuss + Nachschwingen an der Paket-Marke der Kombo-Clips
+if PART == "essential_toene_kombo":
+    for n, t in (("UE5_Attack_10_Seq_MH", 0.34), ("UE5_Attack_13_Seq_MH", 0.16), ("UE5_Attack_14_Seq_MH", 0.15)):
+        sq = unreal.load_asset(f"{EB_MH}/{n}")
+        if "AshTon" in [str(x) for x in AL.get_animation_notify_track_names(sq)]:
+            AL.remove_animation_notify_events_by_track(sq, "AshTon")
+        else:
+            AL.add_animation_notify_track(sq, "AshTon")
+        for tt, ton in ((max(t - 0.12, 0.01), "String/SC_Bow_String_Start"), (t, "Shoot/SC_Bow_Shoot"), (t + 0.04, "Shoot/SC_Bow_Shoot_StringVibration")):
+            ev = AL.add_animation_notify_event(sq, "AshTon", tt, unreal.AnimNotify_PlaySound)
+            ev.set_editor_property("sound", unreal.load_asset(f"{BOW_SND}/{ton}"))
+        sq.modify()
+        print(TAG, "essential_toene_kombo", n, eal.save_loaded_asset(sq, only_if_is_dirty=False))
