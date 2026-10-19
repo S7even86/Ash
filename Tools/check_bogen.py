@@ -3887,6 +3887,30 @@ if PART == "pfeil_mass":
              (10.0, links(False)), (11.3, pfeil_mass("gespannt")), (11.4, links(True)), (11.9, rechts(True)), (12.3, None)]
 
 
+# S7even 19.10. abends (Bild): „Finger nicht an der Sehne und am Pfeilende“ – AshString_R liegt fest an hand_r, die Finger krümmen sich in der
+# Essential-Haltung anders. Messen: Finger-Sockel gegen Fingerknochen (zielend, gespannt), dazu Sehnen-Ende und Pfeil-Kerbe
+def finger_mass(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        f = m.get_socket_location("AshString_R")
+        out = {}
+        for b in ("hand_r", "index_01_r", "index_02_r", "index_03_r", "middle_01_r", "middle_02_r", "middle_03_r", "thumb_03_r"):
+            if m.does_socket_exist(b):
+                out[b] = round((m.get_socket_location(b) - f).length(), 1)
+        mitte = (m.get_socket_location("index_02_r") + m.get_socket_location("middle_02_r")) * 0.5
+        rel = m.get_socket_transform("middle_02_r", unreal.RelativeTransformSpace.RTS_WORLD).inverse_transform_location(mitte)
+        relf = m.get_socket_transform("middle_02_r", unreal.RelativeTransformSpace.RTS_WORLD).inverse_transform_location(f)
+        sehne = sk.get_socket_location("sehne") if sk else None
+        print(f"{TAG} Finger {label}: Abstand AshString_R zu {out}; Mitte index_02/middle_02 im Raum von middle_02_r ({rel.x:.1f}, {rel.y:.1f}, {rel.z:.1f}), "
+              f"AshString_R dort ({relf.x:.1f}, {relf.y:.1f}, {relf.z:.1f}); Sehnen-Ende zu AshString_R {(sehne - f).length() if sehne else -1:.1f} cm, zur Fingermitte {(sehne - mitte).length() if sehne else -1:.1f} cm, Zustand {zustand()}")
+    return fn
+
+
+if PART == "finger_mass":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)),
+             (8.5, rechts(False)), (9.9, finger_mass("zielend")), (10.0, links(False)), (11.3, finger_mass("gespannt")), (11.4, links(True)), (11.9, rechts(True)), (12.3, None)]
+
+
 # Unbekannter Teil -> abbrechen, bevor Standardwerte verändert werden oder Play startet (17.10.: ein Lauf ohne STEPS hing, sein Aufräumen
 # lief nie, ZeitlupeFaktor 1,0 blieb am Bogen-Bauteil stehen und wurde später mitgespeichert)
 if "STEPS" not in globals():

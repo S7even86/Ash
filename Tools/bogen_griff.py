@@ -388,6 +388,19 @@ if PART == "liste":
         print(TAG, bp.get_name(), "Modell", m.get_editor_property("static_mesh").get_name(), "AshMesh", rel(m))
 
 
+# S7even 19.10. abends (Bild beim Zielen): „Finger nicht an der Sehne und am Pfeilende“ – AshString_R lag fest an hand_r (Archer-Haltung
+# 18.10.), in der Essential-Haltung 11,5 cm von den Fingergelenken weg (check_bogen.py finger_mass). Jetzt am Mittelfinger-Knochen
+# middle_02_r, Versatz = Mitte zwischen index_02_r und middle_02_r (gemessen im Spiel) – folgt der Fingerkrümmung in jeder Haltung.
+# Danach: check_bogen.py zuglinie_essential (Griff-Sockel auf die neue Zuglinie), speichern_koerper, sehne_essential -> zugweg.
+if PART == "finger":
+    b = unreal.load_asset(BODY)
+    so = b.find_socket("AshString_R")
+    so.set_socket_parent(b, "middle_02_r")
+    so.set_socket_local_transform(unreal.Transform(unreal.Vector(0.2, 0.3, 1.2), unreal.Rotator(0.0, 0.0, 0.0), EINS))
+    b.modify()
+    print(TAG, "finger: AshString_R an middle_02_r (0.2, 0.3, 1.2)", eal.save_loaded_asset(b, only_if_is_dirty=False))
+
+
 if PART == "speichern_koerper":
     # nach check_bogen.py zuglinie_* (Sockel im Spiel gedreht): Körper-Modell speichern
     b = unreal.load_asset(BODY)
