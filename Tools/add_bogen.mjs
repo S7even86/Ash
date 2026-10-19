@@ -1978,7 +1978,25 @@ if (STEPS.includes("schusskombo")) {
   (if (and (and (and (not ${ZIELT}) (or (< z 3) (== z 5))) frei) pf)
     (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer true))
   (return true))`);
-  await writeFn(BG, "BgTick", [], tickEss.replace("(CallFunction|BgAnlaufStopp)", "(CallFunction|BgSchussKombo)\n  (CallFunction|BgAnlaufStopp)"));
+  // S7even 19.10. abends: „wenn der Bogen ohne Zielen in der Hand ist, liegt kein Pfeil drin“ – wie die Kampfhaltung im Paket: Pfeil liegt
+  // in Zustand 1 eingelegt (sofern Vorrat), weg ohne Bogen (0). Wächter PfeilAn: Nachricht an den Bogen nur bei Wechsel.
+  await ensureVars(BG, [["PfeilAn", "bool"]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgPfeilZeigen", [["An", "bool"]], `(fn BgPfeilZeigen (An)
+  ; Pfeil auf der Sehne: Nachricht an den Bogen (Server) -> IsCharged (repliziert, OnRep schaltet das Bauteil Arrow); AshBogenPfeil legt
+  ; ihn an Finger und Auflage. Nur bei Wechsel senden (PfeilAn), BgPfeilRuhe ruft jedes Bild.
+  (if (!= An ${V("PfeilAn")})
+    (Variables|Default|SetPfeilAn An)
+    (Interfaces|BPIUsableItem|SetChargedStateBPI(Message) :self (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG}) :NewCharged An)))`);
+  await writeFn(BG, "BgPfeilRuhe", [], `(fn BgPfeilRuhe ()
+  ; Server, jedes Bild: Bogen gesenkt in der Hand (1) -> Pfeil eingelegt, wenn Vorrat; kein Bogen (0) -> Pfeil weg
+  (bind z ${V("Zustand")})
+  (if (== z 1)
+    (bind pf (CallFunction|BgPfeilWaehlen))
+    (CallFunction|BgPfeilZeigen :An pf))
+  (if (== z 0)
+    (CallFunction|BgPfeilZeigen :An false)))`);
+  await writeFn(BG, "BgTick", [], tickEss.replace("(CallFunction|BgAnlaufStopp)", "(CallFunction|BgSchussKombo)\n  (CallFunction|BgPfeilRuhe)\n  (CallFunction|BgAnlaufStopp)"));
   // Melee-Versatz des Bogens in der Hand (alle Rechner, in BgSehneHand): Schlag 11..15 -> SchlagVersatz, sonst 0, weich
   await writeFn(BG, "BgSehneHand", [], SEHNE_HAND.replace(
     `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))`,

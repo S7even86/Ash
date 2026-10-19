@@ -1780,9 +1780,13 @@ if PART == "werte":
     cdo.set_editor_property("MinSpann", MIN_SPANN)
     cdo.set_editor_property("TempoMin", TEMPO_MIN)
     cdo.set_editor_property("PfeilArten", PFEILARTEN)
-    cdo.set_editor_property("SpannZeile", unreal.DataTableRowHandle(data_table=dt, row_name=SPANN_ZEILE))
-    cdo.set_editor_property("SchussZeileSt", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_ST))
-    cdo.set_editor_property("SchussZeileCr", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_CR))
+    # 19.10. abends: seit Essential (essential_werte) zeigen SpannZeile/SchussZeile* auf Ash_Bogen_Ess_*; die Archer-Zeilen hier nur noch,
+    # solange die Ess-Zeilen fehlen. (Ein „werte“-Lauf hatte SpannZeile/SchussZeileSt auf Archer zurückgesetzt – zwei Spann-Animationen
+    # hintereinander, S7even 19.10. abends; gefunden über check_bogen.py spann_zuck: Montage zeigte Bow_St_Spannen_Ash_MH.)
+    if "Ash_Bogen_Ess_Spannen_St" not in [str(n) for n in unreal.DataTableFunctionLibrary.get_data_table_row_names(dt)]:
+        cdo.set_editor_property("SpannZeile", unreal.DataTableRowHandle(data_table=dt, row_name=SPANN_ZEILE))
+        cdo.set_editor_property("SchussZeileSt", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_ST))
+        cdo.set_editor_property("SchussZeileCr", unreal.DataTableRowHandle(data_table=dt, row_name=SCHUSS_ZEILE_CR))
     cdo.set_editor_property("PfeilHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset(DT_PROJ), row_name=PFEIL_HANDLE))
     # LeerlaufZeilen/-Cr, SprungZeilen, LandeZeilen setzt der Teil „mocap“ (S7even 17.10.: Ganzkörper aus dem Mocap-Paket)
     cdo.set_editor_property("LeerlaufVon", LEERLAUF[0])
@@ -2072,7 +2076,9 @@ if PART == "essential_werte":
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
     for r in rows:
         if r and r[0] in ("Ash_Bogen_Ess_Spannen_St", "Ash_Bogen_Ess_Spannen_Cr"):
-            r[2] = re.sub(r"InPlayRate=[-0-9.]+", "InPlayRate=0.500000", r[2])
+            # 19.10. abends (check_bogen.py spann_zuck: Montage zeigte Rate 1,0 trotz InPlayRate 0,5): ESRPGs TryPlayMontageorAnimation
+            # übernimmt die Zeilen-Rate nicht -> Dehnung über rate_scale des Clips (unten), Zeile wieder 1,0
+            r[2] = re.sub(r"InPlayRate=[-0-9.]+", "InPlayRate=1.000000", r[2])
         # S7even 19.10. abends („kurz vor voll geladen ein Fehler“): Halte-Schleife 0,25 s weich einblenden, sie startet 0,25 s vor dem
         # Clip-Ende (add_bogen.mjs BGHALTEN) – mit 0,1 s blieb ein kleiner Ruck (Zughand 29 cm/s), Messung check_bogen.py spann_zuck
         if r and r[0] in ("Ash_Bogen_Ess_Halten_St", "Ash_Bogen_Ess_Halten_Cr"):
@@ -2081,6 +2087,12 @@ if PART == "essential_werte":
     csv.writer(buf, lineterminator=chr(10)).writerows(rows)
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
     eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    # Spann-Clip (0,5 s) auf die Spannzeit 1,0 s (SpannClip) dehnen: rate_scale 0,5 am Clip (gilt auch in dynamischen Montagen)
+    for n in ("UE5_Draw_A_Begin_Seq_MH", "UE5_Draw_Crouch_A_Begin_Seq_MH"):
+        sq = unreal.load_asset(f"{EB_MH}/{n}")
+        sq.set_editor_property("rate_scale", 0.5)
+        sq.modify()
+        print(TAG, "essential_werte: rate_scale 0,5", n, eal.save_loaded_asset(sq, only_if_is_dirty=False), "Spieldauer", round(sq.get_play_length(), 2))
     bp = unreal.load_asset(BOGEN)
     cdo = unreal.get_default_object(bp.generated_class())
     H = lambda n: unreal.DataTableRowHandle(data_table=dt, row_name=n)

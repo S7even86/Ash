@@ -2284,20 +2284,24 @@ if (step === "bogen_pfeil") {
         ; S7even 19.10.: „Pfeil passt gespannt nicht genau zu den Bögen“ – vorher Handgelenk hand_r -> Handgelenk hand_l (Kerbe 7,7 cm neben
         ; den Fingern, Achse 3–5 cm am Griff vorbei); jetzt Finger-Sockel AshString_R -> Nullpunkt des Bogens (Hand-Sockel AshGrip_Bow_<…>,
         ; liegt mit StringRest auf der Zuglinie, check_bogen.py zuglinie_ausrichten)
-        (bind hr ${sock("AshString_R")})
+        ; S7even 19.10. abends: „ohne Zielen liegt kein Pfeil drin“ – Kerbe an der Sehne des Bogens (Sockel sehne des Skelett-Bogens:
+        ; folgt beim Spannen den Fingern AshString_R, ruht sonst in der Sehnen-Ruhelage), Rückfall Finger-Sockel ohne Skelett-Bogen
+        ; GetComponentByClass träfe ESRPGs leeres SkeletalMesh-Bauteil (Kerbe landete am Bogen-Nullpunkt) -> AshBogenSK per Bauteil-Tag (Tools: sk_tag, 19.10. abends)
+        (bind sk (Utilities|Array|Get(acopy) (Actor|GetComponentsByTag :self it :ComponentClass "/Script/Engine.SkeletalMeshComponent" :Tag "AshBogenSK") 0))
+        (bind hr (select (Utilities|IsValidClass (Utilities|GetClass sk)) (Transformation|GetSocketLocation :self sk :InSocketName "sehne") ${sock("AshString_R")}))
         ; S7even 19.10. abends (Bild): Spitze über den Zeigefinger der Bogenhand – Achse durch den Auflage-Sockel AshArrowRest_L (index_01_l,
         ; bogen_griff.py auflage, im Körper-Modell verschiebbar) statt durch den Bogen-Nullpunkt; Kerbe = PfeilKerbe cm hinter den Fingern (0 = auf der Sehne)
         (bind rot (Math|Rotator|FindLookatRotation hr ${sock("AshArrowRest_L")}))
         ; S7even 19.10. abends: „Spitze hinter der linken Hand“ – der Essential-Zug ist lang (Finger -> hand_l gespannt 86 cm, Pfeil 87 cm);
         ; Pfeil in der Hand um AC_AshBogen.PfeilDehnung gedehnt (1,2 -> 104 cm), Mitte = 43,5 × Dehnung − PfeilKerbe
         (bind f (Class|ACAshBogen|GetPfeilDehnung :self bk))
-        ; S7even 19.10. abends: Achse lief mitten durchs Holz -> PfeilSeite[Bogen] cm nach links (−Y der Blickdrehung) neben das Holz
+        ; S7even 19.10. abends: Achse lief mitten durchs Holz -> PfeilSeite[Bogen] cm nach rechts (+Y der Blickdrehung, S7even 19.10. abends Bild: „rechts vom Bogen, nicht links“) neben das Holz
         (bind ps (Class|ACAshBogen|GetPfeilSeite :self bk))
         (bind bi (Class|ACAshBogen|BgBogenIndex :self bk))
         (bind seite (select (Utilities|Array|IsValidIndex ps bi) (Utilities|Array|Get(acopy) ps bi) 0.0))
         (Transformation|SetRelativeScale3D :self smc :NewScale3D (Math|Vector|MakeVector f 1.0 1.0))
         (Transformation|SetWorldLocationAndRotation :self smc
-          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector (- (* 43.5 f) (Class|ACAshBogen|GetPfeilKerbe :self bk)) (* -1.0 seite) 0.0))
+          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector (- (* 43.5 f) (Class|ACAshBogen|GetPfeilKerbe :self bk)) seite 0.0))
           :NewRotation rot)))))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log(await call("read_graph_dsl", { graph: fg }));

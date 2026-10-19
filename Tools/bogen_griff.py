@@ -410,6 +410,7 @@ if PART == "auflage":
         b.rename_socket(so.get_editor_property("socket_name"), "AshArrowRest_L")
         so = b.find_socket("AshArrowRest_L")
     if "--neu" in sys.argv or not any(a.startswith("--behalten") for a in sys.argv):
+        # Seitlicher Abstand zum Holz kommt je Bogen aus AC_AshBogen.PfeilSeite (ash_boegen.csv, nach rechts) – der Sockel bleibt mittig
         so.set_socket_local_transform(unreal.Transform(unreal.Vector(2.25, -0.17, -1.99), unreal.Rotator(0.0, 0.0, 0.0), EINS))
     b.modify()
     print(TAG, "auflage: AshArrowRest_L an index_01_l", so.get_socket_local_transform().translation, eal.save_loaded_asset(b, only_if_is_dirty=False))

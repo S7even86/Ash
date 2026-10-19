@@ -2466,7 +2466,7 @@ def pfeil_sichtbar(label, soll):
     return fn
 
 
-# Essential 19.10. (Aufgabe 4): Zielen zeigt den Pfeil, Spannen -> gespannt -> Schuss -> Nachladen (6, Pfeil weg, ab 1,1 s wieder da) -> zielen;
+# Essential 19.10. (Aufgabe 4; abends: Pfeil liegt schon gesenkt eingelegt, sobald Vorrat da ist – BgPfeilRuhe): Zielen zeigt den Pfeil, Spannen -> gespannt -> Schuss -> Nachladen (6, Pfeil weg, ab 1,1 s wieder da) -> zielen;
 # Schnellschuss ohne Zielen (7) -> Schuss -> Nachladen -> gesenkt (1)
 def schlag_folge_merken():
     k = next((c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshKampf"), None)
@@ -2474,12 +2474,12 @@ def schlag_folge_merken():
 
 
 if PART == "ess_ablauf":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)), (8.35, pfeil_sichtbar("bereit", False)),
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)), (8.35, pfeil_sichtbar("bereit", True)),
              (8.5, rechts(False)), (9.2, zustand_ist("zielen", 2)), (9.25, pfeil_sichtbar("zielen", True)),
              (9.3, merken("e0")), (9.4, links(False)), (9.8, zustand_ist("spannen", 3)), (10.7, zustand_ist("gespannt", 4, 0.99)),
              (10.8, links(True)), (10.83, verbraucht("Schuss", "e0", -1, 1, -1)), (10.9, zustand_ist("Schuss -> nachladen", 6)), (11.2, pfeil_sichtbar("nach dem Schuss", False)),
              (12.2, pfeil_sichtbar("beim Nachladen", True)), (12.6, zustand_ist("nach dem Nachladen zielen", 2)),
-             (12.7, rechts(True)), (13.2, zustand_ist("gesenkt", 1)), (13.25, pfeil_sichtbar("gesenkt", False)),
+             (12.7, rechts(True)), (13.2, zustand_ist("gesenkt", 1)), (13.25, pfeil_sichtbar("gesenkt", True)),
              # Schuss-Kombo (Linksklick ohne Zielen, wie im Paket: Attack_10 -> 13 -> 14, Pfeil bei 0,34/0,16/0,15 s je Schlag, Tempo 1,0; Weiter-Fenster ab 0,5 s)
              (13.5, merken("q0")), (13.6, links(False)), (13.65, links(True)), (13.8, zustand_ist("Schuss-Kombo Schlag", 5)), (13.75, pfeil_sichtbar("Schuss-Kombo Start", True)),
              (14.1, verbraucht("Schuss-Kombo 1", "q0", -1, 1, -1)), (14.3, merken("q1")), (14.4, links(False)), (14.45, links(True)),
@@ -3887,9 +3887,24 @@ def pfeil_mass(label):
 def zuck_probe():
     m = pawn().get_editor_property("mesh")
     st.setdefault("zuck", []).append((unreal.SystemLibrary.get_game_time_in_seconds(world()), m.get_socket_location("hand_r"), m.get_socket_location("hand_l")))
+    ai = m.get_anim_instance()
+    mo = ai.get_current_active_montage() if ai else None
+    if mo and mo.get_name() not in st.setdefault("mo_seen", set()):
+        st["mo_seen"].add(mo.get_name())
+        try:
+            seg = mo.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0]
+            print(f"{TAG} Montage {mo.get_name()}: Länge {mo.get_play_length():.2f} s, Clip {seg.get_editor_property('anim_reference').get_name()}, Rate {seg.get_editor_property('anim_play_rate')}, "
+                  f"Start {seg.get_editor_property('anim_start_time')}, Ende {seg.get_editor_property('anim_end_time')}, Schleifen {seg.get_editor_property('looping_count')}, Slot {mo.get_editor_property('slot_anim_tracks')[0].get_editor_property('slot_name')}, BlendIn {mo.get_editor_property('blend_in').get_editor_property('blend_time')}, BlendOut {mo.get_editor_property('blend_out').get_editor_property('blend_time')}")
+        except Exception as e:
+            print(f"{TAG} Montage {mo.get_name()}: ? {e}")
+    abp_alpha = round(ai.get_editor_property("AshZielAlpha"), 2) if ai else -1
+    st.setdefault("abst", []).append((round(st["zuck"][-1][0] - st["zuck"][0][0], 2), round((m.get_socket_location("hand_r") - m.get_socket_location("hand_l")).length(), 1), zustand()[0], round(zustand()[1], 2),
+                                      (mo.get_name()[:22] if mo else "-"), round(ai.montage_get_position(mo), 2) if mo else -1, abp_alpha))
 
 
 def zuck_auswerten():
+    A = st.pop("abst", [])
+    print(f"{TAG} Handabstand je Bild (t, cm, Zustand, Anteil, Montage, Position, ZielAlpha): {A[::2]}")
     L = st.pop("zuck", [])
     out = []
     for (t0, r0, l0), (t1, r1, l1) in zip(L, L[1:]):
@@ -3939,9 +3954,8 @@ if PART == "finger_mass":
 
 
 # S7even 19.10. abends: „kurz bevor er voll geladen ist, ein Fehler in der Animation“ – Zughand-Tempo je Bild ab dem Spannbeginn (1,5 s)
-if PART == "spann_zuck":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)),
-             (8.5, rechts(False)), (9.8, links(False))] + [(9.8 + i / 60.0, zuck_probe) for i in range(1, 100)] + [(11.6, zuck_auswerten), (11.7, links(True)), (12.2, rechts(True)), (12.6, None)]
+if PART in ("spann_zuck", "spann_zuck_neigung0"):
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1))] +             ([(8.4, kamera_neigung(0))] if PART.endswith("neigung0") else []) + [(8.5, rechts(False)), (9.8, links(False))] + [(9.8 + i / 60.0, zuck_probe) for i in range(1, 100)] + [(11.6, zuck_auswerten), (11.7, links(True)), (12.2, rechts(True)), (12.6, None)]
 
 
 # S7even 19.10. abends: „ohne Munition soll auch die Linksklick-Kombo nicht gehen“ – Startinventar ohne Pfeile: Linksklick -> bleibt 1, kein Schlag;
@@ -3990,6 +4004,11 @@ def rest_mass(label):
         soll = mitte + hoch * 2.0
         xf1 = m.get_socket_transform("index_01_l", unreal.RelativeTransformSpace.RTS_WORLD)
         rel = xf1.inverse_transform_location(soll)
+        quer = unreal.MathLibrary.cross_vector_vector(hoch, achse).normal()
+        if quer.dot(pawn().get_actor_right_vector()) < 0: quer = quer * -1.0
+        q_rel = xf1.inverse_transform_direction(quer)
+        auf = m.get_socket_location("AshArrowRest_L") if m.does_socket_exist("AshArrowRest_L") else soll
+        print(f"{TAG} Auflage {label}: Querachse nach rechts (Figur) im Raum von index_01_l ({q_rel.x:.3f}, {q_rel.y:.3f}, {q_rel.z:.3f}); Auflage-Sockel zum Bogen-Nullpunkt quer {(auf - it.get_actor_location()).dot(quer):+.1f} cm (positiv = rechts vom Bogen)")
         print(f"{TAG} Auflage {label}: Soll-Auflage = Mitte index_01/02 + 2 cm hoch, im Raum von index_01_l ({rel.x:.2f}, {rel.y:.2f}, {rel.z:.2f}); "
               f"Finger->Soll {(soll - fin).length():.0f} cm, Finger->Bogen-Nullpunkt {(it.get_actor_location() - fin).length():.0f} cm, Hochachse {lang} {hoch}, Zustand {zustand()}")
     return fn
