@@ -212,3 +212,38 @@ if PART == "rezepte":
             getan.append((r[0], ZUTATEN[r[0]]))
     fehlt = [k for k in ZUTATEN if k not in [g[0] for g in getan]]
     print(TAG, "rezepte", getan, "fehlt", fehlt, "gespeichert", tabelle_schreiben(dt, rows))
+
+if PART == "zeilen_ein":
+    # Einblendzeit beliebiger Zeilen in DT_AshAnimations_Player setzen: bogen_leiter.py zeilen_ein Ash_Bogen_Ess_Ziel_St=0.25 Ash_Bogen_Ess_Ziel_Cr=0.25
+    # (19.10. spät: Ziel-Schleife nach dem Nachladen blendete in 0,1 s ein – Bogenhand 1215 cm/s; bogen_setup.py essential_zeilen trägt denselben Wert)
+    import re
+    wuensche = {a.split("=")[0]: float(a.split("=")[1]) for a in sys.argv[2:] if "=" in a}
+    dt = unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player")
+    rows = tabelle_rows(dt)
+    getan = []
+    for r in rows[1:]:
+        if r[0] in wuensche:
+            for j, feld in enumerate(r):
+                if "BlendInTime=" in feld:
+                    alt = re.search(r"BlendInTime=([0-9.]+)", feld).group(1)
+                    r[j] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={wuensche[r[0]]:.6f}", feld)
+                    getan.append((r[0], alt, wuensche[r[0]]))
+    print(TAG, "zeilen_ein", getan, "fehlt", [k for k in wuensche if k not in [g[0] for g in getan]], "gespeichert", tabelle_schreiben(dt, rows))
+
+if PART == "zielaus_ein":
+    # S7even 19.10. spät: „kurzer Glitch nach dem Nachladen“ – der Senk-Clip (ZielAus, Aim_Begin rückwärts) blendete in 0,05 s ein; nach dem
+    # Zielen ist die Pose fast gleich, nach dem Nachladen (Hand am Köcher/Sehne) sprang die Hand in diesen 0,05 s 31 cm. Einblendzeit 0,25 s.
+    import re
+    EIN = next((float(a) for a in sys.argv[2:] if a.replace(".", "").isdigit()), 0.25)
+    dt = unreal.load_asset("/Game/Ash/Characters/Animations/DT_AshAnimations_Player")
+    rows = tabelle_rows(dt)
+    mi = rows[0].index("MontageToPlay") if "MontageToPlay" in rows[0] else None
+    getan = []
+    for r in rows[1:]:
+        if r[0] in ("Ash_Bogen_Ess_ZielAus_St", "Ash_Bogen_Ess_ZielAus_Cr"):
+            for j, feld in enumerate(r):
+                if "BlendInTime=" in feld:
+                    alt = re.search(r"BlendInTime=([0-9.]+)", feld).group(1)
+                    r[j] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={EIN:.6f}", feld)
+                    getan.append((r[0], alt, EIN))
+    print(TAG, "zielaus_ein", getan, "gespeichert", tabelle_schreiben(dt, rows))

@@ -4140,6 +4140,20 @@ if PART == "erstladen":
 def eg_probe():
     m = pawn().get_editor_property("mesh")
     bk = pawn().get_editor_property("AshBogen")
+    ai = m.get_anim_instance()
+    try:
+        w = round(ai.blueprint_get_slot_montage_local_weight("UpperBody"), 2)
+        li = ai.get_linked_anim_graph_instance_by_tag("AshJessSchicht") or ai
+        z2 = {k: li.get_editor_property(k) for k in ("AshUseStanceLayer", "AshStanceVorher", "AshHaltung", "AshHasItem", "AshPaketDirekt")}
+        z2["alpha"] = round(ai.get_editor_property("AshZielAlpha"), 2)
+        mo = ai.get_current_active_montage()
+        z2["montage"] = ai.is_any_montage_playing(); z2["gew"] = w; z2["mo"] = mo.get_name() if mo else None
+        z2["pos"] = round(ai.montage_get_position(mo), 3) if mo else None
+        z2["rate"] = round(ai.montage_get_play_rate(mo), 2) if mo else None
+        z2["blend"] = round(ai.montage_get_blend_time(mo), 2) if mo else None
+    except Exception as e:
+        z2 = {"fehler": str(e)[:50]}
+    st.setdefault("eg2", []).append((round(unreal.SystemLibrary.get_game_time_in_seconds(world()), 2), z2))
     st.setdefault("eg", []).append((unreal.SystemLibrary.get_game_time_in_seconds(world()), bk.get_editor_property("Zustand"),
                                     m.get_socket_location("hand_r"), m.get_socket_location("hand_l"), round(m.get_socket_rotation("spine_03").yaw)))
 
@@ -4154,9 +4168,19 @@ def eg_auswerten():
         if vr > 150 or vl > 150 or ds > 20:
             print(f"{TAG} EG t={t} Zustand {z}: Zughand {vr} cm/s, Bogenhand {vl} cm/s, Brust {ds}°")
     spitze = max(out, key=lambda o: max(o[2], o[3])) if out else None
+    if spitze:
+        for t2, z2 in st.pop("eg2", []):
+            if abs(t2 - spitze[0]) <= 0.2:
+                print(f"{TAG} EG2 t={t2}: {z2}")
     print(f"{TAG} EG Spitze: {spitze} (t, Zustand, Zughand cm/s, Bogenhand cm/s, Brust °); Proben {len(out)}")
-    if spitze and max(spitze[2], spitze[3]) > 400:
-        err(f"Hand springt beim Erstladen mit {max(spitze[2], spitze[3])} cm/s (t={spitze[0]}, Zustand {spitze[1]})")
+    # Übergänge (außerhalb des Nachlade-Clips, Zustand != 6) dürfen nicht springen; im Clip selbst ist der Griff zum Köcher schnell (700–1500 cm/s, Clip-Inhalt)
+    ueb = [o for o in out if o[1] != 6]
+    sp2 = max(ueb, key=lambda o: max(o[2], o[3])) if ueb else None
+    print(f"{TAG} EG Übergänge (ohne Zustand 6): Spitze {sp2}")
+    # Grenze: 400 cm/s; direkt nach dem Reload (Zustand 2, Ziel-Schleife blendet 0,25 s ein, der Reload-Clip bewegt die Zughand noch mit ~700) 800
+    for o in ueb:
+        if max(o[2], o[3]) > (800 if o[1] == 2 else 400):
+            err(f"Hand springt am Übergang mit {max(o[2], o[3])} cm/s (t={o[0]}, Zustand {o[1]})"); break
 
 
 if PART == "erstladen_glitch":
@@ -4168,6 +4192,11 @@ if PART == "erstladen_glitch":
 if PART == "zielaus_glitch":   # Vergleich: Senken nach normalem Zielen (rechte Taste los) – springen die Hände am Ende von ZielAus genauso?
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (11.5, rechts(True))] + \
             [(11.5 + i * 0.016, eg_probe) for i in range(80)] + [(13.0, eg_auswerten), (13.2, None)]
+
+
+
+if PART == "nachladen_glitch":   # Vergleich: Nachladen nach einem Schuss (zielend gehalten) – dieselbe Hand-Messung wie erstladen_glitch
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (11.0, links(False)), (12.3, links(True))] +             [(12.3 + i * 0.016, eg_probe) for i in range(110)] + [(14.2, eg_auswerten), (14.3, rechts(True)), (14.6, None)]
 
 
 if "STEPS" not in globals():

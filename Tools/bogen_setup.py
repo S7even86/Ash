@@ -2027,12 +2027,12 @@ if PART == "essential_zeilen":
     zeilen = {}
     for h, s in (("St", ""), ("Cr", "Crouch_")):
         zeilen[f"Ash_Bogen_Ess_ZielAn_{h}"] = Z(f"UE5_Aim_{s}A_Begin_Seq", 0.15, 0.1)
-        zeilen[f"Ash_Bogen_Ess_Ziel_{h}"] = Z(f"UE5_Aim_{s}A_Loop_Seq", 0.1, 0.2, 1.0, 0.0, EB_LOOP)
+        zeilen[f"Ash_Bogen_Ess_Ziel_{h}"] = Z(f"UE5_Aim_{s}A_Loop_Seq", 0.25, 0.2, 1.0, 0.0, EB_LOOP)   # Einblendung 0,25 (19.10. spät: nach dem Nachladen sprang die Bogenhand bei 0,1 s, bogen_leiter.py zeilen_ein)
         zeilen[f"Ash_Bogen_Ess_Spannen_{h}"] = Z(f"UE5_Draw_{s}A_Begin_Seq", 0.1, 0.1)
         zeilen[f"Ash_Bogen_Ess_Halten_{h}"] = Z(f"UE5_Draw_{s}A_Loop_Seq", 0.1, 0.2, 1.0, 0.0, EB_LOOP)
         zeilen[f"Ash_Bogen_Ess_Schuss_{h}"] = Z(f"UE5_Release_{s}A_Seq", EB_SCHUSS_EIN, 0.2)
         zeilen[f"Ash_Bogen_Ess_Nachladen_{h}"] = Z(f"UE5_Reload_{s}Back_Seq", 0.1, 0.2)
-        zeilen[f"Ash_Bogen_Ess_ZielAus_{h}"] = Z(f"UE5_Aim_{s}A_Begin_Seq", 0.05, 0.25, -1.0, 0.33)   # rückwärts aus der Zielhaltung
+        zeilen[f"Ash_Bogen_Ess_ZielAus_{h}"] = Z(f"UE5_Aim_{s}A_Begin_Seq", 0.25, 0.25, -1.0, 0.33)   # rückwärts aus der Zielhaltung; Einblendung 0,25 (19.10. spät: nach dem Nachladen sprang die Hand bei 0,05 s um 31 cm, bogen_leiter.py zielaus_ein)
     zeilen["Ash_Bogen_Ess_Schnell_Spannen"] = Z("UE5_Draw_C_Begin_Seq", 0.1, 0.1)
     zeilen["Ash_Bogen_Ess_Schnell_Halten"] = Z("UE5_Draw_C_Loop_Seq", 0.1, 0.2, 1.0, 0.0, EB_LOOP)
     zeilen["Ash_Bogen_Ess_Schnell_Schuss"] = Z("UE5_Release_C_Seq", EB_SCHUSS_EIN, 0.25)
