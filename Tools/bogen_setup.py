@@ -1939,3 +1939,121 @@ if PART == "essential_pruefen":
         if w > 50:
             schlimm.append((p.split("/")[-1], round(w)))
     print(TAG, "Drall > 50° in", len(schlimm), "Kopien:", schlimm[:12])
+
+
+# ---- Essential Bow Aufgabe 3: Zielversätze + Montage-Zeilen (Logik/ABP-Knoten erst in Aufgabe 4, Archer-Zeilen bleiben als Rückfall)
+# Zielversatz-Posen: nicht-additive Kopien -> additiv (Drehung im Modellraum) gegen Bild 0 der jeweiligen Schleife; Winkel der Proben werden
+# aus der Zielrichtung (Hand links - Hand rechts) der Posen gemessen, nicht geraten.
+EB_LOOK = {"FC": (0, 0), "FU": (0, 1), "FD": (0, -1), "LC": (-1, 0), "LU": (-1, 1), "LD": (-1, -1), "RC": (1, 0), "RU": (1, 1), "RD": (1, -1)}
+EB_SETS = {"Aim_St": ("Aim", "", "UE5_Aim_A_Loop_Seq_MH"), "Draw_St": ("Draw", "", "UE5_Draw_A_Loop_Seq_MH"),
+           "Aim_Cr": ("Aim", "Crouch_", "UE5_Aim_Crouch_A_Loop_Seq_MH"), "Draw_Cr": ("Draw", "Crouch_", "UE5_Draw_Crouch_A_Loop_Seq_MH")}
+EB_SCHUSS_EIN, EB_LOOP = 0.12, 100   # Einblenden des Schusses wie Archer; Schleifen-Zeilen laufen 100 Runden (2 s × 100 > jede Haltezeit)
+
+
+def eb_pose(name):
+    return unreal.load_asset(f"{EB_MH}/{name}")
+
+
+def eb_richtung(seq, t=0.0):
+    # Zielrichtung der Pose: linke Hand (Bogen) minus rechte Hand (Sehne), als Gier/Neigung gegen die Figur (+X vorn)
+    import math
+    v = _cs(seq, "hand_l", t) - _cs(seq, "hand_r", t)
+    return math.degrees(math.atan2(v.y, v.x)), math.degrees(math.atan2(v.z, (v.x ** 2 + v.y ** 2) ** 0.5))
+
+
+def zeile_text2(anim_pfad, anim, slot, ein, aus, rate, start, loops=1):
+    return (f'(Anim="/Script/Engine.AnimSequence\'{anim_pfad}.{anim}\'",SlotName="{slot}",BlendInTime={ein:.6f},BlendOutTime={aus:.6f},'
+            f'InPlayRate={rate:.6f},LoopCount={loops},BlendOutTriggerTime=-1.000000,InTimeToStartMontageAt={start:.6f})')
+
+
+if PART == "essential_zeilen":
+    B = "/Game/Ash/Characters/Animations/Bewegung"
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    aes = unreal.get_editor_subsystem(unreal.AssetEditorSubsystem)
+    out = {}
+    # 1) Zielversätze
+    for setname, (art, h, basis_name) in EB_SETS.items():
+        basis = eb_pose(basis_name)
+        y0, p0 = eb_richtung(eb_pose(f"UE5_AimOffset_{art}_{h}A_FC_Seq_MH"))
+        gier = {k: eb_richtung(eb_pose(f"UE5_AimOffset_{art}_{h}A_{k}_Seq_MH")) for k in EB_LOOK}
+        # Spannweite = mittlerer Ausschlag der Seiten-/Hoch-Posen gegen FC (gerundet auf 5°)
+        yw = round(sum(abs(gier[k][0] - y0) for k in ("LC", "RC")) / 2 / 5) * 5
+        pw = round(sum(abs(gier[k][1] - p0) for k in ("FU", "FD")) / 2 / 5) * 5
+        yw, pw = max(yw, 30), max(pw, 30)
+        smp = []
+        for k, (sx, sy) in EB_LOOK.items():
+            sq = eb_pose(f"UE5_AimOffset_{art}_{h}A_{k}_Seq_MH")
+            sq.set_editor_property("additive_anim_type", unreal.AdditiveAnimationType.AAT_ROTATION_OFFSET_MESH_SPACE)
+            sq.set_editor_property("ref_pose_type", unreal.AdditiveBasePoseType.ABPT_ANIM_FRAME)
+            sq.set_editor_property("ref_pose_seq", basis)
+            sq.set_editor_property("ref_frame_index", 0)
+            eal.save_loaded_asset(sq, only_if_is_dirty=False)
+            s_ = unreal.BlendSample()
+            s_.set_editor_property("animation", sq)
+            s_.set_editor_property("sample_value", unreal.Vector(sx * yw, sy * pw, 0))
+            s_.set_editor_property("rate_scale", 1.0)
+            smp.append(s_)
+        ao_p = f"{B}/AO_AshEssential_{setname}"
+        ao = unreal.load_asset(ao_p)
+        if not ao:
+            fac = unreal.AimOffsetBlendSpaceFactoryNew()
+            fac.set_editor_property("target_skeleton", basis.get_editor_property("skeleton"))
+            ao = at.create_asset(f"AO_AshEssential_{setname}", B, unreal.AimOffsetBlendSpace, fac)
+        par = list(ao.get_editor_property("blend_parameters"))
+        for i, (nm, w) in ((0, ("Yaw", yw)), (1, ("Pitch", pw))):
+            par[i].set_editor_property("display_name", nm)
+            par[i].set_editor_property("min", -float(w))
+            par[i].set_editor_property("max", float(w))
+            par[i].set_editor_property("grid_num", 2)
+        ao.set_editor_property("blend_parameters", par)
+        ao.modify()
+        ao.set_editor_property("sample_data", smp)
+        aes.open_editor_for_assets([ao])
+        eal.save_loaded_asset(ao, only_if_is_dirty=False)
+        aes.close_all_editors_for_asset(ao)
+        out[setname] = (yw, pw, {k: (round(gier[k][0] - y0), round(gier[k][1] - p0)) for k in ("LC", "RC", "FU", "FD")}, len(ao.get_editor_property("sample_data")))
+    # 2) Zeilen (Kanal UpperBody): gezielt Stil A stehend/geduckt, Schnellschuss Stil C stehend
+    Z = lambda n, ein, aus, rate=1.0, start=0.0, loops=1: zeile_text2(f"{EB_MH}/{n}_MH", f"{n}_MH", "UpperBody", ein, aus, rate, start, loops)
+    zeilen = {}
+    for h, s in (("St", ""), ("Cr", "Crouch_")):
+        zeilen[f"Ash_Bogen_Ess_ZielAn_{h}"] = Z(f"UE5_Aim_{s}A_Begin_Seq", 0.15, 0.1)
+        zeilen[f"Ash_Bogen_Ess_Ziel_{h}"] = Z(f"UE5_Aim_{s}A_Loop_Seq", 0.1, 0.2, 1.0, 0.0, EB_LOOP)
+        zeilen[f"Ash_Bogen_Ess_Spannen_{h}"] = Z(f"UE5_Draw_{s}A_Begin_Seq", 0.1, 0.1)
+        zeilen[f"Ash_Bogen_Ess_Halten_{h}"] = Z(f"UE5_Draw_{s}A_Loop_Seq", 0.1, 0.2, 1.0, 0.0, EB_LOOP)
+        zeilen[f"Ash_Bogen_Ess_Schuss_{h}"] = Z(f"UE5_Release_{s}A_Seq", EB_SCHUSS_EIN, 0.2)
+        zeilen[f"Ash_Bogen_Ess_Nachladen_{h}"] = Z(f"UE5_Reload_{s}Back_Seq", 0.1, 0.2)
+        zeilen[f"Ash_Bogen_Ess_ZielAus_{h}"] = Z(f"UE5_Aim_{s}A_Begin_Seq", 0.05, 0.25, -1.0, 0.33)   # rückwärts aus der Zielhaltung
+    zeilen["Ash_Bogen_Ess_Schnell_Spannen"] = Z("UE5_Draw_C_Begin_Seq", 0.1, 0.1)
+    zeilen["Ash_Bogen_Ess_Schnell_Halten"] = Z("UE5_Draw_C_Loop_Seq", 0.1, 0.2, 1.0, 0.0, EB_LOOP)
+    zeilen["Ash_Bogen_Ess_Schnell_Schuss"] = Z("UE5_Release_C_Seq", EB_SCHUSS_EIN, 0.25)
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    for name, text in zeilen.items():
+        if name in namen:
+            rows[namen.index(name)] = [name, "(Montage=None)", text]
+        else:
+            rows.append([name, "(Montage=None)", text])
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    # 3) Töne (Spur AshTon): Sehne beim Spannen, Schuss + Nachschwingen beim Lösen (0,10 s), wie bei Archer
+    toene = {}
+    for s in ("", "Crouch_"):
+        toene[f"UE5_Draw_{s}A_Begin_Seq_MH"] = [(0.02, "String/SC_Bow_String_Start")]
+        toene[f"UE5_Release_{s}A_Seq_MH"] = [(0.10, "Shoot/SC_Bow_Shoot"), (0.14, "Shoot/SC_Bow_Shoot_StringVibration")]
+    toene["UE5_Draw_C_Begin_Seq_MH"] = [(0.02, "String/SC_Bow_String_Start")]
+    toene["UE5_Release_C_Seq_MH"] = [(0.10, "Shoot/SC_Bow_Shoot"), (0.14, "Shoot/SC_Bow_Shoot_StringVibration")]
+    for anim, liste_ in toene.items():
+        sq = eb_pose(anim)
+        if "AshTon" in [str(t) for t in AL.get_animation_notify_track_names(sq)]:
+            AL.remove_animation_notify_events_by_track(sq, "AshTon")
+        else:
+            AL.add_animation_notify_track(sq, "AshTon")
+        for t, ton in liste_:
+            ev = AL.add_animation_notify_event(sq, "AshTon", t, unreal.AnimNotify_PlaySound)
+            ev.set_editor_property("sound", unreal.load_asset(f"{BOW_SND}/{ton}"))
+        sq.modify()
+        eal.save_loaded_asset(sq, only_if_is_dirty=False)
+    print(TAG, "essential_zeilen: Zielversätze", out, "| Zeilen", len(zeilen), "| Töne", list(toene))
