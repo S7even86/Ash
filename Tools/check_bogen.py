@@ -2468,6 +2468,11 @@ def pfeil_sichtbar(label, soll):
 
 # Essential 19.10. (Aufgabe 4): Zielen zeigt den Pfeil, Spannen -> gespannt -> Schuss -> Nachladen (6, Pfeil weg, ab 1,1 s wieder da) -> zielen;
 # Schnellschuss ohne Zielen (7) -> Schuss -> Nachladen -> gesenkt (1)
+def schlag_folge_merken():
+    k = next((c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshKampf"), None)
+    print(f"{TAG} Schuss-Kombo: Schlag jetzt {k.get_editor_property('Schlag') if k else '?'} (16..18 = S1..S3)")
+
+
 if PART == "ess_ablauf":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)), (8.35, pfeil_sichtbar("bereit", False)),
              (8.5, rechts(False)), (9.2, zustand_ist("zielen", 2)), (9.25, pfeil_sichtbar("zielen", True)),
@@ -2475,10 +2480,11 @@ if PART == "ess_ablauf":
              (10.8, links(True)), (10.83, verbraucht("Schuss", "e0", -1, 1, -1)), (10.9, zustand_ist("Schuss -> nachladen", 6)), (11.2, pfeil_sichtbar("nach dem Schuss", False)),
              (12.2, pfeil_sichtbar("beim Nachladen", True)), (12.6, zustand_ist("nach dem Nachladen zielen", 2)),
              (12.7, rechts(True)), (13.2, zustand_ist("gesenkt", 1)), (13.25, pfeil_sichtbar("gesenkt", False)),
-             # Schnellschuss
-             (13.5, merken("q0")), (13.6, links(False)), (13.9, zustand_ist("Schnellschuss spannen", 7)), (13.95, pfeil_sichtbar("Schnellschuss", True)),
-             (14.3, links(True)), (14.33, verbraucht("Schnellschuss", "q0", -1, 1, -1)), (14.4, zustand_ist("Schnellschuss -> nachladen", 6)),
-             (16.2, zustand_ist("nach dem Schnellschuss gesenkt", 1)), (16.5, None)]
+             # Schuss-Kombo (Linksklick ohne Zielen, wie im Paket: Attack_10 -> 13 -> 14, Pfeil bei 0,26/0,12/0,12 s je Schlag)
+             (13.5, merken("q0")), (13.6, links(False)), (13.65, links(True)), (13.8, zustand_ist("Schuss-Kombo Schlag", 5)), (13.75, pfeil_sichtbar("Schuss-Kombo Start", True)),
+             (13.95, verbraucht("Schuss-Kombo 1", "q0", -1, 1, -1)), (14.3, merken("q1")), (14.4, links(False)), (14.45, links(True)),
+             (14.6, verbraucht("Schuss-Kombo 2", "q1", -1, 1, -1)), (15.5, schlag_folge_merken), (17.5, zustand_ist("nach der Schuss-Kombo gesenkt", 1)), (17.8, None)]
+
 
 
 if PART == "pfeil_lage":

@@ -1544,6 +1544,37 @@ if (STEPS.includes("drall")) {
 // Zustände neu: 6 nachladen (nach jedem Schuss), 7 Schnellschuss aus der Hüfte (Stil C, Linksklick ohne Zielen). Der Bogen-Schlag liegt
 // nicht mehr auf Linksklick. Zeilen: Ash_Bogen_Ess_* (bogen_setup.py essential_zeilen), Werte: bogen_setup.py essential_werte.
 // Schritt essential_abp: Zielversatz-Knoten in ABP_AshFigur nach „gespannt“ (AshBogenGespannt) zwischen Zielen- und Ziehen-Satz umschalten.
+const GD = `(Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ${FIG}))`;
+const tickEss = `(fn BgTick ()
+  ; Server: Zustand nachführen. 3/4 gezielt spannen, 7 Schnellschuss, 6 nachladen, 5 Schlag, sonst 0/1/2
+  (bind hat (CallFunction|BgHatBogen))
+  (bind z ${V("Zustand")})
+  (bind ziel ${ZIELT})
+  (if (or (or (== z 3) (== z 4)) (== z 7))
+    (if (and hat (or ziel (== z 7)))
+      ; Loslassen: ESRPG setzt beim Loslassen der linken Taste ShouldCharging aus (ItemMainInteraction -> SetChargingMode false)
+      (if (Class|BPCharacterBase|GetShouldCharging :self ${FIG})
+        (bind bi (CallFunction|BgBogenIndex))
+        (if (> (- ${NOW} ${V("SpannStart")}) (+ (Utilities|Array|Get(acopy) ${W("BogenSpannzeit")} bi) ${W("ZitternEnde")}))
+          (CallFunction|BgAbbrechen)
+          (else
+            (CallFunction|BgSpannRechnen)))
+        (else
+          (CallFunction|BgLoslassen)))
+      (else
+        (CallFunction|BgAbbrechen)))
+    (elif (== z 6)
+      (if hat
+        (CallFunction|BgNachladen)
+        (else
+          (Variables|Default|SetZustand 0)))
+      (else
+        (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
+        (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0))))))
+  (CallFunction|BgAnlaufStopp)
+  (CallFunction|BgZielWechsel)
+  (CallFunction|BgLeerlauf))`;
+
 if (STEPS.includes("essential")) {
   const ABP = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
   await ensureVars(ABP, [["AshBogenGespannt", "bool"]]);
@@ -1556,7 +1587,6 @@ if (STEPS.includes("essential")) {
     ["SpannClip", "float", werte], ["SchnellSpannzeit", "float", werte],
     ["SchussZeit", "float"], ["NachladenLaeuft", "bool"], ["NachladenPfeil", "bool"], ["ZielLaeuft", "bool"], ["ZielStart", "float"]]);
   await compile(BG, false);
-  const GD = `(Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ${FIG}))`;
 
   await writeFn(BG, "BgSchnellStarten", [], `(fn BgSchnellStarten ()
   ; Schnellschuss (Zustand 7): Draw_C_Begin, halbe Spannzeit (SchnellSpannzeit), Loslassen schießt – kein Zielen nötig
@@ -1721,35 +1751,6 @@ if (STEPS.includes("essential")) {
     (Variables|Default|SetZielWar ziel))
   (CallFunction|BgHalten))`);
 
-  const tickEss = `(fn BgTick ()
-  ; Server: Zustand nachführen. 3/4 gezielt spannen, 7 Schnellschuss, 6 nachladen, 5 Schlag, sonst 0/1/2
-  (bind hat (CallFunction|BgHatBogen))
-  (bind z ${V("Zustand")})
-  (bind ziel ${ZIELT})
-  (if (or (or (== z 3) (== z 4)) (== z 7))
-    (if (and hat (or ziel (== z 7)))
-      ; Loslassen: ESRPG setzt beim Loslassen der linken Taste ShouldCharging aus (ItemMainInteraction -> SetChargingMode false)
-      (if (Class|BPCharacterBase|GetShouldCharging :self ${FIG})
-        (bind bi (CallFunction|BgBogenIndex))
-        (if (> (- ${NOW} ${V("SpannStart")}) (+ (Utilities|Array|Get(acopy) ${W("BogenSpannzeit")} bi) ${W("ZitternEnde")}))
-          (CallFunction|BgAbbrechen)
-          (else
-            (CallFunction|BgSpannRechnen)))
-        (else
-          (CallFunction|BgLoslassen)))
-      (else
-        (CallFunction|BgAbbrechen)))
-    (elif (== z 6)
-      (if hat
-        (CallFunction|BgNachladen)
-        (else
-          (Variables|Default|SetZustand 0)))
-      (else
-        (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
-        (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0))))))
-  (CallFunction|BgAnlaufStopp)
-  (CallFunction|BgZielWechsel)
-  (CallFunction|BgLeerlauf))`;
   await writeFn(BG, "BgTick", [], tickEss);
 
   // Sehnen-Griff: Griff bleibt als Stellknopf (SehneHand, ab jetzt 0), dazu „gespannt“ an den ABP (Zielversatz-Satz) – alle Rechner
@@ -1848,4 +1849,111 @@ if (STEPS.includes("nahkampf")) {
     }
   } else console.log("ASH-BG Taste AshNahkampf schon da");
   await compile(CH, false);
+}
+
+
+// ---- Essential Bow 19.10. (S7even Handtest): Linksklick ohne Zielen = Schuss-Kombo wie im Paket (AC_AshKampf Rollen 16..18 = Attack_10/13/14,
+// Eingabe Schwer=true). Der Pfeil fliegt zur Paket-Marke (SchussKomboZeiten, echte Sekunden ab Schlagbeginn) mit fester Spannung SchussKomboSpann.
+// Melee-Versatz: bei den Nahkampf-Schlägen (11..15) rutscht der Griff im Paket 26 cm den Bogen hinab (SchlagVersatz, Bogenraum) – alle Rechner.
+if (STEPS.includes("schusskombo")) {
+  await ensureVars(BG, [["SchussRolle", "int"], ["SchussGetan", "bool"], ["SchussKomboZeiten", "float", liste], ["SchussKomboSpann", "float", werte],
+    ["SchlagVersatz", { refPath: "/Script/CoreUObject.Vector" }, werte], ["SchlagVersatzAlpha", "float"]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgPfeilAbschuss", [["Spann", "float"]], `(fn BgPfeilAbschuss (Spann)
+  ; Server: Pfeil (BP_AshPfeil) aus der Hand zum Zielpunkt der Kamera, Tempo/Schaden nach Spannung, Pfeil -1, Bogen-Haltbarkeit -1
+  (bind ch ${FIG})
+  (bind i (CallFunction|BgBogenIndex))
+  (Class|BPAshPlayerCharacter|SetAshLastAmmo :self ${V("AshFigur")} :AshLastAmmo ${V("PfeilArt")})
+  (bind start (CallFunction|BgPfeilStart))
+  (bind (zo zr) (GameLibrary|Utility|GetAimVariables (Pawn|GetController :self ch)))
+  (bind fern (+ zo (* (Math|Vector|GetForwardVector zr) 10000.0)))
+  (bind (h getroffen) (Collision|LineTraceByChannel :Start zo :End fern :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (b1 o1 t1 d1 l1 i1 n1 in1 p1 a1 c1 hb1 bo1 it1 e1 f1 s1 en1) (Collision|BreakHitResult h))
+  (bind rot (Math|Rotator|FindLookatRotation start (select getroffen i1 fern)))
+  (bind pfeil (Game|SpawnActorfromClass :Class "${PFEIL_C}" :SpawnTransform (Math|Transform|MakeTransform start rot) :CollisionHandlingOverride "AlwaysSpawn" :Owner ch))
+  (bind fak (* Spann (Utilities|Array|Get(acopy) ${W("BogenKraft")} i)))
+  (bind tmin ${W("TempoMin")})
+  (bind tempo (* (Utilities|Array|Get(acopy) ${W("BogenTempo")} i) (+ tmin (* (- 1.0 tmin) Spann))))
+  (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung (Math|Vector|GetForwardVector rot) :Tempo tempo :Faktor fak)
+  (Variables|Default|SetLetztesTempo tempo)
+  (CallFunction|BgPfeilAbziehen)
+  (Class|BPAshPlayerCharacter|AshBogenAbnutzen :self ${V("AshFigur")} :Container ${V("BogenContainer")} :Slot ${V("BogenSlot")}))`);
+  await spawnPins("BgPfeilAbschuss", { Instigator: "Variables|Default|GetFigur", ProjectileHandle: "Variables|Ash|Bogen|GetPfeilHandle" });
+  await compile(BG, false);
+  await writeFn(BG, "BgSchiessen", [], `(fn BgSchiessen ()
+  ; Server, gezielter Schuss: Kern + Schuss-Montage (Release A), Rückstoß, danach Zustand 6 nachladen (BgNachladen)
+  (bind ok (CallFunction|BgPfeilWaehlen))
+  (if (not ok)
+    (CallFunction|BgAbbrechen)
+    (return))
+  (bind z ${V("Zustand")})
+  (bind spann ${V("SpannAnteil")})
+  (CallFunction|BgPfeilAbschuss :Spann spann)
+  (bind stark (>= spann ${W("StarkAb")}))
+  (Class|ACAshKampf|SetAshSchadenFaktor :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :AshSchadenFaktor (select stark 1.01 1.0))
+  (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellSchuss")} (select ${GD} ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
+  (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor (select stark ${W("RuckStark")} ${W("RuckLeicht")}))
+  (CallFunction|BgPfeilZeigen :An false)
+  (Variables|Default|SetSpannAnteil 0.0)
+  (Variables|Default|SetSchussZeit ${NOW})
+  (Variables|Default|SetNachladenLaeuft false)
+  (Variables|Default|SetNachladenPfeil false)
+  (Variables|Default|SetZustand 6))`);
+  await writeFn(BG, "BgSchussKombo", [], `(fn BgSchussKombo ()
+  ; Server, jedes Bild: läuft eine Schuss-Rolle (AC_AshKampf.Schlag 16..18), zeigt ihr Start den Pfeil; zur Paket-Marke fliegt er
+  (bind k (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}))
+  (bind s (Class|ACAshKampf|GetSchlag :self k))
+  (if (and (>= s 16) (<= s 18))
+    (if (!= s ${V("SchussRolle")})
+      (Variables|Default|SetSchussRolle s)
+      (Variables|Default|SetSchussGetan false)
+      (bind pf (CallFunction|BgPfeilWaehlen))
+      (CallFunction|BgPfeilZeigen :An pf))
+    (if (and (not ${V("SchussGetan")}) (>= (Class|ACAshKampf|GetSchlagZeit :self k) (Utilities|Array|Get(acopy) ${W("SchussKomboZeiten")} (- s 16))))
+      (Variables|Default|SetSchussGetan true)
+      (bind ok (CallFunction|BgPfeilWaehlen))
+      (if ok
+        (CallFunction|BgPfeilAbschuss :Spann ${W("SchussKomboSpann")})
+        (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor ${W("RuckLeicht")}))
+      (CallFunction|BgPfeilZeigen :An false))
+    (else
+      (if (!= ${V("SchussRolle")} 0)
+        (Variables|Default|SetSchussRolle 0)
+        (CallFunction|BgPfeilZeigen :An false)))))`);
+  await compile(BG, false);
+  await writeFn(BG, "BgEingabe", [["Release", "bool"], ["Container", { class: CONT_C }], ["Slot", "int"], ["Erledigt", "bool", "out"]], `(fn BgEingabe (Release Container Slot)
+  ; Server, aus AshBogenSpannen vor ESRPGs ItemMainInteraction. Bogen in der Hand -> immer erledigt (kein ESRPG-Laden)
+  (bind hat (CallFunction|BgHatBogen))
+  (if (not hat)
+    (return false))
+  (Variables|Default|SetBogenContainer Container)
+  (Variables|Default|SetBogenSlot Slot)
+  (bind z ${V("Zustand")})
+  (if Release
+    (if (or (== z 3) (== z 4))
+      (CallFunction|BgLoslassen))
+    (return true))
+  (bind cmc (Class|Character|GetCharacterMovement :self ${FIG}))
+  (bind frei (not (or (or (AI|Components|NavMovement|IsFalling cmc) (Movement|IsSwimming :self cmc)) (Class|BPAshPlayerCharacter|GetAshSitzt :self ${V("AshFigur")}))))
+  (if (and (and ${ZIELT} (< z 3)) frei)
+    (CallFunction|BgSpannenStarten)
+    (if (>= ${V("Zustand")} 3)
+      (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging true)))
+  ; Essential 19.10. (S7even Handtest): ohne Zielen = Schuss-Kombo wie im Paket (AC_AshKampf Rollen 16..18; Zustand 5 solange sie läuft)
+  (if (and (and (not ${ZIELT}) (or (< z 3) (== z 5))) frei)
+    (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer true))
+  (return true))`);
+  await writeFn(BG, "BgTick", [], tickEss.replace("(CallFunction|BgAnlaufStopp)", "(CallFunction|BgSchussKombo)\n  (CallFunction|BgAnlaufStopp)"));
+  // Melee-Versatz des Bogens in der Hand (alle Rechner, in BgSehneHand): Schlag 11..15 -> SchlagVersatz, sonst 0, weich
+  await writeFn(BG, "BgSehneHand", [], SEHNE_HAND.replace(
+    `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))`,
+    `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))
+    (Class|ABPAshFigur|SetAshBogenGespannt :self abp :AshBogenGespannt (and hat (or (and (>= z 3) (<= z 4)) (== z 7))))
+    (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
+    (Variables|Default|SetSchlagVersatzAlpha (Math|Interpolation|FInterpTo ${V("SchlagVersatzAlpha")} (select (and (>= schlag 11) (<= schlag 15)) 1.0 0.0) dt 10.0))
+    (if hat
+      (Transformation|SetActorRelativeLocation :self it :NewRelativeLocation (* ${W("SchlagVersatz")} ${V("SchlagVersatzAlpha")})))`).replace(
+    "(bind ziehen (and (>= z 3) (<= z 4)))", "(bind ziehen (or (and (>= z 3) (<= z 4)) (== z 7)))"));
+  await compile(BG, false);
+  console.log("ASH-BG schusskombo: Linksklick ohne Zielen = Schuss-Kombo (Rollen 16..18), BgPfeilAbschuss als Kern, Melee-Versatz des Bogens");
 }

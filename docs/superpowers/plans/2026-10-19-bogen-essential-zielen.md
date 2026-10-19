@@ -82,6 +82,12 @@ Schritte: Attack_01..05 umrechnen (`essential_umrechnen`), `kampf_setup.py` B1�
 Prüfung: `check_bogen.py schlag`, `schlag_kombo_ziel`, `schlag_lauf` (Taste F statt Linksklick), Koop: Gast schlägt über den Server.
 Commit: „Bogen: Nahkampf-Kombo aus Essential auf Taste F, Fackel auf T“.
 
+### 7b. Handtest-Befunde 19.10. nachmittags (gebaut)
+Schuss-Kombo auf Linksklick (Range Combo des Pakets: Attack_10 → 13 → 14, Pfeil zur Marke Shoot_Arrow), Nahkampf-Kette wie der
+Melee-Automat des Pakets (01 → 02 → 05 → 07 → 09_RM2 Salto), Griff-Sockel aus dem Bogen-Knochen des Pakets (`griff_paket.py`, danach
+`zuglinie_essential`), Melee-Versatz des Bogens bei den Schlägen. Zustandsautomat des Pakets per `ObjectIterator` gelesen
+(AnimStateNode/SequencePlayer; Übergänge sind nicht lesbar – Reihenfolge nach Zustandsnamen).
+
 ## Abschluss
 - STAND.md: Bogen-Kapitel-Zeile auf „Zielen/Spannen Essential Bow, Handtest offen“, Punkte 1–4 als Handtest-Punkte.
 - Bericht `docs/analysis/2026-10-19-bogen-essential-abschluss.md` (Gebaut, Entscheidungen, Gelernt, Fehler, Offen).

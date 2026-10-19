@@ -1860,6 +1860,8 @@ def eb_liste():
         out.append(f"{d}/Idle/UE5_{stil}_Idle_Seq")
     # Aufgabe 7 (S7even 19.10.: Nahkampf wie im Paket mit Kombos, Taste F): Bogen-Schläge Attack_01..05 (Rollen B1..B5 in AC_AshKampf)
     out += [f"{d}/Attack/UE5_Attack_0{k}_Seq" for k in range(1, 6)]
+    # Handtest 19.10.: Kette wie im Paket (05, 07, 09 Salto) und Schuss-Kombo 10/13/14
+    out += [f"{d}/Attack/UE5_Attack_{n}_Seq" for n in ("07", "09_RM2", "10", "13", "14")]
     return sorted(set(out))
 
 
@@ -2085,6 +2087,14 @@ if PART == "essential_werte":
     for k, v in (("NachladenAb", 0.6), ("NachladenDauer", 1.0), ("NachladenPfeilAb", 0.5), ("ZielAnDauer", 0.33), ("SpannClip", 1.0),
                  ("SchnellSpannzeit", 0.5), ("SehneHand", 0.0)):
         cdo.set_editor_property(k, v)
+    # Schuss-Kombo (S7even Handtest 19.10.): Pfeil zur Paket-Marke Shoot_Arrow (Animationssekunden / Rate 1,3), feste Spannung;
+    # Melee-Versatz: Griff rutscht bei Attack_01..05 im Paket 26 cm den Bogen hinab (griff_paket.py, Bogenraum)
+    try:
+        cdo.set_editor_property("SchussKomboZeiten", [0.34 / 1.3, 0.16 / 1.3, 0.15 / 1.3])
+        cdo.set_editor_property("SchussKomboSpann", 0.6)
+        cdo.set_editor_property("SchlagVersatz", unreal.Vector(-25.8, 0.5, 0.3))
+    except Exception as e:
+        print(TAG, "Schuss-Kombo-Werte noch nicht da (erst add_bogen.mjs schusskombo):", e)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     print(TAG, "essential_werte: Bogen", eal.save_loaded_asset(bp, only_if_is_dirty=False), "SehneHand", cdo.get_editor_property("SehneHand"))

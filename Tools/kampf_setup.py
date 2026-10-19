@@ -19,13 +19,13 @@ ZIEL = "/Game/Ash/Characters/Animations/Kampf/Faust"
 RTG = "/Game/Ash/Characters/Animations/Kampf/RTG_AshAuto_Fight_To_MH"
 IK_MH = "/Game/Ash/Characters/Animations/GASP/IK_AshAuto_MH"   # automatischer MH-Rig aus der Grundbewegung
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
-SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5"]   # B1..B5 = Bogen-Schlag (Bogen-Kapitel Task 7, 17.10.: Rollen 11..15, Linksklick ohne Zielen)
+SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3"]   # S1..S3 = Schuss-Kombo (Essential Attack_10/13/14, Linksklick ohne Zielen, 19.10.)   # B1..B5 = Bogen-Schlag (Bogen-Kapitel Task 7, 17.10.: Rollen 11..15, Linksklick ohne Zielen)
 SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeile, Root Lock
 SCHLAG_RATE_BOGEN = 1.3   # Bogen-Kapitel 17.10.: Mocap-Bogen-Schläge sind 1,7–2,3 s lang (mit Ausklang) -> schneller, sonst wirkt die Kombo träge
 SCHLAG_RATE = 0.8   # S7even 14.10.: „Schlag- und Tritt-Animationen zu schnell“ -> alle Faust-Schläge/Tritte mit 80 % Tempo (Zeilen InPlayRate)   # Handtest 14.10.: echter Schritt, gekürzt auf etwa so viele cm
 OBEN = ["L1", "L2", "L3", "L4", "Konter"]
 # S7even 18.10. mittags: auch die Bogen-Schläge im Laufen nur mit dem Oberkörper (sonst stoppte die Root Motion die Figur schlagartig)
-OBEN_BOGEN = ["B1", "B2", "B3", "B4", "B5"]
+OBEN_BOGEN = ["B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3"]
 OBEN_ALLE = OBEN + OBEN_BOGEN
 DREH_ZEILEN = {"L45": "A_Rotate45_L", "R45": "A_Rotate45_R", "L90": "A_Rotate90_L", "R90": "A_Rotate90_R", "180": "A_Rotate180_R"}   # Reihenfolge = AC_AshKampf.DrehZeilen   # Handtest 14.10.: im Laufen nur Oberkörper (Beine joggen weiter) – Kopien <Datei>_Oben
 VORLAGE = {"BlockTreffer": "Block_HitReaction_Sword"}   # sonst Attack_Common_A1 (Kanal/Blendzeiten wie der heutige Faustschlag)
@@ -54,7 +54,7 @@ def mh(pfad):
 
 
 def rate(rolle):
-    return SCHLAG_RATE_BOGEN if rolle.startswith("B") else SCHLAG_RATE
+    return SCHLAG_RATE_BOGEN if rolle[0] in "BS" else SCHLAG_RATE
 
 
 def dt_rows():
@@ -89,6 +89,10 @@ A = auswahl()
 A.update({"B1": "Bow_Melee01", "B2": "Bow_Melee02_Light", "B3": "Bow_Melee04_Light", "B4": "Bow_Melee04_Hard", "B5": "Bow_Melee05_Hard"})
 # S7even 19.10.: Nahkampf wie im Essential-Paket (Kombo Attack_01..05 auf Taste F), die Mocap-Bogen-Schläge sind damit abgelöst
 A.update({"B1": "UE5_Attack_01_Seq", "B2": "UE5_Attack_02_Seq", "B3": "UE5_Attack_03_Seq", "B4": "UE5_Attack_04_Seq", "B5": "UE5_Attack_05_Seq"})
+# S7even 19.10. Handtest: Nahkampf-Kette wie im Paket-Zustandsautomaten (Melee: Attack_01 -> 02 -> 05 -> 07 -> 09_RM2, der Salto),
+# Schuss-Kombo wie im Paket (Range Combo: Attack_10 -> 13 -> 14, Pfeil bei 0,34/0,16/0,15 s Animationszeit)
+A.update({"B3": "UE5_Attack_05_Seq", "B4": "UE5_Attack_07_Seq", "B5": "UE5_Attack_09_RM2_Seq", "S1": "UE5_Attack_10_Seq", "S2": "UE5_Attack_13_Seq", "S3": "UE5_Attack_14_Seq"})
+SCHUSS_ZEIT = {"S1": 0.34, "S2": 0.16, "S3": 0.15}   # Paket-Marke Shoot_Arrow (Animationssekunden; im Spiel / SCHLAG_RATE_BOGEN)
 import os
 NUR = [r for r in os.environ.get("ASH_KAMPF_NUR", "").split(",") if r]   # z. B. ASH_KAMPF_NUR=B1,B2,B3,B4,B5: marken/werte nur für diese Rollen
 # S7even 18.10. morgens: „Wenn ich nur links klicke, zielt er zuerst kurz“ – die Mocap-Bogen-Schläge beginnen in der Zielhaltung, Bow_Melee01
@@ -97,7 +101,7 @@ NUR = [r for r in os.environ.get("ASH_KAMPF_NUR", "").split(",") if r]   # z. B.
 # B2..B5 setzen mitten im vorigen Schlag ein und lösen die Zughand nach 0,07–0,15 s – dort sieht man nichts (Prüfung schlag_einstieg).
 # Alle Mocap-Bogen-Schläge beginnen und enden in der Zielhaltung (Zughand am Gesicht, gemessen 18.10.): Start erst, wenn die Hand das Gesicht
 # verlassen hat (EINSTIEG), Ausblenden AUSBLEND_VOR s bevor sie zurückkommt (ZIEL_ENDE, Animations-Sekunden). Kombo-Fenster endet dort.
-EINSTIEG = {"B1": 0.0, "B2": 0.0, "B3": 0.0, "B4": 0.0, "B5": 0.0}   # Essential-Schläge beginnen in der Kampf-Leerlaufhaltung
+EINSTIEG = {"B1": 0.0, "B2": 0.0, "B3": 0.0, "B4": 0.0, "B5": 0.0, "S1": 0.0, "S2": 0.0, "S3": 0.0}   # Essential-Schläge beginnen in der Kampf-Leerlaufhaltung
 ZIEL_ENDE = {}   # Essential: Ausblenden 0,4 s vor dem Clip-Ende (ziel_ende), die Mocap-Werte (B1 1,77 …) sind abgelöst
 
 
@@ -252,7 +256,7 @@ if PART == "marken":
     def obj(e):
         return e.get_editor_property("notify") or e.get_editor_property("notify_state_class")
     fertig = []
-    for rolle in [r_ for r_ in SCHLAEGE if not NUR or r_ in NUR]:
+    for rolle in [r_ for r_ in SCHLAEGE if (not NUR or r_ in NUR) and not r_.startswith("S")]:   # Schuss-Kombo trifft nicht (Pfeil), keine Treffer-Marken
         n = unreal.load_asset(mh(A[rolle]))
         if "AshKampf" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
             AL.remove_animation_notify_events_by_track(n, "AshKampf")
@@ -285,12 +289,12 @@ if PART == "marken":
     print(TAG, "marken (Rolle, Länge, Treffer, Marken)", fertig)
 
 # ---- Task 2: Werte von AC_AshKampf (Rollen 1..10, Index 0 = frei) – Fenster aus der Länge der Schlag-Animation
-ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5"]   # 11..15 Bogen-Schlag
-FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0, "B": 0.4, "B4": 0.8, "B5": 0.8}   # B: Bogen-Schlag schwach, schafft Abstand; B4/B5 hart     # Schadens-Faktor (Task 3)
-AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0, "B": 6.0, "B4": 10.0, "B5": 10.0}
+ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3"]   # 11..15 Bogen-Schlag, 16..18 Schuss-Kombo
+FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0, "B": 0.4, "B4": 0.8, "B5": 0.8, "S": 1.0}   # B: Bogen-Schlag schwach, schafft Abstand; B4/B5 hart     # Schadens-Faktor (Task 3)
+AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0, "B": 6.0, "B4": 10.0, "B5": 10.0, "S": 4.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
-WEITER_AB_BOGEN, ABBRUCH_AB_BOGEN = 0.40, 0.45   # Bogen-Schläge: langer Ausklang in den Mocap-Animationen -> früher weiter/abbrechen (17.10.)
-SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 330.0, "Konter": 30.0, "B": 40.0, "B4": 40.0, "B5": 40.0}   # Lauf 120 -> 330: S7even 14.10. „im Sprint weiter, mehr Wumms“, dann „mach mal 3,5 m“ (im Spiel ca. 20 cm Schwung dazu)
+WEITER_AB_BOGEN, ABBRUCH_AB_BOGEN = 0.40, 0.45   # gilt für B- und S-Rollen (rate())   # Bogen-Schläge: langer Ausklang in den Mocap-Animationen -> früher weiter/abbrechen (17.10.)
+SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 330.0, "Konter": 30.0, "B": 40.0, "B4": 40.0, "B5": 120.0, "S": 20.0}   # B5 = Salto (Attack_09_RM2) darf weiter springen   # Lauf 120 -> 330: S7even 14.10. „im Sprint weiter, mehr Wumms“, dann „mach mal 3,5 m“ (im Spiel ca. 20 cm Schwung dazu)
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 
 
@@ -305,9 +309,9 @@ if PART == "werte":
     # Spieldauer = Animationslänge / SCHLAG_RATE (die Zeilen spielen langsamer; Fenster und Abbruch-Punkt in echten Sekunden)
     laenge = [0.0] + [(unreal.load_asset(mh(A[r])).get_play_length() - EINSTIEG.get(r, 0.0)) / rate(r) for r in ROLLEN[1:]]
     cdo.set_editor_property("Zeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_{r}" if r else "None") for r in ROLLEN])
-    cdo.set_editor_property("WeiterVon", [L * (WEITER_AB_BOGEN if r.startswith("B") else WEITER_AB) for L, r in zip(laenge, ROLLEN)])
+    cdo.set_editor_property("WeiterVon", [L * (WEITER_AB_BOGEN if r[:1] in ("B", "S") else WEITER_AB) for L, r in zip(laenge, ROLLEN)])
     cdo.set_editor_property("WeiterBis", laenge)
-    cdo.set_editor_property("Abbruch", [L * (ABBRUCH_AB_BOGEN if r.startswith("B") else ABBRUCH_AB) for L, r in zip(laenge, ROLLEN)])
+    cdo.set_editor_property("Abbruch", [L * (ABBRUCH_AB_BOGEN if r[:1] in ("B", "S") else ABBRUCH_AB) for L, r in zip(laenge, ROLLEN)])
     cdo.set_editor_property("Faktor", [1.0] + [FAKTOR[art(r)] for r in ROLLEN[1:]])
     cdo.set_editor_property("Ausdauer", [0.0] + [AUSDAUER[art(r)] for r in ROLLEN[1:]])
     # Handtest 14.10. („bewegt sich beim Schlagen vor“): Root Motion an (sonst läuft das Modell aus der Kapsel vor und springt
@@ -386,7 +390,7 @@ if PART == "einstieg":
         else:
             rows.append(neu)
             namen.append(neu[0])
-    for rolle in [r_ for r_ in ROLLEN if r_.startswith("B")]:
+    for rolle in [r_ for r_ in ROLLEN if r_[:1] in ("B", "S")]:
         for zn in (f"Faust_{rolle}", f"Faust_{rolle}_Oben"):
             r = next(x for x in rows if x[0] == zn)
             if not zn.endswith("_Oben"):

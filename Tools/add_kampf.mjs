@@ -1292,3 +1292,26 @@ if (STEPS.includes("handlungen")) {
     await call("compile_blueprint", { blueprint: { refPath: ITEM }, warnings_as_errors: false });
   }
 }
+
+
+// ---- Essential Bow 19.10. (S7even Handtest): Bogen-Kombos wie im Paket. Nahkampf B1..B5 = Attack_01/02/05/07/09 (Taste F),
+// Schuss-Kombo S1..S3 (Rollen 16..18) = Attack_10/13/14 auf Linksklick ohne Zielen (Eingabe Schwer=true); der Pfeil fliegt aus AC_AshBogen.
+if (STEPS.includes("bogen_schuss")) {
+  await writeFn(K, "NaechsteRolle", [["Schwer", "bool"], ["Rolle", "int", "out"]], `(fn NaechsteRolle (Schwer)
+  ; frei: Schwer H0, im Sprint Lauf, sonst L1; L1/Lauf -> L2/H1; L2 -> L3/H2; L3 -> L4/H3; danach von vorn; offenes Konter-Fenster -> Konter
+  (bind s ${V("Schlag")})
+  (bind konter (and (not Schwer) (< ${NOW} ${V("KonterBis")})))
+  (bind sprint (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ${FIG})) (Variables|Ash|Kampf|GetSprintTempo)) (not ${NACH_AUSWEICHEN})))
+  ; Bogen in der Hand: Nahkampf-Kette B1..B5 (11..15); Schwer = Schuss-Kombo S1..S3 (16..18) – jede Art kettet nur in sich
+  (bind bogen (>= (Class|ACAshBogen|GetZustand :self (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ${FIG} :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C"))) 1))
+  (return (select bogen
+    (select Schwer (select (and (>= s 16) (< s 18)) (+ s 1) 16) (select (and (>= s 11) (< s 15)) (+ s 1) 11))
+    (select konter 10
+    (select (== s 0) (select Schwer 5 (select sprint 9 1))
+      (select (or (== s 1) (== s 9)) (select Schwer 6 2)
+        (select (== s 2) (select Schwer 7 3)
+          (select (== s 3) (select Schwer 8 4)
+            (select Schwer 5 1)))))))))`);
+  await compile(K, false);
+  console.log("ASH-KAMPF bogen_schuss: NaechsteRolle mit Schuss-Kombo (Schwer = Schuss bei Bogen)");
+}
