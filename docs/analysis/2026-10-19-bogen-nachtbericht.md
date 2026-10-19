@@ -42,6 +42,6 @@ den Grafikspeicher (Spitze ~14,2 GB). Den Editor habe ich mir mit dem Chat „Ar
 - **Nicht versioniert:** `Archer/Bow_InPlace_Aim_Pull_MH/Driving_Bow_InPlace_Aim_Pull_MH` (Sequencer-Sequenz vom „Edit in Sequencer“-Versuch) liegt jetzt als Datei im Ordner – brauchst du sie? Sonst löschen (nur mit deinem Ja).
 - **`Bow_Sprint_MH`** und `ABP_AshFigur` sind geändert, aber nicht von mir in dieser Nacht – nicht committet.
 
-- **`BFL_AshWorld` nicht committet:** enthält meine Änderung an `AshAufheben` (gespeichert) und fremde, schon vorher offene Änderungen. Bitte entscheiden, ob alles zusammen committet wird. Ohne den Commit ist der Abbruch im Repo wirkungslos (Zeitstempel wird nie gesetzt), im Editor wirkt er.
+- ~~`BFL_AshWorld` nicht committet~~ – 19.10. morgens auf S7evens Ja samt der älteren offenen Änderungen committet (c175e4beb).
 - **3 Finger verdreht:** Screenshot kam nicht an – bitte nochmal schicken.
 - **4 Pfeile im Köcher:** nicht geprüft (falls die gemeint waren).
