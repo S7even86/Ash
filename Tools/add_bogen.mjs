@@ -108,10 +108,12 @@ const HAT_BOGEN = `(fn BgHatBogen ()
 
 const BOGEN_INDEX = `(fn BgBogenIndex ()
   ; Zeile des Bogens in der Hand -> Index in ash_boegen.csv (unbekannt -> 0)
-  (bind item (Container|Items|GetItem ${V("BogenContainer")} ${V("BogenSlot")}))
-  (bind i (Utilities|Array|FindItem ${W("BogenNamen")} (ItemsLibrary|Property|GetItemID item)))
-  (if (>= i 0)
-    (return i))
+  ; 19.10. spät: ohne BogenContainer (vor dem ersten Spannen) nicht lesen – „Accessed None“ im Log
+  (if (Utilities|IsValidClass (Utilities|GetClass ${V("BogenContainer")}))
+    (bind item (Container|Items|GetItem ${V("BogenContainer")} ${V("BogenSlot")}))
+    (bind i (Utilities|Array|FindItem ${W("BogenNamen")} (ItemsLibrary|Property|GetItemID item)))
+    (if (>= i 0)
+      (return i)))
   ; 19.10. abends: vor dem ersten Spannen ist BogenSlot nicht gesetzt (nur Zielen, Pfeil am Bogen bekam den Holzbogen-Wert) -> Bogen am
   ; Klassennamen des Gegenstands in der Hand erkennen (BogenKlassen aus ash_boegen.csv Spalte klasse, bogen_setup.py werte)
   (Variables|Default|SetBogenKlasseIndex 0)
