@@ -662,11 +662,19 @@ def kein_schlag_beim_zielen():
         err(f"beim Zielen startete ein Schlag ({K_NAMEN[k.get_editor_property('Schlag')]})")
 
 
+def f_taste():
+    # Essential 19.10.: Bogen-Schlag liegt auf F (AshNahkampf) -> AC_AshBogen.BgSchlagTaste (im Einzelspieler-Play = Server)
+    b = bogen()
+    if not b:
+        err("F: kein Bogen-Bauteil")
+        return
+    b.call_method("BgSchlagTaste")
+
+
 if PART == "schlag":
-    # Klick je Schlag (gemerkt wird nur der nächste – wie beim Faustkampf): B1 sofort, Klick in B1 -> B2 ab 40 %, Klick in B2 -> B3
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, vor_puppe), (8.2, links(False)), (8.25, links(True)), (8.7, links(False)), (8.75, links(True)),
-             (9.5, links(False)), (9.55, links(True))] + [(8.2 + i / 30.0, k_probe) for i in range(120)] + \
-            [(12.3, schlag_pruefen), (12.5, rechts(False)), (12.9, links(False)), (13.2, kein_schlag_beim_zielen), (13.25, links(True)), (13.4, rechts(True)), (13.6, None)]
+    # Taste F je Schlag (gemerkt wird nur der nächste – wie beim Faustkampf): B1 sofort, F in B1 -> B2 ab 40 %, F in B2 -> B3
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, vor_puppe), (8.2, f_taste), (8.7, f_taste), (9.5, f_taste)] + [(8.2 + i / 30.0, k_probe) for i in range(120)] + \
+            [(12.3, schlag_pruefen), (12.5, rechts(False)), (12.9, f_taste), (13.2, kein_schlag_beim_zielen), (13.4, rechts(True)), (13.6, None)]
     STEPS.sort(key=lambda x: x[0])   # Proben zwischen die Klicks (ein Schritt je Bild)
 
 
@@ -726,7 +734,7 @@ if PART == "schlag_einstieg":   # erster Schlag aus dem Stand und Übergang zum 
 if PART == "schlag_kombo_ziel":   # S7even 18.10. nachmittags: „aimt während den Schlägen kurz“ – ganze Kombo B1..B5 + Ende, nie Zughaltung
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.0, vor_puppe)]
     for i, t in enumerate((8.2, 8.9, 9.6, 10.4, 11.3)):
-        STEPS += [(t, links(False)), (t + 0.05, links(True))]
+        STEPS += [(t, f_taste)]
     STEPS += [(8.2 + k / 60.0, zughand_probe) for k in range(330)] + [(13.8, zughand_pruefen), (14.0, None)]
     STEPS.sort(key=lambda x: x[0])
 
@@ -3080,7 +3088,7 @@ def lauf_soll():
 
 
 if PART == "schlag_lauf":   # laufen, Linksklick ohne Zielen -> Oberkörper-Schlag, Tempo bleibt
-    STEPS = UE_START + [(8.2, ue_bereit(0)), (8.6, ue_geh(0)), (9.6, lambda: st.update(ls=[])), (9.62, links(False)), (9.67, links(True))] + \
+    STEPS = UE_START + [(8.2, ue_bereit(0)), (8.6, ue_geh(0)), (9.6, lambda: st.update(ls=[])), (9.62, f_taste)] + \
             [(9.64 + i / 30.0, lauf_probe) for i in range(22)] + [(10.4, ue_halt), (10.45, lauf_soll), (11.0, None)]
 
 # Messhilfe 18.10. (S7even: „der Arm sieht noch immer gebrochen aus“): Spielfigur in Zielhaltung, Spielersicht – normal, ohne Kleidung,
