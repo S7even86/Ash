@@ -2258,6 +2258,14 @@ if (step === "bogen_pfeil") {
   const graphs = (await call("list_graphs", { blueprint })).map(g => g.refPath.split(":").pop());
   if (!graphs.includes("AshBogenPfeil")) await call("add_function_graph", { blueprint, graph_name: "AshBogenPfeil" });
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  // S7even 19.10. abends: Pfeilachse lief bei allen Bögen mitten durchs Holz (check_bogen.py pfeil_mass) -> je Bogen PfeilSeite cm
+  // (halbe Bogendicke + halber Pfeil, ash_boegen.csv Spalte pfeil_seite -> bogen_setup.py werte) nach links neben das Holz
+  const BGB = { refPath: "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen" };
+  if (!(await call("list_variables", { blueprint: BGB })).includes("PfeilSeite")) {
+    await call("add_variable", { blueprint: BGB, name: "PfeilSeite", type_name: "float", container_type: "ARRAY" });
+    await call("set_variable_category", { blueprint: BGB, variable_name: "PfeilSeite", category: "Ash|Bogen" });
+    await call("compile_blueprint", { blueprint: BGB, warnings_as_errors: false });
+  }
   const fg = { refPath: `${CHARB}:AshBogenPfeil` };
   for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   const sock = s => `(Transformation|GetSocketLocation :self (Variables|Character|GetMesh) :InSocketName "${s}")`;
@@ -2283,9 +2291,13 @@ if (step === "bogen_pfeil") {
         ; S7even 19.10. abends: „Spitze hinter der linken Hand“ – der Essential-Zug ist lang (Finger -> hand_l gespannt 86 cm, Pfeil 87 cm);
         ; Pfeil in der Hand um AC_AshBogen.PfeilDehnung gedehnt (1,2 -> 104 cm), Mitte = 43,5 × Dehnung − PfeilKerbe
         (bind f (Class|ACAshBogen|GetPfeilDehnung :self bk))
+        ; S7even 19.10. abends: Achse lief mitten durchs Holz -> PfeilSeite[Bogen] cm nach links (−Y der Blickdrehung) neben das Holz
+        (bind ps (Class|ACAshBogen|GetPfeilSeite :self bk))
+        (bind bi (Class|ACAshBogen|BgBogenIndex :self bk))
+        (bind seite (select (Utilities|Array|IsValidIndex ps bi) (Utilities|Array|Get(acopy) ps bi) 0.0))
         (Transformation|SetRelativeScale3D :self smc :NewScale3D (Math|Vector|MakeVector f 1.0 1.0))
         (Transformation|SetWorldLocationAndRotation :self smc
-          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector (- (* 43.5 f) (Class|ACAshBogen|GetPfeilKerbe :self bk)) 0.0 0.0))
+          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector (- (* 43.5 f) (Class|ACAshBogen|GetPfeilKerbe :self bk)) (* -1.0 seite) 0.0))
           :NewRotation rot)))))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log(await call("read_graph_dsl", { graph: fg }));

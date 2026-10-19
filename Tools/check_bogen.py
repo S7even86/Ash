@@ -3873,9 +3873,14 @@ def pfeil_mass(label):
         if m.does_socket_exist("AshArrowRest_L"):
             auf = m.get_socket_location("AshArrowRest_L")
             ab = (auf - (kerbe + achse * (auf - kerbe).dot(achse))).length()
-            print(f"{TAG} Pfeil {label}: Achse {ab:.1f} cm neben der Auflage AshArrowRest_L, Spitze vor der Auflage {(spitze - auf).dot(achse):+.0f} cm")
-            if ab > 1.5:
-                err(f"{label}: Pfeilachse {ab:.1f} cm neben der Auflage (soll < 1,5)")
+            # 19.10. abends: Achse liegt je Bogen AC_AshBogen.PfeilSeite cm neben der Auflage (halbe Bogendicke + halber Pfeil, links vom Holz)
+            bk = pawn().get_editor_property("AshBogen")
+            bi = bk.call_method("BgBogenIndex")
+            ps = list(bk.get_editor_property("PfeilSeite"))
+            soll = ps[bi] if 0 <= bi < len(ps) else 0.0
+            print(f"{TAG} Pfeil {label}: Achse {ab:.1f} cm neben der Auflage AshArrowRest_L (PfeilSeite {soll:.1f}), Spitze vor der Auflage {(spitze - auf).dot(achse):+.0f} cm")
+            if abs(ab - soll) > 1.5:
+                err(f"{label}: Pfeilachse {ab:.1f} cm neben der Auflage (soll PfeilSeite {soll:.1f} ± 1,5)")
     return fn
 
 

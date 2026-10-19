@@ -106,6 +106,30 @@ const HAT_BOGEN = `(fn BgHatBogen ()
   (return (and (Utilities|String|Contains (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG})) "bow")
     (not (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 0))))))`;
 
+const BOGEN_INDEX = `(fn BgBogenIndex ()
+  ; Zeile des Bogens in der Hand -> Index in ash_boegen.csv (unbekannt -> 0)
+  (bind item (Container|Items|GetItem ${V("BogenContainer")} ${V("BogenSlot")}))
+  (bind i (Utilities|Array|FindItem ${W("BogenNamen")} (ItemsLibrary|Property|GetItemID item)))
+  (if (>= i 0)
+    (return i))
+  ; 19.10. abends: vor dem ersten Spannen ist BogenSlot nicht gesetzt (nur Zielen, Pfeil am Bogen bekam den Holzbogen-Wert) -> Bogen am
+  ; Klassennamen des Gegenstands in der Hand erkennen (BogenKlassen aus ash_boegen.csv Spalte klasse, bogen_setup.py werte)
+  (Variables|Default|SetBogenKlasseIndex 0)
+  (bind nm (Utilities|GetObjectName (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG})))
+  (for k ${W("BogenKlassen")}
+    (if (Utilities|String|Contains nm k)
+      (Variables|Default|SetBogenKlasseIndex (Utilities|Array|FindItem ${W("BogenKlassen")} k))))
+  (return ${V("BogenKlasseIndex")}))`;
+
+if (STEPS.includes("bogen_index")) {
+  // nur BgBogenIndex neu (+ Listen BogenKlassen/BogenKlasseIndex); Werte: bogen_setup.py werte
+  await ensureVars(BG, [["BogenKlassen", "string", liste], ["BogenKlasseIndex", "int"]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgBogenIndex", [["Ergebnis", "int", "out"]], BOGEN_INDEX);
+  await compile(BG, false);
+  console.log("ASH-BG bogen_index eingebaut");
+}
+
 if (STEPS.includes("hat_bogen")) {
   // nur BgHatBogen neu (bauteil schreibt auch BgTick u. a. – nicht dafür laufen lassen)
   await compile(BG, false);
@@ -309,7 +333,7 @@ if (STEPS.includes("bauteil")) {
     ["SchussArt", "int", { rep: "Replicated" }], ["SpannStart", "float"], ["BogenSlot", "int"],
     ["BogenContainer", { class: CONT_C }], ["Figur", { class: FIG_C }], ["AshFigur", { class: "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter_C" }],
     // Werte: Tools/bogen_setup.py werte (ash_boegen.csv, Abschnitt WERTE)
-    ["BogenNamen", "name", liste], ["BogenSpannzeit", "float", liste], ["BogenKraft", "float", liste], ["BogenTempo", "float", liste],
+    ["BogenNamen", "name", liste], ["BogenSpannzeit", "float", liste], ["BogenKraft", "float", liste], ["BogenTempo", "float", liste], ["PfeilSeite", "float", liste], ["BogenKlassen", "string", liste], ["BogenKlasseIndex", "int"],
     ["PfeilArten", "name", liste], ["MinSpann", "float", werte], ["TempoMin", "float", werte],
     ["SpannZeile", ROW, werte], ["SchussZeileSt", ROW, werte], ["SchussZeileCr", ROW, werte], ["PfeilHandle", ROW, werte],
     // Leerlauf-Varianten mit gesenktem Bogen, alle LeerlaufVon..LeerlaufBis s – S7even 17.10.: ganzer Körper aus dem Mocap-Paket
@@ -362,11 +386,7 @@ if (STEPS.includes("bauteil")) {
   ; Gegenstand ist einer der Bögen aus ash_boegen.csv
   (return (>= (Utilities|Array|FindItem ${W("BogenNamen")} (ItemsLibrary|Property|GetItemID Item)) 0)))`);
 
-  await writeFn(BG, "BgBogenIndex", [["Ergebnis", "int", "out"]], `(fn BgBogenIndex ()
-  ; Zeile des Bogens in der Hand -> Index in ash_boegen.csv (unbekannt -> 0)
-  (bind item (Container|Items|GetItem ${V("BogenContainer")} ${V("BogenSlot")}))
-  (bind i (Utilities|Array|FindItem ${W("BogenNamen")} (ItemsLibrary|Property|GetItemID item)))
-  (return (select (< i 0) 0 i)))`);
+  await writeFn(BG, "BgBogenIndex", [["Ergebnis", "int", "out"]], BOGEN_INDEX);
 
   await writeFn(BG, "BgArtMenge", [["Art", "name"], ["Ergebnis", "int", "out"]], `(fn BgArtMenge (Art)
   ; Anzahl Pfeile dieser Art in Schnellleiste + Inventar
