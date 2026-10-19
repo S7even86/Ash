@@ -37,7 +37,8 @@ DOORS = [("Start", "Wasser"), ("Start", "Herstellen"), ("Start", "Kampf"), ("Sta
          ("Spaeter1", "Spaeter2"), ("Spaeter2", "Spaeter3"), ("Spaeter3", "Spaeter4"), ("Klima", "Spaeter3"), ("Bauen", "Klima")]
 OUTER_DOORS = [("x", 5950, 0.0)]          # Klima Ostwand bei y 0: Weg zu Übungsplatz und Kampfecke
 MOVES = {  # Label -> Ziel (x, y, z)
-    "Ash_Test_P6_Standfackel": (300, -2300, 0), "Ash_Test_P6_Bett": (700, -2700, 0), "Ash_Test_P6_Schlafrolle": (1100, -2700, 0),
+    # 19.10. (S7even: „Schießstand in Raum Schlafen, Betten woanders hin“): Schlafen zieht nach Später 3 (Dorf), Versatz (+4300, +50)
+    "Ash_Test_P6_Standfackel": (4600, -2250, 0), "Ash_Test_P6_Bett": (5000, -2650, 0), "Ash_Test_P6_Schlafrolle": (5400, -2650, 0),
     "Ash_Test_P6_Dach": (5370, -700, 320), "Ash_Test_P6_Feuer_Dach": (5370, -700, 0),
 }
 CHESTS = ["RohHolz", "RohStein", "RohTier", "Steinwerkzeug", "Metall", "Kleidung", "Wasser", "Bauteile", "Plaene"]

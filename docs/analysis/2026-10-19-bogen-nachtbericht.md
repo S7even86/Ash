@@ -37,7 +37,7 @@ den Grafikspeicher (Spitze ~14,2 GB). Den Editor habe ich mir mit dem Chat „Ar
 - `BgHatBogen` war kurz leer (falscher Klassen-Name ließ das Schreiben abbrechen) – sofort mit der bewährten Schreibweise neu geschrieben, Prüfläufe grün.
 
 ## Offen
-- **L_AshTests ungespeichert:** Der Schießstand steht im Editor, die Karte war aber schon vorher als ungespeichert markiert (meine Prüf-Figuren wurden angelegt/entfernt, evtl. Änderungen von dir) – darum nicht gespeichert. Wenn ok: *File → Save Current Level*; sonst `place_schiessstand.py --speichern` nach einem frischen Laden.
+- ~~L_AshTests ungespeichert~~ – 19.10. morgens (S7even: „Schießstand in Raum Schlafen, Betten woanders hin, Bögen/Pfeile liegen nicht sauber“): Schießstand in den Raum Schlafen umgezogen (3 Tische, Gegenstände nach Modell-Grenzen mittig und flach auf der Platte, Scheiben 10/20/27 m), Bett/Schlafrolle/Standfackel/Kadaver nach Später 3 (Schild „SCHLAFEN“, alter Raum „SCHIESSSTAND“, `build_testgelaende.py` MOVES nachgezogen); `schiessstand` grün, Karte gespeichert.
 - **`Bow_InPlace_Aim_Pull_Halten_MH`** war am Abend als ungespeichert markiert, beim Umbau aber gespeichert (sonst hätte das Werkzeug sie ausgelassen) – sie ist jetzt mit umverteiltem Drall committet.
 - **Nicht versioniert:** `Archer/Bow_InPlace_Aim_Pull_MH/Driving_Bow_InPlace_Aim_Pull_MH` (Sequencer-Sequenz vom „Edit in Sequencer“-Versuch) liegt jetzt als Datei im Ordner – brauchst du sie? Sonst löschen (nur mit deinem Ja).
 - **`Bow_Sprint_MH`** und `ABP_AshFigur` sind geändert, aber nicht von mir in dieser Nacht – nicht committet.

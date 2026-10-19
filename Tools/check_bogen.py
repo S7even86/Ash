@@ -2906,7 +2906,7 @@ if PART == "arm_bild":
 
 # S7even 19.10.: Schießstand (Tools/place_schiessstand.py) – an den Tisch, Jagdbogen, auf die 10-m-Scheibe schießen: Pfeil steckt in der Scheibe
 def ss_an_tisch():
-    tisch = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.StaticMeshActor) if a.get_actor_label() == "Ash_Schiessstand_Tisch")
+    tisch = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.StaticMeshActor) if a.get_actor_label() == "Ash_Schiessstand_Tisch_2")
     p = pawn()
     ort = tisch.get_actor_location() - unreal.Vector(110.0, 0.0, 0.0) + unreal.Vector(0.0, 0.0, 100.0)
     p.set_actor_location(ort, False, True)
