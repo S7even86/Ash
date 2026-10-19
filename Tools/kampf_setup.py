@@ -47,6 +47,9 @@ def auswahl():
 def mh(pfad):
     n = pfad.split('/')[-1]
     # Bogen-Schläge (Rollen B1..B5) liegen bei den Bogen-Kopien (Bogen-Kapitel, bogen_setup.py umrechnen2)
+    # Essential Bow (19.10., Aufgabe 7): Bogen-Schläge aus dem Paket liegen unter MH/EssentialBow
+    if n.startswith("UE5_"):
+        return f"/Game/Ash/Characters/Animations/Bewegung/MH/EssentialBow/{n}_MH"
     return f"/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/{n}_MH" if n.startswith("Bow_") else f"{ZIEL}/{n}_MH"
 
 
@@ -84,14 +87,22 @@ A = auswahl()
 # S7even 18.10. nachmittags („aimt während den Schlägen kurz“): Bow_Melee03_Light zieht mitten im Schlag die Hand 0,4 s zum Gesicht wie
 # beim Spannen -> dritter Schlag Bow_Melee04_Light (leicht, ohne Zielhaltung in der Mitte; Marken und 40-cm-Schritt hatte er schon)
 A.update({"B1": "Bow_Melee01", "B2": "Bow_Melee02_Light", "B3": "Bow_Melee04_Light", "B4": "Bow_Melee04_Hard", "B5": "Bow_Melee05_Hard"})
+# S7even 19.10.: Nahkampf wie im Essential-Paket (Kombo Attack_01..05 auf Taste F), die Mocap-Bogen-Schläge sind damit abgelöst
+A.update({"B1": "UE5_Attack_01_Seq", "B2": "UE5_Attack_02_Seq", "B3": "UE5_Attack_03_Seq", "B4": "UE5_Attack_04_Seq", "B5": "UE5_Attack_05_Seq"})
+import os
+NUR = [r for r in os.environ.get("ASH_KAMPF_NUR", "").split(",") if r]   # z. B. ASH_KAMPF_NUR=B1,B2,B3,B4,B5: marken/werte nur für diese Rollen
 # S7even 18.10. morgens: „Wenn ich nur links klicke, zielt er zuerst kurz“ – die Mocap-Bogen-Schläge beginnen in der Zielhaltung, Bow_Melee01
 # hält die Zughand 0,27 s am Gesicht (gemessen: Zughand relativ zum Becken erst ab 0,27 s vor der Schulterlinie). Der erste Schlag startet
 # deshalb dort (Zeilen-Feld InTimeToStartMontageAt, Animations-Sekunden); Fenster und Abbruch rechnen ab dem Startpunkt.
 # B2..B5 setzen mitten im vorigen Schlag ein und lösen die Zughand nach 0,07–0,15 s – dort sieht man nichts (Prüfung schlag_einstieg).
 # Alle Mocap-Bogen-Schläge beginnen und enden in der Zielhaltung (Zughand am Gesicht, gemessen 18.10.): Start erst, wenn die Hand das Gesicht
 # verlassen hat (EINSTIEG), Ausblenden AUSBLEND_VOR s bevor sie zurückkommt (ZIEL_ENDE, Animations-Sekunden). Kombo-Fenster endet dort.
-EINSTIEG = {"B1": 0.27, "B2": 0.13, "B3": 0.07, "B4": 0.07, "B5": 0.10}
-ZIEL_ENDE = {"B1": 1.77, "B2": 1.50, "B3": 1.60, "B4": 2.53, "B5": 1.90}
+EINSTIEG = {"B1": 0.0, "B2": 0.0, "B3": 0.0, "B4": 0.0, "B5": 0.0}   # Essential-Schläge beginnen in der Kampf-Leerlaufhaltung
+ZIEL_ENDE = {}   # Essential: Ausblenden 0,4 s vor dem Clip-Ende (ziel_ende), die Mocap-Werte (B1 1,77 …) sind abgelöst
+
+
+def ziel_ende(rolle):
+    return ZIEL_ENDE.get(rolle) or unreal.load_asset(mh(A[rolle])).get_play_length() - 0.4
 AUSBLEND_VOR = 0.2
 BOGEN_EIN = 0.2   # Prüfer 18.10.: Bogen-Schläge mit 0,1 s Einblenden – Hand 12–14 cm in einem Bild (Teil einstieg setzt es für B1..B5)
 
@@ -241,7 +252,7 @@ if PART == "marken":
     def obj(e):
         return e.get_editor_property("notify") or e.get_editor_property("notify_state_class")
     fertig = []
-    for rolle in SCHLAEGE:
+    for rolle in [r_ for r_ in SCHLAEGE if not NUR or r_ in NUR]:
         n = unreal.load_asset(mh(A[rolle]))
         if "AshKampf" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
             AL.remove_animation_notify_events_by_track(n, "AshKampf")
@@ -303,7 +314,7 @@ if PART == "werte":
     # zurück) und Wurzelweg nach vorn auf SCHRITT_CM gestaucht (S7even: „echter Schritt, gekürzt“). Gerechnet auf die Zielweite,
     # nicht mit einem Faktor -> wiederholbar. (Laufzeit-Skala SetAnimRootMotionTranslationScale gibt es in UE 5.8 nicht als Knoten.)
     schritt = []
-    for r in ROLLEN[1:]:
+    for r in [r_ for r_ in ROLLEN[1:] if not NUR or r_ in NUR]:
         s_ = unreal.load_asset(mh(A[r]))
         nf = AL.get_num_frames(s_)
         keys = [AL.get_bone_pose_for_frame(s_, "root", f, False) for f in range(nf + 1)]
@@ -386,7 +397,7 @@ if PART == "einstieg":
             r[2] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={BOGEN_EIN:.6f}", r[2])
             # BlendOutTriggerTime = Zeit vor dem Animationsende, ab der ausgeblendet wird
             L_ = unreal.load_asset(mh(A[rolle])).get_play_length()
-            r[2] = re.sub(r"BlendOutTriggerTime=-?[0-9.]+", f"BlendOutTriggerTime={max(L_ - (ZIEL_ENDE[rolle] - AUSBLEND_VOR), 0.0):.6f}", r[2])
+            r[2] = re.sub(r"BlendOutTriggerTime=-?[0-9.]+", f"BlendOutTriggerTime={max(L_ - (ziel_ende(rolle) - AUSBLEND_VOR), 0.0):.6f}", r[2])
             r[2] = re.sub(r"BlendOutTime=[0-9.]+", f"BlendOutTime={AUSBLEND_VOR:.6f}", r[2])
     out = io.StringIO()
     csv.writer(out, lineterminator=chr(10)).writerows(rows)
@@ -399,7 +410,7 @@ if PART == "einstieg":
         i = ROLLEN.index(rolle)
         L = (unreal.load_asset(mh(A[rolle])).get_play_length() - ab) / rate(rolle)
         # Weiter-Fenster und Abbruch wie bisher (der Treffer-Moment bleibt davor), das Fenster endet beim Ausblenden
-        von[i], bis[i], abbruch[i] = L * WEITER_AB_BOGEN, (ZIEL_ENDE[rolle] - AUSBLEND_VOR - ab) / rate(rolle), L * ABBRUCH_AB_BOGEN
+        von[i], bis[i], abbruch[i] = L * WEITER_AB_BOGEN, (ziel_ende(rolle) - AUSBLEND_VOR - ab) / rate(rolle), L * ABBRUCH_AB_BOGEN
         if bis[i] <= von[i] + 0.1:
             fail(f"{rolle}: Kombo-Fenster zu kurz ({von[i]:.2f}..{bis[i]:.2f})")
     for n, v in (("WeiterVon", von), ("WeiterBis", bis), ("Abbruch", abbruch)):

@@ -1858,6 +1858,8 @@ def eb_liste():
                     f"{d}/Draw/UE5_Draw_{h}{stil}_Loop_Seq", f"{d}/Draw/UE5_Release_{h}{stil}_Seq", f"{d}/Draw/UE5_Reload_{h}Back_Seq"]
             out += [f"{d}/Aim_Offset/UE5_AimOffset_{k}_{h}{stil}_{r}_Seq" for k in ("Aim", "Draw") for r in _RICHT]
         out.append(f"{d}/Idle/UE5_{stil}_Idle_Seq")
+    # Aufgabe 7 (S7even 19.10.: Nahkampf wie im Paket mit Kombos, Taste F): Bogen-Schläge Attack_01..05 (Rollen B1..B5 in AC_AshKampf)
+    out += [f"{d}/Attack/UE5_Attack_0{k}_Seq" for k in range(1, 6)]
     return sorted(set(out))
 
 

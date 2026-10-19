@@ -75,6 +75,13 @@ Koop); Anleitung §41.3 (neue Waffe) um den Clip-Satz ergänzen.
 Prüfung: alle Bogen-Prüfungen grün (`check_bogen.py` Teile kern, bewegung, schlag, sehne, pfeile, koop_r1).
 Commit: „Bogen: Essential-Zielen Handtest-Liste, Archer-Reste entfernt“.
 
+### 7. Nahkampf wie im Paket (S7even 19.10.: Taste F, Fackel auf T, Kombos)
+Schritte: Attack_01..05 umrechnen (`essential_umrechnen`), `kampf_setup.py` B1–B5 auf die Essential-Clips (marken, werte, einstieg),
+`DefaultInput.ini`: AshLight = T, AshNahkampf = F; `add_bogen.mjs nahkampf` (BgSchlag/BgServerSchlag/BgSchlagTaste, Figur AshNahkampfTaste
++ Tasten-Knoten – braucht einen Editor-Neustart, damit die Aktion bekannt ist), `ash_rpc.mjs … BgServerSchlag`.
+Prüfung: `check_bogen.py schlag`, `schlag_kombo_ziel`, `schlag_lauf` (Taste F statt Linksklick), Koop: Gast schlägt über den Server.
+Commit: „Bogen: Nahkampf-Kombo aus Essential auf Taste F, Fackel auf T“.
+
 ## Abschluss
 - STAND.md: Bogen-Kapitel-Zeile auf „Zielen/Spannen Essential Bow, Handtest offen“, Punkte 1–4 als Handtest-Punkte.
 - Bericht `docs/analysis/2026-10-19-bogen-essential-abschluss.md` (Gebaut, Entscheidungen, Gelernt, Fehler, Offen).

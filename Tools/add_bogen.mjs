@@ -1804,3 +1804,47 @@ if (STEPS.includes("essential_abp")) {
   }
   await compile(A, false);
 }
+
+// ---- Essential Bow Aufgabe 7 (S7even 19.10.): Bogen-Schlag auf Taste F (Aktion AshNahkampf; Fackel liegt jetzt auf T). Eigener Rechner ->
+// BgSchlagTaste -> Server-Ereignis BgServerSchlag (Run on Server + Reliable: Tools/ash_rpc.mjs) -> BgSchlag -> AC_AshKampf.Eingabe (Kombo B1..B5)
+if (STEPS.includes("nahkampf")) {
+  await writeFn(BG, "BgSchlag", [], `(fn BgSchlag ()
+  ; Server: Bogen in der Hand, nicht beim Spannen/Nachladen, am Boden -> Bogen-Kombo (AC_AshKampf Rollen 11..15; Zustand 5 solange ein Schlag läuft)
+  (bind hat (CallFunction|BgHatBogen))
+  (bind z ${V("Zustand")})
+  (bind cmc (Class|Character|GetCharacterMovement :self ${FIG}))
+  (bind frei (not (or (or (AI|Components|NavMovement|IsFalling cmc) (Movement|IsSwimming :self cmc)) (Class|BPAshPlayerCharacter|GetAshSitzt :self ${V("AshFigur")}))))
+  (if (and (and hat frei) (or (or (== z 1) (== z 2)) (== z 5)))
+    (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer false)))`);
+  await compile(BG, false);
+  const eg = { refPath: `${BG}:EventGraph` };
+  if (!(await call("find_nodes", { graph: eg, title: "BgServerSchlag" })).filter(n => !/CallFunction/.test(n.refPath)).length) {
+    const e = await call("add_event", { blueprint: { refPath: BG }, event_name: "BgServerSchlag", position: { x: 0, y: 1600 } });
+    const f = await call("create_node", { graph: eg, type_id: "CallFunction|BgSchlag", pos: { x: 400, y: 1600 } });
+    const ei2 = await info(e), fi = await info(f);
+    await call("connect_pins", { output_pin: pin(e, "out", ei2.output_pins.findIndex(p => p.name === "then")), input_pin: pin(f, "in", fi.input_pins.findIndex(p => p.name === "execute")) });
+    console.log("ASH-BG Ereignis BgServerSchlag angelegt (Run on Server: Tools/ash_rpc.mjs /Game/Ash/Systems/Combat/AC_AshBogen BgServerSchlag)");
+  }
+  await compile(BG, false);
+  await writeFn(BG, "BgSchlagTaste", [], `(fn BgSchlagTaste ()
+  ; eigener Rechner (Taste F) -> Server
+  (CallFunction|BgServerSchlag))`);
+  await compile(BG, false);
+  await writeFn(CH, "AshNahkampfTaste", [], `(fn AshNahkampfTaste ()
+  ; Taste F (Aktion AshNahkampf): mit Bogen in der Hand Bogen-Schlag; andere Waffen folgen später
+  (Class|ACAshBogen|BgSchlagTaste :self (Variables|Default|GetAshBogen)))`);
+  await compile(CH, false);
+  const graph = { refPath: `${CH}:EventGraph` };
+  if (!(await call("find_nodes", { graph, title: "AshNahkampfTaste" })).length) {
+    let ia = null;
+    try { ia = await call("create_node", { graph, type_id: "Input|ActionEvents|AshNahkampf", pos: { x: 0, y: 1800 } }); } catch { /* Aktion noch unbekannt */ }
+    if (!ia) console.log("ASH-BG TASTE FEHLT NOCH: Aktion AshNahkampf ist dem Editor unbekannt -> Editor neu starten, Schritt nahkampf erneut");
+    else {
+      const fn = await call("create_node", { graph, type_id: "CallFunction|AshNahkampfTaste", pos: { x: 400, y: 1800 } });
+      const ii = await info(ia), fi = await info(fn);
+      await call("connect_pins", { output_pin: pin(ia, "out", idx(ii.output_pins, ["Pressed"])), input_pin: pin(fn, "in", idx(fi.input_pins, ["execute"])) });
+      console.log("ASH-BG Taste AshNahkampf (F) -> AshNahkampfTaste verdrahtet");
+    }
+  } else console.log("ASH-BG Taste AshNahkampf schon da");
+  await compile(CH, false);
+}
