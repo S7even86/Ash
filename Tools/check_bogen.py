@@ -12,6 +12,7 @@
 #   schlag (1 Spieler, Task 7): Linksklick ohne Zielen x3 -> Bogen-Kombo B1-B2-B3 (AC_AshKampf Rollen 11..15), Kampf_Bandit_A verliert
 #        Leben und weicht zurück; beim Zielen kein Schlag; kein Pfeil verbraucht
 #   kamera_lang (1 Spieler, 18.10.): 12 s zielen bzw. gespannt ohne Maus, dann Maus-Eingabe – Kamera folgt der Steuerung
+#   sparrow_bild (19.10.): Sparrow-Posen aus Vendor/ArcherySystem auf dem UE4-Mannequin (Körpermodell nur im Spiel getauscht), Bilder Bild_Sparrow_*
 #   maus_gespannt (1 Spieler, 19.10.): Maus-Eingabe gleich nach dem vollen Spannen und 3 s danach – Steuerung und Kamera drehen mit
 #   schiessstand (19.10.): an den Schießstand-Tisch, Jagdbogen, Schuss auf die 10-m-Scheibe -> Pfeil steckt darin (Bild Schiessstand)
 #   wegstecken_haltung (19.10.): Bogen ziehen, dieselbe Taste = wegstecken -> Haltung zurück auf 0 (ohne Waffe)
@@ -2508,6 +2509,61 @@ if PART == "bereit_bild":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (7.8, kamera_gier(90.0)), (8.6, rechts(False)),
              (9.6, probe_pose(0.92, "bereit")), (10.4, lambda: bild("Probe_bereit")()), (10.6, probe_pose(1.12, "mitte")), (11.4, lambda: bild("Probe_mitte")()),
              (11.6, rechts(True)), (12.0, None)]
+
+
+# Sichtung 19.10. (S7even: „schau dir die Sparrow-Animationen aus dem ArcherySystem an und zeig mir Probebilder“): Original-Bewegung auf dem
+# UE4-Mannequin des Pakets (keine neuen Dateien, nur im Spiel erzeugt), Spielfigur ausgeblendet, Seiten- und Rückansicht.
+# Bilder Ash/Saved/BogenRig/Bild_Sparrow_<Nr>_<Name>_<seite|hinten>.png
+SP = "/Game/Vendor/ArcherySystem/Assets/Characters/Animations/Retargetted/"
+SP_POSEN = [("1_zielen", "AimingCustom", 0.0), ("2_ziehen", "Primary_Fire_Slow_Altered", 0.12), ("3_gespannt", "Primary_Fire_Slow_Altered", 0.26),
+            ("4_tief_halb", "RMB_Drawback", 1.2), ("5_tief_voll", "RMB_Loop", 0.0), ("6_schuss", "Fire_Arrow", 0.21), ("7_nachgreifen", "Fire_Arrow", 0.52),
+            ("8_stand", "idle", 2.0)]
+
+
+def sp_puppe():
+    # Python kann im Spiel weder Akteure noch Bauteile erzeugen -> nur in diesem Spiel-Lauf: Körpermodell der Spielfigur gegen das Mannequin
+    # tauschen (Einzel-Animation statt ABP), alle anderen Teile (Kopf, Kleidung, Köcher …) ausblenden
+    p = pawn()
+    m = p.get_editor_property("mesh")
+    for k in p.get_components_by_class(unreal.PrimitiveComponent):
+        if k != m:
+            k.set_visibility(False, False)
+    m.set_skinned_asset_and_update(unreal.load_asset("/Game/Vendor/ArcherySystem/Assets/Characters/Mesh/SK_Mannequin"))
+    m.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
+    st["sp"], st["sp_rot"] = m, m.get_relative_transform().rotation.rotator()
+
+
+def sp_pose(anim, zeit, ansicht):
+    # Puppe schaut nach +X (Schussrichtung); Kamera nah auf Brusthöhe: rechts daneben (Zughand-Seite) oder schräg von vorn rechts
+    def fn():
+        m = st["sp"]
+        m.set_world_rotation(unreal.Rotator(0.0, 0.0, -90.0), False, True)   # Mannequin schaut im Modell nach +Y
+        # im Spiel wechselt override_animation_data die Animation nur beim ersten Mal (Messung 19.10.: Hände blieben 27 cm) -> abspielen, Zeit, anhalten
+        m.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+        m.play_animation(unreal.load_asset(SP + anim), False)
+        m.set_position(zeit, False)
+        m.set_play_rate(0.0)
+        st["sp_mess"] = (anim, zeit)
+        brust = m.get_world_location() + unreal.Vector(0, 0, 130.0)   # Bauteil sitzt an den Füßen
+        ort = brust + (unreal.Vector(0.0, 280.0, 10.0) if ansicht == "seite" else unreal.Vector(200.0, 200.0, 20.0))
+        cam = pawn().get_component_by_class(unreal.CameraComponent)
+        cam.set_world_location_and_rotation(ort, unreal.MathLibrary.find_look_at_rotation(ort, brust), False, True)
+    return fn
+
+
+def sp_hand_mess():
+    m = st["sp"]
+    print(f"{TAG} Sparrow {st['sp_mess']}: Hände {(m.get_socket_location('hand_r') - m.get_socket_location('hand_l')).length():.0f} cm")
+
+
+if PART == "sparrow_bild":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.4, kamera_gier(0.0)), (6.8, sp_puppe)]
+    t = 7.4
+    for name, anim, zeit in SP_POSEN:
+        for ansicht in ("seite", "vorn"):
+            STEPS += [(t, sp_pose(anim, zeit, ansicht)), (t + 0.5, sp_hand_mess), (t + 0.6, lambda n=name, a=ansicht: bild(f"Sparrow_{n}_{a}")())]
+            t += 1.0
+    STEPS += [(t + 0.5, None)]
 
 
 if PART == "sehne_hand":
