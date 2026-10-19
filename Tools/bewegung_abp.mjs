@@ -2277,13 +2277,15 @@ if (step === "bogen_pfeil") {
         ; den Fingern, Achse 3–5 cm am Griff vorbei); jetzt Finger-Sockel AshString_R -> Nullpunkt des Bogens (Hand-Sockel AshGrip_Bow_<…>,
         ; liegt mit StringRest auf der Zuglinie, check_bogen.py zuglinie_ausrichten)
         (bind hr ${sock("AshString_R")})
-        (bind rot (Math|Rotator|FindLookatRotation hr (Transformation|GetActorLocation :self it)))
+        ; S7even 19.10. abends (Bild): Spitze über den Zeigefinger der Bogenhand – Achse durch den Auflage-Sockel AshArrowRest_L (index_01_l,
+        ; bogen_griff.py auflage, im Körper-Modell verschiebbar) statt durch den Bogen-Nullpunkt; Kerbe = PfeilKerbe cm hinter den Fingern (0 = auf der Sehne)
+        (bind rot (Math|Rotator|FindLookatRotation hr ${sock("AshArrowRest_L")}))
         ; S7even 19.10. abends: „Spitze hinter der linken Hand“ – der Essential-Zug ist lang (Finger -> hand_l gespannt 86 cm, Pfeil 87 cm);
-        ; Pfeil in der Hand um AC_AshBogen.PfeilDehnung gedehnt (1,1 -> 96 cm), Kerbe bleibt 2 cm hinter den Fingern (Mitte = 43,5 × Dehnung − 2)
+        ; Pfeil in der Hand um AC_AshBogen.PfeilDehnung gedehnt (1,2 -> 104 cm), Mitte = 43,5 × Dehnung − PfeilKerbe
         (bind f (Class|ACAshBogen|GetPfeilDehnung :self bk))
         (Transformation|SetRelativeScale3D :self smc :NewScale3D (Math|Vector|MakeVector f 1.0 1.0))
         (Transformation|SetWorldLocationAndRotation :self smc
-          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector (- (* 43.5 f) 2.0) 0.0 0.0))
+          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector (- (* 43.5 f) (Class|ACAshBogen|GetPfeilKerbe :self bk)) 0.0 0.0))
           :NewRotation rot)))))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log(await call("read_graph_dsl", { graph: fg }));

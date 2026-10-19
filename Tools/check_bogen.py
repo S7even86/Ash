@@ -3856,6 +3856,13 @@ def pfeil_mass(label):
               f"Spitze vor hand_l {ueber_hand:+.0f} cm, vor Bogen-Nullpunkt {ueber_bogen:+.0f} cm, Kerbe vor den Fingern {kerbe_finger:+.0f} cm, Zustand {zustand()}")
         if ueber_hand < 5:
             err(f"{label}: Pfeilspitze nur {ueber_hand:+.0f} cm vor hand_l (soll >= 5)")
+        # 19.10. abends: Achse durch den Auflage-Sockel AshArrowRest_L (Zeigefinger der Bogenhand), Kerbe auf dem Sehnen-Punkt
+        if m.does_socket_exist("AshArrowRest_L"):
+            auf = m.get_socket_location("AshArrowRest_L")
+            ab = (auf - (kerbe + achse * (auf - kerbe).dot(achse))).length()
+            print(f"{TAG} Pfeil {label}: Achse {ab:.1f} cm neben der Auflage AshArrowRest_L, Spitze vor der Auflage {(spitze - auf).dot(achse):+.0f} cm")
+            if ab > 1.5:
+                err(f"{label}: Pfeilachse {ab:.1f} cm neben der Auflage (soll < 1,5)")
     return fn
 
 
@@ -3884,7 +3891,7 @@ def zuck_auswerten():
 if PART == "pfeil_mass":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)),
              (8.5, rechts(False))] + [(8.5 + i / 60.0, zuck_probe) for i in range(1, 75)] + [(9.8, zuck_auswerten), (9.9, pfeil_mass("zielend")),
-             (10.0, links(False)), (11.3, pfeil_mass("gespannt")), (11.4, links(True)), (11.9, rechts(True)), (12.3, None)]
+             (10.0, links(False)), (11.3, pfeil_mass("gespannt")), (12.6, pfeil_mass("gespannt spät")), (12.7, links(True)), (13.2, rechts(True)), (13.6, None)]
 
 
 # S7even 19.10. abends (Bild): „Finger nicht an der Sehne und am Pfeilende“ – AshString_R liegt fest an hand_r, die Finger krümmen sich in der
@@ -3934,6 +3941,43 @@ if PART == "kombo_ohne_pfeile":
              (8.5, links(False)), (8.55, links(True)), (9.1, zustand_ist("ohne Pfeile nach Linksklick", 1)), (9.15, schlag_ist("ohne Pfeile", 0, 0)),
              (9.3, geben("Ammo_Arrow_Wood", 5)), (9.6, links(False)), (9.65, links(True)), (10.0, zustand_ist("mit Pfeilen nach Linksklick", 5)), (10.05, schlag_ist("mit Pfeilen", 16, 18)),
              (12.5, None)]
+
+
+# S7even 19.10. abends (Bild): „die Spitze soll immer über die Hand bzw. den Finger gehen, das Ende auf die Sehne“ – Lage des Zeigefingers der
+# Bogenhand (index_01_l/index_02_l) zur Pfeilachse; Bogen-Hochachse aus den Sehnen-Enden (Sockel am Skelett-Bogen) oder Modell-Ausdehnung
+def rest_mass(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        sm = pf.get_editor_property("static_mesh"); b = sm.get_bounding_box(); xf = pf.get_world_transform()
+        spitze, kerbe = xf.transform_location(unreal.Vector(b.max.x, 0, 0)), xf.transform_location(unreal.Vector(b.min.x, 0, 0))
+        achse = (spitze - kerbe).normal()
+        i1, i2, hl = m.get_socket_location("index_01_l"), m.get_socket_location("index_02_l"), m.get_socket_location("hand_l")
+        th = m.get_socket_location("thumb_02_l")
+        fin = m.get_socket_location("AshString_R")
+        # Bogen-Hochachse: Verbindung der Wurfarm-Enden (Bounds des Skelett-Bogens, längste Achse)
+        bb = sk.get_editor_property("skeletal_mesh_asset").get_bounds() if sk else None
+        ext = (bb.box_extent if bb else unreal.Vector(0, 0, 0))
+        lang = max(("x", ext.x), ("y", ext.y), ("z", ext.z), key=lambda e: e[1])[0]
+        rot = sk.get_world_rotation() if sk else unreal.Rotator()
+        hoch = {"x": unreal.MathLibrary.get_forward_vector(rot), "y": unreal.MathLibrary.get_right_vector(rot), "z": unreal.MathLibrary.get_up_vector(rot)}[lang]
+        if hoch.z < 0: hoch = hoch * -1.0
+        def naechst(pkt):
+            return kerbe + achse * (pkt - kerbe).dot(achse)
+        for n, pkt in (("index_01_l", i1), ("index_02_l", i2), ("hand_l", hl), ("thumb_02_l", th)):
+            d = pkt - naechst(pkt)
+            print(f"{TAG} Auflage {label}: {n} {d.length():.1f} cm von der Pfeilachse, davon hoch {d.dot(hoch) * -1:.1f} cm (positiv = Achse liegt über dem Punkt)")
+        mitte = (i1 + i2) * 0.5
+        soll = mitte + hoch * 2.0
+        xf1 = m.get_socket_transform("index_01_l", unreal.RelativeTransformSpace.RTS_WORLD)
+        rel = xf1.inverse_transform_location(soll)
+        print(f"{TAG} Auflage {label}: Soll-Auflage = Mitte index_01/02 + 2 cm hoch, im Raum von index_01_l ({rel.x:.2f}, {rel.y:.2f}, {rel.z:.2f}); "
+              f"Finger->Soll {(soll - fin).length():.0f} cm, Finger->Bogen-Nullpunkt {(it.get_actor_location() - fin).length():.0f} cm, Hochachse {lang} {hoch}, Zustand {zustand()}")
+    return fn
+
+
+if PART == "rest_mass":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)),
+             (8.5, rechts(False)), (9.9, rest_mass("zielend")), (10.0, links(False)), (11.3, rest_mass("gespannt")), (11.4, links(True)), (11.9, rechts(True)), (12.3, None)]
 
 
 # Unbekannter Teil -> abbrechen, bevor Standardwerte verändert werden oder Play startet (17.10.: ein Lauf ohne STEPS hing, sein Aufräumen

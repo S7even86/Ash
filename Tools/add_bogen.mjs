@@ -1600,7 +1600,7 @@ if (STEPS.includes("essential")) {
     ["ZielZeileSt", ROW, werte], ["ZielZeileCr", ROW, werte], ["SpannZeileCr", ROW, werte], ["HaltZeileCr", ROW, werte],
     ["NachladenSt", ROW, werte], ["NachladenCr", ROW, werte], ["ZielAusCr", ROW, werte],
     ["SchnellSpannen", ROW, werte], ["SchnellHalten", ROW, werte], ["SchnellSchuss", ROW, werte],
-    ["NachladenAb", "float", werte], ["NachladenDauer", "float", werte], ["NachladenPfeilAb", "float", werte], ["ZielAnDauer", "float", werte], ["PfeilDehnung", "float", werte],
+    ["NachladenAb", "float", werte], ["NachladenDauer", "float", werte], ["NachladenPfeilAb", "float", werte], ["ZielAnDauer", "float", werte], ["PfeilDehnung", "float", werte], ["PfeilKerbe", "float", werte],
     ["SpannClip", "float", werte], ["SchnellSpannzeit", "float", werte],
     ["SchussZeit", "float"], ["NachladenLaeuft", "bool"], ["NachladenPfeil", "bool"], ["ZielLaeuft", "bool"], ["ZielStart", "float"]]);
   await compile(BG, false);

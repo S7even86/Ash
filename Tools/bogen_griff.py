@@ -401,6 +401,24 @@ if PART == "finger":
     print(TAG, "finger: AshString_R an middle_02_r (0.2, 0.3, 1.2)", eal.save_loaded_asset(b, only_if_is_dirty=False))
 
 
+# S7even 19.10. abends (Bild): „die Spitze soll immer über die Hand bzw. den Finger gehen“ – Auflage-Sockel AshArrowRest_L am Zeigefinger der
+# Bogenhand (index_01_l): Pfeilachse läuft von AshString_R durch diesen Punkt (bewegung_abp.mjs AshBogenPfeil). Startlage = Mitte der
+# Zeigefinger-Gelenke index_01/02 + 2 cm längs der Bogen-Hochachse (check_bogen.py rest_mass). Danach im Körper-Modell von Hand verschiebbar.
+if PART == "auflage":
+    b = unreal.load_asset(BODY)
+    so = b.find_socket("AshArrowRest_L")
+    if not so:
+        so = unreal.new_object(unreal.SkeletalMeshSocket, outer=b)
+        so.set_socket_parent(b, "index_01_l")
+        b.add_socket(so, False)
+        b.rename_socket(so.get_editor_property("socket_name"), "AshArrowRest_L")
+        so = b.find_socket("AshArrowRest_L")
+    if "--neu" in sys.argv or not any(a.startswith("--behalten") for a in sys.argv):
+        so.set_socket_local_transform(unreal.Transform(unreal.Vector(2.25, -0.17, -1.99), unreal.Rotator(0.0, 0.0, 0.0), EINS))
+    b.modify()
+    print(TAG, "auflage: AshArrowRest_L an index_01_l", so.get_socket_local_transform().translation, eal.save_loaded_asset(b, only_if_is_dirty=False))
+
+
 if PART == "speichern_koerper":
     # nach check_bogen.py zuglinie_* (Sockel im Spiel gedreht): Körper-Modell speichern
     b = unreal.load_asset(BODY)
