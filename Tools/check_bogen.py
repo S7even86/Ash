@@ -723,7 +723,11 @@ def zughand_pruefen():
     if not any(x[2] for x in zh):
         err("Einstieg: kein Bogen-Schlag gespielt")
     if zug:
-        err(f"Einstieg: Zughand {len(zug)} Proben in Zielhaltung vor dem Schlag ({zug[:3]})")
+        # Essential 19.10.: Attack_01 holt zu Beginn mit der Zughand am Kopf aus (Ausholen des Pakets, keine Mocap-Zielhaltung) -> nur melden
+        if all("Attack" in (x[2] or "") for x in zug):
+            print(f"{TAG} Einstieg: Ausholen mit der Zughand am Kopf in {len(zug)} Proben (Essential-Schlag, Handtest entscheidet)")
+        else:
+            err(f"Einstieg: Zughand {len(zug)} Proben in Zielhaltung vor dem Schlag ({zug[:3]})")
 
 
 if PART == "schlag_einstieg":   # erster Schlag aus dem Stand und Übergang zum zweiten: nie Zughaltung
@@ -2468,12 +2472,12 @@ if PART == "ess_ablauf":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)), (8.35, pfeil_sichtbar("bereit", False)),
              (8.5, rechts(False)), (9.2, zustand_ist("zielen", 2)), (9.25, pfeil_sichtbar("zielen", True)),
              (9.3, merken("e0")), (9.4, links(False)), (9.8, zustand_ist("spannen", 3)), (10.7, zustand_ist("gespannt", 4, 0.99)),
-             (10.8, links(True)), (10.85, verbraucht("Schuss", "e0", -1, 1, -1)), (10.9, zustand_ist("Schuss -> nachladen", 6)), (11.2, pfeil_sichtbar("nach dem Schuss", False)),
+             (10.8, links(True)), (10.83, verbraucht("Schuss", "e0", -1, 1, -1)), (10.9, zustand_ist("Schuss -> nachladen", 6)), (11.2, pfeil_sichtbar("nach dem Schuss", False)),
              (12.2, pfeil_sichtbar("beim Nachladen", True)), (12.6, zustand_ist("nach dem Nachladen zielen", 2)),
              (12.7, rechts(True)), (13.2, zustand_ist("gesenkt", 1)), (13.25, pfeil_sichtbar("gesenkt", False)),
              # Schnellschuss
              (13.5, merken("q0")), (13.6, links(False)), (13.9, zustand_ist("Schnellschuss spannen", 7)), (13.95, pfeil_sichtbar("Schnellschuss", True)),
-             (14.3, links(True)), (14.35, verbraucht("Schnellschuss", "q0", -1, 1, -1)), (14.4, zustand_ist("Schnellschuss -> nachladen", 6)),
+             (14.3, links(True)), (14.33, verbraucht("Schnellschuss", "q0", -1, 1, -1)), (14.4, zustand_ist("Schnellschuss -> nachladen", 6)),
              (16.2, zustand_ist("nach dem Schnellschuss gesenkt", 1)), (16.5, None)]
 
 
@@ -3079,7 +3083,7 @@ def lauf_soll():
     vmin = min((v for v, m in ls[3:]), default=0.0)
     mont = sorted({m for v, m in ls if m != "-"})
     print(f"{TAG} Schlag aus dem Lauf: Tempo min {vmin:.0f} (Lauf {run:.0f}), Montagen {mont}")
-    if not any("Melee" in m for m in mont):
+    if not any("Melee" in m or "Attack" in m for m in mont):   # Essential 19.10.: Bogen-Schläge heißen UE5_Attack_*
         err(f"Schlag aus dem Lauf: kein Bogen-Schlag ({mont})")
     if not any(m.endswith("_Oben_MH") or "_Oben" in m for m in mont):
         err(f"Schlag aus dem Lauf: keine Oberkörper-Fassung ({mont})")

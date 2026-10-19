@@ -1814,7 +1814,8 @@ if (STEPS.includes("nahkampf")) {
   (bind z ${V("Zustand")})
   (bind cmc (Class|Character|GetCharacterMovement :self ${FIG}))
   (bind frei (not (or (or (AI|Components|NavMovement|IsFalling cmc) (Movement|IsSwimming :self cmc)) (Class|BPAshPlayerCharacter|GetAshSitzt :self ${V("AshFigur")}))))
-  (if (and (and hat frei) (or (or (== z 1) (== z 2)) (== z 5)))
+  ; beim Zielen (2) kein Schlag – wie bisher (Prüfung schlag „kein Schlag beim Zielen“)
+  (if (and (and hat frei) (or (== z 1) (== z 5)))
     (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer false)))`);
   await compile(BG, false);
   const eg = { refPath: `${BG}:EventGraph` };
