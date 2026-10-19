@@ -1953,7 +1953,9 @@ if (STEPS.includes("schusskombo")) {
     (if (>= ${V("Zustand")} 3)
       (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging true)))
   ; Essential 19.10. (S7even Handtest): ohne Zielen = Schuss-Kombo wie im Paket (AC_AshKampf Rollen 16..18; Zustand 5 solange sie läuft)
-  (if (and (and (not ${ZIELT}) (or (< z 3) (== z 5))) frei)
+  ; S7even 19.10. abends: ohne Pfeile keine Schuss-Kombo (BgPfeilWaehlen: Pfeilart mit Vorrat wählen, sonst falsch)
+  (bind pf (CallFunction|BgPfeilWaehlen))
+  (if (and (and (and (not ${ZIELT}) (or (< z 3) (== z 5))) frei) pf)
     (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer true))
   (return true))`);
   await writeFn(BG, "BgTick", [], tickEss.replace("(CallFunction|BgAnlaufStopp)", "(CallFunction|BgSchussKombo)\n  (CallFunction|BgAnlaufStopp)"));

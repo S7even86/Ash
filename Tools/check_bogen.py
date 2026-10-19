@@ -3917,6 +3917,25 @@ if PART == "spann_zuck":
              (8.5, rechts(False)), (9.8, links(False))] + [(9.8 + i / 60.0, zuck_probe) for i in range(1, 100)] + [(11.6, zuck_auswerten), (11.7, links(True)), (12.2, rechts(True)), (12.6, None)]
 
 
+# S7even 19.10. abends: „ohne Munition soll auch die Linksklick-Kombo nicht gehen“ – Startinventar ohne Pfeile: Linksklick -> bleibt 1, kein Schlag;
+# mit Pfeilen -> Zustand 5 (Schuss-Kombo)
+def schlag_ist(label, soll_min, soll_max):
+    def fn():
+        k = next((c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshKampf"), None)
+        s = k.get_editor_property("Schlag") if k else -1
+        print(f"{TAG} Schlag {label}: {s}, Zustand {zustand()}")
+        if not (soll_min <= s <= soll_max):
+            err(f"{label}: Schlag {s}, erwartet {soll_min}..{soll_max}")
+    return fn
+
+
+if PART == "kombo_ohne_pfeile":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)), (8.35, ohne_pfeile),
+             (8.5, links(False)), (8.55, links(True)), (9.1, zustand_ist("ohne Pfeile nach Linksklick", 1)), (9.15, schlag_ist("ohne Pfeile", 0, 0)),
+             (9.3, geben("Ammo_Arrow_Wood", 5)), (9.6, links(False)), (9.65, links(True)), (10.0, zustand_ist("mit Pfeilen nach Linksklick", 5)), (10.05, schlag_ist("mit Pfeilen", 16, 18)),
+             (12.5, None)]
+
+
 # Unbekannter Teil -> abbrechen, bevor Standardwerte verändert werden oder Play startet (17.10.: ein Lauf ohne STEPS hing, sein Aufräumen
 # lief nie, ZeitlupeFaktor 1,0 blieb am Bogen-Bauteil stehen und wurde später mitgespeichert)
 if "STEPS" not in globals():

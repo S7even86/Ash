@@ -355,7 +355,8 @@ if PART == "werte":
     # Drehen auf der Stelle (14.10.): Zeilen in der Reihenfolge L45 R45 L90 R90 180, Länge je Dreh-Schritt, Grenze 60°
     cdo.set_editor_property("DrehZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_Drehen_{d}") for d in DREH_ZEILEN])
     cdo.set_editor_property("DrehLaenge", [unreal.load_asset(f"{ZIEL}/{n}_MH").get_play_length() for n in DREH_ZEILEN.values()])
-    cdo.set_editor_property("DrehAb", 60.0)   # Task 5: so lange nach dem letzten Schlag/Block bleibt die Kampfhaltung (s)
+    cdo.set_editor_property("DrehAb", 60.0)
+    cdo.set_editor_property("BogenDrehAb", 45.0)   # S7even 19.10. abends: mit Bogen im Stand früher mitdrehen (Dreh-Schritt 90° ab 45° statt 60°)   # Task 5: so lange nach dem letzten Schlag/Block bleibt die Kampfhaltung (s)
     # Task 4: Block-Treffer ohne Waffe (ESRPG HitBlocked spielt BlockHitReactionAnims[Stance]; COMMON fehlte)
     fig = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter")
     fcdo = unreal.get_default_object(fig.generated_class())
