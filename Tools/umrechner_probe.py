@@ -215,7 +215,32 @@ def bilder(clip, winkel_name):
     print(TAG, "bilder", clip, winkel_name, "->", f"{BILD_DIR}/{clip}_{winkel_name}.png (Figuren bleiben bis aufraeumen)")
 
 
-if PART == "bauen":
+def clip_bild(name, asset, mesh_pfad, anteil, ansicht):
+    # ein einzelner Clip auf seinem eigenen Modell, Stelle als Anteil der Länge (0..1), Kamera seitlich (rechte Seite) oder schräg vorn
+    figuren_weg()
+    sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    seq, mesh = unreal.load_asset(asset), unreal.load_asset(mesh_pfad)
+    ort = unreal.Vector(0.0, 0.0, 30000.0)
+    a = sub.spawn_actor_from_class(unreal.SkeletalMeshActor, ort, unreal.Rotator(0.0, 0.0, 0.0))
+    a.set_actor_label(f"AshProbe_{name}")
+    c = a.get_editor_property("skeletal_mesh_component")
+    c.set_skeletal_mesh_asset(mesh)
+    c.set_update_animation_in_editor(True)
+    c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+    c.set_animation(seq)
+    c.set_play_rate(0.0)
+    c.set_position(seq.get_play_length() * float(anteil), False)
+    brust = ort + unreal.Vector(0.0, 0.0, 130.0)
+    kam = brust + {"seite": unreal.Vector(0.0, -260.0, 10.0), "links": unreal.Vector(0.0, 260.0, 10.0),
+                   "vorn": unreal.Vector(260.0, 0.0, 10.0)}.get(ansicht, unreal.Vector(200.0, -180.0, 20.0))
+    unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(kam, MM.find_look_at_rotation(kam, brust))
+    unreal.SystemLibrary.execute_console_command(welt(), f"HighResShot 2 filename={BILD_DIR}/Clip_{name}_{ansicht}.png")
+    print(TAG, "clip", name, ansicht, f"{seq.get_play_length():.2f} s")
+
+
+if PART == "clip":
+    clip_bild(ARGS[1], ARGS[2], ARGS[3], ARGS[4], ARGS[5] if len(ARGS) > 5 else "seite")
+elif PART == "bauen":
     bauen()
     messen()
 elif PART == "messen":
