@@ -4135,6 +4135,41 @@ if PART == "erstladen":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] +             [(6.6 + i * 0.05, el_probe(round(6.6 + i * 0.05, 2))) for i in range(76)] +             [(7.0, links(False)), (7.1, links(True)), (8.7, links(False)), (8.8, links(True)), (10.5, el_auswerten), (10.7, None)]   # Klicks beim Ziehen und beim Laden (ErstladenAb 1,6 -> Laden ~8,5–9,3 s)
 
 
+
+# S7even 19.10. spät: „kurzer Glitch beim Erstladen, wahrscheinlich im Animations-Übergang“ – Hände und Brust alle 16 ms um den Lade-Einstieg
+def eg_probe():
+    m = pawn().get_editor_property("mesh")
+    bk = pawn().get_editor_property("AshBogen")
+    st.setdefault("eg", []).append((unreal.SystemLibrary.get_game_time_in_seconds(world()), bk.get_editor_property("Zustand"),
+                                    m.get_socket_location("hand_r"), m.get_socket_location("hand_l"), round(m.get_socket_rotation("spine_03").yaw)))
+
+
+def eg_auswerten():
+    L = st.pop("eg", [])
+    out = []
+    for (t0, z0, r0, l0, s0), (t1, z1, r1, l1, s1) in zip(L, L[1:]):
+        dt = max(t1 - t0, 1e-3)
+        out.append((round(t1, 2), z1, round((r1 - r0).length() / dt), round((l1 - l0).length() / dt), abs((s1 - s0 + 180) % 360 - 180)))
+    for t, z, vr, vl, ds in out:
+        if vr > 150 or vl > 150 or ds > 20:
+            print(f"{TAG} EG t={t} Zustand {z}: Zughand {vr} cm/s, Bogenhand {vl} cm/s, Brust {ds}°")
+    spitze = max(out, key=lambda o: max(o[2], o[3])) if out else None
+    print(f"{TAG} EG Spitze: {spitze} (t, Zustand, Zughand cm/s, Bogenhand cm/s, Brust °); Proben {len(out)}")
+    if spitze and max(spitze[2], spitze[3]) > 400:
+        err(f"Hand springt beim Erstladen mit {max(spitze[2], spitze[3])} cm/s (t={spitze[0]}, Zustand {spitze[1]})")
+
+
+if PART == "erstladen_glitch":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] + \
+            [(8.3 + i * 0.016, eg_probe) for i in range(110)] + [(10.2, eg_auswerten), (10.4, None)]
+
+
+
+if PART == "zielaus_glitch":   # Vergleich: Senken nach normalem Zielen (rechte Taste los) – springen die Hände am Ende von ZielAus genauso?
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (11.5, rechts(True))] + \
+            [(11.5 + i * 0.016, eg_probe) for i in range(80)] + [(13.0, eg_auswerten), (13.2, None)]
+
+
 if "STEPS" not in globals():
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART} – nichts verändert, kein Play")
 GI.set_editor_property("PlayerCharacterClass", NORMAL)

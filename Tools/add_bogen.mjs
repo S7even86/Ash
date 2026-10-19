@@ -1950,7 +1950,10 @@ const TICK_ERSTLADEN = tickEss.replace("(CallFunction|BgAnlaufStopp)", "(CallFun
         (if (and (and ${V("LadenNoetig")} (and hat (not fremd))) (and (and (< schlag 11) (>= ${NOW} ${V("LadenAb")})) (CallFunction|BgPfeilWaehlen)))
           (Variables|Default|SetLadenNoetig false)
           (Variables|Default|SetZustand 6)
-          (Variables|Default|SetSchussZeit (- ${NOW} ${W("NachladenAb")}))
+          ; S7even 19.10. spät: „kurzer Glitch im Übergang“ – der Reload-Clip beginnt in der Zielhaltung, die Figur stand gesenkt: erst anheben
+          ; (ZielAn-Clip), der Reload-Clip folgt nach ZielAnDauer (überlappend wie beim Zielen); am Ende senkt ZielAus wieder
+          (CallFunction|BgSpielen :Zeile (select ${GD} ${W("ZielAnCr")} ${W("ZielAnSt")}))
+          (Variables|Default|SetSchussZeit (- (+ ${NOW} ${W("ZielAnDauer")}) ${W("NachladenAb")}))
           (Variables|Default|SetNachladenLaeuft false)
           (Variables|Default|SetNachladenPfeil false)
           (CallFunction|BgPfeilZeigen :An false)))))`);
