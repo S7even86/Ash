@@ -2272,9 +2272,12 @@ if (step === "bogen_pfeil") {
         (bind bk (Variables|Default|GetAshBogen))
         (if (Utilities|Array|IsValidIndex (Class|ACAshBogen|GetPfeilModelle :self bk) (Class|ACAshBogen|GetKoecherArt :self bk))
           (Components|StaticMesh|SetStaticMesh :self smc :NewMesh (Utilities|Array|Get(acopy) (Class|ACAshBogen|GetPfeilModelle :self bk) (Class|ACAshBogen|GetKoecherArt :self bk))))
-        ; ohne Vektor-Rechnung (DSL wählte Zahl statt Vektor): Blick von der Sehnen- zur Bogenhand, Mitte 41,5 cm davor
-        (bind hr ${sock("hand_r")})
-        (bind rot (Math|Rotator|FindLookatRotation hr ${sock("hand_l")}))
+        ; ohne Vektor-Rechnung (DSL wählte Zahl statt Vektor): Blick von den Sehnen-Fingern zum Griff, Mitte 41,5 cm davor.
+        ; S7even 19.10.: „Pfeil passt gespannt nicht genau zu den Bögen“ – vorher Handgelenk hand_r -> Handgelenk hand_l (Kerbe 7,7 cm neben
+        ; den Fingern, Achse 3–5 cm am Griff vorbei); jetzt Finger-Sockel AshString_R -> Nullpunkt des Bogens (Hand-Sockel AshGrip_Bow_<…>,
+        ; liegt mit StringRest auf der Zuglinie, check_bogen.py zuglinie_ausrichten)
+        (bind hr ${sock("AshString_R")})
+        (bind rot (Math|Rotator|FindLookatRotation hr (Transformation|GetActorLocation :self it)))
         (Transformation|SetWorldLocationAndRotation :self smc
           :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector 41.5 0.0 0.0))
           :NewRotation rot)))))` });

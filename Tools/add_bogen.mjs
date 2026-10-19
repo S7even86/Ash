@@ -179,6 +179,84 @@ if (STEPS.includes("zittern")) {
   console.log("ASH-BG zittern geschrieben – danach bogen_setup.py speichern");
 }
 
+// S7even 19.10.: „nur zielen sieht aus, als hätte er die Sehne schon durchgezogen, ohne dass ein Pfeil aufliegt – beim Zielen die Hand weiter
+// vorn, zurück erst, wenn ein Pfeil drin liegt und er spannt“. Die Archer-Zielhaltung ist schon voll gezogen (Hände 67 cm, gespannt 75 cm).
+// Dritte Two Bone IK auf hand_r in ABP_AshFigur hinter Hüft- und Stiel-IK (Ziel Welt AshSehneZiel, Stärke AshSehneAlpha); AC_AshBogen.BgSehneHand
+// setzt beide jedes Bild auf jedem Rechner. Knoten-Einstellungen danach: bewegung_setup.py halter_ik (hand_r, Weltraum, Ellbogen aus der
+// Animation, ohne Strecken). Stellknopf AC_AshBogen → Ash|Bogen → SehneHand (1 = Finger an der Sehne, 0 = wie die Animation)
+const SEHNE_HAND = `(fn BgSehneHand ()
+  ; zielen (Zustand 2) -> Finger-Sockel AshString_R an die Ruhelage der Sehne (StringRest am Skelett-Bogen AshBogenSK); spannen (3) mit dem
+  ; Spann-Anteil zurück zur Animation (die Sehne folgt dann der Hand); sonst aus
+  (bind ch ${FIG})
+  (bind mesh (Class|Character|GetMesh :self ch))
+  (bind z ${V("Zustand")})
+  (bind soll (* ${W("SehneHand")} (select (== z 2) 1.0 (select (== z 3) (- 1.0 ${V("SpannAnteil")}) 0.0))))
+  (Variables|Default|SetSehneAlpha (Math|Interpolation|FInterpTo ${V("SehneAlpha")} soll (Utilities|Time|GetWorldDeltaSeconds) 12.0))
+  (bind abp (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance :self mesh)))
+  (bind it (Class|BPCharacterPlayer|GetUsableItemActor :self ch))
+  (bind hat (Utilities|IsValidClass (Utilities|GetClass it)))
+  (if (Utilities|IsValidClass (Utilities|GetClass abp))
+    (Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))
+    (if (and hat (> ${V("SehneAlpha")} 0.001))
+      (for c (Actor|GetComponentsByClass :self it :ComponentClass "/Script/Engine.SkeletalMeshComponent")
+        (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName c) "AshBogenSK")
+          ; Ziel des Handgelenks = Ruhelage minus Versatz Handgelenk -> Finger (hängt nur an der Hand-Drehung, schaukelt sich nicht auf)
+          (Class|ABPAshFigur|SetAshSehneZiel :self abp :AshSehneZiel (- (Transformation|GetSocketLocation :self c :InSocketName "StringRest")
+            (- (Transformation|GetSocketLocation :self mesh :InSocketName "AshString_R") (Transformation|GetSocketLocation :self mesh :InSocketName "hand_r")))))))))`;
+if (STEPS.includes("sehne_hand")) {
+  const ABP = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  const ln = (a, ai, an, b, bi, bn) => call("connect_pins", { output_pin: pin(a, "out", idx(ai.output_pins, [an])), input_pin: pin(b, "in", idx(bi.input_pins, [bn])) });
+  await ensureVars(ABP, [["AshSehneZiel", { refPath: "/Script/CoreUObject.Vector" }], ["AshSehneAlpha", "float"]]);
+  await compile(ABP, false);
+  const graph = { refPath: `${ABP}:AnimGraph` };
+  const ag = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) ag.push([n, await info(n)]);
+  if (ag.some(([, i]) => /GetAshSehneAlpha/.test(i.type_id ?? "") && i.output_pins.some(p => p.connected_pins?.length))) console.log("ASH-BG sehne_hand: IK schon da");
+  else {
+    // ganz ans Ende: Ausgang <- ComponentToLocal <- (Ellbogen/Drall-Knoten, Kopf, Hüft-/Stiel-IK …) – die IK kommt direkt vor das letzte Umwandeln
+    const [, ri] = ag.find(([n]) => /AnimGraphNode_Root/.test(n.refPath));
+    const c2l = ri.input_pins[0].connected_pins[0].node;
+    if (!/ComponentToLocal/.test(c2l.refPath)) throw new Error(`sehne_hand: vor dem Ausgang steht ${c2l.refPath}, kein ComponentToLocal`);
+    const ikv = (await info(c2l)).input_pins[0].connected_pins[0].node;
+    const ik = await call("create_node", { graph, type_id: "Animation|SkeletalControls|TwoBoneIK", pos: { x: 1800, y: 500 } });
+    const gz = await call("create_node", { graph, type_id: "Variables|Default|GetAshSehneZiel", pos: { x: 1600, y: 700 } });
+    const ga = await call("create_node", { graph, type_id: "Variables|Default|GetAshSehneAlpha", pos: { x: 1600, y: 760 } });
+    const [iki, gzi, gai] = await Promise.all([ik, gz, ga].map(info));
+    await call("break_pins", { output_pin: pin(ikv, "out", 0), input_pin: pin(c2l, "in", 0) });
+    await call("connect_pins", { output_pin: pin(ikv, "out", 0), input_pin: pin(ik, "in", iki.input_pins.findIndex(p => /Pose/.test(p.name))) });
+    await ln(gz, gzi, gzi.output_pins[0].name, ik, iki, iki.input_pins.find(p => /EffectorLocation/.test(p.name)).name);
+    await ln(ga, gai, gai.output_pins[0].name, ik, iki, iki.input_pins.find(p => /Alpha/.test(p.name)).name);
+    await call("connect_pins", { output_pin: pin(ik, "out", 0), input_pin: pin(c2l, "in", 0) });
+    await compile(ABP, false);
+    console.log("ASH-BG sehne_hand: IK eingebaut");
+  }
+  await ensureVars(BG, [["SehneAlpha", "float"], ["SehneHand", "float", werte]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgSehneHand", [], SEHNE_HAND);
+  await compile(BG, false);
+  // EventTick: Aufruf hinter BgKoecherZeigen einhängen (nur einhängen, das Ereignis nicht neu schreiben)
+  const eg = { refPath: `${BG}:EventGraph` };
+  const tick = [];
+  for (const n of await call("find_nodes", { graph: eg, title: "" })) if (/CallFunction/.test(n.refPath)) tick.push([n, await info(n)]);
+  if (tick.some(([, i]) => /BgSehneHand$/.test(i.type_id ?? ""))) console.log("ASH-BG sehne_hand: Aufruf schon im EventTick");
+  else {
+    const [vor, vi] = tick.find(([, i]) => /BgKoecherZeigen$/.test(i.type_id ?? ""));
+    const ti = idx(vi.output_pins, ["then"]);
+    const nach = vi.output_pins[ti].connected_pins[0];
+    const c = await call("create_node", { graph: eg, type_id: "CallFunction|BgSehneHand", pos: { x: 900, y: 320 } });
+    const ci = await info(c);
+    const ni = await info(nach.node);
+    const nk = ni.input_pins.findIndex(p => (p.connected_pins ?? []).some(q => q.node.refPath === vor.refPath));
+    await call("break_pins", { output_pin: pin(vor, "out", ti), input_pin: pin(nach.node, "in", nk) });
+    await ln(vor, vi, "then", c, ci, "execute");
+    await call("connect_pins", { output_pin: pin(c, "out", idx(ci.output_pins, ["then"])), input_pin: pin(nach.node, "in", nk) });
+    console.log("ASH-BG sehne_hand: Aufruf in EventTick hinter BgKoecherZeigen");
+  }
+  await compile(BG);
+  console.log(await call("read_graph_dsl", { graph: { refPath: `${BG}:BgSehneHand` } }));
+  console.log("ASH-BG sehne_hand fertig – danach bewegung_setup.py halter_ik, SehneHand = 1, speichern");
+}
+
 if (STEPS.includes("bauteil")) {
   await ensureVars(BG, [
     // Zustand: 0 kein Bogen, 1 bereit, 2 zielen, 3 spannen, 4 gespannt, 5 Schlag (Runde 2) – Server setzt, alle lesen (ABP/Prüfungen)
@@ -570,6 +648,7 @@ if (STEPS.includes("bauteil")) {
   (CallFunction|BgZittern)
   (CallFunction|BgFokus)
   (CallFunction|BgKoecherZeigen)
+  (CallFunction|BgSehneHand)
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|BgKoecherRechnen)
     (CallFunction|BgTick)

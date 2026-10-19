@@ -45,3 +45,14 @@ den Grafikspeicher (Spitze ~14,2 GB). Den Editor habe ich mir mit dem Chat „Ar
 - ~~`BFL_AshWorld` nicht committet~~ – 19.10. morgens auf S7evens Ja samt der älteren offenen Änderungen committet (c175e4beb).
 - **3 Finger verdreht:** Screenshot kam nicht an – bitte nochmal schicken.
 - **4 Pfeile im Köcher:** nicht geprüft (falls die gemeint waren).
+
+## Nachtrag 19.10. vormittags (S7evens Punkte nach dem Schießstand)
+
+| Punkt | Was | Prüfung | Commit |
+|---|---|---|---|
+| Maus reagiert nach ~3 s Zielen nicht | `AC_AshBogen.BgZittern` setzte voll gespannt jedes Bild die Steuer-Drehung auf die Kamera-Drehung des letzten Bildes und schluckte so jede Mausbewegung; jetzt Steuer-Drehung + nur die Änderung des Pendels. `kamera_lang` hatte „gespannt“ erst nach dem Ablassen gemessen | `maus_gespannt` rot (0°) → grün (109°); `gefuehl` grün (Zittern 0,44°) | d683fab2b |
+| Nur zielen sieht voll gezogen aus | Die Archer-Zielhaltung ist schon voll gezogen (Hände 67 cm, gespannt 75 cm), die Sehne blieb in Ruhe. Neue Hand-IK: beim Zielen liegen die Finger an der Sehne, beim Spannen geht die Hand mit dem Spann-Anteil zurück (Stellknopf `SehneHand`) | `sehne_hand` rot (Finger 54–57 cm von der Sehne) → grün (0,1–2,3 cm); `sehne`, `kern`, `archer_zielen` grün; Bilder ans Handy | siehe unten |
+| Pfeil passt gespannt nicht zu den Bögen | Pfeil saß Handgelenk → Handgelenk (Kerbe 7,7 cm neben den Fingern, Achse 3–5 cm am Griff vorbei); jetzt Kerbe am Finger-Sockel `AshString_R`, Achse durch den Griff | `sehne_hand` alle vier Bögen: Kerbe 2,0 cm, Achse 0,0 cm | siehe unten |
+
+- `archer_zielen` war einmal rot (Montage des starken Schusses zum Messzeitpunkt nicht mehr aktiv), beim zweiten Lauf grün – Messzeitpunkt wackelt.
+- `ABP_AshFigur` mit committet: die ältere offene Änderung war mein Speichern vom Unterarm-Knopf in der Nacht (01:00).

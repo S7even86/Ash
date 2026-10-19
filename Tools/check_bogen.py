@@ -2395,6 +2395,68 @@ if PART == "pfeil_lage":
              (10.8, pfeil_lage), (11.0, links(True)), (11.4, rechts(True)), (11.8, None)]
 
 
+# S7even 19.10.: „nur zielen sieht aus, als hätte er die Sehne schon durchgezogen, ohne Pfeil – die Hand soll beim Zielen weiter vorn sein,
+# zurück erst mit Pfeil beim Spannen“ und „der Pfeil passt im gespannten Zustand nicht genau zu den Bögen“. Je Bogen: zielen -> Finger-Sockel
+# AshString_R an der Ruhelage der Sehne (StringRest); voll gespannt -> Hände wieder weit auseinander, Pfeil-Kerbe an AshString_R, Pfeil-Achse
+# durch den Griff (Nullpunkt des Bogens im Hand-Sockel)
+def sh_bogen_teile():
+    p = pawn()
+    it = p.get_editor_property("UsableItemActor")
+    sk = next((c for c in (it.get_components_by_class(unreal.SkeletalMeshComponent) if it else []) if c.get_name() == "AshBogenSK"), None)
+    pf = next((c for c in (it.get_components_by_class(unreal.StaticMeshComponent) if it else []) if c.get_name() == "Arrow"), None)
+    return p.get_editor_property("mesh"), it, sk, pf
+
+
+def sh_zielen(name):
+    def fn():
+        m, it, sk, _ = sh_bogen_teile()
+        if not sk:
+            err(f"{name}: kein AshBogenSK in der Hand ({it.get_name() if it else None})")
+            return
+        d = (m.get_socket_location("AshString_R") - sk.get_socket_location("StringRest")).length()
+        h = (m.get_socket_location("hand_r") - m.get_socket_location("hand_l")).length()
+        print(f"{TAG} Sehnenhand {name} zielen: Finger–Ruhelage {d:.1f} cm, Hände {h:.0f} cm, Zustand {zustand()}")
+        if d > 3.0:
+            err(f"{name} zielen: Finger {d:.1f} cm von der Sehne (soll < 3)")
+    return fn
+
+
+def sh_gespannt(name):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        h = (m.get_socket_location("hand_r") - m.get_socket_location("hand_l")).length()
+        if not pf or not pf.is_visible() or not pf.get_editor_property("static_mesh"):
+            err(f"{name} gespannt: kein sichtbarer Pfeil")
+            return
+        b = pf.get_editor_property("static_mesh").get_bounding_box()
+        xf = pf.get_world_transform()
+        a, e = xf.transform_location(unreal.Vector(b.min.x, 0.0, 0.0)), xf.transform_location(unreal.Vector(b.max.x, 0.0, 0.0))
+        fing = m.get_socket_location("AshString_R")
+        kerbe, spitze = (a, e) if (a - fing).length() < (e - fing).length() else (e, a)
+        griff = it.get_actor_location()
+        achse = (spitze - kerbe).normal()
+        v = griff - kerbe
+        seit = (v - achse * v.dot(achse)).length()
+        dk = (kerbe - fing).length()
+        print(f"{TAG} Pfeil {name} gespannt: Kerbe–Finger {dk:.1f} cm, Achse–Griff {seit:.1f} cm, Hände {h:.0f} cm, Zustand {zustand()}")
+        if dk > 3.0:
+            err(f"{name} gespannt: Pfeil-Kerbe {dk:.1f} cm neben den Fingern (soll < 3)")
+        if seit > 2.0:
+            err(f"{name} gespannt: Pfeil-Achse {seit:.1f} cm am Griff vorbei (soll < 2)")
+        if h < 60.0:
+            err(f"{name} gespannt: Hände nur {h:.0f} cm auseinander – Hand nicht zurückgezogen")
+    return fn
+
+
+if PART == "sehne_hand":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.4, lambda: kamera_gier(0.0)())]
+    for i, b in enumerate(("Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Long", "Ash_Bow_Legend")):
+        t = 6.5 + 7.0 * i
+        STEPS += [(t, equip(b)), (t + 2.8, rechts(False)), (t + 3.9, sh_zielen(b)), (t + 4.0, links(False)), (t + 5.6, sh_gespannt(b)),
+                  (t + 5.8, rechts(True)), (t + 5.9, links(True))]
+    STEPS += [(6.5 + 7.0 * 4, None)]
+
+
 if PART == "wegstecken_haltung":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (9.0, haltung_soll("gezogen", 4)), (9.2, gleiche_taste),
              (12.5, haltung_soll("weggesteckt", 0)), (12.8, None)]
