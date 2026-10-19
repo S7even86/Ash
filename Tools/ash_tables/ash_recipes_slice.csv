@@ -55,7 +55,7 @@ Ash_Recipe_CopperHatchet,Anvil,Tool_CopperHatchet,1,Ash_Handle_Wood:1;Ash_Copper
 Ash_Recipe_CopperPickaxe,Anvil,Tool_CopperPickaxe,1,Ash_Handle_Wood:1;Ash_Copper_Ingot:3,6,20
 Ash_Recipe_CopperKnife,Anvil,Ash_Knife_Copper,1,Ash_Handle_Wood:1;Ash_Copper_Ingot:2,5,15
 Ash_Recipe_Anvil,Workbench,Ash_Build_Anvil,1,Component_Stone:20;Ash_Copper_Lump:6;Component_Wood:10,12,20
-Ash_Recipe_HunterBow,Workbench,Ash_Bow_Hunter,1,Component_Wood:8;Ash_Sinew:3,30,12
+Ash_Recipe_HunterBow,Workbench,Ash_Bow_Hunter,1,Ash_Wood_Oak:2;Ash_Sinew:1,30,12
 Ash_Recipe_HandleWood,Workbench,Ash_Handle_Wood,1,Component_Wood:2,8,3,
 Ash_Recipe_HandleOak,Workbench,Ash_Handle_Oak,1,Ash_Wood_Oak:2,10,4,
 Ash_Recipe_HandleAsh,Workbench,Ash_Handle_Ash,1,Ash_Wood_Ash:2,12,5,
@@ -86,4 +86,5 @@ Ash_Recipe_Grindstone,Workbench,Ash_Build_Grindstone,1,Component_Stone:10;Compon
 Ash_Recipe_Linen_Flax,Workbench,Ash_Linen,1,Ash_Flax:2,2,2,
 Ash_Recipe_PlantString,Workbench,Ash_PlantString,1,Ash_Hemp:2,3,2,
 Ash_Recipe_PlantString_Flax,Workbench,Ash_PlantString,1,Ash_Flax:3,3,2,
-Ash_Recipe_HunterBow_Pflanzenschnur,Workbench,Ash_Bow_Hunter,1,Component_Wood:8;Ash_PlantString:3,30,12
+Ash_Recipe_HunterBow_Pflanzenschnur,Workbench,Ash_Bow_Hunter,1,Ash_Wood_Oak:2;Ash_PlantString:1,30,12
+Weapon_Bow,Workbench,Weapon_Bow,1,Component_Wood:1;Ash_PlantString:1,30,0

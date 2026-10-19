@@ -43,7 +43,8 @@ ONE = {
     "Building_SpikedWall": (1, "Holz", "Beruf", 2), "Building_SpikedWall_Fortified": (1, "Holz", "Beruf", 2),
     "Building_SpikedWall_Gate": (1, "Holz", "Beruf", 2), "Building_Farming_Fence_Gate_001": (3, "Holz", "Beruf", 3),
     # g07 Bogen: Pfeile frei, Bogen Holz 2, Armbrust und Bolzen (Eisen) Holz 3, Knochen-Armbrust raus
-    "Weapon_Bow": (1, "Holz", "Beruf", 2), "Weapon_Crossbow": (3, "Holz", "Beruf", 3), "Ammo_Bolt": (3, "Holz", "Beruf", 3),
+    # S7even 19.10. abends: Holzbogen von Anfang an (1 Weichholz + 1 Pflanzenschnur); Hartholzbogen Stufe 2, Holz 2 (2 Hartholz + 1 Sehne)
+    "Weapon_Bow": (1, "Holz", "Start", 1), "Weapon_Crossbow": (3, "Holz", "Beruf", 3), "Ammo_Bolt": (3, "Holz", "Beruf", 3),
     "Weapon_Crossbow_002": (1, "", "Raus", 0),
     # g08 Kleidung: Seil-Sachen und Holzhut frei, Leinen-Satz Leder 2
     "Ash_Recipe_Linen_Body": (1, "Leder", "Beruf", 2), "Ash_Recipe_Linen_Legs": (1, "Leder", "Beruf", 2),
@@ -60,9 +61,9 @@ ONE = {
     "Ash_Recipe_CopperLump": (2, "Schmieden", "Start", 1), "Ash_Recipe_IronLump": (3, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperIngot": (2, "Schmieden", "Start", 1), "Ash_Recipe_IronIngot": (3, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperHatchet": (2, "Schmieden", "Start", 1), "Ash_Recipe_CopperPickaxe": (2, "Schmieden", "Start", 1),
-    "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2), "Ash_Recipe_HunterBow": (1, "Holz", "Beruf", 2),
+    "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2), "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
     # S7even 17.10.: Bögen zusätzlich aus Pflanzenschnur statt Sehnen (Bogen-Kapitel) – gleiche Freischaltung
-    "Ash_Recipe_HunterBow_Pflanzenschnur": (1, "Holz", "Beruf", 2),
+    "Ash_Recipe_HunterBow_Pflanzenschnur": (2, "Holz", "Beruf", 2),
     # Werkzeug-Leiter 11.10. (docs/analysis/2026-10-05-crafting-leiter.md): Stiele je Stufe, Eisen an den Amboss, Stahl, Pfeile aus Stock
     "Ash_Recipe_HandleWood": (2, "Holz", "Start", 1), "Ash_Recipe_HandleOak": (3, "Holz", "Beruf", 2), "Ash_Recipe_HandleAsh": (4, "Holz", "Beruf", 3),
     "Ash_Recipe_ArrowWood": (1, "Holz", "Start", 1),

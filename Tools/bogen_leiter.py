@@ -184,3 +184,31 @@ if PART == "legend_dick":
     _b = sm.get_bounding_box(); neu_mass = [round(x, 1) for x in (_b.max - _b.min).to_tuple()]
     print(TAG, "legend_dick Faktor", faktor, "Maße", alt_mass, "->", neu_mass, "Slots", [str(m.get_editor_property("material_slot_name")) for m in mats],
           "gespeichert", eal.save_loaded_asset(sm, only_if_is_dirty=False))
+
+if PART == "rezepte":
+    # S7even 19.10. abends: Holzbogen von Anfang an aus 1 Weichholz + 1 Pflanzenschnur (vorher ESRPG 6 Weichholz + 12 Leinen);
+    # Hartholzbogen Stufe 2, Beruf Holz 2, aus 2 Hartholz + 1 Sehne (Pflanzenschnur-Rezept: 2 Hartholz + 1 Pflanzenschnur).
+    # Qualität wie apply_quality.py: gut ×1,5, meisterhaft ×2, aufgerundet. Freischaltung/Listen: build_recipe_info.py -> apply_crafting_lists.py, setup_crafting.py.
+    import math
+    REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'"
+    BASIS = {"Weapon_Bow": [("Component_Wood", 1), ("Ash_PlantString", 1)],
+             "Ash_Recipe_HunterBow": [("Ash_Wood_Oak", 2), ("Ash_Sinew", 1)],
+             "Ash_Recipe_HunterBow_Pflanzenschnur": [("Ash_Wood_Oak", 2), ("Ash_PlantString", 1)]}
+    ZUTATEN = {}
+    for r, z in BASIS.items():
+        ZUTATEN[r] = z
+        if not r.endswith("_Pflanzenschnur"):
+            ZUTATEN[r + "_Gut"] = [(i, math.ceil(n * 1.5)) for i, n in z]
+            ZUTATEN[r + "_Meister"] = [(i, n * 2) for i, n in z]
+    def req(z):
+        return "(" + ",".join(f'(ItemHandle=(DataTable="{REF}",RowName="{i}"),Amount={n},Charges=-1,Durability=-1.000000,Decay=-1.000000)' for i, n in z) + ")"
+    dt = unreal.load_asset(f"{DT}/DT_Blueprints")
+    rows = tabelle_rows(dt)
+    ri = rows[0].index("RequiredItems")
+    getan = []
+    for r in rows[1:]:
+        if r[0] in ZUTATEN:
+            r[ri] = req(ZUTATEN[r[0]])
+            getan.append((r[0], ZUTATEN[r[0]]))
+    fehlt = [k for k in ZUTATEN if k not in [g[0] for g in getan]]
+    print(TAG, "rezepte", getan, "fehlt", fehlt, "gespeichert", tabelle_schreiben(dt, rows))

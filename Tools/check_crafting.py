@@ -846,10 +846,10 @@ def schnur_a():
     _, mate = controllers_server()
     pawn = mate.get_controlled_pawn()
     prof(pawn).call_method("SetProfessionXP", ("Holz", 400.0))      # Stufe 3: Hartholzbogen (2) frei
-    for it, n in (("Component_Wood", 8), ("Ash_PlantString", 3)):    # keine Sehnen
+    for it, n in (("Ash_Wood_Oak", 2), ("Ash_PlantString", 1)):    # keine Sehnen (S7even 19.10.: 2 Hartholz + 1 Pflanzenschnur)
         give(pawn, it, n)
     w = water(pawn)
-    st["m"]["s0"] = tuple(w.call_method("DebugCountItem", (i,)) for i in ("Ash_Bow_Hunter", "Ash_PlantString", "Component_Wood", "Ash_Sinew"))
+    st["m"]["s0"] = tuple(w.call_method("DebugCountItem", (i,)) for i in ("Ash_Bow_Hunter", "Ash_PlantString", "Ash_Wood_Oak", "Ash_Sinew"))
     prof(pawn).call_method("DebugCraft", (SCHNUR_REZEPTE[0], 1))
 
 
@@ -859,13 +859,13 @@ def schnur_b():
     k = learned(mate)
     w = water(pawn)
     s0 = st["m"]["s0"]
-    s1 = tuple(w.call_method("DebugCountItem", (i,)) for i in ("Ash_Bow_Hunter", "Ash_PlantString", "Component_Wood", "Ash_Sinew"))
-    print(f"{TAG} Bogen aus Pflanzenschnur: gelernt {[r for r in SCHNUR_REZEPTE if ('Workbench', r) in k]}, Jagdbogen/Schnur/Holz/Sehnen {s0} -> {s1}")
+    s1 = tuple(w.call_method("DebugCountItem", (i,)) for i in ("Ash_Bow_Hunter", "Ash_PlantString", "Ash_Wood_Oak", "Ash_Sinew"))
+    print(f"{TAG} Bogen aus Pflanzenschnur: gelernt {[r for r in SCHNUR_REZEPTE if ('Workbench', r) in k]}, Hartholzbogen/Schnur/Hartholz/Sehnen {s0} -> {s1}")
     for r in SCHNUR_REZEPTE:
         if ("Workbench", r) not in k:
             err(f"Holz Stufe 3: {r} nicht gelernt")
-    if s1[0] != s0[0] + 1 or s1[1] != s0[1] - 3 or s1[2] != s0[2] - 8 or s1[3] != s0[3]:
-        err(f"Jagdbogen nicht aus 8 Holz + 3 Pflanzenschnur hergestellt ({s0} -> {s1})")
+    if s1[0] != s0[0] + 1 or s1[1] != s0[1] - 1 or s1[2] != s0[2] - 2 or s1[3] != s0[3]:
+        err(f"Hartholzbogen nicht aus 2 Hartholz + 1 Pflanzenschnur hergestellt ({s0} -> {s1})")
 
 
 PARTS = {
