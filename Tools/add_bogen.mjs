@@ -1883,6 +1883,28 @@ if (STEPS.includes("nahkampf")) {
 // ---- Essential Bow 19.10. (S7even Handtest): Linksklick ohne Zielen = Schuss-Kombo wie im Paket (AC_AshKampf Rollen 16..18 = Attack_10/13/14,
 // Eingabe Schwer=true). Der Pfeil fliegt zur Paket-Marke (SchussKomboZeiten, echte Sekunden ab Schlagbeginn) mit fester Spannung SchussKomboSpann.
 // Melee-Versatz: bei den Nahkampf-Schlägen (11..15) rutscht der Griff im Paket 26 cm den Bogen hinab (SchlagVersatz, Bogenraum) – alle Rechner.
+// S7even 19.10. spät: „beim ersten Ziehen und Zielen fehlt der Pfeil, nach dem Schuss ist er da“ – die Nachricht ging nur bei Wechsel (PfeilAn);
+// kam sie, bevor der neue Bogen-Actor fertig war, blieb der Pfeil bis zum nächsten Wechsel weg. Jetzt auch neu senden, wenn der Actor ein anderer
+// ist (Name) oder die letzte Nachricht älter als 1 s ist (gleicher Wert = kein Replikations-Verkehr).
+const PFEIL_ZEIGEN = `(fn BgPfeilZeigen (An)
+  ; Pfeil auf der Sehne: Nachricht an den Bogen (Server) -> IsCharged (repliziert, OnRep schaltet das Bauteil Arrow); AshBogenPfeil legt
+  ; ihn an Finger und Auflage. Senden bei Wechsel (PfeilAn), bei neuem Bogen-Actor (PfeilAktorName) und spätestens jede Sekunde; BgPfeilRuhe ruft jedes Bild.
+  (bind aktor (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG}))
+  (bind nm (Utilities|GetObjectName aktor))
+  (if (or (or (!= An ${V("PfeilAn")}) (not (Utilities|String|EqualExactly(String) nm ${V("PfeilAktorName")}))) (> (- ${NOW} ${V("PfeilAnZeit")}) 1.0))
+    (Variables|Default|SetPfeilAn An)
+    (Variables|Default|SetPfeilAktorName nm)
+    (Variables|Default|SetPfeilAnZeit ${NOW})
+    (Interfaces|BPIUsableItem|SetChargedStateBPI(Message) :self aktor :NewCharged An)))`;
+
+if (STEPS.includes("pfeil_resend")) {
+  await ensureVars(BG, [["PfeilAktorName", "string"], ["PfeilAnZeit", "float"]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgPfeilZeigen", [["An", "bool"]], PFEIL_ZEIGEN);
+  await compile(BG, false);
+  console.log("ASH-BG pfeil_resend eingebaut");
+}
+
 // aktuelle Fassung von BgSehneHand (Schritt schusskombo): gespannt-Schalter + Melee-Versatz; 19.10. spät dazu AshBogenNachladen (Zustand 6) für den Zielversatz
 const SEHNE_HAND_KOMBO = SEHNE_HAND.replace(
     `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))`,
@@ -2002,12 +2024,7 @@ if (STEPS.includes("schusskombo")) {
   // in Zustand 1 eingelegt (sofern Vorrat), weg ohne Bogen (0). Wächter PfeilAn: Nachricht an den Bogen nur bei Wechsel.
   await ensureVars(BG, [["PfeilAn", "bool"]]);
   await compile(BG, false);
-  await writeFn(BG, "BgPfeilZeigen", [["An", "bool"]], `(fn BgPfeilZeigen (An)
-  ; Pfeil auf der Sehne: Nachricht an den Bogen (Server) -> IsCharged (repliziert, OnRep schaltet das Bauteil Arrow); AshBogenPfeil legt
-  ; ihn an Finger und Auflage. Nur bei Wechsel senden (PfeilAn), BgPfeilRuhe ruft jedes Bild.
-  (if (!= An ${V("PfeilAn")})
-    (Variables|Default|SetPfeilAn An)
-    (Interfaces|BPIUsableItem|SetChargedStateBPI(Message) :self (Class|BPCharacterPlayer|GetUsableItemActor :self ${FIG}) :NewCharged An)))`);
+  await writeFn(BG, "BgPfeilZeigen", [["An", "bool"]], PFEIL_ZEIGEN);
   await writeFn(BG, "BgPfeilRuhe", [], `(fn BgPfeilRuhe ()
   ; Server, jedes Bild: Bogen gesenkt in der Hand (1) -> Pfeil eingelegt, wenn Vorrat; kein Bogen (0) -> Pfeil weg
   (bind z ${V("Zustand")})

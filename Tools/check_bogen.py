@@ -4069,6 +4069,33 @@ if PART == "nachladen_diag":
              (8.5, rechts(False)), (9.9, links(False)), (11.3, links(True))] + [(11.3 + i * 0.05, nl_probe) for i in range(0, 24)] +             [(12.5 + i * 0.016, nl_probe) for i in range(0, 50)] + [(13.4, nl_auswerten), (13.5, rechts(True)), (13.9, None)]
 
 
+
+# S7even 19.10. spät: „beim ersten Ziehen und Zielen fehlt der Pfeil“ – Bauteil Arrow am Bogen muss gesenkt (1) und zielend (2) sichtbar sein, ohne Schuss
+def pfeil_sichtbar(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        if not pf:
+            err(f"{label}: kein Pfeil-Bauteil am Bogen ({it.get_name() if it else None})"); return
+        sicht = pf.is_visible() and not pf.get_editor_property("hidden_in_game")
+        bk = pawn().get_editor_property("AshBogen")
+        print(f"{TAG} Pfeil {label}: sichtbar {sicht}, Modell {pf.get_editor_property('static_mesh').get_name() if pf.get_editor_property('static_mesh') else None}, "
+              f"PfeilAn {bk.get_editor_property('PfeilAn')}, Zustand {zustand()}")
+        if not sicht:
+            err(f"{label}: Pfeil am Bogen nicht sichtbar")
+    return fn
+
+
+if PART == "pfeil_erst":   # Bogen wählbar: pfeil_erst Ash_Bow_Legend
+    PE_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Weapon_Bow")
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(PE_BOGEN)), (8.3, zustand_ist("bereit", 1)),
+             (8.4, pfeil_sichtbar("gesenkt")), (8.5, rechts(False)), (9.0, pfeil_sichtbar("zielend früh")), (9.9, pfeil_sichtbar("zielend")),
+             (10.1, rechts(True)), (10.8, pfeil_sichtbar("gesenkt danach")), (11.0, None)]
+
+if PART == "pfeil_erst_schnell":   # sofort nach dem Ziehen zielen (wie S7even: Bogen ziehen und gleich aimen)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (6.7, rechts(False)),
+             (8.5, pfeil_sichtbar("zielend nach dem Ziehen")), (9.5, pfeil_sichtbar("zielend spät")), (9.7, rechts(True)), (10.4, pfeil_sichtbar("gesenkt danach")), (10.6, None)]
+
+
 if "STEPS" not in globals():
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART} – nichts verändert, kein Play")
 GI.set_editor_property("PlayerCharacterClass", NORMAL)
