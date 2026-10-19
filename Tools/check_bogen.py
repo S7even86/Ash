@@ -2480,10 +2480,10 @@ if PART == "ess_ablauf":
              (10.8, links(True)), (10.83, verbraucht("Schuss", "e0", -1, 1, -1)), (10.9, zustand_ist("Schuss -> nachladen", 6)), (11.2, pfeil_sichtbar("nach dem Schuss", False)),
              (12.2, pfeil_sichtbar("beim Nachladen", True)), (12.6, zustand_ist("nach dem Nachladen zielen", 2)),
              (12.7, rechts(True)), (13.2, zustand_ist("gesenkt", 1)), (13.25, pfeil_sichtbar("gesenkt", False)),
-             # Schuss-Kombo (Linksklick ohne Zielen, wie im Paket: Attack_10 -> 13 -> 14, Pfeil bei 0,26/0,12/0,12 s je Schlag)
+             # Schuss-Kombo (Linksklick ohne Zielen, wie im Paket: Attack_10 -> 13 -> 14, Pfeil bei 0,34/0,16/0,15 s je Schlag, Tempo 1,0; Weiter-Fenster ab 0,5 s)
              (13.5, merken("q0")), (13.6, links(False)), (13.65, links(True)), (13.8, zustand_ist("Schuss-Kombo Schlag", 5)), (13.75, pfeil_sichtbar("Schuss-Kombo Start", True)),
-             (13.95, verbraucht("Schuss-Kombo 1", "q0", -1, 1, -1)), (14.3, merken("q1")), (14.4, links(False)), (14.45, links(True)),
-             (14.6, verbraucht("Schuss-Kombo 2", "q1", -1, 1, -1)), (15.5, schlag_folge_merken), (17.5, zustand_ist("nach der Schuss-Kombo gesenkt", 1)), (17.8, None)]
+             (14.1, verbraucht("Schuss-Kombo 1", "q0", -1, 1, -1)), (14.3, merken("q1")), (14.4, links(False)), (14.45, links(True)),
+             (14.7, verbraucht("Schuss-Kombo 2", "q1", -1, 1, -1)), (15.5, schlag_folge_merken), (17.5, zustand_ist("nach der Schuss-Kombo gesenkt", 1)), (17.8, None)]
 
 
 

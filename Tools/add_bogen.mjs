@@ -885,7 +885,10 @@ if (STEPS.includes("drehen")) {
   (bind lauf (select geduckt (Math|Float|Lerp cr0 cr1 f) (Math|Float|Lerp st0 st1 f)))
   (bind tempo (* lauf (select (Variables|State|Interactions|GetShouldAiming) (Variables|Ash|Bogen|GetAshBogenZielAnteil) 1.0)))
   ; Archer Aufgabe 4: im Stand ohne Zielen bleibt die Figur stehen (Oberkörper folgt per Zielversatz, ab 60° Dreh-Schritt in AC_AshKampf.DrehTick)
-  (bind folgt (or (> (Math|Vector|VectorLength acc) 1.0) (Variables|State|Interactions|GetShouldAiming)))
+  ; Paket-Abgleich 19.10. abends: in der Schuss-Kombo (AC_AshKampf.Schlag 16..18) dreht die Figur zur Kamera – im Paket macht das
+  ; SnapRotation beim Eintritt in jeden Range-Combo-Zustand (0,4 s hart zur Blickrichtung); hier über die Drehrate (540°/s)
+  (bind schlag (Class|ACAshKampf|GetSchlag :self (Variables|Default|GetAshKampf)))
+  (bind folgt (or (or (> (Math|Vector|VectorLength acc) 1.0) (Variables|State|Interactions|GetShouldAiming)) (and (>= schlag 16) (<= schlag 18))))
   (if bogen
     (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
     (Class|CharacterMovementComponent|SetUseControllerDesiredRotation folgt ${cm})
@@ -1858,7 +1861,7 @@ if (STEPS.includes("nahkampf")) {
 // Melee-Versatz: bei den Nahkampf-Schlägen (11..15) rutscht der Griff im Paket 26 cm den Bogen hinab (SchlagVersatz, Bogenraum) – alle Rechner.
 if (STEPS.includes("schusskombo")) {
   await ensureVars(BG, [["SchussRolle", "int"], ["SchussGetan", "bool"], ["SchussKomboZeiten", "float", liste], ["SchussKomboSpann", "float", werte],
-    ["SchlagVersatz", { refPath: "/Script/CoreUObject.Vector" }, werte], ["SchlagVersatzAlpha", "float"]]);
+    ["SchlagVersatz", { refPath: "/Script/CoreUObject.Vector" }, werte], ["SchlagVersatzAlpha", "float"], ["LetzterPfeil", { class: "/Script/Engine.Actor" }]]);
   await compile(BG, false);
   await writeFn(BG, "BgPfeilAbschuss", [["Spann", "float"]], `(fn BgPfeilAbschuss (Spann)
   ; Server: Pfeil (BP_AshPfeil) aus der Hand zum Zielpunkt der Kamera, Tempo/Schaden nach Spannung, Pfeil -1, Bogen-Haltbarkeit -1
@@ -1876,6 +1879,7 @@ if (STEPS.includes("schusskombo")) {
   (bind tmin ${W("TempoMin")})
   (bind tempo (* (Utilities|Array|Get(acopy) ${W("BogenTempo")} i) (+ tmin (* (- 1.0 tmin) Spann))))
   (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung (Math|Vector|GetForwardVector rot) :Tempo tempo :Faktor fak)
+  (Variables|Default|SetLetzterPfeil pfeil)
   (Variables|Default|SetLetztesTempo tempo)
   (CallFunction|BgPfeilAbziehen)
   (Class|BPAshPlayerCharacter|AshBogenAbnutzen :self ${V("AshFigur")} :Container ${V("BogenContainer")} :Slot ${V("BogenSlot")}))`);
@@ -1915,6 +1919,8 @@ if (STEPS.includes("schusskombo")) {
       (bind ok (CallFunction|BgPfeilWaehlen))
       (if ok
         (CallFunction|BgPfeilAbschuss :Spann ${W("SchussKomboSpann")})
+        ; Paket-Abgleich 19.10. abends: Schweif P_Trail des Pakets am Pfeil (BP_Projectile des Pakets trägt ihn fest; hier nur der Kombo-Pfeil, Server-Sicht)
+        (Effects|SpawnEmitterAttached :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_Trail.P_Trail" :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy true)
         ; Rückmeldung wie im Paket (S7even 19.10.): Mündungs-Effekt am Pfeilstart (P_ShootingPulse des Pakets) + Kamera-Ruck wie beim starken Schuss
         (Effects|SpawnEmitterAtLocation :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_ShootingPulse.P_ShootingPulse" :Location (CallFunction|BgPfeilStart) :Scale (Math|Vector|MakeVector :X 0.5 :Y 0.5 :Z 0.5))
         (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor ${W("RuckStark")}))

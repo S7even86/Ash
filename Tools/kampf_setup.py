@@ -22,6 +22,7 @@ DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3"]   # S1..S3 = Schuss-Kombo (Essential Attack_10/13/14, Linksklick ohne Zielen, 19.10.)   # B1..B5 = Bogen-Schlag (Bogen-Kapitel Task 7, 17.10.: Rollen 11..15, Linksklick ohne Zielen)
 SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeile, Root Lock
 SCHLAG_RATE_BOGEN = 1.3   # Bogen-Kapitel 17.10.: Mocap-Bogen-Schläge sind 1,7–2,3 s lang (mit Ausklang) -> schneller, sonst wirkt die Kombo träge
+SCHLAG_RATE_SCHUSS = 1.0   # Schuss-Kombo S1..S3 (Paket-Abgleich 19.10. abends): das Paket spielt Attack_10/13/14 mit 1,0 (Zustandsautomat, Sequence Player Rate 1.0)
 SCHLAG_RATE = 0.8   # S7even 14.10.: „Schlag- und Tritt-Animationen zu schnell“ -> alle Faust-Schläge/Tritte mit 80 % Tempo (Zeilen InPlayRate)   # Handtest 14.10.: echter Schritt, gekürzt auf etwa so viele cm
 OBEN = ["L1", "L2", "L3", "L4", "Konter"]
 # S7even 18.10. mittags: auch die Bogen-Schläge im Laufen nur mit dem Oberkörper (sonst stoppte die Root Motion die Figur schlagartig)
@@ -54,7 +55,9 @@ def mh(pfad):
 
 
 def rate(rolle):
-    return SCHLAG_RATE_BOGEN if rolle[0] in "BS" else SCHLAG_RATE
+    if rolle[0] == "S":
+        return SCHLAG_RATE_SCHUSS
+    return SCHLAG_RATE_BOGEN if rolle[0] == "B" else SCHLAG_RATE
 
 
 def dt_rows():
@@ -92,7 +95,7 @@ A.update({"B1": "UE5_Attack_01_Seq", "B2": "UE5_Attack_02_Seq", "B3": "UE5_Attac
 # S7even 19.10. Handtest: Nahkampf-Kette wie im Paket-Zustandsautomaten (Melee: Attack_01 -> 02 -> 05 -> 07 -> 09_RM2, der Salto),
 # Schuss-Kombo wie im Paket (Range Combo: Attack_10 -> 13 -> 14, Pfeil bei 0,34/0,16/0,15 s Animationszeit)
 A.update({"B3": "UE5_Attack_05_Seq", "B4": "UE5_Attack_07_Seq", "B5": "UE5_Attack_09_RM2_Seq", "S1": "UE5_Attack_10_Seq", "S2": "UE5_Attack_13_Seq", "S3": "UE5_Attack_14_Seq"})
-SCHUSS_ZEIT = {"S1": 0.34, "S2": 0.16, "S3": 0.15}   # Paket-Marke Shoot_Arrow (Animationssekunden; im Spiel / SCHLAG_RATE_BOGEN)
+SCHUSS_ZEIT = {"S1": 0.34, "S2": 0.16, "S3": 0.15}   # Paket-Marke Shoot_Arrow (Animationssekunden; im Spiel / SCHLAG_RATE_SCHUSS = 1,0 -> gleich)
 import os
 NUR = [r for r in os.environ.get("ASH_KAMPF_NUR", "").split(",") if r]   # z. B. ASH_KAMPF_NUR=B1,B2,B3,B4,B5: marken/werte nur für diese Rollen
 # S7even 18.10. morgens: „Wenn ich nur links klicke, zielt er zuerst kurz“ – die Mocap-Bogen-Schläge beginnen in der Zielhaltung, Bow_Melee01
@@ -293,13 +296,18 @@ ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", 
 FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0, "B": 0.4, "B4": 0.8, "B5": 0.8, "S": 1.0}   # B: Bogen-Schlag schwach, schafft Abstand; B4/B5 hart     # Schadens-Faktor (Task 3)
 AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0, "B": 6.0, "B4": 10.0, "B5": 10.0, "S": 4.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
-WEITER_AB_BOGEN, ABBRUCH_AB_BOGEN = 0.40, 0.45   # gilt für B- und S-Rollen (rate())   # Bogen-Schläge: langer Ausklang in den Mocap-Animationen -> früher weiter/abbrechen (17.10.)
-SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 330.0, "Konter": 30.0, "B": 40.0, "B4": 40.0, "B5": 120.0, "S": 20.0}   # B5 = Salto (Attack_09_RM2) darf weiter springen   # Lauf 120 -> 330: S7even 14.10. „im Sprint weiter, mehr Wumms“, dann „mach mal 3,5 m“ (im Spiel ca. 20 cm Schwung dazu)
+WEITER_AB_BOGEN, ABBRUCH_AB_BOGEN = 0.40, 0.45   # gilt für B- und S-Rollen (Abbruch); Weiter-Fenster der S-Rollen siehe WEITER_AB_SCHUSS
+WEITER_AB_SCHUSS = 0.20   # Paket-Abgleich 19.10. abends: Range Combo wechselt bei isAttack und „Time Remaining (ratio) < 0,8“, also ab 20 % des Clips (0,5 s); Ausstieg nach dem dritten ab 50 %   # Bogen-Schläge: langer Ausklang in den Mocap-Animationen -> früher weiter/abbrechen (17.10.)
+SCHRITT_CM = {"L": 30.0, "H": 70.0, "Lauf": 330.0, "Konter": 30.0, "B": 40.0, "B4": 40.0, "B5": 120.0, "S": 41.0}   # S: Paket-Wurzelweg (Attack_10/13 = 0, Attack_14 = 41 cm, voll wie im Paket; Abgleich 19.10. abends)   # B5 = Salto (Attack_09_RM2) darf weiter springen   # Lauf 120 -> 330: S7even 14.10. „im Sprint weiter, mehr Wumms“, dann „mach mal 3,5 m“ (im Spiel ca. 20 cm Schwung dazu)
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 
 
 def art(rolle):
     return rolle if rolle in FAKTOR else rolle[0]
+
+
+def weiter_ab(rolle):
+    return WEITER_AB_SCHUSS if rolle[:1] == "S" else WEITER_AB_BOGEN if rolle[:1] == "B" else WEITER_AB
 
 
 if PART == "werte":
@@ -309,7 +317,7 @@ if PART == "werte":
     # Spieldauer = Animationslänge / SCHLAG_RATE (die Zeilen spielen langsamer; Fenster und Abbruch-Punkt in echten Sekunden)
     laenge = [0.0] + [(unreal.load_asset(mh(A[r])).get_play_length() - EINSTIEG.get(r, 0.0)) / rate(r) for r in ROLLEN[1:]]
     cdo.set_editor_property("Zeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_{r}" if r else "None") for r in ROLLEN])
-    cdo.set_editor_property("WeiterVon", [L * (WEITER_AB_BOGEN if r[:1] in ("B", "S") else WEITER_AB) for L, r in zip(laenge, ROLLEN)])
+    cdo.set_editor_property("WeiterVon", [L * weiter_ab(r) for L, r in zip(laenge, ROLLEN)])
     cdo.set_editor_property("WeiterBis", laenge)
     cdo.set_editor_property("Abbruch", [L * (ABBRUCH_AB_BOGEN if r[:1] in ("B", "S") else ABBRUCH_AB) for L, r in zip(laenge, ROLLEN)])
     cdo.set_editor_property("Faktor", [1.0] + [FAKTOR[art(r)] for r in ROLLEN[1:]])
@@ -399,6 +407,7 @@ if PART == "einstieg":
                 r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{pf}.{pf.split('/')[-1]}'\"", r[2])
             r[2] = re.sub(r"InTimeToStartMontageAt=[0-9.]+", f"InTimeToStartMontageAt={EINSTIEG.get(rolle, 0.0):.6f}", r[2])
             r[2] = re.sub(r"BlendInTime=[0-9.]+", f"BlendInTime={BOGEN_EIN:.6f}", r[2])
+            r[2] = re.sub(r"InPlayRate=[0-9.]+", f"InPlayRate={rate(rolle):.6f}", r[2])   # S-Rollen 1,0 (Paket), B-Rollen 1,3
             # BlendOutTriggerTime = Zeit vor dem Animationsende, ab der ausgeblendet wird
             L_ = unreal.load_asset(mh(A[rolle])).get_play_length()
             r[2] = re.sub(r"BlendOutTriggerTime=-?[0-9.]+", f"BlendOutTriggerTime={max(L_ - (ziel_ende(rolle) - AUSBLEND_VOR), 0.0):.6f}", r[2])
@@ -414,7 +423,7 @@ if PART == "einstieg":
         i = ROLLEN.index(rolle)
         L = (unreal.load_asset(mh(A[rolle])).get_play_length() - ab) / rate(rolle)
         # Weiter-Fenster und Abbruch wie bisher (der Treffer-Moment bleibt davor), das Fenster endet beim Ausblenden
-        von[i], bis[i], abbruch[i] = L * WEITER_AB_BOGEN, (ziel_ende(rolle) - AUSBLEND_VOR - ab) / rate(rolle), L * ABBRUCH_AB_BOGEN
+        von[i], bis[i], abbruch[i] = L * weiter_ab(rolle), (ziel_ende(rolle) - AUSBLEND_VOR - ab) / rate(rolle), L * ABBRUCH_AB_BOGEN
         if bis[i] <= von[i] + 0.1:
             fail(f"{rolle}: Kombo-Fenster zu kurz ({von[i]:.2f}..{bis[i]:.2f})")
     for n, v in (("WeiterVon", von), ("WeiterBis", bis), ("Abbruch", abbruch)):

@@ -2087,10 +2087,10 @@ if PART == "essential_werte":
     for k, v in (("NachladenAb", 0.6), ("NachladenDauer", 1.0), ("NachladenPfeilAb", 0.5), ("ZielAnDauer", 0.33), ("SpannClip", 1.0),
                  ("SchnellSpannzeit", 0.5), ("SehneHand", 0.0)):
         cdo.set_editor_property(k, v)
-    # Schuss-Kombo (S7even Handtest 19.10.): Pfeil zur Paket-Marke Shoot_Arrow (Animationssekunden / Rate 1,3), feste Spannung;
+    # Schuss-Kombo (S7even Handtest 19.10.): Pfeil zur Paket-Marke Shoot_Arrow (Animationssekunden, Rate 1,0), feste Spannung;
     # Melee-Versatz: Griff rutscht bei Attack_01..05 im Paket 26 cm den Bogen hinab (griff_paket.py, Bogenraum)
     try:
-        cdo.set_editor_property("SchussKomboZeiten", [0.34 / 1.3, 0.16 / 1.3, 0.15 / 1.3])
+        cdo.set_editor_property("SchussKomboZeiten", [0.34, 0.16, 0.15])   # Paket-Abgleich 19.10. abends: Tempo 1,0 (kampf_setup SCHLAG_RATE_SCHUSS), Marken = Animationszeit
         cdo.set_editor_property("SchussKomboSpann", 0.6)
         cdo.set_editor_property("SchlagVersatz", unreal.Vector(-25.8, 0.5, 0.3))
     except Exception as e:
