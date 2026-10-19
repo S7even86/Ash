@@ -1905,6 +1905,78 @@ if (STEPS.includes("pfeil_resend")) {
   console.log("ASH-BG pfeil_resend eingebaut");
 }
 
+// aktuelle Fassung von BgEingabe (Schritt schusskombo): Spannen beim Zielen, Schuss-Kombo ohne Zielen (nur mit Pfeilen)
+const EINGABE_KOMBO = `(fn BgEingabe (Release Container Slot)
+  ; Server, aus AshBogenSpannen vor ESRPGs ItemMainInteraction. Bogen in der Hand -> immer erledigt (kein ESRPG-Laden)
+  (bind hat (CallFunction|BgHatBogen))
+  (if (not hat)
+    (return false))
+  (Variables|Default|SetBogenContainer Container)
+  (Variables|Default|SetBogenSlot Slot)
+  (bind z ${V("Zustand")})
+  (if Release
+    (if (or (== z 3) (== z 4))
+      (CallFunction|BgLoslassen))
+    (return true))
+  (bind cmc (Class|Character|GetCharacterMovement :self ${FIG}))
+  (bind frei (not (or (or (AI|Components|NavMovement|IsFalling cmc) (Movement|IsSwimming :self cmc)) (Class|BPAshPlayerCharacter|GetAshSitzt :self ${V("AshFigur")}))))
+  (if (and (and ${ZIELT} (< z 3)) frei)
+    (CallFunction|BgSpannenStarten)
+    (if (>= ${V("Zustand")} 3)
+      (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging true)))
+  ; Essential 19.10. (S7even Handtest): ohne Zielen = Schuss-Kombo wie im Paket (AC_AshKampf Rollen 16..18; Zustand 5 solange sie läuft)
+  ; S7even 19.10. abends: ohne Pfeile keine Schuss-Kombo (BgPfeilWaehlen: Pfeilart mit Vorrat wählen, sonst falsch)
+  (bind pf (CallFunction|BgPfeilWaehlen))
+  (if (and (and (and (not ${ZIELT}) (or (< z 3) (== z 5))) frei) pf)
+    (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer true))
+  (return true))`;
+
+// S7even 19.10. spät: „wenn er den Bogen zieht, soll er auch erstmal einen Pfeil ziehen und laden, vor dem Schießen“ – nach dem Ziehen des Bogens
+// (Zustand 0 -> 1) LadenNoetig; sobald keine fremde Montage (Ziehen) mehr läuft und Pfeile da sind: Nachlade-Clip wie nach einem Schuss (Zustand 6,
+// SchussZeit so, dass der Clip sofort startet). Bis dahin kein Pfeil am Bogen (BgPfeilRuhe), kein Spannen, keine Schuss-Kombo (BgEingabe).
+const TICK_ERSTLADEN = tickEss.replace("(CallFunction|BgAnlaufStopp)", "(CallFunction|BgSchussKombo)\n  (CallFunction|BgPfeilRuhe)\n  (CallFunction|BgAnlaufStopp)").replace(
+  `        (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0))))))`,
+  `        (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0)))
+        ; (bind z …) ist ein Abgriff, kein Schnappschuss – nach SetZustand liest z schon 1; darum eigener Merker HatteBogen
+        (if (and hat (not ${V("HatteBogen")}))
+          (Variables|Default|SetLadenNoetig true))
+        (Variables|Default|SetHatteBogen hat)
+        (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+        (bind cur (Animation|Montage|GetCurrentActiveMontage :self ai))
+        (bind fremd (and (Utilities|IsValidClass (Utilities|GetClass cur)) (Utilities|Operators|NotEqual(!=) cur ${V("LetzteMontage")})))
+        (if (and (and ${V("LadenNoetig")} (and hat (not fremd))) (and (< schlag 11) (CallFunction|BgPfeilWaehlen)))
+          (Variables|Default|SetLadenNoetig false)
+          (Variables|Default|SetZustand 6)
+          (Variables|Default|SetSchussZeit (- ${NOW} ${W("NachladenAb")}))
+          (Variables|Default|SetNachladenLaeuft false)
+          (Variables|Default|SetNachladenPfeil false)
+          (CallFunction|BgPfeilZeigen :An false)))))`);
+const PFEIL_RUHE_ERSTLADEN = `(fn BgPfeilRuhe ()
+  ; Server, jedes Bild: Bogen gesenkt in der Hand (1) -> Pfeil eingelegt, wenn Vorrat und schon geladen (LadenNoetig aus); kein Bogen (0) -> Pfeil weg
+  (bind z ${V("Zustand")})
+  (if (== z 1)
+    (bind pf (CallFunction|BgPfeilWaehlen))
+    (CallFunction|BgPfeilZeigen :An (and pf (not ${V("LadenNoetig")}))))
+  (if (== z 0)
+    (CallFunction|BgPfeilZeigen :An false)))`;
+const EINGABE_ERSTLADEN = EINGABE_KOMBO.replace(`  (if (not hat)
+    (return false))`, `  (if (not hat)
+    (return false))
+  ; S7even 19.10. spät: erst Pfeil ziehen und einlegen (LadenNoetig) – bis dahin kein Spannen, keine Schuss-Kombo
+  (if ${V("LadenNoetig")}
+    (return true))`);
+
+if (STEPS.includes("erstladen")) {
+  await ensureVars(BG, [["LadenNoetig", "bool"], ["HatteBogen", "bool"]]);
+  await compile(BG, false);
+  if (!TICK_ERSTLADEN.includes("LadenNoetig") || !EINGABE_ERSTLADEN.includes("LadenNoetig")) throw new Error("erstladen: Ersetzung griff nicht");
+  await writeFn(BG, "BgTick", [], TICK_ERSTLADEN);
+  await writeFn(BG, "BgPfeilRuhe", [], PFEIL_RUHE_ERSTLADEN);
+  await writeFn(BG, "BgEingabe", [["Release", "bool"], ["Container", { class: CONT_C }], ["Slot", "int"], ["Erledigt", "bool", "out"]], EINGABE_ERSTLADEN);
+  await compile(BG, false);
+  console.log("ASH-BG erstladen eingebaut");
+}
+
 // aktuelle Fassung von BgSehneHand (Schritt schusskombo): gespannt-Schalter + Melee-Versatz; 19.10. spät dazu AshBogenNachladen (Zustand 6) für den Zielversatz
 const SEHNE_HAND_KOMBO = SEHNE_HAND.replace(
     `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))`,
@@ -1996,30 +2068,7 @@ if (STEPS.includes("schusskombo")) {
         (Variables|Default|SetSchussRolle 0)
         (CallFunction|BgPfeilZeigen :An false)))))`);
   await compile(BG, false);
-  await writeFn(BG, "BgEingabe", [["Release", "bool"], ["Container", { class: CONT_C }], ["Slot", "int"], ["Erledigt", "bool", "out"]], `(fn BgEingabe (Release Container Slot)
-  ; Server, aus AshBogenSpannen vor ESRPGs ItemMainInteraction. Bogen in der Hand -> immer erledigt (kein ESRPG-Laden)
-  (bind hat (CallFunction|BgHatBogen))
-  (if (not hat)
-    (return false))
-  (Variables|Default|SetBogenContainer Container)
-  (Variables|Default|SetBogenSlot Slot)
-  (bind z ${V("Zustand")})
-  (if Release
-    (if (or (== z 3) (== z 4))
-      (CallFunction|BgLoslassen))
-    (return true))
-  (bind cmc (Class|Character|GetCharacterMovement :self ${FIG}))
-  (bind frei (not (or (or (AI|Components|NavMovement|IsFalling cmc) (Movement|IsSwimming :self cmc)) (Class|BPAshPlayerCharacter|GetAshSitzt :self ${V("AshFigur")}))))
-  (if (and (and ${ZIELT} (< z 3)) frei)
-    (CallFunction|BgSpannenStarten)
-    (if (>= ${V("Zustand")} 3)
-      (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging true)))
-  ; Essential 19.10. (S7even Handtest): ohne Zielen = Schuss-Kombo wie im Paket (AC_AshKampf Rollen 16..18; Zustand 5 solange sie läuft)
-  ; S7even 19.10. abends: ohne Pfeile keine Schuss-Kombo (BgPfeilWaehlen: Pfeilart mit Vorrat wählen, sonst falsch)
-  (bind pf (CallFunction|BgPfeilWaehlen))
-  (if (and (and (and (not ${ZIELT}) (or (< z 3) (== z 5))) frei) pf)
-    (Class|ACAshKampf|Eingabe :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :Schwer true))
-  (return true))`);
+  await writeFn(BG, "BgEingabe", [["Release", "bool"], ["Container", { class: CONT_C }], ["Slot", "int"], ["Erledigt", "bool", "out"]], EINGABE_KOMBO);
   // S7even 19.10. abends: „wenn der Bogen ohne Zielen in der Hand ist, liegt kein Pfeil drin“ – wie die Kampfhaltung im Paket: Pfeil liegt
   // in Zustand 1 eingelegt (sofern Vorrat), weg ohne Bogen (0). Wächter PfeilAn: Nachricht an den Bogen nur bei Wechsel.
   await ensureVars(BG, [["PfeilAn", "bool"]]);

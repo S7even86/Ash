@@ -300,25 +300,26 @@ def ohne_pfeile_ist():
 if PART == "kern":
     # Archer 18.10.: fester freier Platz – am Karten-Startpunkt steht ein Hindernis keinen Meter vor der Figur; die Archer-Spannhaltung hält den
     # Bogen 53 cm vor dem Körper, der Pfeil begann im Hindernis und steckte sofort
+    # 19.10. spät: nach „Pfeile geben“ (9,3 s) lädt die Figur erst einen Pfeil (erstladen, ~0,8 s) – alle Schritte ab 9,6 s um 1 s verschoben
     STEPS = [(6.0, setup), (6.2, lambda: an_platz()), (6.5, equip("Weapon_Bow")), (8.0, zustand_ist("Bogen in der Hand", 1)),
              (8.1, rechts(False)), (8.6, zustand_ist("zielen", 2)),
              (8.65, roh_bogen), (8.7, ohne_pfeile), (8.8, links(False)), (9.2, ohne_pfeile_ist), (9.25, links(True)),
              (9.3, geben("Ammo_Arrow_Wood", 10)),
              # Schuss
-             (9.6, merken("s0")), (9.7, links(False)), (9.9, diag("nach Drücken")), (10.0, zustand_ist("spannen", 3)), (11.4, zustand_ist("gespannt", 4, 0.99)),
-             (11.5, links(True)), (11.51, lambda: print(f"{TAG} Schuss-Lage kern: Figur {[round(c) for c in pawn().get_actor_location().to_tuple()]} Gier {pawn().get_actor_rotation().yaw:.0f}, Kamera-Neigung {pawn().get_controller().get_control_rotation().pitch:.0f}, Pfeile {[[round(c) for c in x.get_actor_location().to_tuple()] for x in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(PFEIL).generated_class())]}")),
-             (11.55, verbraucht("Schuss", "s0", -1, 1, -1)), (11.6, zustand_ist("nach dem Schuss", 6)),   # Essential 19.10.: erst nachladen (6), ~1,6 s später wieder zielen (2)
-             (13.4, zustand_ist("nach dem Nachladen", 2)),
+             (10.60, merken("s0")), (10.70, links(False)), (10.90, diag("nach Drücken")), (11.00, zustand_ist("spannen", 3)), (12.40, zustand_ist("gespannt", 4, 0.99)),
+             (12.50, links(True)), (12.51, lambda: print(f"{TAG} Schuss-Lage kern: Figur {[round(c) for c in pawn().get_actor_location().to_tuple()]} Gier {pawn().get_actor_rotation().yaw:.0f}, Kamera-Neigung {pawn().get_controller().get_control_rotation().pitch:.0f}, Pfeile {[[round(c) for c in x.get_actor_location().to_tuple()] for x in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(PFEIL).generated_class())]}")),
+             (12.55, verbraucht("Schuss", "s0", -1, 1, -1)), (12.60, zustand_ist("nach dem Schuss", 6)),   # Essential 19.10.: erst nachladen (6), ~1,6 s später wieder zielen (2)
+             (14.40, zustand_ist("nach dem Nachladen", 2)),
              # Abbruch unter 0,25
-             (13.5, merken("a0")), (13.6, links(False)), (13.7, links(True)), (13.8, verbraucht("Abbruch kurz", "a0", 0, 0, 0)),
-             (13.90, zustand_ist("nach Abbruch kurz", 2)),
+             (14.50, merken("a0")), (14.60, links(False)), (14.70, links(True)), (14.80, verbraucht("Abbruch kurz", "a0", 0, 0, 0)),
+             (14.90, zustand_ist("nach Abbruch kurz", 2)),
              # Abbruch durch rechte Taste
-             (13.50, links(False)), (15.20, rechts(True)), (15.50, zustand_ist("rechte Taste los", 1)), (15.60, links(True)),
-             (15.70, verbraucht("Abbruch rechts", "a0", 0, 0, 0)),
+             (14.50, links(False)), (16.20, rechts(True)), (16.50, zustand_ist("rechte Taste los", 1)), (16.60, links(True)),
+             (16.70, verbraucht("Abbruch rechts", "a0", 0, 0, 0)),
              # Wechsel aufs Schwert beim Spannen
-             (15.90, rechts(False)), (16.30, merken("w0")), (16.40, links(False)), (16.90, equip("Weapon_Sword")), (17.40, diag("nach Schwert")),
-             (18.40, zustand_ist("Schwert", 0)), (18.50, verbraucht("Wechsel", "w0", 0, 0, None)), (18.60, drehregel_zurueck("Schwert")), (18.65, lambda: pawn().get_editor_property("ShouldCharging") and err("Schwert: ShouldCharging bleibt an")),
-             (18.90, None)]
+             (16.90, rechts(False)), (17.30, merken("w0")), (17.40, links(False)), (17.90, equip("Weapon_Sword")), (18.40, diag("nach Schwert")),
+             (19.40, zustand_ist("Schwert", 0)), (19.50, verbraucht("Wechsel", "w0", 0, 0, None)), (19.60, drehregel_zurueck("Schwert")), (19.65, lambda: pawn().get_editor_property("ShouldCharging") and err("Schwert: ShouldCharging bleibt an")),
+             (19.90, None)]
 
 def direkt(label, fn_name, args=()):
     def fn():
@@ -4087,13 +4088,48 @@ def pfeil_sichtbar(label):
 
 if PART == "pfeil_erst":   # Bogen wählbar: pfeil_erst Ash_Bow_Legend
     PE_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Weapon_Bow")
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(PE_BOGEN)), (8.3, zustand_ist("bereit", 1)),
-             (8.4, pfeil_sichtbar("gesenkt")), (8.5, rechts(False)), (9.0, pfeil_sichtbar("zielend früh")), (9.9, pfeil_sichtbar("zielend")),
-             (10.1, rechts(True)), (10.8, pfeil_sichtbar("gesenkt danach")), (11.0, None)]
+    # 19.10. spät: nach dem Ziehen lädt die Figur erst einen Pfeil (Zustand 6, ~0,8 s) – darum erst ab 9,5 s prüfen
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(PE_BOGEN)), (9.5, zustand_ist("bereit", 1)),
+             (9.6, pfeil_sichtbar("gesenkt")), (9.7, rechts(False)), (10.2, pfeil_sichtbar("zielend früh")), (11.1, pfeil_sichtbar("zielend")),
+             (11.3, rechts(True)), (12.0, pfeil_sichtbar("gesenkt danach")), (12.2, None)]
 
 if PART == "pfeil_erst_schnell":   # sofort nach dem Ziehen zielen (wie S7even: Bogen ziehen und gleich aimen)
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (6.7, rechts(False)),
-             (8.5, pfeil_sichtbar("zielend nach dem Ziehen")), (9.5, pfeil_sichtbar("zielend spät")), (9.7, rechts(True)), (10.4, pfeil_sichtbar("gesenkt danach")), (10.6, None)]
+             (9.5, pfeil_sichtbar("zielend nach dem Ziehen")), (10.3, pfeil_sichtbar("zielend spät")), (10.5, rechts(True)), (11.2, pfeil_sichtbar("gesenkt danach")), (11.4, None)]
+
+
+# S7even 19.10. spät: nach dem Ziehen des Bogens erst Pfeil ziehen und einlegen (Nachlade-Clip), vorher kein Schuss
+def el_auswerten():
+    # Spur statt fester Zeiten (der Zieh-Clip endet je Lauf 6,6–7,0 s): erst Zustand 6 mit verstecktem Pfeil, dann 1 mit Pfeil; die Klicks bei
+    # 7,0/7,2 s dürfen während des Ladens weder spannen (3/4) noch schlagen (5)
+    L = st.pop("el", [])
+    sechs = [x for x in L if x[1] == 6]
+    if not sechs:
+        err(f"nach dem Ziehen kein Nachladen (Zustände {[x[1] for x in L]})"); return
+    if sechs[0][3]:
+        err("Pfeil beim Start des Ladens schon sichtbar")
+    erst6 = L.index(sechs[0])
+    danach = [x for x in L[erst6:] if x[1] != 6]
+    if not danach or danach[0][1] != 1 or danach[0][2] or not danach[0][3]:
+        err(f"nach dem Laden erwartet Zustand 1, LadenNoetig aus, Pfeil sichtbar – ist {danach[0] if danach else None}")
+    if any(x[1] in (3, 4, 5, 7) for x in L):
+        err(f"Linksklick während des Ladens hat gespannt/geschlagen (Zustände {[x[1] for x in L]})")
+    print(f"{TAG} Erstladen: Laden {sechs[0][0]}–{sechs[-1][0]}, Pfeil ab {next((x[0] for x in L if x[1] == 6 and x[3]), None)}, danach {danach[0] if danach else None}")
+
+
+def el_probe(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        bk = pawn().get_editor_property("AshBogen")
+        if not bk or not it:
+            return
+        sicht = bool(pf) and pf.is_visible() and not pf.get_editor_property("hidden_in_game")
+        st.setdefault("el", []).append((label, zustand()[0], bk.get_editor_property("LadenNoetig"), sicht))
+    return fn
+
+
+if PART == "erstladen":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] +             [(6.6 + i * 0.05, el_probe(round(6.6 + i * 0.05, 2))) for i in range(50)] +             [(7.0, links(False)), (7.1, links(True)), (7.2, links(False)), (7.3, links(True)), (9.2, el_auswerten), (9.4, None)]
 
 
 if "STEPS" not in globals():
