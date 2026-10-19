@@ -3834,6 +3834,59 @@ def restore():
         cvars_setzen(st.pop("cvars"))
 
 
+# S7even 19.10. abends: „beim Zielen und Spannen wird der Pfeil zu weit vorne gegriffen – die Spitze ist hinter der linken Hand“ und
+# „beim Zielen zuckt die Animation kurz“. Messen: Pfeil-Spitze/Kerbe gegen Bogen-Nullpunkt, Finger (AshString_R) und hand_l (zielend, gespannt);
+# Zughand-Weg je Bild ab dem Zielen-Beginn (Tempo-Spitze/Umkehr = Zucken)
+def pfeil_mass(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        if not pf or not pf.get_editor_property("static_mesh"):
+            err(f"{label}: kein Pfeil-Bauteil"); return
+        sm = pf.get_editor_property("static_mesh")
+        b = sm.get_bounding_box()
+        xf = pf.get_world_transform()
+        spitze = xf.transform_location(unreal.Vector(b.max.x, 0, 0))
+        kerbe = xf.transform_location(unreal.Vector(b.min.x, 0, 0))
+        achse = (spitze - kerbe).normal()
+        hl, fin, nul = m.get_socket_location("hand_l"), m.get_socket_location("AshString_R"), it.get_actor_location()
+        ueber_hand = (spitze - hl).dot(achse)
+        ueber_bogen = (spitze - nul).dot(achse)
+        kerbe_finger = (kerbe - fin).dot(achse)
+        print(f"{TAG} Pfeil {label}: Länge {b.max.x - b.min.x:.0f} cm, Finger->Bogen-Nullpunkt {(nul - fin).length():.0f} cm, Finger->hand_l {(hl - fin).length():.0f} cm, "
+              f"Spitze vor hand_l {ueber_hand:+.0f} cm, vor Bogen-Nullpunkt {ueber_bogen:+.0f} cm, Kerbe vor den Fingern {kerbe_finger:+.0f} cm, Zustand {zustand()}")
+        if ueber_hand < 5:
+            err(f"{label}: Pfeilspitze nur {ueber_hand:+.0f} cm vor hand_l (soll >= 5)")
+    return fn
+
+
+def zuck_probe():
+    m = pawn().get_editor_property("mesh")
+    st.setdefault("zuck", []).append((unreal.SystemLibrary.get_game_time_in_seconds(world()), m.get_socket_location("hand_r"), m.get_socket_location("hand_l")))
+
+
+def zuck_auswerten():
+    L = st.pop("zuck", [])
+    out = []
+    for (t0, r0, l0), (t1, r1, l1) in zip(L, L[1:]):
+        dt = max(t1 - t0, 1e-3)
+        out.append((round(t1 - L[0][0], 2), round((r1 - r0).length() / dt), round((l1 - l0).length() / dt)))
+    print(f"{TAG} Zughand/Bogenhand Tempo cm/s ab Zielen-Beginn (t, rechts, links): {out}")
+    # Umkehr: Tempo fällt unter 20 % der Spitze und steigt danach wieder über 50 % der Spitze
+    v = [o[1] for o in out]
+    if v:
+        sp = max(v); i = v.index(sp)
+        rest = v[i:]
+        tief = next((k for k, x in enumerate(rest) if x < 0.2 * sp), None)
+        if tief is not None and any(x > 0.5 * sp for x in rest[tief:]):
+            print(f"{TAG} Zucken: Tempo-Spitze {sp:.0f} cm/s, danach Ruhe und erneut >{0.5 * sp:.0f} cm/s bei t={out[i + tief + next(k for k, x in enumerate(rest[tief:]) if x > 0.5 * sp)][0]} s")
+
+
+if PART == "pfeil_mass":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)),
+             (8.5, rechts(False))] + [(8.5 + i / 60.0, zuck_probe) for i in range(1, 75)] + [(9.8, zuck_auswerten), (9.9, pfeil_mass("zielend")),
+             (10.0, links(False)), (11.3, pfeil_mass("gespannt")), (11.4, links(True)), (11.9, rechts(True)), (12.3, None)]
+
+
 # Unbekannter Teil -> abbrechen, bevor Standardwerte verändert werden oder Play startet (17.10.: ein Lauf ohne STEPS hing, sein Aufräumen
 # lief nie, ZeitlupeFaktor 1,0 blieb am Bogen-Bauteil stehen und wurde später mitgespeichert)
 if "STEPS" not in globals():

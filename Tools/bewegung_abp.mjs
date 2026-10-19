@@ -2278,8 +2278,12 @@ if (step === "bogen_pfeil") {
         ; liegt mit StringRest auf der Zuglinie, check_bogen.py zuglinie_ausrichten)
         (bind hr ${sock("AshString_R")})
         (bind rot (Math|Rotator|FindLookatRotation hr (Transformation|GetActorLocation :self it)))
+        ; S7even 19.10. abends: „Spitze hinter der linken Hand“ – der Essential-Zug ist lang (Finger -> hand_l gespannt 86 cm, Pfeil 87 cm);
+        ; Pfeil in der Hand um AC_AshBogen.PfeilDehnung gedehnt (1,1 -> 96 cm), Kerbe bleibt 2 cm hinter den Fingern (Mitte = 43,5 × Dehnung − 2)
+        (bind f (Class|ACAshBogen|GetPfeilDehnung :self bk))
+        (Transformation|SetRelativeScale3D :self smc :NewScale3D (Math|Vector|MakeVector f 1.0 1.0))
         (Transformation|SetWorldLocationAndRotation :self smc
-          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector 41.5 0.0 0.0))
+          :NewLocation (Math|Transform|TransformLocation (Math|Transform|MakeTransform hr rot (Math|Vector|MakeVector 1.0 1.0 1.0)) (Math|Vector|MakeVector (- (* 43.5 f) 2.0) 0.0 0.0))
           :NewRotation rot)))))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: true });
   console.log(await call("read_graph_dsl", { graph: fg }));

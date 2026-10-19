@@ -2084,9 +2084,9 @@ if PART == "essential_werte":
                    ("ZielZeileSt", "Ziel_St"), ("ZielZeileCr", "Ziel_Cr"), ("NachladenSt", "Nachladen_St"), ("NachladenCr", "Nachladen_Cr"),
                    ("SchnellSpannen", "Schnell_Spannen"), ("SchnellHalten", "Schnell_Halten"), ("SchnellSchuss", "Schnell_Schuss")):
         cdo.set_editor_property(var, H(f"Ash_Bogen_Ess_{n}"))
-    for k, v in (("NachladenAb", 0.6), ("NachladenDauer", 1.0), ("NachladenPfeilAb", 0.5), ("ZielAnDauer", 0.33), ("SpannClip", 1.0),
-                 ("SchnellSpannzeit", 0.5), ("SehneHand", 0.0)):
-        cdo.set_editor_property(k, v)
+    for k, v in (("NachladenAb", 0.6), ("NachladenDauer", 1.0), ("NachladenPfeilAb", 0.5), ("ZielAnDauer", 0.23), ("SpannClip", 1.0),
+                 ("SchnellSpannzeit", 0.5), ("SehneHand", 0.0), ("PfeilDehnung", 1.1)):
+        cdo.set_editor_property(k, v)   # ZielAnDauer 0,23: Aim_Begin (0,33 s) blendet ab 0,23 s aus, Schleife überlappend (S7even 19.10. abends „zuckt“); PfeilDehnung: Pfeil in der Hand 10 % länger (87 -> 96 cm), sonst Spitze gespannt hinter hand_l
     # Schuss-Kombo (S7even Handtest 19.10.): Pfeil zur Paket-Marke Shoot_Arrow (Animationssekunden, Rate 1,0), feste Spannung;
     # Melee-Versatz: Griff rutscht bei Attack_01..05 im Paket 26 cm den Bogen hinab (griff_paket.py, Bogenraum)
     try:
