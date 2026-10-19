@@ -2085,3 +2085,25 @@ Zeile `set_render` in `Tools/add_menus.mjs`, Texte `opt_r*` in `Tools/setup_menu
   4. `bash Tools/sprache/lokalisierung.sh uebersetzen`, danach Editor bzw. Spiel neu starten.
 - Ändert jemand einen Ausgangstext (z. B. einen Gegenstandsnamen in `DT_Items`), zeigt das Spiel bis zum nächsten Durchlauf oben den
   neuen Ausgangstext in beiden Sprachen.
+
+## 49. Werkbereich im Testgelände: alle Herstell-Stationen und Zutaten-Kiste (19.10.)
+
+Ort: `L_AshTests`, Raum **Herstellen** (vom Start aus nach Osten). Werkbank, Mörser und Lagerfeuer standen schon und bleiben, wo sie sind.
+Neu (Ordner `Ash/Test/Werkbereich` im Outliner, Namen `Ash_Test_WB_*`, jedes mit Schild):
+- **Schmelzofen** mit **Esse** daneben → Ofen-Stufe 2 (Liste `Furnace2`, z. B. Kupfer-, Eisen-, Stahlklumpen, Glas).
+- **Amboss** mit **Löschtrog** und **Blasebalg** daneben → Amboss-Stufe 3 (Liste `Anvil3`: Kupfer, Eisen, Stahl). Die Stufe zählt alle
+  Teile im Umkreis von 5 m. Niedrigere Stufe ausprobieren: Löschtrog oder Blasebalg im Editor wegziehen (mehr als 5 m) oder im Spiel abbauen.
+- **Schleifstein** (kein Herstellmenü; Schwert in die Hand, E = schärfen).
+- **Kiste „Zutaten aller Stationen“**: jede Zutat, die an Werkbank, Lagerfeuer, Schmelzofen, Mörser oder Amboss gebraucht wird, als voller
+  Stapel (53 Sorten, 64 Plätze). ESRPG füllt die Kiste beim ersten Öffnen; nach jedem Play-Start ist sie wieder voll.
+
+Eisen-/Stahl-Rezepte brauchen dazu die Berufsstufe: Konsole (Taste ^) `ke * AshTestBeruf Schmieden 3`.
+
+Ändern:
+- Zutaten der Kiste: Zeile `Ash_Debug_Werkbereich` in `Tools/ash_tables/ash_loot_slice.csv` (Form `Gegenstand:1:Menge-Menge`), danach
+  `Tools/ue_remote.py "G:/Game/Tools/ash_tables/apply_loot.py Ash_Debug_Werkbereich"`.
+- Plätze und Orte: `Tools/place_werkbereich.py` (Liste `PLACE`, Plätze `SLOTS`), dann `Tools/ue_remote.py G:/Game/Tools/place_werkbereich.py`.
+  Das Skript stellt alles neu hin und speichert die Karte **nicht** – danach selbst speichern. Einzelne Stationen lieber direkt im Editor
+  verschieben.
+- Prüfung (Play, 1 Spieler): `Tools/run_check.sh Tools/check_werkbereich.py ASH-WBCHECK` – Kiste voll, jede Station öffnet mit der richtigen
+  Liste, je Station ein Rezept hergestellt.
