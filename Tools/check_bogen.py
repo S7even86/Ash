@@ -2495,6 +2495,21 @@ if PART == "zuglinie_spiel":
              (9.3, rechts(False)), (10.3, links(False)), (12.0, sh_gespannt("Anker")), (13.0, rechts(True)), (13.1, links(True)), (13.5, None)]
 
 
+# Probebild 19.10. (S7even: „richtige Richtung, aber noch weit weg von gut“): echte Archer-Haltung „Hand an der Sehne“ aus Shoot_2_Aim_02
+# (0,92 s, nach dem Schuss neu angelegt) und das echte Durchziehen (1,1 s) – fast angehalten im Oberkörper-Kanal, Sehnen-Griff wie im Spiel
+def probe_pose(zeit, name):
+    def fn():
+        anim().play_slot_animation_as_dynamic_montage(unreal.load_asset(ARCHER + "Bow_InPlace_Shoot_2_Aim_02_MH"), "UpperBody", 0.2, 0.2, 0.0001, 1, -1.0, zeit)
+        st["pp"] = name
+    return fn
+
+
+if PART == "bereit_bild":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (7.8, kamera_gier(90.0)), (8.6, rechts(False)),
+             (9.6, probe_pose(0.92, "bereit")), (10.4, lambda: bild("Probe_bereit")()), (10.6, probe_pose(1.12, "mitte")), (11.4, lambda: bild("Probe_mitte")()),
+             (11.6, rechts(True)), (12.0, None)]
+
+
 if PART == "sehne_hand":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.4, lambda: kamera_gier(0.0)())]
     for i, b in enumerate(("Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Long", "Ash_Bow_Legend")):
