@@ -2102,9 +2102,10 @@ if PART == "essential_werte":
                    ("ZielZeileSt", "Ziel_St"), ("ZielZeileCr", "Ziel_Cr"), ("NachladenSt", "Nachladen_St"), ("NachladenCr", "Nachladen_Cr"),
                    ("SchnellSpannen", "Schnell_Spannen"), ("SchnellHalten", "Schnell_Halten"), ("SchnellSchuss", "Schnell_Schuss")):
         cdo.set_editor_property(var, H(f"Ash_Bogen_Ess_{n}"))
+    # ErstladenAb 1,6 s (S7even 19.10. spät): Pfeil ziehen nach dem Bogen-Ziehen frühestens nach dem Zieh-Clip (Equip_Quick 1,58 s), der Clip ist keine Montage
     # NachladenDauer 0,8 (S7even 19.10. spät, Video „nach dem Schuss buggt etwas“): der Reload-Clip (1,0 s) blendet ab 0,8 s aus, die Ziel-Schleife kam erst
     # bei 1,0 s – 0,15 s ohne Montage zeigte die Grundhaltung (Brust kippte 190°, check_bogen.py nachladen_diag); jetzt überlappen sie
-    for k, v in (("NachladenAb", 0.6), ("NachladenDauer", 0.8), ("NachladenPfeilAb", 0.5), ("ZielAnDauer", 0.23), ("SpannClip", 1.0),
+    for k, v in (("NachladenAb", 0.6), ("NachladenDauer", 0.8), ("NachladenPfeilAb", 0.5), ("ErstladenAb", 1.6), ("ZielAnDauer", 0.23), ("SpannClip", 1.0),
                  ("SchnellSpannzeit", 0.5), ("SehneHand", 0.0), ("PfeilDehnung", 1.2), ("PfeilKerbe", 0.0)):
         cdo.set_editor_property(k, v)   # ZielAnDauer 0,23: Aim_Begin (0,33 s) blendet ab 0,23 s aus, Schleife überlappend (S7even 19.10. abends „zuckt“); PfeilDehnung 1,2: Pfeil in der Hand 20 % länger (87 -> 104 cm; Finger->Auflage AshArrowRest_L gespannt 87 cm, Spitze soll ~17 cm darüber hinaus); PfeilKerbe 0: Pfeilende genau am Sehnen-Punkt AshString_R (S7even 19.10. abends)
     # Schuss-Kombo (S7even Handtest 19.10.): Pfeil zur Paket-Marke Shoot_Arrow (Animationssekunden, Rate 1,0), feste Spannung;

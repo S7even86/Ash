@@ -1939,12 +1939,15 @@ const TICK_ERSTLADEN = tickEss.replace("(CallFunction|BgAnlaufStopp)", "(CallFun
   `        (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0)))
         ; (bind z …) ist ein Abgriff, kein Schnappschuss – nach SetZustand liest z schon 1; darum eigener Merker HatteBogen
         (if (and hat (not ${V("HatteBogen")}))
-          (Variables|Default|SetLadenNoetig true))
+          (Variables|Default|SetLadenNoetig true)
+          ; S7even 19.10. spät: „läuft die Zieh-Animation gleichzeitig mit dem Nachladen?“ – ja, der Zieh-Clip ist keine Montage (ABP-Zustand), darum
+          ; frühestens ErstladenAb s (1,6 = Equip_Quick) nach dem Bogen-in-die-Hand laden
+          (Variables|Default|SetLadenAb (+ ${NOW} ${W("ErstladenAb")})))
         (Variables|Default|SetHatteBogen hat)
         (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
         (bind cur (Animation|Montage|GetCurrentActiveMontage :self ai))
         (bind fremd (and (Utilities|IsValidClass (Utilities|GetClass cur)) (Utilities|Operators|NotEqual(!=) cur ${V("LetzteMontage")})))
-        (if (and (and ${V("LadenNoetig")} (and hat (not fremd))) (and (< schlag 11) (CallFunction|BgPfeilWaehlen)))
+        (if (and (and ${V("LadenNoetig")} (and hat (not fremd))) (and (and (< schlag 11) (>= ${NOW} ${V("LadenAb")})) (CallFunction|BgPfeilWaehlen)))
           (Variables|Default|SetLadenNoetig false)
           (Variables|Default|SetZustand 6)
           (Variables|Default|SetSchussZeit (- ${NOW} ${W("NachladenAb")}))
@@ -1967,7 +1970,7 @@ const EINGABE_ERSTLADEN = EINGABE_KOMBO.replace(`  (if (not hat)
     (return true))`);
 
 if (STEPS.includes("erstladen")) {
-  await ensureVars(BG, [["LadenNoetig", "bool"], ["HatteBogen", "bool"]]);
+  await ensureVars(BG, [["LadenNoetig", "bool"], ["HatteBogen", "bool"], ["LadenAb", "float"], ["ErstladenAb", "float", werte]]);
   await compile(BG, false);
   if (!TICK_ERSTLADEN.includes("LadenNoetig") || !EINGABE_ERSTLADEN.includes("LadenNoetig")) throw new Error("erstladen: Ersetzung griff nicht");
   await writeFn(BG, "BgTick", [], TICK_ERSTLADEN);

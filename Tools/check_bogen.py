@@ -2475,16 +2475,17 @@ def schlag_folge_merken():
 
 
 if PART == "ess_ablauf":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)), (8.35, pfeil_sichtbar("bereit", True)),
-             (8.5, rechts(False)), (9.2, zustand_ist("zielen", 2)), (9.25, pfeil_sichtbar("zielen", True)),
-             (9.3, merken("e0")), (9.4, links(False)), (9.8, zustand_ist("spannen", 3)), (10.7, zustand_ist("gespannt", 4, 0.99)),
-             (10.8, links(True)), (10.83, verbraucht("Schuss", "e0", -1, 1, -1)), (10.9, zustand_ist("Schuss -> nachladen", 6)), (11.2, pfeil_sichtbar("nach dem Schuss", False)),
-             (12.2, pfeil_sichtbar("beim Nachladen", True)), (12.6, zustand_ist("nach dem Nachladen zielen", 2)),
-             (12.7, rechts(True)), (13.2, zustand_ist("gesenkt", 1)), (13.25, pfeil_sichtbar("gesenkt", True)),
+    # 19.10. spät: nach dem Ziehen lädt die Figur erst einen Pfeil (Erstladen ~8,75–9,5 s) – alle Schritte ab 8,3 s um 1,5 s verschoben
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (9.80, zustand_ist("bereit", 1)), (9.85, pfeil_sichtbar("bereit", True)),
+             (10.00, rechts(False)), (10.70, zustand_ist("zielen", 2)), (10.75, pfeil_sichtbar("zielen", True)),
+             (10.80, merken("e0")), (10.90, links(False)), (11.30, zustand_ist("spannen", 3)), (12.20, zustand_ist("gespannt", 4, 0.99)),
+             (12.30, links(True)), (12.33, verbraucht("Schuss", "e0", -1, 1, -1)), (12.40, zustand_ist("Schuss -> nachladen", 6)), (12.70, pfeil_sichtbar("nach dem Schuss", False)),
+             (13.70, pfeil_sichtbar("beim Nachladen", True)), (14.10, zustand_ist("nach dem Nachladen zielen", 2)),
+             (14.20, rechts(True)), (14.70, zustand_ist("gesenkt", 1)), (14.75, pfeil_sichtbar("gesenkt", True)),
              # Schuss-Kombo (Linksklick ohne Zielen, wie im Paket: Attack_10 -> 13 -> 14, Pfeil bei 0,34/0,16/0,15 s je Schlag, Tempo 1,0; Weiter-Fenster ab 0,5 s)
-             (13.5, merken("q0")), (13.6, links(False)), (13.65, links(True)), (13.8, zustand_ist("Schuss-Kombo Schlag", 5)), (13.75, pfeil_sichtbar("Schuss-Kombo Start", True)),
-             (14.1, verbraucht("Schuss-Kombo 1", "q0", -1, 1, -1)), (14.3, merken("q1")), (14.4, links(False)), (14.45, links(True)),
-             (14.7, verbraucht("Schuss-Kombo 2", "q1", -1, 1, -1)), (15.5, schlag_folge_merken), (17.5, zustand_ist("nach der Schuss-Kombo gesenkt", 1)), (17.8, None)]
+             (15.00, merken("q0")), (15.10, links(False)), (15.15, links(True)), (15.30, zustand_ist("Schuss-Kombo Schlag", 5)), (15.25, pfeil_sichtbar("Schuss-Kombo Start", True)),
+             (15.60, verbraucht("Schuss-Kombo 1", "q0", -1, 1, -1)), (15.80, merken("q1")), (15.90, links(False)), (15.95, links(True)),
+             (16.20, verbraucht("Schuss-Kombo 2", "q1", -1, 1, -1)), (17.00, schlag_folge_merken), (19.00, zustand_ist("nach der Schuss-Kombo gesenkt", 1)), (19.30, None)]
 
 
 
@@ -4089,9 +4090,9 @@ def pfeil_sichtbar(label):
 if PART == "pfeil_erst":   # Bogen wählbar: pfeil_erst Ash_Bow_Legend
     PE_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Weapon_Bow")
     # 19.10. spät: nach dem Ziehen lädt die Figur erst einen Pfeil (Zustand 6, ~0,8 s) – darum erst ab 9,5 s prüfen
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(PE_BOGEN)), (9.5, zustand_ist("bereit", 1)),
-             (9.6, pfeil_sichtbar("gesenkt")), (9.7, rechts(False)), (10.2, pfeil_sichtbar("zielend früh")), (11.1, pfeil_sichtbar("zielend")),
-             (11.3, rechts(True)), (12.0, pfeil_sichtbar("gesenkt danach")), (12.2, None)]
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(PE_BOGEN)), (10.0, zustand_ist("bereit", 1)),
+             (10.1, pfeil_sichtbar("gesenkt")), (10.2, rechts(False)), (10.7, pfeil_sichtbar("zielend früh")), (11.6, pfeil_sichtbar("zielend")),
+             (11.8, rechts(True)), (12.5, pfeil_sichtbar("gesenkt danach")), (12.7, None)]   # Erstladen 8,75–9,5 s
 
 if PART == "pfeil_erst_schnell":   # sofort nach dem Ziehen zielen (wie S7even: Bogen ziehen und gleich aimen)
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (6.7, rechts(False)),
@@ -4114,6 +4115,8 @@ def el_auswerten():
         err(f"nach dem Laden erwartet Zustand 1, LadenNoetig aus, Pfeil sichtbar – ist {danach[0] if danach else None}")
     if any(x[1] in (3, 4, 5, 7) for x in L):
         err(f"Linksklick während des Ladens hat gespannt/geschlagen (Zustände {[x[1] for x in L]})")
+    if sechs[0][0] < 8.0:
+        err(f"Laden begann bei {sechs[0][0]} s, noch während des Zieh-Clips (ErstladenAb 1,6 s nach dem Bogen-in-die-Hand ~6,9 s)")
     print(f"{TAG} Erstladen: Laden {sechs[0][0]}–{sechs[-1][0]}, Pfeil ab {next((x[0] for x in L if x[1] == 6 and x[3]), None)}, danach {danach[0] if danach else None}")
 
 
@@ -4129,7 +4132,7 @@ def el_probe(label):
 
 
 if PART == "erstladen":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] +             [(6.6 + i * 0.05, el_probe(round(6.6 + i * 0.05, 2))) for i in range(50)] +             [(7.0, links(False)), (7.1, links(True)), (7.2, links(False)), (7.3, links(True)), (9.2, el_auswerten), (9.4, None)]
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] +             [(6.6 + i * 0.05, el_probe(round(6.6 + i * 0.05, 2))) for i in range(76)] +             [(7.0, links(False)), (7.1, links(True)), (8.7, links(False)), (8.8, links(True)), (10.5, el_auswerten), (10.7, None)]   # Klicks beim Ziehen und beim Laden (ErstladenAb 1,6 -> Laden ~8,5–9,3 s)
 
 
 if "STEPS" not in globals():
