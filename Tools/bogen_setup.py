@@ -2057,3 +2057,39 @@ if PART == "essential_zeilen":
         sq.modify()
         eal.save_loaded_asset(sq, only_if_is_dirty=False)
     print(TAG, "essential_zeilen: Zielversätze", out, "| Zeilen", len(zeilen), "| Töne", list(toene))
+
+
+# ---- Essential Bow Aufgabe 4: Werte (Zeilen Ash_Bogen_Ess_*, Zeiten, Sehnen-Griff und Ellbogen-Beugung aus), danach "speichern"
+if PART == "essential_werte":
+    dt = unreal.load_asset(DT_PLAYER)
+    # Spann-Clip (0,5 s) auf die Spannzeit 1,0 s dehnen (ash_boegen.csv: alle Bögen 1,0 s)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    for r in rows:
+        if r and r[0] in ("Ash_Bogen_Ess_Spannen_St", "Ash_Bogen_Ess_Spannen_Cr"):
+            r[2] = re.sub(r"InPlayRate=[-0-9.]+", "InPlayRate=0.500000", r[2])
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    bp = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bp.generated_class())
+    H = lambda n: unreal.DataTableRowHandle(data_table=dt, row_name=n)
+    for var, n in (("SpannZeile", "Spannen_St"), ("SpannZeileCr", "Spannen_Cr"), ("HaltZeile", "Halten_St"), ("HaltZeileCr", "Halten_Cr"),
+                   ("SchussZeileSt", "Schuss_St"), ("SchussZeileCr", "Schuss_Cr"), ("SchussHartSt", "Schuss_St"), ("SchussHartCr", "Schuss_Cr"),
+                   ("ZielAnSt", "ZielAn_St"), ("ZielAnCr", "ZielAn_Cr"), ("ZielAus", "ZielAus_St"), ("ZielAusCr", "ZielAus_Cr"),
+                   ("ZielZeileSt", "Ziel_St"), ("ZielZeileCr", "Ziel_Cr"), ("NachladenSt", "Nachladen_St"), ("NachladenCr", "Nachladen_Cr"),
+                   ("SchnellSpannen", "Schnell_Spannen"), ("SchnellHalten", "Schnell_Halten"), ("SchnellSchuss", "Schnell_Schuss")):
+        cdo.set_editor_property(var, H(f"Ash_Bogen_Ess_{n}"))
+    for k, v in (("NachladenAb", 0.6), ("NachladenDauer", 1.0), ("NachladenPfeilAb", 0.5), ("ZielAnDauer", 0.33), ("SpannClip", 1.0),
+                 ("SchnellSpannzeit", 0.5), ("SehneHand", 0.0)):
+        cdo.set_editor_property(k, v)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "essential_werte: Bogen", eal.save_loaded_asset(bp, only_if_is_dirty=False), "SehneHand", cdo.get_editor_property("SehneHand"))
+    # Ellbogen-Beugung und Gegendrehung aus (die Essential-Haltungen bringen den gebeugten Arm selbst mit)
+    abp = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur")
+    acdo = unreal.get_default_object(abp.generated_class())
+    for k in ("AshEllbogenRot", "AshEllbogenGegenRot"):
+        acdo.set_editor_property(k, unreal.Rotator(0.0, 0.0, 0.0))
+    abp.modify()
+    print(TAG, "essential_werte: ABP Ellbogen 0", eal.save_loaded_asset(abp, only_if_is_dirty=False))

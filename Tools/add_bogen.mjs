@@ -1200,7 +1200,8 @@ if (STEPS.includes("biegen")) {
     (Variables|Default|SetKoerperTeil (Class|Character|GetMesh :self ch))
     (bind bk (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ch :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C")))
     (bind z (Class|ACAshBogen|GetZustand :self bk))
-    (Variables|Default|SetZiehtSoll (select (and (>= z 3) (<= z 4)) 1.0 0.0))
+    ; Essential 19.10.: auch beim Zielen (2, Zughand schon an der Wange) und beim Schnellschuss (7); nicht beim Nachladen (6, Hand am Köcher)
+    (Variables|Default|SetZiehtSoll (select (or (and (>= z 2) (<= z 4)) (== z 7)) 1.0 0.0))
     (CallFunction|SehneAusrichten :Dt DeltaTimeX)
     (else
       ; Vorschau (Animations-Übersicht, Bogen per „Add Preview Asset“ am Sockel): kein Spieler – Sehne folgt der Hand des Vorschau-Körpers,
@@ -1536,4 +1537,270 @@ if (STEPS.includes("drall")) {
     await compile(A, false);
     console.log("ASH-BG drall: zwei Knoten eingebaut – danach bogen_setup.py drall_knoten");
   }
+}
+
+
+// ---- Essential Bow (19.10., Plan docs/superpowers/plans/2026-10-19-bogen-essential-zielen.md Aufgabe 4)
+// Zustände neu: 6 nachladen (nach jedem Schuss), 7 Schnellschuss aus der Hüfte (Stil C, Linksklick ohne Zielen). Der Bogen-Schlag liegt
+// nicht mehr auf Linksklick. Zeilen: Ash_Bogen_Ess_* (bogen_setup.py essential_zeilen), Werte: bogen_setup.py essential_werte.
+// Schritt essential_abp: Zielversatz-Knoten in ABP_AshFigur nach „gespannt“ (AshBogenGespannt) zwischen Zielen- und Ziehen-Satz umschalten.
+if (STEPS.includes("essential")) {
+  const ABP = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  await ensureVars(ABP, [["AshBogenGespannt", "bool"]]);
+  await compile(ABP, false);
+  await ensureVars(BG, [
+    ["ZielZeileSt", ROW, werte], ["ZielZeileCr", ROW, werte], ["SpannZeileCr", ROW, werte], ["HaltZeileCr", ROW, werte],
+    ["NachladenSt", ROW, werte], ["NachladenCr", ROW, werte], ["ZielAusCr", ROW, werte],
+    ["SchnellSpannen", ROW, werte], ["SchnellHalten", ROW, werte], ["SchnellSchuss", ROW, werte],
+    ["NachladenAb", "float", werte], ["NachladenDauer", "float", werte], ["NachladenPfeilAb", "float", werte], ["ZielAnDauer", "float", werte],
+    ["SpannClip", "float", werte], ["SchnellSpannzeit", "float", werte],
+    ["SchussZeit", "float"], ["NachladenLaeuft", "bool"], ["NachladenPfeil", "bool"], ["ZielLaeuft", "bool"], ["ZielStart", "float"]]);
+  await compile(BG, false);
+  const GD = `(Movement|IsCrouching :self (Class|Character|GetCharacterMovement :self ${FIG}))`;
+
+  await writeFn(BG, "BgSchnellStarten", [], `(fn BgSchnellStarten ()
+  ; Schnellschuss (Zustand 7): Draw_C_Begin, halbe Spannzeit (SchnellSpannzeit), Loslassen schießt – kein Zielen nötig
+  (bind item (Container|Items|GetItem ${V("BogenContainer")} ${V("BogenSlot")}))
+  (bind ok (CallFunction|BgPfeilWaehlen))
+  (if (and ok (ItemsLibrary|State|ItemIsNotBroken :Item item))
+    (Variables|Default|SetZustand 7)
+    (Variables|Default|SetSpannStart ${NOW})
+    (Variables|Default|SetSpannAnteil 0.0)
+    (CallFunction|BgSpielen :Zeile ${W("SchnellSpannen")})
+    (CallFunction|BgPfeilZeigen :An true)))`);
+
+  await writeFn(BG, "BgNachladen", [], `(fn BgNachladen ()
+  ; Server, Zustand 6: ab NachladenAb s nach dem Schuss der Nachlade-Clip (Reload_Back, Pfeil nach NachladenPfeilAb s wieder sichtbar),
+  ; nach NachladenDauer zurück ins Zielen (Ziel-Schleife) oder gesenkt (ZielAus). Ohne Pfeile kein Nachladen.
+  (bind t (- ${NOW} ${V("SchussZeit")}))
+  (bind ziel ${ZIELT})
+  (bind gd ${GD})
+  (bind pfeil (CallFunction|BgPfeilWaehlen))
+  (if (and (and (not ${V("NachladenLaeuft")}) pfeil) (>= t ${W("NachladenAb")}))
+    (CallFunction|BgSpielen :Zeile (select gd ${W("NachladenCr")} ${W("NachladenSt")}))
+    (Variables|Default|SetNachladenLaeuft true))
+  (if (and (and ${V("NachladenLaeuft")} (not ${V("NachladenPfeil")})) (>= t (+ ${W("NachladenAb")} ${W("NachladenPfeilAb")})))
+    (CallFunction|BgPfeilZeigen :An true)
+    (Variables|Default|SetNachladenPfeil true))
+  (bind ende (select pfeil (+ ${W("NachladenAb")} ${W("NachladenDauer")}) ${W("NachladenAb")}))
+  (if (>= t ende)
+    (Variables|Default|SetZustand (select ziel 2 1))
+    (Variables|Default|SetZielWar ziel)
+    (Variables|Default|SetZielLaeuft ziel)
+    (Variables|Default|SetNachladenLaeuft false)
+    (if ziel
+      (CallFunction|BgSpielen :Zeile (select gd ${W("ZielZeileCr")} ${W("ZielZeileSt")}))
+      (else
+        (CallFunction|BgSpielen :Zeile (select gd ${W("ZielAusCr")} ${W("ZielAus")}))
+        (CallFunction|BgPfeilZeigen :An false)))))`);
+
+  await writeFn(BG, "BgEingabe", [["Release", "bool"], ["Container", { class: CONT_C }], ["Slot", "int"], ["Erledigt", "bool", "out"]], `(fn BgEingabe (Release Container Slot)
+  ; Server, aus AshBogenSpannen vor ESRPGs ItemMainInteraction. Bogen in der Hand -> immer erledigt (kein ESRPG-Laden)
+  (bind hat (CallFunction|BgHatBogen))
+  (if (not hat)
+    (return false))
+  (Variables|Default|SetBogenContainer Container)
+  (Variables|Default|SetBogenSlot Slot)
+  (bind z ${V("Zustand")})
+  (if Release
+    (if (or (or (== z 3) (== z 4)) (== z 7))
+      (CallFunction|BgLoslassen))
+    (return true))
+  ; kein Spannen in der Luft, im Wasser, im Sitzen (Spec Fehler/Ränder)
+  (bind cmc (Class|Character|GetCharacterMovement :self ${FIG}))
+  (bind frei (not (or (or (AI|Components|NavMovement|IsFalling cmc) (Movement|IsSwimming :self cmc)) (Class|BPAshPlayerCharacter|GetAshSitzt :self ${V("AshFigur")}))))
+  (if (and (and ${ZIELT} (< z 3)) frei)
+    (CallFunction|BgSpannenStarten)
+    ; ESRPG-Loslassen schaltet ShouldCharging wieder aus -> BgTick erkennt daran das Loslassen
+    (if (>= ${V("Zustand")} 3)
+      (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging true)))
+  ; Essential 19.10. (S7even, wie die Demo): ohne Zielen = Schnellschuss aus der Hüfte (Stil C, Zustand 7); kein Bogen-Schlag mehr auf Linksklick
+  (if (and (and (not ${ZIELT}) (< z 3)) frei)
+    (CallFunction|BgSchnellStarten)
+    (if (== ${V("Zustand")} 7)
+      (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging true)))
+  (return true))`);
+
+  await writeFn(BG, "BgSpannenStarten", [], `(fn BgSpannenStarten ()
+  ; Bogen heil und ein Pfeil vorhanden -> spannen (Zeile stehend/geduckt, Draw_A_Begin auf die Spannzeit gedehnt)
+  (bind item (Container|Items|GetItem ${V("BogenContainer")} ${V("BogenSlot")}))
+  (bind ok (CallFunction|BgPfeilWaehlen))
+  (if (and ok (ItemsLibrary|State|ItemIsNotBroken :Item item))
+    (Variables|Default|SetZustand 3)
+    (Variables|Default|SetSpannStart ${NOW})
+    (Variables|Default|SetSpannAnteil 0.0)
+    (CallFunction|BgSpielen :Zeile (select ${GD} ${W("SpannZeileCr")} ${W("SpannZeile")}))
+    (CallFunction|BgPfeilZeigen :An true)))`);
+
+
+  await writeFn(BG, "BgSpannRechnen", [], `(fn BgSpannRechnen ()
+  ; Anteil = Zeit seit Spannbeginn / Spannzeit des Bogens (Schnellschuss: SchnellSpannzeit); voll -> Zustand 4 (nur beim gezielten Spannen)
+  (bind i (CallFunction|BgBogenIndex))
+  (bind z ${V("Zustand")})
+  (bind dauer (Math|Float|Max(Float) (select (== z 7) ${W("SchnellSpannzeit")} (Utilities|Array|Get(acopy) ${W("BogenSpannzeit")} i)) 0.05))
+  (Variables|Default|SetSpannAnteil (Math|Float|Clamp(Float) (/ (- ${NOW} ${V("SpannStart")}) dauer) 0.0 1.0))
+  (if (and (>= ${V("SpannAnteil")} 1.0) (== z 3))
+    (Variables|Default|SetZustand 4)))`);
+
+  await writeFn(BG, "BgHalten", [], `(fn BgHalten ()
+  ; Server. Nach dem Spann-Clip (SpannClip s, Schnellschuss SchnellSpannzeit) übernimmt die Halte-Schleife, einmal je Spannen
+  (bind z ${V("Zustand")})
+  (if (< z 3)
+    (Variables|Default|SetHaltLaeuft false))
+  (bind zieht (or (and (>= z 3) (<= z 4)) (== z 7)))
+  (bind ab (select (== z 7) ${W("SchnellSpannzeit")} ${W("SpannClip")}))
+  (if (and zieht (and (not ${V("HaltLaeuft")}) (>= (- ${NOW} ${V("SpannStart")}) ab)))
+    (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellHalten")} (select ${GD} ${W("HaltZeileCr")} ${W("HaltZeile")})))
+    (Variables|Default|SetHaltLaeuft true)))`);
+
+  await writeFn(BG, "BgSchiessen", [], `(fn BgSchiessen ()
+  ; Server: Pfeil (BP_AshPfeil) aus der Hand zum Zielpunkt der Kamera, Tempo/Schaden nach Spannung, Pfeil -1, Bogen-Haltbarkeit -1,
+  ; Schuss-Montage (Release A bzw. C), danach Zustand 6 nachladen (BgNachladen)
+  (bind ok (CallFunction|BgPfeilWaehlen))
+  (if (not ok)
+    (CallFunction|BgAbbrechen)
+    (return))
+  (bind ch ${FIG})
+  (bind i (CallFunction|BgBogenIndex))
+  (bind z ${V("Zustand")})
+  (bind spann ${V("SpannAnteil")})
+  (Class|BPAshPlayerCharacter|SetAshLastAmmo :self ${V("AshFigur")} :AshLastAmmo ${V("PfeilArt")})
+  (bind start (CallFunction|BgPfeilStart))
+  (bind (zo zr) (GameLibrary|Utility|GetAimVariables (Pawn|GetController :self ch)))
+  (bind fern (+ zo (* (Math|Vector|GetForwardVector zr) 10000.0)))
+  (bind (h getroffen) (Collision|LineTraceByChannel :Start zo :End fern :ActorsToIgnore (Utilities|Array|MakeArray ch)))
+  (bind (b1 o1 t1 d1 l1 i1 n1 in1 p1 a1 c1 hb1 bo1 it1 e1 f1 s1 en1) (Collision|BreakHitResult h))
+  (bind rot (Math|Rotator|FindLookatRotation start (select getroffen i1 fern)))
+  (bind pfeil (Game|SpawnActorfromClass :Class "${PFEIL_C}" :SpawnTransform (Math|Transform|MakeTransform start rot) :CollisionHandlingOverride "AlwaysSpawn" :Owner ch))
+  (bind fak (* spann (Utilities|Array|Get(acopy) ${W("BogenKraft")} i)))
+  (bind tmin ${W("TempoMin")})
+  (bind tempo (* (Utilities|Array|Get(acopy) ${W("BogenTempo")} i) (+ tmin (* (- 1.0 tmin) spann))))
+  (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung (Math|Vector|GetForwardVector rot) :Tempo tempo :Faktor fak)
+  (Variables|Default|SetLetztesTempo tempo)
+  (CallFunction|BgPfeilAbziehen)
+  (Class|BPAshPlayerCharacter|AshBogenAbnutzen :self ${V("AshFigur")} :Container ${V("BogenContainer")} :Slot ${V("BogenSlot")})
+  (bind stark (>= spann ${W("StarkAb")}))
+  (Class|ACAshKampf|SetAshSchadenFaktor :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :AshSchadenFaktor (select stark 1.01 1.0))
+  (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellSchuss")} (select ${GD} ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
+  (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor (select stark ${W("RuckStark")} ${W("RuckLeicht")}))
+  (CallFunction|BgPfeilZeigen :An false)
+  (Variables|Default|SetSpannAnteil 0.0)
+  (Variables|Default|SetSchussZeit ${NOW})
+  (Variables|Default|SetNachladenLaeuft false)
+  (Variables|Default|SetNachladenPfeil false)
+  (Variables|Default|SetZustand 6))`);
+  await spawnPins("BgSchiessen", { Instigator: "Variables|Default|GetFigur", ProjectileHandle: "Variables|Ash|Bogen|GetPfeilHandle" });
+
+
+  await writeFn(BG, "BgZielWechsel", [], `(fn BgZielWechsel ()
+  ; Server. Zielen beginnt -> Aim_Begin, nach ZielAnDauer die Ziel-Schleife, Pfeil sichtbar; Zielen endet -> Aim_Begin rückwärts, Pfeil weg.
+  ; Nur in Zustand 1/2 und ohne fremde Montage (Treffer, Ausweichen …)
+  (bind ziel ${ZIELT})
+  (bind z ${V("Zustand")})
+  (bind gd ${GD})
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (bind cur (Animation|Montage|GetCurrentActiveMontage :self ai))
+  (bind fremd (and (Utilities|IsValidClass (Utilities|GetClass cur)) (Utilities|Operators|NotEqual(!=) cur ${V("LetzteMontage")})))
+  (if (and (and (>= z 1) (<= z 2)) (not fremd))
+    (if (and ziel (not ${V("ZielWar")}))
+      (CallFunction|BgSpielen :Zeile (select gd ${W("ZielAnCr")} ${W("ZielAnSt")}))
+      (Variables|Default|SetZielStart ${NOW})
+      (Variables|Default|SetZielLaeuft false)
+      (bind pf (CallFunction|BgPfeilWaehlen))
+      (if pf
+        (CallFunction|BgPfeilZeigen :An true)))
+    (if (and (and ziel (== z 2)) (and (not ${V("ZielLaeuft")}) (>= (- ${NOW} ${V("ZielStart")}) ${W("ZielAnDauer")})))
+      (CallFunction|BgSpielen :Zeile (select gd ${W("ZielZeileCr")} ${W("ZielZeileSt")}))
+      (Variables|Default|SetZielLaeuft true))
+    (if (and (not ziel) ${V("ZielWar")})
+      (CallFunction|BgSpielen :Zeile (select gd ${W("ZielAusCr")} ${W("ZielAus")}))
+      (Variables|Default|SetZielLaeuft false)
+      (CallFunction|BgPfeilZeigen :An false)))
+  ; nur merken, was behandelt wurde – lief gerade eine fremde Montage (z. B. das Ziehen des Bogens), holt der nächste Takt das Anheben nach
+  (if (and (and (>= z 1) (<= z 2)) (not fremd))
+    (Variables|Default|SetZielWar ziel))
+  (CallFunction|BgHalten))`);
+
+  const tickEss = `(fn BgTick ()
+  ; Server: Zustand nachführen. 3/4 gezielt spannen, 7 Schnellschuss, 6 nachladen, 5 Schlag, sonst 0/1/2
+  (bind hat (CallFunction|BgHatBogen))
+  (bind z ${V("Zustand")})
+  (bind ziel ${ZIELT})
+  (if (or (or (== z 3) (== z 4)) (== z 7))
+    (if (and hat (or ziel (== z 7)))
+      ; Loslassen: ESRPG setzt beim Loslassen der linken Taste ShouldCharging aus (ItemMainInteraction -> SetChargingMode false)
+      (if (Class|BPCharacterBase|GetShouldCharging :self ${FIG})
+        (bind bi (CallFunction|BgBogenIndex))
+        (if (> (- ${NOW} ${V("SpannStart")}) (+ (Utilities|Array|Get(acopy) ${W("BogenSpannzeit")} bi) ${W("ZitternEnde")}))
+          (CallFunction|BgAbbrechen)
+          (else
+            (CallFunction|BgSpannRechnen)))
+        (else
+          (CallFunction|BgLoslassen)))
+      (else
+        (CallFunction|BgAbbrechen)))
+    (elif (== z 6)
+      (if hat
+        (CallFunction|BgNachladen)
+        (else
+          (Variables|Default|SetZustand 0)))
+      (else
+        (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
+        (Variables|Default|SetZustand (select (and hat (>= schlag 11)) 5 (select hat (select ziel 2 1) 0))))))
+  (CallFunction|BgAnlaufStopp)
+  (CallFunction|BgZielWechsel)
+  (CallFunction|BgLeerlauf))`;
+  await writeFn(BG, "BgTick", [], tickEss);
+
+  // Sehnen-Griff: Griff bleibt als Stellknopf (SehneHand, ab jetzt 0), dazu „gespannt“ an den ABP (Zielversatz-Satz) – alle Rechner
+  await writeFn(BG, "BgSehneHand", [], SEHNE_HAND.replace(
+    `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))`,
+    `(Class|ABPAshFigur|SetAshSehneAlpha :self abp :AshSehneAlpha (select hat ${V("SehneAlpha")} 0.0))
+    (Class|ABPAshFigur|SetAshBogenGespannt :self abp :AshBogenGespannt (and hat (or (and (>= z 3) (<= z 4)) (== z 7))))`).replace(
+    "(bind ziehen (and (>= z 3) (<= z 4)))", "(bind ziehen (or (and (>= z 3) (<= z 4)) (== z 7)))"));
+  await compile(BG, false);
+  console.log("ASH-BG essential: Bauteil umgebaut (Zustände 6 nachladen, 7 Schnellschuss)");
+}
+
+if (STEPS.includes("essential_abp")) {
+  // Zielversatz beim Zielen/Spannen: statt AO_AshArcher_StZiel/CrZiel je eine Bool-Weiche AshBogenGespannt -> AO_AshEssential_Draw_<h> / Aim_<h>
+  const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  const graph = { refPath: `${A}:AnimGraph` };
+  const mk = async (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  const verbinde = async (a, an, b, bn) => {
+    const ai = await info(a), bi = await info(b);
+    await call("connect_pins", { output_pin: pin(a, "out", an == null ? 0 : idx(ai.output_pins, [an])), input_pin: pin(b, "in", idx(bi.input_pins, [bn])) });
+  };
+  const getter = async (v, x, y) => mk(`Variables|Default|Get${v}`, x, y);
+  const genau = async (titel) => {
+    const out = [];
+    for (const n of await call("find_nodes", { graph, title: titel })) {
+      let t = "";
+      try { t = (await info(n)).type_id ?? ""; } catch { continue; }
+      if (t.includes(`'${titel}'`)) out.push(n);
+    }
+    return out;
+  };
+  for (const [h, y] of [["St", -3400], ["Cr", -3100]]) {
+    if ((await genau(`AO_AshEssential_Draw_${h}`)).length) { console.log(`ASH-BG essential_abp: ${h} schon da`); continue; }
+    const alt = (await genau(`AO_AshArcher_${h}Ziel`))[0];
+    if (!alt) throw new Error(`AO_AshArcher_${h}Ziel-Knoten fehlt`);
+    const ai = await info(alt);
+    const ziel = ai.output_pins[0].connected_pins[0];
+    await call("break_pins", { output_pin: pin(alt, "out", 0), input_pin: ziel });
+    const w = await mk("Animation|Blends|BlendPosesbybool", -2700, y);
+    const draw = await mk(`Animation|BlendSpaces|BlendspacePlayer'AO_AshEssential_Draw_${h}'`, -3000, y - 60);
+    const aim = await mk(`Animation|BlendSpaces|BlendspacePlayer'AO_AshEssential_Aim_${h}'`, -3000, y + 60);
+    for (const n of [draw, aim]) {
+      await verbinde(await getter("AshBogenYaw", -3250, y - 60), null, n, "X");
+      await verbinde(await getter("AshBogenPitch", -3250, y), null, n, "Y");
+    }
+    await verbinde(draw, null, w, "BlendPose_0");
+    await verbinde(aim, null, w, "BlendPose_1");
+    await verbinde(await getter("AshBogenGespannt", -2900, y + 140), null, w, "bActiveValue");
+    await call("connect_pins", { output_pin: pin(w, "out", 0), input_pin: ziel });
+    await call("delete_node", { node: alt });
+    console.log(`ASH-BG essential_abp: ${h} umgehängt (Draw/Aim nach AshBogenGespannt)`);
+  }
+  await compile(A, false);
 }

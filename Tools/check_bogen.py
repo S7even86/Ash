@@ -307,17 +307,18 @@ if PART == "kern":
              # Schuss
              (9.6, merken("s0")), (9.7, links(False)), (9.9, diag("nach Drücken")), (10.0, zustand_ist("spannen", 3)), (11.4, zustand_ist("gespannt", 4, 0.99)),
              (11.5, links(True)), (11.51, lambda: print(f"{TAG} Schuss-Lage kern: Figur {[round(c) for c in pawn().get_actor_location().to_tuple()]} Gier {pawn().get_actor_rotation().yaw:.0f}, Kamera-Neigung {pawn().get_controller().get_control_rotation().pitch:.0f}, Pfeile {[[round(c) for c in x.get_actor_location().to_tuple()] for x in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset(PFEIL).generated_class())]}")),
-             (11.55, verbraucht("Schuss", "s0", -1, 1, -1)), (11.6, zustand_ist("nach dem Schuss", 2)),
+             (11.55, verbraucht("Schuss", "s0", -1, 1, -1)), (11.6, zustand_ist("nach dem Schuss", 6)),   # Essential 19.10.: erst nachladen (6), ~1,6 s später wieder zielen (2)
+             (13.4, zustand_ist("nach dem Nachladen", 2)),
              # Abbruch unter 0,25
-             (12.6, merken("a0")), (12.7, links(False)), (12.8, links(True)), (12.9, verbraucht("Abbruch kurz", "a0", 0, 0, 0)),
-             (13.0, zustand_ist("nach Abbruch kurz", 2)),
+             (13.5, merken("a0")), (13.6, links(False)), (13.7, links(True)), (13.8, verbraucht("Abbruch kurz", "a0", 0, 0, 0)),
+             (13.90, zustand_ist("nach Abbruch kurz", 2)),
              # Abbruch durch rechte Taste
-             (13.5, links(False)), (14.3, rechts(True)), (14.6, zustand_ist("rechte Taste los", 1)), (14.7, links(True)),
-             (14.8, verbraucht("Abbruch rechts", "a0", 0, 0, 0)),
+             (13.50, links(False)), (15.20, rechts(True)), (15.50, zustand_ist("rechte Taste los", 1)), (15.60, links(True)),
+             (15.70, verbraucht("Abbruch rechts", "a0", 0, 0, 0)),
              # Wechsel aufs Schwert beim Spannen
-             (15.0, rechts(False)), (15.4, merken("w0")), (15.5, links(False)), (16.0, equip("Weapon_Sword")), (16.5, diag("nach Schwert")),
-             (17.5, zustand_ist("Schwert", 0)), (17.6, verbraucht("Wechsel", "w0", 0, 0, None)), (17.7, drehregel_zurueck("Schwert")), (17.75, lambda: pawn().get_editor_property("ShouldCharging") and err("Schwert: ShouldCharging bleibt an")),
-             (18.0, None)]
+             (15.90, rechts(False)), (16.30, merken("w0")), (16.40, links(False)), (16.90, equip("Weapon_Sword")), (17.40, diag("nach Schwert")),
+             (18.40, zustand_ist("Schwert", 0)), (18.50, verbraucht("Wechsel", "w0", 0, 0, None)), (18.60, drehregel_zurueck("Schwert")), (18.65, lambda: pawn().get_editor_property("ShouldCharging") and err("Schwert: ShouldCharging bleibt an")),
+             (18.90, None)]
 
 def direkt(label, fn_name, args=()):
     def fn():
@@ -2441,6 +2442,31 @@ def pfeil_lage():
               f"Winkel Längsachse zur Linie rechte->linke Hand {math.degrees(math.acos(max(-1, min(1, abs(achse.dot(soll)))))):.0f}°")
         if math.degrees(math.acos(max(-1, min(1, abs(achse.dot(soll)))))) > 15:
             err(f"Pfeil: Längsachse {lang} steht schräg zur Zuglinie")
+
+
+def pfeil_sichtbar(label, soll):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        ist = bool(pf and pf.is_visible())
+        print(f"{TAG} Pfeil {label}: sichtbar {ist}, Zustand {zustand()}")
+        if ist != soll:
+            err(f"Pfeil {label}: sichtbar {ist}, erwartet {soll}")
+    return fn
+
+
+# Essential 19.10. (Aufgabe 4): Zielen zeigt den Pfeil, Spannen -> gespannt -> Schuss -> Nachladen (6, Pfeil weg, ab 1,1 s wieder da) -> zielen;
+# Schnellschuss ohne Zielen (7) -> Schuss -> Nachladen -> gesenkt (1)
+if PART == "ess_ablauf":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)), (8.35, pfeil_sichtbar("bereit", False)),
+             (8.5, rechts(False)), (9.2, zustand_ist("zielen", 2)), (9.25, pfeil_sichtbar("zielen", True)),
+             (9.3, merken("e0")), (9.4, links(False)), (9.8, zustand_ist("spannen", 3)), (10.7, zustand_ist("gespannt", 4, 0.99)),
+             (10.8, links(True)), (10.85, verbraucht("Schuss", "e0", -1, 1, -1)), (10.9, zustand_ist("Schuss -> nachladen", 6)), (11.2, pfeil_sichtbar("nach dem Schuss", False)),
+             (12.2, pfeil_sichtbar("beim Nachladen", True)), (12.6, zustand_ist("nach dem Nachladen zielen", 2)),
+             (12.7, rechts(True)), (13.2, zustand_ist("gesenkt", 1)), (13.25, pfeil_sichtbar("gesenkt", False)),
+             # Schnellschuss
+             (13.5, merken("q0")), (13.6, links(False)), (13.9, zustand_ist("Schnellschuss spannen", 7)), (13.95, pfeil_sichtbar("Schnellschuss", True)),
+             (14.3, links(True)), (14.35, verbraucht("Schnellschuss", "q0", -1, 1, -1)), (14.4, zustand_ist("Schnellschuss -> nachladen", 6)),
+             (16.2, zustand_ist("nach dem Schnellschuss gesenkt", 1)), (16.5, None)]
 
 
 if PART == "pfeil_lage":
