@@ -39,6 +39,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 **Handtests**
 - Kampf-Grundlage (Chat „Vorlage“ 19.10.): Hyper-Demo und ACF-Demo (Discord) anspielen; die schlimmsten Animations-Stellen im Spiel benennen (Clip, Moment); DCS-Autor nach Koop fragen, falls DCS im Rennen bleiben soll → [Sichtung](analysis/2026-10-19-kampfgeruest-sichtung.md)
 - Fab-Sale bis 17.10. 23 Uhr: deine Ja/Vielleicht-Liste (20 Angebote) entscheiden und selbst kaufen; Empfehlung zuerst Kubold Sword Animset, Waffenpaket mit Scheiden, Kampf-/Schwert-Töne, Treffer-Effekte, zwei MetaHuman-Kleidungssets → [Seite](https://claude.ai/artifact/9x6QofJKnaSVteeXrh76zG), Daten `Tools/rohstoffe/fab_sale_*.json`
+- **Bogen-Sichtung (19.10., Chat „Bögen im Lager“):** Lager-Karte `/Game/Sichtung/L_Sichtung_10_Bogen` mit 58 Modellen in drei Reihen (Bögen 1–23, Pfeile 24–38, Halter 39–58, blaue Schilder mit Name und Paket) – Nummern nennen (gut / weg / Frage); Fragen dort: LongBow Pack von F: (❌ Lizenz) trotzdem auf die Karte? Autor von Sketchfab `bow_arrow` klären. Befund: nur der Quixel-Scan-Bogen (1) hat Slice-Qualität, einen Rücken-Bogenhalter als Modell gibt es in keinem Paket. → [Sichtung](analysis/2026-10-19-sichtung-boegen-pfeile-halter.md)
 - Bogen-Kapitel → Handtest-Seite https://claude.ai/artifact/XgnqXygUepXPDFEwSWqcuu (42 Punkte, neu Gruppe „Archer-Bewegung“ 4.1–4.15; Liste [tests/bogen-kapitel-handtest.md](tests/bogen-kapitel-handtest.md)); Fragen dort: Ausweich-Weite (4.10), Anlauf/Stopp zu träge oder zu lang (4.5/4.6), Rutschen zwischen zwei Richtungen (4.2); danach Tags bogen-r1..r3.
 - Handtest k4 (Block-Bruch) aus dem Faustkampf.
 - Bäume fällen → [tests/baeume-faellen-handtest.md](tests/baeume-faellen-handtest.md)
@@ -134,6 +135,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 ## Fertig (kurz, neueste oben)
 
+- 19.10. Bogen-Sichtung im Lager: alle Bögen, Pfeile und Halter aus Lager, Ash/Vendor und Platten gesucht, Karte 10 mit 58 Modellen gebaut, GanzSe Free Weapons und UMSP-Köcher/Holzbogen ins Lager geholt, Liste mit Dreiecken/Texturen/Herkunft → [Sichtung](analysis/2026-10-19-sichtung-boegen-pfeile-halter.md)
 - 18.10. Bogen-Bewegung aus Archer Animset Pro (Aufgaben 1–5, Commits 617c8da0f, 6c2ea58db, f3c08feee, 8f760dc08, Korrektur nach Abschluss-Prüfung 04af8ff51; Morgen-Korrektur 2b18c82fd: Unterarm, Tempo wie ohne Bogen, Linksklick ohne Zielhaltung; Übergänge flüssig ef5f0a319 (frischer Prüfer, Reste im Bericht); Bogen-Schlag im Laufen nur Oberkörper (Beine laufen weiter); Bogen-Nahkampf ohne Zielhaltung zwischen den Schlägen (dritter Schlag getauscht); 21 Prüfungen grün; seitwärts-Rutschen über Mischraum ohne Raster behoben) → [Nachtbericht](analysis/2026-10-18-bogen-archer-nachtbericht.md)
 - 18.10. Emote-Menü von Q auf F1 (`DefaultInput.ini`), Q frei für die Mana-Sicht (S7even: „erstmal auf F1“); wirkt nach Editor-Neustart → Anleitung §47
 - 18.10. Third Person Archery abgeguckt (Pfeilregen, Heat Vision per Custom Depth, Zielhilfe, Spann-Timeline, Köcher, Cable-Sehne), aus den Dateien ohne Editor; Mana-Sicht-Idee notiert → [Referenz](reference/archery-abgucken.md)

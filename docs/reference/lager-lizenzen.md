@@ -296,3 +296,22 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 | `Vendor/Mushrooms` | Mushrooms / DzenGame (Fab, 17.10. ins Lager) | wie oben | Steinpilz, Hallimasch, Fliegenpilz (verkleinerte Kopien in `Ash/Items/Resources`) |
 | `Vendor/PN_giantReed` | PN Mediterranean Giant Reed (Fab, 17.10. ins Lager) | wie oben | Schilf D/E |
 | `Vendor/Medieval_Environment/Real_Landscape` (nur 10 Dateien: `SM_Plant_05`, `_Var01` mit Material und Texturen) | Medieval Environment / Real Landscape (Fab, liegt seit 04.10. im Lager) | wie oben | Brennnessel |
+
+## Nachtrag 19.10.2026 (Bogen-Sichtung, Lager-Karte `/Game/Sichtung/L_Sichtung_10_Bogen`)
+
+Bericht: `docs/analysis/2026-10-19-sichtung-boegen-pfeile-halter.md`. Neu ins Lager gekommen, damit alle Bögen, Pfeile und Halter auf einer Karte stehen:
+
+| Ordner im Lager | Produkt (Fab-Titel / Hersteller) | Lizenz | Stil passt zu Ash? | Beleg |
+|---|---|---|---|---|
+| `GanzSe_Weapons_Pack` | GanzSe FREE Weapons – Fantasy Low Poly Pack / GanzSe | ✅ Fab-Bibliothek (Export 06.10., 704 Einträge) | nein – Low Poly, 128er-Texturen; nur der Vollständigkeit halber auf der Karte | aus dem Launcher-Zwischenspeicher `E:\Downloads\Cache\VaultCache\GanzSeFR…` (Build 5.8) kopiert, 5,5 MB |
+| `UltimateSurvivalPack/Demo/Mesh` (+ `Demo/Material/M_Base`, `MI_Base_Normal`, `Demo/Texture/T_ColorPalette`) | Ultimate Multiplayer Survival Pack V6 / Dreamrise Studios (UMSP) | ✅ von S7even gekauft (bestätigt 30.09.2026, `docs/asset-inventory.md`) | teils – sechs Pfeilköcher `SM_ArrowHolster_01–06`, Holzbogen `SM_/SK_WoodenBow`, Pfeile; einfache Palettentextur | 16 Dateien aus `E:\Unreal Projekte Clean\UMSP\Content` kopiert (nur die Modelle mit ihrem einen Material) |
+| `Vendor/Sketchfab/bow_arrow` (schon seit 07.10. im Lager, fehlte in der Tabelle oben) | „Bow Arrow“ / Autor unbekannt (Sketchfab-Download 07.10., Ordner `Downloads/assets/bow-arrow`) | ❓ Autor und Lizenz per Bild bei Sketchfab klären, bis dahin nicht nach Ash | sechs Einzelteile (`Object001`, `Line017/018/021`, `Cylinder003`) | Karte 10, Nummern siehe Bericht |
+
+**Auf der Platte gefunden, aber nicht ins Lager kopiert** (kein Kaufnachweis, Regel „Platten-Pakete nur auf S7evens Wunsch“):
+
+| Ort | Inhalt | Lizenz |
+|---|---|---|
+| `F:\UnrealAssets\Mesh\Weapons\LongBow Pack 5.0` (1,3 GB) | 5 Skelett-Langbögen `SK_Longbow1–5` mit Animationen, 5 Köcher `SM_Quiver1–5` | ❌ nicht in der Fab-Bibliothek |
+| `F:\UnrealAssets\Templates\Hyper\Hyper Combat Framework v2` | Bögen `BasicBow`, `Bow_Legend`, Pfeile, Köcher, Armbrust | ❌ v2-Kopie ohne Nachweis; Hyper v4 ist über Cosmos lizenziert, liegt aber nicht auf der Platte |
+| `G:\UE_Share\AS_Studios_Survival` (altes eigenes Projekt), `Alive_Survive` | `SM_Weapon_SimpleBow`, `SK_SimpleBow`, `SM_Crossbow`, Pfeile `SM_Arrow_01a–c`, Köcher `SM_ArrowSac_01a`, `SM_Wooden_Quiver`, `0_Import/SM_Quiver` | ❓ Herkunft der Modelle unbekannt (aus Paketen des alten Projekts) |
+| `E:\…\EasySurvivalRPG` (V4/V5), `F:\…\Easy Survival RPG` | ESRPG-Bögen, Armbrüste, Pfeile, Bolzen – dieselben Modelle wie heute in Ash | ✅ ESRPG, aber S7even will sie ersetzen |

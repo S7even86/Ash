@@ -474,5 +474,266 @@
    "muster": "(?i)(Flax|Hemp|Poricini|Mushroom)",
    "max": 15
   }
+ ],
+ "bogen": [
+  {
+   "pack": "Bögen",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1",
+     "paket": "Quixel Bow Wood 01 (Fab)"
+    },
+    {
+     "pfad": "/Game/Fab/Survival_Kit_-_Bow/survival_kit_bow/StaticMeshes/survival_kit_bow",
+     "paket": "Survival Kit Bow (Fab, CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/EssentialBowAndArrow/Demo/Mannequin/Weapon/SM_Bow",
+     "paket": "Essential Bow and Arrow (Demo)"
+    },
+    {
+     "pfad": "/Game/Vendor/ArcherAnimsetPro/Meshes/Bow/SK_Bow",
+     "paket": "Archer Animset Pro"
+    },
+    {
+     "pfad": "/Game/Vendor/ArcherySystem/Bow/Meshes/Bow_1/SK_Bow_1",
+     "paket": "Third Person Archery"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/S_Arrow_Bow",
+     "paket": "Brushify Fantasy"
+    },
+    {
+     "pfad": "/Game/AdvancedLocomotionV4/Props/Meshes/Bow",
+     "paket": "ALS V4 (Epic)"
+    },
+    {
+     "pfad": "/Game/Vendor/QuadrapedCreatures/Centaur/Meshes/SK_Bow_idle",
+     "paket": "Quadruped Creatures (Zentaur)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/cool_bow/cool_bow/StaticMeshes/Object_4",
+     "paket": "cool_bow Sketchfab (CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/cool_bow/cool_bow/StaticMeshes/Object_6",
+     "paket": "cool_bow Sketchfab (CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/cool_bow/cool_bow/StaticMeshes/Object_8",
+     "paket": "cool_bow Sketchfab (CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/primal_hunter/Bow",
+     "paket": "primal_hunter Sketchfab (CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/primal_hunter/Bow_stick",
+     "paket": "primal_hunter Sketchfab (CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/bow_and_arrows/arco",
+     "paket": "bow_and_arrows Sketchfab (CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/bow_and_arrows/arco_1_-fbx",
+     "paket": "bow_and_arrows Sketchfab (CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/bow_arrow/Object001",
+     "paket": "bow_arrow Sketchfab (Lizenz ?)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/bow_arrow/03_-_Default",
+     "paket": "bow_arrow Sketchfab (Lizenz ?)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/bow_arrow/Cylinder003",
+     "paket": "bow_arrow Sketchfab (Lizenz ?)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/bow_arrow/Line017",
+     "paket": "bow_arrow Sketchfab (Lizenz ?)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/bow_arrow/Line018",
+     "paket": "bow_arrow Sketchfab (Lizenz ?)"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/bow_arrow/Line021",
+     "paket": "bow_arrow Sketchfab (Lizenz ?)"
+    },
+    {
+     "pfad": "/Game/GanzSe_Weapons_Pack/Static_Meshes/SM_Free_GreatBow_Type1_Color_1",
+     "paket": "GanzSe Free Weapons (Fab, Low Poly)"
+    },
+    {
+     "pfad": "/Game/GanzSe_Weapons_Pack/Static_Meshes/SM_Free_GreatBow_Type2_Color_1",
+     "paket": "GanzSe Free Weapons (Fab, Low Poly)"
+    },
+    {
+     "pfad": "/Game/GanzSe_Weapons_Pack/Static_Meshes/SM_Free_GreatBow_Type3_Color_1",
+     "paket": "GanzSe Free Weapons (Fab, Low Poly)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/Weapons/SM_WoodenBow",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/Weapons/Bow/SK_WoodenBow",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    }
+   ]
+  },
+  {
+   "pack": "Pfeile",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/EssentialBowAndArrow/Demo/Mannequin/Weapon/SM_Arrow",
+     "paket": "Essential Bow and Arrow (Demo)"
+    },
+    {
+     "pfad": "/Game/Vendor/ArcherAnimsetPro/Meshes/Arrow/SM_Arrow",
+     "paket": "Archer Animset Pro"
+    },
+    {
+     "pfad": "/Game/Vendor/ArcherySystem/Bow/Meshes/SM_Arrow",
+     "paket": "Third Person Archery"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Meshes/Arrow/SM_Arrow",
+     "paket": "MGE (Quixel)"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Meshes/Blockout/SM_ArrowBundle",
+     "paket": "MGE Blockout (Quixel)"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/S_Arrow_Arrow",
+     "paket": "Brushify Fantasy"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/S_ArrowBroken_01",
+     "paket": "Brushify Fantasy"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/S_ArrowBroken_02",
+     "paket": "Brushify Fantasy"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/primal_hunter/Arrow_LOD0",
+     "paket": "primal_hunter Sketchfab (CC-BY)"
+    },
+    {
+     "pfad": "/Game/Vendor/QuadrapedCreatures/Centaur/Meshes/SK_Arrow_Action",
+     "paket": "Quadruped Creatures (Zentaur)"
+    },
+    {
+     "pfad": "/Game/GanzSe_Weapons_Pack/Static_Meshes/SM_Free_Arrow_Type1_Color_1",
+     "paket": "GanzSe Free Weapons (Fab, Low Poly)"
+    },
+    {
+     "pfad": "/Game/GanzSe_Weapons_Pack/Static_Meshes/SM_Free_Arrow_Type2_Color_1",
+     "paket": "GanzSe Free Weapons (Fab, Low Poly)"
+    },
+    {
+     "pfad": "/Game/GanzSe_Weapons_Pack/Static_Meshes/SM_Free_Arrow_Type3_Color_1",
+     "paket": "GanzSe Free Weapons (Fab, Low Poly)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/SM_Arrow",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/SM_ArrowsItem",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    }
+   ]
+  },
+  {
+   "pack": "Halter (Köcher, Gestelle)",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/Quixel_Quiver_Leather_Full_01/SM_xiwkfdk_tier_1/StaticMeshes/SM_xiwkfdk_tier_1",
+     "paket": "Quixel Quiver Leather Full 01 (Fab)"
+    },
+    {
+     "pfad": "/Game/Vendor/Quixel_Quiver_Leather_01/SM_xjsjdis_tier_1/StaticMeshes/SM_xjsjdis_tier_1",
+     "paket": "Quixel Quiver Leather 01 (Fab)"
+    },
+    {
+     "pfad": "/Game/Vendor/Quixel_Quiver_Leather_02/SM_xiwkedg_tier_1/StaticMeshes/SM_xiwkedg_tier_1",
+     "paket": "Quixel Quiver Leather 02 (Fab)"
+    },
+    {
+     "pfad": "/Game/Vendor/ArcherAnimsetPro/Meshes/Quiver/SM_Quiver",
+     "paket": "Archer Animset Pro"
+    },
+    {
+     "pfad": "/Game/Vendor/ArcherySystem/Bow/Meshes/SM_Quiver",
+     "paket": "Third Person Archery"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Quiver/S_Arrow_Quiver_01",
+     "paket": "Brushify Fantasy"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Quiver/S_Arrow_Quiver_02",
+     "paket": "Brushify Fantasy"
+    },
+    {
+     "pfad": "/Game/Vendor/Dungeon/Swords/Meshes/SM_Medieval_Weapons_Rack_01",
+     "paket": "Dungeon / Ship (PackDev)"
+    },
+    {
+     "pfad": "/Game/Weapon_Pack/Mesh/Props/Interior/SM_Weapon_rack_1",
+     "paket": "Free Fantasy Weapon Sample Pack"
+    },
+    {
+     "pfad": "/Game/Weapon_Pack/Mesh/Props/Interior/SM_Weapon_Rack2",
+     "paket": "Free Fantasy Weapon Sample Pack"
+    },
+    {
+     "pfad": "/Game/Weapon_Pack/Mesh/Props/Interior/SM_Weapon_WallMount",
+     "paket": "Free Fantasy Weapon Sample Pack"
+    },
+    {
+     "pfad": "/Game/Weapon_Pack/Mesh/Props/Interior/SM_Holder",
+     "paket": "Free Fantasy Weapon Sample Pack"
+    },
+    {
+     "pfad": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh/SM_Forge_Weapon_Rack_1",
+     "paket": "Infinity Blade Fire Lands (Epic)"
+    },
+    {
+     "pfad": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh/SM_Forge_Weapon_Rack_2",
+     "paket": "Infinity Blade Fire Lands (Epic)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/SM_ArrowHolster_01",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/SM_ArrowHolster_02",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/SM_ArrowHolster_03",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/SM_ArrowHolster_04",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/SM_ArrowHolster_05",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    },
+    {
+     "pfad": "/Game/UltimateSurvivalPack/Demo/Mesh/SM_ArrowHolster_06",
+     "paket": "UMSP V6 (Ultimate Survival Pack, Fab)"
+    }
+   ]
+  }
  ]
 }

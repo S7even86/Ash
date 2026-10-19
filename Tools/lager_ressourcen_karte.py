@@ -11,7 +11,8 @@ import unreal
 
 ARGS = [a for a in sys.argv[1:] if not a.endswith(".py")]
 GRUPPE = ARGS[0] if ARGS else "holz"
-MAP = {"holz": "/Game/Sichtung/L_Sichtung_7_Holz", "stein": "/Game/Sichtung/L_Sichtung_8_Stein", "pflanzen": "/Game/Sichtung/L_Sichtung_9_Pflanzen"}[GRUPPE]
+MAP = {"holz": "/Game/Sichtung/L_Sichtung_7_Holz", "stein": "/Game/Sichtung/L_Sichtung_8_Stein", "pflanzen": "/Game/Sichtung/L_Sichtung_9_Pflanzen",
+       "bogen": "/Game/Sichtung/L_Sichtung_10_Bogen"}[GRUPPE]   # 19.10.: Bögen/Pfeile/Halter – Einträge mit fester "assets"-Liste statt Ordner+Muster
 PACKS = json.load(open("G:/Game/Tools/ressourcen_sichtung_packs.json", encoding="utf-8"))[GRUPPE]
 # nie als eigenes Modell zeigen: LOD-/Kollisions-/Billboard-Hilfsnetze, Einzelteile von Blättern
 WEG = re.compile(r"(?i)(_LOD[1-9]|UCX_|_Collision|Billboard|Impostor|_Proxy|_Leaf_?Card|_Leaves?$|_Cards?$)")
@@ -96,21 +97,25 @@ eas.spawn_actor_from_class(unreal.ExponentialHeightFog, V(0, 0, 0))
 index, nr, y, breite = [], 0, 0.0, 0.0
 for p in PACKS:
     pfade = []
-    for o in p["ordner"]:
+    for o in p.get("ordner", []):
         pfade += [a for a in eal.list_assets(o, True, False) if re.search(p.get("muster", "."), a.split(".")[-1]) and not WEG.search(a.split(".")[-1])
                   and not (p.get("ohne") and re.search(p["ohne"], a.split(".")[-1]))]
-    meshes = []
-    for a in sorted(set(pfade)):
+    meshes = []   # Paare (Modell, Paket-Text fürs Schild; None = nur Nummer)
+    for a in [x["pfad"] for x in p.get("assets", [])] + sorted(set(pfade)):
         d = eal.find_asset_data(a)
         if str(d.asset_class_path.asset_name) in ("StaticMesh", "SkeletalMesh"):   # SkeletalMesh: Megaplants (16.10.)
-            meshes.append(unreal.load_asset(a))
+            m = unreal.load_asset(a)
+            if m:
+                meshes.append((m, next((x["paket"] for x in p.get("assets", []) if x["pfad"] == a), None)))
+        else:
+            unreal.log_warning(f"ASH-RES {p['pack']}: {a} fehlt oder ist kein Modell")
         if len(meshes) >= p.get("max", 60):
             break
     if not meshes:
         unreal.log_warning(f"ASH-RES {p['pack']}: keine Modelle in {p['ordner']}")
         continue
     x, tiefe = 0.0, 0.0
-    for m in meshes:
+    for m, paket in meshes:
         skel = isinstance(m, unreal.SkeletalMesh)
         if skel:
             o = m.get_bounds()
@@ -127,16 +132,16 @@ for p in PACKS:
         a.set_actor_label(f"{nr:03d}_{m.get_name()}")
         a.set_folder_path(p["pack"])
         t = eas.spawn_actor_from_class(unreal.TextRenderActor, V(x + sx / 2, y - max(sy / 2, 60) - 80, 5), R(roll=0, pitch=90, yaw=90))
-        t.text_render.set_text(str(nr))
-        t.text_render.set_editor_property("world_size", 40)
+        t.text_render.set_text(f"{nr} {m.get_name()}\n{paket}" if paket else str(nr))   # Schild mit Name + Paket (Bogen-Karte)
+        t.text_render.set_editor_property("world_size", 22 if paket else 40)
         t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
         t.text_render.set_editor_property("text_render_color", BLAU)
         t.set_folder_path(p["pack"])
         nanite, lods, tris = (None, None, None) if skel else leistung(m)   # Skelett-Modelle: Leistung nur im Waldtest
-        index.append({"nr": nr, "pack": p["pack"], "pfad": m.get_path_name().split(".")[0], "name": m.get_name(), "nanite": nanite,
+        index.append({"nr": nr, "pack": p["pack"], "paket": paket, "pfad": m.get_path_name().split(".")[0], "name": m.get_name(), "nanite": nanite,
                       "lods": lods, "dreiecke": tris, "hoehe_cm": round(b.max.z - b.min.z), "breite_cm": round(max(sx, sy)),
                       **({"skelett": True} if skel else mehr_leistung(m, eal.find_asset_data(m.get_path_name())))})
-        x += sx + ABSTAND
+        x += (max(sx, 420.0) if paket else sx) + ABSTAND   # mit Textschild braucht jeder Platz mindestens 4,2 m
         tiefe = max(tiefe, sy)
     s = eas.spawn_actor_from_class(unreal.TextRenderActor, V(-400, y, 120), R(roll=0, pitch=0, yaw=180))
     s.text_render.set_text(p["pack"])
