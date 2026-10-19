@@ -628,7 +628,6 @@ if PART == "mocap":
 BOGEN_MODELLE = {   # Bogen -> (statisches Modell, Ordner für das Skelett-Modell)
     "Wood": ("/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1", "/Game/Ash/Items"),
     "Hunter": ("/Game/Ash/Items/HunterBow/SM_AshHunterBow", "/Game/Ash/Items/HunterBow"),
-    "Long": ("/Game/Ash/Items/Longbow/SM_AshLongbow", "/Game/Ash/Items/Longbow"),
     "Legend": ("/Game/Ash/Items/LegendBow/SM_AshLegendBow", "/Game/Ash/Items/LegendBow"),
 }
 RIG_DIR = "G:/Game/Ash/Saved/BogenRig"
@@ -759,7 +758,7 @@ if PART == "biegen_knoten":
           eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 BOGEN_BPS = {"Wood": "/Game/Ash/Items/BP_AshBow", "Hunter": "/Game/Ash/Items/HunterBow/BP_AshHunterBow",
-             "Long": "/Game/Ash/Items/Longbow/BP_AshLongbow", "Legend": "/Game/Ash/Items/LegendBow/BP_AshLegendBow"}
+             "Legend": "/Game/Ash/Items/LegendBow/BP_AshLegendBow"}
 
 if PART == "bogen_einbau":
     sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)

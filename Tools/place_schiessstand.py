@@ -20,7 +20,7 @@ ZIELE = (1000.0, 2000.0, 2700.0)                       # cm vor den Tischen
 TISCH_ABSTAND = 210.0                                  # Tische 2 m lang, nebeneinander quer zur Schussrichtung
 # je Tisch (Versatz der Tischmitte entlang der Reihe): [(DT_Items-Zeile, Menge, Versatz quer über die Tischtiefe in cm)]
 TISCHE = [(-TISCH_ABSTAND, [("Weapon_Bow", 1, -17.0), ("Ash_Bow_Hunter", 1, 17.0)]),
-          (0.0, [("Ash_Bow_Long", 1, -17.0), ("Ash_Bow_Legend", 1, 17.0)]),
+          (0.0, [("Ash_Bow_Legend", 1, 0.0)]),
           (TISCH_ABSTAND, [("Ammo_Arrow", 50, -27.0), ("Ammo_Arrow_Wood", 50, -9.0), ("Ammo_Arrow_Iron", 50, 9.0), ("Ammo_Arrow_Steel", 50, 27.0)])]
 
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

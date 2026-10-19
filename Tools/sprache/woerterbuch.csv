@@ -668,14 +668,11 @@ Kupferspitzhacke (gut),Copper Pickaxe (Fine),Kupferspitzhacke (gut)
 Kupferspitzhacke (meisterhaft),Copper Pickaxe (Masterwork),Kupferspitzhacke (meisterhaft)
 Kupfermesser (gut),Copper Knife (Fine),Kupfermesser (gut)
 Kupfermesser (meisterhaft),Copper Knife (Masterwork),Kupfermesser (meisterhaft)
-Jagdbogen,Hunting Bow,Jagdbogen
-Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher.,A short wooden bow with a sinew wrap. Handy and accurate.,Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher.
-Langbogen,Longbow,Langbogen
+Hartholzbogen,Hardwood Bow,Hartholzbogen
+Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen.,A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than the wooden bow.,Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen.
 Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart.,"A man-high bow of hardwood. Hard to draw, hits hard.",Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart.
-Jagdbogen (gut),Hunting Bow (Fine),Jagdbogen (gut)
-Jagdbogen (meisterhaft),Hunting Bow (Masterwork),Jagdbogen (meisterhaft)
-Langbogen (gut),Longbow (Fine),Langbogen (gut)
-Langbogen (meisterhaft),Longbow (Masterwork),Langbogen (meisterhaft)
+Hartholzbogen (gut),Hardwood Bow (Fine),Hartholzbogen (gut)
+Hartholzbogen (meisterhaft),Hardwood Bow (Masterwork),Hartholzbogen (meisterhaft)
 Holzstiel,Wooden Handle,Holzstiel
 Geschnitzter Stiel für Werkzeuge der Kupfer-Stufe.,A carved handle for copper-tier tools.,Geschnitzter Stiel für Werkzeuge der Kupfer-Stufe.
 Eichenstiel,Oak Handle,Eichenstiel
@@ -1052,12 +1049,11 @@ Bauplan: Kupferspitzhacke (meisterhaft),Blueprint: Copper Pickaxe (Masterwork),B
 Bauplan: Kupfermesser (meisterhaft),Blueprint: Copper Knife (Masterwork),Bauplan: Kupfermesser (meisterhaft)
 Legendärer Bogen,Legendary Bow,Legendärer Bogen
 Ein uralter Bogen unbekannter Herkunft. Seine Pfeile fliegen weit und treffen tief.,An ancient bow of unknown origin. Its arrows fly far and strike deep.,Ein uralter Bogen unbekannter Herkunft. Seine Pfeile fliegen weit und treffen tief.
-Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: gut.,A short wooden bow with a sinew wrap. Handy and accurate. Quality: fine.,Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: gut.
-Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: meisterhaft.,A short wooden bow with a sinew wrap. Handy and accurate. Quality: masterwork.,Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: meisterhaft.
+Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen. Qualität: gut.,A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than the wooden bow. Quality: fine.,Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen. Qualität: gut.
+Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen. Qualität: meisterhaft.,A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than the wooden bow. Quality: masterwork.,Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen. Qualität: meisterhaft.
 Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: gut.,"A man-high bow of hardwood. Hard to draw, hits hard. Quality: fine.",Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: gut.
 Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: meisterhaft.,"A man-high bow of hardwood. Hard to draw, hits hard. Quality: masterwork.",Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: meisterhaft.
-Bauplan: Jagdbogen (meisterhaft),Blueprint: Hunting Bow (Masterwork),Bauplan: Jagdbogen (meisterhaft)
-Bauplan: Langbogen (meisterhaft),Blueprint: Longbow (Masterwork),Bauplan: Langbogen (meisterhaft)
+Bauplan: Hartholzbogen (meisterhaft),Blueprint: Hardwood Bow (Masterwork),Bauplan: Hartholzbogen (meisterhaft)
 Eschenholz,Ash Wood,Eschenholz
 Zähes helles Holz der Esche. Splittert nicht und eignet sich für Werkzeugstiele.,"The tough, pale wood of the ash tree. Does not splinter and makes good tool handles.",Zähes helles Holz der Esche. Splittert nicht und eignet sich für Werkzeugstiele.
 Hacke mit Kupferblatt. Lockert den Boden. Qualität: gut.,A hoe with a copper blade. Loosens the soil. Quality: fine.,Hacke mit Kupferblatt. Lockert den Boden. Qualität: gut.

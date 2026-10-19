@@ -4421,7 +4421,7 @@ def haltung_ist(label, want):
 
 if PART == "bogen_haltung_bew":   # Task 3: Bogen -> Haltung 4, Schwert -> 1 (Review Focus 1: Wechsel springt sauber zurück)
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (8.2, haltung_ist("Bogen", 4)), (8.5, equip("Weapon_Sword")), (10.2, haltung_ist("Schwert", 1)),
-             (10.5, equip("Ash_Bow_Long")), (12.2, haltung_ist("Langbogen", 4)), (12.5, None)]
+             (10.5, equip("Ash_Bow_Legend")), (12.2, haltung_ist("legendärer Bogen", 4)), (12.5, None)]
 def bogen_figur(label):
     def fn():
         ai = pawn().get_editor_property("mesh").get_anim_instance()

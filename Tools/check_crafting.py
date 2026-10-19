@@ -839,13 +839,13 @@ def mix_check(started, station_left, inv_used, label):
 
 
 # ---------------------------------------------------------------- Bögen auch aus Pflanzenschnur (S7even 17.10.: „zusätzlich“)
-SCHNUR_REZEPTE = ("Ash_Recipe_HunterBow_Pflanzenschnur", "Ash_Recipe_Longbow_Pflanzenschnur")
+SCHNUR_REZEPTE = ("Ash_Recipe_HunterBow_Pflanzenschnur",)   # Langbogen 19.10. gelöscht
 
 
 def schnur_a():
     _, mate = controllers_server()
     pawn = mate.get_controlled_pawn()
-    prof(pawn).call_method("SetProfessionXP", ("Holz", 400.0))      # Stufe 3: Jagdbogen (2) und Langbogen (3) frei
+    prof(pawn).call_method("SetProfessionXP", ("Holz", 400.0))      # Stufe 3: Hartholzbogen (2) frei
     for it, n in (("Component_Wood", 8), ("Ash_PlantString", 3)):    # keine Sehnen
         give(pawn, it, n)
     w = water(pawn)

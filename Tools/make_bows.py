@@ -1,10 +1,10 @@
 # Bogen-Notizen S7even (Kandidaten-Karte 11.10.): Sketchfab-Bögen (CC-BY, Vendor/Sketchfab) zu je EINEM Modell zusammenführen.
 # Ausrichtung wie der Quixel-Bogen (liegt auf X, Griff bei +Y mit Außenkante bei +12 cm, Sehne bei -Y, Mitte in X/Z im Ursprung), Größe eingebacken.
 #   Jagdbogen (Cool Bow, Incg5764)      -> /Game/Ash/Items/HunterBow/SM_AshHunterBow   alle 3 Teile, 0,35 = 150 cm
-#   Langbogen (Primal hunter, minghau)  -> /Game/Ash/Items/Longbow/SM_AshLongbow       Bow_stick, um 7,4° gerade gedreht, 1,2 = 181 cm
+#   (Langbogen aus Primal hunter 19.10. gelöscht – Leiter Wood 0 / Hunter 1 / Legend 3)
 #   Legendär  (Bow & Arrow, Froggreen)  -> /Game/Ash/Items/LegendBow/SM_AshLegendBow   ohne Pfeil (Cylinder003 + Kerbe Line021), -95°, 1,5 = 152 cm
 # Teile werden kurz im Ursprung der offenen Karte gespawnt und zusammengeführt (Karte wird nicht gespeichert). Wiederholbar.
-# Aufruf (Ash-Editor offen, kein Play): ue_remote.py "G:/Game/Tools/make_bows.py [HunterBow|Longbow|LegendBow …]" --timeout 300
+# Aufruf (Ash-Editor offen, kein Play): ue_remote.py "G:/Game/Tools/make_bows.py [HunterBow|LegendBow …]" --timeout 300
 import sys
 import unreal
 
@@ -17,7 +17,6 @@ sme = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 SF = "/Game/Vendor/Sketchfab"
 BOWS = {
     "HunterBow": ([f"{SF}/cool_bow/cool_bow/StaticMeshes/{n}" for n in ("Object_4", "Object_6", "Object_8")], 0.0, 0.35),
-    "Longbow": ([f"{SF}/primal_hunter/Bow_stick"], 7.4, 1.2),
     "LegendBow": ([f"{SF}/bow_arrow/{n}" for n in ("Line017", "Line018", "Object001")], -95.0, 1.5),
 }
 def merge(name, parts, yaw, scale, shift):

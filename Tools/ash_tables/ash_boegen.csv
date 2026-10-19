@@ -1,5 +1,4 @@
 row,spannzeit,kraft,pfeil_tempo,note
 Weapon_Bow,1.0,1.0,12000,Holzbogen (Quixel); Schaden kommt aus EquipmentAttributes Damage 25
 Ash_Bow_Hunter,1.0,1.0,12000,Jagdbogen
-Ash_Bow_Long,1.0,1.0,12000,Langbogen (Damage 34)
 Ash_Bow_Legend,1.0,1.0,12000,legendärer Bogen

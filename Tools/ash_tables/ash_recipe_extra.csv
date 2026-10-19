@@ -13,7 +13,6 @@ Ash_Recipe_CopperPickaxe,g14,Anvil
 Ash_Recipe_CopperKnife,g14,Anvil
 Ash_Recipe_Anvil,g13,Workbench
 Ash_Recipe_HunterBow,g07,Character/Workbench
-Ash_Recipe_Longbow,g07,Character/Workbench
 Ash_Recipe_HandleWood,g19,Character/Workbench
 Ash_Recipe_HandleOak,g19,Character/Workbench
 Ash_Recipe_HandleAsh,g19,Character/Workbench
@@ -41,7 +40,6 @@ Ash_Recipe_Bellows,g13,Character/Workbench
 Ash_Recipe_Forge,g13,Character/Workbench
 Ash_Recipe_Grindstone,g13,Character/Workbench
 Ash_Recipe_HunterBow_Pflanzenschnur,g07,Character/Workbench
-Ash_Recipe_Longbow_Pflanzenschnur,g07,Character/Workbench
 Ash_Recipe_Linen_Flax,g03,Workbench
 Ash_Recipe_PlantString,g03,Workbench
 Ash_Recipe_PlantString_Flax,g03,Workbench

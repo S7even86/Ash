@@ -1427,7 +1427,7 @@ if PART == "halterung_pruefen":
     art = dict(zip(cdo.get_editor_property("ArtNamen"), cdo.get_editor_property("ArtWerte")))
     # Werkzeuge (Plan 2026-10-15-werkzeuge, S7even 15.10.): nie an der Halterung -> keine Art (None)
     for k, v in (("BP_AshSword_C", 1), ("BP_AshWoodenSpear_C", 2), ("BP_AshTorch_C", 3), ("BP_AshBow_C", 4), ("BP_AshStoneHatchet_C", 3),
-                 ("BP_AshLongbow_C", 4), ("BP_AshHunterBow_C", 4), ("BP_AshSteelHoe_C", None), ("BP_AshIronKnife_C", None),
+                 ("BP_AshHunterBow_C", 4), ("BP_AshSteelHoe_C", None), ("BP_AshIronKnife_C", None),
                  ("BP_AshSharpStone_C", None), ("BP_AshSteelPickaxe_C", 3), ("BP_AshCopperHatchet_C", 3), ("BP_AshMallet_C", None), ("BP_AshBattleAxe_C", 2)):
         if art.get(k) != v:
             fail(f"Art {k} = {art.get(k)} statt {v}")
@@ -2109,7 +2109,7 @@ if PART == "bogen_wurzel":
     print(TAG, "bogen_wurzel Root Lock gesetzt", n, "Tempo", out)
 
 
-BOEGEN = ("Bow", "HunterBow", "Longbow", "LegendBow")
+BOEGEN = ("Bow", "HunterBow", "LegendBow")
 if PART == "bogen_ruecken":
     # „greift falsch“ (S7even 13.10.): Bogen-Rücken-Sockel so legen, dass der Bogen am Rücken genau dort hängt, wo er im Griff-Moment
     # der Ziehanimation (Bow_St_TakeUp, Griff = ZiehGriff[8]) in der linken Hand ist -> Hand greift ihn, kein Sprung beim Wechsel.

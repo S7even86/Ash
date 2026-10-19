@@ -18,7 +18,7 @@ TISCHE = [   # (Name, Mitte, Gruppen)
         ("Hämmer", ["Tool_Mallet", "Tool_CopperHammer", "Tool_IronHammer", "Tool_SteelHammer"]),
         ("Fackel (nie am Körper)", ["Weapon_Torch"])]),
     ("Rücken", unreal.Vector(1000, 2700, 0), [
-        ("Bögen", ["Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Long", "Ash_Bow_Legend"]),
+        ("Bögen", ["Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Legend"]),
         ("Speer", ["Weapon_WoodenSpear"]),
         ("Kampfaxt", ["Weapon_Metal_Axe"]),
         ("Schaufeln", ["Tool_StoneShovel", "Tool_Shovel", "Tool_SteelShovel"]),

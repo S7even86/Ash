@@ -1523,7 +1523,7 @@ if PART == "tempo_diag":
             [(11.2, zug(None)), (11.4, lambda: pawn().crouch(False)), (11.8, zug(90))] + [(12.1 + i * 0.2, tempo_spur("geduckt seitwärts")) for i in range(5)] +             [(13.2, zug(None)), (13.3, lambda: pawn().un_crouch(False)), (13.6, None)]
 
 
-BOGEN_REIHEN = ["Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Long", "Ash_Bow_Legend"]
+BOGEN_REIHEN = ["Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Legend"]   # Langbogen 19.10. gelöscht
 
 
 def bogen_sk():
@@ -2707,12 +2707,12 @@ if PART == "sparrow_bild":
 
 if PART == "sehne_hand":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.4, lambda: kamera_gier(0.0)())]
-    for i, b in enumerate(("Weapon_Bow", "Ash_Bow_Hunter", "Ash_Bow_Long", "Ash_Bow_Legend")):
+    for i, b in enumerate(BOGEN_REIHEN):
         t = 6.5 + 7.0 * i
         STEPS += [(t, equip(b)), (t + 2.8, rechts(False)), (t + 3.9, sh_zielen(b)), (t + 4.0, links(False))] + \
                  [(t + 4.1 + k * 0.1, sh_ziehen(b)) for k in range(9)] + \
                  [(t + 5.05, sh_ziehen_soll(b)), (t + 5.6, sh_gespannt(b)), (t + 5.8, rechts(True)), (t + 5.9, links(True))]
-    STEPS += [(6.5 + 7.0 * 4, None)]
+    STEPS += [(6.5 + 7.0 * len(BOGEN_REIHEN), None)]
 
 
 if PART == "wegstecken_haltung":
@@ -3291,7 +3291,7 @@ if PART == "drall_bild":
         t += 0.7
     STEPS += [(t, links(True)), (t + 0.4, rechts(True)), (t + 0.8, None)]
 
-# S7even 18.10.: Hand-Sockel AshGrip_Bow_<Hunter|Wood|Long|Legend> je Bogen (Tools/bogen_griff.py je_bogen) – hängt der Bogen an seinem
+# S7even 18.10.: Hand-Sockel AshGrip_Bow_<Hunter|Wood|Legend> je Bogen (Tools/bogen_griff.py je_bogen) – hängt der Bogen an seinem
 # Sockel, sitzt der Nullpunkt des Bogen-Modells im Sockel (Versatz steckt im Sockel), und wirkt ein verschobener Sockel sofort im Spiel?
 def griff_pruefen(label):
     def fn():
@@ -3476,7 +3476,7 @@ if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
 # S7even 18.10. abends: „Sehne weicht von Bogen zu Bogen ab“ – alle vier Skelett-Bögen gleichzeitig an ihren Hand-Sockeln in der vollen
 # Spannhaltung (wie im Animationsfenster, Maßstab 1): Sehne–Finger, Biegung, Zugweg je Bogen (gegen ZugLaenge), Finger seitlich der Zuglinie
 SVA = (("Hunter", "/Game/Ash/Items/HunterBow/SK_AshBow_Hunter"), ("Wood", "/Game/Ash/Items/SK_AshBow_Wood"),
-       ("Long", "/Game/Ash/Items/Longbow/SK_AshBow_Long"), ("Legend", "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"))
+       ("Legend", "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"))
 
 
 def sva_koerper():
@@ -3857,6 +3857,19 @@ def pfeil_mass(label):
         if ueber_hand < 5:
             err(f"{label}: Pfeilspitze nur {ueber_hand:+.0f} cm vor hand_l (soll >= 5)")
         # 19.10. abends: Achse durch den Auflage-Sockel AshArrowRest_L (Zeigefinger der Bogenhand), Kerbe auf dem Sehnen-Punkt
+        # 19.10. abends (S7even: „bei Legend und Hartholz passt die Pfeilspitze nicht“): Pfeilachse gegen die Längsachse des Bogens (griff -> spitze_o),
+        # engster Abstand und seine Lage im Griff-Raum des Bogens (x/y/z des Knochens griff) – Vergleich Wood (passt) gegen Hunter/Legend
+        if sk:
+            g, so, su = sk.get_socket_location("griff"), sk.get_socket_location("spitze_o"), sk.get_socket_location("spitze_u")
+            bd = (so - su).normal()
+            w0 = kerbe - g; aa = achse.dot(achse); bb = bd.dot(bd); ab = achse.dot(bd); ad = achse.dot(w0); bdd = bd.dot(w0)
+            den = aa * bb - ab * ab
+            tp = (ab * bdd - bb * ad) / den if abs(den) > 1e-6 else 0.0
+            tb = (aa * bdd - ab * ad) / den if abs(den) > 1e-6 else 0.0
+            pa, pb = kerbe + achse * tp, g + bd * tb
+            rel = unreal.MathLibrary.inverse_transform_direction(sk.get_socket_transform("griff", unreal.RelativeTransformSpace.RTS_WORLD), pa - pb)
+            print(f"{TAG} Pfeil {label}: Achse kreuzt die Bogen-Längsachse {(pa - pb).length():.1f} cm daneben (Griff-Raum x {rel.x:+.1f} y {rel.y:+.1f} z {rel.z:+.1f}), "
+                  f"{tb:+.1f} cm über dem Knochen griff, Winkel Achse/Bogen {math.degrees(math.acos(min(1.0, abs(ab)))):.0f}°")
         if m.does_socket_exist("AshArrowRest_L"):
             auf = m.get_socket_location("AshArrowRest_L")
             ab = (auf - (kerbe + achse * (auf - kerbe).dot(achse))).length()
@@ -3888,10 +3901,12 @@ def zuck_auswerten():
             print(f"{TAG} Zucken: Tempo-Spitze {sp:.0f} cm/s, danach Ruhe und erneut >{0.5 * sp:.0f} cm/s bei t={out[i + tief + next(k for k, x in enumerate(rest[tief:]) if x > 0.5 * sp)][0]} s")
 
 
-if PART == "pfeil_mass":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (8.3, zustand_ist("bereit", 1)),
+if PART == "pfeil_mass":   # 19.10. abends: Bogen wählbar, z. B. „pfeil_mass Ash_Bow_Legend“ (S7even: Pfeilspitze bei Legend/Hartholz passt nicht)
+    PM_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Weapon_Bow")
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(PM_BOGEN)), (8.3, zustand_ist("bereit", 1)),
              (8.5, rechts(False))] + [(8.5 + i / 60.0, zuck_probe) for i in range(1, 75)] + [(9.8, zuck_auswerten), (9.9, pfeil_mass("zielend")),
-             (10.0, links(False)), (11.3, pfeil_mass("gespannt")), (12.6, pfeil_mass("gespannt spät")), (12.7, links(True)), (13.2, rechts(True)), (13.6, None)]
+             (9.91, bild(f"Pfeil_{PM_BOGEN}_zielend_hinten")), (9.92, seitenkamera), (9.96, bild(f"Pfeil_{PM_BOGEN}_zielend")),
+             (10.0, links(False)), (11.3, pfeil_mass("gespannt")), (11.35, bild(f"Pfeil_{PM_BOGEN}_gespannt")), (12.6, pfeil_mass("gespannt spät")), (12.7, links(True)), (13.2, rechts(True)), (13.6, None)]
 
 
 # S7even 19.10. abends (Bild): „Finger nicht an der Sehne und am Pfeilende“ – AshString_R liegt fest an hand_r, die Finger krümmen sich in der

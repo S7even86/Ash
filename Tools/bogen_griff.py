@@ -4,12 +4,12 @@ Skelett“; danach: „in der Animations-Übersicht am Skelett ausrichten“).
   Bogen-Modells sitzt genau im Sockel, die Bogen-BPs haben keinen Versatz mehr (AshMesh/AshBogenSK auf 0, nur der Maßstab bleibt).
   Darum zeigt „Add Preview Asset“ am Sockel im Animations-Editor genau das, was das Spiel zeigt – dort am Skelett ausrichten.
 - Alle Bogen-Zeilen in DT_UsableItems hängen den Bogen an AshGriff_Bogen (vorher direkt am Knochen hand_l).
-- Jagd-, Lang- und legendärer Bogen haben dieselbe Lage zum Nullpunkt; der Grundbogen ist im BP auf 0,8 verkleinert (Vorschau zeigt
+- Hartholz- (Hunter) und legendärer Bogen haben dieselbe Lage zum Nullpunkt; der Grundbogen ist im BP auf 0,8 verkleinert (Vorschau zeigt
   ihn in voller Größe). Braucht ein Bogen später einen eigenen Griff: Nullpunkt seines Modells auf den Griff legen.
 Aufruf (kein Play): ue_remote.py "G:/Game/Tools/bogen_griff.py <verlegen|ruecken|liste>"
   sehne     Finger-Sockel AshSehne_R, Ruhelage SehneRuhe an den Skelett-Bögen, Zuglänge, Biege-Logik als Nachbearbeitung (--neu: Finger-Sockel neu messen, --zug=<cm>: Zuglänge eintragen)
   wechsel   Marken „Bogen_Ruecken_aus_Hand_an“ / „Bogen_Hand_aus_Ruecken_an“ in Equip_Quick/Unequip_Quick; nach dem Verschieben: Zeiten → AC_AshHolster ZiehGriff
-  je_bogen  je Bogen eigener Hand-Sockel AshGrip_Bow_<Hunter|Wood|Long|Legend> + Rücken-Sockel AshHalter_Ruecken_Bow_<…>, Tabelle + Halterung (18.10. abends)
+  je_bogen  je Bogen eigener Hand-Sockel AshGrip_Bow_<Hunter|Wood|Legend> + Rücken-Sockel AshHalter_Ruecken_Bow_<…>, Tabelle + Halterung (18.10. abends)
   zugweg    Sockel StringFull je Skelett-Bogen (Zugweg je Bogen, Werte aus check_bogen.py sehne_alle): zugweg Hunter=70.9 Wood=72.9 …
   englisch  einmalig: deutsche Sockel-Namen vom 18.10. auf englisch (AshGriff_Bogen_* -> AshGrip_Bow_*, AshSehne_R -> AshString_R, SehneRuhe -> StringRest)
   ruecken   (alt) ein Rücken-Sockel AshHalter_Ruecken_Bogen für alle Bögen (Lage wie bisher), die vier Einzel-Sockel weg
@@ -29,8 +29,7 @@ eal = unreal.EditorAssetLibrary
 MM = unreal.MathLibrary
 BODY = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"
 HAND, KNOCHEN = "AshGrip_Bow", "hand_l"   # 18.10. abends englisch (S7even: „Sockel nur englisch“); je Bogen AshGrip_Bow_<Kürzel>
-BOEGEN = ("/Game/Ash/Items/HunterBow/BP_AshHunterBow", "/Game/Ash/Items/BP_AshBow", "/Game/Ash/Items/Longbow/BP_AshLongbow",
-          "/Game/Ash/Items/LegendBow/BP_AshLegendBow")
+BOEGEN = ("/Game/Ash/Items/HunterBow/BP_AshHunterBow", "/Game/Ash/Items/BP_AshBow", "/Game/Ash/Items/LegendBow/BP_AshLegendBow")   # Langbogen 19.10. gelöscht
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 skm = unreal.load_asset(BODY)
@@ -123,7 +122,7 @@ if PART == "verlegen":
 # Rücken: ein Sockel AshHalter_Ruecken_Bogen für alle Bögen statt AshHalter_Ruecken_<Bogen> (S7even 18.10.). Die Halterung sucht
 # AshHalter_Ruecken_ + LageName -> die vier Bogen-Modelle heißen dort „Bogen“; der Maßstab (Grundbogen 0,8) kommt aus LageXF
 # (add_holster.mjs TeilZeigen), nicht mehr aus dem Sockel
-RUECKEN, RUECKEN_ALT = "AshHalter_Ruecken_Bogen", ("HunterBow", "Bow", "Longbow", "LegendBow")
+RUECKEN, RUECKEN_ALT = "AshHalter_Ruecken_Bogen", ("HunterBow", "Bow", "LegendBow")
 if PART == "ruecken":
     hb = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")
     hcdo = unreal.get_default_object(hb.generated_class())
@@ -164,7 +163,7 @@ if PART == "ruecken":
 # wie ich ihn gesetzt habe“) – ersetzt die gemeinsamen Sockel AshGriff_Bogen / AshHalter_Ruecken_Bogen. Jeder Bogen lässt sich im Animations-
 # Editor unabhängig einstellen (Vorschau = Spiel). Der Finger-Sockel AshSehne_R bleibt einer für alle (die Finger greifen jede Sehne gleich).
 # Kürzel: (Klasse in DT_UsableItems, Rücken-Modell in AC_AshHolster LageMesh)
-JE_BOGEN = {"Hunter": ("BP_AshHunterBow", "SM_AshHunterBow"), "Long": ("BP_AshLongbow", "SM_AshLongbow"),
+JE_BOGEN = {"Hunter": ("BP_AshHunterBow", "SM_AshHunterBow"),   # Langbogen 19.10. abends gelöscht (S7even: Leiter Wood 0 / Hunter 1 / Legend 3)
             "Legend": ("BP_AshLegendBow", "SM_AshLegendBow"), "Wood": ("BP_AshBow.", "SM_xiwkeab_tier_1")}
 # Startlagen 18.10.: Jagd-, Grund- und legendärer Bogen = Stand Commit 90a4d2ad1 (A1/A2 „passt“), Langbogen = Lage, die S7even am gemeinsamen
 # Sockel mit dem Langbogen eingestellt hat (beim Umbau noch im Speicher); Finger-Sockel zurück auf den Stand, mit dem A1 passte
@@ -225,9 +224,8 @@ if PART == "je_bogen":
 
 # Englische Namen (S7even 18.10. abends: „außerdem hast du die Sockel wieder deutsch benannt. ich sagte dir Sockel nur englisch“) – einmalig
 # umbenennen: Körper, Skelett-Bögen, DT_UsableItems, AC_AshHolster LageName. Die Halterung legt den Präfix AshHalter_Ruecken_ fest.
-UMBENENNEN = {"AshGriff_Bogen_Jagd": "AshGrip_Bow_Hunter", "AshGriff_Bogen_Holz": "AshGrip_Bow_Wood", "AshGriff_Bogen_Lang": "AshGrip_Bow_Long",
-              "AshGriff_Bogen_Legende": "AshGrip_Bow_Legend", "AshHalter_Ruecken_Bogen_Jagd": "AshHalter_Ruecken_Bow_Hunter",
-              "AshHalter_Ruecken_Bogen_Holz": "AshHalter_Ruecken_Bow_Wood", "AshHalter_Ruecken_Bogen_Lang": "AshHalter_Ruecken_Bow_Long",
+UMBENENNEN = {"AshGriff_Bogen_Jagd": "AshGrip_Bow_Hunter", "AshGriff_Bogen_Holz": "AshGrip_Bow_Wood",               "AshGriff_Bogen_Legende": "AshGrip_Bow_Legend", "AshHalter_Ruecken_Bogen_Jagd": "AshHalter_Ruecken_Bow_Hunter",
+              "AshHalter_Ruecken_Bogen_Holz": "AshHalter_Ruecken_Bow_Wood",
               "AshHalter_Ruecken_Bogen_Legende": "AshHalter_Ruecken_Bow_Legend", "AshSehne_R": "AshString_R"}
 if PART == "englisch":
     um = [(a, n) for a, n in UMBENENNEN.items() if skm.find_socket(a) and not skm.find_socket(n)]
@@ -235,8 +233,7 @@ if PART == "englisch":
         skm.rename_socket(a, n)
     skm.modify()
     print(TAG, "englisch: Körper", um, eal.save_loaded_asset(skm, only_if_is_dirty=False))
-    for pfad in ("/Game/Ash/Items/HunterBow/SK_AshBow_Hunter", "/Game/Ash/Items/SK_AshBow_Wood", "/Game/Ash/Items/Longbow/SK_AshBow_Long",
-                 "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"):
+    for pfad in ("/Game/Ash/Items/HunterBow/SK_AshBow_Hunter", "/Game/Ash/Items/SK_AshBow_Wood", "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"):
         b = unreal.load_asset(pfad)
         if b.find_socket("SehneRuhe") and not b.find_socket("StringRest"):
             b.rename_socket("SehneRuhe", "StringRest")
@@ -257,7 +254,7 @@ if PART == "englisch":
         eal.save_loaded_asset(dt, only_if_is_dirty=False)
     hb = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")
     hcdo = unreal.get_default_object(hb.generated_class())
-    lage ={"Bogen_Jagd": "Bow_Hunter", "Bogen_Holz": "Bow_Wood", "Bogen_Lang": "Bow_Long", "Bogen_Legende": "Bow_Legend"}
+    lage ={"Bogen_Jagd": "Bow_Hunter", "Bogen_Holz": "Bow_Wood", "Bogen_Legende": "Bow_Legend"}
     ln = [lage.get(str(n), str(n)) for n in hcdo.get_editor_property("LageName")]
     hcdo.set_editor_property("LageName", ln)
     hb.modify()
@@ -269,8 +266,7 @@ if PART == "englisch":
 # - ABP_AshBogenBiegen: Sehne folgt AshSehne_R, Biegung = Zugweg / ZugLaenge (hier aus der vollen Spannhaltung gemessen); als
 #   Nachbearbeitung an den Skelett-Bögen, damit sie auch in der Animations-Vorschau läuft (Bogen per „Add Preview Asset“ am Sockel)
 SEHNE, SEHNE_RUHE = "AshString_R", "StringRest"   # 18.10. abends englisch (vorher AshSehne_R / SehneRuhe)
-SK_BOEGEN = ("/Game/Ash/Items/HunterBow/SK_AshBow_Hunter", "/Game/Ash/Items/SK_AshBow_Wood", "/Game/Ash/Items/Longbow/SK_AshBow_Long",
-             "/Game/Ash/Items/LegendBow/SK_AshBow_Legend")
+SK_BOEGEN = ("/Game/Ash/Items/HunterBow/SK_AshBow_Hunter", "/Game/Ash/Items/SK_AshBow_Wood", "/Game/Ash/Items/LegendBow/SK_AshBow_Legend")
 SPANN_ANIM, SPANN_VOLL = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer/Bow_InPlace_Aim_Pull_MH", 1.45
 BIEGEN = "/Game/Ash/Items/ABP_AshBogenBiegen"
 if PART == "sehne":
@@ -356,9 +352,9 @@ if PART == "wechsel":
 # Zugweg je Bogen (S7even 18.10. abends: „gib jedem Bogen seinen eigenen Zugweg“): Sockel StringFull am Skelett-Bogen = Lage der Sehne bei
 # voller Spannung, auf der Zuglinie (Griff -> StringRest) um den gemessenen Zugweg hinter StringRest. ABP_AshBogenBiegen liest den Abstand
 # StringRest -> StringFull. Zugwege live messen: check_bogen.py sehne_alle (volle Spannhaltung, Maßstab 1 wie im Animationsfenster).
-# Aufruf: bogen_griff.py zugweg Hunter=70.9 Wood=72.9 Long=70.8 Legend=73.3
+# Aufruf: bogen_griff.py zugweg Hunter=70.9 Wood=72.9 Legend=73.3
 SK_KURZ = {"Hunter": "/Game/Ash/Items/HunterBow/SK_AshBow_Hunter", "Wood": "/Game/Ash/Items/SK_AshBow_Wood",
-           "Long": "/Game/Ash/Items/Longbow/SK_AshBow_Long", "Legend": "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"}
+           "Legend": "/Game/Ash/Items/LegendBow/SK_AshBow_Legend"}
 if PART == "zugweg":
     werte = {a.split("=")[0]: float(a.split("=")[1]) for a in sys.argv[1:] if "=" in a and a.split("=")[0] in SK_KURZ}
     mod = unreal.SkeletonModifier()
@@ -424,4 +420,4 @@ if PART == "speichern_koerper":
     b = unreal.load_asset(BODY)
     b.modify()
     print(TAG, "speichern_koerper:", eal.save_loaded_asset(b, only_if_is_dirty=False),
-          {k: [round(v, 1) for v in (lambda r: (r.roll, r.pitch, r.yaw))(b.find_socket(f"AshGrip_Bow_{k}").get_socket_local_transform().rotation.rotator())] for k in ("Hunter", "Wood", "Long", "Legend")})
+          {k: [round(v, 1) for v in (lambda r: (r.roll, r.pitch, r.yaw))(b.find_socket(f"AshGrip_Bow_{k}").get_socket_local_transform().rotation.rotator())] for k in ("Hunter", "Wood", "Legend")})
