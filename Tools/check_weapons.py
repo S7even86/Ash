@@ -58,8 +58,9 @@ def tabelle():
         if '("Ability"' in it[row]["Handles"]:
             err(f"{row}: hat eine Fähigkeit (Werfen) – Speer soll nur stechen")
     info = {r["Row"]: r for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_recipe_info.csv", encoding="utf-8"))}
+    # Weapon_Bow Start/Holz/1: Bogen-Leiter 19.10. abends (Holzbogen von Anfang an)
     want = {"Workbench_Sword": ("Beruf", "Schmieden", "3"), "Weapon_Metal_Axe": ("Beruf", "Schmieden", "4"),
-            "Weapon_Bow": ("Beruf", "Holz", "2"), "Character_WoodenSpear": ("Start", "Holz", "1"), "Ammo_Arrow": ("Start", "Holz", "1")}
+            "Weapon_Bow": ("Start", "Holz", "1"), "Character_WoodenSpear": ("Start", "Holz", "1"), "Ammo_Arrow": ("Start", "Holz", "1")}
     bp = table("DT_Blueprints")
     for rec, (u, p, lvl) in want.items():
         r = info.get(rec)
