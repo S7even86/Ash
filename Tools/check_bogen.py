@@ -1773,6 +1773,58 @@ if PART == "ziel_bild":   # S7even 18.10. nachts: Bild der Zielhaltung (Spielers
              (10.1, lambda: bild("Ziel_schraeg")()), (10.3, links(False)), (11.8, lambda: seitenkamera()), (12.1, lambda: bild("Ziel_gespannt_seitlich")()),
              (12.3, schraegkamera), (12.6, lambda: bild("Ziel_gespannt_schraeg")()), (12.8, links(True)), (13.0, rechts(True)), (13.3, None)]
 
+# Umrechner-Probe 19.10. (S7even: „am schlimmsten ist das Zielen und Spannen im Spiel“): der Umrechner ist nicht die Ursache
+# (docs/analysis/2026-10-19-umrechner-probe-arme.md) -> dieselbe Haltung im Spiel dreimal: alles an / ohne Sehnen-Griff (SehneHand 0) /
+# ohne Sehnen-Griff und ohne Ellbogen-Beugung (AshEllbogenRot + AshEllbogenGegenRot 0). Je Fassung: zielend seitlich, gespannt seitlich,
+# gespannt schräg; Messung Ellbogen l/r und Handabstand. Bilder Ash/Saved/BogenRig/Bild_Eingriff_<fassung>_<pose>.png
+EINGRIFFE = {"eingriffe_bild": "alles_an", "eingriffe_ohne_sehne": "ohne_sehne", "eingriffe_ohne_sehne_ellbogen": "ohne_sehne_ellbogen"}
+ABP_FIGUR = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur"
+
+
+def eingriff_vorbereiten():
+    # SehneHand und AshEllbogenRot sind an Instanzen nicht setzbar -> Standardwerte vor Play ändern, restore() stellt sie zurück
+    f = EINGRIFFE[PART]
+    if f != "alles_an":
+        st["sehne0"] = BOGEN_CDO.get_editor_property("SehneHand")
+        BOGEN_CDO.set_editor_property("SehneHand", 0.0)
+    if f == "ohne_sehne_ellbogen":
+        cdo = unreal.get_default_object(unreal.load_asset(ABP_FIGUR).generated_class())
+        st["ell0"] = tuple(cdo.get_editor_property(k) for k in ("AshEllbogenRot", "AshEllbogenGegenRot"))
+        for k in ("AshEllbogenRot", "AshEllbogenGegenRot"):
+            cdo.set_editor_property(k, unreal.Rotator(0.0, 0.0, 0.0))
+    return []
+
+
+def eingriff_setzen(fassung):
+    def fn():
+        print(f"{TAG} Eingriffe {fassung}: SehneHand {bogen().get_editor_property('SehneHand')}, EllbogenRot {anim().get_editor_property('AshEllbogenRot')}")
+    return fn
+
+
+def eingriff_mess(fassung, pose):
+    def fn():
+        import math
+        m = pawn().get_editor_property("mesh")
+        out = []
+        for sd in ("l", "r"):
+            o, u, h = (m.get_socket_location(f"{n}_{sd}") for n in ("upperarm", "lowerarm", "hand"))
+            a, b = (o - u).normal(), (h - u).normal()
+            out.append(round(math.degrees(math.acos(max(-1.0, min(1.0, a.dot(b))))), 0))
+        hand = (m.get_socket_location("hand_r") - m.get_socket_location("hand_l")).length()
+        print(f"{TAG} Eingriffe {fassung} {pose}: Ellbogen l/r {out[0]:.0f}/{out[1]:.0f}°, Hände {hand:.0f} cm, Zustand {zustand()}")
+    return fn
+
+
+if PART in EINGRIFFE:
+    f = EINGRIFFE[PART]
+    t = 8.0
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")),
+             (t, eingriff_setzen(f)), (t + 0.2, rechts(False)), (t + 1.0, kamera_halten), (t + 1.4, eingriff_mess(f, "zielen")),
+             (t + 1.5, lambda: bild(f"Eingriff_{f}_zielen")()), (t + 1.7, links(False)), (t + 3.1, lambda: seitenkamera()),
+             (t + 3.4, eingriff_mess(f, "gespannt")), (t + 3.5, lambda: bild(f"Eingriff_{f}_gespannt_seite")()), (t + 3.7, schraegkamera),
+             (t + 4.0, lambda: bild(f"Eingriff_{f}_gespannt_schraeg")()), (t + 4.2, links(True)), (t + 4.4, rechts(True)), (t + 5.0, None)]
+
+
 def kamera_gier(grad):
     def fn():
         pawn().get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=grad))
@@ -3469,6 +3521,8 @@ if PART in ("sehne_vorschau", "sehne_vorschau_ruhe"):
     PREPARE[PART] = sv_koerper
 if PART in ("sehne_alle", "zuglinie_ausrichten", "sehne_zug"):
     PREPARE[PART] = sva_koerper
+if PART in EINGRIFFE:
+    PREPARE[PART] = eingriff_vorbereiten
 if PART == "material":
     PREPARE["material"] = mat_waende
 if PART == "pfeile":
@@ -3641,6 +3695,12 @@ def restore():
         pfeil_cdo().set_editor_property("BreakChanceWorld", st.pop("bruch0"))
     if "zl0" in st:
         BOGEN_CDO.set_editor_property("ZeitlupeFaktor", st.pop("zl0"))
+    if "sehne0" in st:
+        BOGEN_CDO.set_editor_property("SehneHand", st.pop("sehne0"))
+    if "ell0" in st:
+        cdo = unreal.get_default_object(unreal.load_asset(ABP_FIGUR).generated_class())
+        for k, v in zip(("AshEllbogenRot", "AshEllbogenGegenRot"), st.pop("ell0")):
+            cdo.set_editor_property(k, v)
     if "streu0" in st:
         mn, mx = st.pop("streu0")
         pfeil_cdo().set_editor_property("MinDamageMultiplier", mn)

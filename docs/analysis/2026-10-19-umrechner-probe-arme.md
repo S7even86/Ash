@@ -47,7 +47,31 @@ geklärt sein, ob der MetaHuman-Umrechner die Ursache ist, denn jedes gekaufte P
 ## Fehler
 - Drei Anläufe für die Bilder (Play lief, falsche Eigenschaft, Kleidung fehlte). Vor dem nächsten Bild-Werkzeug die Python-Schnittstelle prüfen.
 
+## Nachtrag: Zielen und Spannen im Spiel (S7even: „am schlimmsten ist das Zielen und Spannen“)
+S7evens Befund am Bild: 1 linke Hand viel zu hoch, 2 Pfeil erscheint aus dem Nichts und dreht sich, 3 Sehne nicht an der Hand,
+4 ungespannt sieht der rechte Arm voll langgezogen aus. Prüfteile `check_bogen.py eingriffe_bild / eingriffe_ohne_sehne /
+eingriffe_ohne_sehne_ellbogen` (Bilder `Ash/Saved/BogenRig/Bild_Eingriff_*`), Werte im Spiel:
+
+| Fassung | zielen: Ellbogen l/r, Hände | gespannt: Ellbogen l/r, Hände |
+|---|---|---|
+| alles an (Sehnen-Griff + Ellbogen-Beugung) | 139/**180°**, **24 cm** | 150/61°, 75 cm |
+| ohne Sehnen-Griff | 139/42°, 78 cm | 150/40°, 89 cm |
+| ohne Sehnen-Griff und Ellbogen-Beugung | 156/42°, 85 cm | 170/40°, 95 cm |
+
+- **Ursache ist die Quelle:** Archer Animset Pro hat keine Zielhaltung ohne gezogene Sehne. Schon „zielen“ ist die Ankerhaltung (Zughand an
+  der Wange, 78 cm). Unser Sehnen-Griff zieht die Zughand deshalb bis an die ruhende Sehne am Bogen und streckt den Arm ganz durch
+  (Punkt 4, 180°/24 cm). Ohne Griff steht die Hand an der Wange, aber die Sehne bleibt in Ruhe (Punkt 3). Der Pfeil hängt an der Hand und
+  fährt beim Spannen mit ihr von Bogen zu Wange, dabei dreht er sich (Punkt 2); eine Nock-/Zieh-Bewegung gibt es im Paket nicht.
+- Die Ellbogen-Beugung macht gespannt 150° statt 170° am Bogenarm; sie ist nicht das Problem.
+- Punkt 1 (linke Hand zu hoch) war in den Prüfbildern (Kamera seitlich, Blick waagerecht) nicht zu sehen: Bogenhand auf Schulterhöhe.
+  Vermutlich Zielversatz (AshBogenPitch) bei leicht angehobener Kamera; offen, nachmessen (Bogen-Neigung gegen Kamera-Neigung).
+
+**Folgerung:** Zielen/Spannen braucht eine Vorlage mit eigenen Clips für Bereit (Pfeil eingelegt, Sehne ruht), Ziehen, Halten, Lösen.
+Mit Archer allein lässt sich das nur mit Laufzeit-Tricks nachstellen, und die erzeugen genau die Fehler 2–4. Kandidaten:
+Sparrow aus Vendor/ArcherySystem (schon da, Bilder `Bild_Sparrow_*` vom 19.10. früh), Bow Mocap Pack (schon da),
+Essential Bow and Arrow Animation Pack (Kauf, Fab 0a4e5d50). Die Bewegung bleibt Archer.
+
 ## Offen
-- Woher die Störungen im Spiel kommen: S7even soll die schlimmsten Stellen benennen (Clip, Moment), dann Spiel-Fassung gegen reine
-  Animation im Animationsfenster vergleichen (Laufzeit-Eingriffe aus/an).
+- S7even wählt die Zielen/Spannen-Vorlage (Sparrow, Mocap oder Essential Bow). Danach: Sehnen-Griff nur noch als Feinkorrektur (< 3 cm),
+  Pfeil erst beim Nocken sichtbar, Bogen-Neigung gegen Kamera prüfen (Punkt 1).
 - Bilder liegen nur in `Ash/Saved/UmrechnerProbe/` (nicht im Repo).
