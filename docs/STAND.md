@@ -100,7 +100,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 12. Animal Pack Ultra (wieder im Lager): sichten und den Wurzelweg testen, Lizenz vor Release klären.
 13. Crafting-Liste `reference/crafting-stationen-rezepte.md` ist veraltet → `python Tools/build_crafting_list.py "<Datum>"`.
 14. Pflanzen Schritt 4: eigene Symbole und Boden-Modelle für Beeren, Pilze, Harz, Kräuter, Flachs, Hanf und Pflanzenschnur (heute Platzhalter). → [Einbauplan](analysis/2026-10-17-pflanzen-rohstoffe-einbauplan.md) §4, §8
-15. Rezept-Werkzeug `Tools/build_recipe_info.py`: die 30 Bauteil-Rezepte (`Ash_Recipe_Build_*`) in die Quelle bringen; bis dahin das Werkzeug nicht laufen lassen. → [Abschluss Ressourcen](analysis/2026-10-17-ressourcen-chat-abschluss.md) „Offen“
+15. ~~Rezept-Werkzeug `Tools/build_recipe_info.py`: Bauteil-Rezepte in die Quelle~~ erledigt 17.10. (Commit d61fb4ab0), siehe „Fertig“.
 16. Gift-Zustand für Fliegenpilz (essen) und Giftpfeil – zusammen mit den Tränken. → [Abschluss Ressourcen](analysis/2026-10-17-ressourcen-chat-abschluss.md)
 
 ## Später / geparkt
@@ -136,6 +136,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 ## Fertig (kurz, neueste oben)
 
+- 17.10. Rezept-Werkzeug `Tools/build_recipe_info.py` repariert (Commit d61fb4ab0): die 30 Bauteil-Rezepte stehen in `Tools/ash_tables/ash_recipe_extra.csv`, ihre Werte über die Regel `BUILD`; das Werkzeug darf wieder laufen und erzeugt die committete `ash_recipe_info.csv`. Neu: `python Tools/build_recipe_info.py --pruefen` zeigt Unterschiede, ohne zu schreiben. Neue Rezepte nur in die Extra-Datei, nie direkt in die erzeugte Datei. `check_recipe_info`: 67 statt 98 alte Fehler (veraltete Tabellen-Exporte).
 - 19.10. Bogen-Sichtung im Lager: alle Bögen, Pfeile und Halter aus Lager, Ash/Vendor und Platten gesucht, Karte 10 mit 58 Modellen gebaut, GanzSe Free Weapons und UMSP-Köcher/Holzbogen ins Lager geholt, Liste mit Dreiecken/Texturen/Herkunft → [Sichtung](analysis/2026-10-19-sichtung-boegen-pfeile-halter.md)
 - 18.10. Bogen-Bewegung aus Archer Animset Pro (Aufgaben 1–5, Commits 617c8da0f, 6c2ea58db, f3c08feee, 8f760dc08, Korrektur nach Abschluss-Prüfung 04af8ff51; Morgen-Korrektur 2b18c82fd: Unterarm, Tempo wie ohne Bogen, Linksklick ohne Zielhaltung; Übergänge flüssig ef5f0a319 (frischer Prüfer, Reste im Bericht); Bogen-Schlag im Laufen nur Oberkörper (Beine laufen weiter); Bogen-Nahkampf ohne Zielhaltung zwischen den Schlägen (dritter Schlag getauscht); 21 Prüfungen grün; seitwärts-Rutschen über Mischraum ohne Raster behoben) → [Nachtbericht](analysis/2026-10-18-bogen-archer-nachtbericht.md)
 - 18.10. Emote-Menü von Q auf F1 (`DefaultInput.ini`), Q frei für die Mana-Sicht (S7even: „erstmal auf F1“); wirkt nach Editor-Neustart → Anleitung §47
