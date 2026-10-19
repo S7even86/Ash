@@ -1837,3 +1837,105 @@ if PART == "speichern":
             fail(f"{pfad}: {st}")
         out.append((pfad.split("/")[-1], st.split(".")[-1], eal.save_loaded_asset(bp, only_if_is_dirty=False)))
     print(TAG, "speichern", out)
+
+
+# ---- Essential Bow (19.10., Plan docs/superpowers/plans/2026-10-19-bogen-essential-zielen.md Aufgabe 1):
+# Zielen/Ziehen/Halten/Lösen/Nachladen Stil A (stehend + geduckt) und Stil C (Schnellschuss, stehend) + Zielversatz-Posen (nicht-additiv)
+# aus Animation/UE5 mit dem Manny-Umrechner RTG_AshManny_To_MH nach Bewegung/MH/EssentialBow/<Name>_MH. Kein Überschreiben.
+EB = "/Game/Vendor/EssentialBowAndArrow"
+EB_MANNY = f"{EB}/Demo/Mannequin/UE5_Mannequin/Meshes/SKM_Manny"
+EB_MH = "/Game/Ash/Characters/Animations/Bewegung/MH/EssentialBow"
+EB_RTG = "/Game/Ash/Characters/Animations/Bewegung/RTG_AshManny_To_MH"
+_RICHT = ("BLC", "BLD", "BLU", "BRC", "BRD", "BRU", "FC", "FD", "FU", "LC", "LD", "LU", "RC", "RD", "RU")
+
+
+def eb_liste():
+    d = f"{EB}/Animation/UE5/Sequence"
+    out = []
+    for stil, haltungen in (("A", ("", "Crouch_")), ("C", ("",))):
+        for h in haltungen:
+            out += [f"{d}/Draw/UE5_Aim_{h}{stil}_Begin_Seq", f"{d}/Draw/UE5_Aim_{h}{stil}_Loop_Seq", f"{d}/Draw/UE5_Draw_{h}{stil}_Begin_Seq",
+                    f"{d}/Draw/UE5_Draw_{h}{stil}_Loop_Seq", f"{d}/Draw/UE5_Release_{h}{stil}_Seq", f"{d}/Draw/UE5_Reload_{h}Back_Seq"]
+            out += [f"{d}/Aim_Offset/UE5_AimOffset_{k}_{h}{stil}_{r}_Seq" for k in ("Aim", "Draw") for r in _RICHT]
+        out.append(f"{d}/Idle/UE5_{stil}_Idle_Seq")
+    return sorted(set(out))
+
+
+if PART == "essential_umrechnen":
+    liste = eb_liste()
+    fehlt = [p for p in liste if not eal.does_asset_exist(p)]
+    if fehlt:
+        fail(f"im Paket nicht gefunden: {fehlt[:6]} ({len(fehlt)})")
+    neu = [p for p in liste if not eal.does_asset_exist(f"{EB_MH}/{p.split('/')[-1]}_MH")]
+    print(TAG, "essential_umrechnen: Liste", len(liste), "neu", len(neu))
+    if neu:
+        src_mesh, mh_mesh, rtg = unreal.load_asset(EB_MANNY), unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(EB_RTG)
+        if not (src_mesh and mh_mesh and rtg):
+            fail(f"Modell/Umrechner fehlt: {src_mesh}, {mh_mesh}, {rtg}")
+        for k in range(0, len(neu), 40):
+            data = [eal.find_asset_data(p) for p in neu[k:k + 40]]
+            res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, src_mesh, mh_mesh, rtg, "", "", "", "_MH", EB_MH, False, False, False)
+            unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+            unreal.SystemLibrary.collect_garbage()
+            print(TAG, "Häppchen", k // 40 + 1, len(res))
+    doppelt = [p for p in liste if eal.does_asset_exist(f"{EB_MH}/{p.split('/')[-1]}_MH1")]
+    if doppelt:
+        fail(f"Doppel-Kopien: {doppelt[:5]}")
+    da = sum(eal.does_asset_exist(f"{EB_MH}/{p.split('/')[-1]}_MH") for p in liste)
+    print(TAG, "essential_umrechnen fertig", da, "von", len(liste))
+
+
+if PART == "essential_pruefen":
+    # Quelle gegen MH-Kopie: Ellbogen l/r, Handabstand, Unterarm-Drall rechts (wie umrechner_probe.py), je Clip an fester Stelle
+    import math
+    MM = unreal.MathLibrary
+
+    def cs(seq, bone, t):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            xf = MM.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+        return xf.translation
+
+    def winkel(a, b, c):
+        u, v = a - b, c - b
+        return math.degrees(math.acos(max(-1.0, min(1.0, u.dot(v) / (u.length() * v.length())))))
+
+    def qm(a, b):
+        return (a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+                a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2])
+
+    def drall_r(seq, mesh, t):
+        mod = unreal.SkeletonModifier()
+        mod.set_skeletal_mesh(mesh)
+        r0 = mod.get_bone_transform("lowerarm_r", False).rotation
+        u = mod.get_bone_transform("hand_r", False).translation
+        u = u * (1.0 / u.length())
+        r = AL.get_bone_pose_for_time(seq, "lowerarm_r", t, False).rotation
+        d = qm((-r0.x, -r0.y, -r0.z, r0.w), (r.x, r.y, r.z, r.w))
+        w = math.degrees(2 * math.atan2(d[0] * u.x + d[1] * u.y + d[2] * u.z, d[3]))
+        return (w + 180) % 360 - 180
+
+    def mess(seq, mesh, anteil):
+        t = seq.get_play_length() * anteil
+        p = {b: cs(seq, b, t) for b in ("upperarm_r", "lowerarm_r", "hand_r", "upperarm_l", "lowerarm_l", "hand_l")}
+        ell = {s: winkel(p[f"upperarm_{s}"], p[f"lowerarm_{s}"], p[f"hand_{s}"]) for s in ("r", "l")}
+        return f"Ellbogen r/l {ell['r']:.0f}/{ell['l']:.0f}°, Hände {(p['hand_r'] - p['hand_l']).length():.0f} cm, Drall r {drall_r(seq, mesh, t):.0f}°"
+
+    src_mesh, mh_mesh = unreal.load_asset(EB_MANNY), unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    schlimm = []
+    for n, anteil in (("UE5_Aim_A_Loop_Seq", 0.5), ("UE5_Draw_A_Loop_Seq", 0.5), ("UE5_Release_A_Seq", 0.1), ("UE5_Reload_Back_Seq", 0.5),
+                      ("UE5_Aim_C_Loop_Seq", 0.5), ("UE5_Draw_C_Loop_Seq", 0.5), ("UE5_Aim_Crouch_A_Loop_Seq", 0.5), ("UE5_Draw_Crouch_A_Loop_Seq", 0.5)):
+        q = unreal.load_asset(next(p for p in eb_liste() if p.endswith("/" + n)))
+        m = unreal.load_asset(f"{EB_MH}/{n}_MH")
+        print(TAG, n, "Quelle:", mess(q, src_mesh, anteil))
+        print(TAG, n, "MH:    ", mess(m, mh_mesh, anteil) if m else "fehlt")
+    # Drall über alle Kopien: wo > 50° -> Kandidat für bogen_drall.py
+    for p in eb_liste():
+        m = unreal.load_asset(f"{EB_MH}/{p.split('/')[-1]}_MH")
+        if not m:
+            continue
+        nf = AL.get_num_frames(m)
+        w = max(abs(drall_r(m, mh_mesh, m.get_play_length() * f / max(nf, 1))) for f in range(0, nf + 1, max(1, nf // 10)))
+        if w > 50:
+            schlimm.append((p.split("/")[-1], round(w)))
+    print(TAG, "Drall > 50° in", len(schlimm), "Kopien:", schlimm[:12])
