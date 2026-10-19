@@ -2487,6 +2487,49 @@ if PART == "ess_ablauf":
 
 
 
+# Essential Aufgabe 5 (S7even 19.10. Punkt 1 „linke Hand viel zu hoch“): Bogen-Neigung (Zuglinie Sehne-Ruhelage -> Griff, Welt) gegen die
+# Kamera-Neigung bei -20/0/+20°, zielend und gespannt; Abweichung > 5° = Zielversatz-Spanne prüfen. Bilder Bild_Neigung_<grad>_<zustand>.png
+def kamera_neigung(grad):
+    def fn():
+        c = pawn().get_controller()
+        r = c.get_control_rotation()
+        c.set_control_rotation(unreal.Rotator(roll=0.0, pitch=float(grad), yaw=r.yaw))
+    return fn
+
+
+def neigung_mess(label, grad):
+    def fn():
+        import math
+        m, it, sk, pf = sh_bogen_teile()
+        if not sk:
+            err(f"Neigung {label}: kein Skelett-Bogen")
+            return
+        v = sk.get_world_location() - sk.get_socket_location("StringRest")   # Zuglinie nach vorn
+        neig = math.degrees(math.atan2(v.z, (v.x ** 2 + v.y ** 2) ** 0.5))
+        kam = pawn().get_controller().get_control_rotation().pitch
+        kam = kam - 360.0 if kam > 180.0 else kam
+        d = neig - kam
+        print(f"{TAG} Neigung {label}: Bogen {neig:.1f}°, Kamera {kam:.1f}°, Abweichung {d:+.1f}°, Zustand {zustand()}")
+        st.setdefault("neig", []).append((label, round(d, 1)))
+        if abs(d) > 5.0:
+            err(f"Neigung {label}: Bogen {neig:.1f}° gegen Kamera {kam:.1f}° ({d:+.1f}°)")
+    return fn
+
+
+if PART == "neigung":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 10)), (6.5, equip("Weapon_Bow")), (8.0, rechts(False))]
+    t = 8.6
+    for g in (-20, 0, 20):
+        STEPS += [(t, kamera_neigung(g)), (t + 0.8, neigung_mess(f"zielen {g:+d}", g)), (t + 0.85, lambda g=g: bild(f"Neigung_{g:+d}_zielen")())]
+        t += 1.2
+    STEPS += [(t, links(False))]
+    t += 1.3
+    for g in (-20, 0, 20):
+        STEPS += [(t, kamera_neigung(g)), (t + 0.8, neigung_mess(f"gespannt {g:+d}", g)), (t + 0.85, lambda g=g: bild(f"Neigung_{g:+d}_gespannt")())]
+        t += 1.2
+    STEPS += [(t, links(True)), (t + 0.2, rechts(True)), (t + 0.5, None)]
+
+
 if PART == "pfeil_lage":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (8.5, rechts(False)), (9.3, links(False)),
              (10.8, pfeil_lage), (11.0, links(True)), (11.4, rechts(True)), (11.8, None)]

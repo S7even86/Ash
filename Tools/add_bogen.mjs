@@ -1246,6 +1246,7 @@ if (STEPS.includes("biegen")) {
   await compile(AB, false);
 }
 
+const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
 if (STEPS.includes("abp")) {
   // Task 4: ABP_AshFigur – gesenkt Beine umschaltbar (AshBogenBeine 0 Bogen-Satz, 1 normale Bewegung AshHauptZustand, 2 Kampfhaltungs-
   // Beine BS_AshFaust_Kampf; zwei Bool-Weichen, „Blend Poses by int“ hat per Werkzeug nur 2 Eingänge), geduckt zielen mit AO_AshBogen_Cr,
@@ -1362,7 +1363,6 @@ if (STEPS.includes("abp")) {
     }
   }
   // 3) Werte jedes Bild (ersetzt bewegung_abp.mjs bogen_abp-Teil AshBogenUpdate; Aufruf aus dem EventGraph bleibt)
-  const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
   await writeFn(A, "AshBogenUpdate", [], `(fn AshBogenUpdate ()
   (bind js ${schicht})
   ; Sprung: S7even 17.10. voll aus dem Mocap-Paket (AC_AshBogen.BgSprung, Ganzkörper-Montage); Zielen/Sprint-Satz nur am Boden
@@ -1956,4 +1956,87 @@ if (STEPS.includes("schusskombo")) {
     "(bind ziehen (and (>= z 3) (<= z 4)))", "(bind ziehen (or (and (>= z 3) (<= z 4)) (== z 7)))"));
   await compile(BG, false);
   console.log("ASH-BG schusskombo: Linksklick ohne Zielen = Schuss-Kombo (Rollen 16..18), BgPfeilAbschuss als Kern, Melee-Versatz des Bogens");
+}
+
+
+// ---- Essential Aufgabe 5 (19.10.): Zielversatz am Graph-Ende. Die Zielhaltungen sind jetzt Montagen im Kanal UpperBody; der Kanal liegt im Graphen
+// hinter dem alten Zielversatz und überschreibt ihn (Prüfung neigung: Bogen folgt der Kamera-Neigung um 0°). Darum: alte Additiv-Knoten auf
+// Alpha 0 (Getter AshAOAlt = 0), neuer ApplyMeshSpaceAdditive vor der Ausgabe mit Draw/Aim-Zielversatz (gespannt/zielend, stehend/geduckt), Alpha = AshZielAlpha.
+if (STEPS.includes("ao_ende")) {
+  const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  const graph = { refPath: `${A}:AnimGraph` };
+  await ensureVars(A, [["AshZielAlpha", "float"], ["AshAOAlt", "float"]]);
+  await compile(A, false);
+  const mk = async (type_id, x, y) => call("create_node", { graph, type_id, pos: { x, y } });
+  const verbinde = async (a, an, b, bn) => {
+    const ai = await info(a), bi = await info(b);
+    await call("connect_pins", { output_pin: pin(a, "out", an == null ? 0 : idx(ai.output_pins, [an])), input_pin: pin(b, "in", idx(bi.input_pins, [bn])) });
+  };
+  const getter = async (v, x, y) => mk(`Variables|Default|Get${v}`, x, y);
+  const genau = async (titel) => {
+    const out = [];
+    for (const n of await call("find_nodes", { graph, title: titel })) {
+      let t = "";
+      try { t = (await info(n)).type_id ?? ""; } catch { continue; }
+      if (t.includes(`'${titel}'`)) out.push(n);
+    }
+    return out;
+  };
+  if ((await call("find_nodes", { graph, title: "AshZielAlpha" })).length) console.log("ASH-BG ao_ende: schon da");
+  else {
+    // 1) alte Additiv-Knoten (hinter den Draw/Aim-Weichen) stilllegen: Alpha <- AshAOAlt (0)
+    for (const h of ["St", "Cr"]) {
+      const draw = (await genau(`AO_AshEssential_Draw_${h}`))[0];
+      // Draw-Spieler -> Weiche gespannt -> (Weiche geduckt) -> Additiv-Knoten mit Alpha-Pin: den Ausgängen folgen
+      let add = (await info(draw)).output_pins[0].connected_pins[0].node, ai = await info(add);
+      for (let k = 0; k < 4 && !ai.input_pins.some(p => p.name === "Alpha"); k++) { add = ai.output_pins[0].connected_pins[0].node; ai = await info(add); }
+      const k = idx(ai.input_pins, ["Alpha"]);
+      for (const c of ai.input_pins[k].connected_pins ?? []) await call("break_pins", { output_pin: c, input_pin: pin(add, "in", k) });
+      await verbinde(await getter("AshAOAlt", -2500, -3500 + (h === "Cr" ? 300 : 0)), null, add, "Alpha");
+      console.log(`ASH-BG ao_ende: alter Zielversatz ${h} stillgelegt (${ai.type_id})`);
+    }
+    // 2) neu vor der Ausgabe: Root <- ApplyMeshSpaceAdditive(Base = bisherige Kette, Additive = Weiche geduckt(Weiche gespannt(Draw/Aim)), Alpha = AshZielAlpha)
+    const root = (await call("find_nodes", { graph, title: "" })).find(n => /AnimGraphNode_Root/.test(n.refPath));
+    const quelle = (await info(root)).input_pins[0].connected_pins[0];
+    await call("break_pins", { output_pin: quelle, input_pin: pin(root, "in", 0) });
+    const add = await mk("Animation|Blends|ApplyMeshSpaceAdditive", 1300, 600);
+    await call("connect_pins", { output_pin: quelle, input_pin: pin(add, "in", idx((await info(add)).input_pins, ["Base"])) });
+    const wCr = await mk("Animation|Blends|BlendPosesbybool", 1000, 900);
+    for (const [h, y] of [["Cr", 1000], ["St", 1250]]) {
+      const w = await mk("Animation|Blends|BlendPosesbybool", 700, y);
+      const draw = await mk(`Animation|BlendSpaces|BlendspacePlayer'AO_AshEssential_Draw_${h}'`, 400, y - 60);
+      const aim = await mk(`Animation|BlendSpaces|BlendspacePlayer'AO_AshEssential_Aim_${h}'`, 400, y + 60);
+      for (const n of [draw, aim]) {
+        await verbinde(await getter("AshBogenYaw", 150, y - 60), null, n, "X");
+        await verbinde(await getter("AshBogenPitch", 150, y), null, n, "Y");
+      }
+      await verbinde(draw, null, w, "BlendPose_0");
+      await verbinde(aim, null, w, "BlendPose_1");
+      await verbinde(await getter("AshBogenGespannt", 450, y + 140), null, w, "bActiveValue");
+      await verbinde(w, null, wCr, h === "Cr" ? "BlendPose_0" : "BlendPose_1");
+    }
+    await verbinde(await getter("AshIsCrouching", 750, 1100), null, wCr, "bActiveValue");
+    await verbinde(wCr, null, add, "Additive");
+    await verbinde(await getter("AshZielAlpha", 1000, 760), null, add, "Alpha");
+    await call("connect_pins", { output_pin: pin(add, "out", 0), input_pin: pin(root, "in", 0) });
+    console.log("ASH-BG ao_ende: Zielversatz vor der Ausgabe eingebaut");
+  }
+  // 3) AshZielAlpha jedes Bild: AshBogenUpdate aus der Vorlage (Schritt abp) neu, plus eine Zeile (die gelesene DSL ist nicht rückschreibbar: Cast-Knoten)
+  await writeFn(A, "AshBogenUpdate", [], `(fn AshBogenUpdate ()
+  (bind js ${schicht})
+  ; Sprung: S7even 17.10. voll aus dem Mocap-Paket (AC_AshBogen.BgSprung, Ganzkörper-Montage); Zielen/Sprint-Satz nur am Boden
+  (bind luft (Variables|Default|GetIsInAir))
+  (Variables|Default|SetAshBogen (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 4))
+  (Variables|Default|SetAshBogenZiel (and (Class|ABPAshJessSchicht|GetShouldAiming :self js) (not luft)))
+  ; Bogen-Kapitel Task 4: geduckt sprinten spielt nicht das stehende Bow_Sprint
+  (Variables|Default|SetAshBogenSprint (and (and (Class|ABPAshJessSchicht|GetIsSprinting :self js) (not (Variables|Default|GetAshIsCrouching))) (not luft)))
+  (bind d (Math|Rotator|Delta(Rotator) (Pawn|GetBaseAimRotation :self (Animation|TryGetPawnOwner)) (Transformation|GetActorRotation :self (Animation|TryGetPawnOwner))))
+  (bind (rr pp yy) (Math|Rotator|BreakRotator d))
+  (Variables|Default|SetAshBogenPitch (Math|Float|ClampAngle pp -90.0 90.0))
+  (Variables|Default|SetAshBogenYaw (Math|Float|ClampAngle yy -90.0 90.0))
+  ; Ellbogen-Beugung nur beim Zielen/Spannen, weich ein und aus (Teil 4)
+  (Variables|Default|SetAshEllbogenAlpha (Math|Interpolation|FInterpTo (Variables|Default|GetAshEllbogenAlpha) (select (Variables|Default|GetAshBogenZiel) 1.0 0.0) (Utilities|Time|GetWorldDeltaSeconds) 8.0))
+  ; Aufgabe 5: Zielversatz am Graph-Ende nur beim Zielen/Spannen (AshBogenZiel) oder gespannt (Schuss-Kombo ohne Zielen: kein Versatz)
+  (Variables|Default|SetAshZielAlpha (Math|Interpolation|FInterpTo (Variables|Default|GetAshZielAlpha) (select (or (Variables|Default|GetAshBogenZiel) (Variables|Default|GetAshBogenGespannt)) 1.0 0.0) (Utilities|Time|GetWorldDeltaSeconds) 10.0)))`);
+  await compile(A, false);
 }
