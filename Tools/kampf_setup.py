@@ -130,6 +130,9 @@ ZIEL_ENDE = {}   # Essential: Ausblenden 0,4 s vor dem Clip-Ende (ziel_ende), di
 def ziel_ende(rolle):
     return ZIEL_ENDE.get(rolle) or unreal.load_asset(mh(A[rolle])).get_play_length() - 0.4
 AUSBLEND_VOR = 0.2
+# S7even 20.10.: „bei Anim 1 im Gehen dreht sich nur der Oberkörper“ – die Oberkörper-Fassung im Lauf nimmt für B1 den ruhigen Clip von B3
+# (Attack_04, Brust 31° gegen Becken) statt Attack_05 (112°); im Stand bleibt B1 Attack_05
+OBEN_ERSATZ = {"B1": "B3"}
 BOGEN_EIN = 0.2   # Prüfer 18.10.: Bogen-Schläge mit 0,1 s Einblenden – Hand 12–14 cm in einem Bild (Teil einstieg setzt es für B1..B5)
 
 if PART == "pruefen":
@@ -450,7 +453,7 @@ if PART == "einstieg":
         cdo.set_editor_property(n, v)
     oben = list(cdo.get_editor_property("ZeilenOben"))
     for rolle in OBEN_BOGEN:
-        oben[ROLLEN.index(rolle)] = unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_{rolle}_Oben")
+        oben[ROLLEN.index(rolle)] = unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_{OBEN_ERSATZ.get(rolle, rolle)}_Oben")
     cdo.set_editor_property("ZeilenOben", oben)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
