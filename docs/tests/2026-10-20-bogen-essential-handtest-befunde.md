@@ -38,3 +38,10 @@ Nicht OK, als Befunde 3–9 unten.
 - S7even nach dem Test: „1 und 3 tauschen“ → B1 = Attack_05, B3 = Attack_04 (Kette 05, 02, 04, 07, 09). Prüfungen schlag, schlag_lauf, ess_ablauf grün.
 - S7even: „bei Anim 1 im Gehen dreht sich nur der Oberkörper, realistisch nicht möglich“ → Oberkörper-Fassung im Lauf für B1 = Attack_04 (31°), Stand bleibt Attack_05 (`OBEN_ERSATZ`). B2/B4/B5 im Gehen weiter stark, Kandidaten Attack_17/15.
 - S7even: „jetzt buggen 4 und 5 im Laufen“ → Attack_07 und der Salto taugen nicht als Oberkörper-Fassung; im Lauf spielen B4/B5 jetzt die Ganzkörper-Zeile (hält den Lauf kurz an, wie im Paket). schlag, schlag_lauf grün.
+
+## 21.10. 00:00–01:00: „Bögen sitzen nicht richtig in der linken Hand“ (Abbruch durch S7even)
+
+- Erst Suche nach einer Änderung von heute: Zielhaltung, Weichen, CurrentWeapon, Koop – nichts (Messungen `ziel_pose`, `koop_ziel`, `kant`). Letzte Sockel-Änderung: 3e4c30b0e (19.10. 23:36, Zuglinien-Drehung der Bogen-Leiter-Sitzung, Roll 27–36°); S7evens eigene Lage davor nicht gespeichert.
+- Ich-Sicht gespannt (`ego_bild`): Holz rechts neben der Faust (7,3 cm), Hartholz 3,2, Legende 2,3 neben der Achse (`faust_mass`).
+- Gebaut: Sockel nur verschoben (`bogen_griff.py faust`), zuletzt auf die tiefe Faustmitte (0 cm Rest); Zugweg und `pfeil_seite` (2,5 / 3,0 / 7,0) nachgezogen. S7even: „beide noch nicht ganz in der Mitte, Holz zu weit vorne“ (zur ersten Fassung), die zweite Fassung nicht mehr beurteilt → „Stop, merke dir den Stand“.
+- Rückweg: `git revert` des Commits „Griff-Sockel auf die Faustmitte“, oder Sockel am PC selbst legen.

@@ -4517,10 +4517,145 @@ def zp_probe(label):
     return fn
 
 
+def kant_probe(label):
+    def fn():
+        import math
+        m, it, sk, pf = sh_bogen_teile()
+        if not sk:
+            return
+        o, u, g = (sk.get_socket_location(n) for n in ("spitze_o", "spitze_u", "griff"))
+        ax = (o - u); ax = ax / ax.length()
+        # Neigung der Bogen-Längsachse gegen die Senkrechte, und Richtung der Kippung relativ zur Figur (rechts/links, vorn/hinten)
+        p = pawn(); f = p.get_actor_forward_vector(); r = p.get_actor_right_vector()
+        kant = math.degrees(math.acos(max(-1.0, min(1.0, abs(ax.z)))))
+        print(f"{TAG} KANT {label}: Bogenachse {kant:.0f}° aus der Senkrechten (Spitze oben kippt {ax.dot(r) * (1 if ax.z >= 0 else -1):+.2f} nach rechts, {ax.dot(f) * (1 if ax.z >= 0 else -1):+.2f} nach vorn), Zustand {zustand()[0]}")
+    return fn
+
+
+if PART == "kant":
+    K_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Ash_Bow_Hunter")
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(K_BOGEN)), (10.0, kant_probe("gesenkt")), (10.1, rechts(False)), (11.6, kant_probe("zielend")),
+             (11.7, links(False)), (13.2, kant_probe("gespannt")), (13.3, links(True)), (13.8, rechts(True)), (14.2, None)]
+
+
+# S7even 20.10. spät (Nachtmodus): „die Bögen sitzen nicht richtig in der linken Hand – Ego-Perspektive, Foto je Bogen gespannt“
+def ego(an):
+    def fn():
+        cm = next((c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshCameraMode"), None)
+        if not cm:
+            err("Ego: kein AshCameraMode"); return
+        cm.call_method("SetFirstPerson", (an, False))
+    return fn
+
+
+def blick(pitch):
+    def fn():
+        pc = pawn().get_controller(); r = pc.get_control_rotation()
+        pc.set_control_rotation(unreal.Rotator(roll=0.0, pitch=pitch, yaw=r.yaw))
+    return fn
+
+
+if PART == "ego_bild":
+    EG_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Ash_Bow_Hunter")
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(EG_BOGEN)), (10.0, ego(True)), (10.3, rechts(False)), (11.5, links(False)),
+             (13.0, blick(0.0)), (13.2, bild(f"Ego_{EG_BOGEN}_gespannt")), (13.5, blick(-25.0)), (13.7, bild(f"Ego_{EG_BOGEN}_gespannt_unten")), (14.0, links(True)), (14.4, rechts(True)),
+             (15.2, bild(f"Ego_{EG_BOGEN}_gesenkt")), (15.4, ego(False)), (15.6, None)]
+
+
+# Faustmitte (Mittelglieder der vier Finger) gegen die Bogenachse: Versatz quer (im Sockel-Raum) und längs vom Griff-Sockel
+def faust_mass(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        if not sk:
+            err(f"{label}: kein Bogen"); return
+        fing = [m.get_socket_location(f"{f}_02_l") for f in ("index", "middle", "ring", "pinky")]
+        # Faustmitte tiefer: Mitte zwischen Grundgelenk (01) und Mittelglied (02) – der Griff sitzt am Handteller, nicht an den Fingerspitzen (S7even 21.10.: „zu weit vorne“)
+        fing = [(m.get_socket_location(f"{f}_01_l") + f2) / 2.0 for f, f2 in zip(("index", "middle", "ring", "pinky"), fing)]
+        fm = sum(fing[1:], fing[0]) / 4.0
+        o, u, g = (sk.get_socket_location(n) for n in ("spitze_o", "spitze_u", "griff"))
+        ax = (o - u); ax = ax / ax.length()
+        t = (fm - g).dot(ax)
+        quer = (fm - g) - ax * t
+        # in den Raum des Griff-Sockels am Körper (Bogen hängt daran mit Versatz 0)
+        rc = it.get_editor_property("root_component")
+        sock = rc.get_attach_socket_name()
+        q = m.get_socket_transform(str(sock), unreal.RelativeTransformSpace.RTS_WORLD).rotation
+        ql = unreal.MathLibrary.quat_unrotate_vector(q, quer)
+        p_ = pawn(); fw, rw = p_.get_actor_forward_vector(), p_.get_actor_right_vector()
+        print(f"{TAG} FAUST {label}: Faustmitte {quer.length():.1f} cm neben der Bogenachse (Achse liegt {-quer.dot(fw):+.1f} cm vor und {-quer.dot(rw):+.1f} cm rechts der Faustmitte), Versatz im Sockelraum {sock} ({ql.x:+.1f}, {ql.y:+.1f}, {ql.z:+.1f}), längs {t:+.1f} cm vom Griff-Sockel; Finger-Mittelglieder zur Achse {[round(((f - g) - ax * (f - g).dot(ax)).length(), 1) for f in fing]}")
+        st.setdefault("faust", {})[label] = (sock, (ql.x, ql.y, ql.z), t)
+    return fn
+
+
+if PART == "faust_mass":
+    FM_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Ash_Bow_Hunter")
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(FM_BOGEN)), (10.0, faust_mass("gesenkt")), (10.1, rechts(False)), (11.6, faust_mass("zielend")),
+             (11.7, links(False)), (13.2, faust_mass("gespannt")), (13.3, links(True)), (13.8, rechts(True)), (14.2, None)]
+
+
 if PART == "ziel_pose":
     ZP_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Ash_Bow_Hunter")
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(ZP_BOGEN)), (10.0, zp_probe("gesenkt")), (10.1, rechts(False)), (11.6, zp_probe("zielend")),
              (11.7, links(False)), (13.2, zp_probe("gespannt")), (13.3, links(True)), (13.8, rechts(True)), (14.2, None)]
+
+
+# S7even 20.10. spät (Koop-Bilder: Figur des Mitspielers zielt, Bogen gesenkt, Sehne/Pfeil an der Hand): Zielhaltung des anderen Spielers in beiden Welten
+def kz_mess(label, p, w):
+    m = p.get_editor_property("mesh"); ai = m.get_anim_instance()
+    mo = ai.get_current_active_montage()
+    try:
+        nm = mo.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name() if mo else None
+    except Exception:
+        nm = mo.get_name() if mo else None
+    rs = unreal.RelativeTransformSpace.RTS_COMPONENT
+    hl = m.get_socket_transform("hand_l", rs).translation; hr = m.get_socket_transform("hand_r", rs).translation
+    bk = next((c for c in p.get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshBogen"), None)
+    z = bk.get_editor_property("Zustand") if bk else None
+    it = p.get_editor_property("UsableItemActor")
+    bog = ""
+    try:
+        import math
+        sk = next((c for c in it.get_components_by_class(unreal.SkeletalMeshComponent) if c.get_name() == "AshBogenSK"), None) if it else None
+        if sk:
+            o, u, g = (sk.get_socket_location(n) for n in ("spitze_o", "spitze_u", "griff"))
+            ax = (o - u); ax = ax / ax.length()
+            kant = math.degrees(math.acos(max(-1.0, min(1.0, abs(ax.z)))))
+            rc = it.get_editor_property("root_component")
+            bog = (f", Bogen: {kant:.0f}° aus der Senkrechten, Griff-Sockel zu hand_l {(g - m.get_socket_location('hand_l')).length():.0f} cm, hängt an {rc.get_attach_socket_name()}"
+                   f" von {rc.get_attach_parent().get_owner().get_name() if rc.get_attach_parent() else None}, relativ {[round(v, 1) for v in (rc.get_editor_property('relative_location').x, rc.get_editor_property('relative_location').y, rc.get_editor_property('relative_location').z)]}")
+    except Exception as e:
+        bog = f", Bogen ? {str(e)[:60]}"
+    print(f"{TAG} KZ {label}: Montage {nm}, Zustand {z}, hand_l z {hl.z:.0f} (y {hl.y:.0f}), hand_r z {hr.z:.0f}, Bogen-Actor {it.get_name() if it else None}, Rolle {'Server' if w == welten()[0] else 'Gast'}, Netz {p.get_local_role()}{bog}")
+    return hl.z
+
+
+def kz_probe(label):
+    def fn():
+        sw, cw = welten()[0], welten()[1]
+        host_s = pawn()
+        gast_s = gast_pc().get_controlled_pawn()
+        eigene_c = unreal.GameplayStatics.get_player_controller(cw, 0).get_controlled_pawn()
+        host_c = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(cw, host_s.get_class()) if a != eigene_c), None)
+        z1 = kz_mess(label + " Host in Host-Welt", host_s, sw)
+        z2 = kz_mess(label + " Host in Gast-Welt", host_c, cw) if host_c else None
+        z3 = kz_mess(label + " Gast in Host-Welt", gast_s, sw)
+        z4 = kz_mess(label + " Gast in Gast-Welt", eigene_c, cw)
+        st.setdefault("kz", {})[label] = (z1, z2, z3, z4)
+    return fn
+
+
+def kz_auswerten():
+    for label, (z1, z2, z3, z4) in st.pop("kz", {}).items():
+        if z2 is not None and abs(z1 - z2) > 15:
+            err(f"{label}: Host-Figur beim Gast anders als beim Host (hand_l z {z1:.0f} gegen {z2:.0f})")
+        if abs(z3 - z4) > 15:
+            err(f"{label}: Gast-Figur beim Host anders als beim Gast (hand_l z {z3:.0f} gegen {z4:.0f})")
+
+
+if PART == "koop_ziel":
+    STEPS = [(7.0, setup), (7.2, an_platz), (7.3, geben("Ammo_Arrow_Wood", 5)), (7.5, equip("Weapon_Bow")), (7.8, gast_start), (11.5, kz_probe("gesenkt")), (11.6, rechts(False)), (11.7, gast_taste(False, False)),
+             (13.5, kz_probe("zielend")), (13.6, links(False)), (13.7, gast_taste(True, False)), (15.2, kz_probe("gespannt")), (15.3, links(True)), (15.4, gast_taste(True, True)), (15.8, rechts(True)), (15.9, gast_taste(False, True)),
+             (17.0, kz_probe("danach gesenkt")), (17.2, kz_auswerten), (17.4, None)]
 
 
 if "STEPS" not in globals():

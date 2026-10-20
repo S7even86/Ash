@@ -1,4 +1,4 @@
 row,spannzeit,kraft,pfeil_tempo,pfeil_seite,klasse,note
-Weapon_Bow,1.0,1.0,12000,7.5,BP_AshBow_C,Holzbogen (Quixel; 2,8 cm dick); Schaden kommt aus EquipmentAttributes Damage 25
+Weapon_Bow,1.0,1.0,12000,2.5,BP_AshBow_C,Holzbogen (Quixel; 2,8 cm dick); Schaden kommt aus EquipmentAttributes Damage 25
 Ash_Bow_Hunter,1.0,1.0,12000,3.0,BP_AshHunterBow,Hartholzbogen (4,8 cm dick)
-Ash_Bow_Legend,1.0,1.0,12000,8.5,BP_AshLegendBow,legendärer Bogen (10,5 cm dick; mit S7evens Griff-Lage 19.10. spät liegt die Bogenmitte 2,7 cm rechts der Finger-Linie: 2,7 + 5,25 + 0,5)
+Ash_Bow_Legend,1.0,1.0,12000,7.0,BP_AshLegendBow,legendärer Bogen (10,5 cm dick; mit S7evens Griff-Lage 19.10. spät liegt die Bogenmitte 2,7 cm rechts der Finger-Linie: 2,7 + 5,25 + 0,5)

@@ -422,3 +422,17 @@ if PART == "speichern_koerper":
     b.modify()
     print(TAG, "speichern_koerper:", eal.save_loaded_asset(b, only_if_is_dirty=False),
           {k: [round(v, 1) for v in (lambda r: (r.roll, r.pitch, r.yaw))(b.find_socket(f"AshGrip_Bow_{k}").get_socket_local_transform().rotation.rotator())] for k in ("Hunter", "Wood", "Legend")})
+
+
+# 20.10. spät (S7even, Ich-Sicht gespannt: „die Bögen sitzen nicht richtig in der linken Hand“): Griff-Sockel im eigenen Sockel-Raum verschieben, Drehung bleibt.
+# Werte aus check_bogen.py faust_mass (Faustmitte gegen Bogenachse). Aufruf: bogen_griff.py faust Hunter=0,0.6,1.4 Wood=0,1.7,5.3
+if PART == "faust":
+    werte = {a.split("=")[0]: [float(v) for v in a.split("=")[1].split(",")] for a in sys.argv[1:] if "=" in a and a.split("=")[0] in ("Hunter", "Wood", "Legend")}
+    for k, v in werte.items():
+        so = skm.find_socket(f"AshGrip_Bow_{k}")
+        xf = so.get_socket_local_transform()
+        d = xf.rotation.rotate_vector(unreal.Vector(*v))
+        so.set_socket_local_transform(unreal.Transform(xf.translation + d, xf.rotation.rotator(), EINS))
+        print(TAG, "faust:", k, "um", v, "(Sockelraum) =", [round(x, 2) for x in (d.x, d.y, d.z)], "(Knochenraum) verschoben")
+    skm.modify()
+    print(TAG, "faust gespeichert", eal.save_loaded_asset(skm, only_if_is_dirty=False))
