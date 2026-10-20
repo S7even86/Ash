@@ -2190,3 +2190,14 @@ if PART == "nachladen_hip":
     bp.modify()
     print(TAG, "nachladen_hip: Clips", [eal.does_asset_exist(f"{EB_MH}/{z}") for z in ziele], "Zeilen gesetzt, Längen",
           [round(unreal.load_asset(f"{EB_MH}/{z}").get_play_length(), 2) for z in ziele])
+
+
+# 20.10. (E2): Effekt-Vorgaben für Schweif und Mündung (add_bogen.mjs schweif_fx legt die Variablen an), danach "speichern"
+if PART == "schweif_fx":
+    bp = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bp.generated_class())
+    for var, pfad in (("SchweifFX", "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_Trail"), ("MuendungFX", "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_ShootingPulse")):
+        cdo.set_editor_property(var, unreal.load_asset(pfad))
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "schweif_fx", [cdo.get_editor_property(v).get_name() for v in ("SchweifFX", "MuendungFX")])

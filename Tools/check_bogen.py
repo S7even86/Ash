@@ -4363,6 +4363,78 @@ if PART == "kombo_sehne":
     STEPS.sort(key=lambda x: x[0])
 
 
+# S7even 20.10. E2 „Schweif: hat sich nichts geändert“: Schweif-Bauteil (Partikel) am zuletzt verschossenen Pfeil, gezielt und Kombo
+def schweif_probe(label):
+    def fn():
+        bk = pawn().get_editor_property("AshBogen")
+        pf = bk.get_editor_property("LetzterPfeil")
+        if not pf:
+            err(f"Schweif {label}: kein LetzterPfeil"); return
+        ps = pf.get_components_by_class(unreal.ParticleSystemComponent)
+        ns = pf.get_components_by_class(unreal.NiagaraComponent) if hasattr(unreal, "NiagaraComponent") else []
+        namen = [c.get_editor_property("template").get_name() if c.get_editor_property("template") else "?" for c in ps]
+        try:
+            print(f"{TAG} Schweif {label}: SchweifFX am Bauteil {bk.get_editor_property('SchweifFX')}, MuendungFX {bk.get_editor_property('MuendungFX')}, Wurzel {pf.get_editor_property('root_component')}")
+            sb = bk.get_editor_property("SchweifBauteil")
+            ok2 = bool(sb) and unreal.SystemLibrary.is_valid(sb)
+            print(f"{TAG} Schweif {label}: Rückgabe des Knotens {sb.get_name() if sb else None}, gültig {ok2}, Besitzer {sb.get_owner().get_name() if ok2 and sb.get_owner() else None}, "
+                  f"Eltern {sb.get_attach_parent().get_name() if ok2 and sb.get_attach_parent() else None}, Vorlage {sb.get_editor_property('template').get_name() if ok2 and sb.get_editor_property('template') else None}")
+            if ok2 and sb.get_attach_parent() and sb.get_attach_parent().get_owner() == pf:
+                return
+        except Exception as e:
+            print(f"{TAG} Schweif {label}: Rückgabe ? {e}")
+        print(f"{TAG} Schweif {label}: Pfeil {pf.get_name()}, Partikel {namen}, Niagara {len(ns)}, Lage {pf.get_actor_location()}")
+        if not any("Trail" in n for n in namen):
+            err(f"Schweif {label}: kein P_Trail am Pfeil ({namen})")
+    return fn
+
+
+if PART == "schweif_mass":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.6, links(False)), (12.0, links(True)),
+             (12.1, schweif_probe("gezielt")), (12.4, rechts(True)), (14.0, links(False)), (14.1, links(True)), (14.5, schweif_probe("Kombo")), (15.5, None)]
+
+
+def schweif_versuch():
+    # Versuch: Schweif aus Python am zuletzt verschossenen Pfeil anhängen (ohne AutoDestroy) – bleibt er, liegt es am Blueprint-Knoten
+    bk = pawn().get_editor_property("AshBogen")
+    pf = bk.get_editor_property("LetzterPfeil")
+    ps = unreal.load_asset("/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_Trail")
+    c = unreal.GameplayStatics.spawn_emitter_attached(ps, pf.get_editor_property("root_component"), "None", unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0), unreal.Vector(1, 1, 1),
+                                                      unreal.AttachLocation.SNAP_TO_TARGET, False)
+    st["schweif_c"] = c
+    print(f"{TAG} Schweif-Versuch: Bauteil {c.get_name() if c else None}, aktiv {c.is_active() if c else None}, Pfeil {pf.get_name()}, "
+          f"Liste am Pfeil {[x.get_name() for x in pf.get_components_by_class(unreal.ParticleSystemComponent)]}, Besitzer {c.get_owner().get_name() if c and c.get_owner() else None}, Eltern {c.get_attach_parent().get_name() if c and c.get_attach_parent() else None}")
+
+
+def schweif_nachsehen():
+    c = st.get("schweif_c")
+    bk = pawn().get_editor_property("AshBogen")
+    pf = bk.get_editor_property("LetzterPfeil")
+    ok = bool(c) and unreal.SystemLibrary.is_valid(c)
+    print(f"{TAG} Schweif-Versuch 0,5 s später: Bauteil gültig {ok}, aktiv {c.is_active() if ok else None}, am Pfeil {[x.get_name() for x in pf.get_components_by_class(unreal.ParticleSystemComponent)] if pf else None}, Pfeil gültig {bool(pf) and unreal.SystemLibrary.is_valid(pf)}")
+
+
+def himmel():
+    pc = pawn().get_controller()
+    r = pc.get_control_rotation(); pc.set_control_rotation(unreal.Rotator(roll=0.0, pitch=35.0, yaw=r.yaw))
+
+
+if PART == "schweif_bild":   # Pfeil in den Himmel, Bilder im Flug (Schweif sichtbar?)
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.3, himmel), (10.6, links(False)), (12.0, links(True)),
+             (12.12, bild("Schweif_gezielt_1")), (12.3, bild("Schweif_gezielt_2")), (12.6, rechts(True)), (13.5, himmel), (14.0, links(False)), (14.1, links(True)), (14.55, bild("Schweif_kombo_1")), (14.75, bild("Schweif_kombo_2")), (15.5, None)]
+
+
+if PART == "schweif_versuch":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.6, links(False)), (12.0, links(True)),
+             (12.05, schweif_versuch), (12.55, schweif_nachsehen), (12.8, rechts(True)), (13.2, None)]
+
+
+# S7even 20.10. 5.19 „Bogen liegt beim Schlagen nicht ganz in der Hand – noch immer“: Bilder mitten in B1, B3, B4, B5 (Kette wie Teil schlag)
+if PART == "schlag_bild":
+    STEPS = [(6.0, setup), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (10.0, vor_puppe), (10.1, seitenkamera), (10.2, f_taste), (10.55, bild("Schlag_B1")),
+             (10.7, f_taste), (11.5, f_taste), (11.9, bild("Schlag_B3")), (12.4, f_taste), (12.9, bild("Schlag_B4")), (13.4, f_taste), (14.0, bild("Schlag_B5")), (14.4, bild("Schlag_B5b")), (16.0, None)]
+
+
 if "STEPS" not in globals():
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART} – nichts verändert, kein Play")
 GI.set_editor_property("PlayerCharacterClass", NORMAL)

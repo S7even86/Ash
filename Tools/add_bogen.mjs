@@ -1173,7 +1173,7 @@ if (STEPS.includes("biegen")) {
     ["EsrpgBogen", { class: "/Script/Engine.SkeletalMeshComponent" }],
     // S7even 18.10. („Sehne an die rechte Hand, in der Animations-Übersicht sehen“): Zuglänge (cm bei voller Spannung, bogen_griff.py sehne),
     // Körper (Spieler-Modell oder Vorschau-Körper), Soll-Wert fürs Ziehen
-    ["ZugLaenge", "float", { category: "Ash|Bogen" }], ["KoerperTeil", { class: "/Script/Engine.SceneComponent" }], ["ZiehtSoll", "float"]]);
+    ["ZugLaenge", "float", { category: "Ash|Bogen" }], ["KoerperTeil", { class: "/Script/Engine.SceneComponent" }], ["ZiehtSoll", "float"], ["SehneDirekt", "bool"]]);
   // gemeinsamer Teil (Spiel und Vorschau): Sehne an den Finger-Sockel, Biegung nach dem Zugweg – eigene Funktion, weil ein Cast-Fehlschlag
   // in einem Zweig den Rest des Ereignisses abbricht (18.10. gelernt)
   await compile(AB, false);
@@ -1187,8 +1187,8 @@ if (STEPS.includes("biegen")) {
       (Math|Vector|Distance(Vector) ruhe (Transformation|GetSocketLocation :self (Animation|GetOwningComponent) :InSocketName "StringFull"))
       (Variables|Ash|Bogen|GetZugLaenge)))
     (bind zug (Math|Float|MapRangeClamped (Math|Vector|Distance(Vector) (Variables|Default|GetHandOrt) ruhe) 0.0 zl 0.0 1.0))
-    (Variables|Default|SetZieht (Math|Interpolation|FInterpTo (Variables|Default|GetZieht) (Variables|Default|GetZiehtSoll) Dt 30.0))
-    (Variables|Default|SetSpann (Math|Interpolation|FInterpTo (Variables|Default|GetSpann) (* zug (Variables|Default|GetZiehtSoll)) Dt 14.0))
+    (Variables|Default|SetZieht (select (Variables|Default|GetSehneDirekt) (Variables|Default|GetZiehtSoll) (Math|Interpolation|FInterpTo (Variables|Default|GetZieht) (Variables|Default|GetZiehtSoll) Dt 30.0)))
+    (Variables|Default|SetSpann (select (Variables|Default|GetSehneDirekt) (* zug (Variables|Default|GetZiehtSoll)) (Math|Interpolation|FInterpTo (Variables|Default|GetSpann) (* zug (Variables|Default|GetZiehtSoll)) Dt 14.0)))
     (bind sp (Variables|Default|GetSpann))
     (Variables|Default|SetRotO1 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (Variables|Ash|Bogen|GetArmGrad1))))
     (Variables|Default|SetRotO2 (Math|Rotator|MakeRotator 0.0 0.0 (* sp (Variables|Ash|Bogen|GetArmGrad2))))
@@ -1227,8 +1227,12 @@ if (STEPS.includes("biegen")) {
     (bind z (Class|ACAshBogen|GetZustand :self bk))
     ; Essential 19.10.: auch beim Zielen (2, Zughand schon an der Wange) und beim Schnellschuss (7); nicht beim Nachladen (6, Hand am Köcher)
     ; Schuss-Kombo (Zustand 5, AC_AshBogen.SchussRolle 16..18): Sehne folgt der Zughand wie beim Spannen
-    ; 20.10. (Handtest 5.17, S7even: „beim dritten Schuss zieht er die Sehne zu lang, müsste früher loslassen“): nur bis zum Abschuss (SchussGetan)
-    (Variables|Default|SetZiehtSoll (select (or (or (and (>= z 2) (<= z 4)) (== z 7)) (and (> (Class|ACAshBogen|GetSchussRolle :self bk) 0) (not (Class|ACAshBogen|GetSchussGetan :self bk)))) 1.0 0.0))
+    ; 20.10. (Handtest 5.17, S7even: „beim dritten Schuss zieht er die Sehne zu lang, müsste früher loslassen“): nur bis zum Abschuss (SchussGetan);
+    ; danach „jetzt bewegt sich die Sehne gar nicht mehr“ – die Marken liegen bei 0,34/0,16/0,15 s, das Einlaufen (30/s) fraß die Zeit auf:
+    ; bei der Schuss-Kombo springt die Sehne sofort an die Hand (SehneDirekt), gelöst wird mit dem normalen Ausklingen
+    (bind kombo (and (> (Class|ACAshBogen|GetSchussRolle :self bk) 0) (not (Class|ACAshBogen|GetSchussGetan :self bk))))
+    (Variables|Default|SetSehneDirekt kombo)
+    (Variables|Default|SetZiehtSoll (select (or (or (and (>= z 2) (<= z 4)) (== z 7)) kombo) 1.0 0.0))
     (CallFunction|SehneAusrichten :Dt DeltaTimeX)
     (else
       ; Vorschau (Animations-Übersicht, Bogen per „Add Preview Asset“ am Sockel): kein Spieler – Sehne folgt der Hand des Vorschau-Körpers,
@@ -2069,7 +2073,7 @@ if (STEPS.includes("schusskombo")) {
       (if ok
         (CallFunction|BgPfeilAbschuss :Spann ${W("SchussKomboSpann")})
         ; Paket-Abgleich 19.10. abends: Schweif P_Trail des Pakets am Pfeil (BP_Projectile des Pakets trägt ihn fest; hier nur der Kombo-Pfeil, Server-Sicht)
-        (Effects|SpawnEmitterAttached :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_Trail.P_Trail" :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy true)
+        (Effects|SpawnEmitterAttached :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_Trail.P_Trail" :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy false)
         ; Rückmeldung wie im Paket (S7even 19.10.): Mündungs-Effekt am Pfeilstart (P_ShootingPulse des Pakets) + Kamera-Ruck wie beim starken Schuss
         (Effects|SpawnEmitterAtLocation :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_ShootingPulse.P_ShootingPulse" :Location (CallFunction|BgPfeilStart) :Scale (Math|Vector|MakeVector :X 0.5 :Y 0.5 :Z 0.5))
         (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor ${W("RuckStark")}))
@@ -2368,7 +2372,9 @@ if (STEPS.includes("schweif_gezielt")) {
   (bind z ${V("Zustand")})
   (bind spann ${V("SpannAnteil")})
   (CallFunction|BgPfeilAbschuss :Spann spann)
-  (Effects|SpawnEmitterAttached :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_Trail.P_Trail" :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy true)
+  ; 20.10.: SpawnEmitterAttached gab im Blueprint immer None zurück (Python-Aufruf derselben Funktion klappte) -> am Ort erzeugen, dann an den Pfeil heften
+  (Variables|Default|SetSchweifBauteil (Effects|SpawnEmitterAtLocation :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_Trail.P_Trail" :Location (CallFunction|BgPfeilStart) :bAutoDestroy false))
+  (Transformation|AttachComponentToComponent :self ${V("SchweifBauteil")} :Parent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationRule "SnapToTarget" :RotationRule "SnapToTarget" :ScaleRule "KeepWorld")
   (bind stark (>= spann ${W("StarkAb")}))
   (Class|ACAshKampf|SetAshSchadenFaktor :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :AshSchadenFaktor (select stark 1.01 1.0))
   (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellSchuss")} (select ${GD} ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
@@ -2400,4 +2406,70 @@ if (STEPS.includes("schnell_weg")) {
     await compile(BG, false);
     console.log("ASH-BG schnell_weg: BgSchnellStarten entfernt");
   } else console.log("ASH-BG schnell_weg: schon weg");
+}
+
+
+// ---- 20.10. (E2 „Schweif: hat sich nichts geändert“, check_bogen schweif_mass: kein P_Trail am Pfeil, weder gezielt noch Kombo): der Effekt als
+// Pfad-Literal am Knoten kam zur Laufzeit nicht an (Python-Versuch mit geladenem Asset hing sofort). Effekte jetzt als Variablen SchweifFX /
+// MuendungFX (Ash|Bogen, Vorgabe setzt bogen_setup.py schweif_fx), Knoten lesen sie.
+const PS_C = { class: "/Script/Engine.ParticleSystem" };
+if (STEPS.includes("schweif_fx")) {
+  await ensureVars(BG, [["SchweifFX", PS_C, werte], ["MuendungFX", PS_C, werte], ["SchweifBauteil", { class: "/Script/Engine.ParticleSystemComponent" }]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgSchussKombo", [], `(fn BgSchussKombo ()
+  ; Server, jedes Bild: läuft eine Schuss-Rolle (AC_AshKampf.Schlag 16..18), zeigt ihr Start den Pfeil; zur Paket-Marke fliegt er
+  (bind k (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}))
+  (bind s (Class|ACAshKampf|GetSchlag :self k))
+  (if (and (>= s 16) (<= s 18))
+    (if (!= s ${V("SchussRolle")})
+      (Variables|Default|SetSchussRolle s)
+      (Variables|Default|SetSchussGetan false)
+      (bind pf (CallFunction|BgPfeilWaehlen))
+      (CallFunction|BgPfeilZeigen :An pf))
+    (if (and (not ${V("SchussGetan")}) (>= (Class|ACAshKampf|GetSchlagZeit :self k) (Utilities|Array|Get(acopy) ${W("SchussKomboZeiten")} (- s 16))))
+      (Variables|Default|SetSchussGetan true)
+      (bind ok (CallFunction|BgPfeilWaehlen))
+      (if ok
+        (CallFunction|BgPfeilAbschuss :Spann ${W("SchussKomboSpann")})
+        ; Paket-Abgleich 19.10. abends: Schweif P_Trail des Pakets am Pfeil (BP_Projectile des Pakets trägt ihn fest; hier nur der Kombo-Pfeil, Server-Sicht)
+        (Variables|Default|SetSchweifBauteil (Effects|SpawnEmitterAttached :EmitterTemplate ${W("SchweifFX")} :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy false))
+        ; Rückmeldung wie im Paket (S7even 19.10.): Mündungs-Effekt am Pfeilstart (P_ShootingPulse des Pakets) + Kamera-Ruck wie beim starken Schuss
+        (Effects|SpawnEmitterAtLocation :EmitterTemplate ${W("MuendungFX")} :Location (CallFunction|BgPfeilStart) :Scale (Math|Vector|MakeVector :X 0.5 :Y 0.5 :Z 0.5))
+        (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor ${W("RuckStark")}))
+      (CallFunction|BgPfeilZeigen :An false))
+    (else
+      (if (!= ${V("SchussRolle")} 0)
+        (Variables|Default|SetSchussRolle 0)
+        (CallFunction|BgPfeilZeigen :An false)))))`);
+  await writeFn(BG, "BgSchiessen", [], `(fn BgSchiessen ()
+  ; Server, gezielter Schuss: Kern + Schuss-Montage (Release A), Rückstoß, Schweif (20.10.), danach Zustand 6 nachladen (BgNachladen)
+  (bind ok (CallFunction|BgPfeilWaehlen))
+  (if (not ok)
+    (CallFunction|BgAbbrechen)
+    (return))
+  (bind z ${V("Zustand")})
+  (bind spann ${V("SpannAnteil")})
+  (CallFunction|BgPfeilAbschuss :Spann spann)
+  ; 20.10.: SpawnEmitterAttached erzeugte im Blueprint kein Bauteil (Python-Aufruf derselben Funktion klappte) -> am Ort erzeugen, dann an den Pfeil heften
+  (Variables|Default|SetSchweifBauteil (Effects|SpawnEmitterAttached :EmitterTemplate ${W("SchweifFX")} :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy false))
+  (bind stark (>= spann ${W("StarkAb")}))
+  (Class|ACAshKampf|SetAshSchadenFaktor :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :AshSchadenFaktor (select stark 1.01 1.0))
+  (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellSchuss")} (select ${GD} ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
+  (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor (select stark ${W("RuckStark")} ${W("RuckLeicht")}))
+  (CallFunction|BgPfeilZeigen :An false)
+  (Variables|Default|SetSpannAnteil 0.0)
+  (Variables|Default|SetSchussZeit ${NOW})
+  (Variables|Default|SetNachladenLaeuft false)
+  (Variables|Default|SetNachladenPfeil false)
+  (Variables|Default|SetZustand 6))`);
+  await compile(BG, false);
+  console.log("ASH-BG schweif_fx eingebaut");
+}
+if (STEPS.includes("lesen_knoten")) {
+  const g = { refPath: STEPS[STEPS.indexOf("lesen_knoten") + 1] }, filt = STEPS[STEPS.indexOf("lesen_knoten") + 2];
+  for (const n of await call("find_nodes", { graph: g, title: "" })) {
+    let i; try { i = await info(n); } catch { continue; }
+    if (!new RegExp(filt).test((i.type_id ?? "") + n.refPath)) continue;
+    console.log(n.refPath.split(".").pop(), i.type_id, JSON.stringify(i.input_pins.map(p => [p.name, p.default_value ?? "", (p.connected_pins ?? []).map(c => c.node?.refPath?.split(".").pop() ?? c).join("+")])));
+  }
 }
