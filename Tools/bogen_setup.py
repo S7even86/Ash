@@ -2119,7 +2119,7 @@ if PART == "essential_werte":
     try:
         cdo.set_editor_property("SchussKomboZeiten", [0.34, 0.16, 0.15])   # Paket-Abgleich 19.10. abends: Tempo 1,0 (kampf_setup SCHLAG_RATE_SCHUSS), Marken = Animationszeit
         cdo.set_editor_property("SchussKomboSpann", 0.6)
-        cdo.set_editor_property("SchlagVersatz", unreal.Vector(-25.8, 0.5, 0.3))
+        cdo.set_editor_property("SchlagVersatz", unreal.Vector(-24.4, 2.7, 7.9))   # 20.10.: neu gemessen mit S7evens Griff-Lage (melee_rot.py); gilt nur B1–B3
     except Exception as e:
         print(TAG, "Schuss-Kombo-Werte noch nicht da (erst add_bogen.mjs schusskombo):", e)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)

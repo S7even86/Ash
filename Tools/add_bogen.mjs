@@ -1227,7 +1227,8 @@ if (STEPS.includes("biegen")) {
     (bind z (Class|ACAshBogen|GetZustand :self bk))
     ; Essential 19.10.: auch beim Zielen (2, Zughand schon an der Wange) und beim Schnellschuss (7); nicht beim Nachladen (6, Hand am Köcher)
     ; Schuss-Kombo (Zustand 5, AC_AshBogen.SchussRolle 16..18): Sehne folgt der Zughand wie beim Spannen
-    (Variables|Default|SetZiehtSoll (select (or (or (and (>= z 2) (<= z 4)) (== z 7)) (> (Class|ACAshBogen|GetSchussRolle :self bk) 0)) 1.0 0.0))
+    ; 20.10. (Handtest 5.17, S7even: „beim dritten Schuss zieht er die Sehne zu lang, müsste früher loslassen“): nur bis zum Abschuss (SchussGetan)
+    (Variables|Default|SetZiehtSoll (select (or (or (and (>= z 2) (<= z 4)) (== z 7)) (and (> (Class|ACAshBogen|GetSchussRolle :self bk) 0) (not (Class|ACAshBogen|GetSchussGetan :self bk)))) 1.0 0.0))
     (CallFunction|SehneAusrichten :Dt DeltaTimeX)
     (else
       ; Vorschau (Animations-Übersicht, Bogen per „Add Preview Asset“ am Sockel): kein Spieler – Sehne folgt der Hand des Vorschau-Körpers,
@@ -1992,7 +1993,9 @@ const SEHNE_HAND_KOMBO = SEHNE_HAND.replace(
     (Class|ABPAshFigur|SetAshBogenGespannt :self abp :AshBogenGespannt (and hat (or (and (>= z 3) (<= z 4)) (== z 7))))
     (Class|ABPAshFigur|SetAshBogenNachladen :self abp :AshBogenNachladen (and hat (== z 6)))
     (bind schlag (Class|ACAshKampf|GetSchlag :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")})))
-    (Variables|Default|SetSchlagVersatzAlpha (Math|Interpolation|FInterpTo ${V("SchlagVersatzAlpha")} (select (and (>= schlag 11) (<= schlag 15)) 1.0 0.0) dt 10.0))
+    ; 20.10. (Handtest 5.19 „Bogen liegt beim Schlagen nicht ganz in der Hand“, gemessen melee_rot.py): nur Attack_01/02/05 (B1–B3) rutschen den
+    ; Griff um den Versatz, Attack_07 und der Salto (B4, B5) halten den Leerlauf-Griff
+    (Variables|Default|SetSchlagVersatzAlpha (Math|Interpolation|FInterpTo ${V("SchlagVersatzAlpha")} (select (and (>= schlag 11) (<= schlag 13)) 1.0 0.0) dt 10.0))
     (if hat
       (Transformation|SetActorRelativeLocation :self it :NewRelativeLocation (* ${W("SchlagVersatz")} ${V("SchlagVersatzAlpha")})))`).replace(
     "(bind ziehen (and (>= z 3) (<= z 4)))", "(bind ziehen (or (and (>= z 3) (<= z 4)) (== z 7)))");
@@ -2335,4 +2338,55 @@ if (STEPS.includes("nachladen_hip")) {
         (CallFunction|BgPfeilZeigen :An false)))))`);
   await compile(BG, false);
   console.log("ASH-BG nachladen_hip eingebaut");
+}
+
+
+// ---- 20.10. (Handtest, Befund 1: „zielen und kurz links klicken: kein Schuss, aber der Pfeil ist weg“): BgAbbrechen versteckte den Pfeil immer;
+// beim Zielen bleibt er liegen (BgZielWechsel zeigt ihn nur beim Anlegen), gesenkt übernimmt BgPfeilRuhe.
+if (STEPS.includes("abbrechen_pfeil")) {
+  await writeFn(BG, "BgAbbrechen", [], `(fn BgAbbrechen ()
+  ; Spannen ohne Schuss beenden: nichts verbraucht; beim Zielen bleibt der Pfeil eingelegt (20.10.)
+  (Variables|Default|SetSpannAnteil 0.0)
+  (bind ziel ${ZIELT})
+  (Variables|Default|SetZustand (select ziel 2 1))
+  (CallFunction|BgPfeilZeigen :An (and ziel (CallFunction|BgPfeilWaehlen)))
+  ; ESRPG-Ladezustand nicht hängen lassen (Wechsel aufs Schwert ließ ShouldCharging an)
+  (Class|BPCharacterBase|SetShouldCharging :self ${FIG} :ShouldCharging false)
+  (CallFunction|BgStopp))`);
+  await compile(BG, false);
+  console.log("ASH-BG abbrechen_pfeil eingebaut");
+}
+
+// ---- 20.10. (Handtest E2, S7even: „Schweif gerne immer beim Schießen“): P_Trail auch am gezielten Pfeil (wie bei der Schuss-Kombo)
+if (STEPS.includes("schweif_gezielt")) {
+  await writeFn(BG, "BgSchiessen", [], `(fn BgSchiessen ()
+  ; Server, gezielter Schuss: Kern + Schuss-Montage (Release A), Rückstoß, Schweif (20.10.), danach Zustand 6 nachladen (BgNachladen)
+  (bind ok (CallFunction|BgPfeilWaehlen))
+  (if (not ok)
+    (CallFunction|BgAbbrechen)
+    (return))
+  (bind z ${V("Zustand")})
+  (bind spann ${V("SpannAnteil")})
+  (CallFunction|BgPfeilAbschuss :Spann spann)
+  (Effects|SpawnEmitterAttached :EmitterTemplate "/Game/Vendor/EssentialBowAndArrow/Demo/Particles/P_Trail.P_Trail" :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy true)
+  (bind stark (>= spann ${W("StarkAb")}))
+  (Class|ACAshKampf|SetAshSchadenFaktor :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :AshSchadenFaktor (select stark 1.01 1.0))
+  (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellSchuss")} (select ${GD} ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
+  (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor (select stark ${W("RuckStark")} ${W("RuckLeicht")}))
+  (CallFunction|BgPfeilZeigen :An false)
+  (Variables|Default|SetSpannAnteil 0.0)
+  (Variables|Default|SetSchussZeit ${NOW})
+  (Variables|Default|SetNachladenLaeuft false)
+  (Variables|Default|SetNachladenPfeil false)
+  (Variables|Default|SetZustand 6))`);
+  await compile(BG, false);
+  console.log("ASH-BG schweif_gezielt eingebaut");
+}
+
+
+// 20.10.: Melee-Versatz nur B1–B3 (siehe SEHNE_HAND_KOMBO); Wert neu aus der Paket-Geometrie mit S7evens Griff-Lage: bogen_setup.py essential_werte
+if (STEPS.includes("melee_b13")) {
+  await writeFn(BG, "BgSehneHand", [], SEHNE_HAND_KOMBO);
+  await compile(BG, false);
+  console.log("ASH-BG melee_b13 eingebaut");
 }

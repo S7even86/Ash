@@ -3406,8 +3406,9 @@ def sehne_pruefen(label, voll):
 
 
 if PART == "sehne":
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (8.0, rechts(False)), (8.8, links(False)),
-             (11.0, sehne_pruefen("voll gespannt", True)), (11.2, links(True)), (11.6, rechts(True)), (12.0, None)]
+    # 20.10.: Zeiten hinter das Erstladen (Pfeil ziehen 8,75–9,5 s, vorher kein Spannen) gelegt
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (10.0, rechts(False)), (10.6, links(False)),
+             (12.8, sehne_pruefen("voll gespannt", True)), (13.0, links(True)), (13.4, rechts(True)), (13.8, None)]
 
 # Vorschau wie in der Animations-Übersicht: Körper ohne Spielfigur spielt die Spannhaltung, der Skelett-Bogen ist ein Bauteil am Sockel
 # AshGrip_Bow_Hunter ohne eigenes Animations-Blueprint – nur die Nachbearbeitung ABP_AshBogenBiegen läuft (S7even 18.10.)
@@ -4321,6 +4322,44 @@ def ed_auswerten():
 if PART == "erstladen_diag":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] + \
             [(6.3 + i * 0.016, ed_probe) for i in range(245)] + [(10.3, ed_auswerten), (10.5, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+# S7even 20.10. Befund 1: zielen, kurz links klicken (unter MinSpann) -> kein Schuss, Pfeil bleibt eingelegt
+if PART == "pfeil_kurzklick":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (11.0, pfeil_sichtbar("zielend vor dem Klick")),
+             (11.2, links(False)), (11.3, links(True)), (11.9, pfeil_sichtbar("zielend nach kurzem Klick")), (12.5, pfeil_sichtbar("zielend 1,2 s danach")),
+             (12.7, rechts(True)), (13.5, pfeil_sichtbar("gesenkt danach")), (13.7, None)]
+
+
+# S7even 20.10. Handtest 5.17: Kombo-Sehne löst an der Schuss-Marke (ABP_AshBogenBiegen Zieht fällt nach SchussGetan)
+def ks_probe(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        bk = pawn().get_editor_property("AshBogen")
+        ai = sk.get_anim_instance() if sk else None
+        st.setdefault("ks", []).append((label, bk.get_editor_property("SchussRolle"), bk.get_editor_property("SchussGetan"), round(ai.get_editor_property("Zieht"), 2) if ai else None))
+    return fn
+
+
+def ks_auswerten():
+    L = st.pop("ks", [])
+    t0 = next((x[0] for x in L if x[2]), None)
+    if t0 is None:
+        err(f"kein Abschuss in der Kombo (Rollen {sorted(set(x[1] for x in L))})"); return
+    vor = [x for x in L if x[0] < t0 and x[1] > 0]
+    nach = [x for x in L if x[0] >= t0 + 0.3 and x[0] < t0 + 0.6]
+    zmax = max((x[3] or 0) for x in vor) if vor else 0
+    znach = max((x[3] or 0) for x in nach) if nach else None
+    print(f"{TAG} Kombo-Sehne: Abschuss bei {t0}, Zieht vorher max {zmax}, 0,3–0,6 s danach max {znach}")
+    if zmax < 0.5:
+        err(f"Sehne vor dem Abschuss nicht an der Hand (Zieht max {zmax})")
+    if znach is None or znach > 0.3:
+        err(f"Sehne nach dem Abschuss noch gezogen (Zieht {znach})")
+
+
+if PART == "kombo_sehne":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, links(False)), (10.1, links(True))] +             [(10.0 + i * 0.03, ks_probe(round(10.0 + i * 0.03, 2))) for i in range(60)] + [(12.0, ks_auswerten), (12.2, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
