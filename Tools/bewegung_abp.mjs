@@ -60,7 +60,7 @@ const AshUpdateCode = (haltung, extra = "") => `(fn AshUpdate ()
       (Variables|Default|SetIsTwoHanded (== haltung 2))
       ; 20.10. (Handtest Befund 2, check_bogen erstladen_diag): Haltung 4 (Bogen) gab CurrentWeapon 4 – im Paket undefiniert, die Hände sprangen
       ; im Bild des Ausrüstens 70 cm nach hinten-oben, bevor der Bogen-Zweig überblendet war. Mit Bogen gilt im Paket „bloß“ (0).
-      (Variables|Default|SetCurrentWeapon (select (or (== haltung 3) (== haltung 4)) 0 haltung))
+      (Variables|Default|SetCurrentWeapon (select (== haltung 3) 0 haltung))   ; 20.10. spät: Haltung-4-Umleitung wieder raus (brachte gegen den Sprung nichts)
       ${extra}
       (Variables|Default|SetAshIsCrouching (AI|Components|NavMovement|IsCrouching :self cmc)))))`;
 async function bewegung() {

@@ -2230,7 +2230,9 @@ if (STEPS.includes("bogen_blend")) {
   const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
   const graph = { refPath: `${A}:AnimGraph` };
   const OT = "editor_toolset.toolsets.object.ObjectTools";
-  const SOLL = [[/GetAshGASP$/, 0.2], [/GetAshBogen$/, 0.0]];
+  // 20.10. spät: Rückbau auf die Ursprungswerte (AshGASP 0,25 + ResetChildOnActivate aus gasp_abp, Haupt-Weiche 0,35 aus "weichen") – die Umstellung
+  // brachte gegen den Sprung nichts (ZiehEin 0 deckt ihn), S7even meldete danach eine andere Handlage beim Zielen
+  const SOLL = [[/GetAshGASP$/, 0.25, "ResetChildOnActivate"], [/GetAshBogen$/, 0.35, "Default"]];
   for (const node of await call("find_nodes", { graph, title: "" })) {
     if (!/BlendListByBool/.test(node.refPath)) continue;
     const i = await info(node);
@@ -2239,11 +2241,11 @@ if (STEPS.includes("bogen_blend")) {
     const tid = (await info(sw)).type_id;
     const hit = SOLL.find(([rx]) => rx.test(tid));
     if (!hit) continue;
-    const t = hit[1];
+    const t = hit[1], modus = hit[2];
     const nd = JSON.parse(await call("get_properties", { instance: node, properties: ["Node"] }, OT)).Node;
-    console.log(`ASH-BG bogen_blend ${tid.split("|").pop()}: vorher blendTime ${JSON.stringify(nd.blendTime)} Modus ${nd.childUpateMode} -> ${t}`);
+    console.log(`ASH-BG bogen_blend ${tid.split("|").pop()}: vorher blendTime ${JSON.stringify(nd.blendTime)} Modus ${nd.childUpateMode} -> ${t} ${modus}`);
     for (const b of ["BlendTime_0", "BlendTime_1"]) await call("set_pin_value", { pin: pin(node, "in", idx(i.input_pins, b)), value: t.toFixed(6) });
-    Object.assign(nd, { blendTime: [t, t], childUpateMode: "Default" });
+    Object.assign(nd, { blendTime: [t, t], childUpateMode: modus });
     await call("set_properties", { instance: node, values: JSON.stringify({ Node: nd }) }, OT);
   }
   await compile(A, false);

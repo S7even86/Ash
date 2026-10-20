@@ -4504,6 +4504,25 @@ if PART == "schlag_mass":
     STEPS.sort(key=lambda x: x[0])
 
 
+# S7even 20.10. spät: „Handposition beim Zielen hat sich bei allen Bögen geändert“ – absolute Lage der Hände/Ellbogen/Kopf im Figurenraum beim Zielen
+def zp_probe(label):
+    def fn():
+        m = pawn().get_editor_property("mesh")
+        rs = unreal.RelativeTransformSpace.RTS_COMPONENT
+        out = []
+        for b in ("hand_l", "hand_r", "lowerarm_l", "lowerarm_r", "upperarm_l", "head", "spine_03"):
+            t = m.get_socket_transform(b, rs); v = t.translation; r = t.rotation.rotator()
+            out.append(f"{b} ({v.x:.0f},{v.y:.0f},{v.z:.0f}) R{r.roll:.0f}/P{r.pitch:.0f}/Y{r.yaw:.0f}")
+        print(f"{TAG} ZP {label} Zustand {zustand()[0]}: " + " | ".join(out))
+    return fn
+
+
+if PART == "ziel_pose":
+    ZP_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Ash_Bow_Hunter")
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(ZP_BOGEN)), (10.0, zp_probe("gesenkt")), (10.1, rechts(False)), (11.6, zp_probe("zielend")),
+             (11.7, links(False)), (13.2, zp_probe("gespannt")), (13.3, links(True)), (13.8, rechts(True)), (14.2, None)]
+
+
 if "STEPS" not in globals():
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART} – nichts verändert, kein Play")
 GI.set_editor_property("PlayerCharacterClass", NORMAL)
