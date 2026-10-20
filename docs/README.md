@@ -52,6 +52,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | Schmiede, Metall-Stufen (Kupfer–Stahl), Stationsstufen, Schleifstein, Pfeilarten, Bögen-Modelle | `analysis/2026-10-05-crafting-leiter.md` (Abschnitt Werkzeug- und Pfeil-Leiter), `superpowers/plans/2026-10-11-werkzeug-leiter.md`, `superpowers/plans/2026-10-11-kupfer-stufe.md`, `tests/2026-10-17-schmiede-handtest.md`, Bericht `analysis/2026-10-17-asset-wechsel-sitzungsbericht.md` |
 | Wasser | `superpowers/specs/2026-10-04-wasser-design.md`, `superpowers/plans/2026-10-04-wasser.md`, `tests/week-07-wasser-checkliste.md` |
 | Interface | `proposals/2026-10-06-interface-vorgabe-hud.md`, `proposals/2026-10-06-interface-vorgabe-fenster.md` |
+| Noch sichtbare ESRPG-Low-Poly-Modelle | `reference/esrpg-lowpoly-liste.md` (21.10., aus `Tools/lowpoly_liste.py`: Blueprints, Rezept-/Beute-Gegenstände, Testkarte) |
 | Fremde Spiele, Stil | `reference/fremde-spiele-analyse.md`, `analysis/2026-10-13-cd-videoanalyse.md` |
 | Zustände (müde, kalt, verletzt) | `analysis/2026-10-15-kapitel-zustands-haltungen.md` |
 
