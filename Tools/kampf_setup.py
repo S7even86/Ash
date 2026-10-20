@@ -103,6 +103,8 @@ A.update({"B1": "UE5_Attack_01_Seq", "B2": "UE5_Attack_02_Seq", "B3": "UE5_Attac
 A.update({"B3": "UE5_Attack_05_Seq", "B4": "UE5_Attack_07_Seq", "B5": "UE5_Attack_09_RM2_Seq", "S1": "UE5_Attack_10_Seq", "S2": "UE5_Attack_13_Seq", "S3": "UE5_Attack_14_Seq"})
 # S7even 20.10. („beim Schlagen verdreht er zu stark den Körper“, gemessen: Attack_01 dreht die Brust 110° gegen das Becken): erster Schlag = Attack_04 (31°)
 A.update({"B1": "UE5_Attack_04_Seq"})
+# S7even 20.10. nach dem Test: 1 und 3 tauschen -> B1 = Attack_05 (A_Ash_Bow_Melee_3), B3 = Attack_04 (A_Ash_Bow_Melee_1_Calm)
+A.update({"B1": "UE5_Attack_05_Seq", "B3": "UE5_Attack_04_Seq"})
 
 
 def oben(quelle):
