@@ -2201,3 +2201,18 @@ if PART == "schweif_fx":
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     print(TAG, "schweif_fx", [cdo.get_editor_property(v).get_name() for v in ("SchweifFX", "MuendungFX")])
+
+
+# 20.10. (S7even: „beim Schlagen verdreht er zu stark den Körper“): erster Bogen-Schlag = Paket Attack_04 (Brust 31° gegen Becken statt 110°).
+# Umrechnen, Namen A_Ash_Bow_Melee_1_Calm; danach kampf_setup.py: ASH_KAMPF_NUR=B1 marken, einstieg, dann speichern
+if PART == "melee_calm":
+    q = f"{EB}/Animation/UE5/Sequence/Attack/UE5_Attack_04_Seq"
+    z = "A_Ash_Bow_Melee_1_Calm"
+    if not eal.does_asset_exist(f"{EB_MH}/{z}") and not eal.does_asset_exist(f"{EB_MH}/UE5_Attack_04_Seq_MH"):
+        src_mesh, mh_mesh, rtg = unreal.load_asset(EB_MANNY), unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(EB_RTG)
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget([eal.find_asset_data(q)], src_mesh, mh_mesh, rtg, "", "", "", "_MH", EB_MH, False, False, False)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    if eal.does_asset_exist(f"{EB_MH}/UE5_Attack_04_Seq_MH") and not eal.does_asset_exist(f"{EB_MH}/{z}"):
+        eal.rename_asset(f"{EB_MH}/UE5_Attack_04_Seq_MH", f"{EB_MH}/{z}")
+    sq = unreal.load_asset(f"{EB_MH}/{z}")
+    print(TAG, "melee_calm", z, "Länge", round(sq.get_play_length(), 2), "RootMotion", sq.get_editor_property("enable_root_motion"))

@@ -3142,7 +3142,7 @@ def lauf_soll():
     print(f"{TAG} Schlag aus dem Lauf: Tempo min {vmin:.0f} (Lauf {run:.0f}), Montagen {mont}")
     if not any("Melee" in m or "Attack" in m for m in mont):   # Essential 19.10.: Bogen-Schläge heißen UE5_Attack_*
         err(f"Schlag aus dem Lauf: kein Bogen-Schlag ({mont})")
-    if not any(m.endswith("_Oben_MH") or "_Oben" in m for m in mont):
+    if not any(m.endswith("_Oben_MH") or "_Oben" in m or m.endswith("_Upper") for m in mont):   # seit 20.10. heißen die Kopien _Upper
         err(f"Schlag aus dem Lauf: keine Oberkörper-Fassung ({mont})")
     if vmin < 0.6 * run:
         err(f"Schlag aus dem Lauf: Figur bremst auf {vmin:.0f} cm/s (soll >= {0.6 * run:.0f})")
@@ -4433,6 +4433,75 @@ if PART == "schweif_versuch":
 if PART == "schlag_bild":
     STEPS = [(6.0, setup), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (10.0, vor_puppe), (10.1, seitenkamera), (10.2, f_taste), (10.55, bild("Schlag_B1")),
              (10.7, f_taste), (11.5, f_taste), (11.9, bild("Schlag_B3")), (12.4, f_taste), (12.9, bild("Schlag_B4")), (13.4, f_taste), (14.0, bild("Schlag_B5")), (14.4, bild("Schlag_B5b")), (16.0, None)]
+
+
+# S7even 20.10. 5.19 (Bild: Bogen hinter der Schulter, „verdreht zu stark den Körper“): Hand auf der Bogenachse? Lage des Bogen-Actors je Bild im Schlag
+def sm_probe(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        bk = pawn().get_editor_property("AshBogen")
+        k = pawn().get_editor_property("AshKampf")
+        if not sk:
+            return
+        g, o, u = (sk.get_socket_location(n) for n in ("griff", "spitze_o", "spitze_u"))
+        hl = m.get_socket_location("hand_l")
+        ax = (o - u); L = ax.length(); ax = ax / L
+        t = (hl - u).dot(ax)
+        d = ((hl - u) - ax * t).length()
+        rel = it.get_editor_property("root_component").get_editor_property("relative_location") if it else None
+        if label == 10.1:
+            print(f"{TAG} SM Ruhe: spitze_o höher als spitze_u um {o.z - u.z:.0f} cm; Griff-Sockel 'griff' {(g - u).dot(ax):.0f} cm über spitze_u")
+        st.setdefault("sm", []).append((label, k.get_editor_property("Schlag") if k else None, round(bk.get_editor_property("SchlagVersatzAlpha"), 2), round(d, 1), round(t - (g - u).dot(ax), 1), round(L),
+                                        [round(v, 1) for v in (rel.x, rel.y, rel.z)] if rel else None, round(m.get_socket_rotation("spine_03").yaw - pawn().get_actor_rotation().yaw)))
+    return fn
+
+
+def sm_auswerten(alle=True):
+    L = st.pop("sm", [])
+    for x in L:
+        if alle or x[3] > 22:
+            print(f"{TAG} SM t={x[0]} Schlag {x[1]} Alpha {x[2]} | Hand von der Bogenachse {x[3]} cm, längs {x[4]:+} cm vom Griff (Bogen {x[5]} cm) | Actor relativ {x[6]} | Brust gegen Figur {x[7]}°")
+    je = {}
+    for x in L:
+        je.setdefault(x[1], []).append(x[3])
+    print(f"{TAG} SM je Schlag: Hand von der Bogenachse min/max cm {{k: (min(v), max(v)) for k, v in je.items()}}")
+
+
+def sd_probe(label):
+    def fn():
+        m = pawn().get_editor_property("mesh"); ai = m.get_anim_instance()
+        rs = unreal.RelativeTransformSpace.RTS_COMPONENT
+        import math
+        def vorn(b):   # Vorwärtsrichtung des Knochens in der Waagerechten (Bauteil-Raum; Knochen-Y zeigt bei MH nach vorn-ähnlich – wir nehmen die Achse, die beim Becken am ehesten nach vorn (-Y Bauteil) zeigt)
+            q = m.get_socket_transform(b, rs).rotation
+            best = None
+            for ax in (unreal.Vector(1, 0, 0), unreal.Vector(0, 1, 0), unreal.Vector(0, 0, 1), unreal.Vector(-1, 0, 0), unreal.Vector(0, -1, 0), unreal.Vector(0, 0, -1)):
+                v = q.rotate_vector(ax); v.z = 0.0
+                if best is None or abs(v.y) > abs(best.y):
+                    best = v
+            return best
+        def gier(v):
+            return math.degrees(math.atan2(v.x, -v.y))
+        pv, sv, hv = vorn("pelvis"), vorn("spine_03"), vorn("head")
+        w = {sl: round(ai.blueprint_get_slot_montage_local_weight(sl), 2) for sl in ("UpperBody", "DefaultSlot", "StateSlot")}
+        print(f"{TAG} SD t={label} Montage {montage_anim()} Kanäle {w} | Becken {gier(pv):+.0f}° Brust {gier(sv):+.0f}° Kopf {gier(hv):+.0f}° gegen die Figur; Brust-Becken {((gier(sv) - gier(pv) + 180) % 360) - 180:+.0f}°")
+    return fn
+
+
+if PART == "schlag_drehung":   # S7even 20.10.: „beim Schlagen verdreht er zu stark den Körper“ – Becken gegen Brust im Spiel, Kanalgewichte
+    STEPS = [(6.0, setup), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (10.0, vor_puppe), (10.1, sd_probe(0.0)), (10.2, f_taste)] +             [(10.2 + i * 0.1, sd_probe(round(i * 0.1, 1))) for i in range(1, 11)] + [(11.4, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+if PART == "schlag_mass_kette":   # ganze Kette B1–B5 mit Standardkamera, Bilder 0,3 s nach jedem Druck
+    STEPS = [(6.0, setup), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (10.0, vor_puppe), (10.2, f_taste), (10.5, bild("Kette_B1")), (10.7, f_taste), (11.3, bild("Kette_B2")),
+             (11.5, f_taste), (12.1, bild("Kette_B3")), (12.4, f_taste), (12.9, bild("Kette_B4")), (13.4, f_taste), (14.0, bild("Kette_B5")), (14.5, bild("Kette_B5b"))] +             [(10.2 + i * 0.05, sm_probe(round(10.2 + i * 0.05, 2))) for i in range(96)] + [(15.3, lambda: sm_auswerten(False)), (15.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+if PART == "schlag_mass":
+    STEPS = [(6.0, setup), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (10.0, vor_puppe), (10.1, sm_probe(10.1)), (10.2, f_taste)] +             [(10.25 + i * 0.05, sm_probe(round(10.25 + i * 0.05, 2))) for i in range(22)] + [(11.4, sm_auswerten), (11.6, None)]
+    STEPS.sort(key=lambda x: x[0])
 
 
 if "STEPS" not in globals():

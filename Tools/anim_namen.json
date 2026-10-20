@@ -353,6 +353,8 @@
 "UE5_Aim_Crouch_A_Loop_Seq_MH": "A_Ash_Bow_Aim_Loop_Crouch",
 "UE5_Attack_01_Seq_MH": "A_Ash_Bow_Melee_1",
 "UE5_Attack_01_Seq_MH_Oben": "A_Ash_Bow_Melee_1_Upper",
+"UE5_Attack_04_Seq_MH": "A_Ash_Bow_Melee_1_Calm",
+"UE5_Attack_04_Seq_MH_Oben": "A_Ash_Bow_Melee_1_Calm_Upper",
 "UE5_Attack_02_Seq_MH": "A_Ash_Bow_Melee_2",
 "UE5_Attack_02_Seq_MH_Oben": "A_Ash_Bow_Melee_2_Upper",
 "UE5_Attack_05_Seq_MH": "A_Ash_Bow_Melee_3",

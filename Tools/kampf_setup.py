@@ -101,6 +101,17 @@ A.update({"B1": "UE5_Attack_01_Seq", "B2": "UE5_Attack_02_Seq", "B3": "UE5_Attac
 # S7even 19.10. Handtest: Nahkampf-Kette wie im Paket-Zustandsautomaten (Melee: Attack_01 -> 02 -> 05 -> 07 -> 09_RM2, der Salto),
 # Schuss-Kombo wie im Paket (Range Combo: Attack_10 -> 13 -> 14, Pfeil bei 0,34/0,16/0,15 s Animationszeit)
 A.update({"B3": "UE5_Attack_05_Seq", "B4": "UE5_Attack_07_Seq", "B5": "UE5_Attack_09_RM2_Seq", "S1": "UE5_Attack_10_Seq", "S2": "UE5_Attack_13_Seq", "S3": "UE5_Attack_14_Seq"})
+# S7even 20.10. („beim Schlagen verdreht er zu stark den Körper“, gemessen: Attack_01 dreht die Brust 110° gegen das Becken): erster Schlag = Attack_04 (31°)
+A.update({"B1": "UE5_Attack_04_Seq"})
+
+
+def oben(quelle):
+    # Oberkörper-Kopie eines Clips: seit der Namensordnung 20.10. heißen sie …_Upper (Zuordnung anim_namen.json), neue Kopien ebenso
+    n = quelle.split('/')[-1]
+    kopie = _NAMEN.get(n + "_MH_Oben", n + "_MH_Oben")   # nicht neu(): in "einstieg" heißt eine Liste so
+    if kopie != n + "_MH_Oben":
+        return mh(quelle).rsplit('/', 1)[0] + '/' + kopie
+    return mh(quelle) + "_Oben"
 SCHUSS_ZEIT = {"S1": 0.34, "S2": 0.16, "S3": 0.15}   # Paket-Marke Shoot_Arrow (Animationssekunden; im Spiel / SCHLAG_RATE_SCHUSS = 1,0 -> gleich)
 import os
 NUR = [r for r in os.environ.get("ASH_KAMPF_NUR", "").split(",") if r]   # z. B. ASH_KAMPF_NUR=B1,B2,B3,B4,B5: marken/werte nur für diese Rollen
@@ -216,9 +227,9 @@ if PART == "zeilen":
     neu = []
     # Oberkörper-Kopien (ohne Root Motion, Root Lock): einmal anlegen. Nach `marken` die *_Oben-Dateien löschen und `zeilen` neu laufen lassen.
     for rolle in OBEN_ALLE:
-        if not eal.does_asset_exist(mh(A[rolle]) + "_Oben"):
-            eal.duplicate_asset(mh(A[rolle]), mh(A[rolle]) + "_Oben")
-        k = unreal.load_asset(mh(A[rolle]) + "_Oben")
+        if not eal.does_asset_exist(oben(A[rolle])):
+            eal.duplicate_asset(mh(A[rolle]), oben(A[rolle]))
+        k = unreal.load_asset(oben(A[rolle]))
         k.set_editor_property("enable_root_motion", False)
         k.set_editor_property("force_root_lock", True)
         eal.save_loaded_asset(k, only_if_is_dirty=False)
@@ -226,7 +237,7 @@ if PART == "zeilen":
         zeile = f"Faust_{rolle}"
         vorlage = next(r for r in rows if r[0] == VORLAGE.get(rolle, "Attack_Common_A1"))
         ziel = (f"{ZIEL}/{DREH_ZEILEN[rolle[7:]]}_MH" if rolle.startswith("Drehen_") else
-                mh(A[rolle]) if not rolle.endswith("_Oben") else mh(A[rolle[:-5]]) + "_Oben")
+                mh(A[rolle]) if not rolle.endswith("_Oben") else oben(A[rolle[:-5]]))
         name = ziel.split("/")[-1]
         r = [zeile] + list(vorlage[1:])
         r[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{name}'\"", r[2])
@@ -389,7 +400,7 @@ if PART == "einstieg":
     namen = [x[0] for x in rows]
     for rolle in OBEN_BOGEN:
         # Oberkörper-Kopie wie bei den Faust-Schlägen (zeilen): ohne Root Motion, Wurzel gesperrt; Zeile = Ganzkörper-Zeile im Kanal UpperBody
-        ziel = mh(A[rolle]) + "_Oben"
+        ziel = oben(A[rolle])
         if not eal.does_asset_exist(ziel):
             eal.duplicate_asset(mh(A[rolle]), ziel)
         k = unreal.load_asset(ziel)
@@ -398,13 +409,13 @@ if PART == "einstieg":
         eal.save_loaded_asset(k, only_if_is_dirty=False)
         voll = next(x for x in rows if x[0] == f"Faust_{rolle}")
         name = ziel.split("/")[-1]
-        neu = [f"Faust_{rolle}_Oben", voll[1], re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{name}'\"", voll[2])]
-        neu[2] = re.sub(r"SlotName=\"?[A-Za-z]+\"?", 'SlotName="UpperBody"', neu[2])
-        if neu[0] in namen:
-            rows[namen.index(neu[0])] = neu
+        neu_zeile = [f"Faust_{rolle}_Oben", voll[1], re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{ziel}.{name}'\"", voll[2])]
+        neu_zeile[2] = re.sub(r"SlotName=\"?[A-Za-z]+\"?", 'SlotName="UpperBody"', neu_zeile[2])
+        if neu_zeile[0] in namen:
+            rows[namen.index(neu_zeile[0])] = neu_zeile
         else:
-            rows.append(neu)
-            namen.append(neu[0])
+            rows.append(neu_zeile)
+            namen.append(neu_zeile[0])
     for rolle in [r_ for r_ in ROLLEN if r_[:1] in ("B", "S")]:
         for zn in (f"Faust_{rolle}", f"Faust_{rolle}_Oben"):
             r = next(x for x in rows if x[0] == zn)
@@ -764,7 +775,7 @@ if PART == "schwung":
     A = auswahl()
     fertig = []
     for k, rolle in enumerate(SCHLAEGE):
-        for pfad in [mh(A[rolle])] + ([mh(A[rolle]) + "_Oben"] if rolle in OBEN_ALLE else []):
+        for pfad in [mh(A[rolle])] + ([oben(A[rolle])] if rolle in OBEN_ALLE else []):
             n = unreal.load_asset(pfad)
             if "AshTon" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
                 AL.remove_animation_notify_events_by_track(n, "AshTon")
