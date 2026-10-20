@@ -45,3 +45,7 @@ Nicht OK, als Befunde 3–9 unten.
 - Ich-Sicht gespannt (`ego_bild`): Holz rechts neben der Faust (7,3 cm), Hartholz 3,2, Legende 2,3 neben der Achse (`faust_mass`).
 - Gebaut: Sockel nur verschoben (`bogen_griff.py faust`), zuletzt auf die tiefe Faustmitte (0 cm Rest); Zugweg und `pfeil_seite` (2,5 / 3,0 / 7,0) nachgezogen. S7even: „beide noch nicht ganz in der Mitte, Holz zu weit vorne“ (zur ersten Fassung), die zweite Fassung nicht mehr beurteilt → „Stop, merke dir den Stand“.
 - Rückweg: `git revert` des Commits „Griff-Sockel auf die Faustmitte“, oder Sockel am PC selbst legen.
+
+## Nacht 21.10. ohne S7even
+- Erledigt: Crafting-Liste neu, `check_recipe_info` grün, Low-Poly-Liste, Handtest-Seite Gruppe 6, STAND gekürzt, `pfeil_mass` hinter das Erstladen, Koop-Prüfungen `koop_ziel`/`koop_r1`/`koop_halter` grün.
+- Offen: `koop_gehen` rot (Geh-Taste erreicht den Server nicht), Zucken-Quelle beim Ausrüsten.

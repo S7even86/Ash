@@ -2475,3 +2475,16 @@ if (STEPS.includes("lesen_knoten")) {
     console.log(n.refPath.split(".").pop(), i.type_id, JSON.stringify(i.input_pins.map(p => [p.name, p.default_value ?? "", (p.connected_pins ?? []).map(c => c.node?.refPath?.split(".").pop() ?? c).join("+")])));
   }
 }
+if (STEPS.includes("lesen_props")) {   // node Tools/add_bogen.mjs lesen_props <Graph-RefPath> <Titel-Regex> <Prop1,Prop2>
+  const k = STEPS.indexOf("lesen_props"); const g = { refPath: STEPS[k + 1] }, rx = new RegExp(STEPS[k + 2]), props = STEPS[k + 3].split(",");
+  const OT = "editor_toolset.toolsets.object.ObjectTools";
+  for (const n of await call("find_nodes", { graph: g, title: "" })) {
+    if (!rx.test(n.refPath)) continue;
+    let p = ""; try { p = await call("get_properties", { instance: n, properties: props }, OT); } catch (e) { p = "? " + e.message.slice(0, 100); }
+    console.log(n.refPath.split(".").pop(), typeof p === "string" ? p.slice(0, 300) : JSON.stringify(p).slice(0, 300));
+  }
+}
+if (STEPS.includes("lesen_knoten_voll")) {   // node Tools/add_bogen.mjs lesen_knoten_voll <Graph-RefPath> <Titel>
+  const k = STEPS.indexOf("lesen_knoten_voll"); const g = { refPath: STEPS[k + 1] };
+  for (const n of await call("find_nodes", { graph: g, title: STEPS[k + 2] })) console.log(n.refPath.split(".").pop(), JSON.stringify(await info(n)).slice(0, 1500));
+}

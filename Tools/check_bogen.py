@@ -4283,7 +4283,7 @@ def ed_probe():
     name = (montage_anim() or (mo.get_name() if mo else None))
     try:
         li = ai.get_linked_anim_graph_instance_by_tag("AshJessSchicht") or ai
-        halt = (li.get_editor_property("AshHaltung"), li.get_editor_property("AshHasItem"), round(ai.get_editor_property("AshZielAlpha"), 2),
+        halt = (li.get_editor_property("AshHaltung"), round(ai.get_editor_property("AshBogenYaw")), round(ai.get_editor_property("AshBogenPitch")), round(ai.get_editor_property("AshZielAlpha"), 2),
                 round(ai.blueprint_get_slot_montage_local_weight("UpperBody"), 2), li.get_editor_property("AshUseStanceLayer"), ai.get_editor_property("AshBogen"),
                 round(ai.blueprint_get_slot_montage_local_weight("StateSlot"), 2), round(ai.blueprint_get_slot_montage_local_weight("DefaultSlot"), 2))
     except Exception as e:
@@ -4312,7 +4312,7 @@ def ed_auswerten():
         dt = max(b[0] - a[0], 1e-3)
         vr, vl = round((b[4] - a[4]).length() / dt), round((b[5] - a[5]).length() / dt)
         k = (b[1], b[2], b[6])
-        if k != letzt or vr > 300 or vl > 300 or 6.85 <= b[0] <= 7.15:
+        if k != letzt or vr > 300 or vl > 300 or 6.85 <= b[0] <= 7.25:
             hl, hr = b[5], b[4]
             print(f"{TAG} ED t={b[0]:.2f} Zustand {b[1]} Montage {b[2]}@{b[3]} Haltung/Item/ZielAlpha/UpperBody {b[6]} | Zughand {vr} Bogenhand {vl} cm/s"
                   f" | hand_l ({hl.x:.1f},{hl.y:.1f},{hl.z:.1f}) hand_r ({hr.x:.1f},{hr.y:.1f},{hr.z:.1f})")
@@ -4657,6 +4657,87 @@ if PART == "koop_ziel":
     STEPS = [(7.0, setup), (7.2, an_platz), (7.3, geben("Ammo_Arrow_Wood", 5)), (7.5, equip("Weapon_Bow")), (7.8, gast_start), (11.5, kz_probe("gesenkt")), (11.6, rechts(False)), (11.7, gast_taste(False, False)),
              (13.5, kz_probe("zielend")), (13.6, links(False)), (13.7, gast_taste(True, False)), (15.2, kz_probe("gespannt")), (15.3, links(True)), (15.4, gast_taste(True, True)), (15.8, rechts(True)), (15.9, gast_taste(False, True)),
              (17.0, kz_probe("danach gesenkt")), (17.2, kz_auswerten), (17.4, None)]
+
+
+# STAND Punkt 11 (Koop): kommt die Geh-Taste beim Server an? Gast drückt (AshGehenTaste in seiner Welt), Host-Welt muss AshGehen + Gehtempo zeigen
+def kg_taste():
+    eigene_c = unreal.GameplayStatics.get_player_controller(welten()[1], 0).get_controlled_pawn()
+    eigene_c.call_method("AshGehenTaste")
+
+
+def kg_pruefen(label, soll):
+    def fn():
+        gs = gast_pc().get_controlled_pawn()
+        gc = unreal.GameplayStatics.get_player_controller(welten()[1], 0).get_controlled_pawn()
+        out = {}
+        for n, p in (("Host-Welt", gs), ("Gast-Welt", gc)):
+            out[n] = (p.get_editor_property("AshGehen"), round(p.get_editor_property("RunSpeed")), round(p.get_editor_property("WalkSpeed")))
+        print(f"{TAG} Koop Gehen {label}: {out}")
+        for n, (g, run, walk) in out.items():
+            if g != soll:
+                err(f"Koop Gehen {label}: AshGehen in der {n} {g}, erwartet {soll}")
+            if soll and run != walk:
+                err(f"Koop Gehen {label}: Lauftempo in der {n} {run}, erwartet Gehtempo {walk}")
+    return fn
+
+
+def kg_direkt():
+    gs = gast_pc().get_controlled_pawn(); gc = unreal.GameplayStatics.get_player_controller(welten()[1], 0).get_controlled_pawn()
+    for n, p in (("Host-Welt", gs), ("Gast-Welt", gc)):
+        try:
+            p.call_method("AshGehenTempo")
+        except Exception as e:
+            print(f"{TAG} Koop Gehen direkt {n}: Aufruf ? {e}")
+        print(f"{TAG} Koop Gehen direkt {n}: AshGehen {p.get_editor_property('AshGehen')}, LaufTempo {p.get_editor_property('AshLaufTempo')}, RunSpeed {p.get_editor_property('RunSpeed')}, MaxWalk {p.get_editor_property('character_movement').get_editor_property('max_walk_speed')}")
+
+
+if PART == "koop_gehen_diag":
+    STEPS = [(7.0, setup), (7.6, gast_start), (9.6, kg_taste), (10.6, kg_pruefen("Gehen an", True)), (10.7, kg_direkt), (11.0, None)]
+
+
+if PART == "koop_gehen":
+    STEPS = [(7.0, setup), (7.6, gast_start), (9.5, kg_pruefen("vorher", False)), (9.6, kg_taste), (10.6, kg_pruefen("Gehen an", True)), (10.7, kg_taste), (11.7, kg_pruefen("Gehen aus", False)), (12.0, None)]
+
+
+# Wartet auf S7even: „Halterungen: Koop-Test“ – Gast steckt den Bogen weg: zeigt die Host-Welt ihn am Rücken des Gasts (AC_AshHolster-Teile)?
+def kh_teile(p):
+    h = next((c for c in p.get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshHolster"), None)
+    if not h:
+        return None
+    out = []
+    for c in h.get_editor_property("Teile"):
+        sm = c.get_editor_property("static_mesh")
+        if sm and c.is_visible() and not c.get_editor_property("hidden_in_game"):
+            out.append((sm.get_name(), str(c.get_attach_socket_name())))
+    return out
+
+
+def kh_pruefen(label, soll_sichtbar):
+    def fn():
+        gs = gast_pc().get_controlled_pawn()
+        gc = unreal.GameplayStatics.get_player_controller(welten()[1], 0).get_controlled_pawn()
+        a, b = kh_teile(gs), kh_teile(gc)
+        print(f"{TAG} Koop Halter {label}: Host sieht am Gast {a}, Gast selbst {b}")
+        if a is None or b is None:
+            err(f"Koop Halter {label}: kein AshHolster"); return
+        if bool(a) != soll_sichtbar or bool(b) != soll_sichtbar:
+            err(f"Koop Halter {label}: sichtbar Host {bool(a)} / Gast {bool(b)}, erwartet {soll_sichtbar}")
+        if sorted(a) != sorted(b):
+            err(f"Koop Halter {label}: Host und Gast sehen Verschiedenes")
+    return fn
+
+
+def gast_leer():
+    def fn():
+        m = gast_mgr(); hb = m.get_editor_property("PlayerHotbar")
+        leer = next(i for i, (r, _, _) in enumerate(slots(hb, 12)) if not r or r == "None")
+        m.call_method("TryToSelectHotbarSlot_Server", (leer,))
+    return fn
+
+
+if PART == "koop_halter":
+    STEPS = [(7.0, setup), (7.6, gast_start), (10.5, kh_pruefen("Bogen in der Hand", False)), (10.6, gast_leer()), (13.0, kh_pruefen("Bogen weggesteckt", True)),
+             (13.1, lambda: gast_mgr().call_method("TryToSelectHotbarSlot_Server", (st["gslot"],))), (15.5, kh_pruefen("wieder gezogen", False)), (15.8, None)]
 
 
 if "STEPS" not in globals():

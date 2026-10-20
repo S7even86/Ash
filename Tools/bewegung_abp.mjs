@@ -1124,7 +1124,37 @@ async function haltung4() {
   await call("write_graph_dsl", { graph, code: AshUpdateCode(`(Class|ABPAshPlayerMH|GetAshHaltung :self (Utilities|Casting|CastToABP_AshPlayer_MH :Object (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent))))`) });
   console.log("ASH-BEW haltung4", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
 }
+// 21.10. (STAND Punkt 11, Koop-Prüfung check_bogen koop_gehen): AshGehenTempo lief nur in AshGASPMove, also nur beim bewegten, lokal gesteuerten
+// Pawn – der Server ließ den Gast mit Lauftempo weiter (Gummiband). Jetzt setzt die Taste bzw. das Server-Ereignis das Tempo sofort selbst.
+async function gehen_tempo() {
+  const CHARB = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  const blueprint = { refPath: CHARB };
+  const eg = { refPath: `${CHARB}:EventGraph` };
+  for (const ev of ["AshServerGehen", "AshServerJoggen"]) {
+    const node = (await call("find_nodes", { graph: eg, title: ev })).find(n => /CustomEvent/.test(n.refPath));
+    const ei = await info(node);
+    const set = ei.output_pins.find(p => p.name === "then")?.connected_pins?.[0]?.node;
+    if (!set) throw new Error(`${ev}: kein Set-Knoten`);
+    const si = await info(set);
+    const weiter = si.output_pins.find(p => p.name === "then")?.connected_pins?.[0]?.node;
+    if (weiter && /AshGehenTempo/.test((await info(weiter)).type_id ?? "")) { console.log(`ASH-BEW gehen_tempo: ${ev} schon da`); continue; }
+    const c = await call("create_node", { graph: eg, type_id: "CallFunction|AshGehenTempo", pos: { x: 600, y: 6200 + (ev === "AshServerJoggen" ? 250 : 0) } });
+    const ci = await info(c);
+    await link(set, si, "then", c, ci, "execute");
+  }
+  const fg = { refPath: `${CHARB}:AshGehenTaste` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshGehenTaste ()
+  (Variables|Default|SetAshGehen (not (Variables|Default|GetAshGehen)))
+  (CallFunction|AshGehenTempo)
+  (if (Variables|Default|GetAshGehen)
+    (CallFunction|AshServerGehen)
+    (else
+      (CallFunction|AshServerJoggen))))` });   // if/else als letzte Form (DSL-Falle: Anweisungen danach gehen verloren)
+  console.log("ASH-BEW gehen_tempo", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
+}
 if (step === "bewegung") await bewegung();
+else if (step === "gehen_tempo") await gehen_tempo();
 else if (step === "haltung4") await haltung4();
 else if (step === "fackel_kette") await fackel_kette();
 else if (step === "umziehen") { await umziehen(SCHICHT, [[C(OLD_BODY), C(SCHICHT)]]); await umziehen(FIGUR, [[C(OLD_BODY), C(SCHICHT)], [C(BEWEG), C(FIGUR)]]); }
