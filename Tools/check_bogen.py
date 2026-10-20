@@ -3932,10 +3932,11 @@ def zuck_auswerten():
 
 if PART == "pfeil_mass":   # 19.10. abends: Bogen wählbar, z. B. „pfeil_mass Ash_Bow_Legend“ (S7even: Pfeilspitze bei Legend/Hartholz passt nicht)
     PM_BOGEN = next((a for a in sys.argv[2:] if a in BOGEN_REIHEN), "Weapon_Bow")
-    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(PM_BOGEN)), (8.3, zustand_ist("bereit", 1)),
-             (8.5, rechts(False))] + [(8.5 + i / 60.0, zuck_probe) for i in range(1, 75)] + [(9.8, zuck_auswerten), (9.9, pfeil_mass("zielend")),
-             (9.91, bild(f"Pfeil_{PM_BOGEN}_zielend_hinten")), (9.92, seitenkamera), (9.96, bild(f"Pfeil_{PM_BOGEN}_zielend")),
-             (10.0, links(False)), (11.3, pfeil_mass("gespannt")), (11.35, bild(f"Pfeil_{PM_BOGEN}_gespannt")), (12.6, pfeil_mass("gespannt spät")), (12.7, links(True)), (13.2, rechts(True)), (13.6, None)]
+    # 21.10.: Zeiten hinter das Erstladen (Pfeil ziehen 8,75–9,5 s) gelegt, „bereit“ erst bei 10,0 s
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip(PM_BOGEN)), (10.0, zustand_ist("bereit", 1)),
+             (10.2, rechts(False))] + [(10.2 + i / 60.0, zuck_probe) for i in range(1, 75)] + [(11.5, zuck_auswerten), (11.6, pfeil_mass("zielend")),
+             (11.61, bild(f"Pfeil_{PM_BOGEN}_zielend_hinten")), (11.62, seitenkamera), (11.66, bild(f"Pfeil_{PM_BOGEN}_zielend")),
+             (11.7, links(False)), (13.0, pfeil_mass("gespannt")), (13.05, bild(f"Pfeil_{PM_BOGEN}_gespannt")), (14.3, pfeil_mass("gespannt spät")), (14.4, links(True)), (14.9, rechts(True)), (15.3, None)]
 
 
 # S7even 19.10. abends (Bild): „Finger nicht an der Sehne und am Pfeilende“ – AshString_R liegt fest an hand_r, die Finger krümmen sich in der
