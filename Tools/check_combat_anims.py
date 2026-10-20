@@ -5,6 +5,8 @@ import io
 import unreal
 
 TAG = "ASH-CANIMCHECK"
+# 20.10.: veraltet – erwartet die Ninja-Treffer von Paket 7a, seit 12.10. durch die Survival-Pack-Clips ersetzt (Animations-Ordnung 20.10.).
+raise SystemExit(f"{TAG} veraltet seit 12.10. (Ninja-Treffer aus Paket 7a); Kampf-Animationen prüft check_kampf.py / check_bogen.py schlag")
 R = "/Game/Ash/Characters/Animations/Retargeted"
 errs = []
 WANT = {"Ash_Dodge_Roll": "Roll_MH", "Ash_HitReact_F": "NinjaTorsoHit_01_MH", "Ash_HitReact_B": "NinjaTorsoBackHit_01_MH",

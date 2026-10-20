@@ -87,3 +87,37 @@ Alles mit dem Bogen kommt jetzt aus dem Paket Archer Animset Pro (deine Auswahl 
 | 4.13 | von einer Kante fallen (Tisch, Felsen) | Fall-Schleife, Landung mit Abfang-Schritt; der normale Sprung bleibt wie bisher | |
 | 4.14 | Bogen aus der Schnellleiste ziehen und wegstecken | Archer-Ziehen über die Schulter vom Rücken; der Bogen erscheint im richtigen Moment in der Hand | |
 | 4.15 | Koop: dein Freund geht mit Bogen los und hält an (laufend, zielend, geduckt) | bei ihm kein Ruck oder Zurückspringen beim Anlauf- und Stopp-Schritt (die Schritte startet der Server) | |
+
+## Runde 5 – Zielen, Spannen, Schießen mit Essential Bow (19.–20.10.)
+
+Seit 19.10. kommen Zielen, Spannen, Lösen, Nachladen, Hüftschuss-Kombo und Nahkampf-Kette aus dem Paket **Essential Bow and Arrow**; die Bewegung bleibt Archer.
+Zum Abhaken: Seite **Handtest Bogen Essential** https://claude.ai/artifact/6frJJQJVKNsQGaUDAmjAvS. Urteile vom 20.10. abends und die Befunde: `docs/tests/2026-10-20-bogen-essential-handtest-befunde.md`.
+
+| Nr. | Was tun | Worauf achten | Ergebnis 20.10. |
+|---|---|---|---|
+| 5.1 | Bogen ziehen, Pfeile im Inventar | erst der Zieh-Clip, dann zieht die Figur aus der gesenkten Haltung einen Pfeil (Reload_Hip), kein Anheben davor; danach liegt der Pfeil im Bogen | nicht OK (Schuss-Ansatz) → gebaut, offen |
+| 5.2 | Übergänge nach dem Laden | keine springenden Hände, kein Rutsch in die Grundhaltung | OK |
+| 5.3 | ohne Pfeile ziehen, dann Pfeile geben; oder Köcher leer schießen und Pfeile aufheben | erst der Reload-Clip, dann der Pfeil | nicht OK → gebaut, offen |
+| 5.4 | rechte Taste drücken / loslassen | glattes Anlegen und Senken, Pfeil liegt drin | OK |
+| 5.5 | zielend und gespannt von hinten/seitlich | Sehne zwischen Zeige- und Mittelfinger, Pfeilende auf der Sehne | OK |
+| 5.6 | von hinten über die Schulter, alle drei Bögen | Pfeil rechts am Holz vorbei | OK |
+| 5.7 | linke Taste halten | ein durchgehendes Spannen (~1 s), kein Ruck am Ende | OK |
+| 5.8 | jeden Bogen zielend ansehen | eingestellte Griff-Lage, Legende 1,5-mal so dick | OK |
+| 5.9 | zielend hoch/runter schauen | Bogen neigt sich mit | OK |
+| 5.10 | geduckt anlegen, spannen, schießen | geduckte Haltungen | OK |
+| 5.11 | voll spannen, loslassen | Ton, Pfeil zur Bildmitte, Schweif, Nachladen aus dem Köcher | OK |
+| 5.12 | Übergang nach dem Nachladen | glatt | OK |
+| 5.13 | auf einen Banditen schießen | Pfeil steckt, einer weniger | OK |
+| 5.14 | dreimal Linksklick ohne Zielen | drei Hüftschüsse, zweiter nach 0,5 s, Ausfallschritt beim dritten | „noch optimieren“, offen |
+| 5.15 | Rückmeldung je Kombo-Schuss | Ton, Mündungs-Effekt, Kamera-Ruck, Sehne an der Zughand, Schweif | „noch nicht so gut“ – Einzelheiten offen |
+| 5.16 | seitlich zur Kamera, Linksklick | Figur dreht hart in Blickrichtung | OK |
+| 5.17 | Kombo-Sehne | Sehne löst an der Schuss-Marke, nicht erst am Rollen-Ende | nicht OK → gebaut, offen |
+| 5.18 | ohne Pfeile links klicken | nichts | OK |
+| 5.19 | fünfmal F am Banditen | fünf Schläge bis zum Salto; Bogen bleibt in der Hand (Versatz nur bei den ersten drei) | nicht OK → gebaut, offen |
+| 5.20 | zielend F | kein Schlag | OK |
+| 5.21 | T | Fackel | OK |
+| 5.22 | Faust, Beil, Laufen | wie vor der Animations-Ordnung, keine T-Pose | OK |
+| 5.23 | zielen, ganz kurz links klicken | kein Schuss, Pfeil bleibt eingelegt | Befund 1 → gebaut, offen |
+| 5.24 | allererstes Ausrüsten in der Sitzung | kein Zucken vor dem Zieh-Clip | Befund 2 → umgangen (ZiehEin 0), offen |
+| E1 | Schulterkamera beim Zielen | ESRPG-Versatz bleibt | entschieden: so lassen |
+| E2 | Schweif | auch beim gezielten Schuss | gebaut |

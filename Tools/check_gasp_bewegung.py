@@ -26,6 +26,9 @@ NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").
 # Teile *_bew (Plan 2026-10-12-eigene-bewegung): echte Figur ohne GASP-Puppe, Bewegung aus ABP_AshBewegung (Linked Anim Graph)
 BEW = PART.endswith("_bew")
 WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal", "wasser_neu_normal") or PART.endswith("_figur") or BEW else SPIKE
+# 20.10.: Teile mit der Spike-Figur (grundlage, laufen …) sind veraltet – die Figur ist seit 14.10. gelöscht
+if WANT == SPIKE and _spike is None:
+    raise SystemExit(f"{PART}: veraltet – die Spike-Figur ist seit 14.10. gelöscht; es laufen nur die Teile *_normal, *_figur und *_bew (z. B. normal)")
 # Teile *_figur (Task 4+): echte Spielfigur mit Mischform -> dieselben GASP-Erwartungen wie bei der Probe-Figur
 GASP_FIG = WANT == SPIKE or PART.endswith("_figur")
 # Task 3: Probe-Figur, Körper aber mit der echten Kopie ABP_AshPlayer_MH (Klasse nur für den Lauf am Bauteil gesetzt)

@@ -2390,3 +2390,14 @@ if (STEPS.includes("melee_b13")) {
   await compile(BG, false);
   console.log("ASH-BG melee_b13 eingebaut");
 }
+
+// ---- Aufgabe 6 (20.10.): Zustand 7 Schnellschuss ist seit der Schuss-Kombo (Rollen 16–18) unerreichbar – BgSchnellStarten hat keinen Aufrufer mehr,
+// die Funktion fällt weg. Die Abfragen (== z 7) in BgTick/BgHalten/BgSpannRechnen/BgSchiessen/BgSehneHand und die Zeilen Ash_Bogen_Ess_Schnell_*
+// bleiben als totes Gut stehen (jede Funktion wird beim nächsten Umbau ohne sie neu geschrieben).
+if (STEPS.includes("schnell_weg")) {
+  if ((await graphNames(BG)).includes("BgSchnellStarten")) {
+    await call("remove_function_graph", { blueprint: { refPath: BG }, graph_name: "BgSchnellStarten" });
+    await compile(BG, false);
+    console.log("ASH-BG schnell_weg: BgSchnellStarten entfernt");
+  } else console.log("ASH-BG schnell_weg: schon weg");
+}
