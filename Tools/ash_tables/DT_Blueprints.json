@@ -9469,7 +9469,7 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_Wood"
 				},
-				"Amount": 6,
+				"Amount": 1,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -9478,9 +9478,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Linen"
+					"RowName": "Ash_PlantString"
 				},
-				"Amount": 12,
+				"Amount": 1,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -17776,7 +17776,7 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_Wood"
 				},
-				"Amount": 9,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -17785,9 +17785,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Linen"
+					"RowName": "Ash_PlantString"
 				},
-				"Amount": 18,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -17858,7 +17858,7 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_Wood"
 				},
-				"Amount": 12,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -17867,9 +17867,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Linen"
+					"RowName": "Ash_PlantString"
 				},
-				"Amount": 24,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24386,7 +24386,7 @@
 	{
 		"Name": "Ash_Recipe_HunterBow",
 		"ID": "Ash_Recipe_HunterBow",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HunterBow.Desc\", \"Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HunterBow.Desc\", \"Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Hunter.T_AshIcon_Ash_Bow_Hunter'",
 		"ResultItems": [
 			{
@@ -24406,9 +24406,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Wood_Oak"
 				},
-				"Amount": 8,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24419,7 +24419,7 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Sinew"
 				},
-				"Amount": 3,
+				"Amount": 1,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24472,108 +24472,9 @@
 		}
 	},
 	{
-		"Name": "Ash_Recipe_Longbow",
-		"ID": "Ash_Recipe_Longbow",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Longbow.Desc\", \"Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Long.T_AshIcon_Ash_Bow_Long'",
-		"ResultItems": [
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Bow_Long"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			}
-		],
-		"RequiredItems": [
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Wood_Oak"
-				},
-				"Amount": 4,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
-				},
-				"Amount": 6,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Sinew"
-				},
-				"Amount": 4,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			}
-		],
-		"RequiredTime": 40,
-		"Experience": 0,
-		"Tags":
-		{
-			"GameplayTags": [
-				{
-					"TagName": "EasyRPG.Items.Repairable"
-				},
-				{
-					"TagName": "EasyRPG.Items.Stance.Bow"
-				},
-				{
-					"TagName": "EasyRPG.Items.Weapon.Bow"
-				},
-				{
-					"TagName": "EasyRPG.Items.Usable.Charging"
-				},
-				{
-					"TagName": "EasyRPG.Items.Ammo.Arrow"
-				},
-				{
-					"TagName": "EasyRPG.Items.AmmoRequired"
-				}
-			],
-			"ParentTags": [
-				{
-					"TagName": "EasyRPG.Items"
-				},
-				{
-					"TagName": "EasyRPG"
-				},
-				{
-					"TagName": "EasyRPG.Items.Stance"
-				},
-				{
-					"TagName": "EasyRPG.Items.Weapon"
-				},
-				{
-					"TagName": "EasyRPG.Items.Usable"
-				},
-				{
-					"TagName": "EasyRPG.Items.Ammo"
-				}
-			]
-		}
-	},
-	{
 		"Name": "Ash_Recipe_HunterBow_Gut",
 		"ID": "Ash_Recipe_HunterBow_Gut",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HunterBow.Desc\", \"Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HunterBow.Desc\", \"Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Hunter_Gut.T_AshIcon_Ash_Bow_Hunter_Gut'",
 		"ResultItems": [
 			{
@@ -24593,9 +24494,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Wood_Oak"
 				},
-				"Amount": 12,
+				"Amount": 3,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24606,7 +24507,7 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Sinew"
 				},
-				"Amount": 5,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24661,7 +24562,7 @@
 	{
 		"Name": "Ash_Recipe_HunterBow_Meister",
 		"ID": "Ash_Recipe_HunterBow_Meister",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HunterBow.Desc\", \"Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HunterBow.Desc\", \"Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Hunter_Meister.T_AshIcon_Ash_Bow_Hunter_Meister'",
 		"ResultItems": [
 			{
@@ -24681,9 +24582,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Wood_Oak"
 				},
-				"Amount": 16,
+				"Amount": 4,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -24694,211 +24595,13 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Sinew"
 				},
-				"Amount": 6,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 0,
-		"Tags":
-		{
-			"GameplayTags": [
-				{
-					"TagName": "EasyRPG.Items.Repairable"
-				},
-				{
-					"TagName": "EasyRPG.Items.Stance.Bow"
-				},
-				{
-					"TagName": "EasyRPG.Items.Weapon.Bow"
-				},
-				{
-					"TagName": "EasyRPG.Items.Usable.Charging"
-				},
-				{
-					"TagName": "EasyRPG.Items.Ammo.Arrow"
-				},
-				{
-					"TagName": "EasyRPG.Items.AmmoRequired"
-				}
-			],
-			"ParentTags": [
-				{
-					"TagName": "EasyRPG.Items"
-				},
-				{
-					"TagName": "EasyRPG"
-				},
-				{
-					"TagName": "EasyRPG.Items.Stance"
-				},
-				{
-					"TagName": "EasyRPG.Items.Weapon"
-				},
-				{
-					"TagName": "EasyRPG.Items.Usable"
-				},
-				{
-					"TagName": "EasyRPG.Items.Ammo"
-				}
-			]
-		}
-	},
-	{
-		"Name": "Ash_Recipe_Longbow_Gut",
-		"ID": "Ash_Recipe_Longbow_Gut",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Longbow.Desc\", \"Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Long_Gut.T_AshIcon_Ash_Bow_Long_Gut'",
-		"ResultItems": [
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Bow_Long_Gut"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			}
-		],
-		"RequiredItems": [
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Wood_Oak"
-				},
-				"Amount": 6,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
-				},
-				"Amount": 9,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Sinew"
-				},
-				"Amount": 6,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			}
-		],
-		"RequiredTime": 40,
-		"Experience": 0,
-		"Tags":
-		{
-			"GameplayTags": [
-				{
-					"TagName": "EasyRPG.Items.Repairable"
-				},
-				{
-					"TagName": "EasyRPG.Items.Stance.Bow"
-				},
-				{
-					"TagName": "EasyRPG.Items.Weapon.Bow"
-				},
-				{
-					"TagName": "EasyRPG.Items.Usable.Charging"
-				},
-				{
-					"TagName": "EasyRPG.Items.Ammo.Arrow"
-				},
-				{
-					"TagName": "EasyRPG.Items.AmmoRequired"
-				}
-			],
-			"ParentTags": [
-				{
-					"TagName": "EasyRPG.Items"
-				},
-				{
-					"TagName": "EasyRPG"
-				},
-				{
-					"TagName": "EasyRPG.Items.Stance"
-				},
-				{
-					"TagName": "EasyRPG.Items.Weapon"
-				},
-				{
-					"TagName": "EasyRPG.Items.Usable"
-				},
-				{
-					"TagName": "EasyRPG.Items.Ammo"
-				}
-			]
-		}
-	},
-	{
-		"Name": "Ash_Recipe_Longbow_Meister",
-		"ID": "Ash_Recipe_Longbow_Meister",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Longbow.Desc\", \"Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Long_Meister.T_AshIcon_Ash_Bow_Long_Meister'",
-		"ResultItems": [
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Bow_Long_Meister"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			}
-		],
-		"RequiredItems": [
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Wood_Oak"
-				},
-				"Amount": 8,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
-				},
-				"Amount": 12,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Sinew"
-				},
-				"Amount": 8,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			}
-		],
-		"RequiredTime": 40,
 		"Experience": 0,
 		"Tags":
 		{
@@ -29171,6 +28874,244 @@
 				},
 				{
 					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Linen_Flax",
+		"ID": "Ash_Recipe_Linen_Flax",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen_Flax.Desc\", \"Grob gewebtes Leinen aus Pflanzenfasern.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Cloth.T_Icon_Cloth'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Linen"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Flax"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 2,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_PlantString",
+		"ID": "Ash_Recipe_PlantString",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_PlantString.Desc\", \"Gedrehte Schnur aus Hanf oder Flachs. Ersatz für Tiersehne bei Bögen und Bindungen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_PlantString"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Hemp"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 3,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_PlantString_Flax",
+		"ID": "Ash_Recipe_PlantString_Flax",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_PlantString_Flax.Desc\", \"Gedrehte Schnur aus Hanf oder Flachs. Ersatz für Tiersehne bei Bögen und Bindungen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_PlantString"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Flax"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 3,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HunterBow_Pflanzenschnur",
+		"ID": "Ash_Recipe_HunterBow_Pflanzenschnur",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HunterBow_Pflanzenschnur.Desc\", \"Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Hunter.T_AshIcon_Ash_Bow_Hunter'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Bow_Hunter"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Wood_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_PlantString"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 30,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Bow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon.Bow"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable.Charging"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo.Arrow"
+				},
+				{
+					"TagName": "EasyRPG.Items.AmmoRequired"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Ammo"
 				}
 			]
 		}

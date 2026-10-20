@@ -194,6 +194,10 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_Grindstone"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Weapon_Bow"
 			}
 		]
 	},
@@ -416,6 +420,22 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_Grindstone"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Linen_Flax"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_PlantString"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_PlantString_Flax"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Weapon_Bow"
 			}
 		]
 	},

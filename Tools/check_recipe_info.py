@@ -11,6 +11,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 errs = []
 
 
+def station(liste):
+    # "Anvil2/Anvil3" -> {"Anvil"}: Stationsstufen sind dieselbe Station
+    import re as _re
+    return {_re.sub(r"\d+$", "", t) for t in liste.split("/") if t}
+
+
 def err(t):
     errs.append(t)
     print(f"{TAG} FEHLER {t}")
@@ -69,7 +75,8 @@ for r in rows:
     if u == "Fest":
         if want_list:
             err(f"{n}: 'Fest' ist nur für Rezepte ohne Liste gedacht (steht in {want_list})")
-    elif u != "Raus" and r["List"] != want_list:
+    elif u != "Raus" and station(r["List"]) != station(want_list):
+        # 21.10.: Stationsstufen (Anvil2/Anvil3, Furnace2 seit 11.10.) zählen als dieselbe Station wie die Grundliste des eingefrorenen Stands
         err(f"{n}: Liste '{r['List']}', in DT_CraftingLists steht '{want_list}'")
     if u in ("Start", "Beruf", "Fund") and not r["List"]:
         err(f"{n}: angebotenes Rezept ohne Liste")
@@ -84,6 +91,8 @@ for q in quality:
     base = byname.get(q)
     if base is None:
         err(f"Qualität: Grundrezept {q} fehlt")
+        continue
+    if base["Unlock"] == "Raus":   # 21.10.: gestrichene Grundrezepte (g14 Metallwerkzeuge der Werkbank) haben keine Qualitätsstufen mehr
         continue
     g, m = byname.get(q + "_Gut"), byname.get(q + "_Meister")
     want_lvl = min(max(int(base["ProfessionLevel"]) + 1, 2), 5)

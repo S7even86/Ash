@@ -17,6 +17,11 @@
 					{
 						"SurfaceType": "SurfaceType_Default",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Stone/SC_Footstep_Stone_Jog.SC_Footstep_Stone_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -69,6 +74,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -133,6 +143,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -207,6 +222,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Run/Wood/SC_Footstep_Wood_Run.SC_Footstep_Wood_Run'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -281,6 +301,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jump/Wood/SC_Footstep_Wood_Jump.SC_Footstep_Wood_Jump'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -355,6 +380,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Land/Wood/SC_Footstep_Wood_Land.SC_Footstep_Wood_Land'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -420,6 +450,11 @@
 					{
 						"SurfaceType": "SurfaceType_Default",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Stone/SC_Footstep_Stone_Jog.SC_Footstep_Stone_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -472,6 +507,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -536,6 +576,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -610,6 +655,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Run/Wood/SC_Footstep_Wood_Run.SC_Footstep_Wood_Run'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -684,6 +734,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jump/Wood/SC_Footstep_Wood_Jump.SC_Footstep_Wood_Jump'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -758,6 +813,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Land/Wood/SC_Footstep_Wood_Land.SC_Footstep_Wood_Land'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -823,6 +883,11 @@
 					{
 						"SurfaceType": "SurfaceType_Default",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Stone/SC_Footstep_Stone_Jog.SC_Footstep_Stone_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -875,6 +940,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -939,6 +1009,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1013,6 +1088,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Run/Wood/SC_Footstep_Wood_Run.SC_Footstep_Wood_Run'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1087,6 +1167,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jump/Wood/SC_Footstep_Wood_Jump.SC_Footstep_Wood_Jump'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1161,6 +1246,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Land/Wood/SC_Footstep_Wood_Land.SC_Footstep_Wood_Land'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1226,6 +1316,11 @@
 					{
 						"SurfaceType": "SurfaceType_Default",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Stone/SC_Footstep_Stone_Jog.SC_Footstep_Stone_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1278,6 +1373,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1342,6 +1442,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1416,6 +1521,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Run/Wood/SC_Footstep_Wood_Run.SC_Footstep_Wood_Run'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1490,6 +1600,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jump/Wood/SC_Footstep_Wood_Jump.SC_Footstep_Wood_Jump'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1564,6 +1679,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Land/Wood/SC_Footstep_Wood_Land.SC_Footstep_Wood_Land'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1629,6 +1749,11 @@
 					{
 						"SurfaceType": "SurfaceType_Default",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Stone/SC_Footstep_Stone_Jog.SC_Footstep_Stone_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1681,6 +1806,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1745,6 +1875,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1819,6 +1954,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Run/Wood/SC_Footstep_Wood_Run.SC_Footstep_Wood_Run'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1893,6 +2033,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jump/Wood/SC_Footstep_Wood_Jump.SC_Footstep_Wood_Jump'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -1967,6 +2112,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Land/Wood/SC_Footstep_Wood_Land.SC_Footstep_Wood_Land'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -2032,6 +2182,11 @@
 					{
 						"SurfaceType": "SurfaceType_Default",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Stone/SC_Footstep_Stone_Jog.SC_Footstep_Stone_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -2084,6 +2239,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -2148,6 +2308,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jog/Wood/SC_Footstep_Wood_Jog.SC_Footstep_Wood_Jog'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -2222,6 +2387,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Run/Wood/SC_Footstep_Wood_Run.SC_Footstep_Wood_Run'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -2296,6 +2466,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Jump/Wood/SC_Footstep_Wood_Jump.SC_Footstep_Wood_Jump'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":
@@ -2370,6 +2545,11 @@
 					{
 						"SurfaceType": "SurfaceType4",
 						"Sound": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Footsteps/Land/Wood/SC_Footstep_Wood_Land.SC_Footstep_Wood_Land'"
+					},
+					"Metal":
+					{
+						"SurfaceType": "SurfaceType6",
+						"Sound": "/Script/Engine.SoundCue'/Game/Ash/Systems/Physik/SC_AshSchritt_Metall.SC_AshSchritt_Metall'"
 					}
 				},
 				"SurfaceEffectData":

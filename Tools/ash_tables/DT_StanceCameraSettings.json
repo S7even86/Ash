@@ -6,11 +6,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -35,11 +35,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -64,11 +64,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -93,11 +93,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -122,11 +122,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -151,11 +151,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -180,11 +180,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -209,11 +209,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -222,10 +222,10 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 40,
-				"Z": 0
+				"Y": 50,
+				"Z": 30
 			},
-			"CameraLength": 75,
+			"CameraLength": 110,
 			"CameraLag": 30,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
@@ -238,11 +238,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -267,11 +267,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -296,11 +296,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -325,11 +325,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -354,11 +354,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -383,11 +383,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -412,11 +412,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
@@ -441,11 +441,11 @@
 			"CameraOffset":
 			{
 				"X": 0,
-				"Y": 0,
-				"Z": 45
+				"Y": 30,
+				"Z": 55
 			},
-			"CameraLength": 300,
-			"CameraLag": 10,
+			"CameraLength": 330,
+			"CameraLag": 8,
 			"MinPitch": -89.9,
 			"MaxPitch": 89.9
 		},
