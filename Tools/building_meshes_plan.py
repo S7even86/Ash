@@ -22,14 +22,15 @@ PLAN = {
                "FireParticles": dict(rel=(0.0, 0.0, 40.0)), "Light": dict(rel=(0.0, 0.0, 45.0)),
                "SupportChecker": dict(rel=(50.0, 50.0, 0.0)), "SupportChecker2": dict(rel=(50.0, -50.0, 0.0)),
                "SupportChecker3": dict(rel=(-50.0, -50.0, 0.0)), "SupportChecker4": dict(rel=(-50.0, 50.0, 0.0))}),
-    # Garden Potting Bench 85×37×77 (origin 1/5/39) × 1,8 = 153×67×139 (S7even 07.10.: größer, vorher 1,4): Kollision um die Bank, Skelett-Werkzeuge weg, Stützen ±64/±23
+    # Eigene Werkbank SM_AshWorkbench_001 (Blender, Tools/blender/make_workbench.py, S7even 20.10. Variante K) 181×78×186, Pivot unten Mitte,
+    # Vorderseite -Y (bis 19.10.: Garden Potting Bench × 1,8): Kollision ab 10 cm um das ganze Modell samt Rückwand, Stützen an den Beinen ±78/±26
     "Building_Workbench": dict(
         cls="/Game/Ash/Items/BP_AshWorkbench", parent=ESRPG_BO + "Placeable/BP_Building_Workbench", new=True,
-        mesh=V + "Garden_Potting_Bench/SM_Garden_Potting_Bench", scale=(1.8, 1.8, 1.8), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
-        comps={"BuildCollision": dict(rel=(1.0, 9.0, 77.0), extent=(77.0, 32.0, 64.0)),
+        mesh="/Game/Ash/Items/Workbench/SM_AshWorkbench_001", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={"BuildCollision": dict(rel=(0.0, 0.0, 98.0), extent=(91.0, 40.0, 88.0)),
                "SkeletalMesh": dict(skeletal=None),
-               "SupportChecker": dict(rel=(64.0, 23.0, 0.0)), "SupportChecker2": dict(rel=(64.0, -23.0, 0.0)),
-               "SupportChecker3": dict(rel=(-64.0, -23.0, 0.0)), "SupportChecker4": dict(rel=(-64.0, 23.0, 0.0))}),
+               "SupportChecker": dict(rel=(78.0, 26.0, 0.0)), "SupportChecker2": dict(rel=(78.0, -26.0, 0.0)),
+               "SupportChecker3": dict(rel=(-78.0, -26.0, 0.0)), "SupportChecker4": dict(rel=(-78.0, 26.0, 0.0))}),
     # MGE OldWoodenChest 112×52×37, Pivot unten Mitte: Kollision 56×26×19, Deckel-Skelett weg (ein Stück), Stützen ±45/±20
     "Building_Chest": dict(
         cls="/Game/Ash/Items/BP_AshChest", parent=ESRPG_BO + "Placeable/BP_Building_Chest", new=True,
