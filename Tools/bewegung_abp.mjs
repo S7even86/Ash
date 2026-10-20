@@ -58,7 +58,9 @@ const AshUpdateCode = (haltung, extra = "") => `(fn AshUpdate ()
       (Variables|Default|SetIsRun (> speed 550.0))
       (Variables|Default|SetIsOneHanded (== haltung 1))
       (Variables|Default|SetIsTwoHanded (== haltung 2))
-      (Variables|Default|SetCurrentWeapon (select (== haltung 3) 0 haltung))
+      ; 20.10. (Handtest Befund 2, check_bogen erstladen_diag): Haltung 4 (Bogen) gab CurrentWeapon 4 – im Paket undefiniert, die Hände sprangen
+      ; im Bild des Ausrüstens 70 cm nach hinten-oben, bevor der Bogen-Zweig überblendet war. Mit Bogen gilt im Paket „bloß“ (0).
+      (Variables|Default|SetCurrentWeapon (select (or (== haltung 3) (== haltung 4)) 0 haltung))
       ${extra}
       (Variables|Default|SetAshIsCrouching (AI|Components|NavMovement|IsCrouching :self cmc)))))`;
 async function bewegung() {
@@ -1009,7 +1011,7 @@ async function figur1() {
   await call("compile_blueprint", { blueprint: { refPath: FIGUR }, warnings_as_errors: false });
   console.log("ASH-BEW figur1: eingebaut");
 }
-async function figur2() {
+async function figur2(force = false) {
   const graph = { refPath: `${FIGUR}:AnimGraph` };
   const nodes = await call("find_nodes", { graph, title: "" });
   const lbb = nodes.find(n => /LayeredBoneBlend/.test(n.refPath));
@@ -1026,7 +1028,7 @@ async function figur2() {
   // Haltung aus der Jess-Schicht (eine Quelle: deren AshFindPuppet)
   const graphU = { refPath: `${FIGUR}:AshUpdate` };
   const code = await call("read_graph_dsl", { graph: graphU });
-  if (/ABPAshPlayerMH/.test(code) || !/SetAshWechselZeit/.test(code)) {
+  if (force || /ABPAshPlayerMH/.test(code) || !/SetAshWechselZeit/.test(code)) {
     for (const n of await call("find_nodes", { graph: graphU, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
     const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
     if (!(await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("AshFackelAlpha"))
@@ -1114,11 +1116,21 @@ async function fackel_kette() {
   console.log("ASH-BEW fackel_kette: eingebaut");
 }
 
+// 20.10.: nur die Funktion AshUpdate des Paket-ABP neu schreiben (CurrentWeapon 0 bei Haltung 4), Rest des ABP unverändert
+async function haltung4() {
+  const blueprint = { refPath: ABP };
+  const graph = { refPath: `${ABP}:AshUpdate` };
+  for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: AshUpdateCode(`(Class|ABPAshPlayerMH|GetAshHaltung :self (Utilities|Casting|CastToABP_AshPlayer_MH :Object (Components|SkeletalMesh|GetAnimInstance :self (Animation|GetOwningComponent))))`) });
+  console.log("ASH-BEW haltung4", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
+}
 if (step === "bewegung") await bewegung();
+else if (step === "haltung4") await haltung4();
 else if (step === "fackel_kette") await fackel_kette();
 else if (step === "umziehen") { await umziehen(SCHICHT, [[C(OLD_BODY), C(SCHICHT)]]); await umziehen(FIGUR, [[C(OLD_BODY), C(SCHICHT)], [C(BEWEG), C(FIGUR)]]); }
 else if (step === "figur1") await figur1();
 else if (step === "figur2") await figur2();
+else if (step === "figur_update") await figur2(true);   // 20.10.: AshUpdate der Figur neu aus der Vorlage (CurrentWeapon 0 bei Haltung 4)
 else if (step === "schicht") await schicht();
 else if (step === "schicht_haltung") await schicht_haltung();
 else if (step === "bogen_abp") await bogen_abp();

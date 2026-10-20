@@ -2037,7 +2037,7 @@ if PART == "essential_zeilen":
         zeilen[f"Ash_Bogen_Ess_Spannen_{h}"] = Z(f"UE5_Draw_{s}A_Begin_Seq", 0.1, 0.1)
         zeilen[f"Ash_Bogen_Ess_Halten_{h}"] = Z(f"UE5_Draw_{s}A_Loop_Seq", 0.1, 0.2, 1.0, 0.0, EB_LOOP)
         zeilen[f"Ash_Bogen_Ess_Schuss_{h}"] = Z(f"UE5_Release_{s}A_Seq", EB_SCHUSS_EIN, 0.2)
-        zeilen[f"Ash_Bogen_Ess_Nachladen_{h}"] = Z(f"UE5_Reload_{s}Back_Seq", 0.1, 0.2)
+        zeilen[f"Ash_Bogen_Ess_Nachladen_{h}"] = Z(f"UE5_Reload_{s}Back_Seq", 0.25, 0.2)   # Einblendung 0,25 (20.10.: Erstladen ohne ZielAn, der Clip hebt den Bogen selbst an)
         zeilen[f"Ash_Bogen_Ess_ZielAus_{h}"] = Z(f"UE5_Aim_{s}A_Begin_Seq", 0.25, 0.25, -1.0, 0.33)   # rückwärts aus der Zielhaltung; Einblendung 0,25 (19.10. spät: nach dem Nachladen sprang die Hand bei 0,05 s um 31 cm, bogen_leiter.py zielaus_ein)
     zeilen["Ash_Bogen_Ess_Schnell_Spannen"] = Z("UE5_Draw_C_Begin_Seq", 0.1, 0.1)
     zeilen["Ash_Bogen_Ess_Schnell_Halten"] = Z("UE5_Draw_C_Loop_Seq", 0.1, 0.2, 1.0, 0.0, EB_LOOP)
@@ -2147,3 +2147,46 @@ if PART == "essential_toene_kombo":
             ev.set_editor_property("sound", unreal.load_asset(f"{BOW_SND}/{ton}"))
         sq.modify()
         print(TAG, "essential_toene_kombo", n, eal.save_loaded_asset(sq, only_if_is_dirty=False))
+
+
+# ---- 20.10. (Handtest 5.1, S7even: „bevor er nachlädt, zeigt er kurz die Schieß-Animation“): das Erstladen aus der gesenkten Haltung spielte
+# erst Aim_Begin (Bogen hoch) und dann Reload_Back; ohne Aim_Begin verdreht die Einblendung des Reload-Clips den Arm (check_bogen erstladen_glitch
+# 5451 cm/s). Jetzt der Paket-Clip Reload_Hip (Nachladen aus der Hüfte, beginnt und endet gesenkt): Umrechnung, Zeilen NachladenHip_St/Cr,
+# Zeilen-Variablen in AC_AshBogen (Logik: add_bogen.mjs nachladen_hip, vorher laufen lassen). Danach "speichern".
+if PART == "nachladen_hip":
+    d = f"{EB}/Animation/UE5/Sequence/Draw"
+    quellen = [f"{d}/UE5_Reload_Hip_Seq", f"{d}/UE5_Reload_Crouch_Hip_Seq"]
+    ziele = ["A_Ash_Bow_Reload_Hip", "A_Ash_Bow_Reload_Hip_Crouch"]
+    neu_ = [q for q, z in zip(quellen, ziele) if not eal.does_asset_exist(f"{EB_MH}/{z}") and not eal.does_asset_exist(f"{EB_MH}/{q.split('/')[-1]}_MH")]
+    if neu_:
+        src_mesh, mh_mesh, rtg = unreal.load_asset(EB_MANNY), unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(EB_RTG)
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget([eal.find_asset_data(p) for p in neu_], src_mesh, mh_mesh, rtg, "", "", "", "_MH", EB_MH, False, False, False)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
+    for q, z in zip(quellen, ziele):
+        alt = f"{EB_MH}/{q.split('/')[-1]}_MH"
+        if eal.does_asset_exist(alt) and not eal.does_asset_exist(f"{EB_MH}/{z}"):
+            eal.rename_asset(alt, f"{EB_MH}/{z}")
+        if not eal.does_asset_exist(f"{EB_MH}/{z}"):
+            fail(f"Clip fehlt: {z}")
+    dt = unreal.load_asset(DT_PLAYER)
+    rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))))
+    namen = [r[0] for r in rows]
+    for h, z in (("St", ziele[0]), ("Cr", ziele[1])):
+        name = f"Ash_Bogen_Ess_NachladenHip_{h}"
+        text = zeile_text2(f"{EB_MH}/{z}", z, "UpperBody", 0.25, 0.2, 1.0, 0.0, 1)
+        if name in namen:
+            rows[namen.index(name)] = [name, "(Montage=None)", text]
+        else:
+            rows.append([name, "(Montage=None)", text])
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=chr(10)).writerows(rows)
+    unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, buf.getvalue())
+    eal.save_loaded_asset(dt, only_if_is_dirty=False)
+    bp = unreal.load_asset(BOGEN)
+    cdo = unreal.get_default_object(bp.generated_class())
+    for var, n in (("NachladenHipSt", "NachladenHip_St"), ("NachladenHipCr", "NachladenHip_Cr")):
+        cdo.set_editor_property(var, unreal.DataTableRowHandle(data_table=dt, row_name=f"Ash_Bogen_Ess_{n}"))
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "nachladen_hip: Clips", [eal.does_asset_exist(f"{EB_MH}/{z}") for z in ziele], "Zeilen gesetzt, Längen",
+          [round(unreal.load_asset(f"{EB_MH}/{z}").get_play_length(), 2) for z in ziele])

@@ -4206,6 +4206,124 @@ if PART == "nachladen_glitch":   # Vergleich: Nachladen nach einem Schuss (ziele
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (11.0, links(False)), (12.3, links(True))] +             [(12.3 + i * 0.016, eg_probe) for i in range(110)] + [(14.2, eg_auswerten), (14.3, rechts(True)), (14.6, None)]
 
 
+# S7even 20.10. Handtest 5.3: ohne Pfeile ziehen, dann Pfeile geben – „er lädt nicht, hat den Pfeil auf einmal in der Hand“
+def eo_auswerten(t_geben=10.0):
+    L = st.pop("el", [])
+    vor = [x for x in L if x[0] < t_geben]
+    nach = [x for x in L if x[0] >= t_geben]
+    if any(x[3] for x in vor):
+        err(f"ohne Pfeile schon ein Pfeil sichtbar ({[x for x in vor if x[3]][:2]})")
+    if not all(x[2] for x in vor):
+        err("LadenNoetig fiel ohne Pfeile weg")
+    sechs = [x for x in nach if x[1] == 6]
+    if not sechs:
+        err(f"nach der Pfeilgabe kein Laden (Zustände {sorted(set(x[1] for x in nach))}, Pfeil ab {next((x[0] for x in nach if x[3]), None)})")
+    else:
+        if sechs[0][3]:
+            err("Pfeil beim Start des Ladens schon sichtbar")
+        erst = next((x[0] for x in nach if x[3]), None)
+        if erst is not None and erst < sechs[0][0]:
+            err(f"Pfeil sichtbar ({erst}) vor dem Laden ({sechs[0][0]})")
+        print(f"{TAG} Laden nach leerem Köcher: Pfeile bei {t_geben} s, Laden {sechs[0][0]}–{sechs[-1][0]}, Pfeil ab {erst}")
+
+
+def eo_diag():
+    bk = pawn().get_editor_property("AshBogen")
+    ai = anim()
+    mo = ai.get_current_active_montage()
+    w = {k: bk.get_editor_property(k) for k in ("Zustand", "LadenNoetig", "HatteBogen", "LadenAb", "PfeilArt", "LetzteMontage")}
+    try:
+        w["waehlen"] = bk.call_method("BgPfeilWaehlen")
+        w["menge_wood"] = bk.call_method("BgArtMenge", ("Ammo_Arrow_Wood",))
+    except Exception as e:
+        w["call"] = str(e)[:80]
+    w["montage"] = mo.get_name() if mo else None
+    w["t"] = round(unreal.GameplayStatics.get_time_seconds(world()), 2)
+    print(f"{TAG} EO Diag {w}")
+
+
+if PART == "erstladen_ohne":   # Pfeilgabe erzeugt einen Lade-Ruckler (~1 s), darum die Proben bis 16 s
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow"))] + [(6.6 + i * 0.1, el_probe(round(6.6 + i * 0.1, 2))) for i in range(95)] + \
+            [(10.0, geben("Ammo_Arrow_Wood", 5)), (16.3, eo_auswerten), (16.5, None)]
+    STEPS.sort(key=lambda x: x[0])   # Schritte laufen in Listenreihenfolge, darum nach Zeit sortieren
+
+
+def eo_spur(label):
+    def fn():
+        m, it, sk, pf = sh_bogen_teile()
+        bk = pawn().get_editor_property("AshBogen")
+        sicht = bool(pf) and pf.is_visible() and not pf.get_editor_property("hidden_in_game")
+        print(f"{TAG} EO {label} t={unreal.GameplayStatics.get_time_seconds(world()):.2f} Zustand {bk.get_editor_property('Zustand') if bk else None} LadenNoetig {bk.get_editor_property('LadenNoetig') if bk else None} "
+              f"Aktor {it.get_name() if it else None} Pfeil {sicht} Montage {montage_anim()} wood {menge('Ammo_Arrow_Wood')}")
+    return fn
+
+
+if PART == "nachladen_leer_diag":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 1)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (11.0, links(False)),
+             (12.3, links(True)), (13.5, rechts(True)), (15.5, eo_spur(15.5)), (16.0, geben("Ammo_Arrow_Wood", 5))] +             [(16.05 + i * 0.25, eo_spur(round(16.05 + i * 0.25, 2))) for i in range(20)] + [(21.5, None)]
+
+
+if PART == "nachladen_leer":   # S7evens Weg zu 5.3: einen Pfeil, verschießen, Bogen senken, dann Pfeile geben -> erst Reload-Clip, dann Pfeil
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 1)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (11.0, links(False)),
+             (12.3, links(True)), (13.5, rechts(True))] + [(14.0 + i * 0.1, el_probe(round(14.0 + i * 0.1, 2))) for i in range(75)] + \
+            [(16.0, geben("Ammo_Arrow_Wood", 5)), (21.8, lambda: eo_auswerten(16.0)), (22.0, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+# S7even 20.10. Handtest 5.1 + Befund 2: „kurz die Schieß-Animation vor dem Nachladen“, „beim ersten Ausrüsten zuckt er kurz“ –
+# Montage-Wechsel, Zustand und Handtempo je Bild vom Ausrüsten bis nach dem Laden
+def ed_probe():
+    m = pawn().get_editor_property("mesh")
+    bk = pawn().get_editor_property("AshBogen")
+    ai = m.get_anim_instance()
+    t = unreal.SystemLibrary.get_game_time_in_seconds(world())
+    mo = ai.get_current_active_montage()
+    name = (montage_anim() or (mo.get_name() if mo else None))
+    try:
+        li = ai.get_linked_anim_graph_instance_by_tag("AshJessSchicht") or ai
+        halt = (li.get_editor_property("AshHaltung"), li.get_editor_property("AshHasItem"), round(ai.get_editor_property("AshZielAlpha"), 2),
+                round(ai.blueprint_get_slot_montage_local_weight("UpperBody"), 2), li.get_editor_property("AshUseStanceLayer"), ai.get_editor_property("AshBogen"),
+                round(ai.blueprint_get_slot_montage_local_weight("StateSlot"), 2), round(ai.blueprint_get_slot_montage_local_weight("DefaultSlot"), 2))
+    except Exception as e:
+        halt = str(e)[:40]
+    rs = unreal.RelativeTransformSpace.RTS_COMPONENT
+    it = pawn().get_editor_property("UsableItemActor")
+    try:
+        bog = (it.get_actor_location() - m.get_socket_location("hand_l")).length() if it else None
+        hol = [(c.get_name(), round((c.get_socket_location("AshGrip_Bow_Hunter") - m.get_socket_location("hand_l")).length())) for c in [m] if c.does_socket_exist("AshGrip_Bow_Hunter")]
+        if "ed_clips" not in st:
+            st["ed_clips"] = [c for c in (unreal.load_asset(f"/Game/Ash/Characters/Animations/Bewegung/MH/AS_{n}_Seq_MH") for n in ("Equip_BH-To-1H", "Equip_BH-To-2H", "Unequip_1H-To-BH", "Unequip_2H-To-BH")) if c]
+            st["ed_clips"] += [c for c in (unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/MH/Archer/A_Ash_BowMove_IP_Equip_Quick"),) if c]
+        spielt = [f"{c.get_name()[:22]}@{sl[:3]}" for c in st["ed_clips"] for sl in ("DefaultSlot", "UpperBody", "StateSlot") if ai.is_playing_slot_animation(c, sl)]
+        halt = halt + (spielt, it.get_name() if it else None, round(bog) if bog is not None else None, it.get_attach_parent_actor().get_name() if it and it.get_attach_parent_actor() else None,
+                       it.get_editor_property("root_component").get_attach_socket_name() if it else None)
+    except Exception as e:
+        halt = halt + (str(e)[:60],)
+    st.setdefault("ed", []).append((t, bk.get_editor_property("Zustand") if bk else None, name, round(ai.montage_get_position(mo), 2) if mo else None,
+                                    m.get_socket_transform("hand_r", rs).translation, m.get_socket_transform("hand_l", rs).translation, halt))
+
+
+def ed_auswerten():
+    L = st.pop("ed", [])
+    letzt = None
+    for a, b in zip(L, L[1:]):
+        dt = max(b[0] - a[0], 1e-3)
+        vr, vl = round((b[4] - a[4]).length() / dt), round((b[5] - a[5]).length() / dt)
+        k = (b[1], b[2], b[6])
+        if k != letzt or vr > 300 or vl > 300 or 6.85 <= b[0] <= 7.15:
+            hl, hr = b[5], b[4]
+            print(f"{TAG} ED t={b[0]:.2f} Zustand {b[1]} Montage {b[2]}@{b[3]} Haltung/Item/ZielAlpha/UpperBody {b[6]} | Zughand {vr} Bogenhand {vl} cm/s"
+                  f" | hand_l ({hl.x:.1f},{hl.y:.1f},{hl.z:.1f}) hand_r ({hr.x:.1f},{hr.y:.1f},{hr.z:.1f})")
+            letzt = k
+    print(f"{TAG} ED Proben {len(L)}")
+
+
+if PART == "erstladen_diag":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow"))] + \
+            [(6.3 + i * 0.016, ed_probe) for i in range(245)] + [(10.3, ed_auswerten), (10.5, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 if "STEPS" not in globals():
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART} – nichts verändert, kein Play")
 GI.set_editor_property("PlayerCharacterClass", NORMAL)

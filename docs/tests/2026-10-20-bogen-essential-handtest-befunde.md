@@ -1,0 +1,27 @@
+# Handtest Bogen Essential, Befunde von S7even (20.10.)
+
+Handtest-Seite: https://claude.ai/artifact/6frJJQJVKNsQGaUDAmjAvS (Punkte 5.1–5.22, Entscheidungen E1/E2). Stand im Spiel: Commit c8aca09ec.
+Hier stehen die Befunde, die S7even im Chat meldet, in der Reihenfolge der Meldung. Gebaut wird nach dem Handtest in einem Rutsch.
+
+## Befunde
+
+1. **Kurzer Linksklick beim Zielen lässt den Pfeil verschwinden.** Zielen (rechte Taste halten), dann kurz links klicken: kein Schuss, aber der Pfeil ist weg. Zielen loslassen und wieder zielen: Pfeil wieder da.
+   Vermutung: der Spann-Start blendet den Pfeil aus oder setzt ihn an die Zughand, der Abbruch unter der Mindest-Spannzeit stellt ihn nicht zurück (`BgPfeilZeigen` sendet nur bei Wechsel). Prüfteil: zielen, 0,1 s klicken, Pfeil sichtbar?
+   Status: offen.
+
+## Urteile von der Seite (20.10. abends, 24 von 24)
+
+OK: 5.2, 5.4–5.13, 5.16, 5.18, 5.20–5.22, E1 (Schulterkamera bleibt ESRPG 0/40/0, Arm 75).
+Nicht OK, als Befunde 3–9 unten.
+
+3. **5.1 Erstladen: kurz die Schieß-Animation vor dem Nachladen.** Ablauf stimmt, aber zwischen Bogen-in-der-Hand und dem Reload-Clip blitzt ganz kurz die Schuss-/Release-Haltung auf. Vermutlich derselbe Sprung wie Befund 2: ZielAn-Montage und Reload mit kurzem Fenster, in dem die Zustands-Montage (Zustand 6 → Zeile Schuss?) oder der Zielversatz greift. Messen mit `erstladen_glitch` plus Montage-Name je Bild.
+4. **5.3 Ohne Pfeile ziehen, dann Pfeile geben: kein Laden, Pfeil ist auf einmal da.** `LadenNoetig` bleibt zwar gesetzt, aber `BgPfeilRuhe` (Zustand 1 mit Vorrat → Pfeil sichtbar) greift vor dem Laden. Erwartet: erst Reload-Clip, dann Pfeil. Prüfteil: ohne Pfeile ziehen, 2 s später Pfeile geben, Spur Zustand/Pfeil.
+5. **5.14 Schuss-Kombo „sollte man noch optimieren“** und **5.17: beim dritten Schuss zieht er die Sehne zu lang, müsste früher loslassen.** Attack_14 löst bei 0,15 s Clip-Zeit, S7even sieht die Sehne danach noch gezogen: die Sehne an der Zughand (`SchussRolle`) bleibt wohl bis zum Rollen-Ende statt bis zur Schuss-Marke. Prüfen: Sehnen-Punkt je Bild bei Rolle 18 gegen die Marke; Sehne ab der Marke loslassen (ZiehtSoll nur bis Pfeilabschuss).
+6. **5.15 Rückmeldung je Schuss „noch nicht so gut“.** Kein Detail; nach Befund 5 nochmal zeigen lassen (Ton, Effekt, Ruck, Schweif einzeln abfragen).
+7. **5.19 Bogen liegt beim Schlagen nicht ganz in der Hand.** `SchlagVersatz` (-25,8/0,5/0,3) ist noch aus der Paket-Geometrie vor S7evens Griff-Umstellung; seit die Griff-Sockel neu stehen (3e4c30b0e), passt der Melee-Versatz nicht mehr. Neu messen aus Paket-Idle gegen Paket-Attack_01 im neuen Sockelraum (`griff_paket.py` Melee-Versatz).
+8. **E2 Schweif immer beim Schießen.** S7even: „der gezielte Schuss ist eigentlich nur ein voll aufgeladener, oder?“ – ja, gezielt = Stil A voll gespannt. Schweif P_Trail auch am gezielten Pfeil (`BgSchiessen` wie `BgSchussKombo`).
+9. **Frage von S7even zur Einordnung:** Antwort im Chat: gezielt = rechte Taste + voll spannen (Stil A), Kombo = Linksklick aus der Hüfte (Stil C). Keine Halb-Spannung mehr.
+
+2. **Kurzes Zucken beim allerersten Ausrüsten eines Bogens.** Beim ersten Bogen-Ziehen in der Sitzung zuckt die Figur ganz kurz, erst danach läuft der Zieh-Clip und alles Weitere nach Plan. Bei späteren Wechseln nicht.
+   Vermutung: beim ersten Mal entsteht der Bogen-Actor erst (Laden der Klasse, Sockel, Erstladen-Merker `HatteBogen`/`LadenNoetig` oder der Zielversatz-Alpha springt ein Bild lang), bevor die Zieh-Montage beginnt. Prüfteil: Hände alle 16 ms um das erste Ausrüsten messen (wie `erstladen_glitch`), dazu Montage-Namen je Bild.
+   Status: offen.

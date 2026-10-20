@@ -89,7 +89,7 @@ if (step("vars")) {
     ["SlotPose", XF, AR(daten)], ["ArtNamen", "string", AR(daten)], ["ArtWerte", "int", AR(daten)],
     ["LageMesh", SM, AR(daten)], ["LageXF", XF, AR(daten)], ["LageXFR", XF, AR(daten)], ["LageName", "string", AR(daten)], ["ZeigeSock", "string", AR({})],
     ["KippDuck", "float", daten], ["KippSitz", "float", daten], ["KippWinkel", "float"],
-    ["ZiehRate", "float", daten], ["WechselDauer", "float", daten], ["HueftIK", "float", daten],
+    ["ZiehRate", "float", daten], ["WechselDauer", "float", daten], ["HueftIK", "float", daten], ["ZiehEin", "float", daten],
     // übertragen (Server setzt)
     ["SlotMesh", SM, AR(rep)], ["SlotRel", XF, AR(rep)], ["SlotBone", "name", AR(rep)], ["Wechsel", "int", rep],
     ["AltMesh", SM, rep], ["AltRel", XF, rep], ["AltBone", "name", rep], ["AltArt", "int", rep], ["AltNach", "int", rep],
@@ -218,28 +218,11 @@ const CH = "(Utilities|Casting|CastToCharacter :Object (Components|GetOwner))";
 const MESH = `(Class|Character|GetMesh :self ${CH})`;
 const AI = `(Components|SkeletalMesh|GetAnimInstance :self ${MESH})`;
 const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
-const MONTAGE = (idx) => `(Animation|Montage|PlaySlotAnimationasDynamicMontage :self ${AI} :Asset (Utilities|Array|Get(acopy) ${D("ZiehAnims")} ${idx}) :SlotNodeName "UpperBody" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate ${V("Rate")} :LoopCount 1 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)`;
+const MONTAGE = (idx) => `(Animation|Montage|PlaySlotAnimationasDynamicMontage :self ${AI} :Asset (Utilities|Array|Get(acopy) ${D("ZiehAnims")} ${idx}) :SlotNodeName "UpperBody" :BlendInTime ${D("ZiehEin")} :BlendOutTime 0.2 :InPlayRate ${V("Rate")} :LoopCount 1 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)`;
 const DUCK = `(AI|Components|NavMovement|IsCrouching :self (Class|Character|GetCharacterMovement :self ${CH}))`;
 
-if (step("anzeige")) {
-  // jeder Rechner: Modelle an den Plätzen (Teile 0–2) und Hand-Kopie (Teil 3), Zieh-Montagen, Griff-Moment
-  await writeFn(H, "TeilNeu", [["Bone", "name"]], `(fn TeilNeu (Bone)
-  ; nicht übertragenes StaticMesh-Bauteil am Körper (jeder Rechner legt seine eigenen an)
-  (bind c (Utilities|Casting|CastToStaticMeshComponent :Object (Game|AddComponentbyClass :self (Components|GetOwner) :Class "/Script/Engine.StaticMeshComponent")))
-  (Transformation|AttachComponentToComponent :self c :Parent ${MESH} :SocketName Bone)
-  (Collision|SetCollisionEnabled :self c :NewType "NoCollision")
-  (Rendering|SetVisibility :self c :bNewVisibility false)
-  (Utilities|Array|Add ${V("Teile")} c))`);
-  await writeFn(H, "TeileAnlegen", [], `(fn TeileAnlegen ()
-  (CallFunction|TeilNeu :Bone "AshHalter_HuefteL")
-  (CallFunction|TeilNeu :Bone "AshHalter_HuefteR")
-  (CallFunction|TeilNeu :Bone "AshHalter_Ruecken")
-  (CallFunction|TeilNeu :Bone "hand_r")
-  ; Anzeige-Listen gleich mit 3 Einträgen (Clients lesen sie, bevor die erste Übertragung kommt)
-  (Utilities|Array|SetArrayElem ${V("ZeigeMesh")} 2 ${V("HandMesh")} true)
-  (Utilities|Array|SetArrayElem ${V("ZeigeRel")} 2 ${V("AltRel")} true)
-  (Utilities|Array|SetArrayElem ${V("ZeigeBone")} 2 "None" true)
-  (Variables|Default|SetZeigen true))`);
+// Zieh-/Wegsteck-Montagen (Start, ZiehStarten) – eigene Funktion, damit zieh_ein sie ohne den Rest von anzeige neu schreiben kann
+async function ziehFunktionen() {
   await writeFn(H, "Start", [], `(fn Start ()
   ; neuer Wechsel (übertragen): Rate, Zeiten, Wegsteck-Montage der alten Waffe, Hand-Kopie. Bis zur Ablage bleibt die Anzeige stehen.
   (bind now ${NOW})
@@ -270,6 +253,28 @@ if (step("anzeige")) {
   await writeFn(H, "ZiehStarten", [], `(fn ZiehStarten ()
   (bind ie (select (== ${V("NeuArt")} 4) (+ 8 (select ${DUCK} 2 0)) (+ (select ${DUCK} 2 0) (select (== ${V("NeuArt")} 2) 1 0))))
   ${MONTAGE("ie")})`);
+}
+
+if (step("anzeige")) {
+  // jeder Rechner: Modelle an den Plätzen (Teile 0–2) und Hand-Kopie (Teil 3), Zieh-Montagen, Griff-Moment
+  await writeFn(H, "TeilNeu", [["Bone", "name"]], `(fn TeilNeu (Bone)
+  ; nicht übertragenes StaticMesh-Bauteil am Körper (jeder Rechner legt seine eigenen an)
+  (bind c (Utilities|Casting|CastToStaticMeshComponent :Object (Game|AddComponentbyClass :self (Components|GetOwner) :Class "/Script/Engine.StaticMeshComponent")))
+  (Transformation|AttachComponentToComponent :self c :Parent ${MESH} :SocketName Bone)
+  (Collision|SetCollisionEnabled :self c :NewType "NoCollision")
+  (Rendering|SetVisibility :self c :bNewVisibility false)
+  (Utilities|Array|Add ${V("Teile")} c))`);
+  await writeFn(H, "TeileAnlegen", [], `(fn TeileAnlegen ()
+  (CallFunction|TeilNeu :Bone "AshHalter_HuefteL")
+  (CallFunction|TeilNeu :Bone "AshHalter_HuefteR")
+  (CallFunction|TeilNeu :Bone "AshHalter_Ruecken")
+  (CallFunction|TeilNeu :Bone "hand_r")
+  ; Anzeige-Listen gleich mit 3 Einträgen (Clients lesen sie, bevor die erste Übertragung kommt)
+  (Utilities|Array|SetArrayElem ${V("ZeigeMesh")} 2 ${V("HandMesh")} true)
+  (Utilities|Array|SetArrayElem ${V("ZeigeRel")} 2 ${V("AltRel")} true)
+  (Utilities|Array|SetArrayElem ${V("ZeigeBone")} 2 "None" true)
+  (Variables|Default|SetZeigen true))`);
+  await ziehFunktionen();
   await writeFn(H, "ZeigeUebernehmen", [["I", "int"], ["Halten", "bool"]], `(fn ZeigeUebernehmen (I Halten)
   ; übertragenen Platz anzeigen – außer dem Platz, aus dem gerade gezogen wird (zeigt die Waffe bis zum Griff)
   (if (and (not Halten) (> (Utilities|Array|Length ${V("SlotMesh")}) I))
@@ -413,4 +418,16 @@ if (step("ereignisse")) {
   (if (Networking|HasAuthority :self (Components|GetOwner))
     (CallFunction|ServerTakt))${lokal})` });
   await compile(H);
+}
+
+
+// 20.10. (Handtest Befund 2, check_bogen erstladen_diag): beim Ausrüsten des Bogens springt die Grundhaltung unter der Zieh-Montage in einem
+// Bild um (Bogenhand 70 cm), die Montage war mit 0,15 s Einblendung erst zu 10–20 % da. Stellknopf ZiehEin (Ash|Halterung, 0,05 s):
+// die Montage deckt die Arme fast sofort, ihr erstes Bild liegt nah an der Grundhaltung.
+if (step("zieh_ein")) {
+  await ensureVars(H, [["ZiehEin", "float", daten]]);
+  await compile(H);
+  await ziehFunktionen();
+  await compile(H);
+  console.log("ASH-HOLSTER zieh_ein eingebaut (Start, ZiehStarten mit BlendInTime ZiehEin)");
 }

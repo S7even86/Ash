@@ -377,5 +377,7 @@
 "UE5_Release_C_Seq_MH": "A_Ash_Bow_HipShoot",
 "UE5_Release_Crouch_A_Seq_MH": "A_Ash_Bow_Shoot_Crouch",
 "UE5_Reload_Back_Seq_MH": "A_Ash_Bow_Reload",
-"UE5_Reload_Crouch_Back_Seq_MH": "A_Ash_Bow_Reload_Crouch"
+"UE5_Reload_Crouch_Back_Seq_MH": "A_Ash_Bow_Reload_Crouch",
+"UE5_Reload_Hip_Seq_MH": "A_Ash_Bow_Reload_Hip",
+"UE5_Reload_Crouch_Hip_Seq_MH": "A_Ash_Bow_Reload_Hip_Crouch"
 }

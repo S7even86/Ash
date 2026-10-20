@@ -2189,3 +2189,150 @@ if (STEPS.includes("halten")) {
   await compile(BG, false);
   console.log("ASH-BG halten: Halte-Schleife startet 0,25 s vor dem Ende des Spann-Clips (BlendIn 0,25)");
 }
+
+
+// ---- 20.10. (Handtest 5.3, S7even: „er lädt nicht, hat den Pfeil auf einmal in der Hand“): LadenNoetig galt nur nach dem Ziehen des Bogens.
+// Ist der Köcher leer geschossen (Nachladen ohne Pfeile endet gesenkt/zielend) und kommen dann Pfeile, zeigte BgPfeilRuhe den Pfeil sofort.
+// Jetzt: Bogen in der Hand (gesenkt oder zielend) ohne Pfeile -> LadenNoetig, LadenAb jetzt; der Reload-Clip läuft, sobald Pfeile da sind (BgTick).
+const PFEIL_RUHE_LEER = `(fn BgPfeilRuhe ()
+  ; Server, jedes Bild: Bogen gesenkt in der Hand (1) -> Pfeil eingelegt, wenn Vorrat und schon geladen (LadenNoetig aus); kein Bogen (0) -> Pfeil weg
+  ; 20.10.: ohne Pfeile in der Hand (1 oder 2) -> beim nächsten Vorrat erst laden (LadenNoetig), kein Pfeil „auf einmal“
+  (bind z ${V("Zustand")})
+  (bind pf (CallFunction|BgPfeilWaehlen))
+  (if (and (and (or (== z 1) (== z 2)) (not pf)) (not ${V("LadenNoetig")}))
+    (Variables|Default|SetLadenNoetig true)
+    (Variables|Default|SetLadenAb ${NOW}))
+  (if (== z 1)
+    (CallFunction|BgPfeilZeigen :An (and pf (not ${V("LadenNoetig")}))))
+  (if (== z 0)
+    (CallFunction|BgPfeilZeigen :An false)))`;
+
+if (STEPS.includes("laden_leer")) {
+  await writeFn(BG, "BgPfeilRuhe", [], PFEIL_RUHE_LEER);
+  await compile(BG, false);
+  console.log("ASH-BG laden_leer eingebaut");
+}
+
+
+// ---- 20.10. (Handtest, Befund 2: „beim ersten Ausrüsten zuckt er kurz, dann kommt der Zieh-Clip“): gemessen (check_bogen erstladen_diag) –
+// im Bild, in dem AshHaltung 0 -> 4 wird, springt die Bogenhand 70 cm nach hinten-oben (2465 cm/s), der Zieh-Clip ist da erst zu 10–20 % da.
+// Die Grundhaltung darunter springt: AshGASP wird mit Haltung 4 falsch, die AshGASP-Weiche wechselt vom GASP-Zweig auf den alten Eingang
+// (Paket-ABP -> Haupt-Weiche AshBogen -> Bogen-Zweig). Soll: AshGASP-Weiche blendet 0,2 s (GASP -> Bogen), die Haupt-Weiche schaltet hart (0),
+// damit die unsichtbare Paket-Pose nicht für 0,2 s durchscheint.
+if (STEPS.includes("bogen_blend")) {
+  const A = "/Game/Ash/Characters/Animations/Bewegung/ABP_AshFigur.ABP_AshFigur";
+  const graph = { refPath: `${A}:AnimGraph` };
+  const OT = "editor_toolset.toolsets.object.ObjectTools";
+  const SOLL = [[/GetAshGASP$/, 0.2], [/GetAshBogen$/, 0.0]];
+  for (const node of await call("find_nodes", { graph, title: "" })) {
+    if (!/BlendListByBool/.test(node.refPath)) continue;
+    const i = await info(node);
+    const sw = i.input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+    if (!sw) continue;
+    const tid = (await info(sw)).type_id;
+    const hit = SOLL.find(([rx]) => rx.test(tid));
+    if (!hit) continue;
+    const t = hit[1];
+    const nd = JSON.parse(await call("get_properties", { instance: node, properties: ["Node"] }, OT)).Node;
+    console.log(`ASH-BG bogen_blend ${tid.split("|").pop()}: vorher blendTime ${JSON.stringify(nd.blendTime)} Modus ${nd.childUpateMode} -> ${t}`);
+    for (const b of ["BlendTime_0", "BlendTime_1"]) await call("set_pin_value", { pin: pin(node, "in", idx(i.input_pins, b)), value: t.toFixed(6) });
+    Object.assign(nd, { blendTime: [t, t], childUpateMode: "Default" });
+    await call("set_properties", { instance: node, values: JSON.stringify({ Node: nd }) }, OT);
+  }
+  await compile(A, false);
+  console.log("ASH-BG bogen_blend fertig");
+}
+
+// Lesehilfe: DSL einer Funktion ausgeben (node Tools/add_bogen.mjs lesen_fn <Blueprint-RefPath>:<Funktion>)
+if (STEPS.includes("lesen_fn")) console.log(await call("read_graph_dsl", { graph: { refPath: STEPS[STEPS.indexOf("lesen_fn") + 1] } }));
+if (STEPS.includes("lesen_graphs")) console.log((await call("list_graphs", { blueprint: { refPath: STEPS[STEPS.indexOf("lesen_graphs") + 1] } })).map(g => g.refPath.split(":").pop()).join("\n"));
+if (STEPS.includes("lesen_uebergaenge")) {
+  const bp = STEPS[STEPS.indexOf("lesen_uebergaenge") + 1];
+  for (const g of await call("list_graphs", { blueprint: { refPath: bp } })) {
+    const n = g.refPath.split(":").pop();
+    if (!/Main States\.AnimStateTransitionNode_\d+\.Transition$/.test(n)) continue;
+    let d = ""; try { d = await call("read_graph_dsl", { graph: g }); } catch (e) { d = "? " + e.message.slice(0, 120); }
+    console.log("==", n, "\n", d);
+  }
+}
+if (STEPS.includes("lesen_uebergaenge2")) {
+  const bp = STEPS[STEPS.indexOf("lesen_uebergaenge2") + 1];
+  const OT = "editor_toolset.toolsets.object.ObjectTools";
+  for (const g of await call("list_graphs", { blueprint: { refPath: bp } })) {
+    const n = g.refPath.split(":").pop();
+    if (!/Main States\.AnimStateTransitionNode_\d+\.Transition$/.test(n)) continue;
+    const out = [];
+    for (const nd of await call("find_nodes", { graph: g, title: "" })) {
+      let i; try { i = await info(nd); } catch { continue; }
+      out.push(`${nd.refPath.split(".").pop()} ${i.type_id ?? ""} [${(i.input_pins ?? []).map(p => p.name + (p.default_value ? "=" + p.default_value : "")).join(",")}]`);
+    }
+    console.log("==", n.split(".").slice(-2).join("."), "\n  " + out.join("\n  "));
+  }
+  for (const nd of await call("find_nodes", { graph: { refPath: `${bp}:AnimGraph.AnimGraphNode_StateMachine_0.Main States` }, title: "" })) {
+    let p = ""; try { p = JSON.stringify(JSON.parse(await call("get_properties", { instance: nd, properties: ["PreviousState", "NextState", "CrossfadeDuration", "BlendMode", "StateName"] }, OT))).slice(0, 200); } catch (e) { p = "? " + e.message.slice(0, 80); }
+    console.log("ST", nd.refPath.split(".").pop(), p);
+  }
+}
+
+
+// ---- 20.10. (Handtest 5.1, S7even: „bevor er nachlädt, zeigt er ganz kurz die Schieß-Animation“): das Erstladen hob den Bogen erst mit dem
+// ZielAn-Clip (Aim_Begin, 0,23 s) an und ließ dann den Reload-Clip folgen – das Anheben wirkt wie ein Schuss-Ansatz. Jetzt ohne ZielAn: der
+// Reload-Clip blendet 0,25 s aus der gesenkten Haltung ein (Zeilen Ash_Bogen_Ess_Nachladen_St/Cr, bogen_leiter.py zeilen_ein).
+const TICK_ERSTLADEN2 = TICK_ERSTLADEN.replace(
+  `          (CallFunction|BgSpielen :Zeile (select ${GD} ${W("ZielAnCr")} ${W("ZielAnSt")}))
+          (Variables|Default|SetSchussZeit (- (+ ${NOW} ${W("ZielAnDauer")}) ${W("NachladenAb")}))`,
+  `          ; 20.10.: kein ZielAn mehr davor (Handtest 5.1), der Reload-Clip startet sofort und blendet 0,25 s ein
+          (Variables|Default|SetSchussZeit (- ${NOW} ${W("NachladenAb")}))`);
+if (STEPS.includes("erstladen2")) {
+  if (TICK_ERSTLADEN2 === TICK_ERSTLADEN) throw new Error("erstladen2: Ersetzung griff nicht");
+  await writeFn(BG, "BgTick", [], TICK_ERSTLADEN2);
+  await compile(BG, false);
+  console.log("ASH-BG erstladen2 eingebaut (Erstladen ohne ZielAn)");
+}
+
+
+// ---- 20.10. (Handtest 5.1): Erstladen aus der gesenkten Haltung mit dem Paket-Clip Reload_Hip (beginnt und endet gesenkt, kein Anheben,
+// kein Senken danach); aus dem Zielen weiter Reload_Back. Merker LadenHip (nur das Erstladen setzt ihn), Zeilen NachladenHipSt/Cr
+// (bogen_setup.py nachladen_hip, danach laufen lassen).
+const TICK_ERSTLADEN3 = TICK_ERSTLADEN2.replace(
+  `          (Variables|Default|SetLadenNoetig false)
+          (Variables|Default|SetZustand 6)`,
+  `          (Variables|Default|SetLadenNoetig false)
+          (Variables|Default|SetLadenHip (not ziel))
+          (Variables|Default|SetZustand 6)`);
+if (STEPS.includes("nachladen_hip")) {
+  if (TICK_ERSTLADEN3 === TICK_ERSTLADEN2) throw new Error("nachladen_hip: Ersetzung griff nicht");
+  await ensureVars(BG, [["NachladenHipSt", ROW, werte], ["NachladenHipCr", ROW, werte], ["LadenHip", "bool"]]);
+  await compile(BG, false);
+  await writeFn(BG, "BgTick", [], TICK_ERSTLADEN3);
+  await writeFn(BG, "BgNachladen", [], `(fn BgNachladen ()
+  ; Server, Zustand 6: ab NachladenAb s nach dem Schuss der Nachlade-Clip (Reload_Back; beim Erstladen gesenkt Reload_Hip, LadenHip),
+  ; Pfeil nach NachladenPfeilAb s wieder sichtbar, nach NachladenDauer zurück ins Zielen (Ziel-Schleife) oder gesenkt (ZielAus; nach
+  ; Reload_Hip nichts, der Clip endet gesenkt). Ohne Pfeile kein Nachladen.
+  (bind t (- ${NOW} ${V("SchussZeit")}))
+  (bind ziel ${ZIELT})
+  (bind gd ${GD})
+  (bind hip ${V("LadenHip")})
+  (bind pfeil (CallFunction|BgPfeilWaehlen))
+  (if (and (and (not ${V("NachladenLaeuft")}) pfeil) (>= t ${W("NachladenAb")}))
+    (CallFunction|BgSpielen :Zeile (select hip (select gd ${W("NachladenHipCr")} ${W("NachladenHipSt")}) (select gd ${W("NachladenCr")} ${W("NachladenSt")})))
+    (Variables|Default|SetNachladenLaeuft true))
+  (if (and (and ${V("NachladenLaeuft")} (not ${V("NachladenPfeil")})) (>= t (+ ${W("NachladenAb")} ${W("NachladenPfeilAb")})))
+    (CallFunction|BgPfeilZeigen :An true)
+    (Variables|Default|SetNachladenPfeil true))
+  (bind ende (select pfeil (+ ${W("NachladenAb")} ${W("NachladenDauer")}) ${W("NachladenAb")}))
+  (if (>= t ende)
+    (Variables|Default|SetZustand (select ziel 2 1))
+    (Variables|Default|SetZielWar ziel)
+    (Variables|Default|SetZielLaeuft ziel)
+    (Variables|Default|SetNachladenLaeuft false)
+    (Variables|Default|SetLadenHip false)
+    (if ziel
+      (CallFunction|BgSpielen :Zeile (select gd ${W("ZielZeileCr")} ${W("ZielZeileSt")}))
+      (else
+        (if (not hip)
+          (CallFunction|BgSpielen :Zeile (select gd ${W("ZielAusCr")} ${W("ZielAus")})))
+        (CallFunction|BgPfeilZeigen :An false)))))`);
+  await compile(BG, false);
+  console.log("ASH-BG nachladen_hip eingebaut");
+}
