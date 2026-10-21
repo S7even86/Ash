@@ -13,6 +13,8 @@ und wird von dort gezogen.
    und benennt die schlimmsten Animationsstellen in unserem Spiel (Clip und Moment). Erst danach wird entschieden, ob ein Gerüst gekauft
    oder selbst gebaut wird ([Sichtung 19.10.](../../analysis/2026-10-19-kampfgeruest-sichtung.md)). Er will kein Geld ausgeben, solange
    die Ursache der verdrehten Gliedmaßen nicht benannt ist.
+   **Entschieden 22.10.: eigener Bau, kein Gerüst.** S7even: Hyper nicht, ACF vermutlich zu teuer. Damit baut das Schwert wie der
+   Faustkampf auf dem eigenen, von Anfang an für Koop gebauten System auf.
 2. **Nur Einhand** in diesem Kapitel. Zweihand-Schwerter (Rough Iron Sword, Elegant Cutlass) kommen später. Ein Animationssatz statt
    zwei hält das Kapitel kurz.
 3. **Stufen: Eisen, Stahl, Endstufe.** Eisen gibt es schon (normal, gut, meisterhaft). Stahl und ein Endstufen-Schwert kommen dazu.
@@ -59,8 +61,11 @@ Vor dem Bau: Plan `docs/superpowers/plans/2026-10-21-schwert.md`, Freigabe durch
 - Kauf eines Gerüsts. Dieser Entwurf hält nur fest, dass die Entscheidung vorher fällt.
 
 ## Offene Fragen
-1. Wann spielt S7even die Demos an? Davon hängt ab, ob der Bau mit den paketunabhängigen Teilen beginnt oder wartet.
-2. Gerüst kaufen (Hyper, ACF) oder selbst bauen? Danach: welches Animationspaket und welcher Zieh-Kandidat.
+1. ~~Wann spielt S7even die Demos an?~~ Erledigt 22.10.: kein Gerüst.
+2. ~~Gerüst oder eigener Bau?~~ Eigener Bau (22.10.). Offen bleibt: welches Animationspaket und welcher Zieh-Kandidat. Geprüft 22.10.:
+   BCD All Animations Bundle (Bacengdu, Fab, 63,58–83,72 €) hat in den Schwert-Paketen V1–V3 rund 100 Angriffe, 26 Treffer,
+   Bewegung und Ausweichen, laut Beschreibung aber keinen Block, keine Parade, kein Ziehen/Wegstecken, keine Hinrichtung und keinen
+   Schleich-Angriff; der Hersteller empfiehlt es für langsame, starke Gegner und Bosse.
 3. Endstufen-Schwert: wie kommt man daran (Beute vom ersten Boss wie der legendäre Bogen, oder Rezept)?
 4. Modelle für Stahl- und Endstufen-Schwert (Bildauswahl).
 5. Lizenz: Beide Zieh-Kandidaten liegen ohne Kaufnachweis auf der Platte und müssen vor dem Release gekauft oder ersetzt werden.
