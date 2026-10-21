@@ -97,7 +97,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 5. Kampf-Wumms: restliche Aufgaben → [Plan](superpowers/plans/2026-10-13-kampf-wumms.md)
 6. Werkzeuge Teil 2: Scharfer Stein, Hämmer, Schaufeln, Feldhacken, Gießkanne, Angel, Zünder (jeweils eigene Fragerunde) → [Kapitel Werkzeuge](analysis/2026-10-15-kapitel-werkzeuge.md)
 7. Ressourcen Stein/Erz und Kadaver → [Kapitel Ressourcen](analysis/2026-10-16-kapitel-ressourcen.md)
-8. Neues Kapitel Schaden: alle Schadens- und Haltbarkeitswerte an einer Stelle einstellbar.
+8. Neues Kapitel Schaden: alle Schadens- und Haltbarkeitswerte an einer Stelle einstellbar. **Erinnerung (S7even 21.10.):** Pfeilweite/Pfeiltempo, Kraft und Spannzeit je Bogen liegen bisher nur als drei Werte in `AC_AshBogen` (BogenTempo/BogenKraft/BogenSpannzeit, §47) – im Schaden-Kapitel entscheiden, ob sie an die Bogen-Blueprints (BP_AshBow, HunterBow, LegendBow) wandern; Schussmodul liest sie dann vom ausgerüsteten Gegenstand.
 8a. Halterungen: Zeitpunkt beim Ziehen/Wegstecken (wann die Waffe am Körper verschwindet) und Handposition, nach der Sockel-Runde → [Abschluss](analysis/2026-10-13-chat-animationen-lehren.md) „Offen“
 
 9. Bogen Runde 4: Feuer- und Giftpfeil (Harz und Eisenhut stehen jetzt in den Tabellen), Mehrfachschuss, Pfeilregen – braucht Fertigkeiten (Paket 9); Archery-Projekt ist abgeguckt (18.10., ohne Editor) → [Referenz](reference/archery-abgucken.md); Text „SKY MATERIAL“ auf dem Bogen-Modell entfernen. → [Abschluss 17.10.](analysis/2026-10-17-bogen-chat-abschluss.md) „Offen“
