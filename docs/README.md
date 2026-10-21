@@ -28,6 +28,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `reference/esrpg-v4-doku.md`, `esrpg-v5-doku.md`, `esrpg-intern.md`, `esrpg-community-wissen.md` – ESRPG, in eigenen Worten
 - `reference/mesh-quellen.md` (+ `-fab`, `-platte`, `-web`) – woher Modelle kommen
 - `tests/2026-10-09-abnahme.md` – Abnahme-Stand des Slice
+- `tests/2026-10-21-offene-handtests.md` – alle offenen Handtests auf einen Blick
 - `asset-inventory.md` – wo Vorlagen und Assets auf den Platten liegen
 - `esrpg-changes.md` – Änderungen an der ESRPG-Vorlage
 - `setup-checkliste.md` – Einrichtung eines Rechners

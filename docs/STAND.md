@@ -12,8 +12,8 @@ Hier steht, wo das Spiel gerade steht und was offen ist. Es ist die **einzige** 
 
 | Nr. | Kapitel | Stand |
 |---|---|---|
-| 1 | Bogen abschließen (Handtest, Runde 4: Feuer-/Giftpfeile) | baut, Handtest offen |
-| 2 | Schwert-Kampf auf Faust-Niveau (erster Lauf des Skills neue-waffe-werkzeug) | bereitet vor (Fragerunde ohne Editor) |
+| 1 | Bogen abschließen (Runde 4 Feuer-/Giftpfeile später, Einzelpunkt 9) | fertig, Handtest abgenommen 21.10. |
+| 2 | Schwert-Kampf auf Faust-Niveau (erster Lauf des Skills neue-waffe-werkzeug) | nächstes Bau-Kapitel (Fragerunde ohne Editor vorbereitet) |
 | 3 | Rohstoffe Stein/Erz und Kadaver | – |
 | 4 | Werkzeuge Teil 2 (Scharfer Stein, Hämmer, Schaufel, Feldhacke, Gießkanne, Angel, Zünder) | – |
 | 5 | Ernte-Animationen Axt/Spitzhacke | – |
@@ -38,11 +38,11 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 ## Wartet auf S7even
 
 **Handtests**
+- **Sammel-Prüfdokument aller offenen Handtests (21.10.):** [tests/2026-10-21-offene-handtests.md](tests/2026-10-21-offene-handtests.md) – kurze Tests, Tests mit eigener Liste, Koop, eigenes Spielfenster, dazu vier vermutlich überholte Punkte zum Bestätigen.
 - **Werkbank neu (20.10., Blender Variante K):** auf der Testkarte eine Werkbank setzen und prüfen: Vorderseite (Schubfächer) zum Spieler, Rückwand hinten; Größe 181 × 79 × 186 cm passt neben Mörser/Lagerfeuer; nach dem Bauen sichtbar; Holz dunkel genug. Play-Prüfung `check_building_meshes.py` grün (21.10. 00:50, Setzprüfung wahr, 6 Bauteile, 0 Fehler) → Vorschau `Tools/blender/out/SM_AshWorkbench_001_vorschau.png`
 - Kampf-Grundlage (Chat „Vorlage“ 19.10.): Hyper-Demo und ACF-Demo (Discord) anspielen; die schlimmsten Animations-Stellen im Spiel benennen (Clip, Moment); DCS-Autor nach Koop fragen, falls DCS im Rennen bleiben soll → [Sichtung](analysis/2026-10-19-kampfgeruest-sichtung.md)
 - Fab-Sale bis 17.10. 23 Uhr: deine Ja/Vielleicht-Liste (20 Angebote) entscheiden und selbst kaufen; Empfehlung zuerst Kubold Sword Animset, Waffenpaket mit Scheiden, Kampf-/Schwert-Töne, Treffer-Effekte, zwei MetaHuman-Kleidungssets → [Seite](https://claude.ai/artifact/9x6QofJKnaSVteeXrh76zG), Daten `Tools/rohstoffe/fab_sale_*.json`
 - **Bogen-Sichtung (19.10., Chat „Bögen im Lager“):** Lager-Karte `/Game/Sichtung/L_Sichtung_10_Bogen` mit 58 Modellen in drei Reihen (Bögen 1–23, Pfeile 24–38, Halter 39–58, blaue Schilder mit Name und Paket) – Nummern nennen (gut / weg / Frage); Fragen dort: LongBow Pack von F: (❌ Lizenz) trotzdem auf die Karte? Autor von Sketchfab `bow_arrow` klären. Befund: nur der Quixel-Scan-Bogen (1) hat Slice-Qualität, einen Rücken-Bogenhalter als Modell gibt es in keinem Paket. → [Sichtung](analysis/2026-10-19-sichtung-boegen-pfeile-halter.md)
-- Bogen-Kapitel → Handtest-Seite https://claude.ai/artifact/XgnqXygUepXPDFEwSWqcuu (42 Punkte, neu Gruppe „Archer-Bewegung“ 4.1–4.15; Liste [tests/bogen-kapitel-handtest.md](tests/bogen-kapitel-handtest.md)); Fragen dort: Ausweich-Weite (4.10), Anlauf/Stopp zu träge oder zu lang (4.5/4.6), Rutschen zwischen zwei Richtungen (4.2); danach Tags bogen-r1..r3.
 - **Bogen Zielen/Ziehen – neue Vorlage wählen (19.10. mittags):** Sparrow-Probebilder aus `Vendor/ArcherySystem` (8 Posen auf dem Original-Mannequin, ohne Bogen) in `Ash/Saved/BogenRig/Sparrow_Uebersicht_seite.png`/`_vorn.png`; Sparrow hat Zielen mit Hand an der Sehne (`AimingCustom`), Durchziehen (`Primary_Fire_Slow_Altered`, tief `RMB_Drawback`/`RMB_Loop`) und Griff zurück an die Sehne nach dem Schuss (`Fire_Arrow`). Bei Ja: Umrechnen auf die Figur in den neuen Ordner `MH/Sparrow` (dein Ja für den Ordner nötig) → [Nachtbericht](analysis/2026-10-19-bogen-nachtbericht.md)
 - Handtest k4 (Block-Bruch) aus dem Faustkampf.
 - Bäume fällen → [tests/baeume-faellen-handtest.md](tests/baeume-faellen-handtest.md)
@@ -142,6 +142,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 ## Fertig (kurz, neueste oben)
 
+- 21.10. abends: **Bogen-Handtest abgenommen** (S7even: Essential-Bow-Seite 6frJJQJVKNsQGaUDAmjAvS und alter Bogen-Handtest mit 42 Punkten „fertig“, keine neuen Befunde genannt). Kapitel 1 damit abgeschlossen, Kapitel 2 Schwert darf bauen.
 - 21.10. **Bogen mit Essential Bow vorerst fertig** (S7even: „wir sind vorerst mit dem Bogen fertig“): Zielen Stil A, Hüftschuss-Kombo, Nahkampf-Kette auf F, Erstladen/Laden, Griff-Sockel von S7even selbst gelegt (dac362f53), Zugweg und Pfeilseite nachgezogen; Schweif sichtbar (P_Trail ist ein AnimTrail-Emitter → BeginTrails über Sockel Trail_01/02 quer zur Pfeilachse, 2c9050a86/d514be5fb), Pfeiltempo 7000 (§47 BogenTempo); Pfeil fliegt natürlich (Schwerkraft 1,0, bei weiten Zielen höher zielen); Ausgleich der Schwerkraft gebaut, aber aus (PfeilFlachBis 0, §47). Verlauf: [Abschluss](analysis/2026-10-19-bogen-essential-abschluss.md), Befunde [tests/2026-10-20-bogen-essential-handtest-befunde.md](tests/2026-10-20-bogen-essential-handtest-befunde.md), Seite https://claude.ai/artifact/6frJJQJVKNsQGaUDAmjAvS. Reste → Einzelpunkt 17.
 - 20.10. Eigene Werkbank aus Blender (S7even: Konzeptblätter A–M, Wahl K „Rückwand mit Pflöcken, Ablage, Schubfächer“, realistisch, kein loses Werkzeug): `Tools/blender/make_workbench.py` baut und exportiert `SM_AshWorkbench_001.fbx` (3866 Flächen, Slots Holz/Stamm), `Tools/import_workbench.py` holt es nach `/Game/Ash/Items/Workbench` mit MI_Ash_Holz_Dunkel und Box-Kollision; Bauplan-Eintrag Building_Workbench (Maßstab 1, Kollision ab 10 cm um das ganze Modell, Stützen ±78/±26), BP_AshWorkbench per `setup_building_meshes.py` + `setup_item_bps.py Building_Workbench --force` umgestellt, Werte ohne Play geprüft; ersetzt die Garden Potting Bench × 1,8
 - 19.10. Werkbereich im Testgelände: Schmelzofen + Esse, Amboss + Löschtrog + Blasebalg, Schleifstein und Kiste mit allen 53 Zutaten (je voller Stapel) neben Werkbank, Mörser und Lagerfeuer im Raum Herstellen; Prüfung `check_werkbereich.py` grün (Kiste voll, Listen Workbench/Campfire/Furnace2/Mortar/Anvil3, je Station ein Rezept hergestellt). Befund: Fleisch im Lagerfeuer verbrennt nach dem Garen weiter, wenn man es liegen lässt (ESRPG). Weitere ESRPG-Stationen (Mühlstein, Kessel, Presse, Forschungstisch, Wasserspeicher) nicht aufgestellt – ihre Rezepte brauchen ESRPG-Zutaten außerhalb des Slice. → Anleitung §49
