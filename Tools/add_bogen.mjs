@@ -2012,10 +2012,10 @@ if (STEPS.includes("nachladen_alpha")) {
   console.log("ASH-BG nachladen_alpha eingebaut");
 }
 
-if (STEPS.includes("schusskombo")) {
-  await ensureVars(BG, [["SchussRolle", "int"], ["SchussGetan", "bool"], ["SchussKomboZeiten", "float", liste], ["SchussKomboSpann", "float", werte],
-    ["SchlagVersatz", { refPath: "/Script/CoreUObject.Vector" }, werte], ["SchlagVersatzAlpha", "float"], ["LetzterPfeil", { class: "/Script/Engine.Actor" }]]);
-  await compile(BG, false);
+async function pfeilAbschuss() {
+  // Schritte schusskombo und ballistik. 21.10. abends (S7even: „Pfeil soll mittig im Punkt ankommen“): Abschuss ballistisch –
+  // SuggestProjectileVelocity hebt die Richtung so an, dass der Pfeil mit dem Tempo genau am Kamera-Zielpunkt ankommt
+  // (Schwerkraft 1,0; Messung treffer_kopf: ohne Ausgleich 25 cm tiefer auf 16 m, 60 cm auf 25 m). Keine Lösung (zu weit) -> gerade.
   await writeFn(BG, "BgPfeilAbschuss", [["Spann", "float"]], `(fn BgPfeilAbschuss (Spann)
   ; Server: Pfeil (BP_AshPfeil) aus der Hand zum Zielpunkt der Kamera, Tempo/Schaden nach Spannung, Pfeil -1, Bogen-Haltbarkeit -1
   (bind ch ${FIG})
@@ -2026,17 +2026,27 @@ if (STEPS.includes("schusskombo")) {
   (bind fern (+ zo (* (Math|Vector|GetForwardVector zr) 10000.0)))
   (bind (h getroffen) (Collision|LineTraceByChannel :Start zo :End fern :ActorsToIgnore (Utilities|Array|MakeArray ch)))
   (bind (b1 o1 t1 d1 l1 i1 n1 in1 p1 a1 c1 hb1 bo1 it1 e1 f1 s1 en1) (Collision|BreakHitResult h))
-  (bind rot (Math|Rotator|FindLookatRotation start (select getroffen i1 fern)))
-  (bind pfeil (Game|SpawnActorfromClass :Class "${PFEIL_C}" :SpawnTransform (Math|Transform|MakeTransform start rot) :CollisionHandlingOverride "AlwaysSpawn" :Owner ch))
+  (bind ziel (select getroffen i1 fern))
   (bind fak (* Spann (Utilities|Array|Get(acopy) ${W("BogenKraft")} i)))
   (bind tmin ${W("TempoMin")})
   (bind tempo (* (Utilities|Array|Get(acopy) ${W("BogenTempo")} i) (+ tmin (* (- 1.0 tmin) Spann))))
-  (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung (Math|Vector|GetForwardVector rot) :Tempo tempo :Faktor fak)
+  (bind (v ok) (Game|SuggestProjectileVelocity :StartLocation start :EndLocation ziel :LaunchSpeed tempo :OverrideGravityZ 0.0 :TraceOption "DoNotTrace" :CollisionRadius 0.0 :bFavorHighArc false :bDrawDebug false))
+  (bind richtung (Math|Vector|Normalize (select ok v (- ziel start))))
+  (bind rot (Math|Rotator|MakeRotfromX richtung))
+  (bind pfeil (Game|SpawnActorfromClass :Class "${PFEIL_C}" :SpawnTransform (Math|Transform|MakeTransform start rot) :CollisionHandlingOverride "AlwaysSpawn" :Owner ch))
+  (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung richtung :Tempo tempo :Faktor fak)
   (Variables|Default|SetLetzterPfeil pfeil)
   (Variables|Default|SetLetztesTempo tempo)
   (CallFunction|BgPfeilAbziehen)
   (Class|BPAshPlayerCharacter|AshBogenAbnutzen :self ${V("AshFigur")} :Container ${V("BogenContainer")} :Slot ${V("BogenSlot")}))`);
   await spawnPins("BgPfeilAbschuss", { Instigator: "Variables|Default|GetFigur", ProjectileHandle: "Variables|Ash|Bogen|GetPfeilHandle" });
+}
+
+if (STEPS.includes("schusskombo")) {
+  await ensureVars(BG, [["SchussRolle", "int"], ["SchussGetan", "bool"], ["SchussKomboZeiten", "float", liste], ["SchussKomboSpann", "float", werte],
+    ["SchlagVersatz", { refPath: "/Script/CoreUObject.Vector" }, werte], ["SchlagVersatzAlpha", "float"], ["LetzterPfeil", { class: "/Script/Engine.Actor" }]]);
+  await compile(BG, false);
+  await pfeilAbschuss();
   await compile(BG, false);
   await writeFn(BG, "BgSchiessen", [], `(fn BgSchiessen ()
   ; Server, gezielter Schuss: Kern + Schuss-Montage (Release A), Rückstoß, danach Zustand 6 nachladen (BgNachladen)
@@ -2514,4 +2524,9 @@ if (STEPS.includes("pfeil_spur")) {
     (Rendering|Debug|DrawDebugLine :LineStart (Variables|Ash|Pfeil|GetSpurOrt) :LineEnd (Transformation|GetActorLocation) :LineColor (Utilities|Struct|MakeLinearColor :R 1.0 :G 0.0 :B 0.0 :A 1.0) :Duration 20.0 :Thickness 2.0)
     (Variables|Ash|Pfeil|SetSpurOrt (Transformation|GetActorLocation))))` });
   await compile(PF, false);
+}
+
+if (STEPS.includes("ballistik")) {
+  await pfeilAbschuss();
+  await compile(BG, false);
 }

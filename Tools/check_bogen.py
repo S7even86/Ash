@@ -4505,28 +4505,41 @@ def tk_strahl(label):
         zo, zr = cm.get_camera_location(), cm.get_camera_rotation()
         h = unreal.SystemLibrary.line_trace_single(world(), zo, zo + unreal.MathLibrary.get_forward_vector(zr) * 10000.0, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pawn()], unreal.DrawDebugTrace.NONE, True).to_tuple()
         z = ziel("Kampf_Bandit_A"); kopf = z.get_editor_property("mesh").get_socket_location("head")
-        st["tk0"] = len(steckende(z)); st["tkz"] = (z.get_actor_location(), zo, unreal.MathLibrary.get_right_vector(zr))
+        st["tk0"] = len(steckende(z)); st["tkz"] = (z.get_actor_location(), zo, unreal.MathLibrary.get_right_vector(zr)); st["tk_alle0"] = len(steckende())
         print(f"{TAG} TK {label}: Strahl trifft {h[9].get_name() if h[0] and h[9] else 'nichts'} Knochen {h[11] if h[0] else '-'} in {h[3]:.0f} cm; Kopf des Banditen {(kopf - zo).length():.0f} cm weit, Strahl geht {(h[5] - kopf).dot(unreal.MathLibrary.get_right_vector(zr)) if h[0] else 0:+.0f} cm rechts / {(h[5].z - kopf.z) if h[0] else 0:+.0f} cm über dem Kopfknochen")
     return fn
+
+
+def tk_flug():
+    for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor):
+        if "AshPfeil_C" in a.get_class().get_name():
+            st.setdefault("tk_flug", []).append(a.get_actor_location())
 
 
 def tk_ergebnis(label):
     def fn():
         z = ziel("Kampf_Bandit_A"); sk = steckende(z)
+        kopf = z.get_editor_property("mesh").get_socket_location("head"); fl = st.pop("tk_flug", [])
+        if fl:
+            naeh = min(fl, key=lambda l: (l - kopf).length()); d = naeh - kopf
+            print(f"{TAG} TK {label}: Flug {len(fl)} Proben, nächste Probe zum Kopf {d.length():.0f} cm (x {d.x:+.0f} y {d.y:+.0f} z {d.z:+.0f}), letzte Probe {[round(c) for c in fl[-1].to_tuple()]}, Kopf {[round(c) for c in kopf.to_tuple()]}")
         neu = sk[st["tk0"]:] if len(sk) > st["tk0"] else []
         if neu:
             a = neu[-1]; d = a.get_actor_location() - st["tkz"][0]
             print(f"{TAG} TK {label}: TREFFER, Pfeil steckt am Knochen {a.get_attach_parent_socket_name()}, {d.dot(st['tkz'][2]):+.0f} cm rechts der Banditen-Mitte")
         else:
-            lage = [a.get_actor_location() for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if "AshPfeil" in a.get_class().get_name() and "Steckt" not in a.get_class().get_name()]
-            print(f"{TAG} TK {label}: KEIN Treffer am Banditen ({len(sk)} steckend wie vorher); Pfeile in der Welt {[[round(c) for c in l.to_tuple()] for l in lage][:3]}")
-            err(f"TK {label}: Pfeil hat den Banditen verfehlt")
+            alle = steckende(); kopf = z.get_editor_property("mesh").get_socket_location("head")
+            wo = [(a.get_attach_parent_actor().get_name() if a.get_attach_parent_actor() else "frei", [round(c) for c in (a.get_actor_location() - kopf).to_tuple()]) for a in alle[-2:]]
+            print(f"{TAG} TK {label}: KEIN Treffer am Banditen ({len(sk)} steckend wie vorher); steckende Pfeile gesamt {len(alle)}, die letzten (Halter, Lage relativ zum Kopf x/y/z) {wo}")
+            if "15 m" in label:   # 8 m / 18 m nur Hinweis: die KI des Banditen bleibt an (IsEnabledAI nicht setzbar), er läuft los und greift an
+                err(f"TK {label}: Pfeil hat den Banditen verfehlt")
     return fn
 
 
 if PART == "treffer_kopf":
+    # Zielkamera braucht nach dem Zielen ~1,5 s (sonst Strahl 20–30 cm daneben); Nachladen nach dem Schuss ~2 s -> 4,5 s je Schuss
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 16)), (7.6, bruch_figur(0.0)), (7.7, zaeh("Kampf_Bandit_A")), (8.0, rechts(False))]
-    t = 9.0
+    t = 10.5
     def bandit_vor(ab):
         # Bandit auf den freien Platz (an_platz, Blick +Y, 19 m frei) in ab cm vor die Figur stellen – am Kampfplatz steht ab 15 m eine Wand im Strahl
         def fn():
@@ -4537,8 +4550,8 @@ if PART == "treffer_kopf":
         return fn
     for label, kn, ab in (("Kopf 8 m", "head", 800.0), ("Kopf 15 m", "head", 1500.0), ("Brust 15 m", "spine_03", 1500.0), ("Kopf 18 m", "head", 1800.0)):
         STEPS += [(t, bandit_vor(ab)), (t + 0.1, zielen("Kampf_Bandit_A", kn)), (t + 0.15, links(False)), (t + 1.3, zielen("Kampf_Bandit_A", kn)), (t + 1.35, tk_strahl(label)),
-                  (t + 1.4, links(True)), (t + 3.2, tk_ergebnis(label))]
-        t += 3.6
+                  (t + 1.4, links(True)), (t + 3.2, tk_ergebnis(label))] + [(t + 1.4 + 0.03 * k, tk_flug) for k in range(1, 30)]
+        t += 4.5
     STEPS += [(t, rechts(True)), (t + 0.3, None)]
     STEPS.sort(key=lambda x: x[0])
 
