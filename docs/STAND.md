@@ -13,7 +13,7 @@ Hier steht, wo das Spiel gerade steht und was offen ist. Es ist die **einzige** 
 | Nr. | Kapitel | Stand |
 |---|---|---|
 | 1 | Bogen abschließen (Runde 4 Feuer-/Giftpfeile später, Einzelpunkt 9) | fertig, Handtest abgenommen 21.10. |
-| 2 | Schwert-Kampf auf Faust-Niveau (erster Lauf des Skills neue-waffe-werkzeug) | nächstes Bau-Kapitel (Fragerunde ohne Editor vorbereitet) |
+| 2 | Schwert-Kampf auf Faust-Niveau (erster Lauf des Skills neue-waffe-werkzeug) | Fragerunde 21.10. fertig, [Entwurf](superpowers/specs/2026-10-21-schwert-design.md) wartet auf Freigabe; Bau erst nach den Demos (Hyper, ACF) |
 | 3 | Rohstoffe Stein/Erz und Kadaver | – |
 | 4 | Werkzeuge Teil 2 (Scharfer Stein, Hämmer, Schaufel, Feldhacke, Gießkanne, Angel, Zünder) | – |
 | 5 | Ernte-Animationen Axt/Spitzhacke | – |
@@ -38,7 +38,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 **Handtests**
 - **Sammel-Prüfdokument aller offenen Handtests (21.10.):** [tests/2026-10-21-offene-handtests.md](tests/2026-10-21-offene-handtests.md), Seite https://claude.ai/artifact/4EiJZbZf59Rm9aEpBHDqQY (Urteile im Seitenspeicher, Sammlung `bewertung`) – kurze Tests, Tests mit eigener Liste, Koop, eigenes Spielfenster, dazu vier vermutlich überholte Punkte zum Bestätigen. **Ausgelesen 21.10. abends:** passt A1 Animations-Ordnung, A2 Werkbank, A4 Werkbereich, E1–E4; später A3 Block-Bruch, C1–C6 Koop, D1–D2 eigenes Spielfenster; ohne Urteil B1–B4 (Pflanzen, Bäume, Schmiede, Animationen 4).
-- Kampf-Grundlage (Chat „Vorlage“ 19.10.): Hyper-Demo und ACF-Demo (Discord) anspielen; die schlimmsten Animations-Stellen im Spiel benennen (Clip, Moment); DCS-Autor nach Koop fragen, falls DCS im Rennen bleiben soll → [Sichtung](analysis/2026-10-19-kampfgeruest-sichtung.md)
+- Kampf-Grundlage (Chat „Vorlage“ 19.10.): Hyper-Demo und ACF-Demo (Discord) anspielen; die schlimmsten Animations-Stellen im Spiel benennen (Clip, Moment); DCS-Autor nach Koop fragen, falls DCS im Rennen bleiben soll → [Sichtung](analysis/2026-10-19-kampfgeruest-sichtung.md). **S7even 21.10.: vor dem Schwert-Bau**, davon hängen Animationspaket und Zieh-Kandidat ab → [Entwurf Schwert](superpowers/specs/2026-10-21-schwert-design.md)
 - **Bogen-Sichtung (19.10., Chat „Bögen im Lager“):** Lager-Karte `/Game/Sichtung/L_Sichtung_10_Bogen` mit 58 Modellen in drei Reihen (Bögen 1–23, Pfeile 24–38, Halter 39–58, blaue Schilder mit Name und Paket) – Nummern nennen (gut / weg / Frage); Fragen dort: LongBow Pack von F: (❌ Lizenz) trotzdem auf die Karte? Autor von Sketchfab `bow_arrow` klären. Befund: nur der Quixel-Scan-Bogen (1) hat Slice-Qualität, einen Rücken-Bogenhalter als Modell gibt es in keinem Paket. → [Sichtung](analysis/2026-10-19-sichtung-boegen-pfeile-halter.md)
 - Handtest k4 (Block-Bruch) aus dem Faustkampf. S7even 21.10.: später.
 - Bäume fällen → [tests/baeume-faellen-handtest.md](tests/baeume-faellen-handtest.md)
@@ -51,7 +51,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 **Entscheidungen aus den Chats (Abgleich 17.10.)**
 - Gegenstands-Vorschläge ESRPG-Item → Ash-Item: Seite 5Nn3ttP3ycgLiMYkZgKKU1 (16 Gegenstände, 61 Vorschläge) mit Nehmen/Vielleicht/Nein bewerten, danach folgt ein Plan. (Chat „Claude RC“)
-- Schwert-Ziehen: Kandidat 26 (ESS) oder 03 (Kubold SnS), 52 Kandidaten gesichtet → [Quellen](reference/zieh-animationen-quellen.md) (Chat „Animationen“)
+- Schwert-Ziehen: Kandidat 26 (ESS) oder 03 (Kubold SnS), 52 Kandidaten gesichtet → [Quellen](reference/zieh-animationen-quellen.md) (Chat „Animationen“). 21.10.: vertagt, bis das Animationspaket nach den Demos feststeht → [Entwurf Schwert](superpowers/specs/2026-10-21-schwert-design.md)
 - Pflanzen-Rohstoffe: Handtest an der Pflanzenreihe im Wald (L_AshTests ist gespeichert) → [Handtest](tests/2026-10-17-pflanzen-handtest.md) (Chat „Ressourcen bearbeiten“)
 - Modelle noch offen: Tonkrug, Ort der Ruine, Kleidung, Palisade, altes Bett, Nekromanten-Stab, Name des legendären Bogens. (Chat „Asset-Wechsel“)
 - Legendärer Bogen: Rezept erst mit dem ersten Boss (Zutat vom Boss, S7even 19.10.); Vorschlag für die übrigen Zutaten steht im Bogen-Abschnitt. (Sitzung „Bogen-Leiter“)
