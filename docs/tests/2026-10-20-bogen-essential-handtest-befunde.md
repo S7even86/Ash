@@ -49,3 +49,10 @@ Nicht OK, als Befunde 3–9 unten.
 ## Nacht 21.10. ohne S7even
 - Erledigt: Crafting-Liste neu, `check_recipe_info` grün, Low-Poly-Liste, Handtest-Seite Gruppe 6, STAND gekürzt, `pfeil_mass` hinter das Erstladen, Koop-Prüfungen `koop_ziel`/`koop_r1`/`koop_halter` grün.
 - Offen: `koop_gehen` rot (Geh-Taste erreicht den Server nicht), Zucken-Quelle beim Ausrüsten.
+
+## 21.10. abends (am PC)
+
+- 6.1 Griff-Lage: S7even hat die Sockel selbst gelegt, OK.
+- 6.5 Schweif: erst „ein bisschen, manchmal buggt er, beim gezielten Schuss nichts“; nach BeginTrails und Quer-Sockeln: „cool, endlich sieht man es“. Pfeiltempo jetzt 5500 (Weite „ein bisschen erhöhen“).
+- Wunsch: Weite je Bogen im Blueprint einstellbar → liegt in `AC_AshBogen.BogenTempo` (§47); Erinnerung fürs Kapitel Schaden in STAND.
+- Kapitel vorerst beendet.

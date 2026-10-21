@@ -14,6 +14,7 @@ Chat „Vorlage“ (19.10.) mit Nebensitzungen „Schuss-Kombo“, „Langbogen 
 - **Zweite Handtest-Runde 20.10. 22:00 (`4f279751e`):** Kombo-Sehne springt sofort an die Hand (`SehneDirekt`); Holzbogen-Pfeilseite neu; Schweif gab es nie – `SpawnEmitterAttached` mit bAutoDestroy true zerstört das Trail-Bauteil im selben Bild, jetzt bAutoDestroy false, Effekte als Variablen `SchweifFX`/`MuendungFX`.
 - **Nahkampf-Kette umgestellt (`fbe57f6a8`, `6cfa535b1`, `ca682d23f`, `065ea4b59`):** S7even „verdreht zu stark den Körper“ – Attack_01 dreht die Brust 110° gegen das Becken (gemessen `schlag_drehung`, Umrechnung = Paket); Kette jetzt Attack_05, 02, 04 (31°), 07, Salto; im Gehen B1 als ruhige Oberkörper-Fassung (`OBEN_ERSATZ`), B4/B5 Ganzkörper (Salto taugt nicht „nur oben“).
 - **21.10. früh (Nachtmodus, abgebrochen):** Griff-Sockel der drei Bögen auf die Faustmitte geschoben (`288fd8f7d`, `bogen_griff.py faust`, Ich-Sicht-Bilder `ego_bild`); S7even nicht zufrieden („du bekommst das nicht hin“), nicht abgenommen. Danach ohne ihn: Crafting-Liste neu, `check_recipe_info` repariert (Stationsstufen), Low-Poly-Liste, Handtest-Seite Gruppe 6, Prüfteile hinter das Erstladen gelegt.
+- **21.10. nachmittags/abends (am PC):** Griff-Sockel der drei Bögen von S7even selbst im Animations-Editor gelegt (A_Ash_Bow_Draw_Loop), Zugweg und Pfeilseite nachgezogen (`dac362f53`). Schweif: Pfeiltempo 12000 → 6000 → 5000 brachte nichts; Ursache war, dass `P_Trail` ein **AnimTrail-Emitter** ist – ohne `BeginTrails` (zwei Sockel, Breite) geht er im selben Bild wieder aus (0 Teilchen, `schweif_zaehl`). Jetzt Sockel `Trail_01/Trail_02` an `SM_AshArrow*` **quer** zur Pfeilachse (hinten, 45°, 7 cm; längs der Achse wie im Paket war die Fläche beim gezielten Schuss null, weil der ESRPG-Pfeil genau in Flugrichtung zeigt), `BeginTrails` FromCentre Breite 3 in beiden Schussfunktionen (`2c9050a86`, `d514be5fb`). Pfeiltempo 5500 (S7even: Weite etwas höher). Festes Schweif-Bauteil am Pfeil wie im Paket probiert und zurückgebaut (gleicher Fehler). S7even: „cool, endlich sieht man es“ – Kapitel vorerst beendet.
 - **Aufgabe 6 (20.10.):** `BgSchnellStarten` (Zustand 7, unerreichbar) entfernt; Handtest-Liste Runde 5; Anleitung §41.3 (Clip-Satz Fernwaffe) und §47 (Bedienung, Stellknöpfe); `check_combat_anims.py` und die Spike-Teile von `check_gasp_bewegung.py` stillgelegt.
 
 ## Entscheidungen
@@ -40,7 +41,8 @@ Chat „Vorlage“ (19.10.) mit Nebensitzungen „Schuss-Kombo“, „Langbogen 
 
 ## Offen
 
-- S7evens Handtest der sieben Befunde (5.1, 5.3, 5.14–5.17, 5.19, 5.23, 5.24, E2); Einzelheiten zu 5.15 („Rückmeldung noch nicht so gut“).
+- Abgenommen 21.10.: alle Befunde außer 5.15 (Einzelheiten fehlen). Bogenwerte je Bogen (BogenTempo/Kraft/Spannzeit) im Kapitel Schaden an die Bogen-Blueprints? (STAND Punkt 8).
+- Koop-Geh-Taste erreicht den Server nicht (`koop_gehen` rot, Nacht 21.10.).
 - Zucken beim ersten Ausrüsten: Quelle in der Jess-Schicht suchen, falls es trotz ZiehEin 0 noch auffällt.
 - Koop-Prüfung (`koop_r1`) mit dem Essential-Ablauf; Zustand-7-Reste beim nächsten Umbau streichen; Rezept des legendären Bogens mit dem ersten Boss.
 - Nichts gepusht, alles lokal auf `phase0-fundament`.
