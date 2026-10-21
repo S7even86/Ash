@@ -766,8 +766,14 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 
 ## 35. Waffen und Pfeil: wo stelle ich was ein? (Paket 7c, 10.10.)
 
-- **Modell und Griff von Schwert und Kampfaxt:** im Blueprint `/Game/Ash/Items/Sword/BP_AshSword` bzw.
-  `/Game/Ash/Items/BattleAxe/BP_AshBattleAxe`, Bauteil **AshMesh** (Static Mesh, Location/Rotation/Scale) – wie bei den Werkzeugen (§34).
+- **Modell und Griff der Kampfaxt:** im Blueprint `/Game/Ash/Items/BattleAxe/BP_AshBattleAxe`, Bauteil **AshMesh** (Static Mesh,
+  Location/Rotation/Scale) – wie bei den Werkzeugen (§34).
+- **Griff der Schwerter (seit 22.10.):** je Schwert ein Hand-Sockel am Körper `SKM_MH_Ash_M_BodyMesh` (Knochen `hand_r`):
+  `AshGrip_Sword_Wood`, `AshGrip_Sword_Iron`, `AshGrip_Sword_Steel`. Der Sockel trägt die ganze Lage, das Bauteil **AshMesh** in
+  `BP_AshWoodSword`/`BP_AshSword`/`BP_AshSteelSword` steht auf 0 (nur der Maßstab bleibt, Eisen 0,85). Einstellen im Skelett-Editor des
+  Körpers: Sockel wählen, Rechtsklick → *Add Preview Asset* → `SM_AshWoodSword` / `SM_Sword` (Weapon_Pack) / `SM_AshSteelSword` – die
+  Vorschau zeigt genau das Spiel. Die Banditen halten das Eisen-Schwert am gleichnamigen Sockel des Jess-Modells `SK_Jess_Accessory_001`
+  (Lage wie der alte `socket_weapon_r`). Werkzeug: `Tools/schwert_griff.py` (liste, anlegen, bandit).
 - **Schaden, Holz-/Erzschaden, Haltbarkeit, fehlende Kennzeichen (z. B. reparierbar):** `Tools/ash_tables/ash_weapons.csv`, dann Claude
   `apply_weapons.py` → `apply_quality.py <Rezept>` → `apply_meshes.py` → `apply_icons.py` laufen lassen (Stufen gut/meisterhaft
   werden neu abgeleitet).
