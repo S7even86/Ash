@@ -66,6 +66,10 @@ Vor dem Bau: Plan `docs/superpowers/plans/2026-10-21-schwert.md`, Freigabe durch
    BCD All Animations Bundle (Bacengdu, Fab, 63,58–83,72 €) hat in den Schwert-Paketen V1–V3 rund 100 Angriffe, 26 Treffer,
    Bewegung und Ausweichen, laut Beschreibung aber keinen Block, keine Parade, kein Ziehen/Wegstecken, keine Hinrichtung und keinen
    Schleich-Angriff; der Hersteller empfiehlt es für langsame, starke Gegner und Bosse.
+   S7even 22.10.: gesucht ist ein Paket für **alle** Waffenarten (Einhand, beidhändig, Zweihand, Speer, Schild …). Einziger Treffer:
+   **GDH All Animation Bundle** (GameDevHero, Fab 529,97–847,98 €, itch.io 350–475 $; 7570 Animationen: Einhand, Dual, Schwert+Schild,
+   Zweihand, Großschwert, Speer, Axt, Bogen, Dolch, Faust, Magie, Katana). Einzelne Waffen-Bündel desselben Herstellers sind günstiger.
+   Ob Ziehen, Block und Parade je Waffe enthalten sind, ist ungeprüft (itch.io-Seite hinter einer Bot-Prüfung).
 3. Endstufen-Schwert: wie kommt man daran (Beute vom ersten Boss wie der legendäre Bogen, oder Rezept)?
 4. Modelle für Stahl- und Endstufen-Schwert (Bildauswahl).
 5. Lizenz: Beide Zieh-Kandidaten liegen ohne Kaufnachweis auf der Platte und müssen vor dem Release gekauft oder ersetzt werden.
