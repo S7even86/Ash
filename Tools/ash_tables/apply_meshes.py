@@ -67,6 +67,10 @@ def transform(rot, offset, scale):
 
 
 plan = read_source("ash_meshes.csv")
+# --nur Zeile1,Zeile2: nur diese Zeilen (21.10. Schwert: fremde Abweichungen anderer Zeilen bleiben unberührt)
+_nur = next((a.split("=", 1)[1] if "=" in a else sys.argv[sys.argv.index(a) + 1] for a in sys.argv if a.startswith("--nur") and a != "--nur-drop"), None)
+if _nur:
+    plan = [r for r in plan if r["row"] in _nur.split(",")]
 # Gegenstands-BPs (10.10.): für Gegenstände in Tools/item_bps_plan.py sind usable/rot/offset/scale nur Startwerte von damals –
 # Modell und Griff stehen im BP, die Ash_U_-Zeile (Klasse = BP, Modell leer, Versatz neutral) setzt setup_item_bps.py
 _ns = {}

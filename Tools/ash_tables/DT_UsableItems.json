@@ -4618,5 +4618,65 @@
 				"Z": 1
 			}
 		}
+	},
+	{
+		"Name": "Ash_U_Weapon_Sword_Wood",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/WoodSword/SM_AshWoodSword.SM_AshWoodSword'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": -1,
+				"Y": -0,
+				"Z": 0,
+				"W": 0
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
+	},
+	{
+		"Name": "Ash_U_Weapon_Sword_Steel",
+		"UsableItemClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/UsableItems/Base/BP_UsableItem_Base.BP_UsableItem_Base_C'",
+		"EquipmentStance": "Sword",
+		"SocketName": "socket_weapon_r",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/SteelSword/SM_AshSteelSword.SM_AshSteelSword'",
+		"SkeletalMesh": "None",
+		"RelativeTransform":
+		{
+			"Rotation":
+			{
+				"X": -1,
+				"Y": -0,
+				"Z": 0,
+				"W": 0
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		}
 	}
 ]

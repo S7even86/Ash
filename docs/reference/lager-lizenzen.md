@@ -315,3 +315,12 @@ Bericht: `docs/analysis/2026-10-19-sichtung-boegen-pfeile-halter.md`. Neu ins La
 | `F:\UnrealAssets\Templates\Hyper\Hyper Combat Framework v2` | Bögen `BasicBow`, `Bow_Legend`, Pfeile, Köcher, Armbrust | ❌ v2-Kopie ohne Nachweis; Hyper v4 ist über Cosmos lizenziert, liegt aber nicht auf der Platte |
 | `G:\UE_Share\AS_Studios_Survival` (altes eigenes Projekt), `Alive_Survive` | `SM_Weapon_SimpleBow`, `SK_SimpleBow`, `SM_Crossbow`, Pfeile `SM_Arrow_01a–c`, Köcher `SM_ArrowSac_01a`, `SM_Wooden_Quiver`, `0_Import/SM_Quiver` | ❓ Herkunft der Modelle unbekannt (aus Paketen des alten Projekts) |
 | `E:\…\EasySurvivalRPG` (V4/V5), `F:\…\Easy Survival RPG` | ESRPG-Bögen, Armbrüste, Pfeile, Bolzen – dieselben Modelle wie heute in Ash | ✅ ESRPG, aber S7even will sie ersetzen |
+
+## Nachtrag 21.10.2026 (Schwert-Kapitel, direkt nach Ash, nicht über das Lager)
+
+Lose FBX-Downloads, kein Unreal-Paket. S7even: beide von Fab, Ablage beim Gegenstand (Plan `docs/superpowers/plans/2026-10-21-schwert.md`, Aufgabe 2).
+
+| Ash-Ordner | Herkunft | Lizenz | Verwendung |
+|---|---|---|---|
+| `Ash/Items/WoodSword` (`SM_AshWoodSword`, `T_AshWoodSword_D/N/PBR`, `MI_AshWoodSword`) | Fab-Download `wooden-sword.zip` (21.10., `source/SwordCollection.fbx`, Texturen BaseColor/Roughness/Normal_DirectX) – Titel und Autor auf Fab noch nachtragen | ✅ laut S7even Fab (Lizenzart beim nächsten Fab-Export bestätigen) | Holzschwert (neue unterste Schwert-Stufe) |
+| `Ash/Items/SteelSword` (`SM_AshSteelSword`, `T_AshSteelSword_D/N/PBR`, `MI_AshSteelSword`) | Fab-Download `sword_08.zip` (21.10., `Sword_08.fbx`, Texturen `T_SWORD_08_4k_D/M/N`) – Titel und Autor auf Fab noch nachtragen | ✅ laut S7even Fab (Lizenzart beim nächsten Fab-Export bestätigen) | Stahlschwert |
