@@ -2499,3 +2499,19 @@ if (STEPS.includes("schweif_an_weg")) {
   for (const n of await call("find_nodes", { graph, title: "" })) if (/Event_0$|CallFunction_3$|VariableGet_2$/.test(n.refPath) && !/AshArrowLanded|AshPfeilTreffer|DestroyProjectile/.test(n.title || "")) await call("delete_node", { node: n });
   await compile(PF, false);
 }
+
+if (STEPS.includes("pfeil_spur")) {
+  // S7even 21.10. abends („zum Test“): rote Linie, wie der Pfeil fliegt – jedes Bild DrawDebugLine vom letzten Ort zum jetzigen, 20 s sichtbar.
+  // Aus: BP_AshPfeil → Class Defaults → Ash › Pfeil → Spur abhaken.
+  await ensureVars(PF, [["Spur", "bool", { category: "Ash|Pfeil" }], ["SpurOrt", { refPath: "/Script/CoreUObject.Vector" }, { category: "Ash|Pfeil" }]]);
+  const graph = { refPath: `${PF}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) if (/EventTick|EventBeginPlay/.test(n.title || "") || /Event_2$/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (Variables|Ash|Pfeil|SetSpurOrt (Transformation|GetActorLocation)))
+
+(event EventTick (DeltaSeconds)
+  (if (Variables|Ash|Pfeil|GetSpur)
+    (Rendering|Debug|DrawDebugLine :LineStart (Variables|Ash|Pfeil|GetSpurOrt) :LineEnd (Transformation|GetActorLocation) :LineColor (Utilities|Struct|MakeLinearColor :R 1.0 :G 0.0 :B 0.0 :A 1.0) :Duration 20.0 :Thickness 2.0)
+    (Variables|Ash|Pfeil|SetSpurOrt (Transformation|GetActorLocation))))` });
+  await compile(PF, false);
+}
