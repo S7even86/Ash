@@ -1,0 +1,217 @@
+<title>Ash Offene Handtests</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: Prüfprotokoll – Kopf mit Zählern, darunter Gruppen A–E, je Punkt eine Zeile mit Urteils-Knöpfen */
+:root {
+  --bg: #eef1f5;
+  --card: #ffffff;
+  --fg: #1c2430;
+  --muted: #5b6676;
+  --line: #d3d9e2;
+  --accent: #2456a6;
+  --accent-soft: #dfe8f7;
+  --ok: #1f7a4a; --ok-soft: #dcf1e5;
+  --bad: #b3322b; --bad-soft: #f8e0de;
+  --later: #8a6512; --later-soft: #f6ecd2;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --card: #1a2029; --fg: #e3e8ef; --muted: #98a3b3; --line: #2c3542;
+  --accent: #7fa8ec; --accent-soft: #1f2d45;
+  --ok: #5fcf91; --ok-soft: #173326; --bad: #f08a83; --bad-soft: #3a1d1c; --later: #e2bb5e; --later-soft: #352a12;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --card: #1a2029; --fg: #e3e8ef; --muted: #98a3b3; --line: #2c3542;
+  --accent: #7fa8ec; --accent-soft: #1f2d45;
+  --ok: #5fcf91; --ok-soft: #173326; --bad: #f08a83; --bad-soft: #3a1d1c; --later: #e2bb5e; --later-soft: #352a12;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: 2.4rem; line-height: 1.05; font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+.eyebrow { font: 600 .78rem var(--f-body); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+header { display: grid; gap: 10px; }
+header p { margin: 0; color: var(--muted); max-width: 65ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.count { display: flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 6px; background: var(--card); border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums; }
+.count b { font: 700 1.3rem var(--f-display); }
+.count.ok b { color: var(--ok); } .count.bad b { color: var(--bad); } .count.later b { color: var(--later); }
+.filter { margin-left: auto; display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .92rem; }
+.status { font-size: .85rem; color: var(--muted); min-height: 1.3em; }
+.prep { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; max-width: 75ch; }
+section.grp { display: grid; gap: 12px; }
+.grp-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+.grp-head .hint { color: var(--muted); font-size: .92rem; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 14px; border-left: 5px solid var(--line); }
+.item[data-u="passt"] { border-left-color: var(--ok); }
+.item[data-u="falsch"] { border-left-color: var(--bad); }
+.item[data-u="später"] { border-left-color: var(--later); }
+.nr { font: 700 1.4rem var(--f-display); color: var(--accent); grid-row: span 4; }
+.ort { font: 500 .78rem var(--f-mono); color: var(--muted); }
+.lbl { font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 6px; }
+.txt { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.txt a { color: var(--accent); }
+code { font: .85em var(--f-mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.act { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; margin-top: 8px; }
+.act button { font: 600 .92rem var(--f-body); padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.act button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.act button.on[data-v="passt"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.act button.on[data-v="falsch"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.act button.on[data-v="später"] { background: var(--later-soft); border-color: var(--later); color: var(--later); }
+.act textarea { flex: 1 1 260px; min-width: 0; min-height: 38px; resize: vertical; font: .92rem var(--f-body); padding: 6px 10px;
+  border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.hide-done .item[data-u="passt"] { display: none; }
+@media (max-width: 520px) { .item { grid-template-columns: minmax(0,1fr); } .nr { grid-row: auto; } .filter { margin-left: 0; } }
+@media (prefers-reduced-motion: no-preference) { .item { transition: border-color .15s; } }
+</style>
+
+<div class="wrap" id="app">
+  <header>
+    <div class="eyebrow">Ash · Prüfprotokoll · Stand 21.10.2026</div>
+    <h1>Offene Handtests</h1>
+    <p>Alle Handtests, die laut STAND noch auf dich warten. Der Bogen ist abgenommen und fehlt hier. Je Punkt ein Urteil, bei „falsch“ bitte kurz notieren, was nicht stimmt. Alles wird sofort gespeichert und vom nächsten Chat ausgelesen.</p>
+    <div class="bar" id="counts"></div>
+    <div class="status" id="status" role="status">Urteile werden geladen …</div>
+  </header>
+  <div class="prep"><b>Vorher:</b> Testkarte <code>L_AshTests</code> öffnen und einmal speichern. Wasserfläche, Schwimm-Volumen, Reibung 12 und die Pflanzenreihe sind laut STAND noch nicht gespeichert. Play im Editor mit 1 Spieler, wenn nichts anderes steht.</div>
+  <div id="groups"></div>
+</div>
+
+<script>
+const L = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const GRUPPEN = [
+  { id: "A", titel: "A · Kurze Tests", hint: "je wenige Minuten", punkte: [
+    { nr: "A1", ort: "beliebig, Play", so: "Animations-Ordnung vom 20.10.: Bogen zielen, spannen, schießen und Kombo. Faust-Kombo. Jedes Werkzeug einmal schwingen. Laufen, sprinten, ducken.", erw: "Alles sieht aus wie vor dem Umbau, nirgends eine T-Pose. Fehlt eine Animation, steht der neue Name in <code>docs/reference/animationen.md</code>." },
+    { nr: "A2", ort: "Raum Bauen", so: "Die neue Werkbank (Blender, Variante K) aus dem Bauplan setzen.", erw: "Schubfächer zeigen zum Spieler, Rückwand hinten. Größe passt neben Mörser und Lagerfeuer. Nach dem Bauen sichtbar, Holz dunkel genug. Vorschau: <code>Tools/blender/out/SM_AshWorkbench_001_vorschau.png</code>" },
+    { nr: "A3", ort: "Raum Kampf, Bandit", so: "Mit der Faust blocken und den Banditen so lange zuschlagen lassen, bis die Ausdauer leer ist.", erw: "Die Deckung bricht, die Figur taumelt, der nächste Treffer geht durch." },
+    { nr: "A4", ort: "Raum Herstellen", so: "Konsole (Taste ^): <code>ke * AshTestBeruf Schmieden 3</code>. Kiste „Zutaten aller Stationen“ öffnen. An Werkbank, Lagerfeuer, Schmelzofen, Mörser und Amboss je ein Rezept herstellen.", erw: "Jede Station öffnet ihr Herstellmenü, die Rezepte gelingen. Bekannt: Fleisch im Lagerfeuer verbrennt weiter, wenn man es liegen lässt (ESRPG). Anleitung §49." },
+  ]},
+  { id: "B", titel: "B · Tests mit eigener Liste", hint: "Einzelheiten stehen in der verlinkten Liste", punkte: [
+    { nr: "B1", ort: "Raum Wald, Pflanzenreihe", so: "Liste <code>docs/tests/2026-10-17-pflanzen-handtest.md</code> abarbeiten: 14 Punkte zu Ansehen, Sammeln, Essen, Verderben und Nachwachsen.", erw: "Wie dort je Punkt beschrieben." },
+    { nr: "B2", ort: "Raum Wald", so: "Liste <code>docs/tests/baeume-faellen-handtest.md</code>, Gruppen 1–3 und 6: Hiebe, Fall, Zerlegen, Äste und Totholz. Gruppe 4 ist unten bei C6, Gruppe 5 dauert lange und kann warten.", erw: "Wie dort. Bitte die Fragen dort beantworten: flache Kerbe, Fallzeit, Steinbeil gibt manchmal doppelt Holz." },
+    { nr: "B3", ort: "Raum Herstellen", so: "Schmiede-Handtest mit 16 Punkten: " + L("https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK", "Seite Kupfer-Stufe") + ". Vorher Konsole <code>ke * AshTestBeruf Schmieden 3</code> und <code>ke * AshTestBeruf Holz 3</code>, Schmelzofen neu bauen.", erw: "Amboss-Stufen, Stahl, Stiele, neue Werkzeuge, Pfeilarten und Schleifstein wie auf der Seite." },
+    { nr: "B4", ort: "mehrere Räume", so: "Handtest 4 Animationen mit 45 Punkten: " + L("https://claude.ai/artifact/PheLriAxEX5wEoUhm6dGdR", "Seite Animationen") + ". Halterungen, geduckt sprinten, Kampf, Sitzen.", erw: "Wie auf der Seite. Was der Bogen- oder Schwert-Umbau überholt hat, dort mit „später“ markieren." },
+  ]},
+  { id: "C", titel: "C · Koop in zwei Fenstern", hint: "Pfeil neben ▶ → Modes „Standalone Game“, Number of Players 2, Net Mode „Play Standalone“. Danach wieder „Selected Viewport“.", punkte: [
+    { nr: "C1", ort: "Hauptmenü L_AshMainMenu", so: "Fenster A: Koop beitreten → Eigene Welt eröffnen → Start. Fenster B: Koop beitreten → Welt von A anklicken.", erw: "B landet bei A im Spiel, in unter 2 Minuten." },
+    { nr: "C2", ort: "wie C1", so: "In Fenster A: Esc → Hauptmenü → Ja.", erw: "B landet im Hauptmenü mit dem Kasten „Der Host hat die Welt beendet.“" },
+    { nr: "C3", ort: "Raum Start, 1 Spieler Standalone", so: "K öffnet Fertigkeiten, Esc schließt. Dann Tab für das Inventar und danach K.", erw: "Esc schließt die Fertigkeiten. K wechselt direkt vom Inventar zu den Fertigkeiten." },
+    { nr: "C4", ort: "Raum Bauen", so: "Hammer in die Hand, auf ein Holzfundament zielen, einmal Rechtsklick.", erw: "Das Menü bleibt offen. Zerstören und Aufwerten führen aus und schließen, Drehen bleibt offen, ein zweiter Rechtsklick schließt." },
+    { nr: "C5", ort: "Raum Start, zwei Fenster", so: "Beide Spieler ziehen Waffen und stecken sie weg, an Hüfte und Rücken.", erw: "Jeder sieht beim anderen die Waffe am richtigen Platz am Körper. Die Menüzeile „Waffen am Körper zeigen“ ist noch nicht gebaut." },
+    { nr: "C6", ort: "Raum Wald, zwei Fenster", so: "Bäume-Liste Gruppe 4: einer fällt einen Baum, der Gast hackt ein Stück, der Gast tritt bei, während ein Baum fällt.", erw: "Beide sehen Kerbe, Fall, Stamm und Holz. Der Fall läuft beim Gast sauber zu Ende." },
+  ]},
+  { id: "D", titel: "D · Im eigenen Spielfenster", hint: "nicht im Editor-Play", punkte: [
+    { nr: "D1", ort: "Einstellungen → Spiel", so: "Spiel mit <code>-game</code> oder gepackt starten. Sprache auf English stellen, dann zurück auf Deutsch.", erw: "Menüs und Gegenstände wechseln die Sprache. Im Editor-Play wird sie nur gespeichert, das ist so gewollt. Anleitung §48." },
+    { nr: "D2", ort: "Einstellungen → Grafik", so: "Render-Auflösung 100, 85, 70 und 50 % durchschalten.", erw: "Die Welt wird weicher, HUD und Schrift bleiben scharf." },
+  ]},
+  { id: "E", titel: "E · Wahrscheinlich überholt", hint: "„passt“ heißt hier: streichen. „falsch“ heißt: bleibt offen.", punkte: [
+    { nr: "E1", ort: "STAND · Wartet auf S7even", so: "Fab-Sale-Auswahl und die Ressourcen-Kaufvorschläge zum Sale.", erw: "Der Sale endete am 17.10. um 23 Uhr." },
+    { nr: "E2", ort: "STAND · Wartet auf S7even", so: "Bogen Zielen und Ziehen mit der Sparrow-Vorlage neu machen.", erw: "Zielen und Ziehen sind seit 19.–21.10. mit Essential Bow gebaut und abgenommen." },
+    { nr: "E3", ort: "STAND · Entscheidungen", so: "Bogen-Ziehen-Vorschlag „greift auf Kopfhöhe“ und Pfeil-Anzeige mit Schleichen vom 14.10.", erw: "Durch das Bogen-Kapitel ersetzt." },
+    { nr: "E4", ort: "Git", so: "Tags bogen-r1 bis bogen-r3 setzen.", erw: "Der Handtest ist abgenommen. „passt“ = Tags setzen, „später“ = streichen." },
+  ]},
+];
+const ALLE = GRUPPEN.flatMap(g => g.punkte);
+const state = {};           // nr -> {urteil, notiz}
+let db = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const statusEl = document.getElementById("status");
+
+function render() {
+  document.getElementById("groups").innerHTML = GRUPPEN.map(g => `
+    <section class="grp" aria-labelledby="g-${g.id}">
+      <div class="grp-head"><h2 id="g-${g.id}">${g.titel}</h2><span class="hint">${g.hint}</span></div>
+      ${g.punkte.map(p => `
+      <article class="item" id="p-${p.nr}" data-u="${esc(state[p.nr]?.urteil || "")}">
+        <div class="nr">${p.nr}</div>
+        <div class="ort">${esc(p.ort)}</div>
+        <p class="txt"><span class="lbl">So geht's</span>${p.so}</p>
+        <p class="txt"><span class="lbl">Erwartet</span>${p.erw}</p>
+        <div class="act">
+          ${["passt", "falsch", "später"].map(v => `<button type="button" data-nr="${p.nr}" data-v="${v}" aria-pressed="${state[p.nr]?.urteil === v}" class="${state[p.nr]?.urteil === v ? "on" : ""}">${v}</button>`).join("")}
+          <textarea id="n-${p.nr}" data-nr="${p.nr}" placeholder="Notiz (was war falsch, Clip, Moment)" aria-label="Notiz zu ${p.nr}">${esc(state[p.nr]?.notiz || "")}</textarea>
+        </div>
+      </article>`).join("")}
+    </section>`).join("");
+  counts();
+}
+
+function counts() {
+  const n = v => ALLE.filter(p => state[p.nr]?.urteil === v).length;
+  const offen = ALLE.length - n("passt") - n("falsch") - n("später");
+  const hide = document.getElementById("app").classList.contains("hide-done");
+  document.getElementById("counts").innerHTML = `
+    <span class="count"><b>${offen}</b> offen</span>
+    <span class="count ok"><b>${n("passt")}</b> passt</span>
+    <span class="count bad"><b>${n("falsch")}</b> falsch</span>
+    <span class="count later"><b>${n("später")}</b> später</span>
+    <label class="filter"><input type="checkbox" id="hide" ${hide ? "checked" : ""}> „passt“ ausblenden</label>`;
+}
+
+function paint(nr) {
+  const el = document.getElementById("p-" + nr);
+  if (!el) return;
+  el.dataset.u = state[nr]?.urteil || "";
+  el.querySelectorAll("button").forEach(b => { const on = b.dataset.v === state[nr]?.urteil; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const ta = el.querySelector("textarea");
+  if (document.activeElement !== ta) ta.value = state[nr]?.notiz || "";
+  counts();
+}
+
+const busy = {};
+async function save(nr) {
+  if (!db) { statusEl.textContent = "Speicher nicht erreichbar – Urteil nur in dieser Ansicht."; return; }
+  if (busy[nr]) { busy[nr] = "again"; return; }
+  busy[nr] = true;
+  try {
+    const s = state[nr] || {};
+    await db.doc("bewertung/" + nr).set({ urteil: s.urteil || "", notiz: s.notiz || "", zeit: new Date().toISOString() });
+    statusEl.textContent = "Gespeichert: " + nr;
+  } catch (e) {
+    statusEl.textContent = "Nicht gespeichert (" + (e?.code || "Fehler") + "). Bitte später noch einmal klicken.";
+  }
+  const again = busy[nr] === "again"; busy[nr] = false;
+  if (again) save(nr);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".act button");
+  if (!b) return;
+  const nr = b.dataset.nr;
+  state[nr] = { ...(state[nr] || {}), urteil: state[nr]?.urteil === b.dataset.v ? "" : b.dataset.v };
+  paint(nr); save(nr);
+});
+const timers = {};
+document.addEventListener("input", e => {
+  if (e.target.id === "hide") return;
+  const nr = e.target.dataset?.nr; if (!nr) return;
+  state[nr] = { ...(state[nr] || {}), notiz: e.target.value };
+  clearTimeout(timers[nr]); timers[nr] = setTimeout(() => save(nr), 800);
+});
+document.addEventListener("change", e => {
+  if (e.target.id !== "hide") return;
+  document.getElementById("app").classList.toggle("hide-done", e.target.checked);
+  try { localStorage.setItem("hide", e.target.checked ? "1" : ""); } catch {}
+});
+try { if (localStorage.getItem("hide")) document.getElementById("app").classList.add("hide-done"); } catch {}
+
+render();
+(async () => {
+  db = await window.claude?.use?.("db");
+  if (!db) { statusEl.textContent = "Speicher in dieser Ansicht nicht verfügbar – Urteile werden nicht gesichert."; return; }
+  db.collection("bewertung").onSnapshot(snap => {
+    snap.docs.forEach(d => { const v = d.data(); if (!busy[d.id]) { state[d.id] = { urteil: v.urteil, notiz: v.notiz }; paint(d.id); } });
+    statusEl.textContent = "Urteile werden gespeichert.";
+  }, e => { statusEl.textContent = "Verbindung zum Speicher verloren (" + e.code + "). Seite neu laden."; });
+})();
+</script>

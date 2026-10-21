@@ -38,7 +38,7 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 ## Wartet auf S7even
 
 **Handtests**
-- **Sammel-Prüfdokument aller offenen Handtests (21.10.):** [tests/2026-10-21-offene-handtests.md](tests/2026-10-21-offene-handtests.md) – kurze Tests, Tests mit eigener Liste, Koop, eigenes Spielfenster, dazu vier vermutlich überholte Punkte zum Bestätigen.
+- **Sammel-Prüfdokument aller offenen Handtests (21.10.):** [tests/2026-10-21-offene-handtests.md](tests/2026-10-21-offene-handtests.md), Seite https://claude.ai/artifact/4EiJZbZf59Rm9aEpBHDqQY (Urteile im Seitenspeicher, Sammlung `bewertung`) – kurze Tests, Tests mit eigener Liste, Koop, eigenes Spielfenster, dazu vier vermutlich überholte Punkte zum Bestätigen.
 - **Werkbank neu (20.10., Blender Variante K):** auf der Testkarte eine Werkbank setzen und prüfen: Vorderseite (Schubfächer) zum Spieler, Rückwand hinten; Größe 181 × 79 × 186 cm passt neben Mörser/Lagerfeuer; nach dem Bauen sichtbar; Holz dunkel genug. Play-Prüfung `check_building_meshes.py` grün (21.10. 00:50, Setzprüfung wahr, 6 Bauteile, 0 Fehler) → Vorschau `Tools/blender/out/SM_AshWorkbench_001_vorschau.png`
 - Kampf-Grundlage (Chat „Vorlage“ 19.10.): Hyper-Demo und ACF-Demo (Discord) anspielen; die schlimmsten Animations-Stellen im Spiel benennen (Clip, Moment); DCS-Autor nach Koop fragen, falls DCS im Rennen bleiben soll → [Sichtung](analysis/2026-10-19-kampfgeruest-sichtung.md)
 - Fab-Sale bis 17.10. 23 Uhr: deine Ja/Vielleicht-Liste (20 Angebote) entscheiden und selbst kaufen; Empfehlung zuerst Kubold Sword Animset, Waffenpaket mit Scheiden, Kampf-/Schwert-Töne, Treffer-Effekte, zwei MetaHuman-Kleidungssets → [Seite](https://claude.ai/artifact/9x6QofJKnaSVteeXrh76zG), Daten `Tools/rohstoffe/fab_sale_*.json`

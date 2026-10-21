@@ -5,6 +5,8 @@ Große Tests haben eine eigene Liste, hier steht dann nur der Einstieg. Kleine T
 
 Urteile: **passt / falsch / später**. Befunde unten eintragen oder im Chat nennen.
 
+**Klickbare Seite:** https://claude.ai/artifact/4EiJZbZf59Rm9aEpBHDqQY (Quelle `docs/tests/seiten/offene-handtests.html`). Urteile und Notizen landen im Seitenspeicher, Sammlung `bewertung`, ein Eintrag je Punkt-Nummer. Der nächste Chat liest sie dort aus.
+
 **Vorbereitung für alles:** Testkarte `L_AshTests` öffnen und einmal speichern (Wasserfläche, Schwimm-Volumen, Reibung 12 und die Pflanzenreihe sind laut STAND noch nicht gespeichert). Play im Editor, 1 Spieler, wenn nichts anderes steht.
 
 ## A. Kurze Tests (je wenige Minuten)
