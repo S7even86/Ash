@@ -2436,7 +2436,7 @@ if (STEPS.includes("schweif_fx")) {
         ; Paket-Abgleich 19.10. abends: Schweif P_Trail des Pakets am Pfeil (BP_Projectile des Pakets trägt ihn fest; hier nur der Kombo-Pfeil, Server-Sicht)
         (Variables|Default|SetSchweifBauteil (Effects|SpawnEmitterAttached :EmitterTemplate ${W("SchweifFX")} :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy false))
         ; 21.10.: P_Trail ist ein AnimTrail-Emitter – ohne BeginTrails (Sockel Trail_01 Spitze / Trail_02 Nocke, wie BP_Projectile des Pakets) geht er sofort wieder aus (0 Teilchen)
-        (Effects|Particles|Trails|BeginTrails :self ${V("SchweifBauteil")} :InFirstSocketName "Trail_01" :InSecondSocketName "Trail_02" :InWidthMode "ETrailWidthMode_FromFirst" :InWidth 2.0)
+        (Effects|Particles|Trails|BeginTrails :self ${V("SchweifBauteil")} :InFirstSocketName "Trail_01" :InSecondSocketName "Trail_02" :InWidthMode "ETrailWidthMode_FromCentre" :InWidth 3.0)
         ; Rückmeldung wie im Paket (S7even 19.10.): Mündungs-Effekt am Pfeilstart (P_ShootingPulse des Pakets) + Kamera-Ruck wie beim starken Schuss
         (Effects|SpawnEmitterAtLocation :EmitterTemplate ${W("MuendungFX")} :Location (CallFunction|BgPfeilStart) :Scale (Math|Vector|MakeVector :X 0.5 :Y 0.5 :Z 0.5))
         (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor ${W("RuckStark")}))
@@ -2457,7 +2457,7 @@ if (STEPS.includes("schweif_fx")) {
   ; 20.10.: SpawnEmitterAttached erzeugte im Blueprint kein Bauteil (Python-Aufruf derselben Funktion klappte) -> am Ort erzeugen, dann an den Pfeil heften
   (Variables|Default|SetSchweifBauteil (Effects|SpawnEmitterAttached :EmitterTemplate ${W("SchweifFX")} :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy false))
         ; 21.10.: P_Trail ist ein AnimTrail-Emitter – ohne BeginTrails (Sockel Trail_01 Spitze / Trail_02 Nocke, wie BP_Projectile des Pakets) geht er sofort wieder aus (0 Teilchen)
-        (Effects|Particles|Trails|BeginTrails :self ${V("SchweifBauteil")} :InFirstSocketName "Trail_01" :InSecondSocketName "Trail_02" :InWidthMode "ETrailWidthMode_FromFirst" :InWidth 2.0)
+        (Effects|Particles|Trails|BeginTrails :self ${V("SchweifBauteil")} :InFirstSocketName "Trail_01" :InSecondSocketName "Trail_02" :InWidthMode "ETrailWidthMode_FromCentre" :InWidth 3.0)
   (bind stark (>= spann ${W("StarkAb")}))
   (Class|ACAshKampf|SetAshSchadenFaktor :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :AshSchadenFaktor (select stark 1.01 1.0))
   (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellSchuss")} (select ${GD} ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
