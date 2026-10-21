@@ -2435,6 +2435,8 @@ if (STEPS.includes("schweif_fx")) {
         (CallFunction|BgPfeilAbschuss :Spann ${W("SchussKomboSpann")})
         ; Paket-Abgleich 19.10. abends: Schweif P_Trail des Pakets am Pfeil (BP_Projectile des Pakets trägt ihn fest; hier nur der Kombo-Pfeil, Server-Sicht)
         (Variables|Default|SetSchweifBauteil (Effects|SpawnEmitterAttached :EmitterTemplate ${W("SchweifFX")} :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy false))
+        ; 21.10.: P_Trail ist ein AnimTrail-Emitter – ohne BeginTrails (Sockel Trail_01 Spitze / Trail_02 Nocke, wie BP_Projectile des Pakets) geht er sofort wieder aus (0 Teilchen)
+        (Effects|Particles|Trails|BeginTrails :self ${V("SchweifBauteil")} :InFirstSocketName "Trail_01" :InSecondSocketName "Trail_02" :InWidthMode "ETrailWidthMode_FromFirst" :InWidth 2.0)
         ; Rückmeldung wie im Paket (S7even 19.10.): Mündungs-Effekt am Pfeilstart (P_ShootingPulse des Pakets) + Kamera-Ruck wie beim starken Schuss
         (Effects|SpawnEmitterAtLocation :EmitterTemplate ${W("MuendungFX")} :Location (CallFunction|BgPfeilStart) :Scale (Math|Vector|MakeVector :X 0.5 :Y 0.5 :Z 0.5))
         (Class|BPAshPlayerCharacter|AshTrefferStoss :self ${V("AshFigur")} :Faktor ${W("RuckStark")}))
@@ -2454,6 +2456,8 @@ if (STEPS.includes("schweif_fx")) {
   (CallFunction|BgPfeilAbschuss :Spann spann)
   ; 20.10.: SpawnEmitterAttached erzeugte im Blueprint kein Bauteil (Python-Aufruf derselben Funktion klappte) -> am Ort erzeugen, dann an den Pfeil heften
   (Variables|Default|SetSchweifBauteil (Effects|SpawnEmitterAttached :EmitterTemplate ${W("SchweifFX")} :AttachToComponent (Class|Actor|GetRootComponent :self ${V("LetzterPfeil")}) :LocationType "SnapToTarget" :bAutoDestroy false))
+        ; 21.10.: P_Trail ist ein AnimTrail-Emitter – ohne BeginTrails (Sockel Trail_01 Spitze / Trail_02 Nocke, wie BP_Projectile des Pakets) geht er sofort wieder aus (0 Teilchen)
+        (Effects|Particles|Trails|BeginTrails :self ${V("SchweifBauteil")} :InFirstSocketName "Trail_01" :InSecondSocketName "Trail_02" :InWidthMode "ETrailWidthMode_FromFirst" :InWidth 2.0)
   (bind stark (>= spann ${W("StarkAb")}))
   (Class|ACAshKampf|SetAshSchadenFaktor :self (Class|BPAshPlayerCharacter|GetAshKampf :self ${V("AshFigur")}) :AshSchadenFaktor (select stark 1.01 1.0))
   (CallFunction|BgSpielen :Zeile (select (== z 7) ${W("SchnellSchuss")} (select ${GD} ${W("SchussZeileCr")} ${W("SchussZeileSt")})))
@@ -2486,5 +2490,12 @@ if (STEPS.includes("lesen_props")) {   // node Tools/add_bogen.mjs lesen_props <
 }
 if (STEPS.includes("lesen_knoten_voll")) {   // node Tools/add_bogen.mjs lesen_knoten_voll <Graph-RefPath> <Titel>
   const k = STEPS.indexOf("lesen_knoten_voll"); const g = { refPath: STEPS[k + 1] };
-  for (const n of await call("find_nodes", { graph: g, title: STEPS[k + 2] })) console.log(n.refPath.split(".").pop(), JSON.stringify(await info(n)).slice(0, 1500));
+  for (const n of await call("find_nodes", { graph: g, title: STEPS[k + 2] })) console.log(n.refPath.split(".").pop(), JSON.stringify(await info(n)).slice(0, +(process.env.ASH_VOLL || 1500)));
+}
+
+if (STEPS.includes("schweif_an_weg")) {
+  // 21.10.: Versuch "Schweif als festes Bauteil + Activate in BeginPlay" zurückgebaut – das Bauteil ging in 0,1 s wieder aus (0 Teilchen)
+  const graph = { refPath: `${PF}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) if (/Event_0$|CallFunction_3$|VariableGet_2$/.test(n.refPath) && !/AshArrowLanded|AshPfeilTreffer|DestroyProjectile/.test(n.title || "")) await call("delete_node", { node: n });
+  await compile(PF, false);
 }

@@ -4425,6 +4425,26 @@ if PART == "schweif_bild":   # Pfeil in den Himmel, Bilder im Flug (Schweif sich
              (12.12, bild("Schweif_gezielt_1")), (12.3, bild("Schweif_gezielt_2")), (12.6, rechts(True)), (13.5, himmel), (14.0, links(False)), (14.1, links(True)), (14.55, bild("Schweif_kombo_1")), (14.75, bild("Schweif_kombo_2")), (15.5, None)]
 
 
+if PART == "schweif_seite":   # gezielter Schuss von der Seite: Schweif bei vollem Tempo sichtbar?
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.6, links(False)), (12.0, seitenkamera), (12.05, links(True)),
+             (12.12, bild("Schweif_seite_1")), (12.2, bild("Schweif_seite_2")), (12.6, rechts(True)), (13.5, None)]
+
+
+def schweif_zaehl(label):
+    def fn():
+        pfe = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if "AshPfeil_C" in a.get_class().get_name()]
+        for pf in pfe:
+            if "+0.1" in label or "+0.4" in label:
+                print(f"{TAG} Zaehl {label}: Modelle " + str([(m.get_name(), m.get_editor_property("static_mesh").get_name() if m.get_editor_property("static_mesh") else None, m.get_attach_parent().get_name() if m.get_attach_parent() else None) for m in pf.get_components_by_class(unreal.StaticMeshComponent)]))
+            for c in pf.get_components_by_class(unreal.ParticleSystemComponent):
+                print(f"{TAG} Zaehl {label}: {pf.get_name()} Tempo {pf.get_velocity().length():.0f} aktiv {c.is_active()} Partikel {c.get_num_active_particles()} Vorlage {c.get_editor_property('template')} sichtbar {c.is_visible()} Eltern {c.get_attach_parent().get_name() if c.get_attach_parent() else None} versteckt {pf.get_editor_property('hidden')}")
+    return fn
+
+
+if PART == "schweif_zaehl":   # gezielt und Kombo: lebt der Schweif, wie viele Teilchen?
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.6, links(False)), (12.0, links(True))] +             [(12.0 + 0.1 * i, schweif_zaehl(f"gezielt +{0.1*i:.1f}")) for i in range(1, 8)] + [(12.8, rechts(True)), (13.5, links(False)), (13.6, links(True))] +             [(13.6 + 0.1 * i, schweif_zaehl(f"kombo +{0.1*i:.1f}")) for i in range(1, 10)] + [(15.0, None)]
+
+
 if PART == "schweif_versuch":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.6, links(False)), (12.0, links(True)),
              (12.05, schweif_versuch), (12.55, schweif_nachsehen), (12.8, rechts(True)), (13.2, None)]
