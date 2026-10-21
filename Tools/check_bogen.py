@@ -4445,6 +4445,59 @@ if PART == "schweif_zaehl":   # gezielt und Kombo: lebt der Schweif, wie viele T
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.6, links(False)), (12.0, links(True))] +             [(12.0 + 0.1 * i, schweif_zaehl(f"gezielt +{0.1*i:.1f}")) for i in range(1, 8)] + [(12.8, rechts(True)), (13.5, links(False)), (13.6, links(True))] +             [(13.6 + 0.1 * i, schweif_zaehl(f"kombo +{0.1*i:.1f}")) for i in range(1, 10)] + [(15.0, None)]
 
 
+# S7even 21.10. abends: „Pfeil schlägt immer etwas links vom Ziel ein“ – Zielpunkt der Kamera (Fadenkreuz) gegen Einschlag messen
+def tm_ziel():
+    cm = unreal.GameplayStatics.get_player_camera_manager(world(), 0)
+    zo, zr = cm.get_camera_location(), cm.get_camera_rotation()
+    fern = zo + unreal.MathLibrary.get_forward_vector(zr) * 10000.0
+    h = unreal.SystemLibrary.line_trace_single(world(), zo, fern, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pawn()], unreal.DrawDebugTrace.NONE, True)
+    ziel = h.to_tuple()[4] if h.to_tuple()[0] else fern
+    st["tm"] = {"zo": zo, "rechts": unreal.MathLibrary.get_right_vector(zr), "oben": unreal.MathLibrary.get_up_vector(zr), "vor": unreal.MathLibrary.get_forward_vector(zr), "ziel": ziel, "lage": []}
+    unreal.SystemLibrary.draw_debug_sphere(world(), ziel, 15.0, 12, unreal.LinearColor(0, 1, 0, 1), 15.0, 2.0)
+    try:
+        vp = unreal.WidgetLayoutLibrary.get_viewport_size(world())
+        for w in unreal.ObjectIterator(unreal.UserWidget):
+            if "HUD" not in w.get_class().get_name() or not w.is_in_viewport():
+                continue
+            try:
+                ci = w.get_editor_property("CrosshairImage")
+            except Exception:
+                continue
+            sl = ci.get_editor_property("slot"); an = sl.get_anchors(); al = sl.get_alignment(); po = sl.get_position(); sz = sl.get_size()
+            print(f"{TAG} TM Fadenkreuz {w.get_class().get_name()}: sichtbar {ci.get_visibility()} / gezeichnet {ci.is_visible()}, Anker {an.minimum.x:.2f}/{an.minimum.y:.2f}-{an.maximum.x:.2f}/{an.maximum.y:.2f}, Ausrichtung {al.x:.2f}/{al.y:.2f}, Versatz {po.x:.0f}/{po.y:.0f}, Größe {sz.x:.0f}x{sz.y:.0f}, Viewport {vp.x:.0f}/{vp.y:.0f}")
+    except Exception as e:
+        print(f"{TAG} TM Fadenkreuz ? {e}")
+    print(f"{TAG} TM Zielpunkt der Kamera {[round(c) for c in ziel.to_tuple()]}, Entfernung {(ziel - zo).length():.0f} cm, Kamera-Gier {zr.yaw:.1f} Figur-Gier {pawn().get_actor_rotation().yaw:.1f}")
+
+
+def tm_flug():
+    for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor):
+        if "AshPfeil_C" in a.get_class().get_name():
+            st["tm"]["lage"].append(a.get_actor_location())
+            if len(st["tm"]["lage"]) == 1:
+                v = a.get_velocity(); d = st["tm"]["ziel"] - a.get_actor_location(); tm = st["tm"]
+                vn = v / max(v.length(), 1.0); dn = d / max(d.length(), 1.0)
+                print(f"{TAG} TM Start {[round(c) for c in a.get_actor_location().to_tuple()]} (rechts von der Kamera {(a.get_actor_location() - tm['zo']).dot(tm['rechts']):.0f} cm), Tempo {v.length():.0f}; Abweichung der Flugrichtung vom Weg Start→Ziel: seitlich {unreal.MathLibrary.degrees_to_radians(0) + (vn - dn).dot(tm['rechts']) * 57.3:.2f}° (minus = links), hoch {(vn - dn).dot(tm['oben']) * 57.3:.2f}°")
+
+
+def tm_ende():
+    tm = st["tm"]; ende = None
+    stk = steckende()
+    if stk:
+        ende = stk[-1].get_actor_location(); quelle = "steckender Pfeil"
+    elif tm["lage"]:
+        ende = tm["lage"][-1]; quelle = f"letzte Pfeil-Lage ({len(tm['lage'])} Proben)"
+    if not ende:
+        err("TM kein Einschlag gefunden"); return
+    d = ende - tm["ziel"]
+    print(f"{TAG} TM Einschlag {[round(c) for c in ende.to_tuple()]} ({quelle}); gegen Zielpunkt: seitlich {d.dot(tm['rechts']):+.0f} cm (minus = links), hoch {d.dot(tm['oben']):+.0f} cm, tief {d.dot(tm['vor']):+.0f} cm")
+
+
+if PART == "treffer_mitte":
+    STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.3, lambda: blick(-6.0)()), (10.6, links(False)), (11.9, tm_ziel), (12.02, links(True))] +             [(12.02 + 0.04 * i, tm_flug) for i in range(1, 40)] + [(11.96, lambda: unreal.SystemLibrary.execute_console_command(world(), "Shot showui")), (14.0, tm_ende), (14.1, rechts(True)), (14.5, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 if PART == "schweif_versuch":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.6, links(False)), (12.0, links(True)),
              (12.05, schweif_versuch), (12.55, schweif_nachsehen), (12.8, rechts(True)), (13.2, None)]
