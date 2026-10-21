@@ -13,7 +13,7 @@ Hier steht, wo das Spiel gerade steht und was offen ist. Es ist die **einzige** 
 | Nr. | Kapitel | Stand |
 |---|---|---|
 | 1 | Bogen abschließen (Runde 4 Feuer-/Giftpfeile später, Einzelpunkt 9) | fertig, Handtest abgenommen 21.10. |
-| 2 | Schwert-Kampf auf Faust-Niveau (erster Lauf des Skills neue-waffe-werkzeug) | Fragerunde 21.10. fertig, [Entwurf](superpowers/specs/2026-10-21-schwert-design.md) freigegeben; [Plan Teil 1](superpowers/plans/2026-10-21-schwert.md) (Gegenstände Stahl/Endstufe, Hüft-Halter, Werte, Rezepte) bereit, wartet auf Editor-Verbindung und Modellwahl; Teil 2 (Animationen, Kampf) erst nach den Demos (Hyper, ACF) |
+| 2 | Schwert-Kampf auf Faust-Niveau (erster Lauf des Skills neue-waffe-werkzeug) | Fragerunde 21.10. fertig, [Entwurf](superpowers/specs/2026-10-21-schwert-design.md) freigegeben; [Plan Teil 1](superpowers/plans/2026-10-21-schwert.md) (Gegenstände Stahl/Endstufe, Hüft-Halter, Werte, Rezepte) läuft: Modellwahl auf der [Prüfseite](https://claude.ai/artifact/7RVa9bvXXPn12Nz4esu4DU) (22 Klingen) wartet auf S7even; Teil 2 (Animationen, Kampf) erst nach den Demos (Hyper, ACF) |
 | 3 | Rohstoffe Stein/Erz und Kadaver | – |
 | 4 | Werkzeuge Teil 2 (Scharfer Stein, Hämmer, Schaufel, Feldhacke, Gießkanne, Angel, Zünder) | – |
 | 5 | Ernte-Animationen Axt/Spitzhacke | – |
