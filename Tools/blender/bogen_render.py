@@ -21,6 +21,8 @@ for i, (fbx, tex) in enumerate(paare):
         bpy.data.objects.remove(o)
     for o in neu:
         o.location.z -= i * ABSTAND   # von oben nach unten in Aufrufreihenfolge
+        if tex == "-" and o.data.materials:
+            continue   # eigene Materialien des FBX behalten (z. B. legend_bauen.py mit mehreren Slots)
         mat = bpy.data.materials.new(f"m{i}")
         mat.use_nodes = True
         bsdf = mat.node_tree.nodes["Principled BSDF"]
