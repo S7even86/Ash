@@ -2030,11 +2030,11 @@ async function pfeilAbschuss() {
   (bind fak (* Spann (Utilities|Array|Get(acopy) ${W("BogenKraft")} i)))
   (bind tmin ${W("TempoMin")})
   (bind tempo (* (Utilities|Array|Get(acopy) ${W("BogenTempo")} i) (+ tmin (* (- 1.0 tmin) Spann))))
-  (bind (v ok) (Game|SuggestProjectileVelocity :StartLocation start :EndLocation ziel :LaunchSpeed tempo :OverrideGravityZ 0.0 :TraceOption "DoNotTrace" :CollisionRadius 0.0 :bFavorHighArc false :bDrawDebug false))
+  (bind (v ok) (Game|SuggestProjectileVelocity :StartLocation start :EndLocation ziel :LaunchSpeed tempo :OverrideGravityZ (* -980.0 ${W("PfeilSchwerkraft")}) :TraceOption "DoNotTrace" :CollisionRadius 0.0 :bFavorHighArc false :bDrawDebug false))
   (bind richtung (Math|Vector|Normalize (select ok v (- ziel start))))
   (bind rot (Math|Rotator|MakeRotfromX richtung))
   (bind pfeil (Game|SpawnActorfromClass :Class "${PFEIL_C}" :SpawnTransform (Math|Transform|MakeTransform start rot) :CollisionHandlingOverride "AlwaysSpawn" :Owner ch))
-  (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung richtung :Tempo tempo :Faktor fak)
+  (Class|BPAshPfeil|AshAbschiessen :self pfeil :Richtung richtung :Tempo tempo :Faktor fak :Schwerkraft ${W("PfeilSchwerkraft")})
   (Variables|Default|SetLetzterPfeil pfeil)
   (Variables|Default|SetLetztesTempo tempo)
   (CallFunction|BgPfeilAbziehen)
@@ -2527,6 +2527,22 @@ if (STEPS.includes("pfeil_spur")) {
 }
 
 if (STEPS.includes("ballistik")) {
+  await pfeilAbschuss();
+  await compile(BG, false);
+}
+
+if (STEPS.includes("schwerkraft")) {
+  // S7even 21.10. spät („Pfeil-Absenkung etwas früher“): ein Stellknopf AC_AshBogen.PfeilSchwerkraft (Vielfaches von 980 cm/s²);
+  // der Pfeil bekommt ihn beim Abschuss als ProjectileGravityScale, SuggestProjectileVelocity rechnet mit derselben Schwerkraft
+  await ensureVars(BG, [["PfeilSchwerkraft", "float", { category: "Ash|Bogen" }]]);
+  await call("add_function_param", { graph: { refPath: `${PF}:AshAbschiessen` }, param_name: "Schwerkraft", param_type: "float", input_param: true }).catch(e => console.log("ASH-BG Parameter Schwerkraft:", e.message.slice(0, 120)));
+  await writeFn(PF, "AshAbschiessen", [["Richtung", { refPath: "/Script/CoreUObject.Vector" }], ["Tempo", "float"], ["Faktor", "float"], ["Schwerkraft", "float"]], `(fn AshAbschiessen (Richtung Tempo Faktor Schwerkraft)
+  ; Server, gleich nach dem Spawn (AC_AshBogen.BgPfeilAbschuss): Schaden × Spann × Kraft, Schwerkraft aus AC_AshBogen.PfeilSchwerkraft, Tempo nach Spannung, dann fliegen
+  (Variables|Settings|Damage|SetMinDamageMultiplier (* (Variables|Settings|Damage|GetMinDamageMultiplier) Faktor))
+  (Variables|Settings|Damage|SetMaxDamageMultiplier (* (Variables|Settings|Damage|GetMaxDamageMultiplier) Faktor))
+  (Class|ProjectileMovementComponent|SetProjectileGravityScale :self (Actor|GetComponentByClass :self self :ComponentClass "/Script/Engine.ProjectileMovementComponent") :ProjectileGravityScale Schwerkraft)
+  (Projectile|LaunchProjectile :LaunchDirection Richtung :OverrideSpeed true :OverriddenSpeed Tempo))`);
+  await compile(PF, false);
   await pfeilAbschuss();
   await compile(BG, false);
 }
