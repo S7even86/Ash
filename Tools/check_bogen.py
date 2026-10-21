@@ -4498,6 +4498,51 @@ if PART == "treffer_mitte":
     STEPS.sort(key=lambda x: x[0])
 
 
+# S7even 21.10. abends (Bild): Zielpunkt auf dem Kopf des Banditen, Pfeil zieht links vorbei? Kamera-Strahl und Einschlag je Schuss
+def tk_strahl(label):
+    def fn():
+        cm = unreal.GameplayStatics.get_player_camera_manager(world(), 0)
+        zo, zr = cm.get_camera_location(), cm.get_camera_rotation()
+        h = unreal.SystemLibrary.line_trace_single(world(), zo, zo + unreal.MathLibrary.get_forward_vector(zr) * 10000.0, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pawn()], unreal.DrawDebugTrace.NONE, True).to_tuple()
+        z = ziel("Kampf_Bandit_A"); kopf = z.get_editor_property("mesh").get_socket_location("head")
+        st["tk0"] = len(steckende(z)); st["tkz"] = (z.get_actor_location(), zo, unreal.MathLibrary.get_right_vector(zr))
+        print(f"{TAG} TK {label}: Strahl trifft {h[9].get_name() if h[0] and h[9] else 'nichts'} Knochen {h[11] if h[0] else '-'} in {h[3]:.0f} cm; Kopf des Banditen {(kopf - zo).length():.0f} cm weit, Strahl geht {(h[5] - kopf).dot(unreal.MathLibrary.get_right_vector(zr)) if h[0] else 0:+.0f} cm rechts / {(h[5].z - kopf.z) if h[0] else 0:+.0f} cm über dem Kopfknochen")
+    return fn
+
+
+def tk_ergebnis(label):
+    def fn():
+        z = ziel("Kampf_Bandit_A"); sk = steckende(z)
+        neu = sk[st["tk0"]:] if len(sk) > st["tk0"] else []
+        if neu:
+            a = neu[-1]; d = a.get_actor_location() - st["tkz"][0]
+            print(f"{TAG} TK {label}: TREFFER, Pfeil steckt am Knochen {a.get_attach_parent_socket_name()}, {d.dot(st['tkz'][2]):+.0f} cm rechts der Banditen-Mitte")
+        else:
+            lage = [a.get_actor_location() for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if "AshPfeil" in a.get_class().get_name() and "Steckt" not in a.get_class().get_name()]
+            print(f"{TAG} TK {label}: KEIN Treffer am Banditen ({len(sk)} steckend wie vorher); Pfeile in der Welt {[[round(c) for c in l.to_tuple()] for l in lage][:3]}")
+            err(f"TK {label}: Pfeil hat den Banditen verfehlt")
+    return fn
+
+
+if PART == "treffer_kopf":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Wood", 16)), (7.6, bruch_figur(0.0)), (7.7, zaeh("Kampf_Bandit_A")), (8.0, rechts(False))]
+    t = 9.0
+    def bandit_vor(ab):
+        # Bandit auf den freien Platz (an_platz, Blick +Y, 19 m frei) in ab cm vor die Figur stellen – am Kampfplatz steht ab 15 m eine Wand im Strahl
+        def fn():
+            an_platz(); z = ziel("Kampf_Bandit_A")
+            z.set_actor_location(SPOT_PLAYER + unreal.Vector(0.0, ab, 0.0), False, True); z.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=-90.0), False)
+            if z.get_editor_property("IsAlive"):
+                z.call_method("ChangeHealth", (1000.0, False, None))
+        return fn
+    for label, kn, ab in (("Kopf 8 m", "head", 800.0), ("Kopf 15 m", "head", 1500.0), ("Brust 15 m", "spine_03", 1500.0), ("Kopf 18 m", "head", 1800.0)):
+        STEPS += [(t, bandit_vor(ab)), (t + 0.1, zielen("Kampf_Bandit_A", kn)), (t + 0.15, links(False)), (t + 1.3, zielen("Kampf_Bandit_A", kn)), (t + 1.35, tk_strahl(label)),
+                  (t + 1.4, links(True)), (t + 3.2, tk_ergebnis(label))]
+        t += 3.6
+    STEPS += [(t, rechts(True)), (t + 0.3, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
 if PART == "schweif_versuch":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (10.0, rechts(False)), (10.6, links(False)), (12.0, links(True)),
              (12.05, schweif_versuch), (12.55, schweif_nachsehen), (12.8, rechts(True)), (13.2, None)]
