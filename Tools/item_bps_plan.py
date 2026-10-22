@@ -39,9 +39,9 @@ HAND = {
     # das Eisenbeil Tool_MetalHatchet bleibt Werkzeug). Startwerte aus ash_meshes.csv (Griff aus dem Vorab-Test 7c).
     "Sword": _hand("Sword", "Weapon_Sword"),
     "BattleAxe": _hand("BattleAxe", "Weapon_Metal_Axe"),
-    # Schwert-Kapitel 21.10. (Plan docs/superpowers/plans/2026-10-21-schwert.md): Güten erst mit den Rezepten (Aufgabe 5), dann quality=True
+    # Schwert-Kapitel 21.10. (Plan docs/superpowers/plans/2026-10-21-schwert.md): Holzschwert ohne Güten, Stahlschwert mit (Aufgabe 5)
     "WoodSword": _hand("WoodSword", "Weapon_Sword_Wood", quality=False),
-    "SteelSword": _hand("SteelSword", "Weapon_Sword_Steel", quality=False),
+    "SteelSword": _hand("SteelSword", "Weapon_Sword_Steel"),
     # Kupfer-Stufe 11.10. (Plan docs/superpowers/plans/2026-10-11-kupfer-stufe.md): Startwerte aus ash_meshes.csv
     "CopperHatchet": _hand("CopperHatchet", "Tool_CopperHatchet"),
     "CopperPickaxe": _hand("CopperPickaxe", "Tool_CopperPickaxe"),

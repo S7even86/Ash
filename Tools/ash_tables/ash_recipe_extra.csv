@@ -73,3 +73,5 @@ Ash_Recipe_Build_Stone_Stairs,g06,Workbench
 Ash_Recipe_Build_Stone_Roof,g06,Workbench
 Ash_Recipe_Build_Stone_RoofWall,g06,Workbench
 Ash_Recipe_Build_Stone_TopRoof,g06,Workbench
+Ash_Recipe_WoodSword,g01,Workbench
+Ash_Recipe_SteelSword,g15,Anvil

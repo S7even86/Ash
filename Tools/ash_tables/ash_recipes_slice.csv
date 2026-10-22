@@ -88,3 +88,5 @@ Ash_Recipe_PlantString,Workbench,Ash_PlantString,1,Ash_Hemp:2,3,2,
 Ash_Recipe_PlantString_Flax,Workbench,Ash_PlantString,1,Ash_Flax:3,3,2,
 Ash_Recipe_HunterBow_Pflanzenschnur,Workbench,Ash_Bow_Hunter,1,Ash_Wood_Oak:2;Ash_PlantString:1,30,12
 Weapon_Bow,Workbench,Weapon_Bow,1,Component_Wood:1;Ash_PlantString:1,30,0
+Ash_Recipe_WoodSword,Workbench,Weapon_Sword_Wood,1,Ash_Wood_Oak:3;Component_Fiber:2,10,5,
+Ash_Recipe_SteelSword,Anvil,Weapon_Sword_Steel,1,Ash_Steel_Ingot:5;Ash_Handle_Oak:1;Ash_Leather:1,12,40,

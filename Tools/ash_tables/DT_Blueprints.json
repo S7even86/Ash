@@ -29115,5 +29115,342 @@
 				}
 			]
 		}
+	},
+	{
+		"Name": "Ash_Recipe_WoodSword",
+		"ID": "Ash_Recipe_WoodSword",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_WoodSword.Desc\", \"Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Wood.T_AshIcon_Weapon_Sword_Wood'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Sword_Wood"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Wood_Oak"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelSword",
+		"ID": "Ash_Recipe_SteelSword",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelSword.Desc\", \"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Steel.T_AshIcon_Weapon_Sword_Steel'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Sword_Steel"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Leather"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelSword_Gut",
+		"ID": "Ash_Recipe_SteelSword_Gut",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelSword.Desc\", \"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Steel_Gut.T_AshIcon_Weapon_Sword_Steel_Gut'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Sword_Steel_Gut"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Leather"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_SteelSword_Meister",
+		"ID": "Ash_Recipe_SteelSword_Meister",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_SteelSword.Desc\", \"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Steel_Meister.T_AshIcon_Weapon_Sword_Steel_Meister'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Weapon_Sword_Steel_Meister"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Steel_Ingot"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Handle_Oak"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Leather"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Sword"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Weapon"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
 	}
 ]

@@ -76,6 +76,8 @@ ONE = {
     "Ash_Recipe_SteelHatchet": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelPickaxe": (4, "Schmieden", "Beruf", 3),
     "Ash_Recipe_SteelShovel": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelKnife": (4, "Schmieden", "Beruf", 3),
     "Ash_Recipe_SteelHoe": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelHammer": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_ArrowSteel": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_Grindstone": (2, "Schmieden", "Start", 1), "Ash_Recipe_QuenchTrough": (2, "Schmieden", "Beruf", 2), "Ash_Recipe_Bellows": (3, "Schmieden", "Beruf", 3), "Ash_Recipe_Forge": (3, "Schmieden", "Beruf", 3),
+    # Schwert-Kapitel 22.10. (Plan 2026-10-21-schwert, Aufgabe 5): Holzschwert frei an der Werkbank, Stahlschwert wie die Stahlwerkzeuge
+    "Ash_Recipe_WoodSword": (1, "Holz", "Start", 1), "Ash_Recipe_SteelSword": (4, "Schmieden", "Beruf", 3),
     # g15: die schweren Waffen eine Stufe später, goldener Degen raus
     "Weapon_Metal_Axe": (3, "Schmieden", "Beruf", 4), "Weapon_Metal_Hammer": (3, "Schmieden", "Beruf", 4),
     "Weapon_Metal_Polearm": (3, "Schmieden", "Beruf", 4), "Equipment_ElegantCutlass": (3, "Schmieden", "Beruf", 4),
@@ -132,7 +134,7 @@ STATION_LEVELS = {"Anvil": 3, "Furnace": 2}
 STATION_LEVEL = {**{f"Ash_Recipe_{n}": 2 for n in ("IronIngot", "IronHatchet", "IronPickaxe", "IronShovel", "IronKnife", "IronHoe", "IronHammer", "ArrowIron",
                                                    "SteelLump")},
                  **{f"Ash_Recipe_{n}": 3 for n in ("SteelIngot", "SteelHatchet", "SteelPickaxe", "SteelShovel", "SteelKnife", "SteelHoe", "SteelHammer",
-                                                   "ArrowSteel")}}
+                                                   "ArrowSteel", "SteelSword")}}
 
 
 def level_lists(lst, level):

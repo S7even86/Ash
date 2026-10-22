@@ -9,6 +9,7 @@ Ash_Recipe_Knife,1,Holz,1,Start,5.0,Einfach,Character,g01
 Character_WoodenClub,1,Holz,1,Start,5.0,Einfach,Character/Workbench,g01
 Character_WoodenSpear,1,Holz,1,Start,5.0,Einfach,Character/Workbench,g01
 Equipment_BigClub,1,Holz,1,Start,5.0,Einfach,Character,g01
+Ash_Recipe_WoodSword,1,Holz,1,Start,5.0,Einfach,Workbench,g01
 Character_Campfire,1,Holz,1,Start,5.0,Einfach,Character,g02
 Character_Workbench,1,Holz,1,Start,5.0,Einfach,Character,g02
 Character_Mortar,1,Holz,1,Start,5.0,Einfach,Character,g02
@@ -182,6 +183,7 @@ Equipment_ElegantCutlass,3,Schmieden,4,Beruf,30.0,Einfach,Workbench,g15
 Equipment_Rapier,3,,0,Raus,0.0,Einfach,,g15
 Weapon_ThrowingBlade,3,Schmieden,3,Beruf,30.0,Einfach,Workbench,g15
 Building_Trap,3,Schmieden,3,Beruf,30.0,Einfach,Workbench,g15
+Ash_Recipe_SteelSword,4,Schmieden,3,Beruf,40.0,Einfach,Anvil3,g15
 Equipment_MetalJacket,3,Schmieden,4,Beruf,30.0,Einfach,Workbench,g16
 Equipment_MetalHat,3,Schmieden,4,Beruf,30.0,Einfach,Workbench,g16
 Equipment_GoldJacket,3,,0,Raus,0.0,Einfach,,g17
@@ -418,3 +420,5 @@ Ash_Recipe_SteelHoe_Gut,4,Schmieden,4,Beruf,60.0,Gut,Anvil3,g14
 Ash_Recipe_SteelHoe_Meister,4,Schmieden,0,Fund,80.0,Meister,Anvil3,g14
 Ash_Recipe_SteelHammer_Gut,4,Schmieden,4,Beruf,60.0,Gut,Anvil3,g14
 Ash_Recipe_SteelHammer_Meister,4,Schmieden,0,Fund,80.0,Meister,Anvil3,g14
+Ash_Recipe_SteelSword_Gut,4,Schmieden,4,Beruf,60.0,Gut,Anvil3,g15
+Ash_Recipe_SteelSword_Meister,4,Schmieden,0,Fund,80.0,Meister,Anvil3,g15
