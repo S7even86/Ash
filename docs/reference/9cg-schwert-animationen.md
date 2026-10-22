@@ -15,7 +15,7 @@ Liegt im Lager unter `/Game/Sword_Animations`. Jeder Clip gibt es zweimal: `Anim
 ## Inhalt (Sequence2, Ordner `02_Attack`, `08_Hit` …)
 | Bereich | Clips |
 |---|---|
-| Stand | `Idle`, `Idle_Combat` (+ `_v02`), Übergänge `Idle_To_Idle_Combat`, `Idle_Combat_To_Idle` |
+| Stand | `Idle`, `Idle_Combat` (+ `_v02`), Ziehen/Wegstecken siehe unten |
 | Leichte Kombo | `Combo_Attack_01`–`05` je `_01`–`_04` und `_All`, dazu `Wave_05`, Luft-Kombos `Air_06`, `Air_Wave_07` |
 | Schwerer Schlag | `Power_Attack_Start` / `_Loop` / `_End` (aufladen: halten = Schleife) |
 | Lauf-Angriff | `Run_Attack_01`, `_02`, `Dash_Air_Attack` |
@@ -26,7 +26,16 @@ Liegt im Lager unter `/Game/Sword_Animations`. Jeder Clip gibt es zweimal: `Anim
 | Bewegung | Gehen/Laufen normal, im Kampf und im Block je 8 Richtungen mit Start/Loop/Stop, Sprung, Ausweichen und Rolle je 8 Richtungen |
 | Drehen | 90°/180° links/rechts, normal, im Kampf, im Block |
 
+## Ziehen und Wegstecken (Korrektur 22.10., Hinweis S7even)
+Die Übergänge zwischen normaler Haltung und Kampfhaltung sind das Ziehen und Wegstecken, je im Stand, Gehen und Laufen:
+| | Ziehen | Wegstecken |
+|---|---|---|
+| Stand | `01_Idle/Idle_To_Idle_Combat` (1,68 s, + `_v02`) | `01_Idle/Idle_Combat_To_Idle` (1,35 s, + `_v02`) |
+| Gehen | `03_Walk/07_Walk_to_Walk_Combat/Walk_to_Walk_Combat` (0,85 s) | `03_Walk/08_Walk_Combat_to_Walk/Walk_Combat_to_Walk` (1,08 s) |
+| Laufen | `04_Run/05_Run_to_Run_Combat/Run_to_Run_Combat` (0,68 s) | `04_Run/06_Run_Combat_to_Run/Run_Combat_to_Run` (0,68 s) |
+Gemessen (rechte Hand gegen Becken, Komponentenraum): Die Hand greift in der Mitte des Clips nach vorn links auf Bauchhöhe
+(bis 16 cm links der Mitte beim Laufen, 10 cm beim Gehen, kaum beim Stehen). Wo genau die Scheide sitzt und ob das zu unserer
+Halterung „linke Hüfte, quer“ passt, im Animationsfenster ansehen. Die frühere Auswahl Kandidat 26 / 03 ist damit nur noch Rückfall.
+
 ## Fehlt
-- **Ziehen und Wegstecken** (die Fab-Seite meint mit „Walk Equip“ das Gehen mit gezogener Waffe). Quelle dafür bleibt offen:
-  Zieh-Kandidat 26 / 03 (`reference/zieh-animationen-quellen.md`) oder Mixamo „Draw Sword“ / „Sheath Sword“.
 - Schleich-Angriff (notfalls eine Hinrichtung von hinten nehmen).
