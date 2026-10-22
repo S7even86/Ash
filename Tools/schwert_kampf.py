@@ -159,14 +159,13 @@ if PART == "zeilen":
     for r in OBEN:
         neu.append(setze(f"Faust_{r}_Oben", "Faust_L1_Oben", oben(r), slot="UpperBody", rate=SCHLAG_RATE))
     neu.append(setze("Faust_WBlockTreffer", "Faust_BlockTreffer", mh("BlockTreffer")))
-    # ESRPG-Weg (TryAttack/AshLaufAngriff): nur das Anim-Feld der vorhandenen Zeilen tauschen (Kanal, Blendzeiten bleiben)
-    for r, zeile in EXEC.items():
-        if zeile not in namen:
-            fail(f"Zeile {zeile} fehlt")
-        z = rows[namen.index(zeile)]
-        name = mh(r).split("/")[-1]
-        z[2] = re.sub(r"Anim=(None|\"[^\"]*\")", f"Anim=\"/Script/Engine.AnimSequence'{mh(r)}.{name}'\"", z[2])
-        neu.append(zeile)
+    # Hinrichtung/Schleich bleiben auf den bisherigen Clips (23.10.): sie sind mit den Opfer-Animationen der Gegner aus demselben Paket
+    # gepaart, der Schleich-Angriff braucht seine Treffer-Marke (bewegung_setup.py aktionen_pruefen). Ein früherer Lauf hatte sie auf 9CG
+    # gestellt -> aus der Sicherung zurückholen. 9CG-Hinrichtungen (A_Ash_Sword_Execution_*) liegen bereit für später (mit Opfer-Clips).
+    alt = {x[0]: x for x in csv.reader(open(bk, encoding="utf-8"))}
+    for zeile in EXEC.values():
+        rows[namen.index(zeile)] = alt[zeile]
+        neu.append(zeile + " (zurück)")
     schreibe_dt(dt, rows)
     print(TAG, "zeilen", neu)
 
@@ -359,9 +358,9 @@ if PART == "pruefen":
                 bad.append(f"{r}: {nt} Treffer-Marken")
             if not s.get_editor_property("enable_root_motion"):
                 bad.append(f"{r}: Root Motion aus")
-    for r, zeile in EXEC.items():
-        if mh(r).split("/")[-1] not in zeilen.get(zeile, ["", "", ""])[2]:
-            bad.append(f"{zeile} zeigt nicht auf {mh(r).split('/')[-1]}")
+    for zeile in EXEC.values():
+        if "/Bewegung/MH/" not in zeilen.get(zeile, ["", "", ""])[2]:
+            bad.append(f"{zeile} zeigt nicht mehr auf den bisherigen Clip")
     cdo = unreal.get_default_object(unreal.load_asset(KAMPF).generated_class())
     zl = [str(x.row_name) for x in cdo.get_editor_property("Zeilen")]
     if zl[ERSTE_ROLLE:ERSTE_ROLLE + len(SCHLAEGE)] != [f"Faust_{r}" for r in SCHLAEGE]:

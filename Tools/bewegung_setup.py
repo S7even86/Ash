@@ -964,12 +964,19 @@ ZIEH_ANIMS = [f"AS_{a}_Seq_MH" for a in ("Equip_BH-To-1H", "Equip_BH-To-2H", "Eq
 # Archer 18.10. (Plan 2026-10-18-bogen-archer-bewegung Aufgabe 5e): Archer Equip_Quick/Unequip_Quick (1,58/1,32 s, linke Hand greift über die
 # Schulter wie TakeUp/HideUp); geduckt dieselben – die Montage bewegt nur den Oberkörper (Kanal UpperBody)
 ZIEH_ANIMS += ["Archer/A_Ash_BowMove_IP_Equip_Quick", "Archer/A_Ash_BowMove_IP_Unequip_Quick"] * 2
+# Schwert Teil 2 (23.10.): Hüft-Waffen (Art 1 = Schwerter) ziehen im Stand quer von der linken Hüfte – Index 12 ziehen, 13 wegstecken
+# (ESS SSH_Sword_Unsheathe/Sheathe_Hip, umgerechnet von Tools/schwert_kampf.py ziehen; Auswahl in Tools/add_holster.mjs Start). Volle Pfade.
+ZIEH_ANIMS += ["/Game/Ash/Characters/Animations/Kampf/Schwert/A_Ash_Sword_Hip_Draw", "/Game/Ash/Characters/Animations/Kampf/Schwert/A_Ash_Sword_Hip_Sheathe"]
+
+
+def zieh_pfad(a):
+    return a if a.startswith("/Game/") else f"{MH}/{a}"
 if PART == "zieh_marken":
     # Prüf-Marke (Handtest 2 Punkt 11): Zeit-Partikel-Marke ohne Effekt (wirkungslos; AnimNotifyState selbst ist abstrakt) über die ganze Zieh-/Wegsteck-Animation (Spur AshZiehen, wiederholbar);
     # check_gasp_bewegung.py ziehen_bew fragt sie mit was_anim_notify_state_active_in_any_state ab (Python sieht keine ABP-Zustände)
     AL = unreal.AnimationLibrary
     for a in ZIEH_ANIMS:
-        seq = unreal.load_asset(f"{MH}/{a}")
+        seq = unreal.load_asset(zieh_pfad(a))
         if "AshZiehen" in [str(t) for t in AL.get_animation_notify_track_names(seq)]:
             AL.remove_animation_notify_events_by_track(seq, "AshZiehen")
         else:
@@ -1374,6 +1381,14 @@ def griff_zeit(seq):
     return L * (i + 0.5) / n
 
 
+def griff_huefte(seq):
+    # Schwert Teil 2: Griff-/Ablege-Moment an der linken Hüfte = rechte Hand am nächsten am linken Oberschenkel (15–85 %)
+    L = seq.get_play_length()
+    n = max(int(L * 30), 8)
+    ts = [L * i / n for i in range(n + 1) if 0.15 <= i / n <= 0.85]
+    return min(ts, key=lambda t: (cs_xf(seq, "hand_r", t).translation - cs_xf(seq, "thigh_l", t).translation).length())
+
+
 def bogen_griff(seq):
     # Bogen: Griff-/Ablege-Moment = linke Hand am höchsten über dem Becken zwischen 15 % und 85 % (greift über die Schulter zum Rücken)
     L = seq.get_play_length()
@@ -1384,12 +1399,12 @@ def bogen_griff(seq):
 
 if PART == "halterung_daten":
     MM = unreal.MathLibrary
-    seqs = [unreal.load_asset(f"{MH}/{a}") for a in ZIEH_ANIMS]
+    seqs = [unreal.load_asset(zieh_pfad(a)) for a in ZIEH_ANIMS]
     for s in seqs:   # als Montage abgespielt: keine Wurzelbewegung, Wurzel fest (sonst schöbe die Montage die Figur)
         s.set_editor_property("enable_root_motion", False)
         s.set_editor_property("force_root_lock", True)
         eal.save_loaded_asset(s, only_if_is_dirty=False)
-    griff = [bogen_griff(s) if s.get_name().startswith("Bow_") else griff_zeit(s) for s in seqs]
+    griff = [bogen_griff(s) if s.get_name().startswith(("Bow_", "A_Ash_Bow")) else griff_huefte(s) if "Sword_Hip" in s.get_name() else griff_zeit(s) for s in seqs]
     e1, e2 = seqs[0], seqs[1]
     hand1 = cs_xf(e1, "hand_r", griff[0])
     pel0 = cs_xf(e1, "pelvis", 0.0)
@@ -1427,8 +1442,9 @@ if PART == "halterung_pruefen":
             fail(f"{s.get_name()}: Wurzelbewegung noch an")
         if not 0.15 * L <= g <= 0.85 * L or abs(L - s.get_play_length()) > 0.01:
             fail(f"{s.get_name()}: Griff {g:.2f} s / Länge {L:.2f} unplausibel")
-        d = (cs_xf(s, "hand_l" if s.get_name().startswith("Bow_") else "hand_r", g).translation - cs_xf(s, "spine_05", g).translation).length()
-        if d > (60 if s.get_name().startswith("Bow_") else 45):   # Bogen: Hand über der Schulter, Bogenmitte hängt tiefer
+        huefte = "Sword_Hip" in s.get_name()   # Schwert Teil 2: Hüft-Griff am linken Oberschenkel statt am oberen Rücken
+        d = (cs_xf(s, "hand_l" if s.get_name().startswith(("Bow_", "A_Ash_Bow")) else "hand_r", g).translation - cs_xf(s, "thigh_l" if huefte else "spine_05", g).translation).length()
+        if d > (60 if s.get_name().startswith(("Bow_", "A_Ash_Bow")) else 35 if huefte else 45):   # A_Ash_Bow: Namensordnung 20.10.   # Bogen: Hand über der Schulter, Bogenmitte hängt tiefer
             fail(f"{s.get_name()}: Hand im Griff-Moment {d:.0f} cm vom oberen Rücken (Halterung nicht erreicht)")
     art = dict(zip(cdo.get_editor_property("ArtNamen"), cdo.get_editor_property("ArtWerte")))
     # Werkzeuge (Plan 2026-10-15-werkzeuge, S7even 15.10.): nie an der Halterung -> keine Art (None)
