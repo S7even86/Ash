@@ -29,4 +29,5 @@ schwerer Schlag, Strg Block mit Parade und Konter, Block-Bruch, Lauf-Angriff, Hi
 7. **Prüfen ohne Play**, Handtest-Liste ergänzen, Abschluss (Bericht, STAND, Anleitung, esrpg-changes).
 
 ## Stand
-- 23.10. nachts: siehe Abschluss-Bericht.
+- 23.10. nachts: Aufgaben 1–5 und 7 gebaut, Aufgabe 6 (Ziehen) mit Kandidat 26 statt 9CG; Hinrichtung/Schleich bleiben auf den bisherigen
+  Clips. Prüfungen ohne Play grün, Play-Prüfungen und Handtest offen → [Nachtbericht](../../analysis/2026-10-23-schwert-teil2-nachtbericht.md).

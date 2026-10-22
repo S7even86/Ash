@@ -18,3 +18,22 @@ Die Angriffs-Animationen sind noch die alten ESRPG-Einhand-Clips – sie kommen 
 
 Feinausrichtung von Hand- und Hüft-Sockeln (`AshGrip_Sword_*`, `AshHalter_L_/R_*Sword`) erst nach den neuen Animationen (Skill Schritt 11a),
 Anleitung §35.
+
+## Teil 2: Kampf (9CG-Animationen, 23.10.2026)
+
+Plan: [2026-10-23-schwert-teil2.md](../superpowers/plans/2026-10-23-schwert-teil2.md), Einstellungen: Anleitung §50. Ort: `L_AshTests`,
+Kampfecke mit Übungspuppe `Kampf_Puppe_A` und Banditen `Kampf_Bandit_A`. Ein Schwert aus der Testkiste in die Hand nehmen.
+
+| Nr. | So geht's | Erwartet | Urteil |
+|---|---|---|---|
+| 10 | Schwert ziehen (Schnellleiste) und wieder wegstecken, im Stand. | Rechte Hand greift quer an die linke Hüfte, Schwert kommt aus der Halterung; beim Wegstecken zurück. Achtung: am Ende kurz die Schild-Haltung des linken Arms (ESS-Clip)? | |
+| 11 | Im Gehen und Laufen ziehen/wegstecken. | Wie bisher (Oberkörper), Beine laufen weiter. | |
+| 12 | Linksklick einmal, dann mehrmals schnell. | Ein schneller Hieb; mehrere Klicks = Kombo aus 4 Hieben (9CG Kombo 05), dann von vorn. Wirkt wuchtig, nicht träge? | |
+| 13 | Rechtsklick (aus dem Stand und mitten in der Kombo). | Schwerer Schlag mit Ausholen, Puppe nimmt etwa doppelten Schaden; Rechtsklick blockt nicht mehr. | |
+| 14 | Laufen (Sprint) + Linksklick. | Lauf-Angriff, trägt höchstens etwa 3 m nach vorn. | |
+| 15 | Strg halten, Banditen zuschlagen lassen. | Schwert-Deckung (9CG-Block) auf dem Oberkörper; Treffer werden abgefangen, Ausdauer sinkt; bei leerer Ausdauer Block-Bruch. | |
+| 16 | Strg kurz vor dem Treffer drücken (Parade), dann Linksklick. | Angreifer taumelt, danach Konter-Hieb (Faktor 1,5) – auch wenn Strg noch gehalten wird. | |
+| 17 | Geduckt hinter ahnungslosen Banditen + Linksklick; wehrlosen Banditen von vorn. | Schleich-Angriff bzw. Hinrichtung wie bisher (bisherige Clips, gepaart mit der Gegner-Animation). | |
+| 18 | Wie weit tragen die Hiebe? Mehrere Kombos hintereinander. | Höchstens etwa 1 m je Hieb, Figur rutscht nicht aus der Kapsel. | |
+| 19 | Mit Faust und Bogen kurz gegenprüfen (Faust-Kombo, Faust-Block, Bogen-Nahkampf F). | Alles wie vorher. | |
+| 20 | Play-Prüfungen (Bildschirm an): `Tools/run_check.sh "Tools/check_gasp_bewegung.py schwert_rechts_bew" ASH-GASPBEW` und `schwert_kampf_bew`, dazu `faust_kombo_bew`, `faust_block_bew`. | PASSED. | |

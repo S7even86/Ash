@@ -67,3 +67,10 @@ Vorschau-Karte `OverView`) mit Ash offen direkt nach `Ash/Content/Longsword` kop
 (S7even: „Direkt, Ash bleibt offen“). `rename_directory` ließ am alten Ort 14 volle Doppel-Dateien liegen (bekannte Falle) – geprüft, dass nichts
 mehr darauf verweist, dann `delete_directory`. `check_vendor_migration Longsword` PASSED (16 Assets). Spielmodell ist die Kopie
 `/Game/Ash/Items/LegendSword/SM_AshLegendSword` (`Tools/make_legend_sword.py`).
+
+**9CG Sword Animation Pack (23.10.2026 nachts, Schwert-Kapitel Teil 2, gekauft von S7even 22.10.):** Lager `/Game/Sword_Animations` headless in
+EINEM `rename_assets`-Aufruf nach `/Game/Vendor/SwordAnimations9CG` (`rename_directory` brach ab, vermutlich an der Demo-Karte; die Karte
+bleibt am alten Ort, Skript im Notizordner der Sitzung, Muster `Tools/gasp_move_vendor.py`), ResavePackages, robocopy nach Ash ohne Karte,
+`check_vendor_migration SwordAnimations9CG`: 1253 Assets, zwei Hersteller-Hinweise an der Demo (SKM_Manny ohne Physik-Asset, Demo-Schwert
+Material-Slot leer). **Essential Sword & Shield** (Lager-Vendor, ❓ ohne Kaufnachweis) per robocopy nach Ash (`Vendor/EssentialSwordShieldAnimationPack`,
+447 Assets, PASSED) – nur für das Ziehen/Wegstecken an der Hüfte (Kandidat 26).

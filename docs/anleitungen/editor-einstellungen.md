@@ -2128,3 +2128,41 @@ Eisen-/Stahl-Rezepte brauchen dazu die Berufsstufe: Konsole (Taste ^) `ke * AshT
   verschieben.
 - Prüfung (Play, 1 Spieler): `Tools/run_check.sh Tools/check_werkbereich.py ASH-WBCHECK` – Kiste voll, jede Station öffnet mit der richtigen
   Liste, je Station ein Rezept hergestellt.
+
+## 50. Schwert-Kampf – wo stelle ich was ein? (Schwert-Kapitel Teil 2, 23.10.)
+
+Das Schwert kämpft seit 23.10. über denselben Baustein wie die Faust (`AC_AshKampf`, §43). Animationen aus dem 9CG Sword Animation
+Pack (`/Game/Vendor/SwordAnimations9CG`), umgerechnet nach `Characters/Animations/Kampf/Schwert` (`A_Ash_Sword_*`).
+Skript für alles hier: `Tools/schwert_kampf.py` (Teile `umrechnen`, `zeilen`, `marken`, `schwung`, `werte`, `ziehen`, `pruefen`).
+
+**Tasten mit Schwert in der Hand:** Linksklick leichte Kombo, Rechtsklick schwerer Schlag, Strg halten Block (Parade = kurz vor dem
+Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angriff. Hinrichtung/Schleich wie bisher (ESRPG-Weg).
+
+### 50.1 Welche Animation ist welcher Schlag?
+| Rolle (Index in `AC_AshKampf`) | Zeile in `DT_AshAnimations_Player` | Animation |
+|---|---|---|
+| W1–W4 (19–22) leichte Kombo | `Faust_W1` … `Faust_W4` (+ `_Oben` im Laufen, Kanal UpperBody) | `A_Ash_Sword_Combo_Attack_05_01` … `_04` |
+| WH (23) schwerer Schlag | `Faust_WH` | `A_Ash_Sword_Power_Attack_End` |
+| WLauf (24) Lauf-Angriff | `Faust_WLauf` | `A_Ash_Sword_Run_Attack_01` |
+| WKonter (25) Konter nach Parade | `Faust_WKonter` (+ `_Oben`) | `A_Ash_Sword_Parry_Counter_Attack_R` |
+| Block-Treffer | `Faust_WBlockTreffer` (über `BlockHitReactionAnims[SWORD]` der Figur) | `A_Ash_Sword_Block_Hit` |
+| Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` / `A_Ash_Sword_Idle_Combat` |
+| Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Hip_Draw` / `A_Ash_Sword_Hip_Sheathe` (Essential Sword & Shield, Kandidat 26) |
+
+Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Quell-Namen tauschen (z. B. `Combo_Attack_03_01`), dann
+`umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `pruefen` laufen lassen.
+
+### 50.2 Stellknöpfe
+| Was | Wo | Wert |
+|---|---|---|
+| Tempo aller Schwert-Schläge | Umgebungsvariable `ASH_SCHWERT_RATE` beim Lauf von `schwert_kampf.py zeilen`/`werte` | 1,0 |
+| Wie weit ein Schlag die Figur trägt (höchstens) | `SCHRITT_MAX` in `schwert_kampf.py` (dann `werte`) | leicht 100 cm, schwer 120, Lauf 330, Konter 100 |
+| Schadens-Faktor | `FAKTOR` (dann `werte`) – landet in `AC_AshKampf.Faktor[19..25]` | leicht 1,0 · schwer 2,0 · Lauf 1,3 · Konter 1,5 |
+| Ausdauer je Schlag | `AUSDAUER` (dann `werte`) | 8 / 15 / 10 / 0 |
+| Kombo-Fenster / Abbruch-Punkt | `WEITER_AB`, `ABBRUCH_AB` (Anteil der Schlag-Länge) | 0,55 / 0,60 |
+| Treffer-Moment | Marke `TraceDamage` (Spur `AshKampf`) im Animationsfenster verschieben (§43.2) | schnellste Schwerthand |
+| Schwung-Ton | Marke `PlaySound` (Spur `AshTon`), Teil `schwung` | Swoosh 1–6, Lautstärke 0,8 |
+| Parade-Fenster | wie Faust: `BP_AshPlayerCharacter` → `ParryWindow` (§43.5) | 0,2 s |
+
+**Achtung:** `Tools/kampf_setup.py werte` schreibt die Felder von `AC_AshKampf` nur bis Rolle 18 – danach `schwert_kampf.py werte` wiederholen.
+Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3` laufen lassen.
