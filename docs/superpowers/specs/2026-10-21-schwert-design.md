@@ -69,7 +69,12 @@ Vor dem Bau: Plan `docs/superpowers/plans/2026-10-21-schwert.md`, Freigabe durch
    S7even 22.10.: gesucht ist ein Paket für **alle** Waffenarten (Einhand, beidhändig, Zweihand, Speer, Schild …). Einziger Treffer:
    **GDH All Animation Bundle** (GameDevHero, Fab 529,97–847,98 €, itch.io 350–475 $; 7570 Animationen: Einhand, Dual, Schwert+Schild,
    Zweihand, Großschwert, Speer, Axt, Bogen, Dolch, Faust, Magie, Katana). Einzelne Waffen-Bündel desselben Herstellers sind günstiger.
-   Ob Ziehen, Block und Parade je Waffe enthalten sind, ist ungeprüft (itch.io-Seite hinter einer Bot-Prüfung).
+   Ob Ziehen, Block und Parade je Waffe enthalten sind, ist ungeprüft (itch.io-Seite hinter einer Bot-Prüfung). S7even: zu teuer.
+   Günstige Funde 22.10.: **RPG Character Anims** (Fab, ab 26,46 €, 4,0 bei 22 Stimmen, UE4-Skelett, UE 4.26–5.7): 1161 Animationen,
+   15 Kampfstile – Einhand-Schwert links/rechts (also auch beidhändig), Zweihand-Schwert, -Axt, -Speer, -Stab, Bogen, Armbrust,
+   Einhand-Streitkolben, -Dolch, -Speer, Wurfwaffen, Schild, Faust, dazu Schwimmen, Klettern, Leitern, Zaubern; ohne Blueprints.
+   Ziehen/Block je Stil laut Seite nicht aufgezählt, Stil (von Hand animiert) im Video prüfen. Daneben die Essential-Reihe von
+   space.bar.anim (Hersteller unseres Essential Bow): Schwert+Schild ab 34,99 $, Großschwert (Ein- und Zweihand), Speer+Schild.
 3. Endstufen-Schwert: wie kommt man daran (Beute vom ersten Boss wie der legendäre Bogen, oder Rezept)?
 4. Modelle für Stahl- und Endstufen-Schwert (Bildauswahl).
 5. Lizenz: Beide Zieh-Kandidaten liegen ohne Kaufnachweis auf der Platte und müssen vor dem Release gekauft oder ersetzt werden.
