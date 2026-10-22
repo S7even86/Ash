@@ -25,6 +25,9 @@ und wird von dort gezogen.
 6. **Animationspaket erst nach den Demos.** Angriffe, Block und Ziehen kommen aus einem Paket. Welches das wird, hängt an der
    Gerüst-Frage (Hyper und ACF bringen eigene Animationen mit). Damit ist auch die Wahl zwischen Zieh-Kandidat 26 (Essential Sword &
    Shield, `SSH_Sword_Unsheathe_Hip`) und 03 (Kubold Sword & Shield, `Sword_Equip`) vertagt.
+   **Entschieden 22.10.: 9CG Sword Animation Pack**, von S7even gekauft, liegt im Lager unter `/Game/Sword_Animations`
+   (Inhalt und Messung: [9cg-schwert-animationen.md](../../reference/9cg-schwert-animationen.md)). Die übrigen Waffenarten kommen
+   später aus derselben 9CG-Reihe. Ziehen und Wegstecken fehlen im Paket, dafür bleibt die Wahl zwischen Kandidat 26, 03 oder Mixamo offen.
 7. **Abwehr: Parade mit Konter.** Wer im letzten Moment blockt, pariert. Der Angreifer taumelt kurz, ein Konterschlag macht mehr Schaden.
 8. **Kein Schild im Slice** (Entscheidung 01.10.). Schild und zweite Hand kommen nach dem Slice.
 

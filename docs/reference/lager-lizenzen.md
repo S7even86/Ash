@@ -325,3 +325,9 @@ Lose FBX-Downloads, kein Unreal-Paket. S7even: beide von Fab, Ablage beim Gegens
 | `Ash/Items/WoodSword` (`SM_AshWoodSword`, `T_AshWoodSword_D/N/PBR`, `MI_AshWoodSword`) | Fab-Download `wooden-sword.zip` (21.10., `source/SwordCollection.fbx`, Texturen BaseColor/Roughness/Normal_DirectX) – Titel und Autor auf Fab noch nachtragen | ✅ laut S7even Fab (Lizenzart beim nächsten Fab-Export bestätigen) | Holzschwert (neue unterste Schwert-Stufe) |
 | `Ash/Items/SteelSword` (`SM_AshSteelSword`, `T_AshSteelSword_D/N/PBR`, `MI_AshSteelSword`) | Fab-Download `sword_08.zip` (21.10., `Sword_08.fbx`, Texturen `T_SWORD_08_4k_D/M/N`) – Titel und Autor auf Fab noch nachtragen | ✅ laut S7even Fab (Lizenzart beim nächsten Fab-Export bestätigen) | Stahlschwert |
 | `Vendor/Longsword` (Ash; Lager `/Game/Longsword`) | Dark Knight Longsword \| Game Ready Weapon (Fab, Bibliothek seit 28.09.2026) | ✅ Personal (Release-Checkliste: bis 100 k $) | Endstufen-Schwert „Ahnenklinge“ (Kopie `Ash/Items/LegendSword`) |
+
+## Nachtrag 22.10.2026 (Schwert-Animationen)
+
+| Lager-Ordner | Herkunft | Lizenz | Verwendung |
+|---|---|---|---|
+| `Sword_Animations` (`/Game/Sword_Animations`, 1253 Dateien, 595 Clips je Skelett: `Sequence1` = UE4-Mannequin, `Sequence2` = UE5-Manny) | Sword Animation Pack / 9CG (Fab, von S7even am 22.10.2026 gekauft) | ✅ Fab-Standardlizenz (Stufe beim Kauf gewählt, im Fab-Konto nachsehen) | Schwert-Kapitel Teil 2: Kombo, schwerer Schlag, Block, Parade, Hinrichtung, Bewegung → `reference/9cg-schwert-animationen.md` |
