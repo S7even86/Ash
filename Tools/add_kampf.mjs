@@ -10,6 +10,8 @@
 // landen), StimmeTick (stimme) und BlockAus (block) -> erst bauteil block landen stimme, dann bauteil noch einmal; danach eingabe schaden
 // haltung drehung drehung2 rueckstoss trefferfx blockbruch standfest blut stimme trefferfx blut (trefferfx schreibt AshTrefferFXSpielen
 // neu -> blut danach wiederholen). Server-Ereignisse/Multicasts: Tools/ash_rpc.mjs.
+// Bogen und Schwert schreiben einige Funktionen später neu (NaechsteRolle, BlockAn, HaltungTick, ArmWechsel): nach einem Neubau zuletzt
+// bogen_schuss, schwert, schwert2 laufen lassen (Schwert Teil 2, 23.10.).
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
 
@@ -1393,4 +1395,45 @@ if (STEPS.includes("schwert")) {
       (return false))))`);
   await compile(CH, false);
   console.log("ASH-KAMPF schwert: NaechsteRolle (W-Kette), BlockAn (Schwert), KameraTick (Schleifen je Waffe), AshFaustAngriff (Schwert)");
+}
+
+// ---- Schwert Teil 2, Nachtrag (23.10.): mit Schwert endet Block/Kombo nicht mehr (HaltungTick), die Faust-Kampfhaltung (ganzer Körper
+// BS_Ash_Fist_Combat) bleibt der Faust vorbehalten; Block-Optik mit Schwert = 9CG-Block-Schleife im Kanal UpperBody (überdeckt die
+// ESRPG-Jess-Deckung), Faust weiter im Kanal KampfArme.
+if (STEPS.includes("schwert2")) {
+  await ensureVars(K, [["OptikSchwert", "bool"]]);
+  await compile(K, false);
+  await writeFn(K, "HaltungTick", [], `(fn HaltungTick ()
+  ; Server: im Kampf (Schlag/Block) bleibt die Haltung HaltungDauer s über das Ende hinaus; Waffe in der Hand beendet sie
+  (bind st (Class|BPCharacterPlayer|GetStance :self ${FIG}))
+  (bind faust (Utilities|Enum|Equal(Enum) st (Utilities|Enum|BytetoEnumE_Stance 0)))
+  (bind schwert (Utilities|Enum|Equal(Enum) st (Utilities|Enum|BytetoEnumE_Stance 1)))
+  (Variables|Default|SetHaltungBis (select (or (> ${V("Schlag")} 0) ${V("Blockt")}) (+ ${NOW} (Variables|Ash|Kampf|GetHaltungDauer)) ${V("HaltungBis")}))
+  ; Sprinten beendet die Kampfhaltung (zum Weglaufen); sonst wäre die Figur im Sprint zur Kamera gedreht. Kampfhaltung nur mit der Faust.
+  (Variables|Default|SetHaltung (and ${V("Haltung")} (not (or (or (not faust) (Class|BPCharacterPlayer|GetShouldSprint :self ${FIG})) (> ${NOW} ${V("HaltungBis")})))))
+  ; Bogen-Kapitel 17.10.: Bogen-Schläge (11..15) laufen mit Bogen in der Hand; Schwert Teil 2: Schwert-Block/-Kombo ebenso – nicht beenden
+  (if (and (not (or faust schwert)) (or (and (> ${V("Schlag")} 0) (< ${V("Schlag")} 11)) ${V("Blockt")}))
+    (CallFunction|WaffeGezogen)))`);
+  await writeFn(K, "ArmSpielen", [["Neu", "int"]], `(fn ArmSpielen (Neu)
+  ; jeder Rechner: 1 Block / 2 Haltung; mit Schwert der Block im Kanal UpperBody (9CG Block_Loop), sonst Kanal KampfArme
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (bind schwertblock (and (== Neu 1) (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1))))
+  (Variables|Default|SetOptikSchwert schwertblock)
+  (if schwertblock
+    (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (Variables|Ash|Kampf|GetBlockAnim) :SlotNodeName "UpperBody" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)
+    (elif (> Neu 0)
+      (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (select (== Neu 1) (Variables|Ash|Kampf|GetBlockAnim) (Variables|Ash|Kampf|GetHaltungAnim)) :SlotNodeName "KampfArme" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0))))`);
+  await writeFn(K, "ArmWechsel", [["Neu", "int"]], `(fn ArmWechsel (Neu)
+  ; Arm-Schicht (Kanal KampfArme, nur Schlüsselbeine + Hals – Handtest 14.10. Variante B „aufrecht“) auf 0 nichts / 1 Block / 2 Haltung;
+  ; lief der Schwert-Block (Kanal UpperBody), den beenden
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "KampfArme")
+  (Variables|Default|SetOptikSpielt Neu)
+  (if (Variables|Default|GetOptikSchwert)
+    (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "UpperBody")
+    (CallFunction|ArmSpielen :Neu Neu)
+    (else
+      (CallFunction|ArmSpielen :Neu Neu))))`);
+  await compile(K, false);
+  console.log("ASH-KAMPF schwert2: HaltungTick (Schwert bricht nicht ab), ArmSpielen/ArmWechsel (Schwert-Block UpperBody)");
 }

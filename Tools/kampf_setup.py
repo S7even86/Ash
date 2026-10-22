@@ -335,6 +335,7 @@ def weiter_ab(rolle):
 
 
 if PART == "werte":
+    # Schwert Teil 2 (23.10.): dieser Teil schreibt die Felder nur bis Rolle 18 -> danach schwert_kampf.py werte (Rollen 19..25) wiederholen
     dt = unreal.load_asset(DT_PLAYER)
     bp = unreal.load_asset(KAMPF)
     cdo = unreal.get_default_object(bp.generated_class())

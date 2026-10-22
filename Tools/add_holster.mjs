@@ -230,8 +230,9 @@ async function ziehFunktionen() {
   (bind aa ${V("AltArt")})
   (bind na ${V("NeuArt")})
   ; Bögen (Art 4, Bogen-Plan 13.10.): eigene Zieh-Animationen 8–11 (St ziehen, St wegstecken, Cr ziehen, Cr wegstecken)
-  (bind iu (select (== aa 4) (+ 9 (select duck 2 0)) (+ (+ 4 (select duck 2 0)) (select (== aa 2) 1 0))))
-  (bind ie (select (== na 4) (+ 8 (select duck 2 0)) (+ (select duck 2 0) (select (== na 2) 1 0))))
+  ; Schwert Teil 2 (23.10.): Hüft-Waffen (Art 1) im Stand ziehen quer von der linken Hüfte (12 ziehen, 13 wegstecken – ESS, schwert_kampf.py ziehen)
+  (bind iu (select (== aa 4) (+ 9 (select duck 2 0)) (select (and (== aa 1) (not duck)) 13 (+ (+ 4 (select duck 2 0)) (select (== aa 2) 1 0)))))
+  (bind ie (select (== na 4) (+ 8 (select duck 2 0)) (select (and (== na 1) (not duck)) 12 (+ (select duck 2 0) (select (== na 2) 1 0)))))
   (bind lu (select (> aa 0) (Utilities|Array|Get(acopy) ${D("ZiehLaenge")} iu) 0.0))
   (bind le (select (> na 0) (Utilities|Array|Get(acopy) ${D("ZiehLaenge")} ie) 0.0))
   (Variables|Default|SetRate (select (and (> aa 0) (> na 0)) (/ (+ lu le) ${D("WechselDauer")}) ${D("ZiehRate")}))
@@ -251,7 +252,7 @@ async function ziehFunktionen() {
   (Transformation|SetRelativeTransform :self kopie :NewTransform ${V("AltRel")})
   (Components|StaticMesh|SetStaticMesh :self kopie :NewMesh ${V("AltMesh")}))`);
   await writeFn(H, "ZiehStarten", [], `(fn ZiehStarten ()
-  (bind ie (select (== ${V("NeuArt")} 4) (+ 8 (select ${DUCK} 2 0)) (+ (select ${DUCK} 2 0) (select (== ${V("NeuArt")} 2) 1 0))))
+  (bind ie (select (== ${V("NeuArt")} 4) (+ 8 (select ${DUCK} 2 0)) (select (and (== ${V("NeuArt")} 1) (not ${DUCK})) 12 (+ (select ${DUCK} 2 0) (select (== ${V("NeuArt")} 2) 1 0)))))
   ${MONTAGE("ie")})`);
 }
 

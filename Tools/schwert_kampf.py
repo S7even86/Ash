@@ -292,6 +292,53 @@ if PART == "werte":
     ok = eal.save_loaded_asset(bp, only_if_is_dirty=False)
     print(TAG, "werte", ok, "Einträge", n, "Längen", [(r, round(L, 2)) for r, L in zip(SCHLAEGE, laenge)], "Schritt (Rolle, vorher, jetzt cm)", schritt)
 
+if PART == "ziehen":
+    # Die 9CG-Übergänge normal <-> Kampf sind keine Zieh-Animationen (gemessen 23.10.: rechte Hand bleibt vor dem Körper, das Paket trägt
+    # das Schwert immer in der Hand) -> vereinbarter Rückfall Kandidat 26: Essential Sword & Shield SSH_Sword_Unsheathe_Hip / _Sheathe_Hip
+    # (UE4, Umrechner RTG_Archer_To_MH) als Zieh-Clips 12/13 von AC_AshHolster (Art 1 = Hüfte, im Stand; Tools/add_holster.mjs zieh_ein).
+    ESS = "/Game/Vendor/EssentialSwordShieldAnimationPack"
+    paare = [("SSH_Sword_Unsheathe_Hip_Seq", "A_Ash_Sword_Hip_Draw"), ("SSH_Sword_Sheathe_Hip_Seq", "A_Ash_Sword_Hip_Sheathe")]
+    for q, z in paare:
+        if not eal.does_asset_exist(f"{ZIEL}/{z}"):
+            src = [p.split(".")[0] for p in eal.list_assets(f"{ESS}/Animation", recursive=True, include_folder=False) if p.split(".")[0].endswith("/" + q)]
+            if not src:
+                fail(f"{q} nicht im ESS-Paket")
+            res = unreal.IKRetargetBatchOperation.duplicate_and_retarget([eal.find_asset_data(src[0])], unreal.load_asset(f"{ESS}/Demo/Mannequin/Character/Mesh/SK_Mannequin"),
+                unreal.load_asset(MH_MESH), unreal.load_asset("/Game/Ash/Characters/Animations/RTG_Archer_To_MH"), q, z, "", "", ZIEL, False, False, False)
+            unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(x.package_name)) for x in res], True)
+        s = unreal.load_asset(f"{ZIEL}/{z}")
+        if not s:
+            fail(f"{z} fehlt nach dem Umrechnen")
+        s.set_editor_property("enable_root_motion", False)   # wie halterung_daten: Montage ohne Wurzelbewegung
+        s.set_editor_property("force_root_lock", True)
+        eal.save_loaded_asset(s, only_if_is_dirty=False)
+
+    def griff(seq):
+        # Griff-/Ablege-Moment = rechte Hand am nächsten an der linken Hüfte (thigh_l), zwischen 15 % und 85 %
+        L = seq.get_play_length()
+        n = max(int(L * 30), 8)
+
+        def cs(bone, t):
+            xf = unreal.Transform()
+            for b in [b for b in reversed(list(AL.find_bone_path_to_root(seq, bone))) if str(b) != "root"]:
+                xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+            return xf.translation
+        ts = [L * i / n for i in range(n + 1) if 0.15 <= i / n <= 0.85]
+        return min(ts, key=lambda t: (cs("hand_r", t) - cs("thigh_l", t)).length())
+    hb = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")
+    hc = unreal.get_default_object(hb.generated_class())
+    anims, griffe, laengen = list(hc.get_editor_property("ZiehAnims")), list(hc.get_editor_property("ZiehGriff")), list(hc.get_editor_property("ZiehLaenge"))
+    if len(anims) < 12:
+        fail(f"ZiehAnims hat {len(anims)} statt 12 Einträge")
+    neu = [unreal.load_asset(f"{ZIEL}/{z}") for _, z in paare]
+    anims, griffe, laengen = anims[:12] + neu, griffe[:12] + [griff(s) for s in neu], laengen[:12] + [s.get_play_length() for s in neu]
+    hc.set_editor_property("ZiehAnims", anims)
+    hc.set_editor_property("ZiehGriff", griffe)
+    hc.set_editor_property("ZiehLaenge", laengen)
+    unreal.BlueprintEditorLibrary.compile_blueprint(hb)
+    hb.modify()
+    print(TAG, "ziehen", eal.save_loaded_asset(hb, only_if_is_dirty=False), "Index 12/13", [(s.get_name(), round(L, 2), round(g, 2)) for s, L, g in zip(neu, laengen[12:], griffe[12:])])
+
 if PART == "pruefen":
     bad = []
     _, rows = dt_rows()
