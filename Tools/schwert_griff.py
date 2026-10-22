@@ -159,3 +159,55 @@ if PART == "bandit":
         print(TAG, "bandit: Sockel am Jess-Modell", alt.get_editor_property("bone_name"), eal.save_loaded_asset(jess, only_if_is_dirty=False))
     s = jess.find_socket("AshGrip_Sword_Iron")
     print(TAG, "bandit: AshGrip_Sword_Iron", s.get_outer().get_name(), s.get_socket_local_transform())
+
+# Hüft-Halter (Aufgabe 4): Holz- und Stahlschwert hängen wie das Eisen-Schwert an der Hüfte (Art 1: zuletzt gezogene Waffe links).
+# Nur anhängen, nichts neu berechnen: bewegung_setup halter_lage baut LageMesh neu auf (LageName der Bögen hängt am Index) und rechnet
+# aus AshMesh, das seit Aufgabe 3 auf 0 steht. Sockel AshHalter_L_/R_<Name> = Sockel des Eisen-Schwerts (S7evens Einstellung), längs
+# um den Unterschied der Parierstange verschoben; das Modell hängt ohne Versatz daran, LageXF trägt nur den Maßstab.
+if PART == "halter":
+    HOLSTER = "/Game/Ash/Systems/Combat/AC_AshHolster"
+    hb = unreal.load_asset(HOLSTER)
+    cdo = unreal.get_default_object(hb.generated_class())
+    lm, lx, lr, ln = (list(cdo.get_editor_property(p)) for p in ("LageMesh", "LageXF", "LageXFR", "LageName"))
+    an, aw = list(cdo.get_editor_property("ArtNamen")), list(cdo.get_editor_property("ArtWerte"))
+    lr += lx[len(lr):]                                   # wie halter_item_sockel: fehlende rechte Lagen = linke
+    ln = (ln + [""] * len(lm))[:len(lm)]
+    iron =ash_mesh(unreal.load_asset(SCHWERTER["Iron"][0]))
+    sm_iron = iron.get_editor_property("static_mesh")
+    i_iron = lm.index(sm_iron)
+    s_iron = lx[i_iron].scale3d.z
+    g_iron = parierstange(sm_iron)[0] * s_iron
+    out = []
+    for k, n in (("Wood", "WoodSword"), ("Steel", "SteelSword")):
+        bp = unreal.load_asset(SCHWERTER[k][0])
+        m = ash_mesh(bp)
+        sm = m.get_editor_property("static_mesh")
+        s = m.get_editor_property("relative_scale3d")
+        if f"{bp.get_name()}_C" not in [str(x) for x in an]:
+            an.append(f"{bp.get_name()}_C")
+            aw.append(1)
+        if sm not in lm:
+            lm.append(sm)
+            lx.append(unreal.Transform(unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0), s))
+            lr.append(unreal.Transform(unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0), s))
+            ln.append(n)
+        verschub = unreal.Transform(unreal.Vector(0, 0, g_iron - parierstange(sm)[0] * s.z), unreal.Rotator(0, 0, 0), EINS)
+        for seite in ("L", "R"):
+            sn = f"AshHalter_{seite}_{n}"
+            if skm.find_socket(sn):
+                continue
+            vorlage = skm.find_socket(f"AshHalter_{seite}_{ln[i_iron]}")
+            lage = MM.compose_transforms(verschub, vorlage.get_socket_local_transform())
+            so = unreal.new_object(unreal.SkeletalMeshSocket, outer=skm)
+            so.set_socket_parent(skm, str(vorlage.get_editor_property("bone_name")))
+            skm.add_socket(so, False)
+            skm.rename_socket(so.get_editor_property("socket_name"), sn)
+            skm.find_socket(sn).set_socket_local_transform(unreal.Transform(lage.translation, lage.rotation.rotator(), EINS))
+            out.append(sn)
+    for p, v in (("LageMesh", lm), ("LageXF", lx), ("LageXFR", lr), ("LageName", ln), ("ArtNamen", an), ("ArtWerte", aw)):
+        cdo.set_editor_property(p, v)
+    unreal.BlueprintEditorLibrary.compile_blueprint(hb)
+    hb.modify()
+    skm.modify()
+    print(TAG, "halter: Sockel", out, "Vorlage", f"AshHalter_L_{ln[i_iron]}", "| Halterung", eal.save_loaded_asset(hb, only_if_is_dirty=False),
+          "| Körper", eal.save_loaded_asset(skm, only_if_is_dirty=False), "| Einträge", len(lm), "Arten", len(an))
