@@ -75,6 +75,12 @@ Vor dem Bau: Plan `docs/superpowers/plans/2026-10-21-schwert.md`, Freigabe durch
    Einhand-Streitkolben, -Dolch, -Speer, Wurfwaffen, Schild, Faust, dazu Schwimmen, Klettern, Leitern, Zaubern; ohne Blueprints.
    Ziehen/Block je Stil laut Seite nicht aufgezählt, Stil (von Hand animiert) im Video prüfen. Daneben die Essential-Reihe von
    space.bar.anim (Hersteller unseres Essential Bow): Schwert+Schild ab 34,99 $, Großschwert (Ein- und Zweihand), Speer+Schild.
+   Von S7even vorgeschlagen 22.10.: **9CG Sword Animation Pack** (Fab, 52,94–74,13 €, 4,7 bei 45 Stimmen, UE 4.20–5.8, UE4 und UE5-Manny):
+   Stand normal/Kampf, 60 Angriffe (7 Kombos, schwerer Schlag, Konter nach Parade, 2 Lauf-Angriffe, 3 Hinrichtungen, Luft-Angriffe),
+   Gehen/Laufen normal, im Kampf und im Block je 8 Richtungen, Ziehen im Gehen und Laufen, Ausweichen und Rolle je 8 Richtungen,
+   49 Treffer (auch Block, Niederschlag, Aufstehen), Drehen 90/180° auch im Block. Derselbe Hersteller hat im gleichen Aufbau je ein
+   Paket für Doppelschwert, Schwert+Schild, Großschwert, Speer, Dolch, Katana, Nodachi, Bogen und Magie (je etwa 53 €). Vorsicht:
+   die Bogen-Sichtung vom 19.10. fand das 9CG-Bogenpaket im Anime-Stil – Stil im Video prüfen.
 3. Endstufen-Schwert: wie kommt man daran (Beute vom ersten Boss wie der legendäre Bogen, oder Rezept)?
 4. Modelle für Stahl- und Endstufen-Schwert (Bildauswahl).
 5. Lizenz: Beide Zieh-Kandidaten liegen ohne Kaufnachweis auf der Platte und müssen vor dem Release gekauft oder ersetzt werden.
