@@ -1,5 +1,5 @@
 """Schwert in der Hand (Plan docs/superpowers/plans/2026-10-21-schwert.md, Aufgabe 3; Muster Tools/bogen_griff.py):
-je Schwert ein eigener Hand-Sockel AshGrip_Sword_<Wood|Iron|Steel> am Körper (SKM_MH_Ash_M_BodyMesh, Knochen des heutigen
+je Schwert ein eigener Hand-Sockel AshGrip_Sword_<Wood|Iron|Steel|Legend> am Körper (SKM_MH_Ash_M_BodyMesh, Knochen des heutigen
 Schwert-Sockels). Der Sockel trägt die ganze Lage, das Bauteil AshMesh der Schwert-BPs steht auf 0 (nur der Maßstab bleibt) – dann
 zeigt „Add Preview Asset“ am Sockel genau das Spiel. S7even richtet die Sockel nach den Animationen aus (Skill Schritt 11a).
 Aufruf (Ash-Editor offen, kein Play): ue_remote.py "G:/Game/Tools/schwert_griff.py <Teil>"
@@ -22,7 +22,8 @@ DT = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems"
 # Kürzel: (BP, Zeilen-Anfang in DT_UsableItems) – die Eisen-Zeile hat Güten, Holz/Stahl noch nicht (Aufgabe 5)
 SCHWERTER = {"Iron": ("/Game/Ash/Items/Sword/BP_AshSword", "Ash_U_Weapon_Sword"),
              "Wood": ("/Game/Ash/Items/WoodSword/BP_AshWoodSword", "Ash_U_Weapon_Sword_Wood"),
-             "Steel": ("/Game/Ash/Items/SteelSword/BP_AshSteelSword", "Ash_U_Weapon_Sword_Steel")}
+             "Steel": ("/Game/Ash/Items/SteelSword/BP_AshSteelSword", "Ash_U_Weapon_Sword_Steel"),
+             "Legend": ("/Game/Ash/Items/LegendSword/BP_AshLegendSword", "Ash_U_Weapon_Sword_Legend")}
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 skm = unreal.load_asset(BODY)
@@ -65,7 +66,7 @@ def zeilen():
 
 
 def kuerzel(row):
-    for k in ("Wood", "Steel"):
+    for k in ("Wood", "Steel", "Legend"):
         if row.startswith(SCHWERTER[k][1]):
             return k
     return "Iron" if row.startswith(SCHWERTER["Iron"][1]) else None
@@ -178,7 +179,7 @@ if PART == "halter":
     s_iron = lx[i_iron].scale3d.z
     g_iron = parierstange(sm_iron)[0] * s_iron
     out = []
-    for k, n in (("Wood", "WoodSword"), ("Steel", "SteelSword")):
+    for k, n in (("Wood", "WoodSword"), ("Steel", "SteelSword"), ("Legend", "LegendSword")):
         bp = unreal.load_asset(SCHWERTER[k][0])
         m = ash_mesh(bp)
         sm = m.get_editor_property("static_mesh")

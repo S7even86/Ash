@@ -4069,7 +4069,9 @@ if PART == "halter_schwerter_bew":   # Schwert-Kapitel 22.10. (Plan 2026-10-21-s
              (11.4, reselect("Weapon_Sword_Wood")), (13.0, slots_sind("Holz weg (Stahl nach rechts)", ["holz", "stahl", None])),
              (13.1, equip("Weapon_Sword")), (14.5, hand_mesh("eisen")), (14.6, sockel_ist("Eisen", "AshGrip_Sword_Iron")),
              (14.7, reselect("Weapon_Sword")), (16.3, slots_sind("Eisen weg (Holz nach rechts)", ["eisen", "holz", None])),
-             (16.5, None)]
+             (16.4, equip("Weapon_Sword_Legend")), (17.8, hand_mesh("legend")), (17.9, sockel_ist("Ahnenklinge", "AshGrip_Sword_Legend")),
+             (18.0, reselect("Weapon_Sword_Legend")), (19.6, slots_sind("Ahnenklinge weg (Eisen nach rechts)", ["legend", "eisen", None])),
+             (19.8, None)]
 
 def halter_probe():
     # je Bild: Zieh-Montage, Hand-Gegenstand versteckt?, sichtbare Modelle an den Plätzen (0–2) und Hand-Kopie (3)

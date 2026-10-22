@@ -42,6 +42,7 @@ HAND = {
     # Schwert-Kapitel 21.10. (Plan docs/superpowers/plans/2026-10-21-schwert.md): Holzschwert ohne Güten, Stahlschwert mit (Aufgabe 5)
     "WoodSword": _hand("WoodSword", "Weapon_Sword_Wood", quality=False),
     "SteelSword": _hand("SteelSword", "Weapon_Sword_Steel"),
+    "LegendSword": _hand("LegendSword", "Weapon_Sword_Legend", quality=False),   # Endstufe ohne Güten und Rezept (erster Boss)
     # Kupfer-Stufe 11.10. (Plan docs/superpowers/plans/2026-10-11-kupfer-stufe.md): Startwerte aus ash_meshes.csv
     "CopperHatchet": _hand("CopperHatchet", "Tool_CopperHatchet"),
     "CopperPickaxe": _hand("CopperPickaxe", "Tool_CopperPickaxe"),
