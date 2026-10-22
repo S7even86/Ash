@@ -1259,7 +1259,9 @@ def k_bt():
     return pawn().get_component_by_class(cls)
 
 
-K_ROLLEN = ["None", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter"]   # AC_AshKampf.Schlag 0..10
+K_ROLLEN = ["None", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter",   # AC_AshKampf.Schlag 0..10
+            "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3",   # 11..18 Bogen
+            "W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter"]   # 19..25 Schwert (Schwert Teil 2, 23.10.)
 
 
 def k_schlag():
@@ -1406,9 +1408,14 @@ def k_blockt(soll):
     return fn
 
 
-if PART == "schwert_rechts_bew":   # Kampf Task 3: ESRPG-Änderung leeres Fach darf den Schwert-Block (Rechtsklick über die Schnellleiste) nicht stören
-    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, k_rechts_schwert(False)), (8.5, k_blockt(True)),
-             (8.6, k_rechts_schwert(True)), (9.0, k_blockt(False)), (9.3, None)]
+def k_kein_esrpg_block():
+    def fn():
+        b = pawn().get_editor_property("ShouldBlocking")
+        print(f"{TAG} Schwert + Rechtsklick losgelassen: ShouldBlocking {b}, Schlag {k_schlag()}")
+        if b:
+            err("Schwert-Rechtsklick blockt noch über ESRPG")
+    return fn
+
 
 
 # ---- Kampf Task 4: Blocken mit Strg (ohne Waffe), Parieren -> Konter (Treffer wie check_combat.py: Schadens-Bibliothek, Testpuppe als Angreifer)
@@ -1497,6 +1504,28 @@ if PART == "faust_block_bew":   # Kampf Task 4: Block hält (10 Ausdauer), Parie
              (9.9, k_ruf("Leicht")), (9.95, k_schlag_soll("Konter", "Konter", 2.0)), (10.9, k_block(False)),
              (11.5, k_block(True)), (11.8, k_ruf("Leicht")), (11.85, k_schlag_soll("Klick im Block", "None")), (12.0, k_block(False)),
              (12.5, into_water), (14.0, k_block(True)), (14.3, k_blockt_soll(False)), (14.4, k_block(False)), (14.6, back_to_land), (15.0, None)]
+
+
+def k_schwert_blockt_soll(soll):
+    # wie k_blockt_soll, aber mit Schwert: Block-Schleife im Kanal UpperBody (OptikSchwert), ESRPG-Arme dürfen da sein
+    def fn():
+        b, spielt, sw = k_bt().get_editor_property("Blockt"), k_bt().get_editor_property("OptikSpielt") == 1, k_bt().get_editor_property("OptikSchwert")
+        print(f"{TAG} Schwert: Blockt {b}, Block-Schleife {spielt}, Kanal UpperBody {sw}")
+        if b != soll or spielt != soll or sw != soll:
+            err(f"Schwert-Block: Blockt {b} / Schleife {spielt} / UpperBody {sw} statt {soll}")
+    return fn
+
+
+if PART == "schwert_rechts_bew":   # Schwert Teil 2 (23.10.): Rechtsklick mit Schwert = schwerer Schlag WH (Faktor 2), Loslassen blockt nicht
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, k_rechts_schwert(False)), (8.1, k_schlag_soll("Schwert Rechtsklick", "WH", 2.0)),
+             (8.2, k_rechts_schwert(True)), (8.4, k_kein_esrpg_block()), (11.0, None)]
+
+if PART == "schwert_kampf_bew":   # Schwert Teil 2: Kombo W1 -> W2 (Puffer), Strg-Block mit Schwert, Parieren -> Schwert-Konter WKonter (Faktor 1,5)
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, k_vor_puppe), (8.2, k_ruf("Leicht")), (8.25, k_schlag_soll("Schwert 1", "W1", 1.0)),
+             (8.5, k_ruf("Leicht")), (9.6, k_schlag_soll("Schwert 2 (Puffer)", "W2")), (12.0, k_vor_puppe),
+             (12.1, k_block(True)), (12.4, k_schwert_blockt_soll(True)), (12.5, k_block(False)), (12.8, k_schwert_blockt_soll(False)),
+             (13.2, k_vor_puppe), (13.3, k_block(True)), (13.36, k_treffer), (13.4, k_treffer_soll("Schwert-Parade", False, 0.0, True)),
+             (13.5, k_ruf("Leicht")), (13.55, k_schlag_soll("Schwert-Konter", "WKonter", 1.5)), (14.5, k_block(False)), (16.0, None)]
 
 
 # ---- Handtest 14.10. abends („bewegt sich beim Schlagen vor“): echter, gekürzter Schritt (Root Motion × Schritt-Faktor je Rolle)

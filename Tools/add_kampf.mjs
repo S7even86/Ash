@@ -121,6 +121,39 @@ const DREHTICK = `(fn DrehTick ()
   (if (and (and (and ${V("Haltung")} steht) (and (== ${V("Schlag")} 0) (not ${V("Blockt")}))) (and (not ${V("Dreht")}) (> weit (Variables|Ash|Kampf|GetDrehAb))))
     (CallFunction|Drehen :Wahl (select (>= weit 135.0) 4 (select (>= weit 67.5) (select (< diff 0.0) 2 3) (select (< diff 0.0) 0 1))))))`;
 
+// Starte (Schritte bauteil und schwert3): Schwert-Konter WKonter (25) darf wie der Faust-Konter (10) aus dem Block starten
+const STARTE = `(fn Starte (Rolle)
+  ; Server: lebt, genug Ausdauer, am Boden, nicht im Wasser, rollt nicht -> Zeile der Rolle spielen (ESRPG, an alle Rechner)
+  (bind ch ${FIG})
+  (bind cm (Class|Character|GetCharacterMovement :self ch))
+  (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${W("Ausdauer", "Rolle")}))
+                ; Handtest 15.10. (k1): kurz nach einem Ausweichschritt meldet die Figur „fällt“ (schneller Wurzelweg) – zählt bis 0,3 s danach als Boden
+                (and (and (and (not (Movement|IsSwimming :self cm)) (or (not (Movement|IsFalling :self cm)) (< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (+ (Class|ACAshDodge|GetAktDauer :self ${DG}) 0.3)))) (not ${ROLLT}))
+                     (or (not ${V("Blockt")}) (or (== Rolle 10) (== Rolle 25))))))
+  (if ok
+    ; Handtest 14.10.: im Laufen (ab ObenTempo) leichte Schläge nur Oberkörper – Beine joggen weiter, kein Abbremsen
+    (bind laeuft (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) (Variables|Ash|Kampf|GetObenTempo)) (not ${NACH_AUSWEICHEN})))
+    (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select laeuft ${W("ZeilenOben", "Rolle")} ${W("Zeilen", "Rolle")})))
+    (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
+    (Class|ACAshDodge|SchrittAbbrechen :self ${DG})
+    (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
+    (if played
+      (Variables|Default|SetSchlag Rolle)
+      (Variables|Default|SetSchlagZeit 0.0)
+      ; ein Konter pro Parade
+      (Variables|Default|SetKonterBis (select (or (== Rolle 10) (== Rolle 25)) 0.0 ${V("KonterBis")}))
+      ; Task 5: ein Schlag startet die Kampfhaltung (der Lauf-Schlag aus dem Sprint nicht)
+      ; Bogen-Kapitel: Bogen-Schläge (11..15) starten keine Faust-Kampfhaltung
+      (Variables|Default|SetHaltung (or ${V("Haltung")} (and (!= Rolle 9) (< Rolle 11))))
+      (Variables|Default|SetAshSchadenFaktor ${W("Faktor", "Rolle")})
+      (State|ChangeEnergy :self ch :Value (* -1.0 ${W("Ausdauer", "Rolle")}) :Percent false)
+      (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")}))
+      (else
+        ; S7even Handtest 15.10. (k1 „immer noch kurze Sperre“): erlaubt, aber ESRPG nimmt die Animation noch nicht an (kurz nach
+        ; einem Ausweichschritt) -> merken, KampfTick versucht es jedes Bild neu (höchstens 0,8 s ab dem ersten Versuch)
+        (Variables|Default|SetPufferAb (select (== ${V("Puffer")} 0) ${NOW} ${V("PufferAb")}))
+        (Variables|Default|SetPuffer Rolle)))))`;
+
 if (STEPS.includes("bauteil")) {
   await ensureVars(K, [
     ["Zeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["WeiterVon", "float", liste], ["WeiterBis", "float", liste],
@@ -178,37 +211,7 @@ if (STEPS.includes("bauteil")) {
   (Variables|Default|SetAshSchadenFaktor 1.0)
   (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb 0.0))`);
 
-  await writeFn(K, "Starte", [["Rolle", "int"]], `(fn Starte (Rolle)
-  ; Server: lebt, genug Ausdauer, am Boden, nicht im Wasser, rollt nicht -> Zeile der Rolle spielen (ESRPG, an alle Rechner)
-  (bind ch ${FIG})
-  (bind cm (Class|Character|GetCharacterMovement :self ch))
-  (bind ok (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (>= (Class|BPCharacterBase|GetEnergy :self ch) ${W("Ausdauer", "Rolle")}))
-                ; Handtest 15.10. (k1): kurz nach einem Ausweichschritt meldet die Figur „fällt“ (schneller Wurzelweg) – zählt bis 0,3 s danach als Boden
-                (and (and (and (not (Movement|IsSwimming :self cm)) (or (not (Movement|IsFalling :self cm)) (< (- ${NOW} (Class|ACAshDodge|GetLastDodge :self ${DG})) (+ (Class|ACAshDodge|GetAktDauer :self ${DG}) 0.3)))) (not ${ROLLT}))
-                     (or (not ${V("Blockt")}) (== Rolle 10)))))
-  (if ok
-    ; Handtest 14.10.: im Laufen (ab ObenTempo) leichte Schläge nur Oberkörper – Beine joggen weiter, kein Abbremsen
-    (bind laeuft (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ch)) (Variables|Ash|Kampf|GetObenTempo)) (not ${NACH_AUSWEICHEN})))
-    (bind (found playdata) (Interactions|Base|FindInteractionPlayData :self ch :InteractionHandle (select laeuft ${W("ZeilenOben", "Rolle")} ${W("Zeilen", "Rolle")})))
-    (bind (montage anim) (Utilities|Struct|BreakSTRInteractionPlayData playdata))
-    (Class|ACAshDodge|SchrittAbbrechen :self ${DG})
-    (bind played (Interactions|Base|TryPlayMontageorAnimation :self ch :MontagePlayData montage :AnimationPlayData anim))
-    (if played
-      (Variables|Default|SetSchlag Rolle)
-      (Variables|Default|SetSchlagZeit 0.0)
-      ; ein Konter pro Parade
-      (Variables|Default|SetKonterBis (select (== Rolle 10) 0.0 ${V("KonterBis")}))
-      ; Task 5: ein Schlag startet die Kampfhaltung (der Lauf-Schlag aus dem Sprint nicht)
-      ; Bogen-Kapitel: Bogen-Schläge (11..15) starten keine Faust-Kampfhaltung
-      (Variables|Default|SetHaltung (or ${V("Haltung")} (and (!= Rolle 9) (< Rolle 11))))
-      (Variables|Default|SetAshSchadenFaktor ${W("Faktor", "Rolle")})
-      (State|ChangeEnergy :self ch :Value (* -1.0 ${W("Ausdauer", "Rolle")}) :Percent false)
-      (Class|ACAshDodge|SetAbbruchAb :self ${DG} :AbbruchAb (+ ${NOW} ${W("Abbruch", "Rolle")}))
-      (else
-        ; S7even Handtest 15.10. (k1 „immer noch kurze Sperre“): erlaubt, aber ESRPG nimmt die Animation noch nicht an (kurz nach
-        ; einem Ausweichschritt) -> merken, KampfTick versucht es jedes Bild neu (höchstens 0,8 s ab dem ersten Versuch)
-        (Variables|Default|SetPufferAb (select (== ${V("Puffer")} 0) ${NOW} ${V("PufferAb")}))
-        (Variables|Default|SetPuffer Rolle)))))`);
+  await writeFn(K, "Starte", [["Rolle", "int"]], STARTE);
 
   await writeFn(K, "Eingabe", [["Schwer", "bool"]], `(fn Eingabe (Schwer)
   ; Server: frei -> sofort; sonst merken (Puffer), KampfTick startet ihn am Weiter-Fenster
@@ -1436,4 +1439,12 @@ if (STEPS.includes("schwert2")) {
       (CallFunction|ArmSpielen :Neu Neu))))`);
   await compile(K, false);
   console.log("ASH-KAMPF schwert2: HaltungTick (Schwert bricht nicht ab), ArmSpielen/ArmWechsel (Schwert-Block UpperBody)");
+}
+
+// ---- Schwert Teil 2, Nachtrag 2 (23.10.): Starte – Schwert-Konter (25) startet wie der Faust-Konter (10) aus dem gehaltenen Block,
+// ein Konter je Parade
+if (STEPS.includes("schwert3")) {
+  await writeFn(K, "Starte", [["Rolle", "int"]], STARTE);
+  await compile(K, false);
+  console.log("ASH-KAMPF schwert3: Starte mit Schwert-Konter aus dem Block");
 }
