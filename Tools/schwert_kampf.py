@@ -338,6 +338,30 @@ if PART == "ziehen":
     hb.modify()
     print(TAG, "ziehen", eal.save_loaded_asset(hb, only_if_is_dirty=False), "Index 12/13", [(s.get_name(), round(L, 2), round(g, 2)) for s, L, g in zip(neu, laengen[12:], griffe[12:])])
 
+if PART == "schwung":
+    # Schwung-Ton wie kampf_setup.py schwung (Spur AshTon, kurz vor dem Schwung-Moment), fürs Schwert lauter und tiefer als die Faust
+    SCHWUNG = "/Game/Vendor/RealisticSwordSoundEffects/Cues/Sword_Swoosh/Swoosh_{}_Cue"
+    LAUT, HOEHE, VOR = 0.8, 1.0, 0.1
+    fertig = []
+    for k, r in enumerate(SCHLAEGE):
+        for pfad in [mh(r)] + ([oben(r)] if r in OBEN else []):
+            n = unreal.load_asset(pfad)
+            if not n:
+                fail(f"{pfad} fehlt")
+            if "AshTon" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
+                AL.remove_animation_notify_events_by_track(n, "AshTon")
+            else:
+                AL.add_animation_notify_track(n, "AshTon")
+            t = max(0.0, peak_time(n) - VOR)
+            no = AL.add_animation_notify_event(n, "AshTon", t, unreal.AnimNotify_PlaySound)
+            no.set_editor_property("sound", unreal.load_asset(SCHWUNG.format(k % 6 + 1)))
+            no.set_editor_property("volume_multiplier", LAUT * (1.25 if r in ("WH", "WLauf", "WKonter") else 1.0))
+            no.set_editor_property("pitch_multiplier", HOEHE * (0.9 if r == "WH" else 1.0))
+            n.modify()
+            eal.save_loaded_asset(n, only_if_is_dirty=False)
+            fertig.append((n.get_name().replace("A_Ash_Sword_", ""), round(t, 2)))
+    print(TAG, "schwung", len(fertig), fertig)
+
 if PART == "pruefen":
     bad = []
     _, rows = dt_rows()
