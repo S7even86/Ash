@@ -83,6 +83,10 @@ const KAMERA_TICK = `(fn KameraTick ()
   ; jeder Rechner: zur Kamera drehen in der Kampfhaltung nur bei Laufeingabe (im Stand dreht DrehTick mit Dreh-Schritten)
   (CallFunction|LandeTick)
   (CallFunction|StimmeTick)
+  ; Schwert Teil 2 (23.10.): Block- und Haltungs-Schleife je Waffe (Haltung SWORD = 9CG, sonst Faust) – jeder Rechner, Haltung ist repliziert
+  (bind schwert (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1)))
+  (Variables|Ash|Kampf|SetBlockAnim (select schwert (Variables|Ash|Kampf|GetBlockAnimSchwert) (Variables|Ash|Kampf|GetBlockAnimFaust)))
+  (Variables|Ash|Kampf|SetHaltungAnim (select schwert (Variables|Ash|Kampf|GetHaltungAnimSchwert) (Variables|Ash|Kampf|GetHaltungAnimFaust)))
   (bind cm (Class|Character|GetCharacterMovement :self ${FIG}))
   (Variables|Default|SetMitKamera (and ${V("Haltung")} (> (Math|Vector|VectorLength (Pawn|Components|CharacterMovement|GetCurrentAcceleration :self cm)) 1.0))))`;
 
@@ -124,6 +128,9 @@ if (STEPS.includes("bauteil")) {
     ["KonterDauer", "float", werte], ["BogenDrehZeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["BogenDrehLaenge", "float", liste], ["ZeilenOben", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["ObenTempo", "float", werte], ["BlockAnim", { class: "/Script/Engine.AnimSequence" }, werte], ["OptikSpielt", "int"],
     ["Haltung", "bool", { rep: "Replicated" }], ["HaltungBis", "float"], ["HaltungDauer", "float", werte],
     ["HaltungAnim", { class: "/Script/Engine.AnimSequence" }, werte],
+    // Schwert Teil 2 (23.10.): Schleifen je Waffe, KameraTick setzt BlockAnim/HaltungAnim daraus (Werte: Tools/schwert_kampf.py werte)
+    ["BlockAnimFaust", { class: "/Script/Engine.AnimSequence" }, werte], ["HaltungAnimFaust", { class: "/Script/Engine.AnimSequence" }, werte],
+    ["BlockAnimSchwert", { class: "/Script/Engine.AnimSequence" }, werte], ["HaltungAnimSchwert", { class: "/Script/Engine.AnimSequence" }, werte],
     // Drehen auf der Stelle (S7even 14.10. „turn in place fehlt“): Zeilen 0 L45, 1 R45, 2 L90, 3 R90, 4 180
     ["DrehZeilen", { refPath: "/Script/Engine.DataTableRowHandle" }, liste], ["DrehLaenge", "float", liste], ["DrehAb", "float", werte],
     ["Dreht", "bool"], ["DrehBis", "float"], ["MitKamera", "bool"],
@@ -1328,4 +1335,62 @@ if (STEPS.includes("bogen_drehab")) {
   await writeFn(K, "DrehTick", [], DREHTICK);
   await call("compile_blueprint", { blueprint: { refPath: K }, warnings_as_errors: false });
   console.log("ASH-KAMPF bogen_drehab: Dreh-Schritt mit Bogen ab BogenDrehAb Grad");
+}
+
+
+// ---- Schwert Teil 2 (23.10., Plan docs/superpowers/plans/2026-10-23-schwert-teil2.md): Schwert kämpft über AC_AshKampf wie Faust/Bogen.
+// Rollen 19..25 = W1 W2 W3 W4 WH WLauf WKonter (Werte/Zeilen: Tools/schwert_kampf.py). Linksklick mit Schwert -> Leicht (außer
+// Hinrichtung/Schleich: ESRPG-Weg über AshLaufAngriff), Rechtsklick -> Schwer (Tools/fix_mallet_toggle.mjs), Strg -> Block wie Faust.
+// Danach: node Tools/fix_mallet_toggle.mjs, dann schwert_kampf.py werte (setzt BlockAnim*/HaltungAnim* und verlängert die Felder).
+if (STEPS.includes("schwert")) {
+  await ensureVars(K, [["BlockAnimFaust", { class: "/Script/Engine.AnimSequence" }, werte], ["HaltungAnimFaust", { class: "/Script/Engine.AnimSequence" }, werte],
+    ["BlockAnimSchwert", { class: "/Script/Engine.AnimSequence" }, werte], ["HaltungAnimSchwert", { class: "/Script/Engine.AnimSequence" }, werte]]);
+  await compile(K, false);
+  await writeFn(K, "NaechsteRolle", [["Schwer", "bool"], ["Rolle", "int", "out"]], `(fn NaechsteRolle (Schwer)
+  ; frei: Schwer H0, im Sprint Lauf, sonst L1; L1/Lauf -> L2/H1; L2 -> L3/H2; L3 -> L4/H3; danach von vorn; offenes Konter-Fenster -> Konter
+  (bind s ${V("Schlag")})
+  (bind konter (and (not Schwer) (< ${NOW} ${V("KonterBis")})))
+  (bind sprint (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ${FIG})) (Variables|Ash|Kampf|GetSprintTempo)) (not ${NACH_AUSWEICHEN})))
+  ; Bogen in der Hand: Nahkampf-Kette B1..B5 (11..15); Schwer = Schuss-Kombo S1..S3 (16..18) – jede Art kettet nur in sich
+  (bind bogen (>= (Class|ACAshBogen|GetZustand :self (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ${FIG} :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C"))) 1))
+  ; Schwert (Haltung SWORD): W1..W4 (19..22) kettet, Schwer WH (23), frei im Sprint WLauf (24, danach W2), Konter-Fenster WKonter (25)
+  (bind schwert (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1)))
+  (return (select bogen
+    (select Schwer (select (and (>= s 16) (< s 18)) (+ s 1) 16) (select (and (>= s 11) (< s 15)) (+ s 1) 11))
+    (select schwert
+      (select konter 25
+        (select Schwer 23
+          (select (and (>= s 19) (< s 22)) (+ s 1)
+            (select (== s 24) 20
+              (select (and (== s 0) sprint) 24 19)))))
+    (select konter 10
+    (select (== s 0) (select Schwer 5 (select sprint 9 1))
+      (select (or (== s 1) (== s 9)) (select Schwer 6 2)
+        (select (== s 2) (select Schwer 7 3)
+          (select (== s 3) (select Schwer 8 4)
+            (select Schwer 5 1))))))))))`);
+  await writeFn(K, "BlockAn", [], `(fn BlockAn ()
+  ; Server: ohne Waffe (Stance COMMON) oder mit Schwert (SWORD, Schwert Teil 2), lebt, nicht im Wasser (dort taucht Strg)
+  (bind ch ${FIG})
+  (bind cm (Class|Character|GetCharacterMovement :self ch))
+  (bind st (Class|BPCharacterPlayer|GetStance :self ch))
+  ; 15.10.: nach einem Block-Bruch BlockGesperrtBis kein neuer Block
+  (if (and (and (and (Class|BPCharacterBase|GetIsAlive :self ch) (not (Movement|IsSwimming :self cm))) (>= ${NOW} ${V("BlockGesperrtBis")}))
+           (or (Utilities|Enum|Equal(Enum) st (Utilities|Enum|BytetoEnumE_Stance 0)) (Utilities|Enum|Equal(Enum) st (Utilities|Enum|BytetoEnumE_Stance 1))))
+    (Variables|Default|SetBlockt true)
+    (Variables|Default|SetHaltung true)
+    (Class|BPAshPlayerCharacter|AshSetBlockingMode :self ${V("AshFigur")} :NewBlocking true)))`);
+  await writeFn(K, "KameraTick", [], KAMERA_TICK);
+  await compile(K, false);
+  await writeFn(CH, "AshFaustAngriff", [["Erledigt", "bool", "out"]], `(fn AshFaustAngriff ()
+  ; ohne Waffe (COMMON) immer; mit Schwert (SWORD) außer bei Hinrichtung/Schleich (AshHinrichtungArt 1..3 -> ESRPG-Weg, AshLaufAngriff)
+  (bind st (Variables|State|Interactions|GetStance))
+  (if (or (Utilities|Enum|Equal(Enum) st (Utilities|Enum|BytetoEnumE_Stance 0))
+          (and (Utilities|Enum|Equal(Enum) st (Utilities|Enum|BytetoEnumE_Stance 1)) (== (Variables|Default|GetAshHinrichtungArt) 0)))
+    (Class|ACAshKampf|Leicht :self (Variables|Default|GetAshKampf))
+    (return true)
+    (else
+      (return false))))`);
+  await compile(CH, false);
+  console.log("ASH-KAMPF schwert: NaechsteRolle (W-Kette), BlockAn (Schwert), KameraTick (Schleifen je Waffe), AshFaustAngriff (Schwert)");
 }
