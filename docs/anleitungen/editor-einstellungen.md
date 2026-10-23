@@ -2166,4 +2166,10 @@ Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Que
 
 **Achtung:** `Tools/kampf_setup.py werte` schreibt die Felder von `AC_AshKampf` nur bis Rolle 18 – danach `schwert_kampf.py werte` wiederholen.
 Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3 schwert4` laufen lassen.
+**Kampfbewegung mit Schwert (seit 23.10. mittags):** Mit gezogenem Schwert kommt der ganze Körper beim Stehen, Gehen, Laufen, Seitwärts- und
+Rückwärtslaufen (auch im Block) aus `BS_Ash_Sword_Combat` (`Characters/Animations/Kampf/Schwert`, 9CG `Walk_Combat`/`Run_Combat` in 8 Richtungen,
+Stand `Idle_Combat`, Sprint vorwärts `Run_Fast_Combat`). Proben-Tempo: Gehen 206, Joggen 515, Sprint 721 – im Mischraum-Fenster die Punkte
+verschieben oder `BEW_GANG`/`BEW_SPRINT` in `schwert_kampf.py` ändern und Teil `bewegung` laufen lassen. Schalter `AshSchwertBeine` in
+`ABP_AshFigur` (Funktion `AshSchwertUpdate`: Schwert in der Hand, nicht geduckt, am Boden, nicht im Wasser), gebaut mit
+`node Tools/bewegung_abp.mjs schwert_beine`. Geduckt bleibt das GASP-Schleichen. Play-Prüfung: `check_gasp_bewegung.py schwert_lauf_bew`.
 Filmstreifen einzelner 9CG-Clips ohne Play: `Tools/schwert_sichtung.py <Zielordner> Clip1,Clip2` (Bilder nach `Ash/Saved/…`).

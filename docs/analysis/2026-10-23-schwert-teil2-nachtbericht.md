@@ -50,14 +50,14 @@ Plan: [2026-10-23-schwert-teil2.md](../superpowers/plans/2026-10-23-schwert-teil
 - S7even: bei 9CG bleiben, ruhigste Clips. Leichte Kombo jetzt `Combo_Attack_Wave_05_01…04`, schwerer Schlag `Combo_Attack_03_03` (statt `Power_Attack_End`, das 3 m hoch sprang). Kampfhaltung (Kanal Shooting) startet 0,25 s vor Schlag-Ende neu, damit der Oberkörper nicht zurück in die Einhand-Haltung fällt.
 - Block nachgemessen: Waffenknochen in allen Block-Clips fest an der Hand, Klingenrichtung nach dem Umrechnen auf 1° gleich – die hängende Deckung (Griff vor der Brust, Klinge schräg nach unten) ist so im Paket.
 - Play-Prüfungen `schwert_kampf_bew`, `schwert_rechts_bew` erneut PASSED.
+- **Kampfbewegung mit Schwert gebaut** (S7even: „zuerst die 9CG-Kampfbewegung für die Beine“): 17 Clips `Walk_Combat`/`Run_Combat` (8 Richtungen, gemessen: Richtung ±2°, Tempo 162–546 cm/s) + `Run_Fast_Combat` → `BS_Ash_Sword_Combat`; Schalter `AshSchwertBeine` in `ABP_AshFigur` hinter der Sitz-Weiche, vor dem Faust-Schalter; mit Schwert auch beim Seitwärtslaufen (Block) der GASP-Zweig mit ganzem Körper aus 9CG statt Simple-Survival-Einhand. Neue Prüfung `schwert_lauf_bew` PASSED (Stand, vorwärts 515 cm/s, seitwärts im Block 90°, aus nach dem Wegstecken). Falle: Nahkampf-Banditen im Testgelände laufen beim Ausrüsten heran und blockieren die Kapsel → Prüfung entfernt die Gegner zuerst.
 
 ## Offen
 - **Handtest** (Punkte 10–19); Play-Prüfungen sind PASSED (23.10. früh).
 - **Binär gespeichert, aber nicht committet:** `AC_AshKampf`, `AC_AshHolster`, `BP_AshPlayerCharacter`, `DT_AshAnimations_Player`,
   `BP_PlayerManagerComponent` – sie enthielten schon vorher fremde, nicht committete Änderungen anderer Chats. S7even entscheidet, wann
   sie zusammen committet werden.
-- **Kampfbewegung mit Schwert** (9CG Gehen/Laufen in Kampfhaltung, 8 Richtungen, Drehen) nicht gebaut: braucht Mischräume und Umbau in
-  `ABP_AshFigur`, ohne Play-Prüfung zu riskant. Bis dahin Einhand-Haltung aus dem Simple Survival Pack.
+- Kampfbewegung mit Schwert: gebaut (Nachtrag). Offen: Start-/Stopp-Schritte und Drehen auf der Stelle mit Schwert (9CG hat Start/Stop je Richtung), Tempo im Block (läuft wie ohne Block 515 cm/s).
 - Schwerer Schlag aufladen (Halten/Loslassen), 9CG-Hinrichtungen mit Opfer-Clips, Wumms-Werte fürs Schwert (Rückstoß, Taumeln) beurteilen.
 - Sockel an Hand und linker Hüfte ausrichten (Skill Schritt 11a, S7even), ESS-Zieh-Clip: endet in Schild-Haltung des linken Arms.
 - ESS und Kubold-Pakete vor dem Release kaufen oder ersetzen.

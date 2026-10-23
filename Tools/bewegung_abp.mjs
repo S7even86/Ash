@@ -1186,7 +1186,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "links_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen", "schicht_entprellen", "aufheben_los"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "links_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "schwert_beine", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen", "schicht_entprellen", "aufheben_los"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -1395,6 +1395,76 @@ if (step === "kampf_haltung_abp") {
     console.log("ASH-BEW kampf_haltung_abp: Schalter AshFaustHaltung vor", slot.refPath.split(".").pop());
   }
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+}
+// Schwert-Kampfbewegung (S7even 23.10.: „9CG-Kampfbewegung für die Beine“): wie kampf_haltung_abp ein Schalter vor dem GASP-DefaultSlot,
+// AshSchwertBeine ? BS_Ash_Sword_Combat (schwert_kampf.py bewegung) : bisheriger Eingang (Faust-Schalter). AshSchwertUpdate läuft nach
+// AshKampfUpdate: Schwert in der Hand (Stance SWORD), nicht geduckt, am Boden, nicht im Wasser -> AshGASP wahr auch beim Seitwärtslaufen
+// (9CG hat echte Seitwärts-Schritte, kein Hüft-Verdrehen wie GASP 14.10.) und AshGASPOben 0 (ganzer Körper aus dem 9CG-Satz, Arme
+// darüber wie bisher aus den Kanälen Shooting/UpperBody). Wiederholbar.
+if (step === "schwert_beine") {
+  const blueprint = { refPath: FIGUR };
+  const graph = { refPath: `${FIGUR}:AnimGraph` };
+  if (!(await call("list_variables", { blueprint })).includes("AshSchwertBeine")) await call("add_variable", { blueprint, name: "AshSchwertBeine", type_name: "bool" });
+  if (!(await call("list_graphs", { blueprint })).some(g => g.refPath.endsWith(":AshSchwertUpdate"))) await call("add_function_graph", { blueprint, graph_name: "AshSchwertUpdate" });
+  const fg = { refPath: `${FIGUR}:AshSchwertUpdate` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  const schicht = `(Utilities|Casting|CastToABP_AshJessSchicht :Object (Animation|LinkedAnimGraphs|GetLinkedAnimGraphInstancebyTag :InTag "AshJessSchicht"))`;
+  const cmc = `(Class|Character|GetCharacterMovement :self (Utilities|Casting|CastToCharacter :Object (Animation|TryGetPawnOwner)))`;
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshSchwertUpdate ()
+  (bind js ${schicht})
+  (bind schwert (Utilities|Enum|Equal(Enum) (Class|ABPAshJessSchicht|GetStance :self js) (Utilities|Enum|BytetoEnumE_Stance 1)))
+  (Variables|Default|SetAshSchwertBeine (and (and schwert (not (Variables|Default|GetAshIsCrouching))) (not (or (Variables|Default|GetIsInAir) (Movement|IsSwimming :self ${cmc})))))
+  (Variables|Default|SetAshGASP (or (Variables|Default|GetAshGASP) (Variables|Default|GetAshSchwertBeine)))
+  (Variables|Default|SetAshGASPOben (select (Variables|Default|GetAshSchwertBeine) 0.0 (Variables|Default|GetAshGASPOben))))` });
+  console.log(await call("read_graph_dsl", { graph: fg }));
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const eg = { refPath: `${FIGUR}:EventGraph` };
+  if (!(await call("find_nodes", { graph: eg, title: "AshSchwertUpdate" })).length) {
+    const ku = (await call("find_nodes", { graph: eg, title: "AshKampfUpdate" })).find(n => /CallFunction/.test(n.refPath));
+    const ki = await info(ku);
+    const su = await call("create_node", { graph: eg, type_id: "CallFunction|AshSchwertUpdate", pos: { x: 1500, y: 0 } });
+    await link(ku, ki, ki.output_pins.find(p => /then/i.test(p.name)).name, su, await info(su), "execute");
+    console.log("ASH-BEW schwert_beine: AshSchwertUpdate nach AshKampfUpdate");
+  }
+  const all = [];
+  for (const n of await call("find_nodes", { graph, title: "" })) all.push([n, await info(n)]);
+  if (all.some(([, i]) => /BS_Ash_Sword_Combat/.test(i.type_id ?? ""))) console.log("ASH-BEW schwert_beine: Schalter schon");
+  else {
+    // direkt hinter den Faust-Schalter (Weiche mit AshFaustHaltung, kampf_haltung_abp); dahinter hängt seit sitzen_gasp nicht mehr
+    // unbedingt der DefaultSlot -> Ziel = der Knoten, dessen Eingang heute vom Faust-Schalter kommt
+    let vorher, slot, sli, zielPin;
+    for (const [n, i] of all) {
+      if (!/BlendListByBool/.test(n.refPath)) continue;
+      const sw = i.input_pins.find(p => p.name === "bActiveValue")?.connected_pins?.[0]?.node;
+      if (sw && /GetAshFaustHaltung$/.test((await info(sw)).type_id)) vorher = n;
+    }
+    if (!vorher) throw new Error("Faust-Schalter (AshFaustHaltung) nicht gefunden");
+    for (const [n, i] of all) {
+      const p = i.input_pins.find(q => (q.connected_pins ?? []).some(c => c.node.refPath === vorher.refPath));
+      if (p) { slot = n; sli = i; zielPin = p.name; }
+    }
+    if (!slot) throw new Error("Ziel hinter dem Faust-Schalter nicht gefunden");
+    console.log("ASH-BEW schwert_beine: hinter dem Faust-Schalter", slot.refPath.split(".").pop(), zielPin);
+    const pos = { x: -2700, y: -6900 };
+    const make = (type_id, dy) => call("create_node", { graph, type_id, pos: { x: pos.x, y: pos.y + dy } });
+    const out = async n => (await info(n)).output_pins[0].name;
+    const bs = await make("Animation|BlendSpaces|BlendspacePlayer'BS_Ash_Sword_Combat'", 0);
+    const bi = await info(bs);
+    for (const [v, pinn, dy] of [["Direction(Degree)", "X", 80], ["GroundSpeed(Length)", "Y", 120]]) {
+      const g = await make(`Variables|Default|Get${v}`, dy);
+      await link(g, await info(g), await out(g), bs, bi, pinn);
+    }
+    const w = await make("Animation|Blends|BlendPosesbybool", 200);
+    const wi = await info(w);
+    await link(bs, bi, await out(bs), w, wi, "BlendPose_0");
+    await link(vorher, await info(vorher), await out(vorher), w, wi, "BlendPose_1");
+    const h = await make("Variables|Default|GetAshSchwertBeine", 260);
+    await link(h, await info(h), await out(h), w, wi, "bActiveValue");
+    for (const b of ["BlendTime_0", "BlendTime_1"]) await call("set_pin_value", { pin: pin(w, "in", idx(wi.input_pins, b)), value: "0.200000" });
+    await link(w, await info(w), await out(w), slot, await info(slot), zielPin);
+    console.log("ASH-BEW schwert_beine: Schalter AshSchwertBeine vor", slot.refPath.split(".").pop());
+  }
+  console.log("ASH-BEW schwert_beine", JSON.stringify(await call("compile_blueprint", { blueprint, warnings_as_errors: false })));
 }
 // Ziehen auch im Rennen/Sprint (Handtest 2 Punkt 11): in den Übergängen in die Zieh-Zustände die Bedingung "nicht IsRun" lösen
 // (Variablen-Abgriff IsRun weg -> NOT(false) = wahr)

@@ -392,6 +392,86 @@ if PART == "griff9cg":
     skm.modify()
     print(TAG, "griff9cg", eal.save_loaded_asset(skm, only_if_is_dirty=False), neu)
 
+# ---- Kampfbewegung mit Schwert (S7even 23.10.: „bau zuerst die 9CG-Kampfbewegung für die Beine“): 9CG Walk_Combat/Run_Combat je Richtung
+# (die _RM-Fassungen, damit Tempo und Richtung messbar sind; danach Root Lock, das Tempo macht die Kapsel) -> BS_Ash_Sword_Combat wie
+# kampf_setup.py bewegung_bs (Richtung -180..180, Tempo 0..800; Stand = Idle_Combat; Sprint vorwärts = Run_Fast_Combat).
+# B_L_90/B_R_90 (seitwärts mit Hüfte nach hinten) bleiben weg, F_L_90/F_R_90 decken ±90 ab.
+BEW_RICHTUNG = {"F_0": 0.0, "F_L_45": -45.0, "F_R_45": 45.0, "F_L_90": -90.0, "F_R_90": 90.0, "B_L_45": -135.0, "B_R_45": 135.0, "B_180": 180.0}
+BEW_GANG = {"Walk_Combat_Loop_": 206.0, "Run_Combat_Loop_": 515.0}   # Spiel-Tempo wie BS_Ash_Fist_Combat (Gehen-Taste / Joggen)
+BEW_SPRINT = ("Run_Fast_Combat_Loop_RM", 721.0)   # SprintSpeed (Anleitung §45)
+BS_SCHWERT = f"{ZIEL}/BS_Ash_Sword_Combat"
+
+
+def bew_quellen():
+    namen = [f"{g}{d}_RM" for g in BEW_GANG for d in BEW_RICHTUNG] + [BEW_SPRINT[0]]
+    alle = {p.split(".")[0].split("/")[-1][:-4]: p.split(".")[0] for p in eal.list_assets(Q, recursive=True, include_folder=False) if p.split(".")[0].endswith("_Seq")}
+    fehlt = [n for n in namen if n not in alle]
+    if fehlt:
+        fail(f"bewegung: fehlt im Paket {fehlt}")
+    return {n: alle[n] for n in namen}
+
+
+if PART == "bewegung":
+    import math
+    qs = bew_quellen()
+    neu = [n for n in qs if not eal.does_asset_exist(f"{ZIEL}/A_Ash_Sword_{n}")]
+    if neu:
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget([eal.find_asset_data(qs[n]) for n in neu], unreal.load_asset(MANNY),
+              unreal.load_asset(MH_MESH), unreal.load_asset(RTG), "_Seq", "", "A_Ash_Sword_", "", ZIEL, False, False, False)
+        unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(x.package_name)) for x in res], True)
+        unreal.SystemLibrary.collect_garbage()
+
+    def probe(anim, x, y, rate=1.0):
+        s_ = unreal.BlendSample()
+        s_.set_editor_property("animation", anim)
+        s_.set_editor_property("sample_value", unreal.Vector(x, y, 0.0))
+        s_.set_editor_property("rate_scale", rate)
+        return s_
+
+    idle = unreal.load_asset(mh("Haltung"))
+    smp = [probe(idle, x, 0.0) for x in (-180.0, -90.0, 0.0, 90.0, 180.0)]
+    mess = []
+    for n in qs:
+        s_ = unreal.load_asset(f"{ZIEL}/A_Ash_Sword_{n}")
+        if not s_:
+            fail(f"bewegung: A_Ash_Sword_{n} fehlt nach dem Umrechnen")
+        L = s_.get_play_length()
+        a = AL.get_bone_pose_for_time(s_, "root", 0.0, False).translation
+        e = AL.get_bone_pose_for_time(s_, "root", L, False).translation
+        tempo, winkel = math.hypot(e.x - a.x, e.y - a.y) / L, math.degrees(math.atan2(a.x - e.x, e.y - a.y))   # MetaHuman: vorn = +Y, rechts = -X
+        s_.set_editor_property("enable_root_motion", False)
+        s_.set_editor_property("force_root_lock", True)
+        eal.save_loaded_asset(s_, only_if_is_dirty=False)
+        if n == BEW_SPRINT[0]:
+            x, y = 0.0, BEW_SPRINT[1]
+        else:
+            g = next(k for k in BEW_GANG if n.startswith(k))
+            x, y = BEW_RICHTUNG[n[len(g):-3]], BEW_GANG[g]
+        rate = round(y / tempo, 3) if tempo > 10.0 else 1.0
+        smp.append(probe(s_, x, y, rate))
+        if x == 180.0:
+            smp.append(probe(s_, -180.0, y, rate))
+        mess.append((n.replace("_Loop", "").replace("_RM", ""), round(tempo), round(winkel), x, rate))
+        if tempo > 10.0 and abs((winkel - x + 540.0) % 360.0 - 180.0) > 30.0:
+            fail(f"bewegung: {n} läuft nach {winkel:.0f}°, erwartet {x}° (Richtungs-Vorzeichen prüfen)")
+    bs = unreal.load_asset(BS_SCHWERT)
+    if not bs:
+        f = unreal.BlendSpaceFactoryNew()
+        f.set_editor_property("target_skeleton", unreal.load_asset(MH_MESH).get_editor_property("skeleton"))
+        bs = unreal.AssetToolsHelpers.get_asset_tools().create_asset(BS_SCHWERT.split("/")[-1], ZIEL, unreal.BlendSpace, f)
+    ps = list(bs.get_editor_property("blend_parameters"))
+    for i, (dn, lo, hi, gn) in enumerate((("Direction", -180.0, 180.0, 8), ("Speed", 0.0, 800.0, 16))):
+        ps[i].set_editor_property("display_name", dn)
+        ps[i].set_editor_property("min", lo)
+        ps[i].set_editor_property("max", hi)
+        ps[i].set_editor_property("grid_num", gn)
+    bs.set_editor_property("blend_parameters", ps)
+    bs.set_editor_property("sample_data", smp)
+    bs.modify()
+    unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])   # Raster-Tabelle rechnet nur der Blend-Space-Editor (Falle 12.10.)
+    eal.save_loaded_asset(bs, only_if_is_dirty=False)
+    print(TAG, "bewegung", len(smp), "Proben (Name, cm/s, Grad gemessen, Grad im BS, Rate)", mess)
+
 if PART == "schwung":
     # Schwung-Ton wie kampf_setup.py schwung (Spur AshTon, kurz vor dem Schwung-Moment), fürs Schwert lauter und tiefer als die Faust
     SCHWUNG = "/Game/Vendor/RealisticSwordSoundEffects/Cues/Sword_Swoosh/Swoosh_{}_Cue"

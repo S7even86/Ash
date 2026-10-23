@@ -4482,6 +4482,57 @@ def stand_bilder(t, name):
 if PART == "schwert_serie_bew":
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword"))] + stand_bilder(9.0, "stand_weggesteckt") +             zieh_serie(11.0, "ziehen", "Weapon_Sword", n=30, yaw=60.0) + stand_bilder(15.0, "stand_gezogen") +             [(16.8, k_vor_puppe)] + aktion_serie(17.0, "kombo", [(0.0, k_ruf("Leicht")), (0.5, k_ruf("Leicht")), (1.4, k_ruf("Leicht"))], n=48) +             [(21.3, k_vor_puppe)] + aktion_serie(21.5, "schwer", [(0.0, k_ruf("Schwer"))], n=40) +             [(25.0, k_vor_puppe)] + aktion_serie(25.2, "block", [(0.0, k_block(True)), (1.0, k_block(False))], n=24) +             [(28.0, k_vor_puppe)] + aktion_serie(28.2, "konter", [(0.0, k_block(True)), (0.06, k_treffer), (0.15, k_ruf("Leicht")), (0.6, k_block(False))], n=36) +             zieh_serie(32.0, "wegstecken", "Weapon_Sword", n=30, yaw=60.0) + [(36.0, nah_zurueck), (36.5, None)]
     STEPS.sort(key=lambda x: x[0])
+# ---- Schwert-Kampfbewegung (S7even 23.10.: „9CG-Kampfbewegung für die Beine“): mit gezogenem Schwert BS_Ash_Sword_Combat im Stand,
+# vorwärts und seitwärts im Block (AshSchwertBeine, AshGASP wahr, AshGASPOben 0); ohne Schwert aus. Bildserien seitlich (Saved/Screenshots)
+def s_beine(label, soll, richtung=None):
+    def fn():
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        w = {k: ai.get_editor_property(k) for k in ("AshSchwertBeine", "AshGASP", "AshGASPOben", "Direction(Degree)", "GroundSpeed(Length)")}
+        pw = pawn()
+        print(f"{TAG} Schwert-Beine {label}: " + ", ".join(f"{k} {round(v) if isinstance(v, float) else v}" for k, v in w.items()) +
+              f", Tempo {pw.get_velocity().length():.0f} (höchstens {pw.get_movement_component().get_editor_property('max_walk_speed'):.0f}), Montage {ai.get_current_active_montage().get_name() if ai.get_current_active_montage() else None}, "
+              f"Beschleunigung {pw.get_movement_component().get_current_acceleration().length():.0f}, Modus {str(pw.get_movement_component().get_editor_property('movement_mode')).split('.')[-1]}, "
+              f"Root Motion {pw.is_playing_root_motion()}, Montage-Inhalt {[str(s.get_editor_property('slot_name')) for s in ai.get_current_active_montage().get_editor_property('slot_anim_tracks')] if ai.get_current_active_montage() else None}")
+        if w["AshSchwertBeine"] != soll:
+            err(f"Schwert-Beine {label}: AshSchwertBeine {w['AshSchwertBeine']} statt {soll}")
+        if soll and (not w["AshGASP"] or w["AshGASPOben"] > 0.01):
+            err(f"Schwert-Beine {label}: GASP-Zweig {w['AshGASP']}, Oberkörper-Anteil {w['AshGASPOben']} (soll wahr / 0)")
+        if richtung is not None and abs((w["Direction(Degree)"] - richtung + 540.0) % 360.0 - 180.0) > 30.0:
+            err(f"Schwert-Beine {label}: Richtung {w['Direction(Degree)']:.0f}° statt ~{richtung}°")
+    return fn
+
+
+def s_halt():
+    st["walk"] = False
+    st["sprint"] = False
+    st["hold_right"] = False
+
+
+def s_gegner_weg():
+    # Nahkampf-Banditen laufen im Testgelände während des Ausrüstens heran und stellen sich in den Weg (23.10.: Tempo 0 mit Schwert)
+    n = 0
+    for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Character):
+        if "Enemy" in a.get_class().get_name():
+            a.destroy_actor()
+            n += 1
+    print(f"{TAG} Gegner entfernt: {n}")
+
+
+def lauf_serie(t, name, n=24, takt=0.06, yaw=90.0):
+    # wie aktion_serie, aber die Nahkamera folgt der laufenden Figur (vor jedem Bild neu gestellt)
+    out = [(t, slomo_f(0.25))]
+    for k in range(n):
+        out += [(t + 0.1 + k * takt, nah_bild(name, yaw, dist=300.0, hoehe=30.0)), (t + 0.1 + k * takt + 0.005, serie_schuss(name, k))]
+    return out + [(t + 0.2 + n * takt, slomo_f(1.0))]
+
+
+if PART == "schwert_lauf_bew":
+    STEPS = [(6.0, setup), (6.2, s_gegner_weg), (6.5, equip("Weapon_Sword")), (9.6, s_beine("Stand gezogen", True)),
+             (9.8, frei_on), (10.8, s_beine("vorwärts", True, 0.0))] + lauf_serie(11.0, "lauf_vor", n=24, yaw=90.0) + \
+            [(13.0, s_halt), (13.6, k_block(True)), (13.8, lambda: seit_frei()), (14.8, s_beine("seitwärts im Block", True, 90.0))] + \
+            lauf_serie(15.0, "lauf_seit", n=24, yaw=180.0) + [(17.0, s_halt), (17.2, k_block(False)), (17.5, nah_zurueck),
+            (17.6, reselect("Weapon_Sword")), (19.5, s_beine("weggesteckt", False)), (19.7, None)]
+    STEPS.sort(key=lambda x: x[0])
 # ---------- Bogen (Plan docs/superpowers/plans/2026-10-13-bogen-animationen.md) ----------
 def haltung_ist(label, want):
     def fn():
