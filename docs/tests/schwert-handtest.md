@@ -1,5 +1,7 @@
 # Handtest Schwert Teil 1 (Gegenstände, Griff, Halter, Werte, Rezepte)
 
+Prüfseite mit Urteils-Knöpfen (Teil 1, Teil 2, Kampfbewegung, Entscheidungen E1–E3): https://claude.ai/artifact/HCv94BDoBGeHcji1RLAL21 (23.10.)
+
 Stand 22.10.2026. Plan: [2026-10-21-schwert.md](../superpowers/plans/2026-10-21-schwert.md). Ort für alle Punkte: `L_AshTests`,
 Testkiste mit der Beute-Liste `Ash_Debug_Metall` (enthält Eisen-, Holz-, Stahlschwert und Ahnenklinge). Urteile: passt / falsch / später.
 Die Angriffs-Animationen sind noch die alten ESRPG-Einhand-Clips – sie kommen in Teil 2 neu. Hier geht es nur um Gegenstand, Lage und Werte.
