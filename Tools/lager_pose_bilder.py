@@ -56,13 +56,16 @@ def blick_gier(anim):
         return 90.0
 
 
+# erst alles nachschlagen, dann aufstellen: ein Fehler beim Nachschlagen ließ 23.10. den Boden in der Karte liegen
+vorrat = []
+for kurz, pfad in LISTE:
+    anim = unreal.load_asset(pfad)
+    vorrat.append((kurz, pfad, anim, mesh_for(anim) if anim else None))
 neu, reihen = [], []
 boden = eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Plane"), BASIS + unreal.Vector(0, len(LISTE) * REIHE / 2, 0))
 boden.set_actor_scale3d(unreal.Vector(60, len(LISTE) * REIHE / 100 + 60, 1))
 neu.append(boden)
-for nr, (kurz, pfad) in enumerate(LISTE):
-    anim = unreal.load_asset(pfad)
-    mesh = mesh_for(anim) if anim else None
+for nr, (kurz, pfad, anim, mesh) in enumerate(vorrat):
     if not mesh:
         print(TAG, "ohne Modell", kurz, pfad)
         continue

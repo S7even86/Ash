@@ -1,0 +1,95 @@
+"""Auswahl-Karte im Lager (S7even 23.10.: „kannst du sie nebeneinander auf die map stellen?“): ausgewählte Animationen in EINER Reihe,
+alle gleich ausgerichtet (Blick zur Kamera, Ausrichtung am linken Fuß wie lager_pose_bilder.py), in Schleife, je Figur ein Schild mit
+Kürzel und Name. Neue Karte per new_level (nie Karte kopieren und gleich öffnen – Absturz 22.10.). Im Editor Alt+S zum Abspielen.
+Eingabe: JSON-Liste [[Kürzel, Animations-Pfad], …] (wie lager_pose_bilder.py).
+Aufruf: ue_remote.py "G:/Game/Tools/lager_auswahl_karte.py <liste.json> <Kartenname>" --project AshLager   (kein Play)"""
+import json
+import sys
+import unreal
+
+TAG = "ASH-AUSWAHL"
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft")
+LISTE = json.load(open(sys.argv[1], encoding="utf-8"))
+MAP = "/Game/Sichtung/" + sys.argv[2]
+ABSTAND = 260.0
+AL = unreal.AnimationLibrary
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+ar = unreal.AssetRegistryHelpers.get_asset_registry()
+mesh_cache = {}
+
+
+def mesh_for(anim):
+    skel = anim.get_editor_property("skeleton")
+    sp = skel.get_path_name()
+    if sp not in mesh_cache:
+        m = skel.get_preview_mesh() if hasattr(skel, "get_preview_mesh") else None
+        if not m:
+            flt = unreal.ARFilter(class_paths=[unreal.TopLevelAssetPath("/Script/Engine", "SkeletalMesh")], recursive_classes=True)
+            m = next((ad.get_asset() for ad in ar.get_assets(flt) if skel.get_name() in str(ad.get_tag_value("Skeleton") or "")
+                      and skel.get_outermost().get_name() in str(ad.get_tag_value("Skeleton") or "")), None)
+        mesh_cache[sp] = m
+    return mesh_cache[sp]
+
+
+def blick_gier(anim):
+    import math
+
+    def ks(bone):
+        w = unreal.Transform()
+        for bn in reversed(list(AL.find_bone_path_to_root(anim, bone))):
+            w = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(anim, bn, 0.0, False), w)
+        return w.translation
+    try:
+        v = ks("ball_l") - ks("foot_l")
+        return math.degrees(math.atan2(v.y, v.x))
+    except Exception:
+        return 90.0
+
+
+def schild(text, ort, groesse, farbe=None):
+    t = eas.spawn_actor_from_class(unreal.TextRenderActor, ort, unreal.Rotator(roll=0, pitch=0, yaw=180))
+    tc = t.text_render
+    tc.set_editor_property("text", text)
+    tc.set_editor_property("world_size", groesse)
+    tc.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+    if farbe:
+        tc.set_editor_property("text_render_color", farbe)
+    return t
+
+
+if unreal.EditorAssetLibrary.does_asset_exist(MAP):
+    les.load_level(MAP)
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label().startswith("Auswahl_"):
+            eas.destroy_actor(a)
+else:
+    les.new_level(MAP)
+boden = eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Plane"), unreal.Vector(0, (len(LISTE) - 1) * ABSTAND / 2, 0))
+boden.set_actor_scale3d(unreal.Vector(30, len(LISTE) * ABSTAND / 100 + 20, 1))
+boden.set_actor_label("Auswahl_Boden")
+eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 800), unreal.Rotator(roll=0, pitch=-45, yaw=30)).set_actor_label("Auswahl_Licht")
+eas.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 600)).set_actor_label("Auswahl_Himmel")
+n = 0
+for i, (kurz, pfad) in enumerate(LISTE):
+    anim = unreal.load_asset(pfad)
+    mesh = mesh_for(anim) if anim else None
+    y = i * ABSTAND
+    if not mesh:
+        print(TAG, "ohne Modell", kurz)
+        continue
+    act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180.0 - blick_gier(anim)))
+    act.set_actor_label(f"Auswahl_{kurz}")
+    c = act.skeletal_mesh_component
+    c.set_editor_property("skeletal_mesh_asset", mesh)
+    c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+    c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
+    name = pfad.split("/")[-1].replace("_Seq", "")
+    schild(kurz, unreal.Vector(0, y, 230), 36.0, unreal.Color(r=40, g=110, b=255, a=255)).set_actor_label(f"Auswahl_{kurz}_Nr")
+    schild(name, unreal.Vector(0, y, 205), 11.0).set_actor_label(f"Auswahl_{kurz}_Name")
+    n += 1
+unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(
+    unreal.Vector(-900, (len(LISTE) - 1) * ABSTAND / 2, 160), unreal.Rotator(roll=0, pitch=-5, yaw=0))
+unreal.EditorLoadingAndSavingUtils.save_current_level()
+print(TAG, MAP, n, "Figuren")

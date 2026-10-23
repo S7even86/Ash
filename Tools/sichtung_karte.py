@@ -236,7 +236,7 @@ def schwert_pose(pfad):
                      ("Start/Stopp", r"Brake")):
         if has(rx):
             return pose
-    angriff = has(r"Attack|(?<!Walk_)Combo|Slash|Swing|Strike|Stab|Thrust|Cut|Chop|Kick|Bash|Hack|Lunge|_A[0-9]|Light|Heavy|Power|Charge|Smash")
+    angriff = has(r"Attack|(?<!Walk_)Combo|Regular|Slash|Swing|Strike|Stab|Thrust|Cut|Chop|Kick|Bash|Hack|Lunge|_A[0-9]|Light|Heavy|Power|Charge|Smash")
     if angriff:
         if has(r"Run|Sprint|Jump|Air|Dash|Leap|Up_"):
             return "Lauf-/Sprung-/Luftangriffe"
@@ -260,7 +260,7 @@ def schwert_pose(pfad):
         return "Gehen in Kampfhaltung" if kampf else "Gehen"
     if has(r"Run|Jog|Strafe|Locomotion|Move"):
         return "Laufen in Kampfhaltung" if kampf else "Laufen"
-    if has(r"Idle|Stand|Breath|Wait|Rest|Pose"):
+    if has(r"Idle|Stand(?!ard)|Breath|Wait|Rest|Pose"):   # 23.10.: Quaternius „StandardSword_Regular_*“ sind Hiebe
         return "Stehen"
     return "Sonstiges"
 

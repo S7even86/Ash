@@ -863,6 +863,11 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   Klettern, 21 Treffer/Niederschlag/Aufstehen, 22 Tod, 23 Blickrichtung, 24 Gesten/Benutzen. Doppelte fehlen (9CG nur UE5-Skelett ohne
   Root-Motion-Kopien, Kubold nur In-Place). Neu bauen: `ue_remote.py "G:/Game/Tools/sichtung_karte.py schwert" --project AshLager`
   (ändert die W-Nummern), nur zählen: `… schwert probe`. Index: `AshLager/Saved/sichtung_schwert.json`.
+  Achtung: Auf der Karte vom 23.10. stehen Quaternius W870–874 (`StandardSword_Regular_*`) noch unter Stehen, es sind Hiebe;
+  das Werkzeug sortiert sie inzwischen richtig, ein Neubau verschiebt aber die W-Nummern im Quaternius-Feld.
+- **Auswahl-Karte Stehen mit Schwert** `L_Sichtung_Schwert_Stehen` (23.10.): die 17 Kandidaten der Seite „Stehen mit Schwert“
+  nebeneinander, alle zur Kamera gedreht, Nummer blau darüber. Bauen mit `Tools/lager_auswahl_karte.py <liste.json> <Kartenname>`
+  (JSON-Liste [[Kürzel, Animations-Pfad], …]); Bilder dazu mit `Tools/lager_pose_bilder.py <liste.json> <Ordner>`.
 
 
 ## 40. Bewegung: wo stelle ich was ein? (eigene Bewegung, 12.10.)
