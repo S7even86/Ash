@@ -1,7 +1,8 @@
 """Auswahl-Karte im Lager (S7even 23.10.: „kannst du sie nebeneinander auf die map stellen?“): ausgewählte Animationen in EINER Reihe,
 alle gleich ausgerichtet (Blick zur Kamera, Ausrichtung am linken Fuß wie lager_pose_bilder.py), in Schleife, je Figur ein Schild mit
 Kürzel und Name. Neue Karte per new_level (nie Karte kopieren und gleich öffnen – Absturz 22.10.). Im Editor Alt+S zum Abspielen.
-Eingabe: JSON-Liste [[Kürzel, Animations-Pfad], …] (wie lager_pose_bilder.py).
+Eingabe: JSON-Liste [[Kürzel, Animations-Pfad], …] (wie lager_pose_bilder.py); optional [Kürzel, Pfad, Reihe] – dann je Reihe eine eigene
+Zeile mit Reihen-Schild, Reihen hintereinander (S7even 24.10.: BCD-Bewegungs-Sätze je Paket vergleichen).
 Aufruf: ue_remote.py "G:/Game/Tools/lager_auswahl_karte.py <liste.json> <Kartenname>" --project AshLager   (kein Play)"""
 import json
 import sys
@@ -66,30 +67,43 @@ if unreal.EditorAssetLibrary.does_asset_exist(MAP):
             eas.destroy_actor(a)
 else:
     les.new_level(MAP)
-boden = eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Plane"), unreal.Vector(0, (len(LISTE) - 1) * ABSTAND / 2, 0))
-boden.set_actor_scale3d(unreal.Vector(30, len(LISTE) * ABSTAND / 100 + 20, 1))
+REIHEN = list(dict.fromkeys(e[2] if len(e) > 2 else "" for e in LISTE))
+REIHE_ABSTAND = 450.0
+spalten = {}
+platz = []   # (x, y) je Eintrag
+for e in LISTE:
+    r = e[2] if len(e) > 2 else ""
+    platz.append((REIHEN.index(r) * REIHE_ABSTAND, spalten.get(r, 0) * ABSTAND))
+    spalten[r] = spalten.get(r, 0) + 1
+breite = max(spalten.values()) * ABSTAND
+boden = eas.spawn_actor_from_object(unreal.load_asset("/Engine/BasicShapes/Plane"), unreal.Vector((len(REIHEN) - 1) * REIHE_ABSTAND / 2, breite / 2, 0))
+boden.set_actor_scale3d(unreal.Vector(len(REIHEN) * REIHE_ABSTAND / 100 + 20, breite / 100 + 20, 1))
 boden.set_actor_label("Auswahl_Boden")
 eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 800), unreal.Rotator(roll=0, pitch=-45, yaw=30)).set_actor_label("Auswahl_Licht")
 eas.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 600)).set_actor_label("Auswahl_Himmel")
 n = 0
-for i, (kurz, pfad) in enumerate(LISTE):
+for r in REIHEN:
+    if r:
+        schild(r, unreal.Vector(REIHEN.index(r) * REIHE_ABSTAND, -330, 120), 40.0, unreal.Color(r=40, g=110, b=255, a=255)).set_actor_label(f"Auswahl_Reihe_{REIHEN.index(r)}")
+for i, e in enumerate(LISTE):
+    kurz, pfad = e[0], e[1]
     anim = unreal.load_asset(pfad)
     mesh = mesh_for(anim) if anim else None
-    y = i * ABSTAND
+    x, y = platz[i]
     if not mesh:
         print(TAG, "ohne Modell", kurz)
         continue
-    act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180.0 - blick_gier(anim)))
+    act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(x, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180.0 - blick_gier(anim)))
     act.set_actor_label(f"Auswahl_{kurz}")
     c = act.skeletal_mesh_component
     c.set_editor_property("skeletal_mesh_asset", mesh)
     c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
     c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
     name = pfad.split("/")[-1].replace("_Seq", "")
-    schild(kurz, unreal.Vector(0, y, 230), 36.0, unreal.Color(r=40, g=110, b=255, a=255)).set_actor_label(f"Auswahl_{kurz}_Nr")
-    schild(name, unreal.Vector(0, y, 205), 11.0).set_actor_label(f"Auswahl_{kurz}_Name")
+    schild(kurz, unreal.Vector(x, y, 230), 36.0, unreal.Color(r=40, g=110, b=255, a=255)).set_actor_label(f"Auswahl_{kurz}_Nr")
+    schild(name, unreal.Vector(x, y, 205), 11.0).set_actor_label(f"Auswahl_{kurz}_Name")
     n += 1
 unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(
-    unreal.Vector(-900, (len(LISTE) - 1) * ABSTAND / 2, 160), unreal.Rotator(roll=0, pitch=-5, yaw=0))
+    unreal.Vector(-900 - 150 * (len(REIHEN) - 1), breite / 2, 160 + 110 * (len(REIHEN) - 1)), unreal.Rotator(roll=0, pitch=-5 - 4 * (len(REIHEN) - 1), yaw=0))
 unreal.EditorLoadingAndSavingUtils.save_current_level()
 print(TAG, MAP, n, "Figuren")
