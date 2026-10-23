@@ -1414,8 +1414,9 @@ if (STEPS.includes("schwert2")) {
   (Variables|Default|SetHaltungBis (select (or (> ${V("Schlag")} 0) ${V("Blockt")}) (+ ${NOW} (Variables|Ash|Kampf|GetHaltungDauer)) ${V("HaltungBis")}))
   ; Sprinten beendet die Kampfhaltung (zum Weglaufen); sonst wäre die Figur im Sprint zur Kamera gedreht. Kampfhaltung nur mit der Faust.
   (Variables|Default|SetHaltung (and ${V("Haltung")} (not (or (or (not faust) (Class|BPCharacterPlayer|GetShouldSprint :self ${FIG})) (> ${NOW} ${V("HaltungBis")})))))
-  ; Bogen-Kapitel 17.10.: Bogen-Schläge (11..15) laufen mit Bogen in der Hand; Schwert Teil 2: Schwert-Block/-Kombo ebenso – nicht beenden
-  (if (and (not (or faust schwert)) (or (and (> ${V("Schlag")} 0) (< ${V("Schlag")} 11)) ${V("Blockt")}))
+  ; Bogen-Kapitel 17.10.: Bogen-Schläge (11..15) laufen mit Bogen in der Hand; Schwert Teil 2: Schwert-Block/-Kombo ebenso – nicht beenden.
+  ; Ein Faustschlag (1..10) endet mit jeder Waffe, auch dem Schwert (faust_haltung_bew 23.10.: L1 lief nach dem Ziehen weiter)
+  (if (or (and (not faust) (and (> ${V("Schlag")} 0) (< ${V("Schlag")} 11))) (and (not (or faust schwert)) ${V("Blockt")}))
     (CallFunction|WaffeGezogen)))`);
   await writeFn(K, "ArmSpielen", [["Neu", "int"]], `(fn ArmSpielen (Neu)
   ; jeder Rechner: 1 Block / 2 Haltung; mit Schwert der Block im Kanal UpperBody (9CG Block_Loop), sonst Kanal KampfArme

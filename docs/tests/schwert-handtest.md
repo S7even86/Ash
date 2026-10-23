@@ -26,14 +26,17 @@ Kampfecke mit Übungspuppe `Kampf_Puppe_A` und Banditen `Kampf_Bandit_A`. Ein Sc
 
 | Nr. | So geht's | Erwartet | Urteil |
 |---|---|---|---|
-| 10 | Schwert ziehen (Schnellleiste) und wieder wegstecken, im Stand. | Rechte Hand greift quer an die linke Hüfte, Schwert kommt aus der Halterung; beim Wegstecken zurück. Achtung: am Ende kurz die Schild-Haltung des linken Arms (ESS-Clip)? | |
+| 10 | Schwert ziehen (Schnellleiste) und wieder wegstecken, im Stand. | Rechte Hand greift quer an die linke Hüfte (Griff vorn am Bauch), Schwert kommt aus der Scheide; beim Wegstecken zurück (9CG, seit 23.10. mittags). | |
 | 11 | Im Gehen und Laufen ziehen/wegstecken. | Wie bisher (Oberkörper), Beine laufen weiter. | |
-| 12 | Linksklick einmal, dann mehrmals schnell. | Ein schneller Hieb; mehrere Klicks = Kombo aus 4 Hieben (9CG Kombo 05), dann von vorn. Wirkt wuchtig, nicht träge? | |
-| 13 | Rechtsklick (aus dem Stand und mitten in der Kombo). | Schwerer Schlag mit Ausholen, Puppe nimmt etwa doppelten Schaden; Rechtsklick blockt nicht mehr. | |
+| 12 | Linksklick einmal, dann mehrmals schnell. | Ein schneller Hieb; mehrere Klicks = Kombo aus 4 Hieben (9CG Kombo Wave 05, ohne Sprünge), dann von vorn. Wirkt wuchtig, nicht träge? | |
+| 13 | Rechtsklick (aus dem Stand und mitten in der Kombo). | Schwerer Schlag mit Ausholen über den Kopf (kein Sprung), Puppe nimmt etwa doppelten Schaden; Rechtsklick blockt nicht mehr. | |
 | 14 | Laufen (Sprint) + Linksklick. | Lauf-Angriff, trägt höchstens etwa 3 m nach vorn. | |
-| 15 | Strg halten, Banditen zuschlagen lassen. | Schwert-Deckung (9CG-Block) auf dem Oberkörper; Treffer werden abgefangen, Ausdauer sinkt; bei leerer Ausdauer Block-Bruch. | |
+| 15 | Strg halten, Banditen zuschlagen lassen. | Schwert-Deckung (9CG-Block: Griff vor der Brust, Klinge hängt schräg nach unten – so im Paket) auf dem Oberkörper; Treffer werden abgefangen, Ausdauer sinkt; bei leerer Ausdauer Block-Bruch. | |
 | 16 | Strg kurz vor dem Treffer drücken (Parade), dann Linksklick. | Angreifer taumelt, danach Konter-Hieb (Faktor 1,5) – auch wenn Strg noch gehalten wird. | |
 | 17 | Geduckt hinter ahnungslosen Banditen + Linksklick; wehrlosen Banditen von vorn. | Schleich-Angriff bzw. Hinrichtung wie bisher (bisherige Clips, gepaart mit der Gegner-Animation). | |
 | 18 | Wie weit tragen die Hiebe? Mehrere Kombos hintereinander. | Höchstens etwa 1 m je Hieb, Figur rutscht nicht aus der Kapsel. | |
 | 19 | Mit Faust und Bogen kurz gegenprüfen (Faust-Kombo, Faust-Block, Bogen-Nahkampf F). | Alles wie vorher. | |
-| 20 | (23.10. früh von Claude erledigt: schwert_rechts_bew, schwert_kampf_bew, faust_block_bew, faust_kombo_bew PASSED) Play-Prüfungen (Bildschirm an): `Tools/run_check.sh "Tools/check_gasp_bewegung.py schwert_rechts_bew" ASH-GASPBEW` und `schwert_kampf_bew`, dazu `faust_kombo_bew`, `faust_block_bew`. | PASSED. | |
+| 20 | (23.10. früh von Claude erledigt: schwert_rechts_bew, schwert_kampf_bew, faust_block_bew, faust_kombo_bew PASSED; mittags nach der Überarbeitung erneut schwert_rechts_bew, schwert_kampf_bew, faust_haltung_bew, schwert_lauf_bew PASSED) Play-Prüfungen (Bildschirm an): `Tools/run_check.sh "Tools/check_gasp_bewegung.py schwert_rechts_bew" ASH-GASPBEW` und `schwert_kampf_bew`, dazu `faust_kombo_bew`, `faust_block_bew`. | PASSED. | |
+| 21 | Schwert gezogen: stehen, gehen (Gehen-Taste), joggen, sprinten – je vorwärts. | Ganzer Körper in 9CG-Kampfhaltung (leicht geduckt, Schwert in der rechten Hand), Füße rutschen nicht, Übergänge weich (0,2 s). Kein Wechsel in die alte Einhand-Haltung. | |
+| 22 | Schwert gezogen, Strg halten und seitwärts/rückwärts/schräg laufen (A, D, S). | Echte Seitschritte und Rückwärts-Schritte aus 9CG, Hüfte verdreht nicht; Block-Deckung oben bleibt. Tempo im Block (läuft wie ohne Block) passend oder zu schnell? | |
+| 23 | Schwert gezogen ducken, springen, schwimmen; Schwert wegstecken und laufen. | Geduckt das bisherige Schleichen, Sprung/Wasser wie bisher; weggesteckt wieder die normale Bewegung. Fehlt beim Anlaufen/Anhalten ein Schritt (9CG Start/Stopp noch nicht eingebaut)? | |
