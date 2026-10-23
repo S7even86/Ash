@@ -1466,6 +1466,8 @@ if (STEPS.includes("schwert4")) {
   ; Schwert (Bildserie 23.10.): Montagen derselben Gruppe verdrängen sich (Schlag-Zeilen mit StopAllMontages beenden die Haltung) ->
   ; Haltung aus während des Schlags, aber schon 0,25 s vor seinem Ende wieder an (überblendet das Schlag-Ende, sonst blitzte die
   ; Einhand-Haltung mit falsch liegender Klinge auf); ist sie unterwegs verloren gegangen, neu starten. Faust unverändert.
+  ; Teil 3 (schwert5): aufgeladener schwerer Hieb hält an – jeder Rechner setzt das Montage-Tempo selbst
+  (CallFunction|LadeOptik)
   (bind s ${V("Schlag")})
   (bind endet (and (> s 0) (>= ${V("SchlagZeit")} (- ${W("WeiterBis", "s")} 0.25))))
   (bind will (select schwert
@@ -1507,4 +1509,87 @@ if (STEPS.includes("schwert4")) {
       (CallFunction|ArmWechsel2 :Neu Neu))))`);
   await compile(K, false);
   console.log("ASH-KAMPF schwert4: Schwert-Oberkörper-Haltung (Kanal Shooting) in ArmOptik/ArmSpielen/ArmWechsel");
+}
+
+// ---- Schwert Teil 3 (23.10. abends, Plan docs/superpowers/plans/2026-10-23-schwert-bcd.md, S7even: „Rechtsklick schwere Kombo, gedrückt
+// halten aufladen“): schwere Kombo WH -> WH2 -> WH3 (23 -> 26 -> 27); Rechtsklick drücken = Schwer (merkt SchwerGehalten), Loslassen =
+// SchwerLos (fix_mallet_toggle.mjs). LadeTick (Server, aus HaltungTick vor dem SchlagZeit-Schritt): erreicht ein schwerer Hieb seinen
+// LadePunkt (schwert_kampf.py werte, kurz vor dem Schwung-Moment) und die Taste ist noch gedrückt, steht SchlagZeit still (höchstens
+// LadeMax s) und der Schaden steigt bis Faktor × (1 + LadeBonus). LadePause ist repliziert; LadeOptik (jeder Rechner, aus ArmOptik)
+// setzt beim Wechsel das Tempo der laufenden Montage auf 0 bzw. 1. Danach: schwert4 --only ArmOptik, fix_mallet_toggle.mjs,
+// schwert_kampf.py werte.
+if (STEPS.includes("schwert5")) {
+  await ensureVars(K, [["SchwerGehalten", "bool"], ["LadeZeit", "float"], ["LadePause", "bool", { rep: "Replicated" }], ["LadeAlt", "bool"],
+    ["LadePunkt", "float", liste], ["LadeMax", "float", werte], ["LadeBonus", "float", werte]]);
+  await compile(K, false);
+  await writeFn(K, "NaechsteRolle", [["Schwer", "bool"], ["Rolle", "int", "out"]], `(fn NaechsteRolle (Schwer)
+  ; frei: Schwer H0, im Sprint Lauf, sonst L1; L1/Lauf -> L2/H1; L2 -> L3/H2; L3 -> L4/H3; danach von vorn; offenes Konter-Fenster -> Konter
+  (bind s ${V("Schlag")})
+  (bind konter (and (not Schwer) (< ${NOW} ${V("KonterBis")})))
+  (bind sprint (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ${FIG})) (Variables|Ash|Kampf|GetSprintTempo)) (not ${NACH_AUSWEICHEN})))
+  ; Bogen in der Hand: Nahkampf-Kette B1..B5 (11..15); Schwer = Schuss-Kombo S1..S3 (16..18) – jede Art kettet nur in sich
+  (bind bogen (>= (Class|ACAshBogen|GetZustand :self (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ${FIG} :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C"))) 1))
+  ; Schwert (Haltung SWORD): W1..W4 (19..22) kettet, schwere Kombo WH -> WH2 -> WH3 (23 -> 26 -> 27, Teil 3), frei im Sprint WLauf
+  ; (24, danach W2), Konter-Fenster WKonter (25)
+  (bind schwert (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1)))
+  (return (select bogen
+    (select Schwer (select (and (>= s 16) (< s 18)) (+ s 1) 16) (select (and (>= s 11) (< s 15)) (+ s 1) 11))
+    (select schwert
+      (select konter 25
+        (select Schwer (select (== s 23) 26 (select (== s 26) 27 23))
+          (select (and (>= s 19) (< s 22)) (+ s 1)
+            (select (== s 24) 20
+              (select (and (== s 0) sprint) 24 19)))))
+    (select konter 10
+    (select (== s 0) (select Schwer 5 (select sprint 9 1))
+      (select (or (== s 1) (== s 9)) (select Schwer 6 2)
+        (select (== s 2) (select Schwer 7 3)
+          (select (== s 3) (select Schwer 8 4)
+            (select Schwer 5 1))))))))))`);
+  await writeFn(K, "Schwer", [], `(fn Schwer ()
+  ; Server: Rechtsklick gedrückt – gehalten merken (Aufladen), Ladezeit von vorn
+  (Variables|Default|SetSchwerGehalten true)
+  (Variables|Default|SetLadeZeit 0.0)
+  (CallFunction|Eingabe :Schwer true))`);
+  await writeFn(K, "SchwerLos", [], `(fn SchwerLos ()
+  ; Server: Rechtsklick losgelassen – ein angehaltener schwerer Hieb läuft weiter (LadeTick)
+  (Variables|Default|SetSchwerGehalten false))`);
+  await writeFn(K, "LadeTick", [], `(fn LadeTick ()
+  ; Server, jedes Bild vor dem SchlagZeit-Schritt (HaltungTick): schwerer Hieb am LadePunkt + Taste gehalten + Ladezeit übrig -> anhalten
+  (bind s ${V("Schlag")})
+  (bind dt (Utilities|Time|GetWorldDeltaSeconds))
+  (bind lp (select (and (>= s 19) (< s (Utilities|Array|Length (Variables|Ash|Kampf|GetLadePunkt)))) ${W("LadePunkt", "s")} 0.0))
+  (bind halten (and (and (Variables|Default|GetSchwerGehalten) (> lp 0.0)) (and (>= ${V("SchlagZeit")} lp) (< ${V("LadeZeit")} (Variables|Ash|Kampf|GetLadeMax)))))
+  (Variables|Default|SetLadePause halten)
+  (if halten
+    (Variables|Default|SetLadeZeit (+ ${V("LadeZeit")} dt))
+    (Variables|Default|SetSchlagZeit (- ${V("SchlagZeit")} dt))
+    (Variables|Default|SetAshSchadenFaktor (* ${W("Faktor", "s")} (+ 1.0 (* (Variables|Ash|Kampf|GetLadeBonus) (/ ${V("LadeZeit")} (Variables|Ash|Kampf|GetLadeMax))))))))`);
+  await writeFn(K, "LadeOptik", [], `(fn LadeOptik ()
+  ; jeder Rechner: beim Wechsel von LadePause die laufende Montage (der schwere Hieb) anhalten bzw. fortsetzen.
+  ; 23.10. abends (schwert_laden2_bew): Tempo 0 statt Pause ließ die Montage nach langem Halten kurz nach dem Loslassen verschwinden
+  (bind p (Variables|Default|GetLadePause))
+  (if (!= p (Variables|Default|GetLadeAlt))
+    (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+    (if p
+      (Animation|Montage|MontagePause :self ai :Montage (Animation|Montage|GetCurrentActiveMontage :self ai))
+      (else
+        (Animation|Montage|MontageResume :self ai :Montage (Animation|Montage|GetCurrentActiveMontage :self ai))))
+    (Variables|Default|SetLadeAlt p)))`);
+  await writeFn(K, "HaltungTick", [], `(fn HaltungTick ()
+  ; Server: im Kampf (Schlag/Block) bleibt die Haltung HaltungDauer s über das Ende hinaus; Waffe in der Hand beendet sie
+  ; Teil 3: zuerst das Aufladen (hält SchlagZeit an, bevor KampfTick sie weiterzählt)
+  (CallFunction|LadeTick)
+  (bind st (Class|BPCharacterPlayer|GetStance :self ${FIG}))
+  (bind faust (Utilities|Enum|Equal(Enum) st (Utilities|Enum|BytetoEnumE_Stance 0)))
+  (bind schwert (Utilities|Enum|Equal(Enum) st (Utilities|Enum|BytetoEnumE_Stance 1)))
+  (Variables|Default|SetHaltungBis (select (or (> ${V("Schlag")} 0) ${V("Blockt")}) (+ ${NOW} (Variables|Ash|Kampf|GetHaltungDauer)) ${V("HaltungBis")}))
+  ; Sprinten beendet die Kampfhaltung (zum Weglaufen); sonst wäre die Figur im Sprint zur Kamera gedreht. Kampfhaltung nur mit der Faust.
+  (Variables|Default|SetHaltung (and ${V("Haltung")} (not (or (or (not faust) (Class|BPCharacterPlayer|GetShouldSprint :self ${FIG})) (> ${NOW} ${V("HaltungBis")})))))
+  ; Bogen-Kapitel 17.10.: Bogen-Schläge (11..15) laufen mit Bogen in der Hand; Schwert Teil 2: Schwert-Block/-Kombo ebenso – nicht beenden.
+  ; Ein Faustschlag (1..10) endet mit jeder Waffe, auch dem Schwert (faust_haltung_bew 23.10.: L1 lief nach dem Ziehen weiter)
+  (if (or (and (not faust) (and (> ${V("Schlag")} 0) (< ${V("Schlag")} 11))) (and (not (or faust schwert)) ${V("Blockt")}))
+    (CallFunction|WaffeGezogen)))`);
+  await compile(K, false);
+  console.log("ASH-KAMPF schwert5: schwere Schwert-Kombo 23/26/27, Schwer/SchwerLos, LadeTick, LadeOptik, HaltungTick");
 }

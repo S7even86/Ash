@@ -68,13 +68,15 @@ await writeFn("TryHotbarSlotSubInteraction_Server", `(fn TryHotbarSlotSubInterac
               (if (not (Variables|Default|GetLocalIsRelease))
                 (CallFunction|TryOpenMalletMenu(Client)))
               (else
-                ; Schwert Teil 2 (23.10.): mit Schwert (Haltung SWORD) Rechtsklick drücken = schwerer Schlag (AshKampf.Schwer), Loslassen nichts;
-                ; Block mit Schwert jetzt Strg wie beim Faustkampf. Alle anderen Gegenstände wie ESRPG.
+                ; Schwert Teil 2 (23.10.): mit Schwert (Haltung SWORD) Rechtsklick drücken = schwerer Schlag (AshKampf.Schwer);
+                ; Teil 3 (23.10. abends): Loslassen = AshKampf.SchwerLos (Aufladen endet). Block mit Schwert Strg. Andere Gegenstände wie ESRPG.
                 (bind kampfw (Utilities|Casting|CastToAC_AshKampf :Object (Actor|GetComponentbyClass :self (Variables|References|GetPlayerCharacter) :ComponentClass "/Game/Ash/Systems/Combat/AC_AshKampf.AC_AshKampf_C"))
                   (:then
                     (if (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self (Class|ACAshKampf|GetFigur :self kampfw)) (Utilities|Enum|BytetoEnumE_Stance 1))
                       (if (not (Variables|Default|GetLocalIsRelease))
-                        (Class|ACAshKampf|Schwer :self kampfw))
+                        (Class|ACAshKampf|Schwer :self kampfw)
+                        (else
+                          (Class|ACAshKampf|SchwerLos :self kampfw)))
                       (else
                         (Interfaces|BPIPlayerCharacter|Interactions|ItemSubInteractionBPI(Message) (Variables|References|GetPlayerCharacter) (Variables|Default|GetLocalIsRelease) (Variables|Default|GetLocalItem)))))
                   (:CastFailed

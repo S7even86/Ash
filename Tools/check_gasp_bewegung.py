@@ -1261,7 +1261,8 @@ def k_bt():
 
 K_ROLLEN = ["None", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter",   # AC_AshKampf.Schlag 0..10
             "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3",   # 11..18 Bogen
-            "W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter"]   # 19..25 Schwert (Schwert Teil 2, 23.10.)
+            "W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter",   # 19..25 Schwert (Schwert Teil 2, 23.10.)
+            "WH2", "WH3"]   # 26..27 schwere Schwert-Kombo (Teil 3, 23.10. abends)
 
 
 def k_schlag():
@@ -1516,6 +1517,42 @@ def k_schwert_blockt_soll(soll):
     return fn
 
 
+# ---- Schwert Teil 3 (23.10. abends): Rechtsklick halten = Aufladen (schwerer Hieb hält am LadePunkt, Montage-Tempo 0, Faktor steigt),
+# Loslassen = weiter; dreimal Rechtsklick = schwere Kombo WH -> WH2 -> WH3
+def s_laden(label, pause_soll, faktor_min=None):
+    def fn():
+        bt = k_bt()
+        ai = pawn().get_editor_property("mesh").get_anim_instance()
+        m = ai.get_current_active_montage()
+        rate = ai.montage_get_play_rate(m) if m else -1.0
+        w = {k: bt.get_editor_property(k) for k in ("LadePause", "LadeZeit", "SchlagZeit", "AshSchadenFaktor", "SchwerGehalten")}
+        print(f"{TAG} Laden {label}: Schlag {k_schlag()}, " + ", ".join(f"{k} {round(v, 2) if isinstance(v, float) else v}" for k, v in w.items()) + f", Montage-Tempo {rate:.2f}, spielt {bool(m) and ai.montage_is_playing(m)}, Montage {m.get_name() if m else None}, irgendeine {ai.is_any_montage_playing()}, UpperBody {ai.is_slot_active('UpperBody')}, DefaultSlot {ai.is_slot_active('DefaultSlot')}, StateSlot {ai.is_slot_active('StateSlot')}, Shooting {ai.is_slot_active('Shooting')}, "
+              f"Stelle {ai.montage_get_position(m) if m else -1:.2f}, Slots {[str(s.get_editor_property('slot_name')) for s in m.get_editor_property('slot_anim_tracks')] if m else None}")
+        if pause_soll is None:
+            return
+        if w["LadePause"] != pause_soll:
+            err(f"Laden {label}: LadePause {w['LadePause']} statt {pause_soll}")
+        spielt = bool(m) and ai.montage_is_playing(m)
+        if pause_soll and spielt:
+            err(f"Laden {label}: Montage läuft weiter")
+        if not pause_soll and m and not spielt:
+            err(f"Laden {label}: Montage steht noch")
+        if faktor_min is not None and w["AshSchadenFaktor"] < faktor_min:
+            err(f"Laden {label}: Schadens-Faktor {w['AshSchadenFaktor']:.2f} < {faktor_min}")
+    return fn
+
+
+if PART == "schwert_laden2_bew":   # Diagnose 23.10.: kurz halten, Montage nach dem Loslassen engmaschig verfolgen
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword")), (9.6, k_ruf("Schwer")), (10.4, k_ruf("SchwerLos"))] +             [(10.3 + 0.1 * i, s_laden(f"t+{0.1 * i:.1f}", None)) for i in range(12)] + [(11.6, None)]
+    STEPS.sort(key=lambda x: x[0])
+if PART == "schwert_laden_bew":
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword")),
+             (9.6, k_ruf("Schwer")), (10.6, k_schlag_soll("Rechtsklick gehalten", "WH")), (10.62, s_laden("gehalten 1 s", True, 2.1)),
+             (11.3, s_laden("gehalten 1,7 s", True, 2.6)), (11.5, k_ruf("SchwerLos")), (11.53, s_laden("gleich nach Loslassen", None)), (11.6, s_laden("0,1 s nach Loslassen", False)), (11.7, s_laden("losgelassen", False, 2.6)),
+             (13.5, k_ruf("Schwer")), (13.52, k_ruf("SchwerLos")), (13.6, k_schlag_soll("Kombo 1", "WH")),
+             (14.0, k_ruf("Schwer")), (14.02, k_ruf("SchwerLos")), (14.7, k_schlag_soll("Kombo 2", "WH2")),
+             (15.0, k_ruf("Schwer")), (15.02, k_ruf("SchwerLos")), (16.0, k_schlag_soll("Kombo 3", "WH3")), (16.2, None)]
+    STEPS.sort(key=lambda x: x[0])
 if PART == "schwert_rechts_bew":   # Schwert Teil 2 (23.10.): Rechtsklick mit Schwert = schwerer Schlag WH (Faktor 2), Loslassen blockt nicht
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, k_rechts_schwert(False)), (8.1, k_schlag_soll("Schwert Rechtsklick", "WH", 2.0)),
              (8.2, k_rechts_schwert(True)), (8.4, k_kein_esrpg_block()), (11.0, None)]

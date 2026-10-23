@@ -2149,22 +2149,24 @@ Das Schwert kämpft seit 23.10. über denselben Baustein wie die Faust (`AC_AshK
 Pack (`/Game/Vendor/SwordAnimations9CG`), umgerechnet nach `Characters/Animations/Kampf/Schwert` (`A_Ash_Sword_*`).
 Skript für alles hier: `Tools/schwert_kampf.py` (Teile `umrechnen`, `zeilen`, `marken`, `schwung`, `werte`, `ziehen`, `pruefen`).
 
-**Tasten mit Schwert in der Hand:** Linksklick leichte Kombo, Rechtsklick schwerer Schlag, Strg halten Block (Parade = kurz vor dem
+**Tasten mit Schwert in der Hand (seit 23.10. abends, Teil 3 – Clips aus BCD CoolSword V3):** Linksklick leichte Kombo, Rechtsklick schwere Kombo (dreimal = WH → WH2 → WH3), **Rechtsklick halten = aufladen** (der Hieb hält am Scheitel des Ausholens, höchstens 1,5 s, Schaden bis doppelt), Strg halten Block (Parade = kurz vor dem Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angriff. Hinrichtung/Schleich wie bisher (ESRPG-Weg).
 Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angriff. Hinrichtung/Schleich wie bisher (ESRPG-Weg).
 
 ### 50.1 Welche Animation ist welcher Schlag?
 | Rolle (Index in `AC_AshKampf`) | Zeile in `DT_AshAnimations_Player` | Animation |
 |---|---|---|
-| W1–W4 (19–22) leichte Kombo | `Faust_W1` … `Faust_W4` (+ `_Oben` im Laufen, Kanal UpperBody) | `A_Ash_Sword_Combo_Attack_Wave_05_01` … `_04` (seit 23.10. mittags: ruhigste 9CG-Kombo ohne Sprünge) |
-| WH (23) schwerer Schlag | `Faust_WH` | `A_Ash_Sword_Combo_Attack_03_03` (Ausholen über Kopf; `Power_Attack_End` sprang 3 m hoch) |
-| WLauf (24) Lauf-Angriff | `Faust_WLauf` | `A_Ash_Sword_Run_Attack_01` |
-| WKonter (25) Konter nach Parade | `Faust_WKonter` (+ `_Oben`) | `A_Ash_Sword_Parry_Counter_Attack_R` |
+| W1–W4 (19–22) leichte Kombo | `Faust_W1` … `Faust_W4` (+ `_Oben` im Laufen, Kanal UpperBody) | `A_Ash_Sword_Anim_CS3_Combo_C01`, `_C02`, `_A02`, `_C03` (BCD, bodennah, je unter 80 cm) |
+| WH, WH2, WH3 (23, 26, 27) schwere Kombo | `Faust_WH`, `Faust_WH2`, `Faust_WH3` | `A_Ash_Sword_Anim_CS3_Combo_B01`, `_B02`, `_B03` (BCD, Überkopf) |
+| WLauf (24) Lauf-Angriff | `Faust_WLauf` | `A_Ash_Sword_Anim_CS3_Combo_D01` |
+| WKonter (25) Konter nach Parade | `Faust_WKonter` (+ `_Oben`) | `A_Ash_Sword_Anim_CS3_Combo_A03` |
 | Block-Treffer | `Faust_WBlockTreffer` (über `BlockHitReactionAnims[SWORD]` der Figur) | `A_Ash_Sword_Block_Hit` |
-| Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` / `A_Ash_Sword_Idle_Combat` (9CG-Block ist eine hängende Deckung: Griff vor der Brust, Klinge schräg nach unten – so im Paket, nachgemessen) |
+| Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` (9CG, hängende Deckung) / `A_Ash_Sword_Anim_CS3_Idle` (BCD; Rolle `Stehen`) |
 | Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Idle_To_Idle_Combat` / `A_Ash_Sword_Idle_Combat_To_Idle` (9CG, Griff-Moment 0,55 / 0,49 s) |
 
 Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Quell-Namen tauschen (z. B. `Combo_Attack_03_01`), dann
 `umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `pruefen` laufen lassen.
+
+Quelle wechseln: Wörterbuch `A` in `Tools/schwert_kampf.py` (BCD-Namen `Anim_CS3_*` erkennt `ist_bcd`); danach `umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `griffbcd`, `bewegung`, `pruefen`. Griff in der Hand = BCD-Sockel `S_SwordV3_R` (Teil `griffbcd`, vorige Lagen `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`).
 
 ### 50.2 Stellknöpfe
 | Was | Wo | Wert |
@@ -2177,9 +2179,10 @@ Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Que
 | Treffer-Moment | Marke `TraceDamage` (Spur `AshKampf`) im Animationsfenster verschieben (§43.2) | schnellste Schwerthand |
 | Schwung-Ton | Marke `PlaySound` (Spur `AshTon`), Teil `schwung` | Swoosh 1–6, Lautstärke 0,8 |
 | Parade-Fenster | wie Faust: `BP_AshPlayerCharacter` → `ParryWindow` (§43.5) | 0,2 s |
+| Aufladen (Rechtsklick halten) | `LADE_MAX`, `LADE_BONUS` in `schwert_kampf.py` (dann `werte`) – landet in `AC_AshKampf.LadeMax`/`LadeBonus`, Haltepunkt je Rolle `LadePunkt[23/26/27]` = Scheitel des Ausholens | 1,5 s · Schaden × (1 + 1,0 × Anteil) |
 
 **Achtung:** `Tools/kampf_setup.py werte` schreibt die Felder von `AC_AshKampf` nur bis Rolle 18 – danach `schwert_kampf.py werte` wiederholen.
-Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3 schwert4` laufen lassen.
+Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3 schwert4 schwert5` laufen lassen, danach `fix_mallet_toggle.mjs` und `schwert_kampf.py werte`.
 **Kampfbewegung mit Schwert (seit 23.10. mittags):** Mit gezogenem Schwert kommt der ganze Körper beim Stehen, Gehen, Laufen, Seitwärts- und
 Rückwärtslaufen (auch im Block) aus `BS_Ash_Sword_Combat` (`Characters/Animations/Kampf/Schwert`, 9CG `Walk_Combat`/`Run_Combat` in 8 Richtungen,
 Stand `Idle_Combat`, Sprint vorwärts `Run_Fast_Combat`). Proben-Tempo: Gehen 206, Joggen 515, Sprint 721 – im Mischraum-Fenster die Punkte

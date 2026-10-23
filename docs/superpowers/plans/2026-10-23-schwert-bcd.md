@@ -26,12 +26,17 @@ Editor frei ist“. Rücksprung: Git-Tag `vor-schwert-bcd`.
 - **Griff:** Hand-Sockel `AshGrip_Sword_*` aus dem BCD-Sockel `S_SwordV3_R` (Lage des BCD-Schwerts in der Hand), Hüfte unverändert.
 
 ## Schritte (Fortschritt)
-- [ ] 1. Lager: `BCD_Anims` als ganzes Paket nach `/Game/Vendor/BCD_Anims` (ohne Fenster), Materialprüfung, robocopy nach Ash,
+- [x] 1. Lager: `BCD_Anims` als ganzes Paket nach `/Game/Vendor/BCD_Anims` (ohne Fenster), Materialprüfung, robocopy nach Ash,
       `check_vendor_migration`, Eintrag `vendor-migrationen.md`.
-- [ ] 2. `schwert_kampf.py`: Quelle BCD (Wörterbuch `A`, Quell-Modell/Umrechner je Paket), neue Rollen WH2/WH3, Teil `griffbcd`;
+- [x] 2. `schwert_kampf.py`: Quelle BCD (Wörterbuch `A`, Quell-Modell/Umrechner je Paket), neue Rollen WH2/WH3, Teil `griffbcd`;
       `umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `pruefen`.
-- [ ] 3. `add_kampf.mjs`: Schwert-Kette mit schwerer Kombo (23 → 26 → 27), Aufladen (`SchwerLos`, `LadeTick`, Halten in `KameraTick`);
+- [x] 3. `add_kampf.mjs`: Schwert-Kette mit schwerer Kombo (23 → 26 → 27), Aufladen (`SchwerLos`, `LadeTick`, Halten in `KameraTick`);
       `fix_mallet_toggle.mjs`: Loslassen mit Schwert → `SchwerLos`.
-- [ ] 4. Kampfbewegung: `schwert_kampf.py bewegung` auf BCD Walk/Run, Stehen = BCD Idle.
-- [ ] 5. Prüfungen: `pruefen`, `schwert_kampf_bew`, `schwert_rechts_bew` (+ Aufladen), `schwert_lauf_bew`, `faust_haltung_bew`, Bildserie.
-- [ ] 6. Anleitung §50, Handtest, STAND, Commit.
+- [x] 4. Kampfbewegung: `schwert_kampf.py bewegung` auf BCD Walk/Run, Stehen = BCD Idle.
+- [x] 5. Prüfungen: `pruefen`, `schwert_kampf_bew`, `schwert_rechts_bew` (+ Aufladen), `schwert_lauf_bew`, `faust_haltung_bew`, Bildserie.
+- [x] 6. Anleitung §50, Handtest, STAND, Commit.
+
+## Ergebnis (23.10. abends)
+- Alle Schritte erledigt. Lade-Punkt = Scheitel des Ausholens (höchste Schwerthand vor dem Schwung; erster Ansatz „0,12 s vor dem Schwung“ hielt mitten im Abwärtsschlag). Anhalten mit `MontagePause`/`MontageResume` – Tempo 0 ließ die Montage nach langem Halten kurz nach dem Loslassen verschwinden.
+- Prüfungen PASSED: `pruefen`, `schwert_kampf_bew`, `schwert_rechts_bew`, `schwert_lauf_bew`, `schwert_laden_bew` (neu), `faust_haltung_bew`, `faust_kombo_bew`, `faust_block_bew`; Bildserie `schwert_serie_bew`.
+- Offen: Handtest; Block/Parade/Ziehen weiter 9CG (BCD hat keine), Klinge dort mit BCD-Griff prüfen; Lade-Rückmeldung (Ton, Glühen) fehlt.
