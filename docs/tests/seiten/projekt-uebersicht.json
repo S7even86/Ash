@@ -1,0 +1,21 @@
+{
+  "datum": "2026-10-23",
+  "aktuell": "Kapitel 2 Schwert-Kampf läuft. Der erste Abgleich steht noch aus.",
+  "kapitel": [
+    {"nr": "1", "name": "Bogen", "stand": "fertig"},
+    {"nr": "2", "name": "Schwert-Kampf", "stand": "laeuft"},
+    {"nr": "3", "name": "Stein, Erz, Kadaver", "stand": "offen"},
+    {"nr": "4", "name": "Werkzeuge Teil 2", "stand": "offen"},
+    {"nr": "5", "name": "Ernte-Animationen", "stand": "offen"},
+    {"nr": "6", "name": "Bauen und Speichern", "stand": "offen"},
+    {"nr": "7", "name": "Ausdauer, müde", "stand": "offen"},
+    {"nr": "8", "name": "Schaden", "stand": "offen"},
+    {"nr": "9", "name": "Klettern", "stand": "offen"},
+    {"nr": "10", "name": "Figuren, Gegner-KI", "stand": "offen"}
+  ],
+  "entscheiden": [],
+  "handtests": [
+    {"name": "Offene Handtests (Sammelseite)", "url": "https://claude.ai/artifact/4EiJZbZf59Rm9aEpBHDqQY", "stand": "B1–B4 ohne Urteil, Rest später"}
+  ],
+  "geaendert": ["Seite neu angelegt."]
+}

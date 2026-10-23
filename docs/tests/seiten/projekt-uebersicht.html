@@ -1,0 +1,124 @@
+<title>Ash Projekt-Übersicht</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: Kopf mit Kapitel-Leiste, darunter drei Abschnitte untereinander */
+:root {
+  --bg: #eef1f5; --card: #ffffff; --fg: #1c2430; --muted: #5b6676; --line: #d3d9e2;
+  --accent: #2456a6; --accent-soft: #dfe8f7;
+  --ok: #1f7a4a; --ok-soft: #dcf1e5; --bad: #b3322b; --bad-soft: #f8e0de; --run: #8a6512; --run-soft: #f6ecd2;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --card: #1a2029; --fg: #e3e8ef; --muted: #98a3b3; --line: #2c3542; --accent: #7fa8ec; --accent-soft: #1f2d45;
+  --ok: #5fcf91; --ok-soft: #173326; --bad: #f08a83; --bad-soft: #3a1d1c; --run: #e2bb5e; --run-soft: #352a12; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --card: #1a2029; --fg: #e3e8ef; --muted: #98a3b3; --line: #2c3542; --accent: #7fa8ec; --accent-soft: #1f2d45;
+  --ok: #5fcf91; --ok-soft: #173326; --bad: #f08a83; --bad-soft: #3a1d1c; --run: #e2bb5e; --run-soft: #352a12; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px; display: grid; gap: 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 2.4rem; line-height: 1.05; } h2 { font-size: 1.5rem; }
+.eyebrow { font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+header, section { display: grid; gap: 10px; }
+.hint, .status, #aktuell { color: var(--muted); margin: 0; }
+.leiste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.leiste li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; border-left: 5px solid var(--line); min-width: 0; }
+.leiste li[data-s="fertig"] { border-left-color: var(--ok); } .leiste li[data-s="laeuft"] { border-left-color: var(--run); }
+.leiste b { font-family: var(--f-display); color: var(--accent); margin-right: 6px; }
+.leiste small { display: block; color: var(--muted); }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; border-left: 5px solid var(--line); }
+.item[data-u="streichen"] { border-left-color: var(--bad); } .item[data-u="bleibt"] { border-left-color: var(--ok); }
+.item p { margin: 0; overflow-wrap: anywhere; } .item .grund { color: var(--muted); font-size: .92rem; }
+.act { display: flex; flex-wrap: wrap; gap: 8px; }
+.act button { font: 600 .92rem var(--f-body); padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.act button.on[data-v="streichen"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.act button.on[data-v="bleibt"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.act textarea { flex: 1 1 240px; min-width: 0; min-height: 36px; resize: vertical; font: .92rem var(--f-body); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; } a { color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="datum">Ash · Projekt-Übersicht</div>
+    <h1>Projekt-Übersicht</h1>
+    <p id="aktuell">Daten werden geladen …</p>
+    <ol class="leiste" id="leiste"></ol>
+  </header>
+  <section>
+    <h2>Zu entscheiden</h2>
+    <p class="hint">„streichen“: Der nächste Lauf nimmt den Punkt aus STAND. „bleibt“: Er bleibt offen. Alles wird sofort gespeichert.</p>
+    <div id="entscheiden" style="display:grid;gap:10px"></div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+  <section><h2>Offene Handtests</h2><ul class="plain" id="handtests"></ul></section>
+  <section><h2>Seit der letzten Pflege</h2><ul class="plain" id="geaendert"></ul></section>
+</div>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = id => document.getElementById(id);
+const STAND_TEXT = { fertig: "fertig", laeuft: "läuft", offen: "offen" };
+const st = {}; const texte = {}; let db = null; const busy = {}; const timer = {};
+
+function zeige(d) {
+  $("datum").textContent = "Ash · Projekt-Übersicht · Lauf vom " + d.datum;
+  $("aktuell").textContent = d.aktuell || "";
+  $("leiste").innerHTML = (d.kapitel || []).map(k => `<li data-s="${esc(k.stand)}"><b>${esc(k.nr)}</b>${esc(k.name)}<small>${esc(STAND_TEXT[k.stand] || k.stand)}</small></li>`).join("");
+  const ent = d.entscheiden || [];
+  ent.forEach(p => texte[p.id] = p.text);
+  $("entscheiden").innerHTML = ent.length ? ent.map(p => `
+    <article class="item" id="p-${esc(p.id)}" data-u="">
+      <p>${esc(p.text)}</p><p class="grund">${esc(p.grund)}</p>
+      <div class="act">
+        ${["streichen", "bleibt"].map(v => `<button type="button" data-id="${esc(p.id)}" data-v="${v}" aria-pressed="false">${v}</button>`).join("")}
+        <textarea id="n-${esc(p.id)}" data-id="${esc(p.id)}" placeholder="Notiz" aria-label="Notiz"></textarea>
+      </div>
+    </article>`).join("") : `<p class="hint">Nichts zu entscheiden. Der nächste Lauf sammelt hier, was nur vermutlich überholt ist.</p>`;
+  $("handtests").innerHTML = (d.handtests || []).map(h => `<li>${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.name)}</a>` : esc(h.name)} – ${esc(h.stand)}</li>`).join("") || "<li>keine</li>";
+  $("geaendert").innerHTML = (d.geaendert || []).map(t => `<li>${esc(t)}</li>`).join("") || "<li>nichts</li>";
+}
+
+function male(id) {
+  const el = $("p-" + id); if (!el) return;
+  el.dataset.u = st[id]?.urteil || "";
+  el.querySelectorAll("button").forEach(b => { const on = b.dataset.v === st[id]?.urteil; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const ta = el.querySelector("textarea"); if (document.activeElement !== ta) ta.value = st[id]?.notiz || "";
+}
+
+async function speichere(id) {
+  if (!db) { $("status").textContent = "Speicher nicht erreichbar – Antwort nur in dieser Ansicht."; return; }
+  if (busy[id]) { busy[id] = "nochmal"; return; }
+  busy[id] = true;
+  try {
+    await db.doc("entscheidung/" + id).set({ urteil: st[id]?.urteil || "", notiz: st[id]?.notiz || "", text: texte[id] || "", zeit: new Date().toISOString() });
+    $("status").textContent = "Gespeichert.";
+  } catch (e) { $("status").textContent = "Nicht gespeichert (" + (e?.code || "Fehler") + "). Bitte noch einmal klicken."; }
+  const nochmal = busy[id] === "nochmal"; busy[id] = false; if (nochmal) speichere(id);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".act button"); if (!b) return;
+  const id = b.dataset.id;
+  st[id] = { ...(st[id] || {}), urteil: st[id]?.urteil === b.dataset.v ? "" : b.dataset.v };
+  male(id); speichere(id);
+});
+document.addEventListener("input", e => {
+  const id = e.target.dataset?.id; if (!id) return;
+  st[id] = { ...(st[id] || {}), notiz: e.target.value };
+  clearTimeout(timer[id]); timer[id] = setTimeout(() => speichere(id), 800);
+});
+
+(async () => {
+  try { zeige(await (await fetch("projekt-uebersicht.json", { cache: "no-store" })).json()); }
+  catch { $("aktuell").textContent = "Daten nicht gefunden. Der nächste Lauf veröffentlicht sie neu."; return; }
+  db = await window.claude?.use?.("db");
+  if (!db) { $("status").textContent = "Speicher in dieser Ansicht nicht verfügbar – Antworten werden nicht gesichert."; return; }
+  db.collection("entscheidung").onSnapshot(snap => {
+    snap.docs.forEach(d => { if (!busy[d.id]) { const v = d.data(); st[d.id] = { urteil: v.urteil, notiz: v.notiz }; male(d.id); } });
+  }, e => { $("status").textContent = "Verbindung zum Speicher verloren (" + e.code + "). Seite neu laden."; });
+})();
+</script>
