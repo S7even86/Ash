@@ -8,24 +8,11 @@ Hier steht, wo das Spiel gerade steht und was offen ist. Es ist die **einzige** 
 - Arbeitsweise seit 17.10. ([Entscheidung 0010](decisions/0010-arbeitsweise-kapitel.md)): Kapitel zuerst, ein Kapitel baut im Editor, eins bereitet ohne Editor vor, kein neues Bau-Kapitel ohne Handtest des vorigen, ein Chat pro Kapitel. Neue Ideen kommen nach `brainstorming/`, nicht hierher.
 - Letzte Pflege: 17.10.2026 (Zusammenführung aus den alten Stand-Dateien, siehe ganz unten).
 
-## Kapitel-Reihenfolge (S7even 17.10.)
+## Kapitel
 
-| Nr. | Kapitel | Stand |
-|---|---|---|
-| 1 | Bogen abschließen (Runde 4 Feuer-/Giftpfeile später, Einzelpunkt 9) | fertig, Handtest abgenommen 21.10. |
-| 2 | Schwert-Kampf auf Faust-Niveau (erster Lauf des Skills neue-waffe-werkzeug) | Teil 1 (Gegenstände) fertig; **Teil 2 Kampf gebaut 23.10. nachts** (9CG-Paket über AC_AshKampf: Kombo, schwerer Schlag, Strg-Block, Parade/Konter, Lauf-Angriff, Ziehen an der Hüfte) – Handtest und Play-Prüfungen offen → [Nachtbericht](analysis/2026-10-23-schwert-teil2-nachtbericht.md), [Plan Teil 2](superpowers/plans/2026-10-23-schwert-teil2.md) |
-| 3 | Rohstoffe Stein/Erz und Kadaver | – |
-| 4 | Werkzeuge Teil 2 (Scharfer Stein, Hämmer, Schaufel, Feldhacke, Gießkanne, Angel, Zünder) | – |
-| 5 | Ernte-Animationen Axt/Spitzhacke | – |
-| 6 | Bauen und Speichern (altes Paket 8) | – |
-| 7 | Ausdauer-Management + Haltung „müde“ | – |
-| 8 | Kapitel Schaden (alle Werte an einer Stelle) | – |
-| 9 | Klettern und Überspringen | – |
-| 10 | Eigene Figuren / MetaHuman-Stufen, danach Gegner-KI | – |
-| danach | Slice zusammensetzen: Pakete 9–12, Tal neu, Wetter-Zwischenlösung, Politur, Freundes-Test; nach dem Slice Himmel und Wetter | – |
+Aktuelles Kapitel: **2 Schwert-Kampf auf Faust-Niveau**. Reihenfolge, Stand je Kapitel und Phasen bis zum Slice stehen in [ROADMAP.md](ROADMAP.md).
 
 Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/archiv/` (S7even 17.10., kein Chat aktiv).
-Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Block 8, Gegenstands-BPs, Pakete 7c–7e. Alte Roadmap: [08.10.](analysis/2026-10-08-gesamtueberblick-roadmap.md)
 
 ## Läuft gerade
 
@@ -181,5 +168,5 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 ## Ersetzte alte Stand-Dateien
 
 Diese Dateien sind nur noch Verlauf. Neue Einträge kommen nicht mehr dorthin, sondern hierher:
-`analysis/2026-10-01-offene-punkte.md`, `analysis/2026-10-06-offene-punkte-gesamt.md`, `analysis/2026-10-06-uebergabe-offen.md`, `analysis/2026-10-08-gesamtueberblick-roadmap.md`, `analysis/2026-10-10-stand.md`, `analysis/2026-10-11-animations-kapitel-stand.md`.
+`analysis/2026-10-01-offene-punkte.md`, `analysis/2026-10-06-offene-punkte-gesamt.md`, `analysis/2026-10-06-uebergabe-offen.md`, `archiv/2026-10-08-gesamtueberblick-roadmap.md`, `analysis/2026-10-10-stand.md`, `analysis/2026-10-11-animations-kapitel-stand.md`.
 Viele Einzelpunkte vom 01.–06.10. sind inzwischen vermutlich erledigt. Abgeglichen ist das nicht Punkt für Punkt. Wer einen alten Punkt findet, der noch gilt, trägt ihn hier ein.

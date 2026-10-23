@@ -18,11 +18,12 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | `brainstorming/` | erste Ideensammlung 28.09. | selten |
 | `fab-library/` | Exporte der eigenen Fab-Bibliothek (CSV/JSON) | prüfen, was gekauft ist |
 | `concept-art/` | Konzeptbilder | Optik |
-| `roadmap/` | Roadmap 02.10. (docx), veraltet; aktuelle Reihenfolge in `STAND.md` | selten |
+| `archiv/` | Abgelöste Unterlagen (alte Roadmaps 02.10./08.10., alte Fertig-Zeilen aus STAND) | selten |
 
 ## Lebende Dokumente (werden laufend gepflegt)
 
 - **`STAND.md` – wo das Spiel steht, was offen ist, was auf S7even wartet (einzige Stand-Liste)**
+- **`ROADMAP.md` – Ziel, Kapitel-Reihenfolge mit Stand, Phasen bis zum Slice und danach**
 - `anleitungen/editor-einstellungen.md` – Editor-Anleitung (groß, über die §-Nummern lesen)
 - `reference/lager-lizenzen.md` – Herkunft und Lizenz jedes übernommenen Pakets
 - `reference/esrpg-v4-doku.md`, `esrpg-v5-doku.md`, `esrpg-intern.md`, `esrpg-community-wissen.md` – ESRPG, in eigenen Worten

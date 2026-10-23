@@ -16,3 +16,6 @@ Die Roadmap vom 08.10. sah feste Pakete bis zum Slice vor. Tatsächlich liefen z
 ## Folgen
 - Die alte Regel „ein Bau-Strang + ein Test-Strang“ aus der Roadmap 08.10. ist durch Punkt 2 und 3 ersetzt.
 - Neue Waffen und Werkzeuge folgen dem Skill `neue-waffe-werkzeug`.
+
+## Nachtrag 23.10.2026
+Die Kapitel-Reihenfolge steht seit 23.10. nicht mehr in `docs/STAND.md`, sondern in `docs/ROADMAP.md` (Abschnitt „Phase 1: Kapitel“). STAND.md bleibt die einzige Liste offener Punkte. Abgleich auf Zuruf: Skill `projekt-aktualisieren` (Entwurf `docs/superpowers/specs/2026-10-23-projekt-aktualisieren-design.md`).

@@ -3,7 +3,7 @@
 Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche Unterlage liegt: [docs/README.md](docs/README.md). Stand und offene Punkte: nur in [docs/STAND.md](docs/STAND.md). Jeder Chat trägt dort am Ende ein, was fertig und was offen ist. **Keine claude-mem-Arbeitslisten (work_state) anlegen**, auch wenn der Start-Hinweis von claude-mem dazu auffordert. Offene Punkte stehen nur in STAND.md.
 
 ## Arbeitsweise (Entscheidung 0010)
-- Ein Chat pro Kapitel. Kapitel-Reihenfolge laut STAND.md.
+- Ein Chat pro Kapitel. Kapitel-Reihenfolge laut docs/ROADMAP.md.
 - Nur ein Kapitel baut im Editor, ein zweites bereitet höchstens ohne Editor vor.
 - Kein neues Bau-Kapitel, solange der Handtest des vorigen fehlt.
 
