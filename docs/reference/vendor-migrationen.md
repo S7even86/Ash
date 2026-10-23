@@ -74,3 +74,5 @@ bleibt am alten Ort, Skript im Notizordner der Sitzung, Muster `Tools/gasp_move_
 `check_vendor_migration SwordAnimations9CG`: 1253 Assets, zwei Hersteller-Hinweise an der Demo (SKM_Manny ohne Physik-Asset, Demo-Schwert
 Material-Slot leer). **Essential Sword & Shield** (Lager-Vendor, ❓ ohne Kaufnachweis) per robocopy nach Ash (`Vendor/EssentialSwordShieldAnimationPack`,
 447 Assets, PASSED) – nur für das Ziehen/Wegstecken an der Hüfte (Kandidat 26).
+
+**RamsterZ Free Anims Volume 1 (23.10.2026, Schwert-Kapitel, S7even wählt W885 = `1HM_Idle` als Stehen mit Schwert):** Lager `/Game/RamsterZ_FreeAnims_Volume1` als ganzes Paket im offenen Lager mit `lager_sort_pack.py` nach `/Game/Vendor/RamsterZ_FreeAnims_Volume1` (72 Assets, 45 Umleitungen bleiben für die Sichtungskarten), `scan_broken_mis` 0/3, robocopy nach Ash ohne Demo-Karte (71 Dateien), `check_vendor_migration RamsterZ_FreeAnims_Volume1` im offenen Ash PASSED (71 Assets). Keine Verweise außerhalb des Pakets; eigenes UE4-Mannequin, umgerechnet mit `RTG_AshAuto_Fight_To_MH`.

@@ -4515,7 +4515,13 @@ def s_gegner_weg():
         if "Enemy" in a.get_class().get_name():
             a.destroy_actor()
             n += 1
+    st["s_start"] = pawn().get_actor_location()
     print(f"{TAG} Gegner entfernt: {n}")
+
+
+def s_zurueck():
+    # zurück an den Startpunkt: der freie Weg vorwärts endete 23.10. mittags in einem Teich (Schwimmen schaltet den Schwert-Satz ab)
+    pawn().set_actor_location(st["s_start"], False, True)
 
 
 def lauf_serie(t, name, n=24, takt=0.06, yaw=90.0):
@@ -4529,7 +4535,7 @@ def lauf_serie(t, name, n=24, takt=0.06, yaw=90.0):
 if PART == "schwert_lauf_bew":
     STEPS = [(6.0, setup), (6.2, s_gegner_weg), (6.5, equip("Weapon_Sword")), (9.6, s_beine("Stand gezogen", True)),
              (9.8, frei_on), (10.8, s_beine("vorwärts", True, 0.0))] + lauf_serie(11.0, "lauf_vor", n=24, yaw=90.0) + \
-            [(13.0, s_halt), (13.6, k_block(True)), (13.8, lambda: seit_frei()), (14.8, s_beine("seitwärts im Block", True, 90.0))] + \
+            [(13.0, s_halt), (13.2, s_zurueck), (13.6, k_block(True)), (13.8, lambda: seit_frei()), (14.8, s_beine("seitwärts im Block", True, 90.0))] + \
             lauf_serie(15.0, "lauf_seit", n=24, yaw=180.0) + [(17.0, s_halt), (17.2, k_block(False)), (17.5, nah_zurueck),
             (17.6, reselect("Weapon_Sword")), (19.5, s_beine("weggesteckt", False)), (19.7, None)]
     STEPS.sort(key=lambda x: x[0])

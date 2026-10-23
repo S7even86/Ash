@@ -33,10 +33,17 @@ A = {"W1": "Combo_Attack_Wave_05_01", "W2": "Combo_Attack_Wave_05_02", "W3": "Co
      "Block": "Block_Loop", "Haltung": "Idle_Combat", "HaltungNormal": "Idle", "BlockTreffer": "Block_Hit", "BlockBruch": "Block_Hit_Break", "Parade": "Parry_R",
      "ExecVorn": "Execution_01", "ExecHinten": "Execution_02", "Schleich": "Execution_03",
      "ZiehenStand": "Idle_To_Idle_Combat", "WegStand": "Idle_Combat_To_Idle", "ZiehenGehen": "Walk_to_Walk_Combat",
-     "WegGehen": "Walk_Combat_to_Walk", "ZiehenLaufen": "Run_to_Run_Combat", "WegLaufen": "Run_Combat_to_Run"}
+     "WegGehen": "Walk_Combat_to_Walk", "ZiehenLaufen": "Run_to_Run_Combat", "WegLaufen": "Run_Combat_to_Run",
+     "Stehen": "1HM_Idle"}
+# Clips aus anderen Paketen: Rolle -> (Quell-Animation, Quell-Modell, Umrechner). S7even 23.10.: „die idle gefällt mir absolut nicht“,
+# Wahl W885 der Schwert-Sichtungskarte = RamsterZ 1HM_Idle (UE4-Mannequin -> Umrechner der Faust-Clips). „Haltung“ (9CG Idle_Combat)
+# bleibt für die Griff-Sockel (griff9cg rechnet aus deren Waffenknochen), „Stehen“ ist die sichtbare Kampfhaltung (Arme + Stand).
+FREMD = {"Stehen": ("/Game/Vendor/RamsterZ_FreeAnims_Volume1/AnimationSequence/1HM/1HM_Idle",
+                    "/Game/Vendor/RamsterZ_FreeAnims_Volume1/Demo/Mannequin/Character/Mesh/SK_Mannequin",
+                    "/Game/Ash/Characters/Animations/Kampf/RTG_AshAuto_Fight_To_MH")}
 SCHLAEGE = ["W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter"]   # Rollen 19..25 in AC_AshKampf (Reihenfolge = Index)
 ERSTE_ROLLE = 19
-SCHLEIFEN = ["Block", "Haltung"]   # Root Lock (Oberkörper-Schleifen im ABP)
+SCHLEIFEN = ["Block", "Haltung", "Stehen"]   # Root Lock (Oberkörper-Schleifen im ABP)
 OBEN = ["W1", "W2", "W3", "W4", "WKonter"]   # im Laufen nur Oberkörper (wie Faust)
 EXEC = {"ExecVorn": "Attack_Sword_ExecVorn", "ExecHinten": "Attack_Sword_ExecHinten", "Schleich": "Attack_Sword_Schleich"}   # ESRPG-Zeilen (AshLaufAngriff)
 # Stellknöpfe (Anleitung §43): Tempo, Wurzelweg je Schlag höchstens (S7even 22.10.: höchstens 1,5 m), Fenster, Faktor, Ausdauer
@@ -56,6 +63,8 @@ def art(r):
 
 
 def quelle(rolle):
+    if rolle in FREMD:
+        return FREMD[rolle][0]
     hits = [p for p in eal.list_assets(Q, recursive=True, include_folder=False) if p.split(".")[0].endswith("/" + A[rolle] + "_Seq")]
     if not hits:
         fail(f"{rolle}: {A[rolle]}_Seq nicht im Paket")
@@ -104,8 +113,12 @@ if PART == "umrechnen":
         src, tgt, rtg = unreal.load_asset(MANNY), unreal.load_asset(MH_MESH), unreal.load_asset(RTG)
         if not (src and tgt and rtg):
             fail(f"Modell/Umrechner fehlt: {src}, {tgt}, {rtg}")
-        data = [eal.find_asset_data(quelle(r)) for r in neu]
-        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, src, tgt, rtg, "_Seq", "", "A_Ash_Sword_", "", ZIEL, False, False, False)
+        data = [eal.find_asset_data(quelle(r)) for r in neu if r not in FREMD]
+        res = list(unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, src, tgt, rtg, "_Seq", "", "A_Ash_Sword_", "", ZIEL, False, False, False)) if data else []
+        for r in [r for r in neu if r in FREMD]:   # eigenes Quell-Modell und eigener Umrechner je Fremd-Clip
+            q, qm, qr = FREMD[r]
+            res += list(unreal.IKRetargetBatchOperation.duplicate_and_retarget([eal.find_asset_data(q)], unreal.load_asset(qm), tgt, unreal.load_asset(qr),
+                                                                                "_Seq", "", "A_Ash_Sword_", "", ZIEL, False, False, False))
         unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(x.package_name)) for x in res], True)
         unreal.SystemLibrary.collect_garbage()
     for r in A:
@@ -267,7 +280,7 @@ if PART == "werte":
         eal.save_loaded_asset(s_, only_if_is_dirty=False)
         schritt.append((r, round(weit), round(weit * f)))
     # Block-/Haltungs-Schleife je Waffe (Variablen aus Tools/add_kampf.mjs schwert; KameraTick wählt nach Haltung)
-    for feld, rolle in (("BlockAnimSchwert", "Block"), ("HaltungAnimSchwert", "Haltung")):
+    for feld, rolle in (("BlockAnimSchwert", "Block"), ("HaltungAnimSchwert", "Stehen")):
         try:
             cdo.set_editor_property(feld, unreal.load_asset(mh(rolle)))
         except Exception as e:
@@ -428,7 +441,7 @@ if PART == "bewegung":
         s_.set_editor_property("rate_scale", rate)
         return s_
 
-    idle = unreal.load_asset(mh("Haltung"))
+    idle = unreal.load_asset(mh("Stehen"))
     smp = [probe(idle, x, 0.0) for x in (-180.0, -90.0, 0.0, 90.0, 180.0)]
     mess = []
     for n in qs:
