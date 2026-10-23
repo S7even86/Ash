@@ -2160,7 +2160,7 @@ Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angrif
 | WLauf (24) Lauf-Angriff | `Faust_WLauf` | `A_Ash_Sword_Run_Attack_01` |
 | WKonter (25) Konter nach Parade | `Faust_WKonter` (+ `_Oben`) | `A_Ash_Sword_Parry_Counter_Attack_R` |
 | Block-Treffer | `Faust_WBlockTreffer` (über `BlockHitReactionAnims[SWORD]` der Figur) | `A_Ash_Sword_Block_Hit` |
-| Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` / `A_Ash_Sword_1HM_Idle` (Stehen seit 23.10. nachmittags: RamsterZ `1HM_Idle`, Wahl W885 der Schwert-Karte; tauschen über Rolle `Stehen` / `FREMD` in `schwert_kampf.py`, dann `umrechnen`, `werte`, `bewegung`; `Idle_Combat` bleibt Grundlage der Griff-Sockel) (9CG-Block ist eine hängende Deckung: Griff vor der Brust, Klinge schräg nach unten – so im Paket, nachgemessen) |
+| Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` / `A_Ash_Sword_Idle_Combat` (9CG-Block ist eine hängende Deckung: Griff vor der Brust, Klinge schräg nach unten – so im Paket, nachgemessen) |
 | Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Idle_To_Idle_Combat` / `A_Ash_Sword_Idle_Combat_To_Idle` (9CG, Griff-Moment 0,55 / 0,49 s) |
 
 Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Quell-Namen tauschen (z. B. `Combo_Attack_03_01`), dann
