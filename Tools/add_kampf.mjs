@@ -1448,3 +1448,54 @@ if (STEPS.includes("schwert3")) {
   await compile(K, false);
   console.log("ASH-KAMPF schwert3: Starte mit Schwert-Konter aus dem Block");
 }
+
+// ---- Schwert-Überarbeitung (23.10., S7even „passt alles noch nicht“): mit Schwert in der Hand trägt der Oberkörper immer die 9CG-Kampfhaltung
+// (HaltungAnimSchwert = A_Ash_Sword_Idle_Combat, Kanal Shooting, Schleife) – die Einhand-Haltung des Simple Survival Packs hält die Hand anders,
+// mit dem 9CG-Griff zeigte die Klinge dort nach hinten. Aus während Schlag, Block (eigene Schleife im Kanal UpperBody) und solange eine
+// Montage im Kanal UpperBody läuft (Ziehen/Wegstecken, Oberkörper-Schläge).
+if (STEPS.includes("schwert4")) {
+  await ensureVars(K, [["OptikHaltung", "bool"]]);
+  await compile(K, false);
+  await writeFn(K, "ArmOptik", [], `(fn ArmOptik ()
+  ; jeder Rechner, nur Optik: Block-Deckung auf den Armen; während eines Schlags nichts (der Schlag zeigt sich selbst).
+  ; Die Kampfhaltung der Faust zeigt seit 14.10. abends der ganze Körper (BS_Ash_Fist_Combat). Schwert: Oberkörper-Haltung 2 (9CG).
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (bind schwert (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1)))
+  (bind frei (not (Animation|Montage|IsSlotActive :self ai :SlotNodeName "UpperBody")))
+  (bind will (select (> ${V("Schlag")} 0) 0 (select ${V("Blockt")} 1 (select (and schwert (or frei (Variables|Default|GetOptikSchwert))) 2 0))))
+  (if (!= will ${V("OptikSpielt")})
+    (CallFunction|ArmWechsel :Neu will)))`);
+  await writeFn(K, "ArmSpielen", [["Neu", "int"]], `(fn ArmSpielen (Neu)
+  ; jeder Rechner: 1 Block / 2 Haltung; Schwert: Block im Kanal UpperBody (9CG Block_Loop), Haltung im Kanal Shooting (9CG Idle_Combat);
+  ; Faust: beides im Kanal KampfArme
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (bind schwert (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1)))
+  (Variables|Default|SetOptikSchwert (and schwert (== Neu 1)))
+  (Variables|Default|SetOptikHaltung (and schwert (== Neu 2)))
+  (if (and schwert (== Neu 1))
+    (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (Variables|Ash|Kampf|GetBlockAnim) :SlotNodeName "UpperBody" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)
+    (elif (and schwert (== Neu 2))
+      (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (Variables|Ash|Kampf|GetHaltungAnim) :SlotNodeName "Shooting" :BlendInTime 0.2 :BlendOutTime 0.15 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)
+      (elif (> Neu 0)
+        (Animation|Montage|PlaySlotAnimationasDynamicMontage :self ai :Asset (select (== Neu 1) (Variables|Ash|Kampf|GetBlockAnim) (Variables|Ash|Kampf|GetHaltungAnim)) :SlotNodeName "KampfArme" :BlendInTime 0.15 :BlendOutTime 0.2 :InPlayRate 1.0 :LoopCount 10000 :BlendOutTriggerTime -1.0 :InTimeToStartMontageAt 0.0)))))`);
+  await writeFn(K, "ArmWechsel2", [["Neu", "int"]], `(fn ArmWechsel2 (Neu)
+  ; lief die Schwert-Haltung (Kanal Shooting), die beenden; dann Neu spielen
+  (if (Variables|Default|GetOptikHaltung)
+    (Animation|Montage|StopSlotAnimation :self (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})) :InBlendOutTime 0.15 :SlotNodeName "Shooting")
+    (CallFunction|ArmSpielen :Neu Neu)
+    (else
+      (CallFunction|ArmSpielen :Neu Neu))))`);
+  await writeFn(K, "ArmWechsel", [["Neu", "int"]], `(fn ArmWechsel (Neu)
+  ; Arm-Schicht (Kanal KampfArme, nur Schlüsselbeine + Hals – Handtest 14.10. Variante B „aufrecht“) auf 0 nichts / 1 Block / 2 Haltung;
+  ; lief der Schwert-Block (Kanal UpperBody), den beenden; die Schwert-Haltung (Kanal Shooting) beendet ArmWechsel2
+  (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
+  (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "KampfArme")
+  (Variables|Default|SetOptikSpielt Neu)
+  (if (Variables|Default|GetOptikSchwert)
+    (Animation|Montage|StopSlotAnimation :self ai :InBlendOutTime 0.2 :SlotNodeName "UpperBody")
+    (CallFunction|ArmWechsel2 :Neu Neu)
+    (else
+      (CallFunction|ArmWechsel2 :Neu Neu))))`);
+  await compile(K, false);
+  console.log("ASH-KAMPF schwert4: Schwert-Oberkörper-Haltung (Kanal Shooting) in ArmOptik/ArmSpielen/ArmWechsel");
+}

@@ -28,7 +28,7 @@ KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 # Rolle -> 9CG-Quellclip (Sequence2, ohne _Seq). S7even 22.10. nachts: Kombo 05 (kürzester Wurzelweg), schwerer Schlag, Konter nach Parade
 A = {"W1": "Combo_Attack_05_01", "W2": "Combo_Attack_05_02", "W3": "Combo_Attack_05_03", "W4": "Combo_Attack_05_04",
      "WH": "Power_Attack_End", "WLauf": "Run_Attack_01", "WKonter": "Parry_Counter_Attack_R",
-     "Block": "Block_Loop", "Haltung": "Idle_Combat", "BlockTreffer": "Block_Hit", "BlockBruch": "Block_Hit_Break", "Parade": "Parry_R",
+     "Block": "Block_Loop", "Haltung": "Idle_Combat", "HaltungNormal": "Idle", "BlockTreffer": "Block_Hit", "BlockBruch": "Block_Hit_Break", "Parade": "Parry_R",
      "ExecVorn": "Execution_01", "ExecHinten": "Execution_02", "Schleich": "Execution_03",
      "ZiehenStand": "Idle_To_Idle_Combat", "WegStand": "Idle_Combat_To_Idle", "ZiehenGehen": "Walk_to_Walk_Combat",
      "WegGehen": "Walk_Combat_to_Walk", "ZiehenLaufen": "Run_to_Run_Combat", "WegLaufen": "Run_Combat_to_Run"}
@@ -292,51 +292,103 @@ if PART == "werte":
     print(TAG, "werte", ok, "Einträge", n, "Längen", [(r, round(L, 2)) for r, L in zip(SCHLAEGE, laenge)], "Schritt (Rolle, vorher, jetzt cm)", schritt)
 
 if PART == "ziehen":
-    # Die 9CG-Übergänge normal <-> Kampf sind keine Zieh-Animationen (gemessen 23.10.: rechte Hand bleibt vor dem Körper, das Paket trägt
-    # das Schwert immer in der Hand) -> vereinbarter Rückfall Kandidat 26: Essential Sword & Shield SSH_Sword_Unsheathe_Hip / _Sheathe_Hip
-    # (UE4, Umrechner RTG_Archer_To_MH) als Zieh-Clips 12/13 von AC_AshHolster (Art 1 = Hüfte, im Stand; Tools/add_holster.mjs zieh_ein).
-    ESS = "/Game/Vendor/EssentialSwordShieldAnimationPack"
-    paare = [("SSH_Sword_Unsheathe_Hip_Seq", "A_Ash_Sword_Hip_Draw"), ("SSH_Sword_Sheathe_Hip_Seq", "A_Ash_Sword_Hip_Sheathe")]
-    for q, z in paare:
-        if not eal.does_asset_exist(f"{ZIEL}/{z}"):
-            src = [p.split(".")[0] for p in eal.list_assets(f"{ESS}/Animation", recursive=True, include_folder=False) if p.split(".")[0].endswith("/" + q)]
-            if not src:
-                fail(f"{q} nicht im ESS-Paket")
-            res = unreal.IKRetargetBatchOperation.duplicate_and_retarget([eal.find_asset_data(src[0])], unreal.load_asset(f"{ESS}/Demo/Mannequin/Character/Mesh/SK_Mannequin"),
-                unreal.load_asset(MH_MESH), unreal.load_asset("/Game/Ash/Characters/Animations/RTG_Archer_To_MH"), q, z, "", "", ZIEL, False, False, False)
-            unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(x.package_name)) for x in res], True)
-        s = unreal.load_asset(f"{ZIEL}/{z}")
-        if not s:
-            fail(f"{z} fehlt nach dem Umrechnen")
-        s.set_editor_property("enable_root_motion", False)   # wie halterung_daten: Montage ohne Wurzelbewegung
-        s.set_editor_property("force_root_lock", True)
-        eal.save_loaded_asset(s, only_if_is_dirty=False)
-
-    def griff(seq):
-        # Griff-/Ablege-Moment = rechte Hand am nächsten an der linken Hüfte (thigh_l), zwischen 15 % und 85 %
-        L = seq.get_play_length()
-        n = max(int(L * 30), 8)
-
-        def cs(bone, t):
-            xf = unreal.Transform()
-            for b in [b for b in reversed(list(AL.find_bone_path_to_root(seq, bone))) if str(b) != "root"]:
-                xf = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
-            return xf.translation
-        ts = [L * i / n for i in range(n + 1) if 0.15 <= i / n <= 0.85]
-        return min(ts, key=lambda t: (cs("hand_r", t) - cs("thigh_l", t)).length())
+    # Ziehen/Wegstecken der Schwerter = 9CG-Übergänge normal <-> Kampf im Stand (Überarbeitung 23.10.: die Scheide sitzt im Paket quer an
+    # der linken Hüfte, Griff vorn am Bauch – genau unsere Halterung; die Hüft-Sockel stehen seit griff9cg an dieser Stelle). Griff-Momente
+    # aus dem Waffen-Knochen weapon_r1 des Pakets gemessen (Hand erreicht/verlässt das Schwert). Halter-Index 12/13 (Tools/add_holster.mjs).
+    # Vorher (Nacht 23.10.): Essential Sword & Shield Kandidat 26 – endete in Schild-Haltung, Scheide passte nicht.
+    ZIEH = [("ZiehenStand", 0.55), ("WegStand", 0.49)]
     hb = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")
     hc = unreal.get_default_object(hb.generated_class())
     anims, griffe, laengen = list(hc.get_editor_property("ZiehAnims")), list(hc.get_editor_property("ZiehGriff")), list(hc.get_editor_property("ZiehLaenge"))
     if len(anims) < 12:
         fail(f"ZiehAnims hat {len(anims)} statt 12 Einträge")
-    neu = [unreal.load_asset(f"{ZIEL}/{z}") for _, z in paare]
-    anims, griffe, laengen = anims[:12] + neu, griffe[:12] + [griff(s) for s in neu], laengen[:12] + [s.get_play_length() for s in neu]
+    neu_s = [unreal.load_asset(mh(r)) for r, _ in ZIEH]
+    for s in neu_s:
+        s.set_editor_property("enable_root_motion", False)
+        s.set_editor_property("force_root_lock", True)
+        eal.save_loaded_asset(s, only_if_is_dirty=False)
+    anims, griffe, laengen = anims[:12] + neu_s, griffe[:12] + [g for _, g in ZIEH], laengen[:12] + [s.get_play_length() for s in neu_s]
     hc.set_editor_property("ZiehAnims", anims)
     hc.set_editor_property("ZiehGriff", griffe)
     hc.set_editor_property("ZiehLaenge", laengen)
     unreal.BlueprintEditorLibrary.compile_blueprint(hb)
     hb.modify()
-    print(TAG, "ziehen", eal.save_loaded_asset(hb, only_if_is_dirty=False), "Index 12/13", [(s.get_name(), round(L, 2), round(g, 2)) for s, L, g in zip(neu, laengen[12:], griffe[12:])])
+    print(TAG, "ziehen", eal.save_loaded_asset(hb, only_if_is_dirty=False), "Index 12/13", [(s.get_name(), round(L, 2), g) for s, L, g in zip(neu_s, laengen[12:], griffe[12:])])
+
+if PART == "griff9cg":
+    # Überarbeitung 23.10. (S7even: „passt alles noch nicht“; Bildserie schwert_serie_bew): das 9CG-Skelett trägt das Schwert am eigenen
+    # Knochen weapon_r1 – in allen Kampf-Clips fest an der Hand, in der normalen Haltung quer an der linken Hüfte (Griff vorn am Bauch).
+    # Der MetaHuman hat den Knochen nicht -> Griff-Sockel AshGrip_Sword_<K> und Hüft-Sockel AshHalter_L_<Name> übernehmen genau diese Lagen.
+    # Unsere Modelle stehen längs -Z (Drehpunkt Griffmitte), das 9CG-Schwert längs +Y mit der Parierstange bei y=0 -> Umrechnung je Modell
+    # über die Parierstange (wie schwert_griff.parierstange). Alte Sockel-Lagen: Tools/ash_tables/backup/schwert_sockel_vor_9cg.json.
+    import json
+    BODY = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"
+    skm = unreal.load_asset(BODY)
+    MM = unreal.MathLibrary
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+    SCHW = {"Iron": ("/Game/Ash/Items/Sword/BP_AshSword", "Sword"), "Wood": ("/Game/Ash/Items/WoodSword/BP_AshWoodSword", "WoodSword"),
+            "Steel": ("/Game/Ash/Items/SteelSword/BP_AshSteelSword", "SteelSword"), "Legend": ("/Game/Ash/Items/LegendSword/BP_AshLegendSword", "LegendSword")}
+
+    def ash_mesh(bp):
+        for hd in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(hd))
+            if o and o.get_name().replace("_GEN_VARIABLE", "") == "AshMesh":
+                return o
+        fail(f"{bp.get_name()} ohne AshMesh")
+
+    def parierstange(sm):
+        md = unreal.GeometryScript_AssetUtils.copy_mesh_from_static_mesh(sm, unreal.DynamicMesh(), unreal.GeometryScriptCopyMeshFromAssetOptions(),
+                                                                          unreal.GeometryScriptMeshReadLOD())[0]
+        MQ = unreal.GeometryScript_MeshQueries
+        pts = [p for p, ok in (MQ.get_vertex_position(md, i) for i in range(MQ.get_vertex_count(md))) if ok]
+        zs = [p.z for p in pts]
+        lo, hi = min(zs), max(zs)
+        breite = [0.0] * 80
+        for p in pts:
+            i = min(79, int((p.z - lo) / (hi - lo) * 80))
+            breite[i] = max(breite[i], abs(p.x))
+        i = max(range(80), key=lambda k: breite[k])
+        return lo + (i + 0.5) * (hi - lo) / 80
+
+    def cs(seq, bone, t):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            xf = MM.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+        return xf
+
+    def waffe_zu(quelle_seq, mh_seq, knochen):
+        # Lage von weapon_r1 (Manny-Clip) im Raum des Knochens <knochen> der MetaHuman-Kopie: Drehung aus dem Komponenten-Raum, Versatz zum
+        # Knochen aus dem Manny-Clip (Proportionen verschieden), beide bei t=0
+        w, bm, bh = cs(quelle_seq, "weapon_r1", 0.0), cs(quelle_seq, knochen, 0.0), cs(mh_seq, knochen, 0.0)
+        ausgerichtet = unreal.Transform(bh.translation + (w.translation - bm.translation), w.rotation.rotator(), unreal.Vector(1, 1, 1))
+        return MM.make_relative_transform(ausgerichtet, bh)
+
+    kampf = waffe_zu(unreal.load_asset(quelle("Haltung")), unreal.load_asset(mh("Haltung")), "hand_r")
+    scheide = waffe_zu(unreal.load_asset(quelle("HaltungNormal")), unreal.load_asset(mh("HaltungNormal")), "pelvis")
+    R = MM.make_rot_from_xz(unreal.Vector(1, 0, 0), unreal.Vector(0, -1, 0))   # unser +X -> 9CG +X (Parierstange), unser +Z -> 9CG -Y (Klinge +Y)
+    alt, neu = {}, []
+    for k, (bp_pfad, name) in SCHW.items():
+        m = ash_mesh(unreal.load_asset(bp_pfad))
+        s = m.get_editor_property("relative_scale3d").z
+        g = parierstange(m.get_editor_property("static_mesh")) * s
+        M = unreal.Transform(unreal.Vector(0, g, 0), R, unreal.Vector(1, 1, 1))   # Parierstange (0,0,g) -> 9CG (0,0,0)
+        for sn, ziel, knochen in ((f"AshGrip_Sword_{k}", kampf, "hand_r"), (f"AshHalter_L_{name}", scheide, "pelvis")):
+            so = skm.find_socket(sn)
+            if not so:
+                fail(f"Sockel {sn} fehlt am Körper")
+            if str(so.get_editor_property("bone_name")) != knochen:
+                so.set_socket_parent(skm, knochen)
+            x = so.get_socket_local_transform()
+            alt[sn] = [x.translation.x, x.translation.y, x.translation.z, x.rotation.rotator().roll, x.rotation.rotator().pitch, x.rotation.rotator().yaw]
+            lage = MM.compose_transforms(M, ziel)
+            so.set_socket_local_transform(unreal.Transform(lage.translation, lage.rotation.rotator(), unreal.Vector(1, 1, 1)))
+            neu.append((sn, knochen, [round(v) for v in (lage.translation.x, lage.translation.y, lage.translation.z)]))
+    bk = "G:/Game/Tools/ash_tables/backup/schwert_sockel_vor_9cg.json"
+    if not os.path.exists(bk):
+        json.dump(alt, open(bk, "w", encoding="utf-8"), indent=1)
+    skm.modify()
+    print(TAG, "griff9cg", eal.save_loaded_asset(skm, only_if_is_dirty=False), neu)
 
 if PART == "schwung":
     # Schwung-Ton wie kampf_setup.py schwung (Spur AshTon, kurz vor dem Schwung-Moment), fürs Schwert lauter und tiefer als die Faust

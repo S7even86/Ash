@@ -4460,6 +4460,28 @@ if PART == "zieh_serie_bew":   # Schritt 2 Halterungen: Ziehen und Wegstecken de
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword"))] + zieh_serie(10.0, "ziehen", "Weapon_Sword") + \
             zieh_serie(16.0, "wegstecken", "Weapon_Sword") + [(22.0, nah_zurueck), (22.5, None)]
     STEPS.sort(key=lambda x: x[0])
+# ---- Schwert Teil 2, Überarbeitung (S7even 23.10.: „das passt alles noch nicht so“): Bildserien von Haltung, Ziehen, Kombo, schwerem Schlag,
+# Block und Konter mit Schwert (Zeitlupe 0,25, Nahkamera _Halter_Cam – vorher bewegung_setup.py halter_kamera_setzen; Bilder Saved/Screenshots)
+def slomo_f(f):
+    return lambda: unreal.SystemLibrary.execute_console_command(world(), f"slomo {f}", unreal.GameplayStatics.get_player_controller(world(), 0))
+
+
+def aktion_serie(t, name, aktionen, n=24, takt=0.06, yaw=90.0, dist=280.0, hoehe=30.0):
+    # aktionen: [(Versatz in Spielzeit, fn)] ab Serienbeginn; Kamera seitlich (yaw 90 = links der Figur)
+    out = [(t, nah_bild(name, yaw, dist=dist, hoehe=hoehe)), (t + 0.3, slomo_f(0.25))]
+    out += [(t + 0.4 + dt, fn) for dt, fn in aktionen]
+    out += [(t + 0.4 + k * takt, serie_schuss(name, k)) for k in range(n)] + [(t + 0.5 + n * takt, slomo_f(1.0))]
+    return out
+
+
+def stand_bilder(t, name):
+    return [(t, nah_bild(f"{name}_links", 90.0, dist=260.0, hoehe=30.0)), (t + 0.5, nah_schuss),
+            (t + 0.7, nah_bild(f"{name}_vorn", 0.0, dist=260.0, hoehe=30.0)), (t + 1.2, nah_schuss)]
+
+
+if PART == "schwert_serie_bew":
+    STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword"))] + stand_bilder(9.0, "stand_weggesteckt") +             zieh_serie(11.0, "ziehen", "Weapon_Sword", n=30, yaw=60.0) + stand_bilder(15.0, "stand_gezogen") +             [(16.8, k_vor_puppe)] + aktion_serie(17.0, "kombo", [(0.0, k_ruf("Leicht")), (0.5, k_ruf("Leicht")), (1.4, k_ruf("Leicht"))], n=48) +             [(21.3, k_vor_puppe)] + aktion_serie(21.5, "schwer", [(0.0, k_ruf("Schwer"))], n=40) +             [(25.0, k_vor_puppe)] + aktion_serie(25.2, "block", [(0.0, k_block(True)), (1.0, k_block(False))], n=24) +             [(28.0, k_vor_puppe)] + aktion_serie(28.2, "konter", [(0.0, k_block(True)), (0.06, k_treffer), (0.15, k_ruf("Leicht")), (0.6, k_block(False))], n=36) +             zieh_serie(32.0, "wegstecken", "Weapon_Sword", n=30, yaw=60.0) + [(36.0, nah_zurueck), (36.5, None)]
+    STEPS.sort(key=lambda x: x[0])
 # ---------- Bogen (Plan docs/superpowers/plans/2026-10-13-bogen-animationen.md) ----------
 def haltung_ist(label, want):
     def fn():
