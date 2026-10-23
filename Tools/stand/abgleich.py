@@ -23,7 +23,7 @@ GRENZE_ZEICHEN = 400
 FERTIG_TAGE = 14
 OHNE_PFLEGE_TAGE = 7
 # Kapitel-Stichwörter für die Zuordnung der Commits. Beginnt ein neues Kapitel, hier ergänzen.
-STICHWOERTER = ["Bogen", "Schwert", "Faust", "Kampf", "Werkzeug", "Pflanzen", "Bäume", "Holz",
+STICHWOERTER = ["Pflege", "Bogen", "Schwert", "Faust", "Kampf", "Werkzeug", "Pflanzen", "Bäume", "Holz",
                 "Rohstoffe", "Stein", "Erz", "Kadaver", "Schmiede", "Werkbank", "Bauen", "Speichern",
                 "Ausdauer", "Schaden", "Klettern", "Animation", "Figur", "MetaHuman", "Wasser",
                 "Einstellungen", "STAND", "Prüfseite", "Roadmap"]
@@ -67,9 +67,12 @@ def letzte_pflege(text):
 
 
 def fristen(eintraege, heute):
-    """Einträge mit 'bis/endet/Frist/Ende <Datum>' in der Vergangenheit, je Eintrag die erste solche Frist."""
+    """Einträge mit 'bis/endet/Frist/Ende <Datum>' in der Vergangenheit, je Eintrag die erste solche Frist.
+    Der Abschnitt „Fertig“ zählt nicht: dort beschreibt „bis 20.10.“ Erledigtes, keine Frist."""
     out = []
     for e in eintraege:
+        if e.abschnitt.startswith("Fertig"):
+            continue
         for m in FRIST.finditer(e.text):
             d = _datum(m[1], m[2], m[3], heute)
             if d and d < heute:
@@ -112,21 +115,32 @@ def pruefseiten(text):
     return list(dict.fromkeys(SEITE.findall(text)))
 
 
+def seit_datum(stand_text, heute):
+    """Ab wann Commits zählen: der Tag nach der letzten Pflege (der Pflegetag ist schon abgeglichen)."""
+    pflege = letzte_pflege(stand_text)
+    return pflege + dt.timedelta(days=1) if pflege else heute - dt.timedelta(days=OHNE_PFLEGE_TAGE)
+
+
+def _entschluessle(roh):
+    """Git-Ausgabe als Text, kaputte Bytes werden ersetzt statt abzubrechen."""
+    return roh.decode("utf-8", errors="replace")
+
+
 def commits_seit(datum, cwd=ROOT):
     """Liste [kurz-hash, datum, betreff] oder None, wenn Git nicht lesbar ist."""
     try:
         r = subprocess.run(["git", "log", f"--since={datum.isoformat()}", "--format=%h%x09%ad%x09%s",
-                            "--date=short"], cwd=cwd, capture_output=True, text=True, encoding="utf-8",
-                           check=True)
+                            "--date=short"], cwd=cwd, capture_output=True, check=True)
     except (OSError, subprocess.CalledProcessError):
         return None
-    return [z.split("\t", 2) for z in r.stdout.splitlines() if z.count("\t") >= 2]
+    return [z.split("\t", 2) for z in _entschluessle(r.stdout).splitlines() if z.count("\t") >= 2]
 
 
 def ordne(commits, stichwoerter=STICHWOERTER):
+    """Erstes Stichwort, das als ganzes Wort im Betreff steht (Schießstand ist nicht STAND, Erzeuger nicht Erz)."""
     gruppen = {}
     for c in commits:
-        wort = next((w for w in stichwoerter if w.lower() in c[2].lower()), "ohne Zuordnung")
+        wort = next((w for w in stichwoerter if re.search(rf"\b{re.escape(w)}\b", c[2], re.I)), "ohne Zuordnung")
         gruppen.setdefault(wort, []).append(c)
     return gruppen
 
@@ -176,6 +190,7 @@ BEISPIEL = """# Stand
 - LANG
 ## Fertig (kurz, neueste oben)
 - 20.10. Neu fertig.
+- 22.10. Gesichert bis 20.10. (keine Frist, nur Fertig)
 - 13.–14.10. Bereich [Bericht](analysis/da.md#teil)
 - 08.10. Alt fertig → [Liste](tests/gibt-es-nicht.md)
 - 07.10. Mit Bericht [da](analysis/da.md)
@@ -207,6 +222,14 @@ def selbsttest():
     assert pruefseiten(text) == ["https://claude.ai/artifact/AbC123"]
     g = ordne([["a1", "2026-10-22", "Schwert: Kombo"], ["b2", "2026-10-22", "Kleinkram"]])
     assert set(g) == {"Schwert", "ohne Zuordnung"}
+    # Wortanfang zählt: Schießstand ist nicht STAND, Erzeuger ist nicht Erz; Pflege-Commits haben eigenes Stichwort.
+    g2 = ordne([["c", "d", "Schießstand im Raum"], ["e", "d", "Erzeuger-Skript"], ["f", "d", "Projekt-Pflege: Skill in STAND"]])
+    assert {k: len(v) for k, v in g2.items()} == {"ohne Zuordnung": 2, "Pflege": 1}, g2
+    # Kaputte Bytes im Git-Verlauf brechen nicht ab.
+    assert "�" in _entschluessle(bytes([97, 9, 98, 9, 99, 255]))
+    # Der Pflegetag selbst ist schon abgeglichen, es zählt der Tag danach.
+    assert seit_datum(text, heute) == dt.date(2026, 10, 2)
+    assert seit_datum("ohne Datum", heute) == heute - dt.timedelta(days=OHNE_PFLEGE_TAGE)
     print("Selbsttest bestanden.")
 
 
@@ -223,8 +246,7 @@ def main():
     stand = (DOCS / "STAND.md").read_text(encoding="utf-8")
     rp = DOCS / "ROADMAP.md"
     roadmap = rp.read_text(encoding="utf-8") if rp.exists() else ""
-    seit = letzte_pflege(stand) or heute - dt.timedelta(days=OHNE_PFLEGE_TAGE)
-    print(bericht(heute, stand, roadmap, commits_seit(seit)))
+    print(bericht(heute, stand, roadmap, commits_seit(seit_datum(stand, heute))))
 
 
 if __name__ == "__main__":

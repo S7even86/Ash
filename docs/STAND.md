@@ -68,7 +68,7 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 - Ressourcen-Sichtung Stein/Erz: Auswahl offen (Holz ist ausgewählt und gebaut, Karten sind neu gebaut). → [Sichtung](analysis/2026-10-16-ressourcen-sichtung.md)
 - Launcher: „Megascans: Chopped Wood“ und „Nordic Coast“ kamen nicht im Lager an – noch einmal hinzufügen oder streichen? Iceland lädt noch, danach kurzer Kartenlauf mit geschlossenem Ash. (Chat „Ressourcen bearbeiten (fork)“)
 
-## Vorgemerkte Einzelpunkte (zu den Kapiteln oben)
+## Vorgemerkte Einzelpunkte (zu den Kapiteln in ROADMAP.md)
 
 1. Ernte-Animationen für Axt und Spitzhacke (empfohlen) → [Abschluss 15.10.](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md) §5
 2. Klettern und Überspringen (GASP-Traversal, Ausstieg aus dem Wasser) → [Runde B](superpowers/plans/2026-10-15-bewegung-runde-b.md) §9
@@ -123,7 +123,7 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 
 ## Fertig (kurz, neueste oben)
 
-- 23.10. **Skill projekt-aktualisieren gebaut**: Sammel-Skript `Tools/stand/abgleich.py` (Selbsttest), [ROADMAP.md](ROADMAP.md) mit Kapitel-Tabelle (aus STAND umgezogen), Übersichtsseite https://claude.ai/artifact/8An4ebYrMporyn7kJSB477, alte Roadmaps in `archiv/`. → [Entwurf](superpowers/specs/2026-10-23-projekt-aktualisieren-design.md), [Plan](superpowers/plans/2026-10-23-projekt-aktualisieren.md)
+- 23.10. **Skill projekt-aktualisieren gebaut**: Sammel-Skript `Tools/stand/abgleich.py`, [ROADMAP.md](ROADMAP.md) mit Kapitel-Tabelle, Seite https://claude.ai/artifact/8An4ebYrMporyn7kJSB477, alte Roadmaps in `archiv/`. → [Entwurf](superpowers/specs/2026-10-23-projekt-aktualisieren-design.md), [Plan](superpowers/plans/2026-10-23-projekt-aktualisieren.md)
 - 23.10. **Skill neue-waffe-werkzeug erweitert** (S7even): Lehren aus Bogen und Schwert (Modelle zuerst, Clip-Sichtung, Waffenknochen, Sockel-Fallen, Speichern prüfen, Kampfbewegung der Beine) und ein Abschnitt „Bei jedem Bauschritt“ mit Skript- und Commit-Fallen → [Skill](../.claude/skills/neue-waffe-werkzeug/SKILL.md)
 - 23.10. nachts **Schwert Teil 2 gebaut** (ohne Play): 9CG + ESS nach Ash, 21 Clips auf MetaHuman, Schwert-Rollen 19–25 in AC_AshKampf, Rechtsklick = schwerer Schlag, Strg-Block, Konter aus dem Block, Hüft-Ziehen (Kandidat 26), Schwung-Ton; Hinrichtung/Schleich bleiben gepaart auf den bisherigen Clips; Kampfbewegung mit Schwert offen; Prüfungen ohne Play grün → [Nachtbericht](analysis/2026-10-23-schwert-teil2-nachtbericht.md), Anleitung §50
 - 22.10. **Schwert-Animationen: 9CG Sword Animation Pack gekauft** (S7even, Fab), liegt im Lager `/Game/Sword_Animations`, 595 Clips je Skelett (UE4/UE5-Manny) vermessen: Kombos, aufladbarer schwerer Schlag, Block mit Block-Bruch, Parade + Konter, Hinrichtungen mit Opfer, 8-Richtungs-Bewegung, Ziehen/Wegstecken im Stand, Gehen und Laufen; einzelne Kombo-Schläge bis 5,3 m Wurzelweg → [Nachschlagewerk](reference/9cg-schwert-animationen.md), Lizenzliste
