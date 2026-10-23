@@ -118,7 +118,7 @@ document.addEventListener("input", e => {
   db = await window.claude?.use?.("db");
   if (!db) { $("status").textContent = "Speicher in dieser Ansicht nicht verfügbar – Antworten werden nicht gesichert."; return; }
   db.collection("entscheidung").onSnapshot(snap => {
-    snap.docs.forEach(d => { if (!busy[d.id]) { const v = d.data(); st[d.id] = { urteil: v.urteil, notiz: v.notiz }; male(d.id); } });
+    snap.docs.forEach(d => { const v = d.data(); if (!busy[d.id] && v.text === texte[d.id]) { st[d.id] = { urteil: v.urteil, notiz: v.notiz }; male(d.id); } });
   }, e => { $("status").textContent = "Verbindung zum Speicher verloren (" + e.code + "). Seite neu laden."; });
 })();
 </script>
