@@ -56,6 +56,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | Interface | `proposals/2026-10-06-interface-vorgabe-hud.md`, `proposals/2026-10-06-interface-vorgabe-fenster.md` |
 | Noch sichtbare ESRPG-Low-Poly-Modelle | `reference/esrpg-lowpoly-liste.md` (21.10., aus `Tools/lowpoly_liste.py`: Blueprints, Rezept-/Beute-Gegenstände, Testkarte) |
 | Fremde Spiele, Stil | `reference/fremde-spiele-analyse.md`, `analysis/2026-10-13-cd-videoanalyse.md` |
+| Projekt-Pflege (STAND, Roadmap abgleichen) | `superpowers/specs/2026-10-23-projekt-aktualisieren-design.md` (Skill „projekt-aktualisieren“, Entwurf 23.10.) |
 | Zustände (müde, kalt, verletzt) | `analysis/2026-10-15-kapitel-zustands-haltungen.md` |
 
 ## Ablage-Regeln für neue Unterlagen
