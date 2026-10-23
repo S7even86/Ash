@@ -38,6 +38,7 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 - Halter-Sockel der Waffen am Körper selbst ausrichten (Sockel `AshHalter_L_/R_/Ruecken_<Name>`, Vorschau = Spiel) → Anleitung §41.1 (Chat „Animationen“ 12.–13.10.)
 - Abnahme Block 8 (Koop in zwei Fenstern, Host beendet Welt, Esc im Standalone, Hammer per Klick) → Abnahme-Seite JymP8Q1RJRocW6vEQ9q8et. S7even 21.10.: später.
 - `L_AshTests` speichern (Wasserfläche, Schwimm-Volumen, Reibung 12).
+- **UMSE-Sichtung (23.10.):** Ultimate Multiplayer Survival Engine (Nachfolger von UMSP, im Download-Ordner) gesichtet. Urteil: kein Neustart von Ash darauf, nur Referenz (Lobby, Wetter, Gliedmaßen-Schaden, Server-Speichern, Ladebildschirm-Plugin). Frage: so stehen lassen oder Neustart mit Aufwandsschätzung durchrechnen? → [Sichtung](analysis/2026-10-23-umse-sichtung.md)
 
 **Entscheidungen aus den Chats (Abgleich 17.10.)**
 - Gegenstands-Vorschläge ESRPG-Item → Ash-Item: Seite 5Nn3ttP3ycgLiMYkZgKKU1 (16 Gegenstände, 61 Vorschläge) mit Nehmen/Vielleicht/Nein bewerten, danach folgt ein Plan. (Chat „Claude RC“)
