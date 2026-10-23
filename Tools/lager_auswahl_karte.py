@@ -2,7 +2,9 @@
 alle gleich ausgerichtet (Blick zur Kamera, Ausrichtung am linken Fuß wie lager_pose_bilder.py), in Schleife, je Figur ein Schild mit
 Kürzel und Name. Neue Karte per new_level (nie Karte kopieren und gleich öffnen – Absturz 22.10.). Im Editor Alt+S zum Abspielen.
 Eingabe: JSON-Liste [[Kürzel, Animations-Pfad], …] (wie lager_pose_bilder.py); optional [Kürzel, Pfad, Reihe] – dann je Reihe eine eigene
-Zeile mit Reihen-Schild, Reihen hintereinander (S7even 24.10.: BCD-Bewegungs-Sätze je Paket vergleichen).
+Zeile mit Reihen-Schild, Reihen hintereinander (S7even 24.10.: BCD-Bewegungs-Sätze je Paket vergleichen); optional als 4. Feld
+„StaticMesh@Sockel“ = Waffe an den Sockel gehängt (läuft beim Simulieren mit). Zusatz „gier=<Grad>“ dreht alle Figuren aus der
+Blickrichtung zur Kamera (45 = schräg, für Hiebe).
 Aufruf: ue_remote.py "G:/Game/Tools/lager_auswahl_karte.py <liste.json> <Kartenname>" --project AshLager   (kein Play)"""
 import json
 import sys
@@ -14,6 +16,7 @@ if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft")
 LISTE = json.load(open(sys.argv[1], encoding="utf-8"))
 MAP = "/Game/Sichtung/" + sys.argv[2]
+GIER = float(dict(a.split("=", 1) for a in sys.argv[3:] if "=" in a).get("gier", 0.0))
 ABSTAND = 260.0
 AL = unreal.AnimationLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -93,12 +96,17 @@ for i, e in enumerate(LISTE):
     if not mesh:
         print(TAG, "ohne Modell", kurz)
         continue
-    act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(x, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180.0 - blick_gier(anim)))
+    act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(x, y, 0), unreal.Rotator(roll=0, pitch=0, yaw=180.0 - blick_gier(anim) + GIER))
     act.set_actor_label(f"Auswahl_{kurz}")
     c = act.skeletal_mesh_component
     c.set_editor_property("skeletal_mesh_asset", mesh)
     c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
     c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=anim, saved_looping=True, saved_playing=True, saved_play_rate=1.0))
+    if len(e) > 3 and e[3]:   # Waffe an den Sockel (Simulieren bewegt sie mit)
+        wm, sock = e[3].split("@")
+        wa = eas.spawn_actor_from_object(unreal.load_asset(wm), unreal.Vector(x, y, 0))
+        wa.attach_to_actor(act, sock, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_WORLD, False)
+        wa.set_actor_label(f"Auswahl_{kurz}_Waffe")
     name = pfad.split("/")[-1].replace("_Seq", "")
     schild(kurz, unreal.Vector(x, y, 230), 36.0, unreal.Color(r=40, g=110, b=255, a=255)).set_actor_label(f"Auswahl_{kurz}_Nr")
     schild(name, unreal.Vector(x, y, 205), 11.0).set_actor_label(f"Auswahl_{kurz}_Name")
