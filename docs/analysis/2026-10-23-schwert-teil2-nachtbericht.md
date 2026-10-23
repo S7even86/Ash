@@ -45,6 +45,12 @@ Plan: [2026-10-23-schwert-teil2.md](../superpowers/plans/2026-10-23-schwert-teil
 - Erster Entwurf stellte Hinrichtung/Schleich auf 9CG um – `aktionen_pruefen` schlug an, zurückgestellt (6c8838544).
 - `halterung_pruefen` war seit der Namensordnung 20.10. für die Bogen-Zieh-Clips falsch (prüfte `Bow_*`), mitkorrigiert.
 
+## Nachtrag 23.10. mittags (Überarbeitung)
+- Griff und Hüfte nach dem 9CG-Waffenknochen `weapon_r1`, Ziehen/Wegstecken 9CG statt ESS (a8bac7343) – die Entscheidung „Ziehen mit Kandidat 26“ oben ist damit überholt.
+- S7even: bei 9CG bleiben, ruhigste Clips. Leichte Kombo jetzt `Combo_Attack_Wave_05_01…04`, schwerer Schlag `Combo_Attack_03_03` (statt `Power_Attack_End`, das 3 m hoch sprang). Kampfhaltung (Kanal Shooting) startet 0,25 s vor Schlag-Ende neu, damit der Oberkörper nicht zurück in die Einhand-Haltung fällt.
+- Block nachgemessen: Waffenknochen in allen Block-Clips fest an der Hand, Klingenrichtung nach dem Umrechnen auf 1° gleich – die hängende Deckung (Griff vor der Brust, Klinge schräg nach unten) ist so im Paket.
+- Play-Prüfungen `schwert_kampf_bew`, `schwert_rechts_bew` erneut PASSED.
+
 ## Offen
 - **Handtest** (Punkte 10–19); Play-Prüfungen sind PASSED (23.10. früh).
 - **Binär gespeichert, aber nicht committet:** `AC_AshKampf`, `AC_AshHolster`, `BP_AshPlayerCharacter`, `DT_AshAnimations_Player`,

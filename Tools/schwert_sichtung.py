@@ -2,7 +2,7 @@
 Muster Tools/lager_zieh_karte.py: je Clip eine Reihe aus BILDER Figuren (jede auf ihren Zeitpunkt eingefroren über animation_data),
 Wurzelweg herausgerechnet, Paket-Schwert am Sockel weapon_r1Socket; je Reihe ein Foto der Editor-Ansicht (ein Bild pro Takt, auf die Datei
 warten). Weit außerhalb der Karte, danach alles wieder entfernt (Karte NICHT speichern). Ausgabe: <Ziel>/<Nr>_<Clip>.png
-Aufruf: ue_remote.py "G:/Game/Tools/schwert_sichtung.py <Zielordner>" --project Ash --timeout 1800   (kein Play, Editor im Vordergrund)"""
+Aufruf: ue_remote.py "G:/Game/Tools/schwert_sichtung.py <Zielordner> [Clip1,Clip2,…]" --project Ash --timeout 1800   (kein Play, Editor im Vordergrund)"""
 import os
 import sys
 import unreal
@@ -18,6 +18,8 @@ CLIPS = ["Combo_Attack_01_All", "Combo_Attack_02_All", "Combo_Attack_03_All", "C
          "Power_Attack_End", "Combo_Attack_01_04", "Combo_Attack_02_04", "Combo_Attack_03_04", "Combo_Attack_04_04",
          "Idle_Combat", "Idle_Combat_v02", "Block_Start", "Block_Loop", "Parry_L", "Parry_Counter_Attack_L", "Parry_Counter_Attack_R",
          "Run_Attack_01", "Run_Attack_02", "Idle_To_Idle_Combat", "Idle_To_Idle_Combat_v02"]
+if len(sys.argv) > 2 and sys.argv[2]:   # eigene Auswahl: Komma-Liste der Clip-Namen (ohne _Seq)
+    CLIPS = sys.argv[2].split(",")
 BILDER, ABSTAND, REIHE = 10, 150.0, 4000.0
 BASIS = unreal.Vector(-200000.0, -200000.0, 0.0)
 AL = unreal.AnimationLibrary
@@ -51,9 +53,14 @@ for nr, name in enumerate(CLIPS, 1):
         c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
         c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=seq, saved_looping=False, saved_playing=False, saved_position=t))
         c.set_editor_property("cast_shadow", False)
-        s = eas.spawn_actor_from_object(schwert_sm, ort, unreal.Rotator(0, 0, 0))
+        # Schwert von Hand an den Waffen-Knochen (Anhängen an den nicht tickenden Sockel griff nicht): Knochen-Lage zur Zeit t im
+        # Komponenten-Raum (mit Wurzel) x Figur
+        w = unreal.Transform()
+        for bn in reversed(list(AL.find_bone_path_to_root(seq, "weapon_r1"))):
+            w = unreal.MathLibrary.compose_transforms(AL.get_bone_pose_for_time(seq, bn, t, False), w)
+        wl = unreal.MathLibrary.compose_transforms(w, unreal.Transform(ort, unreal.Rotator(0, 0, 0), unreal.Vector(1, 1, 1)))
+        s = eas.spawn_actor_from_object(schwert_sm, wl.translation, wl.rotation.rotator())
         s.static_mesh_component.set_material(0, grau)
-        s.attach_to_component(c, "weapon_r1Socket", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_WORLD, False)
         neu += [act, s]
     reihen.append((nr, name, y0, round(L, 2)))
 print(TAG, "aufgebaut", len(reihen), "Reihen,", len(neu), "Teile")

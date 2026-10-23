@@ -1462,8 +1462,16 @@ if (STEPS.includes("schwert4")) {
   (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
   (bind schwert (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1)))
   (bind frei (not (Animation|Montage|IsSlotActive :self ai :SlotNodeName "UpperBody")))
-  (bind will (select (> ${V("Schlag")} 0) 0 (select ${V("Blockt")} 1 (select (and schwert (or frei (Variables|Default|GetOptikSchwert))) 2 0))))
-  (if (!= will ${V("OptikSpielt")})
+  ; Schwert (Bildserie 23.10.): Montagen derselben Gruppe verdrängen sich (Schlag-Zeilen mit StopAllMontages beenden die Haltung) ->
+  ; Haltung aus während des Schlags, aber schon 0,25 s vor seinem Ende wieder an (überblendet das Schlag-Ende, sonst blitzte die
+  ; Einhand-Haltung mit falsch liegender Klinge auf); ist sie unterwegs verloren gegangen, neu starten. Faust unverändert.
+  (bind s ${V("Schlag")})
+  (bind endet (and (> s 0) (>= ${V("SchlagZeit")} (- ${W("WeiterBis", "s")} 0.25))))
+  (bind will (select schwert
+    (select ${V("Blockt")} 1 (select (and (or (== s 0) endet) (or frei (Variables|Default|GetOptikSchwert))) 2 0))
+    (select (> s 0) 0 (select ${V("Blockt")} 1 0))))
+  (bind verloren (and (== will 2) (and (== ${V("OptikSpielt")} 2) (not (Animation|Montage|IsSlotActive :self ai :SlotNodeName "Shooting")))))
+  (if (or (!= will ${V("OptikSpielt")}) verloren)
     (CallFunction|ArmWechsel :Neu will)))`);
   await writeFn(K, "ArmSpielen", [["Neu", "int"]], `(fn ArmSpielen (Neu)
   ; jeder Rechner: 1 Block / 2 Haltung; Schwert: Block im Kanal UpperBody (9CG Block_Loop), Haltung im Kanal Shooting (9CG Idle_Combat);

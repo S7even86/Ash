@@ -2141,13 +2141,13 @@ Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angrif
 ### 50.1 Welche Animation ist welcher Schlag?
 | Rolle (Index in `AC_AshKampf`) | Zeile in `DT_AshAnimations_Player` | Animation |
 |---|---|---|
-| W1–W4 (19–22) leichte Kombo | `Faust_W1` … `Faust_W4` (+ `_Oben` im Laufen, Kanal UpperBody) | `A_Ash_Sword_Combo_Attack_05_01` … `_04` |
-| WH (23) schwerer Schlag | `Faust_WH` | `A_Ash_Sword_Power_Attack_End` |
+| W1–W4 (19–22) leichte Kombo | `Faust_W1` … `Faust_W4` (+ `_Oben` im Laufen, Kanal UpperBody) | `A_Ash_Sword_Combo_Attack_Wave_05_01` … `_04` (seit 23.10. mittags: ruhigste 9CG-Kombo ohne Sprünge) |
+| WH (23) schwerer Schlag | `Faust_WH` | `A_Ash_Sword_Combo_Attack_03_03` (Ausholen über Kopf; `Power_Attack_End` sprang 3 m hoch) |
 | WLauf (24) Lauf-Angriff | `Faust_WLauf` | `A_Ash_Sword_Run_Attack_01` |
 | WKonter (25) Konter nach Parade | `Faust_WKonter` (+ `_Oben`) | `A_Ash_Sword_Parry_Counter_Attack_R` |
 | Block-Treffer | `Faust_WBlockTreffer` (über `BlockHitReactionAnims[SWORD]` der Figur) | `A_Ash_Sword_Block_Hit` |
-| Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` / `A_Ash_Sword_Idle_Combat` |
-| Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Hip_Draw` / `A_Ash_Sword_Hip_Sheathe` (Essential Sword & Shield, Kandidat 26) |
+| Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` / `A_Ash_Sword_Idle_Combat` (9CG-Block ist eine hängende Deckung: Griff vor der Brust, Klinge schräg nach unten – so im Paket, nachgemessen) |
+| Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Idle_To_Idle_Combat` / `A_Ash_Sword_Idle_Combat_To_Idle` (9CG, Griff-Moment 0,55 / 0,49 s) |
 
 Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Quell-Namen tauschen (z. B. `Combo_Attack_03_01`), dann
 `umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `pruefen` laufen lassen.
@@ -2165,4 +2165,5 @@ Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Que
 | Parade-Fenster | wie Faust: `BP_AshPlayerCharacter` → `ParryWindow` (§43.5) | 0,2 s |
 
 **Achtung:** `Tools/kampf_setup.py werte` schreibt die Felder von `AC_AshKampf` nur bis Rolle 18 – danach `schwert_kampf.py werte` wiederholen.
-Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3` laufen lassen.
+Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3 schwert4` laufen lassen.
+Filmstreifen einzelner 9CG-Clips ohne Play: `Tools/schwert_sichtung.py <Zielordner> Clip1,Clip2` (Bilder nach `Ash/Saved/…`).

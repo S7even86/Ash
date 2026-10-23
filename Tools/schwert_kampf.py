@@ -25,9 +25,11 @@ ZIEL = "/Game/Ash/Characters/Animations/Kampf/Schwert"
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 
-# Rolle -> 9CG-Quellclip (Sequence2, ohne _Seq). S7even 22.10. nachts: Kombo 05 (kürzester Wurzelweg), schwerer Schlag, Konter nach Parade
-A = {"W1": "Combo_Attack_05_01", "W2": "Combo_Attack_05_02", "W3": "Combo_Attack_05_03", "W4": "Combo_Attack_05_04",
-     "WH": "Power_Attack_End", "WLauf": "Run_Attack_01", "WKonter": "Parry_Counter_Attack_R",
+# Rolle -> 9CG-Quellclip (Sequence2, ohne _Seq). S7even 22.10. nachts: Kombo, schwerer Schlag, Konter nach Parade
+# S7even 23.10. nach den Filmstreifen: „bleib bei 9CG, nimm die ruhigsten Clips ohne Sprünge“ -> Kombo Wave 05 (auf der Stelle, kein Sprung),
+# schwerer Schlag Combo_Attack_03_03 (Ausholen über Kopf, kein Sprung; Power_Attack_End sprang 3 m hoch). Messung: Füße/Becken je Clip.
+A = {"W1": "Combo_Attack_Wave_05_01", "W2": "Combo_Attack_Wave_05_02", "W3": "Combo_Attack_Wave_05_03", "W4": "Combo_Attack_Wave_05_04",
+     "WH": "Combo_Attack_03_03", "WLauf": "Run_Attack_01", "WKonter": "Parry_Counter_Attack_R",
      "Block": "Block_Loop", "Haltung": "Idle_Combat", "HaltungNormal": "Idle", "BlockTreffer": "Block_Hit", "BlockBruch": "Block_Hit_Break", "Parade": "Parry_R",
      "ExecVorn": "Execution_01", "ExecHinten": "Execution_02", "Schleich": "Execution_03",
      "ZiehenStand": "Idle_To_Idle_Combat", "WegStand": "Idle_Combat_To_Idle", "ZiehenGehen": "Walk_to_Walk_Combat",
