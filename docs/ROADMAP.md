@@ -6,7 +6,7 @@ Wohin das Spiel geht und in welcher Reihenfolge. Einzelne offene Punkte stehen n
 
 ## Ziel
 
-Der Vertical Slice „Der verschwundene Auftraggeber“: S7even und ein bis drei Freunde spielen eine Stunde Koop in einem Waldtal, und es macht Spaß. Dazu gehören Überleben, Sammeln, Herstellen, Bauen, Kampf gegen Banditen und Tiere, ein General als Gegner und der Prolog der Hauptgeschichte. Fertig ist der Slice, wenn der Freundes-Test gelaufen ist. Vorlage: [Slice-Entwurf v2](superpowers/specs/2026-09-28-ash-slice-v2-design.md).
+Der Vertical Slice „Der verschwundene Auftraggeber“: S7even und ein bis drei Freunde spielen die Questkette in zwei bis drei Stunden im Koop durch, in einem Waldtal, und es macht Spaß. Dazu gehören Überleben, Sammeln, Herstellen, Bauen, Kampf gegen Banditen und Tiere, ein General als Gegner und der Prolog der Hauptgeschichte. Fertig ist der Slice, wenn der Freundes-Test gelaufen ist. Vorlage: [Slice-Entwurf v2](superpowers/specs/2026-09-28-ash-slice-v2-design.md).
 
 ## Phase 1: Kapitel
 
@@ -29,20 +29,62 @@ Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Bloc
 
 ## Phase 2: Slice zusammensetzen
 
-- Pakete 9 bis 12 aus dem [Plan Teil 2](superpowers/plans/2026-10-06-ash-slice-v2-teil2.md): Fertigkeiten, Welt-Zustand, Dialoge, Prolog.
-- Neues Tal. Bis dahin wird auf der Testkarte `L_AshTests` gebaut.
-- Wetter-Zwischenlösung für den Slice.
-- Politur: Lebensbalken und Lock-on-Markierung im Ash-Stil, ESRPG-Fenster ablösen, sichtbare Low-Poly-Modelle ersetzen.
-- Freundes-Test mit ein bis drei Spielern.
+Nach den Kapiteln kommen die übrigen Pakete des [Slice-Entwurfs v2](superpowers/specs/2026-09-28-ash-slice-v2-design.md), die Aufgaben dazu stehen im [Plan Teil 2](superpowers/plans/2026-10-06-ash-slice-v2-teil2.md). Gebaut sind die Pakete 1 bis 7 und Paket 13 (Interface). Paket 8 (Bauen und Speichern) ist Kapitel 6. Die Reihenfolge folgt den Abhängigkeiten.
+
+| Paket | Inhalt |
+|---|---|
+| 9 | Fertigkeiten durch Nutzung: Nahkampf, Fernkampf, Überleben, Handwerk über die Berufe, je zwei bis drei Vorteile, Anzeige |
+| 10 | Weltzustand mit Welt-Mana, ein Siegel (beschädigt, dann repariert), Mana-Sicht nach dem Erwachen, Heilung als einziger Zauber, Aufmerksamkeit der Kreaturen |
+| 11 | Ruine als eigener Bereich, Skelett-Wache, Jagdtier, General als Boss mit zwei Phasen |
+| 12 | Questkette „Der verschwundene Auftraggeber“ in acht Schritten, Dialoge, vier Dorf-NPCs (Händler, Wirt, Heiler, Auftraggeber), eine einstimmige Koop-Abstimmung, Vision-Sequenz, Journal, Texte Deutsch und Englisch |
+| 14 | Politur: Lokalisierung, Leistung (Schatten, Detailstufen), automatische Tests, Lizenz-Liste vor dem Release, Abspann. Dazu Lebensbalken und Lock-on im Ash-Stil, ESRPG-Fenster ablösen, sichtbare Low-Poly-Modelle ersetzen |
+| 15 | Freundes-Test, Fehlerbehebung, Tag `slice-01` |
+
+Daneben, ohne eigenes Paket:
+- Neues Tal. Es wird komplett neu gebaut, bis dahin entsteht alles auf der Testkarte `L_AshTests`. Dorf, Ruine und Banditenlager bleiben verschiebbare Bausteine.
+- Wetter-Zwischenlösung für den Slice: Tag und Nacht, klar, Regen, Nebel. Das endgültige Wetter kommt in Phase 3.
+- Bogen Runde 4: Feuer- und Giftpfeil, Mehrfachschuss, Pfeilregen. Braucht die Fertigkeiten aus Paket 9.
+- Gift-Zustand und Tränke, etwa für Fliegenpilz und Giftpfeil.
+- Platzhalter mit unsicherer Lizenz vor dem Release ersetzen, Liste in [lager-lizenzen.md](reference/lager-lizenzen.md).
+
+**Abnahme des Slice:** Ein bis vier Spieler spielen die Questkette in zwei bis drei Stunden durch, ohne Absturz und mit Speichern und Laden im Koop. Der Kampf ist fordernd, aber fair. Siegel und Mana sind ohne Erklärung von außen verständlich. Das Spiel läuft mit 60 Bildern pro Sekunde.
 
 ## Phase 3: Nach dem Slice
 
-- Himmel und Wetter neu.
-- Schild zum Schwert.
-- Kirschholz als Endgame-Holz.
-- Halterungen auf drei Platz-Sockel am Körper umstellen.
-- Englische Übersetzung vollständig.
+Grundlage sind [Konzept V1](konzept/2026-09-28-ash-konzept-v1.md) und die Stufen P1 und P2 aus Abschnitt G der [Ist-Soll-Analyse](analysis/2026-09-28-konzept-v1-ist-soll-analyse.md). Ziel des ganzen Spiels: eine Hauptstory von etwa 40 bis 70 Stunden, dazu Sandbox-Spielzeit. Ash erscheint auf Steam für PC, ist solo vollständig spielbar und im Koop mit gemeinsamer Welt. Wie der Release abläuft, wird nach dem Freundes-Test entschieden.
+
+**Stufe P1: Hauptspiel Kapitel 1** (Reihenfolge nach Nutzen)
+1. Ordensruine als Sitz, mit Ausbaustufen.
+2. Kleine Siedlung mit Bewohnern, Berufen, Wachen und Bauhilfe.
+3. Sichtbare Jahreszeiten, dazu Landwirtschaft und Tierhaltung nach Jahreszeit.
+4. Ruf und Dialog-Bedingungen vollständig.
+5. Qualitätsstufen, Nebenhand, Kleidungsschichten, alle Herstell-Stationen.
+6. Reittiere.
+7. Zweite Region Hochland und Schnee, mit Verderbnis-Zuständen.
+8. Weltreaktion mit Bedrohungsstufe.
+9. Schnellreise per Kutsche, Karte aufdecken.
+10. Schwierigkeitsgrade.
+11. Quests für Kapitel 1, weitere Generäle, Einführung des Verräters.
+
+**Stufe P2: Ausbau**
+- Weitere Regionen: Sumpf, Küste, Inseln, Unterwelt.
+- Boote, dazu Karren oder Packtiere.
+- Schleichen, Diebstahl und Recht in einfacher Form.
+- Weitere spielbare Völker auf MetaHuman-Grundlage.
+- Dedizierte Server.
+- Gamepad-Steuerung, danach Konsolen.
+- Storymitte, Finale und mehrere Enden.
+- Hardcore-Modus und Vertonung.
+
+**Begleitend, ohne feste Stelle**
+- Himmel und Wetter neu, ganz am Schluss (S7even 07.10.).
+- ESRPG schrittweise ablösen nach [Entscheidung 0009](decisions/0009-esrpg-abbau.md).
+- Schild zum Schwert, Kirschholz als Endgame-Holz, Halterungen auf drei Platz-Sockel am Körper, englische Übersetzung vollständig.
+- Kleinere Ideen und Wünsche stehen in STAND unter „Später / geparkt“ und im Ordner `brainstorming/`.
+
+**Im Konzept noch offen** (Konzept V1 §48): Zahl der Siegel, alle Namen, maximale Koop-Zahl, Zauberliste, Berufe-Liste, Anzahl der Völker, Endgame, Zahl der Story-Kapitel.
 
 ## Letzte Pflege
 
+- 23.10.2026 abends: Phase 2 nach Slice-Entwurf v2 ergänzt (Pakete 9–15, Abnahme), Phase 3 nach Konzept V1 und Ist-Soll-Analyse (Stufen P1 und P2, Vision), Ziel auf zwei bis drei Stunden korrigiert.
 - 23.10.2026: Roadmap neu angelegt. Kapitel-Tabelle aus STAND.md übernommen, alte Roadmaps vom 02.10. und 08.10. nach `archiv/` verschoben.
