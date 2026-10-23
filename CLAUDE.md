@@ -10,6 +10,7 @@ Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche 
 ## Feste Abläufe (Skills in `.claude/skills/`)
 - Jede neue Waffe und jedes neue Werkzeug: Skill **neue-waffe-werkzeug**, Schritte in der vorgegebenen Reihenfolge.
 - Jede neue Unterlage und das Ende jedes Chats: Skill **unterlagen-ablage**.
+- Großer Abgleich von STAND und Roadmap auf Zuruf („Projekt aktualisieren“): Skill **projekt-aktualisieren**.
 
 ## Sprache und Umgang mit S7even
 - Immer Deutsch, auch Zwischenzeilen und Werkzeug-Beschreibungen.
