@@ -8,6 +8,9 @@ Schwimmen (S7even 15.10.): „sichtung_karte.py schwimmen“ im Lager -> /Game/S
 Bogen (S7even 18.10.): „sichtung_karte.py bogen“ im Lager -> /Game/Sichtung/L_Sichtung_6_Bogen, nur die drei Bogen-Pakete (Archer Animset
         Pro nur In-Place, ohne Wurzelweg-Doppel und ohne Animationen des Bogens selbst), Reihen nach Bogen-Bewegung, Nummern B1, B2 …
         (eigener Index Saved/sichtung_bogen.json).
+Schwert (S7even 23.10.): „sichtung_karte.py schwert“ im Lager -> /Game/Sichtung/L_Sichtung_11_Schwert, alle Schwert-Clips aller Pakete
+        (SCHWERT_QUELLEN, Doppelte raus), Reihen nach Schwert-Handlung, Nummern W1, W2 … (Index Saved/sichtung_schwert.json);
+        „schwert probe“ zählt nur die Einsortierung.
 Daten: <Projekt>/Saved/anim_sources.json (lager_anim_sources.py). Schreibt <Projekt>/Saved/sichtung_karte.json (Nummer -> Animation)."""
 import collections
 import json
@@ -21,6 +24,8 @@ if unreal.EditorLevelLibrary.get_pie_worlds(False):
 ASH = len(sys.argv) > 1 and sys.argv[1] == "ash"
 SCHWIMM = len(sys.argv) > 1 and sys.argv[1] == "schwimmen"
 BOGEN = len(sys.argv) > 1 and sys.argv[1] == "bogen"
+SCHWERT = len(sys.argv) > 1 and sys.argv[1] == "schwert"
+PROBE = len(sys.argv) > 2 and sys.argv[2] == "probe"   # nur Einsortierung zählen, keine Karte
 SAVED = unreal.Paths.project_saved_dir()
 src = json.load(open(SAVED + "anim_sources.json", encoding="utf-8"))
 PACKNAME = {"/Game/Vendor/Animations": "GASP", "/Game/SpearAnimationsV2": "Mega Spear", "/Game/Vendor/QuaterniusUAL": "Quaternius",
@@ -194,6 +199,92 @@ if BOGEN:
             neu["Blickrichtung" if "AimOffset" in x else bogen_pose(x.split("/")[-1])].append(x)   # Bow_AimOffsets/St/Bow_St_Aim_* sind Blickrichtungs-Posen
         packs[pack] = neu
 
+# ---- Schwert-Karte (S7even 23.10.: „map im lager mit allen schwert anims, sortiert … aber mit allen schwert anims“): alle Schwert-Clips
+# aller Lager-Pakete direkt aus dem Asset-Verzeichnis (9CG steht nicht in anim_sources.json). Reine Schwert-Pakete ganz, gemischte Pakete
+# nur Schwert-Clips. Doppelte wie immer raus: 9CG nur Sequence2 (UE5-Manny; Sequence1 = gleiche Bewegung am UE4-Skelett) ohne die
+# Root-Motion-Kopien (_RM-Ordner), Kubold nur InPlace, Open World Locomotion nur UE5. Nicht dabei: Speer-„1H“, Zentaur, ALS-Pistole,
+# Bitpart/Motifect (S7even 11.10. weg). Reihen nach Schwert-Handlung, Nummern W1, W2 … (Index Saved/sichtung_schwert.json).
+SCHWERT_QUELLEN = [   # (Name, Ordner, Pfad-Filter oder None = alles, ausgeschlossene Pfad-Teile)
+    ("9CG Sword Animation Pack", "/Game/Vendor/SwordAnimations9CG/Animations/Sequence2", None, ["_RM/"]),
+    ("Essential Sword & Shield (❓)", "/Game/Vendor/EssentialSwordShieldAnimationPack", None, []),
+    ("Sword Animset Pro (❓ Kubold)", "/Game/Vendor/SwordAnimsetPro", None, ["/RootMotion/"]),
+    ("SnS Animset Pro (❓ Kubold)", "/Game/Vendor/SnSAnimsetPro", None, ["/RootMotion/"]),
+    ("Flexible Combat", "/Game/Vendor/FlexibleCombatSystem/Animations", r"/(Dual-Wield|OneHandShield|TwoHanded|Assassinations)/", []),
+    ("Simple Survival", "/Game/Vendor/SimpleSurvivalAnimationPack", r"1H", []),
+    ("Open World Locomotion (❓)", "/Game/Vendor/OpenWorldLocomotion/Animations/UE5_Skeleton", r"Sword", []),
+    ("Quaternius", "/Game/Vendor/QuaterniusUAL", r"Sword", []),
+    ("Modern RPG", "/Game/Vendor/ModernRPG", r"Sword", []),
+    ("RamsterZ", "/Game/RamsterZ_FreeAnims_Volume1", r"1HM", []),
+    ("Free Anims Mix", "/Game/FreeAnimsMixPack", r"Sword", []),
+    ("Free 100 Animations", "/Game/Vendor/Free100Animations", r"Blade|Sword", [])]
+SCHWERT_POSES = ["Stehen", "Ziehen/Wegstecken", "Gehen", "Gehen in Kampfhaltung", "Laufen", "Laufen in Kampfhaltung", "Sprinten",
+                 "Start/Stopp", "Drehen", "Geduckt", "Leichte Angriffe/Kombos", "Schwere Angriffe/Aufladen", "Lauf-/Sprung-/Luftangriffe",
+                 "Block", "Bewegen im Block", "Parade/Konter", "Hinrichtung/Schleich-Angriff", "Opfer (Hinrichtung)", "Ausweichen/Rolle",
+                 "Springen/Fallen/Klettern", "Treffer/Niederschlag/Aufstehen", "Tod", "Blickrichtung", "Gesten/Benutzen", "Sonstiges"]
+
+
+def schwert_pose(pfad):
+    n = pfad.split("/")[-1]
+    has = lambda rx, s=n: re.search(rx, s, re.I)
+    for pose, rx in (("Blickrichtung", r"AimOffset|(?-i:AO_)|_AO$|LookAt|_Look[A-Z]*_Add|Blade_(Centered|High|Low)|^Sword1h_[LRC]C$"),
+                     ("Opfer (Hinrichtung)", r"Execution_Target|Victim|_Target"),
+                     ("Tod", r"Death|Dead|Dying|_Die"), ("Hinrichtung/Schleich-Angriff", r"Execut|Assas|Takedown|Finisher|Stealth_?Attack|Backstab"),
+                     ("Gesten/Benutzen", r"Taunt|Victory|Vicotry|Defeat|Surrender|Kneel|Pick_?Up|Potion|(^|_)Eat|Heal|Interaction|Throw|Prepare|BeltAdjust|Inspect|Sharpen|swordplay"),
+                     ("Treffer/Niederschlag/Aufstehen", r"(?<!Block_)Hit(?!_Break)|Hurt|Knock|Get_?Up|Stagger|Stun|Impact|Flinch|Reaction"),
+                     ("Parade/Konter", r"Parry|Counter|Riposte"), ("Ausweichen/Rolle", r"Dodge|Dodgle|Roll|Evade|Dash(?!_Air_Attack)|Sidestep|Skip_|Piruette"),
+                     ("Ziehen/Wegstecken", r"Equip|Unequip|Sheath|Unsheath|Draw|Holster|PutAway|Put_Away|PullOut|Relaxed2Combat|(Lower|Rise)Weapons|Idle_To_Idle_Combat|Idle_Combat_To_Idle|_to_(Walk|Run)_Combat|Combat_to_(Walk|Run)"),
+                     ("Start/Stopp", r"Brake")):
+        if has(rx):
+            return pose
+    angriff = has(r"Attack|(?<!Walk_)Combo|Slash|Swing|Strike|Stab|Thrust|Cut|Chop|Kick|Bash|Hack|Lunge|_A[0-9]|Light|Heavy|Power|Charge|Smash")
+    if angriff:
+        if has(r"Run|Sprint|Jump|Air|Dash|Leap|Up_"):
+            return "Lauf-/Sprung-/Luftangriffe"
+        if has(r"Power|Heavy|Charge|Strong|Smash"):
+            return "Schwere Angriffe/Aufladen"
+        return "Leichte Angriffe/Kombos"
+    if has(r"Block|Guard|Defend|Shield_?Up"):
+        return "Bewegen im Block" if has(r"Walk|Run|Strafe|Move|Turn") else "Block"
+    if has(r"Jump|Fall|Land|Climb"):
+        return "Springen/Fallen/Klettern"
+    if has(r"Crouch|(^|_)Cr_|Sneak"):
+        return "Geduckt"
+    if has(r"Turn|Rotate|Pivot"):
+        return "Drehen"
+    if has(r"Start|Stop|_2_|_to_"):
+        return "Start/Stopp"
+    kampf = has(r"Combat|Battle|Ready|Fight") or has(r"/02_Walk_Combat/|/02_Run_Combat/", pfad)
+    if has(r"Sprint|Fast"):
+        return "Sprinten"
+    if has(r"Walk"):
+        return "Gehen in Kampfhaltung" if kampf else "Gehen"
+    if has(r"Run|Jog|Strafe|Locomotion|Move"):
+        return "Laufen in Kampfhaltung" if kampf else "Laufen"
+    if has(r"Idle|Stand|Breath|Wait|Rest|Pose"):
+        return "Stehen"
+    return "Sonstiges"
+
+
+if SCHWERT:
+    packs = collections.OrderedDict()
+    klassen = [unreal.TopLevelAssetPath("/Script/Engine", "AnimSequence")]
+    for name, ordner, filt, weg in SCHWERT_QUELLEN:
+        flt = unreal.ARFilter(class_paths=klassen, recursive_classes=True, package_paths=[ordner], recursive_paths=True)
+        neu = collections.defaultdict(list)
+        for ad in unreal.AssetRegistryHelpers.get_asset_registry().get_assets(flt):
+            p = str(ad.package_name)
+            if any(w in p for w in weg) or (filt and not re.search(filt, p[len(ordner):], re.I)) or HELPER.search(p.split("/")[-1]):
+                continue
+            neu[schwert_pose(p[len(ordner):])].append(p)
+        if neu:
+            packs[name] = neu
+    if PROBE:
+        for pk, ps in packs.items():
+            pa = pk.encode("ascii", "replace").decode()   # Fernausgabe ist cp1252 (das Fragezeichen-Zeichen bricht ab)
+            print(TAG, "PROBE", pa, sum(len(v) for v in ps.values()), {k: len(v) for k, v in ps.items()})
+            print(TAG, "PROBE-SONST", pa, [x.split("/")[-1] for x in ps.get("Sonstiges", [])][:40])
+        raise SystemExit
+
 # ---- Aufteilung in Karten (eine Karte mit allem bräuchte ~28 GB) – Nummern laufen über alle Karten durch
 KAMPF = {"Mega Spear", "Archer Animset Pro", "Third Person Archery", "Bow MocapAnimPack", "Flexible Combat", "Close Combat",
          "Fantasy Characters", "Combat Magic", "RamsterZ", "Free Anims Mix"}
@@ -207,6 +298,8 @@ if SCHWIMM:
     TEILE = [("L_Sichtung_5_Schwimmen", lambda p: True)]
 if BOGEN:
     TEILE = [("L_Sichtung_6_Bogen", lambda p: True)]
+if SCHWERT:
+    TEILE = [("L_Sichtung_11_Schwert", lambda p: True)]
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 
@@ -224,7 +317,7 @@ def sign(text, loc, size, label):
 
 
 STEP, ROW, PACKGAP, MAXCOL = 220.0, 420.0, 900.0, 40
-if BOGEN:   # S7even 18.10.: „nimm dir ruhig mehr Platz“
+if BOGEN or SCHWERT:   # S7even 18.10.: „nimm dir ruhig mehr Platz“
     STEP, ROW, PACKGAP = 320.0, 650.0, 1600.0
 # Feste Reihen-Reihenfolge in JEDEM Paket (S7even 11.10.: „immer die gleiche Reihenfolge Idle … usw.“), leere Reihen bleiben stehen
 POSE_ORDER = ["Stehen", "Gehen/Laufen", "Sprinten", "Drehen/Start/Stopp", "Ducken/Kriechen", "Springen/Fallen/Landen",
@@ -234,7 +327,9 @@ if SCHWIMM:
     POSE_ORDER = [pz for pz, _ in SWIM_POSES]
 if BOGEN:
     POSE_ORDER = BOGEN_POSES
-PRE = "S" if SCHWIMM else "B" if BOGEN else ""
+if SCHWERT:
+    POSE_ORDER = SCHWERT_POSES
+PRE = "S" if SCHWIMM else "B" if BOGEN else "W" if SCHWERT else ""
 index, missing, nr, done_packs = {}, [], 0, set()
 for mapname, sel in TEILE:
     my = sorted([(pk, ps) for pk, ps in packs.items() if pk not in done_packs and sel(pk)], key=lambda t: t[0].lower())   # Pakete alphabetisch
@@ -298,8 +393,8 @@ for mapname, sel in TEILE:
     unreal.log_warning(f"{TAG} {mapname}: {n_map} Figuren ({', '.join(pk for pk, _ in my)})")
     unreal.SystemLibrary.collect_garbage()
 entf = {str(10000 + i): {"paket": r[0], "pose": r[1], "name": r[2], "pfad": r[3], "grund": r[4]} for i, r in enumerate(removed)}
-json.dump({"index": index, "fehlt": missing, "entfernt": entf}, open(SAVED + ("sichtung_schwimmen.json" if SCHWIMM else "sichtung_bogen.json" if BOGEN else "sichtung_karte.json"), "w", encoding="utf-8"), ensure_ascii=False)
-if not ASH and not SCHWIMM and not BOGEN:
+json.dump({"index": index, "fehlt": missing, "entfernt": entf}, open(SAVED + ("sichtung_schwimmen.json" if SCHWIMM else "sichtung_bogen.json" if BOGEN else "sichtung_schwert.json" if SCHWERT else "sichtung_karte.json"), "w", encoding="utf-8"), ensure_ascii=False)
+if not ASH and not SCHWIMM and not BOGEN and not SCHWERT:
     lines = ["# Sichtungs-Karten: entfernte Animationen", "",
              "Nicht auf die Sichtungs-Karten `/Game/Sichtung/L_Sichtung_1…4` gestellt. **Die Dateien selbst liegen weiter im Lager**; gelöscht",
              "wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (Filter beim Aufbau).", ""]

@@ -854,6 +854,15 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - Die Sichtungs-Seite (Artifact „Ash Animations-Sichtung“) zeigt zu jedem Platz die passenden Kandidaten mit derselben Nummer.
 - Karten neu bauen / Pakete herunternehmen macht Claude per Skript (`Tools/sichtung_karte.py`, `sichtung_karten_pruefen.py`);
   Figuren von Hand löschen geht auch – danach kurz Bescheid geben, damit Liste und Seite nachgezogen werden.
+- **Schwert-Karte** `L_Sichtung_11_Schwert` (23.10.): alle Schwert-Animationen aller Lager-Pakete, 1433 Figuren mit Nummern
+  **W1–W1437** – 9CG W1–418, Essential Sword & Shield W419–797, Flexible Combat W798–849, kleine Pakete W850–887 (Free 100, Free Anims Mix,
+  Modern RPG, Open World Locomotion, Quaternius, RamsterZ), Simple Survival 1H W888–1111, SnS Animset Pro W1112–1253, Sword Animset Pro
+  W1254–1437. Reihen je Paket: 1 Stehen, 2 Ziehen/Wegstecken, 3 Gehen, 4 Gehen in Kampfhaltung, 5 Laufen, 6 Laufen in Kampfhaltung,
+  7 Sprinten, 8 Start/Stopp, 9 Drehen, 10 Geduckt, 11 Leichte Angriffe/Kombos, 12 Schwere Angriffe/Aufladen, 13 Lauf-/Sprung-/Luftangriffe,
+  14 Block, 15 Bewegen im Block, 16 Parade/Konter, 17 Hinrichtung/Schleich-Angriff, 18 Opfer, 19 Ausweichen/Rolle, 20 Springen/Fallen/
+  Klettern, 21 Treffer/Niederschlag/Aufstehen, 22 Tod, 23 Blickrichtung, 24 Gesten/Benutzen. Doppelte fehlen (9CG nur UE5-Skelett ohne
+  Root-Motion-Kopien, Kubold nur In-Place). Neu bauen: `ue_remote.py "G:/Game/Tools/sichtung_karte.py schwert" --project AshLager`
+  (ändert die W-Nummern), nur zählen: `… schwert probe`. Index: `AshLager/Saved/sichtung_schwert.json`.
 
 
 ## 40. Bewegung: wo stelle ich was ein? (eigene Bewegung, 12.10.)
