@@ -5,7 +5,7 @@ Prüfseite mit Urteils-Knöpfen (Teil 1, Teil 2, Kampfbewegung, Entscheidungen E
 Seit 23.10. abends (Teil 3): Schläge, Stehen und Kampfbewegung aus BCD CoolSword V3, schwere Kombo mit Aufladen – Punkte 12, 13, 21, 22, 24, 25 gelten dafür.
 
 Stand 22.10.2026. Plan: [2026-10-21-schwert.md](../superpowers/plans/2026-10-21-schwert.md). Ort für alle Punkte: `L_AshTests`,
-Testkiste mit der Beute-Liste `Ash_Debug_Metall` (enthält Eisen-, Holz-, Stahlschwert und Ahnenklinge). Urteile: passt / falsch / später.
+Testkiste mit der Beute-Liste `Ash_Debug_Metall` (enthält Eisen-, Holz-, Stahlschwert und Ahnenklinge). Seit 24.10. liegen alle vier auch auf dem Schwert-Tisch in der Mitte des Ausrüstungsraums (`Tools/place_schwert_tisch.py`). Urteile: passt / falsch / später.
 Die Angriffs-Animationen sind noch die alten ESRPG-Einhand-Clips – sie kommen in Teil 2 neu. Hier geht es nur um Gegenstand, Lage und Werte.
 
 | Nr. | So geht's | Erwartet | Urteil |
