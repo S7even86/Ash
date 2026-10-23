@@ -36,4 +36,4 @@ Kampfecke mit Übungspuppe `Kampf_Puppe_A` und Banditen `Kampf_Bandit_A`. Ein Sc
 | 17 | Geduckt hinter ahnungslosen Banditen + Linksklick; wehrlosen Banditen von vorn. | Schleich-Angriff bzw. Hinrichtung wie bisher (bisherige Clips, gepaart mit der Gegner-Animation). | |
 | 18 | Wie weit tragen die Hiebe? Mehrere Kombos hintereinander. | Höchstens etwa 1 m je Hieb, Figur rutscht nicht aus der Kapsel. | |
 | 19 | Mit Faust und Bogen kurz gegenprüfen (Faust-Kombo, Faust-Block, Bogen-Nahkampf F). | Alles wie vorher. | |
-| 20 | Play-Prüfungen (Bildschirm an): `Tools/run_check.sh "Tools/check_gasp_bewegung.py schwert_rechts_bew" ASH-GASPBEW` und `schwert_kampf_bew`, dazu `faust_kombo_bew`, `faust_block_bew`. | PASSED. | |
+| 20 | (23.10. früh von Claude erledigt: schwert_rechts_bew, schwert_kampf_bew, faust_block_bew, faust_kombo_bew PASSED) Play-Prüfungen (Bildschirm an): `Tools/run_check.sh "Tools/check_gasp_bewegung.py schwert_rechts_bew" ASH-GASPBEW` und `schwert_kampf_bew`, dazu `faust_kombo_bew`, `faust_block_bew`. | PASSED. | |

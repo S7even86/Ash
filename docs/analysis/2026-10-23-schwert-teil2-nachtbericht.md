@@ -19,7 +19,7 @@ Plan: [2026-10-23-schwert-teil2.md](../superpowers/plans/2026-10-23-schwert-teil
   die vier Schwerter (6b09d5bad, 6c8838544).
 - **Schwung-Ton** (Realistic Sword Swoosh) in allen Schwert-Schlägen (c8f2b90fb).
 - **Prüfungen ohne Play:** `schwert_kampf.py pruefen` PASSED, `bewegung_setup.py aktionen_pruefen` OK, `halterung_pruefen` OK.
-  Play-Prüfungen für den Morgen: `check_gasp_bewegung.py schwert_rechts_bew` (umgeschrieben), `schwert_kampf_bew` (neu) – **noch nicht gelaufen**.
+  Play-Prüfungen 23.10. früh (Bildschirm an): `schwert_rechts_bew`, `schwert_kampf_bew`, Gegenprobe `faust_block_bew`, `faust_kombo_bew` – alle PASSED.
 
 ## Entscheidungen
 - Eigener Bau statt Gerüst (S7even 22.10.: Hyper nicht, ACF zu teuer). Paket: 9CG (von S7even gekauft).
@@ -46,7 +46,7 @@ Plan: [2026-10-23-schwert-teil2.md](../superpowers/plans/2026-10-23-schwert-teil
 - `halterung_pruefen` war seit der Namensordnung 20.10. für die Bogen-Zieh-Clips falsch (prüfte `Bow_*`), mitkorrigiert.
 
 ## Offen
-- **Handtest** (Punkte 10–20) und die zwei Play-Prüfungen mit eingeschaltetem Bildschirm.
+- **Handtest** (Punkte 10–19); Play-Prüfungen sind PASSED (23.10. früh).
 - **Binär gespeichert, aber nicht committet:** `AC_AshKampf`, `AC_AshHolster`, `BP_AshPlayerCharacter`, `DT_AshAnimations_Player`,
   `BP_PlayerManagerComponent` – sie enthielten schon vorher fremde, nicht committete Änderungen anderer Chats. S7even entscheidet, wann
   sie zusammen committet werden.
