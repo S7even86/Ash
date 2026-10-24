@@ -2447,5 +2447,12 @@ S7even: „einen mit den Anim_PS_ … powerfulSword“. Gleicher Bau wie §52.1,
   die Kamera-Richtung. Jetzt (`lager_hs_spieler.py PS feinschliff`):
   - Character Movement: Max Acceleration 1200 (Anfahren etwa 0,3 s), Braking Deceleration Walking 1000 und Braking Friction Factor 0
     (Bremsen 0,36 s, gemessen), Use Controller Desired Rotation an mit Rotation Rate 540°/s statt Use Controller Rotation Yaw.
-  - Bewegungsraum `BS_PS_Bewegung`: Richtung mit Wrap Input und 0,2 s Glättung, Tempo 0,12 s Glättung (Axis Settings → Interpolation).
+  - Bewegungsraum `BS_PS_Bewegung`: Richtung mit Wrap Input und 0,1 s Glättung, Tempo 0,12 s Glättung (Axis Settings → Interpolation).
   - Nur an der PS-Figur; V1/V2 und BCD unverändert.
+- **Füße rutschen beim Laufen (25.10., S7even: „Joggen/Rennen sieht nicht gut aus“, Füße rutschen, schräg/seitwärts):** Messung im Spiel
+  am Fußballen je Bodenphase: Die Powerful-Sword-Laufclips haben **ungleich lange Schritte** – vorwärts sitzt bei Rate 0,85 der rechte
+  Fuß sauber (~40 cm/s, so viel wie beim sauberen DSS3-Laufen), der linke gleitet über 100; bei Rate 1,05 umgekehrt. Ihr Wurzelweg
+  ist außerdem zu lang (vorwärts Wurzel 352, Füße ~240 cm/s; schräg Wurzel ~500). Keine einzelne Rate passt für beide Füße.
+  Jetzt: Laufen 300, Sprint 400, Rate je Lauf-Probe = Mittel aus Wurzel- und Fuß-Rate (`fuss_tempo` im Skript), Richtungs-Glättung
+  0,1 s. Ganz weg ginge es nur mit Fuß-IK (die Clips haben bewegte `ik_foot_l/r`; Stride Warping bräuchte das Plugin Animation
+  Warping, im Lager aus) oder mit anderen Lauf-Clips.

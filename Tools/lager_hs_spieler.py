@@ -51,7 +51,7 @@ SPRINT = RUN + "F_RM"
 KAT = CM + "Animations/KatanaAnims/Evade/"
 AUSWEICHEN = {"Vor": KAT + "Anim_Katana_Dodge", "Links": DSS + "Dodge/Anim_DSS3_Dodge_L_RM", "Rechts": DSS + "Dodge/Anim_DSS3_Dodge_R_RM", "Zurueck": KAT + "Anim_Katana_Evade"}
 AUSW_NAME = lambda k: f"M_Ausweichen_{k}" + ("_Katana" if "Katana" in AUSWEICHEN[k] else "")   # neuer Name statt alte Montage löschen
-LAUF, RENN = (350.0, 500.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Laufen ~350, DSS3 ~430 cm/s
+LAUF, RENN = (300.0, 400.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Füße laufen nur ~240–370 cm/s, DSS3 ~430
 KUBOLD_SKELETT = "/Game/Vendor/SwordAnimsetPro/UE4_Mannequin/Mesh/UE4_Mannequin_Skeleton"
 
 
@@ -66,6 +66,26 @@ def tempo(seq):
     L = seq.get_play_length()
     d = AL.get_bone_pose_for_time(seq, "root", L, False).translation - AL.get_bone_pose_for_time(seq, "root", 0.0, False).translation
     return d.length() / L
+
+
+def fuss_tempo(seq):
+    # Tempo des aufgesetzten Fußes relativ zur Wurzel (Median über beide Füße, Fuß höchstens 4 cm über seinem Tiefstpunkt). Grund: Bei den
+    # Powerful-Sword-Laufclips ist der Wurzelweg zu lang (vorwärts Wurzel 352, Füße ~240 cm/s) -> Füße rutschen. Gegenprobe DSS3 Run_F: 97 %.
+    import statistics
+    L, n = seq.get_play_length(), 80
+    dt = L / n
+    werte = []
+    for s in "lr":
+        pts = []
+        for i in range(n + 1):
+            T = None
+            for b in ("pelvis", f"thigh_{s}", f"calf_{s}", f"foot_{s}"):
+                x = AL.get_bone_pose_for_time(seq, b, i * dt, False)
+                T = x if T is None else unreal.MathLibrary.compose_transforms(x, T)
+            pts.append(T.translation)
+        zmin = min(q.z for q in pts)
+        werte += [((pts[i + 1].x - pts[i].x) ** 2 + (pts[i + 1].y - pts[i].y) ** 2) ** .5 / dt for i in range(n) if pts[i].z < zmin + 4 and pts[i + 1].z < zmin + 4]
+    return statistics.median(werte)
 
 
 if PART == "vorbereiten":
@@ -101,6 +121,8 @@ if PART == "vorbereiten":
         s.set_editor_property("animation", seq)
         s.set_editor_property("sample_value", unreal.Vector(float(d), v, 0.0))
         r = round(v / tempo(seq), 2) if v else 1.0
+        if N == "PS" and v >= LAUF:   # PS-Laufen: linker und rechter Schritt ungleich lang, Wurzelweg passt zum einen, Fuß-Tempo zum anderen -> Mittelweg
+            r = round((r + v / fuss_tempo(seq)) / 2, 2)
         s.set_editor_property("rate_scale", r)
         smp.append(s)
         raten.append((seq.get_name()[5:], d, int(v), r))
@@ -192,7 +214,7 @@ if PART == "feinschliff":
     ps[0].set_editor_property("wrap_input", True)   # Richtung: Glättung über ±180 hinweg (rückwärts) ohne Umweg über vorn
     bs.set_editor_property("blend_parameters", ps)
     ip = list(bs.get_editor_property("interpolation_param"))
-    for i, zeit in ((0, 0.2), (1, 0.12)):   # Richtung, Tempo (Sekunden)
+    for i, zeit in ((0, 0.1), (1, 0.12)):   # Richtung, Tempo (Sekunden); Richtung kurz, sonst rutschen die Füße beim Drehen
         ip[i].set_editor_property("interpolation_time", zeit)
         ip[i].set_editor_property("interpolation_type", unreal.FilterInterpolationType.BSIT_AVERAGE)
     bs.set_editor_property("interpolation_param", ip)
