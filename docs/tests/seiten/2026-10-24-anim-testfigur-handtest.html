@@ -1,0 +1,220 @@
+<title>Handtest Schwert-Testfigur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: eine Spalte Prüfpunkte, nach Bereichen gruppiert; oben Fortschritt, unten die Satz-Wahl. Stahl-Grau mit Messing-Akzent (Schwertgriff). */
+:root {
+  --bg: #eef0f1; --flaeche: #ffffff; --linie: #d5d9dd; --text: #1d2329; --leise: #5c6670;
+  --akzent: #8a6a1f; --akzent-hell: #f3ead3;
+  --gut: #2e7d4f; --gut-hell: #dcefe3; --schlecht: #b3372f; --schlecht-hell: #f6dedb; --spaeter: #9a6a00; --spaeter-hell: #f6ecd2;
+  --f-titel: "Barlow Condensed", "Arial Narrow", sans-serif; --f-text: "Source Sans 3", "Segoe UI", sans-serif; --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #13171b; --flaeche: #1b2126; --linie: #2c343b; --text: #e3e7ea; --leise: #98a3ad;
+  --akzent: #d9b25a; --akzent-hell: #3a3220;
+  --gut: #6cc690; --gut-hell: #1f3528; --schlecht: #ec7d74; --schlecht-hell: #3d2220; --spaeter: #e2b54c; --spaeter-hell: #3a301a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #13171b; --flaeche: #1b2126; --linie: #2c343b; --text: #e3e7ea; --leise: #98a3ad;
+  --akzent: #d9b25a; --akzent-hell: #3a3220;
+  --gut: #6cc690; --gut-hell: #1f3528; --schlecht: #ec7d74; --schlecht-hell: #3d2220; --spaeter: #e2b54c; --spaeter-hell: #3a301a; color-scheme: dark }
+body { background: var(--bg); color: var(--text); font-family: var(--f-text); font-size: 16px; line-height: 1.5; }
+.seite { max-width: 860px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+h1, h2 { font-family: var(--f-titel); font-weight: 700; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.05; }
+h2 { font-size: 24px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+h2 small { font-family: var(--f-text); font-weight: 400; font-size: 14px; color: var(--leise); }
+.kopf { display: grid; gap: 10px; }
+.kopf p { margin: 0; color: var(--leise); max-width: 65ch; }
+code { font-family: var(--f-mono); font-size: .86em; background: var(--akzent-hell); padding: 1px 5px; border-radius: 4px; }
+.stand { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.chip { font-size: 14px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche); }
+.chip.gut { color: var(--gut); border-color: var(--gut); } .chip.schlecht { color: var(--schlecht); border-color: var(--schlecht); } .chip.spaeter { color: var(--spaeter); border-color: var(--spaeter); }
+.leiste { height: 6px; border-radius: 3px; background: var(--linie); overflow: hidden; flex: 1 1 160px; min-width: 120px; }
+.leiste > span { display: block; height: 100%; background: var(--akzent); width: 0; transition: width .3s; }
+.hinweis { font-size: 14px; padding: 10px 12px; border-radius: 8px; background: var(--spaeter-hell); color: var(--text); border: 1px solid var(--spaeter); }
+.bereich { display: grid; gap: 12px; }
+.punkt { background: var(--flaeche); border: 1px solid var(--linie); border-left: 5px solid var(--linie); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; }
+.punkt[data-urteil="passt"] { border-left-color: var(--gut); } .punkt[data-urteil="falsch"] { border-left-color: var(--schlecht); } .punkt[data-urteil="spaeter"] { border-left-color: var(--spaeter); }
+.punkt-kopf { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.nr { font-family: var(--f-titel); font-weight: 700; font-size: 22px; color: var(--akzent); min-width: 2ch; font-variant-numeric: tabular-nums; }
+.ort { font-weight: 600; }
+dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
+dt { color: var(--leise); font-size: 14px; padding-top: 2px; } dd { margin: 0; min-width: 0; }
+@media (max-width: 520px) { dl { grid-template-columns: minmax(0, 1fr); } dt { padding-top: 6px; } }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; font-size: 15px; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--linie); background: var(--bg); color: var(--text); cursor: pointer; }
+button:hover { border-color: var(--leise); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+button[aria-pressed="true"].b-passt, button[aria-pressed="true"].b-gut { background: var(--gut-hell); border-color: var(--gut); color: var(--gut); font-weight: 600; }
+button[aria-pressed="true"].b-falsch, button[aria-pressed="true"].b-nein { background: var(--schlecht-hell); border-color: var(--schlecht); color: var(--schlecht); font-weight: 600; }
+button[aria-pressed="true"].b-spaeter, button[aria-pressed="true"].b-geht { background: var(--spaeter-hell); border-color: var(--spaeter); color: var(--spaeter); font-weight: 600; }
+textarea { font: inherit; font-size: 15px; width: 100%; min-height: 40px; resize: vertical; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--linie); background: var(--bg); color: var(--text); box-sizing: border-box; }
+.gespeichert { font-size: 13px; color: var(--leise); min-height: 1em; }
+.saetze { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.satz { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 8px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.satz.sieger { border: 2px solid var(--akzent); background: var(--akzent-hell); }
+.satz-kopf { display: flex; gap: 8px; align-items: baseline; } .satz-kopf .nr { font-size: 20px; }
+.satz .knoepfe button { padding: 5px 10px; font-size: 14px; }
+.b-sieger { width: 100%; }
+.satz.sieger .b-sieger { background: var(--akzent); color: var(--flaeche); border-color: var(--akzent); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .leiste > span { transition: none; } }
+</style>
+
+<div class="seite">
+  <header class="kopf">
+    <h1>Handtest Schwert-Testfigur</h1>
+    <p>Stand 24.10. Je Punkt ein Urteil, bei „falsch“ bitte kurz notieren, was du siehst. Alles wird sofort gespeichert, ich lese es danach aus. Bedienung: Anleitung §51; die Test-Figur bekommst du auf L_AshTests über den Kasten in der Test-Ecke östlich vom Start.</p>
+    <div class="stand" aria-live="polite">
+      <div class="leiste" aria-hidden="true"><span id="fortschritt"></span></div>
+      <span class="chip" id="z-offen">15 offen</span>
+      <span class="chip gut" id="z-passt">0 passt</span>
+      <span class="chip schlecht" id="z-falsch">0 falsch</span>
+      <span class="chip spaeter" id="z-spaeter">0 später</span>
+    </div>
+    <div class="hinweis" id="ohne-speicher" hidden>Der Speicher ist gerade nicht erreichbar (nicht angemeldet?). Du kannst klicken, aber die Urteile gehen beim Schließen verloren.</div>
+  </header>
+  <main id="bereiche" class="seite" style="padding:0"></main>
+  <section class="bereich" aria-labelledby="h-saetze">
+    <h2 id="h-saetze">Welcher Satz gefällt dir? <small>je Satz ein Urteil, dazu einen Sieger wählen – den baue ich in die echte Figur ein</small></h2>
+    <div class="saetze" id="saetze"></div>
+  </section>
+</div>
+
+<script>
+const BEREICHE = [
+  { titel: "Echte Spielfigur", hinweis: "normal spielen, nicht die Test-Figur", punkte: [
+    { nr: 10, ort: "echte Spielfigur", wie: "Mit Schwert stehen, laufen, sprinten, Hieb-Ende abwarten, ducken, springen", soll: "Beim Laufen folgt der Oberkörper den Beinen. Geduckt und in der Luft kommt die Steh-Haltung; beim Sprung wechselt sie kurz." },
+    { nr: 12, ort: "echte Figur und alle Sätze", wie: "Block (Strg) an und aus, Sprint an und aus", soll: "Das Schwert dreht sich weich in den 9CG-Griff und zurück, kein Sprung. Die Klinge steckt nicht im Körper." },
+    { nr: 13, ort: "echte Figur", wie: "Sprinten, dann Sprint loslassen", soll: "Das Schwert bleibt in der Hand." },
+    { nr: 14, ort: "echte Figur", wie: "Mit gezogenem Schwert stehen, von der Seite ansehen", soll: "Kein Bauch mehr. Wirkt es zu steif oder noch zu rund, notiere das (Stellknopf AUFRICHTEN)." } ] },
+  { titel: "Test-Figur bedienen", hinweis: "", punkte: [
+    { nr: 1, ort: "L_AshTests, Test-Ecke östlich vom Start (blaues Schild „Animations-Test“)", wie: "In den Kasten laufen", soll: "Die Karte lädt neu, du spielst die Test-Figur, das Schwert liegt in der Schnellleiste." },
+    { nr: 2, ort: "überall", wie: "Schwert ziehen, Bild auf mehrmals drücken", soll: "Oben steht „Satz N: Name“, dazu die geliehenen Teile; die Haltung wechselt sofort." },
+    { nr: 3, ort: "überall", wie: "Bild ab", soll: "Ein Satz zurück; nach Satz 1 kommt Satz 18." },
+    { nr: 9, ort: "danach", wie: "Play beenden und neu starten", soll: "Wieder die normale Spielfigur, Schwert-Kampf wie vorher (Satz 1)." } ] },
+  { titel: "Je Satz durchspielen", hinweis: "auf der Wiese", punkte: [
+    { nr: 4, ort: "Wiese", wie: "Je Satz: stehen, gehen (Gehen-Taste), laufen, sprinten, seitwärts, rückwärts", soll: "Die Beine passen zur Richtung, kein Rutschen. Jeder Satz läuft im Tempo seines Pakets." },
+    { nr: 5, ort: "Wiese", wie: "Je Satz: Linksklick 4×, Rechtsklick 3×, Sprint + Linksklick", soll: "Vier leichte und drei schwere Hiebe des Satzes, dazu der Lauf-Angriff." },
+    { nr: 6, ort: "Wiese", wie: "Je Satz: Strg halten (Block), wegstecken, ziehen", soll: "Block-Haltung und Ziehen aus dem Satz, oder aus BCD, wenn geliehen." } ] },
+  { titel: "Griff und Haltung", hinweis: "", punkte: [
+    { nr: 7, ort: "Satz 6 (9CG)", wie: "Schwert in der Hand ansehen", soll: "Die Klinge liegt wie im 9CG-Paket (eigener Griff)." },
+    { nr: 8, ort: "Sätze 7, 9, 10 (Essential, Flexible, Quaternius)", wie: "Schwert in der Hand ansehen", soll: "Griff geschätzt (BCD-Griff). Notiere, wo die Klinge falsch zeigt." },
+    { nr: 11, ort: "Sätze 8 und 14 (Simple Survival)", wie: "Laufen ansehen", soll: "Bekannt: die Klinge geht durchs Bein (Griff nur geschätzt). Notiere, ob das Paket bleiben soll." },
+    { nr: 15, ort: "Test-Figur Sätze 6, 8, 10 (und 1)", wie: "Mit gezogenem Schwert stehen, von der Seite ansehen", soll: "Kein Bauch (Steh-Clips aufgerichtet)." } ] },
+];
+const SAETZE = ["BCD CoolSword V3 (heute im Spiel)", "BCD CoolSword V2", "BCD CoolSword (erste Fassung)", "Kubold Sword Animset Pro", "Kubold SnS (Schwert und Schild)",
+  "9CG Sword Animation Pack", "Essential Sword & Shield", "Simple Survival (Einhand)", "Flexible Combat (Axt und Schild)", "Quaternius (Bewegung aus BCD)",
+  "BCD-Hiebe + Kubold-Bewegung", "BCD-Hiebe + 9CG-Bewegung", "Kubold-Hiebe + BCD-Bewegung", "BCD-Hiebe + Simple-Survival-Bewegung",
+  "SnS-Hiebe + Kubold-Bewegung", "BCD-V2-Hiebe + V3-Bewegung", "Kubold leicht + BCD schwer", "kleine Pakete + BCD"];
+const URTEILE = [["passt", "passt"], ["falsch", "falsch"], ["spaeter", "später"]];
+const SATZ_URTEILE = [["gut", "gefällt mir"], ["geht", "geht so"], ["nein", "nein"]];
+const ALLE = BEREICHE.flatMap(b => b.punkte);
+const id2 = n => String(n).padStart(2, "0");
+const zustand = { punkte: {}, saetze: {}, sieger: null };   // Spiegel des Speichers (oder lokal, wenn kein Speicher)
+let db = null;
+
+function el(tag, attrs = {}, ...kinder) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "text") e.textContent = v; else e.setAttribute(k, v); }
+  for (const k of kinder) e.append(k);
+  return e;
+}
+
+function baue() {
+  const main = document.getElementById("bereiche");
+  for (const b of BEREICHE) {
+    const sek = el("section", { class: "bereich" });
+    const h = el("h2", { text: b.titel });
+    if (b.hinweis) h.append(el("small", { text: b.hinweis }));
+    sek.append(h);
+    for (const p of b.punkte) {
+      const k = "p" + id2(p.nr);
+      const notiz = el("textarea", { id: "n-" + k, rows: "1", placeholder: "Notiz (was siehst du?)", "aria-label": "Notiz zu Punkt " + p.nr });
+      const knoepfe = el("div", { class: "knoepfe", role: "group", "aria-label": "Urteil Punkt " + p.nr });
+      for (const [wert, text] of URTEILE) {
+        const btn = el("button", { type: "button", class: "b-" + wert, "aria-pressed": "false", "data-wert": wert, text });
+        btn.addEventListener("click", () => speichern(k, { urteil: zustand.punkte[k]?.urteil === wert ? "" : wert, notiz: notiz.value }));
+        knoepfe.append(btn);
+      }
+      notiz.addEventListener("change", () => speichern(k, { urteil: zustand.punkte[k]?.urteil || "", notiz: notiz.value }));
+      sek.append(el("article", { class: "punkt", id: k, "data-urteil": "" },
+        el("div", { class: "punkt-kopf" }, el("span", { class: "nr", text: String(p.nr) }), el("span", { class: "ort", text: p.ort })),
+        el("dl", {}, el("dt", { text: "So geht's" }), el("dd", { text: p.wie }), el("dt", { text: "Erwartet" }), el("dd", { text: p.soll })),
+        knoepfe, notiz, el("div", { class: "gespeichert", id: "g-" + k })));
+    }
+    main.append(sek);
+  }
+  const box = document.getElementById("saetze");
+  SAETZE.forEach((name, i) => {
+    const k = "s" + id2(i + 1);
+    const notiz = el("textarea", { id: "n-" + k, rows: "1", placeholder: "Notiz", "aria-label": "Notiz zu Satz " + (i + 1) });
+    const knoepfe = el("div", { class: "knoepfe", role: "group", "aria-label": "Urteil Satz " + (i + 1) });
+    for (const [wert, text] of SATZ_URTEILE) {
+      const btn = el("button", { type: "button", class: "b-" + wert, "aria-pressed": "false", "data-wert": wert, text });
+      btn.addEventListener("click", () => satzSpeichern(k, { urteil: zustand.saetze[k]?.urteil === wert ? "" : wert, notiz: notiz.value }));
+      knoepfe.append(btn);
+    }
+    notiz.addEventListener("change", () => satzSpeichern(k, { urteil: zustand.saetze[k]?.urteil || "", notiz: notiz.value }));
+    const sieger = el("button", { type: "button", class: "b-sieger", "aria-pressed": "false", text: "Das ist mein Sieger" });
+    sieger.addEventListener("click", () => siegerSpeichern(zustand.sieger === i + 1 ? null : i + 1));
+    box.append(el("article", { class: "satz", id: k },
+      el("div", { class: "satz-kopf" }, el("span", { class: "nr", text: String(i + 1) }), el("span", { class: "ort", text: name })),
+      knoepfe, notiz, sieger));
+  });
+}
+
+function zeige() {
+  let z = { passt: 0, falsch: 0, spaeter: 0 };
+  for (const p of ALLE) {
+    const k = "p" + id2(p.nr), d = zustand.punkte[k] || {};
+    const art = document.getElementById(k);
+    art.dataset.urteil = d.urteil || "";
+    art.querySelectorAll("button[data-wert]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wert === d.urteil)));
+    const n = document.getElementById("n-" + k);
+    if (document.activeElement !== n) n.value = d.notiz || "";
+    document.getElementById("g-" + k).textContent = d.zeit ? "gespeichert " + new Date(d.zeit).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "";
+    if (z[d.urteil] !== undefined) z[d.urteil]++;
+  }
+  const fertig = z.passt + z.falsch + z.spaeter;
+  document.getElementById("z-offen").textContent = (ALLE.length - fertig) + " offen";
+  document.getElementById("z-passt").textContent = z.passt + " passt";
+  document.getElementById("z-falsch").textContent = z.falsch + " falsch";
+  document.getElementById("z-spaeter").textContent = z.spaeter + " später";
+  document.getElementById("fortschritt").style.width = (100 * fertig / ALLE.length) + "%";
+  SAETZE.forEach((_, i) => {
+    const k = "s" + id2(i + 1), d = zustand.saetze[k] || {};
+    const art = document.getElementById(k);
+    art.querySelectorAll("button[data-wert]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wert === d.urteil)));
+    const n = document.getElementById("n-" + k);
+    if (document.activeElement !== n) n.value = d.notiz || "";
+    art.classList.toggle("sieger", zustand.sieger === i + 1);
+    art.querySelector(".b-sieger").setAttribute("aria-pressed", String(zustand.sieger === i + 1));
+    art.querySelector(".b-sieger").textContent = zustand.sieger === i + 1 ? "Mein Sieger" : "Das ist mein Sieger";
+  });
+}
+
+async function speichern(k, werte) {
+  const body = { ...werte, punkt: Number(k.slice(1)), zeit: new Date().toISOString() };
+  zustand.punkte[k] = body; zeige();
+  if (db) { try { await db.collection("bewertung").doc(k).set(body); } catch (e) { document.getElementById("g-" + k).textContent = "nicht gespeichert: " + (e.message || e.code); } }
+}
+async function satzSpeichern(k, werte) {
+  const body = { ...werte, satz: Number(k.slice(1)), name: SAETZE[Number(k.slice(1)) - 1], zeit: new Date().toISOString() };
+  zustand.saetze[k] = body; zeige();
+  if (db) { try { await db.collection("saetze").doc(k).set(body); } catch (e) { /* Anzeige bleibt lokal */ } }
+}
+async function siegerSpeichern(nr) {
+  zustand.sieger = nr; zeige();
+  if (db) { try { await db.doc("wahl/sieger").set({ satz: nr, name: nr ? SAETZE[nr - 1] : "", zeit: new Date().toISOString() }); } catch (e) { /* lokal */ } }
+}
+
+baue(); zeige();
+(async () => {
+  db = window.claude ? await window.claude.use("db") : null;
+  if (!db) { document.getElementById("ohne-speicher").hidden = false; return; }
+  db.collection("bewertung").onSnapshot(s => { for (const d of s.docs) zustand.punkte[d.id] = d.data(); zeige(); });
+  db.collection("saetze").onSnapshot(s => { for (const d of s.docs) zustand.saetze[d.id] = d.data(); zeige(); });
+  db.doc("wahl/sieger").onSnapshot(d => { zustand.sieger = d.exists ? (d.data().satz || null) : null; zeige(); });
+})();
+</script>
