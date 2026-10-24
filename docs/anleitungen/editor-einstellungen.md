@@ -2198,6 +2198,13 @@ Die Kurve blendet mit der Animation über, deshalb gibt es keinen Sprung (Block 
 Bau: `node Tools/add_kampf.mjs griff9cg`, dann `node Tools/add_kampf.mjs schwert4 --only ArmOptik`, dann
 `schwert_kampf.py griffkurve`. Kommt eine 9CG-Rolle neu dazu, trägst du sie in `GRIFF9_ROLLEN` ein. Prüfung:
 `check_gasp_bewegung.py schwert_griff_bew` misst Stehen, Block, Joggen, den Übergang und den Sprint, mit Bildern.
+**Steh-Haltung aufgerichtet (24.10. abends, S7even: „die idle sieht aus als hat der typ einen riesen bauch“):** Der BCD-Steh-Clip lehnt den
+unteren Rücken zurück (spine_01→02 −13°, ohne Waffe 0°). Am MetaHuman-Körper wölbt sich dadurch der Bauch, das Original-Mannequin hat
+dieselbe Haltung. `schwert_kampf.py aufrichten` dreht spine_01 um `AUFRICHTEN` (10°) nach vorn und spine_03 genauso zurück. Danach
+liegen die Lendenwirbel bei −3°/+3°, Brust, Arme und Schwert behalten ihre Richtung. Mehr oder weniger: `AUFRICHTEN` ändern und den Teil
+neu laufen lassen, er geht immer vom Original aus. Rückgängig: `schwert_kampf.py becken_zurueck`. Das Original liegt in
+`/Game/Ash/Dev/AnimTest/Sicherung/A_Ash_Sword_Anim_CS3_Idle_vor_becken`. Bilder: `check_gasp_bewegung.py schwert_stand_bild_bew`
+zeigt Spielkamera und echtes Profil, `stand_ohne_bild_bew` zeigt dasselbe ohne Waffe zum Vergleich.
 Filmstreifen einzelner 9CG-Clips ohne Play: `Tools/schwert_sichtung.py <Zielordner> Clip1,Clip2` (Bilder nach `Ash/Saved/…`).
 
 ## 51. Test-Figur für Schwert-Animationssätze (24.10.)

@@ -126,6 +126,7 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 
 ## Fertig (kurz, neueste oben)
 
+- 24.10. abends **Steh-Haltung mit Schwert aufgerichtet** (S7even: „riesen Bauch“): BCD-Stehen lehnt den unteren Rücken 13° zurück → spine_01 10° vor, spine_03 zurück; Profilbilder vorher/nachher, Schwert-Prüfungen PASSED → Anleitung §50, Handtest 14. Offen: 9CG- und Quaternius-Stehen (Test-Sätze) lehnen ähnlich zurück
 - 24.10. abends **Griff von Sprint und Block in der echten Figur** (9CG-Clips mit Kurve AshGriff9CG, AC_AshKampf.GriffKurve, weich überblendet; auch in der Test-Figur statt GriffTick); schwert_griff_bew, schwert_kampf/lauf/sprint, animtest_alle/tor PASSED → Anleitung §50
 - 24.10. nachmittags **Test-Sätze überarbeitet** (S7even: „Beine und Oberkörper bewegen sich anders“): Ursache Steh-Haltung auf dem Oberkörper beim Laufen; dazu Tempo je Paket, Raster-Proben, Griff je Zustand, keine fremden Schrägen; alle 18 Sätze gemessen (größtes Gelenk ≤ 3,5°), zwei unabhängige Prüfer → Anleitung §51 Nachtrag
 - 24.10. **Test-Figur für Schwert-Animationssätze** (S7even: „pro pack einen und gemischt … Test charakter, den ich spielen kann“): 5 Pakete aus dem Lager nach Ash, 238 Clips umgerechnet, 18 Sätze (`Tools/anim_testsaetze.py`), Figur mit Bild auf/ab und Tor in der Test-Ecke (`Tools/add_animtest.mjs`); `ABP_AshFigur` mit umstellbarem Schwert-Bewegungsraum (Standard unverändert); Prüfungen animtest_bew/animtest_tor_bew/animtest_bild_bew PASSED → [Plan](superpowers/plans/2026-10-24-anim-testfigur.md), Anleitung §51

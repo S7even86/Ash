@@ -4772,6 +4772,33 @@ if PART == "schwert_griff_bew":   # erst Block, dann Sprint; Laufweg endet vor d
              (13.67, lambda: st.update(sprint=False)), (13.7, nah_zurueck)] +             [(13.8 + i * 0.4, g9_hand(f"nach Sprint {i * 0.4:.1f} s")) for i in range(4)] + [(15.5, g9_messen("Stehen nach Sprint", 0.0)), (15.7, None)]
 
 
+# ---- Steh-Bild mit Schwert (24.10., S7even: „die idle sieht aus als hat der typ einen riesen bauch“): seitlich und schräg vorn, für vorher/nachher
+def profil_bild(label, dist=190.0, seite=1.0):
+    # echtes Profil: Kamera senkrecht zur Linie der Hüftgelenke (rechte Körperseite bei seite=1), Höhe Bauch (spine_02)
+    def fn():
+        import math
+        w = world()
+        cam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if a.get_actor_label() == "_Halter_Cam"), None)
+        m = pawn().get_editor_property("mesh")
+        quer = m.get_socket_location("thigh_r") - m.get_socket_location("thigh_l")
+        quer = unreal.Vector(quer.x, quer.y, 0.0)
+        quer = quer * (seite / max(quer.length(), 1e-3))
+        z = m.get_socket_location("spine_02")
+        pos = z + quer * dist
+        v = z - pos
+        cam.set_actor_location_and_rotation(pos, unreal.Rotator(roll=0, pitch=0, yaw=math.degrees(math.atan2(v.y, v.x))), False, False)
+        pawn().get_controller().set_view_target_with_blend(cam, 0.0)
+        st["nah_label"] = label
+    return fn
+
+
+if PART in ("schwert_stand_bild_bew", "stand_ohne_bild_bew"):   # stand_ohne: dieselben Bilder ohne Waffe (GASP-Stehen, Vergleich)
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword") if PART == "schwert_stand_bild_bew" else unequip), (9.0, g9_platz),
+             (9.6, nah_schuss),   # Spielkamera (wie S7evens Bild)
+             (10.0, profil_bild("stand_profil_rechts")), (10.5, nah_schuss),
+             (10.7, profil_bild("stand_profil_links", seite=-1.0)), (11.2, nah_schuss), (11.4, nah_zurueck), (11.6, None)]
+
+
 # ---- Schwert-Kampfbewegung (S7even 23.10.: „9CG-Kampfbewegung für die Beine“): mit gezogenem Schwert BS_Ash_Sword_Combat im Stand,
 # vorwärts und seitwärts im Block (AshSchwertBeine, AshGASP wahr, AshGASPOben 0); ohne Schwert aus. Bildserien seitlich (Saved/Screenshots)
 def s_beine(label, soll, richtung=None):

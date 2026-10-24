@@ -17,4 +17,4 @@ Bedienung: Anleitung §51. Urteile je Punkt: passt / falsch / später. Bei den S
 | 11 | Satz 8 und 14 (Simple Survival) | Laufen ansehen | Bekannt: Klinge geht durchs Bein (Griff nur geschätzt) – sag, ob das Paket bleiben soll |
 | 12 | echte Figur und alle Sätze | Block (Strg) an/aus, Sprint an/aus | Schwert dreht sich weich in den 9CG-Griff (Block, Sprint) und zurück, kein Sprung; Klinge nicht im Körper |
 | 13 | echte Figur | Sprinten, dann Sprint loslassen | Schwert bleibt in der Hand (die frühere Meldung „danach weg“ war ein Prüffehler: die Prüfung lief ins Tor der Test-Ecke) |
-
+| 14 | echte Figur | Mit gezogenem Schwert stehen, von der Seite ansehen | Kein Bauch mehr (unterer Rücken aufgerichtet); falls zu steif oder zu wenig: `AUFRICHTEN` in schwert_kampf.py |

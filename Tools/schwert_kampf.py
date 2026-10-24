@@ -5,7 +5,7 @@ Teil 3 (Plan docs/superpowers/plans/2026-10-23-schwert-bcd.md, S7even 23.10. abe
 CoolSword V3 (Ash/Content/Vendor/BCD_Anims, UE4-Mannequin, Umrechner der Faust-Clips); Block, Parade, Ziehen bleiben 9CG.
 Rollen 19..27: W1..W4 leicht, WH schwer, WLauf, WKonter, WH2, WH3 (schwere Kombo).
 Aufruf: ue_remote.py "G:/Game/Tools/schwert_kampf.py <teil>" --project Ash   (kein Play)
-Teile: umrechnen | zeilen | marken | werte | griffkurve | pruefen"""
+Teile: umrechnen | zeilen | marken | werte | griffkurve | aufrichten | becken_zurueck | pruefen"""
 import csv
 import io
 import os
@@ -615,6 +615,90 @@ if PART == "griffkurve":
     bp.modify()
     print(TAG, "griffkurve", eal.save_loaded_asset(bp, only_if_is_dirty=False), fertig,
           [(n, round(k.translation.length(), 1), round(k.rotation.rotator().pitch, 1)) for n, k in zip(namen, korr)])
+
+# ---- Rücken aufrichten (24.10., S7even: „die idle sieht aus als hat der typ einen riesen bauch“): der BCD-Steh-Clip lehnt den unteren
+# Rücken zurück (Abschnitt spine_01->02 -13°, spine_02->03 -7°; ohne Waffe 0°/+3°) und lässt Hals/Kopf vorhängen – am Mannequin unauffällig,
+# am MetaHuman-Körper wölbt sich der Bauch. (Becken allein drehen half nicht – Profilbilder 24.10.)
+# Dreht spine_01 um AUFRICHTEN Grad nach vorn (um die Körper-Querachse) und spine_03 genauso zurück: Lendenwirbel gerade, Brust/Arme/Schwert
+# behalten ihre Richtung und rücken nur ein paar cm vor. Sicherung des Originals: SICHERUNG (einmalig); rückgängig: Teil becken_zurueck.
+AUFRICHTEN = 10.0   # Grad
+BECKEN_ROLLEN = ["Stehen"]
+SICHERUNG = "/Game/Ash/Dev/AnimTest/Sicherung/{}_vor_becken"   # Name aus dem ersten Versuch (Becken einrollen), enthält das Original
+if PART == "aufrichten":
+    import math
+    MM = unreal.MathLibrary
+
+    def cs_xf(seq, bone, f):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            xf = MM.compose_transforms(AL.get_bone_pose_for_frame(seq, b, f, False), xf)
+        return xf
+
+    def segment(seq, f, a, b, vorn):
+        d = cs_xf(seq, b, f).translation - cs_xf(seq, a, f).translation
+        return math.degrees(math.atan2(d.dot(vorn), d.z))
+
+    fertig = []
+    for r in BECKEN_ROLLEN:
+        seq = unreal.load_asset(mh(r))
+        sich = SICHERUNG.format(seq.get_name())
+        if not eal.does_asset_exist(sich):
+            eal.duplicate_asset(mh(r), sich)
+        alt = unreal.load_asset(sich)
+        nf = AL.get_num_frames(alt)
+        # Körper-Achsen aus dem Original (Mitte des Clips): quer = Hüftlinie waagrecht, vorn senkrecht dazu Richtung Kopf
+        hl, hr = cs_xf(alt, "thigh_l", nf // 2).translation, cs_xf(alt, "thigh_r", nf // 2).translation
+        quer = unreal.Vector(hl.x - hr.x, hl.y - hr.y, 0.0)
+        quer = quer * (1.0 / quer.length())
+        vorn = unreal.Vector(-quer.y, quer.x, 0.0)
+        if (cs_xf(alt, "head", nf // 2).translation - cs_xf(alt, "pelvis", nf // 2).translation).dot(vorn) < 0:
+            vorn = vorn * -1.0
+        achse = unreal.Vector(0, 0, 1).cross(vorn)
+        # Vorzeichen prüfen: die Drehung muss „oben“ nach vorn bringen
+        probe = MM.transform_direction(unreal.Transform(rotation=MM.rotator_from_axis_and_angle(achse, AUFRICHTEN)), unreal.Vector(0, 0, 1))
+        grad = AUFRICHTEN if probe.dot(vorn) > 0 else -AUFRICHTEN
+        vor, zur = MM.rotator_from_axis_and_angle(achse, grad), MM.rotator_from_axis_and_angle(achse, -grad)
+        spuren = {b: ([], [], []) for b in ("spine_01", "spine_03")}
+        for f in range(nf + 1):
+            p_cs, s1, s2, s3 = (cs_xf(alt, b, f) for b in ("pelvis", "spine_01", "spine_02", "spine_03"))
+            s1_neu = unreal.Transform(s1.translation, MM.compose_rotators(s1.rotation.rotator(), vor), s1.scale3d)
+            s2_neu = MM.compose_transforms(AL.get_bone_pose_for_frame(alt, "spine_02", f, False), s1_neu)   # spine_02 dreht mit
+            s3_pos = MM.compose_transforms(AL.get_bone_pose_for_frame(alt, "spine_03", f, False), s2_neu).translation
+            s3_neu = unreal.Transform(s3_pos, s3.rotation.rotator(), s3.scale3d)   # Richtung wie im Original -> Brust/Arme unverändert
+            for b, x in (("spine_01", MM.make_relative_transform(s1_neu, p_cs)), ("spine_03", MM.make_relative_transform(s3_neu, s2_neu))):
+                spuren[b][0].append(x.translation)
+                spuren[b][1].append(x.rotation)
+                spuren[b][2].append(x.scale3d)
+        ctrl = seq.get_editor_property("controller")
+        for b, (lo, ro, sk) in spuren.items():
+            ctrl.set_bone_track_keys(b, lo, ro, sk, True)
+        AL.set_bone_compression_settings(seq, AL.get_bone_compression_settings(seq))
+        seq.modify()
+        eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        m = lambda q, a_, b_: round(sum(segment(q, f, a_, b_, vorn) for f in range(0, nf + 1, max(1, nf // 10))) / len(range(0, nf + 1, max(1, nf // 10))), 1)
+        fertig.append((seq.get_name(), "spine_01->02", m(alt, "spine_01", "spine_02"), "->", m(seq, "spine_01", "spine_02"),
+                       "spine_02->03", m(alt, "spine_02", "spine_03"), "->", m(seq, "spine_02", "spine_03"),
+                       "Brust 04->05", m(alt, "spine_04", "spine_05"), "->", m(seq, "spine_04", "spine_05")))
+    print(TAG, "aufrichten", AUFRICHTEN, fertig)
+
+if PART == "becken_zurueck":
+    # Aufrichten (und den früheren Becken-Versuch) rückgängig: Spuren aus der Sicherung zurück (Clip bleibt am Platz, Verweise bleiben)
+    zurueck = []
+    for r in BECKEN_ROLLEN:
+        seq = unreal.load_asset(mh(r))
+        alt = unreal.load_asset(SICHERUNG.format(seq.get_name()))
+        if not alt:
+            fail(f"becken_zurueck: keine Sicherung für {seq.get_name()}")
+        nf = AL.get_num_frames(alt)
+        ctrl = seq.get_editor_property("controller")
+        for b in ("pelvis", "thigh_l", "thigh_r", "spine_01", "spine_03"):
+            k = [AL.get_bone_pose_for_frame(alt, b, f, False) for f in range(nf + 1)]
+            ctrl.set_bone_track_keys(b, [x.translation for x in k], [x.rotation for x in k], [x.scale3d for x in k], True)
+        AL.set_bone_compression_settings(seq, AL.get_bone_compression_settings(seq))
+        seq.modify()
+        eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        zurueck.append(seq.get_name())
+    print(TAG, "becken_zurueck", zurueck)
 
 if PART == "pruefen":
     bad = []
