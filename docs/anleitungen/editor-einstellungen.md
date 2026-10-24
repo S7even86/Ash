@@ -2272,3 +2272,78 @@ Play-Prüfungen: `check_gasp_bewegung.py animtest_bew` (Satz-Wechsel, Hieb, Grif
 
 **Gewinner übernehmen:** die Rollen des Satzes in `A` von `Tools/schwert_kampf.py` eintragen und dessen Teile laufen lassen
 (§50).
+
+## 52. Lager: BCD-Mannequin spielbar machen (24.10.)
+
+Wunsch von S7even: Im Lager (`G:/AshLager`) die BCD-Figur in einer Karte selbst spielen. Das BCD-Paket bringt nur Modell, Skelett,
+Clips und Schau-Karten mit, aber keine Spielfigur. Die Third-Person-Vorlage `ThirdPersonBP` liegt schon im Lager und liefert Figur,
+Kamera und Steuerung. Die Editor-Oberfläche ist Englisch, deshalb stehen die Menünamen unten auf Englisch.
+
+**0. Steuerung einrichten (einmal je Projekt).** Die Vorlage hört auf die alten Tasten-Namen, und die fehlen im Lager.
+Edit → Project Settings → Engine → Input:
+- Axis Mappings: `MoveForward` (W = 1, S = −1), `MoveRight` (D = 1, A = −1), `Turn` (Mouse X = 1), `LookUp` (Mouse Y = −1).
+- Action Mappings: `Jump` (Space Bar).
+
+Die Namen müssen genau so heißen. Ob sie stimmen, siehst du in `ThirdPersonBP/Blueprints/ThirdPersonCharacter` im Event Graph
+an den roten Input-Knoten.
+
+**1. Bewegungsraum.**
+1. Im Content Browser `Vendor/BCD_Anims/Animations/CoolSwordV3Anims/InPlace` öffnen, rechte Maustaste → Animation → Blend Space.
+2. Als Skelett `SK_Mannequin_Skeleton_CS3` wählen, Name `BS_BCD_Bewegung`.
+3. Asset Details → Axis Settings:
+   - Horizontal Axis: Name `Direction`, Minimum −180, Maximum 180, Grid Divisions 8.
+   - Vertical Axis: Name `Speed`, Minimum 0, Maximum 600, Grid Divisions 12. Das gibt Rasterlinien alle 50.
+4. Clips aus dem Asset Browser rechts ins Raster ziehen:
+   - `Anim_CS3_Idle_IP` bei Speed 0 auf Direction −180, −90, 0, 90 und 180.
+   - `Anim_CS3_Walk_*_IP` bei Speed 200: F auf 0, FL auf −45, FR auf 45, L auf −90, R auf 90, BL auf −135, BR auf 135, B auf 180 **und** auf −180.
+   - `Anim_CS3_Run_*_IP` genauso bei Speed 500.
+5. Proben genau auf Rasterlinien setzen. Liegt eine Probe zwischen zwei Linien, mischt der Raum die Nachbar-Gangart hinein.
+6. Gegen Rutschen: Walk-Proben anklicken und Rate Scale 1,15 setzen. Die BCD-Gehen-Clips sind für 170 cm/s gemacht, die
+   Lauf-Clips für 523, die passen bei 500.
+7. Speichern.
+
+**2. Animations-Logik.**
+1. Rechte Maustaste auf `Demo/Characters/Mannequin_UE4/Meshes/SK_Mannequin_CS3` → Create → Anim Blueprint, Name `ABP_BCD`.
+2. Event Graph: zwei Variablen `Speed` und `Direction` (Float) anlegen. An `Event Blueprint Update Animation` anschließen:
+   - `Try Get Pawn Owner` → `Is Valid`.
+   - Dann `Get Velocity` → `Vector Length XY` → `Set Speed`.
+   - Dann `Calculate Direction` (Velocity und `Get Actor Rotation` des Pawn) → `Set Direction`.
+3. Anim Graph: `BS_BCD_Bewegung` hineinziehen. X = `Direction`, Y = `Speed`. Danach ein `Slot 'DefaultSlot'` für Hiebe und an
+   `Output Pose`.
+4. Compile, Save.
+
+**3. Spielfigur.**
+1. Rechte Maustaste auf `ThirdPersonBP/Blueprints/ThirdPersonCharacter` → Create Child Blueprint Class, Name `BP_BCD_Spieler`.
+2. Komponente Mesh (geerbt) → Skeletal Mesh Asset `SK_Mannequin_CS3`, Anim Class `ABP_BCD`. Location Z −90 und Rotation Z −90
+   sind schon gesetzt.
+3. Damit die 8 Richtungen sichtbar werden:
+   - Class Defaults → Use Controller Rotation Yaw an.
+   - Character Movement → Orient Rotation to Movement aus.
+   - Character Movement → Max Walk Speed 500.
+
+   Ohne diese Einstellungen dreht sich die Figur immer in Laufrichtung und spielt nur „vorwärts“.
+4. Schwert: Add → Static Mesh, Name `Schwert`, als Kind von Mesh.
+   - Details → Parent Socket `S_SwordV3_R`.
+   - Static Mesh `Vendor/BCD_Anims/Weapons/SM_CS3_LongSword`.
+   - Location und Rotation 0, Collision NoCollision.
+5. Gehen-Taste, optional: Event Graph → `Left Alt` Pressed → Character Movement `Set Max Walk Speed` 200; Released → 500.
+
+**4. Hiebe (optional).**
+1. Rechte Maustaste auf `Anim_CS3_Combo_A_IP` (die ganze Kombo) → Create → Create AnimMontage.
+2. In `BP_BCD_Spieler`: `Left Mouse Button` Pressed → `Play Anim Montage` mit dieser Montage.
+3. Für eine echte Kombo auf Klick: die Teile `Combo_A01/A02/A03_IP` als einzelne Montagen anlegen. Eine Zähler-Variable wählt beim
+   Klick die nächste, sobald die laufende fast fertig ist.
+
+**5. Karte.**
+1. Rechte Maustaste auf `ThirdPersonBP/Blueprints/ThirdPersonGameMode` → Create Child Blueprint Class, Name `BP_BCD_Modus`.
+   Darin Default Pawn Class `BP_BCD_Spieler`.
+2. `Vendor/BCD_Anims/Maps/Map_CoolSwordV3` öffnen. Window → World Settings → GameMode Override `BP_BCD_Modus`.
+3. Fehlt ein Player Start: Place Actors → Basic → Player Start. Dann Play.
+
+**Wenn etwas nicht stimmt:**
+- **T-Pose:** Anim Class nicht gesetzt, oder die Animations-Logik ist für ein anderes Skelett gebaut. Es muss
+  `SK_Mannequin_Skeleton_CS3` sein.
+- **Figur bewegt sich nicht:** Schritt 0 fehlt, oder ein Name ist anders geschrieben.
+- **Nur Vorwärts-Animation:** Schritt 3.3.
+- **Füße rutschen:** Rate Scale der Probe anpassen. Faustregel: Proben-Tempo geteilt durch Clip-Tempo.
+- **Schwert falsch in der Hand:** falscher Sockel. `S_SwordV3_R` gehört zum CS3-Mannequin.
