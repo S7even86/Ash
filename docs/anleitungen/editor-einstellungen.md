@@ -2161,7 +2161,7 @@ Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angrif
 | WKonter (25) Konter nach Parade | `Faust_WKonter` (+ `_Oben`) | `A_Ash_Sword_Anim_CS3_Combo_D02` |
 | Block-Treffer | `Faust_WBlockTreffer` (über `BlockHitReactionAnims[SWORD]` der Figur) | `A_Ash_Sword_Block_Hit` |
 | Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` (9CG, hängende Deckung) / `A_Ash_Sword_Anim_CS3_Idle` (BCD; Rolle `Stehen`) |
-| Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Idle_To_Idle_Combat` / `A_Ash_Sword_Idle_Combat_To_Idle` (9CG, Griff-Moment 0,55 / 0,49 s) |
+| Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Sword1h_Equip` / `A_Ash_Sword_Sword1h_Holster` (Kubold Sword Animset Pro seit 24.10.; Griff 0,20 / Loslassen 0,72 s – `ZIEH` in `schwert_kampf.py ziehen` und `ZIEH_GRIFF_FEST` in `bewegung_setup.py`; Kubold hält das Schwert wie BCD, das 9CG-Ziehen passte nicht zum BCD-Griff) |
 
 Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Quell-Namen tauschen (z. B. `Combo_Attack_03_01`), dann
 `umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `pruefen` laufen lassen.

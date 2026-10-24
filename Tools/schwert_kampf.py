@@ -45,7 +45,7 @@ A = {"W1": "Anim_CS3_Combo_A01_RM", "W2": "Anim_CS3_Combo_A02_RM", "W3": "Anim_C
      "Sprint": "Run_Fast_Combat_Loop_RM",   # S7even 24.10. (Seite Schwert Joggen): Sprinten = 9CG schnelles Kampf-Laufen (BCD hat nur ein Rennen)
      "Block": "Block_Loop", "Haltung": "Idle_Combat", "HaltungNormal": "Idle", "BlockTreffer": "Block_Hit", "BlockBruch": "Block_Hit_Break", "Parade": "Parry_R",
      "ExecVorn": "Execution_01", "ExecHinten": "Execution_02", "Schleich": "Execution_03",
-     "ZiehenStand": "Idle_To_Idle_Combat", "WegStand": "Idle_Combat_To_Idle", "ZiehenGehen": "Walk_to_Walk_Combat",
+     "ZiehenStand": "Sword1h_Equip", "WegStand": "Sword1h_Holster",   # 24.10.: Kubold statt 9CG (S7even; Kubold hält das Schwert wie BCD) "ZiehenGehen": "Walk_to_Walk_Combat",
      "WegGehen": "Walk_Combat_to_Walk", "ZiehenLaufen": "Run_to_Run_Combat", "WegLaufen": "Run_Combat_to_Run"}
 SCHLAEGE = ["W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter", "WH2", "WH3"]   # Rollen 19..27 in AC_AshKampf (Reihenfolge = Index)
 ERSTE_ROLLE = 19
@@ -70,11 +70,21 @@ def art(r):
     return "WH" if r.startswith("WH") else r if r in FAKTOR else r[0]
 
 
+KUBOLD_Q = "/Game/Vendor/SwordAnimsetPro/Animations/InPlace"   # Kubold Sword Animset Pro (Ziehen/Wegstecken, 24.10.)
+KUBOLD_MESH = "/Game/Vendor/SwordAnimsetPro/UE4_Mannequin/Mesh/SK_Mannequin"
+
+
+def ist_kubold(rolle):
+    return A[rolle].startswith("Sword1h_")
+
+
 def ist_bcd(rolle):
     return A[rolle].startswith("Anim_CS3_")
 
 
 def quelle(rolle):
+    if ist_kubold(rolle):
+        return f"{KUBOLD_Q}/{A[rolle]}"
     if ist_bcd(rolle):   # BCD legt Attack/Idle/Locomotion in Unterordner
         hits = [p.split(".")[0] for p in eal.list_assets(BCD_Q, recursive=True, include_folder=False) if p.split(".")[0].endswith("/" + A[rolle])]
         if not hits:
@@ -129,8 +139,12 @@ if PART == "umrechnen":
         src, tgt, rtg = unreal.load_asset(MANNY), unreal.load_asset(MH_MESH), unreal.load_asset(RTG)
         if not (src and tgt and rtg):
             fail(f"Modell/Umrechner fehlt: {src}, {tgt}, {rtg}")
-        data = [eal.find_asset_data(quelle(r)) for r in neu if not ist_bcd(r)]
+        data = [eal.find_asset_data(quelle(r)) for r in neu if not (ist_bcd(r) or ist_kubold(r))]
         res = list(unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, src, tgt, rtg, "_Seq", "", "A_Ash_Sword_", "", ZIEL, False, False, False)) if data else []
+        data = [eal.find_asset_data(quelle(r)) for r in neu if ist_kubold(r)]
+        if data:   # Kubold: eigenes UE4-Mannequin, Umrechner wie BCD, Name unverändert
+            res += list(unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(KUBOLD_MESH), tgt, unreal.load_asset(BCD_RTG),
+                                                                                "", "", "A_Ash_Sword_", "", ZIEL, False, False, False))
         data = [eal.find_asset_data(quelle(r)) for r in neu if ist_bcd(r)]
         if data:   # BCD: eigenes Quell-Modell und Umrechner, Name ohne _RM
             res += list(unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(BCD_MESH), tgt, unreal.load_asset(BCD_RTG),
@@ -348,7 +362,7 @@ if PART == "ziehen":
     # der linken Hüfte, Griff vorn am Bauch – genau unsere Halterung; die Hüft-Sockel stehen seit griff9cg an dieser Stelle). Griff-Momente
     # aus dem Waffen-Knochen weapon_r1 des Pakets gemessen (Hand erreicht/verlässt das Schwert). Halter-Index 12/13 (Tools/add_holster.mjs).
     # Vorher (Nacht 23.10.): Essential Sword & Shield Kandidat 26 – endete in Schild-Haltung, Scheide passte nicht.
-    ZIEH = [("ZiehenStand", 0.55), ("WegStand", 0.49)]
+    ZIEH = [("ZiehenStand", 0.20), ("WegStand", 0.72)]   # 24.10. Kubold: Hand der linken Hüfte am nächsten (vorher 9CG 0,55/0,49)
     hb = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshHolster")
     hc = unreal.get_default_object(hb.generated_class())
     anims, griffe, laengen = list(hc.get_editor_property("ZiehAnims")), list(hc.get_editor_property("ZiehGriff")), list(hc.get_editor_property("ZiehLaenge"))

@@ -966,9 +966,10 @@ ZIEH_ANIMS = [f"AS_{a}_Seq_MH" for a in ("Equip_BH-To-1H", "Equip_BH-To-2H", "Eq
 ZIEH_ANIMS += ["Archer/A_Ash_BowMove_IP_Equip_Quick", "Archer/A_Ash_BowMove_IP_Unequip_Quick"] * 2
 # Schwert Teil 2 (23.10.): Hüft-Waffen (Art 1 = Schwerter) ziehen im Stand quer von der linken Hüfte – Index 12 ziehen, 13 wegstecken
 # (Auswahl in Tools/add_holster.mjs Start). Volle Pfade.
-ZIEH_ANIMS += ["/Game/Ash/Characters/Animations/Kampf/Schwert/A_Ash_Sword_Idle_To_Idle_Combat", "/Game/Ash/Characters/Animations/Kampf/Schwert/A_Ash_Sword_Idle_Combat_To_Idle"]
+# 24.10. (S7even: 9CG-Ziehen „ganz schlecht“ – passte nicht zum BCD-Griff; Wahl Kubold Sword1h_Equip/Holster, hält das Schwert wie BCD)
+ZIEH_ANIMS += ["/Game/Ash/Characters/Animations/Kampf/Schwert/A_Ash_Sword_Sword1h_Equip", "/Game/Ash/Characters/Animations/Kampf/Schwert/A_Ash_Sword_Sword1h_Holster"]
 # Überarbeitung 23.10.: 9CG-Übergänge (Scheide quer links wie unsere Halterung); Griff-Momente aus dem Paket-Waffenknochen (schwert_kampf.py ziehen)
-ZIEH_GRIFF_FEST = {"A_Ash_Sword_Idle_To_Idle_Combat": 0.55, "A_Ash_Sword_Idle_Combat_To_Idle": 0.49}
+ZIEH_GRIFF_FEST = {"A_Ash_Sword_Sword1h_Equip": 0.20, "A_Ash_Sword_Sword1h_Holster": 0.72}   # Kubold: Hand der linken Hüfte am nächsten
 
 
 def zieh_pfad(a):
