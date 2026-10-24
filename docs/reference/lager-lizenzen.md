@@ -346,3 +346,9 @@ Nach Ash kopiert (robocopy ohne Karten): `Vendor/SnSAnimsetPro`, `Vendor/Quatern
 SnS ❓ und Open World Locomotion ❓ ohne Kaufnachweis (vor Release kaufen oder aus dem Spiel nehmen), Quaternius CC0, Flexible Combat und
 Free Anims Mix wie eingetragen. Genutzt nur von der Test-Figur (`/Game/Ash/Dev/AnimTest`, Anleitung §51), nicht vom Spiel.
 
+## Nachtrag 25.10.2026 (Combat Master Combat Anims Bundle, S7even: „schieb das ins Lager“)
+
+| Lager-Ordner | Herkunft | Lizenz | Verwendung |
+|---|---|---|---|
+| `CombatMasterAnimBundle` (`/Game/CombatMasterAnimBundle`, 578 Assets: 502 Animationen, 12 UE4-Mannequins mit eigenen Skeletten, 9 Waffen, 12 Schau-Karten; Engine 5.1) | Download `Downloads/Combat Master Combat Anims Bundle 5.1`, offenbar derselbe Hersteller wie BCD (gleiche Namensmuster) | ❓ kein Kaufnachweis – vor Verwendung im Spiel klären | Sichtung; Unterpakete Handsome Sword (V1, V2), Powerful Sword, Dynamic Sword & Shield (V1–V3), Katana (V1–V3), Twin Sword, Hand-to-Hand. Noch nicht nach `Vendor` einsortiert (Lager-Editor war offen); keine Verweise nach außerhalb, alle Modelle/Skelette laden |
+
