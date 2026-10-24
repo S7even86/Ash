@@ -58,6 +58,7 @@ FAKTOR = {"W": 1.0, "WH": 2.0, "WLauf": 1.3, "WKonter": 1.5}
 AUSDAUER = {"W": 8.0, "WH": 15.0, "WLauf": 10.0, "WKonter": 0.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60
 LADE_VOR, LADE_MAX, LADE_BONUS = 0.12, 1.5, 1.0   # Aufladen: Haltepunkt vor dem Schwung (s), höchstens (s), Schaden × (1 + Bonus × Anteil)
+LADE_AN = False   # S7even 24.10.: „mach erstmal den aufgeladenen Schlag wieder weg“ – aus = kein LadePunkt, der Hieb hält nie an
 
 
 def fail(t):
@@ -290,7 +291,7 @@ if PART == "werte":
         return max(0.05, best[1])
     try:
         lp = list(cdo.get_editor_property("LadePunkt"))
-        lp = (lp + [0.0] * ERSTE_ROLLE)[:ERSTE_ROLLE] + [scheitel(unreal.load_asset(mh(r))) / SCHLAG_RATE if art(r) == "WH" else 0.0 for r in SCHLAEGE]
+        lp = (lp + [0.0] * ERSTE_ROLLE)[:ERSTE_ROLLE] + [scheitel(unreal.load_asset(mh(r))) / SCHLAG_RATE if (LADE_AN and art(r) == "WH") else 0.0 for r in SCHLAEGE]
         cdo.set_editor_property("LadePunkt", lp)
         cdo.set_editor_property("LadeMax", LADE_MAX)
         cdo.set_editor_property("LadeBonus", LADE_BONUS)

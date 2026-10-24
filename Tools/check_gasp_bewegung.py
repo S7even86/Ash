@@ -1547,8 +1547,9 @@ if PART == "schwert_laden2_bew":   # Diagnose 23.10.: kurz halten, Montage nach 
     STEPS.sort(key=lambda x: x[0])
 if PART == "schwert_laden_bew":
     STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword")),
-             (9.6, k_ruf("Schwer")), (10.6, k_schlag_soll("Rechtsklick gehalten", "WH")), (10.62, s_laden("gehalten 1 s", True, 2.1)),
-             (11.3, s_laden("gehalten 1,7 s", True, 2.6)), (11.5, k_ruf("SchwerLos")), (11.53, s_laden("gleich nach Loslassen", None)), (11.6, s_laden("0,1 s nach Loslassen", False)), (11.7, s_laden("losgelassen", False, 2.6)),
+             # 24.10. (S7even: Aufladen wieder weg, schwert_kampf.py LADE_AN = False): Halten darf den Hieb nicht anhalten
+             (9.6, k_ruf("Schwer")), (10.3, k_schlag_soll("Rechtsklick gehalten", "WH")), (10.32, s_laden("gehalten 0,7 s", False)),
+             (11.5, k_ruf("SchwerLos")),
              (13.5, k_ruf("Schwer")), (13.52, k_ruf("SchwerLos")), (13.6, k_schlag_soll("Kombo 1", "WH")),
              (14.0, k_ruf("Schwer")), (14.02, k_ruf("SchwerLos")), (14.7, k_schlag_soll("Kombo 2", "WH2")),
              (15.0, k_ruf("Schwer")), (15.02, k_ruf("SchwerLos")), (16.0, k_schlag_soll("Kombo 3", "WH3")), (16.2, None)]

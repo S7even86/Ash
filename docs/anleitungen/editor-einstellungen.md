@@ -2149,7 +2149,7 @@ Das Schwert kämpft seit 23.10. über denselben Baustein wie die Faust (`AC_AshK
 Pack (`/Game/Vendor/SwordAnimations9CG`), umgerechnet nach `Characters/Animations/Kampf/Schwert` (`A_Ash_Sword_*`).
 Skript für alles hier: `Tools/schwert_kampf.py` (Teile `umrechnen`, `zeilen`, `marken`, `schwung`, `werte`, `ziehen`, `pruefen`).
 
-**Tasten mit Schwert in der Hand (seit 23.10. abends, Teil 3 – Clips aus BCD CoolSword V3):** Linksklick leichte Kombo, Rechtsklick schwere Kombo (dreimal = WH → WH2 → WH3), **Rechtsklick halten = aufladen** (der Hieb hält am Scheitel des Ausholens, höchstens 1,5 s, Schaden bis doppelt), Strg halten Block (Parade = kurz vor dem Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angriff. Hinrichtung/Schleich wie bisher (ESRPG-Weg).
+**Tasten mit Schwert in der Hand (seit 23.10. abends, Teil 3 – Clips aus BCD CoolSword V3):** Linksklick leichte Kombo, Rechtsklick schwere Kombo (dreimal = WH → WH2 → WH3; **Aufladen durch Halten seit 24.10. aus** – S7even „wieder weg“, Schalter `LADE_AN` in `schwert_kampf.py`, dann `werte`), Strg halten Block (Parade = kurz vor dem Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angriff. Hinrichtung/Schleich wie bisher (ESRPG-Weg).
 Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angriff. Hinrichtung/Schleich wie bisher (ESRPG-Weg).
 
 ### 50.1 Welche Animation ist welcher Schlag?
@@ -2179,7 +2179,7 @@ Quelle wechseln: Wörterbuch `A` in `Tools/schwert_kampf.py` (BCD-Namen `Anim_CS
 | Treffer-Moment | Marke `TraceDamage` (Spur `AshKampf`) im Animationsfenster verschieben (§43.2) | schnellste Schwerthand |
 | Schwung-Ton | Marke `PlaySound` (Spur `AshTon`), Teil `schwung` | Swoosh 1–6, Lautstärke 0,8 |
 | Parade-Fenster | wie Faust: `BP_AshPlayerCharacter` → `ParryWindow` (§43.5) | 0,2 s |
-| Aufladen (Rechtsklick halten) | `LADE_MAX`, `LADE_BONUS` in `schwert_kampf.py` (dann `werte`) – landet in `AC_AshKampf.LadeMax`/`LadeBonus`, Haltepunkt je Rolle `LadePunkt[23/26/27]` = Scheitel des Ausholens | 1,5 s · Schaden × (1 + 1,0 × Anteil) |
+| Aufladen (Rechtsklick halten, **seit 24.10. aus**: `LADE_AN = False`) | `LADE_AN`, `LADE_MAX`, `LADE_BONUS` in `schwert_kampf.py` (dann `werte`) – landet in `AC_AshKampf.LadeMax`/`LadeBonus`, Haltepunkt je Rolle `LadePunkt[23/26/27]` = Scheitel des Ausholens | 1,5 s · Schaden × (1 + 1,0 × Anteil) |
 
 **Achtung:** `Tools/kampf_setup.py werte` schreibt die Felder von `AC_AshKampf` nur bis Rolle 18 – danach `schwert_kampf.py werte` wiederholen.
 Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3 schwert4 schwert5` laufen lassen, danach `fix_mallet_toggle.mjs` und `schwert_kampf.py werte`.
