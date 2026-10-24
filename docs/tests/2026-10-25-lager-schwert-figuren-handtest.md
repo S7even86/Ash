@@ -9,12 +9,12 @@ Tasten: Linksklick leicht, Rechtsklick schwer, Alt ausweichen, Umschalt Sprint, 
 | 1 | Map_HS_V2 | Play | Figur V2 am Startpunkt, Schwert in der rechten Hand wie bei den Schau-Figuren |
 | 2 | Map_HS_V2 | W/A/S/D, auch schräg und rückwärts | kurz eigenes Gehen, dann Laufen (vorwärts eigenes Laufen, sonst Powerful Sword); kein Rutschen |
 | 3 | Map_HS_V2 | Linksklick, dann Rechtsklick mehrmals | leicht Combo2_1 → 2_3, schwer Combo1_1 → 1_2 → HeavyAttack |
-| 4 | Map_HS_V2 | Alt mit W, A, D und ohne Richtung | Ausweichen vor/links/rechts (Schwert-und-Schild), zurück eigenes Evade_Back |
+| 4 | Map_HS_V2 | Alt mit W, A, D und ohne Richtung | Ausweichen vor Katana-Dodge, zurück Katana-Evade, links/rechts Schwert-und-Schild |
 | 5 | Map_HS_V2 | Umschalt halten, dann Leertaste | Sprint 500 ohne Rutschen; Sprung mit Absprung und Fallen |
 | 6 | Map_HS_V1 | Play | Figur V1 am Startpunkt, Schwert in der rechten Hand |
 | 7 | Map_HS_V1 | W/A/S/D | kurz eigenes Gehen, dann Laufen (Powerful Sword); kein Rutschen |
 | 8 | Map_HS_V1 | Linksklick, dann Rechtsklick mehrmals | leicht Slash1 → 4, schwer Stab1 → 3 |
-| 9 | Map_HS_V1 | Alt mit W, A, D und ohne Richtung | Ausweichen aus dem Schwert-und-Schild-Teil |
+| 9 | Map_HS_V1 | Alt mit W, A, D und ohne Richtung | wie Punkt 4 |
 | 10 | Map_HS_V1 | Umschalt halten, dann Leertaste | Sprint 500; Sprung |
 
 Dazu auf der Seite: welche der drei Lager-Figuren (BCD V3, Combat Master V1, V2) gefällt am besten.
