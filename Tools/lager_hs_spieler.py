@@ -51,9 +51,7 @@ SPRINT = RUN + "F_RM"
 KAT = CM + "Animations/KatanaAnims/Evade/"
 AUSWEICHEN = {"Vor": KAT + "Anim_Katana_Dodge", "Links": DSS + "Dodge/Anim_DSS3_Dodge_L_RM", "Rechts": DSS + "Dodge/Anim_DSS3_Dodge_R_RM", "Zurueck": KAT + "Anim_Katana_Evade"}
 AUSW_NAME = lambda k: f"M_Ausweichen_{k}" + ("_Katana" if "Katana" in AUSWEICHEN[k] else "")   # neuer Name statt alte Montage löschen
-LAUF, RENN = (300.0, 300.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Füße laufen nur ~240–370 cm/s, DSS3 ~430
-# PS (S7even 25.10.: „bei ps waren doch zwei Bewegungen“): normal Gehen, Umschalt Rennen, kein Sprint (kein Sprint-Clip im Teil)
-GRUND, UMSCHALT = (GEH, LAUF) if N == "PS" else (LAUF, RENN)
+LAUF, RENN = (300.0, 400.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Füße laufen nur ~240–370 cm/s, DSS3 ~430
 KUBOLD_SKELETT = "/Game/Vendor/SwordAnimsetPro/UE4_Mannequin/Mesh/UE4_Mannequin_Skeleton"
 
 
@@ -103,7 +101,7 @@ if PART == "vorbereiten":
     print("ASH-V Skelett", sk.get_name(), [c.get_name() for c in compat if c])
     # Bewegungsraum: Clips auf der Stelle (Root Lock), Tempo je Probe = Rasterlinie / gemessenes Clip-Tempo
     proben = [(IDLE, d, 0.0) for d in (-180, -90, 0, 90, 180)] + [(p, d, GEH) for d, p in GEHEN.items()] + [(p, d, LAUF) for d, p in LAUFEN.items()]
-    proben += [(GEHEN[180], -180, GEH), (LAUFEN[180], -180, LAUF)] + ([(SPRINT, 0, RENN)] if RENN > LAUF else [])
+    proben += [(GEHEN[180], -180, GEH), (LAUFEN[180], -180, LAUF), (SPRINT, 0, RENN)]
     if not eal.does_asset_exist(f"{ZIEL}/BS_{TAG}_Bewegung"):
         f = unreal.BlendSpaceFactoryNew()
         f.set_editor_property("target_skeleton", sk)
@@ -123,7 +121,7 @@ if PART == "vorbereiten":
         s.set_editor_property("animation", seq)
         s.set_editor_property("sample_value", unreal.Vector(float(d), v, 0.0))
         r = round(v / tempo(seq), 2) if v else 1.0
-        if N == "PS" and v > 0 and v != RENN:   # PS-Gehen und -Laufen: linker und rechter Schritt ungleich lang, Wurzelweg passt zum einen, Fuß-Tempo zum anderen -> Mittelweg
+        if N == "PS" and v >= LAUF:   # PS-Laufen: linker und rechter Schritt ungleich lang, Wurzelweg passt zum einen, Fuß-Tempo zum anderen -> Mittelweg
             r = round((r + v / fuss_tempo(seq)) / 2, 2)
         s.set_editor_property("rate_scale", r)
         smp.append(s)
@@ -184,9 +182,9 @@ if PART == "figur":
     cdo.set_editor_property("SchwerMontagen", [M(f"M_Schwer{i+1}") for i in range(len(SCHWER))])
     for k in AUSWEICHEN:
         cdo.set_editor_property(f"Ausweichen{k}", M(AUSW_NAME(k)))
-    cdo.set_editor_property("LaufTempo", GRUND)
-    cdo.set_editor_property("SprintTempo", UMSCHALT)
-    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", GRUND)   # Grundtempo; LaufTempo setzt Sprint erst beim Loslassen
+    cdo.set_editor_property("LaufTempo", LAUF)
+    cdo.set_editor_property("SprintTempo", RENN)
+    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", LAUF)   # Grundtempo; LaufTempo setzt Sprint erst beim Loslassen
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     modus = lade(f"{ZIEL}/BP_{TAG}_Modus")
     unreal.get_default_object(modus.generated_class()).set_editor_property("default_pawn_class", bp.generated_class())
