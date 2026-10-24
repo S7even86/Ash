@@ -1470,8 +1470,12 @@ if (STEPS.includes("schwert4")) {
   (CallFunction|LadeOptik)
   (bind s ${V("Schlag")})
   (bind endet (and (> s 0) (>= ${V("SchlagZeit")} (- ${W("WeiterBis", "s")} 0.25))))
+  ; 24.10. (S7even: „Beine und Oberkörper bewegen sich anders“; Diagnose animtest_diag_bew: beim Laufen lief oben der Steh-Clip):
+  ; laufen die Schwert-Beine (ABP AshSchwertBeine, Bewegungsraum enthält den Steh-Clip), kommt der ganze Körper aus dem Bewegungsraum –
+  ; die Oberkörper-Haltung nur noch, wenn die Beine aus GASP kommen (geduckt, Wasser, Luft)
+  (bind beine (Class|ABPAshFigur|GetAshSchwertBeine :self (Utilities|Casting|CastToABP_AshFigur :Object ai)))
   (bind will (select schwert
-    (select ${V("Blockt")} 1 (select (and (or (== s 0) endet) (or frei (Variables|Default|GetOptikSchwert))) 2 0))
+    (select ${V("Blockt")} 1 (select (and (and (or (== s 0) endet) (or frei (Variables|Default|GetOptikSchwert))) (not beine)) 2 0))
     (select (> s 0) 0 (select ${V("Blockt")} 1 0))))
   (bind verloren (and (== will 2) (and (== ${V("OptikSpielt")} 2) (not (Animation|Montage|IsSlotActive :self ai :SlotNodeName "Shooting")))))
   (if (or (!= will ${V("OptikSpielt")}) verloren)

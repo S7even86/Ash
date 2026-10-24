@@ -78,7 +78,7 @@ SNS_GEHEN = {"F": "WalkFwd", "B": "WalkBwd", "L": "StrafeLeft", "R": "StrafeRigh
 SNS_JOGGEN = {"F": "RunFwd", "B": "RunBwd", "L": "StrafeRunLeft", "R": "StrafeRunRight", "FL": "RunStrafeLeft45", "FR": "RunStrafeRight45",
               "BL": "RunStrafeLeft135", "BR": "RunStrafeRight135"}
 G9 = {"F": "F_0", "FL": "F_L_45", "FR": "F_R_45", "L": "F_L_90", "R": "F_R_90", "BL": "B_L_45", "BR": "B_R_45", "B": "B_180"}
-SECHS = {"F": "F", "B": "B", "L": "L", "R": "R", "BL": "BL", "BR": "BR"}   # ESS / Simple Survival: ohne schräg vorn (der Raum mischt L/F/R)
+SECHS = {"F": "F", "B": "B", "L": "L", "R": "R", "BL": "BL", "BR": "BR"}   # ESS / Simple Survival: ohne schräg vorn (der Raum mischt F mit L/R)
 VIER = {"F": "Fwd", "B": "Bwd", "L": "Left", "R": "Right"}
 
 BEW = {   # Bewegungs-Teile je Paket (für Paket- und Misch-Sätze)
@@ -102,55 +102,54 @@ BCD2_HIEBE = dict(W1="BCD2:Anim_SwordV2_Combo01_01_RM", W2="BCD2:Anim_SwordV2_Co
                   W4="BCD2:Anim_SwordV2_Combo02_02_RM", WH="BCD2:Anim_SwordV2_Combo03_01_RM", WH2="BCD2:Anim_SwordV2_Combo03_02_RM",
                   WH3="BCD2:Anim_SwordV2_Combo03_03_RM", WLauf="BCD2:Anim_SwordV2_Stab01_RM", WKonter="BCD2:Anim_SwordV2_Slash01_RM")
 
-# (Kürzel, Anzeige-Name, Griff, Rollen). Griff: BCD = heutiger Hand-Sockel, 9CG = Hand-Sockel aus der 9CG-Zeit (das Paket trägt das
-# Schwert am eigenen Knochen anders). Mischungen: Griff des Hieb-Pakets (Hiebe sieht man am deutlichsten).
+# (Kürzel, Anzeige-Name, Rollen). Griff je Zustand (Bewegung, Sprint, Hiebe, Block) aus dem Paket des jeweiligen Clips (griff_von):
+# 9CG trägt das Schwert am eigenen Knochen anders als BCD/Kubold (Prüfer 24.10.: Sprint und Block sind fast überall 9CG).
 SAETZE = [
-    ("BCD3", "BCD CoolSword V3 (heute im Spiel)", "BCD", dict(HEUTE)),
-    ("BCD2", "BCD CoolSword V2", "BCD", dict(BCD2_HIEBE, Gehen=gang("BCD2", "Anim_SwordV2_Walk_{}_RM", {d: d for d in RICHT}),
+    ("BCD3", "BCD CoolSword V3 (heute im Spiel)", dict(HEUTE)),
+    ("BCD2", "BCD CoolSword V2", dict(BCD2_HIEBE, Gehen=gang("BCD2", "Anim_SwordV2_Walk_{}_RM", {d: d for d in RICHT}),
                                                Joggen=gang("BCD2", "Anim_SwordV2_Run_{}_RM", {d: d for d in RICHT}))),
-    ("BCD1", "BCD CoolSword (erste Fassung)", "BCD", dict(
+    ("BCD1", "BCD CoolSword (erste Fassung)", dict(
         W1="BCD1:Anim_Sword_Attack_Slash01_Root", W2="BCD1:Anim_Sword_Attack_Slash02_Root", W3="BCD1:Anim_Sword_Attack_Slash03_Root",
         W4="BCD1:Anim_Sword_Attack_Slash05_Root", WH="BCD1:Anim_Sword_Attack_Stab01_Root", WH2="BCD1:Anim_Sword_Attack_Stab02_Root",
         WH3="BCD1:Anim_Sword_Attack_Stab03_Root", WLauf="BCD1:Anim_Sword_Air_Attack1_Root", WKonter="BCD1:Anim_Sword_Attack_Slash02_Root",
         Gehen=gang("BCD1", "Anim_Sword_Walk_{}_Root", {d: d for d in RICHT}))),
-    ("KUB", "Kubold Sword Animset Pro", "BCD", dict(BEW["KUB"], **KUB_HIEBE)),
-    ("SNS", "Kubold SnS Animset Pro (Schwert und Schild)", "BCD", dict(
+    ("KUB", "Kubold Sword Animset Pro", dict(BEW["KUB"], **KUB_HIEBE)),
+    ("SNS", "Kubold SnS Animset Pro (Schwert und Schild)", dict(
         SNS_HIEBE, Stehen="SNS:Sword_Idle", Gehen=gang("SNS", "Sword_{}", SNS_GEHEN), Joggen=gang("SNS", "Sword_{}", SNS_JOGGEN),
         Block="SNS:Sword_Block_U", Ziehen="SNS:Sword_Equip", Weg="SNS:Sword_Holster")),
-    ("9CG", "9CG Sword Animation Pack", "9CG", dict(
+    ("9CG", "9CG Sword Animation Pack", dict(
         BEW["9CG"], W1="9CG:Combo_Attack_Wave_05_01", W2="9CG:Combo_Attack_Wave_05_02", W3="9CG:Combo_Attack_Wave_05_03",
         W4="9CG:Combo_Attack_Wave_05_04", WH="9CG:Combo_Attack_03_03", WH2="9CG:Combo_Attack_03_04", WH3="9CG:Combo_Attack_02_04",
         WLauf="9CG:Run_Attack_01", WKonter="9CG:Parry_Counter_Attack_R", Ziehen="9CG:Idle_To_Idle_Combat", Weg="9CG:Idle_Combat_To_Idle")),
-    ("ESS", "Essential Sword & Shield (linker Arm in Schild-Haltung)", "BCD", dict(
+    ("ESS", "Essential Sword & Shield (linker Arm in Schild-Haltung)", dict(
         Stehen="ESS:SSH_Idle_Combat_Seq", Gehen=gang("ESS", "SSH_Walk_{}_Seq", SECHS), Joggen=gang("ESS", "SSH_Jog_{}_Seq", SECHS),
         Sprint="ESS:SSH_Run_01_Seq", W1="ESS:SSH_Attack_01_Seq", W2="ESS:SSH_Attack_02_Seq", W3="ESS:SSH_Attack_03_Seq",
         W4="ESS:SSH_Attack_04_Seq", WH="ESS:SSH_Power_01_Seq", WH2="ESS:SSH_Power_02_Seq", WH3="ESS:SSH_Attack_Charge_End_Seq",
         WLauf="ESS:SSH_Thrust_F_Seq", WKonter="ESS:SSH_Attack_06_Seq", Block="ESS:SSH_Guard_Idle_Seq",
         Ziehen="ESS:SSH_Sword_Unsheathe_Hip_Seq", Weg="ESS:SSH_Sword_Sheathe_Hip_Seq")),
-    ("SS", "Simple Survival (Einhand)", "BCD", dict(
+    ("SS", "Simple Survival (Einhand)", dict(
         BEW["SS"], W1="SS:AS_1H_Attack_01_Seq", W2="SS:AS_1H_Attack_02_Seq", W3="SS:AS_1H_Attack_03_Seq",
         WLauf="SS:AS_1H_Run-To-Attack_01_Seq", Ziehen="MH:/Game/Ash/Characters/Animations/Bewegung/MH/AS_Equip_BH-To-1H_Seq_MH",
         Weg="MH:/Game/Ash/Characters/Animations/Bewegung/MH/AS_Unequip_1H-To-BH_Seq_MH")),
-    ("FLEX", "Flexible Combat (Axt-und-Schild-Satz)", "BCD", dict(
+    ("FLEX", "Flexible Combat (Axt-und-Schild-Satz)", dict(
         Stehen="FLEX:AxeAndShield_Idle", Gehen=gang("FLEX", "AxeAndShield_Walk_{}", VIER), Joggen=gang("FLEX", "AxeAndShield_Jog_{}", VIER),
         W1="FLEX:AxeAndShield_Attack_A", W2="FLEX:AxeAndShield_Attack_B", W3="FLEX:AxeAndShield_Attack_C", W4="FLEX:AxeAndShield_Attack_D",
         Block="FLEX:AxeAndShield_Block", Ziehen="FLEX:AxeAndShield_DrawWeapon", Weg="FLEX:AxeAndShield_SheatheWeapon")),
-    ("QUAT", "Quaternius (nur vorwärts, Seiten aus BCD)", "BCD", dict(
-        Stehen="QUAT:UAL1_StandardSword_Idle", Gehen={"F": "QUAT:UAL1_StandardWalk_Loop"}, Joggen={"F": "QUAT:UAL1_StandardJog_Fwd_Loop"},
-        Sprint="QUAT:UAL1_StandardSprint_Loop", W1="QUAT:UAL2_StandardSword_Regular_A", W2="QUAT:UAL2_StandardSword_Regular_B",
+    ("QUAT", "Quaternius (Bewegung aus BCD, die Paket-Läufe sind ohne Schwert)", dict(
+        Stehen="QUAT:UAL1_StandardSword_Idle", W1="QUAT:UAL2_StandardSword_Regular_A", W2="QUAT:UAL2_StandardSword_Regular_B",
         W3="QUAT:UAL2_StandardSword_Regular_C", W4="QUAT:UAL1_StandardSword_Attack", WH="QUAT:UAL2_StandardSword_Heavy_Combo",
         WLauf="QUAT:UAL2_StandardSword_Dash", Block="QUAT:UAL2_StandardSword_Block")),
     # Mischungen (Vorschläge Claude, S7even 24.10.: „baue ruhig mehr Vorschläge“)
-    ("M1", "Mischung: BCD-Hiebe + Kubold-Bewegung, -Block, -Ziehen", "BCD", dict(BEW["KUB"])),
-    ("M2", "Mischung: BCD-Hiebe + 9CG-Bewegung und -Block", "BCD", {k: v for k, v in BEW["9CG"].items()}),
-    ("M3", "Mischung: Kubold-Hiebe + BCD-Bewegung", "BCD", dict(KUB_HIEBE, Block=BEW["KUB"]["Block"])),
-    ("M4", "Mischung: BCD-Hiebe + Simple-Survival-Bewegung", "BCD", dict(BEW["SS"])),
-    ("M5", "Mischung: SnS-Hiebe + Kubold-Bewegung", "BCD", dict(BEW["KUB"], **SNS_HIEBE)),
-    ("M6", "Mischung: BCD-V2-Hiebe + BCD-V3-Bewegung", "BCD", dict(BCD2_HIEBE)),
-    ("M7", "Mischung: Kubold leichte Kombo + BCD schwere Kombo + Kubold-Bewegung", "BCD", dict(
+    ("M1", "Mischung: BCD-Hiebe + Kubold-Bewegung, -Block, -Ziehen", dict(BEW["KUB"])),
+    ("M2", "Mischung: BCD-Hiebe + 9CG-Bewegung und -Block", {k: v for k, v in BEW["9CG"].items()}),
+    ("M3", "Mischung: Kubold-Hiebe + BCD-Bewegung", dict(KUB_HIEBE, Block=BEW["KUB"]["Block"])),
+    ("M4", "Mischung: BCD-Hiebe + Simple-Survival-Bewegung", dict(BEW["SS"])),
+    ("M5", "Mischung: SnS-Hiebe + Kubold-Bewegung", dict(BEW["KUB"], **SNS_HIEBE)),
+    ("M6", "Mischung: BCD-V2-Hiebe + BCD-V3-Bewegung", dict(BCD2_HIEBE)),
+    ("M7", "Mischung: Kubold leichte Kombo + BCD schwere Kombo + Kubold-Bewegung", dict(
         BEW["KUB"], **{k: KUB_HIEBE[k] for k in ("W1", "W2", "W3", "W4", "WKonter")})),
-    ("M8", "Mischung: kleine Pakete (RamsterZ, Open World, Free Anims Mix) + BCD", "BCD", dict(
-        Stehen="RAM:1HM_Idle", Joggen={"F": "OWL:Sword_Run_F_Anim"}, W1="FAM:AS_SwingSword", W2="RAM:1HM_AerialSwing01_Forward",
+    ("M8", "Mischung: kleine Pakete (RamsterZ, Open World, Free Anims Mix) + BCD", dict(
+        Stehen="RAM:1HM_Idle", W1="FAM:AS_SwingSword", W2="RAM:1HM_AerialSwing01_Forward",
         Ziehen="OWL:Sword_PullOut_Anim", Weg="OWL:Sword_PutAway_Anim")),
 ]
 ROLLEN = ["Stehen", "Sprint", "Block", "Ziehen", "Weg"] + SCHLAEGE
@@ -170,10 +169,12 @@ def voll(rollen):
             geliehen.append(WORT.get(r, "Hiebe" if r in ("W1", "W2", "W3", "W4") else "schwere Kombo" if r.startswith("WH") else
                                    "Lauf-Angriff" if r == "WLauf" else "Konter"))
     for g in ("Gehen", "Joggen"):
+        # Prüfer 24.10.: fremde Schrägen aus BCD mischten zwei Gangarten -> nur die eigenen Richtungen (der Raum mischt zwischen ihnen),
+        # BCD nur, wenn das Paket diese Gangart gar nicht hat
         eigen = rollen.get(g, {})
-        v[g] = {d: eigen.get(d, HEUTE[g][d]) for d in RICHT}
-        if len(eigen) < len(RICHT):
-            geliehen.append(g if not eigen else f"{g} seitlich")
+        v[g] = dict(eigen) if eigen else dict(HEUTE[g])
+        if not eigen:
+            geliehen.append(g)
     return v, list(dict.fromkeys(geliehen))
 
 
@@ -206,7 +207,7 @@ def ziel(quelle):
 
 def alle_quellen():
     q = set()
-    for _, _, _, rollen in SAETZE:
+    for _, _, rollen in SAETZE:
         v, _ = voll(rollen)
         for r in ROLLEN:
             q.add(v[r])
@@ -234,6 +235,11 @@ def peak_time(seq):
             xf = MM.compose_transforms(AL.get_bone_pose_for_time(seq, b, L * i / n, False), xf)
         pos.append(xf.translation)
     return max(((pos[i + 1] - pos[i]).length(), L * (i + 0.5) / n) for i in range(n))[1]
+
+
+def griff_von(quelle):
+    # 9CG-Paket-Clips und die 9CG-Clips des Spiel-Satzes (Sprint, Block) halten das Schwert am 9CG-Griff
+    return "9CG" if quelle.startswith("9CG:") or quelle in (HEUTE["Sprint"], HEUTE["Block"]) else "BCD"
 
 
 def eigen(pfad):
@@ -278,9 +284,9 @@ if PART == "abp":
           unreal.get_default_object(abp.generated_class()).get_editor_property("AshSchwertBS").get_name())
 
 if PART == "liste":
-    for k, name, griff, rollen in SAETZE:
+    for k, name, rollen in SAETZE:
         v, geliehen = voll(rollen)
-        print(TAG, k, name, "| Griff", griff, "| geliehen:", ", ".join(geliehen) or "-")
+        print(TAG, k, name, "| geliehen:", ", ".join(geliehen) or "-")
     fehlt = []
     for q in alle_quellen():
         try:
@@ -389,6 +395,25 @@ def oben_pfad(pfad):
     return o
 
 
+def standfuss_tempo(seq):
+    # Tempo eines Clips ohne Wurzelweg: waagrechtes Tempo von Fuß/Ballen, solange sie am Boden sind (Komponenten-Raum ohne Wurzel), Median.
+    # Gegenprobe an Clips mit Wurzelweg (24.10.): liegt 5–14 % darunter (BCD Lauf 449/523, Kubold 362/398, Gehen 162/170) -> × 1,1
+    import statistics
+    L, n = seq.get_play_length(), 90
+    def pos(bone, t):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            if str(b) != "root":
+                xf = MM.compose_transforms(AL.get_bone_pose_for_time(seq, b, t, False), xf)
+        return xf.translation
+    v = []
+    for fuss in ("foot_l", "foot_r", "ball_l", "ball_r"):
+        pts = [pos(fuss, L * i / n) for i in range(n + 1)]
+        zmin = min(p.z for p in pts)
+        v += [math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y) / (L / n) for i in range(n) if max(pts[i].z, pts[i + 1].z) < zmin + 2.0]
+    return statistics.median(v) * 1.1 if v else 0.0
+
+
 def griff_zeit(seq):
     # Ziehen/Wegstecken: Moment, in dem die rechte Hand der linken Hüfte oder dem oberen Rücken am nächsten ist (15..85 % des Clips)
     L = seq.get_play_length()
@@ -418,15 +443,13 @@ if PART == "bauen":
         return z
 
     fertig, neu_rows = set(), [kopf]
-    bs_spiel = {s.get_editor_property("animation").get_path_name().split(".")[0]: s.get_editor_property("rate_scale")
-                for s in unreal.load_asset(BS_SPIEL).get_editor_property("sample_data")}
     griff9 = json.load(open(GRIFF_9CG, encoding="utf-8"))["AshGrip_Sword_Iron"]
     sock = unreal.load_asset(MH_MESH).find_socket("AshGrip_Sword_Iron").get_socket_local_transform()
     alt9 = unreal.Transform(unreal.Vector(*griff9[:3]), unreal.Rotator(roll=griff9[3], pitch=griff9[4], yaw=griff9[5]), unreal.Vector(1, 1, 1))
     L_ = {k: [] for k in ("Namen", "Info", "Zeilen", "ZeilenOben", "WeiterVon", "WeiterBis", "Abbruch", "Block", "Haltung", "BS",
-                          "Zieh", "Weg", "ZiehGriff", "WegGriff", "ZiehLaenge", "WegLaenge", "Griff")}
+                          "Zieh", "Weg", "ZiehGriff", "WegGriff", "ZiehLaenge", "WegLaenge", "GriffBew", "GriffSprint", "GriffHieb", "GriffBlock", "TempoGehen", "TempoJoggen", "TempoSprint")}
     dtk = unreal.load_asset(DT_TEST)
-    for k, name, griff, rollen in SAETZE:
+    for k, name, rollen in SAETZE:
         v, geliehen = voll(rollen)
         for r in SCHLAEGE:
             p = ziel(v[r])
@@ -451,6 +474,7 @@ if PART == "bauen":
         # Bewegungsraum: heutiger Satz = BS_Ash_Sword_Combat; sonst je Satz neu (Proben wie schwert_kampf.py bewegung)
         if k == "BCD3":
             bs = unreal.load_asset(BS_SPIEL)
+            tempo_satz = (TEMPO["Gehen"], TEMPO["Joggen"], TEMPO["Sprint"])
         else:
             def probe(anim, x, y, rate=1.0):
                 s_ = unreal.BlendSample()
@@ -459,26 +483,47 @@ if PART == "bauen":
                 s_.set_editor_property("rate_scale", rate)
                 return s_
             stehen = unreal.load_asset(ziel(v["Stehen"]))
+            tempi = []
             smp = [probe(stehen, x, 0.0) for x in (-180.0, -90.0, 0.0, 90.0, 180.0)]
-            for g, d, q in [(g, d, v[g][d]) for g in ("Gehen", "Joggen") for d in RICHT] + [("Sprint", "F", v["Sprint"])]:
+            # 24.10. (Tempo-Ausgabe: Kubold joggt im Original 398, SnS 376, ESS 304 cm/s – aufs Spiel-Tempo 515 beschleunigt wirkte das
+            # hektisch): jede Probe liegt beim eigenen Tempo des Clips und läuft mit Rate 1,0; die Test-Figur bekommt dieses Tempo
+            # (SatzTempo*), die echte Figur bleibt beim Spiel-Tempo. Überlappen Gangarten (Joggen kaum schneller als Gehen), wird die
+            # schnellere auf das 1,4-fache gehoben und dafür schneller abgespielt.
+            gem = {}
+            for g, d, q in [(g, d, v[g][d]) for g in ("Gehen", "Joggen") for d in v[g]] + [("Sprint", "F", v["Sprint"])]:
                 p = ziel(q)
                 s_ = unreal.load_asset(p)
-                if p in bs_spiel:
-                    rate = bs_spiel[p]
-                else:
-                    L = s_.get_play_length()
-                    a = AL.get_bone_pose_for_time(s_, "root", 0.0, False).translation
-                    e = AL.get_bone_pose_for_time(s_, "root", L, False).translation
-                    tempo = math.hypot(e.x - a.x, e.y - a.y) / L
-                    rate = round(TEMPO[g] / tempo, 3) if tempo > 10.0 else 1.0
-                    rate = min(max(rate, 0.5), 2.0)   # ponytail: grob gekappt; Pakete ohne Wurzelweg laufen mit 1,0
+                L = s_.get_play_length()
+                a = AL.get_bone_pose_for_time(s_, "root", 0.0, False).translation
+                e = AL.get_bone_pose_for_time(s_, "root", L, False).translation
+                tempo, quelle_t = math.hypot(e.x - a.x, e.y - a.y) / L, "Wurzel"
+                if tempo <= 10.0:   # Clip auf der Stelle: Tempo des Standfußes (Prüfer 24.10.)
+                    tempo, quelle_t = standfuss_tempo(s_), "Standfuß"
+                # eigene Abspielrate des Clips zählt mit (Prüfer 24.10.: Flexible Gehen = Joggen-Daten mit Rate 0,75); die Probe-Rate unten
+                # gilt zusätzlich zu ihr, deshalb Probe-Rate = Linie / (Tempo × Clip-Rate)
+                tempo *= s_.get_editor_property("rate_scale")
+                if eigen(p):
                     s_.set_editor_property("enable_root_motion", False)
                     s_.set_editor_property("force_root_lock", True)
                     eal.save_loaded_asset(s_, only_if_is_dirty=False)
+                gem[(g, d)] = (s_, tempo, quelle_t)
+            vorn = {g: next((gem[(g, d)][1] for d in ("F", "FL", "FR", "L", "R", "B") if (g, d) in gem), 0.0) for g in ("Gehen", "Joggen", "Sprint")}
+            # Raster (Prüfung 24.10., Satz 5 SnS): der Bewegungsraum rechnet auf einem 50-cm/s-Raster vor und mischt dazwischen – liegt eine
+            # Gangart zwischen zwei Linien (376), kommt der Geh-Clip anteilig dazu. Darum liegt jede Gangart genau auf einer Rasterlinie und
+            # alle ihre Richtungen auf derselben Linie (Rate je Clip = Linie / eigenes Tempo, Füße bleiben am Boden).
+            raster = lambda t_: max(50.0, round(t_ / 50.0) * 50.0)
+            ziel_t = {"Gehen": raster(vorn["Gehen"])}
+            ziel_t["Joggen"] = raster(max(vorn["Joggen"], ziel_t["Gehen"] * 1.4))
+            ziel_t["Sprint"] = min(raster(max(vorn["Sprint"], ziel_t["Joggen"] * 1.3)), 800.0)
+            for (g, d), (s_, tempo, quelle_t) in gem.items():
+                y = ziel_t[g]
+                rate = round(y / tempo, 3) if tempo > 10.0 else 1.0
                 x = RICHT[d]
-                smp.append(probe(s_, x, TEMPO[g], rate))
+                smp.append(probe(s_, x, y, rate))
                 if x == 180.0:
-                    smp.append(probe(s_, -180.0, TEMPO[g], rate))
+                    smp.append(probe(s_, -180.0, y, rate))
+                tempi.append(f"{s_.get_name().replace('A_AT_', '')} {tempo:.0f} ({quelle_t}) -> {y:.0f} x{rate}")
+            tempo_satz = (ziel_t["Gehen"], ziel_t["Joggen"], ziel_t["Sprint"])
             pfad = f"{ZIEL}/BS_AnimTest_{k}"
             bs = unreal.load_asset(pfad)
             if not bs:
@@ -497,7 +542,10 @@ if PART == "bauen":
             unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])   # Raster rechnet nur der Editor (Falle 12.10.)
             eal.save_loaded_asset(bs, only_if_is_dirty=False)
             unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).close_all_editors_for_asset(bs)
+            print(TAG, "Tempo", k, "; ".join(tempi))
         zs, ws = unreal.load_asset(ziel(v["Ziehen"])), unreal.load_asset(ziel(v["Weg"]))
+        for feld, t_ in zip(("TempoGehen", "TempoJoggen", "TempoSprint"), tempo_satz):
+            L_[feld].append(round(t_))
         L_["Namen"].append(name)
         L_["Info"].append("geliehen aus BCD V3: " + ", ".join(geliehen) if geliehen else "")
         L_["Block"].append(unreal.load_asset(ziel(v["Block"])))
@@ -509,8 +557,11 @@ if PART == "bauen":
         L_["WegLaenge"].append(ws.get_play_length())
         L_["ZiehGriff"].append(0.20 if v["Ziehen"] == HEUTE["Ziehen"] else griff_zeit(zs))   # heutiger Wert wie bewegung_setup ZIEH_GRIFF_FEST
         L_["WegGriff"].append(0.72 if v["Weg"] == HEUTE["Weg"] else griff_zeit(ws))
-        # Griff-Korrektur: Lage des gewünschten Hand-Sockels im heutigen Sockel (Schwert hängt am heutigen; die Figur setzt das Schwert so)
-        L_["Griff"].append(MM.make_relative_transform(alt9, sock) if griff == "9CG" else unreal.Transform())
+        # Griff-Korrektur je Zustand: Lage des gewünschten Hand-Sockels im heutigen Sockel (das Schwert hängt am heutigen; GriffTick der
+        # Figur setzt es so) – 9CG-Clips mit dem 9CG-Griff, alle anderen mit dem heutigen (BCD; ESS/Flexible/Simple Survival geschätzt)
+        k9 = MM.make_relative_transform(alt9, sock)
+        for feld, q in (("GriffBew", v["Joggen"].get("F") or next(iter(v["Joggen"].values()))), ("GriffSprint", v["Sprint"]), ("GriffHieb", v["W1"]), ("GriffBlock", v["Block"])):
+            L_[feld].append(k9 if griff_von(q) == "9CG" else unreal.Transform())
         print(TAG, "Satz", k, "fertig", "| geliehen:", ", ".join(geliehen) or "-")
     out = io.StringIO()
     csv.writer(out, lineterminator=chr(10)).writerows(neu_rows)
@@ -534,14 +585,14 @@ if PART == "pruefen":
         bad.append("Test-Figur fehlt")
     else:
         n = len(SAETZE)
-        for feld, laenge in (("Namen", n), ("Zeilen", n * 9), ("ZeilenOben", n * 9), ("WeiterBis", n * 9), ("BS", n), ("Zieh", n), ("Griff", n)):
+        for feld, laenge in (("Namen", n), ("Zeilen", n * 9), ("ZeilenOben", n * 9), ("WeiterBis", n * 9), ("BS", n), ("Zieh", n), ("GriffBew", n), ("GriffSprint", n), ("GriffHieb", n), ("GriffBlock", n)):
             if len(cdo.get_editor_property("Satz" + feld)) != laenge:
                 bad.append(f"Satz{feld} hat {len(cdo.get_editor_property('Satz' + feld))} statt {laenge}")
         if any(x is None for f in ("Block", "Haltung", "BS", "Zieh", "Weg") for x in cdo.get_editor_property("Satz" + f)):
             bad.append("leere Einträge in Block/Haltung/BS/Zieh/Weg")
     dt = unreal.load_asset(DT_TEST)
     namen = set(str(x) for x in unreal.DataTableFunctionLibrary.get_data_table_row_names(dt)) if dt else set()
-    for k, _, _, rollen in SAETZE:
+    for k, _, rollen in SAETZE:
         v, _ = voll(rollen)
         for r in SCHLAEGE:
             if f"{k}_{r}" not in namen or f"{k}_{r}_Oben" not in namen:

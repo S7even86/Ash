@@ -2219,6 +2219,24 @@ Kubold leicht + BCD schwer, kleine Pakete). Fehlt einem Paket eine Rolle, kommt 
 - Tor `BP_AshAnimTestTor` (Instanz `Ash_Test_AnimTest_Tor` in L_AshTests): setzt die Figurenwahl der Spielinstanz auf die
   Test-Figur und lädt L_AshTests neu. Startausrüstung der Test-Figur: Zeile `Ash_AnimTest` in DT_StartingEquipment (Schwert).
 
+**Nachtrag 24.10. nachmittags (S7even: „Beine und Oberkörper bewegen sich anders“, zwei unabhängige Prüfer):**
+- Ursache war die Oberkörper-Haltungs-Schleife (AshKampf, Kanal Shooting): Sie spielte mit Schwert immer den Steh-Clip, auch beim
+  Laufen. Jetzt läuft sie nur noch, wenn die Schwert-Beine aus sind (geduckt, Wasser, Luft). Beim Stehen und Laufen kommt der ganze
+  Körper aus dem Bewegungsraum. Das gilt **auch für die echte Figur** (`add_kampf.mjs` schwert4, `ArmOptik`).
+- **Tempo je Satz:** Jeder Satz läuft im Tempo seines Pakets, die Clips in Original-Geschwindigkeit, z. B. Kubold joggt 400,
+  9CG 450, ESS 300 cm/s. Die Test-Figur setzt dafür WalkSpeed, AshLaufTempo, RunSpeed und SprintSpeed (Listen `SatzTempo*`).
+  Satz 1 bleibt beim Spiel-Tempo 206/515/721. Clips ohne Wurzelweg werden über den Standfuß gemessen, mal 1,1. Die eigene
+  Abspielrate des Clips zählt mit.
+- **Raster:** Der Bewegungsraum rechnet auf einem 50-cm/s-Raster. Jede Gangart liegt deshalb genau auf einer Rasterlinie, sonst
+  mischt er den Geh-Clip ins Laufen.
+- Fehlende Richtungen werden nicht mehr aus BCD aufgefüllt. Quaternius läuft mit BCD-Bewegung, die Paket-Läufe sind ohne Schwert.
+- **Griff je Zustand:** `SatzGriffBew/Sprint/Hieb/Block`. 9CG-Clips bekommen den 9CG-Griff. Das betrifft auch den Sprint und den
+  Block aus 9CG in den meisten Sätzen. `GriffTick` wählt den Griff nach Hieb, Block, Sprint-Zustand oder Bewegung. Beim Wechsel
+  springt der Griff.
+- Prüfung `animtest_alle_bew [Sätze, z. B. 5,4]`: Stehen, Laufen und Sprint gegen den Clip. Gezählt werden Mittel und größtes
+  Gelenk, dazu Tempo und Griff. Außerdem 4 Laufbilder je Satz über einen Schrittzyklus. `animtest_diag_bew` zeigt Kanäle und Pose
+  beim Laufen und geduckt.
+
 **Satz ändern oder neu:** In `Tools/anim_testsaetze.py` die Rollen in `SAETZE` ändern (Form `Paket:Clipname`, Paket-Kürzel in
 `PAKETE`), dann ohne Play: `anim_testsaetze.py liste` (prüft die Namen), `umrechnen`, `bauen`, `pruefen`.
 Neubau von Grund auf: `anim_testsaetze.py anlegen` → `node Tools/add_animtest.mjs figur` → `node Tools/add_animtest.mjs abp` →

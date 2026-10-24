@@ -3,7 +3,7 @@
 // Reihenfolge: anim_testsaetze.py anlegen -> figur -> abp -> anim_testsaetze.py abp_pin -> Editor-Neustart -> abp_link -> anim_testsaetze.py abp
 //   -> anim_testsaetze.py bauen -> anim_testsaetze.py tor -> tor -> anim_testsaetze.py tor_setzen
 //   figur: Listen-Variablen, SatzSetzen (kopiert den Satz in AshKampf, AshHolster, die Animations-Logik und die Griff-Korrektur),
-//          Bild auf / Bild ab = nächster / voriger Satz, GriffTick (Schwert in der Hand um SatzGriff versetzt)
+//          Bild auf / Bild ab = nächster / voriger Satz, GriffTick (Schwert in der Hand je Zustand um SatzGriffBew/Sprint/Hieb/Block versetzt)
 //   tor:   BP_AshAnimTestTor – wer hineinläuft, spielt nach dem Neuladen der Karte die Test-Figur (Figurenwahl der Spielinstanz)
 //   abp:   ABP_AshFigur – Bewegungsraum des Schwert-Schalters umstellbar (Variable AshSchwertBS, Standard BS_Ash_Sword_Combat)
 // Kopf (rpc/call/info/pin/idx/link) aus bewegung_abp.mjs.
@@ -65,8 +65,25 @@ if (step === "figur") {
     ["SatzZeilen", ROW, "ARRAY"], ["SatzZeilenOben", ROW, "ARRAY"], ["SatzWeiterVon", "float", "ARRAY"], ["SatzWeiterBis", "float", "ARRAY"],
     ["SatzAbbruch", "float", "ARRAY"], ["SatzBlock", SEQ, "ARRAY"], ["SatzHaltung", SEQ, "ARRAY"], ["SatzBS", { class: "/Script/Engine.BlendSpace" }, "ARRAY"],
     ["SatzZieh", SEQ, "ARRAY"], ["SatzWeg", SEQ, "ARRAY"], ["SatzZiehGriff", "float", "ARRAY"], ["SatzWegGriff", "float", "ARRAY"],
-    ["SatzZiehLaenge", "float", "ARRAY"], ["SatzWegLaenge", "float", "ARRAY"], ["SatzGriff", XF, "ARRAY"], ["GriffLaeuft", "bool"]]);
-  await compile(FIGUR);
+    ["SatzZiehLaenge", "float", "ARRAY"], ["SatzWegLaenge", "float", "ARRAY"], ["SatzGriffBew", XF, "ARRAY"], ["SatzGriffSprint", XF, "ARRAY"], ["SatzGriffHieb", XF, "ARRAY"],
+    ["SatzGriffBlock", XF, "ARRAY"], ["SatzTempoGehen", "float", "ARRAY"], ["SatzTempoJoggen", "float", "ARRAY"],
+    ["SatzTempoSprint", "float", "ARRAY"], ["GriffLaeuft", "bool"]]);
+  // 24.10. (Prüfer): eine Griff-Liste für alles reichte nicht (Sprint/Block aus 9CG, Hiebe aus BCD) -> je Zustand eine; alte Liste weg
+  if ((await call("list_variables", { blueprint: { refPath: FIGUR } })).includes("SatzGriff")) await call("remove_variable", { blueprint: { refPath: FIGUR }, name: "SatzGriff" });
+  await compile(FIGUR).catch(e => console.log("Zwischenstand kompiliert noch nicht (GriffTick wird gleich neu geschrieben):", e.message.slice(0, 120)));
+  // GriffTick zuerst: write_graph_dsl kompiliert, und eine alte GriffTick auf eine entfernte Liste ließe jeden späteren Schritt scheitern
+  await writeFn(FIGUR, "GriffTick", `(fn GriffTick ()
+  ; Schwert in der Hand (Sockel AshGrip_Sword_*) um die Griff-Korrektur des laufenden Zustands versetzen – Hieb, Block, Sprint
+  ; (Sprint-Zustand des Spiels, nicht Tempo: Fallen/Sprünge sind kein Sprint) oder Bewegung/Stehen; ponytail: Griff springt beim Wechsel,
+  ; Überblenden nach Kanal-Gewicht, falls es im Handtest stört; die Halterung hängt es beim Ziehen neu an, deshalb jedes Mal
+  (bind s ${V("Satz")})
+  (bind k (Variables|Default|GetAshKampf))
+  (bind g (select (> (Class|ACAshKampf|GetSchlag :self k) 0) ${G("SatzGriffHieb", "s")}
+    (select (Class|ACAshKampf|GetBlockt :self k) ${G("SatzGriffBlock", "s")}
+      (select (Variables|State|Interactions|GetIsSprinting) ${G("SatzGriffSprint", "s")} ${G("SatzGriffBew", "s")}))))
+  (for a (Actor|GetAttachedActors :self self)
+    (if (Utilities|String|StartsWith :SourceString (Utilities|String|ToString(Name) (Actor|GetAttachParentSocketName :self a)) :InPrefix "AshGrip_Sword")
+      (Transformation|SetActorRelativeTransform :self a :NewRelativeTransform g))))`);
   // AC_AshKampf: die 9 Schwert-Rollen ab 19 je Liste ersetzen (Kopie holen, Einträge setzen, zurückschreiben)
   const kampfListe = feld => {
     const sets = [...Array(ROLLEN).keys()].map(i => `(Utilities|Array|SetArrayElem a${feld} ${ERSTE + i} ${G("Satz" + feld, `(+ b ${i})`)} false)`).join("\n  ");
@@ -84,6 +101,12 @@ if (step === "figur") {
   (bind b (* s ${ROLLEN}))
   (bind k (Variables|Default|GetAshKampf))
   ${["Zeilen", "ZeilenOben", "WeiterVon", "WeiterBis", "Abbruch"].map(kampfListe).join("\n  ")}
+  ; Tempo des Satzes (Clips laufen in Original-Geschwindigkeit): Gehen-Taste, Joggen (AshLaufTempo, AshGehenTempo), Sprint; sofort anwenden
+  (Variables|Settings|Base|SetWalkSpeed ${G("SatzTempoGehen", "s")})
+  (Variables|Default|SetAshLaufTempo ${G("SatzTempoJoggen", "s")})
+  (Variables|Settings|Base|SetRunSpeed (select (Variables|Default|GetAshGehen) ${G("SatzTempoGehen", "s")} ${G("SatzTempoJoggen", "s")}))
+  (Variables|Settings|Interactions|SetSprintSpeed ${G("SatzTempoSprint", "s")})
+  (Class|CharacterMovementComponent|SetMaxWalkSpeed (select (Variables|State|Interactions|GetIsSprinting) (Variables|Settings|Interactions|GetSprintSpeed) (Variables|Settings|Base|GetRunSpeed)) (Variables|Character|GetCharacterMovement))
   (Class|ACAshKampf|SetBlockAnimSchwert :self k :BlockAnimSchwert ${G("SatzBlock", "s")})
   (Class|ACAshKampf|SetHaltungAnimSchwert :self k :HaltungAnimSchwert ${G("SatzHaltung", "s")})
   (bind h (Variables|Default|GetAshHolster))
@@ -92,15 +115,12 @@ if (step === "figur") {
   ${holsterListe("ZiehLaenge", "SatzZiehLaenge", "SatzWegLaenge")}
   (bind abp (Utilities|Casting|CastToABP_AshFigur :Object (Components|SkeletalMesh|GetAnimInstance :self (Variables|Character|GetMesh))))
   (Class|ABPAshFigur|SetAshSchwertBS :self abp :AshSchwertBS ${G("SatzBS", "s")})
+  ; alte Haltungs-Schleife (Kanal Shooting) beenden – AshKampf.ArmOptik startet sie mit dem Steh-Clip des neuen Satzes neu, wo sie gebraucht wird
+  (Animation|Montage|StopSlotAnimation :self abp :InBlendOutTime 0.1 :SlotNodeName "Shooting")
   (if (not ${V("GriffLaeuft")})
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "GriffTick" :Time 0.03 :bLooping true)
     (Variables|Default|SetGriffLaeuft true))
   (Development|PrintString :InString (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append "Satz " (Utilities|String|ToString(Integer) (+ s 1))) (Utilities|String|Append ": " ${G("SatzNamen", "s")})) (Utilities|String|Append "   " ${G("SatzInfo", "s")})) :bPrintToScreen true :bPrintToLog true :TextColor (Utilities|Struct|MakeLinearColor :R 1.0 :G 0.85 :B 0.4 :A 1.0) :Duration 5.0 :Key "AshAnimTest"))`);
-  await writeFn(FIGUR, "GriffTick", `(fn GriffTick ()
-  ; Schwert in der Hand (Sockel AshGrip_Sword_*) um die Griff-Korrektur des Satzes versetzen; die Halterung hängt es beim Ziehen neu an
-  (for a (Actor|GetAttachedActors :self self)
-    (if (Utilities|String|StartsWith :SourceString (Utilities|String|ToString(Name) (Actor|GetAttachParentSocketName :self a)) :InPrefix "AshGrip_Sword")
-      (Transformation|SetActorRelativeTransform :self a :NewRelativeTransform ${G("SatzGriff", V("Satz"))}))))`);
   await writeFn(FIGUR, "SatzWechsel", `(fn SatzWechsel (Schritt)
   (bind n (Utilities|Array|Length ${V("SatzNamen")}))
   (if (> n 0)

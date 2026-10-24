@@ -26,7 +26,7 @@ NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").
 # Teile *_bew (Plan 2026-10-12-eigene-bewegung): echte Figur ohne GASP-Puppe, Bewegung aus ABP_AshBewegung (Linked Anim Graph)
 BEW = PART.endswith("_bew")
 WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal", "wasser_neu_normal") or PART.endswith("_figur") or BEW else SPIKE
-if PART in ("animtest_bew", "animtest_bild_bew"):   # 24.10. Test-Figur für Schwert-Animationssätze (Tools/anim_testsaetze.py, add_animtest.mjs)
+if PART in ("animtest_bew", "animtest_bild_bew", "animtest_diag_bew", "animtest_alle_bew"):   # 24.10. Test-Figur für Schwert-Animationssätze (Tools/anim_testsaetze.py, add_animtest.mjs)
     WANT = unreal.load_asset("/Game/Ash/Dev/AnimTest/BP_AshAnimTestFigur").generated_class()
 # 20.10.: Teile mit der Spike-Figur (grundlage, laufen …) sind veraltet – die Figur ist seit 14.10. gelöscht
 if WANT == SPIKE and _spike is None:
@@ -1613,8 +1613,124 @@ if PART == "animtest_bew":   # Kubold (Satz 4) -> Hieb aus dem Kubold-Satz, 9CG 
              (9.0, at_wechsel(3)), (9.2, at_soll("KUB", "BS_AnimTest_KUB", "A_AT_Sword1h_Guarding_Idle_1", "A_AT_Sword1h_Equip")),
              (9.4, k_ruf("Leicht")), (9.45, k_schlag_soll("Kubold Hieb 1", "W1")), (9.6, at_montage("A_AT_Attack_Place_fast_Rdown_1")),
              (11.5, at_wechsel(2)), (11.7, at_soll("9CG", "BS_AnimTest_9CG", "A_AT_Block_Loop_Seq", "A_AT_Idle_To_Idle_Combat_Seq")), (11.8, at_griff(True)),
+             (11.9, lambda: print(f"{TAG} Diagnose Griff: Schlag {k_bt().get_editor_property('Schlag')}, Blockt {k_bt().get_editor_property('Blockt')}, Sprint {pawn().get_editor_property('IsSprinting')}")),
              (12.5, at_wechsel(-5)), (12.7, at_soll("BCD3", "BS_Ash_Sword_Combat", "A_Ash_Sword_Block_Loop", "A_Ash_Sword_Sword1h_Equip")), (12.8, at_griff(False)),
              (13.0, None)]
+
+
+def at_kanaele(label):
+    # Diagnose (S7even 24.10.: „Beine und Oberkörper bewegen sich anders“): welche Kanäle laufen beim Laufen mit Schwert, mit welchem Clip
+    def fn():
+        p = pawn()
+        ai = p.get_editor_property("mesh").get_anim_instance()
+        aktiv = {k: ai.is_slot_active(k) for k in ("DefaultSlot", "UpperBody", "Shooting", "KampfArme", "StateSlot")}
+        clips = []
+        m = ai.get_current_active_montage()
+        if m:
+            for t in m.get_editor_property("slot_anim_tracks"):
+                segs = t.get_editor_property("anim_track").get_editor_property("anim_segments")
+                clips.append((str(t.get_editor_property("slot_name")), segs[0].get_editor_property("anim_reference").get_name() if segs else None))
+        print(f"{TAG} Kanäle {label}: Tempo {p.get_velocity().length():.0f}, aktiv {[k for k, v in aktiv.items() if v]}, Montage {clips}, "
+              f"SchwertBeine {ai.get_editor_property('AshSchwertBeine')}, BS {ai.get_editor_property('AshSchwertBS').get_name()}, "
+              f"Optik {k_bt().get_editor_property('OptikSpielt')}, Haltung {k_bt().get_editor_property('HaltungAnim').get_name() if k_bt().get_editor_property('HaltungAnim') else None}")
+    return fn
+
+
+AT_OBEN = ["spine_01", "spine_02", "spine_03", "spine_04", "spine_05", "head", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r", "clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "neck_01"]
+AT_UNTEN = ["pelvis", "thigh_l", "calf_l", "foot_l", "ball_l", "thigh_r", "calf_r", "foot_r", "ball_r"]
+
+
+def at_pose(label, clip):
+    # Gelenkwinkel (Eltern-Raum) der Figur gegen den Clip: beste Übereinstimmung über alle Clip-Zeiten, getrennt Oberkörper/Beine.
+    # Kommt der ganze Körper aus dem Clip, sind beide klein; überschreibt eine andere Schicht den Oberkörper, ist „oben“ deutlich größer.
+    def fn():
+        import math
+        mesh = pawn().get_editor_property("mesh")
+        seq = unreal.load_asset(clip)
+        AL = unreal.AnimationLibrary
+        live = {b: mesh.get_socket_transform(b, unreal.RelativeTransformSpace.RTS_PARENT_BONE_SPACE).rotation for b in AT_OBEN + AT_UNTEN}
+        L = seq.get_play_length()
+        def winkel(q1, q2):
+            d = abs(q1.x * q2.x + q1.y * q2.y + q1.z * q2.z + q1.w * q2.w)
+            return math.degrees(2 * math.acos(min(1.0, d)))
+        best = None
+        for i in range(60):
+            t = L * i / 60
+            w = {b: winkel(live[b], AL.get_bone_pose_for_time(seq, b, t, False).rotation) for b in AT_OBEN + AT_UNTEN}
+            o, u = sum(w[b] for b in AT_OBEN) / len(AT_OBEN), sum(w[b] for b in AT_UNTEN) / len(AT_UNTEN)
+            if best is None or o + u < best[0] + best[1]:
+                best = (o, u, t, max(w.items(), key=lambda x: x[1]))
+        print(f"{TAG} Pose {label}: Oberkörper {best[0]:.1f}°, Beine {best[1]:.1f}° Abweichung, größtes Gelenk {best[3][0]} {best[3][1]:.1f}° (Clip-Zeit {best[2]:.2f} s)")
+        st.setdefault("at_pose", []).append((label, best[0], best[1], best[3][1]))
+    return fn
+
+
+def at_pose_satz(label, art):
+    # wie at_pose, Clip aus dem aktuellen Satz der Figur: Stehen = SatzHaltung, Laufen = Probe vorwärts beim Joggen-Tempo des Satzes,
+    # Sprint = schnellste Probe vorwärts. Schwellen nach dem Prüfer (24.10.): Mittel oben 2,5° / Beine 3,5°, einzelnes Gelenk 8°
+    def fn():
+        p = pawn()
+        s_ = p.get_editor_property("Satz")
+        if art == "Stehen":
+            clip = p.get_editor_property("SatzHaltung")[s_]
+        else:
+            vorn = [x for x in p.get_editor_property("SatzBS")[s_].get_editor_property("sample_data") if abs(x.get_editor_property("sample_value").x) < 1
+                    and x.get_editor_property("sample_value").y > 1]
+            soll = p.get_editor_property("SatzTempoJoggen")[s_]
+            x = max(vorn, key=lambda x: x.get_editor_property("sample_value").y) if art == "Sprint" else                 min(vorn, key=lambda x: abs(x.get_editor_property("sample_value").y - soll))
+            clip = x.get_editor_property("animation")
+        at_pose(f"Satz {s_ + 1} {label} ({clip.get_name()})", clip.get_path_name().split(".")[0])()
+        o, u, m = st["at_pose"][-1][1:]
+        if o > 2.5 or u > 3.5 or m > 8.0:
+            err(f"Satz {s_ + 1} {label}: Oberkörper {o:.1f}° / Beine {u:.1f}° / Einzelgelenk {m:.1f}° neben dem Clip")
+    return fn
+
+
+def at_tempo_griff(label, tempo_feld, griff_feld):
+    # tatsächliches Tempo gegen das Satz-Tempo (±12 %) und Lage des Schwerts in der Hand gegen die Griff-Liste des Zustands (±1 cm)
+    def fn():
+        p = pawn()
+        s_ = p.get_editor_property("Satz")
+        v, soll = p.get_velocity().length(), p.get_editor_property(tempo_feld)[s_]
+        w = [a for a in p.get_attached_actors() if str(a.get_attach_parent_socket_name()).startswith("AshGrip_Sword")]
+        ist = w[0].get_editor_property("root_component").get_editor_property("relative_location") if w else None
+        g = p.get_editor_property(griff_feld)[s_].translation
+        d = (ist - g).length() if ist else -1.0
+        ai = p.get_editor_property("mesh").get_anim_instance()
+        print(f"{TAG} Satz {s_ + 1} {label}: Tempo {v:.0f} (Satz {soll:.0f}), Richtung im ABP {ai.get_editor_property('Direction(Degree)'):.1f}°, Griff-Abstand zur Liste {d:.1f} cm")
+        if abs(v - soll) > 0.12 * soll:
+            err(f"Satz {s_ + 1} {label}: Tempo {v:.0f} statt {soll:.0f}")
+        if not 0.0 <= d <= 1.0:
+            err(f"Satz {s_ + 1} {label}: Schwert {d:.1f} cm neben dem Griff {griff_feld}")
+    return fn
+
+
+def at_lauf_satz(t, s):
+    def platz():
+        p = pawn()
+        p.set_actor_location_and_rotation(unreal.Vector(4500, 1500, 120), unreal.Rotator(0, 0, 90), False, True)
+        p.get_controller().set_control_rotation(unreal.Rotator(0, 0, 90))
+    zyklus = 0.17   # Spielzeit zwischen den Bildern ≈ ein Viertel eines Lauf-Zyklus (Prüfer: 2 Bilder lagen fast in derselben Phase)
+    gehe = lambda: pawn().call_method("SatzWechsel", (s - pawn().get_editor_property("Satz"),))   # auf Satz s (SatzWechsel rechnet relativ)
+    out = [(t, gehe), (t + 0.05, platz), (t + 0.6, at_pose_satz("Stehen", "Stehen")), (t + 0.7, walk_on),
+           (t + 2.0, at_pose_satz("Laufen", "Laufen")), (t + 2.02, at_tempo_griff("Laufen", "SatzTempoJoggen", "SatzGriffBew")), (t + 2.05, slomo_f(0.25))]
+    for k in range(4):
+        out += [(t + 2.1 + k * zyklus, nah_bild(f"L{s + 1:02d}_{k}", 90.0, dist=300.0, hoehe=30.0)), (t + 2.105 + k * zyklus, serie_schuss(f"L{s + 1:02d}", k))]
+    out += [(t + 2.85, slomo_f(1.0)), (t + 2.9, lambda: st.update(walk=False)),
+            (t + 2.95, platz), (t + 3.0, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (t + 3.02, lambda: st.update(sprint=True)),
+            (t + 4.2, at_pose_satz("Sprint", "Sprint")), (t + 4.22, at_tempo_griff("Sprint", "SatzTempoSprint", "SatzGriffSprint")),
+            (t + 4.3, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (t + 4.32, lambda: st.update(sprint=False)), (t + 4.4, nah_zurueck)]
+    return out
+
+
+if PART == "animtest_diag_bew":
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword")), (9.0, at_wechsel(3)),
+             (9.3, lambda: pawn().set_actor_location_and_rotation(unreal.Vector(4500, 2300, 120), unreal.Rotator(0, 0, 90), False, True)),
+             (9.5, at_kanaele("Stand")), (9.55, at_pose("Kubold Stand", "/Game/Ash/Dev/AnimTest/Clips/KUB/A_AT_Sword1h_Idle")),
+             (9.6, walk_on), (11.0, at_kanaele("Laufen")), (11.2, at_pose("Kubold Laufen", "/Game/Ash/Dev/AnimTest/Clips/KUB/A_AT_Sword1h_RunFwdLoop")),
+             (11.5, at_pose("Kubold Laufen 2", "/Game/Ash/Dev/AnimTest/Clips/KUB/A_AT_Sword1h_RunFwdLoop")),
+             (11.52, at_pose("Gegenprobe Laufen gegen Steh-Clip", "/Game/Ash/Dev/AnimTest/Clips/KUB/A_AT_Sword1h_Idle")), (11.6, lambda: st.update(walk=False)),
+             (12.0, lambda: pawn().crouch(False)), (13.0, at_kanaele("geduckt (Haltung soll laufen)")), (13.2, lambda: pawn().un_crouch(False)), (14.0, None)]
 
 
 def at_ins_tor():
@@ -4600,6 +4716,15 @@ if PART == "animtest_bild_bew":   # je Satz ein Stand- und ein Hieb-Bild (Griff,
     for s_ in range(18):
         STEPS += at_bild_satz(9.0 + s_ * 2.4, s_)
     STEPS += [(9.0 + 18 * 2.4 + 0.5, None)]
+
+
+AT_NUR = [int(x) - 1 for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else list(range(18))   # optional: nur diese Sätze (1-basiert)
+if PART == "animtest_alle_bew":   # S7even 24.10.: „Beine und Oberkörper bewegen sich anders“ – alle 18 Sätze: Stehen und Laufen gegen den Clip, Laufbilder
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword"))]
+    for i, s_ in enumerate(AT_NUR):
+        STEPS += at_lauf_satz(9.0 + i * 4.8, s_)
+    STEPS += [(9.0 + len(AT_NUR) * 4.8 + 0.5, None)]
+    STEPS.sort(key=lambda x: x[0])
 
 
 # ---- Schwert-Kampfbewegung (S7even 23.10.: „9CG-Kampfbewegung für die Beine“): mit gezogenem Schwert BS_Ash_Sword_Combat im Stand,
