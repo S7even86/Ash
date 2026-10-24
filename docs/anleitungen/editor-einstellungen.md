@@ -2393,3 +2393,36 @@ Die Figur heißt `ThirdPersonBP/Blueprints/BP_BCD_Player`, der Spielmodus `BP_BC
 - **Nur Vorwärts-Animation:** Schritt 3.3.
 - **Füße rutschen:** Rate Scale der Probe anpassen. Faustregel: Proben-Tempo geteilt durch Clip-Tempo.
 - **Schwert falsch in der Hand:** falscher Sockel. `S_SwordV3_R` gehört zum CS3-Mannequin.
+
+### 52.1 Zwei weitere Figuren aus dem Combat-Master-Paket (25.10.)
+
+Wunsch von S7even: aus den Teilen „Handsome Sword Combat“ (V1) und „Handsome Sword V2“ je eine spielbare Figur wie die BCD-Figur, mit den
+Animationen aus dem neuen Paket. Gebaut als Kopien der BCD-Figur; Tasten und Kombo-Logik sind gleich.
+
+| | V1 | V2 |
+|---|---|---|
+| Karte (Startpunkt) | `CombatMasterAnimBundle/Map/Map_HS_V1` (`PlayerStart_HS1`) | `Map_HS_V2` (`PlayerStart_HS2`) |
+| Figur, Spielmodus, Logik | `/Game/BCD_Spieler/HS1/BP_HS1_Player`, `BP_HS1_Modus`, `ABP_HS1` | dasselbe unter `HS2` |
+| Stehen, Gehen | eigene Clips (`Attack_Idle1`, Walk in 4 Richtungen) | eigene Clips (`Idle`, Walk in 4 Richtungen) |
+| Laufen 400 cm/s | Schwert-und-Schild-Teil DSS3, 8 Richtungen | vorwärts eigenes `Run_Forward`, sonst DSS3 |
+| Sprint 600 cm/s | DSS3 `Run_F` schneller abgespielt | dasselbe |
+| Linksklick | `Slash1`–`4` | `Combo2_1`–`2_3` |
+| Rechtsklick | `Stab1`–`3` | `Combo1_1`, `Combo1_2`, `HeavyAttack` |
+| Ausweichen (Alt) | DSS3 Dodge vor/links/rechts, DSS3 Evade zurück | DSS3 Dodge, zurück eigenes `Evade_Back` |
+| Springen | Kubold wie bei der BCD-Figur (im Paket gibt es keinen Sprung) | dasselbe |
+| Schwert | `SM_CombatSword` am Sockel `hand_r插槽` | `SM_CombatSword` am Sockel `S_SwordR` |
+
+- Die zwei Schwert-Teile haben kein Laufen, keinen Sprint und (V1) kein Ausweichen. Diese Lücken füllt der Schwert-und-Schild-Teil
+  DSS3 aus demselben Paket. Seine Haltung trägt links einen Schild, das sieht man beim Laufen am linken Arm.
+- Laufen und Gehen sind im Bewegungsraum `BS_HS<n>_Bewegung` auf den 50er-Linien (Gehen 200, Laufen 400, Sprint 600). Die Tempo-Werte
+  der Proben sind aus dem Wurzelweg jedes Clips gerechnet. Die Clips haben Root Lock, die Hieb- und Ausweich-Clips Wurzelweg.
+- Am Skelett jedes Modells stehen Kubold und DSS3 unter **Compatible Skeletons**.
+- Das Schwert hängt im **Construction Script** der Figur an den Paket-Sockel (`AttachComponentToComponent`). Grund: Die kopierte Figur
+  hängt es an `S_SwordV3_R`, den es am Paket-Modell nicht gibt. Python kann weder den Sockel einer Komponente noch Name oder Knochen
+  eines Modell-Sockels setzen.
+- Die Schaukarte V1 nutzt ein `SM_Sword`, das im Paket fehlt. Deshalb trägt auch V1 das `SM_CombatSword`.
+- Bauskripte: `Tools/lager_hs_spieler.py <1|2> vorbereiten | abp | figur | karte` und `Tools/lager_hs_spieler.mjs <1|2>` (Construction Script).
+- Spieltest 25.10. (Skript, beide Figuren): Hieb 1 → 2, Laufen 400, Ausweichen zurück 193 cm (V1) / 217 cm (V2), Sprint 600, Sprung
+  steigt und fällt. Ob das Schwert richtig in der Hand sitzt, ist nur im Handtest zu sehen.
+- Bekannt, auch bei der BCD-Figur: Beim ersten Hieb meldet das Protokoll „Accessed None … GetCurrentActiveMontage“. Das ist harmlos,
+  weil die Hieb-Funktion beide Zweige auswertet, auch wenn keine Montage läuft.
