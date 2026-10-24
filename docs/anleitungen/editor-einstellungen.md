@@ -2302,15 +2302,41 @@ an den roten Input-Knoten.
    Lauf-Clips für 523, die passen bei 500.
 7. Speichern.
 
-**2. Animations-Logik.**
-1. Rechte Maustaste auf `Demo/Characters/Mannequin_UE4/Meshes/SK_Mannequin_CS3` → Create → Anim Blueprint, Name `ABP_BCD`.
-2. Event Graph: zwei Variablen `Speed` und `Direction` (Float) anlegen. An `Event Blueprint Update Animation` anschließen:
-   - `Try Get Pawn Owner` → `Is Valid`.
-   - Dann `Get Velocity` → `Vector Length XY` → `Set Speed`.
-   - Dann `Calculate Direction` (Velocity und `Get Actor Rotation` des Pawn) → `Set Direction`.
-3. Anim Graph: `BS_BCD_Bewegung` hineinziehen. X = `Direction`, Y = `Speed`. Danach ein `Slot 'DefaultSlot'` für Hiebe und an
-   `Output Pose`.
-4. Compile, Save.
+**2. Animations-Logik (`ABP_BCD`).** Sie rechnet in jedem Bild aus, wie schnell und in welche Richtung die Figur läuft, und gibt
+das an den Bewegungsraum weiter.
+1. Anlegen: rechte Maustaste auf `SK_Mannequin_CS3` → Create → Anim Blueprint, Name `ABP_BCD`, öffnen.
+2. Variablen: links im Panel My Blueprint bei Variables auf „+“ klicken, Name `Speed`, rechts unter Details Variable Type `Float`.
+   Genauso `Direction` (Float).
+3. Event Graph:
+   - **a.** `Event Blueprint Update Animation` und `Try Get Pawn Owner` stehen schon da.
+   - **b.** Vom blauen Ausgang `Return Value` von `Try Get Pawn Owner` ziehen und `Is Valid` wählen. Es gibt zwei Knoten
+     mit diesem Namen; gemeint ist der mit dem Fragezeichen und den Ausgängen „Is Valid“ und „Is Not Valid“. Den weißen
+     Ausführungs-Pfeil von `Event Blueprint Update Animation` an seinen Eingang hängen.
+   - **c.** Wieder vom `Return Value` ziehen → `Get Velocity`. Von dessen Ausgang ziehen → `Vector Length XY`, das ist das Tempo
+     am Boden ohne Fallen und Springen.
+   - **d.** Variable `Speed` mit **Alt** gedrückt in den Graphen ziehen, das gibt einen `Set Speed`. Wert = Ausgang von
+     `Vector Length XY`. Ausführung: „Is Valid“ → `Set Speed`.
+   - **e.** Rechtsklick → `Calculate Direction`, aus der Kismet Animation Library.
+     - `Velocity` = Ausgang von `Get Velocity`.
+     - `Base Rotation`: vom `Return Value` ziehen → `Get Actor Rotation`.
+     - Ergebnis in ein `Set Direction`, Alt-Ziehen wie oben.
+     - Ausführung: `Set Speed` → `Set Direction`.
+
+     Das Ergebnis ist der Winkel zwischen Laufrichtung und Blickrichtung: 0 = vorwärts, 90 = rechts, −90 = links, ±180 = rückwärts.
+4. Anim Graph (links unter Animation Graphs doppelt klicken, `Output Pose` ist schon da):
+   - **a.** `BS_BCD_Bewegung` aus dem Asset Browser unten rechts hineinziehen. Das gibt einen Blend Space Player mit den Eingängen
+     `Direction` und `Speed`, so wie die Achsen im Bewegungsraum heißen.
+   - **b.** Variablen `Direction` und `Speed` ohne Taste hineinziehen und Get wählen, an die beiden Eingänge hängen.
+   - **c.** Rechtsklick → `Slot 'DefaultSlot'`. Ausgang des Blend Space Player → `Source` des Slots, Ausgang des Slots →
+     `Output Pose`. Über diesen Slot laufen später die Hieb-Montagen; ohne ihn bleiben sie unsichtbar.
+5. Compile (oben links), Save.
+6. Probe ohne Spiel: rechts im Anim Preview Editor `Speed` auf 500 und `Direction` auf 0 stellen, dann läuft die Figur vorwärts.
+   Mit `Direction` 90 läuft sie seitlich, mit 0/0 steht sie.
+
+Häufige Fehler:
+- Gelbe Warnung „Is Valid“ ohne Ausführungs-Pfeil: Du hast die Funktion statt des Makros erwischt.
+- `Speed` bleibt 0: `Set Speed` hängt nicht am Ausgang „Is Valid“.
+- Figur dreht sich falsch herum: `Base Rotation` kommt nicht vom Pawn.
 
 **3. Spielfigur.**
 1. Rechte Maustaste auf `ThirdPersonBP/Blueprints/ThirdPersonCharacter` → Create Child Blueprint Class, Name `BP_BCD_Spieler`.
