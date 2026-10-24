@@ -26,7 +26,7 @@ NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").
 # Teile *_bew (Plan 2026-10-12-eigene-bewegung): echte Figur ohne GASP-Puppe, Bewegung aus ABP_AshBewegung (Linked Anim Graph)
 BEW = PART.endswith("_bew")
 WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal", "wasser_neu_normal") or PART.endswith("_figur") or BEW else SPIKE
-if PART in ("animtest_bew", "animtest_bild_bew", "animtest_diag_bew", "animtest_alle_bew"):   # 24.10. Test-Figur für Schwert-Animationssätze (Tools/anim_testsaetze.py, add_animtest.mjs)
+if PART in ("animtest_bew", "animtest_bild_bew", "animtest_diag_bew", "animtest_alle_bew", "animtest_stand_bild_bew"):   # 24.10. Test-Figur für Schwert-Animationssätze (Tools/anim_testsaetze.py, add_animtest.mjs)
     WANT = unreal.load_asset("/Game/Ash/Dev/AnimTest/BP_AshAnimTestFigur").generated_class()
 # 20.10.: Teile mit der Spike-Figur (grundlage, laufen …) sind veraltet – die Figur ist seit 14.10. gelöscht
 if WANT == SPIKE and _spike is None:
@@ -4797,6 +4797,16 @@ if PART in ("schwert_stand_bild_bew", "stand_ohne_bild_bew"):   # stand_ohne: di
              (9.6, nah_schuss),   # Spielkamera (wie S7evens Bild)
              (10.0, profil_bild("stand_profil_rechts")), (10.5, nah_schuss),
              (10.7, profil_bild("stand_profil_links", seite=-1.0)), (11.2, nah_schuss), (11.4, nah_zurueck), (11.6, None)]
+
+
+if PART == "animtest_stand_bild_bew":   # 24.10. Steh-Clips aufgerichtet: Profilbilder der Sätze (Argument z. B. 1,6,8,10)
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword"))]
+    for i, s_ in enumerate(AT_NUR):
+        t = 9.0 + i * 2.2
+        STEPS += [(t, (lambda z: lambda: pawn().call_method("SatzWechsel", (z - pawn().get_editor_property("Satz"),)))(s_)), (t + 0.05, g9_platz),
+                  (t + 0.9, profil_bild(f"S{s_ + 1:02d}_rechts")), (t + 1.3, nah_schuss), (t + 1.4, profil_bild(f"S{s_ + 1:02d}_links", seite=-1.0)),
+                  (t + 1.8, nah_schuss), (t + 2.0, nah_zurueck)]
+    STEPS += [(9.0 + len(AT_NUR) * 2.2 + 0.3, None)]
 
 
 # ---- Schwert-Kampfbewegung (S7even 23.10.: „9CG-Kampfbewegung für die Beine“): mit gezogenem Schwert BS_Ash_Sword_Combat im Stand,

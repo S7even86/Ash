@@ -6,7 +6,7 @@ Schreibt nur: /Game/Ash/Dev/AnimTest (Clips, DT_AshAnimTest, BS_AnimTest_<Satz>)
 (Variablen aus Tools/add_animtest.mjs figur). DT_AshAnimations_Player, AC_AshKampf, AC_AshHolster und die Sockel bleiben unberührt.
 Aufruf: ue_remote.py "G:/Game/Tools/anim_testsaetze.py <teil>" --project Ash   (kein Play)
 Teile: anlegen | abp_pin | abp | liste (Clips je Satz auflösen, nichts schreiben) | umrechnen | bauen (Marken, Zeilen, Bewegungsräume, Listen der Figur)
-       | tor | tor_setzen | pruefen (Reihenfolge: Kopf von Tools/add_animtest.mjs, Anleitung §51)"""
+       | tor | tor_setzen | aufrichten | aufrichten_messen | pruefen (Reihenfolge: Kopf von Tools/add_animtest.mjs, Anleitung §51)"""
 import csv
 import io
 import math
@@ -578,6 +578,95 @@ if PART == "bauen":
     unreal.BlueprintEditorLibrary.compile_blueprint(fig)
     fig.modify()
     print(TAG, "bauen", eal.save_loaded_asset(fig, only_if_is_dirty=False), len(SAETZE), "Sätze,", len(neu_rows) - 1, "Zeilen,", len(fertig), "Schläge vorbereitet")
+
+if PART in ("aufrichten", "aufrichten_messen"):
+    # Steh-Clips aufrichten wie schwert_kampf.py aufrichten (S7even 24.10.: „riesen Bauch“, „richte die Steh-Clips der Test-Sätze genauso
+    # auf“). Zwei Stellen, je nur wenn sie zurücklehnen: Lende (Abschnitt spine_01->02) auf LENDE_ZIEL – spine_01 vor, spine_03 gleich zurück
+    # (Brust/Arme/Schwert unverändert); oberer Rücken (Mittel spine_04->05 und spine_05->neck_01) auf BRUST_ZIEL – spine_04 vor, neck_01 zurück
+    # (Kopf behält die Richtung, Arme kippen mit der Brust). „Vorn“ aus der Zehen-Richtung (24.10.: über den Kopf bestimmt, kippte die Richtung
+    # bei Simple Survival, dessen Oberkörper zurücklehnt). Nur eigene Clips (/AnimTest/Clips). Sicherung je Clip /Game/Ash/Dev/AnimTest/Sicherung/
+    # <Clip>_original; jeder Lauf rechnet vom Original. aufrichten_messen: nur messen.
+    LENDE_ZIEL, BRUST_ZIEL = -3.0, 3.0   # Grad, Vorbild: Stehen ohne Waffe (GASP) 0°/+3° bzw. +3,5°/+3,8°
+
+    def cs_f(seq, bone, f):
+        xf = unreal.Transform()
+        for b in reversed(list(AL.find_bone_path_to_root(seq, bone))):
+            xf = MM.compose_transforms(AL.get_bone_pose_for_frame(seq, b, f, False), xf)
+        return xf
+
+    def achsen(seq):
+        f = AL.get_num_frames(seq) // 2
+        hl, hr = cs_f(seq, "thigh_l", f).translation, cs_f(seq, "thigh_r", f).translation
+        quer = unreal.Vector(hl.x - hr.x, hl.y - hr.y, 0.0)
+        quer = quer * (1.0 / quer.length())
+        vorn = unreal.Vector(-quer.y, quer.x, 0.0)
+        zehen = sum(((cs_f(seq, f"ball_{s_}", f).translation - cs_f(seq, f"foot_{s_}", f).translation) for s_ in "lr"), unreal.Vector(0, 0, 0))
+        return vorn * -1.0 if zehen.dot(vorn) < 0 else vorn
+
+    def seg(seq, vorn, a, b):
+        nf = AL.get_num_frames(seq)
+        fs = range(0, nf + 1, max(1, nf // 10))
+        w = 0.0
+        for f in fs:
+            d = cs_f(seq, b, f).translation - cs_f(seq, a, f).translation
+            w += math.degrees(math.atan2(d.dot(vorn), d.z))
+        return w / len(fs)
+
+    def drehung(achse, vorn, grad):
+        probe = MM.transform_direction(unreal.Transform(rotation=MM.rotator_from_axis_and_angle(achse, grad)), unreal.Vector(0, 0, 1))
+        g = grad if probe.dot(vorn) > 0 else -grad
+        return MM.rotator_from_axis_and_angle(achse, g)
+
+    clips = sorted({ziel(voll(r)[0]["Stehen"]) for _, _, r in SAETZE if eigen(ziel(voll(r)[0]["Stehen"]))})
+    ergebnis = []
+    for pfad in clips:
+        seq = unreal.load_asset(pfad)
+        sich = f"/Game/Ash/Dev/AnimTest/Sicherung/{seq.get_name()}_original"
+        alt = unreal.load_asset(sich) if eal.does_asset_exist(sich) else seq
+        vorn = achsen(alt)
+        lende_alt = seg(alt, vorn, "spine_01", "spine_02")
+        brust_alt = (seg(alt, vorn, "spine_04", "spine_05") + seg(alt, vorn, "spine_05", "neck_01")) / 2
+        g_lende = max(0.0, LENDE_ZIEL - lende_alt)
+        g_brust = max(0.0, BRUST_ZIEL - brust_alt)
+        g_lende, g_brust = (g_lende if g_lende > 1.0 else 0.0), (g_brust if g_brust > 1.0 else 0.0)
+        if PART == "aufrichten_messen":
+            ergebnis.append((seq.get_name(), "Lende", round(lende_alt, 1), "+", round(g_lende, 1), "Brust", round(brust_alt, 1), "+", round(g_brust, 1)))
+            continue
+        if g_lende == 0.0 and g_brust == 0.0 and alt is seq:
+            ergebnis.append((seq.get_name(), "bleibt", round(lende_alt, 1), round(brust_alt, 1)))
+            continue
+        if not eal.does_asset_exist(sich):
+            eal.duplicate_asset(pfad, sich)
+            eal.save_asset(sich, only_if_is_dirty=False)
+            alt = unreal.load_asset(sich)
+        achse = unreal.Vector(0, 0, 1).cross(vorn)
+        r_lende, r_brust = drehung(achse, vorn, g_lende), drehung(achse, vorn, g_brust)
+        lok = lambda b, f: AL.get_bone_pose_for_frame(alt, b, f, False)
+        nf = AL.get_num_frames(alt)
+        spuren = {b: ([], [], []) for b in ("spine_01", "spine_03", "spine_04", "neck_01")}
+        for f in range(nf + 1):
+            p_cs, s1, s3, hals = cs_f(alt, "pelvis", f), cs_f(alt, "spine_01", f), cs_f(alt, "spine_03", f), cs_f(alt, "neck_01", f)
+            s1_n = unreal.Transform(s1.translation, MM.compose_rotators(s1.rotation.rotator(), r_lende), s1.scale3d)
+            s2_n = MM.compose_transforms(lok("spine_02", f), s1_n)
+            s3_n = unreal.Transform(MM.compose_transforms(lok("spine_03", f), s2_n).translation, s3.rotation.rotator(), s3.scale3d)
+            s4 = MM.compose_transforms(lok("spine_04", f), s3_n)
+            s4_n = unreal.Transform(s4.translation, MM.compose_rotators(s4.rotation.rotator(), r_brust), s4.scale3d)
+            s5_n = MM.compose_transforms(lok("spine_05", f), s4_n)
+            hals_n = unreal.Transform(MM.compose_transforms(lok("neck_01", f), s5_n).translation, hals.rotation.rotator(), hals.scale3d)
+            for b, x in (("spine_01", MM.make_relative_transform(s1_n, p_cs)), ("spine_03", MM.make_relative_transform(s3_n, s2_n)),
+                         ("spine_04", MM.make_relative_transform(s4_n, s3_n)), ("neck_01", MM.make_relative_transform(hals_n, s5_n))):
+                spuren[b][0].append(x.translation)
+                spuren[b][1].append(x.rotation)
+                spuren[b][2].append(x.scale3d)
+        ctrl = seq.get_editor_property("controller")
+        for b, (lo, ro, sk) in spuren.items():
+            ctrl.set_bone_track_keys(b, lo, ro, sk, True)
+        AL.set_bone_compression_settings(seq, AL.get_bone_compression_settings(seq))
+        seq.modify()
+        eal.save_loaded_asset(seq, only_if_is_dirty=False)
+        ergebnis.append((seq.get_name(), "Lende", round(lende_alt, 1), "->", round(seg(seq, vorn, "spine_01", "spine_02"), 1),
+                         "Brust", round(brust_alt, 1), "->", round((seg(seq, vorn, "spine_04", "spine_05") + seg(seq, vorn, "spine_05", "neck_01")) / 2, 1)))
+    print(TAG, PART, ergebnis)
 
 if PART == "pruefen":
     bad = []

@@ -2253,6 +2253,14 @@ Kubold leicht + BCD schwer, kleine Pakete). Fehlt einem Paket eine Rolle, kommt 
   Gelenk, dazu Tempo und Griff. Außerdem 4 Laufbilder je Satz über einen Schrittzyklus. `animtest_diag_bew` zeigt Kanäle und Pose
   beim Laufen und geduckt.
 
+**Steh-Clips aufgerichtet (24.10. abends, wie das Spiel-Stehen §50):** `anim_testsaetze.py aufrichten` misst je eigenem Steh-Clip zwei
+Stellen und richtet nur auf, was zurücklehnt:
+- die Lende (Abschnitt spine_01→02) auf −3°, mit spine_03 gegengedreht,
+- den oberen Rücken (spine_04→05 und spine_05→neck_01) auf +3°, mit dem Hals gegengedreht.
+„Vorn“ kommt aus der Zehen-Richtung. Am 24.10. wurden aufgerichtet: 9CG (Lende −19° → −3°), Quaternius (Lende −25° → −3°) und Simple Survival
+(oberer Rücken −9° → 0°). Die Originale liegen in `/Game/Ash/Dev/AnimTest/Sicherung/<Clip>_original`, jeder Lauf rechnet von dort aus.
+`aufrichten_messen` misst nur. Bilder: `check_gasp_bewegung.py animtest_stand_bild_bew 1,6,8,10` (echtes Profil je Satz).
+
 **Satz ändern oder neu:** In `Tools/anim_testsaetze.py` die Rollen in `SAETZE` ändern (Form `Paket:Clipname`, Paket-Kürzel in
 `PAKETE`), dann ohne Play: `anim_testsaetze.py liste` (prüft die Namen), `umrechnen`, `bauen`, `pruefen`.
 Neubau von Grund auf: `anim_testsaetze.py anlegen` → `node Tools/add_animtest.mjs figur` → `node Tools/add_animtest.mjs abp` →
