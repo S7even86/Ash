@@ -2404,20 +2404,20 @@ Animationen aus dem neuen Paket. Gebaut als Kopien der BCD-Figur; Tasten und Kom
 | Karte (Startpunkt) | `CombatMasterAnimBundle/Map/Map_HS_V1` (`PlayerStart_HS1`) | `Map_HS_V2` (`PlayerStart_HS2`) |
 | Figur, Spielmodus, Logik | `/Game/BCD_Spieler/HS1/BP_HS1_Player`, `BP_HS1_Modus`, `ABP_HS1` | dasselbe unter `HS2` |
 | Stehen, Gehen | eigene Clips (`Attack_Idle1`, Walk in 4 Richtungen) | eigene Clips (`Idle`, Walk in 4 Richtungen) |
-| Laufen 350 cm/s | Powerful Sword `Hit_Run`, 8 Richtungen | vorwärts eigenes `Run_Forward`, sonst Powerful Sword |
-| Sprint 500 cm/s | Powerful Sword `Hit_Run_F`, 1,4-fach abgespielt | dasselbe |
+| Laufen 400 cm/s | Schwert-und-Schild-Teil DSS3, 8 Richtungen | vorwärts eigenes `Run_Forward`, sonst DSS3 |
+| Sprint 600 cm/s | DSS3 `Run_F`, 1,4-fach abgespielt | dasselbe |
 | Linksklick | `Slash1`–`4` | `Combo2_1`–`2_3` |
 | Rechtsklick | `Stab1`–`3` | `Combo1_1`, `Combo1_2`, `HeavyAttack` |
 | Ausweichen (Alt) | Katana `Dodge` vor, Katana `Evade` zurück, DSS3 links/rechts | dasselbe |
 | Springen | Kubold wie bei der BCD-Figur (im Paket gibt es keinen Sprung) | dasselbe |
 | Schwert | `SM_CombatSword` am Sockel `hand_r插槽` | `SM_CombatSword` am Sockel `S_SwordR` |
 
-- Die zwei Schwert-Teile haben kein Laufen, keinen Sprint und (V1) kein Ausweichen. Laufen und Sprint kommen aus dem Teil Powerful Sword
-  (S7even 25.10.: „nimm die von powerful sword“; zuerst war es der Schwert-und-Schild-Teil). Powerful Sword hat kein Ausweichen: vor und zurück
+- Die zwei Schwert-Teile haben kein Laufen, keinen Sprint und (V1) kein Ausweichen. Laufen und Sprint kommen aus dem Schwert-und-Schild-Teil
+  DSS3 (Haltung mit Schild am linken Arm; kurz war es Powerful Sword, S7even 25.10. wieder zurück). Ausweichen: vor und zurück
   kommen aus dem Katana-Teil (S7even 25.10.: „Dodge vor, Evade zurück“, auch für V2 statt des eigenen `Evade_Back`), links und rechts weiter
   aus dem Schwert-und-Schild-Teil DSS3. Die Montagen heißen `M_Ausweichen_Vor_Katana` und `M_Ausweichen_Zurueck_Katana`; die alten
   `M_Ausweichen_Vor`/`_Zurueck` in `HS1`/`HS2` sind ungenutzt (nicht gelöscht).
-- Laufen und Gehen sind im Bewegungsraum `BS_HS<n>_Bewegung` auf den 50er-Linien (Gehen 200, Laufen 350, Sprint 500). Die Tempo-Werte
+- Laufen und Gehen sind im Bewegungsraum `BS_HS<n>_Bewegung` auf den 50er-Linien (Gehen 200, Laufen 400, Sprint 600). Die Tempo-Werte
   der Proben sind aus dem Wurzelweg jedes Clips gerechnet. Die Clips haben Root Lock, die Hieb- und Ausweich-Clips Wurzelweg.
 - Am Skelett jedes Modells stehen Kubold, DSS3 und Powerful Sword unter **Compatible Skeletons**.
 - Das Schwert hängt im **Construction Script** der Figur an den Paket-Sockel (`AttachComponentToComponent`). Grund: Die kopierte Figur
@@ -2426,7 +2426,7 @@ Animationen aus dem neuen Paket. Gebaut als Kopien der BCD-Figur; Tasten und Kom
 - Die Schaukarte V1 nutzt ein `SM_Sword`, das im Paket fehlt. Deshalb trägt auch V1 das `SM_CombatSword`.
 - Bauskripte: `Tools/lager_hs_spieler.py <1|2> vorbereiten | abp | figur | karte` und `Tools/lager_hs_spieler.mjs <1|2>` (Construction Script).
 - Spieltest 25.10. (Skript, beide Figuren): Hieb 1 → 2, Laufen 400, Ausweichen zurück 193 cm (V1) / 217 cm (V2), Sprint 600, Sprung
-  steigt und fällt. Nach dem Wechsel auf Powerful Sword nur V2 neu getestet: Laufen 350, Sprint 500, Ausweichen 235 cm. Mit Katana-Evade (V2): 292 cm zurück. Ob das Schwert richtig in der Hand sitzt, ist nur im Handtest zu sehen.
+  steigt und fällt. Mit Katana-Evade (V2): 292 cm zurück. Nach dem Zurückstellen auf DSS3-Laufen nicht neu im Spiel getestet (gleiche Werte wie beim ersten Test). Ob das Schwert richtig in der Hand sitzt, ist nur im Handtest zu sehen.
 - Bekannt, auch bei der BCD-Figur: Beim ersten Hieb meldet das Protokoll „Accessed None … GetCurrentActiveMontage“. Das ist harmlos,
   weil die Hieb-Funktion beide Zweige auswertet, auch wenn keine Montage läuft.
 

@@ -1,6 +1,6 @@
 """Lager: spielbare Figuren aus Combat Master HandsomeSword V1/V2 (S7even 25.10.: „bau mir aus dem pack Sword combat … so einen spielbaren char
 wie bei V3“, „wir nehmen die animationen aus dem neuen pack“). Kopien der BCD-Figur (Tools/lager_bcd_spieler.*), nur Clips aus /Game/CombatMasterAnimBundle:
-eigene Steh-, Geh-, Hieb-Clips; Laufen und Sprint aus PowerfulSwordAnims (S7even 25.10.: „nimm die von powerful sword“), Ausweichen vor/zurück
+eigene Steh-, Geh-, Hieb-Clips; Laufen und Sprint aus DynamicSwordAndShieldV3 (kurz Powerful Sword, S7even 25.10. zurück auf Schwert-und-Schild), Ausweichen vor/zurück
 aus KatanaAnims (S7even 25.10.: „Dodge vor, Evade zurück“), links/rechts aus DynamicSwordAndShieldV3; V2 eigenes Vorwärts-Laufen. Springen/Fallen bleibt Kubold (im Paket gibt es keinen Sprung).
 Dritte Figur PS (S7even 25.10.: „einen mit den Anim_PS_ … powerfulSword“): nur Powerful-Sword-Clips, Ausweichen wie oben, Karte DemoMap_PowerfulSword.
 Aufruf: ue_remote.py "G:/Game/Tools/lager_hs_spieler.py <1|2|PS> <teil>" --project AshLager   (Lager-Editor offen, kein Play)
@@ -26,7 +26,7 @@ if N == "1":
     MESH = MESHES + "SK_Mannequin_Sword_1H"
     IDLE = Q + "Locomotion/Anim_Sword_1H_Attack_Idle1"
     GEHEN = {d: Q + f"Locomotion/Anim_Sword_1H_Walk_{n}" for d, n in ((0, "Front"), (90, "Right"), (-90, "Left"), (180, "Back"))}
-    LAUF_VOR = CM + "Animations/PowerfulSwordAnims/RM/Locomotion/Run/Anim_PS_Hit_Run_F_RM"
+    LAUF_VOR = DSS + "Locomotion/Anim_DSS3_Run_F_RM"
     LEICHT = [Q + f"Attack/Anim_Sword_1H_Attack_Slash{i}" for i in range(1, 5)]
     SCHWER = [Q + f"Attack/Anim_Sword_1H_Attack_Stab{i}" for i in range(1, 4)]
 elif N == "PS":
@@ -45,13 +45,13 @@ else:
     LAUF_VOR = Q + "Locomotion/Anim_SwordV2_Run_Forward"
     LEICHT = [Q + f"Attack/ComboAttack/Anim_SwordV2_Combo2_{i}" for i in range(1, 4)]
     SCHWER = [Q + "Attack/ComboAttack/Anim_SwordV2_Combo1_1", Q + "Attack/ComboAttack/Anim_SwordV2_Combo1_2", Q + "Attack/NormalAttack/Anim_SwordV2_HeavyAttack"]
-RUN = PS + "Locomotion/Run/Anim_PS_Hit_Run_"
+RUN = PS + "Locomotion/Run/Anim_PS_Hit_Run_" if N == "PS" else DSS + "Locomotion/Anim_DSS3_Run_"   # Powerful Sword nur für die PS-Figur
 LAUFEN = {0: LAUF_VOR, 45: RUN + "FR_RM", -45: RUN + "FL_RM", 90: RUN + "R_RM", -90: RUN + "L_RM", 135: RUN + "BR_RM", -135: RUN + "BL_RM", 180: RUN + "B_RM"}
 SPRINT = RUN + "F_RM"
 KAT = CM + "Animations/KatanaAnims/Evade/"
 AUSWEICHEN = {"Vor": KAT + "Anim_Katana_Dodge", "Links": DSS + "Dodge/Anim_DSS3_Dodge_L_RM", "Rechts": DSS + "Dodge/Anim_DSS3_Dodge_R_RM", "Zurueck": KAT + "Anim_Katana_Evade"}
 AUSW_NAME = lambda k: f"M_Ausweichen_{k}" + ("_Katana" if "Katana" in AUSWEICHEN[k] else "")   # neuer Name statt alte Montage löschen
-LAUF, RENN = 350.0, 500.0   # Rasterlinien wie GEH (Achse 0–500, 10 Teilungen = 50er Linien); Powerful-Sword-Laufen ~350 cm/s
+LAUF, RENN = (350.0, 500.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Laufen ~350, DSS3 ~430 cm/s
 KUBOLD_SKELETT = "/Game/Vendor/SwordAnimsetPro/UE4_Mannequin/Mesh/UE4_Mannequin_Skeleton"
 
 
