@@ -360,6 +360,10 @@ Ash_Recipe_Linen_Body_Gut,1,Leder,3,Beruf,15.0,Gut,Workbench,g08
 Ash_Recipe_Linen_Body_Meister,1,Leder,0,Fund,20.0,Meister,Workbench,g08
 Ash_Recipe_Linen_Legs_Gut,1,Leder,3,Beruf,15.0,Gut,Workbench,g08
 Ash_Recipe_Linen_Legs_Meister,1,Leder,0,Fund,20.0,Meister,Workbench,g08
+Ash_Recipe_Linen_Feet,1,Leder,2,Beruf,10.0,Einfach,Workbench,g08
+Ash_Recipe_Linen_Feet_Gut,1,Leder,3,Beruf,15.0,Gut,Workbench,g08
+Ash_Recipe_Linen_Feet_Meister,1,Leder,0,Fund,20.0,Meister,Workbench,g08
+Ash_Recipe_Leather_Feet,2,Leder,3,Beruf,20.0,Einfach,Workbench,g10
 Workbench_MetalHatchet_Gut,3,,0,Raus,0.0,Gut,,g14
 Workbench_MetalHatchet_Meister,3,,0,Raus,0.0,Meister,,g14
 Workbench_MetalPickaxe_Gut,3,,0,Raus,0.0,Gut,,g14

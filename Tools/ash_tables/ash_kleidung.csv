@@ -1,0 +1,9 @@
+row,slot,mesh,mask,material,note
+Ash_Cloth_Linen_Body,Body,/Game/Vendor/ROG_Modular_Armor/Accessories_Robes/UE5_Mannequins/Manny/Robes/SkeletalMeshes/SK_Chest2_Light_T1_white,,,"Leinenhemd: leichte Tunika, Variante white (S7even wählt nach Aufgabe 1)"
+Ash_Cloth_Linen_Legs,Legs,/Game/Vendor/ROG_Modular_Armor/Armor_Cloth/UE5_Mannequins/Manny/Pants/SkeletalMeshes/SK_Pants_Light_T2,,,"Leinenhose: leichte Hose, heller Stoff"
+Ash_Cloth_Wool_Body,Body,/Game/Vendor/ROG_Modular_Armor/Accessories_Robes/UE5_Mannequins/Manny/Robes/SkeletalMeshes/SK_Chest3_Light_T3,,,Wollwams: dickere Tunika T3 oder T7 (S7even wählt nach Aufgabe 1); Ersatz Gambeson (Blender)
+Ash_Cloth_Wool_Legs,Legs,/Game/Vendor/ROG_Modular_Armor/Armor_Cloth/UE5_Mannequins/Manny/Pants/SkeletalMeshes/SK_Pants_Light_T2,,/Game/Ash/Characters/Player/Kleidung/MI_AshCloth_Wool_Legs,"Wollhose: gleiche Hose, dunklerer Stoff (Aufgabe 5)"
+Ash_Cloth_Leather_Body,Body,/Game/Vendor/Sketchfab/leather_armor_mh/Leather_Chest,,,"Lederwams: Lederrüstung MetaHuman (DevonLux, CC-BY)"
+Ash_Cloth_Leather_Legs,Legs,/Game/Vendor/Sketchfab/leather_armor_mh/Leather_Pants,,,Lederhose
+Ash_Cloth_Linen_Feet,Feet,/Game/Vendor/ROG_Modular_Armor/Armor_Cloth/UE5_Mannequins/Manny/Boots/SkeletalMeshes/SK_Boots2_Light_T7_1,,,Schuhe: leichte Stiefel ROG
+Ash_Cloth_Leather_Feet,Feet,/Game/Vendor/Sketchfab/leather_armor_mh/CustomFeet,,,Lederstiefel: Füße der Lederrüstung

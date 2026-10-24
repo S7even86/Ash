@@ -9,6 +9,8 @@ Ash_Recipe_Wool_Body,Workbench,Ash_Cloth_Wool_Body,1,Ash_Wool:6;Ash_Linen:2,15,1
 Ash_Recipe_Wool_Legs,Workbench,Ash_Cloth_Wool_Legs,1,Ash_Wool:5;Ash_Linen:2,15,12
 Ash_Recipe_Leather_Body,Workbench,Ash_Cloth_Leather_Body,1,Ash_Leather:6;Ash_Sinew:2,20,15
 Ash_Recipe_Leather_Legs,Workbench,Ash_Cloth_Leather_Legs,1,Ash_Leather:5;Ash_Sinew:2,20,15
+Ash_Recipe_Linen_Feet,Workbench,Ash_Cloth_Linen_Feet,1,Ash_Linen:3;Ash_Leather:1,10,8,
+Ash_Recipe_Leather_Feet,Workbench,Ash_Cloth_Leather_Feet,1,Ash_Leather:4;Ash_Sinew:1,20,15,
 Ash_Recipe_Leather,Campfire,Ash_Leather,1,Ash_Fur:1;Ash_Wood_Oak:1,8,5
 Ash_Recipe_HerbalDrink,Mortar,Usable_HerbalDrink,1,Ash_Herb_Yarrow:2;Ash_Herb_Nettle:1,6,6
 Ash_Recipe_NettleDrink,Mortar,Usable_HerbalDrink,1,Ash_Herb_Nettle:3;Ash_Berries:1,6,4

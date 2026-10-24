@@ -55,7 +55,7 @@ Stand: 2026-10-01, Nachträge 06.10.2026 · nur gelesen, kein Editor geöffnet, 
 | `Project` | Ultimate Ship Package (Demo-Karte `Ex`, 2 Materialien) | ✅ wie `Ship` | – (Demo) | Ship verweist 79× darauf; Lauf 23:41:56 |
 | `QuadrapedCreatures` | Quadruped Fantasy Creatures / PROTOFACTOR | ✅ P, Pro, UEM | ja – Barghest, Greif, Bergdrache | JSON; Inventar §9 ✅ |
 | `RIGIPOFreeAnims` | RIGIPO AI Text to Animation - FREE Animations / RIGIPO | ✅ P | teils – Gehen/Tanz/Zombie, kaum Kampf | JSON: Female/Neutral/Zombie/Other = Ordner |
-| `ROG_Modular_Armor` | ROG Modular Medieval Accessories and Robes / Atlant Games | ✅ P, Pro, UEM | ja – Roben, Umhänge, 4 LODs | JSON; `Armor_Cloth` enthält nur die Demo-Teile (Stiefel, Brust, Helm, Hose) laut Beschreibung |
+| `ROG_Modular_Armor` | ROG Modular Medieval Accessories and Robes / Atlant Games | ✅ P, Pro, UEM | ja – Roben, Umhänge, 4 LODs; **Spielerkleidung seit 25.10.** (Tuniken, leichte Hose, leichte Stiefel vom UE5-Manny, Plan `superpowers/plans/2026-10-25-kleidung.md`) | JSON; `Armor_Cloth` enthält nur die Demo-Teile (Stiefel, Brust, Helm, Hose) laut Beschreibung |
 | `Rocks` | Ultimate Ship Package (Teilordner) | ✅ wie `Ship` | ja – Felsen + Äste | Lauf 23:41; Ship verweist 753× darauf |
 | `RuinedCrypt` | [SCANS] Ruined Crypt / Scans Factory | ✅ Pro | ja – Fotoscan-Krypta, Fackeln, Zäune | JSON; MQ |
 | `SampleMap` | Paragon: Agora and Monolith (Beispielkarte) | ✅ Epic | – (Demo) | verweist auf ParagonProps, KiteDemo, Lighting |
@@ -189,7 +189,7 @@ Quelle laut S7even: Sketchfab und CGTrader. 7-Zip und Blender 5.2 am 07.10. per 
 | `cool_bow` | Cool Bow / Incg5764 | ✅ CC-BY 4.0 | ja | |
 | `flask` | Flask / Normal Map Enjoyer | ✅ CC-BY 4.0 | ja | 15 Teile |
 | `gambeson` | Gambeson / Leon.Steiner | ✅ CC-BY 4.0 | ja | statisch, mit Puppe |
-| `leather_armor_mh` | 4 Piece Leather Armor – MetaHuman (rigged) / DevonLux | ✅ CC-BY 4.0 | ja | Skelett-Meshes (MetaHuman) |
+| `leather_armor_mh` | 4 Piece Leather Armor – MetaHuman (rigged) / DevonLux | ✅ CC-BY 4.0 | ja | Skelett-Meshes (MetaHuman); **Spieler: Lederwams, Lederhose, Lederstiefel (25.10.)**, Namensnennung DevonLux im Abspann |
 | `medieval_clothing_free` | Medieval clothing Free / Red_Ilya | ✅ CC-BY 4.0 | ja | statisch |
 | `medieval_water_bag` | Medieval water Bag / Sizu | ✅ CC-BY 4.0 | ja | Wasserschlauch |
 | `necromancer_staff` | Dark Necromancer – Corrupted Staff & Skulls / s8819296 | ✅ CC-BY 4.0 | ja | ⚠ KI-erzeugt (Tripo), 1,9 Mio. Flächen |
