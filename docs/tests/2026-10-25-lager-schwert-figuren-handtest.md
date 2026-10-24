@@ -17,10 +17,10 @@ Tasten: Linksklick leicht, Rechtsklick schwer, Alt ausweichen, Umschalt Sprint, 
 | 9 | Map_HS_V1 | Alt mit W, A, D und ohne Richtung | wie Punkt 4 |
 | 10 | Map_HS_V1 | Umschalt halten, dann Leertaste | Sprint 600; Sprung |
 | 11 | DemoMap_PowerfulSword | Play | Figur PS mit dem großen Powerful-Sword-Schwert in der rechten Hand |
-| 12 | DemoMap_PowerfulSword | W/A/S/D, auch schräg und rückwärts | Gehen und Laufen aus Powerful Sword, 8 Richtungen; kein Rutschen |
+| 12 | DemoMap_PowerfulSword | W/A/S/D, auch schräg und rückwärts; dann mit Umschalt | normal Gehen, mit Umschalt Rennen (beides Powerful Sword, 8 Richtungen); wenig Rutschen (ganz weg nur mit Fuß-IK) |
 | 13 | DemoMap_PowerfulSword | Linksklick, dann Rechtsklick mehrmals | leicht Combo_A1 → A4, schwer Combo_C1 → C4 |
 | 14 | DemoMap_PowerfulSword | Alt mit W, A, D und ohne Richtung | wie Punkt 4 |
-| 15 | DemoMap_PowerfulSword | Umschalt halten, dann Leertaste | Sprint 500; Sprung |
+| 15 | DemoMap_PowerfulSword | Leertaste | Sprung mit Absprung und Fallen |
 | 16 | DemoMap_PowerfulSword | Laufen und loslassen, schnell die Richtung wechseln, Maus zur Seite ziehen | weiches Anfahren und Bremsen (etwa 0,3 s), Richtungswechsel ohne Ruck, der Körper dreht sich zügig mit der Kamera statt zu springen. Zu träge oder zu weich? Notieren |
 
 Dazu auf der Seite: welche der vier Lager-Figuren (BCD V3, Combat Master V1, V2, Powerful Sword) gefällt am besten.
