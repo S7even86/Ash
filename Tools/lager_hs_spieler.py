@@ -4,7 +4,7 @@ eigene Steh-, Geh-, Hieb-Clips; Laufen und Sprint aus DynamicSwordAndShieldV3 (k
 aus KatanaAnims (S7even 25.10.: „Dodge vor, Evade zurück“), links/rechts aus DynamicSwordAndShieldV3; V2 eigenes Vorwärts-Laufen. Springen/Fallen bleibt Kubold (im Paket gibt es keinen Sprung).
 Dritte Figur PS (S7even 25.10.: „einen mit den Anim_PS_ … powerfulSword“): nur Powerful-Sword-Clips, Ausweichen wie oben, Karte DemoMap_PowerfulSword.
 Aufruf: ue_remote.py "G:/Game/Tools/lager_hs_spieler.py <1|2|PS> <teil>" --project AshLager   (Lager-Editor offen, kein Play)
-Teile in Reihenfolge: vorbereiten (Skelett, Root Lock, Bewegungsraum, Montagen) | abp | figur | dann node Tools/lager_hs_spieler.mjs <n> (Schwert an den Paket-Sockel) | karte (öffnet die Karte der Figur)"""
+Teile in Reihenfolge: vorbereiten (Skelett, Root Lock, Bewegungsraum, Montagen) | abp | figur | dann node Tools/lager_hs_spieler.mjs <n> (Schwert an den Paket-Sockel) | karte (öffnet die Karte der Figur) | feinschliff (S7even 25.10.: „die Bewegungen verbessern“)"""
 import sys
 import unreal
 
@@ -179,7 +179,33 @@ if PART == "karte":
     ws = welt.get_world_settings()
     ws.set_editor_property("default_game_mode", lade(f"{ZIEL}/BP_{TAG}_Modus").generated_class())
     if not [a for a in unreal.EditorLevelLibrary.get_all_level_actors() if isinstance(a, unreal.PlayerStart)]:
-        ps = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(0, 0, 100))
+        ps = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(700, 600, 100) if N == "PS" else unreal.Vector(0, 0, 100))   # PS: bei (0, 0) steht eine Schaufigur
         ps.set_actor_label(f"PlayerStart_{TAG}")
     print("ASH-K", karte, "Startpunkte", [(a.get_actor_label(), a.get_actor_location().to_tuple()) for a in unreal.EditorLevelLibrary.get_all_level_actors() if isinstance(a, unreal.PlayerStart)],
           "gespeichert", unreal.EditorLevelLibrary.save_current_level())
+
+if PART == "feinschliff":
+    # Bildserie 25.10.: 0,1 s nach dem Loslassen stand die Figur schon (Bremsen 2048 + Bodenreibung 8×2), Richtungs- und Tempowechsel ungeglättet,
+    # der Körper sprang sofort in die Kamera-Richtung. Jetzt: Anfahren ~0,3 s, Bremsen ~0,35 s, geglättete Achsen, Drehung 540°/s.
+    bs = lade(f"{ZIEL}/BS_{TAG}_Bewegung")
+    ps = list(bs.get_editor_property("blend_parameters"))
+    ps[0].set_editor_property("wrap_input", True)   # Richtung: Glättung über ±180 hinweg (rückwärts) ohne Umweg über vorn
+    bs.set_editor_property("blend_parameters", ps)
+    ip = list(bs.get_editor_property("interpolation_param"))
+    for i, zeit in ((0, 0.2), (1, 0.12)):   # Richtung, Tempo (Sekunden)
+        ip[i].set_editor_property("interpolation_time", zeit)
+        ip[i].set_editor_property("interpolation_type", unreal.FilterInterpolationType.BSIT_AVERAGE)
+    bs.set_editor_property("interpolation_param", ip)
+    bs.modify()
+    unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])
+    print("ASH-S Bewegungsraum geglättet, gespeichert", eal.save_loaded_asset(bs, only_if_is_dirty=False))
+    bp = lade(f"{ZIEL}/BP_{TAG}_Player")
+    cdo = unreal.get_default_object(bp.generated_class())
+    cm = cdo.get_editor_property("character_movement")
+    for k, v in (("max_acceleration", 1200.0), ("braking_deceleration_walking", 1000.0), ("braking_friction_factor", 0.0),
+                 ("use_controller_desired_rotation", True), ("rotation_rate", unreal.Rotator(roll=0, pitch=0, yaw=540))):
+        cm.set_editor_property(k, v)
+    cdo.set_editor_property("use_controller_rotation_yaw", False)   # Drehung über use_controller_desired_rotation mit 540°/s statt sofort
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    print("ASH-S Figur", {k: cm.get_editor_property(k) for k in ("max_acceleration", "braking_deceleration_walking", "braking_friction_factor", "use_controller_desired_rotation")},
+          "gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False))

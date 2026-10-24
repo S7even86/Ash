@@ -2442,3 +2442,10 @@ S7even: „einen mit den Anim_PS_ … powerfulSword“. Gleicher Bau wie §52.1,
 - Linksklick `PS_Combo_A1`–`A4`, Rechtsklick `PS_Combo_C1`–`C4`. Nicht belegt: `Combo_B1`/`B2`, `NormalAttack`.
 - Powerful Sword hat kein Ausweichen und keinen Sprung: Ausweichen wie §52.1 (Katana vor/zurück, DSS3 links/rechts), Springen Kubold.
 - Spieltest 25.10. (Skript): Hieb 1 → 2, Laufen 350, Ausweichen zurück 278 cm, Sprint 500, Sprung steigt und fällt.
+- **Feinschliff Bewegung (25.10., S7even: „die Bewegungen verbessern“):** Eine Bildserie zeigte: 0,1 s nach dem Loslassen stand die
+  Figur schon (Bremsen 2048 cm/s² plus Bodenreibung 8 × 2), Richtungs- und Tempowechsel waren ungeglättet, der Körper sprang sofort in
+  die Kamera-Richtung. Jetzt (`lager_hs_spieler.py PS feinschliff`):
+  - Character Movement: Max Acceleration 1200 (Anfahren etwa 0,3 s), Braking Deceleration Walking 1000 und Braking Friction Factor 0
+    (Bremsen 0,36 s, gemessen), Use Controller Desired Rotation an mit Rotation Rate 540°/s statt Use Controller Rotation Yaw.
+  - Bewegungsraum `BS_PS_Bewegung`: Richtung mit Wrap Input und 0,2 s Glättung, Tempo 0,12 s Glättung (Axis Settings → Interpolation).
+  - Nur an der PS-Figur; V1/V2 und BCD unverändert.

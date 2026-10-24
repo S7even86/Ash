@@ -67,7 +67,7 @@ textarea { font: inherit; font-size: 15px; width: 100%; min-height: 40px; resize
     <p>Stand 25.10. Im Lager (G:/AshLager) die Karte öffnen und Play drücken. Je Punkt ein Urteil, bei „falsch“ kurz notieren, was du siehst. Alles wird sofort gespeichert. Tasten: Linksklick leicht, Rechtsklick schwer, Alt ausweichen, Umschalt Sprint, Leertaste springen. Bedienung: Anleitung §52.1 und §52.2.</p>
     <div class="stand" aria-live="polite">
       <div class="leiste" aria-hidden="true"><span id="fortschritt"></span></div>
-      <span class="chip" id="z-offen">15 offen</span>
+      <span class="chip" id="z-offen">16 offen</span>
       <span class="chip gut" id="z-passt">0 passt</span>
       <span class="chip schlecht" id="z-falsch">0 falsch</span>
       <span class="chip spaeter" id="z-spaeter">0 später</span>
@@ -100,7 +100,8 @@ const BEREICHE = [
     { nr: 12, ort: "DemoMap_PowerfulSword", wie: "Mit W/A/S/D in alle Richtungen laufen, auch schräg und rückwärts", soll: "Gehen und Laufen aus Powerful Sword in 8 Richtungen. Beine passen zur Richtung, kein Rutschen." },
     { nr: 13, ort: "DemoMap_PowerfulSword", wie: "Linksklick mehrmals, dann Rechtsklick mehrmals (in der zweiten Hälfte nachklicken)", soll: "Leichte Kombo Combo_A1 → A4, schwere Kombo Combo_C1 → C4." },
     { nr: 14, ort: "DemoMap_PowerfulSword", wie: "Alt mit W, A, D und ohne Richtung", soll: "Vor: Katana-Dodge, zurück: Katana-Evade, links/rechts: Schwert-und-Schild-Teil." },
-    { nr: 15, ort: "DemoMap_PowerfulSword", wie: "Umschalt halten und laufen, dann Leertaste", soll: "Sprint 500 cm/s ohne Rutschen; Sprung mit Absprung und Fallen (Kubold)." } ] },
+    { nr: 15, ort: "DemoMap_PowerfulSword", wie: "Umschalt halten und laufen, dann Leertaste", soll: "Sprint 500 cm/s ohne Rutschen; Sprung mit Absprung und Fallen (Kubold)." },
+    { nr: 16, ort: "DemoMap_PowerfulSword", wie: "Laufen und loslassen, schnell die Richtung wechseln, Maus zur Seite ziehen", soll: "Weiches Anfahren und Bremsen (etwa 0,3 s), Richtungswechsel ohne Ruck, der Körper dreht sich zügig mit der Kamera statt zu springen. Zu träge oder zu weich? Notieren." } ] },
 ];
 const SAETZE = ["BCD CoolSword V3 (Map_CoolSwordV3)", "Combat Master V1 (Map_HS_V1)", "Combat Master V2 (Map_HS_V2)", "Powerful Sword (DemoMap_PowerfulSword)"];
 const URTEILE = [["passt", "passt"], ["falsch", "falsch"], ["spaeter", "später"]];
