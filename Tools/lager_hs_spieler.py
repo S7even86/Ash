@@ -1,7 +1,7 @@
 """Lager: spielbare Figuren aus Combat Master HandsomeSword V1/V2 (S7even 25.10.: „bau mir aus dem pack Sword combat … so einen spielbaren char
 wie bei V3“, „wir nehmen die animationen aus dem neuen pack“). Kopien der BCD-Figur (Tools/lager_bcd_spieler.*), nur Clips aus /Game/CombatMasterAnimBundle:
-eigene Steh-, Geh-, Hieb-Clips; Laufen, Sprint und Ausweichen aus DynamicSwordAndShieldV3 (die zwei Schwert-Teile haben das nicht), V2 eigenes Vorwärts-Laufen
-und Zurück-Ausweichen. Springen/Fallen bleibt Kubold (im Paket gibt es keinen Sprung).
+eigene Steh-, Geh-, Hieb-Clips; Laufen und Sprint aus PowerfulSwordAnims (S7even 25.10.: „nimm die von powerful sword“), Ausweichen aus
+DynamicSwordAndShieldV3 (Powerful Sword hat keins); V2 eigenes Vorwärts-Laufen und Zurück-Ausweichen. Springen/Fallen bleibt Kubold (im Paket gibt es keinen Sprung).
 Aufruf: ue_remote.py "G:/Game/Tools/lager_hs_spieler.py <1|2> <teil>" --project AshLager   (Lager-Editor offen, kein Play)
 Teile in Reihenfolge: vorbereiten (Skelett, Root Lock, Bewegungsraum, Montagen) | abp | figur | dann node Tools/lager_hs_spieler.mjs <n> (Schwert an den Paket-Sockel) | karte (öffnet Map_HS_V<n>)"""
 import sys
@@ -21,7 +21,7 @@ if N == "1":
     MESH = MESHES + "SK_Mannequin_Sword_1H"
     IDLE = Q + "Locomotion/Anim_Sword_1H_Attack_Idle1"
     GEHEN = {d: Q + f"Locomotion/Anim_Sword_1H_Walk_{n}" for d, n in ((0, "Front"), (90, "Right"), (-90, "Left"), (180, "Back"))}
-    LAUF_VOR = DSS + "Locomotion/Anim_DSS3_Run_F_RM"
+    LAUF_VOR = CM + "Animations/PowerfulSwordAnims/RM/Locomotion/Run/Anim_PS_Hit_Run_F_RM"
     LEICHT = [Q + f"Attack/Anim_Sword_1H_Attack_Slash{i}" for i in range(1, 5)]
     SCHWER = [Q + f"Attack/Anim_Sword_1H_Attack_Stab{i}" for i in range(1, 4)]
     ZURUECK = DSS + "Evade/Anim_DSS3_Evade_B_RM"
@@ -34,11 +34,11 @@ else:
     LEICHT = [Q + f"Attack/ComboAttack/Anim_SwordV2_Combo2_{i}" for i in range(1, 4)]
     SCHWER = [Q + "Attack/ComboAttack/Anim_SwordV2_Combo1_1", Q + "Attack/ComboAttack/Anim_SwordV2_Combo1_2", Q + "Attack/NormalAttack/Anim_SwordV2_HeavyAttack"]
     ZURUECK = Q + "Locomotion/Anim_SwordV2_Evade_Back"
-LAUFEN = {0: LAUF_VOR, 45: DSS + "Locomotion/Anim_DSS3_Run_FR_RM", -45: DSS + "Locomotion/Anim_DSS3_Run_FL_RM", 90: DSS + "Locomotion/Anim_DSS3_Run_R_RM",
-          -90: DSS + "Locomotion/Anim_DSS3_Run_L_RM", 135: DSS + "Locomotion/Anim_DSS3_Run_BR_RM", -135: DSS + "Locomotion/Anim_DSS3_Run_BL_RM", 180: DSS + "Locomotion/Anim_DSS3_Run_B_RM"}
-SPRINT = DSS + "Locomotion/Anim_DSS3_Run_F_RM"
+PS = CM + "Animations/PowerfulSwordAnims/RM/Locomotion/Run/Anim_PS_Hit_Run_"
+LAUFEN = {0: LAUF_VOR, 45: PS + "FR_RM", -45: PS + "FL_RM", 90: PS + "R_RM", -90: PS + "L_RM", 135: PS + "BR_RM", -135: PS + "BL_RM", 180: PS + "B_RM"}
+SPRINT = PS + "F_RM"
 AUSWEICHEN = {"Vor": DSS + "Dodge/Anim_DSS3_Dodge_F_RM", "Links": DSS + "Dodge/Anim_DSS3_Dodge_L_RM", "Rechts": DSS + "Dodge/Anim_DSS3_Dodge_R_RM", "Zurueck": ZURUECK}
-GEH, LAUF, RENN = 200.0, 400.0, 600.0   # Rasterlinien (Achse 0–600, 12 Teilungen = 50er Linien)
+GEH, LAUF, RENN = 200.0, 350.0, 500.0   # Rasterlinien (Achse 0–500, 10 Teilungen = 50er Linien); Powerful-Sword-Laufen ~350 cm/s
 KUBOLD_SKELETT = "/Game/Vendor/SwordAnimsetPro/UE4_Mannequin/Mesh/UE4_Mannequin_Skeleton"
 
 
@@ -59,7 +59,7 @@ if PART == "vorbereiten":
     mesh = lade(MESH)
     sk = mesh.get_editor_property("skeleton")
     compat = list(sk.get_editor_property("compatible_skeletons"))
-    for p in (KUBOLD_SKELETT, MESHES + "SK_Mannequin_Skeleton_DSS3"):
+    for p in (KUBOLD_SKELETT, MESHES + "SK_Mannequin_Skeleton_DSS3", MESHES + "SK_Mannequin_Skeleton_PowerfulSword"):
         s = lade(p)
         if all(c.get_path_name() != s.get_path_name() for c in compat if c):
             compat.append(s)
@@ -76,7 +76,7 @@ if PART == "vorbereiten":
     bs = lade(f"{ZIEL}/BS_HS{N}_Bewegung")
     ps = list(lade("/Game/Vendor/BCD_Anims/Animations/CoolSwordV3Anims/InPlace/BS_BCD_Bewegung").get_editor_property("blend_parameters"))
     ps[1].set_editor_property("max", RENN)
-    ps[1].set_editor_property("grid_num", 12)
+    ps[1].set_editor_property("grid_num", int(RENN / 50))
     bs.set_editor_property("blend_parameters", ps)
     smp, raten = [], []
     for p, d, v in proben:
