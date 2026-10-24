@@ -16,5 +16,5 @@ Bedienung: Anleitung §51. Urteile je Punkt: passt / falsch / später. Bei den S
 | 10 | echte Spielfigur (normal spielen, nicht Test-Figur) | Mit Schwert stehen, laufen, sprinten, Hieb-Ende abwarten, ducken, springen | Oberkörper folgt beim Laufen den Beinen (seit 24.10. keine Steh-Haltung mehr darüber); geduckt/in der Luft kommt die Steh-Haltung, beim Sprung kurz Wechsel |
 | 11 | Satz 8 und 14 (Simple Survival) | Laufen ansehen | Bekannt: Klinge geht durchs Bein (Griff nur geschätzt) – sag, ob das Paket bleiben soll |
 | 12 | echte Figur und alle Sätze | Block (Strg) an/aus, Sprint an/aus | Schwert dreht sich weich in den 9CG-Griff (Block, Sprint) und zurück, kein Sprung; Klinge nicht im Körper |
-| 13 | echte Figur | Sprinten, dann Sprint loslassen | Bekannt (bestand schon vorher): danach ist das Schwert nicht mehr in der Hand – sag, ob das gewollt ist |
+| 13 | echte Figur | Sprinten, dann Sprint loslassen | Schwert bleibt in der Hand (die frühere Meldung „danach weg“ war ein Prüffehler: die Prüfung lief ins Tor der Test-Ecke) |
 

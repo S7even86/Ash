@@ -4750,21 +4750,26 @@ def g9_platz():
 
 
 def g9_hand(label):
+    # Schwert nach dem Sprint noch in der Hand? (24.10.: es schien weg – die Prüfung lief bis ins Tor der Test-Ecke bei y 27,5 m, das die
+    # Karte neu lädt; deshalb jetzt kürzer laufen und die Figur-Klasse mitprüfen)
     def fn():
         p = pawn()
-        w = [str(a.get_attach_parent_socket_name()) for a in p.get_attached_actors()]
-        print(f"{TAG} Griff {label}: angehängt {w}, Haltung {p.get_editor_property('Stance')}, Sprint {p.get_editor_property('IsSprinting')}")
+        w = [str(a.get_attach_parent_socket_name()) for a in p.get_attached_actors() if str(a.get_attach_parent_socket_name()).startswith("AshGrip_Sword")]
+        print(f"{TAG} Griff {label}: Figur {p.get_class().get_name()} bei y {p.get_actor_location().y:.0f}, Schwert in der Hand {w}, "
+              f"Haltung {str(p.get_editor_property('Stance')).split('.')[-1]}")
+        if p.get_class().get_name() != "BP_AshPlayerCharacter_C" or not w:
+            err(f"Griff {label}: Schwert nicht mehr in der Hand ({p.get_class().get_name()})")
     return fn
 
 
-if PART == "schwert_griff_bew":   # erst Block, dann Sprint (nach dem Sprint war das Schwert 24.10. nicht mehr in der Hand – g9_hand zeigt es)
+if PART == "schwert_griff_bew":   # erst Block, dann Sprint; Laufweg endet vor dem Tor der Test-Ecke (y 27,5 m)
     STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword")), (9.0, g9_platz), (9.5, g9_messen("Stehen", 0.0)),
              (9.6, k_block(True))] + [(9.65 + i * 0.05, g9_messen(f"Block an {i * 0.05:.2f} s")) for i in range(6)] +             [(10.3, g9_messen("Block", 10.7)), (10.35, nah_bild("griff9_block", 90.0, dist=260.0, hoehe=30.0)), (10.8, nah_schuss),
              (11.0, nah_zurueck), (11.1, k_block(False)), (11.8, g9_messen("Block aus", 0.0)),
-             (12.0, g9_platz), (12.1, walk_on), (13.3, g9_messen("Joggen", 0.0)), (13.4, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))),
-             (13.42, lambda: st.update(walk=False, sprint=True))] +             [(13.45 + i * 0.05, g9_messen(f"Übergang {i * 0.05:.2f} s")) for i in range(10)] +             [(14.4, g9_messen("Sprint", 10.7)), (14.42, slomo_f(0.25)), (14.45, nah_bild("griff9_sprint", 90.0, dist=280.0, hoehe=30.0)),
-             (14.455, serie_schuss("griff9_sprint", 0)), (14.6, nah_bild("griff9_sprint", 90.0, dist=280.0, hoehe=30.0)), (14.605, serie_schuss("griff9_sprint", 1)),
-             (14.7, slomo_f(1.0)), (14.9, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (14.92, lambda: st.update(sprint=False)), (15.0, nah_zurueck)] +             [(15.1 + i * 0.3, g9_hand(f"nach Sprint {i * 0.3:.1f} s")) for i in range(6)] + [(17.0, None)]
+             (12.0, g9_platz), (12.1, walk_on), (12.6, g9_messen("Joggen", 0.0)), (12.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))),
+             (12.72, lambda: st.update(walk=False, sprint=True))] +             [(12.75 + i * 0.05, g9_messen(f"Übergang {i * 0.05:.2f} s")) for i in range(10)] +             [(13.5, g9_messen("Sprint", 10.7)), (13.52, slomo_f(0.25)), (13.55, nah_bild("griff9_sprint", 90.0, dist=280.0, hoehe=30.0)),
+             (13.555, serie_schuss("griff9_sprint", 0)), (13.6, slomo_f(1.0)), (13.65, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))),
+             (13.67, lambda: st.update(sprint=False)), (13.7, nah_zurueck)] +             [(13.8 + i * 0.4, g9_hand(f"nach Sprint {i * 0.4:.1f} s")) for i in range(4)] + [(15.5, g9_messen("Stehen nach Sprint", 0.0)), (15.7, None)]
 
 
 # ---- Schwert-Kampfbewegung (S7even 23.10.: „9CG-Kampfbewegung für die Beine“): mit gezogenem Schwert BS_Ash_Sword_Combat im Stand,
