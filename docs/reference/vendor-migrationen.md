@@ -90,6 +90,6 @@ Material-Slot leer). **Essential Sword & Shield** (Lager-Vendor, ❓ ohne Kaufna
 von 04.10., jetzt 505), `FreeAnimsMixPack` (115, im Lager noch unter `/Game/FreeAnimsMixPack`). `check_vendor_migration` PASSED bis auf zwei
 Punkte: Free Anims Mix lag oben in Content (in Ash im offenen Editor nach `Vendor/FreeAnimsMixPack` verschoben – `rename_directory` brach bei den
 an ControlRig gebundenen Demo-Posen ab, der Schwert-Clip `AS_SwingSword` samt Skelett liegt aber unter Vendor; **104 Demo-Reste liegen noch in
-`Ash/Content/FreeAnimsMixPack`, nicht im Git, Löschen nur mit S7evens Ja**) und `OpenWorldLocomotion/Glider/Glider` Material-Slot 1 leer
+`Ash/Content/FreeAnimsMixPack`, nicht im Git, bleiben liegen (S7even 24.10.)**) und `OpenWorldLocomotion/Glider/Glider` Material-Slot 1 leer
 (Hersteller, harmlos).
 
