@@ -2429,3 +2429,16 @@ Animationen aus dem neuen Paket. Gebaut als Kopien der BCD-Figur; Tasten und Kom
   steigt und fällt. Nach dem Wechsel auf Powerful Sword nur V2 neu getestet: Laufen 350, Sprint 500, Ausweichen 235 cm. Mit Katana-Evade (V2): 292 cm zurück. Ob das Schwert richtig in der Hand sitzt, ist nur im Handtest zu sehen.
 - Bekannt, auch bei der BCD-Figur: Beim ersten Hieb meldet das Protokoll „Accessed None … GetCurrentActiveMontage“. Das ist harmlos,
   weil die Hieb-Funktion beide Zweige auswertet, auch wenn keine Montage läuft.
+
+### 52.2 Dritte Figur nur aus Powerful Sword (25.10.)
+
+S7even: „einen mit den Anim_PS_ … powerfulSword“. Gleicher Bau wie §52.1, Aufruf mit `PS` statt `1`/`2`.
+
+- Karte `CombatMasterAnimBundle/Map/DemoMap_PowerfulSword`, Startpunkt `PlayerStart_PS` bei (700, 600) zwischen den Schau-Figuren
+  (bei (0, 0) stand eine Schaufigur im Weg, die Figur erschien nicht).
+- Figur, Spielmodus, Logik: `/Game/BCD_Spieler/PS/BP_PS_Player`, `BP_PS_Modus`, `ABP_PS`; Modell `SK_Mannequin_PowerfulSword`,
+  Schwert `SM_PowerfulSword` am Sockel `S_SwordR`.
+- Stehen `PS_Idle`, Gehen 150 cm/s und Laufen 350 cm/s je in 8 Richtungen (`PS_Hit_Walk`, `PS_Hit_Run`), Sprint 500 (`Hit_Run_F` 1,4-fach).
+- Linksklick `PS_Combo_A1`–`A4`, Rechtsklick `PS_Combo_C1`–`C4`. Nicht belegt: `Combo_B1`/`B2`, `NormalAttack`.
+- Powerful Sword hat kein Ausweichen und keinen Sprung: Ausweichen wie §52.1 (Katana vor/zurück, DSS3 links/rechts), Springen Kubold.
+- Spieltest 25.10. (Skript): Hieb 1 → 2, Laufen 350, Ausweichen zurück 278 cm, Sprint 500, Sprung steigt und fällt.

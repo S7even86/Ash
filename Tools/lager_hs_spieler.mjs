@@ -1,7 +1,7 @@
-// Lager: Combat-Master-Figuren BP_HS1_Player / BP_HS2_Player (S7even 25.10., Tools/lager_hs_spieler.py) – das Schwert hängt im Aufbau-Skript am
+// Lager: Combat-Master-Figuren BP_HS1_Player / BP_HS2_Player / BP_PS_Player (S7even 25.10., Tools/lager_hs_spieler.py) – das Schwert hängt im Aufbau-Skript am
 // Schwert-Sockel des Pakets (V1 „hand_r插槽“, V2 S_SwordR). Grund: Die Kopie der BCD-Figur hängt es an S_SwordV3_R, und weder der Sockel einer
 // Komponente noch Name/Knochen eines Modell-Sockels lassen sich per Python setzen. Lager-Editor offen (Port 8001), kein Play.
-// Aufruf: node Tools/lager_hs_spieler.mjs 1|2   (nach lager_hs_spieler.py <n> figur). Kopf aus lager_bcd_spieler.mjs.
+// Aufruf: node Tools/lager_hs_spieler.mjs 1|2|PS   (nach lager_hs_spieler.py <n> figur). Kopf aus lager_bcd_spieler.mjs.
 const url = "http://127.0.0.1:8001/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
 async function rpc(body, session) {
@@ -45,9 +45,10 @@ async function ensureVars(bp, vars) {
 const compile = async bp => console.log("compile", bp.split(".").pop(), JSON.stringify(await call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false })));
 
 const N = process.argv[2];
-const SOCKEL = { 1: "hand_r插槽", 2: "S_SwordR" }[N];
-if (!SOCKEL) throw new Error("Aufruf: node Tools/lager_hs_spieler.mjs 1|2");
-const BP = `/Game/BCD_Spieler/HS${N}/BP_HS${N}_Player.BP_HS${N}_Player`;
+const SOCKEL = { 1: "hand_r插槽", 2: "S_SwordR", PS: "S_SwordR" }[N];
+const TAG = N === "PS" ? "PS" : `HS${N}`;
+if (!SOCKEL) throw new Error("Aufruf: node Tools/lager_hs_spieler.mjs 1|2|PS");
+const BP = `/Game/BCD_Spieler/${TAG}/BP_${TAG}_Player.BP_${TAG}_Player`;
 await writeFn(BP, "UserConstructionScript", `(fn ConstructionScript ()
   (Transformation|AttachComponentToComponent :self (Variables|Default|GetStaticMesh) :Parent (Variables|Character|GetMesh) :SocketName "${SOCKEL}"
     :LocationRule "SnapToTarget" :RotationRule "SnapToTarget" :ScaleRule "KeepRelative" :bWeldSimulatedBodies false))`);

@@ -1,7 +1,7 @@
 # Handtest Lager-Schwertfiguren (25.10.)
 
 Im Lager `G:/AshLager` die Karte öffnen und Play drücken. Interaktiv: https://claude.ai/artifact/VqZKUd14nHAbKVMwGsPkLF
-(Urteile im Seitenspeicher, Sammlungen `bewertung` und `saetze`). Bedienung: Anleitung §52 und §52.1.
+(Urteile im Seitenspeicher, Sammlungen `bewertung` und `saetze`). Bedienung: Anleitung §52, §52.1 und §52.2.
 Tasten: Linksklick leicht, Rechtsklick schwer, Alt ausweichen, Umschalt Sprint, Leertaste springen.
 
 | Nr | Ort | So geht's | Erwartet |
@@ -16,7 +16,12 @@ Tasten: Linksklick leicht, Rechtsklick schwer, Alt ausweichen, Umschalt Sprint, 
 | 8 | Map_HS_V1 | Linksklick, dann Rechtsklick mehrmals | leicht Slash1 → 4, schwer Stab1 → 3 |
 | 9 | Map_HS_V1 | Alt mit W, A, D und ohne Richtung | wie Punkt 4 |
 | 10 | Map_HS_V1 | Umschalt halten, dann Leertaste | Sprint 500; Sprung |
+| 11 | DemoMap_PowerfulSword | Play | Figur PS mit dem großen Powerful-Sword-Schwert in der rechten Hand |
+| 12 | DemoMap_PowerfulSword | W/A/S/D, auch schräg und rückwärts | Gehen und Laufen aus Powerful Sword, 8 Richtungen; kein Rutschen |
+| 13 | DemoMap_PowerfulSword | Linksklick, dann Rechtsklick mehrmals | leicht Combo_A1 → A4, schwer Combo_C1 → C4 |
+| 14 | DemoMap_PowerfulSword | Alt mit W, A, D und ohne Richtung | wie Punkt 4 |
+| 15 | DemoMap_PowerfulSword | Umschalt halten, dann Leertaste | Sprint 500; Sprung |
 
-Dazu auf der Seite: welche der drei Lager-Figuren (BCD V3, Combat Master V1, V2) gefällt am besten.
+Dazu auf der Seite: welche der vier Lager-Figuren (BCD V3, Combat Master V1, V2, Powerful Sword) gefällt am besten.
 
 Urteile: passt / falsch / später.

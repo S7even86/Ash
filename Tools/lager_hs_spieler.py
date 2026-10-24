@@ -2,8 +2,9 @@
 wie bei V3“, „wir nehmen die animationen aus dem neuen pack“). Kopien der BCD-Figur (Tools/lager_bcd_spieler.*), nur Clips aus /Game/CombatMasterAnimBundle:
 eigene Steh-, Geh-, Hieb-Clips; Laufen und Sprint aus PowerfulSwordAnims (S7even 25.10.: „nimm die von powerful sword“), Ausweichen vor/zurück
 aus KatanaAnims (S7even 25.10.: „Dodge vor, Evade zurück“), links/rechts aus DynamicSwordAndShieldV3; V2 eigenes Vorwärts-Laufen. Springen/Fallen bleibt Kubold (im Paket gibt es keinen Sprung).
-Aufruf: ue_remote.py "G:/Game/Tools/lager_hs_spieler.py <1|2> <teil>" --project AshLager   (Lager-Editor offen, kein Play)
-Teile in Reihenfolge: vorbereiten (Skelett, Root Lock, Bewegungsraum, Montagen) | abp | figur | dann node Tools/lager_hs_spieler.mjs <n> (Schwert an den Paket-Sockel) | karte (öffnet Map_HS_V<n>)"""
+Dritte Figur PS (S7even 25.10.: „einen mit den Anim_PS_ … powerfulSword“): nur Powerful-Sword-Clips, Ausweichen wie oben, Karte DemoMap_PowerfulSword.
+Aufruf: ue_remote.py "G:/Game/Tools/lager_hs_spieler.py <1|2|PS> <teil>" --project AshLager   (Lager-Editor offen, kein Play)
+Teile in Reihenfolge: vorbereiten (Skelett, Root Lock, Bewegungsraum, Montagen) | abp | figur | dann node Tools/lager_hs_spieler.mjs <n> (Schwert an den Paket-Sockel) | karte (öffnet die Karte der Figur)"""
 import sys
 import unreal
 
@@ -15,7 +16,11 @@ N, PART = sys.argv[1], sys.argv[2]
 CM = "/Game/CombatMasterAnimBundle/"
 MESHES = CM + "Demo/Characters/Mannequin_UE4/Meshes/"
 DSS = CM + "Animations/DynamicSwordAndShieldV3/Root/"
-ZIEL = f"/Game/BCD_Spieler/HS{N}"
+TAG = "PS" if N == "PS" else f"HS{N}"
+ZIEL = f"/Game/BCD_Spieler/{TAG}"
+KARTE = CM + ("Map/DemoMap_PowerfulSword" if N == "PS" else f"Map/Map_HS_V{N}")
+GEH = 200.0
+PS = CM + "Animations/PowerfulSwordAnims/RM/"
 if N == "1":
     Q = CM + "Animations/HandsomeSwordCombatAnims/"
     MESH = MESHES + "SK_Mannequin_Sword_1H"
@@ -24,6 +29,14 @@ if N == "1":
     LAUF_VOR = CM + "Animations/PowerfulSwordAnims/RM/Locomotion/Run/Anim_PS_Hit_Run_F_RM"
     LEICHT = [Q + f"Attack/Anim_Sword_1H_Attack_Slash{i}" for i in range(1, 5)]
     SCHWER = [Q + f"Attack/Anim_Sword_1H_Attack_Stab{i}" for i in range(1, 4)]
+elif N == "PS":
+    MESH = MESHES + "SK_Mannequin_PowerfulSword"
+    IDLE = PS + "Idle/Anim_PS_Idle_RM"
+    GEHEN = {d: PS + f"Locomotion/Walk/Anim_PS_Hit_Walk_{n}_RM" for d, n in ((0, "F"), (45, "FR"), (-45, "FL"), (90, "R"), (-90, "L"), (135, "BR"), (-135, "BL"), (180, "B"))}
+    GEH = 150.0   # PS-Gehen ~160 cm/s
+    LAUF_VOR = PS + "Locomotion/Run/Anim_PS_Hit_Run_F_RM"
+    LEICHT = [PS + f"Attack/ComboAttack/Anim_PS_Combo_A{i}_RM" for i in range(1, 5)]
+    SCHWER = [PS + f"Attack/ComboAttack/Anim_PS_Combo_C{i}_RM" for i in range(1, 5)]
 else:
     Q = CM + "Animations/HandsomeSwordAnimsV2/"
     MESH = MESHES + "SK_Mannequin_Sword_1H_V2"
@@ -32,13 +45,13 @@ else:
     LAUF_VOR = Q + "Locomotion/Anim_SwordV2_Run_Forward"
     LEICHT = [Q + f"Attack/ComboAttack/Anim_SwordV2_Combo2_{i}" for i in range(1, 4)]
     SCHWER = [Q + "Attack/ComboAttack/Anim_SwordV2_Combo1_1", Q + "Attack/ComboAttack/Anim_SwordV2_Combo1_2", Q + "Attack/NormalAttack/Anim_SwordV2_HeavyAttack"]
-PS = CM + "Animations/PowerfulSwordAnims/RM/Locomotion/Run/Anim_PS_Hit_Run_"
-LAUFEN = {0: LAUF_VOR, 45: PS + "FR_RM", -45: PS + "FL_RM", 90: PS + "R_RM", -90: PS + "L_RM", 135: PS + "BR_RM", -135: PS + "BL_RM", 180: PS + "B_RM"}
-SPRINT = PS + "F_RM"
+RUN = PS + "Locomotion/Run/Anim_PS_Hit_Run_"
+LAUFEN = {0: LAUF_VOR, 45: RUN + "FR_RM", -45: RUN + "FL_RM", 90: RUN + "R_RM", -90: RUN + "L_RM", 135: RUN + "BR_RM", -135: RUN + "BL_RM", 180: RUN + "B_RM"}
+SPRINT = RUN + "F_RM"
 KAT = CM + "Animations/KatanaAnims/Evade/"
 AUSWEICHEN = {"Vor": KAT + "Anim_Katana_Dodge", "Links": DSS + "Dodge/Anim_DSS3_Dodge_L_RM", "Rechts": DSS + "Dodge/Anim_DSS3_Dodge_R_RM", "Zurueck": KAT + "Anim_Katana_Evade"}
 AUSW_NAME = lambda k: f"M_Ausweichen_{k}" + ("_Katana" if "Katana" in AUSWEICHEN[k] else "")   # neuer Name statt alte Montage löschen
-GEH, LAUF, RENN = 200.0, 350.0, 500.0   # Rasterlinien (Achse 0–500, 10 Teilungen = 50er Linien); Powerful-Sword-Laufen ~350 cm/s
+LAUF, RENN = 350.0, 500.0   # Rasterlinien wie GEH (Achse 0–500, 10 Teilungen = 50er Linien); Powerful-Sword-Laufen ~350 cm/s
 KUBOLD_SKELETT = "/Game/Vendor/SwordAnimsetPro/UE4_Mannequin/Mesh/UE4_Mannequin_Skeleton"
 
 
@@ -69,11 +82,11 @@ if PART == "vorbereiten":
     # Bewegungsraum: Clips auf der Stelle (Root Lock), Tempo je Probe = Rasterlinie / gemessenes Clip-Tempo
     proben = [(IDLE, d, 0.0) for d in (-180, -90, 0, 90, 180)] + [(p, d, GEH) for d, p in GEHEN.items()] + [(p, d, LAUF) for d, p in LAUFEN.items()]
     proben += [(GEHEN[180], -180, GEH), (LAUFEN[180], -180, LAUF), (SPRINT, 0, RENN)]
-    if not eal.does_asset_exist(f"{ZIEL}/BS_HS{N}_Bewegung"):
+    if not eal.does_asset_exist(f"{ZIEL}/BS_{TAG}_Bewegung"):
         f = unreal.BlendSpaceFactoryNew()
         f.set_editor_property("target_skeleton", sk)
-        unreal.AssetToolsHelpers.get_asset_tools().create_asset(f"BS_HS{N}_Bewegung", ZIEL, unreal.BlendSpace, f)
-    bs = lade(f"{ZIEL}/BS_HS{N}_Bewegung")
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset(f"BS_{TAG}_Bewegung", ZIEL, unreal.BlendSpace, f)
+    bs = lade(f"{ZIEL}/BS_{TAG}_Bewegung")
     ps = list(lade("/Game/Vendor/BCD_Anims/Animations/CoolSwordV3Anims/InPlace/BS_BCD_Bewegung").get_editor_property("blend_parameters"))
     ps[1].set_editor_property("max", RENN)
     ps[1].set_editor_property("grid_num", int(RENN / 50))
@@ -111,7 +124,7 @@ if PART == "vorbereiten":
     print("ASH-V Montagen", fertig)
 
 if PART == "abp":
-    pfad = f"{ZIEL}/ABP_HS{N}"
+    pfad = f"{ZIEL}/ABP_{TAG}"
     if not eal.does_asset_exist(pfad):
         eal.duplicate_asset("/Game/Vendor/BCD_Anims/Demo/Characters/Mannequin_UE4/Meshes/ABP_BCD", pfad)
     abp = lade(pfad)
@@ -121,26 +134,26 @@ if PART == "abp":
         if n.get_outermost() != abp.get_outermost() or "TRASH" in n.get_path_name():
             continue
         k = n.get_editor_property("node")
-        k.set_editor_property("blend_space", lade(f"{ZIEL}/BS_HS{N}_Bewegung"))
+        k.set_editor_property("blend_space", lade(f"{ZIEL}/BS_{TAG}_Bewegung"))
         n.set_editor_property("node", k)
         print("ASH-A", n.get_name(), n.get_editor_property("node").get_editor_property("blend_space").get_name())
     unreal.BlueprintEditorLibrary.compile_blueprint(abp)
     print("ASH-A", abp.get_name(), abp.get_editor_property("target_skeleton").get_name(), "gespeichert", eal.save_loaded_asset(abp, only_if_is_dirty=False))
 
 if PART == "figur":
-    for alt, neu in (("/Game/ThirdPersonBP/Blueprints/BP_BCD_Player", f"{ZIEL}/BP_HS{N}_Player"), ("/Game/ThirdPersonBP/Blueprints/BP_BCD_Modus", f"{ZIEL}/BP_HS{N}_Modus")):
+    for alt, neu in (("/Game/ThirdPersonBP/Blueprints/BP_BCD_Player", f"{ZIEL}/BP_{TAG}_Player"), ("/Game/ThirdPersonBP/Blueprints/BP_BCD_Modus", f"{ZIEL}/BP_{TAG}_Modus")):
         if not eal.does_asset_exist(neu):
             eal.duplicate_asset(alt, neu)
-    bp = lade(f"{ZIEL}/BP_HS{N}_Player")
+    bp = lade(f"{ZIEL}/BP_{TAG}_Player")
     cdo = unreal.get_default_object(bp.generated_class())
     m = cdo.get_editor_property("mesh")
     m.set_editor_property("skeletal_mesh_asset", lade(MESH))
-    m.set_editor_property("anim_class", lade(f"{ZIEL}/ABP_HS{N}").generated_class())
+    m.set_editor_property("anim_class", lade(f"{ZIEL}/ABP_{TAG}").generated_class())
     sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     for h in sub.k2_gather_subobject_data_for_blueprint(bp):
         o = unreal.SubobjectDataBlueprintFunctionLibrary.get_object(sub.k2_find_subobject_data_from_handle(h))
         if isinstance(o, unreal.StaticMeshComponent):
-            o.set_editor_property("static_mesh", lade(CM + "Weapon/Sword/SM_CombatSword"))
+            o.set_editor_property("static_mesh", lade(CM + ("Weapon/Sword/SM_PowerfulSword" if N == "PS" else "Weapon/Sword/SM_CombatSword")))
             print("ASH-F Schwert", o.get_name(), o.get_editor_property("attach_socket_name") if hasattr(o, "attach_socket_name") else "")
     M = lambda n: lade(f"{ZIEL}/{n}")
     cdo.set_editor_property("LeichtMontagen", [M(f"M_Leicht{i+1}") for i in range(len(LEICHT))])
@@ -151,22 +164,22 @@ if PART == "figur":
     cdo.set_editor_property("SprintTempo", RENN)
     cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", LAUF)   # Grundtempo; LaufTempo setzt Sprint erst beim Loslassen
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
-    modus = lade(f"{ZIEL}/BP_HS{N}_Modus")
+    modus = lade(f"{ZIEL}/BP_{TAG}_Modus")
     unreal.get_default_object(modus.generated_class()).set_editor_property("default_pawn_class", bp.generated_class())
     unreal.BlueprintEditorLibrary.compile_blueprint(modus)
     print("ASH-F gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False), eal.save_loaded_asset(modus, only_if_is_dirty=False),
           m.get_editor_property("skeletal_mesh_asset").get_name(), m.get_editor_property("anim_class").get_name())
 
 if PART == "karte":
-    karte = CM + f"Map/Map_HS_V{N}"
+    karte = KARTE
     if unreal.EditorLevelLibrary.get_editor_world().get_outermost().get_name() != karte:
         unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)
         unreal.EditorLevelLibrary.load_level(karte)
     welt = unreal.EditorLevelLibrary.get_editor_world()
     ws = welt.get_world_settings()
-    ws.set_editor_property("default_game_mode", lade(f"{ZIEL}/BP_HS{N}_Modus").generated_class())
+    ws.set_editor_property("default_game_mode", lade(f"{ZIEL}/BP_{TAG}_Modus").generated_class())
     if not [a for a in unreal.EditorLevelLibrary.get_all_level_actors() if isinstance(a, unreal.PlayerStart)]:
         ps = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(0, 0, 100))
-        ps.set_actor_label(f"PlayerStart_HS{N}")
+        ps.set_actor_label(f"PlayerStart_{TAG}")
     print("ASH-K", karte, "Startpunkte", [(a.get_actor_label(), a.get_actor_location().to_tuple()) for a in unreal.EditorLevelLibrary.get_all_level_actors() if isinstance(a, unreal.PlayerStart)],
           "gespeichert", unreal.EditorLevelLibrary.save_current_level())
