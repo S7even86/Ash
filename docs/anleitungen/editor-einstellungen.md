@@ -2183,7 +2183,7 @@ Quelle wechseln: Wörterbuch `A` in `Tools/schwert_kampf.py` (BCD-Namen `Anim_CS
 
 **Achtung:** `Tools/kampf_setup.py werte` schreibt die Felder von `AC_AshKampf` nur bis Rolle 18 – danach `schwert_kampf.py werte` wiederholen.
 Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3 schwert4 schwert5` laufen lassen, danach `fix_mallet_toggle.mjs` und `schwert_kampf.py werte`.
-**Kampfbewegung mit Schwert (seit 23.10. mittags):** Mit gezogenem Schwert kommt der ganze Körper beim Stehen, Gehen, Laufen, Seitwärts- und
+**Kampfbewegung mit Schwert (seit 23.10. mittags; seit 24.10. BCD V3 Gehen/Joggen, Sprint vorwärts = 9CG `Run_Fast_Combat`, Rolle `Sprint` in `schwert_kampf.py`, Wahl auf der Seite „Schwert Joggen“):** Mit gezogenem Schwert kommt der ganze Körper beim Stehen, Gehen, Laufen, Seitwärts- und
 Rückwärtslaufen (auch im Block) aus `BS_Ash_Sword_Combat` (`Characters/Animations/Kampf/Schwert`, 9CG `Walk_Combat`/`Run_Combat` in 8 Richtungen,
 Stand `Idle_Combat`, Sprint vorwärts `Run_Fast_Combat`). Proben-Tempo: Gehen 206, Joggen 515, Sprint 721 – im Mischraum-Fenster die Punkte
 verschieben oder `BEW_GANG`/`BEW_SPRINT` in `schwert_kampf.py` ändern und Teil `bewegung` laufen lassen. Schalter `AshSchwertBeine` in

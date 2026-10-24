@@ -42,13 +42,14 @@ KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 A = {"W1": "Anim_CS3_Combo_A01_RM", "W2": "Anim_CS3_Combo_A02_RM", "W3": "Anim_CS3_Combo_E02_RM", "W4": "Anim_CS3_Combo_E03_RM",
      "WH": "Anim_CS3_Combo_B01_RM", "WLauf": "Anim_CS3_Combo_D01_RM", "WKonter": "Anim_CS3_Combo_D02_RM",
      "WH2": "Anim_CS3_Combo_B02_RM", "WH3": "Anim_CS3_Combo_B03_RM", "Stehen": "Anim_CS3_Idle_RM",
+     "Sprint": "Run_Fast_Combat_Loop_RM",   # S7even 24.10. (Seite Schwert Joggen): Sprinten = 9CG schnelles Kampf-Laufen (BCD hat nur ein Rennen)
      "Block": "Block_Loop", "Haltung": "Idle_Combat", "HaltungNormal": "Idle", "BlockTreffer": "Block_Hit", "BlockBruch": "Block_Hit_Break", "Parade": "Parry_R",
      "ExecVorn": "Execution_01", "ExecHinten": "Execution_02", "Schleich": "Execution_03",
      "ZiehenStand": "Idle_To_Idle_Combat", "WegStand": "Idle_Combat_To_Idle", "ZiehenGehen": "Walk_to_Walk_Combat",
      "WegGehen": "Walk_Combat_to_Walk", "ZiehenLaufen": "Run_to_Run_Combat", "WegLaufen": "Run_Combat_to_Run"}
 SCHLAEGE = ["W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter", "WH2", "WH3"]   # Rollen 19..27 in AC_AshKampf (Reihenfolge = Index)
 ERSTE_ROLLE = 19
-SCHLEIFEN = ["Block", "Haltung", "Stehen"]   # Root Lock (Oberkörper-Schleifen im ABP)
+SCHLEIFEN = ["Block", "Haltung", "Stehen", "Sprint"]   # Root Lock (Oberkörper-Schleifen im ABP)
 OBEN = ["W1", "W2", "W3", "W4", "WKonter"]   # im Laufen nur Oberkörper (wie Faust)
 EXEC = {"ExecVorn": "Attack_Sword_ExecVorn", "ExecHinten": "Attack_Sword_ExecHinten", "Schleich": "Attack_Sword_Schleich"}   # ESRPG-Zeilen (AshLaufAngriff)
 # Stellknöpfe (Anleitung §43): Tempo, Wurzelweg je Schlag höchstens (S7even 22.10.: höchstens 1,5 m), Fenster, Faktor, Ausdauer
@@ -87,7 +88,7 @@ def quelle(rolle):
 
 def mh(rolle):
     n = A[rolle]
-    return f"{ZIEL}/A_Ash_Sword_{n[:-3] if n.endswith('_RM') else n}"
+    return f"{ZIEL}/A_Ash_Sword_{n[:-3] if (n.endswith('_RM') and ist_bcd(rolle)) else n}"   # 9CG-Namen behalten ihr _RM (Umrechnen ersetzt nur _Seq)
 
 
 def oben(rolle):
@@ -466,7 +467,7 @@ if PART in ("griff9cg", "griffbcd"):
 # Teil 3 (23.10. abends): BCD CoolSword V3 Walk/Run je Richtung statt 9CG; Sprint vorwärts = Run_F schneller abgespielt (BCD hat keinen Sprint).
 BEW_RICHTUNG = {"F": 0.0, "FL": -45.0, "FR": 45.0, "L": -90.0, "R": 90.0, "BL": -135.0, "BR": 135.0, "B": 180.0}
 BEW_GANG = {"Anim_CS3_Walk_": 206.0, "Anim_CS3_Run_": 515.0}   # Spiel-Tempo wie BS_Ash_Fist_Combat (Gehen-Taste / Joggen)
-BEW_SPRINT = ("Anim_CS3_Run_F_RM", 721.0)   # SprintSpeed (Anleitung §45)
+BEW_SPRINT = ("Sprint", 721.0)   # Rolle (A) + SprintSpeed (Anleitung §45); 24.10.: 9CG Run_Fast_Combat statt BCD-Rennen
 BS_SCHWERT = f"{ZIEL}/BS_Ash_Sword_Combat"
 
 
@@ -501,7 +502,7 @@ if PART == "bewegung":
     smp = [probe(idle, x, 0.0) for x in (-180.0, -90.0, 0.0, 90.0, 180.0)]
     mess = []
     for n in list(qs) + [BEW_SPRINT[0] + "#Sprint"]:
-        s_ = unreal.load_asset(ziel(n.split("#")[0]))
+        s_ = unreal.load_asset(mh(BEW_SPRINT[0]) if n.endswith("#Sprint") else ziel(n))
         if not s_:
             fail(f"bewegung: {ziel(n)} fehlt nach dem Umrechnen")
         L = s_.get_play_length()

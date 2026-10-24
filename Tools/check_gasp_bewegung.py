@@ -4570,6 +4570,9 @@ def lauf_serie(t, name, n=24, takt=0.06, yaw=90.0):
     return out + [(t + 0.2 + n * takt, slomo_f(1.0))]
 
 
+if PART == "schwert_sprint_bew":   # 24.10.: Sprint mit Schwert = 9CG schnelles Kampf-Laufen im Schwert-Satz (kurz, vor dem Teich)
+    STEPS = [(6.0, setup), (6.2, s_gegner_weg), (6.5, equip("Weapon_Sword")), (9.6, sprint_on), (10.3, s_beine("Sprint", True, 0.0)),
+             (10.35, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (10.4, s_halt), (10.6, None)]
 if PART == "schwert_lauf_bew":
     STEPS = [(6.0, setup), (6.2, s_gegner_weg), (6.5, equip("Weapon_Sword")), (9.6, s_beine("Stand gezogen", True)),
              (9.8, frei_on), (10.8, s_beine("vorwärts", True, 0.0))] + lauf_serie(11.0, "lauf_vor", n=24, yaw=90.0) + \
