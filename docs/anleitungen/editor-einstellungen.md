@@ -2366,6 +2366,26 @@ Häufige Fehler:
 2. `Vendor/BCD_Anims/Maps/Map_CoolSwordV3` öffnen. Window → World Settings → GameMode Override `BP_BCD_Modus`.
 3. Fehlt ein Player Start: Place Actors → Basic → Player Start. Dann Play.
 
+**Gebaut am 25.10. (Claude, im Lager):**
+
+Die Figur heißt `ThirdPersonBP/Blueprints/BP_BCD_Player`, der Spielmodus `BP_BCD_Modus`. Auf `Map_CoolSwordV3` steht der Startpunkt `PlayerStart_BCD`.
+
+| Taste | Was passiert |
+|---|---|
+| Linksklick | leichte Kombo `M_Leicht1`–`4` (BCD A01, A02, E02, E03). Ein Klick in der zweiten Hälfte eines Hiebs leitet den nächsten ein |
+| Rechtsklick | schwere Kombo `M_Schwer1`–`3` (BCD B01–B03) |
+| Alt | Ausweichen in Laufrichtung (Kubold-Dodge vor, zurück, links, rechts). Ohne Richtung geht es zurück |
+| Umschalt halten | Sprint 800 cm/s (9CG schnelles Kampf-Laufen im Bewegungsraum), loslassen 500 |
+| Leertaste | Springen: Absprung und Fall-Schleife aus Kubold (`ABP_BCD`, Weiche `AshFaellt` / `AshSteigt` vor dem Slot) |
+
+- Die Montagen liegen in `/Game/BCD_Spieler`. Sie nutzen die Fassungen mit Wurzelweg, die Figur macht also echte Schritte.
+- Kubold- und 9CG-Clips laufen am BCD-Skelett, weil ihre UE4-Skelette dort unter **Compatible Skeletons** eingetragen sind
+  (Skelett `SK_Mannequin_Skeleton_CS3` → Details).
+- Bauskripte: `Tools/lager_bcd_spieler.py` (Teile montagen, werte, inplace) und `Tools/lager_bcd_spieler.mjs` (figur, abp). Der Lager-Editor
+  hat dieselben Blueprint-Werkzeuge wie Ash, nur auf Port 8001.
+- Die Vorlage `ThirdPersonCharacter` enthielt einen UE4-VR-Knoten (`InputAction ResetVR` → „Reset Orientation and Position“). Er ließ
+  das Kompilieren scheitern, und damit kam keine Taste an. Am 24.10. wurde er gelöscht.
+
 **Wenn etwas nicht stimmt:**
 - **T-Pose:** Anim Class nicht gesetzt, oder die Animations-Logik ist für ein anderes Skelett gebaut. Es muss
   `SK_Mannequin_Skeleton_CS3` sein.
