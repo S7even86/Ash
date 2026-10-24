@@ -2155,10 +2155,10 @@ Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angrif
 ### 50.1 Welche Animation ist welcher Schlag?
 | Rolle (Index in `AC_AshKampf`) | Zeile in `DT_AshAnimations_Player` | Animation |
 |---|---|---|
-| W1–W4 (19–22) leichte Kombo | `Faust_W1` … `Faust_W4` (+ `_Oben` im Laufen, Kanal UpperBody) | `A_Ash_Sword_Anim_CS3_Combo_C01`, `_C02`, `_A02`, `_C03` (BCD, bodennah, je unter 80 cm) |
+| W1–W4 (19–22) leichte Kombo | `Faust_W1` … `Faust_W4` (+ `_Oben` im Laufen, Kanal UpperBody) | `A_Ash_Sword_Anim_CS3_Combo_A01`, `_A02`, `_E02`, `_E03` (BCD; S7even 24.10. nach bewegten Clips, E02/E03 auf 1 m gestaucht) |
 | WH, WH2, WH3 (23, 26, 27) schwere Kombo | `Faust_WH`, `Faust_WH2`, `Faust_WH3` | `A_Ash_Sword_Anim_CS3_Combo_B01`, `_B02`, `_B03` (BCD, Überkopf) |
 | WLauf (24) Lauf-Angriff | `Faust_WLauf` | `A_Ash_Sword_Anim_CS3_Combo_D01` |
-| WKonter (25) Konter nach Parade | `Faust_WKonter` (+ `_Oben`) | `A_Ash_Sword_Anim_CS3_Combo_A03` |
+| WKonter (25) Konter nach Parade | `Faust_WKonter` (+ `_Oben`) | `A_Ash_Sword_Anim_CS3_Combo_D02` |
 | Block-Treffer | `Faust_WBlockTreffer` (über `BlockHitReactionAnims[SWORD]` der Figur) | `A_Ash_Sword_Block_Hit` |
 | Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` (9CG, hängende Deckung) / `A_Ash_Sword_Anim_CS3_Idle` (BCD; Rolle `Stehen`) |
 | Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Idle_To_Idle_Combat` / `A_Ash_Sword_Idle_Combat_To_Idle` (9CG, Griff-Moment 0,55 / 0,49 s) |

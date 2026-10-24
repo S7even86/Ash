@@ -37,8 +37,10 @@ KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 # schwerer Schlag Combo_Attack_03_03 (Ausholen über Kopf, kein Sprung; Power_Attack_End sprang 3 m hoch). Messung: Füße/Becken je Clip.
 # S7even 23.10. abends: 9CG „Style sieht nicht gut aus“ -> BCD (Wahl Claude nach Filmstreifen, Seite PZqfnKCeSuX5K7yUcTSs8k): leichte Kombo aus
 # den bodennahen Teilschritten C01, C02, A02, C03 (je < 80 cm), schwere Kombo B01-B03 (Überkopf), Lauf D01, Konter A03, Stehen Idle.
-A = {"W1": "Anim_CS3_Combo_C01_RM", "W2": "Anim_CS3_Combo_C02_RM", "W3": "Anim_CS3_Combo_A02_RM", "W4": "Anim_CS3_Combo_C03_RM",
-     "WH": "Anim_CS3_Combo_B01_RM", "WLauf": "Anim_CS3_Combo_D01_RM", "WKonter": "Anim_CS3_Combo_A03_RM",
+# S7even 24.10. (bewegte Clips, Urteile auf der Seite; Vorschlag Claude angenommen): Linksklick A01 -> A02 -> E02 -> E03 (alle „Gefällt mir“;
+# C01/C02/C03 nur „Geht so“), Konter D02 statt A03; schwere Kombo, Lauf, Stehen und Bewegung bleiben.
+A = {"W1": "Anim_CS3_Combo_A01_RM", "W2": "Anim_CS3_Combo_A02_RM", "W3": "Anim_CS3_Combo_E02_RM", "W4": "Anim_CS3_Combo_E03_RM",
+     "WH": "Anim_CS3_Combo_B01_RM", "WLauf": "Anim_CS3_Combo_D01_RM", "WKonter": "Anim_CS3_Combo_D02_RM",
      "WH2": "Anim_CS3_Combo_B02_RM", "WH3": "Anim_CS3_Combo_B03_RM", "Stehen": "Anim_CS3_Idle_RM",
      "Block": "Block_Loop", "Haltung": "Idle_Combat", "HaltungNormal": "Idle", "BlockTreffer": "Block_Hit", "BlockBruch": "Block_Hit_Break", "Parade": "Parry_R",
      "ExecVorn": "Execution_01", "ExecHinten": "Execution_02", "Schleich": "Execution_03",
