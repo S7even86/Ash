@@ -1686,22 +1686,22 @@ def at_pose_satz(label, art):
     return fn
 
 
-def at_tempo_griff(label, tempo_feld, griff_feld):
-    # tatsächliches Tempo gegen das Satz-Tempo (±12 %) und Lage des Schwerts in der Hand gegen die Griff-Liste des Zustands (±1 cm)
+def at_tempo_griff(label, tempo_feld):
+    # tatsächliches Tempo gegen das Satz-Tempo (±12 %); Schwert-Versatz gegen Kurve AshGriff9CG × Korrektur des Eisenschwerts (10,7 cm, ±1 cm)
+    # – AC_AshKampf.GriffKurve, seit 24.10. abends auch in der Test-Figur
     def fn():
         p = pawn()
         s_ = p.get_editor_property("Satz")
         v, soll = p.get_velocity().length(), p.get_editor_property(tempo_feld)[s_]
         w = [a for a in p.get_attached_actors() if str(a.get_attach_parent_socket_name()).startswith("AshGrip_Sword")]
-        ist = w[0].get_editor_property("root_component").get_editor_property("relative_location") if w else None
-        g = p.get_editor_property(griff_feld)[s_].translation
-        d = (ist - g).length() if ist else -1.0
+        ist = w[0].get_editor_property("root_component").get_editor_property("relative_location").length() if w else -1.0
         ai = p.get_editor_property("mesh").get_anim_instance()
-        print(f"{TAG} Satz {s_ + 1} {label}: Tempo {v:.0f} (Satz {soll:.0f}), Richtung im ABP {ai.get_editor_property('Direction(Degree)'):.1f}°, Griff-Abstand zur Liste {d:.1f} cm")
+        k = ai.get_curve_value("AshGriff9CG")
+        print(f"{TAG} Satz {s_ + 1} {label}: Tempo {v:.0f} (Satz {soll:.0f}), Richtung im ABP {ai.get_editor_property('Direction(Degree)'):.1f}°, Griff-Kurve {k:.2f}, Versatz {ist:.1f} cm")
         if abs(v - soll) > 0.12 * soll:
             err(f"Satz {s_ + 1} {label}: Tempo {v:.0f} statt {soll:.0f}")
-        if not 0.0 <= d <= 1.0:
-            err(f"Satz {s_ + 1} {label}: Schwert {d:.1f} cm neben dem Griff {griff_feld}")
+        if ist < 0 or abs(ist - 10.7 * k) > 1.0:
+            err(f"Satz {s_ + 1} {label}: Schwert-Versatz {ist:.1f} cm passt nicht zur Kurve {k:.2f}")
     return fn
 
 
@@ -1713,12 +1713,12 @@ def at_lauf_satz(t, s):
     zyklus = 0.17   # Spielzeit zwischen den Bildern ≈ ein Viertel eines Lauf-Zyklus (Prüfer: 2 Bilder lagen fast in derselben Phase)
     gehe = lambda: pawn().call_method("SatzWechsel", (s - pawn().get_editor_property("Satz"),))   # auf Satz s (SatzWechsel rechnet relativ)
     out = [(t, gehe), (t + 0.05, platz), (t + 0.6, at_pose_satz("Stehen", "Stehen")), (t + 0.7, walk_on),
-           (t + 2.0, at_pose_satz("Laufen", "Laufen")), (t + 2.02, at_tempo_griff("Laufen", "SatzTempoJoggen", "SatzGriffBew")), (t + 2.05, slomo_f(0.25))]
+           (t + 2.0, at_pose_satz("Laufen", "Laufen")), (t + 2.02, at_tempo_griff("Laufen", "SatzTempoJoggen")), (t + 2.05, slomo_f(0.25))]
     for k in range(4):
         out += [(t + 2.1 + k * zyklus, nah_bild(f"L{s + 1:02d}_{k}", 90.0, dist=300.0, hoehe=30.0)), (t + 2.105 + k * zyklus, serie_schuss(f"L{s + 1:02d}", k))]
     out += [(t + 2.85, slomo_f(1.0)), (t + 2.9, lambda: st.update(walk=False)),
             (t + 2.95, platz), (t + 3.0, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))), (t + 3.02, lambda: st.update(sprint=True)),
-            (t + 4.2, at_pose_satz("Sprint", "Sprint")), (t + 4.22, at_tempo_griff("Sprint", "SatzTempoSprint", "SatzGriffSprint")),
+            (t + 4.2, at_pose_satz("Sprint", "Sprint")), (t + 4.22, at_tempo_griff("Sprint", "SatzTempoSprint")),
             (t + 4.3, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (t + 4.32, lambda: st.update(sprint=False)), (t + 4.4, nah_zurueck)]
     return out
 
@@ -4725,6 +4725,46 @@ if PART == "animtest_alle_bew":   # S7even 24.10.: „Beine und Oberkörper bewe
         STEPS += at_lauf_satz(9.0 + i * 4.8, s_)
     STEPS += [(9.0 + len(AT_NUR) * 4.8 + 0.5, None)]
     STEPS.sort(key=lambda x: x[0])
+
+
+# ---- Griff der 9CG-Clips in der echten Figur (24.10., S7even: „repariere den Griff von Sprint und Block“): Kurve AshGriff9CG in Sprint/Block,
+# AC_AshKampf.GriffKurve versetzt das Schwert (schwert_kampf.py griffkurve, add_kampf.mjs griff9cg). Erwartet: Joggen 0, Sprint/Block voll
+# (Eisenschwert 10,7 cm), Übergang weich (Zwischenwerte statt Sprung).
+def g9_messen(label, soll=None):
+    def fn():
+        p = pawn()
+        w = [a for a in p.get_attached_actors() if str(a.get_attach_parent_socket_name()).startswith("AshGrip_Sword")]
+        d = w[0].get_editor_property("root_component").get_editor_property("relative_location").length() if w else -1.0
+        k = p.get_editor_property("mesh").get_anim_instance().get_curve_value("AshGriff9CG")
+        st.setdefault("g9", []).append(d)
+        print(f"{TAG} Griff {label}: Kurve {k:.2f}, Versatz {d:.1f} cm, Tempo {p.get_velocity().length():.0f}")
+        if soll is not None and abs(d - soll) > 1.0:
+            err(f"Griff {label}: Versatz {d:.1f} cm statt {soll}")
+    return fn
+
+
+def g9_platz():
+    p = pawn()
+    p.set_actor_location_and_rotation(unreal.Vector(4500, 1500, 120), unreal.Rotator(0, 0, 90), False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(0, 0, 90))
+
+
+def g9_hand(label):
+    def fn():
+        p = pawn()
+        w = [str(a.get_attach_parent_socket_name()) for a in p.get_attached_actors()]
+        print(f"{TAG} Griff {label}: angehängt {w}, Haltung {p.get_editor_property('Stance')}, Sprint {p.get_editor_property('IsSprinting')}")
+    return fn
+
+
+if PART == "schwert_griff_bew":   # erst Block, dann Sprint (nach dem Sprint war das Schwert 24.10. nicht mehr in der Hand – g9_hand zeigt es)
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword")), (9.0, g9_platz), (9.5, g9_messen("Stehen", 0.0)),
+             (9.6, k_block(True))] + [(9.65 + i * 0.05, g9_messen(f"Block an {i * 0.05:.2f} s")) for i in range(6)] +             [(10.3, g9_messen("Block", 10.7)), (10.35, nah_bild("griff9_block", 90.0, dist=260.0, hoehe=30.0)), (10.8, nah_schuss),
+             (11.0, nah_zurueck), (11.1, k_block(False)), (11.8, g9_messen("Block aus", 0.0)),
+             (12.0, g9_platz), (12.1, walk_on), (13.3, g9_messen("Joggen", 0.0)), (13.4, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))),
+             (13.42, lambda: st.update(walk=False, sprint=True))] +             [(13.45 + i * 0.05, g9_messen(f"Übergang {i * 0.05:.2f} s")) for i in range(10)] +             [(14.4, g9_messen("Sprint", 10.7)), (14.42, slomo_f(0.25)), (14.45, nah_bild("griff9_sprint", 90.0, dist=280.0, hoehe=30.0)),
+             (14.455, serie_schuss("griff9_sprint", 0)), (14.6, nah_bild("griff9_sprint", 90.0, dist=280.0, hoehe=30.0)), (14.605, serie_schuss("griff9_sprint", 1)),
+             (14.7, slomo_f(1.0)), (14.9, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))), (14.92, lambda: st.update(sprint=False)), (15.0, nah_zurueck)] +             [(15.1 + i * 0.3, g9_hand(f"nach Sprint {i * 0.3:.1f} s")) for i in range(6)] + [(17.0, None)]
 
 
 # ---- Schwert-Kampfbewegung (S7even 23.10.: „9CG-Kampfbewegung für die Beine“): mit gezogenem Schwert BS_Ash_Sword_Combat im Stand,

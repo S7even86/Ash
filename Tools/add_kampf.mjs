@@ -1460,6 +1460,8 @@ if (STEPS.includes("schwert4")) {
   await writeFn(K, "ArmOptik", [], `(fn ArmOptik ()
   ; jeder Rechner, nur Optik: Block-Deckung auf den Armen; während eines Schlags nichts (der Schlag zeigt sich selbst).
   ; Die Kampfhaltung der Faust zeigt seit 14.10. abends der ganze Körper (BS_Ash_Fist_Combat). Schwert: Oberkörper-Haltung 2 (9CG).
+  ; 24.10. (S7even: „repariere den Griff von Sprint und Block“): Schwert in der Hand nach Kurve AshGriff9CG versetzen (Schritt griff9cg)
+  (CallFunction|GriffKurve)
   (bind ai (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})))
   (bind schwert (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1)))
   (bind frei (not (Animation|Montage|IsSlotActive :self ai :SlotNodeName "UpperBody")))
@@ -1597,3 +1599,23 @@ if (STEPS.includes("schwert5")) {
   await compile(K, false);
   console.log("ASH-KAMPF schwert5: schwere Schwert-Kombo 23/26/27, Schwer/SchwerLos, LadeTick, LadeOptik, HaltungTick");
 }
+
+// ---- Griff der 9CG-Clips (24.10., S7even: „repariere den Griff von Sprint und Block in der echten Figur“): Sprint (Run_Fast_Combat) und
+// Block (Block_Loop, Block_Hit) kommen aus 9CG, das das Schwert um 32° steiler und ~8 cm versetzt hält als der heutige BCD-Hand-Sockel.
+// Die 9CG-Clips tragen die Kurve AshGriff9CG = 1 (schwert_kampf.py griffkurve); sie blendet mit der Animation über (Bewegungsraum,
+// Montagen), GriffKurve versetzt das Schwert jedes Bild um Gewicht × Korrektur des Sockels (Griff9Namen/Griff9Korr, gleiche Teil). Jeder Rechner,
+// nur Optik. Danach: schwert4 --only ArmOptik (ruft GriffKurve), schwert_kampf.py griffkurve.
+if (STEPS.includes("griff9cg")) {
+  await ensureVars(K, [["Griff9Namen", "name", liste], ["Griff9Korr", { refPath: "/Script/CoreUObject.Transform" }, liste],
+    ["Griff9Null", { refPath: "/Script/CoreUObject.Transform" }, werte]]);   // Ausgangslage (Standard = keine Verschiebung); Lerp braucht einen angeschlossenen Eingang
+  await compile(K, false).catch(e => console.log("Zwischenstand kompiliert noch nicht (GriffKurve wird gleich neu geschrieben)"));
+  await writeFn(K, "GriffKurve", [], `(fn GriffKurve ()
+  (bind w (Animation|Curves|GetCurveValue :self (Components|SkeletalMesh|GetAnimInstance :self (Class|Character|GetMesh :self ${FIG})) :CurveName "AshGriff9CG"))
+  (for a (Actor|GetAttachedActors :self ${FIG})
+    (bind i (Utilities|Array|FindItem (Variables|Ash|Kampf|GetGriff9Namen) (Actor|GetAttachParentSocketName :self a)))
+    (if (>= i 0)
+      (Transformation|SetActorRelativeTransform :self a :NewRelativeTransform (Math|Transform|Lerp(Transform) :A (Variables|Ash|Kampf|GetGriff9Null) :B (Utilities|Array|Get(acopy) (Variables|Ash|Kampf|GetGriff9Korr) i) :Alpha w)))))`);
+  await compile(K, false);
+  console.log("ASH-KAMPF griff9cg: GriffKurve");
+}
+

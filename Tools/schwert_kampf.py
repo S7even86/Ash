@@ -5,7 +5,7 @@ Teil 3 (Plan docs/superpowers/plans/2026-10-23-schwert-bcd.md, S7even 23.10. abe
 CoolSword V3 (Ash/Content/Vendor/BCD_Anims, UE4-Mannequin, Umrechner der Faust-Clips); Block, Parade, Ziehen bleiben 9CG.
 Rollen 19..27: W1..W4 leicht, WH schwer, WLauf, WKonter, WH2, WH3 (schwere Kombo).
 Aufruf: ue_remote.py "G:/Game/Tools/schwert_kampf.py <teil>" --project Ash   (kein Play)
-Teile: umrechnen | zeilen | marken | werte | pruefen"""
+Teile: umrechnen | zeilen | marken | werte | griffkurve | pruefen"""
 import csv
 import io
 import os
@@ -579,6 +579,42 @@ if PART == "schwung":
             eal.save_loaded_asset(n, only_if_is_dirty=False)
             fertig.append((n.get_name().replace("A_Ash_Sword_", ""), round(t, 2)))
     print(TAG, "schwung", len(fertig), fertig)
+
+# ---- Griff der 9CG-Clips (24.10., S7even: „repariere den Griff von Sprint und Block in der echten Figur“): 9CG hält das Schwert am
+# eigenen Knochen 32° steiler als der heutige BCD-Hand-Sockel. Die 9CG-Rollen bekommen die Kurve AshGriff9CG = 1; AC_AshKampf.GriffKurve
+# (add_kampf.mjs griff9cg) versetzt das Schwert jedes Bild um Kurve × Korrektur des Sockels – blendet mit der Animation über.
+# Korrektur = 9CG-Sockel-Lage (Sicherung vor BCD) im heutigen Sockel, je Schwert (gleiche Drehung, Versatz je Parierstange 5–8 cm).
+GRIFF9_ROLLEN = ["Sprint", "Block", "BlockTreffer", "BlockBruch", "Parade"]
+if PART == "griffkurve":
+    import json
+    fertig = []
+    for r in GRIFF9_ROLLEN:
+        s_ = unreal.load_asset(mh(r))
+        if not s_:
+            fail(f"griffkurve: {mh(r)} fehlt")
+        if ist_bcd(r) or ist_kubold(r):
+            fail(f"griffkurve: {r} ist kein 9CG-Clip mehr ({A[r]}) – Liste GRIFF9_ROLLEN anpassen")
+        if AL.does_curve_exist(s_, "AshGriff9CG", unreal.RawCurveTrackTypes.RCT_FLOAT):
+            AL.remove_curve(s_, "AshGriff9CG", False)
+        AL.add_curve(s_, "AshGriff9CG", unreal.RawCurveTrackTypes.RCT_FLOAT, False)
+        AL.add_float_curve_keys(s_, "AshGriff9CG", [0.0, s_.get_play_length()], [1.0, 1.0])
+        eal.save_loaded_asset(s_, only_if_is_dirty=False)
+        fertig.append(s_.get_name())
+    skm = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh")
+    alt = json.load(open("G:/Game/Tools/ash_tables/backup/schwert_sockel_vor_bcd.json", encoding="utf-8"))
+    namen, korr = [], []
+    for sn, g in alt.items():
+        x = unreal.Transform(unreal.Vector(*g[:3]), unreal.Rotator(roll=g[3], pitch=g[4], yaw=g[5]), unreal.Vector(1, 1, 1))
+        namen.append(sn)
+        korr.append(unreal.MathLibrary.make_relative_transform(x, skm.find_socket(sn).get_socket_local_transform()))
+    bp = unreal.load_asset(KAMPF)
+    cdo = unreal.get_default_object(bp.generated_class())
+    cdo.set_editor_property("Griff9Namen", namen)
+    cdo.set_editor_property("Griff9Korr", korr)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    bp.modify()
+    print(TAG, "griffkurve", eal.save_loaded_asset(bp, only_if_is_dirty=False), fertig,
+          [(n, round(k.translation.length(), 1), round(k.rotation.rotator().pitch, 1)) for n, k in zip(namen, korr)])
 
 if PART == "pruefen":
     bad = []

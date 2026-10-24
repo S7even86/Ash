@@ -9,7 +9,6 @@ Teile: anlegen | abp_pin | abp | liste (Clips je Satz auflösen, nichts schreibe
        | tor | tor_setzen | pruefen (Reihenfolge: Kopf von Tools/add_animtest.mjs, Anleitung §51)"""
 import csv
 import io
-import json
 import math
 import re
 import sys
@@ -34,7 +33,6 @@ SPIEL = "/Game/Ash/Characters/Animations/Kampf/Schwert"
 BS_SPIEL = f"{SPIEL}/BS_Ash_Sword_Combat"
 FAUST = "/Game/Ash/Characters/Animations/Bewegung/MH/AS_BH_Attack_01_Seq_MH"
 SCHWUNG = "/Game/Vendor/RealisticSwordSoundEffects/Cues/Sword_Swoosh/Swoosh_{}_Cue"
-GRIFF_9CG = "G:/Game/Tools/ash_tables/backup/schwert_sockel_vor_bcd.json"   # Hand-Sockel aus der 9CG-Zeit (schwert_kampf.py griff9cg)
 
 SCHLAEGE = ["W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter", "WH2", "WH3"]   # Reihenfolge = AC_AshKampf-Rollen 19..27
 OBEN = ["W1", "W2", "W3", "W4", "WKonter"]   # im Laufen nur Oberkörper (Zeile _Oben, Kanal UpperBody)
@@ -102,8 +100,8 @@ BCD2_HIEBE = dict(W1="BCD2:Anim_SwordV2_Combo01_01_RM", W2="BCD2:Anim_SwordV2_Co
                   W4="BCD2:Anim_SwordV2_Combo02_02_RM", WH="BCD2:Anim_SwordV2_Combo03_01_RM", WH2="BCD2:Anim_SwordV2_Combo03_02_RM",
                   WH3="BCD2:Anim_SwordV2_Combo03_03_RM", WLauf="BCD2:Anim_SwordV2_Stab01_RM", WKonter="BCD2:Anim_SwordV2_Slash01_RM")
 
-# (Kürzel, Anzeige-Name, Rollen). Griff je Zustand (Bewegung, Sprint, Hiebe, Block) aus dem Paket des jeweiligen Clips (griff_von):
-# 9CG trägt das Schwert am eigenen Knochen anders als BCD/Kubold (Prüfer 24.10.: Sprint und Block sind fast überall 9CG).
+# (Kürzel, Anzeige-Name, Rollen). Griff: 9CG trägt das Schwert am eigenen Knochen anders als BCD/Kubold; alle 9CG-Clips tragen die Kurve
+# AshGriff9CG, AC_AshKampf.GriffKurve versetzt das Schwert danach (wie in der echten Figur, blendet mit der Animation über).
 SAETZE = [
     ("BCD3", "BCD CoolSword V3 (heute im Spiel)", dict(HEUTE)),
     ("BCD2", "BCD CoolSword V2", dict(BCD2_HIEBE, Gehen=gang("BCD2", "Anim_SwordV2_Walk_{}_RM", {d: d for d in RICHT}),
@@ -237,9 +235,13 @@ def peak_time(seq):
     return max(((pos[i + 1] - pos[i]).length(), L * (i + 0.5) / n) for i in range(n))[1]
 
 
-def griff_von(quelle):
-    # 9CG-Paket-Clips und die 9CG-Clips des Spiel-Satzes (Sprint, Block) halten das Schwert am 9CG-Griff
-    return "9CG" if quelle.startswith("9CG:") or quelle in (HEUTE["Sprint"], HEUTE["Block"]) else "BCD"
+def kurve9(seq):
+    # Kurve AshGriff9CG = 1 über den ganzen Clip (schwert_kampf.py griffkurve macht dasselbe für die 9CG-Clips der echten Figur)
+    if AL.does_curve_exist(seq, "AshGriff9CG", unreal.RawCurveTrackTypes.RCT_FLOAT):
+        AL.remove_curve(seq, "AshGriff9CG", False)
+    AL.add_curve(seq, "AshGriff9CG", unreal.RawCurveTrackTypes.RCT_FLOAT, False)
+    AL.add_float_curve_keys(seq, "AshGriff9CG", [0.0, seq.get_play_length()], [1.0, 1.0])
+    eal.save_loaded_asset(seq, only_if_is_dirty=False)
 
 
 def eigen(pfad):
@@ -442,12 +444,9 @@ if PART == "bauen":
             z[2] = re.sub(r"SlotName=\"?[A-Za-z]+\"?", f'SlotName="{slot}"', z[2])
         return z
 
-    fertig, neu_rows = set(), [kopf]
-    griff9 = json.load(open(GRIFF_9CG, encoding="utf-8"))["AshGrip_Sword_Iron"]
-    sock = unreal.load_asset(MH_MESH).find_socket("AshGrip_Sword_Iron").get_socket_local_transform()
-    alt9 = unreal.Transform(unreal.Vector(*griff9[:3]), unreal.Rotator(roll=griff9[3], pitch=griff9[4], yaw=griff9[5]), unreal.Vector(1, 1, 1))
+    fertig, neu_rows, kurve_fertig = set(), [kopf], set()
     L_ = {k: [] for k in ("Namen", "Info", "Zeilen", "ZeilenOben", "WeiterVon", "WeiterBis", "Abbruch", "Block", "Haltung", "BS",
-                          "Zieh", "Weg", "ZiehGriff", "WegGriff", "ZiehLaenge", "WegLaenge", "GriffBew", "GriffSprint", "GriffHieb", "GriffBlock", "TempoGehen", "TempoJoggen", "TempoSprint")}
+                          "Zieh", "Weg", "ZiehGriff", "WegGriff", "ZiehLaenge", "WegLaenge", "TempoGehen", "TempoJoggen", "TempoSprint")}
     dtk = unreal.load_asset(DT_TEST)
     for k, name, rollen in SAETZE:
         v, geliehen = voll(rollen)
@@ -557,11 +556,14 @@ if PART == "bauen":
         L_["WegLaenge"].append(ws.get_play_length())
         L_["ZiehGriff"].append(0.20 if v["Ziehen"] == HEUTE["Ziehen"] else griff_zeit(zs))   # heutiger Wert wie bewegung_setup ZIEH_GRIFF_FEST
         L_["WegGriff"].append(0.72 if v["Weg"] == HEUTE["Weg"] else griff_zeit(ws))
-        # Griff-Korrektur je Zustand: Lage des gewünschten Hand-Sockels im heutigen Sockel (das Schwert hängt am heutigen; GriffTick der
-        # Figur setzt es so) – 9CG-Clips mit dem 9CG-Griff, alle anderen mit dem heutigen (BCD; ESS/Flexible/Simple Survival geschätzt)
-        k9 = MM.make_relative_transform(alt9, sock)
-        for feld, q in (("GriffBew", v["Joggen"].get("F") or next(iter(v["Joggen"].values()))), ("GriffSprint", v["Sprint"]), ("GriffHieb", v["W1"]), ("GriffBlock", v["Block"])):
-            L_[feld].append(k9 if griff_von(q) == "9CG" else unreal.Transform())
+        for q in [v[r] for r in ROLLEN] + [x for g in ("Gehen", "Joggen") for x in v[g].values()]:   # 9CG-Clips: Griff-Kurve
+            p = ziel(q)
+            if p.startswith(f"{CLIPS}/9CG/") and p not in kurve_fertig:
+                kurve9(unreal.load_asset(p))
+                kurve_fertig.add(p)
+            for o in ([p + "_Oben"] if eal.does_asset_exist(p + "_Oben") and p.startswith(f"{CLIPS}/9CG/") and p + "_Oben" not in kurve_fertig else []):
+                kurve9(unreal.load_asset(o))
+                kurve_fertig.add(o)
         print(TAG, "Satz", k, "fertig", "| geliehen:", ", ".join(geliehen) or "-")
     out = io.StringIO()
     csv.writer(out, lineterminator=chr(10)).writerows(neu_rows)
@@ -585,7 +587,7 @@ if PART == "pruefen":
         bad.append("Test-Figur fehlt")
     else:
         n = len(SAETZE)
-        for feld, laenge in (("Namen", n), ("Zeilen", n * 9), ("ZeilenOben", n * 9), ("WeiterBis", n * 9), ("BS", n), ("Zieh", n), ("GriffBew", n), ("GriffSprint", n), ("GriffHieb", n), ("GriffBlock", n)):
+        for feld, laenge in (("Namen", n), ("Zeilen", n * 9), ("ZeilenOben", n * 9), ("WeiterBis", n * 9), ("BS", n), ("Zieh", n)):
             if len(cdo.get_editor_property("Satz" + feld)) != laenge:
                 bad.append(f"Satz{feld} hat {len(cdo.get_editor_property('Satz' + feld))} statt {laenge}")
         if any(x is None for f in ("Block", "Haltung", "BS", "Zieh", "Weg") for x in cdo.get_editor_property("Satz" + f)):

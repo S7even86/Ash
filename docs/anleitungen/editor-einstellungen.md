@@ -2189,6 +2189,15 @@ Stand `Idle_Combat`, Sprint vorwärts `Run_Fast_Combat`). Proben-Tempo: Gehen 20
 verschieben oder `BEW_GANG`/`BEW_SPRINT` in `schwert_kampf.py` ändern und Teil `bewegung` laufen lassen. Schalter `AshSchwertBeine` in
 `ABP_AshFigur` (Funktion `AshSchwertUpdate`: Schwert in der Hand, nicht geduckt, am Boden, nicht im Wasser), gebaut mit
 `node Tools/bewegung_abp.mjs schwert_beine`. Geduckt bleibt das GASP-Schleichen. Play-Prüfung: `check_gasp_bewegung.py schwert_lauf_bew`.
+**Griff der 9CG-Clips (24.10. abends, S7even: „repariere den Griff von Sprint und Block“):** 9CG hält das Schwert anders als der
+heutige BCD-Hand-Sockel: 32° steiler, je nach Schwert 10–11 cm versetzt. Deshalb tragen die 9CG-Clips der Figur die Animationskurve
+`AshGriff9CG` = 1. Das sind Sprint `Run_Fast_Combat_Loop_RM`, `Block_Loop`, `Block_Hit`, `Block_Hit_Break` und `Parry_R`.
+`AC_AshKampf.GriffKurve` läuft jedes Bild über `ArmOptik` und versetzt das Schwert in der Hand um Kurve × Korrektur des Sockels.
+Die Werte stehen in `Griff9Namen`/`Griff9Korr`, Grundlage ist die Sicherung `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`.
+Die Kurve blendet mit der Animation über, deshalb gibt es keinen Sprung (Block an: 0 → 1 in 0,15 s, Sprint: mit dem Tempo).
+Bau: `node Tools/add_kampf.mjs griff9cg`, dann `node Tools/add_kampf.mjs schwert4 --only ArmOptik`, dann
+`schwert_kampf.py griffkurve`. Kommt eine 9CG-Rolle neu dazu, trägst du sie in `GRIFF9_ROLLEN` ein. Prüfung:
+`check_gasp_bewegung.py schwert_griff_bew` misst Stehen, Block, Joggen, den Übergang und den Sprint, mit Bildern.
 Filmstreifen einzelner 9CG-Clips ohne Play: `Tools/schwert_sichtung.py <Zielordner> Clip1,Clip2` (Bilder nach `Ash/Saved/…`).
 
 ## 51. Test-Figur für Schwert-Animationssätze (24.10.)
@@ -2230,9 +2239,9 @@ Kubold leicht + BCD schwer, kleine Pakete). Fehlt einem Paket eine Rolle, kommt 
 - **Raster:** Der Bewegungsraum rechnet auf einem 50-cm/s-Raster. Jede Gangart liegt deshalb genau auf einer Rasterlinie, sonst
   mischt er den Geh-Clip ins Laufen.
 - Fehlende Richtungen werden nicht mehr aus BCD aufgefüllt. Quaternius läuft mit BCD-Bewegung, die Paket-Läufe sind ohne Schwert.
-- **Griff je Zustand:** `SatzGriffBew/Sprint/Hieb/Block`. 9CG-Clips bekommen den 9CG-Griff. Das betrifft auch den Sprint und den
-  Block aus 9CG in den meisten Sätzen. `GriffTick` wählt den Griff nach Hieb, Block, Sprint-Zustand oder Bewegung. Beim Wechsel
-  springt der Griff.
+- **Griff (seit 24.10. abends wie in der echten Figur):** Alle 9CG-Clips tragen die Kurve `AshGriff9CG`.
+  `AC_AshKampf.GriffKurve` versetzt das Schwert danach, siehe §50 Griff der 9CG-Clips. Griff-Listen und `GriffTick` der Figur sind
+  weg.
 - Prüfung `animtest_alle_bew [Sätze, z. B. 5,4]`: Stehen, Laufen und Sprint gegen den Clip. Gezählt werden Mittel und größtes
   Gelenk, dazu Tempo und Griff. Außerdem 4 Laufbilder je Satz über einen Schrittzyklus. `animtest_diag_bew` zeigt Kanäle und Pose
   beim Laufen und geduckt.
