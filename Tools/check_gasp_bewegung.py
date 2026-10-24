@@ -26,6 +26,8 @@ NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").
 # Teile *_bew (Plan 2026-10-12-eigene-bewegung): echte Figur ohne GASP-Puppe, Bewegung aus ABP_AshBewegung (Linked Anim Graph)
 BEW = PART.endswith("_bew")
 WANT = NORMAL if PART in ("normal", "lenken_normal", "wasser_normal", "haltung_normal", "kampf_normal", "wasser_neu_normal") or PART.endswith("_figur") or BEW else SPIKE
+if PART in ("animtest_bew", "animtest_bild_bew"):   # 24.10. Test-Figur für Schwert-Animationssätze (Tools/anim_testsaetze.py, add_animtest.mjs)
+    WANT = unreal.load_asset("/Game/Ash/Dev/AnimTest/BP_AshAnimTestFigur").generated_class()
 # 20.10.: Teile mit der Spike-Figur (grundlage, laufen …) sind veraltet – die Figur ist seit 14.10. gelöscht
 if WANT == SPIKE and _spike is None:
     raise SystemExit(f"{PART}: veraltet – die Spike-Figur ist seit 14.10. gelöscht; es laufen nur die Teile *_normal, *_figur und *_bew (z. B. normal)")
@@ -1564,6 +1566,70 @@ if PART == "schwert_kampf_bew":   # Schwert Teil 2: Kombo W1 -> W2 (Puffer), Str
              (12.1, k_block(True)), (12.4, k_schwert_blockt_soll(True)), (12.5, k_block(False)), (12.8, k_schwert_blockt_soll(False)),
              (13.2, k_vor_puppe), (13.3, k_block(True)), (13.36, k_treffer), (13.4, k_treffer_soll("Schwert-Parade", False, 0.0, True)),
              (13.5, k_ruf("Leicht")), (13.55, k_schlag_soll("Schwert-Konter", "WKonter", 1.5)), (14.5, k_block(False)), (16.0, None)]
+
+
+# ---- Test-Figur für Schwert-Animationssätze (S7even 24.10., Plan docs/superpowers/plans/2026-10-24-anim-testfigur.md): Bild auf / Bild ab
+# wechselt den Satz; die Figur kopiert ihn in die eigenen Bauteile (AshKampf, AshHolster), die Animations-Logik und die Griff-Korrektur
+def at_wechsel(schritt):
+    return lambda: pawn().call_method("SatzWechsel", (schritt,))
+
+
+def at_soll(kurz, bs, block, zieh):
+    def fn():
+        p, k = pawn(), k_bt()
+        z = str(k.get_editor_property("Zeilen")[19].row_name)
+        b = k.get_editor_property("BlockAnimSchwert").get_name()
+        abp = p.get_editor_property("mesh").get_anim_instance()
+        bsn = abp.get_editor_property("AshSchwertBS").get_name()
+        za = p.get_editor_property("AshHolster").get_editor_property("ZiehAnims")[12].get_name()
+        print(f"{TAG} Satz {p.get_editor_property('Satz')}: Zeile {z}, Block {b}, Bewegungsraum {bsn}, Ziehen {za}")
+        if z != f"{kurz}_W1" or bsn != bs or b != block or za != zieh:
+            err(f"Satz {kurz}: Zeile {z} / Bewegungsraum {bsn} / Block {b} / Ziehen {za}")
+    return fn
+
+
+def at_montage(soll):
+    def fn():
+        m = pawn().get_editor_property("mesh").get_anim_instance().get_current_active_montage()
+        n = m.get_editor_property("slot_anim_tracks")[0].get_editor_property("anim_track").get_editor_property("anim_segments")[0].get_editor_property("anim_reference").get_name() if m else None
+        print(f"{TAG} Montage spielt {n}")
+        if n != soll:
+            err(f"Montage {n} statt {soll}")
+    return fn
+
+
+def at_griff(versetzt):
+    def fn():
+        w = [a for a in pawn().get_attached_actors() if str(a.get_attach_parent_socket_name()).startswith("AshGrip_Sword")]
+        d = w[0].get_editor_property("root_component").get_editor_property("relative_location").length() if w else -1.0
+        print(f"{TAG} Schwert in der Hand: {len(w)}, Griff-Versatz {d:.1f} cm")
+        if not w or (d > 0.5) != versetzt:
+            err(f"Griff-Korrektur {'fehlt' if versetzt else 'unerwartet'} ({d:.1f} cm)")
+    return fn
+
+
+if PART == "animtest_bew":   # Kubold (Satz 4) -> Hieb aus dem Kubold-Satz, 9CG (Satz 6) -> Griff versetzt, zurück auf Satz 1 = heutiger Spiel-Satz
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword")),
+             (9.0, at_wechsel(3)), (9.2, at_soll("KUB", "BS_AnimTest_KUB", "A_AT_Sword1h_Guarding_Idle_1", "A_AT_Sword1h_Equip")),
+             (9.4, k_ruf("Leicht")), (9.45, k_schlag_soll("Kubold Hieb 1", "W1")), (9.6, at_montage("A_AT_Attack_Place_fast_Rdown_1")),
+             (11.5, at_wechsel(2)), (11.7, at_soll("9CG", "BS_AnimTest_9CG", "A_AT_Block_Loop_Seq", "A_AT_Idle_To_Idle_Combat_Seq")), (11.8, at_griff(True)),
+             (12.5, at_wechsel(-5)), (12.7, at_soll("BCD3", "BS_Ash_Sword_Combat", "A_Ash_Sword_Block_Loop", "A_Ash_Sword_Sword1h_Equip")), (12.8, at_griff(False)),
+             (13.0, None)]
+
+
+def at_ins_tor():
+    pawn().set_actor_location(unreal.Vector(4500, 3000, 120), False, True)
+
+
+def at_ist_testfigur():
+    p = pawn()
+    print(f"{TAG} gesteuert: {p.get_class().get_name() if p else None}")
+    if not p or p.get_class().get_name() != "BP_AshAnimTestFigur_C":
+        err(f"nach dem Tor steuert der Spieler {p.get_class().get_name() if p else None}")
+
+
+if PART == "animtest_tor_bew":   # normale Figur läuft ins Tor der Test-Ecke -> Spieler steuert die Test-Figur
+    STEPS = [(6.0, setup), (6.5, at_ins_tor), (13.0, at_ist_testfigur), (13.5, None)]   # Tor lädt die Karte neu (~5 s)
 
 
 # ---- Handtest 14.10. abends („bewegt sich beim Schlagen vor“): echter, gekürzter Schritt (Root Motion × Schritt-Faktor je Rolle)
@@ -4520,6 +4586,22 @@ def stand_bilder(t, name):
 if PART == "schwert_serie_bew":
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, reselect("Weapon_Sword"))] + stand_bilder(9.0, "stand_weggesteckt") +             zieh_serie(11.0, "ziehen", "Weapon_Sword", n=30, yaw=60.0) + stand_bilder(15.0, "stand_gezogen") +             [(16.8, k_vor_puppe)] + aktion_serie(17.0, "kombo", [(0.0, k_ruf("Leicht")), (0.5, k_ruf("Leicht")), (1.4, k_ruf("Leicht"))], n=48) +             [(21.3, k_vor_puppe)] + aktion_serie(21.5, "schwer", [(0.0, k_ruf("Schwer"))], n=40) +             [(25.0, k_vor_puppe)] + aktion_serie(25.2, "block", [(0.0, k_block(True)), (1.0, k_block(False))], n=24) +             [(28.0, k_vor_puppe)] + aktion_serie(28.2, "konter", [(0.0, k_block(True)), (0.06, k_treffer), (0.15, k_ruf("Leicht")), (0.6, k_block(False))], n=36) +             zieh_serie(32.0, "wegstecken", "Weapon_Sword", n=30, yaw=60.0) + [(36.0, nah_zurueck), (36.5, None)]
     STEPS.sort(key=lambda x: x[0])
+def at_bild_satz(t, s):
+    # Satz s (vom vorigen aus einen weiter): Stand-Bild schräg von vorn rechts, dann leichter Hieb, Bild mitten im Hieb
+    # auf der freien Wiese der Test-Ecke (neben dem Tor), Blick nach Norden, Kamera seitlich links
+    platz = lambda: pawn().set_actor_location_and_rotation(unreal.Vector(4500, 2300, 120), unreal.Rotator(0, 0, 0), False, True)
+    out = [(t, at_wechsel(1 if s else 0)), (t + 0.05, platz), (t + 0.3, nah_bild(f"S{s + 1:02d}_stand", 90.0, dist=230.0, hoehe=40.0)), (t + 0.8, nah_schuss),
+           (t + 1.0, k_ruf("Leicht")), (t + 1.33, nah_schuss), (t + 1.5, nah_zurueck)]
+    return out
+
+
+if PART == "animtest_bild_bew":   # je Satz ein Stand- und ein Hieb-Bild (Griff, Haltung, Umrechnung); Kamera _Halter_Cam (bewegung_setup.py halter_kamera_setzen)
+    STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword"))]
+    for s_ in range(18):
+        STEPS += at_bild_satz(9.0 + s_ * 2.4, s_)
+    STEPS += [(9.0 + 18 * 2.4 + 0.5, None)]
+
+
 # ---- Schwert-Kampfbewegung (S7even 23.10.: „9CG-Kampfbewegung für die Beine“): mit gezogenem Schwert BS_Ash_Sword_Combat im Stand,
 # vorwärts und seitwärts im Block (AshSchwertBeine, AshGASP wahr, AshGASPOben 0); ohne Schwert aus. Bildserien seitlich (Saved/Screenshots)
 def s_beine(label, soll, richtung=None):

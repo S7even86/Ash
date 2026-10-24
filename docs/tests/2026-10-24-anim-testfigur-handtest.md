@@ -1,0 +1,15 @@
+# Handtest: Test-Figur für Schwert-Animationssätze (24.10.)
+
+Bedienung: Anleitung §51. Urteile je Punkt: passt / falsch / später. Bei den Sätzen bitte zusätzlich sagen, welcher gefällt.
+
+| Nr. | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 1 | L_AshTests, Test-Ecke östlich vom Start (blaues Schild „Animations-Test“) | In den Kasten laufen | Karte lädt neu, du spielst die Test-Figur, Schwert in der Schnellleiste |
+| 2 | überall | Schwert ziehen, **Bild auf** mehrmals drücken | Oben steht „Satz N: Name“, dazu geliehene Teile; die Haltung wechselt sofort |
+| 3 | überall | **Bild ab** | Ein Satz zurück, nach Satz 1 kommt Satz 18 |
+| 4 | Wiese | Je Satz: stehen, gehen (Gehen-Taste), laufen, sprinten, seitwärts und rückwärts | Beine passen zur Richtung, kein Rutschen; Sätze ohne eigene Seitenschritte nehmen BCD |
+| 5 | Wiese | Je Satz: Linksklick 4× (leichte Kombo), Rechtsklick 3× (schwere Kombo), Sprint + Linksklick | Vier leichte, drei schwere Hiebe des Satzes, Lauf-Angriff |
+| 6 | Wiese | Je Satz: Strg halten (Block), wegstecken, ziehen | Block-Haltung und Ziehen aus dem Satz (oder aus BCD, wenn geliehen) |
+| 7 | Satz 6 (9CG) | Schwert in der Hand ansehen | Klinge liegt wie im 9CG-Paket (eigener Griff) |
+| 8 | Sätze 7, 9, 10 (ESS, Flexible, Quaternius) | Schwert in der Hand ansehen | Griff geschätzt (BCD-Griff) – sag, wo die Klinge falsch zeigt |
+| 9 | danach | Play beenden, neu starten | Wieder die normale Spielfigur, Schwert-Kampf wie vorher (Satz 1) |

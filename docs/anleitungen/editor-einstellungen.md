@@ -2190,3 +2190,43 @@ verschieben oder `BEW_GANG`/`BEW_SPRINT` in `schwert_kampf.py` ändern und Teil 
 `ABP_AshFigur` (Funktion `AshSchwertUpdate`: Schwert in der Hand, nicht geduckt, am Boden, nicht im Wasser), gebaut mit
 `node Tools/bewegung_abp.mjs schwert_beine`. Geduckt bleibt das GASP-Schleichen. Play-Prüfung: `check_gasp_bewegung.py schwert_lauf_bew`.
 Filmstreifen einzelner 9CG-Clips ohne Play: `Tools/schwert_sichtung.py <Zielordner> Clip1,Clip2` (Bilder nach `Ash/Saved/…`).
+
+## 51. Test-Figur für Schwert-Animationssätze (24.10.)
+
+Wunsch von S7even: verschiedene Schwert-Animationen selbst spielen, statt sie auf Bildern zu beurteilen. Plan:
+[2026-10-24-anim-testfigur.md](../superpowers/plans/2026-10-24-anim-testfigur.md).
+
+**Im Spiel:** Play auf L_AshTests, zur Test-Ecke laufen (Wiese östlich vom Start, x 45 m / y 30 m, blaues Schild
+„Animations-Test“). In den Kasten laufen, dann lädt die Karte neu und du spielst die Test-Figur. Das Schwert liegt in der
+Schnellleiste. **Bild auf** = nächster Satz, **Bild ab** = voriger. Name und geliehene Teile stehen 5 s oben im Bild.
+Tasten im Satz wie im Spiel: Linksklick = leichte Kombo, Rechtsklick = schwere Kombo, Strg = Block (Parade),
+Sprint + Linksklick = Lauf-Angriff. Die Figur gilt bis zum Ende der Play-Sitzung, danach startest du wieder normal.
+
+**Die 18 Sätze** (Liste `SAETZE` in `Tools/anim_testsaetze.py`):
+1 BCD V3 (heute im Spiel), 2 BCD V2, 3 BCD erste Fassung, 4 Kubold Sword, 5 Kubold SnS, 6 9CG, 7 Essential Sword & Shield,
+8 Simple Survival, 9 Flexible Combat (Axt-und-Schild-Satz), 10 Quaternius, 11–18 Mischungen (BCD-Hiebe mit Kubold-,
+9CG- oder Simple-Survival-Bewegung, Kubold-Hiebe mit BCD-Bewegung, SnS-Hiebe mit Kubold-Bewegung, V2-Hiebe mit V3-Bewegung,
+Kubold leicht + BCD schwer, kleine Pakete). Fehlt einem Paket eine Rolle, kommt sie aus Satz 1.
+
+**Was wo liegt:**
+- Clips je Paket: `/Game/Ash/Dev/AnimTest/Clips/<Paket>/A_AT_*`, Tabelle `DT_AshAnimTest` (Zeilen `<Satz>_<Rolle>`),
+  Bewegungsräume `BS_AnimTest_<Satz>`. Die echte Figur nutzt nichts davon.
+- Test-Figur `BP_AshAnimTestFigur` (Kind der Spielfigur): Listen `Satz*` je Satz. `SatzSetzen` kopiert den Satz in die
+  eigenen Bauteile AshKampf (Rollen 19–27, Block- und Haltungs-Schleife) und AshHolster (Schwert-Ziehen 12/13). Außerdem
+  stellt sie in `ABP_AshFigur` die Variable `AshSchwertBS` um. Voreingestellt ist dort BS_Ash_Sword_Combat, für die echte
+  Figur ändert sich also nichts. `GriffTick` versetzt das Schwert in der Hand um `SatzGriff` (nur beim 9CG-Satz,
+  9CG-Griff aus `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`).
+- Tor `BP_AshAnimTestTor` (Instanz `Ash_Test_AnimTest_Tor` in L_AshTests): setzt die Figurenwahl der Spielinstanz auf die
+  Test-Figur und lädt L_AshTests neu. Startausrüstung der Test-Figur: Zeile `Ash_AnimTest` in DT_StartingEquipment (Schwert).
+
+**Satz ändern oder neu:** In `Tools/anim_testsaetze.py` die Rollen in `SAETZE` ändern (Form `Paket:Clipname`, Paket-Kürzel in
+`PAKETE`), dann ohne Play: `anim_testsaetze.py liste` (prüft die Namen), `umrechnen`, `bauen`, `pruefen`.
+Neubau von Grund auf: `anim_testsaetze.py anlegen` → `node Tools/add_animtest.mjs figur` → `node Tools/add_animtest.mjs abp` →
+`anim_testsaetze.py abp_pin` (blendet den Eingang „Blend Space“ am Schwert-Abspieler ein)
+→ Editor neu starten (erst dann ist der Eingang da) → `add_animtest.mjs abp_link` → `anim_testsaetze.py abp` (Standardwert!)
+→ `bauen` → `anim_testsaetze.py tor` → `add_animtest.mjs tor` → `anim_testsaetze.py tor_setzen`.
+Play-Prüfungen: `check_gasp_bewegung.py animtest_bew` (Satz-Wechsel, Hieb, Griff), `animtest_tor_bew` (Tor),
+`animtest_bild_bew` (je Satz ein Stand- und ein Hieb-Bild).
+
+**Gewinner übernehmen:** die Rollen des Satzes in `A` von `Tools/schwert_kampf.py` eintragen und dessen Teile laufen lassen
+(§50).

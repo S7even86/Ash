@@ -338,3 +338,11 @@ Lose FBX-Downloads, kein Unreal-Paket. S7even: beide von Fab, Ablage beim Gegens
 |---|---|---|---|
 | `Sword_Animations` (`/Game/Sword_Animations`, 1253 Dateien, 595 Clips je Skelett: `Sequence1` = UE4-Mannequin, `Sequence2` = UE5-Manny) | Sword Animation Pack / 9CG (Fab, von S7even am 22.10.2026 gekauft) | ✅ Fab-Standardlizenz (Stufe beim Kauf gewählt, im Fab-Konto nachsehen) | Schwert-Kapitel Teil 2: Kombo, schwerer Schlag, Block, Parade, Hinrichtung, Bewegung → `reference/9cg-schwert-animationen.md` |
 | `Vendor/EssentialSwordShieldAnimationPack` (seit 23.10. auch in Ash) | Essential Sword & Shield, Platte F: | ❓ kein Kaufnachweis – vor Release kaufen (ab 34,99 $) oder ersetzen | Schwert ziehen/wegstecken an der Hüfte (`A_Ash_Sword_Hip_Draw/Sheathe`) |
+
+## Nachtrag 24.10.2026 (Test-Figur für Schwert-Animationssätze, S7even: alle Pakete mit Schwert-Clips nach Ash)
+
+Nach Ash kopiert (robocopy ohne Karten): `Vendor/SnSAnimsetPro`, `Vendor/QuaterniusUAL`, `Vendor/OpenWorldLocomotion`, `Vendor/FlexibleCombatSystem`
+(jetzt ganz, vorher nur `Roll`) und `FreeAnimsMixPack` (in Ash unter `Vendor/FreeAnimsMixPack`). Lizenzstand unverändert wie in den Zeilen oben:
+SnS ❓ und Open World Locomotion ❓ ohne Kaufnachweis (vor Release kaufen oder aus dem Spiel nehmen), Quaternius CC0, Flexible Combat und
+Free Anims Mix wie eingetragen. Genutzt nur von der Test-Figur (`/Game/Ash/Dev/AnimTest`, Anleitung §51), nicht vom Spiel.
+
