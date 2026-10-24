@@ -2279,7 +2279,7 @@ Wunsch von S7even: Im Lager (`G:/AshLager`) die BCD-Figur in einer Karte selbst 
 Clips und Schau-Karten mit, aber keine Spielfigur. Die Third-Person-Vorlage `ThirdPersonBP` liegt schon im Lager und liefert Figur,
 Kamera und Steuerung. Die Editor-Oberfläche ist Englisch, deshalb stehen die Menünamen unten auf Englisch.
 
-**0. Steuerung einrichten (einmal je Projekt).** Die Vorlage hört auf die alten Tasten-Namen, und die fehlen im Lager.
+**0. Steuerung einrichten (einmal je Projekt; im Lager am 24.10. erledigt).** Die Vorlage hört auf die alten Tasten-Namen, und die fehlten im Lager.
 Edit → Project Settings → Engine → Input:
 - Axis Mappings: `MoveForward` (W = 1, S = −1), `MoveRight` (D = 1, A = −1), `Turn` (Mouse X = 1), `LookUp` (Mouse Y = −1).
 - Action Mappings: `Jump` (Space Bar).
