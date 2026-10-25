@@ -1186,7 +1186,7 @@ else if (step === "einbau") await einbau();
 else if (step === "haltung") await haltung();
 else if (step === "ducken_weiche") await ducken_weiche();
 else if (step === "lesen") await lesen(process.argv[3] || ABP);
-else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "links_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "schwert_beine", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen", "schicht_entprellen", "aufheben_los"].includes(step)) throw new Error("Schritt fehlt");
+else if (!["typen", "haltung_var", "bewegung", "ducken_weiche", "haltung", "einbau", "dsl", "reihenfolge_raus", "suche", "wege", "fussik_aus", "positionen", "graphen", "knotenliste", "graphliste", "schicht", "figur1", "figur2", "umziehen", "fackel_kette", "fackel_winkel", "kombo_lenken", "dsldoku", "sitzen", "sitzen_abp", "bandit_wehrlos", "hinrichtung", "zieh_bedingungen", "lauf_angriff", "ziehen_oben", "ziehen_rennen", "wegstecken", "r_halten", "halter_ik", "links_ik", "duck_sprint", "bogen_drehen", "bogen_pfeil", "zoom_nur_rechts", "gasp_abp", "gasp_beine", "gasp_schleichen", "gasp_stopp", "gasp_stopp_sprint", "gasp_start", "gehen", "gasp_neigung", "gasp_pivot", "gasp_blendzeiten", "kampf_arme", "kampf_haltung_abp", "schwert_beine", "sitzen_gasp", "sitzen_blend", "kopf_blick", "schwimmen", "schicht_entprellen", "aufheben_los", "update_bereit"].includes(step)) throw new Error("Schritt fehlt");
 if (step === "dsldoku") console.log(JSON.stringify(await call("get_graph_dsl_docs", {})));
 if (step === "typen") for (const q of process.argv.slice(3)) console.log(q, "=>", JSON.stringify(await call("find_node_types", { graph: { refPath: process.env.GP || `${ABP}:${process.env.G || "EventGraph"}` }, type_id_filter: q, context_pins: [] })).slice(0, 600));
 if (step === "haltung_var") { const blueprint = { refPath: BODY }; if (!(await call("list_variables", { blueprint })).includes("AshHaltung")) await call("add_variable", { blueprint, name: "AshHaltung", type_name: "int" }); await call("compile_blueprint", { blueprint, warnings_as_errors: false }); console.log("ASH-BEW AshHaltung im Körper-ABP"); }
@@ -2500,5 +2500,66 @@ if (step === "schicht_entprellen") {
   (Variables|Default|SetAshPaketDirekt (and (and (!= (Variables|Default|GetAshHaltung) 3) (not (Variables|Default|GetAshHasItem))) (and (and (not (Variables|Default|GetAshUseStanceLayer)) (not (Variables|Default|GetIsSwimming))) (Variables|Default|GetIsAlive)))))` });
   await call("compile_blueprint", { blueprint, warnings_as_errors: false });
   console.log("ASH-BEW schicht_entprellen eingebaut");
+  console.log(await call("read_graph_dsl", { graph: fg }));
+}
+
+// „Accessed None … AshCameraMode / AshKampf“ (S7even 25.10.: „Direkt Fehler beheben“): Beim Erscheinen der Figur läuft
+// EventBlueprintUpdateAnimation schon, bevor die Blueprint-Bauteile der Figur (AshCameraMode, AshKampf) gesetzt sind (je Play-Start
+// 1–2 Meldungen seit mindestens 21.10.; AshGASPUpdate „Set AshGASPRuhig“, AshKampfUpdate „Set AshFaustHaltung“). AshBereit prüft die
+// Bauteile, eine Verzweigung am Anfang des Ereignisses überspringt die Update-Kette, bis sie da sind. Mehrfach ausführbar.
+if (step === "update_bereit") {
+  const blueprint = { refPath: FIGUR };
+  if (!(await call("list_graphs", { blueprint })).some(g => g.refPath.endsWith(":AshBereit"))) {
+    await call("add_function_graph", { blueprint, graph_name: "AshBereit" });
+    await call("add_function_param", { graph: { refPath: `${FIGUR}:AshBereit` }, param_name: "Bereit", param_type: "bool", input_param: false });
+  }
+  const fg = { refPath: `${FIGUR}:AshBereit` };
+  for (const n of await call("find_nodes", { graph: fg, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: fg, code: `(fn AshBereit ()
+  (bind p (Utilities|Casting|CastToBP_AshPlayerCharacter :Object (Animation|TryGetPawnOwner))
+    (:then
+      (Utilities|IsValid (Class|BPAshPlayerCharacter|GetAshKampf :self p)
+        (:"Is Valid"
+          (Utilities|IsValid (Class|BPAshPlayerCharacter|GetAshCameraMode :self p)
+            (:"Is Valid"
+              (return true))
+            (:"Is Not Valid"
+              (return false))))
+        (:"Is Not Valid"
+          (return false))))
+    (:CastFailed
+      (return false))))` });
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  const eg = { refPath: `${FIGUR}:EventGraph` };
+  const all = [];
+  for (const n of await call("find_nodes", { graph: eg, title: "" })) all.push([n, await info(n)]);
+  // AshBereit hat einen Ablauf-Eingang (Cast mit zwei Ausgängen): nur als Bedingung angeschlossen läuft sie nie und liefert immer false
+  // (erster Einbau 25.10.) -> Kette Ereignis -> AshBereit -> Verzweigung
+  const vorhanden = all.find(([, i]) => /AshBereit$/.test(i.type_id));
+  if (vorhanden && (vorhanden[1].input_pins.find(p => p.name === "execute").connected_pins || []).length) console.log("ASH-BEW update_bereit: Verzweigung schon da");
+  else if (vorhanden) {
+    const [be, bei] = vorhanden;
+    const [ev, evi] = all.find(([, i]) => /BlueprintUpdateAnimation/.test(i.type_id));
+    const [br, bri] = all.find(([, i]) => /FlowControl\|Branch/.test(i.type_id));
+    await call("break_pins", { output_pin: pin(ev, "out", idx(evi.output_pins, "then")), input_pin: pin(br, "in", idx(bri.input_pins, "execute")) });
+    await link(ev, evi, "then", be, bei, "execute");
+    await link(be, bei, "then", br, bri, "execute");
+    console.log("ASH-BEW update_bereit: AshBereit in den Ablauf gehängt");
+  } else {
+    const [ev, evi] = all.find(([, i]) => /BlueprintUpdateAnimation/.test(i.type_id));
+    const thenPin = evi.output_pins.find(p => p.type_id === "exec" || p.name === "then");
+    const ziel = thenPin.connected_pins[0];   // erster Aufruf der Kette (AshUpdate)
+    const br = await call("create_node", { graph: eg, type_id: "Utilities|FlowControl|Branch", pos: { x: 200, y: -200 } });
+    const be = await call("create_node", { graph: eg, type_id: "CallFunction|AshBereit", pos: { x: 0, y: -100 } });
+    const bri = await info(br), bei = await info(be);
+    await call("break_pins", { output_pin: pin(ev, "out", evi.output_pins.indexOf(thenPin)), input_pin: { direction: "EGPD_Input", index_id: ziel.index_id ?? 0, node: ziel.node } });
+    await link(ev, evi, thenPin.name, be, bei, "execute");
+    await link(be, bei, "then", br, bri, "execute");
+    await link(be, bei, "Bereit", br, bri, "Condition");
+    await call("connect_pins", { output_pin: pin(br, "out", idx(bri.output_pins, "then")), input_pin: { direction: "EGPD_Input", index_id: ziel.index_id ?? 0, node: ziel.node } });
+    console.log("ASH-BEW update_bereit: Verzweigung vor", ziel.node.refPath.split(".").pop());
+  }
+  await call("compile_blueprint", { blueprint, warnings_as_errors: false });
+  console.log(await call("read_graph_dsl", { graph: eg }));
   console.log(await call("read_graph_dsl", { graph: fg }));
 }
