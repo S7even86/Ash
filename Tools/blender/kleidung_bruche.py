@@ -60,10 +60,10 @@ bund = {v.index for v in bm.verts if v.is_boundary and v.co.z > z_max - hoehe * 
 print("BRUCHE Höhe", round(hoehe, 3), "Saumpunkte", len(saum), "Bundpunkte", len(bund))
 
 # 0) Bund nach außen: in der Ruhelage liegt der Bund nur 2–6 mm vor der Haut; in der Play-Haltung schob sich die Haut darüber und der
-#    Bund verschwand hinter der (maskierten) Haut (25.10., „Was soll der graue Rand?“). Oberes Viertel radial nach außen, oben 1,2 cm, auslaufend (2 cm stand sichtbar ab).
-#    Dazu der Bund 2,5 cm höher (oben voll, am Bundansatz 0), damit er die gemalte Unterwäsche der Haut ganz bedeckt und der ausgeblendete
-#    Hautstreifen (Maske Waist, kleidung_masken.py) ganz hinter dem Bund liegt.
-BUND_AUSSEN, BUND_HOCH = 0.012 * einheit, 0.025 * einheit
+#    Bund verschwand hinter der (maskierten) Haut (25.10., „Was soll der graue Rand?“). Oberes Viertel radial nach außen, oben 4 mm, auslaufend (1,2–2 cm standen ab, Hose wirkte zu groß;
+#    seit die Unterwäsche aus der Hauttextur gemalt ist, muss der Bund nicht mehr vor der Haut liegen).
+#    BUND_HOCH (Bund höher ziehen) steht auf 0: war nur für die Streifen-Maske nötig.
+BUND_AUSSEN, BUND_HOCH = 0.004 * einheit, 0.0
 z0 = z_max - hoehe * 0.25
 z_bund = z_max - hoehe * 0.12
 for v in bm.verts:
