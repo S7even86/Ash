@@ -2,7 +2,7 @@
 // „AshFigur“ an BP_AshPlayerCharacter, angelegt mit Tools/setup_combat_components.py AC_AshFigur), SG_AshFigur (setup_figur.py sg)
 // und die Felder in BP_AshPlayerState. Muster Tools/add_kleidung.mjs.
 // Teile: vars (Aufgabe 1) | logik (Aufgabe 3: Init, FindeTeil, FindeFarbe, FindeBindung, Anwenden, SetzeFigurLokal, OnRep)
-//        | datei (Aufgabe 4: Figur-Datei, NamePruefen, Server-Ereignis, BeginPlay-/AshAfterRespawn-Anhänge)
+//        | datei (Aufgabe 4: Figur-Datei, Kodieren/Dekodieren über ESRPGs vier Anpassungszahlen, Abgleich-Timer)
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_figur.mjs <vars|logik|datei ...> [--only Funktion1,Funktion2]   (Editor offen, kein Play)
 // Feldfolge der Wahl (Index = Feld), gleich in apply_figur.py / check_figur.py / add_figur_menu.mjs:
 export const FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"];
@@ -85,6 +85,8 @@ if (step("vars")) {
     ["TeileArt", "name", AR(daten)], ["TeileZeile", "name", AR(daten)], ["TeileName", "string", AR(daten)], ["TeileGeschlecht", "name", AR(daten)], ["TeileAsset", OBJ, AR(daten)],
     ["FarbenArt", "name", AR(daten)], ["FarbenZeile", "name", AR(daten)], ["FarbenName", "string", AR(daten)], ["FarbenFarbe", COLOR, AR(daten)], ["FarbenP1", "float", AR(daten)], ["FarbenP2", "float", AR(daten)],
     ["BindKopf", "name", AR(daten)], ["BindGroom", "name", AR(daten)], ["BindAsset", OBJ, AR(daten)], ["BindGroomAsset", OBJ, AR(daten)], ["BindSchluessel", "name", AR(daten)],
+    ["KopfZeilen", "name", AR(daten)], ["HaarZeilen", "name", AR(daten)], ["BartZeilen", "name", AR(daten)], ["BrauenZeilen", "name", AR(daten)], ["HauttonZeilen", "name", AR(daten)], ["HaarfarbeZeilen", "name", AR(daten)], ["AugenZeilen", "name", AR(daten)],
+    ["LetzteKodierung", "int", AR({})], ["LeerNamen", "name", AR({})],
     // Laufzeit-Verweise (Init)
     ["Face", SKC], ["Body", SKC], ["Hair", GRC], ["Beard", GRC], ["Brows", GRC], ["Bereit", "bool"]]);
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: false });
@@ -202,4 +204,93 @@ if (step("logik")) {
   (if (> (Utilities|Array|Length ${F("Wahl")}) 0) (CallFunction|Anwenden)))` });
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: true });
   console.log(`${TAG} logik geschrieben und kompiliert`);
+}
+
+// ---------- Aufgabe 4: Figur-Datei, Übergabe über ESRPGs Anpassungszahlen ----------
+// Kein eigenes Server-Ereignis (die DSL kann eigenen Ereignissen keine typisierten Parameter geben, 26.10.). Stattdessen der ESRPG-Weg:
+// UI_MainMenu hält HairTypeIndex/HairColorIndex/PantsColorIndex/SkinColorIndex -> MakeStartingPlayerData -> TransferPlayerData ->
+// BP_Character_Player (repliziert, im Weltspielstand, nach dem Tod zurück). Wir packen je zwei Felder in eine Zahl (Index*100+Index):
+//   HairTypeIndex = Haar*100+Haarfarbe | HairColorIndex = Bart*100+Bartfarbe | PantsColorIndex = Brauen*100+Augen | SkinColorIndex = Kopf*100+Hautton
+// Index = Stelle in KopfZeilen/HaarZeilen/… (apply_figur.py), 0 = Standardfigur. Das Bauteil gleicht die vier Zahlen alle 0,5 s ab.
+const SG_C = `${FOLDER}/SG_AshFigur.SG_AshFigur_C`;
+const CHP = "/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Player.BP_Character_Player";
+const ZEILE = (liste, i) => `(Utilities|Array|Get(acopy) ${L(liste)} ${i})`;
+
+if (step("datei")) {
+  await writeFn(AC, "Dekodieren", [["H", "int"], ["HC", "int"], ["PC", "int"], ["SC", "int"]], `(fn Dekodieren (H HC PC SC)
+  ; vier ESRPG-Zahlen -> Wahl (8 Felder) -> anwenden. Kein Ganzzahl-Rest in der DSL: Hunderter per Abrunden, Rest per Differenz.
+  (bind scH (Math|Float|Floor (/ SC 100.0)))
+  (bind hH (Math|Float|Floor (/ H 100.0)))
+  (bind hcH (Math|Float|Floor (/ HC 100.0)))
+  (bind pcH (Math|Float|Floor (/ PC 100.0)))
+  ; MakeArray hat in der DSL nur einen Pin -> Liste leeren und acht Einträge anhängen
+  (Utilities|Array|Clear ${F("Wahl")})
+  (Utilities|Array|Add ${F("Wahl")} ${ZEILE("KopfZeilen", "scH")})
+  (Utilities|Array|Add ${F("Wahl")} ${ZEILE("HauttonZeilen", "(- SC (* scH 100))")})
+  (Utilities|Array|Add ${F("Wahl")} ${ZEILE("HaarZeilen", "hH")})
+  (Utilities|Array|Add ${F("Wahl")} ${ZEILE("HaarfarbeZeilen", "(- H (* hH 100))")})
+  (Utilities|Array|Add ${F("Wahl")} ${ZEILE("BartZeilen", "hcH")})
+  (Utilities|Array|Add ${F("Wahl")} ${ZEILE("HaarfarbeZeilen", "(- HC (* hcH 100))")})
+  (Utilities|Array|Add ${F("Wahl")} ${ZEILE("BrauenZeilen", "pcH")})
+  (Utilities|Array|Add ${F("Wahl")} ${ZEILE("AugenZeilen", "(- PC (* pcH 100))")})
+  (CallFunction|Anwenden))`);
+
+  await writeFn(AC, "Kodieren", [["W", "name", "in", "ARRAY"], ["H", "int", "out"], ["HC", "int", "out"], ["PC", "int", "out"], ["SC", "int", "out"]], `(fn Kodieren (W)
+  ; Wahl -> vier ESRPG-Zahlen (unbekannte Zeile = 0 = Standard; FindItem liefert -1 -> Max mit 0)
+  (bind kopf (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${L("KopfZeilen")} (Utilities|Array|Get(acopy) W 0)) 0))
+  (bind haut (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${L("HauttonZeilen")} (Utilities|Array|Get(acopy) W 1)) 0))
+  (bind haar (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${L("HaarZeilen")} (Utilities|Array|Get(acopy) W 2)) 0))
+  (bind haarf (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${L("HaarfarbeZeilen")} (Utilities|Array|Get(acopy) W 3)) 0))
+  (bind bart (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${L("BartZeilen")} (Utilities|Array|Get(acopy) W 4)) 0))
+  (bind bartf (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${L("HaarfarbeZeilen")} (Utilities|Array|Get(acopy) W 5)) 0))
+  (bind brauen (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${L("BrauenZeilen")} (Utilities|Array|Get(acopy) W 6)) 0))
+  (bind augen (Math|Integer|Max(Integer) (Utilities|Array|FindItem ${L("AugenZeilen")} (Utilities|Array|Get(acopy) W 7)) 0))
+  (return (+ (* haar 100) haarf) (+ (* bart 100) bartf) (+ (* brauen 100) augen) (+ (* kopf 100) haut)))`);
+
+  await writeFn(AC, "Abgleich", [], `(fn Abgleich ()
+  ; alle 0,5 s: die vier ESRPG-Zahlen der Figur lesen (repliziert; Spielstart, Beitritt, Spätbeitritt, Tod, Laden) und bei Änderung anwenden
+  (bind ch (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner))
+    (:then
+      (bind h (Class|BPCharacterPlayer|GetHairTypeIndex :self ch))
+      (bind hc (Class|BPCharacterPlayer|GetHairColorIndex :self ch))
+      (bind pc (Class|BPCharacterPlayer|GetPantsColorIndex :self ch))
+      (bind sc (Class|BPCharacterPlayer|GetSkinColorIndex :self ch))
+      (bind alt ${V("LetzteKodierung")})
+      (if (or (or (!= h (Utilities|Array|Get(acopy) alt 0)) (!= hc (Utilities|Array|Get(acopy) alt 1))) (or (!= pc (Utilities|Array|Get(acopy) alt 2)) (!= sc (Utilities|Array|Get(acopy) alt 3))))
+        (Utilities|Array|Clear ${V("LetzteKodierung")})
+        (Utilities|Array|Add ${V("LetzteKodierung")} h)
+        (Utilities|Array|Add ${V("LetzteKodierung")} hc)
+        (Utilities|Array|Add ${V("LetzteKodierung")} pc)
+        (Utilities|Array|Add ${V("LetzteKodierung")} sc)
+        (CallFunction|Dekodieren :H h :HC hc :PC pc :SC sc)))
+    (:CastFailed)))`);
+
+  await writeFn(AC, "SpeichereFigurDatei", [["W", "name", "in", "ARRAY"], ["Name", "string"]], `(fn SpeichereFigurDatei (W Name)
+  ; Figur-Datei je Spieler (Slot AshFigur, Nutzer 0)
+  (bind sg (Utilities|Casting|CastToSG_AshFigur :Object (SaveGame|CreateSaveGameObject :SaveGameClass "${SG_C}"))
+    (:then
+      (Class|SGAshFigur|SetWahl :self sg :Wahl W)
+      (Class|SGAshFigur|SetFigurName :self sg :FigurName Name)
+      (Class|SGAshFigur|SetVersion :self sg :Version 1)
+      (SaveGame|SaveGametoSlot :SaveGameObject sg :SlotName "AshFigur" :UserIndex 0))
+    (:CastFailed)))`);
+
+  await writeFn(AC, "LadeFigurDatei", [["W", "name", "out", "ARRAY"], ["Name", "string", "out"], ["Gefunden", "bool", "out"]], `(fn LadeFigurDatei ()
+  ; Figur-Datei lesen; fehlt sie -> Gefunden false (Standardfigur)
+  (if (SaveGame|DoesSaveGameExist :SlotName "AshFigur" :UserIndex 0)
+    (bind sg (Utilities|Casting|CastToSG_AshFigur :Object (SaveGame|LoadGamefromSlot :SlotName "AshFigur" :UserIndex 0))
+      (:then
+        (return (Class|SGAshFigur|GetWahl :self sg) (Class|SGAshFigur|GetFigurName :self sg) true))
+      (:CastFailed
+        (return ${V("LeerNamen")} "" false)))
+    (else
+      (return ${V("LeerNamen")} "" false))))`);
+
+  if (!ONLY) await call("write_graph_dsl", { graph: { refPath: `${AC}:EventGraph` }, code: `(event EventBeginPlay
+  (CallFunction|Init)
+  (if (> (Utilities|Array|Length ${F("Wahl")}) 0) (CallFunction|Anwenden))
+  (if (not ${F("Vorschau")})
+    (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Abgleich" :Time 0.5 :bLooping true)))` });
+  await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: true });
+  console.log(`${TAG} datei geschrieben und kompiliert`);
 }

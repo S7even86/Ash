@@ -201,7 +201,66 @@ elif PART == "ich_sicht":
 
     STEPS = [(6.0, setze(wahl(Kopf="Kopf_K1", Haar="Haar_Messy", Bart="Bart_Voll", Brauen="Brauen_Dense"))), (7.0, fp(True)), (8.5, pruefe_fp), (9.0, fp(False)), (9.5, None)]
 elif PART == "datei":
-    STEPS = [(6.0, nicht_gebaut("datei")), (6.5, None)]
+    # Figur-Datei: SpeichereFigurDatei -> Ash/Saved/SaveGames/AshFigur.sav; LadeFigurDatei liefert dieselben Werte; Kodieren/Dekodieren Hin- und Rückweg
+    TESTW = wahl(Kopf="Kopf_K1", Hautton="Haut_Braun", Haar="Haar_Lang", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Kinn", Bartfarbe="Haarfarbe_Grau", Brauen="Brauen_Shaded", Augenfarbe="Augen_Gruen")
+
+    def speichern():
+        if os.path.exists(SAVE):
+            os.remove(SAVE)
+        figur().call_method("SpeichereFigurDatei", (TESTW, "Prüfling"))
+
+    def laden():
+        if not os.path.exists(SAVE):
+            err(f"Figur-Datei fehlt: {SAVE}")
+        w, n, ok = figur().call_method("LadeFigurDatei")
+        if not ok:
+            err("LadeFigurDatei: Gefunden false")
+        if [str(x) for x in w][:8] != [str(x) for x in TESTW][:8] or n != "Prüfling":
+            err(f"LadeFigurDatei: {[str(x) for x in w][:8]} / {n!r} statt Testwahl / 'Prüfling'")
+        r = figur().call_method("Kodieren", (TESTW,))
+        print(f"{TAG} Kodieren liefert {len(r) if hasattr(r, '__len__') else '?'} Werte: {r}")
+        h, hc, pc, sc = tuple(r)[-4:]   # call_method gibt bei Listen-Eingabe auch die Eingabe zurück
+        figur().call_method("Dekodieren", (h, hc, pc, sc))
+        w2 = [str(x) for x in figur().get_editor_property("Wahl")][:8]
+        if w2 != [str(x) for x in TESTW][:8]:
+            err(f"Kodieren/Dekodieren: {w2} statt {[str(x) for x in TESTW][:8]} (Zahlen {h},{hc},{pc},{sc})")
+
+    STEPS = [(6.0, speichern), (7.0, laden), (8.0, None)]
+elif PART == "respawn":
+    # ESRPG-Zahlen am Server setzen (wie nach Übergabe/Laden) -> Abgleich wendet an; Tod -> neue Figur trägt dieselben Zahlen -> gleiche Figur
+    def zahlen_setzen():
+        p = pawn()
+        h, hc, pc, sc = tuple(figur(p).call_method("Kodieren", (wahl(Kopf="Kopf_K1", Hautton="Haut_Dunkel", Haar="Haar_Messy", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Voll", Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau"),)))[-4:]
+        # nicht instanz-editierbar -> über ESRPGs eigene Setzer (CustomizeHead = Frisur-Index, …), wie es Spielerdaten/Laden tun
+        for fn, v in (("CustomizeHead", h), ("CustomizeHairColor", hc), ("CustomizePantsColor", pc), ("CustomizeSkinColor", sc)):
+            p.call_method(fn, (v,))
+        st["zahlen"] = (h, hc, pc, sc)
+        z = tuple(p.get_editor_property(k) for k in ("HairTypeIndex", "HairColorIndex", "PantsColorIndex", "SkinColorIndex"))
+        print(f"{TAG} ESRPG-Zahlen gesetzt: {z} (Soll {st['zahlen']})")
+
+    def pruefe_figur(label):
+        def f():
+            p = pawn()
+            g = teil("MH_Hair", p); ga = g.get_editor_property("groom_asset") if g else None
+            if not ga or "Messy" not in ga.get_name():
+                err(f"{label}: Haar {ga.get_name() if ga else None}, erwartet Messy")
+            b = teil("MH_Beard", p); ba = b.get_editor_property("groom_asset") if b else None
+            if not ba or "Beard_L_Full" not in ba.get_name():
+                err(f"{label}: Bart {ba.get_name() if ba else None}, erwartet Beard_L_Full")
+            z = tuple(p.get_editor_property(k) for k in ("HairTypeIndex", "HairColorIndex", "PantsColorIndex", "SkinColorIndex"))
+            if z != st.get("zahlen"):
+                err(f"{label}: ESRPG-Zahlen {z} statt {st.get('zahlen')}")
+        return f
+
+    def toeten():
+        st["tot"] = pawn()
+        pawn().call_method("ChangeHealth", (-100000.0, False, None))
+
+    def neue_figur():
+        if pawn() is st.get("tot"):
+            err("nach dem Tod keine neue Figur")
+
+    STEPS = [(6.0, zahlen_setzen), (8.0, pruefe_figur("nach Setzen")), (8.5, toeten), (24.0, neue_figur), (25.0, pruefe_figur("nach Wiedererscheinen")), (25.5, None)]   # Todesbildschirm weckt nach 13 s selbst (check_tod_grab)
 elif PART == "name":
     STEPS = [(6.0, nicht_gebaut("name")), (6.5, None)]
 elif PART == "respawn":

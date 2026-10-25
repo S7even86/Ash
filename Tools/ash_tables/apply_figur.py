@@ -97,6 +97,15 @@ soll = {
     "BindAsset": [b["binding"] for b in bind],
     "BindGroomAsset": [grooms_kopf.get((b["kopf"], b["groom"]), "") for b in bind],
     "BindSchluessel": [f"{b['kopf']}+{b['groom']}" for b in bind],
+    # geordnete Zeilen je Art: Index 0 = Standardfigur; die Indizes werden in ESRPGs vier Anpassungszahlen gepackt
+    # (HairTypeIndex = Haar*100+Haarfarbe, HairColorIndex = Bart*100+Bartfarbe, PantsColorIndex = Brauen*100+Augen, SkinColorIndex = Kopf*100+Hautton)
+    "KopfZeilen": [r["row"] for r in teile if r["art"] == "Kopf"],
+    "HaarZeilen": [r["row"] for r in teile if r["art"] == "Haar"],
+    "BartZeilen": [r["row"] for r in teile if r["art"] == "Bart"],
+    "BrauenZeilen": [r["row"] for r in teile if r["art"] == "Brauen"],
+    "HauttonZeilen": [r["row"] for r in farben if r["art"] == "Hautton"],
+    "HaarfarbeZeilen": [r["row"] for r in farben if r["art"] == "Haarfarbe"],
+    "AugenZeilen": [r["row"] for r in farben if r["art"] == "Augenfarbe"],
 }
 farbwerte = [hex_farbe(r["hex"]) for r in farben]
 
@@ -141,7 +150,7 @@ if check:
 if fehlt:
     raise RuntimeError(f"{TAG}: Dateien fehlen: {fehlt}")
 bp.modify()
-for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom", "BindSchluessel"):
+for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom", "BindSchluessel", "KopfZeilen", "HaarZeilen", "BartZeilen", "BrauenZeilen", "HauttonZeilen", "HaarfarbeZeilen", "AugenZeilen"):
     cdo.set_editor_property(k, [unreal.Name(x) for x in soll[k]])
 for k in ("TeileName", "FarbenName"):
     cdo.set_editor_property(k, list(soll[k]))
