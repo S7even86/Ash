@@ -1,7 +1,19 @@
 art,row,name_de,name_en,geschlecht,asset,reihenfolge
 Kopf,Kopf_K1,Kopf 1,Head 1,M,/Game/MetaHumans/MH_Ash_M/Face/SKM_MH_Ash_M_FaceMesh,1
 Haar,Haar_Keins,Kahl,Bald,MF,,1
-Haar,Haar_BrushCut,Bürstenschnitt,Brush cut,M,/Game/MetaHumans/MH_Ash_M/Grooms/GroomAsset_0,2
+Haar,Haar_BrushCut,Bürstenschnitt,Brush cut,M,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_S_BrushCut/Hair_S_BrushCut,2
+Haar,Haar_BuzzCut,Stoppeln,Buzz cut,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_S_BuzzCut/Hair_S_BuzzCut,3
+Haar,Haar_Messy,Zerzaust,Messy,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_S_Messy/Hair_S_Messy,4
+Haar,Haar_PulledBack,Zurückgekämmt,Pulled back,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_S_PulledBack/Hair_S_PulledBack,5
+Haar,Haar_Layered,Halblang,Layered,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_M_Layered/Hair_M_Layered,6
+Haar,Haar_Lang,Lang,Long,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_L_Straight/Hair_L_Straight,7
+Haar,Haar_Balding,Schütter,Balding,M,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_S_BaldingStubble/Hair_S_BaldingStubble,8
 Bart,Bart_Keiner,Rasiert,Shaved,M,,1
-Bart,Bart_Curly,Vollbart,Full beard,M,/Game/MetaHumans/MH_Ash_M/Grooms/Beard_S_Curly,2
-Brauen,Brauen_FlatThick,Kräftig,Thick,MF,/Game/MetaHumans/MH_Ash_M/Grooms/Eyebrows_M_FlatThick,1
+Bart,Bart_Stoppeln,Stoppeln,Stubble,M,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Beards/Beard_M_Stubble/Beard_M_Stubble,2
+Bart,Bart_Kurz,Kurz,Short,M,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Beards/Beard_S_Full/Beard_S_Full,3
+Bart,Bart_Curly,Lockig,Curly,M,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Beards/Beard_S_Curly/Beard_S_Curly,4
+Bart,Bart_Voll,Vollbart,Full beard,M,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Beards/Beard_L_Full/Beard_L_Full,5
+Bart,Bart_Kinn,Kinnbart,Goatee,M,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Beards/Goatee_M_Soulpatch/Goatee_M_Soulpatch,6
+Brauen,Brauen_FlatThick,Kräftig,Thick,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Eyebrows/Eyebrows_M_FlatThick/Eyebrows_M_FlatThick,1
+Brauen,Brauen_Dense,Dicht,Dense,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Eyebrows/Eyebrows_M_Dense/Eyebrows_M_Dense,2
+Brauen,Brauen_Shaded,Fein,Fine,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Eyebrows/Eyebrows_L_Shaded/Eyebrows_L_Shaded,3

@@ -2549,3 +2549,27 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
   im Play, dann ist es hell). Nicht Material, Normalen, AO oder Tiefen-Vorlauf; `r.EarlyZPass` wirkt erst bei neuer Szene.
 - In Play lädt `EditorAssetLibrary.load_asset` nichts (gibt None zurück, ohne Fehler): für Proben `unreal.load_object(None, "Pfad.Name")` nehmen.
 
+
+## 54. Charakter-Erstellung – Köpfe im MetaHuman Creator backen (25.10.)
+
+Die Figur-Erstellung wählt aus fertigen Köpfen (Plan `docs/superpowers/plans/2026-10-25-charakter-erstellung-teil1.md`). Jeder Kopf ist ein
+eigenes MetaHuman-Character-Asset mit dem Körper von `MH_Ash_M` und wird **ohne Haar, Brauen, Bart und Schnurrbart** gebacken, weil Epic die
+Frisur sonst ab Detailstufe 2 in die Hauttexturen malt (Lehre 30.09., §… Haare). Köpfe backt S7even von Hand, nicht per Skript: das Laden einer
+Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
+
+**Vorher:** alles speichern, keine Play-Sitzung, Lager-Editor zu (Speicherlast).
+
+**Je Kopf (K1 = heutiger Kopf, K2–K4 = neue):**
+1. Content Browser `/Game/Ash/Characters/MetaHumans/` → Rechtsklick auf `MH_Ash_M` → *Duplicate* → nach `Koepfe/` ziehen, Name `MH_Ash_M_K2`
+   (für K1 ebenfalls duplizieren: `MH_Ash_M_K1`, Kopf unverändert lassen).
+2. Doppelklick öffnet den MetaHuman Creator (lädt ~30 s die Textur-Synthese).
+3. Reiter **Head** → Galerie *Presets* → Vorlage anklicken → nur den Kopf übernehmen (Body bleibt wie er ist; wenn der Creator fragt, „Head only“).
+   Feinheiten (Blend, Hauttextur, Alter) nach Geschmack; Hautton auf dem Mittelwert lassen, den stellt das Spiel über `AshSkinTint` ein.
+4. Reiter **Hair**: Hair = *None*, Eyebrows = *None*, Beard = *None*, Mustache = *None*. Eyelashes bleiben.
+5. **Assemble** (oben rechts) → Qualität *Optimized* (wie `MH_Ash_M`), Ziel `Content/MetaHumans/MH_Ash_M_K2/`. Warten, bis das Protokoll
+   „MetaHuman … assembled“ meldet. Speichern (Strg+Shift+S).
+6. Creator schließen, nächsten Kopf.
+
+**Danach (Claude):** `Tools/figur_bindungen.py` baut je Kopf die Groom-Bindungen, `apply_figur.py` spielt die Köpfe in die Listen ein,
+`check_player_hair.py` prüft, dass auf keiner Stufe gebackene Frisur sichtbar ist. Die Gesichts-Meshes liegen unter
+`/Game/MetaHumans/MH_Ash_M_K<n>/Face/SKM_MH_Ash_M_K<n>_FaceMesh`; in `ash_figur_teile.csv` steht je Kopf eine Zeile `Kopf_K<n>`.
