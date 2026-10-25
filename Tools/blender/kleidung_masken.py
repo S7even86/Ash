@@ -6,6 +6,8 @@
 #   Feet     = Füße (foot*, ball*, *toe*)         -> unter Stiefeln/Schuhen
 #   Thighs   = Oberschenkel (thigh*)              -> unter Hosen, falls sie durchstoßen
 #   UpperArms = Oberarme (upperarm*)              -> unter Ärmeln von Wams/Tunika
+#   Torso    = Rumpf (spine*, clavicle*, pelvis)    -> unter Hemd/Wams/Tunika (nur am vollen Körper vorhanden)
+#   Neck     = Hals (neck*)                         -> unter hohen Kragen
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P Tools/blender/kleidung_masken.py -- <koerper.fbx> <ausordner> [groesse=1024]
 # Ausgabe: <ausordner>/T_AshClothMask_<Bereich>.png (+ Uebersicht.png: alle Bereiche farbig zur Kontrolle)
 import math
@@ -25,8 +27,10 @@ BEREICHE = {
     "Feet": lambda b: b.startswith("foot") or b.startswith("ball") or "toe" in b,
     "Thighs": lambda b: b.startswith("thigh"),
     "UpperArms": lambda b: b.startswith("upperarm"),
+    "Torso": lambda b: b.startswith("spine") or b.startswith("clavicle") or b == "pelvis",   # Rumpf unter Hemd/Wams/Tunika (voller Körper)
+    "Neck": lambda b: b.startswith("neck"),
 }
-FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1)}
+FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=ein)
