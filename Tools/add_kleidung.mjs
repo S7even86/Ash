@@ -146,6 +146,7 @@ if (step("logik")) {
           (Variables|Default|SetIdLegs idl)
           (CallFunction|Anziehen :Teil ${V("TeilLegs")} :Id idl :Maske "AshMask_Legs")
           (bind hose (!= idl "None"))
+          ; Bruche: seit dem Lumpen-Modell SK_AshBruche ein Materialplatz (0); beim alten Standardstück waren es 0/2/4/6 (je Detailstufe)
           (for k (range 4)
             (Rendering|Material|SetMaterial :self ${V("Outfit")} :ElementIndex (* k 2) :Material (select hose ${D("Unsichtbar")} ${D("Bruche")}))))
         (if (!= idf ${V("IdFeet")})
