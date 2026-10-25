@@ -60,9 +60,9 @@ for reihe, actors in reihen.items():
         lo, hi = grenzen(actors[n:n + JE_BILD])
         lo.y -= 120   # Nummern-Schild liegt vor dem Modell (−y) mit im Bild
         cx, cy, breite = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2, max(hi.x - lo.x, hi.z - lo.z, 200)
-        dist = (breite / 2) / math.tan(math.radians(FOV / 2)) * 1.3
-        pos = unreal.Vector(cx, cy + dist * math.cos(math.radians(22)), (lo.z + hi.z) / 2 + dist * math.sin(math.radians(22)))
-        plan.append((f"kleidung_{kurz}_{n // JE_BILD + 1}", pos, blick(pos, unreal.Vector(cx, cy, (lo.z + hi.z) / 2))))
+        dist = (breite / 2) / math.tan(math.radians(FOV / 2)) * 2.0   # 25.10.: 1,3 schnitt das Stück ab, Nummern-Schild fehlte
+        pos = unreal.Vector(cx, cy + dist * math.cos(math.radians(30)), (lo.z + hi.z) / 2 + dist * math.sin(math.radians(30)))
+        plan.append((f"kleidung_{kurz}_{n // JE_BILD + 1}", pos, blick(pos, unreal.Vector(cx, cy, (lo.z + hi.z) / 2 - 20))))
 alle_lo, alle_hi = grenzen([a for r in reihen.values() for a in r])
 cx, cy = (alle_lo.x + alle_hi.x) / 2, (alle_lo.y + alle_hi.y) / 2
 spanne = max(alle_hi.x - alle_lo.x, (alle_hi.y - alle_lo.y) * 1600 / 700)
