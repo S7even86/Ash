@@ -2,7 +2,8 @@
 # Teile (Argument):
 #   sg        – Spielstand-Klasse SG_AshFigur (SaveGame) unter /Game/Ash/Characters/Player/Figur (Aufgabe 1)
 #   speichern – alle Figur-Blueprints und die Spielfigur speichern (nach add_figur.mjs)
-#   vorschau  – Vorschau-Aktor BP_AshFigurVorschau, Render-Ziel, Material (Aufgabe 5, kommt später)
+#   speichern_menu – AC_AshFigur und WBP_AshCharacterPick speichern (nach add_figur_menu.mjs)
+#   buehne    – Vorschau-Bühne in L_AshMainMenu: ESRPG-Vorschau-Platz, Kamera CamFigur, Lichter (Aufgabe 5)
 # Mehrfach ausführbar (Vorhandenes bleibt). Aufruf: ue_remote.py "G:/Game/Tools/setup_figur.py sg" --timeout 120   (Editor offen, kein Play)
 import sys
 
@@ -41,5 +42,49 @@ elif TEIL == "speichern":
             a = unreal.load_asset(p)
             unreal.BlueprintEditorLibrary.compile_blueprint(a)
             print(f"{TAG} gespeichert {p}:", eal.save_loaded_asset(a, only_if_is_dirty=False))
+elif TEIL == "speichern_menu":
+    for p in (f"{FOLDER}/AC_AshFigur", "/Game/Ash/UI/Menus/WBP_AshCharacterPick"):
+        a = unreal.load_asset(p)
+        unreal.BlueprintEditorLibrary.compile_blueprint(a)
+        print(f"{TAG} gespeichert {p}:", eal.save_loaded_asset(a, only_if_is_dirty=False))
+elif TEIL == "buehne":
+    # Vorschau-Bühne in L_AshMainMenu (die Karte ist leer, das Siegelbild deckt alles): ESRPGs Vorschau-Platz BP_PreviewCharacterMesh
+    # (CreateDefaultPreviewCharacter setzt die Spielfigur dorthin), Kamera CamFigur (Ganzfigur), zwei Richtungslichter. Die Figur steht
+    # am Ursprung und schaut nach -X zur Kamera. Ganzfigur: Kamera (-420, 0, 100) FOV 50; Gesicht: (-95, 0, 158) FOV 30 (Fenster schaltet).
+    les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    ED = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+    KARTE = "/Game/Ash/World/Maps/L_AshMainMenu"
+    vorher = ED.get_editor_world().get_path_name().split(".")[0]
+    les.load_level(KARTE)
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    vorhanden = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
+
+    def spawn(label, cls_or_asset, loc, rot):
+        if label in vorhanden:
+            return vorhanden[label]
+        if isinstance(cls_or_asset, str):
+            a = eas.spawn_actor_from_object(unreal.load_asset(cls_or_asset), unreal.Vector(*loc), unreal.Rotator(roll=0, pitch=rot[0], yaw=rot[1]))
+        else:
+            a = eas.spawn_actor_from_class(cls_or_asset, unreal.Vector(*loc), unreal.Rotator(roll=0, pitch=rot[0], yaw=rot[1]))
+        a.set_actor_label(label)
+        print(f"{TAG} gesetzt {label} ({a.get_class().get_name()})")
+        return a
+
+    spawn("FigurPlatz", "/Game/EasySurvivalRPG/Blueprints/Misc/Other/BP_PreviewCharacterMesh", (0, 0, 0), (0, 180))
+    cam = spawn("CamFigur", unreal.CameraActor, (-420, 0, 100), (-2, 0))
+    cc = cam.get_editor_property("camera_component")
+    cc.set_editor_property("field_of_view", 50.0)
+    cc.set_editor_property("constrain_aspect_ratio", False)
+    key = spawn("LichtFigurHaupt", unreal.DirectionalLight, (0, 0, 300), (-35, 150))
+    key.get_editor_property("light_component").set_editor_property("intensity", 6.0)
+    fill = spawn("LichtFigurAusgleich", unreal.DirectionalLight, (0, 0, 300), (-20, 220))
+    fill.get_editor_property("light_component").set_editor_property("intensity", 1.5)
+    fill.get_editor_property("light_component").set_editor_property("cast_shadows", False)
+    sky = spawn("LichtFigurHimmel", unreal.SkyLight, (0, 0, 300), (0, 0))
+    sky.get_editor_property("light_component").set_editor_property("intensity", 0.6)
+    print(f"{TAG} Karte gespeichert:", les.save_current_level())
+    if vorher != KARTE:
+        les.load_level(vorher)
+        print(f"{TAG} Karte zurück: {vorher}")
 else:
     raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")

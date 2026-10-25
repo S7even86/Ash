@@ -1,0 +1,330 @@
+// Charakter-Erstellung (Plan Teil 1, Aufgabe 5): die Figurwahl WBP_AshCharacterPick wird zur Figur-Erstellung.
+// Rechts neben den Kacheln (Mann/Frau = Geschlecht, Frau bis zum Frauen-Abend gesperrt) acht Zeilen „‹ Name  Wert ›“ (Kopf, Hautton, Haar,
+// Haarfarbe, Bart, Bartfarbe, Brauen, Augen) und Knöpfe Drehen ‹ ›, Gesicht/Ganz, Zufall. Vorschau = ESRPGs Vorschau-Figur
+// (CreateDefaultPreviewCharacter setzt BP_AshPlayerCharacter auf FigurPlatz in L_AshMainMenu, Tools/setup_figur.py buehne); das Fenster
+// blendet das Siegelbild aus, schaltet die Sicht auf CamFigur und schreibt die Wahl als ESRPG-Zahlen in UI_MainMenu
+// (Class|UIMainMenu|Set…Index + UpdateCharacterCustomisation) – denselben Weg nimmt „Ins Tal“ (GetNewPlayerData). Figur-Datei über
+// AC_AshFigur der Vorschau-Figur (LadeFigurDatei beim Öffnen, SpeichereFigurDatei bei Ins Tal).
+// Teile: widgets | funktionen | ac (NameVon in AC_AshFigur) | alles.  Danach: ue_remote.py "Tools/setup_figur.py speichern_menu".
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_figur_menu.mjs alles [--only Fn1,Fn2]   (Editor offen, kein Play, Englisch)
+const url = "http://127.0.0.1:8000/mcp";
+const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
+const UMG = "UMGToolSet.UMGToolSet";
+const OT = "editor_toolset.toolsets.object.ObjectTools";
+const TAG = "ASH-FIGURMENU";
+
+async function rpc(body, session) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(session ? { "mcp-session-id": session } : {}) }, body: JSON.stringify(body) });
+  const text = await r.text(); const m = text.match(/data: (.*)/);
+  return { session: r.headers.get("mcp-session-id"), json: JSON.parse(m ? m[1] : text) };
+}
+const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "ash-cli", version: "1" } } });
+await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-session-id": init.session }, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
+let id = 10;
+async function call(tool, args, toolset = BT) {
+  const res = await rpc({ jsonrpc: "2.0", id: id++, method: "tools/call", params: { name: "call_tool", arguments: { toolset_name: toolset, tool_name: tool, arguments: args } } }, init.session);
+  const c = res.json.result?.content?.[0]?.text ?? JSON.stringify(res.json.error);
+  if (res.json.result?.isError || res.json.error) throw new Error(`${tool}: ${c}`);
+  try { return JSON.parse(c).returnValue; } catch { return c; }
+}
+const graphNames = async bp => (await call("list_graphs", { blueprint: { refPath: bp } })).map(g => g.refPath.split(":").pop());
+const ONLY = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",") : null;
+const STEPS = process.argv.slice(2).filter(a => !a.startsWith("--") && a !== (ONLY || []).join(","));
+const step = s => STEPS.includes(s) || STEPS.includes("alles");
+
+async function ensureFn(bp, name, params) {
+  if ((await graphNames(bp)).includes(name)) return;
+  const graph = await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
+  for (const [pn, pt, dir, container] of params) {
+    const input_param = dir !== "out";
+    const container_type = container ?? null;
+    if (typeof pt === "string") await call("add_function_param", { graph, param_name: pn, param_type: pt, input_param, container_type });
+    else if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param, container_type });
+    else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param, container_type });
+  }
+}
+async function writeFn(bp, name, params, code) {
+  if (ONLY && !ONLY.includes(name)) return;
+  const graph = { refPath: `${bp}:${name}` };
+  if ((await graphNames(bp)).includes(name)) {
+    for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  } else await ensureFn(bp, name, params);
+  await call("write_graph_dsl", { graph, code });
+  console.log(`${TAG} Funktion ${name} geschrieben`);
+}
+async function ensureVars(bp, vars) {
+  const blueprint = { refPath: bp };
+  const have = await call("list_variables", { blueprint });
+  for (const [name, type, opt = {}] of vars) {
+    if (have.includes(name)) continue;
+    const container_type = opt.container ?? null;
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
+    else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    console.log(`${TAG} Variable ${bp.split(".").pop()}.${name}`);
+  }
+}
+const compile = async bp => call("compile_blueprint", { blueprint: { refPath: bp }, warnings_as_errors: false });
+// Designer-Elemente (Muster add_menus.mjs build)
+const tree = async wbp => (await call("GetWidgets", { widgetBlueprint: { refPath: wbp } }, UMG)).widgets;
+async function build(wbp, spec) {
+  let ws = await tree(wbp);
+  const find = n => ws.find(w => w.widgetName === n);
+  for (const [cls, name, parent, props, slot, isVar] of spec) {
+    if (!find(name)) {
+      const klass = cls.startsWith("/") ? cls : `/Script/UMG.${cls}`;
+      await call("AddWidget", { widgetBlueprint: { refPath: wbp }, widgetClass: { refPath: klass }, widgetDisplayName: name, ...(parent ? { parentWidget: find(parent).widget } : {}) }, UMG);
+      ws = await tree(wbp);
+    }
+    const w = find(name);
+    if (!w) throw new Error(`${TAG}: ${name} in ${wbp} nicht angelegt`);
+    if (props) await call("set_properties", { instance: w.widget, values: JSON.stringify(props) }, OT);
+    if (slot && w.slot && w.slot !== "None") await call("set_properties", { instance: w.slot, values: JSON.stringify(slot) }, OT);
+    if (isVar && !w.bIsVariable) await call("ToggleWidgetAsVariable", { widgetBlueprint: { refPath: wbp }, widget: w.widget, bIsVariable: true }, UMG);
+  }
+  await call("CompileWidgetBlueprint", { widgetBlueprint: { refPath: wbp } }, UMG);
+  console.log(`${TAG} Elemente ${wbp.split(".").pop()}`);
+}
+// Knopf-Ereignis -> Funktion (Muster add_menus.mjs bindEv)
+async function bindEv(bp, widget, fn, ev = "OnClicked", cls = "/Script/UMG.Button") {
+  const eg = { refPath: `${bp}:EventGraph` };
+  const info = async n => (await call("get_node_infos", { nodes: [n] }))[0];
+  const spaced = ev.replace(/([a-z])([A-Z])/g, "$1 $2");
+  const match = i => { const s = JSON.stringify(i); return s.includes(widget) && (s.includes(ev) || s.includes(spaced)); };
+  let evNode = null, ei = null;
+  const scan = async () => {
+    for (const n of (await call("find_nodes", { graph: eg, title: "" })).filter(n => /ComponentBoundEvent/.test(n.refPath))) {
+      const i = await info(n);
+      if (match(i)) { evNode = n; ei = i; }
+    }
+  };
+  await scan();
+  if (!evNode) {
+    await call("BindToEventProperty", { widgetBlueprint: { refPath: bp }, eventName: ev, propertyName: widget, propertyClass: { refPath: cls } }, UMG);
+    await scan();
+  }
+  if (!evNode) throw new Error(`${TAG}: ${ev}(${widget}) in ${bp} nicht angelegt`);
+  const then = ei.output_pins.findIndex(p => p.name === "then");
+  if (ei.output_pins[then].connected_pins?.length) return;
+  const fnNode = await call("create_node", { graph: eg, type_id: `CallFunction|${fn}`, pos: { x: 500, y: 300 } });
+  const fi = await info(fnNode);
+  await call("connect_pins", { output_pin: { direction: "EGPD_Output", index_id: then, node: evNode },
+    input_pin: { direction: "EGPD_Input", index_id: fi.input_pins.findIndex(p => p.name === "execute"), node: fnNode } });
+  console.log(`${TAG} ${ev}(${widget}) -> ${fn}`);
+}
+
+// ---------- Pfade und DSL-Bausteine (wie add_menus.mjs) ----------
+const MENUDIR = "/Game/Ash/UI/Menus";
+const B = `${MENUDIR}/WBP_AshCharacterPick.WBP_AshCharacterPick`;
+const AC = "/Game/Ash/Characters/Player/Figur/AC_AshFigur.AC_AshFigur";
+const AC_C = `${AC}_C`;
+const ROLE = { Titel: "NewEnumerator0", Fliess: "NewEnumerator1", FliessFett: "NewEnumerator2", Erzaehl: "NewEnumerator3" };
+const STYLE_FIELDS = ["Text", "TextDim", "Gold", "Health", "Stamina", "Hunger", "Thirst", "Warmth", "Cold", "XP", "GoodQuality", "Red", "Box",
+  "Window", "WindowOpaque", "Tooltip", "Line", "LineSoft", "BuildWood", "BuildStone", "BaseFontPx", "MinFontPx", "EsrpgFrameTextures", "Brushes", "BrushMarginPx"];
+const STYLE = `(bind style (Class|BFLAshUI|GetStyle))
+  (bind (${STYLE_FIELDS.map(f => "s" + f).join(" ")}) (Utilities|Struct|BreakSAshUiStyle style))`;
+const STYLE_TEXT = (t, role, px, color) => `(Class|BFLAshUI|StyleText :Text ${t} :Role "${ROLE[role]}" :SizePx ${px} :Color ${color})`;
+const TXT = s => `(Utilities|Text|ToText(String) ${s})`;
+const E = n => `(Variables|WBP_AshCharacterPick|Get${n})`;
+const HV = n => `(Variables|Default|Get${n})`;
+const SETV = (n, v) => `(Variables|Default|Set${n} ${v})`;
+const VALID = x => `(Utilities|IsValidClass (Utilities|GetClass ${x}))`;
+const OK = x => `(Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName ${x}) "None")`;
+const VISLIT = v => `(Utilities|Enum|LiteralenumESlateVisibility "${v}")`;
+const CLEARBTN = b => `(Button|Appearance|SetBackgroundColor :self ${b} :InBackgroundColor "(R=1.0,G=1.0,B=1.0,A=0.0)")`;
+const MENU = HV("Menu");
+// Vorschau-Figur (ESRPG CharacterReference) und ihr Figur-Bauteil
+const VORSCHAU = `(Class|UIMainMenu|GetCharacterReference :self ${MENU})`;
+const AC_OF = ch => `(Utilities|Casting|CastToAC_AshFigur :Object (Actor|GetComponentbyClass :self ${ch} :ComponentClass "${AC_C}"))`;
+const ZEILEN = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augen"];
+const LISTE = ["KopfZeilen", "HauttonZeilen", "HaarZeilen", "HaarfarbeZeilen", "BartZeilen", "HaarfarbeZeilen", "BrauenZeilen", "AugenZeilen"];
+const LABEL = ["KOPF", "HAUT", "HAAR", "HAARFARBE", "BART", "BARTFARBE", "BRAUEN", "AUGEN"];
+const PAD = (l, t, r, b, extra = {}) => ({ padding: { left: l, top: t, right: r, bottom: b }, ...extra });
+const DECO = { visibility: "HitTestInvisible" };
+const NOHIT = { visibility: "SelfHitTestInvisible" };
+const MID_V = { verticalAlignment: "VAlign_Center" };
+const GROW = { size: { value: 1.0, sizeRule: "Fill" } };
+const SIZE = (w, h) => ({ ...(w !== null ? { widthOverride: w, bOverride_WidthOverride: true } : {}), ...(h !== null ? { heightOverride: h, bOverride_HeightOverride: true } : {}) });
+
+if (step("widgets")) {
+  // Kasten breiter (883 -> 1240), rechts neben den Kacheln die Zeilen-Spalte, darunter die Knöpfe
+  await build(B, [
+    ["SizeBox", "Box", "Frame", SIZE(1240, null)],
+    ["VerticalBox", "FigurCol", "Tiles", NOHIT, PAD(28, 0, 0, 0, MID_V)],
+    ...ZEILEN.map((z, i) => [
+      ["HorizontalBox", `FRow${i}`, "FigurCol", NOHIT, PAD(0, 4, 0, 4)],
+      ["Button", `FPrev${i}`, `FRow${i}`, null, MID_V, true],
+      ["TextBlock", `FPrevText${i}`, `FPrev${i}`, { text: "‹", ...DECO }, PAD(10, 2, 10, 2), true],
+      ["TextBlock", `FLabel${i}`, `FRow${i}`, { text: LABEL[i], ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
+      ["SizeBox", `FLabelBox${i}`, `FRow${i}`, { ...SIZE(150, null), ...DECO }, MID_V],
+      ["TextBlock", `FVal${i}`, `FRow${i}`, { text: "", ...DECO }, PAD(10, 0, 10, 0, { ...MID_V, ...GROW }), true],
+      ["Button", `FNext${i}`, `FRow${i}`, null, MID_V, true],
+      ["TextBlock", `FNextText${i}`, `FNext${i}`, { text: "›", ...DECO }, PAD(10, 2, 10, 2), true]]).flat(),
+    ["HorizontalBox", "FigurBtns", "FigurCol", NOHIT, PAD(0, 14, 0, 0)],
+    ...[["FDreheL", "‹ DREHEN"], ["FDreheR", "DREHEN ›"], ["FGesicht", "GESICHT"], ["FZufall", "ZUFALL"]].map(([n, t]) => [
+      ["Button", n, "FigurBtns", null, PAD(0, 0, 10, 0), true],
+      ["TextBlock", `${n}Text`, n, { text: t, ...DECO }, PAD(14, 6, 14, 6), true]]).flat()]);
+}
+
+if (step("ac")) {
+  // Anzeigename einer Zeile (Teil oder Farbe) aus den Listen des Bauteils
+  const L = n => `(Variables|Ash|Figur|Listen|Get${n})`;
+  await writeFn(AC, "NameVon", [["Zeile", "name"], ["Name", "string", "out"]], `(fn NameVon (Zeile)
+  (bind i (Utilities|Array|FindItem ${L("TeileZeile")} Zeile))
+  (if (>= i 0)
+    (return (Utilities|Array|Get(acopy) ${L("TeileName")} i)))
+  (bind j (Utilities|Array|FindItem ${L("FarbenZeile")} Zeile))
+  (if (>= j 0)
+    (return (Utilities|Array|Get(acopy) ${L("FarbenName")} j)))
+  (return "–"))`);
+  // Liste je Fenster-Zeile (0 Kopf … 7 Augen)
+  await writeFn(AC, "ListeVon", [["Zeile", "int"], ["Liste", "name", "out", "ARRAY"]], `(fn ListeVon (Zeile)
+  (switch int Zeile
+    ${LISTE.map((l, i) => `(:${i} (return ${L(l)}))`).join("\n    ")}
+    (:Default (return ${L("KopfZeilen")}))))`);
+  await compile(AC);
+  // Spielfigur: ihr Figur-Bauteil als Funktion (Casts/Klassen-Literale in der Bauteil-Suche aus dem Fenster heraus liefen ins Leere)
+  const PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
+  await writeFn(PLAYER, "AshFigurBauteil", [["AC", { class: AC_C }, "out"]], `(fn AshFigurBauteil ()
+  (return (Variables|Default|GetAshFigur)))`);
+  await compile(PLAYER);
+}
+
+if (step("funktionen")) {
+  await ensureVars(B, [["FigurWahl", "name", { container: "ARRAY" }], ["FigurBereit", "bool"], ["FigurGesichtAn", "bool"]]);
+  await writeFn(B, "FigurAC", [["AC", { class: AC_C }, "out"]], `(fn FigurAC ()
+  ; Figur-Bauteil der ESRPG-Vorschau-Figur (CreateDefaultPreviewCharacter läuft vor Setup) über die Spielfigur-Funktion AshFigurBauteil
+  ; Funktionen mit Ablauf-Pin immer erst binden: inline im Ausdruck schneidet der Compiler sie ab („pruned because its Exec pin is not connected“)
+  (bind ch (Utilities|Casting|CastToBP_AshPlayerCharacter :Object ${VORSCHAU}))
+  (if ${OK("ch")}
+    (bind ac (Class|BPAshPlayerCharacter|AshFigurBauteil :self ch))
+    (return ac))
+  (return))`);
+  await writeFn(B, "FigurAnzeigen", [], `(fn FigurAnzeigen ()
+  (bind ac (CallFunction|FigurAC))
+  (if ${OK("ac")}
+    ${ZEILEN.map((z, i) => `(bind n${i} (Class|ACAshFigur|NameVon :self ac :Zeile (Utilities|Array|Get(acopy) ${HV("FigurWahl")} ${i})))
+    (Widget|SetText(Text) :self ${E(`FVal${i}`)} :InText ${TXT(`n${i}`)})`).join("\n    ")}))`);
+  await writeFn(B, "FigurAnwenden", [], `(fn FigurAnwenden ()
+  ; Wahl -> ESRPG-Zahlen ins Hauptmenü (GetNewPlayerData nimmt sie mit ins Spiel) und sofort auf die Vorschau-Figur
+  (bind ac (CallFunction|FigurAC))
+  (if ${OK("ac")}
+    (bind (h hc pc sc) (Class|ACAshFigur|Kodieren :self ac :W ${HV("FigurWahl")}))
+    (Class|UIMainMenu|SetHairTypeIndex :self ${MENU} :HairTypeIndex h)
+    (Class|UIMainMenu|SetHairColorIndex :self ${MENU} :HairColorIndex hc)
+    (Class|UIMainMenu|SetPantsColorIndex :self ${MENU} :PantsColorIndex pc)
+    (Class|UIMainMenu|SetSkinColorIndex :self ${MENU} :SkinColorIndex sc)
+    (CharacterSettings|UpdateCharacterCustomisation :self ${MENU})
+    (Class|ACAshFigur|Dekodieren :self ac :H h :HC hc :PC pc :SC sc)))`);
+  await writeFn(B, "FigurGesicht", [["An", "bool"]], `(fn FigurGesicht (An)
+  ; Kamera CamFigur: Gesicht (nah) oder ganze Figur
+  ${SETV("FigurGesichtAn", "An")}
+  (bind cam (Actor|GetActorOfClass :ActorClass "/Script/Engine.CameraActor"))
+  (if ${OK("cam")}
+    (Transformation|SetActorLocation :self cam :NewLocation (select An (Math|Vector|MakeVector :X -95.0 :Y 0.0 :Z 158.0) (Math|Vector|MakeVector :X -420.0 :Y 0.0 :Z 100.0)) :bSweep false :bTeleport true)
+    (Class|CameraComponent|SetFieldOfView :self (Class|CameraActor|GetCameraComponent :self cam) :FieldOfView (select An 30.0 50.0))
+    (Widget|SetText(Text) :self ${E("FGesichtText")} :InText ${TXT(`(select An "GANZ" "GESICHT")`)})))`);
+  await writeFn(B, "FigurWechsel", [["Zeile", "int"], ["Richtung", "int"]], `(fn FigurWechsel (Zeile Richtung)
+  ; Zeile ‹ › : nächsten/vorigen Eintrag der Liste wählen (mit Umlauf), anwenden, anzeigen; Gesichts-Zeilen zoomen aufs Gesicht
+  (bind ac (CallFunction|FigurAC))
+  (if ${OK("ac")}
+    (bind liste (Class|ACAshFigur|ListeVon :self ac :Zeile Zeile))
+    (bind n (Utilities|Array|Length liste))
+    (if (> n 0)
+      (bind i (Math|Integer|Max(Integer) (Utilities|Array|FindItem liste (Utilities|Array|Get(acopy) ${HV("FigurWahl")} Zeile)) 0))
+      (bind j (+ i Richtung))
+      (bind k (select (< j 0) (- n 1) (select (>= j n) 0 j)))
+      (Utilities|Array|SetArrayElem :TargetArray ${HV("FigurWahl")} :Index Zeile :Item (Utilities|Array|Get(acopy) liste k) :bSizeToFit true)
+      (CallFunction|FigurAnwenden)
+      (CallFunction|FigurAnzeigen)
+      (CallFunction|FigurGesicht :An (!= Zeile 1)))))`);
+  await writeFn(B, "FigurZufall", [], `(fn FigurZufall ()
+  (bind ac (CallFunction|FigurAC))
+  (if ${OK("ac")}
+    ${ZEILEN.map((z, i) => `(bind l${i} (Class|ACAshFigur|ListeVon :self ac :Zeile ${i}))
+    (Utilities|Array|SetArrayElem :TargetArray ${HV("FigurWahl")} :Index ${i} :Item (Utilities|Array|Get(acopy) l${i} (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length l${i}) 1))) :bSizeToFit true)`).join("\n    ")}
+    (CallFunction|FigurAnwenden)
+    (CallFunction|FigurAnzeigen)
+    (CallFunction|FigurGesicht :An false)))`);
+  await writeFn(B, "FigurDrehe", [["Delta", "float"]], `(fn FigurDrehe (Delta)
+  (bind ch ${VORSCHAU})
+  (if ${OK("ch")}
+    (Transformation|AddActorWorldRotation :self ch :DeltaRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw Delta) :bSweep false :bTeleport true)))`);
+  await writeFn(B, "FigurInit", [], `(fn FigurInit ()
+  ; einmal nach Setup/Choose: Siegelbild weg, Sicht auf CamFigur, Figur-Datei laden (sonst Standard = 8 leere Namen), anwenden, anzeigen
+  ${SETV("FigurBereit", "true")}
+  ${STYLE}
+  ${ZEILEN.map((z, i) => `${CLEARBTN(E(`FPrev${i}`))}
+  ${CLEARBTN(E(`FNext${i}`))}
+  ${STYLE_TEXT(E(`FPrevText${i}`), "Titel", "23.0", "sTextDim")}
+  ${STYLE_TEXT(E(`FNextText${i}`), "Titel", "23.0", "sTextDim")}
+  ${STYLE_TEXT(E(`FLabel${i}`), "Fliess", "17.0", "sText")}
+  ${STYLE_TEXT(E(`FVal${i}`), "FliessFett", "19.0", "sGold")}`).join("\n  ")}
+  ${["FDreheL", "FDreheR", "FGesicht", "FZufall"].map(n => `${STYLE_TEXT(E(`${n}Text`), "Titel", "17.0", "sText")}
+  (Class|BFLAshUI|RestyleButton :Button ${E(n)})`).join("\n  ")}
+  (Widget|SetIsEnabled :self ${E("Tile1")} :bInIsEnabled false)
+  (bind band (Class|WBPAshMainMenu|GetBand :self ${MENU}))
+  (Widget|SetVisibility :self (Class|WBPAshMenuBand|GetBg :self band) :InVisibility ${VISLIT("Collapsed")})
+  (Widget|SetVisibility :self (Class|WBPAshMenuBand|GetVignette :self band) :InVisibility ${VISLIT("Collapsed")})
+  (bind cam (Actor|GetActorOfClass :ActorClass "/Script/Engine.CameraActor"))
+  (if ${OK("cam")}
+    (Game|Player|SetViewTargetwithBlend :self (Widget|GetOwningPlayer) :NewViewTarget cam :BlendTime 0.4 :BlendFunc "VTBlend_Cubic" :BlendExp 2.0 :bLockOutgoing false))
+  (Utilities|Array|Clear ${HV("FigurWahl")})
+  (for _ (range 8)
+    (Utilities|Array|Add ${HV("FigurWahl")} ""))
+  (bind ac (CallFunction|FigurAC))
+  (if ${OK("ac")}
+    (bind (w name gefunden) (Class|ACAshFigur|LadeFigurDatei :self ac))
+    (if (and gefunden (>= (Utilities|Array|Length w) 8))
+      ${SETV("FigurWahl", "w")}))
+  (CallFunction|FigurGesicht :An false)
+  (CallFunction|FigurAnwenden)
+  (CallFunction|FigurAnzeigen))`);
+  // Choose (aus add_menus.mjs, unverändert) + einmaliges FigurInit; Setup ruft Choose 0 am Ende
+  await writeFn(B, "Choose", [], `(fn Choose (Index)
+  ; gewählte Kachel Goldrahmen; Klasse = Eintrag Index aus PlayerCharacterClasses (ESRPG ClassIndex + Vorschau)
+  ${SETV("Sel", "Index")}
+  (Widget|SetVisibility :self ${E("TileFrame0")} :InVisibility (select (== Index 0) ${VISLIT("HitTestInvisible")} ${VISLIT("Hidden")}))
+  (Widget|SetVisibility :self ${E("TileFrame1")} :InVisibility (select (== Index 1) ${VISLIT("HitTestInvisible")} ${VISLIT("Hidden")}))
+  (if ${VALID(MENU)}
+    (Class|WBPAshMainMenu|PickClass :self ${MENU} :Index Index))
+  (if (not ${HV("FigurBereit")})
+    (CallFunction|FigurInit)))`);
+  // Zurück: Siegelbild und Sicht zurück; Ins Tal/Beitreten: Figur-Datei schreiben, dann wie bisher
+  await writeFn(B, "ClickBack", [], `(fn ClickBack ()
+  (if ${VALID(MENU)}
+    (bind band (Class|WBPAshMainMenu|GetBand :self ${MENU}))
+    (Widget|SetVisibility :self (Class|WBPAshMenuBand|GetBg :self band) :InVisibility ${VISLIT("HitTestInvisible")})
+    (Widget|SetVisibility :self (Class|WBPAshMenuBand|GetVignette :self band) :InVisibility ${VISLIT("HitTestInvisible")})
+    (Game|Player|SetViewTargetwithBlend :self (Widget|GetOwningPlayer) :NewViewTarget (Pawn|GetControlledPawn :self (Widget|GetOwningPlayer)) :BlendTime 0.3 :BlendFunc "VTBlend_Cubic" :BlendExp 2.0 :bLockOutgoing false)
+    (Class|WBPAshMainMenu|CloseSub :self ${MENU})))`);
+  await writeFn(B, "ClickGo", [], `(fn ClickGo ()
+  (bind ac (CallFunction|FigurAC))
+  (if ${OK("ac")}
+    (Class|ACAshFigur|SpeichereFigurDatei :self ac :W ${HV("FigurWahl")} :Name (GameLibrary|Utility|GetNetworkedPlayerName :PlayerController (Widget|GetOwningPlayer))))
+  (if ${VALID(MENU)}
+    (if ${HV("Host")}
+      (Class|WBPAshMainMenu|HostWorld :self ${MENU})
+      (else
+        (Class|WBPAshMainMenu|StartGame :self ${MENU})))))`);
+  // Knöpfe der Zeilen: je ein Mini-Funktion (bindEv kann nur parameterlose Aufrufe)
+  for (let i = 0; i < 8; i++) {
+    await writeFn(B, `FPrevClick${i}`, [], `(fn FPrevClick${i} ()
+  (CallFunction|FigurWechsel :Zeile ${i} :Richtung -1))`);
+    await writeFn(B, `FNextClick${i}`, [], `(fn FNextClick${i} ()
+  (CallFunction|FigurWechsel :Zeile ${i} :Richtung 1))`);
+  }
+  await writeFn(B, "FDreheLClick", [], `(fn FDreheLClick ()
+  (CallFunction|FigurDrehe :Delta -30.0))`);
+  await writeFn(B, "FDreheRClick", [], `(fn FDreheRClick ()
+  (CallFunction|FigurDrehe :Delta 30.0))`);
+  await writeFn(B, "FGesichtClick", [], `(fn FGesichtClick ()
+  (CallFunction|FigurGesicht :An (not ${HV("FigurGesichtAn")})))`);
+  await compile(B);
+  const binds = [["FDreheL", "FDreheLClick"], ["FDreheR", "FDreheRClick"], ["FGesicht", "FGesichtClick"], ["FZufall", "FigurZufall"]];
+  for (let i = 0; i < 8; i++) binds.push([`FPrev${i}`, `FPrevClick${i}`], [`FNext${i}`, `FNextClick${i}`]);
+  for (const [w, f] of binds) await bindEv(B, w, f);
+  await compile(B);
+  console.log(`${TAG} funktionen fertig`);
+}
+console.log(`${TAG} fertig`);
