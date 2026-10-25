@@ -21,17 +21,21 @@ args = sys.argv[sys.argv.index("--") + 1:]
 ein, aus = args[0], args[1]
 N = int(args[2]) if len(args) > 2 else 1024
 os.makedirs(aus, exist_ok=True)
+# Test je Punkt: b = Knochen mit dem größten Gewicht, z = Höhe in der Ruhelage (cm)
 BEREICHE = {
-    "Forearms": lambda b: b.startswith("lowerarm") or b.startswith("wrist"),
-    "Calves": lambda b: b.startswith("calf"),
-    "Feet": lambda b: b.startswith("foot") or b.startswith("ball") or "toe" in b,
-    "Thighs": lambda b: b.startswith("thigh"),
-    "UpperArms": lambda b: b.startswith("upperarm"),
-    "Torso": lambda b: b.startswith("spine") or b.startswith("clavicle"),   # Rumpf ohne Becken (Becken = eigene Maske)
-    "Neck": lambda b: b.startswith("neck"),
-    "Pelvis": lambda b: b == "pelvis",   # Becken: unter der Bruche immer weg (die MetaHuman-Haut trägt dort gemalte Unterwäsche, 25.10.)
+    "Forearms": lambda b, z: b.startswith("lowerarm") or b.startswith("wrist"),
+    "Calves": lambda b, z: b.startswith("calf"),
+    "Feet": lambda b, z: b.startswith("foot") or b.startswith("ball") or "toe" in b,
+    "Thighs": lambda b, z: b.startswith("thigh"),
+    "UpperArms": lambda b, z: b.startswith("upperarm"),
+    "Torso": lambda b, z: b.startswith("spine") or b.startswith("clavicle"),   # Rumpf ohne Becken (Becken = eigene Maske)
+    "Neck": lambda b, z: b.startswith("neck"),
+    "Pelvis": lambda b, z: b == "pelvis",   # Becken ganz (unter Hosen; unter der Bruche allein wirkte die Hose hohl, 25.10.)
+    # Hautstreifen in Bundhöhe der Bruche (Bund z 97–103,5 in Ruhelage, ohne Arme/Hände): in der Spielhaltung schiebt sich die Haut mit der gemalten
+    # Unterwäsche über den Bund; nur dieser Streifen weg, der Rest des Beckens bleibt (sonst schaut man von oben in eine leere Hose).
+    "Waist": lambda b, z: 95.5 <= z <= 104.0 and not b.startswith(("hand", "wrist", "lowerarm", "upperarm", "index", "middle", "ring", "pinky", "thumb")),
 }
-FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6), "Pelvis": (0.9, 0.4, 0.9)}
+FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6), "Pelvis": (0.9, 0.4, 0.9), "Waist": (0.2, 0.2, 0.2)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=ein)
@@ -76,7 +80,7 @@ for name, test in BEREICHE.items():
     n = 0
     for poly in me.polygons:
         vs = list(poly.vertices)
-        if not all(test(dom[v]) for v in vs):
+        if not all(test(dom[v], me.vertices[v].co.z) for v in vs):
             continue
         li = list(poly.loop_indices)
         # Körper-UV liegt in Kachel 1002 (x 1..2): Kachel abziehen, UE kachelt die 0..1-Textur ebenso (Wrap). Blender zählt Pixelzeilen von unten, also y nicht spiegeln.

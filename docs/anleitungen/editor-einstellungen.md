@@ -2516,7 +2516,8 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
 - **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 25.10. `SK_AshBruche` (nur Hose, ein Materialplatz, aus `Tools/blender/kleidung_bruche.py`
   + `kleidung_setup.py bruche_import`) mit `MI_AshUnderwear_Short` (Leinen). Farbe: `diffuse_color_1/2`; AO-Textur ist `T_AshBruche_AO`
   (neutral, `kleidung_bruche_ao.py` + `bruche_ao`). Bei angelegter Hose schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose
-  legt es die Becken-Maske `T_AshClothMask_Pelvis` auf `AshMask_Legs` (gemalte Haut-Unterwäsche weg).
+  legt es die Streifen-Maske `T_AshClothMask_Waist` auf `AshMask_Legs` (nur die Haut in Bundhöhe, z 95,5–104 der Ruhelage, weg: dort schiebt
+  sich die gemalte Haut-Unterwäsche über den Bund). Das ganze Becken wegnehmen geht nicht, dann sieht die Hose von oben hohl aus.
 - **Körper nicht in der Strahlverfolgung**: `CharacterMesh0` in beiden Spieler-BPs hat `Visible in Ray Tracing` aus (`kleidung_setup.py
   koerper_rt`). Sonst nimmt Lumens Hardware-Strahlverfolgung per Maske ausgeblendete Haut als festen Körper und Kleidung direkt davor
   (der Bund der Bruche) wird dunkel.

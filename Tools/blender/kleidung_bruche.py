@@ -60,14 +60,19 @@ bund = {v.index for v in bm.verts if v.is_boundary and v.co.z > z_max - hoehe * 
 print("BRUCHE Höhe", round(hoehe, 3), "Saumpunkte", len(saum), "Bundpunkte", len(bund))
 
 # 0) Bund nach außen: in der Ruhelage liegt der Bund nur 2–6 mm vor der Haut; in der Play-Haltung schob sich die Haut darüber und der
-#    Bund verschwand hinter der (maskierten) Haut (25.10., „Was soll der graue Rand?“). Oberes Viertel radial nach außen, oben 1,2 cm, auslaufend.
-BUND_AUSSEN = 0.012 * einheit
+#    Bund verschwand hinter der (maskierten) Haut (25.10., „Was soll der graue Rand?“). Oberes Viertel radial nach außen, oben 1,2 cm, auslaufend (2 cm stand sichtbar ab).
+#    Dazu der Bund 2,5 cm höher (oben voll, am Bundansatz 0), damit er die gemalte Unterwäsche der Haut ganz bedeckt und der ausgeblendete
+#    Hautstreifen (Maske Waist, kleidung_masken.py) ganz hinter dem Bund liegt.
+BUND_AUSSEN, BUND_HOCH = 0.012 * einheit, 0.025 * einheit
 z0 = z_max - hoehe * 0.25
+z_bund = z_max - hoehe * 0.12
 for v in bm.verts:
     if v.co.z > z0:
         r = Vector((v.co.x - mitte_x, v.co.y - mitte_y, 0.0))
         if r.length > 1e-6:
             v.co += r.normalized() * (BUND_AUSSEN * min(1.0, 1.5 * (v.co.z - z0) / (hoehe * 0.25)))
+    if v.co.z > z_bund:
+        v.co.z += BUND_HOCH * (v.co.z - z_bund) / (z_max - z_bund)
 # 1) Verlängern + schiefer Saum: jedes Bein für sich (links/rechts über x), Rauschen entlang des Umfangs
 for v in saum:
     seite = 1.0 if v.co.x > mitte_x else -1.0
