@@ -26,6 +26,8 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 
 ## Wartet auf S7even
 
+- **Schwert-Steuerung aus Powerful Sword nach Ash (25.10.):** S7even: „genau so soll sich mein char in ash steuern wenn er ein schwert in der hand hat“ – Bewegung komplett + beide PS-Kombos. Plan mit allen Lager-Befunden fertig → [Plan](superpowers/plans/2026-10-25-schwert-ps-bewegung.md). Wartet auf: Ash-Editor frei (Kleidung baut), Ja zum Umzug von Combat Master nach `Ash/Content/Vendor`; Bau in eigenem Chat.
+
 **Handtests**
 - **Lager-Schwertfiguren (25.10.):** im Lager auf `Map_HS_V1`, `Map_HS_V2`, `DemoMap_PowerfulSword` (Combat Master) und `Map_CoolSwordV3` (BCD) spielen, Punkte 1–16 und Lieblingsfigur → [Handtest](tests/2026-10-25-lager-schwert-figuren-handtest.md), interaktiv: https://claude.ai/artifact/VqZKUd14nHAbKVMwGsPkLF, Anleitung §52.1, §52.2
 - **Echte Figur, Schwert (24.10. nachmittags):** Seit `ArmOptik` (add_kampf.mjs schwert4) gibt es beim Stehen und Laufen keine Oberkörper-Haltung mehr, der Körper kommt ganz aus dem Bewegungsraum. Handtest Punkt 10. Griff von Sprint/Block/Parade (9CG) seit 24.10. abends über die Kurve AshGriff9CG korrigiert (Anleitung §50, Handtest 12). Schwert bleibt nach dem Sprint in der Hand (die Meldung „danach weg“ vom 24.10. war ein Prüffehler: die Prüfung lief ins Tor der Test-Ecke, das die Karte neu lädt; schwert_griff_bew prüft es jetzt). BS_Ash_Sword_Combat-Proben 206/515/721 liegen zwischen den 50er-Rasterlinien (mischt Clips). AC_AshKampf gespeichert, nicht committet (fremde Änderungen).
