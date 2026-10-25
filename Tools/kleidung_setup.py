@@ -652,6 +652,39 @@ elif PART == "koerper_rt":
         eal.save_loaded_asset(bp, only_if_is_dirty=False)
         print(TAG, "koerper_rt", bp_pfad.rsplit("/", 1)[1], "CharacterMesh0 visible_in_ray_tracing = False")
 
+elif PART == "haut_export":
+    # Gebackene Hautfarbe des Körpers (T_Body_BC, 4096) als PNG herauslegen -> Tools/kleidung_haut_unterwaesche.py übermalt die Unterwäsche.
+    mel = unreal.MaterialEditingLibrary
+    mi = eal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/Materials/MI_Body_Baked")
+    t = mel.get_material_instance_texture_parameter_value(mi, "Basecolor Baked")
+    task = unreal.AssetExportTask()
+    for k, v in (("object", t), ("filename", "G:/Game/Ash/Saved/KleidungSichtung/haut_Basecolor Baked.png"), ("automated", True), ("replace_identical", True), ("prompt", False)):
+        task.set_editor_property(k, v)
+    print(TAG, "haut_export", t.get_name(), unreal.Exporter.run_asset_export_task(task))
+
+elif PART == "haut_import":
+    # Hautfarbe ohne gemalte Unterwäsche (S7even 25.10.: „Ich kann immerfort durch den Charakter durchsehen“ – Haut unter der Bruche bleibt
+    # jetzt ganz, Maske nur noch für richtige Kleidung). T_AshBody_BC.png aus kleidung_haut_unterwaesche.py einlesen wie das Original
+    # (TC_DEFAULT, sRGB) und in MI_Body_Baked als „Basecolor Baked“ setzen; das Epic-Original T_Body_BC bleibt unangetastet.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    t = unreal.AssetImportTask()
+    for k, v in (("filename", "G:/Game/Tools/blender/out/kleidung/T_AshBody_BC.png"), ("destination_path", ORDNER), ("automated", True), ("save", True), ("replace_existing", True)):
+        t.set_editor_property(k, v)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
+    tex = unreal.load_asset(f"{ORDNER}/T_AshBody_BC")
+    if not tex:
+        raise RuntimeError(f"{TAG}: T_AshBody_BC nicht importiert")
+    orig = unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/Baked/T_Body_BC")
+    for k in ("srgb", "compression_settings", "lod_group", "mip_gen_settings"):
+        tex.set_editor_property(k, orig.get_editor_property(k))
+    eal.save_loaded_asset(tex, only_if_is_dirty=False)
+    mel = unreal.MaterialEditingLibrary
+    mi = eal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/Materials/MI_Body_Baked")
+    mel.set_material_instance_texture_parameter_value(mi, "Basecolor Baked", tex)
+    mel.update_material_instance(mi)
+    eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    print(TAG, "haut_import: Basecolor Baked =", mel.get_material_instance_texture_parameter_value(mi, "Basecolor Baked").get_name(), (tex.blueprint_get_size_x(), tex.blueprint_get_size_y()))
+
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     n = 0
