@@ -15,18 +15,20 @@ FACE = "/Game/Ash/Characters/MetaHumans/Koepfe/Unpacked/MH_Ash_M_K1/Face/SKM_MH_
 BIND = "/Game/Ash/Characters/MetaHumans/Grooms/Bindings"
 ARCHETYP = "/MetaHumanCharacter/Optional/Grooms/GroomMesh/SKM_Groom_Head_Legacy02"
 GROOMS = "/MetaHumanCharacter/Optional/Grooms/GroomAssets"
-# Bauteil -> (Groom-Asset, Bindung); None = Groom des Bauteils behalten, Bindung hier bauen
+# Bauteil -> (Groom-Asset, Bindung). Grooms = die vom Creator an MH_Ash_M angepassten Kopien unter /Game/MetaHumans/MH_Ash_M/Grooms,
+# Bindung direkt an K1 ohne Quell-Kopf (wie Epics Bindungen: source_skeletal_mesh None). Plugin-Grooms über den Archetyp-Kopf
+# zu übertragen verschob Haar und Brauen (Befund S7even 25.10. spät).
+G = "/Game/MetaHumans/MH_Ash_M/Grooms"
 PLAN = {
-    "MH_Hair": (f"{GROOMS}/Hair/Hair_S_BrushCut/Hair_S_BrushCut", f"{BIND}/Hair_S_BrushCut_Kopf_K1"),
-    "MH_Beard": (f"{GROOMS}/Beards/Beard_S_Curly/Beard_S_Curly", f"{BIND}/Beard_S_Curly_Kopf_K1"),
-    "MH_Eyebrows": (f"{GROOMS}/Eyebrows/Eyebrows_M_FlatThick/Eyebrows_M_FlatThick", f"{BIND}/Eyebrows_M_FlatThick_Kopf_K1"),
-    "MH_Eyelashes": (None, f"{BIND}/Eyelashes_S_Sparse_Kopf_K1"),
-    "MH_Mustache": (None, f"{BIND}/Mustache_M_Curly_Kopf_K1"),
+    "MH_Hair": (f"{G}/GroomAsset_0", f"{BIND}/Hair_S_BrushCut_Kopf_K1"),
+    "MH_Beard": (f"{G}/Beard_S_Curly", f"{BIND}/Beard_S_Curly_Kopf_K1"),
+    "MH_Eyebrows": (f"{G}/Eyebrows_M_FlatThick", f"{BIND}/Eyebrows_M_FlatThick_Kopf_K1"),
+    "MH_Eyelashes": (f"{G}/Eyelashes_S_Sparse", f"{BIND}/Eyelashes_S_Sparse_Kopf_K1"),
+    "MH_Mustache": (f"{G}/Mustache_M_Curly", f"{BIND}/Mustache_M_Curly_Kopf_K1"),
 }
 face = unreal.load_asset(FACE)
 if face is None:
     raise RuntimeError(f"{TAG}: K1-Gesicht fehlt – erst figur_koepfe.py K1")
-quelle = unreal.load_asset(ARCHETYP)
 bp = unreal.load_asset(PLAYER)
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 lib = unreal.SubobjectDataBlueprintFunctionLibrary
@@ -45,8 +47,11 @@ for name, (groom_pfad, bind_pfad) in PLAN.items():
     groom = unreal.load_asset(groom_pfad) if groom_pfad else g.get_editor_property("groom_asset")
     if groom is None:
         print(f"{TAG} {name}: kein Groom – übersprungen"); continue
-    if not eal.does_asset_exist(bind_pfad):
-        b = unreal.GroomLibrary.create_new_groom_binding_asset_with_path(bind_pfad, groom, face, 100, quelle, 0)
+    b_alt = unreal.load_asset(bind_pfad) if eal.does_asset_exist(bind_pfad) else None
+    if b_alt is not None and (b_alt.get_editor_property("groom") is not groom or b_alt.get_editor_property("source_skeletal_mesh") is not None):
+        eal.delete_asset(bind_pfad); b_alt = None; print(f"{TAG} alte Bindung {bind_pfad.split('/')[-1]} entfernt (anderer Groom oder Quell-Kopf)")
+    if b_alt is None:
+        b = unreal.GroomLibrary.create_new_groom_binding_asset_with_path(bind_pfad, groom, face, 100, None, 0)
         if b is None:
             raise RuntimeError(f"{TAG}: Bindung {bind_pfad} nicht gebaut")
         eal.save_loaded_asset(b, only_if_is_dirty=False)
