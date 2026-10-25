@@ -545,6 +545,57 @@ elif PART == "koerper_tausch":
     ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
     print(TAG, "koerper_tausch fertig: Verts LOD0", ss.get_num_verts(neu_body, 0), "Sockel", neu_body.num_sockets(), "alt liegt unter", ALT_NEU if eal.does_asset_exist(ALT_NEU) else "-")
 
+elif PART == "bruche_import":
+    # Lumpen-Bruche (S7even 25.10.): SK_AshBruche.fbx aus Tools/blender/kleidung_bruche.py per Interchange mit MetaHuman-Skelett importieren,
+    # Lumpen-Stoff auf MI_AshUnderwear_Short (Abnutzung, Schmutz, zwei Töne), MH_Outfit in beiden Spieler-BPs auf das neue Modell.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    QUELLE = "G:/Game/Tools/blender/out/kleidung/SK_AshBruche.fbx"
+    skel = unreal.load_asset(BODY).get_editor_property("skeleton")
+    mgr = unreal.InterchangeManager.get_interchange_manager_scripted()
+    pipe = unreal.InterchangeGenericAssetsPipeline()
+    pipe.get_editor_property("common_skeletal_meshes_and_animations_properties").set_editor_property("skeleton", skel)
+    pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_tangents", True)
+    pipe.get_editor_property("mesh_pipeline").set_editor_property("build_nanite", False)
+    pipe.get_editor_property("mesh_pipeline").set_editor_property("create_physics_asset", False)
+    pipe.get_editor_property("material_pipeline").set_editor_property("import_materials", False)
+    pipe.get_editor_property("animation_pipeline").set_editor_property("import_animations", False)
+    params = unreal.ImportAssetParameters()
+    params.is_automated = True
+    params.replace_existing = True
+    params.override_pipelines = [unreal.SoftObjectPath(pipe.get_path_name())]
+    mgr.import_asset(ORDNER, unreal.InterchangeManager.create_source_data(QUELLE), params)
+    mesh = unreal.load_asset(f"{ORDNER}/SK_AshBruche")
+    if not mesh:
+        raise RuntimeError(f"{TAG}: SK_AshBruche nicht importiert")
+    mel = unreal.MaterialEditingLibrary
+    mi = unreal.load_asset(f"{ORDNER}/MI_AshUnderwear_Short")
+    # Lumpen-Stoff: zwei ungleiche Leinentöne, starke Abnutzung, Schmutz-Overlay, grobe Bindung
+    mel.set_material_instance_vector_parameter_value(mi, "diffuse_color_1", unreal.LinearColor(0.46, 0.36, 0.23, 1.0))
+    mel.set_material_instance_vector_parameter_value(mi, "diffuse_color_2", unreal.LinearColor(0.34, 0.27, 0.18, 1.0))
+    mel.set_material_instance_scalar_parameter_value(mi, "WearMaskStrength", 1.0)
+    mel.set_material_instance_scalar_parameter_value(mi, "MacroTexStrength", 0.35)
+    mel.set_material_instance_scalar_parameter_value(mi, "DetailTex_UVTtiling", 45.0)
+    mel.set_material_instance_scalar_parameter_value(mi, "detailColor_txOverlay", 0.7)
+    mel.set_material_instance_scalar_parameter_value(mi, "DetailTex_VariationStrength", 1.0)
+    mel.update_material_instance(mi)
+    eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    mesh.modify()
+    mesh.set_editor_property("materials", [unreal.SkeletalMaterial(material_interface=mi, material_slot_name=m.get_editor_property("material_slot_name")) for m in mesh.get_editor_property("materials")])
+    eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    for bp_pfad in (PLAYER, PLAYER + "_F"):
+        bp = eal.load_asset(bp_pfad)
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = lib.get_object(lib.get_data(h))
+            if o and isinstance(o, unreal.SkeletalMeshComponent) and o.get_name().replace("_GEN_VARIABLE", "") == "MH_Outfit":
+                o.set_editor_property("skeletal_mesh_asset", mesh)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    print(TAG, "bruche_import", "Verts", ss.get_num_verts(mesh, 0), "Skelett", mesh.get_editor_property("skeleton").get_name(), "Knochen", len(bones(mesh)),
+          "Material", [m.get_editor_property("material_interface").get_name() for m in mesh.get_editor_property("materials")], "MH_Outfit umgesetzt in beiden BPs")
+
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     n = 0

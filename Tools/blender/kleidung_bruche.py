@@ -16,7 +16,7 @@ from mathutils import Vector, noise
 
 args = sys.argv[sys.argv.index("--") + 1:]
 ein, aus = args[0], args[1]
-LAENGE = float(args[2]) / 100.0 if len(args) > 2 else 0.08     # m (FBX-Import skaliert auf Meter)
+LAENGE = float(args[2]) / 100.0 if len(args) > 2 else 0.08     # m; wird unten auf die Einheit der Datei (cm) umgerechnet
 STAERKE = float(args[3]) if len(args) > 3 else 1.0
 random.seed(25)
 
@@ -47,6 +47,9 @@ bm.verts.ensure_lookup_table()
 zs = [v.co.z for v in bm.verts]
 z_min, z_max = min(zs), max(zs)
 hoehe = z_max - z_min
+# UE-FBX kommt in Zentimetern (Hose ~31 hoch): Längen entsprechend skalieren
+einheit = 100.0 if hoehe > 3.0 else 1.0
+LAENGE = LAENGE * einheit
 mitte_x = sum(v.co.x for v in bm.verts) / len(bm.verts)
 # Saum = offene Kanten im unteren Drittel; Bund = offene Kanten im oberen Drittel
 saum = [v for v in bm.verts if v.is_boundary and v.co.z < z_min + hoehe * 0.35]
@@ -72,7 +75,7 @@ for v in bm.verts:
     if v.index in bund:
         continue
     d = noise.noise(Vector((v.co.x * 25.0, v.co.y * 25.0, v.co.z * 25.0)))
-    v.co += v.normal * (0.004 * d * STAERKE)
+    v.co += v.normal * (0.004 * einheit * d * STAERKE)
 # 4) Vertex-Farbe „Riss“: Saum rot, nach oben ausblendend
 farbe = bm.loops.layers.color.get("Riss") or bm.loops.layers.color.new("Riss")
 for f in bm.faces:
@@ -84,6 +87,8 @@ bm.free()
 hose.data.update()
 hose.name = "SK_AshBruche"
 hose.data.name = "SK_AshBruche"
+arm.name = "root"   # UE macht den Skelett-Objektnamen zum Wurzelknochen
+arm.data.name = "root"
 if hose.data.materials:
     hose.data.materials[0].name = "Bruche"
     while len(hose.data.materials) > 1:

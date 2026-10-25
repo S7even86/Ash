@@ -735,5 +735,285 @@
     }
    ]
   }
+ ],
+ "kleidung": [
+  {
+   "pack": "Rogue männlich (Modular Rogue – Metahuman, Fab 25.10.)",
+   "assets": [
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_meta_tal_nrw_rogue_01_a",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_meta_tal_nrw_rogue_01_b",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/cloth_sim/SK_ma_rogue_chest_01_cloth_sim",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_meta_tal_nrw_rogue_01_elbow",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_meta_tal_nrw_glove_01_c",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_pants_02",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_pants_03_a",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_meta_tal_nrw_shoes_01_a",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_meta_tal_nrw_shoes_01_b",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_meta_tal_nrw_shoes_01_c",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_meta_tal_nrw_shoes_01_d",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_tal_nrw_cloak_base",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_tal_nrw_cloak_hood_down",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_tal_nrw_cloak_hood_up",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_tal_nrw_cloak_quiver",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_tal_nrw_hood_01_a",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_tal_nrw_hood_assassin",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/ModularRogue/CharacterParts_Rogue/Meshes/UE5_Mannequin_meta/Male/SK_ma_tal_nrw_hood_mask",
+     "paket": "Modular Rogue, MetaHuman tal_nrw"
+    }
+   ],
+   "max": 80
+  },
+  {
+   "pack": "Cultist (Fab 25.10.)",
+   "assets": [
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Chest/SK_ma_meta_tal_nrw_cultist_dress_a_separate",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Chest/SK_ma_meta_tal_nrw_cultist_dress_b_separate",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Chest/SK_ma_meta_tal_nrw_cultist_dress_c_seperate",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Chest/SK_ma_meta_tal_nrw_cultist_dress_d_separate",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Chest/SK_ma_meta_tal_nrw_cultist_dress_e_separate",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Chest/SK_ma_meta_tal_nrw_cultist_dress_f_separate",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Chest/SK_ma_meta_tal_nrw_cultist_dress_knight_01",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Chest/SK_ma_meta_tal_nrw_cultist_dress_knight_02",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Hood/SK_ma_meta_tal_nrw_cultist_hood",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Hood/SK_ma_meta_tal_nrw_cultist_hood_crown",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Hood/SK_ma_meta_tal_nrw_cultist_hood_full_mask",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Hood/SK_ma_meta_tal_nrw_cultist_hood_trim",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Hood/SK_ma_meta_tal_nrw_scarf_mask",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Hood/SK_ma_meta_tal_nrw_scarf_single",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Hood/SK_ma_meta_tal_nrw_skullmask_01",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Pants_Shoes/SK_ma_meta_tal_nrw_caster_pants_01",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Pants_Shoes/SK_ma_meta_tal_nrw_caster_pants_02",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Pants_Shoes/SK_ma_meta_tal_nrw_slave_pants_short_01",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Pants_Shoes/SK_ma_meta_tal_nrw_cultist_shoe_01_a",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Pants_Shoes/SK_ma_meta_tal_nrw_cultist_shoe_01_b",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Pants_Shoes/SK_ma_meta_tal_nrw_cultist_shoe_01_c",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Gloves_bracers/SK_ma_meta_tal_nrw_cultist_bracers_a",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Gloves_bracers/SK_ma_meta_tal_nrw_cultist_bracer_b",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Gloves_bracers/SK_ma_meta_tal_nrw_cultist_bracer_c",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    },
+    {
+     "pfad": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Gloves_bracers/SK_ma_meta_tal_nrw_cultist_bracers_d",
+     "paket": "Cultist, MetaHuman tal_nrw"
+    }
+   ],
+   "max": 80
+  },
+  {
+   "pack": "ROG Hemden und leichte Brust (Armor and Cloth, Mannequin-Fassung)",
+   "assets": [
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Shirts/SkeletalMeshes/SK_Shirt0",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Shirts/SkeletalMeshes/SK_Shirt0_Black",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Shirts/SkeletalMeshes/SK_Shirt0_Green",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Shirts/SkeletalMeshes/SK_Shirt0_Rich_Red",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Shirts/SkeletalMeshes/SK_Shirt1",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Shirts/SkeletalMeshes/SK_Shirt1_Black",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Shirts/SkeletalMeshes/SK_Shirt1_Blue",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Shirts/SkeletalMeshes/SK_Shirt1_Red",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Light_T1",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Medium_T1",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Medium_T2",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Medium_T3",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Medium_T4",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Medium_T5_Green",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Medium_T5_Red",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Hunt_T2",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Hunt_T2_Dark",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Hunt_T3",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Hunt_T3_Dark",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Hunt_T4",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest0_Bsmth_T1",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    },
+    {
+     "pfad": "/Game/ROG_Modular_Armor/Armor_Cloth/Mannequin_version/Chests/SkeletalMeshes/SK_Chest1_Bsmth_T2",
+     "paket": "ROG Armor and Cloth, UE4-Mannequin"
+    }
+   ],
+   "max": 80
+  }
  ]
 }
