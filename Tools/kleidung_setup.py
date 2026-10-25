@@ -685,6 +685,43 @@ elif PART == "haut_import":
     eal.save_loaded_asset(mi, only_if_is_dirty=False)
     print(TAG, "haut_import: Basecolor Baked =", mel.get_material_instance_texture_parameter_value(mi, "Basecolor Baked").get_name(), (tex.blueprint_get_size_x(), tex.blueprint_get_size_y()))
 
+elif PART == "bruche_cultist":
+    # Standard-Unterhose = kurze Lumpenhose aus dem Cultist-Paket (S7even 25.10.: Boxershorts-Form der Epic-Hose gefiel nicht, „keine lange
+    # Hose“, Wahl Nr. 36 der Lager-Sichtung). Modell auf MetaHuman-Maß, UE5-Mannequin-Skelett, folgt dem Körper per Leader-Pose (wie ROG).
+    # Eigene Materialinstanz (Leinen-Tönung über die Färbe-Maske des Pakets), MH_Outfit in beiden Spieler-BPs; Maske Shorts kommt über
+    # apply_kleidung.py (BrucheMaske). Das Epic-Stück SK_AshBruche bleibt als Datei liegen (ungenutzt).
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    HOSE = "/Game/Vendor/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Pants_Shoes/SK_ma_meta_tal_nrw_slave_pants_short_01"
+    ELTERN = "/Game/Vendor/Cultist/CharacterParts_Cultist/Materials/MI_cultist_pants_01"
+    mel = unreal.MaterialEditingLibrary
+    mi_pfad = f"{ORDNER}/MI_AshBruche_Cultist"
+    if eal.does_asset_exist(mi_pfad):
+        mi = eal.load_asset(mi_pfad)
+    else:
+        mi = unreal.AssetToolsHelpers.get_asset_tools().create_asset("MI_AshBruche_Cultist", ORDNER, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mi.set_editor_property("parent", eal.load_asset(ELTERN))
+    # „R: Primary“ tönt den Hauptstoff multiplikativ (Paket: graugrün 0,46/0,50/0,44 auf grau-grüner Albedo ≈ 0,30/0,33/0,28).
+    # Ziel ungefärbtes Leinen ≈ 0,50/0,37/0,21 linear -> Tönung = Ziel / Albedo (über 1 erlaubt); Probe mit 0,85/0,66/0,42 blieb graugrün.
+    mel.set_material_instance_vector_parameter_value(mi, "R: Primary", unreal.LinearColor(1.7, 1.15, 0.75, 1.0))
+    mel.update_material_instance(mi)
+    eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    hose = eal.load_asset(HOSE)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    for bp_pfad in (PLAYER, PLAYER + "_F"):
+        bp = eal.load_asset(bp_pfad)
+        if not bp:
+            continue
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = lib.get_object(lib.get_data(h))
+            if o and isinstance(o, unreal.SkeletalMeshComponent) and o.get_name().replace("_GEN_VARIABLE", "") == "MH_Outfit":
+                o.set_editor_property("skeletal_mesh_asset", hose)
+                o.set_material(0, mi)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+        print(TAG, "bruche_cultist", bp_pfad.rsplit("/", 1)[1], "MH_Outfit ->", hose.get_name())
+    print(TAG, "bruche_cultist fertig:", mi.get_name(), "Eltern", mi.get_editor_property("parent").get_name())
+
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     n = 0

@@ -2513,10 +2513,11 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
   TorsoArms, Legs; White = nichts weg). Sie kommen aus Blender nach Knochen-Bereichen: `blender -b -P Tools/blender/kleidung_masken.py --
   <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
   (Multiplikation) zusammen, siehe Plan-Stand.
-- **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 25.10. `SK_AshBruche` (nur Hose, ein Materialplatz, aus `Tools/blender/kleidung_bruche.py`
-  + `kleidung_setup.py bruche_import`) mit `MI_AshUnderwear_Short` (Leinen). Farbe: `diffuse_color_1/2`; AO-Textur ist `T_AshBruche_AO`
-  (neutral, `kleidung_bruche_ao.py` + `bruche_ao`). Bei angelegter Hose schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; unter der
-  Bruche bleibt die Haut ganz (`BrucheMaske` = Weiß): jede Maske riss dort Löcher („man sieht durch den Charakter“).
+- **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 25.10. abends die kurze Cultist-Lumpenhose `SK_ma_meta_tal_nrw_slave_pants_short_01`
+  (`/Game/Vendor/Cultist/…`, MetaHuman-Maß, Mannequin-Skelett, Leader-Pose) mit `MI_AshBruche_Cultist` (Leinen-Tönung über „R: Primary“,
+  multiplikativ auf die Albedo, darum Werte über 1); Einbau `kleidung_setup.py bruche_cultist`. Bei angelegter Hose schaltet
+  `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose liegt die Maske `T_AshClothMask_Shorts` (Becken + Oberschenkel nur zwischen
+  Saum z 66 und Fransenansatz z 99) auf `AshMask_Legs`. Das Epic-Stück `SK_AshBruche` (Blender-Umbau, `bruche_import`) liegt ungenutzt daneben.
 - **Hautfarbe ohne gemalte Unterwäsche**: `MI_Body_Baked` → „Basecolor Baked“ = `T_AshBody_BC` (Kopie von `T_Body_BC`, Unterwäsche mit
   Hautfarbe übermalt: `kleidung_setup.py haut_export` → `python Tools/kleidung_haut_unterwaesche.py` → `kleidung_setup.py haut_import`).
   Das Epic-Original bleibt unangetastet. Die Bereichsmasken bleiben für richtige Kleidung und Rüstung.

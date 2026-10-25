@@ -33,9 +33,12 @@ BEREICHE = {
     "Pelvis": lambda b, z: b == "pelvis",   # Becken ganz (unter Hosen; unter der Bruche allein wirkte die Hose hohl, 25.10.)
     # Hautstreifen in Bundhöhe der Bruche (Bund z 97–103,5 in Ruhelage, ohne Arme/Hände): in der Spielhaltung schiebt sich die Haut mit der gemalten
     # Unterwäsche über den Bund; nur dieser Streifen weg, der Rest des Beckens bleibt (sonst schaut man von oben in eine leere Hose).
+    # Kurze Lumpenhose (Cultist slave_pants_short, Saum z 65, Fransen ab z 99): Becken + Oberschenkel nur zwischen Saum und Fransenansatz,
+    # sonst Löcher am Saum und in den Fransen (S7even 25.10.: „Haut clipt noch immer durch“, „keine lange Hose“).
+    "Shorts": lambda b, z: (b == "pelvis" or b.startswith("thigh")) and 66.0 <= z <= 99.0,
     "Waist": lambda b, z: 95.5 <= z <= 104.0 and not b.startswith(("hand", "wrist", "lowerarm", "upperarm", "index", "middle", "ring", "pinky", "thumb")),
 }
-FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6), "Pelvis": (0.9, 0.4, 0.9), "Waist": (0.2, 0.2, 0.2)}
+FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6), "Pelvis": (0.9, 0.4, 0.9), "Waist": (0.2, 0.2, 0.2), "Shorts": (0.9, 0.7, 0.2)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=ein)
@@ -80,7 +83,8 @@ for name, test in BEREICHE.items():
     n = 0
     for poly in me.polygons:
         vs = list(poly.vertices)
-        if not all(test(dom[v], me.vertices[v].co.z) for v in vs):
+        treffer = [test(dom[v], me.vertices[v].co.z) for v in vs]
+        if not (any(treffer) if name == "Shorts" else all(treffer)):   # Shorts: ein Punkt genügt, sonst Lücken im Schritt
             continue
         li = list(poly.loop_indices)
         # Körper-UV liegt in Kachel 1002 (x 1..2): Kachel abziehen, UE kachelt die 0..1-Textur ebenso (Wrap). Blender zählt Pixelzeilen von unten, also y nicht spiegeln.
