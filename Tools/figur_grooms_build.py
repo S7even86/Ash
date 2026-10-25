@@ -62,6 +62,8 @@ for r in grooms:
     try:
         if eal.does_asset_exist(tmp):
             eal.delete_asset(tmp)
+        if eal.does_directory_exist(f"{TMP}/Unpacked/{tmp_name}"):
+            eal.delete_directory(f"{TMP}/Unpacked/{tmp_name}")
         if not eal.duplicate_asset(f"{KOEPFE}/MH_Ash_M_{kopf}", tmp):
             raise RuntimeError("Kopie nicht angelegt")
         mh = unreal.load_asset(tmp)
@@ -96,10 +98,11 @@ for r in grooms:
         unpacked = f"{TMP}/Unpacked/{tmp_name}"
         eal.save_directory(unpacked, only_if_is_dirty=False, recursive=True)
         gefunden = [p.split(".")[0] for p in eal.list_assets(f"{unpacked}/Grooms", recursive=False, include_folder=False)]
-        groom_out = [p for p in gefunden if unreal.load_asset(p).get_class().get_name() == "GroomAsset"]
-        mats = [p for p in gefunden if p.split("/")[-1].startswith("MI_")]
+        # neben dem gewünschten Groom liegen dort immer die Wimpern (fest gewählt) -> nach Namen wählen
+        groom_out = [p for p in gefunden if p.split("/")[-1] == gname]
+        mats = [p for p in gefunden if p.split("/")[-1].startswith("MI_WI_" + gname)]
         if len(groom_out) != 1:
-            raise RuntimeError(f"erwartet 1 Groom in {unpacked}/Grooms, gefunden {groom_out}")
+            raise RuntimeError(f"erwartet Groom {gname} in {unpacked}/Grooms, gefunden {gefunden}")
         # Groom + Materialien in den Kopf-Ordner, mit sprechendem Namen
         ziel_groom = f"{GROOMS}/{kopf}/{gname}"
         if eal.does_asset_exist(ziel_groom):
