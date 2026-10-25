@@ -1,5 +1,6 @@
 """Play-Prüfung Charakter-Erstellung (Plan docs/superpowers/plans/2026-10-25-charakter-erstellung-teil1.md). Muster Tools/check_kleidung.py.
 Teile (jeder Teil ein eigener Play-Lauf):
+  standard       – Grundfigur kahl: MH_Face = SKM_MH_Ash_M_K1_FaceMesh, fünf Grooms mit Bindung *_Kopf_K1 auf dieses Gesicht, MH_Outfit = Bruche.
   teile          – SetzeFigurLokal mit Testwahl -> Kopf, Grooms, Bindung, Haut-/Haar-/Augen-Parameter an der Figur; Haar_Keins -> Groom leer.
   unbekannt      – unbekannte Zeilennamen -> Standard (K1, erstes Haar mit Asset), keine Fehlerzeile mit AshFigur im Protokoll.
   ich_sicht      – Ich-Sicht an, nach Anwenden Kopf und Grooms unsichtbar, Körper sichtbar.
@@ -74,7 +75,37 @@ def nicht_gebaut(was):
 
 
 # ---- Teile ---------------------------------------------------------------------------------------------------------
-if PART == "teile":
+K1_FACE = "SKM_MH_Ash_M_K1_FaceMesh"
+GROOM_BIND = {"MH_Hair": "Hair_S_BrushCut_Kopf_K1", "MH_Beard": "Beard_S_Curly_Kopf_K1", "MH_Eyebrows": "Eyebrows_M_FlatThick_Kopf_K1",
+              "MH_Eyelashes": "Eyelashes_S_Sparse_Kopf_K1", "MH_Mustache": "Mustache_M_Curly_Kopf_K1"}
+
+
+def standard():
+    """Grundfigur kahl gebacken (25.10. abends): Gesicht = K1 ohne gebackene Frisur, alle Grooms an das K1-Gesicht gebunden, Bruche an."""
+    p = pawn()
+    face = teil("MH_Face", p)
+    m = face.get_editor_property("skeletal_mesh_asset") if face else None
+    if not m or m.get_name() != K1_FACE:
+        err(f"MH_Face trägt {m.get_name() if m else None}, erwartet {K1_FACE}")
+    for name, bind in GROOM_BIND.items():
+        g = teil(name, p)
+        b = g.get_editor_property("binding_asset") if g else None
+        ga = g.get_editor_property("groom_asset") if g else None
+        if not g or not ga:
+            err(f"{name}: kein Groom")
+        elif not b or b.get_name() != bind:
+            err(f"{name}: Bindung {b.get_name() if b else None}, erwartet {bind}")
+        elif b.get_editor_property("target_skeletal_mesh") is not m:
+            err(f"{name}: Bindung zielt nicht auf {K1_FACE}")
+    outfit = teil("MH_Outfit", p)
+    om = outfit.get_editor_property("skeletal_mesh_asset") if outfit else None
+    if not om or "Bruche" not in om.get_name():
+        err(f"MH_Outfit trägt {om.get_name() if om else None}, erwartet Bruche")
+
+
+if PART == "standard":
+    STEPS = [(8.0, standard), (8.5, None)]
+elif PART == "teile":
     STEPS = [(6.0, nicht_gebaut("teile")), (6.5, None)]
 elif PART == "unbekannt":
     STEPS = [(6.0, nicht_gebaut("unbekannt")), (6.5, None)]
