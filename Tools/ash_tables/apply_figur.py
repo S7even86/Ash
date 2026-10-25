@@ -15,7 +15,7 @@ FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen",
 # Material-Parameter (Aufgabe 3 Schritt 1 prüft die Namen am Haar-Material):
 HAAR_PARAM = {"p1": "Melanin", "p2": "Redness"}
 AUGEN_PARAM = {"p1": "Iris Primary Color Hue", "p2": "Iris Primary Color Value"}
-HAUT_PARAM = "AshSkinTint"
+HAUT_PARAM = "Basecolor Global Multiply Post-Bake"
 # Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_figur.py [--dry] [--check]"
 #   --dry:   zeigt je Zeile, was eingespielt würde, ändert nichts (geht auch ohne Bauteil).
 #   --check: prüft nur (Dateien vorhanden, Listen im Bauteil = CSV) -> ASH-FIGUR PASSED/FAILED.
@@ -96,6 +96,7 @@ soll = {
     "BindGroom": [b["groom"] for b in bind],
     "BindAsset": [b["binding"] for b in bind],
     "BindGroomAsset": [grooms_kopf.get((b["kopf"], b["groom"]), "") for b in bind],
+    "BindSchluessel": [f"{b['kopf']}+{b['groom']}" for b in bind],
 }
 farbwerte = [hex_farbe(r["hex"]) for r in farben]
 
@@ -140,7 +141,7 @@ if check:
 if fehlt:
     raise RuntimeError(f"{TAG}: Dateien fehlen: {fehlt}")
 bp.modify()
-for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom"):
+for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom", "BindSchluessel"):
     cdo.set_editor_property(k, [unreal.Name(x) for x in soll[k]])
 for k in ("TeileName", "FarbenName"):
     cdo.set_editor_property(k, list(soll[k]))

@@ -24,6 +24,7 @@ PART = sys.argv[1] if len(sys.argv) > 1 else "teile"
 FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"]
 TEILE = list(csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_teile.csv", encoding="utf-8")))
 FARBEN = list(csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_farben.csv", encoding="utf-8")))
+GROOMS_KOPF = {(g["kopf"], g["groom"]): g["asset"] for g in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_grooms.csv", encoding="utf-8"))} if os.path.exists("G:/Game/Tools/ash_tables/ash_figur_grooms.csv") else {}
 SAVE = "G:/Game/Ash/Saved/SaveGames/AshFigur.sav"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
@@ -130,7 +131,7 @@ elif PART == "teile":
             err(f"Kopf: {m.get_name() if m else None}, erwartet {K1_FACE}")
         for comp, zeile_name in (("MH_Hair", "Haar_BuzzCut"), ("MH_Beard", "Bart_Kurz"), ("MH_Eyebrows", "Brauen_Dense")):
             g = teil(comp, p); ga = g.get_editor_property("groom_asset") if g else None; b = g.get_editor_property("binding_asset") if g else None
-            z = zeile(zeile_name); erwartet = name_of(z["asset"]) if z else None
+            z = zeile(zeile_name); erwartet = name_of(GROOMS_KOPF.get(("Kopf_K1", zeile_name), z["asset"] if z else ""))   # angepasste Kopie je Kopf, sonst Plugin-Groom
             if not ga or ga.get_name() != erwartet:
                 err(f"{comp}: Groom {ga.get_name() if ga else None}, erwartet {erwartet}")
             if not b or b.get_editor_property("target_skeletal_mesh") is not m or b.get_editor_property("groom") is not ga:
@@ -138,9 +139,9 @@ elif PART == "teile":
         # Haut: Körper-MID AshSkinTint ≠ weiß; Haar: Melanin der Haarfarbe Rot (0,45); Augen: Hue Blau (0,60)
         body = p.get_editor_property("mesh"); bm = body.get_material(0)
         try:
-            tint = bm.get_vector_parameter_value("AshSkinTint")
+            tint = bm.get_vector_parameter_value("Basecolor Global Multiply Post-Bake")
             if abs(tint.r - 1.0) < 0.01 and abs(tint.g - 1.0) < 0.01 and abs(tint.b - 1.0) < 0.01:
-                err("Körper: AshSkinTint noch weiß (Hautton nicht angewendet)")
+                err("Körper: Hautton-Multiplikator noch weiß (Hautton nicht angewendet)")
         except Exception as e:
             err(f"Körper: AshSkinTint nicht lesbar ({e})")
         hair = teil("MH_Hair", p)
