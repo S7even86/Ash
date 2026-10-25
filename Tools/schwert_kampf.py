@@ -4,8 +4,11 @@ Treffer-Marken und AC_AshKampf-Werte der Schwert-Rollen 19..25 (W1..W4 leicht, W
 Teil 3 (Plan docs/superpowers/plans/2026-10-23-schwert-bcd.md, S7even 23.10. abends): Schläge, Stehen und Kampfbewegung aus BCD
 CoolSword V3 (Ash/Content/Vendor/BCD_Anims, UE4-Mannequin, Umrechner der Faust-Clips); Block, Parade, Ziehen bleiben 9CG.
 Rollen 19..27: W1..W4 leicht, WH schwer, WLauf, WKonter, WH2, WH3 (schwere Kombo).
+Teil 4 (Plan docs/superpowers/plans/2026-10-25-schwert-ps-bewegung.md, S7even 25.10.: „genau so soll sich mein char in ash steuern“):
+Hiebe, Stehen und Kampfbewegung aus Combat Master Powerful Sword (Ash/Content/Vendor/CombatMasterAnimBundle), Rolle 28 = WH4 (C4).
 Aufruf: ue_remote.py "G:/Game/Tools/schwert_kampf.py <teil>" --project Ash   (kein Play)
-Teile: umrechnen | zeilen | marken | werte | griffkurve | aufrichten | becken_zurueck | pruefen"""
+Teile: umrechnen | zeilen | marken | werte | griffkurve | aufrichten | becken_zurueck | pruefen
+Teil 4 (PS) Reihenfolge: umrechnen, zeilen, marken, zeilen, schwung, werte, griffps, griffkurve, bewegung, pruefen"""
 import csv
 import io
 import os
@@ -28,6 +31,8 @@ BCD = "/Game/Vendor/BCD_Anims"
 BCD_Q = f"{BCD}/Animations/CoolSwordV3Anims/RootMotion"   # Root-Motion-Fassungen (Schritt nach vorn messbar, SCHRITT_MAX staucht)
 BCD_MESH = f"{BCD}/Demo/Characters/Mannequin_UE4/Meshes/SK_Mannequin_CS3"
 BCD_RTG = "/Game/Ash/Characters/Animations/Kampf/RTG_AshAuto_Fight_To_MH"   # UE4-Mannequin -> MetaHuman (Faust-Clips)
+PS_Q = "/Game/Vendor/CombatMasterAnimBundle/Animations/PowerfulSwordAnims/RM"   # Powerful Sword, alle Clips mit Wurzelweg
+PS_MESH = "/Game/Vendor/CombatMasterAnimBundle/Demo/Characters/Mannequin_UE4/Meshes/SK_Mannequin_PowerfulSword"
 ZIEL = "/Game/Ash/Characters/Animations/Kampf/Schwert"
 DT_PLAYER = "/Game/Ash/Characters/Animations/DT_AshAnimations_Player"
 KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
@@ -39,22 +44,25 @@ KAMPF = "/Game/Ash/Systems/Combat/AC_AshKampf"
 # den bodennahen Teilschritten C01, C02, A02, C03 (je < 80 cm), schwere Kombo B01-B03 (Überkopf), Lauf D01, Konter A03, Stehen Idle.
 # S7even 24.10. (bewegte Clips, Urteile auf der Seite; Vorschlag Claude angenommen): Linksklick A01 -> A02 -> E02 -> E03 (alle „Gefällt mir“;
 # C01/C02/C03 nur „Geht so“), Konter D02 statt A03; schwere Kombo, Lauf, Stehen und Bewegung bleiben.
-A = {"W1": "Anim_CS3_Combo_A01_RM", "W2": "Anim_CS3_Combo_A02_RM", "W3": "Anim_CS3_Combo_E02_RM", "W4": "Anim_CS3_Combo_E03_RM",
-     "WH": "Anim_CS3_Combo_B01_RM", "WLauf": "Anim_CS3_Combo_D01_RM", "WKonter": "Anim_CS3_Combo_D02_RM",
-     "WH2": "Anim_CS3_Combo_B02_RM", "WH3": "Anim_CS3_Combo_B03_RM", "Stehen": "Anim_CS3_Idle_RM",
+# S7even 25.10. (Lager-Figur BP_PS_Player, Teil 4): Linksklick PS_Combo_A1–A4, Rechtsklick C1–C4 („C4 als vierten Hieb“), Stehen PS_Idle;
+# Lauf-Angriff und Konter bleiben BCD. BCD vorher: leicht A01/A02/E02/E03, schwer B01–B03, Stehen Anim_CS3_Idle_RM.
+A = {"W1": "Anim_PS_Combo_A1_RM", "W2": "Anim_PS_Combo_A2_RM", "W3": "Anim_PS_Combo_A3_RM", "W4": "Anim_PS_Combo_A4_RM",
+     "WH": "Anim_PS_Combo_C1_RM", "WLauf": "Anim_CS3_Combo_D01_RM", "WKonter": "Anim_CS3_Combo_D02_RM",
+     "WH2": "Anim_PS_Combo_C2_RM", "WH3": "Anim_PS_Combo_C3_RM", "WH4": "Anim_PS_Combo_C4_RM", "Stehen": "Anim_PS_Idle_RM",
      "Sprint": "Run_Fast_Combat_Loop_RM",   # S7even 24.10. (Seite Schwert Joggen): Sprinten = 9CG schnelles Kampf-Laufen (BCD hat nur ein Rennen)
      "Block": "Block_Loop", "Haltung": "Idle_Combat", "HaltungNormal": "Idle", "BlockTreffer": "Block_Hit", "BlockBruch": "Block_Hit_Break", "Parade": "Parry_R",
      "ExecVorn": "Execution_01", "ExecHinten": "Execution_02", "Schleich": "Execution_03",
      "ZiehenStand": "Sword1h_Equip", "WegStand": "Sword1h_Holster",   # 24.10.: Kubold statt 9CG (S7even; Kubold hält das Schwert wie BCD) "ZiehenGehen": "Walk_to_Walk_Combat",
      "WegGehen": "Walk_Combat_to_Walk", "ZiehenLaufen": "Run_to_Run_Combat", "WegLaufen": "Run_Combat_to_Run"}
-SCHLAEGE = ["W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter", "WH2", "WH3"]   # Rollen 19..27 in AC_AshKampf (Reihenfolge = Index)
+SCHLAEGE = ["W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter", "WH2", "WH3", "WH4"]   # Rollen 19..28 in AC_AshKampf (Reihenfolge = Index)
 ERSTE_ROLLE = 19
 SCHLEIFEN = ["Block", "Haltung", "Stehen", "Sprint"]   # Root Lock (Oberkörper-Schleifen im ABP)
 OBEN = ["W1", "W2", "W3", "W4", "WKonter"]   # im Laufen nur Oberkörper (wie Faust)
 EXEC = {"ExecVorn": "Attack_Sword_ExecVorn", "ExecHinten": "Attack_Sword_ExecHinten", "Schleich": "Attack_Sword_Schleich"}   # ESRPG-Zeilen (AshLaufAngriff)
 # Stellknöpfe (Anleitung §43): Tempo, Wurzelweg je Schlag höchstens (S7even 22.10.: höchstens 1,5 m), Fenster, Faktor, Ausdauer
 SCHLAG_RATE = float(os.environ.get("ASH_SCHWERT_RATE", "1.0"))
-SCHRITT_MAX = {"W": 100.0, "WH": 120.0, "WLauf": 330.0, "WKonter": 100.0}
+# S7even 25.10.: Schritt der PS-Hiebe „ganz lassen wie im Lager“ -> leicht/schwer ohne Grenze (vorher 100/120; nur stauchen, nie strecken)
+SCHRITT_MAX = {"W": float("inf"), "WH": float("inf"), "WLauf": 330.0, "WKonter": 100.0}
 FAKTOR = {"W": 1.0, "WH": 2.0, "WLauf": 1.3, "WKonter": 1.5}
 AUSDAUER = {"W": 8.0, "WH": 15.0, "WLauf": 10.0, "WKonter": 0.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60
@@ -82,13 +90,18 @@ def ist_bcd(rolle):
     return A[rolle].startswith("Anim_CS3_")
 
 
+def ist_ps(rolle):
+    return A[rolle].startswith("Anim_PS_")
+
+
 def quelle(rolle):
     if ist_kubold(rolle):
         return f"{KUBOLD_Q}/{A[rolle]}"
-    if ist_bcd(rolle):   # BCD legt Attack/Idle/Locomotion in Unterordner
-        hits = [p.split(".")[0] for p in eal.list_assets(BCD_Q, recursive=True, include_folder=False) if p.split(".")[0].endswith("/" + A[rolle])]
+    if ist_bcd(rolle) or ist_ps(rolle):   # BCD/PS legen Attack/Idle/Locomotion in Unterordner
+        q = PS_Q if ist_ps(rolle) else BCD_Q
+        hits = [p.split(".")[0] for p in eal.list_assets(q, recursive=True, include_folder=False) if p.split(".")[0].endswith("/" + A[rolle])]
         if not hits:
-            fail(f"{rolle}: {A[rolle]} nicht in {BCD_Q}")
+            fail(f"{rolle}: {A[rolle]} nicht in {q}")
         return hits[0]
     hits = [p for p in eal.list_assets(Q, recursive=True, include_folder=False) if p.split(".")[0].endswith("/" + A[rolle] + "_Seq")]
     if not hits:
@@ -98,7 +111,7 @@ def quelle(rolle):
 
 def mh(rolle):
     n = A[rolle]
-    return f"{ZIEL}/A_Ash_Sword_{n[:-3] if (n.endswith('_RM') and ist_bcd(rolle)) else n}"   # 9CG-Namen behalten ihr _RM (Umrechnen ersetzt nur _Seq)
+    return f"{ZIEL}/A_Ash_Sword_{n[:-3] if (n.endswith('_RM') and (ist_bcd(rolle) or ist_ps(rolle))) else n}"   # 9CG-Namen behalten ihr _RM (Umrechnen ersetzt nur _Seq)
 
 
 def oben(rolle):
@@ -139,7 +152,7 @@ if PART == "umrechnen":
         src, tgt, rtg = unreal.load_asset(MANNY), unreal.load_asset(MH_MESH), unreal.load_asset(RTG)
         if not (src and tgt and rtg):
             fail(f"Modell/Umrechner fehlt: {src}, {tgt}, {rtg}")
-        data = [eal.find_asset_data(quelle(r)) for r in neu if not (ist_bcd(r) or ist_kubold(r))]
+        data = [eal.find_asset_data(quelle(r)) for r in neu if not (ist_bcd(r) or ist_kubold(r) or ist_ps(r))]
         res = list(unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, src, tgt, rtg, "_Seq", "", "A_Ash_Sword_", "", ZIEL, False, False, False)) if data else []
         data = [eal.find_asset_data(quelle(r)) for r in neu if ist_kubold(r)]
         if data:   # Kubold: eigenes UE4-Mannequin, Umrechner wie BCD, Name unverändert
@@ -148,6 +161,10 @@ if PART == "umrechnen":
         data = [eal.find_asset_data(quelle(r)) for r in neu if ist_bcd(r)]
         if data:   # BCD: eigenes Quell-Modell und Umrechner, Name ohne _RM
             res += list(unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(BCD_MESH), tgt, unreal.load_asset(BCD_RTG),
+                                                                                "_RM", "", "A_Ash_Sword_", "", ZIEL, False, False, False))
+        data = [eal.find_asset_data(quelle(r)) for r in neu if ist_ps(r)]
+        if data:   # Powerful Sword: eigenes UE4-Mannequin, Umrechner wie BCD, Name ohne _RM
+            res += list(unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(PS_MESH), tgt, unreal.load_asset(BCD_RTG),
                                                                                 "_RM", "", "A_Ash_Sword_", "", ZIEL, False, False, False))
         unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(x.package_name)) for x in res], True)
         unreal.SystemLibrary.collect_garbage()
@@ -169,6 +186,9 @@ if PART == "zeilen":
     bk = "G:/Game/Tools/ash_tables/backup/DT_AshAnimations_Player_vor_schwert.csv"
     if not os.path.exists(bk):
         open(bk, "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
+    bk_ps = "G:/Game/Tools/ash_tables/backup/DT_AshAnimations_Player_vor_ps.csv"   # Teil 4: Stand mit den BCD-Hieben (25.10.)
+    if not os.path.exists(bk_ps):
+        open(bk_ps, "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
     namen = [r[0] for r in rows]
     for r in OBEN:
         if not eal.does_asset_exist(oben(r)):
@@ -381,7 +401,7 @@ if PART == "ziehen":
     hb.modify()
     print(TAG, "ziehen", eal.save_loaded_asset(hb, only_if_is_dirty=False), "Index 12/13", [(s.get_name(), round(L, 2), g) for s, L, g in zip(neu_s, laengen[12:], griffe[12:])])
 
-if PART in ("griff9cg", "griffbcd"):
+if PART in ("griff9cg", "griffbcd", "griffps"):
     # Überarbeitung 23.10. (S7even: „passt alles noch nicht“; Bildserie schwert_serie_bew): das 9CG-Skelett trägt das Schwert am eigenen
     # Knochen weapon_r1 – in allen Kampf-Clips fest an der Hand, in der normalen Haltung quer an der linken Hüfte (Griff vorn am Bauch).
     # Der MetaHuman hat den Knochen nicht -> Griff-Sockel AshGrip_Sword_<K> und Hüft-Sockel AshHalter_L_<Name> übernehmen genau diese Lagen.
@@ -436,16 +456,19 @@ if PART in ("griff9cg", "griffbcd"):
     kampf = waffe_zu(unreal.load_asset(quelle("Haltung")), unreal.load_asset(mh("Haltung")), "hand_r")
     scheide = waffe_zu(unreal.load_asset(quelle("HaltungNormal")), unreal.load_asset(mh("HaltungNormal")), "pelvis")
     R = MM.make_rot_from_xz(unreal.Vector(1, 0, 0), unreal.Vector(0, -1, 0))   # unser +X -> 9CG +X (Parierstange), unser +Z -> 9CG -Y (Klinge +Y)
-    if PART == "griffbcd":
+    if PART in ("griffbcd", "griffps"):
         # Teil 3 (23.10. abends): Hand-Sockel aus dem BCD-Sockel S_SwordV3_R (Lage des BCD-Schwerts in der Hand, BCD-Stehen). Das BCD-Schwert
         # steht wie unsere Modelle längs -Z -> Umrechnung nur über die Höhe der Parierstange (und 90° Gier, falls sie quer liegt).
         # Hüft-Sockel bleiben (Ziehen/Wegstecken weiter 9CG). Vorige Lagen: Tools/ash_tables/backup/schwert_sockel_vor_bcd.json
+        # Teil 4 (griffps, 25.10.): dasselbe mit dem Powerful-Sword-Sockel S_SwordR (PS hält die Klinge 23° anders als BCD; die PS-Hiebe sind
+        # für diesen Griff gemacht). Das PS-Schwert steht längs +Z -> zusätzlich 180° Rollen. Vorige Lagen: backup/schwert_sockel_vor_ps.json
         src, mhs = unreal.load_asset(quelle("Stehen")), unreal.load_asset(mh("Stehen"))
-        bso = unreal.load_asset(BCD_MESH).find_socket("S_SwordV3_R")
+        bso = unreal.load_asset(PS_MESH if PART == "griffps" else BCD_MESH).find_socket("S_SwordR" if PART == "griffps" else "S_SwordV3_R")
         w = MM.compose_transforms(bso.get_socket_local_transform(), cs(src, str(bso.get_editor_property("bone_name")), 0.0))
         bm, bh = cs(src, "hand_r", 0.0), cs(mhs, "hand_r", 0.0)
         kampf = MM.make_relative_transform(unreal.Transform(bh.translation + (w.translation - bm.translation), w.rotation.rotator(), unreal.Vector(1, 1, 1)), bh)
-        gb, achse_b = parierstange(unreal.load_asset(f"{BCD}/Weapons/SM_CS3_LongSword"), True)
+        gb, achse_b = parierstange(unreal.load_asset("/Game/Vendor/CombatMasterAnimBundle/Weapon/Sword/SM_PowerfulSword" if PART == "griffps"
+                                                     else f"{BCD}/Weapons/SM_CS3_LongSword"), True)
     alt, neu = {}, []
     for k, (bp_pfad, name) in SCHW.items():
         m = ash_mesh(unreal.load_asset(bp_pfad))
@@ -453,10 +476,11 @@ if PART in ("griff9cg", "griffbcd"):
         g = parierstange(m.get_editor_property("static_mesh")) * s
         M = unreal.Transform(unreal.Vector(0, g, 0), R, unreal.Vector(1, 1, 1))   # Parierstange (0,0,g) -> 9CG (0,0,0)
         paare = ((f"AshGrip_Sword_{k}", kampf, "hand_r"), (f"AshHalter_L_{name}", scheide, "pelvis"))
-        if PART == "griffbcd":
+        if PART in ("griffbcd", "griffps"):
             go, achse_o = parierstange(m.get_editor_property("static_mesh"), True)
-            Rb = unreal.Rotator(roll=0, pitch=0, yaw=0.0 if achse_o == achse_b else 90.0)
-            M = unreal.Transform(unreal.Vector(0, 0, gb - go * s), Rb, unreal.Vector(1, 1, 1))   # unsere Parierstange -> BCD-Parierstange
+            flip = PART == "griffps"   # PS-Klinge +Z: unsere -Z-Klinge um X umklappen, Parierstange z -> -z
+            Rb = unreal.Rotator(roll=180.0 if flip else 0.0, pitch=0, yaw=0.0 if achse_o == achse_b else 90.0)
+            M = unreal.Transform(unreal.Vector(0, 0, gb + go * s if flip else gb - go * s), Rb, unreal.Vector(1, 1, 1))   # unsere -> Vorlagen-Parierstange
             paare = paare[:1]
         for sn, ziel, knochen in paare:
             so = skm.find_socket(sn)
@@ -469,7 +493,7 @@ if PART in ("griff9cg", "griffbcd"):
             lage = MM.compose_transforms(M, ziel)
             so.set_socket_local_transform(unreal.Transform(lage.translation, lage.rotation.rotator(), unreal.Vector(1, 1, 1)))
             neu.append((sn, knochen, [round(v) for v in (lage.translation.x, lage.translation.y, lage.translation.z)]))
-    bk = "G:/Game/Tools/ash_tables/backup/" + ("schwert_sockel_vor_bcd.json" if PART == "griffbcd" else "schwert_sockel_vor_9cg.json")
+    bk = "G:/Game/Tools/ash_tables/backup/" + {"griffbcd": "schwert_sockel_vor_bcd.json", "griffps": "schwert_sockel_vor_ps.json"}.get(PART, "schwert_sockel_vor_9cg.json")
     if not os.path.exists(bk):
         json.dump(alt, open(bk, "w", encoding="utf-8"), indent=1)
     skm.modify()
@@ -480,14 +504,21 @@ if PART in ("griff9cg", "griffbcd"):
 # kampf_setup.py bewegung_bs (Richtung -180..180, Tempo 0..800; Stand = Idle_Combat; Sprint vorwärts = Run_Fast_Combat).
 # Teil 3 (23.10. abends): BCD CoolSword V3 Walk/Run je Richtung statt 9CG; Sprint vorwärts = Run_F schneller abgespielt (BCD hat keinen Sprint).
 BEW_RICHTUNG = {"F": 0.0, "FL": -45.0, "FR": 45.0, "L": -90.0, "R": 90.0, "BL": -135.0, "BR": 135.0, "B": 180.0}
-BEW_GANG = {"Anim_CS3_Walk_": 206.0, "Anim_CS3_Run_": 515.0}   # Spiel-Tempo wie BS_Ash_Fist_Combat (Gehen-Taste / Joggen)
-BEW_SPRINT = ("Sprint", 721.0)   # Rolle (A) + SprintSpeed (Anleitung §45); 24.10.: 9CG Run_Fast_Combat statt BCD-Rennen
+# Teil 4 (25.10.): Powerful Sword Gehen 150 / Joggen 350 in 8 Richtungen, Sprint 9CG bei 750 – Werte der Lager-Figur (Plan 2026-10-25),
+# Rate je Clip = Linie / Wurzel-Tempo; das Tempo mit Schwert setzt BP_AshPlayerCharacter.AshSchwertSteuer (add_kampf.mjs schwert_steuer).
+# BCD vorher: {"Anim_CS3_Walk_": 206.0, "Anim_CS3_Run_": 515.0}, Sprint 721, Quelle BCD_Q.
+BEW_GANG = {"Anim_PS_Hit_Walk_": 150.0, "Anim_PS_Hit_Run_": 350.0}
+BEW_SPRINT = ("Sprint", 750.0)
+BEW_Q, BEW_MESH = PS_Q, PS_MESH
+BEW_GLAETTEN = (0.1, 0.12)   # Glättung Richtung / Tempo in s (Average), Richtung mit Wrap Input – wie BS_PS_Bewegung im Lager
+# Paket-Fehler (25.10.): PS Walk_FR läuft schon in der Quelle geradeaus (Wurzel 0°, 119 cm/s) -> weglassen, der Raum mischt F mit R
+BEW_OHNE = {"Anim_PS_Hit_Walk_FR_RM"}
 BS_SCHWERT = f"{ZIEL}/BS_Ash_Sword_Combat"
 
 
 def bew_quellen():
-    namen = [f"{g}{d}_RM" for g in BEW_GANG for d in BEW_RICHTUNG]
-    alle = {p.split(".")[0].split("/")[-1]: p.split(".")[0] for p in eal.list_assets(BCD_Q, recursive=True, include_folder=False)}
+    namen = [f"{g}{d}_RM" for g in BEW_GANG for d in BEW_RICHTUNG if f"{g}{d}_RM" not in BEW_OHNE]
+    alle = {p.split(".")[0].split("/")[-1]: p.split(".")[0] for p in eal.list_assets(BEW_Q, recursive=True, include_folder=False)}
     fehlt = [n for n in namen if n not in alle]
     if fehlt:
         fail(f"bewegung: fehlt im Paket {fehlt}")
@@ -500,7 +531,7 @@ if PART == "bewegung":
     ziel = lambda n: f"{ZIEL}/A_Ash_Sword_{n[:-3]}"   # ohne _RM
     neu = [n for n in qs if not eal.does_asset_exist(ziel(n))]
     if neu:
-        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget([eal.find_asset_data(qs[n]) for n in neu], unreal.load_asset(BCD_MESH),
+        res = unreal.IKRetargetBatchOperation.duplicate_and_retarget([eal.find_asset_data(qs[n]) for n in neu], unreal.load_asset(BEW_MESH),
               unreal.load_asset(MH_MESH), unreal.load_asset(BCD_RTG), "_RM", "", "A_Ash_Sword_", "", ZIEL, False, False, False)
         unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(x.package_name)) for x in res], True)
         unreal.SystemLibrary.collect_garbage()
@@ -549,7 +580,13 @@ if PART == "bewegung":
         ps[i].set_editor_property("min", lo)
         ps[i].set_editor_property("max", hi)
         ps[i].set_editor_property("grid_num", gn)
+    ps[0].set_editor_property("wrap_input", True)   # Richtung: Glättung über ±180 hinweg ohne Umweg über vorn (Lager-Figur)
     bs.set_editor_property("blend_parameters", ps)
+    ip = list(bs.get_editor_property("interpolation_param"))
+    for i, zeit in enumerate(BEW_GLAETTEN):
+        ip[i].set_editor_property("interpolation_time", zeit)
+        ip[i].set_editor_property("interpolation_type", unreal.FilterInterpolationType.BSIT_AVERAGE)
+    bs.set_editor_property("interpolation_param", ip)
     bs.set_editor_property("sample_data", smp)
     bs.modify()
     unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])   # Raster-Tabelle rechnet nur der Blend-Space-Editor (Falle 12.10.)

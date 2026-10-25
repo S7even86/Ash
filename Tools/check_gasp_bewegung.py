@@ -1264,7 +1264,8 @@ def k_bt():
 K_ROLLEN = ["None", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter",   # AC_AshKampf.Schlag 0..10
             "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3",   # 11..18 Bogen
             "W1", "W2", "W3", "W4", "WH", "WLauf", "WKonter",   # 19..25 Schwert (Schwert Teil 2, 23.10.)
-            "WH2", "WH3"]   # 26..27 schwere Schwert-Kombo (Teil 3, 23.10. abends)
+            "WH2", "WH3",   # 26..27 schwere Schwert-Kombo (Teil 3, 23.10. abends)
+            "WH4"]   # 28 vierter schwerer Hieb PS_Combo_C4 (Teil 4, 25.10.)
 
 
 def k_schlag():
@@ -1554,7 +1555,8 @@ if PART == "schwert_laden_bew":
              (11.5, k_ruf("SchwerLos")),
              (13.5, k_ruf("Schwer")), (13.52, k_ruf("SchwerLos")), (13.6, k_schlag_soll("Kombo 1", "WH")),
              (14.0, k_ruf("Schwer")), (14.02, k_ruf("SchwerLos")), (14.7, k_schlag_soll("Kombo 2", "WH2")),
-             (15.0, k_ruf("Schwer")), (15.02, k_ruf("SchwerLos")), (16.0, k_schlag_soll("Kombo 3", "WH3")), (16.2, None)]
+             (15.0, k_ruf("Schwer")), (15.02, k_ruf("SchwerLos")),
+             (15.4, k_schlag_soll("Kombo 3", "WH3")), (16.2, None)]   # 25.10.: PS C3 dauert 0,72 s (BCD B03 länger) -> früher prüfen
     STEPS.sort(key=lambda x: x[0])
 if PART == "schwert_rechts_bew":   # Schwert Teil 2 (23.10.): Rechtsklick mit Schwert = schwerer Schlag WH (Faktor 2), Loslassen blockt nicht
     STEPS = [(6.0, setup), (6.5, equip("Weapon_Sword")), (8.0, k_rechts_schwert(False)), (8.1, k_schlag_soll("Schwert Rechtsklick", "WH", 2.0)),
@@ -1614,7 +1616,7 @@ if PART == "animtest_bew":   # Kubold (Satz 4) -> Hieb aus dem Kubold-Satz, 9CG 
              (9.4, k_ruf("Leicht")), (9.45, k_schlag_soll("Kubold Hieb 1", "W1")), (9.6, at_montage("A_AT_Attack_Place_fast_Rdown_1")),
              (11.5, at_wechsel(2)), (11.7, at_soll("9CG", "BS_AnimTest_9CG", "A_AT_Block_Loop_Seq", "A_AT_Idle_To_Idle_Combat_Seq")), (11.8, at_griff(True)),
              (11.9, lambda: print(f"{TAG} Diagnose Griff: Schlag {k_bt().get_editor_property('Schlag')}, Blockt {k_bt().get_editor_property('Blockt')}, Sprint {pawn().get_editor_property('IsSprinting')}")),
-             (12.5, at_wechsel(-5)), (12.7, at_soll("BCD3", "BS_Ash_Sword_Combat", "A_Ash_Sword_Block_Loop", "A_Ash_Sword_Sword1h_Equip")), (12.8, at_griff(False)),
+             (12.5, at_wechsel(-5)), (12.7, at_soll("BCD3", "BS_AnimTest_BCD3", "A_Ash_Sword_Block_Loop", "A_Ash_Sword_Sword1h_Equip")), (12.8, at_griff(False)),
              (13.0, None)]
 
 
@@ -1700,7 +1702,7 @@ def at_tempo_griff(label, tempo_feld):
         print(f"{TAG} Satz {s_ + 1} {label}: Tempo {v:.0f} (Satz {soll:.0f}), Richtung im ABP {ai.get_editor_property('Direction(Degree)'):.1f}°, Griff-Kurve {k:.2f}, Versatz {ist:.1f} cm")
         if abs(v - soll) > 0.12 * soll:
             err(f"Satz {s_ + 1} {label}: Tempo {v:.0f} statt {soll:.0f}")
-        if ist < 0 or abs(ist - 10.7 * k) > 1.0:
+        if ist < 0 or abs(ist - 8.4 * k) > 1.0:   # 25.10.: Eisenschwert seit dem PS-Griff 8,4 cm (vorher 10,7)
             err(f"Satz {s_ + 1} {label}: Schwert-Versatz {ist:.1f} cm passt nicht zur Kurve {k:.2f}")
     return fn
 
@@ -1710,6 +1712,7 @@ def at_lauf_satz(t, s):
         p = pawn()
         p.set_actor_location_and_rotation(unreal.Vector(4500, 1500, 120), unreal.Rotator(0, 0, 90), False, True)
         p.get_controller().set_control_rotation(unreal.Rotator(0, 0, 90))
+        p.get_movement_component().stop_movement_immediately()   # 25.10.: mit der PS-Steuerung (Bremsen 1000) rollt der vorige Sprint sonst noch
     zyklus = 0.17   # Spielzeit zwischen den Bildern ≈ ein Viertel eines Lauf-Zyklus (Prüfer: 2 Bilder lagen fast in derselben Phase)
     gehe = lambda: pawn().call_method("SatzWechsel", (s - pawn().get_editor_property("Satz"),))   # auf Satz s (SatzWechsel rechnet relativ)
     out = [(t, gehe), (t + 0.05, platz), (t + 0.6, at_pose_satz("Stehen", "Stehen")), (t + 0.7, walk_on),
@@ -4718,7 +4721,7 @@ if PART == "animtest_bild_bew":   # je Satz ein Stand- und ein Hieb-Bild (Griff,
     STEPS += [(9.0 + 18 * 2.4 + 0.5, None)]
 
 
-AT_NUR = [int(x) - 1 for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else list(range(18))   # optional: nur diese Sätze (1-basiert)
+AT_NUR = [int(x) - 1 for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else list(range(19))   # optional: nur diese Sätze (1-basiert); 25.10.: Satz 19 = PS
 if PART == "animtest_alle_bew":   # S7even 24.10.: „Beine und Oberkörper bewegen sich anders“ – alle 18 Sätze: Stehen und Laufen gegen den Clip, Laufbilder
     STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword"))]
     for i, s_ in enumerate(AT_NUR):
@@ -4729,7 +4732,7 @@ if PART == "animtest_alle_bew":   # S7even 24.10.: „Beine und Oberkörper bewe
 
 # ---- Griff der 9CG-Clips in der echten Figur (24.10., S7even: „repariere den Griff von Sprint und Block“): Kurve AshGriff9CG in Sprint/Block,
 # AC_AshKampf.GriffKurve versetzt das Schwert (schwert_kampf.py griffkurve, add_kampf.mjs griff9cg). Erwartet: Joggen 0, Sprint/Block voll
-# (Eisenschwert 10,7 cm), Übergang weich (Zwischenwerte statt Sprung).
+# (Eisenschwert 10,7 cm, seit dem PS-Griff 25.10. 8,4 cm), Übergang weich (Zwischenwerte statt Sprung).
 def g9_messen(label, soll=None):
     def fn():
         p = pawn()
@@ -4764,12 +4767,13 @@ def g9_hand(label):
 
 if PART == "schwert_griff_bew":   # erst Block, dann Sprint; Laufweg endet vor dem Tor der Test-Ecke (y 27,5 m)
     STEPS = [(6.0, setup), (6.2, lambda: s_gegner_weg()), (6.5, equip("Weapon_Sword")), (9.0, g9_platz), (9.5, g9_messen("Stehen", 0.0)),
-             (9.6, k_block(True))] + [(9.65 + i * 0.05, g9_messen(f"Block an {i * 0.05:.2f} s")) for i in range(6)] +             [(10.3, g9_messen("Block", 10.7)), (10.35, nah_bild("griff9_block", 90.0, dist=260.0, hoehe=30.0)), (10.8, nah_schuss),
+             (9.6, k_block(True))] + [(9.65 + i * 0.05, g9_messen(f"Block an {i * 0.05:.2f} s")) for i in range(6)] +             [(10.3, g9_messen("Block", 8.4)), (10.35, nah_bild("griff9_block", 90.0, dist=260.0, hoehe=30.0)), (10.8, nah_schuss),
              (11.0, nah_zurueck), (11.1, k_block(False)), (11.8, g9_messen("Block aus", 0.0)),
              (12.0, g9_platz), (12.1, walk_on), (12.6, g9_messen("Joggen", 0.0)), (12.7, lambda: pawn().call_method("SetShouldSprint_BPI", (True,))),
-             (12.72, lambda: st.update(walk=False, sprint=True))] +             [(12.75 + i * 0.05, g9_messen(f"Übergang {i * 0.05:.2f} s")) for i in range(10)] +             [(13.5, g9_messen("Sprint", 10.7)), (13.52, slomo_f(0.25)), (13.55, nah_bild("griff9_sprint", 90.0, dist=280.0, hoehe=30.0)),
-             (13.555, serie_schuss("griff9_sprint", 0)), (13.6, slomo_f(1.0)), (13.65, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))),
-             (13.67, lambda: st.update(sprint=False)), (13.7, nah_zurueck)] +             [(13.8 + i * 0.4, g9_hand(f"nach Sprint {i * 0.4:.1f} s")) for i in range(4)] + [(15.5, g9_messen("Stehen nach Sprint", 0.0)), (15.7, None)]
+             (12.72, lambda: st.update(walk=False, sprint=True))] +             [(12.75 + i * 0.05, g9_messen(f"Übergang {i * 0.05:.2f} s")) for i in range(10)] +             [(13.3, g9_messen("Sprint", 8.4)), (13.32, slomo_f(0.25)), (13.35, nah_bild("griff9_sprint", 90.0, dist=280.0, hoehe=30.0)),
+             (13.355, serie_schuss("griff9_sprint", 0)), (13.4, slomo_f(1.0)), (13.45, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))),
+             # 25.10.: Sprint 0,2 s kürzer – mit der PS-Steuerung (Bremsen 1000, Bremsreibung 0) rollt die Figur ~2,8 m aus und lief ins Tor (y 27,5 m)
+             (13.47, lambda: st.update(sprint=False)), (13.5, nah_zurueck)] +             [(13.8 + i * 0.4, g9_hand(f"nach Sprint {i * 0.4:.1f} s")) for i in range(4)] + [(15.5, g9_messen("Stehen nach Sprint", 0.0)), (15.7, None)]
 
 
 # ---- Steh-Bild mit Schwert (24.10., S7even: „die idle sieht aus als hat der typ einen riesen bauch“): seitlich und schräg vorn, für vorher/nachher
@@ -4868,6 +4872,132 @@ if PART == "schwert_lauf_bew":
             [(13.0, s_halt), (13.2, s_zurueck), (13.6, k_block(True)), (13.8, lambda: seit_frei()), (14.8, s_beine("seitwärts im Block", True, 90.0))] + \
             lauf_serie(15.0, "lauf_seit", n=24, yaw=180.0) + [(17.0, s_halt), (17.2, k_block(False)), (17.5, nah_zurueck),
             (17.6, reselect("Weapon_Sword")), (19.5, s_beine("weggesteckt", False)), (19.7, None)]
+    STEPS.sort(key=lambda x: x[0])
+
+
+# ---- Schwert-Steuerung aus Powerful Sword (25.10., Plan 2026-10-25-schwert-ps-bewegung, BP_AshPlayerCharacter.AshSchwertSteuer):
+# Tempo Joggen 350 / Gehen 150 / Sprint 750, Bremsen von 350 auf 0 in Spielzeit (Ziel ~0,36 s), Drehung zur Kamera (seitwärts ~90° im Raum),
+# leichte Kombo W1..W4 und schwere WH..WH4; nach dem Wegstecken die alten Werte (Beschleunigung 800, Bremsreibung zurück, Laufrichtung, 515)
+def ps_werte(label, gezogen):
+    def fn():
+        p = pawn()
+        cm = p.get_movement_component()
+        w = {k: cm.get_editor_property(k) for k in ("max_acceleration", "braking_deceleration_walking", "braking_friction_factor",
+                                                     "use_controller_desired_rotation", "orient_rotation_to_movement", "max_walk_speed")}
+        w["SprintSpeed"] = p.get_editor_property("SprintSpeed")
+        print(f"{TAG} PS-Werte {label}: " + ", ".join(f"{k} {round(v, 2) if isinstance(v, float) else v}" for k, v in w.items()))
+        soll = ({"max_acceleration": 1200.0, "braking_deceleration_walking": 1000.0, "braking_friction_factor": 0.0, "SprintSpeed": 750.0}
+                if gezogen else {"max_acceleration": 800.0, "braking_friction_factor": 1.0, "SprintSpeed": 721.0})
+        for k, v in soll.items():
+            if abs(w[k] - v) > 0.5:
+                err(f"PS-Werte {label}: {k} {w[k]:.1f} statt {v}")
+        if gezogen and not w["use_controller_desired_rotation"]:
+            err(f"PS-Werte {label}: Drehung nicht zur Kamera")
+    return fn
+
+
+def ps_tempo(label, soll, tol=20.0):
+    def fn():
+        v = pawn().get_velocity().length()
+        print(f"{TAG} PS-Tempo {label}: {v:.0f} cm/s (Höchsttempo {pawn().get_movement_component().get_editor_property('max_walk_speed'):.0f})")
+        if abs(v - soll) > tol:
+            err(f"PS-Tempo {label}: {v:.0f} statt {soll}")
+    return fn
+
+
+def ps_bremsen_los():
+    st["sprint"] = False
+    st["brems"] = [(unreal.GameplayStatics.get_time_seconds(world()), pawn().get_velocity().length())]
+
+
+def ps_bremsen_probe():
+    st["brems"].append((unreal.GameplayStatics.get_time_seconds(world()), pawn().get_velocity().length()))
+
+
+def ps_bremsen_urteil():
+    t0, v0 = st["brems"][0]
+    stand = next((t - t0 for t, v in st["brems"][1:] if v < 10.0), None)
+    print(f"{TAG} PS-Bremsen: von {v0:.0f} cm/s bis Stand {stand if stand is None else round(stand, 2)} s (Spielzeit; Lager-Figur 0,36 s)")
+    if stand is None or not 0.2 <= stand <= 0.55:
+        err(f"PS-Bremsen: {stand} s statt etwa 0,36 s")
+
+
+def ps_blick():
+    p = pawn()
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=float(st["ps_yaw"])))
+    p.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=float(st["ps_yaw"])), False)
+
+
+def ps_folge_probe():
+    r = k_schlag()
+    f = st.setdefault("folge", [])
+    if r != "None" and (not f or f[-1] != r):
+        f.append(r)
+
+
+def ps_folge_urteil(label, soll):
+    def fn():
+        f = st.pop("folge", [])
+        print(f"{TAG} PS-Kombo {label}: {f}")
+        if f[:len(soll)] != soll:
+            err(f"PS-Kombo {label}: {f} statt {soll}")
+    return fn
+
+
+def ps_seit_blick(label):
+    def fn():
+        p = pawn()
+        d = abs((p.get_actor_rotation().yaw - p.get_control_rotation().yaw + 540.0) % 360.0 - 180.0)
+        print(f"{TAG} PS-Drehung {label}: Figur {p.get_actor_rotation().yaw:.0f}°, Kamera {p.get_control_rotation().yaw:.0f}°")
+        if d > 15.0:
+            err(f"PS-Drehung {label}: Figur {d:.0f}° neben der Kamera")
+    return fn
+
+
+def ps_ausdauer():
+    print(f"{TAG} PS-Ausdauer: {pawn().get_editor_property('Energy'):.0f}")
+
+
+def ps_klick(ruf):
+    # nur klicken, bis vier Hiebe gelaufen sind: leicht 4 × 8 + schwer 4 × 15 Ausdauer passen in 100 (Energy ist von Python nicht setzbar)
+    def fn():
+        if len(st.get("folge", [])) < 4:
+            k_bt().call_method(ruf)
+            if ruf == "Schwer":
+                k_bt().call_method("SchwerLos")
+    return fn
+
+
+def ps_seit():
+    # seitwärts in die freie Richtung: Kamera 90° links davon, Figur gleich ausgerichtet, dann rechts halten
+    p = pawn()
+    r = unreal.Rotator(roll=0.0, pitch=0.0, yaw=float(st["ps_yaw"]) - 90.0)
+    p.get_controller().set_control_rotation(r)
+    p.set_actor_rotation(r, False)
+    hold_right()
+
+
+def ps_kombo(t, ruf, n=26, takt=0.25):
+    out = [(t, s_zurueck), (t + 0.05, ps_blick), (t + 0.1, ps_ausdauer)]
+    for k in range(n):
+        out += [(t + 0.2 + k * takt, ps_klick(ruf))]
+    return out + [(t + 0.2 + k * takt / 5.0, ps_folge_probe) for k in range(n * 5)]
+
+
+if PART == "schwert_ps_bew":
+    STEPS = [(6.0, setup), (6.2, s_gegner_weg), (6.5, equip("Weapon_Sword")), (9.3, ps_werte("gezogen, Stand", True)),
+             (9.4, frei_on), (9.42, lambda: st.update(ps_yaw=pawn().get_control_rotation().yaw)), (10.8, ps_tempo("Joggen", 350.0)),
+             (10.85, ps_bremsen_los)] + [(10.87 + i * 0.02, ps_bremsen_probe) for i in range(40)] + \
+            [(11.8, ps_bremsen_urteil), (11.9, s_zurueck), (12.0, lambda: pawn().call_method("AshGehenTaste")), (12.05, ps_blick),
+             (12.1, lambda: st.update(sprint=True)), (13.4, ps_tempo("Gehen", 150.0)), (13.45, s_halt),
+             (13.5, lambda: pawn().call_method("AshGehenTaste")), (13.6, s_zurueck), (13.7, ps_blick), (13.8, sprint_on),
+             (13.85, ps_blick), (15.6, ps_tempo("Sprint", 750.0, 30.0)), (15.65, lambda: pawn().call_method("SetShouldSprint_BPI", (False,))),
+             (15.7, s_halt), (15.9, s_zurueck), (16.1, ps_seit), (17.2, s_beine("seitwärts", True, 90.0)),
+             (17.25, ps_seit_blick("seitwärts")), (17.3, ps_tempo("seitwärts", 350.0, 25.0)), (17.4, s_halt)] + \
+            ps_kombo(17.8, "Leicht") + [(25.0, ps_folge_urteil("Linksklick", ["W1", "W2", "W3", "W4"]))] + \
+            ps_kombo(25.5, "Schwer") + [(32.7, ps_folge_urteil("Rechtsklick", ["WH", "WH2", "WH3", "WH4"]))] + \
+            [(33.0, s_zurueck), (33.1, reselect("Weapon_Sword")), (35.2, s_beine("weggesteckt", False)), (35.3, ps_werte("weggesteckt", False)),
+             (35.4, ps_blick), (35.45, lambda: st.update(sprint=True)), (36.9, ps_tempo("Joggen ohne Schwert", 515.0, 25.0)), (37.0, s_halt), (37.3, None)]
     STEPS.sort(key=lambda x: x[0])
 # ---------- Bogen (Plan docs/superpowers/plans/2026-10-13-bogen-animationen.md) ----------
 def haltung_ist(label, want):

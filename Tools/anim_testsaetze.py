@@ -48,7 +48,12 @@ PAKETE = {   # Kürzel -> Ordner (rekursiv gesucht; gibt es einen Clip doppelt, 
     "ESS": "/Game/Vendor/EssentialSwordShieldAnimationPack", "SS": "/Game/Vendor/SimpleSurvivalAnimationPack",
     "FLEX": "/Game/Vendor/FlexibleCombatSystem/Animations", "QUAT": "/Game/Vendor/QuaterniusUAL",
     "OWL": "/Game/Vendor/OpenWorldLocomotion/Animations/UE5_Skeleton", "RAM": "/Game/Vendor/RamsterZ_FreeAnims_Volume1",
-    "FAM": "/Game/Vendor/FreeAnimsMixPack/Animation"}
+    "FAM": "/Game/Vendor/FreeAnimsMixPack/Animation",
+    "PS": "/Game/Vendor/CombatMasterAnimBundle/Animations/PowerfulSwordAnims/RM"}
+# Satz-Tempo fest statt aus dem Raster (Plan 2026-10-25-schwert-ps-bewegung: Werte der Lager-Figur BP_PS_Player, Sprint 9CG bei 750)
+TEMPO_SATZ = {"PS": {"Gehen": 150.0, "Joggen": 350.0, "Sprint": 750.0}}
+SCHRITT_FREI = ("PS",)
+SATZ_SPIEL = "PS"   # dieser Satz nutzt BS_Ash_Sword_Combat der echten Figur (schwert_kampf.py Teil 4); BCD3 bekommt seit 25.10. einen eigenen   # S7even 25.10.: Schritt nach vorn der PS-Hiebe „ganz lassen wie im Lager“ (nicht stauchen)
 
 
 def gang(pak, muster, richt=RICHT):
@@ -103,7 +108,7 @@ BCD2_HIEBE = dict(W1="BCD2:Anim_SwordV2_Combo01_01_RM", W2="BCD2:Anim_SwordV2_Co
 # (Kürzel, Anzeige-Name, Rollen). Griff: 9CG trägt das Schwert am eigenen Knochen anders als BCD/Kubold; alle 9CG-Clips tragen die Kurve
 # AshGriff9CG, AC_AshKampf.GriffKurve versetzt das Schwert danach (wie in der echten Figur, blendet mit der Animation über).
 SAETZE = [
-    ("BCD3", "BCD CoolSword V3 (heute im Spiel)", dict(HEUTE)),
+    ("BCD3", "BCD CoolSword V3 (bis 25.10. im Spiel)", dict(HEUTE)),
     ("BCD2", "BCD CoolSword V2", dict(BCD2_HIEBE, Gehen=gang("BCD2", "Anim_SwordV2_Walk_{}_RM", {d: d for d in RICHT}),
                                                Joggen=gang("BCD2", "Anim_SwordV2_Run_{}_RM", {d: d for d in RICHT}))),
     ("BCD1", "BCD CoolSword (erste Fassung)", dict(
@@ -149,6 +154,12 @@ SAETZE = [
     ("M8", "Mischung: kleine Pakete (RamsterZ, Open World, Free Anims Mix) + BCD", dict(
         Stehen="RAM:1HM_Idle", W1="FAM:AS_SwingSword", W2="RAM:1HM_AerialSwing01_Forward",
         Ziehen="OWL:Sword_PullOut_Anim", Weg="OWL:Sword_PutAway_Anim")),
+    # S7even 25.10. (Lager-Figur BP_PS_Player): „genau so soll sich mein char in ash steuern“ – Bewegung + beide Kombos, Sprint 9CG (HEUTE)
+    ("PS", "Powerful Sword (seit 25.10. im Spiel, wie die Lager-Figur)", dict(
+        Stehen="PS:Anim_PS_Idle_RM", Gehen=gang("PS", "Anim_PS_Hit_Walk_{}_RM", {d: d for d in RICHT}),
+        Joggen=gang("PS", "Anim_PS_Hit_Run_{}_RM", {d: d for d in RICHT}),
+        W1="PS:Anim_PS_Combo_A1_RM", W2="PS:Anim_PS_Combo_A2_RM", W3="PS:Anim_PS_Combo_A3_RM", W4="PS:Anim_PS_Combo_A4_RM",
+        WH="PS:Anim_PS_Combo_C1_RM", WH2="PS:Anim_PS_Combo_C2_RM", WH3="PS:Anim_PS_Combo_C3_RM")),
 ]
 ROLLEN = ["Stehen", "Sprint", "Block", "Ziehen", "Weg"] + SCHLAEGE
 WORT = {"Stehen": "Stehen", "Sprint": "Sprint", "Block": "Block", "Ziehen": "Ziehen", "Weg": "Ziehen", "Gehen": "Gehen", "Joggen": "Joggen"}
@@ -373,7 +384,7 @@ def schlag_vorbereiten(seq, rolle):
     t0 = keys[0].translation
     weit = max((x.translation - t0).length() for x in keys)
     f = min(1.0, SCHRITT_MAX[art] / weit) if weit > 5.0 else 1.0
-    if f < 0.999:
+    if f < 0.999 and not any(f"{CLIPS}/{pak}/" in seq.get_path_name() for pak in SCHRITT_FREI):
         seq.get_editor_property("controller").set_bone_track_keys(
             "root", [t0 + (x.translation - t0) * f for x in keys], [x.rotation for x in keys], [x.scale3d for x in keys], True)
         AL.set_bone_compression_settings(seq, AL.get_bone_compression_settings(seq))
@@ -471,9 +482,9 @@ if PART == "bauen":
                 s.set_editor_property("force_root_lock", True)
                 eal.save_loaded_asset(s, only_if_is_dirty=False)
         # Bewegungsraum: heutiger Satz = BS_Ash_Sword_Combat; sonst je Satz neu (Proben wie schwert_kampf.py bewegung)
-        if k == "BCD3":
+        if k == SATZ_SPIEL:   # Satz der echten Figur: deren Bewegungsraum und Tempo (seit 25.10. PS, vorher BCD3 mit TEMPO)
             bs = unreal.load_asset(BS_SPIEL)
-            tempo_satz = (TEMPO["Gehen"], TEMPO["Joggen"], TEMPO["Sprint"])
+            tempo_satz = tuple(TEMPO_SATZ[k][g] for g in ("Gehen", "Joggen", "Sprint"))
         else:
             def probe(anim, x, y, rate=1.0):
                 s_ = unreal.BlendSample()
@@ -514,6 +525,7 @@ if PART == "bauen":
             ziel_t = {"Gehen": raster(vorn["Gehen"])}
             ziel_t["Joggen"] = raster(max(vorn["Joggen"], ziel_t["Gehen"] * 1.4))
             ziel_t["Sprint"] = min(raster(max(vorn["Sprint"], ziel_t["Joggen"] * 1.3)), 800.0)
+            ziel_t.update(TEMPO_SATZ.get(k, {}))
             for (g, d), (s_, tempo, quelle_t) in gem.items():
                 y = ziel_t[g]
                 rate = round(y / tempo, 3) if tempo > 10.0 else 1.0

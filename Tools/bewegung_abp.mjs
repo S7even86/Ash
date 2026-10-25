@@ -2203,7 +2203,7 @@ if (step === "kombo_lenken") {
     (Class|CharacterMovementComponent|SetRotationRate "0.000000,240.000000,0.000000" (Variables|Character|GetCharacterMovement)))
   (CallFunction|AshHinrichtungSuchen)
   (CallFunction|AshLaufAngriff)
-  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""}${graphs.includes("AshGehenTempo") ? "\n  (CallFunction|AshGehenTempo)" : ""}${graphs.includes("AshBogenDrehen") ? "\n  (CallFunction|AshBogenDrehen)" : ""}${graphs.includes("AshBogenPfeil") ? "\n  (CallFunction|AshBogenPfeil)" : ""}${graphs.includes("AshAufhebenLos") ? "\n  (CallFunction|AshAufhebenLos)" : ""})` });
+  (CallFunction|AshSitzBewegt)${graphs.includes("AshDuckSprint") ? "\n  (CallFunction|AshDuckSprint)" : ""}${graphs.includes("AshGehenTempo") ? "\n  (CallFunction|AshGehenTempo)" : ""}${graphs.includes("AshBogenDrehen") ? "\n  (CallFunction|AshBogenDrehen)" : ""}${graphs.includes("AshBogenPfeil") ? "\n  (CallFunction|AshBogenPfeil)" : ""}${graphs.includes("AshAufhebenLos") ? "\n  (CallFunction|AshAufhebenLos)" : ""}${graphs.includes("AshSchwertSteuer") ? "\n  (CallFunction|AshSchwertSteuer)" : ""})` });
   const graph = { refPath: `${CHARB}:AshGASPMove` };
   const nodes = await call("find_nodes", { graph, title: "" });
   let last = null, has = false;

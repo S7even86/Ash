@@ -95,6 +95,10 @@ if (step === "figur") {
   (Variables|Default|SetAshLaufTempo ${G("SatzTempoJoggen", "s")})
   (Variables|Settings|Base|SetRunSpeed (select (Variables|Default|GetAshGehen) ${G("SatzTempoGehen", "s")} ${G("SatzTempoJoggen", "s")}))
   (Variables|Settings|Interactions|SetSprintSpeed ${G("SatzTempoSprint", "s")})
+  ; 25.10.: mit Schwert setzt BP_AshPlayerCharacter.AshSchwertSteuer das Tempo jedes Bild (add_kampf.mjs schwert_steuer) – Satz-Tempo dort eintragen
+  (Variables|Ash|Schwert|SetAshSchwertTempoGehen ${G("SatzTempoGehen", "s")})
+  (Variables|Ash|Schwert|SetAshSchwertTempoJoggen ${G("SatzTempoJoggen", "s")})
+  (Variables|Ash|Schwert|SetAshSchwertTempoSprint ${G("SatzTempoSprint", "s")})
   (Class|CharacterMovementComponent|SetMaxWalkSpeed (select (Variables|State|Interactions|GetIsSprinting) (Variables|Settings|Interactions|GetSprintSpeed) (Variables|Settings|Base|GetRunSpeed)) (Variables|Character|GetCharacterMovement))
   (Class|ACAshKampf|SetBlockAnimSchwert :self k :BlockAnimSchwert ${G("SatzBlock", "s")})
   (Class|ACAshKampf|SetHaltungAnimSchwert :self k :HaltungAnimSchwert ${G("SatzHaltung", "s")})

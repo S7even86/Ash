@@ -2212,6 +2212,34 @@ neu laufen lassen, er geht immer vom Original aus. Rückgängig: `schwert_kampf.
 zeigt Spielkamera und echtes Profil, `stand_ohne_bild_bew` zeigt dasselbe ohne Waffe zum Vergleich.
 Filmstreifen einzelner 9CG-Clips ohne Play: `Tools/schwert_sichtung.py <Zielordner> Clip1,Clip2` (Bilder nach `Ash/Saved/…`).
 
+### 50.3 Teil 4: Steuerung wie die Lager-Figur Powerful Sword (25.10.)
+
+S7even nach dem Spielen von `BP_PS_Player` im Lager (§52.2): „genau so soll sich mein char in ash steuern wenn er ein schwert in der hand
+hat“. Seitdem gilt mit gezogenem Schwert (Plan `docs/superpowers/plans/2026-10-25-schwert-ps-bewegung.md`):
+
+| Was | Wo | Wert |
+|---|---|---|
+| Stehen, Gehen, Joggen | `BS_Ash_Sword_Combat` aus Combat Master Powerful Sword (`Ash/Content/Vendor/CombatMasterAnimBundle`), Teil `bewegung` in `schwert_kampf.py` (`BEW_GANG`, `BEW_SPRINT`) | Gehen 150, Joggen 350, Rate je Clip = Linie / Wurzel-Tempo (vorwärts 1,0, schräg 0,7) |
+| Gehen vorn-rechts | `BEW_OHNE` in `schwert_kampf.py` | weggelassen: der PS-Clip läuft schon in der Quelle geradeaus, der Raum mischt vorn und rechts |
+| Sprint | Rolle `Sprint` (9CG `Run_Fast_Combat_Loop_RM`) | 750 cm/s, Rate 0,96 |
+| Glättung im Bewegungsraum | `BEW_GLAETTEN`, Richtung mit Wrap Input | Richtung 0,1 s, Tempo 0,12 s |
+| Tempo, Anfahren, Bremsen | `BP_AshPlayerCharacter` → Class Defaults → Ash › Schwert: `AshSchwertTempoGehen/Joggen/Sprint`, `AshSchwertBeschl`, `AshSchwertBremsen`, `AshSchwertBremsReibung` | 150 / 350 / 750, 1200, 1000, 0 (Bremsen von 350 auf 0 in 0,38 s) |
+| Drehung | Funktion `AshSchwertSteuer` (jedes Bild am Ende von `AshKomboLenken`) | zur Kamera (Desired Rotation, 540°/s aus `AshGASPMove`, im Hieb 240), im Sprint in Laufrichtung; nicht geduckt, nicht im Wasser |
+| Leichte Kombo (Linksklick) | Rollen W1–W4 (19–22) | `A_Ash_Sword_Anim_PS_Combo_A1` … `A4` |
+| Schwere Kombo (Rechtsklick) | Rollen WH, WH2, WH3, **WH4** (23, 26, 27, 28), Kette in `AC_AshKampf.NaechsteRolle` | `…_PS_Combo_C1` … `C4` |
+| Schritt nach vorn | `SCHRITT_MAX` | leicht und schwer ohne Grenze (S7even: „ganz lassen wie im Lager“), Lauf 330, Konter 100 |
+| Hand-Griff | Teil `griffps` (Sockel `AshGrip_Sword_*` aus dem PS-Sockel `S_SwordR`, vorige Lagen `Tools/ash_tables/backup/schwert_sockel_vor_ps.json`), danach `griffkurve` | Klinge 23° anders als der BCD-Griff; Versatz der 9CG-Clips jetzt 8,4 cm |
+
+Lauf-Angriff (BCD D01), Konter (BCD D02), Block/Parade (9CG), Ziehen/Wegstecken (Kubold) und Ausweichen bleiben. Ohne Schwert gelten die
+alten Werte (515 cm/s, Anfahren 800, Bremsen 2000, Drehung in Laufrichtung): `AshSchwertSteuer` merkt sich Bremsreibung und Sprint-Tempo
+und setzt sie beim Wegstecken zurück. Reihenfolge beim Neubau: `schwert_kampf.py umrechnen, zeilen, marken, zeilen, schwung, werte, griffps,
+griffkurve, bewegung, pruefen`, dann `node Tools/add_kampf.mjs schwert5 --only NaechsteRolle`, `node Tools/add_kampf.mjs schwert_steuer`,
+`node Tools/bewegung_abp.mjs kombo_lenken`. Achtung: `griffbcd` und `aufrichten` gehen vom Steh-Clip aus und passen seit Teil 4 nicht mehr
+ohne Weiteres. Zurück zu BCD: Wörterbuch `A` und `BEW_*` (Kommentare nennen die alten Werte), Tabellen-Sicherung
+`Tools/ash_tables/backup/DT_AshAnimations_Player_vor_ps.csv`. Test-Figur: Satz 19 „Powerful Sword“ nutzt den Spiel-Bewegungsraum,
+Satz 1 BCD V3 hat seit 25.10. einen eigenen (`SATZ_SPIEL` in `anim_testsaetze.py`); `SatzSetzen` trägt das Satz-Tempo auch in
+`AshSchwertTempo*` ein. Play-Prüfung: `check_gasp_bewegung.py schwert_ps_bew` (Tempo, Bremsen, Drehung, beide Kombos, Werte nach dem Wegstecken).
+
 ## 51. Test-Figur für Schwert-Animationssätze (24.10.)
 
 Wunsch von S7even: verschiedene Schwert-Animationen selbst spielen, statt sie auf Bildern zu beurteilen. Plan:

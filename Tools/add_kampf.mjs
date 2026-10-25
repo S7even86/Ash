@@ -1535,14 +1535,15 @@ if (STEPS.includes("schwert5")) {
   (bind sprint (and (> (Math|Vector|VectorLength (Transformation|GetVelocity :self ${FIG})) (Variables|Ash|Kampf|GetSprintTempo)) (not ${NACH_AUSWEICHEN})))
   ; Bogen in der Hand: Nahkampf-Kette B1..B5 (11..15); Schwer = Schuss-Kombo S1..S3 (16..18) – jede Art kettet nur in sich
   (bind bogen (>= (Class|ACAshBogen|GetZustand :self (Utilities|Casting|CastToAC_AshBogen :Object (Actor|GetComponentByClass :self ${FIG} :ComponentClass "/Game/Ash/Systems/Combat/AC_AshBogen.AC_AshBogen_C"))) 1))
-  ; Schwert (Haltung SWORD): W1..W4 (19..22) kettet, schwere Kombo WH -> WH2 -> WH3 (23 -> 26 -> 27, Teil 3), frei im Sprint WLauf
+  ; Schwert (Haltung SWORD): W1..W4 (19..22) kettet, schwere Kombo WH -> WH2 -> WH3 -> WH4 (23 -> 26 -> 27 -> 28; WH4 = PS_Combo_C4,
+  ; S7even 25.10.: „C4 als vierten Hieb“), frei im Sprint WLauf
   ; (24, danach W2), Konter-Fenster WKonter (25)
   (bind schwert (Utilities|Enum|Equal(Enum) (Class|BPCharacterPlayer|GetStance :self ${FIG}) (Utilities|Enum|BytetoEnumE_Stance 1)))
   (return (select bogen
     (select Schwer (select (and (>= s 16) (< s 18)) (+ s 1) 16) (select (and (>= s 11) (< s 15)) (+ s 1) 11))
     (select schwert
       (select konter 25
-        (select Schwer (select (== s 23) 26 (select (== s 26) 27 23))
+        (select Schwer (select (== s 23) 26 (select (== s 26) 27 (select (== s 27) 28 23)))
           (select (and (>= s 19) (< s 22)) (+ s 1)
             (select (== s 24) 20
               (select (and (== s 0) sprint) 24 19)))))
@@ -1619,3 +1620,45 @@ if (STEPS.includes("griff9cg")) {
   console.log("ASH-KAMPF griff9cg: GriffKurve");
 }
 
+
+// ---- Schwert-Steuerung aus Powerful Sword (25.10., Plan docs/superpowers/plans/2026-10-25-schwert-ps-bewegung.md Aufgabe 3, S7even nach der
+// Lager-Figur BP_PS_Player: „genau so soll sich mein char in ash steuern wenn er ein schwert in der hand hat“). AshSchwertSteuer läuft jedes
+// Bild auf allen Rechnern am Ende von AshKomboLenken (bewegung_abp.mjs kombo_lenken), also nach AshGASPMove/AshGehenTempo/AshBogenDrehen.
+// Schwert in der Hand (Haltung SWORD), nicht geduckt, nicht im Wasser: Tempo Gehen/Joggen/Sprint, Beschleunigung, Bremsen und Bremsreibung
+// der Lager-Figur; Drehung zur Kamera (Desired Rotation, Rate bleibt von AshGASPMove/AshKomboLenken: 540, im Hieb 240), außer im Sprint.
+// Was AshGASPMove/AshGehenTempo nicht jedes Bild neu setzen (Bremsreibung, SprintSpeed), wird gemerkt und beim Wegstecken zurückgesetzt.
+// Danach: bewegung_abp.mjs kombo_lenken (Aufruf), Werte stehen als Standard in den Variablen (Kategorie Ash|Schwert).
+if (STEPS.includes("schwert_steuer")) {
+  const cm = "(Variables|Character|GetCharacterMovement)";
+  const sw = { category: "Ash|Schwert" };
+  await ensureVars(CH, [["AshSchwertTempoGehen", "float", sw], ["AshSchwertTempoJoggen", "float", sw], ["AshSchwertTempoSprint", "float", sw],
+    ["AshSchwertBeschl", "float", sw], ["AshSchwertBremsen", "float", sw], ["AshSchwertBremsReibung", "float", sw],
+    ["AshSchwertSteuerAn", "bool"], ["AshSchwertAltReibung", "float"], ["AshSchwertAltSprint", "float"]]);
+  await compile(CH, false);
+  await writeFn(CH, "AshSchwertSteuer", [], `(fn AshSchwertSteuer ()
+  (bind an (and (Utilities|Enum|Equal(Enum) (Variables|State|Interactions|GetStance) (Utilities|Enum|BytetoEnumE_Stance 1))
+    (not (or (Movement|IsCrouching :self ${cm}) (Movement|IsSwimming :self ${cm})))))
+  (if (and an (not (Variables|Default|GetAshSchwertSteuerAn)))
+    (Variables|Default|SetAshSchwertAltReibung (Class|CharacterMovementComponent|GetBrakingFrictionFactor ${cm}))
+    (Variables|Default|SetAshSchwertAltSprint (Variables|Settings|Interactions|GetSprintSpeed))
+    (Variables|Default|SetAshSchwertSteuerAn true))
+  (if an
+    (bind sprint (Variables|State|Interactions|GetIsSprinting))
+    (Variables|Settings|Base|SetRunSpeed (select (Variables|Default|GetAshGehen) (Variables|Ash|Schwert|GetAshSchwertTempoGehen) (Variables|Ash|Schwert|GetAshSchwertTempoJoggen)))
+    (Variables|Settings|Interactions|SetSprintSpeed (Variables|Ash|Schwert|GetAshSchwertTempoSprint))
+    (Class|CharacterMovementComponent|SetMaxWalkSpeed (select sprint (Variables|Ash|Schwert|GetAshSchwertTempoSprint) (Variables|Settings|Base|GetRunSpeed)) ${cm})
+    (Class|CharacterMovementComponent|SetMaxAcceleration (Variables|Ash|Schwert|GetAshSchwertBeschl) ${cm})
+    (Class|CharacterMovementComponent|SetBrakingDecelerationWalking (Variables|Ash|Schwert|GetAshSchwertBremsen) ${cm})
+    (Class|CharacterMovementComponent|SetBrakingFrictionFactor (Variables|Ash|Schwert|GetAshSchwertBremsReibung) ${cm})
+    ; zur Kamera wie die Lager-Figur (8 Richtungen im Bewegungsraum); im Sprint bleibt die Laufrichtung (Kampfhaltung endet dort auch)
+    (if (not sprint)
+      (Class|CharacterMovementComponent|SetUseControllerDesiredRotation true ${cm})
+      (Class|CharacterMovementComponent|SetOrientRotationtoMovement false ${cm})
+      (Variables|Default|SetAshGASPRotationMode (select (Variables|State|Interactions|GetShouldAiming) 2 1))))
+  (if (and (not an) (Variables|Default|GetAshSchwertSteuerAn))
+    (Class|CharacterMovementComponent|SetBrakingFrictionFactor (Variables|Default|GetAshSchwertAltReibung) ${cm})
+    (Variables|Settings|Interactions|SetSprintSpeed (Variables|Default|GetAshSchwertAltSprint))
+    (Variables|Default|SetAshSchwertSteuerAn false)))`);
+  await compile(CH, false);
+  console.log("ASH-KAMPF schwert_steuer: AshSchwertSteuer");
+}
