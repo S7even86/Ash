@@ -53,6 +53,38 @@ def warte_bis(pfad, sekunden=20):
 
 ergebnis, fehler = [], 0
 eal.make_directory(f"{GROOMS}/{kopf}")
+# Reste eines abgebrochenen Laufs (Absturz 25.10. 22:05 bei knappem Speicher) wegräumen
+if eal.does_directory_exist(f"{TMP}/Unpacked"):
+    eal.delete_directory(f"{TMP}/Unpacked")
+    print(f"{TAG} alte Tmp/Unpacked-Reste gelöscht")
+
+
+def speicher():
+    try:
+        st = unreal.SystemLibrary.get_memory_stats() if hasattr(unreal.SystemLibrary, "get_memory_stats") else None
+        return f"{st}" if st else ""
+    except Exception:
+        return ""
+
+def schreibe_tabellen():
+    """Bindungen und angepasste Groom-Kopien des Kopfes in die CSV (Zeilen der gebauten Grooms ersetzen, Rest behalten)."""
+    fertig = [e["groom"] for e in ergebnis]
+    bpath = os.path.join(HERE, "ash_figur_bindungen.csv")
+    alt = [b for b in csv.DictReader(open(bpath, encoding="utf-8")) if not (b["kopf"] == f"Kopf_{kopf}" and b["groom"] in fertig)]
+    with open(bpath, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["kopf", "groom", "binding"]); w.writeheader()
+        for b in alt + [{"kopf": e["kopf"], "groom": e["groom"], "binding": e["binding"]} for e in ergebnis]:
+            w.writerow(b)
+    gpath = os.path.join(HERE, "ash_figur_grooms.csv")
+    alt = []
+    if os.path.exists(gpath):
+        alt = [g for g in csv.DictReader(open(gpath, encoding="utf-8")) if not (g["kopf"] == f"Kopf_{kopf}" and g["groom"] in fertig)]
+    with open(gpath, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["kopf", "groom", "asset", "materialien"]); w.writeheader()
+        for g in alt + [{"kopf": e["kopf"], "groom": e["groom"], "asset": e["asset"], "materialien": e["materialien"]} for e in ergebnis]:
+            w.writerow(g)
+
+
 for r in grooms:
     gname = r["asset"].split("/")[-1]
     slot = SLOT[r["art"]]
@@ -74,8 +106,8 @@ for r in grooms:
         wi = wi_fuer(gname)
         keys = [k for k in col.get_item_keys_for_slot(slot) if gname in str(col.get_item_display_name(k))]
         if not keys:
-            ok = col.try_add_item_from_wardrobe_item(slot, wi, unreal.MetaHumanPaletteItemKey())
-            key = ok[1] if isinstance(ok, tuple) else None
+            ok = col.try_add_item_from_wardrobe_item(slot, wi)   # (bool, Schlüssel) – zwei Argumente
+            key = ok[1] if isinstance(ok, tuple) and len(ok) > 1 else None
             if key is None:
                 keys = [k for k in col.get_item_keys_for_slot(slot) if gname in str(col.get_item_display_name(k))]
                 key = keys[0] if keys else None
@@ -124,25 +156,12 @@ for r in grooms:
         eal.save_loaded_asset(groom, only_if_is_dirty=False)
         eal.delete_directory(unpacked)
         eal.delete_asset(tmp)
+        unreal.SystemLibrary.collect_garbage()   # Texturen und Meshes des Wegwerf-Baus freigeben (Speicher!)
         ergebnis.append({"kopf": f"Kopf_{kopf}", "groom": r["row"], "asset": ziel_groom, "binding": bind, "materialien": ";".join(f"{GROOMS}/{kopf}/{m.split('/')[-1]}" for m in mats)})
         print(f"{TAG} {kopf} × {r['row']} ok ({round(time.time() - t0)} s): {ziel_groom} | {len(mats)} Materialien | {bind}")
+        schreibe_tabellen()
     except Exception as e:
         fehler += 1
         print(f"{TAG} {kopf} × {r['row']} FEHLER {e}")
 
-# Tabellen: Bindungen des Kopfes neu, angepasste Groom-Kopien
-bpath = os.path.join(HERE, "ash_figur_bindungen.csv")
-alt = [b for b in csv.DictReader(open(bpath, encoding="utf-8")) if not (b["kopf"] == f"Kopf_{kopf}" and b["groom"] in [e["groom"] for e in ergebnis])]
-with open(bpath, "w", encoding="utf-8", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=["kopf", "groom", "binding"]); w.writeheader()
-    for b in alt + [{"kopf": e["kopf"], "groom": e["groom"], "binding": e["binding"]} for e in ergebnis]:
-        w.writerow(b)
-gpath = os.path.join(HERE, "ash_figur_grooms.csv")
-alt = []
-if os.path.exists(gpath):
-    alt = [g for g in csv.DictReader(open(gpath, encoding="utf-8")) if not (g["kopf"] == f"Kopf_{kopf}" and g["groom"] in [e["groom"] for e in ergebnis])]
-with open(gpath, "w", encoding="utf-8", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=["kopf", "groom", "asset", "materialien"]); w.writeheader()
-    for g in alt + [{"kopf": e["kopf"], "groom": e["groom"], "asset": e["asset"], "materialien": e["materialien"]} for e in ergebnis]:
-        w.writerow(g)
 print(f"{TAG} {'FAILED' if fehler else 'fertig'} {len(ergebnis)}/{len(grooms)} ({fehler} Fehler)")

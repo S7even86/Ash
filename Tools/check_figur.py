@@ -76,8 +76,8 @@ def nicht_gebaut(was):
 
 # ---- Teile ---------------------------------------------------------------------------------------------------------
 K1_FACE = "SKM_MH_Ash_M_K1_FaceMesh"
-GROOM_BIND = {"MH_Hair": "Hair_S_BrushCut_Kopf_K1", "MH_Beard": "Beard_S_Curly_Kopf_K1", "MH_Eyebrows": "Eyebrows_M_FlatThick_Kopf_K1",
-              "MH_Eyelashes": "Eyelashes_S_Sparse_Kopf_K1", "MH_Mustache": "Mustache_M_Curly_Kopf_K1"}
+GROOM_BIND = {"MH_Hair": "Std_Hair_S_BrushCut_K1", "MH_Beard": "Std_Beard_S_Curly_K1", "MH_Eyebrows": "Std_Eyebrows_M_FlatThick_K1",
+              "MH_Eyelashes": "Std_Eyelashes_S_Sparse_K1", "MH_Mustache": "Std_Mustache_M_Curly_K1"}
 
 
 def standard():

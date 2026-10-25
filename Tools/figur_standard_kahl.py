@@ -20,11 +20,13 @@ GROOMS = "/MetaHumanCharacter/Optional/Grooms/GroomAssets"
 # zu übertragen verschob Haar und Brauen (Befund S7even 25.10. spät).
 G = "/Game/MetaHumans/MH_Ash_M/Grooms"
 PLAN = {
-    "MH_Hair": (f"{G}/GroomAsset_0", f"{BIND}/Hair_S_BrushCut_Kopf_K1"),
-    "MH_Beard": (f"{G}/Beard_S_Curly", f"{BIND}/Beard_S_Curly_Kopf_K1"),
-    "MH_Eyebrows": (f"{G}/Eyebrows_M_FlatThick", f"{BIND}/Eyebrows_M_FlatThick_Kopf_K1"),
-    "MH_Eyelashes": (f"{G}/Eyelashes_S_Sparse", f"{BIND}/Eyelashes_S_Sparse_Kopf_K1"),
-    "MH_Mustache": (f"{G}/Mustache_M_Curly", f"{BIND}/Mustache_M_Curly_Kopf_K1"),
+    # Namen mit „Std_“: die Bindungen <Groom>_Kopf_K1 gehören figur_grooms_build.py (angepasste Kopien unter Grooms/K1);
+    # gleiche Namen hatten sich am 25.10. gegenseitig überschrieben (Haar der Standardfigur ohne Bindung).
+    "MH_Hair": (f"{G}/GroomAsset_0", f"{BIND}/Std_Hair_S_BrushCut_K1"),
+    "MH_Beard": (f"{G}/Beard_S_Curly", f"{BIND}/Std_Beard_S_Curly_K1"),
+    "MH_Eyebrows": (f"{G}/Eyebrows_M_FlatThick", f"{BIND}/Std_Eyebrows_M_FlatThick_K1"),
+    "MH_Eyelashes": (f"{G}/Eyelashes_S_Sparse", f"{BIND}/Std_Eyelashes_S_Sparse_K1"),
+    "MH_Mustache": (f"{G}/Mustache_M_Curly", f"{BIND}/Std_Mustache_M_Curly_K1"),
 }
 face = unreal.load_asset(FACE)
 if face is None:
