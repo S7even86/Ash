@@ -14,8 +14,8 @@ sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 FOLDER = "/Game/Ash/Systems/Combat"
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
-NAMES = {"AC_AshLockOn": "AshLockOn", "AC_AshDodge": "AshDodge", "AC_AshHolster": "AshHolster", "AC_AshKampf": "AshKampf", "AC_AshWerkzeug": "AshWerkzeug", "AC_AshBogen": "AshBogen", "AC_AshKleidung": "AshKleidung"}   # Kleidung 25.10.: liegt unter /Game/Ash/Characters/Player/Kleidung (ORDNER)   # Werkzeuge 15.10.: Tools/add_werkzeug.mjs   # Halterungen 13.10.: Tools/add_holster.mjs
-ORDNER = {"AC_AshKleidung": "/Game/Ash/Characters/Player/Kleidung"}   # abweichende Ablage je Bauteil
+NAMES = {"AC_AshLockOn": "AshLockOn", "AC_AshDodge": "AshDodge", "AC_AshHolster": "AshHolster", "AC_AshKampf": "AshKampf", "AC_AshWerkzeug": "AshWerkzeug", "AC_AshBogen": "AshBogen", "AC_AshKleidung": "AshKleidung", "AC_AshFigur": "AshFigur"}   # Figur 25.10. abends: Tools/add_figur.mjs, Ordner Player/Figur   # Kleidung 25.10.: liegt unter /Game/Ash/Characters/Player/Kleidung (ORDNER)   # Werkzeuge 15.10.: Tools/add_werkzeug.mjs   # Halterungen 13.10.: Tools/add_holster.mjs
+ORDNER = {"AC_AshKleidung": "/Game/Ash/Characters/Player/Kleidung", "AC_AshFigur": "/Game/Ash/Characters/Player/Figur"}   # abweichende Ablage je Bauteil
 wanted = [a for a in sys.argv[1:] if a in NAMES] or list(NAMES)
 for asset in wanted:
     ordner = ORDNER.get(asset, FOLDER)
