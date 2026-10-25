@@ -83,7 +83,7 @@ if (step("vars")) {
     // Listen aus den CSV (apply_figur.py), gleiche Reihenfolge je Gruppe
     ["TeileArt", "name", AR(daten)], ["TeileZeile", "name", AR(daten)], ["TeileName", "string", AR(daten)], ["TeileGeschlecht", "name", AR(daten)], ["TeileAsset", OBJ, AR(daten)],
     ["FarbenArt", "name", AR(daten)], ["FarbenZeile", "name", AR(daten)], ["FarbenName", "string", AR(daten)], ["FarbenFarbe", COLOR, AR(daten)], ["FarbenP1", "float", AR(daten)], ["FarbenP2", "float", AR(daten)],
-    ["BindKopf", "name", AR(daten)], ["BindGroom", "name", AR(daten)], ["BindAsset", OBJ, AR(daten)],
+    ["BindKopf", "name", AR(daten)], ["BindGroom", "name", AR(daten)], ["BindAsset", OBJ, AR(daten)], ["BindGroomAsset", OBJ, AR(daten)],
     // Laufzeit-Verweise (Init)
     ["Face", SKC], ["Body", SKC], ["Hair", GRC], ["Beard", GRC], ["Brows", GRC], ["Bereit", "bool"]]);
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: false });

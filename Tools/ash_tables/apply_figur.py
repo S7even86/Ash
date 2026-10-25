@@ -5,10 +5,11 @@
 #   ash_figur_teile.csv     art,row,name_de,name_en,geschlecht,asset,reihenfolge   art ∈ Kopf/Haar/Bart/Brauen; asset leer = „keins“
 #   ash_figur_farben.csv    art,row,name_de,name_en,hex,p1,p2                      art ∈ Hautton/Haarfarbe/Augenfarbe
 #   ash_figur_bindungen.csv kopf,groom,binding                                     Bindung je Kopf × Groom
+#   ash_figur_grooms.csv    kopf,groom,asset,materialien                           vom Creator an den Kopf angepasste Groom-Kopie (figur_grooms_build.py)
 # Ziel: gleichlange Listen am Vorgabe-Objekt von AC_AshFigur:
 #   TeileArt/TeileZeile (Name), TeileName (String, Deutsch), TeileGeschlecht (Name), TeileAsset (Object)
 #   FarbenArt/FarbenZeile (Name), FarbenName (String), FarbenFarbe (LinearColor), FarbenP1/FarbenP2 (float)
-#   BindKopf/BindGroom (Name), BindAsset (Object)
+#   BindKopf/BindGroom (Name), BindAsset (Object = Bindung), BindGroomAsset (Object = angepasste Groom-Kopie des Kopfes; leer = Groom aus TeileAsset)
 # Feldfolge der Wahl (Index = Feld), gleichlautend in check_figur.py, add_figur.mjs, add_figur_menu.mjs:
 FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"]
 # Material-Parameter (Aufgabe 3 Schritt 1 prüft die Namen am Haar-Material):
@@ -52,6 +53,7 @@ def hex_farbe(h):
 teile = sorted(lies("ash_figur_teile.csv"), key=lambda r: (ARTEN_TEILE.index(r["art"]), int(r["reihenfolge"] or 0)))
 farben = lies("ash_figur_farben.csv")
 bind = lies("ash_figur_bindungen.csv")
+grooms_kopf = {(g["kopf"], g["groom"]): g["asset"] for g in lies("ash_figur_grooms.csv")} if os.path.exists(os.path.join(HERE, "ash_figur_grooms.csv")) else {}
 bad = [r["row"] for r in teile if r["art"] not in ARTEN_TEILE or r["geschlecht"] not in ("M", "F", "MF")]
 bad += [r["row"] for r in farben if r["art"] not in ARTEN_FARBEN]
 if bad:
@@ -62,6 +64,7 @@ if bad:
     raise RuntimeError(f"{TAG}: Bindungen mit unbekannten Zeilen: {bad}")
 fehlt = [(r["row"], r["asset"]) for r in teile if r["asset"] and not eal.does_asset_exist(r["asset"])]
 fehlt += [(f"{b['kopf']}×{b['groom']}", b["binding"]) for b in bind if not eal.does_asset_exist(b["binding"])]
+fehlt += [(f"{k}×{g}", a) for (k, g), a in grooms_kopf.items() if not eal.does_asset_exist(a)]
 
 if dry:
     for r in teile:
@@ -92,6 +95,7 @@ soll = {
     "BindKopf": [b["kopf"] for b in bind],
     "BindGroom": [b["groom"] for b in bind],
     "BindAsset": [b["binding"] for b in bind],
+    "BindGroomAsset": [grooms_kopf.get((b["kopf"], b["groom"]), "") for b in bind],
 }
 farbwerte = [hex_farbe(r["hex"]) for r in farben]
 
@@ -142,7 +146,7 @@ for k in ("TeileName", "FarbenName"):
     cdo.set_editor_property(k, list(soll[k]))
 for k in ("FarbenP1", "FarbenP2"):
     cdo.set_editor_property(k, list(soll[k]))
-for k in ("TeileAsset", "BindAsset"):
+for k in ("TeileAsset", "BindAsset", "BindGroomAsset"):
     cdo.set_editor_property(k, [eal.load_asset(x) if x else None for x in soll[k]])
 cdo.set_editor_property("FarbenFarbe", farbwerte)
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)

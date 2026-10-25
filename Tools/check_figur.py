@@ -106,7 +106,58 @@ def standard():
 if PART == "standard":
     STEPS = [(8.0, standard), (8.5, None)]
 elif PART == "teile":
-    STEPS = [(6.0, nicht_gebaut("teile")), (6.5, None)]
+    # Aufgabe 3: SetzeFigurLokal mit Testwahl -> Kopf, Grooms (angepasste Kopie je Kopf), Bindung, Farben; Haar_Keins -> Groom leer
+    TESTWAHL = dict(Kopf="Kopf_K1", Hautton="Haut_Dunkel", Haar="Haar_BuzzCut", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Kurz",
+                    Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau")
+
+    def setze(w):
+        def f():
+            ac = figur()
+            if ac is None:
+                err("AC_AshFigur fehlt an der Figur"); return
+            ac.call_method("SetzeFigurLokal", (w, "Prüfling"))
+        return f
+
+    def param_skalar(comp, slot_name, param):
+        idx = comp.get_material_index(slot_name)
+        m = comp.get_material(idx)
+        return m.get_scalar_parameter_value(param) if isinstance(m, unreal.MaterialInstanceDynamic) else None
+
+    def pruefe_teile():
+        p = pawn(); ac = figur(p)
+        face = teil("MH_Face", p); m = face.get_editor_property("skeletal_mesh_asset") if face else None
+        if not m or m.get_name() != K1_FACE:
+            err(f"Kopf: {m.get_name() if m else None}, erwartet {K1_FACE}")
+        for comp, zeile_name in (("MH_Hair", "Haar_BuzzCut"), ("MH_Beard", "Bart_Kurz"), ("MH_Eyebrows", "Brauen_Dense")):
+            g = teil(comp, p); ga = g.get_editor_property("groom_asset") if g else None; b = g.get_editor_property("binding_asset") if g else None
+            z = zeile(zeile_name); erwartet = name_of(z["asset"]) if z else None
+            if not ga or ga.get_name() != erwartet:
+                err(f"{comp}: Groom {ga.get_name() if ga else None}, erwartet {erwartet}")
+            if not b or b.get_editor_property("target_skeletal_mesh") is not m or b.get_editor_property("groom") is not ga:
+                err(f"{comp}: Bindung {b.get_name() if b else None} passt nicht zu Kopf und Groom")
+        # Haut: Körper-MID AshSkinTint ≠ weiß; Haar: Melanin der Haarfarbe Rot (0,45); Augen: Hue Blau (0,60)
+        body = p.get_editor_property("mesh"); bm = body.get_material(0)
+        try:
+            tint = bm.get_vector_parameter_value("AshSkinTint")
+            if abs(tint.r - 1.0) < 0.01 and abs(tint.g - 1.0) < 0.01 and abs(tint.b - 1.0) < 0.01:
+                err("Körper: AshSkinTint noch weiß (Hautton nicht angewendet)")
+        except Exception as e:
+            err(f"Körper: AshSkinTint nicht lesbar ({e})")
+        hair = teil("MH_Hair", p)
+        mel = hair.get_material(0).get_scalar_parameter_value("Melanin") if hair and isinstance(hair.get_material(0), unreal.MaterialInstanceDynamic) else None
+        if mel is None or abs(mel - 0.45) > 0.02:
+            err(f"Haarfarbe: Melanin {mel}, erwartet 0,45 (Rot)")
+        hue = param_skalar(face, "eyeLeft_shader_shader", "Iris Primary Color Hue")
+        if hue is None or abs(hue - 0.60) > 0.02:
+            err(f"Augenfarbe: Hue {hue}, erwartet 0,60 (Blau)")
+
+    def pruefe_kahl():
+        g = teil("MH_Hair", pawn())
+        if g and g.get_editor_property("groom_asset") is not None:
+            err("Haar_Keins: MH_Hair trägt noch ein Groom")
+
+    STEPS = [(6.0, setze(wahl(**TESTWAHL))), (7.5, pruefe_teile),
+             (8.0, setze(wahl(**dict(TESTWAHL, Haar="Haar_Keins")))), (9.0, pruefe_kahl), (9.5, None)]
 elif PART == "unbekannt":
     STEPS = [(6.0, nicht_gebaut("unbekannt")), (6.5, None)]
 elif PART == "ich_sicht":
