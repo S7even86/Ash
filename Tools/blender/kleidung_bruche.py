@@ -1,7 +1,7 @@
 # Kleidung Aufgabe 4b (Plan docs/superpowers/plans/2026-10-25-kleidung.md): Bruche als Lumpen (S7even 25.10.: „das sollen wirklich Lumpen als
 # Unterhose sein … muss auch nicht so genau geschneidert sein“).
 # Eingabe: FBX-Export des Standardstücks MH_Ash_M_Outfits (Hemd + kurze Hose, MetaHuman-Skelett). Ausgabe: nur die Hose, umgebaut:
-#   - Hemd weg; Bund- und Nahtkanten bleiben, aber der Saum wird schief und ungleich lang (Rauschen je Bein, rechts länger als links),
+#   - Hemd weg; Bund bleibt (normaler Stoff), aber der Saum wird schief und ungleich lang (Rauschen je Bein, rechts länger als links),
 #   - Beine um ca. 6–10 cm verlängert (Saum-Ring nach unten gezogen, Gewichte bleiben Oberschenkel),
 #   - Oberfläche leicht verbeult (kleines Rauschen auf allen Punkten außer dem Bund), damit nichts wie frisch gebügelt wirkt,
 #   - keine Punktfarben (das Epic-Material verrechnet sie; Risse kämen über eine eigene Maske im Material).
@@ -44,6 +44,7 @@ arm = next(m.object for m in hose.modifiers if m.type == "ARMATURE" and m.object
 bm = bmesh.new()
 bm.from_mesh(hose.data)
 bm.verts.ensure_lookup_table()
+# Bund bleibt: der graue Rand war nicht der Bund, sondern die auf die MetaHuman-Haut gemalte Unterwäsche (Becken-Maske in AC_AshKleidung).
 zs = [v.co.z for v in bm.verts]
 z_min, z_max = min(zs), max(zs)
 hoehe = z_max - z_min

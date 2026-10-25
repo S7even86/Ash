@@ -585,6 +585,14 @@ elif PART == "bruche_import":
         if q:
             mel.set_material_instance_texture_parameter_value(mi, n, q)
     mel.set_material_instance_scalar_parameter_value(mi, "B_FuzzAmount", 0.3)
+    # Bund ist Zweig C (Gummizug: metallisch, glatt, schwarz) -> Leinen, matt, kein Metall
+    mel.set_material_instance_vector_parameter_value(mi, "C_color", unreal.LinearColor(0.50, 0.37, 0.21, 1.0))
+    for n, v in (("c_metalness value", 0.0), ("C_roughness value", 0.9), ("C_specular value", 0.3), ("C_pearlyCol", 0.0)):
+        mel.set_material_instance_scalar_parameter_value(mi, n, v)
+    mel.set_material_instance_static_switch_parameter_value(mi, "C_UsePearlyColor", False)
+    # der graue Bund war die aufgedruckte Grafik (PrintGraphic/Print1/Print2 mit schwarzer Farbe) -> aus
+    for n in ("bDoPrintGraphic", "bDoPrint1", "bDoPrint2"):
+        mel.set_material_instance_static_switch_parameter_value(mi, n, False)
     mel.update_material_instance(mi)
     eal.save_loaded_asset(mi, only_if_is_dirty=False)
     mesh.modify()

@@ -77,7 +77,7 @@ if (step("vars")) {
   await ensureVars(K, [
     // Zuordnung (apply_kleidung.py füllt die Vorgaben aus ash_kleidung.csv; gleiche Reihenfolge in allen fünf Listen)
     ["Zeilen", "name", AR(daten)], ["Plaetze", "name", AR(daten)], ["Modelle", SKM, AR(daten)], ["Masken", TEX, AR(daten)], ["Materialien", MAT, AR(daten)],
-    ["Weiss", TEX, daten], ["Unsichtbar", MAT, daten], ["Bruche", MAT, daten],
+    ["Weiss", TEX, daten], ["Unsichtbar", MAT, daten], ["Bruche", MAT, daten], ["BrucheMaske", TEX, daten],
     // jeder Rechner
     ["TeilBody", SKC], ["TeilLegs", SKC], ["TeilFeet", SKC], ["Outfit", SKC], ["KoerperMID", MID],
     ["IdBody", "name"], ["IdLegs", "name"], ["IdFeet", "name"], ["Bereit", "bool"]]);
@@ -146,6 +146,9 @@ if (step("logik")) {
           (Variables|Default|SetIdLegs idl)
           (CallFunction|Anziehen :Teil ${V("TeilLegs")} :Id idl :Maske "AshMask_Legs")
           (bind hose (!= idl "None"))
+          ; ohne Hose: Haut am Becken unter der Bruche weg (die MetaHuman-Haut trägt dort gemalte Unterwäsche, 25.10.)
+          (if (not hose)
+            (Rendering|Material|SetTextureParameterValue :self ${V("KoerperMID")} :ParameterName "AshMask_Legs" :Value ${D("BrucheMaske")}))
           ; Bruche: seit dem Lumpen-Modell SK_AshBruche ein Materialplatz (0); beim alten Standardstück waren es 0/2/4/6 (je Detailstufe)
           (for k (range 4)
             (Rendering|Material|SetMaterial :self ${V("Outfit")} :ElementIndex (* k 2) :Material (select hose ${D("Unsichtbar")} ${D("Bruche")}))))

@@ -27,10 +27,11 @@ BEREICHE = {
     "Feet": lambda b: b.startswith("foot") or b.startswith("ball") or "toe" in b,
     "Thighs": lambda b: b.startswith("thigh"),
     "UpperArms": lambda b: b.startswith("upperarm"),
-    "Torso": lambda b: b.startswith("spine") or b.startswith("clavicle") or b == "pelvis",   # Rumpf unter Hemd/Wams/Tunika (voller Körper)
+    "Torso": lambda b: b.startswith("spine") or b.startswith("clavicle"),   # Rumpf ohne Becken (Becken = eigene Maske)
     "Neck": lambda b: b.startswith("neck"),
+    "Pelvis": lambda b: b == "pelvis",   # Becken: unter der Bruche immer weg (die MetaHuman-Haut trägt dort gemalte Unterwäsche, 25.10.)
 }
-FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6)}
+FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6), "Pelvis": (0.9, 0.4, 0.9)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=ein)
