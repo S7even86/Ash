@@ -24,6 +24,18 @@ Auswahl aus vorbereiteten Stücken statt Regler:
 5. Name.
 Speichern: Indizes im ESRPG-Spielstand (vorhandene Felder), Replikation über die vorhandenen OnRep-Funktionen. Anzeige: 3D-Vorschau in der Figurwahl (ESRPG `CreatePreviewCharacter` ist schon angebunden).
 
+## Fragerunde 25.10. (Antworten von S7even)
+Umfang: Geschlecht, Gesicht, Hautton, Haare mit Farbe, Bart mit Farbe, Augenbrauen, Augenfarbe, Narben, Tätowierungen, Sommersprossen/Muttermale, Alter als Stufe, Schmutz/Wettergerbung, Name. Kein Körperbau, keine Stimme. Gesicht = fertige Köpfe (Regler später als eigenes Kapitel). Jeder Spieler wählt seine Figur, auch Gäste beim Beitreten. Fortschritt bleibt in der Welt, Aussehen und Name gehören zum Spieler (Figur-Datei lokal). Einmalig vor „Ins Tal“, Barbier im Spiel als Vormerkung. Heute nur der Mann, Frau als eigener Abend. Vorschau = ganze Figur, drehbar, mit Gesichts-Zoom.
+
+## Probe Palette (25.10. abends, Kopie `/Game/Ash/Dev/Spike/MH_SpikePalette`, Skripte im Chat-Scratchpad `probe_palette*.py`)
+- `MH_Ash_M` ist ein `MetaHumanCharacter`-Asset mit eingebauter Sammlung (`internal_collection`, Slots Hair/Eyebrows/Beard/Mustache/Eyelashes/Peachfuzz/Outfits/Top/Bottom/SkeletalMesh/Character; schon zwei Frisuren, drei Brauen, zwei Bärte drin). Diese Sammlung ist **nicht gebaut**: `assemble` scheitert sofort („Collection has not been built“).
+- Bauen einer Sammlung (`UMetaHumanCollection::Build`) ist in Python nicht erreichbar, nur im Sammlungs-Editor per Hand. Das Creator-Subsystem `MetaHumanCharacterEditorSubsystem` ist per Python erreichbar: `try_add_object_to_edit` (lädt ~30 s Textur-Synthese), `assemble_for_preview` baut eine flüchtige Vorschau-Sammlung und setzt die Instanz zusammen (35 s): Ausgabe `MetaHumanDefaultAssemblyOutput` mit FaceMesh, BodyMesh, Hair-Bindung und veränderbaren Material-Instanzen für Kopf, Zähne, Augen, Haar. Außerdem skriptbar: `build_meta_human` (= Knopf „Assemble“, backt Köpfe als Assets), `set_face_model_coefficients`, `commit_face_state`, `commit_skin_settings`, `commit_eyes_settings`, `spawn_meta_human_actor`.
+- Laufzeit-Klassen in Python/Blueprint: `MetaHumanCharacterInstance` (`set_meta_human_collection`, `set_single_slot_selection`, `assemble`, `get_assembly_output`), Aktor-Schnittstelle `MetaHumanCharacterActorInterface` (`SetMetaHumanInstance`, Blueprint-Ereignis), Standard-Pipeline mit einstellbarer Aktor-Klasse.
+- Plugin-Inhalt: 29 fertige Köpfe (`/MetaHumanCharacter/Optional/Presets/…`), 95 Groom-Bindungen als Garderoben-Stücke (`/MetaHumanCharacter/Optional/Grooms/Bindings/…`).
+- Groom-Bindungen sind auch ohne Palette per Blueprint erzeugbar: `GroomBlueprintLibrary.CreateNewGroomBindingAsset` (HairStrandsCore).
+- Spielfigur heute: `Mesh` = `SKM_MH_Ash_M_BodyMesh` (86 Sockel, Masken-Material), `MH_Face`, Grooms `MH_Hair/Beard/Eyebrows/Eyelashes/Mustache`, `MH_LODSync`, `MH_Outfit` (Bruche), `AshCloth_*`, alte ESRPG-Teile `HeadMesh/BodyMesh/PantsMesh/HandsMesh/FeetMesh` (Jess).
+- Folgerung: Die Palette liefert Gesicht und Grooms, der Körper muss unserer bleiben (Sockel, Masken). Narben, Tätowierungen, Hautton am Körper bleiben in jedem Fall eigene Materialarbeit. Fertige Angebote: UMSE-Lobby (`W_Customization`) für Ablauf und Speicherdatei; Fab „Meta Customization System“ (Blueprint, Knochen-Skalierung, UE 5.4–5.6, Replikation unklar) https://www.fab.com/listings/055a6486-ad17-4590-aa1e-261d47f7f041
+
 ## Was der nächste Chat zuerst tut
 1. Fragerunde mit S7even (eine Frage je Runde, siehe unten), dann Entwurf in `docs/superpowers/specs/2026-10-25-charakter-erstellung-design.md`.
 2. Vor dem Editor-Bau: Regel 0010 prüfen (Kleidung-Handtest offen; ein Bau-Kapitel im Editor).
