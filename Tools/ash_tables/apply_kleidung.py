@@ -6,8 +6,8 @@
 #              Material-Instanz fürs Modell (leer = Material des Modells), note = nur für Menschen
 # Ziel: die fünf gleichlangen Listen Zeilen/Plaetze/Modelle/Masken/Materialien in den Vorgaben von AC_AshKleidung (Entscheidung
 #   Aufgabe 3: Listen im Bauteil statt DataTable + eigener Struktur – Struktur-Glieder ließen sich nur per Oberflächen-Automatik anlegen),
-#   dazu Weiss = T_AshClothMask_White, Unsichtbar = M_AshUnsichtbar, Bruche = MI_AshBruche_Cultist (Leinen-Tönung der kurzen
-#   Cultist-Lumpenhose, Standard seit 25.10.), BrucheMaske = T_AshClothMask_Shorts (Becken + Oberschenkel zwischen Saum und Fransen).
+#   dazu Weiss = T_AshClothMask_White, Unsichtbar = M_AshUnsichtbar, Bruche = MI_AshBruche_Leinen (knielange Leinenhose aus der
+#   Cultist-Stoffhose, Standard seit 25.10. abends), BrucheMaske = T_AshClothMask_Knee (Becken, Oberschenkel, Bauch zwischen Saum und Bund).
 # Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_kleidung.py [--dry] [--check]"
 #   --dry:   zeigt je Zeile, was eingespielt würde, ändert nichts.
 #   --check: prüft nur (Dateien vorhanden, Listen im Bauteil = CSV) -> ASH-KLEIDUNG PASSED/FAILED.
@@ -21,7 +21,7 @@ TAG = "ASH-KLEIDUNG"
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = "/Game/Ash/Characters/Player/Kleidung"
 AC = f"{FOLDER}/AC_AshKleidung"
-FEST = {"Weiss": f"{FOLDER}/T_AshClothMask_White", "Unsichtbar": f"{FOLDER}/M_AshUnsichtbar", "Bruche": f"{FOLDER}/MI_AshBruche_Cultist", "BrucheMaske": f"{FOLDER}/T_AshClothMask_Shorts"}
+FEST = {"Weiss": f"{FOLDER}/T_AshClothMask_White", "Unsichtbar": f"{FOLDER}/M_AshUnsichtbar", "Bruche": f"{FOLDER}/MI_AshBruche_Leinen", "BrucheMaske": f"{FOLDER}/T_AshClothMask_Knee"}
 SLOTS = ("Body", "Legs", "Feet")
 eal = unreal.EditorAssetLibrary
 dry, check = "--dry" in sys.argv, "--check" in sys.argv

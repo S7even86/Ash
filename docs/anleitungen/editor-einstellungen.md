@@ -2513,11 +2513,12 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
   TorsoArms, Legs; White = nichts weg). Sie kommen aus Blender nach Knochen-Bereichen: `blender -b -P Tools/blender/kleidung_masken.py --
   <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
   (Multiplikation) zusammen, siehe Plan-Stand.
-- **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 25.10. abends die kurze Cultist-Lumpenhose `SK_ma_meta_tal_nrw_slave_pants_short_01`
-  (`/Game/Vendor/Cultist/…`, MetaHuman-Maß, Mannequin-Skelett, Leader-Pose) mit `MI_AshBruche_Cultist` (Leinen-Tönung über „R: Primary“,
-  multiplikativ auf die Albedo, darum Werte über 1); Einbau `kleidung_setup.py bruche_cultist`. Bei angelegter Hose schaltet
-  `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose liegt die Maske `T_AshClothMask_Shorts` (Becken + Oberschenkel nur zwischen
-  Saum z 66 und Fransenansatz z 99) auf `AshMask_Legs`. Das Epic-Stück `SK_AshBruche` (Blender-Umbau, `bruche_import`) liegt ungenutzt daneben.
+- **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 25.10. abends `SK_AshBruche_Knie`: die Cultist-Stoffhose `caster_pants_02` (MetaHuman-Maß,
+  Mannequin-Skelett aus `/Game/Vendor/Cultist`, Leader-Pose) in Blender unter dem Knie geschnitten, Bund 2 cm höher und 1,2 cm nach außen
+  (`Tools/blender/kleidung_bruche_knie.py`, Einbau `kleidung_setup.py bruche_knie`). Material `MI_AshBruche_Leinen`: Albedo neutral weiß +
+  „R: Primary“ = Leinen linear 0,50/0,37/0,21 (die Paket-Albedo ist fast schwarz, Tönung darauf gäbe nur Schlamm). Bei angelegter Hose
+  schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose liegt die Maske `T_AshClothMask_Knee` (Becken, Oberschenkel, Bauch
+  z 49–109,5 der Ruhelage, nur unter dem Stoff) auf `AshMask_Legs`. Ungenutzt daneben: `SK_AshBruche` (Epic-Umbau), `MI_AshBruche_Cultist`.
 - **Hautfarbe ohne gemalte Unterwäsche**: `MI_Body_Baked` → „Basecolor Baked“ = `T_AshBody_BC` (Kopie von `T_Body_BC`, Unterwäsche mit
   Hautfarbe übermalt: `kleidung_setup.py haut_export` → `python Tools/kleidung_haut_unterwaesche.py` → `kleidung_setup.py haut_import`).
   Das Epic-Original bleibt unangetastet. Die Bereichsmasken bleiben für richtige Kleidung und Rüstung.

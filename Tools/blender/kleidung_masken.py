@@ -36,9 +36,11 @@ BEREICHE = {
     # Kurze Lumpenhose (Cultist slave_pants_short, Saum z 65, Fransen ab z 99): Becken + Oberschenkel nur zwischen Saum und Fransenansatz,
     # sonst Löcher am Saum und in den Fransen (S7even 25.10.: „Haut clipt noch immer durch“, „keine lange Hose“).
     "Shorts": lambda b, z: (b == "pelvis" or b.startswith("thigh")) and 66.0 <= z <= 99.0,
+    # Knielange Leinenhose (Cultist-Stoffhose geschnitten, Saum z 47, Bund bis z 111): Becken, Oberschenkel und Bauch zwischen Saum und Bund
+    "Knee": lambda b, z: (b == "pelvis" or b.startswith("thigh") or b.startswith("spine")) and 49.0 <= z <= 109.5,   # Oberkante der Hose nach dem Anheben rundum ≥ 109,8
     "Waist": lambda b, z: 95.5 <= z <= 104.0 and not b.startswith(("hand", "wrist", "lowerarm", "upperarm", "index", "middle", "ring", "pinky", "thumb")),
 }
-FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6), "Pelvis": (0.9, 0.4, 0.9), "Waist": (0.2, 0.2, 0.2), "Shorts": (0.9, 0.7, 0.2)}
+FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6), "Pelvis": (0.9, 0.4, 0.9), "Waist": (0.2, 0.2, 0.2), "Shorts": (0.9, 0.7, 0.2), "Knee": (0.5, 0.3, 0.9)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=ein)
@@ -84,7 +86,7 @@ for name, test in BEREICHE.items():
     for poly in me.polygons:
         vs = list(poly.vertices)
         treffer = [test(dom[v], me.vertices[v].co.z) for v in vs]
-        if not (any(treffer) if name == "Shorts" else all(treffer)):   # Shorts: ein Punkt genügt, sonst Lücken im Schritt
+        if not (any(treffer) if name in ("Shorts", "Knee") else all(treffer)):   # Shorts/Knee: ein Punkt genügt, sonst Lücken im Schritt
             continue
         li = list(poly.loop_indices)
         # Körper-UV liegt in Kachel 1002 (x 1..2): Kachel abziehen, UE kachelt die 0..1-Textur ebenso (Wrap). Blender zählt Pixelzeilen von unten, also y nicht spiegeln.

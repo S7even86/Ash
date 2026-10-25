@@ -722,6 +722,65 @@ elif PART == "bruche_cultist":
         print(TAG, "bruche_cultist", bp_pfad.rsplit("/", 1)[1], "MH_Outfit ->", hose.get_name())
     print(TAG, "bruche_cultist fertig:", mi.get_name(), "Eltern", mi.get_editor_property("parent").get_name())
 
+elif PART == "bruche_knie":
+    # Standard-Unterhose = knielange Leinenhose (S7even 25.10. abends: „ein gutes Ergebnis“ – keine lange Hose, keine Risse, Leinen):
+    # Cultist-Stoffhose caster_pants_02 (MetaHuman-Maß) in Blender unter dem Knie geschnitten (Tools/blender/kleidung_bruche_knie.py),
+    # Interchange-Import mit dem Mannequin-Skelett des Pakets, Material: Albedo neutral weiß + Leinen-Tönung (die Paket-Albedo ist fast schwarz,
+    # 0,05 linear, eine Tönung ×10 würde nur Rauschen verstärken), Normal/ORM des Pakets bleiben. MH_Outfit in beiden Spieler-BPs.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    QUELLE = "G:/Game/Tools/blender/out/kleidung/SK_AshBruche_Knie.fbx"
+    SKEL = "/Game/Vendor/Cultist/Base/DemoContent/Mannequins/Meshes/SK_Mannequin_UE5"
+    ELTERN = "/Game/Vendor/Cultist/CharacterParts_Cultist/Materials/MI_cultist_pants_01"
+    skel = eal.load_asset(SKEL)
+    mgr = unreal.InterchangeManager.get_interchange_manager_scripted()
+    pipe = unreal.InterchangeGenericAssetsPipeline()
+    pipe.get_editor_property("common_skeletal_meshes_and_animations_properties").set_editor_property("skeleton", skel)
+    pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_tangents", True)
+    pipe.get_editor_property("mesh_pipeline").set_editor_property("build_nanite", False)
+    pipe.get_editor_property("mesh_pipeline").set_editor_property("create_physics_asset", False)
+    pipe.get_editor_property("material_pipeline").set_editor_property("import_materials", False)
+    pipe.get_editor_property("animation_pipeline").set_editor_property("import_animations", False)
+    params = unreal.ImportAssetParameters()
+    params.is_automated = True
+    params.replace_existing = True
+    params.override_pipelines = [unreal.SoftObjectPath(pipe.get_path_name())]
+    mgr.import_asset(ORDNER, unreal.InterchangeManager.create_source_data(QUELLE), params)
+    mesh = unreal.load_asset(f"{ORDNER}/SK_AshBruche_Knie")
+    if not mesh:
+        raise RuntimeError(f"{TAG}: SK_AshBruche_Knie nicht importiert")
+    mel = unreal.MaterialEditingLibrary
+    mi_pfad = f"{ORDNER}/MI_AshBruche_Leinen"
+    if eal.does_asset_exist(mi_pfad):
+        mi = eal.load_asset(mi_pfad)
+    else:
+        mi = unreal.AssetToolsHelpers.get_asset_tools().create_asset("MI_AshBruche_Leinen", ORDNER, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mi.set_editor_property("parent", eal.load_asset(ELTERN))
+    mel.set_material_instance_texture_parameter_value(mi, "Albedo", unreal.load_object(None, "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture"))
+    mel.set_material_instance_vector_parameter_value(mi, "R: Primary", unreal.LinearColor(0.50, 0.37, 0.21, 1.0))   # ungefärbtes Leinen, linear
+    mel.set_material_instance_scalar_parameter_value(mi, "R: Roughness Multiplier", 1.0)
+    mel.update_material_instance(mi)
+    eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    mesh.modify()
+    mesh.set_editor_property("materials", [unreal.SkeletalMaterial(material_interface=mi, material_slot_name=m.get_editor_property("material_slot_name")) for m in mesh.get_editor_property("materials")])
+    eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    for bp_pfad in (PLAYER, PLAYER + "_F"):
+        bp = eal.load_asset(bp_pfad)
+        if not bp:
+            continue
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = lib.get_object(lib.get_data(h))
+            if o and isinstance(o, unreal.SkeletalMeshComponent) and o.get_name().replace("_GEN_VARIABLE", "") == "MH_Outfit":
+                o.set_editor_property("skeletal_mesh_asset", mesh)
+                o.set_material(0, mi)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+        print(TAG, "bruche_knie", bp_pfad.rsplit("/", 1)[1], "MH_Outfit ->", mesh.get_name())
+    ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    b = mesh.get_imported_bounds()
+    print(TAG, "bruche_knie fertig: Verts", ss.get_num_verts(mesh, 0), "z", round(b.origin.z - b.box_extent.z, 1), "bis", round(b.origin.z + b.box_extent.z, 1), "Skelett", mesh.get_editor_property("skeleton").get_name(), "Material", mi.get_name())
+
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     n = 0
