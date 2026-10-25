@@ -130,22 +130,30 @@ for r in grooms:
         unpacked = f"{TMP}/Unpacked/{tmp_name}"
         eal.save_directory(unpacked, only_if_is_dirty=False, recursive=True)
         gefunden = [p.split(".")[0] for p in eal.list_assets(f"{unpacked}/Grooms", recursive=False, include_folder=False)]
-        # neben dem gewünschten Groom liegen dort immer die Wimpern (fest gewählt) -> nach Namen wählen
-        groom_out = [p for p in gefunden if p.split("/")[-1] == gname]
+        # nach Klasse wählen: der Creator nennt Groom und Bindung nicht einheitlich (Bürstenschnitt: Bindung heißt Hair_S_BrushCut,
+        # Groom GroomAsset_0); daneben liegen immer die Wimpern (fest gewählt) -> GroomAsset, kein Eyelashes*
+        groom_out = [p for p in gefunden if isinstance(unreal.load_asset(p), unreal.GroomAsset) and not p.split("/")[-1].startswith("Eyelashes")]
         mats = [p for p in gefunden if p.split("/")[-1].startswith("MI_WI_" + gname)]
         if len(groom_out) != 1:
-            raise RuntimeError(f"erwartet Groom {gname} in {unpacked}/Grooms, gefunden {gefunden}")
+            raise RuntimeError(f"erwartet genau ein Groom (ohne Wimpern) in {unpacked}/Grooms, gefunden {groom_out} aus {gefunden}")
         # Groom + Materialien in den Kopf-Ordner, mit sprechendem Namen
-        ziel_groom = f"{GROOMS}/{kopf}/{gname}"
-        if eal.does_asset_exist(ziel_groom):
-            eal.delete_asset(ziel_groom)
-        eal.rename_asset(groom_out[0], ziel_groom)
+        # Groom + Materialien als Kopie unter eigenem Namen <Groom>_<Kopf> (Umbenennen scheiterte an Altobjekten gleichen Namens)
+        ziel_groom = f"{GROOMS}/{kopf}/{gname}_{kopf}"
+        if eal.does_asset_exist(ziel_groom) and not eal.delete_asset(ziel_groom):
+            raise RuntimeError(f"alte Kopie {ziel_groom} ließ sich nicht löschen")
+        if not eal.duplicate_asset(groom_out[0], ziel_groom):
+            raise RuntimeError(f"Kopie {groom_out[0]} -> {ziel_groom} fehlgeschlagen")
+        mat_ziele = []
         for m in mats:
-            z = f"{GROOMS}/{kopf}/{m.split('/')[-1]}"
+            z = f"{GROOMS}/{kopf}/{m.split('/')[-1]}_{kopf}"
             if eal.does_asset_exist(z):
                 eal.delete_asset(z)
-            eal.rename_asset(m, z)
+            if not eal.duplicate_asset(m, z):
+                raise RuntimeError(f"Material-Kopie {m} -> {z} fehlgeschlagen")
+            mat_ziele.append(z)
         groom = unreal.load_asset(ziel_groom)
+        if not isinstance(groom, unreal.GroomAsset):
+            raise RuntimeError(f"{ziel_groom} ist kein GroomAsset: {groom.get_class().get_name() if groom else None}")
         bind = f"{GROOMS}/Bindings/{gname}_Kopf_{kopf}"
         if eal.does_asset_exist(bind):
             eal.delete_asset(bind)
@@ -157,7 +165,7 @@ for r in grooms:
         eal.delete_directory(unpacked)
         eal.delete_asset(tmp)
         unreal.SystemLibrary.collect_garbage()   # Texturen und Meshes des Wegwerf-Baus freigeben (Speicher!)
-        ergebnis.append({"kopf": f"Kopf_{kopf}", "groom": r["row"], "asset": ziel_groom, "binding": bind, "materialien": ";".join(f"{GROOMS}/{kopf}/{m.split('/')[-1]}" for m in mats)})
+        ergebnis.append({"kopf": f"Kopf_{kopf}", "groom": r["row"], "asset": ziel_groom, "binding": bind, "materialien": ";".join(mat_ziele)})
         print(f"{TAG} {kopf} × {r['row']} ok ({round(time.time() - t0)} s): {ziel_groom} | {len(mats)} Materialien | {bind}")
         schreibe_tabellen()
     except Exception as e:
