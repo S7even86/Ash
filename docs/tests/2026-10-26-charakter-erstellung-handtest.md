@@ -1,0 +1,27 @@
+# Handtest: Charakter-Erstellung vor Spielbeginn (26.10.2026)
+
+Gebaut im Chat „Charakter-Erstellung“ (25./26.10.), Plan Teil 1 Aufgaben 0–5. Prüfungen per Skript grün: `check_figur.py` (standard, teile,
+unbekannt, ich_sicht, datei, respawn), `check_figur_menu.py`, `check_player_hair.py`. Was hier steht, hat noch kein Mensch gesehen.
+Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact/GYqohVKzbxcYXo9CeEZAno (Urteile in der Sammlung `handtest`).
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 1 | Hauptmenü → Neues Spiel | Fenster „Deine Figur“ öffnet | Siegelbild weg, die Figur steht beleuchtet vor dunklem Grund, rechts acht Zeilen Kopf · Haut · Haar · Haarfarbe · Bart · Bartfarbe · Brauen · Augen, darunter Drehen ‹ ›, Gesicht, Zufall; Kachel „Frau“ grau |
+| 2 | Fenster | Zeile Haar mit ‹ › durchschalten | Jede der 8 Frisuren sitzt auf dem Kopf (keine schwebenden oder verschobenen Haare), Kamera fährt ans Gesicht, Wert-Text wechselt |
+| 3 | Fenster | Zeile Bart und Brauen durchschalten | Bärte und Brauen sitzen; „Rasiert“ = kein Bart |
+| 4 | Fenster | Haarfarbe und Bartfarbe durchschalten | Farben ändern sich sichtbar an Haar und Bart (Schwarz bis Grau, Rot deutlich) |
+| 5 | Fenster | Hautton durchschalten | Gesicht und Körper ändern sich gemeinsam, keine Naht am Hals; Kamera fährt zurück auf die ganze Figur |
+| 6 | Fenster | Augen durchschalten, Gesicht-Knopf | Irisfarbe wechselt (Blau/Grün deutlich); Gesicht/Ganz schaltet die Kamera |
+| 7 | Fenster | Drehen ‹ › | Figur dreht sich um 30° je Klick |
+| 8 | Fenster | Zufall | Alle acht Zeilen ändern sich, Figur folgt |
+| 9 | Fenster → Ins Tal | Spiel startet | Die Figur im Tal sieht aus wie im Fenster (Kopf, Haar, Bart, Brauen, Farben) |
+| 10 | Im Tal | Sterben und aufwachen | Gleiche Figur nach dem Wiedererscheinen |
+| 11 | Im Tal | Ich-Sicht (V) | Kein Kopf, keine Haare vor der Kamera |
+| 12 | Hauptmenü | Erneut Neues Spiel | Fenster zeigt die zuletzt gewählte Figur (Figur-Datei `Ash/Saved/SaveGames/AshFigur.sav`) |
+| 13 | Hauptmenü → Zurück | Fenster schließen | Siegelbild und Liste wieder da |
+| 14 | Koop (2 Fenster oder Freund) | Gast wählt eine andere Figur und tritt bei | Host sieht die Gast-Figur, Gast sieht die Host-Figur; Spätbeitritt ebenso |
+| 15 | Welt laden | Spielstand laden | Figur aus der Figur-Datei (nicht aus dem Spielstand) |
+| 16 | Fenster | Hautton „Dunkel“ und „Braun“ | Farbton prüfen: zu rötlich? Werte in `Tools/ash_tables/ash_figur_farben.csv` (p1 Rot, p2 Helligkeit) nachstellen, dann `apply_figur.py` |
+
+Bekannt und offen: Name = Steam-Name (kein Name-Feld); Frau kommt als eigener Abend; Narben/Tätowierungen/Sommersprossen/Alter/Schmutz = Teil 2;
+Übersetzung der Zeilen-Texte (fest deutsch); Maus-Drehen (nur Knöpfe); Köpfe K2–K4 erst nach der Gesichtswahl im Creator.

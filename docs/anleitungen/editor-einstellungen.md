@@ -2573,3 +2573,23 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
 **Danach (Claude):** `Tools/figur_bindungen.py` baut je Kopf die Groom-Bindungen, `apply_figur.py` spielt die Köpfe in die Listen ein,
 `check_player_hair.py` prüft, dass auf keiner Stufe gebackene Frisur sichtbar ist. Die Gesichts-Meshes liegen unter
 `/Game/MetaHumans/MH_Ash_M_K<n>/Face/SKM_MH_Ash_M_K<n>_FaceMesh`; in `ash_figur_teile.csv` steht je Kopf eine Zeile `Kopf_K<n>`.
+
+## 55. Charakter-Erstellung – wo stelle ich was ein? (25./26.10.)
+
+- **Teile und Farben:** `Tools/ash_tables/ash_figur_teile.csv` (Kopf/Haar/Bart/Brauen; Reihenfolge = Index, 0 = Standardfigur),
+  `ash_figur_farben.csv` (Hautton p1 Rot/p2 Helligkeit, Haarfarbe Melanin/Rötung, Augen Hue/Value), `ash_figur_grooms.csv` und
+  `ash_figur_bindungen.csv` (von `figur_grooms_build.py` geschrieben). Einspielen: `ue_remote.py "Tools/ash_tables/apply_figur.py"`, prüfen `--check`.
+- **Neue Frisur/Bart/Brauen:** Zeile in `ash_figur_teile.csv` (Plugin-Groom `/MetaHumanCharacter/Optional/Grooms/GroomAssets/…`), dann je Kopf
+  `ue_remote.py "Tools/figur_grooms_build.py K1 Haar_Neu" --timeout 900` (Creator-Build ≈ 2 min, Editor-Speicher beachten), dann `apply_figur.py`.
+- **Neuer Kopf:** Kopie `Koepfe/MH_Ash_M_K<n>`, Gesicht im Creator wählen (Remove Rig → Presets → Create Full Rig → speichern), dann
+  `figur_koepfe.py K<n>` (Optimized/High, ohne Haar), Zeile `Kopf_K<n>` in die Teile-Tabelle, alle Grooms per `figur_grooms_build.py K<n>`.
+- **Standardfigur:** `Tools/figur_standard_kahl.py` (K1-Gesicht, Grooms aus `MH_Ash_M/Grooms` mit Bindungen `Std_*_K1`).
+- **Fenster:** `Tools/add_figur_menu.mjs alles` (Elemente, Bauteil-Helfer, Funktionen) + `setup_figur.py speichern_menu`; Bühne in der
+  Menü-Karte `setup_figur.py buehne` (FigurPlatz, CamFigur, Lichter). Kamera-Stellungen stehen in `FigurGesicht` (Ganz −420/0/100 FOV 50, Gesicht −95/0/158 FOV 30).
+- **Übergabe ins Spiel:** keine eigene Replikation. Das Fenster schreibt die Wahl in ESRPGs `UI_MainMenu.HairTypeIndex/HairColorIndex/PantsColorIndex/SkinColorIndex`
+  (je zwei Felder: Index·100+Index), ESRPG trägt sie in die Spielerdaten, repliziert und speichert sie; `AC_AshFigur.Abgleich` liest sie alle 0,5 s.
+  Die vier ESRPG-Listen an `BP_AshPlayerCharacter` haben 800 Einträge (`figur_esrpg_listen.py`), sonst verwirft ESRPG die Indizes.
+- **Prüfungen:** `bash Tools/run_check.sh "Tools/check_figur.py <standard|teile|unbekannt|ich_sicht|datei|respawn>" ASH-FIGURCHECK`,
+  `bash Tools/run_check.sh Tools/check_figur_menu.py ASH-FIGURMENU` (lädt die Menü-Karte, danach zurück), `check_player_hair.py`.
+- **DSL-Lehren:** Funktionen mit Ablauf-Pin immer `bind`en, nie inline; eine positionale Rückgabe-Liste; `MakeArray` nur ein Pin (Clear+Add);
+  kein `%` (Floor + Differenz); eigene Ereignisse ohne typisierte Parameter; `Set*ParameterValueonMaterials` statt MID-Casts.
