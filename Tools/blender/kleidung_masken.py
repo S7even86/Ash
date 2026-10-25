@@ -1,0 +1,94 @@
+# Kleidung Aufgabe 2 (Plan docs/superpowers/plans/2026-10-25-kleidung.md): Ausblend-Masken in der Körper-UV des MetaHuman.
+# Eingabe: FBX-Export des Körpers SKM_MH_Ash_M_BodyMesh (mit Gewichten). Je Bereich eine Maske: weiß = Haut bleibt, schwarz = Haut weg.
+# Ein Dreieck wird schwarz, wenn alle drei Ecken ihren stärksten Gewichts-Knochen im Bereich haben. Bereiche nach Knochen:
+#   Forearms = Unterarme (lowerarm*, wrist*)      -> unter langen Ärmeln
+#   Calves   = Unterschenkel (calf*)              -> unter Hosen
+#   Feet     = Füße (foot*, ball*, *toe*)         -> unter Stiefeln/Schuhen
+#   Thighs   = Oberschenkel (thigh*)              -> unter Hosen, falls sie durchstoßen
+#   UpperArms = Oberarme (upperarm*)              -> unter Ärmeln von Wams/Tunika
+# Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P Tools/blender/kleidung_masken.py -- <koerper.fbx> <ausordner> [groesse=1024]
+# Ausgabe: <ausordner>/T_AshClothMask_<Bereich>.png (+ Uebersicht.png: alle Bereiche farbig zur Kontrolle)
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Vector
+
+args = sys.argv[sys.argv.index("--") + 1:]
+ein, aus = args[0], args[1]
+N = int(args[2]) if len(args) > 2 else 1024
+os.makedirs(aus, exist_ok=True)
+BEREICHE = {
+    "Forearms": lambda b: b.startswith("lowerarm") or b.startswith("wrist"),
+    "Calves": lambda b: b.startswith("calf"),
+    "Feet": lambda b: b.startswith("foot") or b.startswith("ball") or "toe" in b,
+    "Thighs": lambda b: b.startswith("thigh"),
+    "UpperArms": lambda b: b.startswith("upperarm"),
+}
+FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1)}
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.fbx(filepath=ein)
+mesh = max((o for o in bpy.data.objects if o.type == "MESH"), key=lambda o: len(o.data.vertices))
+me = mesh.data
+uv = me.uv_layers.active.data
+namen = {g.index: g.name for g in mesh.vertex_groups}
+dom = []
+for v in me.vertices:
+    best = max(v.groups, key=lambda g: g.weight, default=None)
+    dom.append(namen.get(best.group, "") if best else "")
+print("MASKEN", mesh.name, len(me.vertices), "Ecken,", len(me.polygons), "Flächen, UV", me.uv_layers.active.name)
+
+
+def dreieck(px, a, b, c, farbe):
+    """Dreieck in Pixelkoordinaten füllen (einfacher Scanline-Füller mit 1 px Rand nach außen)."""
+    xs = [a.x, b.x, c.x]
+    ys = [a.y, b.y, c.y]
+    y0, y1 = max(int(min(ys)) - 1, 0), min(int(max(ys)) + 2, N - 1)
+    x0, x1 = max(int(min(xs)) - 1, 0), min(int(max(xs)) + 2, N - 1)
+
+    def kante(p, q, r):
+        return (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)
+
+    fl = kante(a, b, c)
+    if abs(fl) < 1e-9:
+        return
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            p = Vector((x + 0.5, y + 0.5))
+            w0, w1, w2 = kante(b, c, p), kante(c, a, p), kante(a, b, p)
+            # 1 px Toleranz, damit keine Nähte bleiben
+            tol = -1.5 * max(abs(fl) ** 0.5, 1.0)
+            if (w0 >= tol and w1 >= tol and w2 >= tol) if fl > 0 else (w0 <= -tol and w1 <= -tol and w2 <= -tol):
+                i = (y * N + x) * 4
+                px[i:i + 3] = farbe
+
+
+uebersicht = [1.0] * (N * N * 4)
+for name, test in BEREICHE.items():
+    px = [1.0] * (N * N * 4)
+    n = 0
+    for poly in me.polygons:
+        vs = list(poly.vertices)
+        if not all(test(dom[v]) for v in vs):
+            continue
+        li = list(poly.loop_indices)
+        # Körper-UV liegt in Kachel 1002 (x 1..2): Kachel abziehen, UE kachelt die 0..1-Textur ebenso (Wrap). Blender zählt Pixelzeilen von unten, also y nicht spiegeln.
+        pts = [Vector(((uv[l].uv.x - math.floor(uv[l].uv.x)) * N, (uv[l].uv.y - math.floor(uv[l].uv.y)) * N)) for l in li]
+        for k in range(1, len(pts) - 1):
+            dreieck(px, pts[0], pts[k], pts[k + 1], (0.0, 0.0, 0.0))
+            dreieck(uebersicht, pts[0], pts[k], pts[k + 1], FARBEN[name])
+        n += 1
+    img = bpy.data.images.new(name, N, N, alpha=False)
+    img.pixels.foreach_set(px)
+    img.filepath_raw = os.path.join(aus, f"T_AshClothMask_{name}.png")
+    img.file_format = "PNG"
+    img.save()
+    print("MASKE", name, n, "Flächen ->", img.filepath_raw)
+img = bpy.data.images.new("Uebersicht", N, N, alpha=False)
+img.pixels.foreach_set(uebersicht)
+img.filepath_raw = os.path.join(aus, "Uebersicht.png")
+img.file_format = "PNG"
+img.save()
+print("MASKEN fertig", aus)

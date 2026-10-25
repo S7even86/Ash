@@ -266,6 +266,147 @@ elif PART == "leder_material":
         eal.save_loaded_asset(mesh, only_if_is_dirty=False)
         print(TAG, name, [(str(m.get_editor_property("material_slot_name")), m.get_editor_property("material_interface").get_name() if m.get_editor_property("material_interface") else None) for m in unreal.load_asset(f"{ORDNER}/{name}").get_editor_property("materials")])
 
+elif PART == "material":
+    # Aufgabe 2: eigenes Körper-Elternmaterial mit drei Masken-Eingaben.
+    # Kette heute: MI_Body_Baked -> MI_Head_Baked_LOD0 (auch Gesicht!) -> M_skin_unified_baked (Epic, Opaque, kein Opacity-Mask-Eingang).
+    # Neu: MI_Body_Baked -> MI_AshBody_Base (Kopie von MI_Head_Baked_LOD0) -> M_AshSkinBaked (Kopie des Epic-Materials, Masked,
+    # AshMask_Body * AshMask_Legs * AshMask_Feet (Rot-Kanal) -> Opacity Mask). Mehrfach ausführbar.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    SRC_M = "/Game/MetaHumans/Common/Lookdev_UHM/Skin/Materials/M_skin_unified_baked"
+    SRC_MI = "/Game/MetaHumans/Common/Lookdev_UHM/Skin/Materials/Baked/MI_Head_Baked_LOD0"
+    BODY_MI = "/Game/MetaHumans/MH_Ash_M/Body/Materials/MI_Body_Baked"
+    mel = unreal.MaterialEditingLibrary
+    weiss = unreal.load_asset(f"{ORDNER}/T_AshClothMask_White")   # eigene weiße Maske (TC_MASKS), passt zum Sampler-Typ Masks
+    if not eal.does_asset_exist(f"{ORDNER}/M_AshSkinBaked"):
+        eal.duplicate_asset(SRC_M, f"{ORDNER}/M_AshSkinBaked")
+    m = unreal.load_asset(f"{ORDNER}/M_AshSkinBaked")
+    vorhanden = {}
+    for e in (mel.get_material_expressions(m) if hasattr(mel, "get_material_expressions") else []):
+        if isinstance(e, unreal.MaterialExpressionTextureSampleParameter2D) and str(e.get_editor_property("parameter_name")).startswith("AshMask_"):
+            vorhanden[str(e.get_editor_property("parameter_name"))] = e
+    knoten = []
+    for i, slot in enumerate(("Body", "Legs", "Feet")):
+        name = f"AshMask_{slot}"
+        e = vorhanden.get(name)
+        if not e:
+            e = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -1200, -800 + i * 260)
+            e.set_editor_property("parameter_name", name)
+            e.set_editor_property("texture", weiss)
+            e.set_editor_property("group", "AshKleidung")
+        # Sampler-Typ muss zur Textur-Kompression passen (TC_MASKS <-> Masks), sonst verwirft UE die Textur und nimmt die Standardtextur
+        e.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+        e.set_editor_property("texture", weiss)
+        knoten.append(e)
+    if not vorhanden:
+        mul1 = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -900, -700)
+        mul2 = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -700, -650)
+        mel.connect_material_expressions(knoten[0], "R", mul1, "A")
+        mel.connect_material_expressions(knoten[1], "R", mul1, "B")
+        mel.connect_material_expressions(mul1, "", mul2, "A")
+        mel.connect_material_expressions(knoten[2], "R", mul2, "B")
+        mel.connect_material_property(mul2, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+    # Das Epic-Material nutzt gebündelte Materialattribute (use_material_attributes): der einzelne Opacity-Mask-Pin wird ignoriert.
+    # Darum: Attribute aufbrechen und mit der Maske als OpacityMask neu zusammensetzen (Break -> Make -> Material Attributes).
+    ma_in = mel.get_material_property_input_node(m, unreal.MaterialProperty.MP_MATERIAL_ATTRIBUTES)
+    if ma_in and not (isinstance(ma_in, unreal.MaterialExpressionMakeMaterialAttributes) and ma_in.get_editor_property("desc") == "AshKleidung"):
+        mul_out = mel.get_material_property_input_node(m, unreal.MaterialProperty.MP_OPACITY_MASK)
+        brk = mel.create_material_expression(m, unreal.MaterialExpressionBreakMaterialAttributes, -500, -300)
+        mk = mel.create_material_expression(m, unreal.MaterialExpressionMakeMaterialAttributes, -150, -300)
+        mk.set_editor_property("desc", "AshKleidung")
+        mel.connect_material_expressions(ma_in, "", brk, "Attr")
+        pins = ["BaseColor", "Metallic", "Specular", "Roughness", "Anisotropy", "EmissiveColor", "Opacity", "Normal", "Tangent", "WorldPositionOffset",
+                "SubsurfaceColor", "ClearCoat", "ClearCoatRoughness", "AmbientOcclusion", "Refraction", "PixelDepthOffset", "ShadingModel", "Displacement"] + [f"CustomizedUV{i}" for i in range(8)]
+        fehl = [pn for pn in pins if not mel.connect_material_expressions(brk, pn, mk, pn)]
+        ok_mask = mel.connect_material_expressions(mul_out, "", mk, "OpacityMask")
+        ok_out = mel.connect_material_property(mk, "", unreal.MaterialProperty.MP_MATERIAL_ATTRIBUTES)
+        print(TAG, "material: Attribute neu gebündelt; nicht verbundene Pins:", fehl or "keine", "| Maske", ok_mask, "| Ausgang", ok_out)
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    m.set_editor_property("opacity_mask_clip_value", 0.33)
+    mel.recompile_material(m)
+    eal.save_loaded_asset(m, only_if_is_dirty=False)
+    if not eal.does_asset_exist(f"{ORDNER}/MI_AshBody_Base"):
+        eal.duplicate_asset(SRC_MI, f"{ORDNER}/MI_AshBody_Base")
+    base = unreal.load_asset(f"{ORDNER}/MI_AshBody_Base")
+    if base.get_editor_property("parent") != m:
+        mel.set_material_instance_parent(base, m)
+    eal.save_loaded_asset(base, only_if_is_dirty=False)
+    body_mi = unreal.load_asset(BODY_MI)
+    if body_mi.get_editor_property("parent") != base:
+        mel.set_material_instance_parent(body_mi, base)
+    eal.save_loaded_asset(body_mi, only_if_is_dirty=False)
+    kette = []
+    cur = body_mi
+    while isinstance(cur, unreal.MaterialInstance):
+        kette.append(cur.get_name()); cur = cur.get_editor_property("parent")
+    kette.append(cur.get_name())
+    print(TAG, "material", "Kette:", " -> ".join(kette), "| Blend", m.get_editor_property("blend_mode"), "| Masken:", [str(k.get_editor_property("parameter_name")) for k in knoten],
+          "| Gesicht unverändert:", unreal.load_asset(SRC_MI).get_editor_property("parent").get_name())
+
+elif PART == "masken_import":
+    # Bereichs-Masken aus Tools/blender/kleidung_masken.py nach /Game/Ash/Characters/Player/Kleidung (Graustufen, kein sRGB)
+    import glob
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    tasks = []
+    for f in sorted(glob.glob("G:/Game/Tools/blender/out/kleidung/masken/T_AshClothMask_*.png")):
+        t = unreal.AssetImportTask()
+        for k, v in (("filename", f), ("destination_path", ORDNER), ("automated", True), ("save", True), ("replace_existing", True)):
+            t.set_editor_property(k, v)
+        tasks.append(t)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks(tasks)
+    out = []
+    for t in tasks:
+        for p in t.get_editor_property("imported_object_paths"):
+            tex = unreal.load_asset(str(p))
+            tex.set_editor_property("srgb", False)
+            tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+            tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+            eal.save_loaded_asset(tex, only_if_is_dirty=False)
+            out.append(tex.get_name())
+    print(TAG, "masken_import", out)
+
+elif PART == "masken_probe":
+    # Aufgabe 2 Probe ohne Play: Körper (ohne Kleidung) zweimal nebeneinander, rechts mit Masken Unterarme/Unterschenkel/Füße;
+    # dynamische Materialinstanz auf dem Schauspieler. Foto -> Ash/Saved/KleidungSichtung/07_Masken_probe.png
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+    seq = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/MH/AS_BH_Idle_Seq_MH")
+    BASIS = unreal.Vector(-230000.0, -230000.0, 0.0)
+    neu = []
+    for k, masken in enumerate((None, ("Forearms", "Calves", "Feet"), ("UpperArms", "Thighs", "Feet"), ("Black", "White", "White"))):   # 4. Figur: ganz schwarz = Pipeline-Test
+        ort = BASIS + unreal.Vector(0.0, k * 120.0, 0.0)
+        act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, ort, unreal.Rotator(roll=0, pitch=0, yaw=90))
+        act.set_actor_label(f"AshProbe_Maske_{k}")
+        c = act.skeletal_mesh_component
+        c.set_editor_property("skeletal_mesh_asset", unreal.load_asset(BODY))
+        c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+        c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=seq, saved_looping=False, saved_playing=False, saved_position=0.0))
+        a2 = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, ort, unreal.Rotator(roll=0, pitch=0, yaw=90))
+        a2.set_actor_label(f"AshProbe_Maske_{k}_Kopf")
+        a2.skeletal_mesh_component.set_editor_property("skeletal_mesh_asset", unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Face/SKM_MH_Ash_M_FaceMesh"))
+        a2.skeletal_mesh_component.set_leader_pose_component(c, True, False)
+        if masken:
+            mid = c.create_dynamic_material_instance(0)
+            for slot, name in zip(("Body", "Legs", "Feet"), masken):
+                mid.set_texture_parameter_value(f"AshMask_{slot}", unreal.load_asset(f"{ORDNER}/T_AshClothMask_{name}"))
+        neu += [act, a2]
+    st = {"i": 0}
+
+    def tick(dt):
+        st["i"] += 1
+        if st["i"] == 5:
+            ues.set_level_viewport_camera_info(BASIS + unreal.Vector(-400.0, 180.0, 100.0), unreal.Rotator(roll=0, pitch=-2, yaw=0))
+        if st["i"] == 20:
+            unreal.AutomationLibrary.take_high_res_screenshot(1600, 900, "G:/Game/Ash/Saved/KleidungSichtung/07_Masken_probe.png")
+        if st["i"] >= 20 and (os.path.exists("G:/Game/Ash/Saved/KleidungSichtung/07_Masken_probe.png") or st["i"] > 900):
+            unreal.unregister_slate_post_tick_callback(st["h"])
+            for a in neu:
+                eas.destroy_actor(a)
+            print(TAG, "masken_probe Foto", os.path.exists("G:/Game/Ash/Saved/KleidungSichtung/07_Masken_probe.png"))
+
+    st["h"] = unreal.register_slate_post_tick_callback(tick)
+    print(TAG, "masken_probe aufgebaut")
+
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     n = 0
