@@ -82,10 +82,12 @@ print(TAG, "auswahl jetzt:", [str(x)[:80] for x in sel])
 # 3) Backen (Assemble) wie der Knopf im Creator
 params = unreal.MetaHumanCharacterEditorBuildParameters()
 params.set_editor_property("name_override", name)
-try:
-    params.set_editor_property("pipeline_quality", unreal.MetaHumanQualityLevel.MEDIUM)   # „Optimized“ wie MH_Ash_M
-except Exception as e:
-    print(TAG, "qualität nicht gesetzt:", e, "| werte:", [x for x in dir(unreal) if "Quality" in x and "MetaHuman" in x])
+# Pipeline „Optimized“ wie MH_Ash_M (4 Gesichts-Stufen, Slots head_LOD1/LOD3/LOD57); „Cinematic“ gäbe 8 Stufen und andere Slots,
+# dann passen LODSync-Zuordnung und UseUnbakedScalpSkin nicht mehr (Befund 25.10. abends: Haare unsichtbar).
+PT = unreal.MetaHumanDefaultPipelineType
+print(TAG, "pipeline-typen:", [x for x in dir(PT) if x.isupper()])
+params.set_editor_property("pipeline_type", getattr(PT, "OPTIMIZED"))
+params.set_editor_property("pipeline_quality", unreal.MetaHumanQualityLevel.HIGH)   # High = Stufen 1/3/5/7 wie MH_Ash_M; Medium ließe LOD1 weg (3 Stufen)
 print(TAG, "params:", params.export_text() if hasattr(params, "export_text") else params)
 print(TAG, "kann bauen:", sub.can_build_meta_human(mh, True))
 t0 = time.time()
