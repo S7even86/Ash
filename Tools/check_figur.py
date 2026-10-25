@@ -69,6 +69,15 @@ def name_of(path):
     return path.split("/")[-1].split(".")[0] if path else None
 
 
+def setze(w):
+    def f():
+        ac = figur()
+        if ac is None:
+            err("AC_AshFigur fehlt an der Figur"); return
+        ac.call_method("SetzeFigurLokal", (w, "Prüfling"))
+    return f
+
+
 def nicht_gebaut(was):
     def f():
         err(f"{was}: noch nicht gebaut (Plan Aufgabe offen)")
@@ -111,14 +120,6 @@ elif PART == "teile":
     TESTWAHL = dict(Kopf="Kopf_K1", Hautton="Haut_Dunkel", Haar="Haar_BuzzCut", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Kurz",
                     Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau")
 
-    def setze(w):
-        def f():
-            ac = figur()
-            if ac is None:
-                err("AC_AshFigur fehlt an der Figur"); return
-            ac.call_method("SetzeFigurLokal", (w, "Prüfling"))
-        return f
-
     def param_skalar(comp, slot_name, param):
         idx = comp.get_material_index(slot_name)
         m = comp.get_material(idx)
@@ -160,9 +161,45 @@ elif PART == "teile":
     STEPS = [(6.0, setze(wahl(**TESTWAHL))), (7.5, pruefe_teile),
              (8.0, setze(wahl(**dict(TESTWAHL, Haar="Haar_Keins")))), (9.0, pruefe_kahl), (9.5, None)]
 elif PART == "unbekannt":
-    STEPS = [(6.0, nicht_gebaut("unbekannt")), (6.5, None)]
+    # Zeilennamen, die es nicht (mehr) gibt -> Bauteile bleiben wie im Blueprint (Standardfigur), keine Fehlerzeile mit AshFigur im Protokoll
+    def setze_unbekannt():
+        figur().call_method("SetzeFigurLokal", (wahl(Kopf="Kopf_Gibtsnicht", Haar="Haar_Weg", Hautton="Haut_Nirgends", Bart="Bart_Fremd", Augenfarbe="Augen_X"), "Prüfling"))
+
+    def pruefe_unbekannt():
+        p = pawn()
+        m = teil("MH_Face", p).get_editor_property("skeletal_mesh_asset")
+        if not m or m.get_name() != K1_FACE:
+            err(f"unbekannter Kopf: MH_Face trägt {m.get_name() if m else None}, erwartet Standard {K1_FACE}")
+        g = teil("MH_Hair", p); ga = g.get_editor_property("groom_asset") if g else None
+        if not ga or ga.get_name() != "GroomAsset_0":
+            err(f"unbekanntes Haar: MH_Hair trägt {ga.get_name() if ga else None}, erwartet Standard GroomAsset_0")
+        log = open("G:/Game/Ash/Saved/Logs/" + os.path.basename(sorted(__import__('glob').glob("G:/Game/Ash/Saved/Logs/Ash*.log"), key=os.path.getmtime)[-1]), encoding="utf-8", errors="ignore").read()[-200000:]
+        schlecht = [z for z in log.splitlines() if "AshFigur" in z and ("Error" in z or "Accessed None" in z)]
+        if schlecht:
+            err(f"Fehlerzeilen mit AshFigur im Protokoll: {schlecht[-1][:160]}")
+
+    STEPS = [(6.0, setze_unbekannt), (7.5, pruefe_unbekannt), (8.0, None)]
 elif PART == "ich_sicht":
-    STEPS = [(6.0, nicht_gebaut("ich_sicht")), (6.5, None)]
+    # Ich-Sicht an -> neuer Kopf und Grooms ausgeblendet, Körper sichtbar (Taste V = AshCameraMode.SetFirstPerson wie check_first_person.py)
+    def fp(an):
+        def f():
+            cm = next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshCameraMode")
+            cm.call_method("SetFirstPerson", (an, False))
+        return f
+
+    def pruefe_fp():
+        p = pawn()
+        # Ich-Sicht = Owner No See auf Bauteilen mit Tag AshHideInFirstPerson (Tools/add_first_person.mjs), nicht Sichtbarkeit
+        for n in ("MH_Face", "MH_Hair", "MH_Beard", "MH_Eyebrows"):
+            c = teil(n, p)
+            if not c or not c.component_has_tag("AshHideInFirstPerson"):
+                err(f"Ich-Sicht: {n} ohne Tag AshHideInFirstPerson")
+            elif not c.get_editor_property("owner_no_see"):
+                err(f"Ich-Sicht: {n} für den eigenen Blick nicht ausgeblendet")
+        if p.get_editor_property("mesh").get_editor_property("owner_no_see"):
+            err("Ich-Sicht: Körper ausgeblendet")
+
+    STEPS = [(6.0, setze(wahl(Kopf="Kopf_K1", Haar="Haar_Messy", Bart="Bart_Voll", Brauen="Brauen_Dense"))), (7.0, fp(True)), (8.5, pruefe_fp), (9.0, fp(False)), (9.5, None)]
 elif PART == "datei":
     STEPS = [(6.0, nicht_gebaut("datei")), (6.5, None)]
 elif PART == "name":
