@@ -2514,7 +2514,7 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
   <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
   (Multiplikation) zusammen, siehe Plan-Stand.
 - **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 25.10. abends `SK_AshBruche_Knie`: die Cultist-Stoffhose `caster_pants_02` (MetaHuman-Maß,
-  Mannequin-Skelett aus `/Game/Vendor/Cultist`, Leader-Pose) in Blender unter dem Knie geschnitten, Bund 2 cm höher und 1,2 cm nach außen
+  Mannequin-Skelett aus `/Game/Vendor/Cultist`, Leader-Pose) in Blender unter dem Knie geschnitten, Bund 2 cm höher und nur hinten bis 1,2 cm nach außen (vorn anliegend)
   (`Tools/blender/kleidung_bruche_knie.py`, Einbau `kleidung_setup.py bruche_knie`). Material `MI_AshBruche_Leinen`: Albedo neutral weiß +
   „R: Primary“ = Leinen linear 0,50/0,37/0,21 (die Paket-Albedo ist fast schwarz, Tönung darauf gäbe nur Schlamm). Bei angelegter Hose
   schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose liegt die Maske `T_AshClothMask_Knee` (Becken, Oberschenkel, Bauch

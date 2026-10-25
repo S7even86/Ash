@@ -27,16 +27,20 @@ bmesh.ops.delete(bm, geom=weg, context="FACES")
 for v in bm.verts:
     if v.is_boundary and v.co.z < schnitt + 1.5 * einheit:
         v.co.z = schnitt
-# Bund (oberste 6 cm) 1,2 cm nach außen und 2 cm höher, damit der Rücken in der Spielhaltung nicht über den Bund stößt
-# (Maske Knee endet bei z 109,5; Oberkante der Hose war rundum 107,8–110,9; 5 mm reichten nicht)
+# Bund (oberste 6 cm) 2 cm höher und nur HINTEN bis 1,2 cm nach außen (vorn 1 mm): hinten stieß der Rücken in der Spielhaltung über den
+# Bund (Maske Knee endet bei z 109,5), vorn stand der Bund mit 1,2 cm rundum zu weit vom Bauch ab (S7even 25.10. abends: „sitzt zu weit vorne“).
+# Vorn/hinten: der MetaHuman-Körper schaut im Modellraum nach -Y (gemessen: Zehen minus Fußwurzel = (0, -1, 0)), hinten ist also +Y.
 mx = sum(v.co.x for v in bm.verts) / len(bm.verts); my = sum(v.co.y for v in bm.verts) / len(bm.verts)
 z_top = max(v.co.z for v in bm.verts)
+hinten = Vector((0.0, 1.0, 0.0))
 for v in bm.verts:
     if v.co.z > z_top - 6.0 * einheit:
         t = min(1.0, (v.co.z - (z_top - 6.0 * einheit)) / (4.0 * einheit))
         r = Vector((v.co.x - mx, v.co.y - my, 0.0))
         if r.length > 1e-6:
-            v.co += r.normalized() * (1.2 * einheit * t)
+            rn = r.normalized()
+            anteil = max(0.0, rn.dot(hinten))          # 1 = genau hinten, 0 = Seite/vorn
+            v.co += rn * ((0.1 + 1.1 * anteil) * einheit * t)
         v.co.z += 2.0 * einheit * t
 bm.to_mesh(hose.data); bm.free(); hose.data.update()
 hose.name = hose.data.name = "SK_AshBruche_Knie"

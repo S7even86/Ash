@@ -772,11 +772,14 @@ elif PART == "bruche_knie":
         for h in sds.k2_gather_subobject_data_for_blueprint(bp):
             o = lib.get_object(lib.get_data(h))
             if o and isinstance(o, unreal.SkeletalMeshComponent) and o.get_name().replace("_GEN_VARIABLE", "") == "MH_Outfit":
+                if o.get_editor_property("skeletal_mesh_asset") == mesh and o.get_material(0) == mi:
+                    print(TAG, "bruche_knie", bp_pfad.rsplit("/", 1)[1], "MH_Outfit schon richtig – BP nicht angefasst (andere Chats arbeiten darin)")
+                    break
                 o.set_editor_property("skeletal_mesh_asset", mesh)
                 o.set_material(0, mi)
-        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
-        eal.save_loaded_asset(bp, only_if_is_dirty=False)
-        print(TAG, "bruche_knie", bp_pfad.rsplit("/", 1)[1], "MH_Outfit ->", mesh.get_name())
+                unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+                eal.save_loaded_asset(bp, only_if_is_dirty=False)
+                print(TAG, "bruche_knie", bp_pfad.rsplit("/", 1)[1], "MH_Outfit ->", mesh.get_name())
     ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
     b = mesh.get_imported_bounds()
     print(TAG, "bruche_knie fertig: Verts", ss.get_num_verts(mesh, 0), "z", round(b.origin.z - b.box_extent.z, 1), "bis", round(b.origin.z + b.box_extent.z, 1), "Skelett", mesh.get_editor_property("skeleton").get_name(), "Material", mi.get_name())
