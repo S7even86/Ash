@@ -407,6 +407,90 @@ elif PART == "masken_probe":
     st["h"] = unreal.register_slate_post_tick_callback(tick)
     print(TAG, "masken_probe aufgebaut")
 
+elif PART == "unterkleidung":
+    # Unterkleidung (S7even 24./25.10.: „das weiße Hemd passt nicht zum Mittelalter … man braucht einen Standard“): eigene Instanzen
+    # MI_AshUnderwear_Shirt/Short (Kopien der MetaHuman-Standardinstanzen, bleiben bei einem Neuzusammenbau des MetaHuman erhalten),
+    # ungefärbtes Leinen: beige Grundfarbe, Leinwandbindung statt Strick, keine Knötchen, matt. Alle Materialplätze des Standardstücks
+    # MH_Ash_M_Outfits (4 Detailstufen × Hemd/Bruche) zeigen danach auf die neuen Instanzen.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    SRC = "/Game/MetaHumans/MH_Ash_M/Clothing/MI_WI_DefaultGarment_M_DG_bodyShapeA_"
+    mel = unreal.MaterialEditingLibrary
+    leinen = unreal.LinearColor(0.56, 0.45, 0.29, 1.0)       # ungefärbtes Leinen, linear, warm (sRGB etwa 198/178/146)
+    leinen_hell = unreal.LinearColor(0.62, 0.52, 0.36, 1.0)
+    tex = {n: unreal.load_asset(p) for n, p in (("weave", "/Game/MetaHumans/Common/Optional/Clothing/Common/Materials/Textures/micro_weave_plain"),
+                                                ("weave_n", "/Game/MetaHumans/Common/Optional/Clothing/Common/Materials/Textures/micro_weave_plain_normal"))}
+    if not all(tex.values()):
+        # Texturen liegen woanders: aus der Quell-Instanz holen (Parameter B_DetailTex_Color / B_detailTex_normal)
+        q = unreal.load_asset(SRC + "Shirt")
+        tex["weave"] = tex["weave"] or mel.get_material_instance_texture_parameter_value(q, "B_DetailTex_Color")
+        tex["weave_n"] = tex["weave_n"] or mel.get_material_instance_texture_parameter_value(q, "B_detailTex_normal")
+    neu_mi = {}
+    for teil, farbe in (("Shirt", leinen_hell), ("Short", leinen)):
+        ziel = f"{ORDNER}/MI_AshUnderwear_{teil}"
+        if not eal.does_asset_exist(ziel):
+            eal.duplicate_asset(SRC + teil, ziel)
+        mi = unreal.load_asset(ziel)
+        for pn in ("diffuse_color_1", "diffuse_color_2"):
+            mel.set_material_instance_vector_parameter_value(mi, pn, farbe)
+        mel.set_material_instance_texture_parameter_value(mi, "DetailTex_Color", tex["weave"])
+        mel.set_material_instance_texture_parameter_value(mi, "detailTex_normal", tex["weave_n"])
+        mel.set_material_instance_scalar_parameter_value(mi, "DetailTex_UVTtiling", 60.0)
+        mel.set_material_instance_scalar_parameter_value(mi, "detailColor_txOverlay", 0.35)
+        mel.set_material_instance_scalar_parameter_value(mi, "pilling_diffuse_strength", 0.0)
+        mel.set_material_instance_scalar_parameter_value(mi, "pilling_normal_strength", 0.0)
+        mel.set_material_instance_scalar_parameter_value(mi, "WearMaskStrength", 0.35)
+        mel.update_material_instance(mi)
+        eal.save_loaded_asset(mi, only_if_is_dirty=False)
+        neu_mi[teil] = mi
+    outfit = unreal.load_asset(OUTFIT)
+    mats = [unreal.SkeletalMaterial(material_interface=neu_mi["Short" if "Short" in str(m.get_editor_property("material_slot_name")) else "Shirt"],
+                                    material_slot_name=m.get_editor_property("material_slot_name")) for m in outfit.get_editor_property("materials")]
+    outfit.modify()
+    outfit.set_editor_property("materials", mats)
+    eal.save_loaded_asset(outfit, only_if_is_dirty=False)
+    print(TAG, "unterkleidung", [(str(m.get_editor_property("material_slot_name")), m.get_editor_property("material_interface").get_name()) for m in unreal.load_asset(OUTFIT).get_editor_property("materials")][:2],
+          "Stoff:", tex["weave"].get_name() if tex["weave"] else None)
+
+elif PART == "unterkleidung_probe":
+    # Kontrollbild ohne Play: Figur in Unterkleidung von vorn und von der Seite -> Ash/Saved/KleidungSichtung/08_Unterkleidung.png
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+    seq = unreal.load_asset("/Game/Ash/Characters/Animations/Bewegung/MH/AS_BH_Idle_Seq_MH")
+    BASIS = unreal.Vector(-220000.0, -220000.0 + 3000.0, 0.0)   # helle Stelle der Passform-Serie (Reihe 1)
+    neu = []
+    for k, gier in enumerate((90.0, 0.0, -90.0)):
+        ort = BASIS + unreal.Vector(0.0, k * 110.0, 0.0)
+        act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, ort, unreal.Rotator(roll=0, pitch=0, yaw=gier))
+        act.set_actor_label(f"AshProbe_Unter_{k}")
+        c = act.skeletal_mesh_component
+        c.set_editor_property("skeletal_mesh_asset", unreal.load_asset(BODY))
+        c.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+        c.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=seq, saved_looping=False, saved_playing=False, saved_position=0.0))
+        neu.append(act)
+        for mesh in ("/Game/MetaHumans/MH_Ash_M/Face/SKM_MH_Ash_M_FaceMesh", OUTFIT):
+            a2 = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, ort, unreal.Rotator(roll=0, pitch=0, yaw=gier))
+            a2.set_actor_label(f"AshProbe_Unter_{k}_{mesh.rsplit('/', 1)[1]}")
+            a2.skeletal_mesh_component.set_editor_property("skeletal_mesh_asset", unreal.load_asset(mesh))
+            a2.skeletal_mesh_component.set_leader_pose_component(c, True, False)
+            neu.append(a2)
+    st = {"i": 0}
+    DATEI = "G:/Game/Ash/Saved/KleidungSichtung/08_Unterkleidung.png"
+
+    def tick(dt):
+        st["i"] += 1
+        if st["i"] == 5:
+            ues.set_level_viewport_camera_info(BASIS + unreal.Vector(-300.0, 110.0, 100.0), unreal.Rotator(roll=0, pitch=-2, yaw=0))
+        if st["i"] == 20:
+            unreal.AutomationLibrary.take_high_res_screenshot(1600, 900, DATEI)
+        if st["i"] >= 20 and (os.path.exists(DATEI) or st["i"] > 900):
+            unreal.unregister_slate_post_tick_callback(st["h"])
+            for a in neu:
+                eas.destroy_actor(a)
+            print(TAG, "unterkleidung_probe Foto", os.path.exists(DATEI))
+
+    st["h"] = unreal.register_slate_post_tick_callback(tick)
+    print(TAG, "unterkleidung_probe aufgebaut")
+
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     n = 0
