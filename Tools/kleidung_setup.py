@@ -578,6 +578,13 @@ elif PART == "bruche_import":
     mel.set_material_instance_scalar_parameter_value(mi, "DetailTex_UVTtiling", 45.0)
     mel.set_material_instance_scalar_parameter_value(mi, "detailColor_txOverlay", 0.25)
     mel.set_material_instance_scalar_parameter_value(mi, "DetailTex_VariationStrength", 0.6)
+    # Bund = Materialzweig B des Epic-Standardstücks (blaugrau; S7even: „Was soll der graue Rand?“) -> dasselbe Leinen
+    mel.set_material_instance_vector_parameter_value(mi, "B_diffuse_color_1", unreal.LinearColor(0.50, 0.37, 0.21, 1.0))
+    for n in ("B_DetailTex_Color", "B_detailTex_normal"):
+        q = mel.get_material_instance_texture_parameter_value(mi, n.replace("B_D", "D").replace("B_d", "d"))
+        if q:
+            mel.set_material_instance_texture_parameter_value(mi, n, q)
+    mel.set_material_instance_scalar_parameter_value(mi, "B_FuzzAmount", 0.3)
     mel.update_material_instance(mi)
     eal.save_loaded_asset(mi, only_if_is_dirty=False)
     mesh.modify()
