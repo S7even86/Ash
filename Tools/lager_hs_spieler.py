@@ -47,11 +47,12 @@ else:
     SCHWER = [Q + "Attack/ComboAttack/Anim_SwordV2_Combo1_1", Q + "Attack/ComboAttack/Anim_SwordV2_Combo1_2", Q + "Attack/NormalAttack/Anim_SwordV2_HeavyAttack"]
 RUN = PS + "Locomotion/Run/Anim_PS_Hit_Run_" if N == "PS" else DSS + "Locomotion/Anim_DSS3_Run_"   # Powerful Sword nur für die PS-Figur
 LAUFEN = {0: LAUF_VOR, 45: RUN + "FR_RM", -45: RUN + "FL_RM", 90: RUN + "R_RM", -90: RUN + "L_RM", 135: RUN + "BR_RM", -135: RUN + "BL_RM", 180: RUN + "B_RM"}
-SPRINT = RUN + "F_RM"
+SPRINT = "/Game/Sword_Animations/Animations/Sequence1/04_Run/02_Run_Combat/11_Run_Fast_Combat/Run_Fast_Combat_Loop_Seq" if N == "PS" else RUN + "F_RM"   # PS: 9CG-Sprint mit Schwert (S7even 25.10.), auf der Stelle
+SK_9CG = "/Game/Vendor/SwordAnimations9CG/Demo/Mannequin_UE4/Character/Mesh/UE4_Mannequin_Skeleton"
 KAT = CM + "Animations/KatanaAnims/Evade/"
 AUSWEICHEN = {"Vor": KAT + "Anim_Katana_Dodge", "Links": DSS + "Dodge/Anim_DSS3_Dodge_L_RM", "Rechts": DSS + "Dodge/Anim_DSS3_Dodge_R_RM", "Zurueck": KAT + "Anim_Katana_Evade"}
 AUSW_NAME = lambda k: f"M_Ausweichen_{k}" + ("_Katana" if "Katana" in AUSWEICHEN[k] else "")   # neuer Name statt alte Montage löschen
-LAUF, RENN = (300.0, 400.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Füße laufen nur ~240–370 cm/s, DSS3 ~430
+LAUF, RENN = (300.0, 750.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Füße laufen nur ~240–370 cm/s, DSS3 ~430
 KUBOLD_SKELETT = "/Game/Vendor/SwordAnimsetPro/UE4_Mannequin/Mesh/UE4_Mannequin_Skeleton"
 
 
@@ -92,7 +93,7 @@ if PART == "vorbereiten":
     mesh = lade(MESH)
     sk = mesh.get_editor_property("skeleton")
     compat = list(sk.get_editor_property("compatible_skeletons"))
-    for p in (KUBOLD_SKELETT, MESHES + "SK_Mannequin_Skeleton_DSS3", MESHES + "SK_Mannequin_Skeleton_PowerfulSword", MESHES + "SK_Mannequin_Skeleton_Katana"):
+    for p in (KUBOLD_SKELETT, MESHES + "SK_Mannequin_Skeleton_DSS3", MESHES + "SK_Mannequin_Skeleton_PowerfulSword", MESHES + "SK_Mannequin_Skeleton_Katana") + ((SK_9CG,) if N == "PS" else ()):
         s = lade(p)
         if all(c.get_path_name() != s.get_path_name() for c in compat if c):
             compat.append(s)
@@ -120,8 +121,8 @@ if PART == "vorbereiten":
         s = unreal.BlendSample()
         s.set_editor_property("animation", seq)
         s.set_editor_property("sample_value", unreal.Vector(float(d), v, 0.0))
-        r = round(v / tempo(seq), 2) if v else 1.0
-        if N == "PS" and v >= LAUF:   # PS-Laufen: linker und rechter Schritt ungleich lang, Wurzelweg passt zum einen, Fuß-Tempo zum anderen -> Mittelweg
+        r = round(v / (tempo(seq) or 780.0), 2) if v else 1.0   # 9CG-Sprint liegt auf der Stelle, gemacht für 780 cm/s (wie BCD-Figur, Tools/lager_bcd_spieler.py)
+        if N == "PS" and LAUF <= v < RENN:   # PS-Laufen: linker und rechter Schritt ungleich lang, Wurzelweg passt zum einen, Fuß-Tempo zum anderen -> Mittelweg
             r = round((r + v / fuss_tempo(seq)) / 2, 2)
         s.set_editor_property("rate_scale", r)
         smp.append(s)

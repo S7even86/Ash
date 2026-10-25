@@ -20,7 +20,7 @@ Tasten: Linksklick leicht, Rechtsklick schwer, Alt ausweichen, Umschalt Sprint, 
 | 12 | DemoMap_PowerfulSword | W/A/S/D, auch schräg und rückwärts | Gehen und Laufen aus Powerful Sword, 8 Richtungen; kein Rutschen |
 | 13 | DemoMap_PowerfulSword | Linksklick, dann Rechtsklick mehrmals | leicht Combo_A1 → A4, schwer Combo_C1 → C4 |
 | 14 | DemoMap_PowerfulSword | Alt mit W, A, D und ohne Richtung | wie Punkt 4 |
-| 15 | DemoMap_PowerfulSword | Umschalt halten, dann Leertaste | Sprint 500; Sprung |
+| 15 | DemoMap_PowerfulSword | Umschalt halten, dann Leertaste | Sprint 750 mit dem 9CG-Sprint, Schwert sitzt in der Hand (9CG greift anders); Sprung |
 | 16 | DemoMap_PowerfulSword | Laufen und loslassen, schnell die Richtung wechseln, Maus zur Seite ziehen | weiches Anfahren und Bremsen (etwa 0,3 s), Richtungswechsel ohne Ruck, der Körper dreht sich zügig mit der Kamera statt zu springen. Zu träge oder zu weich? Notieren |
 
 Dazu auf der Seite: welche der vier Lager-Figuren (BCD V3, Combat Master V1, V2, Powerful Sword) gefällt am besten.
